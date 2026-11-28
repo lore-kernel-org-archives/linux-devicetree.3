@@ -1,56 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903730;
-	b=w+p/V6XtulNsSMIkdboToHCrEo83sR+Q/4RhZ8uW1beUBglJt77OuCCocJ/O1YI3gufl
-	 64nRnOQfYtBBUk0QqJBMPbIKdKboKtkJIpWtWTq+gUDFOik7wM/vI0zM4Z6qqqKW1B2bg
-	 gDr9adye/h95xDEqkxuJixOpI5/IkrQKBrpy/3sea5g/9Ey+HbGVqKf/lkYdzSAwz4RFN
-	 /9pejS8wQsL8Mota4hIXexZRuQHVIOdKL9iqhecpk8jcUV2MJvpUOYWhH3F8E68rTG3e+
-	 E5/hJqO4jkF78nIcR279h+1YQv2HO9xN41GoaxoGMagOJ7vS0MG7G/5WxgfxFwCIm4g==
+	t=1795904244;
+	b=K4u91KHoCYKfYfDzw0dziBK2JAXcWZGj6cYk/dWQ0oTZ3n7beUfTxgi/6bRgs4B7xeXs
+	 C4VujMkXuWVAFjauxf0obLOh3aXKrlzrWUnyoO7UQMWaTeqiHACcP3SWA95EAq891hgQD
+	 kggAvdHXvrAt3qyq4GWlo0JCmj3MHyW1zhppjXelMJ5ip9FMy7gcLeNDyd5hN2siQ+k+j
+	 0di+JXpj3hNN/dDOxBnc39Skg3MpvE+9t5gHfdEwkH2aJhia9s62lXUv4hYiP7tfPSLtV
+	 qELjE8U/Wo1qyALG4wrZuxM1ATSPP2KyUOY9UAE1ChNFFO0Vuc5cbGH14zN39lxL+zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903730;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=BYWN3VYfPgHa2n42SNivtyf8kmgx3SKMo7Vu/etLQ8M=;
-	b=lRdV8VG1x5gHABgN9xNPbymVyk/TgjA003+NVGJFopO4ALIktVv0NGHl5cV4wAlaK61H
-	 ksEsbTzuB5qwPB+7N3g4g2Lziw//vtZlP63MHVhEYOyXDd0a6ZZ+fm0LShVuwrWxipVKP
-	 EowE4u/+MMe8NWitXzYwdNoyaZq9NGUoXF4xLtbjko7I9GiqkSIJGnxJ84laxAqWd/zwa
-	 hFE2M98xgWKuwgM7MCtd+/39BDzHYldHJ70U9SttuN0yH9szBA3tq7OotKMAwfhDEFzak
-	 TF8scxwCLs/6yKOSTdVjI+9IaPN/odtnCAv93+y9tNX0CgoD+BejFWj9lEdRmiIIDFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795904244;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iSUKGlMfzARfR+mqH2EtSnAE3HxOmMryoS9qud6BekA=;
+	b=EM1uEKMb6kR+0mtAxcYVmTKQhdnT506WE06ZOO3jeAp4x8nUpGAIAVNUh0FF+fGDFsDj
+	 PGRIp6nZ5Gg9+qTV17yPpfbd5FU+37/kP9WMLqCmYiZj/kxiWyvvbKjDmVFb0jeCI286I
+	 CwzeTB49tV8CkBxEINQmArsjzKzhsqx8WB6mZMLhQmqqKtonCB8Ggf10IP0kBKjG6e0bq
+	 Xv8wJtjIrnZefUdZgw+GfH8fzRYdu/28foAjrxY6vaMyjRZDcvDNCHT0PZjowtK5NzkRa
+	 THnLevsmRoG8X9TGi0snjTDmtWu5BDoicRirngRs1nLHDR1Di3ZgbwTdCMc/PzBIVKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSi5foie;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kwiboo.se;
+	spf=pass smtp.mailfrom=fe-bounces.kwiboo.se;
+	dkim=pass header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=dCmjVBv1;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=RWVYeWwN;
+	arc=none smtp.remote-ip=121.127.44.73
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8170E606A31C
-	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:08:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B16D606A31C
+	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:17:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B16D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kwiboo.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.kwiboo.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSi5foie
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC74E1F000C1;
-	Sat, 28 Nov 2026 22:08:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795903730;
-	bh=BYWN3VYfPgHa2n42SNivtyf8kmgx3SKMo7Vu/etLQ8M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CSi5foiehqo6IWAiSSgHb4ixnM47R3ad8aXlIoR6d16AR3jZBig1wczmxwmi62+RN
-	 tH+wTzDTWvR3uTnvIQv2w7VJACTighdAAl8pmeVrWT7xMZQr2bImgpaxVLwBsidyNi
-	 21bfbjH+hMxL9pYmwmGylfaf8Spn2R5Vr/aBP0qBM11GFDlomd2nsYxhGLLsChzG+U
-	 k8yxeqOCRWSMMu+ys49ZKRv9aMSLouefLen4aIwlMrS6FXk6dSxGif9Ctm8fN8RsWO
-	 EOLyZe6gnhWWTwcOhBsxvETErzVIJuU5GnizY29ySXIm2T0edAvpYs3uqYpfhGku+T
-	 wezbqTLtdqIwg==
-Message-ID: <sashiko-outbox-239075@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 05/17] media: v4l2-ctrls: validate vp9 tile_rows_log2
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sofus Forstreuter" <sofus.c@icloud.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261128-avd-v4-5-35ad7d52c842@icloud.com>
-References: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
- <20261128-avd-v4-5-35ad7d52c842@icloud.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 22:08:49 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=dCmjVBv1;
+	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=RWVYeWwN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kwiboo.se;
+ h=Content-Transfer-Encoding: MIME-Version: References: In-Reply-To:
+ Message-ID: Date: Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID;
+ q=dns/txt; s=fe-e1b5cab7be; t=1795904242;
+ bh=iSUKGlMfzARfR+mqH2EtSnAE3HxOmMryoS9qud6BekA=;
+ b=dCmjVBv1WT2I9twf0JR3KGVnFFj78kznsI67W9aKtCytz9P49p17adRC65ntC2FveIuo6Unzb
+ wzCksBESU5jIwcyEXEprA1/syoUf1dOS7t2H8UQt0YslUfUf96NLenXiFhNzI9UTcqQcl9SAkVf
+ j4gs4kmqlGkBV7h70prlvaTNVO3ullVffaSLQVlcmAta6ZGD5nVudniW7dLcOnSJ73mzz7fuBc0
+ vtA+fxgaYEEzRlUpZtfR3b6TJzma3oc4EtMO4KLMnD/wsYci39bV96qHP10Q9fHamnAr3MnM5O3
+ jIphP6a4uRbqLfXJYhRBnaujqOFUsmEuaDrI1Yle/AKw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=Content-Transfer-Encoding: MIME-Version: References: In-Reply-To:
+ Message-ID: Date: Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID;
+ q=dns/txt; s=default; t=1795904242;
+ bh=iSUKGlMfzARfR+mqH2EtSnAE3HxOmMryoS9qud6BekA=;
+ b=RWVYeWwN/l82mjuMGeC14pTTVf+GqsmdmxW9L9yM466vNELBKwn4hGMyX3b71QFHPcPNuhv4l
+ cSWp4Y9WM+BOVNBuyOurZyJ3d0hvVfiZ7lMlk5Mfjhx1fzMAtl0xfkh4K2z1yybU9BB7h+Vc+2S
+ LAI/1K8bH+6gvmLLoo069qY=
+CFBL-Feedback-ID: 6b0b52f1265b4cf8ece3f835:bc255828cb1d5d1791315c0dff90c22f
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b0b52f1265b4cf8ece3f835
+X-Forward-Email-Sender: rfc822; jonas@kwiboo.se, smtp.forwardemail.net,
+ 121.127.44.73
+X-Forward-Email-Version: 2.19.39
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+From: Jonas Karlman <jonas@kwiboo.se>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-rockchip@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Jonas Karlman <jonas@kwiboo.se>
+Subject: [PATCH 2/3] nvmem: rockchip-otp: Add support for RK3506
+Date: Sat, 28 Nov 2026 22:17:11 +0000
+Message-ID: <20261128221713.47445-3-jonas@kwiboo.se>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261128221713.47445-1-jonas@kwiboo.se>
+References: <20261128221713.47445-1-jonas@kwiboo.se>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,35 +90,48 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] media: v4l2-ctrls: missing Fixes trailer for
-  validate_vp9_frame()
---
+Add support for the OTP controller in RK3506. The OTPC is similar to the
+OTP controller in RK3528, except that reading from the last 8 bytes,
+offset 120-127, fails ECC on RK3506.
 
-commit 1ada1444fbd597671a6e73085c4ffdc493411791
-Author: Sofus Forstreuter <sofus.c@icloud.com>
+Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
+---
+ drivers/nvmem/rockchip-otp.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-> media: v4l2-ctrls: validate vp9 tile_rows_log2
->
-> tile_rows_log2 does not have a maximum specified in the spec, but it can
-> be derived from 6.2.13 Tile info syntax:
->
-> tile_rows_log2 =3D f(1)
-> if (tile_rows_log2 =3D=3D 1)
->   tile_rows_log2 +=3D f(1)
->
-> Reviewed-by: Neal Gompa <neal@gompa.dev>
-> Signed-off-by: Sofus Forstreuter <sofus.c@icloud.com>
+diff --git a/drivers/nvmem/rockchip-otp.c b/drivers/nvmem/rockchip-otp.c
+index 7eb834516ab4..3422017d391e 100644
+--- a/drivers/nvmem/rockchip-otp.c
++++ b/drivers/nvmem/rockchip-otp.c
+@@ -345,6 +345,14 @@ static const char * const rk3528_otp_clocks[] = {
+ 	"otp", "apb_pclk", "sbpi",
+ };
+ 
++static const struct rockchip_data rk3506_data = {
++	.size = 0x78,
++	.word_size = sizeof(u16),
++	.clks = rk3528_otp_clocks,
++	.num_clks = ARRAY_SIZE(rk3528_otp_clocks),
++	.reg_read = rk3568_otp_read,
++};
++
+ static const struct rockchip_data rk3528_data = {
+ 	.size = 0x80,
+ 	.word_size = sizeof(u16),
+@@ -396,6 +404,10 @@ static const struct of_device_id rockchip_otp_match[] = {
+ 		.compatible = "rockchip,rk3308-otp",
+ 		.data = &px30_data,
+ 	},
++	{
++		.compatible = "rockchip,rk3506-otp",
++		.data = &rk3506_data,
++	},
+ 	{
+ 		.compatible = "rockchip,rk3528-otp",
+ 		.data = &rk3528_data,
+-- 
+2.56.1
 
-[Severity: Low]
-Since validate_vp9_frame() omitted the upper-bound check on
-frame->tile_rows_log2 when VP9 stateless decoder controls were added,
-should this include a Fixes tag for stable backporting?
-
-  Fixes: b88dbe38dca8 ("media: uapi: Add VP9 stateless decoder controls")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128-avd-v4-0-3=
-5ad7d52c842@icloud.com?part=3D5
