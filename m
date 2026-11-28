@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795905802;
-	b=ihbskiYswPZzAiLyikGBfqxL+IdLd+4uQqs4pHcgAVjDj3FmFZplsV97IrxAlJzpmlze
-	 tAlw1IyzEf7MgIof81oMOjfM6L+1uyM9l2Kqc5l9bkt0aoPoAvpg1zOT1yIpevgUADLId
-	 dRR1kp32ViIZ7CcJHbqvda3QCOYBm67w73Zf++9bZoDMlioFrd57TYq5Uepq+RLk3E603
-	 rYxCOeFJIRhl9HC44yTDsNceJ5KCqugXxKu7qehq5k7iPhs59nVdEpGsmxBBhVVg4TdO4
-	 zttS0hFQKo40ra0IuOf3isvm8izpA4ayNFACkyX0/nXTH/zA91+xtxkKUfqViQ/oqiw==
+	t=1795906003;
+	b=b971f+P+vEZOM3Uc4GvwVq8bCqjiinGTsIBHPKt2QV13klvztOxYaBPUyywW67lLQQ/9
+	 f64X7BEK4j7UDp9iU5uR1MnxzfPx5oj8XJA2PnHQ8rA4V/lJTQOXu6HwgK4tbuFHNfbIs
+	 pmaP6fTpLjZ7GiOCXMXSOnbX8+tB1ztIF1CN9VTAAEvqxGPgCFIVkKPcAqHZY/LFQo5h4
+	 onJPZhYzS2BEJVZcyXAjlH67KhKiA+ZPywquUCk0NTmXSXz93xw8l27VtJBZhqV3P3DMY
+	 PFS6TcUD7DxqR6vErCH086RgWj5IP9rDPeDHJYPDp7IYOJ9bggKi7Ssgkqj0wcv0vAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795905802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795906003;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=bEBas73uzaIP90P97j0+t6H9+4rOSt+2u098HS27bZ8=;
-	b=3aXfDGXBnFqlX+3hCbHTnQdnN5gVDMghMQ7GBvCAQn674cpgVTYPinT6Rp+u0eXI31Ce
-	 zVVLOwwWdrbjD+zmi60o+dwPUtrF3dI4s1TVgAQ7wmBh8k0/ILBX7tb1WZlSSdfvJYrKV
-	 xSl24YKiybgxHEjpR2p45daMPSss9PvPbgpl0aJGzK61T9gR8pVpsoMcpdKL1qs3R+/NA
-	 wSrJcGQT73MtEjjN/kXzhT+ZzwOlwjkGRW+j8Gok7lS/jshmFO0GgYqlm8s0u7RForHnd
-	 87ZYVXaNgzligxnKYBisy3SyOkxR6HFnhUBspr7Iec5CGYMPZ7+yy3KJWWylzDH6AIg==
+	bh=Nq+IEwrc0baG4mIsoa7naF9cSD+Eexm/EjnnbeKhWHo=;
+	b=DrRDngqmqMHE6pK57fnzUWgjxvKLF6Wl+8OuuNYbOQ+LO06c+TE0eleT9cMYE6Ay03oP
+	 Vd4XjnVxbgcQ+sNAnVeSv+jW8XdITJ/DfJd4k70lYY1ctbH6MGsConsgtcs8PdlJYB/7Q
+	 4IlZ5TN6Jz21Un5z3UNj6xQB+jqUHvYtPTJmOyO6TD26FzuEmRTW8D6qKv1m1+mtcp8ap
+	 4oldQ9P39ZheXWJfnU674bIvuyKNl/qT2MhxNqSvIZFMRYjQGedpQgCBzpFxnDqpZEnd/
+	 +5T/Y9iF5bPnsX4bK/ILOT2lLm+6LFlkbWLk5QRGvBJZ4qUxm/3gXx44IhkWl2WVvXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTy56gko;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Cd8F/JK4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C28E606A31C
-	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:43:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F5F5606A31C
+	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:46:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTy56gko
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7874D1F00893;
-	Sat, 28 Nov 2026 22:43:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cd8F/JK4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CEAA1F00897;
+	Sat, 28 Nov 2026 22:46:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795905802;
-	bh=bEBas73uzaIP90P97j0+t6H9+4rOSt+2u098HS27bZ8=;
+	s=k20260515; t=1795906002;
+	bh=Nq+IEwrc0baG4mIsoa7naF9cSD+Eexm/EjnnbeKhWHo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gTy56gko/GaQ9tU9O70G6o5DuIYcAjQZ3wjwMe7cLIJIOKkH8uMweoxfG/snKfmZh
-	 BmXXvTLsbbCqPVTYEwM9SV61Yf1UmhabllfpN4u+uM8FRTeNKF+Av6RRIp3yTb7XZQ
-	 khkcckZPl8RGpXB7bqloCy7A7tzDX/zy6E1QpUBu8SfgYSiweaEEb/piEdRwJGnEo/
-	 jco0rZzaqkJ+I6jfZI9PkGoaB3nWpo97UF0AmobjU5ZS0go8bA00bYYEJ7tdKsPv2R
-	 IAsavkHsdk2ieZkVq8B/0R/xZh211/U75OZHl5MbIgY3kyy97G+dwc9auK/b1LAlpr
-	 CAXyV1Gvzc5SQ==
-Message-ID: <sashiko-outbox-239118@kernel.org>
+	b=Cd8F/JK47ph417T3tEp0v2oGwht8NPS4CNu7yXF2VBa6Yc+j7lR5Eldd1itIFKa7c
+	 uYZB09yEaWLZdxxeNBA1jBlttB4U9FYALd5bv7+WKwiwZwe4VpEp/Q1e+CF6Je1MML
+	 TWWFDcna9AuVLb9SgOQh2ABleUgOg+HjBbrg2SJCNtVqa2oWlpSfM+JtahehImQ2Zo
+	 bpICk6b91xQgLwQhm2glM9SmjtWCcIydSMrZ/YM0nX/pG6kxI+9sq5/X+F4OTzsxun
+	 s2vq8RPsBzwK7UktKz2P0ejcG/CzCn/+DLHXh6YCmMuVUNcb5Zz6RWyhzUwSCLzPAk
+	 xXXz75zuhYhnw==
+Message-ID: <sashiko-outbox-239119@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 07/17] media: apple: avd: add h264 support
+Subject: Re: [PATCH v4 09/17] media: apple: avd: add hevc support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sofus Forstreuter" <sofus.c@icloud.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261128-avd-v4-7-35ad7d52c842@icloud.com>
+In-Reply-To: <20261128-avd-v4-9-35ad7d52c842@icloud.com>
 References: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
- <20261128-avd-v4-7-35ad7d52c842@icloud.com>
+ <20261128-avd-v4-9-35ad7d52c842@icloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 22:43:21 +0000
+Date: Sat, 28 Nov 2026 22:46:42 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,508 +60,357 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 12 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [High] media: apple: avd: missing SPS bounds checks in
-  avd_h264_validate_sps()
-- [High] media: apple: avd: stale ctx->job.segments left by
-  avd_h264_stop()
-- [Medium] media: apple: avd: DPB active vs valid flag and index
-  mismatch in stream_refs()
-- [Medium] media: apple: avd: slice state not reset on error or new
-  frame in avd_h264_run()
-- [Medium] media: apple: avd: header_bit_size overflow and silent return
-  in stream_slice()
-- [Medium] media: apple: avd: off-by-one emulation byte scan in
-  stream_slice()
-- [Medium] media: apple: avd: implicit B-slice weights enabled on P
-  slices in stream_weights()
-- [Medium] media: apple: avd: race between avd_submit_job() IRQ and
-  avd_run_postamble()
-- [Medium] media: apple: avd: per-slice coherent DMA alloc/free churn
-  and uncached scan
-- [Low] media: apple: avd: uncommitted ctrl->p_new read in
-  avd_h264_start()
-- [Low] media: apple: avd: stale job->num_alloc in
-  avd_h264_realloc_slices()
-- [Low] media: apple: avd: unused reference lists built per slice in
-  avd_h264_run()
+- [Critical] media: apple: avd: tile size underflow and heap OOB in
+  avd_hevc_compute_tiles()
+- [High] media: apple: avd: missing SPS block size and dimension
+  validation
+- [High] media: apple: avd: wrong collocated MV DMA address in
+  stream_slice_mv()
+- [High] media: apple: avd: unvalidated slice offsets and sizes in
+  stream_slices()
+- [Medium] media: apple: avd: wrong tile row bound and tile tracking in
+  stream_slices()
+- [Medium] media: apple: avd: frame intra state derived only from slice
+  0 in set_header()
+- [Medium] media: apple: avd: per-frame high-order alloc in
+  avd_hevc_compute_tiles()
 --
 
-commit 96734a8ed59f9431c4f708b792e9ab433ee539a0
+commit 2e52bc9684c90021ba77b2d13dbe5c1acec46975
 Author: Sofus Forstreuter <sofus.c@icloud.com>
 
-media: apple: avd: add h264 support
+media: apple: avd: add hevc support
 
-This commit adds V4L2 stateless H.264 slice-based decoding support to the
-Apple Video Decoder (AVD) driver.
+This commit adds stateless V4L2 HEVC decoding support to the Apple Video
+Decoder (AVD) driver.
 
-> diff --git a/drivers/media/platform/apple/avd/avd-h264.c b/drivers/media/=
-platform/apple/avd/avd-h264.c
+> diff --git a/drivers/media/platform/apple/avd/avd-hevc.c b/drivers/media/=
+platform/apple/avd/avd-hevc.c
 > new file mode 100644
-> index 0000000000000..cfa32d551b9df
+> index 0000000000000..fa9fc61a1c07f
 > --- /dev/null
-> +++ b/drivers/media/platform/apple/avd/avd-h264.c
-> @@ -0,0 +1,849 @@
+> +++ b/drivers/media/platform/apple/avd/avd-hevc.c
+> @@ -0,0 +1,1327 @@
 
 [ ... ]
 
-> +static void stream_refs(struct avd_ctx *ctx, struct avd_h264_run *run)
+> +static void set_header(struct avd_ctx *ctx, struct avd_hevc_run *run)
 > +{
-> +	const struct v4l2_ctrl_h264_decode_params *decode =3D run->decode_param=
-s;
-> +	const struct v4l2_h264_dpb_entry *dpb =3D decode->dpb;
-> +	struct avd_h264_ctx *h264_ctx =3D ctx->priv;
-> +	struct avd_decoded_buffer *dst, *ref;
+> +	const struct v4l2_ctrl_hevc_sps *sps =3D run->sps;
+> +	struct avd_dev *avd =3D ctx->dev;
+> +	struct avd_hevc_ctx *hevc_ctx =3D ctx->priv;
+> +	u32 bytesperline;
+> +	u32 width =3D sps->pic_width_in_luma_samples;
+> +	u32 height =3D sps->pic_height_in_luma_samples;
 > +
-> +	dst =3D vb2_to_avd_decoded_buf(&run->base.bufs.dst->vb2_buf);
+> +	bool is_intra =3D (*run->sl)[0].slice_type =3D=3D V4L2_HEVC_SLICE_TYPE_=
+I;
 > +
-> +	push(0, "");
-> +	pusha(h264_ctx->bufs.mv_above_info.addr, "mv_above_info", 7);
-> +	pusha(run->base.dst->dma.aux_start, "mv_color", 0);
-> +
-> +	push(0, "");
-> +	push(0, "");
-> +	push(0, "");
-> +	push(0, "");
-> +
-> +	for (int i =3D 0; i < ARRAY_SIZE(decode->dpb); i++) {
-> +		if (!(dpb[i].flags & V4L2_H264_DPB_ENTRY_FLAG_VALID))
-> +			continue;
-> +
-> +		ref =3D avd_get_ref_buf(ctx, &dst->base.vb, dpb[i].reference_ts);
-> +
-> +		push(AVD_REF_NUM(run->num_valid - 1) | AVD_REF_FLAG_CONST |
-> +			     AVD_REF_FLAG_LONG(
-> +				     dpb[i].flags &
-> +				     V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM) |
-> +			     AVD_REF_DELTA_POC(run->cur_poc -
-> +					       dpb[i].top_field_order_cnt),
-> +		     "hdr_d0_ref_hdr");
-> +
-> +		push_comp(ctx, ref);
+> +	push(AVD_OP_HDR | AVD_OP_HDR_FLAG_DECOMP(ctx->decomp) |
+> +		     AVD_OP_HDR_FLAG_INTRA(is_intra) | AVD_OP_HDR_CONST |
+> +		     AVD_OP_HDR_FLAG_HIST(
+> +			     !(avd->variant->quirks & AVD_QUIRK_NO_HISTOGRAM)),
+> +	     "hdr_34_start_hdr");
+
+[ ... ]
+
+> +	if (!is_intra)
+> +		stream_refs(ctx, run);
+
+[Severity: Medium]
+Does checking only (*run->sl)[0].slice_type in set_header() and
+update_dec_buf_info() misclassify a multi-slice frame when slice 0 is an I
+slice and a later slice is a P or B slice?  In that case set_header() sets
+AVD_OP_HDR_FLAG_INTRA(true) and skips stream_refs(), omitting reference fra=
+me
+and motion vector addresses needed by the later inter slices, and
+update_dec_buf_info() marks dst->hevc.is_intra =3D true, which disables
+temporal MVP when later frames reference this buffer.
+
+[ ... ]
+
+> +static void stream_slice_mv(struct avd_ctx *ctx, struct avd_hevc_run *ru=
+n,
+> +			    const struct v4l2_ctrl_hevc_slice_params *sl,
+> +			    bool is_first)
+> +{
+
+[ ... ]
+
+> +	if (ref_valid) {
+> +		dma_addr_t mv_color_addr =3D ref->dma.y +
+> +			(ref->base.vb.planes[0].length -
+> +			 mv_color_size(fmt_width(ctx), fmt_height(ctx)));
+> +		pusha(mv_color_addr, "mv_colo", 0);
 > +	}
 > +}
 
-[Severity: Medium]
-Can stream_refs() push a different number of reference descriptors than
-AVD_REF_NUM(run->num_valid - 1) declares?
+[Severity: High]
+Should stream_slice_mv() push ref->dma.aux_start here, matching
+dst->dma.aux_start in stream_refs()?
 
-v4l2_h264_init_reflist_builder() sets reflist_builder.num_valid by counting
-entries with V4L2_H264_DPB_ENTRY_FLAG_ACTIVE set, whereas stream_refs()
-filters decode->dpb[] by V4L2_H264_DPB_ENTRY_FLAG_VALID.  Whenever a DPB
-entry is valid for display reordering but no longer active for reference,
-stream_refs() pushes extra reference headers and desynchronizes the fixed
-header command stream.  Also, if run->num_valid is 0 on a non-IDR picture,
-run->num_valid - 1 underflows the 4-bit AVD_REF_NUM field to 15.
-
-In addition, stream_refs() compacts non-contiguous DPB slots as it pushes
-them, while stream_slice() passes raw sl->ref_pic_list0[i].index and
-sl->ref_pic_list1[i].index values to AVD_OP_REF_DBP_IDX(), which expects the
-sequential submission index from stream_refs() and selects the wrong
-reference frame whenever decode->dpb[] has holes.
+ref->base.vb is struct vb2_v4l2_buffer, so when a VB2_MEMORY_DMABUF capture
+buffer is queued with v4l2_plane.length =3D=3D 0, __prepare_dmabuf() popula=
+tes
+vb2_buf.planes[0].length while leaving ref->base.vb.planes[0].length at 0.
+Subtracting mv_color_size() then underflows in u32 and points mv_color_addr
+~4 GiB past ref->dma.y, causing an IOMMU fault or reading wrong collocated
+motion vectors (which also happens whenever the buffer is page-aligned or an
+Apple interchange pixel format is used).
 
 [ ... ]
 
-> +static void stream_weights(struct avd_ctx *ctx, struct avd_h264_run *run)
+> +static void compute_tiles_non_uniform(struct avd_hevc_run *run,
+> +				      u16 log2_min_cb_size, u16 width,
+> +				      u16 height, s32 pic_in_cts_width,
+> +				      s32 pic_in_cts_height, u16 *column_width,
+> +				      u16 *row_height)
 > +{
-> +	int luma_denom, chroma_denom;
-> +	struct v4l2_h264_weight_factors factors;
-> +	const struct v4l2_ctrl_h264_pred_weights *weights =3D run->pred_weights;
-> +	const struct v4l2_ctrl_h264_pps *pps =3D run->pps;
-> +	const struct v4l2_ctrl_h264_slice_params *sl =3D run->slice_params;
+> +	const struct v4l2_ctrl_hevc_pps *pps =3D run->pps;
+> +	unsigned int num_cols =3D v4l2_hevc_pps_num_tile_columns(pps);
+> +	unsigned int num_rows =3D v4l2_hevc_pps_num_tile_rows(pps);
+> +	s32 sum =3D 0;
+> +	int i;
 > +
-> +	bool pred_weight_req =3D V4L2_H264_CTRL_PRED_WEIGHTS_REQUIRED(pps, sl);
-> +	bool default_weights =3D pps->weighted_bipred_idc =3D=3D 2 &&
-> +			       !pred_weight_req;
-
-[Severity: Medium]
-Does default_weights enable implicit B-slice weights on P slices when
-pps->weighted_bipred_idc =3D=3D 2 and V4L2_H264_PPS_FLAG_WEIGHTED_PRED is n=
-ot
-set?
-
-stream_slice() calls stream_weights() for both P and B slices, and
-weighted_bipred_idc only applies to B slices, so P slices in streams with
-weighted_bipred_idc =3D=3D 2 and unweighted P prediction will be decoded wi=
-th
-AVD_OP_WEIGHTS_HDR_FLAG1(1) and corrupted.  Should default_weights also
-check sl->slice_type =3D=3D V4L2_H264_SLICE_TYPE_B?
-
-[ ... ]
-
-> +static void stream_slice(struct avd_ctx *ctx, struct avd_h264_run *run)
-> +{
-> +	const struct v4l2_ctrl_h264_decode_params *decode =3D run->decode_param=
-s;
-> +	const struct v4l2_ctrl_h264_pps *pps =3D run->pps;
-> +	const struct v4l2_ctrl_h264_sps *sps =3D run->sps;
-> +	const struct v4l2_ctrl_h264_slice_params *sl =3D run->slice_params;
-> +	struct avd_h264_ctx *h264_ctx =3D ctx->priv;
-> +	u32 payload_len =3D h264_ctx->active_slice->size;
-> +	bool en_mode =3D (pps->flags & V4L2_H264_PPS_FLAG_ENTROPY_CODING_MODE) =
-=3D=3D
-> +		       0;
-> +	const u8 *data =3D h264_ctx->active_slice->cpu;
-> +	u32 min_off =3D (sl->header_bit_size + (en_mode ? 0 : 7)) / 8;
-> +	u32 off =3D 2;
-> +	u32 num_ref_idx_active, bytes_read =3D 2;
-> +	dma_addr_t coded_in;
-> +	struct avd_decoded_buffer *dst, *ref;
-> +
-> +	dst =3D run->base.dst;
-> +
-> +	if (off > payload_len || payload_len < min_off)
-> +		return;
-> +
-> +	/* include emulation byte in offset to slice header */
-> +	while (bytes_read < min_off && off < payload_len) {
-> +		if (data[off - 2] !=3D 0x00 || data[off - 1] !=3D 0x00 ||
-> +		    data[off] !=3D 0x03)
-> +			bytes_read++;
-> +		off++;
+> +	/* The last tile entry is written after the loop, so iterate one less. =
+*/
+> +	for (i =3D 0; i < num_cols - 1; i++) {
+> +		column_width[i] =3D pps->column_width_minus1[i] + 1;
+> +		sum +=3D column_width[i];
 > +	}
+> +	column_width[i] =3D pic_in_cts_width - sum;
 > +
-> +	coded_in =3D h264_ctx->active_slice->addr + off;
-
-[Severity: Medium]
-Can this loop stop on a 0x03 emulation prevention byte right at the slice
-header boundary?
-
-The loop terminates as soon as bytes_read reaches min_off without checking
-data[off].  If the last two RBSP bytes of the slice header are 0x00, 0x00
-and an emulation prevention byte 0x03 sits at data[off] before RBSP byte
-min_off, coded_in will point at that 0x03 byte instead of the start of slice
-data.
-
-[ ... ]
-
-> +	push(AVD_OP_SL_REF | AVD_OP_SL_REF_FLAG_CABAC(sl->cabac_init_idc =3D=3D=
- 1) |
-> +		     AVD_OP_SL_REF_FLAG1(sl->cabac_init_idc =3D=3D 2) |
-> +		     AVD_OP_SL_REF_FLAG2(
-> +			     !(sl->flags &
-> +			       V4L2_H264_SLICE_FLAG_DIRECT_SPATIAL_MV_PRED)) |
-> +		     AVD_OP_SL_REF_NUM_L0(sl->num_ref_idx_l0_active_minus1) |
-> +		     AVD_OP_SL_REF_NUM_L1(sl->num_ref_idx_l1_active_minus1) |
-> +		     AVD_OP_SL_REF_SLICE_P(sl->slice_type =3D=3D
-> +					   V4L2_H264_SLICE_TYPE_P) |
-> +		     AVD_OP_SL_REF_SLICE_I(sl->slice_type =3D=3D
-> +					   V4L2_H264_SLICE_TYPE_I) |
-> +		     AVD_OP_SL_REF_SLICE_B(sl->slice_type =3D=3D
-> +					   V4L2_H264_SLICE_TYPE_B)
-> +
-> +		     ,
-> +	     "slc_6e4_cmd_ref_type");
-> +
-> +	if (sl->slice_type =3D=3D V4L2_H264_SLICE_TYPE_B &&
-> +	    sl->ref_pic_list1[0].index < ARRAY_SIZE(decode->dpb)) {
-> +		/* bidirectional reference of previous mv */
-> +		ref =3D avd_get_ref_buf(
-> +			ctx, &dst->base.vb,
-> +			decode->dpb[sl->ref_pic_list1[0].index].reference_ts);
-> +
-> +		pusha(ref->dma.aux_start, "slc_a78_sps_tile_addr2_lsb8", 0);
+> +	sum =3D 0;
+> +	for (i =3D 0; i < num_rows - 1; i++) {
+> +		row_height[i] =3D pps->row_height_minus1[i] + 1;
+> +		sum +=3D row_height[i];
 > +	}
+> +	row_height[i] =3D pic_in_cts_height - sum;
 > +}
 
-[Severity: Medium]
-What happens when stream_slice() returns early on `off > payload_len ||
-payload_len < min_off`, or when a B-slice has
-`sl->ref_pic_list1[0].index >=3D ARRAY_SIZE(decode->dpb)`?
+[ ... ]
 
-Because stream_slice() returns void, avd_h264_run() still calls
-avd_end_segment() and avd_submit_job(), submitting an empty segment to the
-hardware instead of failing the request.  In CABAC mode,
-`sl->header_bit_size + 7` can also overflow u32 when computing min_off,
-wrapping min_off to 0 and bypassing the length check.  Finally, on a B-slice
-with `sl->ref_pic_list1[0].index >=3D ARRAY_SIZE(decode->dpb)`,
-AVD_OP_SL_REF_SLICE_B(1) is emitted without the following aux_start address
-operand that the opcode requires, faulting or hanging the decoder.
+> +static void compute_tile_ids(struct avd_hevc_run *run, u32 pic_in_ctbs_w=
+idth,
+> +			     u32 *col_bd, u32 *row_bd, u32 *ctb_addr_rs_to_ts,
+> +			     u32 *tile_ids)
+> +{
+> +	const struct v4l2_ctrl_hevc_pps *pps =3D run->pps;
+> +	unsigned int rows =3D v4l2_hevc_pps_num_tile_rows(pps);
+> +	unsigned int cols =3D v4l2_hevc_pps_num_tile_columns(pps);
+> +	int j, i, y, x;
+> +	u32 tile_idx;
+> +
+> +	for (j =3D 0, tile_idx =3D 0; j < rows; j++)
+> +		for (i =3D 0; i < cols; i++, tile_idx++)
+> +			for (y =3D row_bd[j]; y < row_bd[j + 1]; y++)
+> +				for (x =3D col_bd[i]; x < col_bd[i + 1]; x++)
+> +					tile_ids[ctb_addr_rs_to_ts
+> +							 [y * pic_in_ctbs_width +
+> +							  x]] =3D tile_idx;
+> +}
+
+[Severity: Critical]
+Can column_width[i] and row_height[i] underflow in
+compute_tiles_non_uniform() and cause out-of-bounds heap writes to tile_ids=
+[]
+in compute_tile_ids()?
+
+Nothing checks that the sum of pps->column_width_minus1[i] + 1 is less than
+pic_in_cts_width (or that the sum of pps->row_height_minus1[i] + 1 is less
+than pic_in_cts_height).  When sum exceeds pic_in_cts_width or
+pic_in_cts_height, assigning pic_in_cts_width - sum to a u16 wraps to a lar=
+ge
+value up to 65535, so col_bd[cols] and row_bd[rows] exceed the picture CTB
+dimensions while ctb_addr_rs_to_ts and tile_ids are only allocated with
+pic_in_ctbs_size elements.
 
 [ ... ]
 
-> +static int avd_h264_validate_sps(struct avd_ctx *ctx,
-> +				 const struct v4l2_ctrl_h264_sps *sps)
+> +static int stream_slices(struct avd_ctx *ctx, struct avd_hevc_run *run)
 > +{
-> +	if (sps->chroma_format_idc > 2)
-> +		/* Only 4:0:0, 4:2:0 and 4:2:2 are supported */
+
+[ ... ]
+
+> +	for (s =3D 0; s < run->num_slices; s++) {
+> +		sl =3D &(*run->sl)[s];
+> +		slice_segment_offset =3D 0;
+> +
+> +		/* entry_points are not needed for WPP */
+> +		to =3D tiles_enabled ? sl->num_entry_point_offsets + 1 : 1;
+> +
+> +		for (i =3D 0; i < to; i++) {
+> +			first_segment =3D i =3D=3D 0;
+> +			first_slice =3D s =3D=3D 0;
+> +
+> +			if (tiles_enabled && to > 1) {
+> +				if (i < sl->num_entry_point_offsets) {
+> +					size =3D (*run->entry_point_offsets)
+> +						       [entry_point_idx++];
+> +					new_offset =3D size;
+> +				} else {
+> +					size =3D sl->bit_size / 8 -
+> +					       sl->data_byte_offset -
+> +					       slice_segment_offset;
+> +					new_offset =3D
+> +						size + sl->data_byte_offset;
+> +				}
+> +			} else {
+> +				size =3D (sl->bit_size) / 8 -
+> +				       sl->data_byte_offset;
+> +				new_offset =3D size + sl->data_byte_offset;
+> +			}
+
+[Severity: High]
+Can size underflow or exceed the source buffer payload here before being
+passed to set_slice()?
+
+If sl->data_byte_offset + slice_segment_offset > sl->bit_size / 8, size is
+negative and wraps to a large u32 in set_slice(), and neither stream_slices=
+()
+nor set_slice() validates that offset + slice_segment_offset +
+sl->data_byte_offset + size fits within
+vb2_get_plane_payload(&run->base.bufs.src->vb2_buf, 0), allowing the hardwa=
+re
+DMA engine to read past the end of the OUTPUT buffer.
+
+> +
+> +			if (sl->slice_segment_addr >=3D pic_in_ctbs_size)
+> +				return -EINVAL;
+> +
+> +			tile_id =3D tile_info->tile_ids
+> +					  [tile_info->ctb_addr_rs_to_ts
+> +						   [sl->slice_segment_addr]];
+> +			last_tile_id =3D
+> +				first_slice ?
+> +					-1 :
+> +					tile_info->tile_ids
+> +						[tile_info->ctb_addr_rs_to_ts
+> +							 [(*run->sl)[s - 1]
+> +								  .slice_segment_addr]];
+> +
+> +			slice_flag =3D 0;
+> +			if (first_slice || tile_id !=3D last_tile_id ||
+> +			    !first_segment)
+> +				slice_flag |=3D NEW_TILE_ID;
+> +
+> +			if (first_segment)
+> +				slice_flag |=3D NEW_SLICE;
+> +
+> +			vflip =3D false;
+> +			hflip =3D false;
+> +
+> +			row =3D pos / num_cols;
+> +			col =3D pos % num_cols;
+> +
+> +			if (row >=3D HEVC_MAX_TILE_ROWS)
+> +				return -EINVAL;
+
+[Severity: Medium]
+Should row be checked against v4l2_hevc_pps_num_tile_rows(pps) rather than
+HEVC_MAX_TILE_ROWS, and should last_tile_id track the tile where the previo=
+us
+segment ended instead of (*run->sl)[s - 1].slice_segment_addr?
+
+compute_bd() only populates tile_info->row_bd[0..rows], so when rows <
+HEVC_MAX_TILE_ROWS and pos reaches rows * num_cols (which can also happen if
+slice s - 1 spanned multiple tiles and slice s starts in the tile where sli=
+ce
+s - 1 ended, falsely setting NEW_TILE_ID and incrementing pos),
+submit_slice_segment() reads row_bd[row + 1] =3D=3D 0 and underflows
+AVD_SL_DIM_END_Y(row_bd[row + 1] - 1) to 0xfff.
+
+[ ... ]
+
+> +static int avd_hevc_validate_sps(struct avd_ctx *ctx,
+> +				 const struct v4l2_ctrl_hevc_sps *sps)
+> +{
+> +	if (sps->pic_width_in_luma_samples > ctx->coded_fmt.fmt.pix_mp.width ||
+> +	    sps->pic_height_in_luma_samples > ctx->coded_fmt.fmt.pix_mp.height)
 > +		return -EINVAL;
-> +	if (sps->bit_depth_luma_minus8 !=3D sps->bit_depth_chroma_minus8)
-> +		/* Luma and chroma bit depth mismatch */
+> +
+> +	if (sps->bit_depth_chroma_minus8 !=3D sps->bit_depth_luma_minus8)
 > +		return -EINVAL;
-> +	if (!(sps->flags & V4L2_H264_SPS_FLAG_FRAME_MBS_ONLY))
-> +		/* no interlaced support */
+> +
+> +	if (sps->bit_depth_luma_minus8 > 2)
+> +		/* not implemented */
 > +		return -EINVAL;
 > +
 > +	return 0;
 > +}
 
-[Severity: High]
-Can an SPS with dimensions larger than ctx->coded_fmt or an unsupported bit
-depth cause out-of-bounds DMA writes?
+[ ... ]
 
-avd_h264_alloc_bufs() sizes the internal scratch DMA buffers from
-fmt_width(ctx) and 8-bit or 10-bit depth, and the capture buffers are sized
-from ctx->decoded_fmt.  However, stream_hdr() programs the hardware with
-`width =3D (sps->pic_width_in_mbs_minus1 + 1) * 16`,
-`height =3D (sps->pic_height_in_map_units_minus1 + 1) * 16`, and
-sps->bit_depth_luma_minus8 directly from V4L2_CID_STATELESS_H264_SPS.
-Without checking in avd_h264_validate_sps() that the SPS macroblock
-dimensions fit within fmt_width(ctx) and fmt_height(ctx) and that
-sps->bit_depth_luma_minus8 is 0 or 2, the hardware can DMA-write past the
-end of the scratch and capture buffers.
-
-> +
-> +static void avd_h264_stop(struct avd_ctx *ctx)
+> +static int avd_hevc_compute_tiles(struct avd_ctx *ctx, struct avd_hevc_r=
+un *run)
 > +{
-> +	struct avd_h264_ctx *h264_ctx =3D ctx->priv;
-> +	struct avd_dev *dev =3D ctx->dev;
-> +	int i;
+> +	const struct v4l2_ctrl_hevc_sps *sps =3D run->sps;
+> +	const struct v4l2_ctrl_hevc_pps *pps =3D run->pps;
+> +	bool tiles_enabled;
+> +	struct avd_hevc_tile_info *tile_info =3D &run->tile_info;
+> +	u16 log2_min_cb_size, width, height;
+> +	u32 max_cu_width, pic_in_ctbs_width, pic_in_ctbs_height,
+> +		pic_in_ctbs_size;
 > +
-> +	if (!h264_ctx)
-> +		return;
+> +	width =3D sps->pic_width_in_luma_samples;
+> +	height =3D sps->pic_height_in_luma_samples;
 > +
-> +	avd_buf_free(dev, &h264_ctx->bufs.above_info);
-> +	avd_buf_free(dev, &h264_ctx->bufs.lf_above_info);
-> +	avd_buf_free(dev, &h264_ctx->bufs.lf_above);
-> +	avd_buf_free(dev, &h264_ctx->bufs.ip_above);
-> +	avd_buf_free(dev, &h264_ctx->bufs.mv_above_info);
+> +	log2_min_cb_size =3D sps->log2_min_luma_coding_block_size_minus3 + 3;
 > +
-> +	for (i =3D 0; i < h264_ctx->slice_num; i++)
-> +		avd_buf_free(dev, &h264_ctx->slices[i]);
-> +
-> +	kfree(h264_ctx->slices);
-> +	kfree(h264_ctx);
-> +
-> +	ctx->priv =3D NULL;
-> +}
+> +	max_cu_width =3D 1 << (sps->log2_diff_max_min_luma_coding_block_size +
+> +			     log2_min_cb_size);
+> +	pic_in_ctbs_width =3D (width + max_cu_width - 1) / max_cu_width;
+> +	pic_in_ctbs_height =3D (height + max_cu_width - 1) / max_cu_width;
+> +	pic_in_ctbs_size =3D pic_in_ctbs_height * pic_in_ctbs_width;
 
 [Severity: High]
-Does avd_h264_stop() leave ctx->job.segments and ctx->job.num populated
-after freeing the scratch and slice DMA buffers?
+Can unvalidated SPS dimensions or coding block sizes cause shift overflow,
+division by zero, or ZERO_SIZE_PTR dereferences in avd_hevc_compute_tiles()?
 
-If userspace queues slice(s) with V4L2_BUF_FLAG_M2M_HOLD_CAPTURE_BUF, stops
-and restarts streaming, and then queues a slice with
-`first_mb_in_slice !=3D 0`, avd_h264_run() skips avd_init_job() while
-ctx->job.segments is still non-NULL.  It then appends segments past
-ctx->job.num_alloc (writing out of bounds of ctx->job.buf.cpu) and submits
-the pre-STREAMOFF segments containing the freed DMA addresses of the
-previous stream's scratch and slice buffers.
+avd_hevc_validate_sps() does not reject zero pic_width_in_luma_samples or
+pic_height_in_luma_samples (which is also the initial zeroed state if
+decoding starts before V4L2_CID_STATELESS_HEVC_SPS is set), nor does it bou=
+nd
+log2_min_luma_coding_block_size_minus3 and
+log2_diff_max_min_luma_coding_block_size.  Because avd_hevc_compute_tiles()
+runs before the !max_cu_width check in avd_hevc_alloc_scratch(), a large sh=
+ift
+exponent overflows 1 << (...) and can divide by zero, while zero width or
+height yields pic_in_ctbs_size =3D=3D 0 so kzalloc_objs() returns ZERO_SIZE=
+_PTR,
+which compute_tile_ids() dereferences.  In addition, avd_hevc_validate_sps()
+is only called from avd_hevc_try_ctrl(), so shrinking coded_fmt via
+VIDIOC_S_FMT after setting the SPS control leaves sps dimensions larger than
+ the active format.
 
 > +
-> +static int avd_h264_start(struct avd_ctx *ctx)
-> +{
-> +	struct avd_h264_ctx *h264_ctx;
-> +	struct v4l2_ctrl *ctrl;
-> +	int ret;
+> +	tiles_enabled =3D !!(pps->flags & V4L2_HEVC_PPS_FLAG_TILES_ENABLED);
 > +
-> +	ctrl =3D v4l2_ctrl_find(&ctx->ctrl_hdl, V4L2_CID_STATELESS_H264_SPS);
-> +	if (!ctrl)
-> +		return -EINVAL;
-> +
-> +	ret =3D avd_h264_validate_sps(ctx, ctrl->p_cur.p_h264_sps);
-> +	if (ret)
-> +		return ret;
-> +
-> +	h264_ctx =3D kzalloc_obj(*h264_ctx, GFP_KERNEL);
-> +	if (!h264_ctx)
+> +	tile_info->ctb_addr_rs_to_ts =3D kzalloc_objs(
+> +		*tile_info->ctb_addr_rs_to_ts, pic_in_ctbs_size, GFP_KERNEL);
+> +	if (!tile_info->ctb_addr_rs_to_ts)
 > +		return -ENOMEM;
 > +
-> +	ctx->priv =3D h264_ctx;
-> +
-> +	/* assume one slice per row */
-> +	h264_ctx->alloc_slice_num =3D
-> +		ctrl->p_new.p_h264_sps->pic_height_in_map_units_minus1 + 1;
-
-[Severity: Low]
-Should alloc_slice_num read ctrl->p_cur.p_h264_sps instead of
-ctrl->p_new.p_h264_sps to match the committed SPS validated right above?
-ctrl->p_new is the V4L2 control scratch buffer and can hold uncommitted
-values from VIDIOC_TRY_EXT_CTRLS or staged requests.
-
-[ ... ]
-
-> +static int avd_h264_realloc_slices(struct avd_ctx *ctx)
-> +{
-> +	struct avd_h264_ctx *h264_ctx =3D ctx->priv;
-> +	struct avd_job *job =3D &ctx->job;
-> +	struct avd_buf tmp_buf =3D {};
-> +	size_t alloc_slice_num;
-> +	void *tmp;
-> +	int ret;
-> +
-> +	tmp =3D h264_ctx->slices;
-> +	alloc_slice_num =3D (h264_ctx->alloc_slice_num * 3) / 2 + 1;
-> +	h264_ctx->slices =3D
-> +		kzalloc_objs(*h264_ctx->slices, alloc_slice_num, GFP_KERNEL);
-> +	if (!h264_ctx->slices)
-> +		goto err_revert_slices;
-> +
-> +	/* we could already have the correct size */
-> +	if ((alloc_slice_num + 1) * sizeof(*job->segments) < job->buf.size)
-> +		goto commit_slices;
-> +
-> +	ret =3D avd_buf_alloc(ctx->dev, &tmp_buf,
-> +			    (alloc_slice_num + 1) * sizeof(*job->segments));
-> +	if (ret)
-> +		goto err_free_slices;
-> +
-> +	job->segments =3D tmp_buf.cpu;
-> +	job->num_alloc =3D (alloc_slice_num + 1);
-
-[Severity: Low]
-When the existing job->buf is large enough and this jumps to commit_slices,
-is job->num_alloc left at its smaller value?
-
-avd_init_job() resets job->num_alloc to the initial slice count while
-retaining the larger job->buf.size, so taking the commit_slices branch on a
-later frame updates h264_ctx->alloc_slice_num without updating
-job->num_alloc, causing avd_end_segment() to fail once job->num reaches the
-old job->num_alloc.
-
-[ ... ]
-
-> +static int avd_h264_run(struct avd_ctx *ctx)
-> +{
-> +	struct avd_h264_ctx *h264_ctx =3D ctx->priv;
-> +	struct v4l2_h264_reflist_builder reflist_builder;
-> +	struct avd_h264_run run;
-> +	struct vb2_v4l2_buffer *src;
-> +	void *slice;
-> +	int ret;
-> +
-> +	avd_h264_run_preamble(ctx, &run);
-> +
-> +	src =3D v4l2_m2m_next_src_buf(ctx->fh.m2m_ctx);
-> +	slice =3D vb2_plane_vaddr(&src->vb2_buf, 0);
-> +	if (!slice) {
-> +		dev_err_ratelimited(ctx->dev->dev, "could not get slice vaddr");
-> +		ret =3D -EINVAL;
-> +		goto postamble;
-> +	}
-> +
-> +	if (ctx->job.segments &&
-> +	    h264_ctx->slice_num >=3D h264_ctx->alloc_slice_num) {
-> +		ret =3D avd_h264_realloc_slices(ctx);
-> +		if (ret)
-> +			goto postamble;
-> +	} else if (h264_ctx->slice_num >=3D h264_ctx->alloc_slice_num) {
-> +		ret =3D -EINVAL;
-> +		goto postamble;
-> +	}
-> +
-> +	h264_ctx->active_slice =3D &h264_ctx->slices[h264_ctx->slice_num];
-> +	ret =3D avd_buf_alloc(ctx->dev, h264_ctx->active_slice,
-> +			    vb2_get_plane_payload(&src->vb2_buf, 0));
-> +	if (ret)
-> +		goto postamble;
-> +
-> +	memcpy(h264_ctx->active_slice->cpu, slice,
-> +	       h264_ctx->active_slice->size);
-> +	h264_ctx->slice_num++;
+> +	tile_info->tile_ids =3D kzalloc_objs(*tile_info->tile_ids,
+> +					   pic_in_ctbs_size, GFP_KERNEL);
+> +	if (!tile_info->tile_ids)
+> +		return -ENOMEM;
 
 [Severity: Medium]
-Does incrementing h264_ctx->slice_num before validating the slice and frame
-state wedge the context after errors on held buffers?
+Can we avoid allocating ctb_addr_rs_to_ts and tile_ids on every frame in
+avd_hevc_compute_tiles()?
 
-When an error occurs in avd_h264_run() on a buffer with
-V4L2_BUF_FLAG_M2M_HOLD_CAPTURE_BUF set (for example, `first_mb_in_slice !=3D
-0` when ctx->job.segments is NULL), avd_h264_done() skips resetting
-h264_ctx->slice_num because it checks only
-`!(src_buf->flags & V4L2_BUF_FLAG_M2M_HOLD_CAPTURE_BUF)` and ignores
-`result =3D=3D VB2_BUF_STATE_ERROR`.  Once h264_ctx->slice_num reaches
-h264_ctx->alloc_slice_num with ctx->job.segments still NULL, the `else if
-(h264_ctx->slice_num >=3D h264_ctx->alloc_slice_num)` branch permanently
-rejects every subsequent buffer with -EINVAL.  Similarly, starting a new
-frame (`first_mb_in_slice =3D=3D 0`) after an unsubmitted multi-slice frame
-resets ctx->job.num in avd_init_job() without resetting h264_ctx->slice_num.
-
-> +
-> +	/* Build the P/B{0,1} ref lists. */
-> +	v4l2_h264_init_reflist_builder(&reflist_builder, run.decode_params,
-> +				       run.sps, run.decode_params->dpb);
-> +
-> +	run.num_valid =3D reflist_builder.num_valid;
-> +	run.cur_poc =3D reflist_builder.cur_pic_order_count;
-> +
-> +	v4l2_h264_build_p_ref_list(&reflist_builder, h264_ctx->reflists.p);
-> +	v4l2_h264_build_b_ref_lists(&reflist_builder, h264_ctx->reflists.b0,
-> +				    h264_ctx->reflists.b1);
-
-[Severity: Low]
-h264_ctx->reflists is populated on every slice here, but it is never read
-anywhere in the driver because stream_slice() uses sl->ref_pic_list0 and
-sl->ref_pic_list1 directly.  Can h264_ctx->reflists and the
-v4l2_h264_build_{p,b}_ref_list*() calls be dropped, and
-v4l2_h264_init_reflist_builder() moved under is_new_frame()?
-
-[ ... ]
-
-> +	ret =3D avd_submit_job(ctx);
-> +
-> +postamble:
-> +	avd_run_postamble(ctx, &run.base);
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Can the decode completion interrupt race with avd_run_postamble() after
-avd_submit_job() kicks the hardware?
-
-CPU0                                  CPU1 (threaded IRQ)
-avd_h264_run()
-  avd_submit_job(ctx)
-    writel(..., AVD_REG_MBOX1_SUBMIT)
-                                      avd_irq_handler()
-                                        avd_job_finish()
-                                          ...
-                                            vb2_buffer_done(&src->vb2_buf, =
-...)
-                                              media_request_object_unbind()
-                                                req_obj->req =3D NULL
-  avd_run_postamble(ctx, &run.base)
-    src_req =3D src->vb2_buf.req_obj.req
-    if (src_req)                      <-- NULL, request never completed
-      v4l2_ctrl_request_complete(...)
-
-If the IRQ handler finishes the job before avd_run_postamble() runs,
-vb2_buffer_done() unbinds src->vb2_buf.req_obj and clears req_obj.req to
-NULL, so v4l2_ctrl_request_complete() is skipped and userspace polling on
-the media_request fd hangs.  Calling avd_run_postamble() before
-avd_submit_job() avoids this race.
-
-> +
-> +static void avd_h264_done(struct avd_ctx *ctx, struct vb2_v4l2_buffer *s=
-rc_buf,
-> +			  struct vb2_v4l2_buffer *dst_buf,
-> +			  enum vb2_buffer_state result)
-> +{
-> +	struct avd_dev *avd =3D ctx->dev;
-> +	struct avd_h264_ctx *h264_ctx =3D ctx->priv;
-> +	int i;
-> +
-> +	if (!(src_buf->flags & V4L2_BUF_FLAG_M2M_HOLD_CAPTURE_BUF)) {
-> +		for (i =3D 0; i < h264_ctx->slice_num; i++)
-> +			avd_buf_free(avd, &h264_ctx->slices[i]);
-> +		h264_ctx->slice_num =3D 0;
-> +		ctx->job.segments =3D NULL;
-> +	}
-> +}
-
-[Severity: Medium]
-Does freeing every slice buffer in avd_h264_done() force a
-dma_alloc_coherent() and dma_free_coherent() (with DART IOMMU map/unmap and
-IOTLB flush) on every slice of every frame?
-
-avd_buf_alloc() already reuses an existing allocation when `buf->cpu && size
-<=3D buf->size`, but avd_h264_done() frees all h264_ctx->slices[i] buffers
-after each frame because stream_slice() uses h264_ctx->active_slice->size as
-the slice payload length.  Also, stream_slice() scans for emulation
-prevention bytes byte-by-byte through the non-cacheable
-h264_ctx->active_slice->cpu coherent mapping instead of scanning the
-cacheable vb2_plane_vaddr() buffer before copying.
+Both arrays are allocated with kzalloc_objs(..., GFP_KERNEL) on every decode
+run even when tiles_enabled is false (reaching order-5 allocations for 4K
+with 16x16 CTBs, and up to 4-16 MB at the 16384x16384 max resolution).  When
+tiles_enabled is true, stream_slices() only uses them as
+tile_info->tile_ids[tile_info->ctb_addr_rs_to_ts[sl->slice_segment_addr]],
+which just evaluates the tile index (tile_y * cols + tile_x) of
+sl->slice_segment_addr and can be computed directly from col_bd and row_bd
+without allocating either array or scanning all CTBs in the frame.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128-avd-v4-0-3=
-5ad7d52c842@icloud.com?part=3D7
+5ad7d52c842@icloud.com?part=3D9
