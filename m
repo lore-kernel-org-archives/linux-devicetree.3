@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795905781;
-	b=tEm/9MEveTnAO1HTywqe4sahU2N1+Einxm+LuK5S4Ue8e4DC3jPng6Qfsta5hykr2RLu
-	 TMNvpEIJHfSVgBBV9PbFLLtU13aPfcOg/lH4gC1hAv9j4A1fzi4kFXtXFPBNTbUp3GpcA
-	 q40424TJ/OSvRmpW1MX+EM2Ao3IA0uUMvBHvOD8G1NpNt0obdiVNXT/LGWiIOZASJvStC
-	 Guz7G8vO1mmq1f2T0I9vqvrIuckk/cWJtHmXsHx0afbgc11D+y7KdVcrODgGVxcXIHooy
-	 9ma2vJxlXktTew0qtJkZCPRsRU8iRDs4Vx3oEJIym/bs2hgz+qjMhBddyJZJXO3K5eg==
+	t=1795905802;
+	b=ihbskiYswPZzAiLyikGBfqxL+IdLd+4uQqs4pHcgAVjDj3FmFZplsV97IrxAlJzpmlze
+	 tAlw1IyzEf7MgIof81oMOjfM6L+1uyM9l2Kqc5l9bkt0aoPoAvpg1zOT1yIpevgUADLId
+	 dRR1kp32ViIZ7CcJHbqvda3QCOYBm67w73Zf++9bZoDMlioFrd57TYq5Uepq+RLk3E603
+	 rYxCOeFJIRhl9HC44yTDsNceJ5KCqugXxKu7qehq5k7iPhs59nVdEpGsmxBBhVVg4TdO4
+	 zttS0hFQKo40ra0IuOf3isvm8izpA4ayNFACkyX0/nXTH/zA91+xtxkKUfqViQ/oqiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795905781;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795905802;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=BHrHAEPIFZPF7/T9VXFVO3JAIiojSqJ5FbT+w/MA4r8=;
-	b=Zcg9fxpeSIqxSv48gz5W5MG47W5gq0YFAE7Y/bmg6hM+qLh62ce0RjSvmxpxej8V9MzE
-	 RGqx3wR0HSgrmnTD3dt/NmH8MnhrzwPuEhrG3LQOsjIbSE92sz0q1d8tQheF98WNk6Z8/
-	 GIzrhkEvxZGueG8AJiEEi/X0o99sup9t8gYhntAD+6ReSaYwYqKTcw7hJyMEIsCoqNlM/
-	 MxYzH/k4ncqkXea6/6CG7OKxuy0UlysRXU1Pf+zm6iau/0NtK4v2vJbimNr0EhiP5BlsX
-	 leTMGP4VbNI+WF5oDwHH+l3IyduM1z1+ek96t2jxfwu1gY01NO1SJKNOmq7Y6a2up1w==
+	bh=bEBas73uzaIP90P97j0+t6H9+4rOSt+2u098HS27bZ8=;
+	b=3aXfDGXBnFqlX+3hCbHTnQdnN5gVDMghMQ7GBvCAQn674cpgVTYPinT6Rp+u0eXI31Ce
+	 zVVLOwwWdrbjD+zmi60o+dwPUtrF3dI4s1TVgAQ7wmBh8k0/ILBX7tb1WZlSSdfvJYrKV
+	 xSl24YKiybgxHEjpR2p45daMPSss9PvPbgpl0aJGzK61T9gR8pVpsoMcpdKL1qs3R+/NA
+	 wSrJcGQT73MtEjjN/kXzhT+ZzwOlwjkGRW+j8Gok7lS/jshmFO0GgYqlm8s0u7RForHnd
+	 87ZYVXaNgzligxnKYBisy3SyOkxR6HFnhUBspr7Iec5CGYMPZ7+yy3KJWWylzDH6AIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDT8xAgd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTy56gko;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C5D606A31C
-	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:43:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C28E606A31C
+	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:43:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDT8xAgd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 529B01F00898;
-	Sat, 28 Nov 2026 22:43:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTy56gko
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7874D1F00893;
+	Sat, 28 Nov 2026 22:43:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795905780;
-	bh=BHrHAEPIFZPF7/T9VXFVO3JAIiojSqJ5FbT+w/MA4r8=;
+	s=k20260515; t=1795905802;
+	bh=bEBas73uzaIP90P97j0+t6H9+4rOSt+2u098HS27bZ8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GDT8xAgdQYzvJt9zDy4TRxxYqik6+B5Cr/BHjUzMJW6EjlQXfc9x6OfMKpmInkQl0
-	 D35n1Xvd0Bu3UBa0xd5pIJqIrqvvYVJTLXUIw3SZkN9VIeZ+aBbqiqvaCROMW+dP46
-	 LXc4nZcrz+j3/AuX/rNBuJR1BHySBaBOnciN/QjKVWcgoQwhUNLiLUvVSdJSHVgVX9
-	 XSmfUHpPNcO0QFzH7/XfMWsfu8HV3S355EQVppXV8W/GmDt5jwA5uaz3CKL23f8VBY
-	 uC0gRvbGKb624X9e58tIusrcshf+GWdHheEZ48gmAf+DJCi8IXPvVbIe9nzXmtks0/
-	 kLP3rPr2Ak0Cw==
-Message-ID: <sashiko-outbox-239117@kernel.org>
+	b=gTy56gko/GaQ9tU9O70G6o5DuIYcAjQZ3wjwMe7cLIJIOKkH8uMweoxfG/snKfmZh
+	 BmXXvTLsbbCqPVTYEwM9SV61Yf1UmhabllfpN4u+uM8FRTeNKF+Av6RRIp3yTb7XZQ
+	 khkcckZPl8RGpXB7bqloCy7A7tzDX/zy6E1QpUBu8SfgYSiweaEEb/piEdRwJGnEo/
+	 jco0rZzaqkJ+I6jfZI9PkGoaB3nWpo97UF0AmobjU5ZS0go8bA00bYYEJ7tdKsPv2R
+	 IAsavkHsdk2ieZkVq8B/0R/xZh211/U75OZHl5MbIgY3kyy97G+dwc9auK/b1LAlpr
+	 CAXyV1Gvzc5SQ==
+Message-ID: <sashiko-outbox-239118@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 06/17] media: apple: add avd driver
+Subject: Re: [PATCH v4 07/17] media: apple: avd: add h264 support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sofus Forstreuter" <sofus.c@icloud.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261128-avd-v4-6-35ad7d52c842@icloud.com>
+In-Reply-To: <20261128-avd-v4-7-35ad7d52c842@icloud.com>
 References: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
- <20261128-avd-v4-6-35ad7d52c842@icloud.com>
+ <20261128-avd-v4-7-35ad7d52c842@icloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 22:42:59 +0000
+Date: Sat, 28 Nov 2026 22:43:21 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,457 +60,508 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 12 potential
 issues to consider:
-- [High] media: apple: avd: use-after-free of ctx and m2m_ctx in
-  avd_release()
-- [High] media: apple: avd: race between avd_irq_handler() and
-  avd_watchdog_func()
-- [High] media: apple: avd: misaligned comp_start address in
-  avd_buf_prepare()
-- [Medium] media: apple: avd: format warnings and off-by-one fw size
-  check in avd_probe()
-- [Medium] media: apple: avd: unreachable reset code and 2s error stall
-  in avd_irq_handler()
-- [Medium] media: apple: avd: IRQ enabled and firmware booted before
-  m2m_dev init in avd_probe()
-- [Medium] media: apple: avd: runtime PM disabled before V4L2 cleanup in
-  avd_remove()
-- [Low] media: apple: avd: undocumented compatible strings in
-  avd_of_match
-- [Low] media: apple: avd: avd_init_job() zeroes peak DMA buffer size
-  every frame
+- [High] media: apple: avd: missing SPS bounds checks in
+  avd_h264_validate_sps()
+- [High] media: apple: avd: stale ctx->job.segments left by
+  avd_h264_stop()
+- [Medium] media: apple: avd: DPB active vs valid flag and index
+  mismatch in stream_refs()
+- [Medium] media: apple: avd: slice state not reset on error or new
+  frame in avd_h264_run()
+- [Medium] media: apple: avd: header_bit_size overflow and silent return
+  in stream_slice()
+- [Medium] media: apple: avd: off-by-one emulation byte scan in
+  stream_slice()
+- [Medium] media: apple: avd: implicit B-slice weights enabled on P
+  slices in stream_weights()
+- [Medium] media: apple: avd: race between avd_submit_job() IRQ and
+  avd_run_postamble()
+- [Medium] media: apple: avd: per-slice coherent DMA alloc/free churn
+  and uncached scan
+- [Low] media: apple: avd: uncommitted ctrl->p_new read in
+  avd_h264_start()
+- [Low] media: apple: avd: stale job->num_alloc in
+  avd_h264_realloc_slices()
+- [Low] media: apple: avd: unused reference lists built per slice in
+  avd_h264_run()
 --
 
-commit 2e74415a1028a1a51430630c565f2d1729f1407a
+commit 96734a8ed59f9431c4f708b792e9ab433ee539a0
 Author: Sofus Forstreuter <sofus.c@icloud.com>
 
-media: apple: add avd driver
+media: apple: avd: add h264 support
 
-This commit adds a V4L2 M2M stateless video decoder driver for the Apple
-Video Decoder (AVD) on Apple Silicon SoCs.
+This commit adds V4L2 stateless H.264 slice-based decoding support to the
+Apple Video Decoder (AVD) driver.
 
-> diff --git a/drivers/media/platform/apple/avd/avd-drv.c b/drivers/media/p=
-latform/apple/avd/avd-drv.c
+> diff --git a/drivers/media/platform/apple/avd/avd-h264.c b/drivers/media/=
+platform/apple/avd/avd-h264.c
 > new file mode 100644
-> index 0000000000000..8896fe3e0b44a
+> index 0000000000000..cfa32d551b9df
 > --- /dev/null
-> +++ b/drivers/media/platform/apple/avd/avd-drv.c
+> +++ b/drivers/media/platform/apple/avd/avd-h264.c
+> @@ -0,0 +1,849 @@
+
 [ ... ]
-> +int avd_init_job(struct avd_ctx *ctx, enum avd_codec codec, size_t segme=
-nts)
+
+> +static void stream_refs(struct avd_ctx *ctx, struct avd_h264_run *run)
 > +{
-> +	int ret =3D 0;
-> +	struct avd_job *job =3D &ctx->job;
+> +	const struct v4l2_ctrl_h264_decode_params *decode =3D run->decode_param=
+s;
+> +	const struct v4l2_h264_dpb_entry *dpb =3D decode->dpb;
+> +	struct avd_h264_ctx *h264_ctx =3D ctx->priv;
+> +	struct avd_decoded_buffer *dst, *ref;
 > +
-> +	job->codec =3D codec;
-> +	job->dest =3D SRAM_SEG_DST;
-> +	job->num =3D 0;
-> +	job->num_submit =3D 0;
-> +	job->num_alloc =3D segments;
-> +	ret =3D avd_buf_alloc(ctx->dev, &job->buf,
-> +			    job->num_alloc * sizeof(*job->segments));
-> +	if (ret)
-> +		return ret;
+> +	dst =3D vb2_to_avd_decoded_buf(&run->base.bufs.dst->vb2_buf);
 > +
-> +	job->segments =3D job->buf.cpu;
-> +	memset(job->buf.cpu, 0, job->buf.size);
-> +	return 0;
+> +	push(0, "");
+> +	pusha(h264_ctx->bufs.mv_above_info.addr, "mv_above_info", 7);
+> +	pusha(run->base.dst->dma.aux_start, "mv_color", 0);
+> +
+> +	push(0, "");
+> +	push(0, "");
+> +	push(0, "");
+> +	push(0, "");
+> +
+> +	for (int i =3D 0; i < ARRAY_SIZE(decode->dpb); i++) {
+> +		if (!(dpb[i].flags & V4L2_H264_DPB_ENTRY_FLAG_VALID))
+> +			continue;
+> +
+> +		ref =3D avd_get_ref_buf(ctx, &dst->base.vb, dpb[i].reference_ts);
+> +
+> +		push(AVD_REF_NUM(run->num_valid - 1) | AVD_REF_FLAG_CONST |
+> +			     AVD_REF_FLAG_LONG(
+> +				     dpb[i].flags &
+> +				     V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM) |
+> +			     AVD_REF_DELTA_POC(run->cur_poc -
+> +					       dpb[i].top_field_order_cnt),
+> +		     "hdr_d0_ref_hdr");
+> +
+> +		push_comp(ctx, ref);
+> +	}
 > +}
 
-[Severity: Low]
-Does avd_init_job() need to zero the entire job->buf.size on every frame?
+[Severity: Medium]
+Can stream_refs() push a different number of reference descriptors than
+AVD_REF_NUM(run->num_valid - 1) declares?
 
-When a frame requests fewer segments than a previous frame, avd_buf_alloc()
-reuses the existing DMA buffer and keeps job->buf.size at the historical
-peak size.  Zeroing only job->num_alloc * sizeof(*job->segments) would
-avoid clearing unused coherent DMA memory after a frame with a high slice
-or tile count.
+v4l2_h264_init_reflist_builder() sets reflist_builder.num_valid by counting
+entries with V4L2_H264_DPB_ENTRY_FLAG_ACTIVE set, whereas stream_refs()
+filters decode->dpb[] by V4L2_H264_DPB_ENTRY_FLAG_VALID.  Whenever a DPB
+entry is valid for display reordering but no longer active for reference,
+stream_refs() pushes extra reference headers and desynchronizes the fixed
+header command stream.  Also, if run->num_valid is 0 on a non-IDR picture,
+run->num_valid - 1 underflows the 4-bit AVD_REF_NUM field to 15.
+
+In addition, stream_refs() compacts non-contiguous DPB slots as it pushes
+them, while stream_slice() passes raw sl->ref_pic_list0[i].index and
+sl->ref_pic_list1[i].index values to AVD_OP_REF_DBP_IDX(), which expects the
+sequential submission index from stream_refs() and selects the wrong
+reference frame whenever decode->dpb[] has holes.
 
 [ ... ]
 
-> +static void avd_watchdog_func(struct work_struct *work)
+> +static void stream_weights(struct avd_ctx *ctx, struct avd_h264_run *run)
 > +{
-> +	struct avd_dev *avd;
-> +	struct avd_ctx *ctx;
-> +	int ret;
+> +	int luma_denom, chroma_denom;
+> +	struct v4l2_h264_weight_factors factors;
+> +	const struct v4l2_ctrl_h264_pred_weights *weights =3D run->pred_weights;
+> +	const struct v4l2_ctrl_h264_pps *pps =3D run->pps;
+> +	const struct v4l2_ctrl_h264_slice_params *sl =3D run->slice_params;
 > +
-> +	ctx =3D container_of(to_delayed_work(work), struct avd_ctx,
-> +			   watchdog_work);
-> +	if (!ctx)
+> +	bool pred_weight_req =3D V4L2_H264_CTRL_PRED_WEIGHTS_REQUIRED(pps, sl);
+> +	bool default_weights =3D pps->weighted_bipred_idc =3D=3D 2 &&
+> +			       !pred_weight_req;
+
+[Severity: Medium]
+Does default_weights enable implicit B-slice weights on P slices when
+pps->weighted_bipred_idc =3D=3D 2 and V4L2_H264_PPS_FLAG_WEIGHTED_PRED is n=
+ot
+set?
+
+stream_slice() calls stream_weights() for both P and B slices, and
+weighted_bipred_idc only applies to B slices, so P slices in streams with
+weighted_bipred_idc =3D=3D 2 and unweighted P prediction will be decoded wi=
+th
+AVD_OP_WEIGHTS_HDR_FLAG1(1) and corrupted.  Should default_weights also
+check sl->slice_type =3D=3D V4L2_H264_SLICE_TYPE_B?
+
+[ ... ]
+
+> +static void stream_slice(struct avd_ctx *ctx, struct avd_h264_run *run)
+> +{
+> +	const struct v4l2_ctrl_h264_decode_params *decode =3D run->decode_param=
+s;
+> +	const struct v4l2_ctrl_h264_pps *pps =3D run->pps;
+> +	const struct v4l2_ctrl_h264_sps *sps =3D run->sps;
+> +	const struct v4l2_ctrl_h264_slice_params *sl =3D run->slice_params;
+> +	struct avd_h264_ctx *h264_ctx =3D ctx->priv;
+> +	u32 payload_len =3D h264_ctx->active_slice->size;
+> +	bool en_mode =3D (pps->flags & V4L2_H264_PPS_FLAG_ENTROPY_CODING_MODE) =
+=3D=3D
+> +		       0;
+> +	const u8 *data =3D h264_ctx->active_slice->cpu;
+> +	u32 min_off =3D (sl->header_bit_size + (en_mode ? 0 : 7)) / 8;
+> +	u32 off =3D 2;
+> +	u32 num_ref_idx_active, bytes_read =3D 2;
+> +	dma_addr_t coded_in;
+> +	struct avd_decoded_buffer *dst, *ref;
+> +
+> +	dst =3D run->base.dst;
+> +
+> +	if (off > payload_len || payload_len < min_off)
 > +		return;
 > +
-> +	avd =3D ctx->dev;
-> +
-> +	dev_err(avd->dev, "Frame processing timed out!");
-> +
-> +	writel(0, avd->mbox + AVD_REG_MBOX_IRQ_ENABLE);
-> +	ret =3D avd_reset(avd);
-> +	if (ret)
-> +		dev_err(avd->dev, "failed to reset: %d", ret);
-> +
-> +	avd_job_finish(ctx, VB2_BUF_STATE_ERROR);
-> +}
-> +
-> +static irqreturn_t avd_irq_handler(int irq, void *data)
-> +{
-> +	struct avd_dev *avd =3D data;
-> +	struct avd_ctx *ctx;
-> +	enum vb2_buffer_state state;
-> +	enum fw_msg_sts msg_sts;
-> +	u32 status;
-> +
-> +	status =3D readl(avd->mbox + AVD_REG_MBOX0_RETRIEVE);
-> +	writel(AVD_MBOX0_NOT_EMPTY, avd->mbox + AVD_REG_MBOX_IRQ_CLR);
-> +
-> +	msg_sts =3D FIELD_GET(FW_MSG_STS, status);
-> +	if (msg_sts =3D=3D STS_OK) {
-> +		state =3D VB2_BUF_STATE_DONE;
-> +	} else if (msg_sts =3D=3D STS_ERR_DEC) {
-> +		dev_err_ratelimited(avd->dev, "VP%02ld failed to decode",
-> +				    FIELD_GET(FW_MSG_VAL, status));
-> +		state =3D VB2_BUF_STATE_ERROR;
-> +
-> +		/*
-> +		 * Resetting now will cause an SError since nothing stops the
-> +		 * iommu from accessing the hw while its turned of.
-> +		 *
-> +		 * Only reset in the watchdog where there is a good chance
-> +		 * that nothing uses the iommu.
-> +		 */
-> +		return IRQ_HANDLED;
-> +		/* The watchdog can try again if we fail */
-> +		if (avd_reset(avd))
-> +			return IRQ_HANDLED;
-
-[Severity: Medium]
-The unconditional return IRQ_HANDLED in the STS_ERR_DEC branch leaves the
-avd_reset() check unreachable and state =3D VB2_BUF_STATE_ERROR unused.
-Because the handler returns without finishing the job or rescheduling
-ctx->watchdog_work to run sooner, every frame decode error stalls the M2M
-queue for the remainder of the 2000ms watchdog timeout.
-
-> +	} else {
-> +		dev_err(avd->dev, "Unhandled FW status: %d %#x",
-> +			msg_sts, status);
-> +		writel(0, avd->mbox + AVD_REG_MBOX_IRQ_ENABLE);
-> +		return IRQ_HANDLED;
+> +	/* include emulation byte in offset to slice header */
+> +	while (bytes_read < min_off && off < payload_len) {
+> +		if (data[off - 2] !=3D 0x00 || data[off - 1] !=3D 0x00 ||
+> +		    data[off] !=3D 0x03)
+> +			bytes_read++;
+> +		off++;
 > +	}
 > +
-> +	ctx =3D v4l2_m2m_get_curr_priv(avd->m2m_dev);
-> +	if (WARN_ON(!ctx))
-> +		return IRQ_HANDLED;
-> +
-> +	/* if the watchdog_work has run the work has already been submitted */
-> +	if (cancel_delayed_work(&ctx->watchdog_work))
-> +		avd_job_finish(ctx, state);
-> +
-> +	return IRQ_HANDLED;
-> +}
+> +	coded_in =3D h264_ctx->active_slice->addr + off;
 
-[Severity: High]
-What serializes the threaded avd_irq_handler() against avd_watchdog_func()?
+[Severity: Medium]
+Can this loop stop on a 0x03 emulation prevention byte right at the slice
+header boundary?
 
-Writing 0 to AVD_REG_MBOX_IRQ_ENABLE in avd_watchdog_func() does not wait
-for an already-running threaded IRQ handler, so avd_irq_handler() can touch
-avd->mbox while avd_reset() is resetting the hardware and cycling the IOMMU
-domain.  Further, once the worker thread starts avd_watchdog_func(), the
-pending bit on ctx->watchdog_work is already clear:
-
-kworker                           irq/mbox0
-avd_watchdog_func()
-  avd_reset(avd)
-  avd_job_finish(ctx, ...)
-    ...
-    v4l2_m2m_schedule_next_job()
-      avd_device_run()
-        ...
-        avd_submit_job()
-          schedule_delayed_work(
-            &ctx->watchdog_work)
-                                  avd_irq_handler()
-                                    ctx =3D v4l2_m2m_get_curr_priv(...)
-                                    cancel_delayed_work(&ctx->watchdog_work)
-                                      --> returns true (cancels job 2!)
-                                    avd_job_finish(ctx, state)
-
-The late IRQ from the first job cancels the newly armed watchdog for the
-second job and finishes the second job while DMA is still active.  If
-instead no second job is queued and userspace is closing the fd in
-avd_release(), avd_job_finish() in avd_watchdog_func() unblocks
-v4l2_m2m_ctx_release() and frees ctx after avd_irq_handler() has already
-fetched ctx from v4l2_m2m_get_curr_priv(), leading to a use-after-free on
-cancel_delayed_work(&ctx->watchdog_work).
+The loop terminates as soon as bytes_read reaches min_off without checking
+data[off].  If the last two RBSP bytes of the slice header are 0x00, 0x00
+and an emulation prevention byte 0x03 sits at data[off] before RBSP byte
+min_off, coded_in will point at that 0x03 byte instead of the start of slice
+data.
 
 [ ... ]
 
-> +static int avd_release(struct file *filp)
-> +{
-> +	struct avd_ctx *ctx =3D file_to_ctx(filp);
+> +	push(AVD_OP_SL_REF | AVD_OP_SL_REF_FLAG_CABAC(sl->cabac_init_idc =3D=3D=
+ 1) |
+> +		     AVD_OP_SL_REF_FLAG1(sl->cabac_init_idc =3D=3D 2) |
+> +		     AVD_OP_SL_REF_FLAG2(
+> +			     !(sl->flags &
+> +			       V4L2_H264_SLICE_FLAG_DIRECT_SPATIAL_MV_PRED)) |
+> +		     AVD_OP_SL_REF_NUM_L0(sl->num_ref_idx_l0_active_minus1) |
+> +		     AVD_OP_SL_REF_NUM_L1(sl->num_ref_idx_l1_active_minus1) |
+> +		     AVD_OP_SL_REF_SLICE_P(sl->slice_type =3D=3D
+> +					   V4L2_H264_SLICE_TYPE_P) |
+> +		     AVD_OP_SL_REF_SLICE_I(sl->slice_type =3D=3D
+> +					   V4L2_H264_SLICE_TYPE_I) |
+> +		     AVD_OP_SL_REF_SLICE_B(sl->slice_type =3D=3D
+> +					   V4L2_H264_SLICE_TYPE_B)
 > +
-> +	/*
-> +	 * Wait for any m2m job completions. This will either cancel or
-> +	 * complete the watchdog
-> +	 */
-> +	v4l2_m2m_ctx_release(ctx->fh.m2m_ctx);
-> +	v4l2_ctrl_handler_free(&ctx->ctrl_hdl);
-> +	v4l2_fh_del(&ctx->fh, filp);
-> +	v4l2_fh_exit(&ctx->fh);
-> +	avd_buf_free(ctx->dev, &ctx->inst);
-> +	avd_buf_free(ctx->dev, &ctx->histogram);
-> +	avd_buf_free(ctx->dev, &ctx->job.buf);
-> +	kfree(ctx);
+> +		     ,
+> +	     "slc_6e4_cmd_ref_type");
+> +
+> +	if (sl->slice_type =3D=3D V4L2_H264_SLICE_TYPE_B &&
+> +	    sl->ref_pic_list1[0].index < ARRAY_SIZE(decode->dpb)) {
+> +		/* bidirectional reference of previous mv */
+> +		ref =3D avd_get_ref_buf(
+> +			ctx, &dst->base.vb,
+> +			decode->dpb[sl->ref_pic_list1[0].index].reference_ts);
+> +
+> +		pusha(ref->dma.aux_start, "slc_a78_sps_tile_addr2_lsb8", 0);
+> +	}
+> +}
+
+[Severity: Medium]
+What happens when stream_slice() returns early on `off > payload_len ||
+payload_len < min_off`, or when a B-slice has
+`sl->ref_pic_list1[0].index >=3D ARRAY_SIZE(decode->dpb)`?
+
+Because stream_slice() returns void, avd_h264_run() still calls
+avd_end_segment() and avd_submit_job(), submitting an empty segment to the
+hardware instead of failing the request.  In CABAC mode,
+`sl->header_bit_size + 7` can also overflow u32 when computing min_off,
+wrapping min_off to 0 and bypassing the length check.  Finally, on a B-slice
+with `sl->ref_pic_list1[0].index >=3D ARRAY_SIZE(decode->dpb)`,
+AVD_OP_SL_REF_SLICE_B(1) is emitted without the following aux_start address
+operand that the opcode requires, faulting or hanging the decoder.
+
+[ ... ]
+
+> +static int avd_h264_validate_sps(struct avd_ctx *ctx,
+> +				 const struct v4l2_ctrl_h264_sps *sps)
+> +{
+> +	if (sps->chroma_format_idc > 2)
+> +		/* Only 4:0:0, 4:2:0 and 4:2:2 are supported */
+> +		return -EINVAL;
+> +	if (sps->bit_depth_luma_minus8 !=3D sps->bit_depth_chroma_minus8)
+> +		/* Luma and chroma bit depth mismatch */
+> +		return -EINVAL;
+> +	if (!(sps->flags & V4L2_H264_SPS_FLAG_FRAME_MBS_ONLY))
+> +		/* no interlaced support */
+> +		return -EINVAL;
 > +
 > +	return 0;
 > +}
 
 [Severity: High]
-Can avd_release() free ctx->fh.m2m_ctx and ctx while avd_watchdog_func() or
-avd_irq_handler() is still finishing a job?
+Can an SPS with dimensions larger than ctx->coded_fmt or an unsupported bit
+depth cause out-of-bounds DMA writes?
 
-v4l2_m2m_ctx_release() calls v4l2_m2m_cancel_job(), which only waits until
-TRANS_RUNNING is cleared in _v4l2_m2m_job_finish(), and avd_release() never
-calls cancel_delayed_work_sync(&ctx->watchdog_work):
+avd_h264_alloc_bufs() sizes the internal scratch DMA buffers from
+fmt_width(ctx) and 8-bit or 10-bit depth, and the capture buffers are sized
+from ctx->decoded_fmt.  However, stream_hdr() programs the hardware with
+`width =3D (sps->pic_width_in_mbs_minus1 + 1) * 16`,
+`height =3D (sps->pic_height_in_map_units_minus1 + 1) * 16`, and
+sps->bit_depth_luma_minus8 directly from V4L2_CID_STATELESS_H264_SPS.
+Without checking in avd_h264_validate_sps() that the SPS macroblock
+dimensions fit within fmt_width(ctx) and fmt_height(ctx) and that
+sps->bit_depth_luma_minus8 is 0 or 2, the hardware can DMA-write past the
+end of the scratch and capture buffers.
 
-CPU0                              kworker
-avd_release()                     avd_watchdog_func()
-  v4l2_m2m_ctx_release(m2m_ctx)     avd_job_finish(ctx, ...)
-    v4l2_m2m_cancel_job()             ...
-      wait_event(m2m_ctx->finished)   _v4l2_m2m_job_finish()
-                                        m2m_ctx->job_flags &=3D ~TRANS_RUNN=
-ING
-                                        wake_up(&m2m_ctx->finished)
-    ...
-    kfree(m2m_ctx)
-                                      v4l2_m2m_schedule_next_job(..., m2m_c=
-tx)
-                                        <-- use-after-free of m2m_ctx
-  kfree(ctx)                        ...
-                                    <-- use-after-free of ctx
+> +
+> +static void avd_h264_stop(struct avd_ctx *ctx)
+> +{
+> +	struct avd_h264_ctx *h264_ctx =3D ctx->priv;
+> +	struct avd_dev *dev =3D ctx->dev;
+> +	int i;
+> +
+> +	if (!h264_ctx)
+> +		return;
+> +
+> +	avd_buf_free(dev, &h264_ctx->bufs.above_info);
+> +	avd_buf_free(dev, &h264_ctx->bufs.lf_above_info);
+> +	avd_buf_free(dev, &h264_ctx->bufs.lf_above);
+> +	avd_buf_free(dev, &h264_ctx->bufs.ip_above);
+> +	avd_buf_free(dev, &h264_ctx->bufs.mv_above_info);
+> +
+> +	for (i =3D 0; i < h264_ctx->slice_num; i++)
+> +		avd_buf_free(dev, &h264_ctx->slices[i]);
+> +
+> +	kfree(h264_ctx->slices);
+> +	kfree(h264_ctx);
+> +
+> +	ctx->priv =3D NULL;
+> +}
 
-Closing the video device while a job times out or completes can therefore
-use m2m_ctx and ctx after they have been freed.
+[Severity: High]
+Does avd_h264_stop() leave ctx->job.segments and ctx->job.num populated
+after freeing the scratch and slice DMA buffers?
 
-[ ... ]
+If userspace queues slice(s) with V4L2_BUF_FLAG_M2M_HOLD_CAPTURE_BUF, stops
+and restarts streaming, and then queues a slice with
+`first_mb_in_slice !=3D 0`, avd_h264_run() skips avd_init_job() while
+ctx->job.segments is still non-NULL.  It then appends segments past
+ctx->job.num_alloc (writing out of bounds of ctx->job.buf.cpu) and submits
+the pre-STREAMOFF segments containing the freed DMA addresses of the
+previous stream's scratch and slice buffers.
 
-> +/* can also be derived from a version register */
-> +static const struct of_device_id avd_of_match[] =3D {
-> +	{ .compatible =3D "apple,t8103-avd", .data =3D &avd_t8103_variant },
-> +	{ .compatible =3D "apple,t6000-avd", .data =3D &avd_t6000_variant },
-> +	{ .compatible =3D "apple,t8112-avd", .data =3D &avd_t8112_variant },
-> +	{ .compatible =3D "apple,t6020-avd", .data =3D &avd_t6020_variant },
-> +	{ .compatible =3D "apple,t8122-avd", .data =3D &avd_t8122_variant },
-> +	{ .compatible =3D "apple,t8132-avd", .data =3D &avd_t8132_variant },
-> +	{ .compatible =3D "apple,t8140-avd", .data =3D &avd_t8140_variant },
-> +	{},
-> +};
+> +
+> +static int avd_h264_start(struct avd_ctx *ctx)
+> +{
+> +	struct avd_h264_ctx *h264_ctx;
+> +	struct v4l2_ctrl *ctrl;
+> +	int ret;
+> +
+> +	ctrl =3D v4l2_ctrl_find(&ctx->ctrl_hdl, V4L2_CID_STATELESS_H264_SPS);
+> +	if (!ctrl)
+> +		return -EINVAL;
+> +
+> +	ret =3D avd_h264_validate_sps(ctx, ctrl->p_cur.p_h264_sps);
+> +	if (ret)
+> +		return ret;
+> +
+> +	h264_ctx =3D kzalloc_obj(*h264_ctx, GFP_KERNEL);
+> +	if (!h264_ctx)
+> +		return -ENOMEM;
+> +
+> +	ctx->priv =3D h264_ctx;
+> +
+> +	/* assume one slice per row */
+> +	h264_ctx->alloc_slice_num =3D
+> +		ctrl->p_new.p_h264_sps->pic_height_in_map_units_minus1 + 1;
 
 [Severity: Low]
-"apple,t8132-avd" and "apple,t8140-avd" are not documented in
-Documentation/devicetree/bindings/media/apple,avd.yaml, which triggers
-checkpatch.pl UNDOCUMENTED_DT_STRING warnings and dtbs_check failures.
+Should alloc_slice_num read ctrl->p_cur.p_h264_sps instead of
+ctrl->p_new.p_h264_sps to match the committed SPS validated right above?
+ctrl->p_new is the V4L2 control scratch buffer and can hold uncommitted
+values from VIDIOC_TRY_EXT_CTRLS or staged requests.
 
 [ ... ]
 
-> +	irq =3D platform_get_irq_byname(pdev, "mbox0");
-> +	if (irq < 0)
-> +		return irq;
-> +	ret =3D devm_request_threaded_irq(&pdev->dev, irq, NULL, avd_irq_handle=
-r,
-> +					IRQF_ONESHOT, dev_name(&pdev->dev),
-> +					avd);
-> +	if (ret) {
-> +		dev_err(avd->dev, "Could not request mbox0 IRQ");
-> +		return ret;
-> +	}
-[ ... ]
-> +	res =3D platform_get_resource_byname(pdev, IORESOURCE_MEM, "code");
-> +	if (avd->fw->size > res->end - res->start) {
-> +		dev_err(avd->dev, "Firmware is to large: %#lx max %#llx",
-> +			avd->fw->size, res->end - res->start);
-> +		ret =3D -EINVAL;
-> +		goto err_rel_fw;
-> +	}
-
-[Severity: Medium]
-Should this check use resource_size(res) instead of res->end - res->start?
-
-struct resource uses inclusive bounds, so res->end - res->start is off by
-one byte.  With COMPILE_TEST enabled in Kconfig, formatting size_t
-(avd->fw->size) with %#lx and resource_size_t with %#llx also causes
--Wformat warnings on 32-bit builds (%#zx and %pa withresource_size() avoid
-that).  In addition, nothing checks that avd->fw->size is a multiple of 4
-before avd_boot() passes it to avd_memcpy_toio(), which triggers
-WARN_ON(len % 4) and truncates trailing bytes.
-
-> +
-> +	pm_runtime_set_autosuspend_delay(avd->dev, 100);
-> +	pm_runtime_use_autosuspend(avd->dev);
-> +	pm_runtime_enable(avd->dev);
-> +
-> +	ret =3D pm_runtime_resume_and_get(avd->dev);
-> +	if (ret < 0)
-> +		goto err_disable_runtime_pm;
-> +
-> +	if (avd->variant->revision > 3)
-> +		avd_version =3D readl_relaxed(avd->ctrl);
-> +	else
-> +		avd_version =3D 2 << 16;
-> +	piodma_version =3D readl_relaxed(avd->piodma + PIODMA_REG_HW_VERSION);
-> +
-> +	dev_info(avd->dev, "HW version: %d.%d PIODMA version: %d.%d",
-> +		 avd_version >> 16, avd_version & 0xffff,
-> +		 piodma_version >> 16, piodma_version & 0xffff);
-> +
-> +	pm_runtime_put(avd->dev);
-> +
-> +	ret =3D avd_v4l2_init(avd);
-> +	if (ret)
-> +		goto err_disable_runtime_pm;
-
-[Severity: Medium]
-Can an mbox0 interrupt fire during avd_probe() before avd->m2m_dev is
-initialized?
-
-devm_request_threaded_irq() enables the IRQ line before pm_runtime_enable()
-and before avd_v4l2_init() calls v4l2_m2m_init().  When
-pm_runtime_resume_and_get() runs avd_runtime_resume() -> avd_boot(), it
-enables AVD_MBOX0_NOT_EMPTY in AVD_REG_MBOX_IRQ_ENABLE and starts the CM3
-processor while avd->m2m_dev is still NULL.  If an interrupt arrives before
-v4l2_m2m_init() completes, avd_irq_handler() passes NULL to
-v4l2_m2m_get_curr_priv(avd->m2m_dev), causing a NULL pointer dereference.
-
-[ ... ]
-
-> +static void avd_remove(struct platform_device *pdev)
+> +static int avd_h264_realloc_slices(struct avd_ctx *ctx)
 > +{
-> +	struct avd_dev *avd =3D platform_get_drvdata(pdev);
-> +
-> +	pm_runtime_dont_use_autosuspend(avd->dev);
-> +	pm_runtime_disable(avd->dev);
-> +
-> +	avd_v4l2_cleanup(avd);
-> +
-> +	release_firmware(avd->fw);
-> +	iommu_domain_free(avd->empty_domain);
-> +}
-
-[Severity: Medium]
-Should avd_v4l2_cleanup(avd) be called before disabling runtime PM in
-avd_remove()?
-
-Disabling runtime PM while the video and media devices are still registered
-allows concurrent V4L2 operations or in-flight jobs to call runtime PM
-helpers after runtime PM is disabled, and does not mirror the reverse order
-of avd_probe().
-
-> +
-> +static __maybe_unused int avd_runtime_resume(struct device *dev)
-> +{
+> +	struct avd_h264_ctx *h264_ctx =3D ctx->priv;
+> +	struct avd_job *job =3D &ctx->job;
+> +	struct avd_buf tmp_buf =3D {};
+> +	size_t alloc_slice_num;
+> +	void *tmp;
 > +	int ret;
-> +	struct avd_dev *avd =3D platform_get_drvdata(to_platform_device(dev));
 > +
-> +	ret =3D avd_boot(avd);
+> +	tmp =3D h264_ctx->slices;
+> +	alloc_slice_num =3D (h264_ctx->alloc_slice_num * 3) / 2 + 1;
+> +	h264_ctx->slices =3D
+> +		kzalloc_objs(*h264_ctx->slices, alloc_slice_num, GFP_KERNEL);
+> +	if (!h264_ctx->slices)
+> +		goto err_revert_slices;
+> +
+> +	/* we could already have the correct size */
+> +	if ((alloc_slice_num + 1) * sizeof(*job->segments) < job->buf.size)
+> +		goto commit_slices;
+> +
+> +	ret =3D avd_buf_alloc(ctx->dev, &tmp_buf,
+> +			    (alloc_slice_num + 1) * sizeof(*job->segments));
 > +	if (ret)
-> +		dev_err(dev, "failed to boot");
+> +		goto err_free_slices;
+> +
+> +	job->segments =3D tmp_buf.cpu;
+> +	job->num_alloc =3D (alloc_slice_num + 1);
+
+[Severity: Low]
+When the existing job->buf is large enough and this jumps to commit_slices,
+is job->num_alloc left at its smaller value?
+
+avd_init_job() resets job->num_alloc to the initial slice count while
+retaining the larger job->buf.size, so taking the commit_slices branch on a
+later frame updates h264_ctx->alloc_slice_num without updating
+job->num_alloc, causing avd_end_segment() to fail once job->num reaches the
+old job->num_alloc.
+
+[ ... ]
+
+> +static int avd_h264_run(struct avd_ctx *ctx)
+> +{
+> +	struct avd_h264_ctx *h264_ctx =3D ctx->priv;
+> +	struct v4l2_h264_reflist_builder reflist_builder;
+> +	struct avd_h264_run run;
+> +	struct vb2_v4l2_buffer *src;
+> +	void *slice;
+> +	int ret;
+> +
+> +	avd_h264_run_preamble(ctx, &run);
+> +
+> +	src =3D v4l2_m2m_next_src_buf(ctx->fh.m2m_ctx);
+> +	slice =3D vb2_plane_vaddr(&src->vb2_buf, 0);
+> +	if (!slice) {
+> +		dev_err_ratelimited(ctx->dev->dev, "could not get slice vaddr");
+> +		ret =3D -EINVAL;
+> +		goto postamble;
+> +	}
+> +
+> +	if (ctx->job.segments &&
+> +	    h264_ctx->slice_num >=3D h264_ctx->alloc_slice_num) {
+> +		ret =3D avd_h264_realloc_slices(ctx);
+> +		if (ret)
+> +			goto postamble;
+> +	} else if (h264_ctx->slice_num >=3D h264_ctx->alloc_slice_num) {
+> +		ret =3D -EINVAL;
+> +		goto postamble;
+> +	}
+> +
+> +	h264_ctx->active_slice =3D &h264_ctx->slices[h264_ctx->slice_num];
+> +	ret =3D avd_buf_alloc(ctx->dev, h264_ctx->active_slice,
+> +			    vb2_get_plane_payload(&src->vb2_buf, 0));
+> +	if (ret)
+> +		goto postamble;
+> +
+> +	memcpy(h264_ctx->active_slice->cpu, slice,
+> +	       h264_ctx->active_slice->size);
+> +	h264_ctx->slice_num++;
+
+[Severity: Medium]
+Does incrementing h264_ctx->slice_num before validating the slice and frame
+state wedge the context after errors on held buffers?
+
+When an error occurs in avd_h264_run() on a buffer with
+V4L2_BUF_FLAG_M2M_HOLD_CAPTURE_BUF set (for example, `first_mb_in_slice !=3D
+0` when ctx->job.segments is NULL), avd_h264_done() skips resetting
+h264_ctx->slice_num because it checks only
+`!(src_buf->flags & V4L2_BUF_FLAG_M2M_HOLD_CAPTURE_BUF)` and ignores
+`result =3D=3D VB2_BUF_STATE_ERROR`.  Once h264_ctx->slice_num reaches
+h264_ctx->alloc_slice_num with ctx->job.segments still NULL, the `else if
+(h264_ctx->slice_num >=3D h264_ctx->alloc_slice_num)` branch permanently
+rejects every subsequent buffer with -EINVAL.  Similarly, starting a new
+frame (`first_mb_in_slice =3D=3D 0`) after an unsubmitted multi-slice frame
+resets ctx->job.num in avd_init_job() without resetting h264_ctx->slice_num.
+
+> +
+> +	/* Build the P/B{0,1} ref lists. */
+> +	v4l2_h264_init_reflist_builder(&reflist_builder, run.decode_params,
+> +				       run.sps, run.decode_params->dpb);
+> +
+> +	run.num_valid =3D reflist_builder.num_valid;
+> +	run.cur_poc =3D reflist_builder.cur_pic_order_count;
+> +
+> +	v4l2_h264_build_p_ref_list(&reflist_builder, h264_ctx->reflists.p);
+> +	v4l2_h264_build_b_ref_lists(&reflist_builder, h264_ctx->reflists.b0,
+> +				    h264_ctx->reflists.b1);
+
+[Severity: Low]
+h264_ctx->reflists is populated on every slice here, but it is never read
+anywhere in the driver because stream_slice() uses sl->ref_pic_list0 and
+sl->ref_pic_list1 directly.  Can h264_ctx->reflists and the
+v4l2_h264_build_{p,b}_ref_list*() calls be dropped, and
+v4l2_h264_init_reflist_builder() moved under is_new_frame()?
+
+[ ... ]
+
+> +	ret =3D avd_submit_job(ctx);
+> +
+> +postamble:
+> +	avd_run_postamble(ctx, &run.base);
 > +	return ret;
 > +}
-> +
-> +static __maybe_unused int avd_runtime_suspend(struct device *dev)
-> +{
-> +	struct avd_dev *avd =3D platform_get_drvdata(to_platform_device(dev));
-> +
-> +	avd_shutdown(avd);
-> +	return 0;
-> +}
-> +
-> +static const struct dev_pm_ops avd_pm_ops =3D {
-> +	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend,
-> +				pm_runtime_force_resume)
-> +	SET_RUNTIME_PM_OPS(avd_runtime_suspend, avd_runtime_resume, NULL)
-> +};
 
 [Severity: Medium]
-When CONFIG_PM is disabled (for example under COMPILE_TEST),
-SET_RUNTIME_PM_OPS drops avd_runtime_suspend(), leaving avd_shutdown()
-unreferenced and causing a -Wunused-function warning.  Using
-SYSTEM_SLEEP_PM_OPS() and RUNTIME_PM_OPS() (and removing __maybe_unused)
-lets the compiler dead-code eliminate avd_shutdown() cleanly alongside
-pm_ptr(&avd_pm_ops).
+Can the decode completion interrupt race with avd_run_postamble() after
+avd_submit_job() kicks the hardware?
 
-> diff --git a/drivers/media/platform/apple/avd/avd-v4l2.c b/drivers/media/=
-platform/apple/avd/avd-v4l2.c
-> new file mode 100644
-> index 0000000000000..5b085fb047d84
-> --- /dev/null
-> +++ b/drivers/media/platform/apple/avd/avd-v4l2.c
-[ ... ]
-> +static void avd_fill_decoded_pixfmt(struct avd_ctx *ctx,
-> +				    struct v4l2_pix_format_mplane *pix_mp)
+CPU0                                  CPU1 (threaded IRQ)
+avd_h264_run()
+  avd_submit_job(ctx)
+    writel(..., AVD_REG_MBOX1_SUBMIT)
+                                      avd_irq_handler()
+                                        avd_job_finish()
+                                          ...
+                                            vb2_buffer_done(&src->vb2_buf, =
+...)
+                                              media_request_object_unbind()
+                                                req_obj->req =3D NULL
+  avd_run_postamble(ctx, &run.base)
+    src_req =3D src->vb2_buf.req_obj.req
+    if (src_req)                      <-- NULL, request never completed
+      v4l2_ctrl_request_complete(...)
+
+If the IRQ handler finishes the job before avd_run_postamble() runs,
+vb2_buffer_done() unbinds src->vb2_buf.req_obj and clears req_obj.req to
+NULL, so v4l2_ctrl_request_complete() is skipped and userspace polling on
+the media_request fd hangs.  Calling avd_run_postamble() before
+avd_submit_job() avoids this race.
+
+> +
+> +static void avd_h264_done(struct avd_ctx *ctx, struct vb2_v4l2_buffer *s=
+rc_buf,
+> +			  struct vb2_v4l2_buffer *dst_buf,
+> +			  enum vb2_buffer_state result)
 > +{
-> +	struct avd_comp comp =3D {};
-> +	u32 sizeimage =3D 0;
+> +	struct avd_dev *avd =3D ctx->dev;
+> +	struct avd_h264_ctx *h264_ctx =3D ctx->priv;
+> +	int i;
 > +
-> +	v4l2_fill_pixfmt_mp(pix_mp, pix_mp->pixelformat, pix_mp->width,
-> +			    pix_mp->height);
-> +	sizeimage =3D pix_mp->plane_fmt[0].sizeimage;
-> +
-> +	if (is_interchange(pix_mp->pixelformat))
-> +		sizeimage =3D 0;
-> +	else
-> +		sizeimage =3D ALIGN(sizeimage, AVD_ALIGN);
-> +
-> +	fill_comp(&comp, ctx->image_fmt, pix_mp->width, pix_mp->height);
-> +	sizeimage +=3D ALIGN(comp.size, AVD_ALIGN);
-> +
-> +	if (ctx->coded_fmt_desc->ops->aux_buf_size)
-> +		sizeimage +=3D
-> +			ALIGN(ctx->coded_fmt_desc->ops->aux_buf_size(ctx,
-> +								     pix_mp),
-> +			      AVD_ALIGN);
-> +
-> +	pix_mp->plane_fmt[0].sizeimage =3D sizeimage;
+> +	if (!(src_buf->flags & V4L2_BUF_FLAG_M2M_HOLD_CAPTURE_BUF)) {
+> +		for (i =3D 0; i < h264_ctx->slice_num; i++)
+> +			avd_buf_free(avd, &h264_ctx->slices[i]);
+> +		h264_ctx->slice_num =3D 0;
+> +		ctx->job.segments =3D NULL;
+> +	}
 > +}
-[ ... ]
-> +static int avd_buf_prepare(struct vb2_buffer *vb)
-> +{
-[ ... ]
-> +		if (!is_interchange(f->fmt.pix_mp.pixelformat)) {
-> +			size_t aux_size =3D 0;
-> +
-> +			if (ctx->coded_fmt_desc->ops->aux_buf_size)
-> +				aux_size =3D
-> +					ALIGN(ctx->coded_fmt_desc->ops->aux_buf_size(ctx, &f->fmt.pix_mp),
-> +					      AVD_ALIGN);
-> +
-> +			buf->dma.comp_start +=3D
-> +				ALIGN(f->fmt.pix_mp.plane_fmt[0].sizeimage,
-> +				      AVD_ALIGN) - (buf->comp.size + aux_size);
-> +		}
 
-[Severity: High]
-Does subtracting unaligned buf->comp.size here misalign buf->dma.comp_start?
+[Severity: Medium]
+Does freeing every slice buffer in avd_h264_done() force a
+dma_alloc_coherent() and dma_free_coherent() (with DART IOMMU map/unmap and
+IOTLB flush) on every slice of every frame?
 
-avd_fill_decoded_pixfmt() reserves ALIGN(comp.size, AVD_ALIGN) bytes for
-the compressed section, whereas calc_tile_meta() only aligns the individual
-tile and metadata components in comp.size to 16 bytes (for example, at
-128x128 8-bit 4:2:0, comp.size is 0x6280, which is not 256-byte aligned).
-Subtracting unaligned buf->comp.size instead of ALIGN(buf->comp.size,
-AVD_ALIGN) leaves buf->dma.comp_start misaligned; on IAS36 variants,
-push_comp_ias36() right-shifts (dec->dma.comp_start + dec->comp.offsets[i])
-by 7, truncating the lower 7 bits and shifting the compressed buffer DMA
-writes into the preceding decompressed UV plane.
-
-Also, in avd-drv.c, v4l2_format_info_bpp() computes:
-
-  8 * info->bpp[plane] / info->bpp_div[plane]
-
-For plane 1 of 10-bit V4L2_PIX_FMT_APPLE_AX03 and V4L2_PIX_FMT_APPLE_AX23
-(bpp[1] =3D 8, bpp_div[1] =3D 3), integer division yields 8 * 8 / 3 =3D 21 =
-bits
-per UV pixel instead of 20, inflating the UV tile size in calc_tile_meta()
-from 640 bytes to 672 bytes.
+avd_buf_alloc() already reuses an existing allocation when `buf->cpu && size
+<=3D buf->size`, but avd_h264_done() frees all h264_ctx->slices[i] buffers
+after each frame because stream_slice() uses h264_ctx->active_slice->size as
+the slice payload length.  Also, stream_slice() scans for emulation
+prevention bytes byte-by-byte through the non-cacheable
+h264_ctx->active_slice->cpu coherent mapping instead of scanning the
+cacheable vb2_plane_vaddr() buffer before copying.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128-avd-v4-0-3=
-5ad7d52c842@icloud.com?part=3D6
+5ad7d52c842@icloud.com?part=3D7
