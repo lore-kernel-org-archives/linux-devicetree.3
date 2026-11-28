@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795907778;
-	b=LOqreVQ2xtNvewn4a5dgsCZkcFJa6x8ttvlXXU7za/5YfnUtMsnjqF6MpeF6VpP7dqHl
-	 p860kLH5f+0Gk/CEvLQLnI9ULw1D/BUPll/RMxJHwCfPkJnkeV3iOZ9cCBckqGb2zpQ/n
-	 TW6ChjrvgGAWIl5SHrF75AuOIRAyLjaOJxqb2mjjT9PPe9NO1lvD9aGvLzrJ6pUXWKF7y
-	 wBez2402cb9/uzkYduRkbVSURK33Rhzbri0jiYnb+enUpKJgkQcK1IBM8+f2RNxjgOIu2
-	 UT4/qQxC/uj+t5LI0VPmHCK+JXP/K+usrui3jCN704IX7q1IjP88i+hHlU40Ed0FE/Q==
+	t=1795908172;
+	b=tXyhiVHFdT9UzW98Mwn2Hdcc6lTgJGeGcLgjwBqNuXZhQWOsuULKtGIAFsKNjHZyhhxq
+	 lBKvKekYjJyyFYIjT5F2LA2iT6EQWQXmy8a7QOMO6yNcyXhWL+CGDFUFIvZoSIRozwT45
+	 01wdpJj46nSfxNEEXgaa4+2A/Qa8ycApSPZY51Ds+1vs/giCMLWPPGLMZhcjtdyIwOWsn
+	 1iDDkCx0MN7EIAQbqDaKYM+E3dni3+usLnxIhYJRjCRoTVliYRnWYinpR3eiJTZmrp1eO
+	 lz/2iqvbl9k+kCOBIgMdXP98QfGBBLYFse3+eTdXbg2fUPHX6wFJq87Q9in5m/4nZPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795907778;
-	h=DMARC-Filter:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=eKRbt1nHVsbaZfSgDjvBYzsvqAewoyVfPWsUeJzM1n8=;
-	b=sXG2VH4wyCcRapzr3zxHWqTPcufrkeBDbATj4swqsyyXlnwfsHWgxFRqHH5OUjf0d/ME
-	 FonXOEkLpa+9/Byd5mgSzrNDncWdi0hdbfF0SNiqkqHxKmZGJyz6XYZ8gZujR5Dp0OnxR
-	 awIQeQAXQP7sVJRwTevl+Asm7balf+WhjzQJIH6LzMbmDZotRcxlkmEpUeLDmnSeE8Y9J
-	 rvM0yGjnloJXDlKGoeWmKTI8LqdlvpDNbKat8bWYtt0aimbzgDin3bZ0xKRW/U7bxqIQJ
-	 HsILE+Uz8/TrB/3gcg7mXdMHE6bs+8w1RyDbOYuUjKf4AqKUkIHCfM+aV3oCHJ7OX+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795908172;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Z8s6FAMjf+3MDPH4sjOUP4euRbNjehkQhdLuErWU8Ic=;
+	b=pCyAvUaxpAfjruMrej37cuThY4vYXeNBb5aHJOlNTF0tYevN6aJIbvJgB3asw6H9ymeh
+	 qb1kYVyYLGHsFoK0YxuJPI4VH353sn3mLUMRnof0TCUDAEljg9hjLb1yalG+fNS+daRhf
+	 k97FAZwGbtmLJQhw/TdFiup+1cj8UsJzyxYpEsGuPwHvjLuVvaPcM0fzKHIUhXvFeEmLs
+	 2rgoB0Qmi9sn1o5x9pX3CEjvDzlSno4tVWEf7ssoZLf6cdw2LUff2XZY4gXJ0/MQUa/vy
+	 5WsVkXj6iYs4EEGXtgWLmwfX1PV37KavDLlabMpyfMGv3lLLGDtcurEl1yTkLLQTt3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=FvG3a+8b;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHABv2Me;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55DD9606A31C;
-	Sat, 28 Nov 2026 23:16:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55DD9606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 154C2606A31C
+	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 23:22:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=FvG3a+8b
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Subject:To:From:Reply-To:Cc:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=eKRbt1nHVsbaZfSgDjvBYzsvqAewoyVfPWsUeJzM1n8=; t=1795907778; x=1797117378; 
-	b=FvG3a+8bVuxIyudRY9pMwWoLD4bWX2En3NoqPdBkNqbFHBx0GR9ilxprvmlzOCWVpuQx8AnCriz
-	5Rp2czhNtha2yjPf8V+EGSSD2EEj6J7197WyfireJeng6cwUz76iwCVH89nmj8bhZw4wtMNIbqgze
-	/i1qf2fboChcbcDbPTGf7ktjn8pR0XrjPRp4iPYzZWtAuhRiPyYsFF9UFxGzeUnShe0thesMYWcok
-	QhMyAk0wKTnirHiDirIj81CTQmH9oOve0hsINTM5D2q/Ls2mVUfEfeQESpV2pfBIbVarfDKchK4w0
-	rNMajRm72qTkZzOPZBK+ZrvWuq2Urgk+V3VA==;
-From: Andreas Kemnade <andreas@kemnade.info>
-To: aaro.koskinen@iki.fi,
-	andreas@kemnade.info,
-	khilman@baylibre.com,
-	rogerq@kernel.org,
-	tony@atomide.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	linux-omap@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH] ARM: dts: ti/omap: omap4-epson-embt2ws: Add temperature sensor
-Date: Sun, 29 Nov 2026 00:15:52 +0100
-Message-ID: <20261128231552.2067233-1-andreas@kemnade.info>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHABv2Me
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D9061F000C1;
+	Sat, 28 Nov 2026 23:22:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795908171;
+	bh=Z8s6FAMjf+3MDPH4sjOUP4euRbNjehkQhdLuErWU8Ic=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EHABv2MeR9dZ4H0XVHdJTWBB4KqRxG7O39tX7F4xQPgfpYu/bWz6whdiXU5xri51p
+	 ZDaIDm2i2ETdY4J24K2vZ0HXWrZW5CK6ibJPLBftM6k8kLqfccoP4om5uIsiDQIVnx
+	 ZAbtBFG1fBE79niQdr05MF/H7G0O9pf0iu+0iaN5hLXjWzfuj/t5D5qXGtZ+18eV+1
+	 r6m552G+CXQ/QQ+Qkqo8diqGnr9NI7vQVhnGp4PPF+XUcp6PlZ2x1/yGwcWQil/AAl
+	 NTYLkGPHTuf7MLPZy/tHXqhQ1tYUjwCFP/Kx8Iw98ZyypLKJHh5i/NSaMQnQMwh48h
+	 T/uKAOC8pq7RA==
+Message-ID: <sashiko-outbox-239141@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ARM: dts: ti/omap: omap4-epson-embt2ws: Add temperature
+ sensor
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andreas Kemnade" <andreas@kemnade.info>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261128231552.2067233-1-andreas@kemnade.info>
+References: <20261128231552.2067233-1-andreas@kemnade.info>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 28 Nov 2026 23:22:51 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,34 +59,46 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The Jorjin SOM on that board has a temperature sensor.
-Type indentified by looking at default values and register width.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ARM: dts: omap4-epson-embt2ws: non-standard node name and
+  property order
+--
 
-Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
----
- arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts | 6 ++++++
- 1 file changed, 6 insertions(+)
+commit c96c04e3b7e272bcddbd33bdb194e678124b0be6
+Author: Andreas Kemnade <andreas@kemnade.info>
 
-diff --git a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-index d51913620f06b..ee385423c7b76 100644
---- a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-@@ -413,6 +413,12 @@ tlv320aic3x: codec@18 {
- 		reset-gpios = <&gpio2 23 GPIO_ACTIVE_LOW>;
- 	};
- 
-+	sensor@48 {
-+		compatible = "ti,tmp102";
-+		label = "som";
-+		reg = <0x48>;
-+	};
-+
- 	mpu9150: imu@68 {
- 		compatible = "invensense,mpu9150";
- 		reg = <0x68>;
--- 
-2.47.3
+ARM: dts: ti/omap: omap4-epson-embt2ws: Add temperature sensor
 
+This commit adds a TI TMP102 temperature sensor node on the i2c4 bus for
+the Jorjin SOM on the EpsonMoverio BT-200 board.
+
+> diff --git a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts b/arch/arm=
+/boot/dts/ti/omap/omap4-epson-embt2ws.dts
+> index d51913620f06b..ee385423c7b76 100644
+> --- a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
+> +++ b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
+> @@ -413,6 +413,12 @@ tlv320aic3x: codec@18 {
+>  		reset-gpios =3D <&gpio2 23 GPIO_ACTIVE_LOW>;
+>  	};
+> =20
+> +	sensor@48 {
+> +		compatible =3D "ti,tmp102";
+> +		label =3D "som";
+> +		reg =3D <0x48>;
+> +	};
+> +
+>  	mpu9150: imu@68 {
+>  		compatible =3D "invensense,mpu9150";
+>  		reg =3D <0x68>;
+
+[Severity: Low]
+This isn't a bug, but per the Devicetree generic node naming guidelines
+and Documentation/devicetree/bindings/dts-coding-style.rst, should this
+node be named temperature-sensor@48 with reg placed immediately after
+compatible (before label)?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128231552.2067=
+233-1-andreas@kemnade.info?part=3D1
