@@ -1,60 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.87.84
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903017;
-	b=ZM17Qy3Er0DLh7aTThOxrco1X38uTGI+zAeE8TWEO/7Bj95/BjBl9pYBoUubIoyWQ/nD
-	 hiK2KZgWaYwPTVMt/a8kCMy5vkazzFWFPiUEZNbDWtitAfuN87sKSyNhT5pAQlW7hnyEL
-	 W5rG0gWGGUCD23qODBlAYuSG4PWREOXSNPBz1vG9sJ4YZmd/r1WDhV+DTpCbpN9drpx4D
-	 ISIWPr6C1KUMH/ihncYjEp8uT8xFfwWYgine5+vpASdc6872DWdFbMyRsEcL7IwXp8K2n
-	 E3ciQEN9/Vg2Qr/pKleSL+LrBKfxGrykOqZir9NXS/4q693M7w7zJuXyDyYKl6KdQzQ==
+	t=1795903357;
+	b=hKQqAP9fa7o5ZhQfJyMBD/gqMM2n0uQ2q59Qh4LuyXoc8NO4rIzgAz58o353fQB7SfsY
+	 hZ65bMm5sx+PgOxqm3aFO3k0PsH5DUIT44UFFR3OHOTVTDD48eKX/ShRGg5LOlXkTwSNx
+	 4/rrakQzHZoDf6uvmOOCWYdrDDjthiZVHoEkTF/iPKDpPp67KFNKIsZavApVi8Byyl6w2
+	 NR0r+1g5QHHqzz4BydrS/rC1+WCHwNwP5mfTU5k9Uf8CZyPS/V1JrvUr0Z2qEt4NRhDSW
+	 3NzsIGlMp/IbylffSUN8Ne98yaomh9IxOdiN6Lm7wgpA4vAV5yCghPNGgnTT+t45xQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903017;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=LxHom6lURsuYIYMuOMNAt66ry7f5BovRrQbeohPj8zc=;
-	b=IOnKVjGNbpGJrBhOuk0JWukogulUSfyWDwFu443tdOCJflu61MKVwKpHybjwfDWHYecA
-	 kWNIxD61F42GZZ1eamcN++SPW5Q5X4w5kIH0ZnWnkvx8junv/Qubp2xlsSaoc7Jrz1/+3
-	 dgNTOfjUx5R+TMm5GCRykPk5TBzRCBp8sk+X9NM7lBAI/qQcRFTnyUlZ1DCvGGnhRTzd2
-	 YaOJ0br42XYnoHTOcp3DPc2kWmlfRhq5S9FqXiFrqpU8W/Ta1mVfqdjPL8caAexm4+xH+
-	 mKR8Lj/QMPbcdb41dT2Nye8N/764ouHB67z61sLQoIRdlYpprU8vCbE4X/TZNCPC61Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903357;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:X-JNJ:
+	 X-Apple-Category-Label;
+	bh=C55kFjvkcv2uK3KDohjD3OZtHWpTzju7Qi/q4RA3e0Y=;
+	b=e6ZjVKaDxsaXRg7qkuUcK3LPpWdVQrCWVDvAA6yRx2kvtXg8C8Z+Pci+YIQ4NHA5mywh
+	 R9UsVieNCfOMOr1yvUZA6DczHsrE/V3beyjOa0cHyLYgZ3ZVCOQph9LhBQMPTf6SvgkaO
+	 0Ea5Z5xEVB3tGm7q0BKl8XJ3CjP9scTslhY/MwWNZRdSf70Z1W5ZAdImj4tsoHJMmdWIN
+	 fBEu6EKbjwDC4kwEzrHR4JnCnrX/yuYixcDw+YEBGqOubBtiJCi5t4UhLlgL10GHTaZhu
+	 yzzL0V4Qc6XVso0I7ob7jv/zBVjBbPmmKsQ6KbzkJ5ctSJK/PEgEYCYMgoI7v0UCpnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbJ2OT05;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=wHfHuW2D;
+	arc=none smtp.remote-ip=57.103.87.84
+Received: from outbound.qs.icloud.com (qs-2001i-snip4-1.eps.apple.com [57.103.87.84])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B775606A337;
-	Sat, 28 Nov 2026 21:56:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F915606A321
+	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:02:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F915606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbJ2OT05
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79C721F00926;
-	Sat, 28 Nov 2026 21:56:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795903016;
-	bh=LxHom6lURsuYIYMuOMNAt66ry7f5BovRrQbeohPj8zc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FbJ2OT05pcFZxonVtMqIPyDJpgwgQwaRpj2K6RiY5lbe8ww/gJhEsW0hzOKCowoAH
-	 WBluBc4deFHhc2sS5YK7VHFId3X4ZsgUGV2hs+2RFBL2728dk0rhnyArnALny+9axL
-	 LuZjdZ2AaR8/IX82gsYQbkvO2aBdmgIhduCFBSvq+ZMGEc5+Wliymzkr7LgyS1bIf4
-	 NyFtNIOw6I+wbhVYl8LXpCyhlLYbwQxr3MApEzh6hCo7LK9oS7xXASzivkTUkqXiok
-	 6vwC2qDWZkeWKTlJAP6IpQbR/Uq2JJzDwUbc6CbXlUEIta9Xf1+Nk28QjeQfzMWXxJ
-	 YS1PXjJGSUFdw==
-Received: by venus (Postfix, from userid 1000)
-	id EC34818004A; Sat, 28 Nov 2026 22:56:54 +0100 (CET)
-Date: Sat, 28 Nov 2026 22:56:54 +0100
-From: Sebastian Reichel <sre@kernel.org>
-To: Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-pm@vger.kernel.org, 
-	"Rob Herring (Arm)" <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH v1 1/1] dt-bindings: power: supply: maxim,max8903:
- Document MAX8922L and RT9524
-Message-ID: <awtODF0eJU2Ri7ge@venus>
-References: <20260930072450.61836-1-clamor95@gmail.com>
- <20260930072450.61836-2-clamor95@gmail.com>
- <179305276926.4032096.5720095014424223708.robh@kernel.org>
- <CAPVz0n3-63X8fQbohNERGJMdytfpqRGSOPOMoNRpWxgmMaMrUw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=wHfHuW2D
+Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPS id 6C39718001EB;
+	Sat, 28 Nov 2026 22:02:32 +0000 (UTC)
+X-ICL-RepId: 01a2242e-6e32-7a1a-a6d9-b88eb83dbcb5
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1795903355; x=1827439355; bh=C55kFjvkcv2uK3KDohjD3OZtHWpTzju7Qi/q4RA3e0Y=; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme; b=wHfHuW2DfZRD3w2evU5P1phQ1XGxTvba4qyGzqbOpukRIBw2mJWS923D+pUtvV/JZuRLA2FuIADACtFqRfDBXBgrTQAsNXIAFYh4a/QDo/JdeoXoEzQz8GHCMC/h/+o4rj2lAMVBOhuNECPp8otFTRxf11Xo7BNciM4naDdVNXtRFqEJwOBf//XSluFdjaLg8eSWp0jbFoGBW7looQduWy1xxOIBkVggYVe66UOfE6oL9Iyc7mOldWL4G1tAU225hSHncnd8g0txsZozBfp2Hts3ECqDVTswHeGi/ZBsvrbU/wkmvDWoptIK8O2fCbFjr7qncFV29mnW1dETxSldCA==
+Received: from [127.0.0.1] (unknown [17.57.155.37])
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPSA id 3553B180022E;
+	Sat, 28 Nov 2026 22:02:30 +0000 (UTC)
+From: Sofus Forstreuter <sofus.c@icloud.com>
+Date: Sat, 28 Nov 2026 23:02:20 +0100
+Subject: [PATCH v4 01/17] dt-bindings: media: add apple,avd
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,36 +56,212 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPVz0n3-63X8fQbohNERGJMdytfpqRGSOPOMoNRpWxgmMaMrUw@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261128-avd-v4-1-35ad7d52c842@icloud.com>
+References: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
+In-Reply-To: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
+To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+ Neal Gompa <neal@gompa.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Sofus Forstreuter <sofus.c@icloud.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Heiko Stuebner <heiko@sntech.de>
+Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX6uP7n2ljpJJQ
+ Mi+QbMtzNT92X0uJBQ93gUcz2fsa9Vyg7BuTBRQkRt3+hOZHhDAqFEHnbnVxQTo5TS59fEh7Ym3
+ Py50OoJwu6KcG6RLZf4pdlspzGdyTRw=
+X-Proofpoint-GUID: TBulYud36mj-e66NVFIG-abqdDsDkNVW
+X-Authority-Info-Out: v=2.4 cv=IuGL47/g c=1 sm=1 tr=0 ts=6b0b4f7a
+ cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
+ a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
+ a=x7bEGLp0ZPQA:10 a=kLM9Tyy99jAA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=AZoGnDOZhPiq548KR6q9:22 a=S9oidJ0X30WSrBQ5NySO:22 a=gEfo2CItAAAA:8
+ a=EUspDBNiAAAA:8 a=v3ZZPjhaAAAA:8 a=WCOQ0BZNcKcpk45iT-AA:9 a=QEXdDO2ut3YA:10
+ a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-ORIG-GUID: TBulYud36mj-e66NVFIG-abqdDsDkNVW
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX6iY02FmU+WbB
+ S5j5Vuo950XRJ9uSZVf3W/3yeMVEtPD02g0RU/e1W5CJL3K57gaqH5gdEYnmml5qNxDuEJL7obD
+ Zx0oBRtwIobHnL3KkCNhvzQVJ7bXhHI7sYQSvjaGbPSjw+XgzilRtjPOEhVkouqyv662APWzWHy
+ Y8trWCVny3vNIXk20NW0UQNsn5EXVVHBHUlIBA2L2XuH4Ksdc/JF25KHHwtiajUzUKcqYjcOeaz
+ I5OERlbBdFyRzkYRx/qW5EoDNWKyL7KQ07KuBzAzh2uSvk2Ez0avH8TBbGDsap1tknzE6hX26fS
+ PTppqGgTr4SToM3Ylsbz1krkNJ7vU02xEYiFRfBEi8HSXJdIwbVTiuOMpIns88=
+X-JNJ: AAAAAAABvDUfbULxnG5z4F+/I6Jeh9LdgwQmQzeRfzait5GBcdB7qYEpUB9NC8XS1DoFBh
+ HNFRVCwhUfoobx3qooJJnZmyUF16X5Zczu/VAuJrw1BRPU/4c3XBmWZqsQJ+A8MRDQl6z7
+ KrQ2dmDu+xPEFf4KPwGyTXqjRQuJKbalGdD/wAevqP+P0gubbHTBysRzoLPufFfEVzlNUX
+ 8W6WvMKEnhjGvt1bV5F+yLuSMejCkM94QSpGKxgP3+GGu9wGAQojTXZHNNNxJAdtuFDsIr
+ c2Nsx5s83LNiiMkHOxpjS5d7mRpSZGXaAa4EUft8HKxPfRyLmzyGjPL8Hz62vHaaG1SIo/
+ QCGL2iFTv9g04NdYgsCG54jGDwROOIuyNcwiCqBzLhmsmvD7FiZd2YM6ecHOcGwjDh9v7a
+ o4Lwi2Yxw3dZCXXy9+Y9pphdSgXDQ2Wb+3WYsyL1RtNp7+evfNYkTRnCSZgEkWcFNwhRe/
+ xctr/i7TagHlvDG88RWDBy3wIArfHQOKjrW6jamiqCQHs5Q3fLskwxkhCdPuUf6TWFRtqM
+ ulQ8Obg0JA9EtJTB1elyATg9FArtWoUn+5KQRFTqLx1c3iU7puZ57VMOQFQLbCMd5pHSsM
+ F7Rct6F0TU8QT5eo0PWVxYAgKPu7yO2s9MhJKw1UTsWl5LlMJJEYhcEbRtgtuDexKDwYck
+ Hs304RmpnXLiwFZCFkxVXMKtjH/GHZ3PavGiy6CORNSG1fYl736jyZYDuEnr2aMBx7apxu
+ cdhD+LzLFnwgYxVErXhJlbgpiRzYKWlhx+DBcpgLJGQ6wgM+w+IT8G0HwYYs01ooMxJrCG
+ ncXckMtPIW6mycY/FaQ4gXcT7jEp3asQCcvdtbbyZw/UwzipWG+DOszvUW0dgNi5AQNwEE
+ 99Hwh1FUIHr82VEviI9h0gg6sXxZNmM/4P2bgy7fwXq0trS/LxpCXG6BFpBbW1
+X-Apple-Category-Label: ODA4MzgyMTIwOiRjYXRlZ29yeSRfUGVyc29uYWws
 
-Hi,
+Document the Apple Video Decoder. A hardware video decoder present on
+Apple hardware.
 
-On Sun, Nov 22, 2026 at 09:33:36AM +0200, Svyatoslav Ryhel wrote:
-> вт, 27 жовт. 2026 р. о 00:12 Rob Herring (Arm) <robh@kernel.org> пише:
-> >
-> >
-> > On Wed, 30 Sep 2026 10:24:50 +0300, Svyatoslav Ryhel wrote:
-> > > Document MAX8922L and RT9524, which use a similar charging control pattern
-> > > to the MAX8903. The MAX8903 is set as a fallback for both chips. No driver
-> > > changes are required.
-> > >
-> > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> > > ---
-> > >  .../bindings/power/supply/maxim,max8903.yaml           | 10 +++++++++-
-> > >  1 file changed, 9 insertions(+), 1 deletion(-)
-> > >
-> >
-> > Acked-by: Rob Herring (Arm) <robh@kernel.org>
-> >
-> 
-> Hello Sebastian! May you please pick this change, it is schema
-> adjustment only and Rob Acked it. Thank you.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Neal Gompa <neal@gompa.dev>
+Signed-off-by: Sofus Forstreuter <sofus.c@icloud.com>
+---
+ .../devicetree/bindings/media/apple,avd.yaml       | 127 +++++++++++++++++++++
+ MAINTAINERS                                        |   1 +
+ 2 files changed, 128 insertions(+)
 
-https://lore.kernel.org/linux-pm/179418737983.1255445.14225085624677725079.b4-ty@b4/
+diff --git a/Documentation/devicetree/bindings/media/apple,avd.yaml b/Documentation/devicetree/bindings/media/apple,avd.yaml
+new file mode 100644
+index 000000000000..108b4971914a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/apple,avd.yaml
+@@ -0,0 +1,127 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/apple,avd.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Apple Video Decoder (AVD)
++
++description: |
++  AVD is a stateless video decode IP block present on Apple devices.
++  Notably it includes an ARM Cortex-M3 and associated DMA controller.
++  AVD is capable of decoding H264, H265, VP9 and AV1 on newer SoCs.
++
++  The IP does not change much, with changes being mostly the CM3 having more
++  memory and interrupts.
++
++maintainers:
++  - Sofus Forstreuter <sofus.c@icloud.com>
++
++properties:
++  compatible:
++    oneOf:
++      - items:
++          - enum:
++              - apple,t6030-avd
++              - apple,t6031-avd
++          - const: apple,t8122-avd
++      - enum:
++          - apple,t6000-avd
++          - apple,t6020-avd
++          - apple,t8103-avd
++          - apple,t8112-avd
++          - apple,t8122-avd
++
++  reg:
++    items:
++      - description: DMA control
++      - description: Cortex-M3 code (unsigned)
++      - description: Cortex-M3 sram
++      - description: Mailbox
++      - description: Video decode control
++
++  reg-names:
++    items:
++      - const: piodma
++      - const: code
++      - const: sram
++      - const: mbox
++      - const: ctrl
++
++  iommus:
++    items:
++      - description: Decode related
++      - description: DMA controller
++
++  power-domains:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++  interrupts:
++    items:
++      - description: mailbox 0
++      - description: mailbox 1
++      - description: mailbox 2
++      - description: mailbox 3
++      - description: flag 0
++      - description: flag 1
++      - description: DMA status
++    description: |
++      Notably there are no decode related interrupts. All decode related
++      interrupts are sent to the CM3.
++
++  interrupt-names:
++    items:
++      - const: mbox0
++      - const: mbox1
++      - const: mbox2
++      - const: mbox3
++      - const: flag0
++      - const: flag1
++      - const: piodma
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - reg-names
++  - iommus
++  - power-domains
++  - resets
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/apple-aic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        video-codec@289070000 {
++            compatible = "apple,t8122-avd";
++            reg = <0x2 0x89070000 0x0 0x4000>,
++                  <0x2 0x89080000 0x0 0x10000>,
++                  <0x2 0x89092000 0x0 0x14000>,
++                  <0x2 0x890a4000 0x0 0x4000>,
++                  <0x2 0x89100000 0x0 0x10000>;
++            reg-names = "piodma", "code", "sram", "mbox", "ctrl";
++            interrupt-parent = <&aic>;
++            interrupts = <AIC_IRQ 679 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 680 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 681 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 682 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 683 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 684 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 685 IRQ_TYPE_LEVEL_HIGH>;
++            interrupt-names = "mbox0", "mbox1", "mbox2", "mbox3",
++                              "flag0", "flag1", "piodma";
++            power-domains = <&ps_avd_sys>;
++            resets = <&ps_avd_sys>;
++            iommus = <&avd_dart 0>, <&avd_dart 1>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index f72ce07a4e38..5dd197078130 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2736,6 +2736,7 @@ F:	Documentation/devicetree/bindings/iommu/apple,dart.yaml
+ F:	Documentation/devicetree/bindings/iommu/apple,sart.yaml
+ F:	Documentation/devicetree/bindings/leds/backlight/apple,dwi-bl.yaml
+ F:	Documentation/devicetree/bindings/mailbox/apple,mailbox.yaml
++F:	Documentation/devicetree/bindings/media/apple,avd.yaml
+ F:	Documentation/devicetree/bindings/mfd/apple,smc.yaml
+ F:	Documentation/devicetree/bindings/net/bluetooth/brcm,bcm4377-bluetooth.yaml
+ F:	Documentation/devicetree/bindings/nvme/apple,nvme-ans.yaml
 
-Greetings,
+-- 
+2.56.0
 
--- Sebastian
