@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903703;
-	b=OZQ0qkAsMkR5TUnZZ88dRwXBBoD924OyaH6N+rjzNRLPQwPQD4LJ10qPUzG2alBSsnKo
-	 znsZqrfgqU4I24j4f7qRo3s21nbnIKkEWkGTJA9avAFfndf4yPvgjqxOVmsMgAL0n/9bm
-	 BhRQRH8EJHhtdxgnBg7JxFO9rjA8hwDYNJD8vd/aeRlUmsBRjnz9sPi6jjVPVcIpzx3YR
-	 HMfXVAIHydtdVYEoo38smY0o9tDbsL03XWK43FKfElhIqDT4nYF9a5d0nCbmVPUdS1RmR
-	 TRjMRsi5henP9sZown4UAbk/Ini8VWwooWzYQ1OTNyxsV6lOcmMfsEu6Sn9M6nWMT5Q==
+	t=1795903730;
+	b=w+p/V6XtulNsSMIkdboToHCrEo83sR+Q/4RhZ8uW1beUBglJt77OuCCocJ/O1YI3gufl
+	 64nRnOQfYtBBUk0QqJBMPbIKdKboKtkJIpWtWTq+gUDFOik7wM/vI0zM4Z6qqqKW1B2bg
+	 gDr9adye/h95xDEqkxuJixOpI5/IkrQKBrpy/3sea5g/9Ey+HbGVqKf/lkYdzSAwz4RFN
+	 /9pejS8wQsL8Mota4hIXexZRuQHVIOdKL9iqhecpk8jcUV2MJvpUOYWhH3F8E68rTG3e+
+	 E5/hJqO4jkF78nIcR279h+1YQv2HO9xN41GoaxoGMagOJ7vS0MG7G/5WxgfxFwCIm4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903730;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=fjnT7ZNnOPEBuXEDSOg/26qB5CuvGbjeap4+uHIqAHw=;
-	b=FWSjDUyGraS3x+Qpx28R15xFGWYHzjoK7vs4vt0G0+laz28RCUnTGtyWR7v/QVZW5euQ
-	 TpTjuXBKikyUo4ZkHajbuqxvV0QVy9Wmq+qxl81mE62XQHVPkgqKoLXNa6KpKjtRytKny
-	 4ooQBHvBvnDSDK73mjbxlY6fAv/z3CtxHkCWXiOjukfs+EIT08+OJOWzITLT7CBfd5HTn
-	 0bT/y/xz+D0J8qIfn6lD/G3esOi0CV96IKF1P5b0v6eukqLGpSQhs4f/T+7pTw5wP3JRA
-	 ExFd4tnjX8FW0kXaC9IqXL/DOfKGGDskutH0PBxOySS4cdrra0FL+MUS7PCDGXq7m+g==
+	bh=BYWN3VYfPgHa2n42SNivtyf8kmgx3SKMo7Vu/etLQ8M=;
+	b=lRdV8VG1x5gHABgN9xNPbymVyk/TgjA003+NVGJFopO4ALIktVv0NGHl5cV4wAlaK61H
+	 ksEsbTzuB5qwPB+7N3g4g2Lziw//vtZlP63MHVhEYOyXDd0a6ZZ+fm0LShVuwrWxipVKP
+	 EowE4u/+MMe8NWitXzYwdNoyaZq9NGUoXF4xLtbjko7I9GiqkSIJGnxJ84laxAqWd/zwa
+	 hFE2M98xgWKuwgM7MCtd+/39BDzHYldHJ70U9SttuN0yH9szBA3tq7OotKMAwfhDEFzak
+	 TF8scxwCLs/6yKOSTdVjI+9IaPN/odtnCAv93+y9tNX0CgoD+BejFWj9lEdRmiIIDFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YeC+4wV3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSi5foie;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B97606A31C
-	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:08:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8170E606A31C
+	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:08:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YeC+4wV3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A90491F000C1;
-	Sat, 28 Nov 2026 22:08:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSi5foie
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC74E1F000C1;
+	Sat, 28 Nov 2026 22:08:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795903702;
-	bh=fjnT7ZNnOPEBuXEDSOg/26qB5CuvGbjeap4+uHIqAHw=;
+	s=k20260515; t=1795903730;
+	bh=BYWN3VYfPgHa2n42SNivtyf8kmgx3SKMo7Vu/etLQ8M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YeC+4wV3wTuayPm8HrxWU4z+xQrCaw4mg9Fjrs5m+jwfGVDBlW+Y7UejUg2h8ndHY
-	 A+G8LiplRiFBWTpPE8CXOt2puUtnWaY1JZ/lKs/dD/TQpi6zDQdroSTX79NqL9ujBE
-	 gXMLegXLU6yRqDET8tTiLEAykcfCO+RtGyebI3BieWCABXit+8/k72F//t2Eg0i9FM
-	 SofGUPblv6jE6l7UPeIPjDJGugNLrPv4eefzVb/wacmA691ALr04AZl1dVKB+FFyIq
-	 onrYBfpP/tQ0tGpgqGgs5wTGECEItlNzweHxl/wnEuevt8U67/BxPQgLA++YP617BM
-	 u249xEw2lNDYA==
-Message-ID: <sashiko-outbox-239073@kernel.org>
+	b=CSi5foiehqo6IWAiSSgHb4ixnM47R3ad8aXlIoR6d16AR3jZBig1wczmxwmi62+RN
+	 tH+wTzDTWvR3uTnvIQv2w7VJACTighdAAl8pmeVrWT7xMZQr2bImgpaxVLwBsidyNi
+	 21bfbjH+hMxL9pYmwmGylfaf8Spn2R5Vr/aBP0qBM11GFDlomd2nsYxhGLLsChzG+U
+	 k8yxeqOCRWSMMu+ys49ZKRv9aMSLouefLen4aIwlMrS6FXk6dSxGif9Ctm8fN8RsWO
+	 EOLyZe6gnhWWTwcOhBsxvETErzVIJuU5GnizY29ySXIm2T0edAvpYs3uqYpfhGku+T
+	 wezbqTLtdqIwg==
+Message-ID: <sashiko-outbox-239075@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 01/17] dt-bindings: media: add apple,avd
+Subject: Re: [PATCH v4 05/17] media: v4l2-ctrls: validate vp9 tile_rows_log2
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sofus Forstreuter" <sofus.c@icloud.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261128-avd-v4-1-35ad7d52c842@icloud.com>
+In-Reply-To: <20261128-avd-v4-5-35ad7d52c842@icloud.com>
 References: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
- <20261128-avd-v4-1-35ad7d52c842@icloud.com>
+ <20261128-avd-v4-5-35ad7d52c842@icloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 22:08:22 +0000
+Date: Sat, 28 Nov 2026 22:08:49 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,86 +62,32 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: media: apple,avd: non-canonical property ordering
-  in schema
+- [Low] media: v4l2-ctrls: missing Fixes trailer for
+  validate_vp9_frame()
 --
 
-commit 6dddf7b0709b29099ef5104fe7e80f1684f9e301
+commit 1ada1444fbd597671a6e73085c4ffdc493411791
 Author: Sofus Forstreuter <sofus.c@icloud.com>
 
-dt-bindings: media: add apple,avd
-
-This commit adds the Device Tree binding schema for the Apple Video Decoder
-(AVD) IP block and updates MAINTAINERS.
-
-> diff --git a/Documentation/devicetree/bindings/media/apple,avd.yaml b/Doc=
-umentation/devicetree/bindings/media/apple,avd.yaml
-> new file mode 100644
-> index 0000000000000..108b4971914ad
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/apple,avd.yaml
-
-[ ... ]
-
-> +  reg-names:
-> +    items:
-> +      - const: piodma
-> +      - const: code
-> +      - const: sram
-> +      - const: mbox
-> +      - const: ctrl
-> +
-> +  iommus:
-> +    items:
-> +      - description: Decode related
-> +      - description: DMA controller
-> +
-> +  power-domains:
-> +    maxItems: 1
-> +
-> +  resets:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    items:
-> +      - description: mailbox 0
-> +      - description: mailbox 1
-> +      - description: mailbox 2
-> +      - description: mailbox 3
-> +      - description: flag 0
-> +      - description: flag 1
-> +      - description: DMA status
-> +    description: |
-> +      Notably there are no decode related interrupts. All decode related
-> +      interrupts are sent to the CM3.
-> +
-> +  interrupt-names:
-> +    items:
-> +      - const: mbox0
-> +      - const: mbox1
-> +      - const: mbox2
-> +      - const: mbox3
-> +      - const: flag0
-> +      - const: flag1
-> +      - const: piodma
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts
-> +  - reg-names
-> +  - iommus
-> +  - power-domains
-> +  - resets
+> media: v4l2-ctrls: validate vp9 tile_rows_log2
+>
+> tile_rows_log2 does not have a maximum specified in the spec, but it can
+> be derived from 6.2.13 Tile info syntax:
+>
+> tile_rows_log2 =3D f(1)
+> if (tile_rows_log2 =3D=3D 1)
+>   tile_rows_log2 +=3D f(1)
+>
+> Reviewed-by: Neal Gompa <neal@gompa.dev>
+> Signed-off-by: Sofus Forstreuter <sofus.c@icloud.com>
 
 [Severity: Low]
-Could the properties and required lists use the canonical DT property
-ordering (compatible, reg, reg-names, interrupts, interrupt-names,
-power-domains, resets, iommus), matching the example node?  Here
-properties places iommus, power-domains and resets before interrupts and
-interrupt-names, while required places interrupts between reg and
-reg-names.
+Since validate_vp9_frame() omitted the upper-bound check on
+frame->tile_rows_log2 when VP9 stateless decoder controls were added,
+should this include a Fixes tag for stable backporting?
+
+  Fixes: b88dbe38dca8 ("media: uapi: Add VP9 stateless decoder controls")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128-avd-v4-0-3=
-5ad7d52c842@icloud.com?part=3D1
+5ad7d52c842@icloud.com?part=3D5
