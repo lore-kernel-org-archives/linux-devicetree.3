@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795904244;
-	b=K4u91KHoCYKfYfDzw0dziBK2JAXcWZGj6cYk/dWQ0oTZ3n7beUfTxgi/6bRgs4B7xeXs
-	 C4VujMkXuWVAFjauxf0obLOh3aXKrlzrWUnyoO7UQMWaTeqiHACcP3SWA95EAq891hgQD
-	 kggAvdHXvrAt3qyq4GWlo0JCmj3MHyW1zhppjXelMJ5ip9FMy7gcLeNDyd5hN2siQ+k+j
-	 0di+JXpj3hNN/dDOxBnc39Skg3MpvE+9t5gHfdEwkH2aJhia9s62lXUv4hYiP7tfPSLtV
-	 qELjE8U/Wo1qyALG4wrZuxM1ATSPP2KyUOY9UAE1ChNFFO0Vuc5cbGH14zN39lxL+zQ==
+	t=1795904255;
+	b=zWG4+NrfUvBURJbgr1EJvAM8OuVNvHJ5shiJ7S/Ytukf7KlSXZ1xf8uyNy3xj505+GKZ
+	 Bi3ALgfJnZQ3dX8eMCt39GNs806AnifUcogIs0CoX/uvKsgEXxW1jEdcVExKiW98DeALq
+	 hWuWPWiveSsyy0FemzB4oN38RExWuHJafWwgkrK/01p7LPsgiC7/bgWGau6PDQvtEaQt8
+	 nd3ATZqVz7MtKtgW4O8jG5R2muOk+1kIrI9tD6lMXraUzb5GDpz3CYQ+p1X+7DHDBhsOY
+	 tCOgvJy1IvdpPNwSfo7djKdAh2Hmm5sTAvxJKmv9iWmxin4A8JFunPwmfSLMMXLYTJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795904244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795904255;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
 	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
 	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
 	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=iSUKGlMfzARfR+mqH2EtSnAE3HxOmMryoS9qud6BekA=;
-	b=EM1uEKMb6kR+0mtAxcYVmTKQhdnT506WE06ZOO3jeAp4x8nUpGAIAVNUh0FF+fGDFsDj
-	 PGRIp6nZ5Gg9+qTV17yPpfbd5FU+37/kP9WMLqCmYiZj/kxiWyvvbKjDmVFb0jeCI286I
-	 CwzeTB49tV8CkBxEINQmArsjzKzhsqx8WB6mZMLhQmqqKtonCB8Ggf10IP0kBKjG6e0bq
-	 Xv8wJtjIrnZefUdZgw+GfH8fzRYdu/28foAjrxY6vaMyjRZDcvDNCHT0PZjowtK5NzkRa
-	 THnLevsmRoG8X9TGi0snjTDmtWu5BDoicRirngRs1nLHDR1Di3ZgbwTdCMc/PzBIVKA==
+	bh=K1428hnbXx0lDKKwfer04kilimARKEvJ3l1ZQF/kI1I=;
+	b=3pNwgmDNoVjyOCgzzDZkaD9/CEBdoTHd5i9cR4GfASbX41a4EwSL1ICGyNxLU375Rwfa
+	 LZgnLJQiiOmzBDdwyOoINXsdL8Mxlp84K/99b9XfKgXv4bc1RMMpc2PxQgcHW7rZpdi7z
+	 Rkr3HpOMCTQ9szqBqeh5+QUhU41ofemmKpMpBvSe27Zz+QBr7MGJpwT1IrSag0PyrLwie
+	 e3auLgNwS4R/U0XtfPs7M6ouxSEprwxzPvcqnCIEdisoEZwzFvooc/PcozA22JW4YkSJX
+	 NhX8sHwy+wVZGeIE6+DSY7L9aS93qDkOykFQWcxSd6X0BPmIBYUDA3ohzs9jcYhWzzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kwiboo.se;
 	spf=pass smtp.mailfrom=fe-bounces.kwiboo.se;
-	dkim=pass header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=dCmjVBv1;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=RWVYeWwN;
-	arc=none smtp.remote-ip=121.127.44.73
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
+	dkim=pass header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b="g/5nQ6v5";
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b="NeU/VzCd";
+	arc=none smtp.remote-ip=149.28.215.223
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B16D606A31C
-	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:17:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B16D606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1D9606A321
+	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:17:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E1D9606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kwiboo.se
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.kwiboo.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=dCmjVBv1;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=RWVYeWwN
+	dkim=pass (2048-bit key) header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=g/5nQ6v5;
+	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=NeU/VzCd
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kwiboo.se;
  h=Content-Transfer-Encoding: MIME-Version: References: In-Reply-To:
  Message-ID: Date: Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID;
- q=dns/txt; s=fe-e1b5cab7be; t=1795904242;
- bh=iSUKGlMfzARfR+mqH2EtSnAE3HxOmMryoS9qud6BekA=;
- b=dCmjVBv1WT2I9twf0JR3KGVnFFj78kznsI67W9aKtCytz9P49p17adRC65ntC2FveIuo6Unzb
- wzCksBESU5jIwcyEXEprA1/syoUf1dOS7t2H8UQt0YslUfUf96NLenXiFhNzI9UTcqQcl9SAkVf
- j4gs4kmqlGkBV7h70prlvaTNVO3ullVffaSLQVlcmAta6ZGD5nVudniW7dLcOnSJ73mzz7fuBc0
- vtA+fxgaYEEzRlUpZtfR3b6TJzma3oc4EtMO4KLMnD/wsYci39bV96qHP10Q9fHamnAr3MnM5O3
- jIphP6a4uRbqLfXJYhRBnaujqOFUsmEuaDrI1Yle/AKw==
+ q=dns/txt; s=fe-e1b5cab7be; t=1795904247;
+ bh=K1428hnbXx0lDKKwfer04kilimARKEvJ3l1ZQF/kI1I=;
+ b=g/5nQ6v5jCkX0WEeaam7Imiq/z7cyiYEWge54SQC69l9wnZanHccSZgUv98P1KUL8PqQ0QIgS
+ plWrMi/Qnu6YS1oEjWAzNohKBVaPLi8WE7eKUIBuEdMFv6xCdLTetNpibSWLuFRSkw9VwJX/vph
+ yt25maHmU8Hi5CF2u5X/CtWnJ8eGRecPSY0icW9b/+zgpAkJfjf9unarCnNvyJayDzhISkSwHHW
+ lR8tBCN2bdOAlMYuCPW9E0FKtOToMci3sIJHUfUv4VOTr2qsgc1lYDJDdR9SA657KFJpQVj7gLh
+ 6mVHsDORWoLDoyddl/lY2ohHdD/IORZiLMlhWxRV9b6Q==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
  h=Content-Transfer-Encoding: MIME-Version: References: In-Reply-To:
  Message-ID: Date: Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID;
- q=dns/txt; s=default; t=1795904242;
- bh=iSUKGlMfzARfR+mqH2EtSnAE3HxOmMryoS9qud6BekA=;
- b=RWVYeWwN/l82mjuMGeC14pTTVf+GqsmdmxW9L9yM466vNELBKwn4hGMyX3b71QFHPcPNuhv4l
- cSWp4Y9WM+BOVNBuyOurZyJ3d0hvVfiZ7lMlk5Mfjhx1fzMAtl0xfkh4K2z1yybU9BB7h+Vc+2S
- LAI/1K8bH+6gvmLLoo069qY=
-CFBL-Feedback-ID: 6b0b52f1265b4cf8ece3f835:bc255828cb1d5d1791315c0dff90c22f
+ q=dns/txt; s=default; t=1795904247;
+ bh=K1428hnbXx0lDKKwfer04kilimARKEvJ3l1ZQF/kI1I=;
+ b=NeU/VzCdH34evCFFQ/5CEZtIEnjatXnuYh9Tv0yBkXn/qqdaGbUo+uukH57aZ8ehpTdwjA7W2
+ mdqSgRmLkS2Blxwj9NxRY/52MUUuQbKsybv2s2qt09TZF4ULNFp6M1JiSmgzeNUvHIrV/bzCnTH
+ 4eeGwG0kXSdyAbpU6THxc1Y=
+CFBL-Feedback-ID: 6b0b52ef265b4cf8ece3f81c:c9708f9057531e14bb39eec7a8e59edb
 CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b0b52f1265b4cf8ece3f835
+X-Forward-Email-ID: 6b0b52ef265b4cf8ece3f81c
 X-Forward-Email-Sender: rfc822; jonas@kwiboo.se, smtp.forwardemail.net,
- 121.127.44.73
+ 149.28.215.223
 X-Forward-Email-Version: 2.19.39
 X-Forward-Email-Website: https://forwardemail.net
 X-Complaints-To: abuse@forwardemail.net
@@ -68,17 +68,17 @@ X-Report-Abuse: abuse@forwardemail.net
 X-Report-Abuse-To: abuse@forwardemail.net
 From: Jonas Karlman <jonas@kwiboo.se>
 To: Srinivas Kandagatla <srini@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: Rob Herring <robh@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-rockchip@lists.infradead.org,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-rockchip@lists.infradead.org,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	Jonas Karlman <jonas@kwiboo.se>
-Subject: [PATCH 2/3] nvmem: rockchip-otp: Add support for RK3506
-Date: Sat, 28 Nov 2026 22:17:11 +0000
-Message-ID: <20261128221713.47445-3-jonas@kwiboo.se>
+Subject: [PATCH 1/3] dt-bindings: nvmem: rockchip,otp: Add compatible for RK3506
+Date: Sat, 28 Nov 2026 22:17:10 +0000
+Message-ID: <20261128221713.47445-2-jonas@kwiboo.se>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261128221713.47445-1-jonas@kwiboo.se>
 References: <20261128221713.47445-1-jonas@kwiboo.se>
@@ -93,45 +93,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add support for the OTP controller in RK3506. The OTPC is similar to the
-OTP controller in RK3528, except that reading from the last 8 bytes,
-offset 120-127, fails ECC on RK3506.
+Add compatible string for the OTP controller in RK3506. Similar to the
+RK3528 the OTP in RK3506 does not have a phy clock or reset.
 
 Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
 ---
- drivers/nvmem/rockchip-otp.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/nvmem/rockchip-otp.c b/drivers/nvmem/rockchip-otp.c
-index 7eb834516ab4..3422017d391e 100644
---- a/drivers/nvmem/rockchip-otp.c
-+++ b/drivers/nvmem/rockchip-otp.c
-@@ -345,6 +345,14 @@ static const char * const rk3528_otp_clocks[] = {
- 	"otp", "apb_pclk", "sbpi",
- };
- 
-+static const struct rockchip_data rk3506_data = {
-+	.size = 0x78,
-+	.word_size = sizeof(u16),
-+	.clks = rk3528_otp_clocks,
-+	.num_clks = ARRAY_SIZE(rk3528_otp_clocks),
-+	.reg_read = rk3568_otp_read,
-+};
-+
- static const struct rockchip_data rk3528_data = {
- 	.size = 0x80,
- 	.word_size = sizeof(u16),
-@@ -396,6 +404,10 @@ static const struct of_device_id rockchip_otp_match[] = {
- 		.compatible = "rockchip,rk3308-otp",
- 		.data = &px30_data,
- 	},
-+	{
-+		.compatible = "rockchip,rk3506-otp",
-+		.data = &rk3506_data,
-+	},
- 	{
- 		.compatible = "rockchip,rk3528-otp",
- 		.data = &rk3528_data,
+diff --git a/Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml b/Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml
+index 7e4d5e1c4ced..52f2290a8a50 100644
+--- a/Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml
++++ b/Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml
+@@ -14,6 +14,7 @@ properties:
+     enum:
+       - rockchip,px30-otp
+       - rockchip,rk3308-otp
++      - rockchip,rk3506-otp
+       - rockchip,rk3528-otp
+       - rockchip,rk3562-otp
+       - rockchip,rk3568-otp
+@@ -78,6 +79,7 @@ allOf:
+         compatible:
+           contains:
+             enum:
++              - rockchip,rk3506-otp
+               - rockchip,rk3528-otp
+     then:
+       properties:
 -- 
 2.56.1
 
