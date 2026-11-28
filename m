@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795904472;
-	b=JM7Fu1mZxhJBMln8OMKRiioz6kDbelhWPpmyMUEMdQDjoOrt0YYe/bQayeRPNVOOKM1L
-	 IbyX6UuDaypyIcVwCObfGF10npPSZSN5cX3xBzAYK0uWGHqQsx/mk5fuJmr45Kr1OdkRh
-	 5YvD8IpbvV1lMsXRUhz2Wjtnn5JgDwVBS42CkQlr/xVymoQnmKJQ9028gCO/odHpcl29v
-	 oQBqDl/eJ6NXQaIvb++2GaLiRgAh8DLT9PdOJuStIWEYckuMSoevgaBxMveTCzXvdYfrj
-	 2/F4vr0gsdx3o88YSGsiztqrrhtNg+9FAhs7f+EcoUVDTMxVwVlgEyHjSCdBjIN9qJA==
+	t=1795905350;
+	b=GKgUQyfStweR29HxUk8mjqyNX+jqDUI9+EVeBA685kM9PrPXpEY0Cl+jel+Q26y1TXDq
+	 UJf0uJDPzSQbRtmxetFUQZvbRRjpiVskZ5M51lOLw8+RBsSqrA0jc5JjZR016rpWRKaGl
+	 mHs1hjBSnjujOWv3H/63z9ydGSWsRWx8UBrsR0NW4HTpmPZRB+Io9HHFgx60obMbWVjN6
+	 2TmaX9ne9zfP2dnsj5ojM45Khqx3yoIuSuzTpgaA6JHvC1zaOz8ZAYEBdrcfzIwfvJDRW
+	 iL1p0yOckN4LeBRh6xF1JiwAvj3u6L0Ezj1CbDglsa55eIEep3/nqWXvtMBurqJH9qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795904472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795905350;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Upyjk032zx+SKmfqAq1Qmpqf6AZkBQ4oJAoX5/boqkw=;
-	b=0uax80vC9YKiXJZOcnStWqMUIcFZg2B9i8ba9oBMdjcnotRrWWRiuoZZgRUtMd7sXH6q
-	 6LOczHWqjsiknTlXSRVgxB7JJ/3ichb7Vsbt0lvyPlD9H/KQwWH1e0NtA0eNMATiZgs4o
-	 oWIvwkKkGIaQedK6j/ukPy6zv1u8osy0XCEa9N7j7jvGIPVCeYXI9jP8D9LsYlaVBc7JG
-	 ppkLf50V6hDyCwvyGINuRrickI4QTnxkIMd3j4HvGZBacExc8zrsVnSDGhRk8aamKnxel
-	 sPrYQQbTEfapVB84azw+ELBLUfakMbGJZv4zl7jA+BP/qKTMnQin2VeC35k81bfnRvw==
+	bh=nh1/ub84jzARnyQSNh8kVhUVljRl+oKUdcz8DWnocYo=;
+	b=G2sPhwYm8htHtg91kBQdpuwzGMhf0XnVPSERz5YOS4xtBRbWKMmG3RcNEhttZnp28IwQ
+	 mNYC5TJXrEbkF7ws3CT79XhZmYt3XhVoCzX1prtenxPiavU8GankM2OzS0gJIr2uUX2Bx
+	 J6CFWSlxYF5r7Qa5veL0iaLYrkaLEv36dsbxV2JGorAVtSZVb/RX8mOvogNyXkvRTMcvj
+	 viSAHTCu4aodPrlu9br0WpKM4oGg4P9ELVSomukumHx3rgjMi+c5XeHoLuXFu4MpY3VRA
+	 uHu7d6RCIBztrUt5CVpHz0s+KnTY+r2YG58gIsEpfwjI+RgBqybQgrMYrEx19GIsJ2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E0lFKPus;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNO9xcg9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6224C606A31C
-	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:21:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51940606A321
+	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:35:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E0lFKPus
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C08EB1F000C1;
-	Sat, 28 Nov 2026 22:21:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNO9xcg9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CF931F000C1;
+	Sat, 28 Nov 2026 22:35:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795904472;
-	bh=Upyjk032zx+SKmfqAq1Qmpqf6AZkBQ4oJAoX5/boqkw=;
+	s=k20260515; t=1795905349;
+	bh=nh1/ub84jzARnyQSNh8kVhUVljRl+oKUdcz8DWnocYo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E0lFKPus6RrP/lmhYScSfssskYkO2QNbvZS7ju/cRtXkfvakWOy2WK3ir9o29eHkZ
-	 4HFtY0jrzoOiHq8ScJ3iQvQNDCJG4P2obbq53BHRYJ4fA5AgQqwyOkSIvMU+ltx9oU
-	 /VTaMpHg1E6FTjY+Etf4ZQziUaVEh62qfD6HBDe7QYFak4p6aiWK3xKxXjz9E73MtO
-	 JMUWaFFqRdDYbHiHtTCYgVLESoqIgIqSLownTeCt6Qm9jmDG3InDT+DO4iXd+corMv
-	 vaay+gY5NFAS3JzvrH6F9Mc8pZTegcw9nx2T2lFj9+yQEf9f6WU11Ri4MsJ9j1X5tI
-	 m86oO2Mv3YKHg==
-Message-ID: <sashiko-outbox-239088@kernel.org>
+	b=VNO9xcg9jUcGFB4liaahxLG6B7srcTeHfjk4IhhRgVgIw+tZnHXB//QLZZjPGjjDr
+	 6PjuIeVo2tUhv1FRrnhNvC03wpLtwN9zFgMmqfrGzCO5vs0MXRt08pGkukr4QFCb1o
+	 2jMJn3LOgBUtDaC8C7gHCfGgffyOuXkLIUmgNwsoaf9aAU5BjIov+IcbAtxdtJCCq7
+	 7v8zoA9bHu79SvsS+4zidj0qNL87td0sRg7jjx9kOXnvfO4D++rn+B8hDZelyjD/h4
+	 C0Zvy6onxgw4mlbeyZk8P8IgYtJc8rZWFicj+BH9Wml1tM0MAinqLhtmm394KRpCct
+	 JzYhDCfsEHrbQ==
+Message-ID: <sashiko-outbox-239103@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 12/17] arm64: dts: apple: t8112: add avd nodes
+Subject: Re: [PATCH v4 14/17] arm64: dts: apple: t600x: add avd nodes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sofus Forstreuter" <sofus.c@icloud.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261128-avd-v4-12-35ad7d52c842@icloud.com>
+In-Reply-To: <20261128-avd-v4-14-35ad7d52c842@icloud.com>
 References: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
- <20261128-avd-v4-12-35ad7d52c842@icloud.com>
+ <20261128-avd-v4-14-35ad7d52c842@icloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 22:21:11 +0000
+Date: Sat, 28 Nov 2026 22:35:49 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,72 +62,74 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] arm64: dts: apple: t8112: undocumented dma-coherent on
-  video-codec@269070000
-- [Low] arm64: dts: apple: t8112: empty commit description body in
-  changelog
+- [Medium] arm64: dts: apple: undocumented dma-coherent property on
+  t600x avd node
+- [Low] arm64: dts: apple: empty commit message body when adding t600x
+  avd nodes
 --
 
-commit 049acf5b80b3a89829c61860b34a6e3252cf17fb
+commit 1de47f790c19eee753b43e41aaef969640800b84
 Author: Sofus Forstreuter <sofus.c@icloud.com>
 
-> arm64: dts: apple: t8112: add avd nodes
+> arm64: dts: apple: t600x: add avd nodes
 >
 > Reviewed-by: Neal Gompa <neal@gompa.dev>
 > Signed-off-by: Sofus Forstreuter <sofus.c@icloud.com>
 
 [Severity: Low]
-The commit message has no description body.  Could a short changelog
-explaining the addition of the Apple Video Decoder and its DART IOMMU
-nodes for T8112 be added?
+This isn't a bug, but the commit message body is empty.  Could a short
+description of the added avd_dart IOMMU and video-codec nodes be included?
 
-> diff --git a/arch/arm64/boot/dts/apple/t8112.dtsi b/arch/arm64/boot/dts/a=
-pple/t8112.dtsi
-> index ec248ca052cb2..bbf123c8e120e 100644
-> --- a/arch/arm64/boot/dts/apple/t8112.dtsi
-> +++ b/arch/arm64/boot/dts/apple/t8112.dtsi
-> @@ -987,6 +987,39 @@ pinctrl_aop: pinctrl@24a820000 {
->  				     <AIC_IRQ 307 IRQ_TYPE_LEVEL_HIGH>;
->  		};
+> diff --git a/arch/arm64/boot/dts/apple/t600x-dieX.dtsi b/arch/arm64/boot/=
+dts/apple/t600x-dieX.dtsi
+> index 7ab60873faf1e..77e2772e5a4e1 100644
+> --- a/arch/arm64/boot/dts/apple/t600x-dieX.dtsi
+> +++ b/arch/arm64/boot/dts/apple/t600x-dieX.dtsi
+> @@ -25,6 +25,39 @@ DIE_NODE(cpufreq_p1): cpufreq@212e20000 {
+>  		#performance-domain-cells =3D <0>;
+>  	};
 > =20
-> +		avd_dart: iommu@269010000 {
-> +			compatible =3D "apple,t8110-dart";
-> +			reg =3D <0x2 0x69010000 0x0 0x4000>;
-> +			interrupt-parent =3D <&aic>;
-> +			interrupts =3D <AIC_IRQ 674 IRQ_TYPE_LEVEL_HIGH>;
-> +			#iommu-cells =3D <1>;
-> +			power-domains =3D <&ps_avd_sys>;
-> +		};
+> +	DIE_NODE(avd_dart): iommu@287010000 {
+> +		compatible =3D "apple,t8110-dart";
+> +		reg =3D <0x2 0x87010000 0x0 0x4000>;
+> +		interrupt-parent =3D <&aic>;
+> +		interrupts =3D <AIC_IRQ DIE_NO 1018 IRQ_TYPE_LEVEL_HIGH>;
+> +		#iommu-cells =3D <1>;
+> +		power-domains =3D <&DIE_NODE(ps_avd_sys)>;
+> +	};
 > +
-> +		video-codec@269070000 {
-> +			compatible =3D "apple,t8112-avd";
-> +			reg =3D <0x2 0x69070000 0x0 0x4000>,
-> +			      <0x2 0x69080000 0x0 0x10000>,
-> +			      <0x2 0x69090000 0x0 0x10000>,
-> +			      <0x2 0x690a0000 0x0 0x4000>,
-> +			      <0x2 0x69100000 0x0 0x10000>;
-> +			reg-names =3D "piodma", "code", "sram", "mbox", "ctrl";
-> +			interrupt-parent =3D <&aic>;
-> +			interrupts =3D <AIC_IRQ 667 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <AIC_IRQ 668 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <AIC_IRQ 669 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <AIC_IRQ 670 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <AIC_IRQ 671 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <AIC_IRQ 672 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <AIC_IRQ 673 IRQ_TYPE_LEVEL_HIGH>;
-> +			interrupt-names =3D "mbox0", "mbox1", "mbox2", "mbox3",
-> +					  "flag0", "flag1", "piodma";
-> +			iommus =3D <&avd_dart 0>, <&avd_dart 1>;
-> +			power-domains =3D <&ps_avd_sys>;
-> +			resets =3D <&ps_avd_sys>;
-> +			dma-coherent;
+> +	video-codec@287070000 {
+> +		compatible =3D "apple,t6000-avd";
+> +		reg =3D <0x2 0x87070000 0x0 0x4000>,
+> +		      <0x2 0x87080000 0x0 0x10000>,
+> +		      <0x2 0x87090000 0x0 0x10000>,
+> +		      <0x2 0x870a0000 0x0 0x4000>,
+> +		      <0x2 0x87100000 0x0 0x10000>;
+> +		reg-names =3D "piodma", "code", "sram", "mbox", "ctrl";
+> +		interrupt-parent =3D <&aic>;
+> +		interrupts =3D <AIC_IRQ DIE_NO 1011 IRQ_TYPE_LEVEL_HIGH>,
+> +			     <AIC_IRQ DIE_NO 1012 IRQ_TYPE_LEVEL_HIGH>,
+> +			     <AIC_IRQ DIE_NO 1013 IRQ_TYPE_LEVEL_HIGH>,
+> +			     <AIC_IRQ DIE_NO 1014 IRQ_TYPE_LEVEL_HIGH>,
+> +			     <AIC_IRQ DIE_NO 1015 IRQ_TYPE_LEVEL_HIGH>,
+> +			     <AIC_IRQ DIE_NO 1016 IRQ_TYPE_LEVEL_HIGH>,
+> +			     <AIC_IRQ DIE_NO 1017 IRQ_TYPE_LEVEL_HIGH>;
+> +		interrupt-names =3D "mbox0", "mbox1", "mbox2", "mbox3",
+> +				  "flag0", "flag1", "piodma";
+> +		iommus =3D <&DIE_NODE(avd_dart) 0>, <&DIE_NODE(avd_dart) 1>;
+> +		power-domains =3D <&DIE_NODE(ps_avd_sys)>;
+> +		resets =3D <&DIE_NODE(ps_avd_sys)>;
+> +		dma-coherent;
+> +	};
 
-[Severity: Low]
-Does dma-coherent on video-codec@269070000 cause make dtbs_check to fail?
+[Severity: Medium]
+Does adding dma-coherent to video-codec@287070000 fail dtbs_check?
+
 Documentation/devicetree/bindings/media/apple,avd.yaml sets
-additionalProperties: false and does not list dma-coherent: true under
-properties.
+additionalProperties: false and does not declare dma-coherent, so schema
+validation rejects this property on all T6000, T6001, and T6002 device
+trees that include t600x-dieX.dtsi.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128-avd-v4-0-3=
-5ad7d52c842@icloud.com?part=3D12
+5ad7d52c842@icloud.com?part=3D14
