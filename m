@@ -1,64 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795895674;
-	b=ZeSameiDxhBMipPVTAWmdB802e+dUaTHYtCVyRmxCFLWFMmpJT21NotQm7N29AWXFPn2
-	 i34jf2zBPlBJUJJbKl4JUrQ4Zh7t3euTmBtwKz03bXbV66c0AX/R91DE4RsnmlT5QH9k6
-	 KNIjs7tY2m7Xg8RG6QOjDOV25R4PF856sZuvyRK0Yil2NYb01yS5hO2MsW9Y5mgtJSwYU
-	 brX+UEReudC5BuajDPUO2svEK4hCjwnWW7O1UXi39F5auL1Z3gbJN1z4D0/XJv84pG1sJ
-	 Z9XFVONJYrwE6zF+KDzNS7mO4um8+dVd3a0roK1t9R37TSIeCAyJXKTD5tRTnDGe+5A==
+	t=1795896083;
+	b=ZqAIzFfpeT3FIwTa4kEYgS0bAktwCgszD0K9vhQPIHLEqJV+nu+S4U1p3qIbVIdtba1v
+	 lwP5Z/SQBmuW4HckJ6ulNNEYHF83UbeGZSQOi5T6vUJ+MeTxgvkcAaAl42af0gGf9BPDg
+	 baHvqiuRwso9Z9fwIcbho4M7tH1IkSAFs5FIQQurFO1P5u1tWPztYE3ahAPTCIBcXFIjp
+	 /P+4R+U9h3TLhH6oV9LyNfJ1uBw8Cq7YTNZe31+BFkUHc8OvC2q+TizLLHTwrimu/HAlO
+	 7RdxL9g1q3QGtcEyPm6l2FCVNa+wqKHcMsjuavFJaEuIQBoS3ZOmmHn27q4gkvibMew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795895674;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=E/Z7vLOiulS1AOlrjslz9Tbw3PQWl8nplq6RRoM9Ev0=;
-	b=Bz9FNaj/jzb9DgvGhitqNytTcs9Vix8IlBZepKaM4tF6CRKC0OtVP2EXFU+be8QfJWac
-	 NQV7jtjlzjv0UJXYxpUfqnxre0XxwJQZwDaVlRE32FkzGXrmNRYzPDg2SVmJhE4c4sOSR
-	 YKRK8pA7gPjueoPPuDUTy+2QRyXFj32lDGIsP8KYVxf9ZMvJnNA4IX7qA4GHu6IxznJ/I
-	 Go/rXV5L+/XlGRuuGgJYy9lgBeg/f5dwAlvaZpbIOK7RVIgSQVUIinSIHtt2xtfPnpHRY
-	 f3wgmxzmYBfyGQ/9p+jXObhvFcU4SzWvMzntSq6KKZNIdIix78DiI0PnpbpRCsr8aeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795896083;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=heqydbLAjtfgYMTdmuePunuCRoFt9wn/qJUJqvCxjnE=;
+	b=DakAgoL9ZJ2V9uko+iAVg0WgzHGMSHWSOdBCdFyyobu92irLN8bkxzWOYXdCejKOOokS
+	 cufNjkKJ2dj5c6Iyb7uKUa9qGb6vqZpbqyBx0fCqfhH5piK1chID6rtcNEQMicxfIACFd
+	 QgRnQ62RRKeBBrQsb0e28Bg+5UI5CdkSSLVG+9WUh4aeyJ/MwsxlzSMPjDksxJd0MjfI3
+	 NqVacZftSAz8/hoJmL4Xmgnio04yaPe5K7v5yw3+VSNT8YDBNMownwpl4tYg5DD/jynJc
+	 qQqeyqOIWctUJ14Egoq1E6+OgYhVyGQWBfhTpolS28Kd9NUehARi8YyKBX2XNxGlboQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROE97GQU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=N7S6bnPT;
+	arc=none smtp.remote-ip=109.224.244.121
+Received: from mail-244121.protonmail.ch (mail-244121.protonmail.ch [109.224.244.121])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF913606A31C;
-	Sat, 28 Nov 2026 19:54:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A926606A321
+	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 20:01:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A926606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROE97GQU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F05261F00893;
-	Sat, 28 Nov 2026 19:54:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795895673;
-	bh=E/Z7vLOiulS1AOlrjslz9Tbw3PQWl8nplq6RRoM9Ev0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ROE97GQU1j5JTt4/VTxrcPxfYHA//SL+Ix0A+8fsURcrmrxJskiB3egVPkHdVGZ3K
-	 zQ7bOMT+7vZZzs6FQ7jCDCldkmfIpu94IFZccSJ7wB+Dqs9H3t0czOrltPWWjhuX7r
-	 G/bFmXUBldPHzhVN+yA7AaF32BSZ2HIihjfj4N0jDAPAb2/+Zy448viuapb3C2HXsu
-	 x7CTgdwSXvAm+eQWZFCwL9n3HRS2j5nVmWwmOo21rsTRG/Xbyuvgi0eeR1FJG8QTCD
-	 QF6N2Bh7zIRKlBmNnvSEb0WCBG/EN+z6xUrTEAv3AokBZj2Urj6WC/MhwbALU4BVCq
-	 5KSOx7YAvXyiA==
-Date: Sat, 28 Nov 2026 19:54:30 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Cc: Gerard Marull-Paretas <gerard@teslabs.com>, Andy Shevchenko
- <andriy.shevchenko@intel.com>, <robh@kernel.org>, <conor+dt@kernel.org>,
- <mcoquelin.stm32@gmail.com>, <alexandre.torgue@foss.st.com>,
- <dlechner@baylibre.com>, <nuno.sa@analog.com>, <linux-iio@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
- <linux-arm-kernel@lists.infradead.org>, <andy@kernel.org>,
- <krzk+dt@kernel.org>
-Subject: Re: [PATCH 0/2] iio: adc: stm32: describe the STM32H7 temperature
- sensor calibration
-Message-ID: <20261128195430.4560b9ff@jic23-hlaptop>
-In-Reply-To: <40e3077d-8562-4340-804a-43691b62a9cb@foss.st.com>
-References: <20261124202220.23721-1-gerard@teslabs.com>
-	<89f43760-01c7-43e8-9682-b7363ffc931f@foss.st.com>
-	<20261125135500.5306-1-gerard@teslabs.com>
-	<40e3077d-8562-4340-804a-43691b62a9cb@foss.st.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=N7S6bnPT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1795896080; x=1796155280;
+	bh=heqydbLAjtfgYMTdmuePunuCRoFt9wn/qJUJqvCxjnE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=N7S6bnPT05lTwARux/vumDAsTtNHYgkBfovrQ8HLAr9anCPI3NrdAoORDhlnAAGTE
+	 coXjFepxDYNIg87gb9IhhOA6DkM6wBE6jh9Orl/jP5IT6Wb+/kvgYgCECiXnXt5cbR
+	 Q7sD3Y/8gWVk73M70tsExCgh3nlv3lTD3neNuGuCXRQnpImLWLAKm8ZrIlFltNvNQd
+	 DCEARf253zrBibC6frNx5dMXNY+paGwRn5Ua8Z5t89B1T3C9DyELWGnHgaN/b0F537
+	 cmcvos+8BVLEYvbResXOfe2JQMKecbH/EHUf20OrM6zU5C4FI8fTkcMDZ8ui1D3XaA
+	 uTZkhOraxIE8Q==
+Date: Sat, 28 Nov 2026 20:01:12 +0000
+To: Daniel Golle <daniel@makrotopia.org>
+From: Norman Herms <dockseed@proton.me>
+Cc: Enzo Adriano <enzo.adriano.code@gmail.com>, andre.przywara@arm.com, jernej.skrabec@gmail.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, wens@kernel.org, samuel@sholland.org, Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, Cristian Filipescu <filipescu.cristian@gmail.com>, Alastair D'Silva <alastair@d-silva.org>
+Subject: Re: [PATCH v6 2/5] arm64: dts: allwinner: add A733 SoC description
+Message-ID: <jnkvkeEaQj2vKU7QG1lBqq8HVnuERMCGLEfvfOF6jNJ5nil9PzhfwQGgJNSGcFBl8UUyGG0J0e8vFYEiweZ0PMeLXRg7lSX-6uPWoq11114=@proton.me>
+In-Reply-To: <awrsYdpvQe15l8KX@makrotopia.org>
+References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-2@gmail.com> <p3YaXlLJTguQBGnWyMpb1w@gmail.com> <9ab5f851-1b56-49ed-bfdd-46abdbdda1c0@arm.com> <20261127-a733-dt-v6-01-reply@gmail.com> <awrsYdpvQe15l8KX@makrotopia.org>
+Feedback-ID: 144388465:user:proton
+X-Pm-Message-ID: 34c8e3b19402ab00dc13079e18c2b9658c047d53
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,63 +64,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 25 Nov 2026 17:13:35 +0100
-Fabrice Gasnier <fabrice.gasnier@foss.st.com> wrote:
+On Sat, Nov 28, 2026 at 02:59:45PM +0000, Daniel Golle wrote:
+> While at it, the mmc2 pin group misses two signals the eMMC socket
+> uses: the data strobe on PC0 and the reset output on PC1, both
+> function 3 like the other MMC2 pins:
+>
+> =09mmc2_pins: mmc2-pins {
+> =09=09pins =3D "PC0", "PC1", "PC5", "PC6", "PC8", "PC9",
+> =09=09       "PC10", "PC11", "PC13", "PC14", "PC15", "PC16";
+> =09=09function =3D "mmc2";
+> =09=09...
+> =09};
 
-> On 11/25/26 14:55, Gerard Marull-Paretas wrote:
-> > On 11/25/26 13:56, Fabrice Gasnier wrote:  
-> >> The DT is deprecated and are going to be removed [1].
-> >>
-> >> [1] https://lore.kernel.org/linux-arm-kernel/2afd5f78-0174-4955-8c1b-be18aea3800b@app.fastmail.com/
-> >>
-> >> So I'm not sure the dt-bindings update is useful.  
-> > 
-> > Hi Fabrice,
-> > 
-> > Thanks, I wasn't aware of the removal. I'll drop the dtsi patch then.
-> > 
-> > The binding itself stays, as it covers the STM32MP1 ADCs too, and it is  
-> 
-> Hi Gerard,
-> 
-> Yes,
-> 
-> Well, on STM32MP1x, there's a dedicated "Digital temperature sensor (DTS)", used
-> in Linux for thermal protection. Hence the ADC based temperature sensor has not
-> been pushed/supported here, as ADCs are usually kept for other usage. I don't know
-> of usage for it in Linux currently, I think it's quite unlikely.
-> 
-> That why I wonder on this is useful or not, w.r.t. stm32h7 dts removal.
-> 
-> > used outside Linux: PebbleOS describes the STM32H747 with it, so the  
-> 
-> I don't know PebbleOS. Just for my own understanding, I guess you're using kernel dt-bindings
-> to validate the external h7 dts ?
-> 
-> > temperature sensor calibration cells would still be useful there. Would
-> > you be fine taking patch 1 alone? If so I'll send a v2 with just the
-> > binding.  
-> 
-> The binding (patch 1) seems correct to me, also regarding STM32MP1x.
-> Just as mentioned above, I think it's unlikely going to be used here.
-> 
-> I hope others can comment, on taking patch 1 ?
-> 
-I'm fine with carrying that. Perhaps a little bit more info from this
-discussion is useful though.  So send a v2 with just that and the additional
-background and we'll see what dt maintainers think.
+On the Radxa Cubie A7S the eMMC uses these two pins as well: its
+schematic (v1.10, page 7) connects EMMC_DS to PC0 and EMMC_RST to PC1,
+and the A733 User Manual (PC_CFG0) lists SDC2-DS and SDC2-RST as
+function 3 on these pins. The A7S has an eMMC footprint on SMHC2, so
+it would use mmc2 as well.
 
-Jonathan
+We tested this group in our A7S device tree, on the eMMC of one of
+our boards: one group with the twelve pins above, drive-strength 30
+and bias-pull-up as in v6, and max-frequency =3D <200000000>. The card
+came up in HS400 with enhanced strobe, and in the same boot we also
+switched it to HS200; both ran at 200 MHz, 8 bit, 1.8 V. In each
+mode, 1 GiB of random data written to a fresh area read back
+identical three times, with no mmc errors. Our own A7S device tree
+keeps PC0 in a group of its own with bias-pull-down, a value we read
+back from the vendor image on this board; with PC0 switched to
+pull-up by register on that tree, HS400ES gave the same result.
 
-> Best Regards,
-> Fabrice
-> 
-> > 
-> > Best regards,
-> > Gerard  
-> 
-> 
+This ran on our 6.18 based kernel with about 30 out-of-tree
+sunxi-mmc patches for the A733, among them HS400 with enhanced
+strobe, sample and strobe delay tuning and module clock changes,
+bound through an A733 eMMC compatible with the D1 fallback. The
+sunxi-mmc in linux-next masks HS400 and has no tuning, so this shows
+the pin group working, not v6 on linux-next. It was one board and one
+card (DV4032), at room temperature and without a long run. We have
+not tested whether the hardware reset on PC1 works, nor the group
+without PC0 and PC1.
+
+Enzo, the mmc2 node in v6 has no max-frequency. sunxi-mmc sets f_max
+to 52 MHz before mmc_of_parse(), in linux-next as in our tree. On our
+kernel, with the same group but without max-frequency, the eMMC ran
+at a 50 MHz card clock in HS400ES and HS200, with the same data
+result; with max-frequency =3D <200000000> it ran at 200 MHz.
+
+Not every A7S comes with the eMMC fitted; one of ours has it, so we
+can test the mmc2 node of the next version on it.
+
+Measured and written up by AI agents (Claude) on my board.
+
+Norman
 
