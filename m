@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795905759;
-	b=vNXB42PXqMs7bvBITMv+9sN6V3lLQtm17CpfXYcZOjSjO8wXZAK/Qj2tH6z1YuGojwE7
-	 O7j9wB/bwgqqIjH0ZJlEX1g6DlizfAY3lfQc65s6zTl2ZFwFe7AdDgyuYXj9pdBbIXyZL
-	 TlkM9AxLvzrUya7619uaI3udO/zILvlhxBx1pMl5e18xzxmxC3G5CPXe0fSHpEBBXLPtK
-	 uEoHTsV8znixWZP2bCIbZRlGJfaKewzbmb5mItXJVZlZqRS7nAVhVB0m/yXYnK5RX4oQ5
-	 Y2i2juPW+HOKP3YzrfrTShsYliSPcpzhBIb/2IefUdhq87go8Rbs+0FB50ZHoaefaug==
+	t=1795905781;
+	b=tEm/9MEveTnAO1HTywqe4sahU2N1+Einxm+LuK5S4Ue8e4DC3jPng6Qfsta5hykr2RLu
+	 TMNvpEIJHfSVgBBV9PbFLLtU13aPfcOg/lH4gC1hAv9j4A1fzi4kFXtXFPBNTbUp3GpcA
+	 q40424TJ/OSvRmpW1MX+EM2Ao3IA0uUMvBHvOD8G1NpNt0obdiVNXT/LGWiIOZASJvStC
+	 Guz7G8vO1mmq1f2T0I9vqvrIuckk/cWJtHmXsHx0afbgc11D+y7KdVcrODgGVxcXIHooy
+	 9ma2vJxlXktTew0qtJkZCPRsRU8iRDs4Vx3oEJIym/bs2hgz+qjMhBddyJZJXO3K5eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795905759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795905781;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=NY9XcD97b+mjdMrTe7v6cVpdqnC3Y9+0g46oXugGL3I=;
-	b=rHWJSYh7hTxED23VmLxV+aRoX1DL8t+cNPNFa/WqpRpiDafa1h0EKcHQikRuaWnO+oKh
-	 zdyOG0UMgJhPmZxjXBvW5gRCC5ntLBfHE7HOKxQrRC5dZVqbbbKcSrlRxiDH+olVYxeIq
-	 WqZcbNv+uko16Ev9Gb4FVVa8erSiH8dV/G9d7c5iwOfQB1EltHv1lxvuQO2TGwRhMKloP
-	 DzuA8qw4aSVgOx7BuQtzXBh2JZZCT/a5bjdirABGFAj3CiwQNnMV+hV9jygmLPMgzvrcp
-	 RBuiZIqoqkJCpzwhKRyExe+8GbXwhp3myGB6Rfuyx4yEGUPmAbqv/BzXx4GosrNhTwA==
+	bh=BHrHAEPIFZPF7/T9VXFVO3JAIiojSqJ5FbT+w/MA4r8=;
+	b=Zcg9fxpeSIqxSv48gz5W5MG47W5gq0YFAE7Y/bmg6hM+qLh62ce0RjSvmxpxej8V9MzE
+	 RGqx3wR0HSgrmnTD3dt/NmH8MnhrzwPuEhrG3LQOsjIbSE92sz0q1d8tQheF98WNk6Z8/
+	 GIzrhkEvxZGueG8AJiEEi/X0o99sup9t8gYhntAD+6ReSaYwYqKTcw7hJyMEIsCoqNlM/
+	 MxYzH/k4ncqkXea6/6CG7OKxuy0UlysRXU1Pf+zm6iau/0NtK4v2vJbimNr0EhiP5BlsX
+	 leTMGP4VbNI+WF5oDwHH+l3IyduM1z1+ek96t2jxfwu1gY01NO1SJKNOmq7Y6a2up1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvxOQtzx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDT8xAgd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F4B606A325
-	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:42:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C5D606A31C
+	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:43:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvxOQtzx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63A161F0089A;
-	Sat, 28 Nov 2026 22:42:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDT8xAgd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 529B01F00898;
+	Sat, 28 Nov 2026 22:43:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795905759;
-	bh=NY9XcD97b+mjdMrTe7v6cVpdqnC3Y9+0g46oXugGL3I=;
+	s=k20260515; t=1795905780;
+	bh=BHrHAEPIFZPF7/T9VXFVO3JAIiojSqJ5FbT+w/MA4r8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WvxOQtzxU7I5PjIwv2boi723nbrA3YmnUDsZ4EHICINUwcdGfckWmT8sBM5oT4Rks
-	 RT8fRYIcc4q0toA9M7xLvXgHBq8fygAFODxvtJKWmKR0MML5HW9XWg5ixNtsTwG3uT
-	 HrGCd9g8Z+c01tbmnuYesYTgkN2ckNMOMa7GW6SflS5ly1WlASPYVjX0OD88VDReF5
-	 XZwE73PVRqCv9SxrZAv7wpw+Rc90UErTMattouIMI15fFY4Zkl6k9PR8Dn5i5zbIxe
-	 aqnDu6dizgX4pADYwpUKs+hUaZr5seVNfYVefZK9bKEBW82uZebE+GWWqx+G3fXXbW
-	 Et9nnuHimazSg==
-Message-ID: <sashiko-outbox-239116@kernel.org>
+	b=GDT8xAgdQYzvJt9zDy4TRxxYqik6+B5Cr/BHjUzMJW6EjlQXfc9x6OfMKpmInkQl0
+	 D35n1Xvd0Bu3UBa0xd5pIJqIrqvvYVJTLXUIw3SZkN9VIeZ+aBbqiqvaCROMW+dP46
+	 LXc4nZcrz+j3/AuX/rNBuJR1BHySBaBOnciN/QjKVWcgoQwhUNLiLUvVSdJSHVgVX9
+	 XSmfUHpPNcO0QFzH7/XfMWsfu8HV3S355EQVppXV8W/GmDt5jwA5uaz3CKL23f8VBY
+	 uC0gRvbGKb624X9e58tIusrcshf+GWdHheEZ48gmAf+DJCi8IXPvVbIe9nzXmtks0/
+	 kLP3rPr2Ak0Cw==
+Message-ID: <sashiko-outbox-239117@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 16/17] arm64: dts: apple: t6030: add avd nodes
+Subject: Re: [PATCH v4 06/17] media: apple: add avd driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sofus Forstreuter" <sofus.c@icloud.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261128-avd-v4-16-35ad7d52c842@icloud.com>
+In-Reply-To: <20261128-avd-v4-6-35ad7d52c842@icloud.com>
 References: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
- <20261128-avd-v4-16-35ad7d52c842@icloud.com>
+ <20261128-avd-v4-6-35ad7d52c842@icloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 22:42:39 +0000
+Date: Sat, 28 Nov 2026 22:42:59 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,162 +60,457 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [Critical] media: apple: avd: unvalidated AV1 frame dimensions cause
-  OOB write and div-by-0
-- [High] media: apple: avd: stale job segments and num_alloc in
-  avd_h264_run()
-- [High] media: apple: avd: IRQ/watchdog race and unsafe m2m_dev IRQ
-  lifetime
-- [Low] arm64: dts: apple: undocumented apple,t6030-dart compatible in
-  t6030.dtsi
-- [Low] arm64: dts: apple: undeclared dma-coherent property on
-  video-codec in t6030.dtsi
+- [High] media: apple: avd: use-after-free of ctx and m2m_ctx in
+  avd_release()
+- [High] media: apple: avd: race between avd_irq_handler() and
+  avd_watchdog_func()
+- [High] media: apple: avd: misaligned comp_start address in
+  avd_buf_prepare()
+- [Medium] media: apple: avd: format warnings and off-by-one fw size
+  check in avd_probe()
+- [Medium] media: apple: avd: unreachable reset code and 2s error stall
+  in avd_irq_handler()
+- [Medium] media: apple: avd: IRQ enabled and firmware booted before
+  m2m_dev init in avd_probe()
+- [Medium] media: apple: avd: runtime PM disabled before V4L2 cleanup in
+  avd_remove()
+- [Low] media: apple: avd: undocumented compatible strings in
+  avd_of_match
+- [Low] media: apple: avd: avd_init_job() zeroes peak DMA buffer size
+  every frame
 --
 
-commit 951d171bac144253a801bdaf4450cc32e932132a
+commit 2e74415a1028a1a51430630c565f2d1729f1407a
 Author: Sofus Forstreuter <sofus.c@icloud.com>
 
-arm64: dts: apple: t6030: add avd nodes
+media: apple: add avd driver
 
-This commit adds the Apple Video Decoder (AVD) and its associated DART
-IOMMU device tree nodes to the T6030 SoC devicetree.
+This commit adds a V4L2 M2M stateless video decoder driver for the Apple
+Video Decoder (AVD) on Apple Silicon SoCs.
 
-> diff --git a/arch/arm64/boot/dts/apple/t6030.dtsi b/arch/arm64/boot/dts/a=
-pple/t6030.dtsi
-> index 524e532830e20..327074092821c 100644
-> --- a/arch/arm64/boot/dts/apple/t6030.dtsi
-> +++ b/arch/arm64/boot/dts/apple/t6030.dtsi
-> @@ -380,6 +380,39 @@ pmgr_gfx: power-management@290e80000 {
->  			/* child nodes are added in t6030-pmgr.dtsi */
->  		};
-> =20
-> +		avd_dart: iommu@30b010000 {
-> +			compatible =3D "apple,t6030-dart", "apple,t8110-dart";
-
-[Severity: Low]
-Does "apple,t6030-dart" need to be added to
-Documentation/devicetree/bindings/iommu/apple,dart.yaml?  Without it,
-dtbs_check fails on T6030 board device trees because compatible only lists
-apple,t6020-dart paired with apple,t8110-dart.
-
-> +			reg =3D <0x3 0x0b010000 0x0 0x4000>;
-> +			interrupt-parent =3D <&aic>;
-> +			interrupts =3D <AIC_IRQ 795 IRQ_TYPE_LEVEL_HIGH>;
-> +			#iommu-cells =3D <1>;
-> +			power-domains =3D <&ps_avd_sys>;
-> +		};
+> diff --git a/drivers/media/platform/apple/avd/avd-drv.c b/drivers/media/p=
+latform/apple/avd/avd-drv.c
+> new file mode 100644
+> index 0000000000000..8896fe3e0b44a
+> --- /dev/null
+> +++ b/drivers/media/platform/apple/avd/avd-drv.c
+[ ... ]
+> +int avd_init_job(struct avd_ctx *ctx, enum avd_codec codec, size_t segme=
+nts)
+> +{
+> +	int ret =3D 0;
+> +	struct avd_job *job =3D &ctx->job;
 > +
-> +		video-codec@30b070000 {
-> +			compatible =3D "apple,t6030-avd", "apple,t8122-avd";
-
-[Severity: Critical]
-Does enabling the AVD node expose unvalidated AV1 frame dimensions in the
-AVD driver that allow userspace to trigger a kernel out-of-bounds write or
-a divide-by-zero panic?
-
-Neither validate_av1_frame() in the V4L2 core nor the AVD driver validates
-frame->upscaled_width, frame->frame_width_minus_1, or
-frame->frame_height_minus_1 from V4L2_CID_STATELESS_AV1_FRAME:
-
-drivers/media/platform/apple/avd/avd-av1.c:avd_av1_set_prob() {
-    ...
-	memcpy(vaddr + AVD_AV1_CDFS_OFFSET(length, dst->av1.color_size),
-	       av1_ctx->bufs.probs.cpu, sizeof(struct avd_av1_cdfs));
-    ...
-}
-
-When userspace submits a frame whose dimensions make dst->av1.color_size
-larger than the capture buffer length, AVD_AV1_CDFS_OFFSET() underflows
-and memcpy() writes sizeof(struct avd_av1_cdfs) bytes before vaddr.
-In addition, calc_upscale() divides by upscaled_plane_w (which is 0 when
-frame->upscaled_width is 0), and set_refs() divides by
-frame_width_minus_1 + 1 and frame_height_minus_1 + 1 (which wrap to 0 when
-set to U32_MAX).
-
-[Severity: High]
-Can enabling the AVD node allow userspace to write out of bounds past
-ctx->job.segments in the H.264 decoder?
-
-When userspace queues a slice with V4L2_BUF_FLAG_M2M_HOLD_CAPTURE_BUF set
-and then issues VIDIOC_STREAMOFF, avd_h264_stop() frees h264_ctx without
-clearing ctx->job.segments or resetting ctx->job.num:
-
-drivers/media/platform/apple/avd/avd-h264.c:avd_h264_stop() {
-    ...
-	kfree(h264_ctx->slices);
-	kfree(h264_ctx);
-
-	ctx->priv =3D NULL;
-}
-
-After VIDIOC_STREAMON allocates a fresh h264_ctx with slice_num =3D 0,
-queuing slices with first_mb_in_slice !=3D 0 skips avd_init_job() and
-appends segments at the stale ctx->job.num index without reallocating,
-writing past the end of ctx->job.buf.cpu.  In addition, avd_h264_done()
-does not reset slice_num or ctx->job.segments on VB2_BUF_STATE_ERROR when
-V4L2_BUF_FLAG_M2M_HOLD_CAPTURE_BUF is set, and avd_h264_realloc_slices()
-skips updating job->num_alloc when reusing an existing buffer.
-
-[Severity: High]
-Does enabling this device expose a race between avd_watchdog_func() and
-avd_irq_handler(), as well as an unsafe avd->m2m_dev lifetime across IRQ
-registration?
-
-kworker                           <threaded-irq>
-avd_watchdog_func()
-  writel(0, ...MBOX_IRQ_ENABLE)
-                                  avd_irq_handler()
-  avd_reset(avd)
-  avd_job_finish(ctx, ..._ERROR)
-    ...schedules next job,
-       re-arms watchdog_work
-                                    cancel_delayed_work(&ctx->watchdog_work)
-                                    avd_job_finish(ctx, state)
-                                      <-- corrupts next active job
-
-Because avd_watchdog_func() does not synchronize with the threaded IRQ
-handler before resetting the hardware and finishing the timed-out job, an
-in-flight avd_irq_handler() can cancel the newly re-armed watchdog_work
-and complete the next job prematurely.
-
-Separately, avd_probe() requests the threaded IRQ and boots the firmware
-(enabling AVD_REG_MBOX_IRQ_ENABLE) before avd_v4l2_init() allocates
-avd->m2m_dev, and avd_remove() frees avd->m2m_dev before devm unregisters
-the IRQ, so an interrupt during probe or remove dereferences NULL or freed
-memory in v4l2_m2m_get_curr_priv(avd->m2m_dev).  Finally, avd_boot() loads
-firmware with relaxed MMIO stores in avd_memcpy_toio() and starts the
-Cortex-M3 via writel_relaxed(AVD_RUN_CTRL_UNK_RUN, ...) without a write
-barrier to order the firmware image writes before CPU startup.
-
-> +			reg =3D <0x3 0x0b070000 0x0 0x4000>,
-> +			      <0x3 0x0b080000 0x0 0x10000>,
-> +			      <0x3 0x0b090000 0x0 0x14000>,
-> +			      <0x3 0x0b0a4000 0x0 0x4000>,
-> +			      <0x3 0x0b100000 0x0 0x10000>;
-> +			reg-names =3D "piodma", "code", "sram", "mbox", "ctrl";
-> +			interrupt-parent =3D <&aic>;
-> +			interrupts =3D <AIC_IRQ 788 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <AIC_IRQ 789 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <AIC_IRQ 790 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <AIC_IRQ 791 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <AIC_IRQ 792 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <AIC_IRQ 793 IRQ_TYPE_LEVEL_HIGH>,
-> +				     <AIC_IRQ 794 IRQ_TYPE_LEVEL_HIGH>;
-> +			interrupt-names =3D "mbox0", "mbox1", "mbox2", "mbox3",
-> +					  "flag0", "flag1", "piodma";
-> +			iommus =3D <&avd_dart 0>, <&avd_dart 1>;
-> +			power-domains =3D <&ps_avd_sys>;
-> +			resets =3D <&ps_avd_sys>;
-> +			dma-coherent;
+> +	job->codec =3D codec;
+> +	job->dest =3D SRAM_SEG_DST;
+> +	job->num =3D 0;
+> +	job->num_submit =3D 0;
+> +	job->num_alloc =3D segments;
+> +	ret =3D avd_buf_alloc(ctx->dev, &job->buf,
+> +			    job->num_alloc * sizeof(*job->segments));
+> +	if (ret)
+> +		return ret;
+> +
+> +	job->segments =3D job->buf.cpu;
+> +	memset(job->buf.cpu, 0, job->buf.size);
+> +	return 0;
+> +}
 
 [Severity: Low]
-Should Documentation/devicetree/bindings/media/apple,avd.yaml declare
-"dma-coherent: true"?  Because the binding sets
-"additionalProperties: false" without listing dma-coherent, dtbs_check
-rejects this property on video-codec@30b070000.
+Does avd_init_job() need to zero the entire job->buf.size on every frame?
+
+When a frame requests fewer segments than a previous frame, avd_buf_alloc()
+reuses the existing DMA buffer and keeps job->buf.size at the historical
+peak size.  Zeroing only job->num_alloc * sizeof(*job->segments) would
+avoid clearing unused coherent DMA memory after a frame with a high slice
+or tile count.
+
+[ ... ]
+
+> +static void avd_watchdog_func(struct work_struct *work)
+> +{
+> +	struct avd_dev *avd;
+> +	struct avd_ctx *ctx;
+> +	int ret;
+> +
+> +	ctx =3D container_of(to_delayed_work(work), struct avd_ctx,
+> +			   watchdog_work);
+> +	if (!ctx)
+> +		return;
+> +
+> +	avd =3D ctx->dev;
+> +
+> +	dev_err(avd->dev, "Frame processing timed out!");
+> +
+> +	writel(0, avd->mbox + AVD_REG_MBOX_IRQ_ENABLE);
+> +	ret =3D avd_reset(avd);
+> +	if (ret)
+> +		dev_err(avd->dev, "failed to reset: %d", ret);
+> +
+> +	avd_job_finish(ctx, VB2_BUF_STATE_ERROR);
+> +}
+> +
+> +static irqreturn_t avd_irq_handler(int irq, void *data)
+> +{
+> +	struct avd_dev *avd =3D data;
+> +	struct avd_ctx *ctx;
+> +	enum vb2_buffer_state state;
+> +	enum fw_msg_sts msg_sts;
+> +	u32 status;
+> +
+> +	status =3D readl(avd->mbox + AVD_REG_MBOX0_RETRIEVE);
+> +	writel(AVD_MBOX0_NOT_EMPTY, avd->mbox + AVD_REG_MBOX_IRQ_CLR);
+> +
+> +	msg_sts =3D FIELD_GET(FW_MSG_STS, status);
+> +	if (msg_sts =3D=3D STS_OK) {
+> +		state =3D VB2_BUF_STATE_DONE;
+> +	} else if (msg_sts =3D=3D STS_ERR_DEC) {
+> +		dev_err_ratelimited(avd->dev, "VP%02ld failed to decode",
+> +				    FIELD_GET(FW_MSG_VAL, status));
+> +		state =3D VB2_BUF_STATE_ERROR;
+> +
+> +		/*
+> +		 * Resetting now will cause an SError since nothing stops the
+> +		 * iommu from accessing the hw while its turned of.
+> +		 *
+> +		 * Only reset in the watchdog where there is a good chance
+> +		 * that nothing uses the iommu.
+> +		 */
+> +		return IRQ_HANDLED;
+> +		/* The watchdog can try again if we fail */
+> +		if (avd_reset(avd))
+> +			return IRQ_HANDLED;
+
+[Severity: Medium]
+The unconditional return IRQ_HANDLED in the STS_ERR_DEC branch leaves the
+avd_reset() check unreachable and state =3D VB2_BUF_STATE_ERROR unused.
+Because the handler returns without finishing the job or rescheduling
+ctx->watchdog_work to run sooner, every frame decode error stalls the M2M
+queue for the remainder of the 2000ms watchdog timeout.
+
+> +	} else {
+> +		dev_err(avd->dev, "Unhandled FW status: %d %#x",
+> +			msg_sts, status);
+> +		writel(0, avd->mbox + AVD_REG_MBOX_IRQ_ENABLE);
+> +		return IRQ_HANDLED;
+> +	}
+> +
+> +	ctx =3D v4l2_m2m_get_curr_priv(avd->m2m_dev);
+> +	if (WARN_ON(!ctx))
+> +		return IRQ_HANDLED;
+> +
+> +	/* if the watchdog_work has run the work has already been submitted */
+> +	if (cancel_delayed_work(&ctx->watchdog_work))
+> +		avd_job_finish(ctx, state);
+> +
+> +	return IRQ_HANDLED;
+> +}
+
+[Severity: High]
+What serializes the threaded avd_irq_handler() against avd_watchdog_func()?
+
+Writing 0 to AVD_REG_MBOX_IRQ_ENABLE in avd_watchdog_func() does not wait
+for an already-running threaded IRQ handler, so avd_irq_handler() can touch
+avd->mbox while avd_reset() is resetting the hardware and cycling the IOMMU
+domain.  Further, once the worker thread starts avd_watchdog_func(), the
+pending bit on ctx->watchdog_work is already clear:
+
+kworker                           irq/mbox0
+avd_watchdog_func()
+  avd_reset(avd)
+  avd_job_finish(ctx, ...)
+    ...
+    v4l2_m2m_schedule_next_job()
+      avd_device_run()
+        ...
+        avd_submit_job()
+          schedule_delayed_work(
+            &ctx->watchdog_work)
+                                  avd_irq_handler()
+                                    ctx =3D v4l2_m2m_get_curr_priv(...)
+                                    cancel_delayed_work(&ctx->watchdog_work)
+                                      --> returns true (cancels job 2!)
+                                    avd_job_finish(ctx, state)
+
+The late IRQ from the first job cancels the newly armed watchdog for the
+second job and finishes the second job while DMA is still active.  If
+instead no second job is queued and userspace is closing the fd in
+avd_release(), avd_job_finish() in avd_watchdog_func() unblocks
+v4l2_m2m_ctx_release() and frees ctx after avd_irq_handler() has already
+fetched ctx from v4l2_m2m_get_curr_priv(), leading to a use-after-free on
+cancel_delayed_work(&ctx->watchdog_work).
+
+[ ... ]
+
+> +static int avd_release(struct file *filp)
+> +{
+> +	struct avd_ctx *ctx =3D file_to_ctx(filp);
+> +
+> +	/*
+> +	 * Wait for any m2m job completions. This will either cancel or
+> +	 * complete the watchdog
+> +	 */
+> +	v4l2_m2m_ctx_release(ctx->fh.m2m_ctx);
+> +	v4l2_ctrl_handler_free(&ctx->ctrl_hdl);
+> +	v4l2_fh_del(&ctx->fh, filp);
+> +	v4l2_fh_exit(&ctx->fh);
+> +	avd_buf_free(ctx->dev, &ctx->inst);
+> +	avd_buf_free(ctx->dev, &ctx->histogram);
+> +	avd_buf_free(ctx->dev, &ctx->job.buf);
+> +	kfree(ctx);
+> +
+> +	return 0;
+> +}
+
+[Severity: High]
+Can avd_release() free ctx->fh.m2m_ctx and ctx while avd_watchdog_func() or
+avd_irq_handler() is still finishing a job?
+
+v4l2_m2m_ctx_release() calls v4l2_m2m_cancel_job(), which only waits until
+TRANS_RUNNING is cleared in _v4l2_m2m_job_finish(), and avd_release() never
+calls cancel_delayed_work_sync(&ctx->watchdog_work):
+
+CPU0                              kworker
+avd_release()                     avd_watchdog_func()
+  v4l2_m2m_ctx_release(m2m_ctx)     avd_job_finish(ctx, ...)
+    v4l2_m2m_cancel_job()             ...
+      wait_event(m2m_ctx->finished)   _v4l2_m2m_job_finish()
+                                        m2m_ctx->job_flags &=3D ~TRANS_RUNN=
+ING
+                                        wake_up(&m2m_ctx->finished)
+    ...
+    kfree(m2m_ctx)
+                                      v4l2_m2m_schedule_next_job(..., m2m_c=
+tx)
+                                        <-- use-after-free of m2m_ctx
+  kfree(ctx)                        ...
+                                    <-- use-after-free of ctx
+
+Closing the video device while a job times out or completes can therefore
+use m2m_ctx and ctx after they have been freed.
+
+[ ... ]
+
+> +/* can also be derived from a version register */
+> +static const struct of_device_id avd_of_match[] =3D {
+> +	{ .compatible =3D "apple,t8103-avd", .data =3D &avd_t8103_variant },
+> +	{ .compatible =3D "apple,t6000-avd", .data =3D &avd_t6000_variant },
+> +	{ .compatible =3D "apple,t8112-avd", .data =3D &avd_t8112_variant },
+> +	{ .compatible =3D "apple,t6020-avd", .data =3D &avd_t6020_variant },
+> +	{ .compatible =3D "apple,t8122-avd", .data =3D &avd_t8122_variant },
+> +	{ .compatible =3D "apple,t8132-avd", .data =3D &avd_t8132_variant },
+> +	{ .compatible =3D "apple,t8140-avd", .data =3D &avd_t8140_variant },
+> +	{},
+> +};
+
+[Severity: Low]
+"apple,t8132-avd" and "apple,t8140-avd" are not documented in
+Documentation/devicetree/bindings/media/apple,avd.yaml, which triggers
+checkpatch.pl UNDOCUMENTED_DT_STRING warnings and dtbs_check failures.
+
+[ ... ]
+
+> +	irq =3D platform_get_irq_byname(pdev, "mbox0");
+> +	if (irq < 0)
+> +		return irq;
+> +	ret =3D devm_request_threaded_irq(&pdev->dev, irq, NULL, avd_irq_handle=
+r,
+> +					IRQF_ONESHOT, dev_name(&pdev->dev),
+> +					avd);
+> +	if (ret) {
+> +		dev_err(avd->dev, "Could not request mbox0 IRQ");
+> +		return ret;
+> +	}
+[ ... ]
+> +	res =3D platform_get_resource_byname(pdev, IORESOURCE_MEM, "code");
+> +	if (avd->fw->size > res->end - res->start) {
+> +		dev_err(avd->dev, "Firmware is to large: %#lx max %#llx",
+> +			avd->fw->size, res->end - res->start);
+> +		ret =3D -EINVAL;
+> +		goto err_rel_fw;
+> +	}
+
+[Severity: Medium]
+Should this check use resource_size(res) instead of res->end - res->start?
+
+struct resource uses inclusive bounds, so res->end - res->start is off by
+one byte.  With COMPILE_TEST enabled in Kconfig, formatting size_t
+(avd->fw->size) with %#lx and resource_size_t with %#llx also causes
+-Wformat warnings on 32-bit builds (%#zx and %pa withresource_size() avoid
+that).  In addition, nothing checks that avd->fw->size is a multiple of 4
+before avd_boot() passes it to avd_memcpy_toio(), which triggers
+WARN_ON(len % 4) and truncates trailing bytes.
+
+> +
+> +	pm_runtime_set_autosuspend_delay(avd->dev, 100);
+> +	pm_runtime_use_autosuspend(avd->dev);
+> +	pm_runtime_enable(avd->dev);
+> +
+> +	ret =3D pm_runtime_resume_and_get(avd->dev);
+> +	if (ret < 0)
+> +		goto err_disable_runtime_pm;
+> +
+> +	if (avd->variant->revision > 3)
+> +		avd_version =3D readl_relaxed(avd->ctrl);
+> +	else
+> +		avd_version =3D 2 << 16;
+> +	piodma_version =3D readl_relaxed(avd->piodma + PIODMA_REG_HW_VERSION);
+> +
+> +	dev_info(avd->dev, "HW version: %d.%d PIODMA version: %d.%d",
+> +		 avd_version >> 16, avd_version & 0xffff,
+> +		 piodma_version >> 16, piodma_version & 0xffff);
+> +
+> +	pm_runtime_put(avd->dev);
+> +
+> +	ret =3D avd_v4l2_init(avd);
+> +	if (ret)
+> +		goto err_disable_runtime_pm;
+
+[Severity: Medium]
+Can an mbox0 interrupt fire during avd_probe() before avd->m2m_dev is
+initialized?
+
+devm_request_threaded_irq() enables the IRQ line before pm_runtime_enable()
+and before avd_v4l2_init() calls v4l2_m2m_init().  When
+pm_runtime_resume_and_get() runs avd_runtime_resume() -> avd_boot(), it
+enables AVD_MBOX0_NOT_EMPTY in AVD_REG_MBOX_IRQ_ENABLE and starts the CM3
+processor while avd->m2m_dev is still NULL.  If an interrupt arrives before
+v4l2_m2m_init() completes, avd_irq_handler() passes NULL to
+v4l2_m2m_get_curr_priv(avd->m2m_dev), causing a NULL pointer dereference.
+
+[ ... ]
+
+> +static void avd_remove(struct platform_device *pdev)
+> +{
+> +	struct avd_dev *avd =3D platform_get_drvdata(pdev);
+> +
+> +	pm_runtime_dont_use_autosuspend(avd->dev);
+> +	pm_runtime_disable(avd->dev);
+> +
+> +	avd_v4l2_cleanup(avd);
+> +
+> +	release_firmware(avd->fw);
+> +	iommu_domain_free(avd->empty_domain);
+> +}
+
+[Severity: Medium]
+Should avd_v4l2_cleanup(avd) be called before disabling runtime PM in
+avd_remove()?
+
+Disabling runtime PM while the video and media devices are still registered
+allows concurrent V4L2 operations or in-flight jobs to call runtime PM
+helpers after runtime PM is disabled, and does not mirror the reverse order
+of avd_probe().
+
+> +
+> +static __maybe_unused int avd_runtime_resume(struct device *dev)
+> +{
+> +	int ret;
+> +	struct avd_dev *avd =3D platform_get_drvdata(to_platform_device(dev));
+> +
+> +	ret =3D avd_boot(avd);
+> +	if (ret)
+> +		dev_err(dev, "failed to boot");
+> +	return ret;
+> +}
+> +
+> +static __maybe_unused int avd_runtime_suspend(struct device *dev)
+> +{
+> +	struct avd_dev *avd =3D platform_get_drvdata(to_platform_device(dev));
+> +
+> +	avd_shutdown(avd);
+> +	return 0;
+> +}
+> +
+> +static const struct dev_pm_ops avd_pm_ops =3D {
+> +	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend,
+> +				pm_runtime_force_resume)
+> +	SET_RUNTIME_PM_OPS(avd_runtime_suspend, avd_runtime_resume, NULL)
+> +};
+
+[Severity: Medium]
+When CONFIG_PM is disabled (for example under COMPILE_TEST),
+SET_RUNTIME_PM_OPS drops avd_runtime_suspend(), leaving avd_shutdown()
+unreferenced and causing a -Wunused-function warning.  Using
+SYSTEM_SLEEP_PM_OPS() and RUNTIME_PM_OPS() (and removing __maybe_unused)
+lets the compiler dead-code eliminate avd_shutdown() cleanly alongside
+pm_ptr(&avd_pm_ops).
+
+> diff --git a/drivers/media/platform/apple/avd/avd-v4l2.c b/drivers/media/=
+platform/apple/avd/avd-v4l2.c
+> new file mode 100644
+> index 0000000000000..5b085fb047d84
+> --- /dev/null
+> +++ b/drivers/media/platform/apple/avd/avd-v4l2.c
+[ ... ]
+> +static void avd_fill_decoded_pixfmt(struct avd_ctx *ctx,
+> +				    struct v4l2_pix_format_mplane *pix_mp)
+> +{
+> +	struct avd_comp comp =3D {};
+> +	u32 sizeimage =3D 0;
+> +
+> +	v4l2_fill_pixfmt_mp(pix_mp, pix_mp->pixelformat, pix_mp->width,
+> +			    pix_mp->height);
+> +	sizeimage =3D pix_mp->plane_fmt[0].sizeimage;
+> +
+> +	if (is_interchange(pix_mp->pixelformat))
+> +		sizeimage =3D 0;
+> +	else
+> +		sizeimage =3D ALIGN(sizeimage, AVD_ALIGN);
+> +
+> +	fill_comp(&comp, ctx->image_fmt, pix_mp->width, pix_mp->height);
+> +	sizeimage +=3D ALIGN(comp.size, AVD_ALIGN);
+> +
+> +	if (ctx->coded_fmt_desc->ops->aux_buf_size)
+> +		sizeimage +=3D
+> +			ALIGN(ctx->coded_fmt_desc->ops->aux_buf_size(ctx,
+> +								     pix_mp),
+> +			      AVD_ALIGN);
+> +
+> +	pix_mp->plane_fmt[0].sizeimage =3D sizeimage;
+> +}
+[ ... ]
+> +static int avd_buf_prepare(struct vb2_buffer *vb)
+> +{
+[ ... ]
+> +		if (!is_interchange(f->fmt.pix_mp.pixelformat)) {
+> +			size_t aux_size =3D 0;
+> +
+> +			if (ctx->coded_fmt_desc->ops->aux_buf_size)
+> +				aux_size =3D
+> +					ALIGN(ctx->coded_fmt_desc->ops->aux_buf_size(ctx, &f->fmt.pix_mp),
+> +					      AVD_ALIGN);
+> +
+> +			buf->dma.comp_start +=3D
+> +				ALIGN(f->fmt.pix_mp.plane_fmt[0].sizeimage,
+> +				      AVD_ALIGN) - (buf->comp.size + aux_size);
+> +		}
+
+[Severity: High]
+Does subtracting unaligned buf->comp.size here misalign buf->dma.comp_start?
+
+avd_fill_decoded_pixfmt() reserves ALIGN(comp.size, AVD_ALIGN) bytes for
+the compressed section, whereas calc_tile_meta() only aligns the individual
+tile and metadata components in comp.size to 16 bytes (for example, at
+128x128 8-bit 4:2:0, comp.size is 0x6280, which is not 256-byte aligned).
+Subtracting unaligned buf->comp.size instead of ALIGN(buf->comp.size,
+AVD_ALIGN) leaves buf->dma.comp_start misaligned; on IAS36 variants,
+push_comp_ias36() right-shifts (dec->dma.comp_start + dec->comp.offsets[i])
+by 7, truncating the lower 7 bits and shifting the compressed buffer DMA
+writes into the preceding decompressed UV plane.
+
+Also, in avd-drv.c, v4l2_format_info_bpp() computes:
+
+  8 * info->bpp[plane] / info->bpp_div[plane]
+
+For plane 1 of 10-bit V4L2_PIX_FMT_APPLE_AX03 and V4L2_PIX_FMT_APPLE_AX23
+(bpp[1] =3D 8, bpp_div[1] =3D 3), integer division yields 8 * 8 / 3 =3D 21 =
+bits
+per UV pixel instead of 20, inflating the UV tile size in calc_tile_meta()
+from 640 bytes to 672 bytes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128-avd-v4-0-3=
-5ad7d52c842@icloud.com?part=3D16
+5ad7d52c842@icloud.com?part=3D6
