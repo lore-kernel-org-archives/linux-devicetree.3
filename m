@@ -1,87 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795904255;
-	b=eyGycXbkOw77hNfXwQTqcKqPTTXqVZfptylyH+NnduMIQDQQQurEHF5MCKGMBJ0Cti8j
-	 bHpY80t2CxbSXk42gx5GDxUt5Vgg4XbJe8dH/85Vjx8PZkuVgHo5IISi3T+QTwnt+MFAf
-	 hAIQrIDCHSEY7EQR5cUYWGjTjOGYJObAotR+SN9Uq2n7sbiaUcLlN3UFq4nzekJ3cGJE5
-	 AU40XKet9pLUftajpr7tNcnHdwcq/8+2fZIuR3rBjAf1iGP9jZeWRsVjApEOddY5/F8M1
-	 alwhswGmMD3bdOoYpz8F7vSFYV0tm6zF4hpMUEz9OASNI1faO5RHVFan34oWgXPnCqw==
+	t=1795904441;
+	b=u8c3hxPlWeEJq3TZ7T86INW5ipJPq3PA5f6Lm6MiSynd83y3Z0RZNeM+tXxdoHAcXZ5T
+	 4DL5UsmFUy9rshmdeSk8sZ4JMQljpLxoyEc3/6m3s7FWvnbG41EeEqynJPZcId7a702su
+	 mqXRvBhLVUoBKJp4i625ol1jeTJFmKuoteU4zR1wHqSXgZBpfic8gvX6v5tvzDKn7/mUM
+	 hQCy4lmJIqtPiTvaSJr6IC7igGvHbhuTLO3Z9Azzp3Q9febSBAEGVg058CW6wd8jNFVZW
+	 MAQH41P2w58uZpGZ3jprsdDh24rvSYraqcTFV4qGGgzWN2ZFf0hN1tg7yKWr/pO4q6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795904255;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=CYlseyBwc3Pc58lG39SOeZH9nuYAnxN1x7qIa4uUXSU=;
-	b=Rbf470ZPCmcZwQCppPEN9WnHRRO73MhNkxXWSgSli0C5kSf712obua4YXQxcq4618vjW
-	 uiPYE4suYXJoIXtJRHx7MgORCQQtXDbFuWhV/ba7D/R0x/MIk2x0VHTqIeXQjvSu7t4yV
-	 ubbo32SpyLhTd52mXugwO4m6NRfX+RmnMpqh6SSeL0vrR6s5nZ5xXVMU0NJK1kzaszBqN
-	 cRQ3sypEYTjN1fXCALv3YQXR9lYSvV6ZTQ1qKaQVzKA6h2wEULrtbBoJpz/rmsLeLP82h
-	 eLRwh5iBnDdYuCFeA3H7/+OMnY7yOe4WcnkBmMnD93bxn5NRr5uTcKfhUaY8tCpL8PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795904441;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=XJAAgwraWtT736CDTPP0ortKrSV/i1p/+mI+vrAECYU=;
+	b=l+1nFc1vjA7MJHW+t9f3t9T9iKe1ROPrPkDqUAABQA6o5cbrykGmbbUfthIOdXS/k7Kw
+	 PuJIvqvrKX9BFhpfm2jy4/48YgSBwLhKtNpa2nbC06JF2t+QFAT4bD0WmTarb1t0FB9hU
+	 SW/1woMiRczIj/TuTzY0dqxiz+x8WRbMw5RzBIBdFKC3MMdZacnuQY5o8oxJpom5qdVYD
+	 AwgiXsAklGq5PLOZHSOxeHgkYBYfQb81G+AoM/UC0NwU1Hm17V71x27bZXGdoNox/IH6X
+	 P1j7RwlwUKXn40ilg6Ht5lIGfW/YWuKuQXGWPtKN5L/vvoDKTAnSnJN5lZFKQe1FI9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kwiboo.se;
-	spf=pass smtp.mailfrom=fe-bounces.kwiboo.se;
-	dkim=pass header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=yG2zQwCC;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b="As/V6NS6";
-	arc=none smtp.remote-ip=149.28.215.223
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZCXjWY4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C25606A327
-	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:17:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87C25606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kwiboo.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.kwiboo.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4638606A31C
+	for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 22:20:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=yG2zQwCC;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=As/V6NS6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kwiboo.se;
- h=Content-Transfer-Encoding: MIME-Version: References: In-Reply-To:
- Message-ID: Date: Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID;
- q=dns/txt; s=fe-e1b5cab7be; t=1795904248;
- bh=CYlseyBwc3Pc58lG39SOeZH9nuYAnxN1x7qIa4uUXSU=;
- b=yG2zQwCCDqvq+vCrRoasMMRnb8SzoyxTn3Rj5sL9+g0G63orr9gQaA16MhJW+jr8fRWJdh2Ma
- 6DA9RV0rXaVYIe4Pn+Z8OHMlEQurZjEl7HBDkgi4T7Mv9rQHxEYehugn7QVisyFqGheFZezEiOn
- O5QcpKPxqaOCyNbMXw5kywYPuWrn2W/H81Ezl/hI2kaCqpn//L6tF2Tkv2bZH4GJxnHg3N7nuPj
- DUl2GDhAjjNjdxzXUi07LXDyMxYOSLapg7dDN+6EHXoDMdNCY1HpNpgRfDepJd5aKCN59Dkfk6Y
- YtUaSPJGwysajFaRDmsMh2zoNJakwSxWpc+iacb7RA0A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: MIME-Version: References: In-Reply-To:
- Message-ID: Date: Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID;
- q=dns/txt; s=default; t=1795904248;
- bh=CYlseyBwc3Pc58lG39SOeZH9nuYAnxN1x7qIa4uUXSU=;
- b=As/V6NS6U2DJS0H3AZchEFmAiBaSGsDJewcOzOVE9FRduQ+EglCX9cYMVxgpWQEL2WD75LXym
- +3jdIXi9SYlTSILR3x0iLYBPmH/iH9iYSLKu+NYCME8pZc9CKisBpD2omjFo6TgjjDSvC6gdSZC
- TTLN2IlUWE+8nQZgfjlgm34=
-CFBL-Feedback-ID: 6b0b52f3265b4cf8ece3f84e:54c662e6e1eb3ae6da9780bd26a85bc5
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b0b52f3265b4cf8ece3f84e
-X-Forward-Email-Sender: rfc822; jonas@kwiboo.se, smtp.forwardemail.net,
- 149.28.215.223
-X-Forward-Email-Version: 2.19.39
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Jonas Karlman <jonas@kwiboo.se>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-rockchip@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Jonas Karlman <jonas@kwiboo.se>
-Subject: [PATCH 3/3] ARM: dts: rockchip: Enable OTP controller for RK3506
-Date: Sat, 28 Nov 2026 22:17:12 +0000
-Message-ID: <20261128221713.47445-4-jonas@kwiboo.se>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261128221713.47445-1-jonas@kwiboo.se>
-References: <20261128221713.47445-1-jonas@kwiboo.se>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZCXjWY4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFB841F000C1;
+	Sat, 28 Nov 2026 22:20:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795904441;
+	bh=XJAAgwraWtT736CDTPP0ortKrSV/i1p/+mI+vrAECYU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RZCXjWY4hEy3AGfqBh3kNDQ5xldutMURgMiccqFszEKGVsIWrwP2GqTHhmbpYY80D
+	 1ZTYE/TB4C3tQhvm+mjXCWc5jlorI790eBQo3ny2WeBpH7vXsNfNVFRlgkY+Llxw27
+	 AC2xhdm24MImwfwOunOHh2e3xpRKt3pDpT/HAZwwXzqo6Rq26KSmD9pWxjC1mYXmkQ
+	 ruNv02lcGGceregBTI/XrgA6EIW4XT88Y+HSs4nU4ItXO0kmOnP1YNlaA1rjxtZYJE
+	 TSOrdPVsKbj/bVNdIC++9Xo0AUrfBlp7uf7aHV3+dGUKsXY1HwbHEDK+hZgDl8PVSj
+	 uRIxqPSHs3TtQ==
+Message-ID: <sashiko-outbox-239087@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 15/17] arm64: dts: apple: t602x: add avd nodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sofus Forstreuter" <sofus.c@icloud.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261128-avd-v4-15-35ad7d52c842@icloud.com>
+References: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
+ <20261128-avd-v4-15-35ad7d52c842@icloud.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 28 Nov 2026 22:20:39 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,71 +59,70 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Enable the One Time Programmable Controller (OTPC) in RK3506 and add
-an initial nvmem fixed layout.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: apple: undocumented dma-coherent property in t602x
+  avd node
+--
 
-Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
----
- arch/arm/boot/dts/rockchip/rk3506.dtsi | 43 ++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
+commit 7082a27a7eaf587260f0d96194b647ed6fbfb7ed
+Author: Sofus Forstreuter <sofus.c@icloud.com>
 
-diff --git a/arch/arm/boot/dts/rockchip/rk3506.dtsi b/arch/arm/boot/dts/rockchip/rk3506.dtsi
-index 6e4d735bd32f..9972a58b5fd3 100644
---- a/arch/arm/boot/dts/rockchip/rk3506.dtsi
-+++ b/arch/arm/boot/dts/rockchip/rk3506.dtsi
-@@ -500,6 +500,49 @@ saradc: adc@ff4e8000 {
- 			status = "disabled";
- 		};
- 
-+		otp: efuse@ff4f0000 {
-+			compatible = "rockchip,rk3506-otp";
-+			reg = <0xff4f0000 0x4000>;
-+			clocks = <&cru CLK_USER_OTPC_NS>, <&cru PCLK_OTPC_NS>,
-+				 <&cru CLK_SBPI_OTPC_NS>;
-+			clock-names = "otp", "apb_pclk", "sbpi";
-+			resets = <&cru SRST_USER_OTPC_NS>, <&cru SRST_P_OTPC_NS>,
-+				 <&cru SRST_SBPI_OTPC_NS>;
-+			reset-names = "otp", "apb", "sbpi";
-+
-+			nvmem-layout {
-+				compatible = "fixed-layout";
-+				#address-cells = <1>;
-+				#size-cells = <1>;
-+
-+				cpu_code: cpu-code@2 {
-+					reg = <0x02 0x2>;
-+				};
-+
-+				otp_cpu_version: cpu-version@5 {
-+					reg = <0x05 0x1>;
-+					bits = <3 3>;
-+				};
-+
-+				otp_id: id@a {
-+					reg = <0x0a 0x10>;
-+				};
-+
-+				cpu_leakage: cpu-leakage@1e {
-+					reg = <0x1e 0x1>;
-+				};
-+
-+				logic_leakage: logic-leakage@1f {
-+					reg = <0x1f 0x1>;
-+				};
-+
-+				tsadc_trim: tsadc-trim@20 {
-+					reg = <0x20 0x2>;
-+					bits = <0 10>;
-+				};
-+			};
-+		};
-+
- 		gic: interrupt-controller@ff581000 {
- 			compatible = "arm,gic-400";
- 			reg = <0xff581000 0x1000>,
--- 
-2.56.1
+arm64: dts: apple: t602x: add avd nodes
 
+This commit adds the Apple Video Decoder (AVD) and its associated DART
+IOMMU device tree nodes for Apple T602x SoCs.
+
+> diff --git a/arch/arm64/boot/dts/apple/t602x-dieX.dtsi b/arch/arm64/boot/=
+dts/apple/t602x-dieX.dtsi
+> index 4044c4f21795f..3cccf103375ca 100644
+> --- a/arch/arm64/boot/dts/apple/t602x-dieX.dtsi
+> +++ b/arch/arm64/boot/dts/apple/t602x-dieX.dtsi
+> @@ -24,6 +24,39 @@ DIE_NODE(cpufreq_p1): cpufreq@212e20000 {
+>  		#performance-domain-cells =3D <0>;
+>  	};
+> =20
+> +	DIE_NODE(avd_dart): iommu@287010000 {
+> +		compatible =3D "apple,t6020-dart", "apple,t8110-dart";
+> +		reg =3D <0x2 0x87010000 0x0 0x4000>;
+> +		interrupt-parent =3D <&aic>;
+> +		interrupts =3D <AIC_IRQ DIE_NO 1095 IRQ_TYPE_LEVEL_HIGH>;
+> +		#iommu-cells =3D <1>;
+> +		power-domains =3D <&DIE_NODE(ps_avd_sys)>;
+> +	};
+> +
+> +	video-codec@287070000 {
+> +		compatible =3D "apple,t6020-avd";
+> +		reg =3D <0x2 0x87070000 0x0 0x4000>,
+> +		      <0x2 0x87080000 0x0 0x10000>,
+> +		      <0x2 0x87090000 0x0 0x10000>,
+> +		      <0x2 0x870a0000 0x0 0x4000>,
+> +		      <0x2 0x87100000 0x0 0x10000>;
+> +		reg-names =3D "piodma", "code", "sram", "mbox", "ctrl";
+> +		interrupt-parent =3D <&aic>;
+> +		interrupts =3D <AIC_IRQ DIE_NO 1088 IRQ_TYPE_LEVEL_HIGH>,
+> +			     <AIC_IRQ DIE_NO 1089 IRQ_TYPE_LEVEL_HIGH>,
+> +			     <AIC_IRQ DIE_NO 1090 IRQ_TYPE_LEVEL_HIGH>,
+> +			     <AIC_IRQ DIE_NO 1091 IRQ_TYPE_LEVEL_HIGH>,
+> +			     <AIC_IRQ DIE_NO 1092 IRQ_TYPE_LEVEL_HIGH>,
+> +			     <AIC_IRQ DIE_NO 1093 IRQ_TYPE_LEVEL_HIGH>,
+> +			     <AIC_IRQ DIE_NO 1094 IRQ_TYPE_LEVEL_HIGH>;
+> +		interrupt-names =3D "mbox0", "mbox1", "mbox2", "mbox3",
+> +				  "flag0", "flag1", "piodma";
+> +		iommus =3D <&DIE_NODE(avd_dart) 0>, <&DIE_NODE(avd_dart) 1>;
+> +		power-domains =3D <&DIE_NODE(ps_avd_sys)>;
+> +		resets =3D <&DIE_NODE(ps_avd_sys)>;
+> +		dma-coherent;
+> +	};
+
+[Severity: Low]
+Should dma-coherent be dropped from video-codec@287070000 (or added to the
+binding schema)?  Documentation/devicetree/bindings/media/apple,avd.yaml se=
+ts
+additionalProperties: false without declaring dma-coherent, so dtbs_check
+fails on the T602x device trees.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128-avd-v4-0-3=
+5ad7d52c842@icloud.com?part=3D15
