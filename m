@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795953204;
-	b=TE6SZbkF13DTGkPjOEBPmX9Ep4OXaeVFb/PQpykNQE6K5cBqSLguJjRRsTZcBLJqdZPf
-	 a28f5tnYKg4XjstXFqu1NefKHAvUQe0RjSER7w5DDj23u08abOmiBV/wV3dkb6EemyxI9
-	 i7Rv8jD4EvhsJ5K0PjO0LHmyzaUvkzztmoaL3bsgKfFAC0x8nibddZtETMt475+aPtpWQ
-	 Om0nysaIGig/RXIOtRafrZBqLhXbu6FuZI0xGW9gs/srqVXeVKuEzp5dsxM91dBjHmrQx
-	 mfDleu5cGIaT6Rn+3KAyDXGOz140fHnJR0fOLjbMOZQb1DJUPEDXmsQtogggzW3EkxA==
+	t=1795953381;
+	b=ew3J4kPMw56ZTlpivpsEVOtFEL+feBbqA8Rv0fpAntkMlrF8/LRBYFFFnSHHuNm0nrr5
+	 gjf3zTcIay4IcyCaHrN7WZwtRrpzAkI2Ztre07iIM/hKImA9Lvu+KKXLKiT5nWjwnGbFj
+	 m6ctzQwNuNe8pJmXI9f9A6htg+fofZyBp1nVfKiEpTzhAvq5QOY/xrEbgtjaX4yq4Nlx2
+	 xIczvzMt7ASKuMcwUEWhgUpPhA58FCcMxYbfnCuQP9mP9pP4BrfjEq7rxYXZkRPwsEITD
+	 O18Zp9g01Vus9rF62z6oLyl0uls8ak+3wuBjNSnNEdrZNPlXnKhFoPB7yGE6mli5Uuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795953204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795953381;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=9W52umYurqfuBFWC4pzaGyJvepW6ISWvbPIpdbaTFMU=;
-	b=EhnIDUJ8+C0MQkcvAsJZUL4kLAXjnSWNNBTCRogfOScI4/o/nh1efwqOnW1Byjt2vLGY
-	 TXreToESg0zBqPrj46q0MpTJtYWJg/jcoeuB8+6kzbGP0LB0k3tEgpfSIXX+1+sWT/36Q
-	 gaXKMVq0O8u3UaPrtnIeeYCJRyL2R7b0HgOySUR5fVxvrpBZQ5HviMUAQ5cCFrI2BzfFr
-	 yg+yHy8JjYnPtNU3B+kNKbWsev1Fzj6/po4qwFRya3JvWavTw0oTbCLTw8hzmms/E7MFb
-	 ZJx2IyXdaiWKJrD1ua1P8pe13f9w+s7xCnGAbmoN16Pv2pRXDNqoxKD/4YmK0z6NDmQ==
+	bh=MWTmRIqyxkIpUBTPYAk43V3YR64YPdOeRhjGfb4iF5Y=;
+	b=DPxsJPotQIU6e35GLIViu2dc7GBOnEUMcRDs+HqQBucGtVphqKcXgt0TAADCiCZdRchN
+	 sjFeU3Y80R2sR+iyHB/N9S1dCCwit2Pbt0es1Mk/FsotU8Hi/LITG5q+jzMdnHGOqhnUD
+	 DRZ0fdUsbHtjk1qt/HuKGKlOETWb9DPCMksPK64/kvY2jvhTYORFZBCRyqZ9CKb/+QNVL
+	 mDCSISoqpOW7iIxOK8eWkaRFbpPsI6eo5VnCWvACRtzX9WYqg/DtrDgCfa5f78qMLHEvO
+	 m2v0j2gIHHdYzdbcxqun48ErW4po9mxkIdofRYMgO8STRyuQmiN/Kig9GwiF3ngyB6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3mdVqoA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RP60wHB1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6B9606A689
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 11:53:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F409606A330
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 11:56:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3mdVqoA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F3491F00898;
-	Sun, 29 Nov 2026 11:53:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RP60wHB1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98C6C1F00896;
+	Sun, 29 Nov 2026 11:56:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795953203;
-	bh=9W52umYurqfuBFWC4pzaGyJvepW6ISWvbPIpdbaTFMU=;
+	s=k20260515; t=1795953380;
+	bh=MWTmRIqyxkIpUBTPYAk43V3YR64YPdOeRhjGfb4iF5Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V3mdVqoAfHh05s0+wWs9bNItOU+c5sBfiXKjty9EhG1qTbgJwO8kHSndvWDTVYYTD
-	 rzqsS/LVViJn8YL+jlA69KbQteMZaVKf71ewQ2fDCNarTxkB1hwrW//cmxKSxWAt7l
-	 1buhwo29K6niwazkBl1VIZFwPwfkjuIRVe/cTdOiQ2Xi3S09Hb0bPSnhjuNHf46cOK
-	 NKxYtG7T9Xxe4fjv9ArE5qaNZM68Fic7k//XlNB2cE9GOfLbWC7QOrQVIUuYcTYkxB
-	 Z144ncFH1P8EALg+SjVuy4KSpquolFyprMKuPFfqWd9LmmU5F65Lk+7Sd5ymMvugZ6
-	 pQLXCe695hh6Q==
-Message-ID: <sashiko-outbox-239559@kernel.org>
+	b=RP60wHB16YCy41UTuTRBrnZNAGnItAlp1xu/+dsWrAdcexa73sTf6zMqn6D32GyvK
+	 0fINTmHnH7QPOGTDYGA0qM7CLYKf98ohcO4ujmf4RSlJJH77fWPv4HKMvkhX4f4pDD
+	 pRfzfgq4KHJwuTsBeWKTB8DJn8b4QSbKPbqNWfhLLRg9FQF717uLAiQ2U68nlsinPO
+	 62URZ3g6JhnaacxQ5nEDNKJP7VauuF5rkjDO1qzrgD3h/KGx9OjdE7QFSqe/C0V3IQ
+	 yE5nvV4eMMEsBYTh2c2+hKYgyGWWB2/2R/tHKa/rayWkFLFaHxgfmQywsQ4DeNvKlv
+	 RTRMY88+f9x/w==
+Message-ID: <sashiko-outbox-239561@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 05/14] accel/thames: Create a context per client on
- device open
+Subject: Re: [PATCH v4 11/14] accel/thames: Install memory mappings
+ populated and dirty
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tomeu Vizoso" <tomeu@tomeuvizoso.net>
 Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261129-thames-v4-5-003b1e3365bf@tomeuvizoso.net>
+In-Reply-To: <20261129-thames-v4-11-003b1e3365bf@tomeuvizoso.net>
 References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
- <20261129-thames-v4-5-003b1e3365bf@tomeuvizoso.net>
+ <20261129-thames-v4-11-003b1e3365bf@tomeuvizoso.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 11:53:22 +0000
+Date: Sun, 29 Nov 2026 11:56:20 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,149 +61,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] accel/thames: broken multi-core DRU channel check in
-  thames_core_read_caps()
-- [Medium] accel/thames: race writing context entry in
-  thames_context_create()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] accel/thames: unzapped partial PFN mapping on error in
+  thames_gem_shmem_mmap()
 --
 
-commit 7eb0354ce4ccbc601749105abe32aaddd5f51384
+commit 4ae1719a36f423f47f5340a069ad63c6b97c835f
 Author: Tomeu Vizoso <tomeu@tomeuvizoso.net>
 
-accel/thames: Create a context per client on device open
+accel/thames: Install memory mappings populated and dirty
 
-This commit creates a per-client context on device open, managing an
-LPAE I/O page table, ASID, VA allocator, user stack and save area GEM DMA
-objects, and IPC context table entries across the DSP cores.
-
-> diff --git a/drivers/accel/thames/thames_core.c b/drivers/accel/thames/th=
-ames_core.c
-> index 8053eeeb39022..d1140a374bd62 100644
-> --- a/drivers/accel/thames/thames_core.c
-> +++ b/drivers/accel/thames/thames_core.c
-> @@ -140,8 +141,16 @@ static int thames_core_read_caps(struct thames_core =
-*core, struct thames_handsha
->  		return -EINVAL;
->  	}
-> =20
-> -	if (tdev->has_caps && memcmp(caps, &tdev->caps, sizeof(*caps))) {
-> -		dev_err(core->dev, "Capabilities or window sizes differ from the first=
- core's\n");
-> +	/*
-> +	 * A Context maps every core's DRU channels when the Context is
-> +	 * created, from channel 0 on a core that has not attached yet, so a
-> +	 * core attaching later must report the first channel its Contexts map.
-> +	 */
-> +	if (tdev->has_caps &&
-> +	    (memcmp(caps, &tdev->caps, sizeof(*caps)) ||
-> +	     dru_kernel_channel_first !=3D core->dru_kernel_channel_first)) {
-> +		dev_err(core->dev,
-> +			"Capabilities, window sizes or first DRU channel differ from those th=
-e device was set up with\n");
->  		return -EINVAL;
->  	}
-> =20
-
-[Severity: High]
-Does comparing dru_kernel_channel_first against
-core->dru_kernel_channel_first reject the second core on initial attach
-whenever the firmware reports a non-zero dru_kernel_channel_first?
-
-tdev->has_caps is set as soon as the first core attaches, whereas
-core->dru_kernel_channel_first on the second core is still 0 until the
-assignment below this check.  When the second core attaches for the first
-time with a non-zero dru_kernel_channel_first, this check compares it
-against 0 and fails with -EINVAL, leaving the second core offline.
-
-Because core->dru_kernel_channel_first is 0 on any unattached core,
-thames_context_map_core_regions() also maps DRU channel 0 (the firmware's
-private channels) for a core that has not attached yet instead of the
-first core's dru_kernel_channel_first, and a second core reporting 0 would
-pass 0 !=3D 0 even when the first core reported a non-zero channel.  Storing
-dru_kernel_channel_first in struct thames_caps and using
-tdev->caps.dru_kernel_channel_first in thames_context_map_core_regions()
-would fix both the comparison and the mapping.
-
-[ ... ]
+This commit replaces drm_gem_shmem_object_mmap() with a custom mmap
+handler that populates page-backed buffers upfront using
+remap_pfn_range() with dirty and writable PTEs.
 
 > diff --git a/drivers/accel/thames/thames_gem.c b/drivers/accel/thames/tha=
 mes_gem.c
-> new file mode 100644
-> index 0000000000000..e1f36a0daf3b8
-> --- /dev/null
+> index 3c2846bb5297d..930444a732e78 100644
+> --- a/drivers/accel/thames/thames_gem.c
 > +++ b/drivers/accel/thames/thames_gem.c
-
-[ ... ]
-
-> +int thames_context_create(struct thames_file_priv *priv)
+> @@ -834,6 +834,50 @@ static void thames_gem_shmem_bo_free(struct drm_gem_=
+object *obj)
+>  	drm_gem_shmem_free(&bo->shmem);
+>  }
+> =20
+> +/*
+> + * Every page installed now, dirty and writable: they are pinned for the
+> + * object's life, and the helper would take two faults on each.
+> + */
+> +static int thames_gem_shmem_mmap(struct drm_gem_object *obj, struct vm_a=
+rea_struct *vma)
 > +{
-> +	struct thames_device *tdev =3D priv->tdev;
-> +	int ret, asid;
+> +	struct thames_gem_object *bo =3D to_thames_bo(obj);
+> +	unsigned long addr =3D vma->vm_start;
+> +	struct scatterlist *sg;
+> +	pgprot_t prot;
+> +	unsigned int i;
+> +	int ret;
 > +
-> +	ret =3D ida_alloc_range(&tdev->ctx_ida, 1, THAMES_MAX_CONTEXTS - 1, GFP=
-_KERNEL);
-> +	if (ret < 0)
-> +		return ret;
+> +	if (vma_is_cow_mapping(vma))
+> +		return -EINVAL;
 > +
-> +	priv->context_id =3D ret;
-> +	priv->context_serial =3D atomic64_inc_return(&tdev->last_context_serial=
+> +	vm_flags_set(vma, VM_PFNMAP | VM_DONTEXPAND | VM_DONTDUMP);
+> +
+> +	prot =3D vm_get_page_prot(vma->vm_flags);
+> +	if (vma->vm_flags & VM_WRITE)
+> +		prot =3D pte_pgprot(pte_mkdirty(pte_mkwrite_novma(pfn_pte(0, prot))));
+> +	vma->vm_page_prot =3D prot;
+> +
+> +	for_each_sgtable_sg(bo->shmem.sgt, sg, i) {
+> +		unsigned long len =3D min_t(unsigned long, sg->length, vma->vm_end - a=
+ddr);
+> +
+> +		ret =3D remap_pfn_range(vma, addr, page_to_pfn(sg_page(sg)), len, prot=
 );
-> +
-> +	ret =3D thames_context_va_init(priv);
-> +	if (ret)
-> +		goto err_free_id;
-> +
-> +	ret =3D thames_context_pgtable_init(priv);
-> +	if (ret)
-> +		goto err_free_pgtable;
-> +
-> +	ret =3D thames_context_map_core_regions(priv);
-> +	if (ret)
-> +		goto err_free_pgtable;
-> +
-> +	ret =3D thames_context_map_user_pages(priv);
-> +	if (ret)
-> +		goto err_free_pgtable;
-> +
-> +	asid =3D thames_asid_alloc(tdev);
-> +	if (asid < 0) {
-> +		ret =3D asid;
-> +		goto err_free_pgtable;
-> +	}
-> +	priv->asid =3D asid;
-> +	dev_dbg(tdev->ddev.dev, "Context %u: ASID %d\n", priv->context_id, asid=
-);
-> +
-> +	thames_context_write_entry(priv);
-> +
-> +	scoped_guard(mutex, &tdev->contexts_lock)
-> +		list_add_tail(&priv->context_node, &tdev->contexts);
+> +		if (ret)
+> +			return ret;
 
 [Severity: Medium]
-Can thames_context_write_entry() race with a core attaching or resuming
-when it runs outside tdev->contexts_lock?
+If remap_pfn_range() fails after earlier scatterlist segments have
+already been mapped, does returning without zapping [vma->vm_start, addr)
+leave stale writable PTEs live while the GEM object is freed?
 
-CPU0                                  CPU1
-thames_open()
-  thames_context_create()
-    thames_context_write_entry(priv)
-                                      thames_core_attach()
-                                        /* firmware boots and clears IPC */
-                                        thames_core_wait_handshake()
-                                        thames_context_rewrite_entries()
-                                          guard(mutex)(&tdev->contexts_lock)
-                                          /* priv is not in tdev->contexts =
-*/
-    scoped_guard(mutex, &tdev->contexts_lock)
-      list_add_tail(&priv->context_node,
-                    &tdev->contexts)
-                                      /* priv's entry on core is missing */
-
-Calling thames_context_write_entry(priv) under tdev->contexts_lock while
-adding priv->context_node to tdev->contexts avoids this race.
+remap_pfn_range_notrack() only zaps the single [addr, addr + len) range
+that failed, and VM_PFNMAP mappings do not hold page references.  On
+error, drm_gem_mmap_obj() and drm_gem_mmap() drop their references to obj
+before __mmap_new_file_vma() calls unmap_region().  If another thread has
+closed the GEM handle concurrently, drm_gem_object_put() frees the
+backing shmem pages while other threads sharing vma->vm_mm can still
+write to [vma->vm_start, addr).  Calling zap_vma_ptes(vma, vma->vm_start,
+addr - vma->vm_start) before returning on error would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-thames-v4-=
-0-003b1e3365bf@tomeuvizoso.net?part=3D5
+0-003b1e3365bf@tomeuvizoso.net?part=3D11
