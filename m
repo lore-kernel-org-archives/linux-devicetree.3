@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795994864;
-	b=EZRDLFo+byE54m23OS878s1qf+zUKzP7yczMLrykavLWqWwSjH7t5d6czuIUSeJYfMFx
-	 tvsnNanyjLMUL91265PATvJv6leXFHyaVozCJSKcwQ3AT2h/UN+05aXaX0HMyuoO/HM1X
-	 C5/ynqvywPf4X60Q1OijOUOtjs2hCkjo5KCG64neFsbtVNDZn6U+HYfdlsSfkRzDnuk3j
-	 lqrXETATPC4jpAGtCdZrM1TmJFk5VfKU7rGZ+TAb9efgsZ7L6Vmuq02oVJ+sku4BlyDfL
-	 yD8bEX/vC3gzl/kO2UXKTOczZzJlgRzwI0y/uDBx/qYjoFsJBbwrhQdVZV3T2bUar+Q==
+	t=1795995002;
+	b=F6duJErSiTfsQw4eel/lDVS8Wr8E0m5rHTqJOp/ziJNR8peuKhKYE8SBXdk7Wptm6MXm
+	 UUtvkLRaKFb/fB6w4txLYp0tz6cPmeWidotrYNXVNN/ewRlSaDztK4OQbTpxjjy3LsAcU
+	 7/jjIwaqJEaV8wJAa03uHlY5SdExKHPnq96ls8Yu+YjJctzlOrFfrW0miqpyGTIzefdtV
+	 9y0hxXAJAVzes5TrdWPLXviEeANdKLg2TtF9YNPwFt2OjoB2TPsIQZU4WvgFxSr/gyNhE
+	 rqdOvJzi9B3uT/93Xz1sDUrC+SBs4fF9XmM1r6DbZE2z2w8bfRZCTtdLzmMb4IdWU6g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795994864;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795995002;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bhTDThRTlFNpVbNwnjSSjfWsWs51UEhB9tlfgJZa5/0=;
-	b=ByyDvKMmh6pcKzXsvpznjBzzW1/OlmZ+GtFMHwETUqa86lxn69hRKLZbP2RzHLz12p4J
-	 ZJFQ51XFZiRb+ypOqqZcQyw1LmKpQjCUpP1yZX9Cw8KdLJoaJ86pi97figcdDrTjsNA5y
-	 1oS94qad8Z1H17wzA0y4QVaX5xz7g5w2Xkv6O5cWrdXlCD3M7QuFVmWW/AncgvMBgyuGL
-	 u2iyvwTm21Gz23m6BYCORP+k7LDmwm3bqd4RezkAkGZAIOXwvBlZJttIM3pkF7aGDdfAC
-	 vjhYM6LgHeGD3MpUc3MCk4Weo7TpStt9dCbJNtmU+MD45/1kb83yi+92P94f+evK+IQ==
+	bh=xkQ/w8bDc427BFy4Cqsq1Zn0v7yjG7r2sHfHcBhCjJM=;
+	b=JdwplQAe1kes2j6uMLX/hTJB287rXSppbMTrl99Y37yi+GB6W4Hre5mtIrl6XWcc4URZ
+	 ShnwS8Q5RvaVOO4vNN4b0KiPLaN0ckI7yHclo7+gYfVUHkj9euQPxPeLBXxa8htwHkNqT
+	 V+4K1KUuQO1x22XEhTNC0p0bkWh8yZvApcma+Gqwh2wNWh6TTITZLUNp8BHTXVky5CHKA
+	 /tip06+OWi5tT7GPPpu0osB69w92zrRz/M1YyqSsCMUL0MxPeFIdW1G7kparQ3Rujj4Z5
+	 ceKi3KElKEhCadeyZU9MLFjqJvfIbToE0/NdqzW0usUPbsPEKlaHSvX74BdtvOBIDOQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lyeHCRuv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BuzP3w97;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0638D606A329
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 23:27:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0638D606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03489606A327
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 23:30:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03489606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lyeHCRuv
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b2382bf051so5005451b3a.3
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 15:27:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795994863; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BuzP3w97
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b542b4d7bcso725558a91.0
+        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 15:30:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795995001; cv=none;
         d=google.com; s=arc-20260327;
-        b=cs4Dkzx5AbyyWa2mnuY7CB1+b5bBEZwja+QqBSKckdMwk++lfr7AGE5KhfPSY6pMQn
-         9dyDr5aSKHHwQwT1Tmzr9FLONfPJk30rfnt+WG9t8dNXAtOK1n8KH54WwlGfIYWkZ1UG
-         O89suedDltlwWZS/leV9DZrFbc09ijsE87rP0sXWwqhVHLNWk6k9amgS2sC16lj6lhFU
-         WuawU4WckSWY2OlSezJDlxnhzcot97e3UTKot8rfKUi/MMizNTqaglwL4khXEhGm6j7R
-         Qrw0Lz2AZnBbpqQxT4iLvOx/1VHA5LR5ZhP5rlLMH+CBilqopxA0iJ5q+GNDBw30eE+u
-         VfZw==
+        b=Xn+RdueCmx9An6uIDEf+N/31RhJ4ZojGOXdsxZibKYlZLvrC5JxjtwXkxyHtHEMs6e
+         7CINcydpytL2mSI7hwAHX0Lt6AJMYIxokyH7RAOeEdVsBjmO6cAXiJmQyXU+eDH7ti4W
+         P+SbWVwuox/Cjftpud/O56bp7ol27Tdjc0AWgN3+d0g1UmBYFcqPpBMDD9Qq9+K8Tmkk
+         PZ1wjBEBRDXY/MhAqLpCX+uDO5cGcm7FdcVs81V6x6ZjDOdfKydgqf8aSJSQtXghyRK8
+         kHijDD+Mp4shwLUhlmzH5HmebMrqVPFAmvRsBFi1tJm2gr4ztnadoZcADlP4cWTfxKaj
+         ZeYQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=bhTDThRTlFNpVbNwnjSSjfWsWs51UEhB9tlfgJZa5/0=;
-        fh=SoKj5A/41IxuPd871eauEhLH5BeSgRE+YOnC/CF+9y4=;
-        b=sdlS+OBujw1ZtaKCzYlFmQUDmub98YmdTXSL11sVKrcGgPz18RDW45o14txsOHSIsy
-         RxMyJwVmunYqFN8Lf+9bdQKYbqy3SgCuXwLdCLvX85NKhw5232ymUPdmDlaJBHWFV2b5
-         n+sK6GSsOfXJjXwVlhusSKcDnmyxqJ9vBIe9c5GJGkxrABGJcis5Ch2+uFCqoVu8bvDJ
-         mKRKbI5ImyLNYhIJVaFaXW81Oa0gTCbZUI56waNxgoui3nyZlX5X/9dkCn9N/0I21BD0
-         iCFMqxNG9X2SB0WrDctEIJEdVIV6RT31gwOEx1maq0CseHSzj2uL5mGTgVEcu6TEkbuv
-         h1yg==;
+        bh=xkQ/w8bDc427BFy4Cqsq1Zn0v7yjG7r2sHfHcBhCjJM=;
+        fh=VbQ1voGcgwdF9E74/dkAXt0QfxqSYRzIjyREnCX9uNk=;
+        b=U7hMogCSjUh6wFkZmB65fBSB5/I6bV7vgM8/HBYOJav8gzJTqJzIutjpc1H0e9JNWP
+         HFhUGwBiBp8Do/nEx6/UaxnYpF2xAywMnhKikz0shbqkD/pNxJ3241/blbPC1CjA6pFg
+         r1UOdFuRC9DQr9YEwKPo+DFeJ1cM8tRsmUiurvsXLGV3wNFL6GKtp0x8w+Mv0BhhdumE
+         UYsYYqKF8tsL52MYze69ri0en5ju135ds8pbyhevZ6WOEpAlQf9c3mWKmiN9NAhs4K3M
+         mihWvGLX3HWZmRLZo+zpvr8G6msyoFmGm2kaobBICoXYNYR/1QXsJ3hvLs4vsTdjX+Tg
+         p0pQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795994863; x=1796599663; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795995001; x=1796599801; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=bhTDThRTlFNpVbNwnjSSjfWsWs51UEhB9tlfgJZa5/0=;
-        b=lyeHCRuv43oy/QOPMT2MOAtQ/LRe5wYoPy0mxDCMtod/X172QvVjaRpQ6ecQe8szB/
-         1KfK7eywbS42IZcJn77zNZC/wC8DBad4rupHqelKrqwSfqJRfQB1rLQwQvlZNYG6H6Ec
-         aNfur/sEj0y3gnfSK1Cjxsr5k1c513kjZFhNjmZNIROtiuJRWTmeVVnBrcPQaWv59Hw/
-         dk/bSfHRgDEnVV442gdnh3n7LXpLAThzzKJJHjmqyVJ6aXnc5jUEP2KtMzC1/z0gbVeS
-         bsoHb5VSGZaG60uId8dJ2r0aYcaYjbVgdJXApB+0tosa2Na+mJNizmvX7yjnE9PXjp/0
-         /WEg==
+        bh=xkQ/w8bDc427BFy4Cqsq1Zn0v7yjG7r2sHfHcBhCjJM=;
+        b=BuzP3w97GMFVl1PCtxnjZlvPkGnFhCbg/C3V1YRLk5BTbk5UeWCL3l8aFr+159XN6C
+         isUn+bYKF+tns2dtPGeC8MX9v0E74Ypic0yG1XKuzFmFjyt5b4SPnYzOXMti7lX/N7Zv
+         LJhgMu07LPUye6laJsHjzpEl2DeRUTA8Avz/50lMHviRWk8f0FHKtdqLt0PoLEjksG+v
+         xaNAzmLQ2hYxD7xvwXwSQahFJqVETy+p/KrTheRWp9VMI8n5AhkNiopgFMqlK4Ajys90
+         L++7nNjuNE+J0PZR17hwTF779Wr6EKTxYAQL2f8vXbguvaEXlspZzAxEZm5cGtWDSm2e
+         N/HA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795994863; x=1796599663;
+        d=1e100.net; s=20260707; t=1795995001; x=1796599801;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bhTDThRTlFNpVbNwnjSSjfWsWs51UEhB9tlfgJZa5/0=;
-        b=NfMc+ef3CrQc6EWBtg/5vz0KhI53bf0T6LgYW6CgIPx1DBY4CWk8QXDIH9e16d68ax
-         Jo8ZnDZv9ZVct/y1oiU4RdPG6YKxl3fIJm6ekdL56obruy0dYYKTRdwyr7c06NUzMQqP
-         SizEEeaotO28gj3cO84H8asL+mrXjgMxm4m43SC5P4NL5y6xzg+E6yIODVfM54qCnqUC
-         ay1tz3ZtAAgT0y/atWWlIuvNCnt6oleTAJKRxrPRm6m53x8mJmbR237JC0aRsOLZhWC4
-         YaZ1BAn/RZiuzlzNfjqk2fMvJ6CSI7aoXXL2xx36zsHI3SIgxBYRQv1zYEGRbnO06bet
-         NKnQ==
-X-Forwarded-Encrypted: i=1; AL+hErHyLkEMnUUQBqtTMhRw5yzAly7P/6R93JW3kwmkQxJt3/bCb5BRmvl/8xx0v0lVmYvxjD+JDggEHVtg@vger.kernel.org
-X-Gm-Message-State: APuU4Z87kwSiw7McZ/KEpIcRJDOMt/pz4BhFcPgA5iRlsdw5nWaJ4q9l
-	nyotRqn9EhC3x/GFWAplpSO3dYy7rADb89F8xTgpEZ+7E1Bm2z1ldggDVL+U7K+4STPG9dJ3E+t
-	kdjDFijtfQYpfITd1abgyVtss2TANqkM=
-X-Gm-Gg: AZFdTZfB2ahQk5KhPbP7hjGHpG12YCM6we9k6CjwUED1U2/jYQ4wT2BRxqdMRXnHzkY
-	q1Cjj+msE6p8TGqoQRwSRtVYKuyKWLo0Kvh/KbcgKSvwTe4zkFOZjmxP4Mczv1497mJx0pVYKkd
-	pMlTJXSGAgowmTINVCGZr6igCHSn/Bm3YnVgCEoWyMwT0ng+uGUb1JchT+9/urM2Jic12tk8RgG
-	SJMg5sYN+ES6AuXE42UceF4YLXJY0dGaD3wQKC+0D7LuEG7uB7hlFTHOEh90Gk9HMQJ0jigYvRI
-	XE3M1l7U+qt1UNmWlONh11Wmn+d+LZsnK7r7lRz/SP/NN6lpAwyzuoirFT+qHFoUqflLnO4D8t9
-	EO0luIBbd5EhZjSPOeHruJF8gCpcx7G1lGMV8Qyt9xyH548JTHeMt
-X-Received: by 2002:a05:6a20:6a05:b0:3fa:adeb:3986 with SMTP id
- adf61e73a8af0-401493a669amr37314891637.7.1795994863099; Sun, 29 Nov 2026
- 15:27:43 -0800 (PST)
+        bh=xkQ/w8bDc427BFy4Cqsq1Zn0v7yjG7r2sHfHcBhCjJM=;
+        b=HMu0sgW20e4EGGrV5HXJi0YGJgaM74qg0OStSjvUrAfcTMH2BwOV30c0evFFKiy2Oh
+         Sr1Qy6cQA44uRs5qCJH+DPN07XW7NxL9OMSAFBCAI3+saRR6E8fHWkMgqZyDu1wIL8Qd
+         5wbipPaecCmmvkK0MugFZ4nq4ICSUbIMV9TMl/VbDHyUeOuu1H0c/fUESCFvXD+MScWe
+         paUVwl4mtKoDUPKnDvPxmVx3B1UY++Z35TedXHWU0bygRX24Rv5GdFUA8Tqi58HcpSWK
+         ziNuekcayKp6zBvKq89NKQb2FFZxkiEZkR+bufzyxjv/oDzqj5va69rk5GqpLnFi1lKu
+         My0g==
+X-Forwarded-Encrypted: i=1; AL+hErEk6LdYqk2CfDu3xcolVhvSpvH224HUrZLV+gudUzHsJx/4O3Rz29DGuHWK56goyOTXhg3ZG55jK5b5@vger.kernel.org
+X-Gm-Message-State: APuU4Z+040yjw94Db7vanVbjtA2LCrDQBzhxb5bjA0WmkSntfPpWrtyA
+	xoC5JLuUTNiYEbqvd7/wyOXKy4+/rNvuRKWy338PSley6oFX0py/qzfs4A5R1fjsx/TlfBLnRF/
+	XhDDKYRZviV894pJFNZClQEaWO7ObkXw=
+X-Gm-Gg: AZFdTZckX4zvUd9pMd8NTbNEtjIETnijlvx+ho+wcHC0K0XqBM2v/fZEzvFsFaUIB5g
+	WHW0iWfkoP+kJhk0IuBQs4WoQUXRYYUc5ylCnxXP7c4O6+gwBSlkBAIL521+lnr/LFPmx/C5cg1
+	zq0DQusST+OOuiiwhoPWeiqyJKivQA0luhVYCxwGD+0dBf/et0Um2C3s3AkUsBStx98MvrnRxge
+	y1lEEBaVYOyJ2RZkAHv3C8LdqkG+YYPRu/T5eaMKVmzEzxK9eMzfBtN/kEWB4URNO61HzgVEQSY
+	caMIx3d3c5syPUSR8T5W1tAqNYel93RCPWbQn1Je4AkwIig1L4sl4AqTE8i18X0kO8xs6S2kwX9
+	/ECAWOofwOtTuDsFOft88HSGJWxWFmKHDnxTT3EephIRlHzd1E7ZI
+X-Received: by 2002:a17:90b:3148:b0:3b4:9a2:9a45 with SMTP id
+ 98e67ed59e1d1-3b41c92eb40mr33738585a91.45.1795995001266; Sun, 29 Nov 2026
+ 15:30:01 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,70 +104,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124215048.42074-1-pmazzini@gmail.com> <20261124215048.42074-3-pmazzini@gmail.com>
- <49872d49-ddcb-4cd9-b4a5-ae6ab95e115f@arm.com>
-In-Reply-To: <49872d49-ddcb-4cd9-b4a5-ae6ab95e115f@arm.com>
+References: <20261124215048.42074-1-pmazzini@gmail.com> <20261124215048.42074-4-pmazzini@gmail.com>
+ <1eb33e7a-38ba-43c1-bf8d-477d75071e7a@arm.com>
+In-Reply-To: <1eb33e7a-38ba-43c1-bf8d-477d75071e7a@arm.com>
 From: Pablo Mazzini <pmazzini@gmail.com>
-Date: Sun, 29 Nov 2026 23:26:47 +0000
-X-Gm-Features: Aa3M54qu5Xac36jYYrXFRy3v0DQ91EGXTvDrN4_dHr_Yt7Y3vfSpkLqbpvqcht4
-Message-ID: <CAAxh=jvgZ78nFb7AQ7TsrXFus1BNuahnrQAK5f5KezDk17SpPg@mail.gmail.com>
-Subject: Re: [PATCH RESEND v3 2/3] dt-bindings: pinctrl: sun55i-a523: one
- interrupt per implemented bank
+Date: Sun, 29 Nov 2026 23:29:06 +0000
+X-Gm-Features: Aa3M54pi1yg-loozNxx8ThrV-hhdP2rvoQcAu6qc60Mg9aWbfdqQZjPkvGPYZyc
+Message-ID: <CAAxh=jvRgZMXVNQXiYU7QtcwFKn5=KcnU6W0wgM1B1n39OHt5Q@mail.gmail.com>
+Subject: Re: [PATCH RESEND v3 3/3] arm64: dts: allwinner: a523: drop the PA
+ GPIO interrupt
 To: Andre Przywara <andre.przywara@arm.com>
-Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
 	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
 	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-sunxi@lists.linux.dev
+	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On 11/27/26 15:01, Andre Przywara wrote:
-> I wonder if we should have a Fixes: tag here? Pointing to the revert?
+On 11/27/26 17:11, Andre Przywara wrote:
+> I think that deserves a fixes tag.
 
-Yes:
-
-Fixes: 11f25ac56372 ("dt-bindings: pinctrl: sun55i-a523: increase IRQ
-banks number")
+Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO interru=
+pt")
 
 Thanks,
 Pablo
 
-On Fri, Nov 27, 2026 at 3:01=E2=80=AFPM Andre Przywara <andre.przywara@arm.=
+On Fri, Nov 27, 2026 at 5:11=E2=80=AFPM Andre Przywara <andre.przywara@arm.=
 com> wrote:
 >
 > Hi,
 >
 > On 11/24/26 22:50, Pablo Mazzini wrote:
-> > The A523 and A733 have no PA pins, the A523's PA IRQ bank is not
-> > implemented, and the driver no longer counts it. Go back to one
+> > The PA IRQ bank is not implemented, and the driver now numbers the IRQ
+> > banks from PB. Drop its interrupt.
 >
->                     ^^^^^^^^^^
+> "the driver" probably refers to the Linux driver, but DTs live in a
+> different world, and are independent from any driver implementations, so
+> this is not a good argument.
+> The real reason is that the binding changed, to only count implemented
+> banks, even though this is not explicitly stated there.
 >
-> Just for the records: some Linux driver implementation is not relevant
-> for a binding. This (or rather the changed, but undocumented semantic on
-> how to count the IRQs) is a breaking change, unfortunately (and it's me
-> to blame), but I think it's the more sustainable solution than the
-> existing one. And since this is a revert, it's somewhat confined, and we
-> can backport the Linux changes to mitigate the problems. The A523 IRQs
-> were broken from the beginning, and my original change just somewhat
-> papered over the problem.
+> > This reverts commit 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add
+> > missing GPIO interrupt").
 >
-> > interrupt, and one debounce period, per implemented bank: 10 for both.
-> >
-> > This reverts commit 11f25ac56372 ("dt-bindings: pinctrl: sun55i-a523:
-> > increase IRQ banks number").
-> >
->
-> I wonder if we should have a Fixes: tag here? Pointing to the revert?
-> It's somewhat debatable if that makes sense for a binding patch, though.
->
->
-> The actual change is fine:
+> I think that deserves a fixes tag. Backports are somewhat questionable
+> for DT patches, but it helps for U-Boot, which would import tagged DT
+> changes only.
 >
 > > Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
-> > Acked-by: Rob Herring (Arm) <robh@kernel.org>
+>
+> The change itself is fine:
 >
 > Reviewed-by: Andre Przywara <andre.przywara@arm.com>
 >
@@ -175,45 +163,22 @@ com> wrote:
 > Andre
 >
 > > ---
-> >   .../bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml   | 8 ++++---=
--
-> >   1 file changed, 4 insertions(+), 4 deletions(-)
+> >   arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi | 3 +--
+> >   1 file changed, 1 insertion(+), 2 deletions(-)
 > >
-> > diff --git a/Documentation/devicetree/bindings/pinctrl/allwinner,sun55i=
--a523-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/allwinner,su=
-n55i-a523-pinctrl.yaml
-> > index d7d0ba32ced4..c04b04acf6e4 100644
-> > --- a/Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-p=
-inctrl.yaml
-> > +++ b/Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-p=
-inctrl.yaml
-> > @@ -36,7 +36,7 @@ properties:
-> >
-> >     interrupts:
-> >       minItems: 2
-> > -    maxItems: 11
-> > +    maxItems: 10
-> >       description:
-> >         One interrupt per external interrupt bank supported on the
-> >         controller, sorted by bank number ascending order.
-> > @@ -63,7 +63,7 @@ properties:
-> >         bank found in the controller
-> >       $ref: /schemas/types.yaml#/definitions/uint32-array
-> >       minItems: 2
-> > -    maxItems: 11
-> > +    maxItems: 10
-> >
-> >   patternProperties:
-> >     # It's pretty scary, but the basic idea is that:
-> > @@ -133,8 +133,8 @@ allOf:
-> >       then:
-> >         properties:
-> >           interrupts:
-> > -          minItems: 11
-> > -          maxItems: 11
-> > +          minItems: 10
-> > +          maxItems: 10
-> >
-> >     - if:
-> >         properties:
+> > diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm6=
+4/boot/dts/allwinner/sun55i-a523.dtsi
+> > index 85ef492ffeae..fc4d714a96ea 100644
+> > --- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+> > +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+> > @@ -129,8 +129,7 @@ gpu: gpu@1800000 {
+> >               pio: pinctrl@2000000 {
+> >                       compatible =3D "allwinner,sun55i-a523-pinctrl";
+> >                       reg =3D <0x2000000 0x800>;
+> > -                     interrupts =3D <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>,
+> > -                                  <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
+> > +                     interrupts =3D <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
+> >                                    <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH>,
+> >                                    <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
+> >                                    <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH>,
 >
