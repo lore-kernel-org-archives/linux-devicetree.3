@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795943351;
-	b=NYV0KQmHYOzcMFwanATUvdOKyxHB/1/8x+BqmZkxFnG6Do/yroceichXoaw2IN0vqnAU
-	 4izVpWvDC1knarYLxqY2zRWl+LBY1CiM1GeTtmGY9JM+qsYZHHpklsGQizW7IoSicpybV
-	 b7xhvYeczDFFdVPjmeMlyNIZI687juFh3l9CM+YMjy3ER/RmZ+PhkdF/OHY0Qn6m2o1U1
-	 zp6PqhfgEp8U1wd13FB1XBZdzKP95U/muGp9nxUucq924ur0JF0/BzZjbPFz0H5YMDZ9L
-	 zfzRsdqoMDykPYslapUoKoJpTrTijw7E05elcZoV/SwbkDRJrKx4llYMm89z107PG+g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795943351;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=FnDTrockLKqNzEDmdBZfACImqZFEcFoKc7MkH2iGm+o=;
-	b=hAqlZtI0GnP6DRjYMWLbord5yoM8JLetnE6M5DLD6W0BWwtxfv0ytfzwea4GqtBQVjzm
-	 RZ51bOUR87/vJ0eFEYywGgz+z0EVtwx36oLPyHu/SXjEKjyAAnk6rBxCE/A/kvamdM3U9
-	 CE6ekSqW3+PGAwJGo1padtETkNRBo7hnfTI2TfC1L+y7E0v3N/OPS8BBJOAe7/7hdXQ9A
-	 Mp/XWoKJkn9RoghdJ8+MnjcsWSUpR1pQUoJd1fqzzJRjKyvlX8hYB54Tr491qKW/3vc5s
-	 CFNda6/AlU6/mYFUZj2Ik+Cc1brQGcusN3J5vTBCtyt3pYTNARopYyeQVKTdBSF6KSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tomeuvizoso.net;
-	spf=pass smtp.mailfrom=tomeuvizoso.net;
-	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TWGjHOjk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795943449;
+	b=tv+i74ZC5vQTYO9L7kBHRcZULXbrcwbe8ETNosg+uQWieymPDQAziJx1latQvqwGLKGx
+	 t8fC/APs3sHeXuWsa56tBo0Pl8kgZxOrjagDQ1Og2XtPaq8tXPwrLkFZwzp0UZ5H++M2S
+	 pZNFoV9nGWynpYSnLTgXe46xC/hEU3d1QCXQPHf845HlECtduP7NhXPwbSAM/aIHnZlDe
+	 f6it8bhjAU4dadt9SXslnQCApQY5cdTjGL+kalPplfY/1oWJxTGDl67g9KlRth4MROUcY
+	 EQhvj1q2q9XGMnkzo3o/zwgtde/y25MI6+tx2Q8cHV83ry/w/peORB41jRpw16Inc6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943449;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=7JphOwg1W/+QHkD3uHt6vx/Hl0Ist7v8DtHp5T4NZM4=;
+	b=Vh6Mf9Y/WvKuBiu29if8QUJvgYIKN5DduO31XgISRyqg/eOyb/iXLq/IiAIYyI59+B5F
+	 yevQWzmdEN19YScHon42eikpBJdZFgF21/raMJgcwlpQu/CZpPuTK9KGsEFX44Tws6D/j
+	 Ke0LhfTy6BhzJnNTBBSr4tUyCmjIugVfxXF8Cbmtc/CHaGXkrTA/LFs1kJvwU68DYCH1B
+	 M2dSsdYzGUuTI6qOQ6VKMmQwnRzm5G4jUQdRQMY9dGfs+dsweIj5AyxN2Y62tnMGhX2WH
+	 BT6ZrSSxi8DMoW+8161Y0DmYAS6S2xCO7jMJObdnJHFKqQXCzISsAzDjarN5NnThrvA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6t1SP8c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D609E606A32A
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 09:09:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D609E606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3A6606A323;
+	Sun, 29 Nov 2026 09:10:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TWGjHOjk
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-9495e8ae23aso777197285a.2
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 01:09:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795943349; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OenPnFAFmzpewHc1sOM4ML8SpEAL+kPk35thQ23BZYFqrF513wg2fTxNDQfV5Texxq
-         HdQzK822Ay3aLYJOud7X1BN3qJelJCi6iE9mSAeXbxSWAUNrLDB0R47XazR9ZglP/BGo
-         Zxyli3jMJ+q2VCm4AxGWTOyQ+cEzTIV+qMGsAHxDkfy1QDSKw/vl2D7Z4KfNx5bjWq82
-         bThk56wzAOrm0KVb8RBLyNNaGQLInOvg5M6Bm216dPP1/S1mpWDcLbtZcpI1hDkLR+HF
-         XhKv0KQ5FhmJZ9fWnA5+BLuvZs3FeDP9sKmi011j+HLcUSh1t2ON5v98Ix14wAASoz1Q
-         GfWQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FnDTrockLKqNzEDmdBZfACImqZFEcFoKc7MkH2iGm+o=;
-        fh=OwXuCzL9gMXcaHgLIqnS+67jNargxRjT3/x3x7heURM=;
-        b=TaXpnxo4eJurPfEQeoA+4dI26hEoMC2no4175/tOCHrB/YlgQO7o2hFJyEvYGdq82+
-         klWggO73iD/bbqJQiMAkiSwXiimIPXf7lRL2cPVYCq95Zz83s8z+Rbok7/dZHZcvBNdk
-         ZOV85FnzrD+so3+t9b31ggl7ykzvRKqU4VLnVcR2lc5k001lndBxz3hBzreeJvK8+VUQ
-         KOM4h81cABovHdEwM/sAE+0ey4MzGzMXuAVUtuJWbc0itRFQbTz5JCMJ+51RAnJ6llSx
-         2jdriOlxZeYej0Z4kTPE3CFEra2nLIZKtGZ2Kt2XXyatDG8Bo5F0xp2dfI8coCjlvLwJ
-         Uf+w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795943349; x=1796548149; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FnDTrockLKqNzEDmdBZfACImqZFEcFoKc7MkH2iGm+o=;
-        b=TWGjHOjkCyh8i1LC9v2HrvjXDrVe8PeuAUXDz58x9noe2aBv7IssmWCGYT9rV4eMDw
-         tynZD8QR3vYRGJACr64LfbBn0YHCQfJQ2ErprG0QxbifAs/zho8w49s5P1ewmUKSblB5
-         23KmD1XtFnA9mndzmFBcN7855CEMpgOfu87xcouIUeQ/ceCt4irzFCdHXTHCbXbH/xNu
-         dwFnBnqrMTEQQnLp/kAElZb3z6YeWahNo3b3xg/+YSx7N4G5WjnfdgVKewhr5oZhkK8Z
-         ZXq8LKUcuNtAX/eJ7RFUz/70Eq7v7M0fKnvy6QJxl1k9dRnOXBdyRIMFSMLz5SHKvqmY
-         FbkA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795943349; x=1796548149;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FnDTrockLKqNzEDmdBZfACImqZFEcFoKc7MkH2iGm+o=;
-        b=Uwot1fKElaNa/LozBj1q2UQkvvb7gKzlNItZ6ARIZJXAztfpwCvfNIFZI1cZLIQT1h
-         Qyjld20wCBZtEUSnB7ifuPkblyjMFXZvW0TJQqDJ8P64GQYPi26wBQxBFK101bMGG/Jh
-         5SA1lpsEhuEkpYmKvd+77jLsDvxlMQ2b3lLRgyGQ1G5O6ja1uO2ALmuI0xrC8lvXXg9u
-         44oLOJF5gqcxoL1vWm7Ybt3B5COqFgWqVlYZm5PZVpW/so9XhxJtU7IsfZ3afIxmvK15
-         Yvw05VgCBZsoOuM+WothoPaO2OxnKuV7fns6uThKaap6BBooqC49x/lUkQ5tXDnmROA3
-         5EQA==
-X-Forwarded-Encrypted: i=1; AL+hErH5HXIqcwGXTVvTtnWj9QB2j4m+jbtSD81LIIdHek9WktrkPlaO8J1IQHw8LFJez67xOPy6ROuWXDA+@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Fbsip3ijICIpbCGumCLDhpDL7qWOghppVWDHNg1DGXhc8iWrh
-	I1iFCq72IRTuq0/sp2yT0BMAWS1MpwvkCw9G2aCI6oxm+ZmpsOOkX5ef93ENojE4nYgM/vN/IIV
-	fdXiE0JnSheE9ccHRNhz847z2oSBBn5zYrroNZ3PmYw==
-X-Gm-Gg: AZFdTZdbI7U8WwACa05r9CbvVA4+1zec2fkZpCmea07hwxk2hBXfAMdT67Ap/vDDxep
-	c7X+S3m6afJhQw4tCDyZX02pUuexRVVFY2BHjWT02npGd30M6k2EGt/9NMU5pUwnas8U6aJe5Fq
-	suq9tmiXCBdcEIvYWrIx7FchUuJvGDca7Xn5+edgh1gC9bMj1058JPn8a/BV5AoTqpZ2R9O8lkA
-	XQP5dkGzsTmC2AsWqwhkfR9yRWa7dfIjr5bUO4iNBtwQDGgOetWFGXqIeo1HTMNsaVnUAHcrmz2
-	vlKQV5iz2Uv0k4U/2wA0Dm8z3vILLs0MUokYSfBHoSzFBlCE1dVXv/ohVTr6DyO9XEpjDOAL72F
-	CP1DrO+zZnUxH32s23Pg5MgnZwYMZpn37rkF+a2Y0H4D8oyMxUh0EM1opcvRD5xxmM7BkdA+6uq
-	GREV9EAlePeic2rERJz0o=
-X-Received: by 2002:a05:620a:2856:b0:949:873d:3dbf with SMTP id
- af79cd13be357-949bab58cebmr5607247885a.59.1795943349594; Sun, 29 Nov 2026
- 01:09:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6t1SP8c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 940341F00898;
+	Sun, 29 Nov 2026 09:10:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795943448;
+	bh=7JphOwg1W/+QHkD3uHt6vx/Hl0Ist7v8DtHp5T4NZM4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=I6t1SP8c71kLu8Ota8fACgBjjti2dW5biki1aujzjWbZ00JP/vHDlGfeSKI3hGW/5
+	 KfFjF9PvlV7JNLTQpC/2VDKwvVbzslE2ReRlVhKzadK62OL40tI4H5Ziq5lIqeZCU4
+	 ETiAXq/Frj7dBX7TIZeNrfvDflQMlgT3pmVKU7njltLsHS/6Hv3pAzzQJ2nnr7G12c
+	 g6gi1l9JG6nDERGraqvQQrexSXbJPD4zOlujSkd+25TmfjlIUxh8QL1vFZp8L9XaZ8
+	 LqP/3Ovi6pIkXEj1SJAtlLcwCkOQjwKsAHYUUgGNJQxNsSMv30zT9QSOqDVu2oY6vD
+	 70EgRLfEqm0iw==
+Message-ID: <c7f3f408-dac6-400b-b669-327257c2db37@kernel.org>
+Date: Sun, 29 Nov 2026 10:10:42 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,96 +51,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net>
- <20261023-thames-v3-3-3ab40aa17157@tomeuvizoso.net> <20261026-encouraging-musical-piculet-debfeb@quoll>
-In-Reply-To: <20261026-encouraging-musical-piculet-debfeb@quoll>
-From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sun, 29 Nov 2026 10:08:57 +0100
-X-Gm-Features: Aa3M54p088p2E6A7GgcpyVfXAcHpn3uSf2z8DN35tS-j3XUAwdabl24tI07yYyU
-Message-ID: <CAPsqS2Rapsi407Eop8D+SqujFvc=8H1207r_B5=0G8skdMFs8A@mail.gmail.com>
-Subject: Re: [PATCH v3 03/16] dt-bindings: remoteproc: k3-dsp: Allow
- referencing the timers' power domains
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Tomeu Vizoso <tomeu.vizoso@gmail.com>, Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
-	Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, Andrei Aldea <a-aldea@ti.com>, 
-	Chirag Shilwant <c-shilwant@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, 
-	Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Robert Nelson <robertcnelson@gmail.com>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Jani Nikula <jani.nikula@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, 
-	Markus Elfring <Markus.Elfring@web.de>, Bjorn Andersson <andersson@kernel.org>, 
-	Mathieu Poirier <mathieu.poirier@linaro.org>, Suman Anna <s-anna@ti.com>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-arm-kernel@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
-	linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] arm64: dts: qcom: eliza-evk: Enable DisplayPort
+ over USB Type-C
+To: Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-usb@vger.kernel.org, venkata.valluru@oss.qualcomm.com,
+ Jessica Zhang <jesszhan0024@gmail.com>
+References: <20261127-eliza_evk_display-v2-0-e4223634aa2c@oss.qualcomm.com>
+ <20261127-eliza_evk_display-v2-1-e4223634aa2c@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261127-eliza_evk_display-v2-1-e4223634aa2c@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Oct 26, 2026 at 8:51=E2=80=AFAM Krzysztof Kozlowski <krzk@kernel.or=
-g> wrote:
->
-> On Fri, Oct 23, 2026 at 08:39:28AM +0200, Tomeu Vizoso wrote:
-> > A firmware may drive the core's timers, which need their power domains
-> > held; the remoteproc driver does not hold them, so let the DSP node
-> > reference them for a driver that attaches to the running core to hold.
-> >
-> > Assisted-by: LLM
-> > Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-> >
-> > ---
-> >
-> > v3:
-> > - Initial version
-> > ---
-> >  .../devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml | 17 +++++++++=
-++++++++
-> >  1 file changed, 17 insertions(+)
-> >
-> > diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rpr=
-oc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-> > index d6319c8e96f8..80eaef0a19b8 100644
-> > --- a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-> > +++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-> > @@ -76,6 +76,23 @@ properties:
-> >  # Optional properties:
-> >  # --------------------
-> >
-> > +  power-domains:
-> > +    description: |
-> > +      Power domains of the SoC timers the running firmware ticks on an=
-d
-> > +      times its work out with. The firmware programs these timers itse=
-lf
-> > +      and makes no power request for them, and the timers' own nodes a=
-re
-> > +      reserved for it, so nothing else requests their power; a client
-> > +      driver of the firmware holds them on while it drives the process=
-or.
-> > +      The processor's own power is managed through ti,sci-dev-id, not =
-here.
-> > +    items:
-> > +      - description: power domain of the first timer
->
-> first timer
->
-> > +      - description: power domain of the second timer
->
-> second timer
->
-> No need to say that power domain is a power domain.
->
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+On 27/11/2026 06:23, Vishnu Saini wrote:
+> The EVK routes DP0 to a USB Type-C connector driven by pmic_glink.
+> Enable MDSS and DP0, and describe the SBU path needed for DP alt mode.
+> 
+> An onsemi FSUSB43L10X on the EVK board routes the DP AUX pair to the
+> connector. Model it as a gpio-sbu-mux, with enable on TLMM 177, select
+> on TLMM 178, and L17B as its supply.
+> 
+> Wire the pmic_glink SBU port to the mux and mark it as both a mode and
+> orientation switch, so AUX follows the cable orientation.
+> 
+> Tested with a DP sink on the Type-C port in both cable orientations.
+> 
+> Signed-off-by: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
+> ---
 
-Thanks, but I decided to have the firmware request the timers via
-TI-SCI, so this patch isn't needed and I will be dropping it from v4.
+DTS cannot be combined in this patchset and must be split. Don't mix
+patches from independent subsystems when you send something explicitly
+targeting only one subsystem.
+See also: Documentation/devicetree/bindings/submitting-patches.rst
 
-Regards,
 
-Tomeu
+Best regards,
+Krzysztof
