@@ -1,73 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795993743;
-	b=1tCQfqWYDmpJ5je4yn5BgxX469j8fs72glUW2fTmB6gPIy+XBvf/6vCw9Q9ORqIoxS7/
-	 Xp27W0e4f2j59O3HYs0HVZRtwIMrMWXztS6JUL8Wd0HLzrZP2mDAQqWa2ymi/BV2WnedC
-	 7haL3BcdFZ7dYHErBivwTrryneTs6ARc4ujGnDM4bKmGws4JkOnLjfcDC1+T1N29ZogpX
-	 p8FXXKOiRsiNCjbzRTxF63RaovhKjtLgcDmsQ5KdSA1FOv7fXjqFdFkaA9X6wqFTUMYNp
-	 fQg1BYQaa8QFcGqSaq3MOYnfH34ii1p9OFGJeIKiYWZ+yT32ySOK9iKr6G/aKgC5ZuA==
+	t=1795994518;
+	b=042zxH2bWBufVKoqr5zHTgvJDjuDn7HmaKkK66smjs+5sV8MuWQVw0UvPAos7lJHmYqY
+	 U254gUo8fLyEKHNDnnjQAf7ZpXYtKboHIdhfv2eEnXP6VoERGgA0mjKLwwy+cw6MHF/HF
+	 0OkrxIvOFDPxBIh8rC/yTxbP2iz//VKF9Vj/SrjzypinsRtJpcQGm21mA7cjhy8fuzChk
+	 kKCb5J0GPbmI39VIOXpATJYYqV9x0IYdbp/Gu4q6Ny5CbVRQsyy0TdEz/DCis4wmUGVHz
+	 7qsRVady7Pyfl3id4gfgd/1qUYxHwsmNrMyOXdIJzpJFe7/CjoplyQivstBlZ5Zelzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795993743;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=moCqXGguquTvcmM/y3cZ5LdsQ4rVKJ1AViANAgzRODlOqjGuozUGZabTCraj9vM93ke8
-	 bFk3E/V8R0TQiqXOLvkLKKmgd5yOmdfyiBuDttzCBomQ/0BXOohRQq6UZ4F+n9lxPvtDx
-	 UR8dXeBbc99vDiLK2vP6Cm7yk2wxWUiW3O3pmBh/WdjgvvR4e2Thlph9yVJvlEVE69CXJ
-	 nzu7EFjU0B5ffo5m1mPt2/lk+rRkKav1WluxcVI7F3h8Y1wKP8eCfUE9Pk69abk496L9d
-	 MDHUjNIDIgtpCNK8VHewrrgEXP0BEI5Ed+h6UKfUzmGmljxQD2Hzw6XXMMYdPrIyacQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795994518;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=O+4El239IsJv9Sstfb1jBiBJ95s/FRc26qaOlf8TOpk=;
+	b=PbJ64VPYvhlZ9zKy5DpQ7q24u+w0NBwcipVdg+eUkq+X1VRcWGL/o3OFMknGsI//DFcA
+	 Q4/jw4IV3mue6FovYvRwjVP7H+v0kxFHrYthXAW7PIEr7LV/D1kb7BbcYC+ZfYCN36vfz
+	 gXDRnEDE2MxNxZkpHViV2evgvM4FplYd3Sn+ikIyjrPvbR6naTR1FgAVPhD49cl9g/k8L
+	 72nvk0ANX1JebNsQhJRslXZPLM8WctmSS8GxDN4PFdYdMBp9Do14jz6AokiRDp382kreJ
+	 ouUeuIG7IFiT9woVJfK3psYA8dnMlHHK8dR+Oh2ZyQsSqHetKGO7aB9s5icWmUXW6gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CF0YJKog;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrUlcB3t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 408A9606A31C;
-	Sun, 29 Nov 2026 23:09:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3618606A31C
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 23:21:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CF0YJKog
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64C21F008A0;
-	Sun, 29 Nov 2026 23:09:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrUlcB3t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E667E1F00898
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 23:21:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795993742;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CF0YJKogd0XZjj3DV24LmLUsrqYDBG6IQsiK+5nzilCjyThyrhMp2kCr672oLUuAR
-	 sBmvXGYPE+z4FFyThDOGMjs5PEb44aRU0VM5PYFEZS3iNszHU/bJ+ozaSXxKFESo2f
-	 tWD/Nqhw+Y+3tj++EZeV3dYnsRdEaFrCQW1F9XoTHhcC0F5B1c+G66KWCDV+9mNEko
-	 AM5dcRoz4Kz4D61sqK7QHXYGkKNkYIotapEjW0leVdpbmZPK5/8m2plfyoWcDqeGNy
-	 OX+Im7RjWBkf7+SEwjvSnY3ZP0feFGfflUAQ9LPLGvL1oOV9lGHw/gdnPJqY74wIzX
-	 OS0WTrYWGZ93w==
-From: netdev-bot+sinfo@kernel.org
-To: Christian Marangi <ansuelsmth@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Lorenzo Bianconi <lorenzo@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Philipp Zabel <p.zabel@pengutronix.de>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
- Justin Stitt <justinstitt@google.com>,
- "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, llvm@lists.linux.dev
-Subject: 
- Re: [PATCH net-next v23 00/15] net: pcs: Introduce support for fwnode PCS
-Date: Sun, 29 Nov 2026 23:09:00 +0000
-Message-ID: <179599374018.3305.12658787398568569648@kernel.org>
-In-Reply-To: <20261129230558.612526-1-ansuelsmth@gmail.com>
-References: <20261129230558.612526-1-ansuelsmth@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1795994517;
+	bh=O+4El239IsJv9Sstfb1jBiBJ95s/FRc26qaOlf8TOpk=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=mrUlcB3t24t2to4WpLCYb0htCJ/q9rllr2hF9aW/7aB1LhP2ENad2tAWYG5UmJG+9
+	 TVTo/SxOsHT2nC0RABuXWnO0NLdiGdRqvK2gEm2DASTUDpYtkJnzT38RMVSu95IYDY
+	 IG+4J5iUNCBqNeQCjgQtwKhl/PUM+fsK2fT7sSOb72D/krrw6TM+IGvjCKx9QUxwbq
+	 wzxxtPMfPWkbdQkZH8/G+zGpbDrjptFZOpT4Eb9e9usvP6hEfCpppt9GGbUNFmpw+C
+	 1quzxnpt08R+hTuwfCBskVzrT88cWLvmjJO4WZRLsRtX9FAiI3TdyPIHRPIhrd3Fn1
+	 OPxRgjMurBlqQ==
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c1a3374400so7942648e87.2
+        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 15:21:57 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGrTdbOsIYVgcsqachQOrGCWvRO/MqdWpYAO/5TvK2aR0AvpuiQwb8TZbmwQDjqMDVXjaIimUHvQEPv@vger.kernel.org
+X-Gm-Message-State: APuU4Z/QzYmLiJM4tS7NXLwfwKeSsvIGc+BXNOFjNaHiLe/0lhRrf8C+
+	RqRySyvtnSVORZlOaEknP5uC2pV+OjTgu2Sdurf+ecG9Cp+6i/qP3KwTffLeA5QbIo8/cfv/cOB
+	Anetw9T0XAfwriBcqxu8ftKjGPi2Fq3c=
+X-Received: by 2002:ac2:4c54:0:b0:5c1:4e18:39ca with SMTP id
+ 2adb3069b0e04-5c1bc7cf9a4mr8893066e87.21.1795994516748; Sun, 29 Nov 2026
+ 15:21:56 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,26 +59,38 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261117-mt8163-pinctrl-v1-0-2cfd12206b17@protonmail.ch>
+In-Reply-To: <20261117-mt8163-pinctrl-v1-0-2cfd12206b17@protonmail.ch>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 30 Nov 2026 00:21:42 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=zMrxi9GKPxvxOKjOgEO=bMLn6qUdABXnG5jNowiu56A@mail.gmail.com>
+X-Gm-Features: Aa3M54rKipmwODXkG2eqJnb7PR3sgsBeen-4viaBsOyOw8DDeasb-NJh03P_c5s
+Message-ID: <CAD++jL=zMrxi9GKPxvxOKjOgEO=bMLn6qUdABXnG5jNowiu56A@mail.gmail.com>
+Subject: Re: [PATCH 0/2] pinctrl: mediatek: Add MT8163 support
+To: bengris32@protonmail.ch
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@kernel.org>, 
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi!
+On Tue, Nov 17, 2026 at 10:12=E2=80=AFPM Ben Grisdale via B4 Relay
+<devnull+bengris32.protonmail.ch@kernel.org> wrote:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+> This series adds device tree bindings and a pinctrl driver for the
+> MediaTek MT8163 SoC.
+>
+> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+No review for almost two weeks, and while I know people
+are overloaded this needs time to sift in -next so patches
+are applied because LGTM.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+If people are unhappy the patches can be backed
+out, and incremental fixes can be done in-tree.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Yours,
+Linus Walleij
