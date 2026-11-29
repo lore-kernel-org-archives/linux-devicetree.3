@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795911225;
-	b=eGTCK7AlPP+u+o6HJUUefsrQehtxgR1ra51TaIJ1Dg5Hg8iAG1+exQ/iR75uicn+DK+K
-	 zHslKMY4CfNo+l7YwPNahIpcy2NUNHHgyXbNtR/acwsRAgeyZhf47c/m2lcB/4ReVwSvQ
-	 0vrarNNBTuM54JQY/Ue2yJDk5rcYfpomkN7VXXIsfYtxnQR6ZntRpUxrrWSEO2dA0GKML
-	 Cyfp202wJx5Tf2l3JBHYJzFRDapRnM1QTEjhlr/30/FWPrLbJNejoe3Fqr5kYqt39eKBv
-	 08wkXBO5DuO6Y1gmI5uNYFuALUAfcFvA1DeevBNZkxdXCn8FmPANfIVe12rxu8l5MvA==
+	t=1795911228;
+	b=n75gL4H6YOIPjTGmp/8BVRBBGTdY2H1Hs8RY5cKpUODSXiDKbFDs4h1fq1XmRXzJq5is
+	 oJzPo+RWiyvrgDiZqzgGscc00hlPYrIZcuPpsCiODdqM3/AVhQLIL7p4fDZ1RYl5rVX9Q
+	 s2WTuUHDgj3L4RLwJs9HJdqT8OcsxQ99J80CvoDe+PI80beARO35gAFBxP1vxd3lVLzJG
+	 KupVV6julhLVz1QSn0J/xwbDjRjh3lKQu9MPd9Mens0t09qkWuMOn7zcemrWMb4/opOVv
+	 CZF/owHd6drMebC/ZesycEoAfr6fMW9oz1MxseIC9N5OyE2EVKR/xuPkiF4PnEipX6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795911225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795911228;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JzARBBGT7qu02SqrrS73WJA0zKgHi6WmWmKRlVd6YOo=;
-	b=sSDEJAsNC0IpkaoYQP2BLIJCke9dW5uhGwuQt8HIFvIAnskiIN9ooRtT8HuTxbBMAaeO
-	 XLz2piKYq+4oUhMcl8ixo7ayzVOdA2lMgPePwR0fT6aKgUhYbrOazwnkwNlHd3Y8oqr84
-	 5Y1FqLGllhReeXXReCEHJOETVrRyGVEQM4M0w1AlYeS8p8KXSAq4a+w7wOV2JcE9mopmU
-	 V+XlkvNiS74W3k6QuBi5urW4S+/IAUAiRWL0AqIi/guyzIW53AZGUjh6MPRybq+Ca1G7q
-	 4J5BU6XNXM5xth1L7owye9gZ1cJUlLUXvpkEgrIj9HyBB9/qGYvkjxPs/aK2Pq7QLlA==
+	bh=MCMtyEyd09oi0b4qtBUEGKU/yChTyTP/LUOPRQobgUQ=;
+	b=dvDXCEQ8zJ7cGqDLHwAI1ft2N6WYgk5p6556dcD4cT7BnFn9LgFIzsdR69Ej312lbO1H
+	 H4v+24r0u3gBlmq1pBjDpsjg1GU87G21HEEK5V2TUq9g2oBLUar41bTjSt2MA7Llltzxp
+	 kaSdpbpfWB4acqB6UoOf9gXYmbBWbqx016tl/a/1re7/jrYoj1Rig4nGCB208uXNjrkuQ
+	 KAiRimPZ5twyUnX8OHd2uqC5R5/c86jh/+oQ+d+CWla9gngZQOAPGyMmRBT2u4VcKUDPs
+	 AXPOhuA6uCJvBixPAtT2h65dt6a4P+zZezuScmLlocRk/KnCXggpw+WqBr9dIZxcmwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bqHJd2ls;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xaxy4Mhq;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A954606A33D
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 00:13:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A954606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2DBB606A336
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 00:13:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2DBB606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bqHJd2ls
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb61185057so58943735e9.1
-        for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 16:13:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xaxy4Mhq
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so89735985e9.3
+        for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 16:13:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795911223; x=1796516023; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795911226; x=1796516026; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JzARBBGT7qu02SqrrS73WJA0zKgHi6WmWmKRlVd6YOo=;
-        b=bqHJd2lscouVG1rB7tza696WqyNF/IgQJfYELbfmZh10FuecxW5yPO0kZ80QWpyfAs
-         OxzO7AKTySumCKdyWenvdNZeuZv5hwqYi4NnhDIX0GrxTGYm8ekm18W95PyB23RJ1gjx
-         uF1oLOEK4tsHW2W4BCM3V/jUDxwwJjYEip7AWqBRnvvq698CsPjACPtzpIX5bkRGeSIb
-         zjoSdQ/2tmqYhiMxrfbcKFBKFHobNbYU/6uj5G3tJO823Tt+eA/Juq7PskUYfSctC07i
-         0/bIL1k5nYUpoj5u9HaySKHp0nR748gk0gVtZQox6oN7bu+jApRbEfkmgE1pmbehORUG
-         NIqw==
+        bh=MCMtyEyd09oi0b4qtBUEGKU/yChTyTP/LUOPRQobgUQ=;
+        b=xaxy4MhqFPNYyKcJv34iUd8Q+SUmxeH+7aAk+e3ZwNoDD3l5PcZsG6qFdqkqjeQj6G
+         Lt5jvZi2Uz01XksZDpT1/ChAIWpKqnI05wn+rfF6i4ptzFaDMaBpBQod96Qb0+cxCWyL
+         kU0xgplCG0wGzVVVn5HFVKXRaSk4uZpj9obr87/XaQfocmr3uj6nyGExr5iUQJ0wYC1w
+         qpC2rlwFyyFcy9ymQZN9HwG/iWDsnOK6PxaposWLCBy89PDPOI/NxDdwOfvmY5XnGCjO
+         fgZQi6X9L8mo62yPcNm3snpOb9E4jPFhDu/xtU18GGqsQMois2Iuc3NcBj8XHbEPWq/v
+         GP8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795911223; x=1796516023;
+        d=1e100.net; s=20260707; t=1795911226; x=1796516026;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JzARBBGT7qu02SqrrS73WJA0zKgHi6WmWmKRlVd6YOo=;
-        b=Jm4ylduR38Uhm+SIuIeguVwM8GdtjBRqW8ILw0xrnWx+Hh/eVobKU3nJLFsUvcaJih
-         4RTDAClt29bLQyxPHI8fn4Fij1XVEXSzoMfi6mdf9geiZ0uvKKWAa7wjplwR+kE20xgX
-         e9XyUHe0TCt8d3Bk2JR9klKixPsHpp+h03C1Teku1QziQVJa6JDSDN510xe+uYlmnBV8
-         z8+MOk887dYSQtoINKczxWIb/dL9XdxIgAxt87EsIhFBDxTiWLM0Pf43q8QRlYPIGay9
-         WjKvBNLMyfuBsOW3tH0mMJYUkWBeQNHC9rXcnvqIudtOmVSz923NwnS1pwb08sFpTJ4h
-         Llqw==
-X-Forwarded-Encrypted: i=1; AL+hErGWqAAA/710K3z4dKiF8CR6wZcWAHrBNUC3D6o9JooRXvpmoYpDKrE3z6oOhWh71jDJ5TR3Vn3lpGlA@vger.kernel.org
-X-Gm-Message-State: APuU4Z/kAiQBiZ3yl7kuHrxYhRiEcuG1IagnlF5W2WjebPJOfpDetib0
-	sT+CGhDlxdcfbmdZ4wDlBaBjajzOuVz6qLG2lGHExelHwCBkPpgs3+3Z
-X-Gm-Gg: AZFdTZfDiFz+kls/A2Cr7RJTID/Mmwbs/NRUayjA0Qgsj10xPaXDw2Wzk82CcKI9Gz7
-	F6W8La2xBrAUzlTIZX8xpT0Zcu6bd5gQsWPOgAg2EH3ut7p4RteZFXeBfG1w0tLJKts64Hbspf8
-	sqD7VrtWxlPpkQBanxn6c7FhzfL6b0op05Xg4ddcCoJWmSndhbl+LAjpS62oS0UTnOVuvp6Aq0y
-	wrB7JPi37HnnQbrmP/nmnA4v1/MCIcTkGv4PXm8gOZjqRaZreM0TW0GGVjmgK4sIkCMwT/1P0kS
-	sGd42jqD/Lkdp/WA5a64yKACNGGzfNW4e6f//gvcZp+t6+JSrvOW41L3/84rrKqoAYqslSaaHFI
-	yCrU4+HylPoUhbR4v1aDNt5Daeu2HJKFXi446EGHkQ/H2RFtT2q7pmuDwAipiqFLskI6TJpId9i
-	99n8zCj/6N7SBSwCuPH4MBPxof/r7p8sA3S/FFp9ZvwBH51eufjwMfYaCNp9w4hpo6dYlDiuj8N
-	h5CpSpUk7ib+E0HJyshWNTHShzKPHFSswYWYVd+AZeMZI8Ns3TB6VTo3Z4xDUQjpBqyUIjYhYoL
-	KDypfr6P9ASqQqy+qIkivEvEjHKWitbmJlr8WL9RWvCv9ak4LVTMVTnz7VMz8AhO3OwlaE8WCSs
+        bh=MCMtyEyd09oi0b4qtBUEGKU/yChTyTP/LUOPRQobgUQ=;
+        b=FIqKYAm2KW34aNrW4jDkMO5clkjIWuIucFK5oo4XebifjpJuJcrRRN8B7QByiSHggI
+         AsDOCwC/IdDpVFQyz/vzN8YBWXyBf/RpUBiPO1nnjgia+HOmd4eHvFBQkUYPaKhepDuw
+         exwARgGXpLkdOMxH+cyowAyKNE0ZD8m4PQCZLOfEKCTv/C5snHncSZZiZhs06HsdTr67
+         IHpn31uKs/FFq4kxIZULNftZpCPMcSN5Zv7mEJ9WprS71diOX8jIJi46s3z0+7/W5hBc
+         WDXaykzHKi6uGz7XeEn73Mhgr2JdK69xm4r7DoFau04YGaqHHC5lbyBPRKm/RtHa4VuJ
+         s0uw==
+X-Forwarded-Encrypted: i=1; AL+hErFP4tFneWN0y8Twwnc5VCGHosG7TGQ3GA7JSCfSgS4Ho6Gv4/bxJVTyFJc9Qsy73Z7zlTpnptDTvxsS@vger.kernel.org
+X-Gm-Message-State: APuU4Z/aG+f7Qz66Cfbb2/oye57O05/2tfkDMSItYSjwkIP2hWkeN05s
+	NdUbx58QwnEQjjF3aOcsXu9ca6A1yqvkClQ4n9ecRxHeJw8XnkA7bMGP
+X-Gm-Gg: AZFdTZcVicbtnrPuyfgbG0Ssj5+arTCATAuvWQ3RLiuBoOww8+w/qJFHhzG/NVn7K3d
+	/UPeWaLOdAHzAbuM5P9ROEHwnicq3pVOhI7Q5VyFrKNopKPrzCaJ/S7ZLiwKCk/YOHouLlSOQ32
+	QEDxFmjj45D3tc/f9DuLWAIeIWlFK8XG8I2MQYzjb7LQ4r7ald8ptsMtlVDWFTGNR2U84tkIaCa
+	aolNl4pZ6pivyDETVIwrXIhuUgfHEBjQniK772BWd7P/6o1P/0PIwItAnU8UDeatHtY4y38fjTE
+	KzHezQI449/pVLRH/4/+2JfwafKMlCWC1RTEpLVzozMDH0eoC9o0zEGrb42dMVuc7n8TsgNoX+4
+	M0RXqmsz1kqwwvxr1Exk3bp+77jtM1CsWKUBWmJdJrYtPtYzMY4rUQ/lV5aUbl+8sXhrjMDJeid
+	W9OxEllh4XkOcBXVpdCMTqBkxebk0hPOO5vmTnrA+CG5y9iVZYneml4JpAn7PA2j4oxLU0WmD1k
+	0r756uYhYRcSrZgwC3AA6O6umU7/mN7SMmFwcVZuJpcaJXkG+x/rvJBoWBAcNiiyyNL16r7WiBD
+	4kjnx/73z/woeDYfy3WYq7Ju+Nj4S5T+0DrrjErdj2I3RPgUAWOyXalTTJEgqDioDzocwrIHKpM
 	=
-X-Received: by 2002:a05:600c:1c08:b0:4bb:7757:fe6d with SMTP id 5b1f17b1804b1-4bb88804c5fmr724753775e9.11.1795911223404;
-        Sat, 28 Nov 2026 16:13:43 -0800 (PST)
+X-Received: by 2002:a05:600c:46cc:b0:4bb:69b3:2b42 with SMTP id 5b1f17b1804b1-4bb888277b3mr619937565e9.16.1795911226265;
+        Sat, 28 Nov 2026 16:13:46 -0800 (PST)
 Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d1bsm57854451f8f.8.2026.11.28.16.13.40
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d1bsm57854451f8f.8.2026.11.28.16.13.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 16:13:42 -0800 (PST)
+        Sat, 28 Nov 2026 16:13:45 -0800 (PST)
 From: Vladimir Bely <vlwwwwww@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>
@@ -91,9 +91,9 @@ Cc: Abel Vesa <abelvesa@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Vladimir Bely <vlwwwwww@gmail.com>
-Subject: [PATCH 2/3] dt-bindings: arm: qcom: Document Samsung Galaxy A3 (SM-A300F)
-Date: Sun, 29 Nov 2026 03:13:33 +0300
-Message-ID: <20261129001334.988276-3-vlwwwwww@gmail.com>
+Subject: [PATCH 3/3] arm64: dts: qcom: Add Samsung Galaxy A3 (SM-A300F)
+Date: Sun, 29 Nov 2026 03:13:34 +0300
+Message-ID: <20261129001334.988276-4-vlwwwwww@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261129001334.988276-1-vlwwwwww@gmail.com>
 References: <20261129001334.988276-1-vlwwwwww@gmail.com>
@@ -108,32 +108,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Document the compatible for Samsung Galaxy A3 (2015) LTE variant
-(SM-A300F, codename a3lte), which shares its hardware design with
-Samsung Galaxy A3U (SM-A300FU, samsung,a3u-eur) except for the modem
-firmware memory reservation size.
+Add devicetree for the Samsung Galaxy A3 (2015) SM-A300F (a3lte). It is
+hardware-identical to the SM-A300FU (msm8916-samsung-a3u-eur.dts) except
+that its modem firmware uses a smaller reserved memory region
+(0x5100000 vs 0x5400000, freeing 3 MiB of RAM on a 1 GiB device).
+
+Include msm8916-samsung-a3u-eur.dts and override model, compatible, and
+&mpss_mem. Tested on SM-A300F (display, Wi-Fi, audio, modem).
 
 Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
 ---
- Documentation/devicetree/bindings/arm/qcom.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+ arch/arm64/boot/dts/qcom/Makefile                 |  1 +
+ .../arm64/boot/dts/qcom/msm8916-samsung-a3lte.dts | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/qcom/msm8916-samsung-a3lte.dts
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index a71577958..025f5651e 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -310,6 +310,11 @@ properties:
-               - yiming,uz801-v3
-           - const: qcom,msm8916
- 
-+      - items:
-+          - const: samsung,a3lte
-+          - const: samsung,a3u-eur
-+          - const: qcom,msm8916
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 193108793..c48c4463c 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -118,6 +118,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-motorola-harpia.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-motorola-osprey.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-motorola-surnia.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-mtp.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsung-a3lte.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsung-a3u-eur.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsung-a5u-eur.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsung-coreprimeltevzw.dtb
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-a3lte.dts b/arch/arm64/boot/dts/qcom/msm8916-samsung-a3lte.dts
+new file mode 100644
+index 000000000..7d402948d
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-a3lte.dts
+@@ -0,0 +1,15 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +
-       - items:
-           - enum:
-               - xiaomi,riva
++/dts-v1/;
++
++#include "msm8916-samsung-a3u-eur.dts"
++
++/ {
++	model = "Samsung Galaxy A3 (SM-A300F)";
++	compatible = "samsung,a3lte", "samsung,a3u-eur", "qcom,msm8916";
++};
++
++/* The SM-A300F modem firmware uses a smaller region than SM-A300FU */
++&mpss_mem {
++	reg = <0x0 0x86800000 0x0 0x5100000>;
++};
 -- 
 2.43.0
 
