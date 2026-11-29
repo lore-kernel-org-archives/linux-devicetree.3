@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795911219;
-	b=Wt3P6BvQjWKJbPpXgu4fgm8FG4nP13XsouKxTeU2ni8U8u3WOS0/Dx6dUz+7/AsDCgpu
-	 OckDqauAPA87qhg1tpkK96MB9vKMIwUQJ0a6lTxW54c7GWjNz62ai0FXky1ZPxLa6JMgM
-	 OSXlGtiv5PXdkdoFxssn5V4WBqi8n8uFpq3gMvawa/9nNyADk4/WS8JR1IXbyd3RCpcrP
-	 AMr7RCP41xOEf/XZwEE3KcntRsxBGof4PPM4+ImDsUaXHfpt5Oep1+gKAbPuToReKyA2r
-	 10Otp6Bj+nlJEw9jVtsTZJIFsw2WdU7EN/Afbe3f56LPoMpQl0MsYA4+p+pycZEAl/w==
+	t=1795911222;
+	b=i4DTGr478uPaDBPsqto2j29txTF3vzCs8Ri65vBSSRsqhvkEcq3NhxFz63puTQbPO/Rv
+	 ZB6wp4m4fZTViNWfnCtgZ8kIUa5yu5IISymx0QKiCrs8q/kROAvaIAoC4mnXU7LdRMnxC
+	 y7P9wmHgczvyaSmnz60fqiS4g9KAFtWJgYUAJVQfIClE7vrv3DhurW8c5fWpd10FKJIEc
+	 7sHvB8eYQ7Gyy/pueBGboYzaCNsQJuj5+VH31z3Bgr6tP/UH3LNSJeyp25GyObLQqGUD+
+	 7uq8PXTOV7hgIT1uYnak9P+Uje4+qtkJEj+7qWZXBB+766oWl6rKvRL7Yv8T3S9S3yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795911219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795911222;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=seoPJrdmjSMc+CfNF8AsQEV1gbbSb49v1jbvt6ZOiUc=;
-	b=gJYSgd89zoEuoiHmnbkMW3dZSy8d55Nc4/yPh+wWsBAj79FbtZZ6Zk4CMK84n7kIjH4R
-	 HnEMeHzwmdLXuN1aNgXgZYaFUjCGwOr6vF4zUHQP+NyyqYJES5/hPfe1BwWeN0NbSE0oa
-	 2i+fSQ2SZJ/Xy0x/fy4r5e0Kqo8INUXXY98d463nlmtvR9m6SrSYrBsNl8yYIxiG3BsM8
-	 Jk5qp4Qby9pVV2DfPqd/AaterVccW/YG1N+7zfBaZ8L8t0pI17KWvQwk1kanc2Zov115s
-	 9xzu7VGgGLFUhQfxoJH4R4tA5V19O+UUbcSm94RnPtBmGMVUrLub/xsnWKMJ6WXHuBg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2Fyfl+lvcLRgEE5A9gioiquUcddt6WAtTi5JU0KyZPs=;
+	b=q14QiA4I0o8WXqL1t+oWor49SEJ9eDdDeTZpZgS+RBCf1cs+vZYSXI+zAyMgrE/lw5QA
+	 6b5wbXV0VQ3Ndd12/SEqq/UwMprAtyZ1UuCnyDjRUAdANpBExBU8uHa2NdQF2VUUAd1l0
+	 x3W98Hjtx275PC61C64aobtm/nXc++qqZNuvRyHN0e602OnevXCaluJW0UV7AgYyqtwST
+	 gZ+u/vWmIMq9qHr9ZXJWEmniOtlAfdbKSx5pIkXodfz/MR59DJsKuj5H01zilX86l/DFC
+	 ko4o6F23at9+CY5qy6y3bOLFEws0ERg99KCD7iNSTkAFUJuim1/2szz+YayEiJ36QTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dTJB6XFO;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vkTefZ9t;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A35E606A323
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 00:13:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A35E606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41997606A33D
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 00:13:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41997606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dTJB6XFO
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo116371f8f.0
-        for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 16:13:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vkTefZ9t
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso88852715e9.0
+        for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 16:13:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795911218; x=1796516018; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=seoPJrdmjSMc+CfNF8AsQEV1gbbSb49v1jbvt6ZOiUc=;
-        b=dTJB6XFO9/jNnalfurJWfbtKeJaOZ6/4S1VfrWys9E0vHKCu7sIeYhulff7q8zaGOx
-         W9Wmm3MPA/7YtPyLDpBuw5jCT8oYdFEILlP6w2zDfVpOJ4n5gcp641OZ8c4x4lXuONVh
-         IIWE+KKxAXr3wMrb2eb1NfhIsRsBxgngVMr6gLLCi8T2uicdpY0KZq1lmZdgVPnoWUFy
-         AMjbdvRAvhlpUV88PnFI9yZgQu8REHHppswZNBV5crv4R5+DAVY+855XWhtzXMCM8Mzw
-         oGwut4QKo5oMHIgEl5Rm2Uo/+wFwd3ZnsGHaXUZw0VuTCgYGcMsdcfqynddUZICNUeyD
-         nMMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795911218; x=1796516018;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1795911220; x=1796516020; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=seoPJrdmjSMc+CfNF8AsQEV1gbbSb49v1jbvt6ZOiUc=;
-        b=vCMhqcFdFnREMXQi4Z066if+eKvODekO0rbRPj9+IrTtfu0Bf7koojAu9ybKI/yTBY
-         bllZ0LBqDFt3t93ItJE22Kvjlp6UDJf3TNHoT0cKx0h3rQ2TiNURhDbBTlW9jplJPPCz
-         RNBKYKXPog43JfHPYeSIJQuh2kaUVzETYFGYnRcxyE5LdC/3s5DjMjYCzwUpE941qj9k
-         WYHMICnHpw3xIIpmkLW90hFsnaoCH23C2zsJ2S/Xq2/baEBnTEy4yCCi7zl7GNn1WCpW
-         aWaQ1bYG3xnNF7Q9haZN6CccjEBgGpfmTJKX8TDNi20yivW4Ft0xlJ7x4nVQznBa+QeR
-         KP/w==
-X-Forwarded-Encrypted: i=1; AL+hErHwvdsNx/sSqwRn/tYrd+yM+TVJpndtKssRZXrk0h4ZcVqVJzccNBEVQwyqBVQHbM8kaRGui+TE+LNh@vger.kernel.org
-X-Gm-Message-State: APuU4Z+F639s/48LSU3YyNcTKqG0M7TPfm4Vpm4FbEO5VYh0olAdGT75
-	cYh9zLoS2GvZx4EuodcinBSIcWvo3g6c6UP4MPQckkRqVcH6wDW1ip2f
-X-Gm-Gg: AZFdTZfKW5zlmIkJ3PEB/yL3EzMK0JYn4IL3jHPd+JsVNSdMCRO+OI1polIDB0MOprl
-	atJayOeh/ex63I732PwVjnH2oLbFUO4/7hjqwCj4fiCFk73ooBAUTWe2jGmn2Chmf2TmG50nG7T
-	CJz29KYvyBqMdkUjiaVUnpElfKqSvRrVjzc2OcAHkY671ehQ4qkucQgrpZ71BbK/us2lqSzmSxD
-	CYS15DLvQ4gCyJmWeJJ3pYPCli79U+pcTx46ONAskh5fWXQXuY3M8LpweYF+SOgBCK+MRdN6lm0
-	ZkkBq+hF8IaF81k2smAC6ydxJXNi4Zv4xB4ULzeGhYB5H7jQtH9VmvfeHyLBUuCkRtvagl+zJZI
-	B+tefEysDduRN1pCXKNjq9wCnO4/yfwZ9I8Y6w1EBo8WGPk7XM7mGLnV4yt1cINMSp58bS5Ufeu
-	4LkMfWj5RAyEbi+voL9VRZ+V15GrStjOTebcGxo4eQIlZcTZB5s8KIB61wNe1yRnlObDK5J4jO7
-	h96zIY2ivD+tqloCHFbY0daef+4TbQEsTMKgJUsQZ7pLY+qh74LwKaTpTrfn/H5CM7F9aOVNuXF
-	6hIhSC7qgEt50FVQTjdzLF6Gvdz/FKuHjY3KIeNLpZaE3Ev6lwFSeqzAPRN36pIr6pPRtI6TifQ
-	=
-X-Received: by 2002:a05:6000:40ce:b0:488:8347:a110 with SMTP id ffacd0b85a97d-4abafd02fa0mr61109352f8f.7.1795911217641;
-        Sat, 28 Nov 2026 16:13:37 -0800 (PST)
+        bh=2Fyfl+lvcLRgEE5A9gioiquUcddt6WAtTi5JU0KyZPs=;
+        b=vkTefZ9tQkiOyUDTAj034MJdYzn6y2PhlQADWrOBXcBFVY7s+1J/oBAHU4EKFR5a3C
+         nB1vYIyNNO7uIcPEU0i3U33D2y2rOmIESXk5gHRik8AED9hwMKmfPxAUv1RSMA/wd99x
+         DAXL3EpeXdlEAIKLmStWC/EMH1DicPQxb1cTYsjKH5BNNWKBfnR0rNuHZwwJnkezVOib
+         sPUfJzeDa8EGEq6jAEuD4uFGrzmZSsllpffpx1G41WZvNMH+aJCNGZfLxZ11Ksoexw+A
+         ypYwQAiA5OYI2tEDh2AZb+SWcwQw0di9McOyu6DeBo0saMJQUWCNJ5PnJYTm4tA/PkbL
+         0IEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795911220; x=1796516020;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2Fyfl+lvcLRgEE5A9gioiquUcddt6WAtTi5JU0KyZPs=;
+        b=FKuduESOA7kcLOPoR4ThX/nn4Sz2tGawyNtyKE/VQAovg0dhbMX6LL/M8a0adv9d80
+         wMaOVnKAnboh1A6FcUN+ZQZAvJM1VzIjOxpCWZkyoUjUnwbyDYv+ImmvuW8JemNnck7I
+         g2v7rOQNOtECrSOIW19Tm9JXIct6OLa6Pd5srei/P1tLTupFUXrt1iAaLCk2WhqAVXfs
+         9RTEebhDKaoFk43IEAw8ScDpgKuK/LajH8wSzZKUh461uEmfkW+10EMJWfb9eYe7UCaM
+         ja9opcm6JYGFfyu8tAaBlsiDEr697sqYbWD6FHqQjmPypoyfBKHP0zv+mRog5GJuHOJp
+         +36A==
+X-Forwarded-Encrypted: i=1; AL+hErE1GDw2wYVw1+rurE6oHbGEUznBO3QfFF3PmR7p4m4RQcCk+PWOxzK6Qhuzi3/8T4MGKy3qsYTdz4B7@vger.kernel.org
+X-Gm-Message-State: APuU4Z9A7dxM2Jkp4BYQDFi9geHgWMqam59vzpweqwOaMHLudVIN8nl9
+	40Hm9ueJMQFcR+k0FKSqUnminGc3/cB9zpKdrr9LcpIBPb6Ld776M6sT
+X-Gm-Gg: AZFdTZe8rMGx1DHdloGgQQq2N7vYByJrGpdB/5SQxSBSJ29ktAd+HaLvijF5BsynW85
+	62V6ZPjmDh2zCCrDZhSqN4WhVpjveyZ0oamMxux6/tbVGTRE0/u3hpeqgSQxChksGYEiP4N98Ub
+	8Ql+FcmTIdU2jONZeQECF/KBoKCZDV69NIVcDWaXBjcyrewo09cChgnqFfP9Aa342dXi2AzSXRk
+	vdkKoHLhC46ogWDnJ233VUaNB0oNbjoPshuLxcmS4p2oiQLFkmEQ0WRtFbbSFE3i4AD+NgE9k+8
+	oh9WGSV2y589oP1iPR6NUicoNaYJxPSdtUux58+PkHYHUCdHFidpS0uLMDSqhqcAvKm8cuqDWGu
+	GJfzSJK8bjOr10aB6KzsS2GWijgpr8+AMsu2HIeY3RY52BY2fGMebshP4qPXIp7YDSWZXR7C+j8
+	P06YTlB7uyQeIOjyD+mcH/9nhVeA1pf0MEou5/euQzbx0pitLTLq+1yQkqSrZijIwW7Cvj9mSoV
+	AO4iSi3o/+rRVpIpIqwkldSserrHZ7HU2cPoMWlPKep0mGtmI77BYDYuQ6jtybUmmGzOmyviuZ+
+	5qRjcDtHcK1h/mHvVsqeCtd/DF6Lg5i8/pWA32Bl3+4wwwAONAFfCqTqUz4PYqhkT10lCGa3WcO
+	akZFukIpP40OMeJqta8Pv
+X-Received: by 2002:a05:600c:3547:b0:4a1:c27d:e1a8 with SMTP id 5b1f17b1804b1-4bb8880b88fmr571920585e9.10.1795911220554;
+        Sat, 28 Nov 2026 16:13:40 -0800 (PST)
 Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d1bsm57854451f8f.8.2026.11.28.16.13.35
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d1bsm57854451f8f.8.2026.11.28.16.13.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 16:13:37 -0800 (PST)
+        Sat, 28 Nov 2026 16:13:39 -0800 (PST)
 From: Vladimir Bely <vlwwwwww@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>
@@ -90,10 +91,12 @@ Cc: Abel Vesa <abelvesa@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Vladimir Bely <vlwwwwww@gmail.com>
-Subject: [PATCH 0/3] arm64: dts: qcom: Samsung Galaxy A3 (2015) fixes and SM-A300F support
-Date: Sun, 29 Nov 2026 03:13:31 +0300
-Message-ID: <20261129001334.988276-1-vlwwwwww@gmail.com>
+Subject: [PATCH 1/3] arm64: dts: qcom: msm8916-samsung-a3u-eur: Enable external cap for MICBIAS1
+Date: Sun, 29 Nov 2026 03:13:32 +0300
+Message-ID: <20261129001334.988276-2-vlwwwwww@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261129001334.988276-1-vlwwwwww@gmail.com>
+References: <20261129001334.988276-1-vlwwwwww@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,36 +108,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series enables MICBIAS1 external bypass-capacitor mode on the
-Samsung Galaxy A3 (2015) devicetree and adds dedicated DT support for
-the SM-A300F (a3lte) variant:
+The Samsung Galaxy A3 (2015) uses an external bypass capacitor on
+MICBIAS1 (matching the downstream vendor devicetree). Without
+qcom,micbias1-ext-cap, MICBIAS1 noise drowns out AMIC1/AMIC3 capture
+(noise floor ~1850 vs ~55 with the property enabled, tested on
+SM-A300F).
 
-- Patch 1 enables qcom,micbias1-ext-cap on &pm8916_codec in
-  msm8916-samsung-a3u-eur.dts to eliminate microphone noise on
-  AMIC1/AMIC3.
-- Patch 2 documents the "samsung,a3lte" compatible (with
-  "samsung,a3u-eur" fallback) in Documentation/devicetree/bindings/arm/qcom.yaml.
-- Patch 3 adds msm8916-samsung-a3lte.dts for SM-A300F with its smaller
-  mpss_mem reservation (0x5100000 vs 0x5400000 on SM-A300FU).
+Enable qcom,micbias1-ext-cap on &pm8916_codec.
 
-Validated with dt-doc-validate and dt-validate (0 warnings) and tested
-on Samsung Galaxy A3 (SM-A300F).
+Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+---
+ arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dts | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Vladimir Bely (3):
-  arm64: dts: qcom: msm8916-samsung-a3u-eur: Enable external cap for
-    MICBIAS1
-  dt-bindings: arm: qcom: Document Samsung Galaxy A3 (SM-A300F)
-  arm64: dts: qcom: Add Samsung Galaxy A3 (SM-A300F)
-
- Documentation/devicetree/bindings/arm/qcom.yaml   |  5 +++++
- arch/arm64/boot/dts/qcom/Makefile                 |  1 +
- .../arm64/boot/dts/qcom/msm8916-samsung-a3lte.dts | 15 +++++++++++++++
- .../boot/dts/qcom/msm8916-samsung-a3u-eur.dts     |  4 ++++
- 4 files changed, 25 insertions(+)
- create mode 100644 arch/arm64/boot/dts/qcom/msm8916-samsung-a3lte.dts
-
-
-base-commit: dde0308a2f8867806a444df1fdd7e685b1c56d5b
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dts b/arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dts
+index 906d31f1e..7c889ab7b 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dts
+@@ -109,6 +109,10 @@
+ 	remote-endpoint = <&panel_in>;
+ };
+ 
++&pm8916_codec {
++	qcom,micbias1-ext-cap;
++};
++
+ &touchkey {
+ 	vcc-supply = <&reg_touch_key>;
+ 	vdd-supply = <&reg_key_led>;
 -- 
 2.43.0
 
