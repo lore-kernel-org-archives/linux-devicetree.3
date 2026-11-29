@@ -1,56 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795979278;
-	b=5VYvVRg2wcxwyNVoAzUMrjLbElS3k3K4qbGNvBmQ88VzN6WLX2VE1gfXT2UsfTrAZ3L1
-	 LYYgjVhDS6yj+yGH9wdb2aj2lvL29mhUFe4+48ll9KI8yYgJV4vsKFUQu1KrP1O/bV6DD
-	 oUVEFtaTnqsK9mJu1GgkysrWWcWYE7ENU46is2vy206IPjTRJyQiUDAAOjoFh3BJcwX0s
-	 GuOUQEAxqo5PcU6Ysnt8wb/OgB691SMqKsQ9fv07guj9OlHfbft2COH/MbexHbOgq4v+V
-	 0vlaGzHSJYKg9cfPKadKSh6M4oGFduxYhWhUz+eLJHJwczO30q00XQ7guTGLXjbMBtg==
+	t=1795979656;
+	b=0CgL8UhZCsvUz+Fh0h6xnHGnzRaMjAe9EAJgRi/AipJ5/wxvjS5Y833j6ubVnyF3kZ1k
+	 dBRz6Nf4Mg1/eKPOsoc8IiR2t2tRQ4gx55ymrNM9Tll4HJIZ3fiLdH7VJwbnsPDRjkpYQ
+	 e7qzeL7RCevAK/kk5xF4CTXuc7/M8myo5qnbjfWUh1j+Wt1O5hHAfqoxA4QBVPNoFxv0e
+	 IPL+t3IIlAUzw4FZ15aB7hN4PGUk7poomyid8GRm4myKFnL+t7OXFVfcLsA+Jzp2Cmou0
+	 WDVG/M5VL0/FrFRk/1qNfq3Q3ERR6RN4DnV0aXS9JbhTuEN3JO48Vk45kPMX52OC6rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795979278;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=k2+OdHvcIAgdey6n0vPOjXAwTvdhERdTNI1DhV7v5Ds=;
-	b=EJ4cjA/3XwivsZ7tHQQOrVRVpnioCDxSPkTYs0zbrb7JY4DtjiGj4R2KSokRz/K/5duU
-	 OieE1aSph6lDJjb15UjThzG7pFXe4AdvwREF5U1CWxri6XOU3OvY0hNYv8OkugQCElX4t
-	 Ro+jsgQKSA71IKrfFPHHWaZ7ZW6xFe58DtVwj4xZ8ckrGiY/qQzb9HAE5EEnnyh+SvUQC
-	 SbcCcHKjaCvjX4LDcWhZAAAzS1/ra+gYv0WrkuXpxmEyge8L5uVXsVdipFb4ewuU+d5Hd
-	 3qhxARLJHK0TLeQnX1GiCR5nEwaNxsn/kw225LQDzvQEg6hdxTfmFOxNuOTVgxAU0BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795979656;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7wlKEYYNOIZcGKxu9lEIvy9WuRfgybqfUjZIMj3kPI8=;
+	b=ESy0HqAbvGeI/RTHskvgKg1xfHU5UXlC9+DnUfrl9brWOEdxgC7cFFSj0ni/wueoKMTg
+	 bCQNJQdIEP8rLlRjFDk/M0rHd/VUM2ah40ua59NwYjuoxTIHarFPpRgrYdziTvLwKuXzh
+	 My1aXQTVsKgolqwUhjsM9dKPv3dpxuZqS3fay1szVHJh6BSbYJQr1iLFmzsKcVySCr28p
+	 Ig9dHqjuv+EpS8rn0fZaA1QJcL/wiaW6xepaZRrFfc24yE/zwdYe8vPLA6+aLbycAfbO1
+	 ts1ZYFYVttkxGvjnSi/4+bqoWl3LAWKCQrsA+RiXaUPXLNXjHtz0T9ZVr4Rku8zctpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cc7blVXG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZ+JQmoa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E97606A31C;
-	Sun, 29 Nov 2026 19:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B8BB606A31C;
+	Sun, 29 Nov 2026 19:14:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cc7blVXG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BB101F00896;
-	Sun, 29 Nov 2026 19:07:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZ+JQmoa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48D021F00896;
+	Sun, 29 Nov 2026 19:14:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795979277;
-	bh=k2+OdHvcIAgdey6n0vPOjXAwTvdhERdTNI1DhV7v5Ds=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cc7blVXGXcrIfurVqbSogWlrOwtcMUq0LBHokKm7GmAWO7HWYgMtK1rQrR2CL/r2S
-	 IjpKvgRZdLWuIf7XP01l1tOw0E9ML2WKZg9rT8Dvg89F1W3rg1klJ5L1MUExPAjgB0
-	 IJXcKubBQaDh+ScW2oIWdAqpjfyXQFumZFudT8KcOfiZV7RKBX14OrJIL3NS9OCqEE
-	 oBxLXH7XANo5rJFm7uD8mrXf5uIwvu0yKBEFoucUL1WhvscFgLmp/hCQFKdQmBR94v
-	 IOaJ4ORYqIMKkh8QU+M9ICQGfqRaeSJ+Bhl1PjvZIwAZJqP2907P8Jx3BqQCSMsJ4o
-	 8Eiv1a9Of0uog==
-Message-ID: <sashiko-outbox-239936@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 2/2] Input: add Maxim MAX11936 touchscreen driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Patrick Fischer" <admin@tsv-stahl-riesa.de>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261129-upstream-touch-max11936-v1-2-6f98b121b56b@tsv-stahl-riesa.de>
-References: <20261129-upstream-touch-max11936-v1-0-6f98b121b56b@tsv-stahl-riesa.de>
- <20261129-upstream-touch-max11936-v1-2-6f98b121b56b@tsv-stahl-riesa.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 19:07:56 +0000
+	s=k20260515; t=1795979656;
+	bh=7wlKEYYNOIZcGKxu9lEIvy9WuRfgybqfUjZIMj3kPI8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ZZ+JQmoaNmJtQ4nJh9xoXSSv7JoBa2X9jsYO7MGmb9HnzPDvqlN4QjfvrX2srT8M4
+	 rR3Ok0rmsy8yw8yTmskeLVTPXgN82BY8/oOPcSsPx8QsgCikSD8WctGlG3AiG5eSRP
+	 6UbE4POZsGJh2iC0WfRDt2miGUDFU6snD7i5I+GxLly6jQlmuuRU+QjjhdRVHOqeMG
+	 a7klrFC9dCoNe7sPjbCJfFd37bsTQ6E9tfcgfu2PRZsRt5Mda0ogFlSGUMm0Hp3CYu
+	 9euVK+DwFIOo0lsD1VgnPpYlj2b4LRdvhzZY8TBT1pGGCbl+WNJYbP3gPOuZwrcRJh
+	 VtOOH1M9O7vnQ==
+Date: Sun, 29 Nov 2026 19:14:07 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Amit
+ Kucheria <amitk@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, Kamal Wadhwa
+ <kamal.wadhwa@oss.qualcomm.com>, Anjelique Melendez
+ <anjelique.melendez@oss.qualcomm.com>, Manaf Meethalavalappu Pallikunhi
+ <manaf.pallikunhi@oss.qualcomm.com>, Priyansh Jain
+ <priyansh.jain@oss.qualcomm.com>
+Subject: Re: [PATCH v2 3/7] iio: adc: qcom-spmi-adc5-gen3: Add support for
+ QCOM PMIC5 Gen4 ADC
+Message-ID: <20261129191407.0597e44e@jic23-hlaptop>
+In-Reply-To: <df8d0062-4ced-4fbb-a945-c130ca3fee7a@oss.qualcomm.com>
+References: <20261120-pmic5_gen4_adc-v2-0-94d0e1fd6847@oss.qualcomm.com>
+	<20261120-pmic5_gen4_adc-v2-3-94d0e1fd6847@oss.qualcomm.com>
+	<awAdgHggEZtBnyYK@ashevche-desk.local>
+	<df8d0062-4ced-4fbb-a945-c130ca3fee7a@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,236 +74,77 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] Input: max11936 - unmatched contacts inherit undecided slots
-  in max11936_slots_match()
-- [Medium] Input: max11936 - negative coordinates in max11936_centroid()
-  not clamped
-- [Low] Input: max11936 - page address 0 bypasses buffer check in
-  max11936_read_frame()
---
+On Sun, 29 Nov 2026 19:42:14 +0530
+Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
 
-commit 86f2cacf758e1982ade848c538a3a8dd41492144
-Author: Patrick Fischer <admin@tsv-stahl-riesa.de>
+> Hi Andy,
+> 
+> On 11/20/2026 3:44 PM, Andy Shevchenko wrote:
+> > On Fri, Nov 20, 2026 at 02:49:43PM +0530, Jishnu Prakash wrote:  
+> >> PMIC5 Gen4 ADC is similar to PMIC5 Gen3 ADC, with several changes made
+> >> for improved performance, mostly at the hardware level.
+> >>
+> >> One significant software change is that ratiometric conversion resolution
+> >> has been increased from 14 bits to 16 bits, so the maximum value of
+> >> these measurements needs to be updated for Gen4. Add a new scaling
+> >> function for thermistor channels which use this type of conversion.
+> >>
+> >> It is possible that the master PMIC has ADC of one generation and it needs
+> >> to communicate with another PMIC with ADC of a different generation. For
+> >> example, on SM8750, PMK8550 is the master PMIC with Gen3 ADC and it
+> >> communicates with PMIH0108, which has Gen4 ADC. Add a new DT property
+> >> "qcom,adc5-gen4" to distinguish Gen4 channels under a Gen3 master, to
+> >> ensure that their conversions are handled correctly.
+> >>
+> >> In the latest PMIC arbiter version (v8), there can be up to 4 buses
+> >> under the PMIC arbiter and 32 PMICs under each bus. In order to
+> >> support communication between ADC on the master PMIC and ADCs on any
+> >> of the other PMICs, a field of width 2 bits is added for bus index
+> >> and the bits for SID are extended from 4 to 5 bits, in the SID
+> >> register. Add support for this.  
+> > 
+> > ...
+> >   
+> >> -	/* Write SID */
+> >> -	buf[0] = FIELD_PREP(ADC5_GEN3_SID_MASK, prop->sid);
+> >> +	/* Write SID and bus_id*/  
+> > 
+> > Missed space.
+> >   
+> >> +	buf[0] = FIELD_PREP(ADC5_GEN4_BUS_INDEX_MASK, prop->bus_index) |
+> >> +		 FIELD_PREP(ADC5_GEN4_SID_MASK, prop->sid);  
+> > 
+> > ...
+> >   
+> >> -static const struct adc5_data adc5_gen3_data_pmic = {
+> >> -	.full_scale_code_volt = 0x70e4,
+> >> -	.adc_chans = adc5_gen3_chans_pmic,
+> >> -	.info = &adc5_gen3_info,
+> >> -	.decimation = (unsigned int [ADC5_DECIMATION_SAMPLES_MAX])
+> >> -			   { 85, 340, 1360 },
+> >> -	.hw_settle_1 = (unsigned int [VADC_HW_SETTLE_SAMPLES_MAX])
+> >> -			   { 15, 100, 200, 300,
+> >> -			     400, 500, 600, 700,
+> >> -			     1000, 2000, 4000, 8000,
+> >> -			     16000, 32000, 64000, 128000 },
+> >> -};  
+> > 
+> > Seems like this is existing piece and you moved it up. Please, split that part
+> > to a separate prerequisite patch.  
+> 
+> I think I moved it upwards because it was referenced in adc5_gen3_get_fw_channel_data(),
+> which came before this point, but that was not really needed, as I could use a
+> forward declaration instead. I'll move it back here and keep a forward declaration
+> for it in the next patch version.
 
-Input: add Maxim MAX11936 touchscreen driver
+Moving it is better, but simple code moves can be separate patches so that
+reviewers can immediately see that you are just moving code. Otherwise
+they are looking closely to spot what changed!
 
-This commit adds an input driver for the Maxim MAX11936 SPI touchscreen
-controller used in the NVIDIA Tegra Note 7, decoding raw capacitance
-frames into touch and pen contacts in the kernel.
 
-> diff --git a/drivers/input/touchscreen/max11936-algo.c b/drivers/input/to=
-uchscreen/max11936-algo.c
-> new file mode 100644
-> index 0000000000000..77adb224d8e2f
-> --- /dev/null
-> +++ b/drivers/input/touchscreen/max11936-algo.c
-[ ... ]
-> +/* centroid around a peak, mapped to the screen */
-> +static void max11936_centroid(struct max11936_algo *a, int s, int c,
-> +			      struct max11936_peak *pk)
-> +{
-> +	const struct max11936_panel *p =3D a->p;
-> +	s32 floor =3D SIG(a, s, c) >> FLOOR_SHIFT;
-> +	s32 sw =3D 0, ss =3D 0, sc =3D 0, sq, cq;
-> +
-> +	for (int ds =3D -WIN_S; ds <=3D WIN_S; ds++) {
-> +		for (int dc =3D -WIN_C; dc <=3D WIN_C; dc++) {
-> +			int u =3D s + ds, w =3D c + dc;
-> +			s32 q;
-> +
-> +			if (u < 0 || u >=3D p->n_tx || w < 0 || w >=3D p->n_rx ||
-> +			    SIG(a, u, w) <=3D floor)
-> +				continue;
-> +			q =3D SIG(a, u, w) - floor;
-> +			sw +=3D q;
-> +			ss +=3D q * u;
-> +			sc +=3D q * w;
-> +		}
-> +	}
-> +
-> +	/*
-> +	 * The peak itself is above floor (t_off > 0), so sw > 0. |S| stays
-> +	 * below n_tx * max|code_inv| * DIFF_CLAMP >> 16, for the Tegra Note 7
-> +	 * 8523, which keeps ss * 256 and sc * 256 below 1.3 * 10^9.
-> +	 */
-> +	sq =3D (ss * 256 + sw / 2) / sw;
-> +	cq =3D (sc * 256 + sw / 2) / sw;
-> +	pk->x =3D (p->x0 - ((p->kx * cq) >> 8)) >> 8;
-> +	pk->y =3D (p->y0 - ((p->ky * sq) >> 8)) >> 8;
-> +}
+> 
 
-[Severity: Medium]
-Should pk->x and pk->y be clamped to [0, p->x_max] and [0, p->y_max]?
-
-With max11936_tegratab's mapping constants, peaks on the outermost sense
-line (c =3D 23) or drive line (s =3D 39) produce coordinates down to -4.
-max11936_report() passes those negative values to touchscreen_set_mt_pos()
-and touchscreen_report_pos(), which take unsigned int coordinates and
-report values outside the advertised axis ranges.
-
-[ ... ]
-
-> +void max11936_slots_match(const struct max11936_slot *slots, int nslots,
-> +			  const struct max11936_contact *c, int *slot, int n,
-> +			  s32 dmax)
-> +{
-> +	bool taken[MAX11936_MAX_CONTACTS] =3D { };
-> +
-> +	for (int i =3D 0; i < n; i++)
-> +		if (slot[i] >=3D 0 && slot[i] < nslots && slots[slot[i]].reported)
-> +			taken[slot[i]] =3D true;
-> +
-> +	for (int i =3D 0; i < n; i++) {
-> +		s32 best =3D dmax * dmax + 1;
-> +		int u =3D -1;
-> +
-> +		if (slot[i] < 0 || slot[i] >=3D nslots || slots[slot[i]].reported)
-> +			continue;
-> +		for (int k =3D 0; k < nslots; k++) {
-> +			s32 dx =3D c[i].x - slots[k].x, dy =3D c[i].y - slots[k].y;
-> +
-> +			if (!slots[k].active || slots[k].reported || taken[k] ||
-> +			    dx * dx + dy * dy >=3D best)
-> +				continue;
-> +			best =3D dx * dx + dy * dy;
-> +			u =3D k;
-> +		}
-> +		if (u < 0)
-> +			continue;
-> +		/* swap with a contact that got slot u */
-> +		for (int j =3D 0; j < n; j++)
-> +			if (slot[j] =3D=3D u)
-> +				slot[j] =3D slot[i];
-> +		slot[i] =3D u;
-> +		taken[u] =3D true;
-> +	}
-> +}
-> +
-> +/**
-> + * max11936_slots_update() - apply the contacts of a frame to the slots
-> + * @p: panel data
-> + * @slots: slot state
-> + * @nslots: number of @slots
-> + * @c: contacts of the frame
-> + * @slot: slot of each contact (input_mt_assign_slots(), max11936_slots_=
-match())
-> + * @n: number of contacts
-> + *
-> + * A contact is a finger as soon as one frame shows a finger; one that l=
-ooks
-> + * like a pen in its first @p->pen_frames frames is a pen. Until then it=
- is
-> + * not reported, and it is dropped if it vanishes before: pen taps short=
-er
-> + * than that are lost (the shortest one recorded lasted 11 frames). The =
-tool
-> + * stays for the life of the contact. A reported contact that vanishes s=
-tays
-> + * for @p->release frames at its last position, which bridges the flicke=
-r of
-> + * a finger whose signal crosses t_off while it is lifted.
-> + */
-> +void max11936_slots_update(const struct max11936_panel *p,
-> +			   struct max11936_slot *slots, int nslots,
-> +			   const struct max11936_contact *c, const int *slot,
-> +			   int n)
-> +{
-> +	bool seen[MAX11936_MAX_CONTACTS] =3D { };
-> +
-> +	for (int i =3D 0; i < n; i++) {
-> +		struct max11936_slot *s;
-> +
-> +		if (slot[i] < 0 || slot[i] >=3D nslots || seen[slot[i]])
-> +			continue;
-> +		s =3D &slots[slot[i]];
-> +		seen[slot[i]] =3D true;
-> +		s->missed =3D 0;
-> +		s->x =3D c[i].x;
-> +		s->y =3D c[i].y;
-> +
-> +		if (!s->active) {
-> +			s->active =3D true;
-> +			s->reported =3D false;
-> +			s->frames =3D 0;
-> +		}
-> +		if (!s->reported) {
-> +			s->frames++;
-> +			if (!c[i].pen || s->frames >=3D p->pen_frames) {
-> +				s->pen =3D c[i].pen;
-> +				s->reported =3D true;
-> +			}
-> +		}
-> +	}
-
-[Severity: Medium]
-Can an unmatched contact inherit an active undecided slot in
-max11936_slots_match()?
-
-Because unreported slots have no tracking ID in input->mt,
-input_mt_assign_slots() treats them as free and can assign slot[i] =3D k for
-a slot k where slots[k].active is true and slots[k].reported is false.  If
-the previous undecided contact in slot k vanished and a new contact c[i]
-appears farther than dmax away, max11936_slots_match() finds u < 0 (or
-swaps another contact into slot[i]) and leaves slot[i] =3D=3D k.
-max11936_slots_update() then sees s->active already set, so it neither
-expires the vanished contact nor resets s->frames to 0, and the new contact
-inherits the vanished contact's frame count toward p->pen_frames.
-
-Also, because c[] is ordered by signal strength, the greedy loop in
-max11936_slots_match() lets a stronger new contact within dmax claim an
-existing weaker pen contact's undecided slot before that pen contact is
-matched.
-
-> diff --git a/drivers/input/touchscreen/max11936-core.c b/drivers/input/to=
-uchscreen/max11936-core.c
-> new file mode 100644
-> index 0000000000000..e1532df781a3f
-> --- /dev/null
-> +++ b/drivers/input/touchscreen/max11936-core.c
-[ ... ]
-> +static int max11936_read_frame(struct max11936 *ts)
-> +{
-> +	u16 *page =3D ts->page;
-> +	unsigned int len =3D ts->frame_words, off =3D 0;
-> +	u16 base =3D 0;
-> +	int error;
-> +
-> +	while (off < len) {
-> +		unsigned int n =3D min(len - off, MAX11936_PAGE_WORDS);
-> +
-> +		error =3D max11936_read(ts, REG_MAILBOX, page, n + 4);
-> +		if (error)
-> +			return error;
-> +
-> +		if (page[3] =3D=3D PAGE_NOT_LEGACY) {
-> +			max11936_write_reg(ts, REG_LEGACY_MODE, 1);
-> +			max11936_legacy(ts, true);
-> +			return -EAGAIN;
-> +		}
-> +
-> +		usleep_range(MAX11936_PAGE_DELAY_US, MAX11936_PAGE_DELAY_US + 25);
-> +
-> +		if (page[0] !=3D PAGE_DATA) {
-> +			max11936_write_reg(ts, REG_LEGACY_MODE, 1);
-> +			return -EAGAIN;
-> +		}
-> +		if (!off && (page[1] =3D=3D ts->data->buf0 || page[1] =3D=3D ts->data-=
->buf1))
-> +			base =3D page[1];
-> +		if (page[1] !=3D base + off) {
-> +			max11936_write_reg(ts, REG_LEGACY_MODE, 1);
-> +			return -EAGAIN;
-> +		}
-
-[Severity: Low]
-Does page[1] =3D=3D 0 on the first page bypass the buffer address check her=
-e?
-Because base is initialized to 0, page[1] =3D=3D 0 at off =3D=3D 0 satisfies
-page[1] =3D=3D base + off even though it matches neither buf0 nor buf1.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-upstream-t=
-ouch-max11936-v1-0-6f98b121b56b@tsv-stahl-riesa.de?part=3D2
