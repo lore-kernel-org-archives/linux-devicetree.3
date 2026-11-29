@@ -1,100 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795964878;
-	b=ENh697s5pRzkI7//N1779kd/3fJImRQPG74cFRn2eXGfjl4oCDEc3+rfZsrnyKoaSh86
-	 pYj7PkLGIxh/R59HWlhXWA13g0kbnjcVSCXQlIxZ49+4U5Hq9xbDpkxPjNP8lm2W+GraX
-	 UB8l8Lw48ZYWmEyvwwG88tp9AMZd9uZnJdXomZUnSP2vXUEqgE3UWS/xJ8utFw8Kw9o8N
-	 ajX8uNRLdY3JQ96Jck834C9EPgavBDPqU6eu2oLgpf8LOGON5PKAV29KYkzteQ5qlDqpZ
-	 zKWoG5hHdl7ch90REOrnrxOAOhrQKd9TQvQEqSxgeUVx3lAFaeD8iI3xpg+Bv/+x0KA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795964878;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gHYaIHWCcr3aHjV3ObKLJNiC8HeUBK4L+dNhQpZt30M=;
-	b=RkXyLn4cynUdKfxsgRZ7ns9dy392bZq5oYWKiTbVs2z3adIsfkgN29Qmo3cvZFLjj/SU
-	 mApzeaE/mHQV/lq5qwc79kcTsCyGshxsECpC+1OV4zyga2rYiMxetSahAd+zoJ1ecHXUq
-	 fthc/OiJ2hhW7kc0l6Pde5kXSJriCCSsocmTLkrGToUCk1zacEIGS+1pNmfKhvwAaxQA5
-	 u1KCEk0+rIda7fOhQjNR2tPBYUz2jhVeHQaKzAlmrO/wwrmTPS5BveYw5ULmvrQqbYJhN
-	 kzJcgw+oVNhfHRP3J8st/bqyJ+yKiRYpapf1fgIjEhDp1+5lK8eNjGUuTBwB4mTOjWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=PRchsIzl;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795966510;
+	b=2IAPJKgHV+lHZrnGadyWVU2FD4oyMrwvqrc6+qhVNmEeRG9oBBLu7/cFp5pTYD7uSnEW
+	 MEZ1emOgUW+WO/0XrS5kHZRAgyEe9cuMpL2XMASE6YF+XE3s1YnrOeiybDTvdZ64kafjA
+	 b41SpjLGVA3qytz679zLCksUs92LaL2QXufmdKCjnd+xLHWJ3BezMTLbEImqr7y8EpjN+
+	 2nDiZldD1z2IvuXYbu3KhIGQIoLo3j1JTVhNgHQRI0m4VzBqKaRVCpXxeSboZXR9VYpYU
+	 rMaCM5TMBGjGjO9L0aLt/ppclVh+IYS4rjmqUO8X2n+ZN007TWS8rVjPyEVS/BLF4RA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795966510;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=+uWlTyQFFMK1Ks7OVgLtUROVMVQZzT86KG0Gyqv4IW4=;
+	b=hJsuKRx+XVYZvZDy6m7dOrbgpmBwwnEYZXyvClywBzUVaEnPEYJ0tBXgrlrggY2Q44xc
+	 r8/A/sZwTZyDz7kCBOZ7S5EVtVhZgVzaoQhZcFpmBEyIyz/P4npp1gjBOWpGk8BRoe7Ji
+	 E7bHbVaFzaZX51qNKuR489fF1QiONbQppYZn0OdlCHrHoZfrSEGASrvTenHE0MjxLevQW
+	 Gm50+zhZ0StVUtCfvwV//Dqhkow3vo3eaIDZBLY/YNwP85ANeU3QjgqDicQEAqmlNFmAI
+	 YodUXk9KaEyuAkiQWuWrLnp4468j0CcPuy2JAYPCCxVjczQ8TIXc2inx93i8pIchhhg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=TR3P1+a5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D77606A327
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 15:07:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7D77606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88911606A323;
+	Sun, 29 Nov 2026 15:35:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88911606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=PRchsIzl
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso39802445e9.1
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 07:07:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1795964876; x=1796569676; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gHYaIHWCcr3aHjV3ObKLJNiC8HeUBK4L+dNhQpZt30M=;
-        b=PRchsIzlPuIttD83y6eREmsiXcm2mUVZQf0CHYmtOI8iWgt4uK7YxsCnjnkgqMfX25
-         OnIZbmLsuXh8dgOaurTuSdB2QtoxgpK12kU2O+wmMzmBYOisClxQIQZiOgMPiMfvWlNW
-         4hGGeOz6x62PohyXznyhSh1l8wGqwOMdtgXII=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795964876; x=1796569676;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gHYaIHWCcr3aHjV3ObKLJNiC8HeUBK4L+dNhQpZt30M=;
-        b=sdaSkmngkeTL9MQ6WUyifTNXQtdpVNLjC0Bdm+uBHb9eDa8c5+bmHFQBXNvVdLNc/y
-         VrwnlCZLPTO9GYfI4XF5z/GjcMWWoN9OZU/bxaMBmMRSYdmcCbsSMD+LN4iVhyVDLxHa
-         6zjsf92cUKMgTJtkUcb5Yb5y0I1aBG6fOi1t3NIToLZZkaMVfXPzN1fKns4dkkAq5WvQ
-         4p7TJ/1L0ZGicrEg+OLffDd7Ur1Rwlp8sqMtSVU5YoOvQtbAAmDZGnJ2C33WTl6j4eUd
-         twADBH58Bys5Y622P1FenA4jVCkFYV9K3Ejom0DHP9OhR+7Rxh82YtjCuK3cSscU0/cM
-         in5w==
-X-Forwarded-Encrypted: i=1; AL+hErHVBL6z5Ubvip3/K7iAjfJLbX0SsVK9DW8CKWqiLC7YL6HDnacFZKTUyz66tXI/H1pVO1JlyZPnhEtB@vger.kernel.org
-X-Gm-Message-State: APuU4Z8mHn0XFRCSOf7yJ+cDNVypWJiE6YuU3bmlf8fdU9s6uWbLe+fi
-	MsMddndJA1J5l9n0WyuKLueCB8o9L7oFXth3USbUL5bowyuNBlylZBKC/5XGOX1GAzg=
-X-Gm-Gg: AZFdTZcI1TNK9wb8P015znmNSUo4VIho136C19/v8QK/BZdZKDj9iF+AnR0kAZ8tPIw
-	x6eOnvZR6i31UykqL9Eg5exfeoqiLqe/0JLqW8ezDUoJb2uk6uO4Sr5FKQuWtoe7vVkvfx7wTRf
-	fhm7raho2HIZaMmCiq7cREtOyOY8p2OpxKOwskXSKG+j+K01+hys+2NNnrAcAOzGa6AS7TXCKED
-	ewkpMrJgB8JfLdlBB6osOd8/vLp1iQKyp07SHlrfDUuQiiCGUHjSypCFVAy7vjLfQl3BXl76VaR
-	THs7++WQ7W7VciZQAy32Ysxg4oL2jAmZp678/UlUDrAPUJhUE7PoAfagNaRUGsfMRdb4cAv0jW2
-	gB4SanQ3qibc4nxki2oSy9UJpKBPSvS27iMCEUEKtuXAKcoZglkzjEm2StQ0mmOUH55RY9cDgMB
-	qpCqyocxdtAqZU4rja9//WvtbZ8zq7nNA2HKE0r4RJaMSOWw8k6TfiIlhVlR7awjH3m5MRW7i7i
-	bvRApA6JxJJC4oFSLEEnCXFt15ghy4Uzca/B3AL4RqbQAbXczzfQJDFY4VN1V7sBTXimscAGNWU
-	k89DR3Xe820d/tZ5/4lG+9BCLGMo65Elp5LW2zyHKZ6jhwtp9NqPTK9gnBkhNt5J59KR7d8n2FL
-	M5hQ4Fx0knMEUfyIILM8E7sfPoFALH8K5ESI0Ylu2np+BWfxSoJ2rOSDmZ0SpRR8mx7RnARA7WR
-	U3rmzkSQPrgAYVm+ZYoG1AmlApaQ==
-X-Received: by 2002:a05:600c:4e02:b0:4a4:4d57:8462 with SMTP id 5b1f17b1804b1-4bb88812b1cmr604494975e9.24.1795964876150;
-        Sun, 29 Nov 2026 07:07:56 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8849247asm878325255e9.7.2026.11.29.07.07.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 07:07:54 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Frank Li <Frank.Li@nxp.com>
-Cc: linux-amarula@amarulasolutions.com,
-	michael@amarulasolutions.com,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Fabio Estevam <festevam@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] arm64: dts: imx8mp-icore-mx8mp: add boot phase properties
-Date: Sun, 29 Nov 2026 16:07:36 +0100
-Message-ID: <20261129150750.2542578-1-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=TR3P1+a5
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 50308201010;
+	Sun, 29 Nov 2026 16:35:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1795966500;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+uWlTyQFFMK1Ks7OVgLtUROVMVQZzT86KG0Gyqv4IW4=;
+	b=TR3P1+a5h/8c83OYi4Uudsxu1ndDBbKTw+A4/VAmks46DE5vTAhys+uSDUCpyUJ1Jrannj
+	RH2qUJNjWE0Xwz7FF4RMQWr5ZfRhxXjI8XDP1HhEu8I2yz6VdCKrCKd95lZkVVq6kznrED
+	2jUDlGcaEwMa6MTOklNjvtcLBgQ0ExZItUJllSn+0hsM+kSCzAA5hfYNkWqsSHCK2dDae3
+	AsOq+Ama1TuDU5xHTQjiFKUao29OLSD6UQOgaL1m40gpa5eOMu6jes6fL6WXSO4f3Ptqbu
+	c3BVc7HnUj78ZoznnFXgdMnaw/DxFFet1ogvd2Y6sNtFzPCLcZVy/h3eOZ9Njg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1795966500;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+uWlTyQFFMK1Ks7OVgLtUROVMVQZzT86KG0Gyqv4IW4=;
+	b=LnDDfreBPvx7nISRtlwRjgP+dsUW2bv5cbOtj+z4qgMJsu9Fl2iPiGzAZQY1Gufzpph7rn
+	ks8FogsmXuSJs+agHUYJ3WMIN65gZa1EFMnjiGoF3EyemBxFJCbb23H6FSuKDxdXpHlJ/A
+	nBD79qQvjPyCi7cObmjOcKf4xojfAAmNLl305nVDdzN2dnh3ErKQavzl2Fo4NNYl3vmw/z
+	xK5irQFVvdGD6G6rp5b38ZDsa37sBsh2SmRbAovIVZHNwbOR85o+38Xl0MLso94lgZD6Fd
+	QFaZjA6m9FBsLIc1Yh3wjFIdTr+EiOxjzfD4tATuLJUJkSylp71S/jqseCATig==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1795966500; a=rsa-sha256;
+	cv=none;
+	b=SbB0RB59IE/Nh6X4l4C0cFI1z1sMYbVML1XHsf5rwA52Ng3sQge/+iKuboZluaf07QsCaE
+	Er2ljOc2nV0lqi0YtoZ3J/qEJJZ0tvnwzQQOgYrPEsVF1MwxtLy51RMyZFQBwWa9UagOwL
+	wr0ID8RWh5Sl2/YFN1WIh/WCSyiy1ES9e9ajT1wuB9aDqOSIFsBtI+dEZsv0zqymqfF1Xb
+	nqhYVV7HFT+IrpDLIHQKRR39bBPH1jbY9W64noIL1S30/175uXhiUc+g1hUdh4KNnabKzj
+	UXgg0IyDqT6BbL3lnvZjX9OnaNHbe+/eHLWGJ57tADVmk44mAnF6m9si4m0+vg==
+Date: Sun, 29 Nov 2026 16:35:00 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Liu Changjie <liucj1228@outlook.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-can@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, spacemit@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, Yixun Lan <dlan@kernel.org>
+Subject: Re: [PATCH can-next v1 2/3] can: flexcan: support 32-bit writes when
+ initializing ECC RAM
+Message-ID: <20261129-unique-pumpkin-numbat-f19971-mkl@pengutronix.de>
+References: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+ <CH5PR19MB9971564087135CA94233D2ECDBAC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,167 +90,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="duten55tugwfb5e6"
+Content-Disposition: inline
+In-Reply-To: <CH5PR19MB9971564087135CA94233D2ECDBAC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
 
-Add boot phase properties to the resources needed during the boot
-process.
 
-The i.Core MX8M Plus SoM and the C.TOUCH 2.0 carrier board need UART,
-watchdog, PMIC, GPIO and boot device access.
+--duten55tugwfb5e6
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH can-next v1 2/3] can: flexcan: support 32-bit writes when
+ initializing ECC RAM
+MIME-Version: 1.0
 
-Tested on i.Core MX8M Plus FE C.TOUCH 2.0 with U-Boot v2027.01-rc3.
+On 29.11.2026 21:20:28, Liu Changjie wrote:
+> On RV64, memset_io() uses 64-bit stores for aligned I/O ranges. The vendor
+> driver for the SpacemiT X1 initializes FlexCAN ECC RAM with 32-bit writes,
+> including the second RAM window when CAN FD is enabled.
+>
+> Select the access width per device so FlexCAN can use its 32-bit register
+> accessor on this hardware and retain memset_io() elsewhere.
 
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
----
-Based on imx/dt64, which includes the board device tree files.
+As the flexcan IP core is 32 bit, it's probably a good idea to use 32
+bit register access unconditionally.
 
- .../dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi     | 11 +++++++++++
- arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp.dtsi | 10 ++++++++++
- 2 files changed, 21 insertions(+)
+> Link: https://github.com/orangepi-xunlong/linux-orangepi/blob/ae9e974d3e1=
+9f460b6397bfe8f0f1417a073ce05/drivers/net/can/flexcan/flexcan-core.c#L1382
+> Signed-off-by: Liu Changjie <liucj1228@outlook.com>
+> ---
+>  drivers/net/can/flexcan/flexcan-core.c | 18 ++++++++++++++++--
+>  drivers/net/can/flexcan/flexcan.h      |  3 +++
+>  2 files changed, 19 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/fle=
+xcan/flexcan-core.c
+> index 86b40abe9..a05928d5e 100644
+> --- a/drivers/net/can/flexcan/flexcan-core.c
+> +++ b/drivers/net/can/flexcan/flexcan-core.c
+> @@ -292,6 +292,8 @@ struct flexcan_regs {
+>  };
+>
+>  static_assert(sizeof(struct flexcan_regs) =3D=3D  0x4 * 18 + 0xfb8);
+> +static_assert(IS_ALIGNED(sizeof_field(struct flexcan_regs, init), sizeof=
+(u32)));
+> +static_assert(IS_ALIGNED(sizeof_field(struct flexcan_regs, init_fd), siz=
+eof(u32)));
+>
+>  static const struct flexcan_devtype_data fsl_mcf5441x_devtype_data =3D {
+>  	.quirks =3D FLEXCAN_QUIRK_BROKEN_PERR_STATE |
+> @@ -1354,6 +1356,18 @@ static void flexcan_set_bittiming(struct net_devic=
+e *dev)
+>  		return flexcan_set_bittiming_ctrl(dev);
+>  }
+>
+> +static void flexcan_clear_ram(const struct flexcan_priv *priv, void __io=
+mem *addr,
+> +			      size_t size)
+> +{
+> +	if (!(priv->devtype_data.quirks & FLEXCAN_QUIRK_ECC_WRITE32)) {
+> +		memset_io(addr, 0, size);
+> +		return;
+> +	}
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi b/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi
-index 5338aeb6ec92..5e96159cbd16 100644
---- a/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi
-@@ -40,6 +40,7 @@ reg_usdhc2_vmmc: regulator-usdhc2 {
- 		regulator-max-microvolt = <3300000>;
- 		gpio = <&gpio2 19 GPIO_ACTIVE_HIGH>;
- 		enable-active-high;
-+		bootph-pre-ram;
- 	};
- };
- 
-@@ -49,6 +50,10 @@ &flexcan2 {
- 	status = "okay";
- };
- 
-+&gpio2 {
-+	bootph-pre-ram;
-+};
-+
- &i2c2 {
- 	clock-frequency = <100000>;
- 	pinctrl-names = "default";
-@@ -71,6 +76,7 @@ &pwm2 {
- &uart2 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&pinctrl_uart2>;
-+	bootph-pre-ram;
- 	status = "okay";
- };
- 
-@@ -109,6 +115,7 @@ &usdhc2 {
- 	cd-gpios = <&gpio2 12 GPIO_ACTIVE_LOW>;
- 	bus-width = <4>;
- 	vmmc-supply = <&reg_usdhc2_vmmc>;
-+	bootph-pre-ram;
- 	status = "okay";
- };
- 
-@@ -137,6 +144,7 @@ pinctrl_reg_usdhc2_vmmc: regusdhc2vmmcgrp {
- 		fsl,pins = <
- 			MX8MP_IOMUXC_SD2_RESET_B__GPIO2_IO19	0x40
- 		>;
-+		bootph-pre-ram;
- 	};
- 
- 	pinctrl_uart2: uart2grp {
-@@ -144,6 +152,7 @@ pinctrl_uart2: uart2grp {
- 			MX8MP_IOMUXC_UART2_RXD__UART2_DCE_RX	0x40
- 			MX8MP_IOMUXC_UART2_TXD__UART2_DCE_TX	0x40
- 		>;
-+		bootph-pre-ram;
- 	};
- 
- 	pinctrl_usdhc2: usdhc2grp {
-@@ -156,11 +165,13 @@ MX8MP_IOMUXC_SD2_DATA2__USDHC2_DATA2	0x1d0
- 			MX8MP_IOMUXC_SD2_DATA3__USDHC2_DATA3	0x1d0
- 			MX8MP_IOMUXC_GPIO1_IO04__USDHC2_VSELECT	0xc0
- 		>;
-+		bootph-pre-ram;
- 	};
- 
- 	pinctrl_usdhc2_gpio: usdhc2gpiogrp {
- 		fsl,pins = <
- 			MX8MP_IOMUXC_SD2_CD_B__GPIO2_IO12	0x1c4
- 		>;
-+		bootph-pre-ram;
- 	};
- };
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp.dtsi b/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp.dtsi
-index 33066247cd2c..6cc02780a0c3 100644
---- a/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp.dtsi
-@@ -29,6 +29,7 @@ &i2c1 {
- 	clock-frequency = <100000>;
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&pinctrl_i2c1>;
-+	bootph-pre-ram;
- 	status = "okay";
- 
- 	pca9450: pmic@25 {
-@@ -38,8 +39,11 @@ pca9450: pmic@25 {
- 		pinctrl-names = "default";
- 		pinctrl-0 = <&pinctrl_pmic>;
- 		reg = <0x25>;
-+		bootph-pre-ram;
- 
- 		regulators {
-+			bootph-pre-ram;
-+
- 			buck1: BUCK1 {
- 				regulator-always-on;
- 				regulator-boot-on;
-@@ -119,6 +123,7 @@ &usdhc3 {
- 	pinctrl-0 = <&pinctrl_usdhc3>;
- 	pinctrl-1 = <&pinctrl_usdhc3_100mhz>;
- 	pinctrl-2 = <&pinctrl_usdhc3_200mhz>;
-+	bootph-pre-ram;
- 	status = "okay";
- };
- 
-@@ -126,6 +131,7 @@ &wdog1 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&pinctrl_wdog>;
- 	fsl,ext-reset-output;
-+	bootph-pre-ram;
- 	status = "okay";
- };
- 
-@@ -135,12 +141,14 @@ pinctrl_i2c1: i2c1grp {
- 			MX8MP_IOMUXC_I2C1_SCL__I2C1_SCL		0x400001c3
- 			MX8MP_IOMUXC_I2C1_SDA__I2C1_SDA		0x400001c3
- 		>;
-+		bootph-pre-ram;
- 	};
- 
- 	pinctrl_pmic: pmicgrp {
- 		fsl,pins = <
- 			MX8MP_IOMUXC_NAND_CE0_B__GPIO3_IO01	0x1c0
- 		>;
-+		bootph-pre-ram;
- 	};
- 
- 	pinctrl_usdhc3: usdhc3grp {
-@@ -157,6 +165,7 @@ MX8MP_IOMUXC_NAND_CE3_B__USDHC3_DATA6	0x1d0
- 			MX8MP_IOMUXC_NAND_CLE__USDHC3_DATA7	0x1d0
- 			MX8MP_IOMUXC_NAND_CE1_B__USDHC3_STROBE	0x190
- 		>;
-+		bootph-pre-ram;
- 	};
- 
- 	pinctrl_usdhc3_100mhz: usdhc3-100mhzgrp {
-@@ -195,5 +204,6 @@ pinctrl_wdog: wdoggrp {
- 		fsl,pins = <
- 			MX8MP_IOMUXC_GPIO1_IO02__WDOG1_WDOG_B	0xc6
- 		>;
-+		bootph-pre-ram;
- 	};
- };
----
-base-commit: 8cfe8506008e75f27c7299715bf3ab75732ee18c
-branch: engicam-imx8mp-icore-bootph
+remove the memset_io unconditionally.
 
--- 
-2.43.0
+> +
+> +	for (size_t offset =3D 0; offset < size; offset +=3D sizeof(u32))
+> +		priv->write(0, addr + offset);
+> +}
+> +
+>  static void flexcan_ram_init(struct net_device *dev)
+>  {
+>  	struct flexcan_priv *priv =3D netdev_priv(dev);
+> @@ -1372,10 +1386,10 @@ static void flexcan_ram_init(struct net_device *d=
+ev)
+>  	reg_ctrl2 |=3D FLEXCAN_CTRL2_WRMFRZ;
+>  	priv->write(reg_ctrl2, &regs->ctrl2);
+>
+> -	memset_io(&regs->init, 0, sizeof(regs->init));
+> +	flexcan_clear_ram(priv, &regs->init, sizeof(regs->init));
 
+rename this function into flexcan_memset()
+
+Marc
+
+--
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--duten55tugwfb5e6
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCawxGIQAKCRDMOmT6rpmt
+0l6dAP9jnJ6wpMS6g74/s4bkkuRjGERUst0OnXOdNiipn7QG1AEA3U62oxcKdQJ9
+9CUI8Dm/yYBB7fayrThTFEx2hpJYhQ0=
+=7P/Y
+-----END PGP SIGNATURE-----
+
+--duten55tugwfb5e6--
