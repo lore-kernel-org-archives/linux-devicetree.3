@@ -1,65 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795912619;
-	b=4HNPX7ylF6wsjjovmc/DDxYAjQSxt4ZoAZRHtgKtD3jsjq5UB9/6ymvzRbuxeMlWSS+w
-	 M8SmIAQZP9W03lhW0HuuosroNyHlI+EH/t+bfrNUdfgm/WPRhrtFQ7ygDj8gv4lBBwcXa
-	 ZHddcAuBiyKkcprdoVLtUB/SsOW87YJXmR7CjmHnDieP8BqbtTzCyBi1oZt6Oyj2N3AhC
-	 mQXaEE0ZzMuAMw8qg4V3HQn67YnmMC1HWswvd7b78HpXhx0pEPHe0Rdn8P+DB2UXUfJm/
-	 fHzuCdJFg1HqGsUnNcvoeIvryngQuS79JjGhGkuQ4/kbnHDEa7mwcG42IYp5o4Pl/MQ==
+	t=1795912783;
+	b=tA1M4bKot1Sdy5FOzM8EAX82k5rCvNPZ8ozzbqYfOxBcpfph2v7L2/BU9N2z+K8VQMY5
+	 3jSbqrcFChBp2AYacQBS0VHrApwZOepU+G01oW9dk6/0Aamcz14fxRrDFFi6nDQz4gvVw
+	 ijUcsv3XhAqPsiA5aTfU1hS8c5M66BPyYw1Ovc8wkxXGF31IRnzBPku2etyDoFbzGc4p2
+	 xw4i4veH6TugTcV+a7XHLctr1y7sIEpsD3nyIX66AcMc+blbaUkhSVBd3tT8PPooNUDjq
+	 +oWmdg9gRc0UABi0/F9wB9sz+s5K78/Ad13iwhwYe6j1q9nUC35SPAKF3Q7+QDYzD0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795912619;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=60PeEo3Ku7wrtrcER6hrV7vyRX6YB0onIo+r0+UobSk=;
-	b=cr1b77d5yl+jOW1VFoaJz0HrhwjaDN2PLwMZOjWSQkxSIBcU823twNhsx9r+jiBaBrfi
-	 P6kuYwoqBY2OmGo6YSRm3B46Cb9yDfgc4WBFhaK8NoAbnlzCZH3g7sL4WW4RHYLRoDr26
-	 UFxFX1kxBR5imDWaoB36s2Jt9RHxgcHU78KwyqA/2qRz6flz/4PjGMD6/eVI3P9gF3aNW
-	 PAMaKcGCxmdBd4uVmuFpTdlM7CZh/NIvdfwd3Rdpz1q24CltXicrECPuJ+ws0NEnseYDB
-	 2Gxx0Gu7pCYblzOtiecs0w9UJLX95+nTZBgd3CHc79VD8YToAoxpo2xuemUDwX9av1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795912783;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jgjn8ChEh8mhWaN8SfLPK2xRerpYCDLvVz4Miwu0rQw=;
+	b=m/yvEAQ77wZbRPJAOwj/Ac96aBDOTO8MkSapATCTrto8wpjHuCHMNAfCdXkqjYpyQuRM
+	 LZu9ULeKCUaOvEYmX8azxs3Ji9eexpEnjIfEqpIvwfLAJB9sIUTdDjUKefMSEH7vw+EUC
+	 kW/Kj2KUUE9hS8rBaFzipMGb6XYrmMv9XWEuEOVPaGv2DuPT1DrjWZAqUZuyiNexUdu9F
+	 8OqiJG40XkONixnCnvXBllAm8HelsKl/u+gSX0gNsnF0ZGnvadTDMCJABcjvez4w+yWnV
+	 2fB0n/cmTcIP0ohnV3UxdsNKsnZ3nVe9OkGAzZ/ahPVFfkC/KrA+dLfGK/kjRPCxzGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHjn8nrL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5lMvN1J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA59606A330;
-	Sun, 29 Nov 2026 00:36:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38061606A325;
+	Sun, 29 Nov 2026 00:39:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHjn8nrL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D86D21F00923;
-	Sun, 29 Nov 2026 00:36:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5lMvN1J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2BBB1F00898;
+	Sun, 29 Nov 2026 00:39:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795912619;
-	bh=60PeEo3Ku7wrtrcER6hrV7vyRX6YB0onIo+r0+UobSk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WHjn8nrLEusSQP5SnEt/8wjbYmMybbL0dQBZReXujoj2Cir1fRRkSTWpfgDgk3mu1
-	 pG+sAl/ntl+vkaHBLfqnTdkssD77c0479RpbP+yme4HflVw6xxXWI32qkOVHeRjPAL
-	 LcplWP+cUlD6qzgyZNtPOput087IpFspuvbPX+kwe2iffuhaQLcR3Az5FOn1lwXDzX
-	 Wki+jxDl+C3pMtw2eZIeGh+Pe9NyM3ZBvc//YWGJTZuaX+6ub7Rly8w85Els5YnbE7
-	 1v4j1/qZLMk/MvJCEzPyuM7pv/Z1257zUPPAk57ewPcx90HC+RLqAwghmSvA5omsY0
-	 dhmxrmWEghjkg==
-Subject: Re: [PATCH net-next v12 15/15] net: ethernet: onsemi: s2500: Add
- driver support for S2500
-From: netdev-bot+sashiko@kernel.org
-To: Selvamani.Rajagopal@onsemi.com
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- andrew+netdev@lunn.ch, parthiban.veerasooran@microchip.com,
- richardcochran@gmail.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, edumazet@kernel.org,
- piergiorgio.beruto@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-doc@vger.kernel.org, jerry.ray@microchip.com, ciprian.regus@analog.com
-Date: Sun, 29 Nov 2026 00:36:57 +0000
-Message-ID: <179591261747.3135.11963853475550921158@kernel.org>
-In-Reply-To: <20261124-s2500-mac-phy-support-v12-15-3575855d99f9@onsemi.com>
-References: <20261124-s2500-mac-phy-support-v12-15-3575855d99f9@onsemi.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1795912783;
+	bh=jgjn8ChEh8mhWaN8SfLPK2xRerpYCDLvVz4Miwu0rQw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=P5lMvN1JnMGFvUVCbmYPa1694L32UWKxzmaR9u9lqJ8Uvs5zNOCpG2VirqwyIclpg
+	 BHo1jK/kE1s+17mEeXcFOcVqcWn4nq9wz1Ywot1Ss1rb+XBADKuhyzFyGAr2wzw1kg
+	 VUtq91MWqvEb+dsgiziFcsnSae/INbk/4dEjP7rCl6Jz3gEO+Y0wenlDMrLCVaqk6o
+	 44qjbx7p8bI1KiI+1GiFUzdaTE9IiivGPs/jJk6rXuDQvm6kGq8+9nhNYfl8PBvJAt
+	 WxZ26g6WeIDqRH5t8Gcvliz6nvpMSvzK0dkjwOVceiDO239s/kTZ6P4tjb2/IkVodz
+	 hK9pSUXSjEfbQ==
+Date: Sun, 29 Nov 2026 00:39:37 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Olivier MOYSAN <olivier.moysan@foss.st.com>
+Cc: Conor Dooley <conor@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, "Andy Shevchenko"
+ <andy@kernel.org>, Rob Herring <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Maxime Coquelin"
+ <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+ <alexandre.torgue@foss.st.com>, Philipp Zabel <p.zabel@pengutronix.de>,
+ "Sumit Semwal" <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, "Arnaud
+ Pouliquen" <arnaud.pouliquen@foss.st.com>, Liam Girdwood
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Fabrice Gasnier
+ <fabrice.gasnier@foss.st.com>, <linux-iio@vger.kernel.org>,
+ <devicetree@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+Subject: Re: [PATCH v2 00/11] iio: adc: stm32: add mdf support for stm32mp2
+Message-ID: <20261129003937.64371611@jic23-hlaptop>
+In-Reply-To: <512e3dd2-183b-4459-9b3e-f29f0b97250f@foss.st.com>
+References: <20261118-upstream_mdf_v2-v2-0-7939d3c3720a@foss.st.com>
+	<20261119-stick-armored-64cd8e1cea62@spud>
+	<512e3dd2-183b-4459-9b3e-f29f0b97250f@foss.st.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,215 +75,424 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On Mon, 23 Nov 2026 18:11:00 +0100
+Olivier MOYSAN <olivier.moysan@foss.st.com> wrote:
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+> Hi Conor,
+> 
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Leaving a lot more than I normally would given I don't provide
+much insight but want to make sure it is visible for others.
 
-- [Medium] s2500_update_stats() decides whether its 100 ms cache is stale
-  with `!time_is_after_jiffies(priv->stats_last_update +…
-- [Medium] s2500_set_mac_filter() first writes
-  `S2500_REG_MAC_ADDRFILTH(0) = 0`, which disables the unicast filter…
-- [Low] The commit message says `imply NET_SELFTESTS` was added in
-  drivers/net/ethernet/onsemi/s2500/Kconfig "so that users would be able…
-- [Low] In s2500_update_stats(), priv->stats_last_update is read with a
-  plain load before spin_lock_bh(&priv->stats_lock) is taken, at the…
+> On 11/19/26 19:37, Conor Dooley wrote:
+> > On Wed, Nov 18, 2026 at 04:17:45PM +0100, Olivier Moysan wrote:  
+> >> This series adds support for the STM32 Multi-function Digital Filter
+> >> (MDF) found on STM32MP2 SoCs. MDF converts bitstreams from external
+> >> sigma-delta modulators and PDM microphones into samples for IIO and
+> >> ASoC consumers.
+> >>
+> >> The drivers support direct IIO conversions, cyclic DMA acquisition,
+> >> CIC configuration and scaling, synchronized and interleaved filters,
+> >> and external timer triggers. An ASoC DAI provides PDM microphone capture.
+> >>
+> >> This revision addresses the v1 review comments listed below and splits
+> >> the driver patch into smaller functional patches for readability.
+> >> It retains the existing IIO backend interface for external sigma-delta
+> >> modulators, pending agreement on the preferred abstraction.
+> >>
+> >> These changes do not resolve all v1 review comments. In particular, the
+> >> frontend/backend architecture, DT child-node model and complete clock
+> >> topology remain open discussion points.
+> >>
+> >> * Open questions: MDF topology (backend/frontend)
+> >>
+> >> In Analog Devices use of the IIO backend framework, the AXI ADC is a
+> >> hardware backend, while the AD9467 is a hardware frontend. The external
+> >> sigma-delta modulator is actually a hardware frontend in the MDF signal
+> >> chain. The difference from the AD9467 use case is which driver owns the
+> >> aggregate IIO device.  
+> > 
+> > My red line here, that I probably made pretty clear on v1, is that what
+> > is done needs to make sense when the ADC is feeding the MDF, it cannot
+> > only work for the data coming in from sd modulators or w/e you connect
+> > to the SITFx inputs.
+> >   
+> 
+> I understand your concern. Let me first give some context on the use 
+> cases. This series only supports external devices connected to the
+> serial interfaces (SITF): PDM microphones, which are the main use case,
+> and sigma-delta modulators. Still, I think the MDF centered model 
+> (option 1 & 2) makes sense for the internal ADC to MDF path as well.
+> Here is how it could look:
+> 
+> - The ADC becomes a provider for the MDF filter, like an external
+>    modulator: it provides its resolution and vref and runs its
+>    conversions in MDF mode, while the filter handles decimation,
+>    trigger and DMA.
+> 
+> - The routing is static. On the STM32 ADC, data routing to the MDF is a
+>    global setting for the ADC instance, not a per-channel configuration.
+>    An ADC instance feeding the MDF is dedicated to this path. It would
+>    not be a frontend for some channels and a backend for others at the
+>    same time.
+> 
+> - The binding describes the data source of each filter: could be either
+>    a stream on a serial interface (the current st,sitf reference) or the
+>    ADC interface (reference to the ADC node). The binding can be
+>    completed this way without changing the rest of the model.
+> 
+> - The same model also covers interleaved groups that mix filters fed by
+>    the ADC and filters fed by serial interfaces, as well as the audio
+>    use case described below.
+> 
+> The STM32 ADC driver does not support a backend mode today, but it could
+> be added as an exclusive per-instance mode, selected in DT, in which the
+> ADC registers an IIO backend instead of an IIO device.
+> 
+> I agree that the IIO device exposing a given analog signal is not the 
+> same when the signal is read directly from the ADC and when it goes 
+> through the MDF.
+> I think this is consistent with the hardware: these are two distinct 
+> acquisition chains, with different configurations. As the routing is 
+> fixed in DT, userspace sees only one device for a given channel.
+> 
+> >> Option 1:
+> >> One option would be to generalize the existing backend abstraction to
+> >> represent components contributing to an aggregate IIO device,
+> >> independently of their position in the signal chain.
+> >>
+> >> The existing framework appears to provide the required mechanisms. None
+> >> of these mechanisms inherently requires the provider to be a hardware backend.
+> >> A generic component/provider model would support both topologies without
+> >> duplicating interfaces or requiring reciprocal dependencies. The key
+> >> point here is to preserve the compatibility of APIs and DT bindings.
+> >>
+> >> Option 2:
+> >> Alternatively, if the backend abstraction should retain its hardware
+> >> meaning, we could introduce an explicit frontend-provider abstraction
+> >> sharing the existing infrastructure. Frontend operations would cover
+> >> analog-side control and conversion parameters.
+> >>
+> >> Would generalizing the existing abstraction be acceptable, or would a
+> >> separate frontend interface built on shared infrastructure be preferred?  
+> > 
+> > For either of these options, do you envisage the data being retrieved
+> > from the mdf sysfs files rather than from the modulator?
+> >   
+> 
+> Yes, in options 1 & 2, the MDF filter registers the IIO device that
+> exposes the data. The modulator, or the ADC in the case above, only 
+> provides the analog-side information, such as the reference voltage used 
+> to compute the scale.
+> This would generalize the IIO backend framework, regardless of where the 
+> companion component is placed in the chain.
+> 
+> +---------------------+       +----------------+
+> | frontend w/o iio dev| ----> | MDF            |---> IIO dev
+> |                     |       |                |
+> +---------------------+       +----------------+
+> 
+> This also resembles the way the acquisition chain is described in the 
+> ASoC framework, where the device is not attached to the codec. (see below)
+> 
+> >>
+> >> Option 3:
+> >> An aggregate IIO device based on the component framework, as discussed
+> >> in previous threads, could also be considered. I currently regard this
+> >> as a fallback solution:
+> >> https://lore.kernel.org/all/ec411432-4b77-4410-b0aa-b29f73b82c84@foss.st.com/  
+> > 
+> > You option 2 in the earlier thread had:
+> > | 2 - DFSDM managed as a "hardware accelerator"
+> > |
+> > |
+> > |    +-------------+
+> > |    | Sysfs       |
+> > |    | - Scale     | +---------------+
+> > |    | - Raw data  | | IIO char dev  |
+> > |    +-------------+ +---------------+
+> > |             ^             /\
+> > |             |             ||
+> > |             |             ||                         Userland
+> > |   -----------------------------------------------------------
+> > |             |             ||                         IIO fw
+> > |             |             ||
+> > |             |             ||
+> > |   -----------------------------------------------------------
+> > |             |             ||
+> > |          +--|-------------||--+     +----------------+
+> > |          |  |             ||  |     |                | Drivers
+> > |          |  |             =======================    |
+> > |          |  |                 |     |           ||   |
+> > |          |  +-----------------+-----+--+        ||   |
+> > |          |          +---------+-----+--+        ||   |
+> > |          +----------|---------+     +-----------||---+
+> > |                     |                           ||
+> > |   -----------------------------------------------------------
+> > |                     |                           ||
+> > |          +----------|---------+     +-----------||---+
+> > |          |                    |     |           ||   | Hardware
+> > |          |    sd modulator    |     |  DFSDM    ||   |
+> > |      =============================================   |
+> > |          |                    |     |                |
+> > |          +----------+---------+     +----------------+
+> > |                     |
+> > |                     |
+> > |                    Vref
+> > |
+> > | The DFSDM is a consumer of the SD modulator.
+> > |
+> > | In addition to its complexity, the main drawback of this approach is
+> > | that it is unsuitable for interleaved mode.
+> > 
+> > Two mails prior I had theorised a way to deal with the interleaved mode
+> > https://lore.kernel.org/all/20261015-attentive-conflict-1a1f538de77d@spud/
+> > but I never saw a response from you as to why something like that cannot
+> > work. That's twice in that thread you said it was unsuitable without
+> > providing the actual explanation for why?
+> >   
+> 
+> Sorry, I did not respond to your proposal directly. Here is the explanation.
+> 
+> In interleaved mode, filters 0 to N-1 are grouped, and synchronized by 
+> filter 0. The samples of all the filters are transferred through the 
+> filter 0 DMA request as a single interleaved stream. Filters 1 to N-1 
+> have no DMA transfer and no configuration of their own in this mode.
+> Interleaved is used in audio (ex stereo) and analog (scan mode) use cases.
+> Interleaved mode is needed in following use cases: multichannel audio
+> capture (e.g. stereo microphones), and synchronous multichannel
+> acquisition of analog sources (scan mode).
+> 
+> With the MDF as a backend, each modulator would be a frontend 
+> registering its own IIO device. I see the following limitations:
+> 
+> - One hardware buffer, several IIO devices.
+>    The interleaved stream is a single DMA buffer carrying samples from
+>    N modulators. A backend buffer is attached to a single IIO device.
+>    There is currently no way to share one hardware buffer between several
+>    frontends, or to demux it into several IIO devices.
+>    Jonathan described this as the swdemux/swmux concepts, which do not
+>    exist yet:
+>    https://lore.kernel.org/all/20261019022510.0d554b39@jic23-hlaptop/
+> 
+> - Ownership of the interleaved data.
+>    With a dedicated cell value (e.g. -1) for the interleaved data, some
+>    node has to reference it. If it is one of the modulators, this
+>    modulator becomes in practice the aggregate device (or interleaver)
+>    It exposes the N channels and needs the scale and supplies of the
+>    other modulators.
+>    The choice of this modulator is arbitrary and nothing in the hardware
+>    reflects it. If it is a dedicated node, it describes a software
+>    construct rather than hardware.
+> 
+> - Shared configuration.
+>    Because the configuration is common to the group, writing config
+>    (sampling_frequency or oversampling) on one frontend would silently
+>    change the other frontends.
+> 
+> - Frontends unusable on their own.
+>    Filters 1 to N-1 have no DMA and no config of their own in this mode,
+>    so the frontend IIO devices linked to them could not acquire alone.
+>    Acquisition can be started through the filter 0 only.
+>    The current driver avoids this by only exposing the group, through
+>    filter 0.
+> 
+> None of these points is impossible to solve in principle, but they
+> require new IIO infrastructure (cross-device buffer demux, coordinated
+> buffer enable, arbitration of shared attributes).
+> 
+> 
+> * Audio use case
+> 
+> Audio is currently the main use case for the MDF.
+> The audio chain is modeled as follows in ASoC framework:
+> 
+> Digital Audio Interface link
+> +------------------------------------------------------+
+> | +--------------------+       +----------------+      |
+> | | DMIC               | ----> | MDF            | -----|--> audio device
+> | | (Audio codec)      |       | (CPU DAI)      |      |
+> | +--------------------+       +----------------+      |
+> +------------------------------------------------------+
+> 
+> - The sources are PDM microphones. They are handled on the ASoC side
+>    (e.g. the generic dmic codec). They have no IIO representation.
+> 
+> - ALSA expects interleaved PCM frames for multichannel capture. An
+>    N-channel capture is exposed as a single audio device fed by the
+>    interleaved filter group, whereas N independent mono captures are
+>    exposed as N separate audio devices.
+> 
+> - The data goes to the ASoC DAI through an ASoC callback, not to IIO
+>    userspace.
+> 
+> So for audio, the interleaved stream is the data itself, not an
+> optimisation of DMA resources. It is consumed as one multichannel
+> stream whose sources have no IIO frontend. In a model where the MDF is
+> only a backend of IIO frontends, there is no frontend to own this
+> stream. The MDF would remain the data producer for audio while being a
+> backend for the analog sources, i.e. two models in the same driver.
+> 
+> This let me say that MDF as backend is "unsuitable" (complexity & 
+> missing IIO infrastructure)
+> 
+> This is why I think the model should be centered on the MDF filter
+> as the device producing the data, with the data sources
+> (external modulators, or the internal ADC) providing their analog-side
+> information. This model covers the serial interface and ADC sources,
+> interleaved groups, and audio, with a single approach. Option 1 or 2 
+> from the cover letter, or the aggregate device of option 3, would fit it.
+> 
+> Jonathan and Nuno, please let me know if you have an opinion on this.
+> In particular on whether a frontend-provider abstraction (option 2) 
+> would be acceptable.
 
---
+This whole thing is an interesting challenge.  However, I don't have enough
+visibility to really understand if this is more or less a one off thing
+or more general.  We have had a few ADI parts recently where we have seen
+not dissimilar requirements for a composite device with shared back end
+so it may well be that it is time to work out how to flesh out a more
+general solution for IIO wrt to these devices.
 
-net: ethernet: onsemi: s2500: Add driver support for S2500
+Nuno and other ADI folk can you have a look at what Oliver has here
+and conclude whether there is sufficient overlap to look for that general
+solution or not?
 
-This commit adds a new SPI driver for the onsemi S2500 10BASE-T1S MAC-PHY,
-built on the OPEN Alliance TC6 framework. It provides a PTP clock, ethtool
-MAC/PHY/RMON statistics with a 100 ms cache, register dumps, three
-multicast filter slots, and self-test support.
+> 
+> If not, it seems to me the that option 3 (aggregate IIO device based on 
+> component framework) has less drawbacks than the swmux/demux approach.
 
-> diff --git a/drivers/net/ethernet/onsemi/s2500/Kconfig b/drivers/net/ethernet/onsemi/s2500/Kconfig
-> new file mode 100644
-> index 0000000000000..4bd28dc560e64
-> --- /dev/null
-> +++ b/drivers/net/ethernet/onsemi/s2500/Kconfig
-> @@ -0,0 +1,20 @@
+We are going to end up with something that at least a little bit smells
+like a composite device even if we do go for a general IIO solution.
+If this were all fairly low speed it would actually smell quite like
+a sensor hub, but there we don't have the complexity of a DMA buffer
+so we just deinterleave the streams in software.
 
-[ ... ]
+Also remember is a separation between what we put in DT and what we do
+with that description. So we may be able to describe things
+more cleanly than the software model we build on top.  That may give
+us a path forwards before we get to a more universal solution.
+IIRC you 'can' do a search for phandles that point to a device. I think
+we did this somewhere to paper over reversing the direction when
+the backend stuff was first introduced. It is horrible though!
 
-> +config S2500_MACPHY
-> +	tristate "S2500 support"
-> +	depends on SPI
-> +	depends on PTP_1588_CLOCK_OPTIONAL
-> +	imply NET_SELFTESTS
+I'm going to skip a detailed review of the driver for now
+given my backlog is too large (and I have an excuse as we are
+talking about the fundamental design)
+ 
+Jonathan
 
-[Severity: Low]
-The commit message says:
+> 
+> Best regards,
+> Olivier
+> 
+> 
+> > Cheers,
+> > Conor.
+> >   
+> >>
+> >> * Driver implementation
+> >>
+> >> Serial interfaces (SITF) are shared resources managed directly by the
+> >> MDF core and no longer have separate platform devices. This revision
+> >> retains their DT nodes to describe configuration and clock connections,
+> >> and to allow filters to reference their input bitstreams without
+> >> duplicating shared settings.
+> >>
+> >> This revision also retains a platform device for each MDF filter, as
+> >> each filter manages its own registers, interrupt, DMA channel and IIO
+> >> acquisition state, with a separate suspend/resume lifecycle.
+> >>
+> >> * Clock management
+> >>
+> >> Several clock-management review comments are addressed in this revision:
+> >> - The provider-side clock-frequency property has been removed. Consumers
+> >>    request CCK rates through assigned-clocks and assigned-clock-rates.
+> >> - The clock-names property has been removed. The core acquires its single
+> >>    input clock by index, and CCK gating uses regmap-based clock operations.
+> >> - Remove the unused clock-ranges property, as the core now explicitly
+> >>    shares the kernel clock with the serial interfaces and filters instead
+> >>    of relying on parent clock lookup.
+> >>
+> >> Clock topology point remains open, awaiting clarification of the MDF topology.
+> >>
+> >> Changes since v1:
+> >> - Split the large IIO driver patch into smaller functional patches.
+> >> - Replace provider-side clock-frequency with consumer-assigned CCK rates
+> >>    through the common clock framework.
+> >> - Remove the platform devices for serial interfaces.
+> >> - Replace the interleave phandle list with a filter count, covering
+> >>    consecutive filters starting at filter 0.
+> >> - Simplify clock-output-names, remove clock-names, reset-names and
+> >>    filter-level clock properties, and move mdf-dai into an explicit
+> >>    property outside the conditional schema.
+> >> - Rename the binding to match the STM32MP25 compatible, sort compatible
+> >>    entries, and simplify the binding patch subject.
+> >> - Use unsigned long for match data, improve probe error reporting and
+> >>    wrapping, remove a probe-success debug message, and add kernel-doc for
+> >>    exported core functions.
+> >> - Use scoped spinlock guards.
+> >> - Remove empty serial-interface runtime-PM callbacks.
+> >> - Remove the redundant ASoC platform module alias.
+> >>
+> >> Additional fixes since v1 (following Sashiko review):
+> >> - Compute the settling-time discard count with 64-bit arithmetic.
+> >> - Size cyclic DMA periods in complete scans and validate buffer and
+> >>    period alignment before starting DMA.
+> >> - Fix backend-enable rollback so backend zero is disabled as well.
+> >> - Use managed allocation for the conversion buffer and managed IIO
+> >>    triggered-buffer setup.
+> >> - Release temporary synchronization and serial-interface firmware-node
+> >>    references. Replacing interleave phandles also removes the associated
+> >>    stored node references.
+> >> - Avoid unregistering secondary interleaved filters that were never
+> >>    registered as IIO devices.
+> >> - Use managed acquisition of the optional serial clock.
+> >> - Replace the GCD-based CCK divider selection with a search for the
+> >>    largest valid divisor, allowing non-power-of-two divider values.
+> >> - Remove the selection of the undefined COMMON_CLK_REGMAP symbol.
+> >>
+> >> Previous discussion:
+> >> https://lore.kernel.org/all/20261001145702.2628429-1-olivier.moysan@foss.st.com/
+> >>
+> >> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+> >> ---
+> >> Olivier Moysan (11):
+> >>        dt-bindings: iio: adc: add stm32mp2 mdf filter
+> >>        iio: adc: stm32-mdf: add core registration
+> >>        iio: adc: stm32-mdf: add cck clocks provider
+> >>        iio: adc: stm32-mdf: add serial interfaces support
+> >>        iio: adc: stm32-mdf: add digital filter device support
+> >>        iio: adc: stm32-mdf: configure cic filters and sample rates
+> >>        iio: adc: stm32-mdf: add direct iio conversion support
+> >>        iio: adc: stm32-mdf: add dma buffered acquisition support
+> >>        iio: adc: stm32-mdf: add external timer trigger support
+> >>        iio: adc: stm32-mdf: add dmic audio filter support
+> >>        ASoC: stm32: add mdf dai support
+> >>
+> >>   .../bindings/iio/adc/st,stm32mp25-mdf.yaml         |  341 ++++
+> >>   drivers/iio/adc/Kconfig                            |   29 +
+> >>   drivers/iio/adc/Makefile                           |    3 +
+> >>   drivers/iio/adc/stm32-mdf-adc.c                    | 2080 ++++++++++++++++++++
+> >>   drivers/iio/adc/stm32-mdf-core.c                   |  899 +++++++++
+> >>   drivers/iio/adc/stm32-mdf-serial.c                 |  223 +++
+> >>   drivers/iio/adc/stm32-mdf.h                        |  275 +++
+> >>   include/linux/iio/adc/stm32-mdf-adc.h              |   19 +
+> >>   sound/soc/stm/Kconfig                              |   15 +
+> >>   sound/soc/stm/Makefile                             |    3 +
+> >>   sound/soc/stm/stm32_amdf.c                         |  375 ++++
+> >>   11 files changed, 4262 insertions(+)
+> >> ---
+> >> base-commit: d922ed738439e1d5b4701df7f4cdd49a09925624
+> >> change-id: 20261112-upstream_mdf_v2-76040d99138e
+> >>
+> >> Best regards,
+> >> --
+> >> Olivier Moysan <olivier.moysan@foss.st.com>
+> >>  
+> 
+> 
 
-  Support self-test. Also Add imply NET_SELFTESTS in Kconfig
-  so that users would be able to disable self-test and still
-  compile.
-
-Is that accurate? In net/Kconfig, NET_SELFTESTS has no prompt:
-
-config NET_SELFTESTS
-	def_tristate PHYLIB
-	depends on PHYLIB && INET
-
-S2500_MACPHY selects OA_TC6, and OA_TC6 selects PHYLIB. So whenever INET
-is enabled, NET_SELFTESTS follows PHYLIB whether or not this imply is
-there. A user can't switch it off.
-
-The driver does build with NET_SELFTESTS=n, because include/net/selftests.h
-provides stubs and s2500_get_sset_count() checks IS_ENABLED(). That
-configuration only happens with INET=n, though.
-
-Could the imply line be dropped, or the commit message reworded?
-
-> +	select BITREVERSE
-> +	select NCN26000_PHY
-> +	select OA_TC6
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/onsemi/s2500/s2500_ethtool.c b/drivers/net/ethernet/onsemi/s2500/s2500_ethtool.c
-> new file mode 100644
-> index 0000000000000..77d7d172efe0d
-> --- /dev/null
-> +++ b/drivers/net/ethernet/onsemi/s2500/s2500_ethtool.c
-> @@ -0,0 +1,389 @@
-
-[ ... ]
-
-> +void s2500_update_stats(struct s2500_info *priv, u64 *buf)
-> +{
-> +	u32 regs[S2500_NUM_STAT_REGS];
-> +	bool have_regs = false;
-> +	u32 addr;
-> +
-> +	if (!time_is_after_jiffies(priv->stats_last_update +
-> +				   S2500_STATS_CACHE_PERIOD)) {
-
-[Severity: Medium]
-What happens if nothing calls s2500_update_stats() for more than LONG_MAX
-jiffies?
-
-stats_last_update is only refreshed after a successful register read.
-While the interface is down, s2500_stop() has cancelled s2500_stats_work,
-and only s2500_open() schedules it again. In that state ethtool stats
-queries are the only callers.
-
-On a 32-bit kernel with HZ=1000, about 24.8 days without a query is
-enough for the signed difference in time_is_after_jiffies() to flip.
-The stale timestamp then looks like it is in the future, and every later
-call skips the hardware read. That includes the 3 s stats work once the
-interface is back up. A skipped read never updates stats_last_update, so
-this lasts for another 2^31 jiffies.
-
-During that time rx_otherhost_dropped and the eth-mac, eth-phy and RMON
-counters stay frozen. The 32-bit clear-on-read hardware counters can also
-wrap in that window, so counts are lost.
-
-Would a 64-bit timestamp checked with time_after64() avoid this? Resetting
-stats_last_update in s2500_open() is another option.
-
-> +		addr = FIELD_PREP(S2500_REG_MMS_MASK, OA_TC6_MAC_MMS1) |
-> +				  S2500_REG_MAC_STOCTETSTXL;
-> +		have_regs = !oa_tc6_read_registers(priv->tc6, addr, regs,
-> +						   S2500_NUM_STAT_REGS);
-> +	}
-> +
-> +	if (!have_regs && !buf)
-> +		return;
-> +
-> +	spin_lock_bh(&priv->stats_lock);
-> +	if (have_regs) {
-> +		priv->stats_last_update = jiffies;
-
-[Severity: Low]
-stats_last_update is written here under stats_lock, and struct
-s2500_info says the lock protects it:
-
-	/* Protects stats_data and stats_last_update. */
-	spinlock_t stats_lock;
-
-The freshness check above reads it without the lock, though. Can
-s2500_stats_work and an ethtool stats callback (s2500_get_eth_mac_stats(),
-s2500_get_eth_phy_stats() or s2500_rmon_stats()) both see a stale
-timestamp? If so, both would issue the clear-on-read register burst.
-
-The totals still come out right. However, the caller whose read returns
-an almost empty delta may copy stats_data before the other caller has
-added the delta it already took from the hardware. That caller would
-get a snapshot that is briefly too low. KCSAN would also report this
-race.
-
-Could the check move under the lock? Another way would be to serialize
-the read and the accumulate with a mutex.
-
-> +		s2500_accumulate_stats(priv, regs);
-> +	}
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/onsemi/s2500/s2500_main.c b/drivers/net/ethernet/onsemi/s2500/s2500_main.c
-> new file mode 100644
-> index 0000000000000..55dbf3ba032d9
-> --- /dev/null
-> +++ b/drivers/net/ethernet/onsemi/s2500/s2500_main.c
-> @@ -0,0 +1,496 @@
-
-[ ... ]
-
-> +static int s2500_set_mac_filter(struct net_device *ndev, const u8 *mac)
-> +{
-> +	struct s2500_info *priv = netdev_priv(ndev);
-> +	int ret;
-> +
-> +	/* Disable slot 0 before programming its address. */
-> +	ret = oa_tc6_write_register_mms(priv->tc6, OA_TC6_MAC_MMS1,
-> +					S2500_REG_MAC_ADDRFILTH(0), 0);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return s2500_write_filter(priv, 0, mac);
-> +}
-
-[Severity: Medium]
-What state is slot 0 left in if one of the four control writes in
-s2500_write_filter() fails?
-
-At that point the slot has already been disabled here. s2500_write_filter()
-returns early, before the final ADDRFILTH write that sets
-S2500_MAC_ADDRFILT_ENABLE. oa_tc6_perform_ctrl() can return SPI transfer
-errors, or -EPROTO from the echo check.
-
-s2500_set_mac_address() then bails out before committing the new address:
-
-	ret = s2500_set_mac_filter(ndev, addr->sa_data);
-	if (ret)
-		return ret;
-
-	eth_commit_mac_addr_change(ndev, p);
-
-So dev_addr keeps the old address, but the hardware has no enabled unicast
-filter. S2500_MAC_CTRL_ADRF is only cleared for IFF_PROMISC, so it stays
-set. Would the MAC then drop every unicast frame sent to the host?
-
-Nothing appears to restore slot 0 later:
-
-- s2500_init() only runs at probe.
-- s2500_open() only sets TXEN/RXEN.
-- s2500_set_multicast_mode() and s2500_clear_mcast_filters() only touch
-  slots 1..S2500_N_MCAST_FILTERS.
-
-Should the previous filter be restored on failure? Alternatively, the
-writes could be ordered so that a failure can't leave slot 0 disabled.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124-s2500-mac-phy-support-v12-0-3575855d99f9%40onsemi.com
