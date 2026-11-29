@@ -1,106 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795987328;
-	b=IMBlROPX58+UD7O11RFMW3YMntT3lLAoymGgj2q5LWOs3RnA9kl3/f8fCaml1+gbsp8K
-	 LOpOsdkSg62q2zXSj8b0kwQDJKqDpmGK/9LtNKUHtEYGpUMFjyKNO4aTNpDiyd1+SUSWL
-	 7BNxHlE8qqaTvrbZR9VNlWwlwtcxasWMGu6DHZXseBO2cFa4jnwnrsGrG4KD1GKO1nRyI
-	 s3L9OW/yppCIseuOyyXJYpr9uoKDNjUinNHzZIpg6dPs3VBtVMeB08xwH6QJeVYwuQOQK
-	 wH3IPpzVYFoAPWXM+E9+rUNkBUnAbV4SWflcS5ZTZWfnbURQM9MHKoDEFqtxYo8jG7w==
+	t=1795988263;
+	b=OkNNykVulyeFryNxIoMQIMB17yOqEHC9CQMEvsoeMxnNdhTN0yvOKIQt7b0IeVX324HF
+	 Gx9F/lu0Fl4z/7BnOWwJV+GyQju0Sz644xR1nV8lfF3eVsCBwcso0qvguuggmvgYe0mHt
+	 TkhrTYg64pwV9BguVocFLlct++EUlhurGCV1e+QqJlm1zo+60jDxLKpSRv/HedhE5xX8T
+	 qhcucFVdQ/UuyyN552BwcSwhzfB4l88az5VD/Rec1vfh5SBPQubTUFNzWPBDv2CHdhIHl
+	 R9e1x6o6nIPMiFKkprUF5pBt9Qti4i76x8VlIg4izBy/FmC1fVZnrhbcrT/DLio+OyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795987328;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=vruWj76fxPf3uixDH1kwQJfPQR+vTkwxOwPZcKLvAWQ=;
-	b=tgnKJvTuDdmhMPjc0XOvqeQj/0g3tWT1W4AUJIIWgPOfDJsZJAa0nQ1Yi4BrhqBpAltB
-	 lZ8SMUwkMG4/gCWiY8B5LuQQFhFoKnAKX9ED8tFgSb+9yUQx+h0vEyZkjEoupV5FvuAmF
-	 xPxWzgY3QqvsjZk1fntV9Dd2R0dSjeZ046HeO5Y/vksNcxWWAiwUX9U4gcTZMPc6fx8ei
-	 7DCxUm5ggL57RaMrfIPhzvN3ENx46fGpe+GbtXJyxfV/n8cxi1YQCsrfhtNGhK/QERasd
-	 yktgsNGRgGES8jC3VVnulgrgpHtHoadr7yzoH0bU0KKprpJoAs8PuQ/REum7vjesGHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795988263;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=JlgOHHzPAHadPtcqCUDThuCR0GZ+UMHWoovt49Sy1LA=;
+	b=SfgiRBxIAOW/utRwZraqFf4/jtbK4sK9SMqxpXU5zIApLq3g6QyV13YKF6g5KFDvSiLq
+	 PtM7glprevAvubLtic6R0Ho6N18yGGyJJMkFIRAMFC8pVZlwEfsGvaskGdSRwyqhzj4dt
+	 vbP1pRGI9QysjVtu5bu6XUFZO08t6v4gZ1jMSZu0g0jhOo1EQDhA9bbHCgnOeCjRyJpBI
+	 U0v2+s8x/rRbjKU07s6C/E4LWZOLZ/F521u5H5hc2XTXZhtvIbcEhRWo8OKwTfDukcIn5
+	 nsDK+CEcSrYLBtbtljlyMHJCHpFDkhLVaHEWUZhLzTI55GDvSL5ZkyJceIg2umyOwXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XzTmPW/k";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNzEayqN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70ACE606A335
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 21:22:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70ACE606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C292606A31C
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 21:37:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XzTmPW/k
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so80241005e9.3
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 13:22:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795987326; x=1796592126; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vruWj76fxPf3uixDH1kwQJfPQR+vTkwxOwPZcKLvAWQ=;
-        b=XzTmPW/kceh+2Y8RuulqSpYmK3jyxum/j6cmw+4XtXudZjsNtjD2OegAsGm4jE8nCD
-         w7pRIP29ZJQ6N8uQMhUrcmUTL6B+LQSpUs3oVo4TitQrv4fKApA7Jy8kvQvHkjRx91Py
-         H/U03xTqjrWqrAb2Ptr2ztdO1qzdcvFeFlIcwUYl3ZQaArWUrz0p640pZamh0gfMWfza
-         3B6V/08BIEoPKV5+5L92yr7El1HBMYxcwzoZWM6qwyQj5tv4q7TB4+Nv0HunlHbr0K+J
-         ENDT0OUYh6RWU2KxJ2/mlggXB6qCgebIs+H3drJ0dcae2rwsm6pdqAxe37Pl2sejCeEA
-         wneQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795987326; x=1796592126;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vruWj76fxPf3uixDH1kwQJfPQR+vTkwxOwPZcKLvAWQ=;
-        b=WnisEU35ZN9YBFeDcgq20pwdejQko0KNLy08ktGZjN+/5+BkeVqS4IWa1Tn4bMeekV
-         Jw2eh5IzCdaJ2kkkE36bZe1BPNzAOMV4y9KScbXsMBozWQkDVtOUOrW9LWXExEXMem2H
-         FISMXNT4nhR+0rTUCuyD7we3mlq5XLQ7IsEk98RvPebqm7Ev7W/x17tXz+ARV2ElLeB8
-         APRgurY7q5Yntlg5zl8PAsSonhQBtSl05WTjFTUUw9hmLKTyV9uwg3oobzt7rXGAwTbu
-         xEy4SzGc7Y3/gFBKrnGQvecq6ZAg8K+RE7ed0E3NUS+yEiTfzwCwQ7PC1NXf2bXPWm+c
-         E00Q==
-X-Forwarded-Encrypted: i=1; AL+hErFM7Ppvr09AHqRJaD2ZEHjixBErhlx1COEdNZWlWNa6giziaRYG39mKulgbx6DjSL7P90TNVzIi3xKG@vger.kernel.org
-X-Gm-Message-State: APuU4Z+NktIuOXTC/OX/fMu2PVhNQTEI0X0fdM1Qc3F7C+OLUT0xNhvc
-	S56dXrp/sSfM3yF06NO08ObRVH3NXD49Cu7Ig6pzeqnPxHRfi2ZDWu5O
-X-Gm-Gg: AZFdTZe9fmh37C3Kuvh07UzeaL3RJWZsE8eua5EKFaUzEMtxC7aeBIfZNYxaiZRIKRz
-	ztkIBiJsXG0ZCMHUvDKoq218tZt7pcsLFbdRkZ1Mdg0oCQmHs/X/Mzw3gUlPE1LHm3TyE4KfCUy
-	7iLsOW31PLNqgsiA47L38BfowZCRgz+rvbDDeXMIPTLLrOVTqwuY4HDLAKWM7aUPX4wYYEWo/eC
-	gAal6SF5vBB1oQMRkYWRf+w4duESH6MeCHgl1BA7o3tV5OF3yMRHBmA4VDQtOa4wkTGxvz9b+cb
-	PW4Tb6zQhFTqX1Ga0RcyRwBSKDggUD32pTi89C07hMxqbQ1grp/uPh2aP20BEHSKIfjIZ5Lu4Sw
-	tjvlVUkttguR9nd+3XDqUXqeUSSomWM1T7YfjhG7emgtywkLvakcr34LPmrvnl8FBJ1Y2/Gcta6
-	nVyzq0bqGxCQigtKX2chHQ3bPD4msWKqt/lWHmhq6Zs8K4fseLRCymB0SdBUCl/UxVX7CPxG/WR
-	1GsE/rPIRCG2C9yZYTe7Pryr84xOGgqBnL165j/zkDhxbepH1yq6aM3UhEKQiaa/Wi1AlqA2ypx
-	7glDafOSTD2iPdCV+MyDwkCeMT6QO7Jvg0OJlklwjdPdD1F4f4UgBEnGRVNMC87utcWA4lqmiJ9
-	L+6tC2Q6GQBbQGR64R/QBB4syfr31yFsJ8A/7+DF5C0pKnJ1vDYOCuRF4tNGj/rj7rJVKhqkyf3
-	8zA7wTFA==
-X-Received: by 2002:a05:600c:3508:b0:4b2:3c81:d1 with SMTP id 5b1f17b1804b1-4bb88826921mr630172035e9.5.1795987325651;
-        Sun, 29 Nov 2026 13:22:05 -0800 (PST)
-Received: from kali (adsl-94.46.190.7.tellas.gr. [46.190.7.94])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm580735205e9.2.2026.11.29.13.22.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 13:22:05 -0800 (PST)
-From: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
-To: linuxppc-dev@lists.ozlabs.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: robh@kernel.org,
-	krzk@kernel.org,
-	conor+dt@kernel.org,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	ritesh.list@gmail.com,
-	sshegde@linux.ibm.com,
-	maddy@linux.ibm.com,
-	sashiko-bot@kernel.org,
-	Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
-Subject: [PATCH v11 2/2] powerpc: dts: fsl: Add support for WatchGuard Firebox T30
-Date: Sun, 29 Nov 2026 16:21:48 -0500
-Message-ID: <20261129212153.2663628-2-lefteris.koutrakis@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129212153.2663628-1-lefteris.koutrakis@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNzEayqN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F92D1F000C1;
+	Sun, 29 Nov 2026 21:37:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795988262;
+	bh=JlgOHHzPAHadPtcqCUDThuCR0GZ+UMHWoovt49Sy1LA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SNzEayqNqDbsKFO49uptbQWI8eJ5dsFCvmUxeq1/pvyjYtOyhkvlL2IvKg6q/x4Sx
+	 ccqnnAApF9Gsp1EY2y3oMeDMCRfulL/Z6QLMQvzQG7/AqrnM36UiYFcSBb8xKymI1U
+	 pLPDT4VZB0T9sONAwqFiY0DA1YgcX7YXzUygMtG1TpUqYCilGACJOmU9k+1Ji9wvz3
+	 BH6eKHRfRhkSVOeecs9KBHTfStqVbY1ga3SYecHos9oLRCjkG4Vx+AQXjMF0koZ2eV
+	 /SupKmPoWEXwa22CbwLS1g6BvZlQ8zC39Fqv3ltLa3viHFa51DjEdBZM6DdU7DD4FI
+	 FDa4UinjSceaQ==
+Message-ID: <sashiko-outbox-240056@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 2/2] powerpc: dts: fsl: Add support for WatchGuard
+ Firebox T30
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lefteris Koutrakis" <lefteris.koutrakis@gmail.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261129212153.2663628-2-lefteris.koutrakis@gmail.com>
 References: <20261129212153.2663628-1-lefteris.koutrakis@gmail.com>
+ <20261129212153.2663628-2-lefteris.koutrakis@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 29 Nov 2026 21:37:42 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,449 +60,100 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add initial device tree support for the WatchGuard Firebox T30 board
-and enable building firebox-t30.dtb under CONFIG_MPC85xx_RDB in
-arch/powerpc/boot/dts/fsl/Makefile.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] powerpc: dts: fsl: usb@23000 left enabled while conflicting
+  localbus is active
+- [Low] powerpc: dts: fsl: redundant gpio0 properties and misplaced
+  Makefile entry
+- [Low] powerpc: dts: fsl: invalid m25p,fast-read property on
+  everspin,mr25h256 node
+--
 
-Signed-off-by: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
----
-Sorry for sending v11 so soon after v10. While testing v10 on the
-board I noticed that the reset button was missing, and dtbs_check
-complained about the name of the NOR flash node. I preferred to fix
-both now rather than have v10 reviewed as is.
+commit 87e68c655de9f98b735030e9b8a44417840db534
+Author: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
 
-Changes in v11:
-- Describe the reset button (GPIO 1, active low) with a gpio-keys
-  node. Checked on the device by reading the GPIO while pressing it.
-- Rename the NOR flash node from nor@0 to flash@0, as required by the
-  mtd-physmap binding (fixes the dtbs_check node name warning).
-- No changes to patch 1/2.
+powerpc: dts: fsl: Add support for WatchGuard Firebox T30
 
-Changes in v10:
-- The LED on GPIO 4 is the front-panel "Mode" LED, which shows the WAN
-  connection state. There is no USB LED on this board, so use
-  LED_FUNCTION_WAN_ONLINE instead of LED_FUNCTION_USB.
-- Collect Acked-by from Krzysztof on patch 1/2.
+This commit adds initial device tree support for the WatchGuard Firebox
+T30 board and enables building firebox-t30.dtb under CONFIG_MPC85xx_RDB.
 
- arch/powerpc/boot/dts/fsl/Makefile        |   1 +
- arch/powerpc/boot/dts/fsl/firebox-t30.dts | 396 ++++++++++++++++++++++
- 2 files changed, 397 insertions(+)
- create mode 100644 arch/powerpc/boot/dts/fsl/firebox-t30.dts
+> diff --git a/arch/powerpc/boot/dts/fsl/Makefile b/arch/powerpc/boot/dts/f=
+sl/Makefile
+> index d2cc8e1f007ea..8b5d0ac0ebadf 100644
+> --- a/arch/powerpc/boot/dts/fsl/Makefile
+> +++ b/arch/powerpc/boot/dts/fsl/Makefile
+> @@ -44,3 +44,4 @@ dtb-$(CONFIG_GEF_SBC310) +=3D gef_sbc310.dtb
+>  dtb-$(CONFIG_GEF_SBC610) +=3D gef_sbc610.dtb
+>  dtb-$(CONFIG_GEF_PPC9A) +=3D gef_ppc9a.dtb
+>  dtb-$(CONFIG_MVME7100) +=3D mvme7100.dtb
+> +dtb-$(CONFIG_MPC85xx_RDB) +=3D firebox-t30.dtb
+> diff --git a/arch/powerpc/boot/dts/fsl/firebox-t30.dts b/arch/powerpc/boo=
+t/dts/fsl/firebox-t30.dts
+> new file mode 100644
+> index 0000000000000..f5d75e81819a6
+> --- /dev/null
+> +++ b/arch/powerpc/boot/dts/fsl/firebox-t30.dts
 
-diff --git a/arch/powerpc/boot/dts/fsl/Makefile b/arch/powerpc/boot/dts/fsl/Makefile
-index d2cc8e1f007e..8b5d0ac0ebad 100644
---- a/arch/powerpc/boot/dts/fsl/Makefile
-+++ b/arch/powerpc/boot/dts/fsl/Makefile
-@@ -44,3 +44,4 @@ dtb-$(CONFIG_GEF_SBC310) += gef_sbc310.dtb
- dtb-$(CONFIG_GEF_SBC610) += gef_sbc610.dtb
- dtb-$(CONFIG_GEF_PPC9A) += gef_ppc9a.dtb
- dtb-$(CONFIG_MVME7100) += mvme7100.dtb
-+dtb-$(CONFIG_MPC85xx_RDB) += firebox-t30.dtb
-diff --git a/arch/powerpc/boot/dts/fsl/firebox-t30.dts b/arch/powerpc/boot/dts/fsl/firebox-t30.dts
-new file mode 100644
-index 000000000000..f5d75e81819a
---- /dev/null
-+++ b/arch/powerpc/boot/dts/fsl/firebox-t30.dts
-@@ -0,0 +1,396 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
-+/*
-+ * Device Tree for WatchGuard Firebox T30
-+ * Author: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
-+ */
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/leds/common.h>
-+
-+/include/ "p1020si-pre.dtsi"
-+
-+/ {
-+	model = "Watchguard Firebox T30";
-+	compatible = "watchguard,firebox-t30", "fsl,P1020RDB";
-+
-+	memory {
-+		device_type = "memory";
-+	};
-+
-+	cpus {
-+		/delete-node/ PowerPC,P1020@1;
-+	};
-+
-+	lbc: localbus@ffe05000 {
-+		reg = <0 0xffe05000 0 0x1000>;
-+		ranges = <0x0 0x0 0x0 0xefc00000 0x400000>;
-+
-+		flash@0 {
-+			compatible = "cfi-flash";
-+			reg = <0x0 0x0 0x400000>;
-+			bank-width = <2>;
-+			device-width = <1>;
-+
-+			partitions {
-+				compatible = "fixed-partitions";
-+				#address-cells = <1>;
-+				#size-cells = <1>;
-+
-+				partition@0 {
-+					reg = <0x0 0x20000>;
-+					label = "nor-cfg0";
-+
-+					nvmem-layout {
-+						compatible = "fixed-layout";
-+						#address-cells = <1>;
-+						#size-cells = <1>;
-+
-+						macaddr_nor_cfg0_1830: mac-address@1830 {
-+							compatible = "mac-base";
-+							reg = <0x1830 0x11>;
-+							#nvmem-cell-cells = <1>;
-+						};
-+
-+						macaddr_nor_cfg0_1844: mac-address@1844 {
-+							compatible = "mac-base";
-+							reg = <0x1844 0x11>;
-+							#nvmem-cell-cells = <1>;
-+						};
-+
-+						macaddr_nor_cfg0_1858: mac-address@1858 {
-+							compatible = "mac-base";
-+							reg = <0x1858 0x11>;
-+							#nvmem-cell-cells = <1>;
-+						};
-+
-+						macaddr_nor_cfg0_186c: mac-address@186c {
-+							compatible = "mac-base";
-+							reg = <0x186c 0x11>;
-+							#nvmem-cell-cells = <1>;
-+						};
-+
-+						macaddr_nor_cfg0_1880: mac-address@1880 {
-+							compatible = "mac-base";
-+							reg = <0x1880 0x11>;
-+							#nvmem-cell-cells = <1>;
-+						};
-+
-+						macaddr_nor_cfg0_1894: mac-address@1894 {
-+							compatible = "mac-base";
-+							reg = <0x1894 0x11>;
-+							#nvmem-cell-cells = <1>;
-+						};
-+					};
-+				};
-+
-+				partition@20000 {
-+					reg = <0x20000 0x10000>;
-+					label = "nor-cfg1";
-+				};
-+
-+				partition@30000 {
-+					reg = <0x30000 0x20000>;
-+					label = "nor-mfg";
-+				};
-+
-+				partition@50000 {
-+					reg = <0x50000 0xc0000>;
-+					label = "nor-bootopt";
-+				};
-+
-+				partition@110000 {
-+					reg = <0x110000 0xc0000>;
-+					label = "nor-extra1";
-+				};
-+
-+				partition@1d0000 {
-+					reg = <0x1d0000 0xc0000>;
-+					label = "nor-extra2";
-+				};
-+
-+				partition@290000 {
-+					reg = <0x290000 0xe0000>;
-+					label = "nor-backup";
-+				};
-+
-+				partition@370000 {
-+					reg = <0x370000 0x10000>;
-+					label = "nor-ubootenv";
-+				};
-+
-+				partition@380000 {
-+					reg = <0x380000 0x80000>;
-+					label = "nor-uboot";
-+				};
-+			};
-+		};
-+	};
-+
-+	soc: soc@ffe00000 {
-+		ranges = <0x0 0x0 0xffe00000 0x100000>;
-+
-+		gpio0: gpio-controller@fc00 {
-+			#gpio-cells = <2>;
-+			compatible = "fsl,pq3-gpio";
-+			reg = <0xfc00 0x100>;
-+			interrupts = <47 0x2 0 0>;
-+			gpio-controller;
-+		};
-+
-+		i2c@3000 {
-+			rtc@30 {
-+				compatible = "sii,s35390a";
-+				reg = <0x30>;
-+			};
-+		};
-+
-+		i2c@3100 {
-+			tpm@29 {
-+				compatible = "atmel,at97sc3204t";
-+				reg = <0x29>;
-+			};
-+		};
-+
-+		spi0: spi@7000 {
-+			flash@0 {
-+				compatible = "everspin,mr25h256", "jedec,spi-nor";
-+				reg = <0>;
-+				spi-max-frequency = <40000000>;
-+				m25p,fast-read;
-+
-+				partitions {
-+					compatible = "fixed-partitions";
-+					#address-cells = <1>;
-+					#size-cells = <1>;
-+
-+					partition@0 {
-+						reg = <0x0 0x8000>;
-+						label = "spi_mtd_0";
-+					};
-+				};
-+			};
-+
-+			slic@1 {
-+				compatible = "zarlink,le88266";
-+				reg = <1>;
-+				spi-max-frequency = <500000>;
-+			};
-+		};
-+
-+		usb@22000 {
-+			phy_type = "ulpi";
-+			dr_mode = "host";
-+		};
-+
-+		mdio@24000 {
-+			switch0: switch@10 {
-+				compatible = "marvell,mv88e6085";
-+				reg = <0x10>;
-+
-+				mdio {
-+					#address-cells = <1>;
-+					#size-cells = <0>;
-+
-+					switch0phy0: ethernet-phy@0 {
-+						reg = <0>;
-+					};
-+
-+					switch0phy1: ethernet-phy@1 {
-+						reg = <1>;
-+					};
-+
-+					switch0phy2: ethernet-phy@2 {
-+						reg = <2>;
-+					};
-+
-+					switch0phy3: ethernet-phy@3 {
-+						reg = <3>;
-+					};
-+
-+					switch0phy4: ethernet-phy@4 {
-+						reg = <4>;
-+					};
-+				};
-+
-+				ports {
-+					#address-cells = <1>;
-+					#size-cells = <0>;
-+
-+					port@0 {
-+						reg = <0>;
-+						label = "wan";
-+						phy-handle = <&switch0phy0>;
-+						nvmem-cells = <&macaddr_nor_cfg0_1830 0>;
-+						nvmem-cell-names = "mac-address";
-+					};
-+
-+					port@1 {
-+						reg = <1>;
-+						label = "lan1";
-+						phy-handle = <&switch0phy1>;
-+						nvmem-cells = <&macaddr_nor_cfg0_1844 0>;
-+						nvmem-cell-names = "mac-address";
-+					};
-+
-+					port@2 {
-+						reg = <2>;
-+						label = "lan2";
-+						phy-handle = <&switch0phy2>;
-+						nvmem-cells = <&macaddr_nor_cfg0_1858 0>;
-+						nvmem-cell-names = "mac-address";
-+					};
-+
-+					port@3 {
-+						reg = <3>;
-+						label = "lan3";
-+						phy-handle = <&switch0phy3>;
-+						nvmem-cells = <&macaddr_nor_cfg0_186c 0>;
-+						nvmem-cell-names = "mac-address";
-+					};
-+
-+					port@4 {
-+						reg = <4>;
-+						label = "lan4";
-+						phy-handle = <&switch0phy4>;
-+						nvmem-cells = <&macaddr_nor_cfg0_1880 0>;
-+						nvmem-cell-names = "mac-address";
-+					};
-+
-+					port@6 {
-+						reg = <6>;
-+						label = "cpu";
-+						ethernet = <&enet0>;
-+						phy-mode = "rgmii-id";
-+
-+						fixed-link {
-+							speed = <1000>;
-+							full-duplex;
-+						};
-+					};
-+				};
-+			};
-+		};
-+
-+		mdio@25000 {
-+			status = "disabled";
-+		};
-+
-+		mdio@26000 {
-+			status = "disabled";
-+		};
-+
-+		enet0: ethernet@b0000 {
-+			phy-connection-type = "rgmii-id";
-+			nvmem-cells = <&macaddr_nor_cfg0_1830 0>;
-+			nvmem-cell-names = "mac-address";
-+
-+			fixed-link {
-+				speed = <1000>;
-+				full-duplex;
-+			};
-+		};
-+
-+		enet1: ethernet@b1000 {
-+			status = "disabled";
-+		};
-+
-+		enet2: ethernet@b2000 {
-+			status = "disabled";
-+		};
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+
-+		button-reset {
-+			label = "Reset";
-+			gpios = <&gpio0 1 GPIO_ACTIVE_LOW>;
-+			linux,code = <KEY_RESTART>;
-+		};
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led0: led-0 {
-+			gpios = <&gpio0 2 GPIO_ACTIVE_LOW>;
-+			color = <LED_COLOR_ID_ORANGE>;
-+			function = LED_FUNCTION_STATUS;
-+		};
-+
-+		led1: led-1 {
-+			gpios = <&gpio0 3 GPIO_ACTIVE_LOW>;
-+			color = <LED_COLOR_ID_RED>;
-+			function = LED_FUNCTION_STATUS;
-+		};
-+
-+		led2: led-2 {
-+			gpios = <&gpio0 4 GPIO_ACTIVE_LOW>;
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_WAN_ONLINE;
-+		};
-+
-+		led3: led-3 {
-+			gpios = <&gpio0 5 GPIO_ACTIVE_HIGH>;
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_WLAN_5GHZ;
-+			default-state = "keep";
-+		};
-+
-+		led4: led-4 {
-+			gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
-+			color = <LED_COLOR_ID_ORANGE>;
-+			function = LED_FUNCTION_WLAN_2GHZ;
-+			default-state = "keep";
-+		};
-+
-+		led5: led-5 {
-+			gpios = <&gpio0 7 GPIO_ACTIVE_LOW>;
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_POWER;
-+			default-state = "on";
-+		};
-+	};
-+
-+	pci0: pcie@ffe09000 {
-+		reg = <0 0xffe09000 0 0x1000>;
-+		ranges = <0x2000000 0x0 0xa0000000 0 0xa0000000 0x0 0x20000000
-+			  0x1000000 0x0 0x00000000 0 0xffc10000 0x0 0x10000>;
-+		status = "disabled";
-+
-+		pcie@0 {
-+			ranges = <0x2000000 0x0 0xa0000000
-+				  0x2000000 0x0 0xa0000000
-+				  0x0 0x20000000
-+
-+				  0x1000000 0x0 0x0
-+				  0x1000000 0x0 0x0
-+				  0x0 0x100000>;
-+		};
-+	};
-+
-+	pci1: pcie@ffe0a000 {
-+		reg = <0 0xffe0a000 0 0x1000>;
-+		ranges = <0x2000000 0x0 0x80000000 0 0x80000000 0x0 0x20000000
-+			  0x1000000 0x0 0x00000000 0 0xffc00000 0x0 0x10000>;
-+
-+		pcie@0 {
-+			ranges = <0x2000000 0x0 0x80000000
-+				  0x2000000 0x0 0x80000000
-+				  0x0 0x20000000
-+
-+				  0x1000000 0x0 0x0
-+				  0x1000000 0x0 0x0
-+				  0x0 0x100000>;
-+
-+			ath10k: wifi@0,0 {
-+				reg = <0x0000 0 0 0 0>;
-+				nvmem-cells = <&macaddr_nor_cfg0_1894 0>;
-+				nvmem-cell-names = "mac-address";
-+			};
-+		};
-+	};
-+};
-+
-+/include/ "p1020si-post.dtsi"
--- 
-2.53.0
+[ ... ]
 
+> +	soc: soc@ffe00000 {
+> +		ranges =3D <0x0 0x0 0xffe00000 0x100000>;
+> +
+> +		gpio0: gpio-controller@fc00 {
+> +			#gpio-cells =3D <2>;
+> +			compatible =3D "fsl,pq3-gpio";
+> +			reg =3D <0xfc00 0x100>;
+> +			interrupts =3D <47 0x2 0 0>;
+> +			gpio-controller;
+> +		};
+
+[Severity: Low]
+This isn't a bug, but pq3-gpio-0.dtsi (included via p1020si-post.dtsi)
+already defines all of these properties for gpio-controller@fc00, so an
+empty node is enough to attach the gpio0 label, matching spi0 and enet0
+below.
+
+Also, in arch/powerpc/boot/dts/fsl/Makefile above, firebox-t30.dtb is
+added at the end of the file under the "# MPC86xx platforms" section
+rather than with the other CONFIG_MPC85xx_RDB entries under "# MPC85xx
+platforms".
+
+[ ... ]
+
+> +		spi0: spi@7000 {
+> +			flash@0 {
+> +				compatible =3D "everspin,mr25h256", "jedec,spi-nor";
+> +				reg =3D <0>;
+> +				spi-max-frequency =3D <40000000>;
+> +				m25p,fast-read;
+
+[Severity: Low]
+Should m25p,fast-read be dropped from flash@0?
+
+The Everspin MR25H256 MRAM does not support the 0x0b Fast Read opcode.
+In Linux, everspin_nor_default_init() masks out SNOR_HWCAPS_READ_FAST to
+prevent issuing 0x0b, so m25p,fast-read should not be set on this node.
+
+[ ... ]
+
+> +		usb@22000 {
+> +			phy_type =3D "ulpi";
+> +			dr_mode =3D "host";
+> +		};
+
+[Severity: Medium]
+Should usb@23000 be explicitly disabled here?
+
+p1020si-post.dtsi includes pq3-usb2-dr-1.dtsi, which leaves usb@23000
+enabled by default.  On the P1020, USB2 shares pins with the active eLBC
+controller (localbus@ffe05000).  Leaving usb@23000 enabled causes
+fsl_usb2_mph_dr_of_probe() to warn about a missing dr_mode property,
+fall back to host mode, and call ehci_fsl_setup_phy(), which writes
+USB_CTRL_USB_EN to FSL_SOC_USB_CTRL on a controller whose pins are muxed
+to the NOR flash localbus.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129212153.2663=
+628-1-lefteris.koutrakis@gmail.com?part=3D2
