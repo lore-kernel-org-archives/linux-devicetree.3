@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795952252;
-	b=DO+L5rQrPXSIlmpL5K7W3MHinaXI00AkZn4PyPtt6Ul81yR1jWDcn9LUhx7mjMzYxs8u
-	 PICEmHNZtasegv2x5rK0V+CbKBWLTBDixtm+Oe+xfBQszfBQnpjHcXJB0SOI994WDZCdk
-	 OUKyWVcgBrVTgOHQca8QjzBs6TMy3X7rGj2H08wvKfxUKQzCQxroy2tMj0iaXWxeAu2mb
-	 LvFRDMwiVH1zHY5AIxlQvoo/Qpn8ESpFUcUt+cYRo/ViEzamkSKwKZuPIiBt3SlDeOGkV
-	 jQXKn49SHotYiX9tWjTrYPvtNFDwB7JIZJeYDSeeNEwrYDrkdW79WrZ1NV7e7XCx/ow==
+	b=z98XU8bVR/34mtZ7cZYDAkeZKZuZua5uW1i7w9gnG/RLkUlJpBpvPKlljdPZk8wG9ueB
+	 a5vU5ZGOEnHTiCpG/7KRs9KT9Ng28DD5IGydohQJ24WCaG06pZX6WuirN+/nKONnzfJQ3
+	 tSDQmm7JkSXovlgGpZdu3GgXAYyUQyCYbErGS6dusCUVSiZ6UEUyMZnTmeFj5L0n/seoI
+	 0NcrSnTNqyq7YWKt0cdSiRSHRG4OHAvQC2myuLif8S2ino2qc0xKlvXCxsz1Y/syY1UXB
+	 kuQ2faeoB7oh5aHKHWxOEbZn3zhY3KpM3LBSvDufvdnPoeWzvGldbcapuT6C0c6AM9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795952252;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=TTxB6xZA+f0bNxqeSfNvud3pgZ1Zadzhx3VAgT+48Ak=;
-	b=DosXPDy9H4GYDWkdSnqLBPcjndvOCadWulb3u+MYsczxXj0+/wPvR/QpNJMmIzmIGGjS
-	 5buuJa4BjqYLH6RF7nMcSXLjnr2k1UiTZzz6+cMI0xLHcS94pKRKrpFiQCZgEkthDu2Lq
-	 opZh5saaNUq70mKG+XArhT2UP/LBPdBrizX9Mm/9FjVOLS61qEgaUWPsrZfOfYQb4G3tC
-	 wG5YdQg19MFbB9hKPNzBD/v6hy0A9RmYS7nhq2EaRW5L300xpvbeOW6Qgx74KGdwa3wx1
-	 yj9rmSnxONo2daz2OrZWbOP/rNLuiBZIFMzutDRQdut9uBIX4APTZjCyOzqLMFJyuwA==
+	bh=O90SDAjujySEWta2fpOrIIjtiqcHlwW+H3zC7B8gxpI=;
+	b=MztNqlEw+RD2HdzWIaj4pQFawJM1bGo+MJANfeIyTn7HBYZTkuPJiKDAi1jnkesNh+Um
+	 EdPEADjoE/L6jnaZmpI1D9V1fTkWLAKWXhDaQ82N7hhaXXK/KDN1I/IqN7yKfE8n0UKPy
+	 5dglLPzj4EQhZmC7kfWcyhAfZ1B34yspf/tsL5E5xClsVwgyBVk5S6qCCEP6kTzsXF7RK
+	 Cc+eAIVV9v/zqFB51TrpJwPsFYAfauaOFd77O3ftZvxJSW7H6Ka5Xz335tc4CFaI38dpV
+	 0tImNWSvwUnehSd4oLm1Rxsb3OhFBpTOrxxLaVVXC+NdnhkhHk9YsAk8YZ4TfTDZhgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tomeuvizoso.net;
 	spf=pass smtp.mailfrom=tomeuvizoso.net;
-	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CAAvV3YW;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Uxf8iSod;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9583F60A2620
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 11:37:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9583F60A2620
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 256A560A382D
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 11:37:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 256A560A382D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CAAvV3YW
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so89791165e9.2
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 03:37:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Uxf8iSod
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso87881795e9.0
+        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 03:37:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952248; x=1796557048; darn=vger.kernel.org;
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952246; x=1796557046; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TTxB6xZA+f0bNxqeSfNvud3pgZ1Zadzhx3VAgT+48Ak=;
-        b=CAAvV3YWgLn4YPcCKkGPz6WrS7eCyHbHkElLInLksjIcni6FznMawSmXg+Aie+NzCY
-         /nS8SvC55H5KnmOZ8qktGYccHOcSDWcGHARRhdaIaTc5Q5phtIU72yBbUt7bR2dmbxrf
-         SE/DL0DBb9gFK6l4EOR3Y1NRAcHflrdPNNSBKHyqZtAOrjJKDME4dXjz32h2O75+hg9W
-         1p3D6ZssoeHX0gDfKql8jJhJnCy7xyKAndvAdOjp5IUQiTk9CM1ORtli8TlPPmJtzBCS
-         NP+iZm3SDsUw2p0X+5SOcHhAijm/F1/3oTrHt0L3LPek2z9VwvzWpVR5+n+h+WgGoFom
-         tuMQ==
+        bh=O90SDAjujySEWta2fpOrIIjtiqcHlwW+H3zC7B8gxpI=;
+        b=Uxf8iSodwRCa4KZOlpdQbjRAvimT2i1W3yA2Zn8eTfFs+AbC69T24QHynKRaxaVYly
+         hWADS/r7kKkvDsS7tS8QrTJQsvHzNkE6op1XoWmq/IZ/91j/IriFEc5OjecAzWp8scAk
+         FAmBoHzzUyLphJZYZhRHf75HAK3h9sDmXuISOsoonzzyXOKft494UZYB/enqj4oPQ/Ob
+         nGZ6E2kOO7DMAkA8pd1mwnVwRjDBL8Q9TceijvBkWcM5BGEnddNWn8WTjYWuMyCzNcVU
+         kNYiu3+01AbSR2vFZaleF4aTg3yimjQ99XmGgYkas79LzM0D8tc4DJc2Z7Nnedpw8IYD
+         59kg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795952248; x=1796557048;
+        d=1e100.net; s=20260707; t=1795952246; x=1796557046;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TTxB6xZA+f0bNxqeSfNvud3pgZ1Zadzhx3VAgT+48Ak=;
-        b=OFpneTlFrVdksAur7uz9rmbC2DcrQfIA8E6PNC6Z7gV/tPoWgAYIHxYqNpWx1XIBGc
-         zVP2ALcszGHpB0K3k1twt9gUb5Qep8XXkEUDd+yCJn8WX9/9y47zr7+xGxmrxBUkD+YK
-         NUQ86njj6bA5q6jD5Wi73BQKMc+gCZQaVOxqwdLw8Dc3Eionb4vy2U/Wn2amUfwLEsJI
-         nVltDu6eZ+f+sjor4qPgi+R9rkwIJeSlL+tjS8ca2RX6j9EqJHBOVZ7wdDA901Ujo9xd
-         Z3dkyYrcI1rwwvII189KxFJhM130AtRvIq/s8wro4azl+PkmVJl+ZqecptoxpOFPmxMe
-         TBog==
-X-Forwarded-Encrypted: i=1; AL+hErHZhAxXJPUyqKmAHCnoZI+dN3Gw0HQ0NDFqqMs36ziMUZrGGVnkGCR6TDsLMpokQWiqrpehMHj9W5Ht@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Jg6mU60xmCSVDqnYzukVJOVEWILa3SyysycOUBd2FnwICIqIv
-	r+P9ZJrQjg54SF5Qc5O9ZQk6i58PaAtJ96cyMPwRJZiapf+r4T4WCoe6H813AHW9MU0=
-X-Gm-Gg: AZFdTZd+7pKXcM/zHzEEZjPnfW/ysqZlYJe1UivkkK2BweUBRCWn2L1Kgt4iJOcMOE9
-	TsF4g36oUyR5Zw237exDB0aVQQ92sgP5EdiBBZZhkFq8gC26pOaPrxqGd78T3yCnPcZBxiKRZB4
-	Y3wPs5z2HIPR5nMXVqNlNoO8Z0l7+gPebU30UJ7oiR97WKIhRmpCGUiVg7pdw1t2hahXJg2tInv
-	Q5xYQIiI+Bj2v7d+9mI7c8Bo7lqpcc0Cujbpx1LtymwbeRnp7MqH5/HucQVN5FkxLPLNXyMDVjw
-	FaF2Mdt9stC5zc1CZ8NhdIUWPmUjng8X/qREIdv6iZoZNmiu1YEOKsnAEJz9vhDEGf7OZS9dNzz
-	nGGg1E8GzKLl9qNQCarPfVJIltk7X7mxKeCgOs7jjtOJtqSX91cngZSkN6R0Fq2ZQlJWkI8+wyt
-	mP5wP18SpDo0yLM5aECa7qtQrKT/QFIRUWaFG6b/69+puMCjCMpObWwx5gxYcYirC5t2w+cTmDk
-	ccIE1fhyn+VyJfW45JiYHD+zLaDOkwyXxjC+5+HrwQn3OxEKSt+yrGmB3m6zTm/PPlQX1YooKyM
-	sK1tVGilMD23vMzOXsfgOOpsUqHBiF5Pppvz2dkxYKbOB46g50x99ddsXBqRkX4x9cMUKDHcm0a
-	0IwGkqSDPu4ZJ8q2QwVPlmLvvc4P9hS4BSmyCf/SueomB5Z0psA==
-X-Received: by 2002:a05:600c:4e0e:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bb88938dc9mr633843655e9.31.1795952247989;
-        Sun, 29 Nov 2026 03:37:27 -0800 (PST)
+        bh=O90SDAjujySEWta2fpOrIIjtiqcHlwW+H3zC7B8gxpI=;
+        b=0w7sTy6lkxmz7g+fi9OmbsIfNywIAF8g+yvk3hZUOBFsxiU2WFE/N1YvuZ9rtaBAWT
+         mUaDGxL1DMLR0WvOlQX8xqRnttfmpiVXsuVgf9B1gbceemGtg9VsN2i6pHSGrNDiBvb8
+         BjiyyoKrrvTyZQ1SqWY+Xbtk0uYUilGy3uiPVOCuKmMVTx5znJn5E5QvfQ2K4Y9OSNsm
+         GTm/40UAk1VuT5rDPw8XC9PjXxJ7gWqZXwSh76kkXWu4GGTnq90HbDfu6VecCqVfZWNz
+         J6/kg2OhFTHTajTAqGjHS3Uo7H+QzWo//PJXNb/GCkh7nnPqCLcaW7j1sJFLR2K0SJNo
+         mM+w==
+X-Forwarded-Encrypted: i=1; AL+hErHm8qCU6X4CwI6g+Q+bbgpkhEN7gk+5Vg5hE4hnw2HrR4pVTTeASE71P29vt36PQiSFn9s4LrfBJWgH@vger.kernel.org
+X-Gm-Message-State: APuU4Z+jS8VOX1J54DFpKqBzErBloFk56aTyn/Y2XkOICeQcvtYoP/aP
+	fou3/ktsfgSZbnkKA5wBozgWpfL/R5LejFvnw8VasEJESX+ld8op6HG6sNY8fmhOTYg=
+X-Gm-Gg: AZFdTZdxQzPMJN3ZyKp2hwcmPEFjOWYunyvnZHkEM6vJZbmv6h9S9KRB3d07goOvdbZ
+	PudgdV1b81ty3j6JSW6hiRCuZz3pSgR9eB1CVBGgyv7FAydvG1ONzy4zi80RtIu/HkmZMVkMWlY
+	ZmXJZO6oYKSbfYChbrseqfAXjx5NborEJZYTLBku5ybpEtbXf+vZlzIesfZ7QaKTI+aslA5JQxq
+	fISIBnSShPAuyTftEXBvZAdQGU9+9+7O04OIkSdJW2xUY/QCO6ZDHntJMFTV0/vEhVsq8VCfcP1
+	oFO92iR9IhYsz97ngcDWXAH+51/1i9AOuZv7jGGFO28pW28MJFaL6PQSlGodxRehk5P2Q/E9dwC
+	jt60anSTO1GmbSaHQ43XakNEKDjQ7kR367PlY8xZWsyEsPpuoouVcYyNirABNpKcJF8DUvlKu5h
+	TujxjH2JTXS5HyTIHi9bfOTBanWdJygGxoayTrvwwUx6BWUcegmnk0ushytDvib6m/7FNvpxPnw
+	LoW03+Ia+6kCzMXUqi6iov0MXUm0+3fuQT0mx3CCqRpseg+7H4zDuBNqA2RHNZcufxDYx0mBqTi
+	Y0iSfshdSwddK/XUw9Sjzv0u9Nns/P+Qqp/JtkOtSPKOkt+kpEfOEMRWKxQoxsXrGHRzwq0dVvT
+	ZTpMX0fyaqIdaenP/Wl6fbkM0BoMvvsmcnF25MKWc1eBdAMkHfA==
+X-Received: by 2002:a05:600c:3b1a:b0:4bb:875b:3d91 with SMTP id 5b1f17b1804b1-4bb88820bfamr653132665e9.30.1795952245584;
+        Sun, 29 Nov 2026 03:37:25 -0800 (PST)
 Received: from [192.168.1.22] (cst-prg-55-250.cust.vodafone.cz. [46.135.55.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.37.25
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.37.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 03:37:27 -0800 (PST)
+        Sun, 29 Nov 2026 03:37:25 -0800 (PST)
 From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sun, 29 Nov 2026 12:35:44 +0100
-Subject: [PATCH v4 11/14] accel/thames: Install memory mappings populated
- and dirty
+Date: Sun, 29 Nov 2026 12:35:43 +0100
+Subject: [PATCH v4 10/14] accel/thames: Add IOCTL for memory
+ synchronization
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-thames-v4-11-003b1e3365bf@tomeuvizoso.net>
+Message-Id: <20261129-thames-v4-10-003b1e3365bf@tomeuvizoso.net>
 References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 In-Reply-To: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 To: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
@@ -126,92 +126,225 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-The GEM shmem helper maps by page fault, one at each page's first touch
-and another at its first write, which its write-notify needs. The driver
-installs the pages of a page-backed buffer itself with
-remap_pfn_range(), writable and dirty: the A53 in the J722S has no
-hardware dirty-bit management, so a clean page would still fault on its
-first write. Contiguous buffers keep the GEM DMA helper's mapping.
+These DSP cores have their own access to the memory bus, and it isn't
+cache coherent with the CPUs. Contiguous buffers are mapped
+write-combined and need no cache maintenance; the others are cached.
 
-This saves those faults in the first invoke of a model.
+Add IOCTLs so userspace can mark when the caches of a page-backed buffer
+need to be flushed, and wait for every Job still using a buffer, readers
+included, before the CPU accesses it. A wait that fails returns before
+any cache maintenance.
+
+Initially based on the same IOCTLs from the Etnaviv driver.
 
 Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
 
 ---
 
 v4:
-- Install only the pages of page-backed buffers; contiguous buffers keep
-  the GEM DMA helper's mapping.
----
- drivers/accel/thames/thames_gem.c | 48 +++++++++++++++++++++++++++++++++++++--
- 1 file changed, 46 insertions(+), 2 deletions(-)
+- No cache maintenance for contiguous buffers, which are write-combined.
+- A wait that fails returns before any cache maintenance.
 
+v2:
+- Add thames_accel.h UAPI header (Robert Nelson).
+---
+ drivers/accel/thames/thames_drv.c |  3 ++
+ drivers/accel/thames/thames_gem.c | 62 +++++++++++++++++++++++++++++++++++++++
+ drivers/accel/thames/thames_gem.h |  4 +++
+ include/uapi/drm/thames_accel.h   | 60 +++++++++++++++++++++++++++++++++++++
+ 4 files changed, 129 insertions(+)
+
+diff --git a/drivers/accel/thames/thames_drv.c b/drivers/accel/thames/thames_drv.c
+index a51938ed492d..1b34e1269f19 100644
+--- a/drivers/accel/thames/thames_drv.c
++++ b/drivers/accel/thames/thames_drv.c
+@@ -253,6 +253,7 @@ static int thames_ioctl_##func##_entered(struct drm_device *dev, void *data,	\
+ 
+ THAMES_IOCTL_ENTERED(bo_create)
+ THAMES_IOCTL_ENTERED(bo_mmap_offset)
++THAMES_IOCTL_ENTERED(bo_fini)
+ THAMES_IOCTL_ENTERED(dev_query)
+ THAMES_IOCTL_ENTERED(job_create)
+ THAMES_IOCTL_ENTERED(job_submit)
+@@ -263,6 +264,8 @@ static const struct drm_ioctl_desc thames_drm_driver_ioctls[] = {
+ #define THAMES_IOCTL(n, func) DRM_IOCTL_DEF_DRV(THAMES_##n, thames_ioctl_##func, 0)
+ 	THAMES_IOCTL(BO_CREATE, bo_create_entered),
+ 	THAMES_IOCTL(BO_MMAP_OFFSET, bo_mmap_offset_entered),
++	THAMES_IOCTL(BO_PREP, bo_prep),
++	THAMES_IOCTL(BO_FINI, bo_fini_entered),
+ 	THAMES_IOCTL(DEV_QUERY, dev_query_entered),
+ 	THAMES_IOCTL(JOB_CREATE, job_create_entered),
+ 	THAMES_IOCTL(JOB_SUBMIT, job_submit_entered),
 diff --git a/drivers/accel/thames/thames_gem.c b/drivers/accel/thames/thames_gem.c
-index 3c2846bb5297..930444a732e7 100644
+index fd1ee8429e0c..3c2846bb5297 100644
 --- a/drivers/accel/thames/thames_gem.c
 +++ b/drivers/accel/thames/thames_gem.c
-@@ -834,6 +834,50 @@ static void thames_gem_shmem_bo_free(struct drm_gem_object *obj)
- 	drm_gem_shmem_free(&bo->shmem);
+@@ -972,3 +972,65 @@ int thames_ioctl_bo_mmap_offset(struct drm_device *ddev, void *data, struct drm_
+ 	return 0;
  }
  
-+/*
-+ * Every page installed now, dirty and writable: they are pinned for the
-+ * object's life, and the helper would take two faults on each.
-+ */
-+static int thames_gem_shmem_mmap(struct drm_gem_object *obj, struct vm_area_struct *vma)
++int thames_ioctl_bo_prep(struct drm_device *ddev, void *data, struct drm_file *file)
 +{
-+	struct thames_gem_object *bo = to_thames_bo(obj);
-+	unsigned long addr = vma->vm_start;
-+	struct scatterlist *sg;
-+	pgprot_t prot;
-+	unsigned int i;
-+	int ret;
++	struct drm_thames_bo_prep *args = data;
++	struct thames_gem_object *bo;
++	struct drm_gem_object *gem_obj;
++	unsigned long timeout = drm_timeout_abs_to_jiffies(args->timeout_ns);
++	long ret = 0;
 +
-+	if (vma_is_cow_mapping(vma))
++	if (args->reserved != 0)
 +		return -EINVAL;
 +
-+	vm_flags_set(vma, VM_PFNMAP | VM_DONTEXPAND | VM_DONTDUMP);
++	gem_obj = drm_gem_object_lookup(file, args->handle);
++	if (!gem_obj)
++		return -ENOENT;
 +
-+	prot = vm_get_page_prot(vma->vm_flags);
-+	if (vma->vm_flags & VM_WRITE)
-+		prot = pte_pgprot(pte_mkdirty(pte_mkwrite_novma(pfn_pte(0, prot))));
-+	vma->vm_page_prot = prot;
++	ret = dma_resv_wait_timeout(gem_obj->resv, DMA_RESV_USAGE_READ, true, timeout);
++	if (ret == 0)
++		ret = timeout ? -ETIMEDOUT : -EBUSY;
++	else if (ret > 0)
++		ret = 0;
++	if (ret)
++		goto out_put;
 +
-+	for_each_sgtable_sg(bo->shmem.sgt, sg, i) {
-+		unsigned long len = min_t(unsigned long, sg->length, vma->vm_end - addr);
++	bo = to_thames_bo(gem_obj);
++	if (!(bo->flags & DRM_THAMES_BO_CONTIGUOUS))
++		dma_sync_sgtable_for_cpu(ddev->dev, bo->shmem.sgt, DMA_BIDIRECTIONAL);
++	/* Order the cache maintenance before the CPU reads. */
++	mb();
 +
-+		ret = remap_pfn_range(vma, addr, page_to_pfn(sg_page(sg)), len, prot);
-+		if (ret)
-+			return ret;
++out_put:
++	drm_gem_object_put(gem_obj);
 +
-+		addr += len;
-+		if (addr == vma->vm_end)
-+			break;
-+	}
++	return ret;
++}
++
++int thames_ioctl_bo_fini(struct drm_device *ddev, void *data, struct drm_file *file)
++{
++	struct drm_thames_bo_fini *args = data;
++	struct thames_gem_object *bo;
++	struct drm_gem_object *gem_obj;
++
++	if (args->reserved != 0)
++		return -EINVAL;
++
++	gem_obj = drm_gem_object_lookup(file, args->handle);
++	if (!gem_obj)
++		return -ENOENT;
++
++	bo = to_thames_bo(gem_obj);
++	if (!(bo->flags & DRM_THAMES_BO_CONTIGUOUS))
++		dma_sync_sgtable_for_device(ddev->dev, bo->shmem.sgt, DMA_BIDIRECTIONAL);
++
++	/*
++	 * Order the cache maintenance before a later submit hands the buffer to
++	 * the DSP.
++	 */
++	mb();
++
++	drm_gem_object_put(gem_obj);
 +
 +	return 0;
 +}
+diff --git a/drivers/accel/thames/thames_gem.h b/drivers/accel/thames/thames_gem.h
+index eb58193644e5..18b170820944 100644
+--- a/drivers/accel/thames/thames_gem.h
++++ b/drivers/accel/thames/thames_gem.h
+@@ -45,6 +45,10 @@ int thames_ioctl_bo_create(struct drm_device *ddev, void *data, struct drm_file
+ 
+ int thames_ioctl_bo_mmap_offset(struct drm_device *ddev, void *data, struct drm_file *file);
+ 
++int thames_ioctl_bo_prep(struct drm_device *ddev, void *data, struct drm_file *file);
 +
-+/* Only the GEM reference: the pages are pinned for the object's life. */
-+static const struct vm_operations_struct thames_gem_shmem_vm_ops = {
-+	.open = drm_gem_vm_open,
-+	.close = drm_gem_vm_close,
-+};
++int thames_ioctl_bo_fini(struct drm_device *ddev, void *data, struct drm_file *file);
 +
- static const struct drm_gem_object_funcs thames_gem_funcs = {
- 	.free = thames_gem_bo_free,
- 	.close = thames_gem_close,
-@@ -853,8 +897,8 @@ static const struct drm_gem_object_funcs thames_gem_shmem_funcs = {
- 	.get_sg_table = drm_gem_shmem_object_get_sg_table,
- 	.vmap = drm_gem_shmem_object_vmap,
- 	.vunmap = drm_gem_shmem_object_vunmap,
--	.mmap = drm_gem_shmem_object_mmap,
--	.vm_ops = &drm_gem_shmem_vm_ops,
-+	.mmap = thames_gem_shmem_mmap,
-+	.vm_ops = &thames_gem_shmem_vm_ops,
+ int thames_ioctl_bo_bind(struct drm_device *ddev, void *data, struct drm_file *file);
+ 
+ int thames_context_create(struct thames_file_priv *priv);
+diff --git a/include/uapi/drm/thames_accel.h b/include/uapi/drm/thames_accel.h
+index 2c2d997415cd..74d340f368da 100644
+--- a/include/uapi/drm/thames_accel.h
++++ b/include/uapi/drm/thames_accel.h
+@@ -54,6 +54,12 @@ enum drm_thames_ioctl_id {
+ 	 */
+ 	DRM_THAMES_BO_MMAP_OFFSET,
+ 
++	/** @DRM_THAMES_BO_PREP: Prepare a BO for CPU access after DSP writes. */
++	DRM_THAMES_BO_PREP,
++
++	/** @DRM_THAMES_BO_FINI: Finish CPU access and prepare BO for DSP access. */
++	DRM_THAMES_BO_FINI,
++
+ 	/** @DRM_THAMES_DEV_QUERY: Query the device's capabilities. */
+ 	DRM_THAMES_DEV_QUERY,
+ 
+@@ -144,6 +150,56 @@ struct drm_thames_bo_mmap_offset {
+ 	__u64 offset;
  };
  
- int thames_ioctl_bo_create(struct drm_device *ddev, void *data, struct drm_file *file)
++/**
++ * struct drm_thames_bo_prep - ioctl argument for preparing a BO for CPU access.
++ *
++ * Waits for the DSP to be done with the buffer and invalidates the CPU caches,
++ * so that what the DSP wrote is visible to the CPU.  The DSP is not coherent
++ * with the CPU, and the wait and the cache invalidation are deliberately the
++ * same operation: userspace has no way of skipping the wait and keeping the
++ * invalidation, so a mapping is never handed out with stale cache lines.
++ * For a buffer created DRM_THAMES_BO_CONTIGUOUS there are no caches to
++ * invalidate, and the call only waits.
++ *
++ * Returns 0 once the buffer is ready for CPU access, -ETIMEDOUT if
++ * &drm_thames_bo_prep.timeout_ns passed before the DSP was done with it, or
++ * -EBUSY if that timestamp was not in the future at the call, 0 included, and
++ * the buffer is still in use.  It must never return -EAGAIN: userspace reaches
++ * this ioctl through drmIoctl(), which restarts on both -EINTR and -EAGAIN and
++ * would spin forever.
++ */
++struct drm_thames_bo_prep {
++	/** @handle: Handle of the buffer to prepare for CPU access. */
++	__u32 handle;
++
++	/** @reserved: MBZ. */
++	__u32 reserved;
++
++	/**
++	 * @timeout_ns: Absolute CLOCK_MONOTONIC timestamp at which the wait
++	 * gives up.  A timestamp in the past, 0 included, makes the ioctl
++	 * return without blocking.
++	 */
++	__s64 timeout_ns;
++};
++
++/**
++ * struct drm_thames_bo_fini - ioctl argument for finishing CPU access to a BO.
++ *
++ * Flushes the CPU caches, so that what the CPU wrote is visible to the DSP.
++ * Userspace has to call this after writing to a mapping and before the buffer
++ * is used by a Job, as the DSP is not coherent with the CPU.  For a buffer
++ * created DRM_THAMES_BO_CONTIGUOUS there are no caches to flush, and the
++ * call only orders the CPU's writes before the Job.
++ */
++struct drm_thames_bo_fini {
++	/** @handle: Handle of the buffer the CPU is done writing to. */
++	__u32 handle;
++
++	/** @reserved: MBZ. */
++	__u32 reserved;
++};
++
+ /**
+  * struct drm_thames_obj_array - An array of versioned objects passed by pointer.
+  *
+@@ -741,6 +797,10 @@ enum {
+ 		DRM_IOCTL_THAMES(WR, BO_CREATE, bo_create),
+ 	DRM_IOCTL_THAMES_BO_MMAP_OFFSET =
+ 		DRM_IOCTL_THAMES(WR, BO_MMAP_OFFSET, bo_mmap_offset),
++	DRM_IOCTL_THAMES_BO_PREP =
++		DRM_IOCTL_THAMES(WR, BO_PREP, bo_prep),
++	DRM_IOCTL_THAMES_BO_FINI =
++		DRM_IOCTL_THAMES(WR, BO_FINI, bo_fini),
+ 	DRM_IOCTL_THAMES_DEV_QUERY =
+ 		DRM_IOCTL_THAMES(WR, DEV_QUERY, dev_query),
+ 	DRM_IOCTL_THAMES_JOB_CREATE =
 
 -- 
 2.54.0
