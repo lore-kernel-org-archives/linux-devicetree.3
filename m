@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795974133;
-	b=WmoQU0m6Io4VZ89wsDcTtE+ZiR35pC2cCMolYEwWuzE+xhsO8txEQXsT29c1nJVzPpfI
-	 /cYQsVTlFQTwOOk4/zeYBX/ZVgDVwouhEXmjsmeZsQ2PlvcvgZMyFBaTjjdB36C9HYufP
-	 YvUR/4EKyAZRM00ZHrOuqTtgltSXsXe19XKHbhZPJkL/6bb88wcQVG758MnDoJOJKAi+z
-	 tTBAoYZeQfAKfbHMe2g1BhQZoSaZu5E6d0+bV7t6iGGi7zLBL+YJ3DhDmroIKRReDoDt+
-	 SbfGZQiSL3R+LNFpna2uFOPJ0bBLXVCPuNzKSvd4gJJY18VdJgt+Pr6ApBLmSVmVIcw==
+	t=1795974381;
+	b=WuhcRTLFUOc2jQeH7LVnfdj7TPs/O2VfYUdV0jGl63ed20IljeblxKEKlX7hIeoaV4mX
+	 DIdjsbBjTnUbes8qicap3i6klj24JDqujaovlXnWjDC5tMPFJiP5xMIGMZd4PMPR/KMLS
+	 EHB53H8kQwEYoqYz2TL2qSbCsqNEz/d/TvYVAPUokYptJ8RHJvjgRNBAVlH+tLbyH3RAT
+	 h8uM4wGL5vNRKldaYB65ptWZW5xWh59AEXyUVh5GHJcWiyt7N2l/zAXAfUzXG6ICz0cCo
+	 2NKGDSqpZSsHCqX65jgMvyEL3C/I3Seoy3hgdrWOX4sSOpiAm7t2zvdll4sB2hXao2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795974133;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-MBO-RS-ID:X-MBO-RS-META;
-	bh=Q3t8HprQrpyBNIOP2x3E8vobvkpEHlkLgSBlUnLdH/c=;
-	b=2V4vGJPlnF2etf1DlrQoRSPGLqpUcIf+qqkDHl9Y6mtsr1vbDaFH3LCuFs2Ya08EdADK
-	 TpQokZGOIb8Gx8RZf/Jj+GaAIhSOev1gJvQFAH/piu/b+WLzgz8+F8ngHwgQqG+6/Wl38
-	 z3u6vCwpnoir4a/Ha8cr17Zom3EE32uFYSXkWYfpYAyE/HH5KSuC92WBP4Ly0UKbln5Ty
-	 ftkB3vrTQ8EkZF1INKykvoXziI/eYySwUz6gwleL5Z7fQQUb+B2VTRP6ZB8Td36F82vKd
-	 5+U9Vf9/sXMUr99TKe8RubzTJgWrQUdSo/YFb2v1O3TRhY37x1WEQwljmJcz1jPBQRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974381;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=tH+tRkaa5kzQoowk5pvK7JDSVHi30A9mZGIdwS2eHFg=;
+	b=VebMH2eJrIYaFbObTKBS99tQCjfcJe8G+rgXQzykeEJYBaca/Y9z1BZ5vGy1ZANyX1Ce
+	 BtacRHn02S9ineFQOsHWo4zFK2rlolG5Vuc731roSdAEyOGFnkdNlI/l5H1u3IQEyLAG6
+	 ZdzHTTOnJXYP05I53MKaZ6iFaPuInwkAd2Gm5WI4uZkvB/GIeyIEb9q7mUIYtSdVo3Kdk
+	 dKsiuzWANqxxcCX0dD9Ws0YTE8q1kIFZWN9+EzDh/KSTSngegg6A3fVVjd896qBbhwezb
+	 vGgXk/zFk3CkWh25B8r8Nd66v64Z9v+rSEi0RLvOEPPXmo8JOrxIEFEo8fxGC8ipSYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=bwwz5Ifv;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkBTBqE8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4634606A31C;
-	Sun, 29 Nov 2026 17:42:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4634606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DB6606A323
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 17:46:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=bwwz5Ifv
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jcvc05M71zMlGg;
-	Sun, 29 Nov 2026 18:42:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1795974128;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=Q3t8HprQrpyBNIOP2x3E8vobvkpEHlkLgSBlUnLdH/c=;
-	b=bwwz5IfvzdrZuweJGyfCzoRLaXscaME7oBvsdwn/zULblDQxbZM6GmaVW4X7ecN6YihtSn
-	SGn+5bUNd0gtLOhlBqZQ/QQViNf1X7bTFFVweA2XIrco6LVEISwS51mBOVrzpoTrV6vDkR
-	q029f//9hIOdM44GZMDkGzvqOR7iot+ue9tvmSJaAHGMZGYKvrnPVTdA7USkEprpC+RjmY
-	56uIvHv1n1atQFX/2VSLbafTWvoXXDtjSkn35laMg/ZEnSTbyQNY5Km3+jj7oXSfzP7Eql
-	7b4qtcmrFlWK7ZAfRQGGpuuJvSrxvTFM6FqkfdMKePLsOBUWNPKXSJ2csgX22g==
-From: Marek Vasut <marek.vasut+renesas@mailbox.org>
-To: linux-usb@vger.kernel.org
-Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	MyungJoo Ham <myungjoo.ham@samsung.com>,
-	Rob Herring <robh@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] dt-bindings: extcon: ptn5150: Document CON_DET enable
-Date: Sun, 29 Nov 2026 18:41:59 +0100
-Message-ID: <20261129174205.292359-1-marek.vasut+renesas@mailbox.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkBTBqE8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7D481F00897;
+	Sun, 29 Nov 2026 17:46:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795974381;
+	bh=tH+tRkaa5kzQoowk5pvK7JDSVHi30A9mZGIdwS2eHFg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YkBTBqE82ynjVI8CJ/rAxmGZEXjz4HtB1AlZkyJDgdMbE9u9qYpajG4rK8tEsvg+5
+	 qDgrg7JUynDUEL6nmDUrBJ74PEZ1s6uedApc1eJNoInt7cmhDy4ONe8hRFY25opMHy
+	 bl3QQMmtdxTosCIxmx2LDgpgwVqH3HWY1BRLrWRd4FrkWZ9qvvZv546jW8w3DKDmT9
+	 LiNyhnH0h+IZ7vQXHD5dvQLld/w7F/+4vx/f0QzKv+Dz+b6quCAPfx0ua75lVpiRXK
+	 pJ9ipa08wjYA4FHDIgOHBBVUMhrtjN4SMSJobcIBGxcaMD0WZiD8jmBTrxRxYB8Fgt
+	 Duexg1h9RXyuw==
+Message-ID: <sashiko-outbox-239849@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/3] phy: renesas: rcar-gen5-mpphy: Document how to
+ obtain firmware
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>, linux-phy@lists.infradead.org
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261129173739.282027-3-marek.vasut+renesas@mailbox.org>
+References: <20261129173739.282027-1-marek.vasut+renesas@mailbox.org>
+ <20261129173739.282027-3-marek.vasut+renesas@mailbox.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 29 Nov 2026 17:46:20 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,46 +60,47 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-ID: add32982ffd0c169fe2
-X-MBO-RS-META: 78sfqktenap3ee9gyw88dara9cm9j4pe
 
-Document boolean property "nxp,con-det-enable", which selects whether the
-CON_DET signal is output on Pin 5 of the chip. Chip default is disabled,
-which is also the behavior when the property is not present.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] docs: phy: index.rst not included in any parent Sphinx toctree
+--
 
-Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
----
-Cc: Chanwoo Choi <cw00.choi@samsung.com>
-Cc: Conor Dooley <conor+dt@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: MyungJoo Ham <myungjoo.ham@samsung.com>
-Cc: Rob Herring <robh@kernel.org>
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
----
-V2: No change
----
- Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+commit 0620f54604929db5c8b313bfd373635335e0e036
+Author: Marek Vasut <marek.vasut+renesas@mailbox.org>
 
-diff --git a/Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml b/Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
-index 79f88b5f4e5cc..dc7af415e4dee 100644
---- a/Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
-+++ b/Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
-@@ -45,6 +45,11 @@ properties:
-   connector:
-     $ref: /schemas/connector/usb-connector.yaml#
- 
-+  nxp,con-det-enable:
-+    type: boolean
-+    description:
-+      Enable CON_DET output on pin 5.
-+
- required:
-   - compatible
-   - interrupts
--- 
-2.53.0
+phy: renesas: rcar-gen5-mpphy: Document how to obtain firmware
 
+This commit adds documentation on how to extract and verify the binary
+firmware for the Renesas R-Car X5H Multi-Protocol PHY.
+
+> diff --git a/Documentation/phy/index.rst b/Documentation/phy/index.rst
+> new file mode 100644
+> index 0000000000000..f61cf6f1c459e
+> --- /dev/null
+> +++ b/Documentation/phy/index.rst
+> @@ -0,0 +1,10 @@
+> +.. SPDX-License-Identifier: GPL-2.0
+> +
+> +=3D=3D=3D
+> +PHY
+> +=3D=3D=3D
+> +
+> +.. toctree::
+> +    :maxdepth: 1
+> +
+> +    renesas-rcar-gen5-mpphy-firmware
+
+[Severity: Low]
+Does Documentation/phy/index.rst need to be added to a parent toctree, or
+should renesas-rcar-gen5-mpphy-firmware.rst live under the existing
+Documentation/driver-api/phy/ directory instead?
+
+As written, nothing references Documentation/phy/index.rst, so running
+make htmldocs emits a Sphinx "document isn't included in any toctree"
+warning and leaves the new page unlinked from the main documentation
+hierarchy.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129173739.2820=
+27-1-marek.vasut+renesas@mailbox.org?part=3D3
