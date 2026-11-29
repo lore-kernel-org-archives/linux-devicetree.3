@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795944498;
-	b=iVBWoPlngtXdUCUEQoVzyxc3Dblearkc4I9vVnZXMObGAE9jMnVGoROwKdbbMHWC+sSh
-	 tcs/jlLqI/XJsRniP48mcINGxlHFOFC855npd6f79PQ1WZ91bxz9t3N0vnKh/JVjd8ult
-	 lbblu80nUts2k9CdC3qc4vAHGP/vcBdILTn0vRyDimnhoRSHzmPLYoRn9KrAOuk1ANM95
-	 1SIgHUcYNd8lvkfaS4fSU0DL0Hhx3I8TZGeog0KIFGay7vzG4bNmmA3IjFYPqz+PAgt5A
-	 6LcMLCaT9HGXSDxXeY8UVPrG27GLMrZgxShCHZXmZGOUJUhsa1mZZiIOh13tTemDuuQ==
+	b=CrXmdr40tIxSGYO4B0hxzh9AU0oxqpqbj9p9+eN2onmWKGmOC/TyvskRQnI9i21O1thj
+	 eON7racSi6hzcYDG7OBxww0mmXqEwidgHpKSYVHpsjSL0USwZRKoX5aKg+dXcajzy6bUr
+	 fN7/x5jkV95sIR/v1GlFTL8O5TY39YS62PESGUMTdTza3/FtXicrAE9V+zx/0BE5wxCj+
+	 9t1DT0tmZ25wAEoa65r2N2JA98WsoaZGFMaFXmBb2c3MMaz5TX33tqe8Ms5dgHJFbv/QX
+	 +6F5nLz6UknJe7mS79C9wgdyxHfp/aYg8DpnrH8FHbGb6N40v9znnrbuuq/oUciTjTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795944498;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xCyrGLZ7uBMgfqYsuhVwwqqdTc5QBmD6WqO6H1biclI=;
-	b=vlZWXskpKBbAXKfvuja4cqL1wwalCidMAnj0uG7U/Z14+O1XzAzCeknIdcSKFBfKZCHJ
-	 gBMwB9Oe1sQT4S359d+oFa5RJgkOrzAXgnMSHWm+tcb6VI1BWGSv4OXjpIQyndA5p0bgg
-	 ZIxOBG9s9XUrguBqfgxLeYjzB/t/2+QPcaDUTw+hRbOIaLSkl2sLsAOCH+uffMSqZrsMO
-	 VlO5zZjHd83beDwR+iCDSp0jGRkOkn+Bj3X96RmBoVlSbxDYFXIwkLJJxia427xzeCWhO
-	 ImeNUcL0x1ere07eFvjZwPIQ2QG3k9GfkTnin1LNPtWpx1Uf2m+qw/PuAmrojbYWYBw==
+	bh=2fVRrTCThMafC/EgxJNfZalmiOC8vzz3qqPmi34QV6s=;
+	b=VEAAjELB5apJVO1iLFWrKS3DaBH7loqMm7JbzI/1cX1q1cdxRyKU9fr8cr/yUFUIQigK
+	 Ub/WdLJNB5zrH+xENFv9CzOmgnGmVRTyWXFmwoVSyW57i/s/KL8u/6eCB6VHnLxCdYbXl
+	 +Is/9bQ/tX0FzRqqliR3nXuOpNhXtW7W6E5GzIaLhKrm8ggpZq6+ZWV9cfwxkOurDyjjh
+	 538yWz35PU7/qfsOUBMHFUifue8kOckb6XouBERwFsZm/LOAZBt7Hz5f3EaQujWm+BaZM
+	 PBjufwYA1EOMukMEipR4PAVwjbBnw1YuJPT/S5/HbeZCJqrqNO++SikpEKQQSiNo4IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB178606A6B6
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 09:28:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB178606A6B6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78B0960A2616
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 09:28:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78B0960A2616
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so55122535e9.1
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 01:28:17 -0800 (PST)
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-498f5fa5103so5538830f8f.2
+        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 01:28:18 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795944496; x=1796549296;
+        d=1e100.net; s=20260707; t=1795944497; x=1796549297;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xCyrGLZ7uBMgfqYsuhVwwqqdTc5QBmD6WqO6H1biclI=;
-        b=Np7DZfAVH4IxoVE9WO/CrB2Kt78nqh+yeTqRDNe0jvv0g9/YR+QS3C11yHSbmpNUOl
-         n7pdufXMDoOvUrilwFO4akbpZ9YlHx0Vvy4DXivg4p3spzYgdLEbXZHgeDZYh72UoyIM
-         6bEZd2q5H9ocHE1jHkxjHhKDWBBxFy7b3kQLjCBnTuAK2Pyj9PuXXBQxTr78rk+CefMI
-         gHMMcDGpbVAn7e86nB7n0up8fm2wGiA7PTsaypnoy3wx+MIWHiVGStKfiDrx0eAE3EOY
-         8iLmPmKGHsyR3A+/s313yWfUEG/ioUBm4X4fopU9nlOttLYlzhh7e8bZBpE0KOeVFzhT
-         sxpg==
-X-Forwarded-Encrypted: i=1; AL+hErHYALM1dsOqkO6XUVG2Cyql+36ONr0GVFh2dYOklDGmGSgldLt/oLg3qoSW/h0GmXes4zrfPlZtdyqB@vger.kernel.org
-X-Gm-Message-State: APuU4Z9C1yiKkseWlvyHoCCOJrBGHlLVFxilMF+ny6u008PnufjmUHEk
-	MhWoM75WSxNdVqQMHgrP5wSMAFzm8Xi1fnPPORyR+0oQUtmG3jfweHc4
-X-Gm-Gg: AZFdTZeZhmAtx6jFPtvdXdqObiT+1z7On6DyKbLPI6SHHTVJIw1383wk7KXWe9PIWFx
-	QcTMXhWxFT0LkO/HHaocOY7cSBoOy9vs3M+SR8fIWv3pQf53cfOzMdGd6FzSHgAyPQopZqZSAei
-	nNMM86W73Q91moYxEqriTNs+6xxhP+lQTPwWcEVrrXb75E/dGkpi+BGAVaQls7JvnROkpUGiAQ+
-	SWw4e4GNyDXN1KmyFa2D5UapRHhEZFUxdLdg7Z8OVaNIyVVkP8oKx8i3TLSOITeTI/2RM/f9gaq
-	yqw2/Fv3tA9vV18CW2XbMs+ZWWFWvmEIEMfI8DlNUAH3uTKI8rh/R6ogugjQc8AwX57Yl8PMBuu
-	HKf02LSkZzXVHhC4dVB2POOcn4xYb6Ddy6mkf9QkvS9gWJb176/gswbpnS8lfgRvOZJA88glWBr
-	P13Wzl6dg+dm2BCKZtkDiKvHwWpQaRjwuoXysrN7XxUMrSYghUTWwGGo6lGOd8O67jvwVLOmKCY
-	3rsEemY2np6wyxoMtNnJ2V3ZBg3OGwPnOJ3RISTB4Kjrr1coKGBT74YTBjJ+HvPV04moIXfmaxW
-	oI+4++e7rzBkEwr1i0g8geEn3dtD9awPlW08fyj00RX3cGN3LeLIagZj7M+vd/a1qDp+I59RXJb
-	bUTYBDGAWGubYWggDBTIz9+tz
-X-Received: by 2002:a05:600c:5249:b0:4bb:665c:a078 with SMTP id 5b1f17b1804b1-4bb8893a89bmr604758265e9.28.1795944496191;
+        bh=2fVRrTCThMafC/EgxJNfZalmiOC8vzz3qqPmi34QV6s=;
+        b=a9J1FbVJ1HYjc9AeBJOylbrGzLWaoNXezQxji2JiJDJKq0jYWqu/3ujow/OqSIVrX9
+         62sGaJyfGqxa/zN1ODGw5gsrfpnipoD0PxCljCyFVmfjN0fpcR1o2CZIMVxonYxM3a1S
+         bjDNAojvd54VVWwbTM/4nIZG4qQ7GxBmOkSbVHsyYh+SI5tKE4inWj+Cx5psYM0W/BVX
+         3e0qFCrx4Nzo1gd++Xm75CLlDIJqn6Lict0k0NLCTowZZ7nyAeCBA2xEXNNVU+2MjuNV
+         wQcnTMe16zp7nqY2z3RRlzEDkI3DxSmp3SB3VtKR1yMLj9TdnX7mPCTTS0c8sCByzbs9
+         SXAQ==
+X-Forwarded-Encrypted: i=1; AL+hErFgEhIV+ZfDkSvLfV4JlmSTfgDiFTSgb6SxDQuDD9T1YYIrWnBbIZKXVjMAe+n1cKFVKeZkXqLTOqtm@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ObmLoKVUGCDAXgHjdE22wEcK32FU4PYwPi3x8hebbvoeSMveJ
+	E9IzbELZY9FdKshMMzRb1WOxCMxUmlEZ8DWuqaJ/qn0ivedeeX1MPd+z
+X-Gm-Gg: AZFdTZfJcDwdy33eINQg1/J4LhTwTV987zJ2cRSIDeCqZhwgHfsxHKf8LllAOboahNF
+	ycRogC3CWJHcKKvwhOiB8Hj12SagtB/2mKYRdHF5aFzVzQOgYeglOdWhjK1muJsB+Q8d9tKjWJx
+	tBBvRiqVjE2JkmPG2wjFQuFUyhEMzDatu93byWyjtcNR8PQD2hOiYAXTCDC3KxaOis8fUpLxHqP
+	7PWLh8J9hg7B7vbZdDnX3Ub1R/YCrXXNmEek99rcpND0hBN/N/g6E63+mAVClX4sACbOr/pfMa7
+	McuR0hxD5q3PB5GVXijCGc+KS++dAc1vQOEfL/8x/evG1vsJ3x7unfjkQ759hdtoQqZy9Arlt4n
+	ZcYh626Q1AcRAxelCQqZZIQ7bGXFHVudcz/3jU5Jl5+g9v0Wd9w/P89qeIdmZpwshPSyZUGnQkp
+	jZo27uzQ88yG6x12znXDhswogK4jNGZqtUNDtCBObun7OudvJUE2eQEHg2Xm5f0LEuJvCXbkLiQ
+	+io7eb+ouu2WlcEZy0PU0IXQfRXxGL1P+7FBKfhbU5dgaVp4JsoWS1Wyb3P5u+OEAqPl1uucV1V
+	Nm05m/HK7VzGtSvYA36//fYPvyCA9v7NBjJ32spHQc/wXqhD2gA6TeqoWfRb4AhBOpC35NZEeFL
+	lhPsR4vTksCJfBgjqeS2ll/jB
+X-Received: by 2002:a05:6000:184d:b0:48c:7386:af18 with SMTP id ffacd0b85a97d-4abacfea55cmr64083369f8f.8.1795944496932;
         Sun, 29 Nov 2026 01:28:16 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf61e8sm60210765f8f.11.2026.11.29.01.28.15
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf61e8sm60210765f8f.11.2026.11.29.01.28.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 01:28:15 -0800 (PST)
+        Sun, 29 Nov 2026 01:28:16 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Kevin Hilman <khilman@baylibre.com>,
@@ -82,9 +82,9 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	devicetree@vger.kernel.org,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 6/9] arm64: dts: amlogic: khadas-vim4: enable the USB ports
-Date: Sun, 29 Nov 2026 09:28:07 +0000
-Message-ID: <20261129092810.146043-7-tanure@linux.com>
+Subject: [PATCH 7/9] dt-bindings: phy: amlogic,g12a-usb3-pcie-phy: add the T7 compatible
+Date: Sun, 29 Nov 2026 09:28:08 +0000
+Message-ID: <20261129092810.146043-8-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261129092810.146043-1-tanure@linux.com>
 References: <20261129092810.146043-1-tanure@linux.com>
@@ -99,46 +99,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-None of the USB ports of the Khadas VIM4 work. The USB controllers are
-not enabled on this board, and the switch that feeds 5V to the two
-type-A sockets is never turned on, so a plugged device gets no power.
+The Amlogic T7 has the G12A USB3 + PCIe combo PHY, but it is not
+described, so its USB ports cannot run at SuperSpeed.
 
-The type-A sockets are on usb0 (USB 2 PHY 0), behind an on-board hub,
-and can only be host. The USB-C port is usb1 (USB 2 PHY 1). It can also
-be a device, which is not supported yet. The board takes its power from
-that port and does not supply 5V on it, so a device there needs a
-powered hub.
+The T7 PHY needs different settings, so it needs its own compatible. It
+also has a second reset, for its register interface. Its USB 3 lane is
+tuned through USB control registers outside the PHY range, so it takes
+them as a second register range.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- .../dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts  | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ .../phy/amlogic,g12a-usb3-pcie-phy.yaml       | 46 ++++++++++++++++++-
+ 1 file changed, 44 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-index 91f81f7949bf..31868a1b4d4f 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-@@ -475,6 +475,20 @@ &uart_a {
- 	clock-names = "xtal", "pclk", "baud";
- };
+diff --git a/Documentation/devicetree/bindings/phy/amlogic,g12a-usb3-pcie-phy.yaml b/Documentation/devicetree/bindings/phy/amlogic,g12a-usb3-pcie-phy.yaml
+index 1a5a12adb72b..63ac68fe0efe 100644
+--- a/Documentation/devicetree/bindings/phy/amlogic,g12a-usb3-pcie-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/amlogic,g12a-usb3-pcie-phy.yaml
+@@ -14,9 +14,13 @@ properties:
+   compatible:
+     enum:
+       - amlogic,g12a-usb3-pcie-phy
++      - amlogic,t7-usb3-pcie-phy
  
-+&usb0 {
-+	dr_mode = "host";
-+	status = "okay";
-+};
+   reg:
+-    maxItems: 1
++    minItems: 1
++    items:
++      - description: PHY registers
++      - description: USB control registers
+ 
+   clocks:
+     maxItems: 1
+@@ -26,11 +30,16 @@ properties:
+       - const: ref_clk
+ 
+   resets:
+-    maxItems: 1
++    minItems: 1
++    items:
++      - description: PHY reset
++      - description: PHY register interface reset
+ 
+   reset-names:
++    minItems: 1
+     items:
+       - const: phy
++      - const: apb
+ 
+   "#phy-cells":
+     const: 1
+@@ -49,6 +58,29 @@ required:
+   - reset-names
+   - "#phy-cells"
+ 
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: amlogic,t7-usb3-pcie-phy
++    then:
++      properties:
++        reg:
++          minItems: 2
++        resets:
++          minItems: 2
++        reset-names:
++          minItems: 2
++    else:
++      properties:
++        reg:
++          maxItems: 1
++        resets:
++          maxItems: 1
++        reset-names:
++          maxItems: 1
 +
-+&usb1 {
-+	dr_mode = "host";
-+	status = "okay";
-+};
-+
-+&usb2_phy0 {
-+	phy-supply = <&vcc5v0_usb>;
-+};
-+
- &vpu_thermal {
- 	trips {
- 		vpu_active: vpu-active {
+ additionalProperties: false
+ 
+ examples:
+@@ -62,3 +94,13 @@ examples:
+           reset-names = "phy";
+           #phy-cells = <1>;
+     };
++  - |
++    phy@62000 {
++          compatible = "amlogic,t7-usb3-pcie-phy";
++          reg = <0x62000 0x2000>, <0x3a080 0x20>;
++          clocks = <&ref_clk>;
++          clock-names = "ref_clk";
++          resets = <&phy_reset>, <&apb_reset>;
++          reset-names = "phy", "apb";
++          #phy-cells = <1>;
++    };
 -- 
 2.56.1
 
