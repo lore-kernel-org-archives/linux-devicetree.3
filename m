@@ -1,108 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963431;
-	b=0OSSxqresrfJQFG+M2vsk8VFIn4l7HCGlGx+kT5lZx//yBROxDylN/n6EBl1WQE7A0xc
-	 l1xmdAA+2sD9t583zaDDHtvnPyCvt4EnCdK7jg+EgFhAs6nROVaoN4+iLvqVBTvx5sl01
-	 WBa0QVTBoUhRcsniRdtp44P4fwZGOb7P1bBYroe5y9pzsa2O56CwH9xbSg4sNJYlfuJTl
-	 wfdtnIR7Z+xQCJzANb9teyK7Uu9K84TMLxaFMgAPo82iFvRHLNZqKpKv+8uM4DFY2xT/n
-	 aopMQXercqrQIRboIr+oObLLEY6N95cvzxjsRRk8Mnsr1BJaCruLzapv58dA+X5gllw==
+	t=1795964878;
+	b=ENh697s5pRzkI7//N1779kd/3fJImRQPG74cFRn2eXGfjl4oCDEc3+rfZsrnyKoaSh86
+	 pYj7PkLGIxh/R59HWlhXWA13g0kbnjcVSCXQlIxZ49+4U5Hq9xbDpkxPjNP8lm2W+GraX
+	 UB8l8Lw48ZYWmEyvwwG88tp9AMZd9uZnJdXomZUnSP2vXUEqgE3UWS/xJ8utFw8Kw9o8N
+	 ajX8uNRLdY3JQ96Jck834C9EPgavBDPqU6eu2oLgpf8LOGON5PKAV29KYkzteQ5qlDqpZ
+	 zKWoG5hHdl7ch90REOrnrxOAOhrQKd9TQvQEqSxgeUVx3lAFaeD8iI3xpg+Bv/+x0KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795964878;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DKNZ4FA9n71vxl5dAyKGKEPfS7UIBORd5VhRkz+ic4o=;
-	b=i6zDc0UnM3HbbsGIRB5nv1e0xZtLedD7OA378JlzcZZrDxZhDzmF4uJccjMvnvNy5URu
-	 qtAWjYF2romG73tEu3LX4adjMG4wFWbQvDbkgwGhlN4RMLPYBkhxBUEKdwL+zCIhEhjRX
-	 W3SuLsWM+Yk+71yQ4c4rSQxN3gii6TNcxd1u3zesjKXjoPzsr6xhsQUoErX6bAt++sRXw
-	 R7no0MC8xN72J0E6KWI1DBWTSfTkDX3jXTIx+kuKR7AU9hH3Jdn9uyhOJ0KNaBLckK+l/
-	 B2bG3MYlMZRyvQXni8QsyntLwsc7PaiNITUltqznNe41r4dT0QYV5hTroZFXi9BgJ4g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gHYaIHWCcr3aHjV3ObKLJNiC8HeUBK4L+dNhQpZt30M=;
+	b=RkXyLn4cynUdKfxsgRZ7ns9dy392bZq5oYWKiTbVs2z3adIsfkgN29Qmo3cvZFLjj/SU
+	 mApzeaE/mHQV/lq5qwc79kcTsCyGshxsECpC+1OV4zyga2rYiMxetSahAd+zoJ1ecHXUq
+	 fthc/OiJ2hhW7kc0l6Pde5kXSJriCCSsocmTLkrGToUCk1zacEIGS+1pNmfKhvwAaxQA5
+	 u1KCEk0+rIda7fOhQjNR2tPBYUz2jhVeHQaKzAlmrO/wwrmTPS5BveYw5ULmvrQqbYJhN
+	 kzJcgw+oVNhfHRP3J8st/bqyJ+yKiRYpapf1fgIjEhDp1+5lK8eNjGUuTBwB4mTOjWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwgGfoSG;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=PRchsIzl;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75026606A329
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 14:43:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75026606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D77606A327
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 15:07:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7D77606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwgGfoSG
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386ab9ab619so14048897eec.1
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 06:43:51 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=PRchsIzl
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso39802445e9.1
+        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 07:07:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795963431; x=1796568231; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DKNZ4FA9n71vxl5dAyKGKEPfS7UIBORd5VhRkz+ic4o=;
-        b=IwgGfoSGnggdZrQTpzsOSfIyRodCEMEz6NZsn2hqnDRdG+WeMniK3UuNWUWiXNQsxF
-         cXuxzjbudX+WYz8Irn/imu0Lv0XmiFzkv+wfhlSieYlwUkTEOo1YXgEkFfm3tZnGloH0
-         dpmwm9lGiPp6z4lf+/4/MCFb1muPF1gQhw0i6asnMkxF953OMFmJrIYX9mKKcguIxQGl
-         FQba7RIYhCeg2eL1CjUI3xbp1T2FYYL2meo2ss2521DR1YTryKWv3L6h8VktO/fmw5zW
-         b31T711oe+sMQnB/M3fl4ZizDyWIzWMVq+ybqA5j9qZaMfdhgbDtCZXkfC7/mYjLsVAC
-         JN+w==
+        d=amarulasolutions.com; s=google; t=1795964876; x=1796569676; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gHYaIHWCcr3aHjV3ObKLJNiC8HeUBK4L+dNhQpZt30M=;
+        b=PRchsIzlPuIttD83y6eREmsiXcm2mUVZQf0CHYmtOI8iWgt4uK7YxsCnjnkgqMfX25
+         OnIZbmLsuXh8dgOaurTuSdB2QtoxgpK12kU2O+wmMzmBYOisClxQIQZiOgMPiMfvWlNW
+         4hGGeOz6x62PohyXznyhSh1l8wGqwOMdtgXII=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795963431; x=1796568231;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DKNZ4FA9n71vxl5dAyKGKEPfS7UIBORd5VhRkz+ic4o=;
-        b=M/zBfUANo/kVSZ2yDxMbdBeXu8h6qsFHgeLAcJ5CHRqYA6T35/YVjMal0xeeg+Soyg
-         1Hl0bbwinW7CTryTrw6nhnEwQyMRmFEhfAaoQ2TU7+0rfV8h1WrBZNWbhaMhVCqyPe6a
-         k23o+9wh/TI8FheYhwhUpufzwjcIF8DA6lub8uHZ8Yiyvcw+1JZpL2tDy1Sv0NMbUmQ1
-         YqxTETJbQCgEg7J3hR6kaJVFIJotHfgl2OegV0qXco1l3aMYIrcBvo/z3sQBvrSJycH5
-         oKAEkB90hxel0MQ7YATf2xIrK6iXYMMzwJgC/cif/9JA2OJlJ2dCrYoxTTxhaec6wdbG
-         1H1w==
-X-Forwarded-Encrypted: i=1; AL+hErFlw8KyVfSWGm0tbztSDwRXboWlA3wcWTq6VfliuzKX4jPRjxvxjaVizZntRl057egAJVOq/d95bAYG@vger.kernel.org
-X-Gm-Message-State: APuU4Z9e0alP2APe6rEbAKBAZQqBWEZXOvPr4HBxhRcerRADHCnsVWT8
-	XiAyzkI/I+zL8l1S+dOlzUBrh1H99KpWZi2n7EGUreXtmtxb/6rQmLmW
-X-Gm-Gg: AZFdTZewRVAc4Y7QSj8EjqIwnlkHskK3eUEMCR0wLV7/SREmL2QNQY94YUvZtoufkp6
-	ENtcGgiBUp9PKfBFNi9MLACBicxxe59PzBjie22Rhhw9qhsraH7OYTBNcV0dHGYow9w30Wd5x9F
-	RIiVtCbfBJWphqeO/V85jVnadx+55bMsUI15aVdUTHmSqvsSX+t1apt16G5gSC6lhV8E6u0Lg3/
-	glD25LhsWoiXmVR/liWJBxacDcC+1L9nNQMfoIL5nWio5GIJNlLQw8OPyHADbSou0SwgK/pplM9
-	nazDbPgsG+hbpddtIK4XrkVdE8Q+U8DpSmwBwiUnJfVmsb9PA20IExoFPsBvwSDj+VnxXcr0uWj
-	74hUdkRvu00GZtwZTuTbeyL3pLsxkCVR4vD4ZOcAWnwz3tehAlUVtuzSAlwxULfZKlftfOi2Udu
-	TgzLxyawm1H0wVzbVQsZsa4MjN9vKmrYOo+Q7cRtCQESyLJDlq//ygJPN10X+fvDf8bB699DoHl
-	l8OuWXphYf9ILDqxRGQRNN8cxA5/1+Hgq9plzsVvGbVqkX0lfWAfTnG1JVpKmBH3GlRiEbrykhY
-	M3wiFRDJdYgkBNOX1G9UQ3rOmVlt28g=
-X-Received: by 2002:a05:7301:6e9a:b0:37b:e01b:9f15 with SMTP id 5a478bee46e88-3857025f802mr31099912eec.24.1795963430559;
-        Sun, 29 Nov 2026 06:43:50 -0800 (PST)
-Received: from duge-G3-3500.lan ([138.199.21.246])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f6651e2asm17465018eec.27.2026.11.29.06.43.44
+        d=1e100.net; s=20260707; t=1795964876; x=1796569676;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gHYaIHWCcr3aHjV3ObKLJNiC8HeUBK4L+dNhQpZt30M=;
+        b=sdaSkmngkeTL9MQ6WUyifTNXQtdpVNLjC0Bdm+uBHb9eDa8c5+bmHFQBXNvVdLNc/y
+         VrwnlCZLPTO9GYfI4XF5z/GjcMWWoN9OZU/bxaMBmMRSYdmcCbsSMD+LN4iVhyVDLxHa
+         6zjsf92cUKMgTJtkUcb5Yb5y0I1aBG6fOi1t3NIToLZZkaMVfXPzN1fKns4dkkAq5WvQ
+         4p7TJ/1L0ZGicrEg+OLffDd7Ur1Rwlp8sqMtSVU5YoOvQtbAAmDZGnJ2C33WTl6j4eUd
+         twADBH58Bys5Y622P1FenA4jVCkFYV9K3Ejom0DHP9OhR+7Rxh82YtjCuK3cSscU0/cM
+         in5w==
+X-Forwarded-Encrypted: i=1; AL+hErHVBL6z5Ubvip3/K7iAjfJLbX0SsVK9DW8CKWqiLC7YL6HDnacFZKTUyz66tXI/H1pVO1JlyZPnhEtB@vger.kernel.org
+X-Gm-Message-State: APuU4Z8mHn0XFRCSOf7yJ+cDNVypWJiE6YuU3bmlf8fdU9s6uWbLe+fi
+	MsMddndJA1J5l9n0WyuKLueCB8o9L7oFXth3USbUL5bowyuNBlylZBKC/5XGOX1GAzg=
+X-Gm-Gg: AZFdTZcI1TNK9wb8P015znmNSUo4VIho136C19/v8QK/BZdZKDj9iF+AnR0kAZ8tPIw
+	x6eOnvZR6i31UykqL9Eg5exfeoqiLqe/0JLqW8ezDUoJb2uk6uO4Sr5FKQuWtoe7vVkvfx7wTRf
+	fhm7raho2HIZaMmCiq7cREtOyOY8p2OpxKOwskXSKG+j+K01+hys+2NNnrAcAOzGa6AS7TXCKED
+	ewkpMrJgB8JfLdlBB6osOd8/vLp1iQKyp07SHlrfDUuQiiCGUHjSypCFVAy7vjLfQl3BXl76VaR
+	THs7++WQ7W7VciZQAy32Ysxg4oL2jAmZp678/UlUDrAPUJhUE7PoAfagNaRUGsfMRdb4cAv0jW2
+	gB4SanQ3qibc4nxki2oSy9UJpKBPSvS27iMCEUEKtuXAKcoZglkzjEm2StQ0mmOUH55RY9cDgMB
+	qpCqyocxdtAqZU4rja9//WvtbZ8zq7nNA2HKE0r4RJaMSOWw8k6TfiIlhVlR7awjH3m5MRW7i7i
+	bvRApA6JxJJC4oFSLEEnCXFt15ghy4Uzca/B3AL4RqbQAbXczzfQJDFY4VN1V7sBTXimscAGNWU
+	k89DR3Xe820d/tZ5/4lG+9BCLGMo65Elp5LW2zyHKZ6jhwtp9NqPTK9gnBkhNt5J59KR7d8n2FL
+	M5hQ4Fx0knMEUfyIILM8E7sfPoFALH8K5ESI0Ylu2np+BWfxSoJ2rOSDmZ0SpRR8mx7RnARA7WR
+	U3rmzkSQPrgAYVm+ZYoG1AmlApaQ==
+X-Received: by 2002:a05:600c:4e02:b0:4a4:4d57:8462 with SMTP id 5b1f17b1804b1-4bb88812b1cmr604494975e9.24.1795964876150;
+        Sun, 29 Nov 2026 07:07:56 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8849247asm878325255e9.7.2026.11.29.07.07.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 06:43:50 -0800 (PST)
-From: Jiayu Du <duge1256@gmail.com>
-To: srini@kernel.org
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	dlan@kernel.org,
-	troy.mitchell@linux.spacemit.com,
-	me@ziyao.cc,
-	aurelien@aurel32.net,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	p.zabel@pengutronix.de,
+        Sun, 29 Nov 2026 07:07:54 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Frank Li <Frank.Li@nxp.com>
+Cc: linux-amarula@amarulasolutions.com,
+	michael@amarulasolutions.com,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Fabio Estevam <festevam@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
 	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Jiayu Du <duge1256@gmail.com>
-Subject: [PATCH v4 3/3] riscv: dts: spacemit: Add K3 eFuse and temperature trim cells
-Date: Sun, 29 Nov 2026 22:42:50 +0800
-Message-ID: <20261129144250.3212056-4-duge1256@gmail.com>
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] arm64: dts: imx8mp-icore-mx8mp: add boot phase properties
+Date: Sun, 29 Nov 2026 16:07:36 +0100
+Message-ID: <20261129150750.2542578-1-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261129144250.3212056-1-duge1256@gmail.com>
-References: <20261129144250.3212056-1-duge1256@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,50 +106,165 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the K3 eFuse controller and NVMEM cells for the temperature
-calibration data in bank 0 and bank 7.
+Add boot phase properties to the resources needed during the boot
+process.
 
-Signed-off-by: Jiayu Du <duge1256@gmail.com>
-Reviewed-by: Aurelien Jarno <aurelien@aurel32.net>
-Tested-by: Aurelien Jarno <aurelien@aurel32.net>
+The i.Core MX8M Plus SoM and the C.TOUCH 2.0 carrier board need UART,
+watchdog, PMIC, GPIO and boot device access.
+
+Tested on i.Core MX8M Plus FE C.TOUCH 2.0 with U-Boot v2027.01-rc3.
+
+Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 ---
- arch/riscv/boot/dts/spacemit/k3.dtsi | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+Based on imx/dt64, which includes the board device tree files.
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-index e89d2cc5ca8c..af1a758788ff 100644
---- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-@@ -1439,6 +1439,29 @@ saplic: interrupt-controller@e0804000 {
+ .../dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi     | 11 +++++++++++
+ arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp.dtsi | 10 ++++++++++
+ 2 files changed, 21 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi b/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi
+index 5338aeb6ec92..5e96159cbd16 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi
+@@ -40,6 +40,7 @@ reg_usdhc2_vmmc: regulator-usdhc2 {
+ 		regulator-max-microvolt = <3300000>;
+ 		gpio = <&gpio2 19 GPIO_ACTIVE_HIGH>;
+ 		enable-active-high;
++		bootph-pre-ram;
+ 	};
+ };
  
- 		/* sec_i2c3: 0xf0614000, not available from Linux */
+@@ -49,6 +50,10 @@ &flexcan2 {
+ 	status = "okay";
+ };
  
-+		efuse: efuse@f0702800 {
-+			compatible = "spacemit,k3-efuse";
-+			reg = <0x0 0xf0702800 0x0 0x400>;
-+			clocks = <&syscon_apmu CLK_APMU_AES_WTM>;
-+			resets = <&syscon_apmu RESET_APMU_AES_WTM>;
++&gpio2 {
++	bootph-pre-ram;
++};
 +
-+			nvmem-layout {
-+				compatible = "fixed-layout";
-+				#address-cells = <1>;
-+				#size-cells = <1>;
+ &i2c2 {
+ 	clock-frequency = <100000>;
+ 	pinctrl-names = "default";
+@@ -71,6 +76,7 @@ &pwm2 {
+ &uart2 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&pinctrl_uart2>;
++	bootph-pre-ram;
+ 	status = "okay";
+ };
+ 
+@@ -109,6 +115,7 @@ &usdhc2 {
+ 	cd-gpios = <&gpio2 12 GPIO_ACTIVE_LOW>;
+ 	bus-width = <4>;
+ 	vmmc-supply = <&reg_usdhc2_vmmc>;
++	bootph-pre-ram;
+ 	status = "okay";
+ };
+ 
+@@ -137,6 +144,7 @@ pinctrl_reg_usdhc2_vmmc: regusdhc2vmmcgrp {
+ 		fsl,pins = <
+ 			MX8MP_IOMUXC_SD2_RESET_B__GPIO2_IO19	0x40
+ 		>;
++		bootph-pre-ram;
+ 	};
+ 
+ 	pinctrl_uart2: uart2grp {
+@@ -144,6 +152,7 @@ pinctrl_uart2: uart2grp {
+ 			MX8MP_IOMUXC_UART2_RXD__UART2_DCE_RX	0x40
+ 			MX8MP_IOMUXC_UART2_TXD__UART2_DCE_TX	0x40
+ 		>;
++		bootph-pre-ram;
+ 	};
+ 
+ 	pinctrl_usdhc2: usdhc2grp {
+@@ -156,11 +165,13 @@ MX8MP_IOMUXC_SD2_DATA2__USDHC2_DATA2	0x1d0
+ 			MX8MP_IOMUXC_SD2_DATA3__USDHC2_DATA3	0x1d0
+ 			MX8MP_IOMUXC_GPIO1_IO04__USDHC2_VSELECT	0xc0
+ 		>;
++		bootph-pre-ram;
+ 	};
+ 
+ 	pinctrl_usdhc2_gpio: usdhc2gpiogrp {
+ 		fsl,pins = <
+ 			MX8MP_IOMUXC_SD2_CD_B__GPIO2_IO12	0x1c4
+ 		>;
++		bootph-pre-ram;
+ 	};
+ };
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp.dtsi b/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp.dtsi
+index 33066247cd2c..6cc02780a0c3 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp.dtsi
+@@ -29,6 +29,7 @@ &i2c1 {
+ 	clock-frequency = <100000>;
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&pinctrl_i2c1>;
++	bootph-pre-ram;
+ 	status = "okay";
+ 
+ 	pca9450: pmic@25 {
+@@ -38,8 +39,11 @@ pca9450: pmic@25 {
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&pinctrl_pmic>;
+ 		reg = <0x25>;
++		bootph-pre-ram;
+ 
+ 		regulators {
++			bootph-pre-ram;
 +
-+				soc_rtemp_trim1: temperature-trim@1c {
-+					reg = <0x1c 0x1>;
-+					bits = <0 8>;
-+				};
-+
-+				soc_rtemp_trim: temperature-trim@ea {
-+					reg = <0xea 0x2>;
-+					bits = <4 8>;
-+				};
-+			};
-+		};
-+
- 		mimsic: interrupt-controller@f1000000 {
- 			compatible = "spacemit,k3-imsics", "riscv,imsics";
- 			reg = <0x0 0xf1000000 0x0 0x10000>;
+ 			buck1: BUCK1 {
+ 				regulator-always-on;
+ 				regulator-boot-on;
+@@ -119,6 +123,7 @@ &usdhc3 {
+ 	pinctrl-0 = <&pinctrl_usdhc3>;
+ 	pinctrl-1 = <&pinctrl_usdhc3_100mhz>;
+ 	pinctrl-2 = <&pinctrl_usdhc3_200mhz>;
++	bootph-pre-ram;
+ 	status = "okay";
+ };
+ 
+@@ -126,6 +131,7 @@ &wdog1 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&pinctrl_wdog>;
+ 	fsl,ext-reset-output;
++	bootph-pre-ram;
+ 	status = "okay";
+ };
+ 
+@@ -135,12 +141,14 @@ pinctrl_i2c1: i2c1grp {
+ 			MX8MP_IOMUXC_I2C1_SCL__I2C1_SCL		0x400001c3
+ 			MX8MP_IOMUXC_I2C1_SDA__I2C1_SDA		0x400001c3
+ 		>;
++		bootph-pre-ram;
+ 	};
+ 
+ 	pinctrl_pmic: pmicgrp {
+ 		fsl,pins = <
+ 			MX8MP_IOMUXC_NAND_CE0_B__GPIO3_IO01	0x1c0
+ 		>;
++		bootph-pre-ram;
+ 	};
+ 
+ 	pinctrl_usdhc3: usdhc3grp {
+@@ -157,6 +165,7 @@ MX8MP_IOMUXC_NAND_CE3_B__USDHC3_DATA6	0x1d0
+ 			MX8MP_IOMUXC_NAND_CLE__USDHC3_DATA7	0x1d0
+ 			MX8MP_IOMUXC_NAND_CE1_B__USDHC3_STROBE	0x190
+ 		>;
++		bootph-pre-ram;
+ 	};
+ 
+ 	pinctrl_usdhc3_100mhz: usdhc3-100mhzgrp {
+@@ -195,5 +204,6 @@ pinctrl_wdog: wdoggrp {
+ 		fsl,pins = <
+ 			MX8MP_IOMUXC_GPIO1_IO02__WDOG1_WDOG_B	0xc6
+ 		>;
++		bootph-pre-ram;
+ 	};
+ };
+---
+base-commit: 8cfe8506008e75f27c7299715bf3ab75732ee18c
+branch: engicam-imx8mp-icore-bootph
+
 -- 
 2.43.0
 
