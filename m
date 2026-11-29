@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977924;
-	b=r7Bv/hk4Ai0iWgqZRvE+sNPvhIvxaz1j9c2q+VH9icQWbuJ4Y7WFix0h10tOhwiK80N4
-	 p+NPBFo8HCGB3gQ0KTY71p2AoiA7WVcD4z22UMZUCX2kMjwtaQYah3DzDGpt6Rm4u0Z6A
-	 oafZbyZkQTbfnqT9IYJ9NQEU2BYkDtpfjpwM45Qk+55QC0QU+XYzsPe8S+6sDWcLLGMmW
-	 /NNbAkvAgNfd9JJHa5rTeIK+QI1LdRZmeG5lepg5F5ic9MLxrpEhPe4UbHw+CDIwMMwZV
-	 vPSz7muEmDLJXQL7aQfpRZ7BkCHudIZhhnL00xb4m1ARzEktBZaP3TZ+veq2ExkuBog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977924;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3APoMGBJpdGf6kq8tPxYWxyW/ffCMWFxhzC4MYig1jw=;
-	b=kj07HH/HFTOmDh+Cl4OYZCD5A5znt947P8CnZORcVT+sUkUNH3CSsw1KfhCF/WKV6iwn
-	 jQp0E0GBnUskO97ezy7pHmxuaNJe1YqShsTQKQYJamch8Y7NKlT+PHz5ciDxLzzIF7Idm
-	 TnbGZV/vZHoXUDqUx0azIqFDX0zPqWKi760Y24iaU71rHfNSqhJTWzQvLbMI3OLVch/lm
-	 YnUDDU5XIEOP/ZRbM472alsjrfOeK7EPaSvcL0E6q1zHKCR0gWhAy+PTf5V/vOjyiRb9D
-	 BRtGXDs5A75Qhfe1FW2WCSc3OWMSeUGWDQSe9Guvt+qiv9oVTKm43//HISZOjfMcIPg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yGhZDDTU;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795978507;
+	b=Hb6xo0GlfiSfUvR720krN1TnvMuMWnXxf8Rfp3cRRhuwu9bpZHmJCQf9IuFvniCjV8b7
+	 mnr1CcutTFTC8U6X9zGR9SmFIhmJZlZGtHvYeBfmlbEdGh8jvjq2ORFuuRXRjGKWuG8IB
+	 IahailZLjQokMPhwFc2uxqhlW6E3OEYeUKr7+oZjpeZe1Km9dGbJjFDBMELexvRT5OuVo
+	 IU7eEFZT96FBNGmuT7EEW+Vactt0dHgLmHBnO0m1dKZdDxG78OjMXpQrDAfnCXL41JSq0
+	 US76nG3+h+4zUrEgSC82t5Kf6W/wvQJunJboWzb/thGN3Sg3eup6BpZdGU7Eazxcsag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795978507;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=t5dEQ6Ub/nWmDutye5KUatxdNGlILrgTwK5d7llB5KY=;
+	b=nJCmQq+4PMA2yvu2NoiOjjlus+HtpEtqZWOpvSqD8qr21n+JSMU1sf+VFD5zjlAwimny
+	 GEc/I1JKbAWCODlJ715eENVtjV8bngkLUZupSJYBqs7KEYRF+pKKtlWDgwiwHxDRmSF4f
+	 dFhHEU/ATicdnlhZyVvCtRWWTmdhqEMhUo8MEmssPttt4haGaRWJzzaObFKGrAdIab2dd
+	 gHdAA7z9AKkiIJCg3yqPNH7pi+8+ov8uEEzqAoIoHP84/jlZh9jR+xmZppMFvdQFohz8l
+	 ioeblrxJk9YU60vRp9QrOeLT9vnOfOEffua9e8zwwFqkBfI9M55dRK95YQjLW/LHKpg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAW80BGd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7966F606A31C;
+	Sun, 29 Nov 2026 18:55:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAW80BGd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795978507;
+	b=GPBNsdFt28FOZoxl26F5Hz2aMtw3sAsTZ93dG3l9GsC2Fpa0c0qjQiyNp0zsZzle2Xv6
+	 S0AbV26KuqQojYqlhl0uPTDzjf276YIYoh6u+JCjvt8XRJiJjj0ksxYyOGztK/FqNmasY
+	 ZW0Inoxo1Ay4Bx5C/ibls7ZjlbOTLwEAUHpv5xh1aCqzpN2wsYleeLSk4JKTtH25afiRF
+	 D2Lp7VhHzg7EDNDPiMMgVr77ob5/vAYCXwRhgNWPPMKUUEjcmQLNzaxyk/p+7suZLrcE5
+	 hAC7vTEmKk61ENmnlEjNqomNsbigHNUcQgyhDA8tWRYsbvnNhZIIvg/iy3MkLRMfC0g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795978507;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=t5dEQ6Ub/nWmDutye5KUatxdNGlILrgTwK5d7llB5KY=;
+	b=HKj9UY6Bp9eAYvmgi+MZ66idq+uPvacF2YSs9/0oCzETzXFJ9umQEr7Bumczxvm5SE39
+	 YCIcHt1wei6edlMh2Abt3+i1OKI/Hn2osK5t+oAgdoeETG/Ufmq9vLoWkXODml5Os6HoB
+	 9W+TkW1ZW2dL1IdnmqHfLbGHK9qga02inQHjOhKa9u4iuwrtnJHJT3QU0KMjEhHWqHyMF
+	 cgo0oVOBhMbF2GxvMX1Gi+S6Y0EWZNUEsb08PdESBi1ZyvXrIM2K+T0SQgg93ocOOCwd0
+	 lW2imaHymw2g1Dd9AgOvwJLLRpPSHEoRIxpVW8K1ckyXAaf0HxVSuuyNOaB8WHP82Iw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88D52606A32A
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 18:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88D52606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yGhZDDTU
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c50933bdf4bso1816345966b.1
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 10:45:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795977923; x=1796582723; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3APoMGBJpdGf6kq8tPxYWxyW/ffCMWFxhzC4MYig1jw=;
-        b=yGhZDDTUcmXFWmzLuTmvEehJWIAwnp0njpceOLI/ScN/6UKc/gkEynTXpZgFne1VxB
-         GpefeqDJU0EMAXByyeBb4KqGYaLno/yCfRwzEdVXF2SUBWhZiclYRJSAEiZVDDC/AA35
-         8xbOC+A3klHUTHsnyMqSOE0Hl64mpP8ournBcuJkHMmYT5oW+xwlpyIyDbG+ea/KUSjV
-         I5qQx0h+0xTW/SoPEbZbY62nGokeLOC2OyDqoZdqAVaoVkDFD3S+zwfPQ6E+ajwnAEwY
-         3VkMUFWEx3CWa29yvl58VjJcPyZfZ1zVCDoJV++HEyUbrQ9r1GTxNGDYWF82mewK6Szr
-         3bjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795977923; x=1796582723;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3APoMGBJpdGf6kq8tPxYWxyW/ffCMWFxhzC4MYig1jw=;
-        b=vB7Ty8R5ugRMJFCjJzMlt9/AyTVymM+N7jEu0Q1dFY3CuFAW/CRLiZvqM/Gz6gS1j+
-         VfSKjjdBzyPOyXEFgB3GRNp2WxIw2ov/I8QthHFWrHQyxgA0nd8eBNSF3F/5sPKSM82O
-         FJG5mo5rnME31ucyvWbhClbLHum5zcXo/TeZjLMC/DeMHPoJrW1H5B1C3iYJpk6DZyp6
-         vlzp02gs0FXUXweC9wanrN2VKl8zHtFHh1YQs+81qljdftHnxmV/f48DSMCl1IhI7VT+
-         aMTn+cg5gXHrRuDvSeacq8WQ8dEx1Ir+wvXtu+FgHGlPq0CvB1OmcNVnBv6/yKsh4RaN
-         7l3w==
-X-Gm-Message-State: APuU4Z/74QUGbgchihOhosP6RsAjaZuffCSxViouEKYdEOLc+vSFGx+m
-	OazEzkPO//FgP1RAN8z5WGWE90K62P8qjynIJHV0JFhrhSWVNwLnvfeC
-X-Gm-Gg: AZFdTZcsM4fW/16di2pWqYThaaXWmqxUUb93t67rQkSC2E9V2Zay35+2o0tIpM6d47G
-	k3DG32FsnK5kBdCEh5fQoEzDpa24ynQ81OH7zouRd/eSL75hkiu2CufcLOZGfpLi0Ys9XMeFRbu
-	rq2xcVJTHL5b+jMUJJKpRTip9s8HTrJqmS9C20s8sr/3EmNxIH6TQvxMXyH5AW3h1SaBw5mIsiX
-	iJJySpxYx0X5EEuxkWASk4KZJqA0fcNxG72HkvFuO0XKaKUUfXM6cSpprc0zxZ2niH9EqJTaGbz
-	aXNfzypfAvUoXnFMCne8TF7eoahc0EfAQOeHbVYhAFG6x/zXFkhKhgkcJasgBo4WGtp96y3eh5v
-	+Fs9uFqInMZiHrdxgbDkGF2dZNZv382pHNUb9vQnOZNNVgd9Ob+yu0D6Yf0OgUDK2egjlZUAnNX
-	X9APdCJKgptp5wP2g+WBKUY4uLIweNxAQcS4L7pNBdxBlZ3WmCckJ7NR7IPbm2dcOTmPpAypJf9
-	G8zxHNoAhqn/nJy/dtZq8RbWW1f4IRKdTvVxx6XsanNV+3+EuUUA+sLfX8NX5I2nPS6xgj8q5ku
-	I25FKI3vJcJzD4XksSftNxd+78/cHAA3HnP3azwoUjItJNoLQuUPRFL8+gwEOZISbbp9LlpO4wo
-	Zl6PPv/RcJw==
-X-Received: by 2002:a17:907:1c93:b0:c51:9d9c:c720 with SMTP id a640c23a62f3a-c519d9cc960mr1361084766b.13.1795977922749;
-        Sun, 29 Nov 2026 10:45:22 -0800 (PST)
-Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ad010a6sm1093595266b.7.2026.11.29.10.45.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 10:45:22 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: devicetree@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: [PATCH v1 3/3] mfd: asus-transformer-ec: Convert to devm_kzalloc_obj()
-Date: Sun, 29 Nov 2026 20:44:54 +0200
-Message-ID: <20261129184454.183355-4-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129184454.183355-1-clamor95@gmail.com>
-References: <20261129184454.183355-1-clamor95@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id BF7181F00896;
+	Sun, 29 Nov 2026 18:55:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795978507;
+	bh=t5dEQ6Ub/nWmDutye5KUatxdNGlILrgTwK5d7llB5KY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=cAW80BGdwX8btmO9n/iz6q7DKs6jYFAfBtKF18QaE+ZYc8bFWik5ZlHOGhisibkMd
+	 z/grGKlJ1hCrU4ds1+Lfca+EZQbf/XWMX/eKmGj4Inm5S/rg8r5/UXwQ4jpwDvS7iC
+	 AP76koau7zZdYaOjPx1gdgUd2Mrnk1hrE4Zy2rQySQiRE0QdrMgTYA2IGqc85KCpQN
+	 JXE/3eOSdi2Lr7muq1Yiq8f2wi4d1uiT2TfXFipbq43iH2SrG7wxdzVXbzrQuruqjg
+	 jVi01o4C8Wpn+etKtGjsquUbohVM7sGmd1q/nB09uDQ8Eju0fUQ7wueQ2o79D08Zav
+	 sMN8GQiY2UV3A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4710D4E564;
+	Sun, 29 Nov 2026 18:55:02 +0000 (UTC)
+From: Patrick Fischer via B4 Relay <devnull+admin.tsv-stahl-riesa.de@kernel.org>
+Date: Sun, 29 Nov 2026 19:54:48 +0100
+Subject: [PATCH RFC 1/2] dt-bindings: input: touchscreen: Add Maxim
+ MAX11936
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,37 +83,142 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-upstream-touch-max11936-v1-1-6f98b121b56b@tsv-stahl-riesa.de>
+References: <20261129-upstream-touch-max11936-v1-0-6f98b121b56b@tsv-stahl-riesa.de>
+In-Reply-To: <20261129-upstream-touch-max11936-v1-0-6f98b121b56b@tsv-stahl-riesa.de>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Henrik Rydberg <rydberg@bitmath.org>, 
+ Svyatoslav Ryhel <clamor95@gmail.com>, linux-input@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Patrick Fischer <admin@tsv-stahl-riesa.de>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795978495; l=3472;
+ i=admin@tsv-stahl-riesa.de; s=20261020; h=from:subject:message-id;
+ bh=ADLJ5PSSkY+h3L4iVigQjK6IE8cNIPqfF3FuVxS0dH0=;
+ b=C8v1vQCtjx4eRjaxiOxJwlyb0zmD/b1VVRr8VBKAM9H+l21yeqq45PCA5LUXm49V6gmVSJgXL
+ vSyeD5QqNRxACrWY87hxSA/auAEj0wL9BxHgL7F+b933ju05ZyA8Xqb
+X-Developer-Key: i=admin@tsv-stahl-riesa.de; a=ed25519;
+ pk=D+v6EloYcEY9PIUHFyTM5sqcGIU/fIXzLUdkR8vjAtk=
+X-Endpoint-Received: by B4 Relay for admin@tsv-stahl-riesa.de/20261020 with
+ auth_id=1251
+X-Original-From: Patrick Fischer <admin@tsv-stahl-riesa.de>
+Reply-To: admin@tsv-stahl-riesa.de
+Content-Transfer-Encoding: 7bit
 
-Convert use of devm_kzalloc() into devm_kzalloc_obj().
+From: Patrick Fischer <admin@tsv-stahl-riesa.de>
 
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+The MAX11936 is a capacitive touchscreen controller on SPI from Maxim's
+SmartTouch family, found in the NVIDIA Tegra Note 7. It scans the panel,
+delivers raw frames instead of touch coordinates and holds its interrupt
+line low while a frame is ready.
+
+There is no public datasheet. The part number comes from the version
+string of the vendor's Android daemon ("Maxim 11936"). The panel geometry
+(40 drive x 24 sense lines) and the tuning of the evaluation are fixed for
+the one panel known with this controller, and nothing in them is a choice
+of the board. The driver therefore keeps them as match data of the
+compatible instead of DT properties.
+
+Signed-off-by: Patrick Fischer <admin@tsv-stahl-riesa.de>
 ---
- drivers/mfd/asus-transformer-ec.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Questions on the binding:
+- Is "maxim,max11936" acceptable as compatible without a datasheet or a
+  product page?
+- The supplies are named avdd and dvdd after their use on the board; I
+  have no pin names. Fine?
+- If another panel with this controller shows up, would it get its own
+  compatible (e.g. a board compatible in front of "maxim,max11936")?
 
-diff --git a/drivers/mfd/asus-transformer-ec.c b/drivers/mfd/asus-transformer-ec.c
-index e74c617e97668..9e65ccf9b65be 100644
---- a/drivers/mfd/asus-transformer-ec.c
-+++ b/drivers/mfd/asus-transformer-ec.c
-@@ -368,7 +368,7 @@ static struct i2c_client *devm_asus_dockram_get(struct device *dev)
- 	if (ret)
- 		return ERR_PTR(ret);
- 
--	ddata = devm_kzalloc(&dockram->dev, sizeof(*ddata), GFP_KERNEL);
-+	ddata = devm_kzalloc_obj(&dockram->dev, struct dockram_ec_data);
- 	if (!ddata)
- 		return ERR_PTR(-ENOMEM);
- 
-@@ -421,7 +421,7 @@ static int asus_ec_probe(struct i2c_client *client)
- 		return dev_err_probe(dev, -ENXIO,
- 			"I2C bus is missing required SMBus block mode support\n");
- 
--	ddata = devm_kzalloc(dev, sizeof(*ddata), GFP_KERNEL);
-+	ddata = devm_kzalloc_obj(dev, struct asus_ec_data);
- 	if (!ddata)
- 		return -ENOMEM;
- 
+Tool use (see Documentation/process/generated-content.rst): Claude Code
+wrote this binding; I reviewed it.
+---
+ .../bindings/input/touchscreen/maxim,max11936.yaml | 73 ++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/input/touchscreen/maxim,max11936.yaml b/Documentation/devicetree/bindings/input/touchscreen/maxim,max11936.yaml
+new file mode 100644
+index 000000000000..2cb7088950d8
+--- /dev/null
++++ b/Documentation/devicetree/bindings/input/touchscreen/maxim,max11936.yaml
+@@ -0,0 +1,73 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/input/touchscreen/maxim,max11936.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Maxim MAX11936 touchscreen controller
++
++maintainers:
++  - Patrick Fischer <admin@tsv-stahl-riesa.de>
++
++description:
++  Capacitive touchscreen controller on SPI from Maxim's SmartTouch family,
++  as used in the NVIDIA Tegra Note 7. The controller scans the panel and
++  delivers raw frames; it holds its interrupt line low while a frame is
++  ready.
++
++properties:
++  compatible:
++    const: maxim,max11936
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++    description:
++      Level triggered; the controller holds the line active until the frame
++      has been read.
++
++  reset-gpios:
++    maxItems: 1
++
++  avdd-supply:
++    description: Analog supply
++
++  dvdd-supply:
++    description: Digital supply
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - reset-gpios
++  - avdd-supply
++  - dvdd-supply
++
++allOf:
++  - $ref: touchscreen.yaml#
++  - $ref: /schemas/spi/spi-peripheral-props.yaml#
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    spi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        touchscreen@0 {
++            compatible = "maxim,max11936";
++            reg = <0>;
++            spi-max-frequency = <12000000>;
++            interrupt-parent = <&gpio>;
++            interrupts = <82 IRQ_TYPE_LEVEL_LOW>;
++            reset-gpios = <&gpio 84 GPIO_ACTIVE_LOW>;
++            avdd-supply = <&avdd_ts>;
++            dvdd-supply = <&dvdd_lcd>;
++        };
++    };
+
 -- 
-2.53.0
+2.56.1
+
 
