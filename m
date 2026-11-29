@@ -1,110 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795987061;
-	b=O6YpT+7RLLQEmT1bKE5I3b8dujVA31Vp+IT2LNtEk4JIqlZK8NujbgRNq/byaGaMbdhD
-	 /3BdEOsQ9JRMaM4l8bBKVJiFL7VZ0F/RaLBuAoYcN4xwHWtXTHZOn06WEFXAKkRjF8trO
-	 Ntrae/or2P9hepuzN/jTbeySVgLhHm1nAzsNWMjTS56Y87rINxx11X1CTpSxcoiV1JrXZ
-	 Wbksw3vay0y7/R1BtqPrhQIhTTfBId1jnGCH72DrElrYbY3FwJWqnewqeTzWuxILYIxK/
-	 CYrO8JhhoqsawRv97VhznWCo8IyKAvxDFWsZWrVj3HLhqQY+VGBcMIDVGPS3acgUSzw==
+	t=1795987325;
+	b=N7zzfg9ES1sXJyMh/F9HcMJ5LBjhl6Ay+wWiLISIfnZz5Giqf2BJFBH9lAwdupIfGLmM
+	 P85tcpzpFM6cFR752wDsfu18j5xcjfkwFnYsaz5datWRxAyyIygHbRfMaFcHQyC1G9cpo
+	 l1qoiFpkUbrwH1mqptWPjzSflS75/Qby++oBO0wcXzs6mcVun3su2BIwsNoBr580VJnF6
+	 KSI9FrJjr5fjqViisw5gQpLVDB6LiE0gjG67XzUqn+GGbCSt/lmBcCtc8tx3KtiGnaMUC
+	 Nn1cduFKFRBK/hQeTZjlRMfvCNuoWT+4RViLNQ+XjahAMcO7RDHUY38uV82LWhf2LbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795987061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795987325;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9aCZUGHg24Yom94hlnszRW9QVWqZSS0CHruNfoZybR0=;
-	b=RTHSEBNsPCzMOTiGmpDeZgAp+TduDEWxkdpE4Y7o/8iFOnJVPuuVofmXAe4O6Bge2mUp
-	 ChpaZEFCMr2fDlNbYCwUvwUPea+nwfO8x6mj3GznvirY3T9C9T3WhTdzkxVbBU/Yz2haL
-	 qJdglqDKdzEkWkBRuKyYvhDFFa3BnExRzs4Cz+dvftTKI27OOU9G4bqsgNlo1oOKQ75bi
-	 D6mIYZJsOFG3HpxCr7Ze31xjJqSGFavnWgcg+UCqKS2R4nqfvbhwCbfArwJrs34grXC3a
-	 TI4dSbryCNcK8v84pkmUWbkfO9IJaBdSZv21mCRgC904UFcUTqIhMlV1SkuAP0WMuYQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OE3A/vZJNV/YisOClcXHkNFadBi/E2qVOntokV9x424=;
+	b=3jLQOe7icH3RYrvlsoIIO3COqwIsu4GJ39pyn3+kYJD1JglfeqZ2vb7urTifuqBcHxCR
+	 jR/tGHuL+MrNIwM9Hibb5Xb1R08vdUY5RH68p5KcEM8nNkfzzrf2yI7cc71Y/NLEbqZdj
+	 Gs+i83w6mfqCJQ77TrY4tiAMf9dNxSoZX9CrdwT6L+GCXbnjWiMSaZGNmg1Jf1mUe2edP
+	 ca4BxFYG5nfw4y9YTqk59rPagVZ/GjbYc5fY35XE/CiqNhIFQJ83oLsFkM5Gbj4qjC7Ut
+	 IhCH/P5ppnsvBXJ2bdQHkVpBLML1mYztS3BUyaSv4PIl+1Ha/nYMSbNYpXpA4mPfNOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=QI9jeM5v;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0GslizhP;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80574606A327
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 21:17:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80574606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF05C606A325
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 21:22:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF05C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=QI9jeM5v
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5198302d38so870260166b.0
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 13:17:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0GslizhP
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso93776945e9.3
+        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 13:22:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795987060; x=1796591860; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9aCZUGHg24Yom94hlnszRW9QVWqZSS0CHruNfoZybR0=;
-        b=QI9jeM5v9Xx4YGUkESmjsv2K7oJaQPHH451DOH/TZu/XYgLzFfMw+LN5/FeozUIcPE
-         h/8EnAOO2j6sJxFEKW9CamKk3+MYWKMKa3dgyyb+iCJBJ2/lefT8wA4AiQwebSn3gGiU
-         napaX7czDKhIMjtP4xdfZp6ifFe3zuu5D4xq+7JIgSBcmyab+Oo+NKWPCKutc+hDMzzR
-         3UCjY0cLyIthquu1LPQ9lM9JNtr1k8/yRRAcgqg2yTAKYzfm5yBQOnyQaFU9RYD41f6q
-         PSK2MgfoZVEa9hIMgKrFWwjkMbDifGp3nV4s10Z1u78GhcC8nLHWBIxOlmbMl7ROxStU
-         GOww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795987060; x=1796591860;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1795987323; x=1796592123; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9aCZUGHg24Yom94hlnszRW9QVWqZSS0CHruNfoZybR0=;
-        b=gKBU2qMNkGuMXhdJwucc4L1qianozEkbL4Wr8z1xnEl8gF3up7hm3gy9R4EUiRckEo
-         3o41Dqps3QoxSaXzo9aqY38gx+bCaei2FiNtIhA1ndcp/S34xZTat4CxdQ5AMxj0l20X
-         sNoZn97XppNkeSvlDCaJTP1TNH704YVS/6wU+HZZkW3c3LUVhZxqgPJzCHNE/w8vwpok
-         Souf1Lqy383xcHePULckeYoP9jjHws/n1HZ2dk1M8eihh1aQWLuLayu0I6echX2JPtYP
-         PcIQWEi3pDfhAKEvHOp03fdubU0hPZCdGZW6VLikEwQD7palkJlGEZeGZDt0y90jq2g3
-         oJfA==
-X-Forwarded-Encrypted: i=1; AL+hErHGe8dEgNWr7E9tDEdDbrz7u6quszFwQ7DOC1ze3LnFI1TCBt+2tyerca6UUBBQB/h+mr6J+wM1SIr/@vger.kernel.org
-X-Gm-Message-State: APuU4Z/VcBfiGq3B1xUTw7hZa+yBYnea0DttEx3mJyOF3sCIW/cEA7R+
-	0gOTFlVQz7IGxQZGuFVDqPk8N6OedfHurbZvqKhuFEl0lzXbk9+ZzNncvXRJDvh69A==
-X-Gm-Gg: AZFdTZcXGMS4tNIRk7UUqTOde64v/LRrqAGG6mMpMgCJ9qMYPjCahmWHdAj9V26Qb6t
-	U/rsan7eL/krL7FjF0Rlx+06syT1wWrSZCGD2EXnSw/2UfTifj8EhtTXqVSADFZH83sg92hd3s5
-	f/bw1eCsDKlQ5oTWbV7Ggr63fiBlvkOyKI/zLzzYmceDsXXIsKfbSPKglrYDPUIE20yFGpxmF6d
-	BHbq11AEK26z/pA6acHOMfFzDY3q9MsO/9rEKo2GjNwM4n1lLAAbDavf1TExG3J4mYfRx834rmX
-	6MCq7vh/t3SoxbEbigEsJ+KNAD6pImedV5Xne7B943BtYTsTV2SYA02WQ6/lLiEWfwuP1yNFCJc
-	IOtW+CEvfd94E24tU8veqTmAVXfSpQa33LFMSHEiEtfxaSzngSdG0g+8IfBvvDbT/YIR8JBVndw
-	dGyBzj6fC4EmA201uxon7hsLG8hElgnSKiVTENYg8EPCva5WKU0Rav8OgyMwI0sXCDF46T9Ap2D
-	C1IAg+KoQ/MG+H9S7OJhb235tRDlWQupx+J2s6oqglUZ1a0ZC/OUEntJcx15otXb01HAe+oxwIv
-	rbboJ0LM1oV/Oee5QsPZUa0i498S+LlKOcUcc6yBjeDu9ZTx6359zPedGn9qfbMXEcqtPtq34lv
-	dbvdnqsGUuMvQWd4L8NG7g0NUzMpem4wxLoQsjvdlL9jqGrHafQO5+2GWbufCffEOTF+T92JY5G
-	e5bzNtQvaQFUTVgkjiKcM8uR4y4w6Y2kam3EpfJ0tEF3Qrx9Hbs3kt5eYHHEr/cDuEEtKEiEW2f
-	FOvWhcsY9nOvkncth8gnHQOzXwJFp4DHSuiE3qUpRPysV0faxBCsAl4zrve8Z4m0O3rS+Az5j4H
-	3USEeYGE2jZ3
-X-Received: by 2002:a17:907:ea94:b0:c29:f5d8:9c73 with SMTP id a640c23a62f3a-c513a9aa815mr2571198466b.34.1795987059515;
-        Sun, 29 Nov 2026 13:17:39 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b003eacsm1070869266b.81.2026.11.29.13.17.37
+        bh=OE3A/vZJNV/YisOClcXHkNFadBi/E2qVOntokV9x424=;
+        b=0GslizhPBWrqxjK4YtSIlZPsiBsxrwQXnJlyzIHcJZo+xBfrojUBC9uRtiolXi0Eml
+         p+LkZM2FiHxhWtQRpSjvoLijwPplEMLJSHWJ0OQFP6uCO8UaKtbzvBZFnw1A9A21KVhT
+         bLtFl6SzI11G4g8bu3fzTv7Lcie8sdUaIjo+gcUIjLU0q0dnSdEglOlGBRhbfeIWvEDh
+         HzXGxODElTc5yrRHFAawZ91CrdRIlcdCTbCd/9R3qwouWAUZtbjZjhlYkJneaafDjmQe
+         JXJhg0UXD3h8qU+kvQmu2RGuHVh50yLLhjUR9P4MSUxTfv+cfEs9ha8a7sgaxNxJuxeK
+         kOYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795987323; x=1796592123;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OE3A/vZJNV/YisOClcXHkNFadBi/E2qVOntokV9x424=;
+        b=cuFgzhTxKZmALCnuapH5RM0wAV4zLvVc2/aci9kihntAt09SSfanZoPzbvqYO9z8TP
+         i7LwBOBQe3glHzztDNmnuRWHTmvysX3yG4o8Kxc1mYozbbcCTsYnumCbXBVG5takd8gO
+         9yXuELUngGdUc4GgSKngKyvFLieaiEnbkUTA9M4ZAOaEn582GjkvD1mIuXkP5qMUx1gg
+         kpl7eHrEw2A40LKXWFqBU8+iDGiFrx4Trbo6KufSxx940n96+MuSq/1pa9O4Xy8nv2IS
+         JZz6C+SI9uP66JZYkgM/rD0KA2tmqxR5isdiW5cFHjnGwCvc+X0DZRMlpRXOsHKp1cic
+         259Q==
+X-Forwarded-Encrypted: i=1; AL+hErHrvD/Mer9TEQxk2MwJNDjldDK4H6GXyJHUleX0Xd33MRpuox1z18iLKQWaOwsNIG4MCHCVZHQxb+5S@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8eVZOLPye4UMBWIPiSjiQF2srhkebSbFVJ4AdZ0iUBAsm9OTx
+	ilaFoHXOWJ5SvQICGToSZtRqCGYtXlv4xYFZBZHR+Swm4ZePa7UVCw3/
+X-Gm-Gg: AZFdTZcStXA5GaGEnsj5UXA0wDAM6/qY8mZUK+bedsRnwHrtm5IPZ7KBKMaEMCrnmYK
+	AasrLhYzWOEREVUIg6EKu6rNb43i3iP7KuIb5s2ci9mGMKRPhGiSvFA8yQazZsyS6xNxYNf1XG1
+	jbCYtoCE28n+r3PCpdoiPyZbPHUp2WZz9G5i/0il6j80TDN8ja+mD3SdKL4VgaFhjIlLncCO9W7
+	arXuDhZjOww+4uLEemVG/I17zEI+J/RKfjiGl8Ky6ZFEW0ie1HKKxaJMzNn+gTAqwvoFA1QC8j7
+	QGl+Ud2vxVpR1YLyJrVKL1ntgZfRt2Z061ydvZFw6+19gxa2AmScEg3Gg6R8SoRWYw9xdsBf5Rq
+	30NaXLHZLtd2VIJL+9mM7EGX5vr2trRJbGYH5l9gfjPDX8UMajkwU82qFgCKDL4gRtw2CLC36nm
+	RQwLz9RR+trufUgU3LszccbPWcfHOXJ54ODNXhNgqdYm8MJziTBw+bLQhugES5NrgfGqcXdL+io
+	bfv/Xk/53tNSNrjq4aUUM17cE9MPfNi9UjB4ORO7MTl8m0XIYg6+v7rexJzzqj/NPWwguBVKqha
+	/aS5aqJBhhxtmy0bCsdCmqTuoy/qvmga8wiW09t3M6K0FZ4hg6+rNaIvIC1ru/Gqek76fPQzXzf
+	fE9dRLcZSR2BoaZEM0FNtetvkQr8Sh8rAKEQYkADE5b+1tFqyOOTpCZP11w696kioH6ZbMlX619
+	3/nxWG
+X-Received: by 2002:a05:600c:8210:b0:4a2:1a:a116 with SMTP id 5b1f17b1804b1-4bb887865b5mr625677655e9.0.1795987322924;
+        Sun, 29 Nov 2026 13:22:02 -0800 (PST)
+Received: from kali (adsl-94.46.190.7.tellas.gr. [46.190.7.94])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm580735205e9.2.2026.11.29.13.22.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 13:17:38 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: george.moussalem@outlook.com
-Cc: johannes@sipsolutions.net,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	jjohnson@kernel.org,
-	andersson@kernel.org,
-	konradybcio@kernel.org,
-	linux-wireless@vger.kernel.org,
+        Sun, 29 Nov 2026 13:22:02 -0800 (PST)
+From: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
+To: linuxppc-dev@lists.ozlabs.org,
 	devicetree@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	vignesh.viswanathan@oss.qualcomm.com,
-	varadarajan.narayanan@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH ath-next 15/16] wifi: ath11k: define userPDs for QCN6122
-Date: Sun, 29 Nov 2026 22:17:37 +0100
-Message-ID: <20261129211737.3072047-1-julius@bairaktaris.de>
+	linux-kernel@vger.kernel.org
+Cc: robh@kernel.org,
+	krzk@kernel.org,
+	conor+dt@kernel.org,
+	mpe@ellerman.id.au,
+	npiggin@gmail.com,
+	chleroy@kernel.org,
+	ritesh.list@gmail.com,
+	sshegde@linux.ibm.com,
+	maddy@linux.ibm.com,
+	sashiko-bot@kernel.org,
+	Lefteris Koutrakis <lefteris.koutrakis@gmail.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v11 1/2] dt-bindings: vendor-prefixes: Add WatchGuard Technologies, Inc.
+Date: Sun, 29 Nov 2026 16:21:47 -0500
+Message-ID: <20261129212153.2663628-1-lefteris.koutrakis@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260923-ipq5018-qcn6122-mpd-v1-15-86729521a75c@outlook.com>
-References: <20260923-ipq5018-qcn6122-mpd-v1-0-86729521a75c@outlook.com> <20260923-ipq5018-qcn6122-mpd-v1-15-86729521a75c@outlook.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -117,32 +112,27 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, Sep 23, 2026 at 04:05:21PM +0400, George Moussalem wrote:
-> On IPQ5018/QCN6122 boards, the default mapping is as follows:
-[ ... ]
-> Root PD +---> User PD 2 ----> QCN6122 5G/6G Radio on PCIe rail 1
-[ ... ]
->           +-> User PD 3 ----> QCN6122 5G/6G Radio on PCIe rail 0
+Add the vendor prefix for WatchGuard Technologies, Inc.
 
-This is only the firmware's fallback, with reset GPIO 18 for userPD 2
-and GPIO 15 for userPD 3, used when the host writes no userPD boot info
-(SMEM item 507) before the rootPD starts. Nothing in this series writes
-it, so a QCN6122 wired differently cannot be described by any userPD
-choice. In OpenWrt's qualcommax DTS, CMCC RAX3000Q, Mercusys MR80X v2
-and TP-Link RE700X have it on PCIe rail 1 with reset GPIO 27, and the
-RE700X DTS notes that without the record its QCN6122 userPD stalls in
-the firmware watchdog.
+Signed-off-by: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-> +	case ATH11K_HW_QCN6122_HW10:
-> +		if (userpd_id != ATH11K_AHB_USERPD_ID_2 &&
-> +		    userpd_id != ATH11K_AHB_USERPD_ID_3)
-> +			return -EINVAL;
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06f93f1..898bb9396454 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -1891,6 +1891,8 @@ patternProperties:
+     description: Wanchanglong Electronics Technology（SHENZHEN）Co.，Ltd.
+   "^wand,.*":
+     description: Wandbord (Technexion)
++  "^watchguard,.*":
++    description: WatchGuard Technologies, Inc.
+   "^waveshare,.*":
+     description: Waveshare Electronics
+   "^wd,.*":
+-- 
+2.53.0
 
-OpenWrt writes the version 1 record from qcom_q6v5_mpd's ->load() op
-out of a boot-args array (your "remoteproc: qcom_q6v5_mpd: add support
-for passing v1 bootargs"). Here the rootPD is booted on the first wifi
-probe (ath11k_ahb_configure_rproc(), patch 3) and the record covers all
-userPDs, so a fix needs each QCN6122's PCIe rail and reset GPIO in the
-binding and one writer of the record before that rproc_boot().
-
-Julius
