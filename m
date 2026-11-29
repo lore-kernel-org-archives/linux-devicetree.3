@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795954014;
-	b=y9bKIgdbNLF3MbuijutGYfgTlMr+csJAu1mBfNtvqa/r2veH0TiwL2983/BBtRpb+mJc
-	 rTNdOcIjSkxE/zHZIFUdaWtMF6K7s+9rL+vPi57x3WqPEkq00qNDe+LUQ1CaC07zO1Sxe
-	 iyCmyr3c2CrteTIbCT2nFhx4q7ZyNpsXLwoscOx25KaMJVm+mQn3Q5sZ9EDUa4FQyUmbC
-	 qJferKZkeC5iXsOQp+iUvVC0JKQI/SRqc8YUBUyJZmkzjCVoLJl5dJ2AVU58RbQfSPMMj
-	 TJB+AILThJ5PHhITJKK0CxogeahurBZHHem7fQpzLKla8SUAicyFyYanCkD9fnSIWCw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795954014;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ewknYe6uVJqL1QJxu2K6KtEPOld0XqFRBwYlfU6dPsw=;
-	b=SYENSJceLq3nffKsqMJRTB3EcIRX8PqirdXNZafbMU9LCB5eZ4R6oppuBywox/Kz0F7N
-	 p1ijH33hEGW3s7f99+W4+/W6q6PGy+1Gk+GzPNRxqKrrGs1inkmPXkYIG62RK8th2BVx5
-	 42c3THYY8kw2pOD+evYZdrn1aPwqXBk8qT5IWGxHHTaQxhzwYnnbrri9/D4tZU8U4D01p
-	 ExVubunKygr8I6uOTBHQL3Q4LFxbToV7wuidfwkEtffnrS48LJlfShicJLJbZzOMFqfqe
-	 TSGKydLdFiJmwRBoRkYIjpXRVXRd57HZYSB+4KiA78K3tAQC5ggP4bn1zXyjNGm9DMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m32sdAuf;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795955553;
+	b=DKNFe7jZkyEs6tpUFGX2VE+gpRw+o87bnD9xiUYJkTi16FWvIYn9HHVC2egDY/HOPHzd
+	 1osir+LBYXyaEiEIRZ5dCnTuVfqgHHZYGGmDTVk/UYq8emLccYsLW8y1QPVR8GEh5eHrP
+	 GxI+8X59+Qq82kHomqI4sJ871PllpdmJYoEOboER/B1Vhl8q6chYKKcsF180h4DADSZcw
+	 6xmiAm/Bc7HK1fuhSslIsH2tfdau+f6ANedfhU8i+gUAy+3LMzvMXfGMw0Yt9vXgwSlI+
+	 /ugVGT0cW5MY8hJ7hHIvc/4xHTE21e94XN0dFFyO62lW5C9DIyCSTX8PaNTcii6UPyw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955553;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=lrN8DqqvBRd6Owp6OOejlxUQjUQ4cevcWjv/zSRs8AA=;
+	b=sV6lXhq/Hm6WgxkXU9G2U3eXsq99/mmZvoCQZFjcFHc5TUnqgjWi/49yfUDDInpYaFrR
+	 tlA829VzJNVzv+scUtzjjJ8ob97LgsBBGa4fRmU4LoWdR5K2Wk8ORAzirSjhdloRG9Mpx
+	 uCtq6+D92CcjjUDvgM1VYFXS8O82sqZs5pqrzSeOBNzago/yCEKpmlAaRaekmTOoEhT5x
+	 NJbVegLy9Pz4NLlL74TSpj5YlH9Hp0R2GK1vgadTmIQnioNA6jrEO2gsrWUOzZwYbLuzp
+	 AFZzbD9z/t9IWj7WrHlnSSvbjJieAtOHXUhAVcR9R/2c3fDBWS2Bk9rjzinpd87vCcw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NLii5zJq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DFD1606A33B
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 12:06:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 449F2606A31C;
+	Sun, 29 Nov 2026 12:32:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m32sdAuf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDFC71F00896;
-	Sun, 29 Nov 2026 12:06:53 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NLii5zJq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795955552;
+	b=QPBRnqllIgdix0sLm0xtcd8P+182ZFsO/j/b3cBz1cWSsKjQLvk7RYbY3295TAfjv3eT
+	 R8AWvLw9RfTb8bQh40reIhu9iPl05XfRsRKSMjZzf0+DB79RnPG0oiH+ANOj796zVXmgE
+	 dEPzZLtvV64ka/lRELs/Pnt40I+Uoh6YNftwCf5cbMCsoemq8T0tXOa5UZhxncpmXBQ85
+	 gpnMag7ZEMYidz4DQXHGFVK0NttF8aUR1yiVf5JXD1K8fhb2G8DcXXhI8C/xW6g6uP/6Q
+	 yEl2l8E5PRdgmPvDrLTjySNFhZ3c8EicXeWGJLyKql84BlzIa38JI7JMytfJ4e4ukeA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795955552;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=lrN8DqqvBRd6Owp6OOejlxUQjUQ4cevcWjv/zSRs8AA=;
+	b=TY9QQEUV0eEoKAY42c97rLx5Oepn96S6MBXuzRd4Y9YhWA8dGhBmB9fjfA4JepbIRIrd
+	 Q9LJAInf2bgPP8yiM98a8f1GiULdJ6rPtlTCcRdzQ4meiLX21pvPiaBgSi4L3uJTkdDNZ
+	 kNGo0y4V0aCYUAh+xX4vX9vnugjTF2BIwSedih0dFsPcD+ZOlgXayIO4rd+Di14mIaAfv
+	 MCFz5LnZQqMBa6zicpH/e/XX5rNuqcNaNKNwzbqfJTZbd0bwSc4nZ88P43bjukC5aFOIo
+	 uWdSLTMNn10NgDmaYiRwYmHrpyOG9HuWEOIF1aKbzZlhF6P/yztVydu2QoSCegeXbPA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EBA5E1F00896;
+	Sun, 29 Nov 2026 12:32:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795954014;
-	bh=ewknYe6uVJqL1QJxu2K6KtEPOld0XqFRBwYlfU6dPsw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m32sdAufgw16DWpLySj3oVJaPcBy1pddz+KiUIuB8Fkqgz59SWAsx8U5mWhpYOULz
-	 OK98B0gmoQZ80Ajx8yzIF9N6hypHQrS5Iy4sQ/mQcTqEI8XyB+2Mz8pLCdiaOBwm3b
-	 iVdghsY5q0loeHnIJQcidt1+r2AuXYZ5zOFmjlCi3zHJhkiLVYDUFS89eAm58fHuW8
-	 KiYSKNHKJIuZu8caJzRnL4uuOn8oroVd3ICV2yXQN4t9O/WqtGD4wQv57lmeLkBMCn
-	 RnJQR41mgMMChiSc7YgNY3dyC7HTtl8ntq4Bt0fnkIfPSL7FCIaj5oA51FH4qhBv/O
-	 QSOtPleahOfcA==
-Message-ID: <sashiko-outbox-239568@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 14/14] arm64: dts: ti: k3-j722s: Add second
- submailbox to the C7x cores
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tomeu Vizoso" <tomeu@tomeuvizoso.net>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261129-thames-v4-14-003b1e3365bf@tomeuvizoso.net>
-References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
- <20261129-thames-v4-14-003b1e3365bf@tomeuvizoso.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 12:06:53 +0000
+	s=k20260515; t=1795955552;
+	bh=lrN8DqqvBRd6Owp6OOejlxUQjUQ4cevcWjv/zSRs8AA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=NLii5zJq9Hcfa+RWAA3pVR52sfpO0ELn6Rnm4f8XhM7HNzmZk2/4d0Nw35C7azzE0
+	 GqvGkc+nvs0xpcPVgke+eEA01gr5fdYnUy4qdgOmqWHB6PqmM3/6JWtcN7Xy8pZcPq
+	 0aGWbZY3q2Z27dfjeKkbRKwMJcEy3YK6Qzof12GUugJW//UAiHOwkOcGfIGzq5vph2
+	 NlNBkqVe2beW/QyDisbMdcuTNqa2Rp63QkUFrk8bn1BQ/yiQNaOOi/QW58MSsrt2Vn
+	 IqVtC9axiZj3uoOkJpIiFkwBm2Y80BUNN1gBl0a72AXXhJItOUDOw4Crx4mwla35qN
+	 T/K0SkB+sBSqw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 74F074E484;
+	Sun, 29 Nov 2026 12:32:29 +0000 (UTC)
+From: Cody Kang via B4 Relay <devnull+codykang.hk.gmail.com@kernel.org>
+Date: Sun, 29 Nov 2026 20:32:13 +0800
+Subject: [PATCH v4 01/16] dt-bindings: display: spacemit: add K3 Saturn DPU
+ controller
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,69 +82,209 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261129-k3-display-v4-1-ce6cf7988202@gmail.com>
+References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Haylen Chu <heylenay@4d2.org>, 
+ Michael Turquette <mturquette@baylibre.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Yao Zi <me@ziyao.cc>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ Guodong Xu <docular.xu@gmail.com>, Icenowy Zheng <uwu@icenowy.me>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Sarah Emery <sarah.emery@canonical.com>, 
+ Ze Huang <ze.huang@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>
+Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>, 
+ dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org, 
+ devicetree@vger.kernel.org, spacemit@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
+ linux-clk@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=4722;
+ i=codykang.hk@gmail.com; s=codykang; h=from:subject:message-id;
+ bh=iDyzP7Xp1bIUBkwTuRQD9LguE28BhxSjb+6D8ApgCKM=;
+ b=1M0qSwrc0P6Vd8JhUN+hWrddBjT5hCrevZ7oS/PwkyVmKOamVoFrI1dO1Zu5Tc7oOsFC9kRxK
+ 6z3ZaBaOEB3A5XgdO6gmYBwvjAty3dJBOoiKUtULRADWX9jN7Qnqv54
+X-Developer-Key: i=codykang.hk@gmail.com; a=ed25519;
+ pk=Osn6/cs9Su/mHHw4P19cmVc3v2FMQfiWahjsN0vEkuk=
+X-Endpoint-Received: by B4 Relay for codykang.hk@gmail.com/codykang with
+ auth_id=895
+X-Original-From: Cody Kang <codykang.hk@gmail.com>
+Reply-To: codykang.hk@gmail.com
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] accel/thames: broken dru_kernel_channel_first check in
-  thames_core_read_caps()
---
+From: Cody Kang <codykang@vsit.ai>
 
-commit 7eb0354ce4ccbc601749105abe32aaddd5f51384
-Author: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Document the Saturn display processing unit found on the SpacemiT K3 SoC.
+The K3 instantiates two of them, one per display path. They share a
+compatible: an instance differs only in which register window, interrupt,
+clock and reset lines it takes.
 
-accel/thames: Create a context per client on device open
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Cody Kang <codykang@vsit.ai>
 
-This commit allocates a per-client context and LPAE page table on device
-open, mapping the L2 SRAM, DRU kernel channels, user stack, and save area
-for each DSP core.
+---
+v4:
+- no change
+v3:
+- no change
+v2:
+- add Reviewed-by: Rob Herring (Arm)
+---
+ .../display/spacemit/spacemit,k3-saturn-dpu.yaml   | 132 +++++++++++++++++++++
+ 1 file changed, 132 insertions(+)
 
-> diff --git a/drivers/accel/thames/thames_core.c b/drivers/accel/thames/th=
-ames_core.c
-> index 8053eeeb39022..d1140a374bd62 100644
-> --- a/drivers/accel/thames/thames_core.c
-> +++ b/drivers/accel/thames/thames_core.c
-[ ... ]
-> @@ -140,8 +141,16 @@ static int thames_core_read_caps(struct thames_core =
-*core, struct thames_handsha
->  		return -EINVAL;
->  	}
-> =20
-> -	if (tdev->has_caps && memcmp(caps, &tdev->caps, sizeof(*caps))) {
-> -		dev_err(core->dev, "Capabilities or window sizes differ from the first=
- core's\n");
-> +	/*
-> +	 * A Context maps every core's DRU channels when the Context is
-> +	 * created, from channel 0 on a core that has not attached yet, so a
-> +	 * core attaching later must report the first channel its Contexts map.
-> +	 */
-> +	if (tdev->has_caps &&
-> +	    (memcmp(caps, &tdev->caps, sizeof(*caps)) ||
-> +	     dru_kernel_channel_first !=3D core->dru_kernel_channel_first)) {
-> +		dev_err(core->dev,
-> +			"Capabilities, window sizes or first DRU channel differ from those th=
-e device was set up with\n");
->  		return -EINVAL;
->  	}
+diff --git a/Documentation/devicetree/bindings/display/spacemit/spacemit,k3-saturn-dpu.yaml b/Documentation/devicetree/bindings/display/spacemit/spacemit,k3-saturn-dpu.yaml
+new file mode 100644
+index 0000000000000..97ea9da4b68e4
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/spacemit/spacemit,k3-saturn-dpu.yaml
+@@ -0,0 +1,132 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/spacemit/spacemit,k3-saturn-dpu.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: SpacemiT K3 Saturn Display Processing Unit
++
++maintainers:
++  - Cody Kang <codykang.hk@gmail.com>
++
++description:
++  The Saturn DPU is the display processing unit of the SpacemiT K3 SoC. It
++  composes the display planes and drives the timing for one display path. Its
++  output goes to a DisplayPort or embedded DisplayPort controller. The K3 has
++  two instances.
++
++properties:
++  compatible:
++    const: spacemit,k3-saturn-dpu
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    items:
++      - description: Online (live display) compose path.
++      - description: Offline (writeback) compose path.
++
++  interrupt-names:
++    items:
++      - const: online
++      - const: offline
++
++  clocks:
++    items:
++      - description: Pixel clock.
++      - description: Memory clock for the compose pipeline.
++      - description: AXI bus clock.
++      - description: DSI escape clock.
++      - description: DSC clock.
++
++  clock-names:
++    items:
++      - const: pxclk
++      - const: mclk
++      - const: aclk
++      - const: escclk
++      - const: dscclk
++
++  resets:
++    items:
++      - description: Memory clock domain.
++      - description: LCD domain, shared with the downstream controller.
++      - description: DSI escape clock domain.
++      - description: AXI clock domain.
++      - description: DSC domain.
++
++  reset-names:
++    items:
++      - const: mclk
++      - const: lcd
++      - const: esc
++      - const: aclk
++      - const: dsc
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Video output to the DisplayPort or eDP controller.
++
++    required:
++      - port@0
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - interrupt-names
++  - clocks
++  - clock-names
++  - resets
++  - reset-names
++  - ports
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/spacemit,k3-clocks.h>
++    #include <dt-bindings/reset/spacemit,k3-resets.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        dpu@c0340000 {
++            compatible = "spacemit,k3-saturn-dpu";
++            reg = <0x0 0xc0340000 0x0 0x54000>;
++            interrupts = <90 IRQ_TYPE_LEVEL_HIGH>,
++                         <89 IRQ_TYPE_LEVEL_HIGH>;
++            interrupt-names = "online", "offline";
++            clocks = <&syscon_apmu CLK_APMU_LCD_PXCLK>,
++                     <&syscon_apmu CLK_APMU_LCD_MCLK>,
++                     <&syscon_apmu CLK_APMU_DPU_ACLK>,
++                     <&syscon_apmu CLK_APMU_DSI_ESC>,
++                     <&syscon_apmu CLK_APMU_LCD_DSC>;
++            clock-names = "pxclk", "mclk", "aclk", "escclk", "dscclk";
++            resets = <&syscon_apmu RESET_APMU_LCD_MCLK>,
++                     <&syscon_apmu RESET_APMU_LCD>,
++                     <&syscon_apmu RESET_APMU_DSI_ESC>,
++                     <&syscon_apmu RESET_APMU_DPU_ACLK>,
++                     <&syscon_apmu RESET_APMU_LCD_DSCCLK>;
++            reset-names = "mclk", "lcd", "esc", "aclk", "dsc";
++
++            ports {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                port@0 {
++                    reg = <0>;
++                    endpoint {
++                        remote-endpoint = <&edp0_in>;
++                    };
++                };
++            };
++        };
++    };
 
-[Severity: High]
-Does comparing dru_kernel_channel_first against
-core->dru_kernel_channel_first reject every secondary core when the
-firmware reports a non-zero dru_kernel_channel_first?
+-- 
+2.43.0
 
-When the first core attaches, it sets tdev->has_caps to true and stores
-its own core->dru_kernel_channel_first.  When a second core attaches for
-the first time, tdev->has_caps is already true, but the second core's
-core->dru_kernel_channel_first has not been initialized yet and is still
-0, so any non-zero dru_kernel_channel_first fails with -EINVAL even when
-both cores report the same value and no contexts exist yet.
 
-In addition, thames_context_map_core_regions() uses
-core->dru_kernel_channel_first per core when mapping THAMES_WINDOW_DRU, so
-any context opened before the second core attaches maps DRU channel 0
-(the firmware's own channels) for that core.  Storing
-dru_kernel_channel_first in struct thames_caps would check and map a
-consistent device-wide value across all cores.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-thames-v4-=
-0-003b1e3365bf@tomeuvizoso.net?part=3D14
