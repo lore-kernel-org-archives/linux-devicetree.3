@@ -1,62 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795968926;
-	b=w7z5P8EwDWc5SrmpUvydpTtM4HnPG1Us3pJvQpWxq2fLNbB2wfm9w+56UEJEeGJ2K+gf
-	 ufYlGF4FacOh5gLQsBsE4DJCm6SwiWm5vkKhty3cAMHZOW2vYcVb4iGk5/5dsHDrkNU0h
-	 K1U3C5lw7NoOIuUPhbPmPHHb7hTzndmSmxkWMShINsEtRLeTIlFuoB9kyZlvUSyFo9BLi
-	 UHtG9E0mwLExRXKjkKn0MwAj/31vL2TfxUPG1BYyDsvu9oA+W9HzGY8cYl1f5fHb4dYb+
-	 sSWKRMLI8DVOZ3R/Y52B4l/anMdF2eSBjHetG/0g9kgIexmD7CrR+y2XSxjH9Pqv2KA==
+	t=1795969297;
+	b=jqchWOItOTiQXt0r1a/M3vdLT4PyJ0ICcxORhlNeZCmdFBgeCvPEKoZUlFHMAzlKJ6Wn
+	 vUPoKjhAmMSze0bxiMyHGnlO9D60S1SmAKvKSCYTZYikU6F05NyWX25Emd3A/aSzorY/7
+	 1gPuyKiDE1U7sR1mZa7GuYyVNlUwUcTe2FbOt8zmSbRYaTFBYIJUGI+pAt0bMWf5JR3yz
+	 AxO63yJegSVtFMAKiv6tibetJmmZ+K6eQ0AZFzEc4HNB34HQWQPJXA+PqP0jdqNpc5NdR
+	 qFz+ImpDDWFqdhEESdiHF9AZ0BD7jrgYB0Sx6WFIgi5FUAPsLtu83B+VyKseudkziMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968926;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=pZq5WuumVbj/TufMqFk5Nx6b7sqnvzvyiphQ+ZrHxPI=;
-	b=OMGgLyw6ZkA7x7TkBi2U1p4U5F+Kd9rVOsVd4OZ47VuhG+sPzJPy+7l52rE3gGEiK9/D
-	 GZrA6lJNof7rGCWCGWbqvstf2WBxIII5EylVGQsUQK30HFkRRo1uDV3klqxRgXdaVynbz
-	 S87mJe0QMYhybFcUZ6e2wT5PkQLUGCac/kt5jk7Zcwmzh4lvT8L6kaKFSDccNTwjVdosy
-	 6WNTCkmZsVLYPgGkBKKF4dmHN95tkuOyzFtvYnH7EARWAi93EQPfMFGh/FLDMQemeNIJ8
-	 j3rKHm0M0BJyvqbou0LOy6GvkVzvCfu+yh8J80es/aul7pnMHxASGgmxMJ88AluCskg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969297;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CkoFsCVOv+AkNvYvsUu1UAEVmfetl0BTfqSFjF8gu68=;
+	b=NmRKjIt21tkP9YNra81X1i3IT5ckj0QVri0/4h1FZ11CZta1v+IMqhxvLVv0hnCZnfnp
+	 AAoZ3OO/QPLpbobjH5Kws69jWcbBPYCTIT0JKXbRnD6n120/QlSqRgqKKAIicOa5yql93
+	 +ZzvxTZtvIyKmxP1ukjTZU4hEH+pYwkcsYrNvcmDJV4rVOV1+e4nK0YMk2tUdXXQIAzZt
+	 fGD6QDYhKsquDpZO/czU2F2M7VasdPUdXuQKsDzfQFbUvYbyXYjo7Y2zCMfGwnOc6Xedb
+	 7xrtyUUPvm2xObgeIh43MS7YxhMEhIFLqqchr7ajni8NHk9JljLMaqJyzErf92f6RSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=ydKQmlm3;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=embeddedlinux.blog;
+	spf=pass smtp.mailfrom=embeddedlinux.blog;
+	dkim=pass header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=eyuIEtXH;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C8C606A330;
-	Sun, 29 Nov 2026 16:15:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14C8C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40A02606A323
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 16:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40A02606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=embeddedlinux.blog
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=embeddedlinux.blog
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=ydKQmlm3
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=pZq5WuumVbj/TufMqFk5Nx6b7sqnvzvyiphQ+ZrHxPI=; b=ydKQmlm3VEQ2kmQ0kIpn/Donaf
-	fxy6Wt+frKGS7ZhOUAAIuXhR45qfs9uLg/dljacTxgKdVNbEIBfNwvfAFoN7Sc3x4qPfCc1HVOO8+
-	Dv59DBf8ml/Gf+Uei8bc/1HjvHnBNvmwJg8L6p/21W69IPZiqh9N+hUXhpPGimwtFhi+wkMEzaIUn
-	n15OLUVKjAnPovFliCeVHgYWteSiFGfrpiHSPaR+CeP6oCb1BIJCFDkTgGkSbKa0EnGfAHsUjgMXF
-	h8V8hrnR90JyZzMureFhVU9CR1ANTyKme4C8Y/2mPRsKkR0wiUlxIXk/1TUrYShh3RUpl2Ptc9ixT
-	O615VqCw==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: linux-rockchip@lists.infradead.org, Abduwaris Nurmemet <daabu@qq.com>
-Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH 2/3] pinctrl: rockchip: program RK3308 I/O domains before SDIO
- probes
-Date: Sun, 29 Nov 2026 17:15:18 +0100
-Message-ID: <sPFZ6cJGQt2ZffCsNlaHTw@sntech.de>
-In-Reply-To: <tencent_17B4819AEC459370F0ED840B6B3CA378D206@qq.com>
-References:
- <20261129071403.4890-1-daabu@qq.com>
- <tencent_17B4819AEC459370F0ED840B6B3CA378D206@qq.com>
+	dkim=pass (2048-bit key) header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=eyuIEtXH
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f04b676219so51745495ad.0
+        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 08:21:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=embeddedlinux.blog; s=google; t=1795969295; x=1796574095; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CkoFsCVOv+AkNvYvsUu1UAEVmfetl0BTfqSFjF8gu68=;
+        b=eyuIEtXHB9ry9SuPRoYKti4EIuBzh9pMLWwwUEglglVlnCivQOG6jxtKUUKeaTzGwJ
+         SX6J1Ur+7E6cr+SJUOEPPwIXG6XIsx+yQl9iuWtYFGK4QkTvuX+fYLjn9+ekaGIepfDO
+         7MXAx8AV2mqolTpc/4WOAQ/MiA36NjG1zAF1Yg6NZHzOt1zZ51e5fMULrrtcqnihvSp5
+         ZqQYuBwLliJ4iSqi+qZA1zNUXEvr7oqcHWhP3ldcUUf5qzAiO043I6r6Wy1qMhZMTJmj
+         jDzeYjkWEeQOCvywbEDZj+cU7+aC21ujsXhdViSJ3+fYTHq59k1Sk7BgdD+iPvBGWuGF
+         kyyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795969295; x=1796574095;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CkoFsCVOv+AkNvYvsUu1UAEVmfetl0BTfqSFjF8gu68=;
+        b=NFYMbhd96MRi9ZW/obuyeBv6j3e0TS2K20awRlVIpVdnbwD1Qj8tam8docMQtVB1Rh
+         z5W5Fe7fZwgN/UYEJvE3UKJ29Uz0hqOJ7/fXlB4vys33LjEOAayiOAS4s06MSVXe+Yor
+         ImyRrf9zxTm9mKvDTA/qej+pwkow5cA90jv4GQBiaem1HV0D4hWMYKPjAuhHG+4rSR/9
+         tt8rHM5o+jPI0ZdTf2v5h44uXPeezPoKVNVoo8sK/YM73dkxgKADbQM4Fi4VQLNAO2Fz
+         MdETH4NFP9pM/btW7Tq6uh0vMe7cXLgfM9JAVg18C1Gg4hywLlVeJ6wWziqNiik9micX
+         uRFQ==
+X-Forwarded-Encrypted: i=1; AL+hErFXx2kjieDqMYzB9Q9qEHUocttbBPNfVPh/lnLpW2JMhCFJrgeLKxlbi8u8NXPUH8XujQADx500SVrH@vger.kernel.org
+X-Gm-Message-State: APuU4Z8CajKmvAwj+E2SSjLTDtdq45WG7yXpdZve5ODT3C89CKHnXaZZ
+	6zp6MRpTpi0YaE1gY51Aq3PHvrGOSLABM+agn16V2GHiz7KbnhzlL1ftvYnlsEifbE1C
+X-Gm-Gg: AZFdTZd5XSyUIslL2iw7f8wvG8AneGMoOEuUUVkKl2lXMhIhD6m0vDIJ9swzCeBbj3p
+	3xoNWC2WKwiZZi4iUWk1GTz4D4KYQxg0FWc/YQTIPQiRqvIf+hqYbAuKvwbdB0Tb8fYsLgZy3fl
+	jDz8Q2EYBZva/WygZInvqfNsZQ2lZK31StvjUF3RsVXalykREY07/y7ThBeuteXsYWRQ/efxva+
+	cdjGhmb91345GivDhyXOx7NDXbEodp/XB+T7cE9okiGy4wU1ldLo4N21Cdpp32qB3BoPaXvFBXV
+	sr279/tDEu3cDdRnQH40IW9EB3PkRJdjM/h5AT+Q8DaUMsOSMwJO/gpoAc718t8EeuiovpZugP5
+	8fGT7xurORvHRHt2PXU2Q6YZJdaqvdBiSwJNOd3kMnU/NO3CRd7MCQRhRZVEtTfw1069UcY6dMM
+	RcxAsIliRrFKl7B+MtTSS3Mu8s903VsrsTtx1f1HwhLHetv2KyYrriWivMIIS+HMajTQnvwlISX
+	BPmBKzRr/3KhpvZyXDH4NWDfhJ1g0OqWbkUqJJ0veOe+VBzKDzL3XISNwbIkFN6oiSsXuqMoaWV
+	qyCYMM0jLUFRLRrPvwzehZSpecaax8VlplyqBJVehw==
+X-Received: by 2002:a17:902:ea0c:b0:2ef:f3fc:e610 with SMTP id d9443c01a7336-2f03f1cf406mr361997835ad.57.1795969295496;
+        Sun, 29 Nov 2026 08:21:35 -0800 (PST)
+Received: from ltu.. ([171.245.23.133])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c6e50sm151622885ad.13.2026.11.29.08.21.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 08:21:33 -0800 (PST)
+From: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: linux-watchdog@vger.kernel.org,
+	Maxime Ripard <mripard@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Andre Przywara <andre.przywara@arm.com>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>
+Subject: [PATCH] dt-bindings: watchdog: sunxi: add Allwinner A733 compatible string
+Date: Sun, 29 Nov 2026 23:21:18 +0700
+Message-Id: <20261129162118.4157045-1-tien.nguyenminh@embeddedlinux.blog>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,32 +107,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Am Sonntag, 29. November 2026, 08:14:02 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Abduwaris Nurmemet:
-> The RK3308 SDIO controller is only reliable at 50 MHz when the I/O
-> domain feeding its pins is switched to 1.8V.  The generic io-domain
-> driver probes after the MMC controllers, which is too late: the SDIO
-> card is already being enumerated, so the bus either fails with
-> -84 or stays at a very low clock.
->=20
-> Program the domain selection from the pinctrl driver instead, which
-> probes before the MMC host.  Boards opt in with an io-1v8-domains
-> bitmask property on the pinctrl node, where each set bit marks an I/O
-> domain that runs at 1.8V.
->=20
-> This follows the approach used for the Rock Pi-S by Brent Roman.
->=20
-> Signed-off-by: Abduwaris Nurmemet <daabu@qq.com>
+The Allwinner A733 SoC has a watchdog compatible with the one in the
+A523: the control, configuration and mode registers sit at the same
+offsets, with the same key fields and timeout encoding, and the same
+choice between a clock derived from the high-frequency oscillator and
+the 32 kHz one.
 
+Add the A733 compatible string, with the A523 one as a fallback. The
+A523 entry is already in the list of IPs with two clock inputs, which
+the A733 watchdog has as well.
 
-v2 [0] sent 2 hours later, dropped this patch
+Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+---
 
+Notes:
+    Tested on an Orange Pi Zero 3W (A733). The sunxi_wdt driver from
+    next-20261127, built as a module for the board's vendor 6.6 kernel,
+    bound to the watchdog at 0x02050000 through this compatible pair, and
+    keep-alive, magic close and the expiry reset all worked.
+    
+    WDT_CFG bit 8 was measured on the same board, in interrupt-only mode
+    with a 4 s interval: it fired after 3.906 s with bit 8 = 1 (the
+    32.768 kHz clock) and after 4.094 s with bit 8 = 0 (about 31.25 kHz,
+    from the 26 MHz DCXO side). That is the A523's assignment; the A733
+    user manual (V1.00) describes this bit the other way around.
+    
+    The node will follow on top of the A733 .dtsi under review:
+    https://lore.kernel.org/all/20261126-a733-cubie-a7s-dt-v6-0@gmail.com/
 
-[0] https://lore.kernel.org/linux-rockchip/tencent_8CBF26AEE0A30976D669C6FF=
-243C03645907@qq.com/
+ .../devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml  | 3 +++
+ 1 file changed, 3 insertions(+)
 
+diff --git a/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml b/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
+index b70a6b45a..c49abea74 100644
+--- a/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
++++ b/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
+@@ -34,6 +34,9 @@ properties:
+           - const: allwinner,sun20i-d1-wdt-reset
+           - const: allwinner,sun20i-d1-wdt
+       - const: allwinner,sun55i-a523-wdt
++      - items:
++          - const: allwinner,sun60i-a733-wdt
++          - const: allwinner,sun55i-a523-wdt
+ 
+   reg:
+     maxItems: 1
 
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+-- 
+2.34.1
 
