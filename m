@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795953142;
-	b=Y6cxXO18xhzHWSkdD/JHiHafg3XGLmOQstdK1+ibeRtQS3NfNVBsrL1HZMVPNp7R/KLm
-	 A0sjKxQBhYc+M8VAxv60MiNCuIk6gzixtHq2Vmfqq9hLGnaUpoFd4APqpbT95+baBMNq6
-	 CKNmsTQnj7LBzLahbfW7bAMh+XF0YJp9ll8f5/mOayL/2p2D4Jas+9hkF2LKnXgeYPaAQ
-	 DXXbz2WNtMmGgWl98VwtEhL0oRMBYTeKXPnnIM899wAA81YdIM9jIsBvsvzcIy1NYXHm8
-	 mb2IddJfC0vqqxoYNhwdRbbRBHyFbx3kbcdVwvF19cEvQ5zFfL9Ex3k3k1JVWrjR/lQ==
+	t=1795953204;
+	b=TE6SZbkF13DTGkPjOEBPmX9Ep4OXaeVFb/PQpykNQE6K5cBqSLguJjRRsTZcBLJqdZPf
+	 a28f5tnYKg4XjstXFqu1NefKHAvUQe0RjSER7w5DDj23u08abOmiBV/wV3dkb6EemyxI9
+	 i7Rv8jD4EvhsJ5K0PjO0LHmyzaUvkzztmoaL3bsgKfFAC0x8nibddZtETMt475+aPtpWQ
+	 Om0nysaIGig/RXIOtRafrZBqLhXbu6FuZI0xGW9gs/srqVXeVKuEzp5dsxM91dBjHmrQx
+	 mfDleu5cGIaT6Rn+3KAyDXGOz140fHnJR0fOLjbMOZQb1DJUPEDXmsQtogggzW3EkxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795953142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795953204;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=5L9vOO5oflbl1fgnfcRs8oBPVlap1AMUoVMIQUU4Gv8=;
-	b=w4Ht6OpbvYrukF0sBO0EO5G0KzSz5mvB7KWfxCvYD5hxC47KHfezF/vIK7vxuP4y6eLo
-	 ygDX31IugiBDdVug4cek/vixMiV0bFSD15fdEzvGk87gO72yNtVwRJGY5C7z63azcTECX
-	 hobpX+etPQT7cTeuwi//gJkAqVquKdK0psFfI4XoHRROaiPQSuU6wurQiCsWs+VlgxC92
-	 650/KcQoZg+9fCu8zSHO/GJC1EPGhnKe94VjybRp0/IjWJn80DpANlPlpti1Uv4KCErtG
-	 faEl8mPQ24Cxj6zBC/Jz9/bIqRKZTwAQTo4Bb4Pz3zlvxkGGPBOLuZKG6EmdlvBup5A==
+	bh=9W52umYurqfuBFWC4pzaGyJvepW6ISWvbPIpdbaTFMU=;
+	b=EhnIDUJ8+C0MQkcvAsJZUL4kLAXjnSWNNBTCRogfOScI4/o/nh1efwqOnW1Byjt2vLGY
+	 TXreToESg0zBqPrj46q0MpTJtYWJg/jcoeuB8+6kzbGP0LB0k3tEgpfSIXX+1+sWT/36Q
+	 gaXKMVq0O8u3UaPrtnIeeYCJRyL2R7b0HgOySUR5fVxvrpBZQ5HviMUAQ5cCFrI2BzfFr
+	 yg+yHy8JjYnPtNU3B+kNKbWsev1Fzj6/po4qwFRya3JvWavTw0oTbCLTw8hzmms/E7MFb
+	 ZJx2IyXdaiWKJrD1ua1P8pe13f9w+s7xCnGAbmoN16Pv2pRXDNqoxKD/4YmK0z6NDmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=frldAG1I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3mdVqoA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4007606A33B
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 11:52:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6B9606A689
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 11:53:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=frldAG1I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F6E91F00896;
-	Sun, 29 Nov 2026 11:52:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3mdVqoA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F3491F00898;
+	Sun, 29 Nov 2026 11:53:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795953141;
-	bh=5L9vOO5oflbl1fgnfcRs8oBPVlap1AMUoVMIQUU4Gv8=;
+	s=k20260515; t=1795953203;
+	bh=9W52umYurqfuBFWC4pzaGyJvepW6ISWvbPIpdbaTFMU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=frldAG1IGQIp0XQaceifvoV1BwvHwXczH6lK1nVB924F+TKTaPS4a4ymz8o/XD3k7
-	 fJiqPZrqwz5N0joIENi5xPkjCcIxLGxI2rkrEioTo1RZb4YjlV4FTYe65bMzUIP6QG
-	 xPkuuJ8v7bfo6z0jpGddvidw+mppo7j8To7dxSyWykGRG7Zuq3G01DBVMTSahnjvQo
-	 BVvzQQeEfaUv/i82EbxZzQ3o422LK921N/oI1REE4yidOJScqdSteohzPAbNnU15sW
-	 GuGz7cwGKTknsjXX/v6AeiUzzfsdjukOyIsinaXGnkn3OOjE4Mg13sHZODmC+alJAy
-	 qPaxIxmYq27mA==
-Message-ID: <sashiko-outbox-239558@kernel.org>
+	b=V3mdVqoAfHh05s0+wWs9bNItOU+c5sBfiXKjty9EhG1qTbgJwO8kHSndvWDTVYYTD
+	 rzqsS/LVViJn8YL+jlA69KbQteMZaVKf71ewQ2fDCNarTxkB1hwrW//cmxKSxWAt7l
+	 1buhwo29K6niwazkBl1VIZFwPwfkjuIRVe/cTdOiQ2Xi3S09Hb0bPSnhjuNHf46cOK
+	 NKxYtG7T9Xxe4fjv9ArE5qaNZM68Fic7k//XlNB2cE9GOfLbWC7QOrQVIUuYcTYkxB
+	 Z144ncFH1P8EALg+SjVuy4KSpquolFyprMKuPFfqWd9LmmU5F65Lk+7Sd5ymMvugZ6
+	 pQLXCe695hh6Q==
+Message-ID: <sashiko-outbox-239559@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 06/14] accel/thames: Add IOCTLs for BO creation and
- mapping
+Subject: Re: [PATCH v4 05/14] accel/thames: Create a context per client on
+ device open
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tomeu Vizoso" <tomeu@tomeuvizoso.net>
 Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261129-thames-v4-6-003b1e3365bf@tomeuvizoso.net>
+In-Reply-To: <20261129-thames-v4-5-003b1e3365bf@tomeuvizoso.net>
 References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
- <20261129-thames-v4-6-003b1e3365bf@tomeuvizoso.net>
+ <20261129-thames-v4-5-003b1e3365bf@tomeuvizoso.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 11:52:21 +0000
+Date: Sun, 29 Nov 2026 11:53:22 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,229 +63,147 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] accel/thames: race between thames_bo_bind() and
-  thames_gem_close()
-- [Medium] accel/thames: missing size overflow check in
-  thames_ioctl_bo_create()
+- [High] accel/thames: broken multi-core DRU channel check in
+  thames_core_read_caps()
+- [Medium] accel/thames: race writing context entry in
+  thames_context_create()
 --
 
-commit 8fe848e1127a19686a4f17b2a469e560c388e5ec
+commit 7eb0354ce4ccbc601749105abe32aaddd5f51384
 Author: Tomeu Vizoso <tomeu@tomeuvizoso.net>
 
-accel/thames: Add IOCTLs for BO creation and mapping
+accel/thames: Create a context per client on device open
 
-This commit adds the BO_CREATE, BO_MMAP_OFFSET, and BO_BIND ioctls for
-creating shmem- or DMA-backed buffer objects and binding them into DSP
-context page tables.
+This commit creates a per-client context on device open, managing an
+LPAE I/O page table, ASID, VA allocator, user stack and save area GEM DMA
+objects, and IPC context table entries across the DSP cores.
+
+> diff --git a/drivers/accel/thames/thames_core.c b/drivers/accel/thames/th=
+ames_core.c
+> index 8053eeeb39022..d1140a374bd62 100644
+> --- a/drivers/accel/thames/thames_core.c
+> +++ b/drivers/accel/thames/thames_core.c
+> @@ -140,8 +141,16 @@ static int thames_core_read_caps(struct thames_core =
+*core, struct thames_handsha
+>  		return -EINVAL;
+>  	}
+> =20
+> -	if (tdev->has_caps && memcmp(caps, &tdev->caps, sizeof(*caps))) {
+> -		dev_err(core->dev, "Capabilities or window sizes differ from the first=
+ core's\n");
+> +	/*
+> +	 * A Context maps every core's DRU channels when the Context is
+> +	 * created, from channel 0 on a core that has not attached yet, so a
+> +	 * core attaching later must report the first channel its Contexts map.
+> +	 */
+> +	if (tdev->has_caps &&
+> +	    (memcmp(caps, &tdev->caps, sizeof(*caps)) ||
+> +	     dru_kernel_channel_first !=3D core->dru_kernel_channel_first)) {
+> +		dev_err(core->dev,
+> +			"Capabilities, window sizes or first DRU channel differ from those th=
+e device was set up with\n");
+>  		return -EINVAL;
+>  	}
+> =20
+
+[Severity: High]
+Does comparing dru_kernel_channel_first against
+core->dru_kernel_channel_first reject the second core on initial attach
+whenever the firmware reports a non-zero dru_kernel_channel_first?
+
+tdev->has_caps is set as soon as the first core attaches, whereas
+core->dru_kernel_channel_first on the second core is still 0 until the
+assignment below this check.  When the second core attaches for the first
+time with a non-zero dru_kernel_channel_first, this check compares it
+against 0 and fails with -EINVAL, leaving the second core offline.
+
+Because core->dru_kernel_channel_first is 0 on any unattached core,
+thames_context_map_core_regions() also maps DRU channel 0 (the firmware's
+private channels) for a core that has not attached yet instead of the
+first core's dru_kernel_channel_first, and a second core reporting 0 would
+pass 0 !=3D 0 even when the first core reported a non-zero channel.  Storing
+dru_kernel_channel_first in struct thames_caps and using
+tdev->caps.dru_kernel_channel_first in thames_context_map_core_regions()
+would fix both the comparison and the mapping.
+
+[ ... ]
 
 > diff --git a/drivers/accel/thames/thames_gem.c b/drivers/accel/thames/tha=
 mes_gem.c
-> index e1f36a0daf3b8..fd1ee8429e0c9 100644
-> --- a/drivers/accel/thames/thames_gem.c
+> new file mode 100644
+> index 0000000000000..e1f36a0daf3b8
+> --- /dev/null
 > +++ b/drivers/accel/thames/thames_gem.c
 
 [ ... ]
 
-> @@ -489,13 +677,166 @@ void thames_context_destroy(struct thames_file_pri=
-v *priv)
->  		priv->context_id, priv->asid);
->  }
-> =20
-
-[ ... ]
-
-> +static int thames_bo_bind(struct thames_file_priv *priv, struct thames_g=
-em_object *bo,
-> +			  u64 dsp_va)
+> +int thames_context_create(struct thames_file_priv *priv)
 > +{
-> +	size_t size =3D bo->base.base.size;
-> +	int prot =3D thames_bo_flags_to_prot(bo->flags);
-> +	struct thames_binding *binding;
-> +	int ret;
+> +	struct thames_device *tdev =3D priv->tdev;
+> +	int ret, asid;
 > +
-> +	if (!IS_ALIGNED(dsp_va, PAGE_SIZE))
-> +		return -EINVAL;
+> +	ret =3D ida_alloc_range(&tdev->ctx_ida, 1, THAMES_MAX_CONTEXTS - 1, GFP=
+_KERNEL);
+> +	if (ret < 0)
+> +		return ret;
 > +
-> +	if (dsp_va < THAMES_BIND_VA_START || dsp_va > THAMES_BIND_VA_END ||
-> +	    size > THAMES_BIND_VA_END - dsp_va)
-> +		return -EINVAL;
-> +
-> +	binding =3D kzalloc_obj(*binding);
-> +	if (!binding)
-> +		return -ENOMEM;
-> +
-> +	binding->bo =3D bo;
-> +	binding->priv =3D priv;
-> +	binding->mm.start =3D dsp_va;
-> +	binding->mm.size =3D size;
-> +
-> +	mutex_lock(&priv->tdev->bindings_lock);
-> +
-> +	if (thames_bo_find_binding(bo, priv)) {
-> +		ret =3D -EBUSY;
-> +		goto err_unlock;
-> +	}
-> +
-> +	scoped_guard(mutex, &priv->mm_lock)
-> +		ret =3D drm_mm_reserve_node(&priv->mm, &binding->mm);
-> +	if (ret)
-> +		goto err_unlock;
-> +
-> +	if (bo->flags & DRM_THAMES_BO_CONTIGUOUS)
-> +		ret =3D thames_context_map(priv, dsp_va, prot, bo->base.dma_addr, size=
+> +	priv->context_id =3D ret;
+> +	priv->context_serial =3D atomic64_inc_return(&tdev->last_context_serial=
 );
-> +	else
-> +		ret =3D thames_context_map_sgt(priv, dsp_va, prot, bo->shmem.sgt);
-> +	if (ret) {
-> +		scoped_guard(mutex, &priv->mm_lock)
-> +			drm_mm_remove_node(&binding->mm);
-> +		goto err_unlock;
+> +
+> +	ret =3D thames_context_va_init(priv);
+> +	if (ret)
+> +		goto err_free_id;
+> +
+> +	ret =3D thames_context_pgtable_init(priv);
+> +	if (ret)
+> +		goto err_free_pgtable;
+> +
+> +	ret =3D thames_context_map_core_regions(priv);
+> +	if (ret)
+> +		goto err_free_pgtable;
+> +
+> +	ret =3D thames_context_map_user_pages(priv);
+> +	if (ret)
+> +		goto err_free_pgtable;
+> +
+> +	asid =3D thames_asid_alloc(tdev);
+> +	if (asid < 0) {
+> +		ret =3D asid;
+> +		goto err_free_pgtable;
 > +	}
+> +	priv->asid =3D asid;
+> +	dev_dbg(tdev->ddev.dev, "Context %u: ASID %d\n", priv->context_id, asid=
+);
 > +
-> +	drm_gem_object_get(&bo->base.base);
-> +	list_add_tail(&binding->bo_link, &bo->bindings);
-> +	list_add_tail(&binding->context_link, &priv->bindings);
-> +	mutex_unlock(&priv->tdev->bindings_lock);
+> +	thames_context_write_entry(priv);
 > +
-> +	return 0;
-> +
-> +err_unlock:
-> +	mutex_unlock(&priv->tdev->bindings_lock);
-> +	kfree(binding);
-> +	return ret;
-> +}
-
-[ ... ]
-
-> +static void thames_gem_close(struct drm_gem_object *obj, struct drm_file=
- *file)
-> +{
-> +	struct thames_file_priv *priv =3D file->driver_priv;
-> +	struct thames_binding *binding;
-> +	LIST_HEAD(put);
-> +
-> +	if (thames_file_has_other_handle(file, obj))
-> +		return;
-> +
-> +	scoped_guard(mutex, &priv->tdev->bindings_lock) {
-> +		binding =3D thames_bo_find_binding(to_thames_bo(obj), priv);
-> +		if (binding)
-> +			thames_binding_remove(binding, &put);
-> +	}
-> +
-> +	thames_bindings_put(&put);
-> +}
-
-[ ... ]
-
-> @@ -503,3 +844,131 @@ static const struct drm_gem_object_funcs thames_gem=
-_funcs =3D {
->  	.vm_ops =3D &drm_gem_dma_vm_ops,
->  };
-> =20
-
-[ ... ]
-
-> +int thames_ioctl_bo_create(struct drm_device *ddev, void *data, struct d=
-rm_file *file)
-> +{
-> +	struct drm_thames_bo_create *args =3D data;
-> +	struct thames_gem_object *bo;
-> +	struct drm_gem_dma_object *mem;
-> +	int ret;
-> +
-> +	if (args->handle)
-> +		return -EINVAL;
-> +
-> +	if (!args->size)
-> +		return -EINVAL;
-> +
-> +	if (args->flags & ~(DRM_THAMES_BO_READ_ONLY | DRM_THAMES_BO_EXECUTABLE |
-> +			    DRM_THAMES_BO_CONTIGUOUS))
-> +		return -EINVAL;
-> +
-> +	if (args->flags & DRM_THAMES_BO_CONTIGUOUS) {
-> +		mem =3D drm_gem_dma_create(ddev, args->size);
+> +	scoped_guard(mutex, &tdev->contexts_lock)
+> +		list_add_tail(&priv->context_node, &tdev->contexts);
 
 [Severity: Medium]
-Can an oversized args->size overflow PAGE_ALIGN() or trigger uncleaned
-object destruction?
-
-When args->size > SIZE_MAX - PAGE_SIZE + 1, PAGE_ALIGN(size) in
-thames_gem_create_shmem() and round_up(size, PAGE_SIZE) in
-drm_gem_dma_create() wrap to 0, creating a 0-byte shmem file and failing
-later in drm_vma_offset_add() with -ENOSPC instead of -EINVAL.
-
-For args->size in [0x8000000000000000, 0xfffffffffffff000] with
-DRM_THAMES_BO_CONTIGUOUS set, __drm_gem_dma_create() calls
-drm_gem_object_init(), which initializes gem_obj->gpuva.lock and
-gem_obj->_resv before shmem_file_setup() rejects the negative loff_t with
--EINVAL, and __drm_gem_dma_create() then frees dma_obj with kfree() without
-destroying the initialized mutex and dma_resv.  On 32-bit COMPILE_TEST
-builds, passing u64 args->size to size_t also truncates the upper 32 bits.
-
-> +		if (IS_ERR(mem)) {
-> +			dev_err_ratelimited(ddev->dev,
-> +					    "Failed to allocate a contiguous buffer of %llu bytes, the CMA =
-pool may be too small (see the cma=3D kernel parameter)\n",
-> +					    args->size);
-> +			return PTR_ERR(mem);
-> +		}
-> +		bo =3D to_thames_bo(&mem->base);
-> +	} else {
-> +		bo =3D thames_gem_create_shmem(ddev, args->size);
-> +		if (IS_ERR(bo))
-> +			return PTR_ERR(bo);
-> +	}
-
-[ ... ]
-
-> +static int thames_bind_exec_op(struct drm_file *file, const struct drm_t=
-hames_bind_op *op)
-> +{
-> +	struct thames_file_priv *priv =3D file->driver_priv;
-> +	struct drm_gem_object *obj;
-> +	int ret;
-> +
-> +	if (op->flags & ~DRM_THAMES_BIND_OP_UNBIND)
-> +		return -EINVAL;
-> +
-> +	if ((op->flags & DRM_THAMES_BIND_OP_UNBIND) && op->dsp_va)
-> +		return -EINVAL;
-> +
-> +	obj =3D drm_gem_object_lookup(file, op->handle);
-> +	if (!obj)
-> +		return -ENOENT;
-> +
-> +	if (op->flags & DRM_THAMES_BIND_OP_UNBIND)
-> +		ret =3D thames_bo_unbind(priv, to_thames_bo(obj));
-> +	else
-> +		ret =3D thames_bo_bind(priv, to_thames_bo(obj), op->dsp_va);
-
-[Severity: Medium]
-Can a concurrent DRM_IOCTL_GEM_CLOSE race with thames_bo_bind() and leave
-a buffer permanently bound until the file is closed?
+Can thames_context_write_entry() race with a core attaching or resuming
+when it runs outside tdev->contexts_lock?
 
 CPU0                                  CPU1
-thames_bind_exec_op()
-  obj =3D drm_gem_object_lookup(...)
-                                      drm_gem_handle_delete()
-                                        /* removes handle from object_idr */
-                                        thames_gem_close()
-                                          mutex_lock(&tdev->bindings_lock)
-                                          thames_bo_find_binding() -> NULL
-                                          mutex_unlock(&tdev->bindings_lock)
-  thames_bo_bind()
-    mutex_lock(&tdev->bindings_lock)
-    drm_gem_object_get(&bo->base.base)
-    list_add_tail(..., &priv->bindings)  <-- bound with no handle left
+thames_open()
+  thames_context_create()
+    thames_context_write_entry(priv)
+                                      thames_core_attach()
+                                        /* firmware boots and clears IPC */
+                                        thames_core_wait_handshake()
+                                        thames_context_rewrite_entries()
+                                          guard(mutex)(&tdev->contexts_lock)
+                                          /* priv is not in tdev->contexts =
+*/
+    scoped_guard(mutex, &tdev->contexts_lock)
+      list_add_tail(&priv->context_node,
+                    &tdev->contexts)
+                                      /* priv's entry on core is missing */
 
-Because the file no longer holds a GEM handle to the buffer and
-DRM_THAMES_BIND_OP_UNBIND looks up buffers by handle, the client cannot
-unbind it (and re-importing the same buffer cannot bind it at a new
-address due to -EBUSY), keeping the DSP VA range reserved and the GEM
-object pinned until the file is closed.
+Calling thames_context_write_entry(priv) under tdev->contexts_lock while
+adding priv->context_node to tdev->contexts avoids this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-thames-v4-=
-0-003b1e3365bf@tomeuvizoso.net?part=3D6
+0-003b1e3365bf@tomeuvizoso.net?part=3D5
