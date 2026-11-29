@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795993605;
-	b=cL3AQKpL74CqzePefK4+5u0EcLo12X6fF3SaogrkFlCzVD9xcyzAAbfcHlv5jAVNqY5K
-	 8yvur7pRhF+z3SmFzd1Nc0eFNof1dZWkIcy3t4fMrHRnKBGEngTlxYcU5ggDs7zjQIb+d
-	 N/nHt1YtqqCOmja0OBrjPidIQ8zw1gma2JAPc48BOxSDcPWLkiDNdSCkP5fXo7pgH9Dj1
-	 RfcAe51vExnUvQoIG9KyuzF6bheO54QxgimVs5OvpuxhwW5wr67ThHcok9CJ4gmDHUJN3
-	 yCvQfJJHQGzZ0+DHH3YlxO96YqyAubUnle0gGswNfJxrsJVNbynKUgY/PwnZjg+LOZQ==
+	t=1795993606;
+	b=tNmZVhcUSs6oXNobDfN+z8/FFtwFCIMkaFspDJcLmjn0j8dcK1lE1Qhq7n8N2ngcFpUO
+	 96XMRRflqzQFrFECRhcKtcgzaO02v/ICdgt/8nBsPob2xIkcpoGhqb1F3clExo4BTdFJM
+	 kFYWAtvGJ9dOb7k/TjBjBnCAFku0c0gVOvLYd9ezamMRy+5TBRj1yQhYQSkRl4zV/tm/w
+	 mdJXWG0V2qIWOI3ml+Po21InLz9qo6JIi4doCJnTVaJasRFkE5hiWToixTzzpTto3ySuE
+	 5SVjApHMqAGaX+THBLyypThEqxAsOKD/Prlq6xiU2DEaoKdSXtWt0P+EG/bVH5tYaPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795993605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795993606;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sT6H2KbNFHCxTA626u5lReEpT0FyeU98epk9uTIXGLQ=;
-	b=VLRv91Ue8CP0CBJAYucxeISCot/fJ0Tp5KbYhirSAKW6VNc3e1uB8jWSdghlyYHqXMSn
-	 aVuhATaYGSJb2b3yh1cKbSNXq4Krdrg6xzZE9JSQ0cL40dhwIrU5EzjmpJUvrasfsr719
-	 ms28uXBsfZN54BeRoIQOx5HnVDk6iOo02fJ6QG5E7xF5P7gAIATHlVWtOlTGyNejcHl/S
-	 FK3zN6B6jousXlv78fXUsK7BA1FdNVAwPze9ttZuPjYYd/MuUlVcnfEf7UzhfBwknctX8
-	 BRdLF4A725+Lwgxef/nJ+6yo2VlWqkpt3K3o27zldvB42Mf1UP+S71W4zJD4Ctr0IYQ==
+	bh=FsSgxFeWVQdRl8F0VeFkWL97x9OUq0CsR5wlX+PGnlI=;
+	b=aMU28McXMASkMdrVyyrD9oILQE71lhIEE/UF4DLdMDqKcHPGqpmv9Kz1lxYBlO0RU3iu
+	 HafKRs86x3ITvnsxLDRXyqSE5XsX7/x3Da/Gk7jS0ZQTK8Bph7Bd9EOXgoknJWy/lfROu
+	 ooH07L6FdBkwzJnY/YkhbqDJif1E61e2TeMJNw0v+MwfJbV9PG6valygV2oUXq25RASin
+	 HljNXr/GnPR7VL+ctj4fx1lN+wQkdKf+JWpQxhM8W5CrVfM2Di5PzaJoQGKiwGPqOEyao
+	 7ClMabxtD0FduOJIn9RIaYxj04RVy3GQAVVI+WJyAAGc6RA3X10k34QMPUUhTQd1OnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rh06vlwW;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u1YEwzXi;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED52B606A6BD
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 23:06:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED52B606A6BD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6787B60A2611
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 23:06:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6787B60A2611
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rh06vlwW
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so103499905e9.0
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 15:06:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u1YEwzXi
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so5332919f8f.0
+        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 15:06:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795993602; x=1796598402; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795993604; x=1796598404; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=sT6H2KbNFHCxTA626u5lReEpT0FyeU98epk9uTIXGLQ=;
-        b=Rh06vlwWVlr9Lm8GZmV9o5DraSZs0iTwz5OFQjNX5/0WxA9bn/uXU+yCf/4Ob6FaEF
-         10cK9CA3F6jOiQLX/behBo8UEpdLyzXBmYiB4jonQuQZ6f51Huk4lZDpuaz1+EjokzLI
-         N0yTvY138OexjK5d1O53fvB/Vzck/XGOonwFCpIDzBKC3BSBdtvv/42epdWd7BXSnMt7
-         RlAJzrppOqngClpgrzZpaXKLmdZNuH4f99hieFwCRD0qBhl8ewUx7/Uk3RKaC/ZcbiL6
-         od0kvmkCfD3+Pm1Mcw0h9vyj1DtTJBufV6v8ZqiR5wtHWbkD4EOSQ8hjg/sI3SVcQF2p
-         l6ow==
+        bh=FsSgxFeWVQdRl8F0VeFkWL97x9OUq0CsR5wlX+PGnlI=;
+        b=u1YEwzXiTb9jJenenbpVlw+jlclFYkj/IHTJl47PZdVSr2pM7rzVc/KWAsfOO1aYcE
+         55kRcyRXZhXeNyRwH6Fa3iaOumaNnXgsKDQrIx7iKzmKTwwjWW9lnmwJA8s+22p5Blq4
+         PKzgl9DY4pynR74OYCHMl2cT0Ddw8C8q8lv4QupMsmEucY92csgZvI/D4Oq8oedlqtap
+         j5goS/GpnGg/d/MjqqXeIwcfOVD/hZ4ljqKokRidri4xbT2C9GIP4cXpDogET2wWKXfB
+         mXBCmlh6l6NiNJNN/+EtowGEOFbfHaFLzZnPQ81ftXxTuIZjxK/Yeb7WAWrrM1fY2x/z
+         rtAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795993602; x=1796598402;
+        d=1e100.net; s=20260707; t=1795993604; x=1796598404;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=sT6H2KbNFHCxTA626u5lReEpT0FyeU98epk9uTIXGLQ=;
-        b=QBgmSQJiv1+NO9RHqsVAH1g6QpdHkB83WDQZaUzMeN6uusxRm6eTduwIaAVbjep9bR
-         nb67mvT1gnF/UknGRUU1JmIEaKhuHL9o1aXUqrMFjiF4Z6khWplP9V5RlLLTz2URWNxG
-         wlR8uA+gqje4KecFf8HQKEtZ2uG7NWyWuGKR7xbZCRFahvDvuq5quZj7lcMPJdOZy9Y/
-         xix0HLcg6X/n2A4XpLYcZVPxzpL9FJ1YnOr2eUU0ajoCMykm3bnnO2f3A6Yb42ZqRD9M
-         hWOG60g39J2+qNhZJ7eqsWmy0UmnO5Dj3tG2Y1h91Fh4rsgXmKNFqeeHowJnaPKFcF9I
-         6RCA==
-X-Forwarded-Encrypted: i=1; AL+hErGNzp6WiVNry2bC5QrtyJXp1DscunRos6lBDw3dHc/ZcD4jNLVOjcOPTeOyM4jI7b4mduQgZOgDGWMP@vger.kernel.org
-X-Gm-Message-State: APuU4Z/GL5+q4BcOMYlTVknGCDVEsJ20uSuhMKwDrf71WTbfwG+1Ok1/
-	fQ4GJutNqOQHHelAZmPuuIoprhVp/cUi3V0t/1SzOtcrSZAuIye12VNA
-X-Gm-Gg: AZFdTZeeZpAcrZXZ1zEgGqSQ7EhOwpD3IgmvMpTWesMWK9Uh5coPCsT5TvSuMU9fRBq
-	RZ+yOvarbbYfZ7LNebpBCR3WIcqF5EIEF5sEOkXREWSN6qLdm+hY1erxzkR+2LIvBBNm7S53woO
-	AvHs/UcB07xEUOzP13ykjWBEINcO3gJlG53qidZXXGYsSDzNrCxzsxDpBlcyjYIir/NikgskkOZ
-	uFm2LZyQiRxp6cvXWEZVhpwECnQiypPv+pXAc//WeKhQkB2+PRWpuMaL/XOXm7Zquzklpp/nGeY
-	LwTvY4qlUer/rauLTut3B8/fVLqej1b2GW2cSx5wGGo5rA9Xi2fJxXyClRytTV6rRRIsMhSg/47
-	WqTEWGqrhlVysQdg72wUiJkx974H31O9FoYuRWVDI90roeRWHpLkdqSFbxJUEMDQBvGFlGtqof6
-	AcNo+McE7WEpKugTaCR6/mWhmwMXY2g6CpDww7QwqbpNpnVbXBfvqdd3KsOS+qJ7XWCFpbiATLv
-	2NeOfWeTUdIP8aFgzXiuEgIUEDLEYNPNZh70LLsmwk0xeigo+KyKVNQhX91MufAS2YfXAp/cJ9w
-	4MA2nkJyQSzCY01kfpHGhV5A5F2ZIrhE7RQJ0FjqWoZgnkxfOVErgEtRRH4hEgBW8CTRf3+H1xw
-	f5Xp+WgP92j4f+SM/Kg==
-X-Received: by 2002:a05:600c:5395:b0:4a3:5a98:c279 with SMTP id 5b1f17b1804b1-4bb8880e599mr626807565e9.8.1795993602142;
-        Sun, 29 Nov 2026 15:06:42 -0800 (PST)
+        bh=FsSgxFeWVQdRl8F0VeFkWL97x9OUq0CsR5wlX+PGnlI=;
+        b=zyWNoj5OdAXiKY3Z3XSh1rHVCY5PDhidJNKo1MFffpwnAkzL+KtSu94jSaAWYSIFAL
+         Um2sQGA+R7xV6ZVEwQO2wvGsD27DY+ZbdlVKN1n5S1UwfvzvMgYY30AqsIl7Pk6OklFX
+         6sDc+nX32fVrb97NPqCNZVzQLHi1RW5+zYOri8WtIZ28XPPiNCghvbzz/NG3jjulGrvb
+         TBBx4O+L5nhKtPUjKeyXNM9kCdKtv/KXoipa/hanxqdB0Km/tGJNVnG1c1XB++27BdN7
+         QRnzE2q/D3c55gJTq/7Rx4mJsCxXPn2nNX3Xe4SDTkida+3Ukn4w/fUr+eSnIWgYSF2q
+         MviQ==
+X-Forwarded-Encrypted: i=1; AL+hErFZmqKteF4B+8vfGcX44ttDnvCEvcGsU0LfgoWDjzpM6WfLnBi/bT/SS3lAsn9C4+8i7xlZQ/3bXlZ/@vger.kernel.org
+X-Gm-Message-State: APuU4Z/QAnaIgIuN55k8DGMMRDcNaN8Gvq75gOeR+NYRakBsn5U9FVVp
+	uxrp4b31MbPSn5rTfG2KlAfiFVweGoSsSzMedNMjiN8IEXTKJbSjBZCT
+X-Gm-Gg: AZFdTZf9DlHSc7xBmdfWafWJCxKrfCJpECLd1aYvdRQLyiij2icybH9I6H8n9migMoZ
+	jgwNB6D4BI3PkjFHRauexTN/w3F/eOkuOzQZnbl3W2iPh9E3K+4ctNTJnOA6ykZPSur5qzeRhMc
+	OCTuGBOZekv1Yo151z0q2ErYNvIDxGHVsqZB3+6k8GsecmYSAIxoqVfENfCza02KwfG4nNzFqTz
+	j8rnkQikNIKkXxpsLvNVMVCmOSezLTNEUSTXv9p436JsTH3M2pl/SoUF4ZPVNpXxlz5NvnCJZRa
+	LmGbxij6Qm63RyPX3VH3CaYF/kzimpNbIyqDKe5eSQRh0LUGhN248GxBkZ7AU+84bxwiIQXJSc2
+	CkHTzO4SK/LVqeiHrpWw2LELOPcMf8SGWN+Ed6ED4XFUAa+axuHBL6z6Cndu2MrIGjWm5v0PsxF
+	6WzAX3jDKATy8QojWdAzzlNLNQCX/2K2qKxezpXMkV89KDMcyR5KYowv4JGILalMdRkBH7IsGRW
+	QFA+Tr/ckHzUA9vFOguZCx+nxLFLTyLArfyYVdb81C8HGs7ezQhjYMaRG6XV0ILsDf+NJY0iRLl
+	eo6ANezlxFX6Z1gSawZvMJYOJD48KGQI/MN1ICBDvV0R41yyPLpfquj4hgSMxe7/PqDytURhLGC
+	UVU2DOa6qfHZ3ivzO5A==
+X-Received: by 2002:a05:6000:4024:b0:491:f150:caa7 with SMTP id ffacd0b85a97d-4abb5eac4fdmr64069584f8f.54.1795993603832;
+        Sun, 29 Nov 2026 15:06:43 -0800 (PST)
 Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm58448894f8f.56.2026.11.29.15.06.39
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm58448894f8f.56.2026.11.29.15.06.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 15:06:41 -0800 (PST)
+        Sun, 29 Nov 2026 15:06:43 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -111,9 +111,9 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
 	llvm@lists.linux.dev
-Subject: [PATCH net-next v23 10/15] net: Document PCS subsystem
-Date: Mon, 30 Nov 2026 00:05:40 +0100
-Message-ID: <20261129230558.612526-11-ansuelsmth@gmail.com>
+Subject: [PATCH net-next v23 11/15] MAINTAINERS: add myself as PCS subsystem maintainer
+Date: Mon, 30 Nov 2026 00:05:41 +0100
+Message-ID: <20261129230558.612526-12-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261129230558.612526-1-ansuelsmth@gmail.com>
 References: <20261129230558.612526-1-ansuelsmth@gmail.com>
@@ -128,343 +128,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add extensive documentation of the new PCS subsystem and the fwnode
-implementation with producer/consumer API.
-
-Also update the sfp-phylink migration guide.
+List all the files of the Ethernet PCS subsystem and add myself as
+maintainer.
 
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- Documentation/networking/index.rst       |   1 +
- Documentation/networking/pcs.rst         | 257 +++++++++++++++++++++++
- Documentation/networking/sfp-phylink.rst |  35 +--
- 3 files changed, 269 insertions(+), 24 deletions(-)
- create mode 100644 Documentation/networking/pcs.rst
+ MAINTAINERS | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/Documentation/networking/index.rst b/Documentation/networking/index.rst
-index 44a422ad3b05..3fce8f6ac089 100644
---- a/Documentation/networking/index.rst
-+++ b/Documentation/networking/index.rst
-@@ -28,6 +28,7 @@ Contents:
-    net_failover
-    page_pool
-    phy
-+   pcs
-    sfp-phylink
-    alias
-    bridge
-diff --git a/Documentation/networking/pcs.rst b/Documentation/networking/pcs.rst
-new file mode 100644
-index 000000000000..03b7de73a106
---- /dev/null
-+++ b/Documentation/networking/pcs.rst
-@@ -0,0 +1,257 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+=============
-+PCS Subsystem
-+=============
-+
-+The PCS (Physical Coding Sublayer) subsystem handles the registration and lookup
-+of PCS devices. These devices contain the upper sublayers of the Ethernet
-+physical layer, generally handling framing, scrambling, and encoding tasks. PCS
-+devices may also include PMA (Physical Medium Attachment) components. PCS
-+devices transfer data between the Link-layer MAC device, and the rest of the
-+physical layer, typically via a serdes. The output of the serdes may be
-+connected more-or-less directly to the medium when using fiber-optic or
-+backplane connections (1000BASE-SX, 1000BASE-KX, etc). It may also communicate
-+with a separate PHY (such as over SGMII) which handles the connection to the
-+medium (such as 1000BASE-T).
-+
-+Remark on usage of .mac_select_pcs and fw_node PCS
-+--------------------------------------------------
-+
-+There are generally two ways to look up a PCS device.
-+
-+1. MAC OP struct .mac_select_pcs (considered deprecated)
-+2. Internal PCS handling with ``num_possible_pcs`` and ``fill_available_pcs``
-+
-+Implementation 1 leaves the entire handling of the PCS to the MAC
-+driver with the selection of the PCS driven by .mac_select_pcs.
-+Custom implementations are required if the PCS is external to the MAC
-+and needs to be handled by a separate driver.
-+
-+Implementation 2 makes the phylink core code to select the PCS
-+provided by ``num_possible_pcs`` and ``fill_available_pcs`` either
-+via internal MAC handling or firmware node (fwnode)
-+
-+Implementation 1 is considered deprecated and it's suggested to
-+switch to implementation 2 and where possible switch to firmware
-+node design.
-+
-+.. _pcs_fwnode:
-+
-+Looking up PCS Devices (fwnode implementation)
-+-----------------------------------------------
-+
-+The lookup of a PCS device follows the common producer/consumer implementation
-+used by similar subsystems with a ``#pcs-cells`` on the producer and a
-+``pcs-handle`` property on the consumer::
-+
-+    pcs: pcs {
-+        // ...
-+        #pcs-cells = <0>;
-+    };
-+
-+    ethernet-controller {
-+        // ...
-+        pcs-handle = <&pcs>;
-+    };
-+
-+On :c:func:`phylink_create`, phylink will use the ``num_possible_pcs``
-+value and ``fill_available_pcs`` helper function in
-+:c:struct:`phylink_config` to compose the list of available PCS that can be
-+used for the phylink instance.
-+
-+Phylink will then internally handle the selection of the correct PCS for
-+the requested interface mode based on the interface modes configured in
-+``pcs_interfaces`` in :c:struct:`phylink_config` struct and
-+``supported_interfaces`` in :c:struct:`phylink_pcs` struct.
-+
-+A PCS is considered eligible when the requested interface mode is present
-+in both ``pcs_interfaces`` in :c:struct:`phylink_config` struct and
-+``supported_interfaces`` in :c:struct:`phylink_pcs` struct.
-+
-+``supported_interfaces`` describes all interface modes supported by the MAC,
-+whereas ``pcs_interfaces`` identifies the subset that require PCS selection.
-+
-+For the special implementation where the PCS is internal or part of the MAC
-+and a dedicated driver is not needed, it's possible to leave the implementation
-+of the PCS to the MAC driver and just implement the ``num_possible_pcs``
-+value and ``fill_available_pcs`` helper  function in
-+:c:struct:`phylink_config` referencing the local :c:struct:`phylink_pcs`
-+struct allocated from the MAC driver.
-+
-+.. _pcs_consumer:
-+
-+Using PCS Devices
-+-----------------
-+
-+It's mandatory to either implement the ``mac_select_pcs`` callback
-+of :c:struct:`phylink_mac_ops` or ``num_possible_pcs`` and ``fill_available_pcs``
-+of :c:struct:`phylink_config` to use a PCS for a MAC.
-+
-+The fwnode implementation exposes simple helpers to parse the PCS from
-+the fwnode :c:func:`fwnode_phylink_pcs_count` and
-+:c:func:`fwnode_phylink_pcs_parse`. The :c:func:`fwnode_phylink_pcs_count` helper
-+takes the fwnode where the ``pcs-handle`` should be parsed and return the
-+number of PCS entries described in the fwnode.
-+The :c:func:`fwnode_phylink_pcs_parse` helper takes three arguments,
-+the fwnode where the ``pcs-handle`` should be parsed, an allocated array
-+of :c:struct:`phylink_pcs` pointer where to put the parsed PCS from the fwnode
-+and the maximum number of PCS to parse.
-+Contrary to :c:func:`fwnode_phylink_pcs_count`, :c:func:`fwnode_phylink_pcs_parse`
-+helper fills the allocated array with ONLY the available PCS and return the
-+number of available PCS found. PCS that returns -ENODEV will be skipped and
-+won't be inserted in the allocated array.
-+
-+A phylink instance may use multiple PCS devices. The maximum number is reported
-+through ``num_possible_pcs``.
-+
-+It's mandatory to specify for what interface a PCS is needed. This can be done
-+by filling the ``pcs_interfaces`` in :c:struct:`phylink_config` struct.
-+If the requested interface mode is not present in this bitmask, phylink does
-+not search for a PCS for  that specific mode. (example MAC doesn't need a PCS
-+for SGMII but require one for USXGMII)
-+
-+With the use of the :c:func:`fwnode_phylink_pcs_parse` a common implementation
-+is the following::
-+
-+   static int mac_fill_available_pcs(struct phylink_config *config,
-+   				                      struct phylink_pcs **available_pcs,
-+					                      unsigned int num_possible_pcs)
-+   {
-+   	struct device *dev = config->dev;
-+
-+   	return fwnode_phylink_pcs_parse(dev_fwnode(dev), available_pcs,
-+						                    num_possible_pcs);
-+   }
-+
-+   static int mac_setup_phylink(struct net_device *netdev)
-+   {
-+      struct phylink_config *config;
-+
-+      // ...
-+
-+      config->dev = &netdev->dev;
-+
-+      // ...
-+
-+      // Parse possible PCS and fill num_possible_pcs
-+      config->num_possible_pcs = fwnode_phylink_pcs_count(dev_fwnode(&netdev->dev));
-+      config->fill_available_pcs = mac_fill_available_pcs;
-+
-+      __set_bit(PHY_INTERFACE_MODE_INTERNAL, config->supported_interfaces);
-+      __set_bit(PHY_INTERFACE_MODE_SGMII, config->supported_interfaces);
-+      __set_bit(PHY_INTERFACE_MODE_1000BASEX, config->supported_interfaces);
-+      __set_bit(PHY_INTERFACE_MODE_USXGMII, config->supported_interfaces);
-+
-+      // PCS required only for USXGMII
-+      __set_bit(PHY_INTERFACE_MODE_USXGMII, config->pcs_interfaces);
-+
-+      phylink = phylink_create(config, //...
-+
-+It's worth to mention that it's phylink code that takes care of allocating
-+the array of :c:struct:`phylink_pcs` pointer for ``fill_available_pcs``
-+callback based on the value set in ``num_possible_pcs`` for
-+:c:struct:`phylink_config` struct.
-+
-+The ``fill_available_pcs`` callback must not write more than
-+``num_possible_pcs`` entries. The third argument may be used to validate
-+that there is enough space to fill all the available PCS in the passed array
-+of :c:struct:`phylink_pcs` pointer.
-+
-+The ``fill_available_pcs`` callback is called on :c:func:`phylink_create`
-+and on provider notification and can be called multiple times.
-+It's used to compose the available PCS list at the time of calling and
-+will be called again when a PCS provider is released or a new one is attached.
-+Ownership of PCS is held by phylink.
-+
-+.. _pcs_producer:
-+
-+Writing PCS Drivers
-+-------------------
-+
-+To write a PCS driver, first implement :c:struct:`phylink_pcs_ops`. Then,
-+register your PCS in your probe function using :c:func:`fwnode_pcs_add_provider`.
-+The :c:func:`fwnode_pcs_add_provider` takes three arguments, the fwnode where
-+the PCS provider should be registered to, a xlate function to return the requested
-+PCS based on ``#pcs-cells`` and a pointer to reference private data for the xlate
-+function.
-+
-+The PCS will then be registered to a global list of PCS provider that the
-+PCS fwnode implementation will use to parse it.
-+
-+For the simple case where the PCS driver expose a single PCS,
-+:c:func:`fwnode_pcs_simple_xlate` can be used as the xlate function.
-+
-+You must call :c:func:`fwnode_pcs_del_provider` from your remove function
-+on driver detach.
-+
-+A devm variant, :c:func:`devm_fwnode_pcs_add_provider`, is available to
-+automatically release the PCS provider on driver detach.
-+
-+It's worth to mention that xlate function MUST reference already allocated
-+:c:struct:`phylink_pcs` pointer and MUST NOT dynamically allocate new PCS.
-+The returned pointer is used to identify the PCS across provider lookup and
-+removal notifications.
-+
-+Late PCS registration handling
-+------------------------------
-+
-+It's possible that a PCS becomes available after the MAC finished probing.
-+Contrary to the usual producer/consumer implementation, when a PCS is not
-+registered and can't be found, the fwnode parser helper returns ``-ENODEV``
-+instead of ``-EPROBE_DEFER``.
-+
-+This is to prevent race condition with particular devices that register
-+MAC and PCS with USB or PCIe and require the MAC to be registered before
-+the PCS.
-+
-+The phylink logic correctly handle this special case and keep the phylink
-+instance in a fail condition.
-+
-+The PCS fwnode implementation provides a notifier to which each phylink
-+instance with a non-empty ``pcs_interfaces`` in :c:type:`phylink_config`
-+registers. When a new PCS provider is registered, the notifier is called
-+triggering the :c:func:`pcs_provider_notify` function.
-+
-+On receiving a PCS provider event, :c:func:`pcs_provider_notify` will
-+reprase the available PCS by calling the ``fill_available_pcs`` callback
-+and update the internal PCS list for the phylink instance with both the
-+removed and the newly available PCS and a phylink major config is forced.
-+
-+If a phylink instance was in a failure state, with the just added PCS
-+now part of the available PCS internal phylink list, provided all other
-+conditions are satisfied, the configuration is retried and the failure
-+condition is cleared.
-+
-+In an SFP scenario, with no currently usable interface, phylink defers module
-+insertion with ``-EAGAIN`` if the module supports an interface listed in
-+``pcs_interfaces`` and the SFP socket waits with its transmitter disabled.
-+After phylink adds a PCS to its list and refreshes its interface mask, it
-+calls ``sfp_upstream_retry_module()`` and if there is usable interface,
-+the SFP the module insertion is retried.
-+
-+Advertisement handling
-+----------------------
-+
-+For links without a PHY, phylink preserves user advertisement restrictions
-+when it rebuilds capabilities after a PCS provider change. This includes link
-+modes restricted through ``ethtool -s`` and pause modes restricted through
-+``ethtool -A``. Removing an SFP module clears the restrictions for that
-+module.
-+
-+With an attached PHY, phylib owns the active advertisement. Phylink limits
-+the initial PHY advertisement to the validated link modes. A PCS provider
-+refresh subsequently revalidates phylib's current advertisement for
-+phylink's own state. The ethtool settings path filters the request against
-+the currently supported modes before passing it to phylib. Modes filtered
-+out of a request while the PCS is unavailable must be requested again once
-+those modes are available.
-+
-+API Reference
-+-------------
-+
-+.. kernel-doc:: include/linux/pcs/pcs.h
-+   :internal:
-+
-+.. kernel-doc:: include/linux/pcs/pcs-provider.h
-+   :internal:
-diff --git a/Documentation/networking/sfp-phylink.rst b/Documentation/networking/sfp-phylink.rst
-index 5bf285d73e8a..306505118eba 100644
---- a/Documentation/networking/sfp-phylink.rst
-+++ b/Documentation/networking/sfp-phylink.rst
-@@ -311,33 +311,20 @@ this documentation.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 68d5736ca3cc..835f789b49d8 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -10036,6 +10036,15 @@ F:	include/uapi/linux/if_bridge.h
+ F:	include/linux/netfilter_bridge/
+ F:	net/bridge/
  
-         priv->pcs = lynx_pcs_create_mdiodev(bus, 0);
- 
--    Some PCS can be recovered based on firmware information:
-+    PCS that should be recovered based on firmware information should implement
-+    the external PCS as a :ref:`PCS provider <pcs_producer>` and reference it
-+    with the use of PCS fwnode helper :ref:`PCS fwnode helper <pcs_fwnode>`.
- 
--    .. code-block:: c
--
--        priv->pcs = lynx_pcs_create_fwnode(of_fwnode_handle(node));
--
--12. Populate the :c:func:`mac_select_pcs` callback and add it to your
--    :c:type:`struct phylink_mac_ops <phylink_mac_ops>` set of ops. This function
--    must return a pointer to the relevant :c:type:`struct phylink_pcs <phylink_pcs>`
--    that will be used for the requested link configuration:
--
--    .. code-block:: c
--
--        static struct phylink_pcs *foo_select_pcs(struct phylink_config *config,
--                                                  phy_interface_t interface)
--        {
--                struct foo_priv *priv = container_of(config, struct foo_priv,
--                                                     phylink_config);
--
--                if ( /* 'interface' needs a PCS to function */ )
--                        return priv->pcs;
-+12. Populate the :c:var:`num_possible_pcs` value and
-+    :c:func:`fill_available_pcs` callback and add it to your
-+    :c:type:`struct phylink_config <phylink_config>`.
- 
--                return NULL;
--        }
-+    Refer to :ref:`Documentation/networking/pcs.rst <pcs_consumer>` for
-+    further details and examples.
- 
--    See :c:func:`mvpp2_select_pcs` for an example of a driver that has multiple
--    internal PCS.
-+    Notice that the previous implementation of populating
-+    :c:func:`mac_select_pcs` is considered deprecated in favor of the new
-+    described above.
- 
- 13. Fill-in all the :c:type:`phy_interface_t <phy_interface_t>` (i.e. all MAC to
-     PHY link modes) that your MAC can output. The following example shows a
++ETHERNET PCS SUBSYSTEM
++M:	Christian Marangi <ansuelsmth@gmail.com>
++L:	netdev@vger.kernel.org
++S:	Maintained
++F:	Documentation/networking/pcs.rst
++F:	drivers/net/pcs/pcs.c
++F:	include/linux/pcs/pcs-provider.h
++F:	include/linux/pcs/pcs.h
++
+ ETHERNET PHY LIBRARY
+ M:	Andrew Lunn <andrew@lunn.ch>
+ M:	Heiner Kallweit <hkallweit1@gmail.com>
 -- 
 2.55.0
 
