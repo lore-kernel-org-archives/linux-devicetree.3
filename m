@@ -1,59 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795917518;
-	b=hxHtv6NZVfOD3dzoeuIAQr1Jgd1zZk7tNMFTR7f0Palwv7013GTD/pATB26A2X8kOF1m
-	 M4/ZyZJ8mSkbJRxMz4YpBBh7JN3AglEaXVC1oT4zdJ2bXb5kceIQSWnmFpG+subYeDsOb
-	 bIygQmNRL3zzKtraLTKTSHrzpKbeaDXW2WWAXa6jVJ7WU5YtytnvofSE8FaR3vO0dy8LT
-	 ppUoGsQpbeT6W49n/4q+S4J+UFMBrUWPkMsTYndAZt3EMOzFIGjZ455NzrfcnxaUX+gY4
-	 CeGRXDI1tXeiNi7PEx8/cIDdl+0E1s+Tjo1a5uvcrissqF6xhnRRL/l/xLXiZT2gE2w==
+	t=1795922790;
+	b=R22dt6mKRXb/Ai2HuzENmTCw17mgPk9HZY4pPWXbmHdMITM57e4EC2GGnSefaWoKWYs+
+	 7aMcGoYhHysyZz04mnxeoWqP+RLV+me6NPZAN0xNM1JT1Rr0+/FsXeoyTZK/cYG9b64QS
+	 KPrKEYOoGd9ChMvGZjU2nJHoVj6gUBmBovgWpg5lWbERKYdD9vgeUeKYiqE0eNCq7K1l7
+	 u9CnmgOERsM2loE3IHEa3Ru0gOnzjOdSq6uVumHskfS8GFIcXY5ZQgSoWe7cKUejhVOMv
+	 WJzV4MrNK+nzf4tr+Yh+8pFkslfJOWy7EdC4hluvj+yeqbysBr8kNlIPu/D9ZhAJxHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795917518;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=8BJskFauxMgkGYjBYfyhnCEEwYyZydl6NxD6JMLUluI=;
-	b=zR3AFP3a8iWvOCn7TMyrYQkat0bZ1MvCUFMbNHhO/HvWGKhYe2vG6P0uczOejzguq1r+
-	 WxJMIJvtNtBMNtLRO5LEoT0YX1Bl8A44z2he2PnO6KDTsAH+mnnWzHYuRnfaq2XerWyWr
-	 WQyqEXXcDnKIRDyEd92vkxNv7gE88dOJfg3eP74N67m+WocOzLYF5HZtoSIMJlja8hIbB
-	 dKNS+H8Ys4t0tSubOSG6x7Tewgrb42EHv53XBSOQwFtz2wLuVVHS5EgwmiJ8SaAhHAX/c
-	 7aFWGYbHl2Dl0BxGLYI3Rci7pjze5oV41YgW/eHyy2tJaVZrnHroStKJ+an9WrA+wdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795922790;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer;
+	bh=HvrOLubIg24+B4U8zjmC3NgmgiJT7Ze0LL2FU5X38Bs=;
+	b=ne+uVrHTvxCxxnc9q72szBa4HwQzGUPzKbjLajIF9h+OJVFQpSJ5tJfGTlHikQAgs4ex
+	 6/Ptgo5A4aXZWmO4q0eOMSNIg+SatwtJtUlnQZ8vW3KiZa6ygeDhkXT7QbCI5fDB17SBu
+	 wdC5+L/yAlSJHy+6QB/xmEz/CMPvSW4j5ZcU9waN01J+NdflxkrtxrxgGx1HgLJEv74A/
+	 V6xJ0ZeF+GQSMZAzMCTNhXx/HPU3nTQkW6fVKllJdA3powgildVsjllWE8O1rgggb1Afk
+	 UMhyPrZyt9is/dtR8bypPrGeWBTKQN17Juj+96egbfnJTiOYpJOIHMR/xeK2t7+55Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkkF6P3y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLhyqXFK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA8D3606A323;
-	Sun, 29 Nov 2026 01:58:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBC62606A31C;
+	Sun, 29 Nov 2026 03:26:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkkF6P3y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CB041F000C1;
-	Sun, 29 Nov 2026 01:58:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLhyqXFK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9CED1F000C1;
+	Sun, 29 Nov 2026 03:26:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795917518;
-	bh=8BJskFauxMgkGYjBYfyhnCEEwYyZydl6NxD6JMLUluI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hkkF6P3y5wXKGnUjYT2tQB0b8Tz4byc+J2cg+mbgq9QCv7lBaQ5wTjv5rq5OpiNMq
-	 JlOMlp3PQHPE3ztxmMZp2HxrOKrx3JfOZF2UVcxaWxT3lL4jcx9wU+2MFiSOHgF/hg
-	 6fJXGDcl92vdvlGYIbSarcN4rabWkq6FIqZQRmXbVKI2EmIEf8Ta0v4hNVdodO4ntR
-	 OoZ1eb/ukwOdFT1JEWcT7+PIidU0/agIzNnh0CbyzYjOUBY7rqj7iRHDqOr7P0cYWO
-	 4ybTzZfwRy54AxFjBU7DV9SyKp6udTcSQCCGjx3gptOVBAfKP2i6qWTrkHQlIWAxY8
-	 +UVDdaaD1RSsQ==
-Message-ID: <sashiko-outbox-239254@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH linux-next 04/33] clk: mediatek: Pass node to
- of_platform_populate() in common probe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Akari Tsuyukusa" <akkun11.open@gmail.com>
-Cc: =?utf-8?b?b3BlbiBsaXN0Ok1FRElBVEVLIENMT0NLIERSSVZFUlM=?= <linux-clk@vger.kernel.org>,
- =?utf-8?b?b3BlbiBsaXN0Ok9QRU4gRklSTVdBUkUgQU5EIEZMQVRURU5FRCBERVZJQ0Ug?=
- =?utf-8?b?VFJFRSBCSU5ESU5HUw==?= <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261129014745.3375923-5-akkun11.open@gmail.com>
-References: <20261129014745.3375923-1-akkun11.open@gmail.com>
- <20261129014745.3375923-5-akkun11.open@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 01:58:37 +0000
+	s=k20260515; t=1795922790;
+	bh=HvrOLubIg24+B4U8zjmC3NgmgiJT7Ze0LL2FU5X38Bs=;
+	h=From:Subject:Date:To:Cc;
+	b=KLhyqXFKrOhwWfxUz1kVn53ZIM/d8yg9c2NKWt0WGhIK9VRrXMob5oWUfF++IGdoS
+	 ClZ9p8p6uuZDzse83Zyawjqp2h1anPWEvuiTQKadKS+vLJdLBR0JGsWTafQkfCZUUI
+	 9e9de1USDERLOstwdhjhbqppn/FkiSd9CsygGprptwZNCLunLwylMJ02elbsQn+75E
+	 UC7KAAmuLHMow/sHLBNXU/P3n8mpA7kPOG8NJcDYAvRC03u3MLD6G3+zDwMLZJKzqV
+	 vmQITFJ1CEZJ7Gu+wTgj1kB75JCNORCIujEbop+3hkrVGFUzVhUCec1fFioTlxwq5r
+	 ijKLR2O+5uhdw==
+From: "GUO Ren (XuanTie)" <guoren@kernel.org>
+Subject: [PATCH 0/3] irqchip/aclint-sswi: XuanTie C9XX generic probe and
+ csky compatible
+Date: Sun, 29 Nov 2026 03:25:19 +0000
+Message-Id: <20261129-sswi-v1-0-003d9b8b9588@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,61 +53,54 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAB+bC2sC/y2MQQ7CIBAAv9LsWZKCQMGvmB6AXRSTtgqtmjT9u
+ 2g9TjIzKxTKiQqcmhUyPVNJ01iBHxoIVzdeiCWsDKIVmnNhWSmvxLQ8RsNRkms5VPWeKab3b3P
+ udy6Lv1GYv+3fyPRY6n/eNfCuEAvTMKT51BjsIlljVNAiBuus8lEptOiFlGh1J5xxDgP02/YBI
+ AFGmLQAAAA=
+X-Change-ID: 20261129-sswi-643f81d4ea01
+To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Inochi Amaoto <inochiama@outlook.com>, 
+ Inochi Amaoto <inochiama@gmail.com>, 
+ Samuel Holland <samuel.holland@sifive.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ Chen Wang <chen.wang@linux.dev>
+Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-csky@vger.kernel.org, 
+ "GUO Ren (XuanTie)" <guoren@kernel.org>
+X-Mailer: b4 0.16.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: mediatek: of_platform_depopulate() no-op when
-  pdev->dev.of_node is NULL
---
+This series cleans up the XuanTie C9XX support in the aclint-sswi
+driver and adds the csky,c900-aclint-sswi compatible.
 
-commit a3e0585e6d66978fbbd84397fc5dd089c06d0bac
-Author: Akari Tsuyukusa <akkun11.open@gmail.com>
+Patch 1 drops the XuanTie C9XX specific probe: its sxstatus.CLINTEE
+check is redundant because the firmware (OpenSBI/zsbl) always sets
+CLINTEE before exposing the SSWI device in the device tree, so the
+generic probe can be used like the other vendors.
 
-clk: mediatek: Pass node to of_platform_populate() in common probe
+Patches 2 and 3 add the csky,c900-aclint-sswi compatible to the
+binding and the driver; thead,c900-aclint-sswi is deprecated.
 
-This commit updates __mtk_clk_simple_probe() to pass the node parameter
-instead of pdev->dev.of_node to of_platform_populate().
+Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
+---
+GUO Ren (XuanTie) (3):
+      irqchip/aclint-sswi: Use generic probe for the XuanTie C9XX variant
+      dt-bindings: interrupt-controller: Add csky,c900-aclint-sswi compatible
+      irqchip/aclint-sswi: Add csky,c900-aclint-sswi support
 
-> diff --git a/drivers/clk/mediatek/clk-mtk.c b/drivers/clk/mediatek/clk-mt=
-k.c
-> index ab1adcb0085ff..604d3a7d21b00 100644
-> --- a/drivers/clk/mediatek/clk-mtk.c
-> +++ b/drivers/clk/mediatek/clk-mtk.c
-> @@ -612,8 +612,7 @@ static int __mtk_clk_simple_probe(struct platform_dev=
-ice *pdev,
->  	}
-> =20
->  	if (mcd->populate_children) {
-> -		r =3D of_platform_populate(pdev->dev.of_node, NULL, NULL,
-> -					 &pdev->dev);
-> +		r =3D of_platform_populate(node, NULL, NULL, &pdev->dev);
->  		if (r) {
->  			of_platform_depopulate(&pdev->dev);
->  			goto unregister_provider;
+ .../thead,c900-aclint-sswi.yaml                    |  4 ++-
+ drivers/irqchip/irq-aclint-sswi.c                  | 32 ++--------------------
+ 2 files changed, 5 insertions(+), 31 deletions(-)
+---
+base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+change-id: 20261129-sswi-643f81d4ea01
 
-[Severity: Medium]
-When probed via mtk_clk_pdev_probe(), does of_platform_depopulate(&pdev->de=
-v)
-here and in __mtk_clk_simple_remove() become a no-op and leak the populated
-child platform devices?
+Best regards,
+--  
+GUO Ren (XuanTie) <guoren@kernel.org>
 
-of_platform_populate() sets OF_POPULATED_BUS on node
-(pdev->dev.parent->of_node) while parenting the child devices to &pdev->dev,
-where pdev->dev.of_node is NULL:
-
-drivers/of/platform.c:of_platform_depopulate() {
-	if (parent->of_node && of_node_check_flag(parent->of_node, OF_POPULATED_BU=
-S)) {
-		device_for_each_child_reverse(parent, NULL, of_platform_device_destroy);
-		of_node_clear_flag(parent->of_node, OF_POPULATED_BUS);
-	}
-}
-
-Because pdev->dev.of_node is NULL, of_platform_depopulate(&pdev->dev) retur=
-ns
-without destroying the child devices or clearing OF_POPULATED and
-OF_POPULATED_BUS.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129014745.3375=
-923-1-akkun11.open@gmail.com?part=3D4
