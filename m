@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795916924;
-	b=qJhzYppSZ/9dxGiCOcFLBrs9VBZg97cxZ+jbriZSEwZWbVggVbJ5fYeDHAXDPJuq+5q8
-	 atCNhbh+JigTxL246hCTH/Hx9W8MY6lhmtky+rlCo43jPDQU3DmqvC1tFW5Vr8zgykMY4
-	 KO9bZFo+hkUyq+U9tQE6Bag49o6vn2Dd0MEhYkWe/f3ZBqA4k/rf1Uh/HRzqkHzX+FZd5
-	 DutCmrJcnjAqs7GPRxBLr5s1j7AEs3cvilrFDEqjOgIG2Fu6nskgNqci7yYsNQD4NMjkA
-	 jqWQ/TYlFulptFJ/gkUeQca7gkTVSBN2VEOKC5hw2adykM4Kr/0RCW6dE0BkDrh+jsw==
+	t=1795916927;
+	b=vG31iyQIFCywX5xd+MZWELbbHtf3hAiwdBbD7ZHw8CeiIq9X9gK2EifQGBArUOGiP4Xo
+	 gwRclNQga1C8D/FBbqXA+XTkTLDLzO/M/ceILZ+ovtikUuwkhlSOT1gi7DFAV3ifYAt8K
+	 Td5oGkidqsRtWXeGh2OiOTeMPJyoFmdEUAB5Qpiue45D7IR87qHxYm2tuZRoUVo776tlw
+	 8S7z3euUKrTUZ4FvUyqGP0iFLsXEiwm8wB73p++NY0fqrCvkcc8ScOO8y0pPXlWUsNSga
+	 i/aCy5zP1TZ3pX3tvD3rvrSVPKwV7A/BQicHUVVNOZAz153xmgtRnQ2ZwmvlryDeOlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795916924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795916927;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Jomb7zFmZWlOAxYzNUZ73QbN/cN4GQslQqTx9eDucEY=;
-	b=LU36LnW8yN6eXIy+UDn6K+D9AJ01SJ95Xjb8Q3qeJAtV2DHQ42VjzsHSdtECDQpaMigO
-	 DdK7qLHWxdKw7NlJyZT2cMh04+b+6iZV95gNrrDQ5yLG0ZJBB4kg0bdnsmHbzZpP4LVLg
-	 +HHRzZS5FTQPtRT6Jr9on+e4d5KqxT9RtWAzgBA6Eq4+H0J1XKPhvxh1cfLbWvFoUMxAo
-	 HGytb8BOz4OyBD8vscf0A4H6ZlgPrkfq8d0dCUcBjcXV+tcvun1Xd8Rq5ANOLYCXtTA39
-	 IJLCQYPDrc/IBBlV4LC1/xJTa6IdUFl5YJZ7Xh99/RarkJkykfQXjFX044l6u/919Mw==
+	bh=/1whsI6bqQYG1r56GnK/W8+6juPf8VKKwKRD0SrozN8=;
+	b=ng8G8weoWs8I66AjA9KYDGUxlMvS2G99VXOoSFxNwKghxoFgLozitg6vHbSWDKN3DRFd
+	 2eW34gbwFPxplvuDr81NR5KQjXFvyHD2cH1m1soaYtwmeU63bb7i8PtuHTqNai/r8gMRo
+	 K9boFheVV4cHaqlKL2jfjASisf/PAb4BFasHJxv5A0zw0+quJ7Luhbt7cSqeFBbWYBpNl
+	 IanauuEt8SG16z2TVu/WPPpbjVpUFVrhk4UWWFgEeTaFAsSbLa85KO19SPPsf+4RgS66Y
+	 hENI3i9gZkAuoglGRYlWRA3xbbva1nB5BR2MbenocXNNOOmjZpd/giIbmrTs2GhS5qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E9Fia1LU;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wL8Je2hp;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC04606A333
-	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 01:48:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDC04606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7560F606A329
+	for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 01:48:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7560F606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E9Fia1LU
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38692f62b22so13295001eec.0
-        for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 17:48:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wL8Je2hp
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3282db206d3so8728069eec.0
+        for <devicetree@vger.kernel.org>; Sat, 28 Nov 2026 17:48:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795916923; x=1796521723; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795916926; x=1796521726; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Jomb7zFmZWlOAxYzNUZ73QbN/cN4GQslQqTx9eDucEY=;
-        b=E9Fia1LUXKi0lF8MuuRR6nuCsvc2UQ3bXrdQ26TlG3RkPa6win9rNghP2KnorrTASD
-         2xcW3hspiQHlUbyex5ZOrk7v79j8cLG6Ibebckr6rQEuNAaN9YyyPx4NIBYvyejRr0Za
-         fgCvZ9iX+owBUzaYmwG2ls9AD8bBhXPA0qbdBaVy+fGlgX8Q/FldHxqbpw1tW8vMFIC0
-         Xg5qRl+r1Glxfus3luF90Oml7JeKQrruDkkCuN4KEhYA4Lub7mQjYfXsvmYTy8fuCuBL
-         3vZm9MM0BebMNq/Xq2kDfy3xAGWveWayM68IpEVIpxs8dfEHMQqj6oWSf7WZvxW18UJC
-         Qwiw==
+        bh=/1whsI6bqQYG1r56GnK/W8+6juPf8VKKwKRD0SrozN8=;
+        b=wL8Je2hpVT/+5nRxoKye0E3XEMx8ZILhScWR4z7TyAuWu29Z3/XAaV5SRsipqhLBXN
+         UOn7/wegsAykKL+k9ILrkZSONkfu9N+PI3jTfRbzqHVbVXpUvgJTYqH3kZNDUJfWfYvP
+         2V2P+kSvAJdGf1lmr2i7MVF0iw5bKKOWWXiuIHsUcbwRVzrlMAG0MSY24UKOP8vN88XE
+         MLFbb6vqGxqBb/h2eWhOrI9DFnLprK/o/nSLDRJW/9Y4FGqbjly5ybQ0cEYALziBWCsT
+         dlREA46eXU4X2PfavmWxsC0LCx6OdfcjzFdYCC96DT0jPF+Pl1wjNp2kB6qJMeTtfxDL
+         S0RA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795916923; x=1796521723;
+        d=1e100.net; s=20260707; t=1795916926; x=1796521726;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Jomb7zFmZWlOAxYzNUZ73QbN/cN4GQslQqTx9eDucEY=;
-        b=bZ+6kcsEQ/ogc2Wpzpv+Zj0pJIGYISqey8KFOCpKpG4uQiecHgzBseCtEckQlPbva3
-         1EH7SxVDC7yXKKFV4otc34cZh75BfP8fniHMBNnVlwjYioO4UmEd+fPTcJ5kDp+VEJa6
-         F2XKi3u/1ijDqicFdWMPkU1WYoCfGBFZfRf2dlmREDTc5PhucQRzll7mLkxbdTuQxvIj
-         mAkNEqOAI8TWWBDvPQT2VQDtS/sCXWCZKzj2Jy7VxAvwnGgvy0KTd8Syfan853V2jigQ
-         UWvzclT7TXUQnOO8ut2pxjCGwzPg33rXO8ClMiZ6qL9YNQ11j227IIZcKWsgTMADOVMO
-         kz7A==
-X-Forwarded-Encrypted: i=1; AL+hErHElJ/YyzbngY7IoQpISv5vfWIypHq8G0vn/sl/896OZiFimnv/x/zUiVklAR5IYBUovXTjXhtfwyVl@vger.kernel.org
-X-Gm-Message-State: APuU4Z/jmDlE2gUKVzR7+CJfBjVQSxc93P/8/uana7jOOVkMJej2mWGP
-	+jGHBtKvPR2MujdSKffXzF52+P0Xfbl07Oomn5rvnsG/nOQghO5IzC+3
-X-Gm-Gg: AZFdTZfmPNFSr6FgXTiE6C9QIYd9xVTTWPH+dVBIVhWp3bJ9EMsUpGfr+Nswz60EO5C
-	PimJWT4bu9qH5ctxnTkHdgl7ojCB8T5yIgAeYIOfUhINqmmS0x85F+XW2gx+cSL49UlGgx8Y3Ua
-	uasMPqCHiBl9ETIA7C9oSjyEfj+Jw56BwWKYJWM/W5zRUANCJaaAjWGpksWZYXrnZheofjhWv3o
-	DRCGS+sXajhI+EEt1QI0tl/JebpI8r1f8kYjMjTY4FveiLMWhMcAcO4gwYub5AedCb5v6r10X2p
-	zl+oWxHZOEwBResGFeIZNAG8jLS0R+trdiAeE94bdYmjloGVIvZrj0/p4L8cWRQQGrvNnS7KCaF
-	DKCvCAiA8O8PLDqRoLPNUccuqToBDgvWMgeJuZ7ta9A0j6K0OPSXZcI8B0nAx2UmBN70/RHexOo
-	GXHES5xwZ0Ijq1UsNQyVC008rDsKdrB0CNE2blpQchXfSP4sefsUNgMce33dGAF9kM1K8RnFTct
-	EYOMA5lXGtK87Tm+90yA6CSqDE5UWd2YxwRLPTky4bm3F+DVZN1Oivzkgw7zNNWHj4vRyxgRqDk
-	1fHBwvDCr/JIDSXa+nR4RoEalpoyOXiQcfu0VTg4uZGoo2AjdTuYsbGulHWd4zU=
-X-Received: by 2002:a05:693c:61cc:b0:386:98bf:c6c1 with SMTP id 5a478bee46e88-38698bfddfemr27288083eec.26.1795916922979;
-        Sat, 28 Nov 2026 17:48:42 -0800 (PST)
+        bh=/1whsI6bqQYG1r56GnK/W8+6juPf8VKKwKRD0SrozN8=;
+        b=B/BfuAJ1PqgdJBOGrX4Y9zvFafQHeUVj6eZAIOfYH29+nAvL95voQcHZAYCOsNXoxc
+         rZ39ILwqaZDpxXmjY6BRtMpmr8RhrqLrMsG7KAZKa9YhA2lulDogr4dY+Co1q87zHYqN
+         qLQ7T08aZCdZlUqiefAqhuwFm0lrd6vT6DxF+RUXxr+VMsnwTlhfJFs46jaOrRHDaOH7
+         8AesLdASMfByxJjv7oK5z+BXWG95k60bj1sR4AfMecAaSsxO1OhpiiluJu/fgNjAzu7V
+         HHYA016W2TIwVN0DlUwwdsbhn98EghbXOAc1Mz9gfRZgwNyaLRhZBGqG4SO4Yj7kJaq2
+         /xhw==
+X-Forwarded-Encrypted: i=1; AL+hErH3HkZzQnW9ZGZpjLT2Sn0r3HQwD5ABTRuBxG6hSbxSPX0RGjt6NE+z1PCDHkswoA2ietTWkSi3VKHf@vger.kernel.org
+X-Gm-Message-State: APuU4Z9RlugLKKqcspWVXocTW+4MmF8aFyBwj2DEObJ6oHRdNAhwIJt4
+	qsmSb2l2Plh58P4ku7InkOco2T7ujWH8hBvXQ35dRgBT8upqwnnDIOC4
+X-Gm-Gg: AZFdTZdKfmeBtsljhAzhPNU9nSZPk71Ivg9tHBCjo0HJbtp+X3x6AybmFwLnaWxRDgh
+	OfXTO0TWeZBilTW3zli+/9Dac4DjzdqgBXG9q2SaNIl+mujuRgKgN7qgai3/aBxRyKZTPPhGgNe
+	nNMui2rKYbPWiYplcq03V+XEbVvl8QXBex9t5cG+6XZ3NBBbQzcN2O3UYJ2K8dBl30DqHIyRKPu
+	d5xaPrYUFne3H2FfhfDRdujqZo86+Wv9t4unv7YbN9G6KeQO5QzbgKzwkeyZIBUlAWRneFHRPn5
+	NFMEfpDHNX2aVOl/AjwN8tRHTZynKg5ETDGcmDM0ilZeOq5X1I0Emx7hPhlmYYkF14xSW5q4435
+	nJ6G5ebJi0cPYa+oJ0M+nFMOb/kLNM1u/oVS+LKWnxNbEZvsiVBtqAl0Oisrh1kVMCfGEFJhZkw
+	YtKWGPEbdT6tIfOHkrZuKTvfYfwTQez7dn9Aor2mJd1XhX9pXdHCYC7JWvu9DQoT22I205Qf3r3
+	xnJtbGGxryHixCD0Vx/29I7GvXyRXGsfWlNe7RY3j5YcT4WYbfoJ1W8342+tbptPlK0C3M2D6dI
+	GXiuw5mMMURBBBmkKoS5hIb7WqTlrv6JETFFSblnEA==
+X-Received: by 2002:a05:693c:8951:10b0:386:b4a1:d92a with SMTP id 5a478bee46e88-386b4a1daa3mr19167968eec.1.1795916925739;
+        Sat, 28 Nov 2026 17:48:45 -0800 (PST)
 Received: from buffalo-ssd.taila54753.ts.net ([2a09:bac1:3b40:a18::2ff:66])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm107620417eec.11.2026.11.28.17.48.40
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm107620417eec.11.2026.11.28.17.48.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 17:48:42 -0800 (PST)
+        Sat, 28 Nov 2026 17:48:45 -0800 (PST)
 From: Akari Tsuyukusa <akkun11.open@gmail.com>
 To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
 	Stephen Boyd <sboyd@kernel.org>,
@@ -95,9 +95,9 @@ Cc: Akari Tsuyukusa <akkun11.open@gmail.com>,
 	linux-kernel@vger.kernel.org (open list:ARM/Mediatek SoC support),
 	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Mediatek SoC support),
 	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS)
-Subject: [PATCH linux-next 23/33] dt-bindings: clock: mt7988: Drop unused _NR macros
-Date: Sun, 29 Nov 2026 10:47:35 +0900
-Message-ID: <20261129014745.3375923-24-akkun11.open@gmail.com>
+Subject: [PATCH linux-next 24/33] dt-bindings: clock: mt8135: Drop unused _NR macros
+Date: Sun, 29 Nov 2026 10:47:36 +0900
+Message-ID: <20261129014745.3375923-25-akkun11.open@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261129014745.3375923-1-akkun11.open@gmail.com>
 References: <20261129014745.3375923-1-akkun11.open@gmail.com>
@@ -116,47 +116,51 @@ Remove obsolete clock-count macros that are no longer referenced
 by in-tree sources.
 
 Removed definitions:
-- CLK_ETHDMA_NR_CLK
-- CLK_SGMII0_NR_CLK
-- CLK_SGMII1_NR_CLK
-- CLK_ETHWARP_NR_CLK
+- CLK_TOP_NR_CLK
+- CLK_APMIXED_NR_CLK
+- CLK_INFRA_NR_CLK
+- CLK_PERI_NR_CLK
 
 Signed-off-by: Akari Tsuyukusa <akkun11.open@gmail.com>
 ---
- include/dt-bindings/clock/mediatek,mt7988-clk.h | 4 ----
+ include/dt-bindings/clock/mt8135-clk.h | 4 ----
  1 file changed, 4 deletions(-)
 
-diff --git a/include/dt-bindings/clock/mediatek,mt7988-clk.h b/include/dt-bindings/clock/mediatek,mt7988-clk.h
-index 63376e40f14d..5016070a39ba 100644
---- a/include/dt-bindings/clock/mediatek,mt7988-clk.h
-+++ b/include/dt-bindings/clock/mediatek,mt7988-clk.h
-@@ -252,26 +252,22 @@
- #define CLK_ETHDMA_GP3_EN			6
- #define CLK_ETHDMA_ESW_EN			7
- #define CLK_ETHDMA_CRYPT0_EN			8
--#define CLK_ETHDMA_NR_CLK			9
+diff --git a/include/dt-bindings/clock/mt8135-clk.h b/include/dt-bindings/clock/mt8135-clk.h
+index dad8365a4da3..0693bd0a56d0 100644
+--- a/include/dt-bindings/clock/mt8135-clk.h
++++ b/include/dt-bindings/clock/mt8135-clk.h
+@@ -101,7 +101,6 @@
+ #define CLK_TOP_CCI_SEL			90
+ #define CLK_TOP_APLL_SEL		91
+ #define CLK_TOP_HDMIPLL_SEL		92
+-#define CLK_TOP_NR_CLK			93
  
- /* SGMIISYS_0 */
+ /* APMIXED_SYS */
  
- #define CLK_SGM0_TX_EN				0
- #define CLK_SGM0_RX_EN				1
--#define CLK_SGMII0_NR_CLK			2
+@@ -115,7 +114,6 @@
+ #define CLK_APMIXED_LVDSPLL		8
+ #define CLK_APMIXED_AUDPLL		9
+ #define CLK_APMIXED_VDECPLL		10
+-#define CLK_APMIXED_NR_CLK		11
  
- /* SGMIISYS_1 */
+ /* INFRA_SYS */
  
- #define CLK_SGM1_TX_EN				0
- #define CLK_SGM1_RX_EN				1
--#define CLK_SGMII1_NR_CLK			2
+@@ -132,7 +130,6 @@
+ #define CLK_INFRA_MFG_BUS		11
+ #define CLK_INFRA_SMI			12
+ #define CLK_INFRA_DBGCLK		13
+-#define CLK_INFRA_NR_CLK		14
  
- /* ETHWARP */
+ /* PERI_SYS */
  
- #define CLK_ETHWARP_WOCPU2_EN			0
- #define CLK_ETHWARP_WOCPU1_EN			1
- #define CLK_ETHWARP_WOCPU0_EN			2
--#define CLK_ETHWARP_NR_CLK			3
+@@ -181,6 +178,5 @@
+ #define CLK_PERI_UART1_SEL		43
+ #define CLK_PERI_UART2_SEL		44
+ #define CLK_PERI_UART3_SEL		45
+-#define CLK_PERI_NR_CLK			46
  
- /* XFIPLL */
- #define CLK_XFIPLL_PLL				0
+ #endif /* _DT_BINDINGS_CLK_MT8135_H */
 -- 
 2.56.0
 
