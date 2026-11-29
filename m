@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795940302;
-	b=JAUfT2FB0enLeB3r+GSevkbomVWyobTg4RFbkbFScX003Y3PrEg4MSRYQOG4CkIxsp4K
-	 ikCx5sSzKXcBFi7QoKHcVIOZaQLnY/bUjOX1Gbq5Ii5pVmDLpfeM+6fQl6b9GkL2wI47U
-	 n73HfhFDHik6uNoVJKa5EDKwNQ3/10uafM/S4YJp822tAf++EE38fh274NH4O+bDcOaVH
-	 uYIhbNVq89KxTu4VHhNKiiBX8QT9PrdX8WxHe4ws4HoIudAiPu5benr/XDFAeyNQdVAc+
-	 N4JgAzxop8n83GhOSiw/lHr7/3vCyYR/ia44vVcXycE5CCwS3mGy9Tq4QINm5mS3HoQ==
+	t=1795940506;
+	b=z9fJ72vVlQivYGzeOW8JN9EtmOWj1UcLA7WzaA8ewjo9ZXDB8Pfleyltcq5k8xUhmCsC
+	 WdNzWaVu3L81K4AMk68uiHV/QKZxwzBkmy/X4bb4L8qauDZO7AsatQpfWauOWIjmILicv
+	 +rxpUFiW5gEK0o/IvHW2ER29n8WMMYRt2L0/T8OFg0Aeqrs9Z1v5vvgGOjDvXOlVGXdX2
+	 AXNUFYahYMJhutsFHkX6h/eI/8427hIyHszhdKwNsrYpfzHSVD8Udp+zK4jiR4err20mB
+	 wIXRhVMUftvunqz1NTsQ1YJG19iMcyUCKTzEbfEUFupOu67+hVHRlWYQX3KwS60LnIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795940302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795940506;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=UrJ5fx8k9WbVLz+Punv1CanowUnRXZB8W5VfmZd9wxc=;
-	b=AQKBhfkfxvOa14wuxx5BKYbrbgGDLC2MenO9RXQ5toSk0jkvlwWxK/YBs2jH7ojWnBJC
-	 7E6/0/tgl48OureW3hcGX5yvMKfyvIWnA9WbVElurfJYr3h/tOXztmAaI7KcnPLP6Sks6
-	 Y+3InjzqXZp3DlRbgGjroAiAbBNRPXDnc2b4THGAkL1Ajd2LX8eGFoD59hhfFNIn952RI
-	 EC5Z3ZymOCyUho9dnM+uG6JdIIpPSi/Pir2GK4RltrXMNcKxsfGe4h+1BgeB5bx/QzHYb
-	 cHZdhq/HX0cUQdPA8hpDZKJoUPsLpgNzkAdJcWquBfV5rjtzgsqr16Z8eltwsSepzww==
+	bh=V8EbwZyTls8Oi9/yykS5nOHHNk3Sp2h3czeoVYCOr+k=;
+	b=aHRqzQOEWTx8CLoiFpLJt21RddZtRdXnzD97JlZbyWN077n1YEZw8/GWHbn1AEeFFtIP
+	 GAY/4a5XX0abX0pd2WB/CrBOl0ZLKTeSvHEhrdPbP5AFuvmWki83N3I32Vduzy8/YjZtC
+	 3AMe3V+8MXiEMg0sWWujFYswrI0lZbmazKTfjHZu4lZQeZKHr4u2k+gVjO6xOO/atbDuQ
+	 YYAmxIznUYSTpnVRuK1WBhnL6jrHXTP2IGzKh2oz0xV6ZRGWjRwQsDOOggoR2qkHMI03Z
+	 bFS8CUNd40zaAE1+/Y2dHBxhkSDk4BzsoUbgTzfbtUapnq143oM53O5vF2qwy4lZkNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECeXzZdV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvc5i809;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38253606A31C;
-	Sun, 29 Nov 2026 08:18:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B110606A31C;
+	Sun, 29 Nov 2026 08:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECeXzZdV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6D81F00896;
-	Sun, 29 Nov 2026 08:18:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvc5i809
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C54211F00896;
+	Sun, 29 Nov 2026 08:21:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795940301;
-	bh=UrJ5fx8k9WbVLz+Punv1CanowUnRXZB8W5VfmZd9wxc=;
+	s=k20260515; t=1795940506;
+	bh=V8EbwZyTls8Oi9/yykS5nOHHNk3Sp2h3czeoVYCOr+k=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ECeXzZdV2nAbb++AMRrHvCU2rKfzu+Lglitesx8Z2ZcJPmGY+m1+NuSAEGqoBdbUY
-	 zDQzGZgRkO1jSYan10E5kYpWZQBA66Ih/0t5UNVDt8Xx44pOP5ZzAjFp20dbiw4xHR
-	 A2BZ0GwsY6pRuME3Acz9fG0Qidii/AkiXAqKdFBFD0uLXyAlkdJCaYvBBb1roN333e
-	 /GfEzl4xFz7kQGc4fBVK4vHtZZFY/FPFGOXQTvSanDlWKDXwap1c9Ir6v5uM/I00Qx
-	 +fRruupqFE1lpNOl8lg6ZAaLPRXbSFt8lJ5chheTcJ+bTrV5lraiIAhHqSB2p/IzlH
-	 LBPPP/PU6b6tg==
-Message-ID: <9e53464b-b473-42d2-b3c9-b05254c69bce@kernel.org>
-Date: Sun, 29 Nov 2026 09:18:08 +0100
+	b=nvc5i809L/0duZSJdcLu61GpB8mwq+OGlMCtV6MJoWF50brNLsDSgdZoPfxwXGkSI
+	 e3OBCpKwPUjH0+2HDrm5dSMaCB3360tCv3VMWdlr+Nks1IG4Eo4OgcKE/zsqOiR1E9
+	 Ta6MRj5cvrMxEulv7a+ZxPyXm2wmNphECbkDBJEIfkBcz7caprL3F4MZAEp7xiV0yP
+	 tyC/C9V7wVu17xnGbk1jzxNqFF6oj5BXcJe6DIawN+KTK5o00YblAJYw50w6KT0Uc9
+	 Ezl1mQQ7Bv6yQcCmcy8MOxowpF79T5/546s61QBJ+SJ7wqEsn2H57MCNPDxh/tcG0C
+	 gCix4qM0seccw==
+Message-ID: <ff2d08c5-a39a-436f-b079-85e1f918f84e@kernel.org>
+Date: Sun, 29 Nov 2026 09:21:39 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,35 +52,22 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] arm64: dts: qcom: msm8916: Disable disconnected
- DSI
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Rob Clark
- <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Krishna Manikandan <quic_mkrishn@quicinc.com>,
- Luca Weiss <luca.weiss@fairphone.com>,
- Del Regno <angelogioacchino.delregno@somainline.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
- Mahadevan <quic_mahap@quicinc.com>, Richard Acayan
- <mailingradian@gmail.com>, Danila Tikhonov <danila@mainlining.org>,
- Robert Foss <rfoss@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org
-References: <20261111-display-msm-of-graph-v2-0-fdf8fd97f49d@oss.qualcomm.com>
- <20261111-display-msm-of-graph-v2-1-fdf8fd97f49d@oss.qualcomm.com>
- <0a37b7e2-2489-4d9e-9ba0-f5545f962ab1@oss.qualcomm.com>
+Subject: Re: [PATCH v5 1/3] dt-bindings: edac: Add Xilinx XilSEM
+To: "Veggalam, Rama Devi" <rama.devi.veggalam@amd.com>
+Cc: "bp@alien8.de" <bp@alien8.de>, "tony.luck@intel.com"
+ <tony.luck@intel.com>, "Simek, Michal" <michal.simek@amd.com>,
+ "robh@kernel.org" <robh@kernel.org>, "krzk+dt@kernel.org"
+ <krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "linux-edac@vger.kernel.org" <linux-edac@vger.kernel.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+ "james.morse@arm.com" <james.morse@arm.com>,
+ "mchehab@kernel.org" <mchehab@kernel.org>, "rric@kernel.org"
+ <rric@kernel.org>, "git (AMD-Xilinx)" <git@amd.com>
+References: <1795313124-2138932-1-git-send-email-rama.devi.veggalam@amd.com>
+ <1795313124-2138932-2-git-send-email-rama.devi.veggalam@amd.com>
+ <20261122-devout-ant-of-tact-31896b@quoll>
+ <SJ2PR12MB81365438AEB5464EF8D2B9E4CE412@SJ2PR12MB8136.namprd12.prod.outlook.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -126,25 +113,24 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <0a37b7e2-2489-4d9e-9ba0-f5545f962ab1@oss.qualcomm.com>
+In-Reply-To: <SJ2PR12MB81365438AEB5464EF8D2B9E4CE412@SJ2PR12MB8136.namprd12.prod.outlook.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 27/11/2026 15:27, Konrad Dybcio wrote:
-> On 11/11/26 6:45 PM, Krzysztof Kozlowski wrote:
->> MDSS DSI and DSI PHY is useless, when nothing is attached (no panel
->> description in DTS), thus should be disabled in DTS.  Linux MSM DRM
->> drivers will also fail the probe.
+On 27/11/2026 08:01, Veggalam, Rama Devi wrote:
+>> Odd, you need to explain the reasons for deviating from the rules.
+> [Rama]: The node describes the XilSEM region in the PLM
+> run-time configuration area, which has the same register layout on
+> Versal and Versal NET. The only difference, the firmware event IDs, is
+> selected by the driver at run time, not from the devicetree.
+> So, I used one compatible. If you prefer SoC-specific compatibles, I can use
+> xlnx,versal-xilsem and xlnx,versal-net-xilsem. Please suggest.
+> I will add these in the next version.
 >>
->> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
->> ---
-> 
-> It's not useless in the way that the hardware could still be cleanly
-> shut down (which the driver could be made to do), since even a device
-> without a display may have the bootloader initializing parts of mdss
 
-But drivers don't do it now, do they? I think they fail on missing
-endpoints for panel?
+The rule is SoC specific compatibles, see writing bindings. If you want
+to deviate from the rule, you need proper reason. Lack of difference in
+interface is not really a reason or at least feels heavily incomplete one.
 
 Best regards,
 Krzysztof
