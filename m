@@ -1,59 +1,32 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795960868;
-	b=dGdSdwqfRmbHEhFTMJObifZm+3t5I7Z6qBnShdAA8KJvq9u8dO6muc8Zfv6c2zRaMe0j
-	 HStiGQoCqnBRErmLa0RJvTNb2OZT+YIf+B4ptXxDffAJBJ+Lezs41XvRjRTjivc6OMWX1
-	 3CH+PHep1CeN/pjLRqyEvTVfCTnaNezptNb7/DU4xGLEt5GkIIXmvp2xWP3ZNHzEcbHhK
-	 fULkopcCSgzLF0cyPz0IakrJ7zbUJnHSfulq3qR33WoDN2vDL2XhSUXoS6U1KuY6n+4Wu
-	 8f25oBhMWOs/3EuO5SfNIXlzEPeihGv4+LwJ6w5cTbGYcCnZYwExI3WYyX5xlcGxblA==
+	t=1795961154;
+	b=TvNm1oUdub7j4/W+tdgLHOl4LB10hYZWKzOp/ZvY4EkgXVBcuRa95jfYHAH3peFOSMN4
+	 bik3uAi+H+QNKv70XM7r27CwycZkjmjNpeWrMrQg8OAj4hFPJl4rMTRIf3G1Q2x/Ugm8U
+	 Aot7YQ1XVKHB9WfcdLSyqr3PbkQFjr+nIcrK2m4ulRVBvqRg8ydNEGRTkddKqh9vJ4xfL
+	 GQjC4/TaqYKB3ipqegc452MsIuuzENnvPPQO1hrj5icoEkCUJP0zIeQN4ULfGWNDAXPz7
+	 UGxVAdioTMrvb+SAOBfzAUFQIHBW4bVqKuFy80GJRSmSnkEX87/ckmaSDpcbIVl71kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795960868;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zXHA9qiwtPTshYQ6lck0V6gznRTimxM6Zt1bqwoTO28=;
-	b=hOfpf3W1A0JbT4ogghZbzckaLipb5fASm8meAjuVHSMcHnpw7Qd28rS1Vizk+ee9pgTK
-	 XY6NO0PL8kdbYYVcSbMuthszrf1wo5ejc8oS1aWCgrNRLlQSNjxAR0J4/ht3hxPRxRL/x
-	 5IQnttG08HKVnzqZFN4WWmy3qXo+9OBB0KVjEgDx50L+L0sGe4uoxp7l74TduqqgaFwrJ
-	 de4Fizb+ARXlOm+d+H6SWS1o1PR0SZTaGXydT28R6R4+K8me6Zq05NkvaCQMVhoDCrCYv
-	 GDQeIDuvuRNfyxy0h8jjRg7UV++jNriE2ENcx14JgQFfkR+SxK53v1pxdY7jnEcBC0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795961154;
+	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
+	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=r/8SKC3QXpPnBJ/Sui4pJj2HoYZCLUVK5NxQDqu+tJk=;
+	b=tkjwoG7a5PZFVexlhKHTbYeCZ3xSWWF4CocPJBsuSw6I+ZEMUS7DIpameveKo19GPfrC
+	 EKn1ncDEsApDtwicbJj1vg8ni4IuQNDJuFpgL6n6tCSlDtZPPDRUHOphWLE7aBpHg6C4k
+	 jEZ9/MEGH3hcihwi7O9xilrecda8AAJBDTPBCQTmI7BCuxN4TJPJgFev59A1B1W1XmAeo
+	 4yozGU71ZFrsdqeCvh3ycCO8qrLK1B93wK6NZ13fnrYqoxEyz/tfOS2SuocSsV77gE4Du
+	 vm24BOoT6qJzhMoRwvC7EWE06kD5PpjdzPc7O7r8bMxXvEwMlR1TnYu/zJ1h+OY3YSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWRF2s0f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63654606A31C;
-	Sun, 29 Nov 2026 14:01:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWRF2s0f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 703461F00896;
-	Sun, 29 Nov 2026 14:01:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795960867;
-	bh=zXHA9qiwtPTshYQ6lck0V6gznRTimxM6Zt1bqwoTO28=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WWRF2s0fRMEPoR47EKy+Y1fUBWRUBHx34FJOxitSUaifffGTDLO/Pnvovlh0h27TT
-	 SjAncHBHj6dOVFfqrhPWBJ+cTLXO8OuDqyJ2QvWmvvFs3+8n6yqFGzjYYYnrjyLGAq
-	 cb8e9brbv67r1qcy2x8lqINOLNhy5X/G8drJyVWmzX9GZt01EN9JNDTeeChxYCXUuC
-	 ro/fJz1ODNcBHXW+zHl5MuggwCFKn2bYfw/CvnqZHL4PXJ3I5y7vqOeQJwxowg+ZLN
-	 awlfsOtPEQkn3GRXqn4+LVjsQIPYyFRpGkQatJk65I0Px8WdSKigR614flX9tERyCU
-	 zhPXTI91icAUw==
-Message-ID: <sashiko-outbox-239670@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH can-next v1 1/3] dt-bindings: can: flexcan: document the
- SpacemiT K1 controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Liu Changjie" <liucj1228@outlook.com>
-Cc: linux-can@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, "Marc
- Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
- Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <CH5PR19MB99715661A6B795896AA15DFBD8AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
-References: <20261129-k1-can0-v1-0-liucj1228@outlook.com>
- <CH5PR19MB99715661A6B795896AA15DFBD8AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 14:01:06 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5AF606A31C;
+	Sun, 29 Nov 2026 14:05:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 442461F000C1;
+	Sun, 29 Nov 2026 14:05:48 +0000 (UTC)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,50 +35,116 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v5 2/2] PCI: rockchip-host: Make the PERST# inactive
+ delay configurable
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: =?utf-8?q?Enrique_Hern=C3=A1ndez_Bello?= <ehbello@gmail.com>
+Cc: shawn.lin@rock-chips.com, lpieralisi@kernel.org, kwilczynski@kernel.org, 
+ mani@kernel.org, bhelgaas@google.com, robh@kernel.org, krzk+dt@kernel.org, 
+ conor+dt@kernel.org, heiko@sntech.de, dlemoal@kernel.org, iav@iav.lv, 
+ devicetree@vger.kernel.org, linux-pci@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261104215848.2087944-3-ehbello@gmail.com>
+References: <20261104215848.2087944-1-ehbello@gmail.com>
+ <20261104215848.2087944-3-ehbello@gmail.com>
+Date: Sun, 29 Nov 2026 19:35:45 +0530
+Message-Id: <179596114526.2288.5995800864070065544.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3991;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=d6YSChAbznMno5lFiMHTarq+6pauJNlHzy0A/D8cGVo=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDDE8rVpryXEdPORl299LL8YgtiOf0aL81Av2+
+ cf6DRvb5fGJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCawwxPAAKCRBVnxHm/pHO
+ 9dg4B/wLSwe7Sr6bmGoId3HkjHWWko0Jm18OYv6FuAbH54zANC+SW55eYguoawzZbnZiyEFH7VU
+ SGjDwA4BTJGeq7eV+yk4IdLHuRyA4dhSVjEkjbFb9WoXIP1q0aLF+/ddF+/VnpEp9rYR6NedrXE
+ fWO54tfU9v8tUhNpUQlH2TAF9+cCQmBj7dne6BbxFgYIzeHDuNXXMI/CvcUc7HHiCQUuhaSF6W6
+ JNPjo9b3E0hAW289rkSN9RzpJKCJxPJ3ZK/eRs5sW+CVLDQyN/M9gh+Cwq+QEBFJw6EaPk51cyn
+ zRzZteCLhhmzlPF0gOXk87RcmcDf3yjflKEGDYCMJG9Q14qO
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: can: flexcan: required property order mismatch for
-  K1
---
+On 2026-11-04 21:58 +0000, Enrique Hernández Bello wrote:
+> rockchip_pcie_host_init_port() waits T_PVPERL, 100 ms, before releasing
+> PERST#. The GPIO is acquired with GPIOD_OUT_LOW early in probe, so PERST#
+> is already asserted when that wait starts, and the wait therefore sets the
+> reset pulse width as well.
+> 
+> That suits a board which powers the slot at the moment it asserts PERST#,
+> but endpoints do not agree on what they want. On a ROCK Pi 4C carrying a
+> JMB585 SATA controller, a pulse that long stops the endpoint answering
+> configuration reads at all. Measured on that board with a single kernel and
+> two module parameters, one sleeping before the GPIO is acquired and one in
+> place of the wait, timing the pulse with a ktime delta across the two
+> gpiod_set_value() calls:
+> 
+>   pre (ms)  post (ms)  pulse      trials  enumerated
+>   0         0          1-11 ms    5       5
+>   0         10         ~18 ms     3       3
+>   0         15         24-47 ms   4       4
+>   0         20         ~28 ms     3       1
+>   0         100        ~108 ms    4       0
+>   200       0          6-11 ms    5       5
+>   200       100        ~108 ms    1       0
+> 
+> Delaying the assertion changes nothing, while widening the pulse decides
+> everything. The slot supply on this board is regulator-always-on, so power
+> had been valid for seconds in every row above, the failing ones included.
+> 
+> Rather than change the delay for every board, read it from the device tree,
+> reusing the property names the Rockchip vendor driver already carries for
+> the dwc-based controllers in pcie-dw-rockchip.c. The default is unchanged,
+> so a board that describes nothing behaves exactly as before. Whatever the
+> board asks for, PERST# stays asserted for at least the 100 us minimum the
+> specification sets, which covers T_PERST and T_PERST-CLK.
+> 
 
-commit ccefdbfb6523420c66f48631383414c8ba9e7248
-Author: Liu Changjie <liucj1228@outlook.com>
+Sorry for the delay, but I'm still not convinced that what you are describing is
+true. While inspecting the driver, I found out that the driver is starting LTSSM
+before PERST# deassert, which is not common and may cause issue with the
+Endpoint. When PERST# is not deasserted, the device is not obliged to respond to
+any config requests. So it is certainly possible that LTSSM could be getting
+timedout here and the 100ms delay can create an impression that delaying PERST#
+is what causing the failure.
 
-dt-bindings: can: flexcan: document the SpacemiT K1 controller
+So can you try this below diff and see if it fixes the issue?
 
-This commit documents the spacemit,k1-flexcan compatible in the FlexCAN DT
-binding schema, requiring clocks, clock-names, and resets while disallowing
-clock-frequency.
+diff --git a/drivers/pci/controller/pcie-rockchip-host.c b/drivers/pci/controller/pcie-rockchip-host.c
+index 5b071bdc4f90..6482ce075d05 100644
+--- a/drivers/pci/controller/pcie-rockchip-host.c
++++ b/drivers/pci/controller/pcie-rockchip-host.c
+@@ -311,19 +311,19 @@ static int rockchip_pcie_host_init_port(struct rockchip_pcie *rockchip)
+        status |= PCI_EXP_LNKCTL_RCB;
+        rockchip_pcie_write(rockchip, status, PCIE_RC_CONFIG_CR + PCI_EXP_LNKCTL);
 
-> diff --git a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml b=
-/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
-> index f81d56f7c12a5..081237128480a 100644
-> --- a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
-> +++ b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
-[ ... ]
-> @@ -152,6 +156,21 @@ required:
-> =20
->  allOf:
->    - $ref: can-controller.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: spacemit,k1-flexcan
-> +    then:
-> +      properties:
-> +        clock-frequency: false
-> +      required:
-> +        - resets
-> +        - clocks
-> +        - clock-names
+-       /* Enable Gen1 training */
+-       rockchip_pcie_write(rockchip, PCIE_CLIENT_LINK_TRAIN_ENABLE,
+-                           PCIE_CLIENT_CONFIG);
+-
+        msleep(PCIE_T_PVPERL_MS);
+        gpiod_set_value_cansleep(rockchip->perst_gpio, 1);
 
-[Severity: Low]
-Should the required list place clocks and clock-names before resets to
-match the order in the top-level properties section and canonical DT
-schema conventions?
+        msleep(PCIE_RESET_CONFIG_WAIT_MS);
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/CH5PR19MB99715661A6=
-B795896AA15DFBD8AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com?part=3D1
++       /* Enable Gen1 training */
++       rockchip_pcie_write(rockchip, PCIE_CLIENT_LINK_TRAIN_ENABLE,
++                           PCIE_CLIENT_CONFIG);
++
+        /* 500ms timeout value should be enough for Gen1/2 training */
+        err = readl_poll_timeout(rockchip->apb_base + PCIE_CLIENT_BASIC_STATUS1,
+                                 status, PCIE_LINK_UP(status), 20,
+-                                500 * USEC_PER_MSEC);
++                                1000 * USEC_PER_MSEC);
+        if (err) {
+                dev_err(dev, "PCIe link training gen1 timeout!\n");
+                goto err_power_off_phy;
+
+Basically, I just moved the LTSSM start after PERST# deassert and increased the
+status check to 1s as per the spec.
+
+- Mani
+
+
