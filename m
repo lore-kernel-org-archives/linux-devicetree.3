@@ -1,67 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795972589;
-	b=SrIHay2LElNn3yJ8NHZepplf2SBn35FDmtDIExzwQJB7ATkhGIFJ76+e0PjqUMa9oaT0
-	 B+OomoAjKmObNGrO/DSYPiVkmIIdKBx04dQUn/cEXriSyGeQmVumTMhpSftAvfzG3JbJx
-	 eBXCp9/kxXqld/pq5Nm26G5ZKMk1VvzPz62YZxtkKvq2VS5NcdRP2BiLum3md8uk4HXoa
-	 ThP1zgKLN1VMjxp1A0oaOXXKHT8Jjog3yXlA8awm4jzxDWHGgPsPGaBIQLDgz/LSKsOys
-	 zfMT58JF8nJOLRmrNS4x9BIqRZvJO97tsq4JV3FOsZivXcB7Xv5W0T3nxboH0ea0ITQ==
+	t=1795972695;
+	b=Tcy+X3ktO8RqfRxuajuazMECv7kwPQyWQeuliHtn7+dCXj+XWJ/ynYuGDihyN//muTc7
+	 RNVFA6kzAloVbXCtIRf76ZlTHNa5OFErLRym81Fjfw43UbK3ewvIVKPeEtQ3RlR4KTlCO
+	 tsjCRa2kz4rNMpFefdhzlATcmBUcoZ9uk6a/AogC3O1NXM944EOyI/To1X77T/ycDzPVo
+	 +cWRRSTPLy6Y8euvkYcOn/d1bljYtkJ78727XpL9XPl72UikMPtQz1FU6JCpPWmp5SLhE
+	 +1vyr+78iGC15a4p1juIC5NueEDO1S84ceDazPEtt1sFMSVrHMAhuy90q5gkhUo//KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795972589;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=afawuhb5iC6E3aec1Xe6RASZ1RJcYkWgtKKGdXe1p+8=;
-	b=zJDv/u0D5quKuRncyuN+aapRTsTfcV8CkVd6UefiTrvVt6IUC2+CLn4XWzI6Uvahtt82
-	 kAZLEsrq65hWnSf97q0c3N1pLkLh871AN0e+ke04PAI1SbPkPb+cUczF3YMO0eX8qpEFl
-	 PHjitAXE+4fZEPiHsa0b3ubYq0hivzT4chCp/0QK49/kLwnyi8Oxl4NIOlLuwDbmYnUR/
-	 1YFRoLcQGIrtHzAHT2U2dL1VSNEgdRW4LHuZHP5KL0B7P+7Pi1yGjkQAIIdj80++YmS3C
-	 u9paUnoXCp5WkCeyrgDgtmSKQAk7i9ga6VIQFToMaPA1GZ3LklMxjP21Ds6wnWNfL8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795972695;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-MBO-RS-ID:X-MBO-RS-META;
+	bh=tBOghTHdQb2ySIK6p9lOvN9cMu/UX4GcU8qg7a8nW/E=;
+	b=1eGqufBp/pP2W41TC1RK1TYwdA94yy8DFxUGurlfvLWgGFqa+0Qg2edwq4LNqnhDH5uf
+	 /TYjz7j+6zeftKoa/o5Wcy65J2nNsOiKgoZ3LFVPBJr6/ynfkdVu4gosWxDzWlK++Zk3P
+	 ckV+R14ctoaKJub2TxSbeAxQxaLMd9T4Nzl0LBX2X33TsqcSKXGqf3bR7kCYC8jkbOHfa
+	 KdNvkAYbMEDe2VqHyr1kbVz++ae3A52YE8E1euCFT5adK2JTFMxY9ZfsyfRBk9EYWxT7l
+	 ktl3YFwLay7k80LVadMIwbJ/Yfgw6zvj5UkdG4k1QTDWT5GxSbSyAOlQFOa4siMtkBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=m1XuqUWe;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=hY8wVaqc;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D9FC606A325;
-	Sun, 29 Nov 2026 17:16:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D9FC606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF16606A323;
+	Sun, 29 Nov 2026 17:18:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DF16606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=m1XuqUWe
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=afawuhb5iC6E3aec1Xe6RASZ1RJcYkWgtKKGdXe1p+8=; b=m1XuqUWeuNf2oVqk9AwNxdbNHn
-	pPdFlYKoglI31yhIh5EtX7SFTu9XrUwqwQBoUcClImyfplxmT47ZmErebv2W/zp0qNbdDGi6dWfdA
-	mOw6sMjvFwjpFjvMtEUKB1rRW71/Ba9cwWxt1MkS24lvENuDWWIVt2xttFVRatEAaNt13hWamS3HE
-	W9ZwwgFThQ22f+Iu8s+/E1WQ7AGEgCPwiZAQsSg68bV7Gu04+CwCWV55VBV1yQ0xdVrD9IC8biDEa
-	PSpcZ47Po73nx8HUhs7Vf3mYqXBhZQCT4wOHdC1DsiYFUW3c9UgT8QaIEeUkBjELIQ3sP8xUVl5kf
-	tuIEkoAQ==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Niklas Cassel <cassel@kernel.org>, aiyengar1990@gmail.com
-Cc: Pranjal Shrivastava <praan@google.com>,
- linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-rockchip@lists.infradead.org,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Shawn Lin <shawn.lin@rock-chips.com>, Simon Xue <xxm@rock-chips.com>,
- Finley Xiao <finley.xiao@rock-chips.com>,
- Arun Iyengar <aiyengar1990@gmail.com>
-Subject: Re: [PATCH v4 2/3] iommu/arm-smmu-v3: Enable an optional clock
-Date: Sun, 29 Nov 2026 18:16:24 +0100
-Message-ID: <pgU2399uR3Civ5ZQ_X0oqA@sntech.de>
-In-Reply-To: <20261126-smmu-v3-pcie-pd-v4-2-c340c2dbd1d2@gmail.com>
-References:
- <20261126-smmu-v3-pcie-pd-v4-0-c340c2dbd1d2@gmail.com>
- <20261126-smmu-v3-pcie-pd-v4-2-c340c2dbd1d2@gmail.com>
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=hY8wVaqc
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jcv4D6rvGzKm6k;
+	Sun, 29 Nov 2026 18:18:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1795972685;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=tBOghTHdQb2ySIK6p9lOvN9cMu/UX4GcU8qg7a8nW/E=;
+	b=hY8wVaqc+FTEMdXSy7sgMObRvSgofbPGRBdodj1WFPg7TyUQg5CyAm8IMT858s0OrkFtNr
+	d5Xe7anHRfOKy/Xw3+Yg3ORBcTlW4WpIeG9407lElO+trAC/z2M5Xb1G0pj+EEMFW/2rCl
+	Qz2LBn8LFQOjP0DYUyTHjY/oJ6r0H+2ga41fgfZ+cjaRvAoAb7RXo5KSxnVjVD8ATVTSqq
+	unPh+AaPVtThCVUhqW/aVPu0ZR+RPUFKd2S9WBp3p2NuHc4TvtHNPmoxPavRes3HdlJqVh
+	1xQR/7gMomH3a2r2P0t8x15ukYp/iAXGN0/BF57pbiVQ4sNiSbqfbqeoa9WY6w==
+From: Marek Vasut <marek.vasut+renesas@mailbox.org>
+To: linux-usb@vger.kernel.org
+Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	"Rob Herring (Arm)" <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: [PATCH v8 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car Gen5 DWC3 xHCI USB controller
+Date: Sun, 29 Nov 2026 18:17:55 +0100
+Message-ID: <20261129171800.279922-1-marek.vasut+renesas@mailbox.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,19 +75,124 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: e9d460b595103946eeb
+X-MBO-RS-META: t6rfpxfznsa9afzwjgzwwnzuskow99fq
 
-Am Donnerstag, 26. November 2026, 10:54:14 Mitteleurop=C3=A4ische Normalzei=
-t schrieb Arun Iyengar via B4 Relay:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->=20
-> On the RK3588 the PCIe SMMU's clock is gated as unused when no PCIe
-> controller holds it, and the CR0 write at shutdown then hangs. Enable
-> the clock from the firmware node, if any, while the driver is bound.
->=20
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+The Renesas R-Car Gen5 SoC contains multiple instances of DWC3 USB
+controller with glue logic wrapper around them. Document the glue
+logic and DWC3 controller.
 
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+---
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+---
+V2: Rework to use flat bindings for generic plat driver
+V3: - Support one or two PHYs to correctly describe the hardware
+    - Make maximum-speed optional
+V4: - Use ref: snps,dwc3-common.yaml and drop generic dr_mode/maximum-speed/phys/phy-names
+    - Switch to unevaluatedProperties: false
+V5: - Limit maximum PHY count to 2
+V6: No change
+V7: No change
+V8: Add RB from Rob
+---
+ .../bindings/usb/renesas,rcar-gen5-dwc3.yaml  | 76 +++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/usb/renesas,rcar-gen5-dwc3.yaml
 
+diff --git a/Documentation/devicetree/bindings/usb/renesas,rcar-gen5-dwc3.yaml b/Documentation/devicetree/bindings/usb/renesas,rcar-gen5-dwc3.yaml
+new file mode 100644
+index 0000000000000..c8a770d7e0241
+--- /dev/null
++++ b/Documentation/devicetree/bindings/usb/renesas,rcar-gen5-dwc3.yaml
+@@ -0,0 +1,76 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/usb/renesas,rcar-gen5-dwc3.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Renesas R-Car Gen5 DWC3 xHCI USB controller
++
++maintainers:
++  - Marek Vasut <marek.vasut+renesas@mailbox.org>
++
++allOf:
++  - $ref: snps,dwc3-common.yaml#
++
++properties:
++  compatible:
++    items:
++      - const: renesas,r8a78000-dwc3
++      - const: renesas,rcar-gen5-dwc3
++
++  reg:
++    maxItems: 2
++
++  reg-names:
++    items:
++      - const: dwc3
++      - const: glue
++
++  clocks:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  phys:
++    minItems: 1
++    maxItems: 2
++
++  phy-names:
++    minItems: 1
++    maxItems: 2
++
++  power-domains:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - clocks
++  - interrupts
++  - phys
++  - phy-names
++  - power-domains
++  - resets
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    usb@c8800000 {
++        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
++        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
++        reg-names = "dwc3", "glue";
++        clocks = <&scmi_clk 336>;
++        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
++        phys = <&usb30_phy>, <&mp_phy 2>;
++        phy-names = "usb2-phy", "usb3-phy";
++        power-domains = <&scmi_devpd 16>;
++        resets = <&scmi_reset 336>;
++    };
+-- 
+2.53.0
 
