@@ -1,100 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796048215;
-	b=sIolmkmL1mmWd8XBGpp0/kYqUZziASPpwCuiQmS2jmosNvxvoabCF6xHz2CQf1gHklFa
-	 yXXcqh9hnwGRbepy7k9XW198siDxp3EsUs16oNnPMLSa5lopC04rwjDy9N2XiK/EQVYV2
-	 Hx78k4DXUqg1zPodKjAZUrejVvClyadiXTBvQMV8VzIczFypl7xJ68PNIFOif77RhQ/I/
-	 YrmWEMb9i++z9idx6l77CxSPc5DKTYEqXcoBc+9SBjDp+X3PpZnRlOTqrWjzgALa0oY2R
-	 wmyDrDp1eHZ2tgou1y01uQClV2QEYmsBl1jFyR3XZdAhZVurS6ut3jpsnSHpdh/ssXg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048215;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=7ZZOKWNwy4/4VyWPL3/wUN9DTvC9X10G9oOwJH11hVs=;
-	b=vYjRILmtUHnRqz0ySyoJP+7X6fMYY1kUL/ynqZ5CNmZ4pM3DttUnSQOJqpk0f1tX9FGy
-	 iWV1yWeARaNC62nDXs+mX8Fjuw6B0MVzHIye6cFOyMSsgVdlD1WNwFwcH01DGRHA8fsZP
-	 gHPdzKUhRnerCncCF+WOTiOkPPMiuApdYAIea7QiJDtr2eIKPGTpu2n97cY5HbVAu8lOQ
-	 Ij9AnSTvZGVL7X928Ja+41x8q5DfO181wSTBCQZG4YYd2KSmCVv9F4UbEZsSLOu2W4nA3
-	 lCOBKFlAN14RSMZrWZV+kenzxvErNiWnbWfJKukuS883KBcNScWgB+3ySNjkqSbM0qg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raspberrypi.com;
-	spf=pass smtp.mailfrom=raspberrypi.com;
-	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=JH9hPZmz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796048380;
+	b=SFMybQr2Zgy79ju8SeDcTqjSD2fLOvU61noKV7OcZ5ep0A+peF4xjXyqk9SjoUToow5/
+	 QslERS6Yv29tJf7F/NjQqf3mzy6SmZCFn/2ceJPqyG/jbI0D8CuSt2GnIN94Z8DqR/NX4
+	 RTTo2jhA5r/YvUh2gEoAJ+KJu/nJtgOWXCmeO74gJlUa03pZ0QicRZwqnSNrzsgNjmRGd
+	 E0Udnjz8DuACl7WvhdPvijLghNkuRYfK43ivQz/0jgf/kdQl0O2Bd7WRU6Nlq5qP0Ourk
+	 LaX3OCofs2iITNCZWjYaROlVa7Tnres6d7KZj7OHxcn9sbhnfMaYukL4FdZqwwfwbdA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048380;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=H07Y5W0ejgBtS+/a87E9eXQyO7l4F6rCtOYRmoNnfkc=;
+	b=F1bVR148KGSKWhg+8QYK8ocUtza27KeIx6ioi42JUBzAVUiqHFI+bLVSTu/V/J52QHtS
+	 PfavsWxh1dYyq1Mn97TQxQcBMUs2MOrikjSbUOdBvoqSWmOzibOUe2SRQWg0Gc1kPb7Bo
+	 tmkP9hUB0zuYqSyhfPjpcTmyFa+agIJHqxC/1aPVQN1hiQ7biTzsC7MVQPV6O3eNHcSPO
+	 7O7IYmFDlTLivIU489SJGRuLeBx3l2DPtaL5GAd2PpNHD9/0dORHeW21Arjuhjyv+hC07
+	 X+wfrLDZPt/MrXaoo8W5VZAlRN2DVYsEzKeoftFRvvolYr0OnR9ae480qI/o9N+qNnw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d2CgJbJU;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ItzaCNyI;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C819606A32E
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 14:16:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C819606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA31606A32F
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 14:19:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABA31606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=JH9hPZmz
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-862b98b2e47so4128012a34.2
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 06:16:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796048213; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DpCXQd4emrJPudRsT9ZdQBsEJe/Sjm8SUrfeDxet6UTKOY1/kqVdHrISOheu9qQuDC
-         Pq/V/D6CM1sWkfIFo/V3jxi+dUgM6KuEHaU+r/cfcLZVzfdeUfEiki+rk9EylsTtR6J8
-         IzzXjjbZvNZ/rZeCzYbLPuT0+DuXUX8FUxTzFbd8M6Xk07WSecNvBFrk/d6ifl1Tcnsm
-         KNNbiROuS0eDFNYparpAsorE0YU0ehRowXkRRMG9iPGNkNvet1S0+wewhlRo5Krr/vac
-         VPdPbnc4HECfsC1AN84E26ZBHRD0ld3s2v3GdLtKUvvJoBbkrQiNnqtHVTbfruwzF6vs
-         YwfQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=7ZZOKWNwy4/4VyWPL3/wUN9DTvC9X10G9oOwJH11hVs=;
-        fh=l22awgDqD0Hq7r4keXnzmQ36cydoMXdUee2EgFQ3frI=;
-        b=ctGaU82vezf5XrHryKuXhyZnAsKVpg2x3u084+RRw5FHCfLPdyibAPGlorQtVohUov
-         Vt0cHA8jgkGtwcKQ1rJr4hRWfuBGcCaXcdcuxyO19K2uiuEdn/AyfG3u5AVBGsnoQGtb
-         3DbZVqpnReVLXzHeVY+crhHVI4wOIBkYr9PEbq0E89xV0KkO4KFLl1g5jRAXSVbjJ9+H
-         Y50l5nGkCcSF8gRKMQWYlvVMS27uD6wxzqghnfA0u+jIG+fgjSD/iyiuc9nzT3ewMoHI
-         G3U/wU6fveBFuJcoB5u/C/ppYE+vTDfDpT9uNOed9qiDXeZuQ8Q4KgYd8F3pZn7bKRfC
-         nFtg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d2CgJbJU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ItzaCNyI
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUD82S73702981
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 14:19:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=H07Y5W0ejgBtS+/a87E9eX
+	QyO7l4F6rCtOYRmoNnfkc=; b=d2CgJbJUylPkUXomlJD/DKMLavl5+HAv+9sLnE
+	LDm++YHKwQ8/27BTsbPvVnFYqizD80tPbZRhkCBlSXVWT61s0KGd5Kuk2d2cpLrA
+	kR0bIxV7FLbECZs9gT1+l+wFGCfe+4l0BhXFZHcIxg5GhgQoGnPE0UCBSHBPb5E3
+	VTsq7mNcT8nLxrhVwJGITnY8XxKomq5AFKvnhn2QF7JLO+xYrmrLCmfgYxM0s4in
+	FOPpf0wz8J0iF1htWKynHXoBqHOfCnNqduWXGfPK+ZFKRXb0/FLpG8szbSKRJI93
+	CRnULyhXrRwOzjnXCUxJT3RRO9CiEVNwRBy9BnKcmUuSvX5w==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j97xygqvj-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 14:19:38 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3854627c1c8so13656443eec.1
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 06:19:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=raspberrypi.com; s=google; t=1796048213; x=1796653013; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796048378; x=1796653178; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7ZZOKWNwy4/4VyWPL3/wUN9DTvC9X10G9oOwJH11hVs=;
-        b=JH9hPZmzDX9fx4BoICT+nREDgRoRnexxSoC/u9BiK7EPA7HAvMXzmSRCBJcYQFTkNH
-         a2ryyp5R7zkX1mQoppxBD/eT05zIdUX5TtjvI4VcBhlqL/adPn0aZKFyxn4G2kjlRmyn
-         XhYy+fCp6j4qxwcMHmov1jNiy3PZ0ki4XNzvKa0qwLPCoVAxmwLr0G3Cpn2sTgUENht5
-         oE6xzMdnJFGA2IpFp4atchOgNoBJCZgOXuwO+02FrwuiO2ufUk0jbr4ggSa0Jq/nDN+5
-         Gv8xZUcx+V9lrCK2tW2s9QWGF1f6CVRvDkSNFfyjlEsRhps1qS31ec23o1Vk1uXjrX5a
-         ls5g==
+        bh=H07Y5W0ejgBtS+/a87E9eXQyO7l4F6rCtOYRmoNnfkc=;
+        b=ItzaCNyIs4MAl3IniYXGJ9N9FkhallmcAnLRhcHkZBonajKTsKOPPe6UZ5k544Ob0L
+         QDQzbpojiYAdx6d5qVE7XEPekKpGKlZtPpckyTY8l2VO+EpIj++O6j93JG3VsD1cBMRQ
+         InTNnjFNxcKj6iOLnC/CJiEmDq0CHpexicwTTRFcCKEvgIJmkXtrmFaddR3eY1+VzVzZ
+         UOrHUW6e7k8NMCgONrVsWEYgt7YXgw8T+QM+zNIRuaLQYXb0oB812Kw1s5U5BPCurb/y
+         +RQJe656Hyvb3K3hH7wSrfj6oMTS+wBkMBpACQVIEh1fHxhn5wMCTx8ouJecEqDZqbwF
+         C6cw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796048213; x=1796653013;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7ZZOKWNwy4/4VyWPL3/wUN9DTvC9X10G9oOwJH11hVs=;
-        b=Nx3s0ZC0JP2HwwUWrS9QK78Tqfx6BEoHZ/RfqZqOCp1NxRW4QNf6JfDiGWoHmjkw9e
-         oZeW/dFb5CdCqzTKVdxLATqr3sH2qe+CEb7c6fSyNiwGXQX0sOH5yFNvxUqUbAZIIAwp
-         m0qRRtFqCnfLE5HXx3X0eGFq8+Xt+TJwiB1j1p20QpA/prWZoz3BCVhjaBMNydHXR08L
-         0twZ958gWB6RE1JL6uoVVuKEpfkNhWaCOU1WjeD4QK+uMcn8TurLbHBXI6nMXmNRoFh0
-         mLOj4VjxUkSsfqmxpkdY9l7/+mL/z6egEokYdyPDl4bl7nOOOLepa5UB9gk6nP7Lp+2S
-         lH+A==
-X-Forwarded-Encrypted: i=1; AL+hErHMfeP7gkgguDELlmiLK/1sqade5SLd7IvXHCOXYsn6cfaDBlrNfShB6X+1LBlKvwLYcebuk2cp2qZ5@vger.kernel.org
-X-Gm-Message-State: APuU4Z8PVJDr++1Rd4701ECtdYJhuN2DHLUO0YZfnhidYxNEFaTEzQjy
-	ccVJN8JkFi/RFXYi+WMG47tG7YzYR80vFIvL1+30+fie0ivkTEsBa6HsZCH32WrALUHH8Hdr0L1
-	1T1NVgDg2h7utEauVgsb7wz64UiOGxUnGZIFaj9QNvw==
-X-Gm-Gg: AZFdTZdNmNbehBO0Cb4m9RDH3KhzbJeaOLis+uKW5p59B3RUF163Oz1TJ1klTSylrJ4
-	5flEgOTKY47nkZbPoeqcOaXVnWQlTEJJysSzP9ZFfHaXuAP5sMEzN4mZX8C9+9gchTKgG2Ri99K
-	AyoIZ4z0fRLNAKZAMtkGOsHaukBf8T2XwMZdN0nvieDs5denW6gv9DyxAPtCCcOj01c7L6jKnlW
-	eSxLmbpN5U9Hk9O3lzfQ24A77c4DeMrfZr3xJ5i0ecFdWedMLoUTygXoFNf0lgTa9gx2Y+Jzieo
-	G+1+ymbhs9q7vmh0wgFvEHli6oOjWl6xM8lVlL3grgX2+ETSYi/lhiypfGgVsMfctjjIF/skUef
-	CYCZomSJxqpjop5ZaR26zdnFwYF3O/hm00EaP50SmnJl18BXukMZmHLb/WzCzfkXYjyJYb8GwNO
-	MnIe9hEiAdA67ihZEH94zdLVMtVHDtiETClxXKJEqkofZf/42lqV7+HQ==
-X-Received: by 2002:a05:6820:c7d1:b0:716:d143:4692 with SMTP id
- 006d021491bc7-71b39478890mr21665875eaf.33.1796048213281; Mon, 30 Nov 2026
- 06:16:53 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796048378; x=1796653178;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=H07Y5W0ejgBtS+/a87E9eXQyO7l4F6rCtOYRmoNnfkc=;
+        b=cqBWOev1dcFj0JecnmgPxMMVFjyidN/A7Myuh98N9YSgqfW98iReo8pwBc7qxijoEy
+         we4UoMx1i8Kay7owdwQOFkhNvdMOAo5qLieihUrcg6yXfD+6rYOCMfqKekMvALj129ZK
+         Cayv+aqMQKdLefs/KiB7oKQoGivoxwrV/pAi4IU6sMxeBkWlRTLTRIY7Wn7TMWTYJ4d5
+         19NmUKTSEIzcPxLvNN6poJ4UoUObynnI5hCFdY/PqJp8tv3NXqRpdmCz6NYbeMOL499O
+         AJ7S7uN1V44dJJ8pq87rfazONxquzVQ1Mz6hJBn3u2MoLxkSVKizWr7K/cPX39NFRas8
+         JwZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFt6BZPVerQL+5Sl1/s9DAB11UpDewp9+G+ndnCJI+U/7JR8uewI1ASFWDw0h++7mwFvczKivspU64r@vger.kernel.org
+X-Gm-Message-State: APuU4Z+mZgAtk4H02nq8zaP7QrqEJkogAq4jVactjb6nmWdCfaAQdDHP
+	+yYiPzUrDubvxHMzPPXXkSGW8iiIRZ44UezbmgHx5j0ZZYbM88nQOmOz4aXklx/jQKYQ5LUbhhh
+	38HOaQgF8qbFfLUWg1BXrmBzPvSeLX0MqZMfutVyMCEZEppAmMiA8NagcdkFQXVZXKgrvgaC8XE
+	CRCQ==
+X-Gm-Gg: AZFdTZeXaE0+5y2xDTjcDoa782s4W9ImJqFsk0VOERKPTRqtNEdhsZ+v/LPpI3bovJB
+	IWvN0IujeWYxIz1K8kdFl7V1A4mNxEP1WOqyLeqQDcbeYqiHxj2ZXFpurHwCRdUJr4i1dEp3mvq
+	gTY6PggVOGFjXP9uHMAppPQamIta+ar1Zlnnqm5ttHNHHebXS77UdAN7dMmth6uKIJMVImr3K4r
+	coK7c4Kzhc9Hy0I2zLvQBuJrk6uDCnIgT36d7VUERDD1tcGDUCHNQp2aLBggOSE/FKqqyi9kBRn
+	qySncTOquoeYv27ZmxbpKjrA2GRVvl4YzaIGxWzBsR38gObyZsQmHGodBjxUxe3D1TyMtBrwn0S
+	6QK6EqDmYaKlCqEwAWA4/UAJ0W/3iasl6Hr8ie3p++VLO9SjJcOXJh2s1gcS/4KuBoksVUcN2qA
+	lmenbtKec/2i20bxONhXLqeuKqHGz2+ZKH
+X-Received: by 2002:a05:693c:2181:b0:36c:b7b4:407e with SMTP id 5a478bee46e88-3856fd57eb1mr33901408eec.22.1796048378048;
+        Mon, 30 Nov 2026 06:19:38 -0800 (PST)
+X-Received: by 2002:a05:693c:2181:b0:36c:b7b4:407e with SMTP id 5a478bee46e88-3856fd57eb1mr33901376eec.22.1796048377523;
+        Mon, 30 Nov 2026 06:19:37 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm100235157eec.23.2026.11.30.06.19.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:19:37 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Jie Gan <jie.gan@oss.qualcomm.com>, devicetree@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH RFC v4 0/2] arm64: dts: qcom: nord: add CoreSight debug nodes
+Date: Mon, 30 Nov 2026 22:19:14 +0800
+Message-ID: <20261130141919.105669-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,128 +125,69 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
- <20261029-media-starvis2-v7-2-b33a1332fdfc@raspberrypi.com> <20261130024407.GC4286@killaraus.ideasonboard.com>
-In-Reply-To: <20261130024407.GC4286@killaraus.ideasonboard.com>
-From: Dave Stevenson <dave.stevenson@raspberrypi.com>
-Date: Mon, 30 Nov 2026 14:16:37 +0000
-X-Gm-Features: Aa3M54o1BHSVkDAArTleQK0XDUm2lFzKtc7Ck85Mpg8MMvDxEBAjFpu7O_9WE-E
-Message-ID: <CAPY8ntC=fkPetn7DTzCt1LSwWV6ub_CA5++go3rZAxCUfM30Lg@mail.gmail.com>
-Subject: Re: [PATCH v7 02/18] media: sony-starvis2: Reorder link frequencies
- to remove lookup
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, Jai Luthra <jai.luthra@ideasonboard.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Alexander Shiyan <eagle.alexander923@gmail.com>, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1NiBTYWx0ZWRfX5mKnYzVZR188
+ dA8ZA88PBNQYf+vchdOSTmdK5rv2kwWfPbtFeoCJfHAVLkcDPW/XaDozgHGMTck/QpkQ3q4z4Zp
+ sY7JaHowmTNErRJ8ITozrtLgU6quz7p5+Od4NlstnibI8+oJTAX13t2pTOr39zhznI8a4+L54TO
+ 4pEv8166lt2tfT7q0erEkF3QYSBO6+nQ5TG8s5L3g0uJkDJy1RI/0C2OxRm47fSlCXUej+8nUkH
+ BPEQg92TMmsJOSss8vG4fuBcWLwdW7x8oLOmFDX11SW8A4h8oENDXeM+mBfu/4Mn2so0rb0q9I6
+ MyFI46R5H04rXS6J41wifTI/EnDxiImzwjUp4UzFZd7HAA+OZ+CPp4kzo5+Z/SxlTaL836OmhmS
+ PwFRxs/5IqMCgOCZklngS8c/jnpgfhj6rSpkU96KAQ60x/P/Nip1ZhbamiF/DquJOZ+YxGbR/Yr
+ NgcWjyOyTmcqWvuOG3w==
+X-Proofpoint-ORIG-GUID: 5_CvYbqH-W3RCpZ2sg4Vb1Xb9ALFomgR
+X-Authority-Analysis: v=2.4 cv=PscG/AM3 c=1 sm=1 tr=0 ts=6b0d85fa cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=fbWrLbZvLUc08MCw8dcA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1NiBTYWx0ZWRfX8nxbKwSeSWTy
+ CS+a6z5HHtOiYTqruUh99LZ6CSI83V0MSYkQ+kdPpxNoGbT/blwe6jW1lzFK0FZb2CZgIa3vgg2
+ AQwv9AAns40o0i9l0zcqC/TiW81NkRI=
+X-Proofpoint-GUID: 5_CvYbqH-W3RCpZ2sg4Vb1Xb9ALFomgR
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 lowpriorityscore=0 impostorscore=0 adultscore=0
+ clxscore=1015 spamscore=0 suspectscore=0 phishscore=0 bulkscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300056
 
-Hi Laurent
+This series adds the CoreSight trace topology for the Qualcomm Nord SoC.
 
-On Mon, 30 Nov 2026 at 02:44, Laurent Pinchart
-<laurent.pinchart@ideasonboard.com> wrote:
->
-> On Thu, Oct 29, 2026 at 02:18:23PM +0000, Dave Stevenson wrote:
-> > link_freqs_reg_value is table that just reverses the order of the
-> > link frequency enum.
-> >
-> > Reverse the order of the link frequencies so that the table is
-> > redundant, and remove it.
-> >
-> > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
-> > ---
-> >  drivers/media/i2c/sony-starvis2.c | 31 ++++++++++---------------------
-> >  1 file changed, 10 insertions(+), 21 deletions(-)
-> >
-> > diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
-> > index e62cde583324..134fececac5c 100644
-> > --- a/drivers/media/i2c/sony-starvis2.c
-> > +++ b/drivers/media/i2c/sony-starvis2.c
-> > @@ -187,25 +187,14 @@ enum starvis2_lanemode {
-> >
-> >  /* Link frequency setup (DDR: lane rate = 2 x link freq) */
-> >  enum {
-> > -     STARVIS2_LINK_FREQ_297MHZ,
-> > -     STARVIS2_LINK_FREQ_360MHZ,
-> > -     STARVIS2_LINK_FREQ_445MHZ,
-> > -     STARVIS2_LINK_FREQ_594MHZ,
-> > -     STARVIS2_LINK_FREQ_720MHZ,
-> > -     STARVIS2_LINK_FREQ_891MHZ,
-> > -     STARVIS2_LINK_FREQ_1039MHZ,
-> > -     STARVIS2_LINK_FREQ_1188MHZ,
-> > -};
-> > -
-> > -static const u8 link_freqs_reg_value[] = {
-> > -     [STARVIS2_LINK_FREQ_297MHZ]  = 0x07,
-> > -     [STARVIS2_LINK_FREQ_360MHZ]  = 0x06,
-> > -     [STARVIS2_LINK_FREQ_445MHZ]  = 0x05,
-> > -     [STARVIS2_LINK_FREQ_594MHZ]  = 0x04,
-> > -     [STARVIS2_LINK_FREQ_720MHZ]  = 0x03,
-> > -     [STARVIS2_LINK_FREQ_891MHZ]  = 0x02,
-> > -     [STARVIS2_LINK_FREQ_1039MHZ] = 0x01,
-> > -     [STARVIS2_LINK_FREQ_1188MHZ] = 0x00,
-> > +     STARVIS2_LINK_FREQ_1188MHZ = 0x00,
-> > +     STARVIS2_LINK_FREQ_1039MHZ = 0x01,
-> > +     STARVIS2_LINK_FREQ_891MHZ = 0x02,
-> > +     STARVIS2_LINK_FREQ_720MHZ = 0x03,
-> > +     STARVIS2_LINK_FREQ_594MHZ = 0x04,
-> > +     STARVIS2_LINK_FREQ_445MHZ = 0x05,
-> > +     STARVIS2_LINK_FREQ_360MHZ = 0x06,
-> > +     STARVIS2_LINK_FREQ_297MHZ = 0x07,
-> >  };
-> >
-> >  static const u64 link_freqs[] = {
-> > @@ -914,7 +903,7 @@ static int starvis2_write_common(struct starvis2 *starvis2)
-> >       cci_write(starvis2->cci, STARVIS2_REG_INCK_SEL, starvis2->inck_sel_val,
-> >                 &ret);
-> >       cci_write(starvis2->cci, STARVIS2_REG_DATARATE_SEL,
-> > -               link_freqs_reg_value[__ffs(starvis2->link_freq_bitmap)],
-> > +               __fls(starvis2->link_freq_bitmap),
-> >                 &ret);
-> >       cci_write(starvis2->cci, STARVIS2_REG_LANEMODE, starvis2->lane_mode,
-> >                 &ret);
-> > @@ -1177,7 +1166,7 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
-> >  {
-> >       struct v4l2_ctrl_handler *ctrl_hdlr;
-> >       const u32 hmax_4lane =
-> > -                     min_hmax_4lane[__ffs(starvis2->link_freq_bitmap)];
-> > +                     min_hmax_4lane[__fls(starvis2->link_freq_bitmap)];
-> >       const u32 lane_scale =
-> >                       starvis2->lane_mode == STARVIS2_LANEMODE_2L ? 2 : 1;
-> >       struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
->
-> As far as I understand, the driver hardcodes usage of the lowest link
-> frequency. The LINK_FREQ control is initialized with
->
->         link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr, &starvis2_ctrl_ops,
->                                            V4L2_CID_LINK_FREQ,
->                                            ARRAY_SIZE(link_freqs) - 1,
->                                            __ffs(starvis2->link_freq_bitmap),
->                                            link_freqs);
->
-> which I think should also be updated, otherwise the control will report
-> the highest frequency.
+Dependencies:
+- [PATCH 0/4] Fix the TraceNoC probe issue on QCOM platform
+  https://lore.kernel.org/all/20261118-fix-tracenoc-probe-v1-0-0298dc5f05ac@oss.qualcomm.com/
 
-Potentially, but rendered irrelevant by patch 6 "media: sony-starvis2:
-Allow runtime control of link frequency" which removes this hard
-coding of which link frequency is chosen.
+Changes for v4:
+- Rebase on next-20261127
+- Add arm,primecell-periphid property for tnoc and use arm,primecell
+  as fallback (new dependency adaptation)
+- Drop cti_aoss device due to it has issue to powerup on secure device
+- Link to v3: https://lore.kernel.org/all/20261111041956.3639092-1-shengchao.guo@oss.qualcomm.com/
 
-> A side effect of this patch is that it reverses the order of link
-> frequencies exposed to userspace in the LINK_FREQ control, from highest
-> to lowest. The order isn't defined in the V4L2 specification, but I
-> wonder if it could cause breakages in userspace.
+Changes for v3:
+- Rebase on next-20261110
+- Drop RFC tag as dependencies are cleared
+- Link to v2: https://lore.kernel.org/all/20261028075044.431228-1-shengchao.guo@oss.qualcomm.com/
 
-V4L2_CID_LINK_FREQ is defined as a read-only control at this point, so
-what is userspace going to do with it at all?
+Changes for v2:
+- Tag the series with RFC due to dependencies
+- Fixed the ddr2 TPDM labels: tpdm_ddr3_llcc_2/3 → tpdm_ddr2_llcc_2/3
+- Renamed tpdm-nsp0-cdsp-llm-2 → tpdm-nsp0-cdsp-llm2 so it matches the nsp1–3 nodes
+- Link to v1: https://lore.kernel.org/all/20260922100850.527109-1-shengchao.guo@oss.qualcomm.com/
 
-The likely only consumer that is going to do anything with it is the
-CSI2 receiver, and that will just read the menu entry indicated by the
-current val.
+Jie Gan (2):
+  dt-bindings: arm: qcom,coresight-ctcu: add Nord
+  arm64: dts: qcom: nord: add CoreSight debug nodes
 
-  Dave
+ .../bindings/arm/qcom,coresight-ctcu.yaml     |    1 +
+ arch/arm64/boot/dts/qcom/nord.dtsi            | 3081 +++++++++++++++++
+ 2 files changed, 3082 insertions(+)
 
-> --
-> Regards,
->
-> Laurent Pinchart
+-- 
+2.43.0
+
