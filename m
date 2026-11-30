@@ -1,65 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.34.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016534;
-	b=B2vCdensf4yHH7DDkho/uqkj/+QWhX/eHpYuQrkwjKl/5be93MN5z1jS+ilp26l6Nd29
-	 MMgwMcZfFV6qx29lF+rNcI0/LMGQ8PgxubKNNYYtTtVXburpnozlin2uEbQ3FvysIG/kN
-	 Tb9F/tbWFk0Cb7wye360qJ5VJQlZd8NSnn8jc04Yxr+mOr9rHcrcmwERb6ZRa9uNG/4Yr
-	 reawuaWeegNnW4/4NjCzb9J2MXzc7Bq+tveC6cIetC32yKfY9WNxOivcuZhVyQYK5VxDO
-	 qZRzfWR6eCkW/ldy09zJUNFSvpmzd7wvwPprw33f2D+bQD6V6DzmKD4HEOpdWVgrv3A==
+	t=1796016608;
+	b=q/Oh/luzn1Fw3B1NuQ4hfUvPFMQrod37FMSXz63KP43XG6zPmuryEdVaqHdoLFu8brH1
+	 PgyKIiXucs6Q4NMT6tyCvvKmR06sG12uB+M4i2ANMMmKuUIoYcc0FrtjXEQNDgN+/p9kl
+	 DqaH9q28/IbE5By1UiywqwB4EwBEHkb06nO9gSLz2KK+nu5DdTkhNiexz5Fc2HsWYDUQ6
+	 NZ8TDosMZCim1MIa5qo5Vt4iU6rz2B0rZbuIJfHZPFMgkKx29NNtIeLvXCuhAkPCN2VeS
+	 ZB9dummbCoVbZyQcUzmr2tqYA4t1ALmqnsk8KoH5uaMTqFOukTpPR5CpoSV39n/gkwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016534;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Virus-Scanned;
-	bh=17diRuEUPRhTf0nKzcM6ruCtB8hct2JK+/I7X41Dt/U=;
-	b=pZPciSmoYi+lbSk10V6UC1ANlploRUen5vQo6jhbPCD5xw6TEAa1m3wfL3ItpVZPvOl5
-	 y2c5Mp4v2xeQgcT3bRo3u8Qz42+CMknTOo5TEUfc3rXZpUOFWOmOCiNHgn1JU3afNmTYM
-	 WUP0SYwT4IRK5BCCXKS218PnjuQxBib/LhUtv2qA7pRXTdgUtV/k2PTic65xmQJpVAtXr
-	 vzuj1dRL++NvBeMXmG2vdrNF28cD4XzJKZcInMY4O4LZMR3ZtdzpYTGpTsb6jx6AAMr7X
-	 ZbXdyEl4Dovl5N8p9Gbbdhkhcagf6ARVALrsFNJVrCeUANJJ3IjEU4L09LW59LITMyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796016608;
+	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=h/BepKK/kysnqbl8TWQGR93FrLfKK8/rfyHrcQD4lSM=;
+	b=NQSp+98Lk48K2O6AbwV7PgpXyeZOa6MP1TbmdJl8gtnJjK/NtUqFVzzJ5kUFRhTDDexY
+	 gnHjsa6V5RcWJb7GIxs+2Gsarhb4qkWu1aSam6jkb3z3+f8N/Wb4mcGCnJrkIxuI8cmaR
+	 qdhH2Xx6eBjFzERhhiUkr6BG1QceKbau1gHpICwynLEB1zZcvf+RkX7hhrJN1FkKluxb2
+	 op8FlENA+LdeNT8tLpehAwFsZ9A1z20qxS0tF/XU5nfT0nIzLL3FpU+ElZEJrpg0PIL1V
+	 yMhuXWXpRXcP4lAcbHQ51+CuRXDNcimJjad22hh/TNbY+6e76ZxdWCXbLN4UHtEB/9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	arc=none smtp.remote-ip=92.121.34.21
-Received: from inva021.nxp.com (inva021.nxp.com [92.121.34.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=k2jGOay7;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 720BE606A686;
-	Mon, 30 Nov 2026 05:28:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 720BE606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
-Received: from inva021.nxp.com (localhost [127.0.0.1])
-	by inva021.eu-rdc02.nxp.com (Postfix) with ESMTP id 2E9CA200008;
-	Mon, 30 Nov 2026 06:28:52 +0100 (CET)
-Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva021.eu-rdc02.nxp.com (Postfix) with ESMTP id C55A2200002;
-	Mon, 30 Nov 2026 06:28:51 +0100 (CET)
-Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 9FB9B18000B1;
-	Mon, 30 Nov 2026 13:28:48 +0800 (+08)
-From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-To: linux-kernel@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76640606A329;
+	Mon, 30 Nov 2026 05:30:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76640606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=k2jGOay7
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id 32507411A9;
+	Mon, 30 Nov 2026 16:29:56 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796016596;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=h/BepKK/kysnqbl8TWQGR93FrLfKK8/rfyHrcQD4lSM=;
+	b=k2jGOay7AG0xyzcl6Vp2hAM3wroCVodj5a1BAfyCVT6Jib+E7C2fYEQyWckn8uldut3Gsy
+	W25rqmVj8bG4lV4lUpgyhDhLP+CvB6zN5NskMldSkH5OU4qtXRdgVNJyqJ5YQFqWblIa1P
+	HdZ2vezzombcI6jEgzRhBHqTEbkktvauK43xM47SIyYnVHJN45Og5O0CTxjcfg2KPh5D5B
+	yluceli7MfxINtaz3sLiLQK6rDmlgnRFH81qBQERICgsgy2hcRZds3nIPu2h4J64CvR9hV
+	+dHrCoTtVBSDTHQKmkoQIfxjV8s4N2f3/IAhrxovPlcwsT+9wnL5tYU0cxuNbw==
+X-GPT-Reason: legitimate_transactional_technical_patch_submission_The
+	email is a technical kernel patch submission that perfectly aligns
+	with the personal mailbox of alastair@d-silva.org, containing highly
+	specific devicetree configuration details for hardware support.
+	The From domain (d-silva.org) matches the intended recipient, and
+	the content utilizes professional Linux kernel mailing list conventions
+	(e.g., [PATCH v3] subject line, prerequisite-patch-id, and lore.kernel.org
+	links). There are no signs of phishing, urgency, or marketing; it
+	is a standard technical contribution to an open-source project.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Maxime Ripard <mripard@kernel.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
 	devicetree@vger.kernel.org,
-	alexandre.belloni@bootlin.com,
-	krzk+dt@kernel.org,
-	robh@kernel.org,
-	conor+dt@kernel.org,
-	linux@roeck-us.net,
-	wim@linux-watchdog.org
-Cc: vikash.bansal@nxp.com,
-	priyanka.jain@nxp.com,
-	lakshay.piplani@nxp.com,
-	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Subject: [PATCH v7 3/4] rtc: pcf8525: Add watchdog support
-Date: Mon, 30 Nov 2026 10:58:22 +0530
-Message-Id: <20261130052823.3758338-4-shivprakash.gupta@nxp.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130052823.3758338-1-shivprakash.gupta@nxp.com>
-References: <20261130052823.3758338-1-shivprakash.gupta@nxp.com>
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v3 0/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support
+Date: Mon, 30 Nov 2026 16:29:54 +1100
+Message-ID: <20261130052956.216825-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,470 +83,74 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Virus-Scanned: ClamAV using ClamSMTP
 
-Extend the PCF8525 driver with an optional alarm-only watchdog.
+Add initial devicetree support for the Xunlong OrangePi 4 Pro board
+(Allwinner A733 / sun60i-a733).
 
-Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
-Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
----
- drivers/rtc/Kconfig       |   4 +-
- drivers/rtc/rtc-pcf8525.c | 328 +++++++++++++++++++++++++++++++++++++-
- 2 files changed, 330 insertions(+), 2 deletions(-)
+This series enables the UART0 serial console, SD card (MMC0), and the
+AXP318W PMIC on R-I2C0. Audio, WiFi, USB, and Ethernet are omitted for
+follow-on series.
 
-diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 848bcde41f2a..68b17ad29ed4 100644
---- a/drivers/rtc/Kconfig
-+++ b/drivers/rtc/Kconfig
-@@ -526,11 +526,13 @@ config RTC_DRV_PCF8523
- config RTC_DRV_PCF8525
- 	tristate "NXP PCF8525"
- 	select REGMAP_I2C
-+	select WATCHDOG_CORE if WATCHDOG
- 	help
- 	  If you say yes here you get support for the NXP PCF8525 RTC chip.
- 	  The PCF8525 is an I2C real-time clock with alarm, external timestamp
- 	  capture and recording of the last calendar write, crystal aging offset
--	  correction, and backup power switchover.
-+	  correction, backup power switchover, and an integrated watchdog
-+	  timer.
- 
- 	  This driver can also be built as a module. If so, the module
- 	  will be called rtc-pcf8525.
-diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
-index 48363898b241..f85103529c9c 100644
---- a/drivers/rtc/rtc-pcf8525.c
-+++ b/drivers/rtc/rtc-pcf8525.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-- * NXP PCF8525 RTC driver with alarm and timestamp support.
-+ * NXP PCF8525 RTC driver with alarm, timestamp and watchdog support.
-  *
-  * Datasheet: https://www.nxp.com/docs/en/data-sheet/PCF8525.pdf
-  */
-@@ -18,8 +18,10 @@
- #include <linux/interrupt.h>
- #include <linux/limits.h>
- #include <linux/math.h>
-+#include <linux/minmax.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/pm.h>
- #include <linux/pm_wakeirq.h>
- #include <linux/pm_wakeup.h>
- #include <linux/property.h>
-@@ -28,6 +30,7 @@
- #include <linux/sysfs.h>
- #include <linux/types.h>
- #include <linux/uaccess.h>
-+#include <linux/watchdog.h>
- 
- #define PCF8525_REG_CTRL1		0x00
- #define PCF8525_REG_CTRL2		0x01
-@@ -51,7 +54,11 @@
- 
- #define PCF8525_REG_INTA_MASK1		0x28
- #define PCF8525_REG_INTA_MASK2		0x29
-+#define PCF8525_REG_INTB_MASK1		0x2A
-+#define PCF8525_REG_INTB_MASK2		0x2B
- 
-+#define PCF8525_REG_WD_CTL		0x2C
-+#define PCF8525_REG_WD_VAL		0x2D
- #define PCF8525_REG_TEMP		0x2E
- 
- #define PCF8525_CTRL1_STOP		BIT(5)
-@@ -78,6 +85,7 @@
- #define PCF8525_CTRL5_XTL_TYP		BIT(0)
- 
- #define PCF8525_CLKOUT_OTPR		BIT(4)
-+#define PCF8525_CLKOUT_CLKOE		BIT(3)
- 
- #define PCF8525_TS_CTL1_TSM		BIT(7)
- #define PCF8525_TS_CTL1_TSOFF		BIT(6)
-@@ -92,10 +100,21 @@
- #define PCF8525_RESET_CPR_CMD		0xA4
- 
- /* A set bit in the INTx_MASKy registers masks the interrupt source. */
-+#define PCF8525_MASK1_WD_CD		BIT(0)
- #define PCF8525_MASK1_AIE		BIT(2)
- #define PCF8525_MASK1_ALL		GENMASK(5, 0)
- #define PCF8525_MASK2_TSIE		BIT(3)
- 
-+#define PCF8525_WD_CTL_WD_CD		BIT(7)
-+#define PCF8525_WD_CTL_TF_MASK		GENMASK(1, 0)
-+#define PCF8525_WD_TF_QUARTER_HZ	2
-+
-+#define PCF8525_WD_VAL_STOP		0
-+#define PCF8525_WD_VAL_MIN		2
-+#define PCF8525_WD_VAL_MAX		255
-+#define PCF8525_WD_TICK_S		4
-+#define PCF8525_WD_DEFAULT_TIMEOUT_S	60
-+
- #define PCF8525_AGING_STEP_NUM		298L
- #define PCF8525_AGING_STEP_DEN		10L
- 
-@@ -104,11 +123,13 @@
- 
- struct pcf8525 {
- 	struct rtc_device *rtc;
-+	struct watchdog_device wdd;
- 	struct regmap *regmap;
- 	struct mutex ts_mutex;	/* protects the TS1 cache and TSF */
- 	time64_t ts;
- 	bool ts_valid;
- 	bool irq_enabled;
-+	int irq_intb;
- };
- 
- static const struct regmap_config pcf8525_regmap_cfg = {
-@@ -712,6 +733,244 @@ static const struct rtc_class_ops pcf8525_rtc_ops = {
- 	.param_set = pcf8525_param_set,
- };
- 
-+/* WDTF is set when the counter reaches 1, so a value n gives n - 1 ticks. */
-+static unsigned int pcf8525_wdt_timeout_to_val(unsigned int timeout)
-+{
-+	return clamp_val(DIV_ROUND_UP(timeout, PCF8525_WD_TICK_S) + 1,
-+			 PCF8525_WD_VAL_MIN, PCF8525_WD_VAL_MAX);
-+}
-+
-+static unsigned int pcf8525_wdt_val_to_timeout(unsigned int val)
-+{
-+	return (val - 1) * PCF8525_WD_TICK_S;
-+}
-+
-+static int pcf8525_wdt_reload(struct watchdog_device *wdd)
-+{
-+	struct pcf8525 *pcf8525 = watchdog_get_drvdata(wdd);
-+
-+	return regmap_write(pcf8525->regmap, PCF8525_REG_WD_VAL,
-+			    pcf8525_wdt_timeout_to_val(wdd->timeout));
-+}
-+
-+/*
-+ * Load the counter with INTB masked and enable WD_CD and the INTB route last.
-+ * @rollback stops the timer if starting fails; resume must keep it running.
-+ */
-+static int pcf8525_wdt_arm(struct watchdog_device *wdd, bool rollback)
-+{
-+	struct pcf8525 *pcf8525 = watchdog_get_drvdata(wdd);
-+	struct regmap *regmap = pcf8525->regmap;
-+	int ret;
-+
-+	ret = regmap_set_bits(regmap, PCF8525_REG_INTB_MASK1,
-+			      PCF8525_MASK1_WD_CD);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_clear_bits(regmap, PCF8525_REG_WD_CTL,
-+				PCF8525_WD_CTL_WD_CD);
-+	if (ret)
-+		return ret;
-+
-+	ret = pcf8525_update_ctrl2(pcf8525, PCF8525_CTRL2_WDTF, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = pcf8525_wdt_reload(wdd);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_set_bits(regmap, PCF8525_REG_WD_CTL,
-+			      PCF8525_WD_CTL_WD_CD);
-+	if (ret)
-+		goto rollback_start;
-+
-+	ret = regmap_clear_bits(regmap, PCF8525_REG_INTB_MASK1,
-+				PCF8525_MASK1_WD_CD);
-+	if (!ret || !rollback)
-+		return ret;
-+
-+	regmap_clear_bits(regmap, PCF8525_REG_WD_CTL,
-+			  PCF8525_WD_CTL_WD_CD);
-+
-+rollback_start:
-+	if (rollback)
-+		regmap_write(regmap, PCF8525_REG_WD_VAL, PCF8525_WD_VAL_STOP);
-+
-+	return ret;
-+}
-+
-+static int pcf8525_wdt_start(struct watchdog_device *wdd)
-+{
-+	return pcf8525_wdt_arm(wdd, true);
-+}
-+
-+static int pcf8525_wdt_ping(struct watchdog_device *wdd)
-+{
-+	return pcf8525_wdt_reload(wdd);
-+}
-+
-+static int pcf8525_wdt_stop(struct watchdog_device *wdd)
-+{
-+	struct pcf8525 *pcf8525 = watchdog_get_drvdata(wdd);
-+
-+	/* Loading 0 clears WDTF/nINTB and stops the hardware counter. */
-+	return regmap_write(pcf8525->regmap, PCF8525_REG_WD_VAL,
-+			    PCF8525_WD_VAL_STOP);
-+}
-+
-+static int pcf8525_wdt_set_timeout(struct watchdog_device *wdd,
-+				   unsigned int timeout)
-+{
-+	wdd->timeout = pcf8525_wdt_val_to_timeout(pcf8525_wdt_timeout_to_val(timeout));
-+
-+	/* watchdog core reloads an active watchdog after .set_timeout(). */
-+	return 0;
-+}
-+
-+static const struct watchdog_info pcf8525_wdt_info = {
-+	.identity = "NXP PCF8525 Watchdog",
-+	.options = WDIOF_KEEPALIVEPING | WDIOF_SETTIMEOUT |
-+		   WDIOF_MAGICCLOSE | WDIOF_ALARMONLY,
-+};
-+
-+static const struct watchdog_ops pcf8525_wdt_ops = {
-+	.owner = THIS_MODULE,
-+	.start = pcf8525_wdt_start,
-+	.stop = pcf8525_wdt_stop,
-+	.ping = pcf8525_wdt_ping,
-+	.set_timeout = pcf8525_wdt_set_timeout,
-+};
-+
-+static irqreturn_t pcf8525_wdt_irq(int irq, void *data)
-+{
-+	struct device *dev = data;
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+	unsigned int ctrl2;
-+	int ret;
-+
-+	ret = regmap_read(pcf8525->regmap, PCF8525_REG_CTRL2, &ctrl2);
-+	if (ret) {
-+		dev_warn_ratelimited(dev, "failed to read watchdog status: %d\n", ret);
-+		return IRQ_NONE;
-+	}
-+
-+	if (!(ctrl2 & PCF8525_CTRL2_WDTF))
-+		return IRQ_NONE;
-+
-+	ret = pcf8525_update_ctrl2(pcf8525, PCF8525_CTRL2_WDTF, 0);
-+	if (ret) {
-+		dev_warn_ratelimited(dev, "failed to clear watchdog alarm: %d\n", ret);
-+		return IRQ_NONE;
-+	}
-+
-+	dev_warn_ratelimited(dev, "watchdog alarm expired\n");
-+
-+	return IRQ_HANDLED;
-+}
-+
-+/*
-+ * Mask the alarm route; stopping the counter is left to the watchdog core,
-+ * which honours nowayout.
-+ */
-+static void pcf8525_wdt_cleanup(void *data)
-+{
-+	struct pcf8525 *pcf8525 = data;
-+
-+	if (watchdog_active(&pcf8525->wdd) ||
-+	    watchdog_hw_running(&pcf8525->wdd))
-+		return;
-+
-+	/* Detach WDTF from INTB before the managed IRQ is released. */
-+	regmap_set_bits(pcf8525->regmap, PCF8525_REG_INTB_MASK1,
-+			PCF8525_MASK1_WD_CD);
-+}
-+
-+static int pcf8525_watchdog_config(struct pcf8525 *pcf8525)
-+{
-+	struct regmap *regmap = pcf8525->regmap;
-+	int ret;
-+
-+	/* Isolate every INTB source before touching watchdog state. */
-+	ret = regmap_set_bits(regmap, PCF8525_REG_INTB_MASK1,
-+			      PCF8525_MASK1_ALL);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_set_bits(regmap, PCF8525_REG_INTB_MASK2,
-+			      PCF8525_MASK2_TSIE);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_set_bits(regmap, PCF8525_REG_INTA_MASK1,
-+			      PCF8525_MASK1_WD_CD);
-+	if (ret)
-+		return ret;
-+
-+	/* WD_VAL is write-only, so establish a known stopped state. */
-+	ret = regmap_write(regmap, PCF8525_REG_WD_VAL, PCF8525_WD_VAL_STOP);
-+	if (ret)
-+		return ret;
-+
-+	/* Select the 1/4 Hz clock and keep WD_CD disabled until .start(). */
-+	ret = regmap_update_bits(regmap, PCF8525_REG_WD_CTL,
-+				 PCF8525_WD_CTL_WD_CD | PCF8525_WD_CTL_TF_MASK,
-+				 FIELD_PREP(PCF8525_WD_CTL_TF_MASK,
-+					    PCF8525_WD_TF_QUARTER_HZ));
-+	if (ret)
-+		return ret;
-+
-+	ret = pcf8525_update_ctrl2(pcf8525, PCF8525_CTRL2_WDTF, 0);
-+	if (ret)
-+		return ret;
-+
-+	/* All INTB sources are quiescent; switch the physical pin last. */
-+	return regmap_clear_bits(regmap, PCF8525_REG_CLKOUT,
-+				 PCF8525_CLKOUT_CLKOE);
-+}
-+
-+static int pcf8525_watchdog_init(struct device *dev, struct pcf8525 *pcf8525)
-+{
-+	struct watchdog_device *wdd = &pcf8525->wdd;
-+	int ret;
-+
-+	if (!IS_ENABLED(CONFIG_WATCHDOG) || pcf8525->irq_intb <= 0)
-+		return 0;
-+
-+	ret = pcf8525_watchdog_config(pcf8525);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to configure watchdog\n");
-+
-+	ret = devm_request_threaded_irq(dev, pcf8525->irq_intb, NULL,
-+					pcf8525_wdt_irq, IRQF_ONESHOT,
-+					"pcf8525-wdt", dev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to request INTB IRQ\n");
-+
-+	wdd->parent = dev;
-+	wdd->info = &pcf8525_wdt_info;
-+	wdd->ops = &pcf8525_wdt_ops;
-+	wdd->min_timeout = pcf8525_wdt_val_to_timeout(PCF8525_WD_VAL_MIN);
-+	wdd->max_timeout = pcf8525_wdt_val_to_timeout(PCF8525_WD_VAL_MAX);
-+	wdd->status = WATCHDOG_NOWAYOUT_INIT_STATUS;
-+	wdd->timeout = PCF8525_WD_DEFAULT_TIMEOUT_S;
-+	watchdog_init_timeout(wdd, 0, dev);
-+	pcf8525_wdt_set_timeout(wdd, wdd->timeout);
-+
-+	watchdog_set_drvdata(wdd, pcf8525);
-+	watchdog_stop_on_reboot(wdd);
-+	watchdog_stop_on_unregister(wdd);
-+	watchdog_stop_ping_on_suspend(wdd);
-+
-+	/* Unregister the watchdog, detach INTB, then free the IRQ. */
-+	ret = devm_add_action_or_reset(dev, pcf8525_wdt_cleanup, pcf8525);
-+	if (ret)
-+		return ret;
-+
-+	return devm_watchdog_register_device(dev, wdd);
-+}
-+
- static int pcf8525_get_inta_irq(struct i2c_client *client)
- {
- 	struct fwnode_handle *fwnode = dev_fwnode(&client->dev);
-@@ -732,6 +991,31 @@ static int pcf8525_get_inta_irq(struct i2c_client *client)
- 	return client->irq;
- }
- 
-+static int pcf8525_get_intb_irq(struct i2c_client *client)
-+{
-+	struct fwnode_handle *fwnode = dev_fwnode(&client->dev);
-+	int irq;
-+
-+	irq = fwnode_irq_get_byname(fwnode, "intb");
-+	if (irq >= 0 || irq == -EPROBE_DEFER)
-+		return irq;
-+
-+	if (irq != -ENOENT && irq != -EINVAL && irq != -ENODATA &&
-+	    irq != -ENXIO)
-+		return irq;
-+
-+	if (fwnode_property_present(fwnode, "interrupt-names"))
-+		return 0;
-+
-+	/* With no interrupt-names, INTB is the optional second interrupt. */
-+	irq = fwnode_irq_get(fwnode, 1);
-+	if (irq == -ENOENT || irq == -EINVAL || irq == -ENODATA ||
-+	    irq == -ENXIO || irq == -EOVERFLOW)
-+		return 0;
-+
-+	return irq;
-+}
-+
- static int pcf8525_mask_irqs_inta(struct pcf8525 *pcf8525)
- {
- 	int ret;
-@@ -809,6 +1093,38 @@ static int pcf8525_setup_wakeup_only(struct device *dev,
- 	return pcf8525_update_ctrl2(pcf8525, PCF8525_CTRL2_AF, 0);
- }
- 
-+static int pcf8525_suspend(struct device *dev)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+	int ret;
-+
-+	if (watchdog_active(&pcf8525->wdd)) {
-+		/* Keep the counter and WD_CD state; only detach WDTF from INTB. */
-+		ret = regmap_set_bits(pcf8525->regmap, PCF8525_REG_INTB_MASK1,
-+				      PCF8525_MASK1_WD_CD);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int pcf8525_resume(struct device *dev)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+	int ret;
-+
-+	if (watchdog_active(&pcf8525->wdd)) {
-+		ret = pcf8525_wdt_arm(&pcf8525->wdd, false);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(pcf8525_pm_ops, pcf8525_suspend, pcf8525_resume);
-+
- static int pcf8525_probe(struct i2c_client *client)
- {
- 	struct device *dev = &client->dev;
-@@ -837,6 +1153,11 @@ static int pcf8525_probe(struct i2c_client *client)
- 	if (irq < 0)
- 		return dev_err_probe(dev, irq, "failed to get INTA IRQ\n");
- 
-+	pcf8525->irq_intb = pcf8525_get_intb_irq(client);
-+	if (pcf8525->irq_intb < 0)
-+		return dev_err_probe(dev, pcf8525->irq_intb,
-+				     "failed to get INTB IRQ\n");
-+
- 	/* Isolate stale and unused INTA sources before enabling timestamps. */
- 	if (irq > 0 || wakeup) {
- 		ret = pcf8525_mask_irqs_inta(pcf8525);
-@@ -886,6 +1207,10 @@ static int pcf8525_probe(struct i2c_client *client)
- 	if (ret)
- 		return ret;
- 
-+	ret = pcf8525_watchdog_init(dev, pcf8525);
-+	if (ret)
-+		return ret;
-+
- 	/* Wakeup must be set up before registering so wakealarm is exposed. */
- 	if (irq > 0 && !(client->flags & I2C_CLIENT_WAKE)) {
- 		ret = devm_device_init_wakeup(dev);
-@@ -934,6 +1259,7 @@ static struct i2c_driver pcf8525_driver = {
- 	.driver = {
- 		.name = "rtc-pcf8525",
- 		.of_match_table = pcf8525_of_match,
-+		.pm = pm_sleep_ptr(&pcf8525_pm_ops),
- 	},
- 	.probe = pcf8525_probe,
- 	.id_table = pcf8525_i2c_id,
+This series is rebased on linux-next (next-20261127) and builds on the
+following unmerged prerequisite series:
+- [PATCH v2] clk: sunxi-ng: a733: Keep SCP firmware bus clocks enabled
+  https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com
+- [PATCH RESEND v3 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
+  https://lore.kernel.org/r/20261124215048.42074-1-pmazzini@gmail.com
+- [PATCH v4] pinctrl: sunxi: use automatic voltage detection on A733
+  https://lore.kernel.org/r/20261125-a733-pinctrl-v4@gmail.com
+- [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC support
+  https://lore.kernel.org/r/20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com
+- [PATCH v2 0/4] serial: 8250_dw: Allwinner A733 UART support
+  https://lore.kernel.org/r/cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
+- [PATCH v6 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 support
+  https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
+
+Tested on OrangePi 4 Pro V1.3.2:
+- make dt_binding_check and make CHECK_DTBS=y pass with zero warnings.
+- Boots cleanly to /bin/sh over UART0 (ttyS0 base_baud = 1500000) with
+  RTC, pinctrl, AXP318W PMIC, MMC0, and PMUs initialized; SDHC card
+  verified on MMC0.
+
+Changes in v3:
+- Rebase onto linux-next (next-20261127) and AXP318W v9.
+- Drop no-1-8-v on &mmc0 per Andre Przywara's review.
+- Switch &mmc0 vmmc-supply from reg_dldo1 (1.8 V eFuse supply) to
+  reg_swout2 (3.3 V VCC-CARD) per the V1.3.2 schematic.
+- Change &mmc0 cd-gpios from GPIO_ACTIVE_LOW to GPIO_ACTIVE_HIGH
+  (with GPIO_PULL_UP), verified on live hardware.
+- Link to v2: https://lore.kernel.org/r/20261127065343.1449675-1-alastair@d-silva.org
+
+Alastair D'Silva (2):
+  dt-bindings: arm: sunxi: Add Xunlong OrangePi 4 Pro
+  arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro board
+
+ .../devicetree/bindings/arm/sunxi.yaml        |  5 ++
+ arch/arm64/boot/dts/allwinner/Makefile        |  1 +
+ .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 72 +++++++++++++++++++
+ 3 files changed, 78 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+
+
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
+prerequisite-patch-id: cdfb39a40db2a16f92458a1b49ad6192e8aa69d6
+prerequisite-patch-id: a3e883da50bf03e8f522444def66fec7f996ffbe
+prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
+prerequisite-patch-id: b5871e4b44b9b1eb7304601cf984a646bbdbbb86
+prerequisite-patch-id: c598480f753e36b7f6230129b864c559b9f185d5
+prerequisite-patch-id: f86b468a896a40f132adfcba885700327dff1bc5
+prerequisite-patch-id: a733e6bbf6de77dd9f260e65912894fd4d97aa78
+prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
+prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
+prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
+prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
+prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
+prerequisite-patch-id: 4555860586ef50f27bf787a23f6ba693e9c3b0d6
+prerequisite-patch-id: 0279f281cd59cf54bceee39b0fa4d0b6a7b87c48
+prerequisite-patch-id: 14424bd8324b6cae2b8c4d6840df0db626d1385f
+prerequisite-patch-id: 7b42728bc8271e5dfd57fffec47a7f5745eff357
+prerequisite-patch-id: 74f5c7d066477024a374a789b3180e841398fb07
 -- 
-2.34.1
+2.53.0
 
