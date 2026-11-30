@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796037868;
-	b=vo9A+Z+GLGBF+FnnXO0DpZAbCt2x6Fm/u3fOVKkVFtFW/4+P+KmcXJtzuCO5oBdb3OtN
-	 VQPjjyleuaQykU6ZuZAau8CbSTjeV1QRKn7WxK5OnoZjgD+BMtD1B5fdyiI1BiJiaTAD+
-	 p5vJuVB/PlJ3jgBdmg1xg+MgX0ML4gZIAdbXRnDpU/r5qtE2RxgjTM7ZVvB1iNAPuwucJ
-	 l1n2i6YFfrolxBFqzbmUw3mC7bYoS30Rcqni9AEeBsJXrgQfPnrKYA9xVqiM3lX0ctVif
-	 gqPJxhHGUZCvmYpWWL/w5VJ59f2xo/OFm+WVWxXFQOYXCMXyUwn21conFb+moMr0hUA==
+	t=1796037953;
+	b=nVMAbL5HPExh/QR7W+HnWMWVVB9GGv8+W3T9saxbcKwbJ5yawVShO4vhDrH/fE2jNJBJ
+	 rlkTSOLuLzINolbHuPwFMY+SE6y/Hr7fx//t9D+2adDtoQQV5SmzW6yMvierYc30bIjrB
+	 5/ylLjkzooX5ejdYOyhbzsQ3O/Mw1vgzOPFV1uUeSHh2fF0hy1zx8juThGSLmnYJ+SGHf
+	 YIcCvgtj/gOJCJbl5bKxvtOGT+nQ0p/nc/m1RP7ZspVWOWlMTKJhaXt4IbZKAc1bnsRpm
+	 5Q6BEBeXkIsXX8CfctbVr4BszUKYUqiT5CSPCBD3mx1QTdGfObpIUlsOoFXygX2nW+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037953;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fSvJ7KdxPr6nPTC/bIls//fMG3XO6M37mDpgYsdV2U4=;
-	b=lgbMYe7ZXRhmJJQfNrGv3fuYgCGYkE1MfeESfPZxSv5UfXu+seeiAxcXAMKBHE8S+1dC
-	 rJMH6yhv09cwAEHDj0LrJ/WJnB11umh8DrUCbWhF3kebWWvHDhq5Ld7KRHpVMjX3+/1hd
-	 zgQY2kQ3Q4gXDMafLn+d0ztbAVc2QyY3TdfJ0YgCdELDkRmoaOUyHx/uPKau6tFV7C03+
-	 44Ah8GgyckTyhY8odYTx22/ZYplsyRT3UhUCHD18p0cW/dY1XkDTqRR6Gf4b252oSLbKR
-	 pjRtXR6PPjSLMm/UXBkqmEMANs6NQINXr8Z2W0xOmj6Vhkz4n9uA3k+wlzBvuqAHNEw==
+	bh=67p42Ur4a4Bar066ZWMmJIoHasjU5SPFeoexw1QiZaQ=;
+	b=hW17rm5f/EH8tDi86fJc/YGEDEVt2c91CBe9uCpes8amaGKGKonsYznCKgF5CFYoQbjP
+	 R2ZN0e9lVLqlYQY8IKlT+GbpFTMCcmJa7VLaUxo84ahzCWP8XbF1vcUlJcjsVl/pzhadk
+	 etgZ4gGE/pCWt5qasM+IeYQYxWCUSb9k35HKvbjgvlNnrHdYcbU+IKdzxoHw2qGqcLwop
+	 ppha8JWtfbWqH0SuPy0Km1GEqUKM0ws1H55lxvoKg9HmEknE8CjiTIyCfglbKFyr+bcF4
+	 jbpn0KlpDiEy0Y3bAiTbhJB2QrbGFawNA7cRaGkv5uJ63D4CW3aL8EI4gam9ydnWUMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k5ODd73Z;
-	arc=none smtp.remote-ip=209.85.221.169
-Received: from mail-vk1-f169.google.com (mail-vk1-f169.google.com [209.85.221.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcLnFkNj;
+	arc=none smtp.remote-ip=209.85.222.45
+Received: from mail-ua1-f45.google.com (mail-ua1-f45.google.com [209.85.222.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF3CC606A31C
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:24:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF3CC606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3470606A327
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:25:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3470606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k5ODd73Z
-Received: by mail-vk1-f169.google.com with SMTP id 71dfb90a1353d-5ec20398b05so8547805e0c.1
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 03:24:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcLnFkNj
+Received: by mail-ua1-f45.google.com with SMTP id a1e0cc1a2514c-97ca72f2cd9so5486703241.2
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 03:25:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796037867; x=1796642667; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796037952; x=1796642752; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fSvJ7KdxPr6nPTC/bIls//fMG3XO6M37mDpgYsdV2U4=;
-        b=k5ODd73ZsVeVa3TCoweimz9ft+vrxxaHRaIzYY7Qg/MlIEdPTMJdMeF5u5eXBl6D5T
-         ++no0zmv9v3IfkDF1ZYhhs42d4It1if3AVR5P4JM3ij0YjCTzSz+ayZHxRqgY5L9Uj+j
-         SvaCGUoDO63rPjwHcrxnAq93jX8JiBox3QN2lecBQPdwKaee5d4+ha/1CxpDhPcNgHPy
-         8lQ1Lb/Pf723lgkO7sNY+bTH+WWYyP6a6X75DzAezYBBXZucqLwCmCrwaC3yx55GrmDd
-         gIpE3QkcOpkgnoocQzNea7gvatZG49F3t/swqTjiPD8lY2AkI1LW2ZNbyfqiUBPYuGOZ
-         YCfQ==
+        bh=67p42Ur4a4Bar066ZWMmJIoHasjU5SPFeoexw1QiZaQ=;
+        b=dcLnFkNj0eLKS9geCK1nryXPtBDWIqKCz4b0fXhqOaaLa9Gjpc/vEHrfqxOZpqqsek
+         e+m9Bma31oFfngooTPpJtiBmdkZgA0n7HSu44uCeif7XDv/dQlrqOnpyC8k5UmE60A8v
+         T281eHvEtS8RlXNol2+NE2sL027Uyw6jsN5k0cu4pQwx8XU/aDqUBb5EEVwb6EDWR3PE
+         HOe7xkXXYnLMVAOe45RvgkbLtyA41JorgVK7lPoPCu7khZU69oIBrrjqXa9s6hXwEUwK
+         SGL/1LtWwzGJ10aDc/Ea8pWkLYkCVbUB3Nrdc1p0cKLmLPfEx1E4gvPw4nFLtxJailvY
+         lGpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796037867; x=1796642667;
+        d=1e100.net; s=20260707; t=1796037952; x=1796642752;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fSvJ7KdxPr6nPTC/bIls//fMG3XO6M37mDpgYsdV2U4=;
-        b=xpv5Noeig6TBxhmWe5JrwDkVeCBKaYAuf56G3/HrZC9u+mYEweh4MdKUqP8wKYxrCL
-         refYZSsQtgtR93ZQT/ZKKY2N1Tysb7ZWep+CTTNoGi53GYe5cCdwjA2dqRfJxft0EX5o
-         EGgMzS0uM+ePqq4ZhGJRpwD6TBV8O+okAKmr6XZaG475CPoMrmF/lPGd9XgX1E82Kf8i
-         pusks/9/Dnt237iJLBeKgxs4KUaHXZP4eHy3hM48JngKBmZolzDLDYoJCPWmfgsJeNSs
-         Xt3CbYlAJzlmdbJ5GG46MMiMEovAqgr7sh6LT3EUNsS+mpsJyJjUAmsnJ8huKnIrek2X
-         BP+A==
-X-Forwarded-Encrypted: i=1; AL+hErEcE8vXfQ3994Hdtwf7ynpp1rt7KCjo0s53EIpbrCV4vRWBOle8SWjM0TJxEjvAay5iWWgojLMDFaDP@vger.kernel.org
-X-Gm-Message-State: APuU4Z8nYzmg9bEtq7KfcoMwxFe0Tj/eH5TcJsXqt41NepVzn1F3xu5h
-	fWYWjCrsh3YZCkGx6HJgu2yCX0a2uWCW/4llaAKNxSXR8Mxqe0WsaSCw
-X-Gm-Gg: AZFdTZdiST0oZ/bjYf+18BKTLPTYF680kJGfPdKWxy+cdZcQn685nRuwq9CU4teDqWY
-	s4CZcjDTMctkekirpclF61dKtBuYgxT6rgPJLpSvZOSQ3HNkcx9Kq6+vThgtThWL+J4knMIdEsJ
-	IZHCKxu4fKYX3MRAzJZNpdRgo6wknB8bootBGmYscKnMT3AXeJojrMfY+EtQgacA1Z0ZZbIgJZd
-	KE0Vu41yZx9HgCN1Gu0G91mnEUP6TTPyyTrowmHfFHmibq3fuMYSxgX2KlI9RkBeBk676wt70HM
-	3Y1t86ne5pkrKKfYTse5VdJgILQMbcECKk/K3mPs3v6ODmedU++PwX8wVF3DuktK3+3YoVLFftj
-	md8xCVWpzgBNGf1H/vYY+stnQtSHgJuIKXncvWrOE7wneDI/4ZHqQgz5NrXnLWCcSbNWJRLhd00
-	7qjH7p27D0GS+ALfE5E0fK/eXR5hw8T1t5KwETtItXv9lW0Fclid5cZNuzl00RW6ToSig1KsDNt
-	xqsECIGWhBl6R+2CQpkHzY/2y74ZvBrBtREGcDcsx1qyB/XXs7R9xM+PZxIFWLf+Rp2GhDe+Lv+
-	Ych29u6CoUutxqJ0IIjMw04+Fu9FG3Y3WNkZEsfPrVhV4pKII3qmUIKjvv7bgH7dIG9IGKisQNY
-	suaIDeXoUDKgG6w2e5BPRwWDmyoMuDlZCo3zjqaqK5wwonxEBXlN33qMpEoqiqPMUJI+DAQ==
-X-Received: by 2002:a05:6122:4d08:b0:5ea:a1ad:6376 with SMTP id 71dfb90a1353d-5ee8adf13e9mr21512136e0c.1.1796037866718;
-        Mon, 30 Nov 2026 03:24:26 -0800 (PST)
+        bh=67p42Ur4a4Bar066ZWMmJIoHasjU5SPFeoexw1QiZaQ=;
+        b=Smhj5TZoBwGkVfTae9xIF8ywzkSxA24gBvoyOuCs1B7uYtRpJ1x/9J88pfPP6lcxbY
+         P/kOUdS2N2hp4CVMe48suYZa/Vq+kL6HLF79AODCwPAb1Lmr6NG2l37QjSEWB58lICRX
+         Of8bLoO/NgJF3YyS3rY1lNsI9dWKtKDxYntP9PmzfxvNmlH0QjhoNcYZ2OFgyYMb8JrZ
+         9qUo00QGHD1gBvqsUSoRACxnT0GjTB0rzorZkpjMe+HFjJhO7Mun1OfnAEn+j9IZfuXg
+         dVo7Xx7f4g6oG0l29g+DDFBySwkBpkQP3MJowu6+fL8DNpJcPpsanqyyrqLwkBtHNur7
+         rbIw==
+X-Forwarded-Encrypted: i=1; AL+hErE5OklEvAm6HRcNbWXLuMM7w0lV8MsPCY63CdSkqWwtjHAYsfPUq2XkfPgd1WPZoA9uyP+IK3Sj/vwK@vger.kernel.org
+X-Gm-Message-State: APuU4Z9cu+G9OhiutnOHlS9EASQ5NW6t+QvaswuqzEcWg34sS2PlismD
+	oQn19DiV+cVywS6hsxz8Y7uGaAVrDEZZHtHJhUn6k116w0WN9iPtYwyY
+X-Gm-Gg: AZFdTZfxd2PO4L/QFKKm+EyiC7YZXIISbAMnrHBBj8Xl0n2bJq2nLCYLIaaUDyS+72b
+	8P6VZ0tsA/fpVNFIO1IF5L7+85sWdvZe2d70Oi64zc+fj4+UKkGdF7boGROQGniaTKC+UVxjVvb
+	PusDG9RUvWWD/VNGv8DnPa5mHTrBilapNGEumz6q/82ofw6tPiwAFHjdO8KqGQPIvpErJ78hf6G
+	2tJQur4BZAZ0Ta+r/Fb3JnHGhHp+rhSk3EvlzvqKxIUmGahkvdKTz7p4mKK5nOLJu4Dn3aB0rr+
+	s/Qhk3/BIyWI3di/E//GaJn1A4ZZ7qFk0GN3LweM2BYZqEtWA18n7SGFM2rCWKu0u17sxmPVHX+
+	CkIxgqJuoriPvGxzFVJAIzFZ3ShxwZE24ys7GVRztqbkZhBlhpU2oPWs0v/4aZ9aKUziygEaRPP
+	z9d9XwNqsCIDUO3HMBrapu1BNI+YbxdUpjJf3CLa24FcXsG/ZrODzOTZiWhSiAT5UOwMhhtaDtm
+	mm48xOKEAXzplcZJen/PMpgIIMObSzd07NeHXh025kPENnSprCAZPoOD6fQMBvgbRJzIh/Ft9W+
+	xFuWVw5RFsGk2XDqoddX2N0FNIffc9mS2Kd6Qwo18JVF7xyqtn/tJga4x++vRQ5K+MlmM/aj+Lk
+	VrF8DEMLSiMd7AUrZkB8FSwAHgh7pi+8XDcgl2ak0yJIxcoG+
+X-Received: by 2002:a05:6102:580a:b0:7ce:6289:314 with SMTP id ada2fe7eead31-7d7393fd96emr20346647137.14.1796037951855;
+        Mon, 30 Nov 2026 03:25:51 -0800 (PST)
 Received: from localhost.localdomain ([2804:1b2:aa42:d9ac:ea7b:56e6:1aaf:485f])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b6641d6sm32480880e0c.17.2026.11.30.03.24.19
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6e08a02asm33582313241.11.2026.11.30.03.25.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:24:26 -0800 (PST)
+        Mon, 30 Nov 2026 03:25:51 -0800 (PST)
 From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
 To: Alastair D'Silva <alastair@d-silva.org>
 Cc: Vinod Koul <vkoul@kernel.org>,
@@ -102,12 +102,12 @@ Cc: Vinod Koul <vkoul@kernel.org>,
 	linux-sunxi@lists.linux.dev,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun50i-a64-usb-phy: Add Allwinner A733
-Date: Mon, 30 Nov 2026 08:24:08 -0300
-Message-ID: <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com>
+Subject: Re: [PATCH v2 4/9] phy: allwinner: sun4i-usb: Add Allwinner A733 support
+Date: Mon, 30 Nov 2026 08:25:37 -0300
+Message-ID: <20261130112538.48119-1-vinicius.eduardo.pedrosa@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130011623.3475209-2-alastair@d-silva.org>
-References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-2-alastair@d-silva.org>
+In-Reply-To: <20261130011623.3475209-5-alastair@d-silva.org>
+References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-5-alastair@d-silva.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -121,24 +121,31 @@ Content-Transfer-Encoding: 8bit
 
 Hi Alastair,
 
-On Mon, 30 Nov 2026 12:16:15 +1100, Alastair D'Silva <alastair@d-silva.org> wrote:
-> The A733 USB PHY requires the OTG/PHY register bus clock (bus) in addition
-> to the two PHY reference clocks.
+On Mon, 30 Nov 2026 12:16:18 +1100, Alastair D'Silva <alastair@d-silva.org> wrote:
+> Enable the PHY register bus clock (bus) during PHY init, and keep PHY0 out
+> of reset and SIDDQ while any PHY is active.
 
-My A733 PHY binding v2 [1] already adds this compatible with the D1
-fallback, and Krzysztof acked it. Your patch adds the same compatible
-without the fallback and requires a third clock.
+This overlaps with my A733 USB PHY v2 [1], which adds the same
+compatible and of_match entry.
 
-On my Cubie A7Z, USB1 enumerated at high speed with no bus clock
-specified in the PHY node. I haven't checked whether CLK_BUS_OTG was
-left enabled by firmware, so this doesn't establish that the clock
-is unnecessary.
+My patch clears SIDDQ in HCI_PHY_CTL before deasserting the PHY reset.
+Your PHY0 reset and SIDDQ handling might be complementary, but 4/9
+doesn't include that early clear.
 
-Is there a manual reference or a test showing that the PHY needs
-this clock explicitly? Could we keep the D1 fallback when combining
-the binding changes, if it's still appropriate?
+On my Cubie A7Z, the current order had USB1 enumeration failures in 3/40
+warm boots with a separate local PHY tuning change, and 1/31 without
+it. The early clear had no failures in 60 warm and 10 cold boots.
+I haven't established why the order matters, and the comparison
+within the interleaved run wasn't conclusive.
 
-[1] https://lore.kernel.org/r/20261116105544.669029-2-vinicius.eduardo.pedrosa@gmail.com
+My driver patch has Manivannan's Reviewed-by, and the binding has
+Krzysztof's Acked-by.
+
+Would it make sense to base your changes on my v2 and keep both the
+early SIDDQ clear and your PHY0 handling? I can test the combined
+code on my A7Z.
+
+[1] https://lore.kernel.org/r/20261116105544.669029-1-vinicius.eduardo.pedrosa@gmail.com
 
 Thanks,
 Vinicius
