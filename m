@@ -1,66 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046247;
-	b=01Bf28SzScaxG09s1jVRRKeuMEw4VxHoPcNyqxV5mdJdQ97z+Lm1pX9uOKRwloDvSFjy
-	 ztIvZQ+lM24pXx1BCymuzamIzQ1/8SJ5Hd0ZY+xBZteHPu0swe3vn12EDJnTncJeaDmk8
-	 /bMHGM8LEW2mPMMbzGSLx/zar3EnaNfy3wKpk/dOQ9HR6yCYugDhER8W4hIUu+ZrAiiEG
-	 P+CEGiO2j8MZr1V//l/i2uvi7HB4XFvR29z6doLQgvSYMMi/VEP7PeigPbElU87DGJrZz
-	 kUlX6j7yJevLGWle54TmESSqkV1oHSZbGT16iAAlsJZQ5J70cmNlBI7zi0aeYHF+4Dw==
+	t=1796046359;
+	b=J1iAOKXkxB8lQP5Cg1AjqWWILQGJKh+iZI3bmWsAWIwzHkPf0Jy8D69V6Auy6WqbZ6gA
+	 cDxfPEs+HKsJedTwvcnM+kLkO07RDj8TxfjJxWsoi+ow3HUp9eV9Ecd97lpP7iyCScyCp
+	 nvQlVPKxJgH7jc+Wa3LtVJ9fcqCIPzpSWr/2jmp8GzMYOShf08uet4HU1F4eCBptbnnAn
+	 95IlIGZetT43fT+64KoykHv6Iac+/BQL09KCYaS4d9OHHdnIjo41SIKx3QlzXbtXtwSCR
+	 x7F+2udz4hipjZQm/bK+gVAtHYXb8npKhdvdDxmxVNu4Dy6Qq+peKY4e3qaAs3Dac0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046247;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=0yFjaQG0ljcTbJvj44/XzUNTZm1ZinE3nuAy7aSlKdo=;
-	b=ObJYLCMffvn0/rG6DJoRxawhJyj2p+HgZTokQXxXxoIES1amNtw96igsJJ6F8mU70LMl
-	 NrMhTtwTDpRK3TEjXCpZO++mCDLt/d+zq3S9UjuiseajdxftkxS6NnU0WRdbfDTr4VpqA
-	 aEd+qltZYIrSbAiPpbx6u7gAaRSZIb/t+B7SBCwbmQ4ml0sM1IxDGol8/kIPXJ0QiyM86
-	 WK1neP35gY0hmeku3cdu5g3b7tQfuTFlbmx2msGswytNlan1jKrgRO0vBYXqHhtmFmEvf
-	 fLJbK7F+QO8x92M00mLti0BwyxvLOvtdEa93zlo6084KPS2Mz3aqAPAiae7lEb0R2Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046359;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ulw4/2HowjWFoRnWxBqL+4eU98sIHAM2i+Y+psHHbxI=;
+	b=fbzBtewYvUnthogIFlv5BT06Jh81ZVlvOHrIh/wskciczvk5xvWggPvstbVxkKptH9PR
+	 mLowpyxeR+YfPRn0cS4OLZrHsLbFyMWf2aoIP+ryTKCxMw4XGDk+UgS/tMbIWHxDqbDf9
+	 LYIBVdIaMTNk1s2A+u6Js/+xgZ2g5bjQr7QlX1nj26ob5qom52Iog+PoOT1YA4RrmpOOD
+	 qW3bSIoE0LuarS5oZyFsOIEdZvFJkqBGyMK5oGPzEvBF4fIvnergWFZhauE+wQeHbK2Z7
+	 ZkS8ky7mINqGFQXkYzxJh4jCJdOwVD8IUVu9PMeyFgudw0q8ei8HP67SccndDKjjdyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=WK3csnGx;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=In4cYOFl;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F692606A325;
-	Mon, 30 Nov 2026 13:44:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F692606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761ED606A320
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 13:45:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 761ED606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=WK3csnGx
-Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 438474B0;
-	Mon, 30 Nov 2026 14:41:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796046088;
-	bh=kra3RosJp6zdjR4MBuHILu0aRfCBBW1SY7iXj0PFbzA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=WK3csnGxfC4hNTom0uqt5y3Rmkm7j+8gUbDnJbpoXZYDgFtEg8Qa71Yea90lIx2bN
-	 +3oM96Q12fa3lyW2Sxcbpz596+MIi/+23q9POB1astDaRi7b+rCUa1o4Pix9uHZUAR
-	 mHLqVH18boI4aBWAsP7qsVlgMpwe/n29WumVCGRI=
-Date: Mon, 30 Nov 2026 22:43:59 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	linux-media@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v5 05/11] media: imx8-isi: Apply RAW output format
- workaround at runtime
-Message-ID: <20261130134359.GE24781@killaraus.ideasonboard.com>
-References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
- <20261116-isi_imx952-v5-5-46de1d24efd4@oss.nxp.com>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=In4cYOFl
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-48e47347279so6396980f8f.1
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 05:45:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796046358; x=1796651158; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ulw4/2HowjWFoRnWxBqL+4eU98sIHAM2i+Y+psHHbxI=;
+        b=In4cYOFlRrzDodaseYm61VCXkXd1I8CaiFxShXabBiu1wC7a0pijRg4pHggMopaE/o
+         ohplKTm37DRvkR3Np2ioTdRaYLd3YF/jacEanpkaXCONAmi60OpCuOklueqFrNznoA/c
+         LMhrpY/yCj+ex41Wt1EMS+jdjSh8YbOMiLpFXWq9lQEyOg5lIOeKJHDwg1+cR/oH3eLj
+         zX3WytRFTFD5x72k6OoDEKBEzsuL/I89fl8sXSXr/C9roHJF3vX0ALMnQSEiuI8loEoI
+         Y7l2TCu5IUyfKZqRueGZnyQJANGz58JB3sWwy61De4EZRh8D92mG+UWNhOCYHa3NKzPj
+         Ya8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796046358; x=1796651158;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ulw4/2HowjWFoRnWxBqL+4eU98sIHAM2i+Y+psHHbxI=;
+        b=dr7aIfuzqXhLmV13mbUrF32jMUb80rcW3IXrGdeTLjs6KJY9RUUNGeBK8uJs2esBO8
+         kV2MJkoeMMecQn/hSWsNbuUrgUQBsf0HbyM3pnKbWyb1r+rgIO1+m2TIr/a+i6J1MeJm
+         z5lwj6YeOqRQm0hCR7OkRh3oM4XoH4E2OAesvaTPtRH85fKnejEbe7KpRYht6XcABP3j
+         E54KesfzROgqbW5bwL5D/YrzLuCgi+RcdJt5zxxdge5ZqQCmNsNog3a2LbCKzIMSBrr4
+         3qbN6KivYoPy8utik+gZpD00aCA7Ay5W5xqgKvAp0oj+LUcGciLNiMfGBUuxB7SY8L+N
+         eoPw==
+X-Forwarded-Encrypted: i=1; AL+hErEyGGIS6KYI2BXrGqJ6iluNkriPfJcRwB4ejNLEMyH1TFiin/jyhMzNS8b2XgWKvFmnj62fPjiPZC8f@vger.kernel.org
+X-Gm-Message-State: APuU4Z/kYK1Kg3yamIf0OladDNtyePjTQDTikhO9RqTQvbeQ9qiNbQPi
+	1qUQbBEhkZoGpUJC2ELH9ZG9aMrk/0uDv6dtKGdNqgME6HHf86aqxtuaH20HUkpXOHg=
+X-Gm-Gg: AZFdTZdy/wTH3L6zPGbFhFaIKiFpDJCU3B5Ti891UPI/DUDt3LfytL73U6lRzeF33oy
+	X6uzkR0AaGu6FF3jPbWVTqH9oZeuMYW+xum8kkgfvKMjx8YNxiNL3c4p6LggvXs+cfiQ4LJq6B1
+	Gjgb26aIFE0cs/1AQqZYy0lkz8/MxwRX+c6ZqKAQ8VOIKC1T1FTR36avm1WRlc1SgJRet++aQlw
+	VQIwitWI5eX0n8Vwyz69Mkb37H3sgrjLUdFJnjwbOwT/lJe4Fsy3RiDJEg0HLVCQ3ArzYUaZiER
+	ocuM3QEP8rjh1V19YJsc1FRQELpOutmUwC4cUwjeu0bCNHecall934+oAkojF8Xyl95lvTE13iN
+	n/PMiZ9wvtXLg1AiY9b1JTtI7B1Y/KO0h6mtC9OhvCV0ZBcGQoJqVNO0TDuYtMp2+TZbHzqtWMm
+	sI3Yhv36kv95zOCPGC5WQB5GvVMhG963R+ptdrhnH5Y7pRj9hNWaL0UuGxq1Sfx3Rq/JlwkBIS3
+	mYmNLqLMrkeQzjTI6mwXpGfwrrsleLMZ2MJfTe3IY1YM+yjF+GCbS+81EQhigoa7799AK7IEL4p
+	1CfD1NTH7hlQGPeREn+jcBKNdSjtoUD2SA==
+X-Received: by 2002:a05:6000:26c1:b0:4b3:b495:d5ad with SMTP id ffacd0b85a97d-4b3b495d6efmr49412473f8f.23.1796046357645;
+        Mon, 30 Nov 2026 05:45:57 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4ab6bb989eesm64417314f8f.50.2026.11.30.05.45.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 05:45:56 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:45:55 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Xianwei Zhao <xianwei.zhao@amlogic.com>, devicetree@vger.kernel.org, 
+	linux-amlogic@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+Subject: Re: [PATCH v5 2/3] pwm: meson: add the PWM count driver data
+Message-ID: <aw19qgHbRH9oGfYL@monoceros>
+References: <20261130-s6-s7-pwm-v5-0-396935d2987d@amlogic.com>
+ <20261130-s6-s7-pwm-v5-2-396935d2987d@amlogic.com>
+ <sashiko-outbox-241019@kernel.org>
+ <aw18Za1zi5XLNV4r@monoceros>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,205 +99,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="v5dej3uek6gsg335"
 Content-Disposition: inline
-In-Reply-To: <20261116-isi_imx952-v5-5-46de1d24efd4@oss.nxp.com>
+In-Reply-To: <aw18Za1zi5XLNV4r@monoceros>
 
-Hi Zhou,
 
-On Mon, Nov 16, 2026 at 11:28:23AM +0800, Guoniu Zhou wrote:
-> Refactor the RAW format handling by storing the actual hardware output
-> format (RAW10/RAW12) in the format table instead of the workaround value
+--v5dej3uek6gsg335
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v5 2/3] pwm: meson: add the PWM count driver data
+MIME-Version: 1.0
 
-It's not a workaround, it's just the correct way for all platforms
-supported so far to produce the RAW10/12/14 formats that V4L2 expect.
+Hello,
 
-> RAW16. The RAW16 workaround is now applied at runtime in
-> mxc_isi_channel_set_output_format() via the new isi_out_raw_shifted()
-> helper in imx8-isi-regs.h.
-> 
-> This makes the format table accurately reflect the real hardware
-> capability.
+On Mon, Nov 30, 2026 at 02:42:10PM +0100, Uwe Kleine-K=F6nig wrote:
+> On Mon, Nov 30, 2026 at 12:06:44PM +0000, sashiko-bot@kernel.org wrote:
+> > > pwm: meson: add the PWM count driver data
+> > >
+> > > To prepare adding support for XYZ which doesn't have 2 but 1
+> > > PWM outputs, make the various loops iterater using chip->npwm
+> > > instead of the constant MESON_NUM_PWMS.
+> > >
+> > > Reviewed-by: Alexandre Mergnat <amergnat@baylibre.com>
+> > > Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+> >=20
+> > [Severity: Low]
+> > The commit message still contains the literal placeholder "XYZ" instead=
+ of
+> > naming the target Amlogic SoCs (S6, S7 and S7D) and has a typo in
+> > "iterater".  It also omits that this patch adds npwm to struct
+> > meson_pwm_data, sets .npwm =3D 2 for existing variants, and passes
+> > pdata->npwm to devm_pwmchip_alloc() in meson_pwm_probe().
+>=20
+> The typo is mine, please still fix it :-)
 
-The commit message should explain why.
+I forgot to point out: Please don't describe every implementation detail
+of the patch in the commit log. So mentioning that npwm is a per
+compatible setting now is fine, but passing pdata->npwm to
+devm_pwmchip_alloc() is too detailed.
 
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-> ---
-> Changes in v4:
-> - New patch
-> ---
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c  |  7 ++++-
->  .../media/platform/nxp/imx8-isi/imx8-isi-regs.h    | 13 ++++++++++
->  .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 30 ++++++++--------------
->  3 files changed, 30 insertions(+), 20 deletions(-)
-> 
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-> index 6aa760ce3605..cc52a90c2477 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-> @@ -411,13 +411,18 @@ void mxc_isi_channel_set_output_format(struct mxc_isi_pipe *pipe,
->  				       struct v4l2_pix_format_mplane *format)
->  {
->  	u32 val;
-> +	u32 fmt;
->  
->  	/* set outbuf format */
->  	dev_dbg(pipe->isi->dev, "output format %p4cc", &format->pixelformat);
->  
-> +	fmt = isi_out_raw_shifted(info->isi_out_format)
-> +	    ? CHNL_IMG_CTRL_FORMAT_RAW16
-> +	    : info->isi_out_format;
-> +
->  	val = mxc_isi_read(pipe, CHNL_IMG_CTRL);
->  	val &= ~CHNL_IMG_CTRL_FORMAT_MASK;
-> -	val |= CHNL_IMG_CTRL_FORMAT(info->isi_out_format);
-> +	val |= CHNL_IMG_CTRL_FORMAT(fmt);
->  	mxc_isi_write(pipe, CHNL_IMG_CTRL, val);
->  
->  	/* line pitch */
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> index c704be882705..0f3ada30e71e 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> @@ -421,4 +421,17 @@
->  /* Channel Input Buffer Extended Address Bits */
->  #define CHNL_IN_BUF_XTND_ADDR					0x00b8
->  
-> +/*
-> + * The ISI shifts the 10-bit and 12-bit RAW formats left by 6 and 4 bits when
-> + * using CHNL_IMG_CTRL_FORMAT_RAW10 or CHNL_IMG_CTRL_FORMAT_RAW12 respectively,
-> + * to align the bits to the left and pad with zeros in the LSBs. The
-> + * corresponding V4L2 formats are however right-aligned, so
-> + * CHNL_IMG_CTRL_FORMAT_RAW16 must be used to avoid the left shift.
-> + */
-> +static inline bool isi_out_raw_shifted(u32 format)
+Best regards
+Uwe
 
-Reading this function, and other similar helpers in subsequent patches,
-I think the APIs need to be improved. This series makes the code
-complicated to follow, with functions whose names are confusing. It
-gives me a feeling of LLM-generated code, that is not completely wrong,
-but also not quite right.
+--v5dej3uek6gsg335
+Content-Type: application/pgp-signature; name="signature.asc"
 
-> +{
-> +	return format == CHNL_IMG_CTRL_FORMAT_RAW10 ||
-> +	       format == CHNL_IMG_CTRL_FORMAT_RAW12;
-> +}
-> +
->  #endif /* __IMX8_ISI_REGS_H__ */
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> index af91bd65b2c1..978a637f539d 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> @@ -218,15 +218,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.depth		= { 32 },
->  		.encoding	= MXC_ISI_ENC_RGB,
->  	},
-> -	/*
-> -	 * RAW formats
-> -	 *
-> -	 * The ISI shifts the 10-bit and 12-bit formats left by 6 and 4 bits
-> -	 * when using CHNL_IMG_CTRL_FORMAT_RAW10 or MXC_ISI_OUT_FMT_RAW12
-> -	 * respectively, to align the bits to the left and pad with zeros in
-> -	 * the LSBs. The corresponding V4L2 formats are however right-aligned,
-> -	 * we have to use CHNL_IMG_CTRL_FORMAT_RAW16 to avoid the left shift.
-> -	 */
-> +	/* RAW formats */
->  	{
->  		.mbus_code	= MEDIA_BUS_FMT_Y8_1X8,
->  		.fourcc		= V4L2_PIX_FMT_GREY,
-> @@ -240,7 +232,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_Y10_1X10,
->  		.fourcc		= V4L2_PIX_FMT_Y10,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -249,7 +241,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_Y12_1X12,
->  		.fourcc		= V4L2_PIX_FMT_Y12,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -312,7 +304,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SBGGR10_1X10,
->  		.fourcc		= V4L2_PIX_FMT_SBGGR10,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -321,7 +313,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SGBRG10_1X10,
->  		.fourcc		= V4L2_PIX_FMT_SGBRG10,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -330,7 +322,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SGRBG10_1X10,
->  		.fourcc		= V4L2_PIX_FMT_SGRBG10,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -339,7 +331,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SRGGB10_1X10,
->  		.fourcc		= V4L2_PIX_FMT_SRGGB10,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -348,7 +340,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SBGGR12_1X12,
->  		.fourcc		= V4L2_PIX_FMT_SBGGR12,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -357,7 +349,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SGBRG12_1X12,
->  		.fourcc		= V4L2_PIX_FMT_SGBRG12,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -366,7 +358,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SGRBG12_1X12,
->  		.fourcc		= V4L2_PIX_FMT_SGRBG12,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -375,7 +367,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SRGGB12_1X12,
->  		.fourcc		= V4L2_PIX_FMT_SRGGB12,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
+-----BEGIN PGP SIGNATURE-----
 
--- 
-Regards,
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNfhAACgkQj4D7WH0S
+/k7f5wf/aV0hCx4JcGS0JNLYrmQlW0D/882jHGyFjiv+e0ybE233JNiLc2OI+L0y
+7wlpeWHIlcMooNYWwggb16jQpNpDV0MFB5qyejAQhz0GPzHIuckH7XG9f7zj+vHB
+IAW75ddcCC3KC9vqpstrq9u87465OSSxOYuCSpckUD4RUyxV4dvnZVUcPuj1nPXd
+lzb2AuIPPEahKpTNbwiPUC5a5vRphcjZG/UIGD2YDJtPWCG5aIhNDdoYJptGI7OE
+8Sez/vhZQjZk2WaOjn61z6G1MqIVIPPOFFSJYR15j3rupRYf6P2abYLvukF/qoeT
+MYNt1Uh9w/bZV6oigUMfeanWBj8mUg==
+=t5Jn
+-----END PGP SIGNATURE-----
 
-Laurent Pinchart
+--v5dej3uek6gsg335--
