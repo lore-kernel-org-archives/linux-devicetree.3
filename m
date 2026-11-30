@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796125888;
-	b=wwq07aSUYq+FBMJFr4LA7qfBBy4KWmqmod7c98rLJ8GWA7vcbWnHlFenZSVf/v2oxHGJ
-	 Wmnk2njhEJzOVpKF4P12xHOSzcnMrzt4nYq22YdVIfH53YKuo6D0scffPkQdYO1YrHcIa
-	 EtE+koBR9opEXIYHTzG8+j68AUTYO3PfhoT1h3fG2Q0QyYSRtlCC7Bzc+Ztvb5MfcA3iS
-	 0MubKG/v9Q10d2X5EqrvnRh+e9jiMJ9jP9PJ3Xsa+W2YnDegJvZgV32RRwaBUsxv9b7GI
-	 sbo8clm/aSgMFY1kBYVMkbbO9UY0As82HZChZHFJmNL0ugtSnA6SbjZugZsBZ4qzDWQ==
+	t=1796126550;
+	b=1OzKUEY+qWokYW3dmKayaLnJbJh9hz6o9rcUFh6krQyriTwkBaf/Dc37vsROssMpnCmD
+	 RGmMQBBnG989G0QoRE6ERsB/QnEc9Rs4ckyZa8QHfWGOUwkVS0yVy4m4DMIASOTMYZWlS
+	 uq17LuUYmp9BEtdg/s6NPH5EXZNqqdIBkzVDv9JhCGHh8FfymM1vqOiZ0V44TQAmDjEnf
+	 PtXzzSV5V0mLIWoreQ9Y2FcIwC934FaJPcW4u9dBthg59LaNz1g86YyV7A5yC9iC0YFzU
+	 Z8FNm1OOn3b65DOnNz13YWxl9qbPfrn6N1Snx8bOWhpFVPxkvkC7+VQ1QQlkDTramlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125888;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=u6rxfON/6TotD7PCFt79UhlaV9hYn2KWfKKSeZAf3yw=;
-	b=cBartmhcBt9GIigIk+ozdBnLxXhRIxp6OoUEHTRQ0rOClrVW4w3e7WIFBPGCtRVBk1n2
-	 jlk9dhEgcZJyeoW2DAXGU7b2ekOEC7YWTIOhnqdSV477vE5IACK9ioYqLEFmZxJVVcTbB
-	 iFe9QN1YKy5+chQAbSKEDBCw/K5Vf+zgl/WvMqHlRLbr+IzC1bAxeEHF0dBcyryEVz4VS
-	 TgUZ9iqkwKcCXMYWzTFFMcIGPEFOERpYlFjmMlHLgRbSEIiXam7bw++Xddl8nuuBMO2tc
-	 7XXM4ymXxTlx3w5oCXdidnlgn59eUywApFVtvY/ERMJQYQfTARdk+DDDuxfhKAVVu4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126550;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=jfFojdBNa2y89m8kK7lvC+AH/TNlFF0EqJGNx944dus=;
+	b=LIHTqqfj7PY9XFNIyPraNQ+X97rFshulGS9bddqv7aR2CVL3TUJmNJP/X9NzIIoWaWTW
+	 Rpzz0Vwjdo+puXT00d2kOvaYMolmEsSscG7rCZn1BcdmpEYINuzrGc0wDZgxy66spwTqk
+	 SsLqqoqsIuZ4L/tvJdbdsn5bl6rp4EAw8G4M2K7jvuk6tyuKzfdtqQvfqBFZWZ/sadCUz
+	 G3KLqI75X93hFrnCkIkBgHKHuTztHbZcb3O8brtb/ztslJuSPfFhwDEgVkUa81gkeb8Dd
+	 Phu6bstfQmcA//l9bXSyO/94jm697lqukfuOKocVJ+M7BIaM1PGi5dORMBWtoS7dUyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Vb5X/1Ib";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZJxkutS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89BA2606A31A
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 11:51:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 733A3606A320;
+	Tue,  1 Dec 2026 12:02:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb5X/1Ib
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BB841F008A0;
-	Tue,  1 Dec 2026 11:51:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZJxkutS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEAEF1F000C1;
+	Tue,  1 Dec 2026 12:02:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796125888;
-	bh=u6rxfON/6TotD7PCFt79UhlaV9hYn2KWfKKSeZAf3yw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vb5X/1Ib8iQlP3Ha/++7oFtlQGXUFKZ6OES20+LBjZADiK6quNJXALKWatdw6Q4UP
-	 n0zu8G3Mi5SVHliKwHfYqYy2KBKhPT7HTNzIzY87dh9NXbCLHQ3j1cKxAJW5KH3oEE
-	 2A0SlDgUokCz0A6BzHAkC0ToLO53oHNRzaGeNmwSeuVQyoBGhKhjADPKy8yksvyat9
-	 5VWnh6GG/y7XUJb8Zo/b2TJPN2bila9jl/bVkxHKWfIVBwn4YWdg1eXc9RVbBCwrdN
-	 3Hn3+/UXNZEMEy/qCOcBy7WZflvAIndyDN+Ph81yaX1FFi8SnnlXmIQNQ3P8YVgddO
-	 gFbEjdcvfxMIQ==
-Message-ID: <sashiko-outbox-243219@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] arm64: dts: qcom: Add the Acer Aspire 14 AI and 16
- AI
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Birk Skyum" <birk.skyum@pm.me>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261201-qcom-acer-aspire-ai-v1-3-384ff2fe30fe@pm.me>
-References: <20261201-qcom-acer-aspire-ai-v1-0-384ff2fe30fe@pm.me>
- <20261201-qcom-acer-aspire-ai-v1-3-384ff2fe30fe@pm.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 11:51:27 +0000
+	s=k20260515; t=1796126550;
+	bh=jfFojdBNa2y89m8kK7lvC+AH/TNlFF0EqJGNx944dus=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=JZJxkutSNeMapdGS0U0sXnPl2s5zq+veSsfdmvhNrETmLClAjo+K8fHwMGttHzYHf
+	 fXRMxzpt4dGYGiGy/bMD9Ua6/PUdsrx1h7VxTnH24t2BMdBJG23D+Z+kntYBuXnFPa
+	 GxYjiPCVymH3q5RdvuNOp9tHS5V2zFX4mEApcos5ffOPTciDfTnzRuurdMc9wN5u6c
+	 /H66jndveG1ehUdnrSfQQ2SvTC6A1GQKgI546YKgbpYI+TP1l+Oz7VYh3mVAVb7vsk
+	 Tem72Fh5vP8OSBQnMWfS9+F+lXuS82RggPQeL42jJtOA8LEsd1fZ9xS1KqfLqP7tF0
+	 J42CJs3i5msqA==
+From: Mark Brown <broonie@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, 
+ Abel Vesa <abelvesa@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
+References: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
+Subject: Re: (subset) [PATCH 0/3] ASoC: qcom: sc8280xp: decouple Arduino
+ Monza config from qcom,qcs8275-sndcard
+Message-Id: <179606624050.253439.7288786545989325061.b4-ty@b4>
+Date: Mon, 30 Nov 2026 19:17:20 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,146 +67,58 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1705; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=3vjEI/P0Koz4yMMhZJQjb6rOAjx2cFBq5V38p0eqqVU=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5tgeWTAwS8tgyueDN4bopus+mPOV5/yB85Z130vuu7
+ DzLVvIlrKOUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQATCZdnZLixkm1O0/3O3xNn
+ /45XdA17JrmZIT58st7LT4XrH0r8Ccxg+KfYeVs7ovYFm1jel0/vijwv7VHS25DYuX8Pb//M0pn
+ HTBkA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: duplicate tpad_default pinctrl on enabled
-  i2c0 touchpads
-- [Low] arm64: dts: qcom: unused dmic23_default and VA DMIC2/3 routing
-  on Aspire 16 AI
---
+On Mon, 30 Nov 2026 02:20:11 +0100, Gianfranco Mariotti wrote:
+> ASoC: qcom: sc8280xp: decouple Arduino Monza config from qcom,qcs8275-sndcard
+> 
+> Commit 4ba2678ad03e ("ASoC: qcom: sc8280xp: add monaco/monza controls for
+> qcs8275") attached Arduino VENTUNO Q (Monza) MAX98090 widgets, pin
+> switches, DAI format, and 256*fs codec sysclk setup directly to
+> qcs8275_priv_data, which backs the generic "qcom,qcs8275-sndcard"
+> compatible already shared by Monaco EVK, Monaco AC EVK, and other QCS8275
+> carrier boards.
+> 
+> [...]
 
-commit 1f6318354dfe06739254f4300f1938e7fa11528b
-Author: Birk Skyum <birk.skyum@pm.me>
+Applied to
 
-arm64: dts: qcom: Add the Acer Aspire 14 AI and 16 AI
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
 
-This commit adds shared and board-specific device trees for the Acer
-Aspire 14 AI (A14-11M) and Aspire 16 AI (A16-11M) laptops based on the
-Qualcomm Snapdragon X (X1-26-100 / Purwa) platform.
+Thanks!
 
-> diff --git a/arch/arm64/boot/dts/qcom/x1p42100-acer-aspire-16-ai.dts b/ar=
-ch/arm64/boot/dts/qcom/x1p42100-acer-aspire-16-ai.dts
-> new file mode 100644
-> index 0000000000000..42aeaffdb7e6b
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/x1p42100-acer-aspire-16-ai.dts
-> @@ -0,0 +1,273 @@
+[1/3] ASoC: dt-bindings: qcom,sm8250: add arduino,monza-sndcard compatible
+      https://git.kernel.org/broonie/sound/c/bace70c91d6c
+[2/3] ASoC: qcom: sc8280xp: move Arduino Monza config out of qcs8275_priv_data
+      https://git.kernel.org/broonie/sound/c/9ad29504a610
 
-[ ... ]
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-> +	sound {
-> +		compatible =3D "qcom,x1e80100-sndcard";
-> +		model =3D "X1P42100-ACER-Aspire-16-AI";
-> +		audio-routing =3D "SpkrLeft IN", "WSA WSA_SPK1 OUT",
-> +				"SpkrRight IN", "WSA WSA_SPK2 OUT",
-> +				"IN1_HPHL", "HPHL_OUT",
-> +				"IN2_HPHR", "HPHR_OUT",
-> +				"AMIC2", "MIC BIAS2",
-> +				"VA DMIC0", "MIC BIAS3",
-> +				"VA DMIC1", "MIC BIAS3",
-> +				"VA DMIC2", "MIC BIAS1",
-> +				"VA DMIC3", "MIC BIAS1",
-> +				"TX SWR_INPUT1", "ADC2_OUTPUT";
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-[ ... ]
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-> +&lpass_vamacro {
-> +	pinctrl-0 =3D <&dmic01_default>, <&dmic23_default>;
-> +	pinctrl-names =3D "default";
-> +
-> +	vdd-micb-supply =3D <&vreg_l1b_1p8>;
-> +	qcom,dmic-sample-rate =3D <2400000>;
-> +};
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
-[Severity: Low]
-Should <&dmic23_default> and the VA DMIC2/VA DMIC3 audio-routing entries
-be omitted here?
+Thanks,
+Mark
 
-The commit message notes that this laptop has two lid microphones on VA
-DMIC0/DMIC1.  Including dmic23_default muxes and drives LPASS gpio8
-(dmic2_clk) output-high and enables input on gpio9 (dmic2_data), while the
-extra routing exposes unused DMIC2/DMIC3 DAPM routes tied to WCD9385 MIC
-BIAS1.
-
-> diff --git a/arch/arm64/boot/dts/qcom/x1p42100-acer-aspire-ai.dtsi b/arch=
-/arm64/boot/dts/qcom/x1p42100-acer-aspire-ai.dtsi
-> new file mode 100644
-> index 0000000000000..5865e32cd62ac
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/x1p42100-acer-aspire-ai.dtsi
-> @@ -0,0 +1,1621 @@
-
-[ ... ]
-
-> +&i2c0 {
-> +	clock-frequency =3D <400000>;
-> +
-> +	status =3D "okay";
-> +
-> +	/* FocalTech FTCS1012, fitted instead of the PixArt pad on some units */
-> +	touchpad@38 {
-> +		compatible =3D "hid-over-i2c";
-> +		reg =3D <0x38>;
-> +
-> +		hid-descr-addr =3D <0x1>;
-> +		interrupts-extended =3D <&tlmm 3 IRQ_TYPE_LEVEL_LOW>;
-> +
-> +		pinctrl-0 =3D <&tpad_default>;
-> +		pinctrl-names =3D "default";
-> +
-> +		wakeup-source;
-> +	};
-> +
-> +	/* Keyboard behind the embedded controller, ACPI QTEC0001 */
-> +	keyboard@3a {
-> +		compatible =3D "hid-over-i2c";
-> +		reg =3D <0x3a>;
-> +
-> +		hid-descr-addr =3D <0x1>;
-> +		interrupts-extended =3D <&tlmm 67 IRQ_TYPE_LEVEL_LOW>;
-> +
-> +		pinctrl-0 =3D <&kybd_default>;
-> +		pinctrl-names =3D "default";
-> +
-> +		wakeup-source;
-> +	};
-> +
-> +	/* PixArt PIXA3449 (A14-11M), PIXA384A (A16-11M) */
-> +	touchpad@68 {
-> +		compatible =3D "hid-over-i2c";
-> +		reg =3D <0x68>;
-> +
-> +		hid-descr-addr =3D <0x20>;
-> +		interrupts-extended =3D <&tlmm 3 IRQ_TYPE_LEVEL_LOW>;
-> +
-> +		pinctrl-0 =3D <&tpad_default>;
-> +		pinctrl-names =3D "default";
-> +
-> +		wakeup-source;
-> +	};
-> +};
-
-[Severity: Medium]
-Can assigning <&tpad_default> to both enabled touchpad nodes cause a
-pinmux conflict on gpio3 during asynchronous probe?
-
-Because i2c_hid_of_driver uses PROBE_PREFER_ASYNCHRONOUS, really_probe()
-can bind pinctrl for touchpad@38 and touchpad@68 concurrently before
-i2c_hid_of_probe() checks which device is populated.  When both claim
-gpio3, pin_request() increments desc->mux_usecount to 2 and
-pinmux_enable_setting() overwrites desc->mux_setting with the second
-device's setting.  When the unpopulated touchpad then fails probe and
-calls pinctrl_free() -> pinmux_disable_setting(), the pinctrl core either
-logs "already used for some other setting" and leaks desc->mux_usecount
-with a dangling desc->mux_owner, or decrements desc->mux_usecount to 1 in
-pin_free() while leaving desc->mux_setting pointing to the freed setting.
-
-Moving <&tpad_default> to the parent i2c0 node (pinctrl-0 =3D
-<&qup_i2c0_data_clk>, <&tpad_default>;), as done in 4367d763698c ("arm64:
-dts: qcom: sc8280xp-x13s: enable alternate touchpad"), avoids the
-conflict.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-qcom-acer-=
-aspire-ai-v1-0-384ff2fe30fe@pm.me?part=3D3
