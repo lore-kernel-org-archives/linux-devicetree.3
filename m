@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039703;
-	b=EhHbU3druKV4TbE3cF2qLzdTJNScXIf9Km4h4h6yWrOb+p7QYYvqQhmUZqwfjFUY8EUk
-	 Y/6SYHjayvEyhcxEgzcDqC6zLhVaB4UIHrh3W1OgmQIEkkhG7P5k1BZaLc1ypZlyLjdIk
-	 G1ndVL5Jw+AG6fNnSWvlaHK6AM8BQoH677dpZodd9+cXF4bnrkxHomFPIRvPGm/7/rNBg
-	 TzkXtZLjYzd/NI2yMvn9jc1c+hC+W6Fh7dGlhM5o0gQEq0HoHGlfP73h03Ma9j4V0+7Qh
-	 DEJoITzgbdHi5wgmz73YqkjP9EUrEse+OBG6eo8zMs3FQ3g1x7wKaP1Vm/hV5AOKjAA==
+	t=1796039775;
+	b=Jbmouk/WWDy7RNjcj5R3yBkWdH5KSeKrw4KSfPY9V4u0D9EOuvSWt0IbRuCBqXcw1L0a
+	 H6kC2M2/G0biMOcFldw3wEYmbom6FNaoFM3BW2HJrlh1g/HxDCTeehvu7vmVsR1hULYcK
+	 +xGezBN8gK+ErL6QtedmbihfTwWmxB2jp7xw0n+1YfsGa9HxG1jHFu1sfA4gTAOQNNz5d
+	 g+T4jMAWKeUgiIz7ezh49jJ97991avsLMvRue4/I+soIqaHoRkYyXqEidV0j1UBRiY5S7
+	 1gFoCcMZI/DmS5A8w5j4Z2moEFHSlQVGT66u+4vVVcTQLW0bX1u/7espGsdrum9Zp6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039703;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=RpneZLPn71uAgSvPNio/5oX7DXfkhgfMwTmskQG7iFE=;
-	b=aUuBmzL1+JVaxxnidwcFrrvlSFtx/fKGI37cCjznthN32rsKUuBZ/QWWTGqBmlb7TVO8
-	 HUgb0Qgr5u+hCRxNm/U+BsIogRs810bVwBAhXBSCNonn1N6xsOHSnK5qjS9besLlQl5Yd
-	 5dnmn9edZbihvS/Kr3TvWlpzozTRoUF3GNrrhgyamFI9kEIOgjORpJbBNTz/s8CtiACqF
-	 qROiE6ZzeeZ4CzxTiRZCUifRo/bHHtqy9IJsGU6EdLjvG0skY1urC0AXOqg/20f6aJDoY
-	 7j9hnyStwQENlgErA6eyp1408/nZIjKJ1RkkqeSXe2a1nevN3OI05epYh0iur16L+oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039775;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Hh+e6n4OgOi7MV8xZ54h3oPc3CR+pewWHSmWLSsBgn8=;
+	b=eRwH8DBbmgLSlpLhrRZY4eplArUls6OMPYatSQNUhz0+44XURKhPOAjUeaMx/SmfSRTm
+	 5f8TRG+IV66GQA/dOyijnKhRqkdtNfXfeE90Pvq61L26G+KoWhVXribTsOcV4ZmRKSLbc
+	 eUBD21y74zIle2Me7zCrpVFZhSi5FsMYUt8yM09BB13lOWySWJ+wJ5eBghMBeKzI4i3VE
+	 wuy2rwkdMg/kww603ZkHpACat90G3nK48oUS1VuZcw984t4cpsWo5AvSMmtyv7uRe3W6+
+	 4fICzTFzgOEKiwmmwC02NHpXhsQYAl9rnh4ARWVQiApXvfXtsrtXCrTaj8bVicU/LVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7W5Rk+n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CW9Lj1vY;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3BA6606A31C
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:55:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7883E606A325;
+	Mon, 30 Nov 2026 11:56:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7883E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7W5Rk+n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C1DD1F00924;
-	Mon, 30 Nov 2026 11:55:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796039702;
-	bh=RpneZLPn71uAgSvPNio/5oX7DXfkhgfMwTmskQG7iFE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q7W5Rk+nJEzdCVzeMwvq2AESKeziQLjks0vrDbrMbQEMK62llnfucLHishoap+afq
-	 k2YK85lua83qvNVvf5Jq+CYZ7vrb5pF95q/HQvapSMjP+g+TmAsPnD1COT5z9pQZEX
-	 CIqOl8+weqNjxe/L+K/k1cpWvKKMKA1Yrr2X1fCitVL1j8Tp2ECbvtBMGkR9Yi4lcV
-	 IWtmoLML5aBQ3FerhZuWSDdWVRdja/B2m8wA1GX+dK9fmdATymQ0zL+TYL3rAgDtXN
-	 ylqcwMyx4YeiCUdAvMfn+jHpfLrCsEMzGf8UHAu4iMsEC4N/ULF8PT4ljSCLyyurlA
-	 jwGKvjKTcJneg==
-Message-ID: <sashiko-outbox-240986@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 01/13] drm: Add MIPI DBI bus support for MIPI DBI
- Type A and B
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Svyatoslav Ryhel" <clamor95@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130114155.72920-2-clamor95@gmail.com>
-References: <20261130114155.72920-1-clamor95@gmail.com>
- <20261130114155.72920-2-clamor95@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 11:55:02 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CW9Lj1vY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796039775; x=1827575775;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Hh+e6n4OgOi7MV8xZ54h3oPc3CR+pewWHSmWLSsBgn8=;
+  b=CW9Lj1vYVMBI0zTHLCysWMTFhKy3RJwE1aZ2iWsje6tHQp/SM0W6be8b
+   HQ7rOgvu+NPKuGiECg6PD5ojuHfCjzNMl43Vj9F6B1zqNv52qSpKdK90X
+   w/FxBCEvCewHEMenEL/ZWD+56bD7Dda/Bd8H/9ondqNtHPqyDGp6ZG5wr
+   zwLLstvYFJZVw2Ki4DSym7Hh/nDzc3t2tD0eDPZXZxsTJKUCk9PS6e7Qp
+   lD5T4BQlRu98KXaUCSxCw2qp3E9153dmQ1S0a2Jj+mWEdJfz7zBFSgoIX
+   G5vJJ+BmrhuM5DbQAnf/8EYCKmanlUhFfbbG7qwAVclCQznVS2Kn6ABay
+   A==;
+X-CSE-ConnectionGUID: 3zyqi4fOQVuils4QI4BmuQ==
+X-CSE-MsgGUID: 7INyK821T0S+xEW2PXUYnA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4757208"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4757208"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:56:14 -0800
+X-CSE-ConnectionGUID: nwi4rQ9kSSa10a/nEolHog==
+X-CSE-MsgGUID: Yru9UOpURAKK1SA0oNmpXA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13148564"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:56:09 -0800
+Date: Mon, 30 Nov 2026 13:56:06 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+	Anjelique Melendez <anjelique.melendez@oss.qualcomm.com>,
+	Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
+	Priyansh Jain <priyansh.jain@oss.qualcomm.com>
+Subject: Re: [PATCH v2 3/7] iio: adc: qcom-spmi-adc5-gen3: Add support for
+ QCOM PMIC5 Gen4 ADC
+Message-ID: <aw1kVumTPqPCbpT5@ashevche-desk.local>
+References: <20261120-pmic5_gen4_adc-v2-0-94d0e1fd6847@oss.qualcomm.com>
+ <20261120-pmic5_gen4_adc-v2-3-94d0e1fd6847@oss.qualcomm.com>
+ <awAdgHggEZtBnyYK@ashevche-desk.local>
+ <df8d0062-4ced-4fbb-a945-c130ca3fee7a@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,71 +97,31 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <df8d0062-4ced-4fbb-a945-c130ca3fee7a@oss.qualcomm.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm: NULL pointer dereference in mipi_dbi_bus_shutdown() on
-  unbound device
---
+On Sun, Nov 29, 2026 at 07:42:14PM +0530, Jishnu Prakash wrote:
+> On 11/20/2026 3:44 PM, Andy Shevchenko wrote:
+> > On Fri, Nov 20, 2026 at 02:49:43PM +0530, Jishnu Prakash wrote:
 
-commit a575546c0815e7093e5a3e166f417f51579ae7fa
-Author: Svyatoslav Ryhel <clamor95@gmail.com>
+...
 
-drm: Add MIPI DBI bus support for MIPI DBI Type A and B
+> > Seems like this is existing piece and you moved it up. Please, split that part
+> > to a separate prerequisite patch.
+> 
+> I think I moved it upwards because it was referenced in adc5_gen3_get_fw_channel_data(),
+> which came before this point, but that was not really needed, as I could use a
+> forward declaration instead. I'll move it back here and keep a forward declaration
+> for it in the next patch version.
 
-This commit adds a Linux driver model bus and helpers for MIPI DBI Type A
-and Type B hosts and peripherals.
+No, please move, do not add forward declarations where they can be avoided.
 
-> diff --git a/drivers/gpu/drm/drm_mipi_dbi_bus.c b/drivers/gpu/drm/drm_mip=
-i_dbi_bus.c
-> new file mode 100644
-> index 0000000000000..0c9b93d72021b
-> --- /dev/null
-> +++ b/drivers/gpu/drm/drm_mipi_dbi_bus.c
-> @@ -0,0 +1,265 @@
+-- 
+With Best Regards,
+Andy Shevchenko
 
-[ ... ]
 
-> +static void mipi_dbi_bus_shutdown(struct device *dev)
-> +{
-> +	struct mipi_dbi_driver *drv =3D to_mipi_dbi_driver(dev->driver);
-> +	struct mipi_dbi_device *dbidev =3D to_mipi_dbi_device(dev);
-> +
-> +	if (drv->shutdown)
-> +		drv->shutdown(dbidev);
-> +}
-> +
-> +static const struct bus_type mipi_dbi_bus_type =3D {
-> +	.name =3D "mipi-dbi",
-> +	.match =3D of_driver_match_device,
-> +	.uevent =3D of_device_uevent_modalias,
-> +	.probe =3D mipi_dbi_bus_probe,
-> +	.remove =3D mipi_dbi_bus_remove,
-> +	.shutdown =3D mipi_dbi_bus_shutdown,
-> +};
-
-[Severity: High]
-Can mipi_dbi_bus_shutdown() cause a NULL pointer dereference when a
-registered mipi_dbi_device has no bound driver?
-
-device_shutdown() invokes dev->bus->shutdown(dev) unconditionally without
-checking whether dev->driver is set:
-
-drivers/base/core.c:device_shutdown() {
-    ...
-		if (dev->bus && dev->bus->shutdown) {
-			if (initcall_debug)
-				dev_info(dev, "shutdown\n");
-			dev->bus->shutdown(dev);
-		} else if (dev->driver && dev->driver->shutdown) {
-    ...
-}
-
-Because driver is the first member of struct mipi_dbi_driver,
-to_mipi_dbi_driver(NULL) evaluates to NULL and checking drv->shutdown
-dereferences NULL during system shutdown if a peripheral driver was not
-loaded, deferred probing, or was unbound.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130114155.7292=
-0-1-clamor95@gmail.com?part=3D1
