@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056247;
-	b=yPd7czk7okBZw8s57/y+u/NvJj3UT7ITVIf+6z0PQ59QKKttKZVJhUfk4h5ZcE3JktCp
-	 ExH44f2YyVe8TmaQDtbSDxxyy7rIH6Q8kPSVDG4Yn883Qh+UZW/8QXpOXuqFOida/umwA
-	 3M0idL7k9aeKiTDgCZxUyLiMcjWU/NZqP4VON6rXk58jZ1prZdhMhMVNDbpyHcb5CX5VM
-	 bwLjJrRiZ2DGzUAzQNOqdqw9x4QSfIuwNIfk77hfrtpqvjTwjnER0IP3W8ERyrso+bJh4
-	 BOtUg0MP/2iKhHCBytMlGhLVsZ3lIWzBzz/zLFYZSItefiPJKDjI+MQPit37Za779Gg==
+	t=1796056249;
+	b=ryniq0HuDumT/ofH+SE2jbmZPXI2pBJ5RuC+NNjSox87cXb8gvixCrknlPZ6vt/IN8kd
+	 otgCMQ6UuVc6BNhpDZgDhJObQhWpVHQ1Hmi8hC/U40qaSIOF/YD0wkCVihcP+BY0q+/n/
+	 8Cea5mZu7h2fHqZPdhrvx8HZhIr+PehKdsclPAyNErQyeJ78alxhf7PsRynlJsheMjjI5
+	 Y6klu3fZc43L5FpcvazBKMx6Vu8CwA00sJFKTG3BEJOvGTRdY19yTcfevbU3u+4vSOwjB
+	 s9Hof9dR69OCRVG4TGPROhG/jKLqvTHNtB/B3r5OsbN0ebqyQm7vxFnwmTwRnM0cJDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056249;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=pDNpfs5Q54IdLyjA8RlT0A6hFYHdgbi95ge4+qxF6Sg=;
-	b=KFM8FVqESXmsk8XwJe2O+zV93Bk0STDQQyPTbQ4c3jW+tlKhrTjXAXmQcA0O9AT4ypB6
-	 eCN6sz5nKmMXiX38iTIoo1IbEYPafTQfc0hqMi0fgCVfrQDPtRBcE+ZY8IucaqwI9qCrc
-	 gTqQpMOqO/GybUP91TdmERFK4LRh1lr2Ozkf5/ZPiIksWPenfJi1TOvLtZSgz0QnJ2ozw
-	 Zi4xwASssteskE/JBi+Huifj8yXW377lTOLXSFoTcC5ZWXgi5Rn5xfLb++u8MlbGOUBhK
-	 lMIk0KW0T+Tkg291WGX1nGa/iDcuxZPFx95dw0r8TG6GxSXY5IKO56N23mn8JOqRsfw==
+	bh=fHOa8+yjA7m7vFBlN1Y54aO6w6VDdPvV8nCjZU1NDiw=;
+	b=IVEFc+2CWKzBaTYuoUynGoDtwj8DYqeeJEvG+PX4x55A9bttxau8r9X4S+mCHsDpolfz
+	 kWAkpg8Jsl0VrZcn/l/woCiiMA950mByw356r5mSCiZbhvXuETQQxX6Bt/7/am2isT7Vj
+	 rE6INwuS2HaqdimtN0877uQo+KlaMIe20vQ6IMyJLj2DKUIka6wSDw1wVOXw391HpqSol
+	 oTcCI2W6guF5nQMDQtDMOd4X1NGt4YQc7MgNx2KOWQepe2dfVucmF548ggW9qm0CHKWG/
+	 vcAFLuiaw8LKA28H9j87Lg8uR9USB73prYllMOdZ55vn+W2M2QUdgUM9kukfqYVCIjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AE+cmXLB;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Hovm+172;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9F8E606A693
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 16:30:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9F8E606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35AF4606A6B9
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 16:30:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35AF4606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AE+cmXLB
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so87605335e9.3
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 08:30:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Hovm+172
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso107550465e9.1
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 08:30:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796056245; x=1796661045; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796056248; x=1796661048; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pDNpfs5Q54IdLyjA8RlT0A6hFYHdgbi95ge4+qxF6Sg=;
-        b=AE+cmXLB8wtIR1A2X5yL398UHAug3ggXt4cbgpYFDwHmk4wXYu76p/FVps38CBtcAH
-         oEwto172ykWwROOqF7fX3ut09NJyD39bZ8tP2hP9Lultza1/okdyPXTUy7ftNlB+6Lih
-         yy5PwdGffUuQovDYnH4x5ObcBqiZ6tP7o4kkp6nzGa7BWsqjgp1jj9KiL6sRrkscwFfO
-         +ebNEATr53Zh+w/maegK2dmlMe8b7m2JWJcb+iwT6pBMo/ZmYqhl6b4JciC2JsJewWx6
-         8x+hmIZHqjeGh+IDAhidCia7o5Z/5OY2zL3e5KQJKoO+F8JshB+HqocLhrCRXdgcxeDD
-         wT1A==
+        bh=fHOa8+yjA7m7vFBlN1Y54aO6w6VDdPvV8nCjZU1NDiw=;
+        b=Hovm+172L8NY1Mr+LnTrEaGvRrjpmSRFsSJa4ceQkjWSz9KaRj9p0SwBqckYIBRB4i
+         6YuxDEO4PEUf4f4BNp0F55r43EwvhRkY3bNqVLYt6pz6ZKqo1VCaj82+06tgrinqf+Um
+         dRW2SwkjoITOeNG+7tcllOvZt++JVYIVPRz/ZfOBEw9aPjCM1GFr9Wpu6zRVoShmG2Sk
+         6tk9eSC7hRp031ep37UdrWb495DNLVrKCCuJ/0yhu2/vdd5fkKR8CuUd0K0zCYTdRtwl
+         nw/lzo1MeDmtXkd2SIY4/uk/IQp/14QY3ja71euoGgsn6o0dBcsO94kBZwUg+aAKQ8Oa
+         FJrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796056245; x=1796661045;
+        d=1e100.net; s=20260707; t=1796056248; x=1796661048;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pDNpfs5Q54IdLyjA8RlT0A6hFYHdgbi95ge4+qxF6Sg=;
-        b=eO0E1gwMgay4aBXDVL/bLMXraWeF9b5ahKgyosf8SPJsxJ2P+zKs5sLdJN2U66PlfG
-         0jgNcZ2IPwICM6CIJMB+YsBKc6PKJBd/y4tRhlnvJpC7cGOaNBCwRW6sgAKdJ0rEJS+j
-         4lHUhdaoDsDb+8H5qAYYNKCbzF/DVNl29sWw9Kf3TBVwcZoinwKFYAMV7aa5Rime9gO4
-         qJww25a81wkVju6f3EX4NW/22hMGklUHU1zt4U0brjyPXyiPoJU+G61l/MfW3paY40s+
-         LWcNnjf4FvjQgD56JvX3rA3fFIkuJ86DchY9XqAWhMGLmxDYL7/LZj7wdAlzMN4Q8A2O
-         caZQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnWGbeinYF1GjAwrnI4tVPcc5ZLZV67d99FZStdcGOqE6/cyrhE1rqSiDVtvcP/TQQivmvEJ3/O4bJ@vger.kernel.org
-X-Gm-Message-State: APuU4Z8fqBTqulExI/3rN/3f4J9L+m1jKyeGj5fXraiDAW/nqSQdSuWT
-	/8GGZq0BSjMQZQOHh7p05ADofqhRT4Fgg6pkCCdo6FAt76qpRkuP4cnCXCQ3PHUJDkY=
-X-Gm-Gg: AZFdTZdGFfyQ51VnHXlaqWwXWF39z4kRC1tnhB+LVkF0KFRwByGm54Xqq4+7Ob69RS3
-	oAM57XZvmrW7x5cnJqX1vdYH4S9xn+l3kX3ugk2Ul7jwur+b06r9VsfQ+R6HpYplk4+wFznhxc8
-	jyKB0kQgjEjqy2SKpslDm0iNsW/eVuoiiN9miXt0JZZkS7uWbQJLp57IzBySSPV+sjTCZHWBGC9
-	65zyhY8xB7wQyMP/Ppem/AhhknguO0E6zlWgL2XXYhBXbz7ZAax+T6oUM+Ezc8fl+Qak06Gg1p9
-	fL6HESKb/yCeqGQnYlByDl6fKh9K2xUSR/pOlWXSn3l/MlJJ2dknBERMgAs0w85nhhaVD1kG2PK
-	zXzA9INuj9dkMEPAiOAyFXaItHRPBjJ041k8epGM4HCi2mHyUXEUikFy1vO4wpCih+7FPu7tyhZ
-	wqcpsfa7yqJhrfzsM72Z1oNhm+w7PJWwiXwA5+XxW27Unj7P5gCuG9jU87+erR2Qk6286JdSV6r
-	bFpxg47BxpmRRMGiuSbEGXt15Mtv+VdU+uEGRUEdIONp4ww6iW4sxA8F7yZa11n0neEz8VYiO05
-	Kl6RzccIPrvdOv/cJaiGR+Q46PeFvKBetAozkvJFJ0ybH9Q6XjY=
-X-Received: by 2002:a05:600c:1389:b0:4bb:7347:d5c0 with SMTP id 5b1f17b1804b1-4bb88826937mr634034325e9.9.1796056245088;
-        Mon, 30 Nov 2026 08:30:45 -0800 (PST)
+        bh=fHOa8+yjA7m7vFBlN1Y54aO6w6VDdPvV8nCjZU1NDiw=;
+        b=zvbL0GNLrcIrFUWAFoWUt0eyWrz4n+2Hv9Jghi1ccQc/PQf2ILPnESZA57ZmlF8gLr
+         2Qad+LP1+bxVKK0d6KdU8Q+uCZNtE3QcrgmKNLCJ3obcFBGekQVoBvJ2uZvSc94dlT0S
+         RX/KN0hW/PtlMTokwSLJlBzJePFAbJlKQP4t/US2KNGp04wi69jQ3M/w9tEqewU7zWUU
+         eN7EO79HVu4w/Y1xbLqSU8TZ6dsnIHeMbCqvQBGIcxtrzJkqmpSwswaDiTDMG5gt5BNe
+         5tivaJGqS5H0itAL9ONxy666bR8278SBR16UBEvC692mpKG5pkXPr/Pd9kIrO1L8oIF7
+         fFeA==
+X-Forwarded-Encrypted: i=1; AL+hErEPWXuV1RgqYnjYPTJQBLh/XoDslBxJjYSsDeC0/JkXO97WXp1AE0qucZaDzTH2lDnADNpyeYKjcQc2@vger.kernel.org
+X-Gm-Message-State: APuU4Z+MiA0f177bKmE8XSOeSQXrw2vXlu45AAEXsEJyklLlEK2ma+Qx
+	ca6Fwt2U2SmEzVVe0xKFX+AidfP3v7ahhm/1P/FxtvYrszI+VjsOhg8k/egPQzoYvcc=
+X-Gm-Gg: AZFdTZeto9yD3XlXzwNMJqgkjPbnlSKNMiChhLdHMjvCP33bJ6pwDz/dGzIEsx8Xu4e
+	N8t/mS2H1KrFGgXA8zHAc2zIXanu8Lr7VNV01NyxR6uAexII3wevSMlInPO1DZN9G5VI65uA0G6
+	QNhiXRFpifrp58Lv3jJzdYIRJU0QPvL2a5LFG3kHZpQelSvqmIP2Kl+VFWLmesWZCq0FM4WAe7g
+	4zGwmJiUBVB5vheebPrGoZ0cO3XlmwhOVsowEw7QApHs5KwFGY6Yr+PJBfx4nyU7ivlLakcgcni
+	fR5bJrlWuy8Vaxbcj1wWbO+Xg7tL2Crt1mi8dEiDGnxKJBEPw+8VHCmPO5RK7x+/i4qvp/ZpTH7
+	SmzMhfgT7L7+qWzCwVrW0h2QBTjrgVnNck3CdjFta3MuGWE+7mBJcow7NcPOMRF95HVRQ4PBuYL
+	BUhmxV1oz9Ara5VLOnrkg4gxgwcpHkma5XXe3P8piUk7hlm67qFqc4bNrv3CkMXUoa7s5GwwZnl
+	jb7a0JkGDWNUzuvfp8uLSAq0rLY4bjfeUq+JBe8Yd0ycpeYeFCZECbu+n3UpdszuuhTQ18+cqKb
+	1GTpD21qdqKac7/wHz/nRnnvjLOgP1qNnQSvSSpuUr5Jg/toszzdvKk4ifxaBBCIIRfhlk16
+X-Received: by 2002:a05:600d:6512:20b0:4bb:be79:27 with SMTP id 5b1f17b1804b1-4bbbe79013bmr105888215e9.29.1796056247414;
+        Mon, 30 Nov 2026 08:30:47 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884c3063sm900147645e9.15.2026.11.30.08.30.44
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884c3063sm900147645e9.15.2026.11.30.08.30.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:30:44 -0800 (PST)
+        Mon, 30 Nov 2026 08:30:46 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Mon, 30 Nov 2026 17:30:37 +0100
-Subject: [PATCH v8 3/5] units: Add MICROOHM_PER_MILLIOHM
+Date: Mon, 30 Nov 2026 17:30:39 +0100
+Subject: [PATCH v8 5/5] docs: iio: add documentation for MAX34417 driver
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-topic-sm8x50-iio-max34417-adc-v8-3-6efef2782816@linaro.org>
+Message-Id: <20261130-topic-sm8x50-iio-max34417-adc-v8-5-6efef2782816@linaro.org>
 References: <20261130-topic-sm8x50-iio-max34417-adc-v8-0-6efef2782816@linaro.org>
 In-Reply-To: <20261130-topic-sm8x50-iio-max34417-adc-v8-0-6efef2782816@linaro.org>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -108,47 +108,182 @@ To: Jonathan Cameron <jic23@kernel.org>,
  Randy Dunlap <rdunlap@infradead.org>
 Cc: Neil Armstrong <neil.armstrong@linaro.org>, linux-iio@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux@analog.com, 
- linux-doc@vger.kernel.org, Andy Shevchenko <andriy.shevchenko@intel.com>
+ linux-doc@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=752;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5700;
  i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=cnsE6Rty2kHjp5UHfqBxfMJnIeP4xl6QvSVOiuFliMw=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrDaSv53dmZh1c9YksEUkjHjcVVIerLXEytuJ7fgSN
- D3zkeoGJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaw2krwAKCRB33NvayMhJ0fyDD/
- 98EVWyYIRaULr6/U3FxFPwFYT+EN0Kzg7TbaKuPjteQNRSdBa4FgUOkEfhUZ9bH03gcXbv6jHe8Two
- 5TFVF3JbnieR6A2fFSWir0KKFal/Wuc5OFANL46YBUkSdvGBJAtJmkG2sifQbpZLaVyPUUVbuTXM2h
- AkxW3Vq44tdgRnBUoKe05EDvCNX1AXHOd/nf7ghXURUfs0L350mv9paZgGhVarA40vluk5+eS3LQAH
- HOflfHG2G5RGX9x+1YtCDKIqhiBWqSfYnz+zXJaHYJ9ALdcmFWjJB1DWvULrkNFesICy8jrt2yhXh1
- fJKHNd6uYheWlDzz3t/RlwuX/5OYj7OHUGpm7ooaAwAy0cpofism4FpFW3jj7OaVYvx931kQGBVecj
- efKr/8NXM5uD5oeQGa0Bs0KPH5t8gRXP5evPRBD/PHQrRiq77l1fo7M3zYv8LFrDkYDEpSgTqAt93Z
- IlbsKPn/f9x82Hz/HBoY7MVNoTlhwHP8cj1HNMVOSByzEG9Yev/dQGmwTcBQP2gEUesH0ahRXp0Mby
- vZvHRMNR2bPlLK5L4RgXZy76AA4cijatO+klmB+LpjFN2JCVVJPAPQrrAVsnEifGLHw07hF/mtkVU/
- 32rPNBjM1FSR4Vtc/Di68AfULjtax4TayhfwLq0dyOjoEdrRAIus8AuqrNdQ==
+ bh=CRl/5FuOtmmc456qGW8jnglQqn2/Xc5Q8KqF+6Tk7Z8=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrDaSwj6xwMXF28IdN8UkKAGNQEvHu2uo2o/itZ525
+ O6rOL7+JAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaw2ksAAKCRB33NvayMhJ0RQBEA
+ ChXWSovPSpxWB7j0df7Slp3+uPtb/r1RskWnYhyF0MJjXf0DNoiFEyVZB0wincGDHxEAHeHg8bSTRn
+ i6Zyy1FvAezRx5kJ2K6+Br/7YxWfhobhp9fXqbInOinpSb+iE8gHedqGmNDKd1gBh/AdROIn1iYKF3
+ y1JjLbH4zm+rQZx//Po9TLSHJkhmO7iIsi04bQPY/nmoYM8y+vWPoRkIpMP75i24vZy/WU/UFfyQpG
+ jYDXAQeuWXckOjSYEV8bE9o8tBb9OlnaTOAj1wVZ9emnekkl+r8QQudUvkwjpYNK/LmnVFN6ego0+F
+ +7WrPkeUq/+0W/bCcjk2wM7jP1X8edEPWEJAMbRJKW4zOsri9eYW6Q2DTj7O4IaKJQXaPsNX5WgvzJ
+ rIVeRKk1wbn8Ro6Cy3KZ4MUBcvXnYn2QLbOBOSLuw8C8MQq1/00eYTGIkEbdDuFsA7jCcXno1fURJp
+ dkZn+tLqe2LShCfIa7/VYTCxtkxt0ENIWyzdml9j1+IoP297we5Q3eCvtNifEOZdt5l804lIOTZlLq
+ 4UBztR9hSSOaQX6qSS4pckJ2CDILpgZ3j7nNI5ZXo+eKZUAghBD7iuGKQIhYcYQhLQxl+++M2dG5Mv
+ j37zgtY8qQ3kBFas5ZqzggRg9XJWf6I0hfsAUFYbe6iDcUf1QIoh5a2HSxLg==
 X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
  fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-Add the MICROOHM_PER_MILLIOHM macro to units.h to support resistance
-unit conversions.
+The ABI is complex enough to require an ABI documentation
+to understand which properties are available in CAM mode
+and how they behave depending on the selected mode.
 
-Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Suggested-by: Jonathan Cameron <jic23@kernel.org>
 Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
- include/linux/units.h | 2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/iio/index.rst    |   1 +
+ Documentation/iio/max34417.rst | 131 +++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 132 insertions(+)
 
-diff --git a/include/linux/units.h b/include/linux/units.h
-index c6d78988613a..784a2b6f57d9 100644
---- a/include/linux/units.h
-+++ b/include/linux/units.h
-@@ -60,6 +60,8 @@
- #define MICROJOULE_PER_JOULE	1000000UL
- #define NANOJOULE_PER_JOULE	1000000000UL
- 
-+#define MICROOHM_PER_MILLIOHM	1000UL
+diff --git a/Documentation/iio/index.rst b/Documentation/iio/index.rst
+index 8376c73c29f1..604d5c314014 100644
+--- a/Documentation/iio/index.rst
++++ b/Documentation/iio/index.rst
+@@ -46,3 +46,4 @@ Industrial I/O Kernel Drivers
+    ep93xx_adc
+    open-sensor-fusion
+    opt4060
++   max34417
+diff --git a/Documentation/iio/max34417.rst b/Documentation/iio/max34417.rst
+new file mode 100644
+index 000000000000..bdfbeebbe133
+--- /dev/null
++++ b/Documentation/iio/max34417.rst
+@@ -0,0 +1,131 @@
++.. SPDX-License-Identifier: GPL-2.0-only
 +
- #define BYTES_PER_KBIT		(KILO / BITS_PER_BYTE)
- #define BYTES_PER_MBIT		(MEGA / BITS_PER_BYTE)
- #define BYTES_PER_GBIT		(GIGA / BITS_PER_BYTE)
++===============
++MAX34417 driver
++===============
++
++ADC driver for the Analog Devices `MAX34417 <https://www.analog.com/en/products/max34417.html>`_
++Four-Channel High Dynamic Range Power Accumulator. The module name is
++``max34417``.
++
++Device attributes
++=================
++
++All four channels (``0`` to ``3``) are always exposed in sysfs. Shunt resistor
++values (``shunt-resistor-micro-ohms``, defaulting to 1000 uOhms) and channel
++labels (``label``, defaulting to ``channelX``) are configured via devicetree
++(see ``Documentation/devicetree/bindings/iio/adc/adi,max34417.yaml``).
++
++Because the device operates in either Single-shot mode or Continuous
++Accumulation Mode (CAM), certain attributes are mutually exclusive and return
++``-EINVAL`` when accessed in the wrong mode:
++
++.. flat-table::
++   :header-rows: 1
++
++   * - Attribute
++     - Availability
++     - Description
++
++   * - ``in_energy_en``
++     - Always
++     - Shared enable (``0`` or ``1``) toggling CAM across all four channels.
++
++   * - ``in_voltage[0-3]_raw``
++     - Always
++     - Raw instantaneous voltage measurement.
++
++   * - ``in_voltage[0-3]_scale``
++     - Always
++     - Voltage scale (``raw * scale`` gives millivolts).
++
++   * - ``in_power[0-3]_raw``
++     - Single-shot only (``in_energy_en=0``)
++     - Single-shot power measurement. Returns ``-EINVAL`` in CAM.
++
++   * - ``in_power[0-3]_average_raw``
++     - CAM only (``in_energy_en=1``)
++     - Average power accumulated since CAM was enabled. Returns ``-EINVAL``
++       when not in CAM.
++
++   * - ``in_power[0-3]_scale``
++     - Always
++     - Power scale (``raw * scale`` gives milliwatts).
++
++   * - ``in_energy[0-3]_raw``
++     - CAM only (``in_energy_en=1``)
++     - Energy accumulated since CAM was enabled. Returns ``-EINVAL`` when not
++       in CAM.
++
++   * - ``in_energy[0-3]_scale``
++     - Always
++     - Energy scale at 1536 SPS (``raw * scale`` gives Joules).
++
++   * - ``in_*[0-3]_label``
++     - Always
++     - Channel label for voltage, power, and energy channels.
++
++Operating modes
++===============
++
++Single-shot mode (``in_energy_en = 0``, default)
++------------------------------------------------
++
++Reading ``in_voltageX_raw`` or ``in_powerX_raw`` triggers a single hardware
++measurement cycle (enforcing the 1 ms minimum interval between ``UPDATE``
++commands) and returns the result. ``in_powerX_average_raw`` and
++``in_energyX_raw`` return ``-EINVAL``.
++
++Continuous Accumulation Mode (``in_energy_en = 1``)
++---------------------------------------------------
++
++Writing ``1`` to ``in_energy_en`` enables autonomous sampling across all four
++channels at 1536 SPS. ``in_powerX_raw`` returns ``-EINVAL``.
++
++Because the hardware ``UPDATE`` command transfers and resets the internal 56-bit
++accumulators and 24-bit sample counter for all four channels simultaneously,
++reading any ``in_voltageX_raw``, ``in_powerX_average_raw``, or
++``in_energyX_raw`` attribute causes the driver to read all hardware accumulators
++and add them to 64-bit software accumulators:
++
++* ``in_energyX_raw`` reports the software-accumulated power sum.
++* ``in_powerX_average_raw`` reports the software-accumulated power sum divided
++  by the software-accumulated sample count.
++
++Writing ``0`` to ``in_energy_en`` disables CAM and resets all software
++accumulators, counters, and overflow states.
++
++Overflow behavior in CAM
++^^^^^^^^^^^^^^^^^^^^^^^^
++
++* **Hardware saturation:** The 56-bit hardware accumulators saturate and halt
++  after ~4.55 hours at full-scale power without an ``UPDATE``. At least one
++  channel must be read within this window to transfer data to software and
++  clear any hardware ``OVF`` flag.
++* **Software overflow:** The 64-bit software accumulators hold up to ~48.53 days
++  of full-scale data. If any software accumulator or the sample counter
++  overflows, ``in_powerX_average_raw`` and ``in_energyX_raw`` return
++  ``-EOVERFLOW`` (while ``in_voltageX_raw`` remains functional) until
++  ``in_energy_en`` is written ``0``.
++
++Usage examples
++==============
++
++Single-shot readout (``in_energy_en`` is ``0``):
++
++.. code-block:: bash
++
++    $ cd /sys/bus/iio/devices/iio:device0
++    $ cat in_voltage0_raw in_voltage0_scale
++    $ cat in_power0_raw in_power0_scale
++
++Continuous accumulation readout:
++
++.. code-block:: bash
++
++    $ cd /sys/bus/iio/devices/iio:device0
++    $ echo 1 > in_energy_en
++    $ # run workload (read at least once every 4.5 hours)
++    $ cat in_energy0_raw in_energy0_scale
++    $ cat in_power0_average_raw in_power0_scale
++    $ echo 0 > in_energy_en
 
 -- 
 2.34.1
