@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796019552;
-	b=xre6BJJQhtvg47h0CH0MtvmHclyn2vSfJ7IpSdaL2KI7tpX8N/4tIHeRKwpTDYzCn3Hv
-	 Oe6r9bYdI5Yx6qOkWo07EJu3V66RKHxNyU4xifqb40HwGcZDnhOOVo7gtnIXqQcvhoMuV
-	 +nmDmfPzrT53syoUoejZ1Ih5T3x6ZSR1LbAWaLHwx+oOlMpn+z3+ssJmS0oDtgEPgbYJv
-	 /j8VX/Bj3S9hhUgOgZncn43bxvxhO2PIBheWMszcryxwB0ts/2jPNpHMBU3k/LZx9adu5
-	 a8ic5zw8EfZN2bokDqUyDiXMgNLVNUVxNeyxHcPoGVGPZZ5V+Vpd0yd5TD5FwQPXoLA==
+	t=1796019560;
+	b=4PTMno/Uf+2sOpfetvIl9+U3arD6eMclFZqOpy1HVPMBYx14nIMI2F8HAs8RYV8z0Ncs
+	 ypihfLe/NQyVKmFv2N9Q6TvOd7Ez9/oGzCrTJQ2XeGK6DJ+6ewuYgj/ZD4zZyiPkExbXI
+	 hQanD/d9YGUUiZBUyAGKj0HgBY/9hG43f8rh09BvE/c2Lkpn+dApcP848JpdPmk3qeR4h
+	 aHBmWSluyqnEN9KULK5y79+PJ1FGVnUiYsGOPo5QGMBtvD4lq1W1R92bZ9M0xES596/Of
+	 g90ya3tiRHLYD6phkvcZjZqaz6SngF9ubcsMbnfvAqJVFNLRrkTMki2n2n9ZXLWF1nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019560;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=L58DRToP1KR5YOZq6KCs/JPIDfkwMp9rr+0aYMp3MlY=;
-	b=qky7RvuF0vn74mPc0V8IdoAoFCz2Nq/t2JVLy5fT5S4E45IRV+OK3isHCqB+gJDfmN6R
-	 7IKZWgDjwc/+qdRdJg+PmavsETimirBPh3/AU6r3w+kS1ET+w8db5Kbj39qjprWxyXXz2
-	 JW8MM5ke2pZcYhi59mTND5ogEqGB+jFLvgr827kCnBTvIXuyPOL+MvokW3okpAGb6ymjY
-	 VdS1rRJUpWWhyWp+cmOEKfJ3OxiKqnqj1vbzHQdPMi7j46JyQs4WV+Nkh1O71p0GQU0iQ
-	 qmZChYA9lMbr0sFyq2WszRBRHNLVVm7iNR4mlWMOwZX0Um26RKHkKysR6F42tFNF3oA==
+	bh=wiuLAHwfRIn6zpLLHrQ9/01j765SColqCoad2gJP2cM=;
+	b=SjUlKi99rA6ax8lKINX4vsFO08T1NW/p/BhcYPZ/unQBfas5TdVPHLTgeobLTdYq253/
+	 RK1bQOIvSMznLNMJ7uIXqrBz47o4fzMPhh8+WT2+5eEBjgBUXMz3un7QWjop21qA7BH8m
+	 VY3DFNuN0sg8jTsm32bTAA3gQpXQ59e8/a5yWaxIEIE+QWjm2UIrgIpko8dpLS3bxPRnp
+	 mY4iuSY9oOFROS9V5iQhLQvuP5xYJEyxBcW1SirZYlNp79L8b4MAfANldVgoqaPprNwLq
+	 Zr8fSGCb7MI4EX1bRViftDnU9o5uxBJ3XIikM+6FxUIlriqONwt2uOrHKUp2JEmeefQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t3Ri2+rJ;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gwwuHVRu;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22817606A320
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 06:19:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22817606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DE8F606A320
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 06:19:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DE8F606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t3Ri2+rJ
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b3b4944a0eso7200099c88.0
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 22:19:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gwwuHVRu
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-15dd124bbe7so16485662c88.1
+        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 22:19:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796019551; x=1796624351; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796019558; x=1796624358; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L58DRToP1KR5YOZq6KCs/JPIDfkwMp9rr+0aYMp3MlY=;
-        b=t3Ri2+rJ1ROmPk/42+aJaCHvPP0iY9k+QN74afeLBBYVeSQ0HiYcWRZm3ooZS0J+D+
-         MLE96y+e6+QqdUBgErqp3SqtC88VUu7cMogJ8OTYYbudAt/AHcBAHGvBrHkbAyZCNeMV
-         PJbnJeXEi4N5S7op8v4uJbpqM20//4t37dGxqGirQ0Pgysa+2SzvIgBmOeYDx0rH4MYo
-         +O3W08DMawHO6fUdE0POa+/wBgPQKfawg/0JG/wgNRNa4a/h/64kAp7AamT3NSTTQh5+
-         e33VWlUsu6ykK9FtiKKANFjKBKzxFBLZqSpkUHwifL4T9VlU2Coam04c1hVMFw+na+5e
-         pA7g==
+        bh=wiuLAHwfRIn6zpLLHrQ9/01j765SColqCoad2gJP2cM=;
+        b=gwwuHVRu8tnhPG49lDUaO3OXsehSihwBHJ9hFxKR7AuOnDR6M/QRzSsF6i7yCosNuo
+         3OfIYfSTDa+RkoeVJI9gchoh37IVE5ZcOnDhGV2tl48s+lpaIrVov98m96hRH8u4TL+3
+         jGajF13GdcMkNdr+7b0R0/JwVBwPeZVQnRIBv02pDbufEAMUyKHV+vc7MJeHZDRHB2vB
+         Z+kjkof3KtzoY0t5xdumKwtKQolmvHrRcfwDRNffUpp0KgyIeyKUvUR5as0q7kvYL8b8
+         JkXSrtp8Wjdywi7us9M1K50ZOSWNINg5gXDpxW9JxcsmbOpVZg9XiE2+CJYCxF7XmMLl
+         YTbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796019551; x=1796624351;
+        d=1e100.net; s=20260707; t=1796019558; x=1796624358;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L58DRToP1KR5YOZq6KCs/JPIDfkwMp9rr+0aYMp3MlY=;
-        b=dSrW37W1m4rBFjhsV62ZBDiaXaLWSVILzwrzSQ0ax2ec+rNVpoHRYMSLetYbDP+Ys3
-         s1h23PeszN71HZ+R6DvBwY7RNilDvvulnbO0kEcueFOqjqai3K07px79KH3gHGxJusbI
-         +nQ3pXTWm2HdFGjzjJUsq8Vlp0JAOO2iCPOZzWx0wDFJ7CpEK6jk85nzuzuW2lGU/KG5
-         ztShkV5cjvOGM7CHFTwZdi6XlLKO0nTUj++LvgoXlPNYfpcWhA0zAWFrwX0nufrQidyF
-         uw0xebn6l9dVwV1gCVJNYXhNtg4kDw5hXTVPKlHMg1rve9NSiDFBiWbu5JErlIa/fssa
-         wMoA==
-X-Forwarded-Encrypted: i=1; AL+hErHAV+Qz+IiLkwzgWpQwb23Yt10qc2IuLTq9AbDc6daC9WTxsz4awRfwKDm617voFJnHZSVoN2Va+5ov@vger.kernel.org
-X-Gm-Message-State: APuU4Z/XI/ORApUva5EyqFqG+6hCr2x3w8tDkfXApcn1afIKYpN8ShaO
-	M4eH2pyD0dPhJSXDusgT6ig2g0BSOyCvTwUxc6J5bmNGt+SOD95harIw
-X-Gm-Gg: AZFdTZcHHmW1wngrwW4QNegWAcrq6wJZ56wPQrt77M8ADNQk4/TpvFERYEZQuxOZ4Up
-	cdaCtG0J70w+77nbKD7xp1t2dDwQYd3AYT3EusfguWblF5jkwR42tfew+EjIjOto5UD7iSknJAB
-	zZY3mIEZK1VgmUNh6qV1opVVvD7ZELZnSZoLghQUQCWV/g6kQ42didrUgvTFtKQmfD7v8d1MB3D
-	Y1IHVYWg3RagujLvlGsmLJ2oLzaZhADHpgXTqPlrDYKVO/yigmyilmf02j/6OtZoUTpVnFUeCRs
-	x7p4Dt6VwRU+SejCXwU78JkNZBHbmra+0sewNPzYWJq0VpVq3aY1pH2/QG1IrCLgursKYcAT8pe
-	zAzZ6N/xSnvuJdaBquxP9oShJWuD7yInrPK1daTJEdMbcN9Hco7xg5xS6mdAdWkfqSAWMURdOe8
-	8V8n0W7j3sfjYCZADRd8vwVYBOm+7+PNCfusCv6z4uN2e1sWreCXIdmQ576fmXreu+V1tmGh0ci
-	EXGWpfuxNnqbHI0AmdYHOT6houNWW2orbXI0Rk0VfFvAXl0C4x3L2wQnh7M40esH6uFBt7rWehu
-	HdKWkqEaG8dQcStp6aPo4/5GcSrEuP31dIBEY1fOlp6K
-X-Received: by 2002:a05:7022:45a7:b0:1a8:4997:65f6 with SMTP id a92af1059eb24-1b5568c7032mr45651161c88.20.1796019551049;
-        Sun, 29 Nov 2026 22:19:11 -0800 (PST)
+        bh=wiuLAHwfRIn6zpLLHrQ9/01j765SColqCoad2gJP2cM=;
+        b=Lk2Id22p2mTHKFRp41g1hHwX2cCTvkZs/jf2oBZ1ZckZm0Chm+66ODhgVqV04ZRfmC
+         jSc+t3bctDqLl0yKnYTzE29Z4tn6lHV3P3Ewvr1cel3FsQss8Cw7ViSIm8NyB/hZl5Q2
+         GonV1aW6Tl5/5iYcdxhE++kElr/AzLna/CoBUZXy1lBFkwNBCmUvqQevnoYk09iwECRL
+         54C9IQv+gji/lghYZks2D7ennNbjLjCCsqF0j8SHD/MSKo260zlwkCx2eW2kw+q/9WIU
+         0AgW6Bvuph/wyOllnkx2d7RhrGJ9+D8yYrRlZkhHQhJ8h5tlH7eSjjrKG9FQs79qAVda
+         la/g==
+X-Forwarded-Encrypted: i=1; AL+hErGG0IkleUKuv4d8msh2i0jc5PFtv+khV1Aq6+ri7PirU9SWUBLoUXiTXHc2MDYk9WLuwMC/vY0ZAHrt@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Pqswvxkr3js60XhLeXyIFUNMgO0GCPlkoNWHAgbmSZ0008cR4
+	0oiZ5c++3T/gQZgi8qWxXyRX5KeS6+VxL5XxGLZYrDWv0YK+5TAi4zeT
+X-Gm-Gg: AZFdTZfVQQLj/jVSkJLr2IKuge/0GbLSecxaukwGgNl6kDk98qBILsw9/93yUFKvYFs
+	RmJhhWHtkkJueeqN202Ysin8rkw7eZ8gMTsqAzYLyaUbveAUURf/5WOUlkc7VMkMDl1jFuCAyyK
+	OAIh4G7PKLFuETov6vWyklHm2UycFVu1KKzcFrMvk9WNNNITmiqV6T/zol1OZOimFqLE/4CKQEr
+	n6pdjcegYzmUBVWtgQj/oCXcxwuzH1rlNNxN2yXGuj/WjOA18YQRf6GI8ifocpDK9xjp8braRLV
+	AESwhv1OFvEqz1iZxB46/sTz2k6BnjQmKj32oErMnthewoVL0m9BdLuA97hILcMcKKivzYcKr8f
+	0ZIfMl54lxX7CcMcowy0O+A2o7KBMldjSsaQcHYLyRzGupkwMXl8K19BvfDYNFmM4czNLaf/uu+
+	Y6h1pNeODnrSmPjw6Ru5syiqcvh9p/OKfEqLallXESYDzJCM370mQOHjrKQZSh7VjrK1Pij0Ltn
+	OxATTXPCS+7nT/9sjT2pPwAerIptCnG+UsFQi3hK0NbryI4nSpHgjpS+lGrOzLMJEeIp/fnSMSU
+	2JADoAK0kBA169kHRiMYPK0T+4AuLEsNeFB+1iaZ5AnvkgZ0zVKHXxP26UGhaPABOQ==
+X-Received: by 2002:a05:7022:2608:b0:1b5:342a:e4f0 with SMTP id a92af1059eb24-1b5568b678fmr43903556c88.6.1796019558216;
+        Sun, 29 Nov 2026 22:19:18 -0800 (PST)
 Received: from localhost.localdomain ([183.82.31.95])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm122120784c88.9.2026.11.29.22.19.06
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm122120784c88.9.2026.11.29.22.19.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:19:10 -0800 (PST)
+        Sun, 29 Nov 2026 22:19:17 -0800 (PST)
 From: dineshkumarv85@gmail.com
 To: Frank.Li@nxp.com,
 	robh@kernel.org,
@@ -91,9 +91,9 @@ Cc: daniel.baluta@nxp.com,
 	kernel@pengutronix.de,
 	festevam@gmail.com,
 	Dinesh kumar v <dineshkumarv85@gmail.com>
-Subject: [PATCH v6 2/3] dt-bindings: arm: fsl: Add ADLINK LEC-iMX95
-Date: Mon, 30 Nov 2026 11:48:19 +0530
-Message-Id: <20261130061820.66437-3-dineshkumarv85@gmail.com>
+Subject: [PATCH v6 3/3] arm64: dts: imx95: Add ADLINK LEC-iMX95 board support
+Date: Mon, 30 Nov 2026 11:48:20 +0530
+Message-Id: <20261130061820.66437-4-dineshkumarv85@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261130061820.66437-1-dineshkumarv85@gmail.com>
 References: <20261130061820.66437-1-dineshkumarv85@gmail.com>
@@ -110,36 +110,774 @@ Content-Transfer-Encoding: 8bit
 
 From: Dinesh kumar v <dineshkumarv85@gmail.com>
 
-Document the ADLINK LEC-iMX95 SMARC 2.1 computer-on-module
-based on the NXP i.MX95 application processor.
+Add device tree support for the ADLINK LEC-iMX95 SMARC 2.1
+computer-on-module based on the NXP i.MX95 application processor.
 
-The LEC-iMX95 module is mounted on the ADLINK I-Pi SMARC Plus
-carrier board. The compatible string "adlink,lec-imx95-ipi-smarc"
-identifies this module and carrier board combination, while
-"adlink,lec-imx95" identifies the module itself.
+The module hardware description is provided in imx95-lec.dtsi.
+Add a board DTS for the LEC-iMX95 module mounted on the ADLINK
+I-Pi SMARC Plus carrier board, describing the carrier-specific
+hardware configuration.
 
 Signed-off-by: Dinesh kumar v <dineshkumarv85@gmail.com>
 ---
- Documentation/devicetree/bindings/arm/fsl.yaml | 6 ++++++
- 1 file changed, 6 insertions(+)
+ arch/arm64/boot/dts/freescale/Makefile        |   1 +
+ .../dts/freescale/imx95-lec-ipi-smarc.dts     | 118 ++++
+ arch/arm64/boot/dts/freescale/imx95-lec.dtsi  | 609 ++++++++++++++++++
+ 3 files changed, 728 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/freescale/imx95-lec-ipi-smarc.dts
+ create mode 100644 arch/arm64/boot/dts/freescale/imx95-lec.dtsi
 
-diff --git a/Documentation/devicetree/bindings/arm/fsl.yaml b/Documentation/devicetree/bindings/arm/fsl.yaml
-index cb99fb74805b..9d3464da4dd3 100644
---- a/Documentation/devicetree/bindings/arm/fsl.yaml
-+++ b/Documentation/devicetree/bindings/arm/fsl.yaml
-@@ -1577,6 +1577,12 @@ properties:
-               - fsl,imx952-frdm           # i.MX952 FRDM Board
-           - const: fsl,imx952
- 
-+      - description: ADLINK LEC-iMX95 SMARC module on I-Pi SMARC Plus carrier board
-+        items:
-+          - const: adlink,lec-imx95-ipi-smarc # LEC-iMX95 module on I-Pi SMARC Plus
-+          - const: adlink,lec-imx95           # LEC-iMX95 SMARC module
-+          - const: fsl,imx95
+diff --git a/arch/arm64/boot/dts/freescale/Makefile b/arch/arm64/boot/dts/freescale/Makefile
+index a80cccf34eb5..bb02809bb225 100644
+--- a/arch/arm64/boot/dts/freescale/Makefile
++++ b/arch/arm64/boot/dts/freescale/Makefile
+@@ -965,6 +965,7 @@ dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-sof.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-frdm-pro.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx95-aquila-clover.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx95-aquila-dev.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx95-lec-ipi-smarc.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx95-navq.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx95-toradex-osm-dev.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx95-toradex-smarc-dev.dtb
+diff --git a/arch/arm64/boot/dts/freescale/imx95-lec-ipi-smarc.dts b/arch/arm64/boot/dts/freescale/imx95-lec-ipi-smarc.dts
+new file mode 100644
+index 000000000000..cb5db5e21aae
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx95-lec-ipi-smarc.dts
+@@ -0,0 +1,118 @@
++// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
++/*
++ * Copyright (C) 2026 ADLINK Technology Inc.
++ *
++ * https://www.adlinktech.com/products/Computer_on_Modules/SMARC/LEC-IMX95
++ * https://www.adlinktech.com/products/computer_on_modules/SMARCStarterKits/I-Pi_SMARC_IMX95
++ */
 +
-       - description: PHYTEC i.MX 95 FPSC based Boards
-         items:
-           - enum:
++/dts-v1/;
++
++#include "imx95-lec.dtsi"
++
++/ {
++	model = "ADLINK LEC-iMX95 on I-Pi SMARC Plus Carrier Board";
++	compatible = "adlink,lec-imx95-ipi-smarc",
++		     "adlink,lec-imx95",
++		     "fsl,imx95";
++
++	chosen {
++		stdout-path = &lpuart1;
++	};
++};
++
++/* Ethernet SMARC GBE0 */
++&enetc_port0 {
++	status = "okay";
++};
++
++/* Ethernet SMARC GBE1 */
++&enetc_port1 {
++	status = "okay";
++};
++
++&lpi2c8 {
++	status = "okay";
++
++	/* SX1509(2) U1001@IPi SMARC Plus */
++	i2c8_gpio_expander_3e: pinctrl@3e {
++		compatible = "semtech,sx1509q";
++		reg = <0x3e>;
++		#gpio-cells = <2>;
++		#interrupt-cells = <2>;
++		gpio-controller;
++		interrupt-controller;
++		/* GPIO2_IO22 (module FAN_PWM_1V8) is the expander IRQ on this carrier */
++		interrupt-parent = <&gpio2>;
++		interrupts = <22 IRQ_TYPE_LEVEL_LOW>;
++		pinctrl-0 = <&pinctrl_gpio_exp_3e>;
++		pinctrl-names = "default";
++		gpio-line-names =
++			"E_GPIO1_0",		/* 0 - CN101 Pin 29 */
++			"E_GPIO1_1",		/* 1 - CN101 Pin 31 */
++			"E_GPIO1_2",		/* 2 - CN101 Pin 32 */
++			"E_GPIO1_3",		/* 3 - CN101 Pin 33 */
++			"E_GPIO1_4",		/* 4 - CN101 Pin 35 */
++			"E_GPIO1_5",		/* 5 - CN101 Pin 36 */
++			"E_GPIO1_6",		/* 6 - CN101 Pin 37 */
++			"E_GPIO1_7",		/* 7 - CN101 Pin 38 */
++			"E_GPIO2_8",		/* 8 - CN101 Pin 40 */
++			"",			/* 9 - TP1002 */
++			"",			/* 10 - TP1003 */
++			"",			/* 11 - TP1004 */
++			"",			/* 12 - TP1005 */
++			"",			/* 13 - TP1006 */
++			"",			/* 14 - TP1007 */
++			"",			/* 15 - TP1008 */
++			"";			/* 16 - OSCIO / TP1001 */
++		semtech,probe-reset;
++	};
++};
++
++/* SMARC SPI0 */
++&lpspi6 {
++	status = "okay";
++};
++
++/* SMARC SER1, used as the Linux Console */
++&lpuart1 {
++	status = "okay";
++};
++
++/* SMARC SER3 */
++&lpuart2 {
++	status = "okay";
++};
++
++/* SMARC SER0 */
++&lpuart7 {
++	status = "okay";
++};
++
++/* SMARC PCIE_A */
++&pcie0 {
++	status = "okay";
++};
++
++&usb3_dwc3 {
++	dr_mode = "host";
++
++	status = "okay";
++};
++
++&usb3_phy {
++	status = "okay";
++};
++
++/* SMARC SDIO, microSD slot */
++&usdhc2 {
++	status = "okay";
++};
++
++&scmi_iomuxc {
++	pinctrl_gpio_exp_3e: gpioexp3egrp {
++		fsl,pins = <
++			IMX95_PAD_GPIO_IO22__GPIO2_IO_BIT22		0x1fe
++		>;
++	};
++};
+diff --git a/arch/arm64/boot/dts/freescale/imx95-lec.dtsi b/arch/arm64/boot/dts/freescale/imx95-lec.dtsi
+new file mode 100644
+index 000000000000..4c4b06d65e61
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx95-lec.dtsi
+@@ -0,0 +1,609 @@
++// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
++/*
++ * Copyright (C) 2026 ADLINK Technology Inc.
++ * https://www.adlinktech.com/products/Computer_on_Modules/SMARC/LEC-IMX95
++ * https://www.adlinktech.com/products/computer_on_modules/SMARCStarterKits/I-Pi_SMARC_IMX95
++ */
++
++#include "imx95.dtsi"
++
++/ {
++	aliases {
++		ethernet0 = &enetc_port0;
++		ethernet1 = &enetc_port1;
++		gpio0 = &gpio1;
++		gpio1 = &gpio2;
++		gpio2 = &gpio3;
++		gpio3 = &gpio4;
++		gpio4 = &gpio5;
++		i2c1 = &lpi2c2;
++		i2c2 = &lpi2c3;
++		i2c7 = &lpi2c8;
++		mmc0 = &usdhc1;
++		mmc1 = &usdhc2;
++		rtc0 = &rtc_i2c;
++		rtc1 = &scmi_bbm;
++		serial0 = &lpuart1;
++		serial1 = &lpuart2;
++		serial2 = &lpuart5;
++		serial3 = &lpuart7;
++		spi0 = &lpspi6;
++	};
++
++	memory@80000000 {
++		device_type = "memory";
++		reg = <0x0 0x80000000 0x1 0x00000000>;
++	};
++
++	reg_pcie0: regulator-pcie {
++		compatible = "regulator-fixed";
++		regulator-name = "RC210_EN_3V";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		gpio = <&i2c2_gpio_expander_71 3 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++	};
++
++	reg_usdhc2_vmmc: regulator-usdhc2 {
++		compatible = "regulator-fixed";
++		bootph-pre-ram;
++		pinctrl-0 = <&pinctrl_reg_usdhc2_vmmc>;
++		pinctrl-names = "default";
++		regulator-name = "VDD_SD2_3V3";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		gpio = <&gpio3 7 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++		off-on-delay-us = <12000>;
++	};
++
++	reserved-memory {
++		ranges;
++		#address-cells = <2>;
++		#size-cells = <2>;
++
++		linux_cma: linux,cma {
++			compatible = "shared-dma-pool";
++			alloc-ranges = <0 0x80000000 0 0x7f000000>;
++			size = <0 0x3c000000>;
++			reusable;
++			linux,cma-default;
++		};
++	};
++};
++
++/* Ethernet SMARC GBE0 */
++&enetc_port0 {
++	pinctrl-0 = <&pinctrl_enetc0>;
++	pinctrl-names = "default";
++	phy-handle = <&ethphy0>;
++	phy-mode = "rgmii-id";
++};
++
++/* Ethernet SMARC GBE1 */
++&enetc_port1 {
++	pinctrl-0 = <&pinctrl_enetc1>;
++	pinctrl-names = "default";
++	phy-handle = <&ethphy1>;
++	phy-mode = "rgmii-id";
++};
++
++&gpio2 {
++	gpio-line-names =
++		"SMARC_SPI0_CS0#",	/* 0 - GPIO_IO00 */
++		"SMARC_SPI0_DIN",	/* 1 - GPIO_IO01 */
++		"SMARC_SPI0_DO",	/* 2 - GPIO_IO02 */
++		"SMARC_SPI0_CK",	/* 3 - GPIO_IO03 */
++		"",			/* 4 - GPIO_IO04 */
++		"",			/* 5 - GPIO_IO05 */
++		"",			/* 6 - GPIO_IO06 */
++		"",			/* 7 - GPIO_IO07 */
++		"SMARC_UART0_TXD",	/* 8 - GPIO_IO08 */
++		"SMARC_UART0_RXD",	/* 9 - GPIO_IO09 */
++		"SMARC_UART0_CTS_B",	/* 10 - GPIO_IO10 */
++		"SMARC_UART0_RTS_B",	/* 11 - GPIO_IO11 */
++		"SMARC_I2C_GP_DAT",	/* 12 - GPIO_IO12 */
++		"SMARC_I2C_GP_CK",	/* 13 - GPIO_IO13 */
++		"UART3_TXD_1V8",	/* 14 - GPIO_IO14 */
++		"UART3_RXD_1V8",	/* 15 - GPIO_IO15 */
++		"SAI3_TXC_1V8",		/* 16 - GPIO_IO16 */
++		"SAI3_MCLK_1V8",	/* 17 - GPIO_IO17 */
++		"SMB_INT_B_1V8",	/* 18 - GPIO_IO18 */
++		"LVDS0_BKLT_PWM_1V8",	/* 19 - GPIO_IO19 */
++		"SAI3_RXD_1V8",		/* 20 - GPIO_IO20 */
++		"SAI3_TXD_1V8",		/* 21 - GPIO_IO21 */
++		"FAN_PWM_1V8",		/* 22 - GPIO_IO22 */
++		"LVDS1_BKLT_PWM_1V8",	/* 23 - GPIO_IO23 */
++		"SPI6_SS1_1V8",		/* 24 - GPIO_IO24 */
++		"",			/* 25 - GPIO_IO25 */
++		"SAI3_TXFS_1V8",	/* 26 - GPIO_IO26 */
++		"TPM_INT_N_1V8",	/* 27 - GPIO_IO27 */
++		"SMARC_I2C_PM_DAT",	/* 28 - GPIO_IO28 */
++		"SMARC_I2C_PM_CK",	/* 29 - GPIO_IO29 */
++		"SMARC_CAN1_TX",	/* 30 - GPIO_IO30 (SMARC CAN1_H via transceiver) */
++		"SMARC_CAN1_RX";	/* 31 - GPIO_IO31 (SMARC CAN1_L via transceiver) */
++};
++
++&gpio3 {
++	gpio-line-names =
++		"SD2_CD_B",
++		"SD2_CLK",
++		"SD2_CMD",
++		"SD2_DATA0",
++		"SD2_DATA1",
++		"SD2_DATA2",
++		"SD2_DATA3",
++		"SD2_RST_B_1V8A3V",
++		"SD1_CLK",
++		"SD1_CMD",
++		"SD1_DATA0",
++		"SD1_DATA1",
++		"SD1_DATA2",
++		"SD1_DATA3",
++		"SD1_DATA4",
++		"SD1_DATA5",
++		"SD1_DATA6",
++		"SD1_DATA7",
++		"SD1_STROBE",
++		"SD2_VSEL_1V8",
++		"SD3_CLK",
++		"SD3_CMD",
++		"SD3_DATA0",
++		"SD3_DATA1",
++		"SD3_DATA2",
++		"SD3_DATA3",
++		"CCM_CLKO1",
++		"CCM_CLKO2",
++		"DAP_TDI",
++		"DAP_TMS_SWDIO",
++		"DAP_TCLK_SWCLK",
++		"DAP_TDO_TRACESWO";
++};
++
++&gpio4 {
++	gpio-line-names =
++		"ENET1_MDC",
++		"ENET1_MDIO",
++		"ENET1_TD3",
++		"ENET1_TD2",
++		"ENET1_TD1",
++		"ENET1_TD0",
++		"ENET1_TX_CTL",
++		"ENET1_TXC",
++		"ENET1_RX_CTL",
++		"ENET1_RXC",
++		"ENET1_RD0",
++		"ENET1_RD1",
++		"ENET1_RD2",
++		"ENET1_RD3",
++		"RTC_INT#_1V8",
++		"IOEXP2_INT#_1V8",
++		"ENET2_TD3",
++		"ENET2_TD2",
++		"ENET2_TD1",
++		"ENET2_TD0",
++		"ENET2_TX_CTL",
++		"ENET2_TXC",
++		"ENET2_RX_CTL",
++		"ENET2_RXC",
++		"ENET2_RD0",
++		"ENET2_RD1",
++		"ENET2_RD2",
++		"ENET2_RD3",
++		"CCM_CLKO3",
++		"CCM_CLKO4";
++};
++
++&gpio5 {
++	gpio-line-names =
++		"QSPIA_DATA0",
++		"QSPIA_DATA1",
++		"QSPIA_DATA2",
++		"QSPIA_DATA3",
++		"SKU_CONFIG1_1V8",
++		"SKU_CONFIG2_1V8",
++		"SKU_CONFIG3_1V8",
++		"SYS_STATUS_1V8",
++		"SD2_WP_1V8",
++		"QSPIA_SCLK",
++		"QSPIA_nSS0",
++		"SYS_RST#_1V8",
++		"PCIE1_IMX_CLKREQ#_1V8",
++		"MCU_INTB1_1V8",
++		"MCU_INTB2_1V8",
++		"PCIE2_IMX_CLKREQ#_1V8",
++		"ENET1_INT_B_1V8",
++		"ENET2_INT_B_1V8";
++};
++
++&lpi2c2 {
++	clock-frequency = <100000>;
++	pinctrl-0 = <&pinctrl_lpi2c2>;
++	pinctrl-names = "default";
++
++	status = "okay";
++
++	eeprom@50 {
++		compatible = "atmel,24c128";
++		reg = <0x50>;
++		pagesize = <64>;
++	};
++
++	/* U1000 SX1509BIULTRT_SEMTECH on module */
++	i2c2_gpio_expander_71: pinctrl@71 {
++		compatible = "semtech,sx1509q";
++		reg = <0x71>;
++		#gpio-cells = <2>;
++		#interrupt-cells = <2>;
++		gpio-controller;
++		interrupt-controller;
++		interrupt-parent = <&gpio4>;
++		interrupts = <15 IRQ_TYPE_LEVEL_LOW>;
++		pinctrl-0 = <&pinctrl_sx1509q>;
++		pinctrl-names = "default";
++		gpio-line-names =
++			"ENET1_RST_B_3V",	/* U2001 RTL8211F phy 1 reset */
++			"ENET2_RST_B_3V",	/* U2101 RTL8211F phy 2 reset */
++			"USB_HUB_RST#_3V",	/* U1800A USB hub reset */
++			"RC210_EN_3V",		/* U1300 RC21008 PCIe clock generator enable */
++			"LT9611_RSTN_3V",	/* U1500 LT9611 HDMI bridge reset */
++			"HDMI_INT_3V",		/* U1500 LT9611 HDMI bridge interrupt */
++			"PCIEA_RST#_3V",	/* SMARC P75 PCIE_A_RST# */
++			"PCIEB_RST#_3V",	/* SMARC S76 PCIE_B_RST# */
++			"TPM_RST_N_1V8",	/* U2400 TPM reset */
++			"SMARC_LID#",		/* SMARC S148 */
++			"SMARC_SLEEP#",		/* SMARC S149 */
++			"SMARC_CHARGING#",	/* SMARC S151 */
++			"SMARC_CHARGER_PRSNT#",	/* SMARC S152 */
++			"SMARC_BATLOW#",	/* SMARC S156 */
++			"SMARC_TEST#",		/* SMARC S157 */
++			"DSI0_TE_1V8",		/* SMARC S144 DSI0 TE */
++			"";			/* OSCIO, TP1000 */
++		semtech,probe-reset;
++	};
++};
++
++&lpi2c3 {
++	clock-frequency = <100000>;
++	pinctrl-0 = <&pinctrl_lpi2c3>;
++	pinctrl-names = "default";
++
++	status = "okay";
++
++	rtc_i2c: rtc@32 {
++		compatible = "epson,rx8130";
++		reg = <0x32>;
++	};
++};
++
++&lpi2c8 {
++	clock-frequency = <100000>;
++	pinctrl-0 = <&pinctrl_lpi2c8>;
++	pinctrl-names = "default";
++};
++
++&lpspi6 {
++	cs-gpios = <&gpio2 0 GPIO_ACTIVE_LOW>, <&gpio2 24 GPIO_ACTIVE_LOW>;
++	pinctrl-0 = <&pinctrl_lpspi6>;
++	pinctrl-names = "default";
++};
++
++&lpuart1 {
++	bootph-pre-ram;
++	pinctrl-0 = <&pinctrl_uart1>;
++	pinctrl-names = "default";
++};
++
++&lpuart2 {
++	pinctrl-0 = <&pinctrl_uart2>;
++	pinctrl-names = "default";
++};
++
++&lpuart5 {
++	pinctrl-0 = <&pinctrl_uart5>;
++	pinctrl-names = "default";
++};
++
++&lpuart7 {
++	pinctrl-0 = <&pinctrl_uart7>;
++	pinctrl-names = "default";
++};
++
++&netc_blk_ctrl {
++	status = "okay";
++};
++
++&netc_emdio {
++	pinctrl-0 = <&pinctrl_emdio>;
++	pinctrl-names = "default";
++
++	status = "okay";
++
++	/* U2001 RTL8211F */
++	ethphy0: ethernet-phy@1 {
++		compatible = "ethernet-phy-id001c.c916";
++		reg = <1>;
++		reset-assert-us = <10000>;
++		reset-deassert-us = <80000>;
++		reset-gpios = <&i2c2_gpio_expander_71 0 GPIO_ACTIVE_LOW>;
++		eee-broken-1000t;
++		realtek,clkout-disable;
++	};
++
++	/* U2101 RTL8211F */
++	ethphy1: ethernet-phy@4 {
++		compatible = "ethernet-phy-id001c.c916";
++		reg = <4>;
++		reset-assert-us = <10000>;
++		reset-deassert-us = <80000>;
++		reset-gpios = <&i2c2_gpio_expander_71 1 GPIO_ACTIVE_LOW>;
++		eee-broken-1000t;
++		realtek,clkout-disable;
++	};
++};
++
++&netc_timer {
++	status = "okay";
++};
++
++&netcmix_blk_ctrl {
++	status = "okay";
++};
++
++&pcie0 {
++	pinctrl-0 = <&pinctrl_pcie0>;
++	pinctrl-names = "default";
++	supports-clkreq;
++	vpcie-supply = <&reg_pcie0>;
++};
++
++&pcie0_port0 {
++	reset-gpios = <&i2c2_gpio_expander_71 6 GPIO_ACTIVE_LOW>; /* PCIEA_RST#_3V */
++};
++
++/* U1900 AW-CM276NF Wi-Fi/BT on module */
++&pcie1 {
++	pinctrl-0 = <&pinctrl_pcie1>;
++	pinctrl-names = "default";
++	vpcie-supply = <&reg_pcie0>;
++
++	status = "okay";
++};
++
++&pcie1_port0 {
++	reset-gpios = <&i2c2_gpio_expander_71 7 GPIO_ACTIVE_LOW>; /* PCIEB_RST#_3V */
++};
++
++&usb3_dwc3 {
++	snps,dis-u1-entry-quirk;
++	snps,dis-u2-entry-quirk;
++};
++
++/* eMMC on module */
++&usdhc1 {
++	bootph-pre-ram;
++	pinctrl-0 = <&pinctrl_usdhc1>;
++	pinctrl-1 = <&pinctrl_usdhc1>;
++	pinctrl-2 = <&pinctrl_usdhc1_200mhz>;
++	pinctrl-names = "default", "state_100mhz", "state_200mhz";
++	bus-width = <8>;
++	non-removable;
++	no-sdio;
++	no-sd;
++
++	status = "okay";
++};
++
++/* SMARC SDIO */
++&usdhc2 {
++	bootph-pre-ram;
++	pinctrl-0 = <&pinctrl_usdhc2>, <&pinctrl_usdhc2_gpio>;
++	pinctrl-1 = <&pinctrl_usdhc2>, <&pinctrl_usdhc2_gpio>;
++	pinctrl-2 = <&pinctrl_usdhc2_200mhz>, <&pinctrl_usdhc2_gpio>;
++	pinctrl-names = "default", "state_100mhz", "state_200mhz";
++	cd-gpios = <&gpio3 0 GPIO_ACTIVE_LOW>;
++	vmmc-supply = <&reg_usdhc2_vmmc>;
++	bus-width = <4>;
++};
++
++&wdog3 {
++	status = "okay";
++};
++
++&scmi_iomuxc {
++	pinctrl_emdio: emdiogrp {
++		fsl,pins = <
++			IMX95_PAD_ENET1_MDC__NETCMIX_TOP_NETC_MDC		0x50e
++			IMX95_PAD_ENET1_MDIO__NETCMIX_TOP_NETC_MDIO		0x90e
++		>;
++	};
++
++	pinctrl_enetc0: enetc0grp {
++		fsl,pins = <
++			IMX95_PAD_ENET1_TD3__NETCMIX_TOP_ETH0_RGMII_TD3		0x50e
++			IMX95_PAD_ENET1_TD2__NETCMIX_TOP_ETH0_RGMII_TD2		0x50e
++			IMX95_PAD_ENET1_TD1__NETCMIX_TOP_ETH0_RGMII_TD1		0x50e
++			IMX95_PAD_ENET1_TD0__NETCMIX_TOP_ETH0_RGMII_TD0		0x50e
++			IMX95_PAD_ENET1_TX_CTL__NETCMIX_TOP_ETH0_RGMII_TX_CTL	0x57e
++			IMX95_PAD_ENET1_TXC__NETCMIX_TOP_ETH0_RGMII_TX_CLK	0x58e
++			IMX95_PAD_ENET1_RX_CTL__NETCMIX_TOP_ETH0_RGMII_RX_CTL	0x57e
++			IMX95_PAD_ENET1_RXC__NETCMIX_TOP_ETH0_RGMII_RX_CLK	0x58e
++			IMX95_PAD_ENET1_RD0__NETCMIX_TOP_ETH0_RGMII_RD0		0x57e
++			IMX95_PAD_ENET1_RD1__NETCMIX_TOP_ETH0_RGMII_RD1		0x57e
++			IMX95_PAD_ENET1_RD2__NETCMIX_TOP_ETH0_RGMII_RD2		0x57e
++			IMX95_PAD_ENET1_RD3__NETCMIX_TOP_ETH0_RGMII_RD3		0x57e
++		>;
++	};
++
++	pinctrl_enetc1: enetc1grp {
++		fsl,pins = <
++			IMX95_PAD_ENET2_TD3__NETCMIX_TOP_ETH1_RGMII_TD3		0x50e
++			IMX95_PAD_ENET2_TD2__NETCMIX_TOP_ETH1_RGMII_TD2		0x50e
++			IMX95_PAD_ENET2_TD1__NETCMIX_TOP_ETH1_RGMII_TD1		0x50e
++			IMX95_PAD_ENET2_TD0__NETCMIX_TOP_ETH1_RGMII_TD0		0x50e
++			IMX95_PAD_ENET2_TX_CTL__NETCMIX_TOP_ETH1_RGMII_TX_CTL	0x57e
++			IMX95_PAD_ENET2_TXC__NETCMIX_TOP_ETH1_RGMII_TX_CLK	0x58e
++			IMX95_PAD_ENET2_RX_CTL__NETCMIX_TOP_ETH1_RGMII_RX_CTL	0x57e
++			IMX95_PAD_ENET2_RXC__NETCMIX_TOP_ETH1_RGMII_RX_CLK	0x58e
++			IMX95_PAD_ENET2_RD0__NETCMIX_TOP_ETH1_RGMII_RD0		0x57e
++			IMX95_PAD_ENET2_RD1__NETCMIX_TOP_ETH1_RGMII_RD1		0x57e
++			IMX95_PAD_ENET2_RD2__NETCMIX_TOP_ETH1_RGMII_RD2		0x57e
++			IMX95_PAD_ENET2_RD3__NETCMIX_TOP_ETH1_RGMII_RD3		0x57e
++		>;
++	};
++
++	pinctrl_lpi2c2: lpi2c2grp {
++		fsl,pins = <
++			IMX95_PAD_I2C2_SCL__AONMIX_TOP_LPI2C2_SCL		0x40000b9e
++			IMX95_PAD_I2C2_SDA__AONMIX_TOP_LPI2C2_SDA		0x40000b9e
++		>;
++	};
++
++	pinctrl_lpi2c3: lpi2c3grp {
++		fsl,pins = <
++			IMX95_PAD_GPIO_IO28__LPI2C3_SDA			0x40000b9e
++			IMX95_PAD_GPIO_IO29__LPI2C3_SCL			0x40000b9e
++		>;
++	};
++
++	pinctrl_lpi2c8: lpi2c8grp {
++		fsl,pins = <
++			IMX95_PAD_GPIO_IO13__LPI2C8_SCL		0x40000b9e
++			IMX95_PAD_GPIO_IO12__LPI2C8_SDA		0x40000b9e
++		>;
++	};
++
++	pinctrl_lpspi6: lpspi6grp {
++		fsl,pins = <
++			IMX95_PAD_GPIO_IO00__GPIO2_IO_BIT0	0x1fe
++			IMX95_PAD_GPIO_IO24__GPIO2_IO_BIT24	0x1fe
++			IMX95_PAD_GPIO_IO01__LPSPI6_SIN		0x3fe
++			IMX95_PAD_GPIO_IO02__LPSPI6_SOUT	0x3fe
++			IMX95_PAD_GPIO_IO03__LPSPI6_SCK		0x3fe
++		>;
++	};
++
++	pinctrl_pcie0: pcie0grp {
++		fsl,pins = <
++			IMX95_PAD_GPIO_IO32__HSIOMIX_TOP_PCIE1_CLKREQ_B		0x4000031e
++		>;
++	};
++
++	pinctrl_pcie1: pcie1grp {
++		fsl,pins = <
++			IMX95_PAD_GPIO_IO35__HSIOMIX_TOP_PCIE2_CLKREQ_B		0x4000031e
++		>;
++	};
++
++	pinctrl_reg_usdhc2_vmmc: regusdhc2vmmcgrp {
++		fsl,pins = <
++			IMX95_PAD_SD2_RESET_B__GPIO3_IO_BIT7		0x31e
++		>;
++	};
++
++	pinctrl_sx1509q: sx1509qgrp {
++		fsl,pins = <
++			IMX95_PAD_ENET2_MDIO__GPIO4_IO_BIT15			0x1fe
++		>;
++	};
++
++	pinctrl_uart1: uart1grp {
++		bootph-pre-ram;
++		fsl,pins = <
++			IMX95_PAD_UART1_RXD__AONMIX_TOP_LPUART1_RX	0x31e
++			IMX95_PAD_UART1_TXD__AONMIX_TOP_LPUART1_TX	0x31e
++		>;
++	};
++
++	pinctrl_uart2: uart2grp {
++		fsl,pins = <
++			IMX95_PAD_UART2_RXD__AONMIX_TOP_LPUART2_RX	0x31e
++			IMX95_PAD_UART2_TXD__AONMIX_TOP_LPUART2_TX	0x31e
++		>;
++	};
++
++	pinctrl_uart5: uart5grp {
++		fsl,pins = <
++			IMX95_PAD_DAP_TDO_TRACESWO__LPUART5_TX			0x31e
++			IMX95_PAD_DAP_TDI__LPUART5_RX				0x31e
++			IMX95_PAD_DAP_TMS_SWDIO__LPUART5_RTS_B			0x31e
++			IMX95_PAD_DAP_TCLK_SWCLK__LPUART5_CTS_B			0x31e
++		>;
++	};
++
++	pinctrl_uart7: uart7grp {
++		fsl,pins = <
++			IMX95_PAD_GPIO_IO08__LPUART7_TX				0x31e
++			IMX95_PAD_GPIO_IO09__LPUART7_RX				0x31e
++			IMX95_PAD_GPIO_IO11__LPUART7_RTS_B			0x31e
++			IMX95_PAD_GPIO_IO10__LPUART7_CTS_B			0x31e
++		>;
++	};
++
++	pinctrl_usdhc1_200mhz: usdhc1-200mhzgrp {
++		bootph-pre-ram;
++		fsl,pins = <
++			IMX95_PAD_SD1_CLK__USDHC1_CLK			0x15fe
++			IMX95_PAD_SD1_CMD__USDHC1_CMD			0x13fe
++			IMX95_PAD_SD1_DATA0__USDHC1_DATA0		0x13fe
++			IMX95_PAD_SD1_DATA1__USDHC1_DATA1		0x13fe
++			IMX95_PAD_SD1_DATA2__USDHC1_DATA2		0x13fe
++			IMX95_PAD_SD1_DATA3__USDHC1_DATA3		0x13fe
++			IMX95_PAD_SD1_DATA4__USDHC1_DATA4		0x13fe
++			IMX95_PAD_SD1_DATA5__USDHC1_DATA5		0x13fe
++			IMX95_PAD_SD1_DATA6__USDHC1_DATA6		0x13fe
++			IMX95_PAD_SD1_DATA7__USDHC1_DATA7		0x13fe
++			IMX95_PAD_SD1_STROBE__USDHC1_STROBE		0x15fe
++		>;
++	};
++
++	pinctrl_usdhc1: usdhc1grp {
++		bootph-pre-ram;
++		fsl,pins = <
++			IMX95_PAD_SD1_CLK__USDHC1_CLK			0x158e
++			IMX95_PAD_SD1_CMD__USDHC1_CMD			0x138e
++			IMX95_PAD_SD1_DATA0__USDHC1_DATA0		0x138e
++			IMX95_PAD_SD1_DATA1__USDHC1_DATA1		0x138e
++			IMX95_PAD_SD1_DATA2__USDHC1_DATA2		0x138e
++			IMX95_PAD_SD1_DATA3__USDHC1_DATA3		0x138e
++			IMX95_PAD_SD1_DATA4__USDHC1_DATA4		0x138e
++			IMX95_PAD_SD1_DATA5__USDHC1_DATA5		0x138e
++			IMX95_PAD_SD1_DATA6__USDHC1_DATA6		0x138e
++			IMX95_PAD_SD1_DATA7__USDHC1_DATA7		0x138e
++			IMX95_PAD_SD1_STROBE__USDHC1_STROBE		0x158e
++		>;
++	};
++
++	pinctrl_usdhc2_200mhz: usdhc2-200mhzgrp {
++		bootph-pre-ram;
++		fsl,pins = <
++			IMX95_PAD_SD2_CLK__USDHC2_CLK			0x15fe
++			IMX95_PAD_SD2_CMD__USDHC2_CMD			0x13fe
++			IMX95_PAD_SD2_DATA0__USDHC2_DATA0		0x13fe
++			IMX95_PAD_SD2_DATA1__USDHC2_DATA1		0x13fe
++			IMX95_PAD_SD2_DATA2__USDHC2_DATA2		0x13fe
++			IMX95_PAD_SD2_DATA3__USDHC2_DATA3		0x13fe
++			IMX95_PAD_SD2_VSELECT__USDHC2_VSELECT		0x51e
++		>;
++	};
++
++	pinctrl_usdhc2_gpio: usdhc2gpiogrp {
++		bootph-pre-ram;
++		fsl,pins = <
++			IMX95_PAD_SD2_CD_B__GPIO3_IO_BIT0		0x31e
++		>;
++	};
++
++	pinctrl_usdhc2: usdhc2grp {
++		bootph-pre-ram;
++		fsl,pins = <
++			IMX95_PAD_SD2_CLK__USDHC2_CLK			0x158e
++			IMX95_PAD_SD2_CMD__USDHC2_CMD			0x138e
++			IMX95_PAD_SD2_DATA0__USDHC2_DATA0		0x138e
++			IMX95_PAD_SD2_DATA1__USDHC2_DATA1		0x138e
++			IMX95_PAD_SD2_DATA2__USDHC2_DATA2		0x138e
++			IMX95_PAD_SD2_DATA3__USDHC2_DATA3		0x138e
++			IMX95_PAD_SD2_VSELECT__USDHC2_VSELECT		0x51e
++		>;
++	};
++};
 -- 
 2.25.1
 
