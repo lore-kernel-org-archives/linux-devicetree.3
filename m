@@ -1,62 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.142.111.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796018548;
-	b=Pa34MApQG64zHVQjaHDQRpi0Bin9uPLwD86HwJOFKOrLKmnCgL004ntQBWxQd4bJuEG2
-	 FIbJN0f83rvEMP795ubPERR0OUvw87zcdddF5PHRBAW8namFkOJi7VjmR64J1R8cGTkc3
-	 Ksgjd+c84x4qzYq1vx1DImyWEtMXkI3B0u1EKtVFizrIgSPfgtABGnaDhpM46Ay2ovrKr
-	 53gxpYRMu9zYgKtzs+D7ACexy4kHgFoTau+BoS1El9fH1t2Pyl7CB1GhYsQsHhxMnKyTv
-	 voPgCHs+MxA8OxMvrs8gBjBBqoj+bqPAqD++VNZhH3/uj02uTbOMvSJQB1OkOe3Vw2A==
+	t=1796018711;
+	b=5lUNfsIkTLL1NfS6o2vtH6zX461r+EZBvoK9ibxJNLgt05g7yTjojKHktYduhnuAEFra
+	 1W0e/z8R9z9AMd/vjdCG11jwJIlDcfP1RUTahNVluzMySwQsm8htQ2FYsnhQutXVHGz9z
+	 2AAKD7iTDXLmgWJYwQV0y32TZDE9+EWhUrBgvQ2LRjN1T8WxdOb9qu8XCxjtAMm7QFECI
+	 GyXjUoCc3Q3v/XHuZVZKHHfgG8ZDF/6/iWY9ME3N9mcrCjIbDaZCjdHrdiZsK4KWFBH3g
+	 G0Ew9rHJW/8cRN6KK7pqLC/GlpEvQqS+X+W8nGg34ruDwqy5p3Tpbn7gj4zAERh8y+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796018548;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Sonic-CAuth:X-Sonic-ID:X-Spam-Flag:
-	 X-Sonic-Spam-Details;
-	bh=vDEYDMTt1mdF/7luCQU3xRezzzjzPTVFqIv2nUOzQ6s=;
-	b=rtfP3xJ/evnIH8+92s+Nx2f1nVQGIPLPeTi///UxS43a4Qb45XN31O2J25ab3NY2Ui05
-	 DCZUoaO9L4M1tC9QeOYIAP2qiAJzrmk/vfTPLg59amlkvAhbPXc5ThZFw/KWFbeLvHmEC
-	 YQKtkTXXRqpWfdyq/n4f3n4qZXgoZSJ7RM1VJd8gUSHI9T15nVdu8/F7IHfJtcqSYJ6rE
-	 smxHlg/XX6AECJazURN49j6Nl1eiGzucrb59kg3U4amMtEttDPD0lSkVjPE2Oy/q2wYG9
-	 1y3amtrKc00RCsnGWY9Psq2jypke6K64PIGvlSUFWZUQ6Z5QkoanHz6eCy6xzLNghlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018711;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=/PJYtZT35X2A4VSvcXzyKkScaAlFW3mX+SQSD5MP5GY=;
+	b=PuKIXWBT5T0F5aAuALScpNQ1WrGa7SPtt3MmUtgS9aDqFrsjvPbW1NJVEsjcVpfxVJI3
+	 orLuJM7VApQKhlB0jYa9KDqQ6BVzPVl4ie8y+A7S4k3S6JvfVzISgrU+R5jKJVZsyveCt
+	 BXjvLO6jXg6mKV9iw1s7ytBzeH10scTQfpxOzoIKQCho3Sgr+Q7rFDlXufxUEZCzr3bPy
+	 nzGM2wAmWqorOO6ApdeZSwmto3pv2MCS5C9dl6m/AIvTerhHFMeMbvwOsHto/qb0CJw38
+	 aDdM1BuaXCCVeFizh9gGfC8IaRWS6Cr3sQsMNBFGOT2+W/WaeXaSFbTZPnm5m4MJLmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=murgatroid.com;
-	spf=pass smtp.mailfrom=murgatroid.com;
-	arc=none smtp.remote-ip=64.142.111.50
-Received: from d.mail.sonic.net (d.mail.sonic.net [64.142.111.50])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES128-GCM-SHA256 (128/128 bits))
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=HtGpAtGh;
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D784606A327;
-	Mon, 30 Nov 2026 06:02:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D784606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=murgatroid.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=murgatroid.com
-Received: from fred.murgatroid.com ([70.134.61.105])
-	(authenticated bits=0)
-	by d.mail.sonic.net (8.16.1/8.16.1) with ESMTPSA id 6AU61vpT000328
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Sun, 29 Nov 2026 22:01:57 -0800
-Received: from murgatroid.com (tare.dyn.murgatroid.com [10.0.1.21])
-	by fred.murgatroid.com (Postfix) with SMTP id 6AB2A2A60349;
-	Sun, 29 Nov 2026 22:01:57 -0800 (PST)
-Received: (nullmailer pid 4049047 invoked by uid 1000);
-	Mon, 30 Nov 2026 06:01:57 -0000
-From: Christopher Hoover <ch@murgatroid.com>
-To: Heiko Stuebner <heiko@sntech.de>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        "Rafael J . Wysocki" <rafael@kernel.org>
-Cc: Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-rockchip@lists.infradead.org,
-        Christopher Hoover <ch@murgatroid.com>
-Subject: [PATCH 3/4] arm64: dts: rockchip: Add TSADC and thermal zones to rk3308
-Date: Sun, 29 Nov 2026 22:01:46 -0800
-Message-ID: <20261130060147.4048953-4-ch@murgatroid.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130060147.4048953-1-ch@murgatroid.com>
-References: <20261130060147.4048953-1-ch@murgatroid.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31506606A320;
+	Mon, 30 Nov 2026 06:05:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31506606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=HtGpAtGh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796018667;
+	bh=/PJYtZT35X2A4VSvcXzyKkScaAlFW3mX+SQSD5MP5GY=;
+	h=Mime-Version:Date:Message-Id:Subject:From:To;
+	b=HtGpAtGhFfM7KtyU8b1Stnp/qJVSfNHNToG8aV5vLBsAuFfkdJ0fGIPKg3niUtKJq
+	 3pnXU0w6OVaMXiJRJSpjkSen1er/5CBVLUB68KAwe4iB9LAKluWsGImHks4DCEXmNL
+	 Ml90LrXcNyUtnzl+iFKTvxLyjpqi+2VTVcNkD3rA=
+X-QQ-mid: esmtpgz10t1796018661tc29c0f7d
+X-QQ-Originating-IP: MIdaaVrmy6b+gkk5cH00rMBq/RkTZtt0rG5QimJsB2k=
+Received: from = ( [120.237.158.181])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 30 Nov 2026 14:04:19 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 9480121168499038177
+EX-QQ-RecipientCnt: 18
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,114 +58,85 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Sonic-CAuth: UmFuZG9tSVaXLUtHCaCnTov/VLvcYopfOUcwDpcEmnvsSIh4tVpbbT23NcTl/JfUkHYLtqJa4gLjCtIVI90CLBv3P+1KZeHsvou78o2Z7co=
-X-Sonic-ID: C;ZKz0jIPs8RGRyoDlbBew7g== M;LvkKjYPs8RGRyoDlbBew7g==
-X-Spam-Flag: Unknown
-X-Sonic-Spam-Details: not scanned (too big) by cerberusd
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=7496ccfc4053a080e3f81dcb0102ee7034667754afef990a28739895266a;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Mon, 30 Nov 2026 06:04:18 +0000
+Message-Id: <DN8BH95I9G6U.17LCLAR9QRLPS@linux.spacemit.com>
+Cc: <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <dlan@kernel.org>, <troy.mitchell@linux.spacemit.com>, <me@ziyao.cc>,
+ <aurelien@aurel32.net>, <pjw@kernel.org>, <palmer@dabbelt.com>,
+ <aou@eecs.berkeley.edu>, <alex@ghiti.fr>, <p.zabel@pengutronix.de>,
+ <devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+ <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v4 2/3] nvmem: Add read-only SpacemiT K3 eFuse support
+From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
+To: "Jiayu Du" <duge1256@gmail.com>, <srini@kernel.org>
+X-Mailer: aerc 0.21.0-reader-ipc4
+References: <20261129144250.3212056-1-duge1256@gmail.com>
+ <20261129144250.3212056-3-duge1256@gmail.com>
+In-Reply-To: <20261129144250.3212056-3-duge1256@gmail.com>
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: MvTK+AXQ7a4FDClF3bI6pctinga0cTb6EMIfXy0TbiAwJkMMsQ0zrfDv
+	Q/EL33YFo5lOsnZ0IYS3bgyQ1vwzldC556omKYqsRwH7uv1sHZNXHcHfVw6mpymuJTwsKR4
+	NFCujTEFeibuGgUGhWfrQSHM7IXgwRlnNBN/1sOiyDuznmsN4E11jDBBiw0s2PXQxGuDsw/
+	WzNZj8Km6g1yxi6UnPhBAL5AkJJB76LP0Fc+Q9w0qIdMFAq6a/SGFdzBzEAC9l1D9itFKkN
+	CNv52dlyenom8f0+EDM/JHVGiDOX/dtjZ+0TuoDMpjfEoASI6L8oslSly4snKj7SGSejL5U
+	4eN93caMw/0yAIFP5SJE+HnmLUiyt896EzFMMaKFkcrKgvM+4DFcfuSY9b+n045xAt0QD3/
+	tflS7RBY6NehnkG/27xmmEJRPaf+ukPUXtTla6kGaYmtzmCiFGQnCyWcGFLiFBkwpuUlqQ1
+	pSxA5WXgjDl+5lWHatEZU7zbbs8fOF6WjgCNjXWtKNXKSpGCHl73IvzlMqfl/VBLzoJJ0e4
+	qnBxnMw4BgsEGlTPaLTxD5yuRpyoi7dgWe6nFUQa0FIfDdSStlmP43692jkkqhqSgwZDD5r
+	gb8Z/U8l1Uz5sjKlxrhDFw/pOqmn/LOCmMAJ9FEVSkcay2DM5UFfllgj4nxQII6w+bEmLeF
+	JDW8riD3QeNMJ+Dz5i4k2/hr8BrBZA4oBzGgKQBOd95rcMFp6pXTvDGlWZ78FVG+xAG6Mrs
+	107CY6yvqwfO9J9tORyLe4w8qFgKPE/qVJRFCc6He1Rov7INZeULpeNkT1yUo8eDJpe2eIF
+	gbZzNCThtVzDCwi4IoelW9c2d2W01RE1Adi4wKpb3NjE7mMAlgQhVSlhANlbzo4QcxJqD7a
+	H/aG15jAWX7hh2LA68VfmmGVt61/jcAQnO4As91ySeqbgY9SMTFlzmvvr/tRJTVbJvQN7As
+	FDwUpzCpzH+W4xOtTbpxUR/6YZyfGG/efDOD+Or3oPGmrP2QdPXaEXF3q7gvMfRQc05jZxM
+	JeA/vufkyRS2HlFtjjfNEPjk3de+VLxKxsT6Jpkl3nf9qtDum7pVkyZDw5Y2vHek5F+KXgE
+	rEuL8Vxp3R/v1LTv+Qf5P0=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-RECHKSPAM: 0
 
-The RK3308 TSADC has two channels: channel 0 senses the logic domain,
-channel 1 the CPU.
+--7496ccfc4053a080e3f81dcb0102ee7034667754afef990a28739895266a
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-Add the TSADC node, disabled, with the hardware shutdown at 120 C, and
-thermal zones for both channels: the CPU zone throttles cpu0 from 85 C
-and is critical at 115 C, the logic zone is critical at 115 C.  The
-values follow the Rockchip vendor kernel.
+On Sun Nov 29, 2026 at 2:42 PM GMT, Jiayu Du wrote:
+> Add read-only NVMEM access to bank 0 and bank 7 of the SpacemiT K3 eFuse
+> controller. These banks contain temperature calibration parameters and
+> other configuration data.
+>
+> Banks 1 and 2 contain the root key and SSK. Keep them outside the
+> readable NVMEM ranges.
+>
+> Reload the shadows during probe and cache the data for subsequent reads.
+> Use a 512-byte NVMEM space with bank-based offsets and keepouts for the
+> other banks.
+>
+> Signed-off-by: Jiayu Du <duge1256@gmail.com>
+> Tested-by: Aurelien Jarno <aurelien@aurel32.net>
+Tested on CoM260 with both the vendor firmware and a build that skips the
+eFuse reload; nvmem contents match the shadow registers
 
-Signed-off-by: Christopher Hoover <ch@murgatroid.com>
----
- arch/arm64/boot/dts/rockchip/rk3308.dtsi | 70 ++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
+Tested-by: Troy Mitchell <troy.mitchell@linux.spacemit.com> # CoM260
+Reviewed-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3308.dtsi b/arch/arm64/boot/dts/rockchip/rk3308.dtsi
-index 31c25de2d..91e58ccbb 100644
---- a/arch/arm64/boot/dts/rockchip/rk3308.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3308.dtsi
-@@ -154,6 +154,57 @@ psci {
- 		method = "smc";
- 	};
- 
-+	thermal_zones: thermal-zones {
-+		logic_thermal: logic-thermal {
-+			polling-delay-passive = <100>;
-+			polling-delay = <1000>;
-+			thermal-sensors = <&tsadc 0>;
-+
-+			trips {
-+				logic_crit: logic-crit {
-+					temperature = <115000>;
-+					hysteresis = <2000>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+
-+		cpu_thermal: cpu-thermal {
-+			polling-delay-passive = <20>;
-+			polling-delay = <1000>;
-+			sustainable-power = <300>;
-+			thermal-sensors = <&tsadc 1>;
-+
-+			trips {
-+				threshold: trip-point-0 {
-+					temperature = <70000>;
-+					hysteresis = <2000>;
-+					type = "passive";
-+				};
-+
-+				target: trip-point-1 {
-+					temperature = <85000>;
-+					hysteresis = <2000>;
-+					type = "passive";
-+				};
-+
-+				cpu_crit: cpu-crit {
-+					temperature = <115000>;
-+					hysteresis = <2000>;
-+					type = "critical";
-+				};
-+			};
-+
-+			cooling-maps {
-+				map0 {
-+					trip = <&target>;
-+					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+					contribution = <4096>;
-+				};
-+			};
-+		};
-+	};
-+
- 	timer {
- 		compatible = "arm,armv8-timer";
- 		interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HIGH)>,
-@@ -561,6 +612,25 @@ saradc: saradc@ff1e0000 {
- 		status = "disabled";
- 	};
- 
-+	tsadc: tsadc@ff1f0000 {
-+		compatible = "rockchip,rk3308-tsadc";
-+		reg = <0x0 0xff1f0000 0x0 0x100>;
-+		interrupts = <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>;
-+		assigned-clocks = <&cru SCLK_TSADC>;
-+		assigned-clock-rates = <50000>;
-+		clocks = <&cru SCLK_TSADC>, <&cru PCLK_TSADC>;
-+		clock-names = "tsadc", "apb_pclk";
-+		resets = <&cru SRST_TSADC>;
-+		reset-names = "tsadc-apb";
-+		rockchip,hw-tshut-temp = <120000>;
-+		pinctrl-names = "init", "default", "sleep";
-+		pinctrl-0 = <&tsadc_otp_pin>;
-+		pinctrl-1 = <&tsadc_otp_out>;
-+		pinctrl-2 = <&tsadc_otp_pin>;
-+		#thermal-sensor-cells = <1>;
-+		status = "disabled";
-+	};
-+
- 	otp: efuse@ff210000 {
- 		compatible = "rockchip,rk3308-otp";
- 		reg = <0x0 0xff210000 0x0 0x4000>;
--- 
-2.53.0
+--=20
+Troy Mitchell
 
+
+--7496ccfc4053a080e3f81dcb0102ee7034667754afef990a28739895266a
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaw0R4iEcdHJveS5taXRj
+aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC+YCQD/eJOSsKvZxk5b
+ecMKd8tnlNqPnhCINaKNmzHPD2LUo9kBAMorhOzrUyHJfRdEWWkmyclAoIgE0Dhs
+27wYiSSOYlII
+=IdJr
+-----END PGP SIGNATURE-----
+
+--7496ccfc4053a080e3f81dcb0102ee7034667754afef990a28739895266a--
