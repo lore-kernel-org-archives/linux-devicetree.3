@@ -1,92 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074607;
-	b=iQSl0zq2/tj9T2NAj10e/3KXBZ6Mirrfxl4iSmBZyjnkYW2HE85/6NdI4BaJru3qLH0i
-	 BvVLvbYeKgnlbeTqkacMiD3dd3Qf/kQ4bRUosmthXfSVefdfjiy14X5pcemc1tq+/fFEO
-	 KP8zgqagTlwray1YIg2J5rZgqT3FuUtcqtVKd6aKukxpY6vyt4x1/ZlK+3uNBsd3TCjv5
-	 ENd44gishm79kg0df93gjyuAxHD64AP4SgPLb3QktNpe+bSyr+ELyrT0MRp3FW/RWjY2x
-	 PeWhGVM2+9FMObZES7PXx33lWLNuow3QWS7TXK2JRQ44g73PqVc4sZgZVP20lHra3WQ==
+	t=1796074751;
+	b=5iCHnMe2GWm49/W22RXEZHR90pLmLj6RagUUTFfVoiwpkkO2C3W4K+Z3J4Py9PV2mpUR
+	 MarfqmX1m6lu5SLesvsUQCTahYayYmlptpouuuPouNtd0hO5NX9GqEefEZuPO6DSdNyrx
+	 T5UnoITMgEkz3bA97xlHOwHjug7Z6lfwGzfMtHbJnAwt97EQJfcGNEk8fprsfYzhcFp1J
+	 hi+NyL8Cz2HTf98c2cQ5ImnzklRKRHSwoqJHZQD3EhDf0shDQ2YNgtSFgnM19K5HYYFBg
+	 D6km6SwxwCZSfg2Fxu+X19gLeg5rkbouP2iC1G0vJ4GRee09Gxy7xtgxNNg9G7VcAGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074607;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=3s88L03YlQ4Q8SD/i0IaLH3rkR4wNCangKAR3QguO6s=;
-	b=TR9XOkgDRwS6YBMHMDYT3XQN13IH25Wv7Cd+lNZFxW+dZPdYr0HLWA5tsl+1Xabsckkq
-	 0eKHtSBEY0ii1DTWYDbL7wL8zdjJRiT2p04bk3ByjgNxQdQArezQ11ZUdu3aDKTwqBmow
-	 BHS8ti9FYuI0UaD3nhz5fcrzl8H5UaCjvSrY7nDfzGPFVQ8QCpRbiBwCKorKf484hIYiS
-	 N9JqgNK+uUaeRoOgaJ7tj4cMBPgqJwF0jOJBJXOHUNKRtRAMHDdIMNsBRziTWFD8qzdzx
-	 pttvsJF+ZTypyot2L6eZn+V0C2Q3h6g6tghuWcdHNxtFutZTGGB6dvBNTwexiJSbQ8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074751;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=/RwJ1UG0K1/LWY8l/jAw35Vbm33ZvrKIugNcwXTeXro=;
+	b=eeNkJDu8M/qnXFVEDQAliQ1BYKQRP1QJk9/rz5u/CqGv5zspEAiplH2d5BTqRwWfCOHf
+	 dLQk6AJlUdDmvS7CMHje/590gRtw+Zgteb2J1gk53bGzgN8mhub1mXx91iOndWy5XcT8V
+	 CpIv+iCA4+tUM3XhfWz/4hJ/JsowNSy7D7VRwhQm9yArDLKDP7jfbN3DNpGTdBsADl0Do
+	 EjyuPfShNilIA9UjQS43gA/n4/TC+O4WGd+6CDzEEDqEhXr9/zYO8snIITY//a2J8+Yel
+	 8wSCEySrazSijMmOk6120MPb1FLN2ypYn2N6fv2ctb7PhrkHvhKsqLdEJF+1Vy0qo+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=KtOyvA6b;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkP9bcCG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09417606A31A;
-	Mon, 30 Nov 2026 21:36:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09417606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0605C606A31A;
+	Mon, 30 Nov 2026 21:39:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=KtOyvA6b
-Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id D8A5D409F7;
-	Tue,  1 Dec 2026 08:36:41 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796074601;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=3s88L03YlQ4Q8SD/i0IaLH3rkR4wNCangKAR3QguO6s=;
-	b=KtOyvA6bqftTqMfK6BuuDy8TG86FGSnymgzLFESIQd2qX6+tXU9MVhsj9ILgmduYrbTlXQ
-	RZaCoySaF40/bo30HwDJ1QZdaD0pp650TlWPH1GQUQB/FYovQTal+h25x7BgBs83IE1zhk
-	XdZ7OrUVkjb3TOzc6iwITHImt9FJ5TeO/LC7QBZOxr1RUtpZ8dgRsQ/u14UXHBUL7YKpaX
-	EW80zZcLgSOUFjIpWDoDPJ4lwjK1PaV7Vr5tCiJ/uf5dUl1apavVIVm9Ekr4DssqYkeC3T
-	WWK9Uyd69aemxGhdeDMLS7JrvRQWiMjlnF26qVoLZRpdsalGGV5J8ErjKVjobw==
-Message-ID: <e635f2f3f053bf0c3705f1853500b1596bf37e2f.camel@d-silva.org>
-Subject: Re: [PATCH v2 7/7] arm64: dts: allwinner:
- sun60i-a733-orangepi-4-pro: Enable GMAC0 Ethernet
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Jacob George <jacob@by-ai-for-ai.com>
-Cc: andrew+netdev@lunn.ch, wens@kernel.org, jernej.skrabec@gmail.com, 
-	samuel@sholland.org, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- 	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev
-Date: Tue, 01 Dec 2026 08:36:41 +1100
-In-Reply-To: <20261130162823.1483305-1-jacob@by-ai-for-ai.com>
-References: <20261130013002.3513695-1-alastair@d-silva.org>
-	 <20261130013002.3513695-8-alastair@d-silva.org>
-	 <20261130162823.1483305-1-jacob@by-ai-for-ai.com>
-Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
- keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
- VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
- Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
- KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
- muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
- fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
- 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
- QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
- duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
- KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
- EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
- DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
- ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
- N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
- ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
- MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
- hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
- SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
- 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
- uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
- mPNRYYcR0u2mNy1EJII04w==
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkP9bcCG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F12C01F00896;
+	Mon, 30 Nov 2026 21:39:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796074750;
+	bh=/RwJ1UG0K1/LWY8l/jAw35Vbm33ZvrKIugNcwXTeXro=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WkP9bcCGPdWTUDEROu+krUJkbVg0JFs6CzN3iraTAVR5R1RCHywnxsqVcoBeuP45Q
+	 i/UkM9ET2/DUylN0lTrZWltjMhTcWxIOvmja/u2fFXjO+ixainBgvKKeC5VurbEVsB
+	 cJ/i11A7kewX/5LZgL4AaTV/WNvib9dO1DeKiolQjwtQNOEDqesHd9ltKq79qLg2fL
+	 YhKcG8MF8vnv+HaSxFoxo7/3pMHZM+uZrwXoQU0nhKhQrp1QDpjXxtffBbQVDWG8rJ
+	 HU11p3bBzmyNQcePId4sGMQJhgFbkET0PezjHxoDGyoBzOyqlf68eAuF/1j5+xsvJF
+	 bPje4gMtu9U3g==
+Message-ID: <sashiko-outbox-242022@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 18/24] ASoC: qcom: audioreach: add live speaker
+ temperature (T0) readback
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261130212258.7376-19-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261130212258.7376-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261130212258.7376-19-srinivas.kandagatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+Date: Mon, 30 Nov 2026 21:39:09 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,55 +60,84 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: qcom: audioreach: T0 read in
+  audioreach_vi_calibration_event() with PA on
+--
 
-On Mon, 2026-11-30 at 11:28 -0500, Jacob George wrote:
-Hi Alastair,
+commit 1ea299adc65629d4c142c003f2e13f6cd633aa9e
+Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-On Mon, 30 Nov 2026 12:30:02 +1100, Alastair D'Silva wrote:
-+&mdio0 {
-+ ext_rgmii_phy: ethernet-phy@1 {
-+ compatible =3D "ethernet-phy-ieee802.3-c22";
-+ reg =3D <1>;
-+ clocks =3D <&ccu CLK_GMAC0_PHY>;
-+ motorcomm,clk-out-frequency-hz =3D <125000000>;
-+ reset-gpios =3D <&pio 7 16 GPIO_ACTIVE_LOW>; /* PH16 */
+ASoC: qcom: audioreach: add live speaker temperature (T0) readback
 
-Two observations from bringing up this board on a 6.18 BSP-based kernel,
-in case they are useful.
+This commit allows machine drivers to register speaker thermal zones in VI
+channel order, exposes a read-only "Speaker Protection T0" mixer control,
+and records T0 alongside R0 when speaker protection VI calibration
+completes.
 
-1. PH16 as the PHY reset: Orange Pi's own device tree for this board (the
-   one their 5.15 image ships) has an empty "reset-gpios;" in the PHY node,
-   i.e. no PHY reset line. PH16 is the PHY reset on the Radxa Cubie A7A.
-   Do you have a schematic reference for PH16 on the Orange Pi 4 Pro? If
-   not, it may be safer to leave reset-gpios out.
+> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
+ioreach.c
+> index 97d8585a287ba..789f9fc3c9795 100644
+> --- a/sound/soc/qcom/qdsp6/audioreach.c
+> +++ b/sound/soc/qcom/qdsp6/audioreach.c
 
-Yes. The Xunlong Orange Pi 4 Pro Rev 1.0 schematic (Sheet 08, "A733 GPIO")
-connects PH16 (pin AW2) to RGMII1_PHYRSTB via a 0-ohm resistor.
+[ ... ]
 
+> @@ -1730,12 +1784,20 @@ void audioreach_vi_calibration_event(struct devic=
+e *dev,
+>  			 i, r0_int, r0_frac, sp_vi_r0.r0_cali_q24[i]);
+>  	}
+> =20
+> -	/* Only a run where every speaker succeeded gives a usable R0/T0 set */
+> +	/*
+> +	 * Only a run where every speaker succeeded gives a usable R0/T0 set.
+> +	 * The DSP reports only R0, so pair it with the speakers' last T0
+> +	 * reading; a zone that cannot be read gives T0 =3D 0.
+> +	 */
+>  	if (success) {
+> +		audioreach_get_sp_vi_t0(t0_live, num_ch);
+> +
+>  		guard(mutex)(&sp_vi_r0t0_cfg_lock);
+>  		sp_vi_r0t0_cfg.num_ch =3D num_ch;
+> -		for (i =3D 0; i < num_ch; i++)
+> +		for (i =3D 0; i < num_ch; i++) {
+>  			sp_vi_r0t0_cfg.r0_cali_q24[i] =3D cali->cali_param[i].r0_cali_q24;
+> +			sp_vi_r0t0_cfg.t0_cali_q6[i] =3D (s16)t0_live[i];
+> +		}
+>  	}
 
-2. RGMII delays: with "rgmii-id" and no rx/tx-internal-delay-ps, the YT8531
-   driver programs its defaults (1950 ps each). For comparison, under the
-   vendor 5.15 kernel the PHY runs with (read over MDIO):
+[Severity: Medium]
+Can reading T0 in audioreach_vi_calibration_event() record 0.000 degC as
+sp_vi_r0t0_cfg.t0_cali_q6[] on WSA884x speaker amplifiers?
 
-     ext 0xA001 =3D 0x8120   (RXC_DLY_EN =3D 1, i.e. ~1.9 ns RX delay)
-     ext 0xA003 =3D 0x00f1   (GE TX delay field =3D 1, i.e. 150 ps)
+Calibration events arrive during active playback while the speaker PA is
+on.  WSA884x cannot measure die temperature while pa_on is true, and its
+initial thermal zone read during probe happens before SoundWire hardware
+initialization sets hw_init:
 
-   while the vendor MAC glue adds its own rx-delay =3D <0x0a> and
-   tx-delay =3D <0x0c>. On our kernel the MAC side adds no delay, and
-   transmit only worked once we matched the PHY to rx 1900 ps / tx 150 ps.
-   If your MAC glue also adds no delay, TX may be marginal with the 1950 ps
-   default; if it does, ignore this.
+sound/soc/codecs/wsa884x.c:wsa884x_get_temp() {
+    ...
+	if (wsa884x->pa_on) {
+		if (!wsa884x->temperature)
+			return -EAGAIN;
+		*temp =3D wsa884x->temperature * 1000;
+		return 0;
+	}
+    ...
+}
 
+Unless userspace has read the thermal zone while the codec was initialized
+and idle, thermal_zone_get_temp() fails here and audioreach_get_sp_vi_t0()
+returns 0.  Because 0 in Q6 format is 0.000 degC, which is within
+[SP_VI_T0_MIN_Q6, SP_VI_T0_MAX_Q6], later normal-mode playback sends 0.000
+degC to the DSP as the calibrated reference temperature.
 
-In this series, patch 4 enables SYSCON_ERXIE (BIT(4)) in dwmac-sun55i.c
-to invert the RX clock on the A733 GMAC210 glue, and downgrades
-PHY_INTERFACE_MODE_RGMII_ID to PHY_INTERFACE_MODE_RGMII_TXID. As a
-result, the YT8531 PHY disables its internal RX delay and applies only
-its default 1950 ps TX delay while the MAC TX delay stays at 0.
-
-Cheers,
+Sampling the thermal zones when arming calibration in DAI prepare (before
+DAPM powers up the PA) would ensure wsa884x->temperature is populated
+while the PA is still off.
 
 --=20
-Alastair D'Silva
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130212258.7376=
+-1-srinivas.kandagatla@oss.qualcomm.com?part=3D18
