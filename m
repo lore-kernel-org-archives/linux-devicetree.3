@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043213;
-	b=ZQ6XbGZ5hOzrl+GEgEnvMFY38Phhuv7LCSJZ/hsFVUh9u1brbvgq7YV6bGT1i9JqA5bR
-	 g205vbv6QaLvSRu8p+aYnwSw0p10qWFbRGoKVwJqb2rDIgY9ialWCfUgg9VA1aM9ExLd/
-	 RI8cMF1nqXwH8MIE7ONP+KaRgq+fV6Eb52lAWJnN/MWTYzTgAaOdWKk7bjjkHB9jVhNcr
-	 gXnGB3Pn1XgD6hWXXy8P+osEmbelild0WOPT/DLiC0akts3XKT1NcoAhwwP3MrMx1at3D
-	 hFNPpSAF6mC6GpbAmkn6oU/+QZYdvUWTta24wsWIaRElKjzAj4XvQVBS2W+ypkYFBKg==
+	t=1796043444;
+	b=OLFWnmcWGh6Nl2Ixzxd5XpTTSn9czKERUJh0/qnvxuLd8ZDVIFqeYK0wiGAcArm3FQxp
+	 S9QdIgtFGUIuGgFXO2+pUgYiPm5H4/BBz4opGVcPjbDrkd9Zde4D4RT97Qvkzh5jIRK8z
+	 jPfRuifv/iWUPhSuGFv+Er/YMc3k3zaAW0tHNS4bUlR8Zh6NtmoveyuuhQHkFmv7fITq4
+	 CNgG5sQJK66oMB7Z+L0VtZ8GmUGjUQY+E2brM3eKwru64NGD5EV6IzKm+e1XM5owVqYq3
+	 eEi7LDTeqRDAecfbT0jnSDxpknAfhz+SHkox49BSzbQjFOexf02p6UAiEYoI3g5iXiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043213;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xembHIu0Z6leS+8piTgImNrvp7l+BXmwE3DL8BSXcIQ=;
-	b=AZNVgvws8trQZIOHf3GJF7PEIDpsPECiVH3lVjvEQPIfJr8Uej6MIHSC1orbnGTSDtzA
-	 GRyzoiRmYo4sK39hyiNPMkROuCF30ES1y8vrcSokd24r12Hv09uriLHJ2SmzpvK5K5HQB
-	 GVRbEgUmsYxzdud9Oylz4SXGECKTTML2Bwft9czTRa++y1R4M+FcrHggLeIALIr6eKzpX
-	 bhatgK87zE3a6/kEy5+oO4xyTpddEEDiBCDNorrch2i5hO5ow3W3MxKRDX+vB4Mw7+tU2
-	 Z8R7Xy25jkVAwissKRY3CzUyW14SIKB/BCvfdeL91zZWYFTC49QmIg7zbcuhwDLcTdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043444;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=LCgKkewxZ16pulHdDsMUCO9XDjX4nlygh40Gibgm2ec=;
+	b=5C6RIPUqY8F+VMjQwCUtXn3eWc8dANiWKoKamBAPdNNC/nrwgpmO7WeOdM6A3amvNcRg
+	 aKZXABYszqEbPpafA0cmuY/GxZ1vXfwVOWPc+O26OU83+FZ5syRXlbDz6oPdgUPIN1CXd
+	 01kPzR+UZkmgG0HPBPZWEuuequkXU+z20+BGn/gLw/1rfv95y/3/ic/83MNoErG3w/GBz
+	 Q/qnQEUa5sJ9t00RMAXj3t0CcqWz5eUSD/rDf0f5ruch2t6LAqqU6TIu3ymnebTY+/1BI
+	 NA6iF5kfT4IbNUucwrGOzn2IOwvlKJmP4W83NEm0d4ZqnArySxSpQ0VauaeDYpWHgrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q76qXM3z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DidmRR41;
+	arc=none smtp.remote-ip=209.85.221.178
+Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 341E0606A335;
-	Mon, 30 Nov 2026 12:53:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF1D606A32F
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 12:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DF1D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q76qXM3z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8DDA1F00933;
-	Mon, 30 Nov 2026 12:53:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796043213;
-	bh=xembHIu0Z6leS+8piTgImNrvp7l+BXmwE3DL8BSXcIQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q76qXM3zOg1zNrWe6PUd9uwJkDDX7HkhJdr3xq8x3p7IywgFp1+ZyueMGk+51+3Iz
-	 rLDFoKArXnZFlXZPr5ZMFXJ6H6rO3P5CchbyURuAE8zMU4igC6m1LGZq4Vi5vu37aM
-	 ukZQZ6oovR7ua/rK2qW2Mq7mAzbZLyAyRpkIrPRXLco2kZWe4aojeCC5GTzCJzfNwJ
-	 UFRqTJw8bCfKsdqmVcUJEpYDYnKs8/XTaMbTF34RYkugdRgvMVL0G3/afQu4UbGRiu
-	 XoU2fSzgxD7/ngIxAt5A60Jwlcpi1zTFY3Wbhcj8+hj/SGv6QQ/xwO5VEuOVqvxTPz
-	 G9qWcCmw6XfwQ==
-Message-ID: <sashiko-outbox-241102@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: nord: Enable PCIe controllers for
- GearVM variant
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mrinmay Sarkar" <mrinmay.sarkar@oss.qualcomm.com>
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130-nord-pcie-fw-dt-v1-2-117d03dedb1c@oss.qualcomm.com>
-References: <20261130-nord-pcie-fw-dt-v1-0-117d03dedb1c@oss.qualcomm.com>
- <20261130-nord-pcie-fw-dt-v1-2-117d03dedb1c@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 12:53:32 +0000
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DidmRR41
+Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5eac6c5f927so4147439e0c.0
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 04:57:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796043442; x=1796648242; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LCgKkewxZ16pulHdDsMUCO9XDjX4nlygh40Gibgm2ec=;
+        b=DidmRR414GkXHuTe4k8zmvXGL4OOCzJet+3kFa7LoLX7t/CWy+YgjPe+xFj5T6ydYp
+         n6UYxLGWGYOhfMMnYF5cz5ErFsr+8lL3NpGBYDyzO9dpk0H0Zvzvx7XuHowwxpMdp9gA
+         WwKfzza9PaWIHdam1Q18Y9LiUVBYunCQL3bYMgyqByqdrZwZ7tbizjXml6sBmtzHvDxc
+         Gql5C4faXfFEgYXkvHV616iEnm8strr9s2w+fN0vjXgf1wOoU3k7rZSCnochjlPwuZE0
+         Mjsblh1uN9W6deraobkrw/bgs1tDZZURfJ4jbFhgh6JFlJqX2FOH70HMOQGKEIdoOlWC
+         qIVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796043442; x=1796648242;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LCgKkewxZ16pulHdDsMUCO9XDjX4nlygh40Gibgm2ec=;
+        b=ynmEeibc6ppZi9TKe1Iv3uiilZckiITuYwIFVhq4DdAKyZ2Ds8p1EJHYJ9ivhZOk5N
+         vAwtVQNP6tqgGbokJnrih6tGdpDs9F1xai0xOrPfc8IAdRjJmt0rH19e5UK+t2eoB0fa
+         hbUH3oadzmbEt4K7ALVofV9t6mK8hH+wsf3vB9jGlDZRd5z/miP9BKZDZqwBLkcAq72S
+         Jj+z8CePAGcibZMC3ZUPm0imOEO7SQyRfkDfRwpFAh5a4ixRY69+58FaK9PqG0eE/r5D
+         5gLoSqBeQXEurOpvtkUhj5JMPK4HvqfxbC8w53uhG2nbrmtwBPQV2nFhQJV3bchfxB1R
+         sEYQ==
+X-Forwarded-Encrypted: i=1; AL+hErEQdPBTkca8yNPOwmFNPMTsFGp0Pc6S753xs0N8LayfrDCJaMasRb3Mhf7b0TQNP2wWuJb8FTxxdfEN@vger.kernel.org
+X-Gm-Message-State: APuU4Z/t+CCFZgR5acGaIGFzx9ANIn2iFLqkXgjmUNgY0oNXUDqZYnM3
+	CM/+mZYSacPcxoWDdnns68AXJYNKsc1/Bj8Ty6VY7wmxjo7J4JZrM0e1hB7hTTB6jhs=
+X-Gm-Gg: AZFdTZeZwjvUVJZi/Q2WDajoavs5bZGEO+g2LPyLC69mTi0zVU1aMs2e9/VDi3bjkhh
+	h4U8G8BN62ckSK6kF9YImRV7Teza1QsdXhwZ0UDQVHYI8VtnsdKOc7LDuTRbzSZBce3FfgDh/kl
+	KAIN24fG6wF94WzojV+3czI7xVxO3PYFe2LeOeGPH1mz7IHxWMuLbH8jF93D41PIPS1kATvEY9P
+	Z7SEKyr0HIXdTaw1PmK84KPtjPJ07ieHv+ccaDmTtJNYOSH6oFBMy/gYr5GotwvigI41X2+011Y
+	0HsvXQAM1ozc/cSdApwvOdsTyHFrATjose5fNuSFcI6ppDGiixxvuIJqRqyq1uzAc9sm7Z2Aobr
+	KZoB1QEToDwqRB6RiplarjMG51tfEUMxFoEkz/PIlTgX8H8oBWPx3ZgmwJPR2nXOzcxnk1UMUH6
+	c5pgjyB/sKFZk6qhxRZL26Isrgau4av1fTM0Bc+8AEvyhzbymHRvhAZHFG4ZogmJO8UNoNFwuEx
+	DyDrDQW3ZE31YKi4T5xsoH9p0XUvJCt8VMcLFvXi+l0gbP4RqgyyAy7k/5Y2cg2jAPHvz7vY1eE
+	tUTwuVLeVgiwWjbqI5udxImSWLx08OTDobtV3ImGNKPCkvYuJAS9LXVWuYRo7tJw/5X7Bc3ffd2
+	LzioG5nnA
+X-Received: by 2002:a05:6122:3295:b0:5eb:2a6e:d3a7 with SMTP id 71dfb90a1353d-5ee8aeeea34mr19137650e0c.12.1796043442185;
+        Mon, 30 Nov 2026 04:57:22 -0800 (PST)
+Received: from localhost ([2804:14c:4c5:8bf0:ed2f:8706:26c4:46d9])
+        by smtp.gmail.com with UTF8SMTPSA id 71dfb90a1353d-5ee8b653081sm32674713e0c.16.2026.11.30.04.57.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 04:57:21 -0800 (PST)
+Date: Mon, 30 Nov 2026 09:57:19 -0300
+From: Hiago De Franco <hfranco@baylibre.com>
+To: Chen Wang <chen.wang@linux.dev>
+Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Inochi Amaoto <inochiama@gmail.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Chen Wang <unicorn_wang@outlook.com>, linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
+	sophgo@lists.linux.dev, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
+Subject: Re: [PATCH 2/3] pwm: sophgo-sg2042: add support for CV1800B
+Message-ID: <mojdxlx4qtvuus4aovisurzq47xlm23r6qbjgn5dlhgmyxtucj@3niteqgkaq54>
+References: <20261117-milkv-duo-pwm-v1-0-3f1786ea57b7@baylibre.com>
+ <20261117-milkv-duo-pwm-v1-2-3f1786ea57b7@baylibre.com>
+ <a89cc221-c555-4690-be71-a755cfb4d27b@linux.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,93 +103,342 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a89cc221-c555-4690-be71-a755cfb4d27b@linux.dev>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: qcom: nord-gearvm: invalid PCI I/O bus address in
-  ranges
---
+Hi Chen,
 
-commit ad0f5ff027365730c5e407ace2981b409b13d1de
-Author: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+On Mon, Nov 30, 2026 at 01:30:55PM +0800, Chen Wang wrote:
+> 
+> On 11/17/2026 8:57 PM, Hiago De Franco wrote:
+> > The CV1800B SoC embeds four instances of a PWM controller derived from
+> > the one found on the SG2042 and SG2044 SoCs. The register layout is
+> > mostly the same, but there are some differences handled by this patch:
+> > 
+> > - PERIOD and HLPERIOD are 30 bits wide and PERIOD must be strictly
+> >    greater than HLPERIOD. As a consequence, a 100% duty cycle cannot be
+> >    represented and the period must be at least two input clock cycles.
+> > - The meaning of the POLARITY bit is inverted compared to the SG2044:
+> >    0 selects a low default level and 1 a high default level.
+> > - A polarity change takes effect immediately, even while the channel is
+> >    running.
+> > - New values written to HLPERIOD/PERIOD while the channel is running are
+> >    only latched after a 0 -> 1 -> 0 sequence on the PWMUPDATE bit.
+> > - When the counter is stopped, the pin is parked at the level selected by
+> >    POLARITY. Emitting the inactive level would require changing POLARITY,
+> >    which would make the polarity read back from the hardware differ from the
+> >    requested one, so the driver disables the output instead.
+> > 
+> > Add a dedicated set of pwm_ops for the CV1800B to take these differences
+> > into account, and update the module description accordingly. Update the
+> > Kconfig entry to describe all the SoCs supported by the driver,
+> > including the already supported SG2044.
+> > 
+> > This was tested on Milk-V Duo with a logic analyzer (GP4/pwm1 ch1).
+> > 
+> > Signed-off-by: Hiago De Franco <hfranco@baylibre.com>
+> > ---
+> >   drivers/pwm/Kconfig             |   7 +-
+> >   drivers/pwm/pwm-sophgo-sg2042.c | 201 ++++++++++++++++++++++++++++++++++++++--
+> >   2 files changed, 199 insertions(+), 9 deletions(-)
+> > 
+> > diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+> > index 729776086879..877d5bfa0bb0 100644
+> > --- a/drivers/pwm/Kconfig
+> > +++ b/drivers/pwm/Kconfig
+> > @@ -671,11 +671,12 @@ config PWM_SL28CPLD
+> >   	  will be called pwm-sl28cpld.
+> >   config PWM_SOPHGO_SG2042
+> > -	tristate "Sophgo SG2042 PWM support"
+> > +	tristate "Sophgo SG2042/SG2044/CV1800B PWM support"
+> >   	depends on ARCH_SOPHGO || COMPILE_TEST
+> >   	help
+> > -	  PWM driver for the PWM controller on Sophgo SG2042 SoC. The PWM
+> > -	  controller supports outputing 4 channels of PWM waveforms.
+> > +	  PWM driver for the PWM controller on Sophgo SG2042, SG2044 and
+> > +	  CV1800B SoCs. Each controller supports 4 channels of PWM
+> > +	  waveforms.
+> >   	  To compile this driver as a module, choose M here: the module
+> >   	  will be called pwm_sophgo_sg2042.
+> > diff --git a/drivers/pwm/pwm-sophgo-sg2042.c b/drivers/pwm/pwm-sophgo-sg2042.c
+> > index 0b6461172e6a..45eb1871a127 100644
+> > --- a/drivers/pwm/pwm-sophgo-sg2042.c
+> > +++ b/drivers/pwm/pwm-sophgo-sg2042.c
+> > @@ -1,21 +1,30 @@
+> >   // SPDX-License-Identifier: GPL-2.0
+> >   /*
+> > - * Sophgo SG2042 PWM Controller Driver
+> > + * Sophgo SG2042/SG2044/CV1800B PWM Controller Driver
+> >    *
+> >    * Copyright (C) 2024 Sophgo Technology Inc.
+> >    * Copyright (C) 2024 Chen Wang <unicorn_wang@outlook.com>
+> >    *
+> >    * Limitations:
+> > - * - After reset, the output of the PWM channel is always high.
+> > + * - After reset, the output of the SG2042 PWM channel is always high.
+> >    *   The value of HLPERIOD/PERIOD is 0.
+> >    * - When HLPERIOD or PERIOD is reconfigured, PWM will start to
+> >    *   output waveforms with the new configuration after completing
+> >    *   the running period.
+> > - * - When PERIOD and HLPERIOD is set to 0, the PWM wave output will
+> > + * - When PERIOD and HLPERIOD is set to 0, the SG2042 PWM wave output will
+> >    *   be stopped and the output is pulled to high.
+> > - * - SG2044 supports both polarities, SG2042 only normal polarity.
+> > - * See the datasheet [1] for more details.
+> > + * - SG2044 and CV1800B support both polarities, SG2042 only normal polarity.
+> > + * - On CV1800B the pin is parked at the level selected by POLARITY while the
+> > + *   counter is stopped. Emitting the inactive level would require changing
+> > + *   POLARITY, so the driver disables the output (input mode) instead.
+> > + * - On CV1800B a polarity change takes effect immediately, even while the
+> > + *   channel is running.
+> > + * - On CV1800B a 100% duty cycle is not representable. It is rounded down to
+> > + *   one input clock cycle less than the period.
+> > + * - On CV1800B the period must be at least 2 input clock cycles.
+> > + * See the datasheets [1] and [2] for more details.
+> >    * [1]:https://github.com/sophgo/sophgo-doc/tree/main/SG2042/TRM
+> > + * [2]:https://github.com/sophgo/sophgo-doc/tree/main/SG200X/TRM
+> >    */
+> >   #include <linux/clk.h>
+> > @@ -44,10 +53,14 @@
+> >   #define SG2044_PWM_POLARITY		0x40
+> >   #define SG2044_PWM_PWMSTART		0x44
+> > +#define SG2044_PWM_PWMUPDATE		0x4c
+> `SG2044_PWM_PWMUPDATE` is only called within `pwm_cv1800b_set_pwmupdate`;
+> why is `CV1800B_PWM_PWMUPDATE` not used instead?
 
-arm64: dts: qcom: nord: Enable PCIe controllers for GearVM variant
+Will add this on v2, thanks.
 
-This commit adds GearVM-specific overrides for the Nord PCIe controllers,
-expands the soc@0 address translation range, and enables PCIe0 and PCIe1
-along with their SCMI power domains on the Nord RIDE platform.
+> >   #define SG2044_PWM_OE			0xd0
+> >   #define SG2042_PWM_CHANNELNUM	4
+> > +#define CV1800B_PWM_MAX_PERIOD	GENMASK(29, 0)
+> > +#define CV1800B_PWM_MIN_PERIOD	2
+> > +
+> >   /**
+> >    * struct sg2042_pwm_ddata - private driver data
+> >    * @base:		base address of mapped PWM registers
+> > @@ -155,6 +168,14 @@ static void pwm_sg2044_set_outputen(struct sg2042_pwm_ddata *ddata, struct pwm_d
+> >   	writel(pwmstart, ddata->base + SG2044_PWM_PWMSTART);
+> >   }
+> > +static bool pwm_sg2044_get_outputen(struct sg2042_pwm_ddata *ddata,
+> > +				    struct pwm_device *pwm)
+> > +{
+> > +	u32 pwmstart = readl(ddata->base + SG2044_PWM_PWMSTART);
+> > +
+> > +	return !!(pwmstart & BIT(pwm->hwpwm));
+> > +}
+> > +
+> `pwm_sg2044_get_outputen` is only called in pwm_cv1800b_xxx, why not name it
+> as pwm_cv1800b_get_outputen and put it together wtih pwm_cv1800b_xxx
+> functions?
 
-> diff --git a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi b/arch/arm64/boot/=
-dts/qcom/nord-gearvm.dtsi
-> index 5514f9a6f49f5..b71f48e09d517 100644
-> --- a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-> @@ -2098,6 +2098,54 @@ &i2c20 {
->  			     "perf";
->  };
-> =20
-> +&pcie0 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-> +	reg =3D <0x50 0x00000000 0x0 0x10000000>;
-> +	ranges =3D <0x01000000 0x0 0x40000000 0x0 0x40000000 0x0 0x100000>,
-> +		 <0x02000000 0x0 0x40100000 0x0 0x40100000 0x0 0x7000000>,
-> +		 <0x43000000 0x50 0x10100000 0x50 0x10100000 0x8 0x00000000>;
-> +	power-domains =3D <&scmi5_pd 0>;
-> +};
-> +
-> +&pcie1 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-> +	reg =3D <0x48 0x00000000 0x0 0x10000000>;
-> +	ranges =3D <0x01000000 0x0 0x50000000 0x0 0x50000000 0x0 0x100000>,
-> +		 <0x02000000 0x0 0x50100000 0x0 0x50100000 0x0 0x7000000>,
-> +		 <0x43000000 0x48 0x10100000 0x48 0x10100000 0x4 0x00000000>;
-> +	power-domains =3D <&scmi6_pd 0>;
-> +};
-> +
-> +&pcie2 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-> +	reg =3D <0x40 0x00000000 0x0 0x10000000>;
-> +	ranges =3D <0x01000000 0x0 0x60000000 0x0 0x60000000 0x0 0x100000>,
-> +		 <0x02000000 0x0 0x60100000 0x0 0x60100000 0x0 0x7000000>,
-> +		 <0x43000000 0x40 0x10100000 0x40 0x10100000 0x4 0x00000000>;
-> +	power-domains =3D <&scmi32_pd 0>;
-> +};
-> +
-> +&pcie3 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-> +	reg =3D <0x4 0x00000000 0x0 0x10000000>;
-> +	ranges =3D <0x01000000 0x0 0x70000000 0x0 0x70000000 0x0 0x100000>,
-> +		 <0x02000000 0x0 0x70100000 0x0 0x70100000 0x0 0x7000000>,
-> +		 <0x43000000 0x4 0x10100000 0x4 0x10100000 0x0 0x80000000>;
-> +	power-domains =3D <&scmi33_pd 0>;
-> +};
+In this case I was not entirely sure and got confused with the names. I
+agree with you, but pwm_sg2044_set_outputen already exists and
+pwm_sg2044_get_outputen is just the a get function for
+SG2044_PWM_PWMSTART. So for this specific case I believe keeping it as
+pwm_sg2044_get_outputen would be more accurate, what do you think?
 
-[Severity: Medium]
-Should the PCI bus address in the I/O space (0x01000000) ranges entries
-for pcie0 through pcie3 be 0x0 0x00000000 (as in nord.dtsi) instead of
-matching the CPU physical address (0x40000000..0x70000000)?
+> >   static void pwm_sg2044_set_outputdir(struct sg2042_pwm_ddata *ddata, struct pwm_device *pwm,
+> >   				     bool enabled)
+> >   {
+> > @@ -208,6 +229,171 @@ static int pwm_sg2044_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+> >   	return 0;
+> >   }
+> > +static int pwm_cv1800b_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
+> > +				 struct pwm_state *state)
+> > +{
+> > +	struct sg2042_pwm_ddata *ddata = pwmchip_get_drvdata(chip);
+> > +	unsigned int chan = pwm->hwpwm;
+> > +	u32 hlperiod_ticks;
+> > +	u32 period_ticks;
+> > +	u32 pwm_polarity;
+> > +
+> > +	/* PWMSTART is set to 1 while the channel is running. */
+> > +	state->enabled = pwm_sg2044_get_outputen(ddata, pwm);
+> > +
+> > +	period_ticks = readl(ddata->base + SG2042_PWM_PERIOD(chan));
+> > +	hlperiod_ticks = readl(ddata->base + SG2042_PWM_HLPERIOD(chan));
+> > +
+> > +	if (!period_ticks) {
+> > +		/*
+> > +		 * No waveform is configured, so don't report a duty_cycle
+> > +		 * larger than the period.
+> > +		 */
+> > +		state->enabled = false;
+> > +		state->period = 0;
+> > +		state->duty_cycle = 0;
+> > +	} else {
+> > +		if (hlperiod_ticks >= period_ticks)
+> > +			hlperiod_ticks = period_ticks - 1;
+> > +
+> > +		state->period = DIV_ROUND_UP_ULL((u64)period_ticks * NSEC_PER_SEC,
+> > +						 ddata->clk_rate_hz);
+> > +		state->duty_cycle = DIV_ROUND_UP_ULL((u64)hlperiod_ticks * NSEC_PER_SEC,
+> > +						     ddata->clk_rate_hz);
+> > +	}
+> > +
+> > +	pwm_polarity = readl(ddata->base + SG2044_PWM_POLARITY);
+> > +
+> > +	/*
+> > +	 * Without a configured waveform POLARITY has no meaning, so report the
+> > +	 * neutral default instead of the register's reset value.
+> > +	 */
+> > +	if (period_ticks && !(pwm_polarity & BIT(chan)))
+> > +		state->polarity = PWM_POLARITY_INVERSED;
+> > +	else
+> > +		state->polarity = PWM_POLARITY_NORMAL;
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +static void pwm_cv1800b_set_pwmupdate(struct sg2042_pwm_ddata *ddata, struct pwm_device *pwm,
+> > +				      bool enable)
+> > +{
+> > +	u32 pwm_update = readl(ddata->base + SG2044_PWM_PWMUPDATE);
+> > +
+> > +	if (enable)
+> > +		pwm_update |= BIT(pwm->hwpwm);
+> > +	else
+> > +		pwm_update &= ~BIT(pwm->hwpwm);
+> > +
+> > +	writel(pwm_update, ddata->base + SG2044_PWM_PWMUPDATE);
+> > +}
+> > +
+> > +static void pwm_cv1800b_set_polarity(struct sg2042_pwm_ddata *ddata, struct pwm_device *pwm,
+> > +				     bool high)
+> > +{
+> > +	u32 pwm_polarity = readl(ddata->base + SG2044_PWM_POLARITY);
+> > +
+> > +	/*
+> > +	 * POLARITY on CV1800B is the opposite of SG2044: 0 selects a low
+> > +	 * default level (HLPERIOD counts low cycles), 1 selects a high
+> > +	 * default level (HLPERIOD counts high cycles).
+> > +	 */
+> > +	if (high)
+> > +		pwm_polarity |= BIT(pwm->hwpwm);
+> > +	else
+> > +		pwm_polarity &= ~BIT(pwm->hwpwm);
+> > +
+> > +	writel(pwm_polarity, ddata->base + SG2044_PWM_POLARITY);
+> > +}
+> > +
+> > +static int pwm_cv1800b_set_dutycycle(struct pwm_chip *chip, struct pwm_device *pwm,
+> > +				     const struct pwm_state *state)
+> > +{
+> > +	struct sg2042_pwm_ddata *ddata = pwmchip_get_drvdata(chip);
+> > +	u32 hlperiod_ticks;
+> > +	u32 period_ticks;
+> > +	u64 ticks;
+> > +
+> > +	/*
+> > +	 * Duration of High level (duty_cycle) = HLPERIOD x Period_of_input_clk
+> > +	 * Duration of One Cycle (period) = PERIOD x Period_of_input_clk
+> > +	 *
+> > +	 * Different from sg2042, cv1800b has max of 30 bits and PERIOD must be
+> > +	 * strictly greater than HLPERIOD. The shortest representable period is
+> > +	 * two input clock cycles; reject anything shorter instead of rounding
+> > +	 * it up.
+> > +	 */
+> > +	ticks = mul_u64_u64_div_u64(ddata->clk_rate_hz, state->period, NSEC_PER_SEC);
+> > +	period_ticks = min_t(u64, ticks, CV1800B_PWM_MAX_PERIOD);
+> > +	if (period_ticks < CV1800B_PWM_MIN_PERIOD)
+> > +		return -EINVAL;
+> > +
+> > +	ticks = mul_u64_u64_div_u64(ddata->clk_rate_hz, state->duty_cycle, NSEC_PER_SEC);
+> > +	hlperiod_ticks = min_t(u64, ticks, period_ticks - 1);
+> > +
+> > +	dev_dbg(pwmchip_parent(chip), "chan[%u]: ENABLE=%u, PERIOD=%u, HLPERIOD=%u, POLARITY=%u\n",
+> > +		pwm->hwpwm, state->enabled, period_ticks, hlperiod_ticks, state->polarity);
+> > +
+> > +	pwm_sg2042_config(ddata, pwm->hwpwm, period_ticks, hlperiod_ticks);
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +static int pwm_cv1800b_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+> > +			     const struct pwm_state *state)
+> > +{
+> > +	struct sg2042_pwm_ddata *ddata = pwmchip_get_drvdata(chip);
+> > +	bool high = state->polarity == PWM_POLARITY_NORMAL;
+> > +	bool running = pwm_sg2044_get_outputen(ddata, pwm);
+> > +	int ret;
+> > +
+> > +	if (!state->enabled) {
+> > +		/*
+> > +		 * While the counter is stopped the pin is parked at the level
+> > +		 * selected by POLARITY, i.e. at the level the waveform starts
+> > +		 * with. Emitting the inactive level would require changing
+> > +		 * POLARITY, which would make the polarity read back from the
+> > +		 * hardware differ from the requested one. Disable the output
+> > +		 * instead.
+> > +		 */
+> > +		pwm_sg2044_set_outputen(ddata, pwm, false);
+> > +		pwm_sg2044_set_outputdir(ddata, pwm, false);
+> > +
+> > +		return 0;
+> > +	}
+> > +
+> > +	ret = pwm_cv1800b_set_dutycycle(chip, pwm, state);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	pwm_cv1800b_set_polarity(ddata, pwm, high);
+> > +
+> > +	if (!running) {
+> > +		pwm_cv1800b_set_pwmupdate(ddata, pwm, false);
+> > +		pwm_sg2044_set_outputdir(ddata, pwm, true);
+> > +		pwm_sg2044_set_outputen(ddata, pwm, true);
+> > +
+> > +		return 0;
+> > +	}
+> > +
+> > +	/*
+> > +	 * Write 1 and then 0 to PWMUPDATE[n] to latch new HLPERIOD/PERIOD
+> > +	 * values while the channel is running.
+> > +	 */
+> > +	pwm_cv1800b_set_pwmupdate(ddata, pwm, true);
+> > +	pwm_cv1800b_set_pwmupdate(ddata, pwm, false);
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +static const struct sg2042_chip_data cv1800b_chip_data = {
+> > +	.ops = {
+> > +		.apply = pwm_cv1800b_apply,
+> > +		.get_state = pwm_cv1800b_get_state,
+> > +	},
+> > +};
+> > +
+> >   static const struct sg2042_chip_data sg2042_chip_data = {
+> >   	.ops = {
+> >   		.apply = pwm_sg2042_apply,
+> > @@ -224,6 +410,9 @@ static const struct sg2042_chip_data sg2044_chip_data = {
+> >   static const struct of_device_id sg2042_pwm_ids[] = {
+> >   	{
+> > +		.compatible = "sophgo,cv1800b-pwm",
+> > +		.data = &cv1800b_chip_data,
+> > +	}, {
+> >   		.compatible = "sophgo,sg2042-pwm",
+> >   		.data = &sg2042_chip_data,
+> >   	}, {
+> > @@ -296,5 +485,5 @@ module_platform_driver(pwm_sg2042_driver);
+> >   MODULE_AUTHOR("Chen Wang");
+> >   MODULE_AUTHOR("Longbin Li <looong.bin@gmail.com>");
+> You can add your name as author here.
 
-When devm_of_pci_get_host_bridge_resources() parses an IORESOURCE_IO
-range, of_pci_range_to_resource() converts range.cpu_addr into a logical
-PIO port resource and pci_add_resource_offset() records the window offset
-as res->start - range.pci_addr.  Setting the PCI child address to
-0x40000000..0x70000000 causes pcibios_resource_to_bus() to translate
-logical PIO resources to PCI bus I/O addresses starting at
-0x40000000..0x70000000 rather than 0x0..0xfffff, breaking I/O port BAR
-and bridge window assignment.
+Will do on V2, thanks!
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-nord-pcie-=
-fw-dt-v1-0-117d03dedb1c@oss.qualcomm.com?part=3D2
+> > -MODULE_DESCRIPTION("Sophgo SG2042 PWM driver");
+> > +MODULE_DESCRIPTION("Sophgo SG2042/SG2044/CV1800B PWM driver");
+> >   MODULE_LICENSE("GPL");
+> 
+> Others LGTM
+> 
+> Reviewed-by: Chen Wang <chen.wang@linux.dev>
+> 
+> 
+
+Best regards,
+-- 
+Hiago
