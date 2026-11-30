@@ -1,98 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796078967;
-	b=NOHFyLv0kjIQIKYgKaRExvlPYy/3uhZxTWMSDXmX8HvrWuVurvoOFQVRnVsWG2rizM+G
-	 FHIh0PKA+4KRKvctch5MJsiMA+nDChOoYzsZ4Gk7kGrjNCvs5838prVK/JaRlTm/2NOFM
-	 5sWNNzLmGyLBY+YCv+bq3ne7uZBQYiuFdUOOkdjqB70zgXr8tU70t6i9NSgW+R2VhKN0K
-	 SoGWZozRneZ4hnedDBa+IS66uH0dKN+JwTbQbSRXxh720zAPNlbnvf3yzk4CF1B3O5LEJ
-	 +vqj33U18wE/kNyUaaDz6f3Y7pIBnwA8kFGXZ8UisP9c9AtJvPF0QZbaxxspdsL6Lrw==
+	t=1796079192;
+	b=Y4w4fP9ZkH7OA+7XFsGM2d5f209mUWtRJzCDjq1Ui6bq1ESDYkS2ZAumy+rI5LolgnPa
+	 DagQWtSg68RSPsm7AuX2jZrveqt43FFjNw/r9S7HOUoHJGMlpRvkluNglo+zQtJ+1QGCg
+	 VMdn6KMAz6j7Pc+xhGTGV72a2nUd54b9j+CzesTnZEQo/BIKY1rgCh3HhwwnuqBuuiYGR
+	 9O5rF4k/caqvGWvmLSKd3GONaKIOiyLmuT0Yp+y0ezlcB1n6RXZDNcXPGR5NeLOflcoW0
+	 DnNAqE/KmVHMCCJPRPgtPxa3tWEnJ2YkuaKKvsgRixBjAMAhlQhkIBrQyShwsJ1RUNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078967;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=1/MR5IFBb6YN7AmDTmxbnBQJzz5IVoj2psD3TEwXvG4=;
-	b=hOQgEw1FSBx074ew8oTcQ5vTuEWxmUAIgx029OmrCwldHx8JLqOYn7378aTY8W6bK+yE
-	 wYR4f79CK7YvrXqZDbD3J4lLoGDnJRe2fourh28BAjcQsj01gM4r4DJ0sY9rcxU5+Z79m
-	 yBiS2mVjfkrqs7b2Kr0G/A1TLi2Fuk84BzQ3r/hHDVDEjmcGz7f1JE4xG/um4wvi/Bt1u
-	 stqMrlDAETIoE4bg/DHvFqpFuezxBtP6SfGnYzGqSjz87hOPSmt52O6FVpMW0Vxi3jUWn
-	 c2F7/uLgUrpKyNWp3BEHMKDotKbq/UUepx5nRgUFra/pSfcj0Sv2DcsptmaQFfOqdPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079192;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding;
+	bh=pie48c1Qw9WUzFDsWfAfkha6DRAVxwnC61CroMEv0ng=;
+	b=Otg933kWydpQRkXPJEOR641m3pIukTh5pfsy/jaBoaOKNDAMBybLdQHzWwdqVqrTdoLd
+	 eSAEmgXSr0uhOlL2oy4YHIE9AEgZMXPwlBlvvPaNx31YSQvQomIKRkJ/tVQFt/aWOtv3E
+	 1oyBcA/xQDIWfXRlrPNX20kHZ0GB6BE0nPJa+1xfo1ygbcnOhQHSVg7g6LIsd4Od8N+8d
+	 AHsVZLmzC+afhjFOWeysO3uIyydJkJHoUld94PQYZvjpRsLtbBtTWefOq9gOZwbAr2zPe
+	 Dy5nSfkg7U6QpK79541HJ7APd+46KfDSK8daMR+uZJiZ5CTUKxokxuemmX8Hn4S8MyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fazdOPgP;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beUUIzR1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B10D8606A320
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 22:49:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B10D8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42CA6606A320;
+	Mon, 30 Nov 2026 22:53:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fazdOPgP
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cde5a7d7849so4773537a12.0
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 14:49:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796078966; x=1796683766; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1/MR5IFBb6YN7AmDTmxbnBQJzz5IVoj2psD3TEwXvG4=;
-        b=fazdOPgPLRTRXYa1Q1RjO96G+yZCq75yC2u86A977/HAW87lkQrazYXiS0avJx77sJ
-         EFrcoehbuJTvqZa92XSqKp2jZmuzv7dLv9Sy/AZj4uGIZ08buCiRkf3adohBA/fcW21j
-         DnR1L2juHzemaik51nJZ/zVnp8mNOVYq6lpnn4f97DkXABQw4c4zwYPQLn0+cAai4dN/
-         XiMgje8VIpsbr+g4tvYE1ld3B1iMK7rkXQ5IjDcRWpkMduRW05GtfhuE4YYXIczqB0mB
-         8FPv2ANC2ziWEkIBIAz0B9kgTzws1ASVWhF3Eu4u2ck66nA5m9BSirmmsYcVncYKxAr/
-         kyQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796078966; x=1796683766;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1/MR5IFBb6YN7AmDTmxbnBQJzz5IVoj2psD3TEwXvG4=;
-        b=Zi4NonvXR8uKEUpachbLjniWPWSasih5HFn5b5xx/t8Rd7Mg/awP8OwNbM8XbnoCOb
-         Bm6dpAmm174/H6EVzxcr8inOT0QEzJZqtHklKhG1t0VvKYtoxMjI2gZtPt2tHYICDpv7
-         Arl7JTanx4mP4NJF7riFNjZp7Bh2y3OxNPZMmzJQQ1m6Z1CHh1YC3TB21cK+PjOkvVA3
-         Ogshw19HH0sQT3grxawET4U4/lkF0SZimFu7v12z6JyfjPTMtEmRmyzfT9HIFFc7GTxR
-         eSXqTNZBm4Yx7JujOqNSa1VtcfyCyJ9o2r7cXPjGoJvOSzb14ygTMiOTrGYKoxuErahd
-         +xSQ==
-X-Forwarded-Encrypted: i=1; AL+hErF+yIafqS0EOeAx5CHKV5TZDRcODAixNQDANo+KsLKtV8znpLNIV9kK2Nqsznfs+8p2GcUCzpmCKfdD@vger.kernel.org
-X-Gm-Message-State: APuU4Z9XQyGIILgLIbwd00bw+pZbG6o5QZdH1NJY+HbBSOA0vNYtwjlf
-	4ibIJVT7cEXc5mBv8SQH8zKuRGUHYpH9z5PoMLvyQSCExQl0ZwuukHo7
-X-Gm-Gg: AZFdTZdiNPlO4KRgbVoA4Xdrke/C3JuPvCcif9CTGnQb+aXczmuDVhC/xcCLDDPjnv2
-	XPWr0ykZlX/0iyzZi/eA5Vey7WzY3pM0DkwAp4ttb2/6NbDqQdSHrNbNlqUAN8e1cd/pa3CZi/Y
-	Tr6Q7z9HavmCehGadCmZ2HtdfqdOtW7SM9dBtm1ZXj9XdhUvmA/W2mv5Yer9PWMKJ5xVPKcFVRb
-	Y+AsFyY32akt5DuQococj4rcoHVzwyDtZZ3HKMzfH8/2C7N/o6Qfz53LCU84YmpGqvUxDy8mJ9J
-	SXCpWk3PKckADTqjI0Kedc+9S+bCf7bY2pfvbyaskneZ5F5r2/lORqMyxnAvrfO/d98q+RfzpGV
-	RNhz525f5cylzzYtm2uQI1XkZjvUkLqEAmdh4Afloz4gh6U+i4V8H5+2kSE6l3TgifmNTYCpAqj
-	TmH4p1fKiSzpngwLIikQxoVXJsa1l2TJM4U8fUiFaRTgKW+FV85aMgHUIWoqSdiFk/vrYwaVeVr
-	VFTKd5gGr/R424RQudXdRvNnaHqYZfUJwAeiKDrCYCsBjIhfCrGBF+NGvXkDezoc05G7I9KvP/7
-	UkGcpZYFl/u3nbKsTLmXqaQZdw==
-X-Received: by 2002:a17:90b:2651:b0:3b5:5c8a:985e with SMTP id 98e67ed59e1d1-3b55c8aa5f7mr5993576a91.63.1796078965940;
-        Mon, 30 Nov 2026 14:49:25 -0800 (PST)
-Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41adcafe0sm57200007a91.16.2026.11.30.14.49.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:49:25 -0800 (PST)
-Date: Tue, 1 Dec 2026 06:49:12 +0800
-From: Inochi Amaoto <inochiama@gmail.com>
-To: Han Gao <gaohan@iscas.ac.cn>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Chen Wang <chen.wang@linux.dev>, 
-	Inochi Amaoto <inochiama@gmail.com>
-Cc: Han Gao <rabenda.cn@gmail.com>, Chen Wang <unicorn_wang@outlook.com>, 
-	devicetree@vger.kernel.org, sophgo@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] riscv: dts: sophgo: sophgo-srd3-10: Increase PHY reset
- deassert delay
-Message-ID: <aw39YRJIS0Z9AZQQ@inochi.infowork>
-References: <20261201-srd3-10-phy-reset-v1-1-8ed7d97ee80c@iscas.ac.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beUUIzR1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 716491F000C1;
+	Mon, 30 Nov 2026 22:53:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796079192;
+	bh=pie48c1Qw9WUzFDsWfAfkha6DRAVxwnC61CroMEv0ng=;
+	h=From:To:Cc:Subject:Date;
+	b=beUUIzR1LFV8bHMPNgAaIGoU17yYsATRon6WivbcXKFeUNfOG0MCFvEsbegsNNR94
+	 GtD036f1UoFU4CQoWrHvhWoM4YlXqCBs/QWIX2YanQaIb9c9qGpa+8MMzT/Vhcohz6
+	 cemUzrYwQ24wo3PovdyK/wN/XF2icDzvONLx+Wjm7zHwY0PDSW04rOBi9KWo+UZP1z
+	 IEUt0eunurNzYDFc/Ye4vQ1v6Vcyce4coJjtW/L8I0o7UP8zG53p/HhfSpHmpKeWlB
+	 ED4Cc8uf20gnYV7JUzFo0dp049H7CxyVhgnqxsJQ7fesEJPdcgUCF7PLI2JIRVT+dA
+	 kQIwwtwcDUNXw==
+From: Niklas Cassel <cassel@kernel.org>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Koichiro Den <den@valinux.co.jp>,
+	Niklas Cassel <cassel@kernel.org>
+Subject: [RFC PATCH v2 0/3] PCI: Describe the reference clock architecture of a Link
+Date: Mon, 30 Nov 2026 23:52:55 +0100
+Message-ID: <20261130225254.204664-5-cassel@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,56 +67,131 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-srd3-10-phy-reset-v1-1-8ed7d97ee80c@iscas.ac.cn>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5510; i=cassel@kernel.org; h=from:subject; bh=2M5WA7GVHC+uMZMSwNtvw4yIH4OdEbgePrEvaouyw84=; b=owGbwMvMwCV2MsVw8cxjvkWMp9WSGLJ5/7lx21xb9+fjZxGXVsZV+580aO+LnCMhoP3Kdb7yi mkxUnbsHaUsDGJcDLJiiiy+P1z2F3e7TzmueMcGZg4rE8gQBi5OAZjIRi+GP7x/tG8lNl3N6LY9 HP7K1eAfT+T11ROa3k0QuqTNYfYitJjhf9rEpBdXXrC8u3Mr/a41o1m6ehNHyZbmaCdX/neLLfU /MAMA
+X-Developer-Key: i=cassel@kernel.org; a=openpgp; fpr=5ADE635C0E631CBBD5BE065A352FE6582ED9B5DA
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 05:21:35AM +0800, Han Gao wrote:
-> The YT8531 PHY on SRD3-10 is not always ready 10 ms after its reset is
-> released. When phylib configures the RGMII delays at that point, MDIO
-> reads can still return 0xffff and the RX delay stays at its reset
-> value. After the interface is reopened, the link comes up at 1 Gbit/s
-> but received traffic is broken.
-> 
-> Increase reset-deassert-us to 50 ms so that the PHY is ready before its
-> registers are accessed.
-> 
-> Fixes: 2c7ef3dc129f ("riscv: dts: sophgo: sg2044: Add ethernet control device")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> ---
-> Give the YT8531 PHY on SRD3-10 50 ms after reset deassertion so that
-> phylib can reliably program its RGMII delays.
-> ---
->  arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts b/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts
-> index 88ddc8e793f62b4119b2df92ba6357c8e6e75c46..f80e703356e4df13aa1e755f6fc4dcf3984bd832 100644
-> --- a/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts
-> +++ b/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts
-> @@ -47,7 +47,7 @@ phy0: phy@0 {
->  			reg = <0>;
->  			reset-gpios = <&porta 28 GPIO_ACTIVE_LOW>;
->  			reset-assert-us = <10000>;
-> -			reset-deassert-us = <10000>;
-> +			reset-deassert-us = <50000>;
->  			rx-internal-delay-ps = <2050>;
->  		};
->  	};
-> 
-> ---
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> change-id: 20261201-srd3-10-phy-reset-5abcc7829d95
-> 
-> Best regards,
-> -- 
-> Han Gao <gaohan@iscas.ac.cn>
-> 
+This is v2 of the ref-clk-mode proposal [1]. Hopefully this RFC v2 can be
+a basis for further discussion. Anyone is welcome to take over the series.
+I've personally mostly moved on from PCI stuff, but still want to help
+contribute to a generic binding to describe the refclock architecture.
 
-LGTM.
+A generic property is still needed: S32G dropped "nxp,phy-mode" until
+we agree on a generic binding [2], and a patch for R-Car Gen4 hardcodes
+SRIS mode per SoC [3], although the reference clock (REFCLK)
+architecture depends on the board.
 
-Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
+Having a generic property would allow e.g. R-Car Gen4 and S32G to use
+this property rather than to hardcode.
 
-Regards,
-Inochi
+
+Patches 1-2 are for dt-schema, patch 3 is for the kernel.
+
+Rob, in your review of v1 [4] you wrote:
+
+> I think we're mixing SSC and clock sources which are mostly
+> independent things to describe. SSC is configuration on top of what
+> the clocking topology looks like.
+
+Agreed. The property no longer encodes SSC, nor which end supplies the
+REFCLK:
+- The REFCLK that a Root Port supplies to its Link is described with
+  the clock binding in the Root Port node (patch 1), as you suggested
+  for Marek's slot clock [5], and as several R-Car DTs already do.
+- SSC is configured with assigned-clock-sscs (frequency, depth and
+  method, not just on/off).
+- The same property is used for both ends of a Link (patches 2-3).
+
+> Let's assume we define a 'clocks' entry to represent the PCIe clock.
+> We could define no clock to mean 'using the slot clock'.
+
+I tried, but the clocks cannot reliably tell the architecture:
+1) An absent clock would need a meaning ("no REFCLK supplied", "uses
+   the REFCLK of the host"), but in existing DTs it only means "not
+   described", so this would change how existing DTBs are interpreted.
+2) A supplied REFCLK does not have to be used, e.g. by an FPGA card set
+   to its local oscillator, or by a ROCK 5B in endpoint mode. The DT of
+   the host is then correct, but does not tell the architecture, unless
+   it describes the oscillator of the card.
+3) Both ends need SRIS mode if either REFCLK uses SSC, but the SSC of
+   the other end is unknown. Always using SRIS is not free either: DWC
+   based controllers do not support L0s in SRIS mode, and send SKP
+   Ordered Sets about ten times as often.
+
+So v2 keeps one property, for what the clock binding cannot express:
+
+  refclk-mode = "common" | "srns" | "sris";
+
+i.e. Common Refclk, Separate Refclk with No SSC, and Separate Refclk
+with Independent SSC. It can replace vendor specific properties like
+"nvidia,enable-ext-refclk", "nvidia,enable-srns" and
+"rockchip,rx-common-refclk-mode", and drivers keep their default when it
+is absent. It also helps discoverability: an endpoint which does not use
+the REFCLK of the slot can report Slot Clock Configuration = 0, so that
+the host does not enable Common Clock Configuration.
+
+Examples:
+
+  /* Sparrow Hawk: one 9FGV0441 feeds the Root Port and the M.2 slot */
+  &pciec0_rp {
+          clocks = <&pcie_clk 1>;
+          refclk-mode = "common";
+  };
+
+  /* ROCK 5B in RC mode, connected to a ROCK 5B in EP mode */
+  &pcie3x4 {
+          refclk-mode = "srns";
+  };
+
+  /* ROCK 5B in EP mode, in a host whose REFCLK uses SSC */
+  &pcie3x4_ep {
+          refclk-mode = "sris";
+  };
+
+  /* Endpoint with an on-board REFCLK that uses SSC */
+  &pcie_ep {
+          assigned-clocks = <&refclk_gen 0>;
+          assigned-clock-sscs = <31500 50 CLK_SSC_DOWN_SPREAD>;
+          refclk-mode = "sris";
+  };
+
+Open questions:
+- Should refclk-mode be valid in host bridge nodes (pci-bus-common.yaml,
+  like num-lanes), or only in Root Port nodes (pci-pci-bridge.yaml)?
+- SSC generated inside a PHY, e.g. by the RK3588 PCIe 3.0 PHY (needed
+  for SRIS between two ROCK 5Bs), has no clock to put
+  assigned-clock-sscs on. Today, PHY bindings use vendor specific
+  booleans for this, e.g. "rockchip,enable-ssc", "brcm,enable-ssc" and
+  "st,ssc-on". The PHY could instead expose its PLL output as a clock,
+  like the Qcom QMP PHYs do for the PIPE clock, and document that any
+  request within the PCIe limits selects its built-in SSC profile:
+
+    assigned-clocks = <&pcie30phy>;
+    assigned-clock-sscs = <31500 50 CLK_SSC_DOWN_SPREAD>;
+
+  Is that acceptable, or would you rather see a generic boolean?
+
+Changes since v1:
+- Rename ref-clk-mode to refclk-mode (Mani).
+- Drop common-clk-ep and common-clk-ep-ssc, and describe the REFCLK
+  source and SSC with the clock binding instead (Rob).
+- Add the property for Downstream Ports as well (Rob).
+
+[1] https://lore.kernel.org/linux-pci/20250425092012.95418-2-cassel@kernel.org/
+[2] https://lore.kernel.org/linux-pci/20251121164920.2008569-1-vincent.guittot@linaro.org/
+[3] https://lore.kernel.org/linux-pci/20261129154135.277882-1-marek.vasut+renesas@mailbox.org/
+[4] https://lore.kernel.org/linux-pci/20250519145636.GA2090206-robh@kernel.org/
+[5] https://lore.kernel.org/linux-pci/20250410204845.GA1027003-robh@kernel.org/
+
+Niklas Cassel (3):
+  schemas: pci: bridge: Document the REFCLK supplied to the Link
+  schemas: pci-bus-common: Add 'refclk-mode' property
+  dt-bindings: PCI: pci-ep: Add refclk-mode property
+
+ dtschema/schemas/pci/pci-bus-common.yaml          | 21 +++++++++++++++++++++
+ dtschema/schemas/pci/pci-pci-bridge.yaml          |  9 +++++++++
+ Documentation/devicetree/bindings/pci/pci-ep.yaml | 24 +++++++++++++++++++++++
+ 3 files changed, 54 insertions(+)
+
+-- 
+2.56.1
