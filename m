@@ -1,57 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049064;
-	b=iU/HO4ys4zMJUypRLgNJpTx2Snuq/Tq6rs2hOWA1jThmcAxZpzkMGvJ992pficuWFQYR
-	 hVLsjm1ctA6/MK2NM+VHV07ifz8lNpFZqz9RaN+PEmjTzOOfbsoLiR47EW7cCM0SeUl3j
-	 Q2iCLYzkGC+6/mdJ1HBgTV3Puz5Nb8enkMlVTRXu2E+UCbMLOwwSYumyfIw8xLRWMw6C/
-	 pyZHsUn0hZuQN6uc5c/KPmJOqoMQZIXf9i6dPWesP0zxtcZnWRec+z8EmaXkTvjWCUWed
-	 wLRiZEQIDhXHlnHN20XAj2Ksl46dByJhkcJiZofvmGF+uVFT9bZ8AXTHEPjpu2mPqSw==
+	t=1796049240;
+	b=NO2y8HSpPuTCzJUlBa8zp6feZC1q2k3N1eA+1hoLDl0JXgybyXchCrzmUSN8R46i5eI1
+	 npYlI76j+J7w7Sp8mfOloFnbIDtPiZNeBw5xjj4pOhTuj6ejizbREkGHeItlTbV5z3Z2H
+	 oim377jEp88pjVd0GRDsMqTm/G7HxFhPN4kEFKBvi4d2P2BruXz7c/U551CuanF1CkEZ1
+	 r40U6xBHfjqjZu4TfVHZMynJ9yf+ygPc42FU43N7oA3v+O55h7nZxpnY9aHFZZNEShNY9
+	 snEF2ztXHRRgvIEQbTWk1TOMktQNidxIaQ5ZAicjFBIj7SeWaDVfhcTAIbRq6XpFoyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049064;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=dqrj/ZuXdRlIG+PchFHOqxqEzEyFrp46rnJRkpkVLVU=;
-	b=MC6n9UnTIFjfBNDO0nXqM+HNNdWG3eG/QXeRmEnGs0LYTEDIYxfiQt1/nyZvbjyZdgkl
-	 Y1gSZ6Sya9V9ylyJJ6DSakvgPo20r6A30EA9Tm6PamfS5aeKbWQv9b1fMrfYXXPOfoy5l
-	 EtHcqvMLNYXcCPCeJdcbfoifP3LBkgFJJ3jbRyJk4zPLZcM0p9w3RNddkcRmcBWspX4z1
-	 woj6dfvsd69LmmMjouFyGOdfENo2gIWFlq/kV5YVI2CYxE2FIDyODZCQmMPM/qbuVU+Nz
-	 k2TMCHdWwz93J5emL6urJUJqKG+PJT9io/N1yXrRwi20w2q7lydqnt0rlLMkntzbMtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049240;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CQwh4Q/LuyvUbq8DbhTkmOw73N9SFSj90wIb13gLsKY=;
+	b=H8yenM4mCwY+QAgC3e9yIlmPVhLfeuUyNuN80dcpWUDwf4bA72yQvImfX+mU0G+ET6Fa
+	 vtLUrjh0ichhMEPhJotLC9S4Fu1YTZsnJgTVbDrqpz/AgUAbS6jiVD01250MODPFfFllG
+	 xOOoUSuSopmAIR6108q6zMp49fdUPQ/xcLXEXbp/mskdexf647p5IBVNmvvGyOnS6ZfMX
+	 n/aUvJY8y/7sDn1qpuCS2on+ks6E6M1ZDE8yu6hK1PyGq+iKTlHbsCO+zkyhwPfEJcqr3
+	 VhBb28JXvL7RvZlnWkIG+xt51tKLvkSYr2guHfMXNr3ueMBCiH5xa7kt5KLsEASrCyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gid8/Djn";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B643JXSD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E87D606A333
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 14:31:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F55606A31C;
+	Mon, 30 Nov 2026 14:34:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gid8/Djn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD8411F00932;
-	Mon, 30 Nov 2026 14:31:03 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B643JXSD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 703E91F00898;
+	Mon, 30 Nov 2026 14:33:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796049064;
-	bh=dqrj/ZuXdRlIG+PchFHOqxqEzEyFrp46rnJRkpkVLVU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gid8/Djnmw8oTgnwOAhbsXyriD4rK0kaRGOpoVplsOPUHefvNVNEvg/j3cv6T4oYl
-	 6PApRV2pxqCFpcuChT7JjPXs1Kz4jcjyB4e0VstxPtz7ettjiuK6QQd7aLAHax+a2Z
-	 HZGPQvYt+VbiL/mZeCzFbtQPAYIH52RLyCOsbVpf1cM0hzaP59L48xHFHrJ44hCnN1
-	 jjwHzp/IvLMfOTER/ez2z+0B0ZZRsaIGSyQ+sA74QpHHdnUkTzlQzCPYhj84R+Pf17
-	 S2DjjRJP/MBdVhHj5bouIVf0V9XHmnjvyR26Ozrt/f3Hx161s00nIBx+NaUA3pj5Wn
-	 9Ir+8RnGFVkRw==
-Message-ID: <sashiko-outbox-241389@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v4 2/2] arm64: dts: qcom: nord: add CoreSight debug
- nodes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130141919.105669-3-shengchao.guo@oss.qualcomm.com>
-References: <20261130141919.105669-1-shengchao.guo@oss.qualcomm.com>
- <20261130141919.105669-3-shengchao.guo@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 14:31:03 +0000
+	s=k20260515; t=1796049239;
+	bh=CQwh4Q/LuyvUbq8DbhTkmOw73N9SFSj90wIb13gLsKY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=B643JXSDwfNtsSDAibcgcsC12xpkYYq9HN+CV0I0nMESEIF6apaCuyL2yScbX9FCn
+	 oj08kOktmS8LSGWbNJBJKqKoZ0bi1NWdlgwJe8hbLA02Lz0auKQ/88apmSOlSLw41O
+	 9RInda/kLRP7ie2W8SKMcQu74zk4UeVXEFxQHJ5pBJgDxzhI/NYVGkGdI75OvAgQ7u
+	 L4I5Ntjntx9YqZPsr7OwJCCRz9Juh611H6EUlbb0nif31GYMJzd03GStdn6pXSupsA
+	 +6sGyygfc/C7s/UARXF0TxHrRxK+k6cd6Qop7QUNuO/U+BTTmNa6fYr9tO20KvdLPd
+	 RmBShR4s2VNMg==
+Date: Mon, 30 Nov 2026 08:33:57 -0600
+From: Rob Herring <robh@kernel.org>
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Cc: Sean Paul <sean@poorly.run>, Abel Vesa <abelvesa@kernel.org>,
+	linaro-mm-sig@lists.linaro.org,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-arm-msm@vger.kernel.org, Maxime Ripard <mripard@kernel.org>,
+	Simona Vetter <simona@ffwll.ch>, devicetree@vger.kernel.org,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	linux-media@vger.kernel.org, Philipp Stanner <phasta@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	freedreno@lists.freedesktop.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mahadevan P <mahap@oss.qualcomm.com>,
+	dri-devel@lists.freedesktop.org,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Flemin Jose <flemin.jose@oss.qualcomm.com>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>
+Subject: Re: [PATCH v3 01/21] dt-bindings: display: msm: Add Qualcomm DCP
+Message-ID: <20261130143357.GA3984011-robh@kernel.org>
+References: <20261126-jshekhar-v3-dcp-v3-0-f1e9d7505039@oss.qualcomm.com>
+ <20261126-jshekhar-v3-dcp-v3-1-f1e9d7505039@oss.qualcomm.com>
+ <179604700082.3822983.825697126174928116.robh@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,78 +78,34 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179604700082.3822983.825697126174928116.robh@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: qcom: nord: undefined aoss_qmp phandle in CoreSight
-  nodes
-- [Low] arm64: dts: qcom: nord: undocumented arm,primecell-periphid on
-  tn@115bc000
---
+On Mon, Nov 30, 2026 at 07:59:07AM -0600, Rob Herring (Arm) wrote:
+> 
+> On Thu, 26 Nov 2026 11:59:09 +0530, Jayant Shekhar wrote:
+> > Add a binding for the Qualcomm DCP VirtIO display function.
+> > Document the framebuffer IOMMU context, DCP INTF output graph, DSI host
+> > indices, and connections to the external display chain. Firmware-owned
+> > display resources and internal paths are discovered at runtime.
+> > 
+> > Assisted-by: LLM
+> > Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+> > ---
+> >  .../devicetree/bindings/display/msm/qcom,dcp.yaml  | 159 +++++++++++++++++++++
+> >  1 file changed, 159 insertions(+)
+> > 
+> 
+> My bot found errors running 'make dt_binding_check' on your patch:
+> 
+> yamllint warnings/errors:
+> 
+> dtschema/dtc warnings/errors:
+> Documentation/devicetree/bindings/virtio/qcom,dcp-virtio.example.dtb: virtio@9be8000 (qcom,dcp-virtio): iommu-ranges: [[0,2214592512,0,67108864]] has less than 4 items
+> 	from schema $id: http://devicetree.org/schemas/virtio/qcom,dcp-virtio.yaml
 
-commit b986f9cc9395d50c56f7427e0d8bd67ea257338c
-Author: Jie Gan <jie.gan@oss.qualcomm.com>
+Looks like you are duplicating an existing binding?
 
-arm64: dts: qcom: nord: add CoreSight debug nodes
-
-This commit adds the CoreSight trace topology nodes for the Qualcomm Nord
-SoC in nord.dtsi.
-
-> diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qco=
-m/nord.dtsi
-> index fdbe290350ddd..46bb9e3160205 100644
-> --- a/arch/arm64/boot/dts/qcom/nord.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-
-[ ... ]
-
-> @@ -1654,239 +1680,3174 @@ tlmm: pinctrl@f100000 {
->  			wakeup-parent =3D <&pdc>;
->  		};
-> =20
-> -		apps_smmu_0: iommu@15a00000 {
-> -			compatible =3D "qcom,nord-smmu-500",
-> -				     "qcom,smmu-500",
-> -				     "arm,mmu-500";
-> -			reg =3D <0x0 0x15a00000 0x0 0x100000>;
-> -			#iommu-cells =3D <2>;
-> -			#global-interrupts =3D <1>;
-> -			dma-coherent;
-> -			interrupts =3D <GIC_SPI 886 IRQ_TYPE_LEVEL_HIGH>,
-> -				     <GIC_ESPI 32 IRQ_TYPE_LEVEL_HIGH>,
-
-[ ... ]
-
-> +		ctcu@10001000 {
-> +			compatible =3D "qcom,nord-ctcu", "qcom,sa8775p-ctcu";
-> +			reg =3D <0x0 0x10001000 0x0 0x1000>;
-> +
-> +			clocks =3D <&aoss_qmp>;
-> +			clock-names =3D "apb";
-
-[Severity: High]
-Where is the aoss_qmp phandle defined?  Neither nord.dtsi nor any file in
-the Nord DTS hierarchy defines an aoss_qmp label, so dtc fails to build
-nord-ride.dtb and nord-rrd.dtb because all 104 clocked CoreSight nodes
-reference <&aoss_qmp>.
-
-[ ... ]
-
-> +		tn@115bc000 {
-> +			compatible =3D "qcom,coresight-tnoc", "arm,primecell";
-> +			reg =3D <0x0 0x115bc000 0x0 0x3c00>;
-> +
-> +			clocks =3D <&aoss_qmp>;
-> +			clock-names =3D "apb_pclk";
-> +
-> +			arm,primecell-periphid =3D <0x000f0c00>;
-
-[Severity: Low]
-Does arm,primecell-periphid on tn@115bc000 pass dtbs_check?
-Documentation/devicetree/bindings/arm/qcom,coresight-tnoc.yaml sets
-additionalProperties: false without referencing primecell.yaml or defining
-arm,primecell-periphid.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130141919.1056=
-69-1-shengchao.guo@oss.qualcomm.com?part=3D2
+Rob
