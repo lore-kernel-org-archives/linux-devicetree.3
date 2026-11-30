@@ -1,59 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796078326;
-	b=r0xXc1zm4MtUJqJFjckTBeHHKdICsfJk/LDawHPodn/vm14Flbf6yRz2DcS+Awsb9CTl
-	 4gBBst+10NauUfCQjPkXhWnUUkEoAJevKr9hL3+xrXRc1oHZSLmd53G5uhhcqpwQO/rUv
-	 jEGw1RJG1+/A72hkbyDVGAi/QoM0cBLkszjOdhiTT00OhWBo1lw1DvTauqPBpOOorB1Vc
-	 V8CeDc2f7c++Gzp/VH+0tj/vOM4FTjVscwhP/l4aD1YIdIGcdrFO6Ub9W9mLsKHJK8Qor
-	 km4TG0ou0suY/SnT5jplTrxWarjL3O/vo0+xX8Ok6AN8koibNYGYuh5uC1dobhP1a5A==
+	t=1796078967;
+	b=NOHFyLv0kjIQIKYgKaRExvlPYy/3uhZxTWMSDXmX8HvrWuVurvoOFQVRnVsWG2rizM+G
+	 FHIh0PKA+4KRKvctch5MJsiMA+nDChOoYzsZ4Gk7kGrjNCvs5838prVK/JaRlTm/2NOFM
+	 5sWNNzLmGyLBY+YCv+bq3ne7uZBQYiuFdUOOkdjqB70zgXr8tU70t6i9NSgW+R2VhKN0K
+	 SoGWZozRneZ4hnedDBa+IS66uH0dKN+JwTbQbSRXxh720zAPNlbnvf3yzk4CF1B3O5LEJ
+	 +vqj33U18wE/kNyUaaDz6f3Y7pIBnwA8kFGXZ8UisP9c9AtJvPF0QZbaxxspdsL6Lrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078326;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=gnjSUt3MF0l06UXj27FZ6Pix1G12POOP6yr7we6LFnk=;
-	b=F56gn5LHjRFF7gY2c5wUnm3Yjk0q6GCht+tS3SfiIaUNCQNJPzUpw3mBAg1fQVe6R+JM
-	 /x/IvzOVIltGJtn34VioThDfaDAaAhYvfB+B7P6VN7qZILw1Z1nepZRz5yQ1/TUpEARLi
-	 Pj8Lrrf5lZsOF2V+b20UZunUQizMMMak8fujq2I11Ioh4Isow+10n3Er9AN5AYYzlblau
-	 JbTPQhj2awo6eiwcv6Yours/9x7PywHfmJv3z16rF6mAUjRBg67CfmzUbJAy/kDzm2lVx
-	 G34fv7CwB3biPqYNN+Eif0oZodPgpJwDl1k27wQukhsv/qlfSsIerPXS621IqMOxuKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796078967;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=1/MR5IFBb6YN7AmDTmxbnBQJzz5IVoj2psD3TEwXvG4=;
+	b=hOQgEw1FSBx074ew8oTcQ5vTuEWxmUAIgx029OmrCwldHx8JLqOYn7378aTY8W6bK+yE
+	 wYR4f79CK7YvrXqZDbD3J4lLoGDnJRe2fourh28BAjcQsj01gM4r4DJ0sY9rcxU5+Z79m
+	 yBiS2mVjfkrqs7b2Kr0G/A1TLi2Fuk84BzQ3r/hHDVDEjmcGz7f1JE4xG/um4wvi/Bt1u
+	 stqMrlDAETIoE4bg/DHvFqpFuezxBtP6SfGnYzGqSjz87hOPSmt52O6FVpMW0Vxi3jUWn
+	 c2F7/uLgUrpKyNWp3BEHMKDotKbq/UUepx5nRgUFra/pSfcj0Sv2DcsptmaQFfOqdPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOiK+VUq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fazdOPgP;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F35606A31A;
-	Mon, 30 Nov 2026 22:38:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B10D8606A320
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 22:49:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B10D8606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOiK+VUq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69AE01F00897;
-	Mon, 30 Nov 2026 22:38:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796078325;
-	bh=gnjSUt3MF0l06UXj27FZ6Pix1G12POOP6yr7we6LFnk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AOiK+VUqjHU56wvh93hGREssd9C/Lp55K9MjC3N7dkC97tDMyy8YTivpX9ROPpGav
-	 eTmLymEZ3rz9MlQMU5VknQTtGAxKbHu05YM8dqmYi8rQ43Geu/qoAqFTV/mnBqZ47I
-	 zNQAv+MOIt9Z6dxgFGOfGwW1RQZtKeDiODjrVD6HveUNNlvFA2h/D2MCUsHAH+o1Ya
-	 WAqf90uJweyJrAR6gFaP238LUHmqwn7GrnnhfsLV33dgC5I4FEgqAF2cD+jDvPNSZO
-	 NIknwc61HPdjjft1BqIGPfgEeI7TfLMB2LQt5/V50UQn+bzSStOBTZCotB1AUCn6Qn
-	 ZKoK73FPGk09g==
-Message-ID: <sashiko-outbox-242124@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] hwmon: ina2xx: add support for TI INA236 power
- monitor
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Florian Fainelli" <florian.fainelli@broadcom.com>
-Cc: =?utf-8?b?b3BlbiBsaXN0OkhBUkRXQVJFIE1PTklUT1JJTkc=?= <linux-hwmon@vger.kernel.org>,
- =?utf-8?b?b3BlbiBsaXN0Ok9QRU4gRklSTVdBUkUgQU5EIEZMQVRURU5FRCBERVZJQ0Ug?=
- =?utf-8?b?VFJFRSBCSU5ESU5HUw==?= <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130223310.2979752-3-florian.fainelli@broadcom.com>
-References: <20261130223310.2979752-1-florian.fainelli@broadcom.com>
- <20261130223310.2979752-3-florian.fainelli@broadcom.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 22:38:45 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fazdOPgP
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cde5a7d7849so4773537a12.0
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 14:49:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796078966; x=1796683766; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1/MR5IFBb6YN7AmDTmxbnBQJzz5IVoj2psD3TEwXvG4=;
+        b=fazdOPgPLRTRXYa1Q1RjO96G+yZCq75yC2u86A977/HAW87lkQrazYXiS0avJx77sJ
+         EFrcoehbuJTvqZa92XSqKp2jZmuzv7dLv9Sy/AZj4uGIZ08buCiRkf3adohBA/fcW21j
+         DnR1L2juHzemaik51nJZ/zVnp8mNOVYq6lpnn4f97DkXABQw4c4zwYPQLn0+cAai4dN/
+         XiMgje8VIpsbr+g4tvYE1ld3B1iMK7rkXQ5IjDcRWpkMduRW05GtfhuE4YYXIczqB0mB
+         8FPv2ANC2ziWEkIBIAz0B9kgTzws1ASVWhF3Eu4u2ck66nA5m9BSirmmsYcVncYKxAr/
+         kyQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796078966; x=1796683766;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1/MR5IFBb6YN7AmDTmxbnBQJzz5IVoj2psD3TEwXvG4=;
+        b=Zi4NonvXR8uKEUpachbLjniWPWSasih5HFn5b5xx/t8Rd7Mg/awP8OwNbM8XbnoCOb
+         Bm6dpAmm174/H6EVzxcr8inOT0QEzJZqtHklKhG1t0VvKYtoxMjI2gZtPt2tHYICDpv7
+         Arl7JTanx4mP4NJF7riFNjZp7Bh2y3OxNPZMmzJQQ1m6Z1CHh1YC3TB21cK+PjOkvVA3
+         Ogshw19HH0sQT3grxawET4U4/lkF0SZimFu7v12z6JyfjPTMtEmRmyzfT9HIFFc7GTxR
+         eSXqTNZBm4Yx7JujOqNSa1VtcfyCyJ9o2r7cXPjGoJvOSzb14ygTMiOTrGYKoxuErahd
+         +xSQ==
+X-Forwarded-Encrypted: i=1; AL+hErF+yIafqS0EOeAx5CHKV5TZDRcODAixNQDANo+KsLKtV8znpLNIV9kK2Nqsznfs+8p2GcUCzpmCKfdD@vger.kernel.org
+X-Gm-Message-State: APuU4Z9XQyGIILgLIbwd00bw+pZbG6o5QZdH1NJY+HbBSOA0vNYtwjlf
+	4ibIJVT7cEXc5mBv8SQH8zKuRGUHYpH9z5PoMLvyQSCExQl0ZwuukHo7
+X-Gm-Gg: AZFdTZdiNPlO4KRgbVoA4Xdrke/C3JuPvCcif9CTGnQb+aXczmuDVhC/xcCLDDPjnv2
+	XPWr0ykZlX/0iyzZi/eA5Vey7WzY3pM0DkwAp4ttb2/6NbDqQdSHrNbNlqUAN8e1cd/pa3CZi/Y
+	Tr6Q7z9HavmCehGadCmZ2HtdfqdOtW7SM9dBtm1ZXj9XdhUvmA/W2mv5Yer9PWMKJ5xVPKcFVRb
+	Y+AsFyY32akt5DuQococj4rcoHVzwyDtZZ3HKMzfH8/2C7N/o6Qfz53LCU84YmpGqvUxDy8mJ9J
+	SXCpWk3PKckADTqjI0Kedc+9S+bCf7bY2pfvbyaskneZ5F5r2/lORqMyxnAvrfO/d98q+RfzpGV
+	RNhz525f5cylzzYtm2uQI1XkZjvUkLqEAmdh4Afloz4gh6U+i4V8H5+2kSE6l3TgifmNTYCpAqj
+	TmH4p1fKiSzpngwLIikQxoVXJsa1l2TJM4U8fUiFaRTgKW+FV85aMgHUIWoqSdiFk/vrYwaVeVr
+	VFTKd5gGr/R424RQudXdRvNnaHqYZfUJwAeiKDrCYCsBjIhfCrGBF+NGvXkDezoc05G7I9KvP/7
+	UkGcpZYFl/u3nbKsTLmXqaQZdw==
+X-Received: by 2002:a17:90b:2651:b0:3b5:5c8a:985e with SMTP id 98e67ed59e1d1-3b55c8aa5f7mr5993576a91.63.1796078965940;
+        Mon, 30 Nov 2026 14:49:25 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41adcafe0sm57200007a91.16.2026.11.30.14.49.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 14:49:25 -0800 (PST)
+Date: Tue, 1 Dec 2026 06:49:12 +0800
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Han Gao <gaohan@iscas.ac.cn>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Chen Wang <chen.wang@linux.dev>, 
+	Inochi Amaoto <inochiama@gmail.com>
+Cc: Han Gao <rabenda.cn@gmail.com>, Chen Wang <unicorn_wang@outlook.com>, 
+	devicetree@vger.kernel.org, sophgo@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] riscv: dts: sophgo: sophgo-srd3-10: Increase PHY reset
+ deassert delay
+Message-ID: <aw39YRJIS0Z9AZQQ@inochi.infowork>
+References: <20261201-srd3-10-phy-reset-v1-1-8ed7d97ee80c@iscas.ac.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,82 +101,57 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-srd3-10-phy-reset-v1-1-8ed7d97ee80c@iscas.ac.cn>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] hwmon: ina2xx: redundant ina236 enum and duplicate ina2xx_config
-  entry
-- [Low] hwmon: ina2xx: missing INA236 in Documentation/hwmon/ina2xx.rst
-  and Kconfig
---
+On Tue, Dec 01, 2026 at 05:21:35AM +0800, Han Gao wrote:
+> The YT8531 PHY on SRD3-10 is not always ready 10 ms after its reset is
+> released. When phylib configures the RGMII delays at that point, MDIO
+> reads can still return 0xffff and the RX delay stays at its reset
+> value. After the interface is reopened, the link comes up at 1 Gbit/s
+> but received traffic is broken.
+> 
+> Increase reset-deassert-us to 50 ms so that the PHY is ready before its
+> registers are accessed.
+> 
+> Fixes: 2c7ef3dc129f ("riscv: dts: sophgo: sg2044: Add ethernet control device")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> ---
+> Give the YT8531 PHY on SRD3-10 50 ms after reset deassertion so that
+> phylib can reliably program its RGMII delays.
+> ---
+>  arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts b/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts
+> index 88ddc8e793f62b4119b2df92ba6357c8e6e75c46..f80e703356e4df13aa1e755f6fc4dcf3984bd832 100644
+> --- a/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts
+> +++ b/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts
+> @@ -47,7 +47,7 @@ phy0: phy@0 {
+>  			reg = <0>;
+>  			reset-gpios = <&porta 28 GPIO_ACTIVE_LOW>;
+>  			reset-assert-us = <10000>;
+> -			reset-deassert-us = <10000>;
+> +			reset-deassert-us = <50000>;
+>  			rx-internal-delay-ps = <2050>;
+>  		};
+>  	};
+> 
+> ---
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> change-id: 20261201-srd3-10-phy-reset-5abcc7829d95
+> 
+> Best regards,
+> -- 
+> Han Gao <gaohan@iscas.ac.cn>
+> 
 
-commit 351424d3ad21da9a6be43b706bb618d413e818b0
-Author: Yuval Raviv <yuval.raviv@broadcom.com>
+LGTM.
 
-hwmon: ina2xx: add support for TI INA236 power monitor
+Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
 
-This commit adds support for the Texas Instruments INA236 power monitor to
-the ina2xx driver by adding an enum value, configuration table entry, and
-I2C and OF match table entries.
-
-> diff --git a/drivers/hwmon/ina2xx.c b/drivers/hwmon/ina2xx.c
-> index 19b35f3bf3a3c..3cacf07f805d5 100644
-> --- a/drivers/hwmon/ina2xx.c
-> +++ b/drivers/hwmon/ina2xx.c
-> @@ -126,6 +126,7 @@ enum ina2xx_ids {
->  	ina226,
->  	ina232,
->  	ina234,
-> +	ina236,
->  	ina260,
->  	sy24655
->  };
-> @@ -225,6 +226,21 @@ static const struct ina2xx_config ina2xx_config[] =
-=3D {
->  		.current_shift =3D 0,
->  		.has_update_interval =3D true,
->  	},
-> +	[ina236] =3D {
-> +		/* same electrical characteristics as ina232 */
-> +		.config_default =3D INA226_CONFIG_DEFAULT,
-> +		.calibration_value =3D 2048,
-> +		.shunt_div =3D 400,
-> +		.shunt_voltage_shift =3D 0,
-> +		.bus_voltage_shift =3D 0,
-> +		.bus_voltage_lsb =3D 1600,
-> +		.power_lsb_factor =3D 32,
-> +		.has_alerts =3D true,
-> +		.has_ishunt =3D false,
-> +		.has_power_average =3D false,
-> +		.current_shift =3D 0,
-> +		.has_update_interval =3D true,
-> +	},
->  	[ina260] =3D {
->  		.config_default =3D INA260_CONFIG_DEFAULT,
->  		.shunt_div =3D 400,
-
-[Severity: Low]
-Since INA236 uses the exact same configuration as INA232 and no code path
-in the driver distinguishes between them, could the ina236 entries in
-ina2xx_id[] and ina2xx_of_match[] point directly to ina232 instead of
-adding a separate enum value and duplicating ina2xx_config[ina232]?  Other
-compatible chips in this driver (ina220 using ina219, and ina230/ina231
-using ina226) share the existing enum ID directly.
-
-> @@ -1140,6 +1156,7 @@ static const struct i2c_device_id ina2xx_id[] =3D {
->  	{ .name =3D "ina231", .driver_data =3D ina226 },
->  	{ .name =3D "ina232", .driver_data =3D ina232 },
->  	{ .name =3D "ina234", .driver_data =3D ina234 },
-> +	{ .name =3D "ina236", .driver_data =3D ina236 },
->  	{ .name =3D "ina260", .driver_data =3D ina260 },
->  	{ .name =3D "sy24655", .driver_data =3D sy24655 },
->  	{ }
-
-[Severity: Low]
-Should Documentation/hwmon/ina2xx.rst and the SENSORS_INA2XX help text in
-drivers/hwmon/Kconfig also be updated to list INA236 among the supported
-chips, per Documentation/hwmon/submitting-patches.rst?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130223310.2979=
-752-1-florian.fainelli@broadcom.com?part=3D2
+Regards,
+Inochi
