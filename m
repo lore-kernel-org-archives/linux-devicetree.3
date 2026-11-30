@@ -1,127 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033819;
-	b=yDDPChwz/f6QPQWGRe2/hzKpFzvdAGRr4mRNuNBNdouvmfL4DC3nHiU2ZqOufHOGePL7
-	 VFIyNr7QLQT97eT9xcywIgZBcGMSv8aHhkD0I8mrmqmNeES9QK8DHlDc7s3XDHqUOUroZ
-	 ZHasL9sArVpEtNW8v+KQEmHyl9DaPscFg2R0I+H1ihlfMSE6RaOzwggiPPfmnXxhWbeZS
-	 GrRqQws97lejo+E9pAmCu3Rqquknr1s6xUVGY2+sydkddLUi3V3GwUku3owatoI3F3as5
-	 He0HPqxFiJpYQZCchkKazIdg9PRAhsh8AJL0ZMpDaDZeQCx/QS8k1cV08PVZtzaVsHQ==
+	t=1796033889;
+	b=NFo1vfBIYT4yRGsHL3pp+4QvUxKgCAHXrX29Hs7KeeCoBiLN/y7vNlRbH1fHPfoA5qL5
+	 2zbYBWDVoKrky9O86lgu4wP77yTzFo+1yeQD1vyr6jbbRFeY8y2OTeqAW61IY0jkIVWC7
+	 Z+rPWv0srgTh5l026A+hqfqO9NLbzA1FrfkDwCPtL9pzG2rqDZauADxsl++4/ftLq2HvE
+	 wj7JjdLCDFA5p99XjajPpOyqEBlbNn2QQ7gfkC4Jwx8Xi1gXlLYragYa2js0jDJwHWN+p
+	 D9Q6HY70QQ4CNZwtmpmKpX61Ap6ULyiOcqu5MrOBPy+nvcULJ7EceTM6yXJZJ8hjy+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033819;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=28AlvJ+JLrGqMnmUXQ5Z0ZtiNehSe8S3wGMs7nfdQr8=;
-	b=O4VFv8g8IO5zJiyvul5Dx2LxnbPoNFoVC+tOiYXq/dMT2k5ayiybzmPxsjrfXGaTfLGB
-	 reL6JgLU8av9y5Th7j3/e3t/GNXB8fTx+TrD3GtW5VEtXyGW0neeESEJp0R4Yhw/cCYTx
-	 J93Wf859TLtSbfSGbo2qd7wqP/8LxEAczsjHO1g4X3K6hcrkzVKMQsEnUkLltDktLTPUk
-	 knHo4VCBt6W87ZFYE7XiDIqDVdKMjbGCM8cql5SIDk7CAzXKNSkOeeTqxhH43CAaUwCj1
-	 JFd3UJlUE2yg4Cv3Sgh/saNPfAaNYHMrw8RZQ94tiXEjjy/Wp0dWoMNA7Td2XjhdOsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033889;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=bf60ADg7uDMzuzjr+VMdwXO1yu+g5c0FJomvzeEzZxA=;
+	b=uAIZ9t1OUgk0j44VJXkMhL0USl+poMXH7/GwJ/LXJts2q7pyUkg1SDO4rbOHKI9gYBUj
+	 X0m8BmUbMkndJQhpRHC3G+zNGlDECoviSg59fOm6QBwto4x8zkKvWl9EkuKgAweo2b3wQ
+	 LoE8qJWtjKopCcpnmOT913cy6d1XbbIP/wFyVSvhx9lyB6U8gFz6X2sLzFLONPUZHtNCu
+	 Epy1VryAZI00djK83LI52CR4/NDXrNwTx5e1ASTrNnw6WjkmFjzWCYrkOXz/Wuwv4D9nQ
+	 Wobd6DLO89QXsOQjI0RWtTcv893WM9K0rCeQRK46wnCW9TqP2iik6aa/+RsDEIRGuFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BC+8kRI+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TkU2qPuQ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2RXnNIu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72910606A33D
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 10:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72910606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B95B606A325;
+	Mon, 30 Nov 2026 10:18:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BC+8kRI+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TkU2qPuQ
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9V8En1866284
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 10:16:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	28AlvJ+JLrGqMnmUXQ5Z0ZtiNehSe8S3wGMs7nfdQr8=; b=BC+8kRI+UrT4J3hu
-	8SeJvCchRjWVwBqJ4oqgZcxQlaL12uXkmjBcdpWkZxSDLQglm39Q0xlGCpEeP/KP
-	vkcCqHvHS6Skm8Ps2BWxkF8rGJq/pt0y2ibDcnNOAvwEDrpNBJubhraifsDbVKSI
-	MRZdiG3FYKqurnf6VN0yTDEFylcRvxIFV4Q/K7F7SWhbZLj/VdF+FEd5PuOj3IDL
-	r9FzF2N38R96VEiBZ4o1nE1XTpusdWvyFiB3ZxdeZhl41ddBazB3xc4DUgWuBx0B
-	L2DDihOWfhJlgxCL8hVD1crQiEHrvvIIqTTcdISKf1/MBi2MUpHBgU6zwIfaKHgt
-	S1N0hQ==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7qb7dtyn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 10:16:57 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f2373e9b4so1180194385a.1
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 02:16:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796033817; x=1796638617; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=28AlvJ+JLrGqMnmUXQ5Z0ZtiNehSe8S3wGMs7nfdQr8=;
-        b=TkU2qPuQ5Xw7JNhT+RM/NfhEmOJEbbew2vp/uJjac6t02dC7l94IBURwugNRBRcyn4
-         PJ4hfjxOaBUIanbWlcHYrJJ7TstDB8ahZIOs6kx5JNyu49wHy2jKHVZ77ROxBoFE6XgZ
-         amWqlCA4+UdSO8/KywwKQK+SGB4kwoxFQvnP680lvE/e7/6v9uz6N12L8SBm7bOgx1Am
-         Q2auOjgmf2f50RDVuZWLsmN1znmGEjZkNsG2jfot+wDW0Bzutvp1L4uIO4wVHPgwaKSo
-         ZmeJb7LpXa+49JEQ45wgTsGmNt9XWyJ57eDV0y6Ep3E4vPhvqhy0CZXJH9n1h3UTZIDG
-         HKZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796033817; x=1796638617;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=28AlvJ+JLrGqMnmUXQ5Z0ZtiNehSe8S3wGMs7nfdQr8=;
-        b=yWRcX98GKdTg/ScfNaoNdGA/JjMonrAar2O9CiSQWu5qJVU2is1j9F588z8h0Geo55
-         MHHsys8jCMrLaIQf1o0mwaXjLLcDxxRmxfcc/xpZnffigRqX3CjQKDmS3mM6TQ+RflIn
-         V6cM21817V3Kv6HO7YgVIIszGZO0gTPc0AEsMJlTyX0HUDpL3PUp1d1HDIwBDdkhNEPM
-         /6p4aS71gBukVWb7u90WLihPas2NuWB4mQE3/pPWmEEFbh3VWoK8zf/J0rN6xskkJciz
-         7ZECSilOAweygcV4hyLgF4nAm2t3yDyy9K35DOJFpFMDaGnEjVjjqhhKCjhbTK4D+pru
-         oaow==
-X-Forwarded-Encrypted: i=1; AL+hErHMBoI1PdKl0JaAcBHP8Jl1QRmkzSlFR2X1DiKVDkWRejwfTIG4Ak2eBb8rNVkHL/Q6+4/5qCLR92O6@vger.kernel.org
-X-Gm-Message-State: APuU4Z/dqMOv8PNvJkQHGaZzAOiAwln3Hi2sHH4rSNFYtsdQR2pYVeqt
-	dS+3fZumQPOM0B0nW/dqgPFXyuRypu3JBwqhPqFxxJ/G0X37BhNs0eAjz7WHin9SQvfImcXqyAg
-	M9uVmkHmcHi4ckgvjy0N47eCXTnGM/GPELe2zCEs8BQfcD859j26Q8zp80AoCLBQP
-X-Gm-Gg: AZFdTZcj0UmT5Q9U4N/NoTKajEg0MgfddnosOBNnHCtBoo3aaGIE88qromXlVDN6cUj
-	IeBMy3UeAXgOoKfpZqIEz7enjKjjuyr+Ea5XZ4Vu0RnAwQJdIBZjK6XwQVozS+pSy1v038qnXgc
-	EE36en/zcSSB56cR3yvgve4GVNN/PgPtFabsd6mmra/CrGRRwIPClangqOcjlasvg09nL5q7N+F
-	+c+L6HulxsxuUqkgxqQb9UbHpmbfXgcWPZFFEWdJfyBoqLAQGklfaX3rnHu1+5iS9B+dW3FIUbd
-	oIQzArAirTaVOPN6ka78+G9qUfSlOYfAsOUEvRgT/6O+LzNMHPiTqee1uxogpcmGWS8/p2kuJy2
-	NBXkWF+Eaxg8w24LzBIrC8b6EY2BLeQcBGcuRlMy09agUxsm6kzAp99Zl+2rXuoCWu/m51ujkGA
-	CGX+vWFwj3xp5g8b/3aHVHpeeL9WwMYULBa+7BfCjyNkmdu8zgn/2WAizyxPxcHg==
-X-Received: by 2002:a05:620a:480b:b0:949:3017:1f91 with SMTP id af79cd13be357-949bab23b74mr5799394685a.48.1796033816623;
-        Mon, 30 Nov 2026 02:16:56 -0800 (PST)
-X-Received: by 2002:a05:620a:480b:b0:949:3017:1f91 with SMTP id af79cd13be357-949bab23b74mr5799390685a.48.1796033816077;
-        Mon, 30 Nov 2026 02:16:56 -0800 (PST)
-Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865a2sm960347215e9.3.2026.11.30.02.16.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:16:55 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-To: Bartosz Golaszewski <brgl@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        phone-devel@vger.kernel.org,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v5 0/2] pinctrl: qcom: Add the Molokai TLMM
-Date: Mon, 30 Nov 2026 11:16:53 +0100
-Message-ID: <179603381041.18475.9152826261752552037.b4-ty@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261126-molokai-tlmm-v5-0-ada44435bdd3@yahoo.com>
-References: <20261126-molokai-tlmm-v5-0-ada44435bdd3@yahoo.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2RXnNIu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A2031F0089A;
+	Mon, 30 Nov 2026 10:18:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796033888;
+	bh=bf60ADg7uDMzuzjr+VMdwXO1yu+g5c0FJomvzeEzZxA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=A2RXnNIuLUh7S1OrUzo+Dvg5pocIty808R0pShodtjhbGM2HVnlRlZTfN9reqN2YK
+	 VymvaXTtCW/nvTQ1Cn+RLzHUQwfYYbDePo/nwOGhDQh1ROmGg8QuppD8zLR5oGObls
+	 Q83gfvpJPPOg8OQTu+vRt3qNuft4/ruRY3sSqsE7tbonmj/Z2EJO9cgZ+1B4w4s+p3
+	 11HaEVFC2zJ9Tuthmpai3eyNfNgGT+iOUkojs4GsWsLaQGbvMyzBVh49xk65woYVfN
+	 W5Ub50qWIhrY33At/Ki7OqTwIcL1ME8ghcBbJnGRN6Oe7B8SocWaAOCJkOxVL1jh1o
+	 g5Gbdu5VUdLKg==
+Message-ID: <sashiko-outbox-240840@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 6/6] usb: gadget: udc: crg: Add core driver and build
+ integration
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Petar Stepanovic" <pstepanovic@axiado.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261130-axiado-ax3000-usb-device-controller-v7-6-f240b1418955@axiado.com>
+References: <20261130-axiado-ax3000-usb-device-controller-v7-0-f240b1418955@axiado.com>
+ <20261130-axiado-ax3000-usb-device-controller-v7-6-f240b1418955@axiado.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 10:18:08 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -130,55 +60,244 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: sTbWOhV_OMMAapyCl7G8CK-5D0d9p6QK
-X-Proofpoint-GUID: sTbWOhV_OMMAapyCl7G8CK-5D0d9p6QK
-X-Authority-Analysis: v=2.4 cv=VaBir1p9 c=1 sm=1 tr=0 ts=6b0d4d19 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=EqrbEwyczv4Pcu1UhXAA:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0MCBTYWx0ZWRfX3k0gGr2B/ErK
- Yr1oxnakn+R04tX7RBIDauD3WCvnvhF/0Tvh6bVQ3/dtMZo42UndO+SwmPyvnA7zg59/Gn5acKk
- ygOh6MMPAg70jWlzEO+gf+QVjOv6B6Y=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0MCBTYWx0ZWRfX7eRa01oVdPlC
- Cr7lDR6eNiEtdyHdy8WAy/o94lyiasjHRdoODcETPq8hymdKhsSW4Phh9o86jt+lCxR6czF0V/A
- /5T3uIdHN/i9qzVAVHMd9/s/vfGSlH1aXEV0BQcDj1ahrfvfOksgWvu+E4WUklh0qOoP3NRCVmU
- Qd59wfasR6aPLDojPMsb8hVyYzEKmS3WEuTo54VwvzelYXMvOuKNTxhVWKuMf6ivQcjBu37+52i
- /Bby0T3nScFUUCen4ouDFaZg6+ETHaACKUPidnEOeMJSk3sjhpRh0ErWHuR5/VFVZgNyhN8uqOk
- OhmmYSpoYvozJQr7dqyPFic+CxUHZq9H8I89g4YF7ILOjfH5MtexKVFWpkObhNjgnhDq2sxyc4+
- sCUjl+EaoWEMw7GDELHxF0kusqQQfmhmlEaCQgF7a3jaYzYPuKkMIYsR/GFWFfVqiZlFX5PIgt5
- 9NmS4bnoyFKnVfJV4gA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 priorityscore=1501 suspectscore=0
- bulkscore=0 phishscore=0 malwarescore=0 adultscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300040
 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] usb: gadget: udc: crg: lost sys_err disconnect in
+  crg_udc_recover_endpoints()
+- [Medium] usb: gadget: udc: crg: stale usb_ep.enabled in
+  crg_udc_suspend() after recovery
+- [Medium] usb: gadget: udc: crg: lost disconnect after failed
+  crg_udc_recover_link()
+- [Medium] usb: gadget: udc: crg: stale suspend_complete in
+  crg_udc_resume() stop path
+--
 
-On Thu, 26 Nov 2026 22:21:56 +0530, Venkat Yadlapati wrote:
-> Molokai (SM8845) is a Qualcomm SoC derived from Kaanapali (SM8850), found
-> for example in the Motorola Signature. Its TLMM has the Kaanapali register
-> layout, but 205 GPIOs instead of 217, the Kaanapali pin functions on only
-> 29 pins and a GPIO to PDC wakeup map with no entry in common. With the
-> Kaanapali tables a wake-capable GPIO interrupt is routed to the wrong PDC
-> input and never fires, so this adds a binding and a driver of its own.
-> 
-> [...]
+commit 77e0293ca43dcccddf4befcaabeb5cdfcd607a9d
+Author: Petar Stepanovic <pstepanovic@axiado.com>
 
-Applied, thanks!
+usb: gadget: udc: crg: Add core driver and build integration
 
-[1/2] dt-bindings: pinctrl: qcom: Add Molokai TLMM
-      https://git.kernel.org/brgl/c/80320cc78e49d7d718960d0ae150fb7104c92612
-[2/2] pinctrl: qcom: Add Molokai TLMM driver
-      https://git.kernel.org/brgl/c/9a8c5283696715329c3397cfc7902b109fa2cc26
+This commit adds the core platform driver, controller reset and recovery
+handling, power management callbacks, and Kconfig/Makefile integration for
+the Axiado AX3000/AX3005 USB Device Controller.
 
-Best regards,
--- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> diff --git a/drivers/usb/gadget/udc/crg/crg-udc-core.c b/drivers/usb/gadg=
+et/udc/crg/crg-udc-core.c
+> new file mode 100644
+> index 0000000000000..9177f5532db71
+> --- /dev/null
+> +++ b/drivers/usb/gadget/udc/crg/crg-udc-core.c
+
+[ ... ]
+
+> +static int crg_udc_suspend(struct device *dev)
+> +{
+> +	struct crg_gadget_dev *crg_udc =3D dev_get_drvdata(dev);
+> +	unsigned long flags;
+> +	bool notify_disconnect;
+> +	int i, ret;
+
+[ ... ]
+
+> +	/*
+> +	 * Return requests before disconnect callbacks can free them. Keep
+> +	 * usb_ep.enabled visible until the function drivers disable their
+> +	 * endpoints. A failed halt leaves DMA mappings in quarantine.
+> +	 */
+> +	notify_disconnect =3D crg_udc->connected || crg_udc->bus_reset_pending;
+> +	crg_udc->connected =3D false;
+> +	crg_udc->bus_reset_pending =3D false;
+> +	/* Use completed recovery or leave a pending reset to the worker. */
+> +	ret =3D crg_udc->suspend_recovery_result;
+> +	if (ret =3D=3D -EINPROGRESS || (ret && !crg_udc->external_reset_pending=
+))
+> +		ret =3D crg_udc_recover(crg_udc, &flags, notify_disconnect);
+> +	/* Endpoint disable can start a giveback while reset drops udc_lock. */
+> +	wait_event_lock_irq(crg_udc->teardown_wait,
+> +			    !crg_udc->gadget_callbacks_active, crg_udc->udc_lock);
+> +	if (notify_disconnect && !crg_udc->gadget_stopping &&
+> +	    !crg_udc->shutting_down)
+> +		crg_udc_notify_disconnect(crg_udc, &flags);
+> +
+> +	/* Disconnect drops udc_lock and may race with gadget teardown. */
+> +	if (crg_udc->gadget_stopping || crg_udc->shutting_down) {
+> +		ret =3D ret ?: -EBUSY;
+> +		goto failed;
+> +	}
+> +	if (notify_disconnect)
+> +		for (i =3D 2; i < CRG_NUM_EP_CX; i++)
+> +			crg_udc_ep_clear_enabled(&crg_udc->udc_ep[i]);
+
+[Severity: Medium]
+Can this leave usb_ep.enabled set on data endpoints after crg_udc_suspend()
+when notify_disconnect is false?
+
+While crg_udc_suspend() waits on teardown_wait for gadget_callbacks_active
+to drain, an in-flight disconnect or completion callback that hits a
+register poll timeout in crg_udc_ep_disable() calls
+crg_udc_recover_endpoints().  Because crg_udc->suspended is already true,
+crg_udc_recover_endpoints() calls crg_udc_recover(crg_udc, flags, true),
+which resets all data endpoints to EP_STATE_DISABLED with ep->desc =3D NULL
+while preserving usb_ep.enabled =3D true, and records
+suspend_recovery_result =3D 0.
+
+When that callback finishes with connected and bus_reset_pending already
+false, notify_disconnect is false and suspend_recovery_result is 0, so
+crg_udc_suspend() skips both crg_udc_recover(..., false) and the
+crg_udc_ep_clear_enabled() loop.  Any endpoint not explicitly disabled by
+that callback stays marked enabled in the gadget core while disabled in the
+driver, causing later usb_ep_enable() calls to fail with -EBUSY.
+
+[ ... ]
+
+> +static int crg_udc_resume(struct device *dev)
+> +{
+> +	struct crg_gadget_dev *crg_udc =3D dev_get_drvdata(dev);
+> +	int ret =3D 0;
+> +
+> +	spin_lock_irq(&crg_udc->udc_lock);
+> +	/* A gadget stopped while suspended deferred its hardware cleanup. */
+> +	if (crg_udc->suspend_complete && crg_udc->gadget_stopping &&
+> +	    !crg_udc->controller_recovering && !crg_udc->shutting_down &&
+> +	    crg_udc->hw_dma_armed)
+> +		ret =3D crg_udc_finish_gadget_stop(crg_udc);
+> +
+> +	crg_udc->suspend_complete =3D false;
+> +	crg_udc->suspended =3D false;
+
+[Severity: Medium]
+Does leaving suspend_complete set across crg_udc_finish_gadget_stop() allow
+a concurrent crg_udc_stop_gadget() to return before hardware DMA is
+quiesced?
+
+CPU0                              CPU1
+crg_udc_resume()
+  crg_udc_finish_gadget_stop()
+    crg_udc_recovery_begin()
+    spin_unlock_irq(&udc_lock)
+    crg_udc_quiesce_hw()
+                                  crg_udc_stop_gadget()
+                                    if (crg_udc->suspend_complete)
+                                      goto stopped_suspended;
+                                    return 0;  <-- DMA still active
+
+If the gadget was stopped while suspended (for example via pullup(0) at the
+start of gadget_unbind_driver()), crg_udc_stop_gadget() deferred hardware
+quiescing to crg_udc_resume().  Because crg_udc_stop_gadget() checks
+suspend_complete before waiting on teardown_wait for
+!controller_recovering, a second crg_udc_stop_gadget() call during unbind
+returns while crg_udc_quiesce_hw() is still running, and a subsequent
+start or pullup(1) can observe controller_recovering or suspended still set
+and fail with -EBUSY or -ESHUTDOWN.
+
+Clearing suspend_complete and suspended before calling
+crg_udc_finish_gadget_stop() would force concurrent callers to wait for the
+quiesce to finish.
+
+[ ... ]
+
+> +/* Called with udc_lock held for recovery of a live USB session. */
+> +int crg_udc_recover_link(struct crg_gadget_dev *crg_udc, unsigned long *=
+flags,
+> +			 bool notify_reset)
+> +{
+> +	int ret;
+> +
+> +	if (crg_udc->controller_recovering || crg_udc->shutting_down ||
+> +	    crg_udc->gadget_stopping || crg_udc->suspended ||
+> +	    crg_udc->hw_reset_asserted)
+> +		return -EBUSY;
+> +
+> +	notify_reset =3D notify_reset && crg_udc->async_callbacks &&
+> +		       crg_udc->gadget_driver && !crg_udc->reset_callback_active;
+> +	crg_udc->connected =3D false;
+> +	crg_udc->gadget.speed =3D USB_SPEED_UNKNOWN;
+> +	ret =3D crg_udc_recover(crg_udc, flags, notify_reset);
+> +
+> +	if (crg_udc->shutting_down || crg_udc->gadget_stopping)
+> +		return ret;
+> +
+> +	if (ret) {
+> +		dev_err(crg_udc->dev, "link recovery failed: %d\n", ret);
+> +		if (crg_udc->external_reset_pending)
+> +			crg_udc->bus_reset_pending =3D notify_reset;
+> +		return ret;
+> +	}
+> +
+> +	return crg_udc_restart_link(crg_udc, notify_reset);
+> +}
+
+[Severity: Medium]
+Can a failed recovery in crg_udc_recover_link() or
+crg_udc_recover_external() drop the pending reset/disconnect notification
+to the gadget driver?
+
+crg_udc_recover_link() clears connected =3D false and crg_udc_reset_session=
+()
+clears bus_reset_pending =3D false while draining endpoint queues with
+preserve_enabled =3D true.  If crg_udc_recover() fails without setting
+external_reset_pending (for example, when the optional rst control is
+absent or post-SWRST initialization fails), or if
+crg_udc_recover_external() later fails and clears bus_reset_pending =3D fal=
+se,
+both connected and bus_reset_pending remain false without notifying the
+gadget driver.  A subsequent crg_udc_suspend() then sees
+notify_disconnect =3D=3D false, clears usb_ep.enabled across all endpoints
+without calling crg_udc_notify_disconnect(), and crg_udc_resume()
+re-enables pullup while the gadget driver still believes its previous
+configuration is active.
+
+> +
+> +/* A full endpoint recovery also invalidates the gadget configuration. */
+> +int crg_udc_recover_endpoints(struct crg_gadget_dev *crg_udc,
+> +			      unsigned long *flags)
+> +{
+> +	bool notify_reset =3D !crg_udc->disconnect_callback_active &&
+> +			    (crg_udc->device_state =3D=3D USB_STATE_CONFIGURED ||
+> +			     crg_udc->bus_reset_pending ||
+> +			     crg_udc->gadget_callbacks_active);
+> +
+> +	if (crg_udc->suspended) {
+> +		bool bus_reset_pending =3D crg_udc->bus_reset_pending;
+> +		int ret;
+> +
+> +		/*
+> +		 * Suspend can be waiting for the callback that called
+> +		 * ep_disable(). Give back its requests synchronously. Keep
+> +		 * pullup and disconnect notification under suspend's control.
+> +		 */
+> +		ret =3D crg_udc_recover(crg_udc, flags, true);
+> +		if (!crg_udc->gadget_stopping && !crg_udc->shutting_down) {
+> +			crg_udc->bus_reset_pending =3D bus_reset_pending;
+> +			/* -EBUSY means another path still owns the controller. */
+> +			if (ret !=3D -EBUSY)
+> +				crg_udc->suspend_recovery_result =3D ret;
+> +		}
+> +		return ret;
+> +	}
+> +
+> +	return crg_udc_recover_link(crg_udc, flags, notify_reset);
+> +}
+
+[Severity: Medium]
+Does calling crg_udc_recover_endpoints() synchronously from
+crg_udc_ep_disable() lose a pending system error disconnect notification?
+
+When CRG_U3DC_STATUS_SYS_ERR arrives while reset_callback_active or
+gadget_callbacks_active is set, crg_udc_handle_system_error() sets
+deferred_system_error =3D true and defers crg_udc_disconnect_link() until t=
+he
+active callback finishes.  If that callback calls crg_udc_ep_disable() and
+the register poll times out because of the system error,
+crg_udc_ep_disable() synchronously calls crg_udc_recover_endpoints() ->
+crg_udc_recover_link() -> crg_udc_recover() -> crg_udc_reset() ->
+crg_udc_reset_session(), which clears deferred_system_error =3D false and
+connected =3D false (and forces notify_reset =3D false when
+reset_callback_active is set).  When the outer callback finishes,
+crg_udc_handle_system_error() and crg_udc_disconnect_link() are never run,
+skipping driver->disconnect().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-axiado-ax3=
+000-usb-device-controller-v7-0-f240b1418955@axiado.com?part=3D6
