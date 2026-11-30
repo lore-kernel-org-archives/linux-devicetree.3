@@ -1,75 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049240;
-	b=NO2y8HSpPuTCzJUlBa8zp6feZC1q2k3N1eA+1hoLDl0JXgybyXchCrzmUSN8R46i5eI1
-	 npYlI76j+J7w7Sp8mfOloFnbIDtPiZNeBw5xjj4pOhTuj6ejizbREkGHeItlTbV5z3Z2H
-	 oim377jEp88pjVd0GRDsMqTm/G7HxFhPN4kEFKBvi4d2P2BruXz7c/U551CuanF1CkEZ1
-	 r40U6xBHfjqjZu4TfVHZMynJ9yf+ygPc42FU43N7oA3v+O55h7nZxpnY9aHFZZNEShNY9
-	 snEF2ztXHRRgvIEQbTWk1TOMktQNidxIaQ5ZAicjFBIj7SeWaDVfhcTAIbRq6XpFoyw==
+	t=1796049438;
+	b=MizF7QZdJCoKZR3/HDiyNKKjqP7NAECMpGk2fwgzq6sN/QbupqOElrHpBe73z6oVpjf1
+	 oEvPcUVxLg3HUS1LGlOQSSLn1EZqCVW/vj2kwzejf3ARGAsUwejv4yLHjbni1F6Yh7vDh
+	 JcLEJfTp4aV4hMDiZZK9QAFRGle6+or2Fnnzz+7fDjxuQ+8UouAJ/qeaQ7PuDtvS/43r1
+	 sYlIzUJg/0FvqDnAMrKj5tP7Q0/88PJs1RIAyIeuM3vPFnE6ttNGUjpfXGYJVASql76v5
+	 JNL6R4/hMqijirdZH69AYqaVl5f6EHCob0W1QmhfJ5boeqloiEknv5W4SaOEL1TTMhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049438;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CQwh4Q/LuyvUbq8DbhTkmOw73N9SFSj90wIb13gLsKY=;
-	b=H8yenM4mCwY+QAgC3e9yIlmPVhLfeuUyNuN80dcpWUDwf4bA72yQvImfX+mU0G+ET6Fa
-	 vtLUrjh0ichhMEPhJotLC9S4Fu1YTZsnJgTVbDrqpz/AgUAbS6jiVD01250MODPFfFllG
-	 xOOoUSuSopmAIR6108q6zMp49fdUPQ/xcLXEXbp/mskdexf647p5IBVNmvvGyOnS6ZfMX
-	 n/aUvJY8y/7sDn1qpuCS2on+ks6E6M1ZDE8yu6hK1PyGq+iKTlHbsCO+zkyhwPfEJcqr3
-	 VhBb28JXvL7RvZlnWkIG+xt51tKLvkSYr2guHfMXNr3ueMBCiH5xa7kt5KLsEASrCyg==
+	bh=rwNQa5shV5bka1sNMgt4RZFU8YpBmzFjjGTa1ct2ZCc=;
+	b=yOc0+tsdhd2Is3sRjoY0aIgWjVlEd2n2GAopEU637kMtrqmBwqf/AbY02+qIjm2NjPhq
+	 ochgeHD8hOioVA0zuOpQQRG2uNltSbSOoWjxf7lluy8SIyxDeJlEsY6Gbbq87tGLc1ZC8
+	 8uh19V6bLattayQ5AYv1bWZ3g+SBp9Jkxhk8uddoC1wr4QTiNzjllqatKy1i/kLcklKsd
+	 pEQJuBwxCvuqcK1esa2RStH0Z0AafPkXNkhjbUAi7CVp0oTM1ou1DgisKdcVQG2Y1zy6F
+	 2BDn9WEyuHqwo5zwr6WjY/GW9UU6tN/v/fginhCiKbYgALXpnl1LPM0EFdBcBOWM1lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B643JXSD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V06P3PlG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F55606A31C;
-	Mon, 30 Nov 2026 14:34:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD16606A695;
+	Mon, 30 Nov 2026 14:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B643JXSD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 703E91F00898;
-	Mon, 30 Nov 2026 14:33:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V06P3PlG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A86F1F0089B;
+	Mon, 30 Nov 2026 14:37:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796049239;
-	bh=CQwh4Q/LuyvUbq8DbhTkmOw73N9SFSj90wIb13gLsKY=;
+	s=k20260515; t=1796049437;
+	bh=rwNQa5shV5bka1sNMgt4RZFU8YpBmzFjjGTa1ct2ZCc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=B643JXSDwfNtsSDAibcgcsC12xpkYYq9HN+CV0I0nMESEIF6apaCuyL2yScbX9FCn
-	 oj08kOktmS8LSGWbNJBJKqKoZ0bi1NWdlgwJe8hbLA02Lz0auKQ/88apmSOlSLw41O
-	 9RInda/kLRP7ie2W8SKMcQu74zk4UeVXEFxQHJ5pBJgDxzhI/NYVGkGdI75OvAgQ7u
-	 L4I5Ntjntx9YqZPsr7OwJCCRz9Juh611H6EUlbb0nif31GYMJzd03GStdn6pXSupsA
-	 +6sGyygfc/C7s/UARXF0TxHrRxK+k6cd6Qop7QUNuO/U+BTTmNa6fYr9tO20KvdLPd
-	 RmBShR4s2VNMg==
-Date: Mon, 30 Nov 2026 08:33:57 -0600
+	b=V06P3PlGnxdeD4ey1CSzS+F0i2KE3gmc0taehBYcpFfXtYxNr5zXlie4++qh1kM+G
+	 LwZGuAxUejMqxhFVlAJTKofgmS8yd+kQ2zqex7UFXwUGjRr2V9LelwkgbrmYzSjKXt
+	 YowG/z2MhanUlhKx+1Qclz5ALbrn/4Forwlb/JWsZZk9alq17HyLHAXqa7lUiloyVr
+	 jvnr0obdQwH3PuQ8E5pBq5kEItRFeCF86L+YDMWwGNsRD4Sep20ES9smoh7tXGKvT2
+	 npqF+c4cnFaMNckiD/k8kekfbS0vIT/ZUwZtEfN7dGnrjFWWHKuSqLMFKY3dN5cjWr
+	 A0EIH5ee1H61w==
+Date: Mon, 30 Nov 2026 08:37:15 -0600
 From: Rob Herring <robh@kernel.org>
-To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Cc: Sean Paul <sean@poorly.run>, Abel Vesa <abelvesa@kernel.org>,
-	linaro-mm-sig@lists.linaro.org,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-arm-msm@vger.kernel.org, Maxime Ripard <mripard@kernel.org>,
-	Simona Vetter <simona@ffwll.ch>, devicetree@vger.kernel.org,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	linux-media@vger.kernel.org, Philipp Stanner <phasta@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	freedreno@lists.freedesktop.org,
-	Bjorn Andersson <andersson@kernel.org>,
-	Mahadevan P <mahap@oss.qualcomm.com>,
-	dri-devel@lists.freedesktop.org,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	David Airlie <airlied@gmail.com>,
+To: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
 	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Flemin Jose <flemin.jose@oss.qualcomm.com>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>
-Subject: Re: [PATCH v3 01/21] dt-bindings: display: msm: Add Qualcomm DCP
-Message-ID: <20261130143357.GA3984011-robh@kernel.org>
-References: <20261126-jshekhar-v3-dcp-v3-0-f1e9d7505039@oss.qualcomm.com>
- <20261126-jshekhar-v3-dcp-v3-1-f1e9d7505039@oss.qualcomm.com>
- <179604700082.3822983.825697126174928116.robh@kernel.org>
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org,
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH v5 02/12] dt-bindings: phy: amlogic: document the Amlogic
+ Meson HDMI TX PHY
+Message-ID: <20261130143715.GA412731-robh@kernel.org>
+References: <20261127-meson-drm-create-hdmitx-phy-v5-0-88c43eb95468@aliel.fr>
+ <20261127-meson-drm-create-hdmitx-phy-v5-2-88c43eb95468@aliel.fr>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -81,31 +75,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179604700082.3822983.825697126174928116.robh@kernel.org>
+In-Reply-To: <20261127-meson-drm-create-hdmitx-phy-v5-2-88c43eb95468@aliel.fr>
 
-On Mon, Nov 30, 2026 at 07:59:07AM -0600, Rob Herring (Arm) wrote:
+On Fri, Nov 27, 2026 at 04:27:03PM +0100, Ronald Claveau wrote:
+> Add a YAML binding for the HDMI TX PHY found on Amlogic Meson SoCs.
+> It covers the GXBB, GXL and G12A variants, which are described by
+> their own compatible strings:
 > 
-> On Thu, 26 Nov 2026 11:59:09 +0530, Jayant Shekhar wrote:
-> > Add a binding for the Qualcomm DCP VirtIO display function.
-> > Document the framebuffer IOMMU context, DCP INTF output graph, DSI host
-> > indices, and connections to the external display chain. Firmware-owned
-> > display resources and internal paths are discovered at runtime.
-> > 
-> > Assisted-by: LLM
-> > Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-> > ---
-> >  .../devicetree/bindings/display/msm/qcom,dcp.yaml  | 159 +++++++++++++++++++++
-> >  1 file changed, 159 insertions(+)
-> > 
+>   - amlogic,meson-gxbb-hdmi-tx-phy
+>   - amlogic,meson-gxl-hdmi-tx-phy
+>   - amlogic,meson-g12a-hdmi-tx-phy
 > 
-> My bot found errors running 'make dt_binding_check' on your patch:
+> The PHY is a child of the HHI system controller.
 > 
-> yamllint warnings/errors:
+> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+> ---
+>  .../bindings/phy/amlogic,meson-hdmi-tx-phy.yaml    | 33 ++++++++++++++++++++++
+>  1 file changed, 33 insertions(+)
 > 
-> dtschema/dtc warnings/errors:
-> Documentation/devicetree/bindings/virtio/qcom,dcp-virtio.example.dtb: virtio@9be8000 (qcom,dcp-virtio): iommu-ranges: [[0,2214592512,0,67108864]] has less than 4 items
-> 	from schema $id: http://devicetree.org/schemas/virtio/qcom,dcp-virtio.yaml
+> diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson-hdmi-tx-phy.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-hdmi-tx-phy.yaml
+> new file mode 100644
+> index 000000000000..c5dd1036c375
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/phy/amlogic,meson-hdmi-tx-phy.yaml
+> @@ -0,0 +1,33 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/phy/amlogic,meson-hdmi-tx-phy.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Amlogic HDMI TX PHY
+> +
+> +maintainers:
+> +  - Ronald Claveau <linux-kernel-dev@aliel.fr>
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - amlogic,meson-gxbb-hdmi-tx-phy
+> +      - amlogic,meson-gxl-hdmi-tx-phy
+> +      - amlogic,meson-g12a-hdmi-tx-phy
+> +
+> +  "#phy-cells":
+> +    const: 0
 
-Looks like you are duplicating an existing binding?
+You have no resources here. Make the parent node the phy provider. You 
+can use a auxillary device if you need a separate driver.
 
 Rob
