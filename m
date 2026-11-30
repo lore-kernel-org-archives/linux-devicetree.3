@@ -1,66 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796082484;
-	b=bSlUvc5JLIxnl3DBYqpNgEBgl8EcuFt0XZ/b4WDJdqHwwryP8L/dai6Ywre4wrXrkotP
-	 xEL3Szgp7b/8XUrh0w7cYETI6xzuv06bElKh6EJLWqxpj4/5TECG27sEj65rBcwr37LTD
-	 9wPxgvsAclZIhkBe34vlcHHr+cTFEfn62hnYf9oNi82BOZVPSi/OCOTsjHQJbqmBkqtbP
-	 VhFt4GDkpbgshNtynXWFHbImW1LaeAL/GNUllUvTSqKk69miEp/x0LRt/b+UhLuj0F9xq
-	 PmO/wfbnm0WcO5TU8a/Kl0InSYG7Zp+GsykmC2kHys+XOILgPatNA79TO8XNu+gKJ2w==
+	b=aodh4V/EwHL0pYbxyAgTmqetucEUAVOV3b51XxNQE2okbthSeFCbyHrJrKBzbAN8rTEM
+	 17TztuG06VfyOGWBHjOXw38vbHKkVvhsnNrx1wR7838xwsN2tT+IH1KcDrt9U8YYKEmjo
+	 WiKXoc8loyCw+FnZDAJF+vexDDCsu63FKkixJsL3yJ/5cJm5vf3c1+z1qbT3ooOK0uDP0
+	 d1z2UeMvoO2FudhI6zrDC2ZLuLYECy8ka2GKG6lDOWwfLDn/1G/h3aCs9esmUbpvLbFKp
+	 CrH5vcnq5UVNisYQd1fejwInjH5I0JUUblpJ+wOWl6AR/2eGqWzE5ArVLLopLjd055g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796082484;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=bIajpiT0Hvtql4Hp/JHI8Hh0uDoKgsh2uvil89ddgfE=;
-	b=WxMvAHBCfgpZgqVTzlipAQgwZMx96GqiuzmWCX8uF4sm2zNdKjkvwXLg/BLhsNj/9wkM
-	 +6Gnc79IFcIGouI+hj45rmuF5dbSTBXSy/2rLoeACGWBq9uvxokgpORdLwKDKWhekqLp1
-	 U0OjT39WVWMdanhS9q2m3WXXRbZd506Bz9k1ueLm7QT8IOu+z23hwpPbiOPJUHiYvn1IC
-	 sp1apfbkwbALp4CagSXwi5zpBRJNt1dpS7fBppbvSaZGCa+JQGAnlU7hNn7wuALwap/FG
-	 ZmnEmkKCkBSQQazG8NXEoFs2147Ahg8wEsiZz8bntRBVB+JS99WNseXiQrCOxf1r6YA==
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=5LzH5NsOGnSuAScwscvIkqgLyl3Xmq5b6xjHl4YnMH0=;
+	b=pkewiK0ooO8AwtVDRF3TMYTs1k42sXGSx8cHM33/pCg3/jnqNmLQH2kPNTFD6Nn3c80E
+	 jtotw1rO/RX6pTaE3yi7giLLJIq2V1vq8HnynXyAXrJfK1Br4OOXa7aAcy+k8nMWuyJay
+	 JFfWrjoBAYaDsUDs/2tfTTtxHGGfRiVN92N/GfUERgWn3CPXnhBd9l4RNmayDLqdWK7D0
+	 VG6D9AUU0JuyW0ls0zeqZTJ1gG1lDGKh0DuxoPPw34aBYsdtJcvlw7ovl0+swfPlZhaGH
+	 /xylj5xp5Rq+jtYbXghxRpZ5BcixnNj81K4IGr02D8ZJyZKMnOtXjy5XWpmHuTea3Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9LJiQHe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41BF5606A325;
-	Mon, 30 Nov 2026 23:48:04 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=e7swjc4G;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B48F606A69F;
+	Mon, 30 Nov 2026 23:48:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B48F606A69F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9LJiQHe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC7D51F000C1;
-	Mon, 30 Nov 2026 23:48:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796082483;
-	bh=bIajpiT0Hvtql4Hp/JHI8Hh0uDoKgsh2uvil89ddgfE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=f9LJiQHezgBO50aCcfFMZdFfNgqmv/jpVvfrSC8I96ZEwY75+ELtzu8pVou4FfE3F
-	 j0lsRhe07fFL6Wg0FvV7lwgUhztHG7/iXgAMWpnL3vhpfpiHN5fBGEDLoX7QvjayDX
-	 887q15AQcLiTAhrg5np4OcbBDsERLP6PXSugUEk6Wi7CcC8fB4sF+QlF66pOyalxJc
-	 7WyrxPZNjKt7yleZy+4iglG8CXbtlr/bdNRGak5G8fE9YP2v+Mx+Ps9kFIEVwp7kUw
-	 g8kz9YN0HJl9NivzhR7axCCkR5rvOSJvZutr3ZIOLkth5c5doAU0FBslJDj1Oi1XVt
-	 jwaGRtEYbP7pA==
-Subject: Re: [PATCH net-next v23 15/15] net: airoha: add phylink support
-From: netdev-bot+sashiko@kernel.org
-To: ansuelsmth@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, willemb@google.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, lorenzo@kernel.org,
- hkallweit1@gmail.com, linux@armlinux.org.uk, maxime.chevallier@bootlin.com,
- p.zabel@pengutronix.de, nathan@kernel.org, ndesaulniers@google.com,
- morbo@google.com, justinstitt@google.com, rmk+kernel@armlinux.org.uk,
- netdev@vger.kernel.org, devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, llvm@lists.linux.dev,
- zhengping.zhang@airoha.com
-Date: Mon, 30 Nov 2026 23:48:01 +0000
-Message-ID: <179608248143.3146.12006385619749340136@kernel.org>
-In-Reply-To: <20261129230558.612526-16-ansuelsmth@gmail.com>
-References: <20261129230558.612526-16-ansuelsmth@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=e7swjc4G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=5LzH5NsOGnSuAScwscvIkqgLyl3Xmq5b6x
+	jHl4YnMH0=; b=e7swjc4GOAKxRAfj4Bn+9AILJWqDoCANYO/T2V9/FzOAooL8Om
+	tOQnyeAF8wRG7VElqtfjrvw5F9Hc8n/xB7iubsxa5HGPhxQpmutdjUVAq8C5kJhc
+	W43/LAEQmTz5gvDx8M34+po8einkfMOsO3gNlByATiK3FEOuuipXOeuas=
+Received: from xuqianhui.ustc.edu.cn (unknown [114.214.184.233])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3azAhCw5r_qkTAQ--.3395S3;
+	Tue, 01 Dec 2026 07:47:49 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	wangweidong.a@awinic.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 1/2] ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant
+Date: Tue,  1 Dec 2026 07:47:44 +0800
+Message-ID: <20261130234745.1063224-2-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130234745.1063224-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261130234745.1063224-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,246 +69,69 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgD3azAhCw5r_qkTAQ--.3395S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7CF4kAF1xCryrCF1UCrWruFg_yoW8Xr4UpF
+	s8Ga1xtFW0qF4xA39aqa48Ca1xZFykGFy5CFy7u3W0qr95JasYvr1DKw1UZr4UuFn7Xa4f
+	GFWvgr95JF4rtF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPGb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
+	02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE
+	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7
+	CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l
+	x2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14
+	v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IY
+	x2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
+	Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIF
+	yTuYvjxUx5EfUUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2sNCfk+7AATsH
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+The AW88461 belongs to the same Awinic amplifier family as the AW88395 but
+is always wired to a reset GPIO and always needs an ACF firmware image, so
+those two properties are made mandatory for this compatible only.  The part
+has no phase-sync input, so awinic,sync-flag is rejected for it.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 1
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+ .../devicetree/bindings/sound/awinic,aw88395.yaml     | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+diff --git a/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml b/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
+index b9abb10..20a74e9 100644
+--- a/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
++++ b/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
+@@ -23,6 +23,7 @@ properties:
+       - awinic,aw88261
+       - awinic,aw88395
+       - awinic,aw88399
++      - awinic,aw88461
+ 
+   reg:
+     maxItems: 1
+@@ -60,6 +61,16 @@ required:
+ 
+ allOf:
+   - $ref: dai-common.yaml#
++  - if:
++      properties:
++        compatible:
++          const: awinic,aw88461
++    then:
++      required:
++        - reset-gpios
++        - firmware-name
++      properties:
++        awinic,sync-flag: false
+   - if:
+       properties:
+         compatible:
 
-- [High] This patch turns three device-tree properties into hard
-  requirements without updating the DT binding or saying so in the…
-- [Medium] The hardware flow-control state does not follow the pause
-  result that phylink negotiates and reports.
-- [Medium] For GDM2/3/4, airoha_setup_phylink() sets mac_capabilities to
-  include MAC_10 | MAC_100 | MAC_1000.
-- [Low] The commit message does not fully describe what the patch does.
-
---
-
-net: airoha: add phylink support
-
-This adds phylink support to every GDM port of the airoha ethernet
-driver. GDM1 uses the internal interface. GDM2/3/4 look up PCS instances
-through pcs-handle. Phylink is connected and started in ndo_open, stopped
-in ndo_stop, GDM4 MBI fragment sizes are programmed on link up, and
-get/set_link_ksettings now go through phylink.
-
-> Add phylink support for each GDM port. For GDM1 add the internal interface
-> mode as the only supported mode. For GDM2/3/4 add the required
-> configuration of the PCS to make the external PHY or attached SFP cage
-> work.
-
-[Severity: Low]
-This isn't a bug, but is this description accurate for this patch?
-
-The MAC driver change does not touch any PCS registers. It only fills
-pcs_interfaces, num_possible_pcs and fill_available_pcs in phylink_config
-so PCS instances can be looked up through pcs-handle. The PCS programming
-itself is in the separate "net: pcs: airoha: add PCS driver for Airoha
-AN7581 SoC" commit.
-
-The message also leaves out the one MAC-side hardware change. On link up,
-GDM4 now writes speed-dependent TX/RX fragment sizes into the SGMII0 or
-SGMII1 field of the new REG_FE_GDM4_TMBI_FRAG and REG_FE_GDM4_RMBI_FRAG
-registers, protected by a new per-port link_lock mutex.
-
-The "Nothing to do in MAC, everything is handled in PCS" comments on
-airoha_mac_config() and airoha_mac_link_down() are also misleading,
-because airoha_mac_link_up() does program FE state for GDM4.
-
-> diff --git a/drivers/net/ethernet/airoha/airoha_eth.c b/drivers/net/ethernet/airoha/airoha_eth.c
-> index 044ad0302ef35..e41dfad58b258 100644
-> --- a/drivers/net/ethernet/airoha/airoha_eth.c
-> +++ b/drivers/net/ethernet/airoha/airoha_eth.c
-
-[ ... ]
-
-> @@ -3752,6 +3790,155 @@ bool airoha_is_valid_gdm_dev(struct airoha_eth *eth,
->  	return false;
->  }
->  
-> +/* Nothing to do in MAC, everything is handled in PCS */
-> +static void airoha_mac_config(struct phylink_config *config, unsigned int mode,
-> +			      const struct phylink_link_state *state)
-> +{
-> +}
-> +
-> +static void airoha_mac_link_up(struct phylink_config *config, struct phy_device *phy,
-> +			       unsigned int mode, phy_interface_t interface,
-> +			       int speed, int duplex, bool tx_pause, bool rx_pause)
-> +{
-> +	struct airoha_gdm_dev *dev = container_of(config, struct airoha_gdm_dev,
-> +						  phylink_config);
-> +	struct airoha_gdm_port *port = dev->port;
-> +	struct airoha_eth *eth = dev->eth;
-> +	u32 frag_size_tx, frag_size_rx;
-> +
-> +	/* TX/RX frag is configured only for GDM4 */
-> +	if (port->id != AIROHA_GDM4_IDX)
-> +		return;
-
-[Severity: Medium]
-Should tx_pause and rx_pause be applied to the hardware somewhere?
-
-airoha_setup_phylink() advertises MAC_SYM_PAUSE | MAC_ASYM_PAUSE on every
-GDM port. Phylink will negotiate pause and pass the result here, but
-airoha_mac_link_up() never uses it, and airoha_mac_config() and
-airoha_mac_link_down() are empty. GDM_INGRESS_FC_EN_MASK in
-REG_GDM_INGRESS_CFG is never written by the driver either.
-
-The only flow-control programming is in the PCS driver:
-
-drivers/net/pcs/airoha/pcs-airoha-common.c:airoha_pcs_config() {
-    ...
-	regmap_update_bits(maps->pcs_mac, AIROHA_PCS_XFI_MAC_XFI_GIB_CFG,
-			   AIROHA_PCS_XFI_TX_FC_EN | AIROHA_PCS_XFI_RX_FC_EN,
-			   permit_pause_to_mac ?
-				AIROHA_PCS_XFI_TX_FC_EN | AIROHA_PCS_XFI_RX_FC_EN :
-				0);
-    ...
-}
-
-permit_pause_to_mac comes from link_config.pause & MLO_PAUSE_AN, and
-phylink_create() defaults link_config.pause to MLO_PAUSE_AN. No
-.get_pauseparam or .set_pauseparam is routed to phylink, so the user
-cannot change this.
-
-If the link partner advertises no pause, or only asymmetric pause, would
-the XFI MAC still send and honour PAUSE frames in both directions?
-ethtool would then report a different pause state from the one the
-hardware is actually using.
-
-[ ... ]
-
-> +static int airoha_setup_phylink(struct net_device *netdev)
-> +{
-
-[ ... ]
-
-> +	err = of_get_phy_mode(np, &phy_mode);
-> +	if (err) {
-> +		dev_err(&netdev->dev, "incorrect phy-mode\n");
-> +		return err;
-> +	}
-
-[ ... ]
-
-> +	if (port->id == AIROHA_GDM1_IDX) {
-> +		config->mac_capabilities = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
-> +					   MAC_10000FD;
-> +
-> +		__set_bit(PHY_INTERFACE_MODE_INTERNAL,
-> +			  config->supported_interfaces);
-> +	} else {
-> +		config->mac_capabilities = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
-> +					   MAC_10 | MAC_100 | MAC_1000 |
-> +					   MAC_2500FD | MAC_5000FD | MAC_10000FD;
-
-[Severity: Medium]
-Can the hardware actually do half duplex here?
-
-MAC_10, MAC_100 and MAC_1000 include the HD variants, so phylink lets an
-attached SGMII PHY advertise and resolve half duplex. Nothing seems to
-program duplex, though:
-
-- airoha_mac_link_up() ignores its duplex argument
-- airoha_mac_config() is empty
-- airoha_pcs_link_up() in the PCS driver also ignores duplex
-- AIROHA_PCS_HSGMII_AN_DUPLEX_FORCE_MODE is defined but never used
-- the PCS get_state helpers hard-code state->duplex = DUPLEX_FULL
-
-Suppose an external SGMII PHY resolves 10/100/1000 half duplex, for
-example to a hub. Would that leave phylink reporting half duplex while
-the MAC/PCS still runs full duplex, giving a duplex mismatch?
-
-If the datapath is full duplex only, MAC_10FD | MAC_100FD | MAC_1000FD
-may be the right capabilities.
-
-> +
-> +		config->num_possible_pcs = fwnode_phylink_pcs_count(dev_fwnode(config->dev));
-> +		config->fill_available_pcs = airoha_fill_available_pcs;
-> +
-
-[ ... ]
-
-> +		phy_interface_copy(config->pcs_interfaces,
-> +				   config->supported_interfaces);
-> +	}
-> +
-> +	phylink = phylink_create(config, of_fwnode_handle(np),
-> +				 phy_mode, &airoha_phylink_ops);
-> +	if (IS_ERR(phylink))
-> +		return PTR_ERR(phylink);
-
-[Severity: High]
-Does this break probe for device trees that follow the current binding?
-
-phy-mode is now mandatory on every GDM node, because a failing
-of_get_phy_mode() returns an error.
-
-For GDM2/3/4, pcs_interfaces and fill_available_pcs are always set.
-num_possible_pcs comes from fwnode_phylink_pcs_count(), which returns 0
-when there is no pcs-handle or no #pcs-cells. phylink_create() then
-rejects the config:
-
-drivers/net/phy/phylink.c:phylink_create() {
-    ...
-	if (has_pcs_interfaces != has_pcs_callback ||
-	    has_pcs_interfaces != has_pcs_count) {
-		dev_err(config->dev,
-			"phylink: error: pcs_interfaces, num_possible_pcs and fill_available_pcs must be set together\n");
-		return ERR_PTR(-EINVAL);
-	}
-    ...
-}
-
-Errors from fwnode_pcs_get() other than -ENOENT/-ENODEV are also passed
-back up.
-
-airoha_alloc_gdm_device() now ends with "return
-airoha_setup_phylink(netdev)", so the failure travels up this path:
-
-airoha_probe()->airoha_alloc_gdm_port()->airoha_alloc_gdm_device()->
-airoha_setup_phylink()
-
-airoha_probe() then jumps to error_napi_stop and tears down every port,
-including the GDM1 DSA conduit.
-
-Documentation/devicetree/bindings/net/airoha,en7581-eth.yaml still
-requires only reg and compatible for the ethernet@ nodes. Its own example
-(ethernet@1, and ethernet@4 with eth-port children) has no phy-mode,
-pcs-handle or fixed-link. The binding also does not say whether pcs-handle
-goes on the GDM node or on the airoha,eth-port child.
-
-The new PCS provider only matches airoha,an7581-pcs-* compatibles, but
-this MAC driver also binds airoha,an7583-eth. Would AN7583 GDM2/3/4 nodes,
-which probed before this patch, now fail probe for the whole controller?
-
-For GDM1, if phy-mode is "internal" but there is no fixed-link or
-phy-handle, phylink stays in MLO_AN_PHY. phylink_of_phy_connect() in
-airoha_dev_open() then returns -ENODEV, so the conduit can no longer be
-opened. Is fixed-link now required on GDM1 as well?
-
-The in-tree en7581.dtsi gdm1 node already has phy-mode = "internal" and
-fixed-link, so in-tree boards look unaffected.
-
-The commit message only says:
-
-    These needs to be defined in the GDM port node using the pcs-handle
-    property.
-
-It does not say that a missing pcs-handle fails the whole controller, and
-it does not mention the phy-mode or fixed-link requirements.
-
-Could these cases fail only the affected netdev, for example by setting
-the PCS fields only when num_possible_pcs is non-zero? Could the binding
-and commit message also document the new requirements?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129230558.612526-1-ansuelsmth%40gmail.com
