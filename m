@@ -1,69 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049438;
-	b=MizF7QZdJCoKZR3/HDiyNKKjqP7NAECMpGk2fwgzq6sN/QbupqOElrHpBe73z6oVpjf1
-	 oEvPcUVxLg3HUS1LGlOQSSLn1EZqCVW/vj2kwzejf3ARGAsUwejv4yLHjbni1F6Yh7vDh
-	 JcLEJfTp4aV4hMDiZZK9QAFRGle6+or2Fnnzz+7fDjxuQ+8UouAJ/qeaQ7PuDtvS/43r1
-	 sYlIzUJg/0FvqDnAMrKj5tP7Q0/88PJs1RIAyIeuM3vPFnE6ttNGUjpfXGYJVASql76v5
-	 JNL6R4/hMqijirdZH69AYqaVl5f6EHCob0W1QmhfJ5boeqloiEknv5W4SaOEL1TTMhA==
+	t=1796049557;
+	b=gS3NNmcLJ0b4Cb84Tyf0etuwvxTdwg6aQ39Paxed3CZ8fsZHJklcA5gqfIcCCZr3Ub4m
+	 leIf/qIrTG73bs/qQuxtcWDqtMnaFgirmoWX7bx2mR2ni1TDYgQaZtl6XTi1uUQXCOP1D
+	 bdNnGcLggV7ri39hgW+qnDTS3yjBX6U2L3twKNiczeaVd1yJ/3nmM4fD4zDA9km8yEZWW
+	 hDkWfSisLelZeuAbwuBYYDdKecuWvTm2PjW1tcxB5OYNPTj7ayyaLWw3UDo1NN+cAvHEi
+	 HJwJuHn5vqco5jDoJU6N0c5wSTB/mG2QMuBBu56fHLu7LMWpPp/D9gAKwEnnKiBWDUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049438;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rwNQa5shV5bka1sNMgt4RZFU8YpBmzFjjGTa1ct2ZCc=;
-	b=yOc0+tsdhd2Is3sRjoY0aIgWjVlEd2n2GAopEU637kMtrqmBwqf/AbY02+qIjm2NjPhq
-	 ochgeHD8hOioVA0zuOpQQRG2uNltSbSOoWjxf7lluy8SIyxDeJlEsY6Gbbq87tGLc1ZC8
-	 8uh19V6bLattayQ5AYv1bWZ3g+SBp9Jkxhk8uddoC1wr4QTiNzjllqatKy1i/kLcklKsd
-	 pEQJuBwxCvuqcK1esa2RStH0Z0AafPkXNkhjbUAi7CVp0oTM1ou1DgisKdcVQG2Y1zy6F
-	 2BDn9WEyuHqwo5zwr6WjY/GW9UU6tN/v/fginhCiKbYgALXpnl1LPM0EFdBcBOWM1lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049557;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=e04qX1GRztpMuh4rCWtbvB6wYRfODdLcTaDyx4Cv27Q=;
+	b=yUCs4tUEnAXEv1b4v0PQNFE08hFy2kgDFHpGFTXmr16Bg/cgfzSvhktDrIzh1idGTw3O
+	 Pi3v565E90o0inITnTpTl27qu8ggumYQcHntx0Q8O/PHo40YXejA450+yCuhIr0d4478r
+	 m+6NqMZW/Ya5YeW6Xx0J3PWRHXmcfHJVCF+dBC4LX1qAVwbWpoeTQvdtGe3+ezfpwkLCc
+	 w+4tyYFZ8j2IbbpiGNtvWeijpCYGFABkvS8EP85mI7V7mnvhgQQmG8jcFlSFC1x5wzO/s
+	 yZAXuY8wMgY1qfozjcd1u6HiAadxtbNj0s/VFoGvveKExUs6kcu1wg65sqJ7QiRxi4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V06P3PlG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zh+qZj+Z;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD16606A695;
-	Mon, 30 Nov 2026 14:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E11E606A33D;
+	Mon, 30 Nov 2026 14:39:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E11E606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V06P3PlG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A86F1F0089B;
-	Mon, 30 Nov 2026 14:37:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796049437;
-	bh=rwNQa5shV5bka1sNMgt4RZFU8YpBmzFjjGTa1ct2ZCc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=V06P3PlGnxdeD4ey1CSzS+F0i2KE3gmc0taehBYcpFfXtYxNr5zXlie4++qh1kM+G
-	 LwZGuAxUejMqxhFVlAJTKofgmS8yd+kQ2zqex7UFXwUGjRr2V9LelwkgbrmYzSjKXt
-	 YowG/z2MhanUlhKx+1Qclz5ALbrn/4Forwlb/JWsZZk9alq17HyLHAXqa7lUiloyVr
-	 jvnr0obdQwH3PuQ8E5pBq5kEItRFeCF86L+YDMWwGNsRD4Sep20ES9smoh7tXGKvT2
-	 npqF+c4cnFaMNckiD/k8kekfbS0vIT/ZUwZtEfN7dGnrjFWWHKuSqLMFKY3dN5cjWr
-	 A0EIH5ee1H61w==
-Date: Mon, 30 Nov 2026 08:37:15 -0600
-From: Rob Herring <robh@kernel.org>
-To: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zh+qZj+Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796049555; x=1827585555;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=e04qX1GRztpMuh4rCWtbvB6wYRfODdLcTaDyx4Cv27Q=;
+  b=Zh+qZj+ZhHNGgX48wHaaQScoRHAqHXooutfVqHOiAR+WilipWcLQtMGr
+   UWIOeG+KWQOt2W5zQDvhh0wNs5czgLRJXBvee0OX6iW3VwAJtJVTArVWR
+   4wFg9K1tdl9dU0PkphBK3g72j4ddoGLv6PTkr2vMRWl/Q9FrGf8ZYPHoE
+   5pVIawjBezdr7Guhe6Al/A+kZ7C5HlH/z0tn+WF4a5lBugIsIgAjyT3j9
+   AbOpI2PH51X10NswzSXVkQZWL9N9L42p2RWAr8tIDKaOfsPqo/uTb4Z4c
+   ENg+EyUOqebUoRXBLe9H7nY21GaH6M0lV1OzA8gqkvD808nKuTRTjEJjg
+   g==;
+X-CSE-ConnectionGUID: KhcTwl+KS/Wdp5FYin4VHw==
+X-CSE-MsgGUID: yJOKPvdoTYSRE2Q8d1VeAQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4763200"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4763200"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:39:14 -0800
+X-CSE-ConnectionGUID: De8PumGBSqqFg8AQKE2SgA==
+X-CSE-MsgGUID: sZBY2NbrRBaNr5mmNtxAJQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13194349"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa002.fm.intel.com with ESMTP; 30 Nov 2026 06:39:12 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id E251098; Mon, 30 Nov 2026 15:39:10 +0100 (CET)
+Date: Mon, 30 Nov 2026 15:39:10 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org,
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH v5 02/12] dt-bindings: phy: amlogic: document the Amlogic
- Meson HDMI TX PHY
-Message-ID: <20261130143715.GA412731-robh@kernel.org>
-References: <20261127-meson-drm-create-hdmitx-phy-v5-0-88c43eb95468@aliel.fr>
- <20261127-meson-drm-create-hdmitx-phy-v5-2-88c43eb95468@aliel.fr>
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-usb@vger.kernel.org, venkata.valluru@oss.qualcomm.com,
+	Jessica Zhang <jesszhan0024@gmail.com>
+Subject: Re: [PATCH v2 2/2] usb: typec: mux: gpio-sbu: Enable optional vcc
+ supply
+Message-ID: <aw2Kjr8HyTlWoH9X@black.igk.intel.com>
+References: <20261127-eliza_evk_display-v2-0-e4223634aa2c@oss.qualcomm.com>
+ <20261127-eliza_evk_display-v2-2-e4223634aa2c@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,52 +91,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127-meson-drm-create-hdmitx-phy-v5-2-88c43eb95468@aliel.fr>
+In-Reply-To: <20261127-eliza_evk_display-v2-2-e4223634aa2c@oss.qualcomm.com>
 
-On Fri, Nov 27, 2026 at 04:27:03PM +0100, Ronald Claveau wrote:
-> Add a YAML binding for the HDMI TX PHY found on Amlogic Meson SoCs.
-> It covers the GXBB, GXL and G12A variants, which are described by
-> their own compatible strings:
+On Fri, Nov 27, 2026 at 10:53:01AM +0530, Vishnu Saini wrote:
+> Some GPIO-controlled SBU muxes need their supply to be enabled before
+> the AUX path can be switched reliably. One such platform is Qualcomm
+> Eliza EVK, which uses an onsemi FSUSB43L10X mux.
 > 
->   - amlogic,meson-gxbb-hdmi-tx-phy
->   - amlogic,meson-gxl-hdmi-tx-phy
->   - amlogic,meson-g12a-hdmi-tx-phy
+> Enable an optional vcc regulator during probe so boards that describe a
+> vcc-supply can power the mux before registering the Type-C switch and
+> mux devices. Keep existing designs without a vcc-supply property working
+> by treating the missing optional supply as success.
 > 
-> The PHY is a child of the HHI system controller.
+> Return probe errors other than the absent optional supply so deferred
+> probe and regulator failures are still reported.
 > 
-> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+> Signed-off-by: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
+
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+
 > ---
->  .../bindings/phy/amlogic,meson-hdmi-tx-phy.yaml    | 33 ++++++++++++++++++++++
->  1 file changed, 33 insertions(+)
+>  drivers/usb/typec/mux/gpio-sbu-mux.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
 > 
-> diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson-hdmi-tx-phy.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-hdmi-tx-phy.yaml
-> new file mode 100644
-> index 000000000000..c5dd1036c375
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/phy/amlogic,meson-hdmi-tx-phy.yaml
-> @@ -0,0 +1,33 @@
-> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/phy/amlogic,meson-hdmi-tx-phy.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> diff --git a/drivers/usb/typec/mux/gpio-sbu-mux.c b/drivers/usb/typec/mux/gpio-sbu-mux.c
+> index 8a8aa7470df4..7aad3f738a5a 100644
+> --- a/drivers/usb/typec/mux/gpio-sbu-mux.c
+> +++ b/drivers/usb/typec/mux/gpio-sbu-mux.c
+> @@ -8,6 +8,7 @@
+>  #include <linux/mutex.h>
+>  #include <linux/gpio/consumer.h>
+>  #include <linux/platform_device.h>
+> +#include <linux/regulator/consumer.h>
+>  #include <linux/usb/typec_dp.h>
+>  #include <linux/usb/typec_mux.h>
+>  
+> @@ -104,6 +105,7 @@ static int gpio_sbu_mux_probe(struct platform_device *pdev)
+>  	struct typec_mux_desc mux_desc = { };
+>  	struct device *dev = &pdev->dev;
+>  	struct gpio_sbu_mux *sbu_mux;
+> +	int ret;
+>  
+>  	sbu_mux = devm_kzalloc_obj(dev, *sbu_mux);
+>  	if (!sbu_mux)
+> @@ -111,6 +113,10 @@ static int gpio_sbu_mux_probe(struct platform_device *pdev)
+>  
+>  	mutex_init(&sbu_mux->lock);
+>  
+> +	ret = devm_regulator_get_enable_optional(dev, "vcc");
+> +	if (ret && ret != -ENODEV)
+> +		return dev_err_probe(dev, ret, "failed to enable vcc supply\n");
 > +
-> +title: Amlogic HDMI TX PHY
-> +
-> +maintainers:
-> +  - Ronald Claveau <linux-kernel-dev@aliel.fr>
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - amlogic,meson-gxbb-hdmi-tx-phy
-> +      - amlogic,meson-gxl-hdmi-tx-phy
-> +      - amlogic,meson-g12a-hdmi-tx-phy
-> +
-> +  "#phy-cells":
-> +    const: 0
+>  	sbu_mux->enable_gpio = devm_gpiod_get_optional(dev, "enable",
+>  						       GPIOD_OUT_LOW);
+>  	if (IS_ERR(sbu_mux->enable_gpio))
+> 
+> -- 
+> 2.34.1
+> 
 
-You have no resources here. Make the parent node the phy provider. You 
-can use a auxillary device if you need a separate driver.
-
-Rob
+-- 
+heikki
