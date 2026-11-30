@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796038953;
-	b=VEftlR/Wrq2FgtgeDcZAxqEgTPhe0HxLbDAxxujHfuxmPPjNW/NXXy3AQMlCnd3nnKdh
-	 ExO6MsTkz4bh8krQHvoBfuF/VlKUUCt5rfDjYBx+CO/uBLNpgcoGvLYyDxUz5UpF9yQqD
-	 RxgYIXiDMzY7hXUCAJQrGICWCLP6htShsORrQyIITBk75Q4m9xFKXfetGcG1m/O6Cp2a/
-	 IfxN8juQBLGvvTabQ6ca7XrgGnaKu4kisVK24vcuP+06E6GUlQNdH2kEyd34ciyuh40dC
-	 M6+S26FFGe9zB0SsAYK9GJtdH1pbOzSYc0LVxpW8NrITi3b6Hn8Y5BkCpsrD30VUDxg==
+	t=1796038954;
+	b=VdouKbZ6SRZmzWFI9nfsAhvbgPN+14qbmhnCKzL0SUvh7SLulVOWe3JTkYgVQdUoh5PA
+	 2BPHzZKGY/scciH7YqjEGZZgfblM6iflSsBhHsLj9S4W/RaADer1Y2lkhAQzur/07geG+
+	 e15LHG3zc0TLS4JNRAeNN2PFUK4b/lFK1biEA4Ofq9NCTViKNPh4Ou4RWa7Z35oMslAKp
+	 YbdbkidD1RjKfUe+athG10a8/WNirqBoAC9PKPOYCM78O/SMz6vdQZaAjPKL/Cm2I18Kd
+	 J5wdxTKLoJPQms2qnRd5tvEQFDznsI2ZHid+670YN7MKLK2xSfJaHRkzLNKE/Fgwt7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796038953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038954;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ylv1Fvx2rAQUe3/62Br5C8TWRRtZnMgoo/McJEAERG4=;
-	b=0UNmveGpkcCmU89xyRDm/f6ZnNcPyBV07c3X92710vOlUggxojwQkkh6zuB5DcA7GNwW
-	 +ejvfoc8C8/w/qvEw2dF9UZCIJuqtd8rt4Zp1CZV9QbwXG2wj6QVsWPg8xSL6KeYNd6FB
-	 Iz8jcBMuuteb6tALqcGlekgVahL4YKfeIJzwuem55wz/1PwV1l0rVoKl41M52PsZnY2bs
-	 mzfUbsHp/KfiukS4c8UWqJTLnW4q1vPnTllrd6tR+PKrs39CgE5NnISZeyN0pZnXij+/o
-	 kZdxV5KgO1AeaWj64Bw47eCwetp8ZJhNHCCWKWCRCOI6v/p2uxiOCtq0ZdNZiDqzkgw==
+	bh=QFIStcsP7f/KiObi46QK0YUyJR9QjJrdXMKBTjSmqao=;
+	b=QFDc3yOoLgs0n/I60utzkOLmT9f9t1MlsZyzalE/4ikjI9nRQUr/daBjI6s8pjfvUOcF
+	 XdZl6UxhTpELBJnACGCZLEr2LTl77gm3f27mIgjzHKwdO2OxrV9FGMuwr24NbsVDtmmdJ
+	 vT5Ao0bk0huuCkXhyEvXd9w3JOa9PJUPlKeIJhaGBWtQ+bSgG03RvNlqut6cOxiwnxnUE
+	 Iu/abevYnnbJ4UmblNyttgszWicak2MBBvN9Isb0LTlSdvIEghq4us/JrzHWZDTcy3kF0
+	 LnGFprVS4CI1rw94NiAjAsCcOWcWiqbgBVmys3fpexRbkVzHUL/+iBMtCN+nUoofZ0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="f2XD/TMo";
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WG4QByEQ;
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B5060A261B
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:42:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7B5060A261B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1C460A261A
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:42:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B1C460A261A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f2XD/TMo
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c4203bbb1e9so1739801466b.3
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 03:42:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WG4QByEQ
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5126505cb3so1376358766b.0
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 03:42:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796038951; x=1796643751; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796038953; x=1796643753; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ylv1Fvx2rAQUe3/62Br5C8TWRRtZnMgoo/McJEAERG4=;
-        b=f2XD/TMoQBpoaZJyn7NnPTpuCw4WnyM9/Dg40TA6+GNtmeeqqvo5dvKinAce79zZS+
-         o8f2XFMo8v56IcJ8YXeOE3MPr7vlWGs4dVDCYtPA+tJeoA7SOG5ROrqPLwC0reFKrPKn
-         nKsXHpV0v6Koj4262RiphU7chI9SUSRVlEysarl6gnFoDCZcUvQKGkStu74baLoAfrqr
-         Cks/Rvb1aDEIrhoeMyKcLJxfZipbFUcw/wwwjZUy0HhJGjjAIjIdUUPqKfrRj1jv/89/
-         C11YlOkuNSAaoYeVbD9H0kk9xyvY4uSSoNDxxqLCVtRfHH3sYRG7fnCmd3NM5zfwREX9
-         i7qg==
+        bh=QFIStcsP7f/KiObi46QK0YUyJR9QjJrdXMKBTjSmqao=;
+        b=WG4QByEQn1Dy4bkP03INmEAQE49QNdpjLA67vV25Qgamav3alP5BZjooxPQP4zoxHx
+         4G6IJCPUQmAZV7OWMJkztQJ+PYNcCH4arQ28OeYO4lmBlMGBXdO7V2eNs+1nZRUK9jmX
+         WYllOxT1vNeuooGOlUzk95swi4R9angWvLsNvusrUnbSX/xyr7mFKj6OMU8DN5Xqi6vE
+         PDeu8vAgYJDPqjGzscGRRl0XPOVwiltrLZh6cUTZ/Fmjgy+h2ml2OQzl8hYKWjmWLece
+         6wk3N9QPeMH9PAljSlH8cYo9E0l+AjLhSXXagR44zo9/426goVU2mjSlPr+4fhjPAOEs
+         dlZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796038951; x=1796643751;
+        d=1e100.net; s=20260707; t=1796038953; x=1796643753;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ylv1Fvx2rAQUe3/62Br5C8TWRRtZnMgoo/McJEAERG4=;
-        b=Bu39M77NHyXh3DrYosIbw4nbRHaNIhIYFFTJyeYSgyck/DrJwrDWm1HUjS7SxUUFOv
-         2HtftN1dm91sFO1wZduNYmlwDfX2/f9S7dCllyxU6c98iNNjHRkiVYA6WZW3n9Ito94O
-         T7f/1V0WbD/Gm7Wm8f/JA5PZj9COopI1z1yUEFAOJEIJ18lAHczDaCBRwHBP5kL/73Pv
-         0DspEzDDpeLIalDuL6OYbsV14Vx1Fb89tPjVn6ZVonEV3zdC06tZXf1EddAzy6jhBT7P
-         RN6obCyB5Vnu9NS8nFhtn6QRIL+PRikkOY+e8kZmEsTerxqK+LzjtdA8ozI/NDOshMwk
-         j9lA==
-X-Forwarded-Encrypted: i=1; AL+hErFZ9Yd+yrboeZcksMB6CHzhFCpin8ofNzhKXZ5XBkwu4Q9Tq6EGjiqQkt+fsSIz4kf0D/OnVhWfS5PH@vger.kernel.org
-X-Gm-Message-State: APuU4Z/p1BDXthOoaObBC+VVrTUpCe95PyghJGdJdwui7WPnTMiOexia
-	+KNhKxEkYov1Sn0V5qeDt/3qwh6/jObsOVVLqPaRhmlTFwf9w9aKCfBl
-X-Gm-Gg: AZFdTZdtm0rXnA8qXrdYT4rkApa72UtJb8uo3ZjJ35363ZyTVkMIyZiT/Ms+EI4gDAh
-	5VrlVeDTdHHe8xV2a/TSY2x9BY0SdFZDRt6pVBu7D2f3sCD86WBkwYeXOrhqXlrMnh0oPOmDsvO
-	acIkQqQZZFTfjJ5vrzTIBzs11zNtLAKCA+vEafUUYHz6tU0B2BtGb9ofmzC03j4EKqG58BCpv07
-	Cv7Fd42VPijdqUmepXjomKwDrU81rRW5AMkv0j1Frv4iLgrroDb/TILHalEKyYRoH+PosShV+I8
-	Tr5s3GcArvD+Wv9dSzpSQRId1eb1r5U0dXdwXGZNHsXQ0ppYPUSc5klkw3f8aJmsajIz/yJenVq
-	uICqNjcQYJZr6BXboJpC4iedtIW9KvM1zlv0PYh8Atz/tDTbLllN+MDTu7bEl9NMI2mme6DN3Ur
-	MAOLYYj4a962iere4Z/01YOCQ5VaWuB0NrTuLIUCr0sceG1OcQ+HGJV412IMR0gHyr7ICgO1NLW
-	wFbviYHk2dA4k2Y1HHb1GeEiRegOibhzP3is+QEalkgC/48qnCgkuxGQ4yUzBGJQN8VihzeSEF2
-	g2Ad7PHUENYt8AZ9cATw1wfe3rITve4dZYf6Q+ulYfZe8uBH3iNrBL7QtyA5bi8iC0U0N8MekBj
-	eoPoxlr6A7g==
-X-Received: by 2002:a17:906:365a:b0:c46:50c6:f737 with SMTP id a640c23a62f3a-c513a88d971mr2121266466b.31.1796038951192;
-        Mon, 30 Nov 2026 03:42:31 -0800 (PST)
+        bh=QFIStcsP7f/KiObi46QK0YUyJR9QjJrdXMKBTjSmqao=;
+        b=VM4d1aUXzPwjqWL5nVNHjEqdQPQSeOVE5iSu1qWcTvqCbcmRIBGMoBUNvGlPFJYADW
+         HTO5LBj9xkQfB3fpz4UykHYRsriIHW2062fRwdhIxJFf5kWMueegavbpCyGaNJzrqdwy
+         sLx1R3z5XHpG22U0q/hFXC58BWlIHhvdSA0Qn9Gu5X/9pKxUnsi2z+dLj5Z1iBX37MSz
+         FA8mWT2gopU2vS0F2Fwn/1fGDGjAlDljjM5+HH8UyTT1bNb7sbs76tDb1Wlu/2Teftt8
+         lVh5LR8aquXiH5M9c2Vbwmmob+gNkqw1QIZuLy6SAOU7vsxVSwm1UYqGR4rjntAb77aL
+         4fuA==
+X-Forwarded-Encrypted: i=1; AL+hErEzBUq3FOXMs9m5MoTSGOhHEtp8d2XV9jFEd9gHX34zDffKZurghc3D7iay733MzowbarV0AOxPMs7a@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rDhhncgsyxwLreU0K6BRUfjOYcYCkoMDo65xPaO7BGWMLQZv6
+	xXPyXmyQ3X+UghwgD4P1IQmvnm8VA93lZNruKVz9NRHWHzxfn/3uDK5u
+X-Gm-Gg: AZFdTZeO7lzICU3ZCjWhgCzmjCoXj891m037Mk1CZmehqDv2tw5pqowm61pz505zoif
+	t0xCflfVwDMZmDa1BV3luf5co9v0N3VWLp9yFNZIWT6VOAoACKp6ufNF2e44d4EZ50qzySNJHnD
+	JlcyneiIzXnBlJVs1UtFAQXKuyAQfPB65Ex/RB4X93G/7QYSrUTTEN7wM48yKp3dwp6rUZLr3cF
+	i9wAO1BqubscXVEY/t6YFzf56m/kQ+WClbImIEm1zXFSkXQQfSwZBwtGAj2NrVFud8lCYT6QH6W
+	MK+TJFZRRHgeLYsiAZ1NVf3yUxSjdJhYRQjAiCGHLX5k1rfrsOPyi34V5VlB9UZ9U9yxzsIWMMt
+	dEIhdroTrW57w9WiqU75eOWMbKRcRK1Z3ooaACnbqdqtiveJAaJVnJBkNyoOqqzsI87de+6Fe26
+	iwPTWcKpgazPWMHbJL0E8z9dOmdM0sWXeH8JT2jBgUhkxUYJVX+eEqkZJc4jq7vJ6nJgs09QooE
+	OeiUMX3kPKWBJRqSDhBnf/8t7CroipOfDN74oouwKyuO6rU9lbiEzgTBaJ2xpvqISewaZOYqsml
+	QttaqW1e9M7T3M1CXchL5cjJ/6ioc0EL750+LGvT4zTXBebFpY+D3jhZT4Ap1tU1U4H+aeLGZj/
+	a5X9iWC10AQ==
+X-Received: by 2002:a17:906:d7a5:b0:c51:249f:7250 with SMTP id a640c23a62f3a-c513ac66e13mr1962402566b.39.1796038952620;
+        Mon, 30 Nov 2026 03:42:32 -0800 (PST)
 Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc73d3sm1139733466b.64.2026.11.30.03.42.29
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc73d3sm1139733466b.64.2026.11.30.03.42.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:42:30 -0800 (PST)
+        Mon, 30 Nov 2026 03:42:32 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Maxime Ripard <mripard@kernel.org>,
@@ -98,9 +98,9 @@ Cc: dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v9 10/13] dt-bindings: display: tegra: Document nvidia,contiguous-rgb-pins property
-Date: Mon, 30 Nov 2026 13:41:51 +0200
-Message-ID: <20261130114155.72920-11-clamor95@gmail.com>
+Subject: [PATCH v9 11/13] drm/tegra: rgb: Parameterize configuration based on bus flags and DT property
+Date: Mon, 30 Nov 2026 13:41:52 +0200
+Message-ID: <20261130114155.72920-12-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130114155.72920-1-clamor95@gmail.com>
 References: <20261130114155.72920-1-clamor95@gmail.com>
@@ -115,37 +115,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Document nvidia,contiguous-rgb-pins, which describes the type of panel
-wiring used for RGB.
+Parameterize configuration based on bus flags passed from the bridge or
+panel. The supported flags now include pixel clock polarity and display
+enable (DE) polarity. In addition, the panel wiring type is adjustable
+via a Device Tree property.
 
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- .../bindings/display/tegra/nvidia,tegra20-dc.yaml    | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/gpu/drm/tegra/rgb.c | 43 +++++++++++++++++++++++++++++++++----
+ 1 file changed, 39 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
-index 69be95afd5627..4d14fae3d606a 100644
---- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
-+++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
-@@ -127,6 +127,18 @@ allOf:
-               $ref: /schemas/types.yaml#/definitions/phandle
-               description: phandle of a display panel
+diff --git a/drivers/gpu/drm/tegra/rgb.c b/drivers/gpu/drm/tegra/rgb.c
+index d48d498068ac8..c311f4e2c44bb 100644
+--- a/drivers/gpu/drm/tegra/rgb.c
++++ b/drivers/gpu/drm/tegra/rgb.c
+@@ -5,6 +5,7 @@
+  */
  
-+            nvidia,contiguous-rgb-pins:
-+              type: boolean
-+              description: |
-+                Type of panel wiring used on the board.
+ #include <linux/clk.h>
++#include <linux/media-bus-format.h>
+ #include <linux/of.h>
+ 
+ #include <drm/drm_atomic_helper.h>
+@@ -24,6 +25,8 @@ struct tegra_rgb {
+ 	struct clk *pll_d2_out0;
+ 	struct clk *clk_parent;
+ 	struct clk *clk;
 +
-+                Default is MSB, which corresponds to:
-+                LD[23:0] = {R[1:0], G[1:0], B[1:0],
-+                            R[7:2], G[7:2], B[7:2]}
++	bool has_contiguous_rgb_pins;
+ };
+ 
+ static inline struct tegra_rgb *to_rgb(struct tegra_output *output)
+@@ -106,6 +109,7 @@ static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
+ 	struct tegra_output *output = encoder_to_output(encoder);
+ 	struct tegra_rgb *rgb = to_rgb(output);
+ 	struct drm_connector_state *conn_state;
++	struct drm_bridge_state *bridge_state;
+ 	struct drm_crtc_state *crtc_state;
+ 	struct drm_connector *connector;
+ 	struct drm_display_mode *mode;
+@@ -117,12 +121,20 @@ static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
+ 	crtc_state = drm_atomic_get_new_crtc_state(state, conn_state->crtc);
+ 	mode = &crtc_state->adjusted_mode;
+ 
++	/* Get but flags from the bridge state. */
++	bridge_state = drm_atomic_get_new_bridge_state(state, output->bridge);
++	if (bridge_state)
++		bus_flags = bridge_state->input_bus_cfg.flags;
++	else
++		bus_flags = DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
++			    DRM_BUS_FLAG_DE_HIGH;
 +
-+                If the property is set, corresponds to LSB:
-+                LD[23:0] = {R[7:0], G[7:0], B[7:0]}
+ 	tegra_dc_write_regs(rgb->dc, rgb_enable, ARRAY_SIZE(rgb_enable));
+ 
+ 	value = DE_SELECT_ACTIVE | DE_CONTROL_NORMAL;
+ 	tegra_dc_writel(rgb->dc, value, DC_DISP_DATA_ENABLE_OPTIONS);
+ 
+-	/* configure H- and V-sync signal polarities */
++	/* configure H- and V-sync and pixel clock signal polarities */
+ 	value = tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(1));
+ 
+ 	if (mode->flags & DRM_MODE_FLAG_NHSYNC)
+@@ -135,11 +147,31 @@ static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
+ 	else
+ 		value &= ~LVS_OUTPUT_POLARITY_LOW;
+ 
++	if (bus_flags & DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE)
++		value |= PIN_POS(PIN_LSC0);
++	else
++		value &= ~PIN_POS(PIN_LSC0);
 +
-   - if:
-       properties:
-         compatible:
+ 	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(1));
+ 
+-	/* XXX: parameterize? */
+-	value = DISP_DATA_FORMAT_DF1P1C | DISP_ALIGNMENT_MSB |
+-		DISP_ORDER_RED_BLUE;
++	/* configure DE signal polarities */
++	value = tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(3));
++
++	if (bus_flags & DRM_BUS_FLAG_DE_LOW)
++		value |= PIN_POS(PIN_LSPI);
++	else
++		value &= ~PIN_POS(PIN_LSPI);
++
++	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(3));
++
++	/* configure DATA order and alignment */
++	value = DISP_DATA_FORMAT_DF1P1C | DISP_ORDER_RED_BLUE;
++
++	if (rgb->has_contiguous_rgb_pins)
++		value |= DISP_ALIGNMENT_LSB;
++	else
++		value &= ~DISP_ALIGNMENT_LSB;
++
+ 	tegra_dc_writel(rgb->dc, value, DC_DISP_DISP_INTERFACE_CONTROL);
+ 
+ 	tegra_dc_commit(rgb->dc);
+@@ -287,6 +319,9 @@ int tegra_dc_rgb_probe(struct tegra_dc *dc)
+ 		}
+ 	}
+ 
++	if (of_property_read_bool(np, "nvidia,contiguous-rgb-pins"))
++		rgb->has_contiguous_rgb_pins = true;
++
+ 	dc->rgb = &rgb->output;
+ 
+ 	return 0;
 -- 
 2.53.0
 
