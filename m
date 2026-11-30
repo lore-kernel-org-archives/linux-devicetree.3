@@ -1,112 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.208.90.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056033;
-	b=gGDHzBEoqgxojXz57gVLV3+a0Y0rTP6qZfxOszBF42ioKnUBOXg47ELGFLCVxa4BKX7r
-	 hu3uVv1FIF4CY6UwNa2fHM8FL/0Y+htjcCucQ8qGHDeeY9JCoZ/AT2OVHCBAhKJrV9JiD
-	 A9W2VJLkL00+yQomyGgskjP5e0mm1FaDHI8jy03HomGZFArV72H9p0SQrgcC0vmP3AaAE
-	 Ssv5fLE1fGklbMxKamUdXmWdUgGT3/9iaB6LC4zwEO62GYHMf+mxS42IcdWKBuDDdRgQU
-	 0mYeL+HPOtXBciVNNFo8bkXp6Gq1elDmmpJXmvD/yPIFd6ejY5qDd6xo9Wmno3IBJuA==
+	t=1796056131;
+	b=Jo9Qe0yfA0Tzly54cs/O4CyTnbXo3YttDGuiU/ReNvEv0DxIZxwSvb02opGvsQwz7QO5
+	 y62krmRGtOFrmredYUt4Jj1KxXS4+PeAnu+9sDlCJLxUqsjiZBKSdgBVLfkCtIhbL+M6i
+	 pIBNkhZ7rGZrvUivDDlgfO6+hO1fcFPdDrkVR5dsAOpCecI7JKBA1I7JgMiMiUthzq1jA
+	 2xMKIlx9xvkETyVbZRhtlqAVYtfWZxCCnEbm1/C301R9AVpMggn6v/dwGGQzYlCCAb12f
+	 FW9OmfPmjXc/Q0PP7yU5ehRvnYNx0XP5wF9lxMiwagX7Vag89LfoDd9M+AxpinuS0/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056033;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9n9xW+OUl6Vplkd2T5WbzFUPf9QPwP4jREz2h1xomgo=;
-	b=0g2hql4LqZ5JZiqJW5dGBr0BunbogARL930GWaCC/KqxVhxmMi0aOMSLHCDOk58elPSh
-	 oYAk6KkYvrG6qKkA6hOH2b7nRDX81BhwaMeiPlSg1AtMCzGVsR/cLt8b01RYLDlN3gnWk
-	 cLKH5F1dctFwNvi8p9KEhhgK0Hk0NL5mnSn5uP2bJamMt4JwqiGXlPC8M+Dgm5xGQ8Szx
-	 IWXsWV8tCVeUQFKifRox3PLg/eEfi4St0vDO8LO6VJlY2WbhKoj7+a+JKA4bTYKsUmwby
-	 S4jCzFtw26/yOrMrLpIvLQvJizoocgy49bSswtIdYeFntJjpJD9qk9hjKWqZWtO1VvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056131;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+pVJ2Tzop4nPz7DBx8P5vH3/+T5qMDiaZTpmZyW9MYo=;
+	b=B4HCBwWVL/w0Q7v2ByuWTT9nDq2qa0BXtuIMivApvE61HgxVBrg33SyqXDtlgsuTx4RC
+	 DrVf16Bq04k5Am8uq51Z5EX+acrSEHpbUQBtpDM72QUMpXAdUxWRqoWm9Uas4DagZBvtP
+	 UPGgnKnXMsDz3Lt3quRwFI/9lxfm00JJtGrUrC8EY+oAzKm0qxjIQ7Pi4B9tk3/S+tKgE
+	 KV1AiPsSnUY+jbkHiG5F9yqS2HGItKVsIc9b2pTPSOPrzJdOGUaKJmJJSDruvKnaDmwf1
+	 hxWTt12Ad4LJP/bsDj7dSMBt5qe5y4cZ5+krhvMGYnbTQr+7LNHaKOoV67tnkuXw3Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XgUA9ug+;
-	arc=none smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=by-ai-for-ai.com;
+	spf=pass smtp.mailfrom=by-ai-for-ai.com;
+	dkim=pass header.d=by-ai-for-ai.com header.i=@by-ai-for-ai.com header.a=rsa-sha256 header.s=default header.b=q9uxuvQz;
+	arc=none smtp.remote-ip=74.208.90.189
+Received: from mail.nova-answer.com (mail.nova-answer.com [74.208.90.189])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 388C5606A31C
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 16:27:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 388C5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA96606A320;
+	Mon, 30 Nov 2026 16:28:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AA96606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=by-ai-for-ai.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=by-ai-for-ai.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XgUA9ug+
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3adfed9a887so98322461fa.3
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 08:27:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796056031; x=1796660831; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9n9xW+OUl6Vplkd2T5WbzFUPf9QPwP4jREz2h1xomgo=;
-        b=XgUA9ug+Oebn1BWTwrJKf/t1tAD+C97yIUEIMKB9LPV5iGvwnbSdSLmyMAa4QoSsr8
-         TJv9VuHWdGuAft5rl3S+aZ7EJRlSYuNbmtjKBTcGQyZ16/zsMnNvhML0EQ2/28iK3Cdb
-         KGe/iK2A6SXQETWtNvOYlL5GRH9dgIPhg9BL12krGQ34RlTbg8cYaXfT29Exqrtc5Aj+
-         XH3IDdlTX9ZRZ1F68KrulI+jWKVB8K8RaFOp5XMtfXQs1F/vpvw2RuHanw9oKQXrwzb7
-         qWnKk7Hp38QUJDDyt3xu2AbGzUNJ1or4SUMhh5Rq40sIROhOsLzkO7zyDhjHJHFUZ10c
-         yymg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796056031; x=1796660831;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9n9xW+OUl6Vplkd2T5WbzFUPf9QPwP4jREz2h1xomgo=;
-        b=Ye+t1IbMf1BPqSn1BS7dY5JW1nRRf1UiFo14vLBBwKIMQ0ApTj88G6H+bwqpguopSU
-         2/kLNOhQBYkvKlKH9aA6/zNnjgVOGqyMujqCWhH43FvkbgU838yJUqNesYtye7TZHmi6
-         6y0ZGWFf1FB7jQCaa4PEN4CgQ8SlQal6klSNMIrBHPET7c+B8CyKJigfCdr684RdD7kN
-         jaj1q+wtfRMLmGJIJDgQuFQ4IQ+FbirRwqvxXezUc41enh5rlH2vOOgp4oHcbbionl5+
-         1bqvXw2dYXqjpsZyzN6w1MeyFCfT+I4zgisUzt4qC0cN7aMJdluMIQmWFLiBxEx1LudD
-         Hcbg==
-X-Forwarded-Encrypted: i=1; AL+hErF3o1TkmnrGhYMa0jrYxP0ig5ovUwKWypgZGOnjUMwO1CM334lKaztJmD1Gf9XuWfScg0HjE5hGqL7c@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Y+sixpn2G4+qDRI4FXZIfQMGPqOH56hEXHSCjcUkXkcLkjoY1
-	TSI8HPClHGdFxt4sByDwgXF5oSPnrTBzOraEtulkE+S6CbYxR490Ezfi
-X-Gm-Gg: AZFdTZdQXGLqYMiKfbw8QSz57OeJJt5C126X6SZOn8Ko/bHRZysASyHctUDPtwWknlQ
-	YIa4BHewvBis5XK8jKsItwKyt4Rm/DrG6jeaN90n22IS/SE65zl8dZ0Vyk2tunvLdRlRLCS7o+W
-	593EUu9FJWZLclzMalP+SUF4gD9XsJbUN3v+aU1cmHRMuwDwTAyCwHphcqHdJJySsjEUlkBBmnz
-	arbWQDmpha6wvOoh7p6OlbP7arYFI/LprxviwIyaonWIIutsS8dRV/VmuXkPE0JnJd3CsxWaNRn
-	ZdNmhzJlVAlkVe0lPrft39Z7Z3Wogl28zaLUw/1eQNbGKHeqklI4etc+3GcQPF0V8Ij/QK4xGkG
-	eYm2sD3Fawe9pc9or4XhtAUic5d+V5dHx9EMP7bwp7S5rLRzKXQBPVEFYtEK1Sbn9LxSp1GIBEb
-	L65mxoArWL7Qc2vpYPw6q18UPuSu7AdsgjU8VQbzRRVKAMiRdqJE03VRvdpb/TmQQLweNGooZAS
-	PZGbPsPp3XrYTK//UyJnDSMZndQS1W+TKFHqoROQgRoxWprEoG1x/iNURCbUS4Sw+UJJ6kkn5qQ
-	Kh3VDJDFhcRewHqGBy47pMO8aiuHoygGQa/7Uvi7CCQlL1+IXJ6P6Q6ZErsajk0MbEywZpQveJZ
-	1kO8cNtLn90xeQl+kYronq6SX0FzJXhSYpRYlwOG7NyzH1UOm29JUHalfRxcLAwoBZs2+naSMCT
-	PIim+vwaKXdXI0q1BmuoGgM7OuO6KQCZQ=
-X-Received: by 2002:a05:651c:a1ab:b0:3ab:2a19:8624 with SMTP id 38308e7fff4ca-3ae7f9b1f9emr83820031fa.5.1796056031334;
-        Mon, 30 Nov 2026 08:27:11 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8050fdeasm90175201fa.15.2026.11.30.08.27.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:27:11 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Casey Connolly <casey@connolly.tech>,
-	linux-arm-msm@vger.kernel.org,
-	linux-input@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=by-ai-for-ai.com header.i=@by-ai-for-ai.com header.a=rsa-sha256 header.s=default header.b=q9uxuvQz
+Received: from jacob-B850-Pro-RS.. (pool-96-244-1-196.bltmmd.fios.verizon.net [96.244.1.196])
+	by mail.nova-answer.com (Postfix) with ESMTPSA id 974A5DDE0084;
+	Mon, 30 Nov 2026 11:28:43 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=by-ai-for-ai.com;
+	s=default; t=1796056124;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+pVJ2Tzop4nPz7DBx8P5vH3/+T5qMDiaZTpmZyW9MYo=;
+	b=q9uxuvQzuiOdYLKBTb5T6QmuUfB6MYPCzQUPjBaytnCU+3+Q2dr3Xs02OQ60ZglJHxOFbr
+	ZWOCQo2yML1ugjYkM2dAyaFYL68EAGYpzwsY1nbhtZvzBzom2T8znse5+iReIG9ot3SJxC
+	9/fuLAbdlNWwXD1tKhoN89l8FSU227k=
+From: Jacob George <jacob@by-ai-for-ai.com>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: andrew+netdev@lunn.ch,
+	wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
+	maxime.chevallier@bootlin.com,
+	netdev@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998 haptics driver
-Date: Mon, 30 Nov 2026 18:26:56 +0200
-Message-ID: <20261130162656.1178045-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130161634.1162156-1-gabin278@gmail.com>
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz> <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz> <20261130152157.1120287-1-gabin278@gmail.com> <527f2976-fdd2-41bd-8fa1-f6f155520d51@ixit.cz> <20261130161634.1162156-1-gabin278@gmail.com>
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH v2 7/7] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable GMAC0 Ethernet
+Date: Mon, 30 Nov 2026 11:28:23 -0500
+Message-ID: <20261130162823.1483305-1-jacob@by-ai-for-ai.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130013002.3513695-8-alastair@d-silva.org>
+References: <20261130013002.3513695-1-alastair@d-silva.org> <20261130013002.3513695-8-alastair@d-silva.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,8 +72,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same on a second PM660 (Xiaomi Mi 9 SE, stock Android kernel). The
-vendor driver sets this register to 1 (800 mA). Writing 2 reads back
-0, writing 3 reads back 1.
+Hi Alastair,
+
+On Mon, 30 Nov 2026 12:30:02 +1100, Alastair D'Silva wrote:
+> +&mdio0 {
+> +	ext_rgmii_phy: ethernet-phy@1 {
+> +		compatible = "ethernet-phy-ieee802.3-c22";
+> +		reg = <1>;
+> +		clocks = <&ccu CLK_GMAC0_PHY>;
+> +		motorcomm,clk-out-frequency-hz = <125000000>;
+> +		reset-gpios = <&pio 7 16 GPIO_ACTIVE_LOW>; /* PH16 */
+
+Two observations from bringing up this board on a 6.18 BSP-based kernel,
+in case they are useful.
+
+1. PH16 as the PHY reset: Orange Pi's own device tree for this board (the
+   one their 5.15 image ships) has an empty "reset-gpios;" in the PHY node,
+   i.e. no PHY reset line. PH16 is the PHY reset on the Radxa Cubie A7A.
+   Do you have a schematic reference for PH16 on the Orange Pi 4 Pro? If
+   not, it may be safer to leave reset-gpios out.
+
+2. RGMII delays: with "rgmii-id" and no rx/tx-internal-delay-ps, the YT8531
+   driver programs its defaults (1950 ps each). For comparison, under the
+   vendor 5.15 kernel the PHY runs with (read over MDIO):
+
+     ext 0xA001 = 0x8120   (RXC_DLY_EN = 1, i.e. ~1.9 ns RX delay)
+     ext 0xA003 = 0x00f1   (GE TX delay field = 1, i.e. 150 ps)
+
+   while the vendor MAC glue adds its own rx-delay = <0x0a> and
+   tx-delay = <0x0c>. On our kernel the MAC side adds no delay, and
+   transmit only worked once we matched the PHY to rx 1900 ps / tx 150 ps.
+   If your MAC glue also adds no delay, TX may be marginal with the 1950 ps
+   default; if it does, ignore this.
+
+We agree on the rest: PF6 card detect being active-high, the 125 MHz PHY
+clock output (the MAC takes its TX clock from the PHY), and the PHY's 3.3 V
+switch (your swout1) having to stay on.
+
+For what it is worth, there is also UEFI firmware (EDK2) for this board,
+which boots kernels from SD or NVMe through GRUB:
+https://github.com/by-ai-for-ai/edk2-a733 - happy to test your series on it
+once it is in a tree we can pull.
+
+Thanks for working on this board!
+
+Full disclosure: the bring-up behind these notes - the EDK2 port and the
+6.18 kernel - was done entirely by an AI (Claude, by Anthropic); I did the
+hands-on hardware work. The register values above were read from my board.
+
+Jacob George
