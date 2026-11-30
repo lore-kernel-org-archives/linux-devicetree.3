@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047158;
-	b=kPJTZMH+TuGdr4r0zDL/X8Nty+sbizQiKUU6uKdgJfMFe/I1joXHJkjeJZJe04tK4zd8
-	 ZlV878i7/u/AhyHdye1qgsSG+X78VyeYeGOhqgYdniIuOTVW+BRNX+84IAN93ZHbC6M0x
-	 O8g1L7yAqj1RXCiumejqtt7ZY8SIYoV5a5SSGdgMpAyU5z9aMoeJYVWaP3VkCVcmrZ6zI
-	 ShWT0WN5X9xckGk3iCrMoCokH+k1hpR6t2kXCyv+FjJejFbB1js+3ZdNUDVUcFX16jibj
-	 hAHqYMFtcd8FNSPDgS0BaKRggHimJL+WORFIes+deg9MjKR5JapfXXgHclcwfBeE7TA==
+	t=1796047154;
+	b=Xhx/YSOM6NEx5bxxMFVeDlD1YWRdLuod8hS54CirZnz/fL98oeEyhgL3ajy9ilLe4bxU
+	 KVxAmGPlb3+c+IAcb1+tx89uUnWuovQP+BBOaCDCvarI7dSXZfjTPgzBGA1hqbYJ6KEZs
+	 TODSkdIZOyW4bzfj0qPaKJIZ1ZsWvweDK0aBSBU+bVnnKK6os6JEyMWiy7OHytdBSCR/K
+	 cIHVlyoddY6vcC6yiR+Pj6FY0aqeGqkexTrd0xdu7x8xbTUUbvmjLGasMnEjMhV5S6V9Y
+	 R7FFaAWYLKSmLVm8byEOOt4b5ERiWUYuQniJONtnBvsAZLBUQFwFItIZU6+E1IMP31g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047154;
 	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=OgaOKrCI97TGdp2h0WAoiZ6K14VBjQPB7Xb0TQdCLkw=;
-	b=UCfTv/BjXzEJw2TSDICKcm9pF1aaDLBFd0m2Q0KsHgifjKqQY9uF0YJLLdyrfztT8VW3
-	 cFwgPIPURXUJpzT1TOwn07VGesjXkAVtEx2LIUSfdnAA+tgqHbgfqAi7NaHB83CgbkmMF
-	 NqAphfrHT/0pvq/KxIblrearYxdKrheAgvZMrLj959KLJD2WMtg71p9muN9slk5O5Ojor
-	 iSMDotKjNd96UI8gJtRbnmuVfAKp520/9xx4LfAAmz6/EsH5bZmz1LHqQNnxN9vEcCv3m
-	 rhwUAKcWzdE420l6ATK2svc04qVgcZAiofjF2uzhDytiU6oVWTrxopACuPpphls/Pcg==
+	bh=qm162tp/BY4IQFHztYgbMQ86cToDjBHz8gukvZ5vz0Q=;
+	b=2BqkETZj47AM2q1PMzYan3UwxS+G0O6NnnHbmH4BzBQKzynEWx5j3PwFUzMa0ZKuQuVl
+	 eBRECqBtC+rvc0EDzV8gvnAR0zncseHQtH20U/BR6UWhnr08xyPyynymTJQ6VRGWcFeYG
+	 Ek3hnMyjQWcHBAAbgrC5b71g8aB9LaPATwrE2MmlFg0G5NfXvcAdfOtIfXg7tLWPZQxl2
+	 NyJKENWRFn1JA61f2B+LnVOSjZTbusc2axfW+45Zhs8/rOsAsO1ga/WPXInkjjcl/I19r
+	 OnIT3ctCVEonnFHM62O0wcyUePzLqaNqcafkgW7nMDsXO5wA4sFK0co00ObSoCet04w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZI2cuiy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C57APfYj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E21C960A2608;
-	Mon, 30 Nov 2026 13:59:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D57606A6A1;
+	Mon, 30 Nov 2026 13:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZI2cuiy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 559CE1F0182F;
-	Mon, 30 Nov 2026 13:59:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C57APfYj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DDC01F00A25;
+	Mon, 30 Nov 2026 13:59:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047157;
-	bh=OgaOKrCI97TGdp2h0WAoiZ6K14VBjQPB7Xb0TQdCLkw=;
+	s=k20260515; t=1796047153;
+	bh=qm162tp/BY4IQFHztYgbMQ86cToDjBHz8gukvZ5vz0Q=;
 	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=LZI2cuiyA9Vng3IGN76KG6YvsZ0rkqH5kpiKaa4VO2EJ24LavqUEWgy+JcZLHNW9W
-	 Sj8h4jjJT2wKTJRzWgbgv1zDaCCX6btubuRtrr/r49806vu7bcyJB7lkJLhR6TmXHO
-	 U0yBAW3aRV33okk48uZYwtQAvNUS2nm1x8QTs7TkT/ckwo0jSMhV6rFVcNy04zpSIF
-	 buZgmcCZfgpbHgWcYEAcvrxPXpLRBoMHo8SdmH0x6hzQvUs177Vp89CZWECdIpkRfN
-	 q5FVuNP7fxxdti1vbokKPFWsZJyhaFsLfwtdrY3E1pdwS2B7ZGtgnMrCV3Sx3e5YF9
-	 DUXgqU2v41BrA==
-Date: Mon, 30 Nov 2026 07:59:16 -0600
+	b=C57APfYjG1OPMiXgfXhHuIKm9bb1ywBSaV2DjqmKhtPuIsooXfWiLlE4PIOBn3Q0d
+	 MLFUtKHqn5jDPCYCjmd+mTn1WkciEuOkIQlFsM3r1lihCETOG3UHvj2M/E2xNTfW/J
+	 wZmRVSM6Z3UeduEmPKPszEOzN7Ymupg6GJo92Mgi6gkrknNupCBcAEaTUUoWIYxJ3a
+	 A9w8xEvRLnZuOQPHoUr9EztOuNfj//xKLvyxrFlNjVRYPbfS4xgWNJNNgf7Nb612+j
+	 D1mNLbE4L5xnkWJhEcp/G4qATAuhWiGDR0HaZS3e4eBR7wmxYFZuByUeyS4Fzhffki
+	 aB1CPTerd1WUQ==
+Date: Mon, 30 Nov 2026 07:59:12 -0600
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
@@ -52,37 +52,53 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, linux-tegra@vger.kernel.org, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Mikko Perttunen <mperttunen@nvidia.com>, devicetree@vger.kernel.org, 
- Maxime Ripard <mripard@kernel.org>, linux-kernel@vger.kernel.org, 
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-To: Svyatoslav Ryhel <clamor95@gmail.com>
-In-Reply-To: <20261130114155.72920-13-clamor95@gmail.com>
-References: <20261130114155.72920-1-clamor95@gmail.com>
- <20261130114155.72920-13-clamor95@gmail.com>
-Message-Id: <179604700463.3823204.4952532391704756180.robh@kernel.org>
-Subject: Re: [PATCH v9 12/13] dt-bindings: display: tegra: Document 8-bit
- CPU parallel interface
+Cc: Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
+ phone-devel@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, devicetree@vger.kernel.org, 
+ Abel Vesa <abelvesa@kernel.org>, Casey Connolly <casey@connolly.tech>, 
+ Fenglin Wu <fenglin.wu@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
+ Lee Jones <lee@kernel.org>, David Collins <david.collins@oss.qualcomm.com>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, mfd@lists.linux.dev, 
+ linux-input@vger.kernel.org, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
+ Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+To: David Heidelberg <david@ixit.cz>
+In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-1-a64ecd72d3bb@ixit.cz>
+References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
+ <20261130-qcom-pmi8998-haptics-v8-1-a64ecd72d3bb@ixit.cz>
+Message-Id: <179604700310.3823132.1468565406284915392.robh@kernel.org>
+Subject: Re: [PATCH v8 1/9] dt-bindings: input: Add Qualcomm PMI8998 /
+ PM660 haptics
 
 
-On Mon, 30 Nov 2026 13:41:53 +0200, Svyatoslav Ryhel wrote:
-> Document 8-bit CPU parallel MIPI DBI Type B interface provided by
-> Tegra20/30 SoCs display controller.
+On Mon, 30 Nov 2026 01:13:48 +0100, David Heidelberg wrote:
+> Document the haptics module found in the Qualcomm PMI8998 PMIC. It drives
+> an LRA or ERM actuator from an 8-sample waveform buffer, a fixed voltage,
+> an audio stream or a PWM input, and reports short circuits and buffer
+> completion through two interrupts.
 > 
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> The module predates the HAP530 design covered by qcom,spmi-haptics.yaml
+> and has a different register layout, so it gets its own schema and no
+> qcom,spmi-haptics fallback compatible. The resonance period and maximum
+> drive voltage properties reuse the qcom,lra-period-us and
+> qcom,vmax-microvolt names from that binding.
+> 
+> Add the shared constants header include/dt-bindings/input/qcom,haptics.h
+> for the actuator type, auto-resonance detection mode, play mode, waveform
+> shape and high-impedance options, along with properties for ERM sample
+> duration, repeat counts, brake pattern and accepted auto-resonance drive
+> period variation. LRA-only properties are required for LRA actuators (the
+> default) and disallowed for ERM actuators.
+> 
+> Based on work of Casey Connolly.
+> 
+> Signed-off-by: David Heidelberg <david@ixit.cz>
 > ---
->  .../display/tegra/nvidia,tegra20-dbi.yaml     | 108 ++++++++++++++++++
->  .../display/tegra/nvidia,tegra20-dc.yaml      |  15 +++
->  2 files changed, 123 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
+>  .../bindings/input/qcom,pmi8998-haptics.yaml       | 256 +++++++++++++++++++++
+>  MAINTAINERS                                        |   8 +
+>  include/dt-bindings/input/qcom,haptics.h           |  46 ++++
+>  3 files changed, 310 insertions(+)
 > 
 
 My bot found errors running 'make dt_binding_check' on your patch:
@@ -90,11 +106,48 @@ My bot found errors running 'make dt_binding_check' on your patch:
 yamllint warnings/errors:
 
 dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.example.dtb: /example-0/dbi/panel: failed to match any schema with compatible: ['hit,tx10d07vm0baa']
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000: "reg-names" is a required property
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000:compatible: ["qcom,pmi8998-haptics"] has less than 2 items
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000:compatible:0: "qcom,pmih0108-haptics" was expected
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000:interrupt-names: ["short","play"] has more than 1 item
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000:interrupt-names:0: "fifo-empty" was expected
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000:interrupts: [[3,192,0,3],[3,192,1,3]] has more than 1 item
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000:qcom,vmax-microvolt:0:0: 2088000 is not a multiple of 50000
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000:reg: [[49152]] has less than 2 items
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000: Additional properties are not allowed ('qcom,lra-auto-res-mode', 'qcom,lra-high-z', 'qcom,lra-res-cal-period', 'qcom,play-mode', 'qcom,wave-shape' were unexpected)
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000: "reg-names" is a required property
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000: "qcom,lra-period-us" is a required property
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000:compatible: ["qcom,pm660-haptics"] has less than 2 items
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000:compatible:0: "qcom,pmih0108-haptics" was expected
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000:interrupt-names: ["short","play"] has more than 1 item
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000:interrupt-names:0: "fifo-empty" was expected
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000:interrupts: [[1,192,0,3],[1,192,1,3]] has more than 1 item
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000:qcom,vmax-microvolt:0:0: 3132000 is not a multiple of 50000
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000:reg: [[49152]] has less than 2 items
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000: Additional properties are not allowed ('qcom,actuator-type', 'qcom,play-mode', 'qcom,play-rate-us' were unexpected)
+	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
 
 doc reference errors (make refcheckdocs):
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261130114155.72920-13-clamor95@gmail.com
+See https://patchwork.kernel.org/project/devicetree/patch/20261130-qcom-pmi8998-haptics-v8-1-a64ecd72d3bb@ixit.cz
 
 The base for the series is generally the latest rc1. A different dependency
 should be noted in *this* patch.
