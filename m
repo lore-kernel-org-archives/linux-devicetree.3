@@ -1,104 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796069513;
-	b=aPQzu0GAKuvnbiMyGGdHzuV8/RE7/SArOyl3Hk+gQFa1N2DIwReQ+9JIZTToc5+AglnS
-	 SbOi/zhbZlMAAfhtXqmKFSigGB2du1CM7rnue67YhG1qqnTMi1hQTQyWyE6LACl+MAvO5
-	 qFtJGEnqQWDuZm1/JW06H9TQ9jJ6qo45+IngdFaiBdSu5qmFSlwpGvhML/mfxUG4JsA+B
-	 j+QKIY+IKkps/tUsvYLdTCd5BniCuUDI0+1R+I3R+dUAI3HzTf9ILAdZh6R63XhQJRhcT
-	 8yTMh9iEmQy5lVoEQMn3+5tNb/eJM6KW9efkB3SXcHAW3VsygyF6+VlBMuSI2yRaA4w==
+	t=1796069572;
+	b=I3EAvArSLNR+uh7NqR3cqNZwPktOmoyKQAMa99zmazLlt51qncAMw58e5kxxJVPQwxX4
+	 XoodsjLGvYyvO1WgIs5dLoDiyKmU+t7TZOOGQXZehrCQAeEdxe1/5fyTRz9VymjqJSITQ
+	 /TD6uusbgON4ywPD962v1aqwejykQ99fVJprov/4bcBrgkgpzlDOSCBl3t8uIDAX5DX/6
+	 bM/eIJWTGdyaBRnOsR4li7TD7r97wmWAZuMMTOWfhO4IjkZRLcSI9iZZyciRdIg55SvSU
+	 nmop4Br7r0/YyciYw8NgYHT4TVqO5d/6iNU6260OXLwysofFyHzhA+A0CUJCCuH8dPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069513;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OYy8BC0IpJWuo2Pe4EL48CT7FqocD6DrMTP35rYsdRg=;
-	b=aiDXe3/lrm4CpqmFxEZuVuMmRkkm+tsnxUCvlAHs0ioSN+rBaPHbzIeZyREdmkJ3u11Q
-	 XdZ5MkWcgoKfaO/elFyM65IhEEr4YLCcXfkEULucDqfdOSK3+uS6Io0hQdhJIyBpbT1/N
-	 HV9TLcpcvbDSifZEYpWqoB+AjmeyWxeIYnalPyiNnX2GORBdFDTAs4pIjQaQoQKLd3VQv
-	 GfQL/he5tcCD0GAj9RZVcVAOvPNMgGYFlxWpmKcWa51PrsE2Hx4XBsk7pUjHr9+6aFIB1
-	 YNyu7qxD4aK2TsppW4Z17sbEidlg03GvZ5ZLXhK6iZakmXOl74qU6qwL0Ah7Ds9jqMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069572;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Hky6VYPXdPeFQZqdeUMMRZWwYrGfKcXIlaHgxZDjpIY=;
+	b=WO1GGS+jyjiHcq3uhRuumL+UdxVTMskcFCfPjwQKBmT7UweYkknrI6f0R62CJbm8LTMF
+	 cUXi/DFZVOCm8frUwzxgFNhw4IcQoZlQlFHvENlnKmA1bhKVOM4FPiKP6HZcptYDRqQGn
+	 M1ZTNGo8eHTeox8Bonrtxv6HTJSPLFPrJWwb8/A5AxO5is5po5wTx6xwWT4prADB8Vyif
+	 qf37/TwIcfXtDfLGU/jtdwXMNM9Py3SfiPuQu0KUjgQsSyIvJXtRUCIyRFGWQk8HAxATs
+	 yhxogldrwMGqppGN+M0oZBFcNcgdzI4fLpzKCz2cIx2Q3olU/t/3PO5bzPUGcPtbzEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W1f0goOv;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0vLx9xm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC4E606A327
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 20:11:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC4E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92607606A31A;
+	Mon, 30 Nov 2026 20:12:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W1f0goOv
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so89643015e9.3
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 12:11:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796069511; x=1796674311; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OYy8BC0IpJWuo2Pe4EL48CT7FqocD6DrMTP35rYsdRg=;
-        b=W1f0goOv/V7AbnSOf3I/qpRAX8xCh1prfKmnuKjHZRpF35utVeloPxsuKgBnKIT2EJ
-         2tJcXEYhZ5CZs2E55prEURhUByvm++TpQwb4DhnGHA8xoIn2DJrxsctvYSwAOXcZtxLC
-         vClQh6zHgp3hx8F4disQQAwyE4FzGWtY8Vyb0FAam6tqjPnZffelEMf6cRYh7hz/Gdrd
-         xX5XLX917kYwMHt7GqCXY9nLI6BIF1BUb+G+QG8mjMa4DWjJ7tpvT00zyalYdgx7wEEb
-         83aRtaFF/nCxDX3IYrVOU+fGRIYIO38VqypW87PBpYYtUh31Xlvt9xHhzPUY8nKfGvky
-         ohBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796069511; x=1796674311;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OYy8BC0IpJWuo2Pe4EL48CT7FqocD6DrMTP35rYsdRg=;
-        b=KrMJJnMRZXQYQJYqkOP5vuNXfjcbl/iVoR+5jjokxKKDZUKojuisx/PUUi8hf0HfR0
-         HGCV/a3qhm8ODhtNgSXplJtJ0k8zFtwHNXScDHGeRdCjcr4ZZ35fHgjq2m8jAHYbuhfp
-         yixKfwh9Poj9f4m105XJ7TNJfq8BirLO/rSxKCoR+vfkSaSaHFwH1CrgQyvcW85kYTj6
-         jApTSReAwEhowRNC4pF8AWXhaRGztake/d0B3yd+u7wt6vEL+D/ovKAbvFTAi5aEcMlj
-         jaPMEhfYDSrNmtVrlK7HakO4h4dgCfun37eXYmXNhLG32JAVxBXn7/KpQFGgE5iDgQ34
-         X1nQ==
-X-Forwarded-Encrypted: i=1; AL+hErGrPVBh8iHRu7xKkpuh1sjCFc5+qDrN7YQYmfOUgJd6XM2qBr+RPE+7UGHYWVAusBvRjOAwDCLLnoee@vger.kernel.org
-X-Gm-Message-State: APuU4Z+m5ZAyXy0xIPWqH29vACvoQ84hwf1Z7U9mcNIU7TPTOkEBnNfu
-	WfWisgxrN3lU4Xcd7Wq7iQ9XoPVkg2ru0lvtUW/rzgDXJEa4Aa3Uns+p
-X-Gm-Gg: AZFdTZeRktuiQKoOu+qdflTPiq3fcM6KdYnHSi7J8Q/fXAKQKoGOwBxtc2y06Gij4N2
-	qCsHnOGWUmgF0LtBRNprRfeCrsqRprv2UBdGVEdT6JTd/ByR3ifnlUBEB+MuZG3wTucXp3p3sOA
-	o7tl77RcrOVS9lt5St+tTdjbImRZWLqrs0DIr60X0WWWgfwfVA9KUFwWvbcExKEWDFtf5ECeEmX
-	kENfiamu9l1tiyFJ6nsQ7StWDMUp4JVp5YPcY+tJPvcy6XD2F7j9jOgCjwLs33PXk/xgxg5iTgs
-	Xm5+T/OdU+Hdb2aqslk+AfsiXQCbuf/9YBR4dpBBcEEb+55lk+S2WjvhbmGM8DDrUSIUDeqbe1E
-	s3nHfLC0bJAm7V7y+a2cwTQlHDGffeMlYbSM7PITwQNpl2VYBeaqoWWDVXr2pzLMfxdjFZHaSNy
-	Eiv9jryhkSQHNBLqFc7j6SvuBFy8KYpugVfMkvw0nRC6jONUUGDPeeYuaCuqUMcIoYkkw25uc9B
-	8cEX//qXCiBhQb1bV61RcnuuVvX+JKx1BsBnFOcHM1qFhKt0LwaF33t1A5H84bsMMleGgFO03wI
-	WXjDvfhmVUD9o9peiwEJvAnuaTWfMCcJ6mylZVgBTi98pw==
-X-Received: by 2002:a05:600c:848d:b0:4ac:86c9:b09c with SMTP id 5b1f17b1804b1-4bb88811da9mr719722375e9.13.1796069511159;
-        Mon, 30 Nov 2026 12:11:51 -0800 (PST)
-Received: from luca-vm.lan ([154.61.61.58])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm67272737f8f.48.2026.11.30.12.11.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 12:11:50 -0800 (PST)
-From: Luca Leonardo Scorcia <l.scorcia@gmail.com>
-To: devnull+rva333.protonmail.com@kernel.org
-Cc: andrew-ct.chen@mediatek.com,
-	angelogioacchino.delregno@collabora.com,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	krzk+dt@kernel.org,
-	lala.lin@mediatek.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	matthias.bgg@gmail.com,
-	robh@kernel.org,
-	rva333@protonmail.com,
-	srini@kernel.org
-Subject: [PATCH v6 3/4] nvmem: mtk-efuse: add CPU speedbin post-processing
-Date: Mon, 30 Nov 2026 21:11:10 +0100
-Message-ID: <20261130201147.439221-1-l.scorcia@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261123-6572-nvmem-v6-3-7ba710b15657@protonmail.com>
-References: <20261123-6572-nvmem-v6-3-7ba710b15657@protonmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0vLx9xm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1C171F00896;
+	Mon, 30 Nov 2026 20:12:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796069572;
+	bh=Hky6VYPXdPeFQZqdeUMMRZWwYrGfKcXIlaHgxZDjpIY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=e0vLx9xmVhXZNrFwq+lF0zqOBAKz+V2wrkMIUEJ/xE4lCy8ik9WC6VzItPfW/deka
+	 RN1yJ+98Q+0hpjnejS2+vhHyRW+Z9qmZzNusWWvO2nVH2gSSHthqWqGOoE4YgO0iIn
+	 2BM1x9dFa8cnkmbljHozIxacEvrSxv4VfFuvIpXNJZz5FTK+19yTatEeN5Tso+J1KJ
+	 Q7QV6heR2DoWNwkNF/MTwNZn/lMoQnmZnkIlKylYqiqyRubLOWUUXHJNz4gK4alicU
+	 948RI12OF1Q6xXQD10IQN2EJIvL5BqEuW5oG6mnCJvuGNqNjrilNINe/AwkRFoRK1n
+	 LU7+a/pgldxVg==
+Date: Mon, 30 Nov 2026 14:12:50 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Vinod Koul <vkoul@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>, Lee Jones <lee@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	devicetree@vger.kernel.org, linux-pci@vger.kernel.org,
+	linux-phy@lists.infradead.org, linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 4/9] PCI: sunxi: Add Allwinner A733 DesignWare PCIe
+ host controller driver
+Message-ID: <20261130201250.GA339623@bhelgaas>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,28 +71,94 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130052450.177136-5-alastair@d-silva.org>
 
-Hello, I am interested in this series as I have the same need to identify
-the cpu variant for OPPs on MT8167A/S/D.
+On Mon, Nov 30, 2026 at 04:24:45PM +1100, Alastair D'Silva wrote:
+> Add a DesignWare PCIe Root Complex glue driver for Allwinner A733
+> (sun60i) SoCs using dw_pcie_host_init().
 
-I have two questions:
+> +++ b/drivers/pci/controller/dwc/Kconfig
+> @@ -487,6 +487,21 @@ config PCIE_STM32_EP
+>  	  This driver can also be built as a module. If so, the module
+>  	  will be called pcie-stm32-ep.
+>  
+> +config PCIE_SUNXI
+> +	tristate "Allwinner A733 (sun60i) PCIe host controller"
 
-1. Is post-processing really needed? It seems that nvmem cells can use
-the bits property to retrieve only the necessary bits from the cell, e.g.:
+Reorder this so the Kconfig menu stays sorted by vendor.
 
-  cpu_speed_bin: cpu-speed-bin@40 {
-    reg = <0x40 0x4>;
-    bits = <0 2>;
-  };
+> +#define SII_INT_MASK0			0x0e00
+> +#define INTX_RX_ASSERT_SHIFT		5
 
-To me this seems more intuitive than driver-based post-processing and
-is already supported by device tree syntax. I did a quick test and it
-seems to work, but I'm sure there's some step that I'm missing.
+Remove *_SHIFT definitions and use FIELD_GET() etc.  See other drivers
+for examples.
 
-2. Am I correct in saying that at the moment there is no upstream support
-for nvmem-cells references in the operating-points-v2 OPPs? How do you
-plan to connect your new cpu-speedbin support to OPPs?
+> +#define INTX_RX_ASSERT_MASK		GENMASK(8, 5)
+> +#define INTX_RX_ASSERT(x)		BIT((x) + INTX_RX_ASSERT_SHIFT)
 
-Thanks,
-Luca
+> +static int sunxi_pcie_start_link(struct dw_pcie *pci)
+> +{
+> +	struct sunxi_pcie *sunxi = to_sunxi_pcie(pci);
+> +	u32 val;
+> +
+> +	if (sunxi->rst_gpio) {
+> +		/* Ensure T_PERST-CLK (>= 100 us) after REFCLK is stable */
+> +		usleep_range(100, 200);
+
+Use #define from drivers/pci/pci.h for the sleep.  Add one if needed.
+
+> +static int sunxi_pcie_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct sunxi_pcie *sunxi;
+> +	int ret;
+> +
+> +	sunxi = devm_kzalloc(dev, sizeof(*sunxi), GFP_KERNEL);
+> +	if (!sunxi)
+> +		return -ENOMEM;
+> +
+> +	sunxi->pci.dev = dev;
+> +	sunxi->pci.ops = &sunxi_dw_pcie_ops;
+> +	sunxi->pci.pp.ops = &sunxi_pcie_host_ops;
+> +	raw_spin_lock_init(&sunxi->intx_lock);
+> +	platform_set_drvdata(pdev, sunxi);
+> +
+> +	ret = sunxi_pcie_get_resources(pdev, sunxi);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_pm_runtime_enable(dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = pm_runtime_resume_and_get(dev);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	if (sunxi->vpcie3v3) {
+> +		ret = regulator_enable(sunxi->vpcie3v3);
+> +		if (ret)
+> +			goto err_pm;
+> +	}
+> +
+> +	/* Ensure T_PVPERL (100 ms) from power/PERST# assertion before release */
+> +	if (sunxi->vpcie3v3 || sunxi->rst_gpio)
+> +		msleep(PCIE_T_PVPERL_MS);
+> +
+> +	ret = clk_set_rate(sunxi->clks[CLK_ID_SLV].clk, PCIE_SLV_CLK_RATE);
+> +	if (ret)
+> +		goto err_reg;
+> +
+> +	ret = clk_bulk_prepare_enable(NUM_SUNXI_PCIE_CLKS, sunxi->clks);
+> +	if (ret)
+> +		goto err_reg;
+> +
+> +	ret = reset_control_bulk_assert(NUM_SUNXI_PCIE_RSTS, sunxi->rsts);
+> +	if (ret)
+> +		goto err_clks;
+> +
+> +	usleep_range(10, 20);
+
+Reference for this?
