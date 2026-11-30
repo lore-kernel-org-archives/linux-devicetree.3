@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023001;
-	b=f2tz62JK+xKzKI69lja4nLQCtdbHTMHhuCUgr9OG8QZN5nJeHm/j5cEejYfi36vbp0lO
-	 p2yoWRfYMFD1/ogmnZq/IVM3oFE0JKmifHBSxBfviS0euJn0CFouzw3aEpfoNlYVU9hwC
-	 HOUoqYgRHkhwHCnf8GA+93IKY0tJTY507j4PzUZHTobSOt7IYwsvLQzVVKhnqsRfTNA3w
-	 TEUCK+dlF5zpBfer39eVNvW2vFWbsvWa5NiQJeBr0Ye21gaF8MHpy061HHDd37v+qU6/L
-	 6LXpN9QiR/wiUweZbVuYUVSNEoGexrpb4LPzJbCql1fBynsVIYFV7N4s/EGM9llojEg==
+	t=1796023233;
+	b=uLLkRBGHup8sW7fKrOoCzDiihPAJ/gsE4c3WL+eItnGFa+BqsfaeFjW9OAzd7FzHvrT+
+	 dK/tt79EnEEPkmTEQniLBOsohq9dHDUUIiz0DbodTCS0E5MEQZXxeHoVEWQQ4by00cykV
+	 ee18mclQMe+0biZZqIzOddluQRBkqGCQ9yxNWNNQPXmJctRd4/1CQiIyUV7Hz6wJFfRYO
+	 TRl+a6q4xR+aPh4BzezOyzb/hoVPB0A0xmRvkpcolEqZlgzAfLOiwhqKpv0gz/02nQWNW
+	 fggZG1xx05LsunhmU4E2U3E2mdSWTAiLs5ZxX6cMverITeOBZh9rvi09M7Ad3W7pDfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023233;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4hwypztrlpmrk2Goqo6b0qZRTDpSGpFJZIzZhDExh8w=;
-	b=pw7Ol2MFlZVdwTLc+p+8JAygE0E/B2rRjDTMZe8jsNsMCQFHu+0vIkFdxR/khARqWf8J
-	 vaPNr3Aq1w5SSVnthjvntBpaFBNmM5CwjyBOo+C045gCBZjd/+JvfCSmMNXHf5Xg+rEc7
-	 Y8vaXfNq9KgE2bq7lOMjU9SZXztAtgmbRojb4uXEGt3d22wfa1QK0X3HFBRzwQ6L/WBkK
-	 J+0N7o27SnFmwzP99KAlmg2Krpn2+oQySwLgObDmE5wP2jBXQBV/sa/1UynYQ4N1eDYJS
-	 +Ittj8XIMcFh/00ZC9gIkt9wGv//xAlkv6rvlBeLilG4ze54TzG3lIO/4+QOtT8FdAg==
+	bh=XiOAimFEEktOTMTTkY4uW6EOfgHDYd/VPJLG1DUYnRg=;
+	b=ojn3j3fTr7hrjqsHrw2L7Usjwrufm1G1JumOg9AISJTH49t0GhVXMfFLwoWv2KPCxFVg
+	 HyKhCCnXFzKpu8iowre+ptAJYSfzBRrhbanzFtJJIQxnO/F1/X/6RA7+o1HXk0lU1XjbR
+	 N49aGZI+uw4IzYIRLps/Y5vBbRUwfwED0hlz432VJRNKmdY4jmCLZcinBeFQ5n6nuSSi9
+	 QWitQVok8k0TxOiydFCUpkaM+QedaqKFJsPiEag2VaWc2/cDdAYrfrlXyFWyh4trfqswO
+	 p2Ov8TMWnNZ9FWs/VFUrVFY/JEWxLZr44K8DC+zow7fIdbQC2UzpGXlsNzIu6oCAYGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChSJ0ogI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kc93Qw6I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC6B606A31C
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 07:16:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EFEF606A31C
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 07:20:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChSJ0ogI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6401B1F00896;
-	Mon, 30 Nov 2026 07:16:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kc93Qw6I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7B521F00898;
+	Mon, 30 Nov 2026 07:20:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796023000;
-	bh=4hwypztrlpmrk2Goqo6b0qZRTDpSGpFJZIzZhDExh8w=;
+	s=k20260515; t=1796023232;
+	bh=XiOAimFEEktOTMTTkY4uW6EOfgHDYd/VPJLG1DUYnRg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ChSJ0ogIlCbsOMp5OIR3lIuvb8YPF+uHxi+s3usA3EaUoCGwr+tPHgPyTwQBRLOWL
-	 0BMCpisM1E36fxaV28lMv5hS1+q46ek6PUxbx1j3xCq6a42YjwX3RZQvejbPhYP8o0
-	 gAeCYhoXnuvqz1k0PWyk35KYTEnktz2iWxnJMWCP+UMNcO+XJPgsSIwELdnUTZOon2
-	 bWEs4gygO0e7hWMe11KZDqe+KJBqse7X8pufJk3f1K3KhNlQpi1AFw86ZFTZ9v/ax9
-	 mfncioYwBT/R5SIFjR1XRiS/0dkfPeNMaIcyFseb29CXGaxbleF6JfEQD5bMyFtRhK
-	 TbdeDgw9BggQQ==
-Message-ID: <sashiko-outbox-240571@kernel.org>
+	b=kc93Qw6IX5Nsp/3TMUEUY+emH8LUuhz7JwZ/fVk/kdrC1ZvbbeERseGl8dw5Sxprt
+	 nQ8H/hArNkG9iML5ux/z8gK+5He+JFpn5sZ3isy219Or1Op367SgyD+JWpD2wGcMAq
+	 71I5uMh5gPovFnMcQz31A3r/ZzVaz7yhjXe3SnC/WfbTXMRd2jGMAAI0+TUUoyvhs+
+	 AYwPEUIMcKFSdtD6BxAIqmP4YHzDYcbQUtkzzLQLPfN0Uisfahexb8rdf3fQ4LxiTT
+	 Ke1gedvUyTJVHm2J75imfvhm6cKfYAoVBspi7Ztc7oqFyHTb2eCczO/Q46KDnBZnGU
+	 fSaZSYOO7/aRw==
+Message-ID: <sashiko-outbox-240581@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] arm64: dts: qcom: Add Microsoft Surface Laptop 8th
- Edition
+Subject: Re: [PATCH v2 3/8] coresight: tmc: factor out common ETR probe
+ initialisation
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gopikrishna Garmidi" <gopikrishna.garmidi@oss.qualcomm.com>
+To: "Jie Gan" <jie.gan@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261129-mahua-surface-laptop-v4-1-b6ceb31303fd@oss.qualcomm.com>
-References: <20261129-mahua-surface-laptop-v4-1-b6ceb31303fd@oss.qualcomm.com>
+In-Reply-To: <20261130-introduce-qcom-qecp-feature-v2-3-dff9ae87327b@oss.qualcomm.com>
+References: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
+ <20261130-introduce-qcom-qecp-feature-v2-3-dff9ae87327b@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 07:16:39 +0000
+Date: Mon, 30 Nov 2026 07:20:32 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,248 +61,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] arm64: dts: qcom: root compatible mismatch breaks
-  ssam_platform_hub_probe()
-- [Medium] arm64: dts: qcom: re-added L4F0 regulator and stale CoB rail
-  overrides
-- [Medium] arm64: dts: qcom: missing qcom,uefi-rtc-info property on
-  pmk8850_rtc
-- [Low] arm64: dts: qcom: legacy RPMh regulator phandle and
-  regulator-name format
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [High] coresight: tmc: invalid csdev access and resource leaks in
+  __tmc_probe() [1]
 --
 
-commit 25f14792a9751d8f7285b0da2eaf22af4fd33acf
-Author: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+commit 287401d1d1c361e6772a54be5797715a0d04a2cd
+Author: Jie Gan <jie.gan@oss.qualcomm.com>
 
-arm64: dts: qcom: Add Microsoft Surface Laptop 8th Edition
+coresight: tmc: factor out common ETR probe initialisation
 
-This commit adds the devicetree for the Mahua-based Microsoft Surface
-Laptop 8th Edition (13.8 inch).
+This commit moves the ETR probe setup derived from DEVID and firmware
+properties into tmc_etr_probe_common(), leaving tmc_etr_setup_caps() with
+the register-based checks.
 
-> diff --git a/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13=
-p8.dts b/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13p8.dts
-> new file mode 100644
-> index 0000000000000..8bb96cc73ebaa
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13p8.dts
-> @@ -0,0 +1,965 @@
-> +// SPDX-License-Identifier: BSD-3-Clause
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +/dts-v1/;
-> +
-> +#include "mahua.dtsi"
-> +
-> +#include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/input/gpio-keys.h>
-> +#include <dt-bindings/input/input.h>
-> +#include <dt-bindings/interrupt-controller/irq.h>
-> +#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-> +
-> +/ {
-> +	model =3D "Microsoft Surface Laptop 8th Edition (13.8 inch)";
-> +	compatible =3D "microsoft,surface-laptop-8-13p8", "qcom,mahua";
+> diff --git a/drivers/hwtracing/coresight/coresight-tmc-core.c b/drivers/h=
+wtracing/coresight/coresight-tmc-core.c
+> index 0ef4b817b297d..ad2c99eae5aed 100644
+> --- a/drivers/hwtracing/coresight/coresight-tmc-core.c
+> +++ b/drivers/hwtracing/coresight/coresight-tmc-core.c
+[ ... ]
+> @@ -829,11 +847,12 @@ static int __tmc_probe(struct device *dev, struct r=
+esource *res)
+>  		desc.type =3D CORESIGHT_DEV_TYPE_SINK;
+>  		desc.subtype.sink_subtype =3D CORESIGHT_DEV_SUBTYPE_SINK_SYSMEM;
+>  		desc.ops =3D &tmc_etr_cs_ops;
+> -		ret =3D tmc_etr_setup_caps(dev, devid, &desc.access);
+> +		ret =3D tmc_etr_setup_caps(dev, &desc.access);
+> +		if (ret)
+> +			goto out;
+> +		ret =3D tmc_etr_probe_common(dev, drvdata, devid);
+>  		if (ret)
+>  			goto out;
+> -		idr_init(&drvdata->idr);
+> -		mutex_init(&drvdata->idr_mutex);
+>  		dev_list =3D "tmc_etr";
+>  		break;
+>  	case TMC_CONFIG_TYPE_ETF:
 
 [Severity: High]
-Does the root compatible string mismatch ssam_platform_hub_of_match in
-drivers/platform/surface/surface_aggregator_registry.c?
+This problem wasn't introduced by this patch, but can jumping to out
+after tmc_get_reserved_region() dereference an invalid drvdata->csdev
+[1]?
 
-Commit e93536b1fcf7 ("platform/surface: aggregator_registry: Add Surface
-Laptop 8th Edition") added the match entry with the v1 compatible string
-"microsoft,surface-laptop-8-13in".  When ssam_platform_hub_probe() calls
-of_machine_get_match_data(ssam_platform_hub_of_match), it returns NULL
-for "microsoft,surface-laptop-8-13p8" and fails with -ENODEV, leaving the
-SAM keyboard, fan, and platform profile devices unregistered.
+drivers/hwtracing/coresight/coresight-tmc-core.c:__tmc_probe() {
+    ...
+out:
+	if (is_tmc_crashdata_valid(drvdata) &&
+	    !tmc_prepare_crashdata(drvdata))
+		register_crash_dev_interface(drvdata, desc.name);
+	return ret;
+}
 
-[ ... ]
+When probe fails after tmc_get_reserved_region() maps valid crash trace
+data, the out path runs is_tmc_crashdata_valid(), tmc_prepare_crashdata(),
+and register_crash_dev_interface().  All three dereference
+&drvdata->csdev->dev while drvdata->csdev is still NULL, an ERR_PTR()
+from coresight_register(), or already freed by coresight_unregister().
 
-> +&rpmh_vregs_b_e0 {
-> +	vreg_bob1_e0: bob1 {
-> +		regulator-name =3D "vreg_bob1_e0";
-> +		regulator-min-microvolt =3D <2200000>;
-> +		regulator-max-microvolt =3D <4224000>;
-> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_AUTO>;
-> +	};
-> +
-> +	vreg_bob2_e0: bob2 {
-> +		regulator-name =3D "vreg_bob2_e0";
-> +		regulator-min-microvolt =3D <2540000>;
-> +		regulator-max-microvolt =3D <3600000>;
-> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_AUTO>;
-> +	};
-> +
-> +	vreg_l2b_e0_2p9: ldo2 {
-> +		regulator-name =3D "vreg_l2b_e0_2p9";
-> +		regulator-min-microvolt =3D <1804000>;
-> +		regulator-max-microvolt =3D <2904000>;
-> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +	};
-> +
-> +	vreg_l8b_e0_3p3: ldo8 {
-> +		regulator-name =3D "vreg_l8b_e0_3p3";
-> +		regulator-min-microvolt =3D <3304000>;
-> +		regulator-max-microvolt =3D <3304000>;
-> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +	};
-> +
-> +	vreg_l9b_e0_2p9: ldo9 {
-> +		regulator-name =3D "vreg_l9b_e0_2p9";
-> +		regulator-min-microvolt =3D <2960000>;
-> +		regulator-max-microvolt =3D <2960000>;
-> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +	};
-> +
-> +	vreg_l12b_e0_1p14: ldo12 {
-> +		regulator-name =3D "vreg_l12b_e0_1p14";
-> +		regulator-min-microvolt =3D <1144000>;
-> +		regulator-max-microvolt =3D <1144000>;
-> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +	};
-> +
-> +	vreg_l17b_e0_2p4: ldo17 {
-> +		regulator-name =3D "vreg_l17b_e0_2p4";
-> +		regulator-min-microvolt =3D <2400000>;
-> +		regulator-max-microvolt =3D <2700000>;
-> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +	};
-> +};
-> +
-> +&rpmh_vregs_f_e0 {
-> +	vreg_s7f_e0_1p32: smps7 {
-> +		regulator-name =3D "vreg_s7f_e0_1p32";
-> +		regulator-min-microvolt =3D <1320000>;
-> +		regulator-max-microvolt =3D <1352000>;
-> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +	};
-> +
-> +	vreg_s8f_e0_0p95: smps8 {
-> +		regulator-name =3D "vreg_s8f_e0_0p95";
-> +		regulator-min-microvolt =3D <952000>;
-> +		regulator-max-microvolt =3D <1200000>;
-> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +	};
+If register_crash_dev_interface() succeeds on an error path,
+misc_register() also links drvdata->crashdev into misc_list right before
+devres frees drvdata.  In addition, the unmanaged memremap() mappings in
+drvdata->resrv_buf.vaddr and drvdata->crash_mdata.vaddr are never
+unmapped on probe failure or in __tmc_remove().
 
-[Severity: Low]
-This isn't a bug, but the board-level RPMh regulators under
-rpmh_vregs_b_e0, rpmh_vregs_f_e0, and rpmh_vregs_f_e1 still use the old
-vreg_<rail>_e<idx>_<voltage> naming format instead of the schematic
-format (vreg_l2b0, vreg_l8b0, vreg_s7f0, etc.) unified in commit
-fbd35c7b770a ("arm64: dts: qcom: Unify Glymur/Mahua regulator handles").
-
-> +	vreg_l4f_e0_0p3: ldo4 {
-> +		regulator-name =3D "vreg_l4f_e0_0p3";
-> +		regulator-min-microvolt =3D <1080000>;
-> +		regulator-max-microvolt =3D <1200000>;
-> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +	};
-> +};
-> +
-> +&rpmh_vregs_f_e1 {
-> +	vreg_s7f_e1_0p3: smps7 {
-> +		regulator-name =3D "vreg_s7f_e1_0p3";
-> +		regulator-min-microvolt =3D <300000>;
-> +		regulator-max-microvolt =3D <1200000>;
-> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +	};
-> +};
-> +
-> +&vreg_l7b0 {
-> +	regulator-min-microvolt =3D <2790000>;
-> +	regulator-max-microvolt =3D <2792000>;
-> +};
-> +
-> +&vreg_l1c1 {
-> +	regulator-min-microvolt =3D <832000>;
-> +	regulator-max-microvolt =3D <832000>;
-> +};
-> +
-> +&vreg_l2c1 {
-> +	regulator-min-microvolt =3D <1144000>;
-> +	regulator-max-microvolt =3D <1144000>;
-> +};
-> +
-> +&vreg_l3c1 {
-> +	regulator-min-microvolt =3D <890000>;
-> +	regulator-max-microvolt =3D <980000>;
-> +};
-> +
-> +&vreg_l4c1 {
-> +	regulator-min-microvolt =3D <720000>;
-> +	regulator-max-microvolt =3D <720000>;
-> +};
-> +
-> +&vreg_l2f0 {
-> +	regulator-min-microvolt =3D <832000>;
-> +	regulator-max-microvolt =3D <832000>;
-> +};
-> +
-> +&vreg_l3f0 {
-> +	regulator-min-microvolt =3D <720000>;
-> +	regulator-max-microvolt =3D <720000>;
-> +};
-> +
-> +&vreg_s9f0 {
-> +	regulator-min-microvolt =3D <1900000>;
-> +	regulator-max-microvolt =3D <2000000>;
-> +};
-> +
-> +&vreg_l1h0 {
-> +	regulator-min-microvolt =3D <832000>;
-> +	regulator-max-microvolt =3D <832000>;
-> +};
-> +
-> +&vreg_l2h0 {
-> +	regulator-min-microvolt =3D <832000>;
-> +	regulator-max-microvolt =3D <832000>;
-> +};
-> +
-> +&vreg_l3h0 {
-> +	regulator-min-microvolt =3D <320000>;
-> +	regulator-max-microvolt =3D <2000000>;
-> +};
-> +
-> +&vreg_l4h0 {
-> +	regulator-min-microvolt =3D <1080000>;
-> +	regulator-max-microvolt =3D <1320000>;
-> +};
-
-[Severity: Medium]
-Should ldo4 under rpmh_vregs_f_e0 and these 12 CoB rail overrides be
-dropped?
-
-L4F0 is VDD_LPI_MX, which is controlled by RPMh as an ARC/RPMHPD power
-domain and was removed across Glymur/Mahua DTs in commit b7ff5f19bb27
-("arm64: dts: qcom: glymur: Drop L4F0"); exposing it here as an unused
-VRM regulator allows regulator late cleanup to disable or misconfigure
-it.
-
-In addition, the 12 overrides from vreg_l7b0 through vreg_l4h0 revert the
-consolidated on-SoC peripheral rail voltages in glymur-cob.dtsi back to
-the stale glymur-crd.dtsi values that commit 6fdce1f4a17b ("arm64: dts:
-qcom: Consolidate Glymur CoB power grid") replaced, causing
-qcom-rpmh-regulator to program lower voltages on these on-SoC USB/PCIe
-PHY, eUSB2 repeater, PLL, TCSR, and DDR/QFPROM rails at probe time.
-
-[ ... ]
-
-> +&pmk8850_rtc {
-> +	qcom,no-alarm;
-> +};
-
-[Severity: Medium]
-Is qcom,uefi-rtc-info missing on pmk8850_rtc?
-
-Commit d3daf22e99cd ("firmware: qcom: scm: Allow QSEECOM on Surface
-Laptop 8th Edition") enabled QSEECOM on this board to access the RTC
-offset stored in UEFI variables, and pmk8850.dtsi does not define an
-offset nvmem cell or qcom,uefi-rtc-info.  Without qcom,uefi-rtc-info
-here, pm8xxx_rtc_probe_offset() leaves rtc_dd->use_uefi unset, so RTC
-reads return the raw unadjusted PMIC counter and pm8xxx_rtc_set_time()
-fails with -ENODEV.
+[1] https://sashiko.dev/#/bug/linux-f23df7b7-bae5-4fa0-96ef-4e83632058e8
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-mahua-surf=
-ace-laptop-v4-1-b6ceb31303fd@oss.qualcomm.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-introduce-=
+qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com?part=3D3
