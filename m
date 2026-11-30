@@ -1,90 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796027412;
-	b=pWn34lcAwb8YY6NrPnuOGPCUB+ei/FVaO68aeMIuBZbN19IlkWPjKPjB8Lavm8pAvrba
-	 bsxnPGgLgLxm9B/MMt4IzttdcvYDUCsVXgmIf+f54mpwtpI4lUgUW1opGBmzAHKYjqz/g
-	 Kn3w43rSzJmtnU4tRzVU8FFjzHA6JXo4MjBGYkfwLAtWy/dKMW6NruIMlv51/J+/5GrBO
-	 u52PLZa5V888VpaICcOUzCGgO1uj1STCwubfPecqH6yuphRbNd9MwUKQC9AP9cA3PKZj3
-	 8u+hfZdVApplDLzKNIcB0jvH52KNy8NFbftI/+ITI5D45EixpLn1PiPfSWuI638xL2Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027412;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=ba3X0YVN19zmka6nkIwqFzSoemQXYM2g1R8L6mz+UlA=;
-	b=d702cvqR70/HarTG82UMrdWRHhiN9rvhreQDdzrixbZBb9ATh++KeMPyYQDGG68/oIsN
-	 jSNiXOFsiTXjh5yu9lEVysllIz5cvH28iMkNlnZ8ki0mU0gGhHVzuEOUTXg2svUgPXJjR
-	 237/FHMK1j9vNSZQtcWChThE1hnZcb96KT0TxIpt695fX2YAbbV2pHWXeC9Oo51i8E0I9
-	 Hjs2fMBMFlti3jM5UAkwkxBdCNKP6HamBlFoyuyRx65XeKmb6qKzGRC38dxcWs/DySqDj
-	 x+oZYEh2CoK8JwL3aWELZu/HAcLojCrZpMT/epPgvvMnDF0oeTq1BOWdr3bkupOU0Og==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Gi6etfMh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796027586;
+	b=1xQRFmcxeml1fO5hXsI2c7CixXV56ar2bCIoouDtkVvOGj7fauJaDxt1K27a9xawUR90
+	 xeHOXMMezxNrDLqmBgBtSA1Pa3OjoB9ZDZiADuvAm1S/x3R3H5Dj3zU9b6MNDWh7Vl/05
+	 M/W3XxfsNJt89Os6hsu9++otWBirVnVRja290s9HNh6QymPFMPoymJAb0iGOUQZ8kVMPY
+	 uF+ngRAU8yE7Z+sgkh/x7Zg/43/tDl/W9SBhSLJ423EdwiP9fHNLLyKVVDhbLue+hJInn
+	 RoTD30YhRoPxPgZf/pV82SXV8UMeTPEabl2KNfdrGvDRva1EZS3QzK8GFIGpuaJNWXA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027586;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=n8Q2k6+sUJRVXTB8E/101NIbyQxKs20Lax+trB7f2AU=;
+	b=HfxJMcn1P6Fhru8zo38LKR1ogddP/zMCyPueJJM1t+iRLU71PNQ1VqnyBScp8iX7slPq
+	 BEdiMM+xPjmXUCIdjZ7nN5XSXynpOOLHowS4DYs33GG/5zXn+zMpVUsssU6gK0jYVM4MN
+	 uvFy/GdOLSUe8CKL2VpaSJ4KZnJHVjsfytRiQx1to4ywJA4Mr4Sacqqh+nSs6hN1Anb3Q
+	 6NqQFdSX5ceMOUQH9QGmedL3DqP0xtjBBkiXcYsRRXiVcTgI/4THBGg1iIQqjjPTgpysi
+	 cZXXo3vslMX77+gH9sZhLUGTjbKlHpYxLXTUOpUl71ioFDtSggFopIf+GVYCIF3DMjg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b="eA/D7s+6";
+	arc=none smtp.remote-ip=52.59.177.22
+Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE48606A327;
-	Mon, 30 Nov 2026 08:30:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAE48606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B93606A329;
+	Mon, 30 Nov 2026 08:33:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0B93606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Gi6etfMh
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CF5C4201783;
-	Mon, 30 Nov 2026 09:30:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796027410;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ba3X0YVN19zmka6nkIwqFzSoemQXYM2g1R8L6mz+UlA=;
-	b=Gi6etfMhcb84CLAu+pfbS4Uys6ldyesI/GIAQgODiAwjLx4kWpZX2kNYm/h3MCKwDoBEPF
-	B9uD0r+et02IG4MdOfKw/aD1kLW3UfIUSLDr1eM1+UWgUIRT6xqt1njED//vF7Z8hEUo+X
-	aqU/1+6B0vVXKAx7PgYrHjxFE01yOI8NpwcfNt5oz6hVb4MupGdqdlZgVkakBbbJr/4Jdj
-	9H8wxyeEHmFBmD6p5IRNsAfWMrRX3WIQUIZNOQfDUxej6WYnfBI/CsIBeG/j4TOqbKHE3d
-	58zvrhnvlnGQzEmlVRSMyIZ/gvf+khSSVM4NVYPpSHropYQbd164Pns4rJrIQg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796027410;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ba3X0YVN19zmka6nkIwqFzSoemQXYM2g1R8L6mz+UlA=;
-	b=el/NJOXZ6Oe7scNOlMgjet7I9KlpX0W1rsKy4xQDt+x7/DOgbMnxTri81BREw5vfWv43AR
-	MjoG3wg2dKLbWWwTe7iFEhcMmwuBN/l4rXSVbI/AHEleDlyqWudYeTOnTHXJqkaOSssf+f
-	selOlISZS+TCTFbMdDxHoKk5Wsw59tD1X11LYOWgoCIbXhPcwslvhfCjcdKap3JuJiA+Xy
-	9DfJaecO627O2CdbjwgOzr5RmRwWbe1aVsapQxIVV9jXCH6w9JjKT8Sx6wc7uqHVbBMqo3
-	8Be3tcylAURRFhdjW6/nofPrW1luorbOtFnUFQMR95MHVXbR9hF8QmOHz7qTKA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796027410; a=rsa-sha256;
-	cv=none;
-	b=TUvZgKLkwwjf1IeORbCiWLPaLHh9M4tWWVI/Qcw14QeFI1sYpM1pkstpsO06pljQ0hw15F
-	61Ni2f79969Y1GwUCtxaUMgLfTaBme58Ib29gXOPm/qf5vpDS3L+KTkbmu69LaQz2ljdZJ
-	1I7d6fxwzw0IwdXoEASk8uEm0E1+5171IqDDqowse/FPmkhlfM1XPDVpw+frHmYBKNpKbb
-	BJg0oVTOlYUs9btlG/9aqSbGJubbzYLTGpLNuP1zloojD2Jlys9p/7FGNhtlQEl9+s74GS
-	e07DJM8xAfj8l6JdMQdqKg7BvD++p+zrUBS4A66V2/lmjM9QgNYD7jUa9OoxtA==
-Date: Mon, 30 Nov 2026 09:30:09 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Zelong Dong <Zelong.Dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
-Subject: Re: [PATCH 0/3] can: amlogic: add support for Amlogic A9 CAN-FD
- controller
-Message-ID: <20261130-wakeful-rainbow-wyvern-dbdfec-mkl@pengutronix.de>
-References: <20261120080820.3340646-1-zelong.dong@amlogic.com>
- <20261120-positive-strong-rooster-bb80bf-mkl@pengutronix.de>
- <6dd79fd6-1504-42f7-9600-d915162acf53@amlogic.com>
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=eA/D7s+6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796027539;
+	bh=n8Q2k6+sUJRVXTB8E/101NIbyQxKs20Lax+trB7f2AU=;
+	h=Mime-Version:Date:Message-Id:Subject:From:To;
+	b=eA/D7s+60v7it4m9I2S6CXHwUP25aMQwso2LvQV+KvpeAVuG9PoljbgQbfnwydOTW
+	 hkpNVchz6auwvu82QsCMUuLEZGmnZZVxFoc02rd45PvV2f+Bx5HSUnNFbcBCZUNteZ
+	 TutWyUULoUiWMYqJLEhPf7oMESa61V7eNoQ5G7tE=
+X-QQ-mid: esmtpsz18t1796027533t21bb1fc5
+X-QQ-Originating-IP: xnjZiofelt77CHbWlUsZLH5cxetF7kItdqixiBJASwA=
+Received: from = ( [183.48.246.22])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 30 Nov 2026 16:32:11 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 3211602318136116084
+EX-QQ-RecipientCnt: 19
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,68 +58,87 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="jx4m7vhszl7o6ff7"
-Content-Disposition: inline
-In-Reply-To: <6dd79fd6-1504-42f7-9600-d915162acf53@amlogic.com>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Mon, 30 Nov 2026 08:32:09 +0000
+Message-Id: <DN8EMGRBM0PU.1S1QH1UEKO0O7@linux.spacemit.com>
+Cc: "Yixun Lan" <dlan@kernel.org>, "Benson Leung" <bleung@chromium.org>,
+ "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Tzung-Bi Shih"
+ <tzungbi@kernel.org>, "Guenter Roeck" <groeck@chromium.org>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Alexandre Ghiti" <alex@ghiti.fr>, "Sandie Cao"
+ <sandie.cao@deepcomputing.io>, <devicetree@vger.kernel.org>,
+ <chrome-platform@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
+ <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 2/9] dt-bindings: embedded-controller: Add SpacemiT K3
+ EC window
+From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
+To: "Wang Yang" <yang.wang@deepcomputing.io>
+In-Reply-To: <20261118085742.1817536-3-yang.wang@deepcomputing.io>
+References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>
+	<20261118085742.1817536-3-yang.wang@deepcomputing.io>
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: MLS+ZzjmY4bhWdjKJ4u65dCAEFOQcG87b7QEm9FpD4xFK+Aj+NwcAfU4
+	or/ciXNj5KI9RM1hZSXytfhCLALHJgGd9Eb6nNvx+2nrrhJMI/QlozU73d0Hm/4FUfuVePX
+	zXNxViKgiYbwmwdPEXJJyPEhfCagS83O2tM5Mp/mpMCyRLtRG2+s8pSoxBjWJEG1RGo0Y1o
+	rwKLBtoxTLCJFCuWgUtJ/p0rCWQPm1ufTKXzfhLabH9+8hasdanw/AJl2p7mj2qDNnCvrXm
+	+inJGBUIEsuPmYY/5pTCxRFKuw8yxpo4HcYua/uA2rzXmau7nw3caPLy5dOVAOEI/r/tn/h
+	4Hp0mSK2PZHjHnuL76K8kOu1o2skAHlhf0wd2enso6zgCigh6opfqig4zysWkZH/QW5+uB/
+	ulCI4H3cJRvurge2Yaj8ZB0QMl+AJFdmwutJ6WIjXbQ8eVoFK7XY78f/7+IJD/x0JhmlBmj
+	go1V4x4Yl0o6S2R6/Fbdl8/SH6Hp+ty74jnW2sozFKzEWK3tf+oH2YZ463o0rtr7fWBcEJ8
+	OgO6+Cdvvw0BWpmUdV9ntqzXMPINTzJzrL+XlVjyOOUkgum9gMYjXVe44ubSLiseQndcKZY
+	P7s+yzkkQHsHcxt/qnBsIxKHD7KBFDO6HLEzbnMJnWU3cf3SdfcviE0zoIH9ll9Pxw0iAkC
+	sPNn2oaeGBsPaEXXRH9xfEwLv83nuW88mz/Amatp3nywSQ9MMRh3KvQiCaoCFbBPLafKItV
+	pN+jJ74iLqk/xwC9cohpTuVl3IzwoC2V3a4jXR0VeK0Bj2QaS8my2UV3ROYHEbM5IwX6G9D
+	Ltxo5KCqrpmZI17vssKT0w94qUspgZ6C0Q47anqcm/FMu6lua9Hhnnxss3g29+u62Vy7bUo
+	QPjpVyXDNVzmS5nCijm+3Qi808CdzWLl6C9/K6SHI90c6CnFD/B+kkIRlXG130UPNryheBK
+	gKR6Pj/2dN1Tejx7t9ctWSAt1Cy+NytzPUpZ//KffuikZ6xWzF2soDG1OOBNTYueMl4t+PP
+	RgWgbd1wFqXMEPMu77vvE9gg2+tkmn1fe+djAKBQh7uaPgaDUxHQdPpzogDoNT8yQzDb+Eu
+	w==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-RECHKSPAM: 0
 
-
---jx4m7vhszl7o6ff7
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
+--d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 0/3] can: amlogic: add support for Amlogic A9 CAN-FD
- controller
-MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 
-On 27.11.2026 12:09:54, Zelong Dong wrote:
-> Yes, A9 CAN Bus Controller is base on FlexCAN, but some registers are
-> appended, and not for NXP chip,
-
-Was this done by amlogic or is this a newer FlexCAN core?
-
-> #define CAN_VERSION          0x3800
-> #define CAN_TOP_CTRL                            0x3804
-> #define CAN_DMA_CFG                             0x3808
-> #define CAN_TMTIK_CFG                           0x380C
-> #define CAN_TWRAP_INT_CLR                       0x3810
->                                                  /* 0x3814 - 0x3818 */
-> #define CAN_TIMESTAMP                           0x381C
-> #define CAN_WARN_INT_STS                        0x3820
-> #define CAN_MB_INT_STS0                         0x3824
-> #define CAN_MB_INT_STS1                         0x3828
-> #define CAN_MB_INT_STS2                         0x382C
-> #define CAN_MB_INT_STS3                         0x3830
-> #define CAN_STS_REG                             0x3834
-> #define CAN_ECC_ERR_ADDR                        0x3838
+On Wed, 18 Nov 2026 16:57:35 +0800, Wang Yang wrote:
+> Describe the K3-specific non-linear peripheral window in a vendor
+> binding. Reuse the existing EC keyboard schema and keep the Google EC
+> binding unchanged. Point the vendor controller child schema at this
+> binding.
 >
-> In my opinion, FlexCAN driver is only for NXP chip.
+[...]
+>  patternProperties:
+>    '^ec@[0-9a-f]+$':
+> -    $ref: /schemas/embedded-controller/google,cros-ec.yaml#
+> +    $ref: /schemas/embedded-controller/spacemit,k3-cros-ec.yaml#
 
-No - spacemit K1 support is currently added.
-
-> Do you think I should update FlexCAN driver rather than a new driver?
-
-Yes, please go ahead.
-
-regards,
-Marc
+Patch 1 points the ec@ child at google,cros-ec.yaml, which does not
+accept spacemit,k3-cros-ec, and this patch rewrites that line right
+away. Please add the EC binding first and have the controller binding
+reference it from the start, so no intermediate commit describes the
+child wrongly.
 
 --=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+Troy Mitchell
 
---jx4m7vhszl7o6ff7
+--d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaw00DwAKCRDMOmT6rpmt
-0rvlAP9Q168HWGGA6poz11FGERCXWY029QIu/3TYseNbmr5oNAEAuwBRrLtBGIkT
-SO1/+9YnXoW61OFZ2/UJbSTseieObwc=
-=BSU6
+iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaw00iSEcdHJveS5taXRj
+aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC+dlAEAu+SXX+lkUv3g
+n6WTX44fk/BIAqrC0Fv9b25RS6QzIGEA/jg8kzBLZdSsqPT0VRqBBZA+/8V7XT/T
+KP1bb0BNgQED
+=gM7v
 -----END PGP SIGNATURE-----
 
---jx4m7vhszl7o6ff7--
+--d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4--
