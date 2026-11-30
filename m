@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796080949;
-	b=xnirZtRB5KDpLa1MYtSlgdtRY2wKoSHkOk4CB4JzpEUqfIQlwAV4/YSxmRvIQ4xrH4KS
-	 z1bRsnyINtW5ISBoUwC2IDu8jvpemNMOLRDNSmwgCnyGuUi1bdQQxe20bP/uRUerGkwey
-	 qGm4J1LeyPBrY1fYubrfnFPufUh1hXIf7xoJ/pKEV0v/YBiUqx66iAS8w3a8L33a0eTZs
-	 wOv/8W77z3F/JmNx1mutrvS1ymC+q78UnzxaPZ7uB6nbdDCxhy09lbvDnF7tDNYc4b3U2
-	 TmUmcDUXs098ylnVmGo6sNyWsNFFvUUnYSafVt1Gc2hw7GVrajn+H/VmHAv4jtWYfkQ==
+	t=1796081149;
+	b=1DUYJJqrkpKAQAHSFKfndzZO4D930HtwXZlPwJF+KA/iETiyXJMg6iW1k6BMNqD+p1/o
+	 PlRCun6SUWsYc8FO/oPKFUmNiNJKsiB0eLG1rti8q/TXi9PlfUY9d1qB4yB8TMILJm+KL
+	 GE22vI5AKTIL8xbkp2RKKAraYrH+B3yZLvXd7ZMtCq4nxtvBWuH/J6aDvRRv3B6G8b8v5
+	 XryZWZF5VXzFbXbmBn03aTH1OqwcbprhXYlHiuJaGtFzCDAQhMH9GKY1wVGUNoaCl05rC
+	 tr+kqrTUWWt4VAO/CPB3yhabU0nZ9T/8woBpYCnr2+Ji+VMk39f+L2k9Qjgvw6S/JZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796080949;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=MVvHd96zDIGPBll45puxntrsxHDWx6HaqCRYXxM4hV8=;
-	b=fvmUlpJeWf1ZxcMHHuJOWpeVr/rzz/raAXGI6OJZ3LdBo4gikp81eQ+LC4DjZ/dH4qym
-	 AB0gYv+zVuTWrdAfMStN3yk8Ytao2s7jbmlp2fWjsSxyVt2qdXFBeF6PulEt70SlWT/8n
-	 qfWZpkiYR3fheQie63XXly3K30baMUL+ZsNVsN8Nfyt7cd2Z+wH0YogQmpONTkoMQ6iZO
-	 9zqKw0ypfw7pYwh1l14l2i2Aly3FTBKHkfnp3xCUwVOtHeugqenhQLnl1E1ZyBlDrTt+1
-	 KCF/Xmxby9WJ/hOmE/UIsOhqToWOJYPnifiI8D/SJ21gBam42UqHjRrEl94K3u0LHug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796081149;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=lyEcdmO0mRo8Xy+yG9+HEfCg/WfOOS1gi4vinhorZRQ=;
+	b=ouSulZxrToB5+s9DDSpZqdREr+Go36Ahq6l+Qi0GkdPrsP5reFgl6gHPr4MnsBWrgymt
+	 ZUDPDZWoyW6pxezC7S2jPwLIKCTmOM9Ibe9Sf5Ox3SiVbO2vq1mr0qgp0ziSwzDS5Sjeq
+	 3F8qfYk3hxfajI4rxGMXvAroP37afXQAr5bqsCLqpniN2brEiyNEljCU8HCYnk/iNQejQ
+	 DZZ12WifNdgg8lb6+PcA+pXkS9uiCO+lILvCchxipuzlT0IJOm8vfGOQhyEFQxVYTRVfo
+	 L81b3/b2Tk894cSmcBp6DxVeOCbGvKNPPt38CefJqEW1HVdQ82uA3WbPGDVIaIIFXtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="CGKMw/Ub";
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbcn7pBp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80FD9606A31A;
-	Mon, 30 Nov 2026 23:22:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80FD9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A83606A320
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 23:25:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=CGKMw/Ub
-Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id B73244015C;
-	Tue,  1 Dec 2026 10:22:23 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796080943;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=MVvHd96zDIGPBll45puxntrsxHDWx6HaqCRYXxM4hV8=;
-	b=CGKMw/UbfTl/C4PH4mGZ9KpkSCtdH+nRxXjyTprnnRWyFhhG7pl8+c30aZY9ZvxyhBXdZD
-	9gGMFfMbzLRk1szkH9U0RIHPeRhgaSO9BR2swpnu3jQR+4UptMeNFA/ZHyrfKDRsMYsvcX
-	KGLS0upbmIkTzWzzt2J0ecCkKgDfoFoOqXRa/6ZS1HzBzCv+3eg6f5QBKRTfP7QElZAsnf
-	Z1Vx9x8Sy/l7kAzaz+UmtwO80GnjioZ4G7ScTYvMxNI3z+YCdFf9f0JQMdapb2LC9Eloy8
-	J3k/Vxdzy80Fwhv47fJLVeBIPnIK2X/1HXsMK8Whc4KSdb5j8NCrVo1BMq59Ew==
-Message-ID: <be3b18bffdbeff56ea98da7927316b98f4dd2079.camel@d-silva.org>
-Subject: Re: [PATCH v2 2/2] phy: sun4i-usb: clear SIDDQ before the PHY reset
- on A733
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Vinod Koul
-	 <vkoul@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam	
- <mani@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski	
- <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai	
- <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel
- Holland	 <samuel@sholland.org>, Andre Przywara <andre.przywara@arm.com>, Xu
- Rao	 <raoxu@uniontech.com>, linux-phy@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 10:22:23 +1100
-In-Reply-To: <20261116105544.669029-3-vinicius.eduardo.pedrosa@gmail.com>
-References: <20261116105544.669029-1-vinicius.eduardo.pedrosa@gmail.com>
-	 <20261116105544.669029-3-vinicius.eduardo.pedrosa@gmail.com>
-Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
- keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
- VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
- Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
- KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
- muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
- fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
- 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
- QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
- duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
- KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
- EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
- DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
- ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
- N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
- ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
- MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
- hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
- SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
- 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
- uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
- mPNRYYcR0u2mNy1EJII04w==
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbcn7pBp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 207A71F0089A;
+	Mon, 30 Nov 2026 23:25:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796081149;
+	bh=lyEcdmO0mRo8Xy+yG9+HEfCg/WfOOS1gi4vinhorZRQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dbcn7pBppD7xI2cjPcy0UAbFr5w3JxE+kjsKfVgDt0ksjuEjVfb922sBf/IsDhfOl
+	 4ceFsHTWsHAmt3xVgRwynFsIo/sCPfZ3HMrbQyWuP63ZItSc9eBTI3JVZmzVs1eUXH
+	 cLATkMb+J0lNT3Q9z8r5rZcvyyUVXH91ErlCw+x0xkEnInvQC6pfJ5ISoVAUCoOxht
+	 W5o6Zh/tW6zxYuNGTtDU8AMCJg3JZcERXYx3RoL7qwZdpO0ZQwoLDEGMt9dA8l3eMK
+	 /MSN6nAK+E/epcGdFNo/+KKOHSzUXRWx/MC+O0SWbv/7ok/X9L18u2i/wWzE10ax+p
+	 ya0RksoB6VdZw==
+Message-ID: <sashiko-outbox-242227@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v23 03/15] net: phylink: introduce internal
+ phylink PCS handling
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Marangi" <ansuelsmth@gmail.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261129230558.612526-4-ansuelsmth@gmail.com>
+References: <20261129230558.612526-1-ansuelsmth@gmail.com>
+ <20261129230558.612526-4-ansuelsmth@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+Date: Mon, 30 Nov 2026 23:25:48 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -99,134 +60,190 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-On Mon, 2026-11-16 at 07:55 -0300, Vinicius Pedrosa wrote:
-> sun4i_usb_phy_init() deasserts the PHY reset first and clears SIDDQ in
-> the PMU HCI_PHY_CTL register afterwards. The order comes from the H3
-> support and the reason for it isn't documented.
->=20
-> On a Cubie A7Z (A733), the Wi-Fi module on USB1 sometimes came up
-> at full speed on the OHCI companion and failed enumeration with -62.
-> This happened in 3 of 40 warm boots with a separate local PHY tuning
-> change applied.
->=20
-> With that tuning disabled, the current order failed once in 31 warm
-> boots. Clearing SIDDQ before releasing reset had no failures in 60
-> warm boots in the same interleaved run, or in 10 cold boots.
-> Why the order matters is not understood.
->=20
-> The vendor BSP clears SIDDQ while the PHY is still in reset, in its
-> common host path.
->=20
-> Add a config flag for the early clear and set it only for the A733,
-> whose config is otherwise the D1 one. The other SoCs keep the current
-> order: the manuals don't specify one and they weren't tested.
->=20
-> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-> ---
-> =C2=A0drivers/phy/allwinner/phy-sun4i-usb.c | 35 +++++++++++++++++++++++-=
----
-> =C2=A01 file changed, 30 insertions(+), 5 deletions(-)
->=20
-> diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinne=
-r/phy-sun4i-usb.c
-> index e2fbf8ccf99e..c918085a9281 100644
-> --- a/drivers/phy/allwinner/phy-sun4i-usb.c
-> +++ b/drivers/phy/allwinner/phy-sun4i-usb.c
-> @@ -105,6 +105,7 @@ struct sun4i_usb_phy_cfg {
-> =C2=A0 bool phy0_dual_route;
-> =C2=A0 bool needs_phy2_siddq;
-> =C2=A0 bool siddq_in_base;
-> + bool siddq_before_reset;
-> =C2=A0 bool poll_vbusen;
-> =C2=A0 int missing_phys;
-> =C2=A0};
-> @@ -253,6 +254,19 @@ static void sun4i_usb_phy_passby(struct sun4i_usb_ph=
-y *phy, int enable)
-> =C2=A0 writel(reg_value, phy->pmu);
-> =C2=A0}
-> =C2=A0
-> +static void sun4i_usb_phy_clear_hci_phy_ctl(struct sun4i_usb_phy *phy)
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] net: phylink: unmasked pcs_interfaces in
+  phylink_parse_supported_interfaces()
+- [Medium] net: phylink: missing error return in
+  phylink_validate_mac_and_pcs()
+- [Low] net: phylink: duplicated PCS lookup logic across three functions
+--
+
+commit c48ba0ce83717f538fa9d39f574827e8fe636c78
+Author: Christian Marangi <ansuelsmth@gmail.com>
+
+net: phylink: introduce internal phylink PCS handling
+
+This commit introduces an internal PCS list in phylink as an alternative to
+.mac_select_pcs, selecting a PCS based on config->pcs_interfaces and each
+PCS's supported_interfaces bitmap.
+
+> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+> index 20759fe47eaa7..35e82cccd39a2 100644
+> --- a/drivers/net/phy/phylink.c
+> +++ b/drivers/net/phy/phylink.c
+[ ... ]
+> @@ -536,6 +559,21 @@ static int phylink_validate_mac_and_pcs(struct phyli=
+nk *pl,
+>  		pcs =3D pl->mac_ops->mac_select_pcs(pl->config, state->interface);
+>  		if (IS_ERR(pcs))
+>  			return PTR_ERR(pcs);
+> +	/*
+> +	 * Find a PCS in available PCS list for the requested interface.
+> +	 *
+> +	 * Skip searching if the MAC doesn't require a dedicated PCS for
+> +	 * the requested interface.
+> +	 */
+> +	} else if (test_bit(state->interface, pl->config->pcs_interfaces)) {
+> +		struct phylink_pcs *tmp;
+> +
+> +		list_for_each_entry(tmp, &pl->pcs_list, list) {
+> +			if (!phylink_validate_pcs_interface(tmp, state->interface)) {
+> +				pcs =3D tmp;
+> +				break;
+> +			}
+> +		}
+>  	}
+> =20
+>  	if (pcs) {
+
+[Severity: Medium]
+Should phylink_validate_mac_and_pcs() return -EINVAL when state->interface =
+is
+set in pl->config->pcs_interfaces and no matching PCS is found in
+pl->pcs_list?
+
+When pcs remains NULL, phylink_validate_mac_and_pcs() skips PCS validation
+and validates state->interface against MAC capabilities alone, allowing a
+PCS-dependent mode without an available PCS to pass validation and later fa=
+il
+in phylink_major_config().
+
+[ ... ]
+> @@ -969,12 +1004,22 @@ static void phylink_pcs_enable_eee(struct phylink_=
+pcs *pcs)
+>  static unsigned int phylink_inband_caps(struct phylink *pl,
+>  					 phy_interface_t interface)
+>  {
+> -	struct phylink_pcs *pcs;
+> +	struct phylink_pcs *pcs =3D NULL;
+> =20
+> -	if (!pl->mac_ops->mac_select_pcs)
+> -		return 0;
+> +	if (pl->mac_ops->mac_select_pcs) {
+> +		pcs =3D pl->mac_ops->mac_select_pcs(pl->config,
+> +						  interface);
+> +	} else if (test_bit(interface, pl->config->pcs_interfaces)) {
+> +		struct phylink_pcs *tmp;
+> +
+> +		list_for_each_entry(tmp, &pl->pcs_list, list) {
+> +			if (!phylink_validate_pcs_interface(tmp, interface)) {
+> +				pcs =3D tmp;
+> +				break;
+> +			}
+> +		}
+> +	}
+> =20
+> -	pcs =3D pl->mac_ops->mac_select_pcs(pl->config, interface);
+>  	if (IS_ERR_OR_NULL(pcs))
+>  		return 0;
+> =20
+> @@ -1271,10 +1316,37 @@ static void phylink_major_config(struct phylink *=
+pl, bool restart,
+>  			pl->major_config_failed =3D true;
+>  			return;
+>  		}
+> +	/*
+> +	 * Find a PCS in available PCS list for the requested interface.
+> +	 * This doesn't overwrite the previous .mac_select_pcs as either
+> +	 * .mac_select_pcs or PCS list implementation are permitted.
+> +	 *
+> +	 * Skip searching if the MAC doesn't require a dedicated PCS for
+> +	 * the requested interface.
+> +	 */
+> +	} else if (test_bit(state->interface, pl->config->pcs_interfaces)) {
+> +		struct phylink_pcs *tmp;
+> +
+> +		list_for_each_entry(tmp, &pl->pcs_list, list) {
+> +			if (!phylink_validate_pcs_interface(tmp,
+> +							    state->interface)) {
+> +				pcs =3D tmp;
+> +				break;
+> +			}
+> +		}
+> +
+> +		if (!pcs) {
+> +			phylink_err(pl,
+> +				    "couldn't find a PCS for %s\n",
+> +				    phy_modes(state->interface));
+> =20
+> -		pcs_changed =3D pl->pcs !=3D pcs;
+> +			pl->major_config_failed =3D true;
+> +			return;
+> +		}
+>  	}
+
+[Severity: Low]
+This isn't a bug, but the PCS lookup loop across pl->pcs_list (and the
+mac_select_pcs vs. pcs_interfaces dispatch) is duplicated across
+phylink_validate_mac_and_pcs(), phylink_inband_caps(), and
+phylink_major_config().  Factoring this lookup into a helper would avoid the
+duplication and keep the missing-PCS error handling consistent.
+
+[ ... ]
+> @@ -2042,6 +2168,62 @@ void phylink_update_mac_pause_capabilities(struct =
+phylink *pl, unsigned long mac
+>  }
+>  EXPORT_SYMBOL_GPL(phylink_update_mac_pause_capabilities);
+> =20
+> +static void phylink_parse_supported_interfaces(struct phylink *pl)
 > +{
-> + struct sun4i_usb_phy_data *data =3D to_sun4i_usb_phy_data(phy);
-> + u32 val;
+> +	struct phylink_pcs *pcs;
 > +
-> + if (!phy->pmu || !data->cfg->hci_phy_ctl_clear)
-> + return;
+> +	phy_interface_copy(pl->supported_interfaces,
+> +			   pl->config->supported_interfaces);
 > +
-> + val =3D readl(phy->pmu + REG_HCI_PHY_CTL);
-> + val &=3D ~data->cfg->hci_phy_ctl_clear;
-> + writel(val, phy->pmu + REG_HCI_PHY_CTL);
+> +	/*
+> +	 * Only add PCS-supported modes that phylink will select a PCS for.
+> +	 * Otherwise, phylink may accept a PCS-only mode and configure it witho=
+ut
+> +	 * a PCS.
+> +	 */
+> +	list_for_each_entry(pcs, &pl->pcs_list, list) {
+> +		DECLARE_PHY_INTERFACE_MASK(pcs_interfaces);
+> +
+> +		phy_interface_copy(pcs_interfaces, pl->config->pcs_interfaces);
+> +
+> +		if (!phy_interface_empty(pcs->supported_interfaces))
+> +			phy_interface_and(pcs_interfaces, pcs_interfaces,
+> +					  pcs->supported_interfaces);
+> +
+> +		phy_interface_or(pl->supported_interfaces,
+> +				 pl->supported_interfaces,
+> +				 pcs_interfaces);
+> +	}
 > +}
-> +
-> =C2=A0static int sun4i_usb_phy_init(struct phy *_phy)
-> =C2=A0{
-> =C2=A0 struct sun4i_usb_phy *phy =3D phy_get_drvdata(_phy);
-> @@ -270,6 +284,10 @@ static int sun4i_usb_phy_init(struct phy *_phy)
-> =C2=A0 return ret;
-> =C2=A0 }
-> =C2=A0
-> + /* Some SoCs want SIDDQ cleared while the PHY is still in reset. */
-> + if (data->cfg->siddq_before_reset)
-> + sun4i_usb_phy_clear_hci_phy_ctl(phy);
-> +
-> =C2=A0 ret =3D reset_control_deassert(phy->reset);
-> =C2=A0 if (ret) {
-> =C2=A0 clk_disable_unprepare(phy->clk2);
-> @@ -321,11 +339,8 @@ static int sun4i_usb_phy_init(struct phy *_phy)
-> =C2=A0 clk_disable_unprepare(phy->clk2);
-> =C2=A0 }
-> =C2=A0
-> - if (phy->pmu && data->cfg->hci_phy_ctl_clear) {
-> - val =3D readl(phy->pmu + REG_HCI_PHY_CTL);
-> - val &=3D ~data->cfg->hci_phy_ctl_clear;
-> - writel(val, phy->pmu + REG_HCI_PHY_CTL);
-> - }
-> + if (!data->cfg->siddq_before_reset)
-> + sun4i_usb_phy_clear_hci_phy_ctl(phy);
-> =C2=A0
-> =C2=A0 if (data->cfg->siddq_in_base) {
-> =C2=A0 if (phy->index =3D=3D 0) {
-> @@ -1013,6 +1028,15 @@ static const struct sun4i_usb_phy_cfg sun50i_h616_=
-cfg =3D {
-> =C2=A0 .siddq_in_base =3D true,
-> =C2=A0};
-> =C2=A0
-> +static const struct sun4i_usb_phy_cfg sun60i_a733_cfg =3D {
-> + .phyctl_offset =3D REG_PHYCTL_A33,
-> + .dedicated_clocks =3D true,
-> + .hci_phy_ctl_clear =3D PHY_CTL_SIDDQ,
-> + .phy0_dual_route =3D true,
-> + .siddq_in_base =3D true,
-> + .siddq_before_reset =3D true,
-> +};
-> +
-> =C2=A0static const struct of_device_id sun4i_usb_phy_of_match[] =3D {
-> =C2=A0 { .compatible =3D "allwinner,sun4i-a10-usb-phy", .data =3D &sun4i_=
-a10_cfg },
-> =C2=A0 { .compatible =3D "allwinner,sun5i-a13-usb-phy", .data =3D &sun5i_=
-a13_cfg },
-> @@ -1029,6 +1053,7 @@ static const struct of_device_id sun4i_usb_phy_of_m=
-atch[] =3D {
-> =C2=A0 =C2=A0 .data =3D &sun50i_a64_cfg},
-> =C2=A0 { .compatible =3D "allwinner,sun50i-h6-usb-phy", .data =3D &sun50i=
-_h6_cfg },
-> =C2=A0 { .compatible =3D "allwinner,sun50i-h616-usb-phy", .data =3D &sun5=
-0i_h616_cfg },
-> + { .compatible =3D "allwinner,sun60i-a733-usb-phy", .data =3D &sun60i_a7=
-33_cfg },
-> =C2=A0 { .compatible =3D "allwinner,suniv-f1c100s-usb-phy",
-> =C2=A0 =C2=A0 .data =3D &suniv_f1c100s_cfg },
-> =C2=A0 { },
 
-Tested on an Orange Pi 4 Pro enumerating the onboard USB 2.0 hub, a USB dri=
-ve chained
-off one of the ports, and confirmed the partition table was read by the ker=
-nel.
+[Severity: Medium]
+Does phylink_parse_supported_interfaces() leave unavailable PCS modes set in
+pl->supported_interfaces?
 
-Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
-Tested-by: Alastair D'Silva <alastair@d-silva.org>
+phylink_create() rejects an empty config->supported_interfaces before
+phylink_fill_available_pcs() runs, so MAC drivers that require a PCS for so=
+me
+or all modes populate those modes in config->supported_interfaces as well as
+config->pcs_interfaces.  Because phylink_parse_supported_interfaces() copies
+pl->config->supported_interfaces into pl->supported_interfaces without first
+clearing pl->config->pcs_interfaces, any mode in config->pcs_interfaces that
+is also in config->supported_interfaces remains enabled in
+pl->supported_interfaces even when no attached PCS in pl->pcs_list supports
+it.
+
+Should pl->config->pcs_interfaces be masked out of pl->supported_interfaces
+with phy_interface_andnot() before ORing in the interfaces supported by the
+PCS instances in pl->pcs_list?
 
 --=20
-Alastair D'Silva
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129230558.6125=
+26-1-ansuelsmth@gmail.com?part=3D3
