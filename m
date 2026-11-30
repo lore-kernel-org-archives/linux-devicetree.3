@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796019545;
-	b=qqRd7NHA6ARUS7sbEc7oKAio5Ri1vNaSzMSh/dpLR14qGuO+w/gT+FlOxADC/LeMET9K
-	 NOeQ94PNbDX3XyeGdxbWzxYYlw6i51j/c2AFDxXB7OtpmdntA85tsjn30z8/YEkSdXoKc
-	 Efe9/gHv7/A7nEu2co5HYEKhA4Ea+wYazDdfEej1DX/nZ4C8CiTvb1PfX6d5HJUfupMrE
-	 ReQCi+4tsTWQTZyEgRbByv54YXtDTO63wa786RQLrAONY6PfL0WlD1H03Wnp735bCsnUt
-	 SPVQeuvLC8Mxy4Fjy+qRZswvEhHHd0ebwMjaClmWSVOK0Ilr16wOESusPyaYUILGLyg==
+	t=1796019552;
+	b=xre6BJJQhtvg47h0CH0MtvmHclyn2vSfJ7IpSdaL2KI7tpX8N/4tIHeRKwpTDYzCn3Hv
+	 Oe6r9bYdI5Yx6qOkWo07EJu3V66RKHxNyU4xifqb40HwGcZDnhOOVo7gtnIXqQcvhoMuV
+	 +nmDmfPzrT53syoUoejZ1Ih5T3x6ZSR1LbAWaLHwx+oOlMpn+z3+ssJmS0oDtgEPgbYJv
+	 /j8VX/Bj3S9hhUgOgZncn43bxvxhO2PIBheWMszcryxwB0ts/2jPNpHMBU3k/LZx9adu5
+	 a8ic5zw8EfZN2bokDqUyDiXMgNLVNUVxNeyxHcPoGVGPZZ5V+Vpd0yd5TD5FwQPXoLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019552;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0Dazl0wFHVjx14HdnremuT7takwraLBdP4Dk0rbBKLE=;
-	b=Hr6irZTMZDMF8s04VbojC5m65rpHEQ+IiiZmGFa7/entlksdn0CKGjn6QWagvv9sS0Ob
-	 sQ3JV/DaI3fDjy7cqkX9pOQe0E7ZL8mMeH+mX3T56k6inHzQmlUlI4mADKM+e9OGFCmpI
-	 bRTyBArpBT79iPcfTRKYQ9TQndv1HrwZf35vWjUEkGvyQ2frL4sqKMizv3W36PHZIeuM3
-	 93M2OVLn0nMwNvefeqW63IArAktKyYzrcNnQAC/bhctw4/UpRScF3uZsg07/lM+NcM+Ju
-	 GT0CtpR/Uf5gjhwenYwwK05K2Um8R11XYMclO1Ih+Ziaam9DdWXyKV8nLHXEEiXbmhA==
+	bh=L58DRToP1KR5YOZq6KCs/JPIDfkwMp9rr+0aYMp3MlY=;
+	b=qky7RvuF0vn74mPc0V8IdoAoFCz2Nq/t2JVLy5fT5S4E45IRV+OK3isHCqB+gJDfmN6R
+	 7IKZWgDjwc/+qdRdJg+PmavsETimirBPh3/AU6r3w+kS1ET+w8db5Kbj39qjprWxyXXz2
+	 JW8MM5ke2pZcYhi59mTND5ogEqGB+jFLvgr827kCnBTvIXuyPOL+MvokW3okpAGb6ymjY
+	 VdS1rRJUpWWhyWp+cmOEKfJ3OxiKqnqj1vbzHQdPMi7j46JyQs4WV+Nkh1O71p0GQU0iQ
+	 qmZChYA9lMbr0sFyq2WszRBRHNLVVm7iNR4mlWMOwZX0Um26RKHkKysR6F42tFNF3oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ipuwSfaI;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t3Ri2+rJ;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5276D606A320
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 06:19:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5276D606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22817606A320
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 06:19:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22817606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ipuwSfaI
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386c336eab8so7126282eec.0
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 22:19:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t3Ri2+rJ
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b3b4944a0eso7200099c88.0
+        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 22:19:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796019544; x=1796624344; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796019551; x=1796624351; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0Dazl0wFHVjx14HdnremuT7takwraLBdP4Dk0rbBKLE=;
-        b=ipuwSfaIGbsREiNc8/bp892FmBHn6pzpZD7NLoIyCNOGEeyhbnv5+UyX/vJWr8KiRP
-         Sax/4b2wrWjWDhU+O4t2HclwNFzQldsXrmyoFAUuYCWB57Aw92xf9rmhGC+2pXErOY23
-         OsIHhviRt/aVfzDEOl0lLjaCwBgD8HQtvdcVC4ziQe4DbMh42oxiwWQWqINTl4j4/dua
-         96Omnu6hy6F4tNld6pe9p7YIGQyFkNcF0rlJlt1GyiYyNq7GXU9bC3t28y6NF2Q21JTW
-         JO3gsI9DyGoTs8Atgy67MMcrzk0hFjd3fC1ySyHu8hk0aq0XoFlP9gfSaqAmCN8+8BGu
-         2hOg==
+        bh=L58DRToP1KR5YOZq6KCs/JPIDfkwMp9rr+0aYMp3MlY=;
+        b=t3Ri2+rJ1ROmPk/42+aJaCHvPP0iY9k+QN74afeLBBYVeSQ0HiYcWRZm3ooZS0J+D+
+         MLE96y+e6+QqdUBgErqp3SqtC88VUu7cMogJ8OTYYbudAt/AHcBAHGvBrHkbAyZCNeMV
+         PJbnJeXEi4N5S7op8v4uJbpqM20//4t37dGxqGirQ0Pgysa+2SzvIgBmOeYDx0rH4MYo
+         +O3W08DMawHO6fUdE0POa+/wBgPQKfawg/0JG/wgNRNa4a/h/64kAp7AamT3NSTTQh5+
+         e33VWlUsu6ykK9FtiKKANFjKBKzxFBLZqSpkUHwifL4T9VlU2Coam04c1hVMFw+na+5e
+         pA7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796019544; x=1796624344;
+        d=1e100.net; s=20260707; t=1796019551; x=1796624351;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0Dazl0wFHVjx14HdnremuT7takwraLBdP4Dk0rbBKLE=;
-        b=v7brRHrRFmOwzKj+EVrj/qNKQ8SWq6NNjHfNJiwlpj5LDUEjOpRReuYmjXfHQNIBiK
-         KuJHrtr052okXVPu83X9uzoGd0EGtrS0a4bKbAqouZcSQDl/pLz5TO/ytDgEb8czFjHK
-         UfQWi78CWUk+HFupZvXWPWREqJGK1rH3fFlzWSjY1sV5DxN2Axie9H9z+1S2bAE6KMgz
-         a8JFg2wmNRr4PLoz0Ay7Ztt0TdqKQugmSWBFeO0ZMXrF5mqM/aVcQfKw+KeUhIybLZvk
-         D7XVAnEERUEWpuzAgeW8JwKXx1Mq7AJOCEqACQmk5kjhnhvNZ5eJoFhMAd3M2QZ1vuwf
-         cf1Q==
-X-Forwarded-Encrypted: i=1; AL+hErHLr9WZ2T2JGvb4QTYczr/bPdGZ5b4DNPzZw9GLO6AEu0x/H8UXwoKkDbz81fPtHZJwN3ZF6iyoj0ri@vger.kernel.org
-X-Gm-Message-State: APuU4Z8qdcr8wAxPRP8x7KKCHMnEjw2Br/a5ULPTWRs/GEO2n2UqaVB4
-	ZjDmmPZibV9wCLCq81vJctLQCayrEHQw7UeKdcHtIPo3kf+PWlg5NTLG
-X-Gm-Gg: AZFdTZfycJIDZ/vAAi/wlaF0kC4yloFxjm1rAjp1TQfCCaf4DsfW9QlMjNaQUGPSduQ
-	2KR2LDpZEZkIS5kgbeK+A1BBLjRYSdW69gUTJIXJQT5x/I6g0AqEYBRHFoX911/4Dt+Zej+DP1I
-	D2aQfvfoWZuGCpqksWsh0Lo0JDDWgL1VGPEgX/iOEeGBynW+hW/J7Iac6zApVjlqfvdi/IJMXfT
-	VGwoN1S94qIHV3c2WrSEDCpJR2N+/f04rCZr1XHO0f0uymnJKL4OvZhNjsrw50iu9EYvVByJ0BK
-	mvDeqsggR7T/5kp2FSCcEYVWZl/I0ERNz7h0180y8n3vpX2dj/OJ5CYn4LHSGslW1VL+YgbJ9hM
-	SzQr8snV04tUs8i5h2/a0YsdOGS16WJn8OgM97FpBVGLnLd3kBchhnyflFf6YBisk45mtbJlbjf
-	DJdSoY6HxYxnUkFtpjEYirUTlCJLlP2g8lospuYk2te1ZwKC+K2skI4QujPM9XUKtFZDZGDFNht
-	peRQN8g9LLgmOW1/WIz1XeeFdQnpdgznlVboRX7Bwb2us8cUgaiGsm6r83vr3e510DxDb/UO99Q
-	1kY6FeFIhqyAUHmVKUGyXQyLl27jaIOpdxBCgGjc8ZjR
-X-Received: by 2002:a05:701b:4583:20b0:1ab:cbd0:1c96 with SMTP id a92af1059eb24-1b55247f0e4mr29659547c88.4.1796019544186;
-        Sun, 29 Nov 2026 22:19:04 -0800 (PST)
+        bh=L58DRToP1KR5YOZq6KCs/JPIDfkwMp9rr+0aYMp3MlY=;
+        b=dSrW37W1m4rBFjhsV62ZBDiaXaLWSVILzwrzSQ0ax2ec+rNVpoHRYMSLetYbDP+Ys3
+         s1h23PeszN71HZ+R6DvBwY7RNilDvvulnbO0kEcueFOqjqai3K07px79KH3gHGxJusbI
+         +nQ3pXTWm2HdFGjzjJUsq8Vlp0JAOO2iCPOZzWx0wDFJ7CpEK6jk85nzuzuW2lGU/KG5
+         ztShkV5cjvOGM7CHFTwZdi6XlLKO0nTUj++LvgoXlPNYfpcWhA0zAWFrwX0nufrQidyF
+         uw0xebn6l9dVwV1gCVJNYXhNtg4kDw5hXTVPKlHMg1rve9NSiDFBiWbu5JErlIa/fssa
+         wMoA==
+X-Forwarded-Encrypted: i=1; AL+hErHAV+Qz+IiLkwzgWpQwb23Yt10qc2IuLTq9AbDc6daC9WTxsz4awRfwKDm617voFJnHZSVoN2Va+5ov@vger.kernel.org
+X-Gm-Message-State: APuU4Z/XI/ORApUva5EyqFqG+6hCr2x3w8tDkfXApcn1afIKYpN8ShaO
+	M4eH2pyD0dPhJSXDusgT6ig2g0BSOyCvTwUxc6J5bmNGt+SOD95harIw
+X-Gm-Gg: AZFdTZcHHmW1wngrwW4QNegWAcrq6wJZ56wPQrt77M8ADNQk4/TpvFERYEZQuxOZ4Up
+	cdaCtG0J70w+77nbKD7xp1t2dDwQYd3AYT3EusfguWblF5jkwR42tfew+EjIjOto5UD7iSknJAB
+	zZY3mIEZK1VgmUNh6qV1opVVvD7ZELZnSZoLghQUQCWV/g6kQ42didrUgvTFtKQmfD7v8d1MB3D
+	Y1IHVYWg3RagujLvlGsmLJ2oLzaZhADHpgXTqPlrDYKVO/yigmyilmf02j/6OtZoUTpVnFUeCRs
+	x7p4Dt6VwRU+SejCXwU78JkNZBHbmra+0sewNPzYWJq0VpVq3aY1pH2/QG1IrCLgursKYcAT8pe
+	zAzZ6N/xSnvuJdaBquxP9oShJWuD7yInrPK1daTJEdMbcN9Hco7xg5xS6mdAdWkfqSAWMURdOe8
+	8V8n0W7j3sfjYCZADRd8vwVYBOm+7+PNCfusCv6z4uN2e1sWreCXIdmQ576fmXreu+V1tmGh0ci
+	EXGWpfuxNnqbHI0AmdYHOT6houNWW2orbXI0Rk0VfFvAXl0C4x3L2wQnh7M40esH6uFBt7rWehu
+	HdKWkqEaG8dQcStp6aPo4/5GcSrEuP31dIBEY1fOlp6K
+X-Received: by 2002:a05:7022:45a7:b0:1a8:4997:65f6 with SMTP id a92af1059eb24-1b5568c7032mr45651161c88.20.1796019551049;
+        Sun, 29 Nov 2026 22:19:11 -0800 (PST)
 Received: from localhost.localdomain ([183.82.31.95])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm122120784c88.9.2026.11.29.22.18.59
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm122120784c88.9.2026.11.29.22.19.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:19:03 -0800 (PST)
+        Sun, 29 Nov 2026 22:19:10 -0800 (PST)
 From: dineshkumarv85@gmail.com
 To: Frank.Li@nxp.com,
 	robh@kernel.org,
@@ -90,11 +90,10 @@ Cc: daniel.baluta@nxp.com,
 	linux-arm-kernel@lists.infradead.org,
 	kernel@pengutronix.de,
 	festevam@gmail.com,
-	Dinesh kumar v <dineshkumarv85@gmail.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v6 1/3] dt-bindings: vendor-prefixes: Add ADLINK
-Date: Mon, 30 Nov 2026 11:48:18 +0530
-Message-Id: <20261130061820.66437-2-dineshkumarv85@gmail.com>
+	Dinesh kumar v <dineshkumarv85@gmail.com>
+Subject: [PATCH v6 2/3] dt-bindings: arm: fsl: Add ADLINK LEC-iMX95
+Date: Mon, 30 Nov 2026 11:48:19 +0530
+Message-Id: <20261130061820.66437-3-dineshkumarv85@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261130061820.66437-1-dineshkumarv85@gmail.com>
 References: <20261130061820.66437-1-dineshkumarv85@gmail.com>
@@ -111,28 +110,36 @@ Content-Transfer-Encoding: 8bit
 
 From: Dinesh kumar v <dineshkumarv85@gmail.com>
 
-Add the ADLINK Technology vendor prefix for device tree compatible strings.
+Document the ADLINK LEC-iMX95 SMARC 2.1 computer-on-module
+based on the NXP i.MX95 application processor.
+
+The LEC-iMX95 module is mounted on the ADLINK I-Pi SMARC Plus
+carrier board. The compatible string "adlink,lec-imx95-ipi-smarc"
+identifies this module and carrier board combination, while
+"adlink,lec-imx95" identifies the module itself.
 
 Signed-off-by: Dinesh kumar v <dineshkumarv85@gmail.com>
-Reviewed-by: Daniel Baluta <daniel.baluta@nxp.com>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/devicetree/bindings/arm/fsl.yaml | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index e467da45cd7a..162a4a9d8c18 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -68,6 +68,8 @@ patternProperties:
-     description: Analog Devices, Inc.
-   "^adieng,.*":
-     description: ADI Engineering, Inc.
-+  "^adlink,.*":
-+    description: ADLINK Technology Inc.
-   "^admatec,.*":
-     description: admatec GmbH
-   "^advantech,.*":
+diff --git a/Documentation/devicetree/bindings/arm/fsl.yaml b/Documentation/devicetree/bindings/arm/fsl.yaml
+index cb99fb74805b..9d3464da4dd3 100644
+--- a/Documentation/devicetree/bindings/arm/fsl.yaml
++++ b/Documentation/devicetree/bindings/arm/fsl.yaml
+@@ -1577,6 +1577,12 @@ properties:
+               - fsl,imx952-frdm           # i.MX952 FRDM Board
+           - const: fsl,imx952
+ 
++      - description: ADLINK LEC-iMX95 SMARC module on I-Pi SMARC Plus carrier board
++        items:
++          - const: adlink,lec-imx95-ipi-smarc # LEC-iMX95 module on I-Pi SMARC Plus
++          - const: adlink,lec-imx95           # LEC-iMX95 SMARC module
++          - const: fsl,imx95
++
+       - description: PHYTEC i.MX 95 FPSC based Boards
+         items:
+           - enum:
 -- 
 2.25.1
 
