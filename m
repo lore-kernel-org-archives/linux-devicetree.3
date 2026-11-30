@@ -1,85 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796027226;
-	b=KFkvvPP3R/yLon1SJIu4vX6foDaTbbFpkXkVPCq9LrVZPU9zOjjAjClQ/8M1Z7svEsS0
-	 VvoIAI2hC5N0w/ApKt9MT7uHTLErUaC9f82FXFUVLYtyNhrigcu40Uk9BIlGpvgf6rown
-	 o+mbeBJNyp552+JRJMZ1pAoWlghHJ+6tqdjk0hsvzxlJVbnPup+zmnTTXW9JReFs26jg9
-	 RYtjcxph60Gnvc1H1G96qA7ULg4XkYXh0JTrbNVJCZBpsLVPLNMT9gc1m5kGPB6HVggJF
-	 2/TJVF/NxmKixQL1eayjXgh1LOaPRUa29m2QRtMFYw2gmj84a9GpHY+A2v97THs252w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027226;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=guWOb7yR5xDB8kwOzwouhhaUEmoJkc1WOLdHGJmNrAU=;
-	b=20683XybJQhXiG6FFFbkKXPQNnG1zkYNS3MTFAmXQMfhnBb4/xkzcK5NokGyB7j7bFCJ
-	 hxOQCHfCcyuYVYSLdd7UKzAC9a4TJZ5iOlS5OTGKyS3fJD6xC9qA1jY5RsLYqxJfGkQfh
-	 jAhX8hrK0CW8W1QNlfI2XRV+r/vtdOho7Xze2ZHKWreX43/vJYbo00BmNuw8vQc5/VJVS
-	 8lxDJSUKukOXCiqQr8JNm4EmPneGuhdZ7B/Qg9oD5uyNFjCyPp4jqQKOVuZeQjEyxXois
-	 oJZF4lxl4uuCOhGUeO49MSSGORA4QX2883aYsl7y8DuN/JvxzC14K4FdO142bJVBSZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=BWZOrK2A;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.149
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796027236;
+	b=w+Agpc0U+ooXCjyAc1XyOxIV7o8UCvG6jK3rC1LKHSUQA+ZXZ/wY9RN+hifB7PPRIhZb
+	 viQduwjQSIoWG0drJ3XhEWobxz5Y7a6CU1KQGJEvKTDKPm9rewg8XlW6wIvd1Z3WP/WWR
+	 zwlpHvXw7KTkh6Bep4Gvu8G2mNneDTc5ckPdC3WjplOXxlPG59B670UNcahPdxHKNS26H
+	 hyIhz8+uwHDeB88g9KlmtniVKW3kNKKipADeoZATi2/MItid74i921DVGOED8xrEeHUpu
+	 jSmNHgljYIhRdgtRmrnS8RuYemvQaICr+/mAl1t0SQcdIAPbC7X/kaifEQ4jXJv5H1g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027236;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ITBQId6nWJDryXmXSx9S1aDMDjIcupiaOCQsP6FXM+8=;
+	b=D9Xh1fYi5g0KDSxth0Cgd9MabC/YysRwUQEB7iC8NvhZhY2XQyWVS5plPcM4bFdbFSEE
+	 ZYM9ohoYbp3JZ+7vWEmlQ1QT/io0MkyR/ASBAvCkZRml403y9gCAaZ/n0AADeZm/acXvZ
+	 3tdBnsXExp1cihHBJJEsjfEaJZGwRKFC73otblu9XaxOvVT32J9WTzhXgebVPQ68BXxrW
+	 tV/Cxth814PLjZJ6W+c5sL4ZLSJN52vtCpuaAW25PHYOYvCBx8BfORNmr1jzeYvD3aQjs
+	 Lo2KgoiJgAcAPV+dB99C299i6dHEdPUFrr4ZHMbApPoQiBaEa8DnXt1Mpgx7FnmdpbA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.149
+Received: from out28-149.mail.aliyun.com (out28-149.mail.aliyun.com [115.124.28.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBBA606A32A;
-	Mon, 30 Nov 2026 08:27:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BBBA606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=BWZOrK2A
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id EB131200037;
-	Mon, 30 Nov 2026 09:27:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796027223;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=guWOb7yR5xDB8kwOzwouhhaUEmoJkc1WOLdHGJmNrAU=;
-	b=BWZOrK2AuysNYbEzIHbcks9vsPW9xj5zbr4eTqoeQeJji8JRiHdBar0lTHQx86q5yHMqYz
-	SMWzyUVPHiZdsHg+yEkyuaH0ti4Zvb36/Jj3rt7UNbDeYujfUaPyy1kg8Yzd22Alkpxyk8
-	qdYAxiVFARONO+M5mUpbnGgNYiNqELFxfJY+NbppWUafgGWI7pOFYeHUXwEDbgGwoGzARz
-	LLbWJMSIxh1AxirWjZwiG4M7aok/wuuoVNH4TZHbyxVlB3KAjpRkUlomreUyFjglxGMD9n
-	LQdJLWV4nKxh2XB+NgCeAVoQ9s5NwAZuY1CuyxiXD3M47Rce/8TbpAY1kpIc7g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796027223;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=guWOb7yR5xDB8kwOzwouhhaUEmoJkc1WOLdHGJmNrAU=;
-	b=FmSSklN7aYsSLPCXCHvhoAoBIgCXoiCp79qKJYmGNUyVMNso2jzXZBnIhOLRJzX1VGHRbZ
-	R5tQetkmfzsZ8J4v+Psw0FgKpPoQJp5E/TeEUnSadtnzPJuJLLFR2DEfmqaprgXKG8dGCr
-	ih0f6m5vVKpEX/YE5oZlqMFgH1H0tecxjzzhkoD3mtoYhJuvCpdbiVD2poE4aO6IuIRKWZ
-	7xAzmaUN0L0U3W15bo+/s2B6K5v7B+QmCJ2HX9l5c1+eeMDPKTjGd7Q7L7xhU7pR0P7Q5d
-	9IjMSDO+kDj1Aa3/MVqWN/QvCNOWgNqL8C1mrkAljzLx4Qkz82MG4SDx8QhIEw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796027223; a=rsa-sha256;
-	cv=none;
-	b=M+LcWlrvhgzWZqt7dk6lJOFMx00gw8stOv4PlULf+pFuZ4GW1g1p701Jti7JuQeAtjkeBf
-	yS9xwdrFEIfKOIQnGtQzvkwPXUEK9PLF/5G1YGETSaDjHDq3T2OV0humFxaKX4My+gNhQK
-	AmUnaiw8K6aNcbciOXxxWvm0GOG1Yt8LM/WZPdmG12KSAUk7jj6nmdmXy2ntdW41ZJux4d
-	5VuRA5BbWyxPAoUzgVGWvXx9FK/o0DL0Ix+fO7Po95BPC7UBF1EMX59anulLmM1UYawmU1
-	obxda8zneTEQDxBsGG0TYW7gvuR8b9mf+G7L/IRyBA+mth8YIxWLxAAqleIh8A==
-Date: Mon, 30 Nov 2026 09:27:02 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Liu Changjie <liucj1228@outlook.com>
-Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-can@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, spacemit@lists.linux.dev, 
-	linux-riscv@lists.infradead.org, Yixun Lan <dlan@kernel.org>
-Subject: Re: [PATCH can-next v1 0/3] Add support for the SpacemiT K1 CAN0
- controller
-Message-ID: <20261130-witty-casual-mastiff-6e73a5-mkl@pengutronix.de>
-References: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8C3606A32E;
+	Mon, 30 Nov 2026 08:27:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA8C3606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08618459|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.012565-0.00141769-0.986017;FP=8969772361308457778|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kD7fEut_1796027225;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kD7fEut_1796027225 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 30 Nov 2026 16:27:09 +0800
+Message-ID: <97b5ea5e-927c-4547-9375-08945d025633@motor-comm.com>
+Date: Mon, 30 Nov 2026 16:27:04 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,53 +45,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4geqfytrsvpdzchq"
-Content-Disposition: inline
-In-Reply-To: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v28 2/3] net: phy: Add support for Template
+ Control register for PMA
+To: Paolo Abeni <pabeni@redhat.com>, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, andrew@lunn.ch,
+ hkallweit1@gmail.com, linux@armlinux.org.uk, Frank.Sae@motor-comm.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Cc: ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
+ jianmin.wang@motor-comm.com
+References: <20261104060636.3901918-1-kyle.switch@motor-comm.com>
+ <20261104060636.3901918-3-kyle.switch@motor-comm.com>
+ <c14fb8f4-82b5-4aac-8c64-a2dadb210e9a@redhat.com>
+Content-Language: en-US
+From: Kyle Switch <kyle.switch@motor-comm.com>
+In-Reply-To: <c14fb8f4-82b5-4aac-8c64-a2dadb210e9a@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
 
---4geqfytrsvpdzchq
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH can-next v1 0/3] Add support for the SpacemiT K1 CAN0
- controller
-MIME-Version: 1.0
-
-On 29.11.2026 21:53:58, Liu Changjie wrote:
-> This series adds the interrupt-driven application processor CAN0 on
-> SpacemiT K1. The binding describes its clocks and reset. The driver
-> initializes the ECC RAM with 32-bit writes and uses FlexCAN's existing
-> CAN FD mailbox and interrupt paths. The SoC DTS change is separate.
+On 11/10/26 23:00, Paolo Abeni wrote:
+> On 11/4/26 07:06, Kyle Switch wrote:
+>> diff --git a/include/uapi/linux/mdio.h b/include/uapi/linux/mdio.h
+>> index 06f4bc3c20c7..353ca13c64fc 100644
+>> --- a/include/uapi/linux/mdio.h
+>> +++ b/include/uapi/linux/mdio.h
+>> @@ -63,6 +63,7 @@
+>>   /* Media-dependent registers. */
+>>   #define MDIO_PMA_10GBT_SWAPPOL    130    /* 10GBASE-T pair swap & 
+>> polarity */
+>>   #define MDIO_PMA_10GBT_TXPWR    131    /* 10GBASE-T TX power 
+>> control */
+>> +#define MDIO_PMA_10GBT_TESTMODE 132 /* Test mode control */
+>>   #define MDIO_PMA_10GBT_SNR    133    /* 10GBASE-T SNR margin, lane A.
+>>                        * Lanes B-D are numbered 134-136. */
+>>   #define MDIO_PMA_10GBR_FSRT_CSR    147    /* 10GBASE-R fast retrain 
+>> status and control */
+>> @@ -320,6 +321,17 @@
+>>   /* PMA 10GBASE-R Fast Retrain status and control register. */
+>>   #define MDIO_PMA_10GBR_FSRT_ENABLE    0x0001    /* Fast retrain 
+>> enable */
+>>   +/* PMA 10GBASE-T Template Test Mode Register*/
+>> +#define MDIO_PMA_10GBT_TESTMODE_MASK GENMASK(15, 13) /* Template 
+>> test mode */
 >
-> An earlier version of the CAN0 path on Orange Pi RV2 received
-> 4,617,536 of 4,617,536 frames from a ZLG USBCANFD-200U during a
-> 900-second run at 1 Mbit/s arbitration and 5 Mbit/s data rate with
-> 64-byte BRS frames. This measurement predates the present can-next
-> rebase and the change making reset acquisition mandatory for K1.
+> IDK if this has possibly been discussed in previous revisions,
+> but uAPI should not use GENMASK(). The plain hex should be preferable.
+>
+> /P> +#define MDIO_PMA_10GBT_TESTMODE_NORMAL 0x0 /* Template Normal */
+>> +#define MDIO_PMA_10GBT_TESTMODE_1 0x1 /* Template TestMode1 */
+>> +#define MDIO_PMA_10GBT_TESTMODE_2 0x2 /* Template TestMode2 */
+>> +#define MDIO_PMA_10GBT_TESTMODE_3 0x3 /* Template TestMode3 */
+>> +#define MDIO_PMA_10GBT_TESTMODE_4 0x4 /* Template TestMode4 */
+>> +#define MDIO_PMA_10GBT_TESTMODE_5 0x5 /* Template TestMode5 */
+>> +#define MDIO_PMA_10GBT_TESTMODE_6 0x6 /* Template TestMode6 */
+>> +#define MDIO_PMA_10GBT_TESTMODE_7 0x7 /* Template TestMode7 */
+>> +
+>>   /* PCS 10GBASE-R/-T status register 1. */
+>>   #define MDIO_PCS_10GBRT_STAT1_BLKLK    0x0001    /* Block lock 
+>> attained */
 
-Can you also update the "FLEXCAN hardware feature flags" table in
-flexcan.h in a separate patch?
+Another question: I'm going to replace the GENMASK interface in the UAPI 
+file
 
-regards,
-Marc
+with plain hex. Can I still use FIELD_PREP() in the phy_c45 code? From 
+the AI
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+analysis, it seems this isn't recommended either. Which approach do you 
+recommend?
 
---4geqfytrsvpdzchq
-Content-Type: application/pgp-signature; name="signature.asc"
+In fact, this issue was already discussed in the V17 version. Thank you.
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaw0zUwAKCRDMOmT6rpmt
-0swlAQD2Ly2xnK+uoKLUrdYzbIzvxvEBZeyhyRJlTQTh4dJTrQD/WIs2KMDiWrau
-P6Z9og+FAtB2gbtwvkUmaj7qI5dMNAo=
-=GfqO
------END PGP SIGNATURE-----
-
---4geqfytrsvpdzchq--
