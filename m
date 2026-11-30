@@ -1,111 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.139
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053543;
-	b=iMpK6GFKA6s9UO57N3+2ErIZceoZkXGtd+I41drPk0LXQBTo8T13naJU6CsZat92wBJx
-	 OorMVJyFHYowWIZ9jaT8HcArlYPVGhBBwM+HsaZvV/RGMREGAyc6y8QNrSt0gcMCu+AZX
-	 GFwDklDR0Ac+5cmjDIN2ZMk8g3zOjKgMpfif3lKy98g+YwaHYXMIdMBqyRaf4DVgthWsx
-	 14CYGIselKI+u2fbbhv0yr0v92ns204hHT4xLG7I3WcahzVl3ktQpWbdTTUhFUmf+9FWA
-	 Uk3Oxxo2raKwGV2tdf6efp8HxwuS1T8annnWqjPXTEmgO9EVlNHBVVZwzluv1trHxqw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053543;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Uvuj0WO/bp5FEgeyynsvTKnQ39wxsKhf84pzMW+S3UQ=;
-	b=gN8rxz0i78Y6tPN+KSk1mQ6xAw4SfL8f7fPc5LS9S2piafAD/Prqb3WkO0vhoG9PgCpX
-	 dcG5pWG6BPmB3xhYvh7qsM8syNFv+ohb4QlgT7M7VHnpxPKHETxURsbBpoYa4FKckXakT
-	 zdZFUbm8YLOXIjj+71cn7gpzV1ap/3o6nkf2agaadEeEs+plt+Rdj6bnmV+34iU5GHN2O
-	 rQMax1IIkz0z52TRmghfs3+S2HU8OgLURYjDOniK0GoLY4f62CWiGapuDui3QeERFxBeh
-	 +wT1/ntXfg4mrUT9xKQmo4xT6dM0wXb9ss7GxcBHW3NSm1wapYeL2txfseO1Bdcwnqg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=NU3b6Ac+;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=ZMMHwaAA;
-	arc=none smtp.remote-ip=103.168.172.139
-Received: from flow-a4-smtp.messagingengine.com (flow-a4-smtp.messagingengine.com [103.168.172.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796053677;
+	b=t9dF9K2Bj1F98Ct0bfTi8rReI2dx9jmhrumZLeSo0pOG/1UcKlF8Pdr2aI4iyte5bUko
+	 wHsngycc6WPX1hxvthBNYXVszO+ERCmba2bL27IfCTBs1p+Cd5pAHTRjI1kBHLTVj5hx3
+	 0aC4Bo5s/gR2DDRi+HQkVYYEwd7u/kQjBthyA9q8O4i97rYUGRL1r+ZEw1w+KslPC/CZA
+	 qn//rjJu8LNS7ZGDKZUcNLAc4crcIYuNepNOMgUEiPyqoj5zuNOuDpIXoMky/Y5WAZqAm
+	 BzskT/lDuMfDnt7Jc9uSEyuZ1Mdt2jU8Zcmy63He5YlIAy7ZBpbB8wPaH+roYy7wWVQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053677;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=yY5rv5ul8Jf5ZDqod2xoYaRMYqI8gktp/aN6XbLvGrQ=;
+	b=4dAgaphwH/ju34Ql7UA7e2RhGplxC6JQ0NHsuGTdvDNDC/IsV/944GDvmWdraZMWHaPy
+	 oiu75vl4EDvYi7xy9ZdHvgv2d/P9SmLIxdj0O2Pow8CsOzZe1BQptKeUf7TlGW0YrtQi5
+	 5h6JiF8GtTYDBuMWdOxlormz3Zo+pvRoiVakgecNLGRxuy6mCuGtaD9sSnHrqbPInS0WW
+	 +CI3pNob/DLWbvnQqV9Kxol3mH2BnUSnhhWKzyCHq/mSZHKiVoNO6pXSj6V3X+hyyFG9e
+	 lYF9Z2mB+Pn0aglMuuSGx/PVxgE7kSW6q8u8/dU4CR8R6IkXPt+54+hSFiv0mSBUdbg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=raspberrypi.com;
+	spf=pass smtp.mailfrom=raspberrypi.com;
+	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=AoHcl4GR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
+Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0F4A606A31C
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 15:45:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0F4A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1CE7606A325
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 15:47:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1CE7606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=NU3b6Ac+;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=ZMMHwaAA
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id B8A981380695
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 10:45:41 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 10:45:41 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796053537;
-	 x=1796057137; bh=Uvuj0WO/bp5FEgeyynsvTKnQ39wxsKhf84pzMW+S3UQ=; b=
-	NU3b6Ac+Ny6ycT1U21xePH0cJMU/WnRmBxwe7U/ltg4Z7Si87A7zAIXfOEHTlyzi
-	EQcw5Q7hPksHGf20V+/FVXzx2j8VBdNaCPfm8Cftdlx2tBFvjOyzuCsxUxIL/iz3
-	Pll36BkKIIIbN6Eyyf/461SVZWE/kKbdBv/klUipyunWcEJyPzJ0iNBTKt1A00QV
-	6rhZlxI5z17X+Ph8RC8hOfzhLgGQDpRcDE16eB7AdJoDnKXX1ferRK3fI14GmNHQ
-	1VJ0M6A2+FVYLmxIHO43rzLDLBmkKnTi2Yj2/SyTX/8/hUHIymYboS3XRbgtnAzi
-	s+J2ZbXsfHfoV44KsW5mSg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796053537; x=
-	1796057137; bh=Uvuj0WO/bp5FEgeyynsvTKnQ39wxsKhf84pzMW+S3UQ=; b=Z
-	MMHwaAA4buZePPY4ppSHoFyZLcBf8Yr7ldfrSTzTQc1AF4/Jd0LxlN9HwQyL3ALJ
-	qPIWfmKHak9mjn97yRxBRNavzM8nNLdlOBuFkkaN74H4KEgay+lBP16qOpLaIQdI
-	hQnzO/Ku7WEvnhnF88Hh2vR/8XYCT4JZ4oTJWyWs0IZfcBpbP1DoqUnfoocOQDSN
-	WVfD3biMeQNIE0e6qH9Fk4feg6k/7BKrxRl+aPfEL/bJPDynscuzWEp1s+RWe6G3
-	BDrlHWwlJSWbvoa74ckV859kTYY7KbQGGYAgi0DmYuEAlI7QLU6aLYauyTXwTmFm
-	Kg4hhpxcyPm3lNXknFaJQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796053537; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:hvH60vdAfWOJq63mX/85fDeq5ArUgY8ME1jIx3+M5flwcFc
-	8w/EJiaBcS15P1lS8hgFrHHvXi08t3avzxFEk7fn3++HzzUzEbA2HyJL0tzgKl9g
-	gfZJSdsi8i0sF1QfwRgwQ2cj8S1CSkJ6Ru3Ad5sZew05v+/1wPcmC8Cdqaar5Wg6
-	ULhpYzi+bfJLQ11MkfUNP3JFHWFNacDgwXlGL8Qezi3IydCExbMPIwTSrwTmMUoY
-	dKIVXGRfGuOIOxY9gnRoNuKKn9yJucUOy29dFmlzNb56Zx5nQMOQgmt7HYkfYEO7
-	k+ifT8LZfALNJbGT5fJ3tVAtzbcz3bKjhz6IT6g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:DYOFFXLkKkIU+xUCqztcMY3KD9idz7x6eXAdNjdAq8M=:Eywcu3OqgDHxuYA1zY7ux3yvUelw0wokIML4fzizAlM=;
-X-ME-Sender: <xms:HpoNa7oq4Wm2LxP9wXx05IHXeHY0dyaGTbL60HvcO1oaR0Yg8jRFCA>
-    <xme:HpoNawchSew8FuWizFCMq13OZOfTpanvYZWlcxBq_Uf6kZA8UpB1OOmQeAOmXhVAG
-    hdZop7Nyh_ckowUFocyKCznn7v6xs067kYENyWq9sTW-wyiezAuh3k>
-X-ME-Proxy-Cause: dmFkZTFz+W/tdSakuvCt0kWTLW33vgGXJ+pAzs5TaeLd2814oVCx2Svy4hVUtjPtnnEPwy
-    gf5+j9Ojrf4Nvx42YzLlYZb+eWvv5ahxbuMmHB4HfreuDqY901bdbAoVYlJYLEK2Ho475l
-    Iidi/gvJChuAInSXZm/Z9o/1RQ+uX5yYPFMzWFjnbQSTyvd+9dHe2XJ89HpLNsd+S1dRgI
-    yPMxZvN9TjrKAN8sZjNOYsWEPi9lPX1vNfeyqKL8KmEMyuVFaHacR1NT5lpI6+zrzeq+sb
-    gofe3N6mj4LJLzrkpRcMqwXmI8QK2wEVhHM/uEh+UkV/CQKyffhiq6wxBNR1baT67JEiA6
-    CsGfIHzW3crBkX4Wa1ZdVX/2DjA7JRGjADI84lK/4YVQtila+mHOJcfU/vmlXgS1UPNlFG
-    1Gh0PKOudMqygHwlF/d8srWhdyQTYx5Ugk/sH5Ie+GZjPflObRnhrmOXn2q5IORPtRKpR5
-    KUypv5ME/cm+9nceugZW9NcNN7Ag6LOhq9bam8Vi4LgmNi+k4SuG061qIzbrPVS0SWHtdS
-    6XI+ccjx0smHkbivTvRI3eE5TlXZciafDm2FcznWV7tpO+azqCpbOPRiOfcEtV7RMpOPth
-    OuLJ553YXMzzu0A8ULEHmBbthwDVL3+/7nBtfsGeQLLxSRf4C8qXoAs1XaSw
-X-ME-Proxy: <xmx:H5oNa6NkLraX-PTuHHKaiJ-7O5Wg9CvPi6ztHOLruc9HEqBOoBwb1A>
-    <xmx:H5oNa6iIHZMNI1Lw-q0gMkk5oZ9UGmKsGK-UepuJvrFAHXczazJDYg>
-    <xmx:H5oNawi2xB1hWNvY7w4RYD8omuqJ-aTE7F3Iy6UbQO_YDXnn97bwlQ>
-    <xmx:H5oNaxKDq1K7CZ-G_IoLVydtNOFx69Xsgb1k9NwrLBF_6xqfLwhWFw>
-    <xmx:IJoNa2RzogmxVJnOLWOE7cs94La9-EzwLSJ_U7vHKCno1cG56TWE4eHJ>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 5D6CDF8009C; Mon, 30 Nov 2026 10:45:34 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=AoHcl4GR
+Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-4cde21f3efcso2716369fac.3
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 07:47:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796053676; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DlwlkVMavmNmYf7dFuClhgpUg0/3kAQ/tDYMy2zVkuN9mXBSG+k950/RXX5HAtBR+s
+         2ApMpWS9+iq7m/TAQbuOLVRGtgfDJigsR5CiIiDT1RLPvd00McQqoJRmbRVuoONTDBcM
+         86jTfPPiOk7WcoDzZcR2m5MnERP7dZ0zUGYb8c9Ft8F7sQEFcReojH4joz/rwaZrBRN6
+         eXqEewuM84JL1/ZhB0Q1RQd+CDEcJw5UkpUxmsB/YGZqNZyCScJl0ObNBGX3m/vgTch0
+         yUyzSLg3QImsNMXfFsG2iGOw2CGKI9JWG4AJdiiDlcxQrNOKCCh3oPKGWTdw/gg+Sp4Y
+         VfuQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=yY5rv5ul8Jf5ZDqod2xoYaRMYqI8gktp/aN6XbLvGrQ=;
+        fh=wOehUJD0rlsXVG1JXQip7/KMGjsoylRI+JYSiD9HGHE=;
+        b=V8x8rUiew2BBPFZlLXkOwv4oYHfod13iut7pfSweFETu9CNsa7pUpd7W+NOKUzrPR9
+         ukLtXP70cvIAilqMP/g2ziKrl7PxH4VGSC5A8h894LozlIZ7B0EfJXusl4N66Vkh+JZe
+         jJCBcvSUV0Y1v1Wr6OEHZm/K6YQehBRbvS0SQqcyCyFh7vhcEqAX+EeJihQ6ivD+9W8a
+         Db4x6a1JdvE7TbzLukmrEhAMx1ljc3MW2ZSFYjjZO4FO+icdYTuFqDi0Dx4n1XxUUCFV
+         wwMwfcr+6JRL6wTMPAD01F6O54fWaI9HHc9l0z73kmQqeNjSaIR9S54mNaCB+WQ03RMA
+         z08g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=raspberrypi.com; s=google; t=1796053676; x=1796658476; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yY5rv5ul8Jf5ZDqod2xoYaRMYqI8gktp/aN6XbLvGrQ=;
+        b=AoHcl4GRO4DiEXkXI/hbW1AhjAyAYSu9G7CvSjgpJvFXF9ejDCEg2qd1hm7uiwPaQK
+         yCvIrCIUfKJ5Pv/4jBXZj3dXlhg3piXmwyMaaBw58eHUXdnRs3tzCaIIQu9VK0MjCHnx
+         15YoDxEuHwsYLTqJoYwZ5CqBanp1ldKq6dKPtqyCLUFWrYtMUoOceCSt7Lbs38i+sbPg
+         7A7oSQnv0jup8PZUOEC+0c+u5KaWMzpKxkdqdWz5BYxo/cFma8fy35NscuzAs3UMUxN4
+         LtmQTdgZ3cItM5Jj/e7l6wsr7O0bhtw7hqNv4Z4Bzt94hR4hJB5rJbn3bew7tqnp2Y9Q
+         rq7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796053676; x=1796658476;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yY5rv5ul8Jf5ZDqod2xoYaRMYqI8gktp/aN6XbLvGrQ=;
+        b=E20uvX1OQ2QLIajfyjgl+6xb2ZM1j71Az4vxgvAfvRpcxoHul09dCalecXgENF781v
+         ZO9io1Ks9rfofyG5KUBAk3gsUuNHynAlBkfdIgqluUj380PQKKG8LzljR2vG9YWHtf0F
+         YVOx2vzEYJKHDnMLtStRuf27JtkkGT2Y4rAECbHqRJVZPXWl6NpX6A530G1wgNSH9AWN
+         Z0EtNOA6h4YCw880MZEfvGUWZuFC4ClgYHHXxc5JIk78/6CX+CxH7G3M4BrJbMcJqgQt
+         zjGM9ufO68kgbd4Owl4zgvXXya3C8wEe5IG4W4+te5mN5EzR5v3ppCVdiA0u+J28wAsV
+         0yBA==
+X-Forwarded-Encrypted: i=1; AL+hErFBtkYoCpmOpmBiHUDGllebHz24ZUfFqj4hnykn663Vm4Zbt2Cz/3wKUMl8XAqJjKf/bb1jTr23+WtP@vger.kernel.org
+X-Gm-Message-State: APuU4Z8UiA5NiiHSjJC/zkfttHYQQpryeaGKANdm7mN8qzUFSh+OrJH2
+	5oneM9kspjABLNRBNyTc+wDa6HHgeYzTl1LH/miDTZiUeisxzr6VLhKTg4fXfi5CZmv2oaEG1Yw
+	wZfrAXB+v+5LwlD/gl34L40xkNCQQwkByQNQ4zgfBgA==
+X-Gm-Gg: AZFdTZedSz4TLh05W65JOl35RQzlvgNfqnQVZDA2HYDl5TQKsKfquIY/RyhKWraBnuH
+	m9MCt41Ol0pVrBBamrWuTRzf9Eq6OYGtqR4KoLqlK+nQNDy7F8rGDvutjLQYRflvBPLMZyUL88t
+	ybOruWcOYrldkoMjpxlBWc/BEok/RHy++2uCrwvQ7EGWZ1vyJeMR9MEOhOfN8TesDokB7QkBuV3
+	GG/MxLMOqps2cQ6hNAybxvszKp3gwSrzBi3uQjgVoyvDB39Ehoj/jU3xt+NaqCUYIMZSL/HkTY8
+	DRNePbyvnJJHCOkUfQpEH0oRQvPYxBAHjs0cGEWqQn4RVnnPoex8qecRoEobQIkDiqj4EzEasa6
+	5gZVD3ki2mBOkOneKkB/GPWHtMLjVrLj1VHkUUiw7AyfAImklyHUx09KXjRm4clki8DPI3WCGSN
+	/zh+ZTngunAvKGAQRnuRvHYw9/abKVujCMmJU0J9nTtAaLp5cC+LEom1QGgMwr
+X-Received: by 2002:a05:6870:32ce:b0:4ad:6718:e6ed with SMTP id
+ 586e51a60fabf-4bc829917d1mr31624295fac.16.1796053675841; Mon, 30 Nov 2026
+ 07:47:55 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,52 +104,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AfpHIwylh7nw
-Date: Mon, 30 Nov 2026 16:45:14 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: Prabhakar <prabhakar.csengg@gmail.com>
-Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
- Prabhakar <prabhakar.csengg+renesas@gmail.com>,
- "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Fabrizio Castro" <fabrizio.castro.jz@renesas.com>,
- "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>,
- "Magnus Damm" <magnus.damm@gmail.com>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>
-Message-Id: <58c05d68-5b89-495c-a4ba-c6b22e8e37dc@app.fastmail.com>
-In-Reply-To: 
- <20261130114635.2828952-7-prabhakar.mahadev-lad.rj@bp.renesas.com>
-References: 
- <20261130114635.2828952-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <20261130114635.2828952-7-prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: Re: [PATCH v2 6/6] arm64: dts: renesas: r9a09g087: Drop GBETH filter
- properties
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
+ <20261029-media-starvis2-v7-3-b33a1332fdfc@raspberrypi.com> <20261130024638.GD4286@killaraus.ideasonboard.com>
+In-Reply-To: <20261130024638.GD4286@killaraus.ideasonboard.com>
+From: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Date: Mon, 30 Nov 2026 15:47:39 +0000
+X-Gm-Features: Aa3M54pz6mV5dRA8E_nIXf0tWpDGAZkxe8Y095FASPYbNtN75RwJNF3L8KZYesY
+Message-ID: <CAPY8ntAED+U0R4pJ-QEV7XpvTEQrQe46wfXWXk=jE1=Eu_0SVQ@mail.gmail.com>
+Subject: Re: [PATCH v7 03/18] media: sony-starvis2: Always program the sensor
+ in window mode
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, Jai Luthra <jai.luthra@ideasonboard.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Alexander Shiyan <eagle.alexander923@gmail.com>, linux-media@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 30, 2026, at 12:46, Prabhakar wrote:
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Hi Laurent
+
+On Mon, 30 Nov 2026 at 02:46, Laurent Pinchart
+<laurent.pinchart@ideasonboard.com> wrote:
 >
-> Both 'snps,perfect-filter-entries' and 'snps,multicast-filter-bins' are
-> discoverable from the MAC hardware feature registers of the GMAC IPs on
-> RZ/N2H. The stmmac driver does not parse these properties for
-> "snps,dwmac-5.20", and derives the number of perfect filter entries and
-> hash table bins from the hardware feature registers instead.
+> On Thu, Oct 29, 2026 at 02:18:24PM +0000, Dave Stevenson wrote:
+> > If the requested region matched the defined active area then
+> > the driver switched to all-pixel mode. This left the possibility
+> > that the active area was incorrect and not reading out the area
+> > expected.
 >
-> Drop the redundant properties. No functional change.
+> That would be a bug in the driver that should be fixed, wouldn't it ?
+
+If you can find documentation from Sony for all these sensors that
+says exactly which pixels their "All-pixel" mode reads out, then
+you're a better man than me.
+It was partly self-preservation having got it wrong for imx675 at one
+point resulting in weird images, and not wanting to go down the same
+path with the others.
+
+> > Switch to always requesting window mode to avoid this potential
+> > mismatch.
 >
-> Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+> This simplifies the code and (hopefully) has no negative side effect, so
+> no objection.
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-i.e. will queue in renesas-devel for v7.5.
+No negative side effects that I've found documentation for.
 
-Gr{oetje,eeting}s,
+  Dave
 
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+> > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+> > ---
+> >  drivers/media/i2c/sony-starvis2.c | 4 +---
+> >  1 file changed, 1 insertion(+), 3 deletions(-)
+> >
+> > diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
+> > index 134fececac5c..31aa1ec6ba40 100644
+> > --- a/drivers/media/i2c/sony-starvis2.c
+> > +++ b/drivers/media/i2c/sony-starvis2.c
+> > @@ -923,9 +923,7 @@ static int starvis2_program_window(struct starvis2 *starvis2,
+> >       int ret = 0;
+> >
+> >       cci_write(starvis2->cci, STARVIS2_REG_ADDMODE, 0x00, &ret);
+> > -     cci_write(starvis2->cci, STARVIS2_REG_WINMODE,
+> > -               v4l2_rect_equal(crop, &imx678_active_area) ? 0x00 : 0x04,
+> > -               &ret);
+> > +     cci_write(starvis2->cci, STARVIS2_REG_WINMODE, 0x04, &ret);
+> >       cci_write(starvis2->cci, STARVIS2_REG_PIX_HST,
+> >                 crop->left - imx678_active_area.left, &ret);
+> >       cci_write(starvis2->cci, STARVIS2_REG_PIX_HWIDTH, crop->width, &ret);
+>
+> --
+> Regards,
+>
+> Laurent Pinchart
