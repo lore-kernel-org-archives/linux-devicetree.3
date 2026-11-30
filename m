@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796038952;
-	b=zAiAbth566hOJlUaz+hwzzI9ooCt1fM6G6oiZGrao5nwVovsZExPv5wmB/8VJISg0OrW
-	 jL+18qESV6Rd2IO+hvmDHEhAvv22I48oNBsQdrg6V9sXgNUqmI8sqv3NBi8JsCFdNJbOc
-	 UsJYOmytLczjEaOMgxQqG7b5VaiqXHp+QaVu1rkreL2XjIg7Ar2IeqigmwGEn2gMOEXC1
-	 YJ+Ta1KKjpjqkwHC4c9+Zd4mTgGmXzax2LEdBIHD8lz3Y+xFsRpJt/1R8N3wbg0Jj/gsp
-	 SvIcsphaaplYb6WxaZydn8/t3V2KHtLSg0QbdEQEcqi3I7rFJ+SPE5fscLy1hkWZZgQ==
+	t=1796038953;
+	b=VEftlR/Wrq2FgtgeDcZAxqEgTPhe0HxLbDAxxujHfuxmPPjNW/NXXy3AQMlCnd3nnKdh
+	 ExO6MsTkz4bh8krQHvoBfuF/VlKUUCt5rfDjYBx+CO/uBLNpgcoGvLYyDxUz5UpF9yQqD
+	 RxgYIXiDMzY7hXUCAJQrGICWCLP6htShsORrQyIITBk75Q4m9xFKXfetGcG1m/O6Cp2a/
+	 IfxN8juQBLGvvTabQ6ca7XrgGnaKu4kisVK24vcuP+06E6GUlQNdH2kEyd34ciyuh40dC
+	 M6+S26FFGe9zB0SsAYK9GJtdH1pbOzSYc0LVxpW8NrITi3b6Hn8Y5BkCpsrD30VUDxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796038952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038953;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8feT0imZ8+otS4XWUoQmTqgaBkPkOVMxXON0qHwgEuc=;
-	b=rA5kOiTJAswGGjHwCnec6803sKhQmdABRGleS8U1xtGpzTzINBqeyjc1uDK4oHsVkzoX
-	 Fxwavmq+IiILXuvHiTGpb352ESsJsfIc3OjGaA5c906RYAMD6ILPDDM91/coZ3C8IzvYM
-	 4jGnE1ckklE47Sx8y4rsmrDB3GZf0Y6Zl6zuDl6LtIM0YUyBiU9ppH6N4ZQ24Nccfmaem
-	 Q+mPd8A3rHdokbsb1zbQHQXcUxZxIjgb3zXifDldgqUGOKTAbxUFvAjZnWDou25CjZaiM
-	 uNlF3gcN8HufEqZkJC7ia35vx3sV20iq55ODKfX4vUj/4AQAXj4GHaMAec3Oc3OSlBQ==
+	bh=ylv1Fvx2rAQUe3/62Br5C8TWRRtZnMgoo/McJEAERG4=;
+	b=0UNmveGpkcCmU89xyRDm/f6ZnNcPyBV07c3X92710vOlUggxojwQkkh6zuB5DcA7GNwW
+	 +ejvfoc8C8/w/qvEw2dF9UZCIJuqtd8rt4Zp1CZV9QbwXG2wj6QVsWPg8xSL6KeYNd6FB
+	 Iz8jcBMuuteb6tALqcGlekgVahL4YKfeIJzwuem55wz/1PwV1l0rVoKl41M52PsZnY2bs
+	 mzfUbsHp/KfiukS4c8UWqJTLnW4q1vPnTllrd6tR+PKrs39CgE5NnISZeyN0pZnXij+/o
+	 kZdxV5KgO1AeaWj64Bw47eCwetp8ZJhNHCCWKWCRCOI6v/p2uxiOCtq0ZdNZiDqzkgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wxI6S/gT";
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="f2XD/TMo";
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8EF606A698
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:42:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C8EF606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B5060A261B
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:42:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7B5060A261B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wxI6S/gT
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c4203bbb1e9so1739796566b.3
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 03:42:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f2XD/TMo
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c4203bbb1e9so1739801466b.3
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 03:42:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796038950; x=1796643750; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796038951; x=1796643751; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8feT0imZ8+otS4XWUoQmTqgaBkPkOVMxXON0qHwgEuc=;
-        b=wxI6S/gTJx/NFtccErFJlr6ONyhcTWWnGsjyetMcyGs2MZWtgNiotYMqYSEqNkAs4/
-         2KQ0sC3Z30rAuJ/CIFPtIq0WWeVvDbOnsmCTFp6z2Qsbg8WN/7P17f33li2Up6Dp+1P3
-         h4qdaRwD1yY89jC+ojANWcz/JRB2oDgsBXNTP56GV0lxvs3lHtFNohYsgjOmcXEBS0Ql
-         U2NZqV12hEi0Hq9FPyrxJIv6Boyj6XX6zqhMzmrfiXW7A1pH1kEo4t53Mek+oV60b38y
-         tD+vb+JYzyIcRdsMgAFa9YhdqgHdXBr+Ra8gf+zbgRJfBCCAEWYU33FV6clzlGsVTZHj
-         6Kgg==
+        bh=ylv1Fvx2rAQUe3/62Br5C8TWRRtZnMgoo/McJEAERG4=;
+        b=f2XD/TMoQBpoaZJyn7NnPTpuCw4WnyM9/Dg40TA6+GNtmeeqqvo5dvKinAce79zZS+
+         o8f2XFMo8v56IcJ8YXeOE3MPr7vlWGs4dVDCYtPA+tJeoA7SOG5ROrqPLwC0reFKrPKn
+         nKsXHpV0v6Koj4262RiphU7chI9SUSRVlEysarl6gnFoDCZcUvQKGkStu74baLoAfrqr
+         Cks/Rvb1aDEIrhoeMyKcLJxfZipbFUcw/wwwjZUy0HhJGjjAIjIdUUPqKfrRj1jv/89/
+         C11YlOkuNSAaoYeVbD9H0kk9xyvY4uSSoNDxxqLCVtRfHH3sYRG7fnCmd3NM5zfwREX9
+         i7qg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796038950; x=1796643750;
+        d=1e100.net; s=20260707; t=1796038951; x=1796643751;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8feT0imZ8+otS4XWUoQmTqgaBkPkOVMxXON0qHwgEuc=;
-        b=siffCKxH17i4uJ+UrcuE2yjoDkpO4eZwCXah2MGnYZQOmMjSQUIwd0d0nJFGWnuPWG
-         Us/P2VAMiJKuSjVVwIIVPa+sdDe+m27DC/NXylUzk7q0Pg5HZRGBHkjrnQYxSRO6j4Qq
-         yXR7Q3o4BvvDFbxtkLU1XWhQ1CTIYeQ7xDbfj6Kk7TpFyvK89/z3hzPDdrMGbQyMDDOq
-         CFFHldGgQJc5mEbSG8Rp1VZ1zG0QwELdiOEtZxPQITKpNnZTG9DS9k2Gii/OsHR92SSC
-         h9MZsMixLmEO603IYAsniOxZ2jhtUEK112EXwLlIMfg5/ruh3ju+xFqdPNvpMcwU0Ltm
-         pOQw==
-X-Forwarded-Encrypted: i=1; AL+hErGuXyOgADY2MhWxTI8njoWMnNrenWy1+/ouBpFS8IgsiOCJvo8F6Sr1ffuN88U6WmaZXda71HriumS6@vger.kernel.org
-X-Gm-Message-State: APuU4Z/l3aydnTEs/NxJIfaA7nBmLF05erB9kHY38LxND8B0CiT62vet
-	6i3o77VxMkDXh9AbPPVXmsJ3O9L1WrrViyC/qI+1Ho59RgLrIG6dCL+b
-X-Gm-Gg: AZFdTZcQymHqYAl6O5wij2bRPQufcJ48s7Eig6b01z8hT+Spbj+fsqryxoXCRQbAal/
-	TnFH/HtA1MRbvap005umYNrlIU4qNb45ymAn0TFc0B/IIanYnqdk7xfvyA1dmkFhZcUikfbOKYS
-	WKynxPSwAzWVPTWQWj5gvhuRcul/fJsbm4SJtd6ppx0qOsYSvVyn74dtG8nILc/aTR4rGwG8vaY
-	1ClqJJAQ0f20JofJNdVaox2gIeRj29c/5WqhdmIvNJtNgTcGCdIaDahzM4axpX2I9iqYHds1h9U
-	91ZWjndWoJ1+iAC4ZwxV98qdnNv2tkMV8j7lwq/jePlEbv+YLpIhbey4EI2mqnIDC8wXPYlpY2i
-	XDIO166C4r+i/gazYUTWroe9Ut3xZci5SS30h2mG/XM1BCwSChj1F7556HVjzqf1xta/jpOsW9J
-	SfYlYvQuc8L4UyG+8b/gMpeVcm7jjGcut9Wzhp2i0v+Y/m7/93nx8e/ywsWDdKRYt0h96R/Esw6
-	RKrLwccR+rg/ARd5xpRcOqqzNRXh0vPB8SoY/MOMqhBS19/QdR6cI82xvK3dQGPCS4TyR+xk7b4
-	u+beh1BRIh4xA5Xct1E6exAqYgHrbaEPiJoYNUZY01O30McWpxHMLVm38kEz1VxWjCMy57wgv0W
-	Pg44qP9/MOQ==
-X-Received: by 2002:a17:906:da0b:b0:c42:2d07:4c38 with SMTP id a640c23a62f3a-c513a85f70amr2076349066b.26.1796038949767;
-        Mon, 30 Nov 2026 03:42:29 -0800 (PST)
+        bh=ylv1Fvx2rAQUe3/62Br5C8TWRRtZnMgoo/McJEAERG4=;
+        b=Bu39M77NHyXh3DrYosIbw4nbRHaNIhIYFFTJyeYSgyck/DrJwrDWm1HUjS7SxUUFOv
+         2HtftN1dm91sFO1wZduNYmlwDfX2/f9S7dCllyxU6c98iNNjHRkiVYA6WZW3n9Ito94O
+         T7f/1V0WbD/Gm7Wm8f/JA5PZj9COopI1z1yUEFAOJEIJ18lAHczDaCBRwHBP5kL/73Pv
+         0DspEzDDpeLIalDuL6OYbsV14Vx1Fb89tPjVn6ZVonEV3zdC06tZXf1EddAzy6jhBT7P
+         RN6obCyB5Vnu9NS8nFhtn6QRIL+PRikkOY+e8kZmEsTerxqK+LzjtdA8ozI/NDOshMwk
+         j9lA==
+X-Forwarded-Encrypted: i=1; AL+hErFZ9Yd+yrboeZcksMB6CHzhFCpin8ofNzhKXZ5XBkwu4Q9Tq6EGjiqQkt+fsSIz4kf0D/OnVhWfS5PH@vger.kernel.org
+X-Gm-Message-State: APuU4Z/p1BDXthOoaObBC+VVrTUpCe95PyghJGdJdwui7WPnTMiOexia
+	+KNhKxEkYov1Sn0V5qeDt/3qwh6/jObsOVVLqPaRhmlTFwf9w9aKCfBl
+X-Gm-Gg: AZFdTZdtm0rXnA8qXrdYT4rkApa72UtJb8uo3ZjJ35363ZyTVkMIyZiT/Ms+EI4gDAh
+	5VrlVeDTdHHe8xV2a/TSY2x9BY0SdFZDRt6pVBu7D2f3sCD86WBkwYeXOrhqXlrMnh0oPOmDsvO
+	acIkQqQZZFTfjJ5vrzTIBzs11zNtLAKCA+vEafUUYHz6tU0B2BtGb9ofmzC03j4EKqG58BCpv07
+	Cv7Fd42VPijdqUmepXjomKwDrU81rRW5AMkv0j1Frv4iLgrroDb/TILHalEKyYRoH+PosShV+I8
+	Tr5s3GcArvD+Wv9dSzpSQRId1eb1r5U0dXdwXGZNHsXQ0ppYPUSc5klkw3f8aJmsajIz/yJenVq
+	uICqNjcQYJZr6BXboJpC4iedtIW9KvM1zlv0PYh8Atz/tDTbLllN+MDTu7bEl9NMI2mme6DN3Ur
+	MAOLYYj4a962iere4Z/01YOCQ5VaWuB0NrTuLIUCr0sceG1OcQ+HGJV412IMR0gHyr7ICgO1NLW
+	wFbviYHk2dA4k2Y1HHb1GeEiRegOibhzP3is+QEalkgC/48qnCgkuxGQ4yUzBGJQN8VihzeSEF2
+	g2Ad7PHUENYt8AZ9cATw1wfe3rITve4dZYf6Q+ulYfZe8uBH3iNrBL7QtyA5bi8iC0U0N8MekBj
+	eoPoxlr6A7g==
+X-Received: by 2002:a17:906:365a:b0:c46:50c6:f737 with SMTP id a640c23a62f3a-c513a88d971mr2121266466b.31.1796038951192;
+        Mon, 30 Nov 2026 03:42:31 -0800 (PST)
 Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc73d3sm1139733466b.64.2026.11.30.03.42.28
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc73d3sm1139733466b.64.2026.11.30.03.42.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:42:29 -0800 (PST)
+        Mon, 30 Nov 2026 03:42:30 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Maxime Ripard <mripard@kernel.org>,
@@ -98,9 +98,9 @@ Cc: dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v9 09/13] drm/tegra: Convert to use atomic versions of drm_encoder_helper_funcs
-Date: Mon, 30 Nov 2026 13:41:50 +0200
-Message-ID: <20261130114155.72920-10-clamor95@gmail.com>
+Subject: [PATCH v9 10/13] dt-bindings: display: tegra: Document nvidia,contiguous-rgb-pins property
+Date: Mon, 30 Nov 2026 13:41:51 +0200
+Message-ID: <20261130114155.72920-11-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130114155.72920-1-clamor95@gmail.com>
 References: <20261130114155.72920-1-clamor95@gmail.com>
@@ -115,419 +115,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Switch to using the atomic versions of the enable() and disable()
-operations.
-
-This is required for RGB to acquire the next bridge state via atomic state
-access, which is not possible with the non-atomic functions. DSI, HDMI,
-and SOR are also converted for consistency.
+Document nvidia,contiguous-rgb-pins, which describes the type of panel
+wiring used for RGB.
 
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- drivers/gpu/drm/tegra/dsi.c  | 55 +++++++++++++++++++++++---------
- drivers/gpu/drm/tegra/hdmi.c | 31 ++++++++++++++----
- drivers/gpu/drm/tegra/rgb.c  | 23 +++++++++----
- drivers/gpu/drm/tegra/sor.c  | 62 ++++++++++++++++++++++++++----------
- 4 files changed, 127 insertions(+), 44 deletions(-)
+ .../bindings/display/tegra/nvidia,tegra20-dc.yaml    | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/gpu/drm/tegra/dsi.c b/drivers/gpu/drm/tegra/dsi.c
-index 6d6adc485e51e..dd3fc09f57487 100644
---- a/drivers/gpu/drm/tegra/dsi.c
-+++ b/drivers/gpu/drm/tegra/dsi.c
-@@ -108,9 +108,16 @@ static inline struct tegra_dsi *to_dsi(struct tegra_output *output)
- 	return container_of(output, struct tegra_dsi, output);
- }
+diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
+index 69be95afd5627..4d14fae3d606a 100644
+--- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
++++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
+@@ -127,6 +127,18 @@ allOf:
+               $ref: /schemas/types.yaml#/definitions/phandle
+               description: phandle of a display panel
  
--static struct tegra_dsi_state *tegra_dsi_get_state(struct tegra_dsi *dsi)
-+static struct tegra_dsi_state *
-+tegra_dsi_get_state(struct tegra_dsi *dsi, struct drm_atomic_commit *state)
- {
--	return to_dsi_state(dsi->output.connector.state);
-+	struct drm_connector_state *conn_state;
++            nvidia,contiguous-rgb-pins:
++              type: boolean
++              description: |
++                Type of panel wiring used on the board.
 +
-+	conn_state = drm_atomic_get_new_connector_state(state, &dsi->output.connector);
-+	if (!conn_state)
-+		return NULL;
++                Default is MSB, which corresponds to:
++                LD[23:0] = {R[1:0], G[1:0], B[1:0],
++                            R[7:2], G[7:2], B[7:2]}
 +
-+	return to_dsi_state(conn_state);
- }
- 
- static inline u32 tegra_dsi_readl(struct tegra_dsi *dsi, unsigned int offset)
-@@ -486,7 +493,8 @@ static unsigned int tegra_dsi_get_lanes(struct tegra_dsi *dsi)
- }
- 
- static void tegra_dsi_configure(struct tegra_dsi *dsi, unsigned int pipe,
--				const struct drm_display_mode *mode)
-+				const struct drm_display_mode *mode,
-+				struct drm_atomic_commit *comm_state)
- {
- 	unsigned int hact, hsw, hbp, hfp, i, mul, div;
- 	struct tegra_dsi_state *state;
-@@ -495,9 +503,9 @@ static void tegra_dsi_configure(struct tegra_dsi *dsi, unsigned int pipe,
- 
- 	/* XXX: pass in state into this function? */
- 	if (dsi->master)
--		state = tegra_dsi_get_state(dsi->master);
-+		state = tegra_dsi_get_state(dsi->master, comm_state);
- 	else
--		state = tegra_dsi_get_state(dsi);
-+		state = tegra_dsi_get_state(dsi, comm_state);
- 
- 	mul = state->mul;
- 	div = state->div;
-@@ -620,7 +628,7 @@ static void tegra_dsi_configure(struct tegra_dsi *dsi, unsigned int pipe,
- 	tegra_dsi_writel(dsi, value, DSI_SOL_DELAY);
- 
- 	if (dsi->slave) {
--		tegra_dsi_configure(dsi->slave, pipe, mode);
-+		tegra_dsi_configure(dsi->slave, pipe, mode, comm_state);
- 
- 		/*
- 		 * TODO: Support modes other than symmetrical left-right
-@@ -855,14 +863,21 @@ static void tegra_dsi_unprepare(struct tegra_dsi *dsi)
- 		dev_err(dsi->dev, "failed to suspend: %d\n", err);
- }
- 
--static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
-+static void tegra_dsi_encoder_disable(struct drm_encoder *encoder,
-+				      struct drm_atomic_commit *comm_state)
- {
- 	struct tegra_output *output = encoder_to_output(encoder);
--	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
- 	struct tegra_dsi *dsi = to_dsi(output);
-+	struct drm_connector_state *conn_state;
-+	struct drm_connector *connector;
-+	struct tegra_dc *dc;
- 	u32 value;
- 	int err;
- 
-+	connector = drm_atomic_get_new_connector_for_encoder(comm_state, encoder);
-+	conn_state = drm_atomic_get_new_connector_state(comm_state, connector);
-+	dc = to_tegra_dc(conn_state->crtc);
++                If the property is set, corresponds to LSB:
++                LD[23:0] = {R[7:0], G[7:0], B[7:0]}
 +
- 	if (output->panel)
- 		drm_panel_disable(output->panel);
- 
-@@ -919,16 +934,26 @@ static int tegra_dsi_prepare(struct tegra_dsi *dsi)
- 	return 0;
- }
- 
--static void tegra_dsi_encoder_enable(struct drm_encoder *encoder)
-+static void tegra_dsi_encoder_enable(struct drm_encoder *encoder,
-+				     struct drm_atomic_commit *comm_state)
- {
--	struct drm_display_mode *mode = &encoder->crtc->state->adjusted_mode;
- 	struct tegra_output *output = encoder_to_output(encoder);
--	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
- 	struct tegra_dsi *dsi = to_dsi(output);
-+	struct drm_connector_state *conn_state;
-+	struct drm_crtc_state *crtc_state;
-+	struct drm_connector *connector;
- 	struct tegra_dsi_state *state;
-+	struct drm_display_mode *mode;
-+	struct tegra_dc *dc;
- 	u32 value;
- 	int err;
- 
-+	connector = drm_atomic_get_new_connector_for_encoder(comm_state, encoder);
-+	conn_state = drm_atomic_get_new_connector_state(comm_state, connector);
-+	crtc_state = drm_atomic_get_new_crtc_state(comm_state, conn_state->crtc);
-+	dc = to_tegra_dc(conn_state->crtc);
-+	mode = &crtc_state->adjusted_mode;
-+
- 	err = tegra_dsi_prepare(dsi);
- 	if (err < 0) {
- 		dev_err(dsi->dev, "failed to prepare: %d\n", err);
-@@ -944,7 +969,7 @@ static void tegra_dsi_encoder_enable(struct drm_encoder *encoder)
- 	if (value & DSI_POWER_CONTROL_ENABLE)
- 		tegra_dsi_disable(dsi);
- 
--	state = tegra_dsi_get_state(dsi);
-+	state = tegra_dsi_get_state(dsi, comm_state);
- 
- 	tegra_dsi_set_timeout(dsi, state->bclk, state->vrefresh);
- 
-@@ -957,7 +982,7 @@ static void tegra_dsi_encoder_enable(struct drm_encoder *encoder)
- 	if (output->panel)
- 		drm_panel_prepare(output->panel);
- 
--	tegra_dsi_configure(dsi, dc->pipe, mode);
-+	tegra_dsi_configure(dsi, dc->pipe, mode, comm_state);
- 
- 	/* enable display controller */
- 	value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
-@@ -1059,8 +1084,8 @@ static const struct drm_encoder_funcs tegra_dsi_encoder_funcs = {
- };
- 
- static const struct drm_encoder_helper_funcs tegra_dsi_encoder_helper_funcs = {
--	.disable = tegra_dsi_encoder_disable,
--	.enable = tegra_dsi_encoder_enable,
-+	.atomic_disable = tegra_dsi_encoder_disable,
-+	.atomic_enable = tegra_dsi_encoder_enable,
- 	.atomic_check = tegra_dsi_encoder_atomic_check,
- };
- 
-diff --git a/drivers/gpu/drm/tegra/hdmi.c b/drivers/gpu/drm/tegra/hdmi.c
-index e8c4347f09e69..f7705ccba3d59 100644
---- a/drivers/gpu/drm/tegra/hdmi.c
-+++ b/drivers/gpu/drm/tegra/hdmi.c
-@@ -1166,14 +1166,21 @@ tegra_hdmi_connector_helper_funcs = {
- 	.mode_valid = tegra_hdmi_connector_mode_valid,
- };
- 
--static void tegra_hdmi_encoder_disable(struct drm_encoder *encoder)
-+static void tegra_hdmi_encoder_disable(struct drm_encoder *encoder,
-+				       struct drm_atomic_commit *comm_state)
- {
- 	struct tegra_output *output = encoder_to_output(encoder);
--	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
- 	struct tegra_hdmi *hdmi = to_hdmi(output);
-+	struct drm_connector_state *conn_state;
-+	struct drm_connector *connector;
-+	struct tegra_dc *dc;
- 	u32 value;
- 	int err;
- 
-+	connector = drm_atomic_get_new_connector_for_encoder(comm_state, encoder);
-+	conn_state = drm_atomic_get_new_connector_state(comm_state, connector);
-+	dc = to_tegra_dc(conn_state->crtc);
-+
- 	tegra_hdmi_audio_lock(hdmi);
- 
- 	/*
-@@ -1209,18 +1216,28 @@ static void tegra_hdmi_encoder_disable(struct drm_encoder *encoder)
- 		dev_err(hdmi->dev, "failed to suspend: %d\n", err);
- }
- 
--static void tegra_hdmi_encoder_enable(struct drm_encoder *encoder)
-+static void tegra_hdmi_encoder_enable(struct drm_encoder *encoder,
-+				      struct drm_atomic_commit *comm_state)
- {
--	struct drm_display_mode *mode = &encoder->crtc->state->adjusted_mode;
- 	unsigned int h_sync_width, h_front_porch, h_back_porch, i, rekey;
- 	struct tegra_output *output = encoder_to_output(encoder);
--	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
- 	struct tegra_hdmi *hdmi = to_hdmi(output);
-+	struct drm_connector_state *conn_state;
-+	struct drm_crtc_state *crtc_state;
- 	unsigned int pulse_start, div82;
-+	struct drm_connector *connector;
-+	struct drm_display_mode *mode;
-+	struct tegra_dc *dc;
- 	int retries = 1000;
- 	u32 value;
- 	int err;
- 
-+	connector = drm_atomic_get_new_connector_for_encoder(comm_state, encoder);
-+	conn_state = drm_atomic_get_new_connector_state(comm_state, connector);
-+	crtc_state = drm_atomic_get_new_crtc_state(comm_state, conn_state->crtc);
-+	dc = to_tegra_dc(conn_state->crtc);
-+	mode = &crtc_state->adjusted_mode;
-+
- 	err = host1x_client_resume(&hdmi->client);
- 	if (err < 0) {
- 		dev_err(hdmi->dev, "failed to resume: %d\n", err);
-@@ -1460,8 +1477,8 @@ tegra_hdmi_encoder_atomic_check(struct drm_encoder *encoder,
- }
- 
- static const struct drm_encoder_helper_funcs tegra_hdmi_encoder_helper_funcs = {
--	.disable = tegra_hdmi_encoder_disable,
--	.enable = tegra_hdmi_encoder_enable,
-+	.atomic_disable = tegra_hdmi_encoder_disable,
-+	.atomic_enable = tegra_hdmi_encoder_enable,
- 	.atomic_check = tegra_hdmi_encoder_atomic_check,
- };
- 
-diff --git a/drivers/gpu/drm/tegra/rgb.c b/drivers/gpu/drm/tegra/rgb.c
-index 227a178f761bd..d48d498068ac8 100644
---- a/drivers/gpu/drm/tegra/rgb.c
-+++ b/drivers/gpu/drm/tegra/rgb.c
-@@ -90,7 +90,8 @@ static void tegra_dc_write_regs(struct tegra_dc *dc,
- 		tegra_dc_writel(dc, table[i].value, table[i].offset);
- }
- 
--static void tegra_rgb_encoder_disable(struct drm_encoder *encoder)
-+static void tegra_rgb_encoder_disable(struct drm_encoder *encoder,
-+				      struct drm_atomic_commit *state)
- {
- 	struct tegra_output *output = encoder_to_output(encoder);
- 	struct tegra_rgb *rgb = to_rgb(output);
-@@ -99,12 +100,22 @@ static void tegra_rgb_encoder_disable(struct drm_encoder *encoder)
- 	tegra_dc_commit(rgb->dc);
- }
- 
--static void tegra_rgb_encoder_enable(struct drm_encoder *encoder)
-+static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
-+				     struct drm_atomic_commit *state)
- {
--	struct drm_display_mode *mode = &encoder->crtc->state->adjusted_mode;
- 	struct tegra_output *output = encoder_to_output(encoder);
- 	struct tegra_rgb *rgb = to_rgb(output);
--	u32 value;
-+	struct drm_connector_state *conn_state;
-+	struct drm_crtc_state *crtc_state;
-+	struct drm_connector *connector;
-+	struct drm_display_mode *mode;
-+	u32 bus_flags, value;
-+
-+	/* Get mode flags */
-+	connector = drm_atomic_get_new_connector_for_encoder(state, encoder);
-+	conn_state = drm_atomic_get_new_connector_state(state, connector);
-+	crtc_state = drm_atomic_get_new_crtc_state(state, conn_state->crtc);
-+	mode = &crtc_state->adjusted_mode;
- 
- 	tegra_dc_write_regs(rgb->dc, rgb_enable, ARRAY_SIZE(rgb_enable));
- 
-@@ -201,8 +212,8 @@ static const struct drm_encoder_funcs tegra_rgb_encoder_funcs = {
- };
- 
- static const struct drm_encoder_helper_funcs tegra_rgb_encoder_helper_funcs = {
--	.disable = tegra_rgb_encoder_disable,
--	.enable = tegra_rgb_encoder_enable,
-+	.atomic_disable = tegra_rgb_encoder_disable,
-+	.atomic_enable = tegra_rgb_encoder_enable,
- 	.atomic_check = tegra_rgb_encoder_atomic_check,
- };
- 
-diff --git a/drivers/gpu/drm/tegra/sor.c b/drivers/gpu/drm/tegra/sor.c
-index ebac9068b670f..754c323f81fc5 100644
---- a/drivers/gpu/drm/tegra/sor.c
-+++ b/drivers/gpu/drm/tegra/sor.c
-@@ -2203,14 +2203,21 @@ static void tegra_sor_hdmi_scdc_start(struct tegra_sor *sor)
- 	}
- }
- 
--static void tegra_sor_hdmi_disable(struct drm_encoder *encoder)
-+static void tegra_sor_hdmi_disable(struct drm_encoder *encoder,
-+				   struct drm_atomic_commit *comm_state)
- {
- 	struct tegra_output *output = encoder_to_output(encoder);
--	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
- 	struct tegra_sor *sor = to_sor(output);
-+	struct drm_connector_state *conn_state;
-+	struct drm_connector *connector;
-+	struct tegra_dc *dc;
- 	u32 value;
- 	int err;
- 
-+	connector = drm_atomic_get_new_connector_for_encoder(comm_state, encoder);
-+	conn_state = drm_atomic_get_new_connector_state(comm_state, connector);
-+	dc = to_tegra_dc(conn_state->crtc);
-+
- 	tegra_sor_audio_unprepare(sor);
- 	tegra_sor_hdmi_scdc_stop(sor);
- 
-@@ -2244,22 +2251,30 @@ static void tegra_sor_hdmi_disable(struct drm_encoder *encoder)
- 	host1x_client_suspend(&sor->client);
- }
- 
--static void tegra_sor_hdmi_enable(struct drm_encoder *encoder)
-+static void tegra_sor_hdmi_enable(struct drm_encoder *encoder,
-+				  struct drm_atomic_commit *comm_state)
- {
- 	struct tegra_output *output = encoder_to_output(encoder);
- 	unsigned int h_ref_to_sync = 1, pulse_start, max_ac;
--	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
- 	struct tegra_sor_hdmi_settings *settings;
-+	struct drm_connector_state *conn_state;
- 	struct tegra_sor *sor = to_sor(output);
-+	struct drm_crtc_state *crtc_state;
-+	struct drm_connector *connector;
- 	struct tegra_sor_state *state;
- 	struct drm_display_mode *mode;
-+	struct tegra_dc *dc;
- 	unsigned long rate, pclk;
- 	unsigned int div, i;
- 	u32 value;
- 	int err;
- 
--	state = to_sor_state(output->connector.state);
--	mode = &encoder->crtc->state->adjusted_mode;
-+	connector = drm_atomic_get_new_connector_for_encoder(comm_state, encoder);
-+	conn_state = drm_atomic_get_new_connector_state(comm_state, connector);
-+	crtc_state = drm_atomic_get_new_crtc_state(comm_state, conn_state->crtc);
-+	dc = to_tegra_dc(conn_state->crtc);
-+	state = to_sor_state(conn_state);
-+	mode = &crtc_state->adjusted_mode;
- 	pclk = mode->clock * 1000;
- 
- 	err = host1x_client_resume(&sor->client);
-@@ -2657,19 +2672,26 @@ static void tegra_sor_hdmi_enable(struct drm_encoder *encoder)
- }
- 
- static const struct drm_encoder_helper_funcs tegra_sor_hdmi_helpers = {
--	.disable = tegra_sor_hdmi_disable,
--	.enable = tegra_sor_hdmi_enable,
-+	.atomic_disable = tegra_sor_hdmi_disable,
-+	.atomic_enable = tegra_sor_hdmi_enable,
- 	.atomic_check = tegra_sor_encoder_atomic_check,
- };
- 
--static void tegra_sor_dp_disable(struct drm_encoder *encoder)
-+static void tegra_sor_dp_disable(struct drm_encoder *encoder,
-+				 struct drm_atomic_commit *comm_state)
- {
- 	struct tegra_output *output = encoder_to_output(encoder);
--	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
- 	struct tegra_sor *sor = to_sor(output);
-+	struct drm_connector_state *conn_state;
-+	struct drm_connector *connector;
-+	struct tegra_dc *dc;
- 	u32 value;
- 	int err;
- 
-+	connector = drm_atomic_get_new_connector_for_encoder(comm_state, encoder);
-+	conn_state = drm_atomic_get_new_connector_state(comm_state, connector);
-+	dc = to_tegra_dc(conn_state->crtc);
-+
- 	if (output->panel)
- 		drm_panel_disable(output->panel);
- 
-@@ -2726,21 +2748,29 @@ static void tegra_sor_dp_disable(struct drm_encoder *encoder)
- 	host1x_client_suspend(&sor->client);
- }
- 
--static void tegra_sor_dp_enable(struct drm_encoder *encoder)
-+static void tegra_sor_dp_enable(struct drm_encoder *encoder,
-+				struct drm_atomic_commit *comm_state)
- {
- 	struct tegra_output *output = encoder_to_output(encoder);
--	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
- 	struct tegra_sor *sor = to_sor(output);
-+	struct drm_connector_state *conn_state;
-+	struct drm_crtc_state *crtc_state;
-+	struct drm_connector *connector;
- 	struct tegra_sor_config config;
- 	struct tegra_sor_state *state;
- 	struct drm_display_mode *mode;
- 	struct drm_display_info *info;
-+	struct tegra_dc *dc;
- 	unsigned int i;
- 	u32 value;
- 	int err;
- 
--	state = to_sor_state(output->connector.state);
--	mode = &encoder->crtc->state->adjusted_mode;
-+	connector = drm_atomic_get_new_connector_for_encoder(comm_state, encoder);
-+	conn_state = drm_atomic_get_new_connector_state(comm_state, connector);
-+	crtc_state = drm_atomic_get_new_crtc_state(comm_state, conn_state->crtc);
-+	dc = to_tegra_dc(conn_state->crtc);
-+	state = to_sor_state(conn_state);
-+	mode = &crtc_state->adjusted_mode;
- 	info = &output->connector.display_info;
- 
- 	err = host1x_client_resume(&sor->client);
-@@ -2961,8 +2991,8 @@ static void tegra_sor_dp_enable(struct drm_encoder *encoder)
- }
- 
- static const struct drm_encoder_helper_funcs tegra_sor_dp_helpers = {
--	.disable = tegra_sor_dp_disable,
--	.enable = tegra_sor_dp_enable,
-+	.atomic_disable = tegra_sor_dp_disable,
-+	.atomic_enable = tegra_sor_dp_enable,
- 	.atomic_check = tegra_sor_encoder_atomic_check,
- };
- 
+   - if:
+       properties:
+         compatible:
 -- 
 2.53.0
 
