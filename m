@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036748;
-	b=FAV2NJeIfT2Q1FcPkMDAxtEXxRMOi71S8XJoXo2BjVFLVvGjsfuwl/vE4BHUGaTgXFfA
-	 cKWYvEc9/wHab6oGit/DBxqoqwo/ZYB2tsZaHKBTu+ai7D+lDEHq/vmvof/jHLWNRJD07
-	 GEb2HmV2clkMPzAYcv2BUNqbnMJ4XbdNceR2TZ7lDAE5A2DEAieaP5CA/YzZQbc5cZO7e
-	 tITxSFTGef7J+9x9NVIca3QvVnbEBXeQJtHL+lkroM2IDyxgx31BSiVv2+gXF0rVuBvQa
-	 xedAWZbxzBKJkwqOMASvrIBEl94GdZqqlcVlBUUMJu/60kbiHN8cqBtUr4PaXTFQHfg==
+	t=1796036774;
+	b=Mje9NchM4FRpXbCvS1KQlZ2neRTZFxpL5qSJcP4zwaLiYloQqAcD1Mx9QAtd/+ykwKKB
+	 gtX5v6eI87s2qvsz577oSVPwRQ1SMThafGVaN8iKmsdQ0oBYe8kkB0Qu06HvGJPKGAeWj
+	 ttWp6TQQXmiRW4w62QBE1QJawnEeGdraclLgIQXLSe8bpYi6gctVH4fVh5suoYG/0vy4k
+	 vqXkkq+vbzo1KXscyQcGUUfRLJcZ0jEDEzfQX+b8b+hC5TtpGxYhOSMIxRIBEQLa58zjf
+	 7BRmiH8NzuXQd8glh412zbf2lYur9BtUGPqVn9/Mc7epRql8yMWrs33RtC50Vn306dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036748;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=bxpM2rfXqeU7j69cRr7rgHdoREAb+ECu6cm3xJlS15c=;
-	b=TSJs/x2CArrORInwTAAX2+s77mvPHh7urmqrCXLsIkMu+YbIAFmM/yDuK0OYqHOuSnMR
-	 S2j+O+re2kn0kDeOkPr5rmg0kZhmpNkgT/0Ue7GJJCVhpZ9OGlqar0Yh23AyYcm+XAdGP
-	 Wwa1+YugxqRgRdZwmSexUh02gzEJ9n8GBWQ+gsUQRyqPRUDCPrZ7WTdfFDAuuUseEX1C7
-	 IvcrafJ4pFExXC9HSXvGpc+kkSc33n0RjFkJISTyh2rLg/bH1q1v7IIRYEpakOUwYqEGk
-	 +8VwOkANVITNeY6U8uAKaO3aOomXiKF15pk622OCXuumTOQahwUHT37cDguAK50xAPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036774;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=oddVX59XOuOpVCPLBJ+TPlx7hwzHrVlMmHd5uRKPmUY=;
+	b=tvJcYQSXXTq64bApy037YL+jUsDkCF+/Kh9CfmCdLILASnxGGzoIyHEs1dF5B41e2eWN
+	 off787zpuqaqtiH7ejPGXLigf1YI2ro1tOEWixDKBkjNE4Ks36QT7XocSc1efY1ZSBQpW
+	 nT5Gc5dQly25f3aGROVCY2vdclNM1AMq3p4YB6Vr3cmBMBfumcMDxUy6cQnvG8XFWnZA8
+	 /xSvJ0esst2dtXP1vpwvt+fxc4hhHEJ5V4h8kLbNcXjOMyqn0EO9Qk9fPlKFh2UalXLov
+	 FllAxSn5IVqY0Z/MeLsYCceUyY+rSu00fCWfzOosGFj+/yDf6NL5VwEeMsj57h575ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=i5RNFrTt;
-	arc=none smtp.remote-ip=202.12.124.137
-Received: from flow-b2-smtp.messagingengine.com (flow-b2-smtp.messagingengine.com [202.12.124.137])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATCPDtkZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B536606A32A;
-	Mon, 30 Nov 2026 11:05:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B536606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24F6A606A31C
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:06:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=i5RNFrTt
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 845FB13032AE;
-	Mon, 30 Nov 2026 06:05:41 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 06:05:42 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796036740; x=
-	1796040340; bh=bxpM2rfXqeU7j69cRr7rgHdoREAb+ECu6cm3xJlS15c=; b=i
-	5RNFrTtIQTkkMAUHvLY3VxUVcRx/PTgSugytMn2l/Z+h8uz5CnbULSEAiajBkFc8
-	kyB8hee3kY8W4y36v6KMLBa6TwqPt3ZxnJqDx20jNUDyLUT0yRM3fR75FmOg+OZY
-	gdFovt+9h6GT94PddVSZ2OU/F02q+4Lrr1K9/ERVyb11Ecm2i/69ZVEtkQLiaWC4
-	eWaX6v+uWrX7DJTsjOwoh4R0cUQDqo+fpyrXEJGqLWyuHMSo4cOMKNsS/bRKu+SD
-	f34/pTxNXoIt0gSWXxSpuWczidGBhIoE1HSDMdzhXvf+TiNc3sM78/6nOo7NShCX
-	lUbqO7azCh93pa5ncaqdw==
-X-ME-Sender: <xms:glgNa8ueSMYEG44pr-8wwLrrA69vnwfVuISY2dKLyEPELS5_nXjrjg>
-    <xme:glgNa0TSSPQl3A9i6JVJ0kDvhSvN48N65oc7znRY8oOn_t7EknvIrnBCcr60kO4e5
-    rR1aBqsUYljc9R1hSGEVB-bOIzIHO-G51gkFjsXpLz7Gly0rsIMWqM>
-X-ME-Proxy-Cause: dmFkZTFuASNmWSY8mQgIOdkPZ/lccAEE4HR/56nfUhCwxih8AGeyLw1QnOgcwQbo7RUUuj
-    N0WAqxGwy1Jc4XFxXGZH5TS8QTt0MGBpYrHv62kbh98NCv8ddCo2ykri64BwPPDlyyXSVJ
-    QXE51wF8xdoE1k8D+yYM5zsaHG2mpblb77Cx/jskgZg2F3ct+2+UMmhDM4Rg9es7dZmcV3
-    S36kNh2d0VIURoyIGrR7oHcmBJdeN+/dfCcV3U0eBjZz10abk1kehNm7fNcgsjGNvnidT1
-    MskYsviOovgJ/0fCVxS8Qw4fY8FuY4dYQ8kOCBjSi/jtawlF2ABrtAN64YUZg7xPTXU2D4
-    lNQcyjooXp3Hq7X+smvm8bZvlKDYvLq0G+y+SYjvr3qPlaNpwe8XAd/c9oORZn5H1KYo3V
-    hWGVfKqa6V3zw44AakZWrrpaUYEerIrpjuQDH81mQFP2dK+L/J7uLHcp4zB9IXMfX6K6IA
-    MWxF2tHpteZ4m+LOilOkj/AsEE8cvMw1gEsVK8PXh1QNzIHOO9fVdJX21szecVrT7b5Qak
-    fFPTEQFpfturYRHzJgL/0jziTXzvFwbCdwHHplVvRCOGbh+10meuCuH3eHqwhFyOJbFFbE
-    wXIHRxSDUKmsEPLJzdOg4KccVyHWb+vrXMgXGDzkpJ6ZhV2ewVvsDt8wLAWg
-X-ME-Proxy: <xmx:g1gNa6SY1jagvwuK2GWyyj4Es0IXUDsvJMluOTk3DkzyqGbt8IxYmw>
-    <xmx:g1gNa-1QG6SdfrSzrCwYrtoIMC9fdzkAItidpV9MZb7J5sE9Mgo8FA>
-    <xmx:g1gNa-AgXx77cf2AqF-olsXM_1JymzgSYicwOnp8qsiaAbz8BzI2SA>
-    <xmx:g1gNayhdc2mpWFQWcLWMs1OSwiWjdeNWuapp3FS41kT5Z-jg3H3nqA>
-    <xmx:hFgNa5kjOluOI2jjl7cGnHpyWSWH8TNQuB_a1nlHjbbTW4TLDuGQaT3c>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id F22F6F8009E; Mon, 30 Nov 2026 06:05:37 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATCPDtkZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CDDC1F00897;
+	Mon, 30 Nov 2026 11:06:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796036773;
+	bh=oddVX59XOuOpVCPLBJ+TPlx7hwzHrVlMmHd5uRKPmUY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ATCPDtkZsDF7D1pTKWb+pm7/MEC7oIPOxD5rY4Nu0i6rW/4e7ibmJuTvkkKOdOXij
+	 1bI/QAzqEC2ZIldFBkLlm2P1PHqQcQQoLs5ETb1jD/Mm1oLbztNmk6pgrOA4N1KowH
+	 hJCewBTxJxCZmO9f6P0hY8HMNXqftY6B2DGDX52ckoqKWNxBzDHVi3vJce15C+Td/r
+	 w7gXi7QUFa9h3Ho4W0ctGSgqh/32VEsdeXDM4KeYXLRMReTBEh5ChOZKuRfm22cRpy
+	 3MmrjkbwTH6fFjAnnJuMzoY3lfqamJyxF6r2oHHeNbtjw6zWIZjRNB5WEHWw8qO1wx
+	 qb1xzAGSdezxQ==
+Message-ID: <sashiko-outbox-240909@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/2] phy: cix: add Sky1 USB/DP combo PHY driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gary Yang" <gary.yang@cixtech.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261130104511.3639267-3-gary.yang@cixtech.com>
+References: <20261130104511.3639267-1-gary.yang@cixtech.com>
+ <20261130104511.3639267-3-gary.yang@cixtech.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 11:06:12 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,133 +59,233 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: ArEMh7pwmuuN
-Date: Mon, 30 Nov 2026 12:05:17 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: sashiko-reviews@lists.linux.dev, "Geert Uytterhoeven" <geert@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
- "Rob Herring" <robh@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Wolfram Sang" <wsa+renesas@sang-engineering.com>
-Message-Id: <f672043a-0d54-4514-9723-dfd85ba51b3e@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-237909@kernel.org>
-References: <cover.1795796064.git.geert+renesas@glider.be>
- <21bac4cbc704669700d62351ec8aefe1165b90ce.1795796064.git.geert+renesas@glider.be>
- <sashiko-outbox-237909@kernel.org>
-Subject: Re: [PATCH v6 13/14] pmdomain: renesas: r8a78000: Add SCMI remapping support
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-Hi Sashiko,
-
-On Fri, Nov 27, 2026, at 17:40, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] pmdomain: renesas: NULL deref in r8a78000_mdlc_put_rstcs() on
->   error
-> - [Medium] pmdomain: renesas: device_node leak of scmi_clk_np in
->   r8a78000_mdlc_probe()
-> --
->
-> commit 8f10b43c90068feddde62d11d56b7f918de1b8e1
-> Author: Geert Uytterhoeven <geert+renesas@glider.be>
->
-> pmdomain: renesas: r8a78000: Add SCMI remapping support
->
-> This commit extends the R-Car X5H Module Controller driver to remap
-> hardware power domain, module clock, and reset IDs to SCMI firmware
-> abstractions when SCMI is available.
->
->> diff --git a/drivers/pmdomain/renesas/r8a78000-mdlc.c b/drivers/pmdomain/renesas/r8a78000-mdlc.c
->> index 733bf68dab2ce..654c46f581478 100644
->> --- a/drivers/pmdomain/renesas/r8a78000-mdlc.c
->> +++ b/drivers/pmdomain/renesas/r8a78000-mdlc.c
-> [ ... ]
->> @@ -178,8 +280,165 @@ static int r8a78000_mdlc_attach_dev(struct generic_pm_domain *domain,
-> [ ... ]
->> +static void r8a78000_mdlc_put_rstcs(void *data)
->> +{
->> +	struct r8a78000_mdlc_priv *priv = data;
->> +
->> +	for (unsigned int i = priv->mod_map->size; i--; )
->> +		reset_control_put(priv->rstcs[i]);
->> +}
->> +
->> +static struct reset_control **r8a78000_mdlc_get_rstcs(
->> +					struct r8a78000_mdlc_priv *priv,
->> +					struct fwnode_handle *scmi_reset_fwnode)
->> +{
-
->> +	ret = devm_add_action_or_reset(dev, r8a78000_mdlc_put_rstcs, priv);
->> +	if (ret)
->> +		return dev_err_ptr_probe(dev, ret,
->> +					 "Failed to add reset put action\n");
->> +
->> +	return rstcs;
->>  }
->
-> [Severity: Medium]
-> Can r8a78000_mdlc_put_rstcs() dereference a NULL priv->rstcs pointer if
-> devm_add_action_or_reset() fails?
->
-> r8a78000_mdlc_probe() only assigns priv->rstcs after
-> r8a78000_mdlc_get_rstcs() returns, so calling devm_add_action_or_reset()
-> before priv->rstcs is set causes the failure path to index priv->rstcs[i]
-> while priv->rstcs is still NULL and leak the reset controls in rstcs.
-
-Yep. silly mistake, will fix in v7.
-
->> @@ -249,6 +517,47 @@ static int r8a78000_mdlc_probe(struct platform_device *pdev)
-
->> +	scmi_clk_np = scmi_find_proto(scmi, SCMI_PROTOCOL_CLOCK);
->> +	if (!scmi_clk_np) {
->> +		dev_dbg(dev, "Cannot find SCMI clock management protocol\n");
->> +		goto fallback;
->> +	}
->> +
->> +	scmi_reset_np = scmi_find_proto(scmi, SCMI_PROTOCOL_RESET);
->> +	if (!scmi_reset_np) {
->> +		dev_dbg(dev, "Cannot find SCMI reset management protocol\n");
->> +		goto fallback;
->> +	}
->> +
->> +	priv->scmi_clk_np = scmi_clk_np;
->> +	info = mdlc_data->fw_info;
->> +
->> +fallback:
-> [ ... ]
->> @@ -295,11 +622,14 @@ static int r8a78000_mdlc_probe(struct platform_device *pdev)
->>  		return dev_err_probe(dev, ret,
->>  				     "Failed to register reset controller\n");
->>  
->> +	/* Retained in priv->scmi_clk_np */
->> +	retain_and_null_ptr(scmi_clk_np);
->> +
->>  	return 0;
->>  }
->
-> [Severity: Medium]
-> Does this leak the scmi_clk_np device_node reference when SCMI_PROTOCOL_RESET
-> is missing?
->
-> If scmi_find_proto(scmi, SCMI_PROTOCOL_CLOCK) succeeds but
-> scmi_find_proto(scmi, SCMI_PROTOCOL_RESET) returns NULL, probe jumps to
-> fallback without setting priv->scmi_clk_np, and the unconditional
-> retain_and_null_ptr(scmi_clk_np) at the end of probe prevents the __free()
-> cleanup from releasing scmi_clk_np. Using no_free_ptr(scmi_clk_np) when
-> assigning priv->scmi_clk_np would avoid retaining it on the fallback path.
-
-That won't help, as it won't be released on later failures.
-It should only be retained when everything succeeds, and the pointer
-was actually transferred to priv->scmi_clk_np.  Will fix in v7.
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] phy: cix: unbalanced apb_clk enable in udphy_dp_phy_power_off()
+- [High] phy: cix: missing USB3 power restore in usbdp_typec_mux_set()
+- [High] phy: cix: broken 4-lane DP state tracking in
+  udphy_dp_phy_power_on()
 --
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+commit ba11e5e2f539f4ea948cc4e505266c0f107df2b2
+Author: Gary Yang <gary.yang@cixtech.com>
+
+phy: cix: add Sky1 USB/DP combo PHY driver
+
+This commit adds a driver for the CIX Sky1 USB/DP combo PHY, exposing
+USB3 and DisplayPort PHYs and registering a Type-C orientation switch and
+mode mux.
+
+> diff --git a/drivers/phy/cix/phy-cix-usbdp.c b/drivers/phy/cix/phy-cix-us=
+bdp.c
+> new file mode 100644
+> index 0000000000000..341ae5d62b0b6
+> --- /dev/null
+> +++ b/drivers/phy/cix/phy-cix-usbdp.c
+[ ... ]
+> +static int usbdp_typec_mux_set(struct typec_mux_dev *mux,
+> +			       struct typec_mux_state *state)
+> +{
+> +	struct cix_udphy *udphy =3D typec_mux_get_drvdata(mux);
+> +	bool usb_attach;
+> +	u8 mode;
+> +	int ret;
+> +
+> +	/* Ignore mux events not involving USB or DisplayPort */
+> +	if (!usbdp_typec_is_supported_mode(state)) {
+> +		dev_dbg(udphy->dev, "ignore mux event with mode=3D%lu\n",
+> +			state->mode);
+> +		return 0;
+> +	}
+> +
+> +	/*
+> +	 * USB operation requested by the connector driver or by the DP
+> +	 * altmode driver when the sink switches from DisplayPort to USB, as
+> +	 * opposed to the safe states signalled around an alternate mode
+> +	 * switch.
+> +	 */
+> +	usb_attach =3D state->mode =3D=3D TYPEC_STATE_USB;
+> +
+> +	if (state->mode < TYPEC_STATE_MODAL) {
+> +		/*
+> +		 * The DP altmode driver signals the safe and USB states
+> +		 * around a mode switch. The USB and the USB+DP modes share
+> +		 * one register table, so keep the DP lanes available for
+> +		 * those notifications.
+> +		 */
+> +		if (state->alt && state->alt->svid =3D=3D USB_TYPEC_DP_SID)
+> +			mode =3D UDPHY_MODE_DP_USB;
+> +		else
+> +			mode =3D UDPHY_MODE_USB;
+> +	} else {
+> +		switch (state->mode) {
+> +		case TYPEC_DP_STATE_A:
+> +		case TYPEC_DP_STATE_C:
+> +		case TYPEC_DP_STATE_E:
+> +			mode =3D UDPHY_MODE_DP;
+> +			break;
+> +		case TYPEC_DP_STATE_B:
+> +		case TYPEC_DP_STATE_D:
+> +		case TYPEC_DP_STATE_F:
+> +			mode =3D UDPHY_MODE_DP_USB;
+> +			break;
+> +		default:
+> +			return 0;
+> +		}
+> +	}
+> +
+> +	guard(mutex)(&udphy->mutex);
+> +
+> +	if (udphy->next_mode !=3D mode) {
+> +		dev_dbg(udphy->dev, "new mode: %u\n", mode);
+> +
+> +		/*
+> +		 * The USB and the USB+DP modes share one register table, only
+> +		 * the DP-only mode needs a different one.
+> +		 */
+> +		if (mode =3D=3D UDPHY_MODE_DP || udphy->next_mode =3D=3D UDPHY_MODE_DP)
+> +			udphy->needs_reinit =3D true;
+> +	}
+> +
+> +	udphy->next_mode =3D mode;
+> +
+> +	if (usb_attach) {
+> +		ret =3D udphy_restore_usb(udphy);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	return udphy_sync_mode(udphy);
+> +}
+
+[Severity: High]
+Can gating udphy_restore_usb() on state->mode =3D=3D TYPEC_STATE_USB leave
+the combo PHY powered down when switching out of 4-lane DisplayPort?
+
+If the DP PHY powers off while in 4-lane UDPHY_MODE_DP,
+udphy_dp_phy_power_off() powers down the combo PHY and sets
+udphy->cur_mode to UDPHY_MODE_NONE while udphy->u3_initialized remains
+true.  When the connector later reconfigures to 2-lane DP+USB
+(TYPEC_DP_STATE_B/D/F) or disconnects via TYPEC_STATE_SAFE, usb_attach
+is false, so udphy_restore_usb() is skipped and udphy_sync_mode() does
+nothing because udphy->cur_mode is UDPHY_MODE_NONE, leaving the USB3
+controller attached to an unpowered PHY.
+
+[ ... ]
+
+> +static int udphy_dp_phy_power_on(struct phy *phy)
+> +{
+> +	struct cix_udphy *udphy =3D phy_get_drvdata(phy);
+> +	int ret;
+> +
+> +	guard(mutex)(&udphy->mutex);
+> +
+> +	if (!(udphy->next_mode & UDPHY_MODE_DP))
+> +		return 0;
+> +
+> +	udphy->dp_lanes =3D udphy_dplane_get(udphy);
+> +
+> +	ret =3D cix_usbdp_phy_power_on(udphy);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * With 4-lane DisplayPort the DP PHY owns the PMA lanes, so the USB3
+> +	 * function cannot be active anymore even if its consumer still holds
+> +	 * phy_init(). Drop the USB bit here so that the combo PHY can really
+> +	 * be powered off once the DP PHY releases the lanes.
+> +	 */
+> +	if (udphy->next_mode =3D=3D UDPHY_MODE_DP)
+> +		udphy->cur_mode &=3D ~UDPHY_MODE_USB;
+> +
+> +	phy_set_bus_width(phy, udphy->dp_lanes);
+> +	udphy->cur_mode |=3D UDPHY_MODE_DP;
+> +
+> +	/*
+> +	 * In the USB+DP modes the USB3 controller keeps using its lanes, so
+> +	 * keep the USB mode accounted for while its consumer is initialized.
+> +	 */
+> +	if ((udphy->next_mode & UDPHY_MODE_USB) && udphy->u3_initialized)
+> +		udphy->cur_mode |=3D UDPHY_MODE_USB;
+> +
+> +	return 0;
+> +}
+
+[Severity: High]
+What happens when a 4-lane DisplayPort transition races with
+udphy_dp_phy_power_on()?
+
+During DP Alt Mode configuration, the DP altmode driver first signals
+TYPEC_STATE_SAFE (which usbdp_typec_mux_set() maps to UDPHY_MODE_DP_USB)
+and reports HPD before notifying TYPEC_DP_STATE_A/C/E.  If
+udphy_dp_phy_power_on() runs in that window, it sees udphy->next_mode =3D=3D
+UDPHY_MODE_DP_USB, programs only 2 DP lanes with the USB+DP register
+table, and keeps UDPHY_MODE_USB set in udphy->cur_mode.  When
+TYPEC_DP_STATE_A/C/E then arrives, udphy_sync_mode() returns early
+because UDPHY_MODE_DP is already set in udphy->cur_mode, so 4-lane DP is
+never programmed into the hardware, 4-lane phy_configure() calls fail
+with -EINVAL in udphy_dp_phy_verify_lanes(), and udphy_dp_phy_power_off()
+later sees UDPHY_MODE_USB still set in udphy->cur_mode, reprograms the
+PHY to sky1_udphy_dp_conf via udphy_sync_mode(), and skips powering the
+PHY off.
+
+Conversely, if TYPEC_DP_STATE_A/C/E arrives while only USB3 is active
+(udphy->cur_mode =3D=3D UDPHY_MODE_USB) before udphy_dp_phy_power_on() runs,
+udphy_sync_mode() immediately reprograms the hardware to
+sky1_udphy_dp_conf without clearing UDPHY_MODE_USB from udphy->cur_mode,
+disconnecting USB3 while leaving the PHY and apb_clk powered on even if
+DP never powers on.
+
+> +
+> +static int udphy_dp_phy_power_off(struct phy *phy)
+> +{
+> +	struct cix_udphy *udphy =3D phy_get_drvdata(phy);
+> +	int ret;
+> +
+> +	guard(mutex)(&udphy->mutex);
+> +
+> +	if (!(udphy->cur_mode & UDPHY_MODE_DP))
+> +		return 0;
+> +
+> +	udphy->cur_mode &=3D ~UDPHY_MODE_DP;
+> +	phy_set_bus_width(phy, 0);
+> +
+> +	if (udphy->cur_mode !=3D UDPHY_MODE_NONE)
+> +		return udphy_sync_mode(udphy);
+> +
+> +	/*
+> +	 * The connector or the DP altmode driver might have requested USB while
+> +	 * the DP PHY still owned the lanes, so the mux notification could not
+> +	 * power the PHY back up. Do it now instead of powering down a PHY that
+> +	 * the USB3 controller still holds initialized.
+> +	 */
+> +	ret =3D udphy_restore_usb(udphy);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (udphy->cur_mode =3D=3D UDPHY_MODE_NONE)
+> +		return cix_usbdp_phy_power_off(udphy);
+> +
+> +	return udphy_sync_mode(udphy);
+> +}
+
+[Severity: High]
+Does clearing UDPHY_MODE_DP before calling udphy_restore_usb() leak a
+prepare/enable reference on udphy->apb_clk?
+
+When exiting 4-lane DP after the mux has already switched
+udphy->next_mode back to a mode with UDPHY_MODE_USB set, clearing
+UDPHY_MODE_DP sets udphy->cur_mode to UDPHY_MODE_NONE while the hardware
+and udphy->apb_clk are still enabled.  udphy_restore_usb() then calls
+cix_usbdp_phy_power_on(), which sees udphy->cur_mode =3D=3D UDPHY_MODE_NONE
+and runs sky1_udphy_init() instead of sky1_udphy_reinit(), calling
+clk_prepare_enable(udphy->apb_clk) a second time and setting
+UDPHY_MODE_USB so cix_usbdp_phy_power_off() is skipped.  If
+cix_usbdp_phy_power_on() fails, udphy_dp_phy_power_off() also returns
+early with udphy->cur_mode =3D=3D UDPHY_MODE_NONE while the PHY and clock
+remain enabled.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130104511.3639=
+267-1-gary.yang@cixtech.com?part=3D2
