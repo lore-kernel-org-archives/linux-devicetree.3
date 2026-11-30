@@ -1,45 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795996233;
-	b=zkIHt/1qnQGQpLRGTZvbeSNcskFZrqizFHVKf3WCkVnyIEuUmueeOGKxuWd3wGqILeR0
-	 evZrROy96t1gq2BkrD8marMKjH1CeltZIkVltGg4gxy2zppIFIvdlLyuHxJ7biS3PDL1n
-	 MDfQK1IogJj29F86mPxZoFIvR7VDw+aRpXDi6ZyO/j23QEytyBa8l0wh0h9B/E4LG7rOe
-	 0F4u/aEqln0lT2VQoIlxOUFB3bV+zrZ18sYo0tyqHS4G9aWYGuuxUWZkK+kfQ7IHNPUrx
-	 T9A+kChGd5Bfa/M0Xp8uAhT6YFFpi57v0HTlzdEjTpAbr+BYgaBLMxNnmViTP+cGJ8w==
+	t=1795997011;
+	b=zo1jsoUQwJe9BYcVK5gveKH/tUcX0MYZAoV47efeK3kwVBDDnJOjYcS6ejYRu2Vni0sz
+	 1vcYDNxYULX0+x/ydRTXuEbkbZQ5ZjUISUfA0ijQOY0mfLwY2y/O7zQNy6JqqFJlsR9Gs
+	 /JbERGV0NDl02SL91xayiCEhrixP7aVHagtkIUNha5T3VRbzuAlz+ZxMbKhzS7CVJel3N
+	 SvfFKWybYfbmhEPyzyZb4ezskNWzD9Jvo1SQ11f02Q8lFSRMsc/CV9UPxSvGt7o9nRz14
+	 IaELTe/5ueJhtNcQ/8S8SHQbRR5XWsnZ0Y9Fx8IuL7IZELevEg3emhnlUO6V+hjQ+JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996233;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=8Xt9iFAe9Ikt3Di80qMmuti7ApDUQgZqCriWBx3J8ds=;
-	b=D1mS+OTZ3skyP+xsXBf2zal92iPrppaDWFQFpfnGwaAf9o/FZoW6OkbSAYkkX2TOOPB2
-	 qoyIlEfIbluma5djGOp6i5s1QORtpS47hsLmnSw10IZOeQ35RTeird1RKpniEfYwsHRCW
-	 gwObfqIJLmaS69lBurTfIHFqDENuC1uiZt8JBFETgpUpmW82dAzockPkR8V0rRBhW5uLD
-	 UPkVpHM6wOVaHqoxtVqKSvr+uDPqfZjTiNokkxI8M213KVm6uWr6EbfKDcnrNA4YiqsCT
-	 fDpF2QG8qIa/f9j1cMxhdBF5aceq1z0aTAKJ9BvBIP8h8/ygnQPInQAkhLJKBmtjc3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997011;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=QtcPWYkpSXgzR9CRKA/QT3PnlL8HVtrJxc9Mg5Es/kU=;
+	b=ohcNM/rpcdwZMrBPiTr90H6iC+FlNUeqtrZtlbbWJtcZpy6Q7ImXXBInAj2lLU9P6x5a
+	 ScwZFDU6aPrgzmc8YYc29ficwN8b/kf+yQrzspXea2CR46Dw0vySfNSc3F2PEq1qM5JCO
+	 slul20xUUDHO3zJK6btdPbObfPtKOp5G4focLDZBU2/Fy4aLobNDd+PNPWOPmZtGWJ8ZV
+	 c8gVZR1xZuoV5OA2NJkdFi4z6ZCEg4agTKokE2TuymCmHWsCOSTKWLhbRN2hD8QE2OWSL
+	 L5ngArvfvdAL99nMaHkr68vNfy+xDqFts3UToy6igqpkG03y0sX7KafFy/mewoXBYCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWDeQSKh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=jonasjelonek.de;
+	spf=pass smtp.mailfrom=jonasjelonek.de;
+	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b="0/Fc9+xK";
+	arc=none smtp.remote-ip=212.227.126.135
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.135])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36461606A31C;
-	Sun, 29 Nov 2026 23:50:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21A3606A31C
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 00:03:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D21A3606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWDeQSKh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF7831F00899;
-	Sun, 29 Nov 2026 23:50:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795996233;
-	bh=8Xt9iFAe9Ikt3Di80qMmuti7ApDUQgZqCriWBx3J8ds=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=UWDeQSKhXB9uw34lDYboY+NhzyPiqDI4kX0PLFYvLJYobMpI/VUr3ChWEUYMH/DY5
-	 QQWEcfgUTgJSx0p5Rw0Mek4G7XCuLfyjsRUhSwYwg7oILPTUFdaQXdTLh39Y8zJSHF
-	 bJtukDlrbevdh150jUu5eXN0F96afOyJtXAsMvu/QWufCf9NtMmD5VUjjDl4dqk8bi
-	 nOKqe8hhYubRcLRP2I2oiqnol12JwxagbarCw1oT7VR9+JjUhk0t/LzSChN/43Zfed
-	 a4WvgUepM51BqQ3AbDT0HDnr8C9PFaXrZXK5e7bwpkbKGflUvtjwtWSoc/oSKncwgt
-	 5AZ6GU/CXsg9Q==
+	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=0/Fc9+xK
+DKIM2-Signature:  i=1; m=1; t=1795997003;
+ mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
+ rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+ d=jonasjelonek.de;
+ s=s1-ionos:rsa-sha256:rGytZVSPueUxIRsiQd9vHlf88MoS
+   dYf/G2JerH1Wov72OU7eD6Dl7+oxtpUo10oF84WfU6NTpvPxF8K9jTA37s8ioBUMb8VuO9BB9fs
+   vvX6iNjC2LaP/LeXY+YCiUh2Wejo7GbXvqsv3sjpTGmitmDnZ1I1QkxDGuTXIzHadP2ZdxBR6eu
+   Udoanl5iRUThwFGYrB8H0PRCKHnN3b5Er3PlOpKCRmXpD4PD933b1u0qNLnY/VQQMFMe2uy9CRB
+   H16uJgxdEXJa/jHLepSciOuzXw0Gcchx5HIEZqLz0QlO6r1X42khC3jmxNWt4SbtfigzEQIVuur
+   7IneA/QUMRbwug==;
+Message-Instance:  m=1;
+ h=sha256:
+   NFxQLM1IzfnHlnJaaUS07ZEXsgSj0zcZj+51oJV/6PQ=:
+   QtcPWYkpSXgzR9CRKA/QT3PnlL8HVtrJxc9Mg5Es/kU=,
+  sha512:
+   yV3qF3cZa7zTNeb0wnUFvQaMmtV7g0U9Rk2lROM02WOwLs1wEOs+uC2dAxqs8PHCCat0Z/UR60PKZ9lDnnDlQA==:
+   eBJ+ogASa52zAuLeL2YkW2sNxNl5D1oFNPem1pCpk5oLU0TeWJhvNZPXwd6Hwpc4WZgMx78GEOF3D/g+zfOZRg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
+	s=s1-ionos; t=1795996958; x=1796601758; i=jonas@jonasjelonek.de;
+	bh=QtcPWYkpSXgzR9CRKA/QT3PnlL8HVtrJxc9Mg5Es/kU=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=0/Fc9+xKRgmzdNulRWS6NlCtAdXVtCw5QkEL1c6oqSz6SRmClqVnjJyhc/DUB95H
+	 YlnrE77O1SK2WIl/ULU6V90h7L0EHnUIZi8CijJeAEgIxvjQGQz4WZOoYBINiY1PM
+	 zTBXDzZWkzE1lzJuFhUBLrStE3ktPMOVabmZ6HUiYs6pRu/uGVdfizYyba1fvweBj
+	 7C38G0/7ktytxTUt59aYgtLRWFKITIEGyAtDE9EsX6k04sD9vfzUULYxW8E/Iyyzq
+	 BegM0yTYLE/vi62bW4B0Djzmp338un8sOtnjYumbsnZUnZPfcjgww0VROG7SXPvSk
+	 9sEcvZImyv4JkV3uzg==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue010
+ [213.165.67.97]) with ESMTPSA (Nemesis) id 1MeTkC-1y5m9q1hn2-00iEzs; Mon, 30
+ Nov 2026 01:02:38 +0100
+Message-ID: <3247ac84-8cbc-4c86-8bd1-4bc663af9de6@jonasjelonek.de>
+Date: Mon, 30 Nov 2026 01:02:30 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -49,315 +81,208 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH net-next 0/2] Add Realtek XSGMII interface mode
+Content-Language: en-US
+To: "Christian Marangi (Ansuel)" <ansuelsmth@gmail.com>,
+ Andrew Lunn <andrew@lunn.ch>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261117084748.2387647-1-jonas@jonasjelonek.de>
+ <df35e0d4-9f1f-4882-bc6b-257add4e9fb1@lunn.ch>
+ <6fecc631-e493-4e05-aa3c-61a8b0d2d1cc@jonasjelonek.de>
+ <CA+_ehUy2UYqELMFhh7Gf0JZ2uwVHFg4kGFbz03DosfgQC5buJA@mail.gmail.com>
+From: Jonas Jelonek <jonas@jonasjelonek.de>
+In-Reply-To: <CA+_ehUy2UYqELMFhh7Gf0JZ2uwVHFg4kGFbz03DosfgQC5buJA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v15 5/5] clk: en7523: add support for Airoha AN7583
- clock
-From: Brian Masney <masneyb@kernel.org>
-To: Christian Marangi <ansuelsmth@gmail.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
- Felix Fietkau <nbd@nbd.name>, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261121212738.170775-6-ansuelsmth@gmail.com>
-References: <20261121212738.170775-1-ansuelsmth@gmail.com>
- <20261121212738.170775-6-ansuelsmth@gmail.com>
-Date: Sun, 29 Nov 2026 18:50:16 -0500
-Message-Id: <179599621643.201962.15587526106851364223.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8929; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=YWFZqdlVK3xa7XIbo4zq0GhkTvfI8Hrf7nGAu5/Bg+o=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJ5djkeUBRLkfmpLdXRahFfsWT6xQ/rv6h9cU/xWOjY3
- ncv2PNgRykLgxgXg6yYIsuSXKOCiNRVtvfuaLLAzGFlAhnCwMUpABNZEcTIsKXo05G5fa2vwrVu
- HOfP0FY8wpn6lVVrW5Xxj2Wyiu6XBBkZZp//e+OaSkZrSamLmIhbWkTtEfH/10sMPse+ksyM8Zj
- MAgA=
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+X-Provags-ID: V03:K1:kwnwQgc5jCKhRwgjVA2HhN9h1GPaNGZCav1usV1Fs1GocAVN9Qw
+ saEwo7r4f7/npoUZVPKBJK6o6YjOw2MppAghxZ0Ba41sTSvXCzI+5c1JyCjzxC2RKiIbqeT
+ BKRClpA1LwzuCMxhhTN1yJRXAZaevXX/vBtDSJcBJe8/cxZJGG7VPWpJ/QGe/x9bgZFkxyM
+ HzE3m8uFYavKTn5hgYbDQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:x+YPdwzbt2E=;mQBqSkMqBCv+HwolZFBRvMbtSR7
+ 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
+ nfZjo5HCtWaI3i5TlcOUyUaM=
 
-Hi Christian,
+Hi,
 
-> Add support for Airoha AN7583 clock and reset.
-> 
-> Airoha AN7583 SoC have the same register address of EN7581 but implement
-> different bits and additional base clocks. Also reset are different with
-> the introduction of 2 dedicated MDIO line and drop of some reset lines.
-> 
-> Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
-> ---
->  drivers/clk/clk-en7523.c | 248 +++++++++++++++++++++++++++++++++++++++
->  1 file changed, 248 insertions(+)
+On 23.11.26 13:44, Christian Marangi (Ansuel) wrote:
+> Il giorno lun 23 nov 2026 alle ore 13:36 Jonas Jelonek
+> <jonas@jonasjelonek.de> ha scritto:
+>> Hi Andrew,
+>>
+>> On 22.11.26 22:24, Andrew Lunn wrote:
+>>> On Tue, Nov 17, 2026 at 08:47:46AM +0000, Jonas Jelonek wrote:
+>>>> Hi,
+>>>>
+>>>> This RFC adds an explicit PHY interface mode for Realtek's proprietary
+>>>> XSGMII transport. It carries eight 10/100/1000 Mbps ports over one
+>>>> 10.3125 Gbaud SerDes lane. Each logical port remains limited to 1 Gbps;
+>>>> the aggregate serial rate is not a per-port Ethernet speed.
+>>> We should be careful with naming. We have already have QSGMII and
+>>> PSGMII, for Quad and Pent. X is too vague. So we should somehow
+>>> indicate 8, Oct.
+>> In principal I agree, the naming doesn't really fit the others. I just used
+>> Realtek's naming for now, they use XSGMII everywhere for this.
+>>
+>>> But...
+>>>
+>>>> Protocol identity and naming
+>>>> ----------------------------
+>>>>
+>>>> XSGMII is the name Realtek uses for this interface. Calling it simply
+>>>> "octal SGMII" would describe its capacity without identifying its
+>>>> protocol. Existing modes such as QSGMII and PSGMII already distinguish
+>>>> multiplexed MAC-PHY transports; the PSGMII introduction is an example of
+>>>> adding the generic mode definitions separately from a driver user [1].
+>>>>
+>>>> Cisco USGMII is a relevant comparison, but equivalent port capacity does
+>>>> not establish interoperability. Cisco defines Q-USGMII for four ports
+>>>> over 5.0 Gb/s and O-USGMII for eight ports over 10.0 Gb/s, using 8b/10b
+>>>> coding and a packet-control header [2]. Linux already represents the
+>>>> quad variant as "qusgmii", with its own control-word decoding [3].
+>>>>
+>>>> Realtek documents XSGMII and O-USGMII as separate RTL8218E interfaces:
+>>>> XSGMII runs at 10.3125 Gb/s and O-USGMII at 10.0 Gb/s, with different
+>>>> hardware strap selections [4]. The SDK also distinguishes them in
+>>>> phy_8218e_macIntfSerdesMode_get() and applies separate initialization
+>>>> tables. Realtek's O-USGMII is therefore the candidate for comparison
+>>>> with Cisco's octal USGMII; it is not evidence that XSGMII can be renamed
+>>>> to USGMII. Compatibility of those O-USGMII implementations would need
+>>>> separate confirmation.
+>>>>
+>>>> This proposal retains the vendor's XSGMII name rather than assigning an
+>>>> existing protocol name to a distinct hardware configuration. It does
+>>>> not assume a particular XSGMII line encoding merely from the line rate.
+>>> https://deepwiki.com/lotusmomo/airoha_sdk/3.1-sgmiixsgmii-drivers-and-apis
+>>>
+>>> Airoha also seems to have an XSGMII. Is it the same, or different?
+>> Looking at the referenced code it seems to me that this is rather used
+>> like 'xSGMII' - an umbrella term for SGMII, HSGMII and USXGMII in the
+>> SDK code. Probably the deepwiki side summarized that incorrectly.
+>>
+>> Overall I found no other usage or naming of a real XSGMII mode apart
+>> from Realtek switch SoCs and PHYs. Those PHYs (mostly RTL8218D
+>> and RTL8218E) apparently are exclusively used with Realtek switches.
+>> The RTL8218E might be used elsewhere too but in contrast, it explicitly
+>> also support O-USGMII as a separate interface next to XSGMII.
+>>
+>>> Adding Christian.
+>>>
+>>> I hope we are not going to have vendors introducing there own
+>>> variants, and we need
+>>>
+>>> PHY_INTERFACE_MODE_REALTEK_OSGMII & PHY_INTERFACE_MODE_AIROHA_OSGMII,
+>>> etc.
+>> Doing some more research on this, as already mentioned in the patch,
+>> there is O-USGMII: described by Cisco, being compatible to SGMII and
+>> QSGMII, using 8b/10b coding, 10Gbaud rate. Though, this should be
+>> totally separate from the proposed mode because it uses 10Gbaud
+>> instead of 10.3125Gbaud like XSGMII does.
+>>
+>> Apart from that I occasionally saw some vague information about an
+>> extension to USXGMII, allowing 8 ports and reusing the USXGMII spec
+>> control word and format.
+>>
+>> There is no detailed documentation about XSGMII, so assuming it uses
+>> any standardized frame format would be risky and very likely doesn't
+>> apply. The naming of the mode - given it'll be accepted somehow -
+>> should reflect that and not conflict with variants like 10G-QXGMII.
+>>
+> Hi Jonas and Andrew,
 >
-> diff --git a/drivers/clk/clk-en7523.c b/drivers/clk/clk-en7523.c
-> index d2cc25f30561..db168b924bef 100644
-> --- a/drivers/clk/clk-en7523.c
-> +++ b/drivers/clk/clk-en7523.c
-> @@ -13,6 +13,7 @@
->  #include <linux/reset-controller.h>
->  #include <linux/spinlock.h>
->  #include <dt-bindings/clock/en7523-clk.h>
-> +#include <dt-bindings/reset/airoha,an7583-reset.h>
->  #include <dt-bindings/reset/airoha,en7523-reset.h>
->  #include <dt-bindings/reset/airoha,en7581-reset.h>
->  #include <dt-bindings/clock/econet,en751221-scu.h>
-> @@ -167,6 +168,14 @@ static const u32 crypto_base[] = { 540000000, 480000000 };
->  static const u32 emmc7581_base[] = { 200000000, 150000000 };
->  /* EN751221 */
->  static const u32 gsw751221_base[] = { 500000000, 250000000, 400000000, 200000000 };
-> +/* AN7583 */
-> +static const u32 gsw7583_base[] = { 540672000, 270336000, 400000000, 200000000 };
-> +static const u32 emi7583_base[] = { 540672000, 480000000, 400000000, 300000000 };
-> +static const u32 bus7583_base[] = { 600000000, 540672000, 480000000, 400000000 };
-> +static const u32 spi7583_base[] = { 400000000, 12500000 };
-> +static const u32 npu7583_base[] = { 666000000, 800000000, 720000000, 600000000 };
-> +static const u32 crypto7583_base[] = { 540672000, 400000000 };
-> +static const u32 emmc7583_base[] = { 150000000, 200000000 };
->  
->  static const struct en_clk_desc en7523_base_clks[] = {
->  	{
-> @@ -369,6 +378,138 @@ static const struct en_clk_desc en7581_base_clks[] = {
->  	}
->  };
->  
-> +static const struct en_clk_desc an7583_base_clks[] = {
-> +	{
-> +		.id = EN7523_CLK_GSW,
-> +		.name = "gsw",
-> +
-> +		.base_reg = REG_GSW_CLK_DIV_SEL,
-> +		.base_bits = 2,
-> +		.base_shift = 8,
-> +		.base_values = gsw7583_base,
-> +		.n_base_values = ARRAY_SIZE(gsw7583_base),
-> +
-> +		.div_bits = 3,
-> +		.div_shift = 0,
-> +		.div_step = 1,
-> +		.div_offset = 1,
-> +	}, {
-> +		.id = EN7523_CLK_EMI,
-> +		.name = "emi",
-> +
-> +		.base_reg = REG_EMI_CLK_DIV_SEL,
-> +		.base_bits = 2,
-> +		.base_shift = 8,
-> +		.base_values = emi7583_base,
-> +		.n_base_values = ARRAY_SIZE(emi7583_base),
-> +
-> +		.div_bits = 3,
-> +		.div_shift = 0,
-> +		.div_step = 1,
-> +		.div_offset = 1,
-> +	}, {
-> +		.id = EN7523_CLK_BUS,
-> +		.name = "bus",
-> +
-> +		.base_reg = REG_BUS_CLK_DIV_SEL,
-> +		.base_bits = 2,
-> +		.base_shift = 8,
-> +		.base_values = bus7583_base,
-> +		.n_base_values = ARRAY_SIZE(bus7583_base),
-> +
-> +		.div_bits = 3,
-> +		.div_shift = 0,
-> +		.div_step = 1,
-> +		.div_offset = 1,
-> +	}, {
-> +		.id = EN7523_CLK_SLIC,
-> +		.name = "slic",
-> +
-> +		.base_reg = REG_SPI_CLK_FREQ_SEL,
-> +		.base_bits = 1,
-> +		.base_shift = 1,
-> +		.base_values = slic_base,
-> +		.n_base_values = ARRAY_SIZE(slic_base),
-> +
-> +		.div_reg = REG_SPI_CLK_DIV_SEL,
-> +		.div_bits = 5,
-> +		.div_shift = 24,
-> +		.div_val0 = 20,
-> +		.div_step = 2,
-> +	}, {
-> +		.id = EN7523_CLK_SPI,
-> +		.name = "spi",
-> +
-> +		.base_reg = REG_SPI_CLK_FREQ_SEL,
-> +		.base_bits = 1,
-> +		.base_shift = 0,
-> +		.base_values = spi7583_base,
-> +		.n_base_values = ARRAY_SIZE(spi7583_base),
-> +
-> +		.div_reg = REG_SPI_CLK_DIV_SEL,
-> +		.div_bits = 5,
-> +		.div_shift = 8,
-> +		.div_val0 = 40,
-> +		.div_step = 2,
-> +	}, {
-> +		.id = EN7523_CLK_NPU,
-> +		.name = "npu",
-> +
-> +		.base_reg = REG_NPU_CLK_DIV_SEL,
-> +		.base_bits = 2,
-> +		.base_shift = 9,
-> +		.base_values = npu7583_base,
-> +		.n_base_values = ARRAY_SIZE(npu7583_base),
-> +
-> +		.div_bits = 3,
-> +		.div_shift = 0,
-> +		.div_step = 1,
-> +		.div_offset = 1,
-> +	}, {
-> +		.id = EN7523_CLK_CRYPTO,
-> +		.name = "crypto",
-> +
-> +		.base_reg = REG_CRYPTO_CLKSRC2,
-> +		.base_bits = 1,
-> +		.base_shift = 0,
-> +		.base_values = crypto7583_base,
-> +		.n_base_values = ARRAY_SIZE(crypto7583_base),
-> +	}, {
-> +		.id = EN7581_CLK_EMMC,
-> +		.name = "emmc",
-> +
-> +		.base_reg = REG_CRYPTO_CLKSRC2,
-> +		.base_bits = 1,
-> +		.base_shift = 13,
-> +		.base_values = emmc7583_base,
-> +		.n_base_values = ARRAY_SIZE(emmc7583_base),
-> +	}, {
-> +		.id = AN7583_CLK_MDIO0,
-> +		.name = "mdio0",
-> +
-> +		.base_reg = REG_CRYPTO_CLKSRC2,
-> +
-> +		.base_value = 25000000,
-> +
-> +		.div_bits = 4,
-> +		.div_shift = 15,
-> +		.div_step = 1,
-> +		.div_offset = 1,
-> +	}, {
-> +		.id = AN7583_CLK_MDIO1,
-> +		.name = "mdio1",
-> +
-> +		.base_reg = REG_CRYPTO_CLKSRC2,
-> +
-> +		.base_value = 25000000,
-> +
-> +		.div_bits = 4,
-> +		.div_shift = 19,
-> +		.div_step = 1,
-> +		.div_offset = 1,
-> +	}
-> +};
-> +
->  static const u16 en7581_rst_ofs[] = {
->  	REG_RST_CTRL2,
->  	REG_RST_CTRL1,
-> @@ -544,6 +685,64 @@ static const u16 en751221_rst_map[] = {
->  	[EN751221_USB_PHY_P1_RST]	= 3 * RST_NR_PER_BANK + 7,
->  };
->  
-> +static const u16 an7583_rst_map[] = {
-> +	/* RST_CTRL2 */
-> +	[AN7583_XPON_PHY_RST]		= 0,
-> +	[AN7583_GPON_OLT_RST]		= 1,
-> +	[AN7583_CPU_TIMER2_RST]		= 2,
-> +	[AN7583_HSUART_RST]		= 3,
-> +	[AN7583_UART4_RST]		= 4,
-> +	[AN7583_UART5_RST]		= 5,
-> +	[AN7583_I2C2_RST]		= 6,
-> +	[AN7583_XSI_MAC_RST]		= 7,
-> +	[AN7583_XSI_PHY_RST]		= 8,
-> +	[AN7583_NPU_RST]		= 9,
-> +	[AN7583_TRNG_MSTART_RST]	= 12,
-> +	[AN7583_DUAL_HSI0_RST]		= 13,
-> +	[AN7583_DUAL_HSI1_RST]		= 14,
-> +	[AN7583_DUAL_HSI0_MAC_RST]	= 16,
-> +	[AN7583_DUAL_HSI1_MAC_RST]	= 17,
-> +	[AN7583_XPON_XFI_RST]		= 18,
-> +	[AN7583_WDMA_RST]		= 19,
-> +	[AN7583_WOE0_RST]		= 20,
-> +	[AN7583_HSDMA_RST]		= 22,
-> +	[AN7583_TDMA_RST]		= 24,
-> +	[AN7583_EMMC_RST]		= 25,
-> +	[AN7583_SOE_RST]		= 26,
-> +	[AN7583_XFP_MAC_RST]		= 28,
-> +	[AN7583_MDIO0_RST]		= 30,
-> +	[AN7583_MDIO1_RST]		= 31,
-> +	/* RST_CTRL1 */
-> +	[AN7583_PCM1_ZSI_ISI_RST]	= RST_NR_PER_BANK + 0,
-> +	[AN7583_FE_PDMA_RST]		= RST_NR_PER_BANK + 1,
-> +	[AN7583_FE_QDMA_RST]		= RST_NR_PER_BANK + 2,
-> +	[AN7583_PCM_SPIWP_RST]		= RST_NR_PER_BANK + 4,
-> +	[AN7583_CRYPTO_RST]		= RST_NR_PER_BANK + 6,
-> +	[AN7583_TIMER_RST]		= RST_NR_PER_BANK + 8,
-> +	[AN7583_PCM1_RST]		= RST_NR_PER_BANK + 11,
-> +	[AN7583_UART_RST]		= RST_NR_PER_BANK + 12,
-> +	[AN7583_GPIO_RST]		= RST_NR_PER_BANK + 13,
-> +	[AN7583_GDMA_RST]		= RST_NR_PER_BANK + 14,
-> +	[AN7583_I2C_MASTER_RST]		= RST_NR_PER_BANK + 16,
-> +	[AN7583_PCM2_ZSI_ISI_RST]	= RST_NR_PER_BANK + 17,
-> +	[AN7583_SFC_RST]		= RST_NR_PER_BANK + 18,
-> +	[AN7583_UART2_RST]		= RST_NR_PER_BANK + 19,
-> +	[AN7583_GDMP_RST]		= RST_NR_PER_BANK + 20,
-> +	[AN7583_FE_RST]			= RST_NR_PER_BANK + 21,
-> +	[AN7583_USB_HOST_P0_RST]	= RST_NR_PER_BANK + 22,
-> +	[AN7583_GSW_RST]		= RST_NR_PER_BANK + 23,
-> +	[AN7583_SFC2_PCM_RST]		= RST_NR_PER_BANK + 25,
-> +	[AN7583_PCIE0_RST]		= RST_NR_PER_BANK + 26,
-> +	[AN7583_PCIE1_RST]		= RST_NR_PER_BANK + 27,
-> +	[AN7583_CPU_TIMER_RST]		= RST_NR_PER_BANK + 28,
-> +	[AN7583_PCIE_HB_RST]		= RST_NR_PER_BANK + 29,
-> +	[AN7583_XPON_MAC_RST]		= RST_NR_PER_BANK + 31,
-> +
-> +	/* RST_PCIC */
-> +	[AN7583_PCIC_PERSTOUT0_RST]	= 2 * RST_NR_PER_BANK + 29,
-> +	[AN7583_PCIC_PERSTOUT1_RST]	= 2 * RST_NR_PER_BANK + 26,
-> +};
-> +
->  static int en7581_reset_register(struct device *dev, void __iomem *base,
->  				 const u16 *rst_map, int nr_resets,
->  				 const u16 *rst_reg_ofs);
-> @@ -1145,6 +1344,43 @@ static int en7581_clk_hw_init(struct platform_device *pdev,
->  	return en7581_serdes_phy_register(&pdev->dev);
->  }
->  
-> +static int an7583_clk_hw_init(struct platform_device *pdev,
-> +			      struct clk_hw_onecell_data *clk_data)
-> +{
-> +	struct en_clk_priv *priv = platform_get_drvdata(pdev);
-> +	struct device *dev = &pdev->dev;
-> +	struct regmap *map;
-> +	void __iomem *base;
-> +	u32 val;
-> +	int ret;
-> +
-> +	map = syscon_regmap_lookup_by_phandle(dev->of_node, "airoha,chip-scu");
-> +	if (IS_ERR(map))
-> +		return PTR_ERR(map);
-> +
-> +	base = devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(base))
-> +		return PTR_ERR(base);
-> +
-> +	priv->base = base;
-> +
-> +	en7581_register_clocks(dev, clk_data, map, base);
+> yes I agree with Jonas here... It seems to me any vendor after the 2.5g
+> ""apocalypse"" (2500base-x vs HSGMII) just decided to use random
+> naming as xSGMII with anything that transports 10g traffic.
 
-In v13 [1], I mentioned the lack of the .set_rate, .round_rate, or
-.determine_rate callbacks, and you mentioned that's coming in the
-other series related to this driver. I'll review that other series
-next, and if I request changes there, I'd like for you to submit the
-next version with both patch sets combined so that all of the changes
-are together.
+I think Realtek used X because of 10G, while Airoha seems to use that
+x just as placeholder.
 
-[1] https://lore.kernel.org/all/6b00d8bb.5576de51.27441d.756e@mx.google.com/
+> Also from what I can see in the datasheet, they don't really declare
+> a specific standard they follow aside from saying that the xSGMII port
+> can be paired with USXGMII and 10g base-t (following the fiber spec)
+>
+> Honestly speaking from what I notice, xSGMII is more the 10.3125 fiber
+> spec than the ethernet one...
+>
+> When configuring the the PCS with all the register, clocks and rate
+> they all gets set to 10.3125.
 
-Brian
+So it seems like this is no explicit support for 8 ports carried over
+a 10G lane on the Airoha side.
 
--- 
-Brian Masney <masneyb@kernel.org>
+What might be the preferred way forward here regarding naming?
+I'd be fine with OSGMII instead of XSGMII if this doesn't expect
+any claims about the real wire protocol being the same as what is
+"standardized" in USGMII and USXGMII. But as said, at least I have
+no information about that.
+
+Best,
+Jonas
+
+
