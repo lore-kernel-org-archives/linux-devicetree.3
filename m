@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796061933;
-	b=aEbMRD0AZs4T3u/jMpHeMFF/E19BDhS4it9j80ys+idhE5MchDodV76/1jg3eYXnUnYW
-	 J96F1IOBKeH3fiQ/fNVyVjjmoARFDnOdtY6Ng2P68sDGtFicCIlELpJ9sn6oHKOmDAfka
-	 SJJsmznF52BbWOJoYGm9UTGD8e4oMOqlrMUXL/c82f2zZy3eov2fTW9VZe9qkWTRJHMSb
-	 ZgY4XkQankD3Su4xxTh7xkQF0juEAhdILrC4zz7O8pPUnXONui9nM7KueBQRHryC41DBE
-	 HfvjB04kZTo/PDknWW/O+ZAxizUyr9YEIfnX9hge/eybWgAjn9Geian0ILreJCB3A7g==
+	t=1796062386;
+	b=jFYsN72nOben9flROgXpSV92ZkM+SJpiN0sd+bZzIJUs7fKpMhmIpBrgYOrUAWx71M43
+	 A589TY3EzcjlrsPFLmx19W4KsScZNnY5u4R3k2X6MptrBt/4KTKCliNC9YmBSrIK7pB01
+	 JJROVYI2HVbeJ2sUEOrSyvSP0aTnQNJ+/vaa3QqM95fG2nHoQO6muGN8blxAQcD7QKUk5
+	 3/SE6GYx3SsCNUtJvbTKny16ht4RgP6mHgxcApVmk41kOlzQUpi71lKfivBYtgGGGfmmz
+	 FsT2l17RJ2eHcvGvW4zffNsiBxO7700Ni4dhxbFGvwLgvqgXayqxx928Ji+SIGRN9IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061933;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062386;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:X-Google-Original-Message-ID:Date:From:To:Cc:Subject:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+XbaaJGvsWcj4Zmz2rhDDNRFKDL2Pgu/C1YiixtK8Ws=;
-	b=XhmUVDwF+5TCTcp3tmEnIWGiTYm1mjU/14eCCuT6cN9MppqT7nlCa+60QF3McQ8u0jvd
-	 jxt66XPmuMoIW2clokvr9zEIA6/P/38WbX1g3A4Un/qViVl9aqB+5Ki5XNH8MQF5yScRL
-	 EXdzkmcMHINgiALXj1QQHeqODK0k3BavWY0A3jQ20KFI0XO+cmzl0lQqOYyCHqpZJsEUn
-	 gH8HojXPv5KeWv2Y0pQtixY+PPbzIcmt9a8oqX2YES+eajhIylsK9SxfiKn3g3GiXut2V
-	 TrV6bc2wu4emgpgOX0YtuxRHYWW7zHdfhX1Cn1SycNXIGoU34b7gYpFQVazYBOecNwA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yRMvcT55qpHLyD6UviEjW0Nxvon9BiSnKWA1bF2az2Y=;
+	b=rQG6wZY7ksXxR1zULtRHtnYCzJkG4f70NTfATP44De7+jTsYvIKI4JMiRQK/WzkVYpoK
+	 JL72UgErgG8xt8QySh5Eq0jKb+FyaGxg4B38tDpCZnSYeAZ8fhKsbGbrzXO8dpG5Cq2tg
+	 Xk/XKUagfq9n0ZEPdY+UcSY2H8YiVY3ru8rrVgFe3roG04u2POhNr4NFDuVjFwiW1y8TQ
+	 RAvSq473lrA/butPOZpZZ5dv5Ck+XBe9fPtCIGy202OVkVT2kcoC39K/jWiCa1MIE/Pgh
+	 kObZP66TAJKSrOTwP8O/2NvuhLc1Ty+RjvUma2grXNSF1QXyw1qncvHFRoPNt5rLdyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUCBjhjC;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DC+SnVFt;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F13F606A325
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 18:05:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F13F606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D4DE606A334
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 18:13:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D4DE606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUCBjhjC
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so7358724f8f.3
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 10:05:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DC+SnVFt
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso99880415e9.0
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 10:13:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796061931; x=1796666731; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:subject:cc:to:from:date:message-id:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+XbaaJGvsWcj4Zmz2rhDDNRFKDL2Pgu/C1YiixtK8Ws=;
-        b=jUCBjhjCzM+oMfs/Q/zg3eb1kSnOiOttQN0qMvwVZZnHm6LF+H9RVSP2ZKqSo99aiC
-         FwM4EHTbxCzOaf0ZGFfgDAfi3RzFv/pVyAnbb8BWFfGXDJcxazoUfrEjUNr91Z/y/9LO
-         o1IAKeTZ7avtZFm9F4CyYOiBEOWaLf3Ea5wX8Mp5coF+1cKXzqYFR668pAyXKQJq64Lk
-         ghQ3fYVDRs+MoeKIaKPu60NW3TUTuMqG0or1dFbNicuSPJCqxXIUkw6n8heUxazNyTxA
-         5koCVM+QVSuD9C3biHso+J1Je8oV2kB7O5+360aIxfViaGTNXURmLRszYK7nx8QdyGJ8
-         05dA==
+        d=gmail.com; s=20260707; t=1796062384; x=1796667184; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yRMvcT55qpHLyD6UviEjW0Nxvon9BiSnKWA1bF2az2Y=;
+        b=DC+SnVFtb/f3RqkKRSJW1imlu09sI6PXHb9y/iJIODGd8NlR6sKoRYBjzRQVlVfpuu
+         4Q7NDZHE82YPoUipmkNwQF2Vl2RrOUDwT9P+M7HVhvS5kGexmovLjZRui0FQzNIbj0Y7
+         o2sevOttb3J6KCwgwLnmObi/TiMbhC7sYKKij9NKLBEuFEsWHhglovJLXZG1JOcGzW2i
+         UWh8PvBopnYorSlduH5CFCPFD/JZHlbVh19b4I1U4KPHeMhH+I52q8KNF+/jpue0evqU
+         +UO+UGv1hv10EkbBr4NwVxmG4UFc7rnc1wEFAvu/f6+Bs3I+ROWjOffywJYT0rwxpVb2
+         itDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796061931; x=1796666731;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:subject:cc:to:from:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+XbaaJGvsWcj4Zmz2rhDDNRFKDL2Pgu/C1YiixtK8Ws=;
-        b=Tmpd6YAFh99M2Ug0TJ0so3Zvu0A5gdb8xIhg2rrJf6JLRj60I1/wQwSxO1PfFOD6k7
-         o6P9ST7Ct78V0aAjC4YKhpDpyG8teu8n4gmzc9M5nsncIjAfEvr6R+Q78GOYJZR1pR7m
-         IXyXHAmjvMEmwyv7k4k14mLylwFhH/0zs7iqoiiidlsteX4dVNrYOJlmowwgTntEChnh
-         XXNssmsWkqdsvX/l7YIKaTgP39OeZmualinfMXbmEdsBPQmkmqERvCH/omHPrNJBalSK
-         kzOG7rYWcUMZ/ztFZAV5AiSgG2L9z9VuETATzdoV98ebv6vP7+zmfQ/IJYnW1W7YVj8y
-         rFyA==
-X-Forwarded-Encrypted: i=1; AL+hErFF30ftPPXvHSSs2bFfpKfcGAIpn6c/LInKuORqvr25rFWti8k5Fa9xawbO7TNJbUpmJrxhKevJu+6f@vger.kernel.org
-X-Gm-Message-State: APuU4Z8P+kJ1NpzNf0Ny+4J8r3ymWfN2alKl5c5Dg7JX30mS/DEnk2pP
-	bW/sgfCu1GSiaXqL2QtHICAER+xosg2dp2yBPf8I+UmPVN3QPeHmSldzB+Bm5Q==
-X-Gm-Gg: AZFdTZeRHwoZySVrRqAYKVIZDh2hRlOfAJYCcWkPT3KeATyDFStkYi5X1xDrYf2AKYH
-	2IjzYnOMSwXvwLHawS8PVL3HMTB0lX6OuYe05GjekKf+2vjd/NV7JyCPqCXnTmieg4Q1+t3lxpS
-	otvRqjp/PvegibVOQ0YZKgGYf4vH0roeUqiKRFk8mF0Cbf1QMgwL3RjQ2yRkKLkfKDNgxWZXQz6
-	p/1C68hValUrCZfUuobTrarhVItMiQbBFG9rpmRMDNJJX7NHqx2ToEURHnOaZ7qh0kwTrWIOG6R
-	WTr46cJwaB1oymZsoXxQDNcP3nn6zrDGNnpHAvdyfZOz/GsjAnymBd/XpaFt28lNDyjb64+2PQ6
-	CP8ObGpO495zBjPWUHysAAxf/Nm3oLxlMrPfdrcEzKuQnvJuOh4uEZg6O+m4pARFVn2Oh4K5HRR
-	aP+1okHCcndHpyqA7q6MEFpyWjQzzuRmoYOeoFESlMqblulTR7X7U4dLZ313jw0i+fbrqvoIQl+
-	h4iB9ENb+7i6HOw+Pkqs4LmaVxryX+gnRA3LBvh85XBaJQwyLgs/rk3XUqo2tCoXs3xTHhIn9Bh
-	QkQR9k//SG/rKFuKBVyhQbUiWu3x/5+Pzo94Sr/xS+WWx7+SALgvKDhPMiFYVzJuJE3PpY71FPN
-	ViqONnc8y995G6jqL
-X-Received: by 2002:a05:6000:2990:20b0:4aa:2afc:e63b with SMTP id ffacd0b85a97d-4abb400bb25mr51069272f8f.36.1796061930718;
-        Mon, 30 Nov 2026 10:05:30 -0800 (PST)
-Received: from Ansuel-XPS. (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b8e564e39asm30082997f8f.57.2026.11.30.10.05.29
+        d=1e100.net; s=20260707; t=1796062384; x=1796667184;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yRMvcT55qpHLyD6UviEjW0Nxvon9BiSnKWA1bF2az2Y=;
+        b=zOCGejuFut3EEL622vGu+wZOqlBeq7kcwh/cJjTvld1BnkGSkeDFGSemevU882KCuI
+         XCcSmmbUzZL+DHab203Xl9Wd3nV3HKdpZdu9CzwctY1gyyj+UydbtHA0D6wb+1OClqq3
+         +ta7wyRhOE1PRqb7HJhvVxl7vfYxQo32KNmF4FWHVkZ/PBt1wT0YRFr/827PZXleU2F7
+         FvISeUHhdwiZ2NhKkBVd/G3MffZyZjoy8IIERq9FZY3FvmyZuldXgbeBSbZcrLbRPWFj
+         Cav3tqqPKyztPBmExvUdBbnlcpe0RtwzL+xZhSNoBzj1p4c96L51Zs+bKaFoiOyAz4JC
+         XLeA==
+X-Forwarded-Encrypted: i=1; AL+hErHMFfWL0FwG95qkIUSB+CSZPwHS2qVWSM95ug9FZppViOQPXGdayKO9lz7IJ3YPScJSF0VV5Ln4NR2C@vger.kernel.org
+X-Gm-Message-State: APuU4Z+B3rp/GYiPWxlFy0lYE8rwpMxH5WO7TQL0vceK11ZsVM3uwJGx
+	2Mo1wUez/BtZwNJby77RB+IVokEf6+2ueKw7bdjDCMq4MpgoBuXj9GHa
+X-Gm-Gg: AZFdTZeGFsiBq37cFsGYwJUtAZ01Qi9tPsnCcm91ySLEc1FR+yW32HmmMoaU38mx/tA
+	LhKjLrRhjshlt7F7SN6Mo08MNU1LWhdLHDmB9+AMvO5+Z09MuldlAN08JUQhuplfa4zImVlAHdg
+	KPWZ1lGIuoydRB/2xBAjCtmtB8s+ys7jo6VLQZXssXwQFpw+30Neez5pbL6mMa5bdIKtGKXGIgI
+	+nPGOipMSHEY6YaZeWpZT+ugVGt2OiB0epR3A8g1AtzJRM3oIV3YW8Q+ep/UI0MolcfuGDQlTWF
+	ol2AVQ/NmyO2tyy/JhqtTTx1cg4/IP4KN0fk0sg0iI+zdFZv39T03Z/+o7eGBTJqnH5j1hIefun
+	jCr0qohkk6l60u26yvsfUIZvseoMyOPWBzGvd3XfjzbZXQno8Ux8o3I3/jbTEHGR+8Rml5TQMpH
+	zY62WtzZGxla4fxvTe5CIGTxUV9CmiQzrmhhgZHPuJwuNc1QT5jishmYsvnh4zaUuyBQyYM/vzM
+	uL34aTFjBNZH6cdSj/F7aVNVfZtvgVipIQN4qS1wj/MqVVanZz0IZarD6ytfo00Fn7gsGAr7+mG
+	/N7Yy0AlrfY1rH5t0czZ7/U4OSNHOzq2+3VY+Hv4MEb9W+yqTY0TLDPOApVYnw3FQpEZXuWH8u+
+	3q6cN0TKVRAGZ2sibU4yllr/OWkSsiQRNcg==
+X-Received: by 2002:a05:600c:4f10:b0:4bb:60bd:5398 with SMTP id 5b1f17b1804b1-4bb88804d35mr782517045e9.10.1796062383420;
+        Mon, 30 Nov 2026 10:13:03 -0800 (PST)
+Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm881685715e9.12.2026.11.30.10.13.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:05:30 -0800 (PST)
-Message-ID: <6b0dbaea.5aca4ead.21b531.be65@mx.google.com>
-X-Google-Original-Message-ID: <aw265iqLmnig_6Uu@Ansuel-XPS.>
-Date: Mon, 30 Nov 2026 19:05:26 +0100
+        Mon, 30 Nov 2026 10:13:02 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
-To: Brian Masney <masneyb@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
 	Philipp Zabel <p.zabel@pengutronix.de>,
-	Felix Fietkau <nbd@nbd.name>, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v16 8/8] clk: en7523: add support for Airoha AN7583 clock
-References: <20261130012507.660547-1-ansuelsmth@gmail.com>
- <20261130012507.660547-9-ansuelsmth@gmail.com>
- <179606185862.326272.7277880566063492121.b4-review@b4>
+	Felix Fietkau <nbd@nbd.name>,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Christian Marangi <ansuelsmth@gmail.com>
+Subject: [PATCH v17 0/8] clk: add support for Airoha AN7583 clock
+Date: Mon, 30 Nov 2026 19:12:45 +0100
+Message-ID: <20261130181255.693022-1-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,49 +104,111 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179606185862.326272.7277880566063492121.b4-review@b4>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 01:04:18PM -0500, Brian Masney wrote:
-> Hi Christian,
-> 
-> > Add support for Airoha AN7583 clock and reset.
-> > 
-> > Airoha AN7583 SoC have the same register address of EN7581 but implement
-> > different bits and additional base clocks. Also reset are different with
-> > the introduction of 2 dedicated MDIO line and drop of some reset lines.
-> > 
-> > Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
-> > ---
-> > +static int an7583_clk_hw_init(struct platform_device *pdev,
-> > +			      struct clk_hw_onecell_data *clk_data)
-> > +{
-> > +	struct en_clk_priv *priv = platform_get_drvdata(pdev);
-> > +	struct device *dev = &pdev->dev;
-> > +	struct regmap *map;
-> > +	void __iomem *base;
-> > +	u32 val;
-> > +	int ret;
-> > +
-> > +	map = syscon_regmap_lookup_by_phandle(dev->of_node, "airoha,chip-scu");
-> > +	if (IS_ERR(map))
-> > +		return PTR_ERR(map);
-> > +
-> > +	base = devm_platform_ioremap_resource(pdev, 0);
-> > +	if (IS_ERR(base))
-> > +		return PTR_ERR(base);
-> > +
-> > +	priv->base = base;
-> > +
-> > +	en7581_register_clocks(dev, clk_data, map, base);
-> 
-> The feedback from Sashiko is valid about the missing return check here.
-> I looked through the other commits and everything else looks good.
-> 
+This small series introduce some cleanup and support for
+clock and reset of Airoha AN7583.
 
-Thanks for the quick feedback. I was waiting just that so send the last
-revision. I'm already on it and I will push in the next few minutes.
+The implementation is similar to EN7581 but AN7583 introduce
+new reset and more clock divisor support.
+
+Changes v17:
+- Check return value of en7581_register_clocks
+
+Changes v16:
+- Add num_base_clk extra variable
+- Add .set_rate patch
+- Use dev_err instead of pr_err
+- Use dev_dbg in hot path
+- Better organize patch order
+
+Changes v15:
+- Fix num_clocks with new implementation for AN7583
+
+Changes v14:
+- Fix wrong definition for chip-scu
+- Use scoped guard and guard API in reset
+- Rework for better num_clocks handling
+- Address some forma impovement suggested by Brian
+
+Changes v13:
+- Use guard API
+- Drop spinlock on read operation
+- Use enabled/disabled now that they don't sleep anymore
+- Rebase on top of linux-next
+
+Changes v12:
+- Fix dereference on pcie early unprepare
+
+Changes v11:
+- Move to global spinlock
+- Move pci ops to sleepable prepare/unprepare
+
+Changes v10:
+- Fix whitespace in include patch
+- Add reset and phy cell as required
+- Add additional patch for devm variant
+- Add additional patch for lock for clock and reset access
+
+Changes v9:
+- Fix compilation error for priv (again) (this time fixed)
+
+Changes v8:
+- Add ACK tag by Connor
+- Fix missing priv->base assign
+
+Changes v7:
+- Add further info for DT patch
+- Add serdes selection support
+- Rebase on top of linux-next
+  Link: https://lore.kernel.org/all/20261009070725.13196-1-ansuelsmth@gmail.com/
+
+Changes v6:
+- Address bot suggestion for DT patch
+- Add further information on chip-scu phandle
+- Add dedicated PERSTOUT reset and PCIE_HB reset
+  Link: https://lore.kernel.org/all/20260819221458.30040-1-ansuelsmth@gmail.com/
+
+Changes v5:
+- Rebase on top of linux-next
+- Drop even more patch to reduce patch delta
+- Make chip-scu specific to AN7583
+  Link: https://lore.kernel.org/all/20260528190000.9164-1-ansuelsmth@gmail.com
+
+Changes v4:
+- Add review tag for DT patch
+- Fix clock patch to use en7581-chip-scu compatible
+- Drop PCIE SCU SSR write
+
+Changes v3:
+- Drop .set_rate patch (will be proposed later)
+- Drop chip-scu binding and related patch
+  Link: https://lore.kernel.org/all/20251106195935.1767696-1-ansuelsmth@gmail.com
+
+Changes v2:
+- Add .set_rate support
+- Rework DT to EN7581 implementation (clock driver is parent)
+- Add additional cleanup patch
+- Merge binding with schema patch
+- Add chip_scu phandle
+
+Christian Marangi (8):
+  dt-bindings: clock: airoha: Document support for AN7583 clock
+  clk: en7523: use devm variant for clk_hw_register and fixed clock
+  clk: en7523: don't call PCI clk OPs for early unprepare
+  clk: en7523: protect concurrent access to reset and PCI register
+  clk: en7523: convert to full clk_hw implementation for en7581
+  clk: en7523: add support for .set_rate for en7581
+  clk: en7523: generalize register clocks function
+  clk: en7523: add support for Airoha AN7583 clock
+
+ .../bindings/clock/airoha,en7523-scu.yaml     |  26 +
+ drivers/clk/clk-en7523.c                      | 808 ++++++++++++++++--
+ include/dt-bindings/clock/en7523-clk.h        |   3 +
+ .../dt-bindings/reset/airoha,an7583-reset.h   |  65 ++
+ 4 files changed, 810 insertions(+), 92 deletions(-)
+ create mode 100644 include/dt-bindings/reset/airoha,an7583-reset.h
 
 -- 
-	Ansuel
+2.55.0
+
