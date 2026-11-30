@@ -1,57 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010282;
-	b=XuGNvqiPiwOx9GLdh0/UNldnhP41mHUiqdtzJEZ7kwaAVKPZrt4ZphIiJ0K9QWeGcEGo
-	 nCAEgV5WBPA7R5vHda3ADWQml9SveBlc0hDcx3IC7PfrT9UuUnuuGJxZT2fPoHEpMDP7Y
-	 nvccqoepfJW/shzfwq328mkX6LCjimiF3LpH6+UGGZgyFYZzm6tjhkkrtveqgh8zPm83p
-	 0OY9Q7VjgOqrW1CbGm+Te58BGJTDydbe7o5XHrfJ5KTdO1YIxWEmZz2W9XE1aAEqPZkls
-	 N8L6dtYqco7dZzhZ9Mv7s/KkxPq6Zp8zDNar/UJnG1t3+F7jfBnEfBMqoZ+yah9Q8cg==
+	t=1796011691;
+	b=oR4LAbcUmNU/ewxB5JDAlWlN5TAyjggX+cFxNsuOJDBvIfN1N62WmVD+d+0cHEWBsys9
+	 ZaBcmPXML4bqdlQMq+2R+CfQmsngDFXLOwY1NApuNee2j2+XkSCBbqgq4uT3RJOrG9Sa3
+	 sdbghQT+tMg45SFYICviAZ7EmI1xYyq7aKiSY6JOSmxYqooEhk2JBPA97Mjg68aKytqAa
+	 y210qC6N54hQpl2/0/h2kHKtQ7gNi9j76y+s0u2jnlNr9CBRM8OBADNd27Rm9oS2TPM6c
+	 coNuKPSBDiIlCgstxAt+zv6w/uNyvNWPVR3Ay8Gy5kIK0QJavIywr8ho9KqGjiq87DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010282;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4IKQASxgljurJy3BgoLL6NJlyWbePkfmjXXJBKe5LBc=;
-	b=QP3qk7xkr8a3+7ZjiuwJtxe8F+hF3LJm0jSeZdZDX8pP+EWYHI4TPky52vuP3gfQAufc
-	 kR4RWJkXVP8GeGwT76qhtV+CfH6f+ZTBr8QByXXRtKshEfUe6TDK1W63B3lJ+y3n345+T
-	 trXpaPBvt5c0v7qSCHYtVJOyMuApvHdbhgycR7fDzKjMrpEph2Xylnef/bRXqCLTy9yT3
-	 ii3SVJdnn6sVzLvqopd8xKd5nW9wvRcCn/nypRT6CLN7XL4QFHTpT64dxmWtiLmM8O5N4
-	 dwPaS3c6brZs8hU1RgOFDT5ldtI3uyKT81MoUqiG8YuyfYSC5XhF+SU+xBWRSHGOg2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796011691;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=8kh/l7eHhkEoA0oeG+NRiXjcNKFXjyxjAX83BXnI1iI=;
+	b=wdOghlnI5q2xPS0sM9Xng/ug8K168VdwrZi+uVAFtEZJsxQOKbD0CUWo7kSKYIaLl+jf
+	 DNFVjzOF6UUS/XM725nYMJozrt7Rv8/pdVEFGtKNiIsn54Qp7pX108f5jwxqnfV/MhLGg
+	 l6qcyMDaNkNo0ZxSPL831kkS598W01OSJBdMQi3WNr/Fs8DnzZPOq7sRkdIf1ry5v4oPq
+	 tIQxJCGk7r+h6cn5Kqzw9sngYOfLIkrTBgvQmdTtUda3bNQ5n5zMN3TOJU85kiBCJWK//
+	 WX6fiKT9gPsghNaeWWKLF57x9SJ8zpEcbGajSRTWXtF8a7nDJtb2qBOXY/9dFKjcMGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DElUd00e;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=uJMQBgXd;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DDB6606A31C
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 03:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE989606A31C;
+	Mon, 30 Nov 2026 04:08:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE989606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DElUd00e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EDE81F00898;
-	Mon, 30 Nov 2026 03:44:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010281;
-	bh=4IKQASxgljurJy3BgoLL6NJlyWbePkfmjXXJBKe5LBc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DElUd00ejMoUZdlGxZs6l8X6r9YpL2JxgjvEo6gJpzQ8FO8L816SpE4WG1Y7/lKqj
-	 75ENdm4ls4w3K2ZB2Sx3BsoVorboBUbST3LjA6RuLboXd2KXTev0ihE8WLPLNwSJY/
-	 LWetOUseMC2FMxEi7ArcQmBsXRbNKrjNGSpmXEy21BJMAhloWse1YhwINoD6L8hFR/
-	 9cVJWiD0+9EXraySYRf20B9c6x4NtaS7F9wpCMLPxhnVXSInl+0ghiChSEgleGAuZQ
-	 NLW6hOirHH8wKPRa+Sob8YsluLGwvcj+SJvHACvtyVj3VmRlQsu5VVNalBgwAkTNXN
-	 fPp+31LUM56Aw==
-Message-ID: <sashiko-outbox-240333@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND v12 2/3] i2c: ma35d1: Add Nuvoton MA35D1 I2C
- driver support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zi-Yu Chen" <zychennvt@gmail.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130032346.1720769-3-zychennvt@gmail.com>
-References: <20261130032346.1720769-1-zychennvt@gmail.com>
- <20261130032346.1720769-3-zychennvt@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 03:44:40 +0000
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=uJMQBgXd
+Received: from killaraus.ideasonboard.com (sp49-96-232-4.msc.dcmisp.ne.jp [49.96.232.4])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 230124DC;
+	Mon, 30 Nov 2026 05:05:29 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796011531;
+	bh=iaHzX0qndBpsZM7V+PhoKONVawMu7U9ESvpLo7KBS/8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=uJMQBgXd/wwuiVL13IB6dcs0iEjTKZIP13+ugJoChoky0KA+JmxrFALxXTuUQAjqL
+	 x/j5gRBYx+kxLtroIhhXvTU4lIiH/r9H/ccMukQ0FCHBGkiVMDlTwHiui3LwIoKU0M
+	 isJJwfbwZhXKYE7PEky2VLvp+EGuWshh5OVrpY2g=
+Date: Mon, 30 Nov 2026 13:08:01 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Jai Luthra <jai.luthra@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Alexander Shiyan <eagle.alexander923@gmail.com>,
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v7 04/18] media: sony-starvis2: Parameterise the
+ configuration to allow for other models
+Message-ID: <20261130040801.GA29477@killaraus.ideasonboard.com>
+References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
+ <20261029-media-starvis2-v7-4-b33a1332fdfc@raspberrypi.com>
+ <20261130031352.GE4286@killaraus.ideasonboard.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,382 +69,490 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261130031352.GE4286@killaraus.ideasonboard.com>
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] i2c: ma35d1: failure to clear STA and STO bits in
-  ma35d1_i2c_write_ctl()
-- [High] i2c: ma35d1: NULL i2c->target dereference and race in
-  ma35d1_i2c_irq_target_trx()
-- [Medium] i2c: ma35d1: clearing of AA bit during controller start
-  breaks target mode
-- [Medium] i2c: ma35d1: premature wakeup on arbitration loss corrupts
-  active target xfer
-- [Medium] i2c: ma35d1: unhandled 0xc8/0xf8 statuses and missing target
-  read STOP event
-- [Medium] i2c: ma35d1: ignored I2C_SLAVE_WRITE_RECEIVED error in
-  ma35d1_i2c_irq_target_trx()
-- [Medium] i2c: ma35d1: uncleared MA35_WKSTS in ma35d1_i2c_irq() causes
-  resume IRQ storm
-- [Medium] i2c: ma35d1: stale target_reject state after
-  ma35d1_i2c_reset()
-- [Low] i2c: ma35d1: missing I2C_FUNC_SLAVE flag in ma35d1_i2c_func()
-- [Low] i2c: ma35d1: missing pm_runtime_dont_use_autosuspend() in
-  ma35d1_i2c_pm_cleanup()
-- [Low] i2c: ma35d1: mishandled pm_runtime_put_sync() return in
-  ma35d1_unreg_target()
---
+One more comment.
 
-commit 0a5481a7c6218eeb6b2a9112888fe1a57dc147c6
-Author: Zi-Yu Chen <zychennvt@gmail.com>
+On Mon, Nov 30, 2026 at 12:14:01PM +0900, Laurent Pinchart wrote:
+> Hi Dave,
+> 
+> It appears Sakari has merged this series without any reviews. Could you
+> please address the comments below as follow-up patches ? Same for
+> comments to the other patches in the series, if any.
+> 
+> On Thu, Oct 29, 2026 at 02:18:25PM +0000, Dave Stevenson wrote:
+> > Several of the Sony Starvis 2 sensors are identical in the
+> > majority of their programming, but differ largely only in the
+> > size of pixel array and some timing parameters.
+> > 
+> > Parameterise those parameters in preparation for supporting other
+> > variants.
+> > 
+> > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+> > ---
+> >  drivers/media/i2c/sony-starvis2.c | 178 ++++++++++++++++++++++++--------------
+> >  1 file changed, 114 insertions(+), 64 deletions(-)
+> > 
+> > diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
+> > index 31aa1ec6ba40..b54e1c68afa0 100644
+> > --- a/drivers/media/i2c/sony-starvis2.c
+> > +++ b/drivers/media/i2c/sony-starvis2.c
+> > @@ -52,17 +52,9 @@
+> >  /* Lane Count */
+> >  #define STARVIS2_REG_LANEMODE		CCI_REG8(0x3040)
+> >  
+> > -/*
+> > - * The internal readout clock runs at 74.25 MHz. In one cycle the AD reads 8
+> > - * pixels, thus giving us a rate of 74.25 * 8 = 594 MPix/s
+> 
+> This is an important comment, please restore it.
+> 
+> > - */
+> > -#define IMX678_PIXEL_RATE		594000000
+> > -#define IMX678_PIX_PER_CLK		8
+> > -
+> >  /* VMAX - Frame Length in Lines */
+> >  #define STARVIS2_REG_VMAX		CCI_REG24_LE(0x3028)
+> >  #define STARVIS2_VMAX_MAX		0xfffff
+> > -#define IMX678_VMAX_DEFAULT		2250
+> >  
+> >  /* HMAX - Line Length in Cycles */
+> >  #define STARVIS2_REG_HMAX		CCI_REG16_LE(0x302c)
+> > @@ -103,8 +95,6 @@
+> >  /* Sensor Identification */
+> >  #define STARVIS2_REG_MONOCHROME		CCI_REG8(0x4d18)
+> >  #define STARVIS2_TYPE			BIT(0)
+> > -#define IMX678_REG_MODULE_ID		CCI_REG16_LE(0x4d1c)
+> > -#define IMX678_ID			0x02a6
+> >  #define STARVIS2_MODULE_ID_DELAY	80000
+> >  
+> >  /* Common configuration registers */
+> > @@ -137,7 +127,6 @@
+> >  #define STARVIS2_TPG_COLORWIDTH_320PIX	2
+> >  #define STARVIS2_TPG_COLORWIDTH_640PIX	3
+> >  
+> > -#define STARVIS2_REG_INTERFACE_SEL	CCI_REG8(0x4e3c)
+> >  #define STARVIS2_INTERFACE_2L_4L	0x07
+> >  #define STARVIS2_INTERFACE_8L_2x4L	0x7f
+> >  
+> > @@ -154,32 +143,11 @@
+> >  /* Subdev pads */
+> >  #define STARVIS2_SOURCE_PAD		0
+> >  
+> > -/* IMX678 native and active pixel array size. */
+> > -static const struct v4l2_rect imx678_native_area = {
+> > -	.top = 0,
+> > -	.left = 0,
+> > -	.width = 3857,
+> > -	.height = 2201,
+> > -};
+> > -
+> > -static const struct v4l2_rect imx678_active_area = {
+> > -	.top = 20,
+> > -	.left = 0,
+> > -	.width = 3856,
+> > -	.height = 2180,
+> > -};
+> > -
+> >  enum starvis2_type {
+> >  	STARVIS2_COLOR = 0,
+> >  	STARVIS2_MONOCHROME = 1,
+> >  };
+> >  
+> > -struct starvis2_model_info {
+> > -	enum starvis2_type type;
+> > -	const u32 *codes;
+> > -	unsigned int num_codes;
+> > -};
+> > -
+> >  enum starvis2_lanemode {
+> >  	STARVIS2_LANEMODE_2L = 1,
+> >  	STARVIS2_LANEMODE_4L = 3,
+> > @@ -208,7 +176,7 @@ static const u64 link_freqs[] = {
+> >  	[STARVIS2_LINK_FREQ_1188MHZ] = 1188000000,
+> >  };
+> >  
+> > -static const u16 min_hmax_4lane[] = {
+> > +static const u16 imx678_min_hmax_4lane[] = {
+> >  	[STARVIS2_LINK_FREQ_297MHZ] = 1584,
+> >  	[STARVIS2_LINK_FREQ_360MHZ] = 1320,
+> >  	[STARVIS2_LINK_FREQ_445MHZ] = 1100,
+> > @@ -268,7 +236,7 @@ static const int starvis2_tpg_val[] = {
+> >  };
+> >  
+> >  /* Common configuration */
+> > -static const struct cci_reg_sequence common_regs[] = {
+> > +static const struct cci_reg_sequence imx678_common_regs[] = {
+> >  	{ STARVIS2_REG_THIN_V_EN, 0x00 },
+> >  	{ STARVIS2_REG_VCMODE, 0x01 },
+> >  	{ CCI_REG8(0x306b), 0x00 },
+> > @@ -651,16 +619,76 @@ static const u32 codes_monochrome[] = {
+> >  	MEDIA_BUS_FMT_Y12_1X12,
+> >  };
+> >  
+> > +struct starvis2_variant {
+> > +	const char *name;
+> > +	u32 id_reg;
+> > +	u32 id_mask;
+> > +	u32 id_value;
+> > +	u32 interface_sel_reg;
+> 
+> I suppose two per-variant register addresses are not too bad, as long as
+> we don't introduce more later.
+> 
+> > +	struct v4l2_rect native_area;
+> > +	struct v4l2_rect active_area;
+> > +	u64 pixel_rate;
+> > +	unsigned int pix_per_clk;
+> > +	const struct cci_reg_sequence *common_regs;
+> > +	unsigned int num_common_regs;
+> > +	unsigned int vmax_default;
+> > +	const u16 *hmax_min;
+> > +};
+> > +
+> > +static const struct starvis2_variant imx678_variant_def = {
+> > +	.name = "imx678",
+> > +	.id_reg = CCI_REG16_LE(0x4d1c),
+> > +	.id_mask = 0x3ff,
+> 
+> There was no masking in the imx678 driver, why do you introduce one here
+> ? This should have been a separate commit.
+> 
+> > +	.id_value = 0x2a6,
+> > +	.interface_sel_reg = CCI_REG8(0x4e3c),
+> > +	.native_area = {
+> > +		.top = 0,
+> > +		.left = 0,
+> > +		.width = 3857,
+> > +		.height = 2201,
+> > +	},
+> > +	.active_area = {
+> > +		.top = 20,
+> > +		.left = 0,
+> > +		.width = 3856,
+> > +		.height = 2180,
+> > +	},
+> > +	.pixel_rate = 594000000,
+> > +	.pix_per_clk = 8,
+> > +	.common_regs = imx678_common_regs,
+> > +	.num_common_regs = ARRAY_SIZE(imx678_common_regs),
+> > +	.vmax_default = 2250,
+> > +	.hmax_min = imx678_min_hmax_4lane,
+> > +};
+> > +
+> > +struct starvis2_model_info {
+> > +	enum starvis2_type type;
+> > +	const u32 *codes;
+> > +	unsigned int num_codes;
+> > +	const struct starvis2_variant *variant;
+> > +
+> > +	const struct starvis2_model_info *auto_detect_colour;
+> > +	const struct starvis2_model_info *auto_detect_mono;
+> 
+> I don't like this. There is a comment in the match table that states
+> 
+>  	/* for non-conforming DTs that rely on runtime check */
+> 
+> We shouldn't extend non-conforming behaviour to new sensors in the
+> driver.
+> 
+> > +};
+> > +
+> >  static const struct starvis2_model_info imx678_aaqr_info = {
+> >  	.type = STARVIS2_COLOR,
+> >  	.codes = codes_bayer,
+> >  	.num_codes = ARRAY_SIZE(codes_bayer),
+> > +	.variant = &imx678_variant_def,
+> >  };
+> >  
+> >  static const struct starvis2_model_info imx678_aamr_info = {
+> >  	.type = STARVIS2_MONOCHROME,
+> >  	.codes = codes_monochrome,
+> >  	.num_codes = ARRAY_SIZE(codes_monochrome),
+> > +	.variant = &imx678_variant_def,
+> > +};
+> > +
+> > +static const struct starvis2_model_info imx678_autodetect_info = {
+> > +	.variant = &imx678_variant_def,
+> > +	.auto_detect_colour = &imx678_aaqr_info,
+> > +	.auto_detect_mono = &imx678_aamr_info,
+> >  };
+> >  
+> >  static const char * const starvis2_supply_name[] = {
+> > @@ -675,6 +703,7 @@ struct starvis2 {
+> >  	struct regmap *cci;
+> >  
+> >  	const struct starvis2_model_info *info;
+> > +	const struct starvis2_variant *variant;
+> >  
+> >  	struct clk *xclk;
+> >  	u32 xclk_freq;
+> > @@ -771,7 +800,8 @@ static int starvis2_set_ctrl(struct v4l2_ctrl *ctrl)
+> >  		cci_write(starvis2->cci, STARVIS2_REG_GAIN, ctrl->val, &ret);
+> >  		break;
+> >  	case V4L2_CID_HBLANK: {
+> > -		u32 hmax = (format->width + ctrl->val) / IMX678_PIX_PER_CLK;
+> > +		u32 hmax = (format->width + ctrl->val) /
+> > +						starvis2->variant->pix_per_clk;
+> 
+> Wrong indentation.
+> 
+> >  
+> >  		cci_write(starvis2->cci, STARVIS2_REG_HMAX, hmax, &ret);
+> >  		break;
+> > @@ -852,18 +882,20 @@ static int starvis2_get_selection(struct v4l2_subdev *sd,
+> >  				  struct v4l2_subdev_state *sd_state,
+> >  				  struct v4l2_subdev_selection *sel)
+> >  {
+> > +	struct starvis2 *starvis2 = to_starvis2(sd);
+> > +
+> >  	switch (sel->target) {
+> >  	case V4L2_SEL_TGT_CROP:
+> >  		sel->r = *v4l2_subdev_state_get_crop(sd_state, sel->pad);
+> >  		return 0;
+> >  
+> >  	case V4L2_SEL_TGT_NATIVE_SIZE:
+> > -		sel->r = imx678_native_area;
+> > +		sel->r = starvis2->variant->native_area;
+> >  		return 0;
+> >  
+> >  	case V4L2_SEL_TGT_CROP_DEFAULT:
+> >  	case V4L2_SEL_TGT_CROP_BOUNDS:
+> > -		sel->r = imx678_active_area;
+> > +		sel->r = starvis2->variant->active_area;
+> >  		return 0;
+> >  	}
+> >  
+> > @@ -878,12 +910,12 @@ static int starvis2_init_state(struct v4l2_subdev *sd,
+> >  	struct v4l2_rect *crop;
+> >  
+> >  	crop = v4l2_subdev_state_get_crop(state, STARVIS2_SOURCE_PAD);
+> > -	*crop = imx678_active_area;
+> > +	*crop = starvis2->variant->active_area;
+> >  
+> >  	format = v4l2_subdev_state_get_format(state, STARVIS2_SOURCE_PAD);
+> >  	format->code = starvis2_default_mbus_code(starvis2);
+> > -	format->width = imx678_active_area.width;
+> > -	format->height = imx678_active_area.height;
+> > +	format->width = starvis2->variant->active_area.width;
+> > +	format->height = starvis2->variant->active_area.height;
+> >  	format->field = V4L2_FIELD_NONE;
+> >  	format->colorspace = V4L2_COLORSPACE_RAW;
+> >  	format->ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
+> > @@ -897,8 +929,12 @@ static int starvis2_write_common(struct starvis2 *starvis2)
+> >  {
+> >  	int ret = 0;
+> >  
+> > -	cci_multi_reg_write(starvis2->cci, common_regs, ARRAY_SIZE(common_regs),
+> > -			    &ret);
+> > +	if (!starvis2->variant)
+> > +		/* Powered on during probe to do detection. Variant unknown. */
+> > +		return 0;
+> 
+> Is the common_regs_written logic introduced in patch 01/18 meant to go
+> with this ? A separate patch would have been nice.
+> 
+> > +
+> > +	cci_multi_reg_write(starvis2->cci, starvis2->variant->common_regs,
+> > +			    starvis2->variant->num_common_regs, &ret);
+> >  
+> >  	cci_write(starvis2->cci, STARVIS2_REG_INCK_SEL, starvis2->inck_sel_val,
+> >  		  &ret);
+> > @@ -908,8 +944,9 @@ static int starvis2_write_common(struct starvis2 *starvis2)
+> >  	cci_write(starvis2->cci, STARVIS2_REG_LANEMODE, starvis2->lane_mode,
+> >  		  &ret);
+> >  
+> > -	cci_write(starvis2->cci, STARVIS2_REG_INTERFACE_SEL,
+> > -		  STARVIS2_INTERFACE_2L_4L, &ret);
+> > +	if (starvis2->variant->interface_sel_reg)
+> > +		cci_write(starvis2->cci, starvis2->variant->interface_sel_reg,
+> > +			  STARVIS2_INTERFACE_2L_4L, &ret);
+> >  
+> >  	if (!ret)
+> >  		starvis2->common_regs_written = true;
+> > @@ -925,10 +962,10 @@ static int starvis2_program_window(struct starvis2 *starvis2,
+> >  	cci_write(starvis2->cci, STARVIS2_REG_ADDMODE, 0x00, &ret);
+> >  	cci_write(starvis2->cci, STARVIS2_REG_WINMODE, 0x04, &ret);
+> >  	cci_write(starvis2->cci, STARVIS2_REG_PIX_HST,
+> > -		  crop->left - imx678_active_area.left, &ret);
+> > +		  crop->left - starvis2->variant->active_area.left, &ret);
+> >  	cci_write(starvis2->cci, STARVIS2_REG_PIX_HWIDTH, crop->width, &ret);
+> >  	cci_write(starvis2->cci, STARVIS2_REG_PIX_VST,
+> > -		  crop->top - imx678_active_area.top, &ret);
+> > +		  crop->top - starvis2->variant->active_area.top, &ret);
+> >  	cci_write(starvis2->cci, STARVIS2_REG_PIX_VWIDTH, crop->height, &ret);
+> >  	cci_write(starvis2->cci, STARVIS2_REG_ADBIT, 0x01, &ret);
+> >  
+> > @@ -1082,11 +1119,16 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
+> >  {
+> >  	struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
+> >  	const struct starvis2_model_info *info;
+> > +	const struct starvis2_variant *variant;
+> >  	enum starvis2_type detected;
+> >  	int ret = 0;
+> >  	u64 val = 0;
+> >  
+> >  	info = device_get_match_data(&client->dev);
+> > +	if (!info)
+> > +		return -EINVAL;
+> > +
+> > +	variant = info->variant;
+> >  
+> >  	/*
+> >  	 * This sensor's ID registers become accessible 80ms after coming out
+> > @@ -1095,7 +1137,7 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
+> >  	cci_write(starvis2->cci, STARVIS2_REG_MODE_SELECT, 0, &ret);
+> >  	fsleep(STARVIS2_MODULE_ID_DELAY);
+> >  
+> > -	cci_read(starvis2->cci, IMX678_REG_MODULE_ID, &val, &ret);
+> > +	cci_read(starvis2->cci, variant->id_reg, &val, &ret);
+> >  
+> >  	if (ret) {
+> >  		dev_err(&client->dev,
+> > @@ -1103,9 +1145,10 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
+> >  		return ret;
+> >  	}
+> >  
+> > -	if (val != IMX678_ID) {
+> > -		dev_err(&client->dev,
+> > -			"Chip ID mismatch: %x!=%llx\n", IMX678_ID, val);
+> > +	val &= variant->id_mask;
+> > +	if (val != variant->id_value) {
+> > +		dev_err(&client->dev, "Chip ID mismatch: %x!=%llx\n",
+> > +			variant->id_value, val);
+> >  		return -ENXIO;
+> >  	}
+> >  
+> > @@ -1120,7 +1163,7 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
+> >  	detected = val & STARVIS2_TYPE;
+> >  
+> >  	/* Prefer to use sensor type specified in device tree */
+> > -	if (info) {
+> > +	if (info->codes) {
 
-i2c: ma35d1: Add Nuvoton MA35D1 I2C driver support
+It would be clearer to modify the type enum as
 
-This commit adds the I2C bus driver for the Nuvoton MA35D1 SoC with
-controller and target mode support.
+enum starvis2_type {
+	STARVIS2_TYPE_COLOR = 0,
+	STARVIS2_TYPE_MONOCHROME = 1,
+	STARVIS2_TYPE_UNKNOWN = 2,
+};
 
-> diff --git a/drivers/i2c/busses/i2c-ma35d1.c b/drivers/i2c/busses/i2c-ma3=
-5d1.c
-> new file mode 100644
-> index 0000000000000..29bed9eb28f67
-> --- /dev/null
-> +++ b/drivers/i2c/busses/i2c-ma35d1.c
-[ ... ]
-> +static void ma35d1_i2c_write_ctl(struct ma35d1_i2c *i2c, unsigned int ct=
-l)
-> +{
-> +	unsigned int val;
-> +
-> +	guard(spinlock_irqsave)(&i2c->lock);
-> +	val =3D readl(i2c->regs + MA35_CTL0);
-> +	val &=3D ~(MA35_CTL_SI_AA);
-> +	val |=3D ctl;
-> +	writel(val, i2c->regs + MA35_CTL0);
-> +}
+('UNKNOWN' may not be the best name)
 
-[Severity: High]
-Does ma35d1_i2c_write_ctl() also need to clear MA35_CTL_STA and
-MA35_CTL_STO from val before ORing in ctl?
+and replace the above condition with
 
-After ma35d1_i2c_doxfer() sets MA35_CTL_STA, the MA35_M_START handler
-writes the target address and calls ma35d1_i2c_write_ctl(i2c, MA35_CTL_SI)
-to clear STA and SI and shift out the address byte.  Because val &=3D
-~(MA35_CTL_SI_AA) leaves MA35_CTL_STA set in MA35_CTL0, the controller
-keeps re-asserting START instead of transmitting the address, causing
-controller transfers to time out and reset.
+	if (info->type != STARVIS2_TYPE_UNKNOWN) {
 
-[Severity: Medium]
-When i2c->target is registered, does clearing MA35_CTL_AA here on
-ma35d1_i2c_write_ctl(i2c, MA35_CTL_STA) in ma35d1_i2c_doxfer() and
-ma35d1_i2c_write_ctl(i2c, MA35_CTL_SI) in MA35_M_START prevent the
-controller from ACKing its own target address if multi-master arbitration
-is lost?  Without MA35_CTL_AA set during the START and address phase, the
-hardware will not enter the MA35_S_RECE_ARB_LOST or MA35_ADDR_TRAN_ARB_LOST
-states handled in ma35d1_i2c_irq_target_trx().
+> >  		starvis2->info = info;
+> >  		if (detected != info->type)
+> >  			dev_err(&client->dev,
+> > @@ -1129,11 +1172,12 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
+> >  				info->type == STARVIS2_COLOR ? "color" : "mono");
+> >  	} else {
+> >  		starvis2->info = detected == STARVIS2_MONOCHROME ?
+> > -			       &imx678_aamr_info : &imx678_aaqr_info;
+> > +			    info->auto_detect_mono : info->auto_detect_colour;
+> >  		dev_info(&client->dev,
+> >  			 "sensor type missing in DT; detected %s sensor\n",
+> >  			 detected == STARVIS2_MONOCHROME ? "mono" : "color");
+> >  	}
+> > +	starvis2->variant = starvis2->info->variant;
+> 
+> If starvis2->variant is always equal to starvis2->info->variant you can
+> drop the former.
+> 
+> >  
+> >  	return 0;
+> >  }
+> > @@ -1164,7 +1208,7 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+> >  {
+> >  	struct v4l2_ctrl_handler *ctrl_hdlr;
+> >  	const u32 hmax_4lane =
+> > -			min_hmax_4lane[__fls(starvis2->link_freq_bitmap)];
+> > +		starvis2->variant->hmax_min[__fls(starvis2->link_freq_bitmap)];
+> >  	const u32 lane_scale =
+> >  			starvis2->lane_mode == STARVIS2_LANEMODE_2L ? 2 : 1;
+> >  	struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
+> > @@ -1183,13 +1227,14 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+> >  	if (ret)
+> >  		return ret;
+> >  
+> > -	starvis2->vmax = IMX678_VMAX_DEFAULT;
+> > +	starvis2->vmax = starvis2->variant->vmax_default;
+> >  	hmax = hmax_4lane * lane_scale;
+> >  
+> >  	/* PIXEL_RATE is fixed and read-only */
+> >  	v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops, V4L2_CID_PIXEL_RATE,
+> > -			  IMX678_PIXEL_RATE, IMX678_PIXEL_RATE, 1,
+> > -			  IMX678_PIXEL_RATE);
+> > +			  starvis2->variant->pixel_rate,
+> > +			  starvis2->variant->pixel_rate, 1,
+> > +			  starvis2->variant->pixel_rate);
+> >  
+> >  	/* LINK_FREQ is also read only */
+> >  	link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr, &starvis2_ctrl_ops,
+> > @@ -1201,23 +1246,25 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+> >  	if (link_freq)
+> >  		link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+> >  
+> > -	vblank = starvis2->vmax - imx678_active_area.height;
+> > -	max_vblank = STARVIS2_VMAX_MAX - imx678_active_area.height;
+> > +	vblank = starvis2->vmax - starvis2->variant->active_area.height;
+> > +	max_vblank = STARVIS2_VMAX_MAX - starvis2->variant->active_area.height;
+> >  	starvis2->vblank = v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops,
+> >  					     V4L2_CID_VBLANK, vblank, max_vblank,
+> >  					     2, vblank);
+> >  
+> > -	hblank = hmax * IMX678_PIX_PER_CLK - imx678_active_area.width;
+> > -	max_hblank = STARVIS2_HMAX_MAX * IMX678_PIX_PER_CLK -
+> > -		     imx678_active_area.width;
+> > +	hblank = hmax * starvis2->variant->pix_per_clk -
+> > +					starvis2->variant->active_area.width;
+> 
+> Wrong indentation. I wonder where that comes from, as the next line is
+> correct.
+> 
+> > +	max_hblank = STARVIS2_HMAX_MAX * starvis2->variant->pix_per_clk -
+> > +		     starvis2->variant->active_area.width;
+> >  	starvis2->hblank = v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops,
+> >  					     V4L2_CID_HBLANK, hblank, max_hblank,
+> > -					     IMX678_PIX_PER_CLK, hblank);
+> > +					     starvis2->variant->pix_per_clk,
+> > +					     hblank);
+> >  
+> >  	starvis2->exposure = v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops,
+> >  					       V4L2_CID_EXPOSURE,
+> >  					       STARVIS2_EXPOSURE_MIN,
+> > -					       IMX678_VMAX_DEFAULT -
+> > +					       starvis2->variant->vmax_default -
+> >  					       STARVIS2_SHR_MIN,
+> >  					       STARVIS2_EXPOSURE_STEP,
+> >  					       STARVIS2_EXPOSURE_DEFAULT);
+> > @@ -1358,6 +1405,9 @@ static int starvis2_probe(struct i2c_client *client)
+> >  	if (ret)
+> >  		goto error_power_off;
+> >  
+> > +	v4l2_i2c_subdev_set_name(&starvis2->sd, client, starvis2->variant->name,
+> > +				 NULL);
+> > +
+> >  	pm_runtime_set_active(dev);
+> >  	pm_runtime_enable(dev);
+> >  
+> > @@ -1438,7 +1488,7 @@ static const struct of_device_id starvis2_of_match[] = {
+> >  	{ .compatible = "sony,imx678-aamr", .data = &imx678_aamr_info },
+> >  	{ .compatible = "sony,imx678-aaqr", .data = &imx678_aaqr_info },
+> >  	/* for non-conforming DTs that rely on runtime check */
+> > -	{ .compatible = "sony,imx678" },
+> > +	{ .compatible = "sony,imx678", .data = &imx678_autodetect_info },
+> >  	{ /* sentinel */ }
+> >  };
+> >  
 
-[ ... ]
+-- 
+Regards,
 
-> +static void ma35d1_i2c_reset(struct ma35d1_i2c *i2c)
-> +{
-> +	unsigned int clkdiv, slvaddr;
-> +
-> +	clkdiv =3D readl(i2c->regs + MA35_CLKDIV);
-> +	slvaddr =3D readl(i2c->regs + MA35_ADDR0);
-> +
-> +	disable_irq(i2c->irq);
-> +	i2c->msg =3D NULL;
-> +	reset_control_assert(i2c->rst);
-> +	usleep_range(10, 20);
-> +	reset_control_deassert(i2c->rst);
-> +	enable_irq(i2c->irq);
-> +
-> +	writel(clkdiv, (i2c->regs + MA35_CLKDIV));
-> +	ma35d1_i2c_write_ctl(i2c, MA35_CTL_I2CEN | MA35_CTL_INTEN);
-> +
-> +	if (i2c->target)
-> +		writel(slvaddr, i2c->regs + MA35_ADDR0);
-> +}
-
-[Severity: Medium]
-Should ma35d1_i2c_reset() also reset i2c->target_reject =3D false (and
-restore MA35_CTL_AA when i2c->target is active), or should
-MA35_S_RECE_ADDR_ACK and MA35_S_TRAN_ADDR_ACK clear i2c->target_reject at
-the start of a target transfer?
-
-If a target write sets i2c->target_reject =3D true and a controller transfer
-then times out into ma35d1_i2c_reset(), the hardware reset aborts the
-target transaction before MA35_S_RECE_DATA_NACK or MA35_S_REPEAT_START_STOP
-can clear i2c->target_reject.  The next target transaction sees the stale
-true value and clears MA35_CTL_AA at the end of
-ma35d1_i2c_irq_target_trx().
-
-[ ... ]
-
-> +static irqreturn_t ma35d1_i2c_irq_target_trx(struct ma35d1_i2c *i2c,
-> +					     unsigned long i2c_status)
-> +{
-> +	unsigned char byte =3D 0;
-> +	int ret;
-> +
-> +	switch (i2c_status) {
-> +	case MA35_S_RECE_ARB_LOST:
-> +		/*
-> +		 * Arbitration lost during address transmission phase.
-> +		 * The hardware switches to Target Transmitter mode when
-> +		 * our own SLA+W is detected on the bus.
-> +		 */
-> +		i2c->err =3D -EAGAIN;
-> +		ma35d1_i2c_controller_complete(i2c);
-> +		ret =3D i2c_slave_event(i2c->target, I2C_SLAVE_WRITE_REQUESTED,
-> +				      &byte);
-> +		if (ret)
-> +			i2c->target_reject =3D true;
-> +		break;
-> +
-> +	case MA35_S_RECE_ADDR_ACK:
-> +		/* Own SLA+W has been receive; ACK has been return */
-> +		ret =3D i2c_slave_event(i2c->target, I2C_SLAVE_WRITE_REQUESTED,
-> +				      &byte);
-> +		if (ret)
-> +			i2c->target_reject =3D true;
-> +		break;
-> +
-> +	case MA35_S_TRAN_DATA_NACK:
-> +	case MA35_S_RECE_DATA_NACK:
-> +		/*
-> +		 * Data byte or last data in I2CDAT has been transmitted and NACK rece=
-ived,
-> +		 * or previously addressed with own SLA address and NACK returned.
-> +		 */
-> +		i2c->target_reject =3D false;
-> +		break;
-> +
-> +	case MA35_S_RECE_DATA_ACK:
-> +		/*
-> +		 * Previously address with own SLA address Data has been received;
-> +		 * ACK has been returned
-> +		 */
-> +		byte =3D readb(i2c->regs + MA35_DAT);
-> +		i2c_slave_event(i2c->target, I2C_SLAVE_WRITE_RECEIVED, &byte);
-> +		break;
-
-[Severity: Medium]
-As reported by Andi Shyti on v10 [1], should MA35_S_RECE_DATA_ACK check the
-return value of i2c_slave_event() and set i2c->target_reject =3D true on
-error?  Otherwise the controller re-arms MA35_CTL_SI_AA and continues
-ACKing subsequent bytes after the target backend signals an error or full
-buffer.
-
-> +
-> +	case MA35_ADDR_TRAN_ARB_LOST:
-> +		/*
-> +		 * Arbitration lost during address transmission phase.
-> +		 * The hardware switches to Target Receiver mode when
-> +		 * our own SLA+R is detected on the bus.
-> +		 */
-> +		i2c->err =3D -EAGAIN;
-> +		ma35d1_i2c_controller_complete(i2c);
-> +		i2c_slave_event(i2c->target, I2C_SLAVE_READ_REQUESTED, &byte);
-> +		writel(byte, i2c->regs + MA35_DAT);
-> +		break;
-
-[Severity: Medium]
-Can waking up ma35d1_i2c_doxfer() via ma35d1_i2c_controller_complete()
-before updating MA35_CTL0 in MA35_S_RECE_ARB_LOST, MA35_ADDR_TRAN_ARB_LOST,
-and MA35_M_ARB_LOST race with ma35d1_i2c_xfer() and automatic retries?
-
-CPU0                                  CPU1 (<hardirq>)
-ma35d1_i2c_xfer()
-  ma35d1_i2c_doxfer()
-    wait_event_timeout()
-                                      ma35d1_i2c_irq_target_trx()
-                                        case MA35_S_RECE_ARB_LOST:
-                                        i2c->err =3D -EAGAIN;
-                                        ma35d1_i2c_controller_complete()
-  /* woken up, STO is 0 */
-  if (i2c->target)
-    ma35d1_i2c_write_ctl(MA35_CTL_AA)
-  return -EAGAIN;
-__i2c_transfer() /* retries =3D 2 */
-  ma35d1_i2c_xfer()
-    ma35d1_i2c_doxfer()
-      ma35d1_i2c_write_ctl(MA35_CTL_STA)
-                                        i2c_slave_event(...)
-                                        ma35d1_i2c_write_ctl(...)
-
-In MA35_S_RECE_ARB_LOST and MA35_ADDR_TRAN_ARB_LOST the hardware has just
-entered target mode at the start of an incoming transfer, so returning
--EAGAIN immediately causes __i2c_transfer() to retry ma35d1_i2c_doxfer()
-and assert MA35_CTL_STA in the middle of the active target transaction.  In
-MA35_M_ARB_LOST, if CPU0 runs ma35d1_i2c_write_ctl(i2c, MA35_CTL_AA) in
-ma35d1_i2c_xfer() before CPU1 runs ma35d1_i2c_write_ctl(i2c, MA35_CTL_SI),
-CPU1 clears MA35_CTL_AA and leaves target mode disabled.  Also, the
-comments on MA35_S_RECE_ARB_LOST and MA35_ADDR_TRAN_ARB_LOST have Target
-Transmitter and Target Receiver swapped.
-
-> +
-> +	case MA35_S_TRAN_ADDR_ACK:
-> +		/* Own SLA+R has been receive; ACK has been return */
-> +		i2c_slave_event(i2c->target, I2C_SLAVE_READ_REQUESTED, &byte);
-> +		writel(byte, i2c->regs + MA35_DAT);
-> +		break;
-> +
-> +	case MA35_S_TRAN_DATA_ACK:
-> +		i2c_slave_event(i2c->target, I2C_SLAVE_READ_PROCESSED, &byte);
-> +		writel(byte, i2c->regs + MA35_DAT);
-> +		break;
-> +
-> +	case MA35_S_REPEAT_START_STOP:
-> +	/*
-> +	 *  A STOP or repeated START has been received
-> +	 *  while still addressed as Target/Receiver
-> +	 */
-> +		i2c_slave_event(i2c->target, I2C_SLAVE_STOP, &byte);
-> +		i2c->target_reject =3D false;
-> +		break;
-> +
-> +	default:
-> +		dev_err(i2c->dev, "Status 0x%02lx is NOT processed\n",
-> +			i2c_status);
-> +		ma35d1_i2c_restore_idle(i2c);
-> +		return IRQ_NONE;
-> +	}
-> +	if (i2c->target_reject)
-> +		ma35d1_i2c_write_ctl(i2c, MA35_CTL_SI);
-> +	else
-> +		ma35d1_i2c_write_ctl(i2c, MA35_CTL_SI_AA);
-> +	return IRQ_HANDLED;
-> +}
-
-[Severity: Medium]
-What happens when the controller reports MA35_S_TRAN_LAST_DATA_ACK (0xc8)
-or MA35_BUS_RELEASED (0xf8), which are defined at the top of the file but
-not handled in this switch?
-
-Both statuses fall outside ma35d1_is_controller_status() and land in
-default: here, logging an error, calling ma35d1_i2c_restore_idle() (which
-aborts any active controller transfer with -EIO), and returning IRQ_NONE.
-In addition, when an external controller ends a target read with NACK
-(MA35_S_TRAN_DATA_NACK) or after MA35_S_TRAN_LAST_DATA_ACK, the hardware is
-no longer addressed and does not raise MA35_S_REPEAT_START_STOP on the
-subsequent STOP, so the target backend never receives I2C_SLAVE_STOP after
-a read transaction.
-
-[ ... ]
-
-> +static irqreturn_t ma35d1_i2c_irq(int irqno, void *dev_id)
-> +{
-> +	struct ma35d1_i2c *i2c =3D dev_id;
-> +	unsigned long status;
-> +
-> +	status =3D readl(i2c->regs + MA35_STATUS0);
-> +
-> +	if (status =3D=3D MA35_BUS_ERROR) {
-> +		dev_err(i2c->dev, "bus error\n");
-> +		ma35d1_i2c_restore_idle(i2c);
-> +		return IRQ_HANDLED;
-> +	}
-> +
-> +	if (ma35d1_is_controller_status(status))
-> +		return ma35d1_i2c_irq_controller_trx(i2c, status);
-> +	else
-> +		return ma35d1_i2c_irq_target_trx(i2c, status);
-> +}
-
-[Severity: Medium]
-Can an I2C target wakeup event cause an interrupt storm during system
-resume because ma35d1_i2c_irq() never clears MA35_WKSTS?
-
-ma35d1_i2c_suspend() enables wake-up in MA35_WKCTL and calls
-enable_irq_wake(i2c->irq).  On resume, dpm_resume_noirq() unmasks i2c->irq
-before ma35d1_i2c_resume() runs in dpm_resume(), so the latched wakeup flag
-in MA35_WKSTS keeps the level-triggered interrupt asserted while
-ma35d1_i2c_irq() only reads MA35_STATUS0.
-
-[ ... ]
-
-> +static int ma35d1_unreg_target(struct i2c_client *target)
-> +{
-> +	struct ma35d1_i2c *i2c =3D i2c_get_adapdata(target->adapter);
-> +	int ret;
-> +
-> +	if (!i2c->target)
-> +		return -EINVAL;
-> +
-> +	writel(0, i2c->regs + MA35_ADDR0);
-> +	/* Clear AA bit */
-> +	ma35d1_i2c_write_ctl(i2c, 0);
-> +
-> +	synchronize_irq(i2c->irq);
-> +	i2c->target =3D NULL;
-> +
-> +	ret =3D pm_runtime_put_sync(i2c->dev);
-> +	if (ret < 0)
-> +		dev_err(i2c->dev, "failed to suspend i2c controller");
-> +
-> +	return 0;
-> +}
-
-[Severity: High]
-Can ma35d1_i2c_irq_target_trx() dereference a NULL i2c->target in
-i2c_slave_event() or re-enable MA35_CTL_AA during ma35d1_unreg_target()?
-
-CPU0                                  CPU1 (<hardirq>)
-ma35d1_unreg_target()
-                                      ma35d1_i2c_irq_target_trx()
-                                        i2c_slave_event(i2c->target, ...)
-  writel(0, i2c->regs + MA35_ADDR0)
-  ma35d1_i2c_write_ctl(i2c, 0)
-                                        ma35d1_i2c_write_ctl(MA35_CTL_SI_AA)
-  synchronize_irq(i2c->irq)
-  i2c->target =3D NULL
-                                      ma35d1_i2c_irq_target_trx()
-                                        i2c_slave_event(NULL, ...)
-                                          <-- NULL pointer dereference
-
-Even if no IRQ is running when ma35d1_i2c_write_ctl(i2c, 0) executes, an
-external controller that already addressed this device before MA35_ADDR0
-and MA35_CTL_AA were cleared will still raise a target interrupt on the
-in-flight byte or STOP condition after i2c->target is set to NULL, and
-ma35d1_i2c_irq_target_trx() never checks i2c->target before calling
-i2c_slave_event() or re-setting MA35_CTL_AA.
-
-[Severity: Low]
-Should ma35d1_unreg_target() call pm_runtime_put_autosuspend(i2c->dev) like
-ma35d1_i2c_xfer() instead of checking pm_runtime_put_sync() for ret < 0?
-pm_runtime_put_sync() returns negative values such as -ENOSYS (when
-CONFIG_PM is disabled) or -EBUSY even when the usage count was decremented
-normally, logging a false error (which is also missing a trailing newline).
-
-> +
-> +/* Declare Our I2C Functionality */
-> +static u32 ma35d1_i2c_func(struct i2c_adapter *adap)
-> +{
-> +	return I2C_FUNC_I2C | I2C_FUNC_SMBUS_EMUL;
-> +}
-
-[Severity: Low]
-Should ma35d1_i2c_func() also advertise I2C_FUNC_SLAVE since the driver
-selects I2C_SLAVE and implements .reg_target and .unreg_target?
-
-[ ... ]
-
-> +static void ma35d1_i2c_pm_cleanup(void *data)
-> +{
-> +	struct device *dev =3D data;
-> +
-> +	pm_runtime_get_sync(dev);
-> +	pm_runtime_disable(dev);
-> +	pm_runtime_put_noidle(dev);
-> +}
-
-[Severity: Low]
-Should ma35d1_i2c_pm_cleanup() also call pm_runtime_dont_use_autosuspend(de=
-v)
-to pair with pm_runtime_use_autosuspend(dev) in ma35d1_i2c_probe()?
-
-[1] https://lore.kernel.org/r/aro-QitaRwK87gdO@zenone.zhora.eu
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130032346.1720=
-769-1-zychennvt@gmail.com?part=3D2
+Laurent Pinchart
