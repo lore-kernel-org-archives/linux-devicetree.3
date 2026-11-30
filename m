@@ -1,89 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051073;
-	b=cqpwxK1v85YZSTnjYueobA3ytk2zzbERJsp/csNeX6FYSy/vzg1809pW47Dzc6na0WFg
-	 enmin07YrO06Jok1JVD7w7VHpX5RfUMTlOaQ6KcQj53AGHmR2VZUpIxSOglYc2mOesK7J
-	 vzlGkYZR3FPZDpOEGw06XHIvjHxs09hnzkKLqskG6GC/lkJy2VY50yw7m0xqeRQDZz0jQ
-	 XhhxTUpbdlbBirQTj56TSUSpAO7tGIjXNQ+8VMPUa2r+QxxVh302MUEE7LNXNS1JiCqI3
-	 5mYq/nnikJQambaurOG9JHdfPrmILiDyYPIPWpNJd3zt2ufvwC7Tm48x/YnUtqzfDPA==
+	t=1796051561;
+	b=2Ycci3AEoIXX+11rUIgzygBgO77K9nsYobLJHVY/tqLMHUOeKx1+J7QJMhfXc6oWNeaT
+	 JUMjvsqlmCQkVen3FEaS5eXCu72iXW07oTqu9B8t8H2BQYtTh27uFEJLiSEfBtMhH+hlj
+	 92+48VvnfrZvTqbfIRh6TC2bkV44jnSEgUizqPpTXcIFdPLRjY1zCuxx6Bb2zhf+w2/M0
+	 KowvXzOSMGOGT8AhUY9ebIu9l2zg09xqymcXkAmHa2xJqLWEsuxXllbV7bqjouelu5LTi
+	 AgqTMzMADkWX8XToK3NXXQCHZzFcpW8+e2F8fBWWwOmjesfxbwD5zZDD9o8mmG6G3Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051073;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/7Pgywgzhb1KFwhfiAeO2LhVRn30mBiB08Ysi05zE8A=;
-	b=eW8JIgjWE/2iRoDbgbWkeFLxy+0jWf4lyQiJOE5EaaRMo10w2JAq4qQ2X5XdnbM006cS
-	 JatYubqZ9RkJE2AAq/QCa+/w1STis8PM6c0N7cNsog5NcAWXbMm6ynH7e5OIbLeITUk63
-	 H5dBOQI79LMvxGVR8J7mozxnKvQXaN3adl8n74x38EskXyaA7K28plTrUkATvL92LEifB
-	 /u+4enltFsBQ3l6BZXA6hqQBa6TznOU3oNYBKBPNUW4IuyxPiajljxTQomKIu7m6UCuOy
-	 9oq/6DnzQMnJEjRoeJHZWpI8RUUf9uCeE0wtH0125TXJR3ltD/owfPqhis+fNSHxiBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051561;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=kN2q5lG4fYoEkkpoLyM64I55Iun1WcXjH/Ze6dv7kbU=;
+	b=MS0LuPy4zeV5J4D/6NSkvUzvfLAsWWrgDigBcMzjn81clSnjTIkPcoIkz1DCJArdjnba
+	 uwTYg+6rjZ9p72en5KXB3pPVmqYHutgBdn9k0R0+mBB9BraCHkMk6fFYUXfqN6/qr5jVE
+	 6s2zxawiZ2wp0iiz/OoLSduLZxezTB4kIHp2at1AO/LLZsFNkFRcSpP0Coyuy+vjxjclC
+	 YN1ufH43XcwHzMrY7jnoqtRcKjeIaR0X2PwwriVPMiK2PoIqxBXmCaivl/TGGskzmA+31
+	 9NAViHxAydNPbP+/+tuL25bujp62IPHe+fDFlws7/IeSBjAsYJqFaYQSIGf7Rmz0fHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=awnUz0yG;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=j2qwUt6F;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F8E8606A325
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 15:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F8E8606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D62606A329;
+	Mon, 30 Nov 2026 15:12:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57D62606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=awnUz0yG
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso319431f8f.1
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 07:04:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796051071; x=1796655871; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/7Pgywgzhb1KFwhfiAeO2LhVRn30mBiB08Ysi05zE8A=;
-        b=awnUz0yGCvTkp9Zf45EIn11XE5W5BIAqeC0H+hF56eeemzjuANpR5jUo19/Y5XXZ1X
-         lfiRRu3KXE3rL+Cd4X2MErjSh9JkY/YFMkdXNSLjD6SP1yIROwEGqUcRkKrOtvZS9JZ+
-         tag4JUwL0A6IHZgrAkGNyosqnkzkzo+vFOJuo+6uJG8UWMMNs05Vw9xLI9YhfqnOoXje
-         YshA16O/ve/Whd9pMmFzs9s/MBZ07dTCDw+Kwk3e9Qa53zqk/gmGnZnkPQQOpXWa26ie
-         GRfpSd0sF3epYBbq1k10B5xjioAfIBoRAyydxIoLx9I/nZbAvXRuVkicLoruWhvHFVGH
-         zjjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796051071; x=1796655871;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/7Pgywgzhb1KFwhfiAeO2LhVRn30mBiB08Ysi05zE8A=;
-        b=2z8LFWeE3dYw4R6DKkA7zJjSpFge4ra06hZ9I01plm9ESKKxHoRPSJrB1/UFt67om6
-         dTl4a3u/5iywGFZtjJBOthiV+YNDi06JmR0lBuxExFbh7OiULhxKiPfXKU5vjB//IfCV
-         H14nil8sY5Y9wiGtsVvefQS9DR3fQKG/eQVohzUNpWynTl3AfGgdcwTr22KDcI8AuIZa
-         qfGlpz3hnL62v5/w3wh3QnkkU7ADweozXfAkIjpW7Oesl141rN6xnIxFc9rvT7BWkC1b
-         EHj8+GyhuzjR/Mu4RTEMKuNg4uIdDYzjRGEHuPAoo5LoUhpjogNIppQOqYTMBZMCt86V
-         sz7A==
-X-Forwarded-Encrypted: i=1; AL+hErE95URVZ/kqBZdIX97cS8N3TtVcsmMQ1NT7nmxbbZjo/483yPUuXS7O+yzCcF+42y/ZxXpW1ihMYdzK@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DS9K3qM77mWK2IRRS7N4SZDxYqt0BATcVgOG11nVcrOINYw4z
-	g93PGh7HWa9/eGpKfgnlrtRpH2gsjJgTvz8t1F8YeaqSve10tYj52kzGoTqB6uiH5q8=
-X-Gm-Gg: AZFdTZeiHj8IrOFwnu6V295FVP+WGLZnabTnwjfGc6uN/e7muTvvBl0JiVp4P3lMZZh
-	czJXylkur+2jWvoOkGu7WQfPwgWyeCFqAEO84kt4vF/M+UYx72Z6cVC3i76N0nHFCXvO6GgIgLF
-	MpVR7WNEcJjWxtNyyDyyGlZpY1xUs5w39/AQJfRh6LS7yZT8Zl0Tnxe+C5/d+iLutQOV2pl6xaA
-	poJJvgmsch0U2MBuP/iRIo/D5mEgTKciFE+YJy+tOuLLxn9RtpJb5rImuy1DiLLhft76baEa/3a
-	epScF1FumysnVJ32kHbp5XxCPgmHdef2iaL02DaqKOPqFik5b7u49aYaBmWZM9yxEudZjj8zuv9
-	fKdBcjF2kFeq5BJtM8uH+3+sjMQbLQD1RZF0pINqG639RII/UXYOzuVDScKCeO4CAV5xWupGkfy
-	m6V8N8kmm+I2/BJjUB6kRw5INUcTBssxSqlho04RQGoRo1AFGkp4Q3fWpm/jPBArWhY0dgRqs9a
-	va3o2TojK09rcJSfNzYqs7c8PqeUxL6fdJd1Riq8p2vtVGIqOI2exHUkVEVpsXRkp2UgZT9s605
-	zRhavD3Jaiu74spFmyLuBT+6srLTQgrWgagCKdKf4xAXRdB2axuaA46gLr8nxQ/kIBDtRLr9Uj6
-	5fPhgHaoTLCWuQ+5Ow5boGNJhca4=
-X-Received: by 2002:a05:6000:41d3:b0:48e:d36:77 with SMTP id ffacd0b85a97d-4abaa97737emr65116247f8f.4.1796051070807;
-        Mon, 30 Nov 2026 07:04:30 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:f889:c93:19f8:886d? ([2a01:e0a:106d:1080:f889:c93:19f8:886d])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm64501194f8f.4.2026.11.30.07.04.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 07:04:30 -0800 (PST)
-Message-ID: <0324d038-c9f0-40f5-9b27-4dbb25c2beb1@linaro.org>
-Date: Mon, 30 Nov 2026 16:04:28 +0100
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=j2qwUt6F
+Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 3B7014B0;
+	Mon, 30 Nov 2026 16:09:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796051400;
+	bh=gB13Q6mHLSFvZMXpRliOnKjXgK1eqxwEfRGk+90BWcQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=j2qwUt6FBe5sGo3p8tya/N6BwESmJWqjgg0CpHHF0GPJzTIJQ4GR0Pn8RWYB8Cc7x
+	 inB/sQxCJWDHS9sv8AYn4Q2tx5x5mXMXxNtMtj7nZ4XAxUccGDBxQayLfFUeutOzYb
+	 gVsYvbdW1qG5GaNOxPEPrC04ybmNC2Sr4QD7/fJU=
+Date: Tue, 1 Dec 2026 00:12:32 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v5 07/11] media: imx8-isi: Select MSB-aligned RAW input
+ from pixel link on i.MX95
+Message-ID: <20261130151232.GC57763@killaraus.ideasonboard.com>
+References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
+ <20261116-isi_imx952-v5-7-46de1d24efd4@oss.nxp.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,104 +70,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v7 3/3] iio: adc: add driver for the MAX34417 Four-Channel
- High Dynamic Range Power Accumulator
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Michael Hennerich <Michael.Hennerich@analog.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-hwmon@vger.kernel.org, linux@analog.com
-References: <20261123-topic-sm8x50-iio-max34417-adc-v7-0-d8f87edc5086@linaro.org>
- <20261123-topic-sm8x50-iio-max34417-adc-v7-3-d8f87edc5086@linaro.org>
- <20261128203811.3f4a626f@jic23-hlaptop>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261128203811.3f4a626f@jic23-hlaptop>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261116-isi_imx952-v5-7-46de1d24efd4@oss.nxp.com>
 
-On 11/28/26 21:38, Jonathan Cameron wrote:
-> On Mon, 23 Nov 2026 18:47:46 +0100
-> Neil Armstrong <neil.armstrong@linaro.org> wrote:
+On Mon, Nov 16, 2026 at 11:28:25AM +0800, Guoniu Zhou wrote:
+> The ISI receives RAW data from the Pixel Link, whose alignment is
+> determined by the SoC integration. Before i.MX93, the Pixel Link
+> provides LSB-aligned RAW data to the ISI. Starting with i.MX93, both
+> LSB and MSB alignment are supported and can be selected via
+> CHNL_CTRL_RAW_IN_MSB_ALIGN, with the default keeping LSB alignment
+> for backward compatibility. From i.MX95 onwards, the CSI formatter
+> replaces the gasket and only provides MSB-aligned RAW data.
 > 
->> The MAX34417 is a specialized current and voltage monitor used to
->> determine power consumption of portable systems. The driver support
->> getting the channels voltage, average power, accumulated average
->> power and energy over an I2C/SMBUS serial interface.
->>
->> The MAX34417 datasheet only specified on how to calculate the
->> accumulated average power, but with the Sample Per Second rate
->> we can easily get accumulated Energy in Joules.
->>
->> By default the IIO driver only supports single-shot Voltage
->> and Power sensing, but the accumulation can be enabled by
->> enabling the Energy IIO channel which then enables the
->> Continuous Accumulation Mode.
->>
->> The counter is common to all channels, so when reading a single
->> channel we will copy all accumulators to registers, so in order
->> to permit reading individual channels we must accumulate the
->> other channels in the driver when Continuous Accumulation Mode
->> is enabled.
->>
->> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
-> Hi Neil,
+> Set CHNL_CTRL_RAW_IN_MSB_ALIGN on i.MX95 so the ISI selects RAW
+> samples from the high bits of the Pixel Link bus.
 > 
-> A few things from sashiko.  They seem on the subtle side so I didn't
-> spend the time to figure out if they are right or not. Please take
-> a look and if false positives just reply to say so:
-> https://sashiko.dev/#/patchset/20261123-topic-sm8x50-iio-max34417-adc-v7-0-d8f87edc5086%40linaro.org
+> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
 
-Yeah they are right and I addresses them already, including Andy's comments.
+I think this patch should go after 08/11.
 
+> ---
+> Changes in v4:
+> - New patch
+> ---
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c   | 20 ++++++++++++++++++++
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h |  1 +
+>  2 files changed, 21 insertions(+)
 > 
-> This is a rare case where I think the ABI is complex enough I'd
-> like to see some documentation. Add a driver specific file in
-> Documentation/iio/
-> 
-> Talk in particular about which interfaces work only in cam mode
-> and which work only when not in cam mode.  Ideally keep it fairly
-> short though so not too much to review!
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+> index cc52a90c2477..b3f32b9796d5 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+> @@ -303,6 +303,22 @@ static void mxc_isi_channel_set_panic_threshold(struct mxc_isi_pipe *pipe)
+>  	mxc_isi_write(pipe, CHNL_OUT_BUF_CTRL, val);
+>  }
+>  
+> +/*
+> + * The ISI receives RAW data from the Pixel Link, whose alignment is
+> + * determined by the SoC integration. It originally selected RAW samples
+> + * from the low bits of the Pixel Link bus. Starting with i.MX93,
+> + * CHNL_CTRL_RAW_IN_MSB_ALIGN was introduced to allow the ISI to select
+> + * RAW samples from either the high or low bits, as both LSB and MSB
+> + * alignment can be selected in the gasket.
+> + *
+> + * On i.MX95, the CSI formatter provides MSB-aligned RAW data, so the ISI
+> + * must select RAW samples from the high bits of the Pixel Link bus.
 
-Ok I'll add it for v8!
+This comment is too verbose. It copies most of the information from the
+commit messages while that's not useful for the reader here. See below
+for a shortened message.
 
-Thanks
-Neil
+> + */
+> +static bool isi_raw_in_msb(const struct mxc_isi_plat_data *pdata)
+> +{
+> +	return pdata->model == MXC_ISI_IMX95;
+> +}
+> +
+>  static void mxc_isi_channel_set_control(struct mxc_isi_pipe *pipe,
+>  					enum mxc_isi_input_id input,
+>  					unsigned int vc,
+> @@ -357,6 +373,10 @@ static void mxc_isi_channel_set_control(struct mxc_isi_pipe *pipe,
+>  			val |= CHNL_CTRL_VC_ID_1(vc >> 2);
+>  	}
+>  
+> +	/* Select MSB-aligned RAW data from the Pixel Link when needed. */
+> +	if (isi_raw_in_msb(pipe->isi->pdata))
+> +		val |= CHNL_CTRL_RAW_IN_MSB_ALIGN;
 
-> 
-> Otherwise no additional comments from me. This is looking nice.
-> 
-> Thanks,
-> 
-> Jonathan
+The helper function is used here only, you can just inline it.
 
+	/*
+	 * Starting on i.MX95, the ISI gasket is replaced by a Pixel Formatter
+	 * that unconditionally aligns data to the MSB. Configure the ISI to
+	 * select MSB-aligned data.
+	 */
+	if (isi->pdata->model == MXC_ISI_IMX95)
+		val |= CHNL_CTRL_RAW_IN_MSB_ALIGN;
+
+> +
+>  	mxc_isi_write(pipe, CHNL_CTRL, val);
+>  
+>  	mutex_unlock(&pipe->lock);
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> index 5f66b7c9cd1c..35438abf3172 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> @@ -20,6 +20,7 @@
+>  #define CHNL_CTRL_CHAIN_BUF_NO_CHAIN				0
+>  #define CHNL_CTRL_CHAIN_BUF_2_CHAIN				1
+>  #define CHNL_CTRL_SW_RST					BIT(24)
+> +#define CHNL_CTRL_RAW_IN_MSB_ALIGN				BIT(22)	/* i.MX{91,93,95} */
+>  /*
+>   * CHNL_CTRL_BLANK_PXL: i.MX8{QM,QXP} only
+>   * CHNL_CTRL_VC_ID_1, CHNL_CTRL_VC_ID_1_MASK: i.MX95 only
+
+-- 
+Regards,
+
+Laurent Pinchart
