@@ -1,124 +1,42 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796029619;
-	b=fXVE5zoSygGBERJnoSbtqFazfNwO9YvOaFRUsK3StJVrphaCsV0UH/gNkIJCqtC5qR2b
-	 1fD1SY4xy76n2WMYW/1W+VmikR3n4QRXwKXeIm4as4Tlra4hLhg42sZk46I1tGV0j0+yU
-	 k8VC23FDnLb8l2GwHZfE4RR6nHLUIOT4eVl9qhzXetOyQ6+JKvhakbUnKQCLR94EW5V0u
-	 /dKkMj63U/ob0bxzSO4ZIyAD5js4zCM4npUq3jhz7zvib3MLPLRijFhs1Dykue5o2Dk7Q
-	 /gU9TK+ubXJ81ia3S8ytrhcQkgYZROHEGFhP3e6DQ3tmqShDPyZkq7Y0uXv3dVMd6Tg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029619;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ATb4TCbCjJUdC4qScvVZyaW2o34GcjRfn8X0Sirfu68=;
-	b=dq1TNTO3IRB8ou/eup0SOAXGo0SmM49BzgTgc6us1tc4227VkpKG2rSHfEfC/DaVQ6NU
-	 Nmb1lY4GWg2wh4CeOwZE7iDWpHGMC2ig/64r+1KHf12UG2Zulb/+v1Sp6iHkKIvF+69lv
-	 /D0tjiVnG4YSj8iu3qFESiLN1uzhwHbRj92KJfcOZsMJRxBh+gycx+qPuE4CqVcV/GEUB
-	 awppkU0QswNBzZTc4CGuwDDF5YV36G6KpaMdQ5PQo6nN0+nnRHtbzafxTJr/LbxO2DXli
-	 P3V2NbtIU/ql68faBXr9T86A6Q9xwY0rhrll1ytTejtrb3kI9xtyHljgApQTO65GXCA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NsCkghx6;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HHtRXH0t;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796029724;
+	b=3S2UdIA+iLW4cWmEQ3XKiXDMVC+ZZYQG1mLwEZfes1/G8w73zowzxXJYpYoGTkjx5Lx1
+	 2TunX0s2q0BoU3gCxtKC6kV/ytzB5nwVbfe4lJO9PB1072X7NKlFXS+/RM9pFAvShN9kW
+	 hKaLL7YWcszaYdYvXDVHuty36yypz+mz5wcs4AfapzUmR0CFAPMUF93wSWhHcK2hm0AQt
+	 xR2D+MqXtLJo1S5shpPRKd2oF+o17TDU4ht7F3s7bgvxDXqskgyyMPIK7triqVdmrBNDO
+	 +nsjF5hVNzJ+/zQoCbVFaxXxhfrZnLxuXGOMUQtxwCztTJOcRLYayFAGYYhiz8HU62Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029724;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
+	 X-CM-SenderInfo;
+	bh=edMeb4FtbvJLTUNONJG5c3EJJt1KuGHatBjFSckuR7w=;
+	b=L4Yv5tw+00Skf2lRQX2SooYdQXqLqmz8TxPgw3g2qYuY8Bahxe8nEW7QPIA2UA0Z6/NR
+	 1r1gCVeiUI1oa+UdNHnu70uJ7hWdCgQIUAMkAJW1z02uC4VSle5vEke6eNA/ZRIXpjzaP
+	 2MA0Ez0rnjNz29L7eHY64WJoNcjI/fmuTO4iRymLYIrro9L02n/3qQCIOdiiY0vJ354sV
+	 ypKdvMalAsUiPf/O0rAEkMc1R7kaggA/vOAhZXQj30i4GWL82IRDB2kyLsWazmG9+kWJz
+	 LIdt5ohf4akgck0lNyOcKDn59O2rGUjVWw0KXxNmB2oWYo7y1aubvqoOhizQH2IZXcw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11429606A339
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 09:06:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11429606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NsCkghx6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HHtRXH0t
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GUtS2039725
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 09:06:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ATb4TCbCjJUdC4qScvVZyaW2o34GcjRfn8X0Sirfu68=; b=NsCkghx6yXuImN+D
-	mYkOPgjvulVOeAVnKOZEqW0hItLG7sQHvBtt2CJyPiL3xsPYVaKD2ZyNMsNmCNRF
-	dh4WD6bDWp5eOrgowd4uxM/4UvXD+eaI+fnmq+dzOYFmH1ikxTiqSnj4uxqoS2+H
-	Ki0k1X8GPVgoNv3hO/tcFCVdcqUWLFqrrsf/VId8zIW1c+psOxGC62/6D9IHZg+W
-	GqW8Y4xWm9ECOMEyNhBqjwn2TK4E0vDC/1HZRAtRpYWZ3bsCpsLFi133dpL7Cwc2
-	/Y1PexuAeOrBOptZG0EeyZ8PgFKzy2MXeB8E2WfD1lUNqtoo+1IPSuva7JGDs+Hh
-	WYeeBA==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qurvn4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 09:06:58 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-944138ed63fso1022321185a.3
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 01:06:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796029617; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XBnbyXRpwyJucKez618vrhfMPhN4Xhz3Vl0esl+lbxEO5q2fuAPvXa9ruuDLVu9vcs
-         yhetPd64j6RXSaVYwutLblB+CX3n0Zn6vB0OoRSnPWthI0LKbl3YeOOPosWx+UppKbgt
-         77SPQAdSauZ42b5kapdx3CO7rykV+JMIvMvgfOYPXVGW1ZUOaAUkjG+FErsmB5Tga4tZ
-         Ncn+jycdLBePEIWxgerYcT8CK2465XmKNex3QcCHQFW7in1NhJlq60ZpIPKMP7FxIkie
-         RWnNXH9VaXmOMOMo1dYTmt9tkxwdAHxIZDaDjKxXMsiKvrqbX/yCi5RxYIs1cuUnY5mn
-         urQA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ATb4TCbCjJUdC4qScvVZyaW2o34GcjRfn8X0Sirfu68=;
-        fh=H2RNMqF8fTHlx6vuDrncNGGLTvHQZm1OPeXmo97o+Jk=;
-        b=sfSjguA5pqqVvYmI/T4uwvMLbpgNNrUYcd2ZmSIlsVpqQOX7t3p/KWepcyb3jIehb6
-         u2E1j8jncadywZ0CND5X0Elmk5YFuT+YwGjRWWOOyyhiDYGU9BO+xRVNpvv3/3W+Kbpz
-         tSQO+BLJ0aDYsMKVWmjSzkhiteeZs6BephnEJsK1QGsR5wCdPngTV5DzXaMk8B/vwZhv
-         Z0QLgtYXsOZDdwc48p7IIQdUoTyuOxsGulGd9rG2X15GjQbQ7zpnE5LKfdCFuaHDulwc
-         rhY7XvRgC/zExptoqCsu2pSR5l1AZkOWbpqmqikUm44MRwjdaciLRtn0wge5UfxIYCB9
-         Fflg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796029617; x=1796634417; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ATb4TCbCjJUdC4qScvVZyaW2o34GcjRfn8X0Sirfu68=;
-        b=HHtRXH0tQaoQ7ErLQIpi9BEgmXvw9kYH/hNOMzofsabpn026RAU2eAFoF/wbgmSexk
-         1tJLaUCbBpgH0rv0WCCoEk235RQ9QTEFKRN9WWf23HSPBj2htdHHnQZAAEFpusVElePD
-         Zjfg9oM0xsi6Rq7s/UskWRUSEVq64Hh1zHIRF5ofFjDL/hWVCfdZckrbEwHSN2DE43zt
-         Za+u42H9D1mMIsSWocCoOd97KhFpyV2Vv3WJ154kQwqVRMUU76s1GflBURGGui95p/r8
-         K+HbOFC+4NXGPKorYgspLYhSGbI+z6tJCLIxp4hKfyAkRwnh64Wd0WvKnJ3LvX713dhy
-         E8xQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796029617; x=1796634417;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ATb4TCbCjJUdC4qScvVZyaW2o34GcjRfn8X0Sirfu68=;
-        b=bZ4WnLJnWeoNQFwMJk6LgzfcwFhk6ufW2G0HhnxoLIbb3IyQ+Nt2as5X3DI2mjWm3x
-         DMzDUDOLJs/ezfwtu9KLz/sFuSZ/kUkXx1ysIutMYMefv7eUOCKh2TKiW7oEuRs8B/bG
-         u9stT+YXuWAK1SOlrKkGcQBJCaF+5dfOj2iiGzt3oYokA4WU+OqY1f4HzjDMwEIWb74a
-         NoTa82RVBN94zsMavgj8go67xZcrXrvrc+9FuF6yCndfukxIbglLRcFc0bdan+L/ldUB
-         Tejj8UDQjT02Sx56L+P4RuitX74KSynHAL6lmHELkr2//xS/fPByV/vMiZnaJs4ABRSj
-         FqsQ==
-X-Forwarded-Encrypted: i=1; AL+hErEXmtguDrCiDy/0OXiPMVHVfHJkDuQyC3FglK9u1iZqwpZM7PZ43o68vFt4+PvocXOnhjmlFQnrQ9fx@vger.kernel.org
-X-Gm-Message-State: APuU4Z85L7+4XgYFIl+KIQikISiDnPZH0zXL4JClJQJt0v6QyvY/OH0C
-	eTeAFiQfa6dMfaGAYdBzoqTZc0VtObOcVjEWEmsp+Bi2hdZB78CQLpA3V2w7vg85AEXgkTjhNYG
-	70pttELmgQNdp8vqzGuajUQVbWIp1j6b4mkJY5UeCspLbJPCs+vsX5KytrpMN64JcAd5FEGjjYs
-	98Dt4/HYc5IXMHZsaIMvrXAkIHnYDqYvLLBhY/IvI=
-X-Gm-Gg: AZFdTZfpqOstST6RnNizQBue5xb3Ss7Q6beFsg4LdXcoJOArZqGexcPDCVU/kC2yE/t
-	0koCP3VuhZLxUdHetDJoYCfrAHhk0+E6P8xQ90ym8woC7WMGz3fP1vdVP/II6k5y75Ts8BofCXp
-	Drdf/M50WPwXaoBFb64yV5ojzlXgBTXiyxAUXLhIvdE4A6KZoLDss8en2A208GA41D8t9pkR+5I
-	FJlPc/I2H2ST8gL+3d698vcsukG0kDiOSVsj8TF3YRc7EAttJT3rZUoHTFBFLEi1akaTE7c7/s4
-X-Received: by 2002:a05:620a:a104:b0:94a:b4d:b085 with SMTP id af79cd13be357-94a0b4dba25mr2452268285a.11.1796029617184;
-        Mon, 30 Nov 2026 01:06:57 -0800 (PST)
-X-Received: by 2002:a05:620a:a104:b0:94a:b4d:b085 with SMTP id
- af79cd13be357-94a0b4dba25mr2452264185a.11.1796029616674; Mon, 30 Nov 2026
- 01:06:56 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F147A606A32A;
+	Mon, 30 Nov 2026 09:08:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F147A606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from edelgard.fodlan.icenowy.me (unknown [112.94.102.207])
+	by APP-03 (Coremail) with SMTP id rQCowAAnMZL+PA1r5QcaAg--.2969S4;
+	Mon, 30 Nov 2026 17:08:18 +0800 (CST)
+From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Date: Mon, 30 Nov 2026 17:07:48 +0800
+Subject: [PATCH v5 2/2] phy: add a driver for T-Head TH1520 USB PHY
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -128,271 +46,293 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127-x1e-camss-csi2-phy-dtsi-v8-0-2793b8e5138c@kernel.org> <20261127-x1e-camss-csi2-phy-dtsi-v8-1-2793b8e5138c@kernel.org>
-In-Reply-To: <20261127-x1e-camss-csi2-phy-dtsi-v8-1-2793b8e5138c@kernel.org>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 10:06:45 +0100
-X-Gm-Features: Aa3M54pgugCRi0M6adyfWJ7SSeic-X7DulQASaU7p5jsrWCIPYba_cGtk_xRMKo
-Message-ID: <CAFEp6-1=VXwp3majSU9QAcwZMdb9qz7petTiVy1S9Fz-Jh6EUA@mail.gmail.com>
-Subject: Re: [PATCH v8 01/10] arm64: dts: qcom: x1e80100: Add CCI definitions
-To: bod@kernel.org
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
-        linux-media@vger.kernel.org,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Lloyd Hazlett <lloyd.hazlett@gmail.com>,
-        Liviu Nicoara <lnicoara@thinkoid.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: 3S6nfLo4kXNi2EzRdSmrVo7gQVeplw8r
-X-Authority-Analysis: v=2.4 cv=C4d8WgP+ c=1 sm=1 tr=0 ts=6b0d3cb2 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=Um2Pa8k9VHT-vaBCBUpS:22 a=VwQbUJbxAAAA:8 a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8
- a=pGLkceISAAAA:8 a=KOsBq0R2AAAA:8 a=Bx0lL7UsNISbB2kDjBIA:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22 a=cvBusfyB2V15izCimMoJ:22 a=p7IlednmDx7li90OXeev:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNiBTYWx0ZWRfX4hVA38PmtjIp
- zdqQMWUOK7tFhKIyWKpoARrBbKPmbIqzulIomNAYZtSDGigmohtd7vv/AF2S/nqdYV+2+Qg7zBT
- z1Z7Q3EQI3qPTubHOK2zBzG7pqM4nrAIrsp096Yw8esc6xLGSjM4pgTKZ+s+TK39X17V5QEYpSg
- 5+dJ87NYxIJ+TvACY1EtC0WTFtRHgOihPnEqrmw2EVOMFkVHyzyECInBdqrotYKcloOaZOnE4qw
- UJj2EiDGl5sc1Oln/YCXOUFaxpptu988Pxb0C4HFk0JOR8UB/jD3bnJM837q9xNoWowZ5Cs+yWi
- vF+cf5eX2LDAZmHKTo9/vPBXwBjKCqO1tQ6lAVgu/9zdUTZVSsdXQcUAqTke8IDF0NEDOzKtc0f
- vrUpmlTW9GWuz3gxAC0pQvfg50xdrQTyPNmqEJpT973euRk4P0HYLJOustLc3EmA6/9Ch1lkjGO
- OM0yXnJ5fO29EA3VwLQ==
-X-Proofpoint-ORIG-GUID: 3S6nfLo4kXNi2EzRdSmrVo7gQVeplw8r
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNiBTYWx0ZWRfX4EELGP5K1/RU
- MMwceLk6Gq3ODYad9UXuPqvUEUcXETK3Do2jY5QFb+pl+0rOzKGpzo04A7RZ1QWCLaVBzKLFkkf
- 7BMP1SN1KwFtGiFOaGY3rIvIR3v5MTk=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 impostorscore=0 adultscore=0 phishscore=0
- spamscore=0 suspectscore=0 clxscore=1015 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300036
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-b4-th1520-usb-phy-v5-2-230a05b7e5bf@iscas.ac.cn>
+References: <20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn>
+In-Reply-To: <20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn>
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Wei Fu <wefu@redhat.com>, 
+ Drew Fustini <dfustini@tenstorrent.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
+ Icenowy Zheng <zhengxingda@iscas.ac.cn>, Drew Fustini <fustini@kernel.org>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+X-Mailer: b4 0.15.0
+X-CM-TRANSID:rQCowAAnMZL+PA1r5QcaAg--.2969S4
+X-Coremail-Antispam: 1UD129KBjvJXoW3GrykCw4kJFW8KFWxWFW5trb_yoW3Xr17pa
+	nxCFWFyr1ktFsIgw4fJr1UCFWSqay2ya4aqry7G3WfZa43JryruayDGFW5Zryvvrs7urWf
+	tr95GFy2kF1UG37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmY14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
+	x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
+	Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F4UJw
+	A2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1l
+	e2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI
+	8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwAC
+	jcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0x
+	kIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
+	Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1V
+	AY17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAI
+	cVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
+	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
+	Ja73UjIFyTuYvjfUOdgAUUUUU
+X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 
-On Fri, Nov 27, 2026 at 3:27=E2=80=AFPM <bod@kernel.org> wrote:
->
-> From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
->
-> Add in two CCI buses.
->
-> One bus has two CCI bus master pinouts:
-> cci_i2c_sda0 =3D gpio101
-> cci_i2c_scl0 =3D gpio102
->
-> cci_i2c_sda1 =3D gpio103
-> cci_i2c_scl1 =3D gpio104
->
-> The second bus has two CCI bus master pinouts:
-> cci_i2c_sda2 =3D gpio105
-> cci_i2c_scl2 =3D gpio106
->
-> aon_cci_i2c_sda3 =3D gpio235
-> aon_cci_i2c_scl3 =3D gpio236
->
-> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-> Tested-by: Lloyd Hazlett <lloyd.hazlett@gmail.com>
-> Tested-by: Liviu Nicoara <lnicoara@thinkoid.org> # Dell XPS 13 9345
-> Signed-off-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-> ---
->  arch/arm64/boot/dts/qcom/hamoa.dtsi | 150 ++++++++++++++++++++++++++++++=
-++++++
->  1 file changed, 150 insertions(+)
->
-> diff --git a/arch/arm64/boot/dts/qcom/hamoa.dtsi b/arch/arm64/boot/dts/qc=
-om/hamoa.dtsi
-> index 443c1a5c212d9..08ec53d01b802 100644
-> --- a/arch/arm64/boot/dts/qcom/hamoa.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/hamoa.dtsi
-> @@ -5548,6 +5548,84 @@ videocc: clock-controller@aaf0000 {
->                         #power-domain-cells =3D <1>;
->                 };
->
-> +               cci0: cci@ac15000 {
-> +                       compatible =3D "qcom,x1e80100-cci", "qcom,msm8996=
--cci";
-> +                       reg =3D <0 0x0ac15000 0 0x1000>;
-> +
-> +                       interrupts =3D <GIC_SPI 460 IRQ_TYPE_EDGE_RISING>=
-;
-> +
-> +                       clocks =3D <&camcc CAM_CC_CAMNOC_AXI_RT_CLK>,
-> +                                <&camcc CAM_CC_CPAS_AHB_CLK>,
-> +                                <&camcc CAM_CC_CCI_0_CLK>;
-> +                       clock-names =3D "camnoc_axi",
-> +                                     "cpas_ahb",
-> +                                     "cci";
-> +
-> +                       power-domains =3D <&camcc CAM_CC_TITAN_TOP_GDSC>;
-> +
-> +                       pinctrl-0 =3D <&cci0_default>;
-> +                       pinctrl-1 =3D <&cci0_sleep>;
-> +                       pinctrl-names =3D "default", "sleep";
-> +
-> +                       #address-cells =3D <1>;
-> +                       #size-cells =3D <0>;
-> +
-> +                       status =3D "disabled";
-> +
-> +                       cci0_i2c0: i2c-bus@0 {
-> +                               reg =3D <0>;
-> +                               clock-frequency =3D <1000000>;
-> +                               #address-cells =3D <1>;
-> +                               #size-cells =3D <0>;
-> +                       };
-> +
-> +                       cci0_i2c1: i2c-bus@1 {
-> +                               reg =3D <1>;
-> +                               clock-frequency =3D <1000000>;
-> +                               #address-cells =3D <1>;
-> +                               #size-cells =3D <0>;
-> +                       };
-> +               };
-> +
-> +               cci1: cci@ac16000 {
-> +                       compatible =3D "qcom,x1e80100-cci", "qcom,msm8996=
--cci";
-> +                       reg =3D <0 0x0ac16000 0 0x1000>;
-> +
-> +                       interrupts =3D <GIC_SPI 271 IRQ_TYPE_EDGE_RISING>=
-;
-> +
-> +                       clocks =3D <&camcc CAM_CC_CAMNOC_AXI_RT_CLK>,
-> +                                <&camcc CAM_CC_CPAS_AHB_CLK>,
-> +                                <&camcc CAM_CC_CCI_1_CLK>;
-> +                       clock-names =3D "camnoc_axi",
-> +                                     "cpas_ahb",
-> +                                     "cci";
-> +
-> +                       power-domains =3D <&camcc CAM_CC_TITAN_TOP_GDSC>;
-> +
-> +                       pinctrl-0 =3D <&cci1_default>;
-> +                       pinctrl-1 =3D <&cci1_sleep>;
-> +                       pinctrl-names =3D "default", "sleep";
-> +
-> +                       #address-cells =3D <1>;
-> +                       #size-cells =3D <0>;
-> +
-> +                       status =3D "disabled";
-> +
-> +                       cci1_i2c0: i2c-bus@0 {
-> +                               reg =3D <0>;
-> +                               clock-frequency =3D <1000000>;
-> +                               #address-cells =3D <1>;
-> +                               #size-cells =3D <0>;
-> +                       };
-> +
-> +                       cci1_i2c1: i2c-bus@1 {
-> +                               reg =3D <1>;
-> +                               clock-frequency =3D <1000000>;
-> +                               #address-cells =3D <1>;
-> +                               #size-cells =3D <0>;
-> +                       };
-> +               };
-> +
->                 camcc: clock-controller@ade0000 {
->                         compatible =3D "qcom,x1e80100-camcc";
->                         reg =3D <0x0 0x0ade0000 0x0 0x20000>;
-> @@ -6145,6 +6223,78 @@ tlmm: pinctrl@f100000 {
->                         gpio-ranges =3D <&tlmm 0 0 239>;
->                         wakeup-parent =3D <&pdc>;
->
-> +                       cci0_default: cci0-default-state {
-> +                               cci0_i2c0_default: cci0-i2c0-default-pins=
- {
-> +                                       /* cci_i2c_sda0, cci_i2c_scl0 */
-> +                                       pins =3D "gpio101", "gpio102";
-> +                                       function =3D "cci_i2c";
-> +                                       drive-strength =3D <2>;
-> +                                       bias-pull-up;
+The USB PHY on T-Head TH1520 SoC is a Synopsys USB 3.0 FemtoPHY, with
+some PHY parameters exported as another system controller along with it.
 
-It is preferable not to use internal I2C pull-ups. The board/design is
-expected to provide the appropriate external pull-up resistors.
+A few PHY parameters have unusable defaults. Add a driver that programs
+them before releasing the PHY from reset in addition to
+clock/reset/regulator management.
 
-> +                               };
-> +
-> +                               cci0_i2c1_default: cci0-i2c1-default-pins=
- {
-> +                                       /* cci_i2c_sda1, cci_i2c_scl1 */
-> +                                       pins =3D "gpio103", "gpio104";
-> +                                       function =3D "cci_i2c";
-> +                                       drive-strength =3D <2>;
-> +                                       bias-pull-up;
-> +                               };
-> +                       };
-> +
-> +                       cci0_sleep: cci0-sleep-state {
-> +                               cci0_i2c0_sleep: cci0-i2c0-sleep-pins {
-> +                                       /* cci_i2c_sda0, cci_i2c_scl0 */
-> +                                       pins =3D "gpio101", "gpio102";
-> +                                       function =3D "cci_i2c";
-> +                                       drive-strength =3D <2>;
-> +                                       bias-pull-down;
-> +                               };
-> +
-> +                               cci0_i2c1_sleep: cci0-i2c1-sleep-pins {
-> +                                       /* cci_i2c_sda1, cci_i2c_scl1 */
-> +                                       pins =3D "gpio103", "gpio104";
-> +                                       function =3D "cci_i2c";
-> +                                       drive-strength =3D <2>;
-> +                                       bias-pull-down;
-> +                               };
-> +                       };
-> +
-> +                       cci1_default: cci1-default-state {
-> +                               cci1_i2c0_default: cci1-i2c0-default-pins=
- {
-> +                                       /* cci_i2c_sda2, cci_i2c_scl2 */
-> +                                       pins =3D "gpio105", "gpio106";
-> +                                       function =3D "cci_i2c";
-> +                                       drive-strength =3D <2>;
-> +                                       bias-pull-up;
-> +                               };
-> +
-> +                               cci1_i2c1_default: cci1-i2c1-default-pins=
- {
-> +                                       /* aon_cci_i2c_sda3, aon_cci_i2c_=
-scl3 */
-> +                                       pins =3D "gpio235", "gpio236";
-> +                                       function =3D "aon_cci";
-> +                                       drive-strength =3D <2>;
-> +                                       bias-pull-up;
-> +                               };
-> +                       };
-> +
-> +                       cci1_sleep: cci1-sleep-state {
-> +                               cci1_i2c0_sleep: cci1-i2c0-sleep-pins {
-> +                                       /* cci_i2c_sda2, cci_i2c_scl2 */
-> +                                       pins =3D "gpio105", "gpio106";
-> +                                       function =3D "cci_i2c";
-> +                                       drive-strength =3D <2>;
-> +                                       bias-pull-down;
-> +                               };
-> +
-> +                               cci1_i2c1_sleep: cci1-i2c1-sleep-pins {
-> +                                       /* aon_cci_i2c_sda3, aon_cci_i2c_=
-scl3 */
-> +                                       pins =3D "gpio235", "gpio236";
-> +                                       function =3D "aon_cci";
-> +                                       drive-strength =3D <2>;
-> +                                       bias-pull-down;
-> +                               };
-> +                       };
-> +
->                         edp0_hpd_default: edp0-hpd-default-state {
->                                 pins =3D "gpio119";
->                                 function =3D "edp0_hot";
->
-> --
-> 2.55.0
->
+Reviewed-by: Drew Fustini <fustini@kernel.org>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+---
+ drivers/phy/Kconfig                |   1 +
+ drivers/phy/Makefile               |   1 +
+ drivers/phy/thead/Kconfig          |  12 +++
+ drivers/phy/thead/Makefile         |   2 +
+ drivers/phy/thead/phy-th1520-usb.c | 176 +++++++++++++++++++++++++++++++++++++
+ 5 files changed, 192 insertions(+)
+
+diff --git a/drivers/phy/Kconfig b/drivers/phy/Kconfig
+index 105fbe408aa25..55c058e2d96ea 100644
+--- a/drivers/phy/Kconfig
++++ b/drivers/phy/Kconfig
+@@ -201,6 +201,7 @@ source "drivers/phy/st/Kconfig"
+ source "drivers/phy/starfive/Kconfig"
+ source "drivers/phy/sunplus/Kconfig"
+ source "drivers/phy/tegra/Kconfig"
++source "drivers/phy/thead/Kconfig"
+ source "drivers/phy/ti/Kconfig"
+ source "drivers/phy/xilinx/Kconfig"
+ 
+diff --git a/drivers/phy/Makefile b/drivers/phy/Makefile
+index c6dd02003bbe9..8bf431454dcea 100644
+--- a/drivers/phy/Makefile
++++ b/drivers/phy/Makefile
+@@ -53,5 +53,6 @@ obj-$(CONFIG_GENERIC_PHY)		+= allwinner/	\
+ 					   starfive/	\
+ 					   sunplus/	\
+ 					   tegra/	\
++					   thead/	\
+ 					   ti/		\
+ 					   xilinx/
+diff --git a/drivers/phy/thead/Kconfig b/drivers/phy/thead/Kconfig
+new file mode 100644
+index 0000000000000..ba0ceac54c1b0
+--- /dev/null
++++ b/drivers/phy/thead/Kconfig
+@@ -0,0 +1,12 @@
++# SPDX-License-Identifier: GPL-2.0-only
++config PHY_TH1520_USB
++	tristate "USB PHY driver for T-Head TH1520 SoC"
++	depends on ARCH_THEAD || COMPILE_TEST
++	depends on COMMON_CLK
++	depends on HAS_IOMEM
++	depends on OF
++	depends on RESET_CONTROLLER
++	select GENERIC_PHY
++	select REGMAP_MMIO
++	help
++	  Enable support for the USB PHY on the T-Head TH1520 SoC.
+diff --git a/drivers/phy/thead/Makefile b/drivers/phy/thead/Makefile
+new file mode 100644
+index 0000000000000..5b459bc7004bd
+--- /dev/null
++++ b/drivers/phy/thead/Makefile
+@@ -0,0 +1,2 @@
++# SPDX-License-Identifier: GPL-2.0-only
++obj-$(CONFIG_PHY_TH1520_USB) += phy-th1520-usb.o
+diff --git a/drivers/phy/thead/phy-th1520-usb.c b/drivers/phy/thead/phy-th1520-usb.c
+new file mode 100644
+index 0000000000000..01140c361450a
+--- /dev/null
++++ b/drivers/phy/thead/phy-th1520-usb.c
+@@ -0,0 +1,176 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2026 Institute of Software, Chinese Academy of Sciences (ISCAS)
++ *
++ * Authors:
++ * Icenowy Zheng <zhengxingda@iscas.ac.cn>
++ */
++
++#include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/phy/phy.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++#include <linux/regulator/consumer.h>
++#include <linux/reset.h>
++
++#define USB_SYSCON_OFFSET		0xf000
++
++/* All the below registers are in the USB syscon region */
++#define USB_SSP_EN			0x34
++#define USB_SSP_EN_REF_SSP_EN		BIT(0)
++
++#define USB_SYS				0x3c
++#define USB_SYS_COMMONONN		BIT(0)
++
++/* The last register according to the manual */
++#define USB_TEST_REG3			0x5c
++
++struct th1520_usb_phy {
++	struct phy *phy;
++	struct regmap *regmap;
++	struct clk *ref_clk;
++	struct reset_control *phy_reset;
++};
++
++static int th1520_usb_phy_init(struct phy *phy)
++{
++	struct th1520_usb_phy *th1520_phy = phy_get_drvdata(phy);
++	int ret;
++
++	ret = clk_prepare_enable(th1520_phy->ref_clk);
++	if (ret)
++		return ret;
++
++	ret = reset_control_assert(th1520_phy->phy_reset);
++	if (ret)
++		goto err_disable_clk;
++
++	/*
++	 * Do some initial PHY setup:
++	 * - Set COMMONONN to allow the PHY to automatically power down.
++	 * - Set REF_SSP_EN to enable feeding reference clock to SuperSpeed PHY
++	 *   clock PLL.
++	 */
++	regmap_set_bits(th1520_phy->regmap, USB_SYS, USB_SYS_COMMONONN);
++	regmap_set_bits(th1520_phy->regmap, USB_SSP_EN, USB_SSP_EN_REF_SSP_EN);
++
++	ret = reset_control_deassert(th1520_phy->phy_reset);
++	if (ret)
++		goto err_disable_clk;
++
++	fsleep(10);
++
++	return 0;
++
++err_disable_clk:
++	clk_disable_unprepare(th1520_phy->ref_clk);
++	return ret;
++}
++
++static int th1520_usb_phy_exit(struct phy *phy)
++{
++	struct th1520_usb_phy *th1520_phy = phy_get_drvdata(phy);
++
++	reset_control_assert(th1520_phy->phy_reset);
++	clk_disable_unprepare(th1520_phy->ref_clk);
++
++	return 0;
++}
++
++static const struct phy_ops th1520_usb_phy_ops = {
++	.init		= th1520_usb_phy_init,
++	.exit		= th1520_usb_phy_exit,
++	.owner		= THIS_MODULE,
++};
++
++static const struct regmap_config phy_regmap_config = {
++	.reg_bits = 32,
++	.val_bits = 32,
++	.reg_stride = 4,
++	.max_register = USB_TEST_REG3,
++};
++
++static int th1520_usb_phy_probe(struct platform_device *pdev)
++{
++	struct phy_provider *phy_provider;
++	struct device *dev = &pdev->dev;
++	struct th1520_usb_phy *th1520_phy;
++	struct reset_control *bus_reset;
++	struct clk *bus_clk;
++	void __iomem *base;
++	int ret;
++
++	th1520_phy = devm_kzalloc(dev, sizeof(*th1520_phy), GFP_KERNEL);
++	if (!th1520_phy)
++		return -ENOMEM;
++
++	base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++
++	th1520_phy->ref_clk = devm_clk_get(dev, "ref");
++	if (IS_ERR(th1520_phy->ref_clk))
++		return PTR_ERR(th1520_phy->ref_clk);
++
++	/* Enable the bus clock and leave it that way */
++	bus_clk = devm_clk_get_enabled(dev, "bus");
++	if (IS_ERR(bus_clk))
++		return PTR_ERR(bus_clk);
++
++	/* De-assert the bus reset and leave it that way */
++	bus_reset = devm_reset_control_get_exclusive_deasserted(dev, "bus");
++	if (IS_ERR(bus_reset))
++		return PTR_ERR(bus_reset);
++
++	th1520_phy->phy_reset = devm_reset_control_get_exclusive(dev, "phy");
++	if (IS_ERR(th1520_phy->phy_reset))
++		return PTR_ERR(th1520_phy->phy_reset);
++
++	/*
++	 * Schematics of several boards (Lichee Module 4A/Milk-V Meles) describe
++	 * this power rail as always-on.
++	 */
++	ret = devm_regulator_get_enable(dev, "avdd33-usb3");
++	if (ret)
++		return ret;
++
++	th1520_phy->regmap = devm_regmap_init_mmio(dev,
++						   base + USB_SYSCON_OFFSET,
++						   &phy_regmap_config);
++	if (IS_ERR(th1520_phy->regmap))
++		return dev_err_probe(dev, PTR_ERR(th1520_phy->regmap),
++				     "Failed to init regmap\n");
++
++	th1520_phy->phy = devm_phy_create(dev, dev->of_node, &th1520_usb_phy_ops);
++	if (IS_ERR(th1520_phy->phy))
++		return dev_err_probe(dev, PTR_ERR(th1520_phy->phy),
++				     "Failed to create PHY\n");
++
++	phy_set_drvdata(th1520_phy->phy, th1520_phy);
++
++	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
++
++	return PTR_ERR_OR_ZERO(phy_provider);
++}
++
++static const struct of_device_id th1520_usb_phy_of_table[] = {
++	{ .compatible = "thead,th1520-usb-phy" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, th1520_usb_phy_of_table);
++
++static struct platform_driver th1520_usb_phy_driver = {
++	.driver = {
++		.name = "th1520-usb-phy",
++		.of_match_table = th1520_usb_phy_of_table,
++	},
++	.probe = th1520_usb_phy_probe,
++};
++
++module_platform_driver(th1520_usb_phy_driver);
++
++MODULE_DESCRIPTION("T-Head TH1520 USB PHY driver");
++MODULE_LICENSE("GPL");
+
+-- 
+2.56.0
+
