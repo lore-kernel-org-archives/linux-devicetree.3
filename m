@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007200;
-	b=KDnvYzGIJZAf6U+yub4lTPU1toAL4ZFbq64qAG8w8Wy0G79EqCPLIcokIlmXIuqRjf4N
-	 TpcQ7pW0BOjr8h7/c0K8F2Zs0DEAL6WpVrRCTk9LFaYVR6PTmMPm2pHefulFPxT1oql8I
-	 FilpwZziw7f9D5ICu2EqPvzUD0GcX4B2PWlEudVD6S6/0LouoULfEaaIFc4x+67Xoae3O
-	 vPM7zl6fj0EvNqSum+IuufvAPddyuQdsVsSSVjfnEhfp4fQlgI3jkk5CokCK1z4V8dyFh
-	 jeP9YUbf3g6wUy1fe9xnxbN8GtIwRBD/yWdzdFXC0GpI/snLogf2GIztxFRMuQSSL1Q==
+	t=1796007561;
+	b=uYZWh4/AisGENvb+L4deHrkMUZ7J3mWGu3eobKUNleSn/edvJfx0qOU16gEQfQiy8pue
+	 PVkonnsEpOpFubd2c3UpONHjbkQTQfwbWpM8lfd4aEJc20kNsBxOmmk15qUXFjJ4EXEXT
+	 Zf+ermb9FUot6zK0opevIJ/MqXr7fAMsE3UO2yUezkt88D6n049GXALEL4kiCSM3qOzWG
+	 2MuZSov2b0xCyo064jzFtoFoH1GFHmHP6sjDn4Cq7DoCDw+qswUIqZ++xBKW0dRtNss7o
+	 3QSwJ/0S3ofNe0Ee4IQWdUEMIMyrEcLslqHxoNS5PWLV9ZeDOTtYqErW7HlmO6zeCrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007561;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=T7W99XmctIYQQLw5WS5MAqNrJ4GqX6TIQWdsJOS2hMs=;
-	b=f8zi42pBWbxoEKVUVz8/5ZbHOcwum+ovVL8r4//ML4/K7eEc9fh+Oe9oEPKDnoN9J4bc
-	 Nr+HVzvnfrI39lo7E4KOqof2xf+L9jXXYWwvtlVG3x/deKU/bg+LhsT2OLkv1s6I411hp
-	 QD3qGDxGFdqFE7iWsYkfnRdWsYe3KgOcXbb5gFFhoCBZC3O5rgCUGLsWOfwBNY6Z/0B/m
-	 /+TJhDKXmb9vNQZp09pMO2vFQeqc6cJSEFTirTtX+D61oCLP2T5ckDBFUByo6yKTzrv4d
-	 66tbXyE4wcxlKP41KUtpU36YfZw2EeIBAl4aObCxXsRFgHth2prBp7Zh+oC103oKbOw==
+	bh=BYI5Temt3ZF17uiTybSy9wnnm6v2cyftCCdyPCxsuv8=;
+	b=WzMrq4gKEotoFT5RcFfB8d1/N1mRbo15NiI1D3hSnbcoxYn14n7BOwuIx9wvrBuhxoaT
+	 5xSj6gBbckJjxAhosWrVnbCEe2qQnjbWMCdNriM7Ly8W4oDNmtFAOeUN6WkG7iycQSWRa
+	 bG5SDF7ZnV7Ortwgf6jLlXxs/g74vckZz393vkJuMrBzGn1Rf3cwJ6x9UyznSH7er60ta
+	 KHgTZ891LsjrRdloJ2iIAS2inuk4wA5f5uwb9VHou8FsTtmCIZAh3aw0sW5EUdCtDoLyw
+	 KQgRliKFZmUimevhiaiLMtJroVNNidg5aQTsmW0ddiIoLt7IHfB+O815SurIzlEktjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrU0TZ8W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSS4+ijb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C618E606A32A
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 02:53:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBE4606A327
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 02:59:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrU0TZ8W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7BCC1F00896;
-	Mon, 30 Nov 2026 02:53:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSS4+ijb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90ACE1F000C1;
+	Mon, 30 Nov 2026 02:59:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796007200;
-	bh=T7W99XmctIYQQLw5WS5MAqNrJ4GqX6TIQWdsJOS2hMs=;
+	s=k20260515; t=1796007560;
+	bh=BYI5Temt3ZF17uiTybSy9wnnm6v2cyftCCdyPCxsuv8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YrU0TZ8WFooYWaZOVbPyyTddS8ht4y3w16r4NJDQQ3+JID5RXLaU0wqaQyH/T/1os
-	 94silFit4R4R0cbwoS4QsyB1favA4DITngX0w+KPLUjCTRg8tXUpbZBHl9TfrmOB8z
-	 pwU5yXAVAiGQu5epoS5HH7Fv8IsBpwWijOYwKFpd2cCBgGJd5ra5Q6PxG+iR3zn/sR
-	 DNNs8qc56Nrz9i98/bC+gL18BRp5gS6LWlo7ynCYA0qVIEyVbzTZ3WA/VYj32hf2JU
-	 lXZx37bfmZApJ2VXTd6teyGFAv5ZEmln66VJktakm069qtaXAO7snvDH//h42KCbbK
-	 mwq3nFrCudlyQ==
-Message-ID: <sashiko-outbox-240273@kernel.org>
+	b=CSS4+ijbvL2FWWlxE44DEtspOnP7o57oqTprIAk83CZpiHoqYDRcJBJ7sIWSks9Tn
+	 m6aeu8JHrNhXx8W2zLYXE5YsBpmfYZ7WnS4DcA9IAAncO5ZLgNBEBczwHXVDCnZ5ks
+	 nvjJLNi+0BgjPn/6Xdpr16b9wXlCKBv1gnuLVOqC5JDdHLuY5BNqJIaq2skamWr8PI
+	 SFLT9QWL2MEKIZXxrU5TSprQkq+5kNlVz/LKUqQTKs68Lyh1uIndX4z/nYKwpEKT7z
+	 bLvCgaIsTPM4XaavB2LWYGjt+4BRvHOixX+DhxZB7ozp7SuT8Mn0qpZZyJoEvtbqoo
+	 8dn48LmTgzs7g==
+Message-ID: <sashiko-outbox-240279@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/5] spi: loongson: Add DMA support to SPI-IO driver
+Subject: Re: [PATCH v2 4/5] spi: dw-g2: Add support for SPI-NAND devices
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Binbin Zhou" <zhoubinbin@loongson.cn>
+To: "Prakriti Sharma" <Prakriti.Sharma@synopsys.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <b9c7cf7a7214521f495dd787aef312d86c7ba457.1796005812.git.zhoubinbin@loongson.cn>
-References: <cover.1796005812.git.zhoubinbin@loongson.cn>
- <b9c7cf7a7214521f495dd787aef312d86c7ba457.1796005812.git.zhoubinbin@loongson.cn>
+In-Reply-To: <5f3488118892b90457aeb5696b7a003e4cef274a.1795683279.git.prakriti@synopsys.com>
+References: <cover.1795683279.git.prakriti@synopsys.com>
+ <5f3488118892b90457aeb5696b7a003e4cef274a.1795683279.git.prakriti@synopsys.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 02:53:19 +0000
+Date: Mon, 30 Nov 2026 02:59:20 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,378 +60,257 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] spi: loongson: premature RX DMA termination in
-  loongson_spi_dma_transfer()
-- [Medium] spi: loongson: mapped buffer PIO fallback in
-  loongson_spi_io_transfer_one_dma()
-- [Medium] spi: loongson: re-evaluating can_dma() in
-  loongson_spi_io_transfer_one()
-- [Medium] spi: loongson: early IRQ/DMA enable and W1C RMW in
-  loongson_spi_dma_transfer()
-- [Medium] spi: loongson: probe failure on single channel in
-  loongson_spi_io_probe()
-- [Medium] spi: loongson: race with IRQ handler on timeout in
-  loongson_spi_dma_transfer()
-- [Medium] spi: loongson: 64K split in
-  loongson_spi_io_optimize_message() defeats DMA loop
+- [High] spi: dw-g2: dw_spi_g2_adjust_mem_op_size() misroutes 1-1-1
+  reads to RO mode
+- [Medium] spi: dw-g2: clamping reads to fifo_len breaks SPI-NAND
+  continuous reads
+- [Medium] spi: dw-g2: misplaced SPI-NAND delay after CS assert in
+  dw_spi_g2_reg_op()
+- [Medium] spi: dw-g2: broken op validation in
+  dw_spi_g2_supports_mem_ops()
 --
 
-commit 4d011885c7facd92535ffe39b1f4dcba7ecfea2a
-Author: Binbin Zhou <zhoubinbin@loongson.cn>
+commit 693b6c9d55f285455a0b9914fa2d4d0ffd449b31
+Author: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
 
-spi: loongson: Add DMA support to SPI-IO driver
+spi: dw-g2: Add support for SPI-NAND devices
 
-This commit adds optional TX and RX DMA channel support to the Loongson
-SPI-IO controller driver for four-byte-aligned full-duplex transfers at or
-above dma_threshold.
+This commit adds a post-CS delay for SPI-NAND register operations, DTR and
+transfer-type checks in dw_spi_g2_supports_mem_ops(), and RX FIFO read size
+clamping in dw_spi_g2_adjust_mem_op_size().
 
-> diff --git a/drivers/spi/spi-loongson-io.c b/drivers/spi/spi-loongson-io.c
-> index 2ca9ee7e2d1da..4e67c40518cb7 100644
-> --- a/drivers/spi/spi-loongson-io.c
-> +++ b/drivers/spi/spi-loongson-io.c
-[ ... ]
-> @@ -479,14 +557,195 @@ static void loongson_spi_io_start_batch(struct loo=
-ngson_spi_priv *priv)
->  				 LOONGSON_SPI_IO_CR1_START_MASK);
+> diff --git a/drivers/spi/spi-dw-g2-core.c b/drivers/spi/spi-dw-g2-core.c
+> index 88766706ef525..f50dcfe2d854c 100644
+> --- a/drivers/spi/spi-dw-g2-core.c
+> +++ b/drivers/spi/spi-dw-g2-core.c
+> @@ -339,6 +339,12 @@ static inline bool dw_spi_g2_is_reg_op(struct dw_spi=
+_g2 *dws,
+>  	       op->data.nbytes > 0 && total <=3D limit;
 >  }
 > =20
-[ ... ]
-> +static int loongson_spi_dma_transfer(struct loongson_spi_priv *priv,
-> +				     struct spi_transfer *xfer,
-> +				     bool *bus_started)
+> +static bool dw_spi_g2_spi_is_nand(struct spi_device *spi)
 > +{
-> +	u32 frames =3D xfer->len / priv->frame_bytes;
-> +	u32 done, chunk_frames;
-> +	int ret;
-> +
-> +	*bus_started =3D false;
-> +
-> +	ret =3D loongson_spi_dma_config_and_submit(priv, xfer);
-> +	if (ret)
-> +		goto out_stop;
-> +
-> +	priv->xfer_ret =3D 0;
-> +	priv->xfer_mode =3D XFER_DMA;
-> +
-> +	loongson_spi_update_bits(priv, LOONGSON_SPI_IO_CR1_REG,
-> +				 LOONGSON_SPI_IO_CR1_AUTOSUS,
-> +				 LOONGSON_SPI_IO_CR1_AUTOSUS);
-> +
-> +	/* RX must be ready before TX can start filling the controller FIFO. */
-> +	dma_async_issue_pending(priv->dma_rx);
-> +	dma_async_issue_pending(priv->dma_tx);
-> +
-> +	loongson_spi_update_bits(priv, LOONGSON_SPI_IO_CR2_REG,
-> +				 LOONGSON_SPI_IO_CR2_DMAEN_MASK,
-> +				 LOONGSON_SPI_IO_CR2_DMAEN_MASK);
-> +
-> +	for (done =3D 0; done < frames; done +=3D chunk_frames) {
-> +		chunk_frames =3D min_t(u32, frames - done,
-> +				     LOONGSON_SPI_IO_MAX_FRAMES);
-
-[Severity: Medium]
-Can this loop in loongson_spi_dma_transfer() ever run more than one
-iteration?  loongson_spi_io_optimize_message() unconditionally splits all
-transfers at LOONGSON_SPI_IO_XFER_CHUNK_SIZE (64 KiB) before DMA mapping:
-
-drivers/spi/spi-loongson-io.c:loongson_spi_io_optimize_message() {
-	struct spi_controller *ctrl =3D msg->spi->controller;
-
-	return spi_split_transfers_maxsize(ctrl, msg,
-					   LOONGSON_SPI_IO_XFER_CHUNK_SIZE);
-}
-
-Because xfer->len is at most 65536 and priv->frame_bytes is 1, 2 or 4,
-frames never exceeds LOONGSON_SPI_IO_MAX_FRAMES (65536).  Transfers larger
-than 64 KiB are split into separate 64 KiB spi_transfer entries, each paying
-for separate scatter-gather mapping, DMA descriptor setup and synchronous
-dmaengine_terminate_sync() calls instead of using a single pair of DMA
-descriptors across chunks.
-
-> +
-> +		priv->xfer_ret =3D 0;
-> +		reinit_completion(&priv->xfer_completion);
-> +		loongson_spi_writel(priv, LOONGSON_SPI_IO_CR3_REG,
-> +				    chunk_frames - 1);
-> +		loongson_spi_writel(priv, LOONGSON_SPI_IO_CR4_REG, 0);
-> +		loongson_spi_writel(priv, LOONGSON_SPI_IO_SR1_REG,
-> +				    LOONGSON_SPI_IO_SR1_EOT);
-> +
-> +		*bus_started =3D true;
-> +		loongson_spi_update_bits(priv, LOONGSON_SPI_IO_CR1_REG,
-> +					 LOONGSON_SPI_IO_CR1_CSTART,
-> +					 LOONGSON_SPI_IO_CR1_CSTART);
-> +
-> +		ret =3D loongson_spi_dma_wait_eot(priv, xfer);
-> +		if (ret)
-> +			break;
-> +	}
-
-[Severity: Medium]
-Does enabling LOONGSON_SPI_IO_IER_REG in loongson_spi_io_transfer_one_dma()
-and LOONGSON_SPI_IO_CR2_DMAEN_MASK above before reinit_completion() and
-LOONGSON_SPI_IO_CR3_REG leave a window where an error interrupt is lost and
-TX DMA writes to LOONGSON_SPI_IO_DR_REG before TSIZE is programmed?
-
-CPU0                                  CPU1 (<hardirq>)
-loongson_spi_io_transfer_one_dma()
-  loongson_spi_update_bits(...,
-    LOONGSON_SPI_IO_IER_REG, ...)
-  loongson_spi_dma_transfer()
-    priv->xfer_mode =3D XFER_DMA;
-    dma_async_issue_pending(...)
-    loongson_spi_update_bits(...,
-      LOONGSON_SPI_IO_CR2_REG,
-      LOONGSON_SPI_IO_CR2_DMAEN_MASK)
-                                      loongson_spi_io_irq_handler()
-                                        loongson_spi_writel(...,
-                                          LOONGSON_SPI_IO_IER_REG, 0);
-                                        priv->xfer_ret =3D -EIO;
-                                        complete(&priv->xfer_completion);
-    priv->xfer_ret =3D 0;
-    reinit_completion(&priv->xfer_completion);
-    ...
-    loongson_spi_dma_wait_eot()       <-- waits with IER_REG =3D=3D 0 until=
- timeout
-
-Also, loongson_spi_io_transfer_one_dma() clears LOONGSON_SPI_IO_SR1_EOT
-with loongson_spi_update_bits() on the write-1-to-clear
-LOONGSON_SPI_IO_SR1_REG register, which writes back 1s to any other set
-status bits in SR1_REG.
-
-> +
-> +out_stop:
-> +	loongson_spi_update_bits(priv, LOONGSON_SPI_IO_IER_REG,
-> +				 LOONGSON_SPI_IO_IER_EOTIE |
-> +				 LOONGSON_SPI_IO_IER_ERR_MASK, 0);
-> +	priv->xfer_mode =3D XFER_IDLE;
-> +
-> +	loongson_spi_update_bits(priv, LOONGSON_SPI_IO_CR1_REG,
-> +				 LOONGSON_SPI_IO_CR1_CSTART, 0);
-> +	loongson_spi_update_bits(priv, LOONGSON_SPI_IO_CR2_REG,
-> +				 LOONGSON_SPI_IO_CR2_DMAEN_MASK, 0);
-> +
-> +	/* Quiesce both DMA channels before returning. */
-> +	dmaengine_terminate_sync(priv->dma_tx);
-> +	dmaengine_terminate_sync(priv->dma_rx);
-> +
-> +	return ret;
+> +	return spi && spi->dev.of_node &&
+> +	       of_device_is_compatible(spi->dev.of_node, "spi-nand");
 > +}
-
-[Severity: High]
-Does terminating priv->dma_rx immediately after LOONGSON_SPI_IO_SR1_EOT
-truncate the trailing bytes of xfer->rx_buf?
-
-The SPI controller raises LOONGSON_SPI_IO_SR1_EOT when the last frame is
-shifted from the wire into the SPI RX FIFO, which is when the final RX DMA
-request is asserted to drain the FIFO into memory.  loongson_spi_dma_config=
-_and_submit()
-does not set a completion callback (or DMA_PREP_INTERRUPT) on rx_desc, and
-out_stop immediately clears LOONGSON_SPI_IO_CR2_DMAEN_MASK and calls
-dmaengine_terminate_sync(priv->dma_rx) upon EOT.  Any frames still in the RX
-FIFO or in flight in the RX DMA channel are never written to xfer->rx_buf,
-and because loongson_spi_io_drain_rx() only runs at message boundaries,
-leftover RX FIFO bytes corrupt the start of the next transfer in a
-multi-transfer message.
-
-[Severity: Medium]
-Can out_stop race with loongson_spi_io_irq_handler() when
-loongson_spi_dma_wait_eot() times out?
-
-CPU0                                  CPU1 (<hardirq>)
-loongson_spi_dma_transfer()
-  loongson_spi_dma_wait_eot()
-    /* timeout */
-  loongson_spi_update_bits(...,
-    LOONGSON_SPI_IO_IER_REG, ..., 0)
-                                      loongson_spi_io_irq_handler()
-                                        /* error branch reads CR1 */
-  priv->xfer_mode =3D XFER_IDLE;
-  loongson_spi_update_bits(...,
-    LOONGSON_SPI_IO_CR1_REG,
-    LOONGSON_SPI_IO_CR1_CSTART, 0)
-                                        loongson_spi_update_bits(...,
-                                          LOONGSON_SPI_IO_CR1_REG,
-                                          LOONGSON_SPI_IO_CR1_START_MASK, 0)
-                                          <-- RMW races on CR1_REG
-
-Unlike loongson_spi_io_handle_err(), out_stop does not call
-synchronize_irq(priv->irq) after masking LOONGSON_SPI_IO_IER_REG before
-modifying priv->xfer_mode and LOONGSON_SPI_IO_CR1_REG, so a concurrent
-interrupt can hit the XFER_IDLE warning without clearing CSTART or race on
-the unlocked read-modify-write of LOONGSON_SPI_IO_CR1_REG.
-
-[ ... ]
-> @@ -623,13 +888,54 @@ static int loongson_spi_io_transfer_one_irq(struct =
-spi_device *spi, struct spi_t
->  	return priv->xfer_ret;
->  }
-> =20
-> +/**
-> + * loongson_spi_io_transfer_one_dma() - Execute one DMA-driven SPI trans=
-fer
-> + * @spi: SPI target device
-> + * @xfer: transfer to execute
-> + *
-> + * Enable EOT and error interrupts, then submit both DMA channels via
-> + * loongson_spi_dma_transfer(). The transfer is retried in interrupt mod=
-e on
-> + * configuration failure before the bus has started; runtime DMA errors =
-are
-> + * returned to SPI core without replay.
-> + *
-> + * Return: 0 on success, or a negative error code.
-> + */
-> +static int loongson_spi_io_transfer_one_dma(struct spi_device *spi, stru=
-ct spi_transfer *xfer)
-> +{
-[ ... ]
-> +	ret =3D loongson_spi_dma_transfer(priv, xfer, &bus_started);
-> +	if (!ret)
-> +		return 0;
-> +
-> +	if (bus_started) {
-> +		dev_err(&spi->dev, "DMA transfer failed: %d", ret);
-> +		return ret;
-> +	}
-> +
-> +	dev_dbg(&spi->dev, "DMA setup failed with %d, using interrupt mode", re=
-t);
-> +
-> +	return loongson_spi_io_transfer_one_irq(spi, xfer);
-> +}
-
-[Severity: Medium]
-When loongson_spi_dma_transfer() fails before bus_started, does falling back
-directly to loongson_spi_io_transfer_one_irq() corrupt xfer->rx_buf while
-xfer->rx_sg is still mapped for DMA?
-
-Before calling transfer_one(), spi_transfer_one_message() calls
-spi_dma_sync_for_device(), giving ownership of xfer->rx_sg to the DMA
-device.  If loongson_spi_io_transfer_one_irq() writes received data into
-xfer->rx_buf with the CPU and returns 0, spi_transfer_one_message() then
-calls spi_dma_sync_for_cpu() on the still-mapped xfer->rx_sg, which
-overwrites or invalidates the PIO-written data when bounce buffers or
-non-coherent caches are used.  Setting xfer->error |=3D
-SPI_TRANS_FAIL_NO_START and returning ret lets spi_transfer_one_message()
-unmap the scatterlists and retry via its fallback_pio path.
-
 > +
 >  /**
->   * loongson_spi_io_transfer_one() - Execute one SPI transfer
->   * @ctrl: SPI controller
->   * @spi: SPI target device
->   * @xfer: transfer to execute
->   *
-> - * Apply clock and mode state before running interrupt-driven FIFO batch=
-es.
-> + * Apply clock and mode state, then run the transfer via DMA or
-> + * interrupt-driven FIFO batches.
->   *
->   * Return: 0 on success, or a negative error code.
->   */
-> @@ -645,6 +951,9 @@ static int loongson_spi_io_transfer_one(struct spi_co=
-ntroller *ctrl, struct spi_
->  	if (ret)
->  		return ret;
+>   * dw_spi_g2_xfer_timeout_us - Timeout for clocking a number of bytes
+>   * @dws: Driver state
+> @@ -675,6 +681,15 @@ static int dw_spi_g2_reg_op(struct dw_spi_g2 *dws, c=
+onst struct spi_mem_op *op)
 > =20
-> +	if (ctrl->can_dma && ctrl->can_dma(ctrl, spi, xfer))
-> +		return loongson_spi_io_transfer_one_dma(spi, xfer);
-> +
->  	return loongson_spi_io_transfer_one_irq(spi, xfer);
->  }
-
-[Severity: Medium]
-What happens if dma_threshold (0644 in sysfs) changes between
-__spi_map_msg() and loongson_spi_io_transfer_one()?
-
-If dma_threshold is lowered after __spi_map_msg() decided not to map the
-transfer, ctrl->can_dma() returns true here with an unmapped scatterlist
-(xfer->rx_sg.sgl =3D=3D NULL, xfer->rx_sg.nents =3D=3D 0);
-loongson2_cmc_dma_prep_slave_sg() then allocates a 0-element desc->sg_req[]
-flexible array and loongson2_cmc_dma_start_transfer() reads
-desc->sg_req[0] out of bounds.  Conversely, if dma_threshold is raised after
-__spi_map_msg() mapped the transfer, this falls back to
-loongson_spi_io_transfer_one_irq() on a buffer synced for DMA_FROM_DEVICE.
-Checking xfer->tx_sg_mapped && xfer->rx_sg_mapped (or
-spi_xfer_is_dma_mapped()) avoids re-evaluating can_dma().
-
-[ ... ]
-> @@ -741,11 +1062,40 @@ static int loongson_spi_io_unprepare_message(struc=
-t spi_controller *ctrl,
->  	return 0;
->  }
+>  	dw_spi_g2_cs_assert(dws, dws->cs);
 > =20
-> +/**
-> + * loongson_spi_io_request_dma_chan() - Request an optional DMA channel
-> + * @dev: controller device
-> + * @name: DMA channel name, either "tx" or "rx"
-> + *
-> + * Absence of either channel is non-fatal and selects interrupt-only mod=
-e.
-> + * Probe deferral is preserved so the DMA provider can be probed later.
-> + *
-> + * Return: a DMA channel on success, NULL when unavailable, or an ERR_PTR
-> + * containing %-EPROBE_DEFER.
-> + */
-> +static struct dma_chan *loongson_spi_io_request_dma_chan(struct device *=
-dev,
-> +							 const char *name)
-> +{
-> +	struct dma_chan *chan =3D devm_dma_request_chan(dev, name);
-> +
-> +	if (IS_ERR(chan)) {
-> +		int ret =3D PTR_ERR(chan);
-> +
-> +		if (ret =3D=3D -EPROBE_DEFER)
-> +			return chan;
-> +		dev_info(dev, "%s DMA unavailable with %d, using interrupt mode", name=
-, ret);
-> +		return NULL;
-> +	}
-> +
-> +	return chan;
-> +}
-[ ... ]
-> @@ -794,6 +1146,29 @@ static int loongson_spi_io_probe(struct platform_de=
-vice *pdev)
->  							 LOONGSON_SPI_IO_CFG2_MAX_BRINT),
->  					U32_MAX);
-> =20
-> +	priv->dma_tx =3D loongson_spi_io_request_dma_chan(dev, "tx");
-> +	if (IS_ERR(priv->dma_tx))
-> +		return PTR_ERR(priv->dma_tx);
-> +
-> +	priv->dma_rx =3D loongson_spi_io_request_dma_chan(dev, "rx");
-> +	if (IS_ERR(priv->dma_rx))
-> +		return PTR_ERR(priv->dma_rx);
-> +
-> +	if (priv->dma_tx && priv->dma_rx) {
-> +		priv->use_dma =3D true;
-> +		/* Let SPI core provide and map dummy buffers for full-duplex DMA. */
-> +		host->flags |=3D SPI_CONTROLLER_MUST_RX | SPI_CONTROLLER_MUST_TX;
-> +		host->dma_tx =3D priv->dma_tx;
-> +		host->dma_rx =3D priv->dma_rx;
-> +		host->can_dma =3D loongson_spi_can_dma;
-> +		dev_info(dev, "DMA channels acquired");
-> +	} else if (priv->dma_tx || priv->dma_rx) {
-> +		return dev_err_probe(dev, -EINVAL,
-> +				     "Both 'tx' and 'rx' DMA channels are required");
-> +	} else {
-> +		dev_info(dev, "no DMA channels, using interrupt mode only");
+> +	/*
+> +	 * SPI-NAND: short settle after CS before ID/feature reads.
+> +	 * Check the current device (not a sticky controller flag).
+> +	 */
+> +	if (dw_spi_g2_spi_is_nand(dws->curr_spi)) {
+> +		(void)dw_spi_g2_readl(dws->regs, DW_SPI_G2_SR);
+> +		usleep_range(10, 20);
 > +	}
 
 [Severity: Medium]
-If one DMA channel is acquired and the second fails with a non-deferral
-error (for example when the shared DMA controller has only one free channel
-left), loongson_spi_io_request_dma_chan() logs "using interrupt mode" and
-returns NULL, but the else-if branch here then fails probe with -EINVAL.
-Should loongson_spi_io_probe() fall back to interrupt-only mode when only
-one channel is available, matching the comment on
-loongson_spi_io_request_dma_chan()?
+Does usleep_range() here actually delay SCLK after CS assertion on the bus?
+
+Before dw_spi_g2_cs_assert() writes BIT(cs) to DW_SPI_G2_SER, the controller
+is already enabled and all len bytes of the transfer have been pre-filled i=
+nto
+DW_SPI_G2_DR0:
+
+drivers/spi/spi-dw-g2-core.c:dw_spi_g2_reg_op() {
+	...
+	dw_spi_g2_target_enable(dws, dws->cs);
+	dw_spi_g2_enable(dws, true);
+
+	/* dw_spi_g2_is_reg_op() guarantees the whole stream fits the FIFO */
+	for (i =3D 0; i < len; i++)
+		dw_spi_g2_writel(dws->regs, DW_SPI_G2_DR0, buf[i]);
+
+	dw_spi_g2_cs_assert(dws, dws->cs);
+	...
+}
+
+In DWC_ssi hardware, writing SER while SSIENR is set and the TX FIFO is
+non-empty starts shifting out the queued frames immediately and deasserts CS
+as soon as the TX FIFO drains.  Sleeping after writing SER does not insert =
+any
+CS-to-SCLK setup time on the wire, and instead adds a 10-20 us CPU stall to
+every SPI-NAND register operation, including every status poll iteration in
+spi_mem_poll_status() and DATA_OUT feature writes.
+
+> @@ -1049,13 +1064,62 @@ static int dw_spi_g2_indirect_write(struct dw_spi=
+_g2 *dws,
+>  static bool dw_spi_g2_supports_mem_ops(struct spi_mem *mem,
+>  				       const struct spi_mem_op *op)
+>  {
+> +	bool op_is_dtr =3D
+> +		op->cmd.dtr || op->addr.dtr || op->dummy.dtr || op->data.dtr;
+> +
+> +	if (op_is_dtr) {
+> +		/*
+> +		 * DTR requires enhanced SPI modes (Dual/Quad/Octal).
+> +		 * Reject standard-width DTR since it has no practical use
+> +		 * and the hardware doesn't support it meaningfully.
+> +		 */
+> +		if (op->data.nbytes && op->data.buswidth =3D=3D 1)
+> +			return false;
+> +
+> +		/*
+> +		 * In DTR mode all phases must agree on DTR =E2=80=94 reject
+> +		 * mixed STR/DTR within a single operation.
+> +		 */
+> +		if (op->addr.nbytes && op->addr.dtr !=3D op->cmd.dtr)
+> +			return false;
+> +		if (op->data.nbytes && op->data.dtr !=3D op->cmd.dtr)
+> +			return false;
+> +		if (op->dummy.nbytes && op->dummy.dtr !=3D op->cmd.dtr)
+> +			return false;
+> +	}
+> +
+> +	/*
+> +	 * cmd_only / indirect_write stay FRF_STANDARD. Reject multi-wire
+> +	 * or DTR data-out and command-only so spi-mem falls back to 1-1-1.
+> +	 * Multi-wire reads use the enhanced RO path when get_tt() works.
+> +	 */
+> +	if (op->data.dir =3D=3D SPI_MEM_DATA_OUT ||
+> +	    op->data.dir =3D=3D SPI_MEM_NO_DATA) {
+> +		if (!dw_spi_g2_op_is_std_spi(op))
+> +			return false;
+> +	} else if (!dw_spi_g2_op_is_std_spi(op) &&
+> +		   dw_spi_g2_get_tt(op) < 0) {
+> +		return false;
+> +	}
+> +
+>  	return spi_mem_default_supports_op(mem, op);
+>  }
+
+[Severity: Medium]
+Does dw_spi_g2_supports_mem_ops() match the operations that the controller =
+and
+dw_spi_g2_indirect_read() actually support?
+
+There are three mismatches in this validation:
+
+1. In this commit, ctlr->mem_caps is not set until the later commit
+"spi: dw-g2: Add support for memory-mapped XIP" in this series, so
+spi_mem_default_supports_op() rejects all DTR operations.  Even once mem_ca=
+ps
+is wired up, requiring addr.dtr, dummy.dtr, and data.dtr to equal cmd.dtr
+rejects all 1S-xD-xD mixed STR/DTR operations (even though
+dw_spi_g2_indirect_read_setup() programs INST_DDR_EN and DDR_EN
+independently), while checking only op->data.buswidth =3D=3D 1 fails to rej=
+ect
+1-wire DTR command or address phases.
+
+2. Both dw_spi_g2_supports_mem_ops() and dw_spi_g2_op_is_std_spi() guard da=
+ta
+phase checks with op->data.nbytes instead of op->data.dir !=3D SPI_MEM_NO_D=
+ATA.
+When spi_mem_dirmap_create() checks a template with op->data.nbytes =3D=3D =
+0 (such
+as a 1S-1S-4S page read or program load template), dw_spi_g2_op_is_std_spi()
+returns true, misclassifying multi-wire templates as standard 1-1-1 SPI and
+accepting unsupported multi-wire SPI_MEM_DATA_OUT dirmap templates.
+
+3. For enhanced reads, checking only dw_spi_g2_get_tt(op) < 0 does not veri=
+fy
+that op->data.buswidth > 1 and matches any multi-wire command or address
+phase (since CTRLR0.FRF selects a single enhanced buswidth), that dummy cyc=
+les
+fit within DW_SPI_G2_SPI_CTRLR0_WAIT_CYCLES_MAX (31) before
+dw_spi_g2_indirect_read_setup() fails at runtime with -EINVAL, or that
+op->addr.nbytes <=3D 4 for the 32-bit address write to DW_SPI_G2_DR0.
+
+>  int dw_spi_g2_adjust_mem_op_size(struct spi_mem *mem, struct spi_mem_op =
+*op)
+>  {
+> +	struct dw_spi_g2 *dws =3D spi_controller_get_devdata(mem->spi->controll=
+er);
+> +	u32 limit =3D DW_G2_MAX_CHUNK;
+> +
+> +	/*
+> +	 * Reads must fit one CS assertion (RX FIFO depth). Hidden
+> +	 * driver-side chunking would toggle CS and break SPI-NAND
+> +	 * continuous reads; let spi-mem / spinand advance the address.
+> +	 */
+> +	if (op->data.dir =3D=3D SPI_MEM_DATA_IN && dws->fifo_len)
+> +		limit =3D min(limit, dws->fifo_len);
+
+[Severity: Medium]
+Doesn't clamping SPI_MEM_DATA_IN reads to dws->fifo_len (one CS assertion p=
+er
+256-byte FIFO) still break SPI-NAND continuous reads?
+
+A SPI-NAND continuous read requires reading across multiple pages under a
+single uninterrupted CS assertion because deasserting CS terminates continu=
+ous
+read mode on the flash chip.  When a read is clamped to dws->fifo_len and r=
+eturns
+after 256 bytes, spinand_read_from_cache_op() sees remaining bytes with
+req->continuous set, treats the controller as broken, sets
+spinand->cont_read_possible =3D false, and returns -EAGAIN:
+
+drivers/mtd/nand/spi/core.c:spinand_read_from_cache_op() {
+	...
+		if (nbytes && req->continuous) {
+			spinand->cont_read_possible =3D false;
+			return -EAGAIN;
+		}
+	...
+}
+
+If the controller must deassert CS after every dws->fifo_len bytes in FIFO
+mode, should ctlr->mem_caps set .no_cs_assertion =3D true so SPI-NAND does =
+not
+attempt continuous reads in the first place?
+
+> +
+>  	if (op->data.nbytes)
+> -		op->data.nbytes =3D min_t(u32, op->data.nbytes, DW_G2_MAX_CHUNK);
+> +		op->data.nbytes =3D min_t(u32, op->data.nbytes, limit);
+
+[Severity: High]
+Does clamping op->data.nbytes to dws->fifo_len here misroute standard 1-1-1
+reads into dw_spi_g2_indirect_read()?
+
+For a 1-1-1 read larger than dws->fifo_len, dw_spi_g2_adjust_mem_op_size()
+clamps op->data.nbytes to dws->fifo_len (for example, 256 bytes) without
+subtracting op->cmd.nbytes + op->addr.nbytes + op->dummy.nbytes or bounding=
+ by
+DW_SPI_G2_REG_OP_BUF_SIZE.  When dw_spi_g2_exec_mem_op() then checks
+dw_spi_g2_is_reg_op():
+
+drivers/spi/spi-dw-g2-core.c:dw_spi_g2_is_reg_op() {
+	u32 total =3D op->cmd.nbytes + op->addr.nbytes +
+		    op->dummy.nbytes + op->data.nbytes;
+	u32 limit =3D min_t(u32, dws->fifo_len, DW_SPI_G2_REG_OP_BUF_SIZE);
+
+	return dw_spi_g2_op_is_std_spi(op) &&
+	       op->data.nbytes > 0 && total <=3D limit;
+}
+
+total is 256 + cmd + addr + dummy, which exceeds limit, so
+dw_spi_g2_is_reg_op() returns false and dw_spi_g2_exec_mem_op() falls throu=
+gh
+to dw_spi_g2_indirect_read().  However, dw_spi_g2_indirect_read_setup()
+programs TMOD_RO with DW_SPI_G2_FRF_STANDARD for 1-1-1 operations; in stand=
+ard
+SPI mode the DWC_ssi hardware ignores SPI_CTRLR0 instruction/address/wait-c=
+ycle
+framing, truncates the 32-bit address write to DW_SPI_G2_DR0 to 8 bits, and
+clocks in receive bytes in TMOD_RO without transmitting the command, addres=
+s,
+or dummy phases on MOSI.
+
+For standard 1-1-1 reads (dw_spi_g2_op_is_std_spi(op)), should limit in
+dw_spi_g2_adjust_mem_op_size() be capped at
+min(dws->fifo_len, DW_SPI_G2_REG_OP_BUF_SIZE) - (op->cmd.nbytes +
+op->addr.nbytes + op->dummy.nbytes)?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796005812.gi=
-t.zhoubinbin@loongson.cn?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1795683279.gi=
+t.prakriti@synopsys.com?part=3D4
