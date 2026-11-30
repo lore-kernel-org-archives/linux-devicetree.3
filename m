@@ -1,102 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035865;
-	b=EtPsVvIVdIpspXqKIVl+BPsCuvqyojPfkUjNSh3KekUdHkBjpRTdrviyKA3BuBu0jn/7
-	 EFbEYj8tZwM1jxrhePc1lsz+cHL7HnGjtDmVMTZWK6QI5LudJ/gK45a64ojG9uHnG1v7B
-	 NrAaQlQdRgFA8QjCocpFqgBGWquDwX7f7OAnCozpBm2xAsqPjtHvve0ZzvN5frgO8xEmB
-	 9BDWJ8hkFlX8dJlhqg5lcCHWdw8Gd6bkA5jM1qiyl/arq//cCR5KWKI4jwEv3dVy9JZNp
-	 BpHsLUKfHbj50/xWjSFwZEy1QRujknRMIJgDwh44aHcgcK9Q3sLOoz6C7OWSJ1MaQhQ==
+	t=1796035951;
+	b=SeB7ZD0U0hU9d745sU0mfT9V8KRG3qsXT9oF25V1aBJ7imWDPTh8u+g9Qt/edxpQA4af
+	 a9bOGNnwcgDSCbm+zv8ztWuroNxNA2VyFonQSmqAuwufCJlp4wk/gyk5YYHGTL88JINgm
+	 9pEkseITnH70aKqRhJ3zB/04FKMBXtI+w8ZYyLPBw8Xz/aiT/W5gtVBN1kg1HRuzL4Tx6
+	 ph2fUH1O7iR7sHPcfYXEyT+Y7f2otSLkRqj0TC8AEV/pEmePCxT28Gd0Jf6kt5vD+L2O3
+	 yO1euaN6guJEKlcYIrO4GkWRtXWcVeHHgh5L6JKj0SPWgJ5d+sN/Li3b4n6BBajWWRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035865;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=5dnZJ9XWuR4I/QQHBrmwZspDanfZVvJVYIbyIjI3FRE=;
-	b=Q6nusv04/wtzG9hLw61eMM+xbWubX28lxACGL/aZWVogOWM+0ZMHk26L0Py4E2p5OQH8
-	 mHoGJxOsVhWQLs3a0R7+gFbDFLSVu8j6fdxsaAMcN2DMnXNn9kh/FMYMnSYtKYIHar96w
-	 L5qAoMw6MejFEbOekmKYPabcTzD4dGZwM1C8wCi3FsEggXabhWKKNnWBPWSRPUN3V321O
-	 pZus6j+x5an1Ns91JajeU0LitLuqhIhoKx4a/dy2NAPmPCMT/r78ur+gP7D7N9ybts4b+
-	 bmDYCu69MX4IAUrEecCun3V33EQBlTFy22nfc8RpEQhJRRqmTSC6RiI7fVsK65ZckOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035951;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ligrsKgNxg+W2ErTF6AI6YTjtI+CRwBWWo0C8ucXxi0=;
+	b=4tpunm57wnYH5ak0agtAmEHeIc+3MIo0U8sxsMXfrhvSIxCwlCUjpaqjjiMC3CwW7M0P
+	 eMlqW/vDOaz6WbbQEu9TAVJPWMmTwBKcrq7Mqaj+2n5R1GD0aAZbRZkJpRvqU2w0+u31V
+	 81SyVKOsQdi5/k2ALvGTfzT7wQBz0SmI7r2dUz3Ctxa16NYTvqKNiCkPQHMd9rjStPvsd
+	 1g+mD74mh/pBKNi/r7YaX4KYyuIgAI8NqU1AUCqxxTke/ZfE4q4DR69j/rnTGCSJa7M8V
+	 07VqpkMIb84DEB9c5H0Bgdte4jZL8gYdFrdMBAdt9q7s2xVA7uVtjW1l18D9xn+sHwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=emORc1Hj;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsCKm3LW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ACA2606A325
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 10:51:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ACA2606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 775CD606A31C;
+	Mon, 30 Nov 2026 10:52:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=emORc1Hj
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c4d581da0aaso1383440366b.2
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 02:51:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796035863; x=1796640663; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5dnZJ9XWuR4I/QQHBrmwZspDanfZVvJVYIbyIjI3FRE=;
-        b=emORc1Hj96HY1p+uEsuO+P1y0Yzzly/qU7Bon8tHTDWVncgwhr+fdw5zI0+VJoecYm
-         HaI6Abr29MfbJgzKXjd8icI6RXM68CERYG5u+mJ/nqNifWachfbrCqQfH28SkitlTOXK
-         JjgfaHRgD6O+n/cKDXu17do03Lwoyg7iJta26p5HPhe/dV+IXLG5rsiHkQwjfa/jOkK/
-         7/VBgxY+1SHASHitdA85DuuhobyYODCPtrcPvDrqImbc7ao8wp4ISgI0CMDM5+j0dTrV
-         /ox0EbqbEw9aYcIbUOgtNcnbbnSbKyr2qrnGDCoCOlHABOAnK558oRYk56JjAvOs8ujz
-         Pv3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796035863; x=1796640663;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5dnZJ9XWuR4I/QQHBrmwZspDanfZVvJVYIbyIjI3FRE=;
-        b=fpn6S7noZLNNEn7/kfhSj/ZXmGqM3Pd3Z5VzYYHXKIrvlIjXnn28weNwlAx/8zrkJ2
-         m+d7VqyI9GzBWs+Xah0XQZlCMeUCIXAeFPAdO7bRR4Q8bCBxEcYxM1UHOL9wd2a/ay/y
-         qh00JoDfs1VDhiVTpUyQGWaJut3eyXeAJu3Ij8hNkyJZRYTllrYraZXX6jmNmtvU0R8i
-         hCQe4Z0toLh7lcELjuLPb94GeJhlVvUIIgYHmWXDzr8EKRAYdicBBvDq8sjG9h0YTL6F
-         etxrcxZzLWjTFh0j5zZd421lNzp9Je8XoXoMS08ICLa7hjQzppuJ207kRGQHwwzBhylq
-         mOlQ==
-X-Forwarded-Encrypted: i=1; AL+hErH2UCApmqmgHns3tbPZqXcRF4CcqNxHEFnPXSyPu6rSKQKvy8ON2wh096Sd86DppakSWhuzRDBeD0QQ@vger.kernel.org
-X-Gm-Message-State: APuU4Z+44rBASBs3UKftLFJmPn5d+4C1hj7AB8V2SvdrZdVA1fr+9NoN
-	enPNK4hz5KQ9Woa66ooYtI9iQxnpbvNZ7wV3ki5E2AQ2GAu1S/qcR224H/xkys9RhRY=
-X-Gm-Gg: AZFdTZeXumdJd77IGdpn20p6JWco8FcpG963CsDjKc+eT97G5WzJf3OrvroxdFhmhOY
-	Mk/OC/T7X37owE2Gbt1BLv/V+aPLPHwoSdGvXDQk5sbSxoxneHQ4q856e6CjmWooc2G9lYKDZ8b
-	pFC37Du96pEh7VvBpf8gYbLqJHgf8LYNyqAYWfC0dMd8HZD2OO1j6MymTHZYWGV81s1IFYjkgtp
-	Asd6m7gMS5/8eh3d5mRszkY9tfKR6oa1cxs6IsFJYSqsz7Bg61VAbMpk5vgV1FVxTbUkUEaiXPD
-	Q4lDg58rDOWc7ofpbBd2O5FW+kIITV0wgkzwlZ5aeJ7EHrI+Uehl+JVMrWhdZF65xAh99pPSyST
-	1QRuCb1/Os+ZGJG1oJWSbMJAF2tOkHd2QMgAmTNNCRw+aO5ypQUPKpySRRg7SqVWPI/x+kZ7wuo
-	SaM5sDOKieEZFHfPkeP2eyY4JQBYEvUyIX6kWy+5fV3EkSHYUFNUGKRIZ1QcqoylrwDyZuV28G6
-	brsUEpsy7Xk4clcwqtQZKhfmzTeMs5lzVg6glZ1f2JqB95MxZfKQ1K0IlB8AtM1QEvtjLAUQm4T
-	GafInLFoZooRas/Gnc45C3KVk7iKWIERAJBykzzltfY8nHBR
-X-Received: by 2002:a17:907:3c92:b0:c50:51e1:c141 with SMTP id a640c23a62f3a-c513a4aea6fmr2718248466b.2.1796035862686;
-        Mon, 30 Nov 2026 02:51:02 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b01e242sm1110794166b.82.2026.11.30.02.51.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:51:02 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Jian Hu <jian.hu@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Stephen Boyd
- <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman
- <khilman@baylibre.com>, Martin Blumenstingl
- <martin.blumenstingl@googlemail.com>, Jerome Brunet
- <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org
-Subject: Re: [PATCH RFC RFT v2 2/3] clk: divider: add
- CLK_DIVIDER_INVALID_ZERO flag
-In-Reply-To: <179390104085.2573818.16461908615505096359.b4-review@b4>
-References: <20261029-meson_refactor_n-v2-0-ff4ac74e527b@amlogic.com>
- <20261029-meson_refactor_n-v2-2-ff4ac74e527b@amlogic.com>
- <179390104085.2573818.16461908615505096359.b4-review@b4>
-Date: Mon, 30 Nov 2026 11:51:01 +0100
-Message-ID: <1jjylusicq.fsf@starbuckisacylon.baylibre.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsCKm3LW
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9990E1F00897;
+	Mon, 30 Nov 2026 10:52:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796035951;
+	bh=ligrsKgNxg+W2ErTF6AI6YTjtI+CRwBWWo0C8ucXxi0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DsCKm3LWVGfggVLIhjeAeYEU5xO3XpVWprtMUC92k48KzbNn+r3N5aglEjrwGT839
+	 sB7U6tBKrMixIkpmXODFGLeDIhlua8VPB0mLqoaXtNH3Kt4SQkI7KcdDW68QZkww3p
+	 Yy4htCnxBogjBqzPMcFn2ROTHfRWtzP+INTVc128R5ZkkDlLB19u/jxvbnq8PNULEo
+	 pGsNqfALxHxinQdCeNA8tGtjv5Bqj0x1LXwbWoMvTT9YVICtu/xMm9yoiVpjd1mCMV
+	 2/X7xtvxIEAgAC51+KH4UZRvWoPXzit/DEG0zXLBmsxatwK1IQR0cQvXyIMOxW/uCp
+	 8juNC758f0g0Q==
+Date: Mon, 30 Nov 2026 11:52:28 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Changhuang Liang <changhuang.liang@starfivetech.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-pwm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, Hal Feng <hal.feng@starfivetech.com>
+Subject: Re: [PATCH v1 1/2] dt-bindings: pwm: opencores: Add
+ starfive,jhb100-pwm
+Message-ID: <aw1VPSldR06tJRZL@monoceros>
+References: <20261019110855.52420-1-changhuang.liang@starfivetech.com>
+ <20261019110855.52420-2-changhuang.liang@starfivetech.com>
+ <aw1RZa1FClc26M3j@monoceros>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,91 +60,77 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="cdxf4ccjz3hmum4y"
+Content-Disposition: inline
+In-Reply-To: <aw1RZa1FClc26M3j@monoceros>
 
-On jeu. 05 nov. 2026 at 18:50, Jerome Brunet <jbrunet@baylibre.com> wrote:
 
->> When a divider register reads zero, divider_recalc_rate() currently
->> emits a warning (unless CLK_DIVIDER_ALLOW_ZERO is set) and returns
->> the parent rate.
->> 
->> This behaviour assumes a zero divisor acts as a pass-through, which
->> does not apply to all hardware. Some dividers, for example PLL
->> pre-dividers on Amlogic SoCs, come out of reset with a zero value
->> that does not produce a usable clock. Returning the parent rate
->> hides this fault behind an incorrect, plausible value.
->> 
->> CLK_DIVIDER_ALLOW_ZERO only suppresses the warning while still
->> reporting the parent rate, so it cannot represent this hardware
->> behaviour.
->> 
->> Add CLK_DIVIDER_INVALID_ZERO for dividers where a zero divisor value
->> is invalid. When this flag is set, recalc_rate() returns 0, making
->> the faulty state visible to the clock framework rather than hiding it
->> as a pass-through.
->> 
->> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
->> ---
->>  drivers/clk/clk-divider.c    | 3 +++
->>  include/linux/clk-provider.h | 6 ++++++
->>  2 files changed, 9 insertions(+)
->>
->> diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
->> index f68216c65d3d..6c1523d22477 100644
->> --- a/drivers/clk/clk-divider.c
->> +++ b/drivers/clk/clk-divider.c
->> @@ -143,6 +143,9 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, unsigned long parent_rate,
->>  
->>  	div = _get_div(table, val, flags, width);
->>  	if (!div) {
->> +		if (flags & CLK_DIVIDER_INVALID_ZERO)
->> +			return 0;
->
-> While I think CLK_DIVIDER_INVALID_ZERO really makes sense for a writeable divider
-> only, to gracefully handle a reset value at zero that we would later correct,
-> we should still handle all paths correctly. This include a RO divider and its
-> determine rate path. I'll try to send something for this soon.
+--cdxf4ccjz3hmum4y
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 1/2] dt-bindings: pwm: opencores: Add
+ starfive,jhb100-pwm
+MIME-Version: 1.0
 
-Hi Jian,
+On Mon, Nov 30, 2026 at 11:42:42AM +0100, Uwe Kleine-K=F6nig wrote:
+> On Mon, Oct 19, 2026 at 04:08:54AM -0700, Changhuang Liang wrote:
+> > Add a new compatible string "starfive,jhb100-pwm" for the PWM
+> > controller found on the StarFive JHB100 SoC.
+> >=20
+> > The StarFive JHB100 PWM is based on the OpenCores PWM v1 controller
+> > but with a modification: the polarity has been changed from inverted
+> > to normal. The generic opencores,pwm-v1 hardware only supports
+> > inverted polarity, so the JHB100 variant cannot reuse the
+> > "opencores,pwm-v1" fallback and must be described with a standalone
+> > compatible string.
+> >=20
+> > Signed-off-by: Changhuang Liang <changhuang.liang@starfivetech.com>
+> > ---
+> >  .../devicetree/bindings/pwm/opencores,pwm.yaml       | 12 +++++++-----
+> >  1 file changed, 7 insertions(+), 5 deletions(-)
+> >=20
+> > diff --git a/Documentation/devicetree/bindings/pwm/opencores,pwm.yaml b=
+/Documentation/devicetree/bindings/pwm/opencores,pwm.yaml
+> > index b15468f97b59..a7798310d350 100644
+>=20
+> I tried to `git am` this patch series, but it fails to apply and git
+> wails:
+>=20
+> 	error: sha1 information is lacking or useless (Documentation/devicetree/=
+bindings/pwm/opencores,pwm.yaml).
+>=20
+> Indeed I don't have b15468f97b59 in my linux.git.
+>=20
+> Please use a known tree as base for your changes and ideally use the
+> --base option for format-patch to document that.
 
-After looking at it, I think you should keep divider_recalc_rate() as
-sent here.
+Ah, I missed
 
-For the RO divider, return -EINVAL in divider_ro_determine_rate() after
-_get_div() since it is now a possible expected value.
+	This series depends on series:
+	https://lore.kernel.org/all/20261014110429.52762-1-hal.feng@starfivetech.c=
+om/
 
-The documentation could read like this:
+in the cover letter. So that's fine (though using --base would still be
+awesome).
 
-CLK_DIVIDER_INVALID_ZERO - A decoded divisor of zero indicates no usable
-output. recalc_rate() returns 0 instead of the parent rate.
+Best regards
+Uwe
 
->
->> +
->>  		WARN(!(flags & CLK_DIVIDER_ALLOW_ZERO),
->>  			"%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
->>  			clk_hw_get_name(hw));
->> diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
->> index dc8e161f9c2c..fe2dbbba49e3 100644
->> --- a/include/linux/clk-provider.h
->> +++ b/include/linux/clk-provider.h
->> @@ -744,6 +744,11 @@ struct clk_div_table {
->>   *	big endian.
->>   * CLK_DIVIDER_EVEN_INTEGERS - clock divisor is 2, 4, 6, 8, 10, etc.
->>   *	Formula is 2 * (value read from hardware + 1).
->> + * CLK_DIVIDER_INVALID_ZERO - a zero value read from the register is not a
->> + *	divide by one / bypass but an invalid setting which does not produce
->> + *	a usable clock.  recalc_rate() returns 0 so that the broken state is
->> + *	reported to the framework instead of the parent rate, without
->> + *	triggering the CLK_DIVIDER_ALLOW_ZERO warning.
->
->
->  CLK_DIVIDER_INVALID_ZERO - a zero divisor is an invalid setting with no
->  	usable output. recalc_rate() returns 0 instead of the parent rate.
-> 	Takes precedence over CLK_DIVIDER_ALLOW_ZERO.
->
-> -- 
-> Jerome
->
+--cdxf4ccjz3hmum4y
+Content-Type: application/pgp-signature; name="signature.asc"
 
--- 
-Jerome
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNVWoACgkQj4D7WH0S
+/k6InwgAqht1LODEa81teQ9QsTPe9skN+25RFaGmc52+MgnT2wWxNwiyIrYgsOYp
+DghWYbrJ5ijOJVPOQ70MTQTVscnNeprB3hSSZ8GnquMiyzzS0qgoI6ckpmGgEy0c
+f5ny1NqZIJkgxh7M7aBjOsSpZOvB1ScVqK2Lx7PJcnFsL3tDVHltTV/SoUSOzIZ4
+ylujwXStEu74GgXjzKAbXglfTraivhf9/XwQ2e+F7S0f/QIkcbrPYU2G8Fu4TIQ4
+MIvBmdISREmiUrsavs4k1KuHGYNPyJ3tfjNwG+wy9VA+sopT3s397durU5jyX56G
+ZEYgWz2GNdfwII9FQKOuStfNPJNa8g==
+=2x62
+-----END PGP SIGNATURE-----
+
+--cdxf4ccjz3hmum4y--
