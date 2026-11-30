@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.38
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796007778;
-	b=tH2pqgOCZUO8jIbQBVoeyZB+cA6qc2nRMyvdbgb/LIeV8hPPik3HbEBevuW1vpUdI4E/
-	 84+xgRE94T51i5xf6gmFkEnjKbYP6srW7D3yaEfnagERo30icCkduoXAou0QeYb9e0AJu
-	 HYddilh9LLhq07PaIdsKt/oWsOFSJ/fz1k6F61zkmiB59QnHr8TG9T56RdMiLAkgObehQ
-	 uxQJfhUYeaywdxP5ewe4qf5aZLuODWT6a6dX0/v0YSdVXycAu0VkFNFWfvTSsaKdIlhaN
-	 OzFphrSuN7zefrEuIwixDFUIdR/OYDLCBCvPss9fZpftkPcN8GoZ116LMOGgfmYRkkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007778;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=k+A4xUUbg3seSqweVnIywZtp47APMptVpp+ei/iQ7Rs=;
-	b=IabhltLQfmdULL6qPBf/xqJbz7JbhAsvRAW1zimijKBEOva1LyoHtsX7o891XzpJcPg7
-	 wO5YYq5eKOvPYoaO/+DSMN1hdkZPLmAza00tRpcrxUx/+f/K4HGhVf/66V1h91dRXlLws
-	 OW0W4AahTUnRajfY6bHHz2fY/ZsDfWOPDa/BcKbyd7TxVQtI0NBZOfZyPMcPJCICNZBkW
-	 ZJEnz/7PksJiRQwvFUrtizx1rM8miEcLNVBNxMeIbdy+yOh2pIZJYAwloOwhQgXtFoMJT
-	 ks1MNXaxqUt0hEwxEgFOXlJsnVBHQECRJA1lAP0mPGl90D7ThQPHhhf/2jnIYK1DzmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=QbrCUYjR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.38
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013038.outbound.protection.outlook.com [52.101.83.38])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796007819;
+	b=n8ojSKyvfkXRbTcKoJXX/p5L1EBmL6D6wxT0scCw/V8neLGZmI05+fPehOaAo7m39Mtn
+	 L/0iALvmXztt0Y7YEwLlnoBPdUQhnSWehtlgSmyP+iKCEYm6LNPwQ6bLzP3/xti6BU71O
+	 iAam3ZiZfga5i/2ayISaiIgSF7akWjCDHtSindkzyXWszTbZ8RB+khrkOUgXU4w/GNWbe
+	 gYmeP7/kWsCBtDi67voz+11Kponb3kcui1ZqwUctat2HIXYKgcbiPFmst8gYELCC+7ytz
+	 LMg4cExb+mQI4UpbfxzEomC8ls/MxXTaMnQlgcHP9VY2FUEyHUkc2XNF9ULczStzQwQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007819;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=cS/TsGKKfWepsaEigURfbM9Kje20nQbEShUAGyvOfug=;
+	b=vZj107hHqxA3fBBxeBhumlcfZG2vnzNIkZpL8TW2ixk7ijKYoF5HEZBV4BfVhM7J/ztS
+	 YW5oT0hKS80w9+h8Q34sea2cEd2raUvqA1tiAM2dzj8mFRdB1RDWY3yGNLeCiz3pP2Egt
+	 19Zpc4e2Qd6PVQEUjpYXu4aIrLY/I1t+MsAljoM1Jm2A8JzN3p1qUmqwWzHbN5mfTnAeG
+	 0NvtDz/OYDr/KGfn1lbkeoMue+3l+qL7y8wfw5aXFkEzPeJ/JfJQOXduwrIEVxiQcRkiB
+	 ei5P6VBg6RzbO6Sw1psbZ22SvQTdDHGanWMbN0CJuEWBB328/TlxTPcLFsmk/mgekJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVXC104n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C5FE606A325
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 03:02:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C5FE606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FB5606A332
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 03:03:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=QbrCUYjR
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bJT7KJ5xAwIPL+692A4VV2om6SmcHakRr5DxvSUpqrt2RoJtqL9PZ3RC+iG+NkxGPexodZbHcvgcOOBDwHaWSYJ8Zc7dyvIUVwddWhBhkX1XXmk+P9yKOT82vTrKvQs5+GAVHaLJhD1Eo1MHvll7jixNGRQ0fW0Y4H9hfnKf/4qkxrY7BSgh+04QqtESO+3rfxiIEI8Mz2vLpfwfEZifZIznlRa4BsFC1euDI+W+uUYeoWa6mAhrYlPq7ZciwnBTInhoAsxnQegH0dZfG6dCZGw9vxDR9MVoPpZyMLHh/aZ0OaRy8KeSr9Z2h679n/A9jEx8yQdoCbu+3tT/lhuogw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=k+A4xUUbg3seSqweVnIywZtp47APMptVpp+ei/iQ7Rs=;
- b=te91CjvfLH/6qrNg0NrhuJHr/iL+CFYrF18ANiJ6GJooYA/ojGqcyaFBNDtLcovRvLPMxQ2l3VxsSvvqJPspPF7fAYVSvjz11PNchOiZOml7Yod3UIDZ1WMw2205JIpyfM5pvYm8E5H4VN8okbWZ6uZGfzvimzApS2O1QwPxcxAM8suBk+GYBC15aLfhSo2/YDDiWtYwYCO09xKap+w0i0LWCnFa1ml773UMcRZZi0GPKZ/zMxTRXgP4J3GXXTC+gr6Xki42Zt3EugaodJAeovKmq1lMfmGfWgxEMPeFIG8hRpXVPa13hyzfai48TS1NqBqcuC/Tx1YN8V2XtbSZVg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=k+A4xUUbg3seSqweVnIywZtp47APMptVpp+ei/iQ7Rs=;
- b=QbrCUYjRr7FQOfmsf8bK02vTNPnM/cHktww8Y9yNztalqa+M+X02BDjx1gDIzwF0sy0PsssEVJjqTaJSI/IgonawaCG4BL2xgyrs0Qt9b0Tf49QbVKyCHINlEX0WCiScwAK/Lp5yQ+pwflNoGsFWLy36odQ+kxQ7j7T6rPJ7YAjowO7KSZbclHwaj8LvKXr64lkNRoo/FlD+06jQxvoGbzIbIEx4KZxs3wA/sLaxhhwD7VQGPjNtr+ibdaXsdrwACoNJ15xqQwT8+UJGwwvo6oKYNpaDBCzkzdgEZQ6u46xhGkUD9qWA9Jn2G6uA1Gk52Ek8dkqyGHhMqA8EB6UpgA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MRWPR04MB12117.eurprd04.prod.outlook.com (2603:10a6:501:97::14)
- by AM8PR04MB8034.eurprd04.prod.outlook.com (2603:10a6:20b:249::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 03:02:53 +0000
-Received: from MRWPR04MB12117.eurprd04.prod.outlook.com
- ([fe80::9a10:5b39:708:7f43]) by MRWPR04MB12117.eurprd04.prod.outlook.com
- ([fe80::9a10:5b39:708:7f43%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 03:02:47 +0000
-Message-ID: <b407654c-5fd9-4fa0-b6a6-2151646e2335@oss.nxp.com>
-Date: Mon, 30 Nov 2026 11:02:21 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] arm64: dts: imx93-11x11-frdm: fix ethernet PHY reset
- GPIOs
-To: Daniel Baluta <daniel.baluta@nxp.com>, Frank.Li@nxp.com
-Cc: conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
- s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com,
- francesco@valla.it, f.pflug@pengutronix.de, devicetree@vger.kernel.org,
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- Steven Yang <steven.yang@nxp.com>
-References: <20261127111508.2091413-1-daniel.baluta@nxp.com>
-Content-Language: en-US
-From: Joseph Guo <qijian.guo@oss.nxp.com>
-In-Reply-To: <20261127111508.2091413-1-daniel.baluta@nxp.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SI2PR01CA0052.apcprd01.prod.exchangelabs.com
- (2603:1096:4:193::11) To MRWPR04MB12117.eurprd04.prod.outlook.com
- (2603:10a6:501:97::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVXC104n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B38111F0089B;
+	Mon, 30 Nov 2026 03:03:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796007818;
+	bh=cS/TsGKKfWepsaEigURfbM9Kje20nQbEShUAGyvOfug=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fVXC104nPf4k7w8ZROxyfNEa2fiI0s9nyPmBN6YjX1XM6KY66GSyTcv2pPYltfr9L
+	 FNSJ8x5R5vYwXOTmLt3/OlsgG4dmodLA81SH4grHMV7dIlHOBYf4y6fgmNjD6M1iZG
+	 xIrNFRXrNufudnJkxBa2vQvJnZdZ/UdzGeacT3zKgPRMiHWoiWfqy8wjzfqdWVmrKi
+	 +g2uZdTFtdziaTo2dTn7re76KOs53eKhUajIuGiLsYsf9UOzQxixgMnY3JvBcY0CMW
+	 Q8+zXbx+yoxxC9DojBFaFfZhq9NL4Mh/WxFtyyLi91Mu44iqgDvS/4WpxJ7vqkfkBL
+	 wdZGDx+r2WoDg==
+Message-ID: <sashiko-outbox-240282@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/5] spi: dw-g2: Add support for indirect read and
+ write for spi-mem transfers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Prakriti Sharma" <Prakriti.Sharma@synopsys.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <ce428fca677733983f1581b0afaf6a73c2b335ea.1795683279.git.prakriti@synopsys.com>
+References: <cover.1795683279.git.prakriti@synopsys.com>
+ <ce428fca677733983f1581b0afaf6a73c2b335ea.1795683279.git.prakriti@synopsys.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 03:03:38 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,135 +60,218 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MRWPR04MB12117:EE_|AM8PR04MB8034:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0f57c46d-86aa-4569-de07-08df4e8e6989
-X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|19092799006|366016|1800799024|23010399003|11063799006|261009223027099003|22082099003|18002099003|3023799007|10067099003|56012099006|261026121527099003|261102123227099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	5l+LggSA7YOKq8UUI5c65NeYSZYKgeGW+5pDafDOQirO+WJD1UrwSZyZyZqJRRova3yrnXz8UE9WlEYGbReksptL5qoVXd1xyoE1hnsWlo5JVh/z3gmgIPiaB5hMfw2WOHlqSWk/bnKxWyqpthdbkSGH9X2WPfw3v/lycc61uLHFxENPtsPXA+d7Ff/zJMIDK+s1S4c5WK5wioxbMUH3QERKy/gozP+77BQHZF9TGg4xwbeOl6VYLqvLWE1sL8ch+d14MGQCYkemJdweONexr0y/Y9VUPV7zbVNiT+2P6UQstaOwsRr5WmiIlupioUOpN4XoiSe+U0RugOS7dEfcpbaOWWp0JV0BkZdIjGRgC0TgiNVug0K/w1jmhJI2MncXqftP7l7Yfo98KIJ4PCVSaeW0BGzjFYKfS6DHH7KV6652sxv3zhs1KwTqb0noWpzvPkVL7yEaaTi1Nnq8/9WbdiwFbPdDVbhQvKqk9fqIvVFMAxrkNPPen3D0zhcktQ4ah1fOrz8RK0zKgzoSh8jzO8//RX7WoDlFYxDJIQM/ItbN0gglpckbo88Wvsi1fqd5E++sbTTFxc5hErff5joJJc3A6F1VkQIfUl6OwmLq+6VkJnxUXG9lKDHhKfEDy5H3
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MRWPR04MB12117.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(19092799006)(366016)(1800799024)(23010399003)(11063799006)(261009223027099003)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?QmoxTTJ4QzB3RHhTSFQ4UjAwYVZQcndyYXAveUFET29yQ0RNdmJHL0dpQ2tY?=
- =?utf-8?B?THBSeW9NZk82S0h3YkcyWDhrVjZpRTRIRml5eDZWMWVqMy8xZHNSZkdKQzQy?=
- =?utf-8?B?eXRvL2ZKR3hGUmhVajcwYTlkaktmZS9EbG11YjJQWFRqNXdLaDIxQmthK0VG?=
- =?utf-8?B?eXhKMmt5MHdQNFdCSTFMaWR6UU5CUFJlaHZQWE1xRzBURm5yRzc0OTU2K1Za?=
- =?utf-8?B?S2gvcUxNTENramxUNmFBZGVoaGIvQWh1NWIyUmVJYmNpb2hrbHBFcHU5WVZy?=
- =?utf-8?B?ZXNzY2NYd2laRDFPZ0VXZVBQZEREK3IzbWhqd2h2TjZJblNVSEJVRG1CNHhO?=
- =?utf-8?B?RXZneXg2SEQ0ZHBDUTdnU0J6Unh3K3JDWG1GYXlKRkNWb1NTN1ZjRzFsNmFp?=
- =?utf-8?B?bnEzdFZtYUlRK3pkMzFYZldzVGQ1MjFYTWNmblVhanBaUlRNOHlCVjUvNCtJ?=
- =?utf-8?B?QWxkbThQVVh5dTRkSkxsU2tMVUZqYnB1L0YvRVFyYU9zbExLSUI5LzdhZlVI?=
- =?utf-8?B?TEQzNEsya2JHdHFUcEh3bVR5V2RCalFnbUUvK0tNMldBMkFUT2NrdW9BSlF6?=
- =?utf-8?B?aVVKT1d4Mk5oeFFLa1puVzJIdURuL0t1TXV0TXFqWitUVlA5b0dDQ3NtazQ2?=
- =?utf-8?B?bUR1alBJN2dmekFoN3k3MlpDTHdwY09XanQvdmU5SVFENUtVZVZHR0YrV0g1?=
- =?utf-8?B?TnQyM3pjN2o4R1ZnNnV1ZFhaSmNUazZNMkFLeFpaRUdJc1ZPSXlJTTVvUFJk?=
- =?utf-8?B?c2cvZUkrajh0b0Q3cTNOMDhmNzhPblljbDBpcjZZcC9TMW5nYzhhY3BqUXZm?=
- =?utf-8?B?SmNFWG5OaU1COVBZa29uYjNiK1dabjJMOGpYZEZ4STZETE1VWGVGRUVBa2py?=
- =?utf-8?B?T0tnZTZuVUpCSVZRR1JGbmhnQ000YTN0RlhRRlRBMnVTZWtKMW1QODhHOVNK?=
- =?utf-8?B?WDkzMnJKK1hGVFFpNkl4SmdjYUhpa25lSTlRMG9JSlJQdGVLU2c4Q0hiTFFO?=
- =?utf-8?B?SnVJdmszUXRabTlVOS9IQ055R0FFRWJBbU5JeUppK2gvV2k5dW81MjhTVXRo?=
- =?utf-8?B?U1RCT2l0MmVUUlBKMGNwcG1VN3oxMGdZS0VsWkVJdE80OXZzM05mUWJ1WXI3?=
- =?utf-8?B?R3YvMzU0cmhnSEJlVXJGUDNzM3p0aEtDR0JzSXNtL1lYMmZJNHdINDQ3Yk51?=
- =?utf-8?B?MytsQ2NDejdXQnN2QTNqai9URjdJc3JudWM3a0FOQmdYdGtjWU1ib2kzNWJ4?=
- =?utf-8?B?RHlxckNnamlVVGNUSFBXa2dvOWlzOFZ1STlvL25RVGRzVlN4NDgwRjRDMVow?=
- =?utf-8?B?MWdCTml4TkZXY1FnT3JqWWlIK3BJTkdVKytkTFU4cVJwL0U3NlJ0b2hrRjlG?=
- =?utf-8?B?aWVDMk95eHUySTZ6ZTY5akpMdEI5UWNGYms5NndLS1luNEcvTzF0NHBjNWM1?=
- =?utf-8?B?ZU1KY3ljQjJ1Nlhsb3JiMXhPaS82Kzl1NzhiUVZXUVBtKzBFMFIwaFhoMzdD?=
- =?utf-8?B?ejV4bGRUY1NMclcxdW5Jd2pmNUZPa2xJK09mYVhhbE9LUTVzZFI3ZWIya0tN?=
- =?utf-8?B?U0laeGdraytMVU0vYml6ZlN1OVBjVXRldUMvaGRPang5UGVsMDM0MytJa2V5?=
- =?utf-8?B?LzFhaUhpTVg5WXpjUmZUWm0raEEwM3VRT2toSEY0QU5EY2NjMDJ0c3d4UWFH?=
- =?utf-8?B?cGlLeENtN20zNGlrd3Vya3p1dzRPb3NNcXVXMk9jUjI4VzN1eDNYazN5K2Vz?=
- =?utf-8?B?REZJTFZIazI5YzlLK0x2dElVTFVwTnB1NTN5OWVJbDQ0bGdsbkVldHlra256?=
- =?utf-8?B?dVFXTFVrU3NXNmZKUUdCWS8xUk1yejZ3MWRTV05NcTlFTkJZWS8rT0J1QVdn?=
- =?utf-8?B?aE1OOUJqMldISkgwbENuTmFqZXBhVUN4QnF3OEJ0cnk2SUh6L3B1RzQvODhU?=
- =?utf-8?B?YnZETjFIZ3ZjVVo1Q1Y4NFBWVldWeUdJbk5oMHZUYXRuMDMxQm9LYlVLemp1?=
- =?utf-8?B?UTlxWnN2T2pSWGErM2tuZS8ra3VhZkt1clZVRFRUVzQzZ04xT2U5RXAvYjBq?=
- =?utf-8?B?d0w0bTBmQUV4VjVhVXRPcmtVd1cwN00rVzBVVC9SanFIRVFVcWFoNTNLUXhX?=
- =?utf-8?B?eVdTUU5yL2w1V0hyaWN1ZlZXNjZSV1FCQ0l3M2ZnM055b3F5WXA0ZXN3V2tj?=
- =?utf-8?B?L2tyMnk4elZSQUhOcnNTQXVHU0pFKzZrdlI4R3U5TlpqbnYrOHZoUUdETCt2?=
- =?utf-8?B?MjJObm1WdWZTYzBIQ3doT1hid0RCdzllYy9iVHM1c1crVkhRVmhVWUFvYXRC?=
- =?utf-8?B?UkJJQWZJeVpDeHRkMlUzMW9kN2ZITEt4MWE0eWpzM2E2TmVFbUkyQT09?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0f57c46d-86aa-4569-de07-08df4e8e6989
-X-MS-Exchange-CrossTenant-AuthSource: MRWPR04MB12117.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 03:02:47.7331
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hzqbJi+Z5o18eYvH4F8bivYK6jjKlUj1EM6WkY8natl5ISTn9wwMYxnWrjd9ULN4F4KS3xe1qbg4Jp/CG7bW2g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB8034
 
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] spi: dw-g2: 1-1-1 reads misconfigured with TMOD_RO in
+  dw_spi_g2_indirect_read()
+- [High] spi: dw-g2: premature TX completion in
+  dw_spi_g2_indirect_write()
+- [Medium] spi: dw-g2: 64-bit address truncated to u32 in
+  dw_spi_g2_indirect_read()
+- [Medium] spi: dw-g2: missing CPOL/CPHA setup in
+  dw_spi_g2_build_ctrlr0()
+- [Medium] spi: dw-g2: missing TX FIFO prefill before CS in
+  dw_spi_g2_indirect_write()
+- [Medium] spi: dw-g2: broken transfer type and buswidth checks in
+  dw_spi_g2_get_tt()
+--
 
+commit 1790b23a62fec2a1f2834ed7c77750ccba4ceadb
+Author: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
 
-On 11/27/2026 7:15 PM, Daniel Baluta wrote:
-> From: Steven Yang <steven.yang@nxp.com>
-> 
-> The reset-gpios of both ethernet PHYs point to the PHY interrupt lines
-> instead of the PHY reset lines.
-> 
-> On the FRDM-IMX93 board, the PCAL6524 GPIO expander lines are connected
-> to the PHYs as follows:
-> 
->    Expander       Net name (rev B2)  Net name (rev B3)  PHY pin
->    P0_4 (line 4)  ENET1_nINT         ENET1_nRST         ENET1 RESET_N
->    P1_1 (line 9)  ENET2_nINT         ENET2_nRST         ENET2 RESET_N
->    P1_7 (line 15) ENET1_nRST         ENET1_nINT         ENET1 INT_N
->    P2_0 (line 16) ENET2_nRST         ENET2_nINT         ENET2 INT_N
-> 
-> In rev B2 of the schematic (SPF-94611), the net names on the expander
-> side do not match the PHY pins they are connected to, because the
-> board is assembled with the nRST and nINT nets crossed on the PHY side.
-> Rev B3 corrects the net names; the wiring is unchanged.
-> 
-> The device tree followed the rev B2 net names and uses lines 15 and 16
-> as reset-gpios. As a result, the PHY reset sequence toggles the INT_N
-> pins, while the real RESET_N pins stay deasserted by their pull-ups and
-> the PHYs are never reset by software.
-> 
-> Use lines 4 and 9, which are connected to the PHY RESET_N pins.
-> 
-> Fixes: eb2f28413e23 ("arm64: dts: freescale: add support for NXP i.MX93 FRDM")
-> Signed-off-by: Steven Yang <steven.yang@nxp.com>
-> Signed-off-by: Daniel Baluta <daniel.baluta@nxp.com>
-> ---
-> Changes since v1:
->   - updated commit message with info about rev B3 as discussed in v1
->     thread https://lore.kernel.org/imx/7652e6ad-a34c-453b-a461-6105d9c86813@oss.nxp.com/T/#m9665c439ccd322469ac0e1e61ad53ebfee230aef
-> 
+spi: dw-g2: Add support for indirect read and write for spi-mem transfers
 
-Reviewed-by: Joseph Guo <qijian.guo@nxp.com>
->   arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
-> index 33ed26aafde88..8c7b08894bc0d 100644
-> --- a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
-> +++ b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
-> @@ -145,7 +145,7 @@ ethphy1: ethernet-phy@1 {
->   			reg = <1>;
->   			reset-assert-us = <10000>;
->   			reset-deassert-us = <80000>;
-> -			reset-gpios = <&pcal6524 15 GPIO_ACTIVE_LOW>;
-> +			reset-gpios = <&pcal6524 4 GPIO_ACTIVE_LOW>;
->   			realtek,clkout-disable;
->   		};
->   	};
-> @@ -169,7 +169,7 @@ ethphy2: ethernet-phy@2 {
->   			reg = <2>;
->   			reset-assert-us = <10000>;
->   			reset-deassert-us = <80000>;
-> -			reset-gpios = <&pcal6524 16 GPIO_ACTIVE_LOW>;
-> +			reset-gpios = <&pcal6524 9 GPIO_ACTIVE_LOW>;
->   			realtek,clkout-disable;
->   		};
->   	};
+This commit adds FIFO indirect read and write helpers for spi-mem data
+transfers on the DesignWare SPI G2 controller.
 
+> diff --git a/drivers/spi/spi-dw-g2-core.c b/drivers/spi/spi-dw-g2-core.c
+> index b2a3e3e8670eb..88766706ef525 100644
+> --- a/drivers/spi/spi-dw-g2-core.c
+> +++ b/drivers/spi/spi-dw-g2-core.c
+[ ... ]
+> @@ -199,6 +236,63 @@ static void dw_spi_g2_controller_reset(struct dw_spi=
+_g2 *dws)
+>  	}
+>  }
+> =20
+> +/**
+> + * dw_spi_g2_get_frf - Determine frame format from operation bus widths
+> + * @op: SPI memory operation
+> + *
+> + * Examines the command, address, and data bus widths to determine the
+> + * widest mode in use, which defines the frame format.
+> + *
+> + * Return: Frame format
+> + */
+> +static u32 dw_spi_g2_get_frf(const struct spi_mem_op *op)
+> +{
+> +	/* Use the widest bus mode across cmd/addr/data phases */
+> +	u32 width =3D max3(op->cmd.buswidth,
+> +			 op->addr.buswidth ? op->addr.buswidth : 1,
+> +			 op->data.buswidth ? op->data.buswidth : 1);
+> +
+> +	switch (width) {
+> +	case 2:
+> +		return DW_SPI_G2_FRF_DUAL;
+> +	case 4:
+> +		return DW_SPI_G2_FRF_QUAD;
+> +	case 8:
+> +		return DW_SPI_G2_FRF_OCTAL;
+> +	default:
+> +		return DW_SPI_G2_FRF_STANDARD;
+> +	}
+> +}
+> +
+> +/**
+> + * dw_spi_g2_get_tt - Determine transfer type from operation bus widths
+> + * @op: SPI memory operation
+> + *
+> + * TRANS_TYPE in SPI_CTRLR0 / XIP_CTRL controls only the instruction and
+> + * address phases.  Data always uses the enhanced mode set by SPI_FRF in
+> + * CTRLR0 (or FRF in XIP_CTRL).
+> + *
+> + *   TT0 (0x0): instruction standard, address standard  (1-1-x)
+> + *   TT1 (0x1): instruction standard, address enhanced  (1-x-x)
+> + *   TT2 (0x2): instruction enhanced, address enhanced  (x-x-x)
+> + *
+> + * Return: Transfer type value (0-2), or -EOPNOTSUPP for unsupported pat=
+terns
+> + */
+> +static int dw_spi_g2_get_tt(const struct spi_mem_op *op)
+> +{
+> +	bool cmd_m =3D (op->cmd.buswidth > 1);
+> +	bool addr_m =3D (op->addr.nbytes && op->addr.buswidth > 1);
+> +
+> +	if (!cmd_m && !addr_m)
+> +		return DW_SPI_G2_TRANS_TYPE_TT0;	/* 1-1-x */
+> +	if (!cmd_m && addr_m)
+> +		return DW_SPI_G2_TRANS_TYPE_TT1;	/* 1-x-x */
+> +	if (cmd_m && addr_m)
+> +		return DW_SPI_G2_TRANS_TYPE_TT2;	/* x-x-x */
+> +
+> +	return -EOPNOTSUPP;
+> +}
+
+[Severity: Medium]
+Does dw_spi_g2_get_tt() reject valid multi-wire reads that have no address
+phase?  When op->cmd.buswidth > 1 and op->addr.nbytes =3D=3D 0 (such as 4-0=
+-4
+or 8D-0-8D status and ID reads), cmd_m is true and addr_m is false, so
+dw_spi_g2_get_tt() returns -EOPNOTSUPP instead of
+DW_SPI_G2_TRANS_TYPE_TT2.
+
+Also, because dw_spi_g2_get_frf() programs a single SPI_FRF from the widest
+phase, dw_spi_g2_get_tt() does not verify that all multi-wire phases share
+the same buswidth as op->data.buswidth.
+
+> @@ -664,6 +758,294 @@ void dw_spi_g2_program_baudr(struct dw_spi_g2 *dws,=
+ u32 freq)
+>  			 dw_spi_g2_baudr(dws, freq));
+>  }
+[ ... ]
+> +static int dw_spi_g2_indirect_read_setup(struct dw_spi_g2 *dws,
+> +					 const struct spi_mem_op *op)
+> +{
+> +	u32 ctrlr0 =3D dw_spi_g2_build_ctrlr0(dws, DW_SPI_G2_CTRLR0_TMOD_RO,
+> +					    dw_spi_g2_get_frf(op));
+
+[Severity: Medium]
+Does dw_spi_g2_indirect_read_setup() (and dw_spi_g2_indirect_write_setup()
+below) omit SPI_CPOL and SPI_CPHA when programming DW_SPI_G2_CTRLR0?
+
+dw_spi_g2_build_ctrlr0() only sets the DFS, TMOD, and FRF fields (unlike
+dw_spi_g2_transfer_one(), which ORs in DW_SPI_G2_CTRLR0_SCPOL and
+DW_SPI_G2_CTRLR0_SCPHA afterwards), so indirect spi-mem operations always
+run in SPI Mode 0 even when dws->curr_spi->mode selects Mode 3.
+
+[ ... ]
+
+> +static int dw_spi_g2_indirect_read(struct dw_spi_g2 *dws,
+> +				   const struct spi_mem_op *op)
+> +{
+[ ... ]
+> +	ret =3D dw_spi_g2_indirect_read_setup(dws, op);
+> +	if (ret)
+> +		return ret;
+> +
+> +	dw_spi_g2_target_enable(dws, dws->cs);
+> +	dw_spi_g2_enable(dws, true);
+> +
+> +	dw_spi_g2_writel(dws->regs, DW_SPI_G2_DR0, op->cmd.opcode);
+> +	if (op->addr.nbytes)
+> +		dw_spi_g2_writel(dws->regs, DW_SPI_G2_DR0, (u32)op->addr.val);
+
+[Severity: High]
+Can standard 1-1-1 SPI reads work when routed through
+dw_spi_g2_indirect_read()?
+
+When a 1-1-1 read has op->data.nbytes =3D=3D dws->fifo_len, cmd + addr +
+dummy + data exceeds dws->fifo_len, so dw_spi_g2_is_reg_op() returns false
+and dw_spi_g2_exec_mem_op() dispatches the read here.  For a 1-1-1 op,
+dw_spi_g2_get_frf() returns DW_SPI_G2_FRF_STANDARD, pairing
+DW_SPI_G2_CTRLR0_TMOD_RO with standard frame format while relying on
+SPI_CTRLR0 instruction, address, and wait-cycle framing that only operates
+in enhanced multi-wire modes.
+
+[Severity: Medium]
+Does casting op->addr.val to u32 and writing DW_SPI_G2_DR0 once truncate
+addresses longer than 4 bytes?
+
+dw_spi_g2_exec_mem_op() allows op->addr.nbytes up to
+DW_SPI_G2_ADDR_L_MAX_BITS / 8 (7 bytes) and dw_spi_g2_indirect_read_setup()
+programs DW_SPI_G2_SPI_CTRLR0_ADDR_L_MASK for the full address length.
+When op->addr.nbytes > 4, the controller expects two 32-bit address entries
+in the TX FIFO, so writing a single 32-bit word drops the upper address
+bits and leaves the transfer waiting until dw_spi_g2_xfer_fifo() times out.
+
+[ ... ]
+
+> +static int dw_spi_g2_indirect_write(struct dw_spi_g2 *dws,
+> +				    const struct spi_mem_op *op)
+> +{
+[ ... ]
+> +	dw_spi_g2_fill_tx_buf(tx_buf, op, true);
+> +
+> +	dw_spi_g2_target_enable(dws, dws->cs);
+> +	dw_spi_g2_cs_assert(dws, dws->cs);
+> +	dw_spi_g2_enable(dws, true);
+> +
+> +	ret =3D dw_spi_g2_xfer_fifo(dws, tx_buf, tx_total, NULL, 0);
+> +	if (ret) {
+> +		dev_err(dws->dev,
+> +			"indirect_write: xfer_fifo failed: %d\n", ret);
+> +		dw_spi_g2_transfer_end(dws);
+> +		dw_spi_g2_controller_reset(dws);
+> +		kfree(tx_buf);
+> +		return ret;
+> +	}
+> +
+> +	dw_spi_g2_transfer_end(dws);
+
+[Severity: Medium]
+Can asserting CS and enabling SSI before prefilling the TX FIFO cause CS to
+deassert mid-write?
+
+Unlike dw_spi_g2_reg_op() and dw_spi_g2_indirect_read(), which prefill
+DW_SPI_G2_DR0 before calling dw_spi_g2_cs_assert(), this path enables the
+controller with SER asserted and an empty FIFO.  Once dw_spi_g2_xfer_fifo()
+writes the first byte, hardware immediately moves it to the shift register,
+so any interrupt or scheduling delay longer than one byte time drains the
+shifter with an empty TX FIFO and deasserts CS in the middle of the page
+program.
+
+[Severity: High]
+Can dw_spi_g2_indirect_write() call dw_spi_g2_transfer_end() before the TX
+FIFO has drained?
+
+For a TX-only transfer, dw_spi_g2_xfer_fifo() finishes by calling
+dw_spi_g2_wait_idle(), which only polls !(sr & DW_SPI_G2_SR_BUSY) without
+checking (sr & DW_SPI_G2_SR_TFE) as dw_spi_g2_reg_op() does.  If SR_BUSY
+reads 0 while queued bytes are still in the TX FIFO,
+dw_spi_g2_transfer_end() disables SSI and deasserts CS before the remaining
+bytes are shifted out.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1795683279.gi=
+t.prakriti@synopsys.com?part=3D3
