@@ -1,102 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998728;
-	b=DL9Bz5d48xQcqRL2C2L+VTVT2IkPDBoclJ9bbQlohM7gKxi6hV49iI77fVnR+H/I3KLM
-	 MQRjTWjUwQUFNP5iLs5PvqhoTrz+NjwRxopPvjM6xqu/BSXlCZoo7tIM1cPlg4IDhZ8Ur
-	 82egTF1AUvOZ+Hvv1nLjtJN07IOxPjT8dIJXcSW6reHUt34QDgFl+ZqoCfODg6d58veHT
-	 nUBa5b/6Lmx+iW2CqtIRXWsThK1xjgvoyzyZ203iglEwlpAV48w1lfcq/gtqAoCyg2Yb8
-	 K0clbgf509YTQGcyRRTmZXzWR5Bs9yhAqZBDdWRUhtX+l5dEQfudj3J0Nq25BVPCwaA==
+	t=1795999981;
+	b=3mkXuLKO5Gc8CBgsjN09xdK7p3QZP8MHRdQ31E66gMLhXuOq8MUuKxgQ6lMGgR4qIqWb
+	 7e+eMUvi97671PLGp5IiZQSRU4/47zYE3LX2q9Gc5Y7dJRFC4OgM0WKf0ZEM90BWrnbbN
+	 5mY+MMhajgYTCQ6eM5kUkXXmquiDRZuQr3cr7evEyfNO4C/3/2F9S92FKcinbatuXxslm
+	 epnyqGt4mOAOMGYP1nRjc6uHRGZck3C02w+0SpHtJPSRAm5BdcDrzvaE/qtAdu/i3BH6G
+	 uvw2ZL0glMfpaG5y02PcuaPBD3aXQClZGTqFPd/2n/DhxUqMnEOyaTtuxm+YUIYoGuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998728;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:X-Google-Original-Message-ID:Date:From:To:Cc:Subject:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=h61+6NXfVzfmubiopTJKKbuKAljTVR7CN8a6TVBpqnc=;
-	b=ZzW87/ETWCJo+N8ulfo8dp1+AGn4ziHChf38AJGBQ2MywiAkxSBNPHeX0xYpI0nVdowD
-	 jdKzMrstT+80GfTr05d9IgGpSNRYyIxQBSjxtPpVOnTU9ZRAhaBCQJ2Z1gfcvE+cbcy/F
-	 D9lckKBy4mYx1S78U2Cyddm8eBftOiACvBHLIeAcB8rCyWwBZie88izOIKYnrmj1yucKC
-	 FqYnAAIEjHA+mumeGROS6YkeTwbcBwz2RmLHsrJyIJL5hTol4TZaXVZu0vVq6rUweMh/e
-	 mHktpX/0XYC2S4t1iTE03Xqe77vyCDkeNhQ/MvhAAPpAdRrPPRgJezKuYkyB6kMksQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795999981;
+	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=PMGp7j+VZMALPuEDefoXKdyreuPF7vCsQwC/AC4sT0o=;
+	b=JH64rRTlbT6B/TgO2ozfT56pWk0MaJKLkRvVdreEO+OLwBA+942/b4EA+O4aOfkfIDrd
+	 dmqt+1vFSff25IjP/avnNPJcrmGuLpgTPvvPWicMMmNLSz0TZGogTQk1EG5b2gHwow4Dh
+	 c3Pe5lnnM3rnObFCXQkvjtBfwTsoIkQZ2rWD+kQJi2LG5IECJxvzVvhe/njQcKxpP40bx
+	 j+NgOR9wmmiWy9+BJWEdJ8CyWfBX6gu9IvxRjeDdZVRVdai9bmK6tq3q++rhlB4UII4fr
+	 y99Z/B9W3TPgGtyKjvAhng4H5Ajsg6KuWYzGNXihh79yf9Ctl2wk3hVPeySCHt0Ni+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e1pHJM+L;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ERtjtr47;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 055C4606A31C
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 00:32:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 055C4606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78434606A31C
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 00:53:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78434606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e1pHJM+L
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4aa5833c263so9575852f8f.2
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 16:32:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795998726; x=1796603526; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:subject:cc:to:from:date:message-id:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=h61+6NXfVzfmubiopTJKKbuKAljTVR7CN8a6TVBpqnc=;
-        b=e1pHJM+LwqXZJlKjIobsJielQpgTlT7n/SX5vqnqWg17kK7I4kkoYob8QHuVAi2jSG
-         IQ8NFk9ki2KPgrOmK4wZGoB7KzuI+ccCLPdiEj53XtBZ8UMoMyiZk1JEG5dyfBgYUavk
-         /6pi2DFuI+1CB/mxSltJJqB+fViuTV2KE3/3OgCTowU722+SiCkyZ6ZTjBWtcmKec/Jp
-         Rs8U2ObbiNvHm+a7OssV1+h0wWKKi07z9gsqTqE721dB2pzdz9mPR2sTsKD99dkbuN8B
-         lTpHKH2r4d5gnrn6hbe1/wtNFhSAxvo93sJQPV7foZINJCNRLSenZbTOFQZYXscFT6AW
-         +faw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795998726; x=1796603526;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:subject:cc:to:from:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=h61+6NXfVzfmubiopTJKKbuKAljTVR7CN8a6TVBpqnc=;
-        b=aRHXHRo2YjVtXXYX5d57F+d5JnL0mDYoWfFmVeXcYTHkmGfTloEK2y1sPyDCXAwB84
-         MyN1SbXe0PnedFu8FaLsW3pIpmhW2Demn+wsvencTg5aINNv0Vo6PdCIuLzs4GEYvwCk
-         Yn2i04/UzZbiIq4jnbEQmwknPTCZ0Yp9O+NwofgU5HEEsyWMGSZybZlUeAfpG2qFOvXB
-         g1XgdVbXXvN2lvk/PoEgJBWmznR63LeK/8KZx7PE4NeTxi9+JoW4qVMvvbXMVSX5l/Bo
-         96XuDzdmHvrntUawk0RkKRKugF67cXQ5smaxn7BuhuKe5N6lzIknN5qg08/lf/Gb2BG2
-         CkZg==
-X-Forwarded-Encrypted: i=1; AL+hErEuT7Y+y69YWkYqhuBYxZDMU6Si/j+yO7c3TUldLkKLeF89ubAaiRccVZZWJDU2m5kqTRC2XDTmJKRs@vger.kernel.org
-X-Gm-Message-State: APuU4Z+QGxsdGaIGxVjCSXxewrI8sFMxEQD9QXMFpuZnYiQeBIEx+OLg
-	W1nlP6TuKb37CXCAZZfyGQ3IQzmpHV79E/KWc7AY31BbLlOK+4PQld4F
-X-Gm-Gg: AZFdTZdd7iDr82Cdn+CuX22NsabMUKJAuhiCGsdrcHwUAHrxAiye0FjUOsMSFhNlUTk
-	2s047o2y6SI/xAUkniilhWz+vWGa6Yo803MCONyNlZ0l5Q3rZq5qQWz+0XdqONPV0atxM9bM63u
-	C7noRZwtoSn8nWRUEhouTwlrh7wScrJBUuPm26xn9YQXg2yJRs1/LQ1ELOqbM5tTRS732ytWwe0
-	Zda/6DZdzscGzP6g73PBSSUz4j4Ee/1pKp+9lA+Cf2OqqdsxoKgFGJWDqNNAKhTsB6WYdwH95h1
-	tJMVrCEd0Y2rF0HqrVHbgA9H+XdiO2g6FcugR7VoYx/fEIArt51YLif/ClkrevZRMj92s697+DF
-	lt1rvnuYO2zy6wI+8v/NSpwRe8GugPpMm49ATSyHfv8sCWdrHkz0ygvVxLaHlESUjQUrUdKtnR/
-	JsUgBb/VR1gN58OJjBTCEguxPf7b18iRLUMbvPwqyQ9KKR5v+t2cyqxxHhOZfF+VkhHiUKNyaDS
-	NvE8/R5V8eehszEIeqth56tQ6aQ0mQZH0ma5ubxB7kh2+b4DHChkKx3D6Cyg96iw7AK9oal4xXZ
-	UnnsyKhgh11XTftndzWR3JM/9X2PWbdTwUQFQzZsMZiDUHb556rS+Lgv4YxJJ05RCuLdfbyJZqa
-	82NYo4XS6zc7OOa9d
-X-Received: by 2002:a05:6000:27c9:10b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4abb30b85e2mr45905761f8f.30.1795998726215;
-        Sun, 29 Nov 2026 16:32:06 -0800 (PST)
-Received: from Ansuel-XPS. (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm67021140f8f.59.2026.11.29.16.32.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 16:32:05 -0800 (PST)
-Message-ID: <6b0cc405.f0979b8b.82d75.69b8@mx.google.com>
-X-Google-Original-Message-ID: <awzD87BFOExzRHre@Ansuel-XPS.>
-Date: Mon, 30 Nov 2026 01:31:47 +0100
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Brian Masney <masneyb@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ERtjtr47
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id DC6DA42A36;
+	Mon, 30 Nov 2026 11:52:42 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1795999962;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=PMGp7j+VZMALPuEDefoXKdyreuPF7vCsQwC/AC4sT0o=;
+	b=ERtjtr47EaCPawk/tQqUF5DG/sS3u8fPFgkggEFvcyeeLDlyaEsBxaOYcY169ykcXmwarr
+	ItQcm8eBgGt+ZNodPzxtwHxe1xq3yNZuZX9s+VwCWEvD4S3mDS8JSTvlaxePXqx8mKzDHB
+	lnGwVwpjQRM8aJ2SJfX4urFpotjqzGv962kpHRhSMINOqhgw9PxeOdziJ5r6M8JoEcNJbP
+	TMh7DEArcEex14DvaKS9FaWoD7+2IMU2Robvj6PCwJlDjduUyLACgZgh/gzLOd83DemaTP
+	XYP1oSfmtde+IZ7gU/31iE0zXlUQJB1oKJUO0i+KtsalljMUxHilDE9bfciJOw==
+X-GPT-Reason: legitimate; this is a technical software patch submission
+	for the Linux kernel, which is consistent with the recipient's
+	personal/professional domain (alastair@d-silva.org) and the sender's
+	identity; the content contains specific technical diffs, a signed-off-by
+	tag, and a link to a lore.kernel.org mailing list; there are no
+	indicators of marketing, phishing, or urgency, and the presence of
+	kernel.org links aligns with standard open-source development
+	workflows.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Felix Fietkau <nbd@nbd.name>, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v15 4/5] clk: en7523: generalize register clocks function
-References: <20261121212738.170775-1-ansuelsmth@gmail.com>
- <20261121212738.170775-5-ansuelsmth@gmail.com>
- <179599621643.201962.10048110742781718297.b4-review@b4>
+	Andre Przywara <andre.przywara@arm.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v2] arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain controller
+Date: Mon, 30 Nov 2026 11:52:42 +1100
+Message-ID: <20261130005242.3366676-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,137 +80,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179599621643.201962.10048110742781718297.b4-review@b4>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 06:50:16PM -0500, Brian Masney wrote:
-> Hi Christian,
-> 
-> > Airoha AN7583 SoC will use the same logic used by Airoha EN7581 SoC to
-> > register clocks. Generalize it to register clocks defined in soc_data.
-> > 
-> > Add the clocks definition in EN7581 SoC to support this new implementation.
-> > 
-> > Rework the .num_clocks value to declare the number of base clocks and
-> > increase internally if PCIe OPs is_enabled is defined.
-> > 
-> > EN751221 is updated to address the new num_clocks meaning.
-> > 
-> > Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
-> > ---
-> >  drivers/clk/clk-en7523.c | 29 +++++++++++++++++++----------
-> >  1 file changed, 19 insertions(+), 10 deletions(-)
-> >
-> > diff --git a/drivers/clk/clk-en7523.c b/drivers/clk/clk-en7523.c
-> > index 280918ec25e3..d2cc25f30561 100644
-> > --- a/drivers/clk/clk-en7523.c
-> > +++ b/drivers/clk/clk-en7523.c
-> > @@ -147,6 +147,7 @@ struct en_clk_priv {
-> >  
-> >  struct en_clk_soc_data {
-> >  	u32 num_clocks;
-> > +	const struct en_clk_desc *base_clks;
-> >  	const struct clk_ops pcie_ops;
-> >  	int (*hw_init)(struct platform_device *pdev,
-> >  		       struct clk_hw_onecell_data *clk_data);
-> > @@ -799,12 +800,15 @@ static int en7523_clk_hw_init(struct platform_device *pdev,
-> >  static void en7581_register_clocks(struct device *dev, struct clk_hw_onecell_data *clk_data,
-> >  				   struct regmap *map, void __iomem *base)
-> >  {
-> > +	const struct en_clk_soc_data *soc_data;
-> >  	struct clk_hw *hw;
-> >  	u32 rate;
-> >  	int i;
-> >  
-> > -	for (i = 0; i < ARRAY_SIZE(en7581_base_clks); i++) {
-> > -		const struct en_clk_desc *desc = &en7581_base_clks[i];
-> > +	soc_data = device_get_match_data(dev);
-> > +
-> > +	for (i = 0; i < soc_data->num_clocks; i++) {
-> > +		const struct en_clk_desc *desc = &soc_data->base_clks[i];
-> >  		u32 val, reg = desc->div_reg ? desc->div_reg : desc->base_reg;
-> >  		int err;
-> >  
-> > @@ -1246,7 +1250,7 @@ static int en7523_clk_probe(struct platform_device *pdev)
-> >  	const struct en_clk_soc_data *soc_data;
-> >  	struct clk_hw_onecell_data *clk_data;
-> >  	struct en_clk_priv *priv;
-> > -	int r;
-> > +	int num_clocks, r;
-> >  
-> >  	soc_data = device_get_match_data(&pdev->dev);
-> >  
-> > @@ -1256,15 +1260,18 @@ static int en7523_clk_probe(struct platform_device *pdev)
-> >  
-> >  	spin_lock_init(&priv->lock);
-> >  
-> > -	clk_data = devm_kzalloc(&pdev->dev,
-> > -				struct_size(clk_data, hws, soc_data->num_clocks),
-> > -				GFP_KERNEL);
-> > +	num_clocks = soc_data->num_clocks;
-> > +	/* Num clocks are incremented by 1 if PCIe clock is supported */
-> > +	if (soc_data->pcie_ops.is_enabled)
-> > +		num_clocks++;
-> 
-> Why can't soc_data->num_clocks store the actual count? Or in a different
-> variable? Below you have to subtract one, and this is very fragile.
-> 
+Add the PCK-600 power domain controller node to sun60i-a733.dtsi.
+The 0xb000 register window covers the 11 power domains (0x1000 each).
 
-I agree it's very fragile.
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+---
+Split out from the obsolete simplefb HDMI series:
+https://lore.kernel.org/r/20261127080649.1982883-3-alastair@d-silva.org
 
-> > +
-> > +	clk_data = devm_kzalloc_flex(&pdev->dev, *clk_data, hws, num_clocks);
-> >  	if (!clk_data)
-> >  		return -ENOMEM;
-> >  
-> >  	platform_set_drvdata(pdev, priv);
-> >  
-> > -	clk_data->num = soc_data->num_clocks;
-> > +	clk_data->num = num_clocks;
-> >  	r = soc_data->hw_init(pdev, clk_data);
-> >  	if (r)
-> >  		return r;
-> > @@ -1273,7 +1280,7 @@ static int en7523_clk_probe(struct platform_device *pdev)
-> >  }
-> >  
-> >  static const struct en_clk_soc_data en7523_data = {
-> > -	.num_clocks = ARRAY_SIZE(en7523_base_clks) + 1,
-> > +	.num_clocks = ARRAY_SIZE(en7523_base_clks),
-> >  	.pcie_ops = {
-> >  		.is_enabled = en7523_pci_is_enabled,
-> >  		.prepare = en7523_pci_prepare,
-> > @@ -1284,8 +1291,8 @@ static const struct en_clk_soc_data en7523_data = {
-> >  };
-> >  
-> >  static const struct en_clk_soc_data en7581_data = {
-> > -	/* We increment num_clocks by 1 to account for additional PCIe clock */
-> > -	.num_clocks = ARRAY_SIZE(en7581_base_clks) + 1,
-> > +	.base_clks = en7581_base_clks,
-> > +	.num_clocks = ARRAY_SIZE(en7581_base_clks),
-> >  	.pcie_ops = {
-> >  		.is_enabled = en7581_pci_is_enabled,
-> >  		.enable = en7581_pci_enable,
-> > @@ -1295,7 +1302,8 @@ static const struct en_clk_soc_data en7581_data = {
-> >  };
-> >  
-> >  static const struct en_clk_soc_data en751221_data = {
-> > -	.num_clocks = EN751221_MAX_CLKS,
-> > +	/* Decrease of one as PCIe is incremented internally with PCIe OPs */
-> > +	.num_clocks = EN751221_MAX_CLKS - 1,
-> 
-> Here's where it's decremented again.
-> 
+Changes since v1:
+- Shrink register size from 0x10000 to 0xb000 as recommended by Daniel
+  Golle (11 power domains x 0x1000 each).
+- Drop the unused dt-bindings/power header include.
 
-Maybe you can also help here... the main problem is that there is this
-special handling for the PCIe clock that is handled outside all the other
-clocks... but for EN751221 it's included in the define... it was to not
-change the resto of the code to align to the new define meaning...
+ arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Seems wasteful to introduce a dedicated variable for all the clocks and one
-for only the SCU one.
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+index e062b08006da..fe62d0e0b013 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+@@ -595,6 +595,13 @@ r_i2c1_pl_pins: r-i2c1-pl-pins {
+ 			};
+ 		};
+ 
++		pck600: power-controller@7060000 {
++			compatible = "allwinner,sun60i-a733-pck-600";
++			reg = <0x07060000 0xb000>;
++			clocks = <&r_ccu CLK_BUS_R_PPU>;
++			#power-domain-cells = <1>;
++		};
++
+ 		r_uart0: serial@7080000 {
+ 			compatible = "allwinner,sun60i-a733-uart",
+ 				     "snps,dw-apb-uart";
 
-But up to you what you prefer.
-
+base-commit: 3ce19e522a53b81f208b340b30534515f7f12b9c
 -- 
-	Ansuel
+2.53.0
+
