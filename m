@@ -1,97 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796030406;
-	b=PkgARbec+A1GHhw+O+df44k+XxVXfyvhgtsX3oqu5S/m9KCHGPsPWtQyL9DCdQbYGHyN
-	 sMMKGFc/e1z96rnyzjl1yckvLVX2c6nS7O4BBZv/jbv+ZvomUT8A89Jo5svaS6kKyCP3m
-	 rohN1ywtq8+PqW6T2ceZyHE+SzjFHBIZWpuBrKhsCz75vvVhyOu5W/n4Up2qOGZbkL2FZ
-	 7NiT3M1o3iLTxp0TKPRn6wK+QSjcIPUYw0g50hv2MNr/USQRQuekcJm9RRNvVNVVFz2jz
-	 0NawMhAxwFAQ4f69Y6dEhtfNklzbW/qV/g/GutEhVvGk8am9yQY+t986zi32XyC195Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030406;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IrP1GHjOnpCInSljoBvTivypZJ7IvL13FW+ryBJrqoA=;
-	b=UH/tOlCE/D7m7GTR97wJjuw2ePB3xDKBT/brdwVJEMpgFVnLuIva0U4zcUNsn/Ltnq5l
-	 GX1MRpgwkKh61jj7fWZXLPYfcSrquqi/HmGjGF5zb7ALSo0xLEkYJPkoBZIaxYgJPbEJU
-	 SueIt442fye8Wc79u6VdH8XWbnXXG1qLVPqusQTCgkIlR0UmEyPNtuLThnm7YJCHdhNtH
-	 hgX9Ofbdbj3oINUdn2iDqTr6wUux8Uj4g7OHnkt74sECoV5PNb+d/tTA2b3iDKZ/ZQpOt
-	 du5XsIKWVCscdG7jMPoXz27siuGYU+4yO6TlCXOa4aWr0JS1ruGVl87mY9zf50yHPog==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=jHzeRNZe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796030553;
+	b=CIS/yL1q2SpSPn5UUXAXa53mIRclC+VRfxZQgHdprFn8EUiucECBzH/stHUVkxGFA9c6
+	 +3ZJ1XGBKVAFodwQvtHy0O27SBDsgf/2Ghn6Iud/bdnHEJkiDoRzZygvG4pRc30jOiHI0
+	 Dx78TI5kfWOrr3KZEOMqfDADnk0HilJrRq4tTe8KRMlynoLGCRNbzM46MAwV79OOuqI+r
+	 xTHzfBlCe04QxI9N8mPTffTH8Sc9ctyN1D9lwquxtzJ9SIXs3YjZK2Ye2CqsoVi/DVKsJ
+	 Bc99CWEgAzwTPZz6Sy0cPmNyy8cqZwZhL+dB8ZCdL+K5UD//IpfXpyfARvOPa/iwgHg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030553;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=MDtKfJDpIYC7stENAZSyFIWZW/uy10vmKaYrjjEVdtQ=;
+	b=l8uu3pdLVc208zPshTXBYKxTXpnL+H1nVmenVtSakhFEqY9OCx+KCalzNp2p4lv78rYR
+	 cUH1wFoN9+p6gVjOIRmaTv48vbjtyyNcqekJc0/M8uHSG7IXf6lQJOlTpO4cICnElJAfc
+	 G+q0mCgdREPMpYELBSyOOBjtY+hLPmTtev8NP+UWEEtzjqTSBHhQ0rrnYUpOZkpcHuMqR
+	 EzWpjv63poIbcQwTPS77xbo9dW8N0Gmy8B4XmJPAKaCpzBD2oK55hlDlfoC+W5NyXDBfF
+	 Gylf5nsBVYdFeEBU+43WpNIuEdIa6IW25YgjcebxkJhXPgxKkSWZkfqWJVTwtUlVjjg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WXbtUye7;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IXwL7RDV;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C43606A32E
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 09:20:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3C43606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB702606A332
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 09:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB702606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=jHzeRNZe
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4d5e645d1so60906807b3.1
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 01:20:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796030405; cv=none;
-        d=google.com; s=arc-20260327;
-        b=h7d2k/fZ1GcpHHyvPjsbSWPZJpzY+0cedP+6K0yMRpYiiRVsirCR+aV1OoMDIsNayb
-         OudC1hsUpJa4lzsy8L+yL1F9BvsWZWzGwYMuQvJL9Rp/pW7rkcv0nODyh66ho7jyS5Ia
-         zJjeAJpU6YhvdwZF/POqjwax88gHY7qcUCicKoBbN19b8LFCe7PxktdJvOfr8yuc81ho
-         na31JaE9cg5KhKG7jUUq38TZnreg9zUgkhyVGiQirqqamgXAtCA7Hi7sRn5m94+cLjtM
-         ySTQH9frVnHn0fhMB1f0hZFmxJUSE3A0Doc5FZtTABzkgtGB+svXzjuTpGxGG2VLm+rI
-         8a6w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=IrP1GHjOnpCInSljoBvTivypZJ7IvL13FW+ryBJrqoA=;
-        fh=S6+uaa2iLLrZlRbLNRKRQQx8lyAXbKuzqW8IWIDKV58=;
-        b=bk1wd/aU0pBeyDcHHR+qKRQuQg4jYmsvqVSSNRbHZDcV70a27BkjusKl+Sj7lwbRsi
-         m/vVH1qyxVejn0B0tA3a/jOSOI8Lmaq0R1vuvllp+T8sBjskoLPNvWcw557uqDpPwuD/
-         U+BoeqtsMVIDwFZpM8X4lRPnIW/z/LbpsE32oyCTfEpSRnqR7FUF14gdRzYyhpeLLGlI
-         tRcuaVmcYgUoX0Bjr7go7yt1DjIyw59Q3E0Xmgk9oUk6U+HRqsgzi2sjNRt853fMeo3z
-         ZAaGKzQlejAd/ueh+7hiqf2htNAU2Yzj9tAdFP2oAOV7NosLjz005qtH/rakKR2lk822
-         r7mA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WXbtUye7;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IXwL7RDV
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU7aW7q1461696
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 09:22:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	MDtKfJDpIYC7stENAZSyFIWZW/uy10vmKaYrjjEVdtQ=; b=WXbtUye7yDAR7+GC
+	owtGrTYhams2zc3pPV0XljNlVDnXmDXw2VF9j1ZwYi/WB/cwcAKeB6D92dI1F6+x
+	aDKbHBm4FTQfzFGdU1RNyG8UxulpfRtgPpYmDHxK0/EIWc5+MQSHcT+bOttn19c7
+	DG/E8olXalZ/IQC4fP1HMXZgC+51jVisSi6SV5usQswytblauhfK0zTyVYPAvXkN
+	Vnvm5jTX8tXy7EZKuQyZepQAWckhKWdbLCJUPUVYJeMQYjRSqJLoa6B2k8K1KqE0
+	lcr1cZzXLypsFPygXcs7HZWIdswsq1nhGt3il+r68H9MdT56IRrBv/B1hKZ2qcSf
+	pmIbvQ==
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94wfrejr-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 09:22:32 +0000 (GMT)
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce0e35f71c4so778685a12.0
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 01:22:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796030405; x=1796635205; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IrP1GHjOnpCInSljoBvTivypZJ7IvL13FW+ryBJrqoA=;
-        b=jHzeRNZeLnmdWRYWBSZlsfjPhU31s4szVTE20aW08kAUTHoseZFApuR7A2UYOAuofZ
-         LZczZOuw8KBRU3LS1CSMmiC9dSxMzn3C/gjNOy0tlqsvn/Sz6CDQl0V7k85VdMkHvEZb
-         O4JzistFKv20CfKAa4ilh9baAykplTZNX0T78=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796030405; x=1796635205;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796030550; x=1796635350; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IrP1GHjOnpCInSljoBvTivypZJ7IvL13FW+ryBJrqoA=;
-        b=MawwSrqMa7e9UZeEJLdz1IU21Znqir/M3ElaGDE1tIDu4WtCe3ECOi9NwsjG0vdQ3F
-         wyib3L+33YUPf8WIV6JimFdIHW2ndeZC7y8xX7v+7CwRq1oAH4SbXE9QaOnlqxvHarUk
-         BgAbJb4yBh91CkfUYBvYybEvx5I7BtvGiupjr0pbnWnRQGlW3KL6Vm15eiSQ6keoEobC
-         YwBOUyWCRpMw/KzhbWg0UES50cbQPKwfYB5FnYSvDy1Nymih1lb3Nd2dw8HaowZraxiE
-         RFRisiAnCYhWqG0440yC0UgMwKG8QwWl0cYUkbsHq6E/5qvpvW4xYmqM0sVTH+1G29RK
-         otcg==
-X-Forwarded-Encrypted: i=1; AL+hErG8gJwgQSe3vm6LwIrHCkZMz6btEXXuETnxm9kylYpR1s4tK0GBW0wDYu+lVBVuwzUBTMJbGGAzghUB@vger.kernel.org
-X-Gm-Message-State: APuU4Z/63b9O/6Ysnm/uEssM1ezvXAKUqdazi1rY+o3/TOdXqdrzBCI0
-	VnJOtQfWRB/CZkmMLewA2dEYNJE0NrAaPiedrImsXGrrvacKqoa3JCChnPG04SmgHmWOl140R+a
-	BRMa7cDTlt16s4cq01QgXcjY0qs5VwtPzuldqgxfm
-X-Gm-Gg: AZFdTZc4g0NIHoXNw2+k1jJWJWQGDSF2+UUrK6mKvBk9Cprtnajc8A5gDhtp9GqkHov
-	Ivqbgaqi2R4qxjl+jOHpvIOMxE10yjasDWBbTA2OoXk9li7xWI3khtFo3SaLO8iDKG/0GlHR9tn
-	vFB3l0k6RqxHTXDQ2v0GlIKCzohq/lu0sVgazbMOaMZ1jE63r/ythoLUSYKOOdNvuzp6W3n1Hz5
-	vQ55EtLSF93zm25aodkBJdILWqYz1nq6gKbZtb5tKuQ5WyqF6UnHXZk2khlvK8XrnK6eyQ915AT
-	GHgfh5DPRMi/vIElGCPYUFp2G6JuSCEa7F8zHwxX8RsuMl8OZCs8pWancC+NQaWu7Roh6viX4GU
-	OTWnDHIvPseNhfB02IEO/Aj+tBKtvv6LiBM3P6F6a0+JGSBg2TY+w2PBz4Hdus4TiLdc=
-X-Received: by 2002:a05:690c:6b13:b0:8b4:fae5:191 with SMTP id
- 00721157ae682-8b5204f1269mr117346607b3.56.1796030404848; Mon, 30 Nov 2026
- 01:20:04 -0800 (PST)
+        bh=MDtKfJDpIYC7stENAZSyFIWZW/uy10vmKaYrjjEVdtQ=;
+        b=IXwL7RDVnbdtjuxALA8Ms23qsIS7AJ8cFGVUXoFdzLwDqsflih76ERzIw/iPNRS8tx
+         uiK3X0FSZC4QujETWIrlAeYQSkRSuhzP0GDD6sEO9mmK58lYgHmRUp3T+sPnE3IeR+h0
+         lAyOkD2E6HDqKJ4udbkUQ/gMu1e21As9UIijP+C0mRmErNEKPkDkm0ZHADuvZ49dX2Fj
+         /k9DzCNElAwSb1ELfkk+Pu/5Xw6UuRJZ8tN/fHtwKz6LlLjqpnmFRQgktuAP+hq6izAe
+         N/vbRvCR3uggvEdDkuWfQSpXP9FfW57O2tTHsrDW2xWL10zTphqboL+lziacz77/WENE
+         uVDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796030550; x=1796635350;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MDtKfJDpIYC7stENAZSyFIWZW/uy10vmKaYrjjEVdtQ=;
+        b=OSa+KtfJCIQlCUrJCyXafrgr76uzQYzkFqIP4bf+OKQ4x9HW5UekF0Dt/9Ri9Kzou+
+         F6Na9/NzDStdK99rBndR3XwHVE3r62i8emjRl7Lq6R1Z98mtjf6Yvqwvx9rHwjQUvp0t
+         le021KJ+owpHZXq4muLSbqM9vCgpZKApdPRIRZsgCbvpkgvBrAiymLxVif13C4Vv9Bx8
+         Sx6VZKUaJxvSl0rALXZ4cw9ZzOQ2jLtUqBcqKp8/HK2SbnK8wmW9KmI/n2U4rKV+rynv
+         yEilOrXBq1xGsjPY3tRX7w4MiB6HE3p6o0mfx9LoHGFizOxt2qljqCKW5BqpfsyDRGnm
+         25Cw==
+X-Forwarded-Encrypted: i=1; AL+hErGj3ROuDA8OKVIYZuZsnpkwxz6l5GKrg4dLSuJ8uMS3KZ6u+K+Mdsy7/OKl03ON+tA1xuxz4AbK84sp@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/e6axJUbjm5BLmEh/YENXBmqMJ7bTa1ST2txMvSh3QhjmUXdL
+	Mi8uU7JQx8v9EhhMqrjWbafnNMGEZz2lTQWmEQlPjqo/oISkr/4DP1T6isu3OBxc3zYCOCOeFC6
+	5FciFzpltbRrK5y8l7kB/lW3BcUZwa98qwRFzBoioxm3XDKzeoVj1YGpFREeGdCWa
+X-Gm-Gg: AZFdTZd+UFvzCcHOfqg4PmNW09YMvF4r6CqeE/72YU63KcHaHY3YO77/m+tUtgfZyQ6
+	GpHCIEbEWvuWobv5AC3q+PB7+l2Drbp9cRLnjvWUacaCqdwp0H5apNi12+DI7P+uonmU15SkmCu
+	TodMlRVjgq/GCN9eLXpYK6YUTRn6z0b/kWIrCNSin35s9uaWvzYKrdkckdnj1vj8uZ2XSG0Eggt
+	DjszZu2TwdZMewLuey0oxztlwlrSFpCj0nuOqvxz08+W2DS60XJ0/4L5s4RuZP7iZTGvzvMwvOU
+	XAZlmJgze34CltTpbKBpCpgmePPZJGw9dlV6yXLtgbzM5O75rlrfUYOuOFdh5hmxrKqZRcYaPuZ
+	jXz8Qt9YQT4gJhaBecmxaSeC5trOVg4kyJ49ca9S5xgAXkR94dD4GkJpjiKlc2oyBjdgkAAuxzg
+	b9
+X-Received: by 2002:a17:903:24b:b0:2e9:9bac:2e90 with SMTP id d9443c01a7336-2f03f1aa1d0mr291455715ad.65.1796030550289;
+        Mon, 30 Nov 2026 01:22:30 -0800 (PST)
+X-Received: by 2002:a17:903:24b:b0:2e9:9bac:2e90 with SMTP id d9443c01a7336-2f03f1aa1d0mr291455375ad.65.1796030549591;
+        Mon, 30 Nov 2026 01:22:29 -0800 (PST)
+Received: from [10.206.111.19] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f11770df61sm48838585ad.53.2026.11.30.01.22.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 01:22:29 -0800 (PST)
+Message-ID: <fc643ae8-1fa6-4ed0-b5b7-c73f77647cb1@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 14:52:23 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,122 +116,183 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119035113.4046607-1-wenst@chromium.org>
-In-Reply-To: <20261119035113.4046607-1-wenst@chromium.org>
-From: Chen-Yu Tsai <wenst@chromium.org>
-Date: Mon, 30 Nov 2026 17:19:53 +0800
-X-Gm-Features: Aa3M54qRFszc3NOm6sKoeevfYgJQchZcsvoOb-1Z7Fr4FYxXMRtceJwUAtrc4vE
-Message-ID: <CAGXv+5Ev6fRMzYLwUULT__jih5kMDmn7yndj26PODyZo826s3Q@mail.gmail.com>
-Subject: Re: [PATCH v2] arm64: dts: mediatek: mt8173-elm: Clean up unused
- MT6397 regulators
-To: Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 04/10] arm64: dts: qcom: x1e80100-crd: Add ov08x40 RGB
+ sensor on CSIPHY4
+To: bod@kernel.org, Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        linux-media@vger.kernel.org
+References: <20261127-x1e-camss-csi2-phy-dtsi-v8-0-2793b8e5138c@kernel.org>
+ <20261127-x1e-camss-csi2-phy-dtsi-v8-4-2793b8e5138c@kernel.org>
+Content-Language: en-US
+From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+In-Reply-To: <20261127-x1e-camss-csi2-phy-dtsi-v8-4-2793b8e5138c@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNyBTYWx0ZWRfXySjmZFu+tYTY
+ Q0ik11+Jms/Dm9SF5SUzRt8yiWY9KwA2l8OWp/nEwXUHUfCQcczgF7PuRI8LJCBxSAvXoWsnGId
+ IBw7E0+tOglNoQsJlCVNedup+YjWemo=
+X-Authority-Analysis: v=2.4 cv=BZ1NQbt2 c=1 sm=1 tr=0 ts=6b0d4058 cx=c_pps
+ a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=VwQbUJbxAAAA:8 a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=7bkNsZ07kEeckao9TO4A:9
+ a=QEXdDO2ut3YA:10 a=3WC7DwWrALyhR5TkjVHa:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-ORIG-GUID: PZHF79_qdCaMbvoUTR5Oy3endgyGiH-0
+X-Proofpoint-GUID: PZHF79_qdCaMbvoUTR5Oy3endgyGiH-0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNyBTYWx0ZWRfX3mL7YLzuZr8z
+ TRP5mXoAAr8Jr/k/OOxpAXom4ANmsHSoQuBUFcUE2c94NngYk1Ym29rL0WsjR/XWzH1HM3CgGeh
+ 3Zvz+YJhBMWEo/TqG+D1+e3n88RWU9O+n2A0ieZEc5tAhUBwzkh+vuFYTMQHtH8AJy7XOwuNbWz
+ SJO2lL2QHB4kLYBZMD13XTyQrk3G02fZAO73lDQHXQVAWteUGiFy9XKjYPy3eo75ikLYG5DYGzJ
+ LH5T6i5xeJEJgq54lh1Xtemk0QC6Jl4QkSxRISk8lvdMZ6JCxj8f6mYpLopF17VONSKS3Epnn3K
+ Zi+P/PiUnvoU6OKubRU3+DbowrCx9qResPBTde8YRVF0Qqxr6i3EK4FnfH8PB171YKrsDvVcWYy
+ 7mEj1sulOQI5hH83FSuo9496i7WFqIglugb2naz8+vMsNGTZgQ5bX1MeNZwWldvim7+0DTy2L9O
+ jrcrdQDgcH1BWey1k6g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 suspectscore=0 phishscore=0 bulkscore=0
+ malwarescore=0 impostorscore=0 clxscore=1015 spamscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300037
 
-Hi,
 
-On Thu, Nov 19, 2026 at 11:51=E2=80=AFAM Chen-Yu Tsai <wenst@chromium.org> =
-wrote:
->
-> Several MT6397 (MT6391) PMIC regulator nodes in mt8173-elm.dtsi are
-> not actually used on either Elm or Hana according to the board
-> schematics. They may have been copied from the EVB dts.
->
-> - buck_vgpu: Output pins are unconnected; GPU power is supplied by an
->   external DA9212 buck regulator instead.
-> - ldo_va28: Only connected to a decoupling capacitor for the PMIC's
->   internal audio codec and fuel gauge ADC blocks, both of which are
->   unused as both boards use an external ALC5650 codec and EC-managed
->   smart battery.
-> - ldo_vgp4: Only routed to a test point on Elm and an unpopulated
->   resistor on Hana.
-> - ldo_vibr: Output pins are unconnected.
->
-> Keep these regulator nodes in place so that the regulator core still
-> considers them constrained and can disable any unused rails left on at
-> power-up (such as ldo_va28), but drop all their properties and unused
-> labels. This is meant to preserve prior behavior.
->
-> Checking the regulator nodes against the schematics, drafting the change
-> and reviewing it were done by an agent. Manually tested on a Hana
-> (Telesu) device.
->
-> Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collab=
-ora.com>
-> Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
+
+On 27-11-2026 19:57, bod@kernel.org wrote:
+> From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+> 
+> Define ov08x40 on cci1_i2c1. The RGB sensor appears on the AON CCI pins
+> connected to CSIPHY4 in four lane mode.
+> 
+> Signed-off-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+
+Reviewed-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+Tested-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com> # X1E CRD
 > ---
-> Changes since v1:
-> - Rebased (so "arm64: dts: mediatek: mt8173-elm-hana: Unmark trackpad
->   supply as always-on" is not applied)
+>  arch/arm64/boot/dts/qcom/x1-crd.dtsi | 82 ++++++++++++++++++++++++++++++++++++
+>  1 file changed, 82 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/x1-crd.dtsi b/arch/arm64/boot/dts/qcom/x1-crd.dtsi
+> index 71c819aa2d43c..5f66e23e694db 100644
+> --- a/arch/arm64/boot/dts/qcom/x1-crd.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/x1-crd.dtsi
+> @@ -6,6 +6,8 @@
+>  #include <dt-bindings/gpio/gpio.h>
+>  #include <dt-bindings/input/gpio-keys.h>
+>  #include <dt-bindings/input/input.h>
+> +#include <dt-bindings/media/video-interfaces.h>
+> +#include <dt-bindings/media/video-interface-devices.h>
+>  #include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
+>  #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+>  
+> @@ -933,6 +935,70 @@ &gpu {
+>  	status = "okay";
+>  };
+>  
+> +&camss {
+> +	status = "okay";
+> +};
+> +
+> +&camss_csiphy4_in_port {
+> +	camss_csiphy4_inep: endpoint {
+> +		data-lanes = <1 2 3 4>;
+> +		remote-endpoint = <&csiphy4_out_ep>;
+> +	};
+> +};
+> +
+> +&cci1 {
+> +	status = "okay";
+> +};
+> +
+> +&cci1_i2c1 {
+> +	camera@36 {
+> +		compatible = "ovti,ov08x40";
+> +		reg = <0x36>;
+> +
+> +		reset-gpios = <&tlmm 237 GPIO_ACTIVE_LOW>;
+> +		pinctrl-0 = <&cam_rgb_default>;
+> +		pinctrl-names = "default";
+> +
+> +		clocks = <&camcc CAM_CC_MCLK4_CLK>;
+> +		assigned-clocks = <&camcc CAM_CC_MCLK4_CLK>;
+> +		assigned-clock-rates = <19200000>;
+> +
+> +		orientation = <MEDIA_ORIENTATION_FRONT>;
+> +
+> +		avdd-supply = <&vreg_l7b_2p8>;
+> +		dovdd-supply = <&vreg_l3m_1p8>;
+> +
+> +		port {
+> +			ov08x40_out_ep: endpoint {
+> +				data-lanes = <1 2 3 4>;
+> +				link-frequencies = /bits/ 64 <400000000>;
+> +				remote-endpoint = <&csiphy4_in_ep>;
+> +			};
+> +		};
+> +	};
+> +};
+> +
+> +&csiphy4 {
+> +	vdda-0p9-supply = <&vreg_l2c_0p8>;
+> +	vdda-1p2-supply = <&vreg_l1c_1p2>;
+> +
+> +	status = "okay";
+> +};
+> +
+> +&csiphy4_in_port {
+> +	csiphy4_in_ep: endpoint {
+> +		bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
+> +		data-lanes = <1 2 3 4>;
+> +		remote-endpoint = <&ov08x40_out_ep>;
+> +	};
+> +};
+> +
+> +&csiphy4_out_port {
+> +	csiphy4_out_ep: endpoint {
+> +		remote-endpoint = <&camss_csiphy4_inep>;
+> +	};
+> +};
+> +
+>  &i2c0 {
+>  	clock-frequency = <400000>;
+>  
+> @@ -1585,6 +1651,22 @@ &tlmm {
+>  			       <65 1>, /* EC reset */
+>  			       <238 1>; /* UFS Reset */
+>  
+> +	cam_rgb_default: cam-rgb-default-state {
+> +		mclk-pins {
+> +			pins = "gpio100";
+> +			function = "cam_aon";
+> +			drive-strength = <16>;
+> +			bias-disable;
+> +		};
+> +
+> +		reset-n-pins {
+> +			pins = "gpio237";
+> +			function = "gpio";
+> +			drive-strength = <2>;
+> +			bias-disable;
+> +		};
+> +	};
+> +
+>  	ec_int_n_default: ec-int-n-state {
+>  		pins = "gpio66";
+>  		function = "gpio";
+> 
 
-A reminder to take this patch so it lands with the other cleanups already
-merged.
+-- 
+Regards,
+Nihal Kumar Gupta
 
->  arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi | 26 ++++++--------------
->  1 file changed, 8 insertions(+), 18 deletions(-)
->
-> diff --git a/arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi b/arch/arm64/bo=
-ot/dts/mediatek/mt8173-elm.dtsi
-> index 1b8f1b6fd788..ac5e9e387294 100644
-> --- a/arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi
-> +++ b/arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi
-> @@ -988,12 +988,8 @@ mt6397_vcore_reg: buck_vcore {
->                                 regulator-always-on;
->                         };
->
-> -                       mt6397_vgpu_reg: buck_vgpu {
-> -                               regulator-name =3D "vgpu";
-> -                               regulator-min-microvolt =3D < 700000>;
-> -                               regulator-max-microvolt =3D <1350000>;
-> -                               regulator-ramp-delay =3D <12500>;
-> -                               regulator-enable-ramp-delay =3D <115>;
-> +                       buck_vgpu {
-> +                               /* unused */
->                         };
->
->                         mt6397_vdrm_reg: buck_vdrm {
-> @@ -1017,8 +1013,8 @@ mt6397_vtcxo_reg: ldo_vtcxo {
->                                 regulator-always-on;
->                         };
->
-> -                       mt6397_va28_reg: ldo_va28 {
-> -                               regulator-name =3D "va28";
-> +                       ldo_va28 {
-> +                               /* unused */
->                         };
->
->                         mt6397_vcama_reg: ldo_vcama {
-> @@ -1079,11 +1075,8 @@ mt6397_vgp3_reg: ldo_vgp3 {
->                                 regulator-enable-ramp-delay =3D <218>;
->                         };
->
-> -                       mt6397_vgp4_reg: ldo_vgp4 {
-> -                               regulator-name =3D "vgp4";
-> -                               regulator-min-microvolt =3D <1200000>;
-> -                               regulator-max-microvolt =3D <3300000>;
-> -                               regulator-enable-ramp-delay =3D <218>;
-> +                       ldo_vgp4 {
-> +                               /* unused */
->                         };
->
->                         mt6397_vgp5_reg: ldo_vgp5 {
-> @@ -1101,11 +1094,8 @@ mt6397_vgp6_reg: ldo_vgp6 {
->                                 regulator-always-on;
->                         };
->
-> -                       mt6397_vibr_reg: ldo_vibr {
-> -                               regulator-name =3D "vibr";
-> -                               regulator-min-microvolt =3D <1300000>;
-> -                               regulator-max-microvolt =3D <3300000>;
-> -                               regulator-enable-ramp-delay =3D <218>;
-> +                       ldo_vibr {
-> +                               /* unused */
->                         };
->                 };
->
-> --
-> 2.56.1.708.g77570a6a1d-goog
->
