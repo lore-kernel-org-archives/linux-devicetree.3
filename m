@@ -1,103 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058560;
-	b=JYdVSypXoHksqosSJ68lh6IOiMuyJ4XkHwYQhiywXQaNCL3Ih0/F7sMsef1u0ZX210KA
-	 +/llezCGeMDFXD8t0LzVVyeHVJvyua1rH3hPuAcnfsZzqMw9Ke/0tQSQ9n68qvyOz6HY4
-	 7Q/ZDR8tobj79AB+MyJB7/pGZs1wOCtOrFncWRWVd4X4w9dHSjmifSSl1OCqww3s/KpNH
-	 H0+nrqXLdcMayFaVwwRsxKNLiDaJM5CZaw10Rq/VFVv0NVlgrBh0+ddSawXAdhhSCpbG2
-	 2S5euKWHAoWkSy8h1IwtqjFvbUhkzGOg5u1lxYDJ0o8IZBoqnawumwXrFW9PNLVzwaA==
+	t=1796059023;
+	b=RicUxydYP5SRSBc3g9aYm0LlTQWhKt/gzDci0mKQVl8O4/wCXfV+VPvCAGAxK/CAqrmJ
+	 n3o0dKG6zrIsy4I5hK6hdf1MQAAPgcIz/qkM/WSFfpp9VN8Z8tyqnTO9dk/bcG/XVa4SN
+	 284ZBnQ50Ut1UeaMErheEHRrOM6P0nxTx8D+GF4dTvBD+xWVipt2/ifImzsk+Uy+XI9uW
+	 lXMhdhMlu8m9JXXGBXCdbKHLXQK5tGEEI0NFn0GP332qymrGWyYJr+zZuMfWIH3F9tl7/
+	 gJrSDGkelU9KdfenSXzRI9Gi4kWi8nTmir5wJ4YhxA3p8P0j8cIt7yMDVhp45dbSBUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058560;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059023;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6O+haZYhzMmxUF/z3qPXXLrpiL6BiFf21rr9nO1HHNA=;
-	b=YN3u09Zr1GyCNpL3hOFCEAbCH3eZH1glXI+yctcJxj63IyEZ0Dd3fBLR+hUSMcsewZv0
-	 NOrFb2W6lBpWMT7MS2h4neVC8tl9LrpDLI0s8ZdMhzmKCnSZJmYIn2zIJAZxGdi8BYSDI
-	 Z4/lcxU7MMDiQ+okR6eyjGLhV58LG9CZ5sdP0iI93VZBdKc/P8Pzo+MRao0iz1RB8sbJb
-	 x0Yd+O6Bgzm64TsAtgBdN+l6wNlt7/+vRikdOyJPqb0Hze0ys3X5UuTczzyA/WztslE+z
-	 30LRgCwPIb1kZcykspiO0cVcekjLHt0DjuMgtfjMIdkiCAa9emJSzT6zudG3PRZJkzQ==
+	bh=IdiKyj/iQUYlf3a+nF3Gr8bU2lIcHolwWMgTwBYjx9E=;
+	b=HUX19l+6hUG/zyeWk9ADPnpWFHclrgzFdtIa639zYeCLiNRwoR84p4kXlTEs6bRmSH1+
+	 EN5yLcCJcjGjktkwtnBRlJJ6TID72vJ0/a8V+9gk+HK/hpcnFofILo5KcvO+BLaBVG+xu
+	 R5DiZNp3ZPFFzfKSy4pKzGdxl/pdUlpGIKg3on9EPmu9ObskKd+nWVVJjhaHu6upday1F
+	 uen6VsTs5WiyzSxd1xP3hH7bGCUo8CP0dH7boLzgpaV6eAPYYJn4aLzJbTt6D1rG1g5Dh
+	 o9sn/y1uUnOJfIcxQlmfNHwNUOrno0wuKKCYt5Ue0bytgFZxN6ugEc7KEPZIm8ONobQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LaIYadAE;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLMwqwiJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 507D0606A684
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 17:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 507D0606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12D27606A31C;
+	Mon, 30 Nov 2026 17:17:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LaIYadAE
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so65531915e9.0
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 09:09:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796058559; x=1796663359; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6O+haZYhzMmxUF/z3qPXXLrpiL6BiFf21rr9nO1HHNA=;
-        b=LaIYadAEL2DK/bDd8Kf/HcCDBCjuR7OB3wt+tRVHbDl+mO/OPeSRWS5tFpoD3emvFi
-         TytQGEUZDBv180grtYzyX5djf2QUqKv1cTmeCB51YrG46hRAQcJO0jQUe1971XGKkGbj
-         gjBomzJAAFRRYTL0jG9o/Bx83idv0LakoyI72liWQr2T1XxkZzyplxsNVmWRv95gIm1y
-         c0+hjKPcD2Gn8eydzOpcw61KTWChoLt3KKqbCIiULBmosu/auR5i10iNeQNPLMH2v1Ry
-         V93NywIAVMFFEY3ZNU5VxFp1xLd+pcrnaNkgfgidXC19iyddcASoze4abQqQQ3oMUjW0
-         T2GQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796058559; x=1796663359;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6O+haZYhzMmxUF/z3qPXXLrpiL6BiFf21rr9nO1HHNA=;
-        b=Z0oN3aufzawIpfGu3dN6SyLzFpUzz1h10FC1huT+6vYx+YxdxidvO8ErDTPdBQYlGf
-         zm/7Dsuvxyy+w6T43CLYFXKHgVoNi0rTCMgfVajHuhrTWaq+5rUhcxqEx7Lhku0tFv/d
-         cl6GyxLRC6FLQa7psbEXT92rDXXx69+gYu5/glCGnfOuWce9FIXX8E+EoU7hIkKcqRMM
-         Ef+fE7vUcIzLU3MOsdxpjJJm7DaKHGeA8H3N2Z5coSwC2M6QzuDXEv9S5SXrrNv1D14u
-         73EyLndf4Bid+68U0zzx1muSkvLWirfDbiZwDg3BLfljxP8vDm1yNkAGSRTEiJoXVYcU
-         iIVw==
-X-Forwarded-Encrypted: i=1; AL+hErEFIRPAoPB/LScvYH68HrcpdAtbTETDUBgRODvNckuvcfMTrlES3lwQ6en5svbRbP+C5jNK7MLZHWVr@vger.kernel.org
-X-Gm-Message-State: APuU4Z/YJnt0QBjhfY10nIkXjbHne1norRr+YF3Y5wCOKTdIa7VZ3xEX
-	dUZEnwLNDxaLw15vn9xW/PA3TImq4uEvxEGkmh6FYkhkFOoK5sOpuSa8
-X-Gm-Gg: AZFdTZeKUOOohh/bZjSJLppYV+ST++GqQbskboRqjcMSeXi+ilU3oY+8t9T3AdANnr/
-	cKmhUsCcW+44rlwnfwa1sGrtXZQYhAwsJQAxg2e2McpV0RcWsAjQUA8cuQ3Fn6zkxvL5d8Lj52J
-	BCYeahe57Y9Eq2DdD9eqp/N0uMsxV8TShf9JoYFwc3t/3lMywWa9RX5My4+LokZW84KtOpaEdWR
-	sOHmGn9BnwAVWBWdFthbBEkcOHspZU9KvHTTx/uoQqU3JSdv5cHilXEGUpw7w/Fw+Xbt9CT6A2S
-	3VVV9DcufWYj4ZDTAW5slA1l8bwYHUc8N8RYGpqhCDKwUm63XiUmONS3emy+vP/oXkrscUHO6WI
-	3tRx/Fr+Ln55JCW1hbTk4dIzFS3UosiGlWfRpTeepGpB64wK7UQjf/cjgLaI/9mO/aBkWBRYNqF
-	KsRIQeqkrddLdb/IkEWJU4z+pThj0L/mBeQzu0XOZfTIyx5339hfbhGwa9IRiyuMB4ZZYb1NTn1
-	K28udFnQVGfxNWU8hMdIeMm5TLXCbtOgNw1w7oB79uS5KDzoctCnn+Lm0PZjfxU7TSnJrierBO4
-	+fpnyLYP7UlmuTapXJQ9bKRncV98Ja/2ocQxpkTBSRlefd/Xhx21/VHIEKwDPFklvtFv/2SNVdD
-	W+QMTPa/ov4EzqxUGhpjyYp9PaQ==
-X-Received: by 2002:a05:600c:4e94:b0:4bb:b796:66f5 with SMTP id 5b1f17b1804b1-4bbb79667d8mr227528085e9.6.1796058558574;
-        Mon, 30 Nov 2026 09:09:18 -0800 (PST)
-Received: from grig.fritz.box (2001-4dd7-b726-0-868b-9925-e1cb-3b72.ipv6dyn.netcologne.de. [2001:4dd7:b726:0:868b:9925:e1cb:3b72])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1009436075e9.12.2026.11.30.09.09.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:09:18 -0800 (PST)
-From: Vladimir Kanishchev <grenudi@gmail.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Vladimir Kanishchev <grenudi@gmail.com>,
-	Georgi Djakov <djakov@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLMwqwiJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3BB1F0089F;
+	Mon, 30 Nov 2026 17:16:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796059022;
+	bh=IdiKyj/iQUYlf3a+nF3Gr8bU2lIcHolwWMgTwBYjx9E=;
+	h=From:To:Cc:Subject:Date;
+	b=nLMwqwiJCrkBNRG7acBmLYcRJH3PITvTf7Xjb8lDkcgltwhfBsnbWJsYuH43yk87e
+	 NloZxKOSWHg0Cp9MAb59x9J03pW7MWAoaha3M2wpbvK+2jMpvA96mlyq9zkE68DtsH
+	 ByH30GRum+Zgg2Q5+WPFDyUyEua2/7cXRvVsQqd47oSClAEOFjLw7yiAnTh0vwDW6/
+	 LKJbbpzpVPQSlbvlyIuzGuIqOAqNt2yivjUFqk7jQF3AJjREvI2/xs8p/koK5LD5cw
+	 1/1vynEx2iRhTGJRA2ZHZw6g80azgS2YfZc+iehyv/Uul8juYrp3WA7ZaS3CoqneFi
+	 UVFUoBngD09uw==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: netdev@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/8] interconnect: qcom: implement support for MSM8998
-Date: Mon, 30 Nov 2026 18:08:51 +0100
-Message-ID: <20261130170855.3784416-2-grenudi@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261019-msm8998-icc-v1-0-c2da3934b6c8@oss.qualcomm.com>
-References: <20261019-msm8998-icc-v1-0-c2da3934b6c8@oss.qualcomm.com>
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH net-next v2 0/2] net: stmmac: add SL2610 ethernet support
+Date: Tue,  1 Dec 2026 00:56:37 +0800
+Message-ID: <20261130165639.12839-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,18 +73,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Tested-by: Vladimir Kanishchev <grenudi@gmail.com> # Pixel 2 (walleye)
+This series add SL2610 ethernet support.
+ 
+since v1:
+  - switch to one MDIO bus solution instead of MDIO demultiplexer
+  - remove patches to add eth nodes to dtsi and enable eth for rdk. They
+    will be send separately
+  - add constraints for interrupts, clocks, resets and so on
+  - update dt-bindings example
+  - use .set_phy_intf_sel()
+  - use PHY_INTF_SEL_RGMII and PHY_INTF_SEL_RMII
 
-Tested on a Google Pixel 2 (walleye, MSM8998) with all 8 patches applied on
-v7.3 (b4 shazam of this thread), together with Konrad's "Assorted fixes for
-icc-rpm" v1, which the driver needs: msm8998.c sets .qos.aux_qos_port and
-does not build on v7.3 without patch 4 of that series.
+A consolidated MAINTAINERS update will follow once the subsystem series
+have merged, avoiding overlapping changes to the Synaptics entry.
 
-Booted from RAM. The providers probed with no error in dmesg, no oops,
-and interconnect_summary lists the NoC provider nodes with
-c900000.display-subsystem and a8f8800.usb holding paths: neither MDSS nor
-USB deferred on their interconnects.
+Jisheng Zhang (2):
+  dt-bindings: net: Add Synaptics SL2610 DWMAC
+  net: stmmac: Add glue layer for Synaptics SL2610 SoC
 
-That is all this shows. Only the display and USB consumers were exercised;
-gpu, sdhc, ufs and venus have interconnects in the dts but were not
-measured, and no bandwidth or performance was measured.
+ .../devicetree/bindings/net/snps,dwmac.yaml   |   1 +
+ .../bindings/net/syna,sl2610-dwmac.yaml       | 128 ++++++++++++++++
+ drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 ++
+ drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 141 ++++++++++++++++++
+ 5 files changed, 282 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+ create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+
+-- 
+2.55.0
+
