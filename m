@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001958;
-	b=zfY0CSkfXIFu8Jd818t64YCknki0DH9qYZQGreATVQEzl7xICS809PuC4V4IR2WziUO4
-	 uIr3ryCUQhGoXjEacxf5kgHOQfsDKV8JO9mcOwQ6+T7ofoR6jMZg86SAlfvvk3b2kwEZQ
-	 IxhiscO2grpDOT9XA+an5lPH3sNRT++GC2X5AU2BuSwPEr2YcSFQP54ALJF7HVPwJf/5l
-	 O4ZjK0W0WZS/qxJd1UU9+f7sZO6EmCCFyGUAUYCGqGR2Qp/3IFIsOFFG7GFJBHsZmbcMs
-	 K4JqxjDvq2KQx6WmzrOdOmdllocoPAgTpQe5Rbs1N/1QL/H4to+xUo8ucSwQUDa5oZQ==
+	t=1796001960;
+	b=Gcm3Ov3Ru5AZm/ObPfibl03e1hPrZNYogD4lTCHoFhg6kxog7sdvWlXh2JAHpbMoE269
+	 DzH//tMSoKFLR7v4lo5ecROLUwQ5KBot4KulklwmgUteI9AY/eEsVuUPp/zwCY8mzz7lT
+	 +f+kUpICv+Yv6T/oe4y+EI0pb1A7npRO0mG6iFHYW/A2FMkdFsRE/N43k60GJiG/rrbYR
+	 DvB+WdEAh3EpXcIIjQs2xmAbHG1FojEidKEzG6tSfZrXWBajGjjoZB+NTJrHheQJIb2/V
+	 UafC56bF3BI4b7i0Y3vt/dXn+VzlqXGw3cfAKVk7FlsYemuYptgVKPAV0baWe7gnp9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001960;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BNA79w9/r6NBy9bWG30+5ohz/9YTouTwVCKrfBSa+VI=;
-	b=z4OyPZ8cgp3TySLceKxJ4cYqNDjiVfrF+GttKHbutIqK6Iiqk9teGec85dTd1/dlZWJE
-	 vbeN8H/rM8JXQpQT8N37drzMFDUE+ScJbp6wFRF602S9bBndfZHTdv7in8nK98lqq3PHA
-	 6qVh6GNlqOpjMMyuAIG36iKTmcsXpys/uate5a71CcfHzmkj4v6c39zbOiFAtNtiCI8Xc
-	 uQYnC31KZWM4BURY0c290sy57C42NMMDosmyFj7W5kraSWLsc8D6hWcXgD77bGbrZw5+L
-	 ph0c8d6pH4bcRu2WcsMb65nZaldGyfJpkf4VWuuASJZiV7L+rj3pDe5BLWDdkcdwi8Q==
+	bh=XeNH/mD/XuEnMx4dE5ho+4drptvDq8XyHkKx10G5L7Y=;
+	b=XRtwTYev5ZmvTwmkEmbQZ3iqDdEG3+FCBjXIYNlQa9vVsBayETUYsAiv5VXxi62aqgJx
+	 sI7/A5nhBYKoblB+SZye14a0Hfbtzo8Y5i4AGki0+Z20jlkszapIw+HKzePX/lFl0b7Xi
+	 0MV9+zIrgdtT0LVyK3qkQOhnwoDmFtZuc5EGz0CyWWqXimfE4VIn+mtpB5rWklBKeNKJ5
+	 9GLpGwo7L93I2iqajPNDT+sOMwoah9mIZDOujR3sGVqugQ7vFtkbehOTOv8m2W9XFH+9f
+	 29OHxjAMqjXrb8AFrJFH2EvGHFVdy7Lz2gUsWgZgsE2GprYogpiy40xazmP8780LpJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jAyDdJOQ;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IvmDm0zD;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7620606A681
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 01:25:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7620606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6871D606A680
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 01:25:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6871D606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jAyDdJOQ
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-491846221ffso8714198f8f.3
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 17:25:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IvmDm0zD
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so8991927f8f.0
+        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 17:25:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796001956; x=1796606756; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796001958; x=1796606758; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BNA79w9/r6NBy9bWG30+5ohz/9YTouTwVCKrfBSa+VI=;
-        b=jAyDdJOQOFxPIwcCC6lrH/Sia14jYhxb4uQfxyPS1LI/ql7M3Ww8G+8JrM6tKzGuiG
-         9Yakg5Yq7mTNCs1ASPaeuh8qk5SnPbDH2ZoQq1H14XuueZR7cnWGff6kM6P16FqPfe4b
-         r3XE4LJ50zjpLgIgoYhe8fN+3zQaBF/AjqUfG1panxmsFBP7bjWWQkkg+BUSoPYO3+L6
-         +461ndNg04HTNTt2baHxUJEX+lt+s1nRMttxSnLEFOnqlljeC7FyfX5S7ISOVwEAtnYV
-         n9LPsQNXfJYKVaCzohABr1+0lEcpIrO5YNQofa6kU0ai8fpET1C2fagRbSo/i5Rmz0KY
-         n2kQ==
+        bh=XeNH/mD/XuEnMx4dE5ho+4drptvDq8XyHkKx10G5L7Y=;
+        b=IvmDm0zDXWWZEQf1x5buU1S00ySAZaxTJzUIHsfqs3Ahua0S7zWBas7ab3j9Mk2/LB
+         uY2YeAQs/a6qRMKyhvb60+lLMoBrdGJi/8DAYI+1WzmWc8imw7vIi2DPZHIx1bQd0/n0
+         aaJZ/lxcPPvfZ2tV/tPsocAY53Cdy/RRh2trzka3iXGH4uRuHNq6drBxwzUOiHC9ACvG
+         UfyhB/7r0locKaRRfCYyZenJd3nTFMOO9a8lqrD9EgRrStPBbW4NC5yS07E13wfFs9Qe
+         RpLzJsuaNbKCgrvxBP/Zy7exfb1e1hc3k9t1KNc9rWuazmXpy3mEvX0g8/IfBLFxT4R5
+         gQ6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796001956; x=1796606756;
+        d=1e100.net; s=20260707; t=1796001958; x=1796606758;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BNA79w9/r6NBy9bWG30+5ohz/9YTouTwVCKrfBSa+VI=;
-        b=a851D/+m8d+T26VU2UlFeYmtocVPwnrXXKPAdnDQvq6r+coIoaS/K1RAUig2Z7Txdl
-         nyeTy4/t+v1Wx6QtrSGo2YKtB3RuwNTH9SJm6zUPlGgpKXxczO+AU0H4admgLPFgQhbF
-         zHrYA8ICJtAn3ga4gcvumi6YbN6i1zRVnnX9NHt6rYHRnfHJ+wC6iz2OhY3MsEzafLSn
-         IVjUSOL71tXQe7jv/RXi1nEiE7sFJHLQefGDFRsi50h2vCiHoHYFE0xhZo5of+DHKlQL
-         EZDYD+WTAhdmrDIJlq0vAjsu2UwbkU8bQOQLuyP4+owFWNjYumXncZYegMFO1EbgBC5Y
-         4OjQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnz1fAJAYHCji+sQPROHrgp46LldNcEWJGyEvqJeofQMTHfjy9RXAzYhKMij9oLaql3YZ882Kwv8JL@vger.kernel.org
-X-Gm-Message-State: APuU4Z/5FPnvGeN2SlbEzETYkrfcEX80qRm/bq5o3iY3iLcZz8lxzOVC
-	DwnSqr/RXu8gllr2wiygQEqTTr464T9hmLhJcoxJUsUhWi8Pb9j9QOHi
-X-Gm-Gg: AZFdTZe4tMCKsFA6mxCwnAMwadd2QfSOyg4UsQqYaThgkdkyQz6LGi6+pko+7XUtIwj
-	vNS48wIHkpCTNdqeLcn5NAHFBQKwCnSRgOUXN915M1eFL8FHBuA+BBFnUhQLshMjAyf/n0NHtbr
-	PWkcqxW7xuj/w7fDrNxEvi7rXj3T3ZLiZnhITsd4Gq8b3yHtxVxSU0dGfCJVLSNls+P4rdpaktN
-	dYwUMjy68A5hzD1jQryGnL/UMG8CG4Pa9+Z6NKdPOai4qH0/VzdU/0dNFga+YekpEzQ1Pvy5PwN
-	OlbMiGL9putZWUnrkHugdiDLS8AOvzNnidMNtz0NanQ7AXAkSS7PC9ukTZ3obVuzZEx5fXsSqol
-	TZAa9bxKhQzanKaLKv0JumF5Brp1dpUaXOxfW7EgxqvolvsqEWH5UTe5hjGZXPxpLPAl1IJ4pHj
-	c/iaaRWF3E3jJZDeFiKrrPc4qcXagI2Gch+njFyPgwVHQg4/XzwCGPFylu8lnqNwz+WZZYKiMW9
-	b+vOx8oamwBluaySteRFGpm1eG34Qjr4NrTrTJK0QkPppdpZMsp7CeW0Zid7MhKGCIVSC7H2Sq/
-	KXU2FUXIRMIETnjSzK8p/S++8I0j1uiSKgIRPj7FVxn20Dkutr7zp7alVKLMiAq3kDh/TFve2qD
-	bp5xVT842SREXx0LYjQ==
-X-Received: by 2002:a5d:4b8a:0:b0:4a7:b8ab:df75 with SMTP id ffacd0b85a97d-4abb4f5a070mr49489990f8f.44.1796001956051;
-        Sun, 29 Nov 2026 17:25:56 -0800 (PST)
+        bh=XeNH/mD/XuEnMx4dE5ho+4drptvDq8XyHkKx10G5L7Y=;
+        b=nJVQ9acBPoqSHgA6etaiT+OX+itDUbiCLIIhOQ/55pysdwZQrnY4lXlpMEbhJWaWbg
+         ktm7Jx56y1W38m41l6oAgUfwHbNQDVVTTV6vjhiQIJE7wE+5sufS5UfamyDuTcWf/hnW
+         f/KRvj57ADKRmblmczq7Rka61FwFONv1JS/qsLIsMBE7uNY8IuFLK9IU3J+pRH5ixFic
+         Uohc4txwvvBZktpdZwKH1MxavGVvmhvQh6gHPJQdINgcH4u2U2ozNQw+cfbblm820xND
+         fkmdr9EEufxgagawt1j5uyE4HOMpwlcD6g/LPneXdGchokh42ozZBHpFB/q2W9BzYNoc
+         A8qw==
+X-Forwarded-Encrypted: i=1; AL+hErFXbLLwDI2t+08duCTWqyH84+iaTzStJFS5k5Zfo9OUxAa2B7b4nKMnQrArKTjSQpsP79Yy6eI+9WOo@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RF5IB1/TCqFuo/08G26VOq3AFJR5e7DMqFPF2GD7M/LgaOeoz
+	0SOQ6oAdJkSe1Gn6zIlS2kntnSSd7rOLS4AEqVKbAietLXf5Iw5TrDbw
+X-Gm-Gg: AZFdTZdMHDAioK8Rafyd6RqcZazrdvySwMtEplZXjTCeZUjIYhe2/s2vttsZx/otq3s
+	/sFRlNc/hXxxP3OKdmuRy617xhntGXlpk8uBAS1bwKe01SK7CcTKCkN2vyjIJdmZ4qabGzNyVFH
+	yE/ybNHjNo2g0Mzsx5hgwiR/AdohGLR8j5TLVxu5LcMwATZzONi/izTSgundSFAjB6FykWXMBHo
+	7eNr+7nDrpn2FFH4WsmMQOCVVgXZdc6qjeDk4pLebU8fAXPJF73DjewQHm+UjiwMnUCTSCJa02z
+	oXYPUL0VD7rOJFuZHSWSWCm8Xr//O23HmU7i7LQ3lry2ldgZ3VfGQXXuoNicVDQA+2afIUWN8PI
+	J8g6C3q3E2tNf+AAxs2HDyrc0+hNoLM97a4pWaVWtkAfnkEdMVehmpb+Vow+n/Kj9QA7zw1L/yW
+	L3gFu2S01eLOdK4nw6cewQHugiMues5SUb2GoD70szKNFg+QvC3k+PZaSVH4Fak+qLtTUYua+6Q
+	AM0Af664gOqsDTgmzNErNA0gOkAA1SyovyCbGaAkkURRyZbvp334Nyn5S3vp56HtZt1NGbT6MgS
+	Ztk2BCYUcURzMOm6Nb0Kv7NrGlC1O3Q61eJS+uatiaueyIMrIglJdBfkAyzJGTydjfUgG6oALVl
+	qWFbpmWEej3IqGcpaow==
+X-Received: by 2002:a05:6000:178f:b0:4bb:c85e:d565 with SMTP id ffacd0b85a97d-4bbc86e17b5mr25270498f8f.55.1796001958437;
+        Sun, 29 Nov 2026 17:25:58 -0800 (PST)
 Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm36833570f8f.54.2026.11.29.17.25.54
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm36833570f8f.54.2026.11.29.17.25.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 17:25:55 -0800 (PST)
+        Sun, 29 Nov 2026 17:25:57 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
@@ -92,9 +92,9 @@ To: Stephen Boyd <sboyd@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Cc: Christian Marangi <ansuelsmth@gmail.com>
-Subject: [PATCH v16 7/8] clk: en7523: generalize register clocks function
-Date: Mon, 30 Nov 2026 02:25:05 +0100
-Message-ID: <20261130012507.660547-8-ansuelsmth@gmail.com>
+Subject: [PATCH v16 8/8] clk: en7523: add support for Airoha AN7583 clock
+Date: Mon, 30 Nov 2026 02:25:06 +0100
+Message-ID: <20261130012507.660547-9-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130012507.660547-1-ansuelsmth@gmail.com>
 References: <20261130012507.660547-1-ansuelsmth@gmail.com>
@@ -109,57 +109,307 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Airoha AN7583 SoC will use the same logic used by Airoha EN7581 SoC to
-register clocks. Generalize it to register clocks defined in soc_data.
+Add support for Airoha AN7583 clock and reset.
 
-Add the clocks definition in EN7581 SoC to support this new implementation.
-
-Add the .num_base_clocks value to declare the number of base clocks.
+Airoha AN7583 SoC have the same register address of EN7581 but implement
+different bits and additional base clocks. Also reset are different with
+the introduction of 2 dedicated MDIO line and drop of some reset lines.
 
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- drivers/clk/clk-en7523.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/clk/clk-en7523.c | 237 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 237 insertions(+)
 
 diff --git a/drivers/clk/clk-en7523.c b/drivers/clk/clk-en7523.c
-index 59eb41f9fa80..e91fb9c066c3 100644
+index e91fb9c066c3..07d9e1887580 100644
 --- a/drivers/clk/clk-en7523.c
 +++ b/drivers/clk/clk-en7523.c
-@@ -151,6 +151,8 @@ struct en_clk_priv {
+@@ -13,6 +13,7 @@
+ #include <linux/reset-controller.h>
+ #include <linux/spinlock.h>
+ #include <dt-bindings/clock/en7523-clk.h>
++#include <dt-bindings/reset/airoha,an7583-reset.h>
+ #include <dt-bindings/reset/airoha,en7523-reset.h>
+ #include <dt-bindings/reset/airoha,en7581-reset.h>
+ #include <dt-bindings/clock/econet,en751221-scu.h>
+@@ -253,6 +254,14 @@ static const u32 crypto_base[] = { 540000000, 480000000 };
+ static const u32 emmc7581_base[] = { 200000000, 150000000 };
+ /* EN751221 */
+ static const u32 gsw751221_base[] = { 500000000, 250000000, 400000000, 200000000 };
++/* AN7583 */
++static const u32 gsw7583_base[] = { 540672000, 270336000, 400000000, 200000000 };
++static const u32 emi7583_base[] = { 540672000, 480000000, 400000000, 300000000 };
++static const u32 bus7583_base[] = { 600000000, 540672000, 480000000, 400000000 };
++static const u32 spi7583_base[] = { 400000000, 12500000 };
++static const u32 npu7583_base[] = { 666000000, 800000000, 720000000, 600000000 };
++static const u32 crypto7583_base[] = { 540672000, 400000000 };
++static const u32 emmc7583_base[] = { 150000000, 200000000 };
  
- struct en_clk_soc_data {
- 	u32 num_clocks;
-+	u32 num_base_clocks;
-+	const struct en_clk_desc *base_clks;
- 	const struct clk_ops pcie_ops;
- 	int (*hw_init)(struct platform_device *pdev,
- 		       struct clk_hw_onecell_data *clk_data);
-@@ -1117,11 +1119,14 @@ static const struct clk_ops en7581_clk_ops = {
- static int en7581_register_clocks(struct device *dev, struct clk_hw_onecell_data *clk_data,
- 				  struct regmap *map, void __iomem *base)
- {
-+	const struct en_clk_soc_data *soc_data;
- 	struct clk_hw *hw;
- 	int i;
+ static const struct en_clk_desc en7523_base_clks[] = {
+ 	{
+@@ -437,6 +446,125 @@ static const struct en_clk_desc en7581_base_clks[] = {
+ 	}
+ };
  
--	for (i = 0; i < ARRAY_SIZE(en7581_base_clks); i++) {
--		const struct en_clk_desc *desc = &en7581_base_clks[i];
-+	soc_data = device_get_match_data(dev);
++static const struct en_clk_desc an7583_base_clks[] = {
++	{
++		.id = EN7523_CLK_GSW,
++		.name = "gsw",
 +
-+	for (i = 0; i < soc_data->num_base_clocks; i++) {
-+		const struct en_clk_desc *desc = &soc_data->base_clks[i];
- 		struct clk_init_data init = {
- 			.ops = &en7581_clk_ops,
- 		};
-@@ -1602,6 +1607,8 @@ static const struct en_clk_soc_data en7523_data = {
- static const struct en_clk_soc_data en7581_data = {
- 	/* We increment num_clocks by 1 to account for additional PCIe clock */
- 	.num_clocks = ARRAY_SIZE(en7581_base_clks) + 1,
-+	.base_clks = en7581_base_clks,
-+	.num_base_clocks = ARRAY_SIZE(en7581_base_clks),
++		.base_reg = REG_GSW_CLK_DIV_SEL,
++		.base_bits = 2,
++		.base_shift = 8,
++		.base_values = gsw7583_base,
++		.n_base_values = ARRAY_SIZE(gsw7583_base),
++
++		.div_bits = 3,
++		.div_shift = 0,
++	}, {
++		.id = EN7523_CLK_EMI,
++		.name = "emi",
++
++		.base_reg = REG_EMI_CLK_DIV_SEL,
++		.base_bits = 2,
++		.base_shift = 8,
++		.base_values = emi7583_base,
++		.n_base_values = ARRAY_SIZE(emi7583_base),
++
++		.div_bits = 3,
++		.div_shift = 0,
++	}, {
++		.id = EN7523_CLK_BUS,
++		.name = "bus",
++
++		.base_reg = REG_BUS_CLK_DIV_SEL,
++		.base_bits = 2,
++		.base_shift = 8,
++		.base_values = bus7583_base,
++		.n_base_values = ARRAY_SIZE(bus7583_base),
++
++		.div_bits = 3,
++		.div_shift = 0,
++		.div_table = bus_div,
++	}, {
++		.id = EN7523_CLK_SLIC,
++		.name = "slic",
++
++		.base_reg = REG_SPI_CLK_FREQ_SEL,
++		.base_bits = 1,
++		.base_shift = 1,
++		.base_values = slic_base,
++		.n_base_values = ARRAY_SIZE(slic_base),
++
++		.div_reg = REG_SPI_CLK_DIV_SEL,
++		.div_bits = 5,
++		.div_shift = 24,
++		.div_table = slic_div,
++	}, {
++		.id = EN7523_CLK_SPI,
++		.name = "spi",
++
++		.base_reg = REG_SPI_CLK_FREQ_SEL,
++		.base_bits = 1,
++		.base_shift = 0,
++		.base_values = spi7583_base,
++		.n_base_values = ARRAY_SIZE(spi7583_base),
++
++		.div_reg = REG_SPI_CLK_DIV_SEL,
++		.div_bits = 5,
++		.div_shift = 8,
++		.div_table = spi_div,
++	}, {
++		.id = EN7523_CLK_NPU,
++		.name = "npu",
++
++		.base_reg = REG_NPU_CLK_DIV_SEL,
++		.base_bits = 2,
++		.base_shift = 9,
++		.base_values = npu7583_base,
++		.n_base_values = ARRAY_SIZE(npu7583_base),
++
++		.div_bits = 3,
++		.div_shift = 0,
++	}, {
++		.id = EN7523_CLK_CRYPTO,
++		.name = "crypto",
++
++		.base_reg = REG_CRYPTO_CLKSRC2,
++		.base_bits = 1,
++		.base_shift = 0,
++		.base_values = crypto7583_base,
++		.n_base_values = ARRAY_SIZE(crypto7583_base),
++	}, {
++		.id = EN7581_CLK_EMMC,
++		.name = "emmc",
++
++		.base_reg = REG_CRYPTO_CLKSRC2,
++		.base_bits = 1,
++		.base_shift = 13,
++		.base_values = emmc7583_base,
++		.n_base_values = ARRAY_SIZE(emmc7583_base),
++	}, {
++		.id = AN7583_CLK_MDIO0,
++		.name = "mdio0",
++
++		.base_reg = REG_CRYPTO_CLKSRC2,
++
++		.base_value = 25000000,
++
++		.div_bits = 4,
++		.div_shift = 15,
++	}, {
++		.id = AN7583_CLK_MDIO1,
++		.name = "mdio1",
++
++		.base_reg = REG_CRYPTO_CLKSRC2,
++
++		.base_value = 25000000,
++
++		.div_bits = 4,
++		.div_shift = 19,
++	}
++};
++
+ static const u16 en7581_rst_ofs[] = {
+ 	REG_RST_CTRL2,
+ 	REG_RST_CTRL1,
+@@ -612,6 +740,64 @@ static const u16 en751221_rst_map[] = {
+ 	[EN751221_USB_PHY_P1_RST]	= 3 * RST_NR_PER_BANK + 7,
+ };
+ 
++static const u16 an7583_rst_map[] = {
++	/* RST_CTRL2 */
++	[AN7583_XPON_PHY_RST]		= 0,
++	[AN7583_GPON_OLT_RST]		= 1,
++	[AN7583_CPU_TIMER2_RST]		= 2,
++	[AN7583_HSUART_RST]		= 3,
++	[AN7583_UART4_RST]		= 4,
++	[AN7583_UART5_RST]		= 5,
++	[AN7583_I2C2_RST]		= 6,
++	[AN7583_XSI_MAC_RST]		= 7,
++	[AN7583_XSI_PHY_RST]		= 8,
++	[AN7583_NPU_RST]		= 9,
++	[AN7583_TRNG_MSTART_RST]	= 12,
++	[AN7583_DUAL_HSI0_RST]		= 13,
++	[AN7583_DUAL_HSI1_RST]		= 14,
++	[AN7583_DUAL_HSI0_MAC_RST]	= 16,
++	[AN7583_DUAL_HSI1_MAC_RST]	= 17,
++	[AN7583_XPON_XFI_RST]		= 18,
++	[AN7583_WDMA_RST]		= 19,
++	[AN7583_WOE0_RST]		= 20,
++	[AN7583_HSDMA_RST]		= 22,
++	[AN7583_TDMA_RST]		= 24,
++	[AN7583_EMMC_RST]		= 25,
++	[AN7583_SOE_RST]		= 26,
++	[AN7583_XFP_MAC_RST]		= 28,
++	[AN7583_MDIO0_RST]		= 30,
++	[AN7583_MDIO1_RST]		= 31,
++	/* RST_CTRL1 */
++	[AN7583_PCM1_ZSI_ISI_RST]	= RST_NR_PER_BANK + 0,
++	[AN7583_FE_PDMA_RST]		= RST_NR_PER_BANK + 1,
++	[AN7583_FE_QDMA_RST]		= RST_NR_PER_BANK + 2,
++	[AN7583_PCM_SPIWP_RST]		= RST_NR_PER_BANK + 4,
++	[AN7583_CRYPTO_RST]		= RST_NR_PER_BANK + 6,
++	[AN7583_TIMER_RST]		= RST_NR_PER_BANK + 8,
++	[AN7583_PCM1_RST]		= RST_NR_PER_BANK + 11,
++	[AN7583_UART_RST]		= RST_NR_PER_BANK + 12,
++	[AN7583_GPIO_RST]		= RST_NR_PER_BANK + 13,
++	[AN7583_GDMA_RST]		= RST_NR_PER_BANK + 14,
++	[AN7583_I2C_MASTER_RST]		= RST_NR_PER_BANK + 16,
++	[AN7583_PCM2_ZSI_ISI_RST]	= RST_NR_PER_BANK + 17,
++	[AN7583_SFC_RST]		= RST_NR_PER_BANK + 18,
++	[AN7583_UART2_RST]		= RST_NR_PER_BANK + 19,
++	[AN7583_GDMP_RST]		= RST_NR_PER_BANK + 20,
++	[AN7583_FE_RST]			= RST_NR_PER_BANK + 21,
++	[AN7583_USB_HOST_P0_RST]	= RST_NR_PER_BANK + 22,
++	[AN7583_GSW_RST]		= RST_NR_PER_BANK + 23,
++	[AN7583_SFC2_PCM_RST]		= RST_NR_PER_BANK + 25,
++	[AN7583_PCIE0_RST]		= RST_NR_PER_BANK + 26,
++	[AN7583_PCIE1_RST]		= RST_NR_PER_BANK + 27,
++	[AN7583_CPU_TIMER_RST]		= RST_NR_PER_BANK + 28,
++	[AN7583_PCIE_HB_RST]		= RST_NR_PER_BANK + 29,
++	[AN7583_XPON_MAC_RST]		= RST_NR_PER_BANK + 31,
++
++	/* RST_PCIC */
++	[AN7583_PCIC_PERSTOUT0_RST]	= 2 * RST_NR_PER_BANK + 29,
++	[AN7583_PCIC_PERSTOUT1_RST]	= 2 * RST_NR_PER_BANK + 26,
++};
++
+ static int en7581_reset_register(struct device *dev, void __iomem *base,
+ 				 const u16 *rst_map, int nr_resets,
+ 				 const u16 *rst_reg_ofs);
+@@ -1462,6 +1648,43 @@ static int en7581_clk_hw_init(struct platform_device *pdev,
+ 	return en7581_serdes_phy_register(&pdev->dev);
+ }
+ 
++static int an7583_clk_hw_init(struct platform_device *pdev,
++			      struct clk_hw_onecell_data *clk_data)
++{
++	struct en_clk_priv *priv = platform_get_drvdata(pdev);
++	struct device *dev = &pdev->dev;
++	struct regmap *map;
++	void __iomem *base;
++	u32 val;
++	int ret;
++
++	map = syscon_regmap_lookup_by_phandle(dev->of_node, "airoha,chip-scu");
++	if (IS_ERR(map))
++		return PTR_ERR(map);
++
++	base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++
++	priv->base = base;
++
++	en7581_register_clocks(dev, clk_data, map, base);
++
++	val = readl(base + REG_RST_CTRL1);
++	val |= REG_PCIE_HB_RST;
++	writel(val, base + REG_RST_CTRL1);
++	val &= ~REG_PCIE_HB_RST;
++	writel(val, base + REG_RST_CTRL1);
++
++	ret = en7581_reset_register(dev, base, an7583_rst_map,
++				    ARRAY_SIZE(an7583_rst_map),
++				    en7581_rst_ofs);
++	if (ret)
++		return ret;
++
++	return en7581_serdes_phy_register(dev);
++}
++
+ static enum en_hir get_hw_id(void __iomem *np_base)
+ {
+ 	u32 val = FIELD_GET(REG_HIR_MASK, readl(np_base + REG_HIR));
+@@ -1617,6 +1840,19 @@ static const struct en_clk_soc_data en7581_data = {
+ 	.hw_init = en7581_clk_hw_init,
+ };
+ 
++static const struct en_clk_soc_data an7583_data = {
++	/* We increment num_clocks by 1 to account for additional PCIe clock */
++	.num_clocks = ARRAY_SIZE(an7583_base_clks) + 1,
++	.base_clks = an7583_base_clks,
++	.num_base_clocks = ARRAY_SIZE(an7583_base_clks),
++	.pcie_ops = {
++		.is_enabled = en7581_pci_is_enabled,
++		.enable = en7581_pci_enable,
++		.disable = en7581_pci_disable,
++	},
++	.hw_init = an7583_clk_hw_init,
++};
++
+ static const struct en_clk_soc_data en751221_data = {
+ 	.num_clocks = EN751221_MAX_CLKS,
  	.pcie_ops = {
- 		.is_enabled = en7581_pci_is_enabled,
- 		.enable = en7581_pci_enable,
+@@ -1631,6 +1867,7 @@ static const struct en_clk_soc_data en751221_data = {
+ static const struct of_device_id of_match_clk_en7523[] = {
+ 	{ .compatible = "airoha,en7523-scu", .data = &en7523_data },
+ 	{ .compatible = "airoha,en7581-scu", .data = &en7581_data },
++	{ .compatible = "airoha,an7583-scu", .data = &an7583_data },
+ 	{ .compatible = "econet,en751221-scu", .data = &en751221_data },
+ 	{ /* sentinel */ }
+ };
 -- 
 2.55.0
 
