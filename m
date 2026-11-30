@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048154;
-	b=ugemDbofU6GDaIjYZilqwAeKG5w3V/JgeZBzr9zAnCM/+nAaKoYg6isnzP/d4Ih4Rg8h
-	 sQaOJg8qMzTnTvMcfR33IQ62fWhgG6lY+gjmVW/w1VocUyYWB+8e2YF44W4zNcjWPOhMV
-	 MK1uNFFC1gSCEotKxVZREhMTCUJvXB0F48DnXZpT7jWA41U8tPmn+8a2bUAzRPp4i3nSf
-	 7wos/1MISdFOzemC9AefRxpptqAHm6o0j+utWbRtF90pjn2F8H4f1NV1y9UzLi7cGV6JS
-	 si+9C3n9Ll90ADEAHArVfg+iWepSjUO87SB8QbCLKU4QrU5ArAAZAKez4teNMinReSg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048154;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=rVYzl+/LISsZPr587vuQImchfEvnimWY35cYSv59sPY=;
-	b=nNUOoxWespmnIVFAI8d28jTmQA32XMxeMhkUgKfcNzELp6jHS9k6U18sN5hwMcciQC4O
-	 NzpNid5O9H63XOczAN4uv87s7T64591RfFXa5bFqW6vIH3BfQx17R3spfbmlruw+9Za4B
-	 Hvn5hnJrT6Wn/DuAOMYEcaIlDaUkFGZbraWhzhaiCUe9xvxLbW3iS2XwNivxHfFHNzNoR
-	 X1B6yJwOsD9cQXe4wJnqk99alJJhGwhCWRm2F4WTFOs5umfizGzH+5XDw/8MQp2R18fEb
-	 IZiw2Gs0QH4CcXzc0vunsaURUUTNMZuAg03hjGhl1RPPD75pw7K7fLBROxrJE6XB2Vg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PYhb+b5z;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796048215;
+	b=sIolmkmL1mmWd8XBGpp0/kYqUZziASPpwCuiQmS2jmosNvxvoabCF6xHz2CQf1gHklFa
+	 yXXcqh9hnwGRbepy7k9XW198siDxp3EsUs16oNnPMLSa5lopC04rwjDy9N2XiK/EQVYV2
+	 Hx78k4DXUqg1zPodKjAZUrejVvClyadiXTBvQMV8VzIczFypl7xJ68PNIFOif77RhQ/I/
+	 YrmWEMb9i++z9idx6l77CxSPc5DKTYEqXcoBc+9SBjDp+X3PpZnRlOTqrWjzgALa0oY2R
+	 wmyDrDp1eHZ2tgou1y01uQClV2QEYmsBl1jFyR3XZdAhZVurS6ut3jpsnSHpdh/ssXg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048215;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=7ZZOKWNwy4/4VyWPL3/wUN9DTvC9X10G9oOwJH11hVs=;
+	b=vYjRILmtUHnRqz0ySyoJP+7X6fMYY1kUL/ynqZ5CNmZ4pM3DttUnSQOJqpk0f1tX9FGy
+	 iWV1yWeARaNC62nDXs+mX8Fjuw6B0MVzHIye6cFOyMSsgVdlD1WNwFwcH01DGRHA8fsZP
+	 gHPdzKUhRnerCncCF+WOTiOkPPMiuApdYAIea7QiJDtr2eIKPGTpu2n97cY5HbVAu8lOQ
+	 Ij9AnSTvZGVL7X928Ja+41x8q5DfO181wSTBCQZG4YYd2KSmCVv9F4UbEZsSLOu2W4nA3
+	 lCOBKFlAN14RSMZrWZV+kenzxvErNiWnbWfJKukuS883KBcNScWgB+3ySNjkqSbM0qg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=raspberrypi.com;
+	spf=pass smtp.mailfrom=raspberrypi.com;
+	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=JH9hPZmz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E37C606A32D;
-	Mon, 30 Nov 2026 14:15:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E37C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C819606A32E
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 14:16:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C819606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PYhb+b5z
+	dkim=pass (2048-bit key, unprotected) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=JH9hPZmz
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-862b98b2e47so4128012a34.2
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 06:16:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796048213; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DpCXQd4emrJPudRsT9ZdQBsEJe/Sjm8SUrfeDxet6UTKOY1/kqVdHrISOheu9qQuDC
+         Pq/V/D6CM1sWkfIFo/V3jxi+dUgM6KuEHaU+r/cfcLZVzfdeUfEiki+rk9EylsTtR6J8
+         IzzXjjbZvNZ/rZeCzYbLPuT0+DuXUX8FUxTzFbd8M6Xk07WSecNvBFrk/d6ifl1Tcnsm
+         KNNbiROuS0eDFNYparpAsorE0YU0ehRowXkRRMG9iPGNkNvet1S0+wewhlRo5Krr/vac
+         VPdPbnc4HECfsC1AN84E26ZBHRD0ld3s2v3GdLtKUvvJoBbkrQiNnqtHVTbfruwzF6vs
+         YwfQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=7ZZOKWNwy4/4VyWPL3/wUN9DTvC9X10G9oOwJH11hVs=;
+        fh=l22awgDqD0Hq7r4keXnzmQ36cydoMXdUee2EgFQ3frI=;
+        b=ctGaU82vezf5XrHryKuXhyZnAsKVpg2x3u084+RRw5FHCfLPdyibAPGlorQtVohUov
+         Vt0cHA8jgkGtwcKQ1rJr4hRWfuBGcCaXcdcuxyO19K2uiuEdn/AyfG3u5AVBGsnoQGtb
+         3DbZVqpnReVLXzHeVY+crhHVI4wOIBkYr9PEbq0E89xV0KkO4KFLl1g5jRAXSVbjJ9+H
+         Y50l5nGkCcSF8gRKMQWYlvVMS27uD6wxzqghnfA0u+jIG+fgjSD/iyiuc9nzT3ewMoHI
+         G3U/wU6fveBFuJcoB5u/C/ppYE+vTDfDpT9uNOed9qiDXeZuQ8Q4KgYd8F3pZn7bKRfC
+         nFtg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796048154; x=1827584154;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=rVYzl+/LISsZPr587vuQImchfEvnimWY35cYSv59sPY=;
-  b=PYhb+b5z2BFNGypU4YFCioHdJ65FE+ITo+/DTp1NLrGUvofGAPY0xeP+
-   fJffq+GAKCPRKC/8eh62ZlJtr3SvaE8OoapVB7hG+akBTDMIo8TYSXDng
-   tVyuJ2gAcFglxiBIH9ByiASwPzB0pYS9bYGLHBb8zbDwNiOpFzYKDCXH1
-   X0R+mmkT8p/ovcIMs1n4dxS3xU5gaJzvvZMFaugaQrksSFxxogMkcPJBA
-   vIByXWmoOggPWg/AGpXuWGhHocrF37B14bdXgq5Wv1cQC/uYC6XRUofe3
-   up7HJC+nhjGGzJf9RxgwAK8+yWAgDJ7DsRtJeegyOwe76Bero/C7pbLn1
-   Q==;
-X-CSE-ConnectionGUID: iDT16IC0QNuZuSeb6qSUmA==
-X-CSE-MsgGUID: rtuy1jbGRsiGP4Vn4iwAgA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4782109"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4782109"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:15:40 -0800
-X-CSE-ConnectionGUID: XZ36gBLFRGCLJjFThs5Rdw==
-X-CSE-MsgGUID: iWyekqZnRh6JAQLEV+dwiQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4451145"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:15:36 -0800
-Date: Mon, 30 Nov 2026 16:15:33 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Marcelo Schmitt <marcelo.schmitt@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux@analog.com, jic23@kernel.org,
-	Michael.Hennerich@analog.com, nuno.sa@analog.com,
-	eblanc@baylibre.com, dlechner@baylibre.com, andy@kernel.org,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	olivier.moysan@foss.st.com, marcelo.schmitt1@gmail.com
-Subject: Re: [PATCH v2 3/5] iio: adc: adi-axi-adc: Support AXI ADA4355 IP core
-Message-ID: <aw2FBYN1I0XxsGaN@ashevche-desk.local>
-References: <cover.1795816065.git.marcelo.schmitt@analog.com>
- <e92787fd505e967d32352db854b40e1f1985b51c.1795816065.git.marcelo.schmitt@analog.com>
+        d=raspberrypi.com; s=google; t=1796048213; x=1796653013; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7ZZOKWNwy4/4VyWPL3/wUN9DTvC9X10G9oOwJH11hVs=;
+        b=JH9hPZmzDX9fx4BoICT+nREDgRoRnexxSoC/u9BiK7EPA7HAvMXzmSRCBJcYQFTkNH
+         a2ryyp5R7zkX1mQoppxBD/eT05zIdUX5TtjvI4VcBhlqL/adPn0aZKFyxn4G2kjlRmyn
+         XhYy+fCp6j4qxwcMHmov1jNiy3PZ0ki4XNzvKa0qwLPCoVAxmwLr0G3Cpn2sTgUENht5
+         oE6xzMdnJFGA2IpFp4atchOgNoBJCZgOXuwO+02FrwuiO2ufUk0jbr4ggSa0Jq/nDN+5
+         Gv8xZUcx+V9lrCK2tW2s9QWGF1f6CVRvDkSNFfyjlEsRhps1qS31ec23o1Vk1uXjrX5a
+         ls5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796048213; x=1796653013;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7ZZOKWNwy4/4VyWPL3/wUN9DTvC9X10G9oOwJH11hVs=;
+        b=Nx3s0ZC0JP2HwwUWrS9QK78Tqfx6BEoHZ/RfqZqOCp1NxRW4QNf6JfDiGWoHmjkw9e
+         oZeW/dFb5CdCqzTKVdxLATqr3sH2qe+CEb7c6fSyNiwGXQX0sOH5yFNvxUqUbAZIIAwp
+         m0qRRtFqCnfLE5HXx3X0eGFq8+Xt+TJwiB1j1p20QpA/prWZoz3BCVhjaBMNydHXR08L
+         0twZ958gWB6RE1JL6uoVVuKEpfkNhWaCOU1WjeD4QK+uMcn8TurLbHBXI6nMXmNRoFh0
+         mLOj4VjxUkSsfqmxpkdY9l7/+mL/z6egEokYdyPDl4bl7nOOOLepa5UB9gk6nP7Lp+2S
+         lH+A==
+X-Forwarded-Encrypted: i=1; AL+hErHMfeP7gkgguDELlmiLK/1sqade5SLd7IvXHCOXYsn6cfaDBlrNfShB6X+1LBlKvwLYcebuk2cp2qZ5@vger.kernel.org
+X-Gm-Message-State: APuU4Z8PVJDr++1Rd4701ECtdYJhuN2DHLUO0YZfnhidYxNEFaTEzQjy
+	ccVJN8JkFi/RFXYi+WMG47tG7YzYR80vFIvL1+30+fie0ivkTEsBa6HsZCH32WrALUHH8Hdr0L1
+	1T1NVgDg2h7utEauVgsb7wz64UiOGxUnGZIFaj9QNvw==
+X-Gm-Gg: AZFdTZdNmNbehBO0Cb4m9RDH3KhzbJeaOLis+uKW5p59B3RUF163Oz1TJ1klTSylrJ4
+	5flEgOTKY47nkZbPoeqcOaXVnWQlTEJJysSzP9ZFfHaXuAP5sMEzN4mZX8C9+9gchTKgG2Ri99K
+	AyoIZ4z0fRLNAKZAMtkGOsHaukBf8T2XwMZdN0nvieDs5denW6gv9DyxAPtCCcOj01c7L6jKnlW
+	eSxLmbpN5U9Hk9O3lzfQ24A77c4DeMrfZr3xJ5i0ecFdWedMLoUTygXoFNf0lgTa9gx2Y+Jzieo
+	G+1+ymbhs9q7vmh0wgFvEHli6oOjWl6xM8lVlL3grgX2+ETSYi/lhiypfGgVsMfctjjIF/skUef
+	CYCZomSJxqpjop5ZaR26zdnFwYF3O/hm00EaP50SmnJl18BXukMZmHLb/WzCzfkXYjyJYb8GwNO
+	MnIe9hEiAdA67ihZEH94zdLVMtVHDtiETClxXKJEqkofZf/42lqV7+HQ==
+X-Received: by 2002:a05:6820:c7d1:b0:716:d143:4692 with SMTP id
+ 006d021491bc7-71b39478890mr21665875eaf.33.1796048213281; Mon, 30 Nov 2026
+ 06:16:53 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,78 +104,128 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e92787fd505e967d32352db854b40e1f1985b51c.1795816065.git.marcelo.schmitt@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
+ <20261029-media-starvis2-v7-2-b33a1332fdfc@raspberrypi.com> <20261130024407.GC4286@killaraus.ideasonboard.com>
+In-Reply-To: <20261130024407.GC4286@killaraus.ideasonboard.com>
+From: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Date: Mon, 30 Nov 2026 14:16:37 +0000
+X-Gm-Features: Aa3M54o1BHSVkDAArTleQK0XDUm2lFzKtc7Ck85Mpg8MMvDxEBAjFpu7O_9WE-E
+Message-ID: <CAPY8ntC=fkPetn7DTzCt1LSwWV6ub_CA5++go3rZAxCUfM30Lg@mail.gmail.com>
+Subject: Re: [PATCH v7 02/18] media: sony-starvis2: Reorder link frequencies
+ to remove lookup
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, Jai Luthra <jai.luthra@ideasonboard.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Alexander Shiyan <eagle.alexander923@gmail.com>, linux-media@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Nov 27, 2026 at 06:52:38PM -0300, Marcelo Schmitt wrote:
-> The AXI ADA4355 IP core provides the HDL interface to ADA4355 devices. It
-> differs from the generic AXI ADC core in its register layout and requires
-> a data frame setup step in which the number of active serial lanes is
-> programmed.
-> 
-> Add a separate backend operation for the AXI ADA4355 IP core and register
-> it as a new compatible of the adi-axi-adc driver.
+Hi Laurent
 
-> Link: https://analogdevicesinc.github.io/hdl/library/axi_ada4355/index.html
+On Mon, 30 Nov 2026 at 02:44, Laurent Pinchart
+<laurent.pinchart@ideasonboard.com> wrote:
+>
+> On Thu, Oct 29, 2026 at 02:18:23PM +0000, Dave Stevenson wrote:
+> > link_freqs_reg_value is table that just reverses the order of the
+> > link frequency enum.
+> >
+> > Reverse the order of the link frequencies so that the table is
+> > redundant, and remove it.
+> >
+> > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+> > ---
+> >  drivers/media/i2c/sony-starvis2.c | 31 ++++++++++---------------------
+> >  1 file changed, 10 insertions(+), 21 deletions(-)
+> >
+> > diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
+> > index e62cde583324..134fececac5c 100644
+> > --- a/drivers/media/i2c/sony-starvis2.c
+> > +++ b/drivers/media/i2c/sony-starvis2.c
+> > @@ -187,25 +187,14 @@ enum starvis2_lanemode {
+> >
+> >  /* Link frequency setup (DDR: lane rate = 2 x link freq) */
+> >  enum {
+> > -     STARVIS2_LINK_FREQ_297MHZ,
+> > -     STARVIS2_LINK_FREQ_360MHZ,
+> > -     STARVIS2_LINK_FREQ_445MHZ,
+> > -     STARVIS2_LINK_FREQ_594MHZ,
+> > -     STARVIS2_LINK_FREQ_720MHZ,
+> > -     STARVIS2_LINK_FREQ_891MHZ,
+> > -     STARVIS2_LINK_FREQ_1039MHZ,
+> > -     STARVIS2_LINK_FREQ_1188MHZ,
+> > -};
+> > -
+> > -static const u8 link_freqs_reg_value[] = {
+> > -     [STARVIS2_LINK_FREQ_297MHZ]  = 0x07,
+> > -     [STARVIS2_LINK_FREQ_360MHZ]  = 0x06,
+> > -     [STARVIS2_LINK_FREQ_445MHZ]  = 0x05,
+> > -     [STARVIS2_LINK_FREQ_594MHZ]  = 0x04,
+> > -     [STARVIS2_LINK_FREQ_720MHZ]  = 0x03,
+> > -     [STARVIS2_LINK_FREQ_891MHZ]  = 0x02,
+> > -     [STARVIS2_LINK_FREQ_1039MHZ] = 0x01,
+> > -     [STARVIS2_LINK_FREQ_1188MHZ] = 0x00,
+> > +     STARVIS2_LINK_FREQ_1188MHZ = 0x00,
+> > +     STARVIS2_LINK_FREQ_1039MHZ = 0x01,
+> > +     STARVIS2_LINK_FREQ_891MHZ = 0x02,
+> > +     STARVIS2_LINK_FREQ_720MHZ = 0x03,
+> > +     STARVIS2_LINK_FREQ_594MHZ = 0x04,
+> > +     STARVIS2_LINK_FREQ_445MHZ = 0x05,
+> > +     STARVIS2_LINK_FREQ_360MHZ = 0x06,
+> > +     STARVIS2_LINK_FREQ_297MHZ = 0x07,
+> >  };
+> >
+> >  static const u64 link_freqs[] = {
+> > @@ -914,7 +903,7 @@ static int starvis2_write_common(struct starvis2 *starvis2)
+> >       cci_write(starvis2->cci, STARVIS2_REG_INCK_SEL, starvis2->inck_sel_val,
+> >                 &ret);
+> >       cci_write(starvis2->cci, STARVIS2_REG_DATARATE_SEL,
+> > -               link_freqs_reg_value[__ffs(starvis2->link_freq_bitmap)],
+> > +               __fls(starvis2->link_freq_bitmap),
+> >                 &ret);
+> >       cci_write(starvis2->cci, STARVIS2_REG_LANEMODE, starvis2->lane_mode,
+> >                 &ret);
+> > @@ -1177,7 +1166,7 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+> >  {
+> >       struct v4l2_ctrl_handler *ctrl_hdlr;
+> >       const u32 hmax_4lane =
+> > -                     min_hmax_4lane[__ffs(starvis2->link_freq_bitmap)];
+> > +                     min_hmax_4lane[__fls(starvis2->link_freq_bitmap)];
+> >       const u32 lane_scale =
+> >                       starvis2->lane_mode == STARVIS2_LANEMODE_2L ? 2 : 1;
+> >       struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
+>
+> As far as I understand, the driver hardcodes usage of the lowest link
+> frequency. The LINK_FREQ control is initialized with
+>
+>         link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr, &starvis2_ctrl_ops,
+>                                            V4L2_CID_LINK_FREQ,
+>                                            ARRAY_SIZE(link_freqs) - 1,
+>                                            __ffs(starvis2->link_freq_bitmap),
+>                                            link_freqs);
+>
+> which I think should also be updated, otherwise the control will report
+> the highest frequency.
 
-Don't put unreferred Link tags. Better to add a reference to the tag
-(in a form of Link: $URL [1]) and use [1] in the commit message.
+Potentially, but rendered irrelevant by patch 6 "media: sony-starvis2:
+Allow runtime control of link frequency" which removes this hard
+coding of which link frequency is chosen.
 
-...
+> A side effect of this patch is that it reverses the order of link
+> frequencies exposed to userspace in the LINK_FREQ control, from highest
+> to lowest. The order isn't defined in the V4L2 specification, but I
+> wonder if it could cause breakages in userspace.
 
-> +static int axi_adc_ada4355_calibration_source_set(struct iio_backend *back,
-> +						  enum iio_backend_calib_source source,
-> +						  unsigned int lane)
-> +{
-> +	struct adi_axi_adc_state *st = iio_backend_get_priv(back);
-> +	u32 val;
-> +
-> +	switch (source) {
-> +	case IIO_BACKEND_CALIB_SOURCE_NONE:
-> +		val = 0;
-> +		break;
-> +	case IIO_BACKEND_CALIB_SOURCE_FRAME:
-> +		val = ADI_AXI_ADC_LVDS_FRAME_ERROR;
-> +		break;
-> +	case IIO_BACKEND_CALIB_SOURCE_DATA_LANE:
-> +		if (BIT(lane) & ~ADI_AXI_ADC_LVDS_LANE_ERROR)
-> +			return -EINVAL;
-> +		val = BIT(lane);
+V4L2_CID_LINK_FREQ is defined as a read-only control at this point, so
+what is userspace going to do with it at all?
 
-Why not the opposite order?
+The likely only consumer that is going to do anything with it is the
+CSI2 receiver, and that will just read the menu entry indicated by the
+current val.
 
-		val = BIT(lane);
-		if (val & ~ADI_AXI_ADC_LVDS_LANE_ERROR)
-			return -EINVAL;
+  Dave
 
-since 'val' is local, it doesn't make any functional difference.
-
-> +		break;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +
-> +	return regmap_update_bits(st->regmap, ADI_AXI_ADC_REG_LVDS,
-> +				  ADI_AXI_ADC_LVDS_FRAME_ERROR |
-> +				  ADI_AXI_ADC_LVDS_LANE_ERROR, val);
-> +}
-
-...
-
->  	{ .compatible = "adi,axi-adc-10.0.a", .data = &adc_generic },
->  	{ .compatible = "adi,axi-ad408x", .data = &adi_axi_ad408x },
->  	{ .compatible = "adi,axi-ad485x", .data = &adi_axi_ad485x },
->  	{ .compatible = "adi,axi-ad7606x", .data = &adc_ad7606 },
-> +	{ .compatible = "adi,axi-ada4355", .data = &adi_axi_ada4355 },
-
-I'm a bit puzzled with the ordering here, but despite the generic record,
-the rest seems okay.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+> --
+> Regards,
+>
+> Laurent Pinchart
