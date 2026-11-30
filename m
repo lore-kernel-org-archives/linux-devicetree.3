@@ -1,93 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.65.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796027657;
-	b=alUDMW7UxbjNL1Q7hwB1gDRul1TO0ZH6vdcUAhsfcfxLiMJmkRWa6EO39wZwhPmAoLeU
-	 HJg69KnZIWXJUuX6Pf9AfS10sWLjnkM/COTLGcR2bQvw+vRKJHgm0iNFTCWTFITJMp22n
-	 gcSCdrSkvSc3cCHeWdGviGo+Qt9y/xbibsS+pYrvOhaVN6cliUd0+KqyX8zszIOvIySMA
-	 LFwDqN2ZMhICi9M9xWXBBVDSZzD/8mH+B/K/449yss8XNO53Xep9KHux5S68PYphScG98
-	 8f6ceSynzZGwT4yIiccC7aOBqW743H9+ydMEiwNY8HQRHyE4D4/9YnXG9onjswRk8mA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027657;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=F4VHck42fnS0PpuKwqb9ti87MoaM32pTJTOmyCM3Hwg=;
-	b=XP2P+hnOwI0cQosj8DBCCryQN1VAhYkQwh99nIvW9jvss/EonPU2mg9PSJ9USnsZ3iTS
-	 ouM3a+1s5/Aiu7kKaR+1WftYSzZeJdJLen3fPmjR9DJzblZsWJ68NGohm6B0b07cFJIC9
-	 EYxaWArI9frYIXXMfnPi/njfnnsjeK3TVZHKw44P5Urar17HIyErqH3dMHylULt/cCaV7
-	 ugGiLAk9tnVDfckQArikf3QHOtICDFTsa49Ca8XKbli5SDrpOTUC70put/3ZF7YP0Q3ZM
-	 v1b6DdgQoY3VddwjHOh9f0pE1aHIntRUYPkadbvtLfxrvnUAFo2fU8t8Ch/heH9fKuQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=fail reason="signature verification failed" header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=g+00PZYf;
-	arc=fail smtp.remote-ip=52.101.65.49
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011049.outbound.protection.outlook.com [52.101.65.49])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796027670;
+	b=XRa9OuUauFuWoYfLgLGDTL7dF2oYfgWyelNWhM1JKUKmnzNem4054qLB9ZlGDD3pt7UW
+	 aSCf3TRsssNzpJtepiE5blGaUEk8RXfYuAqRtGLJFAO1L13aHsrLlN8yfCZJOMBxWZPXz
+	 iNruM9ElKXyrPwwAGJPHLa2mHrTqlIDOLcdqd2uiFbQXuEQgJJ1iyfpgaxJO6E1SCIeqN
+	 W9agDT7zeEOtTCkznMDp+DW2+OZ8BCeL1hR3063DZjCWDpIS9DGem9Q8xYY2P9tV6Y6vQ
+	 Jr03TWYyu7jdO1+CBuBTekH+KFYn+bpMVDBqs7vRsjqtHwzfIyQU1ISTV6OG7T8Jwpg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027670;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jSVUM50IIZFvouJ2zVUm3aywu+6w9ByZEZdUkyG+H8M=;
+	b=iuNYolUxIqikVPmk/ng43PfjH+Z2wPdZMw25wwEbODaOBtz+EF8b1/K6+a0cdNVkmylZ
+	 LxiOk7QNgblKgRTKNf3qFSVqLdoiC9o3hPVIAK7Zm/sktaikuB1TE/oK2mQ7LP+bdd6a/
+	 q6aJ8p4OCI6sXH4kLkonT+Vb/nGaybMHIgZ/SBGtVpqslNJhjhS+RRLqqVfS5u+hZuNMU
+	 UwxTYBZIjTvEfGNXnbxAUdOjmCrYICuSpo4fyQdCiRXF5v4TgTuangmNoYHMI73gmWSKc
+	 S4pB/VtNQg4mvFvx6yOtnlAO8yCA5W/4QoulBv0gbGywJfSSETNqo9l6Oi3paC1KmsQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghYHisx3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0958B606A31C
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 08:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0958B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2946A606A335;
+	Mon, 30 Nov 2026 08:34:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=g+00PZYf
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YwSlu7r/peA7+Wzekv+wJA6H7zvIWLRPZlG4lBY44On+c/rS36UH9uy7QnHU9lg7EMB1gPXJmVVZz4m5oDppdVCDI6+LQLfHms8CN3sQw3V3q+txYm09ttwrOEP93JkKHuBd51hzk6CWvANexwBmJXLd6w25IgeoD8wlXaJMLFskShTXC1LsGcpu7Psd8TjjJQj34RbV0KqGOgdYxcHwPjBy46tKEv8dGSavWugjoiihZl3HslNIMP/xBSfTETO4bNPwlro+ggWJSOUTAoUgHMMau+vGfHhFyKpHOWCYDUmS/7SFbr0wozc1Bccuo064UeOEG4M3emMKEsVi6aKewg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=G1KF9/9NYmnqB3FDf1T4aAx0BiaOy21PeD9aOdioCBU=;
- b=QSEXzUK1E48rYt6Dxop1V1XB9cKqE1GYh7GoPw1dgJJ+HSRaa/4dIqiG651/f0rp22VpNgtIeMn13u9kTY22OLfa0AhT5SIoQsCkpPGjzPVH1QJeuoPmF5CDhXXCPLUp+IGrErlr/4+NwKSwihSL0hCDwuWo8cQg6W+/xUPzQKinb+98uAGR6NyiJ39wZ+RAFF6AeqwYDvkXD6F5BeJLYWHFgcVbOhhczMJm0xcgOAIqQa8q/Bg96itmvV5knTnYsXbnWrgD8dCACHPcdptOLkzVX/aF9YpLyjPtIyHt0eLDsmdLisPLsqjz61An6fDE08rhDxysgzZvsCNVjvx82g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=G1KF9/9NYmnqB3FDf1T4aAx0BiaOy21PeD9aOdioCBU=;
- b=g+00PZYfThqMcv7I0KrCuRU9DDp3xDMkuX2qlpmlKFDokAG2YjCLZJQR7xApT2kg1UMWSq31RXcwxaWUtEO+gaDYb859kJISxJbmKMIzgOxzMc6wD3ZohtqIVMSph6ezHvUyO5iQq42IKP20xop0HEWolr71rK6hhs1ob/3WCUyMkHqpi/oB6EOOexbzmiUstUyyywEO8oZX8abDzYJ/mdA/LQwyxiiuHCQAkmP3+Iw9wULDz0a9ADLS3GjXCttvMStdCU5+IYKcN0FZdRFQV4uwM4/VUC3iXHIQkrLIiJ65CspOWi0fqPd3KC2stgdUwMtY8S5jT9o2zSMwMXJqSw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from MI9PR04MB350878.eurprd04.prod.outlook.com (2603:10a6:290:c0::7)
- by GV2PR04MB11327.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 30 Nov
- 2026 08:34:14 +0000
-Received: from MI9PR04MB350878.eurprd04.prod.outlook.com
- ([fe80::8537:1cdd:6c49:6151]) by MI9PR04MB350878.eurprd04.prod.outlook.com
- ([fe80::8537:1cdd:6c49:6151%4]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 08:34:14 +0000
-Date: Mon, 30 Nov 2026 16:35:55 +0800
-From: Liu Ying <victor.liu@nxp.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-	imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org,
-	Frank.Li@kernel.org
-Subject: Re: [PATCH v9 08/16] drm/imx: dc: Add PRG support
-Message-ID: <aw01azx6KcQlOZHm@raspi>
-References: <20261103-imx8-dc-prefetch-v9-0-3b985e7636e2@nxp.com>
- <20261103-imx8-dc-prefetch-v9-8-3b985e7636e2@nxp.com>
- <sashiko-outbox-194645@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-194645@kernel.org>
-X-ClientProxiedBy: SI3PR03CA0005.apcprd03.prod.outlook.com
- (2603:1096:4:297::10) To MI9PR04MB350878.eurprd04.prod.outlook.com
- (2603:10a6:290:c0::7)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghYHisx3
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1040D1F00897;
+	Mon, 30 Nov 2026 08:34:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796027669;
+	bh=jSVUM50IIZFvouJ2zVUm3aywu+6w9ByZEZdUkyG+H8M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ghYHisx3jA7hkSrKNqY0MfAIzpYe9F3E+esVwnG/AtnNobR91e9SJc1WcEBfTI1ix
+	 nlEHqXAZ03zKnki6yTeyQ+RlZdcLsIoYKpSBw8p8f763nrVQZJ+PImO5N/GeDks3cy
+	 QQjVjOFGMnhYSwuo8iv1xtYOMKVwqKL18ZwgVE9d8GfGmCl6z7qMZIQI/ykyZx3lnR
+	 MQDApJHflsnGvBpo1VxY0ZE9WCkx7nFYd2FaOBrU3oxOygeDkLMRpMtkz4d1M70rxs
+	 iGChiR/UqKBxAWpgW0PBcf0IF8aeiEukfyOXhBEX7T2yspzVAaeOTbCPd9p+OFedO9
+	 NGm6h6bDIfAgw==
+Date: Mon, 30 Nov 2026 09:34:27 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: xianwei.zhao@amlogic.com
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-amlogic@lists.infradead.org, Junyi Zhao <junyi.zhao@amlogic.com>, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Alexandre Mergnat <amergnat@baylibre.com>
+Subject: Re: [PATCH v4 1/4] dt-bindings: pwm: amlogic: Add new bindings for
+ S6 S7 S7D
+Message-ID: <aw00y9WBIB2ZnMcR@monoceros>
+References: <20260827-s6-s7-pwm-v4-0-d28a2015177d@amlogic.com>
+ <20260827-s6-s7-pwm-v4-1-d28a2015177d@amlogic.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -97,153 +64,98 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI9PR04MB350878:EE_|GV2PR04MB11327:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: b5d1738e-98f9-48b2-9ba1-4c1eb95b29e2
-request-id: 5ba1d90b-3525-48d2-0e20-08df4ebcb6d5
-X-MS-Office365-Filtering-Correlation-Id: 5ba1d90b-3525-48d2-0e20-08df4ebcb6d5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|19092799006|10067099003|56012099006|11063799006|261026121527099003|261026140227099003|261022105027099003|261009223027099003|261028144727099003|18002099003|22082099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	ih5Y9VoEYKWOYBNj5jAc1oLY7bBQZvg3ka3bKc656fToyVkS1q2843WJHWO25JeceQ9ily+Pf3xQZ1EoZGKmNqynexSwqMLH3np8IfcFZ+XOc/qY86fBIzrwStE6STExLNCHJ8cypXtjKdRTH1eZb/dGvmTLSylQQnAhUdK83QAwSi42w/chmALEMojjZmLPAu0pNWpRenWBvfs3fnIQjt+4BPUuY3iteMYRv2cRl7q6rp+Oi+S4eJf5z1oXmeA+k/hkaagS2Qjc0BiUuZ2bukTFT1TI92CJbh0H5czyD+YhFt4/89TM3KdX/K/J8DEdF/GJbummZy790QnZhXxiwiatdGuH/dfAQmlml4ShqcQAeS+NGEEc9paYPWzhzqbN5eDEHAkWuje0qIfOD8ZEekEh5gwydwDTgvJ/oDkGYyJErFXM5KToCzjy3mWyVSpmrMTSMBKaSFTdxukNewlfVppFfqYv72XBtDUekKj0om2MppiIwtXQtVpztOgZDfOoFhAeV69siHWvEtvjiyuWsQxUagTDMgA0DYGY3EIv+m5RWcbJcdObeM2tW7HIs9d/5FD8u6qZIeaBJd4gQyAq+ePGWp8NfhQuNzdqpIqjATY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(19092799006)(10067099003)(56012099006)(11063799006)(261026121527099003)(261026140227099003)(261022105027099003)(261009223027099003)(261028144727099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?iso-8859-1?Q?ObSWbAQY/a8kKIC6b2cfY7tRIVaojuV4w/ih4wL2mHnTceU21odSsmG1Qg?=
- =?iso-8859-1?Q?9yMUlqoQ7z8lNdEclVytvQJUXuqAnkwfMzMV7e6gXRi3jY/Kt2hePbTutO?=
- =?iso-8859-1?Q?SE8b7MPNNk0BEQ0EC3HcpUUGfEGBitAvkRuXQrNt5P++YZIJb4mb6aSIjz?=
- =?iso-8859-1?Q?qQh0c0QFp6KL21w00m4J1ALLXNy1iDHrdN7GwN4dfCAFYy9gnZ9n2AlUkm?=
- =?iso-8859-1?Q?fXg+S9hIzN1feEhw9rPXklNYtEUwnLlqf2wttPdDqMq4MDs3/ZPm1FkbDn?=
- =?iso-8859-1?Q?/9WJjNgNvKa8hQfN3WLJTEMWPpIiC75wM8mOWVBZZj/0591bwZbOn1Fteo?=
- =?iso-8859-1?Q?n9TrOo1jJtfFfBT9N9vz3fE3IuKFrUpUoafOqqOejlFrlwlWgsDrl+Byv0?=
- =?iso-8859-1?Q?1/pSP/kPdyRKjzFbSQhw92qRbgDCg6pjD8D5KkWviAIt1yn5/IozAmehzC?=
- =?iso-8859-1?Q?/XsU0KYVT7KbTcvh792jiv5WU2XZZKvMTonM49KVEpPMEEPB0qEe1dGjr3?=
- =?iso-8859-1?Q?D809yb1oZz/RVUGLNz0c1wRrFLLqmLgbbf5KF3KH0qbgKo2yM3fsh3zKgr?=
- =?iso-8859-1?Q?bmdGXQ/QKPnBAzPvgyUZIJ7sUjE0C3t3qgARXRpmbKI6HeBVWKJVVaXYhf?=
- =?iso-8859-1?Q?SlNG+9yi/m4RQ9XBQmeUs9d3LtFIMO+MxAi4yTSwQro0JP4A0V8X7jzyfO?=
- =?iso-8859-1?Q?aet9tGvY/HYRKkxSvlkLiBSZWjp4WAoTcKEFraq2BDhdFOPM0RFW/EyglB?=
- =?iso-8859-1?Q?TMrzk16sw95tUpiFEwYxRnfP6vcjYU0IkEL4ZOV3F1Mdom4ibpwvzixppd?=
- =?iso-8859-1?Q?9booRBfAgeJuPWFNazTKLYIFbzcZZealUXOCgB8hdXkcKd/Sc1vFeWft8m?=
- =?iso-8859-1?Q?BhjD4Gy/CVHEkmZie7BCev6Sx2ZGGonYSp7aUsL1GDNHji/zdvybVgy3kw?=
- =?iso-8859-1?Q?3ppTPE4Y6aAiSjafkFSRh2E1fYsC1ddQBugiVmRKg7Lqz72KXPK/bidCg3?=
- =?iso-8859-1?Q?eLCys/37SEA5FXE8jvN4iCLbz2aDhyQ63ivY4W675loTcBDjbEbb6a+Ofi?=
- =?iso-8859-1?Q?tfFkW8FDjBVXbNghjLy86p0LhsJ8ucI7DFhpWcezq2tAsLJ7Ats6fOkD+h?=
- =?iso-8859-1?Q?x2/abHhCyXI4TEL1opjnFy7OBKXY9OV5X/vY1/fJGgpkAf7cn7PEtusx9K?=
- =?iso-8859-1?Q?GuhJIfe7k6lt6+Kzp+tOgv6we0Q4ZolUFiAZSY1+x4vx4FM+2mhtEKpqJ6?=
- =?iso-8859-1?Q?ABxON2yX0HRKYwu1tAQD/ILcLxfLZ8CsjDKtqrmEXfn7NYJooAN6cFbQkW?=
- =?iso-8859-1?Q?v5Isp303X3ephw40/vzSl1//5vaNw5s/KawodgsnQa2efqYYBS6DawnmYH?=
- =?iso-8859-1?Q?oArS7HvkhA09IV1zR3ERtDuepArMzCsC82Hv4BshJkJVUVGfqjL6cHIBOI?=
- =?iso-8859-1?Q?ZTgNe1/oXaN+vOp2oYyYUtJg23yVFvqgSH3s9X8wzXVqsIWXs9flxhkyLs?=
- =?iso-8859-1?Q?iltgBk9Voi0gXdVuwM0Wv8AP1sid2r17w/W0FJ2no0qtAy8G1URN/jM9VY?=
- =?iso-8859-1?Q?MxHpaOh11TRPHvT/80xsdvNTA8AX2Wm1+gZy2YqLuxZT4R4svVjqh4euGd?=
- =?iso-8859-1?Q?Lb3vhQitd5j7CcIR9WdcuB9jC8Z7zh264v5QmGupfWVn1vLT/f3yAmax/7?=
- =?iso-8859-1?Q?HYNMIwtCq+NGJ+WVH6xhd4Xd2GlPFgGURLCim9zfp4NhiAwBtbUdO7CmiY?=
- =?iso-8859-1?Q?ub/MQClQKkeV2S2vdndwfluP/jd/wmezXQvbAFvC7/BDUBHfWtS67yrE/B?=
- =?iso-8859-1?Q?z88UgJUyfQ=3D=3D?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5ba1d90b-3525-48d2-0e20-08df4ebcb6d5
-X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB350878.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 08:34:14.0822
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: he4VfOlpg4SlY2QwGM6LbLg24gG30Ppv17DBpth7vftgf0dDr51d0Ko34DsbTOdEizzcT2J6by3NMAFTiqWrbg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB11327
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ltxi6tac5qrjy357"
+Content-Disposition: inline
+In-Reply-To: <20260827-s6-s7-pwm-v4-1-d28a2015177d@amlogic.com>
 
-On Tue, Nov 03, 2026 at 06:36:22AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential issue(s) to consider:
-> - [High] drm/imx: dc-prg: unclocked MMIO and RPM underflow in dc_prg_configure()
-> --
-> 
-> commit d1c395ad8b2bd23da43b9ddd3c832ab32084d33e
-> Author: Liu Ying <victor.liu@nxp.com>
-> 
-> drm/imx: dc: Add PRG support
-> 
-> This commit adds a platform driver for the Display Prefetch Resolve Gasket
-> (PRG), which sits between a Display Prefetch Resolve Channel (DPRC) and a
-> FetchUnit as part of the prefetch engine.
-> 
-> > diff --git a/drivers/gpu/drm/imx/dc/dc-prg.c b/drivers/gpu/drm/imx/dc/dc-prg.c
-> > new file mode 100644
-> > index 0000000000000..b80ce5e641173
-> > --- /dev/null
-> > +++ b/drivers/gpu/drm/imx/dc/dc-prg.c
-> > @@ -0,0 +1,317 @@
-> 
-> [ ... ]
-> 
-> > +void dc_prg_enable(struct dc_prg *prg)
-> > +{
-> > +	regmap_write(prg->reg, PRG_CTRL + CLR, BYPASS);
-> > +}
-> > +
-> > +void dc_prg_disable(struct dc_prg *prg)
-> > +{
-> > +	regmap_write(prg->reg, PRG_CTRL, BYPASS);
-> > +
-> > +	pm_runtime_put(prg->dev);
-> > +}
-> 
-> [ ... ]
-> 
-> > +void dc_prg_configure(struct dc_prg *prg,
-> > +		      unsigned int width, unsigned int height,
-> > +		      unsigned int stride, unsigned int bits_per_pixel,
-> > +		      dma_addr_t baddr, bool start)
-> > +{
-> > +	struct device *dev = prg->dev;
-> > +	unsigned int burst_size;
-> > +	u32 val;
-> > +	int ret;
-> > +
-> > +	if (start) {
-> > +		ret = pm_runtime_resume_and_get(dev);
-> > +		if (ret < 0) {
-> > +			dev_err(dev, "failed to get RPM: %d\n", ret);
-> > +			return;
-> > +		}
-> > +	}
-> 
-> [Severity: High]
-> As reported by Sashiko on v8 [1], in drivers/gpu/drm/imx/dc/dc-prg.c, what
-> happens if pm_runtime_resume_and_get() fails in dc_prg_configure() when start
-> is true?
-> 
-> Because dc_prg_configure() returns void, the error is not propagated to the
-> caller and the PRG device remains runtime-suspended with its clocks disabled
-> in dc_prg_runtime_resume().
-> 
-> Callers that proceed after dc_prg_configure() will then call dc_prg_enable(),
-> dc_prg_reg_update(), or dc_prg_shadow_enable(), performing MMIO writes to
-> PRG_CTRL and PRG_REG_UPDATE while the PRG clocks are off. Subsequent updates
-> with start set to false will also write to the PRG registers without clocks
-> enabled.
-> 
-> Furthermore, when the plane or CRTC is later disabled, dc_prg_disable() will
-> write to PRG_CTRL while unclocked and call pm_runtime_put(prg->dev),
-> underflowing the runtime PM usage counter on prg->dev.
-> 
-> Should dc_prg_configure() return an error code, or track the runtime PM active
-> state so subsequent register accesses and pm_runtime_put() are skipped when
-> resume fails?
 
-I've explained in v7 comment[1] that if pm_runtime_resume_and_get() fails, then
-it should be fixed in the first place.
+--ltxi6tac5qrjy357
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v4 1/4] dt-bindings: pwm: amlogic: Add new bindings for
+ S6 S7 S7D
+MIME-Version: 1.0
 
-[1] https://lore.kernel.org/dri-devel/auRC-xz5IYaHf_AP@raspi/
+On Thu, Aug 27, 2026 at 08:40:10AM +0000, Xianwei Zhao via B4 Relay wrote:
+> From: Junyi Zhao <junyi.zhao@amlogic.com>
+>=20
+> Amlogic S7/S7D/S6 different from the previous SoCs, a controller
+> includes one pwm, at the same time, the controller has only one
+> input clock source.
+>=20
+> Signed-off-by: Junyi Zhao <junyi.zhao@amlogic.com>
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> Reviewed-by: Alexandre Mergnat <amergnat@baylibre.com>
+> Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+> ---
+>  .../devicetree/bindings/pwm/pwm-amlogic.yaml          | 19 +++++++++++++=
+++++++
+>  1 file changed, 19 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml b/Doc=
+umentation/devicetree/bindings/pwm/pwm-amlogic.yaml
+> index c337d85da40f..93fa97f4011b 100644
+> --- a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
+> +++ b/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
+> @@ -37,6 +37,7 @@ properties:
+>        - enum:
+>            - amlogic,meson8-pwm-v2
+>            - amlogic,meson-s4-pwm
+> +          - amlogic,s7-pwm
+>        - items:
+>            - enum:
+>                - amlogic,a4-pwm
+> @@ -45,6 +46,11 @@ properties:
+>                - amlogic,t7-pwm
+>                - amlogic,meson-a1-pwm
+>            - const: amlogic,meson-s4-pwm
+> +      - items:
+> +          - enum:
+> +              - amlogic,s6-pwm
+> +              - amlogic,s7d-pwm
+> +          - const: amlogic,s7-pwm
+>        - items:
+>            - enum:
+>                - amlogic,meson8b-pwm-v2
+> @@ -146,6 +152,19 @@ allOf:
+>          clock-names: false
+>        required:
+>          - clocks
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - amlogic,s7-pwm
+> +    then:
+> +      properties:
+> +        clocks:
+> +          maxItems: 1
+> +        clock-names: false
 
-> 
-> [1] https://lore.kernel.org/r/20261030-imx8-dc-prefetch-v8-7-c4f81afd4533@nxp.com
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261103-imx8-dc-prefetch-v9-0-3b985e7636e2@nxp.com?part=8
+The clock doesn't have a name? It's fine for me to keep as suggested in
+this patch, but maybe it would be cleaner to state a name just to make
+it easier to match to the reference for a human?!
 
--- 
-Regards,
-Liu Ying
+Best regards
+Uwe
+
+--ltxi6tac5qrjy357
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNNRAACgkQj4D7WH0S
+/k6cPgf+IPU1Dh1CByuZ5tM6tH3lDv9h/WNAq34eEaDgxTz1HNKUSVcGKzJTa9gu
+pzfD4VPwm0nYN5Diuavljnx7VEp/jOJeZtaQtwl6HjN+s7CnXSp4BEt8Y963vM+Y
+QHndQzLGMt+Lmlxpedl3opG03Bq+B2iM2I22L/2fFt4R2ptlwK5KUyHo1x7YP65y
+ld352Oq0upiSheO36nySDLsq8Gr6gVz/XEiwqp5gP6piFHtxS0nPjeSTSfq84/bo
+mTyo0jpqW3gu/YKGnhDi+txaSHm33GyaH66ipV4ne6j2xt6V6Ht9A05BhUpTp+so
+ocgFRmq4ATmuHgntJMetLcwuEad7SA==
+=TqpB
+-----END PGP SIGNATURE-----
+
+--ltxi6tac5qrjy357--
