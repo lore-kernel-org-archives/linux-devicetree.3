@@ -1,111 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036526;
-	b=QYObYRLEUedsXWh4IyrutaeLrnSwJik6yA2INIgtBA4nskVEvLx2uKXJvPnaRcESbb4T
-	 /pivohHKZaSZpYdq2gkqzgT052CQpRZChPHrORPDl+0JkTdgrLWD7HDlLrHThkJoaB4hu
-	 /hhjmsAsSnNpFUTOY0oOaVZ+u4laRactOOlm7JeGrn4eETBlPVpA8PTa6BiEKM4JA13M8
-	 MWW+7uX0tnjmeSrsh201JNilfMpUVExsZi8lSPrxSGIsoQrLAwPJLFbpq2wyuf4LgRjxI
-	 U2HGJTIpMUw+RrL0OFpxehX7Th95+QYiCgUa7IMlovlIkBehzsHu3RS18hiyyYM2X9w==
+	t=1796036695;
+	b=nOnWwErFlxhhE6BPNQTNElSxCzK7EH507NQ4laQzYzRHC2kd/VIn8hHqmYs0PEt4hNSE
+	 mTkzdoVVaJaCSTK+MwuFI8rWYKlkN9f/hkHYnxmZJSa2mDFgx2bQTfGLzlgvl0mQm2BiD
+	 ZQeJO3CUpCq++wCcehmO09dGD3VhIwVpi5Cz3EYY6BOt+agzWcKsbu1WwIsrxt4o5mSrU
+	 L/ryXwKdv37LOSKJp+7/DduqPGxZ0hvh0ogYRIcPQbBGNUl6U1vegwmpJDwmRydGxfi96
+	 lHEskkK2lafPfbJ1MduEF8/xuPL3/BtwrS1pe+Pc5IXIZlTrEgx0eKbCPs6btwpAvyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036526;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=c9Vm+3dETa8ZAAUe+w01iyPyeiTpFPL3AT6fQhk0QNQ=;
-	b=fGlDrxushhUDAKgWkSEwrUnoCQ02gkpwq8H1ywee+2atz/v5KRtQFYP/FnoGlazMJbKW
-	 t5PatE5UskbSXFYYGmoIxwyIZzPj3G4B7ITbQo0Ttkvd8reef3+owvVymlaNkEdAFnrWd
-	 F7J2D0P5l/2Ig1h9eCROAUY5bQFAyVGOTuuwPNz2m362waiVjR8vTpioW65z+Y/tXfvJ3
-	 W/jLfhqzoI1eM7Yb9fZQlovsUnkZuQl9LlnE4kWZSeVXGljZiWEeD/IJHNW4ambjazh45
-	 Bor/E6OcsR2hV4s1NsEctRhrtFMwNtYgUwnFZIuG4FX6lU5PtR2Uc/JPlst+DuYLkVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036695;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=xj0Hbe2958rOL1p0JREuHQnY5ImBgHJ7HM9kMUfJGa8=;
+	b=43MMYLgRTwC9dN65mRzCeg7ZpNDAf0PVBGIJcxfVjQgJ3oWwNvNG+UGD79YJeKjxJFJZ
+	 R7SKyZklsGqCiozXY3t0Kd5c4AmixGljoJt/m1JsWpki2aY8s2Wv1qqELXiv8ZkwJ0jy6
+	 oFYFS4CvdpUNux4QWWVdnm0auBAhrC3OsriRnWPma6OXPj3LPN0vH5/90+miYydettaL1
+	 bZPSqtq9n0iXKqiIeoA4fjBxScBnfYlz8LDmQEJeQ1atr2VXelH5SBy53PmlzFLhdtJbg
+	 PkpBpAhJjjvWZk4ZQAZjXKQx1s/KJbOeGukxN06wMLUQc7pWtNdFikkKPEZRAACBr5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gfB9hpyY;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DLjbcoli;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyvBeYKI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74362606A325
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:02:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74362606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63332606A325;
+	Mon, 30 Nov 2026 11:04:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gfB9hpyY;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DLjbcoli
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9Up7R2375729
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:02:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	c9Vm+3dETa8ZAAUe+w01iyPyeiTpFPL3AT6fQhk0QNQ=; b=gfB9hpyYyrnBJ21k
-	/2W9/h5NqAxaXiyFiYPnPcwq2JdTr673u8qE0uXMCuYHAD3yn4nULbGRNdzvQGPI
-	DlKEkfeznTn/tf6NqV9ze3unZJiBbzlmGaPTL0BEF9nLvnawek7obM3res0UzViE
-	f0FcW8PaayLgGIRFgsYINNtV66oLe7q4BYFVfH4IR8w40xixhIJkp8ZJDK7l8hot
-	SWGrMET66omYbs4VR1DO1BO39OycR/rWPua0O4ISgqcQE825Ajd0ZLJUklwmHE+b
-	QGBvcAgRNLbmd5CMomYLMl0XugQV0QwwQh+LsYcNJRUaNUrRqAg36YjKmtDHwFhK
-	y3Zrkg==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j96c0re0t-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:02:04 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7d2d1f86515so361814137.3
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 03:02:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796036524; x=1796641324; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c9Vm+3dETa8ZAAUe+w01iyPyeiTpFPL3AT6fQhk0QNQ=;
-        b=DLjbcoliOLWR3TRvFnpGmaXxPcWN4/DF1b4JVp1l7Mu1X15p1o6/k/Vcvn+JccODda
-         6cP/RCTUnT+pB1NQApBdLBvVKXebVaXk04XO/9fQz8N4KUjY0koBT+/ruCXFYUvvqgsz
-         9k1Fya9bN+v34HzuYGw+zZDZSz6pWFmmziT1WShXf8LfoOsqGImUXjJyarcyPDwxElwk
-         ahtXkWcENRbhDxPGtPH4MU066nC3NJrIbZYhaghwUunnjg+xfDaQkOfwQqraMPqfBVkF
-         fQbGm94rSbw7tueQDM1uBR6i+0sc6kQK4ZzOQVOoxo2P8d2PpShyEEPhtGJ6DmPe4B8m
-         hmpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796036524; x=1796641324;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c9Vm+3dETa8ZAAUe+w01iyPyeiTpFPL3AT6fQhk0QNQ=;
-        b=JCWtALZ82bhByEyFQZRVelljbDuyZ/Gked2wGTRSrK4PZ4R+85QSQDl+EpWkrxO2Vg
-         Um0RJzyz8r/QAFejydq6nsMp7CVRKyisC6u9AIS6SfoAMkaKiB/eiylQjnky5qN2IMTd
-         8slkRKMMfmSLM4emlsyWvinEWaqP1h1Me+ozn2NZW3yCaW69QkSGjI2buE76hNpdiynz
-         D+/7Bl5b2Hp9JogsP61HWuXE+H1mFOqobPARxiDcGleuv0QVHFdMcAVVBw0A8y3I+57c
-         4NDQCzvVsivtLLycBfPJc9wGXUZPIOBlrW3k1Nqqyn96XO6hygwVJG5r2DnjP/5eGPWu
-         uoAg==
-X-Forwarded-Encrypted: i=1; AL+hErHlJQ+8XVq0tkJR8hVL7OJ3uqOZuAYIs7Ixvp9Ipkoj/DxJLkZZ0HACR5bavRdpCIOILUtulCQZlqAf@vger.kernel.org
-X-Gm-Message-State: APuU4Z+MTX8VrdUIDutrWXdeIH/d9Jp4/cnyIcg24puWh4pF/xQVmkmc
-	zOXiT7fVtWgYNasV8EHaEVV2Sz95GYVP8bfmW3uVSfM05oqzOCsT6yewxhXvvlD39aSuEcWU/Lq
-	HmERaY7BPQBuFx1Fv2wJbeQ89QoH7eoUqBl1vpKQpo5XtVT+PW2jGOhvV/z62BQOo
-X-Gm-Gg: AZFdTZd2URODYiKtq7g0xpNzXRdJVNP3K6CE0QeO5NYVPVIs5nYgtgjgAB9863SomBd
-	/keW5KlHZHNG69vy+CrPfnbHAvi3cOadIf/c5ghImjJMgwyASCktPTyHvffYYZULdtVXxcwhxZu
-	Mb9LN6/sHIVD13/qfAFMx0p8JEQPsCPpOq1ybRPxP6GZlcQGI6LGkwWly90VMRewMCKxg1r6D74
-	WSEjWRXhbNsColgI12KfsNEIYbKPXgpk+s0Jv0R+HdyH1WFBtQj8qStbPHnymp9sqvdKPx+cc2o
-	vlKjXwQPcysp8jpi8UrhXF6vsw8JK3u/EX7NRUiOND8LJWdmXlepC4s8569UuEzHRTBjy6czeC2
-	jswYK4AKlCERulxL1QhvhJ/cBn005oEH1CdBhJhey9gqf8eMhtim0kDAjTWq9Lv67KfQGc5c=
-X-Received: by 2002:a05:6122:25d0:b0:5ec:2394:ef94 with SMTP id 71dfb90a1353d-5ee8ad0fde5mr22261228e0c.0.1796036523308;
-        Mon, 30 Nov 2026 03:02:03 -0800 (PST)
-X-Received: by 2002:a05:6122:25d0:b0:5ec:2394:ef94 with SMTP id 71dfb90a1353d-5ee8ad0fde5mr22261170e0c.0.1796036522657;
-        Mon, 30 Nov 2026 03:02:02 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae66053sm1147210966b.19.2026.11.30.03.02.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 03:02:01 -0800 (PST)
-Message-ID: <ae9fda95-6144-42bf-ac4c-ed9c59628c40@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 12:01:59 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyvBeYKI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94AF21F00897;
+	Mon, 30 Nov 2026 11:04:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796036694;
+	bh=xj0Hbe2958rOL1p0JREuHQnY5ImBgHJ7HM9kMUfJGa8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=DyvBeYKIOfHbXuv3V/PdGCfLsijZowvfWJ91OBX+pCAGUkFJFYGaP/L50mBJrlMLY
+	 r9Omfohf8+nT7ix5iq5L1mxIF2F1s/BV3y7iATSNABtHeH+I/Qf7kw9GFDvHNzlsF7
+	 Eqbb7xs6FvMFzooz3/Fs4L11WtN8urSDKHEOReIJk9FDCZTLH8WJbJmn6VoYM5aT83
+	 XQSfZ1dZmE43Y2EWlG0LIhvUm5XHLHLotYDqznLRGnf20+fGUtN1GigFrfXT61eQ9H
+	 4Fnbg/zmMx2weW/f20hSwo5sN4IwCJ25AxzE3g2AqweZl0T6E2ug2Gvxn+FDZ8FAEQ
+	 UQdeg8We+JTnw==
+From: Benjamin Tissoires <bentiss@kernel.org>
+To: Jiri Kosina <jikos@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Mark Brown <broonie@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Jingyuan Liang <jingyliang@chromium.org>
+Cc: linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, 
+ linux-trace-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ hbarnor@chromium.org, tfiga@chromium.org, fqwqf@fqwqf.xyz, daleyo@gmail.com, 
+ Jarrett Schultz <jaschultz@microsoft.com>, 
+ Dmitry Antipov <dmanti@microsoft.com>, Angela Czubak <acz@semihalf.com>
+In-Reply-To: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
+References: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
+Subject: Re: [PATCH v7 00/11] Add spi-hid transport driver
+Message-Id: <179603667800.328104.9375209355503748002.b4-ty@b4>
+Date: Mon, 30 Nov 2026 12:04:38 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,91 +69,54 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: sm7125-samsung: add fuel gauge
-To: Erikas Bitovtas <erikas99876@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org
-References: <20261123-sm7125-samsung-fuelgauge-v1-1-edcdef00a6ef@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261123-sm7125-samsung-fuelgauge-v1-1-edcdef00a6ef@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: v-S3odUHM3ykFnxpRX3Ur_8PVfa1aRvi
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0MyBTYWx0ZWRfX1ERZdNQfDRtF
- /UgMiiLlY7LgBlo9fRAgL0D/2jzZ4JxBClTg2nuCt1u/jKJkZVSa46rvomJfbetwbseUCkn5/zq
- lnTGrTR7hF8vQgIaVBeU0FGVGcq24Uc=
-X-Authority-Analysis: v=2.4 cv=OvnaWC/t c=1 sm=1 tr=0 ts=6b0d57ac cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=v3K7HLyMXAJWFF0juRgA:9 a=QEXdDO2ut3YA:10
- a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0MyBTYWx0ZWRfX4B3Tkev/j+hZ
- 7R5y58B+pP8D834FMnF9tYvP2AuIj/Ugel0IsHmglOy0EjReFEmLkKMllSQoUUy8WMYCWzaaDw8
- YXCvYO+Vqxq46arpo4cczeZ3xY8XxGroRPB4P134sRW/o/BPmJRZUPE/2Ty7QpOVfdzDMgxCD5H
- ioVMg+kEp/HuKiOsZvw7ysfSvZvM13tYRFoGbQyCZb54krtZU7bbUjTM44mvdszQJYzMOe8CZho
- k6bbH5gYylO35C6eYHW3p3ZU0ANyydastQVbho/WPGQTzZxxYYjbmUq41zFZX3XFO1X7WhXtykP
- uHO9j/6JYfVJG6yfguYOZt89Vv8psAyJPB2jfXu+P4NgpkHbcxtnoShwj8fp7WvKoiBC2GmfDpB
- +U0X0u6tlAMFOL19hTbDUxfXppgBZVpw85ulGC4WT7vhnbxWP04iU2HiRscoECY4zp7dhKjl/TX
- 4iM6Rv1MWgHyKaYKclQ==
-X-Proofpoint-ORIG-GUID: v-S3odUHM3ykFnxpRX3Ur_8PVfa1aRvi
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 suspectscore=0
- lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300043
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036690; l=1863;
+ i=bentiss@kernel.org; s=20230215; h=from:subject:message-id;
+ bh=Y5vXtWqm2V6y7EBoRXlwujyhyiFJw+gJam6grhL7h00=;
+ b=L0jRqtSZUHSGBNPGJG76VYrKPAiofgmxBYL+0Y7IyxvKXLbXWXaE6Ebao+24wA0QzRL9e9wCp
+ DErB8sBr/bWAjGeNn6rMtsJMp2fig0yCbISR7hxWMkE4w9f0gKABBr6
+X-Developer-Key: i=bentiss@kernel.org; a=ed25519;
+ pk=7D1DyAVh6ajCkuUTudt/chMuXWIJHlv2qCsRkIizvFw=
 
-On 11/23/26 2:02 PM, Erikas Bitovtas wrote:
-> Samsung Galaxy A52 and A72 use Silicon Mitus SM5714 interface PMIC,
-> which includes a fuel gauge as one of its features. Enable GPI DMA and
-> I2C controllers, add battery bindings and enable the interface PMIC fuel
-> gauge.
+On Sat, 24 Oct 2026 00:51:34 +0000, Jingyuan Liang wrote:
+> Add spi-hid transport driver
 > 
-> Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
-> ---
-> Samsung Galaxy A52 and A72 use Silicon Mitus SM5714 interface PMIC which
-> includes a fuel gauge to measure battery state of charge. Add device
-> tree bindings for their lithium-ion 4,500 and 5,000 mAh batteries
-> respectfully, enable GPI DMA and I2C controllers and enable the SM5714
-> fuel gauge.
+> This series picks up the spi-hid driver work originally started by
+> Microsoft. The patch breakdown has been modified and the implementation
+> has been refactored to address upstream feedback and testing issues. We
+> are submitting this as a new series while keeping the original sign-off
+> chain to reflect the history.
 > 
-> Tested on Samsung Galaxy A72. The driver reports the same SoC and energy
-> as on Android.
-> 
-> This patch depends on a currently unmerged series for SC7180 GPI DMA:
-> https://lore.kernel.org/all/20261112-sc7180-gpi-dma-v1-0-2a8eceb49563@gmail.com/
-> ---
->  arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts   |  4 +++
->  arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts   |  4 +++
->  .../arm64/boot/dts/qcom/sm7125-samsung-common.dtsi | 38 ++++++++++++++++++++++
->  3 files changed, 46 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
-> index ecba5be8164e..cd58f1449290 100644
-> --- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
-> +++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
-> @@ -15,6 +15,10 @@ / {
->  	qcom,board-id = <0x22 0x6>;
->  };
->  
-> +&battery {
-> +	charge-full-design-microamp-hours = <4500000>;
+> [...]
 
-This binding:
+Applied to https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git (for-7.5/spi-hid), thanks!
 
-Documentation/devicetree/bindings/power/supply/battery.yaml
+[01/11] Documentation: Correction in HID output_report callback description.
+        https://git.kernel.org/hid/hid/c/13e66e46f131
+[02/11] HID: Add BUS_SPI support and define HID_SPI_DEVICE macro
+        https://git.kernel.org/hid/hid/c/5650fa1193f2
+[03/11] HID: spi-hid: add transport driver skeleton for HID over SPI bus
+        https://git.kernel.org/hid/hid/c/228adae75caa
+[04/11] HID: spi-hid: add spi-hid driver HID layer
+        https://git.kernel.org/hid/hid/c/198270c33dc0
+[05/11] HID: spi-hid: add HID SPI protocol implementation
+        https://git.kernel.org/hid/hid/c/bfa737d083ac
+[06/11] HID: spi-hid: add spi_hid traces
+        https://git.kernel.org/hid/hid/c/10e0ca21496a
+[07/11] HID: spi-hid: add ACPI support for HID over SPI
+        https://git.kernel.org/hid/hid/c/53a73eb282b9
+[08/11] dt-bindings: input: Document hid-over-spi DT schema
+        https://git.kernel.org/hid/hid/c/373cb0928cbe
+[09/11] HID: spi-hid: add device tree support for HID over SPI
+        https://git.kernel.org/hid/hid/c/2fd9dcb0aeb8
+[10/11] HID: spi-hid: add power management implementation
+        https://git.kernel.org/hid/hid/c/547efcd26b57
+[11/11] HID: spi-hid: add panel follower support
+        https://git.kernel.org/hid/hid/c/b0515d0016cb
 
-accepts a million properties. Does your downstream tree give you
-data for any of them?
+Cheers,
+-- 
+Benjamin Tissoires <bentiss@kernel.org>
 
-Konrad
