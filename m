@@ -1,47 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796061867;
-	b=Iw4Ha+uYzb0grcqueNINd0y9BJ8qcsLbR2nAB32LQBHZ1zfkj2GCFmqqa838rQKaaXvi
-	 ZOL9cjnbwMH44js41jPryUP40iAYGJ6G0EYpjTgNvnR2qlPb67sqUPdEpea5Lm3miS7oI
-	 le184qVB7k+/kWsA2wadkbs6yCDMZJCuUUPImjdJfYQrzUNgatZYSL/QPBYpJLpv2Qc2O
-	 0i8L9AY6laHwPyVim/HDJ3kntCdk3OxybBjWs+T4HoPMzvGAf0MjLyRNH6vU9imV/JhU3
-	 kDW6XVskbKay1gsbO8rnbwKz1CMVE7k1t9mduwrs3SzZGm/nj4dfwW9Vs7Xi76am7YA==
+	t=1796061933;
+	b=aEbMRD0AZs4T3u/jMpHeMFF/E19BDhS4it9j80ys+idhE5MchDodV76/1jg3eYXnUnYW
+	 J96F1IOBKeH3fiQ/fNVyVjjmoARFDnOdtY6Ng2P68sDGtFicCIlELpJ9sn6oHKOmDAfka
+	 SJJsmznF52BbWOJoYGm9UTGD8e4oMOqlrMUXL/c82f2zZy3eov2fTW9VZe9qkWTRJHMSb
+	 ZgY4XkQankD3Su4xxTh7xkQF0juEAhdILrC4zz7O8pPUnXONui9nM7KueBQRHryC41DBE
+	 HfvjB04kZTo/PDknWW/O+ZAxizUyr9YEIfnX9hge/eybWgAjn9Geian0ILreJCB3A7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061867;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=uIHGlyfpeX2tcPibtJUC9qq7G416tRDbf3FNTh/VZ9Q=;
-	b=cn6dBVkGTm5zwmzVWKTWfKd097Ghty1a4boGgte8AEMZDl64saPwE0PzYsVpg9JD5E0z
-	 a9u32rxuSdcRcbeYyvag+YEWsx9jJkHdewJ36/i0p1LE6MqL5GMFeqToSR5Hyst6suvu1
-	 8rMjx+5/cIvJwUHgqet79EzcIcRlV/rg83cPdB/6pJjGv4KgaK7yU8Nd3cebs2TIZdgXz
-	 JurCJ1lq0+6wjhZZbOtnQX5UUbD9T8cO59R6Be3ZiwdASehfa83jT2v2XkFr8AXhf8BH+
-	 lsabepMNZJcydeHGIkJbc26N7qVXU6W33sUdBfnWKvt/qhIU3Gss1L/4D6r0FNHHkkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061933;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:X-Google-Original-Message-ID:Date:From:To:Cc:Subject:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+XbaaJGvsWcj4Zmz2rhDDNRFKDL2Pgu/C1YiixtK8Ws=;
+	b=XhmUVDwF+5TCTcp3tmEnIWGiTYm1mjU/14eCCuT6cN9MppqT7nlCa+60QF3McQ8u0jvd
+	 jxt66XPmuMoIW2clokvr9zEIA6/P/38WbX1g3A4Un/qViVl9aqB+5Ki5XNH8MQF5yScRL
+	 EXdzkmcMHINgiALXj1QQHeqODK0k3BavWY0A3jQ20KFI0XO+cmzl0lQqOYyCHqpZJsEUn
+	 gH8HojXPv5KeWv2Y0pQtixY+PPbzIcmt9a8oqX2YES+eajhIylsK9SxfiKn3g3GiXut2V
+	 TrV6bc2wu4emgpgOX0YtuxRHYWW7zHdfhX1Cn1SycNXIGoU34b7gYpFQVazYBOecNwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTYMu71H;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUCBjhjC;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0374606A331;
-	Mon, 30 Nov 2026 18:04:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F13F606A325
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 18:05:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F13F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTYMu71H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC1981F00897;
-	Mon, 30 Nov 2026 18:04:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796061866;
-	bh=uIHGlyfpeX2tcPibtJUC9qq7G416tRDbf3FNTh/VZ9Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iTYMu71HT68Erjnnm+gOapn9IDlvyoKfhaJgjpkCM83dh30ikTkiEzKEZuuYe6yXa
-	 dHQ0gu7+zP53HnICFdapBp1z8P92+XA51GD5UZsFTeeIYBViu01SO2kEYQYXhyDcCh
-	 mNVv7KjiJmAJLlRAcRtHhKWcIq/Ej3TldFWs3Q95xVxTbKnRFR4d7noXG1fiMOuFrT
-	 dr23E9e33ExWA5VCmJzynwyFyBoQoDNhwtSEiPS+g5DwKHZQg18WsgIkibsrjptuLk
-	 Lp8IvvJaim8u4UXHMg5zSaTGD+kTadA58aQSeNFoxtvp2C+fjGBDTL55yq8aHHhZqv
-	 eEaTOTDGvRCkg==
-Message-ID: <d15ff658-3c5d-4a3b-95f4-ec10d2e4007c@kernel.org>
-Date: Mon, 30 Nov 2026 12:04:24 -0600
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUCBjhjC
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so7358724f8f.3
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 10:05:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796061931; x=1796666731; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:subject:cc:to:from:date:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+XbaaJGvsWcj4Zmz2rhDDNRFKDL2Pgu/C1YiixtK8Ws=;
+        b=jUCBjhjCzM+oMfs/Q/zg3eb1kSnOiOttQN0qMvwVZZnHm6LF+H9RVSP2ZKqSo99aiC
+         FwM4EHTbxCzOaf0ZGFfgDAfi3RzFv/pVyAnbb8BWFfGXDJcxazoUfrEjUNr91Z/y/9LO
+         o1IAKeTZ7avtZFm9F4CyYOiBEOWaLf3Ea5wX8Mp5coF+1cKXzqYFR668pAyXKQJq64Lk
+         ghQ3fYVDRs+MoeKIaKPu60NW3TUTuMqG0or1dFbNicuSPJCqxXIUkw6n8heUxazNyTxA
+         5koCVM+QVSuD9C3biHso+J1Je8oV2kB7O5+360aIxfViaGTNXURmLRszYK7nx8QdyGJ8
+         05dA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796061931; x=1796666731;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:subject:cc:to:from:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+XbaaJGvsWcj4Zmz2rhDDNRFKDL2Pgu/C1YiixtK8Ws=;
+        b=Tmpd6YAFh99M2Ug0TJ0so3Zvu0A5gdb8xIhg2rrJf6JLRj60I1/wQwSxO1PfFOD6k7
+         o6P9ST7Ct78V0aAjC4YKhpDpyG8teu8n4gmzc9M5nsncIjAfEvr6R+Q78GOYJZR1pR7m
+         IXyXHAmjvMEmwyv7k4k14mLylwFhH/0zs7iqoiiidlsteX4dVNrYOJlmowwgTntEChnh
+         XXNssmsWkqdsvX/l7YIKaTgP39OeZmualinfMXbmEdsBPQmkmqERvCH/omHPrNJBalSK
+         kzOG7rYWcUMZ/ztFZAV5AiSgG2L9z9VuETATzdoV98ebv6vP7+zmfQ/IJYnW1W7YVj8y
+         rFyA==
+X-Forwarded-Encrypted: i=1; AL+hErFF30ftPPXvHSSs2bFfpKfcGAIpn6c/LInKuORqvr25rFWti8k5Fa9xawbO7TNJbUpmJrxhKevJu+6f@vger.kernel.org
+X-Gm-Message-State: APuU4Z8P+kJ1NpzNf0Ny+4J8r3ymWfN2alKl5c5Dg7JX30mS/DEnk2pP
+	bW/sgfCu1GSiaXqL2QtHICAER+xosg2dp2yBPf8I+UmPVN3QPeHmSldzB+Bm5Q==
+X-Gm-Gg: AZFdTZeRHwoZySVrRqAYKVIZDh2hRlOfAJYCcWkPT3KeATyDFStkYi5X1xDrYf2AKYH
+	2IjzYnOMSwXvwLHawS8PVL3HMTB0lX6OuYe05GjekKf+2vjd/NV7JyCPqCXnTmieg4Q1+t3lxpS
+	otvRqjp/PvegibVOQ0YZKgGYf4vH0roeUqiKRFk8mF0Cbf1QMgwL3RjQ2yRkKLkfKDNgxWZXQz6
+	p/1C68hValUrCZfUuobTrarhVItMiQbBFG9rpmRMDNJJX7NHqx2ToEURHnOaZ7qh0kwTrWIOG6R
+	WTr46cJwaB1oymZsoXxQDNcP3nn6zrDGNnpHAvdyfZOz/GsjAnymBd/XpaFt28lNDyjb64+2PQ6
+	CP8ObGpO495zBjPWUHysAAxf/Nm3oLxlMrPfdrcEzKuQnvJuOh4uEZg6O+m4pARFVn2Oh4K5HRR
+	aP+1okHCcndHpyqA7q6MEFpyWjQzzuRmoYOeoFESlMqblulTR7X7U4dLZ313jw0i+fbrqvoIQl+
+	h4iB9ENb+7i6HOw+Pkqs4LmaVxryX+gnRA3LBvh85XBaJQwyLgs/rk3XUqo2tCoXs3xTHhIn9Bh
+	QkQR9k//SG/rKFuKBVyhQbUiWu3x/5+Pzo94Sr/xS+WWx7+SALgvKDhPMiFYVzJuJE3PpY71FPN
+	ViqONnc8y995G6jqL
+X-Received: by 2002:a05:6000:2990:20b0:4aa:2afc:e63b with SMTP id ffacd0b85a97d-4abb400bb25mr51069272f8f.36.1796061930718;
+        Mon, 30 Nov 2026 10:05:30 -0800 (PST)
+Received: from Ansuel-XPS. (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b8e564e39asm30082997f8f.57.2026.11.30.10.05.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:05:30 -0800 (PST)
+Message-ID: <6b0dbaea.5aca4ead.21b531.be65@mx.google.com>
+X-Google-Original-Message-ID: <aw265iqLmnig_6Uu@Ansuel-XPS.>
+Date: Mon, 30 Nov 2026 19:05:26 +0100
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Brian Masney <masneyb@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Felix Fietkau <nbd@nbd.name>, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v16 8/8] clk: en7523: add support for Airoha AN7583 clock
+References: <20261130012507.660547-1-ansuelsmth@gmail.com>
+ <20261130012507.660547-9-ansuelsmth@gmail.com>
+ <179606185862.326272.7277880566063492121.b4-review@b4>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,260 +106,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCHv4 3/4] EDAC/altera: Add support for Agilex5 ECC manager
-Content-Language: en-US
-To: Yazen Ghannam <yazen.ghannam@amd.com>
-Cc: bp@alien8.de, tony.luck@intel.com, rounakdas2025@gmail.com,
- niravkumar.l.rabara@altera.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linux-edac@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261116202854.3087673-1-dinguyen@kernel.org>
- <20261116202854.3087673-3-dinguyen@kernel.org>
- <20261125205503.GQ2156781@yaz-khff2.amd.com>
-From: Dinh Nguyen <dinguyen@kernel.org>
-In-Reply-To: <20261125205503.GQ2156781@yaz-khff2.amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179606185862.326272.7277880566063492121.b4-review@b4>
 
-
-Hi Yazen,
-
-On 11/25/26 14:55, Yazen Ghannam wrote:
-> On Mon, Nov 16, 2026 at 02:28:53PM -0600, Dinh Nguyen wrote:
->> Add support for the Agilex5 ECC manager, unlike Stratix10/Agilex7,
->> Agilex5 exposes 7 named interrupts on its DT node:
->>
->>    global_sbe    - aggregate single-bit error (chained, drives IRQ domain)
->>    global_dbe    - aggregate double-bit error (chained; DBE is no longer
->>                    delivered exclusively through Asynchronous SError)
->>    io96b0        - IO96B0 DRAM controller ECC
->>    io96b1        - IO96B1 DRAM controller ECC
->>    sdm_qspi_sbe  - SDM QSPI single-bit error
->>    sdm_qspi_dbe  - SDM QSPI double-bit error
->>    sdm_seu       - SDM single-event-upset
->>
->> Place all seven interrupt's name in a new agilex5_irqs[] array on struct
->> altr_arria10_edac so subsequent peripheral support (IO96B, SDM QSPI, CRAM
->> SEU) can consume them without re-parsing the DT.
->>
->> global_sbe is wired up as the chained SBE handler (replacing the legacy
->> index-0 lookup). global_dbe is hooked into the same
->> altr_edac_a10_irq_handler() so that the existing sb_irq/db_irq demux
->> routes DBE events through the manager's IRQ domain.
->>
->> Legacy A10/S10 probe paths are unchanged.
->>
->> Signed-off-by: Dinh Nguyen <dinguyen@kernel.org>
->> ---
->> v4: The 7 named irqs for Agilex5 are all required properties
->> v3: Use irq_domain_remove() in error path of altr_edac_a10_probe() when
->>      irq names cannot be found.
->>      Return -EINVAL for when sbe irq is not found in
->>      altr_agilex5_get_named_irqs()
->> v2: Reorganize db_error so Agilex5 goes last to prevent going into
->>      default condition for A10
->>      Clean up the commit message to be less wordy
->> ---
->>   drivers/edac/altera_edac.c | 71 +++++++++++++++++++++++++++++++++++---
->>   drivers/edac/altera_edac.h | 28 +++++++++++++++
->>   2 files changed, 95 insertions(+), 4 deletions(-)
->>
->> diff --git a/drivers/edac/altera_edac.c b/drivers/edac/altera_edac.c
->> index 78f4a1b0fc64a..c56413cb5c95c 100644
->> --- a/drivers/edac/altera_edac.c
->> +++ b/drivers/edac/altera_edac.c
->> @@ -2107,11 +2107,49 @@ static int s10_edac_dberr_handler(struct notifier_block *this,
->>   	return NOTIFY_DONE;
->>   }
->>   
->> +/*
->> + * Ordered table of named interrupts published by an
->> + * "altr,socfpga-agilex5-ecc-manager" device tree node. Indices match
->> + * enum altr_agilex5_irq_idx. Every name is required.
->> + */
->> +static const char * const altr_agilex5_irq_names[ALTR_AGILEX5_NUM_IRQS] = {
->> +	[ALTR_AGILEX5_IRQ_GLOBAL_SBE]   = "global_sbe",
->> +	[ALTR_AGILEX5_IRQ_GLOBAL_DBE]   = "global_dbe",
->> +	[ALTR_AGILEX5_IRQ_IO96B0]       = "io96b0",
->> +	[ALTR_AGILEX5_IRQ_IO96B1]       = "io96b1",
->> +	[ALTR_AGILEX5_IRQ_SDM_QSPI_SBE] = "sdm_qspi_sbe",
->> +	[ALTR_AGILEX5_IRQ_SDM_QSPI_DBE] = "sdm_qspi_dbe",
->> +	[ALTR_AGILEX5_IRQ_SDM_SEU]      = "sdm_seu",
->> +};
->> +
->> +/*
->> + * Populate edac->agilex5_irqs[] from the named interrupts on the manager
->> + * platform device. Every name is required. platform_get_irq_byname()
->> + * reports a missing interrupt and returns -EPROBE_DEFER when the parent
->> + * irqchip is not yet probed so probe can be retried.
->> + */
->> +static int altr_agilex5_get_named_irqs(struct platform_device *pdev,
->> +				       struct altr_arria10_edac *edac)
->> +{
->> +	int i, irq;
->> +
->> +	for (i = 0; i < ALTR_AGILEX5_NUM_IRQS; i++) {
->> +		irq = platform_get_irq_byname(pdev, altr_agilex5_irq_names[i]);
->> +		if (irq < 0)
->> +			return irq;
->> +
->> +		edac->agilex5_irqs[i] = irq;
->> +	}
->> +
->> +	return 0;
->> +}
->> +
->>   /****************** Arria 10 EDAC Probe Function *********************/
->>   static int altr_edac_a10_probe(struct platform_device *pdev)
->>   {
->>   	struct altr_arria10_edac *edac;
->>   	struct device_node *child;
->> +	int rc;
->>   
->>   	edac = devm_kzalloc(&pdev->dev, sizeof(*edac), GFP_KERNEL);
->>   	if (!edac)
+On Mon, Nov 30, 2026 at 01:04:18PM -0500, Brian Masney wrote:
+> Hi Christian,
 > 
-> This hunk has a conflict with ras/edac-for-next due to this commit:
-> 4dd10fbbeb9c "treewide: Convert devm_kmalloc() family to the devm_kmalloc_obj() family"
-
-Have updated in v5.
-
+> > Add support for Airoha AN7583 clock and reset.
+> > 
+> > Airoha AN7583 SoC have the same register address of EN7581 but implement
+> > different bits and additional base clocks. Also reset are different with
+> > the introduction of 2 dedicated MDIO line and drop of some reset lines.
+> > 
+> > Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+> > ---
+> > +static int an7583_clk_hw_init(struct platform_device *pdev,
+> > +			      struct clk_hw_onecell_data *clk_data)
+> > +{
+> > +	struct en_clk_priv *priv = platform_get_drvdata(pdev);
+> > +	struct device *dev = &pdev->dev;
+> > +	struct regmap *map;
+> > +	void __iomem *base;
+> > +	u32 val;
+> > +	int ret;
+> > +
+> > +	map = syscon_regmap_lookup_by_phandle(dev->of_node, "airoha,chip-scu");
+> > +	if (IS_ERR(map))
+> > +		return PTR_ERR(map);
+> > +
+> > +	base = devm_platform_ioremap_resource(pdev, 0);
+> > +	if (IS_ERR(base))
+> > +		return PTR_ERR(base);
+> > +
+> > +	priv->base = base;
+> > +
+> > +	en7581_register_clocks(dev, clk_data, map, base);
 > 
->> @@ -2147,14 +2185,32 @@ static int altr_edac_a10_probe(struct platform_device *pdev)
->>   		return -ENOMEM;
->>   	}
->>   
->> -	edac->sb_irq = platform_get_irq(pdev, 0);
->> -	if (edac->sb_irq < 0)
->> -		return edac->sb_irq;
->> +	if (edac->flag == SOCFPGA_AGILEX5) {
->> +		rc = altr_agilex5_get_named_irqs(pdev, edac);
->> +		if (rc) {
->> +			irq_domain_remove(edac->domain);
-> 
-> Why remove domain here but not in the failure below?
-> 
-> Seems like you would want to do the same in both places or have a common
-> failure path.
+> The feedback from Sashiko is valid about the missing return check here.
+> I looked through the other commits and everything else looks good.
 > 
 
-Will update in v5.
->> +			return rc;
->> +		}
->> +
->> +		edac->sb_irq = edac->agilex5_irqs[ALTR_AGILEX5_IRQ_GLOBAL_SBE];
->> +	} else {
->> +		edac->sb_irq = platform_get_irq(pdev, 0);
->> +		if (edac->sb_irq < 0)
->> +			return edac->sb_irq;
->> +	}
->>   
->>   	irq_set_chained_handler_and_data(edac->sb_irq,
->>   					 altr_edac_a10_irq_handler,
->>   					 edac);
->>   
->> +	/*
->> +	 * Unlike Stratix10/Agilex7 (which deliver uncorrectable errors as
->> +	 * Asynchronous SError), Agilex5 routes the global double-bit error
->> +	 * through a dedicated SPI ("global_dbe"). Hook it into the same
->> +	 * chained handler so the existing sb_irq/db_irq demux in
->> +	 * altr_edac_a10_irq_handler() routes DBE events through the manager's
->> +	 * IRQ domain.
->> +	 */
-> 
-> Is this comment in the correct place?
-> 
+Thanks for the quick feedback. I was waiting just that so send the last
+revision. I'm already on it and I will push in the next few minutes.
 
-Will place it in the line where Agilex5 is added.
-
->>   	if (edac->flag == SOCFPGA_S10) {
->>   		int dberror, err_addr;
->>   
->> @@ -2177,13 +2233,18 @@ static int altr_edac_a10_probe(struct platform_device *pdev)
->>   			regmap_write(edac->ecc_mgr_map,
->>   				     S10_SYSMGR_UE_ADDR_OFST, 0);
->>   		}
->> -	} else {
->> +	} else if (edac->flag == SOCFPGA_A10) {
->>   		edac->db_irq = platform_get_irq(pdev, 1);
->>   		if (edac->db_irq < 0)
->>   			return edac->db_irq;
->>   
->>   		irq_set_chained_handler_and_data(edac->db_irq,
->>   						 altr_edac_a10_irq_handler, edac);
->> +	} else if (edac->flag == SOCFPGA_AGILEX5) {
->> +		edac->db_irq = edac->agilex5_irqs[ALTR_AGILEX5_IRQ_GLOBAL_DBE];
->> +		irq_set_chained_handler_and_data(edac->db_irq,
->> +						 altr_edac_a10_irq_handler,
->> +						 edac);
->>   	}
->>   
->>   	for_each_child_of_node(pdev->dev.of_node, child) {
->> @@ -2209,6 +2270,8 @@ static const struct of_device_id altr_edac_a10_of_match[] = {
->>   	  .data = (void *)SOCFPGA_A10 },
->>   	{ .compatible = "altr,socfpga-s10-ecc-manager",
->>   	  .data = (void *)SOCFPGA_S10 },
->> +	{ .compatible = "altr,socfpga-agilex5-ecc-manager",
->> +	  .data = (void *)SOCFPGA_AGILEX5 },
->>   	{},
->>   };
->>   MODULE_DEVICE_TABLE(of, altr_edac_a10_of_match);
->> diff --git a/drivers/edac/altera_edac.h b/drivers/edac/altera_edac.h
->> index 4a9da28fa96ba..b769cce6063cd 100644
->> --- a/drivers/edac/altera_edac.h
->> +++ b/drivers/edac/altera_edac.h
->> @@ -326,6 +326,27 @@ struct altr_sdram_mc_data {
->>   #define S10_DDR0_IRQ_MASK                 BIT(16)
->>   #define S10_DBE_IRQ_MASK                  0x3FFFE
->>   
->> +/************* Agilex5 Defines **************/
->> +/*
->> + * The Agilex5 ECC manager exposes 7 named interrupts on the manager
->> + * node. global_sbe and global_dbe are aggregate single/double-bit error
->> + * interrupts that fan-out through the manager's IRQ domain to the child
->> + * peripheral ECCs. The remaining named interrupts are routed directly from
->> + * dedicated controllers (IO96B memory controllers and Secure Device Manager)
->> + * to the GIC.
->> + */
->> +#define ALTR_AGILEX5_NUM_IRQS             7
->> +
->> +enum altr_agilex5_irq_idx {
->> +	ALTR_AGILEX5_IRQ_GLOBAL_SBE,
->> +	ALTR_AGILEX5_IRQ_GLOBAL_DBE,
->> +	ALTR_AGILEX5_IRQ_IO96B0,
->> +	ALTR_AGILEX5_IRQ_IO96B1,
->> +	ALTR_AGILEX5_IRQ_SDM_QSPI_SBE,
->> +	ALTR_AGILEX5_IRQ_SDM_QSPI_DBE,
->> +	ALTR_AGILEX5_IRQ_SDM_SEU,
->> +};
-> 
-> You could add "ALTR_AGILEX5_NUM_IRQS" as the last enum entry. This would
-> automatically match it to the number of valid entries.
-> 
-
-Will do.
-
->> +
->>   /* Define ECC Block Offsets for peripherals */
->>   #define ECC_BLK_ADDRESS_OFST              0x40
->>   #define ECC_BLK_RDATA0_OFST               0x44
->> @@ -401,6 +422,13 @@ struct altr_arria10_edac {
->>   	struct list_head	a10_ecc_devices;
->>   	struct notifier_block	panic_notifier;
->>   	unsigned long		flag;
->> +
->> +	/*
->> +	 * Agilex5 ECC manager supports up to 7 named interrupts. Entries
->> +	 * are indexed by the altr_agilex5_irq_idx enum and hold the virtual
->> +	 * IRQ number.
->> +	 */
-> 
-> This comment seems redundant.
-
-Will remove.
-
-Thanks for the review.
-
-Dinh
-
+-- 
+	Ansuel
