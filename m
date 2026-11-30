@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796081155;
-	b=J9tHBGibWdl274kiZXPyyCl3TjPZFsMpBh5OWS5/CMsRSJpPe8m1n7v2zDClUsOn93PK
-	 gxKzmBPg1E2tG6tXEF2Q1BfMyL5YI/xJvraSKyC8Ls69NeNszyg6/Xm0nq4wm2y0bjQOy
-	 zhOUOyV7/k/gs5SO66tljOaPDfMIlVvI233U1zzeKcUkDfcvZOaRx/MK7lE7zbHCLuxp9
-	 DXUUGnkaUt3bxR9fU5swniNv3DOB4Fp3s8MC21UpV0jZRh8rvgAGmHNjqo9eOoC0GlA99
-	 Y34xUioAfvWFArNQhtR9/FzQVjNenby76br1nvnjRQbrasZaCrUWoY/x17KTfxxkAcw==
+	t=1796081157;
+	b=E0UxAG2YK9ASNhKytfS5eS4dhAZ6Bwih11oRJ2MWcg5XmnFQ5Grv28IXR0eW12AlrphF
+	 9pH324mQTWuvqvQmfqNq7bcUB2qZa8aywxnIFh6hX8QHDIBOOIluXplI2hphXHf3bOmCz
+	 sGTe8KI1r7juEXcprUA0qYY4jFZoKCprshv+ugnrFPHpgT7O7LckLoYUp4hZzcmQrDxKr
+	 Eqj9Nq7f+OQb7+sNwXS2VpawhOhL9w/vYh76g9p1MmyeRcjKzSAh6yHBeD+LcCm8YRcUL
+	 lBRXQLdDcb6S/Nac3cz1BdnRSu0jgXFUMOno8FkDtsFROTXTuSDZ3MxWidxve4HHhnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796081155;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796081157;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=WUzO3MESdmE2fgJz2x4moLLkskdF4p0UkOrAM0z88pk=;
-	b=k0AaPGIE1aG3/Vjv8ku6v6Dw479sDx4MYQN1/IYUTs0roc7AIrRJhdBvkXsYy3iMk5qD
-	 0ovAbooNkrkbax7KWdrRIBbQGf/oDUS6owqkgqObq39DxN833ta1UteJctJsCgVshbD8l
-	 upMeQVWg0BwZcUuD8Up+LpP/woVey0TNiXLpopoyNsGjuh59E/8e1jYfij3Mbg3BF8Oqm
-	 nUalyoDuT2JXR7fvjcG5Tbp88I9c5HugS+EPQ26bX6IIFU6vZKW2OGgcuiGYYwVBTY2Me
-	 zhiZvz73Qxy4zQ29hO3Ka/Qih7ZPUtMd8LRwsiKy88S9XmpprmzoqZC/EyuWCKN98og==
+	bh=QdxHHHgqmHdlnWvagBOzWyXPkKym1oavSDxioPSg6yY=;
+	b=gy5ofZu8QdRBcgpBY5w41CIfKsA7dDwGP0J/9Xmp8SryknYDz52d3t4J3QfHkvU9hmNl
+	 56CfD7he+Cegb1tLhxLlBHDfgwr7VXRBSbTce5ScEMSDaBj4bEJcrueSM+8gUb7RYEftO
+	 uRNn0Q5bSMdD499jjo2BDbyqGtqGQzi9cKtX04ebq50iUuq2NI6Z4oUiQ7JZbb8o6+QjB
+	 J9J4M5kcLRlpucfxUh6F8HKIFHf2or1oH5vUVANxQoUyE8qCUYX4lZOnB7IHkvc88hZ8D
+	 pHX4SZoqossG8jRt/sqx+HaRmNBFB4obcf1fUkkIHaRfIBKB7cjTzuqcplWmJ2lYo+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jI3Iau3u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6X9m6Wm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963AF606A320
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 23:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 113CC606A320
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 23:25:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jI3Iau3u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4741F0092B;
-	Mon, 30 Nov 2026 23:25:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6X9m6Wm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BC291F00927;
+	Mon, 30 Nov 2026 23:25:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796081155;
-	bh=WUzO3MESdmE2fgJz2x4moLLkskdF4p0UkOrAM0z88pk=;
+	s=k20260515; t=1796081156;
+	bh=QdxHHHgqmHdlnWvagBOzWyXPkKym1oavSDxioPSg6yY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jI3Iau3ujChSk/BeuE10E9NT3YnvWoUQseMmXakQnYen/kxReV6JuQEupS37/ehId
-	 V+MHSnwyzy8oYYL7t+mKCb4ZqaVBebMpHbD3A5I94GiSYSaJ+n94Vg1iGizl4FVZ0R
-	 4qJatK+/Cp5GchJM2IXY1adb7mUQYVQ+nQhbr6v2QecgkJCrxD9n3BbgLI2G5MHuq5
-	 uwR55Rw+F6v8AxfOqwA/bB6PjQqGGl0mOe4h3E+e3IEwaTD+UMxkVOrbkc+oCBsZeP
-	 0humh7W6pLFQAh93eJ8p6E240HnWQJh14PE8WpBL2Yo6Xfk1QefHTUV+grzpwUCLEK
-	 Ozx6DlET9GufA==
-Message-ID: <sashiko-outbox-242234@kernel.org>
+	b=M6X9m6WmQgOyH+YhE9kTeclwTGS+hIo/OXJKBRU2Tw89mEO51C7p9A8nugNJYEyql
+	 2wMkT7zz+Nb/dmRwC1NLzKEy1Uh9NKQCQUKGkcW0xrAPD6crDoKsCLpdYEi0c0upGS
+	 UFYv84ojv5NPdhhZhxolHOXGmQWGiYCED8z4WGgRjCiAGnDWRhaVbkSyoTmPvDSuP5
+	 seAFDepW6r2GOzzLU/QLPBZTIkUSAkHfiMpUd+dGjFxwQFa9BrMXFRGjUTxwKK9tnF
+	 sjavAbgTK6Mvyfo5RTZ+kkcIRcaqcz7EX4ORylzrylpGps0uldPdM4DS2kbE8kNZbJ
+	 yrPvHpda2xxZA==
+Message-ID: <sashiko-outbox-242236@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v23 10/15] net: Document PCS subsystem
+Subject: Re: [PATCH net-next v23 13/15] dt-bindings: net: pcs: Document
+ support for Airoha Ethernet PCS
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Marangi" <ansuelsmth@gmail.com>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261129230558.612526-11-ansuelsmth@gmail.com>
+In-Reply-To: <20261129230558.612526-14-ansuelsmth@gmail.com>
 References: <20261129230558.612526-1-ansuelsmth@gmail.com>
- <20261129230558.612526-11-ansuelsmth@gmail.com>
+ <20261129230558.612526-14-ansuelsmth@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 23:25:54 +0000
+Date: Mon, 30 Nov 2026 23:25:55 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,187 +61,182 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] net: doc: pcs: setting pcs_interfaces modes in
-  supported_interfaces breaks gating
-- [Low] net: doc: pcs: unconditional PCS config in mac_setup_phylink()
-  fails when count is 0
-- [Low] net: doc: pcs: inaccurate ownership, notifier semantics, and
-  Sphinx C references
+- [Medium] dt-bindings: net: pcs: airoha,scu conflicts with SCU PHY and
+  PCIe PHY MMIO
+- [Medium] dt-bindings: net: pcs: missing resets and #pcs-cells consumer
+  mismatch
+- [Low] dt-bindings: net: pcs: unwieldy per-compatible conditionals in
+  airoha,pcs.yaml
+- [Low] dt-bindings: net: pcs: typo 10BASE-R for 10GBASE-R in
+  description
 --
 
-commit 90c76f7838a6fb884106472bf5d9e3dc365a66ee
+commit 6b51fe520d3567df1745ff58edfff93a1c09b45b
 Author: Christian Marangi <ansuelsmth@gmail.com>
 
-net: Document PCS subsystem
+dt-bindings: net: pcs: Document support for Airoha Ethernet PCS
 
-This commit adds documentation for the PCS subsystem and its fwnode
-producer/consumer API, and updates the sfp-phylink porting guide to use
-num_possible_pcs and fill_available_pcs instead of mac_select_pcs.
+This commit adds the Device Tree binding schema for the Airoha Ethernet
+PCS and SerDes on the AN7581 SoC.
 
-> diff --git a/Documentation/networking/pcs.rst b/Documentation/networking/=
-pcs.rst
+> diff --git a/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml b/=
+Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
 > new file mode 100644
-> index 0000000000000..03b7de73a1065
+> index 0000000000000..9c1d116c1b016
 > --- /dev/null
-> +++ b/Documentation/networking/pcs.rst
-> @@ -0,0 +1,257 @@
-[ ... ]
-> +``supported_interfaces`` describes all interface modes supported by the =
-MAC,
-> +whereas ``pcs_interfaces`` identifies the subset that require PCS select=
-ion.
-[ ... ]
-> +   static int mac_setup_phylink(struct net_device *netdev)
-> +   {
-> +      struct phylink_config *config;
+> +++ b/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
+> @@ -0,0 +1,261 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/pcs/airoha,pcs.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +      // ...
+> +title: Airoha Ethernet PCS and Serdes
 > +
-> +      config->dev =3D &netdev->dev;
+> +maintainers:
+> +  - Christian Marangi <ansuelsmth@gmail.com>
 > +
-> +      // ...
-> +
-> +      // Parse possible PCS and fill num_possible_pcs
-> +      config->num_possible_pcs =3D fwnode_phylink_pcs_count(dev_fwnode(&=
-netdev->dev));
-> +      config->fill_available_pcs =3D mac_fill_available_pcs;
+> +description:
+> +  Airoha AN7581 SoC expose multiple Physical Coding Sublayer (PCS) for
+> +  the various Serdes port supporting different Media Independent Interfa=
+ce
+> +  (10BASE-R, USXGMII, 2500BASE-X, 1000BASE-X, SGMII).
 
 [Severity: Low]
-Will phylink_create() fail with -EINVAL in this example whenever
-fwnode_phylink_pcs_count() returns 0?
-
-phylink_create() requires pcs_interfaces, fill_available_pcs, and
-num_possible_pcs > 0 to either all be set or all be empty:
-
-drivers/net/phy/phylink.c:phylink_create() {
-    ...
-	if (has_pcs_interfaces !=3D has_pcs_callback ||
-	    has_pcs_interfaces !=3D has_pcs_count) {
-		dev_err(config->dev,
-			"phylink: error: pcs_interfaces, num_possible_pcs and fill_available_pcs=
- must be set together\n");
-		return ERR_PTR(-EINVAL);
-	}
-    ...
-}
-
-In a MAC that supports modes such as SGMII without an external PCS and
-only requires a PCS for USXGMII, a board without a pcs-handle property
-(or a kernel built with CONFIG_FWNODE_PCS disabled) gets
-num_possible_pcs =3D=3D 0 while fill_available_pcs and pcs_interfaces are
-still populated, causing phylink_create() to fail.  Step 12 in
-Documentation/networking/sfp-phylink.rst also tells drivers to populate
-num_possible_pcs and fill_available_pcs without mentioning that
-pcs_interfaces must be populated together with them when num_possible_pcs
-is non-zero.
+As reported by Benjamin Larsson on RFC v5 [1], should 10BASE-R be
+10GBASE-R here and in the commit message?  The reg item descriptions below
+also mix "reg" and "register".
 
 > +
-> +      __set_bit(PHY_INTERFACE_MODE_INTERNAL, config->supported_interface=
-s);
-> +      __set_bit(PHY_INTERFACE_MODE_SGMII, config->supported_interfaces);
-> +      __set_bit(PHY_INTERFACE_MODE_1000BASEX, config->supported_interfac=
-es);
-> +      __set_bit(PHY_INTERFACE_MODE_USXGMII, config->supported_interfaces=
-);
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - airoha,an7581-pcs-eth
+> +      - airoha,an7581-pcs-pon
+> +      - airoha,an7581-pcs-pcie
+> +      - airoha,an7581-pcs-usb
 > +
-> +      // PCS required only for USXGMII
-> +      __set_bit(PHY_INTERFACE_MODE_USXGMII, config->pcs_interfaces);
+> +  reg:
+> +    minItems: 6
+> +    maxItems: 15
+> +
+> +  reg-names:
+> +    minItems: 6
+> +    maxItems: 15
+> +
+> +  airoha,scu:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description: phandle to the SCU node required to configure
+> +      the serdes line to the correct interface mode.
 
 [Severity: Medium]
-Does setting PHY_INTERFACE_MODE_USXGMII in both
-config->supported_interfaces and config->pcs_interfaces (as also stated
-earlier where pcs_interfaces is described as a subset of
-supported_interfaces) prevent phylink from gating PCS-dependent modes on
-PCS availability?
+As reported by Jakub Kicinski on v22 [2], is a bare airoha,scu phandle the
+right interface for selecting the SerDes mode while forbidding phys on the
+eth, pon, and pcie variants?
 
-phylink_parse_supported_interfaces() copies config->supported_interfaces
-directly into pl->supported_interfaces without masking out
-config->pcs_interfaces before ORing in the interfaces supported by the
-currently registered PCS providers:
+The AN7581 SCU node (scuclk, compatible airoha,en7581-scu) already exposes
+SerDes mode selection on REG_NP_SCU_SSTR and REG_NP_SCU_SSR3 under
+priv->lock as a generic PHY provider (#phy-cells =3D <1>).  Because scuclk
+is not a syscon, syscon_regmap_lookup_by_phandle() in airoha_pcs_probe()
+fails with -EINVAL when given &scuclk as shown in the examples, and a
+separate regmap would access those SCU registers without priv->lock.
 
-drivers/net/phy/phylink.c:phylink_parse_supported_interfaces() {
-	phy_interface_copy(pl->supported_interfaces,
-			   pl->config->supported_interfaces);
+In addition, in the airoha,an7581-pcs-pcie example below, pcs_ana
+(0x1fa5a000), pcs_pma0 (0x1fa5b000), and pcs_pma1 (0x1fa5c000) claim the
+same MMIO ranges as csr-2l, pma0, and pma1 of phy@1fa5a000
+(airoha,en7581-pcie-phy in arch/arm64/boot/dts/airoha/en7581.dtsi),
+causing an exclusive memory region conflict (-EBUSY) when both drivers
+probe.
 
-	list_for_each_entry(pcs, &pl->pcs_list, list) {
-		phy_interface_and(interfaces, pl->config->pcs_interfaces,
-				  pcs->supported_interfaces);
-		phy_interface_or(pl->supported_interfaces,
-				 pl->supported_interfaces,
-				 interfaces);
-	}
-}
-
-If a driver sets a PCS-dependent mode in config->supported_interfaces,
-that mode remains present in pl->supported_interfaces even when no PCS is
-registered.  As a result, phylink_validate_mac_and_pcs() validates the
-mode against MAC capabilities alone with no PCS attached, and
-phylink_sfp_module_insert() sees a non-empty intersection with
-pl->supported_interfaces and never defers optical SFP module insertion
-with -EAGAIN while waiting for a late PCS provider.
-
-[ ... ]
-> +The ``fill_available_pcs`` callback is called on :c:func:`phylink_create`
-> +and on provider notification and can be called multiple times.
-> +It's used to compose the available PCS list at the time of calling and
-> +will be called again when a PCS provider is released or a new one is att=
-ached.
-> +Ownership of PCS is held by phylink.
-[ ... ]
-> +The PCS fwnode implementation provides a notifier to which each phylink
-> +instance with a non-empty ``pcs_interfaces`` in :c:type:`phylink_config`
-> +registers. When a new PCS provider is registered, the notifier is called
-> +triggering the :c:func:`pcs_provider_notify` function.
 > +
-> +On receiving a PCS provider event, :c:func:`pcs_provider_notify` will
-> +reprase the available PCS by calling the ``fill_available_pcs`` callback
-> +and update the internal PCS list for the phylink instance with both the
-> +removed and the newly available PCS and a phylink major config is forced.
-[ ... ]
-> diff --git a/Documentation/networking/sfp-phylink.rst b/Documentation/net=
-working/sfp-phylink.rst
-> index 5bf285d73e8a1..306505118eba9 100644
-> --- a/Documentation/networking/sfp-phylink.rst
-> +++ b/Documentation/networking/sfp-phylink.rst
-> @@ -311,33 +311,20 @@ this documentation.
-[ ... ]
-> +12. Populate the :c:var:`num_possible_pcs` value and
-> +    :c:func:`fill_available_pcs` callback and add it to your
-> +    :c:type:`struct phylink_config <phylink_config>`.
+> +  phys:
+> +    maxItems: 1
+> +
+> +  "#pcs-cells": true
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - reg-names
+> +  - "#pcs-cells"
+> +
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - airoha,an7581-pcs-eth
+> +              - airoha,an7581-pcs-pon
 
 [Severity: Low]
-As reported by Jakub Kicinski on v22 [1], is "Ownership of PCS is held by
-phylink" accurate?  phylink_add_pcs() and phylink_del_pcs() only link the
-struct phylink_pcs pointer into pl->pcs_list without taking a reference or
-freeing it, so the PCS provider or MAC driver retains ownership of the
-memory (and each struct phylink_pcs instance can only be attached to one
-phylink instance at a time via pcs->phylink).
+This isn't a bug, but the variants share almost no top-level constraints
+and override reg, reg-names, #pcs-cells, phys, and airoha,scu across three
+large per-compatible if/then blocks.  Would splitting the distinct
+variants into separate schema documents be cleaner?
 
-A few other details in these sections also do not match the code or
-Sphinx C domain markup:
+[ ... ]
 
-- In pcs_provider_notify() ("reprase" -> "reparse"), a major config is not
-  always forced on provider events; phylink_del_pcs() and
-  phylink_pcs_changed() only set pl->force_major_config when the currently
-  active pl->pcs is removed or when pl->major_config_failed is set while
-  phylink is not stopped.
-- The description of fwnode_phylink_pcs_parse() notes that missing PCS
-  providers returning -ENODEV are skipped, but omits that
-  fwnode_phylink_pcs_parse() itself returns -ENODEV when the pcs-handle
-  property is absent on the fwnode.
-- In the "Looking up PCS Devices" section, the paragraph beginning
-  "supported_interfaces describes all interface modes supported by the
-  MAC" switches from struct phylink_pcs to struct phylink_config without
-  naming struct phylink_config.
-- pcs_provider_notify is a static function in drivers/net/phy/phylink.c
-  with no kernel-doc entry, and num_possible_pcs and fill_available_pcs in
-  sfp-phylink.rst are struct phylink_config members rather than a global
-  :c:var: and :c:func:.
+> +        "#pcs-cells":
+> +          const: 1
+> +
+> +      required:
+> +        - airoha,scu
+> +
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: airoha,an7581-pcs-usb
+> +
+> +    then:
+> +      properties:
+> +        reg:
+> +          items:
+> +            - description: PCS MAC reg
+> +            - description: HSGMII AN reg
+> +            - description: HSGMII PCS reg
+> +            - description: MULTI SGMII reg
+> +            - description: HSGMII rate adaption reg
+> +            - description: PCS Analog register
+> +
+> +        reg-names:
+> +          items:
+> +            - const: pcs_mac
+> +            - const: hsgmii_an
+> +            - const: hsgmii_pcs
+> +            - const: multi_sgmii
+> +            - const: hsgmii_rate_adp
+> +            - const: pcs_ana
+> +
+> +        airoha,scu: false
+> +
+> +        "#pcs-cells":
+> +          const: 0
+> +
+> +      required:
+> +        - phys
+> +
+> +additionalProperties: false
 
-[1] https://lore.kernel.org/r/20261121232652.1365578-1-kuba@kernel.org
+[Severity: Medium]
+As reported by Jakub Kicinski on v22 [2], should resets and reset-names be
+documented here?  airoha_pcs_probe() requests the "mac" and "phy" resets,
+so with additionalProperties: false any DT node providing them will fail
+schema validation.
+
+Also, requiring #pcs-cells =3D <1> for airoha,an7581-pcs-pcie conflicts with
+Documentation/devicetree/bindings/net/ethernet-controller.yaml (referenced
+by airoha,en7581-eth.yaml), which restricts each pcs-handle entry to
+maxItems: 1 (phandle only, with no argument cells).
+
+[1] https://lore.kernel.org/r/5f3b3b38-1b53-4b9a-9673-de4ca321b3f1@genexis.=
+eu
+[2] https://lore.kernel.org/r/20261121232654.1365615-1-kuba@kernel.org
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129230558.6125=
-26-1-ansuelsmth@gmail.com?part=3D10
+26-1-ansuelsmth@gmail.com?part=3D13
