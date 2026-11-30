@@ -1,106 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068816;
-	b=WDKd1XJASmj4Y37HTJXLfY9sPcC9VOTTthdUSiUD9puy6WAV+U+tdwH2AqUCkWO4eQ0T
-	 gRyvtj+3PkmV3mKMPZBrmjGojWP7++2Ra7GQ49qfWW/D8WEjKVgbY0JHFhcz9bVMeQOy+
-	 6FmmnpcsurP6Rp/jr3+vq0jR8PU6pyzhHWltyJdiOFE8i47YOYMqzSiHMfRmLULeIkasz
-	 qO5OI0Y3vKqzgKjfg2TLoi/PzhjYgFAZC71P/DBccaksFhjC0GBMbjW98xqk7SQzzuXus
-	 N0GjNZoPbfVyGhBfc1PKUHRWFP9Fh4avI20FNlOYYZp/hNzp8LdwPeZzAerkudCn7ug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068816;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rpfPVPbm0I5p22O+ZL9eiDjmcgXGQeEPK15z9VJeQu4=;
-	b=Lcksea2QK2GAKS+U0r8WnB+gqwNhWrusEDW0/LxHRgAdyTmLpamlfPn+2kI1vEIvWt5N
-	 DQ+IynKnUEbQdmV9AQ3vIeWtVAmC+RKOhIJwbpmJqT3+P9LvZoAsBWssjkFQeV029VMug
-	 iFBP7//BhAEQz9/Zq6mRQT9FmRsjj4QJptFCbJi+S4tsimpBRSJSZCdnO8TvlP/bfcpog
-	 nPDLpe7cXf7rudbRMPVI+gm6V9SMgeAYoHfjXi+KoutgObigluyLskJg+YHdVfaAwZzKK
-	 x0DYC5By72Kjdpg0JLeHa2JrKxfxSPZyzAH3aFktlBoGa8jRmOQhIPmF22MWqHkKsIQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wb0h4U5k;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.64
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796068825;
+	b=t8bba+aLPTS/rPs0SiZltK/sUsvl2tSyOeMmLePHgkmfbXK+1dyfV6wHV/KtTLPJwcBj
+	 wFsC2qpuzGXGyJeOscdk7sGeDdAZu6ybMmn60/1FiTBfct3Daim5scBBA/3oE7zEle9Xl
+	 OHL+mndxrBJjVfVEjaRqEH/DH7aHw6pNblGo4Bjx2gzqNI0WDO0cBAbELs6KuJcEFwbXP
+	 c89OlWZjdsoNEA6QbEfYoxBO0NIWNYX9DNqAXAzoGLqwJQ9o5B/64h3DzRl9uU93JJPwO
+	 HJhAY/NJT3hZWQW1IYF4WBp2+O/PCf9xIkaTGiySQLr9pZAmmf2LnaAhHpzXYqxAIOA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068825;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=F5jzneqNELRMV/K/uoBog/H7a1FCqSTgTAviUygXxVg=;
+	b=CM+cSUPCrNgPBXOspi6Uw+UDyodeiiUn8ZiW9CSPBQbQ9SxGxxB8k9wzU8hn3tlsdo49
+	 Z4hqCEtwkj4oObkWunOBWfnYtvBT3ZPI41HxVnXUh/V1tVDO+cJLfLDhBVHliQX7hfCPf
+	 tqC0I04Um6DVL1E7n0zdxRBPU0y+yjp45xqCoqcH0Z2+yG4LoIs94NxJQ5yGk+ve7cBM/
+	 yUa4Pjn9yXZT4Kd5Cgz1MVve9fSEm1P0WuBgFW0c8jc101d6AOLsfz6DnHdV73bxX0mtz
+	 G/YZ7dl1bm4zIJPeWOxQRRORgaTLVMA12upGPySM9ONEzekT67oWOO+FK/YR40hh3Bw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=V9EqsRgf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.64
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013064.outbound.protection.outlook.com [40.107.159.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC500606A691
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 20:00:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC500606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A14C9606A327;
+	Mon, 30 Nov 2026 20:00:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A14C9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wb0h4U5k
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so7432872f8f.3
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 12:00:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796068811; x=1796673611; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rpfPVPbm0I5p22O+ZL9eiDjmcgXGQeEPK15z9VJeQu4=;
-        b=wb0h4U5kqamo7eZ8aqXDT2DVgH9fwV8QzCAAMXWlEBaZ6JLD+9EpPJHB0g2xDiDpgX
-         XZXqYr1aL2C+Cf+gpx9pUESVmvOTIm1BM+iFWHYtbglgLkPGqaOeVsJiCKpfHzyEN8Dj
-         lrdCCSIkyIEUpVUnoYTWgdYbMR6OypqgLLwuAa8bRnMYGymNDkod8ywbR5fn7M+/i2vM
-         +SvgQKlLRalEu/dDW646qu9+kg2HeZYaKuCurfZO6HOhatEq4j/ugO2KpkTt1WO7NvNZ
-         fvwJeKn+0xNlpGUgxdqW4jpivbwWvRkxV8AOmxr4BMVdhudTsjcHGb9iwTtwxZ7ad4qy
-         /Jow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796068811; x=1796673611;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rpfPVPbm0I5p22O+ZL9eiDjmcgXGQeEPK15z9VJeQu4=;
-        b=bA0JrulbnUQVFqZ0tMRT1rQI3BoDjVHJClKnXSUcLZmkbdxD45IbOHUHaSjSsvaP99
-         qVSiaAccSI92M6gRxOC1ID1atXzUfv4DxCe6ObMekX9Me1br5U4HEOBCQsl9uJMvQG2N
-         s6q75IreQ4f4Gi6jJkRLZd1SQRVAHE3yH/aAQITTCrBo3tUAClPB1XQsClFLeml+sNsg
-         ye8GLTcaLIQFc5wQ2QA3Yo2W8V7O3Y9OYPXzyYSX6+j6sO26iibVhqrx1hXQnA9eM7mR
-         alwMjKhPsSyaxm5J4hOd0z4vhTv31OQhvW6q8gFZjMg7GjZfI419qAlJHXieEJM4psqj
-         PZKw==
-X-Forwarded-Encrypted: i=1; AL+hErEiToV5+BwXQzo4d0RPTGnPfLY7doDyyZ+1m9gRlA8Lpr9GVbCuv5cpQhVMv6zWhC8B8PSJC/xMmWA2@vger.kernel.org
-X-Gm-Message-State: APuU4Z/4AvLpHQYQdWn32JJJyx+dJp1GDZ5d2Hc6HcRH2QQU4yPpBGs7
-	57VG1i/DK0fn337rpgfU3kxi4BOWFsu6hz7QTn2stOZN2UoVutTBQnzO
-X-Gm-Gg: AZFdTZc8DPQvyjJFYWnsAhJGtiDC1Q4S+XO384DLXXvgGE9FiVwISTZSCs7WZiX9x3a
-	zF3SFD+MSvTU8RFqenVsugTEehoa84Z+VQRiv92KCbNkb+HJW3yAw9vlH+Wk0K7VPcKvV1DoXbH
-	kyHEkWJJIhJIF+5nzEW3YaNooVbjC14x+dufdod6+y48EljLEcWcVlbtSgDLOpTVhuHV9WJEUYn
-	kMCL9RQv4R4AUXTtZpRZT1N7yQ6GWtuXcEncEf0Qggv4H1rD2QfQLCOX1pdIVH+Xbvk1zE8aChK
-	kX4HNy6feWoIJE2HwAGj+tJYV/v7/MTXM0zhHM9NQidWMtmS0YpVJDjl3ZHdVLZGyny3vTw4x6s
-	XUX+wYh4o7gdS3E9xl4NJUyR2l5ybmKXqLRYHuHu1+rU56+RlqPXHKp8TnlaKYfpXb8G2YpK3Rv
-	olcYBuONJfwhqVmHUioRYz3yC2GXViQwJsVxMxyuRapXJXbozuHgPHZkVEK2BjOK832g0AZjgat
-	R0b8ng3U5f6d6KqfeupiEpXelvXEN2P1D30w2ZgVh2CWoOf7rhvNUV211awwo9N8a8vjo9pLv68
-	nfULtgGCCMwBKhPdp8ZSW15xf9kRc6txwpmhxZi75bvy6GN6WQLRbB8e06hOw6u+QdfxU8uhNrQ
-	W8cKnBzTC2gnLUY6lYJaMsQcXT5M9N94HfI4FDIxA8Hmp+cVEYJsoF6CbtzFDdEzhz6ipG7t3Xc
-	X3rF9Z
-X-Received: by 2002:a05:6000:2886:b0:4af:9172:3238 with SMTP id ffacd0b85a97d-4af917234abmr66056631f8f.43.1796068811105;
-        Mon, 30 Nov 2026 12:00:11 -0800 (PST)
-Received: from kali (adsl-94.46.190.7.tellas.gr. [46.190.7.94])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989b3sm66626491f8f.51.2026.11.30.12.00.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 12:00:10 -0800 (PST)
-From: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
-To: linuxppc-dev@lists.ozlabs.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: robh@kernel.org,
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=V9EqsRgf
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cHwEl0snd7NV+fBzv9/US+ZYHVjut0O2ajdiefrGJ9zhJI1cMedlGafAKD8shAyTx05Gw8Nl1XotVv0MQD7pTcFM0OLjPOQBeyz3j1hNwi81gz3fTBwYPcm/+UT8y7vjzUVso/yAmFFRC2roFzq7TtXdUNhP759b4apQt6LWmPvZjwuy+XKqj5vOeixnFh8ewJ/v485KqWuUKFRY2ya+YfGiAj7gNCvVggFPEPCX3NozLWbLb3wh+/i5ZlUd1auWEKp6h9OHFdA82LIDDeCJaUiEllKBx1Q2XyXV1bnjKqot4Z/EqIlJQfKsJn7cQYQGkuwIuOKCnkffN9l55qva7w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=F5jzneqNELRMV/K/uoBog/H7a1FCqSTgTAviUygXxVg=;
+ b=Q8mY2/8AwZe1/yB55T7ojk9wS09ieOwR25E3Kjs1S/26CrDRqMZb5BNbZi1gvC42MIOZ7CjLP0qj39TavKbT/4UlQSWIHx9KBXZglBbjZZqiKx11gZdtCVw0E3Dwk5ncvzMK2SoUr84mqkorCDIiwAipwzOW/8QDnBtUof9njgZe+hntSf1pP1z/kNZLxyzsU0OmGYVFqT4jxY1AYwDGVtrITbVjr3GkonJ5tp7NQ3oiom5uqbG/9rbbgM0zZgJ2xf3EBK9sWdbi/uP/xm6LBfxl5C9Q2DgC/xh5ABD8IZwvKtc2Qu+jO/vb7jIszSgNaPzD+HImknm+8MqOC/r5Zw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=F5jzneqNELRMV/K/uoBog/H7a1FCqSTgTAviUygXxVg=;
+ b=V9EqsRgf8AzsS3EJYX+m8hxce41jVsbBM7qHE12WKrVrCkmVwavEUXNGuVmUnHPDgyGRB+cKcsKvkjRUKnk6gOeHU7WShYE2O7JlxWTJOaL8SDTl3hqAbHqav67PZ0l7p2GvltYTLV07ThO4d9sES9EhrVN9AStZUAinFMSRQ2R+lgDFUz8bcBSV5GsDGtrzcCLLmpL0JUn5S+7Jz6401jZZdS+oHNhmCK9ykCJFKZoHr3CPjrfbVwpZLUott2dOfiFPduNy37mkFxllHUP2fI9K/x0zGWfjLYZY/v/CwAwNOQqK2rNllSmZPrDViC9AzIj9qhwiVcLQXgC+JmyXWg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by DBBPR04MB7609.eurprd04.prod.outlook.com (2603:10a6:10:1f7::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 20:00:21 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 20:00:20 +0000
+From: Frank.Li@oss.nxp.com
+To: robh@kernel.org,
+	Daniel Baluta <daniel.baluta@nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>,
 	krzk+dt@kernel.org,
 	conor+dt@kernel.org,
-	maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	ritesh.list@gmail.com,
-	sshegde@linux.ibm.com,
-	sashiko-bot@kernel.org,
-	Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
-Subject: [PATCH v12 2/2] powerpc: dts: fsl: Add support for WatchGuard Firebox T30
-Date: Mon, 30 Nov 2026 14:59:57 -0500
-Message-ID: <20261130195959.3425224-2-lefteris.koutrakis@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130195959.3425224-1-lefteris.koutrakis@gmail.com>
-References: <20261130195959.3425224-1-lefteris.koutrakis@gmail.com>
+	s.hauer@pengutronix.de,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	aisheng.dong@nxp.com,
+	shengjiu.wang@nxp.com,
+	linusw@kernel.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	Gustavo Arambula <gustavo.arambula@nxp.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: imx8mn: Fix SAI3_RXD_PDM_BIT_STREAM1 input select value
+Date: Mon, 30 Nov 2026 15:00:12 -0500
+Message-ID: <179606880957.2105099.14836946015573107288.b4-ty@b4>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261125093127.1353451-1-daniel.baluta@nxp.com>
+References: <20261125093127.1353451-1-daniel.baluta@nxp.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: PH7P220CA0063.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:510:32c::30) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -110,454 +109,89 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DBBPR04MB7609:EE_
+X-MS-Office365-Filtering-Correlation-Id: 37a978d5-266c-4978-f167-08df4f1c9044
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|19092799006|366016|23010399003|1800799024|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261021121427099003|261028144727099003|261026140227099003|261102123227099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	MdNIUilhIit2O7N7EYJdmXHqQ3fmsr+/9Fh4+hGc0NOHxstHVRP76u2R/W46eUHl8gcOpZWNKkP/UtUZAGXyBLagW9mocFIdXcZnYcMA4qiVlJtH73pjBG8VSfp1z5+egmudWOaiBjXwWWfPX72gEsmjGsEKac7leyI1llA6ojWqaYUMkS6XkRNhiKFiQ2dpbNJ0WYmWeRM7hXbZmT+EGhrqULWDlQQ3kFMjgoBBLEYR8wQHAnxEGM1FXnW5osTioz7Q4VYED3V2hdu/933v+u+4IzqODN4cHKp+ZLxQFTyKxW2RQ4DY1wXhIQsU4OK158n6OAJ9MhODvTa7gi1DgCn6b6uCOjcjiONDYpSzFxvEZqXRTKYbBIamZyE+6IwEjcq1Gt1M8K0oWLNnW70JgjpWxFM9Mqd51zBQ/c6c5BgC2j/BmGuH9Kbf+ss/iaOHqU5obK+BxBzREjtC/tnAlyXNNBXZFVhdHwnZauF/TRCJdYrLu6cnY/HI8HN5I8ieUqcvJRWaePeYy+UntM5uPblJyiCozojmjcgyqd6btklXJBY1SnqxlTHI5nDhfOSGOqpbAQgSXIp4APVqlsSSdskXgcoznNeDWd62DzoNFOrIBceark2yyJ/DA+5p66+SlvP8zsOmj8HstsXCFwcf3JkMbOCcKinSPU3wAUJWLVo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(19092799006)(366016)(23010399003)(1800799024)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261028144727099003)(261026140227099003)(261102123227099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dnRmeDJidzZ1b3hleGhtSjVmSWJXSkp6dGszMTRqTEs1WVpoNkUvTEFteGZF?=
+ =?utf-8?B?cmhZY2I5c214cmpTa3FRRmZEQzB2dm9YM3FveHNJN1ZNeERGa1dObVpXRCtS?=
+ =?utf-8?B?N3NxalFaTGdlRWczZm1ETk5PN0ZJQVd2TmpuZ1d1WEprMWQ4dlZSOUxCUTVG?=
+ =?utf-8?B?cU9HbTdrcHpBOFZuZldvZ2lQMTh1cERDUDZubzlubm94aG54ZC8wZjNoVElD?=
+ =?utf-8?B?aksybkZ6RUVXZ1dXdDV0WVVwakVNcjVVNld5N1pwaU00ZjMzTDhYZ3AwbGJ2?=
+ =?utf-8?B?WDZvZm1SNHUwMXgwRkorU1VCeVY3TXdDRm5XNHk2OTVrazVDWU5Gb2t4eDBw?=
+ =?utf-8?B?aExZMERvdXRxbHBhSEwwNlJaTlkwUCtZMi9tMHpycmdRMjc1cDlaNHpwNG9I?=
+ =?utf-8?B?Tmo1Yk56S2dReWlwUGFpZExkYTZneFByNmUwSEx6YmJKTk02WWlNcjdNQ1da?=
+ =?utf-8?B?blVpVVlRcEdFdVMrcGZzbnA3cFIrbStSb2Z4VkZoNjIxdld6MDJBL0hDNjll?=
+ =?utf-8?B?TzBlV2tabVdwU0hDdGZCRjFDSzFBOXlodXNpWUJSQnE2ekkzb2Z4REJTUTBQ?=
+ =?utf-8?B?WkozYzJGY3RXampTdlZaRmpMK0xuKzF3R1R0MXp1eFM1QVNQeGpzcDJzUnk0?=
+ =?utf-8?B?bHg4YktiUTVmZEZqaGtGSUllS3piVmVYN0dHSXEybDFwc3MydmtBc0FSQTFD?=
+ =?utf-8?B?ejlaRzRycmRDNC9xb04wckFyMUJlaGVaUFBZY3FxVDBkb21FMDEyRTNzdUtG?=
+ =?utf-8?B?UEZDTGM1UVZEYm9PNXlDbnF0RnVvbnREU0N6dWxOcVlLVnRpL0k4N3VCT24x?=
+ =?utf-8?B?SEo2ZGFPY2xZejIxZzF6RWxydjQzOEJHSUo2NE1zb0JPWUZ2V2lLT1M0d0g0?=
+ =?utf-8?B?M0RPalRIV25jUCtuZjJjQXdrVWFuMGZrcGc2aXovYWZiRmlDdWZoM0pKZDVB?=
+ =?utf-8?B?Y3hDcjNnVHhPUUFWeGZJTXdwSk1XZmhPTGpNK3lOYVgwM2g0SldHcW1HNHVI?=
+ =?utf-8?B?L2M5QURYeU5Bb2ZWd0EzMDJvNTdCanlnbFRCT1hLSGgxL0RJY05uSFM1c2hP?=
+ =?utf-8?B?bkpoY3RqVXJTVDd0VlFDT3E0dWtqUWZIaWc4K054ZUU3RDYyZVZmSUVFZ0M2?=
+ =?utf-8?B?bzhGUlYrQmxXeGZvWCtvM0dCTzJoOHlVOVMzQWhOMEIzUnYwT29NQ2wyVWp4?=
+ =?utf-8?B?U0xJY0M1Zlp0M28rNnhVb2tsODRza0w3N0xzWVhCV2tnTU94ak1MMHRqU0py?=
+ =?utf-8?B?K1lZaXh0ZVlLNXRxSW4xV3R5VC8rWnJTZVRCWXdCTzRkZklUZDJtbDdjSkxE?=
+ =?utf-8?B?ejJ3am5WWjg2U1JjbHRlbUxKQU80aW5mZ0dqRVJnRktpRUdSR2h2QVpZeU1H?=
+ =?utf-8?B?U01mVWVYdFYwZG9iOVV0elNHWVoyNzFBSFNOQ0VWcUtTbUF4RmRCcUNGYUYx?=
+ =?utf-8?B?aVRwa1FzZk1hRFBJSHVYd0pESkdrS2UvMGpyejYxeE1VVjMwZzUrT2JraGhV?=
+ =?utf-8?B?MnRPL1RZclk5Tzd6bmdDY2VVc3ptWEUwOEgzQm1pZzVIejdVY1pRZ2E3RjRa?=
+ =?utf-8?B?a0VHdzE1by81eHJueTRzVGwya2NRL2diRDIwZVR0dlYvWFlCa25BY2pFaSsx?=
+ =?utf-8?B?N09DNHkzWERPUlVEV09UcFdyNU9IRFdaVVB5QVlCaU9FVG42RmlFeSt5UW4z?=
+ =?utf-8?B?WUdUdHBFdnVqb0ZlRnJJK2lvaTQyUkVjMlYwY1BhL25FTERXTzRmNFBtL2la?=
+ =?utf-8?B?cjZONjd0bldUbEtRRUhqTkt3NUpKYnBhMzdpdUxSYytlNHpHZzh4bzZSanli?=
+ =?utf-8?B?cmprYkRzUG9OWVBjWitxL0tzNU9oRy9nTFV2VEQ1MitjNXNoUXZoV1ZUcEh4?=
+ =?utf-8?B?Q3BGT3hBcVNsMUpoNHcwQmxpOWE3LzFCV1owS3lYczdTa1ROUko5dnBEdkxU?=
+ =?utf-8?B?Mjg4ZUc1VnY5Ri83ZUtKbnJlUENkYlVBSjNpb1NVUUlBL0dHTE40cmJ5Yy9q?=
+ =?utf-8?B?eHBPcW5ISEh0b2ErbmVDWWdna29vR1Q1UVZkRWVqYUNiMFo0aEtJMThMdUM5?=
+ =?utf-8?B?eE5PdFUrU3pwWGRQZjhxV3Vwb3Z6SFVMcEszUWdaSXYzY0wxUnhhS1dtRWx3?=
+ =?utf-8?B?Q2JLcTZWd3pCNGdQRkZVQjFlRGRJUjNiQzdmaWNsVlFFNnV0K2dmVmN3SXNY?=
+ =?utf-8?B?NjY5SDYyK2FoVXErSkd1L0pXRUdZRVJnTlF5UnM0QVZLbXJpM3Fmdy9PNWhr?=
+ =?utf-8?B?Wk53ZmRLYndCM3A2c3ZHVWtxdFhSTXIzWmdIcUJ3Sk5uUXNOano4RlFUWWNB?=
+ =?utf-8?B?dmpYRTJsRzhIclJUZG13Ty9TK3c3U05Ibkc3ZCt2ZWVhSDUwT1VqV21qNG4z?=
+ =?utf-8?Q?N4JbmA6mkGNeLo61/QwhYi6ePb8gv8QeEdFgS?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 37a978d5-266c-4978-f167-08df4f1c9044
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 20:00:20.8831
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: /KUEt/XiHS3kK2y+Hni/0HrgnbszyKJbcgQIju0TpPPSDoLi4Wfg12nJ+3Rh7Obs9Oe96tsGJHlsSHA6Dd9tKGR+nfas+ghHh4FXdbzoBWtXG4DjJe+PlzYSiwcdYL8v
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR04MB7609
 
-Add initial device tree support for the WatchGuard Firebox T30 board
-and enable building firebox-t30.dtb under CONFIG_MPC85xx_RDB in
-arch/powerpc/boot/dts/fsl/Makefile.
+From: Frank Li <Frank.Li@nxp.com>
 
-Signed-off-by: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
----
-Changes in v12:
-- Drop m25p,fast-read from the MR25H256 node. This MRAM has no Fast
-  Read opcode, and the spi-nor driver clears it for Everspin parts
-  anyway.
-- Leave the gpio0 node empty, pq3-gpio-0.dtsi already sets all of its
-  properties.
-- Disable usb@23000. Only the first USB controller is used on this
-  board, and the stock U-Boot removes the usb@23000 node at boot.
-- Move the dtb line in the Makefile to the MPC85xx section.
-  (the four changes above come from the Sashiko review of v11)
-- Drop the slic@1 node. The T30 and T30-W have no telephony port, and
-  the zarlink,le88266 compatible is undocumented.
-- No changes to patch 1/2.
 
-v11: https://lore.kernel.org/all/20261129212153.2663628-1-lefteris.koutrakis@gmail.com/
+On Wed, 25 Nov 2026 11:31:27 +0200, Daniel Baluta wrote:
+> The daisy chain input select value for SAI3_RXD_PDM_BIT_STREAM1 is
+> 0x10, which looks like a decimal 10 written as hex. The other pads
+> for the same input register (0x538) use values 0x0 to 0x9, so the
+> correct value for SAI3_RXD is 0xA.
+> 
+> Fix it so that PDM bit stream 1 can be routed from the SAI3_RXD pad.
+> 
+> [...]
 
-Changes in v11:
-- Describe the reset button (GPIO 1, active low) with a gpio-keys
-  node. Checked on the device by reading the GPIO while pressing it.
-- Rename the NOR flash node from nor@0 to flash@0, as required by the
-  mtd-physmap binding (fixes the dtbs_check node name warning).
-- No changes to patch 1/2.
+Applied, thanks!
 
-Changes in v10:
-- The LED on GPIO 4 is the front-panel "Mode" LED, which shows the WAN
-  connection state. There is no USB LED on this board, so use
-  LED_FUNCTION_WAN_ONLINE instead of LED_FUNCTION_USB.
-- Collect Acked-by from Krzysztof on patch 1/2.
+[1/1] arm64: dts: imx8mn: Fix SAI3_RXD_PDM_BIT_STREAM1 input select value
+      commit: 4fd36177c1281252290436f27a034d4473aa2744
 
- arch/powerpc/boot/dts/fsl/Makefile        |   1 +
- arch/powerpc/boot/dts/fsl/firebox-t30.dts | 388 ++++++++++++++++++++++
- 2 files changed, 389 insertions(+)
- create mode 100644 arch/powerpc/boot/dts/fsl/firebox-t30.dts
-
-diff --git a/arch/powerpc/boot/dts/fsl/Makefile b/arch/powerpc/boot/dts/fsl/Makefile
-index d2cc8e1f007e..049f56d612a7 100644
---- a/arch/powerpc/boot/dts/fsl/Makefile
-+++ b/arch/powerpc/boot/dts/fsl/Makefile
-@@ -19,6 +19,7 @@ dtb-$(CONFIG_MPC85xx_RDB) += p1020utm-pc_32b.dtb p1020utm-pc_36b.dtb
- dtb-$(CONFIG_MPC85xx_RDB) += p1021rdb-pc_32b.dtb p1021rdb-pc_36b.dtb
- dtb-$(CONFIG_MPC85xx_RDB) += p1024rdb_32b.dtb p1024rdb_36b.dtb p1025rdb_32b.dtb
- dtb-$(CONFIG_MPC85xx_RDB) += p1025rdb_36b.dtb
-+dtb-$(CONFIG_MPC85xx_RDB) += firebox-t30.dtb
- dtb-$(CONFIG_P1010_RDB) += p1010rdb-pa_36b.dtb p1010rdb-pa.dtb
- dtb-$(CONFIG_P1010_RDB) += p1010rdb-pb_36b.dtb p1010rdb-pb.dtb
- dtb-$(CONFIG_P1022_DS) += p1022ds_32b.dtb p1022ds_36b.dtb
-diff --git a/arch/powerpc/boot/dts/fsl/firebox-t30.dts b/arch/powerpc/boot/dts/fsl/firebox-t30.dts
-new file mode 100644
-index 000000000000..bce554ce0a40
---- /dev/null
-+++ b/arch/powerpc/boot/dts/fsl/firebox-t30.dts
-@@ -0,0 +1,388 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
-+/*
-+ * Device Tree for WatchGuard Firebox T30
-+ * Author: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
-+ */
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/leds/common.h>
-+
-+/include/ "p1020si-pre.dtsi"
-+
-+/ {
-+	model = "Watchguard Firebox T30";
-+	compatible = "watchguard,firebox-t30", "fsl,P1020RDB";
-+
-+	memory {
-+		device_type = "memory";
-+	};
-+
-+	cpus {
-+		/delete-node/ PowerPC,P1020@1;
-+	};
-+
-+	lbc: localbus@ffe05000 {
-+		reg = <0 0xffe05000 0 0x1000>;
-+		ranges = <0x0 0x0 0x0 0xefc00000 0x400000>;
-+
-+		flash@0 {
-+			compatible = "cfi-flash";
-+			reg = <0x0 0x0 0x400000>;
-+			bank-width = <2>;
-+			device-width = <1>;
-+
-+			partitions {
-+				compatible = "fixed-partitions";
-+				#address-cells = <1>;
-+				#size-cells = <1>;
-+
-+				partition@0 {
-+					reg = <0x0 0x20000>;
-+					label = "nor-cfg0";
-+
-+					nvmem-layout {
-+						compatible = "fixed-layout";
-+						#address-cells = <1>;
-+						#size-cells = <1>;
-+
-+						macaddr_nor_cfg0_1830: mac-address@1830 {
-+							compatible = "mac-base";
-+							reg = <0x1830 0x11>;
-+							#nvmem-cell-cells = <1>;
-+						};
-+
-+						macaddr_nor_cfg0_1844: mac-address@1844 {
-+							compatible = "mac-base";
-+							reg = <0x1844 0x11>;
-+							#nvmem-cell-cells = <1>;
-+						};
-+
-+						macaddr_nor_cfg0_1858: mac-address@1858 {
-+							compatible = "mac-base";
-+							reg = <0x1858 0x11>;
-+							#nvmem-cell-cells = <1>;
-+						};
-+
-+						macaddr_nor_cfg0_186c: mac-address@186c {
-+							compatible = "mac-base";
-+							reg = <0x186c 0x11>;
-+							#nvmem-cell-cells = <1>;
-+						};
-+
-+						macaddr_nor_cfg0_1880: mac-address@1880 {
-+							compatible = "mac-base";
-+							reg = <0x1880 0x11>;
-+							#nvmem-cell-cells = <1>;
-+						};
-+
-+						macaddr_nor_cfg0_1894: mac-address@1894 {
-+							compatible = "mac-base";
-+							reg = <0x1894 0x11>;
-+							#nvmem-cell-cells = <1>;
-+						};
-+					};
-+				};
-+
-+				partition@20000 {
-+					reg = <0x20000 0x10000>;
-+					label = "nor-cfg1";
-+				};
-+
-+				partition@30000 {
-+					reg = <0x30000 0x20000>;
-+					label = "nor-mfg";
-+				};
-+
-+				partition@50000 {
-+					reg = <0x50000 0xc0000>;
-+					label = "nor-bootopt";
-+				};
-+
-+				partition@110000 {
-+					reg = <0x110000 0xc0000>;
-+					label = "nor-extra1";
-+				};
-+
-+				partition@1d0000 {
-+					reg = <0x1d0000 0xc0000>;
-+					label = "nor-extra2";
-+				};
-+
-+				partition@290000 {
-+					reg = <0x290000 0xe0000>;
-+					label = "nor-backup";
-+				};
-+
-+				partition@370000 {
-+					reg = <0x370000 0x10000>;
-+					label = "nor-ubootenv";
-+				};
-+
-+				partition@380000 {
-+					reg = <0x380000 0x80000>;
-+					label = "nor-uboot";
-+				};
-+			};
-+		};
-+	};
-+
-+	soc: soc@ffe00000 {
-+		ranges = <0x0 0x0 0xffe00000 0x100000>;
-+
-+		gpio0: gpio-controller@fc00 {
-+		};
-+
-+		i2c@3000 {
-+			rtc@30 {
-+				compatible = "sii,s35390a";
-+				reg = <0x30>;
-+			};
-+		};
-+
-+		i2c@3100 {
-+			tpm@29 {
-+				compatible = "atmel,at97sc3204t";
-+				reg = <0x29>;
-+			};
-+		};
-+
-+		spi0: spi@7000 {
-+			flash@0 {
-+				compatible = "everspin,mr25h256", "jedec,spi-nor";
-+				reg = <0>;
-+				spi-max-frequency = <40000000>;
-+
-+				partitions {
-+					compatible = "fixed-partitions";
-+					#address-cells = <1>;
-+					#size-cells = <1>;
-+
-+					partition@0 {
-+						reg = <0x0 0x8000>;
-+						label = "spi_mtd_0";
-+					};
-+				};
-+			};
-+		};
-+
-+		usb@22000 {
-+			phy_type = "ulpi";
-+			dr_mode = "host";
-+		};
-+
-+		usb@23000 {
-+			status = "disabled";
-+		};
-+
-+		mdio@24000 {
-+			switch0: switch@10 {
-+				compatible = "marvell,mv88e6085";
-+				reg = <0x10>;
-+
-+				mdio {
-+					#address-cells = <1>;
-+					#size-cells = <0>;
-+
-+					switch0phy0: ethernet-phy@0 {
-+						reg = <0>;
-+					};
-+
-+					switch0phy1: ethernet-phy@1 {
-+						reg = <1>;
-+					};
-+
-+					switch0phy2: ethernet-phy@2 {
-+						reg = <2>;
-+					};
-+
-+					switch0phy3: ethernet-phy@3 {
-+						reg = <3>;
-+					};
-+
-+					switch0phy4: ethernet-phy@4 {
-+						reg = <4>;
-+					};
-+				};
-+
-+				ports {
-+					#address-cells = <1>;
-+					#size-cells = <0>;
-+
-+					port@0 {
-+						reg = <0>;
-+						label = "wan";
-+						phy-handle = <&switch0phy0>;
-+						nvmem-cells = <&macaddr_nor_cfg0_1830 0>;
-+						nvmem-cell-names = "mac-address";
-+					};
-+
-+					port@1 {
-+						reg = <1>;
-+						label = "lan1";
-+						phy-handle = <&switch0phy1>;
-+						nvmem-cells = <&macaddr_nor_cfg0_1844 0>;
-+						nvmem-cell-names = "mac-address";
-+					};
-+
-+					port@2 {
-+						reg = <2>;
-+						label = "lan2";
-+						phy-handle = <&switch0phy2>;
-+						nvmem-cells = <&macaddr_nor_cfg0_1858 0>;
-+						nvmem-cell-names = "mac-address";
-+					};
-+
-+					port@3 {
-+						reg = <3>;
-+						label = "lan3";
-+						phy-handle = <&switch0phy3>;
-+						nvmem-cells = <&macaddr_nor_cfg0_186c 0>;
-+						nvmem-cell-names = "mac-address";
-+					};
-+
-+					port@4 {
-+						reg = <4>;
-+						label = "lan4";
-+						phy-handle = <&switch0phy4>;
-+						nvmem-cells = <&macaddr_nor_cfg0_1880 0>;
-+						nvmem-cell-names = "mac-address";
-+					};
-+
-+					port@6 {
-+						reg = <6>;
-+						label = "cpu";
-+						ethernet = <&enet0>;
-+						phy-mode = "rgmii-id";
-+
-+						fixed-link {
-+							speed = <1000>;
-+							full-duplex;
-+						};
-+					};
-+				};
-+			};
-+		};
-+
-+		mdio@25000 {
-+			status = "disabled";
-+		};
-+
-+		mdio@26000 {
-+			status = "disabled";
-+		};
-+
-+		enet0: ethernet@b0000 {
-+			phy-connection-type = "rgmii-id";
-+			nvmem-cells = <&macaddr_nor_cfg0_1830 0>;
-+			nvmem-cell-names = "mac-address";
-+
-+			fixed-link {
-+				speed = <1000>;
-+				full-duplex;
-+			};
-+		};
-+
-+		enet1: ethernet@b1000 {
-+			status = "disabled";
-+		};
-+
-+		enet2: ethernet@b2000 {
-+			status = "disabled";
-+		};
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+
-+		button-reset {
-+			label = "Reset";
-+			gpios = <&gpio0 1 GPIO_ACTIVE_LOW>;
-+			linux,code = <KEY_RESTART>;
-+		};
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led0: led-0 {
-+			gpios = <&gpio0 2 GPIO_ACTIVE_LOW>;
-+			color = <LED_COLOR_ID_ORANGE>;
-+			function = LED_FUNCTION_STATUS;
-+		};
-+
-+		led1: led-1 {
-+			gpios = <&gpio0 3 GPIO_ACTIVE_LOW>;
-+			color = <LED_COLOR_ID_RED>;
-+			function = LED_FUNCTION_STATUS;
-+		};
-+
-+		led2: led-2 {
-+			gpios = <&gpio0 4 GPIO_ACTIVE_LOW>;
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_WAN_ONLINE;
-+		};
-+
-+		led3: led-3 {
-+			gpios = <&gpio0 5 GPIO_ACTIVE_HIGH>;
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_WLAN_5GHZ;
-+			default-state = "keep";
-+		};
-+
-+		led4: led-4 {
-+			gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
-+			color = <LED_COLOR_ID_ORANGE>;
-+			function = LED_FUNCTION_WLAN_2GHZ;
-+			default-state = "keep";
-+		};
-+
-+		led5: led-5 {
-+			gpios = <&gpio0 7 GPIO_ACTIVE_LOW>;
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_POWER;
-+			default-state = "on";
-+		};
-+	};
-+
-+	pci0: pcie@ffe09000 {
-+		reg = <0 0xffe09000 0 0x1000>;
-+		ranges = <0x2000000 0x0 0xa0000000 0 0xa0000000 0x0 0x20000000
-+			  0x1000000 0x0 0x00000000 0 0xffc10000 0x0 0x10000>;
-+		status = "disabled";
-+
-+		pcie@0 {
-+			ranges = <0x2000000 0x0 0xa0000000
-+				  0x2000000 0x0 0xa0000000
-+				  0x0 0x20000000
-+
-+				  0x1000000 0x0 0x0
-+				  0x1000000 0x0 0x0
-+				  0x0 0x100000>;
-+		};
-+	};
-+
-+	pci1: pcie@ffe0a000 {
-+		reg = <0 0xffe0a000 0 0x1000>;
-+		ranges = <0x2000000 0x0 0x80000000 0 0x80000000 0x0 0x20000000
-+			  0x1000000 0x0 0x00000000 0 0xffc00000 0x0 0x10000>;
-+
-+		pcie@0 {
-+			ranges = <0x2000000 0x0 0x80000000
-+				  0x2000000 0x0 0x80000000
-+				  0x0 0x20000000
-+
-+				  0x1000000 0x0 0x0
-+				  0x1000000 0x0 0x0
-+				  0x0 0x100000>;
-+
-+			ath10k: wifi@0,0 {
-+				reg = <0x0000 0 0 0 0>;
-+				nvmem-cells = <&macaddr_nor_cfg0_1894 0>;
-+				nvmem-cell-names = "mac-address";
-+			};
-+		};
-+	};
-+};
-+
-+/include/ "p1020si-post.dtsi"
+Best regards,
 -- 
-2.53.0
-
+Frank Li <Frank.Li@nxp.com>
