@@ -1,60 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027670;
-	b=XRa9OuUauFuWoYfLgLGDTL7dF2oYfgWyelNWhM1JKUKmnzNem4054qLB9ZlGDD3pt7UW
-	 aSCf3TRsssNzpJtepiE5blGaUEk8RXfYuAqRtGLJFAO1L13aHsrLlN8yfCZJOMBxWZPXz
-	 iNruM9ElKXyrPwwAGJPHLa2mHrTqlIDOLcdqd2uiFbQXuEQgJJ1iyfpgaxJO6E1SCIeqN
-	 W9agDT7zeEOtTCkznMDp+DW2+OZ8BCeL1hR3063DZjCWDpIS9DGem9Q8xYY2P9tV6Y6vQ
-	 Jr03TWYyu7jdO1+CBuBTekH+KFYn+bpMVDBqs7vRsjqtHwzfIyQU1ISTV6OG7T8Jwpg==
+	t=1796027753;
+	b=Xpe/eDMsjK6ZayKqfStHz8Jsei4AtacRGWXpfLw379cDltwVqd1cgWCYmLxYKKo/R1Yc
+	 qXprTOYkJ/zjmSBWq5t3hEBqhjL4d6s/zXbhUPQ1kV0QPuPWj5WnYJU99WSYyBI8U0bp3
+	 PBf0RRK6gSbvhKMwe9NEqgMTXkSfzFe/Gu6LBnMKRl1abMkwkm4JvSeSoryuYVJ9R8qHS
+	 zcmz9/dTDuxOkKXPT8sBVIuNA7eQO+DAvwqjGEZP3bbm5xWk1ron9PJhFEkd0kFf1Guye
+	 U+ji7XJYsFu+MX81k2gTCmjXddTVz0w0piiXMDSbsDzX7+mtGrH3/65Mt3QJJaThNqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027670;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jSVUM50IIZFvouJ2zVUm3aywu+6w9ByZEZdUkyG+H8M=;
-	b=iuNYolUxIqikVPmk/ng43PfjH+Z2wPdZMw25wwEbODaOBtz+EF8b1/K6+a0cdNVkmylZ
-	 LxiOk7QNgblKgRTKNf3qFSVqLdoiC9o3hPVIAK7Zm/sktaikuB1TE/oK2mQ7LP+bdd6a/
-	 q6aJ8p4OCI6sXH4kLkonT+Vb/nGaybMHIgZ/SBGtVpqslNJhjhS+RRLqqVfS5u+hZuNMU
-	 UwxTYBZIjTvEfGNXnbxAUdOjmCrYICuSpo4fyQdCiRXF5v4TgTuangmNoYHMI73gmWSKc
-	 S4pB/VtNQg4mvFvx6yOtnlAO8yCA5W/4QoulBv0gbGywJfSSETNqo9l6Oi3paC1KmsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027753;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=bYkZh9aZ91i6j2Vr6COwWGSXP9ttuH7mZcs2m7cSG80=;
+	b=HqSzicgNCIV4Bpyk9RBJaaXCNWqqRqW11p+HeM60Yh4i5mqW7Wtw3c2nZ1JSw/hnK9I9
+	 j3dh802gdEqyyg64hjdW46/lSiG1ju7hBN3hPKgB+NcZ2wR21OldUJygUCdilkiir1SGw
+	 cWMngDoOT6/7VmkcTBAnSkM4Q0KOxXVe/Ze2v9xufCs2DWzSAhMpRHW3CLXcsg6wu8eTU
+	 V1azlaQomq2fO0NFDNmqNzHmvmj6VhxCsUYl81oNkQZVnYj9xttdQqYMdya3dd7DHkz7j
+	 7/8mEpPUUQSCYN2CWivHMhmnRqhDnwAjBM3R+J9wJs8uAAYlo+EmebKDUSboUqSbw1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghYHisx3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YSJ90CPD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TsA4xe5M;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2946A606A335;
-	Mon, 30 Nov 2026 08:34:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80457606A327
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 08:35:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80457606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghYHisx3
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1040D1F00897;
-	Mon, 30 Nov 2026 08:34:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796027669;
-	bh=jSVUM50IIZFvouJ2zVUm3aywu+6w9ByZEZdUkyG+H8M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ghYHisx3jA7hkSrKNqY0MfAIzpYe9F3E+esVwnG/AtnNobR91e9SJc1WcEBfTI1ix
-	 nlEHqXAZ03zKnki6yTeyQ+RlZdcLsIoYKpSBw8p8f763nrVQZJ+PImO5N/GeDks3cy
-	 QQjVjOFGMnhYSwuo8iv1xtYOMKVwqKL18ZwgVE9d8GfGmCl6z7qMZIQI/ykyZx3lnR
-	 MQDApJHflsnGvBpo1VxY0ZE9WCkx7nFYd2FaOBrU3oxOygeDkLMRpMtkz4d1M70rxs
-	 iGChiR/UqKBxAWpgW0PBcf0IF8aeiEukfyOXhBEX7T2yspzVAaeOTbCPd9p+OFedO9
-	 NGm6h6bDIfAgw==
-Date: Mon, 30 Nov 2026 09:34:27 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: xianwei.zhao@amlogic.com
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org, Junyi Zhao <junyi.zhao@amlogic.com>, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Alexandre Mergnat <amergnat@baylibre.com>
-Subject: Re: [PATCH v4 1/4] dt-bindings: pwm: amlogic: Add new bindings for
- S6 S7 S7D
-Message-ID: <aw00y9WBIB2ZnMcR@monoceros>
-References: <20260827-s6-s7-pwm-v4-0-d28a2015177d@amlogic.com>
- <20260827-s6-s7-pwm-v4-1-d28a2015177d@amlogic.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YSJ90CPD;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TsA4xe5M
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GUma2039725
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 08:35:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	bYkZh9aZ91i6j2Vr6COwWGSXP9ttuH7mZcs2m7cSG80=; b=YSJ90CPDQvJ8EbSv
+	ITj6a9E7uFdEyGh38e4lnxSWzD6j2K6uhCg5pWMTefhTxpgGuE2Mo/zXayyqIlo9
+	19U+2gnhZFK9w+sDJARl8fUq6kz1TEKJx8V0hXkMaPL42W+XPbMQnVo9L3MNKOws
+	+rGtQXwTFBKeisigJfEZOI8oC+AFRZtYaKAQXokl8raCHxGE4Fv+SNaxbPr8ePTX
+	eqvF5ooyPUhJ+muTEG0m+PGoPA5RaUsqY40d6gLba0uJt7X9ksbqhUmdhv/DYRLU
+	haiU1oqvMpy3TQhlEYlJ2Cy0h8OLkBPhPSoaQVpiyh7MwutvTwAq2ITCmAJdjUH0
+	Zho9cA==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qurqvr-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 08:35:52 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-53630cded29so32268971cf.2
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 00:35:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796027752; x=1796632552; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bYkZh9aZ91i6j2Vr6COwWGSXP9ttuH7mZcs2m7cSG80=;
+        b=TsA4xe5MxKc2RGi6spvP+H1AFuNk97nPRP3ssGwsfeil8M0Pfftd5GaZtKPy2q+fKU
+         2BEH3Bw0vwspI1/Rcsng6oc8+ZOliXTYJhnpzO8GkRwPIj1el5GxEOy+E+xN0cDXzW3M
+         fo36NZji5i+i0D/4UZYkhDBDQ2QtVcHw6hT8pjljd3z2vpWzqYclQMfkrhz2ULBLsCAM
+         QZaG675PlGaBMRY2D/sO1qeCVu3gHikgLFI1vncuxe+taSckGhRh50SHyT3xeFAh1d3H
+         de+899ZkUeOVflMj4VhZI7zoXbNG0LxnzIGmVDwyhS7dTDLXmeTdw/EFnnf3A8spezpb
+         VfUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796027752; x=1796632552;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bYkZh9aZ91i6j2Vr6COwWGSXP9ttuH7mZcs2m7cSG80=;
+        b=2Ttli+cQRkWNtfMnS24iqbGkanIsO5S756fXhr+cAWFmIG6edj5A0IZSHMEbRR1U5Q
+         qzgVV2HhjTN3wKhTfCydI0qICA27Tj4ZNFfFx9YIFOCDRLDxZfbJspiKBaujv/yi6Ddl
+         fjsl2EB0mZyuBQOJ14urEtrTUzBXsuHnb6PPcfy/mHX8ILt2+uCg0/c8smIVrdqe1D78
+         9xDEbqrBTeSeGCo/oN7B0mR9IH3Y9fI41XOoXlL37p/IsVcqew03RVX5TKEkHuG1tqxt
+         hnW8UVyqf/HOrDIQeADEP8EuOyAaxv3QK4+g1+M8ExL4dBjkNVYCQcu1ppXM5L3RlJJD
+         NnBA==
+X-Forwarded-Encrypted: i=1; AL+hErEKQ7PXWwHbLrx7I0QqGh6OA+9z51FHqTLqI6wmToEyTvzu3GnGIhe9BpJrY0/Z5Ekc5SjdRTm+X+G8@vger.kernel.org
+X-Gm-Message-State: APuU4Z+dHR5yM/+CXCrx09yg9EaJfQxfs84W3sunr1um1YISGVZS4gn3
+	/oC1s+vS2A07jRXybPLd645+wCHD2WhPfsJI+E2wZ5tMiUboxeNz4H0d/Gm2tst0mSA+kNTPCSl
+	cI0x5aVObynOGe1uMMARj+1KMxDaTNcIpatcliZWBkmlYf9h8aYDVjx00XZsYc/0k
+X-Gm-Gg: AZFdTZdHD8YNhzRJ44YLTKV+QskNwvcnptPKaVZAe2d4PnexuLXl/2L1GtAJSBtjESd
+	QeY2Rb0p9Ipu6fUoDuxUe0khOIJX8qEwmMdHGYQAOT9nCmB2C4ULdX+hMQ4Cd6o5EGwDGMULZSy
+	ooUlY4LrIMRSjuGOJDeGpWW0m8ks6VaRobax6Ooju5NaCecImrfYTbQJ3fWb/VgdZqenx/LeKh/
+	K4l9S2cHV6PoCCdcmKh2Z34aqd5Nms4XeIRAG2pv6PTQkNzr8esOzniD4dKICxEZaUFdq4gX/QK
+	38H3z+KZMzndG7+PVQvHbByrF7Ts5rKKZKlddprIwRh6xmY5zZgbzSrT0Cufz26Y73nD/fggaQ8
+	K1+gJThsk15ij6XXfm8PtnzrTtjWFTphJvUjtomOjDAGbu4+NteRMLoq4PNdPctLUqsSmb28=
+X-Received: by 2002:a05:622a:e2d3:10b0:538:40e2:ba55 with SMTP id d75a77b69052e-55d767ae0f0mr547737341cf.0.1796027751823;
+        Mon, 30 Nov 2026 00:35:51 -0800 (PST)
+X-Received: by 2002:a05:622a:e2d3:10b0:538:40e2:ba55 with SMTP id d75a77b69052e-55d767ae0f0mr547736951cf.0.1796027751331;
+        Mon, 30 Nov 2026 00:35:51 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afdf022sm1121565566b.67.2026.11.30.00.35.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 00:35:50 -0800 (PST)
+Message-ID: <3b8bfb17-d8b6-4c2d-97e7-40d1f181e44f@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 09:35:48 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,98 +115,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ltxi6tac5qrjy357"
-Content-Disposition: inline
-In-Reply-To: <20260827-s6-s7-pwm-v4-1-d28a2015177d@amlogic.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] arm64: dts: qcom: nord: Add RPMh sleep stats
+To: Navya Malempati <navya.malempati@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261130-nord_stats_node-v2-1-2ed355718ad7@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261130-nord_stats_node-v2-1-2ed355718ad7@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: LxUnOEvtGp9_zkPVQv_62jyTEdTRQTZf
+X-Authority-Analysis: v=2.4 cv=C4d8WgP+ c=1 sm=1 tr=0 ts=6b0d3568 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=Q6X3Un4XDUu347UM1moA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNCBTYWx0ZWRfX2F+TQwYCckMG
+ Tuhl3HBp2Md5EpH4zqY20xfx1OTD+kBMD2aS6lVKQKARX5c7Gux2QZGHA+Ea48oGguURZCtTCU8
+ xRZVr8mxGslIf5xU04U1xUvQnawPxlGzRt0+RWrZGZxgwDB8kHwL1cSRmqiBpKlkRB8MV08vIdG
+ llOBXhZgFtRMO4zfaqwM781Kwa09jhD9gcpxdfVms3+vXXzGQKDyBcDB23KVyzEVHT59OUZVRBH
+ LddyygS0h7QNgWSuHV/Mp0QBTrEyaf5Vl0CRA/pqBJCo3HpgDNjVTjXRuqVJ4lr2ZdqNcKZb72Q
+ RpzLF9/FoT1Z7WfNWEMOqy/ePAIrf3zXagM1q2gQgzYcBvmShs+kGEiQv9c7wcGXNKki6f+mIME
+ rM72ma8jO8WY0Nek+twAdgTXftbg9ltNiaUuVngivf5CCUT+YSRj1ZVUjeh4NMDjoSlYUhIbXqQ
+ dUUPeueldp8OVxynSIg==
+X-Proofpoint-ORIG-GUID: LxUnOEvtGp9_zkPVQv_62jyTEdTRQTZf
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNCBTYWx0ZWRfX1bSosSGqrNgR
+ hRrewNwYW+3xFooigUJx5Xq13kqt9CexJLVoNYn4pw4idSaJWhdZE4vb4EI0b6D3tjm7jtC9C3k
+ KkuH3dRjz7xGTKcw+ZjQzxWJHGGWPYE=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 impostorscore=0 adultscore=0 phishscore=0
+ spamscore=0 suspectscore=0 clxscore=1015 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300034
 
-
---ltxi6tac5qrjy357
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 1/4] dt-bindings: pwm: amlogic: Add new bindings for
- S6 S7 S7D
-MIME-Version: 1.0
-
-On Thu, Aug 27, 2026 at 08:40:10AM +0000, Xianwei Zhao via B4 Relay wrote:
-> From: Junyi Zhao <junyi.zhao@amlogic.com>
->=20
-> Amlogic S7/S7D/S6 different from the previous SoCs, a controller
-> includes one pwm, at the same time, the controller has only one
-> input clock source.
->=20
-> Signed-off-by: Junyi Zhao <junyi.zhao@amlogic.com>
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-> Reviewed-by: Alexandre Mergnat <amergnat@baylibre.com>
-> Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+On 11/30/26 6:10 AM, Navya Malempati wrote:
+> Add RPMh stats to read low power statistics for various subsystem
+> and SoC sleep modes.
+> 
+> Signed-off-by: Navya Malempati <navya.malempati@oss.qualcomm.com>
 > ---
->  .../devicetree/bindings/pwm/pwm-amlogic.yaml          | 19 +++++++++++++=
-++++++
->  1 file changed, 19 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml b/Doc=
-umentation/devicetree/bindings/pwm/pwm-amlogic.yaml
-> index c337d85da40f..93fa97f4011b 100644
-> --- a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
-> +++ b/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
-> @@ -37,6 +37,7 @@ properties:
->        - enum:
->            - amlogic,meson8-pwm-v2
->            - amlogic,meson-s4-pwm
-> +          - amlogic,s7-pwm
->        - items:
->            - enum:
->                - amlogic,a4-pwm
-> @@ -45,6 +46,11 @@ properties:
->                - amlogic,t7-pwm
->                - amlogic,meson-a1-pwm
->            - const: amlogic,meson-s4-pwm
-> +      - items:
-> +          - enum:
-> +              - amlogic,s6-pwm
-> +              - amlogic,s7d-pwm
-> +          - const: amlogic,s7-pwm
->        - items:
->            - enum:
->                - amlogic,meson8b-pwm-v2
-> @@ -146,6 +152,19 @@ allOf:
->          clock-names: false
->        required:
->          - clocks
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - amlogic,s7-pwm
-> +    then:
-> +      properties:
-> +        clocks:
-> +          maxItems: 1
-> +        clock-names: false
 
-The clock doesn't have a name? It's fine for me to keep as suggested in
-this patch, but maybe it would be cleaner to state a name just to make
-it easier to match to the reference for a human?!
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Best regards
-Uwe
-
---ltxi6tac5qrjy357
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNNRAACgkQj4D7WH0S
-/k6cPgf+IPU1Dh1CByuZ5tM6tH3lDv9h/WNAq34eEaDgxTz1HNKUSVcGKzJTa9gu
-pzfD4VPwm0nYN5Diuavljnx7VEp/jOJeZtaQtwl6HjN+s7CnXSp4BEt8Y963vM+Y
-QHndQzLGMt+Lmlxpedl3opG03Bq+B2iM2I22L/2fFt4R2ptlwK5KUyHo1x7YP65y
-ld352Oq0upiSheO36nySDLsq8Gr6gVz/XEiwqp5gP6piFHtxS0nPjeSTSfq84/bo
-mTyo0jpqW3gu/YKGnhDi+txaSHm33GyaH66ipV4ne6j2xt6V6Ht9A05BhUpTp+so
-ocgFRmq4ATmuHgntJMetLcwuEad7SA==
-=TqpB
------END PGP SIGNATURE-----
-
---ltxi6tac5qrjy357--
+Konrad
