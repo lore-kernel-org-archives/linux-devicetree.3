@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042437;
-	b=xSkiWBj3ebq51ROeGYD8An40hxGDsN4HIUDIodlsGTFdHE7f2FNqhwBIipzTSu+kjBhC
-	 W4cXan002Wb1p0hgXhOrKm+oIB/kcuFb+sBKo0ETDFO/p0Qv+q0XMTSWDCVl67/dhqEfj
-	 JvPUKfvYVGg+cFoNpqEQD8zhm/KmDcIMY4SlBtIK0jHGzkpVaJdUCGyjyUv/Amk8GMaOm
-	 jSgHyOpAZFyKWP+0KjXoGCTc7XLKJ1m7LI4ifMmMFdfmqaxUy/ZtXfP0RqxvGMSrbuSbi
-	 3xtmIHoHJfoGqcJe4FuWuRSMv98t/SqLwo9gGcvUiC7ej+5cUSoG76lTX0j2QzteWZA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042437;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=H64IyL5CGMKncPnKe8wFoFvZ3XJpdGWo3ZYf7M+4PbE=;
-	b=QGG1qgxiCpCDr1LQlsFU/8NCmfs1gVFeVBSxsYT++2i3icDVR2UEkXpUnPFR8fPqrHq3
-	 e7JkXZqKFjthJKV+XMCmbmpud+eaWfOQ66IUfHo+lw+yy4Vv8vqXn+cAsLIq5yqilhfe+
-	 yo3MsOgU3fh97oWiPkavUehnFtlu5px1nJA7Ld8j4Ubf+MW+Us3629tqDjVuT1kBNmMDA
-	 isAAoCKAb/qW862Yc41HNSmjipwlTFSKrP0cTLLMioFkIEz2biJa03ZWEPzcgOLoQCFS/
-	 mznFp3/wA8SgUypzUDUGiyr8Raqk4THfdu0EWuR+D95vaK/70yKf/pmvhtfs8eO7A3A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jclark.com;
-	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="ImRd/84t";
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796042701;
+	b=iLZZYrsHy8V48UDHtc2040biPAYk69F/13Hd6P7H3/TGaJ6bxANEjxyUyl3l/v/ZBKQp
+	 PPFQ5kjCguFmqkD1JpjZFbKXexyZu5H+0+b+C2kBHAVqHQCENgPxJW34L/dWwf9iOwbYb
+	 utSq2+oRRKoXLaDhUl9vBo2N6AFoKwTqcD3urSKN2kFQZtkdntR7EprsDhiQ1q/Nx3WqF
+	 Jl5y2dECKxGXzJ+k2suz9gNAp9W4HXpZ2HSAMRUBvzRkolkxTpIA/lz1J59NxJ1hH3prY
+	 07iUZYxd9MFICmIAmXuQvXHi9N2vdXncKjXSM7ab0TmeYj3UitJ/smJcht5hbxEELew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042701;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RYaNgkhw0Zy/T1OcXP1WkkwTWFw60iMf37eUeE1Oo9U=;
+	b=2pwidL6rfJ3XLFwcATO2LIuVHVI+EmZT3by2EJKzoBKLLyGRMWbXPvzYQ//or23M5JvQ
+	 EjrRYw0fAxjr0ZuxCx8Mtz4CFxhMxKkvadLuh1QMKgxqxxQsNptWe/M7dLBRo7sLCBvhx
+	 K7BBGb9OLkuHXyYPHAFl34uYZf6wUh2uBqT06zElEBTB2nc/EL+OlpGDhSAc0fNPg7YAI
+	 H69kBE1/NI8ggMFdvNM3eHF00rPa8qJEfwfg7EKvOKDDMs94p8v5V/p6i2Jr4oQOif2lW
+	 M8xDXGjyIDOIqu3jcyWXnRZWLjx4LGlIr+U9Xrd0xosd0HpyvazdAgFgtA1NkLwyDew==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMwTUGVJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B890B606A32D;
+	Mon, 30 Nov 2026 12:45:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMwTUGVJ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796042700;
+	b=V4M8nwIelLrEP/jWhiBIxlBQaHUGD4SEstSb6eKP5yVKUkzQEi91XVsEJEkRD/EzEtDI
+	 xs4lZZ35a96no4wcxEZ7zy1mm5G2x/xK4RJJFznHnjirVETF25L8JnflB7hy4Yo8E0MwO
+	 EkuiFjFcgk4IAKx0ajcPaEgQhgLZm/x4oMINeYEGtPZokxzDZ7M/7lKL+tIw2iAaLV06y
+	 LQ3mws7lWYp8zeqwgWsRI97nPvDUFWLVnwDDU5AnJgXicvt5BGqQxG4fZwQwtG5b5w9BL
+	 4Gw5IHmlgsmJzdeHILQhRsRSxLv6/B5fo1xXtwRnfDCAKE5X2EdWh5K6PleUGtPSZgQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796042700;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RYaNgkhw0Zy/T1OcXP1WkkwTWFw60iMf37eUeE1Oo9U=;
+	b=Z7tG6qWnL0SCntCcw61yglnq8XDFGzbirEoPF7TJlshSXPko+GOB+vTMPA1pnos9WR2k
+	 jCi+4Qw7F5h73+MSrUIsxmhRkVnj3QFSB3oojqeIsGGktvRv5T/aImiuo2brLLqr4Xq6I
+	 D6W2WS9J2S9TH6gewiZqgmOv7PJ3gWAMQJxSFot2XDvsF4Mz5T9R0zXG5ZrUTFqW7S0/N
+	 9r87Aw3gPv9o2Xh/EduDEdfBQA1VKnY8XFRimSX7CUapJVWmJDS3JwrsqZTVDz5b9Vgdp
+	 UWqOfdgfuHi7kfVQY/2khrsjxtqhVlLsqck5RlCaz5/TlJoG4nOesUBG2EmrWkdpH1Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89CCA606A320
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 12:40:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89CCA606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ImRd/84t
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b4cd576f2aso73152367b3.0
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 04:40:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796042435; x=1796647235; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H64IyL5CGMKncPnKe8wFoFvZ3XJpdGWo3ZYf7M+4PbE=;
-        b=ImRd/84t2wv1cUcSizQpDgsdttlkRJwEq8/P3rloKSmVKTxumbbiIIAy2daSBcHBdv
-         o70O2plMjRX+nrWcVuAhQxrMWBABE4f6x7zjfZEJoR/Z96iYR9mqUt2gsh5OXbIpziDr
-         eWEeF4fJ/FBihBI4lXyq1ZRxRn6cyWuhDVlcaTegzNDqW73PHveefqi814qNbqX/VC5R
-         edbilY5eK1NHgUpguZHUqhMHOCl9WYcdkYSWLeeb6vVommTaLjZIorbH43GivkFL5y0p
-         IhRIpURw1oyJqiSSTfSk/3oq3KMP4U6s3GsUSa9exzLw6HELAVIlBcLi0hMH+iYTMtvk
-         ZQMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796042435; x=1796647235;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H64IyL5CGMKncPnKe8wFoFvZ3XJpdGWo3ZYf7M+4PbE=;
-        b=xFXwIpMYZ33h58QuAIxDzeiXQiXZsGAdInm+ZbypYl21PTolSvjAAXEEuc3+yrxASf
-         npWPk+iMlYohZ1V8QiVTrU1vDSUXiNz2h+hL0ymojUVZ4AbYbOn/3XZfpYx5MLfWuNCY
-         xiSs9ku+eezQvTYsIxzdeNjqF4X/rhqOKDF/ySZ8nM7LBx6bM5uqsq6EADLvNP4pIrIZ
-         6QId9YAJ1q9Nrkfz962ZCCY6WcNc5tCvEVJRNRg8SIuLPh60ynLn6vbffoQkBwDgNayE
-         DQBHPiBNmDaevnNZrPORB/rSQaimLHT7HNRhSg4AQXbW/kI9UDHhBiDhCuVimIqT3rRD
-         3wug==
-X-Forwarded-Encrypted: i=1; AL+hErE7KqnlIEVkuPA8vFLxgSRMbtzDuohlBkKS0kwL3TKcpaXupscvEEeaamkaa9520wnkUo9ByISvE+jc@vger.kernel.org
-X-Gm-Message-State: APuU4Z/l+m6mVHqLDJZiU0X/8VFKaOnQrncaNBGi+URxlYWob0bitVtV
-	cuDyrBxB//iRwzuCfHRmQGWc0JCUdA8PwOF6Qfc1RqSACytB170LQ3pCzGB3XySMkQ==
-X-Gm-Gg: AZFdTZeMDQqOBBtLGLd82WE2uCTZ0+BV4uoJQ50DQPsPecmxU7ILgUztD+no0ikCiUY
-	QpScWwEcYv5ymy0v6X+Dwauundr0AoC1hWvTCYx20orgU6m3R20EKjWaYdJlInGjD7tuzDAlzfT
-	wJ96b+SuAO47qpp1P0VgnKy52XGeY5e1haIHYepHVHjZIDev7Q1JMyn/IzXqlN0M3Z2NtUOalyT
-	bhL/UtdikCQ5XL5B8H4E82IvFfsq++I4lRRgYZ/b7NkC5clH/lfBNc9YwoIVwpI5izhJa+GPeSC
-	b8giQQdapHzEB91iDWaGWMTZ3NfT05OFOSW8Q2SyXM2sE0xO/ieG4GVHLridzrLMRs/2CMeucRr
-	1M8EBMO8y7395eF85IUDWsPArpBKJA6u8Xmr3gWdgCQmhKXE6ackmWkk7d55BfAxWF1et8RTWPK
-	yBD3YV4E9iBf3TD8iwfklS8h2LbadYHu+aS+CXbpsJmiuMDKwQxR8m7whVx2aK8kjEAZI70bh/v
-	CD00+ISkUSm+PkhBjLBIpt0ftH2fRRkCrWFUZq1lLCjbSbnFfwoBtNWG+prN26odkji0LS0SGYX
-	hBLH63sxJ1loQutynNBTTbxYp0csx5N5Giuju1lWflADUodQkZblzakUC9BTeqWKxaXsCMwSBKo
-	DSL8cX6jLtmM9xaHipx0ZHDwy4qvz27kK4Hqakwc=
-X-Received: by 2002:a05:690c:29a:b0:8b4:d8c6:4d93 with SMTP id 00721157ae682-8b5204aab84mr136990267b3.35.1796042435430;
-        Mon, 30 Nov 2026 04:40:35 -0800 (PST)
-Received: from cantal.lan ([58.136.75.118])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202bc515sm131668367b3.19.2026.11.30.04.40.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:40:34 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Simon Horman <horms@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	robh@kernel.org,
-	conor+dt@kernel.org
-Subject: Re: [PATCH net-next v2 2/2] net: ethernet: ti: am65-cpts: implement PTP_SYS_OFFSET_PRECISE
-Date: Mon, 30 Nov 2026 19:40:31 +0700
-Message-ID: <20261130124031.2391551-1-jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130122905.GD804035@horms.kernel.org>
-References: <cover.1795143925.git.jjc@jclark.com> <4af45df52cdd96da920bc36d29bc341615bbe95b.1795143925.git.jjc@jclark.com> <sashiko-outbox-226601@kernel.org> <20261130122905.GD804035@horms.kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 533E31F00936;
+	Mon, 30 Nov 2026 12:44:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796042700;
+	bh=RYaNgkhw0Zy/T1OcXP1WkkwTWFw60iMf37eUeE1Oo9U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TMwTUGVJNMxiqik2iIRNtXCnB0HESAqAtIO0ZhECEIxPkyj+EcOUBxKh4b9GPqqlc
+	 lJ273onDlwPuhKaCRoBNoUq3AG8QZH/XGhaOhPl0q1JTLWP0H8pYfJO3awq1mH8zmx
+	 5cTfvKOZ0Zlj4u4RIqYHiXutpehHJWMsUEU/z42wGfHUm2p8C7nnHPpwAi34d4GlaS
+	 d0gEA+baGZz4oPI81fRN+B+bNYCh4uXQzxYnmIlNjK1q+Dqz0w2vI28kGh86nXlLTv
+	 ZyzFIlkH0rn9ZnuBgBBbpcSRYi5n1pJu34E2pdgowSEMh+dRAFnLTIWHrdH3vpSQ/4
+	 hctQSUt2YKktw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D2F884E843;
+	Mon, 30 Nov 2026 12:44:53 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Mon, 30 Nov 2026 15:44:53 +0300
+Subject: [PATCH v3 1/3] ARM: dts: cortina: Describe CS7542 peripheral
+ controllers
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -100,32 +83,475 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261130-b4-cs7542-peripherals-dts-v3-1-f9da13176728@gmail.com>
+References: <20261130-b4-cs7542-peripherals-dts-v3-0-f9da13176728@gmail.com>
+In-Reply-To: <20261130-b4-cs7542-peripherals-dts-v3-0-f9da13176728@gmail.com>
+To: Russell King <linux@armlinux.org.uk>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, 
+ "Guilherme G. Piccoli" <gpiccoli@igalia.com>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Fil Dunsky <filipp.dunsky@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796042692; l=12707;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=Ygt65dlC1QAXsB1UcFOsf5900XRiBvpd/B0krlRAM1M=;
+ b=TpIuNePs1YHcqKMZb3KSTsbQ9GVwQfcLFXYJOjBL7m6ajcZAmSB+H6LSyETFceXFdwlrcDROd
+ UZ9MumY67IvDc0V2QlHkDXw1t6ltv5MPuTbB8jKYXVnSm3NK9WtBF91
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 12:29:05PM +0000, Simon Horman wrote:
-> On Sat, Nov 21, 2026 at 03:47:27AM +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Medium] am65-cpts: missing per-pop TS_PEND delay in
-> >   am65_cpts_fifo_pop_event()
->
-> Hi James,
->
-> This does seem to be a legitimate concern.
-> Could you take a look into it?
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Hi Simon,
+Describe the shared global clock and pin controllers, peripheral
+interrupt controller and GPIO banks, I2C, RTC, TRNG, NAND PIO
+controller, MDIO, network engine and three PCIe root ports.
 
-Sorry for not replying earlier. I had been waiting for the netdev
-Sashiko review of v2, intending to answer this point there, but it
-never arrived on the list.
+Use the global syscon for clocks and resets, a separate PCIe PHY
+provider and the complete exclusive Ethernet DMA/reset domain. Keep the
+optional controllers disabled until the board supplies wiring, reserved
+memory and endpoint descriptions. Replace the fixed APB assumption with
+strap-selected clocks. Migrate the existing UART and watchdog clock
+consumers and remove the board APB-rate override in this same patch, so
+the board remains buildable after each commit.
 
-Agreed that this is a problem. The TRM requires a wait after each
-EVENT_POP before TS_PEND is read again, and am65_cpts_fifo_pop_event()
-does not do it. That is existing code, but this patch relies on it.
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ .../dts/cortina/cs7542-securifi-almondplus.dts     |   4 -
+ arch/arm/boot/dts/cortina/cs7542.dtsi              | 321 ++++++++++++++++++++-
+ 2 files changed, 311 insertions(+), 14 deletions(-)
 
-In v3 I will add a patch before this one that makes
-am65_cpts_fifo_pop_event() wait after every pop, and this patch's arm
-path will drop its own wait.
+diff --git a/arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts b/arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts
+index e3152fd1d..2da364592 100644
+--- a/arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts
++++ b/arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts
+@@ -37,10 +37,6 @@
+ 	};
+ };
+ 
+-&apb_clk {
+-	clock-frequency = <150000000>;
+-};
+-
+ &uart0 {
+ 	status = "okay";
+ };
+diff --git a/arch/arm/boot/dts/cortina/cs7542.dtsi b/arch/arm/boot/dts/cortina/cs7542.dtsi
+index 29b0b7da8..3d827502c 100644
+--- a/arch/arm/boot/dts/cortina/cs7542.dtsi
++++ b/arch/arm/boot/dts/cortina/cs7542.dtsi
+@@ -3,6 +3,8 @@
+  * Device Tree Source for the Cortina Systems CS7542 SoC
+  */
+ 
++#include <dt-bindings/clock/cortina,cs7542-clock.h>
++#include <dt-bindings/reset/cortina,cs7542-reset.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
+ 
+ / {
+@@ -10,11 +12,10 @@
+ 	#size-cells = <1>;
+ 	interrupt-parent = <&gic>;
+ 
+-	/* Rate is selected by the boot strap pins, set by the board */
+-	apb_clk: clock-apb {
++	ref24: clock-24mhz {
+ 		compatible = "fixed-clock";
+ 		#clock-cells = <0>;
+-		clock-output-names = "apb";
++		clock-frequency = <24000000>;
+ 	};
+ 
+ 	cpus {
+@@ -26,6 +27,7 @@
+ 			compatible = "arm,cortex-a9";
+ 			reg = <0>;
+ 			next-level-cache = <&l2>;
++			clocks = <&global CS7542_CLK_CPU>;
+ 		};
+ 
+ 		cpu@1 {
+@@ -35,6 +37,7 @@
+ 			enable-method = "cortina,cs7542-smp";
+ 			cpu-release-addr = <0 0xf00000b8>;
+ 			next-level-cache = <&l2>;
++			clocks = <&global CS7542_CLK_CPU>;
+ 		};
+ 	};
+ 
+@@ -44,11 +47,227 @@
+ 		#address-cells = <1>;
+ 		#size-cells = <1>;
+ 
++		pcie0: pcie@80000000 {
++			compatible = "cortina,cs7542-pcie";
++			reg = <0x80000000 0x1000>, <0x80001000 0x1000>, <0xf00a0000 0x100>;
++			reg-names = "dbi", "config", "app";
++			#address-cells = <3>;
++			#size-cells = <2>;
++			device_type = "pci";
++			linux,pci-domain = <0>;
++			bus-range = <0 0xff>;
++			num-lanes = <1>;
++			ranges = <0x82000000 0 0x80200000 0x80200000 0 0x1fe00000>;
++			interrupts = <GIC_SPI 33 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "msi";
++			clocks = <&global CS7542_CLK_PCIE0>;
++			resets = <&global CS7542_RESET_PCIE0>;
++			phys = <&serdes 0>;
++			phy-names = "pcie";
++			#interrupt-cells = <1>;
++			interrupt-map-mask = <0 0 0 7>;
++			interrupt-map = <0 0 0 1 &pcie0_intc 1>,
++					<0 0 0 2 &pcie0_intc 2>,
++					<0 0 0 3 &pcie0_intc 3>,
++					<0 0 0 4 &pcie0_intc 4>;
++			status = "disabled";
++
++			pcie0_port: pcie@0,0 {
++				compatible = "pciclass,0604";
++				reg = <0 0 0 0 0>;
++				device_type = "pci";
++				#address-cells = <3>;
++				#size-cells = <2>;
++				ranges;
++			};
++
++			pcie0_intc: interrupt-controller {
++				#address-cells = <0>;
++				#interrupt-cells = <1>;
++				interrupt-controller;
++			};
++		};
++
++		pcie1: pcie@a0000000 {
++			compatible = "cortina,cs7542-pcie";
++			reg = <0xa0000000 0x1000>, <0xa0001000 0x1000>, <0xf00a0400 0x100>;
++			reg-names = "dbi", "config", "app";
++			#address-cells = <3>;
++			#size-cells = <2>;
++			device_type = "pci";
++			linux,pci-domain = <1>;
++			bus-range = <0 0xff>;
++			num-lanes = <1>;
++			ranges = <0x82000000 0 0xa0200000 0xa0200000 0 0x1fe00000>;
++			interrupts = <GIC_SPI 34 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "msi";
++			clocks = <&global CS7542_CLK_PCIE1>;
++			resets = <&global CS7542_RESET_PCIE1>;
++			phys = <&serdes 1>;
++			phy-names = "pcie";
++			#interrupt-cells = <1>;
++			interrupt-map-mask = <0 0 0 7>;
++			interrupt-map = <0 0 0 1 &pcie1_intc 1>,
++					<0 0 0 2 &pcie1_intc 2>,
++					<0 0 0 3 &pcie1_intc 3>,
++					<0 0 0 4 &pcie1_intc 4>;
++			status = "disabled";
++
++			pcie1_port: pcie@0,0 {
++				compatible = "pciclass,0604";
++				reg = <0 0 0 0 0>;
++				device_type = "pci";
++				#address-cells = <3>;
++				#size-cells = <2>;
++				ranges;
++			};
++
++			pcie1_intc: interrupt-controller {
++				#address-cells = <0>;
++				#interrupt-cells = <1>;
++				interrupt-controller;
++			};
++		};
++
++		pcie2: pcie@c0000000 {
++			compatible = "cortina,cs7542-pcie";
++			reg = <0xc0000000 0x1000>, <0xc0001000 0x1000>, <0xf00a0800 0x100>;
++			reg-names = "dbi", "config", "app";
++			#address-cells = <3>;
++			#size-cells = <2>;
++			device_type = "pci";
++			linux,pci-domain = <2>;
++			bus-range = <0 0xff>;
++			num-lanes = <1>;
++			ranges = <0x82000000 0 0xc0200000 0xc0200000 0 0x1fe00000>;
++			interrupts = <GIC_SPI 35 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "msi";
++			clocks = <&global CS7542_CLK_PCIE2>;
++			resets = <&global CS7542_RESET_PCIE2>;
++			phys = <&serdes 2>;
++			phy-names = "pcie";
++			#interrupt-cells = <1>;
++			interrupt-map-mask = <0 0 0 7>;
++			interrupt-map = <0 0 0 1 &pcie2_intc 1>,
++					<0 0 0 2 &pcie2_intc 2>,
++					<0 0 0 3 &pcie2_intc 3>,
++					<0 0 0 4 &pcie2_intc 4>;
++			status = "disabled";
++
++			pcie2_port: pcie@0,0 {
++				compatible = "pciclass,0604";
++				reg = <0 0 0 0 0>;
++				device_type = "pci";
++				#address-cells = <3>;
++				#size-cells = <2>;
++				ranges;
++			};
++
++			pcie2_intc: interrupt-controller {
++				#address-cells = <0>;
++				#interrupt-cells = <1>;
++				interrupt-controller;
++			};
++		};
++
++		global: syscon@f0000000 {
++			compatible = "cortina,cs7542-syscon", "syscon", "simple-mfd";
++			reg = <0xf0000000 0x100>;
++			#clock-cells = <1>;
++			#reset-cells = <1>;
++
++			pinctrl: pinctrl {
++				compatible = "cortina,cs7542-pinctrl";
++			};
++		};
++
++		ethernet: ethernet@f0010000 {
++			compatible = "cortina,cs7542-ethernet";
++			reg = <0xf0010000 0x500>,
++			      <0xf0090000 0x800>, <0xf0020000 0x4000>,
++			      <0xf0030000 0x400>, <0xf0040000 0x800>,
++			      <0xf0060000 0x100>, <0xf0400000 0x100000>;
++			reg-names = "ni", "dma", "fe", "qm", "tm",
++				    "sch", "xram";
++			interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "eth0", "eth1", "eth2";
++			resets = <&global CS7542_RESET_NI>,
++				 <&global CS7542_RESET_FE>,
++				 <&global CS7542_RESET_TM>,
++				 <&global CS7542_RESET_SCH>,
++				 <&global CS7542_RESET_QM>,
++				 <&global CS7542_RESET_DMA>,
++				 <&global CS7542_RESET_NI_XRAM>;
++			reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
++			#address-cells = <1>;
++			#size-cells = <0>;
++			cortina,global-syscon = <&global>;
++			status = "disabled";
++
++			gmac0: ethernet-port@0 {
++				reg = <0>;
++				status = "disabled";
++			};
++
++			gmac1: ethernet-port@1 {
++				reg = <1>;
++				status = "disabled";
++			};
++
++			gmac2: ethernet-port@2 {
++				reg = <2>;
++				status = "disabled";
++			};
++		};
++
++		nandc: nand-controller@f0050000 {
++			compatible = "cortina,cs7542-nand";
++			reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
++			reg-names = "regs", "data";
++			interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&global CS7542_CLK_AXI>;
++			resets = <&global CS7542_RESET_FLASH>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "disabled";
++		};
++
++		intc: interrupt-controller@f0070004 {
++			compatible = "cortina,cs7542-intc";
++			reg = <0xf0070004 0x8>;
++			interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-controller;
++			#interrupt-cells = <1>;
++		};
++
++		mdio0: mdio@f00700a0 {
++			compatible = "cortina,cs7542-mdio";
++			reg = <0xf00700a0 0x14>;
++			clocks = <&global CS7542_CLK_APB>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "disabled";
++		};
++
++		i2c: i2c@f00700e8 {
++			compatible = "cortina,cs7542-i2c";
++			reg = <0xf00700e8 0x28>;
++			interrupt-parent = <&intc>;
++			interrupts = <11>;
++			clocks = <&global CS7542_CLK_APB>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			status = "disabled";
++		};
++
+ 		uart0: serial@f0070110 {
+ 			compatible = "cortina,cs7542-uart";
+ 			reg = <0xf0070110 0x30>;
+ 			interrupts = <GIC_SPI 6 IRQ_TYPE_LEVEL_HIGH>;
+-			clocks = <&apb_clk>;
++			clocks = <&global CS7542_CLK_APB>;
+ 
+ 			status = "disabled";
+ 		};
+@@ -57,7 +276,7 @@
+ 			compatible = "cortina,cs7542-uart";
+ 			reg = <0xf0070140 0x30>;
+ 			interrupts = <GIC_SPI 7 IRQ_TYPE_LEVEL_HIGH>;
+-			clocks = <&apb_clk>;
++			clocks = <&global CS7542_CLK_APB>;
+ 
+ 			status = "disabled";
+ 		};
+@@ -66,7 +285,7 @@
+ 			compatible = "cortina,cs7542-uart";
+ 			reg = <0xf0070170 0x30>;
+ 			interrupts = <GIC_SPI 8 IRQ_TYPE_LEVEL_HIGH>;
+-			clocks = <&apb_clk>;
++			clocks = <&global CS7542_CLK_APB>;
+ 
+ 			status = "disabled";
+ 		};
+@@ -75,8 +294,90 @@
+ 			compatible = "cortina,cs7542-uart";
+ 			reg = <0xf00701a0 0x30>;
+ 			interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
+-			clocks = <&apb_clk>;
++			clocks = <&global CS7542_CLK_APB>;
++
++			status = "disabled";
++		};
++
++		gpio0: gpio@f00701d0 {
++			compatible = "cortina,cs7542-gpio";
++			reg = <0xf00701d0 0x20>;
++			interrupt-parent = <&intc>;
++			interrupts = <6>;
++			gpio-controller;
++			#gpio-cells = <2>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++		};
++
++		gpio1: gpio@f00701f0 {
++			compatible = "cortina,cs7542-gpio";
++			reg = <0xf00701f0 0x20>;
++			interrupt-parent = <&intc>;
++			interrupts = <7>;
++			gpio-controller;
++			#gpio-cells = <2>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++		};
++
++		gpio2: gpio@f0070210 {
++			compatible = "cortina,cs7542-gpio";
++			reg = <0xf0070210 0x20>;
++			interrupt-parent = <&intc>;
++			interrupts = <8>;
++			gpio-controller;
++			#gpio-cells = <2>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++		};
++
++		gpio3: gpio@f0070230 {
++			compatible = "cortina,cs7542-gpio";
++			reg = <0xf0070230 0x20>;
++			interrupt-parent = <&intc>;
++			interrupts = <9>;
++			gpio-controller;
++			#gpio-cells = <2>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++		};
++
++		gpio4: gpio@f0070250 {
++			compatible = "cortina,cs7542-gpio";
++			reg = <0xf0070250 0x20>;
++			interrupt-parent = <&intc>;
++			interrupts = <10>;
++			gpio-controller;
++			#gpio-cells = <2>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++		};
++
++		serdes: phy@f00a1000 {
++			compatible = "cortina,cs7542-pcie-phy";
++			reg = <0xf00a1000 0x400>, <0xf00a5000 0x400>,
++			      <0xf00a9000 0x400>, <0xf00a0e00 0x180>;
++			reg-names = "phy0", "phy1", "phy2", "status";
++			clocks = <&ref24>;
++			cortina,global-syscon = <&global>;
++			#phy-cells = <1>;
++		};
++
++		trng: rng@f0600000 {
++			compatible = "cortina,cs7542-trng";
++			reg = <0xf0600000 0x20>;
++			cortina,syscon = <&global>;
++			status = "disabled";
++		};
+ 
++		rtc0: rtc@f4920000 {
++			compatible = "cortina,cs7542-rtc";
++			reg = <0xf4920000 0x50>;
++			interrupt-names = "alarm", "periodic";
++			interrupt-parent = <&gic>;
++			interrupts = <GIC_SPI 10 IRQ_TYPE_LEVEL_HIGH>,
++					<GIC_SPI 11 IRQ_TYPE_LEVEL_HIGH>;
+ 			status = "disabled";
+ 		};
+ 
+@@ -99,21 +400,21 @@
+ 			compatible = "arm,cortex-a9-global-timer";
+ 			reg = <0xf8000200 0x20>;
+ 			interrupts = <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_EDGE_RISING)>;
+-			clocks = <&apb_clk>;
++			clocks = <&global CS7542_CLK_APB>;
+ 		};
+ 
+ 		timer@f8000600 {
+ 			compatible = "arm,cortex-a9-twd-timer";
+ 			reg = <0xf8000600 0x20>;
+ 			interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_EDGE_RISING)>;
+-			clocks = <&apb_clk>;
++			clocks = <&global CS7542_CLK_APB>;
+ 		};
+ 
+ 		watchdog@f8000620 {
+ 			compatible = "arm,cortex-a9-twd-wdt";
+ 			reg = <0xf8000620 0x20>;
+ 			interrupts = <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_EDGE_RISING)>;
+-			clocks = <&apb_clk>;
++			clocks = <&global CS7542_CLK_APB>;
+ 		};
+ 
+ 		gic: interrupt-controller@f8001000 {
 
-James
+-- 
+2.53.0
+
+
