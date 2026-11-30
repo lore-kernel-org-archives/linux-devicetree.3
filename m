@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074752;
-	b=wA8ZrM2HyJ+ua3DKDpjOVvnITD0m4vgoCNU5kZsEY2HWVxSt361zf0i/tFmow38H6ReK
-	 JrMMybS5SmFJDmT9ugsWqU6+E8dkCyyt8d9RSK1EgRX+jOjNn9nL3luTWJ4Ejp0NDRKzL
-	 zZ5sZ4z61F89w7E8eUsbdKWeTd0TaAq8c1did3TbFI7K6K+2oZ0Yvw8hyNfrbggoNvtM0
-	 lvJSwuj83u9KiEOrZTPlBRJ4OwjssU1mFuxwESPpM0IpGwRy8r083BuWiaUpAh8WIwY5T
-	 MEeKnd8U3Ew4ZgYR0GNWfWHDkrEc0nVUunZBbWiXDllqFvMrTzmR3sI8Ti6fV6NzRHA==
+	t=1796074815;
+	b=EY2myh0qCr/Pge8g4jGKY4mYUxsUSlD7fCQOyGS0D7E3SMoBXXlPzkgCxipG2v41QSWj
+	 dsZACGJ1b7RfVbzcn3AEH0H4nOMJXbljVrGM5oMa9ijCrY9fn4en70KJ7dPo55pvO07uf
+	 4GLBRmSFRfuljVvq7HxNMm0Pm7KMYmLy2rogG01kn4qeWV5B7wHXHskOG1tRt5k0M69wS
+	 SlZV/iLxyJAKFzHhSK/mIcsN5ocdCcpcyCMptvYnp26a6Ag9jjKrV97+A0a/38gcdbsEr
+	 zcCSs7FxhuhmJF3vo8nif9leXexWVALUvpkR9nqJNqp33T70A9ullddfBC3FisolbJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074752;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=BkLQjhPlmlk5fm5vSqGZEtLhrWrgrF8yKPzbnPHxQP8=;
-	b=FD4KRpBXc/WpPBaPs4dW9OlCCagWjOZtuEJlHIGnQjxz1cnjy2/hVKn+AH6JiFc3CsHN
-	 3iJCsquH9MNQJ6Ltr23xvyZwSXqQaluSt18CZQBCmdEto/bAI7WZoqhDcFIGe9JNDKakB
-	 alSjOxLrC/w7OreSHabAxT4vSCOjrRrVG9la+tkQ6EDNQ/jSHZZu3k3TEo2DmiVsxKE1W
-	 EL1PEsYny605QN+/okEseF0DiwIX8TniUwYLR/sgXdUcg4ynxQJqtcESbSd8bbF3rLV/L
-	 fLgCxXXoXmT050JJjykzFu3AYfQJKvl3vn/Cix3NvBTDSxWIeZJXyCTMY16F58kaJJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074815;
+	h=DMARC-Filter:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jtzBxC90HfE3At+OgjqLD3KtUd/eg4rWWGYgRrEG66o=;
+	b=cJnG97D0R7gIRaTbyxy4g6Q0ZWOVEl1FmU+wKXS0czMetrJrh6wPNRrOJvATBtbaZWtB
+	 U5B/EphYZsEYWQJOdCqOofapWHZriRAb3zk9eKhrqVktrB8xbslvnyA0LLZMG35LNwEXG
+	 5n5z+Vt3Uo8iC64r2hpFpwjd43/W4mDohXrTgXzdbr//GPulwmCnKDMoeWUltb3EWoSwU
+	 /ZIu7AIIwRMLd5iEdOaTIax0ymPUp8WO40fzL5T4GisrH4dIzjrQU3z8IsGla2DRsT5G6
+	 W/sgiaon1bDYEi6FMo72d/d+GUhEdH5nL5VptYl5celKoN5N/rO92gMtfWZ+dDj3A2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0OUgcwZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=iKeQy21M;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14FE7606A31A;
-	Mon, 30 Nov 2026 21:39:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4040D606A31A;
+	Mon, 30 Nov 2026 21:40:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4040D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0OUgcwZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 152221F0089B;
-	Mon, 30 Nov 2026 21:39:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796074751;
-	bh=BkLQjhPlmlk5fm5vSqGZEtLhrWrgrF8yKPzbnPHxQP8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V0OUgcwZNfD89GwdsBfX5hDE7RHjWRaqqwUridDthOOa53RbadEViMNRzEEi+FkBI
-	 7wnMM7iFeTklH5C2nx76v5+G/C3rURpixnDZgyDoNYVdJZlweT5iON3fDAndgLMxQO
-	 BRXA3vYQXdPTIeEUqf5zbSQEMGe8WPTZ/wMtvMdlYPQLOPPsE6Bu3BX+i2z+ZCzJQ0
-	 qiE8SABND5Tf63kpPAAXbz+/hitOsCiP2ByQh322tdGW/YMCtcoyMJ4CcOvTWouPPL
-	 4O7lGIJleQscEMR4VrFOeHRznz7ROm4VbXC9fTp7uNRxOmYUXmL+xWvGQwLQd/NcDi
-	 +OKodtFrqfylg==
-Message-ID: <sashiko-outbox-242023@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 08/24] ASoC: codecs: wsa884x: register the die
- temperature as a thermal zone
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130212258.7376-9-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261130212258.7376-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261130212258.7376-9-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 21:39:10 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=iKeQy21M
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=Subject:To:From:Reply-To:Cc:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=jtzBxC90HfE3At+OgjqLD3KtUd/eg4rWWGYgRrEG66o=; t=1796074814; x=1797284414; 
+	b=iKeQy21MbWMWaU2bhJFGryau7ZJ8p1YKqW8WcY2fADAXx7sb/9UZx8G0w9qIPpoZRLWcS5gPgJP
+	S1p0QrtrcctMM6lPEorq7lgrwR4YjwLip/Rc9MsPWogBwBQtbXHtvsECo1MKnZxiITjZA/FiB8l/4
+	/AXHD4MaEJsiaqycC3hY2jiwDyLaW8HzoLN9NXt/w2NpPGrSC4hXPe/YD4Nmmh1t4hIDHDPiIFoVU
+	aPMG5AZDZpBk6rV6iU/ImqECHj36plvGXI7J8Zz0vNn2NtNmd7We5pHL+IhwEvg7ew0XfrHx5NxOP
+	X/b54Ri2ErSguZM9XtEIoXEhGRN8MxqjSz6g==;
+From: Andreas Kemnade <andreas@kemnade.info>
+To: aaro.koskinen@iki.fi,
+	andreas@kemnade.info,
+	khilman@baylibre.com,
+	rogerq@kernel.org,
+	tony@atomide.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux-omap@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH v2] ARM: dts: ti/omap: omap4-epson-embt2ws: Add temperature sensor
+Date: Mon, 30 Nov 2026 22:38:25 +0100
+Message-ID: <20261130213825.3927544-1-andreas@kemnade.info>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,133 +64,37 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ASoC: codecs: wsa884x: missing hw_init check in
-  wsa884x_get_temp()
-- [Medium] ASoC: codecs: wsa884x: duplicate hwmon registration in
-  wsa884x_probe()
-- [Low] ASoC: codecs: wsa884x: 0 degC cache sentinel collision in
-  wsa884x_get_temp()
---
+The Jorjin SOM on that board has a temperature sensor.
+Type indentified by looking at default values and register width.
 
-commit eeb28091eb55a0c81338c5cbd1905079de782166
-Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+---
+Changes in v2:
+ - style corrections
 
-ASoC: codecs: wsa884x: register the die temperature as a thermal zone
+ arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-This commit registers a tripless thermal zone for the WSA884x die
-temperature sensor and returns -EAGAIN or THERMAL_TEMP_INVALID when a
-valid temperature reading is not available.
+diff --git a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
+index d51913620f06b..bacc03f27a4e5 100644
+--- a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
++++ b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
+@@ -413,6 +413,12 @@ tlv320aic3x: codec@18 {
+ 		reset-gpios = <&gpio2 23 GPIO_ACTIVE_LOW>;
+ 	};
+ 
++	temperature-sensor@48 {
++		compatible = "ti,tmp102";
++		reg = <0x48>;
++		label = "som";
++	};
++
+ 	mpu9150: imu@68 {
+ 		compatible = "invensense,mpu9150";
+ 		reg = <0x68>;
+-- 
+2.47.3
 
-> diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
-> index 91aa004d7137b..d0a00aced2208 100644
-> --- a/sound/soc/codecs/wsa884x.c
-> +++ b/sound/soc/codecs/wsa884x.c
-[ ... ]
-> @@ -1935,8 +1936,10 @@ static int wsa884x_get_temp(struct wsa884x_priv *w=
-sa884x, long *temp)
->  	if (wsa884x->pa_on) {
->  		/*
->  		 * Reading temperature is possible only when Power Amplifier is
-> -		 * off. Report last cached data.
-> +		 * off. Report last cached data if we have one, -EAGAIN otherwise.
->  		 */
-> +		if (!wsa884x->temperature)
-> +			return -EAGAIN;
->  		*temp =3D wsa884x->temperature * 1000;
->  		return 0;
->  	}
-
-[Severity: Low]
-Does checking !wsa884x->temperature treat a valid cached 0 degC reading as
-uninitialised?
-
-wsa884x_get_temp() accepts measured temperatures in
-[WSA884X_LOW_TEMP_THRESHOLD, WSA884X_HIGH_TEMP_THRESHOLD] ([-10, 150]
-degC), so a 0 degC measurement cached before the PA turns on will make
-subsequent reads while pa_on is true fail with -EAGAIN for hwmon and
-THERMAL_TEMP_INVALID for the thermal zone.  Also, because
-wsa884x->temperature is an unsigned int, caching a valid negative reading
-in [-10, -1] degC wraps to a large unsigned value before multiplying by
-1000 and widening to long *temp.
-
-> @@ -2058,6 +2061,42 @@ static const struct hwmon_chip_info wsa884x_hwmon_=
-chip_info =3D {
->  	.info	=3D wsa884x_hwmon_info,
->  };
-> =20
-> +static int wsa884x_tz_get_temp(struct thermal_zone_device *tz, int *temp=
-_mdeg)
-> +{
-> +	struct wsa884x_priv *wsa884x =3D thermal_zone_device_priv(tz);
-> +	long mdeg;
-> +	int ret;
-> +
-> +	/*
-> +	 * OTP trims read back as zero until the codec is initialised. Report
-> +	 * no reading rather than -EAGAIN, which makes the core poll the zone.
-> +	 */
-> +	if (!wsa884x->hw_init) {
-> +		*temp_mdeg =3D THERMAL_TEMP_INVALID;
-> +		return 0;
-> +	}
-> +
-> +	ret =3D wsa884x_get_temp(wsa884x, &mdeg);
-
-[Severity: Medium]
-Should the !wsa884x->hw_init check live inside wsa884x_get_temp() under
-wsa884x->sp_lock instead of only in wsa884x_tz_get_temp()?
-
-The commit message says hwmon returns -EAGAIN until the codec is
-initialised, but wsa884x_hwmon_read() calls wsa884x_get_temp() directly
-without checking wsa884x->hw_init.  Reading hwmon while hw_init is false
-calls pm_runtime_resume_and_get() (which in wsa884x_runtime_resume()
-disables regcache_cache_only() and runs regcache_sync() on an unattached
-SoundWire slave if the device has runtime-suspended), attempts register
-accesses, and either returns -EINVAL when uncached OTP registers read as
-zero (d1 =3D=3D d2 =3D=3D 0) or caches a bogus reading from dmeas =3D=3D 0 =
-if the
-non-volatile OTP registers were cached during an earlier attachment.
-
-Checking wsa884x->hw_init outside sp_lock also races with
-wsa884x_update_status() clearing hw_init on SDW_SLAVE_UNATTACHED, allowing
-wsa884x_get_temp() to return -EINVAL to the thermal core.
-
-[ ... ]
-> @@ -2194,6 +2233,35 @@ static int wsa884x_probe(struct sdw_slave *pdev,
->  	if (ret)
->  		return ret;
-> =20
-> +	if (IS_REACHABLE(CONFIG_THERMAL)) {
-> +		char tz_name[THERMAL_NAME_LENGTH];
-> +		struct thermal_zone_device *tz;
-> +
-> +		/*
-> +		 * Register after runtime PM is enabled, as the zone is read
-> +		 * right away. dev_name() is too long for a zone name.
-> +		 */
-> +		scnprintf(tz_name, sizeof(tz_name), "wsa-%d-%u",
-> +			  pdev->bus->id, pdev->id.unique_id);
-> +		tz =3D thermal_tripless_zone_device_register(tz_name,
-> +							   wsa884x,
-> +							   &wsa884x_tz_ops,
-> +							   NULL);
-
-[Severity: Medium]
-Does passing NULL for tzp register a duplicate hwmon device for this
-sensor?
-
-wsa884x_probe() already registers a hwmon device via
-devm_hwmon_device_register_with_info().  When tzp is NULL,
-thermal_zone_device_register_with_trips() calls thermal_add_hwmon_sysfs()
-(when CONFIG_THERMAL_HWMON is enabled), creating a second hwmon device for
-the same die temperature sensor that wakes the codec a second time on
-hwmon scans and returns -ENODATA instead of -EAGAIN when no reading is
-available.  Passing a struct thermal_zone_params with .no_hwmon =3D true
-avoids the duplicate registration.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130212258.7376=
--1-srinivas.kandagatla@oss.qualcomm.com?part=3D8
