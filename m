@@ -1,100 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796053677;
-	b=t9dF9K2Bj1F98Ct0bfTi8rReI2dx9jmhrumZLeSo0pOG/1UcKlF8Pdr2aI4iyte5bUko
-	 wHsngycc6WPX1hxvthBNYXVszO+ERCmba2bL27IfCTBs1p+Cd5pAHTRjI1kBHLTVj5hx3
-	 0aC4Bo5s/gR2DDRi+HQkVYYEwd7u/kQjBthyA9q8O4i97rYUGRL1r+ZEw1w+KslPC/CZA
-	 qn//rjJu8LNS7ZGDKZUcNLAc4crcIYuNepNOMgUEiPyqoj5zuNOuDpIXoMky/Y5WAZqAm
-	 BzskT/lDuMfDnt7Jc9uSEyuZ1Mdt2jU8Zcmy63He5YlIAy7ZBpbB8wPaH+roYy7wWVQ==
+	t=1796053840;
+	b=JvvfhWfkQApfqYErLaZP6M9oXpygCjU//yZtXWKbzxS0NgwoIrKEt/dJSHXx82M83JI5
+	 0NOdsaGXtkGzx1UVezbKGwqCG/ckRqDdYaRfMVWSceepJTj6k90hMfv8ghomEkKPaFS0f
+	 eZwPmdLLI2+Bqm8mN7CJbjgyF4asgDX3B+TNoTNLALRajl7rd0L09OFTz8SWOTJn7i8mY
+	 70htOafgc/BNe3f4vEsLM/lnJoCkVi5v7EZX/w7CBPt4IQtBS4ncXmnpFKuZn75sYZ3/R
+	 sqh+3UiC+4nskIW16xrD7pz856MuAGeHamdig+6h2uOd5f/DaTyq4Nq6MBbKarT9mRA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053677;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=yY5rv5ul8Jf5ZDqod2xoYaRMYqI8gktp/aN6XbLvGrQ=;
-	b=4dAgaphwH/ju34Ql7UA7e2RhGplxC6JQ0NHsuGTdvDNDC/IsV/944GDvmWdraZMWHaPy
-	 oiu75vl4EDvYi7xy9ZdHvgv2d/P9SmLIxdj0O2Pow8CsOzZe1BQptKeUf7TlGW0YrtQi5
-	 5h6JiF8GtTYDBuMWdOxlormz3Zo+pvRoiVakgecNLGRxuy6mCuGtaD9sSnHrqbPInS0WW
-	 +CI3pNob/DLWbvnQqV9Kxol3mH2BnUSnhhWKzyCHq/mSZHKiVoNO6pXSj6V3X+hyyFG9e
-	 lYF9Z2mB+Pn0aglMuuSGx/PVxgE7kSW6q8u8/dU4CR8R6IkXPt+54+hSFiv0mSBUdbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053840;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=9/0usujd1L8twvC3tSGPaDb9G5UiB+ym6Em1x6Hm75I=;
+	b=pu09XFl/8LDIigffl4PCk1oAOVIr02uUkZu78wi17Cx69ZvwkwXmy3r2ASvSX3uE+V4j
+	 Q+DeXel0oxFF9fHoNc1Tt0X/wqrFwNv4XwW0lYzFXzjSzrWgom5bppeIqpuYRyL7RmMRI
+	 VuH3S6vAIwXj41gePo1/ikTyIsfFd9qIJe8DxH6yPmDUsvhOQIfNptAo3RPR0ZpuL3eFC
+	 Xs7eTojEHFgomsFF2UGiHxvVA8tZv4Mi5RjjeLWuVD8Nk71aW4JVt/mOGbydYSOvgtlM8
+	 3218poLBlSvrB2y6J0kTcyflvvXt3bOeDX7x3OMoGMeqTUoCI9gYT3IH0osocCsZF/g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raspberrypi.com;
-	spf=pass smtp.mailfrom=raspberrypi.com;
-	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=AoHcl4GR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
-Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YGYgImXa;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OT5oC0+b;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1CE7606A325
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 15:47:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1CE7606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48997606A325
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 15:50:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48997606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=AoHcl4GR
-Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-4cde21f3efcso2716369fac.3
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 07:47:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796053676; cv=none;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YGYgImXa;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OT5oC0+b
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUFju4I2556645
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 15:50:38 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	9/0usujd1L8twvC3tSGPaDb9G5UiB+ym6Em1x6Hm75I=; b=YGYgImXaYE9OQ6X0
+	wmaTXnsP2Jl1twBxgHZJiLD5B0J8BwRE6rkjhHpwfk7397JWl4FJlHlC0vPFB4dA
+	kqZCpCNxTTqqCYSIo/ywlZNUbhML0VtBB9/F0dfGGokeZ1S8K0fiBdUxmNXlDXye
+	YdFnksskrX9511KggnvJfmmju3q4ecmTyvUYxxJzb8Y+KcEHdi8cmya7PhfW8r//
+	VeyJpvQItvU931AQb7pFTqynscgboMXLmAKighEYcb0Ac3PvoR4oA0KGzJtOnWTU
+	pZ1HGFJpYRs9VLnaq2XSXaIP1TjImNjYirKqEuQjcFUXbqE8PXLfXg2Fv+Br+zRh
+	0eNbZw==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94wft032-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 15:50:38 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b42ebf632cso7927930a91.2
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 07:50:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796053838; cv=none;
         d=google.com; s=arc-20260327;
-        b=DlwlkVMavmNmYf7dFuClhgpUg0/3kAQ/tDYMy2zVkuN9mXBSG+k950/RXX5HAtBR+s
-         2ApMpWS9+iq7m/TAQbuOLVRGtgfDJigsR5CiIiDT1RLPvd00McQqoJRmbRVuoONTDBcM
-         86jTfPPiOk7WcoDzZcR2m5MnERP7dZ0zUGYb8c9Ft8F7sQEFcReojH4joz/rwaZrBRN6
-         eXqEewuM84JL1/ZhB0Q1RQd+CDEcJw5UkpUxmsB/YGZqNZyCScJl0ObNBGX3m/vgTch0
-         yUyzSLg3QImsNMXfFsG2iGOw2CGKI9JWG4AJdiiDlcxQrNOKCCh3oPKGWTdw/gg+Sp4Y
-         VfuQ==
+        b=LbuJ6OWtx5IwJUdaGzRxNNIP/MdwuSNEw78z80OgL2A5PpdqYJ3mkkAi4NfcRwKzpC
+         VwhE9Oyddfq+5M8lnR/U3D90cmt1SaMvhUiCoy8iEogB0uTYbk1gCjh7dxS16stsgqor
+         4DII5VjN+PVR/cL/gM/rsZu3OPcgyhmrwFvFTACucXbvQ8yShJvfmFVw/6mMjSA2C3H3
+         mkVzAqGmV1jp+h9ww3s4BFFDfiUz+7ERL32IF2mPIAKdUe8wwQx507qeDmvMYGjrGglx
+         Z+Cc2jBKA7lzttSJDC03Bh2f2AoTpLxQwB18OhkMa3ZtuBiSzL3aR6BVcA7KoccigBKa
+         /50g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=yY5rv5ul8Jf5ZDqod2xoYaRMYqI8gktp/aN6XbLvGrQ=;
-        fh=wOehUJD0rlsXVG1JXQip7/KMGjsoylRI+JYSiD9HGHE=;
-        b=V8x8rUiew2BBPFZlLXkOwv4oYHfod13iut7pfSweFETu9CNsa7pUpd7W+NOKUzrPR9
-         ukLtXP70cvIAilqMP/g2ziKrl7PxH4VGSC5A8h894LozlIZ7B0EfJXusl4N66Vkh+JZe
-         jJCBcvSUV0Y1v1Wr6OEHZm/K6YQehBRbvS0SQqcyCyFh7vhcEqAX+EeJihQ6ivD+9W8a
-         Db4x6a1JdvE7TbzLukmrEhAMx1ljc3MW2ZSFYjjZO4FO+icdYTuFqDi0Dx4n1XxUUCFV
-         wwMwfcr+6JRL6wTMPAD01F6O54fWaI9HHc9l0z73kmQqeNjSaIR9S54mNaCB+WQ03RMA
-         z08g==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=9/0usujd1L8twvC3tSGPaDb9G5UiB+ym6Em1x6Hm75I=;
+        fh=2FG3N8Qj2oFfB4tbqMb3dppeTg3UjNV7niMn6bRCoQg=;
+        b=QvrhALCW2oIk1AFYpcHaZxOJ3QO2IPh50W1N4/Jy1Srb1UQ6r/8wHXJVh8Nsx3USob
+         MooMGrnu1F+wMr7xa2289wFNN7wUyn6ZOq6hwcG+oqy/RPY46FcGnh00xaUE/fhpWi9v
+         fmQF4oe7bIcyPsGzrA6E554yP9JAcHh1wdP3rIwzOxS0KDSEaRIM5jVp9Dw3BNQfNW4t
+         8/QX6FNSPi5J+egk8mj67+Vyl1R/7awPT1zUwg60vdDRbKoHPuuM8HJh/d9PKxMI6KiD
+         v/BeoVLGUUadElqnj2XijFQeyZMkA/oKdyhvB1QSTNVgSEWf3ej7anYxEQVtXb1RB2lT
+         nmnA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=raspberrypi.com; s=google; t=1796053676; x=1796658476; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yY5rv5ul8Jf5ZDqod2xoYaRMYqI8gktp/aN6XbLvGrQ=;
-        b=AoHcl4GRO4DiEXkXI/hbW1AhjAyAYSu9G7CvSjgpJvFXF9ejDCEg2qd1hm7uiwPaQK
-         yCvIrCIUfKJ5Pv/4jBXZj3dXlhg3piXmwyMaaBw58eHUXdnRs3tzCaIIQu9VK0MjCHnx
-         15YoDxEuHwsYLTqJoYwZ5CqBanp1ldKq6dKPtqyCLUFWrYtMUoOceCSt7Lbs38i+sbPg
-         7A7oSQnv0jup8PZUOEC+0c+u5KaWMzpKxkdqdWz5BYxo/cFma8fy35NscuzAs3UMUxN4
-         LtmQTdgZ3cItM5Jj/e7l6wsr7O0bhtw7hqNv4Z4Bzt94hR4hJB5rJbn3bew7tqnp2Y9Q
-         rq7g==
+        d=oss.qualcomm.com; s=google; t=1796053838; x=1796658638; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9/0usujd1L8twvC3tSGPaDb9G5UiB+ym6Em1x6Hm75I=;
+        b=OT5oC0+bAsyFjAk3KPkCXChO9dQtbn9/VJj+qL/Lq/IsLMfRuqLIj40DwvTU6jmHOZ
+         wqHTfRy6aSLR8CMK6aRHfcQZyXB2mLTHUWem7QGsEZL1PQ8ljhDdrOttKwTjiFnEtr3g
+         AYmvb6E0bQvQvczYcxGiJiLeih+rqE44kS4KN3694gOAuGpFDbjMVndqlpRRpkXj96Oc
+         WKt7D3rLJoLBM1gAnImST4ooHgI8HO777QpWQuRvuj2eM0xZIuHFTZIpLPtUR7/8XF1l
+         qy0EqLZhvw41+A0ivRSwa63JtRERmJu65QU9WL9PP4Mu48gLqkquZbFW4rjSic1LIcpc
+         iQVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796053676; x=1796658476;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yY5rv5ul8Jf5ZDqod2xoYaRMYqI8gktp/aN6XbLvGrQ=;
-        b=E20uvX1OQ2QLIajfyjgl+6xb2ZM1j71Az4vxgvAfvRpcxoHul09dCalecXgENF781v
-         ZO9io1Ks9rfofyG5KUBAk3gsUuNHynAlBkfdIgqluUj380PQKKG8LzljR2vG9YWHtf0F
-         YVOx2vzEYJKHDnMLtStRuf27JtkkGT2Y4rAECbHqRJVZPXWl6NpX6A530G1wgNSH9AWN
-         Z0EtNOA6h4YCw880MZEfvGUWZuFC4ClgYHHXxc5JIk78/6CX+CxH7G3M4BrJbMcJqgQt
-         zjGM9ufO68kgbd4Owl4zgvXXya3C8wEe5IG4W4+te5mN5EzR5v3ppCVdiA0u+J28wAsV
-         0yBA==
-X-Forwarded-Encrypted: i=1; AL+hErFBtkYoCpmOpmBiHUDGllebHz24ZUfFqj4hnykn663Vm4Zbt2Cz/3wKUMl8XAqJjKf/bb1jTr23+WtP@vger.kernel.org
-X-Gm-Message-State: APuU4Z8UiA5NiiHSjJC/zkfttHYQQpryeaGKANdm7mN8qzUFSh+OrJH2
-	5oneM9kspjABLNRBNyTc+wDa6HHgeYzTl1LH/miDTZiUeisxzr6VLhKTg4fXfi5CZmv2oaEG1Yw
-	wZfrAXB+v+5LwlD/gl34L40xkNCQQwkByQNQ4zgfBgA==
-X-Gm-Gg: AZFdTZedSz4TLh05W65JOl35RQzlvgNfqnQVZDA2HYDl5TQKsKfquIY/RyhKWraBnuH
-	m9MCt41Ol0pVrBBamrWuTRzf9Eq6OYGtqR4KoLqlK+nQNDy7F8rGDvutjLQYRflvBPLMZyUL88t
-	ybOruWcOYrldkoMjpxlBWc/BEok/RHy++2uCrwvQ7EGWZ1vyJeMR9MEOhOfN8TesDokB7QkBuV3
-	GG/MxLMOqps2cQ6hNAybxvszKp3gwSrzBi3uQjgVoyvDB39Ehoj/jU3xt+NaqCUYIMZSL/HkTY8
-	DRNePbyvnJJHCOkUfQpEH0oRQvPYxBAHjs0cGEWqQn4RVnnPoex8qecRoEobQIkDiqj4EzEasa6
-	5gZVD3ki2mBOkOneKkB/GPWHtMLjVrLj1VHkUUiw7AyfAImklyHUx09KXjRm4clki8DPI3WCGSN
-	/zh+ZTngunAvKGAQRnuRvHYw9/abKVujCMmJU0J9nTtAaLp5cC+LEom1QGgMwr
-X-Received: by 2002:a05:6870:32ce:b0:4ad:6718:e6ed with SMTP id
- 586e51a60fabf-4bc829917d1mr31624295fac.16.1796053675841; Mon, 30 Nov 2026
- 07:47:55 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796053838; x=1796658638;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9/0usujd1L8twvC3tSGPaDb9G5UiB+ym6Em1x6Hm75I=;
+        b=maAwi+de7p3A1gc2YUFi+PbXOmsxRk9x7JTJHHzViZWXhlRE4L0yabdOap5B5tcA9L
+         uzKKHltoPyv/CjwdA2BVHKHZxY/SED1s3CcJ8Cc5ANyh1V0VVWOJ0rk1E3CNK4NydaHp
+         p8TtcS4maaomGbCCpakRMst02G04+R6QWT7yf9YcrpcUJH5RCat4cVb6zp8+0t9YOSey
+         1rXDfIXqco9JQzBJbrTHBFySPuRPpeCnGN1JEi9BNhgiyqbaUDAeJqWPTrliwwife5lz
+         wiWTAb7PeZvcqQ68+6gQt5T5lSzYjCNlQGQcX8a8ZZNYSl9zrTX2BsT+zp0XhLaxihS6
+         lkVQ==
+X-Forwarded-Encrypted: i=1; AL+hErE1L61w+90/0+CeHMunXfXg4PjzteM9XgLF+4Q1JzDfiL59n0fvMRg1HmXQtjK+B99TtyDl1D8wAuBQ@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7wCFhICMIbYpN0/TjckdJKdPrZbfHoxgeucjAZ5uziVlajdGH
+	/3+trFSVTInxzjKC/1+uQMv29lg19HE5y601Px+6eHAfAkx/dUTp4XcFnoZIqu99gcUvCN4NlmO
+	++UOt8a2yny+sXgRIrbhYCupxM4Us0k3CXaEFg8IWxW+eojyVJDvDsgdLpDzjqROkklmJW4bcYx
+	styH9BJldgKW/cfauM/yAKY+zb2inUhvjCise4gAo=
+X-Gm-Gg: AZFdTZcsbQwYhLpTKRTKP9A8cwamcqRK9M2W6laBP3o+HAWrLI6WB8WXhUx0bOYkP/+
+	OuO6tFYExB9kKc1wNJ/q+ugwdajYUzflAoDuZiDMsRH8W5LlHtHOYyvM8no7e/NwI0I7W8QWEYv
+	UBHah2Xko/Z0kQ61kPMQdJsc5mFGsuk1SrhlYSelSCVroS86Bk6wqh0kEpGA==
+X-Received: by 2002:a17:90b:5543:b0:3ac:6fcf:81a2 with SMTP id 98e67ed59e1d1-3b41cb33a0dmr30929219a91.57.1796053837535;
+        Mon, 30 Nov 2026 07:50:37 -0800 (PST)
+X-Received: by 2002:a17:90b:5543:b0:3ac:6fcf:81a2 with SMTP id
+ 98e67ed59e1d1-3b41cb33a0dmr30929184a91.57.1796053836940; Mon, 30 Nov 2026
+ 07:50:36 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,75 +127,213 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
- <20261029-media-starvis2-v7-3-b33a1332fdfc@raspberrypi.com> <20261130024638.GD4286@killaraus.ideasonboard.com>
-In-Reply-To: <20261130024638.GD4286@killaraus.ideasonboard.com>
-From: Dave Stevenson <dave.stevenson@raspberrypi.com>
-Date: Mon, 30 Nov 2026 15:47:39 +0000
-X-Gm-Features: Aa3M54pz6mV5dRA8E_nIXf0tWpDGAZkxe8Y095FASPYbNtN75RwJNF3L8KZYesY
-Message-ID: <CAPY8ntAED+U0R4pJ-QEV7XpvTEQrQe46wfXWXk=jE1=Eu_0SVQ@mail.gmail.com>
-Subject: Re: [PATCH v7 03/18] media: sony-starvis2: Always program the sensor
- in window mode
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, Jai Luthra <jai.luthra@ideasonboard.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Alexander Shiyan <eagle.alexander923@gmail.com>, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261119175002.458988-1-arthur@aheymans.xyz> <20261119175002.458988-10-arthur@aheymans.xyz>
+In-Reply-To: <20261119175002.458988-10-arthur@aheymans.xyz>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 16:50:25 +0100
+X-Gm-Features: Aa3M54qWNSZYmejbC4qosuWxYpfnZPHcyDoECcnczN4llW_5i7IJLVAU-5Umd24
+Message-ID: <CAPx+jO9JCOSEMpzz6KXzoSB2AHSNVZytw=ZmrPdVEWw2KUkjag@mail.gmail.com>
+Subject: Re: [PATCH wireless-next 09/10] wifi: cw1200: add XR819 SDIO support
+To: Arthur Heymans <arthur@aheymans.xyz>
+Cc: linux-wireless@vger.kernel.org, Johannes Berg <johannes@sipsolutions.net>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+        Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org,
+        Solomon Peachy <pizza@shaftnet.org>, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2MiBTYWx0ZWRfXwR5Zc5nComnR
+ +7dDpWno/X40RrWS1RmJzWvPhYXdTKhB6LckP1wgfW1wb4tzTXXCKL2gm7g3NR4q06tJcvmy8OF
+ SiwRd5Q/ig16j5w3I9NkPu2a8cCLrkk=
+X-Authority-Analysis: v=2.4 cv=BZ1NQbt2 c=1 sm=1 tr=0 ts=6b0d9b4e cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_K5XuSEh1TEqbUxoQ0s3:22 a=uilk29dTAAAA:8 a=6h8Mv9ZG8mqaBXYGpqsA:9
+ a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22 a=tNe2SI_PI4W87SiTwJ7E:22
+X-Proofpoint-ORIG-GUID: iJ8f7yoGmzeL4sr0D5xGmmRdFOhm4X5O
+X-Proofpoint-GUID: iJ8f7yoGmzeL4sr0D5xGmmRdFOhm4X5O
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2MiBTYWx0ZWRfXxKk4Npu8tfx1
+ 6UlEjeITQPqx3HSIjGtEi/l58pPdu6eRn1FtfilBT/XuVTl8lSQdneHF9LSPqRUOML9oZs7AlY/
+ rfi9G6+KpP0Fyh/qbzCnLKdFpGLWwQGPDSZfhWUfM+/GkkvPXFQ+Ef+cqfN+czdRF3UOzk2eYn5
+ QN1pazL5kExbW2ABvUxx/ulwWvSJlAcc8bu1BiBHsDwxud3l3uAe/phG5tBpqZKXpp2HJ6cULKJ
+ UdD+f087Ql8+iMin1X997OpuZPzcln786Pt/43ZWKfdEyMr6olR5DWXMuP5vcNKuviF29t0QhTn
+ aEvuCtUL3lvuQlaeCKWi0P0yKe1Y+rBNuy9MRrTt2QaSsNTawk1jPFOMIqWql5vHs76lA8QSINP
+ HPRHWPAnO5pCM/YXwzfdAfGxpcV8nYsVW501eQYebT1Mic/Vq5fISkU6SaZloGcpRoc2mkukfpl
+ WcLeWmifKesI+RdzH7w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 suspectscore=0 phishscore=0 bulkscore=0
+ malwarescore=0 impostorscore=0 clxscore=1015 spamscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300062
 
-Hi Laurent
-
-On Mon, 30 Nov 2026 at 02:46, Laurent Pinchart
-<laurent.pinchart@ideasonboard.com> wrote:
+On Thu, Nov 19, 2026 at 6:50=E2=80=AFPM Arthur Heymans <arthur@aheymans.xyz=
+> wrote:
 >
-> On Thu, Oct 29, 2026 at 02:18:24PM +0000, Dave Stevenson wrote:
-> > If the requested region matched the defined active area then
-> > the driver switched to all-pixel mode. This left the possibility
-> > that the active area was incorrect and not reading out the area
-> > expected.
+> Match SDIO ID 0020:2281 and use the XR819 download path. Reset the
+> card on probe: disabling the function leaves the host interface in
+> queue mode, and a second firmware download fails without the reset.
 >
-> That would be a bug in the driver that should be fixed, wouldn't it ?
-
-If you can find documentation from Sony for all these sensors that
-says exactly which pixels their "All-pixel" mode reads out, then
-you're a better man than me.
-It was partly self-preservation having got it wrong for imx675 at one
-point resulting in weird images, and not wanting to go down the same
-path with the others.
-
-> > Switch to always requesting window mode to avoid this potential
-> > mismatch.
+> Use the board MAC address and GPIO interrupt when provided. Otherwise
+> use the SDIO interrupt.
 >
-> This simplifies the code and (hopefully) has no negative side effect, so
-> no objection.
-
-No negative side effects that I've found documentation for.
-
-  Dave
-
-> > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
-> > ---
-> >  drivers/media/i2c/sony-starvis2.c | 4 +---
-> >  1 file changed, 1 insertion(+), 3 deletions(-)
-> >
-> > diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
-> > index 134fececac5c..31aa1ec6ba40 100644
-> > --- a/drivers/media/i2c/sony-starvis2.c
-> > +++ b/drivers/media/i2c/sony-starvis2.c
-> > @@ -923,9 +923,7 @@ static int starvis2_program_window(struct starvis2 *starvis2,
-> >       int ret = 0;
-> >
-> >       cci_write(starvis2->cci, STARVIS2_REG_ADDMODE, 0x00, &ret);
-> > -     cci_write(starvis2->cci, STARVIS2_REG_WINMODE,
-> > -               v4l2_rect_equal(crop, &imx678_active_area) ? 0x00 : 0x04,
-> > -               &ret);
-> > +     cci_write(starvis2->cci, STARVIS2_REG_WINMODE, 0x04, &ret);
-> >       cci_write(starvis2->cci, STARVIS2_REG_PIX_HST,
-> >                 crop->left - imx678_active_area.left, &ret);
-> >       cci_write(starvis2->cci, STARVIS2_REG_PIX_HWIDTH, crop->width, &ret);
+> Prepared with OpenAI Codex.
 >
+> Signed-off-by: Arthur Heymans <arthur@aheymans.xyz>
+
+[...]
+
+>  /* Probe Function to be called by SDIO stack when device is discovered *=
+/
+>  static int cw1200_sdio_probe(struct sdio_func *func,
+>                              const struct sdio_device_id *id)
+>  {
+>         struct hwbus_priv *self;
+> +       int irq;
+>         int status;
+>
+>         pr_info("cw1200_wlan_sdio: Probe called\n");
+> @@ -324,30 +359,75 @@ static int cw1200_sdio_probe(struct sdio_func *func=
+,
+>
+>         func->card->quirks |=3D MMC_QUIRK_LENIENT_FN0;
+>
+> -       self->pdata =3D global_plat_data; /* FIXME */
+> +       self->pdata_storage =3D *global_plat_data;
+> +       self->pdata =3D &self->pdata_storage;
+> +       self->is_xr819 =3D id->device =3D=3D SDIO_DEVICE_ID_STE_XR819;
+
+Please fix the global_plat_data first, in a separate patch preceding
+$subject patch.
+
+> +       if (self->is_xr819) {
+> +               func->card->quirks |=3D MMC_QUIRK_BROKEN_BYTE_MODE_512;
+> +               self->pdata_storage.ref_clk =3D 24000;
+> +               self->pdata_storage.have_5ghz =3D false;
+> +               self->pdata_storage.sdd_file =3D "xr819/sdd_xr819.bin";
+> +
+> +               if (of_property_present(func->dev.of_node, "interrupts") =
+||
+> +                   of_property_present(func->dev.of_node, "interrupts-ex=
+tended")) {
+> +                       irq =3D of_irq_get(func->dev.of_node, 0);
+> +                       if (irq <=3D 0) {
+> +                               status =3D dev_err_probe(&func->dev, irq =
+?: -EINVAL,
+> +                                                      "cannot map GPIO i=
+nterrupt\n");
+> +                               goto free_self;
+> +                       }
+> +                       self->pdata_storage.irq =3D irq;
+> +               }
+> +
+> +               status =3D of_get_mac_address(func->dev.of_node, self->ma=
+caddr);
+> +               if (status =3D=3D -EPROBE_DEFER)
+> +                       goto free_self;
+> +               if (!status)
+> +                       self->pdata_storage.macaddr =3D self->macaddr;
+> +       }
+>         self->func =3D func;
+> +       if (self->is_xr819) {
+> +               /* Disabling the function leaves the HIF in queue mode. R=
+eset
+> +                * the single-function XR819 before starting another down=
+load.
+> +                */
+> +               sdio_claim_host(func);
+> +               status =3D mmc_hw_reset(func->card);
+> +               sdio_release_host(func);
+> +               if (status)
+> +                       goto free_self;
+> +       }
+>         sdio_set_drvdata(func, self);
+>         sdio_claim_host(func);
+> -       sdio_enable_func(func);
+> +       status =3D sdio_enable_func(func);
+
+This deserves a separate patch preceding $subject patch.
+
+>         sdio_release_host(func);
+> +       if (status)
+> +               goto clear_drvdata;
+>
+> -       status =3D cw1200_sdio_irq_subscribe(self);
+> -
+> -       status =3D cw1200_core_probe(&cw1200_sdio_hwbus_ops,
+> -                                  self, &func->dev, &self->core,
+> -                                  self->pdata->ref_clk,
+> -                                  self->pdata->macaddr,
+> -                                  self->pdata->sdd_file,
+> -                                  self->pdata->have_5ghz);
+> -       if (status) {
+> -               cw1200_sdio_irq_unsubscribe(self);
+> +       if (self->is_xr819) {
+>                 sdio_claim_host(func);
+> -               sdio_disable_func(func);
+> +               status =3D sdio_set_block_size(func, SDIO_BLOCK_SIZE);
+>                 sdio_release_host(func);
+> -               sdio_set_drvdata(func, NULL);
+> -               kfree(self);
+> +               if (status)
+> +                       goto disable_func;
+>         }
+>
+> +       status =3D cw1200_sdio_irq_subscribe(self);
+> +       if (status)
+> +               goto disable_func;
+> +
+> +       status =3D cw1200_sdio_core_probe(self, func);
+> +       if (!status)
+> +               return 0;
+> +
+> +       cw1200_sdio_irq_unsubscribe(self);
+> +disable_func:
+> +       sdio_claim_host(func);
+> +       sdio_disable_func(func);
+> +       sdio_release_host(func);
+> +clear_drvdata:
+> +       sdio_set_drvdata(func, NULL);
+> +free_self:
+> +       kfree(self);
+>         return status;
+>  }
+>
+> @@ -408,11 +488,12 @@ static struct sdio_driver sdio_driver =3D {
+>         .id_table       =3D cw1200_sdio_ids,
+>         .probe          =3D cw1200_sdio_probe,
+>         .remove         =3D cw1200_sdio_disconnect,
+> -#ifdef CONFIG_PM
+>         .drv =3D {
+> +#ifdef CONFIG_PM
+>                 .pm =3D &cw1200_pm_ops,
+> -       }
+>  #endif
+> +               .of_match_table =3D cw1200_sdio_of_match,
+> +       },
+>  };
+>
+>  /* Init Module function -> Called by insmod */
+> diff --git a/include/linux/mmc/sdio_ids.h b/include/linux/mmc/sdio_ids.h
+> index dfffda3d8002..35789be747a5 100644
+> --- a/include/linux/mmc/sdio_ids.h
+> +++ b/include/linux/mmc/sdio_ids.h
+> @@ -27,6 +27,7 @@
+>
+>  #define SDIO_VENDOR_ID_STE                     0x0020
+>  #define SDIO_DEVICE_ID_STE_CW1200              0x2280
+> +#define SDIO_DEVICE_ID_STE_XR819               0x2281
+>
+>  #define SDIO_VENDOR_ID_INTEL                   0x0089
+>  #define SDIO_DEVICE_ID_INTEL_IWMC3200WIMAX     0x1402
 > --
-> Regards,
+> 2.56.0
 >
-> Laurent Pinchart
+
+Other than the minor things above this looks good to me!
+
+Kind regards
+Uffe
