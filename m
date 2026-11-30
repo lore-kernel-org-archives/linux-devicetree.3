@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.77.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.77.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043110;
-	b=VYweXXNgEEV4NipcxuwXr6dMh2gHbKbtt06DJ9oBJ75WtQupdc9l1qbC2FkX1BTMnRbI
-	 mIsnmVyhOh11ZDw9YOmCYP+HVS5ObuuoyvEwg8+FTXIig4qYP0wE+UNVGrDWgmfyI3NqM
-	 c+ysEbasEIWCWv0NB4fuR8IMRB0rYYuV13/QXCCNX/uE4IykxKTfe77v1OVwxqb1tgr/d
-	 WGFZpeaf/tmoTgcTIJIjdjJcrj8cO5RHbhDmzWdMtReJDRwRwcYrxwDMqeKMwVNcTycyg
-	 P9qYh/KL1GTqH4GqghBcn8ESOXKfol3CxOeAOxcZNXGTtZBoux0jk5ihLImyvnNbYuA==
+	t=1796043106;
+	b=sEdO7wSZQs4lQN9m67w9IZIFAIh1cTsA3nWCtmgwmzdahZCUlEZXx2fjTzI7pbomRjEF
+	 kr4l39lRbXcgpOdOcxRtFTvxeHKwFHP3rCzh174cM9L1WAlTZbOeQ1C3azVgqKgtAy5og
+	 JM0HvxG4q01qP8hn0oHj7YrrIFLVXXN7BxS4ib7n6Mf9ZkkZn8eq1kvL5AXLhMl0i7rbz
+	 isNqs6ELMqAMK2daHeAkAjMlJ/pWo29mLLAhec0862G+zXWB9i54UZeXmxYoHZ6OQHkPb
+	 aNMT+EuXLQPN+BU+uRXUh+x6YuHnN6peYREgqImXy4xc/H/vYKIHZnhda3aQTkmxaRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043106;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-Amp-Result:X-Amp-File-Uploaded:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=V7sBKStH5eIkho9bwZPdOYqGv6J0KNP4Tt/jEjSd40c=;
-	b=TefO9FrOBZZLntNEpzq7BGemQEWeIZqNovJj6rmNA9UF/lCHQW7ZRR2wxKOotfKiMYx9
-	 TTRJ1bn0VEBDCxmAEX9dTxf09i6ysZc95U3a8ucwT9Z43A81gboT//n2S4CRg/dw06oC/
-	 U0llsanDjCSfIJHWmaLAuor1EU6+9VVguJ8wHXEO0dgLh4l5nD6d51K/JyhxoX+8R3s37
-	 HXv8bU50lZKHLUMMSLGfcSGGsurA6fpEiWrJ8Dy5gazhIJNIx+2WJT2Th///I1MFGELau
-	 fY+yo3HYqrcbGF03smo/1aT30npUCLCgamT7+v/XZhT08Mkb8uEzo76p3V8WaSSI4nw==
+	bh=lz76Omp9GU5Tj7KjvnysHnZJJEq8eBMyRc33u3DOIZY=;
+	b=Rd3x73lfJfOvcIKWen3aVK3CsOslkwzEmYlJU/p8QaS+OpdLWs7Chp9ylzma9J28lnQB
+	 gJHr2ALh889BD+Ls88uc550/d/Agij84NSK66afK4MqfUuSko0aqCurNknUol566eIukp
+	 to3RLgBUYhqoVU54ZBdBN755OXHrJ5WsQlLDvpEr3ilhbKuMUJIhk5cwasZ/a5oU1AaRT
+	 0Xf0agtRoR8gpU+VHyU5YuSNtFPDuHby/HdETjhjIdX++SkzNRazg5LO9vf+8jKieY3UN
+	 jO3dwbncC3DLEnETXPiNsx8IlRhdtVd4EL3vhUE8+vCf+udyyp9d0mGFxuaCwD331Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mobileye.com;
 	spf=pass smtp.mailfrom=mobileye.com;
-	arc=none smtp.remote-ip=207.54.77.171
-Received: from esa4.hc555-34.eu.iphmx.com (esa4.hc555-34.eu.iphmx.com [207.54.77.171])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B55060A2604;
-	Mon, 30 Nov 2026 12:51:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B55060A2604
+	arc=none smtp.remote-ip=207.54.77.50
+Received: from esa3.hc555-34.eu.iphmx.com (esa3.hc555-34.eu.iphmx.com [207.54.77.50])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44729606A335;
+	Mon, 30 Nov 2026 12:51:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44729606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mobileye.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mobileye.com
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
   d=mobileye.com; i=@mobileye.com; q=dns/txt; s=MoEyIP;
-  t=1796043110; x=1827579110;
+  t=1796043105; x=1827579105;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=KeMuRCemdc9yyFs7EddcUA1FAz8/3HYJEujTJJXsJ3k=;
-  b=ZW0uye7J5ZYh9sY+xcF1oUoA0RrQybHnGUECQGpofZE24M8Y9TpMqBrP
-   rzJYxzWibyzaKkdlecd1GRcrvX3w3f9u1BAeRAmgEciaF4Ab7l5/OK/o2
-   qsbwj27cgHlDFP7+0PCtaQ+Zu6VzCUDw38AjQB956ha+Hop4QvlxavTsf
-   yKZrmzDvRPQgAd+KUMLjKCjNByHlKF8GSg2XEMj+m2kVdvmS26U1FazGL
-   sNyePXmrB4HWr5VGzD5rjnM3eT5lc/tsyyW2HaiLY+Rogp8x8FrkZdjoQ
-   VBY/ijJ1mGXQINX76ZgXsUxX5lFJR7C35QEXZiFNh1TZt+j3Wsb+v/cHO
-   A==;
-X-CSE-ConnectionGUID: n75nbirkS6mcPF6Lr2/opg==
-X-CSE-MsgGUID: 2iODAUNESj63wJpdpSdaMQ==
+  bh=/zcdcyXGEZ4UTJ77qZO6FchplSdWNDymLmZvjvd2RZI=;
+  b=Bo33nB599J3+v7PTreKPMCwYMVluBeooMAKmScLtNVVZeylcvzmljNyc
+   qwTb4S4dzZoHj2IDNM8tAu649S1oM5KZk7mnWOl+XCnhK/IIkaBcQRNMZ
+   VHGHq+MwiNPZK3nccNvf54Pac6hhDdYn1WGKQA3GCOaaO+KCCxfCT1z/2
+   2Wwo+XrjWkvzBOtvI0wFSOFBoGsnmmCQnSEP8wnmgeRx9iuFyg3D132T3
+   h8ewzmzhLWcOcQGgPU+aaMFQLXzogxnNHIrob2iR9M0dNO5RCwhdXLLph
+   nM+iLnykKr4vn2rbB7RU6OJEZ9QeB7K9xsvt7iduA1PETyIHe55f5IiSU
+   w==;
+X-CSE-ConnectionGUID: aNG6HT6VS+i8gCwUktftPg==
+X-CSE-MsgGUID: F4gkSDLSRquuFLM5GIjMtw==
 X-Amp-Result: SKIPPED(no attachment in message)
 X-Amp-File-Uploaded: False
-Received: from unknown (HELO ces02_data.me-corp.lan) ([146.255.191.134])
-  by esa4.hc555-34.eu.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 14:51:39 +0200
-X-CSE-ConnectionGUID: sIDP3fKGSYOZWx03rm/1pw==
-X-CSE-MsgGUID: RFnAV0LeSMKsEZw1t9e9LA==
-Received: from unknown (HELO epgd071.me-corp.lan) ([10.154.54.3])
-  by ces02_data.me-corp.lan with SMTP; 30 Nov 2026 15:00:07 +0200
-Received: by epgd071.me-corp.lan (sSMTP sendmail emulation); Mon, 30 Nov 2026 14:51:37 +0200
+Received: from unknown (HELO ces01_data.me-corp.lan) ([146.255.191.134])
+  by esa3.hc555-34.eu.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 14:51:33 +0200
+X-CSE-ConnectionGUID: ExDpAV+9TYO4USJprKaXXQ==
+X-CSE-MsgGUID: HM0tQ8LyQouB9Ff52Zf8BQ==
+Received: from unknown (HELO epgd071.me-corp.lan) ([10.154.54.2])
+  by ces01_data.me-corp.lan with SMTP; 30 Nov 2026 15:00:07 +0200
+Received: by epgd071.me-corp.lan (sSMTP sendmail emulation); Mon, 30 Nov 2026 14:51:32 +0200
 From: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-Date: Mon, 30 Nov 2026 14:51:14 +0200
-Subject: [PATCH 6/6] MIPS: eyeq6_defconfig: Enable Arteris FlexNoC PMU
+Date: Mon, 30 Nov 2026 14:51:09 +0200
+Subject: [PATCH 1/6] dt-bindings: vendor-prefixes: Add arteris
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,7 +67,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-flexnoc-pmu-v1-6-76c1ecf6f188@mobileye.com>
+Message-Id: <20261130-flexnoc-pmu-v1-1-76c1ecf6f188@mobileye.com>
 References: <20261130-flexnoc-pmu-v1-0-76c1ecf6f188@mobileye.com>
 In-Reply-To: <20261130-flexnoc-pmu-v1-0-76c1ecf6f188@mobileye.com>
 To: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
@@ -85,34 +85,26 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
  Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
 X-Mailer: b4 0.16.0
 
-Enable CONFIG_PERF_EVENTS and build CONFIG_ARTERIS_FLEXNOC_PMU as a
-module for EyeQ6 platforms.
+Add a vendor prefix entry for Arteris, Inc. (https://www.arteris.com/).
 
 Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
 ---
- arch/mips/configs/eyeq6_defconfig | 2 ++
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/arch/mips/configs/eyeq6_defconfig b/arch/mips/configs/eyeq6_defconfig
-index 0a00a201937b..a3beb0b19806 100644
---- a/arch/mips/configs/eyeq6_defconfig
-+++ b/arch/mips/configs/eyeq6_defconfig
-@@ -19,6 +19,7 @@ CONFIG_USER_NS=y
- CONFIG_SCHED_AUTOGROUP=y
- CONFIG_BLK_DEV_INITRD=y
- CONFIG_EXPERT=y
-+CONFIG_PERF_EVENTS=y
- CONFIG_EYEQ=y
- CONFIG_MACH_EYEQ6H=y
- CONFIG_MIPS_CPS=y
-@@ -86,6 +87,7 @@ CONFIG_MMC_SDHCI_PLTFM=y
- CONFIG_MMC_SDHCI_CADENCE=y
- # CONFIG_IOMMU_SUPPORT is not set
- CONFIG_RESET_CONTROLLER=y
-+CONFIG_ARTERIS_FLEXNOC_PMU=m
- # CONFIG_NVMEM is not set
- CONFIG_EXT4_FS=y
- CONFIG_EXT4_FS_POSIX_ACL=y
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index ba2002969373..70ec986b1aee 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -180,6 +180,8 @@ patternProperties:
+     description: ArmSoM Technology Co., Ltd.
+   "^arrow,.*":
+     description: Arrow Electronics
++  "^arteris,.*":
++    description: Arteris, Inc.
+   "^artesyn,.*":
+     description: Artesyn Embedded Technologies Inc.
+   "^asahi-kasei,.*":
 
 -- 
 2.43.0
