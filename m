@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796073706;
-	b=zD1/qxT7K7eyagvieST+BtcsAkk8SH88O7L/lf6o4y7K4wJtBH+7gW8vpdXcQNtShITW
-	 xVGVtsxzWC80T1FLhKYsjW70eLgZ14fDHgL1lqejbepgF0siFqC6KoudvTc2F90rwY8gS
-	 ximO8dl4Lid1Vqm5IExCUd2worFITKJlu34ZONOIViGG8TdS3Yw4wgY4MypphJL4pfdg+
-	 TlofZI45iYVztFo+nIDmy6PpljwZkx5FR29UNLOkqf40RKzDMQz2qpKZliWMJOzhY6XlE
-	 27ezo/c51fgPTbLmrMP2lQcPGt+qitxBg+CRSeI+pDh2NaMP6FvvYtjqPMAZR2WtQsg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796073706;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yFjM1dQcwQ53NyauMoKMf1mlblsYvxGhhiem9XBAiLc=;
-	b=XypcGZDy1/hREXiIGW5topzrcVMoVDY/n03zwz0TUcJu/O9cwgeJZUPMuYPuhrQPs49W
-	 Tj/By9cI6ixXOSsOue2mpcHfbeIlLn7lwsDzTubmSSbwW2JAEpbptUWtCnT8u2l8d78vd
-	 SwPcdlFqi/RQgXH1ekRNw/h0LHbr3oKNS9g5U6xZZJc6fOtzmeNXJt7ItTTJ2w9zb3BSR
-	 qJqANvbCTsfEC7bh0Ilj9hf1N6PqSQqfpojgJFT+Kdz2RUo168/saBKPN81J+YlMny3az
-	 W+a1zAtvpK0p7Bw+0qXhRJiiwHRlTNLzgnn36o0CK6KmPhH1AdHPH/Lb4QJE58h6MzQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lpULZsIu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796073773;
+	b=TlLddd9FeB+xTa9maeYYJhNtOvmfspNsWb7olBh9qh+qOOm9g9XmLQoLTdntLeDGlHTw
+	 x3tXXWZ67MbkHUgm6+ZQEtMFils3E5bhnpOCJN25JP34I2oS2Txkc8/g0t8v6B8GAtLbQ
+	 z+lO5De8SPE7cNiPlh7RSPwbPQDfA7R/4xPlwY1AlDp6tUm0lScT75aq2rVqdbf7uWxfb
+	 2TuVIv87fopSjueXKmdBnzAVAmWbFrfHN5A4qLMcb826QOSK/ZRUd92SV6X5wynAZkEcx
+	 2e9nWwxcw5qnWMPL5MTESWlbHUY849EFmn1idXpo9N/cBrD4PB0xvhM8SU1HAGT7Yfw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796073773;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ZmCb7Upyr7UH7m+3CbWv5DXp8JhEgiHxwgAmtcP/AQI=;
+	b=K6/phV8FBb7qdEdPnQmv/iGgd+CAkLj+/fACP4W5iS/rS0eXeF/d3/LY3GCCTtQ3op3E
+	 fRe3KXvRlrhpvVm8eccN/LHQoETmWYeStnnLOuGMQis4lXExAkaywhaMa+6OF6HJhDJxk
+	 GzRYcRUGdntlEcYBL27f3Mdjj9rmCQdBxghVWEBfUBxAzAATZvv/4QD4mvjbuUZJZhSNx
+	 ybl9/Pp5q4KptPiwBZQNOMLL4VE7L7WNa6R98JqVue487hxBrPBnTQo4bdVgr0ML+wdDM
+	 Ar5q80PT1VmCBTRXP2tPnrOGMWwybKOZvLsT4aNQuedlyS9WANrI+7vih9Fz2i3XjWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MfQOxwfc;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43EFC606A31A;
-	Mon, 30 Nov 2026 21:21:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E74DE606A325
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 21:22:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lpULZsIu
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796073705;
-	b=vhhMI/Ci4JIJp2xVeIsJPcX3Dmo2gB8aknbYt1g3TWrDdOftyT9BvdflBZ5mCoAIg2WE
-	 HG54isAx+XA5W8IZEqLJyH3MIl2HWKp+495jpw9eHlMlUzIShvbPxu9aSk+51PIyWfT2v
-	 R+bhUHbwy2kqDGRNGII/uAcuZggQeTgHISTDAg34eKJYuuF4QvvA0Pbv1OlES7kAFHf1O
-	 1GBzGcW6LepKuwTYZbHqoPznmEGxFy32MQwXTbkEK0wi3zz/lcwNS97W7/aqZWoQIbA0H
-	 vx0179MK9EBL3ciCN1HNB+HDlXCyMTnkwb4rb0GNcEq0/EcCz0Hi6rVCnLLoZ7qUbZA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796073705;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yFjM1dQcwQ53NyauMoKMf1mlblsYvxGhhiem9XBAiLc=;
-	b=WVkb7G8+qae36LOiw0UI0SYI2k8WGwy+6ab/kQr/Zt0DtN48VRFvgyw53Aloq+KqPp5G
-	 r8ychCP19r/MBtXn0feOG4HpGTXerQF5k8i7TLJztiI1m97/kcHNtFZGv8P0NbLqde1+4
-	 XKMgfX2il1GZGSY1ctJy2hQZ8H8Uxv5tDXZbY75mdH8wifExXTeZd4kq8fcEAySxRG/hr
-	 xZPwyGSxrohpazRDLqnZpXhwklVpIoSbG2hZPFAzIOHx18jGjhiAurT/lM+mvCmCdA6py
-	 jpfq1lgey1Bykxl+yhM5bvVQYHIHTcAbXPj5/+T+MaXS/CK6LM/+F9N1Wu3J4n3667A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1C3DF1F00897;
-	Mon, 30 Nov 2026 21:21:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MfQOxwfc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71E7F1F0092C
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 21:22:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796073705;
-	bh=yFjM1dQcwQ53NyauMoKMf1mlblsYvxGhhiem9XBAiLc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=lpULZsIuHNfenQ6Z1XhzymemlchbHP0rx8ugCmhzH/el52qKAMg/5Kw/Pn+aZRex3
-	 DzcOmT5VEn14wogNltc82SyhuL0CauNP23ULgXtNzbg9gCMw2Mpv+Iwk85Rwo+nOQk
-	 L5eOPwYEYxn3vt5jR/4ilD31P4inMrM5NLnuxShIDMgSU+0nTtr3+Fh7BAccBJgj7+
-	 1yl71tDipDmp1PeX/afHeCn30Twott/nqkTZz0FiJfEeuIWq4uZHnzZfD95fKYjuVA
-	 VU7yvKVpZZ4Gn4+Lo9SOamcZWZqBHvNi90UTe1zSeqRjctuFmlMfARokr2lTZ08KOX
-	 5ZI8EUIMgAgrg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 753DC4E9F6;
-	Mon, 30 Nov 2026 21:21:42 +0000 (UTC)
-From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Tue, 01 Dec 2026 05:21:35 +0800
-Subject: [PATCH] riscv: dts: sophgo: sophgo-srd3-10: Increase PHY reset
- deassert delay
+	s=k20260515; t=1796073772;
+	bh=ZmCb7Upyr7UH7m+3CbWv5DXp8JhEgiHxwgAmtcP/AQI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=MfQOxwfcZo3Wm5bVB/lYVOyF09dN9LQWw5kLh+vmmH1yms0SlTJBXlU/6/zKaeQ6b
+	 nqtdaU01q8J0HLT7rPt0jUW/q7H97bHlbpD12OnZy4CX2B82toIpSezG58yzCsneEk
+	 Qizo2ZD9EfTQo09zlw509gB3jckfZ65rMGvotb6Gj7msVGcrvuA/sK6n0JzsUZ/ECe
+	 z5+uAaiNuuWix3WJmSGAsg0r0b07DZX0/vRIZXu7K7H3Fxr2PeVa1C5H2T/LKKR40O
+	 jcl9mZqGguF1kFc1t8LDlcHhHEwnT+63tSRolkFZtJlEsoO/6SMr3YmGtzVcbSSSFw
+	 wMLDERZIlOJog==
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5bfbc67991cso7746399e87.0
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 13:22:52 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHF07BNR8EIIlA7v/jgKzeKHmbZ4Un7j2TZXIY/y+ypJUJaTsKDkgFVPHmqzQYHXRLLjd7gaBGQ6kqg@vger.kernel.org
+X-Gm-Message-State: APuU4Z8EffLGGKgax22cpHewmtEzW/14ztPUApIcHa5d5ub4t12GPMcY
+	kLMIwT+Tmu4EDAXVjtFqh+R06mVcWyQqv+IruKaB3jrsTSMcrSJprHdnM8gly8McDGDUjjgP+OE
+	njSfD56e/RGMtktQbyjnaqn0rJbUDteg=
+X-Received: by 2002:a05:6512:2312:b0:5c1:4fda:a97a with SMTP id
+ 2adb3069b0e04-5c1bc7cf9d7mr9614344e87.24.1796073771217; Mon, 30 Nov 2026
+ 13:22:51 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,76 +59,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-srd3-10-phy-reset-v1-1-8ed7d97ee80c@iscas.ac.cn>
-X-B4-Tracking: v=1; b=H4sIAN7oDWsC/x3MPQqAMAxA4atIZgNtxd+riENto2ZRSUQU8e4Wx
- 2947wElYVLosgeETlbe1gSbZxAWv86EHJPBGVdZZyyqxAKtwX25UUjpwNKPIdSNa2NbQup2oYm
- v/9kP7/sBvXpb/GMAAAA=
-X-Change-ID: 20261201-srd3-10-phy-reset-5abcc7829d95
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Chen Wang <chen.wang@linux.dev>, 
- Inochi Amaoto <inochiama@gmail.com>
-Cc: Han Gao <rabenda.cn@gmail.com>, Chen Wang <unicorn_wang@outlook.com>, 
- devicetree@vger.kernel.org, sophgo@lists.linux.dev, 
- linux-riscv@lists.infradead.org, stable@vger.kernel.org, 
- Han Gao <gaohan@iscas.ac.cn>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796073701; l=1560;
- i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=oLAnNr34IbrsmxU9nLjtzb5K5wYzXYPa8xqKvf/nxvw=;
- b=9HyVrg667FnUZouGTPjfklml7FEPF5SxmkEkhr3nFCyHZ5uPwT3KqKnEEJ24eUCtFD0+x6HQs
- qq92BtwjiFIDuDIrKTNwt8EHWIiq1I5DWgxmLrRbASXxlonCfRKn1rd
-X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
- pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
-X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
- auth_id=1262
-X-Original-From: Han Gao <gaohan@iscas.ac.cn>
-Reply-To: gaohan@iscas.ac.cn
-Content-Transfer-Encoding: 7bit
+References: <20261124094059.3882014-1-john@phrozen.org>
+In-Reply-To: <20261124094059.3882014-1-john@phrozen.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 30 Nov 2026 22:22:38 +0100
+X-Gmail-Original-Message-ID: <CAD++jLksbB4Qh1ONcAEMfZHYSqfiWcMgwxgDU2smLQ07Ga5Aow@mail.gmail.com>
+X-Gm-Features: Aa3M54rkeTUIpZHrEGEGnq_bZnmUZn6QxHVUVvcNKU3ezWqLNMlxg7C7stGRPe0
+Message-ID: <CAD++jLksbB4Qh1ONcAEMfZHYSqfiWcMgwxgDU2smLQ07Ga5Aow@mail.gmail.com>
+Subject: Re: [PATCH v4 0/9] pinctrl: airoha: add AN7589 support
+To: John Crispin <john@phrozen.org>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Ahmed Naseef <naseefkm@gmail.com>, 
+	Benjamin Larsson <benjamin.larsson@genexis.eu>, Christian Marangi <ansuelsmth@gmail.com>, 
+	devicetree@vger.kernel.org, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, 
+	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>, Rajeev.kumar@airoha.com, 
+	upstream@airoha.com, Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Han Gao <gaohan@iscas.ac.cn>
+Hi John,
 
-The YT8531 PHY on SRD3-10 is not always ready 10 ms after its reset is
-released. When phylib configures the RGMII delays at that point, MDIO
-reads can still return 0xffff and the RX delay stays at its reset
-value. After the interface is reopened, the link comes up at 1 Gbit/s
-but received traffic is broken.
+On Tue, Nov 24, 2026 at 10:41=E2=80=AFAM John Crispin <john@phrozen.org> wr=
+ote:
 
-Increase reset-deassert-us to 50 ms so that the PHY is ready before its
-registers are accessed.
+> The Airoha AN7589 has a GPIO controller like the EN7581 one, with a
+> third bank for 74 GPIOs in total. Its pin functions are selected
+> differently: a separate IOMUX block holds a 4 bit mode field per pin,
+> eight pins per register, and mode 0 makes any pin a GPIO.
+>
+> The first four patches prepare the shared driver and change nothing
+> for the SoCs it serves today:
+>
+>  1. The GPIO register layout moves into the match data, so a SoC can
+>     describe more than 64 pins.
+>  2. A function group can carry one IOMUX mode per pin. A SoC
+>     describes its IOMUX in the match data: the width of the mode
+>     field and, from patch 4, the mode that makes a pin a GPIO.
+>  3. The chip SCU becomes optional, as the AN7589 needs none.
+>  4. A pin requested by gpiolib is put into GPIO mode through the
+>     IOMUX, so no per pin gpio function is needed.
+>
+> Patch 5 adds the IOMUX to the syscon compatibles. Patch 6 adds the
+> binding for the pin controller. Patch 7 adds the binding for the GPIO
+> system controller it sits under, which also holds the PWM controller.
+> Patch 8 moves the GPIO register offsets to the common header, so the
+> AN7589 data can describe its own register table, with no functional
+> change. Patch 9 adds the AN7589 pin data.
+>
+> The series applies to next-20261123 and has no dependencies.
 
-Fixes: 2c7ef3dc129f ("riscv: dts: sophgo: sg2044: Add ethernet control device")
-Cc: stable@vger.kernel.org
-Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
----
-Give the YT8531 PHY on SRD3-10 50 ms after reset deassertion so that
-phylib can reliably program its RGMII delays.
----
- arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Lee applied patch 5 so I just applied the rest to the pinctrl tree
+now.
 
-diff --git a/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts b/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts
-index 88ddc8e793f62b4119b2df92ba6357c8e6e75c46..f80e703356e4df13aa1e755f6fc4dcf3984bd832 100644
---- a/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts
-+++ b/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts
-@@ -47,7 +47,7 @@ phy0: phy@0 {
- 			reg = <0>;
- 			reset-gpios = <&porta 28 GPIO_ACTIVE_LOW>;
- 			reset-assert-us = <10000>;
--			reset-deassert-us = <10000>;
-+			reset-deassert-us = <50000>;
- 			rx-internal-delay-ps = <2050>;
- 		};
- 	};
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261201-srd3-10-phy-reset-5abcc7829d95
-
-Best regards,
--- 
-Han Gao <gaohan@iscas.ac.cn>
-
-
+Thanks!
+Linus Walleij
