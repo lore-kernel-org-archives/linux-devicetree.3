@@ -1,60 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796081938;
-	b=o2PSwdesyviLdmA1F9I51wcgnqTgB92inZhU2v7g5SuUescWA83i9p2/bM00/qzMhHcl
-	 U3iHbO5/+TGJim5zb8NAEZ4dMT4+sS9gOgBLLW3AW8ivHwDzKCbcTLEBIlRZF5Em5le3k
-	 s4f+a5jXKd9VU2mPFYhRS1OdMuQFizSvTPdCcfucpA8HjhKxT1yTT05AmMAtHIur6IEtO
-	 MyoFLWKgWn5cJuZBzK1dpMaEdGSjIEk9HxTaX9lPMJ/wRHtHLWZUvTFGSPOa2uNQiwmCm
-	 TbrTYibE2Yzbja1AF4mL9cxDNzpuvwRD2UWMJEkYzQ87NWbR+YwPofnDTqq8J4GG3Mw==
+	t=1796082454;
+	b=3V8Yfdkdi9x0aa+imNwIpiaHm5vEcFDWoWKQWlcBMdj8GeaK489W21V1WbwZ0q6z+x+p
+	 USffJxYTulJPKbaZrLnS3vwWcfrMCn7iodO3rOQVpjSQb/253qdekszM1L6mUJQVz79Lh
+	 XJyz+9alxHGTPNBbwgKasJLPgA55THBVDkLyWrYNCGCexhB/njiWsEJBy4cgs+Zb5IOB0
+	 TiBVsKWWTyZbhTF1a+un1bIjECEvgFJKcUqy7CqojAMjni+MkfjTONS9bP7xAKu14Zpef
+	 hQ6KXRbQDOdmMGPDTC35Nsf2BOyfU/8okIyzfG1TDyBbMal8HY1e/SL6jgYjSnNFE8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796081938;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MWvRLxKUGvfud/2QHzQ+1Cb2sVlYmqOsUvli6Z+BMTM=;
-	b=Ix8y99e3t+aCLXEw4S2OShK/fSaysaOIi9B4HZictscaIyk7934mSdPrtzC9PHESoO5/
-	 L4f8dvLLiJ/pqJl4GjVjVTi+6U1n+cQ1bLOsCEZ+dFIKT9GfwBOp2PII3YU3W2MYUbbiI
-	 u3WqaKhD/3Nk8RWMcOp/VN9XHMBigKdtCFxxbZmttkG/ahGuAF5l2ims+Pm+K/kJQ9hNV
-	 UqBDGGfe/ah3QDZ/nxk6NCVUW7W037WezDGXjo7tD0kQyQKmRxl1wWp68b6G/Yf5BmrFY
-	 qSnoquWCJXEVVMtPywFKaJzUg+XYRdBIyPHTyhHLhQGSpEuZbSdx3NsYrydsTDTKq3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796082454;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=YG+JYaEMQnKIy6oYHiysyCh9efCCAqSQ6MsfQymQCeg=;
+	b=idTBRXXNd7VBczHiOabKc28x2yYnWhsGH4D6+XGDfueSHSFkk5z6wtWmahlawHvXQb3y
+	 S6vuVYWXDMyOTT9DdV/MKCswlvdmmMohAnUBy5E90dA7c+Hp+uzAmaOu9ajubS666LsxT
+	 FNFz7+GuLez/M2w0B/utZs4iGtw2VPHulPJeGV2mRtPveq5L5HQ6oucPh+tYy6FpfnbCw
+	 EcDwGxTwmzuAvHDExTUKXkP9F5YKu4X6QoQ0jWAeFbu5HNY7TM+aV1Xc8QUSuGHn/6x7g
+	 USxW8By/KYOD+7VqcqRuXB6ue3+ko6+6bXCTYDUYYD5iAu+HvK8hlkZ0l5iYvZi8JzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1pG79V1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S3dC/S5r";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4DA0606A31A;
-	Mon, 30 Nov 2026 23:38:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E80606A31A;
+	Mon, 30 Nov 2026 23:47:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1pG79V1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0D101F00896;
-	Mon, 30 Nov 2026 23:38:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3dC/S5r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 221561F000C1;
+	Mon, 30 Nov 2026 23:47:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796081938;
-	bh=MWvRLxKUGvfud/2QHzQ+1Cb2sVlYmqOsUvli6Z+BMTM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Y1pG79V1aAdxjvZ+3V7BbTtWrvqptHaIpyus8fedV/XMlwvM2VQ2wU0nMIryNSMoh
-	 mSt1Zay/u/YopUw6ei1+gtOkDqHhEdOjfOru47n6ESjRGukzufd+KyWqZ4Bq2ji/pg
-	 aDywbE+0BnI6P66CzE5snSdEMaKpVJNCKIfdkBeVrOX/RMHexAUApMXUgup2D6HXZs
-	 oh7YTwlZEJXzexEou9ukm+JFx2tuFl8YS1rcrKEiFQCYvmnkApzrb/jn7ZIbV+XOr6
-	 rIjpKN8Eumdw2j1tbBCDv4Bc9GmcG42UVK9PSkhPH4R+2Qk+iPp2cssKpaUTGOn0/X
-	 hMrTZJwMmN2hg==
-Date: Tue, 1 Dec 2026 00:38:53 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Koichiro Den <den@valinux.co.jp>
-Subject: Re: [RFC PATCH v2 0/3] PCI: Describe the reference clock
- architecture of a Link
-Message-ID: <aw4JDZkEBKzetyer@ryzen>
-References: <20261130225254.204664-5-cassel@kernel.org>
+	s=k20260515; t=1796082453;
+	bh=YG+JYaEMQnKIy6oYHiysyCh9efCCAqSQ6MsfQymQCeg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=S3dC/S5rbPtbYZhWamXCQ9d3xfnEuRVaa0fhtCrmQBH0rYjyjACR6HXsC6IQ2JMb/
+	 0gLGXcDosJvIZte/YCpJmcOEficp7L3EqFvHfxrMRAw3bUP5U071a+VxRGXQlmC1Sh
+	 bt/qADumA5A5FP2el51iLap8M07uEHMUyqNHMncgq0xm37UraZ91bCpyjSLYQmteVg
+	 ya/Ps9BWgSbHA+JTm12ZVjeRlhOBphxC0faXa5QqvavOfgTNsD9SYzYF95gnnZ2aiH
+	 CukBJvfCdnStFLFiqu3l28YUn4PA+ysS3Cw56ixF1OD4gjlvCjZtdZLoVY5zDtMIhA
+	 n0lUDLSLfZg5A==
+Subject: Re: [PATCH net-next v23 01/15] net: phylink: make PCS phylink
+ instance access RCU protected
+From: netdev-bot+sashiko@kernel.org
+To: ansuelsmth@gmail.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, willemb@google.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, lorenzo@kernel.org,
+ hkallweit1@gmail.com, linux@armlinux.org.uk, maxime.chevallier@bootlin.com,
+ p.zabel@pengutronix.de, nathan@kernel.org, ndesaulniers@google.com,
+ morbo@google.com, justinstitt@google.com, rmk+kernel@armlinux.org.uk,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, llvm@lists.linux.dev,
+ zhengping.zhang@airoha.com
+Date: Mon, 30 Nov 2026 23:47:31 +0000
+Message-ID: <179608245167.3146.15498248175431354564@kernel.org>
+In-Reply-To: <20261129230558.612526-2-ansuelsmth@gmail.com>
+References: <20261129230558.612526-2-ansuelsmth@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,240 +71,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="Y+AC4f7zv7ffiUyQ"
-Content-Disposition: inline
-In-Reply-To: <20261130225254.204664-5-cassel@kernel.org>
 
---Y+AC4f7zv7ffiUyQ
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-On Mon, Nov 30, 2026 at 11:52:55PM +0100, Niklas Cassel wrote:
-> i.e. Common Refclk, Separate Refclk with No SSC, and Separate Refclk
-> with Independent SSC. It can replace vendor specific properties like
-> "nvidia,enable-ext-refclk", "nvidia,enable-srns" and
-> "rockchip,rx-common-refclk-mode", and drivers keep their default when it
-> is absent. It also helps discoverability: an endpoint which does not use
-> the REFCLK of the slot can report Slot Clock Configuration = 0, so that
-> the host does not enable Common Clock Configuration.
+Low priority / nit picks for your consideration:
 
-Since Krzysztof asked for a user of this property on the RFC v1:
-https://lore.kernel.org/linux-pci/51fa853a-61d6-4c8f-8636-80cce90d0a94@kernel.org/
+- [Low] phylink_destroy() in drivers/net/phy/phylink.c now writes through
+  pl->pcs with `rcu_assign_pointer(pl->pcs->phylink, NULL)` (lines…
 
-Attaching a patch (compile tested only) that clears the Slot Clock
-Configuration bit in the Link Status register for the DWC driver
-(if the Link uses separate REFCLKs - i.e. SRNS or SRIS).
+--
 
-This is what the Tegra194 driver already does for its vendor specific
-"nvidia,enable-srns" property, but this really ought to be done in
-common DWC code and not in the glue drivers themselves (using the new
-generic property).
+net: phylink: make PCS phylink instance access RCU protected
 
-I should probably have included this as a 4/4 in this series, but as
-mentioned in the cover-letter, a generic binding is also needed for
-R-Car Gen4 and S32G, but I guess they would send follow-up series.
+This patch makes the phylink back-pointer in struct phylink_pcs RCU
+protected. phylink_pcs_change() now reads it under rcu_read_lock().
+phylink_destroy() also clears the pointer on the currently selected PCS
+and calls synchronize_rcu() before freeing the phylink instance.
 
+> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+> index d1f1142a98a4e..d736604b86f48 100644
+> --- a/drivers/net/phy/phylink.c
+> +++ b/drivers/net/phy/phylink.c
 
-Kind regards,
-Niklas
+[ ... ]
 
---Y+AC4f7zv7ffiUyQ
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: attachment;
-	filename=0001-PCI-dwc-Clear-Slot-Clock-Configuration-for-separate-.patch
+> @@ -2157,6 +2158,16 @@ void phylink_destroy(struct phylink *pl)
+>  	if (pl->link_gpio)
+>  		gpiod_put(pl->link_gpio);
+>  
+> +	if (pl->pcs)
+> +		rcu_assign_pointer(pl->pcs->phylink, NULL);
 
-From 4c610c4ede52abf25f8f5c3d17314b9a552c0b03 Mon Sep 17 00:00:00 2001
-From: Niklas Cassel <cassel@kernel.org>
-Date: Tue, 1 Dec 2026 00:08:30 +0100
-Subject: [PATCH] PCI: dwc: Clear Slot Clock Configuration for separate
- reference clocks
+[Severity: Low]
+Does this add a new lifetime requirement on the PCS for callers of
+phylink_destroy()?
 
-The Slot Clock Configuration bit in the Link Status register indicates
-that a component uses the same physical reference clock (REFCLK) that
-the platform provides on the connector. The bit is HwInit, and in the
-DWC controller its value after reset is a synthesis parameter, so it can
-be wrong for a given board, e.g. for an endpoint which uses a REFCLK of
-its own instead of the REFCLK of the slot.
+Before this patch, phylink_destroy() never touched the PCS. pl->pcs is
+only reassigned in phylink_major_config() and is not cleared by
+phylink_stop(). So at destroy time it still points at the last PCS
+returned by mac_select_pcs().
 
-If both ends of a Link report Slot Clock Configuration, the PCI core
-enables Common Clock Configuration (see
-pcie_aspm_configure_common_clock()), even if the REFCLKs are separate.
+If a MAC or DSA driver freed its PCS after phylink_stop() and before
+phylink_destroy() (via xpcs_destroy_pcs(), lynx_pcs_destroy(),
+mtk_pcs_lynxi_destroy() and so on), that order used to be harmless. With
+this change it becomes a write into freed memory.
 
-Parse the generic refclk-mode property, from the controller node or
-from the Root Port node, and clear Slot Clock Configuration if the Link
-uses separate REFCLKs (SRNS or SRIS). For a multi-function endpoint,
-clear it for all functions, since all functions have to report the same
-value. Keep the value after reset if the property is absent or set to
-"common". The read-modify-write masks the RW1C status bits of the Link
-Status register, so that they are not cleared by accident.
+I couldn't find an in-tree caller that uses this order today. stmmac,
+txgbe, altera_tse, enetc, dpaa and the DSA teardown paths all call
+phylink_destroy() before they free the PCS. So this is about the API
+contract rather than a current trigger.
 
-This is what the Tegra194 driver already does for its vendor specific
-"nvidia,enable-srns" property.
+The kernel-doc for phylink_destroy() still only says:
 
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
----
- .../pci/controller/dwc/pcie-designware-ep.c   | 11 +++++
- drivers/pci/controller/dwc/pcie-designware.c  | 48 +++++++++++++++++++
- drivers/pci/controller/dwc/pcie-designware.h  | 14 ++++++
- 3 files changed, 73 insertions(+)
+ * Destroy a phylink instance. Any PHY that has been attached must have been
+ * cleaned up via phylink_disconnect_phy() prior to calling this function.
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware-ep.c b/drivers/pci/controller/dwc/pcie-designware-ep.c
-index e6060bb0bbbd..5dfa9ba26392 100644
---- a/drivers/pci/controller/dwc/pcie-designware-ep.c
-+++ b/drivers/pci/controller/dwc/pcie-designware-ep.c
-@@ -1251,6 +1251,7 @@ static void dw_pcie_ep_init_non_sticky_registers(struct dw_pcie *pci)
- 	u8 funcs = ep->epc->max_functions;
- 	u32 func0_lnkcap, lnkcap;
- 	u8 func_no, offset;
-+	u16 lnksta;
- 
- 	dw_pcie_dbi_ro_wr_en(pci);
- 
-@@ -1281,6 +1282,16 @@ static void dw_pcie_ep_init_non_sticky_registers(struct dw_pcie *pci)
- 				     &lnkcap, func0_lnkcap);
- 			dw_pcie_ep_writel_dbi(ep, func_no,
- 					      offset + PCI_EXP_LNKCAP, lnkcap);
-+
-+			if (!dw_pcie_refclk_is_separate(pci))
-+				continue;
-+
-+			lnksta = dw_pcie_ep_readw_dbi(ep, func_no,
-+						      offset + PCI_EXP_LNKSTA);
-+			lnksta &= ~(PCI_EXP_LNKSTA_SLC | PCI_EXP_LNKSTA_LBMS |
-+				    PCI_EXP_LNKSTA_LABS);
-+			dw_pcie_ep_writew_dbi(ep, func_no,
-+					      offset + PCI_EXP_LNKSTA, lnksta);
- 		}
- 	}
- 
-diff --git a/drivers/pci/controller/dwc/pcie-designware.c b/drivers/pci/controller/dwc/pcie-designware.c
-index 12f102f48d5d..985b248cb6c0 100644
---- a/drivers/pci/controller/dwc/pcie-designware.c
-+++ b/drivers/pci/controller/dwc/pcie-designware.c
-@@ -17,6 +17,7 @@
- #include <linux/ioport.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
-+#include <linux/of_pci.h>
- #include <linux/pcie-dwc.h>
- #include <linux/platform_device.h>
- #include <linux/sizes.h>
-@@ -111,6 +112,38 @@ static int dw_pcie_get_resets(struct dw_pcie *pci)
- 	return 0;
- }
- 
-+static enum dw_pcie_refclk_mode dw_pcie_of_get_refclk_mode(struct device *dev,
-+							   struct device_node *np)
-+{
-+	static const char * const modes[] = { "common", "srns", "sris" };
-+	const char *mode;
-+	int ret;
-+
-+	if (of_property_read_string(np, "refclk-mode", &mode))
-+		return DW_PCIE_REFCLK_MODE_UNSPECIFIED;
-+
-+	ret = match_string(modes, ARRAY_SIZE(modes), mode);
-+	if (ret < 0) {
-+		dev_warn(dev, "Invalid refclk-mode \"%s\"\n", mode);
-+		return DW_PCIE_REFCLK_MODE_UNSPECIFIED;
-+	}
-+
-+	return DW_PCIE_REFCLK_MODE_COMMON + ret;
-+}
-+
-+static void dw_pcie_get_refclk_mode(struct dw_pcie *pci)
-+{
-+	struct device_node *np = dev_of_node(pci->dev);
-+	struct device_node *rp;
-+
-+	pci->refclk_mode = dw_pcie_of_get_refclk_mode(pci->dev, np);
-+
-+	rp = of_pci_find_child_device(np, 0);
-+	if (rp && of_property_present(rp, "refclk-mode"))
-+		pci->refclk_mode = dw_pcie_of_get_refclk_mode(pci->dev, rp);
-+	of_node_put(rp);
-+}
-+
- int dw_pcie_get_resources(struct dw_pcie *pci)
- {
- 	struct platform_device *pdev = to_platform_device(pci->dev);
-@@ -198,6 +231,8 @@ int dw_pcie_get_resources(struct dw_pcie *pci)
- 
- 	of_property_read_u32(np, "num-lanes", &pci->num_lanes);
- 
-+	dw_pcie_get_refclk_mode(pci);
-+
- 	if (of_property_read_bool(np, "snps,enable-cdm-check"))
- 		dw_pcie_cap_set(pci, CDM_CHECK);
- 
-@@ -1268,6 +1303,16 @@ void dw_pcie_program_t_power_on(struct dw_pcie *pci, u32 t_power_on)
- 	dw_pcie_dbi_ro_wr_dis(pci);
- }
- 
-+static void dw_pcie_clear_slot_clk_config(struct dw_pcie *pci)
-+{
-+	u8 offset = dw_pcie_get_pcie_cap(pci);
-+	u16 val;
-+
-+	val = dw_pcie_readw_dbi(pci, offset + PCI_EXP_LNKSTA);
-+	val &= ~(PCI_EXP_LNKSTA_SLC | PCI_EXP_LNKSTA_LBMS | PCI_EXP_LNKSTA_LABS);
-+	dw_pcie_writew_dbi(pci, offset + PCI_EXP_LNKSTA, val);
-+}
-+
- void dw_pcie_setup(struct dw_pcie *pci)
- {
- 	u32 val;
-@@ -1304,6 +1349,9 @@ void dw_pcie_setup(struct dw_pcie *pci)
- 	dw_pcie_writel_dbi(pci, PORT_LINK_CTRL, val);
- 
- 	dw_pcie_link_set_max_link_width(pci, pci->num_lanes);
-+
-+	if (dw_pcie_refclk_is_separate(pci))
-+		dw_pcie_clear_slot_clk_config(pci);
- }
- 
- resource_size_t dw_pcie_parent_bus_offset(struct dw_pcie *pci,
-diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
-index 6d788aa00011..202c68dcf8db 100644
---- a/drivers/pci/controller/dwc/pcie-designware.h
-+++ b/drivers/pci/controller/dwc/pcie-designware.h
-@@ -340,6 +340,13 @@ enum dw_pcie_device_mode {
- 	DW_PCIE_RC_TYPE,
- };
- 
-+enum dw_pcie_refclk_mode {
-+	DW_PCIE_REFCLK_MODE_UNSPECIFIED,
-+	DW_PCIE_REFCLK_MODE_COMMON,
-+	DW_PCIE_REFCLK_MODE_SRNS,
-+	DW_PCIE_REFCLK_MODE_SRIS,
-+};
-+
- enum dw_pcie_app_clk {
- 	DW_PCIE_DBI_CLK,
- 	DW_PCIE_MSTR_CLK,
-@@ -566,6 +573,7 @@ struct dw_pcie {
- 	unsigned long		caps;
- 	int			num_lanes;
- 	int			max_link_speed;
-+	enum dw_pcie_refclk_mode refclk_mode;
- 	u8			n_fts[2];
- 	struct dw_edma_chip	edma;
- 	phys_addr_t		edma_reg_phys;
-@@ -660,6 +668,12 @@ static inline u16 dw_pcie_readw_dbi(struct dw_pcie *pci, u32 reg)
- 	return dw_pcie_read_dbi(pci, reg, 0x2);
- }
- 
-+static inline bool dw_pcie_refclk_is_separate(struct dw_pcie *pci)
-+{
-+	return pci->refclk_mode == DW_PCIE_REFCLK_MODE_SRNS ||
-+	       pci->refclk_mode == DW_PCIE_REFCLK_MODE_SRIS;
-+}
-+
- static inline void dw_pcie_writeb_dbi(struct dw_pcie *pci, u32 reg, u8 val)
- {
- 	dw_pcie_write_dbi(pci, reg, 0x1, val);
+Should it also say that the last selected PCS must still be allocated
+when phylink_destroy() is called? This is a Fixes: tagged patch, so
+external drivers on stable kernels would pick up the new requirement.
+
+The same requirement remains later in the series. There, phylink_destroy()
+goes through phylink_detach_pcss(), which keeps the dereference for the
+legacy mac_select_pcs path:
+
+	if (pl->pcs) {
+		rcu_assign_pointer(pl->pcs->phylink, NULL);
+		WRITE_ONCE(pl->pcs, NULL);
+	}
+
+The phylink_destroy() kernel-doc is still unchanged at that point.
+
+> +
+> +	/*
+> +	 * Unconditionally wait for readers that may have obtained this
+> +	 * phylink through a PCS while phylink_major_config() was clearing
+> +	 * the association.
+> +	 */
+> +	synchronize_rcu();
+> +
+>  	cancel_work_sync(&pl->resolve);
+>  	kfree(pl);
+>  }
+
+[ ... ]
+
 -- 
-2.56.1
-
-
---Y+AC4f7zv7ffiUyQ--
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129230558.612526-1-ansuelsmth%40gmail.com
