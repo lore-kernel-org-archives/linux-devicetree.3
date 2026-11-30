@@ -1,143 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796019405;
-	b=OBfSViIhDzVyBdzR9wgvGgghVEpVGFjeLvMvioBLp519GEQ4x9XMtzsBZcUAyqoVq07G
-	 2muUhqOiT8+D5PQdWmFb1WaYrJl+fGdphcsvluWsXriKgMU2E8qwE/7nBWV2iVQO6huDM
-	 azfvkEBYMzx1/9SOk1UxJ+R/E4CUuQDJMSlLDbAfpJR4CSugyv5BtFh39SFnK6x4deqTK
-	 52/9G5YXBQPU3wzHvla3Z93UB6rTTGSmZ0b5NtlJFtuRDXdoZOloKHHQBRDrUBoH4PLbC
-	 I6MkwXBJht4E19Dg4m9cGj6LydZAxlJNhKA4U78lcPplWQ9AXgi6q0KL+nLD1fcj3OQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019405;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Rn0Hztl+1Rxpaz6VSOqxY7axwG6J8hfa6rJC9Bm/LeU=;
-	b=Bz3FaoC9fNUT9dQKH+z9C1HLZnlf7asjx4u1vtkxd4+4j4YLgF5vAGdd2V4LKRAmQa5K
-	 Kh0uHuP/M+BXtkjX72R2rLANnb4E3K0n7I4VvTmwAXDK4e8PGhMM9/EM0CXfJNDnHcHLU
-	 MgfhmC14FWp2lJzLiJQmM+zy1D5srergPL98NChh/74VZhG1+7YJxR4bW9RXqRV/8/OUl
-	 qJ0YGILVYHCjA4G0InJkByIgvvwZFgOKjWEX9YQNawgWZ7T1Y6fSn3wltbt6XQbvrLxDi
-	 +08Dy3zbDcWyhSQTnTeOFrKOw60hP81Itic8UwCH5HEnKEBtyoQqCFTZpzl5pnSW4Ww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=a6F5TTcs;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=EqzhMreK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
-Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796019538;
+	b=00Hd0PInRXBQ6i92U4tGGFqbOblvL4tPAGqsAvYrCFLubO4OKa2fgtIg6/eHfe7cwLOk
+	 zWr10QwVV7Yz0SNCYF93htShq7R8PHR9lqdmymXWrichwK7LLXlSr1pgs4vIHAOPxOdNx
+	 AdqmK1m9GCtSPYh9qVWUs15Fm4ebt3iDxbVeEtaBlg1g4ZowHPmmJgM93mqrQ/rVMDMy8
+	 Er1ywCHnP7A5NjkbBiIBfPwGTr2rrTeUIngZxi1/Y3AiGwFzeA7ypDO8XeLeVJe/TruG+
+	 2hqWkk415D5NMi5yM5pujViaaKwEXDr09wLK2nuODEjkq5hvc/muVYOILFDVIAo14Xw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019538;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=O0v5ArXMW7bfT+IGbXaP5YzOTg1bdOp6RGk68PTjTQY=;
+	b=MB6rPuVPqILblwWo0PKCXOokI+AL9gUi6oyIHNcNp3WES5K1/ZFiugt33D38wG0NmCLs
+	 l0DD/FfaWoVUWX6lUoT0pfm0YZXxwbKq87WCrmVPZcA1RgicmDDbt1GTQZAOdVq/g/QYE
+	 pUFqrqZBCoZJ3nQKyiuasTI4tzAWMWaGboDybg3QNnicgKVpzNKqseXUDOsiUFhmzYoYt
+	 hi/UlC8QE+wA16V0R2k0HstiLW5SVYn1F9FvxnMKtSQ09s/dsEpou+yNkEE65zAwvDm7b
+	 IqdwlWO21v6Ev1oLGD6X+9RZGk/9HXVq1VnM2FXkxkVJVKDhWE48lxTa8J+rzHiwjsQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kvcx+8fj;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B17A606A31C;
-	Mon, 30 Nov 2026 06:16:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B17A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C10E8606A320
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 06:18:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C10E8606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=a6F5TTcs;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=EqzhMreK
-Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
-	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6AU5vf2k551213;
-	Mon, 30 Nov 2026 00:15:49 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=Rn0Hztl+1Rxpaz6VSOqxY7axwG6J8hfa6rJC9Bm/L
-	eU=; b=a6F5TTcsx1vA7cMsU+dvfwHJ3e0sKOlDXB2LtYDIJf1meuK2pB3TmByP2
-	HShGWY7X4szx29QFetyeNtrRidg0TTXW3vKwHYWUHAReyz9YYVPW0gmBXvrNup33
-	O+CpNmsnfVMXN4tIgKtT2KE0KHmBlG5WVcPdSy6Qcr4LAmOsUXytryE27ENfSFcv
-	Kfl8RQ0kN9tWQQTBtll1VWkZrrzSKeDdXHWxZuJLufCufB6BiEkB5XZbfa4Tvett
-	M6G3FhxeHTNtZz538aPtrt2ZlUjMVSIHGh4ycE+tZZREeJDCQfigigVVC05EANlU
-	NrpZoxIBFdktMyKuiryG7q5zwEXzw==
-Received: from mw6pr02cu001.outbound.protection.outlook.com (mail-westus2azon11012030.outbound.protection.outlook.com [52.101.48.30])
-	by m0384305.ppops.net (PPS) with ESMTPS id 4j93exg34b-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 00:15:49 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ILv3xSXya935G/cZhia0yBVl1DyIFPlP63vzjXU56SbSnqyGXzXXqpJG2Pp3/KOPGq+ig/dRpbnN9+5Lfxc55hnz9q7DNhfUwDXqhBxah9Ol36TZuZLe3e1SoO/C7arltXW8FHFe/uUKZcaUDkrOVRvsYOMr/ItBsoToyY7YagRXedGhtTV4QPjnpyy9j5uOQcSzuGTRoP3mQvxZJzgFkunWzdASpSOL93XDF2u2FEBARYZG0SvT1CdIknvnryjfzhdWOMVZNwLpzAMN9wyDVpUUWg/dfJT2YOOGZXpzIddAyDFm+WnrKczpGqR+LOWXrRg+A2AjRHsNAcFYeRa3Bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Rn0Hztl+1Rxpaz6VSOqxY7axwG6J8hfa6rJC9Bm/LeU=;
- b=i8+lG4fXpI/t6OTCMlV91TsGRtCmT45b/rIBYRab1vLQkvLuPzKfuCqcYMh7dZvGF4nQy/Kaly6qvZt2tbCjt8cXKCFhIofcF09Ip8/NnGRv7xq4XZwJLDM416+CBzgNYNpK0CmFAlwtAxhbL2WC2CeImpsgl6xMbiSYEloc0aC3NKEFkKp4K1bDZDpCE2UTezSS5qyqxr0V8HAM6JXQcL1nXDLveOiu/nqwl5mK07Xktn2beeA5Q1TK4TGgzP9oEU/TkRahdQFtgewpITZ31HACcQwBuaMeI1BuqK0dUj91GAnAgn0wc4hf8SFfCWQ4Ns6+sz+wV0IZoqwQ/2vNPA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.21.194) smtp.rcpttodomain=kernel.org smtp.mailfrom=ti.com; dmarc=pass
- (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
- (message not signed); arc=none (0)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kvcx+8fj
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b546061d58so3189594c88.1
+        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 22:18:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Rn0Hztl+1Rxpaz6VSOqxY7axwG6J8hfa6rJC9Bm/LeU=;
- b=EqzhMreKNyJQC7K0EO+hF0c3XAVBCT3PBOf7FS3XE/FKhro3IhxB+ROn08PMPCgCqedA6Al3O6y7bOTjMVBS39gN5IA1eluIbGKa9BR/M/BcFg5g1jiQZO6V1HdQ5CO3KVNK7lOHRSlL2G4DFEgyO4wd2JAUPRDngailMhlMPHs=
-Received: from MW4PR03CA0207.namprd03.prod.outlook.com (2603:10b6:303:b8::32)
- by CY8PR10MB6635.namprd10.prod.outlook.com (2603:10b6:930:55::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 06:15:45 +0000
-Received: from CO1PEPF00012E66.namprd05.prod.outlook.com
- (2603:10b6:303:b8:cafe::24) by MW4PR03CA0207.outlook.office365.com
- (2603:10b6:303:b8::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Mon,
- 30 Nov 2026 06:15:45 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
-Received: from flwvzet200.ext.ti.com (198.47.21.194) by
- CO1PEPF00012E66.mail.protection.outlook.com (10.167.249.75) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 06:15:43 +0000
-Received: from DFLE203.ent.ti.com (10.64.6.61) by flwvzet200.ext.ti.com
- (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
- 2026 00:15:07 -0600
-Received: from DFLE206.ent.ti.com (10.64.6.64) by DFLE203.ent.ti.com
- (10.64.6.61) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
- 2026 00:15:07 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE206.ent.ti.com
- (10.64.6.64) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Mon, 30 Nov 2026 00:15:07 -0600
-Received: from abhilash-HP.dhcp.ti.com (abhilash-hp.dhcp.ti.com [10.24.51.219])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6AU6CjU83698465;
-	Mon, 30 Nov 2026 00:15:00 -0600
-From: Yemike Abhilash Chandra <y-abhilashchandra@ti.com>
-To: <nm@ti.com>, <vigneshr@ti.com>, <kristo@kernel.org>, <robh@kernel.org>,
-        <krzk+dt@kernel.org>, <conor+dt@kernel.org>
-CC: <Frank.Li@nxp.com>, <s.hauer@pengutronix.de>, <kernel@pengutronix.de>,
-        <festevam@gmail.com>, <andersson@kernel.org>, <geert@linux-m68k.org>,
-        <dmitry.baryshkov@oss.qualcomm.com>, <arnd@arndb.de>,
-        <ebiggers@kernel.org>, <luca.weiss@fairphone.com>,
-        <michal.simek@amd.com>, <sven@kernel.org>,
-        <linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
-        <r-donadkar@ti.com>, <devarsht@ti.com>, <u-kumar1@ti.com>
-Subject: [PATCH v4 17/18] arm64: dts: ti: k3-v3link: Add overlay for IMX219+UB953 serializer
-Date: Mon, 30 Nov 2026 11:42:25 +0530
-Message-ID: <20261130061226.830617-18-y-abhilashchandra@ti.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130061226.830617-1-y-abhilashchandra@ti.com>
-References: <20261130061226.830617-1-y-abhilashchandra@ti.com>
+        d=gmail.com; s=20260707; t=1796019537; x=1796624337; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O0v5ArXMW7bfT+IGbXaP5YzOTg1bdOp6RGk68PTjTQY=;
+        b=kvcx+8fj0HJCkfDF50rbUyHfosqckTLAr6pID5VSK10y3BSb1Ox+hVXRTb9Z/homea
+         JpzB42YR7SFPqFs4H3Ohghqqtz3kLEkxHN5IRECXeiDPBgNT1D0CdpzNrz8rgDrcjYmX
+         6R+euQnG4Djt1hD64lhajhe6w2mkc0t8ccQ3/QTkOf0ALDhicCMcJ2lscNoIv4RIFanM
+         WaHpQmK3mHNRCJ7P7b45oXsfpV/6VzeBxqRMF3F5ttjvzk+sGbdHN3ZOpCwkiMNybvLC
+         K6+Wj5OgHmVhic+CaD2TNvgCoJLm5+epr/VbhyEGVJpxa5g8Vk/UiQpP08KYMt/RzuT6
+         ifTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796019537; x=1796624337;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=O0v5ArXMW7bfT+IGbXaP5YzOTg1bdOp6RGk68PTjTQY=;
+        b=F1K/72WlMM4KpbKbmaawH9WEFTVU9eUETeV/ovs9gCEytHFNYgvUWEUKj1BEvAwnuS
+         mkcpCn4PbE0HmZTdUniJmO6g6fQ9zYd3ds0NZ3AeTtlPvY4lz2wZ4uxPOT5tZ538uNAQ
+         pkzcE/5wwnK/fmMtmXS2ygw0j0sOKob0jGe58rXlsfFD/cjUD8bvHG9B7CzEs+tQppmE
+         uEcTnVCES4RwnczeFmAuiQpzNbQ2i4Djx8lOmcycYufKGx9ur0bzQkoxPFzQJX2epKKi
+         mE/cDRIL/BQRgmNUqZqNSQSsNJI6IXxLOOs8G7ChXFo8t6lprcOnRo3+bRpJ3wta0Cn9
+         S2YQ==
+X-Forwarded-Encrypted: i=1; AL+hErFz+1D3dht4Rt06yDfYKo+bnI7HtUTx/3XE8QQ9hmQ8If0EVbNlLtkqdEDuFJ4HTtJW4lBmbCSzJygR@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Shl1XO65Pu6LMYqTm84htcF+7sv4FTKW/pZ0xOauPgtevFIPt
+	7ZWZmGhYBU54PpTKaL1pHqNA3BwEVwzuG+D9FHzaY+khEr4GVO17HA26
+X-Gm-Gg: AZFdTZebCfuwd/M4WEN1ViwYHME4xf0LAj3MnYORRGwKX/KCONOM0CCTTmEYLDmLGuB
+	fJsHjsLnXlx8gFkEhFzKvypYKGAmGR6+m/cKF2r/3++3Cd/iWuaKu5SlPVqYj3P974pIu3C7WS/
+	0K5dtlw8gH8kuBpw8r28iduLBLlO0bRyMXdKN7DmmfDXb2WUpHiLKth6OZV38LwIIei2KXy46xc
+	vivmxUfwcpcqvEkfeR8GfAlLDmK9ffPBwad4lB6g9RW+YkGvJLGuKCt4WQhvbaH8GgrsLpMBoqu
+	6neGeWlT1K6mJ5vkFRkn/+/x7NK7rOriMP79jGQTUTNa2VQm5M8jUbueWye5OxapzcZkS9mZiBB
+	OAPplAHj1wbxLDWA/npIlEc9IeTt+bToNC+7Zq/uO4qXiX+jaaqS7OOirDf54r2Kgl43kjNFSEF
+	yOIQSFXhJQPLBspt8YrtIWEIALjIrc8r8uYGpBpxhsayrlG9k36Ro58EZBvMU8xbcGKB3tH6mcJ
+	Gm3h9HvcR+p295NtRtY6GX8HSa5lduiV1KvoYfCYTwXVh3uFEsgfCq6PJIXCBiOjw1mtMhcil5G
+	Y+vsBGbMXRm6Cqe16LiRmzehtwUeTIKRCo/YXPCMCKIl
+X-Received: by 2002:a05:701b:2817:b0:1b3:aceb:b8dd with SMTP id a92af1059eb24-1b556911012mr30368511c88.38.1796019536648;
+        Sun, 29 Nov 2026 22:18:56 -0800 (PST)
+Received: from localhost.localdomain ([183.82.31.95])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm122120784c88.9.2026.11.29.22.18.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 22:18:56 -0800 (PST)
+From: dineshkumarv85@gmail.com
+To: Frank.Li@nxp.com,
+	robh@kernel.org,
+	krzk@kernel.org,
+	conor.dooley@microchip.com,
+	s.hauer@pengutronix.de
+Cc: daniel.baluta@nxp.com,
+	imx@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	Dinesh kumar v <dineshkumarv85@gmail.com>
+Subject: [PATCH v6 0/3] arm64: dts: imx95: Add ADLINK LEC-iMX95 board support
+Date: Mon, 30 Nov 2026 11:48:17 +0530
+Message-Id: <20261130061820.66437-1-dineshkumarv85@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -148,305 +104,46 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PEPF00012E66:EE_|CY8PR10MB6635:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0343abf8-a957-4ba8-0b49-08df4ea95dcc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|261022113327099003|261022105027099003|261022075727099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|18002099003|22082099003|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	sWkb9xZbOZHwcNOkn+BgRIrkG0GUThhgWVn7phf+xodt4wisb6e1JP83C9eX9ze0SNA25y5jFqoFdj83cVjv9nyiTWd+PCdJdX3X8wkp0IXIfzzZ0WvgL9XxQpSOUcb4y3TAMQ0z7YZgqUZJi3Vpcj4MYVaI5j5E/YW2F71Frot1N+Ed4rB7FgWzraj7ORdx4EBB2R2seOvKZp1WLgTvVrIm+AeEzjRueL65qRk0jBoEJGYRVwh1DRKsneO3sh1ZLXcRZixG3WWkNDh/Nua3FTHon6nlR8AumgKi3MmhjKcugORBpfblxy3rnJK8re3MXjCpq/qncgb8y1VwKRqriowwmgR505N+lr7n0GFdZhTifbJzsFrdu2QpTeFh/FD2EKHaDEvNDIDsSCKCj8lpkgeKuinOi15ciTMJw0e4Sh1URhmXXT6gulmgxW1hQHJvJUz7CpR+pJyLE42vPdxPhv4mKodBpVeIkAAFVyUAJjLc78zSpbeJQLMV40ANbAeMJS1mBf//gtdMWZk3TPnVFcCCXiZ+tOIqtQp7OZPY6T12deq1JSXEVyPhwMg7NlJndXBDGKwFOlsBgdxtLvNkbUM6UlIhuBE0u5SIJh68Msvb8g2tU054aabHDBPF7jWzESyX6KPR5FnhNVu6mHctfw==
-X-Forefront-Antispam-Report:
-	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(7416014)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(261022113327099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	3p3KG3z3gJDV2HkLAHZJi2M5awkb/SAF+kr9jdXnzrVz+PNL+THu7S4KXh25w9W1PBgfEcTtm/7kwaWZXVbDaQ1GpawP9iI67vZ1rwJJ0kGg1owwcBcbexGUPWC8es+vTCaBQ6C7HXhJWrbxIUep5LTByt73B76KjFtTZ0hPgACZbSU3A5eJ/JSbcB/+91ZH2fj1LWuH8pQspRydtdSzwoKDhB9A5p+Tj9Y1xKJ8xlUle+FGeWklHWQpg7iOUDPEtVIiUF3AJNcpsKKguNz/rq40sFYhZ1BlNU8csxTjrSYpq7lOTVqhg42Y8UPUJ2FqScBPqhNkujXbft9xm8PEoDtU+SEE+5O3zXwFV+nXBDPMO1tYPF69F0HJLHixpzg70VXM2Pq4Xgv6eBvOdAs3QNlmS5OGbidsPjZ4aAP0XvvWHDlBUvjt4CwOFbecX2Ia
-X-Exchange-RoutingPolicyChecked:
-	e2Dm8788d4UZqg5yx7VGxwKqM8BQ3kKndVPWAxx6TZmxOUgLeFo7Gmgjwe7l6FuqsUYQ+pW8VDu5RVYjKMyXo2mAKFSM/8RxeziWcmYaVXiW2IQojiuSeZpfULWLZj/CbbOoDdvVe5cRhUkheC4Vqv2UhcGtr7eXpleBSBVOTA/Lj+7B/s00tcVtfAfDgZT9vzDCE9WErGqpJwbmonQwGiIcVzoACb3vMXN+z2dnV/GWdv6dkiiBZorXo5zRIYgtKnxzjiDxg/EKbfgczMZXvcA3JeoMB35GW5YfxcJYhK0zivZMTZCr86lplLBvCuGkHVXghhKOc9M9Qrij713neA==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 06:15:43.8716
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0343abf8-a957-4ba8-0b49-08df4ea95dcc
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CO1PEPF00012E66.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR10MB6635
-X-Authority-Analysis: v=2.4 cv=NuRE4MdJ c=1 sm=1 tr=0 ts=6b0d1495 cx=c_pps
- a=mSR3SZoAu6sfRwd3OpsTIw==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=zJRp6_cAMcgA:10 a=AlMIdn_sM9wA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22
- a=KtRVGM7OAAAA:8 a=sozttTNsAAAA:8 a=zOxIcUUqBP0-Tl0XkjcA:9
- a=fO9at-cOa0qPyS5aOM0m:22
-X-Proofpoint-GUID: Mi6UWZBQHF8YZZbLccQdXVggL8D0kT5o
-X-Proofpoint-ORIG-GUID: Mi6UWZBQHF8YZZbLccQdXVggL8D0kT5o
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyNCBTYWx0ZWRfX67SkJPNq2qZo
- beB/yrdT2vYI+OnUSvOV69iL3VSXIFDZ8PxSeBx5OsLzVVjMkSsn7MJ6Gva5G+j4/T415kn/qMn
- xLpEEAq255Jg6q64w2oV22Y+i7vlW/U=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyNCBTYWx0ZWRfX768UPKCqDAAZ
- qNdWQzJSrpyXiOzVQc3CRnu2PeptSy7XxYqUtlnS58+hyIbRVwJhUk/koHQ1Sc1PbjYWHTF4OgS
- kkttOITiln41gFh9xbYe/Pr4akmgbNwfpfJWer/Kz86DhZoITcbJy7ldO9uL7Sh9bZXs2pArQs/
- 4zcEhSNKPBlndKqVmPApNqWaMnOL3LqOZT1nRdWtrZaA1Lyq3KX4EdHUWLY9ZdALWdyMuLlo7Wh
- HOqe7wRTiB+TPAHaYjoNalXZYNsegFGHMwgyRRH+ws34T9/14cpUbN1pGtTP+Rojl80LCLlnN/t
- Bk6bcO+rBU59cBKhJdvQ8PrJ1nCQwA5+qWtRuZFs2wJ2Z04XFhnLNIwDvqXK5KJDHzyv+A6PSDC
- CQXOxedorBH9k9CAYc60wLUb9auuzBAl7dAVcB20oYfO2RgFnMpJKns86cJ1UguoWQZTEJNM4Ak
- TLC8dNLhzIDpY0qrpGw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 bulkscore=0 clxscore=1015 malwarescore=0
- spamscore=0 adultscore=0 lowpriorityscore=0 priorityscore=1501
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300024
 
-From: Jianzhong Xu <xuj@ti.com>
+From: Dinesh kumar v <dineshkumarv85@gmail.com>
 
-Arducam V3Link camera solution is shipped with an UB953 serializer
-and an IMX219 sensor [1]. Add an overlay for interfacing the UB953
-serializer and IMX219 sensor with the RX0 port on the UB960 deserializer.
+This series adds Device Tree support for the ADLINK LEC-iMX95
+SMARC 2.1 computer-on-module and the I-Pi SMARC Plus carrier
+board, based on the NXP i.MX95 application processor.
 
-This overlay can be used to interface an IMX219 sensor on any platform
-that supports the V3Link fusion board.
+The series includes:
+ - Add ADLINK Technology vendor prefix.
+ - Document the ADLINK LEC-iMX95 module and I-Pi SMARC Plus
+   carrier board compatible strings.
+ - Add Device Tree support for the LEC-iMX95 module and
+   I-Pi SMARC Plus carrier board.
 
-[1]: https://docs.arducam.com/V3Link-Camera-Solution/V3Link-Camera-Solution-on-TI-Platform/Introduction/
+Changes in v6:
+ - Clarify the hardware relationship between the LEC-iMX95
+   SMARC module and the I-Pi SMARC Plus carrier board.
+ - Clarify compatible string descriptions in the binding.
+ - Update the binding commit message to explain the module
+   and carrier board combination.
+ - Update the DTS commit message to describe the module and
+   carrier board split.
+ - Add Acked-by from Krzysztof Kozlowski to the vendor-prefix patch.
 
-Reviewed-by: Rishikesh Donadkar <r-donadkar@ti.com>
-Reviewed-by: Udit Kumar <u-kumar1@ti.com>
-Signed-off-by: Jianzhong Xu <xuj@ti.com>
-Signed-off-by: Yemike Abhilash Chandra <y-abhilashchandra@ti.com>
----
- arch/arm64/boot/dts/ti/Makefile               |  19 +++
- .../boot/dts/ti/k3-v3link-imx219-0-0.dtso     | 128 ++++++++++++++++++
- 2 files changed, 147 insertions(+)
- create mode 100644 arch/arm64/boot/dts/ti/k3-v3link-imx219-0-0.dtso
+Link: https://lore.kernel.org/r/20261126160102.52163-1-dinesh.v@adlinktech.com
 
-diff --git a/arch/arm64/boot/dts/ti/Makefile b/arch/arm64/boot/dts/ti/Makefile
-index 156a9e1ff51e..3e742dfcd8b2 100644
---- a/arch/arm64/boot/dts/ti/Makefile
-+++ b/arch/arm64/boot/dts/ti/Makefile
-@@ -253,6 +253,9 @@ dtb-$(CONFIG_ARCH_K3) += k3-j784s4-j742s2-evm-usb0-type-a.dtbo
- # Boards with J742S2 SoC
- dtb-$(CONFIG_ARCH_K3) += k3-j742s2-evm.dtb
- 
-+# IMX219 FPDLink Sensors
-+dtb-$(CONFIG_ARCH_K3) += k3-v3link-imx219-0-0.dtbo
-+
- # Build time test only, enabled by CONFIG_OF_ALL_DTBS
- k3-am625-beagleplay-csi2-ov5640-dtbs := k3-am625-beagleplay.dtb \
- 	k3-am625-beagleplay-csi2-ov5640.dtbo
-@@ -388,6 +391,9 @@ k3-am68-sk-fpdlink-fusion-dtbs := k3-am68-sk-base-board.dtb \
- 	k3-j721e-sk-fpdlink-fusion.dtbo
- k3-am68-sk-v3link-fusion-dtbs := k3-am68-sk-base-board.dtb \
- 	k3-am68-sk-v3link-fusion.dtbo
-+k3-am68-sk-v3link-fusion-imx219-dtbs := k3-am68-sk-base-board.dtb \
-+	k3-am68-sk-v3link-fusion.dtbo \
-+	k3-v3link-imx219-0-0.dtbo
- k3-am69-aquila-clover-panel-cap-touch-7inch-dsi-dtbs := \
- 	k3-am69-aquila-clover.dtb \
- 	k3-am69-aquila-panel-cap-touch-7inch-dsi.dtbo
-@@ -419,6 +425,9 @@ k3-am69-sk-pcie0-ep-dtbs := k3-am69-sk.dtb \
- 	k3-am69-sk-pcie0-ep.dtbo
- k3-am69-sk-v3link-fusion-dtbs := k3-am69-sk.dtb \
- 	k3-am68-sk-v3link-fusion.dtbo
-+k3-am69-sk-v3link-fusion-imx219-dtbs := k3-am69-sk.dtb \
-+	k3-am68-sk-v3link-fusion.dtbo \
-+	k3-v3link-imx219-0-0.dtbo
- k3-j7200-evm-pcie1-ep-dtbs := k3-j7200-common-proc-board.dtb \
- 	k3-j7200-evm-pcie1-ep.dtbo
- k3-j721e-common-proc-board-infotainment-dtbs := k3-j721e-common-proc-board.dtb \
-@@ -437,6 +446,9 @@ k3-j721e-sk-fpdlink-fusion-dtbs := k3-j721e-sk.dtb \
- 	k3-j721e-sk-fpdlink-fusion.dtbo
- k3-j721e-sk-v3link-fusion-dtbs := k3-j721e-sk.dtb \
- 	k3-am68-sk-v3link-fusion.dtbo
-+k3-j721e-sk-v3link-fusion-imx219-dtbs := k3-j721e-sk.dtb \
-+	k3-am68-sk-v3link-fusion.dtbo \
-+	k3-v3link-imx219-0-0.dtbo
- k3-j721s2-evm-audio-dtbs := k3-j721s2-common-proc-board.dtb \
- 	k3-j721s2-evm-audio.dtbo
- k3-j721s2-evm-fpdlink-fusion-dtbs := k3-j721s2-common-proc-board.dtb \
-@@ -457,6 +469,9 @@ k3-j722s-evm-fpdlink-iv-fusion-dtbs := k3-j722s-evm.dtb \
- 	k3-j722s-evm-fpdlink-iv-fusion.dtbo
- k3-j722s-evm-v3link-fusion-dtbs := k3-j722s-evm.dtb \
- 	k3-j722s-evm-v3link-fusion.dtbo
-+k3-j722s-evm-v3link-fusion-imx219-dtbs := k3-j722s-evm.dtb \
-+	k3-j722s-evm-v3link-fusion.dtbo \
-+	k3-v3link-imx219-0-0.dtbo
- k3-j742s2-evm-fpdlink-fusion-dtbs := k3-j742s2-evm.dtb \
- 	k3-j721s2-evm-fusion.dtbo
- k3-j742s2-evm-ub954-dtbs := k3-j742s2-evm.dtb \
-@@ -543,6 +558,7 @@ dtb- += k3-am625-beagleplay-csi2-ov5640.dtb \
- 	k3-am68-sk-base-board-pcie1-ep.dtb \
- 	k3-am68-sk-fpdlink-fusion.dtb \
- 	k3-am68-sk-v3link-fusion.dtb \
-+	k3-am68-sk-v3link-fusion-imx219.dtb \
- 	k3-am69-aquila-clover-panel-cap-touch-7inch-dsi.dtb \
- 	k3-am69-aquila-dev-adapter-panel-cap-touch-10inch-dsi.dtb \
- 	k3-am69-aquila-dev-adapter-panel-cap-touch-7inch-dsi.dtb \
-@@ -554,6 +570,7 @@ dtb- += k3-am625-beagleplay-csi2-ov5640.dtb \
- 	k3-am69-sk-fpdlink-fusion.dtb \
- 	k3-am69-sk-pcie0-ep.dtb \
- 	k3-am69-sk-v3link-fusion.dtb \
-+	k3-am69-sk-v3link-fusion-imx219.dtb \
- 	k3-j7200-evm-pcie1-ep.dtb \
- 	k3-j721e-common-proc-board-infotainment.dtb \
- 	k3-j721e-evm-fpdlink-fusion.dtb \
-@@ -563,6 +580,7 @@ dtb- += k3-am625-beagleplay-csi2-ov5640.dtb \
- 	k3-j721e-sk-csi2-dual-imx219.dtb \
- 	k3-j721e-sk-fpdlink-fusion.dtb \
- 	k3-j721e-sk-v3link-fusion.dtb \
-+	k3-j721e-sk-v3link-fusion-imx219.dtb \
- 	k3-j721s2-evm-audio.dtb \
- 	k3-j721s2-evm-fpdlink-fusion.dtb \
- 	k3-j721s2-evm-pcie1-ep.dtb \
-@@ -573,6 +591,7 @@ dtb- += k3-am625-beagleplay-csi2-ov5640.dtb \
- 	k3-j722s-evm-fpdlink-fusion.dtb \
- 	k3-j722s-evm-fpdlink-iv-fusion.dtb \
- 	k3-j722s-evm-v3link-fusion.dtb \
-+	k3-j722s-evm-v3link-fusion-imx219.dtb \
- 	k3-j742s2-evm-fpdlink-fusion.dtb \
- 	k3-j742s2-evm-ub954.dtb \
- 	k3-j742s2-evm-usb0-type-a.dtb \
-diff --git a/arch/arm64/boot/dts/ti/k3-v3link-imx219-0-0.dtso b/arch/arm64/boot/dts/ti/k3-v3link-imx219-0-0.dtso
-new file mode 100644
-index 000000000000..3ec24d5ff2b6
---- /dev/null
-+++ b/arch/arm64/boot/dts/ti/k3-v3link-imx219-0-0.dtso
-@@ -0,0 +1,128 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
-+/*
-+ * IMX219 Camera Module for V3-Link d-ch Adapter Board
-+ * https://docs.arducam.com/V3Link-Camera-Solution/V3Link-Camera-Solution-on-TI-Platform/Introduction/
-+ *
-+ * Copyright (c) 2026 Texas Instruments Incorporated - http://www.ti.com/
-+ */
-+
-+/dts-v1/;
-+/plugin/;
-+
-+#include <dt-bindings/gpio/gpio.h>
-+
-+&{/} {
-+	clk_imx219_24mhz: clock-24000000 {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <24000000>;
-+	};
-+
-+	reg_1p2v_00: regulator-1p2v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "1P2V";
-+		regulator-min-microvolt = <1200000>;
-+		regulator-max-microvolt = <1200000>;
-+		regulator-always-on;
-+	};
-+
-+	reg_1p8v_00: regulator-1p8v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "1P8V";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		regulator-always-on;
-+	};
-+
-+	reg_2p8v_00: regulator-2p8v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "2P8V";
-+		regulator-min-microvolt = <2800000>;
-+		regulator-max-microvolt = <2800000>;
-+		regulator-always-on;
-+	};
-+};
-+
-+&deserializer_0_ports {
-+	#address-cells = <1>;
-+	#size-cells = <0>;
-+
-+	/* FPDLink RX 0 */
-+	port@0 {
-+		reg = <0>;
-+		status = "okay";
-+
-+		ub960_fpd3_1_in: endpoint {
-+			remote-endpoint = <&ub953_1_out>;
-+		};
-+	};
-+};
-+
-+&deserializer_0_links {
-+	#address-cells = <1>;
-+	#size-cells = <0>;
-+
-+	link@0 {
-+		reg = <0>;
-+		i2c-alias = <0x44>;
-+
-+		ti,rx-mode = <3>;
-+
-+		serializer: serializer {
-+			compatible = "ti,ds90ub953-q1";
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+
-+			#clock-cells = <0>;
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+					ub953_1_in: endpoint {
-+						clock-lanes = <0>;
-+						data-lanes = <1 2>;
-+						remote-endpoint = <&sensor_1_out>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					ub953_1_out: endpoint {
-+						remote-endpoint = <&ub960_fpd3_1_in>;
-+					};
-+				};
-+			};
-+
-+			i2c {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				sensor@10 {
-+					compatible = "sony,imx219";
-+					reg = <0x10>;
-+
-+					clocks = <&clk_imx219_24mhz>;
-+
-+					VANA-supply = <&reg_2p8v_00>;
-+					VDIG-supply = <&reg_1p8v_00>;
-+					VDDL-supply = <&reg_1p2v_00>;
-+
-+					reset-gpios = <&serializer 1 GPIO_ACTIVE_HIGH>;
-+
-+					port {
-+						sensor_1_out: endpoint {
-+							remote-endpoint = <&ub953_1_in>;
-+							link-frequencies = /bits/ 64 <456000000>;
-+							clock-lanes = <0>;
-+							data-lanes = <1 2>;
-+						};
-+					};
-+				};
-+			};
-+		};
-+	};
-+};
+Dinesh kumar v (3):
+  dt-bindings: vendor-prefixes: Add ADLINK
+  dt-bindings: arm: fsl: Add ADLINK LEC-iMX95
+  arm64: dts: imx95: Add ADLINK LEC-iMX95 board support
+
+ .../devicetree/bindings/arm/fsl.yaml          |   6 +
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ arch/arm64/boot/dts/freescale/Makefile        |   1 +
+ .../dts/freescale/imx95-lec-ipi-smarc.dts     | 118 ++++
+ arch/arm64/boot/dts/freescale/imx95-lec.dtsi  | 609 ++++++++++++++++++
+ 5 files changed, 736 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/freescale/imx95-lec-ipi-smarc.dts
+ create mode 100644 arch/arm64/boot/dts/freescale/imx95-lec.dtsi
+
 -- 
-2.34.1
+2.25.1
 
