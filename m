@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056263;
-	b=IfMmQOVxp8TH9Ghr4C+biTRQEmUJk0pt/mBK1MhHFf8zjGAb18VBVGz2+uf7sI/Io95Y
-	 EzoQnKruN09bi3JI3H42z5yNhAgArvyeKo3L6fANy7DQvS2czoT1D+hzOaEo/OmrykC5D
-	 8qpOKJyK/8eKlHc08wbOqQU4/o910ErPfJVzWXK245wveDaYoqpYQHwbOMlj1TiZUpMgt
-	 mVcfVXMW+1D0ERJwXirP0N+QRTb0a+6D3R/d9ozpz5ACzkAOlaqAENtpW6zD0kxfX9aIw
-	 WnA5ZBn6Bg56m1c8wo5qmlBwQVmwfGm4zmDeXmsWr8mT9O+5FLdz1vcnlGPTPMQp+qw==
+	t=1796056869;
+	b=sNvb4akcHJvX0WCHaAjNHPPqomjw2YxGDApP62lu0Cg1tfWT1TklaHagtvY9zduj5c1f
+	 /jhWMsKh3c/VC4ensL00Gj5fTyMhi/Y7eb2GK2ix7o9VtlaMfCqI95/f5eSLOHinIt7us
+	 PXDnwAKOLDdz+y+NGPysHSS8M0TupYo8LyWMh9Sn5PFgwP2xGqASQ3NXcxgRrgIUDaMiO
+	 3DdhZPVFnlAM8HOh8/IA7bnBHqesOjy5DbLQmp1QE91tSeXGlgHMwjbiGi5AFtdurlcRa
+	 +ZwOLSiWLpoOM6RkGA/EDS+ugv0aEVN3ud0aitPcfD4mTnYAzzhYzUQbnmhcnHu4LMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056263;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=efmc/dzz1trM8GmVw3j2zraLXKwRFNz0duBOBRE3Yis=;
-	b=i51+tUzRK2+DhSt8fVS3yYMHPUWc+4g4LfnFTH1NHu83wuNkfoXVHPYyrxiVAVHBAAGp
-	 t3LF+f/Cfq0nvChvZqWfk1r8ZTIpuWt8btnv20jX38g9NObiivp+PHTZQ3nH7dRlvH7zN
-	 G0ZTGJE9K1Dscjlj9ZQYGrOFiHSctSzMA7uHXt2miDEifymNX65PudJH1z1zL2t2eb9Df
-	 gImwEoF7PNvGLei023bokklj1y0LntanDMFonnice99ekd4kYE0ZlQT9c5O+yhCwkPCVR
-	 HkiLXUdzU8UcUwmaLb0ZjvcqtqYIOeEtURw6eiLU9N/I0Zue17meMpLlRBiA2jR5B+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056869;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wQ7o0B80xooN6itfLJpHeS+2PRk1o7F321ACdLFLueY=;
+	b=auaVLF0abdhYwViPbY7vHzoBStJWcj9vbWhagGE1R1rbSvtDkZigcrBd497/YwwlfbAR
+	 FHwZZhKVxPnLW77rxwjiiM0MSD3KjAMy286MXPDgmGAxCJY+Bk/O6CjVdGbGiB5LHGiFZ
+	 s9+gsnWyuGBD4tmEbmMRcCDyFFehzO+64ztdiOSotx0IvHobVJNHvDSihzqWC951CxTg9
+	 h/hAcOcejpRu6GTQVfufRxJ/gfLbH1O5X2+gBjf0fQ26/3idX49n1jL56fgpzHi3U999Q
+	 PIouHELfd8rOSR5NjR9n+8pZRBPkuFf63ST6B8awQhO7QSLrfkFWS0T+Ov0LiqIUxDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=skgNX5Lt;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8E105606A31C;
-	Mon, 30 Nov 2026 16:31:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E105606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGi4r1R3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D23E3606A31C;
+	Mon, 30 Nov 2026 16:41:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=skgNX5Lt
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 137931516;
-	Mon, 30 Nov 2026 08:30:59 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0309E3F7D8;
-	Mon, 30 Nov 2026 08:30:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796056261; bh=GWDjVxi9DQjwxv7A4B1l4VQ7wjB2wxKZtnPAD3X5Yzc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=skgNX5LtP8maIMUBwArBhHhmPngvE2Auxg96iym53/greHeEHWoxWnUPjHcdVgjOB
-	 LWwxsLuxW7gZpPTBTBsnKV8SWAcNXrmmb/zi+iirDpBg7A7Zh2pUu4cSj/itocpdZb
-	 Eh9OZxLS+ngLGiyO5QM+AA93E4VQtk/d+y6UBxxg=
-Message-ID: <e4b340e0-b5ff-4612-9677-eac1e24a494e@arm.com>
-Date: Mon, 30 Nov 2026 17:30:58 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGi4r1R3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD6A1F00896;
+	Mon, 30 Nov 2026 16:41:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796056869;
+	bh=wQ7o0B80xooN6itfLJpHeS+2PRk1o7F321ACdLFLueY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MGi4r1R3HWwQ+gipP3de2O/per2xFFbhCCZklrw55xuEiF7UgcuHCsu150JnNCwwN
+	 yXrYKhz/TA6d1a6PIWGDtvf5ecKXSmFjvd3H4dR4G3fHiI9icLtdcHw5+umJCxvyxz
+	 cc4qTALYvddLnvPw4FDhYy1D0S6vsIOXKA9jwBi1xfkzV8wFJgttHiUnQNND3D36zj
+	 b/W4ENUFtlFBR8RfYKIoAhyrMHFsU6+x76SLrJIninBfFmYChQcriL/FFYN50ul+5W
+	 KEFSzuR+Bw9yjQ+jKR8N1txNEd5vsV0By8RTj6OuTflym6FxConpuqN5GjzhUAxCXk
+	 TaLVZGCodLxsw==
+Date: Mon, 30 Nov 2026 10:41:06 -0600
+From: Rob Herring <robh@kernel.org>
+To: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+Cc: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-kernel@vger.kernel.org,
+	Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
+	Jose Abreu <Jose.Abreu@synopsys.com>,
+	Nelson Costa <Nelson.Costa@synopsys.com>
+Subject: Re: [PATCH v2 1/5] spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC SSI
+ v2.02a controller binding
+Message-ID: <20261130164106.GA872464-robh@kernel.org>
+References: <cover.1795683279.git.prakriti@synopsys.com>
+ <ba68924289d632fd49c4e1a42459e3a426edfd2b.1795683279.git.prakriti@synopsys.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,128 +64,221 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] dt-bindings: serial: snps-dw-apb-uart: Add
- Allwinner A733
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Cc: linux-serial@vger.kernel.org, gregkh@linuxfoundation.org,
- jirislaby@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>,
- Conor Dooley <conor.dooley@microchip.com>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- ilpo.jarvinen@linux.intel.com, Enzo Adriano <enzo.adriano.code@gmail.com>
-References: <cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
- <09f3a181436e6f19317224e583c2fdaa787797d7.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
- <414bbb7a-1018-41ac-a580-cd41708c6a78@arm.com>
- <20261021175822.318717-1-vinicius.eduardo.pedrosa@gmail.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <20261021175822.318717-1-vinicius.eduardo.pedrosa@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ba68924289d632fd49c4e1a42459e3a426edfd2b.1795683279.git.prakriti@synopsys.com>
 
-Hi,
+On Mon, Nov 30, 2026 at 08:09:35AM +0530, Prakriti Sharma wrote:
+> From: Siddhant Kumar <sidkumar@synopsys.com>
+> 
+> Add the Device Tree binding for the Synopsys DesignWare SSI Gen2
+> (DWC_ssi v2.02a) SPI controller to enable support for this hardware.
+> Describe the MMIO register region, the optional XIP memory-mapped region,
+> interrupt topology, and properties for XIP, continuous read, and prefetch
+> modes to guide SoC integrators and driver authors in describing hardware
+> properly in Device Tree.
+> 
+> This binding is required to support systems integrating the DWC SSI v2.02a
+> controller, which features per-chip-select register banks and advanced SPI
+> modes.
+> 
+> Signed-off-by: Prakriti Sharma <prakriti@synopsys.com>
+> Signed-off-by: Siddhant Kumar <sidkumar@synopsys.com>
+> ---
+>  .../bindings/spi/snps,dwc-ssi-2.02a.yaml      | 191 ++++++++++++++++++
+>  MAINTAINERS                                   |   7 +
+>  2 files changed, 198 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+> new file mode 100644
+> index 000000000000..7294c9b2694b
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+> @@ -0,0 +1,191 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/spi/snps,dwc-ssi-2.02a.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Synopsys DesignWare SSI Gen2 SPI Controller
+> +
+> +maintainers:
+> +  - Siddhant Kumar <sidkumar@synopsys.com>
+> +  - Prakriti Sharma <prakriti@synopsys.com>
+> +
+> +description: |
 
-On 10/21/26 19:58, Vinicius Pedrosa wrote:
-> Hi Andre,
-> 
-> On Wed, 21 Oct 2026, Andre Przywara wrote:
-> 
->> So if I understand correctly, this compatible is really there for the
->> clock gating issue, right? As the DLF part is now somewhat correctly
->> auto-detected?
-> 
-> Yes, the compatible is only for the clock issue (SKIP_SET_RATE). The
-> false DLF detection is handled generically by patch 2.
-> 
->> Can you share what your termios test looks like? Because I assume this
->> affects more Allwinner SoCs (the DLF change definitely does).
->> Then we should add more compatible strings here. If there is a simple
->> test, I am happy to run this on a bunch of boards, to give you a list.
-> 
-> I reduced the termios test to a small standalone reproducer and retested
-> it on the A733. While the serial console is continuously transmitting,
-> this program toggles CLOCAL and restores it:
+No need for '|' here.
 
-Thanks for that, looks simple enough. Now I'd just be interested what's 
-your use case here? Are you driving something through the serial port 
-that needs some runtime adjustment? Because normally I'd expect the 
-serial setup to be done first, while no transfers occur, and then never 
-change later again?
+> +  The Synopsys DesignWare SSI Gen2 (DWC_ssi v2.02a) is an enhanced SPI
+> +  controller featuring per-chip-select register banks, dedicated CS control,
+> +  and support for Standard/Dual/Quad/Octal SPI modes with DDR capability.
+> +
+> +properties:
+> +  compatible:
+> +    const: snps,dwc-ssi-2.02a
 
-Just want to assess the urgency of those fixes.
+Is that the only version of the IP?
 
-Once AI driven people stop spamming my inbox, I might find some time to 
-give this one a try on older boards.
+We generally don't allow only a IP compatible because there are 
+typically SoC specific quirks. If there's no SoC (or some FPGA 
+validation platform?) yet, you can do something like:
 
-And for the records: the validity of this fix does not affect the 
-requirement to have a specific compatible string: we should do this anyway.
+compatible:
+  items:
+    - not: {}
+    - const: snps,dwc-ssi-2.02a
 
-Cheers,
-Andre.
+> +
+> +  reg:
+> +    minItems: 1
+> +    items:
+> +      - description: SSI controller register space
+> +      - description: XIP memory-mapped window for direct flash access
+> +
+> +  reg-names:
+> +    minItems: 1
+> +    items:
+> +      - const: ssi_base
+> +      - const: xip_mem
+> +
+> +  interrupts:
+> +    description: |
 
-> 
->      #include <fcntl.h>
->      #include <stdio.h>
->      #include <termios.h>
->      #include <unistd.h>
-> 
->      int main(int argc, char **argv)
->      {
->              const char *dev = argc > 1 ? argv[1] : "/dev/console";
->              struct termios orig, changed;
->              int fd = open(dev, O_RDWR | O_NOCTTY | O_NONBLOCK);
-> 
->              if (fd < 0 || tcgetattr(fd, &orig)) {
->                      perror(dev);
->                      return 1;
->              }
-> 
->              changed = orig;
->              changed.c_cflag ^= CLOCAL;
-> 
->              if (tcsetattr(fd, TCSANOW, &changed) ||
->                  tcsetattr(fd, TCSANOW, &orig)) {
->                      perror("tcsetattr");
->                      return 1;
->              }
-> 
->              return 0;
->      }
-> 
-> I compile it with:
-> 
->      cc -O2 -o clocal-toggle clocal-toggle.c
-> 
-> and run 300 iterations from a shell on the serial console, keeping the
-> console busy:
-> 
->      dmesg -n 1
->      (while :; do seq 1 1000; done) &
->      gen=$!
->      i=0
->      while [ "$i" -lt 300 ]; do
->              ./clocal-toggle || break
->              i=$((i + 1))
->      done
->      kill $gen
-> 
-> CLOCAL doesn't change the framing, so the output should stay a clean
-> 1..1000 sequence. A bad run shows garbage characters and missing lines.
-> 
-> On the A733 I ran this test five times without SKIP_SET_RATE and all
-> five runs were corrupted. With the A733 compatible selecting
-> SKIP_SET_RATE, all five were clean.
-> 
-> Running the same test on your other Allwinner boards would be very
-> useful. I also have a small script that checks the capture, if that
-> helps.
+Don't need '|'.
 
+> +      The DWC SSI Gen2 IP exposes per-source interrupt outputs alongside a
+> +      combined ssi_intr. SoC integrators may route either the combined line,
+> +      the individual lines, or any subset. Provide either a single combined
+> +      IRQ, or one entry per declared name in interrupt-names (matching order).
+> +    minItems: 1
+> +    maxItems: 4
+> +
+> +  interrupt-names:
+> +    description: |
+> +      Optional. Naming for each physical IRQ line when the SoC breaks the
+> +      controller's interrupt output into multiple wires. Each name is gated
+> +      by its corresponding ISR bit in the controller:
+> +        "rxf"  - RX FIFO threshold  (SSI_RXF_INTR, ISR.RXFI)
+> +        "txe"  - TX FIFO threshold  (SSI_TXE_INTR, ISR.TXEI)
+> +        "txaf" - TX FIFO almost full (ssi_txaf_intr, ISR.TXAFI)
+> +        "wsf"  - Write status fail   (spi_wr_status_fail_intr, ISR.SPIWSFI)
+> +      Omit this property if the SoC combines all sources onto one wire.
+> +    minItems: 1
+> +    maxItems: 4
+> +    items:
+> +      enum: [rxf, txe, txaf, wsf]
 
-> 
-> Thanks,
-> Vinicius
+I would assume it's either 1 combined or all 4 interrupts, so define the 
+order.
 
+items:
+  - const: rxf
+  - const: txe
+  - const: txaf
+  - const: wsf
+
+And drop minItems/maxItems.
+
+> +
+> +  clocks:
+> +    minItems: 1
+> +    items:
+> +      - description: SSI controller reference clock
+> +      - description: APB interface clock
+> +
+> +  clock-names:
+> +    minItems: 1
+> +    items:
+> +      - const: ssi_clk
+> +      - const: pclk
+> +
+> +  resets:
+> +    maxItems: 1
+> +
+> +  num-cs:
+> +    minimum: 1
+> +    maximum: 4
+> +    description:
+> +      Number of chip selects supported by the controller.
+> +
+> +  dmas:
+> +    items:
+> +      - description: TX DMA Channel
+> +      - description: RX DMA Channel
+> +
+> +  dma-names:
+> +    items:
+> +      - const: tx
+> +      - const: rx
+> +
+> +  rx-sample-delay-ns:
+> +    default: 0
+> +    description: |
+> +      Default value of the rx-sample-delay-ns property.
+> +      This value will be used if the property is not explicitly defined
+> +      for a SPI slave device.
+> +
+> +      SPI Rx sample delay offset, unit is nanoseconds.
+> +      The delay from the default sample time before the actual sample of the
+> +      rxd input signal occurs. The "rx_sample_delay" is an optional feature
+> +      of the designware controller, and the upper limit is also subject to
+> +      controller configuration.
+
+Drop. If this is needed, then it goes in the child nodes.
+
+> +
+> +  snps,xip-enabled:
+> +    type: boolean
+> +    description: |
+> +      Enable the controller XIP engine for memory-mapped flash access through
+> +      the second reg window (xip_mem). Requires that window to be described.
+
+This should be dropped. OS policy as sashiko points out. And you can 
+determine XIP capable by presence of the 2nd reg entry.
+
+> +
+> +  snps,xip-continuous-mode:
+> +    type: boolean
+> +    description: |
+> +      Set XIP_CTRL continuous-transfer mode so the controller omits the
+> +      command byte on subsequent sequential reads while CS stays asserted.
+> +      The attached flash must support continuous read (for example Fast Read
+> +      Quad I/O with mode bits). Requires snps,xip-enabled.
+
+That's a property of the flash, not the controller.
+
+> +
+> +  snps,xip-prefetch-mode:
+> +    type: boolean
+> +    description: |
+> +      Set XIP_CTRL hardware prefetch so the controller may fetch the next
+> +      line after a completed XIP access. Requires snps,xip-enabled.
+
+Why would you not want this always?
+
+> +
+> +patternProperties:
+> +  "^.*@[0-9a-f]+$":
+> +    type: object
+> +    $ref: spi-peripheral-props.yaml
+
+This is not how this schema is used. Drop.
+
+> +    additionalProperties: true
+> +
+> +    properties:
+> +      reg:
+> +        minimum: 0
+> +        maximum: 3
+> +
+> +      rx-sample-delay-ns:
+> +        description:
+> +          Per-device Rx sample delay override, in nanoseconds.
+
+This property is already supported in spi-peripheral-props.yaml, so no 
+need to define it again here.
+
+Rob
