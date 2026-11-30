@@ -1,112 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796019932;
-	b=gkltUAnegVNResJghe37Hbge5AEnghfs00KQ1uLOOtUIk/MkjTWcPmmfEqAsGfnhp0e1
-	 FJOKGoRNbOVD4aHS2EzPTw1TKzMEOnNhRIzPpP6jEQPOsPszatqrCVD/lfNCt/CQ1PRIo
-	 2Ab6soiBjC8/wba30A+0s+VrU0hl61SkztepraGrtPEXWLY9kPRO28SHNQ9R0E4o9i31V
-	 B4HalyrGSdg5isTPuvsNjFuCpcF9jwBJQ7ZKnyi4LsZZ9kOOBR4vy7lG7RqI5vB8Ptc5c
-	 s3ylsCipTEPjPwUUwSauy9vxIcvftzIsSip+/hNXq5EcWO2AmvvndDUkfsy+gCbaL6g==
+	t=1796019958;
+	b=YOvBUCM4m/ohNmaDUpRHICZIkV3QqTATz2YSrA16HJJXRg8GsSZLb+8GPkMfBSRA7E3/
+	 if/4eiACHuDYraDVHyRRwLYKZ8S09YW+JQo9E4xL0mN+NCXinHbHEZacUOHSAGxe6yK2A
+	 VnvK3oguRT/kqfXeac2xm2XUl+kFKlbCBuFwe+ABwPlJIBaXnEZpQJSvup0LSJ2BcW2Ji
+	 WsxyfTmO3zdG62dQpMuh169gRVjzJUyGnpCHifuSCtsxey6+CYvi06LFkh9DLcSXCGylb
+	 NSlV6eiQHIhqy/3bZdTB9Fsx5ASrzg0/uppxYhODZ8eYg4IqeNXWUonb9GdTRtXwA3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019932;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=IhppyCvfH6OUAId/hBJGbFpesLVFPjcHp+IjobLO0IM=;
-	b=R3/N+FqoSnoHBkB8f2XrP+fsv89grBeVclg06BzvLdV2+3z++JCgz5bn1xnnwgRMZ67n
-	 G64oL4ZvNIjzIy7ghOwUAVdQjAMrV1CEBSH/JGBSw5A7zglLdeXSiztxRh8zMCpFD5gJO
-	 EsOAsprHe3KEsdnsVGr4V0/CUUr0N/eiUUAxbKMPA6wGD44vBnC/u+hwM7FXNDvsteDAo
-	 squoBlX3dDMDFnVroDynO4fVLfR0au+JTn85dFg3vBFSHm80F2y5EfvrqP1hbRF1pLoSU
-	 eBcPeZNwLQOvkmHon3BGTsDHBmAAKl4qS4N2lxeAo8NV8Z++nDyFS9j+wYrEiSOz8BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019958;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=6cIZUph7uW6qlEbA3WUWgpfNYgg4g0boPl2DVIMhlic=;
+	b=WKywHcWekea07ICkE9fh80KMxqK9q9UHHfMSUZUf1iIK6wmcVfkzMxDPJLch+Jmb/rDJ
+	 KTKuJjWk25/SCiAoCvJg41KketngWddqwcoX5GihTSTODLuFKEBB75DQxE2jxpVor2VDg
+	 inXT80UcC8ugxay4IDf3Wyw4a3TVrgylo4oPlJa8SNbF6vHBbLCOU0AF35HimOjJ5qn0e
+	 0285n/RtXexs3/kjBzEBKB8OVfqyfOgYaTk88VTA1WAmaJcMHKYa0dg4a6Fnmo1XfR/5F
+	 4qSa2KNaDU+KM07baPN4P5+XfKUP6BTBxPbSE/4iuaZL6Vgv2+kHTzVXEaUGfyeyjDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YSM5XxPM;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NASSMHhp;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0kErcoa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB2A2606A329
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 06:25:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB2A2606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77C91606A31C;
+	Mon, 30 Nov 2026 06:25:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YSM5XxPM;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NASSMHhp
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GGDk2653258
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 06:25:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	IhppyCvfH6OUAId/hBJGbFpesLVFPjcHp+IjobLO0IM=; b=YSM5XxPMcsZqLTRQ
-	tKW8z4/4qOA/UvVRzcumKUPoOKUP6WsIkMa3MO5ROTMAa6qFDqPIOpuNzoqymql+
-	GB/N6keLUVMYYR8nsdB9cFMeuxIiriT262+S5R5m1Uf2uxovO/99OKVD+IuxPcn8
-	ysNOxFUtnccZWutt44FlS3eu+dRioBxfxeleW82LUgyOdVOXKMxARR1PXdFMCB0P
-	c2vv05FxSpjpNyLGYALUKaLEpJqrkj2cIq/1bLhDf1cFYrUgMwql6fGAw7MzjpUK
-	NY39r26qLFcEXy36yJbIK70qaXHWz1VaoJFMEAuUm3qn8qU5mSnGMA/6HC4X9znF
-	utBk8Q==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7mnen8e0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 06:25:31 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b5361fb600so2244329a91.1
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 22:25:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796019930; x=1796624730; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IhppyCvfH6OUAId/hBJGbFpesLVFPjcHp+IjobLO0IM=;
-        b=NASSMHhptIay7WoEJLox7KU953IHHqP4uG6V3bBtK2BLDYOkDGtYElMNGs/uteI9di
-         4PwbsW7lUB7tLBNvJKuD41YSBGjlcQgA6po2GCrs3V0/R6vpxy+1eCpyxRzo0kOKkN0M
-         EXcu7sYIgPGDvena1i6nAdLjL9z5YFCWRIsoZeKWYf6i/886+iw1WrNTI9pi9EhVVEsD
-         O4OAkuLRhJqrN6/+TR26+inM7Fq0I3b8LlEL8c4iMTDiwPNhQJLAZ6Askg4lo49k65Zh
-         LdUP++UZaGbLEJivS87o9xUIw6y5+FWQALxrE/KKmdB4T6MAn8FE0yqNWIPr/zoHdzy8
-         JOJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796019930; x=1796624730;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IhppyCvfH6OUAId/hBJGbFpesLVFPjcHp+IjobLO0IM=;
-        b=2LTFy3lY0kckJPQk+X82TXUNYqgQ940gYC/fxAwRHFQYh92rfHHKPjN/ryXY8UlOz6
-         VoB4FJL7THbR1vyIyDCBt/bMaYu0qNnzveaHXB/5bbbysrp634ziuzXbnl1BE7EF5Trk
-         m/jk65YtgW9lTLj+LomH6PkfA338RkEZYJ1My3R0djkSCjNfqrfOPfG6IGHASR3aXtuV
-         dY5VNZxrFepsKRHdxwbNEzB2UXptqbh6NNpwqc0GsmigFl1bZCMk7oAXgGWMDxz201Z5
-         TGvK5GSAeNA9y5fMdDdOK1/S13MMsT3YxGn0mn/odSgrTarlGsLrg1yJ7oryaLJZlsRF
-         g8AA==
-X-Forwarded-Encrypted: i=1; AL+hErHlYF/lzRGDYpZ+9rxeSlsYoCRq33K6EIVkJ4g6WQk7l0eulVlyVPV7IwR2GlZgrQQeYmIpD9EUcZIX@vger.kernel.org
-X-Gm-Message-State: APuU4Z9knOykArWf0OShkFysmJrmfdRJT5sycsQSlaFhZgurnyaQoMk7
-	63QP8UVZrlunspspLVDZfTrr99qNC6aHC64/pj5wDG3Rwsq4Drsnp90uv7Td+nSLuUAk+M5oAvL
-	GDZ7b0i0l+wuRrveJCMDjjR0FEPinVbMALFi8BOiG13PbsFQpYXXja6XGzjOC+Ly1
-X-Gm-Gg: AZFdTZd0Ls3h/h/FJVeXCYkpVg8ASbUvXwihw242ceCHf7gf0n45ppVzjjOJk1Ljdn0
-	DYIkfREjXrxXGSpYK5j0PK663G0Z+OtM2B4q9qjHahF+uWUSfjuOVo9Ld98lNQbVlSEvo2m20GC
-	7GwQzVOi7mDYtRsO9NhhbZcVNdhhAlMPo5cy7mtWEgwRRxpLp0oy/ywm0vAEWwp0lOkdxCbaTiV
-	1e6Fm4W9M8T0mUrsM19Rcpj9yFrlr/pqQqp8bA8yo5bjg00CfYWTLu1Wj9PNQjfSzn1rDN6v7zx
-	A/sQIfw0azk2o3YwQExAsE9b3+qlucgzGFmLH4daEIrpTz7K1pDZkn2/LtsvuUGnH8yWL0OsoNx
-	oSWrP2MLFiLhts+1QZEJjKya52UcIJD8giwFy40XycMGvoRgA6bYt+6WwAkDZ3C0zSYSiP2CEG6
-	auxdOInw==
-X-Received: by 2002:a17:90b:1802:b0:3b0:9f53:e8a8 with SMTP id 98e67ed59e1d1-3b41c959dfbmr31695962a91.52.1796019930421;
-        Sun, 29 Nov 2026 22:25:30 -0800 (PST)
-X-Received: by 2002:a17:90b:1802:b0:3b0:9f53:e8a8 with SMTP id 98e67ed59e1d1-3b41c959dfbmr31695936a91.52.1796019929943;
-        Sun, 29 Nov 2026 22:25:29 -0800 (PST)
-Received: from [10.217.216.47] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0b2c4sm50803918a91.4.2026.11.29.22.25.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 22:25:29 -0800 (PST)
-Message-ID: <363a8b32-6f11-4da4-9f67-c7f34599ba8a@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 11:55:23 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0kErcoa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF3831F00896;
+	Mon, 30 Nov 2026 06:25:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796019958;
+	bh=6cIZUph7uW6qlEbA3WUWgpfNYgg4g0boPl2DVIMhlic=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=V0kErcoaaeMn3s1AAVDQ7T0bctn8yEYfqTvH4jYvFpeA1qOp8QpHrmA5ycEty2nBS
+	 t8JRPM/ZeRL+H8sAje38Q2Z40Cqw62XlO4JMqF7llkZ+cpbY9oCDC9K1z4Wo47JGv9
+	 IPeyccCUvkipbIXEram/vGGWrwtPlhNiMqQMnYIdx2LLnKIbKG+OBO+r70B8sgPdlr
+	 j+fLKV2QYf5mtLYqHaDwoDzBDbwZm1bdWEmHHvsWzWa3N8/OHufIU0bg9y+5PTQ1au
+	 iZXGey/GDBvGmQU3cvT9BVUajioowdp6qcYckVZ2AagJ4D7guYBl458l/2oYBuccNG
+	 5hmv5TZcSJ4nQ==
+Message-ID: <sashiko-outbox-240470@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 10/18] arm64: dts: ti: k3-j722s-evm: Add overlay for
+ fusion application daughter board
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yemike Abhilash Chandra" <y-abhilashchandra@ti.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261130061226.830617-11-y-abhilashchandra@ti.com>
+References: <20261130061226.830617-1-y-abhilashchandra@ti.com>
+ <20261130061226.830617-11-y-abhilashchandra@ti.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 06:25:57 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,111 +60,86 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/6] clk: qcom: rpmh: add RPMh clocks for Seca
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Tyler Baker <tyler.baker@oss.qualcomm.com>
-References: <20261127-seca-clocks-v1-0-1781298e658b@oss.qualcomm.com>
- <20261127-seca-clocks-v1-6-1781298e658b@oss.qualcomm.com>
-Content-Language: en-US
-From: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-In-Reply-To: <20261127-seca-clocks-v1-6-1781298e658b@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: rMNzoVozupU-iiyQQMFhMunGasOUnNwN
-X-Authority-Analysis: v=2.4 cv=Rf8FmFtv c=1 sm=1 tr=0 ts=6b0d16db cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=XUxELRk0mu9mbzZc008A:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyNSBTYWx0ZWRfX1kVxWIudyIb3
- dckFhgR3WbHHCdM6Sm/z05uOtz1gT48G7m/mrgJN7pU4d6vOEajSEOud9sOo6wgJmnciChOGoWs
- klcjwhs83k+aXg3anNtk3PlK6ZhPwaZq1K334Bk6mmwKWPKXbeffXz+Vwha0UItIsPVWMkJnngj
- E0qIWqzoAkSgRRQUWCG9LIZTciqTGI109IhkDIxXQLA/+im3a/7VlJjVfYPQ+thHE6jp6Rw6AP0
- anENeCDHbkaBCp3SY1ZpRcEnymWR3suLemXQH21wgznudAPlBF0EF6NDjR4vPd2lq3c88Nrmf5G
- vA+uDHGRuD1WXX33806LKWLiUhIUtnG/Aiazq2phWLTV4kmq27e9Ujf5ixsaFSG+uPUDPPuirU0
- s5ZUx8OsPtts3ko1kZfNwwSlv3BToz74mdDXjy0yyMcqJX7CaweaI3y/hhdXV4OXGaaTn/1svDU
- 5lJGyMa7zACttSilFfA==
-X-Proofpoint-GUID: rMNzoVozupU-iiyQQMFhMunGasOUnNwN
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyNSBTYWx0ZWRfXxnYzhIU/EiKc
- tKT6BwfV5WZmfcU4FN5TbDOLLXM9zckiAxrFTmW51mwa6gJRmSZ3tqD+YUUO2asSpKIyN/7G0BO
- 5LuJgyj6ZzkWJN2uZGHWDAMwzgX2LeM=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0 impostorscore=0
- priorityscore=1501 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300025
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: ti: inconsistent deserializer labels in j722s
+  fusion overlay
+--
 
+commit bce90df7d05655b0cd0f74d1229a3fc8bec91716
+Author: Vaishnav Achath <vaishnav.a@ti.com>
 
-On 11/27/2026 5:11 PM, Bartosz Golaszewski wrote:
-> Add the RPMh clocks present on the Qualcomm Seca SoC.
-> 
-> Co-developed-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-> Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
->  drivers/clk/qcom/clk-rpmh.c | 16 ++++++++++++++++
->  1 file changed, 16 insertions(+)
-> 
-> diff --git a/drivers/clk/qcom/clk-rpmh.c b/drivers/clk/qcom/clk-rpmh.c
-> index 68640e5904a6484a37d48124f9d253d15c9602e7..178f39ca3aef8bfffcde2b7065884d1408eb24e1 100644
-> --- a/drivers/clk/qcom/clk-rpmh.c
-> +++ b/drivers/clk/qcom/clk-rpmh.c
-> @@ -994,6 +994,21 @@ static const struct clk_rpmh_desc clk_rpmh_nord = {
->  	.num_clks = ARRAY_SIZE(nord_rpmh_clocks),
->  };
->  
-> +static struct clk_hw *seca_rpmh_clocks[] = {
-> +	[RPMH_CXO_CLK]		= &clk_rpmh_bi_tcxo_div1.hw,
-> +	[RPMH_CXO_CLK_A]	= &clk_rpmh_bi_tcxo_div1_ao.hw,
-> +	[RPMH_LN_BB_CLK2]	= &clk_rpmh_ln_bb_clk2_a1.hw,
-> +	[RPMH_LN_BB_CLK2_A]	= &clk_rpmh_ln_bb_clk2_a1_ao.hw,
-> +	[RPMH_LN_BB_CLK3]	= &clk_rpmh_ln_bb_clk3_a1.hw,
-> +	[RPMH_LN_BB_CLK3_A]	= &clk_rpmh_ln_bb_clk3_a1_ao.hw,
-> +	[RPMH_IPA_CLK]		= &clk_rpmh_ipa.hw,
-> +};
+arm64: dts: ti: k3-j722s-evm: Add overlay for fusion application daughter b=
+oard
+
+This commit adds a Devicetree overlay for the SVTronics Fusion (FPD-Link II=
+I)
+application daughter board on the J722S EVM.
+
+> diff --git a/arch/arm64/boot/dts/ti/k3-j722s-evm-fpdlink-fusion.dtso b/ar=
+ch/arm64/boot/dts/ti/k3-j722s-evm-fpdlink-fusion.dtso
+> new file mode 100644
+> index 0000000000000..05fb61eb19de6
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/ti/k3-j722s-evm-fpdlink-fusion.dtso
+> @@ -0,0 +1,179 @@
+
+[ ... ]
+
+> +		deser@3d {
+> +			compatible =3D "ti,ds90ub960-q1";
+> +			reg =3D <0x3d>;
+> +			clocks =3D <&clk_fusion_25mhz>;
+> +			clock-names =3D "refclk";
+> +			i2c-alias-pool =3D <0x4a 0x4b 0x4c 0x4d 0x4e 0x4f>;
 > +
-> +static const struct clk_rpmh_desc clk_rpmh_seca = {
-> +	.clks = seca_rpmh_clocks,
-> +	.num_clks = ARRAY_SIZE(seca_rpmh_clocks),
-> +};
+> +			ds90ub960_0_ports: ports {
+> +				#address-cells =3D <1>;
+> +				#size-cells =3D <0>;
+
+[ ... ]
+
+> +			};
 > +
+> +			ds90ub960_0_links: links {
+> +				#address-cells =3D <1>;
+> +				#size-cells =3D <0>;
+> +			};
+> +		};
+> +
+> +		deser@36 {
+> +			compatible =3D "ti,ds90ub960-q1";
+> +			reg =3D <0x36>;
+> +			clocks =3D <&clk_fusion_25mhz>;
+> +			clock-names =3D "refclk";
+> +			i2c-alias-pool =3D <0x5a 0x5b 0x5c 0x5d 0x5e 0x5f>;
+> +
+> +			ds90ub960_1_ports: ports {
+> +				#address-cells =3D <1>;
+> +				#size-cells =3D <0>;
 
-I see the clocks list is same as nord, so can we please use nord as the fallback
-compatible for seca, similar to how maili reuses the hawi clocks and this change
-can be dropped.
+[ ... ]
 
-Thanks,
-Jagadeesh
+> +			};
+> +
+> +			ds90ub960_1_links: links {
+> +				#address-cells =3D <1>;
+> +				#size-cells =3D <0>;
+> +			};
+> +		};
 
->  static struct clk_hw *hawi_rpmh_clocks[] = {
->  	[RPMH_CXO_CLK]		= &clk_rpmh_bi_tcxo_div2.hw,
->  	[RPMH_CXO_CLK_A]	= &clk_rpmh_bi_tcxo_div2_ao.hw,
-> @@ -1155,6 +1170,7 @@ static const struct of_device_id clk_rpmh_match_table[] = {
->  	{ .compatible = "qcom,sdx55-rpmh-clk",  .data = &clk_rpmh_sdx55},
->  	{ .compatible = "qcom,sdx65-rpmh-clk",  .data = &clk_rpmh_sdx65},
->  	{ .compatible = "qcom,sdx75-rpmh-clk",  .data = &clk_rpmh_sdx75},
-> +	{ .compatible = "qcom,seca-rpmh-clk", .data = &clk_rpmh_seca},
->  	{ .compatible = "qcom,sm4450-rpmh-clk", .data = &clk_rpmh_sm4450},
->  	{ .compatible = "qcom,sm6350-rpmh-clk", .data = &clk_rpmh_sm6350},
->  	{ .compatible = "qcom,sm7250-rpmh-clk", .data = &clk_rpmh_sm7250},
-> 
+[Severity: Medium]
+Should ds90ub960_0_ports, ds90ub960_0_links, ds90ub960_1_ports, and
+ds90ub960_1_links be named deserializer_0_ports, deserializer_0_links,
+deserializer_1_ports, and deserializer_1_links instead?
 
+The other Fusion overlays (such as k3-j721e-evm-fusion.dtso,
+k3-j721s2-evm-fusion.dtso, and k3-j721e-sk-fpdlink-fusion.dtso) export
+the deserializer_*_ports and deserializer_*_links symbols, so shared
+sensor overlays targeting those phandles will fail to apply on top of
+this overlay.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130061226.8306=
+17-1-y-abhilashchandra@ti.com?part=3D10
