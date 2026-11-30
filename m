@@ -1,60 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056869;
-	b=sNvb4akcHJvX0WCHaAjNHPPqomjw2YxGDApP62lu0Cg1tfWT1TklaHagtvY9zduj5c1f
-	 /jhWMsKh3c/VC4ensL00Gj5fTyMhi/Y7eb2GK2ix7o9VtlaMfCqI95/f5eSLOHinIt7us
-	 PXDnwAKOLDdz+y+NGPysHSS8M0TupYo8LyWMh9Sn5PFgwP2xGqASQ3NXcxgRrgIUDaMiO
-	 3DdhZPVFnlAM8HOh8/IA7bnBHqesOjy5DbLQmp1QE91tSeXGlgHMwjbiGi5AFtdurlcRa
-	 +ZwOLSiWLpoOM6RkGA/EDS+ugv0aEVN3ud0aitPcfD4mTnYAzzhYzUQbnmhcnHu4LMQ==
+	t=1796057018;
+	b=RcZKo3BBk4l+tA6yhqBSMM69dR/IioIlxzVZftQnd7zw3aBFfXJ/Sf7XH/rftZSu2+4J
+	 2hj3iqtBpRJdfa+NdgZUKNu7O28W4QFjw7tNqGhCur8cIO01fTWR7ZsQFxQpGWTJCLfEN
+	 VuOnhwB6TT1eJivSmCDseEdgpSYeUmPMm97kilQ2I1cHb9CpNNS67T9UE8arJ5KwmxxVP
+	 Wlnkt8Sx6K0JstcDLyTBgeuzUVOIBmiIUtzRdsJBDGz+kUCRf2jC9DTCjyLIcgPM2svn4
+	 4zSHBpGw9zH6lyhBNAuYelfNwELzI07tEEAKtIZfl07k86g7pEnmbtrmT1dnQPpzQMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056869;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wQ7o0B80xooN6itfLJpHeS+2PRk1o7F321ACdLFLueY=;
-	b=auaVLF0abdhYwViPbY7vHzoBStJWcj9vbWhagGE1R1rbSvtDkZigcrBd497/YwwlfbAR
-	 FHwZZhKVxPnLW77rxwjiiM0MSD3KjAMy286MXPDgmGAxCJY+Bk/O6CjVdGbGiB5LHGiFZ
-	 s9+gsnWyuGBD4tmEbmMRcCDyFFehzO+64ztdiOSotx0IvHobVJNHvDSihzqWC951CxTg9
-	 h/hAcOcejpRu6GTQVfufRxJ/gfLbH1O5X2+gBjf0fQ26/3idX49n1jL56fgpzHi3U999Q
-	 PIouHELfd8rOSR5NjR9n+8pZRBPkuFf63ST6B8awQhO7QSLrfkFWS0T+Ov0LiqIUxDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057018;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=UdfhZZ1iK+FJnk/FIjb2gKqdnT6ENwH2de4Kr74R0SY=;
+	b=k1xnoI856+axKEdUgGDPFL7X9mYEW+SZBx4nWwjiLnazlNz/Iw3GYD776E9zakolilSk
+	 zFV5ZL98sR1dJQbaKQHipqfkhbnbqaQQpfYG5q7NcJiWOt8rh8WaCFQNehDVVpttYSXHD
+	 bFQiAelR0iZ/nQCH1VbXhvJYNhaEyHh9/17OdPlPWYWeNU00bG3WfNHQSOukDGfR+UjRQ
+	 osuCj5+bWKt+0BFeTOEI31ANXaCTN/kmFZ6yQR1M3M/myi2FQ3+6gAn7QgXYjD/ANqIPh
+	 I8ByDBZafEP/GDqN6I9aQh/drppii/sQXjc/x+q7vP35hZdZovloQ4AaU/LwlT8Un3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGi4r1R3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=XfPP3IZi;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=ZRUkqneI;
+	arc=none smtp.remote-ip=103.168.172.141
+Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D23E3606A31C;
-	Mon, 30 Nov 2026 16:41:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60C4D606A337
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 16:43:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60C4D606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGi4r1R3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD6A1F00896;
-	Mon, 30 Nov 2026 16:41:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796056869;
-	bh=wQ7o0B80xooN6itfLJpHeS+2PRk1o7F321ACdLFLueY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MGi4r1R3HWwQ+gipP3de2O/per2xFFbhCCZklrw55xuEiF7UgcuHCsu150JnNCwwN
-	 yXrYKhz/TA6d1a6PIWGDtvf5ecKXSmFjvd3H4dR4G3fHiI9icLtdcHw5+umJCxvyxz
-	 cc4qTALYvddLnvPw4FDhYy1D0S6vsIOXKA9jwBi1xfkzV8wFJgttHiUnQNND3D36zj
-	 b/W4ENUFtlFBR8RfYKIoAhyrMHFsU6+x76SLrJIninBfFmYChQcriL/FFYN50ul+5W
-	 KEFSzuR+Bw9yjQ+jKR8N1txNEd5vsV0By8RTj6OuTflym6FxConpuqN5GjzhUAxCXk
-	 TaLVZGCodLxsw==
-Date: Mon, 30 Nov 2026 10:41:06 -0600
-From: Rob Herring <robh@kernel.org>
-To: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
-Cc: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-kernel@vger.kernel.org,
-	Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
-	Jose Abreu <Jose.Abreu@synopsys.com>,
-	Nelson Costa <Nelson.Costa@synopsys.com>
-Subject: Re: [PATCH v2 1/5] spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC SSI
- v2.02a controller binding
-Message-ID: <20261130164106.GA872464-robh@kernel.org>
-References: <cover.1795683279.git.prakriti@synopsys.com>
- <ba68924289d632fd49c4e1a42459e3a426edfd2b.1795683279.git.prakriti@synopsys.com>
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=XfPP3IZi;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=ZRUkqneI
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id BA5EE1380588
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:43:35 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 11:43:35 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796057006;
+	 x=1796060606; bh=UdfhZZ1iK+FJnk/FIjb2gKqdnT6ENwH2de4Kr74R0SY=; b=
+	XfPP3IZiRydCRZm95pVtzAZ7tHlIe29zzMQc6S35Kbadn4aaTinl53v5TA66IMIB
+	6dFchBEOKKgsE09Jku+xYT+1Xmj0yY8Zn7ZPzvqMmeIqex0xWU55rlfWXsb+TABT
+	CLE9SewqWHfpfRkkPwXijEVvtVrdPoO2vh0FYBlT2GvqThkiNeYZWzdpXorkoesN
+	sXw338aawy/CdnmxZvzUbvpNOpUXm4AvfpA6zTItNkbwkMyv6CjXcQ5NCSHAkoH7
+	RZ/6oUWhd33ibIddXGzfXK/hLyMaJ8dJ9eWTyTm681hhD9dknuuUC7hwds8q0898
+	OhFt/tDLpKPrfcOcOiL+tQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796057006; x=
+	1796060606; bh=UdfhZZ1iK+FJnk/FIjb2gKqdnT6ENwH2de4Kr74R0SY=; b=Z
+	RUkqneISPIXZgMswaYtfjA7l26ARxGsbM9ghawuXN0MUuRktU5/F6IaXMgRVeoXg
+	OeLXMXdY7WYX98WEz/ZS1wh3JqYsdoG4IcDfyNDViFWu4h+of9JHS2aBTf8o6G6y
+	P5IjvnfTlQ/h02e0EAXMwwFVtU87ncsoJWwqFIXwTQd6AvEqIOkWbj3u9NMxWQOJ
+	oJdjo9slHqonLp2kUrDD6t7qkm4Pvq5zjdVoGPdw9gj62iboqe69YS7iwyLA/LAe
+	KdL5gcyCcbw+E6PLy69SCxxGv9DTmDplvjM9x0AwcSjK6jZ52K6IjQESAE7Nw6gc
+	BqvQmt+DV5EnUR5rk+4iA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796057006; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:SuLI4bxv+ICf7lHvbFwVpPrXzBRT8XdqyI0yXo6/eBSEaKw
+	7xjoycG+AeIJzPMSZg2tFJ/jjDzA3uDzSu13nMYbFgzvXxtAkHwerE5cAZtCurT1
+	yDuyKQGUBUMgSX9609Uysd5wUORyId/JFYVPt6xj3pdw8DreI6O6pT7WRT8c7ypm
+	wUlDQTU9NNXT1TeBKLvoR0ikdLL2Fi+hrJVV/N70MOhKnkugFQGNQPtaOcpsELeN
+	1Btzc98EIQKCOWRGP62YJ1PaqTbjJ4nhq8iFNYjc3cv1uEklTswsR5ULq1w+Dvvf
+	7JuwSXQooFB2mkUT/DT+ebp2pyGN8wUIQcD+FTQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:vt0Hb7Mdo5bPEMBVP0ghAuzUW+qIEISG8cXdXFq1pdY=:j0sp/NF/5XdZ6jjdhzDa9MKOHjo6wQWMQtIKFfWxb3w=;
+X-ME-Sender: <xms:qKcNa1lFm3Vrci6LcqXM0OCoXnvODfPYxsPLX6pFaaIy44rpI26w5w>
+    <xme:qKcNa7pQBYtClx60npPU6wjuGeJf9CC66V-Dqh0SywYTB6xfgZTxDhyy7mbURg4WC
+    2KrIelghU1TVT0W4pUmYzYPx6ZmZ0BWakB-7m-8xZq1Xeehik2-PQ>
+X-ME-Proxy-Cause: dmFkZTFXGs4yny/7HRfEVYQhijvOD5xSljnf1W+o68s+lQ917D+xdPzfw69gzN6WZTcg+l
+    unUiR234xeQv8tDu5xFr3isCbJ7gUmPec3RtcdqFU+S6LFCqQTRTVLn6Rxis9Z2Y4to/MX
+    Bnu5mo1ethlv1ThxRbZNQtQtjBn6QsCBMXPUPGPf0g6VmmQCbNyen74lygkGR5IKVeuGUJ
+    wwywXsiDOTTxbl0DfeEf4JU6PFaOZwqTXNvYHn4eZKm6ns1BbgjcjmQbp3tZKeDzA3s2S5
+    g14cEWxUqejAGI1gSfsYFkTOqXteHCUa+quvQgC8z9cUGbJwClOQA+YO3VVDm4MNvxcaIm
+    WoNI4BE9fXgg9SPXYRjQEiVyCxIfhEAhsnwkZU6JnMhqLl9I7HHY21swLerHy0G8hGOZ/C
+    pnodF5AInac7lw0JeUrKOS9+L8IQPdsQYb4cuypXt3WxmwBIwZUFKYTt+UPtkRHEXg7081
+    5HdwI2wbZYz7IyzQ/8MM8UfuGPccMxhorFH68ywgM6FDKi+glylDktHueXR/6b4rBQCI4o
+    GPdz8KoGBvJTFWnbQViaP2rgTTRop/H1XLrpwnBwNfRLS+kdWyuz/vtMuCbz2JhjPxXxiZ
+    LcYAMbjdzzj0HdY8Gkyu1/6Pwx2qbaStekAqkckyQJCz0z95DiVPDQRiugbw
+X-ME-Proxy: <xmx:q6cNa4VVCjk6z1yPiInyc7I2prloF9EFzTPOWb5w0I9aSnhM4FUXxQ>
+    <xmx:q6cNa9CuRNp46M_a80fkfvs_HW3aRs5PGeEH6Yi9T4PWtfpT4ZbDFQ>
+    <xmx:q6cNax2SywDfJocJE32WjyXVN9AQcH84935dp7GIIMe8nmLbPDxbVw>
+    <xmx:q6cNa1Sb5yqvW4w48YPoOUotmtlfFDxxZI7cKJLIlJzzudUuaA7ZGA>
+    <xmx:rqcNa8itDDGYWbTnYgvOxGOlHYhbA9qhIv2hFsLxgR_TB8zFoU5QAQ3J>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 34206F8009C; Mon, 30 Nov 2026 11:43:20 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,221 +115,652 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ba68924289d632fd49c4e1a42459e3a426edfd2b.1795683279.git.prakriti@synopsys.com>
+X-ThreadId: Ag0XD5FkW7ns
+Date: Mon, 30 Nov 2026 17:42:59 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>
+Cc: "Thanh Quan" <thanh.quan.xn@renesas.com>,
+ "Phong Hoang" <phong.hoang.wz@renesas.com>,
+ "Hai Pham" <hai.pham.ud@renesas.com>,
+ "Yoshihiro Shimoda" <yoshihiro.shimoda.uh@renesas.com>,
+ "Arnd Bergmann" <arnd@arndb.de>, "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Conor Dooley" <conor+dt@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Magnus Damm" <magnus.damm@gmail.com>,
+ "Manivannan Sadhasivam" <mani@kernel.org>,
+ "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Rob Herring" <robh@kernel.org>, "Tam Nguyen" <tam.nguyen.xa@renesas.com>,
+ "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>,
+ "Vinh Nguyen" <vinh.nguyen.xz@renesas.com>, "Vinod Koul" <vkoul@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
+Message-Id: <8e77b7aa-b5cb-4e60-9a01-a37bd6791b22@app.fastmail.com>
+In-Reply-To: <20261129173739.282027-2-marek.vasut+renesas@mailbox.org>
+References: <20261129173739.282027-1-marek.vasut+renesas@mailbox.org>
+ <20261129173739.282027-2-marek.vasut+renesas@mailbox.org>
+Subject: Re: [PATCH v2 2/3] phy: renesas: Add Renesas Multi-Protocol PHY driver for
+ R-Car X5H
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 08:09:35AM +0530, Prakriti Sharma wrote:
-> From: Siddhant Kumar <sidkumar@synopsys.com>
-> 
-> Add the Device Tree binding for the Synopsys DesignWare SSI Gen2
-> (DWC_ssi v2.02a) SPI controller to enable support for this hardware.
-> Describe the MMIO register region, the optional XIP memory-mapped region,
-> interrupt topology, and properties for XIP, continuous read, and prefetch
-> modes to guide SoC integrators and driver authors in describing hardware
-> properly in Device Tree.
-> 
-> This binding is required to support systems integrating the DWC SSI v2.02a
-> controller, which features per-chip-select register banks and advanced SPI
-> modes.
-> 
-> Signed-off-by: Prakriti Sharma <prakriti@synopsys.com>
-> Signed-off-by: Siddhant Kumar <sidkumar@synopsys.com>
-> ---
->  .../bindings/spi/snps,dwc-ssi-2.02a.yaml      | 191 ++++++++++++++++++
->  MAINTAINERS                                   |   7 +
->  2 files changed, 198 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
-> new file mode 100644
-> index 000000000000..7294c9b2694b
+Hi Marek,
+
+On Sun, Nov 29, 2026, at 18:37, Marek Vasut wrote:
+> From: Thanh Quan <thanh.quan.xn@renesas.com>
+>
+> Add Renesas Multi-Protocol PHY driver for R-Car X5H (R8A78000) SoC.
+>
+> This is a multiplexing PHY block with inputs from five IPs, and outputs
+> to four separate IO blocks. The five inputs are two PCIe4, two USB 3.2,
+> and ethernet PCS, each connected into the PHY with up to 4 times 2 lanes.
+> The inputs can be multiplexed to the four IO blocks as needed.
+>
+> The datasheet describes initialization procedure without many information
+> about registers' name/bits. So, this driver does contain a bit of magic
+> to initialize the hardware.
+>
+> Signed-off-by: Thanh Quan <thanh.quan.xn@renesas.com>
+> Co-developed-by: Phong Hoang <phong.hoang.wz@renesas.com>
+> Signed-off-by: Phong Hoang <phong.hoang.wz@renesas.com>
+> Co-developed-by: Hai Pham <hai.pham.ud@renesas.com>
+> Signed-off-by: Hai Pham <hai.pham.ud@renesas.com>
+> Co-developed-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
+> Signed-off-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
+> Co-developed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+
+Thanks for your patch!
+
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
-> @@ -0,0 +1,191 @@
-> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/spi/snps,dwc-ssi-2.02a.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Synopsys DesignWare SSI Gen2 SPI Controller
-> +
-> +maintainers:
-> +  - Siddhant Kumar <sidkumar@synopsys.com>
-> +  - Prakriti Sharma <prakriti@synopsys.com>
-> +
-> +description: |
+> +++ b/drivers/phy/renesas/phy-rcar-gen5-mpphy.c
+> @@ -0,0 +1,933 @@
 
-No need for '|' here.
+> struct mp_phy_priv {
+>         void __iomem *base;
+>         struct device *dev;
+>         struct dev_pm_domain_list *pd_list;
+>         struct reset_control *reset_core;
+>         struct reset_control_bulk_data reset_phy[MPPHY_NUM_CHANNELS];
+>         struct clk *clk_core;
+>         struct clk_bulk_data *clk_phy;
+>         int num_clks;
+>         const struct firmware *fw;
+>         struct regmap *map;
+>         struct mp_phy_chan_priv chan[MPPHY_NUM_CHANNELS];
+>         u32 num_lanes[MPPHY_NUM_PCIE];
+>         u32 write_cntxt1;
 
-> +  The Synopsys DesignWare SSI Gen2 (DWC_ssi v2.02a) is an enhanced SPI
-> +  controller featuring per-chip-select register banks, dedicated CS control,
-> +  and support for Standard/Dual/Quad/Octal SPI modes with DDR capability.
-> +
-> +properties:
-> +  compatible:
-> +    const: snps,dwc-ssi-2.02a
+unsigned int? Although 4 bits is sufficient, u8?
 
-Is that the only version of the IP?
+>         u32 pcs0reg5_mask;
+>         u32 cmncnt[2];  
+>         u8 sramcnt[MPPHY_NUM_CHANNELS];
+};
 
-We generally don't allow only a IP compatible because there are 
-typically SoC specific quirks. If there's no SoC (or some FPGA 
-validation platform?) yet, you can do something like:
+> +static void mp_phy_update_firmware(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +	int i;
+> +
+> +	for (i = 0; i < priv->fw->size; i += 2) {
 
-compatible:
-  items:
-    - not: {}
-    - const: snps,dwc-ssi-2.02a
+unsigned int i = ...
 
-> +
-> +  reg:
-> +    minItems: 1
-> +    items:
-> +      - description: SSI controller register space
-> +      - description: XIP memory-mapped window for direct flash access
-> +
-> +  reg-names:
-> +    minItems: 1
-> +    items:
-> +      - const: ssi_base
-> +      - const: xip_mem
-> +
-> +  interrupts:
-> +    description: |
+> +		writew(priv->fw->data[i] | (priv->fw->data[i + 1] << 8),
 
-Don't need '|'.
+get_unaligned_le16()?
 
-> +      The DWC SSI Gen2 IP exposes per-source interrupt outputs alongside a
-> +      combined ssi_intr. SoC integrators may route either the combined line,
-> +      the individual lines, or any subset. Provide either a single combined
-> +      IRQ, or one entry per declared name in interrupt-names (matching order).
-> +    minItems: 1
-> +    maxItems: 4
-> +
-> +  interrupt-names:
-> +    description: |
-> +      Optional. Naming for each physical IRQ line when the SoC breaks the
-> +      controller's interrupt output into multiple wires. Each name is gated
-> +      by its corresponding ISR bit in the controller:
-> +        "rxf"  - RX FIFO threshold  (SSI_RXF_INTR, ISR.RXFI)
-> +        "txe"  - TX FIFO threshold  (SSI_TXE_INTR, ISR.TXEI)
-> +        "txaf" - TX FIFO almost full (ssi_txaf_intr, ISR.TXAFI)
-> +        "wsf"  - Write status fail   (spi_wr_status_fail_intr, ISR.SPIWSFI)
-> +      Omit this property if the SoC combines all sources onto one wire.
-> +    minItems: 1
-> +    maxItems: 4
-> +    items:
-> +      enum: [rxf, txe, txaf, wsf]
+> +		       priv->base + MPPHY_FW_BASE + (MPPHY_FW_CH_OFFSET * phy->id) + 
+> i);
+> +	}
+> +}
 
-I would assume it's either 1 combined or all 4 interrupts, so define the 
-order.
+> +static void mp_phy_init_pcie4_ch_req(struct mp_phy_priv *priv, const int chs, const int chd,
 
-items:
-  - const: rxf
-  - const: txe
-  - const: txaf
-  - const: wsf
+unsigned int first, unsigned int last
 
-And drop minItems/maxItems.
+> +				     const u32 cntxt2, const u32 txreq)
 
-> +
-> +  clocks:
-> +    minItems: 1
-> +    items:
-> +      - description: SSI controller reference clock
-> +      - description: APB interface clock
-> +
-> +  clock-names:
-> +    minItems: 1
-> +    items:
-> +      - const: ssi_clk
-> +      - const: pclk
-> +
-> +  resets:
-> +    maxItems: 1
-> +
-> +  num-cs:
-> +    minimum: 1
-> +    maximum: 4
-> +    description:
-> +      Number of chip selects supported by the controller.
-> +
-> +  dmas:
-> +    items:
-> +      - description: TX DMA Channel
-> +      - description: RX DMA Channel
-> +
-> +  dma-names:
-> +    items:
-> +      - const: tx
-> +      - const: rx
-> +
-> +  rx-sample-delay-ns:
-> +    default: 0
-> +    description: |
-> +      Default value of the rx-sample-delay-ns property.
-> +      This value will be used if the property is not explicitly defined
-> +      for a SPI slave device.
-> +
-> +      SPI Rx sample delay offset, unit is nanoseconds.
-> +      The delay from the default sample time before the actual sample of the
-> +      rxd input signal occurs. The "rx_sample_delay" is an optional feature
-> +      of the designware controller, and the upper limit is also subject to
-> +      controller configuration.
+No need for all the consts
 
-Drop. If this is needed, then it goes in the child nodes.
+> +{
+> +	int ch;
+> +
+> +	for (ch = chs; ch <= chd; ch++) {
+
+unsigned int ch = ...
+
+Or perhaps drop ch and just increase first?
+
+> +		regmap_set_bits(priv->map, MPPHY_PXCNTXT1(ch), 0x2010002);
+> +		regmap_set_bits(priv->map, MPPHY_PXCNTXT2(ch), cntxt2);
+> +		regmap_set_bits(priv->map, MPPHY_PXTXREQ(ch), txreq);
+> +	}
+> +}
+> +
+> +static void mp_phy_init_pcie4_ch_clk(struct mp_phy_priv *priv, const int chs, const int chd)
+> +{
+> +	int ch;
+> +
+> +	for (ch = chs; ch <= chd; ch++) {
+> +		regmap_set_bits(priv->map, MPPHY_PXREFCLK(ch), 0x30);
+> +		regmap_set_bits(priv->map, MPPHY_PXREFCLK(ch), 0x4);
+> +		regmap_set_bits(priv->map, MPPHY_PXREFCLK(ch), 0x1);
+> +	}
+
+Likewise
+
+> +}
+> +
+> +static void mp_phy_init_pcie4_ch_rst(struct mp_phy_priv *priv, const int chs, const int chd)
+> +{
+> +	int ch;
+> +
+> +	for (ch = chs; ch <= chd; ch++)
+> +		regmap_set_bits(priv->map, MPPHY_PXRXCNT(ch), MPPHY_PXRXCNT_RESET_VAL);
+> +
+> +	for (ch = chs; ch <= chd; ch++)
+> +		regmap_clear_bits(priv->map, MPPHY_PXRXCNT(ch), MPPHY_PXRXCNT_RESET_VAL);
+> +}
+
+Likewise (more or less)
 
 > +
-> +  snps,xip-enabled:
-> +    type: boolean
-> +    description: |
-> +      Enable the controller XIP engine for memory-mapped flash access through
-> +      the second reg window (xip_mem). Requires that window to be described.
+> +static int mp_phy_init_pcie4(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +
+> +	if (priv->num_lanes[phy->id] == 2) {
 
-This should be dropped. OS policy as sashiko points out. And you can 
-determine XIP capable by presence of the 2nd reg entry.
+switch ()?
+
+However, I am wondering if the below can be refactored / simplified.
+The loops seem to run from 0 to num_lanes / 2 - 1, with a.o. some
+special handling for the first iteration?
+
+> +		if (phy->id == 0) {
+> +			mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x80004);
+> +			mp_phy_init_pcie4_ch_clk(priv, 0, 0);
+> +			mp_phy_init_pcie4_ch_rst(priv, 0, 0);
+> +		} else if (phy->id == 1) {
+> +			mp_phy_init_pcie4_ch_req(priv, 2, 2, 0x2020202, 0x8);
+> +			mp_phy_init_pcie4_ch_clk(priv, 2, 2);
+> +			mp_phy_init_pcie4_ch_rst(priv, 2, 2);
+> +		}
+> +	} else if (priv->num_lanes[phy->id] == 4) {
+> +		if (phy->id == 0) {
+> +			mp_phy_init_pcie4_ch_req(priv, 0, 1, 0x2020201, 0x80008);
+> +			mp_phy_init_pcie4_ch_clk(priv, 0, 1);
+> +			/* No reset pulse here. */
+> +		} else if (phy->id == 1) {
+> +			mp_phy_init_pcie4_ch_req(priv, 2, 3, 0x2020202, 0x8);
+> +			mp_phy_init_pcie4_ch_clk(priv, 2, 3);
+> +			mp_phy_init_pcie4_ch_rst(priv, 2, 3);
+> +		}
+> +	} else if (priv->num_lanes[phy->id] == 8) {
+> +		mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x8);
+> +		mp_phy_init_pcie4_ch_req(priv, 1, 3, 0x2020202, 0x8);
+> +		/* No clk settings here. */
+> +		mp_phy_init_pcie4_ch_rst(priv, 0, 3);
+> +	}
+> +
+> +	return 0;
+> +}
+
+> +static int mp_phy_init(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
+> +	int ret;
+> +
+> +	if (chan->initialized)
+> +		return 0;
+> +
+> +	/*
+> +	 * Note: Current source code support for Ethernet, PCIe initialization
+> +	 * is based on the bare metal code shared by the board team.
+> +	 */
+> +	ret = pm_runtime_get_sync(priv->pd_list->pd_devs[phy->id]);
+> +	if (ret < 0) {
+> +		dev_err(priv->dev,
+> +			"Failed to power on domain for channel %d: %d\n",
+> +			phy->id, ret);
+
+%pe and ERR_PTR(ret)?
+
+> +		return ret;
+> +	}
+> +
+> +	if (chan->protocol_id == PHY_MODE_PCIE)
+
+switch ()?
+
+> +		ret = mp_phy_init_pcie4(phy);
+> +	else if (chan->protocol_id == PHY_MODE_ETHERNET)
+> +		ret = mp_phy_init_ethernet(phy);
+> +	else
+> +		ret = mp_phy_init_usb(phy);
+> +	if (ret)
+> +		goto err_init;
+> +
+> +	chan->initialized = true;
+> +	dev_dbg(priv->dev,
+> +		"Channel %d successfully initialized for protocol %d\n",
+> +		phy->id, chan->protocol_id);
+> +
+> +	return 0;
+> +
+> +err_init:
+> +	pm_runtime_put_sync(priv->pd_list->pd_devs[phy->id]);
+> +	return ret;
+> +}
+> +
+
+> +static int mp_phy_read_poll_pcie4(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +	u32 rx_ack, tx_ack;
+> +
+> +	if (priv->num_lanes[phy->id] == 2) {
+> +		tx_ack = readl(priv->base + MPPHY_PXTXREQ(2 * phy->id));
+> +		rx_ack = readl(priv->base + MPPHY_PXRXREQ1(2 * phy->id));
+> +	} else if (priv->num_lanes[phy->id] == 4) {
+> +		tx_ack = readl(priv->base + MPPHY_PXTXREQ(2 * phy->id)) &
+> +			 readl(priv->base + MPPHY_PXTXREQ((2 * phy->id) + 1));
+> +		rx_ack = readl(priv->base + MPPHY_PXRXREQ1(2 * phy->id)) &
+> +			 readl(priv->base + MPPHY_PXRXREQ1((2 * phy->id) + 1));
+> +	} else if (priv->num_lanes[phy->id] == 8) {
+> +		tx_ack = readl(priv->base + MPPHY_PXTXREQ(0)) &
+> +			 readl(priv->base + MPPHY_PXTXREQ(1)) &
+> +			 readl(priv->base + MPPHY_PXTXREQ(2)) &
+> +			 readl(priv->base + MPPHY_PXTXREQ(3));
+> +		rx_ack = readl(priv->base + MPPHY_PXRXREQ1(0)) &
+> +			 readl(priv->base + MPPHY_PXRXREQ1(1)) &
+> +			 readl(priv->base + MPPHY_PXRXREQ1(2)) &
+> +			 readl(priv->base + MPPHY_PXRXREQ1(3));
+> +	}
+
+Again, some looping from 0 to num_lanes / 2 - 1?
 
 > +
-> +  snps,xip-continuous-mode:
-> +    type: boolean
-> +    description: |
-> +      Set XIP_CTRL continuous-transfer mode so the controller omits the
-> +      command byte on subsequent sequential reads while CS stays asserted.
-> +      The attached flash must support continuous read (for example Fast Read
-> +      Quad I/O with mode bits). Requires snps,xip-enabled.
+> +	return !(tx_ack & BIT(9)) && !(rx_ack & BIT(1));
+> +}
+> +
+> +static int mp_phy_power_on_pcie4(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +	int i, id, ret;
+> +	u32 status;
+> +
+> +	if (priv->num_lanes[phy->id] == 2 || priv->num_lanes[phy->id] == 4) {
+> +		for (i = 0; i < priv->num_lanes[phy->id] / 2; i++) {
 
-That's a property of the flash, not the controller.
+unsigned int i = ...
+
+> +			id = (2 * phy->id) + i;
+> +			ret = mp_phy_update_firmware_sram(priv->chan[id].phy);
+> +			if (ret)
+> +				return ret;
+> +		}
+> +
+> +		for (i = 0; i < priv->num_lanes[phy->id] / 2; i++) {
+> +			id = (2 * phy->id) + i;
+> +			ret = mp_phy_reg_wait(priv, MPPHY_PXSRAMCNT(id),
+> +					      SRAM_INIT_DONE, SRAM_INIT_DONE);
+> +			if (ret)
+> +				return ret;
+> +		}
+> +
+> +		for (i = 0; i < priv->num_lanes[phy->id] / 2; i++) {
+> +			id = (2 * phy->id) + i;
+> +			ret = mp_phy_reg_wait(priv, MPPHY_PXRXREQ1(id), 0x2, 0);
+> +			if (ret)
+> +				return ret;
+> +		}
+> +	} else if (priv->num_lanes[phy->id] == 8) {
+> +		for (i = 0; i < 4; i++) {
+> +			ret = mp_phy_update_firmware_sram(priv->chan[phy->id].phy);
+> +			if (ret)
+> +				return ret;
+> +		}
+> +
+> +		for (i = 0; i < 4; i++) {
+> +			ret = mp_phy_reg_wait(priv, MPPHY_PXSRAMCNT(i),
+> +					      SRAM_INIT_DONE, SRAM_INIT_DONE);
+> +			if (ret)
+> +				return ret;
+> +		}
+> +
+> +		for (i = 0; i < 4; i++) {
+> +			ret = mp_phy_reg_wait(priv, MPPHY_PXRXREQ1(i), 0x2, 0);
+> +			if (ret)
+> +				return ret;
+> +		}
+> +	}
+
+isn't the code in the two branches doing the exact same thing?
 
 > +
-> +  snps,xip-prefetch-mode:
-> +    type: boolean
-> +    description: |
-> +      Set XIP_CTRL hardware prefetch so the controller may fetch the next
-> +      line after a completed XIP access. Requires snps,xip-enabled.
+> +	ret = read_poll_timeout(mp_phy_read_poll_pcie4, status, status,
+> +				20, 2000000, false, phy);
+> +	if (ret)
+> +		dev_err(priv->dev, "TX/RX ack timeout\n");
+> +
+> +	return ret;
+> +}
+> +
+> +static int mp_phy_power_on(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
+> +	int ret;
+> +
+> +	if (!chan->initialized) {
+> +		dev_err(priv->dev, "Channel %d not initialized\n", phy->id);
+> +		return -EINVAL;
+> +	}
+> +
+> +	/*
+> +	 * The datasheet describes initialization procedure without full
+> +	 * information about the registers. Therefore, the source code is
+> +	 * based on the bare metal code shared by the board team.
+> +	 */
+> +	if (chan->protocol_id == PHY_MODE_PCIE) {
 
-Why would you not want this always?
+switch ()
+
+> +		ret = mp_phy_power_on_pcie4(phy);
+> +		if (ret)
+> +			return ret;
+> +	} else if (chan->protocol_id == PHY_MODE_ETHERNET) {
+> +		regmap_set_bits(priv->map, MPPHY_PXSRAMCNT(phy->id), SRAM_EXT_LD_DONE);
+> +		ret = mp_phy_reg_wait(priv, MPPHY_PXRXREQ1(phy->id), 0x2, 0);
+> +		if (ret)
+> +			return ret;
+> +	} else {	/* USB */
+> +		ret = mp_phy_reg_wait(priv, TCA_OFFSET(phy->id) + TCA_PSTATE_1, 0x3, 0x3);
+> +		if (ret)
+> +			return ret;
+> +
+> +		regmap_set_bits(priv->map, TCA_OFFSET(phy->id) + TCA_INTR_EN, 0x3);
+> +		regmap_set_bits(priv->map, TCA_OFFSET(phy->id) + TCA_TCPC, TCA_TCPC_VALID);
+> +		ret = mp_phy_reg_wait(priv, TCA_OFFSET(phy->id) + TCA_INTR_STS, 0x1, 0x1);
+> +		if (ret)
+> +			return ret;
+> +
+> +		regmap_set_bits(priv->map, TCA_OFFSET(phy->id) + TCA_INTR_STS, 0x1503);
+> +		regmap_set_bits(priv->map, TCA_OFFSET(phy->id) + TCA_TCPC,
+> +				TCA_TCPC_VALID |
+> +				FIELD_PREP(TCA_TCPC_MUX_CONTRL_USB_CONN,
+> +					   TCA_TCPC_MUX_CONTRL_USB_CONN));
+> +		ret = mp_phy_reg_wait(priv, TCA_OFFSET(phy->id) + TCA_INTR_STS, 0x1, 0x1);
+> +		if (ret)
+> +			return ret;
+> +
+> +		regmap_set_bits(priv->map, TCA_OFFSET(phy->id) + TCA_INTR_STS, 0x1503);
+> +	}
+> +
+> +	return 0;
+> +}
+
+> +static int mp_phy_suspend(struct device *dev)
+> +{
+> +	struct mp_phy_priv *priv = dev_get_drvdata(dev);
+> +	int i, ret;
+> +
+> +	for (i = 0; i < MPPHY_NUM_CHANNELS; i++)
+
+unsigned int i = ...
+
+> +		priv->chan[i].initialized = false;
+> +
+> +	ret = reset_control_bulk_assert(ARRAY_SIZE(priv->reset_phy), 
+> priv->reset_phy);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to assert PHY resets\n");
+
+dev_err(), as dev_err_probe() changes the probe error state in sysfs
+(everywhere).
 
 > +
-> +patternProperties:
-> +  "^.*@[0-9a-f]+$":
-> +    type: object
-> +    $ref: spi-peripheral-props.yaml
-
-This is not how this schema is used. Drop.
-
-> +    additionalProperties: true
+> +	clk_bulk_disable_unprepare(priv->num_clks, priv->clk_phy);
 > +
-> +    properties:
-> +      reg:
-> +        minimum: 0
-> +        maximum: 3
+> +	return 0;
+> +}
+
+> +static int mp_phy_resume(struct device *dev)
+> +{
+> +	struct mp_phy_priv *priv = dev_get_drvdata(dev);
+> +	int i, ret;
 > +
-> +      rx-sample-delay-ns:
-> +        description:
-> +          Per-device Rx sample delay override, in nanoseconds.
+> +	ret = clk_bulk_prepare_enable(priv->num_clks, priv->clk_phy);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to enable PHY clocks\n");
+> +
+> +	ret = reset_control_bulk_reset(ARRAY_SIZE(priv->reset_phy), priv->reset_phy);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to deassert PHY resets\n");
+> +
+> +	/* Reload configuration */
+> +	regmap_set_bits(priv->map, MPPHY_CMNCNT1, priv->cmncnt[0]);
+> +	regmap_write(priv->map, MPPHY_CMNCNT2, priv->cmncnt[1]);
+> +
+> +	for (i = 0; i < MPPHY_NUM_CHANNELS; i++) {
 
-This property is already supported in spi-peripheral-props.yaml, so no 
-need to define it again here.
+unsigned int i = ...
 
-Rob
+> +		regmap_set_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
+> +		regmap_write(priv->map, MPPHY_PXSRAMCNT(i), priv->sramcnt[i]);
+> +
+> +		if (priv->write_cntxt1 & BIT(i)) {
+> +			regmap_write(priv->map, MPPHY_CHAN_BASE(i) + 0x10c, 0xff0ff);
+> +			regmap_write(priv->map, MPPHY_PXCNTXT1(i), 0x180023);
+> +		}
+> +
+> +		regmap_clear_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
+> +	}
+> +
+> +	regmap_clear_bits(priv->map, MPPHY_PCS0REG1, MPPHY_PCS0REG1_VAL);
+> +	/*
+> +	 * Release only the PCIe PHYs here. Ethernet PCS released while its
+> +	 * PHY is still not initialized blocks the PCIe40 rate change (link
+> +	 * stuck at Gen1).
+> +	 */
+> +	regmap_clear_bits(priv->map, MPPHY_PCS0REG5, priv->pcs0reg5_mask);
+> +
+> +	return 0;
+> +}
+> +
+> +static struct phy *mp_phy_xlate(struct device *dev,
+> +				const struct of_phandle_args *args)
+> +{
+> +	struct mp_phy_priv *priv = dev_get_drvdata(dev);
+> +	int id;
+
+u32
+
+> +
+> +	if (args->args_count != 2) {
+> +		dev_err(dev, "Invalid args_count: %d\n", args->args_count);
+> +		return ERR_PTR(-EINVAL);
+> +	}
+> +
+> +	id = args->args[0];
+> +
+> +	if (id > MPPHY_NUM_CHANNELS) {
+> +		dev_err(dev, "Invalid channel ID: %d\n", id);
+
+%u
+
+> +		return ERR_PTR(-EINVAL);
+> +	}
+> +
+> +	return priv->chan[id].phy;
+> +}
+> +
+> +static int mp_phy_parse_dt(struct platform_device *pdev, struct mp_phy_priv *priv)
+> +{
+> +	u32 phy_type[2 * MPPHY_NUM_CHANNELS];
+> +	u32 ext_ref_clk[MPPHY_NUM_CHANNELS];
+> +	u32 out_ref_clk[MPPHY_NUM_CHANNELS];
+> +	struct device *dev = &pdev->dev;
+> +	int i, ret;
+
+unsigned int i
+
+> +
+> +	ret = device_property_read_u32_array(dev, "renesas,phy-type", phy_type, 8);
+> +	if (ret < 0)
+> +		return dev_err_probe(dev, -EINVAL, "Failed to read PHY configuration\n");
+> +
+> +	ret = device_property_read_u32_array(dev, "renesas,external-ref-clock",
+> +					     ext_ref_clk, 4);
+> +	if (ret < 0)
+> +		return dev_err_probe(dev, -EINVAL, "Failed to read PHY clock configuration\n");
+> +
+> +	ret = device_property_read_u32_array(dev, "renesas,output-repeat-ref-clock",
+> +					     out_ref_clk, 4);
+> +	if (ret < 0)
+> +		return dev_err_probe(dev, -EINVAL, "Failed to read PHY clock out configuration\n");
+> +
+> +	/* Test whether the supplied configuration is valid. */
+> +	for (i = 0; i < ARRAY_SIZE(mp_phy_valid_configs); i++) {
+> +		if (phy_type[0] == mp_phy_valid_configs[i].phy_type[0] &&
+> +		    phy_type[1] == mp_phy_valid_configs[i].phy_type[1] &&
+> +		    phy_type[2] == mp_phy_valid_configs[i].phy_type[2] &&
+> +		    phy_type[3] == mp_phy_valid_configs[i].phy_type[3] &&
+> +		    phy_type[4] == mp_phy_valid_configs[i].phy_type[4] &&
+> +		    phy_type[5] == mp_phy_valid_configs[i].phy_type[5] &&
+> +		    phy_type[6] == mp_phy_valid_configs[i].phy_type[6] &&
+> +		    phy_type[7] == mp_phy_valid_configs[i].phy_type[7])
+
+memcmp()
+
+> +			break;
+> +	}
+> +
+> +	if (i == ARRAY_SIZE(mp_phy_valid_configs))
+> +		return dev_err_probe(dev, -EINVAL, "Incorrect PHY configuration\n");
+> +
+> +	/* Infer PCIe lane count from renesas,phy-type DT property. */
+> +	priv->num_lanes[0] = mp_phy_valid_configs[i].num_lanes[0];
+> +	priv->num_lanes[1] = mp_phy_valid_configs[i].num_lanes[1];
+> +
+> +	priv->cmncnt[0] = 0;
+> +	priv->cmncnt[1] = 0x33330000;	/* All res_{ack,req}_in_sel are 1 */
+> +
+> +	for (i = 0; i < MPPHY_NUM_CHANNELS; i++) {
+> +		priv->chan[i].initialized = false;
+> +		priv->chan[i].protocol_id = PHY_MODE_INVALID;
+> +
+> +		if (phy_type[2 * i] == PHY_TYPE_PCIE) {
+
+switch ()
+
+> +			priv->chan[i].protocol_id = PHY_MODE_PCIE;
+> +			priv->sramcnt[i] = 0x3;
+> +			priv->pcs0reg5_mask |= MPPHY_PCS0REG5_CH(i);
+> +			if (phy_type[(2 * i) + 1] == 0)	/* Channel 0 */
+> +				priv->cmncnt[0] |= 0x0 << (i * 8);
+> +			else				/* Channel 1 */
+> +				priv->cmncnt[0] |= 0x2 << (i * 8);
+> +		} else if (phy_type[2 * i] == PHY_TYPE_XPCS) {
+> +			priv->chan[i].protocol_id = PHY_MODE_ETHERNET;
+> +			priv->sramcnt[i] = 0x0;
+> +			priv->write_cntxt1 |= BIT(i);
+> +			priv->cmncnt[0] |= 0x1 << (i * 8);
+> +		} else if (phy_type[2 * i] == PHY_TYPE_USB3) {
+> +			priv->chan[i].protocol_id = PHY_MODE_USB_OTG;
+> +			priv->sramcnt[i] = 0x9;
+> +			priv->cmncnt[0] |= 0x3 << (i * 8);
+> +		} else {
+> +			/* Cannot be reached. */
+> +			return -EINVAL;
+> +		}
+> +
+> +		if (ext_ref_clk[i])
+> +			priv->cmncnt[1] |= BIT(i * 4);
+> +
+> +		if (out_ref_clk[i])
+> +			priv->cmncnt[1] |= BIT((i * 4) + 1);
+> +	}
+> +
+> +	return 0;
+> +}
+
+> +static int mp_phy_probe(struct platform_device *pdev)
+> +{
+
+> +	for (i = 0; i < MPPHY_NUM_CHANNELS; i++) {
+
+unsigned int i = ...
+
+> +		priv->chan[i].phy = devm_phy_create(dev, NULL, &mp_phy_ops);
+> +		if (IS_ERR(priv->chan[i].phy)) {
+> +			return dev_err_probe(dev, PTR_ERR(priv->chan[i].phy),
+> +					     "Failed to create PHY %d\n", i);
+> +		}
+> +
+> +		priv->chan[i].phy->id = i;
+> +		phy_set_drvdata(priv->chan[i].phy, priv);
+> +	}
+> +
+> +	ret = mp_phy_resume_early(dev);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to resume PHY\n");
+> +
+> +	ret = pm_runtime_get_sync(dev);
+> +	if (ret) {
+> +		dev_err_probe(dev, ret, "Failed to get runtime PM\n");
+> +		goto err_resume;
+> +	}
+> +
+> +	return 0;
+> +
+> +err_resume:
+> +	mp_phy_suspend_late(dev);
+> +	return ret;
+> +}
+> +
+> +static const struct dev_pm_ops mp_phy_pm_ops = {
+> +	SET_RUNTIME_PM_OPS(mp_phy_suspend, mp_phy_resume, NULL)
+
+RUNTIME_PM_OPS() (which includes pm_sleep_ptr())
+
+> +	SET_LATE_SYSTEM_SLEEP_PM_OPS(mp_phy_suspend_late, mp_phy_resume_early)
+
+LATE_SYSTEM_SLEEP_PM_OPS()
+
+> +};
+> +
+> +static const struct of_device_id mp_phy_of_match[] = {
+> +	{ .compatible = "renesas,rcar-gen5-mpphy" },
+> +	{ /* sentinel */ }
+> +};
+> +MODULE_DEVICE_TABLE(of, mp_phy_of_match);
+> +
+> +static struct platform_driver mp_phy_driver = {
+> +	.probe	= mp_phy_probe,
+> +	.driver	= {
+> +		.name		= "renesas-mpphy",
+> +		.of_match_table	= mp_phy_of_match,
+> +		.pm		= &mp_phy_pm_ops,
+
+pm_sleep_ptr()
+
+> +		.probe_type	= PROBE_PREFER_ASYNCHRONOUS,
+> +	},
+> +};
+> +
+> +module_platform_driver(mp_phy_driver);
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
