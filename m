@@ -1,104 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796009062;
-	b=D8/Qn413dJe4WTwYsU9agz+vKp3eSs7RmUj7rPNw35yaxb6vTZdo1v6on6CVgtdU0ONt
-	 9peh9ccqRHYk1DiJG7MlXZYni9087kcEp/rZGlILFfOKKwzfvND7dME36g6jU3fNnvb1c
-	 a4ljPWYPHN4uWaSMki7OcdjS3DwlpjCYR46hlmDpVS/cVBNXpxjGt04Xheh3iJp+xYd5X
-	 yc0jhMZJWCXM6kScHrRUnZRh4pyZF6D8Y2FY8iIw4FyPTJWqP8oTK/DTemjv/jngxBBLD
-	 JJo/XlKHmFMUeqDhuAeXI44AbPGqjQz/Cr2hKoxy+E9PAytdoc2npT/IpV0jegshQfA==
+	t=1796009284;
+	b=mb91dZzHnpBA1Wm4ozzadFFtxj/Pqn2IjRZPEeVQvpv/Q/ZQnzxH8eByVhoM3ERkEcOk
+	 g5iF0BpcF7Wjj06WPbPb9Jn//y06fFxbttHw62IcDkQ/VRiHZzhdrt0vmQBf4eZMb+laR
+	 s/WuDfRzR3HOD9Vkoz6A3dzZDFTcJKigWy4dEyyw15Tyxqp1EL3lhwspwE5KrwJ0FmacA
+	 jIcpkRTEwzVcg7lkZ+iATyN3OzR/7Vz2FSnnu8A3Yv1fQtMhMy2Q10l8+nrCIR1DZTMRe
+	 1vXbEcnTZzFiNkWxh/e3Ra+IcdBumBwwwdX++nh3cW37dZLYjqY7S3HYwSGPLP1nljA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796009062;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KjOU7YARtrXAbkjxgoW/D83MupO/fBHcHqOARUheMbc=;
-	b=CAv/VJOsS+5Ewhk0JV/P7j51D3H/oY6TimEiwmvpFGZYgElpNLr+MButEeo7kBpMY7wd
-	 rrlsuSqJpqf+HQTFsUcZ4w6Oyu5BvVW64tVm5IYEBQh8YMpW92fS5O5+1paiKFFL10vRJ
-	 FmSiqlLY8mt87PTDSBnjuPolylOAmqVts53PRF9jn+JakoXNku1XY0XsMSdgDshvOXfx7
-	 fpOuskbd3CKNFhilZzowm5V8BeK8+7YrzdFSs5KuYB5w31gKgKU0vGX/cYQEgZNN/pt3t
-	 8FJA8hU+QJastucSGjdwiPTuKWn2qGBtVhdbdt1EF24lsUWxOVUnS6mav/FbJassnUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796009284;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=2KuQIYH4/royY7vc0xbwmFkhbHHi03+CQxFVVUwJ9eA=;
+	b=GvwCDtjonaJmBG6fIZWXHLNrG7qNJgJxLqoc4RfS6VPANAVUkrMMIzvf91sMJp+XtsD7
+	 IAFnhkkhC3RPq4Cng9UNW4VqKgau+oyijxm5dmuPY4K8gY3lp9STG6Pd+GMD8LFCo2J4r
+	 UXJNnUeEog/AHAny+LK34GIThNLg93tqOuaWXDmm0eJyB2sZd5ArGS+13SdTHhT8OyYNo
+	 uwCneGVjg7E0uJ53G/uKvyHJ/ZisWNVZPS/7C7Z51ZeuZu9BcHaHfgrRGoq7il91CZtcK
+	 NqTzor3Hs2WLC/sKDaT3LzYMxsBL03LGtrahvO6l3jPtWJ+EADqW7z8HIgXQuapf2+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iJ0KXfti;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sO9PiIII;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8D9606A336
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 03:24:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C8D9606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999A0606A31C;
+	Mon, 30 Nov 2026 03:28:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 999A0606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iJ0KXfti
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso1382761a91.2
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 19:24:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796009062; x=1796613862; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KjOU7YARtrXAbkjxgoW/D83MupO/fBHcHqOARUheMbc=;
-        b=iJ0KXftiaWJbiNxhrObk97PgqtEN6JUmK9R+iG4OJ1yB5B9fFIEbz703KfzGbIF890
-         ZRH+AAiNFqZtNqasiZbReXNo7uJt5ehWZOlUEzQ843e2mvV9tPJ3pl97MAU5794ixPUH
-         bWuhL6eAAqPvee5fWjQ+d4ta7HODV7325eazKDux8EgogrO9Q1o4HsQhqbX6S30Ed+Lr
-         t3q6aYu1jqTQJ3wgUbMnuTj58YRZpVasA+GtqIOOUTMbd5ym3mpDl4B7ZKjYMYn2rgIH
-         /4PE3wrMwobIbuolJyBQm+NDgBRP4CIujknFTi+CU/ptS8nrJwcIv/BTjCeaD2ubVF45
-         99vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796009062; x=1796613862;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KjOU7YARtrXAbkjxgoW/D83MupO/fBHcHqOARUheMbc=;
-        b=MwTyXJdZ4vksI6XQouo9vsBPb6Du3FEn/HO8lBkAD64sSt/nRkWdzmGCdvDre4ezoV
-         oqAYeWTqCVkfiq/ExO8IV+5G+AsBU54C8JLdz2gQsEwrWTPYNn3Py0ibFF0EfJlW+YiC
-         k7Z7ZinFq247MLpgrpGiV00WLasZ7pIdRAmNZkY6z5m45p4nApHCPV+DQ/DDT3VYDA5s
-         YEVcZB20cLR3D9OhXMWfRyWCeU32imsUSWp18C62lwF//LFTWgp8qc5z3jiWmxQeA22U
-         lISoameAsEnvWuoSriWxlTYjucM6YcA7HzvyyGgoV51ak4W3+8xWmS2xcqnKJMCUyIWM
-         m9Bg==
-X-Forwarded-Encrypted: i=1; AL+hErGrkY9IJefatJQrCtxB5E71XnyPx+Xxxz52pSVQi6+L26JfHs80/sY4irLWg/d200d4YKi/r61k11YW@vger.kernel.org
-X-Gm-Message-State: APuU4Z/oBEEYdwXaZsOMhn8QRnrgpuK7I/qgsfFcKdA7b4vAt8uTFMT3
-	pdCF4C3OOJ8T2eVwMhOH0eOGIkjlpiP0SHL4N+JdlY/qshIjuj1PEfhj
-X-Gm-Gg: AZFdTZfvhvh1LOrqG5K45NQ8IdR1u2zsggvfNxMFccs2D2nV01DSM6BeP/7qPOVlFOA
-	0P08Bxh828sbsNeQAwgkx5sSXIUlfRnA04rENqSHAhaq07vxhmFs0aBGz8lrZO6Qo6g3TIpU1/1
-	nQE2CDeiMG8Ep9AW0MlTdj+mN/Sh9uJ/qqcjYKAasSfOgLchMvCmS9emIJf85lzgeRQq9pX6wWW
-	ugbYKlVYp4VxJdZzk62rtXJaL+3sn02EOLDSAeaE60HoGINdYyECZHuEoYzO5j0YLeRjG6tUYkf
-	/6WTIFomXGY6sTnb6olnJXUOvoV1v1lCrCi/hi9/8DvfdTjFqhHan/W3/PN225SVR7WSmR/oOzR
-	2f81jy64fePfDiOyx+ffBmxPZQI/bEnl0QfEzCIwcrWlovGvtNCuKVDpSi4fsLYc0JbHVKiTe77
-	0ESVeJk3BoSeGtHgybrOw38MpWcEJcbaIDMHuJjNDDJQS+nuHvmAth2zYS4Mf80XJvIy+sOI00R
-	gq+EC0f2ycoMFr9w6MjJC0jedIJfJvW4tin0y51YIVmDQKOgImiTHhR3SL93x2aIAgfMk/BX6d3
-	dqt9NXpv5XK6dc0Y6N02pz/InKBjQdhm5xrB7kVq4WfNq+JWK2FMkYhjbTmRvl/f7fZLpIbp42Q
-	lvr9WKIwvX9I=
-X-Received: by 2002:a17:90b:4ccb:b0:3a0:7261:d58e with SMTP id 98e67ed59e1d1-3b41c8dc8aemr31953218a91.22.1796009061898;
-        Sun, 29 Nov 2026 19:24:21 -0800 (PST)
-Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b409330ae8sm53207150a91.7.2026.11.29.19.24.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:24:21 -0800 (PST)
-From: Zi-Yu Chen <zychennvt@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Cc: Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sO9PiIII
+Received: from killaraus.ideasonboard.com (sp49-96-232-4.msc.dcmisp.ne.jp [49.96.232.4])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id A8B582F8;
+	Mon, 30 Nov 2026 04:25:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796009124;
+	bh=iUGDcCKsFIXrfBftQhAwGvBxajX6AZ+BLZit51KsDfk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=sO9PiIIIAt4hxopF7IeY2xK0Opoz33DEsV5/lSQqsemUhlyo3UFnKz2EXdW479MNO
+	 cBFItcqXItwJyfsNpwLC+Swy1ZI5+gxiJEFSlRVcArbNuKe+VYMXcSPUYGZQANQeIr
+	 Ynt8QU9tU217YIIGA0/tO6jPFi2DsaopvLYIyL48=
+Date: Mon, 30 Nov 2026 12:27:51 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Jai Luthra <jai.luthra@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Zi-Yu Chen <zychennvt@gmail.com>
-Subject: [PATCH RESEND v12 3/3] arm64: dts: nuvoton: Add I2C nodes for MA35D1 SoC
-Date: Mon, 30 Nov 2026 11:23:46 +0800
-Message-Id: <20261130032346.1720769-4-zychennvt@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130032346.1720769-1-zychennvt@gmail.com>
-References: <20261130032346.1720769-1-zychennvt@gmail.com>
+	Alexander Shiyan <eagle.alexander923@gmail.com>,
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v7 06/18] media: sony-starvis2: Allow runtime control of
+ link frequency
+Message-ID: <20261130032751.GA24781@killaraus.ideasonboard.com>
+References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
+ <20261029-media-starvis2-v7-6-b33a1332fdfc@raspberrypi.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,140 +69,201 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261029-media-starvis2-v7-6-b33a1332fdfc@raspberrypi.com>
 
-Add I2C controller nodes to the MA35D1 SoC dtsi file.
-Also, enable the I2C2 interface on the MA35D1 SOM board and
-configure its pinctrl to allow communication with the onboard
-NAU8822 audio codec
+On Thu, Oct 29, 2026 at 02:18:27PM +0000, Dave Stevenson wrote:
+> DT allows configuration of multiple link frequencies.
+> V4L2_CID_LINK_FREQ allows read write control.
+> 
+> Join these up so that link frequency can be configured at run time,
+> as long as the sensor isn't streaming.
+> 
+> Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+> ---
+>  drivers/media/i2c/sony-starvis2.c | 79 +++++++++++++++++++++++++++------------
+>  1 file changed, 55 insertions(+), 24 deletions(-)
+> 
+> diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
+> index 5dcd760c1a27..340f2ff0ef87 100644
+> --- a/drivers/media/i2c/sony-starvis2.c
+> +++ b/drivers/media/i2c/sony-starvis2.c
+> @@ -727,6 +727,7 @@ struct starvis2 {
+>  	struct v4l2_ctrl *exposure;
+>  	struct v4l2_ctrl *vblank;
+>  	struct v4l2_ctrl *hblank;
+> +	struct v4l2_ctrl *link_freq;
+>  
+>  	/* Track VMAX for exposure updates */
+>  	u32 vmax;
+> @@ -757,6 +758,7 @@ static int starvis2_set_ctrl(struct v4l2_ctrl *ctrl)
+>  	struct starvis2 *starvis2 = container_of_const(ctrl->handler, struct
+>  						       starvis2, ctrl_handler);
+>  	struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
+> +	const struct starvis2_variant *variant = starvis2->variant;
+>  	const struct v4l2_mbus_framefmt *format;
+>  	struct v4l2_subdev_state *state;
+>  	int ret = 0;
+> @@ -780,6 +782,23 @@ static int starvis2_set_ctrl(struct v4l2_ctrl *ctrl)
+>  			return ret;
+>  	}
+>  
+> +	if (ctrl->id == V4L2_CID_LINK_FREQ) {
+> +		u32 hmax = variant->hmax_min_link_freq[ctrl->val];
+> +		s32 hblank;
+> +
+> +		if (starvis2->lane_mode == STARVIS2_LANEMODE_4L)
+> +			hmax = max(hmax >> 1, variant->hmax_min_pixel_array);
+> +
+> +		hblank = hmax * variant->pix_per_clk -
+> +					variant->active_area.width;
 
-Signed-off-by: Zi-Yu Chen <zychennvt@gmail.com>
----
- .../boot/dts/nuvoton/ma35d1-som-256m.dts      | 20 ++++++
- arch/arm64/boot/dts/nuvoton/ma35d1.dtsi       | 72 +++++++++++++++++++
- 2 files changed, 92 insertions(+)
+Wrong indentation.
 
-diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts b/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
-index a029b660e8dc..488567f830a6 100644
---- a/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
-+++ b/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
-@@ -57,6 +57,18 @@ &clk {
- 			   "integer";
- };
- 
-+&i2c2 {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_i2c2>;
-+
-+	nau8822: audio-codec@1a {
-+		compatible = "nuvoton,nau8822";
-+		reg = <0x1a>;
-+		nuvoton,spk-btl;
-+	};
-+};
-+
- &pinctrl {
- 	uart-grp {
- 		pinctrl_uart0: uart0-pins {
-@@ -100,6 +112,14 @@ pinctrl_uart16: uart16-pins {
- 			power-source = <1>;
- 		};
- 	};
-+
-+	i2c-grp {
-+		pinctrl_i2c2: i2c2-pins {
-+			nuvoton,pins = <1 8 4>,
-+				       <1 9 4>;
-+			bias-disable;
-+		};
-+	};
- };
- 
- &uart0 {
-diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
-index 7228ad4735b5..28488889f564 100644
---- a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
-+++ b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
-@@ -372,6 +372,78 @@ uart15: serial@407f0000 {
- 			status = "disabled";
- 		};
- 
-+		i2c0: i2c@40800000 {
-+			compatible = "nuvoton,ma35d1-i2c";
-+			reg = <0x0 0x40800000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&clk I2C0_GATE>;
-+			clock-frequency = <100000>;
-+			resets = <&sys MA35D1_RESET_I2C0>;
-+			status = "disabled";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+		};
-+
-+		i2c1: i2c@40810000 {
-+			compatible = "nuvoton,ma35d1-i2c";
-+			reg = <0x0 0x40810000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&clk I2C1_GATE>;
-+			clock-frequency = <100000>;
-+			resets = <&sys MA35D1_RESET_I2C1>;
-+			status = "disabled";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+		};
-+
-+		i2c2: i2c@40820000 {
-+			compatible = "nuvoton,ma35d1-i2c";
-+			reg = <0x0 0x40820000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&clk I2C2_GATE>;
-+			clock-frequency = <100000>;
-+			resets = <&sys MA35D1_RESET_I2C2>;
-+			status = "disabled";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+		};
-+
-+		i2c3: i2c@40830000 {
-+			compatible = "nuvoton,ma35d1-i2c";
-+			reg = <0x0 0x40830000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 98 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&clk I2C3_GATE>;
-+			clock-frequency = <100000>;
-+			resets = <&sys MA35D1_RESET_I2C3>;
-+			status = "disabled";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+		};
-+
-+		i2c4: i2c@40840000 {
-+			compatible = "nuvoton,ma35d1-i2c";
-+			reg = <0x0 0x40840000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 123 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&clk I2C4_GATE>;
-+			clock-frequency = <100000>;
-+			resets = <&sys MA35D1_RESET_I2C4>;
-+			status = "disabled";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+		};
-+
-+		i2c5: i2c@40850000 {
-+			compatible = "nuvoton,ma35d1-i2c";
-+			reg = <0x0 0x40850000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 124 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&clk I2C5_GATE>;
-+			clock-frequency = <100000>;
-+			resets = <&sys MA35D1_RESET_I2C5>;
-+			status = "disabled";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+		};
-+
- 		uart16: serial@40880000 {
- 			compatible = "nuvoton,ma35d1-uart";
- 			reg = <0x0 0x40880000 0x0 0x100>;
+> +
+> +		ret = __v4l2_ctrl_modify_range(starvis2->hblank, hblank,
+> +					       starvis2->hblank->maximum,
+> +					       starvis2->hblank->step, hblank);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+>  	/*
+>  	 * Only apply control values when device is powered on (RPM ACTIVE)
+>  	 * and streaming (usage count != 0)
+> @@ -826,6 +845,12 @@ static int starvis2_set_ctrl(struct v4l2_ctrl *ctrl)
+>  		cci_write(starvis2->cci, STARVIS2_REG_WINMODEV, ctrl->val,
+>  			  &ret);
+>  		break;
+> +	case V4L2_CID_LINK_FREQ:
+> +		/* The STARVIS2_LINK_FREQ_ enums match up with the register */
+> +		cci_write(starvis2->cci, STARVIS2_REG_DATARATE_SEL, ctrl->val,
+> +			  &ret);
+> +		break;
+> +
+>  	default:
+>  		dev_warn(&client->dev,
+>  			 "ctrl(id:0x%x,val:0x%x) is not handled\n",
+> @@ -940,9 +965,6 @@ static int starvis2_write_common(struct starvis2 *starvis2)
+>  
+>  	cci_write(starvis2->cci, STARVIS2_REG_INCK_SEL, starvis2->inck_sel_val,
+>  		  &ret);
+> -	cci_write(starvis2->cci, STARVIS2_REG_DATARATE_SEL,
+> -		  __fls(starvis2->link_freq_bitmap),
+> -		  &ret);
+>  	cci_write(starvis2->cci, STARVIS2_REG_LANEMODE, starvis2->lane_mode,
+>  		  &ret);
+>  
+> @@ -1022,6 +1044,8 @@ static int starvis2_enable_streams(struct v4l2_subdev *sd,
+>  		goto err_rpm_put;
+>  	}
+>  
+> +	__v4l2_ctrl_grab(starvis2->link_freq, true);
+> +
+>  	return 0;
+>  
+>  err_rpm_put:
+> @@ -1046,6 +1070,8 @@ static int starvis2_disable_streams(struct v4l2_subdev *sd,
+>  	if (ret)
+>  		dev_err(&client->dev, "%s failed to stop stream\n", __func__);
+>  
+> +	__v4l2_ctrl_grab(starvis2->link_freq, false);
+> +
+>  	pm_runtime_put(&client->dev);
+>  
+>  	return ret;
+> @@ -1212,7 +1238,6 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+>  	struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
+>  	const struct starvis2_variant *variant = starvis2->variant;
+>  	struct v4l2_fwnode_device_properties props;
+> -	struct v4l2_ctrl *link_freq;
+>  	s32 hblank, max_hblank, vblank, max_vblank;
+>  	u32 hmax;
+>  	int ret;
+> @@ -1228,25 +1253,26 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+>  
+>  	starvis2->vmax = starvis2->variant->vmax_default;
+>  
+> -	hmax = variant->hmax_min_link_freq[__fls(starvis2->link_freq_bitmap)];
+> -	if (starvis2->lane_mode == STARVIS2_LANEMODE_4L)
+> -		hmax = max(hmax >> 1, variant->hmax_min_pixel_array);
+> -
+>  	/* PIXEL_RATE is fixed and read-only */
+>  	v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops, V4L2_CID_PIXEL_RATE,
+>  			  starvis2->variant->pixel_rate,
+>  			  starvis2->variant->pixel_rate, 1,
+>  			  starvis2->variant->pixel_rate);
+>  
+> -	/* LINK_FREQ is also read only */
+> -	link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr, &starvis2_ctrl_ops,
+> -					   V4L2_CID_LINK_FREQ,
+> -					   ARRAY_SIZE(link_freqs) - 1,
+> -					   __ffs(starvis2->link_freq_bitmap),
+> -					   link_freqs);
+> -
+> -	if (link_freq)
+> -		link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+> +	starvis2->link_freq =
+> +		v4l2_ctrl_new_int_menu(ctrl_hdlr, &starvis2_ctrl_ops,
+> +				       V4L2_CID_LINK_FREQ,
+> +				       __fls(starvis2->link_freq_bitmap),
+> +				       __ffs(starvis2->link_freq_bitmap),
+> +				       link_freqs);
+> +	if (!starvis2->link_freq)
+> +		goto err_free_handler;
+> +
+> +	v4l2_ctrl_modify_range(starvis2->link_freq,
+> +			       __ffs(starvis2->link_freq_bitmap),
+> +			       __fls(starvis2->link_freq_bitmap),
+> +			       ~starvis2->link_freq_bitmap,
+> +			       __ffs(starvis2->link_freq_bitmap));
+>  
+>  	vblank = starvis2->vmax - starvis2->variant->active_area.height;
+>  	max_vblank = STARVIS2_VMAX_MAX - starvis2->variant->active_area.height;
+> @@ -1254,6 +1280,10 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+>  					     V4L2_CID_VBLANK, vblank, max_vblank,
+>  					     2, vblank);
+>  
+> +	hmax = variant->hmax_min_link_freq[starvis2->link_freq->val];
+> +	if (starvis2->lane_mode == STARVIS2_LANEMODE_4L)
+> +		hmax = max(hmax >> 1, variant->hmax_min_pixel_array);
+> +
+>  	hblank = hmax * starvis2->variant->pix_per_clk -
+>  					starvis2->variant->active_area.width;
+
+There's a similar calculation in starvis2_set_ctrl(). Please factor them
+out to a separate function, with a comment to explain the logic.
+
+>  	max_hblank = STARVIS2_HMAX_MAX * starvis2->variant->pix_per_clk -
+> @@ -1288,17 +1318,18 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+>  
+>  	v4l2_ctrl_new_fwnode_properties(ctrl_hdlr, &starvis2_ctrl_ops, &props);
+>  
+> -	if (ctrl_hdlr->error) {
+> -		ret = ctrl_hdlr->error;
+> -		dev_err(&client->dev, "%s control init failed (%d)\n",
+> -			__func__, ret);
+> -		v4l2_ctrl_handler_free(ctrl_hdlr);
+> -		return ret;
+> -	}
+> +	if (ctrl_hdlr->error)
+> +		goto err_free_handler;
+>  
+>  	starvis2->sd.ctrl_handler = ctrl_hdlr;
+>  
+>  	return 0;
+> +
+> +err_free_handler:
+> +	dev_err(&client->dev, "%s control init failed (%d)\n",
+> +		__func__, ctrl_hdlr->error);
+> +
+> +	return v4l2_ctrl_handler_free(ctrl_hdlr);
+>  }
+>  
+>  static int starvis2_check_hwcfg(struct device *dev, struct starvis2 *starvis2)
+
 -- 
-2.34.1
+Regards,
 
+Laurent Pinchart
