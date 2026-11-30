@@ -1,108 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796007004;
-	b=hLNc9oUHahY3lFi+cBAYYk9b7gumJAQHwIXV3+9W3yVqw9oppYNEtxfYFo8RayiYx4cf
-	 64HIYATTeCIee1niyt239rEQSHl+nO9G/omoN5xwfyzYrLbvuaCX0U1Z5sHPhb0wSnefI
-	 CFxZK9VzrfTIPRw/bJB26lg3SHjWA6NTs5hA+IIroQ3Iu1m1m2NTPJPCHP37ua236cZMP
-	 xyg+clhW3cme1RfIWcxC+49qI6pw9ZQ8fkJsePYHT3j4Sp41EA3p1rzjbVJOQZHyOEjhb
-	 za4xX6K72pnBwBAHHr5ZHq1z2dEIiYBGDGRH5uvz3anM9mNIWNpP8iK/zZxOn9dI5fw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007004;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1OcegBGgzMhyJHTOampE+sdhov0VIJOKfHBVYIjyRl0=;
-	b=fbV53XKLdBPkFsOL4TYqxvEb9eEBYQhqmDopnGQAjNGa9uKIZbFhN+9HZRc5NIozHm1e
-	 lILsX2C9c46WWtWcu//VUys0fPXK6bFVrT6+pvOfG6Bzt5abcG3XaZwgX7ka8f51uz/i2
-	 rT6wCKbygduFjXEfuXxTuvf0/fCSRTqEUN/Z4XuHB+1eyK/cNtA03Pv6fZ+FI6LAmnKZ6
-	 MykuNpQcik1Pc0O536UO8+QLtSnBOtPxYBHJL9L3THpvg0PuZMWgm/7+PUyOD0C7PhNu2
-	 wOl7cgcjP1GdArQ/d8weF0cyBQtvykh+s7sNwprDlRPIoHJ6JSrjwUY1L89AwfhhdaA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sVwWwsI+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.53
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010053.outbound.protection.outlook.com [52.101.56.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796007200;
+	b=KDnvYzGIJZAf6U+yub4lTPU1toAL4ZFbq64qAG8w8Wy0G79EqCPLIcokIlmXIuqRjf4N
+	 TpcQ7pW0BOjr8h7/c0K8F2Zs0DEAL6WpVrRCTk9LFaYVR6PTmMPm2pHefulFPxT1oql8I
+	 FilpwZziw7f9D5ICu2EqPvzUD0GcX4B2PWlEudVD6S6/0LouoULfEaaIFc4x+67Xoae3O
+	 vPM7zl6fj0EvNqSum+IuufvAPddyuQdsVsSSVjfnEhfp4fQlgI3jkk5CokCK1z4V8dyFh
+	 jeP9YUbf3g6wUy1fe9xnxbN8GtIwRBD/yWdzdFXC0GpI/snLogf2GIztxFRMuQSSL1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007200;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=T7W99XmctIYQQLw5WS5MAqNrJ4GqX6TIQWdsJOS2hMs=;
+	b=f8zi42pBWbxoEKVUVz8/5ZbHOcwum+ovVL8r4//ML4/K7eEc9fh+Oe9oEPKDnoN9J4bc
+	 Nr+HVzvnfrI39lo7E4KOqof2xf+L9jXXYWwvtlVG3x/deKU/bg+LhsT2OLkv1s6I411hp
+	 QD3qGDxGFdqFE7iWsYkfnRdWsYe3KgOcXbb5gFFhoCBZC3O5rgCUGLsWOfwBNY6Z/0B/m
+	 /+TJhDKXmb9vNQZp09pMO2vFQeqc6cJSEFTirTtX+D61oCLP2T5ckDBFUByo6yKTzrv4d
+	 66tbXyE4wcxlKP41KUtpU36YfZw2EeIBAl4aObCxXsRFgHth2prBp7Zh+oC103oKbOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrU0TZ8W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3858606A31C;
-	Mon, 30 Nov 2026 02:50:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3858606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C618E606A32A
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 02:53:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sVwWwsI+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qnJGhq7XlzCrLpuu+TkVRZdXG+TQLUvqO/a4bxHg8a51durSbou6pXoCBLZ5immezt63lDEE7AnyXOk6i5qMwrMMBqU/ECJWG7w29Yro7SMlBl+ZIOPEcVvFSOgTPcOrtMltYNVdagb4Ou8C/cUaMt3JnyTWViTKuNHTKo/sPytsaOB3O2Vir/eAHsu+sSS8RHYFO7lvo5r1i/g29NXLB2sCt1Tvhjh6CW5l1Ggx7vvBDjJSxGBZVdN68Ifw2uR0/m0F8sbV5/UApK7D8Y0vzf7g7I+K2pm+1cFOexVUdgpZeD7u3DYu/P/Ur/l6Y0t8ER2x9LuHIRiM5jqw4tagrg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1OcegBGgzMhyJHTOampE+sdhov0VIJOKfHBVYIjyRl0=;
- b=NcTzHS9PZKKsiERHBtX/2UxEUHegU8oklOAyySdKzXS7SJzcZpWLqn5pjYcQrWICl4lJXjtfwlxAbP8cYpsCPPBJutMNvOqL6/zUoo2UgPo3xD/KC6VmEUg4k5uSpH4nO5h0kn5rk8s7BsiJsdg+9sZ3NdpDiaX5bjYi79wZwBpdKVOHcOfCWgkPPgYEyTwryNRqNCnWTSt66NCI93rqaOl9BNCcqfbiWKW3PJB/tRRVp1YQoWEfs81TqLOpdGNbFAawpyrz0yl9Na1sYaMqTovnhws63fsxxmJTFO7qvq0+x+p88wTDkM9y6r+SscPB3caf3FxETCNaYD12S27q7g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1OcegBGgzMhyJHTOampE+sdhov0VIJOKfHBVYIjyRl0=;
- b=sVwWwsI+8SQe3Q6zTFgGkuFa8fjhRXgwbRLQ5SX78NBXZLKptcSKhhVvyf5phf2d8YQsZEDkWm2/fq90Q0VXM0N+JkEL/76nrv0diWoT/Tq4ayyeBbAFEv5OIWwkF7T2PkFeCZdMM9yfmXy0Gn/42EpXYUO2m6cM0zEIeK2XgucQYmS+lisbHXvgSyxX8RNBEV5zr7oBPUjShuonpxjq1ZK+G62jPXHVtwCA5tdhoGcUm1kaaAgK8K+bF4kRwg0Z7vbOO4ubkp8WI13T+ZRGpFO61f4FJhJleTiMUjdE6J0MuNF//GDsegKQd/n4fVhYHJh/7VEQGezVjN9C2hNzjg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
- by MN0PR12MB5762.namprd12.prod.outlook.com (2603:10b6:208:375::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.6; Mon, 30 Nov
- 2026 02:49:55 +0000
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 02:49:55 +0000
-From: Mikko Perttunen <mperttunen@nvidia.com>
-To: devicetree@vger.kernel.org
-Cc: devicetree@vger.kernel.org,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>, dri-devel@lists.freedesktop.org,
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org,
- Svyatoslav Ryhel <clamor95@gmail.com>
-Subject:
- Re: [PATCH v8 10/12] drm/tegra: rgb: Parameterize configuration based on bus
- flags
-Date: Mon, 30 Nov 2026 11:49:52 +0900
-Message-ID: <svX-C4n9Q4q1h2CWE2nggA@nvidia.com>
-In-Reply-To:
- <CAPVz0n2S=LVqgXdQsFX-A3q92YNpEu-S_NWm5Sf1uYJexEEkhQ@mail.gmail.com>
-References:
- <20261122081820.53199-1-clamor95@gmail.com>
- <kaWzD58LSXePk8E_XcD28g@nvidia.com>
- <CAPVz0n2S=LVqgXdQsFX-A3q92YNpEu-S_NWm5Sf1uYJexEEkhQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrU0TZ8W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7BCC1F00896;
+	Mon, 30 Nov 2026 02:53:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796007200;
+	bh=T7W99XmctIYQQLw5WS5MAqNrJ4GqX6TIQWdsJOS2hMs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YrU0TZ8WFooYWaZOVbPyyTddS8ht4y3w16r4NJDQQ3+JID5RXLaU0wqaQyH/T/1os
+	 94silFit4R4R0cbwoS4QsyB1favA4DITngX0w+KPLUjCTRg8tXUpbZBHl9TfrmOB8z
+	 pwU5yXAVAiGQu5epoS5HH7Fv8IsBpwWijOYwKFpd2cCBgGJd5ra5Q6PxG+iR3zn/sR
+	 DNNs8qc56Nrz9i98/bC+gL18BRp5gS6LWlo7ynCYA0qVIEyVbzTZ3WA/VYj32hf2JU
+	 lXZx37bfmZApJ2VXTd6teyGFAv5ZEmln66VJktakm069qtaXAO7snvDH//h42KCbbK
+	 mwq3nFrCudlyQ==
+Message-ID: <sashiko-outbox-240273@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/5] spi: loongson: Add DMA support to SPI-IO driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Binbin Zhou" <zhoubinbin@loongson.cn>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <b9c7cf7a7214521f495dd787aef312d86c7ba457.1796005812.git.zhoubinbin@loongson.cn>
+References: <cover.1796005812.git.zhoubinbin@loongson.cn>
+ <b9c7cf7a7214521f495dd787aef312d86c7ba457.1796005812.git.zhoubinbin@loongson.cn>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-ClientProxiedBy: TYCP286CA0233.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:3c7::19) To SJ2PR12MB9161.namprd12.prod.outlook.com
- (2603:10b6:a03:566::20)
+Date: Mon, 30 Nov 2026 02:53:19 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,168 +59,379 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|MN0PR12MB5762:EE_
-X-MS-Office365-Filtering-Correlation-Id: e856cfbc-65ae-4385-359f-08df4e8c9d66
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|23010399003|1800799024|7416014|376014|366016|6133799003|22082099003|18002099003|4143699003|56012099006|11063799006|261022075727099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|10067099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	sOvVXeQZzI1/FYBFhDpv/ZSh6Ds2u+0NXXyMyJtlQtVaY7Mtc7GilONaeqCCokSewzvnX+EjHhLJTn3LrIyhzaNRGc+EXirG2APdEskNjdAKhZYv1WIxqJ3WW0b9aIwT4YguTIOXoeOj0bw5+W43yxOjSLy5Fq2H07ns/ZF49kBQYDEfc+5IE0C4osdpExMLEU1SJBxmbh0qYmmvnaiPJPimwNTQrlMIZOdy6oq/bfYe4GWqaHdsxK8GcanpYaYbchl91Yge9eoJ9Lh6swiH38IEhN8DGiTUbVnDIiB3izbZ8etq+meGUS9ODPd3h2nNFwkjtP3L0628N5jN4oYdrTpqDmA7w5j2xUrz72IliMgoBVA0weO13QjW5QObRIurWIXtSuRtHWr5zBHWY8MXjidXVeP1KQWiRGg4kWPmj6Y/+RT1mgaZ4jXrMkos08C60YHsMaXTTmiltOuRuHZN99FWo7g07UHbmmzvvQDBUg6zZikUKqALzQzjGmUAmoqhYGMcb7cbgGfkBuo1x0a3Dt3ozvvWN8zzFlugKn+NdsVyLGvmQK6oIGCoJm4YUIM6jKtq+qIp89ocJzydjeSQRuUD2O5dWVj2QwDFi/v79sme4BQYgBJbZB4nhbAN42mcVQqXGEc5E9iUoJx2nmIi8XUp7nauYoO8ypuhNBJQBFE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(1800799024)(7416014)(376014)(366016)(6133799003)(22082099003)(18002099003)(4143699003)(56012099006)(11063799006)(261022075727099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RXY3bnBBWWptZTZ0eXVxTVYzMURtSmZQemo1cEc3dk94RW5YVGZOSFEvZkRY?=
- =?utf-8?B?aDVHQlR4YjNwa0hldnNXaHgxM0hCaUxFSHlpTHdVV1Bsb05zamFEMGY4Q0ZK?=
- =?utf-8?B?T1lvbDFOOXd0ZWVrWlJ0RWN4NDkwUGxaektzZ1dMRWMxR2VoRElsWUszRG1M?=
- =?utf-8?B?YVQzQWMyaW5aY056ODZIQjJsN1FjMDNidkI3TGdmeGtOemNlVmZrc2w4elAr?=
- =?utf-8?B?TS9TdjN2Y2FIY2RQMG92ajNaSlo5bmVTOThuVmcxenpTYnJuRm02Q1pqWmoy?=
- =?utf-8?B?QnRMdmlFbHREQm5KNnVEbUJlMFZ4MmdYdXNSV3Q1VVZVZmU5R3p2c2FzTm0w?=
- =?utf-8?B?QmtxaVUvcHJQOUVsREFOUm45MDZyTFo4RVMzWTBkYlFOOFRBNkdWa0dZSTRR?=
- =?utf-8?B?VzJaLzl0cHh0eEdLY0xMRTRSVjBzc2lycml0aVdzKzBXWE5RbGN1RlQ4SGRu?=
- =?utf-8?B?YjM2L0JnS0wvYWw5cjhBOWpyQXN3MkVZVFh1bU80MGNjWkRkK05OdzBHNnVl?=
- =?utf-8?B?VFBpYWRsY3hEUldESHdLaThZdXJyT2gwVGNWaEJqZVlDaXZKWURIYmN3c01X?=
- =?utf-8?B?UEF0RXljRmFDMFRaSWdLMEQ4aEoyVEJBbmtGWW5CaVViMmhZbW9ZRVNDM1FY?=
- =?utf-8?B?S2RMcHJlYUN2MVp3Zm1vU0lOZWlIZlpldnI2LzZZQUxJaG5TZ0ZMbWZwS2NU?=
- =?utf-8?B?TlNDbW9sdG45cWFjU0hkUHhVZHM4NFBtblJaVnB4ZDNOKzZWd1Jpb1hETHN2?=
- =?utf-8?B?dUMxVk1COHlSTjQyeURqNGZzWXFuYWE0MzZCaWpobVl4TUVXc3N1UmxrdDRG?=
- =?utf-8?B?NXJXWlFWcVJGU3liTjV4TFVQZDNnUjJEdS9HWXJFL0tsVGk0by82NlBzaTMz?=
- =?utf-8?B?ZXpPQjQrWThrcGFhdXZNUVp0WFVuZDNRcFJtdGFWRUFOdHoydUg0RXhZSHIv?=
- =?utf-8?B?TXpPdlFNcWt5aDdzVm1ueVJWRDVBZ240QVd2L1gvWFI5bGZ4R0dWTXowajRE?=
- =?utf-8?B?V0NBMUVQYUJ3cW1IYlhQd3VuMzNnSlIyemppckRtSno2czd0UGZUQXM1bzY1?=
- =?utf-8?B?OXVGU29TQWFwR2RIcndUdDRFNW9aN1FQelhuUnYrdDBjeFdxQ00yZngxeHdB?=
- =?utf-8?B?MnF6WmFRT2pTeFpvNHIranBycGFaQmlKUDNBR1gxdkhqd1VZTkpFcUFjbStF?=
- =?utf-8?B?QkJoZEI4NTlJSFVMcUxDaXRpd3lxU2xlYWVBTnJncm5OWGxEUGd2UTcxWllp?=
- =?utf-8?B?MWFOOUl2UThQSnZmSE9tQjlQRVlwcCtqMVBURFloajZUREJjVnlOU0ZJMC9v?=
- =?utf-8?B?MHdwRFJWVDNGUEZlekV3OWs0WERxOWNKeC9INkpTbmo4bkpJd3FwUDlkYVBa?=
- =?utf-8?B?WHFCUUVEZXlvY3BJSFRYdFVuZk9jYVR0ZmVRb0RGYnV6QWhxdlRqS3ErMEJn?=
- =?utf-8?B?YjM4RW5lc1E3ZmMwWlZyakx3dmtnR3FPbVJvV3dZNjB0RHFyV2d5cVdhQndo?=
- =?utf-8?B?cHlFWENIMEYySUNkVk9EN3pxY1Z6MEg1QitTNjR5TlhkN0tKZW5CbVJtNWlS?=
- =?utf-8?B?VnEvb2FEOWFlOHVHbjB3cHgrUEpSbzk2M3BOYVVZWWU5bjhMdlRuTzhWNmto?=
- =?utf-8?B?UHJMdkc0YWd3aUFXMU4yeU9JUnNCZ1BMUE9reEVkaUpiWlVPdnNSZi82eVM2?=
- =?utf-8?B?MnpaTHRDVVRHLzNWY3FBMGpOQTZHVVRTdXJVanoxQm1KMFYyT2YvT3Z6Vk8y?=
- =?utf-8?B?WWEwNDluM295R3F3dUxleXNyY2k3NVNGS20xZEtldzJuTDdzUGgrQUIvZGlm?=
- =?utf-8?B?QVB1eDhDbk1hb2tkcUhxUnBlTnozL0Q5d1lLWGZvd0hIdStoYU5CK3lBR28r?=
- =?utf-8?B?SHlKSVB1ZUw1SWluRHp6TUF1NElmQ3RiSGZLRUdQbkt3OStWV0dSekRyUkFr?=
- =?utf-8?B?T1l4MmFPUjhNOHE1ZmZ3Z3pOb0ZZZ1pVeEFjanVyZkl6YlBIZFVJNzdMak1F?=
- =?utf-8?B?RkpqMEUrOTQ0aFlMTTdmaDFXOEI3ak5nRXVXWEorYlhzWjBGY1RHZm1UU0xT?=
- =?utf-8?B?VFhtaUFudVN5dXlBMWY4b3prK1VVaDJycGdudWwzcjlhc2JqaDlKZDZVOUpj?=
- =?utf-8?B?bTR6ZnJEbHcvQ01LZzdDNkJaWEl6aStCU3k4cDhtNFViYlg4TlRKQUY5cSsz?=
- =?utf-8?B?WjhvOVlDdXp5WEZpdDhyaGlVU2gyMFdEU1g4NFBnZzRBRERkZEh4eGZHS2kw?=
- =?utf-8?B?OXZRYkpsZTJjYVFuY0d0OXZXdStkQ1NYc2xWR3FQVkQ0ajJBcVhabFZTTC96?=
- =?utf-8?B?Znk4cEFIKzcvNG1tbU9RVDdoRUNva0o5SGZRTEcreWJPc01kSkdNYzJlMTFz?=
- =?utf-8?Q?7VVzdfhDN8udMVbIDhjutjvjx4fMHNz3zk6K1D4cQGHtT?=
-X-MS-Exchange-AntiSpam-MessageData-1: PvT7GF6eY5wVLQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e856cfbc-65ae-4385-359f-08df4e8c9d66
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 02:49:55.5548
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: bi60e87WMjfOumGVmNihIiiXtRHiGW2D8V58W3r81mFk9vhqLsLaL2WSx2zFKNtnqaLrHbuZaNTUE6hQTZSyoA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5762
 
-On Saturday, November 28, 2026 4:55=E2=80=AFPM Svyatoslav Ryhel wrote:
-> =D0=BF=D1=82, 27 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE 14=
-:26 Mikko Perttunen <mperttunen@nvidia.com> =D0=BF=D0=B8=D1=88=D0=B5:
-> >
-> > On Friday, November 27, 2026 6:41=E2=80=AFPM Svyatoslav Ryhel wrote:
-> > > =D0=BF=D1=82, 27 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=
-=BE 11:21 Svyatoslav Ryhel <clamor95@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
-> > > >
-> > > > =D0=BF=D1=82, 27 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=
-=BE 08:22 Mikko Perttunen <mperttunen@nvidia.com> =D0=BF=D0=B8=D1=88=D0=B5:
-> > > > >
-> > > > > On Sunday, November 22, 2026 5:18=E2=80=AFPM Svyatoslav Ryhel wro=
-te:
-> > > > > > Parameterize configuration based on bus flags passed from the b=
-ridge or
-> > > > > > panel. The list of supported flags includes now pixel clock pol=
-arity,
-> > > > > > display enable (DE) polarity, and data alignment.
-> > > > > >
-> > > > > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> > > > > > ---
-> > > ...
-> > > > > > +     /* configure DATA order and alignment */
-> > > > > > +     value =3D DISP_DATA_FORMAT_DF1P1C | DISP_ORDER_RED_BLUE;
-> > > > > > +
-> > > > > > +     if (bus_flags & DRM_BUS_FLAG_DATA_LSB_TO_MSB)
-> > > > > > +             value |=3D DISP_ALIGNMENT_LSB;
-> > > > > > +     else
-> > > > > > +             value &=3D ~DISP_ALIGNMENT_LSB;
-> > > > >
-> > > > > DRM_BUS_FLAG_DATA_LSB_TO_MSB does not seem the correct thing to c=
-heck
-> > > > > here. According to the TRM, DISP_ALIGNMENT doesn't swap between L=
-SB/MSB
-> > > > > bit ordering in a classical way, instead:
-> > > > >
-> > > > >   // DISP_DATA_ALIGNMENT =3D 0 (MSB)
-> > > > >   LD[23:0] =3D {R[1:0], G[1:0], B[1:0],
-> > > > >               R[7:2], G[7:2], B[7:2]};
-> > > > >
-> > > > >   // DISP_DATA_ALIGNMENT =3D 1 (LSB)
-> > > > >   LD[23:0] =3D {R[7:0], G[7:0], B[7:0]};
-> > > > >
-> > > > > I suppose MSB is more natural for 18-bit panels and LSB for 24-bi=
-t
-> > > > > panels depending on the layout. So the correct value depends on h=
-ow the
-> > > > > panel is wired to the SoC on the board. Hence, I think we should
-> > > > > describe this with a new property in device tree under rgb/dbi or
-> > > > > endpoint node. Something like 'nvidia,rgb888-wiring' for LSB? And
-> > > > > document that this means the above kind of wiring - not all RGB88=
-8
-> > > > > panels use it.
-> > > > >
-> > > >
-> > > > Ugh, why is this so confusing...
-> > > >
-> > >
-> > > Using 'nvidia,rgb888-wiring' may be confusing since as you mentioned
-> > > not all RGB888 panels use it. I can add 'nvidia,data-alignment' to rg=
-b
-> > > properties and set 0 to msb (default) and 1 to lsb, or directly set
-> > > boolean `nvidia,data-alignment-lsb`. Let me know which is preferred.
-> >
-> > data-alignment is a very ambiguous name if one isn't deeply familiar
-> > with the hardware, hence I was thinking something a bit clearer would b=
-e
-> > better.
-> >
-> > I agree nvidia,rgb888-wiring isn't the best either, but I'm not sure
-> > what would be the best choice here, off-hand.
-> >
->=20
-> 'nvidia,disp-data-alignment' to match exact field name it refers to?
-> 'nvidia,rgb888-wiring' is too ambiguous as well.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] spi: loongson: premature RX DMA termination in
+  loongson_spi_dma_transfer()
+- [Medium] spi: loongson: mapped buffer PIO fallback in
+  loongson_spi_io_transfer_one_dma()
+- [Medium] spi: loongson: re-evaluating can_dma() in
+  loongson_spi_io_transfer_one()
+- [Medium] spi: loongson: early IRQ/DMA enable and W1C RMW in
+  loongson_spi_dma_transfer()
+- [Medium] spi: loongson: probe failure on single channel in
+  loongson_spi_io_probe()
+- [Medium] spi: loongson: race with IRQ handler on timeout in
+  loongson_spi_dma_transfer()
+- [Medium] spi: loongson: 64K split in
+  loongson_spi_io_optimize_message() defeats DMA loop
+--
 
-How about nvidia,contiguous-rgb-pins? Or, we could go with an=20
-nvidia,rgb-pin-layout enum property with values "r8g8b8" and=20
-"r2g2b2r6g6b6".
+commit 4d011885c7facd92535ffe39b1f4dcba7ecfea2a
+Author: Binbin Zhou <zhoubinbin@loongson.cn>
 
->=20
-> > >
-> > > > > > +
-> > > > > >       tegra_dc_writel(rgb->dc, value, DC_DISP_DISP_INTERFACE_CO=
-NTROL);
-> > > > > >
-> > > > > >       tegra_dc_commit(rgb->dc);
-> > > > > > --
-> > > > > > 2.53.0
-> > > > > >
-> >
-> >
-> >
-> >
+spi: loongson: Add DMA support to SPI-IO driver
 
+This commit adds optional TX and RX DMA channel support to the Loongson
+SPI-IO controller driver for four-byte-aligned full-duplex transfers at or
+above dma_threshold.
 
+> diff --git a/drivers/spi/spi-loongson-io.c b/drivers/spi/spi-loongson-io.c
+> index 2ca9ee7e2d1da..4e67c40518cb7 100644
+> --- a/drivers/spi/spi-loongson-io.c
+> +++ b/drivers/spi/spi-loongson-io.c
+[ ... ]
+> @@ -479,14 +557,195 @@ static void loongson_spi_io_start_batch(struct loo=
+ngson_spi_priv *priv)
+>  				 LOONGSON_SPI_IO_CR1_START_MASK);
+>  }
+> =20
+[ ... ]
+> +static int loongson_spi_dma_transfer(struct loongson_spi_priv *priv,
+> +				     struct spi_transfer *xfer,
+> +				     bool *bus_started)
+> +{
+> +	u32 frames =3D xfer->len / priv->frame_bytes;
+> +	u32 done, chunk_frames;
+> +	int ret;
+> +
+> +	*bus_started =3D false;
+> +
+> +	ret =3D loongson_spi_dma_config_and_submit(priv, xfer);
+> +	if (ret)
+> +		goto out_stop;
+> +
+> +	priv->xfer_ret =3D 0;
+> +	priv->xfer_mode =3D XFER_DMA;
+> +
+> +	loongson_spi_update_bits(priv, LOONGSON_SPI_IO_CR1_REG,
+> +				 LOONGSON_SPI_IO_CR1_AUTOSUS,
+> +				 LOONGSON_SPI_IO_CR1_AUTOSUS);
+> +
+> +	/* RX must be ready before TX can start filling the controller FIFO. */
+> +	dma_async_issue_pending(priv->dma_rx);
+> +	dma_async_issue_pending(priv->dma_tx);
+> +
+> +	loongson_spi_update_bits(priv, LOONGSON_SPI_IO_CR2_REG,
+> +				 LOONGSON_SPI_IO_CR2_DMAEN_MASK,
+> +				 LOONGSON_SPI_IO_CR2_DMAEN_MASK);
+> +
+> +	for (done =3D 0; done < frames; done +=3D chunk_frames) {
+> +		chunk_frames =3D min_t(u32, frames - done,
+> +				     LOONGSON_SPI_IO_MAX_FRAMES);
 
+[Severity: Medium]
+Can this loop in loongson_spi_dma_transfer() ever run more than one
+iteration?  loongson_spi_io_optimize_message() unconditionally splits all
+transfers at LOONGSON_SPI_IO_XFER_CHUNK_SIZE (64 KiB) before DMA mapping:
 
+drivers/spi/spi-loongson-io.c:loongson_spi_io_optimize_message() {
+	struct spi_controller *ctrl =3D msg->spi->controller;
+
+	return spi_split_transfers_maxsize(ctrl, msg,
+					   LOONGSON_SPI_IO_XFER_CHUNK_SIZE);
+}
+
+Because xfer->len is at most 65536 and priv->frame_bytes is 1, 2 or 4,
+frames never exceeds LOONGSON_SPI_IO_MAX_FRAMES (65536).  Transfers larger
+than 64 KiB are split into separate 64 KiB spi_transfer entries, each paying
+for separate scatter-gather mapping, DMA descriptor setup and synchronous
+dmaengine_terminate_sync() calls instead of using a single pair of DMA
+descriptors across chunks.
+
+> +
+> +		priv->xfer_ret =3D 0;
+> +		reinit_completion(&priv->xfer_completion);
+> +		loongson_spi_writel(priv, LOONGSON_SPI_IO_CR3_REG,
+> +				    chunk_frames - 1);
+> +		loongson_spi_writel(priv, LOONGSON_SPI_IO_CR4_REG, 0);
+> +		loongson_spi_writel(priv, LOONGSON_SPI_IO_SR1_REG,
+> +				    LOONGSON_SPI_IO_SR1_EOT);
+> +
+> +		*bus_started =3D true;
+> +		loongson_spi_update_bits(priv, LOONGSON_SPI_IO_CR1_REG,
+> +					 LOONGSON_SPI_IO_CR1_CSTART,
+> +					 LOONGSON_SPI_IO_CR1_CSTART);
+> +
+> +		ret =3D loongson_spi_dma_wait_eot(priv, xfer);
+> +		if (ret)
+> +			break;
+> +	}
+
+[Severity: Medium]
+Does enabling LOONGSON_SPI_IO_IER_REG in loongson_spi_io_transfer_one_dma()
+and LOONGSON_SPI_IO_CR2_DMAEN_MASK above before reinit_completion() and
+LOONGSON_SPI_IO_CR3_REG leave a window where an error interrupt is lost and
+TX DMA writes to LOONGSON_SPI_IO_DR_REG before TSIZE is programmed?
+
+CPU0                                  CPU1 (<hardirq>)
+loongson_spi_io_transfer_one_dma()
+  loongson_spi_update_bits(...,
+    LOONGSON_SPI_IO_IER_REG, ...)
+  loongson_spi_dma_transfer()
+    priv->xfer_mode =3D XFER_DMA;
+    dma_async_issue_pending(...)
+    loongson_spi_update_bits(...,
+      LOONGSON_SPI_IO_CR2_REG,
+      LOONGSON_SPI_IO_CR2_DMAEN_MASK)
+                                      loongson_spi_io_irq_handler()
+                                        loongson_spi_writel(...,
+                                          LOONGSON_SPI_IO_IER_REG, 0);
+                                        priv->xfer_ret =3D -EIO;
+                                        complete(&priv->xfer_completion);
+    priv->xfer_ret =3D 0;
+    reinit_completion(&priv->xfer_completion);
+    ...
+    loongson_spi_dma_wait_eot()       <-- waits with IER_REG =3D=3D 0 until=
+ timeout
+
+Also, loongson_spi_io_transfer_one_dma() clears LOONGSON_SPI_IO_SR1_EOT
+with loongson_spi_update_bits() on the write-1-to-clear
+LOONGSON_SPI_IO_SR1_REG register, which writes back 1s to any other set
+status bits in SR1_REG.
+
+> +
+> +out_stop:
+> +	loongson_spi_update_bits(priv, LOONGSON_SPI_IO_IER_REG,
+> +				 LOONGSON_SPI_IO_IER_EOTIE |
+> +				 LOONGSON_SPI_IO_IER_ERR_MASK, 0);
+> +	priv->xfer_mode =3D XFER_IDLE;
+> +
+> +	loongson_spi_update_bits(priv, LOONGSON_SPI_IO_CR1_REG,
+> +				 LOONGSON_SPI_IO_CR1_CSTART, 0);
+> +	loongson_spi_update_bits(priv, LOONGSON_SPI_IO_CR2_REG,
+> +				 LOONGSON_SPI_IO_CR2_DMAEN_MASK, 0);
+> +
+> +	/* Quiesce both DMA channels before returning. */
+> +	dmaengine_terminate_sync(priv->dma_tx);
+> +	dmaengine_terminate_sync(priv->dma_rx);
+> +
+> +	return ret;
+> +}
+
+[Severity: High]
+Does terminating priv->dma_rx immediately after LOONGSON_SPI_IO_SR1_EOT
+truncate the trailing bytes of xfer->rx_buf?
+
+The SPI controller raises LOONGSON_SPI_IO_SR1_EOT when the last frame is
+shifted from the wire into the SPI RX FIFO, which is when the final RX DMA
+request is asserted to drain the FIFO into memory.  loongson_spi_dma_config=
+_and_submit()
+does not set a completion callback (or DMA_PREP_INTERRUPT) on rx_desc, and
+out_stop immediately clears LOONGSON_SPI_IO_CR2_DMAEN_MASK and calls
+dmaengine_terminate_sync(priv->dma_rx) upon EOT.  Any frames still in the RX
+FIFO or in flight in the RX DMA channel are never written to xfer->rx_buf,
+and because loongson_spi_io_drain_rx() only runs at message boundaries,
+leftover RX FIFO bytes corrupt the start of the next transfer in a
+multi-transfer message.
+
+[Severity: Medium]
+Can out_stop race with loongson_spi_io_irq_handler() when
+loongson_spi_dma_wait_eot() times out?
+
+CPU0                                  CPU1 (<hardirq>)
+loongson_spi_dma_transfer()
+  loongson_spi_dma_wait_eot()
+    /* timeout */
+  loongson_spi_update_bits(...,
+    LOONGSON_SPI_IO_IER_REG, ..., 0)
+                                      loongson_spi_io_irq_handler()
+                                        /* error branch reads CR1 */
+  priv->xfer_mode =3D XFER_IDLE;
+  loongson_spi_update_bits(...,
+    LOONGSON_SPI_IO_CR1_REG,
+    LOONGSON_SPI_IO_CR1_CSTART, 0)
+                                        loongson_spi_update_bits(...,
+                                          LOONGSON_SPI_IO_CR1_REG,
+                                          LOONGSON_SPI_IO_CR1_START_MASK, 0)
+                                          <-- RMW races on CR1_REG
+
+Unlike loongson_spi_io_handle_err(), out_stop does not call
+synchronize_irq(priv->irq) after masking LOONGSON_SPI_IO_IER_REG before
+modifying priv->xfer_mode and LOONGSON_SPI_IO_CR1_REG, so a concurrent
+interrupt can hit the XFER_IDLE warning without clearing CSTART or race on
+the unlocked read-modify-write of LOONGSON_SPI_IO_CR1_REG.
+
+[ ... ]
+> @@ -623,13 +888,54 @@ static int loongson_spi_io_transfer_one_irq(struct =
+spi_device *spi, struct spi_t
+>  	return priv->xfer_ret;
+>  }
+> =20
+> +/**
+> + * loongson_spi_io_transfer_one_dma() - Execute one DMA-driven SPI trans=
+fer
+> + * @spi: SPI target device
+> + * @xfer: transfer to execute
+> + *
+> + * Enable EOT and error interrupts, then submit both DMA channels via
+> + * loongson_spi_dma_transfer(). The transfer is retried in interrupt mod=
+e on
+> + * configuration failure before the bus has started; runtime DMA errors =
+are
+> + * returned to SPI core without replay.
+> + *
+> + * Return: 0 on success, or a negative error code.
+> + */
+> +static int loongson_spi_io_transfer_one_dma(struct spi_device *spi, stru=
+ct spi_transfer *xfer)
+> +{
+[ ... ]
+> +	ret =3D loongson_spi_dma_transfer(priv, xfer, &bus_started);
+> +	if (!ret)
+> +		return 0;
+> +
+> +	if (bus_started) {
+> +		dev_err(&spi->dev, "DMA transfer failed: %d", ret);
+> +		return ret;
+> +	}
+> +
+> +	dev_dbg(&spi->dev, "DMA setup failed with %d, using interrupt mode", re=
+t);
+> +
+> +	return loongson_spi_io_transfer_one_irq(spi, xfer);
+> +}
+
+[Severity: Medium]
+When loongson_spi_dma_transfer() fails before bus_started, does falling back
+directly to loongson_spi_io_transfer_one_irq() corrupt xfer->rx_buf while
+xfer->rx_sg is still mapped for DMA?
+
+Before calling transfer_one(), spi_transfer_one_message() calls
+spi_dma_sync_for_device(), giving ownership of xfer->rx_sg to the DMA
+device.  If loongson_spi_io_transfer_one_irq() writes received data into
+xfer->rx_buf with the CPU and returns 0, spi_transfer_one_message() then
+calls spi_dma_sync_for_cpu() on the still-mapped xfer->rx_sg, which
+overwrites or invalidates the PIO-written data when bounce buffers or
+non-coherent caches are used.  Setting xfer->error |=3D
+SPI_TRANS_FAIL_NO_START and returning ret lets spi_transfer_one_message()
+unmap the scatterlists and retry via its fallback_pio path.
+
+> +
+>  /**
+>   * loongson_spi_io_transfer_one() - Execute one SPI transfer
+>   * @ctrl: SPI controller
+>   * @spi: SPI target device
+>   * @xfer: transfer to execute
+>   *
+> - * Apply clock and mode state before running interrupt-driven FIFO batch=
+es.
+> + * Apply clock and mode state, then run the transfer via DMA or
+> + * interrupt-driven FIFO batches.
+>   *
+>   * Return: 0 on success, or a negative error code.
+>   */
+> @@ -645,6 +951,9 @@ static int loongson_spi_io_transfer_one(struct spi_co=
+ntroller *ctrl, struct spi_
+>  	if (ret)
+>  		return ret;
+> =20
+> +	if (ctrl->can_dma && ctrl->can_dma(ctrl, spi, xfer))
+> +		return loongson_spi_io_transfer_one_dma(spi, xfer);
+> +
+>  	return loongson_spi_io_transfer_one_irq(spi, xfer);
+>  }
+
+[Severity: Medium]
+What happens if dma_threshold (0644 in sysfs) changes between
+__spi_map_msg() and loongson_spi_io_transfer_one()?
+
+If dma_threshold is lowered after __spi_map_msg() decided not to map the
+transfer, ctrl->can_dma() returns true here with an unmapped scatterlist
+(xfer->rx_sg.sgl =3D=3D NULL, xfer->rx_sg.nents =3D=3D 0);
+loongson2_cmc_dma_prep_slave_sg() then allocates a 0-element desc->sg_req[]
+flexible array and loongson2_cmc_dma_start_transfer() reads
+desc->sg_req[0] out of bounds.  Conversely, if dma_threshold is raised after
+__spi_map_msg() mapped the transfer, this falls back to
+loongson_spi_io_transfer_one_irq() on a buffer synced for DMA_FROM_DEVICE.
+Checking xfer->tx_sg_mapped && xfer->rx_sg_mapped (or
+spi_xfer_is_dma_mapped()) avoids re-evaluating can_dma().
+
+[ ... ]
+> @@ -741,11 +1062,40 @@ static int loongson_spi_io_unprepare_message(struc=
+t spi_controller *ctrl,
+>  	return 0;
+>  }
+> =20
+> +/**
+> + * loongson_spi_io_request_dma_chan() - Request an optional DMA channel
+> + * @dev: controller device
+> + * @name: DMA channel name, either "tx" or "rx"
+> + *
+> + * Absence of either channel is non-fatal and selects interrupt-only mod=
+e.
+> + * Probe deferral is preserved so the DMA provider can be probed later.
+> + *
+> + * Return: a DMA channel on success, NULL when unavailable, or an ERR_PTR
+> + * containing %-EPROBE_DEFER.
+> + */
+> +static struct dma_chan *loongson_spi_io_request_dma_chan(struct device *=
+dev,
+> +							 const char *name)
+> +{
+> +	struct dma_chan *chan =3D devm_dma_request_chan(dev, name);
+> +
+> +	if (IS_ERR(chan)) {
+> +		int ret =3D PTR_ERR(chan);
+> +
+> +		if (ret =3D=3D -EPROBE_DEFER)
+> +			return chan;
+> +		dev_info(dev, "%s DMA unavailable with %d, using interrupt mode", name=
+, ret);
+> +		return NULL;
+> +	}
+> +
+> +	return chan;
+> +}
+[ ... ]
+> @@ -794,6 +1146,29 @@ static int loongson_spi_io_probe(struct platform_de=
+vice *pdev)
+>  							 LOONGSON_SPI_IO_CFG2_MAX_BRINT),
+>  					U32_MAX);
+> =20
+> +	priv->dma_tx =3D loongson_spi_io_request_dma_chan(dev, "tx");
+> +	if (IS_ERR(priv->dma_tx))
+> +		return PTR_ERR(priv->dma_tx);
+> +
+> +	priv->dma_rx =3D loongson_spi_io_request_dma_chan(dev, "rx");
+> +	if (IS_ERR(priv->dma_rx))
+> +		return PTR_ERR(priv->dma_rx);
+> +
+> +	if (priv->dma_tx && priv->dma_rx) {
+> +		priv->use_dma =3D true;
+> +		/* Let SPI core provide and map dummy buffers for full-duplex DMA. */
+> +		host->flags |=3D SPI_CONTROLLER_MUST_RX | SPI_CONTROLLER_MUST_TX;
+> +		host->dma_tx =3D priv->dma_tx;
+> +		host->dma_rx =3D priv->dma_rx;
+> +		host->can_dma =3D loongson_spi_can_dma;
+> +		dev_info(dev, "DMA channels acquired");
+> +	} else if (priv->dma_tx || priv->dma_rx) {
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "Both 'tx' and 'rx' DMA channels are required");
+> +	} else {
+> +		dev_info(dev, "no DMA channels, using interrupt mode only");
+> +	}
+
+[Severity: Medium]
+If one DMA channel is acquired and the second fails with a non-deferral
+error (for example when the shared DMA controller has only one free channel
+left), loongson_spi_io_request_dma_chan() logs "using interrupt mode" and
+returns NULL, but the else-if branch here then fails probe with -EINVAL.
+Should loongson_spi_io_probe() fall back to interrupt-only mode when only
+one channel is available, matching the comment on
+loongson_spi_io_request_dma_chan()?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796005812.gi=
+t.zhoubinbin@loongson.cn?part=3D4
