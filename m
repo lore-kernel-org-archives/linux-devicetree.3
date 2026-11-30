@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796070317;
-	b=2Ncj3NcNG9wp582PxCBxCYJI7jBSOqvA8WapxCrnJwCrZYlkL307eS5kdZgfgZ+vb5TY
-	 XIsuK/GLVGyFZrUCn9c22dRSZZ+sZaYvdil1URkkjPZEsIxo+PrZAzwUPUG9KpY8q7N6b
-	 VBr3brMnKjV7nNy92xXZE/RqxwO34KCAKGdFPzoznDaWdczLIKsfp7QtGGROwZGKpa0Dp
-	 bk8K2e6P6XuHWnx1Y2E1mB1NeDdV/RWuTprOZ0Lw2bMjO0rU4NhewZIH7immQn6m6o74k
-	 hSFOuJbxXKeWY/P/FcjBw0oNmwJUHXBt4KrVf2an3b2E/e+RtKt6bmKtBMUmqeXKSlQ==
+	t=1796070639;
+	b=gjenoJagYSxUU/XWe02zdKdnr+uQDfCoJOHr1o9p+IvnVzaYMOuD+hwZpL/pVAfyhE5g
+	 NZdlp3jt2lb5S8ib+0gyw3pDClJEosmpcHh5xi1rjYBy1BEraxX2X9r3r1LeC2wG7g9u1
+	 DkHaK86P+eUla5N32P8V2rtx3LwkZceLps5C15+KP1vJ6AEaxSA0RwTLLpmN439NC56FA
+	 w7QdquNvhw9SZKMnutRW+ynhO21CY97oq5Y0bA+jMDpSa4qrULoZ8IveU1wb2H02ailGE
+	 fkgVIwdmUaPbDYdFDK4cnimHpeZK4fg6frQkHSkpGfbcQtuobIuS5lNnMMAme7ni8Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070317;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EdYFzlxvxopsNqfF+VOX8ZVNPc/WzMtjRjw1sdPsa5c=;
-	b=IWCs3RF/mJxZNzbi+LCqtbL/BxJnhsrTiVrja+AUEtwkYLf7VWZbVyJN69EZlqaavxiR
-	 yrHV5S9R0psSR3pEcM1IZ9qGDbFu+WunEygMQEmvMQhXWH0WInLP74irjXRowsX4MtD6L
-	 4UYm1k2MmLclL9ISRVBxXXBevaVJ82JC+0fmMPV5W7sQ6R7vlwYJFEs7bG+lf74iP0PN9
-	 4HtybbOvXKMc+TtTiA/FNrTguvWlQIawDundIT+vq97+Kx+Df1kLgNQR+MCwEgxuhpmpv
-	 ZGIUxCQmumdLzyjs/v8EnH7ABua6UmLlZmm92Tqq18CxpFjYfYY/pYCgvafn9UyR8Bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070639;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ttPYOaMdBn9KEhXgngii4ZgCGpYGCgqyqicJrKdmMEg=;
+	b=AQ5t2A6TkCHpjZhBLoMWcv3ILfXhzJCJ7C+cuONaQQxs64pwc6QWtgzRxhnAzM+YLAyE
+	 GmM/I5lavbhMbFqGZfc0skr0+qFNpcuoUvPHtymZTZYu+8Wx6iikyMHm2Onxi7keeM578
+	 eySEhSdSxT7+JrYJOWUZMH0LbPuqZjhvsrbrePYy334NZu2/rPhC0Z+S1KKe0ImbMKiZ8
+	 Y6oj8TQKngIAwjjeF1Uv6G8ArKS+LCuhWf5IARoBCRNqLtH1lOS9hvcf28rKkAgFiT8P/
+	 QBWBiSlnW7HDuJjtH/R8jQ09m8LVB2z61z0CqcollU6HaIqBvVgYFXRpLU9hVb/zjnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b="7/LJ/TsP";
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GEHcSkUg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEAE606A31A;
-	Mon, 30 Nov 2026 20:25:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFEAE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D99606A31A
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 20:30:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=7/LJ/TsP
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=EdYFzlxvxopsNqfF+VOX8ZVNPc/WzMtjRjw1sdPsa5c=; t=1796070316; x=1797279916; 
-	b=7/LJ/TsPsc1cmiYFzMAP3rvHfn6BmJluM9NBFg22/4CDLF4y3CcVSX+Jsu+G45duFUmZ1om9N47
-	D6Agoj2powRtbVbp3R331claUT9xERyECK3XYZMXReE4racV8FPNVv/ifTr+lKK3/6y+GSiqI/xM1
-	t6+TH0BDsvQCZDsTrGsaP1se1u48fGnxNqS/2MlIN8ERRqvEYzJH7qjZoX3W6L+M8uqzftG0cPab3
-	ck7f899QqhXxRJ/Tr5jeE/9g/PmJ4pTi0v8P4DSatNF6TIvnY70/Y9tipEwxSl/vQV1pQoIloRLNI
-	rN6RYXvVHN4Gv1JyS96t+cDtwH8oKND/LrXg==;
-Date: Mon, 30 Nov 2026 21:25:09 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: sashiko-bot@kernel.org
-Cc: sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org,
- Frank.Li@kernel.org, lee@kernel.org
-Subject: Re: [PATCH 3/4] ARM: dts: imx: Add backlight for Kobo Clara 2e
-Message-ID: <20261130212509.137eb5d8@kemnade.info>
-In-Reply-To: <sashiko-outbox-241910@kernel.org>
-References: <20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info>
-	<20261130-bl-aw99703-upstr-v1-3-986a15505ad7@kemnade.info>
-	<sashiko-outbox-241910@kernel.org>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GEHcSkUg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B6E71F000C1;
+	Mon, 30 Nov 2026 20:30:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796070638;
+	bh=ttPYOaMdBn9KEhXgngii4ZgCGpYGCgqyqicJrKdmMEg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GEHcSkUgMJ/vvz4l571SfRYoVAIwt/VmEm4n0Dpb10/Cstz3ymJEStFlXDmraHfKY
+	 aypRYDava13PMEyd3PR71Me+8dvjICAePE0d/lj4FaA8+hzHny8bGPH8z3TVEE9D3w
+	 dhLv2u1I3TOzY/JUZx53xQLmMzC1kS6hnob3lGoUS2PwbXKB/ZdhGgJQEFB62dpNHJ
+	 GHyZg2JvfkrSLLh8ySFdltjaYsaDzcugORcLxipLWiLsSxz6Mlq1ZLkXqebNUJSmig
+	 g+MWcetcIkUJw5jeTHeMvsdcl1u1TDYTuAcNKGfFD1fWrAQB3RUydhk1vz8QQpy2t3
+	 y2Ek3PpLJU+iQ==
+Message-ID: <sashiko-outbox-241958@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/2] arm64: dts: qcom: sc8180x: add IMEM and IPA
+ nodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Robert Ijtsma" <robertijtsma@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261130-sc8180x-dts-ipa-v3-2-141ff9b0d2ef@gmail.com>
+References: <20261130-sc8180x-dts-ipa-v3-0-141ff9b0d2ef@gmail.com>
+ <20261130-sc8180x-dts-ipa-v3-2-141ff9b0d2ef@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 20:30:37 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,97 +60,62 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Mon, 30 Nov 2026 19:32:08 +0000
-sashiko-bot@kernel.org wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: qcom: sc8180x: undocumented qcom,sc8180x-ipa
+  compatible
+- [Low] arm64: dts: qcom: sc8180x: oversized ipa-shared reg region in
+  ipa@1e40000
+--
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] ARM: dts: imx: missing IOMUXC pinmux for Kobo Clara 2E
->   backlight GPIOs
-> --
-> 
-> commit ebce1ef7c96a74606867ed907a6a2fdadf34c40a
-> Author: Andreas Kemnade <andreas@kemnade.info>
-> 
-> ARM: dts: imx: Add backlight for Kobo Clara 2e
-> 
-> This commit adds the fixed power regulator and the two aw99703 backlight
-> nodes for the Kobo Clara 2e device tree.
-> 
-> > diff --git a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-> > index 6f2deb366e029..6b60c94e21579 100644
-> > --- a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-> > +++ b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-> > @@ -53,6 +53,14 @@ memory@80000000 {
-> >  		reg = <0x80000000 0x20000000>;
-> >  	};
-> >  
-> > +	reg_bl: regulator-backlight {
-> > +		compatible = "regulator-fixed";
-> > +		regulator-name = "bl_power";
-> > +		gpio = <&gpio5 13 GPIO_ACTIVE_HIGH>;
-> > +		startup-delay-us = <20000>;
-> > +		enable-active-high;
-> > +	};
-> > +
-> >  	reg_wifi: regulator-wifi {
-> >  		compatible = "regulator-fixed";
-> >  		regulator-name = "SD3_SPWR";
-> > @@ -80,7 +88,18 @@ &i2c1 {
-> >  	clock-frequency = <100000>;
-> >  	status = "okay";
-> >  
-> > -	/* backlight aw99703 at 0x36 */
-> > +	backlight@36 {
-> > +		compatible = "awinic,aw99703";
-> > +		reg = <0x36>;
-> > +		vin-supply = <&reg_bl>;
-> > +		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-> > +		label = "cold";
-> > +
-> > +		awinic,ovp-microvolt = <24000000>;
-> > +		awinic,ocp-microamp = <900000>;
-> > +		awinic,channel-mask = <1>;
-> > +		awinic,inductor-nanohenry = <10000>;
-> > +	};
-> >  };
-> >  
-> >  &i2c2 {
-> > @@ -90,7 +109,18 @@ &i2c2 {
-> >  	clock-frequency = <100000>;
-> >  	status = "okay";
-> >  
-> > -	/* backlight aw99703 at 0x36 */
-> > +	backlight@36 {
-> > +		compatible = "awinic,aw99703";
-> > +		reg = <0x36>;
-> > +		vin-supply = <&reg_bl>;
-> > +		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-> > +		label = "warm";  
-> 
-> [Severity: Medium]
-> Are pinctrl configurations missing for the backlight GPIOs in reg_bl
-> (gpio5 13, MX6SLL_PAD_SD1_DATA2__GPIO5_IO13) and the backlight@36 nodes
-> (gpio2 10, MX6SLL_PAD_EPDC_PWR_CTRL3__GPIO2_IO10)?
-> 
-> On i.MX6SLL, imx_pmx_ops does not implement .gpio_request_enable, so
-> requesting a GPIO does not switch the IOMUXC pad mux mode to GPIO.  Both
-> pads reset to ALT0 rather than ALT5 GPIO mode, leaving the backlight
-> power and enable pins unmuxed unless configured by the bootloader.
-> 
-According to page 1101 of IMX6SLL TRM 
-IOMUXC_SW_MUX_CTL_PAD_EPDC_PWR_CTRL3 resets to ALT5 = GPIO
-Same for
-IOMUXC_SW_MUX_CTL_PAD_SD1_DATA2 according to page 1160.
+commit 639caa6789a911227c428e0f6f437f7888faa8a0
+Author: Robert Ijtsma <robertijtsma@gmail.com>
 
-If I would add muxes directly at the backlights, they would conflict,
-adding them to i2c parents would also conflict because they
-are at different i2c controllers. So I would have to specify them
-far away, e.g. at the iomuxc node itself.
+arm64: dts: qcom: sc8180x: add IMEM and IPA nodes
 
-Regards,
-Andreas
+This commit adds the on-chip IMEM SRAM node with the IPA modem-tables
+region and the disabled IPA v4.1 node to sc8180x.dtsi.
+
+> diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/=
+qcom/sc8180x.dtsi
+> index a85e3211958d1..0189b9d7d8a80 100644
+> --- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+> @@ -2253,6 +2253,51 @@ ufs_mem_phy: phy-wrapper@1d87000 {
+>  			status =3D "disabled";
+>  		};
+> =20
+> +		ipa: ipa@1e40000 {
+> +			compatible =3D "qcom,sc8180x-ipa";
+
+[Severity: Medium]
+Is qcom,sc8180x-ipa missing from
+Documentation/devicetree/bindings/net/qcom,ipa.yaml and from ipa_match[] in
+drivers/net/ipa/ipa_main.c?
+
+Without the binding entry and driver match data, dtbs_check reports an
+undocumented compatible string on SC8180X devicetrees and enabling this node
+in a board devicetree cannot bind to the IPA driver.
+
+> +			reg =3D <0x0 0x01e40000 0x0 0x7000>,
+> +			      <0x0 0x01e47000 0x0 0x19000>,
+> +			      <0x0 0x01e04000 0x0 0x28000>;
+> +			reg-names =3D "ipa-reg",
+> +				    "ipa-shared",
+> +				    "gsi";
+
+[Severity: Low]
+Should the ipa-shared region size be 0x2000 instead of 0x19000?
+
+0x19000 covers the entire remainder of the 0x20000 IPA wrapper aperture
+after ipa-reg rather than just the shared SRAM block (which is 0x2000 on
+adjacent IPA v3.5.1 and v4.2 SoCs where ipa-shared starts at offset
+0x7000).  ipa_mem_init() remaps the full resource with MEMREMAP_WC, and
+ipa_mem_config() will log a "limiting IPA memory size" warning when the DT
+resource exceeds the size reported by the hardware SHARED_MEM_SIZE
+register.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-sc8180x-dt=
+s-ipa-v3-0-141ff9b0d2ef@gmail.com?part=3D2
