@@ -1,47 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062433;
-	b=4ie/IG/AahqgH8XhYSj33Bw1O9S2uO3Ss+V/uhbeeBMq8VYf7QuanqM0TxYvIHIHUugh
-	 pu9mCPiER+dVZU1Ge8nG2hvSBJEUuOf4GFunNrhbsVeRTekrkpX6KHYeJM7QpVP0R5JvQ
-	 ca3R+SdD1f4LU/MsNHvuJ8+e92lCMBpCIXRrsVcDiroL5SIxs0575ja8z7y2xmVgyYff8
-	 1pZA+dKKztx4gzocJqfif9y++NRvyn8ydPZPcqTrIkL6Srq6xCVf7sQLlOI/AP2mmWroe
-	 +M4aK4my08xPE9plM4CTwuESDll1NOTGMghmOnVzjdZYIOun4xaST0gDJa+TUyFumUA==
+	t=1796062768;
+	b=lFlbEv5kExZ/uIiFs2e7ySU+Vbxorj/MmoWfkuS5ehyNAgBdcmKrGk3EzwcpYraRile6
+	 RH9HTYFWku5hCvvwd7MztoE3Yh7h1Rp/cYft8yPMB3S9ZQl/+/9xyNnMradFlK26f0kuG
+	 Wz9t2PKKrCjEs04hkTsmpxyYI/gTJW3ekgvTMZNfmM3X/zDnyFw8QF0wswwNdd5m6nKr4
+	 VN5SsHDwkAx0iD1fb3PvyL9paS6u1vNovz6F2/KQ5Quk4QkDA0JrfaC0IiCuirZ4TbiSz
+	 cGB450hSpVSJyZjvEm6HA8e2/MyJcosfD71nY56MrdmnvCc7d1XKcWxBzDM+PgHfNbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062433;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=e9NqH62ugchJhSmEZIxRyj6ajuHFV2ISKhqDH9/eJCE=;
-	b=uqQm4FyR7ZPYjNygUNp5HglOmAGMDAgpnrt1wg5190+VEL6LmsBdoJwEhypJZalqs0D2
-	 2/zzCWFQaIX7hKsHv0uiO5ZlUnFc4EjntNo4/0y76XkKtbIF8r3BQU2Y3PEg0aaYN1e8/
-	 Bp0aL+awPWl4XRJQhc9tmNpbQuwuOTSQgDSCxcGx/n81PbJTMNX6Q07cfkA6F+HYnNYkH
-	 S7ZktOCqDnLqBwuyAFQY8fmsUOQyDv+H3eMTYOXcfdB79dC62bu6q2+KKFRFwkLdgWE7S
-	 WZf/v6UJlveJOo/+jsU9bqSLbBqUgCCMc4/jnZhqAPKGmxgE4lkXgtx66t1ckabUY/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062768;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=pFopYLWoYLpDCLUz4EDYM4IFdCJYVRfNkJ5YrUSZwgE=;
+	b=kyr4GOdi7zDBKCPC52WiJdeHTwC8E6q3ZzUAjkO7YWrKtd4HzBz8Fxg92Jsheaai/oNV
+	 rOOCGvy6Lyl2eS8JsqslrWg+nImsSBfkUcRcme8jQXvLah3Cru+HgKzgdF19piVTB5G6k
+	 IZen+dMwC193Fd9j6PV2lQl55fyWLX0DmV6g2BurXMwuaN7TgFokvocFALumxIVW3eLDI
+	 woTcplEIwNm2j4eTOVtTJDZNFtXEEyV9+udVZ/5hoDH+8/0AeC/K+01mL1cHwjKV72YQx
+	 QuSeemOdXjMp7+U6vqJpUNdp34OmpPKJpuLY0hDjWlzkiYI775ljoqaAkQa5kjirAyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn0Ftxvt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=KxZx9pgI;
+	arc=none smtp.remote-ip=185.125.188.122
+Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C29606A31C;
-	Mon, 30 Nov 2026 18:13:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49ADA606A32D
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 18:19:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49ADA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn0Ftxvt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6BC1F00899;
-	Mon, 30 Nov 2026 18:13:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796062432;
-	bh=e9NqH62ugchJhSmEZIxRyj6ajuHFV2ISKhqDH9/eJCE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mn0FtxvtcyrCpUqhvWPOrgfymKPj2ws6cNZiSRfHXux1zeifJ2OWcCjERkFOn5Rg0
-	 FUGB9V0IPKSPc2AEIjUJVqVg/sFozwrpBmSUc4tjfeSTldQEsp+OZwntNRT3Eam2t5
-	 FnSaPtyhkNMZMJ1Ce0RSdXoh6eUIVRFJeUDOgyl7MwicoD/s91rhba0xgVDCfz+6Rt
-	 fWsn+kbesJBgy3BmsUfzn+o72sO+wazvXF9c10tU/K4CUw7B8OyTfnf5+rIKI16yCC
-	 srdExVujHMPaKc39Nvi9dSLgsuakZ705MRsiJk7CbdWPrUaDtu7h+SOMid7unHtWaA
-	 2QrzWPy75JHZA==
-Message-ID: <a66f3a0e-4724-4b73-9768-4b9d8305ed55@kernel.org>
-Date: Mon, 30 Nov 2026 12:13:51 -0600
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=KxZx9pgI
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 1485C3F5E4
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 18:19:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1796062767;
+	bh=pFopYLWoYLpDCLUz4EDYM4IFdCJYVRfNkJ5YrUSZwgE=;
+	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
+	 In-Reply-To:To:Cc;
+	b=KxZx9pgI8ny6Ycv+2aBVAhhOdxu0al5lXD5rv9qmfnTAu27tnbgeVA4cf1NfVeTzi
+	 FpvI53YBMDo+cv3fMwug4ffjqEmFJT9uPrqyA4IJERSS2GNsiartDtwzv2A8EjFK+y
+	 /OY9Hh/RhuACBzPN79h9DMe7Oic2qSSTk0YuKmaYuKRmfxA5R4jXanZS8sKOR9ggVg
+	 TkmpatdZAMbDx8vm0YX8A/Yf2RYiXGpdVOi8rI+ER+1TxlGEwtW/qrb72yWF7db9jY
+	 tYIj54njZOupzJxlw9huJFi4MF83EzIhVS2R0DccP+0p9GCo2vedARtP6su6mxNw8A
+	 Fq+WVF9TIYqHEpU4pz0qbQ/6Ec8QUQeOpNoQBMDny778mmPzHD+KPlzOCxeq6r7lyp
+	 aAJSoXjBXuqyMwtA1/4oNoN4FhSXbPT7MalJ7SoNVPLW/lZlDPwVDSqv4ff82jR0xc
+	 6BSnxZbFIJdyEr+fhIuwV60xFZcM2XddqvOdybhT2zibI7tmIXv0kHH0XPlwwVRgu/
+	 SNXD/oYmbSDkiLbvdd8M76MsQqNKj7BfX/+1FwCoeLqHjMXRyT6yLgx5U2bgYVh5ZE
+	 PhwdPHmGzWTZfnnAdeIBwSnxCcGhVnKlsUsWbIk2BKzkO6LHVu9SY8eIITSkgrtuG7
+	 r8ZZJFZKh1jKIS7CHjCS7vck=
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4ad3d35e899so88219245e9.1
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 10:19:27 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796062766; x=1796667566;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pFopYLWoYLpDCLUz4EDYM4IFdCJYVRfNkJ5YrUSZwgE=;
+        b=ch83a+P7QGv4CjSvnqD5M1Nig8NNWZ9FMx6UjfldRhcRz/oJYnnfvuMLv8nngfJwyI
+         zRaRQ1jSWUmP+/qvV93qD5EUvNo7FRF4F+9AFA8G9HIz7cNobGXAxsNXuvXpRRMISH8p
+         m+dg0rKn3PgtqHN2ZaDyLuG7rR9VobKaYofFUK+ZILfzh+L0QIXI672ZpTJ1Y1f0+coe
+         o8Tv6qz7Ey/ULxiYSdryDLP/vP3E2Sk2CG8GEOx/KEB16D+4yRnhRLC/uW2v/kX2Jpw3
+         wXgFQf6vfCVxOLZ9DVkLVZdOzbc9aL2QQ9UaefUNF7bjtSKLrUUnMzEobxxLANrQo1YL
+         mPNg==
+X-Forwarded-Encrypted: i=1; AL+hErHG0vbsovr6YIFJc349y81i2vLQ+mvsj4boEX7nj0HKgDdzH4ueAPw4FVE8K+Qb8i4LfjycqNzXZVIv@vger.kernel.org
+X-Gm-Message-State: APuU4Z+g5R0/7owCwuOzNImn/NesMJ3mq/14F9jiK0gf9QLsvIcuma7I
+	mosgvzJypIHF2NlcLds5+D+4DQWxjJw4RAa+xu3ICB2YWbmWV26GD8sVypla7dhvaBG2fDpy0Sz
+	8KqQ5ERcBx8/97BC1eqV8o/jx49pSKOpp5vCVXLvIUgfeFlJWkr12NDERNQmN+9KIxfmgsL/9uA
+	M+OsI=
+X-Gm-Gg: AZFdTZc3e/VchFVY/V/Em0hlT6X1VsvNO1DqGLcUy6azxWVLyQEUFneWHAaHoB9zSXG
+	GNF9FgkuSceH+CYnAirCo0XFi5NkLC89SpKKrxQHTR9WGbGQmdgfi8pRZofBASyO6JAQZ+yipd/
+	qNvLG0jR3MsdmNf0Nldy9FXMZwDifbcI7+UAQM0Rrpwrnxhr32ZQj+Xo9xoR79WlW5ZXOppVrsS
+	tJKUCJ4RGw+wb57GLNyyKtqEQrHDWRl+qZJgBprMNjCei4oV/zs0RWVDdwtByh0kPqqSt8HaM+t
+	mEB1/21KEDLGPxRiR6fCQxw0utxCgmUEY1GtIG+f9f2to2AkvQ6wB41055yFuMv9/hvulkfl1X5
+	zI89OG03gUmJCeGu6Sphpy8wROtN9+4tkV9k7YS9bkx/dUb5ifprYMZacSoG2SX8bE2duW1iSk8
+	mwi8XrTp6UL1lw3oyJw9wO0Y3Q
+X-Received: by 2002:a05:600c:4e0d:b0:4bb:5f07:10d7 with SMTP id 5b1f17b1804b1-4bb8882445cmr642265605e9.26.1796062766199;
+        Mon, 30 Nov 2026 10:19:26 -0800 (PST)
+X-Received: by 2002:a05:600c:4e0d:b0:4bb:5f07:10d7 with SMTP id 5b1f17b1804b1-4bb8882445cmr642265225e9.26.1796062765801;
+        Mon, 30 Nov 2026 10:19:25 -0800 (PST)
+Received: from [127.0.0.1] (ppp-93-104-161-9.dynamic.mnet-online.de. [93.104.161.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm66186067f8f.42.2026.11.30.10.19.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:19:25 -0800 (PST)
+From: Tobias Heider <tobias.heider@canonical.com>
+Date: Mon, 30 Nov 2026 19:19:11 +0100
+Subject: [PATCH 2/5] dt-bindings: arm: qcom: rename the HP EliteBook X G2q
+ Glymur compatible
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,127 +105,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCHv4 1/4] EDAC/altera: use flag to differentiate 64-bit
- platforms
-Content-Language: en-US
-To: Yazen Ghannam <yazen.ghannam@amd.com>
-Cc: bp@alien8.de, tony.luck@intel.com, rounakdas2025@gmail.com,
- niravkumar.l.rabara@altera.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linux-edac@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261116202854.3087673-1-dinguyen@kernel.org>
- <20261125203753.GP2156781@yaz-khff2.amd.com>
-From: Dinh Nguyen <dinguyen@kernel.org>
-In-Reply-To: <20261125203753.GP2156781@yaz-khff2.amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-hp-elitebook-split-v1-2-6b44d2dde1a8@canonical.com>
+References: <20261130-hp-elitebook-split-v1-0-6b44d2dde1a8@canonical.com>
+In-Reply-To: <20261130-hp-elitebook-split-v1-0-6b44d2dde1a8@canonical.com>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Tobias Heider <tobias.heider@canonical.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1437;
+ i=tobias.heider@canonical.com; h=from:subject:message-id;
+ bh=Ypg0tC3npM69PDKAM9NbaCDadYZcG3+2F8g/QAclkVM=;
+ b=owEBbQKS/ZANAwAKARNJjwMsz+naAcsmYgBrDb4p3BaMLlu+8AzMpGyhQix7zJZF6Sn+VmKAB
+ FL8oktiGVeJAjMEAAEKAB0WIQSbaT10QIAuim/4A94TSY8DLM/p2gUCaw2+KQAKCRATSY8DLM/p
+ 2iZlD/91I1TgYbEXs5VsA/UGx3akcrqk/DXy71/V1JiNICoWmFKliiGqvDFs3YodlGos9W/cHEo
+ JkqIV1UAdBdhb0WPMkdiu6PCeAfPlEASS16C+c4EyYsERS+/gUsynm3eYeTmb+Q5DTeo5MTBWba
+ RAvV2qAJPm0yk19wlSjK251pyb8qJ8VQ462N5q9mLzCPVXAOxmf13/HtiIItW7ZJZVHCZ69ZCPh
+ hHjiEi6ZAUTZjRohn7Ekcall4oe5jR9UXqvzWHM0iENdmXCLbUbh9KGFudqZCtCgvwF4IhyMgzc
+ rE0onUUhzSJH9NgIdW7e2lZpjBARmiiNogPK5XiHIu+m3tlEQ94Q1RiAA4N2MdYFQtM/eVQpDsA
+ Js7EEw06wgWo6QE1h2Buo/TBmOt2mb1ycWrC3V9wN6T9WsCSW55pFmyzSJM7R3J9iPspRt1E/NB
+ ns+DkQeD1D72MFWLm3e7m8ECI6qdIfM5QWGstLFEFUe3Uy7YzjFxjMkuBP/UhnU3bQPxh13u+xu
+ vOTlGR0uVFSaVDTr5mLxEr6tHgdus33gyfYdN5PhOKoDmKgkZlSHDjmlYhcULN+Hwb2ThDJ5aLK
+ Q2G24MtrGfFPt0LUqiKhXll7WjItw8C5B1uYvQ8PWtFr0EWo+GTRGtaZOIcQD8Xag8/+rxEKlk6
+ IKjHXkai/SFssmg==
+X-Developer-Key: i=tobias.heider@canonical.com; a=openpgp;
+ fpr=9B693D7440802E8A6FF803DE13498F032CCFE9DA
 
+The HP EliteBook X G2q 14 AI is available with different panels
+and SoCs: There are both Glymur and Kalambo models with either OLED
+or LCD panel.
+Rename hp,elitebook-x-g2q to hp,glymur-elitebook-x-g2q-oled and keep
+the existing compatible as a documented fallback so existing userspace
+continues to identify the machine.
 
+Signed-off-by: Tobias Heider <tobias.heider@canonical.com>
+---
+ Documentation/devicetree/bindings/arm/qcom.yaml | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-On 11/25/26 14:37, Yazen Ghannam wrote:
-> On Mon, Nov 16, 2026 at 02:28:51PM -0600, Dinh Nguyen wrote:
->> In commit (d4486fc3098e "EDAC/altera: Use ECC manager compatible to select
->> A10/S10 IRQ layout"), it added a way to only differentiate Stratix10 from
->> a 32-bit platform. In preparation to add support for Agilex5, it needs a
->> way to make a further differentiation.
->>
->> Make use of the driver match data to hold a flag for different platforms,
->> specifically Stratix10 and Agilex5.
->>
->> Signed-off-by: Dinh Nguyen <dinguyen@kernel.org>
->> ---
->> v4: no changes
->> v3: no changes
->> v2: use enum for altr_platform_idx
->>      use SOCFPGA_A10 for A10 platforms
-> 
-> The first revision had a cover letter but the follow ups don't. Is this
-> intentional?
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index a7157795870cd..2c436b4cd9cb9 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -99,7 +99,6 @@ properties:
+               - asus,ascent-qn10
+               - asus,zenbook-a14-ux3407na
+               - asus,zenbook-a16-ux3607oa
+-              - hp,elitebook-x-g2q
+               - hp,omnibook-ultra-kg0xxx
+               - lenovo,yoga-slim7x-gen11
+               - qcom,glymur-crd
+@@ -107,6 +106,12 @@ properties:
+               - qcom,glymur-sip-crd
+           - const: qcom,glymur
+ 
++      - items:
++          - enum:
++              - hp,glymur-elitebook-x-g2q-oled
++          - const: hp,elitebook-x-g2q
++          - const: qcom,glymur
++
+       - items:
+           - enum:
+               - 8dev,jalapeno
 
-Yes, I didn't think it needed one. I'll add one to v5.>
->> ---
->>   drivers/edac/altera_edac.c | 20 +++++++++++---------
->>   drivers/edac/altera_edac.h |  8 +++++++-
->>   2 files changed, 18 insertions(+), 10 deletions(-)
->>
->> diff --git a/drivers/edac/altera_edac.c b/drivers/edac/altera_edac.c
->> index bb95dab847b3c..78f4a1b0fc64a 100644
->> --- a/drivers/edac/altera_edac.c
->> +++ b/drivers/edac/altera_edac.c
->> @@ -1489,7 +1489,7 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
->>   	int edac_idx, rc;
->>   	struct device_node *np;
->>   	const struct edac_device_prv_data *prv = &a10_sdmmceccb_data;
->> -	bool is_s10 = device->edac->is_s10;
->> +	unsigned long flag = (unsigned long)device->edac->flag;
-> 
-> Why is the cast needed? 'device->edac->flag' is already unsigned long.
-
-Will remove.
-
-> 
->>   
->>   	rc = altr_check_ecc_deps(device);
->>   	if (rc)
->> @@ -1538,7 +1538,7 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
->>   	 */
->>   
-
-<snip>
-
->>   	{},
->>   };
->>   MODULE_DEVICE_TABLE(of, altr_edac_a10_of_match);
->> diff --git a/drivers/edac/altera_edac.h b/drivers/edac/altera_edac.h
->> index 9387056fd65e3..4a9da28fa96ba 100644
->> --- a/drivers/edac/altera_edac.h
->> +++ b/drivers/edac/altera_edac.h
->> @@ -351,6 +351,12 @@ struct altr_sdram_mc_data {
->>   #define ECC_READ_EOVR                     0x2
->>   #define ECC_READ_EDOVR                    0x3
->>   
->> +enum altr_platform_idx {
->> +	SOCFPGA_A10,
->> +	SOCFPGA_S10,
->> +	SOCFPGA_AGILEX5
-> 
-> AGILEX5 isn't used yet, so it could be added in the patch that first
-> uses it.
-> 
-> Also, consider having a comma (,) for the last entry, so that new
-> entries can be added without changing multiple lines.
-> 
-
-Will do in v5.
-
->> +};
->> +
->>   struct altr_edac_device_dev;
->>   
->>   struct edac_device_prv_data {
->> @@ -394,7 +400,7 @@ struct altr_arria10_edac {
->>   	struct irq_chip		irq_chip;
->>   	struct list_head	a10_ecc_devices;
->>   	struct notifier_block	panic_notifier;
->> -	bool is_s10;
->> +	unsigned long		flag;
-> 
-> So it looks like this 'flag' is used to store the 'enum
-> altr_platform_idx' values, correct?
-> 
-> It does not contain flags.
-> 
-> Consider using a more explicit name and defining the field with the enum
-> type. Something like 'enum altr_platform_idx platform'.
-> 
-> Also, '_idx' reads as 'index', but these aren't used that way. So you
-> could remove '_idx' from the enum definition above.
-> 
-
-Will address in v5.
-
-Thanks for the review!
-
-Dinh
+-- 
+2.55.0
 
