@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075164;
-	b=lDAkxpYrP9A44rN+jWNkAhE82qZ9B3DjtGVHUQ42c62ixrC1IAtS8Wh1LHnkBFcKJoz6
-	 wDcbzs6gIJ6m8hP+C2l+iBT2lMsPOXzunFN47fpXyEVP3Ez6DaBzR4dAPIZzRWMtrzaFO
-	 rW5TOu4QkP+IV6H+HxnCJSbfup8E17/l1xZmV01QGdUqff5gSRPMA0VtIcJM5JrIuwYOz
-	 pF68wZ+Bw/2EIvalbcZDL3vzm/KUSv02f/s3SZ2CpH8pNLwGxUNcQxFM4R+BQmZspkUpU
-	 jmqL66FgVY6uy0Jm0QEpRjA9tR4WUjy7gw3p/yvSQzcx2q2sqc+v65T/BwY8dYWGrFQ==
+	t=1796075211;
+	b=fLThNZ4EWg5GK1R6HucJi+CpUzZLzlh9AzQgWVUUpRq1FloTlnAwtsmoWy98UNF19nER
+	 P1wiIInxZTjJyhIPTVedbzrvMAsjcTQzHcufcrIjWDwNYMrBrQXyxH42EdO7+o70pywz3
+	 1uXkaeqP4vkBj2G+V4s9QsEArc2F2BN4u89mu2gHEyXVEqQwj+joMhWBxjkCfCVTGSpiC
+	 3jDiYgLg30/hCp7W5lJly6poPezZkhQJxIC0LiZcWL2EiIo0X/rLvUJcKXWa4bx6entVT
+	 4kG/9L3AWGkiac0mCv+VeVsQDbDJ1WVF28Ljx/GBUnmGDKivDE7POSPD4tMOhWpfv+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075164;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5MaYo2x4qBWuVvlI+YFAcY6Tjh/4heIfXzQmvgo8Wgc=;
-	b=WvY/l8+fgmrEuT+WZwVGMQ+kNZqx72P5M3yWQK1LwlpgXXLauOiMGABfGDHZIe8s1d1Q
-	 jylAwDhUIHNU93oRfq2BxOwX4TwqYOjAXAHpZ15bGEqTeYK5/7zBN8+XgThD67moQrHcI
-	 cIqncz7L2zgaXQ1/WF+SNQRieRatYkRbQN+IDZJZEG1vYSj0qBviyrEUHVUL1mUxzfKDx
-	 MvZTkXxVjQ6wHUG22J8DpQum1u6PAIbvV8J7mQ4znK6LwWyhiFFePXrV6HChS/C8kc4Jj
-	 7lLtMo1e48BEJE2Uw5StQ5FvCokxNyjOfSyp2/Ze0F/U5kQvCX/KlnYu5xI64MlDzCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075211;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=X/wYy0CP6wCIYcPq9XnFxklYaAFF2u9Mxbykp6S9yog=;
+	b=YiOQ2fEde/4sqEq9VV+C6i23XksT50iMS2VIe4Tftof/aziZK2iwFK7B/bYUzGUsOB8y
+	 dYvGTRNpR/TjgdPMQjyWT7LpawNyKry94N4iQLVW7sYHXp3itNy9+c+m8ajJ+Fdgw2xbU
+	 36B7TISmy8zBNXv5NeU3iyhU1wXl9SRO0t1GdrQgVz+HsOZ254XB1SEtakxsTFRWXWT3m
+	 L95JfT15WOezfQ5R9Qna1czpITl9fybzJAF/OXxLJYlAWQp6WHVg3FKLnK/ISFBlAYEzV
+	 sjfh/8gysjQAvX25mZffHqdM+N8uI/Qa7W7F4YB7MYjTIS9mjgLTAJM1tBQmC3VJm4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hP7GjmRw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWvwaVOV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E56EC606A320
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 21:46:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A701606A32C;
+	Mon, 30 Nov 2026 21:46:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hP7GjmRw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDC711F00929
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 21:46:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWvwaVOV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B45161F00927;
+	Mon, 30 Nov 2026 21:46:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796075163;
-	bh=5MaYo2x4qBWuVvlI+YFAcY6Tjh/4heIfXzQmvgo8Wgc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=hP7GjmRwxcJ89BgV9XfAKbnVqOOA6b6vP0VENWhrLUkMn6eOsP+LuNgAOf33XAlSD
-	 joVbdKTAnhGTC8cMu29J0rhwQGUWY5JBAn4/LYrt7dOXgK8+A3dsaB2FYbgbw3Bbv+
-	 w/zphtFv6sEaLYiWhYAopFd5y8ma1D7KlkPFyWBBQ2UBwH5GfCDH+pAJmN+OkZUzYj
-	 TYaEMxRlyBnOg/0KNgrdq8E0XPDshmEOpm8cOsai60HJSSMnPJOdvOrAjAYsXMmKnf
-	 QsDjoQIZmYHSiK9AY65OsPZCAsA9I8X8KUUCp9ZpBlPgtnSXf+rA0DwY/MP56bQxeL
-	 rqMko4Rb5Y0DQ==
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c14f7768acso8969201e87.3
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 13:46:03 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEK13AxB/PAaMxS1Wr/aaFFSaghasedZBvfjXnbn1hpt3AX1j2MXdNnDc2gTaQHWCvBsLsoE+8a5+x/@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Q8JkJy3412oFqYpohifxJuZf5q6kPBOKMSvZ8Cvh6StqLYHRZ
-	EBn0EvjslWb9pkrMP/nyci1TpvMurcpYTLmX7HTwpK7EBTDIS8FibtBRaMe4HnwtHe63DXsPV9u
-	yaSzpR4ev6JV8bLTDuZ+hfHWAfFyBnmo=
-X-Received: by 2002:a05:6512:31d3:b0:5c3:3e18:a7c2 with SMTP id
- 2adb3069b0e04-5c33e18ada6mr3674903e87.37.1796075162540; Mon, 30 Nov 2026
- 13:46:02 -0800 (PST)
+	s=k20260515; t=1796075211;
+	bh=X/wYy0CP6wCIYcPq9XnFxklYaAFF2u9Mxbykp6S9yog=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PWvwaVOVeRbW9YHZ0ELLHaqo1tdP0p6xxant0mCENSnRmVNNQ78jKLR772R/kwJpG
+	 heYQ6L/IqoL5SycbgBBtfmLFg8rXJlP+CT42J5zlBk6eraMeg88czWr9tojcKGni9h
+	 Q7Tf0Ojc24p5uDP42rUmX13PKzdO1m6UDmTI4imuIgU/Cj58tH7z/VFk6PHW1XVK7Y
+	 SznK+ljoxu89/WE40/ou8VGcw19BRRfgEfdboDNCzSI6qHjKgd8JC46VNVw2iIRRI9
+	 s7HXgHNiP4Utbxuc7ERKCFW9nAQyamlO9+spM7PDrbAo/HzJNQ3cyulE7Yxm47yeYY
+	 w5ofXmqgP1xxw==
+Message-ID: <sashiko-outbox-242040@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 4/9] ASoC: qcom: lpass-va-macro: Add shikra
+ compatible
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mohammad Rafi Shaik" <mohammad.rafi.shaik@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261201-add_shikra_support-v8-4-5e56d0ad3810@oss.qualcomm.com>
+References: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
+ <20261201-add_shikra_support-v8-4-5e56d0ad3810@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 21:46:50 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,69 +60,72 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261121-at550-rfc-v1-v2-0-b0309d0789b2@gmail.com> <20261121-at550-rfc-v1-v2-6-b0309d0789b2@gmail.com>
-In-Reply-To: <20261121-at550-rfc-v1-v2-6-b0309d0789b2@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 22:45:47 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmN1XJXPYSXCdGUKv9Nw2N5zEgX0kE=DHPfeBri2mJZhQ@mail.gmail.com>
-X-Gm-Features: Aa3M54o_4SzMuiBCn1VJh3lIa0PKaz0unaLNTLM4Y4JrpF99D0ZgFe0OVL6dTqw
-Message-ID: <CAD++jLmN1XJXPYSXCdGUKv9Nw2N5zEgX0kE=DHPfeBri2mJZhQ@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 06/13] clocksource/drivers/timer-at550: add SiRF
- AT550 counter and match timer
-To: yogo.0917.sabu@gmail.com
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Ulf Hansson <ulfh@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Russell King <linux@armlinux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
-	Drew Fustini <fustini@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-input@vger.kernel.org, linux-mmc@vger.kernel.org, 
-	linux-doc@vger.kernel.org, soc@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Yuugo,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ASoC: qcom: lpass-va-macro: mixing __free(kfree) with goto in
+  va_macro_probe()
+--
 
-thanks for your patch!
+commit 5fbeb88fe7f6c664da8d414fbc89c3b2874f22f0
+Author: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 
-On Sat, Nov 21, 2026 at 1:43=E2=80=AFPM Yuugo Yoneda via B4 Relay
-<devnull+yogo.0917.sabu.gmail.com@kernel.org> wrote:
+ASoC: qcom: lpass-va-macro: Add shikra compatible
 
-> +static int at550_next_event(unsigned long delta,
-> +                           struct clock_event_device *event)
-> +{
-> +       u32 target;
-> +
-> +       writel(0, at550_timer + AT550_ENABLE);
-> +       target =3D readl(at550_timer) + delta;
-> +       writel(target, at550_timer + AT550_MATCH0);
-> +       writel(1, at550_timer + AT550_STATUS);
-> +       writel(1, at550_timer + AT550_ENABLE);
-> +       if ((s32)(target - readl(at550_timer)) <=3D 0) {
+This commit adds shikra VA macro match data and LPASS codec v4.0 adaptive
+filter (ADPT) register defaults, and syncs the decimator input muxes a
+second time on MCLK enable.
 
-When would this happen? If this ever happens then
-minimum time should be bumped.
+> diff --git a/sound/soc/codecs/lpass-va-macro.c b/sound/soc/codecs/lpass-v=
+a-macro.c
+> index eb8c07be92bb3..399468ebea0bf 100644
+> --- a/sound/soc/codecs/lpass-va-macro.c
+> +++ b/sound/soc/codecs/lpass-va-macro.c
+[ ... ]
+> @@ -1577,9 +1761,12 @@ static int va_macro_probe(struct platform_device *=
+pdev)
+>  {
+>  	struct device *dev =3D &pdev->dev;
+>  	const struct va_macro_data *data;
+> +	struct reg_default *reg_defaults __free(kfree) =3D NULL;
+> +	struct regmap_config *reg_config __free(kfree) =3D NULL;
+>  	struct va_macro *va;
+>  	void __iomem *base;
+>  	u32 sample_rate =3D 0;
+> +	size_t def_count;
+>  	int ret;
+>  	int rpm_ret;
+> =20
+> @@ -1588,6 +1775,7 @@ static int va_macro_probe(struct platform_device *p=
+dev)
+>  		return -ENOMEM;
+> =20
+>  	va->dev =3D dev;
+> +	data =3D of_device_get_match_data(dev);
+> =20
+>  	va->macro =3D devm_clk_get_optional(dev, "macro");
+>  	if (IS_ERR(va->macro))
+> @@ -1624,17 +1812,42 @@ static int va_macro_probe(struct platform_device =
+*pdev)
+>  		goto err;
+>  	}
+> =20
+> -	va->regmap =3D devm_regmap_init_mmio(dev, base,  &va_regmap_config);
+> -	if (IS_ERR(va->regmap)) {
+> -		ret =3D -EINVAL;
+> +	reg_config =3D kmemdup(&va_regmap_config, sizeof(*reg_config), GFP_KERN=
+EL);
+> +	if (!reg_config) {
+> +		ret =3D -ENOMEM;
+>  		goto err;
+>  	}
 
-I think this is overzealous. Do other drivers do this?
+[Severity: Low]
+This isn't a bug, but va_macro_probe() mixes __free(kfree) with goto-based
+error handling and declares reg_config =3D NULL at the top of the function
+rather than defining and initializing it in a single statement, contrary
+to the kernel Cleanup API conventions in include/linux/cleanup.h.
 
-> +static irqreturn_t at550_timer_interrupt(int irq, void *data)
-> +{
-> +       struct clock_event_device *event =3D data;
-> +
-> +       if (!(readl(at550_timer + AT550_STATUS) & 1))
-
-Define bits in the header such as:
-
-#include <linus/bits.h>
-
-#define AT550_STATUS_IRQ_RAISED BIT(0)
-
-if (!(readl(at550_timer + AT550_STATUS) & IRQ_RAISED))
-...
-
-Yours,
-Linus Walleij
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-add_shikra=
+_support-v8-0-5e56d0ad3810@oss.qualcomm.com?part=3D4
