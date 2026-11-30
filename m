@@ -1,65 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796005905;
-	b=HpwAHFeo/0miiKHXpbNiTPFDGfJH3325NQ+r2imFDY2UfyM3UJsFhWmKjcs7AUap1A7C
-	 VXMzElsHa3PQzZK4ka0KWhX28YxMU9bQb8BQlAMXqYF4p/iKRDTIj8tuT1Hoqcn5kbJaP
-	 cayLOpyXoWzswnD9PYxP7ZD06jfJlEePrdAfQkIX1p6uymcnjuH4b0Zx3lNuM2PN1y60v
-	 eLxvaSOb7Fzz6P1P79jBzl4qHvMF4rIvmK2SqKvc03PNSAhy+cirYn75WVMiQofrfdIJc
-	 noehBjbljKFpyDY+fusniDugwqnC+4I8IHhvATbVrx+DC0iN7Hky06dmALtOwabkJSg==
+	t=1796006017;
+	b=xUhqdlJ6FmySzofWwU1pOqj9JohYbE/+bznmnMQKSC/2qdlER5hihbhfUpeVrWJDMYxP
+	 X8srmvkRM5+ce2dxx4dZnpNuQ8ey+haSGEAMQoQSZNeo0qwCfQO8uHy74Z7rfxbLBHqNe
+	 CDeA8uV+8E9uzZjLtFQOq/3SB/dr/GZC/yZ9zAGpHZ3GUN9uUlxVLh0zGAaLU3H70c2kl
+	 gCF7cSckRclfelk5N2rTPoZ+GXMit4ZGGFkwgsUPXcJGTOLY6zjIYUbDZfPaiGnb8FI9W
+	 LMPuHoD3QHwACeKPmkdfsdEIiDml9Co6pMiraApybDLtaQbN+Stnzs40ezFBUX6wlGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796005905;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=diZ7xzES02tCSrRcFM9625lUM+l3QEoTFFfjHYR8e8w=;
-	b=oNYzt53YA6+/bMj3gwlOBl+nhR78DPAAl6IgZf0oq7Ga788J9sM6+hS/198i2fKDmFWq
-	 1SMVPDTnN4yTggDKqe15rJKYxRnd2KBnNSqdrFxA2AhTkufTMg2apjCAKJBzVrnnMUJj8
-	 +YN1+4IklytSTYCAtnlTle16/FpvrB/OVWwyci5a0qLM9zU0Pg58Bqpq82Y86uZ1lS8NM
-	 d9j7aGoTZYHrWIkQAlELiTgJXSVjB1GGHykqO7ypYcPR6nhk+1IGIkvGgIysvdPwkcKHJ
-	 YnObRx+LWgMz9t+ezXQDHN5zFfcL2DsqLfWtyEbBfoi5eed7dB6hVxc5CJ38r66XK1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006017;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=uT+45IGJCPVOKOmXl5oze32QA7YM2YurhBs2R5ydHZk=;
+	b=j739xeWPrgCLnqFxRBuRH6hwO/EHeKW2rcV62y4U8UIzKziQVDdhTq+vuoNqzCJs83VZ
+	 ulziXYrmQGBu8QDattHgoTTsW/wH3w8zoKZTyUNg0NHaG+3njC681dj/bM1QJ0T/xsESn
+	 xLsu4eq/muj4T+NTkPuGJWaAYTvOHm/NNTCqkmC2vKP2fDVcbgR8xUrDu07jx5vBLfPSF
+	 2DKElfyCjrJpOZuNk0SCHVp0MdsDkGm6Ug5s6SjI5MR8OKPbMRDuUfPwemjWPPaEERgVb
+	 +q7nORp+FnWHaLbvZmfKqCMCqGbppNXPv/W2Fae9pHgLQmle5t3Alucqg3DY4T2tVjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=iCYFE8v+;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CADF606A32A;
-	Mon, 30 Nov 2026 02:31:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CADF606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=iCYFE8v+
-Received: from killaraus.ideasonboard.com (sp49-96-232-4.msc.dcmisp.ne.jp [49.96.232.4])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id B7D7773E;
-	Mon, 30 Nov 2026 03:29:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796005745;
-	bh=kU7nyp71IKWT6yeV6Rg497anwinqDqUw9lRO3NzlFj8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=iCYFE8v+EvArwL3RVz7KIvOR99KA3q/FMId1INI3ZJiX3O69EiV3ifDIa8Qphgx0Y
-	 n5ewYlRYhxS0B75e4WdgdFjfHFNF+5zsuocrktIlpJd/M13iEy3Eyivz0OFZL1m7X5
-	 NLB30xR+OO0bxyXfFX6iybF6GX8rWIxkOLiCwRW8=
-Date: Mon, 30 Nov 2026 11:31:34 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Dave Stevenson <dave.stevenson@raspberrypi.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Jai Luthra <jai.luthra@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2EBA2606A33C;
+	Mon, 30 Nov 2026 02:33:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EBA2606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [223.64.69.66])
+	by gateway (Coremail) with SMTP id _____8AxXdB54AxrOCEkAA--.8515S3;
+	Mon, 30 Nov 2026 10:33:29 +0800 (CST)
+Received: from kernelserver (unknown [223.64.69.66])
+	by front1 (Coremail) with SMTP id qMiowJBx5cxz4AxrOSk4AA--.18519S4;
+	Mon, 30 Nov 2026 10:33:28 +0800 (CST)
+From: Binbin Zhou <zhoubinbin@loongson.cn>
+To: Binbin Zhou <zhoubb.aaron@gmail.com>,
+	Huacai Chen <chenhuacai@loongson.cn>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Alexander Shiyan <eagle.alexander923@gmail.com>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v7 01/18] media: imx678: Rework into a common Starvis 2
- sensor driver.
-Message-ID: <20261130023134.GA3913@killaraus.ideasonboard.com>
-References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
- <20261029-media-starvis2-v7-1-b33a1332fdfc@raspberrypi.com>
+	Yinbo Zhu <zhuyinbo@loongson.cn>,
+	Mark Brown <broonie@kernel.org>
+Cc: Huacai Chen <chenhuacai@kernel.org>,
+	Xuerui Wang <kernel@xen0n.name>,
+	loongarch@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	Bingxiong Li <libingxiong@loongson.cn>,
+	Binbin Zhou <zhoubinbin@loongson.cn>,
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: [PATCH v2 2/5] spi: dt-bindings: loongson,ls2k-spi: Document loongson,ls2k0300-spi-io compatible
+Date: Mon, 30 Nov 2026 10:33:01 +0800
+Message-ID: <4dadaf1d589133b578719c245a8cf7803f0718ca.1796005812.git.zhoubinbin@loongson.cn>
+X-Mailer: git-send-email 2.52.0
+In-Reply-To: <cover.1796005812.git.zhoubinbin@loongson.cn>
+References: <cover.1796005812.git.zhoubinbin@loongson.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,80 +65,110 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261029-media-starvis2-v7-1-b33a1332fdfc@raspberrypi.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJBx5cxz4AxrOSk4AA--.18519S4
+X-CM-SenderInfo: p2kr3uplqex0o6or00hjvr0hdfq/1tbiAQEHCGsM2X0AbwAAsj
+X-Coremail-Antispam: 1Uk129KBj93XoW7ZFWUZr15JF1rGr13Gw4fCrX_yoW8ZFW3pF
+	ZxCr1fGrW8tF17Cws8ta48A3WfZr95A3ZrGF92yF47Ka9YgayUXw43KF1qva1fGF4DXFy5
+	ZF4kKFW5Ga47urcCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUBYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1a6r1DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr0_Gr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYI
+	kI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWr
+	XwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI4
+	8JMxkF7I0En4kS14v26r126r1DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
+	6r4UMxCIbckI1I0E14v26r1Y6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwV
+	AFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv2
+	0xvE14v26r4j6ryUMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4
+	v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AK
+	xVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU1mii3UUUUU==
 
-Hi Dave,
+Loongson-2K0300 integrates a new SPI-IO controller with enhanced
+registers and extended capabilities (interrupt, DMA, larger FIFO, etc.)
+which is distinct from the legacy SPI flash controller.
 
-On Thu, Oct 29, 2026 at 02:18:22PM +0000, Dave Stevenson wrote:
-> The register layout and programming model for multiple of the
-> Sony Starvis2 sensors is identical, so prepare for supporting
-> those by renaming all common parts of the driver to a starvis2_
-> prefix, and renaming the driver.
-> 
-> Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
-> ---
->  MAINTAINERS                                     |  15 +-
->  drivers/media/i2c/Kconfig                       |  19 +-
->  drivers/media/i2c/Makefile                      |   2 +-
->  drivers/media/i2c/{imx678.c => sony-starvis2.c} | 780 ++++++++++++------------
->  4 files changed, 428 insertions(+), 388 deletions(-)
+Define the new compatible `loongson,ls2k0300-spi-io` and require the
+associated DMA and interrupt properties for this variant.
 
-[snip]
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Binbin Zhou <zhoubinbin@loongson.cn>
+---
+ .../bindings/spi/loongson,ls2k-spi.yaml       | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
 
-> diff --git a/drivers/media/i2c/imx678.c b/drivers/media/i2c/sony-starvis2.c
-> similarity index 57%
-> rename from drivers/media/i2c/imx678.c
-> rename to drivers/media/i2c/sony-starvis2.c
-> index 8413fd44d657..e62cde583324 100644
-> --- a/drivers/media/i2c/imx678.c
-> +++ b/drivers/media/i2c/sony-starvis2.c
-
-[snip]
-
-> @@ -688,11 +694,12 @@ struct imx678 {
->  	u8 inck_sel_val;
->  
->  	/* Link configurations */
-> -	enum imx678_lanemode lane_mode;
-> +	enum starvis2_lanemode lane_mode;
->  	unsigned long link_freq_bitmap;
->  
->  	struct gpio_desc *reset_gpio;
-> -	struct regulator_bulk_data supplies[ARRAY_SIZE(imx678_supply_name)];
-> +	struct regulator_bulk_data supplies[ARRAY_SIZE(starvis2_supply_name)];
-> +	bool common_regs_written;
-
-This...
-
->  
->  	struct v4l2_ctrl_handler ctrl_handler;
->  
-
-[snip]
-
-> @@ -945,25 +961,34 @@ static int imx678_enable_streams(struct v4l2_subdev *sd,
->  	if (ret < 0)
->  		return ret;
->  
-> +	if (!starvis2->common_regs_written) {
-> +		ret = starvis2_write_common(starvis2);
-> +		if (ret) {
-> +			dev_err(&client->dev, "%s failed to write common registers\n",
-> +				__func__);
-> +			goto err_rpm_put;
-> +		}
-> +	}
-> +
-
-... and this is new logic that doesn't seem to belong in this patch. As
-the series has been merged already it's too late to fix it, I suppose it
-will make sense in the next patches.
-
-[snip]
-
+diff --git a/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml b/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
+index 8a36dbece788..b113d10c5bd9 100644
+--- a/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
++++ b/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
+@@ -16,6 +16,7 @@ properties:
+   compatible:
+     oneOf:
+       - enum:
++          - loongson,ls2k0300-spi-io
+           - loongson,ls2k1000-spi
+       - items:
+           - enum:
+@@ -32,6 +33,14 @@ properties:
+   interrupts:
+     maxItems: 1
+ 
++  dmas:
++    maxItems: 2
++
++  dma-names:
++    items:
++      - const: tx
++      - const: rx
++
+ required:
+   - compatible
+   - reg
+@@ -39,6 +48,23 @@ required:
+ 
+ unevaluatedProperties: false
+ 
++if:
++  properties:
++    compatible:
++      contains:
++        const: loongson,ls2k0300-spi-io
++
++then:
++  required:
++    - dmas
++    - dma-names
++    - interrupts
++
++else:
++  properties:
++    dmas: false
++    dma-names: false
++
+ examples:
+   - |
+     spi0: spi@1fff0220{
+@@ -48,3 +74,18 @@ examples:
+         #address-cells = <1>;
+         #size-cells = <0>;
+     };
++
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++    #include <dt-bindings/clock/loongson,ls2k-clk.h>
++
++    spi@1610c000 {
++        compatible = "loongson,ls2k0300-spi-io";
++        reg = <0x1610c000 0x2000>;
++        clocks = <&clk LS2K0300_CLK_DEV_GATE>;
++        interrupt-parent = <&liointc0>;
++        interrupts = <6 IRQ_TYPE_LEVEL_HIGH>;
++        dmas = <&dma_router 14 1 0x8e>,
++               <&dma_router 14 0 0x8e>;
++        dma-names = "tx", "rx";
++    };
 -- 
-Regards,
+2.52.0
 
-Laurent Pinchart
