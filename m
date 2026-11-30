@@ -1,61 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796025462;
-	b=2wNTZuhKXl4tX9vqMPEmottbYn5vDp/53ghLyl+29dmJEIw4kY8/O3LaZz8HPf0eJMCQ
-	 9984mgjSEI8F4O9m5P34OAhP3ZHA2H1fGvHMFGJ93Swdio/vpJEwrG+wKaqJFD5NkiTlJ
-	 t/qf0R7DYMaq6eaBS0TNPcjLWRFT8xGx+2rO6H0RW9jAMsW+h2C6Pct+AktDYMyxvUV6M
-	 F9p6bXXMPSQ1MjVLMH+zaIFvd0IkV/M6za+yzj21rzV4+PRidE3yPkiJ1esp8kbqHHOA7
-	 DHA1HSMaFZEXAKiSvQ64qnT2saQAv1cvkGzCRG70FxEJ+I2YlgM8pLF6lcuUlVYBHTA==
+	t=1796026430;
+	b=xUmTB4wvv1tzspyI84RJkRi8QzZkBeOSttgJXZW1M+8HYn/bAT+mtNkcLNCCceIFDdCN
+	 Ohxp2SEAU2zAV0pYxzWZrl+87fqLB8Qm1BZMERMf/cRCbWYaUsjLMhgoDKxGSXwPEFShq
+	 bmsn0Rle1R+tDWbQTRsSkJSXYEOTUmmkTsjX294MrOJdB+hn1WfNGW3ktfgIcPzoN9jGK
+	 EdUzafR4Z11A5CIm1tNg4mZX+42Uzy3Rzy4Dp0PrpKe83hUzJ4s6iA54Zeuasln3yB4Vc
+	 R6bAPwh7veI6B0uAbO9btpF1gMIrb7j2up9atVbpd024Ak8XW5bMAgsWwdBvG3ZVPGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025462;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=CVpG39z0sWKzx7BceQSPYDovD+oy9c1a4KP1k10jXNo=;
-	b=WfUS6WaAcpuUMnflFZJkc9Uc/l5cuY580LN++6GDbsoh+Rf3n061zd3tv1H+ct7zNS55
-	 EStf2FQZ1Eufb74F+vAaGqy4aVZN0HqRedrdNfQTkO+wFt1nq2hn0qU0FIf105kH/GCiq
-	 licnGh2x+pZzPhkwvz/djfw7le2EpUQhQok5XLiEIE/GC0EaiyYvr/2SAIAMZ+ru8RyLt
-	 cPcOO9J+4zzUicEHk6GivfLvW85WV+zqIRfPPHULrN6zjcH/dbxQZEYUIRd9BErCtxcc3
-	 kyU2n/j8BNDTvXL+kh4VGySvFpj6KAaQn3EAbKbX313F9d4Z3KiRQIAI370TDL2+x7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796026430;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 User-Agent:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=Ba5B8Azccs2p/ptVGPLNWWllwvjL5gHgdyZjjBF8pzY=;
+	b=1kIXGsWZbWCHWHxo/Lcg66uARS2dLdeS2fMgpG5kuv5eRVNBui3u8Y/H+EJb+555eVnX
+	 klOg/KYltbt9ThHM4wNptMpoMI7E3HS4nAHbTAewq8Z54QVrx9TnvPkemIo3R8W4OCf0M
+	 L2/Htqp8tl27bWdNpo44OXWe4OEnDMa8/AU9BFNXn2KaBcRnpdwZ9+r8tI6bSShnmIg14
+	 FtDrgjqUOSiF0rO2+vaYJtVuohAGxSq1YgvrQB1HbMbEF7pDWoXBcd/kPgsuw321L4Rc7
+	 0/yviekEc4PXWxNftA4S1z+2RdtDDoOBF0kF3NOWZDEfeCka1nyB3BHVAA+F1JvrjwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0ZlZ9BW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zUOsfShg;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A1C7606A31C;
-	Mon, 30 Nov 2026 07:57:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 387D0606A320;
+	Mon, 30 Nov 2026 08:13:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 387D0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0ZlZ9BW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30F901F000C1;
-	Mon, 30 Nov 2026 07:57:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796025461;
-	bh=CVpG39z0sWKzx7BceQSPYDovD+oy9c1a4KP1k10jXNo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=X0ZlZ9BWdpht2xrvW/GKtOYIMqaceKIBQfF4rWE7HWvoRKS2nKM7kXZFkq4UHsjsH
-	 lSZwm966KI3D1vcddTTnLaZB2fGpxdaWlXvkQsXNiRoYgvjBQwdm/mJZXJYHbmCgRl
-	 VoSVkLFU2eJZlS4wNaNliibicWFqRcObMTtnjuPMekK3P7H4wnKVEMFoBqseZnmqXN
-	 o1NrfNOMA/cNAQO+sMcAkWQURxSGYE1vzR2Jl/tBPKf3GYh2N427qaJdb5kxFCCO0F
-	 feKkYbs+uOQP+kgbZRrB2fVWhNPjmmUcNJSVmx8YpKgq2ZxKzf8beRAV3Hd1JXDgSv
-	 Fqf31OLmrRPmQ==
-Date: Mon, 30 Nov 2026 13:27:31 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Igor Velkov <iav@iav.lv>
-Cc: Enrique =?utf-8?Q?Hern=C3=A1ndez?= Bello <ehbello@gmail.com>, 
-	shawn.lin@rock-chips.com, lpieralisi@kernel.org, kwilczynski@kernel.org, 
-	bhelgaas@google.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	heiko@sntech.de, dlemoal@kernel.org, devicetree@vger.kernel.org, 
-	linux-pci@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 2/2] PCI: rockchip-host: Make the PERST# inactive
- delay configurable
-Message-ID: <aw0rinzOKMPaQlPU@debian>
-References: <20261104215848.2087944-1-ehbello@gmail.com>
- <20261104215848.2087944-3-ehbello@gmail.com>
- <179596114526.2288.5995800864070065544.b4-reply@b4>
- <20261129-rockchip-pcie-ltssm-order-1@iav.lv>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zUOsfShg
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 756F54E41808;
+	Mon, 30 Nov 2026 08:13:48 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4AB036007C;
+	Mon, 30 Nov 2026 08:13:48 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D105111EA007D;
+	Mon, 30 Nov 2026 09:13:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796026427; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Ba5B8Azccs2p/ptVGPLNWWllwvjL5gHgdyZjjBF8pzY=;
+	b=zUOsfShgI2klTyjqZ5EBpT6pOR/Z2P9N5nWwuHBFhFFAPbNzbiHIp1McZI8BY8UFdhTw0o
+	OtpPc+EXTOeMWyTCN0ymtFp8iMdCIqqUAloZh6+WMDofa4Jtv6UVWKVUkBCzyaeiN0Mug2
+	jd4sfv+1l709Ax9P73GqelPXmspiH5AUe9gOvKiy5TV8ZMgOap3zqRbcY2VfrJZdh0W4LF
+	U89acJQFYi/3PmuacbnmCFNVJL3PLiDUDrs13l5KwtrrwTiY/LLNyuVIkHcu1adq1uSMfw
+	j+1MV0XhjmIVKJtmIV9BzrjuDTrRgc106BNkC9lTmt/12JYOfBdek/2TfIcQPA==
+From: Romain Gantois <romain.gantois@bootlin.com>
+To: Ajit Singh <blfizzyy@gmail.com>
+Cc: romain.gantois@bootlin.com,
+	gregkh@linuxfoundation.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	heikki.krogerus@linux.intel.com,
+	linux-usb@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: usb: ti,tusb1046: Document no-hpd
+Date: Mon, 30 Nov 2026 09:13:36 +0100
+Message-ID: <20261130081336.5962-1-romain.gantois@bootlin.com>
+In-Reply-To: <20261127132449.89081-2-blfizzyy@gmail.com>
+References: <20261127132449.89081-1-blfizzyy@gmail.com> <20261127132449.89081-2-blfizzyy@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,44 +75,36 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: koshi/0.3.0
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261129-rockchip-pcie-ltssm-order-1@iav.lv>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, Nov 29, 2026 at 08:20:36PM +0200, Igor Velkov wrote:
-> On 2026-11-29 19:35 +0530, Manivannan Sadhasivam wrote:
-> > Basically, I just moved the LTSSM start after PERST# deassert and increased the
-> > status check to 1s as per the spec.
+On Fri, 27 Nov 2026 18:54:48 +0530, Ajit Singh <blfizzyy@gmail.com> wrote:
+> Describe boards where the TUSB1046 HPD_IN pin is not connected to a
+> usable HPD signal.
 > 
-> The diff does not move the start of training: rockchip_pcie_init_port()
-> already sets PCIE_CLIENT_LINK_TRAIN_ENABLE for the RC, in the
-> PCIE_CLIENT_CONFIG write before the core resets are released. The moved
-> write only sets the bit again, so the 1 s timeout is the only change.
-
-Ah, I didn't look into the implementation of rockchip_pcie_init_port(). But it
-feels super weird to start the LTSSM in two successive places without a comment
-in the code.
-
-> To start training after PERST#, init_port() would have to clear the bit
-> for the RC (PCIE_CLIENT_LINK_TRAIN_DISABLE).
+> Signed-off-by: Ajit Singh <blfizzyy@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/usb/ti,tusb1046.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
 > 
-> Enrique, a test on the ROCK Pi 4C that needs no register change:
-> move msleep(PCIE_T_PVPERL_MS) to before rockchip_pcie_init_port().
-> The pulse stays ~100 ms, but training starts only just before PERST#
-> is released.
-> 
+> diff --git a/Documentation/devicetree/bindings/usb/ti,tusb1046.yaml b/Documentation/devicetree/bindings/usb/ti,tusb1046.yaml
+> index e1501ea6b50b..8d09c98ecd42 100644
+> --- a/Documentation/devicetree/bindings/usb/ti,tusb1046.yaml
+> +++ b/Documentation/devicetree/bindings/usb/ti,tusb1046.yaml
+> @@ -20,6 +20,11 @@ properties:
+>    reg:
+>      maxItems: 1
+>  
+> +  no-hpd:
+> +    type: boolean
+> +    description:
+> +      The HPD_IN pin is not connected to a usable HPD signal.
+> +
+>  required:
+>    - compatible
+>    - reg
+> -- 
+> 2.50.1 (Apple Git-155)
 
-That reduces the delay window, which can help. But ideally, LTSSM should be
-started after PERST# deassert. But doing so would require some code reorg and
-need to ensure that the sequence mentioned in the hardware manual is not
-disturbed.
-
-Perhaps, Rockchip folks should make such a change?
-
-Shawn, comments?
-
-- Mani
-
--- 
-மணிவண்ணன் சதாசிவம்
+Reviewed-by: Romain Gantois <romain.gantois@bootlin.com>
