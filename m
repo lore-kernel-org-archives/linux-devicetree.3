@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023233;
-	b=uLLkRBGHup8sW7fKrOoCzDiihPAJ/gsE4c3WL+eItnGFa+BqsfaeFjW9OAzd7FzHvrT+
-	 dK/tt79EnEEPkmTEQniLBOsohq9dHDUUIiz0DbodTCS0E5MEQZXxeHoVEWQQ4by00cykV
-	 ee18mclQMe+0biZZqIzOddluQRBkqGCQ9yxNWNNQPXmJctRd4/1CQiIyUV7Hz6wJFfRYO
-	 TRl+a6q4xR+aPh4BzezOyzb/hoVPB0A0xmRvkpcolEqZlgzAfLOiwhqKpv0gz/02nQWNW
-	 fggZG1xx05LsunhmU4E2U3E2mdSWTAiLs5ZxX6cMverITeOBZh9rvi09M7Ad3W7pDfg==
+	t=1796023264;
+	b=MdcNmlzlgF8Ns2xv24Bib+lN2ZQeCHwq5v4mViIGXEI9gb+fMx9YHZvQ+kltCphNLFXy
+	 aJKB2EzUIhQqMGwD8/tBqY7HII3SKuHcUSU6TgLSi3lK2XRr2G9NsDg68ySCtmNA4A5Yp
+	 kFdaqQHP14RPOJ6lwUpG+DGA+7Cznm0cBIJjMHSyULAjCY1XOaeweGtr8GX4ecME+AGDb
+	 ojjYuP894PYHltKrVSZ0vh0Jn3TpI/c/sMGVSwNGqA88Q3CFQOgoIEclHaX3P0giSp82a
+	 OH3f9Rgs2c1FCHNHoonCsA0g1fD0I84QCrZ7G7q1BsIWfGK1iGcQJSLeHbvJu1yEWrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023233;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023264;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=XiOAimFEEktOTMTTkY4uW6EOfgHDYd/VPJLG1DUYnRg=;
-	b=ojn3j3fTr7hrjqsHrw2L7Usjwrufm1G1JumOg9AISJTH49t0GhVXMfFLwoWv2KPCxFVg
-	 HyKhCCnXFzKpu8iowre+ptAJYSfzBRrhbanzFtJJIQxnO/F1/X/6RA7+o1HXk0lU1XjbR
-	 N49aGZI+uw4IzYIRLps/Y5vBbRUwfwED0hlz432VJRNKmdY4jmCLZcinBeFQ5n6nuSSi9
-	 QWitQVok8k0TxOiydFCUpkaM+QedaqKFJsPiEag2VaWc2/cDdAYrfrlXyFWyh4trfqswO
-	 p2Ov8TMWnNZ9FWs/VFUrVFY/JEWxLZr44K8DC+zow7fIdbQC2UzpGXlsNzIu6oCAYGw==
+	bh=9d8zgKIWNgzZsMIVIsESNzo8ZmqcgeKVLaxrhNSSBiY=;
+	b=zOuLCzlGpjAKTGU3slhUjTtvR/DT3vZVKQvGIwCBsVqVR/8w/pkHOZA8MbJzBhUJCOUt
+	 U+yZuDlB1+gzwROZ/mnY/R6bw0r8U5QSMHstTIGjo0+GNU1RBvwUOXk3NM6kqGKKO2uPV
+	 V4jMPhdFTTNCl61TuMfjvJixKTBbbfancZGiaB/MOURQl67f0FgHpw7yNi+gaw9TFrC1m
+	 E4GTvEW5dTmRcsYF2zcyalVA9ybdApMgT1VhDLRkKpRvyozMPps6NGEnT3cEIieD/Cn8E
+	 D8B0PP99M6wfBD1FGwCWeEUl9K/SjDj9KOhyMckTDuovcpt2pXKtt0wm2RYQM7YSPFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kc93Qw6I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkEHIvI4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EFEF606A31C
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 07:20:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48223606A31C;
+	Mon, 30 Nov 2026 07:21:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kc93Qw6I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7B521F00898;
-	Mon, 30 Nov 2026 07:20:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkEHIvI4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B0201F00897;
+	Mon, 30 Nov 2026 07:21:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796023232;
-	bh=XiOAimFEEktOTMTTkY4uW6EOfgHDYd/VPJLG1DUYnRg=;
+	s=k20260515; t=1796023263;
+	bh=9d8zgKIWNgzZsMIVIsESNzo8ZmqcgeKVLaxrhNSSBiY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kc93Qw6IX5Nsp/3TMUEUY+emH8LUuhz7JwZ/fVk/kdrC1ZvbbeERseGl8dw5Sxprt
-	 nQ8H/hArNkG9iML5ux/z8gK+5He+JFpn5sZ3isy219Or1Op367SgyD+JWpD2wGcMAq
-	 71I5uMh5gPovFnMcQz31A3r/ZzVaz7yhjXe3SnC/WfbTXMRd2jGMAAI0+TUUoyvhs+
-	 AYwPEUIMcKFSdtD6BxAIqmP4YHzDYcbQUtkzzLQLPfN0Uisfahexb8rdf3fQ4LxiTT
-	 Ke1gedvUyTJVHm2J75imfvhm6cKfYAoVBspi7Ztc7oqFyHTb2eCczO/Q46KDnBZnGU
-	 fSaZSYOO7/aRw==
-Message-ID: <sashiko-outbox-240581@kernel.org>
+	b=QkEHIvI41Oym0nNFq0BH9S+sPHNNjzPCFsbl4d+PzIZ53e/2/GncuF4TvF3apNiV2
+	 ImjjsWECgUK6iPaE5RdBHum5r4H0L+SK03CbyyXPAwbtgPAOW3BQG9nf+d/HBdhl7Z
+	 E/v/BTpmHseXNFMR3dDFjWYLnJDW6yYT97GpI1CvSGOquYMsyK0PQilpPlUuzjrfKD
+	 2cYLPzDnORCrhAznbRAzI0T/LLXFVjCUFkHF9qgE0U/qFfSjjBZLoeAO8nbiRMopff
+	 WpolD3bODBnvTPYCUH5lkYB9bZRsD75wigMsYew0UK2/bmKm80BGTKRMFyx4x1YAmU
+	 SVBGXflxUwkZA==
+Message-ID: <sashiko-outbox-240582@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/8] coresight: tmc: factor out common ETR probe
- initialisation
+Subject: Re: [PATCH v2 2/6] ASoC: dt-bindings: xlnx,audio-formatter: add the
+ AXI4-Stream clocks
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jie Gan" <jie.gan@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130-introduce-qcom-qecp-feature-v2-3-dff9ae87327b@oss.qualcomm.com>
-References: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
- <20261130-introduce-qcom-qecp-feature-v2-3-dff9ae87327b@oss.qualcomm.com>
+To: "Dhanunjanrao Katta" <katta.dhanunjanrao@amd.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261130071020.2144873-3-katta.dhanunjanrao@amd.com>
+References: <20261125114839.3642735-1-katta.dhanunjanrao@amd.com>
+ <20261130071020.2144873-1-katta.dhanunjanrao@amd.com>
+ <20261130071020.2144873-3-katta.dhanunjanrao@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 07:20:32 +0000
+Date: Mon, 30 Nov 2026 07:21:03 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,74 +62,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [High] coresight: tmc: invalid csdev access and resource leaks in
-  __tmc_probe() [1]
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ASoC: dt-bindings: xlnx,audio-formatter: clock-names rejects
+  S2MM-only designs
 --
 
-commit 287401d1d1c361e6772a54be5797715a0d04a2cd
-Author: Jie Gan <jie.gan@oss.qualcomm.com>
+commit 27d6c8476c7f2e9ba0a71f9e4f217cd883f74f2b
+Author: Dhanunjanrao Katta <katta.dhanunjanrao@amd.com>
 
-coresight: tmc: factor out common ETR probe initialisation
+ASoC: dt-bindings: xlnx,audio-formatter: add the AXI4-Stream clocks
 
-This commit moves the ETR probe setup derived from DEVID and firmware
-properties into tmc_etr_probe_common(), leaving tmc_etr_setup_caps() with
-the register-based checks.
+This commit adds the m_axis_mm2s_aclk and s_axis_s2mm_aclk clocks to the
+xlnx,audio-formatter binding schema and updates the descriptions of the two
+existing clocks.
 
-> diff --git a/drivers/hwtracing/coresight/coresight-tmc-core.c b/drivers/h=
-wtracing/coresight/coresight-tmc-core.c
-> index 0ef4b817b297d..ad2c99eae5aed 100644
-> --- a/drivers/hwtracing/coresight/coresight-tmc-core.c
-> +++ b/drivers/hwtracing/coresight/coresight-tmc-core.c
-[ ... ]
-> @@ -829,11 +847,12 @@ static int __tmc_probe(struct device *dev, struct r=
-esource *res)
->  		desc.type =3D CORESIGHT_DEV_TYPE_SINK;
->  		desc.subtype.sink_subtype =3D CORESIGHT_DEV_SUBTYPE_SINK_SYSMEM;
->  		desc.ops =3D &tmc_etr_cs_ops;
-> -		ret =3D tmc_etr_setup_caps(dev, devid, &desc.access);
-> +		ret =3D tmc_etr_setup_caps(dev, &desc.access);
-> +		if (ret)
-> +			goto out;
-> +		ret =3D tmc_etr_probe_common(dev, drvdata, devid);
->  		if (ret)
->  			goto out;
-> -		idr_init(&drvdata->idr);
-> -		mutex_init(&drvdata->idr_mutex);
->  		dev_list =3D "tmc_etr";
->  		break;
->  	case TMC_CONFIG_TYPE_ETF:
+> diff --git a/Documentation/devicetree/bindings/sound/xlnx,audio-formatter=
+.yaml b/Documentation/devicetree/bindings/sound/xlnx,audio-formatter.yaml
+> index ca78ba7a53387..4e9ded5c12ef0 100644
+> --- a/Documentation/devicetree/bindings/sound/xlnx,audio-formatter.yaml
+> +++ b/Documentation/devicetree/bindings/sound/xlnx,audio-formatter.yaml
+> @@ -38,12 +38,16 @@ properties:
+>      items:
+>        - const: s_axi_lite_aclk
+>        - const: aud_mclk
+> +      - const: m_axis_mm2s_aclk
+> +      - const: s_axis_s2mm_aclk
+> =20
+>    clocks:
+>      minItems: 1
+>      items:
+> -      - description: clock for the axi data stream
+> -      - description: clock for the MEMS microphone data stream
+> +      - description: AXI4-Lite control interface clock
+> +      - description: audio master clock
+> +      - description: AXI4-Stream clock of the MM2S data mover
+> +      - description: AXI4-Stream clock of the S2MM data mover
 
-[Severity: High]
-This problem wasn't introduced by this patch, but can jumping to out
-after tmc_get_reserved_region() dereference an invalid drvdata->csdev
-[1]?
+[Severity: Low]
+Does defining clock-names as a positional list of const items reject
+capture-only designs built without the MM2S data mover?
 
-drivers/hwtracing/coresight/coresight-tmc-core.c:__tmc_probe() {
-    ...
-out:
-	if (is_tmc_crashdata_valid(drvdata) &&
-	    !tmc_prepare_crashdata(drvdata))
-		register_crash_dev_interface(drvdata, desc.name);
-	return ret;
-}
-
-When probe fails after tmc_get_reserved_region() maps valid crash trace
-data, the out path runs is_tmc_crashdata_valid(), tmc_prepare_crashdata(),
-and register_crash_dev_interface().  All three dereference
-&drvdata->csdev->dev while drvdata->csdev is still NULL, an ERR_PTR()
-from coresight_register(), or already freed by coresight_unregister().
-
-If register_crash_dev_interface() succeeds on an error path,
-misc_register() also links drvdata->crashdev into misc_list right before
-devres frees drvdata.  In addition, the unmanaged memremap() mappings in
-drvdata->resrv_buf.vaddr and drvdata->crash_mdata.vaddr are never
-unmapped on probe failure or in __tmc_remove().
-
-[1] https://sashiko.dev/#/bug/linux-f23df7b7-bae5-4fa0-96ef-4e83632058e8
+In xlnx_formatter_pcm_probe(), the MM2S and S2MM data movers and their
+clocks are checked independently via AUD_CFG_MM2S_MASK and
+AUD_CFG_S2MM_MASK.  Because items is an ordered tuple, a design with the
+S2MM mover but no MM2S mover cannot list s_axis_s2mm_aclk without also
+listing m_axis_mm2s_aclk ahead of it, or schema validation fails.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-introduce-=
-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130071020.2144=
+873-1-katta.dhanunjanrao@amd.com?part=3D2
