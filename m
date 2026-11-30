@@ -1,83 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.130.44.152
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007759;
-	b=daqO3//cKqc3cO8+q9YSAXBajNekspRJoPfVWjNOLAWI1D/SWCA4wJLQK70a73GmI3Ed
-	 Gr22INU7NCEjEMP0c1F2zi/sNwSWiVzaTfgZbh9mcBA3LBk/FudZHqYvLB2xoHUXgTRJ1
-	 qnsv6A2z9pRR3eKCzr1vkUsSzg11c4hgQ2zKESO3dgkOXxhM8WWmi5eKErSZxwl7yZ4Y5
-	 C7PIoAO/IgXqBFLVl3ANvPFhMm8GEqQ25RgXU7vRzRmAT4v98blsNQ7/9oYg8J6CPYWzu
-	 +9ZStOZ+L4mgpHw8OmkvmQpA4Sw/ECaiFOahfCQViCfrKKV5wSCaubo3NFaie20JLBw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007759;
-	h=DMARC-Filter:X-MailGates:DKIM-Signature:Received:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=bYxzYNE1bvjqTgPvU/Q0Xe7526vJmREDBaeoqKne5vM=;
-	b=wSOaJjL8FNFn6lSFVjRpXbq/l8SVUGOO1dBOLp4erxE9m18LdJA0qNG7uauhIkPQyxIC
-	 yaajOP0mdgpfL6iiWmzGhvJ85SiQKCbhZXfl72gt48JAe8Sem6Qc4vUSMsAYIE2LMlrXn
-	 PCDhLkgWqsPF++Y8zhhDMKE/I/p6be7al7OFwENYPuWPrT3bWYzzfmUGCbpmGzowAFZRH
-	 IW/XE+OGiFCoFP96Onq5ifdN0AatvRkOO2SlYkg6XUneGcfVUbA5A7A3nZwRLrAelOOxs
-	 63vG0i22oavOoTN209ynktLIxCQe8hkJWiaxOgSvXJONWYQjvro+a8rtzbFpz15tTRQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=richtek.com;
-	spf=pass smtp.mailfrom=richtek.com;
-	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=QsZoscTL;
-	arc=none smtp.remote-ip=220.130.44.152
-Received: from mg.richtek.com (mg.richtek.com [220.130.44.152])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796007778;
+	b=tH2pqgOCZUO8jIbQBVoeyZB+cA6qc2nRMyvdbgb/LIeV8hPPik3HbEBevuW1vpUdI4E/
+	 84+xgRE94T51i5xf6gmFkEnjKbYP6srW7D3yaEfnagERo30icCkduoXAou0QeYb9e0AJu
+	 HYddilh9LLhq07PaIdsKt/oWsOFSJ/fz1k6F61zkmiB59QnHr8TG9T56RdMiLAkgObehQ
+	 uxQJfhUYeaywdxP5ewe4qf5aZLuODWT6a6dX0/v0YSdVXycAu0VkFNFWfvTSsaKdIlhaN
+	 OzFphrSuN7zefrEuIwixDFUIdR/OYDLCBCvPss9fZpftkPcN8GoZ116LMOGgfmYRkkg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007778;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=k+A4xUUbg3seSqweVnIywZtp47APMptVpp+ei/iQ7Rs=;
+	b=IabhltLQfmdULL6qPBf/xqJbz7JbhAsvRAW1zimijKBEOva1LyoHtsX7o891XzpJcPg7
+	 wO5YYq5eKOvPYoaO/+DSMN1hdkZPLmAza00tRpcrxUx/+f/K4HGhVf/66V1h91dRXlLws
+	 OW0W4AahTUnRajfY6bHHz2fY/ZsDfWOPDa/BcKbyd7TxVQtI0NBZOfZyPMcPJCICNZBkW
+	 ZJEnz/7PksJiRQwvFUrtizx1rM8miEcLNVBNxMeIbdy+yOh2pIZJYAwloOwhQgXtFoMJT
+	 ks1MNXaxqUt0hEwxEgFOXlJsnVBHQECRJA1lAP0mPGl90D7ThQPHhhf/2jnIYK1DzmA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=QbrCUYjR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.38
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013038.outbound.protection.outlook.com [52.101.83.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717C0606A331;
-	Mon, 30 Nov 2026 03:02:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 717C0606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=richtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=richtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C5FE606A325
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 03:02:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C5FE606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=QsZoscTL
-X-MailGates: (SIP:2,PASS,NONE)(compute_score:DELIVER,40,3)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=richtek.com;
-	s=richtek; t=1796007745;
-	bh=bYxzYNE1bvjqTgPvU/Q0Xe7526vJmREDBaeoqKne5vM=; l=8901;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=QsZoscTLF6QLneQpVy7W9z20D+6b4VEy8Ws0g6wwqzd47mJ8ADqe+DD4FW0QW1+kf
-	 CMOV2GaLnxcFjn/dyajpefY+j+BpgAJRP5lXmHw2+PgTYfLyVNVl+k9md3HRuiKk4Q
-	 2JQSbUrMjoW6eXiXjl5+hp6eiqbbA9mRy7WMelhh285IVWiIfsAZUZbbrzNeb3rDts
-	 0JxTqLtbvg3x5B037iNULOzaGjLCRwZYKbj1SAsMoUtA9bhCPA9ok2Z5JICNADVsMa
-	 3cTTjlzuFkcf2Nb8wQgws+GIXWh8BoAe0cufPHvRR4TAiu8p+BJtVksCHlRrbM3iCc
-	 3RPe1RiSIYTYg==
-Received: from 192.168.10.46
-	by mg.richtek.com with MailGates ESMTPS Server V6.0(2325282:0:AUTH_RELAY)
-	(envelope-from <cy_huang@richtek.com>)
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256); Mon, 30 Nov 2026 11:02:05 +0800 (CST)
-Received: from ex6.rt.l (192.168.10.47) by ex5.rt.l (192.168.10.46) with
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=QbrCUYjR
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bJT7KJ5xAwIPL+692A4VV2om6SmcHakRr5DxvSUpqrt2RoJtqL9PZ3RC+iG+NkxGPexodZbHcvgcOOBDwHaWSYJ8Zc7dyvIUVwddWhBhkX1XXmk+P9yKOT82vTrKvQs5+GAVHaLJhD1Eo1MHvll7jixNGRQ0fW0Y4H9hfnKf/4qkxrY7BSgh+04QqtESO+3rfxiIEI8Mz2vLpfwfEZifZIznlRa4BsFC1euDI+W+uUYeoWa6mAhrYlPq7ZciwnBTInhoAsxnQegH0dZfG6dCZGw9vxDR9MVoPpZyMLHh/aZ0OaRy8KeSr9Z2h679n/A9jEx8yQdoCbu+3tT/lhuogw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=k+A4xUUbg3seSqweVnIywZtp47APMptVpp+ei/iQ7Rs=;
+ b=te91CjvfLH/6qrNg0NrhuJHr/iL+CFYrF18ANiJ6GJooYA/ojGqcyaFBNDtLcovRvLPMxQ2l3VxsSvvqJPspPF7fAYVSvjz11PNchOiZOml7Yod3UIDZ1WMw2205JIpyfM5pvYm8E5H4VN8okbWZ6uZGfzvimzApS2O1QwPxcxAM8suBk+GYBC15aLfhSo2/YDDiWtYwYCO09xKap+w0i0LWCnFa1ml773UMcRZZi0GPKZ/zMxTRXgP4J3GXXTC+gr6Xki42Zt3EugaodJAeovKmq1lMfmGfWgxEMPeFIG8hRpXVPa13hyzfai48TS1NqBqcuC/Tx1YN8V2XtbSZVg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=k+A4xUUbg3seSqweVnIywZtp47APMptVpp+ei/iQ7Rs=;
+ b=QbrCUYjRr7FQOfmsf8bK02vTNPnM/cHktww8Y9yNztalqa+M+X02BDjx1gDIzwF0sy0PsssEVJjqTaJSI/IgonawaCG4BL2xgyrs0Qt9b0Tf49QbVKyCHINlEX0WCiScwAK/Lp5yQ+pwflNoGsFWLy36odQ+kxQ7j7T6rPJ7YAjowO7KSZbclHwaj8LvKXr64lkNRoo/FlD+06jQxvoGbzIbIEx4KZxs3wA/sLaxhhwD7VQGPjNtr+ibdaXsdrwACoNJ15xqQwT8+UJGwwvo6oKYNpaDBCzkzdgEZQ6u46xhGkUD9qWA9Jn2G6uA1Gk52Ek8dkqyGHhMqA8EB6UpgA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MRWPR04MB12117.eurprd04.prod.outlook.com (2603:10a6:501:97::14)
+ by AM8PR04MB8034.eurprd04.prod.outlook.com (2603:10a6:20b:249::18) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.53; Mon, 30 Nov
- 2026 11:02:05 +0800
-Received: from git-send.richtek.com (192.168.10.154) by ex6.rt.l
- (192.168.10.45) with Microsoft SMTP Server id 15.2.2562.53 via Frontend
- Transport; Mon, 30 Nov 2026 11:02:05 +0800
-From: <cy_huang@richtek.com>
-To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>
-CC: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
-	<rdunlap@infradead.org>, Alexis Czezar Torreno
-	<alexisczezar.torreno@analog.com>, Sanman Pradhan <psanman@juniper.net>,
-	Ashish Yadav <ashish.yadav@infineon.com>, Matti Vaittinen
-	<mazziesaccount@gmail.com>, Colin Huang <u8813345@gmail.com>, Vincent Jardin
-	<vjardin@free.fr>, =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Abdurrahman Hussain <abdurrahman@nexthop.ai>, Ziming Zhu
-	<ziming.zhu@silergycorp.com>, Carlos Jones Jr <carlosjr.jones@analog.com>,
-	Wensheng Wang <wenswang@yeah.net>, Charles Hsu <hsu.yungteng@gmail.com>,
-	Brian Chiang <chiang.brian@inventec.com>, ChiYuan Huang
-	<cy_huang@richtek.com>, <oliver_tai@richtek.com>, <lucas_tsai@richtek.com>,
-	<linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH 2/2] hwmon: (pmbus/rtq2886b) Add driver for Richtek RTQ2886B
-Date: Mon, 30 Nov 2026 11:01:59 +0800
-Message-ID: <a38945fe8ff955a9585b273f2a5a8f0b52c001d0.1796005535.git.cy_huang@richtek.com>
-X-Mailer: git-send-email 2.43.5
-In-Reply-To: <cover.1796005535.git.cy_huang@richtek.com>
-References: <cover.1796005535.git.cy_huang@richtek.com>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 03:02:53 +0000
+Received: from MRWPR04MB12117.eurprd04.prod.outlook.com
+ ([fe80::9a10:5b39:708:7f43]) by MRWPR04MB12117.eurprd04.prod.outlook.com
+ ([fe80::9a10:5b39:708:7f43%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 03:02:47 +0000
+Message-ID: <b407654c-5fd9-4fa0-b6a6-2151646e2335@oss.nxp.com>
+Date: Mon, 30 Nov 2026 11:02:21 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] arm64: dts: imx93-11x11-frdm: fix ethernet PHY reset
+ GPIOs
+To: Daniel Baluta <daniel.baluta@nxp.com>, Frank.Li@nxp.com
+Cc: conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+ s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com,
+ francesco@valla.it, f.pflug@pengutronix.de, devicetree@vger.kernel.org,
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ Steven Yang <steven.yang@nxp.com>
+References: <20261127111508.2091413-1-daniel.baluta@nxp.com>
+Content-Language: en-US
+From: Joseph Guo <qijian.guo@oss.nxp.com>
+In-Reply-To: <20261127111508.2091413-1-daniel.baluta@nxp.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SI2PR01CA0052.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:193::11) To MRWPR04MB12117.eurprd04.prod.outlook.com
+ (2603:10a6:501:97::14)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,285 +103,134 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MRWPR04MB12117:EE_|AM8PR04MB8034:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0f57c46d-86aa-4569-de07-08df4e8e6989
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|19092799006|366016|1800799024|23010399003|11063799006|261009223027099003|22082099003|18002099003|3023799007|10067099003|56012099006|261026121527099003|261102123227099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	5l+LggSA7YOKq8UUI5c65NeYSZYKgeGW+5pDafDOQirO+WJD1UrwSZyZyZqJRRova3yrnXz8UE9WlEYGbReksptL5qoVXd1xyoE1hnsWlo5JVh/z3gmgIPiaB5hMfw2WOHlqSWk/bnKxWyqpthdbkSGH9X2WPfw3v/lycc61uLHFxENPtsPXA+d7Ff/zJMIDK+s1S4c5WK5wioxbMUH3QERKy/gozP+77BQHZF9TGg4xwbeOl6VYLqvLWE1sL8ch+d14MGQCYkemJdweONexr0y/Y9VUPV7zbVNiT+2P6UQstaOwsRr5WmiIlupioUOpN4XoiSe+U0RugOS7dEfcpbaOWWp0JV0BkZdIjGRgC0TgiNVug0K/w1jmhJI2MncXqftP7l7Yfo98KIJ4PCVSaeW0BGzjFYKfS6DHH7KV6652sxv3zhs1KwTqb0noWpzvPkVL7yEaaTi1Nnq8/9WbdiwFbPdDVbhQvKqk9fqIvVFMAxrkNPPen3D0zhcktQ4ah1fOrz8RK0zKgzoSh8jzO8//RX7WoDlFYxDJIQM/ItbN0gglpckbo88Wvsi1fqd5E++sbTTFxc5hErff5joJJc3A6F1VkQIfUl6OwmLq+6VkJnxUXG9lKDHhKfEDy5H3
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MRWPR04MB12117.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(19092799006)(366016)(1800799024)(23010399003)(11063799006)(261009223027099003)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?QmoxTTJ4QzB3RHhTSFQ4UjAwYVZQcndyYXAveUFET29yQ0RNdmJHL0dpQ2tY?=
+ =?utf-8?B?THBSeW9NZk82S0h3YkcyWDhrVjZpRTRIRml5eDZWMWVqMy8xZHNSZkdKQzQy?=
+ =?utf-8?B?eXRvL2ZKR3hGUmhVajcwYTlkaktmZS9EbG11YjJQWFRqNXdLaDIxQmthK0VG?=
+ =?utf-8?B?eXhKMmt5MHdQNFdCSTFMaWR6UU5CUFJlaHZQWE1xRzBURm5yRzc0OTU2K1Za?=
+ =?utf-8?B?S2gvcUxNTENramxUNmFBZGVoaGIvQWh1NWIyUmVJYmNpb2hrbHBFcHU5WVZy?=
+ =?utf-8?B?ZXNzY2NYd2laRDFPZ0VXZVBQZEREK3IzbWhqd2h2TjZJblNVSEJVRG1CNHhO?=
+ =?utf-8?B?RXZneXg2SEQ0ZHBDUTdnU0J6Unh3K3JDWG1GYXlKRkNWb1NTN1ZjRzFsNmFp?=
+ =?utf-8?B?bnEzdFZtYUlRK3pkMzFYZldzVGQ1MjFYTWNmblVhanBaUlRNOHlCVjUvNCtJ?=
+ =?utf-8?B?QWxkbThQVVh5dTRkSkxsU2tMVUZqYnB1L0YvRVFyYU9zbExLSUI5LzdhZlVI?=
+ =?utf-8?B?TEQzNEsya2JHdHFUcEh3bVR5V2RCalFnbUUvK0tNMldBMkFUT2NrdW9BSlF6?=
+ =?utf-8?B?aVVKT1d4Mk5oeFFLa1puVzJIdURuL0t1TXV0TXFqWitUVlA5b0dDQ3NtazQ2?=
+ =?utf-8?B?bUR1alBJN2dmekFoN3k3MlpDTHdwY09XanQvdmU5SVFENUtVZVZHR0YrV0g1?=
+ =?utf-8?B?TnQyM3pjN2o4R1ZnNnV1ZFhaSmNUazZNMkFLeFpaRUdJc1ZPSXlJTTVvUFJk?=
+ =?utf-8?B?c2cvZUkrajh0b0Q3cTNOMDhmNzhPblljbDBpcjZZcC9TMW5nYzhhY3BqUXZm?=
+ =?utf-8?B?SmNFWG5OaU1COVBZa29uYjNiK1dabjJMOGpYZEZ4STZETE1VWGVGRUVBa2py?=
+ =?utf-8?B?T0tnZTZuVUpCSVZRR1JGbmhnQ000YTN0RlhRRlRBMnVTZWtKMW1QODhHOVNK?=
+ =?utf-8?B?WDkzMnJKK1hGVFFpNkl4SmdjYUhpa25lSTlRMG9JSlJQdGVLU2c4Q0hiTFFO?=
+ =?utf-8?B?SnVJdmszUXRabTlVOS9IQ055R0FFRWJBbU5JeUppK2gvV2k5dW81MjhTVXRo?=
+ =?utf-8?B?U1RCT2l0MmVUUlBKMGNwcG1VN3oxMGdZS0VsWkVJdE80OXZzM05mUWJ1WXI3?=
+ =?utf-8?B?R3YvMzU0cmhnSEJlVXJGUDNzM3p0aEtDR0JzSXNtL1lYMmZJNHdINDQ3Yk51?=
+ =?utf-8?B?MytsQ2NDejdXQnN2QTNqai9URjdJc3JudWM3a0FOQmdYdGtjWU1ib2kzNWJ4?=
+ =?utf-8?B?RHlxckNnamlVVGNUSFBXa2dvOWlzOFZ1STlvL25RVGRzVlN4NDgwRjRDMVow?=
+ =?utf-8?B?MWdCTml4TkZXY1FnT3JqWWlIK3BJTkdVKytkTFU4cVJwL0U3NlJ0b2hrRjlG?=
+ =?utf-8?B?aWVDMk95eHUySTZ6ZTY5akpMdEI5UWNGYms5NndLS1luNEcvTzF0NHBjNWM1?=
+ =?utf-8?B?ZU1KY3ljQjJ1Nlhsb3JiMXhPaS82Kzl1NzhiUVZXUVBtKzBFMFIwaFhoMzdD?=
+ =?utf-8?B?ejV4bGRUY1NMclcxdW5Jd2pmNUZPa2xJK09mYVhhbE9LUTVzZFI3ZWIya0tN?=
+ =?utf-8?B?U0laeGdraytMVU0vYml6ZlN1OVBjVXRldUMvaGRPang5UGVsMDM0MytJa2V5?=
+ =?utf-8?B?LzFhaUhpTVg5WXpjUmZUWm0raEEwM3VRT2toSEY0QU5EY2NjMDJ0c3d4UWFH?=
+ =?utf-8?B?cGlLeENtN20zNGlrd3Vya3p1dzRPb3NNcXVXMk9jUjI4VzN1eDNYazN5K2Vz?=
+ =?utf-8?B?REZJTFZIazI5YzlLK0x2dElVTFVwTnB1NTN5OWVJbDQ0bGdsbkVldHlra256?=
+ =?utf-8?B?dVFXTFVrU3NXNmZKUUdCWS8xUk1yejZ3MWRTV05NcTlFTkJZWS8rT0J1QVdn?=
+ =?utf-8?B?aE1OOUJqMldISkgwbENuTmFqZXBhVUN4QnF3OEJ0cnk2SUh6L3B1RzQvODhU?=
+ =?utf-8?B?YnZETjFIZ3ZjVVo1Q1Y4NFBWVldWeUdJbk5oMHZUYXRuMDMxQm9LYlVLemp1?=
+ =?utf-8?B?UTlxWnN2T2pSWGErM2tuZS8ra3VhZkt1clZVRFRUVzQzZ04xT2U5RXAvYjBq?=
+ =?utf-8?B?d0w0bTBmQUV4VjVhVXRPcmtVd1cwN00rVzBVVC9SanFIRVFVcWFoNTNLUXhX?=
+ =?utf-8?B?eVdTUU5yL2w1V0hyaWN1ZlZXNjZSV1FCQ0l3M2ZnM055b3F5WXA0ZXN3V2tj?=
+ =?utf-8?B?L2tyMnk4elZSQUhOcnNTQXVHU0pFKzZrdlI4R3U5TlpqbnYrOHZoUUdETCt2?=
+ =?utf-8?B?MjJObm1WdWZTYzBIQ3doT1hid0RCdzllYy9iVHM1c1crVkhRVmhVWUFvYXRC?=
+ =?utf-8?B?UkJJQWZJeVpDeHRkMlUzMW9kN2ZITEt4MWE0eWpzM2E2TmVFbUkyQT09?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0f57c46d-86aa-4569-de07-08df4e8e6989
+X-MS-Exchange-CrossTenant-AuthSource: MRWPR04MB12117.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 03:02:47.7331
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: hzqbJi+Z5o18eYvH4F8bivYK6jjKlUj1EM6WkY8natl5ISTn9wwMYxnWrjd9ULN4F4KS3xe1qbg4Jp/CG7bW2g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB8034
 
-From: ChiYuan Huang <cy_huang@richtek.com>
 
-Add a PMBus driver for the Richtek RTQ2886B single-output
-synchronous buck regulator.
 
-The RTQ2880B and RTQ2882B are register-compatible derivatives of
-the RTQ2886B and are supported by the same driver.
+On 11/27/2026 7:15 PM, Daniel Baluta wrote:
+> From: Steven Yang <steven.yang@nxp.com>
+> 
+> The reset-gpios of both ethernet PHYs point to the PHY interrupt lines
+> instead of the PHY reset lines.
+> 
+> On the FRDM-IMX93 board, the PCAL6524 GPIO expander lines are connected
+> to the PHYs as follows:
+> 
+>    Expander       Net name (rev B2)  Net name (rev B3)  PHY pin
+>    P0_4 (line 4)  ENET1_nINT         ENET1_nRST         ENET1 RESET_N
+>    P1_1 (line 9)  ENET2_nINT         ENET2_nRST         ENET2 RESET_N
+>    P1_7 (line 15) ENET1_nRST         ENET1_nINT         ENET1 INT_N
+>    P2_0 (line 16) ENET2_nRST         ENET2_nINT         ENET2 INT_N
+> 
+> In rev B2 of the schematic (SPF-94611), the net names on the expander
+> side do not match the PHY pins they are connected to, because the
+> board is assembled with the nRST and nINT nets crossed on the PHY side.
+> Rev B3 corrects the net names; the wiring is unchanged.
+> 
+> The device tree followed the rev B2 net names and uses lines 15 and 16
+> as reset-gpios. As a result, the PHY reset sequence toggles the INT_N
+> pins, while the real RESET_N pins stay deasserted by their pull-ups and
+> the PHYs are never reset by software.
+> 
+> Use lines 4 and 9, which are connected to the PHY RESET_N pins.
+> 
+> Fixes: eb2f28413e23 ("arm64: dts: freescale: add support for NXP i.MX93 FRDM")
+> Signed-off-by: Steven Yang <steven.yang@nxp.com>
+> Signed-off-by: Daniel Baluta <daniel.baluta@nxp.com>
+> ---
+> Changes since v1:
+>   - updated commit message with info about rev B3 as discussed in v1
+>     thread https://lore.kernel.org/imx/7652e6ad-a34c-453b-a461-6105d9c86813@oss.nxp.com/T/#m9665c439ccd322469ac0e1e61ad53ebfee230aef
+> 
 
-Signed-off-by: ChiYuan Huang <cy_huang@richtek.com>
----
- Documentation/hwmon/index.rst    |   1 +
- Documentation/hwmon/rtq2886b.rst |  54 ++++++++++++++
- MAINTAINERS                      |   8 +++
- drivers/hwmon/pmbus/Kconfig      |  19 +++++
- drivers/hwmon/pmbus/Makefile     |   1 +
- drivers/hwmon/pmbus/rtq2886b.c   | 117 +++++++++++++++++++++++++++++++
- 6 files changed, 200 insertions(+)
- create mode 100644 Documentation/hwmon/rtq2886b.rst
- create mode 100644 drivers/hwmon/pmbus/rtq2886b.c
-
-diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
-index 199ca79621e9..ca8f30a48695 100644
---- a/Documentation/hwmon/index.rst
-+++ b/Documentation/hwmon/index.rst
-@@ -240,6 +240,7 @@ Hardware Monitoring Kernel Drivers
-    q54sj108a2
-    qnap-mcu-hwmon
-    raspberrypi-hwmon
-+   rtq2886b
-    sbrmi
-    sbtsi_temp
-    sch5627
-diff --git a/Documentation/hwmon/rtq2886b.rst b/Documentation/hwmon/rtq2886b.rst
-new file mode 100644
-index 000000000000..91e65e346376
---- /dev/null
-+++ b/Documentation/hwmon/rtq2886b.rst
-@@ -0,0 +1,54 @@
-+.. SPDX-License-Identifier: GPL-2.0-only
-+
-+====================================
-+Kernel driver rtq2886b
-+====================================
-+
-+Supported chips:
-+  * Richtek RTQ2886B
-+  * Richtek RTQ2882B
-+  * Richtek RTQ2880B
-+
-+    Prefix: 'rtq2886b'
-+
-+    Addresses scanned: -
-+
-+Author: ChiYuan Huang <cy_huang@richtek.com>
-+
-+Description
-+-----------
-+
-+The RTQ2886B is a single-output synchronous buck regulator with a PMBus
-+interface. It exposes voltage, current, power, and temperature telemetry through
-+the standard PMBus hwmon interface.
-+
-+The primary difference among the devices in this series is their maximum load
-+current capability. The RTQ2880B, RTQ2882B, and RTQ2886B support maximum load
-+currents of 20 A, 16 A, and 8 A, respectively.
-+
-+Sysfs entries
-+-------------
-+
-+======================= =======================================================
-+curr1_crit		Critical output current limit
-+curr1_crit_alarm	Output current critical alarm
-+curr1_input		Measured output current
-+curr1_label		"iout1"
-+
-+in1_alarm		Input voltage alarm
-+in1_input		Measured input voltage
-+in1_label		"vin"
-+
-+in2_alarm		Output voltage alarm
-+in2_input		Measured output voltage
-+in2_label		"vout1"
-+in2_rated_max           Maximum rated output voltage
-+in2_rated_min           Minimum rated output voltage
-+
-+power1_input		Measured output power
-+power1_label		"pout1"
-+
-+temp1_alarm             Temperature alarm
-+temp1_input		Measured chip temperature
-+======================= =======================================================
-+
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c49..0bc9ee8c2b9d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -24074,6 +24074,14 @@ F:	include/linux/rhashtable.h
- F:	lib/rhashtable.c
- F:	lib/test_rhashtable.c
- 
-+RICHTEK RTQ2886B HARDWARE MONITOR DRIVER
-+M:	ChiYuan Huang <cy_huang@richtek.com>
-+L:	linux-hwmon@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
-+F:	Documentation/hwmon/rtq2886b.rst
-+F:	drivers/hwmon/pmbus/rtq2886b.c
-+
- RICOH R5C592 MEMORYSTICK DRIVER
- M:	Maxim Levitsky <maximlevitsky@gmail.com>
- S:	Maintained
-diff --git a/drivers/hwmon/pmbus/Kconfig b/drivers/hwmon/pmbus/Kconfig
-index fd6641316454..876e389a7ec9 100644
---- a/drivers/hwmon/pmbus/Kconfig
-+++ b/drivers/hwmon/pmbus/Kconfig
-@@ -728,6 +728,25 @@ config SENSORS_Q54SJ108A2
- 	  This driver can also be built as a module. If so, the module will
- 	  be called q54sj108a2.
- 
-+config SENSORS_RTQ2886B
-+	tristate "Richtek RTQ2886B"
-+	help
-+	  If you say yes here, you get hardware monitoring support for the
-+	  Richtek RTQ2886B and compatible PMBus regulators.
-+
-+	  This driver can also be built as a module. If so, the module will
-+	  be called rtq2886b.
-+
-+config SENSORS_RTQ2886B_REGULATOR
-+	bool "Regulator support for Richtek RTQ2886B and compatible devices"
-+	depends on SENSORS_RTQ2886B && REGULATOR
-+	help
-+	  If you say yes here, the driver registers a regulator device for
-+	  the Richtek RTQ2886B through the PMBus regulator framework.
-+
-+	  This allows the regulator output to be controlled through the
-+	  regulator subsystem.
-+
- config SENSORS_STEF48H28
- 	tristate "ST STEF48H28"
- 	help
-diff --git a/drivers/hwmon/pmbus/Makefile b/drivers/hwmon/pmbus/Makefile
-index b67ec382328e..88fbde32f212 100644
---- a/drivers/hwmon/pmbus/Makefile
-+++ b/drivers/hwmon/pmbus/Makefile
-@@ -67,6 +67,7 @@ obj-$(CONFIG_SENSORS_PLI1209BC)	+= pli1209bc.o
- obj-$(CONFIG_SENSORS_PM6764TR)	+= pm6764tr.o
- obj-$(CONFIG_SENSORS_PXE1610)	+= pxe1610.o
- obj-$(CONFIG_SENSORS_Q54SJ108A2)	+= q54sj108a2.o
-+obj-$(CONFIG_SENSORS_RTQ2886B)	+= rtq2886b.o
- obj-$(CONFIG_SENSORS_STEF48H28)	+= stef48h28.o
- obj-$(CONFIG_SENSORS_SQ24860)	+= sq24860.o
- obj-$(CONFIG_SENSORS_STPDDC60)	+= stpddc60.o
-diff --git a/drivers/hwmon/pmbus/rtq2886b.c b/drivers/hwmon/pmbus/rtq2886b.c
-new file mode 100644
-index 000000000000..f197cbac4d97
---- /dev/null
-+++ b/drivers/hwmon/pmbus/rtq2886b.c
-@@ -0,0 +1,117 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Hardware monitoring driver for Richtek RTQ2886B
-+ *
-+ * Copyright (C) 2026 Richtek Technology Corp.
-+ */
-+
-+#include <linux/errno.h>
-+#include <linux/i2c.h>
-+#include <linux/kernel.h>
-+#include <linux/module.h>
-+#include "pmbus.h"
-+
-+#define RTQ2886B_PMBUS_VOUT_MIN	0x2B
-+#define RTQ2886B_ONOFF_DEFAULT	0x1E
-+#define RTQ2886B_N_VOLTS	65535
-+#define RTQ2886B_STEP_UV	(1000000 / 1024)
-+#define RICHTEK_MFR_ID		"RT"
-+#define RICHTEK_MFR_ID_LEN	(sizeof(RICHTEK_MFR_ID) - 1)
-+
-+#if IS_ENABLED(CONFIG_SENSORS_RTQ2886B_REGULATOR)
-+static const struct regulator_desc rtq2886b_reg_desc[] = {
-+	PMBUS_REGULATOR_STEP_ONE("regulator", RTQ2886B_N_VOLTS, RTQ2886B_STEP_UV, 0),
-+};
-+#endif
-+
-+static int rtq2886b_read_word_data(struct i2c_client *i2c, int page, int phase, int reg)
-+{
-+	switch (reg) {
-+	case PMBUS_MFR_VOUT_MIN:
-+		return pmbus_read_word_data(i2c, page, phase, RTQ2886B_PMBUS_VOUT_MIN);
-+	case PMBUS_MFR_VOUT_MAX:
-+		return pmbus_read_word_data(i2c, page, phase, PMBUS_VOUT_MAX);
-+	default:
-+		return -ENODATA;
-+	}
-+}
-+
-+static int rtq2886b_identify(struct i2c_client *i2c, struct pmbus_driver_info *info)
-+{
-+	/*
-+	 * The device powers up with PMBUS_ON_OFF_CONFIG configured for
-+	 * hardware control. Configure it for PMBus-controlled operation
-+	 * to allow regulator output enable/disable management.
-+	 */
-+	return pmbus_write_byte_data(i2c, 0, PMBUS_ON_OFF_CONFIG, RTQ2886B_ONOFF_DEFAULT);
-+}
-+
-+static const struct pmbus_driver_info rtq2886b_info = {
-+	.pages = 1,
-+	.format[PSC_VOLTAGE_IN] = linear,
-+	.format[PSC_VOLTAGE_OUT] = linear,
-+	.format[PSC_CURRENT_OUT] = linear,
-+	.format[PSC_POWER] = linear,
-+	.format[PSC_TEMPERATURE] = linear,
-+	.func[0] = PMBUS_HAVE_VIN | PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT | PMBUS_HAVE_POUT |
-+		   PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_VOUT | PMBUS_HAVE_STATUS_IOUT |
-+		   PMBUS_HAVE_STATUS_INPUT | PMBUS_HAVE_STATUS_TEMP,
-+	.read_word_data = rtq2886b_read_word_data,
-+	.identify = rtq2886b_identify,
-+#if IS_ENABLED(CONFIG_SENSORS_RTQ2886B_REGULATOR)
-+	.num_regulators = ARRAY_SIZE(rtq2886b_reg_desc),
-+	.reg_desc = rtq2886b_reg_desc,
-+#endif
-+	.have_pmbus_revision = true,
-+	.pmbus_revision = PMBUS_REV_14,
-+};
-+
-+static int rtq2886b_probe(struct i2c_client *i2c)
-+{
-+	u8 buf[I2C_SMBUS_BLOCK_MAX + 1] = {};
-+	struct device *dev = &i2c->dev;
-+	struct pmbus_driver_info *info;
-+	int ret;
-+
-+	ret = pmbus_read_smbus_i2c_block_data(i2c, PMBUS_MFR_ID, buf);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "Failed to read MFR_ID\n");
-+
-+	buf[ret] = '\0';
-+
-+	if (ret != RICHTEK_MFR_ID_LEN || strncmp(buf, RICHTEK_MFR_ID, RICHTEK_MFR_ID_LEN))
-+		return dev_err_probe(dev, -ENODEV, "Expected MFR_ID 'RT', got %s\n", buf);
-+
-+	info = devm_kmemdup(dev, &rtq2886b_info, sizeof(*info), GFP_KERNEL);
-+	if (!info)
-+		return -ENOMEM;
-+
-+	return pmbus_do_probe(i2c, info);
-+}
-+
-+static const struct i2c_device_id rtq2886b_id[] = {
-+	{ "rtq2886b" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, rtq2886b_id);
-+
-+static const struct of_device_id rtq2886b_of_match[] = {
-+	{ .compatible = "richtek,rtq2886b" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, rtq2886b_of_match);
-+
-+static struct i2c_driver rtq2886b_driver = {
-+	.driver = {
-+		.name = "rtq2886b",
-+		.of_match_table = rtq2886b_of_match,
-+	},
-+	.probe = rtq2886b_probe,
-+	.id_table = rtq2886b_id,
-+};
-+module_i2c_driver(rtq2886b_driver);
-+
-+MODULE_AUTHOR("ChiYuan Huang <cy_huang@richtek.com>");
-+MODULE_DESCRIPTION("PMBus driver for Richtek RTQ2886B");
-+MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("PMBUS");
--- 
-2.43.0
+Reviewed-by: Joseph Guo <qijian.guo@nxp.com>
+>   arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
+> index 33ed26aafde88..8c7b08894bc0d 100644
+> --- a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
+> +++ b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
+> @@ -145,7 +145,7 @@ ethphy1: ethernet-phy@1 {
+>   			reg = <1>;
+>   			reset-assert-us = <10000>;
+>   			reset-deassert-us = <80000>;
+> -			reset-gpios = <&pcal6524 15 GPIO_ACTIVE_LOW>;
+> +			reset-gpios = <&pcal6524 4 GPIO_ACTIVE_LOW>;
+>   			realtek,clkout-disable;
+>   		};
+>   	};
+> @@ -169,7 +169,7 @@ ethphy2: ethernet-phy@2 {
+>   			reg = <2>;
+>   			reset-assert-us = <10000>;
+>   			reset-deassert-us = <80000>;
+> -			reset-gpios = <&pcal6524 16 GPIO_ACTIVE_LOW>;
+> +			reset-gpios = <&pcal6524 9 GPIO_ACTIVE_LOW>;
+>   			realtek,clkout-disable;
+>   		};
+>   	};
 
