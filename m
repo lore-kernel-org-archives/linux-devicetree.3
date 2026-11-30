@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796019958;
-	b=YOvBUCM4m/ohNmaDUpRHICZIkV3QqTATz2YSrA16HJJXRg8GsSZLb+8GPkMfBSRA7E3/
-	 if/4eiACHuDYraDVHyRRwLYKZ8S09YW+JQo9E4xL0mN+NCXinHbHEZacUOHSAGxe6yK2A
-	 VnvK3oguRT/kqfXeac2xm2XUl+kFKlbCBuFwe+ABwPlJIBaXnEZpQJSvup0LSJ2BcW2Ji
-	 WsxyfTmO3zdG62dQpMuh169gRVjzJUyGnpCHifuSCtsxey6+CYvi06LFkh9DLcSXCGylb
-	 NSlV6eiQHIhqy/3bZdTB9Fsx5ASrzg0/uppxYhODZ8eYg4IqeNXWUonb9GdTRtXwA3A==
+	t=1796020345;
+	b=OaBkC+Y5rVSPHOPAd52VOBZDmxv1oTfEHnKMonQ+ubJ4KItalscXAEGY3X5+qFGuLO3q
+	 mcpd6hpmkivinuejjnPdEo8Nzd/CD44dSecvzAmF/Mv4hcHe1vK3ayHx37/UM5kajmCbR
+	 eyrnraWZmxVZsAYGd12la3NmQLjbYa30niIyXor8Caklxm5YmXGOZ1zBbcXZJx9C7hFjo
+	 8GqUyiSYcx8964JOTDX5LTRr7c7hq30S2J+H9tmxlL52vrxy+ObWiQmoyhFzsJg9zMfAH
+	 Y1Rp+BUopQAyBopELp1gnBQYArVq96SwPXn58mF1bDX1lkCEyQFXB0YtAukDLg/1ZGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019958;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=6cIZUph7uW6qlEbA3WUWgpfNYgg4g0boPl2DVIMhlic=;
-	b=WKywHcWekea07ICkE9fh80KMxqK9q9UHHfMSUZUf1iIK6wmcVfkzMxDPJLch+Jmb/rDJ
-	 KTKuJjWk25/SCiAoCvJg41KketngWddqwcoX5GihTSTODLuFKEBB75DQxE2jxpVor2VDg
-	 inXT80UcC8ugxay4IDf3Wyw4a3TVrgylo4oPlJa8SNbF6vHBbLCOU0AF35HimOjJ5qn0e
-	 0285n/RtXexs3/kjBzEBKB8OVfqyfOgYaTk88VTA1WAmaJcMHKYa0dg4a6Fnmo1XfR/5F
-	 4qSa2KNaDU+KM07baPN4P5+XfKUP6BTBxPbSE/4iuaZL6Vgv2+kHTzVXEaUGfyeyjDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020345;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CMOi3+yDqwCxMGnd8tUNvL33tw8a4zmXdgfGA3Az+ZM=;
+	b=ywtqtWeZG2x0tBEKXSBqpTZ0YVJ3ej4WdN4hxX47AyEw5qgsR0PJn8PwRb0WldzusflG
+	 l9WSUwbw4qsgh333RHOfDoWqm4FBYpQYqcs9CAgAhgsFXf3pYFYiyrdNVIZnUdtvNBYY9
+	 IBqI4sEfZBP2AUdt+jel/dyytb5GbNc9df9Q3n0VOangtgy58GqeYXKp8e2829kipyqTu
+	 Gb7lieAxBPrkZF2GnrozVZszRH+XK4djoXn1OI2DeIgxOrZhKSiqIojL3DNGb6a6TfinW
+	 EdIgX0P4jE/mkWbFe0VDfkMz9utCupON4bQqiR0n4DJcihNrnd8GBrcXM2BT70JE77g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0kErcoa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQ38EN7R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77C91606A31C;
-	Mon, 30 Nov 2026 06:25:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D5060A2625
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 06:32:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0kErcoa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF3831F00896;
-	Mon, 30 Nov 2026 06:25:57 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQ38EN7R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76C631F0089A;
+	Mon, 30 Nov 2026 06:32:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796019958;
-	bh=6cIZUph7uW6qlEbA3WUWgpfNYgg4g0boPl2DVIMhlic=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V0kErcoaaeMn3s1AAVDQ7T0bctn8yEYfqTvH4jYvFpeA1qOp8QpHrmA5ycEty2nBS
-	 t8JRPM/ZeRL+H8sAje38Q2Z40Cqw62XlO4JMqF7llkZ+cpbY9oCDC9K1z4Wo47JGv9
-	 IPeyccCUvkipbIXEram/vGGWrwtPlhNiMqQMnYIdx2LLnKIbKG+OBO+r70B8sgPdlr
-	 j+fLKV2QYf5mtLYqHaDwoDzBDbwZm1bdWEmHHvsWzWa3N8/OHufIU0bg9y+5PTQ1au
-	 iZXGey/GDBvGmQU3cvT9BVUajioowdp6qcYckVZ2AagJ4D7guYBl458l/2oYBuccNG
-	 5hmv5TZcSJ4nQ==
-Message-ID: <sashiko-outbox-240470@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 10/18] arm64: dts: ti: k3-j722s-evm: Add overlay for
- fusion application daughter board
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yemike Abhilash Chandra" <y-abhilashchandra@ti.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261130061226.830617-11-y-abhilashchandra@ti.com>
-References: <20261130061226.830617-1-y-abhilashchandra@ti.com>
- <20261130061226.830617-11-y-abhilashchandra@ti.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 06:25:57 +0000
+	s=k20260515; t=1796020344;
+	bh=CMOi3+yDqwCxMGnd8tUNvL33tw8a4zmXdgfGA3Az+ZM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dQ38EN7R3h2jhFyYR2d619FAvJyxjUqJ7Pi4QoGOiYLRkTi0UL3GxciSGmfQ+evta
+	 plk0US05JGk3hzZHUCT7PkyyL5sr3x8DxZxqjp3k9YAWtnfw2lhb6qZ6PSi9H+mHRo
+	 Awv/xWXjF6xcPVUB9XskR7rgUWznvIh/E3CbcOgIu/oThqKAg3BXoiBDt05wodBM3M
+	 2yHomKQCrVYwgXHph6WPuNYR8lCtmNnEDHfsT/m+491FaRrvTLuGALXl0Fv5UWR4Lt
+	 romjNAVJULRZmmZdyX88shTtjFdQqWnSqB5RZfDnPuvwhYRQYyTP4c9mwV4gwcFFiK
+	 5ooZwDroj51JQ==
+Date: Sun, 29 Nov 2026 22:32:23 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: Joel Stanley <joel@jms.id.au>
+Cc: Paul Walmsley <pjw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Anup Patel <anup@brainfault.org>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Michael Ellerman <mpe@kernel.org>,
+	Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+	linux-riscv@lists.infradead.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v4 0/6] riscv: dts: tenstorrent: Add Atlantis platform
+Message-ID: <aw0Yd6ZI10_Xwt53@x1gen8>
+References: <20261127061432.17306-1-joel@jms.id.au>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,86 +61,92 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127061432.17306-1-joel@jms.id.au>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: ti: inconsistent deserializer labels in j722s
-  fusion overlay
---
+On Fri, Nov 27, 2026 at 04:44:20PM +1030, Joel Stanley wrote:
+> Add initial support for the Tenstorrent Atlantis platform, based on the
+> Atlantis SoC featuring 8x RVA23-compliant Tenstorrent Ascalon-XG cores.
+> 
+> The series adds a bare bones device tree with the CPU, interrupt
+> controllers and a UART.
+> 
+> Patches 1 to 5 add compatibles or extensions to existing bindings.
+> 
+> This version drops the aclint mtimer binding patch, which will be posted
+> as a standalone series along with converting the relevant boards. The
+> Atlantis device tree omits that node for now.
+> 
+> The series has been boot tested on QEMU and internal development
+> platforms.
+> 
+> v3:
+> https://lore.kernel.org/linux-riscv/20261109051050.105623-1-joel@jms.id.au/
+> 
+> Changes since v3:
+>  - Drop mtimer binding document, will be posted independently
+>  - Remove mtimer node from dtsi until binding is finalised
+>  - Reorder properties to pass strict style checking
+>  - Use the correct value for the timebase property
+>  - Add cpus label to cpus node
+> 
+> Changes since v2:
+>  - Fixes to prcm_rcpu and aplic dt nodes
+>  - Drop uart1 clock override. UART now depends on a working PRCM driver
+>  - Drop bootargs console=ttyS0 in favour of stdout-path
+>  - Justify aclint mtimer bindings
+> 
+> Changes since v1:
+>  - Rework mtimer bindings, fix reg property, update compatible and use
+>    priv spec as reference
+>  - Drop Drew's sob from bindings patches I wrote
+>  - Add Drew's co-developed-by to dts patch
+>  - Correct aplic num-sources
+> 
+> 
+> Drew Fustini (1):
+>   dt-bindings: riscv: add Smrnmi extension description
+> 
+> Joel Stanley (5):
+>   dt-bindings: aplic: Add Tenstorrent Atlantis compatible
+>   dt-bindings: imsics: Add Tenstorrent Atlantis compatible
+>   dt-bindings: riscv: cpus: Add Tenstorrent Ascalon
+>   dt-bindings: riscv: Add Tenstorrent Atlantis platform
+>   riscv: dts: tenstorrent: Add Atlantis platform
+> 
+>  .../interrupt-controller/riscv,aplic.yaml     |   1 +
+>  .../interrupt-controller/riscv,imsics.yaml    |   1 +
+>  .../devicetree/bindings/riscv/cpus.yaml       |   5 +
+>  .../devicetree/bindings/riscv/extensions.yaml |   6 +
+>  .../bindings/riscv/tenstorrent.yaml           |   4 +
+>  arch/riscv/boot/dts/tenstorrent/Makefile      |   1 +
+>  .../boot/dts/tenstorrent/atlantis-evb.dts     |  29 ++
+>  .../boot/dts/tenstorrent/atlantis-soc.dtsi    | 467 ++++++++++++++++++
+>  8 files changed, 514 insertions(+)
+>  create mode 100644 arch/riscv/boot/dts/tenstorrent/atlantis-evb.dts
+>  create mode 100644 arch/riscv/boot/dts/tenstorrent/atlantis-soc.dtsi
+> 
+> 
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> -- 
+> 2.47.3
 
-commit bce90df7d05655b0cd0f74d1229a3fc8bec91716
-Author: Vaishnav Achath <vaishnav.a@ti.com>
+I have applied the series to tenstorrent-dt-for-next:
 
-arm64: dts: ti: k3-j722s-evm: Add overlay for fusion application daughter b=
-oard
+  [1/6] dt-bindings: aplic: Add Tenstorrent Atlantis compatible
+        https://git.kernel.org/tenstorrent/c/6ae0877463b9
+  [2/6] dt-bindings: imsics: Add Tenstorrent Atlantis compatible
+        https://git.kernel.org/tenstorrent/c/ddda07bb444d
+  [3/6] dt-bindings: riscv: cpus: Add Tenstorrent Ascalon
+        https://git.kernel.org/tenstorrent/c/ad5afa11a6bb
+  [4/6] dt-bindings: riscv: add Smrnmi extension description
+        https://git.kernel.org/tenstorrent/c/981f71313589
+  [5/6] dt-bindings: riscv: Add Tenstorrent Atlantis platform
+        https://git.kernel.org/tenstorrent/c/0b33e00aef78
+  [6/6] riscv: dts: tenstorrent: Add Atlantis platform
+        https://git.kernel.org/tenstorrent/c/77d9e5c06412
 
-This commit adds a Devicetree overlay for the SVTronics Fusion (FPD-Link II=
-I)
-application daughter board on the J722S EVM.
-
-> diff --git a/arch/arm64/boot/dts/ti/k3-j722s-evm-fpdlink-fusion.dtso b/ar=
-ch/arm64/boot/dts/ti/k3-j722s-evm-fpdlink-fusion.dtso
-> new file mode 100644
-> index 0000000000000..05fb61eb19de6
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/ti/k3-j722s-evm-fpdlink-fusion.dtso
-> @@ -0,0 +1,179 @@
-
-[ ... ]
-
-> +		deser@3d {
-> +			compatible =3D "ti,ds90ub960-q1";
-> +			reg =3D <0x3d>;
-> +			clocks =3D <&clk_fusion_25mhz>;
-> +			clock-names =3D "refclk";
-> +			i2c-alias-pool =3D <0x4a 0x4b 0x4c 0x4d 0x4e 0x4f>;
-> +
-> +			ds90ub960_0_ports: ports {
-> +				#address-cells =3D <1>;
-> +				#size-cells =3D <0>;
-
-[ ... ]
-
-> +			};
-> +
-> +			ds90ub960_0_links: links {
-> +				#address-cells =3D <1>;
-> +				#size-cells =3D <0>;
-> +			};
-> +		};
-> +
-> +		deser@36 {
-> +			compatible =3D "ti,ds90ub960-q1";
-> +			reg =3D <0x36>;
-> +			clocks =3D <&clk_fusion_25mhz>;
-> +			clock-names =3D "refclk";
-> +			i2c-alias-pool =3D <0x5a 0x5b 0x5c 0x5d 0x5e 0x5f>;
-> +
-> +			ds90ub960_1_ports: ports {
-> +				#address-cells =3D <1>;
-> +				#size-cells =3D <0>;
-
-[ ... ]
-
-> +			};
-> +
-> +			ds90ub960_1_links: links {
-> +				#address-cells =3D <1>;
-> +				#size-cells =3D <0>;
-> +			};
-> +		};
-
-[Severity: Medium]
-Should ds90ub960_0_ports, ds90ub960_0_links, ds90ub960_1_ports, and
-ds90ub960_1_links be named deserializer_0_ports, deserializer_0_links,
-deserializer_1_ports, and deserializer_1_links instead?
-
-The other Fusion overlays (such as k3-j721e-evm-fusion.dtso,
-k3-j721s2-evm-fusion.dtso, and k3-j721e-sk-fpdlink-fusion.dtso) export
-the deserializer_*_ports and deserializer_*_links symbols, so shared
-sensor overlays targeting those phandles will fail to apply on top of
-this overlay.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130061226.8306=
-17-1-y-abhilashchandra@ti.com?part=3D10
+Thanks,
+Drew
