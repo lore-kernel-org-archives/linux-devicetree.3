@@ -1,56 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040716;
-	b=z5863r5S992X9+Lyllk39W0B6eJp409wEh40SesXMspSjLkdBHX7BNyS4eNGYzgPENRF
-	 cdMxA/fjjdSaP+/IAYg7ONE81oPCU8KsLTrqi840cHThKRMhF39SFtAD01xoBOdJjQ8fU
-	 neTbW6spc1A9W/+Z81Fv5yEyFhcbFi+CmxltGUI/2Q4oGJeJ55Ffbk8SdqrtHtgq5eb8R
-	 +OT+HXl3YpVdhMWOQCPBACBxw4EZYMsyR3+0znUUt1c/LnYHk2XK3nUAOOymqMUCIIdDt
-	 zHymti8wVorRhzijcTlG3Fimm0exzaWt1drS5/2aIjFPT4rY8SUmhrmCGikCpwVqOVw==
+	t=1796040732;
+	b=I9youRGnlEHBzaHOwpPLD+S7vVIUOkZGGafOcuraU1hSAZmhEQLRhmptM9YJCHgUpGn0
+	 ntaxUj/Pc8j3uOs9LSUXGZs3EhK8RW/cmn6xSupJFEv1Z1hI5eaUUYbDe/56+KwsQzZq4
+	 Mgx7zoTw7afLwQ/sdstSW4bVkkx0lh2c6eNOtydwKEDqLNgSGDiK5Z8tF73wzWV/XG4qo
+	 UOgPp7lYYu2p/SxMqsZ0G9dEtvueMrJBTmOnBnbnoZO0kiHXyHOJ2CfoFurSZ6HdF2q0I
+	 L4JmPzmyHmlkLy/XJX3j2u6Hqj8zGFYpJNtyypSANMMKhM1RJsBkICkegOq7tzVjFiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040716;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3D0Cbgc80LXXLqirmOIUpfUJWHM8CJ5+I+YK3AihZhc=;
-	b=xVlGZ4ewwLKb+2XknQ27FwYRA7+jEFIS7D3tLs70n4eVTo4IwqZEueXuq6dGQIBk8o87
-	 5IGmzq4FE8wKqkTQaSjl58OQ0uRMI6cmoBlfPJyxf3p1zVofTKlxiioYRXDgv6E17BTx9
-	 bmDED4ocEXPoAfma8/BK5wlsoiBpfu8gVj4VJCQ15fSUeHUnq4iiPpwLpV7FZkzX/+RF7
-	 yulTURUHh2kEps+2ffwONoqStZUaEn9Tn70M9VVNkIL8I9KUzpj5ehQA3f7vuV3tEt8Ab
-	 BJAxeEdjvOHSMnZPuTyzPk9Z+Ba9xQ33lJJguwJCt8ZvVmX7LxLCfNC8Hhy0FOcO5NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040732;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Ng4Q3bW9T9H+LLHuxaeq6Avfb5IwC3bqQFmXfWzwPwI=;
+	b=G4rhL5/TJAljfqV5N1x1WwH3IsiF+7QhEAk2H86SC8s2zR56BXhKpt52cuiBoGl0pfDo
+	 sPSEwns81Oe6RVwiEhwE+erZaDePxyzwkNDwM0uck9wYSJvwWvDTng3KuZWE9KBKQmLYh
+	 eG3u1DftjZeFNsAKspv2IJtJKw47MIkn+DfEZa/FO7mbG001vvARytQ4tOn/aGf8XvgRc
+	 /iy4wsyb7fhkBpN1jNm1lvEV7VErI6GH5jUFPXZP1bS57Wv++qpztLv0UeOR30gZA3cJ7
+	 sDtRXPEUED32QydWzex6L9jtsvDk5RbHggvcCY932I4S/aKB7kyyai2xXnOWrFKHvlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/h7DSJi";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=grQ+ehkq;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hhQ54r8W;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40615606A31C
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 12:11:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3C5606A320
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 12:12:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A3C5606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/h7DSJi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6A171F000C1;
-	Mon, 30 Nov 2026 12:11:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796040715;
-	bh=3D0Cbgc80LXXLqirmOIUpfUJWHM8CJ5+I+YK3AihZhc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z/h7DSJiSvST1MKGh0otgJTaHl5sCQTwxqkc7+XSra3qAsqLtSveoDO2AyC3A27rX
-	 wABdfLT3CASCP0YOE+fi0MwQhKzVz8QQJvzQyqIQJjm8C+6QfX9d05zOv592k19JB/
-	 xWFlRr8L0mpeghmpmdyYil9l45c6dbVTgMNK1YB/JcaUp9BDFinRvjUZ/B8cOUOXxz
-	 tUbpfVyKIisXrIxgrhuHrmPAptdG+k6R/vJQVj4KkXKX1BkzkG1oXYrsDXLtq3XNVY
-	 vgKWIOOymyd1ZduBDz2pMjOCJt0dZDgWzpe4+k8WhEaYSb+JReGAs0nF8vKPa38+Fp
-	 l1DmzuBz5d9lQ==
-Message-ID: <sashiko-outbox-241032@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 13/13] drm/tegra: Add support for 8-bit CPU interface
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Svyatoslav Ryhel" <clamor95@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130114155.72920-14-clamor95@gmail.com>
-References: <20261130114155.72920-1-clamor95@gmail.com>
- <20261130114155.72920-14-clamor95@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 12:11:55 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=grQ+ehkq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hhQ54r8W
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9VA3C367304
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 12:12:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Ng4Q3bW9T9H+LLHuxaeq6Avfb5IwC3bqQFmXfWzwPwI=; b=grQ+ehkqELR62Ef0
+	C/asA4oUKI5RTjXFZWyNCefQ5SEoMW0SQ6TNZ+yCtAHbRpK+3anfv1sKsz3eIjO3
+	Bi4upynR4CKT3Zav6X6VFizSjUCjyVo4SOgluY489V+eS6QGqq8EW7xje85uNVtp
+	VYtUwpNpEeQtqDqqKrPY2jecgqynbAB4Ue4gJnrgOeHLDSsmfPBOgjYWF7Uwqyfc
+	T37ifjGKhGYq47oL0OFP90sM5ND77P3X8PoITpUexNAJfXhmaOI+dhpUsAuGipvk
+	n7BbpRiOL2WcLfEl70NPDJN2yofLm17d4UwQoLwxX1fh7+kiPTy9KBNVxMuj8AaY
+	/I8bDQ==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j90c1t1td-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 12:12:11 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5360b8cf8f5so22648311cf.3
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 04:12:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796040731; x=1796645531; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ng4Q3bW9T9H+LLHuxaeq6Avfb5IwC3bqQFmXfWzwPwI=;
+        b=hhQ54r8WMYcvfW1IsGBULo44a1s87Tvd+1P/UqQWO/38rNYPro9dcyCUoPkbV16AVu
+         273eXV4zmJwLmOQAyexQtCMl+CUqhQAehtQtRq0pG6rQEU1IkTEhCPHHPXjWVPtv/YfW
+         OJDqd4T/NvY5bcTnQWtomT5JtVNaFI0jdvWhnx2AXZ7TAxDbBo6envChLqmOXeGJ5KQJ
+         k3xSjmqoZOCPrQe20nQdRL8DydehiRq1ljR98inpUTGptMgVRHi9VL8jbTKnBHGSLB9U
+         sh7H8vBo/pEN17CtLaNQwG9QhUUjkzRUOLHCwouP4M33HmLOWyaKWph/xWbN0M4g7TZB
+         lH/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796040731; x=1796645531;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ng4Q3bW9T9H+LLHuxaeq6Avfb5IwC3bqQFmXfWzwPwI=;
+        b=pISvSWaKU7tUEtN4OPg8MkfSOOS67BxD+WGnDc3QQcy2m3H860bHdKIrerJTrJNUuL
+         8hi4NTkepU9h6FEvXNjtgXYBaA7jppfdwhqM5+r+G/N7x3gN52l7fTQ2z4tV1U09AnME
+         eWQj2HbljqBDR8X3X2cKkAvUElIfAoFO1JN3lvPGS3Sx6OCQ4Y3m6uT3EwvG/U/LLwin
+         fdjF2JeS6odQF7lcZbWGiq3uYJYvS/T0fjIYYxBsMdM6Bs3s8OID1rtBCbuEZ4tElaE2
+         epXnch9l5mNcCfWaTFJ9mSvfSTPpf3ePi9f8Mc+fCePqPxXzTQm8Nxmm1kbrHNZeee0F
+         4KJw==
+X-Forwarded-Encrypted: i=1; AL+hErGjneJ/3LisQuJIp+xKJpHxV+bJ42j1Y4TPazQCIs1mUlml2NwRVxSP0W/tkE4iEChl1BFdrn+G/Mp1@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ibd250u0wUbZ5JTM6IBpDcHqQVtBiR0ZG0VlsP3OrLJFU/2iA
+	baFjantYEbBP04sHx5/cF6j7kRZS/K6kD3nNnviniCGfdzrp/xRqxZ22G2Xlj9Bi+dj/NzD3cuo
+	JMtGZ06vyC1vmNaHuaR+5OFty4CTk2EUlIhSEm+W12MsooHKnFk8crfD52pksmXBP
+X-Gm-Gg: AZFdTZeZ72LKa1Z/TiV6bQ461Gh/JqRr5j1biwjG3atb6u5nVBgYV7tsurPlqKRTKKh
+	DaT2IMa1N4cKFMI1Bm3CaQ3kIQwhUgnMLIVRYo+ep8TjuK6O/weSBU0Wt/1nPFeitU4lhb+pPy/
+	rx9YVZ9peWlhSvRyqv2908jXENCxuKslagZG6jHJSY8QLm+9KwEj9i66GdWGaWo7l75wQltMM0D
+	5awunyKzOrfnclXd0Saj02xfbD+ijyhyOardpCtq3XToPHSQx6Idu3Htj/QgtjB4q/f8F6kvb5N
+	pg2ql8j1SqNpLRz5mbx5mZvRXlmyLS63Ty4eqJ8dG1vXaOg7uAvwY2nogX2qy7ImBl3MBBASFok
+	SwaETE+OQe2zL4Rp/REH3qotCEXzHPEDz8eOVifCvdIERS1RqXLA91CJ40RLt5HoeHuFuj7g=
+X-Received: by 2002:a05:620a:a914:b0:949:afe9:5539 with SMTP id af79cd13be357-949ba8e9975mr6342213485a.2.1796040730682;
+        Mon, 30 Nov 2026 04:12:10 -0800 (PST)
+X-Received: by 2002:a05:620a:a914:b0:949:afe9:5539 with SMTP id af79cd13be357-949ba8e9975mr6342209585a.2.1796040730300;
+        Mon, 30 Nov 2026 04:12:10 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51f086ac2dsm232129966b.52.2026.11.30.04.12.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 04:12:09 -0800 (PST)
+Message-ID: <5bcf9cfe-b1cb-4296-9174-591c6a5dd20f@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 13:12:07 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,163 +114,69 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: qcom: qcs6490-rb3gen2-industrial-mezzanine:
+ Disable ASPM for TC9563 switch
+To: Sushrut Shree Trivedi <sushrut.trivedi@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261112-ik_disable_aspm-v1-1-f43d8ca7703b@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261112-ik_disable_aspm-v1-1-f43d8ca7703b@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=R7+WitRX c=1 sm=1 tr=0 ts=6b0d681b cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=yjaaOI3RpECaTOoKTYUA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=zZCYzV9kfG8A:10 a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-ORIG-GUID: _cMtijR5YrqXzmZ9Whd3jIR5nAuX3Wnu
+X-Proofpoint-GUID: _cMtijR5YrqXzmZ9Whd3jIR5nAuX3Wnu
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfXxoblJ08nTMCX
+ uYTxiixQyGCKsT3XR3HxA7zCT/FYnkEDPUNlRCiaqvC1orqpzZ+MDb4TTSP/qcCUc3nZPTzJt4o
+ CeNz0XrFLbLyQeRd5Kq+JO0rY6ZCqGoSC/26uDBeU7tEulD0AIsfQYgB94RM+n60kit1kf1beex
+ 34MZgQAoahDWzlMxS90WJeezBawFEwzRctCpCrJZEKfRYzYILh5FvIX+CRL9R+gu2eNN06gtT4Y
+ dYAzjRBfeusBUHdAiyLpnQVakQNN++J2HaW5WFrTgb9T33i7UIDyCyixf2C34eAEE7AtJGgqf1N
+ XCfGNIYf6kAgHseLOZjoelPxVUqrijPbsgy6nd40qaGs3s1oVMWxGVxeYEISkl2d37/jJVKUTl1
+ 00/4WkpRBARdlSOHbFOt6sghlSLoe4ItyMe63VOegOWF1Cb31iJChtuLpVBMUs9LGBW6EkxysAp
+ SF+D0NpjOVL+dBOUXRw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX3zp0zhij5Jh0
+ QGreZVljoJOHcFZifVFexMdY4I3yFRK5SqjmOxVc3nQ1Aq1M0gF7OIjl1UKd2kNzjTjg7u+468A
+ 2CCU6pg+OHjqw8Y0RrwQHSQr21b/p7I=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 lowpriorityscore=0 malwarescore=0 spamscore=0 bulkscore=0
+ priorityscore=1501 clxscore=1015 impostorscore=0 suspectscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300048
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/tegra: duplicate and out-of-order next_bridge
-  enable/disable calls
-- [Medium] drm/tegra: unconditional PIN_LDC muxing in
-  tegra_dbi_atomic_enable()
---
+On 11/12/26 8:40 AM, Sushrut Shree Trivedi wrote:
+> In QCS6490 RB3gen2 Industrial Mezzanine platform, we have single TC9563
+> switch on PCIe0 and two TC9563 switches connected in cascade on PCIe1.
+> When ASPM L0s and L1 (excluding L1 sub-states) are enabled on this PCIe
+> hierarchy, data traffic may require coordinated recovery across more
+> than one link and switch. A failure or delay in one link’s transition
+> could therefore make the end-to-end path temporarily unavailable
+> resulting in software reporting a link-down or failed return to L0.
+> 
+> To avoid the same, disable ASPM L0s and L1 for this platform via DT for
+> every individual PCIe link.
 
-commit 38f73e44f1c5bf7df4c07a00d683e9382cb4da10
-Author: Svyatoslav Ryhel <clamor95@gmail.com>
+Okay but this is a topology that we have across a number of boards.
+Can we please make that coordinated recovery path robust so that
+we don't have to carry hacks for each one?
 
-drm/tegra: Add support for 8-bit CPU interface
++Mani, does this smell right?
 
-This commit adds a DRM bridge and MIPI DBI host driver for the Tegra20/30
-display controller's 8-bit CPU interface to transfer MIPI DCS commands
-before switching the pins to RGB scanout.
-
-> diff --git a/drivers/gpu/drm/tegra/dbi.c b/drivers/gpu/drm/tegra/dbi.c
-> new file mode 100644
-> index 0000000000000..a33e2c1147122
-> --- /dev/null
-> +++ b/drivers/gpu/drm/tegra/dbi.c
-
-[ ... ]
-
-> +static void tegra_dbi_atomic_enable(struct drm_bridge *bridge,
-> +				    struct drm_atomic_commit *state)
-> +{
-> +	struct tegra_dbi_priv *priv =3D bridge_to_tegra_dbi(bridge);
-> +	struct drm_bridge *next_bridge =3D priv->next_bridge;
-> +	struct tegra_dc *dc =3D priv->dc;
-> +	u32 value, reg_idx;
-> +	int ret;
-
-[ ... ]
-
-> +	/*
-> +	 * Set the LDC pin to V Pulse 1. The secondary interface may require
-> +	 * LVP0 to be set to function 6 (V Pulse 1), but this is not confirmed.
-> +	 * TODO: parameterize this if needed.
-> +	 */
-> +	reg_idx =3D PIN_SELECT_REGISTER_INDEX(PIN_LDC);
-> +	value =3D tegra_dc_readl(dc, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
-> +	value &=3D ~PIN_OUTPUT_SELECT_MASK(PIN_SELECT_SHIFT(PIN_LDC));
-> +	value |=3D PIN_OUTPUT_SELECT_F4(PIN_SELECT_SHIFT(PIN_LDC));
-> +	tegra_dc_writel(dc, value, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
-
-[Severity: Medium]
-Does this break per-frame D/C signaling when the secondary interface
-(nvidia,interface =3D <1>) is selected?
-
-tegra_dc_dbi_probe() accepts both interface 0 (where dc_pin is PIN_LDC)
-and interface 1 (where dc_pin is PIN_LVP0), but tegra_dbi_atomic_enable()
-unconditionally muxes V_PULSE1 onto PIN_LDC before saving
-tegra_dbi_pin_regs[] into com_pin_backup.  When interface 1 is used,
-PIN_LDC is clobbered while PIN_LVP0 in DC_COM_PIN_OUTPUT_SELECT(4) keeps
-the PIN_OUTPUT_SELECT_OUT setting programmed by tegra_rgb_encoder_enable(),
-leaving PIN_LVP0 in static GPIO output mode once com_pin_backup is
-restored for active scanout.
-
-[ ... ]
-
-> +	/* Unshadow to set up command and data pins */
-> +	tegra_dc_writel(dc, WRITE_MUX | READ_MUX, DC_CMD_STATE_ACCESS);
-> +
-> +	tegra_dbi_init_interface(priv);
-> +	priv->active =3D true;
-> +
-> +	/*
-> +	 * DBI requires that the next bridge be enabled here in order to
-> +	 * send DCS commands, since the interface pins will subsequently be
-> +	 * reconfigured for video data.
-> +	 *
-> +	 * Using the prepare_prev_first flag in the panel will not work,
-> +	 * because the DBI bridge requires the panel to be enabled beforehand
-> +	 * for proper configuration.
-> +	 */
-> +	if (next_bridge && next_bridge->funcs && next_bridge->funcs->atomic_ena=
-ble)
-> +		next_bridge->funcs->atomic_enable(next_bridge, state);
-> +
-> +	tegra_dbi_pin_set(dc, priv->interface->cs_pin, 0);
-> +
-> +	priv->active =3D false;
-> +
-> +	tegra_dc_writel(dc, 0, DC_CMD_STATE_ACCESS);
-> +
-> +	for (int i =3D 0; i <  ARRAY_SIZE(tegra_dbi_pin_regs); i++)
-> +		tegra_dc_writel(dc, priv->com_pin_backup[i],
-> +				tegra_dbi_pin_regs[i]);
-> +
-> +	tegra_dc_commit(dc);
-> +
-> +	value =3D tegra_dc_readl(dc, DC_CMD_DISPLAY_COMMAND);
-> +	value &=3D ~DISP_CTRL_MODE_MASK;
-> +	value |=3D DISP_CTRL_MODE_C_DISPLAY;
-> +	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_COMMAND);
-> +}
-> +
-> +static void tegra_dbi_atomic_disable(struct drm_bridge *bridge,
-> +				     struct drm_atomic_commit *state)
-> +{
-> +	struct tegra_dbi_priv *priv =3D bridge_to_tegra_dbi(bridge);
-> +	struct drm_bridge *next_bridge =3D priv->next_bridge;
-> +	struct tegra_dc *dc =3D priv->dc;
-> +	int ret;
-> +
-> +	for (int i =3D 0; i < ARRAY_SIZE(tegra_dbi_pin_regs); i++)
-> +		priv->com_pin_backup[i] =3D tegra_dc_readl(dc, tegra_dbi_pin_regs[i]);
-> +
-> +	ret =3D tegra_dbi_stop_dc(priv);
-> +	if (ret)
-> +		return;
-> +
-> +	tegra_dc_writel(dc, WRITE_MUX | READ_MUX, DC_CMD_STATE_ACCESS);
-> +
-> +	tegra_dbi_init_interface(priv);
-> +	priv->active =3D true;
-> +
-> +	/*
-> +	 * DBI requires that the next bridge be disabled here in order to
-> +	 * send DCS commands, since the interface pins will subsequently be
-> +	 * reconfigured for video data and tegra_rgb_encoder_disable() will
-> +	 * be called before drm_panel_unprepare() runs in post_disable.
-> +	 */
-> +	if (next_bridge && next_bridge->funcs && next_bridge->funcs->atomic_dis=
-able)
-> +		next_bridge->funcs->atomic_disable(next_bridge, state);
-
-[Severity: High]
-As reported by Mikko Perttunen on v5 [1], does manually calling
-next_bridge->funcs->atomic_enable() and atomic_disable() cause duplicate
-and out-of-order execution with drm_atomic_bridge_chain_enable() and
-drm_atomic_bridge_chain_disable()?
-
-Because tegra_dbi_attach() attaches priv->next_bridge to
-encoder->bridge_chain, the DRM bridge helpers already walk both bridges:
-
-1. On enable, drm_atomic_bridge_chain_enable() calls
-   tegra_dbi_atomic_enable() (which manually runs
-   next_bridge->funcs->atomic_enable() while priv->active is true) and
-   then advances to next_bridge and calls its atomic_enable() a second
-   time while priv->active is false, triggering the "Skipping enable of
-   already enabled panel" warning in drm_panel_enable().
-
-2. On disable, drm_atomic_bridge_chain_disable() walks
-   encoder->bridge_chain in reverse order and calls
-   next_bridge->funcs->atomic_disable() before tegra_dbi_atomic_disable()
-   has stopped the DC, configured the pins for DBI output, or set
-   priv->active =3D true.  During that first call, tegra_dbi_dbi_command()
-   rejects every DCS shutdown command with -ENODEV while the panel driver
-   still runs its msleep() delays; tegra_dbi_atomic_disable() then runs
-   next_bridge->funcs->atomic_disable() a second time.
-
-[1] https://lore.kernel.org/r/weWUeY3nRGCfNVcl2RuY5g@nvidia.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130114155.7292=
-0-1-clamor95@gmail.com?part=3D13
+Konrad
