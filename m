@@ -1,45 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023502;
-	b=5brFMx/c2U4zw5Hgwv9r5jr3npCHnLei3T+Pwc1CgCDY4abPN9BBFH3GgFpksR6l4VVf
-	 M63iTQgxV/4uA0Aq/OqrGzPn3ec7nDFen0bNr6wtKm87rFPJXK3kGW0JDm+2fOFd7D9ds
-	 t/oxdGpCDPQ2mQf+JZ9V7UohnqjjW1a+A/yEnEqT5R2T7JILHoka7TKaNgzqNyQkA62Ou
-	 nhnKoxB8suHSnkOxsYPJUUG2jS4q0amGw6OJoewTmnjzw+QLOU3AaruJQmOoB2k+oVnZ1
-	 ObrlRvWUgmyLtDQoQ8Au1xKzQPGJeuNKSANM662foXAJ/lHCs+ImhDCorKvjzZgmTlQ==
+	t=1796023725;
+	b=z/9K3SaJMERdcxNxgitoZZFNy72koJSH04NEcx8f3cwZx4Ij4xLAOoZIOn/yotJ6h38x
+	 hXccT40VCSmM4e4BehDeMpecKYM1vsM81D7mktZK7cHXgBqoIU8C7wGvWutY7i9x0ZkZR
+	 8lU0MmvCMFmEyrUmbkwl2OyivgomXAAl33nI+df4GswdiNeVGih/ciHbQkQv8OGaQk4KD
+	 jH75eYdSi7ChJ75YB0Emt6mVjRaVt4iUCI0lbc3dA58XolGRbutLGqzIlLYe7P62X6MKg
+	 Nkc4b7swXhllVdW6/NqQTjG3WJ4aV+k3oQCrntAMf/ALAezKnw9HJQMkRX5Uk7asqyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023502;
-	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
-	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=RpmsYS8nTmlPANBwJfen53ziCKLGt1PhmajVag+2eKk=;
-	b=kKEIdKc5dWtErmlrnl6jQ74Zi/76nR10DZ2rsyhcrvX2sZVnRYgDZSw1YeU4M3Is8+sY
-	 Wr9cxcx5qbJUWSCjbeDtoMd1DaKIGZ2HW7Vsg+X6CRg3ezu2BzjgIubDIV21Z26SnINsN
-	 GcXt5d1VZtl3ArO+7XJga7glkLDqa/DlytO3EzzYFXa1EWUFEP5zJZ1kdRwYbNnIua7w4
-	 FrVGISiRMNZbK3VuxpjsqoO594aK2bMq4xovAA6lnTxwCf2zHmyMeQ3sg1uSCdy3jcutA
-	 ylLfjFpAdS7Iw0hjJjLz+apA5icK9vmreVS2sLAERPspPnjNgQLZUnYVPdchJjngzOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023725;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=kcpbbNJ8DrGCm4CYbxo2vR/GqSLKJMvbrtWvVcy+RLM=;
+	b=qtVH3Thc+FgG8+T3/gpZ0m+ERnZiL5DhTsgjeDQjsEwpvcaV+IGZ1CixGGwLeVDXy7r/
+	 huPmYQFi1W2dsYgqq6+sUUUXZPJUrCywcBVX83LAjOWUGNykzg8VggqmbwkEyRvrx5g1K
+	 N0LsECW1ENlIOutQLYYassiKrBXL57ZUsZm3juQRMsQhEfngwzAz7Fc+m0FNhH+ujHtMW
+	 AH2Y/AErA9iDiBoZYDFIVos3UnSSiihbdZPsQ7rLr1Mu5PjAEpoTsGLrbUnurPjcMJizo
+	 3F1RSqUQkWX6UsT54+6zJazO/cMFRq27aMx+YBf7NdM5uMfCFCPiacu7z3WlobMDT3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aspeedtech.com;
-	spf=pass smtp.mailfrom=aspeedtech.com;
-	arc=none smtp.remote-ip=211.20.114.72
-Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eKYPeHNb;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886BF60A260A;
-	Mon, 30 Nov 2026 07:25:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 886BF60A260A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 30 Nov
- 2026 15:24:47 +0800
-Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Mon, 30 Nov 2026 15:24:47 +0800
-From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Mon, 30 Nov 2026 15:24:35 +0800
-Subject: [PATCH v7 08/10] EDAC/aspeed: Disable interrupts before requesting
- the interrupt line
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1BEE606A31C;
+	Mon, 30 Nov 2026 07:28:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1BEE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eKYPeHNb
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 1756D4E41806;
+	Mon, 30 Nov 2026 07:28:42 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C5CAA6007C;
+	Mon, 30 Nov 2026 07:28:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C8D0011EA00D3;
+	Mon, 30 Nov 2026 08:28:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796023720; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=kcpbbNJ8DrGCm4CYbxo2vR/GqSLKJMvbrtWvVcy+RLM=;
+	b=eKYPeHNbdLxqTchBJ2fOdRfna28JmoNebq+nvKGMXLqr65qPm2a7FxXGj/8DodWMrNkrQI
+	pfFqWsNU4SWTvVqHw8sIv8f+rxdS4NbaD8Y+LmD7AUCskkFTvHI5OI06fOa+F6WyHud+2H
+	mfzxQmDB+vjtGAK1z1HxryjMXTjBJjuDezUnzuyNVdRN0L3tB7Xvit6G1u4IhnH435+85L
+	8R/A8x3Gt6uHtWrY4nueGyDw8tg5BYRPzb1hH8oJo4mvaWfh39m2fbv2J3+S3DOObozQMd
+	NVB6Q0NkMvoRUJqYY7S5PwfCXqyvXutapcrEtZFEpx7rXicp+4+5Rs9Tele8qA==
+Message-ID: <58ec600e-0295-41a7-b2cd-88bb6d8c7f1f@bootlin.com>
+Date: Mon, 30 Nov 2026 08:28:35 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -49,53 +62,73 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261130-edac-v7-8-3aaf6d243f07@aspeedtech.com>
-References: <20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com>
-In-Reply-To: <20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com>
-To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
-	<billy_tsai@aspeedtech.com>
-CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
-	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796023486; l=855;
- i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=VX7lNd2KfItZ47URYHdAGUvxAtnxc++VyEkrTI7Sh/w=;
- b=aQ6oqMxvtWIfPvTsXSmYaGV3ujFn+Sk1HdDdppNSuyherHH8O8AvxMJTJmK5rvuQL0eZ/91Jy
- 6lPh+/PXEtLBfNEsmUQU/RKUnLj+SJUObyP91lHxpdn1DonbxOkNLEk
-X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
- pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 13/13] arm64: dts: synaptics: add SL2610 family RDK
+ boards
+To: Jisheng Zhang <jszhang@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org
+References: <20261115102401.3520-1-jszhang@kernel.org>
+ <20261115102401.3520-14-jszhang@kernel.org>
+ <0828126f-54fd-43af-94ee-35d1047378db@bootlin.com> <awzzwBi7pYStA1DA@xhacker>
+From: Richard GENOUD <richard.genoud@bootlin.com>
+Content-Language: en-US, fr
+Organization: Bootlin
+In-Reply-To: <awzzwBi7pYStA1DA@xhacker>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Prepare for the AST2700, whose interrupt line also carries memory
-controller events the driver doesn't handle. They may already be
-enabled when the driver loads, so turn them off before the handler is
-installed.
+Le 30/11/2026 à 04:55, Jisheng Zhang a écrit :
+> On Thu, Nov 26, 2026 at 09:16:45AM +0100, Richard GENOUD wrote:
+>> Le 15/11/2026 à 11:23, Jisheng Zhang a écrit :
+>>> Add device trees for the SL2611, SL2613, SL2615, SL2617 and SL2619
+>>> reference development kits. Share their common console, memory, pin
+>>> configuration and regulator descriptions and enable the populated
+>>> peripherals.
+>>>
+>>> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+>>> ---
+> 
+> <...>
+> 
+>>> +
+>>> +&sm_uart0 {
+>>> +	status = "okay";
+>> This will be needed at early boot, so please add:
+>> 	bootph-all;
+> 
+> AIUI, this is uboot only, I didn't see any linux kernel code to parse
+> and handle this property. What's more, only some imx and renesas
+> board dts added it after greping all arm64 and riscv dts. So I will
+> not add it.
+I guess you missed all TI k3 boards, as well as Freescale's and stm32mp2 :
+git grep bootph- -- arch/arm64/boot/dts/ | wc -l
+1224
 
-Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
----
- drivers/edac/aspeed_edac.c | 3 +++
- 1 file changed, 3 insertions(+)
+Moreover, the DTS is not for Linux only to use. So, IHMO, not adding a 
+property just because Linux doesn't use it doesn't stand.
 
-diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
-index f397e8bdbda5..36599ddf589a 100644
---- a/drivers/edac/aspeed_edac.c
-+++ b/drivers/edac/aspeed_edac.c
-@@ -211,6 +211,9 @@ static int config_irq(void *ctx, struct platform_device *pdev)
- 	if (irq < 0)
- 		return irq;
- 
-+	/* keep interrupts off until the handler is in place */
-+	priv->chip->set_irq(priv, false);
-+
- 	rc = request_irq(irq, priv->chip->isr, IRQF_TRIGGER_HIGH, DRV_NAME,
- 			 ctx);
- 	if (rc)
+> 
+> BTW: I will send out a v3 this night. Spilit this series into
+> smaller as maintainers suggested.
+Could you add me in Cc in your next series?
+
+> 
+> Thanks
+> 
+Regards,
+Richard
 
 -- 
-2.34.1
-
+Richard Genoud, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
