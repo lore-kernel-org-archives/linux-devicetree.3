@@ -1,81 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063435;
-	b=dbNKxcqhD+qrr47/EJtdVwVRJnAaapCQV8AX4A6U6lbFZinI4rsoeFN92+tLaVj6bC8Q
-	 WrC6SpVsO/GUws2upDE+eaBpFSM255qXb7jk0t0SmjfSzlZVz6Sy0fbsYD2fmIkue+N5x
-	 z7xwwOEdObAZicW1dizZPpS9zWopSc2H8204KGd8yTAZks/70onXCVU2OZwyDWQLpJ/vX
-	 JIwb0780fY5Q1cpIzPVLx//IUuNQZmzpwUAHRl+xpPAJXTc62Jtc3vqRhT8oWivuDrDiU
-	 rg0TpZ757rYsjJaZTkGj8moAjZwmtDEEF7O2OMnxcD4Eerm8Nqd/fcNNdC3wrMNFIow==
+	t=1796063472;
+	b=kvC2BcmdXXV1/gi97K5KwetD7A7TXYrFxrGDKzNCeHKlgDAzKCTMxtpfAbTTBOcyixyL
+	 +zZC/prGLCxanEHPFrWIjtYJCJ+XYEJD5ceirx+0vfKgQ0vuvs8Nz315QWXvk7onKf1Ho
+	 rJEYFqKgve5reUduboiLyLFjCtqU8rnJdzlrN41xd35tiQCt+a8vc3UOAA3eEDXkp8c5o
+	 P5Si5yXcIK+FdzKHJyq4njs/rmUYW/lyOFQDJrAj/QByMiYzUs7IKlvbwx+QOTfuJR/Co
+	 rDfuFVjgKRKJbUODFHgTH2GHUPlLvE+O5ICvVh0vJ7tAeTizqSjx5PXYPtWgLNgVSEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063472;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=y30x6b8KMDTofCF/cJKClDKNoGN7octOqm32JLM25Hc=;
-	b=yYXihQ1MIqr+p4Ox1F2YdJFhJkGy5mN845No1mXguZ/UCzZU1p/+0j4SA/JXuJwW177W
-	 y9xHnfSUqP84T5hJiwNSxs0OX8nKQG2TzPcpoMiGB6LxnhtzvQNUiURRYSbUcLKbTs94c
-	 Ae7UnqSOJMgEhmCFHkGeIe9yavW+OwZHLN+2dQ2KpdKXidEnuSuxMzRHoIVeLMCV+vvOa
-	 e2y7GW4iMQsQUohFgQAgfZYnw3vTuPyb54tJQjhcQIf90kFcVcJhtfXgHbxN63gHQRdIH
-	 tJIk1vkx1d7BZWNvU9QYx7EIDOBnL0U/UgMtenGeiMH8fVnygiNLSOtvPYC1MxyertQ==
+	bh=FGR2o3Z9kpXPCwAv1iC4Ijt4E2JNVrNgHiVoVefsa+A=;
+	b=LwzNKpGD6tJG78pHLQ9iQ4Hk80SaBswDAMpD1XyY8aeeV8/WlLFFz60uUSZlm8nvA86i
+	 D6HRnmtpJfwtRhFl9mE9hBGLYAu53zp40Dz3Oggs9B/dWSWcOymE8ikk5afCSIo5YFnv6
+	 2Yy5BHRp8B1jaPc7rdj3tImWIsBEQEo8o5eQy7pdrpYMX0HY1wkq9tsF60VRVLfiX5eoT
+	 sNESFGljZ3Xy4vTx+dZE6E8TgjeYw+/TE0mSZgY8PcgGXbJ5IWrLsVC1sb744Tf8aSko9
+	 NI0swBTLIZjMs6QubvaTiGfllKCATo33S/6JS6EWMfvpiRSJd7oLWUPBQq4wkey5iOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X8HpqyGH;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LPuJfeG1;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB7C606A6B7;
-	Mon, 30 Nov 2026 18:30:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB7C606A6B7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC9560A2639;
+	Mon, 30 Nov 2026 18:31:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BC9560A2639
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X8HpqyGH
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LPuJfeG1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063433;
-	bh=95BM9BMUFqHRUER81wT5jxZ80zFQbpw4B2ou+FuKekw=;
+	s=mail; t=1796063470;
+	bh=768EDUALUK9aGm7lk8fNKtS4sglYfqzM+ddw3TzfBLc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=X8HpqyGHkpGy+jlK9y7oxVkdE3WtKYKbCfhLIinWiEoT6YLP/NkpJ2399XXRl7AAx
-	 QwkPPRTbUBamO4K6DKWmkk6Q4ZN9Jyl0Jyhp1WkONDQmPRzKb98eINRgQ+Gd+qIG7t
-	 00XFudq3eQEITZa7tmjAxr9+il6FYIknXSuD2dhf7iAh0IHUl/qL5a79A7HkuLUnXZ
-	 DBucTNOy47TNU+Pug9QRk5Fr/2k9n8K+rKKIaF6FgCTKWTQvO0MdC6sbMEfWfZwBzY
-	 NUrxp5qGeVcsk84/IjF07ch6ZXcUMvMGepNLbae8Br1HmbOtLYEcN1C0iEWiUXWUcQ
-	 4zkZ1TEZZzERg==
+	b=LPuJfeG1xDE3WCqjXjVr+txIxH7xTzDJwkYEhXLwoRWTgqTqqDFkoGZnKVNTDqMi2
+	 D/IOv9/n++8IOO8cCKZGsmet+8fvSxsBWXhio08QlmiXKQW/Cby5NLZfVLthWbWSgE
+	 fxvD5GThPssxg9xz9xLE2Itd9xEPjHiPv4Pw+w6PCOQlQmLxbQtVZQ0W3pE/wGqkff
+	 v3KKS8uatikaGYwAUiZZ/B5XxbUtQdvH7EDHOkUvA6XDPeec2acjl7lpUaFlw2ItS9
+	 xXQdoFqUwl0epbZdB58InuqLHkQ4VLObqYVDcsbJMDKCvvQ68VHeGVLo720VLQs4a2
+	 t30FHgz5xCVow==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C082117E0E34;
-	Mon, 30 Nov 2026 19:30:30 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3554B17E0A80;
+	Mon, 30 Nov 2026 19:31:08 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: p.zabel@pengutronix.de,
-	mchehab@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	Frank.Li@nxp.com,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	conor@kernel.org,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: Tiffany Lin <tiffany.lin@mediatek.com>,
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+	Yunfei Dong <yunfei.dong@mediatek.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	Allen-KH Cheng <allen-kh.cheng@mediatek.com>,
+	"Rob Herring (Arm)" <robh@kernel.org>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Kyrie Wu <kyrie.wu@mediatek.com>,
 	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
 	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	kernel@collabora.com
-Subject: Re: [PATCH v6 0/3] media: verisilicon: remove unused variant and code clean up
-Date: Mon, 30 Nov 2026 13:29:30 -0500
-Message-ID: <179606297689.348956.13164210369115973770.b4-ty@collabora.com>
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH] media: dt-bindings: mediatek,vcodec-subdev-decoder: Fix child node if/then schemas
+Date: Mon, 30 Nov 2026 13:29:46 -0500
+Message-ID: <179606297696.348956.15118561277682083952.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260930151241.58233-1-benjamin.gaignard@collabora.com>
-References: <20260930151241.58233-1-benjamin.gaignard@collabora.com>
+In-Reply-To: <20261019212431.4109371-1-robh@kernel.org>
+References: <20261019212431.4109371-1-robh@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,25 +89,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 30 Sep 2026 17:12:38 +0200, Benjamin Gaignard wrote:
-> "nxp,imx8mq-vpu" variant has been tagged as deprecated since 4 years
-> now. This series remove it and make some context's fields useless so
-> remove them too.
-> 
-> changes in v6:
-> - rework patch 1 commit message
-> - remove pw-bot tag from commit messsage 2
+On Mon, 19 Oct 2026 16:24:29 -0500, Rob Herring (Arm) wrote:
+> The if/then schemas in mediatek,vcodec-subdev-decoder are all at the
+> wrong level as they apply to child nodes. The clock-names schemas
+> applies to the parent node, but the clock-names properties are in the
+> child nodes. Move the clock-names definitions to the child node
+> clock-names property. This exposes that the MT8186 clocks are not
+> documented, so add them as well.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/3] media: verisilicon: Remove deprecated nxp,imx8mp-vpu variant
-      commit: c2860fc0edcd999990564464b518fbada705967d
-[2/3] media: dt-bindings: media: nxp, imx8mq-vpu: Remove nxp,imx8mq-vpu
-      commit: bc38ad1e92786ca21bb26d6d774521184881dc05
-[3/3] media: verisilicon: Remove useless internal fields
-      commit: de3be265186f52f0e3abd8de87b579fa4286731c
+[1/1] media: dt-bindings: mediatek,vcodec-subdev-decoder: Fix child node if/then schemas
+      commit: b6599d5ae021b8a6de3ebc7da338fdcdb3688aa3
 
 Best regards,
 -- 
