@@ -1,55 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796065489;
-	b=j44Ht/W6207soQsOUgdudeBsreT54QKSuPKiGtfE16HS3Up54jnbiTy5v4NtizAefaD4
-	 vhfCZIoODbOZ5RadTk+2X1jbAG0Fv76X1zpXHFAP6gbdyklINHA0IFq5KLgmjr2+M23kA
-	 DcAiQ9GQxgcVtE8yCzb/lGX63zsq4nlFYqRGspssMBlmmnZlaQPHqES8a9DtHudrykYQ7
-	 wTg3xLE5OcaXwQetWvDNEma1BL4BoBRNDmVCZJEOPo7r0KDvQCefZwQ7/0PFKy4OkYhQF
-	 FyTs1L+zjgHUbTk7Wry9sp5lPw19NaXYzMJgsLHRVqhnmvFaoH7Xv0NcZ/9yY6P60TA==
+	t=1796065750;
+	b=H0Yb458qlh/V30fdJo4Y9wzyHj3qLqj1FGJqKdrisujOtssL9y2eIPnRX5pJX11FNlyS
+	 OtERaIAP6l4E+fvc/Pc6Bp+nnlDECp/g7VnznQeOov6UTMQ/Mi0VLmZVJIcn9RJl1GKEC
+	 4kQa1VzFqkLV7zFN4aOJ+5La16OnlG02tSl4oypt7FtWgtMp7oOjTQkyn5FV5oLZAwfAh
+	 K6+yJ//HJEDDQvk77bi/SrSjAIU/M80oBl9esIUNGcQI2plLyL+rNUH4AA8mXBoejShWu
+	 dKQb+781njleosIJf0Bp3hENjuZUFDiRG8BVKaGOauzN4Yd3xBbXYbOZX42172/TcwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796065489;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Ks7luHSOnWptIuNZmB+c15K0vaYSexibuTdbyuEw+eo=;
-	b=OcnqLBTGvXjD5qfmIxgqYFDFI6aOyUGHfmgIhLVOD3qngvqlh4MLrtXkhIoSkgZYKB+y
-	 IRftvxHnWyFG0DmgV16f4uJdOoodhTDgFXKWDpFppIT9hRA2CrpxvjRWkejgCIf0O8Ds8
-	 6WlmPTMA/ZTbrCDsmvmqvgzorswRGYpOvDyu2r7SUVrpYquOB1T2cGvKsoBSOb6ti/6cg
-	 TMX1BH0Tbra/nsc8JIm2fdX3HX7yPX6loERCON438WOrOEYddgBH5R1nInLgSM1/jPipL
-	 Nz280pVsPaHTLGaucn1TGTOD1+/sw7iCpVoge9xcynN/+v5CyEhXy6g59+PVEb/5SZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796065750;
+	h=DMARC-Filter:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=rEzu8oe67GDzeQshNnfKmVU++PKImndI65yqKH/Xs4g=;
+	b=4CGp/fB2UVAv0y3rv8gJAyfhnbff3S1THjKKL0JC5ZyWAK5H/L5itLMxhdXYyFrXVBSp
+	 hN9Mr5t3+SDYU++qNpdkSsH3CXb/J+alkDh5rdforQjAXQNaFByGbkEbyliLvapMPt7Mk
+	 +CL/f7yDLJJxSGWMRwwRbf4nfp/vV5GDnH3le1IkOnPhFgDEvKo+OaYARfTe6lDQm0aCv
+	 50rNKpVlmb3/5fqfJde1L4aPCGKsM2o/dzF6yH06WlwcM3Utv4bu6Ulj0BFIDq6GGC/2c
+	 TkHLb2mN+0o9eH7TvlYsUOBZU2YfOb9SyAdb3FBN95aV6b6DjFKYXgrhj9ORFsHYAxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GETrFd8X;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=SVJm1GMB;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70645606A31C
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 19:04:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F6AF606A31C;
+	Mon, 30 Nov 2026 19:09:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F6AF606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GETrFd8X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E00DF1F0092A
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 19:04:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796065488;
-	bh=Ks7luHSOnWptIuNZmB+c15K0vaYSexibuTdbyuEw+eo=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=GETrFd8XgDjehwJi6k2+kvKTWEvEgkP9cI0xj29Mggj1SGOJ5xOvnhZwbVVmiABKD
-	 zRq5SBwDNqJR87tWOGin4D9Ez3wfVbKCvcGaFxzNw/MyQnfB13Hoi4w0ncTVvm5vHq
-	 NX58f60WOVEVZBFdDuB13gWuS2Vf+kZu4Ort1zB2lfiMZA70Ng7Zwv/iJnl89RvQWX
-	 QdkQmdIMx565xeRqZ61c7VGrX6m1j26N62mBpiMKfscl8YKBB2vvp3XWB4VBvTm+Tu
-	 ju/MvtoL7FUjM/d2KywoWkTTM21rY1q3TVJdduS/Y5yOX7J373yvzD+z9Ulbz4//56
-	 sznYnGfXWYZ+Q==
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso14372044a12.1
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:04:48 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErELjrLJD5arkPiO2+mKrTgyg0lrC5+WMsEVckbUojbs4y9tS6TGwcNaP8sWKGqmxukcaik2A7Ob7EVZ@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ZvkFQUTQ3yFahzIar0hclryCpedUMwH3NUQe1P9yfSIELWf9+
-	/2OXHzDdB6DoAfPqx7YBP7iZkbm/naom5NLb6LtrF0M9vhHpZJFjXfNH69+uVTZsd87yIEsmXCQ
-	bs8n4QaClWsWopsfZZFJficPlpc7cyA==
-X-Received: by 2002:a05:6402:274d:b0:6ba:92c3:fef7 with SMTP id
- 4fb4d7f45d1cf-6ba92c4088cmr21897255a12.19.1796065487533; Mon, 30 Nov 2026
- 11:04:47 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=SVJm1GMB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=Cc:To:Subject:From:Reply-To:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=rEzu8oe67GDzeQshNnfKmVU++PKImndI65yqKH/Xs4g=; t=1796065750; x=1797275350; 
+	b=SVJm1GMBqob3LVBIfyoL8Tw+/eJr5gwjcyJMokKkj0r3kzimdBXVOHojWk9d+XjDCeuTW/aczHc
+	VRe1ccpsd86Tpz25CB2bW4Gg2uI9b12gRmISX5CucRZLfPG4lhAKJXZ9JwD7tZZ1VzSHtCrtEy93q
+	RccBgVqkMmuHSkjLNRzjZipVdktmH3KCu3uKZp0xsdkFzV1Ht9drwzsj8IrXeKk71Tj+vgBeKEIL7
+	zIFYhrgIrI6lIcNqgJ5PZMXdXLqKO7DMuBWbFzsyoD708pC6nxE/jNgHiZUoejfArVvT5PDAQyBLX
+	JtUFcRTYolsUPPlppqSMjuf0yeW3Vxx9XsPg==;
+From: Andreas Kemnade <andreas@kemnade.info>
+Subject: [PATCH 0/4] video: backlight: Backlight for Kobo Clara 2e
+Date: Mon, 30 Nov 2026 20:08:06 +0100
+Message-Id: <20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,77 +55,72 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261009-cv75-uart-v1-0-38c098efaa99@ambarella.com>
- <20261009-cv75-uart-v1-1-38c098efaa99@ambarella.com> <a9e45c44-00ae-4963-b8e5-dbf6ffa18975@kernel.org>
- <6883d29c.81aa.1a16813c5a6.Coremail.zl020895@163.com>
-In-Reply-To: <6883d29c.81aa.1a16813c5a6.Coremail.zl020895@163.com>
-From: Rob Herring <robh@kernel.org>
-Date: Mon, 30 Nov 2026 13:04:34 -0600
-X-Gmail-Original-Message-ID: <CAL_Jsq+MfGrf+7iYfaB+AKjHxUzXpPhiLxG9wEH214aE+=LMpg@mail.gmail.com>
-X-Gm-Features: Aa3M54qtiK73cBOLDpskoRnHiY-RNOF-PEIBuCxE-QxwzjTBWq3NYsDAhGg4bUw
-Message-ID: <CAL_Jsq+MfGrf+7iYfaB+AKjHxUzXpPhiLxG9wEH214aE+=LMpg@mail.gmail.com>
-Subject: Re: Re: [PATCH 1/2] dt-bindings: serial: snps-dw-apb-uart: add ambarella,cv75-uart
-To: zl020895 <zl020895@163.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, longzhao@ambarella.com, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
-	linux-serial@vger.kernel.org, Linus Walleij <linusw@kernel.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Conor Dooley <conor+dt@kernel.org>, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJrJDWsC/yXMTQqDMBBA4avIrB1IDFjiVYqLZBzbKcVKxj8Q7
+ 260y2/x3g7KSVihKXZIvIjKb8iwZQH0DsOLUbpsqExVW+sMxi+G1fuHcTiPOiW0taM+UIieIuR
+ sTNzLdi+f7d86xw/TdH3gOE41dpkzdAAAAA==
+X-Change-ID: 20261130-bl-aw99703-upstr-163cfacab9cb
+To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
+ Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>
+Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-fbdev@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, 
+ Andreas Kemnade <andreas@kemnade.info>
+X-Mailer: b4 0.17-dev-1b309
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1412; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=5TTf4njByvKyNJJvquka86HfmdDV2ANWKtJQwzBgEGE=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrDcmnf5B05DiBjwbUXAK1P5B8NOXqLenVFudcE
+ B8YpNJ6gKeJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaw3JpwAKCRCEYUX6QCjc
+ 8TriD/9d5ydfRMPlqHtc+1utpZGMpkBmtlPVPbT+KI7PEDFtZrRbKGZpAzvVcw+hZQsBjEYAQ+A
+ NUg3+jP1RKmsyc0FELgY+OuKWnXOFpHVkINI78Nln3kKQDuJ8p+NEJ8LQC+gLQYcq6u0DtWNZOm
+ a58kxQ4uv1BttAtiDIIQdYv57NHt/4t9uXRG25eS3PI2/n04bLnFBvEQXkdn3G2GmeVuwNGMoa6
+ nvsni261kL3XbEiRXu1wnH4vDri6qb4hwqUqv3iSDPbZ18l4FnoXWaa4OUEwA2g4AlkHC2gMXjW
+ va+ns884kCqPQNK1zdViFXWkQwjigeUyS6z30DDkfTQxPDRIJ76pMbuTbouvVz2V8WIJWARFx9n
+ D1mT4dq1GYRkvmaL5unFa72wP8K8cmRjSTm7HkiK1uf1EYugQWuOrXagfBvko5rjgEdURHyJcHK
+ ah8xOEXJl3VdE81/rdlynr7qL/0lKBy98nLGvHE8CKG3/TP0AX6jY8I0MY/dCw8TtTWPGsZ8FNZ
+ KeNWbN0D5tatPRt6U1vh8vXZb9gmchyCLtuk+NCL4uPgFO3W7bPNezHQhwWtUNAI1WVo2EuhXcy
+ 84W/WqRKVb9XEgipgN/Z470ewfQUteycREheIjulzDOzOgOOChzhj0GWW0Cv4J05iDFlSkpAtyc
+ rfkFa+xOJnFJNtw==
+X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
+ fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-On Fri, Oct 23, 2026 at 4:24=E2=80=AFAM zl020895 <zl020895@163.com> wrote:
->
->
-> At 2026-10-09 19:26:32, "Krzysztof Kozlowski" <krzk@kernel.org> wrote:
-> >On 09/10/2026 12:59, Long Zhao via B4 Relay wrote:
-> >> From: Long Zhao <longzhao@ambarella.com>
-> >>
-> >> Add the Ambarella CV75 compatible string to the Synopsys DW APB UART
-> >> binding. The block is Ambarella IP with a DW-like register map, so it
-> >> is described as a DW APB UART variant.
-> >>
-> >> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> >> Reviewed-by: Linus Walleij <linusw@kernel.org>
-> >> Signed-off-by: Long Zhao <longzhao@ambarella.com>
-> >> ---
-> >>  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
-> >>  1 file changed, 1 insertion(+)
-> >>
-> >> diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart=
-.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> >> index 49f51b002879..cec5c679f1a9 100644
-> >> --- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> >> +++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> >> @@ -51,6 +51,7 @@ properties:
-> >>            - const: renesas,rzn1-uart
-> >>        - items:
-> >>            - enum:
-> >> +              - ambarella,cv75-uart
-> >
-> >
-> >This depends on vendor prefix patch at least from next point of view.
-> >
-> >Best regards,
-> >Krzysztof
->
-> Hi Krzysztof, Greg, Jiri,
->
-> Gentle ping on this series.
->
-> The ambarella prefix is in linux-next now.
-> The driver patch already has R-b from Linus Walleij, Andy and Ilpo.
->
-> Please let me know if you have any concerns.
+Add Backlight for Kobo Clara 2e. It has two backlights with deferent
+color temperature. Label them to give userspace a hint what it is and
+avoid referencing it by magic numbers. It requires shared
+gpio support to be enabled for both backlights to show up,
+so if these patches are independently merged, there will be
+commits with only one backlight, but I do not consider that as
+a regression harming bisecting.
 
-Not sure if Greg is going to look at this since there was some
-dependency discussion and it is from before the current rc1. You
-should resend this.
+Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+---
+Andreas Kemnade (4):
+      dt-bindings: leds: backlight: Add Awinic AW99703 backlight
+      video: backlight: Add Awinic AW99703
+      ARM: dts: imx: Add backlight for Kobo Clara 2e
+      arm: mach-imx: enable shared gpios
 
-If the binding doesn't get picked up by the 7.5 merge window, I will
-pick it up since it missing now causes warnings.
+ .../bindings/leds/backlight/awinic,aw99703.yaml    |  96 +++++
+ .../dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi   |  34 +-
+ arch/arm/mach-imx/Kconfig                          |   1 +
+ drivers/video/backlight/Kconfig                    |  10 +
+ drivers/video/backlight/Makefile                   |   1 +
+ drivers/video/backlight/aw99703.c                  | 471 +++++++++++++++++++++
+ 6 files changed, 611 insertions(+), 2 deletions(-)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+change-id: 20261130-bl-aw99703-upstr-163cfacab9cb
 
-Rob
+Best regards,
+--  
+Andreas Kemnade <andreas@kemnade.info>
+
