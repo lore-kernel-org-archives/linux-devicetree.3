@@ -1,106 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.126.128
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796005519;
-	b=uVsoKA3VhT3pOf9weLYnhqLtiTGvCNJ5LMMCofJ0YtWkHlNulD4oIDMf2t34/GIONj6N
-	 SL4LoP33t8GjgmLHtle0D9EcyajfgYSwTjgEi5pBXK4E/TZdeikDtm2Et0UKVEQwzdFCJ
-	 xY/t1u64klaA3sAs8fKgjMDSWIBk3S9DsjvNNPVFqg8otR8i3HO8biYi+rtvuczIDe/AJ
-	 6snxYAYn9gMCBTqyFs25lP59vx+ydJLQlpvUOrtKQcGClmCAQ54EcaQP4AzOmU649bvYH
-	 PUrVEfHSBeYDftZrjp5iya+BCf3zqZFk/kuvdOH6BR1f6Axe/waOCaEC1ZWo3O09KKg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796005519;
-	h=DMARC-Filter:Received:Received:X-MS-Exchange-Authentication-Results:
-	 Received-SPF:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=yjVBCQockCFzwhuXdm5SszZmdzbSPqfnk0CWxek79mI=;
-	b=XU/auOk+tukXMOEi3MfJWD7Txb4gW+/l69yrZ/HlMTYtC91m3bS8qwle0rGmvQKOVre8
-	 RrYPlnvq3Ivmep/evRP1bj5XS0cLI08nDQrhuCcKlY3A0+is25hhJtCZsRMTH+fl2y2Y0
-	 Wbp/TUGQWHzuXc3QGFEmI2ggSSGP96UsTfZD3uthmwjI5W8yT0MbyRjeHV8pFm2m5i5Si
-	 6663zdg8wJKv0qDdMLCamW1x4uW5O58UgCNfnOLjet78FlV5o8tXwO3O/ZJsqIwb+BYov
-	 nAmFOCOWCHi5RVDFTvZo/DUVKQ+aMJ+3fVkUk5cQCmTSidbmLIHWieIspAI1q27vcGQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	arc=fail smtp.remote-ip=52.101.126.128
-Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022128.outbound.protection.outlook.com [52.101.126.128])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796005645;
+	b=2m3TgMW/04KJR58AvNWaScvQ+oxk0TF4J9p8BVEVd0mDg2dgySV5KWh6+/5spEWo1ivn
+	 9NSRSqGhfWcXnc1tA0hzREo6bbqBP8L4p+dqNrkID6LS36ttP/E2SKDE/MO55qBmYY3jW
+	 LfNJBjUU1OViXW7ipRtRkqdgaBTYaS95peGRd/FJuhgbDE93KL59xVmxvcORw9OZRNG9s
+	 lh+nG2wCRl7R/UjSwslB3+3CJY23DbYgSF+IGKb3MQdl/ofmK37HWmep/9FaS13Z2SJ55
+	 Z3HVzykWKQ0aY9MMZMU7iG9Tq2vP7AnJt/xcbPA6A6bIBjsgXWDEJ7AzLiI7sPCqauw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796005645;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=LEdwshZhh3161UAdTiuQDiB4FPoUu4xs04O0wGbipjE=;
+	b=gfXsyOZJlMMUBTNnlZNra3G+Qaxk0k46VYzr7OfFm3NGSgGECVN5RsXz9RWTA8KDaiQK
+	 9IgOx6XZXwg7i732dxJda1qiEC0WW2ZYWc2d4KBt8LP+YcpWW3AFhtev26WGEZEBKJiUf
+	 AIyESU4ytK3whovGkvh5akMRcQFzen4W6BiJLS13R29JzDueidJlntzLzAAbFaqD/JoHC
+	 mwL1GLjQpPNaoeLxwc7dHoUol2qWfGs7m1UPwPkX3VDubyyAMCxKPLMLdeRD6viwoBQ9n
+	 gtWD3fIQvexEZlMWeVHPBa2CZpQg2SEobjmYPz6JZkOUFGKeuewITxidlQXoLwdk7/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxIoElAB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0768606A329
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 02:25:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0768606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YwccvJ7UbKQYKUIlN7QfWa18/892jQuJK8wfQ3viPv330wgN67DNLZU2x10NQbC+BOt3GPhdJeEzJnnGdOnlYXZEzTbV+YWmkmaW4txTaIz/f6zklUILUYtIvr+933K9yo37N/3gqdLiTwUHjC2KcGabWOFVqAxSNRfKRQJz1zj2rE6ENQPykg/DkxxO9lgUPjsY3HVy3dOwuj1wpt4GjFcG1Q4uh4lGBkh/wRNGdha4w9TxTWDTdc6K7PGgHUaWTLzA/4UvhlZWSyJrT749a/pt+ugzCulJNIsUjK7yKunS3ow9QR1wAYVJQrqaHvfKvw/nRXjPqm48fc7tkp4wvA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yjVBCQockCFzwhuXdm5SszZmdzbSPqfnk0CWxek79mI=;
- b=lJa00W0rlJnyIcCFwUq3s8pNni37zaXGZMWWeb8GXohoYYFzRq0hGSyNAvVqkZy0DwKOMv1ZKaPqy9PDAEZi8N2jtAD2yWUqzhIvc5rY2X5ikwSiJXfVIHNJwj0sQyoe4pGjp5zVnWbyKWW9LHiXadcSP+co7QZBf34BCzWsI36D0Sscz2B0B1lSTYW1zZNW68zsgQxIgQYKCKnJQVf1KUcCSGqwHrLn+HhX1gp/n8dhU8aRFOu3xXLr6FkvInIFASTewsyVLUVS+iGH8O69on4qvKVIQiRtixOaQmC24jhX39TzlGU2L2OjNwN7c9AR8qODEEgvU+nDHpI/NZdCfw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 222.71.101.198) smtp.rcpttodomain=bootlin.com smtp.mailfrom=cixtech.com;
- dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
- not signed); arc=none (0)
-Received: from SI3PR02CA0001.apcprd02.prod.outlook.com (2603:1096:4:295::8) by
- SEYPR06MB6376.apcprd06.prod.outlook.com (2603:1096:101:122::7) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.9; Mon, 30 Nov 2026 02:25:15 +0000
-Received: from SG2PEPF000B66CC.apcprd03.prod.outlook.com
- (2603:1096:4:295:cafe::38) by SI3PR02CA0001.outlook.office365.com
- (2603:1096:4:295::8) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Mon,
- 30 Nov 2026 02:25:15 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
- header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
-Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
- 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
- client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
-Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- SG2PEPF000B66CC.mail.protection.outlook.com (10.167.240.25) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 02:25:14 +0000
-Received: from localhost.localdomain (unknown [172.16.66.33])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 2251B40920E7;
-	Mon, 30 Nov 2026 10:25:12 +0800 (CST)
-From: Luo Liu <Luo.Liu@cixtech.com>
-To: maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	andrzej.hajda@intel.com,
-	neil.armstrong@linaro.org,
-	rfoss@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	laurent.pinchart@ideasonboard.com,
-	jonas@kwiboo.se,
-	jernej.skrabec@gmail.com,
-	luca.ceresoli@bootlin.com,
-	wuyi.shen@cixtech.com,
-	cix-kernel-upstream@cixtech.com
-Subject: [PATCH v8 5/5] drm/cix: add the Sky1 DisplayPort platform glue
-Date: Mon, 30 Nov 2026 10:25:10 +0800
-Message-Id: <20261130022510.762141-6-Luo.Liu@cixtech.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261130022510.762141-1-Luo.Liu@cixtech.com>
-References: <20261130022510.762141-1-Luo.Liu@cixtech.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47703606A329;
+	Mon, 30 Nov 2026 02:27:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxIoElAB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71F911F000C1;
+	Mon, 30 Nov 2026 02:27:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796005644;
+	bh=LEdwshZhh3161UAdTiuQDiB4FPoUu4xs04O0wGbipjE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=LxIoElABv85hbatA+tTIZchN2V2SubHuw43/mBQH2cm5KQ9c2cy3EW2Krur/SN2gF
+	 i5hPX7Po39Hyy03/yZfejBccEAIYUUFITVZycBbc8Vz+ka5PHI0VWszcoI9Q+T+BCj
+	 NIlut3HqtnhH3dlI3oNn9X5Wnbng8VWiqkp31ABpaPWvUykad6CkN7r0aYITVBokx3
+	 bvR00hJfKfCqIReXPGXROL8jv/qLpv3aysmlYwACOPuQH3cM4ENyBQEPsIT99SnZqj
+	 1t6S1H66f2XHpy5L/8/FlXVw11UCwPFDB0mVZXUqy8xEmiOzGcK8TUqm+mdAFPbvvX
+	 Fyqhh1dEz8kKg==
+Message-ID: <49581990-7e96-4026-8215-5b3e3e608b60@kernel.org>
+Date: Mon, 30 Nov 2026 03:27:18 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -110,333 +51,85 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SG2PEPF000B66CC:EE_|SEYPR06MB6376:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: d0805308-3428-421b-dc0a-08df4e892b43
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|42112799006|82310400026|7416014|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261021121427099003|261021123027099003|261022105027099003|261022075727099003|261009223027099003|261009223327099003|261009220027099003|261009221227099003|261009221727099003|18002099003|22082099003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	AdNdqvuLFASw3tKvuiiM248a0txxppZl92R78zPbiYs6P2oZ4a/FJefpMjRoGeXRGQJrPU4NGty/hyS25Qc9qrWnZPHZeGpvRxCL+qLLhhGB1zU2UYZ3HZTJcbx7SxnjAkAUkS4VnrhSu3WjewUeSpoyr34sIT9hS0mQK3WvsPLxAohB4FmYvfkOwydiftMfcBD/IWpA3Pb4fYC1tvYO3RJOqHr7PM+ZkyVaa7W1YXO8ul6/HOSQG/k/AfpdiMU5e7/c6oZ/cuDPyB3p3f0oNB13ozFEEr4Ffxrwbx4klTL4xDZIsY7HxgAEzfHkUcDsVBlhwroL+yfJhfYDbVIxlz1zhj4J4M7735FnqP2apW9JkmdJbRLyREXKfAEyHiiUPKDjKvxnCgWlk+l4f2D52eOMxbX6O0hjz5Vz17hNBQezhhv3BOgemjicR8QGBGQ261U0g7lLIadsUAp73g5MFuYQ0ZgS1DHeIoDS+6JFJIHvQr8XkXsr92DnECmpB02q+Qjx0X1vX9Rat+6vGKiyknQLnJhNB6Exk8YHAgVCPBCxGWkjGuNQvOW3NBdf1CVMry1+B9erm1Flx3SDwK20VZE2kEeWbHz73rQqK0NFlECyImU5za46Xq6hOwGzpxfLogfsCbA/cubHeb4C1TA/ANUxC1FbQeGOEdjQizSBAmPmNg8Z13XkdZs8jsTzuFwulv4O/VVTMq3Ki1VbL7Ef8w==
-X-Forefront-Antispam-Report:
-	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(42112799006)(82310400026)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261022075727099003)(261009223027099003)(261009223327099003)(261009220027099003)(261009221227099003)(261009221727099003)(18002099003)(22082099003)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	Fwm3w9WgZxZNfkyFmQYmVzfAZ6d3qbuV4tJkx8pN61Fa9yk2sjQocUURQgQx5u7U+k9Jbec/97mTApVRscIdyTBtMLWQhvqOEVnd6TxZejedbkHQKsj7L2Lpc3ygQFgf67R+6WFiYwS9vIoiKETwQSmaX8fIPxms9dneGZ8zVIa1ALDyw892Vpn/4xEf43QGWrRiOHyEq920ub3SyBstvuO+22+YlhQEWMS072YjoDyExehNBaoDHXMJatNxayetPe3cvZTqYGdHOc5hk7R0pdu7IukyfKa5yazGdHABhs6hjRVtusHnss9Jhv2rUhxQHGwWtynQBLnhvdWCBMmrfrjrgH84EQ/ZRz3VaTbb1KfwgUW1jBQhyEbrzYK0rVmYA1rwcRpzglaAo6qhlvhaKfyRGAMbwDC6xD6NIXZjdk7MuSlI7kJPZaZVo18rQ6DE
-X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 02:25:14.8711
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d0805308-3428-421b-dc0a-08df4e892b43
-X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SG2PEPF000B66CC.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR06MB6376
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 1/2] dt-bindings: phy: Add CIX Sky1 USB3 PHY
+To: Hongliang Yang <hongliang.yang@cixtech.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Gary Yang <Gary.Yang@cixtech.com>, Fugang Duan <fugang.duan@cixtech.com>,
+ linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ cix-kernel-upstream@cixtech.com
+References: <20261117022858.2210212-1-hongliang.yang@cixtech.com>
+ <20261117022858.2210212-2-hongliang.yang@cixtech.com>
+ <20261121-friendly-slim-jackal-fecccb@quoll>
+ <20261122033600.25806-1-hongliang.yang@cixtech.com>
+ <20261122034004.27137-1-hongliang.yang@cixtech.com>
+ <20261130013215.2967912-1-hongliang.yang@cixtech.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261130013215.2967912-1-hongliang.yang@cixtech.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Add the platform driver that maps the Sky1 RCSU video adapter registers
-and programs the pixel format and pixel-per-clock mode for the
-Trilinear DisplayPort transmitter.
+On 30/11/2026 02:32, Hongliang Yang wrote:
+> The v9 series is out:
+> 
+> https://lore.kernel.org/all/20261130013200.2967788-1-hongliang.yang@cixtech.com/
+> 
+> The binding is unchanged. The reason it stays a single provider: it is one
+> instance of the PHY IP with two lanes. Both lanes share the register
+> block, the APB clock, the reference clock and the reset pair, and the
+> driver programs them in one sequence. The per-lane registers are the two
+> PMAs inside that instance; the SoC has no per-lane clock, reset or power
+> control.
 
-The DP protocol, link training and the DRM bridge live in the shared
-Trilinear bridge driver. This glue only fills in the SoC-specific parts
-through dptx_plat_data, declared in include/drm/bridge/trilinear_dp.h.
+What is the point of such message if you ignore the review?
 
-The remove callback tears the transmitter down before the device is
-deleted.
-
-Signed-off-by: Luo Liu <Luo.Liu@cixtech.com>
----
- MAINTAINERS                         |   1 +
- drivers/gpu/drm/Kconfig             |   1 +
- drivers/gpu/drm/Makefile            |   1 +
- drivers/gpu/drm/cix/Kconfig         |   3 +
- drivers/gpu/drm/cix/Makefile        |   3 +
- drivers/gpu/drm/cix/dptx/Kconfig    |  15 +++
- drivers/gpu/drm/cix/dptx/Makefile   |   4 +
- drivers/gpu/drm/cix/dptx/cix_dptx.c | 179 ++++++++++++++++++++++++++++
- 8 files changed, 207 insertions(+)
- create mode 100644 drivers/gpu/drm/cix/Kconfig
- create mode 100644 drivers/gpu/drm/cix/Makefile
- create mode 100644 drivers/gpu/drm/cix/dptx/Kconfig
- create mode 100644 drivers/gpu/drm/cix/dptx/Makefile
- create mode 100644 drivers/gpu/drm/cix/dptx/cix_dptx.c
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 6ebb17dd18e9..70f33f232b5b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -6530,6 +6530,7 @@ L:	dri-devel@lists.freedesktop.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/display/cix,sky1-dp.yaml
- F:	drivers/gpu/drm/bridge/trilinear/
-+F:	drivers/gpu/drm/cix/dptx/
- F:	include/drm/bridge/trilinear_dp.h
- 
- CLANG CONTEXT ANALYSIS
-diff --git a/drivers/gpu/drm/Kconfig b/drivers/gpu/drm/Kconfig
-index 61111d50b1c6..a1808db8b9c8 100644
---- a/drivers/gpu/drm/Kconfig
-+++ b/drivers/gpu/drm/Kconfig
-@@ -311,6 +311,7 @@ source "drivers/gpu/drm/aspeed/Kconfig"
- source "drivers/gpu/drm/ast/Kconfig"
- source "drivers/gpu/drm/atmel-hlcdc/Kconfig"
- source "drivers/gpu/drm/bridge/Kconfig"
-+source "drivers/gpu/drm/cix/Kconfig"
- source "drivers/gpu/drm/etnaviv/Kconfig"
- source "drivers/gpu/drm/exynos/Kconfig"
- source "drivers/gpu/drm/fsl-dcu/Kconfig"
-diff --git a/drivers/gpu/drm/Makefile b/drivers/gpu/drm/Makefile
-index 2c6bc093a923..6ed7456bb993 100644
---- a/drivers/gpu/drm/Makefile
-+++ b/drivers/gpu/drm/Makefile
-@@ -169,6 +169,7 @@ obj-y			+= tests/
- obj-$(CONFIG_DRM_MIPI_DBI) += drm_mipi_dbi.o
- obj-$(CONFIG_DRM_MIPI_DSI) += drm_mipi_dsi.o
- obj-y			+= arm/
-+obj-y			+= cix/
- obj-y			+= clients/
- obj-y			+= display/
- obj-$(CONFIG_DRM_TTM)	+= ttm/
-diff --git a/drivers/gpu/drm/cix/Kconfig b/drivers/gpu/drm/cix/Kconfig
-new file mode 100644
-index 000000000000..6cbaa5bf9fe9
---- /dev/null
-+++ b/drivers/gpu/drm/cix/Kconfig
-@@ -0,0 +1,3 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+source "drivers/gpu/drm/cix/dptx/Kconfig"
-diff --git a/drivers/gpu/drm/cix/Makefile b/drivers/gpu/drm/cix/Makefile
-new file mode 100644
-index 000000000000..2cc5cba67848
---- /dev/null
-+++ b/drivers/gpu/drm/cix/Makefile
-@@ -0,0 +1,3 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+obj-$(CONFIG_DRM_CIX_DP) += dptx/
-diff --git a/drivers/gpu/drm/cix/dptx/Kconfig b/drivers/gpu/drm/cix/dptx/Kconfig
-new file mode 100644
-index 000000000000..f5d3afe5699f
---- /dev/null
-+++ b/drivers/gpu/drm/cix/dptx/Kconfig
-@@ -0,0 +1,15 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+config DRM_CIX_DP
-+	tristate "Cix Sky1 DisplayPort platform glue"
-+	depends on ARCH_CIX || COMPILE_TEST
-+	depends on COMMON_CLK && DRM && OF
-+	depends on GENERIC_PHY
-+	select DRM_TRILINEAR_DPTX
-+	help
-+	  Platform glue for the Cix Sky1 DisplayPort output. It maps the
-+	  SoC video adapter registers and binds the shared Trilinear DPTX
-+	  bridge driver.
-+
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called cix-dptx.
-diff --git a/drivers/gpu/drm/cix/dptx/Makefile b/drivers/gpu/drm/cix/dptx/Makefile
-new file mode 100644
-index 000000000000..64226bbd7c49
---- /dev/null
-+++ b/drivers/gpu/drm/cix/dptx/Makefile
-@@ -0,0 +1,4 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+cix-dptx-y := cix_dptx.o
-+obj-$(CONFIG_DRM_CIX_DP) += cix-dptx.o
-diff --git a/drivers/gpu/drm/cix/dptx/cix_dptx.c b/drivers/gpu/drm/cix/dptx/cix_dptx.c
-new file mode 100644
-index 000000000000..a4e028181383
---- /dev/null
-+++ b/drivers/gpu/drm/cix/dptx/cix_dptx.c
-@@ -0,0 +1,179 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * CIX Sky1 DisplayPort platform glue
-+ *
-+ * Copyright 2026 Cix Technology Group Co., Ltd.
-+ */
-+
-+#include <linux/bits.h>
-+#include <linux/io.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+
-+#include <drm/bridge/trilinear_dp.h>
-+
-+#define CFG_ADAPTER_VIDEO0_OFFSET 0x300
-+#define CFG_ADAPTER_VIDEO1_OFFSET 0x304
-+#define CFG_ADAPTER_VIDEO_OFFSET_DP2 0x320
-+
-+struct cix_dp_adapter_fmt {
-+	int offset;
-+	u32 shift;
-+};
-+
-+struct cix_dptx {
-+	void __iomem *rcsu;
-+};
-+
-+static const struct cix_dp_adapter_fmt usbc_adapter_fmt[] = {
-+	{ CFG_ADAPTER_VIDEO0_OFFSET, 30 },
-+	{ CFG_ADAPTER_VIDEO1_OFFSET, 19 },
-+};
-+
-+static const struct cix_dp_adapter_fmt dp2_adapter_fmt[] = {
-+	{ CFG_ADAPTER_VIDEO_OFFSET_DP2, 17 },
-+	{ CFG_ADAPTER_VIDEO_OFFSET_DP2, 20 },
-+};
-+
-+static void cix_dp_adapter_fmt_set(void __iomem *rcsu,
-+				   const struct cix_dp_adapter_fmt *adapter,
-+				   enum dp_pixelformat format, bool ppc2)
-+{
-+	u32 fmt_mask;
-+	u32 ppc_bit;
-+	u32 value;
-+
-+	/* The PPC control bit sits directly below the pixel format field. */
-+	fmt_mask = GENMASK(adapter->shift + 1, adapter->shift);
-+	ppc_bit = BIT(adapter->shift - 1);
-+
-+	value = readl(rcsu + adapter->offset);
-+
-+	value &= ~fmt_mask;
-+	if (format == DP_PIXELFORMAT_YUV422)
-+		value |= 2U << adapter->shift;
-+	else if (format == DP_PIXELFORMAT_YUV420)
-+		value |= 3U << adapter->shift;
-+
-+	if (ppc2)
-+		value |= ppc_bit;
-+	else
-+		value &= ~ppc_bit;
-+
-+	writel(value, rcsu + adapter->offset);
-+}
-+
-+static void cix_dp_usbc_adapter_config(void *data, unsigned int pipe_id,
-+				       enum dp_pixelformat format, bool ppc2)
-+{
-+	struct cix_dptx *priv = data;
-+
-+	if (pipe_id >= ARRAY_SIZE(usbc_adapter_fmt))
-+		return;
-+
-+	cix_dp_adapter_fmt_set(priv->rcsu, &usbc_adapter_fmt[pipe_id], format,
-+			       ppc2);
-+}
-+
-+static void cix_dp_native_adapter_config(void *data, unsigned int pipe_id,
-+					 enum dp_pixelformat format, bool ppc2)
-+{
-+	struct cix_dptx *priv = data;
-+
-+	if (pipe_id >= ARRAY_SIZE(dp2_adapter_fmt))
-+		return;
-+
-+	cix_dp_adapter_fmt_set(priv->rcsu, &dp2_adapter_fmt[pipe_id], format,
-+			       ppc2);
-+}
-+
-+static int cix_dptx_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	const struct dptx_plat_data *soc_data;
-+	struct cix_dptx *priv;
-+	struct dptx_dev *dp;
-+	void __iomem *rcsu;
-+
-+	soc_data = of_device_get_match_data(dev);
-+	if (!soc_data)
-+		return -ENODEV;
-+
-+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	rcsu = devm_platform_ioremap_resource_byname(pdev, "rcsu");
-+	if (IS_ERR(rcsu))
-+		return dev_err_probe(dev, PTR_ERR(rcsu),
-+				     "failed to map rcsu registers\n");
-+
-+	priv->rcsu = rcsu;
-+
-+	dp = trilinear_dptx_probe(dev, soc_data, priv);
-+	if (IS_ERR(dp))
-+		return PTR_ERR(dp);
-+
-+	return 0;
-+}
-+
-+static void cix_dptx_remove(struct platform_device *pdev)
-+{
-+	trilinear_dptx_remove(platform_get_drvdata(pdev));
-+}
-+
-+static int cix_dptx_pm_suspend(struct device *dev)
-+{
-+	return trilinear_dptx_suspend(dev_get_drvdata(dev));
-+}
-+
-+static int cix_dptx_pm_resume(struct device *dev)
-+{
-+	return trilinear_dptx_resume(dev_get_drvdata(dev));
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(cix_dptx_pm_ops, cix_dptx_pm_suspend,
-+				cix_dptx_pm_resume);
-+
-+static void cix_dptx_shutdown(struct platform_device *pdev)
-+{
-+	trilinear_dptx_shutdown(platform_get_drvdata(pdev));
-+}
-+
-+static const struct dptx_plat_data sky1_usbdp_data = {
-+	.adapter_config = cix_dp_usbc_adapter_config,
-+	.oob_hpd = true,
-+	.max_bw_code = DP_LINK_BW_5_4,
-+};
-+
-+static const struct dptx_plat_data sky1_dp_data = {
-+	.adapter_config = cix_dp_native_adapter_config,
-+	.max_bw_code = DP_LINK_BW_5_4,
-+};
-+
-+static const struct of_device_id cix_dptx_dt_ids[] = {
-+	{ .compatible = "cix,sky1-usbdp", .data = &sky1_usbdp_data },
-+	{ .compatible = "cix,sky1-dp", .data = &sky1_dp_data },
-+	{ /* sentinel */ },
-+};
-+MODULE_DEVICE_TABLE(of, cix_dptx_dt_ids);
-+
-+static struct platform_driver cix_dp_driver = {
-+	.probe = cix_dptx_probe,
-+	.remove = cix_dptx_remove,
-+	.shutdown = cix_dptx_shutdown,
-+	.driver = {
-+		.name = "cix-dptx",
-+		.of_match_table = cix_dptx_dt_ids,
-+		.pm = pm_sleep_ptr(&cix_dptx_pm_ops),
-+	},
-+};
-+
-+module_platform_driver(cix_dp_driver);
-+
-+MODULE_AUTHOR("Luo Liu <Luo.Liu@cixtech.com>");
-+MODULE_AUTHOR("Wuyi Shen <wuyi.shen@cixtech.com>");
-+MODULE_DESCRIPTION("Cix Sky1 DisplayPort platform glue");
-+MODULE_LICENSE("GPL");
--- 
-2.25.1
-
+Best regards,
+Krzysztof
