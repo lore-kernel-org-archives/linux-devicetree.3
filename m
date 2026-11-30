@@ -1,55 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796002011;
-	b=qSqRYtQuB/7k9mOIUw2mlceeRgsDejjDAKC9NN6GiyjE8bqS2a2vsiM6O+habi8MmPxg
-	 uScL987aW5ZTgdXgYpIwTSNX2YhdymFQlqWFXCKrK2YZROwLp5peOYMHnjQtfpbGJtxQj
-	 rwAZSTBmaI3B1sUPuUubjYQ6ojg9HGDHJqxfD7wX5WOfs/Qx8qhhIR+A5LcNMaV3O2EF+
-	 ZjsN26xzvFamxGf7sTTMOvL9Hv4gd63BYXrJ0vLXU9I2T6fdNz2fNs3NHx/ZeM17eHn1D
-	 DE3omyqenIBK/cjLt6Sy+9ctNVAcGGmrX21+i4CuArES5F8yf5vxS4LXSEZLbznCsXw==
+	t=1796002214;
+	b=eTLSEYLAW8dqJyKy88K/yO6/3kSSE6FCGTSKgZcseePykgtQY2lA+ThyjV9W5iNiGKId
+	 Cg8kSwc3JS5w0uw7k5r0PpiJEdd/AF3lqM4q2mNS07q6PIymBNCT9fBk1z8pnlxQfLcPF
+	 T1ULJvMxAZHtKtHDFX8yq08Z04OoXtRvW6F/XP+3h/V86CX6fZ3wjRNdP1bRVD2KyxD3z
+	 cUcPJ/glbD3HARJAiz/TrXItFLgPIt1St3/1nC4dr2UcqKCaoMHJCKT7byepne5bHwu/4
+	 cvozvxH6GDeGKRa/IT9GWgmpRwQSDOQ0y0NeB4bQquvXStogzqee65Foix7ZINH+yow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796002011;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nu0JjaMUNddHT8QpzlNxBu7dAinaiWuk8AB2sKp6zLA=;
-	b=uyWd37o46NMzNgS1UKy7DoE39b+OHxylzWBYID3f17170ltR/+VQbxvELwbG8D9NAW+h
-	 SymjeL0RVEsXQjtTkNICISCDRux6KcZyS4arWZBrwMHLhQKuz62j9+KZeU55sTFe8g/2H
-	 0voksfRYzWq/4SHRTQMsTUTMR5sLNH4/TEz/7x42UKwfZQt3pBe2r+J+wVmICizTUZoR8
-	 LoGYI8KGSjE9xtIfyExyqt0lG7M2A/xEVBv7NTPnYh753+pRai8vF3bszqaJWVPwiMtdl
-	 WffEayVtwCopmGG6p7MSjN+6n46ONa7oHrUdTR2PpBPV+n2580+nM6TU1oDA0jDpnng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002214;
+	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=OKPFrQvADMJM6ZmV1ixRWf2SSmK2kA+e3MUYj8Voo1M=;
+	b=utqiLd0sBpYfPp0P5GFg6fcobYgRlpW3I4vQSCVl9H+eLKAk3vZn9CPyV1lfBLqGVnnN
+	 GTzfPk5csfLGB17zKy9LEc77fkzpNB6B4AZ8pgofPOqaWa09dA3qgEjHvIPzmSy7gyOvB
+	 xrAeHktdGWHnZdNZL7QM8a5TSIitbRV3QCEHlLBHWB/reDqBtcKTBzTKCbnf7GVmMo2cd
+	 xGZw50vHFNQ+FW7srWeRKl+iFizHdaG1MbxtKkPBUqXrxIGXa1WQApg60wxVg3k4CoZPR
+	 VdIzhi8jfiKKltVuZJQ1oIYyrT9Zifui96nYtcf742c/P4U+7biKlr1gq3JTgxmpkbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPjGyXRM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=GEeNGpbS;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D99A606A31C
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 01:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E1ED606A31C;
+	Mon, 30 Nov 2026 01:30:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E1ED606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPjGyXRM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A6231F00897
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 01:26:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796002011;
-	bh=nu0JjaMUNddHT8QpzlNxBu7dAinaiWuk8AB2sKp6zLA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=hPjGyXRMtmuXcDFzUqoUi2qnNEaeg5sHmK6xh5jNullob2LyxIqsDU8Mf5Lp1Lz5T
-	 BBGTroGBfsOiaH+omYiCkAW56GXQULZ6z6tT4TR/8YvwZyjR4mdCcDyGmc14mfEkVH
-	 jdxpGs43UtWwnZDkM2+m+kFAIP8c0Obm7Xy4rGOYJZbfc1M1QH8jiXhqGVTDwnJ2t5
-	 /qX5Af8LnKrpFw26WeW3jBJBLT5/TLQQC0K9iYzLRBY7GpjVfEQ1pucNeea0C7B5Y1
-	 lhGYZd5QonU9pFAAwqHWAnWkY+eqshR3LXG/5fyjRDF+RqiQ6mJ6YNoqioPc4WxJys
-	 8O+7M66eyTiaA==
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo508071f8f.0
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 17:26:51 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGx94ONjoz0GzheX9TrkZshqadxWmxBDt9idd3w/orawhxL1YWbjWaB2IGU9ryrmzH+jcaHtWczuQwG@vger.kernel.org
-X-Gm-Message-State: APuU4Z+gjICEReSuFRO0Es9st7796V7L9rsw2kTH3R/k8ohhhVS7e71g
-	DgtRsSD2zdO/Y1vZ0h0IBMFn+L+EveMT70PvMhSLGRjuTEfHUScK9qrUYnU4xxXdP24u3L/PhKS
-	P1IJqr++alNGhmr2MEf7ViFwO6fyPsSM=
-X-Received: by 2002:a05:6000:1acc:b0:4a7:a8f:5297 with SMTP id
- ffacd0b85a97d-4aa57b91bbcmr69171071f8f.19.1796002009747; Sun, 29 Nov 2026
- 17:26:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=GEeNGpbS
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id ACC27411A9;
+	Mon, 30 Nov 2026 12:30:02 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796002202;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=OKPFrQvADMJM6ZmV1ixRWf2SSmK2kA+e3MUYj8Voo1M=;
+	b=GEeNGpbS+aVWkEdwXECNAhlQo41WkAkj6DHOrfZFp5BjUrA+oLxMWIRKZ6RZE2atBDq5vq
+	pTR8FwEfNhtO91RVff7BqlcEnWmTDq6eitHkIitJbMvUkuFufdpD0OltUh4un9peHqq0wL
+	SvJhy3qis97BJiOZpgb5rlPTAat3ZTm+ud1/SFycQTKo5FSs6ErIo4jW8WorWDsqtC0/ic
+	JN0L/P9Tb/RqWu0jq82tD/dezAlNbvmtg3XKVdzUVCgpE1ySAAdo6F3vwTo2Jt0A3FS8So
+	5yOlJTU3JX9KVzQhQNmGZlS/z5K9NCvGOyHpj8kCtsDg82Z7k5pqA6c3pcgUAQ==
+X-GPT-Reason: legitimate_transactional_technical_notice; the message
+	is a standard Linux kernel patch submission which perfectly aligns
+	with the recipient's personal/technical profile (alastair@d-silva.org);
+	it contains specific technical details including commit hashes,
+	prerequisite patch IDs, and links to kernel.org; the sender identity
+	(alastair@d-silva.org) matches the content and the From domain;
+	and there are no signs of phishing, urgency, or unsolicited marketing.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-stm32@st-md-mailman.stormreply.com,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v2 0/7] net: stmmac: dwmac-sun55i: Enable Orange Pi 4 Pro GMAC0 Ethernet
+Date: Mon, 30 Nov 2026 12:29:55 +1100
+Message-ID: <20261130013002.3513695-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,119 +90,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129-sswi-v1-0-003d9b8b9588@kernel.org> <20261129-sswi-v1-2-003d9b8b9588@kernel.org>
- <awujpqBwzap2_nF4@inochi.infowork>
-In-Reply-To: <awujpqBwzap2_nF4@inochi.infowork>
-From: Guo Ren <guoren@kernel.org>
-Date: Mon, 30 Nov 2026 09:26:37 +0800
-X-Gmail-Original-Message-ID: <CAJF2gTQLnAkxB5nGn+69ZqqphCVgnRdofa99agonKWdkVs6nRw@mail.gmail.com>
-X-Gm-Features: Aa3M54pw_DpPju80yBKh4i6c_Psld7S8kWqatkhCE7ZVNIpvlTUQeD_fRX1UT-g
-Message-ID: <CAJF2gTQLnAkxB5nGn+69ZqqphCVgnRdofa99agonKWdkVs6nRw@mail.gmail.com>
-Subject: Re: [PATCH 2/3] dt-bindings: interrupt-controller: Add
- csky,c900-aclint-sswi compatible
-To: Inochi Amaoto <inochiama@gmail.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Inochi Amaoto <inochiama@outlook.com>, Samuel Holland <samuel.holland@sifive.com>, 
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, Chen Wang <chen.wang@linux.dev>, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-csky@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 12:03=E2=80=AFPM Inochi Amaoto <inochiama@gmail.com=
-> wrote:
->
-> On Sun, Nov 29, 2026 at 03:25:21AM +0000, GUO Ren (XuanTie) wrote:
-> > Add the "csky,c900-aclint-sswi" compatible for the XuanTie C9XX SSWI
-> > device. The "thead,c900-aclint-sswi" compatible is deprecated.
-> >
-> > Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
-> > ---
-> >  .../bindings/interrupt-controller/thead,c900-aclint-sswi.yaml         =
-| 4 +++-
-> >  1 file changed, 3 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/Documentation/devicetree/bindings/interrupt-controller/the=
-ad,c900-aclint-sswi.yaml b/Documentation/devicetree/bindings/interrupt-cont=
-roller/thead,c900-aclint-sswi.yaml
-> > index 0b34ed5b4639..edaf3af49912 100644
-> > --- a/Documentation/devicetree/bindings/interrupt-controller/thead,c900=
--aclint-sswi.yaml
-> > +++ b/Documentation/devicetree/bindings/interrupt-controller/thead,c900=
--aclint-sswi.yaml
-> > @@ -18,13 +18,15 @@ description:
-> >
-> >    Following variants of the SSWI ACLINT supported, using dedicated
-> >    compatible string
-> > -  - THEAD C900
-> > +  - THEAD C900 (deprecated)
-> >    - MIPS P8700
-> > +  - C-SKY C900
-> >
-> >  properties:
-> >    compatible:
-> >      oneOf:
-> >        - enum:
-> > +          - csky,c900-aclint-sswi
-> >            - mips,p8700-aclint-sswi
-> >            - spacemit,k3-aclint-sswi
-> >        - items:
-> >
-> > --
-> > 2.43.0
-> >
->
-> Hi Guo,
->
-> Since T-HEAD C900 is marked as deprecated, is it better to also mark the
-> compatible thead,c900-aclint-sswi as deprecated.
-Yes, I would put below in the next version:
+This series enables Gigabit Ethernet (GMAC0) on the Allwinner A733
+Xunlong Orange Pi 4 Pro board on top of linux-next/master and BayLibre's
+A733 GMAC210 series.
 
---- a/Documentation/devicetree/bindings/interrupt-controller/thead,c900-acl=
-int-sswi.yaml
-+++ b/Documentation/devicetree/bindings/interrupt-controller/thead,c900-acl=
-int-sswi.yaml
-@@ -18,8 +18,9 @@ description:
+The goal is working 1000BASE-T RGMII Ethernet with mainline drivers and
+bindings. Tested on the Orange Pi 4 Pro with a YT8531 PHY (DHCP, ping,
+and iperf3 at 1Gbps/Full).
 
-   Following variants of the SSWI ACLINT supported, using dedicated
-   compatible string
--  - THEAD C900
-+  - THEAD C900 (deprecated)
-   - MIPS P8700
-+  - C-SKY C900
+Depends-on:
+1. "pinctrl: sunxi: use automatic voltage detection on A733" (v4)
+   https://lore.kernel.org/r/20261125-a733-pinctrl-v4@gmail.com
+2. "pinctrl: sunxi: number the IRQ banks from the first one that has IRQs" (v3)
+   https://lore.kernel.org/r/20261124215048.42074-1-pmazzini@gmail.com
+3. "arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support"
+   https://lore.kernel.org/r/20261125124407.4098345-1-alastair@d-silva.org
+4. "net: stmmac: Add support for Allwinner A733 GMAC210" (v3)
+   https://lore.kernel.org/r/20260923-allwinner-a733-gmac-support-v3-0-15735155a789@baylibre.com
 
- properties:
-   compatible:
-@@ -27,10 +28,15 @@ properties:
-       - enum:
-           - mips,p8700-aclint-sswi
-           - spacemit,k3-aclint-sswi
-+      - items:
-+          - enum:
-+              - sophgo,sg2044-aclint-sswi
-+          - const: csky,c900-aclint-sswi
-       - items:
-           - enum:
-               - sophgo,sg2044-aclint-sswi
-           - const: thead,c900-aclint-sswi
-+        deprecated: true
-       - items:
-           - enum:
-               - anlogic,dr1v90-aclint-sswi
-@@ -82,7 +88,7 @@ examples:
-   - |
-     //Example 1
-     interrupt-controller@94000000 {
--      compatible =3D "sophgo,sg2044-aclint-sswi", "thead,c900-aclint-sswi"=
-;
-+      compatible =3D "sophgo,sg2044-aclint-sswi", "csky,c900-aclint-sswi";
-       reg =3D <0x94000000 0x00004000>;
-       #interrupt-cells =3D <0>;
-       interrupt-controller;
+Changes in v2:
+- Rebase onto linux-next/master (20261125), the merged A733 CCU/pinctrl
+  drivers, the unmerged pinctrl/board prerequisites above, and BayLibre's
+  A733 GMAC210 v3 series, dropping duplicated patches.
+- Replace the msi-lite0 CLK_IS_CRITICAL CCU patch with explicit
+  ahb-msi-lite0 and mbus-msi-lite0 clocks in the A733 GMAC binding,
+  dwmac-sun55i.c, and sun60i-a733.dtsi.
+- Add allwinner,rgmii-clk-ext binding and dwmac-sun55i support so
+  external 125 MHz PHY TX clocking works on Orange Pi 4 Pro without
+  breaking Cubie A7A.
+- Enable RGMII RX clock inversion (SYSCON_ERXIE, BIT(4)) on A733 GMAC210
+  and downgrade RGMII_ID to RGMII_TXID (and RGMII_RXID to RGMII) so the
+  PHY only adds TX delay.
+- Switch Orange Pi 4 Pro DTS to phy-mode = "rgmii-id" with
+  allwinner,rgmii-clk-ext, add reg_swout1/reg_swout2, and drop all
+  tx/rx-internal-delay-ps overrides.
 
---=20
-Best Regards
- Guo Ren
+Alastair D'Silva (7):
+  dt-bindings: net: allwinner,sun8i-a83t-emac: Add
+    allwinner,rgmii-clk-ext
+  dt-bindings: net: allwinner,sun8i-a83t-emac: Add A733 MSI-Lite0 clocks
+  net: stmmac: dwmac-sun55i: Support external RGMII TX clock
+  net: stmmac: dwmac-sun55i: Invert RGMII RX clock on A733 GMAC210
+  net: stmmac: dwmac-sun55i: Enable optional MSI-Lite0 clocks on A733
+  arm64: dts: allwinner: sun60i-a733: Add GMAC0 node
+  arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable GMAC0
+    Ethernet
+
+ .../net/allwinner,sun8i-a83t-emac.yaml        | 12 ++++-
+ .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 37 ++++++++++++++++
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 44 +++++++++++++++++++
+ .../ethernet/stmicro/stmmac/dwmac-sun55i.c    | 32 +++++++++++++-
+ 4 files changed, 122 insertions(+), 3 deletions(-)
+
+
+base-commit: 9437046953b2fb3bf55b36582450ea0267df82a7
+prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
+prerequisite-patch-id: 85db03df3394cdcb2780a0da122a74b2c1fe220d
+prerequisite-patch-id: a3e883da50bf03e8f522444def66fec7f996ffbe
+prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
+prerequisite-patch-id: ef2f0344452092edb2221b93c44a3e82cb896a2d
+prerequisite-patch-id: c598480f753e36b7f6230129b864c559b9f185d5
+prerequisite-patch-id: f86b468a896a40f132adfcba885700327dff1bc5
+prerequisite-patch-id: a733e6bbf6de77dd9f260e65912894fd4d97aa78
+prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
+prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
+prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
+prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
+prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
+prerequisite-patch-id: 4555860586ef50f27bf787a23f6ba693e9c3b0d6
+prerequisite-patch-id: 0279f281cd59cf54bceee39b0fa4d0b6a7b87c48
+prerequisite-patch-id: 14424bd8324b6cae2b8c4d6840df0db626d1385f
+prerequisite-patch-id: 7b42728bc8271e5dfd57fffec47a7f5745eff357
+prerequisite-patch-id: 74f5c7d066477024a374a789b3180e841398fb07
+prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
+prerequisite-patch-id: 55e543b9854c7ae2fa86969233d05ccadd3792e9
+prerequisite-patch-id: 463b21ab2f50d9ef706fe54a55fb01270855dcb7
+prerequisite-patch-id: efb7309a2e35618925b9363c3edff3c429017245
+prerequisite-patch-id: e1c857f17ead345129f7ab2becf256c92d26db9d
+prerequisite-patch-id: 6e1b76fe66a2c780cb0a387ca34ce5256a753f24
+prerequisite-patch-id: 33c19efa1b8c4c074e68af16059964b3c1db5d11
+-- 
+2.53.0
+
