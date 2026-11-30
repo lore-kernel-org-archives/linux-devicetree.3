@@ -1,39 +1,38 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006017;
-	b=xUhqdlJ6FmySzofWwU1pOqj9JohYbE/+bznmnMQKSC/2qdlER5hihbhfUpeVrWJDMYxP
-	 X8srmvkRM5+ce2dxx4dZnpNuQ8ey+haSGEAMQoQSZNeo0qwCfQO8uHy74Z7rfxbLBHqNe
-	 CDeA8uV+8E9uzZjLtFQOq/3SB/dr/GZC/yZ9zAGpHZ3GUN9uUlxVLh0zGAaLU3H70c2kl
-	 gCF7cSckRclfelk5N2rTPoZ+GXMit4ZGGFkwgsUPXcJGTOLY6zjIYUbDZfPaiGnb8FI9W
-	 LMPuHoD3QHwACeKPmkdfsdEIiDml9Co6pMiraApybDLtaQbN+Stnzs40ezFBUX6wlGQ==
+	t=1796006018;
+	b=PUlMjhy74gjYhWnsGYR5Jw7AhPZKwle1iTFFJScDbadHFS6Dnw2egs0P+/0tPwCKMFUW
+	 evF8MLIpf2QnTVS1Wtp/aM5ja5dNQ6nZfg5nxlPmxO7GxTVJ9bITzIc0H67ENqQPadji5
+	 s4LNG8U5eFfQcard9/5soMTeDfxtU/V9vBXoVlaDO83PPagaBuGCHMZ5CG5C+HX9Ndmw6
+	 UUVdCyaB4R6YTocxO13XAxnz6EhIsZYfL4UeQ087Rg+zQDqvRbSQ4J4pps8RwofBK0AXu
+	 WCH5I9O/vR/5sqvKax9kw6+hq/7vTaHBpgRy01hmarrLekxfSX3tEwpuTw1jHlzuFZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006018;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=uT+45IGJCPVOKOmXl5oze32QA7YM2YurhBs2R5ydHZk=;
-	b=j739xeWPrgCLnqFxRBuRH6hwO/EHeKW2rcV62y4U8UIzKziQVDdhTq+vuoNqzCJs83VZ
-	 ulziXYrmQGBu8QDattHgoTTsW/wH3w8zoKZTyUNg0NHaG+3njC681dj/bM1QJ0T/xsESn
-	 xLsu4eq/muj4T+NTkPuGJWaAYTvOHm/NNTCqkmC2vKP2fDVcbgR8xUrDu07jx5vBLfPSF
-	 2DKElfyCjrJpOZuNk0SCHVp0MdsDkGm6Ug5s6SjI5MR8OKPbMRDuUfPwemjWPPaEERgVb
-	 +q7nORp+FnWHaLbvZmfKqCMCqGbppNXPv/W2Fae9pHgLQmle5t3Alucqg3DY4T2tVjw==
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=OaFy7nB9YYfCMwviJLy54YQvqAbO52I/N6EVtQpPPWw=;
+	b=MFDfxwqth2AJIdRTyAxP5Hc92iBsUYWck/PYP0p1mE0eMy2IW33TI8SHL+EjJiSJxb2+
+	 aEjRL702++FFCDQnGhx4Os9jRjVDUYGQpLiM4phicUJW47FVbrjRoALJZV65vK1kSbryg
+	 f9xvgE1L+75XpWwhWdquYJ28LpMWuTaRHX8yibiTBdMS7KGWR/8QkqEOymTpRk42OZn7A
+	 IhSTQWxRBkCQbD4CG/dEwXaAm0tfZL4UjLo5T1H6Btr2zGSLmeoxZ6XhhMMD5esbbpyZl
+	 LreJP0l9J078NmOdDAoU2y/LumA7GqvWogwEtmrBBMy47S4QX9ZnU884gOwjAA/lt4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=loongson.cn;
 	spf=pass smtp.mailfrom=loongson.cn;
 	arc=none smtp.remote-ip=114.242.206.163
 Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2EBA2606A33C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2ECA8606A33E;
 	Mon, 30 Nov 2026 02:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EBA2606A33C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ECA8606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
 Received: from loongson.cn (unknown [223.64.69.66])
-	by gateway (Coremail) with SMTP id _____8AxXdB54AxrOCEkAA--.8515S3;
-	Mon, 30 Nov 2026 10:33:29 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____8AxZ7V34AxrLSEkAA--.8391S3;
+	Mon, 30 Nov 2026 10:33:27 +0800 (CST)
 Received: from kernelserver (unknown [223.64.69.66])
-	by front1 (Coremail) with SMTP id qMiowJBx5cxz4AxrOSk4AA--.18519S4;
-	Mon, 30 Nov 2026 10:33:28 +0800 (CST)
+	by front1 (Coremail) with SMTP id qMiowJBx5cxz4AxrOSk4AA--.18519S2;
+	Mon, 30 Nov 2026 10:33:24 +0800 (CST)
 From: Binbin Zhou <zhoubinbin@loongson.cn>
 To: Binbin Zhou <zhoubb.aaron@gmail.com>,
 	Huacai Chen <chenhuacai@loongson.cn>,
@@ -48,14 +47,11 @@ Cc: Huacai Chen <chenhuacai@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-spi@vger.kernel.org,
 	Bingxiong Li <libingxiong@loongson.cn>,
-	Binbin Zhou <zhoubinbin@loongson.cn>,
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: [PATCH v2 2/5] spi: dt-bindings: loongson,ls2k-spi: Document loongson,ls2k0300-spi-io compatible
-Date: Mon, 30 Nov 2026 10:33:01 +0800
-Message-ID: <4dadaf1d589133b578719c245a8cf7803f0718ca.1796005812.git.zhoubinbin@loongson.cn>
+	Binbin Zhou <zhoubinbin@loongson.cn>
+Subject: [PATCH v2 0/5] spi: loongson: SPI-IO driver for Loongson-2K0300
+Date: Mon, 30 Nov 2026 10:32:59 +0800
+Message-ID: <cover.1796005812.git.zhoubinbin@loongson.cn>
 X-Mailer: git-send-email 2.52.0
-In-Reply-To: <cover.1796005812.git.zhoubinbin@loongson.cn>
-References: <cover.1796005812.git.zhoubinbin@loongson.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,110 +61,94 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJBx5cxz4AxrOSk4AA--.18519S4
-X-CM-SenderInfo: p2kr3uplqex0o6or00hjvr0hdfq/1tbiAQEHCGsM2X0AbwAAsj
-X-Coremail-Antispam: 1Uk129KBj93XoW7ZFWUZr15JF1rGr13Gw4fCrX_yoW8ZFW3pF
-	ZxCr1fGrW8tF17Cws8ta48A3WfZr95A3ZrGF92yF47Ka9YgayUXw43KF1qva1fGF4DXFy5
-	ZF4kKFW5Ga47urcCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
+X-CM-TRANSID:qMiowJBx5cxz4AxrOSk4AA--.18519S2
+X-CM-SenderInfo: p2kr3uplqex0o6or00hjvr0hdfq/1tbiAgEHCGsLmAAJRAACs7
+X-Coremail-Antispam: 1Uk129KBj93XoW7uFykAr1DJryrWFy8Kw1fZrc_yoW5JrWrpa
+	y5W39akr4ktFyayrsxAa409Fy5Z34fCrnrGay2yw1xXFZ8Ga4UXryUt3Z0van7CF1xXa4j
+	vFykCF4UWay5WrXCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
 	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUBYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1a6r1DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0xBIdaVrnRJUUUkjb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
 	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
-	Gr0_Gr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYI
-	kI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWr
-	XwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI4
-	8JMxkF7I0En4kS14v26r126r1DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
-	6r4UMxCIbckI1I0E14v26r1Y6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwV
-	AFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv2
-	0xvE14v26r4j6ryUMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4
-	v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AK
-	xVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU1mii3UUUUU==
+	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
+	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AK
+	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2Ij64
+	vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8G
+	jcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2I
+	x0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK
+	8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I
+	0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07URa0PUUUUU=
 
-Loongson-2K0300 integrates a new SPI-IO controller with enhanced
-registers and extended capabilities (interrupt, DMA, larger FIFO, etc.)
-which is distinct from the legacy SPI flash controller.
+Hi all:
 
-Define the new compatible `loongson,ls2k0300-spi-io` and require the
-associated DMA and interrupt properties for this variant.
+This series adds a new SPI controller driver for the Loongson-2K0300
+SPI-IO blocks (SPI2 / SPI3). On the Loongson-2K0300 these blocks reside
+in the chip IO address space (0x1610,c000 – 0x1610,ffff) and only
+support IO-space access; a separate QSPI controller handles the main
+SPI pins on the same SoC, so this driver uses the dedicated
+compatible "loongson,ls2k0300-spi-io".
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: Binbin Zhou <zhoubinbin@loongson.cn>
----
- .../bindings/spi/loongson,ls2k-spi.yaml       | 41 +++++++++++++++++++
- 1 file changed, 41 insertions(+)
+Test results
+  SPI NOR flash on SPI2, spi-max-frequency = 28000000:
+  DMA:
+    read:  ~3.1 MB/s
+    write: ~401 kB/s
+  Intterupt:
+    read:  ~750 KB/s
+    write: ~300 kB/s
 
-diff --git a/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml b/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
-index 8a36dbece788..b113d10c5bd9 100644
---- a/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
-+++ b/Documentation/devicetree/bindings/spi/loongson,ls2k-spi.yaml
-@@ -16,6 +16,7 @@ properties:
-   compatible:
-     oneOf:
-       - enum:
-+          - loongson,ls2k0300-spi-io
-           - loongson,ls2k1000-spi
-       - items:
-           - enum:
-@@ -32,6 +33,14 @@ properties:
-   interrupts:
-     maxItems: 1
- 
-+  dmas:
-+    maxItems: 2
-+
-+  dma-names:
-+    items:
-+      - const: tx
-+      - const: rx
-+
- required:
-   - compatible
-   - reg
-@@ -39,6 +48,23 @@ required:
- 
- unevaluatedProperties: false
- 
-+if:
-+  properties:
-+    compatible:
-+      contains:
-+        const: loongson,ls2k0300-spi-io
-+
-+then:
-+  required:
-+    - dmas
-+    - dma-names
-+    - interrupts
-+
-+else:
-+  properties:
-+    dmas: false
-+    dma-names: false
-+
- examples:
-   - |
-     spi0: spi@1fff0220{
-@@ -48,3 +74,18 @@ examples:
-         #address-cells = <1>;
-         #size-cells = <0>;
-     };
-+
-+  - |
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+    #include <dt-bindings/clock/loongson,ls2k-clk.h>
-+
-+    spi@1610c000 {
-+        compatible = "loongson,ls2k0300-spi-io";
-+        reg = <0x1610c000 0x2000>;
-+        clocks = <&clk LS2K0300_CLK_DEV_GATE>;
-+        interrupt-parent = <&liointc0>;
-+        interrupts = <6 IRQ_TYPE_LEVEL_HIGH>;
-+        dmas = <&dma_router 14 1 0x8e>,
-+               <&dma_router 14 0 0x8e>;
-+        dma-names = "tx", "rx";
-+    };
+Thanks.
+Binbin
+
+========
+V2:
+Issues from sashiko.
+
+Patch (2/5):
+  - Add Acked-by tag from Conor, thanks.
+Patch (3/5):
+  - Drop SPI_3WIRE support;
+  - Add optimize_message()/prepare_message()/unprepare_message() callbacks;
+  - Split transfer_one() into setup_transfer()/transfer_one_irq()/
+    transfer_one_dma(), and share the idle restore via reset_state()
+    between handle_err() and unprepare_message().
+  - Enable the OVR/UDR/CRC/MODF interrupts (new IER_ERR_MASK); in the IRQ
+    handler clear the W1C status first and ignore errors while idle.
+  - Use DIV64_U64_ROUND_UP() for the timeout math (fixes 32-bit builds) and
+    derive max/min_speed_hz from the CFG2_BRINT limits.
+  - Request the IRQ without IRQF_SHARED, use a fixed "loongson-spi-io" name,
+    and initialize the controller before requesting the IRQ.
+Patch (4/5):
+  - Tighten can_dma(): require both tx_buf and rx_buf, non-zero length,
+    4-byte aligned length and buffers.
+  - Return PTR_ERR()/-ENOMEM on dmaengine_prep_slave_sg() failure instead of a
+    fixed -EINVAL, so the fallback to interrupt mode is taken correctly.
+
+Link to V1:
+https://lore.kernel.org/all/cover.1795425389.git.zhoubinbin@loongson.cn/
+
+Binbin Zhou (5):
+  spi: dt-bindings: loongson,ls2k-spi: Document loongson,ls2k0300-spi
+    compatible
+  spi: dt-bindings: loongson,ls2k-spi: Document loongson,ls2k0300-spi-io
+    compatible
+  spi: loongson: Add spi-io interrupt-driven driver
+  spi: loongson: Add DMA support to SPI-IO driver
+  MAINTAINERS: Add myself as Loongson SPI maintainer
+
+ .../bindings/spi/loongson,ls2k-spi.yaml       |   45 +
+ MAINTAINERS                                   |    2 +
+ drivers/spi/Kconfig                           |   16 +
+ drivers/spi/Makefile                          |    1 +
+ drivers/spi/spi-loongson-io.c                 | 1206 +++++++++++++++++
+ 5 files changed, 1270 insertions(+)
+ create mode 100644 drivers/spi/spi-loongson-io.c
+
+
+base-commit: 543bc7b4337302ae75119059bdeff6df8eb34b56
 -- 
 2.52.0
 
