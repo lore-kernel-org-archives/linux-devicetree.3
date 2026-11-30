@@ -1,61 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047952;
-	b=ND5b+s+akvzkuagTPH2eelapCB0RRD7SdWDKrnXtcAIDaLBQeSTCUQY2+RaANOkZiB8r
-	 1jnmnl4RVzOjOJUKl1JFIRgJf0XNNS/b0FxaqfSZvOur40XsCxI5Jfj57EOj3g1qTNVu/
-	 wANffv7rmUFCNmwys24IFCIDG04rp2baju31HMvlpBnLYtqxwYcMtN1mLRTCCEBYWpWkj
-	 EPQU7BfgW3pYb/7SEkLhYXR5zeLwgM9Fb0aEXOh+JCZHVsMrqCtYUXsQd2vm38+hy5EPo
-	 2euGzH/TR2T2CzaCg0L/E51W2Qrxe4waHjWT1E4N03H44GJEwDAOdNX8GeNvhGMMUmA==
+	t=1796048154;
+	b=ugemDbofU6GDaIjYZilqwAeKG5w3V/JgeZBzr9zAnCM/+nAaKoYg6isnzP/d4Ih4Rg8h
+	 sQaOJg8qMzTnTvMcfR33IQ62fWhgG6lY+gjmVW/w1VocUyYWB+8e2YF44W4zNcjWPOhMV
+	 MK1uNFFC1gSCEotKxVZREhMTCUJvXB0F48DnXZpT7jWA41U8tPmn+8a2bUAzRPp4i3nSf
+	 7wos/1MISdFOzemC9AefRxpptqAHm6o0j+utWbRtF90pjn2F8H4f1NV1y9UzLi7cGV6JS
+	 si+9C3n9Ll90ADEAHArVfg+iWepSjUO87SB8QbCLKU4QrU5ArAAZAKez4teNMinReSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047952;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
-	b=QKjT/T/jpRvVUJhE25dgnUFX4XCakGYxzS7lVa3ojbh55RCyDgP/HtL6o8ECZ3QLezKA
-	 rWJk46ZWAo1/QlT5lnJ8RNzufFyIpLhmv2XaGHrZ0AE70F3v0VZ44fL/QXSEfRFcHs/a2
-	 oWf7D6N6zdOUdanUIusjT7Us0i/d09QhQi4JKjziVZ7OPNOOixOJKH0O3MaZzMMnrV04n
-	 SZtHfJ82hirBdNKpVPkimCGPenWajHSJG/rrPZk+hXL5WkhO6RHGCAQyIyq9nfgB5KDJ5
-	 UF2haMC3SYxRMoTM7clp1tGLHCuSFBU8oLA2csC5M5czAksTlrbA20kNRHUA31mptbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048154;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=rVYzl+/LISsZPr587vuQImchfEvnimWY35cYSv59sPY=;
+	b=nNUOoxWespmnIVFAI8d28jTmQA32XMxeMhkUgKfcNzELp6jHS9k6U18sN5hwMcciQC4O
+	 NzpNid5O9H63XOczAN4uv87s7T64591RfFXa5bFqW6vIH3BfQx17R3spfbmlruw+9Za4B
+	 Hvn5hnJrT6Wn/DuAOMYEcaIlDaUkFGZbraWhzhaiCUe9xvxLbW3iS2XwNivxHfFHNzNoR
+	 X1B6yJwOsD9cQXe4wJnqk99alJJhGwhCWRm2F4WTFOs5umfizGzH+5XDw/8MQp2R18fEb
+	 IZiw2Gs0QH4CcXzc0vunsaURUUTNMZuAg03hjGhl1RPPD75pw7K7fLBROxrJE6XB2Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PYhb+b5z;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B2F606A33D;
-	Mon, 30 Nov 2026 14:12:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E37C606A32D;
+	Mon, 30 Nov 2026 14:15:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E37C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234BC1F00897;
-	Mon, 30 Nov 2026 14:12:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047951;
-	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iRrX+oh4k0CfUiHRTxUSTz39qOZATr8KvisaZt3ABJlofQIlTCAsogykRqcq+xfMI
-	 dBfH73AI4b96MygBTH9L1Mnk7PcF90/+9mg57W0pP2HGOLChp8cJpgXzRpt3A63kEo
-	 OXz5VoLKb1aFlxJPlJ6efMS0CLpldDImQVDaPgKk2IyHZl39hSKs6KJwOW7ImgEiaM
-	 YUou9eo6Kt0fSv7nX9BHIidEb+ZQv5R7bZ6dRR/4/k5pBOaeck8afWEcSIPCAoYTjz
-	 SMz3EfZr+wU52rEIt+bhRSHNPyAqMucBwNIZqp430GiYowacM1P70cGFGa78SpeGil
-	 WRqtpf8Cy0MBA==
-Date: Mon, 30 Nov 2026 15:12:24 +0100
-From: Benjamin Tissoires <bentiss@kernel.org>
-To: Jiri Kosina <jikos@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Mark Brown <broonie@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jingyuan Liang <jingyliang@chromium.org>
-Cc: linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, hbarnor@chromium.org, tfiga@chromium.org, fqwqf@fqwqf.xyz, 
-	daleyo@gmail.com, Jarrett Schultz <jaschultz@microsoft.com>, 
-	Dmitry Antipov <dmanti@microsoft.com>, Angela Czubak <acz@semihalf.com>
-Subject: Re: [PATCH v7 00/11] Add spi-hid transport driver
-Message-ID: <aw2D9rP-d63n4PcK@beelink>
-References: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
- <179603667800.328104.9375209355503748002.b4-ty@b4>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PYhb+b5z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796048154; x=1827584154;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=rVYzl+/LISsZPr587vuQImchfEvnimWY35cYSv59sPY=;
+  b=PYhb+b5z2BFNGypU4YFCioHdJ65FE+ITo+/DTp1NLrGUvofGAPY0xeP+
+   fJffq+GAKCPRKC/8eh62ZlJtr3SvaE8OoapVB7hG+akBTDMIo8TYSXDng
+   tVyuJ2gAcFglxiBIH9ByiASwPzB0pYS9bYGLHBb8zbDwNiOpFzYKDCXH1
+   X0R+mmkT8p/ovcIMs1n4dxS3xU5gaJzvvZMFaugaQrksSFxxogMkcPJBA
+   vIByXWmoOggPWg/AGpXuWGhHocrF37B14bdXgq5Wv1cQC/uYC6XRUofe3
+   up7HJC+nhjGGzJf9RxgwAK8+yWAgDJ7DsRtJeegyOwe76Bero/C7pbLn1
+   Q==;
+X-CSE-ConnectionGUID: iDT16IC0QNuZuSeb6qSUmA==
+X-CSE-MsgGUID: rtuy1jbGRsiGP4Vn4iwAgA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4782109"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4782109"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:15:40 -0800
+X-CSE-ConnectionGUID: XZ36gBLFRGCLJjFThs5Rdw==
+X-CSE-MsgGUID: iWyekqZnRh6JAQLEV+dwiQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4451145"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:15:36 -0800
+Date: Mon, 30 Nov 2026 16:15:33 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Marcelo Schmitt <marcelo.schmitt@analog.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux@analog.com, jic23@kernel.org,
+	Michael.Hennerich@analog.com, nuno.sa@analog.com,
+	eblanc@baylibre.com, dlechner@baylibre.com, andy@kernel.org,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	olivier.moysan@foss.st.com, marcelo.schmitt1@gmail.com
+Subject: Re: [PATCH v2 3/5] iio: adc: adi-axi-adc: Support AXI ADA4355 IP core
+Message-ID: <aw2FBYN1I0XxsGaN@ashevche-desk.local>
+References: <cover.1795816065.git.marcelo.schmitt@analog.com>
+ <e92787fd505e967d32352db854b40e1f1985b51c.1795816065.git.marcelo.schmitt@analog.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,54 +85,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179603667800.328104.9375209355503748002.b4-ty@b4>
+In-Reply-To: <e92787fd505e967d32352db854b40e1f1985b51c.1795816065.git.marcelo.schmitt@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Nov 30 2026, Benjamin Tissoires wrote:
-> On Sat, 24 Oct 2026 00:51:34 +0000, Jingyuan Liang wrote:
-> > Add spi-hid transport driver
-> > 
-> > This series picks up the spi-hid driver work originally started by
-> > Microsoft. The patch breakdown has been modified and the implementation
-> > has been refactored to address upstream feedback and testing issues. We
-> > are submitting this as a new series while keeping the original sign-off
-> > chain to reflect the history.
-> > 
-> > [...]
+On Fri, Nov 27, 2026 at 06:52:38PM -0300, Marcelo Schmitt wrote:
+> The AXI ADA4355 IP core provides the HDL interface to ADA4355 devices. It
+> differs from the generic AXI ADC core in its register layout and requires
+> a data frame setup step in which the number of active serial lanes is
+> programmed.
 > 
-> Applied to https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git (for-7.5/spi-hid), thanks!
+> Add a separate backend operation for the AXI ADA4355 IP core and register
+> it as a new compatible of the adi-axi-adc driver.
 
-I've temporarily dropped the series from for-next. We are missing SoB
-from Jarrett in patches 1, 2, and 9.
+> Link: https://analogdevicesinc.github.io/hdl/library/axi_ada4355/index.html
 
-Cheers,
-Benjamin
+Don't put unreferred Link tags. Better to add a reference to the tag
+(in a form of Link: $URL [1]) and use [1] in the commit message.
 
-> 
-> [01/11] Documentation: Correction in HID output_report callback description.
->         https://git.kernel.org/hid/hid/c/13e66e46f131
-> [02/11] HID: Add BUS_SPI support and define HID_SPI_DEVICE macro
->         https://git.kernel.org/hid/hid/c/5650fa1193f2
-> [03/11] HID: spi-hid: add transport driver skeleton for HID over SPI bus
->         https://git.kernel.org/hid/hid/c/228adae75caa
-> [04/11] HID: spi-hid: add spi-hid driver HID layer
->         https://git.kernel.org/hid/hid/c/198270c33dc0
-> [05/11] HID: spi-hid: add HID SPI protocol implementation
->         https://git.kernel.org/hid/hid/c/bfa737d083ac
-> [06/11] HID: spi-hid: add spi_hid traces
->         https://git.kernel.org/hid/hid/c/10e0ca21496a
-> [07/11] HID: spi-hid: add ACPI support for HID over SPI
->         https://git.kernel.org/hid/hid/c/53a73eb282b9
-> [08/11] dt-bindings: input: Document hid-over-spi DT schema
->         https://git.kernel.org/hid/hid/c/373cb0928cbe
-> [09/11] HID: spi-hid: add device tree support for HID over SPI
->         https://git.kernel.org/hid/hid/c/2fd9dcb0aeb8
-> [10/11] HID: spi-hid: add power management implementation
->         https://git.kernel.org/hid/hid/c/547efcd26b57
-> [11/11] HID: spi-hid: add panel follower support
->         https://git.kernel.org/hid/hid/c/b0515d0016cb
-> 
-> Cheers,
-> -- 
-> Benjamin Tissoires <bentiss@kernel.org>
-> 
-> 
+...
+
+> +static int axi_adc_ada4355_calibration_source_set(struct iio_backend *back,
+> +						  enum iio_backend_calib_source source,
+> +						  unsigned int lane)
+> +{
+> +	struct adi_axi_adc_state *st = iio_backend_get_priv(back);
+> +	u32 val;
+> +
+> +	switch (source) {
+> +	case IIO_BACKEND_CALIB_SOURCE_NONE:
+> +		val = 0;
+> +		break;
+> +	case IIO_BACKEND_CALIB_SOURCE_FRAME:
+> +		val = ADI_AXI_ADC_LVDS_FRAME_ERROR;
+> +		break;
+> +	case IIO_BACKEND_CALIB_SOURCE_DATA_LANE:
+> +		if (BIT(lane) & ~ADI_AXI_ADC_LVDS_LANE_ERROR)
+> +			return -EINVAL;
+> +		val = BIT(lane);
+
+Why not the opposite order?
+
+		val = BIT(lane);
+		if (val & ~ADI_AXI_ADC_LVDS_LANE_ERROR)
+			return -EINVAL;
+
+since 'val' is local, it doesn't make any functional difference.
+
+> +		break;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +
+> +	return regmap_update_bits(st->regmap, ADI_AXI_ADC_REG_LVDS,
+> +				  ADI_AXI_ADC_LVDS_FRAME_ERROR |
+> +				  ADI_AXI_ADC_LVDS_LANE_ERROR, val);
+> +}
+
+...
+
+>  	{ .compatible = "adi,axi-adc-10.0.a", .data = &adc_generic },
+>  	{ .compatible = "adi,axi-ad408x", .data = &adi_axi_ad408x },
+>  	{ .compatible = "adi,axi-ad485x", .data = &adi_axi_ad485x },
+>  	{ .compatible = "adi,axi-ad7606x", .data = &adc_ad7606 },
+> +	{ .compatible = "adi,axi-ada4355", .data = &adi_axi_ada4355 },
+
+I'm a bit puzzled with the ordering here, but despite the generic record,
+the rest seems okay.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
