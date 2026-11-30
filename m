@@ -1,85 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031674;
-	b=a+5N0gls1+o73n5fO7V5bnuc6KE0FHR/SSnTwqBn7r3+9T2IcE+koe31A0se/SlwVpbw
-	 wtABs06mJHS/+XwU02eO+RX5co0PS8u6Avx7Y8HGMRldXrsT+PJ9vCrP0JWNNuX4wv7du
-	 +MXGDays20ORph3qt9ZUbAQruRmlFVwCK8+oZMGBeDWazJbi+EP1x8vHGbDjuZhmkvDND
-	 pOslR45ZVqWxP+KEVWiGoBqNzTq6L+LrTuOgGaOH4xdzuy+f5ibVsrpjsEddCmL2/S7cT
-	 LSeMQCK6QghLYa1xAbhEZJg7Y9kS1ntJcv30OJk8zj7ZhNKudGbKEPt0ZG3oKTzacSQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031674;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796031947;
+	b=zeb4/3im9IiVeb43sUeOtJTT5dGiYMTF0xmmZ8rNwmJjQedFA/vrJCKYMcuzehzBmaSz
+	 mNe7Hq4YfDaceGveY6TsOEcCCag6XWRn0OljjUTMbMmXlGtO5AYysrIVcZfV8J4oHjWlm
+	 hXNvcoVGfWqqTKeFAMTezzgK4OXUz9Upfp3DBQ4TIyuQOgtMXmyHyX0a0ixaKy9KKiz2R
+	 imR6Hm7iyUc+BATAqdQgvRle4peOtB/IHC9NYUx+McJaYV1EAdS5NISy1GD7pDsbAuwyo
+	 AEzsZKpnyH0FUxOc7Qigue+Urrhba6OmSITEUMWeex6Ri1C/6F4SZcpuOwO9yqdn/8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031947;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=Tc8GHCNrCve4IaUt/Q4oP5iCcnv7u3evJkPZlBCaDB8=;
-	b=ZO8jqVDaBDp/oSl9kS9+v1d5UFhiHw7gz4sr4adiu1QqZBUce40Zey1DgTL7GffogKUS
-	 XQIHnEQpNQaneJMSR3U2fPzP4KewdErlWk0+A0meNebcNWVNQMq2gUOot/9Ej5Z/GWv3r
-	 Iij1hmKh4k7TirU6WSVvlpO2d4N12K7WqCvOnQbF8oB08qu+3YGys7/87WH3YLu74+68m
-	 ER24IXsEXHxK3uYP9pcz8zylcCtxiT2FDZLeAu7NKLsBidWCYJddVoR3wAeqYNkhSzz4u
-	 q3eDvepwrYPQQV6d+gdcpPvJPEzFXaN9oDpi+8zejPUgYwZUg63FuIqtn8ih26Dy5Lg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=fy2EpKz7;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gc2MxCepDr4VFvWFhVoaq4EppbOfDtXnEwQbmd1F1o8=;
+	b=LByV4W0HDk9+Sivbm63W5vFnuwsofTT9a7B6VamfVSSp/lltc6XbcegfRjEP9F+OZl6m
+	 Z3HSUdbDM9saLFOjTAUgcHLGj/46B67p4pHtEz4q/2XgAGL1OKqVo+2NNJWuxn+N722M/
+	 c+7/ZhX1OaBR8UcbjjGt/tuTDD1Ji/LFdcsNsy2SfGyROA3wSkF6DA96YFN/IutrL//65
+	 Rqzf+AZ2rX256u0cR2p7Sfhaqbi/n6YkchQp+UmNFPgMm4NsbGwyU4nQwt5+LMPOMx7gP
+	 aFx4i2NTaB+wbroGPPaTw0jEQNCeoL+Q7Dn+Und/WO19H4kxJQqp/+xg6CvPTXNrXPw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zzN6xiGM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FAEE606A31C
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 09:41:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FAEE606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D409606A31C
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 09:45:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D409606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=fy2EpKz7
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso53853865e9.0
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 01:41:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zzN6xiGM
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c1c0c8d61aso7021523e87.1
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 01:45:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796031945; cv=none;
+        d=google.com; s=arc-20260327;
+        b=e8pIc3CempoY7BDxZkrm7Q6/pf2N06tLRqoWGKRkyvbHW45dbKEASAwneHQxXHCSoD
+         qgjxCrrkUit/wIXt2KeKzh3E+t9auZOyC56uzoeO31kSHFA8BsoAorvljnjV0IYTuYAy
+         7wlT+tttB3NMOL+PsJKO5b7D3IK6afzAG3OZAN3o749xbEm2ufPqkV4JxE4fNtH/B4S6
+         x7GHKIIeuQ+fWdAOgv3U9SjOo4t6vlZ1fNVIQTAioWj7zVgHFLfCPOYnbh4W2sib83dj
+         p6bqqDZqH3RFgqvyezGynJwpyxUIOeefuYVKj02nPX/Xbo61r8FWnRs48dsqh+fGmeiG
+         Uunw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=gc2MxCepDr4VFvWFhVoaq4EppbOfDtXnEwQbmd1F1o8=;
+        fh=6iGiGrbaCf9pEw/pTSv3FwfmmKLdbebx/UDOdVkVVBE=;
+        b=H0NDfNBcK7IPPen3etSbIwWxEkEPeZwcdd+IvuGaVykXwZlm47mzOqJmDWonWNYO7w
+         AshtrZCGW7ByHn9vEVteZCSst5+I8w2zh4JTf4mUv8SdvrWoawjLS6DXSLpm8kxY/Nm3
+         s6iyIR/9SmedS6gdHBuTznYDVZ8DOMZH6iOXyDcG6a941jTuX24ZczCAB8+xH2Pcywka
+         iydg69uE5SGx2QLYes5gvJGlylcJzOBA0yZmB/XBEQYTrLrI727wLhNZlqq9oDaZ9O9B
+         GSRWv1AbSd1m4M/JMrZgmQKwCBu4aP0AmHe/ly8qmcrMF95kQJpk2qPfPCOnc5Nw2NAi
+         AwnA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796031672; x=1796636472; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Tc8GHCNrCve4IaUt/Q4oP5iCcnv7u3evJkPZlBCaDB8=;
-        b=fy2EpKz79g36+VS4IbJhq3dx/6+xu1ieIbapiLaXpflPjNUwtV4u5OPZ26FPUiD1oP
-         fJhX8KzARx86Wa5WLBNoJbiMCHbz7kmMLj6rVDBUmF0r/akJN2BYiuC0Ll2FLQBZvxeT
-         M2KAo37RRrbvkzvN5mNGzJj9eEw6y91vZYPcrtWWpWRBn/HCn2bXbPas9Lgsoe1KQLeC
-         XvQysLBilT1fS6ToN2MV8eNseacgNiWSWZsFh3jaXyHhj/HhELexFQ1cFhvUWAK/MyOw
-         Ffp8gJkQpbfJl6m0YaJV10B+nLFqjhEx0D/rJ3HKeKKmJ1eRpP/UvQtUixuuvVozEW3A
-         nj4A==
+        d=gmail.com; s=20260707; t=1796031945; x=1796636745; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gc2MxCepDr4VFvWFhVoaq4EppbOfDtXnEwQbmd1F1o8=;
+        b=zzN6xiGMfvpqxP97rbV3z+uaOV44LG8FHRTpai4mjSeuw8kdl7YBRmmU4o1bdbR6Zq
+         z6KHyokvDxLYnbauUbPaXJELY6CnzbszVNRWA2BCPrVVJX/ZrVe+l/Rso3Z1wyO8+8CF
+         QsXcqJpvVRuSB/QRI0ZlPLfNGFzHTpUE/fxiTmpFG5+3pnrp/ObgzsNDKng7+UzReuky
+         5mj4ZOKkWbKS10lPj7mMwgmhOqiuIbJik8Lh8w2Y0bCZLt6lJCL7VlTDXy9styb+Y20j
+         FZT68+LdZzuefAXW7Qg197jVedukv94ffdVvh3scS9JSD121Qq4Jw/nakPKw8Im//Mr5
+         kJ3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796031672; x=1796636472;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796031945; x=1796636745;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Tc8GHCNrCve4IaUt/Q4oP5iCcnv7u3evJkPZlBCaDB8=;
-        b=SHp92LR9OefraRMO5Edno21Ed6Hr6s8XctExD5DZ5wZtWinE7NZLFUE2BvuUC9FXZl
-         eKqaXwFrqznDYAV8OPJI+tkTJglFdZTPluq9KGZzx1pIR0wkm2Y8qYUZugGgwnbqWVjc
-         0979y9PFeYMb+7o7X3TRaAtN4FdQRn0wL/RZapS2DqjY65F2qsVE55eNAVVsUgoltbOB
-         eyJrJAxQMVczbc9GSkGjikHYzzn2fLISaF5GM5eW21bBqWoPV0P1/EYz5ULMi8l79AOy
-         2qLO1SXVKQvE4VMb9nseZViBcAcaSTj6OA1KkhtialxIyY6X+OoaSJOPFg20UYeiAZhq
-         8whw==
-X-Forwarded-Encrypted: i=1; AL+hErE02CnuRLLPh2Pv6A6l+Uj31PCemMYuGx11H+dgsZ7ZySw2eLDCeRALoAlpucRUUUFeEV4mEjnjbZnv@vger.kernel.org
-X-Gm-Message-State: APuU4Z8u5uomMlH0rp26+MhUB4XX7wMZoh7KJ4qRELTMhJ2WgKPi0WV+
-	wxT9Doyfg14XbPbeS755K2xsz7FiGCXis9hpt2CAClCqqbcHHrWTQdoX9tgn8e/umck=
-X-Gm-Gg: AZFdTZcjAACv7qwO4SDIiUB18fU1U6K2HpTutspH7X0k3mXZeuhPvwjO+bIGORQW397
-	ZU8yjZZp8xpf/gwo6B59MURvRuUu2TmL8eM7TDXMLckwWCRIn+iD8QDf5fJRD/mgrng0wISPDC3
-	OwCPtDVzas+k+cvq5HxNcPEn4SvtG87rhx3k8H/Zrz5KOFu/baTiizyEXb5NLWuL/hXjiEtjjp9
-	cGY/TZILcX/9ouTf+wuqTGd4yxobsEp5K/Wlp2cj+5bYATlVOhlTWvEFfj9l1MZ1zmZ90JiELai
-	2utlvZGd4Had3bI1T3djVJ2Aix1P8B4rGANcIMCyVVGNL9Xg968i1rl+0ZlVWr2dtSZsvRwLNRD
-	CEP2mHnJyYr7eVcYmzqpgiKFoWuO8G4hY2I3o8m20gaEbszTpcYUa8mDYJqknKZFA1M+F7PWUzZ
-	q/tgxmcWOtQSPVtWW+cO7rLobvn/7qSb2/ECL2pDrQE9dzDmFO3MVjxcpSf8nJ/FHhjd2RTrUih
-	jeS00nNegByoD8SJEaQqtz75d8wyF/sAQYhqZb/S9v2hnINd9jtzEekUXHPLQIX/MzSsSCex33O
-	lnsWXYFxhD+YpQzLU9iw8R2wcv3pesdK6SK9Bx1AQX/OBytjaVIJMYtH7jnE0MD9dqatxQ==
-X-Received: by 2002:a05:600c:5487:b0:4bb:5de1:e92c with SMTP id 5b1f17b1804b1-4bb88813157mr655933335e9.26.1796031672373;
-        Mon, 30 Nov 2026 01:41:12 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90660cb4sm901879105e9.2.2026.11.30.01.41.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 01:41:11 -0800 (PST)
+        bh=gc2MxCepDr4VFvWFhVoaq4EppbOfDtXnEwQbmd1F1o8=;
+        b=R8+rakytNjKILzxXBrbYgoTybpBzR6JybRA8zdwDivOB6vTCOCg4ewgVLuJaf2qHA8
+         FbyURJd+EK7JRnNZLgMzu7KhRhGidCrpN23EWfZfjXYfrbZU0HmvZKW0WYcP3jlsbfs7
+         iXB1oDK9TTZpPqxhvzcFMzoJevUShVfM/y4BcRY60nwhpjRl6zpX+RHG6kQxglhR+bAK
+         Rw4bZSsV+77YRsvYQptSMGI9Fg7eWYSTfyojTbUVEHZvaq4CCdjNn2HxViGb0L+x5SyE
+         CZhSgQXA+6mtT6TZoLPXopF5pZ5vGfs87ffu5P7fWeZKf18q9/X8ukC2VnUNWL63E664
+         em8w==
+X-Forwarded-Encrypted: i=1; AL+hErEunDXstqlakfqwxoVqPSs4btyT+MsYE/BZlV/KwVqijIP37k47BHYqRLvvt8fi0k7F48r4Yj9sJDF0@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Q08osazO+vOpYoeJcuWUQWjEXq67Aj6pyaeOuKHUNOzWELTVV
+	ZpZu7bVfRadrBLlbXkWv0f9ogDkajrijuF8Keq5W63zaXWsxIv7AMOhFLtl7+X60TPFiFMohPEp
+	zwWR42uM2rs3DuO5HPHT2JDDZBq/rz3A=
+X-Gm-Gg: AZFdTZdIvg+FNKiJDnsD1BWccf/LzlIWvzCXC2VKfQnMl77tP20x4qVzWXIR1pM5Ayy
+	ugrv5ugDJ6iJi1I9+3oDfSryMTFbHkzsIZ3KsE+C+qiCpzav0YI2ABG5hX9ZiPK5ofK6igPDo2E
+	/g9LJ9MQYA0OVwrKjixBghq8bkoowy8tYk9BeaoTRjZiG1T1KKLDI0HYbXQr3WPdqd9FDPdizNI
+	Ky2++VVDK0vGlfvoCi8YS4KslD+z5icrvInMSu5lDy4YMJ4vc8vtuQxYce5LWcFtRFvfVaLjPrN
+	4ydPN02CDp2nugnZMUj3IxslR2nn/Bgi1CKIt1xgb1MyitcgV0PYf43GLQ6cTc1kG0Rf/xVthqK
+	A6K8DUMep7mvwx112ZB8DlyEsdTACGTJTNUjSBfGowkbnwixFDJntHbYlxBxNVlR4VYFwB1RTM9
+	YRtT3hdoohYD2QnawZamrUjdsKR1aqinmjeA==
+X-Received: by 2002:a05:6512:b9a:b0:5c3:3776:a345 with SMTP id
+ 2adb3069b0e04-5c33776a3efmr3376696e87.61.1796031945199; Mon, 30 Nov 2026
+ 01:45:45 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,62 +105,110 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v12 0/2] A proposal to add a gpio-enabled clock driver.
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
-Cc: Michael Turquette <mturquette@baylibre.com>, 
- Stephen Boyd <sboyd@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Brian Masney <bmasney@redhat.com>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Jyri Sarha <jsarha@ti.com>, 
- linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, Vyacheslav Yurkov <uvv.mail@gmail.com>, 
- Jerome Brunet <jbrunet@baylibre.com>
-In-Reply-To: <20261130-feature-clock-guard-v12-0-d0978ad15207@bruker.com>
-References: <20261130-feature-clock-guard-v12-0-d0978ad15207@bruker.com>
-Date: Mon, 30 Nov 2026 10:41:09 +0100
-Message-Id: <179603166961.3729322.2241747840642770671.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1313; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=injpDI/lU9ynHzK7EHuePeQfIAx6kzKsFT91Ed6lGzM=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNm8LtteL7o759eDi9tvyXY3hUmvS110ZM5yl3s1bktP3
- T27dHP4ro5SFgYxLgZZMUWWGu5q8XeSWl9mTde5DTOHlQlkCAMXpwBMxHkVI0Mbr+f3mb9tBEQT
- P1TLbvjcKPmJiWtmpYjvK7YNX9qTL2Qz/FMME3XpffFl4rNq/k+fBd493t81zal4ctC1rB3xf7h
- u3GMBAA==
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+References: <20260827175850.89395-1-gvalkov@gmail.com> <20260827175850.89395-3-gvalkov@gmail.com>
+ <87jyly1esi.fsf@BLaptop.bootlin.com>
+In-Reply-To: <87jyly1esi.fsf@BLaptop.bootlin.com>
+From: George Valkov <gvalkov@gmail.com>
+Date: Mon, 30 Nov 2026 11:45:33 +0200
+X-Gm-Features: Aa3M54oBedt9oFFS-05juKMo4B0-2-F5WYQJFHUVnPAP9rGEPU9WVQCdfUfVR78
+Message-ID: <CADOrJmYw8J7kH+wAhK6P8_J432R2Usn0Tv+Xc73pwFOaXM=_xA@mail.gmail.com>
+Subject: Re: [PATCH v9 3/3] ARM: dts: armada: WRT3200ACM: add marvell,invalid-reg-hint-in-rom
+To: Gregory CLEMENT <gregory.clement@bootlin.com>
+Cc: briannorris@chromium.org, johannes@sipsolutions.net, andrew@lunn.ch, 
+	krzk+dt@kernel.org, francesco@dolcini.it, johannes.berg@intel.com, 
+	kees@kernel.org, miriam.rachel.korenblit@intel.com, rongqianfeng@vivo.com, 
+	wenst@chromium.org, rafael.beims@toradex.com, avraham.stern@intel.com, 
+	error27@gmail.com, s.kerkmann@pengutronix.de, sebastian.hesselbarth@gmail.com, 
+	robh@kernel.org, conor+dt@kernel.org, Frank.Li@nxp.com, 
+	chunfan.chen@gmail.com, arend.vanspriel@broadcom.com, 
+	peddolla.reddy@oss.qualcomm.com, linux-arm-kernel@lists.infradead.org, 
+	linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> A gpio-enabled clock represents an input clock, which state is determined
-> by a GPIO signal. It's similar to a gated-fixed-clock, but GPIO direction
-> is inverted. Consumers can use the output clock to wait until the clock
-> is ready and only then initialize / access dependent peripherals.
-> 
-> The usage example for such a driver is when peripherals depend on PLLs in
-> a FPGA, which can't be directly accessed by the CPU, but need a GPIO pin
-> to check whether clock is actually usable. E.g. some of the IPs might not
-> have a proper split between registers and IP core, which means that if an
-> external clock and/or PLL lock is missing and one tries to access the 
-> registers, the response never comes, thus the CPU stalls.
-> 
-> Signed-off-by: Vyacheslav Yurkov <uvv.mail@gmail.com>
-> Signed-off-by: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
-> ---
-> Changes in v12:
-> - Use new devm_kzalloc_obj() API
-> - Make poll-timeout-us mandatory, use polling inteval as a max of 1/10 of
->   the specified timeout or 10us.
+Hello Gregory, and thank you for the update!
+Is there anything else which I need to do or just wait
+for the last patch to get accepted and backport to OpenWrt?
 
-What is the reason for this change ?
+Georgi
 
-> - Remove range check from the driver
-> - Link to v11: https://lore.kernel.org/r/20261121-feature-clock-guard-v11-0-00c633a667a2@bruker.com
+On Fri, 27 Nov 2026 at 17:21, Gregory CLEMENT
+<gregory.clement@bootlin.com> wrote:
 >
-
-I had also asked to wait for the DT guys review before reposting
-
--- 
-Jerome
-
+> Hello Georgi,
+>
+> > WRT3200ACM and WRT32x routers always report a fixed US regulatory domai=
+n
+> > from the mwifiex ROM, which conflicts with the platform regulatory
+> > configuration on units sold outside the US market. For example:
+> > - phy0 mwlwifi 5 GHz, hard-coded region 98 EU mapped to FR
+> > - phy1 mwlwifi 2.4 GHz, hard-coded region 98 EU mapped to FR
+> > - phy2 mwifiex 2.4 and 5 GHz, hard-coded region US
+> >
+> > When the system boots, it detects a conflict between the user selected
+> > region and the radios, e.g. BG FR US, and applies extreme restrictions,
+> > preventing phy0 from starting on any DFS channel. phy2 works.
+> >
+> > Add node wifi@1 with a flag marvell,invalid-reg-hint-in-rom to the
+> > WRT3200ACM device-tree, which signals mwifiex that its regulatory
+> > hint from ROM conflicts with the platform and should be ignored, so the
+> > platform regulatory domain can be used. This does not allow the user to
+> > change the regulatory config of any radio. It only allows phy0 to start
+> > and operate according to its certified configuration. All radios in
+> > WRT3200ACM/WRT32x are locked to the hard-coded configuration for which
+> > they are certified.
+> >
+> > On WRT3200ACM, the platform configuration is stored on the devinfo mtd3
+> > partition, which is read-only: cert_region=3DEU modelNumber=3DWRT3200AC=
+M-EU
+> >
+> > The Linux kernel sources do not have support for WRT32x. An equivalent
+> > patch for these routers has to be sent to OpenWrt.
+> >
+> > [1] https://github.com/kaloz/mwlwifi/issues/173#issuecomment-307879699
+> > [2] https://github.com/openwrt/openwrt/issues/9956
+>
+> the binding and the driver was merged, let's apply the dt now
+>
+> Applied on mvebu/dt
+>
+> Thanks,
+>
+> Gregory
+>
+> >
+> > Signed-off-by: Georgi Valkov <gvalkov@gmail.com>
+> > ---
+> >  arch/arm/boot/dts/marvell/armada-385-linksys-rango.dts | 9 +++++++++
+> >  1 file changed, 9 insertions(+)
+> >
+> > diff --git a/arch/arm/boot/dts/marvell/armada-385-linksys-rango.dts b/a=
+rch/arm/boot/dts/marvell/armada-385-linksys-rango.dts
+> > index 4ab45f294de2..2bf29981a031 100644
+> > --- a/arch/arm/boot/dts/marvell/armada-385-linksys-rango.dts
+> > +++ b/arch/arm/boot/dts/marvell/armada-385-linksys-rango.dts
+> > @@ -165,6 +165,15 @@ &sdhci {
+> >       wp-inverted;
+> >       bus-width =3D <8>;
+> >       status =3D "okay";
+> > +
+> > +     #address-cells =3D <1>;
+> > +     #size-cells =3D <0>;
+> > +
+> > +     wifi@1 {
+> > +             compatible =3D "marvell,sd8897";
+> > +             reg =3D <1>;
+> > +             marvell,invalid-reg-hint-in-rom;
+> > +     };
+> >  };
+> >
+> >  &usb3_1_vbus {
+> > --
+> > 2.55.0
+> >
+>
+> --
+> Gr=C3=A9gory CLEMENT, Bootlin
+> Embedded Linux and Kernel engineering
+> https://bootlin.com
