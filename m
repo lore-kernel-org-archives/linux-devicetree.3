@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062389;
-	b=FieI5+ufeez0ldIupvC40x1e4zEVFGJwc0q45rXVjePhkiQdGmO2MkW/SgtguvlssWTc
-	 dQbfy7mf9J+yMct6ggkcu4QPDyUVoAUEP7xmyIJenR4xvrva1wjxJIdtCgJMU+02DEb6q
-	 Ynq1m7MCez7NA3B82CRyO91+3qSZbOEGALqYzlCEgTzKkpJupAS22Wavhj+YnlPuLCNAD
-	 Rp3drFpG/oJBDyPET/crTF/7GY0T+B/wdFJq17K7Hp1EB6khF/ZiC7eExVF2NQyuuK4oM
-	 slES7rUmdwjtfOWKGky+094bFZGW+Gj7YEBZIqDw5ocIoE1KQBi3/DvTsVwa3CUZhdw==
+	t=1796062390;
+	b=YxuFw0iIz9UO7JbYSdp90ZWixZAPAAKZDvWvyqETJZnoe3ja9dLwPvumcg0CYxseEyPy
+	 ox1TfY7lqVTKAifaJeWhGecVltyUs22GmNoMEnDoqypMc+bHoVph995BEBEaPCsxYG3CC
+	 an9VUiCGIsye6GZ1Dc6tFWqh57HCfqTXvpZ85yAX6+NNXUaon0ohhZOSksp/7dI91PwrP
+	 RSg1E/T/YJWasS4lDgdP97bM21eJz8LY34HdZESB+xX505E4xPaL8DlurDifQAsHj613O
+	 3hfJ3LKWiZ3CAEHRsNnWrDCel3cRjqSITIvlZiJmFiNDP3dxCx/f2cxhgvYZGGmrFPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062390;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NUvHKwNAGufRU9cPuC5uvccKEA+gawRv4I+0xMzV6W4=;
-	b=2KbpYCucTHJdh4cTsuN7HsY+E6u2QAYDfxGhoJa8c1uVpyNWyKGwvx1TjrnKQ8WDpJSm
-	 iiC7muPuLcsaXCPyavCTGH+Ey6CKAFLIXb+de8hYziCqLmuCIclYrx+tohDKG7O9Aersf
-	 KQ0FUuXJUXSoI02rX+uCl40olIHU27FwYmdBXdSoOmKTPlTz8Xd2EOV3+33sZGZQQfsUG
-	 c7cLXjmG4f37yGq8HBHHH7eUytey0JKm/amHTczSasVAG6B7iBFZ2hR5CiQBPnQ/gSV6y
-	 5gIPNdHfoqrk7kJsramnlLW3ne0Qpd45CVM4pRJgcWaPPGFTaK6rw6BWywEMhPLobsw==
+	bh=1Pzdblp8v/sOlBkGPxu5mZqHjX6WGy1difVlR3/dUP4=;
+	b=ZIC7GHJpGzuIlvedv3eMK89oyj+GtGP0g7DwHrkKEKtuvW18zVOJjVqk+KZeHDNBg1AL
+	 MPQERi47UCj02S/GW66fgtzcyNG0n+kpa4aR4pXHUZJbah5LowFI3PJIO+8QQct6Lk7B1
+	 Hrtr4oNL+ou9pPMOFcVoPGvFeDp+/WtMNMZFtcuaUsiMuJ5lLk0+3CgVUPS3sO8Oys5Pz
+	 /F7DK5gxWOsxx+MspVzX9WHe9vgw0RQJeIsqvlTQQVrxGOoFHlNtVhHrDUpzw0W7sbI25
+	 V1r7QunOiYZsOOduCbvP/xaHkhFR0ENOLIkLnpzmrxBbWG47yRCwH0gJOf0wZK+BZvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VHX6LR9x;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KxyfkLNX;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CACF606A697
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 18:13:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CACF606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F67606A334
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 18:13:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F67606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VHX6LR9x
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so111528225e9.3
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 10:13:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KxyfkLNX
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so63858315e9.1
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 10:13:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796062387; x=1796667187; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796062388; x=1796667188; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NUvHKwNAGufRU9cPuC5uvccKEA+gawRv4I+0xMzV6W4=;
-        b=VHX6LR9xALSc80lKEun/rDIc1q99vr8STTmp9auoKJ6FcXJyj8ly5n3UETxS5owJV+
-         APpDS6o4wAxa+S01vzdcwyEXS1/M+O4yRbbtHJqgmX36/Vd1R6oMbyZaPDbEZIDmDjLc
-         LS07TjX3Ap9yU2z0iot3TvXPtwgjYNlB04kKjKtEe7tH9DXzLc8BLPyGCZhxicytjdGL
-         dKmyg5DidZLO31iZJ02mJB2GWnK7wEq84kzl2MuGxwdfVNLfNN6yow9pJxkuBuGxeuV0
-         fu1sFzooRZnvRUKjmoMc7gAW/+9pUwX6dwownFF8UicCBR2HuJrr7t99UqJJagZOp2fH
-         Hc+Q==
+        bh=1Pzdblp8v/sOlBkGPxu5mZqHjX6WGy1difVlR3/dUP4=;
+        b=KxyfkLNXHiVnwjpQ+CN33mJI/6tyBZS04jMi+ezWyGbFFyRv2notkoiMzcbSYlXuub
+         YowYD/hlYzUZELDp08AxI5GqPSxFD68Efdl+1Yb7b3D1i3QspRoOGfgcxkp8Faj5SNV0
+         U+UcgCqIyDrI0zQ6068mM3S8Acpb6fcnPdL3QI8fPkLA4Kqez/RrfT6PAYuBhFwEwIfp
+         L1hsiwAW3wQs3hL53PSs0cjTSYT2Nmez8tZdoWkO3oP5dhbvTH9Zx/WLFc6QNn3X2Z79
+         Wy2uYh4kmaJFTPNGMP/MPbH8LyzNGVfEVFY6hhq9D4E5GytevbCLT/drN4bEA4Xoyf/R
+         jy6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796062387; x=1796667187;
+        d=1e100.net; s=20260707; t=1796062388; x=1796667188;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NUvHKwNAGufRU9cPuC5uvccKEA+gawRv4I+0xMzV6W4=;
-        b=DlLADXEQ+JpcVxus20p6KC+tnNGWjraxeLOk26rZpGmQ0jFPM1NXStv0yP2MbJFHlk
-         KxQfZeF+lBhor04+uWbe59qZ8Ba+VW8lDFAQusGicMbGf1mRw24HO85rUJcdxsnHxcHL
-         +a1Lvfoab+e88YRuxYHGwYKQChtfCY2oIsjYtdsi5ceMwdChZW+OAOoPokXmLzp0eptK
-         p8BCyXYGI0hCTBiEULga7mAYR5udfxApO63pkuGBPNa1d1il0pFx3yOVGs0DIAE7RrOP
-         1ZrgBhRZVgFaR/9yJX/y96ZlkriOt10yCCnlC4IXBnDshn8FTeDtWsT6co0TvIMo1k/a
-         vb3g==
-X-Forwarded-Encrypted: i=1; AL+hErE4kFqs8XrXWOquu9j4M6+AQ0O/iW96lNSTlt/ORT0cKNb+7+PIS8eH+WVuGJmKm6yKxl8QTS4IM2Y4@vger.kernel.org
-X-Gm-Message-State: APuU4Z/w3bKxktK/dOYeC3okOxZkR5ntcZqpACru3hCocYlEQmWVsTN5
-	WIX6UdvpXbcgQop9buF8wdMkrg0qrHTu/IYy4ECeDpGgf6srTdrs8Gwy
-X-Gm-Gg: AZFdTZctwLdY4X8fRCMokB6stFm3O4EWeFwTLA8wZqmBL8gEE0tOOZwqsNmww3d+fbR
-	MwUQe/VRbg5jwFwpGfsViyqsWnis1oSv1ujX9fFpFDK5hTm955VYWzE6jyWOnc+S5mFti0AlCpQ
-	aTH2i743+XJXtFV7Aha7ENWBR75LEmoXshoYa0/ftO1XruY+uIJWUUfabPEu7cI1KoZ9brUEvAM
-	tMpMe2k8WLREMwjGpf046X1YWK5WioMabv84GT+MQM5mLBI9ydOhp+lHRoQdy85qsRq9JNqlQFV
-	QRhZNt7BzHlto/uZE4fg/T0TsgU2BfG9Zg3q1sO0spIiHMA35XKotVJOShR+2D/CVHBjq+bzMrW
-	m/1WOPTrvz5aWxCxJY/IhqB681FXix6J9C9lerBWjZDe/s7Xinzs7aa9b0JWE+WZRPL+5IGIwTd
-	VsgIAExkf7wJpRWJI9PWA8JCJ263W2RnCF/1wuWyaRUr0Smf6jnn4ha250XB8veDix/qn5vhykO
-	Tf+DHJxyTaKkVSAG/WIO4mM2y+YphH9HbU4O15hYYE2JfvwrQcKFt0X5pp7QTA0aPdKrtbLEBIs
-	EBw1iQy+wnD0j0A1hHmm735WVpSh+ILqXuQfep4MXGuENhk9fsgM8SxGoSF+J+LjEXw0LN3DtB0
-	jRfAiaQ+Zir743njcAXK+uWaRM54sqg1O374=
-X-Received: by 2002:a05:600c:154e:b0:4a3:59ee:86b with SMTP id 5b1f17b1804b1-4bb887c3b63mr713144265e9.4.1796062387017;
-        Mon, 30 Nov 2026 10:13:07 -0800 (PST)
+        bh=1Pzdblp8v/sOlBkGPxu5mZqHjX6WGy1difVlR3/dUP4=;
+        b=qceoBHK3l7Tag5ywsezPYCDcYFxxBILnEgz1P5miwA2bwbFnCfU5pBELbHp7N9t5dN
+         KRr6C4k1/vV8ZIcvOdzkla4SYJoTR+PVSnWUwNLKNPGk+g9yU2Zont4SnuP7f9jKsPxj
+         i+PaHhMM1NpaoSUgX7Q3upq7wMBVu2oKjVPIYuJCVb/k+Yw8Rlz9mYtN9WRsA+myIB3w
+         wXZoWTTIRIqxV8u/LMCU1FqVsXOzEQl8AMmk2X0cAuZU9s4A1dWdn1bUGBqTs/s8WT/x
+         Ctr7w+8EaWc9FEv5hMKRkxDotGcubfbW31uw7vymEHGO5gpO+BT7OK4V5KHQG2zhu02p
+         G1Lg==
+X-Forwarded-Encrypted: i=1; AL+hErGP5CuDhOaiAxMjlfm5zxekp8nXHJq0EVoXHr80oM1A6RCL2BPFWQ44pakuRip01nT34mwWOl4CGqMh@vger.kernel.org
+X-Gm-Message-State: APuU4Z8XhOs+KNNAMirXTihq6B3d4Av05+NY4PpiA9V4JHXoZ5gVwl0p
+	NJp0uXmOenCxbWno+rqwqkjUT9MAmgneJrGJuwfeah8f1492gL14bGjd6aOwHQ==
+X-Gm-Gg: AZFdTZeY8HhbmBXP4Mj7HNm00l7LL6QKVta8sRLHnGgiyoyX5hOkBg1QEk2ms0ZeFB4
+	go7kyt1974h2VAL/brWCOBSnu3kxj/u/Zyg3pvVb4IrpMPiVQygl7m9m2zhpG87fcaxW54ZrNJC
+	oMhG3dOxhXlC1i0afpF5G8/gjFJgzJ3JIacAsRyuG0ZfqNk3ymxL81Jue/ZU8mscm3nf1ofr3aw
+	tHeMj1ApZuMfNj0t0UvL8CXurLjzAVcxrpZUXhbvBB5bUT3vNteMrTNyuD/Nm4chPZZqKGdsDnY
+	1DZ4QRybWbR9fqQqjW4xDovy5eR5YNEOZCf046Jz3mgbtVRqcvvIKweap7Hc2hhIdQkOPkqdc7u
+	4//XFT9VtZdvOmGfYvXH2GUNWyZnqhl/AIrzCh0z0RoGUu9HKZUR11d9vqC7Txl1Ox08FaQ5B13
+	oipfqZwdFD3a1r+3ohkgPYTbZd8u6oLxAz+P6GJIwWTVBeAktsoo1VVlzcCFDThqpjGQtQal3Pk
+	gaeCYP3dxWHNRX3k8lKKBI9iaN9aNz2peaue4fdKe41lSwMWAKseKwzJo2r3PYywD/08gHXi3k1
+	GnNF2fBByIivoSNGa2pENtWHzwtZm+qD4NC5Cpf38HcCwmIPaBv6lj8L8884UxBh42Fdmnhfa7l
+	hc6TTPzmbF+47itTGGeVEn2vQieaSkbstXA==
+X-Received: by 2002:a05:600c:3508:b0:4b2:3c81:d1 with SMTP id 5b1f17b1804b1-4bb88826921mr698732055e9.5.1796062388200;
+        Mon, 30 Nov 2026 10:13:08 -0800 (PST)
 Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm881685715e9.12.2026.11.30.10.13.05
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm881685715e9.12.2026.11.30.10.13.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:13:06 -0800 (PST)
+        Mon, 30 Nov 2026 10:13:07 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
@@ -92,9 +92,9 @@ To: Stephen Boyd <sboyd@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Cc: Christian Marangi <ansuelsmth@gmail.com>
-Subject: [PATCH v17 3/8] clk: en7523: don't call PCI clk OPs for early unprepare
-Date: Mon, 30 Nov 2026 19:12:48 +0100
-Message-ID: <20261130181255.693022-4-ansuelsmth@gmail.com>
+Subject: [PATCH v17 4/8] clk: en7523: protect concurrent access to reset and PCI register
+Date: Mon, 30 Nov 2026 19:12:49 +0100
+Message-ID: <20261130181255.693022-5-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130181255.693022-1-ansuelsmth@gmail.com>
 References: <20261130181255.693022-1-ansuelsmth@gmail.com>
@@ -109,81 +109,224 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-It's wrong to call clk OPs before actually registering a clock. This was
-done for the PCI early unprepare.
+Use spinlock for concurrent access to reset and PCI register to catch case
+when clock is enabled/disabled while a reset is also operated at the same
+time. This is needed as register are shared for both clock and reset
+operation and rmw operation require protection against writing inconsistent
+data.
 
-Rework the function to a more internal helper also in preparation for
-global spinlock protection.
+Some minor rework was needed for early PCI unprepare case to reference the
+global spinlock.
 
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- drivers/clk/clk-en7523.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ drivers/clk/clk-en7523.c | 94 ++++++++++++++++++++++++++++++----------
+ 1 file changed, 72 insertions(+), 22 deletions(-)
 
 diff --git a/drivers/clk/clk-en7523.c b/drivers/clk/clk-en7523.c
-index ae34506ce211..ba66ac6de13b 100644
+index ba66ac6de13b..6c522dca51e0 100644
 --- a/drivers/clk/clk-en7523.c
 +++ b/drivers/clk/clk-en7523.c
-@@ -150,6 +150,7 @@ struct en_clk_soc_data {
+@@ -150,7 +150,7 @@ struct en_clk_soc_data {
  	const struct clk_ops pcie_ops;
  	int (*hw_init)(struct platform_device *pdev,
  		       struct clk_hw_onecell_data *clk_data);
-+	void (*pci_unprepare)(struct en_clk_gate *cg);
+-	void (*pci_unprepare)(struct en_clk_gate *cg);
++	void (*pci_unprepare)(struct device *dev, struct en_clk_gate *cg);
  };
  
  static const u32 gsw_base[] = { 400000000, 500000000 };
-@@ -620,9 +621,8 @@ static int en7523_pci_prepare(struct clk_hw *hw)
+@@ -585,47 +585,82 @@ static int en7523_pci_is_enabled(struct clk_hw *hw)
+ static int en7523_pci_prepare(struct clk_hw *hw)
+ {
+ 	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
++	struct device *dev = clk_hw_get_dev(hw);
+ 	void __iomem *np_base = cg->base;
++	struct en_clk_priv *priv;
+ 	u32 val, mask;
+ 
++	priv = dev_get_drvdata(dev);
++
+ 	/* Need to pull device low before reset */
+-	val = readl(np_base + REG_PCI_CONTROL);
+-	val &= ~(REG_PCI_CONTROL_PERSTOUT1 | REG_PCI_CONTROL_PERSTOUT);
+-	writel(val, np_base + REG_PCI_CONTROL);
++	scoped_guard(spinlock_irqsave, &priv->lock) {
++		val = readl(np_base + REG_PCI_CONTROL);
++		val &= ~(REG_PCI_CONTROL_PERSTOUT1 | REG_PCI_CONTROL_PERSTOUT);
++		writel(val, np_base + REG_PCI_CONTROL);
++	}
++
+ 	usleep_range(1000, 2000);
+ 
+ 	/* Enable PCIe port 1 */
+-	val |= REG_PCI_CONTROL_REFCLK_EN1;
+-	writel(val, np_base + REG_PCI_CONTROL);
++	scoped_guard(spinlock_irqsave, &priv->lock) {
++		val = readl(np_base + REG_PCI_CONTROL);
++		val |= REG_PCI_CONTROL_REFCLK_EN1;
++		writel(val, np_base + REG_PCI_CONTROL);
++	}
++
+ 	usleep_range(1000, 2000);
+ 
+ 	/* Reset to default */
+-	val = readl(np_base + REG_RESET_CONTROL1);
+-	mask = REG_RESET_CONTROL_PCIE1 | REG_RESET_CONTROL_PCIE2 |
+-	       REG_RESET_CONTROL_PCIEHB;
+-	writel(val & ~mask, np_base + REG_RESET_CONTROL1);
++	scoped_guard(spinlock_irqsave, &priv->lock) {
++		val = readl(np_base + REG_RESET_CONTROL1);
++		mask = REG_RESET_CONTROL_PCIE1 | REG_RESET_CONTROL_PCIE2 |
++		       REG_RESET_CONTROL_PCIEHB;
++		writel(val & ~mask, np_base + REG_RESET_CONTROL1);
++	}
++
+ 	usleep_range(1000, 2000);
+-	writel(val | mask, np_base + REG_RESET_CONTROL1);
++
++	scoped_guard(spinlock_irqsave, &priv->lock) {
++		val = readl(np_base + REG_RESET_CONTROL1);
++		writel(val | mask, np_base + REG_RESET_CONTROL1);
++	}
++
+ 	msleep(100);
+-	writel(val & ~mask, np_base + REG_RESET_CONTROL1);
++
++	scoped_guard(spinlock_irqsave, &priv->lock) {
++		val = readl(np_base + REG_RESET_CONTROL1);
++		writel(val & ~mask, np_base + REG_RESET_CONTROL1);
++	}
++
+ 	usleep_range(5000, 10000);
+ 
+ 	/* Release device */
+-	mask = REG_PCI_CONTROL_PERSTOUT1 | REG_PCI_CONTROL_PERSTOUT;
+-	val = readl(np_base + REG_PCI_CONTROL);
+-	writel(val & ~mask, np_base + REG_PCI_CONTROL);
++	scoped_guard(spinlock_irqsave, &priv->lock) {
++		val = readl(np_base + REG_PCI_CONTROL);
++		mask = REG_PCI_CONTROL_PERSTOUT1 | REG_PCI_CONTROL_PERSTOUT;
++		writel(val & ~mask, np_base + REG_PCI_CONTROL);
++	}
++
+ 	usleep_range(1000, 2000);
+-	writel(val | mask, np_base + REG_PCI_CONTROL);
++
++	scoped_guard(spinlock_irqsave, &priv->lock) {
++		val = readl(np_base + REG_PCI_CONTROL);
++		writel(val | mask, np_base + REG_PCI_CONTROL);
++	}
++
+ 	msleep(250);
+ 
  	return 0;
  }
  
--static void en7523_pci_unprepare(struct clk_hw *hw)
-+static void __en7523_pci_unprepare(struct en_clk_gate *cg)
+-static void __en7523_pci_unprepare(struct en_clk_gate *cg)
++static void __en7523_pci_unprepare(struct device *dev, struct en_clk_gate *cg)
  {
--	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
++	struct en_clk_priv *priv = dev_get_drvdata(dev);
  	void __iomem *np_base = cg->base;
  	u32 val;
  
-@@ -631,6 +631,13 @@ static void en7523_pci_unprepare(struct clk_hw *hw)
++	guard(spinlock_irqsave)(&priv->lock);
++
+ 	val = readl(np_base + REG_PCI_CONTROL);
+ 	val &= ~REG_PCI_CONTROL_REFCLK_EN1;
  	writel(val, np_base + REG_PCI_CONTROL);
+@@ -634,8 +669,9 @@ static void __en7523_pci_unprepare(struct en_clk_gate *cg)
+ static void en7523_pci_unprepare(struct clk_hw *hw)
+ {
+ 	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
++	struct device *dev = clk_hw_get_dev(hw);
+ 
+-	__en7523_pci_unprepare(cg);
++	__en7523_pci_unprepare(dev, cg);
  }
  
-+static void en7523_pci_unprepare(struct clk_hw *hw)
-+{
-+	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
-+
-+	__en7523_pci_unprepare(cg);
-+}
-+
  static struct clk_hw *en7523_register_pcie_clk(struct device *dev,
- 					       void __iomem *np_base)
- {
-@@ -648,8 +655,8 @@ static struct clk_hw *en7523_register_pcie_clk(struct device *dev,
- 	cg->base = np_base;
+@@ -656,7 +692,7 @@ static struct clk_hw *en7523_register_pcie_clk(struct device *dev,
  	cg->hw.init = &init;
  
--	if (init.ops->unprepare)
--		init.ops->unprepare(&cg->hw);
-+	if (soc_data->pci_unprepare)
-+		soc_data->pci_unprepare(cg);
+ 	if (soc_data->pci_unprepare)
+-		soc_data->pci_unprepare(cg);
++		soc_data->pci_unprepare(dev, cg);
  
  	if (devm_clk_hw_register(dev, &cg->hw))
  		return NULL;
-@@ -1220,6 +1227,7 @@ static const struct en_clk_soc_data en7523_data = {
- 		.unprepare = en7523_pci_unprepare,
- 	},
- 	.hw_init = en7523_clk_hw_init,
-+	.pci_unprepare = __en7523_pci_unprepare,
- };
+@@ -677,10 +713,16 @@ static int en7581_pci_is_enabled(struct clk_hw *hw)
+ static int en7581_pci_enable(struct clk_hw *hw)
+ {
+ 	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
++	struct device *dev = clk_hw_get_dev(hw);
+ 	void __iomem *np_base = cg->base;
++	struct en_clk_priv *priv;
+ 	u32 val, mask;
  
- static const struct en_clk_soc_data en7581_data = {
-@@ -1241,6 +1249,7 @@ static const struct en_clk_soc_data en751221_data = {
- 		.unprepare = en7523_pci_unprepare,
- 	},
- 	.hw_init = en751221_clk_hw_init,
-+	.pci_unprepare = __en7523_pci_unprepare,
- };
++	priv = dev_get_drvdata(dev);
+ 	mask = REG_PCI_CONTROL_REFCLK_EN0 | REG_PCI_CONTROL_REFCLK_EN1;
++
++	guard(spinlock_irqsave)(&priv->lock);
++
+ 	val = readl(np_base + REG_PCI_CONTROL);
+ 	writel(val | mask, np_base + REG_PCI_CONTROL);
  
- static const struct of_device_id of_match_clk_en7523[] = {
+@@ -690,10 +732,16 @@ static int en7581_pci_enable(struct clk_hw *hw)
+ static void en7581_pci_disable(struct clk_hw *hw)
+ {
+ 	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
++	struct device *dev = clk_hw_get_dev(hw);
+ 	void __iomem *np_base = cg->base;
++	struct en_clk_priv *priv;
+ 	u32 val, mask;
+ 
++	priv = dev_get_drvdata(dev);
+ 	mask = REG_PCI_CONTROL_REFCLK_EN0 | REG_PCI_CONTROL_REFCLK_EN1;
++
++	guard(spinlock_irqsave)(&priv->lock);
++
+ 	val = readl(np_base + REG_PCI_CONTROL);
+ 	writel(val & ~mask, np_base + REG_PCI_CONTROL);
+ }
+@@ -794,11 +842,14 @@ static int en7523_reset_update(struct reset_controller_dev *rcdev,
+ 			       unsigned long id, bool assert)
+ {
+ 	struct en_rst_data *rst_data = container_of(rcdev, struct en_rst_data, rcdev);
++	struct en_clk_priv *priv = dev_get_drvdata(rcdev->dev);
+ 	u32 offset = rst_data->bank_ofs[id / RST_NR_PER_BANK];
+ 	void __iomem *addr = rst_data->base + offset;
+ 	bool inverted = false;
+ 	u32 val;
+ 
++	guard(spinlock_irqsave)(&priv->lock);
++
+ 	/* For PCIC reset logic is inverted, 0:assert 1:deassert */
+ 	if (offset == REG_NP_SCU_PCIC)
+ 		inverted = true;
+@@ -890,7 +941,6 @@ static int en7581_serdes_phy_set_mode(struct phy *phy, enum phy_mode mode,
+ 	struct en_serdes_phy_instance *instance = phy_get_drvdata(phy);
+ 	struct en_clk_priv *priv = dev_get_drvdata(phy->dev.parent);
+ 	u32 reg, mask, sel, val;
+-	unsigned long flags;
+ 
+ 	switch (instance->serdes_port) {
+ 	case AIROHA_SCU_SERDES_PCIE1:
+@@ -977,12 +1027,12 @@ static int en7581_serdes_phy_set_mode(struct phy *phy, enum phy_mode mode,
+ 		return -EINVAL;
+ 	}
+ 
+-	spin_lock_irqsave(&priv->lock, flags);
++	guard(spinlock_irqsave)(&priv->lock);
++
+ 	val = readl(priv->base + reg);
+ 	val &= ~mask;
+ 	val |= sel;
+ 	writel(val, priv->base + reg);
+-	spin_unlock_irqrestore(&priv->lock, flags);
+ 
+ 	return 0;
+ }
 -- 
 2.55.0
 
