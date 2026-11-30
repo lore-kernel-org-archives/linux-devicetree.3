@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006520;
-	b=A/6mTUKh2SR5AsG47hK0Zs3/C9xRnh+gyCScJW3bufBKiXoRVBstJwVefUkpXbP+EKk/
-	 ZsEIC5pgDhgLpbKU4AqCxh/IUtFnnTSZLEeSx2vKPjtzlEF4D7D9KglNadNtsUkgkphnL
-	 WO4VNR+PmCwoA9u7CU4Fq3YlU9ET1GjtswP7+YLFcuqlthq1YhEvJsOzyc6k3FSMsOdD9
-	 KA82CrkpxRhOCnVq9D3iefdu4ZMiMmTpZks9kx/TICqHNYBDRkKRAAA/yRnskoa2YnfBc
-	 4E0MNGo9WEIMo4lanhj5MgMFroL+fvOaVjnsTA8BHLgVJMhOZEXxMVyceTrtDA/yt4Q==
+	t=1796006572;
+	b=o3LnnlnK8FXdFELy7ixNaf6TMCkjXoR1J9Bv1ChnLYxs5AFF3VEBkNn0r+YCxe8XwNTU
+	 rdgBrIcypSsPhBL3yjR9p8e1fsRBCoAZMXF6zHHcwWgWp0MZ6KrwXSUpzm/xwTmjui6yl
+	 UeKJKowKGDzDX1DH227FLqcmPj23OrIcdp5mYob34edSn7mikEXya29XIrCoYEuqG+jld
+	 7oF4btulAk+vN2WeLvoSsHofqwudmulHl0eMFnrS+zm3qrjwTXoIEPf9KTYFN4RK+3b5R
+	 FB13GceoVjpEsgu52bU8d0wb7xglI3DcESf+GnGufUlN86MBMhE5ERdyq4lE1ARWBww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006520;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-SNPS-Relay:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=mtkvFmluClLBIHLTlkpBYN4cVLS3C8SM4LCpD/gdPKY=;
-	b=Fenl8Yj4TMK4mJpPuxKxLMUYzGpyfACu2GJzsF3oCwkfS/lYJfMftkUXrjj2IF5YTgLk
-	 LMjJDfVCvjrINAXoJSrojEBwyJUTnU3amxKtFG/IDu0zAcHFBPo2uEukaxf/ng3BHPJaV
-	 3KnF9SlV1F/GIE3VAZygXvlGr5Fo/VY1kSVYHJHk4grbvshrnCHg7ePz79joPDiVWm7Gv
-	 p1A0yIjEu535IPh926SD7SAkqghnpqOqSoz5rkLUNaIggzOvnXzwnliF5OM/pMzYdgxng
-	 EeWWEg26JTWPJLPa4dlKrcclkGgzxYmMqQB4Mb7Ahf/B4evukjBQOnOW/iiGWiF9E8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006572;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=8vkcOSV1QZgsFfgeTapfqg7zVwOYU4NNb75SLrvLNiE=;
+	b=UWbFLKyWEtD+0SjCiumhui3BFGaJkwAKQ28A+TJaZC/3QVplYG+IOt73pZAVv1p765Pb
+	 NattdlJChxbHYa8tbw0is+5DTw4e1zQ8PBbHiFt9FeZYdmtcWsZ5n4jSGrxSnOBSC8lmT
+	 Sy5Oe1LbTYOdrUDsir1/eTtrJ6JJl6ky2lyV0ngIPSJLmCm9ZLyUoTqOO/Otz5zcf4Id4
+	 YXPCfhl9volhVAB1g7JgWFePsxHYLXKAk69diQHCA/ZRCTYkCqGU9SP4rv4bbn9WShKm4
+	 Z4n8rICj0kBNa/TyCishun27Z7+aKa4bUxkJiPKp5O3OHgwf4UV+RoRnZ6VDTWpTv7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=synopsys.com;
-	spf=pass smtp.mailfrom=synopsys.com;
-	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=LXJh68WD;
-	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=kAceE3sJ;
-	arc=none smtp.remote-ip=148.163.158.9
-Received: from mx0b-00230701.pphosted.com (mx0b-00230701.pphosted.com [148.163.158.9])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEpmJpI3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19718606A33A;
-	Mon, 30 Nov 2026 02:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19718606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synopsys.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synopsys.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52BA9606A31C
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 02:42:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=LXJh68WD;
-	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=kAceE3sJ
-Received: from pps.filterd (m0098572.ppops.net [127.0.0.1])
-	by mx0b-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU0iWo02461170;
-	Sun, 29 Nov 2026 18:41:50 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pfptdkimsnps; bh=mtkvFmlu
-	ClLBIHLTlkpBYN4cVLS3C8SM4LCpD/gdPKY=; b=LXJh68WDgxM59lV9v1OA/ONl
-	DB2ccAhxUpfnycBEv5oU4YkfzzlBGkYHM/67VvTRhy7Ut2mD8SpA3z3MAQbyY29i
-	/0MlKjFIfdpv0RQReI/bvQ47lHFyKzmldVyejhoIMt6xHyR7EfA/hp0EN9IgEHDX
-	mwPKWr3xSZre1KRjNj3zmnO3CVGQn+fi/2IFmXoyWS+5CtimW1PlOGTtEHyuvd8J
-	86aEB4gwe3AIYHHVtMFv3u3ceG1yK6AoH6suDpzU5/iARmlhNVvQV/SVIXKKfYIM
-	NBro2pIelB6scB4CnTKqxekPnui0TfCqFoJ18AvZxCLLs4VA3elhv4buALg0OQ==
-Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.73.133])
-	by mx0b-00230701.pphosted.com (PPS) with ESMTPS id 4j7xfkum03-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sun, 29 Nov 2026 18:41:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
-	t=1796006508; bh=mtkvFmluClLBIHLTlkpBYN4cVLS3C8SM4LCpD/gdPKY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=kAceE3sJZhl073I7VpSnh+3+QWtRS1beXmc3zbTWxCUpVKRaedBYfPOUMS9U2rwa2
-	 UR5OSAfY4OFtTMYmnttpbFnIHU9XK5M9OcAHt5ju9cYDgGcU4Vfmj4IgurthcKntWc
-	 KOifdnsdRElntO+R4MJ8O6ZAPvmEoDlkQoO3e1wwHEOI1/jZI0paKRZOCzI9r3yWRp
-	 X2EM+GGMjF9joE3pglE+FZutdhTETPmNuY3MWptjLT6NMJP/Q43H8biPOUUylCfj8D
-	 IA4nxuZmiUWo7MykdrQ/TuT1AWlusi7tCQ0g5B4stNjpJTDBW1Mk1zkmT+2f+y6qHF
-	 xEku4siW1R3wA==
-Received: from mailhost.synopsys.com (eudc-mailhost1.synopsys.com [10.213.161.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
-	 client-signature RSA-PSS (2048 bits))
-	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
-	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id 9CAD540408;
-	Mon, 30 Nov 2026 02:41:48 +0000 (UTC)
-Received: from prakriti-VM.internal.synopsys.com (unknown [10.150.11.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(Client did not present a certificate)
-	by mailhost.synopsys.com (Postfix) with ESMTPSA id 55570C05A3;
-	Mon, 30 Nov 2026 02:41:44 +0000 (UTC)
-X-SNPS-Relay: synopsys.com
-From: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
-To: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-        Philipp Zabel <p.zabel@pengutronix.de>, linux-kernel@vger.kernel.org,
-        Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
-        Prakriti Sharma <Prakriti.Sharma@synopsys.com>
-Subject: Re: [PATCH 2/6] spi: dw-g2: Add Synopsys DWC SSI v2.02a driver
-Date: Mon, 30 Nov 2026 08:11:31 +0530
-Message-Id: <20261130024131.4228-1-prakriti@synopsys.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <179511909433.116416.9010484552833951379.b4-review@b4>
-References: <20261119100513.433044-1-prakriti@synopsys.com> <20261119100513.433044-3-prakriti@synopsys.com> <179511909433.116416.9010484552833951379.b4-review@b4>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEpmJpI3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7BC81F00896;
+	Mon, 30 Nov 2026 02:42:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796006571;
+	bh=8vkcOSV1QZgsFfgeTapfqg7zVwOYU4NNb75SLrvLNiE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UEpmJpI3iE3AxBaBCQHIzTyDjOKd9F583US3zvARNhGyf+t/If8BlxjAQ+YR/uOGX
+	 eWoyP9SuhML0EleCqEEz5ZCaiYzhfpAvWC4nSTHFBrGv0Ph/X1884lFDuVQHQWRE+e
+	 KyVfEPytqxaphAKY3IQi7hgsIlFDdrNOe0j7qWQAv0ZGqqjYoLiyFEVpLZYOzJxcMy
+	 2d6R6XgDCSpzJtalIDXkdmzcLIHXybEyw5UKdv4HGK40jh/+YydoVRbFt7xiD00Lbu
+	 M+1lDQVTQ1rYHU18blw1JAQsGvBqnsOSUNI5qgHnofU04MHi7Sceh6V2lrjfaa7UUj
+	 sdZCuRWoz4okA==
+Message-ID: <sashiko-outbox-240256@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 2/5] drm/bridge: trilinear: add the DPTX hardware
+ layer
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Luo Liu" <Luo.Liu@cixtech.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261130022510.762141-3-Luo.Liu@cixtech.com>
+References: <20261130022510.762141-1-Luo.Liu@cixtech.com>
+ <20261130022510.762141-3-Luo.Liu@cixtech.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 02:42:51 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -99,100 +60,83 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAxMCBTYWx0ZWRfX8tkhrxGClOT/
- X0MNzQUvBy1D9KtxPsEtNFjAB5BOHGEwArS3zRESjOvZBusgERQt20SQkWjdaZTSoeIjYA1mziF
- clo96Q11urpxkIA6SsaRgG25NrHJ0fXYEdLNF0DZ9FdbhuSRwFL0qI1Cusyzj23BgLv2UjqckGa
- M2CYRumBuoId79IMYz1GT1LvKIXpo2GYgjRYiRt/vLst5TdYCjwyl4TdZ0h1yhcYY355NJxTsx4
- Xd819eWTPS3y+hORzbBRqJ86qg3/TbKI4QeNs9t/E43B046i8adH1LffbX8hFytqvclknVvvFT7
- Cwb66CsoktPPnVIJCiK6W1A2h2fhvTuTn24yj7x1Zhwmz1SFEkpgs9R4q1gNMjM5GDVlM3V4HAF
- NkRvqUYnWCQfVDOVBHtQIKIps3ErlnTJ9M7fs4Vy1xwPt8CWEa/tkcsakfeNKvzw5EHcVsldmft
- g1VtoETpbTuAKAs2/Mw==
-X-Proofpoint-GUID: ibAwA_PSe1_K_Uky8n1hvW-1ayWXaQgw
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAxMCBTYWx0ZWRfXy4wQv+VSjdzw
- q9eAdRJWJS72FUdy+Qroh1MFj5OtzhwXSokXXHEn5pRjSPjwbM5CIStSVSKWcptf1ajPE81BCB2
- wDKIO9wE7h+Fo2IKCdfsumaE9H2GT8w=
-X-Proofpoint-ORIG-GUID: ibAwA_PSe1_K_Uky8n1hvW-1ayWXaQgw
-X-Authority-Analysis: v=2.4 cv=GtvXaU1C c=1 sm=1 tr=0 ts=6b0ce26e cx=c_pps
- a=8EbXvwLXkpGsT4ql/pYRAw==:117 a=8EbXvwLXkpGsT4ql/pYRAw==:17
- a=zJRp6_cAMcgA:10 a=qPHU084jO2kA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=tU_645BZ7FZt8VqRJtHG:22 a=jSPayVjLy6xbsuKauFBc:22 a=2juUsw1pjTksBKidpG8A:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_01,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
- policy=outbound_active_cloned score=0 adultscore=0 priorityscore=1501
- suspectscore=0 phishscore=0 impostorscore=0 clxscore=1015 spamscore=0
- malwarescore=0 lowpriorityscore=0 bulkscore=0 classifier=typeunknown
- authscore=0 authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
- engine=8.22.0-2611040001 definitions=main-2611300010
 
-Hi Mark,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/bridge: trilinear: off-by-one retry check in
+  dptx_hw_link_clock_recovery()
+--
 
-Thanks for the review on the base driver. v2 addresses these points;
-notes inline below.
+commit 79d7005f35e737f691dac4559a73f058da476746
+Author: Luo Liu <Luo.Liu@cixtech.com>
 
-> F: drivers/spi/spi-dw-g2-*.[ch]
-> There's drivers/spi/spi-dw-g2.h too.
+drm/bridge: trilinear: add the DPTX hardware layer
 
-MAINTAINERS now uses F: drivers/spi/spi-dw-g2*.
+This commit adds the register, AUX, DPCD, link training, and stream setup
+hardware layer for the Trilinear DisplayPort transmitter.
 
-> drop debugfs / consider regmap
+> diff --git a/drivers/gpu/drm/bridge/trilinear/dptx_hw.c b/drivers/gpu/drm=
+/bridge/trilinear/dptx_hw.c
+> new file mode 100644
+> index 0000000000000..df4ba883edbaa
+> --- /dev/null
+> +++ b/drivers/gpu/drm/bridge/trilinear/dptx_hw.c
+[ ... ]
+> +static int dptx_hw_link_clock_recovery(struct dp_hw *hw, struct phy *phy,
+> +				       u8 lane_cnt)
+> +{
+> +	u8 link_status[DP_LINK_STATUS_SIZE];
+> +	u8 prev[DPTX_MAX_LANES];
+> +	bool train_done =3D false;
+> +	int tries =3D 0;
+> +	int i;
+> +	int ret;
+> +
+> +	ret =3D dptx_hw_link_set_pattern(hw, DP_TRAINING_PATTERN_1);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	memset(prev, 0xff, lane_cnt);
+> +
+> +	for (i =3D 0; i < 512; i++) {
+> +		ret =3D dptx_hw_link_vs_emph(hw, phy, lane_cnt);
+> +		if (ret)
+> +			return ret;
+> +
+> +		drm_dp_link_train_clock_recovery_delay(&hw->aux, hw->dpcd);
+> +		ret =3D drm_dp_dpcd_read_link_status(&hw->aux, link_status);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		train_done =3D drm_dp_clock_recovery_ok(link_status, lane_cnt);
+> +		if (train_done)
+> +			break;
+> +
+> +		if (!memcmp(hw->train_setting, prev, lane_cnt))
+> +			tries++;
+> +		else
+> +			tries =3D 0;
+> +
+> +		if (tries =3D=3D DP_MAX_TRAINING_TRIES)
+> +			break;
+> +
+> +		memcpy(prev, hw->train_setting, lane_cnt);
+> +		dptx_hw_link_adjust_train(hw, lane_cnt, link_status);
+> +	}
 
-Dropped debugfs entirely (no register dump / regset). XIP runtime knobs
-(continuous, prefetch, mode) are sysfs-only.
+[Severity: Medium]
+Should prev be saved and dptx_hw_link_adjust_train() be called before
+comparing hw->train_setting against prev?
 
-> dev_warn_once()
+Because memcmp() and the tries check run before dptx_hw_link_adjust_train()
+updates hw->train_setting from link_status, each iteration compares the
+setting just transmitted against the previous iteration's setting (starting
+with 0x00 vs 0xff on the first pass).  As a result, the same drive setting
+is transmitted 6 times instead of DP_MAX_TRAINING_TRIES (5), and when tries
+reaches DP_MAX_TRAINING_TRIES the loop breaks before parsing the newly read
+link_status, discarding any new voltage swing or pre-emphasis adjustment the
+sink requested on that pass and failing clock recovery with -EIO.
 
-Done for speed clamping in dw_spi_g2_setup().
-
-> timeouts should be scaled by transfer length / bus speed
-
-FIFO loops use one deadline per transfer from dw_spi_g2_xfer_timeout_us()
-(BAUDR for the active CS plus slack), not a per-byte 1s reset.
-
-> half duplex vs transfer_one()
-
-Regular SPI uses IRQ-driven full-duplex transfer_one() (TMOD=TR). spi-mem
-paths still poll the FIFO with IMR masked so CS timing stays atomic on
-exec_op().
-
-> open coding spi_mem_exec_op()
-
-Same constraint as spi-dw-core: native CS drops when the TX FIFO empties, so
-we cannot use the generic split-transfer fallback. Each op is one FIFO
-stream with SER set after prefill; the rationale is in the driver.
-
-> drop dev_info() in init
-
-Removed from core init and probe paths.
-
-> transfer_one / local_irq_disable
-
-transfer_one() and set_cs() are registered. No local_irq_disable() on the
-transfer path.
-
-> only clear interrupts you handled
-
-The IRQ handler acknowledges only the FIFO error bits it handles via
-selective ICR writes.
-
-> mandatory IRQ / named lines
-
-The binding requires interrupts. Probe requests rxf/txe/txaf/wsf by name
-when present, else interrupt index 0. dw_spi_g2_irq() services TXEI/RXFI
-for transfer_one and FIFO errors.
-
-> validate num-cs
-
-Validated to 1..4 when the property is present.
-
-> devm vs remove() ordering
-
-Probe uses devm throughout (devm_spi_alloc_host, devm reset,
-devm_spi_register_controller); remove() is gone. CS for non-mem SPI goes
-through set_cs() at message scope.
-
-Thanks,
-Prakriti
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130022510.7621=
+41-1-Luo.Liu@cixtech.com?part=3D2
