@@ -1,110 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022977;
-	b=LannHWaHvp7J8U1zGqSeY8qyX+cGfeYpnFh4KF0h7mMEBUjE8hBWNNZJkL6a+str3qzu
-	 Yf1znkK5K9RSSWLXyxbn23x6Q4LuiBour0IdEA8FG7Qrjd8pTPLqIAkhuHnnNP0EsKAKJ
-	 SpnEBj5xSr4y7hEWZZJFWsEI7SsLq937oehWud5TK+jPSwsIbMgtLOwalGunMTk55H6XI
-	 BgAW80jTecZPb5BT5j/XpbPypclhw1NzhXlmSpu0Fi6EbWR+wDeXsH+FagQkI8DCJx7cE
-	 bjPvOeOcy0njEAIy6npOjb4pRvVLaU4Z3+dh0DMRubOR9M0JYep8iMn0nMLcmMISaXg==
+	t=1796023001;
+	b=f2tz62JK+xKzKI69lja4nLQCtdbHTMHhuCUgr9OG8QZN5nJeHm/j5cEejYfi36vbp0lO
+	 p2yoWRfYMFD1/ogmnZq/IVM3oFE0JKmifHBSxBfviS0euJn0CFouzw3aEpfoNlYVU9hwC
+	 HOUoqYgRHkhwHCnf8GA+93IKY0tJTY507j4PzUZHTobSOt7IYwsvLQzVVKhnqsRfTNA3w
+	 TEUCK+dlF5zpBfer39eVNvW2vFWbsvWa5NiQJeBr0Ye21gaF8MHpy061HHDd37v+qU6/L
+	 6LXpN9QiR/wiUweZbVuYUVSNEoGexrpb4LPzJbCql1fBynsVIYFV7N4s/EGM9llojEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022977;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=CzwlUGWZZVK4IVvDEVG9jb89r9mWfU0gpbyFuYGc9IU=;
-	b=JbqxNAmSUxSMX2vHvcVyVKYlveExXp+/9+UDuxv5OJaR55/PZywEzy6aJWVJuxiYO4/6
-	 ZVqUywjQA7YVkmUfkAeF9mA0iiRyM3Hjq01WoTj7y8jO06Q8CahODj4xcpl3S6vOvhp9z
-	 LZtl1z4ZbqPg/DRlTyrB7gzHaruIcb7ZWqta3zbOBU2qdglLDSi6KLMLo5KcLqyjHvgG8
-	 VC9Xd+dRB+YRz8EZq2LazqOhP74gsU7HtJdcRQ64v3Z9W7RzkcltSxWYUt67L7zk604tg
-	 iHUyvjHdrAW4KxsfohDar2ABA1/IlR4GshsZVvkYSGQxvXCRHiDPQnw5ZA4UuQ5sRUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023001;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=4hwypztrlpmrk2Goqo6b0qZRTDpSGpFJZIzZhDExh8w=;
+	b=pw7Ol2MFlZVdwTLc+p+8JAygE0E/B2rRjDTMZe8jsNsMCQFHu+0vIkFdxR/khARqWf8J
+	 vaPNr3Aq1w5SSVnthjvntBpaFBNmM5CwjyBOo+C045gCBZjd/+JvfCSmMNXHf5Xg+rEc7
+	 Y8vaXfNq9KgE2bq7lOMjU9SZXztAtgmbRojb4uXEGt3d22wfa1QK0X3HFBRzwQ6L/WBkK
+	 J+0N7o27SnFmwzP99KAlmg2Krpn2+oQySwLgObDmE5wP2jBXQBV/sa/1UynYQ4N1eDYJS
+	 +Ittj8XIMcFh/00ZC9gIkt9wGv//xAlkv6rvlBeLilG4ze54TzG3lIO/4+QOtT8FdAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kei6jyZ7;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FpIJnfel;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChSJ0ogI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4607606A327
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 07:16:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4607606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC6B606A31C
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 07:16:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kei6jyZ7;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FpIJnfel
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GMHI2653352
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 07:16:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	CzwlUGWZZVK4IVvDEVG9jb89r9mWfU0gpbyFuYGc9IU=; b=kei6jyZ7vggChH/f
-	jd4BA2OvhCcqX/A72Ij8BxHalyNN1dkgmsE7rNaBeeeoyhBWz90btb6EHG9ldOh0
-	wVkNJGVrdLBHVhYlx8td4k9ylNkgucQC3pyYpTfokyMijK5zyehHfBCwIaiZg4WN
-	1+n4T89D4U0Gyi+fW/m7uXzm3JURUTIhj4n0+Q0XkpNR2ytH4e6y2uvsfv+5PFt+
-	WIfiQ7cxud6NiOe79P7gntwK/RU5XAbwtwCsfpxadmySxgQw0b+p+R2E9mtj9bzP
-	cE+ElMzzKPrwvgFv4HVQ8vGk29XaVHW9Zh9HmoBVWhxe+iLmsqY5oEbNFD2nq7eJ
-	yruZxQ==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7mnene4s-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 07:16:16 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b45655b428so9522908a91.0
-        for <devicetree@vger.kernel.org>; Sun, 29 Nov 2026 23:16:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796022975; x=1796627775; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CzwlUGWZZVK4IVvDEVG9jb89r9mWfU0gpbyFuYGc9IU=;
-        b=FpIJnfelGWkf29b+pYLUMeCa0SJOf0m0UNOeRxBFayU47bOI+Cy1dWq12bQpWzh4Lo
-         /l3JScSyqeeDhHTXdumZcm9EbIUEJ14uu4j/2vb1/Lt8qtZag81EIoK2KMIT/tPY1PNQ
-         e/hA5TxCF+pCqRwBlzgDyZTt0GIOOYclahzM0qZSEIITFjSwjr5kPkMh0LA+MvJcJhpf
-         BhTLVoEyjUIavFkO2RI4ngmIHzAM00o0fdhXXc8RAwt+j9sqDyof/XMrDDO7zzqSviKl
-         BI1+RC56Aqx1ZFbE5PBiUi+AGUuqBgEKXUQtdUrsu++WGcy3B2501yFocz38hQxzkr7a
-         7RjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796022975; x=1796627775;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CzwlUGWZZVK4IVvDEVG9jb89r9mWfU0gpbyFuYGc9IU=;
-        b=BE208NltEexXLUNmhGST69j3lBnv0gAqYEcpiH/4QlFff03NtQAhbg8lEq33xwmjRb
-         BKi8nDtmOd/EVRLgPbSONAjEoIK9hHulLc8Aj9ZziGKSb4UtSZBVc10y2D0EhfZgnotO
-         8KjkssRdiXxFhBAq/i3QZshnIXWedvL8GhdfTmRByWqf1v+r6Py/wMAeumXsYdjbHrlB
-         I6HViQawpM4ZQOalyQwX/wsHTmTAMysUxQql643KQZVNviKu/Q26lALy3XeCaLs4eBRf
-         s5fuZyI5lbeTWlrnVTYqWO0axyMg4ZeRCsMbZqFFARnxUz4vPm12FFRYMLYJ8PUV1kMO
-         XpYQ==
-X-Gm-Message-State: APuU4Z9OO7HxltLj8AkQxxTvornYqkoeUto4KzZO6y9wwdBCNQYp4bf6
-	W6YMaWEFBfXLFD3ktDG2VVbGsYWgPsbYnaLvllDZNnGvXWQOG47vgxLReBtVEZax5MnNFSykWh6
-	GUdOpuH3GlYahC4ZypPiK7/vQuIeYJy/mL/aSHF222i/G1jzaelTt2Q7FuV6Hucyv
-X-Gm-Gg: AZFdTZfs0Tt7DRJ0rcv63avtBhi0HUVtRE+3dv0dJiknC1XdBZYYz+xX65HvDFpDiVi
-	rj7u+jCjfwZlF6EniArRPrI4h/Ybk1X1KELbHIk/O8kYE4KaXfXffCqiM/dNx2qzHT+FrLb49E3
-	1mqIfZVIrctojVrP9IDk8B7k9WwVpn4s14SRyvUPRHh9BSB6G6OFcMEoRh+5AEXb4bAVPV+mLP0
-	Q/gwuu9Gk6x4ZgCdwbaM9ljNx71eAbJoaxOSE+6/Cabo9VtBcGehwdkRPXCYPjOp860RoJ6iZRx
-	FLdyAQyv+n6GU/NwZlzD8baGzNoqZXHz2PUpnx9o/VgNUJ9G62Bc4yAvssbOFDXk/gwZuyVDvLe
-	eerklaAy3v6NMtxO6wx2+VH3YhOCv/VGQZmOqJibNPPGZ26MdEUEcygPYuGRc6QzmcpL6JDFG6A
-	8ruPJc
-X-Received: by 2002:a17:90b:3c07:b0:3ac:3588:b548 with SMTP id 98e67ed59e1d1-3b41c9b2529mr32404864a91.13.1796022975181;
-        Sun, 29 Nov 2026 23:16:15 -0800 (PST)
-X-Received: by 2002:a17:90b:3c07:b0:3ac:3588:b548 with SMTP id 98e67ed59e1d1-3b41c9b2529mr32404840a91.13.1796022974676;
-        Sun, 29 Nov 2026 23:16:14 -0800 (PST)
-Received: from [10.218.0.115] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b0f482bdsm35644554a91.14.2026.11.29.23.16.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 23:16:14 -0800 (PST)
-Message-ID: <d98707c8-1096-4d76-b204-d225441c2d8b@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 12:46:11 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChSJ0ogI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6401B1F00896;
+	Mon, 30 Nov 2026 07:16:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796023000;
+	bh=4hwypztrlpmrk2Goqo6b0qZRTDpSGpFJZIzZhDExh8w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ChSJ0ogIlCbsOMp5OIR3lIuvb8YPF+uHxi+s3usA3EaUoCGwr+tPHgPyTwQBRLOWL
+	 0BMCpisM1E36fxaV28lMv5hS1+q46ek6PUxbx1j3xCq6a42YjwX3RZQvejbPhYP8o0
+	 gAeCYhoXnuvqz1k0PWyk35KYTEnktz2iWxnJMWCP+UMNcO+XJPgsSIwELdnUTZOon2
+	 bWEs4gygO0e7hWMe11KZDqe+KJBqse7X8pufJk3f1K3KhNlQpi1AFw86ZFTZ9v/ax9
+	 mfncioYwBT/R5SIFjR1XRiS/0dkfPeNMaIcyFseb29CXGaxbleF6JfEQD5bMyFtRhK
+	 TbdeDgw9BggQQ==
+Message-ID: <sashiko-outbox-240571@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4] arm64: dts: qcom: Add Microsoft Surface Laptop 8th
+ Edition
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gopikrishna Garmidi" <gopikrishna.garmidi@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261129-mahua-surface-laptop-v4-1-b6ceb31303fd@oss.qualcomm.com>
+References: <20261129-mahua-surface-laptop-v4-1-b6ceb31303fd@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 07:16:39 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -113,170 +59,249 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: nord: Add EL2 overlay for remoteproc
- SMMU mappings
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261113-nord_soccp_el2_dt_change-v1-1-2a7aa55d97dd@oss.qualcomm.com>
- <sashiko-outbox-212822@kernel.org>
-Content-Language: en-US
-From: Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>
-In-Reply-To: <sashiko-outbox-212822@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: dgOc4X7bfKkri0tINMBFKclZ9S6zE55U
-X-Authority-Analysis: v=2.4 cv=Rf8FmFtv c=1 sm=1 tr=0 ts=6b0d22c0 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=8RXn9NeHe1Km75BPpvgA:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX09Pd9LnFuV4S
- oc08utjrzpEz2boIPjlKWVBsh/3XLEiLmfbuFuxeorzmE4tEOlDtza5KmJdqvbtblqlPM4LmzaQ
- TzTXFxHcpMfMYpjKSc4t15jF3haRZCUYJMs4857LOOn0eKFB9IKJKuAT49FDCsLXYPBizfIKQ76
- Fm38ixlqROMFVw3iTYU868PuHAGvcrRu1DAq41CUY6qMbzAMiHmCQrtwzMzexDBuKdN+kQLcCDo
- nogDE/vXCoooToqewF5VeWMMHPi3XfLfG3gtUGIm6I7LXkpEkFSWeOo56e+0zMgRhjK8bWKnxDg
- BhMG6fWcJ+/QqhP+HZC0zXC/t3LC9dAZfRrY9Jy7EBgYQp6UhE6EnKNjMo7ESB6z+VkDAxRpO9n
- X+UTrQcan+u93uuPkMYTJbCKwQE+u+81OFrsfwuL/jChRzUdoVqEVE0BdIi9e2lWP4g8jAKS3pq
- 6fUTj5hGrIl54tmQYDA==
-X-Proofpoint-GUID: dgOc4X7bfKkri0tINMBFKclZ9S6zE55U
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX2ObGBORFpy5s
- ZF127I6jKUec82z+KYl6tSM+5xKqg12Arwe/ADz79i92lHb9iebJwCGBnHfI8Y1KHVfNui6D5Ct
- iJTGgJwz4uhEqtAnro1eZPmiMVQ9nqQ=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0 impostorscore=0
- priorityscore=1501 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300028
 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] arm64: dts: qcom: root compatible mismatch breaks
+  ssam_platform_hub_probe()
+- [Medium] arm64: dts: qcom: re-added L4F0 regulator and stale CoB rail
+  overrides
+- [Medium] arm64: dts: qcom: missing qcom,uefi-rtc-info property on
+  pmk8850_rtc
+- [Low] arm64: dts: qcom: legacy RPMh regulator phandle and
+  regulator-name format
+--
 
+commit 25f14792a9751d8f7285b0da2eaf22af4fd33acf
+Author: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
 
-On 11/13/2026 6:37 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] arm64: dts: qcom: unresolved remoteproc_soccp target in
->    nord-embedded-el2.dtso
-> - [High] arm64: dts: qcom: remoteproc_adsp iommus conflicts with
->    early_boot attach
-> - [Medium] arm64: dts: qcom: remoteproc_soccp iommus exceeds PAS binding
->    maxItems
-> --
-> 
-> commit 7c3911549648c2c9a04bb237b67646f8107b1680
-> Author: Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>
-> 
-> arm64: dts: qcom: nord: Add EL2 overlay for remoteproc SMMU mappings
-> 
-> This commit adds the nord-embedded-el2.dtso overlay to define IOMMU
-> streams for the ADSP, CDSP, and SoCCP remoteprocs when booting Nord
-> boards at EL2, and builds -el2.dtb variants for nord-ride-embedded and
-> nord-rrd.
-> 
->> diff --git a/arch/arm64/boot/dts/qcom/nord-embedded-el2.dtso b/arch/arm64/boot/dts/qcom/nord-embedded-el2.dtso
->> new file mode 100644
->> index 0000000000000..50c5057f6683a
->> --- /dev/null
->> +++ b/arch/arm64/boot/dts/qcom/nord-embedded-el2.dtso
->> @@ -0,0 +1,32 @@
->> +// SPDX-License-Identifier: BSD-3-Clause
->> +/*
->> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
->> + */
->> +
->> +/dts-v1/;
->> +/plugin/;
->> +
->> +&remoteproc_adsp {
->> +	iommus = <&apps_smmu_0 0x09e0 0x0>;
->> +};
-> 
-> [Severity: High]
-> Does adding iommus to remoteproc_adsp break ADSP bringup when booting at
-> EL2?
+arm64: dts: qcom: Add Microsoft Surface Laptop 8th Edition
 
+This commit adds the devicetree for the Mahua-based Microsoft Surface
+Laptop 8th Edition (13.8 inch).
 
-   The remoteproc_soccp label is added by "[PATCH v4 0/3] arm64: dts: qcom:
-   nord: Enable SoCCP remoteproc support", which is listed as a dependency.
-   With that series applied, the overlay applies cleanly.
+> diff --git a/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13=
+p8.dts b/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13p8.dts
+> new file mode 100644
+> index 0000000000000..8bb96cc73ebaa
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/mahua-microsoft-surface-laptop-8-13p8.dts
+> @@ -0,0 +1,965 @@
+> +// SPDX-License-Identifier: BSD-3-Clause
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + */
+> +/dts-v1/;
+> +
+> +#include "mahua.dtsi"
+> +
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/input/gpio-keys.h>
+> +#include <dt-bindings/input/input.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+> +
+> +/ {
+> +	model =3D "Microsoft Surface Laptop 8th Edition (13.8 inch)";
+> +	compatible =3D "microsoft,surface-laptop-8-13p8", "qcom,mahua";
 
+[Severity: High]
+Does the root compatible string mismatch ssam_platform_hub_of_match in
+drivers/platform/surface/surface_aggregator_registry.c?
 
+Commit e93536b1fcf7 ("platform/surface: aggregator_registry: Add Surface
+Laptop 8th Edition") added the match entry with the v1 compatible string
+"microsoft,surface-laptop-8-13in".  When ssam_platform_hub_probe() calls
+of_machine_get_match_data(ssam_platform_hub_of_match), it returns NULL
+for "microsoft,surface-laptop-8-13p8" and fails with -ENODEV, leaving the
+SAM keyboard, fan, and platform profile devices unregistered.
 
-> 
-> In drivers/remoteproc/qcom_q6v5_pas.c, nord_adsp_resource sets
-> .early_boot = true, so qcom_pas_probe() sets pas->rproc->state to
-> RPROC_DETACHED and rproc_boot() calls rproc_attach() instead of
-> rproc_fw_boot().  Because rproc->has_iommu is now true, rproc_attach() ->
-> rproc_enable_iommu() attaches an empty IOMMU paging domain to stream
-> 0x09e0, while qcom_pas_attach() never calls qcom_pas_map_carveout(),
-> causing immediate SMMU translation faults if the bootloader started ADSP.
-> If ADSP was not pre-started, qcom_pas_attach() resets state to
-> RPROC_OFFLINE and returns -EINVAL, and rproc_boot() exits without falling
-> back to rproc_fw_boot().
-> 
->> +
->> +&remoteproc_cdsp0 {
->> +	iommus = <&apps_smmu_2 0x0360 0x0>;
->> +};
->> +
->> +&remoteproc_cdsp1 {
->> +	iommus = <&apps_smmu_2 0x0760 0x0>;
->> +};
->> +
->> +&remoteproc_cdsp2 {
->> +	iommus = <&apps_smmu_2 0x0b60 0x0>;
->> +};
->> +
->> +&remoteproc_cdsp3 {
->> +	iommus = <&apps_smmu_2 0x0f60 0x0>;
->> +};
->> +
->> +&remoteproc_soccp {
->> +	iommus = <&apps_smmu_0 0x1960 0x5>,
->> +		 <&apps_smmu_0 0x1966 0x0>;
->> +};
-> 
-> [Severity: High]
-> Does targeting &remoteproc_soccp break the dtbs build when
-> CONFIG_ARCH_QCOM is enabled?
-> 
+[ ... ]
 
-   The ADSP is moved to RPROC_DETACHED only when early_boot is set and
-   qcom_pas_is_running() returns true. Otherwise it boots through
-   rproc_fw_boot(), which maps the carveout, so the "-EINVAL with no
-   fallback" case does not happen. On EL2 boot the ADSP is not started
-   before Linux, so the attach path is not taken. I will make this clear
-   in the commit message in v2.
+> +&rpmh_vregs_b_e0 {
+> +	vreg_bob1_e0: bob1 {
+> +		regulator-name =3D "vreg_bob1_e0";
+> +		regulator-min-microvolt =3D <2200000>;
+> +		regulator-max-microvolt =3D <4224000>;
+> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_AUTO>;
+> +	};
+> +
+> +	vreg_bob2_e0: bob2 {
+> +		regulator-name =3D "vreg_bob2_e0";
+> +		regulator-min-microvolt =3D <2540000>;
+> +		regulator-max-microvolt =3D <3600000>;
+> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_AUTO>;
+> +	};
+> +
+> +	vreg_l2b_e0_2p9: ldo2 {
+> +		regulator-name =3D "vreg_l2b_e0_2p9";
+> +		regulator-min-microvolt =3D <1804000>;
+> +		regulator-max-microvolt =3D <2904000>;
+> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
+> +	};
+> +
+> +	vreg_l8b_e0_3p3: ldo8 {
+> +		regulator-name =3D "vreg_l8b_e0_3p3";
+> +		regulator-min-microvolt =3D <3304000>;
+> +		regulator-max-microvolt =3D <3304000>;
+> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
+> +	};
+> +
+> +	vreg_l9b_e0_2p9: ldo9 {
+> +		regulator-name =3D "vreg_l9b_e0_2p9";
+> +		regulator-min-microvolt =3D <2960000>;
+> +		regulator-max-microvolt =3D <2960000>;
+> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
+> +	};
+> +
+> +	vreg_l12b_e0_1p14: ldo12 {
+> +		regulator-name =3D "vreg_l12b_e0_1p14";
+> +		regulator-min-microvolt =3D <1144000>;
+> +		regulator-max-microvolt =3D <1144000>;
+> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
+> +	};
+> +
+> +	vreg_l17b_e0_2p4: ldo17 {
+> +		regulator-name =3D "vreg_l17b_e0_2p4";
+> +		regulator-min-microvolt =3D <2400000>;
+> +		regulator-max-microvolt =3D <2700000>;
+> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
+> +	};
+> +};
+> +
+> +&rpmh_vregs_f_e0 {
+> +	vreg_s7f_e0_1p32: smps7 {
+> +		regulator-name =3D "vreg_s7f_e0_1p32";
+> +		regulator-min-microvolt =3D <1320000>;
+> +		regulator-max-microvolt =3D <1352000>;
+> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
+> +	};
+> +
+> +	vreg_s8f_e0_0p95: smps8 {
+> +		regulator-name =3D "vreg_s8f_e0_0p95";
+> +		regulator-min-microvolt =3D <952000>;
+> +		regulator-max-microvolt =3D <1200000>;
+> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
+> +	};
 
+[Severity: Low]
+This isn't a bug, but the board-level RPMh regulators under
+rpmh_vregs_b_e0, rpmh_vregs_f_e0, and rpmh_vregs_f_e1 still use the old
+vreg_<rail>_e<idx>_<voltage> naming format instead of the schematic
+format (vreg_l2b0, vreg_l8b0, vreg_s7f0, etc.) unified in commit
+fbd35c7b770a ("arm64: dts: qcom: Unify Glymur/Mahua regulator handles").
 
-> Neither nord.dtsi, nord-embedded.dtsi, nord-ride-embedded.dts, nor
-> nord-rrd.dts defines a remoteproc_soccp label yet.  When Makefile builds
-> nord-ride-embedded-el2.dtb and nord-rrd-el2.dtb, fdtoverlay fails in
-> overlay_fixup_phandle() with -FDT_ERR_NOTFOUND because remoteproc_soccp
-> is missing from /__symbols__ in the base DTBs.
-> 
-> [Severity: Medium]
-> Does specifying two iommus entries on remoteproc_soccp violate the PAS
-> Devicetree binding and driver expectations?
-> 
+> +	vreg_l4f_e0_0p3: ldo4 {
+> +		regulator-name =3D "vreg_l4f_e0_0p3";
+> +		regulator-min-microvolt =3D <1080000>;
+> +		regulator-max-microvolt =3D <1200000>;
+> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
+> +	};
+> +};
+> +
+> +&rpmh_vregs_f_e1 {
+> +	vreg_s7f_e1_0p3: smps7 {
+> +		regulator-name =3D "vreg_s7f_e1_0p3";
+> +		regulator-min-microvolt =3D <300000>;
+> +		regulator-max-microvolt =3D <1200000>;
+> +		regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
+> +	};
+> +};
+> +
+> +&vreg_l7b0 {
+> +	regulator-min-microvolt =3D <2790000>;
+> +	regulator-max-microvolt =3D <2792000>;
+> +};
+> +
+> +&vreg_l1c1 {
+> +	regulator-min-microvolt =3D <832000>;
+> +	regulator-max-microvolt =3D <832000>;
+> +};
+> +
+> +&vreg_l2c1 {
+> +	regulator-min-microvolt =3D <1144000>;
+> +	regulator-max-microvolt =3D <1144000>;
+> +};
+> +
+> +&vreg_l3c1 {
+> +	regulator-min-microvolt =3D <890000>;
+> +	regulator-max-microvolt =3D <980000>;
+> +};
+> +
+> +&vreg_l4c1 {
+> +	regulator-min-microvolt =3D <720000>;
+> +	regulator-max-microvolt =3D <720000>;
+> +};
+> +
+> +&vreg_l2f0 {
+> +	regulator-min-microvolt =3D <832000>;
+> +	regulator-max-microvolt =3D <832000>;
+> +};
+> +
+> +&vreg_l3f0 {
+> +	regulator-min-microvolt =3D <720000>;
+> +	regulator-max-microvolt =3D <720000>;
+> +};
+> +
+> +&vreg_s9f0 {
+> +	regulator-min-microvolt =3D <1900000>;
+> +	regulator-max-microvolt =3D <2000000>;
+> +};
+> +
+> +&vreg_l1h0 {
+> +	regulator-min-microvolt =3D <832000>;
+> +	regulator-max-microvolt =3D <832000>;
+> +};
+> +
+> +&vreg_l2h0 {
+> +	regulator-min-microvolt =3D <832000>;
+> +	regulator-max-microvolt =3D <832000>;
+> +};
+> +
+> +&vreg_l3h0 {
+> +	regulator-min-microvolt =3D <320000>;
+> +	regulator-max-microvolt =3D <2000000>;
+> +};
+> +
+> +&vreg_l4h0 {
+> +	regulator-min-microvolt =3D <1080000>;
+> +	regulator-max-microvolt =3D <1320000>;
+> +};
 
-   This is handled by the dependency "[PATCH RFC 0/2] Add binding and fix
-   SoCCP carveout for booting Nord devices at EL2". It allows two iommus
-   entries for SoCCP and maps the carveout with IOMMU_PRIV. The NordSoCCP
-   match entry comes from "[PATCH v2 0/2] Add binding and driver for Nord
-   SoCCP".
+[Severity: Medium]
+Should ldo4 under rpmh_vregs_f_e0 and these 12 CoB rail overrides be
+dropped?
 
-> Documentation/devicetree/bindings/remoteproc/qcom,pas-common.yaml
-> restricts iommus to maxItems: 1, which causes dtbs_check to fail.  In
-> addition, qcom_q6v5_pas has no Nord SoCCP match entry yet, and
-> qcom_pas_map_carveout() maps carveouts with IOMMU_READ | IOMMU_WRITE
-> without the IOMMU_PRIV flag needed for the privileged SoCCP stream.
-> 
+L4F0 is VDD_LPI_MX, which is controlled by RPMh as an ARC/RPMHPD power
+domain and was removed across Glymur/Mahua DTs in commit b7ff5f19bb27
+("arm64: dts: qcom: glymur: Drop L4F0"); exposing it here as an unused
+VRM regulator allows regulator late cleanup to disable or misconfigure
+it.
 
+In addition, the 12 overrides from vreg_l7b0 through vreg_l4h0 revert the
+consolidated on-SoC peripheral rail voltages in glymur-cob.dtsi back to
+the stale glymur-crd.dtsi values that commit 6fdce1f4a17b ("arm64: dts:
+qcom: Consolidate Glymur CoB power grid") replaced, causing
+qcom-rpmh-regulator to program lower voltages on these on-SoC USB/PCIe
+PHY, eUSB2 repeater, PLL, TCSR, and DDR/QFPROM rails at probe time.
 
-   Thanks,
-   Anurag
+[ ... ]
+
+> +&pmk8850_rtc {
+> +	qcom,no-alarm;
+> +};
+
+[Severity: Medium]
+Is qcom,uefi-rtc-info missing on pmk8850_rtc?
+
+Commit d3daf22e99cd ("firmware: qcom: scm: Allow QSEECOM on Surface
+Laptop 8th Edition") enabled QSEECOM on this board to access the RTC
+offset stored in UEFI variables, and pmk8850.dtsi does not define an
+offset nvmem cell or qcom,uefi-rtc-info.  Without qcom,uefi-rtc-info
+here, pm8xxx_rtc_probe_offset() leaves rtc_dd->use_uefi unset, so RTC
+reads return the raw unadjusted PMIC counter and pm8xxx_rtc_set_time()
+fails with -ENODEV.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-mahua-surf=
+ace-laptop-v4-1-b6ceb31303fd@oss.qualcomm.com?part=3D1
