@@ -1,104 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039207;
-	b=yZqAEYeDcqA9+RJ47ctvFasO0Vf3BC5Tx5fjccumsxnoMyo9g3k5oW76CLqi0leyo9xG
-	 iBtiNcYNyD/aqLl5ozcLdAEW7KXlxTqtCuf2RTqylvkogYhpuHM7UlZCN6bVyTvRLULn3
-	 BX8SkWfXlbklPBjOQGzps982fADorMMTkhEO3FziQRoCnxsT0u5XN0F591Z2YhcMCWe9m
-	 xA/cOTJserc9906FuRQppVN0LPwhzcyg3bdcujfhsLlklY/JNGmcH8QFECsd2Gu2En1Og
-	 vehgm6n8TzA4Fz2d9fkMXyMN73KLZQspdhCCamRwV63g9qdl+rT0riisRslGrl0NisQ==
+	t=1796039630;
+	b=UUgSqfVPK6iuueWqQdMFLX/RYGZuOWIbJoxFtXpPftP8VHKRpUwP+hizHopf/OssHD+t
+	 WyT4Hz9FYnJhQt8DcjE0eMOfcu0dQ2L4a1Edio4f3hIxzaJQ8f4TaSW6EHgMKhWCH7y1H
+	 70yDTtSK+LjvEUsRMZbLWGm3egQY7rCa2hyzOQlfFf+MRvX4l8iUQ+W/dC7oH7g60w2Dl
+	 0rrQ+s2uJVDaMoHGHnQnEd1CXJCpBV32VlR44sXquuOudnDXX8vOIF6T6UOlTr5rDXliW
+	 C4WqKaSVD/ANrPgn6W8pXD88Dzp80qdioOxKpwPUAFXUAhK7IFREF+qXR3+Cq3oiH8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039207;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=62IVNgsBCnSxuHof/WM6MEK1rotOkd19GLQ36/elvLQ=;
-	b=x8eLCCHtiCDXIXppBtDvpcPstK/KH8YupC76Zyo+gaP/kfQU8wcahoy7AaaUQ00Z1KRr
-	 pmpTVEt0+R9NcfLzfpIFHoqKUVAFuXzTXKsKFSHboU0EVVsAypRujTXgPzV6rayJeQ9in
-	 B1qPyFFQyftHDRoFpzo54vf0tva/m7b6Yf5XAxFR5ZCdzROZobKpnsoD/VWj+3qT1rRnH
-	 NwsR2TcrOmA8c6EdoIk3CsVD7s5dZOPDBsnmX5xw6YgVm46N0jDnO46PDGbWnMeF/kFuU
-	 8QrBxKWCxU8uZpen+krYy5wW0FId1HAvaVv7jMzsn+JNQyNQMEX2faLfNqVpnQ6SSyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039630;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=YrLW5cDvWYWe9GvzpmnWfvo1nA9QYMnyB4zqX5S+B6s=;
+	b=35yjBfewy++SkAtgLRcerLsshYQD0qRI6Q7vqwr8eq9XEuyiEmCsxeqORhVE8xseO8qo
+	 xL2YsCOlgnRxGHKyL6H2qraBldXnl5iTYt76/+7VmGGahO4a42HiVsOKf/unMwAnHCRNr
+	 uAdZ3Wp4B7HRbu3IDYiH8yzqj9anDR/r0TwcjvOrHt2B1IcsCILzzhqjwfAj5T5Bgyaqn
+	 jmSA1J0Tr/iL5vir5mYdicn6iNuZ7Esaleff+X7zzEdfvJpIJDTB8DaNJIjiBxnsvDIqY
+	 XFYcgFY0DW7IbnJje98rQfKj1y2skIqqicENTEQ+36iBdt97xvECAEsmCaatK91VFNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lSiQEGF+;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1Ykk96W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A383B606A330
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:46:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A383B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E13606A33D
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:53:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lSiQEGF+
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5198302d38so956902166b.0
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 03:46:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796039205; x=1796644005; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=62IVNgsBCnSxuHof/WM6MEK1rotOkd19GLQ36/elvLQ=;
-        b=lSiQEGF+dLrEKe6SGHOlByXP/K2giZXyX5l/Ef43Zp/kd2SwBtQv+s7IGoB8Xg2Fvo
-         +ABna1+lacwzgsE3rlVIMKKRVmUkyRvxQ2QLmgo3Sns3APJVZUbNpfnL4QtQzUzxxtfl
-         /OHZKyG+rTk3IOSp+DHd/064uts9SBQWVsTElICSlkq+hSs0bUfEeiPaspUWFOx0//Bp
-         F6g4sm2W+PH5CJRfbjCQjbi/QFV723j6gP+8P6A8m3stThl2zDgA5gm6qgV4ipO/wUbE
-         ydlSgTaOwbCkkYYLKlilwYYOd7e3kEKiXxK2ZJJJf6GdcVqYcFFDVJl9VmvD1zV5rYmL
-         gPEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796039205; x=1796644005;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=62IVNgsBCnSxuHof/WM6MEK1rotOkd19GLQ36/elvLQ=;
-        b=lRRy1GxDpKQEFZphvcniVJzhGK+nRmA6W6+ezhHZEQSijDZPVK45RzgAYav6yR5f7Y
-         55iDZb6vO7q1ZQbQI4zVQEevQ8G6k8YjN7sTsQForgBJMh7chDIf29ZJCVLBnCPZGsDY
-         qYJy6sgOPrE7mGwIlOLN2ZgiSdO9y8G+eAarXTTqXCGZRQZTcjDCF8U4hHGcN1QaZeRt
-         2gM0NblKvIvF/iEnTK/MX0NOvPz1G+fGOFbLQOom/sa1XgtgOJFwdtEY9o4Wqc11HtWr
-         BP0c7JzqlbxiSQp6v0cDizpHGzckkLGowu2v96OqsvGF1sCGhY+Us5HuljQhw7CNuH6V
-         iD5w==
-X-Forwarded-Encrypted: i=1; AL+hErHQ57hw4UNm3+s+tNJGPgy034Nj66ob3n8uwqYGfCNod/tkaX64q6Ew4ahbLsC1ai+tyR9/ggEdwgXW@vger.kernel.org
-X-Gm-Message-State: APuU4Z9lZFgcWHZCZchBnQaT7J7es3ADcjxPgYpWFkLcDfJj9HlKttn0
-	fQYHYm4mrsn0XXAPUkmFYc5LA8sNytZDz8bEBqS3vqHnzxPZMDIo7yad
-X-Gm-Gg: AZFdTZcUFj4K5srWJo+CF3WA6jYPJkELNtqD6YKHIwzXSe78RZ1XXmYIiPCvnAru4ce
-	WqbLILyrre7c3Dgo2lo+Nh4fDwFMr1bYUvLkxoXUtO58F28pW2CA4QqAB4qu3bx584sQzxkIW3f
-	W9Js33ljOeCLWImR7GQ/mqQyvVdwOMP+EwNYlqwiWvc/84PzHkd/FLLyVVhUy98ntedJ4QPUyAE
-	5FleZ0/lDhCW0ogJuqLJ56jMBkfYBpOL6IkAIHjtBOR4XLZ7tXtvSi1eKhu0+dNZinhlkCBaidN
-	JdkiZwdj7Pbg3uepyZOYxHtsa1iyenanhHpS2f2OI+mKQxUwHLqY4lZayLyHt5efaXztGoZ/zM/
-	oq7BlKMgRpYPYbElZM6T3065sSGVG526/jb4fm8SKK7bA4f9jv6ML9VO/HrrpfcBscCQuXoBcRs
-	5IhPelBmfjHXkI8tjnWXzv0AKlKdC4VXhs7SQ7X/RNlnXTEMHGFobhBAG5DB4N/jsQgqgIovirz
-	KMYdVyNb8H1oYmb1pkWyrVi6jRcgqPq5gZDAQZZbw1S2jPpFuLATkq4b84x1NUUGb/oHBfRIbf3
-	kS0jzOQxt8uESpXmWH2sIDTcUnnGzP+T9SxeQ8EbGB/uzoAwwUfpOF1eGHe+lCWYDOJXCsDu1cC
-	3Am+Duxhx/VgBnNScHaoxnUNgA+rrLbot3N9cf7dyEyVRRc4MwwS0x9xPGLa+596OVwuG8TenKv
-	0=
-X-Received: by 2002:a17:906:d14f:b0:c29:f5d8:9c82 with SMTP id a640c23a62f3a-c513aaefd6bmr2117250866b.49.1796039205077;
-        Mon, 30 Nov 2026 03:46:45 -0800 (PST)
-Received: from iku.lan ([2a00:23c8:254f:fd01:92f4:b3d7:efee:dbff])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b33a596f9csm35093838f8f.12.2026.11.30.03.46.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:46:44 -0800 (PST)
-From: Prabhakar <prabhakar.csengg@gmail.com>
-X-Google-Original-From: Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-renesas-soc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Prabhakar <prabhakar.csengg+renesas@gmail.com>,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: [PATCH v2 6/6] arm64: dts: renesas: r9a09g087: Drop GBETH filter properties
-Date: Mon, 30 Nov 2026 11:46:35 +0000
-Message-ID: <20261130114635.2828952-7-prabhakar.mahadev-lad.rj@bp.renesas.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130114635.2828952-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-References: <20261130114635.2828952-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1Ykk96W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D6C61F00897;
+	Mon, 30 Nov 2026 11:53:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796039629;
+	bh=YrLW5cDvWYWe9GvzpmnWfvo1nA9QYMnyB4zqX5S+B6s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=B1Ykk96WLFjECf7At67eBIqcrlTyog8lA3TgdEWyJdQGu0qengt70RcOjbcTKqXRM
+	 mrcQA1BzfeykL1oh2j+Fb7ySxBES/0yIk6OUQyyrpJtlegI0+IXvzU841DNdzWhTsq
+	 k4HOw6W+b6mfdx4PZFGrwIID8f9j3JBqM8MoefHyg3b0OM4+EAKc1Q1rHP9E3AYbRx
+	 miF8SRYR7WQQ8lOHYojzrE+i6/lYUHslAQRrQWAxfZYoAR0D4Tvq6RH6BKAPg4crJB
+	 +3PhP44+EvFHd/FvFdA15hDxBlwA+VY4gnmeKJWEMgDuZ5iZBuIeh7uaZgVIT/+wWK
+	 meVWxGmTsM5lg==
+Message-ID: <sashiko-outbox-240985@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 09/13] drm/tegra: Convert to use atomic versions of
+ drm_encoder_helper_funcs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Svyatoslav Ryhel" <clamor95@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261130114155.72920-10-clamor95@gmail.com>
+References: <20261130114155.72920-1-clamor95@gmail.com>
+ <20261130114155.72920-10-clamor95@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 11:53:48 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,59 +60,135 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/tegra: NULL dereference from new state lookup in
+  atomic_disable()
+- [Low] drm/tegra: redundant tegra_dsi_get_state() in
+  tegra_dsi_encoder_enable()
+--
 
-Both 'snps,perfect-filter-entries' and 'snps,multicast-filter-bins' are
-discoverable from the MAC hardware feature registers of the GMAC IPs on
-RZ/N2H. The stmmac driver does not parse these properties for
-"snps,dwmac-5.20", and derives the number of perfect filter entries and
-hash table bins from the hardware feature registers instead.
+commit 74ebbfecbca273aa0938d93154bb9f25f3ba63aa
+Author: Svyatoslav Ryhel <clamor95@gmail.com>
 
-Drop the redundant properties. No functional change.
+drm/tegra: Convert to use atomic versions of drm_encoder_helper_funcs
 
-Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
----
-v2:
-  - No changes
-v1: https://lore.kernel.org/all/20261125121448.180847-7-prabhakar.mahadev-lad.rj@bp.renesas.com/
----
- arch/arm64/boot/dts/renesas/r9a09g087.dtsi | 6 ------
- 1 file changed, 6 deletions(-)
+This commit converts the Tegra DSI, HDMI, RGB, and SOR encoder helpers from
+the legacy enable() and disable() callbacks to atomic_enable() and
+atomic_disable().
 
-diff --git a/arch/arm64/boot/dts/renesas/r9a09g087.dtsi b/arch/arm64/boot/dts/renesas/r9a09g087.dtsi
-index 68c8daed557b..0e8ad031e14d 100644
---- a/arch/arm64/boot/dts/renesas/r9a09g087.dtsi
-+++ b/arch/arm64/boot/dts/renesas/r9a09g087.dtsi
-@@ -568,8 +568,6 @@ gmac0: ethernet@80100000 {
- 			resets = <&cpg 400>, <&cpg 401>;
- 			reset-names = "stmmaceth", "ahb";
- 			power-domains = <&cpg>;
--			snps,multicast-filter-bins = <256>;
--			snps,perfect-filter-entries = <32>;
- 			rx-fifo-depth = <8192>;
- 			tx-fifo-depth = <8192>;
- 			snps,fixed-burst;
-@@ -724,8 +722,6 @@ gmac1: ethernet@92000000 {
- 			resets = <&cpg 416>, <&cpg 417>;
- 			reset-names = "stmmaceth", "ahb";
- 			power-domains = <&cpg>;
--			snps,multicast-filter-bins = <256>;
--			snps,perfect-filter-entries = <32>;
- 			rx-fifo-depth = <8192>;
- 			tx-fifo-depth = <8192>;
- 			snps,fixed-burst;
-@@ -880,8 +876,6 @@ gmac2: ethernet@92010000 {
- 			resets = <&cpg 418>, <&cpg 419>;
- 			reset-names = "stmmaceth", "ahb";
- 			power-domains = <&cpg>;
--			snps,multicast-filter-bins = <256>;
--			snps,perfect-filter-entries = <32>;
- 			rx-fifo-depth = <8192>;
- 			tx-fifo-depth = <8192>;
- 			snps,fixed-burst;
--- 
-2.56.1
+> diff --git a/drivers/gpu/drm/tegra/dsi.c b/drivers/gpu/drm/tegra/dsi.c
+> index 6d6adc485e51e..dd3fc09f57487 100644
+> --- a/drivers/gpu/drm/tegra/dsi.c
+> +++ b/drivers/gpu/drm/tegra/dsi.c
 
+[ ... ]
+
+> @@ -855,14 +863,21 @@ static void tegra_dsi_unprepare(struct tegra_dsi *d=
+si)
+>  		dev_err(dsi->dev, "failed to suspend: %d\n", err);
+>  }
+> =20
+> -static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
+> +static void tegra_dsi_encoder_disable(struct drm_encoder *encoder,
+> +				      struct drm_atomic_commit *comm_state)
+>  {
+>  	struct tegra_output *output =3D encoder_to_output(encoder);
+> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
+>  	struct tegra_dsi *dsi =3D to_dsi(output);
+> +	struct drm_connector_state *conn_state;
+> +	struct drm_connector *connector;
+> +	struct tegra_dc *dc;
+>  	u32 value;
+>  	int err;
+> =20
+> +	connector =3D drm_atomic_get_new_connector_for_encoder(comm_state, enco=
+der);
+> +	conn_state =3D drm_atomic_get_new_connector_state(comm_state, connector=
+);
+> +	dc =3D to_tegra_dc(conn_state->crtc);
+
+[Severity: High]
+Does looking up the new connector state in atomic_disable() cause a NULL
+pointer dereference when disabling an output?
+
+When an output is disabled, update_connector_routing() clears
+new_conn_state->best_encoder to NULL before the commit phase runs
+atomic_disable().  drm_atomic_get_new_connector_for_encoder() then returns
+NULL, and drm_atomic_get_new_connector_state() dereferences connector->inde=
+x.
+Even if the connector were being moved to another CRTC, the new state would
+point to the new CRTC rather than the old CRTC that was driving this encode=
+r.
+
+The same regression is present in tegra_hdmi_encoder_disable(),
+tegra_sor_hdmi_disable(), and tegra_sor_dp_disable().  These disable
+callbacks should query the old state via
+drm_atomic_get_old_connector_for_encoder() and
+drm_atomic_get_old_connector_state() (or drm_atomic_get_old_crtc_for_encode=
+r()).
+
+> @@ -919,16 +934,26 @@ static int tegra_dsi_prepare(struct tegra_dsi *dsi)
+>  	return 0;
+>  }
+> =20
+> -static void tegra_dsi_encoder_enable(struct drm_encoder *encoder)
+> +static void tegra_dsi_encoder_enable(struct drm_encoder *encoder,
+> +				     struct drm_atomic_commit *comm_state)
+>  {
+> -	struct drm_display_mode *mode =3D &encoder->crtc->state->adjusted_mode;
+>  	struct tegra_output *output =3D encoder_to_output(encoder);
+> -	struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
+>  	struct tegra_dsi *dsi =3D to_dsi(output);
+> +	struct drm_connector_state *conn_state;
+> +	struct drm_crtc_state *crtc_state;
+> +	struct drm_connector *connector;
+>  	struct tegra_dsi_state *state;
+> +	struct drm_display_mode *mode;
+> +	struct tegra_dc *dc;
+>  	u32 value;
+>  	int err;
+> =20
+> +	connector =3D drm_atomic_get_new_connector_for_encoder(comm_state, enco=
+der);
+> +	conn_state =3D drm_atomic_get_new_connector_state(comm_state, connector=
+);
+> +	crtc_state =3D drm_atomic_get_new_crtc_state(comm_state, conn_state->cr=
+tc);
+> +	dc =3D to_tegra_dc(conn_state->crtc);
+> +	mode =3D &crtc_state->adjusted_mode;
+> +
+>  	err =3D tegra_dsi_prepare(dsi);
+>  	if (err < 0) {
+>  		dev_err(dsi->dev, "failed to prepare: %d\n", err);
+> @@ -944,7 +969,7 @@ static void tegra_dsi_encoder_enable(struct drm_encod=
+er *encoder)
+>  	if (value & DSI_POWER_CONTROL_ENABLE)
+>  		tegra_dsi_disable(dsi);
+> =20
+> -	state =3D tegra_dsi_get_state(dsi);
+> +	state =3D tegra_dsi_get_state(dsi, comm_state);
+> =20
+>  	tegra_dsi_set_timeout(dsi, state->bclk, state->vrefresh);
+> =20
+> @@ -957,7 +982,7 @@ static void tegra_dsi_encoder_enable(struct drm_encod=
+er *encoder)
+>  	if (output->panel)
+>  		drm_panel_prepare(output->panel);
+> =20
+> -	tegra_dsi_configure(dsi, dc->pipe, mode);
+> +	tegra_dsi_configure(dsi, dc->pipe, mode, comm_state);
+
+[Severity: Low]
+As reported by Mikko Perttunen on v8 [1], since tegra_dsi_encoder_enable()
+already retrieves conn_state via drm_atomic_get_new_connector_state(), can =
+it
+use to_dsi_state(conn_state) directly and pass struct tegra_dsi_state * into
+tegra_dsi_configure() so tegra_dsi_get_state() can be dropped?
+
+[1] https://lore.kernel.org/r/mxfdX1kqQz209wWYqFOofg@nvidia.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130114155.7292=
+0-1-clamor95@gmail.com?part=3D9
