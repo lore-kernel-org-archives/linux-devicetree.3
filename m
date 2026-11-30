@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796070639;
-	b=gjenoJagYSxUU/XWe02zdKdnr+uQDfCoJOHr1o9p+IvnVzaYMOuD+hwZpL/pVAfyhE5g
-	 NZdlp3jt2lb5S8ib+0gyw3pDClJEosmpcHh5xi1rjYBy1BEraxX2X9r3r1LeC2wG7g9u1
-	 DkHaK86P+eUla5N32P8V2rtx3LwkZceLps5C15+KP1vJ6AEaxSA0RwTLLpmN439NC56FA
-	 w7QdquNvhw9SZKMnutRW+ynhO21CY97oq5Y0bA+jMDpSa4qrULoZ8IveU1wb2H02ailGE
-	 fkgVIwdmUaPbDYdFDK4cnimHpeZK4fg6frQkHSkpGfbcQtuobIuS5lNnMMAme7ni8Sw==
+	t=1796070961;
+	b=yEVZ+PmjftVL11PQ8mJkHVhhzUtiORpSHU+yuvgXYpSJ6RARFVHdcp3rn9qYOHKjh1FQ
+	 zZmHoC+6mFRYYx++pF+/nN8Eyd83ZxKKcdaovOqAUegM8b4anr+Ra+GxPrgJhY8oTRnjQ
+	 1eTre8P7BN3TQrcE/KaJTsAstYu7Kz9E9rMoN9R5NNNHvXqEeQ9DeNlMUsKjBtatsFdc+
+	 Kv2H0xrSUQmSc9qEtZ10WQMKNKk4ADYx7SO3RlIvEouU82CMBA8Eq1pkbKa5LmCxbihje
+	 QZgKFMe3CgyjDh/8RhKLx/N5WGRLUcqwY1CDXJc5l1I+eN8Qfuq6NHJVZqekCT8PuiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070639;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ttPYOaMdBn9KEhXgngii4ZgCGpYGCgqyqicJrKdmMEg=;
-	b=AQ5t2A6TkCHpjZhBLoMWcv3ILfXhzJCJ7C+cuONaQQxs64pwc6QWtgzRxhnAzM+YLAyE
-	 GmM/I5lavbhMbFqGZfc0skr0+qFNpcuoUvPHtymZTZYu+8Wx6iikyMHm2Onxi7keeM578
-	 eySEhSdSxT7+JrYJOWUZMH0LbPuqZjhvsrbrePYy334NZu2/rPhC0Z+S1KKe0ImbMKiZ8
-	 Y6oj8TQKngIAwjjeF1Uv6G8ArKS+LCuhWf5IARoBCRNqLtH1lOS9hvcf28rKkAgFiT8P/
-	 QBWBiSlnW7HDuJjtH/R8jQ09m8LVB2z61z0CqcollU6HaIqBvVgYFXRpLU9hVb/zjnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070961;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BAXKv6XViuBwr63ApfyeFS2CBHiTFGso25jjIZELzfc=;
+	b=zpC+wuRJ8Avasb1yluDgx3NBN2HUrTv05hbYUutNlsY5Zr+lrn1z4pl4qLW6F1shcsJO
+	 clNAYMRQcRo3H76SAaTMWhH/yYyGQdu9xxKoZSYvx0PBa2Xl1XF4nS1jZtfeYtoi8muAW
+	 JcsyTDROLZ3BKSn2lvrlAgVRkscQ5RnK3qv8j+HwotekPpsSIxXYcMq52DUaVGFEOIsaG
+	 Fz7bSDVesvokARDfAApV85CQziZIjRBryDRjGq0gaGx2kKqLTz1CTUKhscToZDeEQa+oG
+	 lPNML58uWOBvZmWRaj43iMwUvAJsMwYoCtsYCkmbm3t7mFyIs24c2RGHdG0ClIR1gNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GEHcSkUg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=R4Jwf1Q1;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D99606A31A
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 20:30:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6251D606A332;
+	Mon, 30 Nov 2026 20:36:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6251D606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GEHcSkUg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B6E71F000C1;
-	Mon, 30 Nov 2026 20:30:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796070638;
-	bh=ttPYOaMdBn9KEhXgngii4ZgCGpYGCgqyqicJrKdmMEg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GEHcSkUgMJ/vvz4l571SfRYoVAIwt/VmEm4n0Dpb10/Cstz3ymJEStFlXDmraHfKY
-	 aypRYDava13PMEyd3PR71Me+8dvjICAePE0d/lj4FaA8+hzHny8bGPH8z3TVEE9D3w
-	 dhLv2u1I3TOzY/JUZx53xQLmMzC1kS6hnob3lGoUS2PwbXKB/ZdhGgJQEFB62dpNHJ
-	 GHyZg2JvfkrSLLh8ySFdltjaYsaDzcugORcLxipLWiLsSxz6Mlq1ZLkXqebNUJSmig
-	 g+MWcetcIkUJw5jeTHeMvsdcl1u1TDYTuAcNKGfFD1fWrAQB3RUydhk1vz8QQpy2t3
-	 y2Ek3PpLJU+iQ==
-Message-ID: <sashiko-outbox-241958@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] arm64: dts: qcom: sc8180x: add IMEM and IPA
- nodes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Robert Ijtsma" <robertijtsma@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130-sc8180x-dts-ipa-v3-2-141ff9b0d2ef@gmail.com>
-References: <20261130-sc8180x-dts-ipa-v3-0-141ff9b0d2ef@gmail.com>
- <20261130-sc8180x-dts-ipa-v3-2-141ff9b0d2ef@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 20:30:37 +0000
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=R4Jwf1Q1
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=BAXKv6XViuBwr63ApfyeFS2CBHiTFGso25jjIZELzfc=; t=1796070961; x=1797280561; 
+	b=R4Jwf1Q1a0cRb9MbTpQBY4v5CVVWHxoQSjYMZ7t/uroVMAqmzaEmF+u5qmSjPqBjlDKXyWnTdfq
+	bv46XDgHNDtETAFG46PqRLkYVOWPqonIOm8Q4ztjKK0wMYIew/zvZrY4e45htpTw23J4C230bQGtj
+	Z1NguCU+9QbGK2bpuLa6ONF+ifS/SyaTO/R58fGAcpKJNsb380VLxKmL+zFF0+HcmDi23RacseU70
+	GkLP3QDh0faMJdHoCpYYY6kMXEDkcXXP52S46AKDQfPeFJCfN+e5mRL5NckuF+wSDOWIxaQpXfhSa
+	qno2TRl6uf+kkESIXuGAAhAULHpeR4WtSfBw==;
+Date: Mon, 30 Nov 2026 21:35:53 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org,
+ Frank.Li@kernel.org, lee@kernel.org
+Subject: Re: [PATCH 2/4] video: backlight: Add Awinic AW99703
+Message-ID: <20261130213553.344cb78c@kemnade.info>
+In-Reply-To: <aw3aMx2A5I7o79m2@SMW015318>
+References: <20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info>
+	<20261130-bl-aw99703-upstr-v1-2-986a15505ad7@kemnade.info>
+	<sashiko-outbox-241908@kernel.org>
+	<aw3aMx2A5I7o79m2@SMW015318>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,62 +65,44 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: sc8180x: undocumented qcom,sc8180x-ipa
-  compatible
-- [Low] arm64: dts: qcom: sc8180x: oversized ipa-shared reg region in
-  ipa@1e40000
---
+On Mon, 30 Nov 2026 14:18:59 -0600
+Frank Li <Frank.li@oss.nxp.com> wrote:
 
-commit 639caa6789a911227c428e0f6f437f7888faa8a0
-Author: Robert Ijtsma <robertijtsma@gmail.com>
+> On Mon, Nov 30, 2026 at 07:24:56PM +0000, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 11 potential
+> > issues to consider:
+> > - [High] backlight: aw99703: wrong pointer in PTR_ERR() in
+> >   aw99703_probe()
+> > - [Medium] backlight: aw99703: extra zero typo in ovp_level_vals[] table
+> > - [Medium] backlight: aw99703: unchecked aw99703_get_dt_data() in
+> >   aw99703_probe()
+> > - [Medium] backlight: aw99703: error code overwritten in runtime PM
+> >   rollback paths
+> > - [Medium] backlight: aw99703: ignored error returns in init, resume,
+> >   and brightness
+> > - [Medium] backlight: aw99703: I2C access while suspended in
+> >   aw99703_set_brightness()
+> > - [Medium] backlight: aw99703: PM state desync and unlocked resume in
+> >   aw99703_set_brightness()
+> > - [Medium] backlight: aw99703: leaked PM and vin regulator enable on
+> >   active driver unbind
+> > - [Medium] backlight: aw99703: SET_RUNTIME_PM_OPS() without pm_ptr()
+> >   breaks !CONFIG_PM
+> > - [Low] backlight: aw99703: recursive standby write in
+> >   aw99703_set_brightness() on resume
+> > - [Low] backlight: aw99703: positional i2c_device_id initializer and
+> >   dead struct fields
+> > --  
+> 
+> Please these issues
+> 
+I think I will just drop that RPM stuff, have just system suspend and
+disable that fade out stuff for now. It can come later maybe with a sysfs
+proper interface.
 
-arm64: dts: qcom: sc8180x: add IMEM and IPA nodes
-
-This commit adds the on-chip IMEM SRAM node with the IPA modem-tables
-region and the disabled IPA v4.1 node to sc8180x.dtsi.
-
-> diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/=
-qcom/sc8180x.dtsi
-> index a85e3211958d1..0189b9d7d8a80 100644
-> --- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-> @@ -2253,6 +2253,51 @@ ufs_mem_phy: phy-wrapper@1d87000 {
->  			status =3D "disabled";
->  		};
-> =20
-> +		ipa: ipa@1e40000 {
-> +			compatible =3D "qcom,sc8180x-ipa";
-
-[Severity: Medium]
-Is qcom,sc8180x-ipa missing from
-Documentation/devicetree/bindings/net/qcom,ipa.yaml and from ipa_match[] in
-drivers/net/ipa/ipa_main.c?
-
-Without the binding entry and driver match data, dtbs_check reports an
-undocumented compatible string on SC8180X devicetrees and enabling this node
-in a board devicetree cannot bind to the IPA driver.
-
-> +			reg =3D <0x0 0x01e40000 0x0 0x7000>,
-> +			      <0x0 0x01e47000 0x0 0x19000>,
-> +			      <0x0 0x01e04000 0x0 0x28000>;
-> +			reg-names =3D "ipa-reg",
-> +				    "ipa-shared",
-> +				    "gsi";
-
-[Severity: Low]
-Should the ipa-shared region size be 0x2000 instead of 0x19000?
-
-0x19000 covers the entire remainder of the 0x20000 IPA wrapper aperture
-after ipa-reg rather than just the shared SRAM block (which is 0x2000 on
-adjacent IPA v3.5.1 and v4.2 SoCs where ipa-shared starts at offset
-0x7000).  ipa_mem_init() remaps the full resource with MEMREMAP_WC, and
-ipa_mem_config() will log a "limiting IPA memory size" warning when the DT
-resource exceeds the size reported by the hardware SHARED_MEM_SIZE
-register.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-sc8180x-dt=
-s-ipa-v3-0-141ff9b0d2ef@gmail.com?part=3D2
+Regards,
+Andreas
