@@ -1,100 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052707;
-	b=WM3j4sVtMJs+SLM2nqGersz0KAjrvj+LnJuZLrs374RulwG+AF7Mbg64KEsD1t7r6JkM
-	 ukPecQQWoeCSonETNLwXw0JPHrXKmPTzd31BGUJMWe1a4zhrexp8Qtlc0Yd6fCkObSLfM
-	 TEJ8xisetJ7pL8NzejnFj/UfJ/Q6MhKHwqTrweY3FSyebhjNwWT1Uu06ZoqxFuJHGU+6i
-	 P/jPnOd3mEc3vEWTlazyNQEn/4JFjMqPpofgbNeZebi7ZtoPFyHzBBK0qif4myy3Ku6XE
-	 EzNpx0A7f8ycN6wjFWMChbc3FXXt01TIcUXED2/qy5m+m1J5CyJFNZahn7otPiEzFfw==
+	t=1796052762;
+	b=wOZX4YVJHUPo1w+WDqDiOSjUypPDQJTzsnK7yVi5HGWqexll8DK7J0TfFoFM89W2xpuM
+	 7ISko5AUHblNBlkqWys0qtfudReIfwqgqGoqfZDSk1f+MP010eWl7J0JY1vVQGMiX87dw
+	 kHhkcNc24qYuBZ7rmU9s5C/QPJ/4hibXKL4yphLN1Lyc9xV7q/LBLu6FHp0k/HWesru8S
+	 6cBjs+bPQCzAkTgToFEO39tGacSBsJQAutBl1elaSjWG8iThuGJzfHU7+B4L3ZoISD1VK
+	 57NZaML4PS3ztJ2W5BiSkCf3dAcNPXkafcj7ufHCuqpHQ3iJSI90hds1fe/62vgLWpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052707;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=xj0AHsLrmQ202hEBId+65kYQ6O04XMnSAjjhd5Zm4RI=;
-	b=u0J7b6GBLF0jerCZaXRJgtyQje7TMekusFxXsH8zIP2htoONKQLtHNm8uFCClE6zYAj5
-	 I1b4V1QC6HTTPra1KdH9X3lVMb1Y7dRWPmT74EOiPKfRKVr6fDcuouMGslCNIvhEeYQ9u
-	 uT4l+3i/sCXtmB4hJaMqFDVoyXbxoqhsCQ/ggHhH4mBnxoiSgHNdvByGkOvZA7CJGLKiJ
-	 BwNFEYiSVNcjZayiLtVRradhxtSYq4JwE7LcBI5uyMaavKPL5c8fbiGUzUID1dxf60ki8
-	 6C4OMFw6IA21m67fg44Pqw6AzobKQkhSugQLhrvdAfihuCSVVKQKkXYsO1DwNPGA2FQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052762;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Vk2im9/rATrDoe+oSwxIQzpVvXpsCVMH1E2gxq32DtI=;
+	b=zttiC/iEaJnCYDABH4PzN3+oG9SxlRqdK0nfzcZ3LQo4Mk+5gUi8z+fIUk/hyOJAO7qb
+	 5KaAEUK4CKDdt9T6bae2XyHeEg34T54FwWTVqc7o6aAjPmSZ3C8jD2yr65kBT/Wa2tI8x
+	 VcamF2djQCTfjDs87/v7V0BMtk1W5WQXrrpIr0GWXOMFgoobEF/e5NhF4KxWu6+pVrGc4
+	 pNTTvKF+w428Ej4mz3avBrmEcZ+GE7aCALzHTYWlu8dgT/99jJR+gRVLSEEfePWo921gk
+	 cPk+sjIVUbkxo5rdWZLnOuIITzfNLLSUTaMb2+mw8fLGPuuw+2yhHBj56Nw0dr0KUVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pawsYINs;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ZJtjhAMj;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435E2606A329
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 15:31:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 435E2606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5217B606A695;
+	Mon, 30 Nov 2026 15:32:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5217B606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pawsYINs
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48e3b22e971so5500623f8f.0
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 07:31:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796052705; x=1796657505; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xj0AHsLrmQ202hEBId+65kYQ6O04XMnSAjjhd5Zm4RI=;
-        b=pawsYINsg9dyWjxuEXcSZqetVoxbQCgaS3eyNhzc7plL6Z9/AacbLkeRmDR6fuBG1b
-         NuuVRIfVvSgJMYHfWLY2bxpsplA1MKhgD03ZrhI6JXFY+jSjv8BVOyJQd7w0sQX4lZCI
-         J0GdAOuG1Xti7H9W0JzAgkJHzrm674/ry9s/JwpdnEfhNGUDb4mU/2aXoT2ooaCsjl2x
-         vQoYcxdoIsqCg9DfUmvOTmW3CKBqaVJ/jtLUC85L8A6MSQgYvdBzyoU7JocT0osSw54h
-         OMnNJTE1sAt1vnVXag7pJXQdUFhEX+a4YIFmx2j7FhGNkT3zch0SyLC4ZWsMbuxH8QZ5
-         X1oQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052705; x=1796657505;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xj0AHsLrmQ202hEBId+65kYQ6O04XMnSAjjhd5Zm4RI=;
-        b=ofJxhT3fqlGlEYDbWo+z1kMXa/90ljMGihhKrtplFeOtV06rsMS7FPB/UtbHtAWN1N
-         nanbWMQDRH2GIDx7Eyu5Mk969xg9OCBfH4Ve0tsufoxXEEh0OgW2hB0SEO5HE2Mi2IA7
-         KzxdVuDRAaoE32jcI/dVTJ/IRM7JpiIwKzCvN8I95vrFTwvOd0G+LcO9/rc6DLX7024M
-         MywUAKvuHsB1Wtf5l9Tjeaz2OWUoFtjPFAKEQrBLaF7ZfW3lB84RZpCucuj1D9vbmS+W
-         trT1WuHhB88SpDuwkqXAGwAKVr3++Tsz0XvsPBC6stf8sl4wNyj/cydG9xmAfa2p/JRd
-         saJQ==
-X-Forwarded-Encrypted: i=1; AL+hErGYKSRCuKJT0s3iAAo3ypyWmmzTQfRDQKgHTQjFu2QtJwduUTkqkcG9odpDhNJBY5iTqZjGp4vLSJ7l@vger.kernel.org
-X-Gm-Message-State: APuU4Z9KfVnA5BZQHs5sh34iY+z/J2c/b97Q8jiqQOMs8BdrS9khgvbl
-	jSNjl2K2W4m2nrEgwzlHg1EVaKWw1/nOhlfrXsUpH6OF7donQFPkvBgi2jorUGjPiZs=
-X-Gm-Gg: AZFdTZdlggjIg6IVJLqqSwzxcXrwKUM8g4OHBAFQG06yXrfHX841tNTZz5FwI7FzXWN
-	LJELLAPRGTgqJepGpPDrgBoG6XiHHfFQ2bitCkoTB9P1tIbv0ajYn5BLXABsFebtGnkdv6/Hn2Q
-	QCpsNVz40JExoUjNWKuPsA4QvR4Ue/UrxK9Fldjy2yTM2F3xl71mvm8WO6I8czLaqIhuD3bRTMa
-	Hw+ga19asUSGRPsE0+L0MTx/UF1fSm6oBK9TclQdC1H+tmayjr/EzFwYsEjgbsGc0yDGJ7X3jvA
-	CXHb0bn4UqDhbUmlUA5Hyvi/nYMw3qv83D3x1//5JD9lCAYziBMegHc2fRqtTPoGRPtAfrlni5b
-	ygt5cwnyZSzsLibF8Lr3Wu31MtIQCieLxk7HMPrDK12xFkdpoXoCrT5R0eel8+YuN20TJwJ38Zd
-	u9ADG/O91h16KXhP4GyCL2rGQcuvHDtgRaXRwYBEgPCXZuMhz2937LEKCfOW2Kc/ZiEHSNA72yO
-	YL+B4FWTK8wdogb5LxM2IcANVR1hJGN72zkyVAQjWdjqLZzQIJg+8GbG9nC5Tz4CcjrrgEm6i//
-	f0NWjPYYNBI0G8xTvUxd2YIJgXHd8h3KdekrYDvbWT4F9C/yXXe3+x0WsIyykaNiq6vKAxVdo7f
-	GvQFI8cWjAufKPROo
-X-Received: by 2002:a05:6000:2883:b0:4a4:39bb:970d with SMTP id ffacd0b85a97d-4abab02c469mr64303526f8f.2.1796052704566;
-        Mon, 30 Nov 2026 07:31:44 -0800 (PST)
-Received: from localhost (p200300f65f125a08442a8896ffafbf0f.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:442a:8896:ffaf:bf0f])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4b70c05b9desm40857341f8f.54.2026.11.30.07.31.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:31:43 -0800 (PST)
-Date: Mon, 30 Nov 2026 16:31:42 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Alexandre Mergnat <amergnat@baylibre.com>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
-	Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Lukasz Luba <lukasz.luba@arm.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org
-Subject: Re: [PATCH 3/3] thermal/drivers/mediatek: Add GPUEB thermal driver
-Message-ID: <aw2WURqqpGCJxjuY@monoceros>
-References: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
- <20261130-mtk-mfg-thermal-v1-3-e0617e26f902@baylibre.com>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ZJtjhAMj
+Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E0D7A4B0;
+	Mon, 30 Nov 2026 16:30:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796052601;
+	bh=KGz/hsFqtS7vjLTNx3y87emkiVvYNer2mJzt6axhG1g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ZJtjhAMj7erWctF55cW2J5oa/PaG+XuKLWRvKkTuoamKl0bL+Jil6pEtSaSfwTvJF
+	 R2vRT9ArpaeVIgIrQoDAsBoeaBQFqNps2oKTHw4gfOu49cWwvJ6Wt3/3zm7NZaymfR
+	 28W3SIhEoQam8HBRgGpWKZwQOVzfJz6QNCqiFGJ0=
+Date: Tue, 1 Dec 2026 00:32:34 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v5 10/11] media: imx8-isi: Add i.MX952 ISI support
+Message-ID: <20261130153234.GD57763@killaraus.ideasonboard.com>
+References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
+ <20261116-isi_imx952-v5-10-46de1d24efd4@oss.nxp.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,103 +69,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="sgkx5usyeo3f4s6v"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261130-mtk-mfg-thermal-v1-3-e0617e26f902@baylibre.com>
+In-Reply-To: <20261116-isi_imx952-v5-10-46de1d24efd4@oss.nxp.com>
 
-
---sgkx5usyeo3f4s6v
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 3/3] thermal/drivers/mediatek: Add GPUEB thermal driver
-MIME-Version: 1.0
-
-On Mon, Nov 30, 2026 at 02:19:33PM +0000, Alexandre Mergnat wrote:
-> Add a driver for the auxiliary device that the mtk-mfg power domain
-> driver creates on MT8196. It registers the GPU temperature that the
-> GPUEB reports as a thermal sensor, so that a thermal zone can monitor
-> the GPU.
->=20
-> The auxiliary device shares the device tree node of the gpufreq device,
-> so a thermal zone selects this sensor by referring to that node.
->=20
-> Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
+On Mon, Nov 16, 2026 at 11:28:28AM +0800, Guoniu Zhou wrote:
+> The i.MX952 ISI is reused from the i.MX95 ISI with a minor silicon
+> revision. It can process up to 8 image sources simultaneously and
+> obtain image data from up to 4 pixel link sources.
+> 
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
 > ---
->  drivers/thermal/mediatek/Kconfig         |  9 ++++++
->  drivers/thermal/mediatek/Makefile        |  1 +
->  drivers/thermal/mediatek/gpueb_thermal.c | 52 ++++++++++++++++++++++++++=
-++++++
->  3 files changed, 62 insertions(+)
->=20
-> diff --git a/drivers/thermal/mediatek/Kconfig b/drivers/thermal/mediatek/=
-Kconfig
-> index d82c86d9be56..a721b75d0790 100644
-> --- a/drivers/thermal/mediatek/Kconfig
-> +++ b/drivers/thermal/mediatek/Kconfig
-> @@ -34,4 +34,13 @@ config MTK_LVTS_THERMAL_DEBUGFS
->         help
->           Enable this option to debug the internals of the device driver.
-> =20
-> +config MTK_GPUEB_THERMAL
-> +	tristate "GPUEB GPU temperature driver for MediaTek SoCs"
-> +	depends on MTK_MFG_PM_DOMAIN
-> +	help
-> +	  Enable this option if you want to get GPU temperature
-> +	  information for MediaTek SoCs such as the MT8196.
-> +	  The temperature is reported by the GPUEB, the microcontroller
-> +	  that manages the GPU power and frequency.
+> Changes in v3:
+> - Extend mask globally instead of per-platform (Laurent)
+> - Add Reviewed-by tag from Frank
+> ---
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c | 13 +++++++++++++
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h |  1 +
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h |  2 +-
+>  3 files changed, 15 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
+> index f2a8eb82fbfd..bedf8515b1e7 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
+> @@ -384,6 +384,18 @@ static const struct mxc_isi_plat_data mxc_imx95_data = {
+>  	.has_36bit_dma		= true,
+>  };
+>  
+> +static const struct mxc_isi_plat_data mxc_imx952_data = {
+> +	.model			= MXC_ISI_IMX952,
+> +	.num_ports		= 4,
+> +	.num_channels		= 8,
+> +	.num_vc			= 8,
+> +	.reg_offset		= 0x10000,
+> +	.ier_reg		= &mxc_imx8_isi_ier_v2,
+> +	.set_thd		= &mxc_imx8_isi_thd_v1,
+> +	.buf_active_reverse	= true,
+> +	.has_36bit_dma		= true,
+> +};
 > +
->  endif
-> diff --git a/drivers/thermal/mediatek/Makefile b/drivers/thermal/mediatek=
-/Makefile
-> index 1c6daa1e644b..3ec5295e8514 100644
-> --- a/drivers/thermal/mediatek/Makefile
-> +++ b/drivers/thermal/mediatek/Makefile
-> @@ -1,2 +1,3 @@
->  obj-$(CONFIG_MTK_SOC_THERMAL)	+=3D auxadc_thermal.o
->  obj-$(CONFIG_MTK_LVTS_THERMAL)	+=3D lvts_thermal.o
-> +obj-$(CONFIG_MTK_GPUEB_THERMAL)	+=3D gpueb_thermal.o
-> diff --git a/drivers/thermal/mediatek/gpueb_thermal.c b/drivers/thermal/m=
-ediatek/gpueb_thermal.c
-> new file mode 100644
-> index 000000000000..f63b5751a0c0
-> --- /dev/null
-> +++ b/drivers/thermal/mediatek/gpueb_thermal.c
-> @@ -0,0 +1,52 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (C) 2026 BayLibre, SAS
-> + */
-> +
-> +#include <linux/auxiliary_bus.h>
-> +#include <linux/err.h>
-> +#include <linux/mod_devicetable.h>
+>  /* -----------------------------------------------------------------------------
+>   * Power management
+>   */
+> @@ -574,6 +586,7 @@ static const struct of_device_id mxc_isi_of_match[] = {
+>  	{ .compatible = "fsl,imx91-isi", .data = &mxc_imx91_data },
+>  	{ .compatible = "fsl,imx93-isi", .data = &mxc_imx93_data },
+>  	{ .compatible = "fsl,imx95-isi", .data = &mxc_imx95_data },
+> +	{ .compatible = "fsl,imx952-isi", .data = &mxc_imx952_data },
+>  	{ /* sentinel */ },
+>  };
+>  MODULE_DEVICE_TABLE(of, mxc_isi_of_match);
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+> index ba0d6df98fd4..64e6961a4ea4 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+> @@ -164,6 +164,7 @@ enum model {
+>  	MXC_ISI_IMX91,
+>  	MXC_ISI_IMX93,
+>  	MXC_ISI_IMX95,
+> +	MXC_ISI_IMX952,
+>  };
+>  
+>  struct mxc_isi_plat_data {
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> index b83a25a58ebe..d2b8a26b7c21 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> @@ -23,7 +23,7 @@
+>  #define CHNL_CTRL_RAW_IN_MSB_ALIGN				BIT(22)	/* i.MX{91,93,95} */
+>  /*
+>   * CHNL_CTRL_BLANK_PXL: i.MX8{QM,QXP} only
+> - * CHNL_CTRL_VC_ID_1, CHNL_CTRL_VC_ID_1_MASK: i.MX95 only
+> + * CHNL_CTRL_VC_ID_1, CHNL_CTRL_VC_ID_1_MASK: i.MX{95,952} only
 
-<linux/auxiliary_bus.h> already provides auxiliary_device_id with much
-less overhead than <linux/mod_devicetable.h>.
+You should also update the comments for CHNL_CTRL_RAW_IN_MSB_ALIGN and
+CHNL_IMG_CTRL_FORMAT_RAW14. With that,
 
-So to reduce build time (a tiny bit) and build dependencies and not
-fight against my quest to remove <linux/mod_devicetable.h>, please drop
-the #include for <linux/mod_devicetable.h>.
+Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 
-Thanks
-Uwe
+>   */
+>  #define CHNL_CTRL_BLANK_PXL(n)					FIELD_PREP(GENMASK(23, 16), (n))
+>  #define CHNL_CTRL_VC_ID_1(n)					FIELD_PREP(BIT(16), (n))
 
---sgkx5usyeo3f4s6v
-Content-Type: application/pgp-signature; name="signature.asc"
+-- 
+Regards,
 
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNltsACgkQj4D7WH0S
-/k4/swgAmD03JtFswv3Kzu/UVE/udTb+JvqDEd82UXAv2fTy+mS0Oxlif+ssSqUC
-XnT7yjPW4HbEHEJCjyECb9202EH547uNeXtq9SClZ2JaKDuNsRvIFFTbp8v2PdRr
-Q5uzC43bjNej30OyUMLvw+QSd4Sc9jMHFskm1t7LKu0ABaymZRYjZgjV7fCI8gFk
-fo+im3ggaQlPVYFe/QQJMscayktfDgPg/EqrLsGI49RIiXuqMDf6ycmFL5Til2zw
-ffyOW8Rwj50mKXXBlw492QvY9zkMVRdVRUlbDLfAkaXSaUiX2zH75ye26p/J2cW4
-l+j4/uogXN3FPluod96DH9uXXYHN6g==
-=u2qw
------END PGP SIGNATURE-----
-
---sgkx5usyeo3f4s6v--
+Laurent Pinchart
