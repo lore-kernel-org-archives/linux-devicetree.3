@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048383;
-	b=QOn9VasWOVHAgRXPd4K6O8d8/FrK0YCoAuPNo8tB0x++H78W0H9yw9ZV9T3LSL8nay9g
-	 sMhv1XdITtFgOXpfXyL2wOXumLHvHmAufOSBFpmvRQUWllq+VjSCb1VK45NhUOmtg7SMW
-	 NcVAHxq7wf2t7SI9Gq5+xX08T/X6nD+vQMl6E0nnjYZPWYDvUnwDJ/ggaNBh4jyWPQa/A
-	 tfPX1eM/wno2VboV7uPf76burDRK+sCEjnebazw3LI9CXrWuHx2EMO8zJoNli55pDc27H
-	 zMBjtltyv++BYYq0zVsN+3FsaOkcdCgUCT4Z6KbCN6g4nU+UF1Kn9V2v2fxOPezASew==
+	t=1796048384;
+	b=3Y/178F+VlaB4DF1N6SqhXAtJmGYLEahwrG3G/ltfdZJis25uOTxeYk0DFWSsAzLjdhB
+	 KfATKzPzDCqcYUv1YHlB9tIRi2BwgGxUcrg9u068eeTQ+mxUj1uWWfOhQN4+/3ZXjO0yU
+	 vDEffW0zznT05ruf/30SPcReGV5FKAs9QrpYR1qL9ogOC2XZgOdpzBF0xupDwGfGfwdu2
+	 dmg63mVDuNWlj6gQ9eNFFIAdoN2s/hc9b37xKlGD//cF0B4SZpVMtyOGkWQiZyjt4fj7X
+	 jjoKqCMKcVZSXkBrn3zO8y9JHAv9To5O+vchr3MT/yzhdXaVADqwWMWFTJGRR+qe7ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048383;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048384;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=If16dFkWs4SCc2HeigqHU5n3Yr/lJou/ylqgH330dfQ=;
-	b=PCD2CtFvChB932I+xm3GtxLe/W8zzuc5CqoiWVUG+4b6dAA3r0oD6bZ8myXv+zskd/6P
-	 ELkVYG2smOiMNLaKb5+yI7FhRLpnfkyBhKjffNdTZMKPIgqiNOHqXHaSqE7NpBo8V2ntH
-	 RN36AD3qCo9jfv/kR3BmAKlpeb+8PhpFP51I7FxpGcrF4ZvG7qYrsmkSp1mRTTQjb9BZ0
-	 ng5OJEzrWEuGWneRdLk8gEZjR7fsl/0YKKWUZvnBkPgoOUbwv6VzGVaTgoVIhtEU7MXhJ
-	 uALzUf1MjcqU9BTZ3ULPiI2lWtco2PEtOz65Cz3HjzHO47PvFj2BkbNeowXqdWFIRfA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=IndhvY8NiqxY3OjxGoSWdeyeGTSo9h0V8eDI3VvYU9w=;
+	b=XY39OyyH2ERweGHevoMCe649HVEKtYe/wXVdINRQuHGDFvU1KqEEQXlcBB6IDDOQTXuu
+	 ZIArPTERxD5YfH3N43DsiQbQjco4VaOIc/TQ89ePOsktKOgp2kJsPVuGt+jNU4E70DgvM
+	 nouslGVn+7+FnSmn3Sbshi4b1AgNjEtOrZ6bgeJzAQNIwGXmJHNfY2HtsSdX1BAzKUmOh
+	 tdBmVxHGqXYIZtId9BwFWdsF82APSH8x6KvKseiAKLXelcC2VlozJg33iKC3qGG3xOt9t
+	 qqKkC0pWZJ/cHIO+jSk9NYf/aae3J86Lobh5TANJYcvsytvEjWJx4JO9yIgh0OqSkYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=mj0lUJ2Y;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ZjFqkSzL;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C91F606A688
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 14:19:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C91F606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72E1606A691
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 14:19:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D72E1606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=mj0lUJ2Y
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso55720395e9.0
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 06:19:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ZjFqkSzL
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so72986845e9.0
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 06:19:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796048381; x=1796653181; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=If16dFkWs4SCc2HeigqHU5n3Yr/lJou/ylqgH330dfQ=;
-        b=mj0lUJ2Y5VMUl/YQoiJXV2gJ465v5rF1bAQiRLWziM1JQdPrMeoOoc8qFHE3n0eKeu
-         7YmmlwychYxniAy5/aFM5lj8Uc9G9/JD0IpXtHEtleTkrCFgfRdE/PPs7HqXB3hD3Z+F
-         sHBfONa1SYEOjuBCcXTZiDbbqRLWCBWimhnzsVHc4Wlebro57veqb1g5Soe7xk4yw3Oy
-         6tUMhTdY4hVAmR/8dpN/sNAoCjeBuD/ueFoDm8H/McghrnTi84dCE9dx8FzBpfgYQjcU
-         lsqoAxINgq8LoEbpICVWh3j6kOsytKm///P5Ce7FkkZyGKtjaXtR2dcsmA7q95RTevAb
-         2X0A==
+        d=baylibre.com; s=google; t=1796048382; x=1796653182; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IndhvY8NiqxY3OjxGoSWdeyeGTSo9h0V8eDI3VvYU9w=;
+        b=ZjFqkSzLh/L0A8iX4Gdr4GwdFGLQb1pzoMH+3hKZB09UC9J7IEGTa/MPrJBxeIlHDc
+         iV8O+wybdH04L+HrYI9BBQxJtsCDNkCKVCny8j1dI5q/9VmCsGqc43YTEcNn5f/O91iw
+         WRX+Hb6oJECbKfqS5yFCqhxOgpRwtQ21Vk1bBw1S1QinW2NF1zTlpKrpdRlShlT8l5An
+         WbOgLg+QF3mxbreEUmNt+MY+gCfmFrbsSJSvJfgXAVqCbjnjnQd6DYlk4R52r4KU4+N1
+         +gR/Co1qnrpz7tlFZtg11g+fzmWPgJelcGALe6q4Mneoyc9IZMOoAqhML2GDSmVC1Lff
+         gy3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796048381; x=1796653181;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=If16dFkWs4SCc2HeigqHU5n3Yr/lJou/ylqgH330dfQ=;
-        b=oDnu+V73KAsAK67MAMe10nhnEB2ynHVeM2Hucqikgk9BKCqzmilKf+4vUCmY22LIZ3
-         7QgU7vBt+C1B302HJrm/AUkzAIlTT1R10a8/kJBKEL4JjfJLTOijueZoK/ksjwYzbkhO
-         k2eSg7dtzFil9uUC+zxhk9nKNnALjFFA8PnLiiEv4bwpSKnrgVz7YpskZryjR/FoCNus
-         1XgQErNgIgCZiahxOu+X+ZzW8Y2E+ikUYiGNz26GkT1zNdL9dhw1op2dzHl74bEa0uIS
-         scl7NebkSSSCJ8smhCUAuHOlrceWli42GhavXyEVQksXzY+wx7qVujLbG40RkSUKfIla
-         iLxA==
-X-Gm-Message-State: APuU4Z+xKA+SBQxWzreEVYFOFiYYMj0r/tlgEVjBsGEgVb1ukRwqYf0h
-	AnvHqayIG6NKXIaF03No/J3eizpsc/w8mklkd0OrXhtIq5aufWvfWIkki7/6OEIJLC4=
-X-Gm-Gg: AZFdTZfZ6Omb/BbPZT67oL5RyKygjCnJ5HWU3/04XzMrfkIAWnj0vKIF8CVTHZpOZda
-	IBJj8rZISZTzZnC2czMobfPbUIbN4jBd/rIzTIM7737wa5yvc4WX0QevSN30jEyQqe+uk+Z33Ow
-	V8T25x0mY7t7kfxYU7kRHhEzgDjPJS6MRWQtEgYJ9dZdCCe+q5sxNNsebe8yrO2zxCjSHVPHmSE
-	hXXMcZuoMpkQrsqyNc8FRvxp8ep7r+RDtSs0rNCT3TF9qvm2RsISb6qxjLv8t/M9ZrpLbauhpkE
-	R46JWiz1ziHA7ddGPBVWVBDSOzJaYtrw3IqKTKhEUw/dwXZie2XrJc2EO/eZunvD76aOROzd9mF
-	f9eC1zyyiKfyLFREhB9SkIvOKQdi7yH6cmMZ0KcbTC707fpq6QyEBx0kf4jYuqjU/oqI8EKObrf
-	RdLCc/g9nJlTFYuYhNsSb9LLtKO/3m1olR1kCgK6Zw/O+7LmAN3aA5+t7FDdhMeEfHRPPVPgpoe
-	i1kTXVT4H7eSbvKDRMysnc2nZvQ22koarQZWaUb9lMmRJUdIjD5gxiDvMaXquNx2yuoty9w9opW
-	NBBZcdQvi5G4A7yzaftngw+84EKKSDKTjYIAdML7FFIFUYVbgJBr2sGM
-X-Received: by 2002:a05:600c:5303:b0:4a2:1655:87db with SMTP id 5b1f17b1804b1-4bb88785d2fmr652202725e9.0.1796048380687;
-        Mon, 30 Nov 2026 06:19:40 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796048382; x=1796653182;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IndhvY8NiqxY3OjxGoSWdeyeGTSo9h0V8eDI3VvYU9w=;
+        b=KwQ8grJmW944HgvKFFdKTPSGobVwY4GEMl3pqsv6saTfaZJI+3guNfj1nW4WcKoL4C
+         hBsuaaRJ7jMqEwWkIKrX8dk2F2nshyfiMrmU+jkOHk9eEfKfJfX+qsUUl89etEM3KTiO
+         jEeOh3TrHVPuXci8yR50eovGpXqFUOf5qSyAg/bBMCRzrJf7bFUapEhIlbewVUb1qI9P
+         BL+ITEqRMlRT7smNldLaxkkHozZvgZccxesc+kO57nGNFqAkg/pbfCZKzW3+zBX9XAt/
+         Ztouy61AxK2HkpOEZV9vMu8Sd+sJAS2sPUhDZZVwOPCLQnKG8pkW2wBTF8IoRWbFuCka
+         aEeQ==
+X-Gm-Message-State: APuU4Z9favKece+JO3BUxsheXYT9ji3WaPpz60KPjLGJniIS67Gsl1aV
+	Yy8ctaGyK6EvLeaUtP2HQCqNqWTFQP5XWfPZrTbxDPGRdzBjhucFROkRaUg9rvVTOQw=
+X-Gm-Gg: AZFdTZf26H3ARpMTEb72jnXX7zgucJ53rCHuKK5rDHK0EtJnl9srALz3k3BSYC/6Th7
+	GOnM9BVKnIWJdW+riLZubW8864q4IEQLM+YJf52tl8AZnY+IrwPk6TDUJBNX+UqXFZuJ3rqxSla
+	g2nweBKvsK6BvNN9ne/stQhUZN7w7Z8WAErKer8C8O2rrdydVeE8/6GObPnzMsq2o9AOOgBw7wa
+	xfciCrEhlXez3RgZFPRVkM7N09I/XX9WbkMgzC2Dpy7F/cb30jW7ksEUt/RbYAq1I6vEJRSXj6O
+	Vx1NI4k3QYcvMrB9g4ViiEiVh9z9LMJ5fYShAILrJYgv7tq8Sfb/hy9d3dR/8kqY10Zp1vCVuNO
+	HMbiPMJS9nwQTdgD6vgycz/wYM1lbDgNQHCgZIMASRFRDOQySuvYHZtb8H5VMTs+fOMzMdLulmQ
+	y4ioYEmtEBCZNDPOu3m8pR0U0bt8P93wCCIpPxFUoMhxdhH2XHHugmhoTMg90bb9wqEqDby9eKS
+	p3fodwots7kFjmYh3t3dx6exaQopo/TuK2ZksJO5cfoSuxAw1GT9B3dGfV5s3cO3pHDkil9kUbA
+	25hD+qY6lLLOa1Qf2BDhT/TGC2zSkG6VHbmW7TOEjGRlQloSG3QZTC92
+X-Received: by 2002:a05:600d:1c:b0:4bb:9dbd:feb7 with SMTP id 5b1f17b1804b1-4bb9dbdff35mr396998435e9.9.1796048382128;
+        Mon, 30 Nov 2026 06:19:42 -0800 (PST)
 Received: from [127.0.1.1] (82-230-44-19.subs.proxad.net. [82.230.44.19])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm624295435e9.2.2026.11.30.06.19.39
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm624295435e9.2.2026.11.30.06.19.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:19:40 -0800 (PST)
+        Mon, 30 Nov 2026 06:19:41 -0800 (PST)
 From: Alexandre Mergnat <amergnat@baylibre.com>
-Subject: [PATCH 0/3] Add the MT8196 GPU temperature sensor
-Date: Mon, 30 Nov 2026 14:19:30 +0000
-Message-Id: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
+Date: Mon, 30 Nov 2026 14:19:31 +0000
+Subject: [PATCH 1/3] dt-bindings: power: mt8196-gpufreq: Add
+ #thermal-sensor-cells
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,11 +93,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAPKFDWsC/y2Nyw7CIBQFf6VhLQkgD/FXTBc8Li0qrQI1Jk3/X
- bQuJ5kzZ0UFcoSCzt2KMrxiifPUgB465EYzDYCjb4wYYZJSKnCqN5zCgOsIOZk71oEb5Zw6SQO
- orR4ZQnz/ipd+57LYK7j6zfyNDM+lXdVdQ9YUwG5OKdZzF6TkUnutibBH7ZljkhgqvPLSWy5I4
- N5K5Sjqt+0DautZvb8AAAA=
-X-Change-ID: 20261115-mtk-mfg-thermal-9f4a7cc786ae
+Message-Id: <20261130-mtk-mfg-thermal-v1-1-e0617e26f902@baylibre.com>
+References: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
+In-Reply-To: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
@@ -111,44 +110,44 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  Moudy Ho <moudy.ho@mediatek.com>
 X-Mailer: b4 0.16.0
 
-No mainline driver reports the temperature of the MT8196 GPU, so a
-thermal zone cannot throttle the GPU when it heats up. This series
-takes the temperature that the GPUEB, the microcontroller managing
-the GPU power and frequency, reports to the kernel, and makes it a
-thermal sensor that a device tree thermal zone can use.
+From: Moudy Ho <moudy.ho@mediatek.com>
 
-The usual way to get this temperature would be to extend the driver of
-the SoC thermal controller (LVTS) to its GPU sensors. This series uses
-the value that the GPU firmware reports instead, because the firmware
-already reads these sensors. Any read clears the flag that marks a new
-measurement, so this flag cannot be shared by two readers: a read by
-one makes the other miss that a new measurement is there. A prototype
-Linux reader of these sensors often found the flag already cleared
-without having read it. On the test board, the value that the firmware
-reported stayed within one degree of the average of these sensors.
+The gpufreq binding does not allow #thermal-sensor-cells, which a
+thermal zone requires in the node it names as its sensor. A device
+tree therefore cannot use the GPU temperature that the GPUEB reports
+in a thermal zone without failing the schema check.
 
+Allow the property, with no cells since the node provides one sensor.
+
+Signed-off-by: Moudy Ho <moudy.ho@mediatek.com>
 Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
 ---
-Alexandre Mergnat (2):
-      pmdomain: mediatek: mfg: Expose GPU temperature
-      thermal/drivers/mediatek: Add GPUEB thermal driver
+ Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Moudy Ho (1):
-      dt-bindings: power: mt8196-gpufreq: Add #thermal-sensor-cells
+diff --git a/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml b/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml
+index ba7f506dee9e..173a5a72ecfd 100644
+--- a/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml
++++ b/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml
+@@ -89,6 +89,9 @@ properties:
+   "#power-domain-cells":
+     const: 0
+ 
++  "#thermal-sensor-cells":
++    const: 0
++
+   shader-present:
+     type: object
+ 
+@@ -133,6 +136,7 @@ examples:
+         #clock-cells = <1>;
+         #nvmem-cell-cells = <0>;
+         #power-domain-cells = <0>;
++        #thermal-sensor-cells = <0>;
+ 
+         shader-present {
+         };
 
- .../bindings/power/mediatek,mt8196-gpufreq.yaml    |  4 ++
- drivers/pmdomain/mediatek/Kconfig                  |  1 +
- drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c       | 29 ++++++++++++
- drivers/thermal/mediatek/Kconfig                   |  9 ++++
- drivers/thermal/mediatek/Makefile                  |  1 +
- drivers/thermal/mediatek/gpueb_thermal.c           | 52 ++++++++++++++++++++++
- include/linux/soc/mediatek/mtk-mfg.h               | 13 ++++++
- 7 files changed, 109 insertions(+)
----
-base-commit: f66469d9905b39d2c260a15d7d6db450f4db67c1
-change-id: 20261115-mtk-mfg-thermal-9f4a7cc786ae
-
-Best regards,
---  
-Alexandre Mergnat <amergnat@baylibre.com>
+-- 
+2.43.0
 
