@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079735;
-	b=vld+/YPfSSSiz59nDqVSzW2f+mubygO/mV3o+xfUAXNpnvj+KnSvviKFvZVf2FYleQBR
-	 JeCfSsFTs0KzgdB0YYAWdfs9hUQchMH6M/jnYDtkRu30HB7I88Gi7DzyhPyultPxRUTpf
-	 oFrLkZ73y/yEgwuhs/2YJf6pnQCI+xVWPPNnOpgwqzLr8TNDIbn0W/tdU1ro1mlAnLvBZ
-	 jgT4M96yHaQLYF++ecie53yeeV1nlZFmWajGAETScr2+Z6uW+sSevb9fkW6uWQPGvzRfI
-	 5kw76Hrrzoic26nqYeKrGGv+/2g1YgxUfQFFDd1XnEI6ezhc8Y0Ge9kF8ZPHsLjRLyA==
+	t=1796079746;
+	b=Q8Ax93moDeFP2d5WV4pWwcmaKNBEAQn7yF7b5vWCuMrbE+dFpXLv95JoEUXXbH1k0nUu
+	 m//7ARLa53Rt9YXs7Pd/h1Snqmtl39MgLG8sDFfFEV5Zx+vUx1qiXGHDRnp6RtnjQX/dH
+	 sIxinyPfY15qCjdxjOaYpVOhCL+LE2EGEyaTr5PYZq1TXKYKHg1vNPcoEoTcL1N80csZa
+	 kWIdVAQPCcEpyMxrI05N21x3R20p0olho/QrZE/wEoMgqZJQzDGqnF1cOWBV4m8WPOxzv
+	 oIU3nyEVH19YxEIrbQmWbw210PqD57hXgFu1IHN4yNnRgpvVpHOJFJaLXfC7Uged2LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079735;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=51Fu7bb4JaykEZBRIqWIjBGhzvQuyD1n4m3STTrbVPA=;
-	b=3i2SWNasoO/VOauiLAUN0ZGFrI76U7Yk0pp4Fo6AYrWSj6reIGp1HcfuhxzhrHMvmSaQ
-	 uEgSwDuLuR+3M2LTRlbA8vrml7KrFwgl9Lp+onTHr9EgrlYmrs6iwIgiuDXkixBJvGmnS
-	 0IT2fDgaRV03rVOE0cKlsUGQQJVXLGv+Oaz4yN0fdlWiK2u4NnKvsIennfINL/AnMLcMh
-	 da4y+BOwBgOej3bT7RZDM0R+/Cc0vveOAG+ldnDD+SBsZwGORpkoHLX7okVCSfb/lthsS
-	 EJdlGgOG2LlExGI/eQvCcpbpsDA5xh5xmwlL18mMmO76QQ9PNBqorTrnEN4d9DqrJHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079746;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=8SfuD/Q4HI52noWji/mG1iC9B9NCz8ZR5uvM6AfD+as=;
+	b=r9makEtBiaXvDOHYh/3ifngF+oaPTGzslvADKr9NkOM+QIXID//cMj8EFJh4zNtZek4n
+	 vZHwJpRFpcTRvpUiWg4iUVdkSJYmY2NAOgJWtZZjE+ElAP1wArdx/vfIOGysEQT/bY0JC
+	 +rLTgG0+lO+ba70PxP2Th0ePAo7ureE+eKSEbegKwP4SK/yreTzoNgMyQ7ePKkiCwBywJ
+	 ZwdhNht885JnH7oogBgX7XyQexALKf9x0BrrEfeHLv6eCHsJk+uER1d4Hp9SQeqhT9DW2
+	 IN81F/he5kho6rneSYZLQ5GbZw3EQh+4HkiQ3BhKAOpIMmMH/4alFSqPDo5NeOCybJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=M8oUjilX;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=MxPVQP+7;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C283606A31A;
-	Mon, 30 Nov 2026 23:02:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C283606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79299606A329
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 23:02:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79299606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=M8oUjilX
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jdffq2x6zz8vbp;
-	Tue, 01 Dec 2026 00:02:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796079731;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=51Fu7bb4JaykEZBRIqWIjBGhzvQuyD1n4m3STTrbVPA=;
-	b=M8oUjilX+5qzXvArNYT9do1y11pzWRFPic+oR/46LhoIz2MoW3LTz1oqz1TxqVpk3VZlOl
-	ScWw9duTQigvTvgqqMUc4l2zbebYWxS+Egv9DY3Q7dNRd3GyoNdR0okaccFPTytMMTLS9R
-	pz3/+S0KKorO3Fi8aXbVstwik/XsfO2G4iQMltOJvuRZNra0BoBidR+ttpzCJrd+7s0fHe
-	afXXqGbRQBBUA+TlYozX51IBAevBIgBNtZBZi2nOT9AiIcTt8n2T2lnjc9UGMka2eAXuaC
-	QxGlIVx9VmVKU0gOraqlpYvxmjG6MnpXYR8C3ae4b+f7P3YatlHbwU5htSAhVw==
-Message-ID: <76cc2ebc-9e5c-48eb-8219-4577045f01ac@mailbox.org>
-Date: Tue, 1 Dec 2026 00:01:40 +0100
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=MxPVQP+7
+Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	by cmsmtp with ESMTPS
+	id Y03AxydMvAR1iYAO9xZFyc; Mon, 30 Nov 2026 23:02:25 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id YAO8xE5pIxqjjYAO8x36Q8; Mon, 30 Nov 2026 23:02:24 +0000
+X-Authority-Analysis: v=2.4 cv=bZxrUPPB c=1 sm=1 tr=0 ts=6b0e0081
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=Q-fNiiVtAAAA:8 a=foHYmlcQPbDFzrdKnFMA:9 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=8SfuD/Q4HI52noWji/mG1iC9B9NCz8ZR5uvM6AfD+as=; b=MxPVQP+7bIk6
+	Abt7Hz+cHsQtzDmeH2I/w0tQLf0ykdmj5p0ZKVWHFBdI/e0W1vWaxRsFQudOq63QAVgrlUEyK6Pmd
+	aKheP4xncu8/sedSXz0uIisFfvm3VFrB159h3lH8s4RsJT178NHOoP8VC5JJud6tZKmhfGofAc7Nw
+	ggaKUFnUiauzF/rdkVhlmOr2y/i9jMbX/CpuZ4+TalaZXa/k+Zd1JknS7+Myk4n1B7ztHjqWzs/Bd
+	1M74gmjdQ/j+bXzMK1R7j6kAg63ZVzJLsH6JnJnPqHVd5m8XbJ5BOaVbLHGU0vzBtvoy9J1Ej+Re2
+	Qt4w10tnnxVd+rwrt6uVRA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53376)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xYAO8-00000000wX6-0oiz;
+	Tue, 01 Dec 2026 04:32:24 +0530
+Message-ID: <af67fee5-4506-4163-8276-8488635817cf@roeck-us.net>
+Date: Mon, 30 Nov 2026 15:02:23 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,184 +77,165 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/3] phy: renesas: Add Renesas Multi-Protocol PHY
- driver for R-Car X5H
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Thanh Quan <thanh.quan.xn@renesas.com>,
- Phong Hoang <phong.hoang.wz@renesas.com>, Hai Pham
- <hai.pham.ud@renesas.com>,
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
- Arnd Bergmann <arnd@arndb.de>, Biju Das <biju.das.jz@bp.renesas.com>,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Magnus Damm <magnus.damm@gmail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>,
- Tam Nguyen <tam.nguyen.xa@renesas.com>,
- Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
- Vinh Nguyen <vinh.nguyen.xz@renesas.com>, Vinod Koul <vkoul@kernel.org>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
-References: <20261129173739.282027-1-marek.vasut+renesas@mailbox.org>
- <20261129173739.282027-2-marek.vasut+renesas@mailbox.org>
- <8e77b7aa-b5cb-4e60-9a01-a37bd6791b22@app.fastmail.com>
+Subject: Re: [PATCH 2/2] hwmon: ina2xx: add support for TI INA236 power
+ monitor
+To: sashiko-reviews@lists.linux.dev,
+ Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: "open list:HARDWARE MONITORING" <linux-hwmon@vger.kernel.org>,
+ "open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS"
+ <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
+References: <20261130223310.2979752-1-florian.fainelli@broadcom.com>
+ <20261130223310.2979752-3-florian.fainelli@broadcom.com>
+ <sashiko-outbox-242124@kernel.org>
 Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <8e77b7aa-b5cb-4e60-9a01-a37bd6791b22@app.fastmail.com>
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-242124@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-MBO-RS-ID: 55076f5fe042fec51f1
-X-MBO-RS-META: sfijdxa6b565n4czofcdk4hs39xy1n9i
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xYAO8-00000000wX6-0oiz
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:53376
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 3
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfKiXAPNvjhxTYb74oUOb1/4TxHOJWbrA2Dfr/SDKXkv5V1ZCy8rziLaAQWNBeIOh3BEZ1Ybo/4MHaSsViAsLiEJPVsuWjTFP4WP2DA4N97czoQcMjgb5
+ VaarMku00uK5C10rZGbBuwnEsd0h6uA8KYRRJBRxyuHmwhFYDonRqT4aaouTmfHOzPeRlTetx3W8ssitot23FP6ABtooy0+QTtkX0KgYj3qm3OEwKpnEoQnG
 
-On 11/30/26 5:42 PM, Geert Uytterhoeven wrote:
-
-Hello Geert,
-
->> +static void mp_phy_init_pcie4_ch_req(struct mp_phy_priv *priv, const int chs, const int chd,
+On 11/30/26 14:38, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] hwmon: ina2xx: redundant ina236 enum and duplicate ina2xx_config
+>    entry
+> - [Low] hwmon: ina2xx: missing INA236 in Documentation/hwmon/ina2xx.rst
+>    and Kconfig
+> --
 > 
-> unsigned int first, unsigned int last
+> commit 351424d3ad21da9a6be43b706bb618d413e818b0
+> Author: Yuval Raviv <yuval.raviv@broadcom.com>
 > 
->> +				     const u32 cntxt2, const u32 txreq)
+> hwmon: ina2xx: add support for TI INA236 power monitor
 > 
-> No need for all the consts
+> This commit adds support for the Texas Instruments INA236 power monitor to
+> the ina2xx driver by adding an enum value, configuration table entry, and
+> I2C and OF match table entries.
 > 
->> +{
->> +	int ch;
->> +
->> +	for (ch = chs; ch <= chd; ch++) {
+>> diff --git a/drivers/hwmon/ina2xx.c b/drivers/hwmon/ina2xx.c
+>> index 19b35f3bf3a3c..3cacf07f805d5 100644
+>> --- a/drivers/hwmon/ina2xx.c
+>> +++ b/drivers/hwmon/ina2xx.c
+>> @@ -126,6 +126,7 @@ enum ina2xx_ids {
+>>   	ina226,
+>>   	ina232,
+>>   	ina234,
+>> +	ina236,
+>>   	ina260,
+>>   	sy24655
+>>   };
+>> @@ -225,6 +226,21 @@ static const struct ina2xx_config ina2xx_config[] = {
+>>   		.current_shift = 0,
+>>   		.has_update_interval = true,
+>>   	},
+>> +	[ina236] = {
+>> +		/* same electrical characteristics as ina232 */
+>> +		.config_default = INA226_CONFIG_DEFAULT,
+>> +		.calibration_value = 2048,
+>> +		.shunt_div = 400,
+>> +		.shunt_voltage_shift = 0,
+>> +		.bus_voltage_shift = 0,
+>> +		.bus_voltage_lsb = 1600,
+>> +		.power_lsb_factor = 32,
+>> +		.has_alerts = true,
+>> +		.has_ishunt = false,
+>> +		.has_power_average = false,
+>> +		.current_shift = 0,
+>> +		.has_update_interval = true,
+>> +	},
+>>   	[ina260] = {
+>>   		.config_default = INA260_CONFIG_DEFAULT,
+>>   		.shunt_div = 400,
 > 
-> unsigned int ch = ...
+> [Severity: Low]
+> Since INA236 uses the exact same configuration as INA232 and no code path
+> in the driver distinguishes between them, could the ina236 entries in
+> ina2xx_id[] and ina2xx_of_match[] point directly to ina232 instead of
+> adding a separate enum value and duplicating ina2xx_config[ina232]?  Other
+> compatible chips in this driver (ina220 using ina219, and ina230/ina231
+> using ina226) share the existing enum ID directly.
 > 
-> Or perhaps drop ch and just increase first?
 
-Can you please clarify this "Or perhaps ..." part ?
+I agree.
 
->> +		regmap_set_bits(priv->map, MPPHY_PXCNTXT1(ch), 0x2010002);
->> +		regmap_set_bits(priv->map, MPPHY_PXCNTXT2(ch), cntxt2);
->> +		regmap_set_bits(priv->map, MPPHY_PXTXREQ(ch), txreq);
->> +	}
->> +}
-
-[...]
-
->> +static int mp_phy_init_pcie4(struct phy *phy)
->> +{
->> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
->> +
->> +	if (priv->num_lanes[phy->id] == 2) {
+>> @@ -1140,6 +1156,7 @@ static const struct i2c_device_id ina2xx_id[] = {
+>>   	{ .name = "ina231", .driver_data = ina226 },
+>>   	{ .name = "ina232", .driver_data = ina232 },
+>>   	{ .name = "ina234", .driver_data = ina234 },
+>> +	{ .name = "ina236", .driver_data = ina236 },
+>>   	{ .name = "ina260", .driver_data = ina260 },
+>>   	{ .name = "sy24655", .driver_data = sy24655 },
+>>   	{ }
 > 
-> switch ()?
+> [Severity: Low]
+> Should Documentation/hwmon/ina2xx.rst and the SENSORS_INA2XX help text in
+> drivers/hwmon/Kconfig also be updated to list INA236 among the supported
+> chips, per Documentation/hwmon/submitting-patches.rst?
 > 
-> However, I am wondering if the below can be refactored / simplified.
-> The loops seem to run from 0 to num_lanes / 2 - 1, with a.o. some
-> special handling for the first iteration?
+Same here.
 
-This is the refactored outcome already.
+Thanks,
+Guenter
 
-Yes, channel 0 is special. In case of x2/x4 mode, channels 0 or 2 / 0+1 
-or 2+3 are used for PCIe0 or PCIe1 respectively ; in case of x8 mode, 
-all four channels are used for PCIe0. But there are exceptions regarding 
-the reset pulses and clock settings, please see comments in the code below.
-
->> +		if (phy->id == 0) {
->> +			mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x80004);
->> +			mp_phy_init_pcie4_ch_clk(priv, 0, 0);
->> +			mp_phy_init_pcie4_ch_rst(priv, 0, 0);
->> +		} else if (phy->id == 1) {
->> +			mp_phy_init_pcie4_ch_req(priv, 2, 2, 0x2020202, 0x8);
->> +			mp_phy_init_pcie4_ch_clk(priv, 2, 2);
->> +			mp_phy_init_pcie4_ch_rst(priv, 2, 2);
->> +		}
->> +	} else if (priv->num_lanes[phy->id] == 4) {
->> +		if (phy->id == 0) {
->> +			mp_phy_init_pcie4_ch_req(priv, 0, 1, 0x2020201, 0x80008);
->> +			mp_phy_init_pcie4_ch_clk(priv, 0, 1);
->> +			/* No reset pulse here. */
->> +		} else if (phy->id == 1) {
->> +			mp_phy_init_pcie4_ch_req(priv, 2, 3, 0x2020202, 0x8);
->> +			mp_phy_init_pcie4_ch_clk(priv, 2, 3);
->> +			mp_phy_init_pcie4_ch_rst(priv, 2, 3);
->> +		}
->> +	} else if (priv->num_lanes[phy->id] == 8) {
->> +		mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x8);
->> +		mp_phy_init_pcie4_ch_req(priv, 1, 3, 0x2020202, 0x8);
->> +		/* No clk settings here. */
->> +		mp_phy_init_pcie4_ch_rst(priv, 0, 3);
->> +	}
->> +
->> +	return 0;
->> +}
-> 
->> +static int mp_phy_init(struct phy *phy)
->> +{
->> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
->> +	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
->> +	int ret;
->> +
->> +	if (chan->initialized)
->> +		return 0;
->> +
->> +	/*
->> +	 * Note: Current source code support for Ethernet, PCIe initialization
->> +	 * is based on the bare metal code shared by the board team.
->> +	 */
->> +	ret = pm_runtime_get_sync(priv->pd_list->pd_devs[phy->id]);
->> +	if (ret < 0) {
->> +		dev_err(priv->dev,
->> +			"Failed to power on domain for channel %d: %d\n",
->> +			phy->id, ret);
-> 
-> %pe and ERR_PTR(ret)?
-
-pm_runtime_get_sync() does not return error pointer ?
-
-[...]
-
->> +static int mp_phy_parse_dt(struct platform_device *pdev, struct mp_phy_priv *priv)
->> +{
->> +	u32 phy_type[2 * MPPHY_NUM_CHANNELS];
->> +	u32 ext_ref_clk[MPPHY_NUM_CHANNELS];
->> +	u32 out_ref_clk[MPPHY_NUM_CHANNELS];
->> +	struct device *dev = &pdev->dev;
->> +	int i, ret;
-> 
-> unsigned int i
-> 
->> +
->> +	ret = device_property_read_u32_array(dev, "renesas,phy-type", phy_type, 8);
->> +	if (ret < 0)
->> +		return dev_err_probe(dev, -EINVAL, "Failed to read PHY configuration\n");
->> +
->> +	ret = device_property_read_u32_array(dev, "renesas,external-ref-clock",
->> +					     ext_ref_clk, 4);
->> +	if (ret < 0)
->> +		return dev_err_probe(dev, -EINVAL, "Failed to read PHY clock configuration\n");
->> +
->> +	ret = device_property_read_u32_array(dev, "renesas,output-repeat-ref-clock",
->> +					     out_ref_clk, 4);
->> +	if (ret < 0)
->> +		return dev_err_probe(dev, -EINVAL, "Failed to read PHY clock out configuration\n");
->> +
->> +	/* Test whether the supplied configuration is valid. */
->> +	for (i = 0; i < ARRAY_SIZE(mp_phy_valid_configs); i++) {
->> +		if (phy_type[0] == mp_phy_valid_configs[i].phy_type[0] &&
->> +		    phy_type[1] == mp_phy_valid_configs[i].phy_type[1] &&
->> +		    phy_type[2] == mp_phy_valid_configs[i].phy_type[2] &&
->> +		    phy_type[3] == mp_phy_valid_configs[i].phy_type[3] &&
->> +		    phy_type[4] == mp_phy_valid_configs[i].phy_type[4] &&
->> +		    phy_type[5] == mp_phy_valid_configs[i].phy_type[5] &&
->> +		    phy_type[6] == mp_phy_valid_configs[i].phy_type[6] &&
->> +		    phy_type[7] == mp_phy_valid_configs[i].phy_type[7])
-> 
-> memcmp()
-
-The phy_type[] array on the left is u32[], but the 
-mp_phy_valid_configs[i].phy_type array on the right is u8[] to conserve 
-space, so memcmp() won't work here. I could convert the former into u8[] 
-but I'm not convinced doing it only for the sake of using memcmp() is 
-good. Then again, this conditional also does not look great.
-
-[...]
-
--- 
-Best regards,
-Marek Vasut
