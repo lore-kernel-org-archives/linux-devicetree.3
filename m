@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796069449;
-	b=x2ydUf5bnBuumQu6lNLXfTojjeySUpRw9RAgIYyfOXxaZE8NWKtiDG/lz4oski2/CPrG
-	 44kqA8vh2xytRy7uOqmizT+3wvqDz0+yft9DcccHQF+FSdwIQZCtILNIuCd1HmWjH/wlh
-	 VidxGP+DViLCCk+O5girKtFNT1EnmkqQiq7yg53v6ar/A90HQCsw/jhV8+EO7u2GwBNVg
-	 DCS0Gi9B3FU6fyW1iGYCYfGe3yXf56QhC8ek8WM7hEVrTVpyal551OZOEBeVdStaGnUYH
-	 ZB0kXbMWbmJyLHkLVMNdUnpWWqiFHO4p8Az6RhClQY7rXiaY29hTqI0Tsw4qm8RyRjA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069449;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=AG5EUCxz4LkuxrU+kBmAWOIVWBOSG/k1eI4b2B74Jws=;
-	b=Y0EIqNYxvknDtlojYQpYuSoNmyFwXjtHCv4SEOFJO95SzriAHK8vFSFH6K6an/NecGkD
-	 rEK+bws4tg6/1qpGjfHuzisE/323WKHBhvD3ENHIWUJ6ezGXV9Zb/5x4VKkZyVHQZM6kD
-	 7Dnps1dsQCp1VlnKwUwsZ0DBRyOb2OGhHS4mUOH/yd9jdD1I8iHgVGC69pgd4F6BZvzx9
-	 pzUWqgynHZnNLny8nr3kB3tXXZMNdy/17YBQI+P0Wiw37HnBp+5tQmOmpqOiCjXR/ioBD
-	 UZfUI23TZlsA7UCyfhCDHR7HUq30+j9zcVywQfzA99opT5/JWq99kdg7854qPqb7jIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQgWbJqi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796069464;
+	b=bBfYg11gpzGO4MHbXhatE2lwLjR5EmG7Zb88WwcUhgiO61SuNggKxEcMj7pShG67NMgv
+	 rudGeJ3iPpJDlBQsT/U6NQndnrKffP3otWeiiiIjMUWb0XdcC1+na4lIpEYL7KuC9zjVA
+	 aJ74xOMk6ZCkqBcM1RbWdeqmK96EZPv8MZo7JZPvqBZcIPZovGaNI+v+oq7JbG8fyPYZb
+	 kofqXJVxHC3uLFolaartMzcj134TyVEAD+DrZ/aS3odZh0AMxtYZXgWNPkSBDGvaK3yv2
+	 ORd+MZK4sC/vvlRBY14yeULkH9Xd0tdj9uIaRSxj0UT4qikd+ujJYDzPzc82JPDwE9Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069464;
+	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
+	bh=F56WQrgPobbqIOR2NvO9d77pb5lyXi+/+KgtqxYBOAA=;
+	b=swa2034TZzfmDvtesxx9kO7VWx8NFRoPOKtbx0LrIBhjXPSgJAlcNfeFjNo0y3M8ROBP
+	 9ajTBLWhehlv+Pu3HmE3/XD/9KKHNu4NGg1I8s3oasdnzU+Kl44unBiezhvWGlJqiH59J
+	 1dSReGbMr0fEUZUnCiHy8LENUZpAbc1ui7z3xoWiovOwgUoF7ROAYAazQtWRH7tNPURdQ
+	 aN7i1k6SyhoNCrfz1t79w1MO8R8D1Hm0cbvgFUrc1Ep0YImzvbYblagXguk88qG0KCSu+
+	 ZbJO2fFnfmmV+Yfx9ut9KnbCpUpLdFsKOV0a/ARPthARVZ1x8PVbkwVnhQODi39dDSQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dVS+/ZRI";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98660606A688;
-	Mon, 30 Nov 2026 20:10:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97576606A32F;
+	Mon, 30 Nov 2026 20:11:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQgWbJqi
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796069449;
-	b=xTrD9vBcPKQ4Syptu+UMKeQreRLAuvhK8IIjWqKoJXejLa1E9UFfJJsSTEtCzfSA8dtd
-	 G1ePfkkJoUEg+BWslBzufOm7RttzVK5L/9VGGnZp90taxm7S89O0xzMTlT4ZV+g7w/IkO
-	 AGvadp7VQRKICKo8kFJo4m6kAKgKiqisX02efWghhYJzXw7x0gf5pPXMd+Ai46jE52+13
-	 fvD67uC2+vH2MBoCHJhyLxYBeRA637wH6VsazaM+0m+qKRFMvbjGJznDrktJ0VWA6rSB5
-	 cu8jmoZCCoN1A6WqUX2oovyISnaA9kzJ1gN9yGIg2FRbJg3uLcXPAPR6RcXHwATMmHg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796069449;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=AG5EUCxz4LkuxrU+kBmAWOIVWBOSG/k1eI4b2B74Jws=;
-	b=2mBCtL/YVD9oM7dvuzddZCT72RWqA1WdxsIH0AxYRRqsMiysk/KaqNh2kaWdlCic4pWu
-	 v6Ih8xdNhTcee93Sg+Bq5fvB5N5CE/HfHTMSVQfdV5vptzxQOWdQlDGGfJU5pBDfPJR8r
-	 tF3FwwqGI2A6fM3YbS8zVYQHvf75y0uppRljtUNn7FeDkI4JLPMy9fyetKvp26KYf1Oyu
-	 nnHAG5H415JmRjlnTFfvqozNLLKjz2qZkBQnFWkVfNN/60aWHN4e+ZKvq5DrrAoRw3pui
-	 0H2CplTI+AOiD1vCNdxrk0lDHfDAEJMf1rX/xw+i9zPsVVUIWrWmeldrlzgJVHv4cqg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0C8AE1F00929;
-	Mon, 30 Nov 2026 20:10:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVS+/ZRI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A421F000C1;
+	Mon, 30 Nov 2026 20:11:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796069449;
-	bh=AG5EUCxz4LkuxrU+kBmAWOIVWBOSG/k1eI4b2B74Jws=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RQgWbJqiF1bury/wodVKerzpxSWdeODkzvxCbXtKWFaHXLa9SMOK9xGCUIev0UpSH
-	 UjjQy9UJamsvMfGk60QICIfWa5kNQ4EXkqpbRZ3cNVnPxjqT/SJQAfNkpBVUq5cnVW
-	 raYHMGdRdlhHKGrNzP/HHshvrDHu7aNvt+y6eO1+2D5XaSbN9EULtS6peL0dM/BPQ6
-	 dpeGABtchq9FeHfFAV1LByDeY+fkNNmg09VS+p4mBkLgJKvxg8zmRJZIS/kQbqCh9h
-	 TEyJXtDZ3bW8xQ2ce0F8ptGdBy/Sn7ia15R1GQg4raG3xKiFlAZTfQVOTeypwVK4Jh
-	 zBm6vV18VDrmA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 929394E9AF;
-	Mon, 30 Nov 2026 20:10:36 +0000 (UTC)
-From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Date: Mon, 30 Nov 2026 21:10:34 +0100
-Subject: [PATCH v3 2/4] media: i2c: ov7251: use
- pm_runtime_put_autosuspend()
+	s=k20260515; t=1796069464;
+	bh=F56WQrgPobbqIOR2NvO9d77pb5lyXi+/+KgtqxYBOAA=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=dVS+/ZRIiDCprrmTaJ5tGfmzdCPYBjbTJtc4EStse0h5orcsudyh9wha75EYtzaHc
+	 /OfQekoBKOTAOd5w7fVnj+xFUSxoyIOsAinAi4WOYU4oKD8mrP8TSzNOkBJL91rZvE
+	 doO5RsHKQncuFbqUAdfEtJYIda9gNoH/YwuK5eIFJrqyKL76AdLc7Sfboy44Q6YGp3
+	 q2k07BkodqM4GkZed7Tp6ofvUbTZ7j5yM8X87HQiZOImFR2HmHl7xVhF2JY9n8YAFt
+	 2SBGgUM2IU002Dxh/0PDoZ7AB90mVxF8N/RgNOX006/QXcRcLf6N131xSzgwMWTHEu
+	 wV50hjE05QyCA==
+Date: Mon, 30 Nov 2026 14:11:02 -0600
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,84 +51,72 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-ov7251-strobe-ncont-v3-2-cc706dd0e716@gmail.com>
-References: <20261130-ov7251-strobe-ncont-v3-0-cc706dd0e716@gmail.com>
-In-Reply-To: <20261130-ov7251-strobe-ncont-v3-0-cc706dd0e716@gmail.com>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: Andrew Lunn <andrew@lunn.ch>, Eric Dumazet <edumazet@google.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, netdev@vger.kernel.org, 
+ Russell King <linux@armlinux.org.uk>, Conor Dooley <conor+dt@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jacopo Mondi <jacopo@jmondi.org>, 
- Todor Tomov <todor.too@gmail.com>, Daniel Scally <djrscally@gmail.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Antoine Pichot <antoine.pichot@gmail.com>, 
- Dave Stevenson <dave.stevenson@raspberrypi.com>, 
- linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Robert Ijtsma <robertijtsma@gmail.com>, 
- Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796069435; l=1544;
- i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=i17+V5OuGn/Ce9nGDT91NYbbKRtgbXDSYbFiBhv8bTA=;
- b=DVCJQpg/zPXIx1sjVmma3TMlRUanefDd3tw0a8oh/wKH4L+SWF9y0x4CjVSEuvn5dhG7J4hL0
- YrZ9u6KA8TgCz1be2R3SCOlbOMc8U5HuszBQBp1eRiZKvyttHMIoQ72
-X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
- pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
-X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
- auth_id=1604
-X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
-Reply-To: robertijtsma@gmail.com
-Content-Transfer-Encoding: 7bit
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Heiner Kallweit <hkallweit1@gmail.com>, linux-kernel@vger.kernel.org, 
+ Jakub Kicinski <kuba@kernel.org>, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ "David S . Miller" <davem@davemloft.net>, 
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
+ Paolo Abeni <pabeni@redhat.com>
+To: Jisheng Zhang <jszhang@kernel.org>
+In-Reply-To: <20261130165639.12839-2-jszhang@kernel.org>
+References: <20261130165639.12839-1-jszhang@kernel.org>
+ <20261130165639.12839-2-jszhang@kernel.org>
+Message-Id: <179606915917.2018397.10496358739035902308.robh@kernel.org>
+Subject: Re: [PATCH net-next v2 1/2] dt-bindings: net: Add Synaptics SL2610
+ DWMAC
 
-From: Robert Ijtsma <robertijtsma@gmail.com>
 
-ov7251_probe() configures runtime PM autosuspend with a 1000 ms delay,
-but ov7251_s_ctrl() and ov7251_s_stream() call pm_runtime_put(),
-immediately powering down the sensor on stream stop or control writes
-instead of keeping it in software standby across the autosuspend window.
+On Tue, 01 Dec 2026 00:56:38 +0800, Jisheng Zhang wrote:
+> Describe the Synaptics SL2610 integration of DWMAC 5.20. The PHY
+> interface mode and the routing of the shared MDC/MDIO signals are
+> controlled through system-controller registers.
+> 
+> Add the compatible to the common DWMAC schema and show a PHY connected
+> to MAC1's MDIO bus in the example.
+> 
+> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+> ---
+>  .../devicetree/bindings/net/snps,dwmac.yaml   |   1 +
+>  .../bindings/net/syna,sl2610-dwmac.yaml       | 128 ++++++++++++++++++
+>  2 files changed, 129 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+> 
 
-Use pm_runtime_put_autosuspend() in ov7251_s_ctrl() and
-ov7251_s_stream().
+My bot found errors running 'make dt_binding_check' on your patch:
 
-Fixes: 207f4162f1c9 ("media: i2c: Add pm_runtime support to ov7251")
-Tested-by: Antoine Pichot <antoine.pichot@gmail.com> # Surface Book 2 (IPU3)
-Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
----
- drivers/media/i2c/ov7251.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+yamllint warnings/errors:
 
-diff --git a/drivers/media/i2c/ov7251.c b/drivers/media/i2c/ov7251.c
-index 393260929f29..8c6e610586cd 100644
---- a/drivers/media/i2c/ov7251.c
-+++ b/drivers/media/i2c/ov7251.c
-@@ -905,7 +905,7 @@ static int ov7251_s_ctrl(struct v4l2_ctrl *ctrl)
- 		break;
- 	}
- 
--	pm_runtime_put(ov7251->dev);
-+	pm_runtime_put_autosuspend(ov7251->dev);
- 
- 	return ret;
- }
-@@ -1153,14 +1153,14 @@ static int ov7251_s_stream(struct v4l2_subdev *subdev, int enable)
- 	} else {
- 		ret = ov7251_write_reg(ov7251, OV7251_SC_MODE_SELECT,
- 				       OV7251_SC_MODE_SELECT_SW_STANDBY);
--		pm_runtime_put(ov7251->dev);
-+		pm_runtime_put_autosuspend(ov7251->dev);
- 	}
- 
- 	v4l2_subdev_unlock_state(state);
- 	return ret;
- 
- err_power_down:
--	pm_runtime_put(ov7251->dev);
-+	pm_runtime_put_autosuspend(ov7251->dev);
- 	v4l2_subdev_unlock_state(state);
- 	return ret;
- }
+dtschema/dtc warnings/errors:
+Documentation/devicetree/bindings/net/syna,sl2610-dwmac.example.dts:24:18: fatal error: dt-bindings/clock/syna,sl2610.h: No such file or directory
+   24 |         #include <dt-bindings/clock/syna,sl2610.h>
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[2]: *** [scripts/Makefile.dtbs:140: Documentation/devicetree/bindings/net/syna,sl2610-dwmac.example.dtb] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [/builds/robherring/linux-dt-review/Makefile:1726: dt_binding_check] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
 
--- 
-2.56.0
+doc reference errors (make refcheckdocs):
 
+See https://patchwork.kernel.org/project/devicetree/patch/20261130165639.12839-2-jszhang@kernel.org
+
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
+
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
+
+pip3 install dtschema --upgrade
+
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
 
