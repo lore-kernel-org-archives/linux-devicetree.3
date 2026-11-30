@@ -1,76 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050238;
-	b=YAUkHMUDdwPd4MbE/vWJQtb2/Q47vXKDurFBgbyuJKHZF2v2tlVQWVHLwsXz4h3LbI7i
-	 w587E6uETpNOlt3h2UIdd/kSosmdE9Nn3NM2+0NoIw3HNBSYQJiAKyHSPjlIjw75Tyh8p
-	 8k5oj9k8WOnBvV50FCdmJSvZXAjOm8o8yV/xe4Ys2sBJdyxDp4BeECLk5eWpk2DWrt7pI
-	 AATdex8gfFvLS9QtWLSi+3wbZD5pinS2QcDmWlpRDqnsnVBjDdxoQmV7Bt/PaJCtLfc9t
-	 EfJkGKVz39KNEy3LzoMtFHxeRMvBLJ9Og409L0KbTI4bFooTHvJPbV/LDP3lI6I8Clg==
+	t=1796051073;
+	b=cqpwxK1v85YZSTnjYueobA3ytk2zzbERJsp/csNeX6FYSy/vzg1809pW47Dzc6na0WFg
+	 enmin07YrO06Jok1JVD7w7VHpX5RfUMTlOaQ6KcQj53AGHmR2VZUpIxSOglYc2mOesK7J
+	 vzlGkYZR3FPZDpOEGw06XHIvjHxs09hnzkKLqskG6GC/lkJy2VY50yw7m0xqeRQDZz0jQ
+	 XhhxTUpbdlbBirQTj56TSUSpAO7tGIjXNQ+8VMPUa2r+QxxVh302MUEE7LNXNS1JiCqI3
+	 5mYq/nnikJQambaurOG9JHdfPrmILiDyYPIPWpNJd3zt2ufvwC7Tm48x/YnUtqzfDPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051073;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tBFoLlL7AJU2mUdy++fYnEQNEkhIIK4Qa9a8vhe1QOs=;
-	b=MJZvb7+UgME0EphYXo6fDjYVJz9VIBwTeUQ+veVd98962vhVyWMtJnHhhPV7Pb/H03UI
-	 VAMRUGXmG5bFkLxx4NJWuRlxwRKplgxU1YiTyPmWuP0oCH/iLN9hIBXSs+UQOHyj9YHIE
-	 AH5hFvjKuZCwW8aQTLuJ7JlE2nLRzmxEuewjIi+3styo7JveoNyI1w7x0WmweJ6fw3It4
-	 7zFJQHeeeFeoQ6V2B77cQZZ9XJgp0IFto/NSEvZL7naR2nkfeQBFcZrIvBJGrCxE7afQD
-	 6Ga1w3y/g10t5EHY9kk0ZwoRi5EmI7ORg4HNp5OVCB+8mG52dioVVorDgJ1UQRfpOSA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=/7Pgywgzhb1KFwhfiAeO2LhVRn30mBiB08Ysi05zE8A=;
+	b=eW8JIgjWE/2iRoDbgbWkeFLxy+0jWf4lyQiJOE5EaaRMo10w2JAq4qQ2X5XdnbM006cS
+	 JatYubqZ9RkJE2AAq/QCa+/w1STis8PM6c0N7cNsog5NcAWXbMm6ynH7e5OIbLeITUk63
+	 H5dBOQI79LMvxGVR8J7mozxnKvQXaN3adl8n74x38EskXyaA7K28plTrUkATvL92LEifB
+	 /u+4enltFsBQ3l6BZXA6hqQBa6TznOU3oNYBKBPNUW4IuyxPiajljxTQomKIu7m6UCuOy
+	 9oq/6DnzQMnJEjRoeJHZWpI8RUUf9uCeE0wtH0125TXJR3ltD/owfPqhis+fNSHxiBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e2v77DWA;
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=awnUz0yG;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DEE0606A32C
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 14:50:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DEE0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F8E8606A325
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 15:04:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F8E8606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e2v77DWA
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f26dd2165so2546119385a.3
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 06:50:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=awnUz0yG
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso319431f8f.1
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 07:04:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796050236; x=1796655036; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tBFoLlL7AJU2mUdy++fYnEQNEkhIIK4Qa9a8vhe1QOs=;
-        b=e2v77DWAMXwIrqg1REWoSvTK3yI5hWOJPeeRd2rZm0/9T8JiDMTZZ/oflGalmji7uK
-         Da6Zwn3gOHrE/CHbaYBlFz/iVdDQJNwlSotzh+Xhnr8r12N3ADRYRUtMwfm+QKBdmJN4
-         neZmjRFIu+TFPrMqo/pTbTuTBN9pOBIfz/HDelJ0k2wkNtDuxP8ojI3sx/PyZ/mF3fwr
-         2kcl7ENBXmbGrxW67v3tVjj3DK9/cczLMRAFMplVJKymA1U44CvU8k9uiPcfGo22sol0
-         FlVuKY9OlU94Q2aTpK1a2GFEp2OlNVa7RCmJQSrnyQAybvA6rzGYW311TYhgZgFg6TIX
-         UwxA==
+        d=linaro.org; s=google; t=1796051071; x=1796655871; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/7Pgywgzhb1KFwhfiAeO2LhVRn30mBiB08Ysi05zE8A=;
+        b=awnUz0yGCvTkp9Zf45EIn11XE5W5BIAqeC0H+hF56eeemzjuANpR5jUo19/Y5XXZ1X
+         lfiRRu3KXE3rL+Cd4X2MErjSh9JkY/YFMkdXNSLjD6SP1yIROwEGqUcRkKrOtvZS9JZ+
+         tag4JUwL0A6IHZgrAkGNyosqnkzkzo+vFOJuo+6uJG8UWMMNs05Vw9xLI9YhfqnOoXje
+         YshA16O/ve/Whd9pMmFzs9s/MBZ07dTCDw+Kwk3e9Qa53zqk/gmGnZnkPQQOpXWa26ie
+         GRfpSd0sF3epYBbq1k10B5xjioAfIBoRAyydxIoLx9I/nZbAvXRuVkicLoruWhvHFVGH
+         zjjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796050236; x=1796655036;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tBFoLlL7AJU2mUdy++fYnEQNEkhIIK4Qa9a8vhe1QOs=;
-        b=2hXo94Ck14W/S0yK+L5bKBIG3F7ErMoi7bsRHltzs5Tf0nZD+Nyb4SnaxdgGhW7pVT
-         A0ifrwWDyugFqkfgrH4ZzFhCdCX2+1Jg2n9nCA3BsipAmtKp0uwkJnHM8PLmZvoLOAit
-         AL6L33oISJoOeFjxODs60L/88tZIzK5h7jH0h6cWeN9ZUjHJdLDTMFdRjvF35czXfL5w
-         pOjNFKjgz7MZdX+B6C1V0zB5vmxmlhC4vUcPA4T8Z3nf2wh8gho/DWnWy00JKIN5Gmg8
-         AIr6h+9ynN51sjx0NKbKMYu2gddPnKV1zw00aFP6R7bdnYfXc0LB9m0AnXX0FAiIuhHj
-         eclg==
-X-Forwarded-Encrypted: i=1; AL+hErG80tWGm+wHXPlHkoL56N9AP+KYpfnupEal2wsRYjQd27oZGlSngz+Qt+f2tEF9fp5saz/RIi+qHKrn@vger.kernel.org
-X-Gm-Message-State: APuU4Z9W4VewTn825XWWeS89A8oxU2d6Y232Oi/hjY01vn0YSwih4sQt
-	NRGtNbR72YOfom7O2zc+zyoAuhi/NtrnejCm94mcW+LQdy+0p/BsHB4wi5XArj3cEXWHT/a3r0H
-	gEYj3Lq5a+Q==
-X-Received: from qkoe8.prod.google.com ([2002:a05:620a:12a8:b0:946:279:8863])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a094:b0:94a:8bf:19b2
- with SMTP id af79cd13be357-94a08bf1c6dmr2537095885a.31.1796050235649; Mon, 30
- Nov 2026 06:50:35 -0800 (PST)
-Date: Mon, 30 Nov 2026 09:50:34 -0500
-In-Reply-To: <179545031306.3135.11482802242328622537@kernel.org>
+        d=1e100.net; s=20260707; t=1796051071; x=1796655871;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/7Pgywgzhb1KFwhfiAeO2LhVRn30mBiB08Ysi05zE8A=;
+        b=2z8LFWeE3dYw4R6DKkA7zJjSpFge4ra06hZ9I01plm9ESKKxHoRPSJrB1/UFt67om6
+         dTl4a3u/5iywGFZtjJBOthiV+YNDi06JmR0lBuxExFbh7OiULhxKiPfXKU5vjB//IfCV
+         H14nil8sY5Y9wiGtsVvefQS9DR3fQKG/eQVohzUNpWynTl3AfGgdcwTr22KDcI8AuIZa
+         qfGlpz3hnL62v5/w3wh3QnkkU7ADweozXfAkIjpW7Oesl141rN6xnIxFc9rvT7BWkC1b
+         EHj8+GyhuzjR/Mu4RTEMKuNg4uIdDYzjRGEHuPAoo5LoUhpjogNIppQOqYTMBZMCt86V
+         sz7A==
+X-Forwarded-Encrypted: i=1; AL+hErE95URVZ/kqBZdIX97cS8N3TtVcsmMQ1NT7nmxbbZjo/483yPUuXS7O+yzCcF+42y/ZxXpW1ihMYdzK@vger.kernel.org
+X-Gm-Message-State: APuU4Z/DS9K3qM77mWK2IRRS7N4SZDxYqt0BATcVgOG11nVcrOINYw4z
+	g93PGh7HWa9/eGpKfgnlrtRpH2gsjJgTvz8t1F8YeaqSve10tYj52kzGoTqB6uiH5q8=
+X-Gm-Gg: AZFdTZeiHj8IrOFwnu6V295FVP+WGLZnabTnwjfGc6uN/e7muTvvBl0JiVp4P3lMZZh
+	czJXylkur+2jWvoOkGu7WQfPwgWyeCFqAEO84kt4vF/M+UYx72Z6cVC3i76N0nHFCXvO6GgIgLF
+	MpVR7WNEcJjWxtNyyDyyGlZpY1xUs5w39/AQJfRh6LS7yZT8Zl0Tnxe+C5/d+iLutQOV2pl6xaA
+	poJJvgmsch0U2MBuP/iRIo/D5mEgTKciFE+YJy+tOuLLxn9RtpJb5rImuy1DiLLhft76baEa/3a
+	epScF1FumysnVJ32kHbp5XxCPgmHdef2iaL02DaqKOPqFik5b7u49aYaBmWZM9yxEudZjj8zuv9
+	fKdBcjF2kFeq5BJtM8uH+3+sjMQbLQD1RZF0pINqG639RII/UXYOzuVDScKCeO4CAV5xWupGkfy
+	m6V8N8kmm+I2/BJjUB6kRw5INUcTBssxSqlho04RQGoRo1AFGkp4Q3fWpm/jPBArWhY0dgRqs9a
+	va3o2TojK09rcJSfNzYqs7c8PqeUxL6fdJd1Riq8p2vtVGIqOI2exHUkVEVpsXRkp2UgZT9s605
+	zRhavD3Jaiu74spFmyLuBT+6srLTQgrWgagCKdKf4xAXRdB2axuaA46gLr8nxQ/kIBDtRLr9Uj6
+	5fPhgHaoTLCWuQ+5Ow5boGNJhca4=
+X-Received: by 2002:a05:6000:41d3:b0:48e:d36:77 with SMTP id ffacd0b85a97d-4abaa97737emr65116247f8f.4.1796051070807;
+        Mon, 30 Nov 2026 07:04:30 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:f889:c93:19f8:886d? ([2a01:e0a:106d:1080:f889:c93:19f8:886d])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm64501194f8f.4.2026.11.30.07.04.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 07:04:30 -0800 (PST)
+Message-ID: <0324d038-c9f0-40f5-9b27-4dbb25c2beb1@linaro.org>
+Date: Mon, 30 Nov 2026 16:04:28 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -79,86 +92,105 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261122160907.200727-4-krzysztof.kozlowski@oss.qualcomm.com> <179545031306.3135.11482802242328622537@kernel.org>
-Message-ID: <willemb.3ade2fe24e53d@google.com>
-Subject: Re: [PATCH net-next 2/2] dt-bindings: net: dsa: Flag unexpected
- ethernet ports
-From: willemb@google.com
-To: netdev-bot+sashiko@kernel.org, krzysztof.kozlowski@oss.qualcomm.com
-Cc: hauke@hauke-m.de, andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, matthias.bgg@gmail.com, 
-	angelogioacchino.delregno@collabora.com, woojung.huh@microchip.com, 
-	UNGLinuxDriver@microchip.com, jensemil.schulzostergaard@microchip.com, 
-	ansuelsmth@gmail.com, arinc.unal@arinc9.com, Landen.Chao@mediatek.com, 
-	dqfext@gmail.com, sean.wang@mediatek.com, daniel@makrotopia.org, 
-	marex@denx.de, john@phrozen.org, netdev@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
-Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v7 3/3] iio: adc: add driver for the MAX34417 Four-Channel
+ High Dynamic Range Power Accumulator
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Michael Hennerich <Michael.Hennerich@analog.com>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-hwmon@vger.kernel.org, linux@analog.com
+References: <20261123-topic-sm8x50-iio-max34417-adc-v7-0-d8f87edc5086@linaro.org>
+ <20261123-topic-sm8x50-iio-max34417-adc-v7-3-d8f87edc5086@linaro.org>
+ <20261128203811.3f4a626f@jic23-hlaptop>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261128203811.3f4a626f@jic23-hlaptop>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-bmV0ZGV2LWJvdCtzYXNoaWtvQCB3cm90ZToNCj4gVGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1
-dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwNCj4gaXNzdWUocykgdG8g
-Y29uc2lkZXIuDQoNCj4gQ3JpdGljYWw6IDAgwrcgSGlnaDogMSDCtyBNZWRpdW06IDAgwrcgTG93
-OiAwDQoNCj4gSWYgeW91IGJlbGlldmUgbm9uZSBvZiB0aGUgaXNzdWVzIGFyZSBsZWdpdGltYXRl
-LCBwbGVhc2UgcmVwbHkgdG8gZWFjaA0KPiBpc3N1ZSBvZiBNZWRpdW0gc2V2ZXJpdHkgb3IgaGln
-aGVyIGFuZCBleHBsYWluIHdoeSB0aGUgQUkgaXMgd3JvbmcuDQo+IElmIGFueSBvZiB0aGVtIGFy
-ZSBsZWdpdGltYXRlIGFuZCB5b3UgcGxhbiB0byByZXNwaW4sIHBsZWFzZSBsZXQgcGF0Y2h3b3Jr
-DQo+IGtub3cgYnkgaW5jbHVkaW5nICJwdy1ib3Q6IGNyIiBhcyBhIHNlcGFyYXRlIGxpbmUgYXQg
-dGhlIGVuZCBvZiB5b3VyIHJlcGx5DQo+IChvbmUgc3VjaCByZXBseSBwZXIgc2VyaWVzIGlzIGVu
-b3VnaCkuDQoNCj4gLSBbSGlnaF0gVGhlIGZpeCBpcyBpbmNvbXBsZXRlIGJlY2F1c2UgaXQgc2tp
-cHMgYSBzaWJsaW5nIERTQSBiaW5kaW5nDQo+ICAgIHRoYXQgaGFzIHRoZSBleGFjdCBkZWZlY3Qg
-ZGVzY3JpYmVkIGluIHRoZSBjb21taXQgbWVzc2FnZS4NCg0KPiAtLQ0KDQo+IGR0LWJpbmRpbmdz
-OiBuZXQ6IGRzYTogRmxhZyB1bmV4cGVjdGVkIGV0aGVybmV0IHBvcnRzDQoNCj4gU2V2ZXJhbCBE
-U0EgYmluZGluZ3MgcmVmZXJlbmNlIGRzYS55YW1sIHBvcnRzLCB1c2UgImFkZGl0aW9uYWxQcm9w
-ZXJ0aWVzOg0KPiB0cnVlIiwgYW5kIGxpbWl0IHRoZWlyIHBvcnQgbm9kZSBwYXR0ZXJuIHRvIGEg
-c3Vic2V0IG9mIHVuaXQgYWRkcmVzc2VzLg0KPiBCZWNhdXNlIG9mIHRoYXQsIHBvcnQgbm9kZXMg
-d2l0aCBhbnkgb3RoZXIgdW5pdCBhZGRyZXNzIHBhc3MgdmFsaWRhdGlvbg0KPiB3aXRob3V0IGEg
-d2FybmluZy4gVGhlIHBhdGNoIGRyb3BzIHRoZSB1bml0IGFkZHJlc3MgZnJvbSB0aGUgcGF0dGVy
-biBhbmQNCj4gbGltaXRzIHRoZSBwb3J0IHJlZyB2YWx1ZSB3aXRoIGEgbWF4aW11bSBpbnN0ZWFk
-Lg0KDQo+IFsgLi4uIF0NCg0KPiA+IGRpZmYgLS1naXQgYS9Eb2N1bWVudGF0aW9uL2RldmljZXRy
-ZWUvYmluZGluZ3MvbmV0L2RzYS9xY2E4ay55YW1sICANCj4gYi9Eb2N1bWVudGF0aW9uL2Rldmlj
-ZXRyZWUvYmluZGluZ3MvbmV0L2RzYS9xY2E4ay55YW1sDQo+ID4gaW5kZXggMTY3Mzk4YWIyNTNh
-YS4uMzg0MGIzMzZiZGI5MyAxMDA2NDQNCj4gPiAtLS0gYS9Eb2N1bWVudGF0aW9uL2RldmljZXRy
-ZWUvYmluZGluZ3MvbmV0L2RzYS9xY2E4ay55YW1sDQo+ID4gKysrIGIvRG9jdW1lbnRhdGlvbi9k
-ZXZpY2V0cmVlL2JpbmRpbmdzL25ldC9kc2EvcWNhOGsueWFtbA0KPiA+IEBAIC03NSwxMyArNzUs
-MTUgQEAgcGF0dGVyblByb3BlcnRpZXM6DQo+ID4gICAgICB0eXBlOiBvYmplY3QNCj4gPiAgICAg
-IGFkZGl0aW9uYWxQcm9wZXJ0aWVzOiB0cnVlDQo+ID4gICAgICBwYXR0ZXJuUHJvcGVydGllczoN
-Cj4gPiAtICAgICAgIl4oZXRoZXJuZXQtKT9wb3J0QFswLTZdJCI6DQo+ID4gKyAgICAgICJeKGV0
-aGVybmV0LSk/cG9ydEAiOg0KPiA+ICAgICAgICAgIHR5cGU6IG9iamVjdA0KPiA+ICAgICAgICAg
-IGRlc2NyaXB0aW9uOiBFdGhlcm5ldCBzd2l0Y2ggcG9ydHMNCj4gPg0KPiA+ICAgICAgICAgICRy
-ZWY6IGRzYS1wb3J0LnlhbWwjDQo+ID4NCj4gPiAgICAgICAgICBwcm9wZXJ0aWVzOg0KPiA+ICsg
-ICAgICAgICAgcmVnOg0KPiA+ICsgICAgICAgICAgICBtYXhpbXVtOiA2DQoNCj4gW1NldmVyaXR5
-OiBIaWdoXQ0KPiBXYXMgcmVuZXNhcyxyem4xLWE1cHN3LnlhbWwgbGVmdCBvdXQgb2YgdGhpcyBj
-b252ZXJzaW9uIG9uIHB1cnBvc2U/IEl0DQo+IGxvb2tzIGxpa2UgaXQgaGFzIHRoZSBzYW1lIHBy
-b2JsZW0gdGhlIGNvbW1pdCBtZXNzYWdlIGRlc2NyaWJlcy4gSXQNCj4gcmVmZXJlbmNlcyBkc2Eu
-eWFtbCBwb3J0cywgaXRzIGV0aGVybmV0LXBvcnRzIG5vZGUgdXNlcw0KPiBhZGRpdGlvbmFsUHJv
-cGVydGllczogdHJ1ZSwgYW5kIGl0cyBwb3J0IHBhdHRlcm4gc3RpbGwgbGltaXRzIHRoZSB1bml0
-DQo+IGFkZHJlc3M6DQoNCj4gRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL25ldC9k
-c2EvcmVuZXNhcyxyem4xLWE1cHN3LnlhbWw6DQoNCj4gYWxsT2Y6DQo+ICAgIC0gJHJlZjogZHNh
-LnlhbWwjLyRkZWZzL2V0aGVybmV0LXBvcnRzDQo+IC4uLg0KPiAgICBldGhlcm5ldC1wb3J0czoN
-Cj4gICAgICB0eXBlOiBvYmplY3QNCj4gICAgICBhZGRpdGlvbmFsUHJvcGVydGllczogdHJ1ZQ0K
-PiAgICAgIHBhdHRlcm5Qcm9wZXJ0aWVzOg0KPiAgICAgICAgIl4oZXRoZXJuZXQtKT9wb3J0QFsw
-LTRdJCI6DQoNCj4gVW5kZXIgYSByZW5lc2FzLHJ6bjEtYTVwc3cgc3dpdGNoLCBhIG5vZGUgc3Vj
-aCBhcyBwb3J0QDUgb3IgcG9ydEA3IGRvZXMNCj4gbm90IG1hdGNoIHRoaXMgcGF0dGVybi4gSXQg
-ZG9lcyBtYXRjaCB0aGUgZ2VuZXJpYw0KPiAiXihldGhlcm5ldC0pP3BvcnRAWzAtOWEtZl0rJCIg
-cGF0dGVybiBpbiBkc2EueWFtbCwgc28gb25seSB0aGUgZ2VuZXJpYw0KPiBkc2EtcG9ydC55YW1s
-IGNoZWNrcyBhcHBseSBhbmQgaXQgcGFzc2VzIHZhbGlkYXRpb24uIFRoaXMgaGFyZHdhcmUgb25s
-eQ0KPiBoYXMgcG9ydHMgMC00ICg0IHBvcnRzIHBsdXMgMSBDUFUgcG9ydCkuDQoNCj4gV291bGQg
-dGhlIHNhbWUgY2hhbmdlIHVzZWQgaGVyZSBmb3IgcWNhOGsueWFtbCB3b3JrIGZvciB0aGF0IGZp
-bGUgdG9vLA0KPiBpLmUuICJeKGV0aGVybmV0LSk/cG9ydEAiIHBsdXMgcmVnOiBtYXhpbXVtOiA0
-Pw0KDQo+IG54cCxuZXRjLXN3aXRjaC55YW1sIGhhcyBhIHdlYWtlciBmb3JtIG9mIHRoZSBzYW1l
-IGdhcDoNCg0KPiAgICBldGhlcm5ldC1wb3J0czoNCj4gICAgICB0eXBlOiBvYmplY3QNCj4gICAg
-ICBwYXR0ZXJuUHJvcGVydGllczoNCj4gICAgICAgICJeZXRoZXJuZXQtcG9ydEBbMC05YS1mXSQi
-Og0KPiAgICAgICAgICB0eXBlOiBvYmplY3QNCj4gICAgICAgICAgJHJlZjogZHNhLXBvcnQueWFt
-bCMNCg0KPiBBIG5vZGUgbmFtZWQgcG9ydEAxIChubyBldGhlcm5ldC0gcHJlZml4KSBvciBldGhl
-cm5ldC1wb3J0QDEwIGRvZXMgbm90DQo+IG1hdGNoIHRoaXMgcGF0dGVybi4gSW5zdGVhZCBpdCBt
-YXRjaGVzIHRoZQ0KPiAnXihldGhlcm5ldC0pP3BvcnRAWzAtOWEtZl0rJCcgcGF0dGVybiBpbiBl
-dGhlcm5ldC1zd2l0Y2gueWFtbCwgd2hpY2ggaXMNCj4gcmVhY2hlZCB0aHJvdWdoICRyZWY6IGRz
-YS55YW1sIyBhbmQgb25seSBhcHBsaWVzIHR5cGU6IG9iamVjdC4NCg0KPiBTdWNoIGEgbm9kZSBz
-a2lwcyB0aGUgTkVUQyBwb3J0IHNjaGVtYSwgaW5jbHVkaW5nIGRzYS1wb3J0LnlhbWwgYW5kIGl0
-cw0KPiB1bmV2YWx1YXRlZFByb3BlcnRpZXM6IGZhbHNlLCBhbmQgcGFzc2VzIHdpdGhvdXQgYSB3
-YXJuaW5nLg0KDQo+IFNob3VsZCB0aGlzIHBhdGNoIGNvdmVyIG54cCxuZXRjLXN3aXRjaC55YW1s
-IGFzIHdlbGw/DQoNCkNvdWxkIHlvdSBhbnN3ZXIgdGhpcyBzYXNoaWtvIHF1ZXN0aW9uPw0K
+On 11/28/26 21:38, Jonathan Cameron wrote:
+> On Mon, 23 Nov 2026 18:47:46 +0100
+> Neil Armstrong <neil.armstrong@linaro.org> wrote:
+> 
+>> The MAX34417 is a specialized current and voltage monitor used to
+>> determine power consumption of portable systems. The driver support
+>> getting the channels voltage, average power, accumulated average
+>> power and energy over an I2C/SMBUS serial interface.
+>>
+>> The MAX34417 datasheet only specified on how to calculate the
+>> accumulated average power, but with the Sample Per Second rate
+>> we can easily get accumulated Energy in Joules.
+>>
+>> By default the IIO driver only supports single-shot Voltage
+>> and Power sensing, but the accumulation can be enabled by
+>> enabling the Energy IIO channel which then enables the
+>> Continuous Accumulation Mode.
+>>
+>> The counter is common to all channels, so when reading a single
+>> channel we will copy all accumulators to registers, so in order
+>> to permit reading individual channels we must accumulate the
+>> other channels in the driver when Continuous Accumulation Mode
+>> is enabled.
+>>
+>> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+> Hi Neil,
+> 
+> A few things from sashiko.  They seem on the subtle side so I didn't
+> spend the time to figure out if they are right or not. Please take
+> a look and if false positives just reply to say so:
+> https://sashiko.dev/#/patchset/20261123-topic-sm8x50-iio-max34417-adc-v7-0-d8f87edc5086%40linaro.org
+
+Yeah they are right and I addresses them already, including Andy's comments.
+
+> 
+> This is a rare case where I think the ABI is complex enough I'd
+> like to see some documentation. Add a driver specific file in
+> Documentation/iio/
+> 
+> Talk in particular about which interfaces work only in cam mode
+> and which work only when not in cam mode.  Ideally keep it fairly
+> short though so not too much to review!
+
+Ok I'll add it for v8!
+
+Thanks
+Neil
+
+> 
+> Otherwise no additional comments from me. This is looking nice.
+> 
+> Thanks,
+> 
+> Jonathan
+
