@@ -1,105 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.64
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796068825;
-	b=t8bba+aLPTS/rPs0SiZltK/sUsvl2tSyOeMmLePHgkmfbXK+1dyfV6wHV/KtTLPJwcBj
-	 wFsC2qpuzGXGyJeOscdk7sGeDdAZu6ybMmn60/1FiTBfct3Daim5scBBA/3oE7zEle9Xl
-	 OHL+mndxrBJjVfVEjaRqEH/DH7aHw6pNblGo4Bjx2gzqNI0WDO0cBAbELs6KuJcEFwbXP
-	 c89OlWZjdsoNEA6QbEfYoxBO0NIWNYX9DNqAXAzoGLqwJQ9o5B/64h3DzRl9uU93JJPwO
-	 HJhAY/NJT3hZWQW1IYF4WBp2+O/PCf9xIkaTGiySQLr9pZAmmf2LnaAhHpzXYqxAIOA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068825;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=F5jzneqNELRMV/K/uoBog/H7a1FCqSTgTAviUygXxVg=;
-	b=CM+cSUPCrNgPBXOspi6Uw+UDyodeiiUn8ZiW9CSPBQbQ9SxGxxB8k9wzU8hn3tlsdo49
-	 Z4hqCEtwkj4oObkWunOBWfnYtvBT3ZPI41HxVnXUh/V1tVDO+cJLfLDhBVHliQX7hfCPf
-	 tqC0I04Um6DVL1E7n0zdxRBPU0y+yjp45xqCoqcH0Z2+yG4LoIs94NxJQ5yGk+ve7cBM/
-	 yUa4Pjn9yXZT4Kd5Cgz1MVve9fSEm1P0WuBgFW0c8jc101d6AOLsfz6DnHdV73bxX0mtz
-	 G/YZ7dl1bm4zIJPeWOxQRRORgaTLVMA12upGPySM9ONEzekT67oWOO+FK/YR40hh3Bw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=V9EqsRgf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.64
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013064.outbound.protection.outlook.com [40.107.159.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796069147;
+	b=ElY5lHo2rnr24lkgkffEVeTCa4Qp8xYDzHEiXDFs2Wx5jI6EOHCJQSVI+2gr0Fw1GUIj
+	 vzt/SC8QQjyf3ESrKoVxZahATdCaGC0nVH6IAgZF0U4KPUbIhnrSatXK5UZPIO0ftIFlm
+	 LIg+jGv4Bo5ltMTBS6AvooE76CIzEWqivFtg1zdq0e92pF9lF5xnyIFMYyuCSibtctr1i
+	 V8CvFG9Z4dEdVEGtlsmnYq/C1amzbTmdRvxri6eJm6tXM0OEnJWZN0r8NsbYmITeJKop5
+	 P0ObvzNxTgE0zU1RaxyZ1Axk2I/Bp+e71Sy9GvdLSo0ozGeGzx3+YJKWBtf3Y9KV6pQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069147;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=c3Bkkc5v2+XRPQRqNJmKCgoeNP2qKFd/67oN+wsQOEM=;
+	b=Xu9wl6VsFUir1oX6xHEd9NKAr7SGF3TdZgRaxqHRTsZan+A/UINxl675Ty252z3+Qade
+	 9xnA1c2U+/ZVW6WEAPhskyy2KsHdE4TvUMsrxUJeni998RkVEM/J7HK8hDkj4b1ie/kDm
+	 OzLCSVPu+68gSqMn/EpBXqVw6tldwWmvYexEPmEyqLCsyZIGvLYbT8G99UBk9rZ15lQcV
+	 c3bnEXU/7CaRAakqFA8wRWgeVzFE2MuhNohYfsrooFoQJg3hZvFpniKDzHkKP1jrc0olT
+	 rXLlC+FB26H7jsXHaPuMfpnUHeJZ1BQ6vgfths39PNk51PBUW9wuC0BfeW2d/AIefaQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OraGCdNK;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A14C9606A327;
-	Mon, 30 Nov 2026 20:00:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A14C9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B323606A320
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 20:05:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B323606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=V9EqsRgf
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cHwEl0snd7NV+fBzv9/US+ZYHVjut0O2ajdiefrGJ9zhJI1cMedlGafAKD8shAyTx05Gw8Nl1XotVv0MQD7pTcFM0OLjPOQBeyz3j1hNwi81gz3fTBwYPcm/+UT8y7vjzUVso/yAmFFRC2roFzq7TtXdUNhP759b4apQt6LWmPvZjwuy+XKqj5vOeixnFh8ewJ/v485KqWuUKFRY2ya+YfGiAj7gNCvVggFPEPCX3NozLWbLb3wh+/i5ZlUd1auWEKp6h9OHFdA82LIDDeCJaUiEllKBx1Q2XyXV1bnjKqot4Z/EqIlJQfKsJn7cQYQGkuwIuOKCnkffN9l55qva7w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=F5jzneqNELRMV/K/uoBog/H7a1FCqSTgTAviUygXxVg=;
- b=Q8mY2/8AwZe1/yB55T7ojk9wS09ieOwR25E3Kjs1S/26CrDRqMZb5BNbZi1gvC42MIOZ7CjLP0qj39TavKbT/4UlQSWIHx9KBXZglBbjZZqiKx11gZdtCVw0E3Dwk5ncvzMK2SoUr84mqkorCDIiwAipwzOW/8QDnBtUof9njgZe+hntSf1pP1z/kNZLxyzsU0OmGYVFqT4jxY1AYwDGVtrITbVjr3GkonJ5tp7NQ3oiom5uqbG/9rbbgM0zZgJ2xf3EBK9sWdbi/uP/xm6LBfxl5C9Q2DgC/xh5ABD8IZwvKtc2Qu+jO/vb7jIszSgNaPzD+HImknm+8MqOC/r5Zw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=F5jzneqNELRMV/K/uoBog/H7a1FCqSTgTAviUygXxVg=;
- b=V9EqsRgf8AzsS3EJYX+m8hxce41jVsbBM7qHE12WKrVrCkmVwavEUXNGuVmUnHPDgyGRB+cKcsKvkjRUKnk6gOeHU7WShYE2O7JlxWTJOaL8SDTl3hqAbHqav67PZ0l7p2GvltYTLV07ThO4d9sES9EhrVN9AStZUAinFMSRQ2R+lgDFUz8bcBSV5GsDGtrzcCLLmpL0JUn5S+7Jz6401jZZdS+oHNhmCK9ykCJFKZoHr3CPjrfbVwpZLUott2dOfiFPduNy37mkFxllHUP2fI9K/x0zGWfjLYZY/v/CwAwNOQqK2rNllSmZPrDViC9AzIj9qhwiVcLQXgC+JmyXWg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DBBPR04MB7609.eurprd04.prod.outlook.com (2603:10a6:10:1f7::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 20:00:21 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 20:00:20 +0000
-From: Frank.Li@oss.nxp.com
-To: robh@kernel.org,
-	Daniel Baluta <daniel.baluta@nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	aisheng.dong@nxp.com,
-	shengjiu.wang@nxp.com,
-	linusw@kernel.org,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	Gustavo Arambula <gustavo.arambula@nxp.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: imx8mn: Fix SAI3_RXD_PDM_BIT_STREAM1 input select value
-Date: Mon, 30 Nov 2026 15:00:12 -0500
-Message-ID: <179606880957.2105099.14836946015573107288.b4-ty@b4>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261125093127.1353451-1-daniel.baluta@nxp.com>
-References: <20261125093127.1353451-1-daniel.baluta@nxp.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: PH7P220CA0063.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:32c::30) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OraGCdNK
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cdb9f760337so5803414a12.0
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 12:05:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796069146; x=1796673946; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=c3Bkkc5v2+XRPQRqNJmKCgoeNP2qKFd/67oN+wsQOEM=;
+        b=OraGCdNKGoY+/FKseQ4nMrr2Z/wp9o2Z15HbocobNHzckx2OlUGmvtYhEFURanpQUh
+         pkdi77t40ZzTQvfSqXJlOs4qItIrGcDnlWL1E+2/T0fYRPS4k8hgf1lVsE5OUz6Q3pYQ
+         awoSIOARt2GFFMWQVUjodRNkB1QlZ2haMwEKVRYJ6S+LdmzN4ln86lnBylhSQwWANKgo
+         E6GKMLjK2UR5eimWT0Yc8Au0TCc5eZZEsPIIYRm4xsPp3lFBJf47dZFG3jfEYzpqn4VA
+         9mygUHH6WS1HcSo3dgJ8WigLS3Qy52OI8n8mzZ0G4EMs2hUsSf67924b7jDeVjtHZgkC
+         brJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796069146; x=1796673946;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c3Bkkc5v2+XRPQRqNJmKCgoeNP2qKFd/67oN+wsQOEM=;
+        b=ck44NVjRlPN1bRs6cCzFLCAVS++wR12jPmS6/uNr9YWKM3ANHGlsNJfqXxHwLJgMIm
+         a+HihtvV8C5aj9oBrCeIRGac+BDDuwh4SiYZaCIqmjY9M5uvd/BYOc2rd1fX32vmgU5O
+         +43U09QC0DZ2EuPNkBOtSF9SptLWkHJD1osjdZ33s8OUr5YjU3545xd+4kZZp2rDQ4UL
+         oZbNMw4TuNgGA4O9zLWUUWJRKsOn1XnOVuz6WtMJjRjnPKapDeY/rmBpqeaEIepLz0H8
+         x3KoEfPDn1WtBG88zmO8gPc7kMBojaeYq+R57/w+XT5Y6czGR55GQTYuJbDHlIQzy1ea
+         cz0w==
+X-Forwarded-Encrypted: i=1; AL+hErGv4G1PkAoakylK9SIEXQ0LeznSsyJpKJ+VyqZci1fZdMYaSGctOz/FNXlWC0IE09GAkn3goiZPuHWN@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Ywik/z0ZPps7KdEI0HnRDmGEcWXB3niDRm+FCO9maWFLSJnju
+	oieTE9nXcONJu5mOrM5LpMvrsMmBuS7Xsvhh8hs4Rz4BedfYMydAMSAe
+X-Gm-Gg: AZFdTZcNshrrDcPwEFMur+eaEylESZne0KSmexx+8dJeQl5WJ95OGGKg6M2uhBe98mP
+	AOc8kX3KOxCG9YNQTZfUzHDT5ePH1kv5UK574K5A+oTQk1roRRxrbJ5g2KJBtGCO7d5MsNjRrWG
+	saQ0eBFXGob6gNbKgUUV3waLB4h8K5ty+IpCY0GSXERo0XpNjki42vZH4WOII1tO9sHr5x2XSxl
+	fRr857xNghEEmzLvvikmOSBl4ZDDEXV/voo9wyt3rspNifIWRaTT/sq70PW7uv83DvwVtesyjVt
+	S39bpuoz+9oiwIfJINE53dhrakMtsl8c+Qdj8eSNnBdAfVgToulGJY+NPtXhR+EvYuN3vnIszzG
+	k6PglgOy0Nf3PcJ1ogbxGRhQc0tiaJTDMER++rmnAb8M+1aoUGKU0/Oz+F/8NN/Q2tlrf1omES/
+	C4OIPz0Ep2tjuRoJ8sxf9+bIymWt/3/xYcBiHd+uPG9v9PTUVzd/iI9LjnVVkClMbzJjnuMPYLR
+	uaRyUiScrT4gBzjuZyo6pA/0g9XrPBLh2915UfdVIkAzU50gTmcpqM9kH3DeX8pczNG3UHk7cOl
+	BCUYeTk7KHQ7ZGIUHBJYrxHxNGOTG34qfjd2VAmqv4/gVibLuqaOJyuXgbxNDisnd/UKwQ==
+X-Received: by 2002:a17:90b:3d92:b0:3ad:7f4d:2839 with SMTP id 98e67ed59e1d1-3b41c8e0602mr21267116a91.14.1796069146222;
+        Mon, 30 Nov 2026 12:05:46 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40578dca0sm57150845a91.2.2026.11.30.12.05.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 12:05:43 -0800 (PST)
+Date: Mon, 30 Nov 2026 12:05:41 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: wyibo6109@gmail.com, linux-input@vger.kernel.org, 
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7 1/2] dt-bindings: input: add OnePlus pogo-pin keyboard
+Message-ID: <aw3Wy0B5m1J0Fje7@google.com>
+References: <20261128081835.366128-1-wyibo6109@gmail.com>
+ <20261128081835.366128-2-wyibo6109@gmail.com>
+ <20261129-labradoodle-of-absolute-glee-d93f8c@quoll>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,89 +99,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DBBPR04MB7609:EE_
-X-MS-Office365-Filtering-Correlation-Id: 37a978d5-266c-4978-f167-08df4f1c9044
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|19092799006|366016|23010399003|1800799024|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261021121427099003|261028144727099003|261026140227099003|261102123227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	MdNIUilhIit2O7N7EYJdmXHqQ3fmsr+/9Fh4+hGc0NOHxstHVRP76u2R/W46eUHl8gcOpZWNKkP/UtUZAGXyBLagW9mocFIdXcZnYcMA4qiVlJtH73pjBG8VSfp1z5+egmudWOaiBjXwWWfPX72gEsmjGsEKac7leyI1llA6ojWqaYUMkS6XkRNhiKFiQ2dpbNJ0WYmWeRM7hXbZmT+EGhrqULWDlQQ3kFMjgoBBLEYR8wQHAnxEGM1FXnW5osTioz7Q4VYED3V2hdu/933v+u+4IzqODN4cHKp+ZLxQFTyKxW2RQ4DY1wXhIQsU4OK158n6OAJ9MhODvTa7gi1DgCn6b6uCOjcjiONDYpSzFxvEZqXRTKYbBIamZyE+6IwEjcq1Gt1M8K0oWLNnW70JgjpWxFM9Mqd51zBQ/c6c5BgC2j/BmGuH9Kbf+ss/iaOHqU5obK+BxBzREjtC/tnAlyXNNBXZFVhdHwnZauF/TRCJdYrLu6cnY/HI8HN5I8ieUqcvJRWaePeYy+UntM5uPblJyiCozojmjcgyqd6btklXJBY1SnqxlTHI5nDhfOSGOqpbAQgSXIp4APVqlsSSdskXgcoznNeDWd62DzoNFOrIBceark2yyJ/DA+5p66+SlvP8zsOmj8HstsXCFwcf3JkMbOCcKinSPU3wAUJWLVo=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(19092799006)(366016)(23010399003)(1800799024)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261028144727099003)(261026140227099003)(261102123227099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dnRmeDJidzZ1b3hleGhtSjVmSWJXSkp6dGszMTRqTEs1WVpoNkUvTEFteGZF?=
- =?utf-8?B?cmhZY2I5c214cmpTa3FRRmZEQzB2dm9YM3FveHNJN1ZNeERGa1dObVpXRCtS?=
- =?utf-8?B?N3NxalFaTGdlRWczZm1ETk5PN0ZJQVd2TmpuZ1d1WEprMWQ4dlZSOUxCUTVG?=
- =?utf-8?B?cU9HbTdrcHpBOFZuZldvZ2lQMTh1cERDUDZubzlubm94aG54ZC8wZjNoVElD?=
- =?utf-8?B?aksybkZ6RUVXZ1dXdDV0WVVwakVNcjVVNld5N1pwaU00ZjMzTDhYZ3AwbGJ2?=
- =?utf-8?B?WDZvZm1SNHUwMXgwRkorU1VCeVY3TXdDRm5XNHk2OTVrazVDWU5Gb2t4eDBw?=
- =?utf-8?B?aExZMERvdXRxbHBhSEwwNlJaTlkwUCtZMi9tMHpycmdRMjc1cDlaNHpwNG9I?=
- =?utf-8?B?Tmo1Yk56S2dReWlwUGFpZExkYTZneFByNmUwSEx6YmJKTk02WWlNcjdNQ1da?=
- =?utf-8?B?blVpVVlRcEdFdVMrcGZzbnA3cFIrbStSb2Z4VkZoNjIxdld6MDJBL0hDNjll?=
- =?utf-8?B?TzBlV2tabVdwU0hDdGZCRjFDSzFBOXlodXNpWUJSQnE2ekkzb2Z4REJTUTBQ?=
- =?utf-8?B?WkozYzJGY3RXampTdlZaRmpMK0xuKzF3R1R0MXp1eFM1QVNQeGpzcDJzUnk0?=
- =?utf-8?B?bHg4YktiUTVmZEZqaGtGSUllS3piVmVYN0dHSXEybDFwc3MydmtBc0FSQTFD?=
- =?utf-8?B?ejlaRzRycmRDNC9xb04wckFyMUJlaGVaUFBZY3FxVDBkb21FMDEyRTNzdUtG?=
- =?utf-8?B?UEZDTGM1UVZEYm9PNXlDbnF0RnVvbnREU0N6dWxOcVlLVnRpL0k4N3VCT24x?=
- =?utf-8?B?SEo2ZGFPY2xZejIxZzF6RWxydjQzOEJHSUo2NE1zb0JPWUZ2V2lLT1M0d0g0?=
- =?utf-8?B?M0RPalRIV25jUCtuZjJjQXdrVWFuMGZrcGc2aXovYWZiRmlDdWZoM0pKZDVB?=
- =?utf-8?B?Y3hDcjNnVHhPUUFWeGZJTXdwSk1XZmhPTGpNK3lOYVgwM2g0SldHcW1HNHVI?=
- =?utf-8?B?L2M5QURYeU5Bb2ZWd0EzMDJvNTdCanlnbFRCT1hLSGgxL0RJY05uSFM1c2hP?=
- =?utf-8?B?bkpoY3RqVXJTVDd0VlFDT3E0dWtqUWZIaWc4K054ZUU3RDYyZVZmSUVFZ0M2?=
- =?utf-8?B?bzhGUlYrQmxXeGZvWCtvM0dCTzJoOHlVOVMzQWhOMEIzUnYwT29NQ2wyVWp4?=
- =?utf-8?B?U0xJY0M1Zlp0M28rNnhVb2tsODRza0w3N0xzWVhCV2tnTU94ak1MMHRqU0py?=
- =?utf-8?B?K1lZaXh0ZVlLNXRxSW4xV3R5VC8rWnJTZVRCWXdCTzRkZklUZDJtbDdjSkxE?=
- =?utf-8?B?ejJ3am5WWjg2U1JjbHRlbUxKQU80aW5mZ0dqRVJnRktpRUdSR2h2QVpZeU1H?=
- =?utf-8?B?U01mVWVYdFYwZG9iOVV0elNHWVoyNzFBSFNOQ0VWcUtTbUF4RmRCcUNGYUYx?=
- =?utf-8?B?aVRwa1FzZk1hRFBJSHVYd0pESkdrS2UvMGpyejYxeE1VVjMwZzUrT2JraGhV?=
- =?utf-8?B?MnRPL1RZclk5Tzd6bmdDY2VVc3ptWEUwOEgzQm1pZzVIejdVY1pRZ2E3RjRa?=
- =?utf-8?B?a0VHdzE1by81eHJueTRzVGwya2NRL2diRDIwZVR0dlYvWFlCa25BY2pFaSsx?=
- =?utf-8?B?N09DNHkzWERPUlVEV09UcFdyNU9IRFdaVVB5QVlCaU9FVG42RmlFeSt5UW4z?=
- =?utf-8?B?WUdUdHBFdnVqb0ZlRnJJK2lvaTQyUkVjMlYwY1BhL25FTERXTzRmNFBtL2la?=
- =?utf-8?B?cjZONjd0bldUbEtRRUhqTkt3NUpKYnBhMzdpdUxSYytlNHpHZzh4bzZSanli?=
- =?utf-8?B?cmprYkRzUG9OWVBjWitxL0tzNU9oRy9nTFV2VEQ1MitjNXNoUXZoV1ZUcEh4?=
- =?utf-8?B?Q3BGT3hBcVNsMUpoNHcwQmxpOWE3LzFCV1owS3lYczdTa1ROUko5dnBEdkxU?=
- =?utf-8?B?Mjg4ZUc1VnY5Ri83ZUtKbnJlUENkYlVBSjNpb1NVUUlBL0dHTE40cmJ5Yy9q?=
- =?utf-8?B?eHBPcW5ISEh0b2ErbmVDWWdna29vR1Q1UVZkRWVqYUNiMFo0aEtJMThMdUM5?=
- =?utf-8?B?eE5PdFUrU3pwWGRQZjhxV3Vwb3Z6SFVMcEszUWdaSXYzY0wxUnhhS1dtRWx3?=
- =?utf-8?B?Q2JLcTZWd3pCNGdQRkZVQjFlRGRJUjNiQzdmaWNsVlFFNnV0K2dmVmN3SXNY?=
- =?utf-8?B?NjY5SDYyK2FoVXErSkd1L0pXRUdZRVJnTlF5UnM0QVZLbXJpM3Fmdy9PNWhr?=
- =?utf-8?B?Wk53ZmRLYndCM3A2c3ZHVWtxdFhSTXIzWmdIcUJ3Sk5uUXNOano4RlFUWWNB?=
- =?utf-8?B?dmpYRTJsRzhIclJUZG13Ty9TK3c3U05Ibkc3ZCt2ZWVhSDUwT1VqV21qNG4z?=
- =?utf-8?Q?N4JbmA6mkGNeLo61/QwhYi6ePb8gv8QeEdFgS?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 37a978d5-266c-4978-f167-08df4f1c9044
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 20:00:20.8831
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /KUEt/XiHS3kK2y+Hni/0HrgnbszyKJbcgQIju0TpPPSDoLi4Wfg12nJ+3Rh7Obs9Oe96tsGJHlsSHA6Dd9tKGR+nfas+ghHh4FXdbzoBWtXG4DjJe+PlzYSiwcdYL8v
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR04MB7609
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129-labradoodle-of-absolute-glee-d93f8c@quoll>
 
-From: Frank Li <Frank.Li@nxp.com>
-
-
-On Wed, 25 Nov 2026 11:31:27 +0200, Daniel Baluta wrote:
-> The daisy chain input select value for SAI3_RXD_PDM_BIT_STREAM1 is
-> 0x10, which looks like a decimal 10 written as hex. The other pads
-> for the same input register (0x538) use values 0x0 to 0x9, so the
-> correct value for SAI3_RXD is 0xA.
+On Sun, Nov 29, 2026 at 11:57:37AM +0100, Krzysztof Kozlowski wrote:
+> On Sat, Nov 28, 2026 at 02:18:34AM -0600, wyibo6109@gmail.com wrote:
+> > From: Yibo Wang <wyibo6109@gmail.com>
+> > 
+> > Binding for the OnePlus Pad 3 Pro / Pad 4 and OPPO Pad 5 Pro pogo-pin
+> > smart keyboards, built around a Tinno keyboard MCU and attached to a
+> > tablet UART.  Describes the supply, TX-gate and wake GPIOs, with a
+> > MAINTAINERS entry.
+> > 
+> > The compatible names the tablet project the pogo port belongs to
+> > (caihong, erhai or iceland), which pins the keyboard generation and
+> > with it the protocol extensions the host may use: the 0x3A general
+> > sub-commands grew over time, from the caihong (sm8650 era) keyboards
+> > with neither wake notification nor backlight, through erhai (sm8750
+> > era, wake notification) to iceland (sm8850 era, keyboard backlight).
+> > 
+> > The keyboard is a fixed physical device, so the touchpad geometry and
+> > the product names are per-project constants and live in the driver.
+> > 
+> > The binding documentation was prepared with the assistance of an LLM;
+> > the technical content was reviewed, adjusted and validated by the
+> > author.
 > 
-> Fix it so that PDM bit stream 1 can be routed from the SAI3_RXD pad.
+> This goes to the changelog
 > 
-> [...]
+> 
+> > 
+> > Assisted-by: Z.ai:GLM-5.3
+> 
+> Drop
+> 
+> > Signed-off-by: Yibo Wang <wyibo6109@gmail.com>
+> > ---
+> >  .../bindings/input/oneplus,pogo-keyboard.yaml | 70 +++++++++++++++++++
+> >  MAINTAINERS                                   |  6 ++
+> >  2 files changed, 76 insertions(+)
+> >  create mode 100644 Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml
+> > 
+> > diff --git a/Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml b/Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml
+> > new file mode 100644
+> > index 0000000000..e76e82ea6a
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml
+> > @@ -0,0 +1,70 @@
+> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > +# Copyright (c) 2026 Yibo Wang <wyibo6109@gmail.com>
+> > +%YAML 1.2
+> > +---
+> > +$id: http://devicetree.org/schemas/input/oneplus,pogo-keyboard.yaml#
+> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > +
+> > +title: OnePlus / OPPO Pad pogo-pin smart keyboard
+> > +
+> > +maintainers:
+> > +  - Yibo Wang <wyibo6109@gmail.com>
+> > +
+> > +description:
+> > +  The OnePlus Pad 3 Pro / Pad 4 and OPPO Pad 5 Pro pogo-pin smart
+> > +  keyboards, built around a Tinno keyboard MCU.  The keyboard is
+> > +  attached to a tablet UART and speaks a framed half-duplex protocol
+> > +  over a shared single wire; host transmission is gated onto the wire
+> > +  by a PMIC GPIO for the duration of a frame.  It provides a keyboard
+> > +  matrix, a touchpad and a keyboard backlight.
+> > +
+> > +allOf:
+> > +  - $ref: /schemas/serial/serial-peripheral-props.yaml#
+> > +
+> > +properties:
+> > +  compatible:
+> > +    description: |
+> 
+> Do not need '|' unless you need to preserve formatting.
+> 
+> > +      Names the tablet project the pogo port belongs to, which pins the
+> > +      keyboard generation and the protocol extensions the host may
+> > +      use: caihong (sm8650 era) supports neither the wake notification
+> > +      nor a backlight, erhai (sm8750 era) adds the wake notification,
+> > +      iceland (sm8850 era) adds the keyboard backlight.
+> > +    enum:
+> > +      - oneplus,caihong-pogo-keyboard
+> > +      - oneplus,erhai-pogo-keyboard
+> > +      - oneplus,iceland-pogo-keyboard
+> > +
+> > +  power-gpios:
+> > +    description:
+> > +      GPIO enabling the keyboard supply, held high while attached.
+> 
+> powerdown-gpios, I guess
 
-Applied, thanks!
+Should it be a supply instead of GPIO? And then use "regulator-gpio".
 
-[1/1] arm64: dts: imx8mn: Fix SAI3_RXD_PDM_BIT_STREAM1 input select value
-      commit: 4fd36177c1281252290436f27a034d4473aa2744
+Thanks.
 
-Best regards,
 -- 
-Frank Li <Frank.Li@nxp.com>
+Dmitry
