@@ -1,90 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079321;
-	b=ULt6w+xeUJTPK49E+8DcBuD5CLosr69a9MtrbvidJqr6U4OW4Jyw4Zz8Do0ujZS4634G
-	 UgaZ0803MVEpo8FV+bcpHMOBZ3Lm1mVtLPrr1wS4RLpEwB8cLuCioRCIDXQwXb2OXo7eB
-	 TbZknR65O1HJvVE9G8uAET+VJCDnOnnNDcAedZjfg6+8cJ0xt0oMP5PFaYNcotETtpjvN
-	 og9pAgRHFsC1hv6yFOryVJ0ZYCAfvUDee5PEKZQSWz+l/spIR42lcf8wjRy8+H1eQMHtI
-	 ++7lbT+YZp5XrIsFHkBoexfBZZEHM3TWzxCSlxlA4YC+10Yt8Mbh8ifJVehYNLlp7Gg==
+	t=1796079735;
+	b=vld+/YPfSSSiz59nDqVSzW2f+mubygO/mV3o+xfUAXNpnvj+KnSvviKFvZVf2FYleQBR
+	 JeCfSsFTs0KzgdB0YYAWdfs9hUQchMH6M/jnYDtkRu30HB7I88Gi7DzyhPyultPxRUTpf
+	 oFrLkZ73y/yEgwuhs/2YJf6pnQCI+xVWPPNnOpgwqzLr8TNDIbn0W/tdU1ro1mlAnLvBZ
+	 jgT4M96yHaQLYF++ecie53yeeV1nlZFmWajGAETScr2+Z6uW+sSevb9fkW6uWQPGvzRfI
+	 5kw76Hrrzoic26nqYeKrGGv+/2g1YgxUfQFFDd1XnEI6ezhc8Y0Ge9kF8ZPHsLjRLyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079321;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cvFFBw9NUma12KRsntRKDApMgb7jme1dvWgXG2E1sUQ=;
-	b=wR5IjEtxVkJC6xMraL0+RsNdboNvXnHUDJxC0mNnILr4BpW2W279s12cVOu3ycigeV4/
-	 dgtdygwb75/gsccrRpO8S8u68yQouu6SGDAqkstvZZTih4WFmCwtzIMH5qP6hYDXcIvB0
-	 oRKuf29bkESR2NtI4fRRgWIXnuyZ8y9FYgtZ9YWyLkAIASOYhiNXgkfhVHxSFuDf8FoX2
-	 YSBW/yA6raKr691GZs3dZmjs9OXEngS+rsNW9h4Dd/0FzaBqUyhb9pKHPLwHmlfBzt8lv
-	 P82DtEiBK40WgiuLWv2IB+sSFDpDBf3FjbeI/LE0fSo61r/LTcPqFjpPJ7jYvzUHtVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079735;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=51Fu7bb4JaykEZBRIqWIjBGhzvQuyD1n4m3STTrbVPA=;
+	b=3i2SWNasoO/VOauiLAUN0ZGFrI76U7Yk0pp4Fo6AYrWSj6reIGp1HcfuhxzhrHMvmSaQ
+	 uEgSwDuLuR+3M2LTRlbA8vrml7KrFwgl9Lp+onTHr9EgrlYmrs6iwIgiuDXkixBJvGmnS
+	 0IT2fDgaRV03rVOE0cKlsUGQQJVXLGv+Oaz4yN0fdlWiK2u4NnKvsIennfINL/AnMLcMh
+	 da4y+BOwBgOej3bT7RZDM0R+/Cc0vveOAG+ldnDD+SBsZwGORpkoHLX7okVCSfb/lthsS
+	 EJdlGgOG2LlExGI/eQvCcpbpsDA5xh5xmwlL18mMmO76QQ9PNBqorTrnEN4d9DqrJHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="Sy3/0a6r";
-	arc=none smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=M8oUjilX;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4329606A329
-	for <Devicetree@vger.kernel.org>; Mon, 30 Nov 2026 22:55:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4329606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C283606A31A;
+	Mon, 30 Nov 2026 23:02:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C283606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Sy3/0a6r
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3ae0a5c1715so106151431fa.1
-        for <Devicetree@vger.kernel.org>; Mon, 30 Nov 2026 14:55:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796079319; x=1796684119; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cvFFBw9NUma12KRsntRKDApMgb7jme1dvWgXG2E1sUQ=;
-        b=Sy3/0a6rfIxBWkQ7IYbW4v+JsS9/9aykrSwSiQ9BtIuG6NkSsFDYTfwKCuzw37GaG0
-         VLZt2QW2KX4ftDJQlm2wJVJ2vez0gEVdeCkr+MM5EmDr/Yuq1AT//wIxExoVgbvkKwD0
-         RbENgGw7eH3+pLC4Zt+rNuOaSD1DEWKg7bgXE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079319; x=1796684119;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cvFFBw9NUma12KRsntRKDApMgb7jme1dvWgXG2E1sUQ=;
-        b=SwrN1eHt5NoeCYn7U3MusO2LhhGLHMA4Kb10eSV1dqcXkuaBVZRc4WHWtDsessjhjf
-         aMjq1YgjKwW7lJUHRrFTbQrvl2SRNDumc9ORdH3lTMCzC/BEOA5nSxhC9075R+rqpTQC
-         8VXiH5TXn0rml9mOi+vaEL7Ep7LV8TYjJH1O7qJAbbqAcpEzBFNRZb6EAYY9J+5f93DE
-         JzpjWBByglqCzQq6z2BkDro0ZcTxd4Sdn9SwhQbuYpxlcE8Cr0yYuQkNMKhyiuwu0HRu
-         jHasITxckWQB2/IJ7uW/JP3lPNbS1bRfxJ2WiQBnePhNYbjOh8Vlr5Ib2Th7BfJWsaMY
-         bJHw==
-X-Forwarded-Encrypted: i=1; AL+hErHtJpFwSYP6rSjYiN9ODyB5xGyFIqaLxX/FP6f0Yo3eH9bkfdhAWsrvnXatgufAqwZL100Vw1QvqQJ8@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lqKi/LAtWhi+nmIL4YlVqHm9wyazN73bx4oarhGyq+Vh8qCUo
-	yF1ZCzOgDdRHV2zktFY5EhvGPPkRJrOG0kIkYVTDCBQObNKi67j2U6UI/kXvoOqUUcUjfov3PZG
-	35Ksusvgy
-X-Gm-Gg: AZFdTZf3zkj6AljrwlU14o4a7E2BFPKOjRlA96I/q3gJBfJ6C0iQyvHadUMtBdEXby5
-	zgrUIJ71oul4Uwajzn2fIut+mmfSvN1WfDaor/9an48R3rUKMXEmYrffnIFrJGVJ6H4I20vbXm1
-	+D4HYoMfw7g6sR6iXcJ4hmPYTJYRF27DSeOJDfSBy+x5qImfDD+uK3hfUNHEH4iB0nXsrq8mjHv
-	rFmGDiV48yvRzxE6H2QLs9ivaFK0cRAYBmzxr3oXwClRRgkgZ8rvSysoCcSELq5urRILE8fXNEO
-	VLqRrlHm0diDNGafB38sNzwVUaxhPsDFZwSay5BuHCxDnTxPGj4fqjQ2/P7zUrC7J5J8ncWQDeE
-	I+cUJ1l9cgFb/vfUh2EtkVZbsLoD5VfdcPrQMNI0wRyUcQgyjiDyd1sA0faKhhtjfaWh1jrzU66
-	1CV8qSGrpdfxLquE7T8y4oRZig4qEYslqRfN6KFmfAd2N381so8xqmieUmgekOn2icKOmru4E2c
-	Io+WtU1CIh16sY3JW6yn3ZdWazXkvzUJoy2SbRTfQuQXYc1LcEk7LxQZ89vBe2GNyKxDZXiCyRk
-	v+Ue+3p8BAYRqzRKUROI2tvkmvOiH3UROV395jpCfpV4vL0Fo7Ld3VWtWfMkoB5avXUo
-X-Received: by 2002:a05:6512:401d:b0:5c3:38ba:937e with SMTP id 2adb3069b0e04-5c338ba9530mr4053964e87.13.1796079318945;
-        Mon, 30 Nov 2026 14:55:18 -0800 (PST)
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com. [209.85.167.41])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcff87b0sm8921374e87.26.2026.11.30.14.55.18
-        for <Devicetree@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 14:55:18 -0800 (PST)
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c14f3dab66so10571968e87.0
-        for <Devicetree@vger.kernel.org>; Mon, 30 Nov 2026 14:55:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErENE8VphahYX0/aec14QJxjXWQ2HnIU+BiU7952g+l1eDX84iPje3ebirDXfLtQDrb+Uvl/iy8kzv11@vger.kernel.org
-X-Received: by 2002:a05:6000:3113:b0:499:527f:ce55 with SMTP id
- ffacd0b85a97d-4aa5ab78750mr87878471f8f.27.1796078911753; Mon, 30 Nov 2026
- 14:48:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=M8oUjilX
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jdffq2x6zz8vbp;
+	Tue, 01 Dec 2026 00:02:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796079731;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=51Fu7bb4JaykEZBRIqWIjBGhzvQuyD1n4m3STTrbVPA=;
+	b=M8oUjilX+5qzXvArNYT9do1y11pzWRFPic+oR/46LhoIz2MoW3LTz1oqz1TxqVpk3VZlOl
+	ScWw9duTQigvTvgqqMUc4l2zbebYWxS+Egv9DY3Q7dNRd3GyoNdR0okaccFPTytMMTLS9R
+	pz3/+S0KKorO3Fi8aXbVstwik/XsfO2G4iQMltOJvuRZNra0BoBidR+ttpzCJrd+7s0fHe
+	afXXqGbRQBBUA+TlYozX51IBAevBIgBNtZBZi2nOT9AiIcTt8n2T2lnjc9UGMka2eAXuaC
+	QxGlIVx9VmVKU0gOraqlpYvxmjG6MnpXYR8C3ae4b+f7P3YatlHbwU5htSAhVw==
+Message-ID: <76cc2ebc-9e5c-48eb-8219-4577045f01ac@mailbox.org>
+Date: Tue, 1 Dec 2026 00:01:40 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,76 +62,185 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261113210918.356261-1-dianders@chromium.org>
- <20261113130858.RFC.v2.5.I1683fb18dd1cb29680af5efb2c2d3c3f539af0f4@changeid> <c3ebad86-3421-4941-bf64-e400dc8f14eb@oss.qualcomm.com>
-In-Reply-To: <c3ebad86-3421-4941-bf64-e400dc8f14eb@oss.qualcomm.com>
-From: Doug Anderson <dianders@chromium.org>
-Date: Mon, 30 Nov 2026 14:48:20 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
-X-Gm-Features: Aa3M54oVtwFpV1BjmhnosWdZKgkOLNAKOr7D5qThX-H3WY7nrZl05pl_ud2TjQU
-Message-ID: <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 5/5] arm64: dts: qcom: sc7180: Add
- sc7180-trogdor.fitconfig FIT config file
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Michal Simek <michal.simek@amd.com>
-Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	Julius Werner <jwerner@chromium.org>, =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
-	linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>, 
-	Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org, 
-	Tudor Ambarus <tudor.ambarus@linaro.org>, Chen-Yu Tsai <wenst@chromium.org>, 
-	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
-	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	cros-qcom-dts-watchers@chromium.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] phy: renesas: Add Renesas Multi-Protocol PHY
+ driver for R-Car X5H
+To: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Thanh Quan <thanh.quan.xn@renesas.com>,
+ Phong Hoang <phong.hoang.wz@renesas.com>, Hai Pham
+ <hai.pham.ud@renesas.com>,
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+ Arnd Bergmann <arnd@arndb.de>, Biju Das <biju.das.jz@bp.renesas.com>,
+ Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Magnus Damm <magnus.damm@gmail.com>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>,
+ Tam Nguyen <tam.nguyen.xa@renesas.com>,
+ Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+ Vinh Nguyen <vinh.nguyen.xz@renesas.com>, Vinod Koul <vkoul@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
+References: <20261129173739.282027-1-marek.vasut+renesas@mailbox.org>
+ <20261129173739.282027-2-marek.vasut+renesas@mailbox.org>
+ <8e77b7aa-b5cb-4e60-9a01-a37bd6791b22@app.fastmail.com>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <8e77b7aa-b5cb-4e60-9a01-a37bd6791b22@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: 55076f5fe042fec51f1
+X-MBO-RS-META: sfijdxa6b565n4czofcdk4hs39xy1n9i
 
-Konrad,
+On 11/30/26 5:42 PM, Geert Uytterhoeven wrote:
 
-On Fri, Nov 27, 2026 at 4:13=E2=80=AFAM Konrad Dybcio
-<konrad.dybcio@oss.qualcomm.com> wrote:
->
-> On 11/13/26 10:09 PM, Douglas Anderson wrote:
-> > Add a FIT configuration file (`sc7180-trogdor.fitconfig`) listing the
-> > SC7180 Trogdor family board DTBs, allowing the LZ4-compressed Trogdor
-> > FIT image to be built with:
-> >
-> >   make \
-> >     FIT_CONFIG=3Dqcom/sc7180-trogdor.fitconfig \
-> >     FIT_COMPRESSION=3Dlz4 \
-> >     FIT_FACTOR_DTBS=3D1 \
-> >     image.fit
-> >
-> > Having an in-tree `.fitconfig` configuration file for Trogdor produces =
-a
-> > FIT image matching what downstream ChromeOS build scripts
-> > programmatically generate, makes it easy to use `fdtfactor` on the
-> > Trogdor kernel image, serves as a template for future Chromebooks (whic=
-h
-> > could encode board/SKU matching metadata in configuration match subnode=
-s
-> > rather than combinatorial `compatible` strings), and helps community
-> > users building upstream kernels for `sc7180-trogdor` devices.
-> >
-> > Signed-off-by: Douglas Anderson <dianders@chromium.org>
-> > ---
->
-> Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Hello Geert,
 
-Thanks for the Ack! One thing I just realized is that I messed up and
-totally disregarded Michal's feedback from v1 [1], where he said:
+>> +static void mp_phy_init_pcie4_ch_req(struct mp_phy_priv *priv, const int chs, const int chd,
+> 
+> unsigned int first, unsigned int last
+> 
+>> +				     const u32 cntxt2, const u32 txreq)
+> 
+> No need for all the consts
+> 
+>> +{
+>> +	int ch;
+>> +
+>> +	for (ch = chs; ch <= chd; ch++) {
+> 
+> unsigned int ch = ...
+> 
+> Or perhaps drop ch and just increase first?
 
-> I would consider in this case to put it to any folder. There are a lot of
-> dts/dtsi/dtso files in qcom folder. That having subfolder would be IMHO b=
-etter
-> structure.
+Can you please clarify this "Or perhaps ..." part ?
 
-I don't have a strong opinion either way. Do you? If I put it in a
-sub-folder, do you have an opinion of what you'd like it called?
+>> +		regmap_set_bits(priv->map, MPPHY_PXCNTXT1(ch), 0x2010002);
+>> +		regmap_set_bits(priv->map, MPPHY_PXCNTXT2(ch), cntxt2);
+>> +		regmap_set_bits(priv->map, MPPHY_PXTXREQ(ch), txreq);
+>> +	}
+>> +}
 
-Thanks!
+[...]
 
+>> +static int mp_phy_init_pcie4(struct phy *phy)
+>> +{
+>> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+>> +
+>> +	if (priv->num_lanes[phy->id] == 2) {
+> 
+> switch ()?
+> 
+> However, I am wondering if the below can be refactored / simplified.
+> The loops seem to run from 0 to num_lanes / 2 - 1, with a.o. some
+> special handling for the first iteration?
 
-[1] https://lore.kernel.org/r/fed9a5f3-8da5-4755-b75f-5f9ef22b4388@amd.com/
+This is the refactored outcome already.
+
+Yes, channel 0 is special. In case of x2/x4 mode, channels 0 or 2 / 0+1 
+or 2+3 are used for PCIe0 or PCIe1 respectively ; in case of x8 mode, 
+all four channels are used for PCIe0. But there are exceptions regarding 
+the reset pulses and clock settings, please see comments in the code below.
+
+>> +		if (phy->id == 0) {
+>> +			mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x80004);
+>> +			mp_phy_init_pcie4_ch_clk(priv, 0, 0);
+>> +			mp_phy_init_pcie4_ch_rst(priv, 0, 0);
+>> +		} else if (phy->id == 1) {
+>> +			mp_phy_init_pcie4_ch_req(priv, 2, 2, 0x2020202, 0x8);
+>> +			mp_phy_init_pcie4_ch_clk(priv, 2, 2);
+>> +			mp_phy_init_pcie4_ch_rst(priv, 2, 2);
+>> +		}
+>> +	} else if (priv->num_lanes[phy->id] == 4) {
+>> +		if (phy->id == 0) {
+>> +			mp_phy_init_pcie4_ch_req(priv, 0, 1, 0x2020201, 0x80008);
+>> +			mp_phy_init_pcie4_ch_clk(priv, 0, 1);
+>> +			/* No reset pulse here. */
+>> +		} else if (phy->id == 1) {
+>> +			mp_phy_init_pcie4_ch_req(priv, 2, 3, 0x2020202, 0x8);
+>> +			mp_phy_init_pcie4_ch_clk(priv, 2, 3);
+>> +			mp_phy_init_pcie4_ch_rst(priv, 2, 3);
+>> +		}
+>> +	} else if (priv->num_lanes[phy->id] == 8) {
+>> +		mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x8);
+>> +		mp_phy_init_pcie4_ch_req(priv, 1, 3, 0x2020202, 0x8);
+>> +		/* No clk settings here. */
+>> +		mp_phy_init_pcie4_ch_rst(priv, 0, 3);
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+> 
+>> +static int mp_phy_init(struct phy *phy)
+>> +{
+>> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+>> +	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
+>> +	int ret;
+>> +
+>> +	if (chan->initialized)
+>> +		return 0;
+>> +
+>> +	/*
+>> +	 * Note: Current source code support for Ethernet, PCIe initialization
+>> +	 * is based on the bare metal code shared by the board team.
+>> +	 */
+>> +	ret = pm_runtime_get_sync(priv->pd_list->pd_devs[phy->id]);
+>> +	if (ret < 0) {
+>> +		dev_err(priv->dev,
+>> +			"Failed to power on domain for channel %d: %d\n",
+>> +			phy->id, ret);
+> 
+> %pe and ERR_PTR(ret)?
+
+pm_runtime_get_sync() does not return error pointer ?
+
+[...]
+
+>> +static int mp_phy_parse_dt(struct platform_device *pdev, struct mp_phy_priv *priv)
+>> +{
+>> +	u32 phy_type[2 * MPPHY_NUM_CHANNELS];
+>> +	u32 ext_ref_clk[MPPHY_NUM_CHANNELS];
+>> +	u32 out_ref_clk[MPPHY_NUM_CHANNELS];
+>> +	struct device *dev = &pdev->dev;
+>> +	int i, ret;
+> 
+> unsigned int i
+> 
+>> +
+>> +	ret = device_property_read_u32_array(dev, "renesas,phy-type", phy_type, 8);
+>> +	if (ret < 0)
+>> +		return dev_err_probe(dev, -EINVAL, "Failed to read PHY configuration\n");
+>> +
+>> +	ret = device_property_read_u32_array(dev, "renesas,external-ref-clock",
+>> +					     ext_ref_clk, 4);
+>> +	if (ret < 0)
+>> +		return dev_err_probe(dev, -EINVAL, "Failed to read PHY clock configuration\n");
+>> +
+>> +	ret = device_property_read_u32_array(dev, "renesas,output-repeat-ref-clock",
+>> +					     out_ref_clk, 4);
+>> +	if (ret < 0)
+>> +		return dev_err_probe(dev, -EINVAL, "Failed to read PHY clock out configuration\n");
+>> +
+>> +	/* Test whether the supplied configuration is valid. */
+>> +	for (i = 0; i < ARRAY_SIZE(mp_phy_valid_configs); i++) {
+>> +		if (phy_type[0] == mp_phy_valid_configs[i].phy_type[0] &&
+>> +		    phy_type[1] == mp_phy_valid_configs[i].phy_type[1] &&
+>> +		    phy_type[2] == mp_phy_valid_configs[i].phy_type[2] &&
+>> +		    phy_type[3] == mp_phy_valid_configs[i].phy_type[3] &&
+>> +		    phy_type[4] == mp_phy_valid_configs[i].phy_type[4] &&
+>> +		    phy_type[5] == mp_phy_valid_configs[i].phy_type[5] &&
+>> +		    phy_type[6] == mp_phy_valid_configs[i].phy_type[6] &&
+>> +		    phy_type[7] == mp_phy_valid_configs[i].phy_type[7])
+> 
+> memcmp()
+
+The phy_type[] array on the left is u32[], but the 
+mp_phy_valid_configs[i].phy_type array on the right is u8[] to conserve 
+space, so memcmp() won't work here. I could convert the former into u8[] 
+but I'm not convinced doing it only for the sake of using memcmp() is 
+good. Then again, this conditional also does not look great.
+
+[...]
+
+-- 
+Best regards,
+Marek Vasut
