@@ -1,113 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074506;
-	b=dbYwevoypv74F8wceTzl7IDRAEUkER0yscu6TB1KAqwazUaj1WcRCB1R5+JQhbj54GBm
-	 6T2TAJGOEc3N2pEksBk6WzAEQ2SJ0OYzJDy7HJ4eOCJXMtxlx+ndsPstvpubhzFRUJTQn
-	 8KZPPJ59AcjaRuD1Y02R8c+opBHmqfnB1v+txiEthwuLUqEGQHRtQ2yWOrqpFS4jxr4os
-	 D6ZACdI9TbdTUjtAewVaz1a3jv/N9Iyj3wyyrSeOJpl/9m7BjUNOd74Xht9vh1I0bgOMX
-	 Bp2C+NW/6vX/BGKB3y/O1JLVTm5ZxnA/gFOf0orC1ze11xIHWJ7gLrP2gBhitOhBUvw==
+	t=1796074515;
+	b=cLEB/E+cpOyxPNcwzUZvmxbOWwwDmTJlJtZ9Ap6IuVjc22RB1NnpTMyWq1qEjoVU+3yq
+	 oTkqXNP1PA9tL+eJjpwtoADZQXZnH0jDUpjJOMwmI4g6pptmmnLXRkzlzbvVUdcwkj4PI
+	 qmVX/wqPrJvhnLKfflNeZ+3K4hAI/65bWUy9Gqp3fRR1JO++c9KgjHVEUyZhlwko62Ecn
+	 +W48YGoBDHBpPZCZ83VNNhVEHvQyLA9oFfu/wLuu8rj5l/dqLkZl/m9cvKRFhZd/cui04
+	 IF6mCGw4Ks0hQQ+KP54G4Lw4d+txviA51O+3wpYZILHZA1QAE8HRj2Lb+BCgN2Wg/JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074515;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=zUBD7QEBEb1bquA+JcIWqNTuJk+jlunuTPJk1zc3j8E=;
-	b=LLI6yoKFG9lFZWQYrXIgKWYcFNYyzbSUxSzYBURnmZh1Y8efZcrM6hrJIwk7kNKiJmtW
-	 +w5yIskmuF2ZXfgViUWewO4UmNHKUthFyYoSm2LF7/JMGQA2ZgB1F9c2MYK5pNlNsWh6U
-	 NXI1lilR6pLu73nPzueZ++grqbEm2Ibwrhz0yxv5tzUEPgI+vkahyLgSnROb8Fb7zAnye
-	 b8UY8riVSvO+gHNcJsHG1N+QY/rOImnl7/Yiv4WmlmQNSVb5San94nkJCIQTc+ntnP9q4
-	 5dV8EMjAIVaQtXgeuH7eTjmFITMEaP2WRAMIMiry+EwcpI0Z9q2pi+7OeXoIql3LjbA==
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=pLTYfhTy1LWNB2z47d0XmnDlitMW4T8QgkRB5D/KZ9k=;
+	b=ndj4x5Q4x0pqIgJYcq/7Y/VNWtVGdsJwFQ4JDLoX4GKmoKdqVeZQ1OTplpbp4vmwAS9f
+	 DKbklP6ZT/dgvzlA78gPRkrFSOpynBe/gKt4l7HWoDHtqo1u1k/ggRekt7jdpcCYjT0gW
+	 KRhlRWR0ksde/Gg3TkfC0PL2R2Z/E+gttjSkWhUpkmJdRJagbNWwDt3oddBWgD2LsXChh
+	 YiCFPVZEiiVM6NbXLJvpP7zVtfVKM2MBIcasJeDkuxuqvJLLo4f/BNnjBzUu7e86IOO8z
+	 2oJc7zaEFcQ1VYN2CeyTl1OWqsXyMVcwSwWbpYZie/nU+ww2J8LnxqqD3xQoOd1K3Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Pnn9bae/";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IjnOn+iD;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Ly/tazsg";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=b8IMQ6sM;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD26606A31A
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 21:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CD26606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 012AF606A32A
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 21:35:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 012AF606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Pnn9bae/;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IjnOn+iD
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKQ9af3326881
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 21:35:05 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ly/tazsg;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=b8IMQ6sM
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKQAsG289459
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 21:35:13 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	zUBD7QEBEb1bquA+JcIWqNTuJk+jlunuTPJk1zc3j8E=; b=Pnn9bae/8IeIBo+x
-	Y+9ThtfByeYZXAejTOdrdaWP59mVDlp2yl+MJDqK+VZy70Ht7VfcKeS03C3DkSrO
-	xLCXPUrbedudexhWMt95IOuEzRzAZiXtsqB7O+6ghd3StdFdw8SD6v7v2ehBwPPf
-	5MnAr4wzexTECCwtRv2iz+BMKFlHL6NDfF1bTvTN7QYDcrUYBaMqMhPUzDc1fO2k
-	6M/enHtB0v6uICxHoS8TyuUW3fWEHWIoI72C1EZNoxjiPqp14bl2Ya07Ip7y3JjU
-	TR0gKoTDVpgXM25mwPY+adt6KX++xITF+vRxA2Ddbqq1qnPSyZVLMMS/2qc/E1Zl
-	jfReFQ==
+	pLTYfhTy1LWNB2z47d0XmnDlitMW4T8QgkRB5D/KZ9k=; b=Ly/tazsgaWucRTKj
+	J405dRS2O5vghB09lJiZn5td16ek4WzWgwrgbMpvggZEbAgQ+NnNQwTtUjDLnp4m
+	cJorn2uHX5U+RsBzsHsSP1MkNvg5FK4CzxaodxN6P9/751Z2/Qd18JkcJOFre7v7
+	kf/RMciZxSlERO5HLyxr28y9hgp2NEm7QyjzInXT26C/yTUele3Nq++8lkxiwh2U
+	7KwV6FVly7UM4oHXmQWDEJ4yQSG7cDtU2mKu/Igs4GbxJ0DA03kkKpK16kyjHed6
+	3VmFgK10jjGz1CL+6jqWll2P+NfK+ebdjjxJ8JZVBtYoA0hY1vU1V6av8NUYy0/8
+	csD9Dw==
 Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9793jr0e-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qpkvum-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 21:35:05 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38355b03cb8so10116192eec.0
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 13:35:05 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 21:35:12 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3869accaac2so7034659eec.1
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 13:35:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796074504; x=1796679304; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796074512; x=1796679312; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zUBD7QEBEb1bquA+JcIWqNTuJk+jlunuTPJk1zc3j8E=;
-        b=IjnOn+iDihH/kcbyQ2vqHiuoDDiRyVKcswGDG4wiEqMrWbpzU9Ln3G00aPUGPwmXZX
-         3OeflzDI8karFHJzap3v9epAxlRWZ2Xi3ADtSt4H328vlv4FjZOzNpRmk5uWEiRoJ8fn
-         pYrn0Ev0Oi2NNAAWp2xKiY6Tk8Dr7k/69qXBErjYap1g2nMbaz5VAY2n2HPLalxcjJrR
-         1Upy4mjxmNG1JpnA2db2L00/yhmyKTbuVq9QoJuDS7CwKV11H4y3JEvp+44YSAg6iev3
-         q6LnnQ9v5G028HT90YLpM5dPUMNxYEe4zkEajfkJ+l036Vzt9KGp+4bPuUk0f53VsWKm
-         j7dw==
+        bh=pLTYfhTy1LWNB2z47d0XmnDlitMW4T8QgkRB5D/KZ9k=;
+        b=b8IMQ6sMITkWVjz78dyKr8E97Ozd+vPfGkddiYqgLYkigYYxn4o+Y6Ut36LLGUi0JH
+         ltohhCdhgswD6HlDlmCmC/xaJEGTqYG5sSLrwhB8BizjQ3NTAlbkSC4dqH8BJ8CwFI0Q
+         zFcGMK1m9ZQeH2e15y5ReOXUKgjJCJyumwHeGAnShwv+EtR08MAluZSlxqEajCNANG8b
+         +SuoeAf/BM2+w8VqXbtUiiNyw/VopI+z3Qe+jMVmIUMLx64j6XEwayNOG1a/jvJln9zM
+         c/aJHOdJ+1XzbSg/Z8cyJ69lW2nOBck7RShCOAcYezZSA8YOm+zGwH8m0FNtkG43NCkJ
+         aNvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796074504; x=1796679304;
+        d=1e100.net; s=20260707; t=1796074512; x=1796679312;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zUBD7QEBEb1bquA+JcIWqNTuJk+jlunuTPJk1zc3j8E=;
-        b=PLN1v51vERhWFr661tJclzX8sTSo0KQgilfLv43qtBoSIHXSXONbUj27KWhAt5lO/q
-         bThW1/VTVJidg0x3+r/H2o0Arez4yrb3lXlecSKnUnCH1gbT8pk3TpEUt6FnnKkhlh+w
-         YcUStC7x0paOS7zGvSAXVQW3t2AzqznD4LDvz7WIfu4Vxp9tsLYq7XXC1rucfgiycAsH
-         fIrSuRJrPFjD45uBXREw39VU2wLxG3vFeWDE0ta1KkCVZOb6nYjXXP8EvmCuylOOxioX
-         F+Dac4wY2t1aR3KxRqgq7oeJCRCrOJetE+QkU8ZcAe+d9KzPYbY1IciktmV+zMop2psv
-         J+wg==
-X-Forwarded-Encrypted: i=1; AL+hErFrbhNra97LTuqnJWheAfxuAlAwa/Otf6Qq9aIpSkOTUpOClrd77GO//w2c7nhFF7TXqHlIQ36P6ybu@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Ey6LAAT6s4aZlU73UBh5uWrYWTJsfNEt6pdumBUXTcPfYTIzi
-	EZxtDMf7OGG08Xvgifd9RRb/3sUh0Kq+pVmtuLhAf2TZoKUsGj7ReixaRm7J9BVKI5EkFbcxGpd
-	+XNm6P4u4gP8+s1sEoBKkisNgDbh0q0oec9Hz1M6jhiL2G8am5f9bUHGkg04oVwST
-X-Gm-Gg: AZFdTZfqeimSG3Ky0ETU4KF7VV1taJ+nLxL8iC5jbD5kXjHs7dR3Uvb1av1eKlb5KF4
-	XfIhfiRpayhGGo/h02AnO2YTXdp70VjGp3WUezwWkV7dGkJr3z5Xh3+nOHqQ5hK6PympydxI7ke
-	sC51chalXO9AKWSmuRMQvFLaF7wo5N/ORUEhy+uWCArdQyW30H0Hky/dqjXJGVDq0sGVnUT9lun
-	qf+KaoAuKoNA8s5ibUmqleWRO3Zga/03s6G2caRsS3/nZ1J5rJlhzejdGz3MdsDWM6pJolGWMer
-	IqCjD93OW47LaLvW2zyvhE96f5T9Q37VddKuAWghzEBOuJHEJ8c0VBn8F+Sz5jeSR6sPzxuiSGA
-	iwVO/Cx0cP7xqzNo04nxPDJI+ReEKO3IocNmwCGIprN29IOUE3bOxVHViR0PU4wWb3mX+6XVJBL
-	mfr0h4bWPmmg==
-X-Received: by 2002:a05:7301:d816:10b0:386:aa60:d560 with SMTP id 5a478bee46e88-386aa60de28mr26452023eec.8.1796074504075;
-        Mon, 30 Nov 2026 13:35:04 -0800 (PST)
-X-Received: by 2002:a05:7301:d816:10b0:386:aa60:d560 with SMTP id 5a478bee46e88-386aa60de28mr26451999eec.8.1796074503501;
-        Mon, 30 Nov 2026 13:35:03 -0800 (PST)
+        bh=pLTYfhTy1LWNB2z47d0XmnDlitMW4T8QgkRB5D/KZ9k=;
+        b=qlVvYCQeZO7AY96KxTXjs8Tw/CNX7oHKmZi6/VRr1yW5zQV4vca2ctvKXFwTq/rdaB
+         YMhxNH0RyZZ0zWErhj91lbvxEh5u9IFBk0+LgF1U8PuDRFbhSf2nLIQpEEI2mV80LW1q
+         NZ/nZvdAFQJfMr3U4QLskBz94Vh2bFePoBU4BychkKtDemau2ZoS2DTt/HFxYUxzO0bR
+         jkdhFWROHPuFQe4sPswau8+tTn2rwmnenfmnrTv8tsEC++u+WLTaKqc2WRvPYFqKaqP+
+         Op9bckPtkrES0o0w1Gacz1BLX81iQK0T6qKPz5w15CbVCnCukECwjve96bqrCxlsWbVK
+         9Kwg==
+X-Forwarded-Encrypted: i=1; AL+hErE9JhQNXvYWHFT/3naJUWKkIAGlryxYzEnFggcJRPoJRtoyT5NI7JiC/+bawaVHksh6xr7JqH7SFeOX@vger.kernel.org
+X-Gm-Message-State: APuU4Z+10dOnlEDpwmAW4w2lWsqogv7ODHlDoeUTva8D+0olQT2HfLcd
+	ekJzx8+qcdvmrLIvHxaOgw1p1+5i3WmVq2+CJSAMqxigd2/LVFyaK+yOmTTmWNFUF6dRlOwsVFL
+	4IdcpmRvgzkd1gK2uVLfnb1iON0sVUVtcv0VF/krGxiQZEA2IpRx/U0Opt27PlFAD
+X-Gm-Gg: AZFdTZeyu8af7tcloLSfZM+GV45msJh2CjDF3vGS7o8F00d4OPcN3/OjV8+pGlIO+3r
+	o3JNUV8gUTwnmd+ZOlZ/Tz/dORoHrfxzX3KXDKAwBimCCw7JhvmNuk0TfVviAh4P0SBoAVMGlH4
+	dBYXWVc6uDSUeIyNynhBe3luTGTHpqcUOn4XvGMzaNc9Ccgq3eRdBEM71ZSduy5pCvillIXrimN
+	XEtXhVl/RBHPImvfIH5fr1AD6zgy/295mWlfASyIVON7Wn8Fn3q/OR0ZUPstxJrOLPx7wuv97Df
+	eMPEV8JbKT6T3KTSB+PxF6Jm0iiFNHhNXXs+t9A4LrXXDAUruTqfxeGb0GhxGA+RPZ/SG+ZDiPl
+	yQ/kbto9ijfbDtKzau1GV6PzukT+9BdSU2oTsMN/YWNbAAft7qdmsHRYbsDGRT8HE0MHKxIkze4
+	SqgPqtIWymdw==
+X-Received: by 2002:a05:7301:182e:b0:386:1901:d994 with SMTP id 5a478bee46e88-3861901db11mr31452603eec.5.1796074510897;
+        Mon, 30 Nov 2026 13:35:10 -0800 (PST)
+X-Received: by 2002:a05:7301:182e:b0:386:1901:d994 with SMTP id 5a478bee46e88-3861901db11mr31452554eec.5.1796074509887;
+        Mon, 30 Nov 2026 13:35:09 -0800 (PST)
 Received: from hu-mohs-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm26852218eec.12.2026.11.30.13.34.57
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm26852218eec.12.2026.11.30.13.35.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 13:35:03 -0800 (PST)
+        Mon, 30 Nov 2026 13:35:09 -0800 (PST)
 From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 03:04:02 +0530
-Subject: [PATCH v8 7/9] ASoC: dt-bindings: qcom: Add Maili LPASS macro
- codecs
+Date: Tue, 01 Dec 2026 03:04:03 +0530
+Subject: [PATCH v8 8/9] ASoC: qcom: lpass-tx-macro: Add support for Hawi
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -119,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-add_shikra_support-v8-7-5e56d0ad3810@oss.qualcomm.com>
+Message-Id: <20261201-add_shikra_support-v8-8-5e56d0ad3810@oss.qualcomm.com>
 References: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
 In-Reply-To: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
 To: Srinivas Kandagatla <srini@kernel.org>,
@@ -133,105 +132,829 @@ Cc: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
         Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
         Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+        Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796074455; l=2957;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796074455; l=33387;
  i=mohammad.rafi.shaik@oss.qualcomm.com; s=20260424;
- h=from:subject:message-id; bh=8z4jDFFMyb4I1aeAr6lrqIYKnAN7/mjtiuKq2xf6AqM=;
- b=9xTKsh8ZwFP5sOBk7yE2YEJryYuxdx3J6nh+kVx1ZcHjEEZ2A69/HS/AWkxSBEos3su9riFAl
- wiA/TMnNetfDWWM/MmcfML9k73K3n9ftwyUaRHKgW7LwqeOuQvCnUN7
+ h=from:subject:message-id; bh=G3YHbKeprqnueKDsaHmxn56898u5I9I7lw/VyNmMYUA=;
+ b=nj6IlyfE2KjOXvwD2IO4JOMWLzQSe2X/MWafcK2w5Jr6UiAwBUlX3aQTi4Xb4KvAMX/KeaAbS
+ tiOI8bweSBFCZNhw4BJAGUry68oywGKVfdWKCLVNUb0Eopzubz++6Gd
 X-Developer-Key: i=mohammad.rafi.shaik@oss.qualcomm.com; a=ed25519;
  pk=KZedmYgMGYOzuTpLGv56tdrL+pTLDP8pdmfQ91xemiA=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX9fD3I19Y3gN0
- z+0zmbsXhKFgEfykSOFvGOJYLcvtl08vY6C0XB/gzj4Ny6yh6x9bJcaX31aGiOv/ZQymplglwN7
- jlU6JCZWBNUK+hcXCEiF8rWyQIkPL9M=
-X-Proofpoint-ORIG-GUID: 6IKVJk0L5IMBBBTJJW84lIWb4F6WvT_H
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX1M6JeX6mG97Y
- 1vHP8XmRF5t2jT6nS/r79RnvRIM165cw4OIvDJULuex579xeVxE8j4ryv6VI1W24RLzjmFDG944
- 1wxlTh5SXcPi3FhVygpLFlaNmFo/3fjE/W2iKgFvcOmlYRFiViE6W+1t6bvBw1V3dTgcIMjJ7jn
- VHh1KSt6k3dHx2ioqjQYA4zfBSDAOy1VhGJCGvxxdqx7+24FiwfABjdz4vaHDQym8QiqChWj67a
- hdj45M0NCbN6VC1FoVLYPS2mADzGZtZGjx2zyUXDwxrrMdomzPU6mAFl2p9dObqWBLX4LIOIEAT
- EFfvI9gDGmeQEOvzYAt4HieAJCjDGla1QL01vfXjQF2G59emkcJhnCd7DiIyhTXIHeVzKRy2086
- fZT1WOzVpJRggvN73vpY4Yu/rI8RX9KjAkQHVbFpNZrqwwMQT1P0QhRKVdfqRKzttHLGCwXBpCu
- 9I89DkIvRLHdT9CLUFw==
-X-Proofpoint-GUID: 6IKVJk0L5IMBBBTJJW84lIWb4F6WvT_H
-X-Authority-Analysis: v=2.4 cv=GP2dgeNK c=1 sm=1 tr=0 ts=6b0dec09 cx=c_pps
+X-Proofpoint-ORIG-GUID: YS6N9eAP4qM8s_VEsDCuayMbB-4JMPAC
+X-Authority-Analysis: v=2.4 cv=YMQKWhGx c=1 sm=1 tr=0 ts=6b0dec10 cx=c_pps
  a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=WGZyT7xzyh4_t1xe9HgA:9 a=QEXdDO2ut3YA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=aWf4Bnxivas1y2Ome0kA:9 a=QEXdDO2ut3YA:10
  a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX/nnp8zUeNVn5
+ PUPjPAmTlZ2qmNY0xjyvA2gcgiehn8+DZ1mfxY+YWJD6ctJVTNpKwwuWpiBR3WNedpvlqyqGtgM
+ QZDh5BRuxMMQH0854iyCj+IFdx9ZVDI=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfXxXnQPAlG+Yjg
+ zT4XaYFrr4KzVBuqctHYAmaefXZnCCB9Rnj8ErQ9ZkZiOm0240Hc63FV6z+/aeWAaL3ADKUTm0m
+ tk7Sy7a44GrnbAPrX6DsKkQBPoq3MKI0AyXKpbsEsL46+/7cxUWtJYg8/rNieZNOiutoWMidBOV
+ vULQI+wxHyVyPxcIGXM97w5SqlfhxW04MatoPIyzqHxJ3bDmK5bs3wT6gJPBDNKp9C++4pwDm8g
+ LS9tafQnbEV/v4MyW1OUADC2GlwtHx9mkp6KvWC9TjiBO/GPNCe9LsrrMAgMz1ztghGiRG1Bbg3
+ /l4JMKIBnXAlx/9WgIXehJNQ8VSUnoJpi53WEL+CMJBu914q/ybMA+ZlW481hlbN2f3OpCYFmaz
+ eYWWgyY0wALCmk1wueNhng7rJK8H2L3Ig57oQGCC+Yi5G/DKXcnaGFBmAYBXJa88VzwxoyvE2tq
+ Guk0q/qyxOZhQkCbq/g==
+X-Proofpoint-GUID: YS6N9eAP4qM8s_VEsDCuayMbB-4JMPAC
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 priorityscore=1501 malwarescore=0 impostorscore=0
- bulkscore=0 suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
+ adultscore=0 suspectscore=0 priorityscore=1501 clxscore=1015 impostorscore=0
+ bulkscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300086
 
 From: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
 
-Add compatibles for the RX, TX and VA macro codecs found in the Low
-Power Audio SubSystem (LPASS) of the Qualcomm Maili SoC.
+Hawi is based on the Bolero v4.0 TX macro. This version extends the
+existing TX macro register layout with CFG2 port-select registers,
+per-path CFG2 registers and an ADPT control block.
 
-The Maili RX, TX and VA macros are identical to their Hawi counterparts,
-so document them with the corresponding Hawi compatible as fallback.
+Add the v4.0 register defaults and extend the regmap accessors and
+maximum register offset only for the v4.0 match data. Use REGCACHE_MAPLE
+for the TX macro regmap since the register defaults are sparse and the
+v4.0 layout extends the register range.
 
+Bolero v4.0 also needs a different decimator mux enum. Move the common
+TX DEC widgets out of the shared widget table and register exactly one
+decimator widget table per version. This avoids duplicate TX DECn MUX
+DAPM widgets while keeping the v4.0-specific enum and DAPM events.
+
+Add the v4.0 SMIC, WSA and port-select mux widgets and routes, and
+disable the ADPT block before enabling a decimator on v4.0 hardware.
+
+Co-developed-by: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
+Signed-off-by: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
 Signed-off-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 ---
- Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml | 4 ++++
- Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml | 4 ++++
- Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml | 4 ++++
- 3 files changed, 12 insertions(+)
+ sound/soc/codecs/lpass-macro-common.h |   1 +
+ sound/soc/codecs/lpass-tx-macro.c     | 586 +++++++++++++++++++++++++++++++++-
+ 2 files changed, 575 insertions(+), 12 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml
-index 3cf1ddecc7e5..e851731ee76d 100644
---- a/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml
-@@ -21,6 +21,10 @@ properties:
-           - qcom,sm8450-lpass-rx-macro
-           - qcom,sm8550-lpass-rx-macro
-           - qcom,sc8280xp-lpass-rx-macro
-+      - items:
-+          - enum:
-+              - qcom,maili-lpass-rx-macro
-+          - const: qcom,hawi-lpass-rx-macro
-       - items:
-           - const: qcom,sm8350-lpass-rx-macro
-           - const: qcom,sm8250-lpass-rx-macro
-diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-index 5198d3bfe110..5fcd351a73ca 100644
---- a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-@@ -20,6 +20,10 @@ properties:
-           - qcom,sm8450-lpass-tx-macro
-           - qcom,sm8550-lpass-tx-macro
-           - qcom,sc8280xp-lpass-tx-macro
-+      - items:
-+          - enum:
-+              - qcom,maili-lpass-tx-macro
-+          - const: qcom,hawi-lpass-tx-macro
-       - items:
-           - const: qcom,sm8350-lpass-tx-macro
-           - const: qcom,sm8450-lpass-tx-macro
-diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml
-index c8392bf7c31f..e77221b5e229 100644
---- a/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml
-@@ -21,6 +21,10 @@ properties:
-           - qcom,sm8450-lpass-va-macro
-           - qcom,sm8550-lpass-va-macro
-           - qcom,sc8280xp-lpass-va-macro
-+      - items:
-+          - enum:
-+              - qcom,maili-lpass-va-macro
-+          - const: qcom,hawi-lpass-va-macro
-       - items:
-           - const: qcom,sm8350-lpass-va-macro
-           - const: qcom,sc7280-lpass-va-macro
+diff --git a/sound/soc/codecs/lpass-macro-common.h b/sound/soc/codecs/lpass-macro-common.h
+index 77933eb8c4d5..93d9b0ad165b 100644
+--- a/sound/soc/codecs/lpass-macro-common.h
++++ b/sound/soc/codecs/lpass-macro-common.h
+@@ -18,6 +18,7 @@ enum lpass_version {
+ 	LPASS_VER_9_2_0,
+ 	LPASS_VER_10_0_0,
+ 	LPASS_VER_11_0_0,
++	LPASS_VER_15_0_0,
+ };
+ 
+ enum lpass_codec_version {
+diff --git a/sound/soc/codecs/lpass-tx-macro.c b/sound/soc/codecs/lpass-tx-macro.c
+index 45dd079683b0..9bb5b792e918 100644
+--- a/sound/soc/codecs/lpass-tx-macro.c
++++ b/sound/soc/codecs/lpass-tx-macro.c
+@@ -4,6 +4,7 @@
+ #include <linux/module.h>
+ #include <linux/init.h>
+ #include <linux/clk.h>
++#include <linux/cleanup.h>
+ #include <linux/io.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+@@ -66,6 +67,14 @@
+ #define CDC_TX_INP_MUX_ADC_MUX6_CFG1	(0x0134)
+ #define CDC_TX_INP_MUX_ADC_MUX7_CFG0	(0x0138)
+ #define CDC_TX_INP_MUX_ADC_MUX7_CFG1	(0x013C)
++#define CDC_TX_INP_MUX_ADC_MUX0_CFG2	(0x0140)
++#define CDC_TX_INP_MUX_ADC_MUX1_CFG2	(0x0144)
++#define CDC_TX_INP_MUX_ADC_MUX2_CFG2	(0x0148)
++#define CDC_TX_INP_MUX_ADC_MUX3_CFG2	(0x014C)
++#define CDC_TX_INP_MUX_ADC_MUX4_CFG2	(0x0150)
++#define CDC_TX_INP_MUX_ADC_MUX5_CFG2	(0x0154)
++#define CDC_TX_INP_MUX_ADC_MUX6_CFG2	(0x0158)
++#define CDC_TX_INP_MUX_ADC_MUX7_CFG2	(0x015C)
+ #define CDC_TX_ANC0_CLK_RESET_CTL	(0x0200)
+ #define CDC_TX_ANC0_MODE_1_CTL		(0x0204)
+ #define CDC_TX_ANC0_MODE_2_CTL		(0x0208)
+@@ -107,6 +116,16 @@
+ #define CDC_TX0_TX_PATH_SEC5		(0x0424)
+ #define CDC_TX0_TX_PATH_SEC6		(0x0428)
+ #define CDC_TX0_TX_PATH_SEC7		(0x042C)
++#define CDC_TX0_TX_PATH_CFG2		(0x0430)
++#define CDC_TX1_TX_PATH_CFG2		(0x04B0)
++#define CDC_TX2_TX_PATH_CFG2		(0x0530)
++#define CDC_TX3_TX_PATH_CFG2		(0x05B0)
++#define CDC_TX4_TX_PATH_CFG2		(0x0630)
++#define CDC_TX5_TX_PATH_CFG2		(0x06B0)
++#define CDC_TX6_TX_PATH_CFG2		(0x0730)
++#define CDC_TX7_TX_PATH_CFG2		(0x07B0)
++#define CDC_ADPT0_ADPT_CTRL		(0x0800)
++
+ #define CDC_TX0_MBHC_CTL_EN_MASK	BIT(6)
+ #define CDC_TX1_TX_PATH_CTL		(0x0480)
+ #define CDC_TX1_TX_PATH_CFG0		(0x0484)
+@@ -185,7 +204,8 @@
+ #define CDC_TX7_TX_PATH_SEC4		(0x07A0)
+ #define CDC_TX7_TX_PATH_SEC5		(0x07A4)
+ #define CDC_TX7_TX_PATH_SEC6		(0x07A8)
+-#define TX_MAX_OFFSET			(0x07A8)
++#define TX_MAX_OFFSET			(CDC_TX7_TX_PATH_SEC6)
++#define TX_4_0_MAX_OFFSET		(CDC_ADPT0_ADPT_CTRL)
+ 
+ #define TX_MACRO_RATES (SNDRV_PCM_RATE_8000 | SNDRV_PCM_RATE_16000 |\
+ 			SNDRV_PCM_RATE_32000 | SNDRV_PCM_RATE_48000 |\
+@@ -257,6 +277,9 @@ struct hpf_work {
+ struct tx_macro_data {
+ 	unsigned int flags;
+ 	unsigned int ver;
++	bool has_adpt;
++	const struct snd_soc_dapm_widget *dec_widgets;
++	size_t dec_widgets_num;
+ 	const struct snd_soc_dapm_widget *extra_widgets;
+ 	size_t extra_widgets_num;
+ 	const struct snd_soc_dapm_route *extra_routes;
+@@ -276,6 +299,7 @@ struct tx_macro {
+ 	struct clk *mclk;
+ 	struct clk *npl;
+ 	struct clk *macro;
++	struct clk *lpr;
+ 	struct clk *dcodec;
+ 	struct clk *fsgen;
+ 	struct clk_hw hw;
+@@ -294,6 +318,7 @@ static void tx_macro_disable_clocks(struct tx_macro *tx)
+ 	clk_disable_unprepare(tx->npl);
+ 	clk_disable_unprepare(tx->mclk);
+ 	clk_disable_unprepare(tx->dcodec);
++	clk_disable_unprepare(tx->lpr);
+ 	clk_disable_unprepare(tx->macro);
+ }
+ 
+@@ -305,6 +330,10 @@ static int tx_macro_enable_clocks(struct tx_macro *tx)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = clk_prepare_enable(tx->lpr);
++	if (ret)
++		goto err_lpr;
++
+ 	ret = clk_prepare_enable(tx->dcodec);
+ 	if (ret)
+ 		goto err_dcodec;
+@@ -330,6 +359,8 @@ static int tx_macro_enable_clocks(struct tx_macro *tx)
+ err_mclk:
+ 	clk_disable_unprepare(tx->dcodec);
+ err_dcodec:
++	clk_disable_unprepare(tx->lpr);
++err_lpr:
+ 	clk_disable_unprepare(tx->macro);
+ 
+ 	return ret;
+@@ -480,6 +511,26 @@ static struct reg_default tx_defaults[] = {
+ 	{ CDC_TX7_TX_PATH_SEC6, 0x00},
+ };
+ 
++static const struct reg_default tx_4_0_defaults[] = {
++	{ CDC_TX_INP_MUX_ADC_MUX0_CFG2, 0x00},
++	{ CDC_TX_INP_MUX_ADC_MUX1_CFG2, 0x00},
++	{ CDC_TX_INP_MUX_ADC_MUX2_CFG2, 0x00},
++	{ CDC_TX_INP_MUX_ADC_MUX3_CFG2, 0x00},
++	{ CDC_TX_INP_MUX_ADC_MUX4_CFG2, 0x00},
++	{ CDC_TX_INP_MUX_ADC_MUX5_CFG2, 0x00},
++	{ CDC_TX_INP_MUX_ADC_MUX6_CFG2, 0x00},
++	{ CDC_TX_INP_MUX_ADC_MUX7_CFG2, 0x00},
++	{ CDC_TX0_TX_PATH_CFG2, 0x03},
++	{ CDC_TX1_TX_PATH_CFG2, 0x03},
++	{ CDC_TX2_TX_PATH_CFG2, 0x03},
++	{ CDC_TX3_TX_PATH_CFG2, 0x03},
++	{ CDC_TX4_TX_PATH_CFG2, 0x03},
++	{ CDC_TX5_TX_PATH_CFG2, 0x03},
++	{ CDC_TX6_TX_PATH_CFG2, 0x03},
++	{ CDC_TX7_TX_PATH_CFG2, 0x03},
++	{ CDC_ADPT0_ADPT_CTRL, 0x00},
++};
++
+ static bool tx_is_volatile_register(struct device *dev, unsigned int reg)
+ {
+ 	/* Update volatile list for tx/tx macros */
+@@ -643,6 +694,32 @@ static bool tx_is_rw_register(struct device *dev, unsigned int reg)
+ 	return false;
+ }
+ 
++static bool tx_4_0_is_rw_register(struct device *dev, unsigned int reg)
++{
++	switch (reg) {
++	case CDC_TX_INP_MUX_ADC_MUX0_CFG2:
++	case CDC_TX_INP_MUX_ADC_MUX1_CFG2:
++	case CDC_TX_INP_MUX_ADC_MUX2_CFG2:
++	case CDC_TX_INP_MUX_ADC_MUX3_CFG2:
++	case CDC_TX_INP_MUX_ADC_MUX4_CFG2:
++	case CDC_TX_INP_MUX_ADC_MUX5_CFG2:
++	case CDC_TX_INP_MUX_ADC_MUX6_CFG2:
++	case CDC_TX_INP_MUX_ADC_MUX7_CFG2:
++	case CDC_TX0_TX_PATH_CFG2:
++	case CDC_TX1_TX_PATH_CFG2:
++	case CDC_TX2_TX_PATH_CFG2:
++	case CDC_TX3_TX_PATH_CFG2:
++	case CDC_TX4_TX_PATH_CFG2:
++	case CDC_TX5_TX_PATH_CFG2:
++	case CDC_TX6_TX_PATH_CFG2:
++	case CDC_TX7_TX_PATH_CFG2:
++	case CDC_ADPT0_ADPT_CTRL:
++		return true;
++	default:
++		return tx_is_rw_register(dev, reg);
++	}
++}
++
+ static const struct regmap_config tx_regmap_config = {
+ 	.name = "tx_macro",
+ 	.reg_bits = 16,
+@@ -650,8 +727,7 @@ static const struct regmap_config tx_regmap_config = {
+ 	.reg_stride = 4,
+ 	.cache_type = REGCACHE_MAPLE,
+ 	.max_register = TX_MAX_OFFSET,
+-	.reg_defaults = tx_defaults,
+-	.num_reg_defaults = ARRAY_SIZE(tx_defaults),
++	/* .reg_defaults and .num_reg_defaults set in probe() */
+ 	.writeable_reg = tx_is_rw_register,
+ 	.volatile_reg = tx_is_volatile_register,
+ 	.readable_reg = tx_is_rw_register,
+@@ -975,6 +1051,9 @@ static int tx_macro_enable_dec(struct snd_soc_dapm_widget *w,
+ 
+ 	switch (event) {
+ 	case SND_SOC_DAPM_PRE_PMU:
++		/* Disable the ADPT block before enabling the decimator */
++		if (tx->data->has_adpt)
++			snd_soc_component_write(component, CDC_ADPT0_ADPT_CTRL, 0);
+ 		adc_mux_reg = CDC_TX_INP_MUX_ADC_MUXn_CFG1(decimator);
+ 		if (snd_soc_component_read(component, adc_mux_reg) & SWR_MIC) {
+ 			adc_reg = CDC_TX_INP_MUX_ADC_MUXn_CFG0(decimator);
+@@ -1502,6 +1581,17 @@ static const struct snd_soc_dapm_widget tx_macro_dapm_widgets[] = {
+ 	SND_SOC_DAPM_INPUT("TX DMIC6"),
+ 	SND_SOC_DAPM_INPUT("TX DMIC7"),
+ 
++	SND_SOC_DAPM_SUPPLY_S("TX_MCLK", 0, SND_SOC_NOPM, 0, 0,
++			      tx_macro_mclk_event,
++			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
++
++	SND_SOC_DAPM_SUPPLY_S("TX_SWR_CLK", 0, SND_SOC_NOPM, 0, 0, NULL, 0),
++
++	SND_SOC_DAPM_SUPPLY_S("VA_SWR_CLK", 0, SND_SOC_NOPM, 0, 0,
++			      NULL, 0),
++};
++
++static const struct snd_soc_dapm_widget tx_macro_dec_dapm_widgets[] = {
+ 	SND_SOC_DAPM_MUX_E("TX DEC0 MUX", SND_SOC_NOPM,
+ 			   TX_MACRO_DEC0, 0,
+ 			   &tx_dec0_mux, tx_macro_enable_dec,
+@@ -1549,14 +1639,6 @@ static const struct snd_soc_dapm_widget tx_macro_dapm_widgets[] = {
+ 			   &tx_dec7_mux, tx_macro_enable_dec,
+ 			   SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMU |
+ 			   SND_SOC_DAPM_PRE_PMD | SND_SOC_DAPM_POST_PMD),
+-
+-	SND_SOC_DAPM_SUPPLY_S("TX_MCLK", 0, SND_SOC_NOPM, 0, 0,
+-	tx_macro_mclk_event, SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
+-
+-	SND_SOC_DAPM_SUPPLY_S("TX_SWR_CLK", 0, SND_SOC_NOPM, 0, 0, NULL, 0),
+-
+-	SND_SOC_DAPM_SUPPLY_S("VA_SWR_CLK", 0, SND_SOC_NOPM, 0, 0,
+-			NULL, 0),
+ };
+ 
+ static const struct snd_soc_dapm_route tx_audio_map[] = {
+@@ -2073,6 +2155,418 @@ static const struct snd_soc_dapm_route tx_audio_map_v9_2[] = {
+ 	{"TX SMIC MUX7", "SWR_MIC11", "TX SWR_INPUT11"},
+ };
+ 
++static const char * const adc_mux_text_v9_3[] = {
++	"MSM_DMIC", "SWR_MIC", "ANC_FB_TUNE1", "RX_SWR_MIC"
++};
++
++static SOC_ENUM_SINGLE_DECL(tx_dec0_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX0_CFG1,
++			0, adc_mux_text_v9_3);
++static SOC_ENUM_SINGLE_DECL(tx_dec1_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX1_CFG1,
++			0, adc_mux_text_v9_3);
++static SOC_ENUM_SINGLE_DECL(tx_dec2_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX2_CFG1,
++			0, adc_mux_text_v9_3);
++static SOC_ENUM_SINGLE_DECL(tx_dec3_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX3_CFG1,
++			0, adc_mux_text_v9_3);
++static SOC_ENUM_SINGLE_DECL(tx_dec4_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX4_CFG1,
++			0, adc_mux_text_v9_3);
++static SOC_ENUM_SINGLE_DECL(tx_dec5_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX5_CFG1,
++			0, adc_mux_text_v9_3);
++static SOC_ENUM_SINGLE_DECL(tx_dec6_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX6_CFG1,
++			0, adc_mux_text_v9_3);
++static SOC_ENUM_SINGLE_DECL(tx_dec7_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX7_CFG1,
++			0, adc_mux_text_v9_3);
++
++static const struct snd_kcontrol_new tx_dec0_mux_v9_3 =
++	SOC_DAPM_ENUM("tx_dec0", tx_dec0_enum_v9_3);
++static const struct snd_kcontrol_new tx_dec1_mux_v9_3 =
++	SOC_DAPM_ENUM("tx_dec1", tx_dec1_enum_v9_3);
++static const struct snd_kcontrol_new tx_dec2_mux_v9_3 =
++	SOC_DAPM_ENUM("tx_dec2", tx_dec2_enum_v9_3);
++static const struct snd_kcontrol_new tx_dec3_mux_v9_3 =
++	SOC_DAPM_ENUM("tx_dec3", tx_dec3_enum_v9_3);
++static const struct snd_kcontrol_new tx_dec4_mux_v9_3 =
++	SOC_DAPM_ENUM("tx_dec4", tx_dec4_enum_v9_3);
++static const struct snd_kcontrol_new tx_dec5_mux_v9_3 =
++	SOC_DAPM_ENUM("tx_dec5", tx_dec5_enum_v9_3);
++static const struct snd_kcontrol_new tx_dec6_mux_v9_3 =
++	SOC_DAPM_ENUM("tx_dec6", tx_dec6_enum_v9_3);
++static const struct snd_kcontrol_new tx_dec7_mux_v9_3 =
++	SOC_DAPM_ENUM("tx_dec7", tx_dec7_enum_v9_3);
++
++static const char * const smic_mux_text_v9_3[] = {
++	"ZERO", "SWR_MIC0", "SWR_MIC1", "SWR_MIC2", "SWR_MIC3",
++	"SWR_MIC4", "SWR_MIC5", "SWR_MIC6", "SWR_MIC7",
++};
++
++static SOC_ENUM_SINGLE_DECL(tx_smic0_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX0_CFG0,
++			0, smic_mux_text_v9_3);
++static SOC_ENUM_SINGLE_DECL(tx_smic1_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX1_CFG0,
++			0, smic_mux_text_v9_3);
++static SOC_ENUM_SINGLE_DECL(tx_smic2_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX2_CFG0,
++			0, smic_mux_text_v9_3);
++static SOC_ENUM_SINGLE_DECL(tx_smic3_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX3_CFG0,
++			0, smic_mux_text_v9_3);
++static SOC_ENUM_SINGLE_DECL(tx_smic4_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX4_CFG0,
++			0, smic_mux_text_v9_3);
++static SOC_ENUM_SINGLE_DECL(tx_smic5_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX5_CFG0,
++			0, smic_mux_text_v9_3);
++static SOC_ENUM_SINGLE_DECL(tx_smic6_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX6_CFG0,
++			0, smic_mux_text_v9_3);
++static SOC_ENUM_SINGLE_DECL(tx_smic7_enum_v9_3, CDC_TX_INP_MUX_ADC_MUX7_CFG0,
++			0, smic_mux_text_v9_3);
++
++static const struct snd_kcontrol_new tx_smic0_mux_v9_3 = SOC_DAPM_ENUM_EXT("tx_smic0",
++			tx_smic0_enum_v9_3, snd_soc_dapm_get_enum_double, tx_macro_put_dec_enum);
++static const struct snd_kcontrol_new tx_smic1_mux_v9_3 = SOC_DAPM_ENUM_EXT("tx_smic1",
++			tx_smic1_enum_v9_3, snd_soc_dapm_get_enum_double, tx_macro_put_dec_enum);
++static const struct snd_kcontrol_new tx_smic2_mux_v9_3 = SOC_DAPM_ENUM_EXT("tx_smic2",
++			tx_smic2_enum_v9_3, snd_soc_dapm_get_enum_double, tx_macro_put_dec_enum);
++static const struct snd_kcontrol_new tx_smic3_mux_v9_3 = SOC_DAPM_ENUM_EXT("tx_smic3",
++			tx_smic3_enum_v9_3, snd_soc_dapm_get_enum_double, tx_macro_put_dec_enum);
++static const struct snd_kcontrol_new tx_smic4_mux_v9_3 = SOC_DAPM_ENUM_EXT("tx_smic4",
++			tx_smic4_enum_v9_3, snd_soc_dapm_get_enum_double, tx_macro_put_dec_enum);
++static const struct snd_kcontrol_new tx_smic5_mux_v9_3 = SOC_DAPM_ENUM_EXT("tx_smic5",
++			tx_smic5_enum_v9_3, snd_soc_dapm_get_enum_double, tx_macro_put_dec_enum);
++static const struct snd_kcontrol_new tx_smic6_mux_v9_3 = SOC_DAPM_ENUM_EXT("tx_smic6",
++			tx_smic6_enum_v9_3, snd_soc_dapm_get_enum_double, tx_macro_put_dec_enum);
++static const struct snd_kcontrol_new tx_smic7_mux_v9_3 = SOC_DAPM_ENUM_EXT("tx_smic7",
++			tx_smic7_enum_v9_3, snd_soc_dapm_get_enum_double, tx_macro_put_dec_enum);
++
++static const char * const tx_wsa_mux_text[] = {
++	"NO_WSA", "WSA1", "WSA2", "WSA3", "WSA4"
++};
++
++static SOC_ENUM_SINGLE_DECL(tx_wsa_mux0_enum, CDC_TX_INP_MUX_ADC_MUX0_CFG1,
++			4, tx_wsa_mux_text);
++static SOC_ENUM_SINGLE_DECL(tx_wsa_mux1_enum, CDC_TX_INP_MUX_ADC_MUX1_CFG1,
++			4, tx_wsa_mux_text);
++static SOC_ENUM_SINGLE_DECL(tx_wsa_mux2_enum, CDC_TX_INP_MUX_ADC_MUX2_CFG1,
++			4, tx_wsa_mux_text);
++static SOC_ENUM_SINGLE_DECL(tx_wsa_mux3_enum, CDC_TX_INP_MUX_ADC_MUX3_CFG1,
++			4, tx_wsa_mux_text);
++static SOC_ENUM_SINGLE_DECL(tx_wsa_mux4_enum, CDC_TX_INP_MUX_ADC_MUX4_CFG1,
++			4, tx_wsa_mux_text);
++static SOC_ENUM_SINGLE_DECL(tx_wsa_mux5_enum, CDC_TX_INP_MUX_ADC_MUX5_CFG1,
++			4, tx_wsa_mux_text);
++static SOC_ENUM_SINGLE_DECL(tx_wsa_mux6_enum, CDC_TX_INP_MUX_ADC_MUX6_CFG1,
++			4, tx_wsa_mux_text);
++static SOC_ENUM_SINGLE_DECL(tx_wsa_mux7_enum, CDC_TX_INP_MUX_ADC_MUX7_CFG1,
++			4, tx_wsa_mux_text);
++
++static const struct snd_kcontrol_new tx_wsa_mux0_mux =
++	SOC_DAPM_ENUM("tx_wsa_mux0", tx_wsa_mux0_enum);
++static const struct snd_kcontrol_new tx_wsa_mux1_mux =
++	SOC_DAPM_ENUM("tx_wsa_mux1", tx_wsa_mux1_enum);
++static const struct snd_kcontrol_new tx_wsa_mux2_mux =
++	SOC_DAPM_ENUM("tx_wsa_mux2", tx_wsa_mux2_enum);
++static const struct snd_kcontrol_new tx_wsa_mux3_mux =
++	SOC_DAPM_ENUM("tx_wsa_mux3", tx_wsa_mux3_enum);
++static const struct snd_kcontrol_new tx_wsa_mux4_mux =
++	SOC_DAPM_ENUM("tx_wsa_mux4", tx_wsa_mux4_enum);
++static const struct snd_kcontrol_new tx_wsa_mux5_mux =
++	SOC_DAPM_ENUM("tx_wsa_mux5", tx_wsa_mux5_enum);
++static const struct snd_kcontrol_new tx_wsa_mux6_mux =
++	SOC_DAPM_ENUM("tx_wsa_mux6", tx_wsa_mux6_enum);
++static const struct snd_kcontrol_new tx_wsa_mux7_mux =
++	SOC_DAPM_ENUM("tx_wsa_mux7", tx_wsa_mux7_enum);
++
++static const char * const tx_psel_mux_text[] = {
++	"PORT0", "PORT1", "PORT2", "PORT3", "PORT4"
++};
++
++static SOC_ENUM_SINGLE_DECL(tx_psel_mux0_enum, CDC_TX_INP_MUX_ADC_MUX0_CFG2,
++			0, tx_psel_mux_text);
++static SOC_ENUM_SINGLE_DECL(tx_psel_mux1_enum, CDC_TX_INP_MUX_ADC_MUX1_CFG2,
++			0, tx_psel_mux_text);
++static SOC_ENUM_SINGLE_DECL(tx_psel_mux2_enum, CDC_TX_INP_MUX_ADC_MUX2_CFG2,
++			0, tx_psel_mux_text);
++static SOC_ENUM_SINGLE_DECL(tx_psel_mux3_enum, CDC_TX_INP_MUX_ADC_MUX3_CFG2,
++			0, tx_psel_mux_text);
++static SOC_ENUM_SINGLE_DECL(tx_psel_mux4_enum, CDC_TX_INP_MUX_ADC_MUX4_CFG2,
++			0, tx_psel_mux_text);
++static SOC_ENUM_SINGLE_DECL(tx_psel_mux5_enum, CDC_TX_INP_MUX_ADC_MUX5_CFG2,
++			0, tx_psel_mux_text);
++static SOC_ENUM_SINGLE_DECL(tx_psel_mux6_enum, CDC_TX_INP_MUX_ADC_MUX6_CFG2,
++			0, tx_psel_mux_text);
++static SOC_ENUM_SINGLE_DECL(tx_psel_mux7_enum, CDC_TX_INP_MUX_ADC_MUX7_CFG2,
++			0, tx_psel_mux_text);
++
++static const struct snd_kcontrol_new tx_psel_mux0_mux =
++	SOC_DAPM_ENUM("tx_psel_mux0", tx_psel_mux0_enum);
++static const struct snd_kcontrol_new tx_psel_mux1_mux =
++	SOC_DAPM_ENUM("tx_psel_mux1", tx_psel_mux1_enum);
++static const struct snd_kcontrol_new tx_psel_mux2_mux =
++	SOC_DAPM_ENUM("tx_psel_mux2", tx_psel_mux2_enum);
++static const struct snd_kcontrol_new tx_psel_mux3_mux =
++	SOC_DAPM_ENUM("tx_psel_mux3", tx_psel_mux3_enum);
++static const struct snd_kcontrol_new tx_psel_mux4_mux =
++	SOC_DAPM_ENUM("tx_psel_mux4", tx_psel_mux4_enum);
++static const struct snd_kcontrol_new tx_psel_mux5_mux =
++	SOC_DAPM_ENUM("tx_psel_mux5", tx_psel_mux5_enum);
++static const struct snd_kcontrol_new tx_psel_mux6_mux =
++	SOC_DAPM_ENUM("tx_psel_mux6", tx_psel_mux6_enum);
++static const struct snd_kcontrol_new tx_psel_mux7_mux =
++	SOC_DAPM_ENUM("tx_psel_mux7", tx_psel_mux7_enum);
++
++static const struct snd_soc_dapm_widget tx_macro_dec_dapm_widgets_v15[] = {
++	SND_SOC_DAPM_MUX_E("TX DEC0 MUX", SND_SOC_NOPM,
++			   TX_MACRO_DEC0, 0,
++			   &tx_dec0_mux_v9_3, tx_macro_enable_dec,
++			   SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMU |
++			   SND_SOC_DAPM_PRE_PMD | SND_SOC_DAPM_POST_PMD),
++
++	SND_SOC_DAPM_MUX_E("TX DEC1 MUX", SND_SOC_NOPM,
++			   TX_MACRO_DEC1, 0,
++			   &tx_dec1_mux_v9_3, tx_macro_enable_dec,
++			   SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMU |
++			   SND_SOC_DAPM_PRE_PMD | SND_SOC_DAPM_POST_PMD),
++
++	SND_SOC_DAPM_MUX_E("TX DEC2 MUX", SND_SOC_NOPM,
++			   TX_MACRO_DEC2, 0,
++			   &tx_dec2_mux_v9_3, tx_macro_enable_dec,
++			   SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMU |
++			   SND_SOC_DAPM_PRE_PMD | SND_SOC_DAPM_POST_PMD),
++
++	SND_SOC_DAPM_MUX_E("TX DEC3 MUX", SND_SOC_NOPM,
++			   TX_MACRO_DEC3, 0,
++			   &tx_dec3_mux_v9_3, tx_macro_enable_dec,
++			   SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMU |
++			   SND_SOC_DAPM_PRE_PMD | SND_SOC_DAPM_POST_PMD),
++
++	SND_SOC_DAPM_MUX_E("TX DEC4 MUX", SND_SOC_NOPM,
++			   TX_MACRO_DEC4, 0,
++			   &tx_dec4_mux_v9_3, tx_macro_enable_dec,
++			   SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMU |
++			   SND_SOC_DAPM_PRE_PMD | SND_SOC_DAPM_POST_PMD),
++
++	SND_SOC_DAPM_MUX_E("TX DEC5 MUX", SND_SOC_NOPM,
++			   TX_MACRO_DEC5, 0,
++			   &tx_dec5_mux_v9_3, tx_macro_enable_dec,
++			   SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMU |
++			   SND_SOC_DAPM_PRE_PMD | SND_SOC_DAPM_POST_PMD),
++
++	SND_SOC_DAPM_MUX_E("TX DEC6 MUX", SND_SOC_NOPM,
++			   TX_MACRO_DEC6, 0,
++			   &tx_dec6_mux_v9_3, tx_macro_enable_dec,
++			   SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMU |
++			   SND_SOC_DAPM_PRE_PMD | SND_SOC_DAPM_POST_PMD),
++
++	SND_SOC_DAPM_MUX_E("TX DEC7 MUX", SND_SOC_NOPM,
++			   TX_MACRO_DEC7, 0,
++			   &tx_dec7_mux_v9_3, tx_macro_enable_dec,
++			   SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMU |
++			   SND_SOC_DAPM_PRE_PMD | SND_SOC_DAPM_POST_PMD),
++};
++
++static const struct snd_soc_dapm_widget tx_macro_dapm_widgets_v15[] = {
++	SND_SOC_DAPM_MUX("TX SMIC MUX0", SND_SOC_NOPM, 0, 0, &tx_smic0_mux_v9_3),
++	SND_SOC_DAPM_MUX("TX SMIC MUX1", SND_SOC_NOPM, 0, 0, &tx_smic1_mux_v9_3),
++	SND_SOC_DAPM_MUX("TX SMIC MUX2", SND_SOC_NOPM, 0, 0, &tx_smic2_mux_v9_3),
++	SND_SOC_DAPM_MUX("TX SMIC MUX3", SND_SOC_NOPM, 0, 0, &tx_smic3_mux_v9_3),
++	SND_SOC_DAPM_MUX("TX SMIC MUX4", SND_SOC_NOPM, 0, 0, &tx_smic4_mux_v9_3),
++	SND_SOC_DAPM_MUX("TX SMIC MUX5", SND_SOC_NOPM, 0, 0, &tx_smic5_mux_v9_3),
++	SND_SOC_DAPM_MUX("TX SMIC MUX6", SND_SOC_NOPM, 0, 0, &tx_smic6_mux_v9_3),
++	SND_SOC_DAPM_MUX("TX SMIC MUX7", SND_SOC_NOPM, 0, 0, &tx_smic7_mux_v9_3),
++
++	SND_SOC_DAPM_MUX("TX WSA MUX0", SND_SOC_NOPM, 0, 0, &tx_wsa_mux0_mux),
++	SND_SOC_DAPM_MUX("TX WSA MUX1", SND_SOC_NOPM, 0, 0, &tx_wsa_mux1_mux),
++	SND_SOC_DAPM_MUX("TX WSA MUX2", SND_SOC_NOPM, 0, 0, &tx_wsa_mux2_mux),
++	SND_SOC_DAPM_MUX("TX WSA MUX3", SND_SOC_NOPM, 0, 0, &tx_wsa_mux3_mux),
++	SND_SOC_DAPM_MUX("TX WSA MUX4", SND_SOC_NOPM, 0, 0, &tx_wsa_mux4_mux),
++	SND_SOC_DAPM_MUX("TX WSA MUX5", SND_SOC_NOPM, 0, 0, &tx_wsa_mux5_mux),
++	SND_SOC_DAPM_MUX("TX WSA MUX6", SND_SOC_NOPM, 0, 0, &tx_wsa_mux6_mux),
++	SND_SOC_DAPM_MUX("TX WSA MUX7", SND_SOC_NOPM, 0, 0, &tx_wsa_mux7_mux),
++
++	SND_SOC_DAPM_MUX("TX PORT SEL MUX0", SND_SOC_NOPM, 0, 0, &tx_psel_mux0_mux),
++	SND_SOC_DAPM_MUX("TX PORT SEL MUX1", SND_SOC_NOPM, 0, 0, &tx_psel_mux1_mux),
++	SND_SOC_DAPM_MUX("TX PORT SEL MUX2", SND_SOC_NOPM, 0, 0, &tx_psel_mux2_mux),
++	SND_SOC_DAPM_MUX("TX PORT SEL MUX3", SND_SOC_NOPM, 0, 0, &tx_psel_mux3_mux),
++	SND_SOC_DAPM_MUX("TX PORT SEL MUX4", SND_SOC_NOPM, 0, 0, &tx_psel_mux4_mux),
++	SND_SOC_DAPM_MUX("TX PORT SEL MUX5", SND_SOC_NOPM, 0, 0, &tx_psel_mux5_mux),
++	SND_SOC_DAPM_MUX("TX PORT SEL MUX6", SND_SOC_NOPM, 0, 0, &tx_psel_mux6_mux),
++	SND_SOC_DAPM_MUX("TX PORT SEL MUX7", SND_SOC_NOPM, 0, 0, &tx_psel_mux7_mux),
++
++	SND_SOC_DAPM_INPUT("TX SWR_INPUT"),
++};
++
++static const struct snd_soc_dapm_route tx_audio_map_v15[] = {
++	/* DEC0 */
++	{"TX DEC0 MUX", "SWR_MIC", "TX SMIC MUX0"},
++	{"TX SMIC MUX0", NULL, "TX_SWR_CLK"},
++	{"TX SMIC MUX0", "SWR_MIC0", "TX WSA MUX0"},
++	{"TX SMIC MUX0", "SWR_MIC1", "TX WSA MUX0"},
++	{"TX SMIC MUX0", "SWR_MIC2", "TX WSA MUX0"},
++	{"TX SMIC MUX0", "SWR_MIC3", "TX WSA MUX0"},
++	{"TX SMIC MUX0", "SWR_MIC4", "TX WSA MUX0"},
++	{"TX SMIC MUX0", "SWR_MIC5", "TX WSA MUX0"},
++	{"TX SMIC MUX0", "SWR_MIC6", "TX WSA MUX0"},
++	{"TX SMIC MUX0", "SWR_MIC7", "TX WSA MUX0"},
++	{"TX WSA MUX0", "NO_WSA", "TX PORT SEL MUX0"},
++	{"TX WSA MUX0", "WSA1",   "TX PORT SEL MUX0"},
++	{"TX WSA MUX0", "WSA2",   "TX PORT SEL MUX0"},
++	{"TX WSA MUX0", "WSA3",   "TX PORT SEL MUX0"},
++	{"TX WSA MUX0", "WSA4",   "TX PORT SEL MUX0"},
++	{"TX PORT SEL MUX0", "PORT0", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX0", "PORT1", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX0", "PORT2", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX0", "PORT3", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX0", "PORT4", "TX SWR_INPUT"},
++
++	/* DEC1 */
++	{"TX DEC1 MUX", "SWR_MIC", "TX SMIC MUX1"},
++	{"TX SMIC MUX1", NULL, "TX_SWR_CLK"},
++	{"TX SMIC MUX1", "SWR_MIC0", "TX WSA MUX1"},
++	{"TX SMIC MUX1", "SWR_MIC1", "TX WSA MUX1"},
++	{"TX SMIC MUX1", "SWR_MIC2", "TX WSA MUX1"},
++	{"TX SMIC MUX1", "SWR_MIC3", "TX WSA MUX1"},
++	{"TX SMIC MUX1", "SWR_MIC4", "TX WSA MUX1"},
++	{"TX SMIC MUX1", "SWR_MIC5", "TX WSA MUX1"},
++	{"TX SMIC MUX1", "SWR_MIC6", "TX WSA MUX1"},
++	{"TX SMIC MUX1", "SWR_MIC7", "TX WSA MUX1"},
++	{"TX WSA MUX1", "NO_WSA", "TX PORT SEL MUX1"},
++	{"TX WSA MUX1", "WSA1",   "TX PORT SEL MUX1"},
++	{"TX WSA MUX1", "WSA2",   "TX PORT SEL MUX1"},
++	{"TX WSA MUX1", "WSA3",   "TX PORT SEL MUX1"},
++	{"TX WSA MUX1", "WSA4",   "TX PORT SEL MUX1"},
++	{"TX PORT SEL MUX1", "PORT0", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX1", "PORT1", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX1", "PORT2", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX1", "PORT3", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX1", "PORT4", "TX SWR_INPUT"},
++
++	/* DEC2 */
++	{"TX DEC2 MUX", "SWR_MIC", "TX SMIC MUX2"},
++	{"TX SMIC MUX2", NULL, "TX_SWR_CLK"},
++	{"TX SMIC MUX2", "SWR_MIC0", "TX WSA MUX2"},
++	{"TX SMIC MUX2", "SWR_MIC1", "TX WSA MUX2"},
++	{"TX SMIC MUX2", "SWR_MIC2", "TX WSA MUX2"},
++	{"TX SMIC MUX2", "SWR_MIC3", "TX WSA MUX2"},
++	{"TX SMIC MUX2", "SWR_MIC4", "TX WSA MUX2"},
++	{"TX SMIC MUX2", "SWR_MIC5", "TX WSA MUX2"},
++	{"TX SMIC MUX2", "SWR_MIC6", "TX WSA MUX2"},
++	{"TX SMIC MUX2", "SWR_MIC7", "TX WSA MUX2"},
++	{"TX WSA MUX2", "NO_WSA", "TX PORT SEL MUX2"},
++	{"TX WSA MUX2", "WSA1",   "TX PORT SEL MUX2"},
++	{"TX WSA MUX2", "WSA2",   "TX PORT SEL MUX2"},
++	{"TX WSA MUX2", "WSA3",   "TX PORT SEL MUX2"},
++	{"TX WSA MUX2", "WSA4",   "TX PORT SEL MUX2"},
++	{"TX PORT SEL MUX2", "PORT0", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX2", "PORT1", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX2", "PORT2", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX2", "PORT3", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX2", "PORT4", "TX SWR_INPUT"},
++
++	/* DEC3 */
++	{"TX DEC3 MUX", "SWR_MIC", "TX SMIC MUX3"},
++	{"TX SMIC MUX3", NULL, "TX_SWR_CLK"},
++	{"TX SMIC MUX3", "SWR_MIC0", "TX WSA MUX3"},
++	{"TX SMIC MUX3", "SWR_MIC1", "TX WSA MUX3"},
++	{"TX SMIC MUX3", "SWR_MIC2", "TX WSA MUX3"},
++	{"TX SMIC MUX3", "SWR_MIC3", "TX WSA MUX3"},
++	{"TX SMIC MUX3", "SWR_MIC4", "TX WSA MUX3"},
++	{"TX SMIC MUX3", "SWR_MIC5", "TX WSA MUX3"},
++	{"TX SMIC MUX3", "SWR_MIC6", "TX WSA MUX3"},
++	{"TX SMIC MUX3", "SWR_MIC7", "TX WSA MUX3"},
++	{"TX WSA MUX3", "NO_WSA", "TX PORT SEL MUX3"},
++	{"TX WSA MUX3", "WSA1",   "TX PORT SEL MUX3"},
++	{"TX WSA MUX3", "WSA2",   "TX PORT SEL MUX3"},
++	{"TX WSA MUX3", "WSA3",   "TX PORT SEL MUX3"},
++	{"TX WSA MUX3", "WSA4",   "TX PORT SEL MUX3"},
++	{"TX PORT SEL MUX3", "PORT0", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX3", "PORT1", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX3", "PORT2", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX3", "PORT3", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX3", "PORT4", "TX SWR_INPUT"},
++
++	/* DEC4 */
++	{"TX DEC4 MUX", "SWR_MIC", "TX SMIC MUX4"},
++	{"TX SMIC MUX4", NULL, "TX_SWR_CLK"},
++	{"TX SMIC MUX4", "SWR_MIC0", "TX WSA MUX4"},
++	{"TX SMIC MUX4", "SWR_MIC1", "TX WSA MUX4"},
++	{"TX SMIC MUX4", "SWR_MIC2", "TX WSA MUX4"},
++	{"TX SMIC MUX4", "SWR_MIC3", "TX WSA MUX4"},
++	{"TX SMIC MUX4", "SWR_MIC4", "TX WSA MUX4"},
++	{"TX SMIC MUX4", "SWR_MIC5", "TX WSA MUX4"},
++	{"TX SMIC MUX4", "SWR_MIC6", "TX WSA MUX4"},
++	{"TX SMIC MUX4", "SWR_MIC7", "TX WSA MUX4"},
++	{"TX WSA MUX4", "NO_WSA", "TX PORT SEL MUX4"},
++	{"TX WSA MUX4", "WSA1",   "TX PORT SEL MUX4"},
++	{"TX WSA MUX4", "WSA2",   "TX PORT SEL MUX4"},
++	{"TX WSA MUX4", "WSA3",   "TX PORT SEL MUX4"},
++	{"TX WSA MUX4", "WSA4",   "TX PORT SEL MUX4"},
++	{"TX PORT SEL MUX4", "PORT0", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX4", "PORT1", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX4", "PORT2", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX4", "PORT3", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX4", "PORT4", "TX SWR_INPUT"},
++
++	/* DEC5 */
++	{"TX DEC5 MUX", "SWR_MIC", "TX SMIC MUX5"},
++	{"TX SMIC MUX5", NULL, "TX_SWR_CLK"},
++	{"TX SMIC MUX5", "SWR_MIC0", "TX WSA MUX5"},
++	{"TX SMIC MUX5", "SWR_MIC1", "TX WSA MUX5"},
++	{"TX SMIC MUX5", "SWR_MIC2", "TX WSA MUX5"},
++	{"TX SMIC MUX5", "SWR_MIC3", "TX WSA MUX5"},
++	{"TX SMIC MUX5", "SWR_MIC4", "TX WSA MUX5"},
++	{"TX SMIC MUX5", "SWR_MIC5", "TX WSA MUX5"},
++	{"TX SMIC MUX5", "SWR_MIC6", "TX WSA MUX5"},
++	{"TX SMIC MUX5", "SWR_MIC7", "TX WSA MUX5"},
++	{"TX WSA MUX5", "NO_WSA", "TX PORT SEL MUX5"},
++	{"TX WSA MUX5", "WSA1",   "TX PORT SEL MUX5"},
++	{"TX WSA MUX5", "WSA2",   "TX PORT SEL MUX5"},
++	{"TX WSA MUX5", "WSA3",   "TX PORT SEL MUX5"},
++	{"TX WSA MUX5", "WSA4",   "TX PORT SEL MUX5"},
++	{"TX PORT SEL MUX5", "PORT0", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX5", "PORT1", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX5", "PORT2", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX5", "PORT3", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX5", "PORT4", "TX SWR_INPUT"},
++
++	/* DEC6 */
++	{"TX DEC6 MUX", "SWR_MIC", "TX SMIC MUX6"},
++	{"TX SMIC MUX6", NULL, "TX_SWR_CLK"},
++	{"TX SMIC MUX6", "SWR_MIC0", "TX WSA MUX6"},
++	{"TX SMIC MUX6", "SWR_MIC1", "TX WSA MUX6"},
++	{"TX SMIC MUX6", "SWR_MIC2", "TX WSA MUX6"},
++	{"TX SMIC MUX6", "SWR_MIC3", "TX WSA MUX6"},
++	{"TX SMIC MUX6", "SWR_MIC4", "TX WSA MUX6"},
++	{"TX SMIC MUX6", "SWR_MIC5", "TX WSA MUX6"},
++	{"TX SMIC MUX6", "SWR_MIC6", "TX WSA MUX6"},
++	{"TX SMIC MUX6", "SWR_MIC7", "TX WSA MUX6"},
++	{"TX WSA MUX6", "NO_WSA", "TX PORT SEL MUX6"},
++	{"TX WSA MUX6", "WSA1",   "TX PORT SEL MUX6"},
++	{"TX WSA MUX6", "WSA2",   "TX PORT SEL MUX6"},
++	{"TX WSA MUX6", "WSA3",   "TX PORT SEL MUX6"},
++	{"TX WSA MUX6", "WSA4",   "TX PORT SEL MUX6"},
++	{"TX PORT SEL MUX6", "PORT0", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX6", "PORT1", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX6", "PORT2", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX6", "PORT3", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX6", "PORT4", "TX SWR_INPUT"},
++
++	/* DEC7 */
++	{"TX DEC7 MUX", "SWR_MIC", "TX SMIC MUX7"},
++	{"TX SMIC MUX7", NULL, "TX_SWR_CLK"},
++	{"TX SMIC MUX7", "SWR_MIC0", "TX WSA MUX7"},
++	{"TX SMIC MUX7", "SWR_MIC1", "TX WSA MUX7"},
++	{"TX SMIC MUX7", "SWR_MIC2", "TX WSA MUX7"},
++	{"TX SMIC MUX7", "SWR_MIC3", "TX WSA MUX7"},
++	{"TX SMIC MUX7", "SWR_MIC4", "TX WSA MUX7"},
++	{"TX SMIC MUX7", "SWR_MIC5", "TX WSA MUX7"},
++	{"TX SMIC MUX7", "SWR_MIC6", "TX WSA MUX7"},
++	{"TX SMIC MUX7", "SWR_MIC7", "TX WSA MUX7"},
++	{"TX WSA MUX7", "NO_WSA", "TX PORT SEL MUX7"},
++	{"TX WSA MUX7", "WSA1",   "TX PORT SEL MUX7"},
++	{"TX WSA MUX7", "WSA2",   "TX PORT SEL MUX7"},
++	{"TX WSA MUX7", "WSA3",   "TX PORT SEL MUX7"},
++	{"TX WSA MUX7", "WSA4",   "TX PORT SEL MUX7"},
++	{"TX PORT SEL MUX7", "PORT0", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX7", "PORT1", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX7", "PORT2", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX7", "PORT3", "TX SWR_INPUT"},
++	{"TX PORT SEL MUX7", "PORT4", "TX SWR_INPUT"},
++};
++
+ static const struct snd_kcontrol_new tx_macro_snd_controls[] = {
+ 	SOC_SINGLE_S8_TLV("TX_DEC0 Volume",
+ 			  CDC_TX0_TX_VOL_CTL,
+@@ -2131,8 +2625,21 @@ static int tx_macro_component_extend(struct snd_soc_component *comp)
+ {
+ 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(comp);
+ 	struct tx_macro *tx = snd_soc_component_get_drvdata(comp);
++	const struct snd_soc_dapm_widget *dec_widgets = tx_macro_dec_dapm_widgets;
++	size_t dec_widgets_num = ARRAY_SIZE(tx_macro_dec_dapm_widgets);
+ 	int ret;
+ 
++	if (tx->data->dec_widgets_num) {
++		dec_widgets = tx->data->dec_widgets;
++		dec_widgets_num = tx->data->dec_widgets_num;
++	}
++
++	ret = snd_soc_dapm_new_controls(dapm, dec_widgets, dec_widgets_num);
++	if (ret) {
++		dev_err(tx->dev, "failed to add decimator widgets: %d\n", ret);
++		return ret;
++	}
++
+ 	if (tx->data->extra_widgets_num) {
+ 		ret = snd_soc_dapm_new_controls(dapm, tx->data->extra_widgets,
+ 						tx->data->extra_widgets_num);
+@@ -2296,6 +2803,9 @@ static int tx_macro_probe(struct platform_device *pdev)
+ 	struct device_node *np = dev->of_node;
+ 	struct tx_macro *tx;
+ 	void __iomem *base;
++	struct reg_default *reg_defaults __free(kfree) = NULL;
++	struct regmap_config *reg_config __free(kfree) = NULL;
++	size_t def_count;
+ 	int ret, reg;
+ 
+ 	tx = devm_kzalloc_obj(dev, *tx);
+@@ -2308,6 +2818,10 @@ static int tx_macro_probe(struct platform_device *pdev)
+ 	if (IS_ERR(tx->macro))
+ 		return dev_err_probe(dev, PTR_ERR(tx->macro), "unable to get macro clock\n");
+ 
++	tx->lpr = devm_clk_get_optional(dev, "lpr");
++	if (IS_ERR(tx->lpr))
++		return dev_err_probe(dev, PTR_ERR(tx->lpr), "unable to get lpr clock\n");
++
+ 	tx->dcodec = devm_clk_get_optional(dev, "dcodec");
+ 	if (IS_ERR(tx->dcodec))
+ 		return dev_err_probe(dev, PTR_ERR(tx->dcodec), "unable to get dcodec clock\n");
+@@ -2350,7 +2864,40 @@ static int tx_macro_probe(struct platform_device *pdev)
+ 		}
+ 	}
+ 
+-	tx->regmap = devm_regmap_init_mmio(dev, base, &tx_regmap_config);
++	reg_config = kmemdup(&tx_regmap_config, sizeof(*reg_config), GFP_KERNEL);
++	if (!reg_config) {
++		ret = -ENOMEM;
++		goto err;
++	}
++
++	reg_config->reg_defaults = tx_defaults;
++	reg_config->num_reg_defaults = ARRAY_SIZE(tx_defaults);
++
++	switch (tx->data->ver) {
++	case LPASS_VER_15_0_0:
++		def_count = ARRAY_SIZE(tx_defaults) + ARRAY_SIZE(tx_4_0_defaults);
++		reg_defaults = kmalloc_objs(*reg_defaults, def_count);
++		if (!reg_defaults) {
++			ret = -ENOMEM;
++			goto err;
++		}
++
++		memcpy(&reg_defaults[0], tx_defaults, sizeof(tx_defaults));
++		memcpy(&reg_defaults[ARRAY_SIZE(tx_defaults)],
++		       tx_4_0_defaults, sizeof(tx_4_0_defaults));
++		regcache_sort_defaults(reg_defaults, def_count);
++
++		reg_config->max_register = TX_4_0_MAX_OFFSET;
++		reg_config->reg_defaults = reg_defaults;
++		reg_config->num_reg_defaults = def_count;
++		reg_config->writeable_reg = tx_4_0_is_rw_register;
++		reg_config->readable_reg = tx_4_0_is_rw_register;
++		break;
++	default:
++		break;
++	}
++
++	tx->regmap = devm_regmap_init_mmio(dev, base, reg_config);
+ 	if (IS_ERR(tx->regmap)) {
+ 		ret = PTR_ERR(tx->regmap);
+ 		goto err;
+@@ -2504,6 +3051,18 @@ static const struct tx_macro_data lpass_ver_11 = {
+ 	.extra_routes_num	= ARRAY_SIZE(tx_audio_map_v9_2),
+ };
+ 
++static const struct tx_macro_data lpass_ver_15 = {
++	.flags			= LPASS_MACRO_FLAG_RESET_SWR,
++	.ver			= LPASS_VER_15_0_0,
++	.has_adpt		= true,
++	.dec_widgets		= tx_macro_dec_dapm_widgets_v15,
++	.dec_widgets_num	= ARRAY_SIZE(tx_macro_dec_dapm_widgets_v15),
++	.extra_widgets		= tx_macro_dapm_widgets_v15,
++	.extra_widgets_num	= ARRAY_SIZE(tx_macro_dapm_widgets_v15),
++	.extra_routes		= tx_audio_map_v15,
++	.extra_routes_num	= ARRAY_SIZE(tx_audio_map_v15),
++};
++
+ static const struct of_device_id tx_macro_dt_match[] = {
+ 	{
+ 		/*
+@@ -2526,6 +3085,9 @@ static const struct of_device_id tx_macro_dt_match[] = {
+ 	}, {
+ 		.compatible = "qcom,sm8550-lpass-tx-macro",
+ 		.data = &lpass_ver_11,
++	}, {
++		.compatible = "qcom,hawi-lpass-tx-macro",
++		.data = &lpass_ver_15,
+ 	}, {
+ 		.compatible = "qcom,sc8280xp-lpass-tx-macro",
+ 		/*
 
 -- 
 2.34.1
