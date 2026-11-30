@@ -1,88 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057463;
-	b=fV61CfnChnTUrazowmSniOeFWPgp38t296qLDEASecsJtzUCKFcDvER6PHfLrRlarrYO
-	 2dhNNsyg63SC1ZRvrlcaEkp7eP0qPpWKAgyiChwWJcpSVD73CrPWVqXTSLOG0k5AMfAT2
-	 tiRUzBEgg5Y8pgBDUMn6UDwbV17W9fp8j6dUF71QQWu2m75EY20rdwYqbfX46u/fTkzhg
-	 9LTKiI60CRkiceKVKOHal+Bslg8x0w3Ayq9yOEzL0DNiprwNdtuGAQNgUd05G2fEjmk7q
-	 OzPwTRDRemBcoLuXsBxJY9Li9v3IBpcApwQ2etaoFb6Jefc1ilh0gA8EccAWJWHIBHg==
+	t=1796057656;
+	b=rJS9SRUmA5kMZVrn6mrTCtNaQYBjp/NbT1sKhixLFPET0fQROZatQvcLLxG9z2i7aMyK
+	 1BUmKADCe3qY+/Em0LRK55pUbqU9oANQcEJvJyzb37dVMozPeSdcgsrR6aH1DwfnYKX/Y
+	 IUx9C2g7YvxRQ2bQ/kEne/aGhYVstH5zoUgqc7Gq8ZI3+6j14hqFa/Mc0C4o7iU9A90qn
+	 3cBTiaNN3tyOI8y8f2rC3T/oNFTSWtyrUvpAbIO0JVqULNcuCIl4XUIA/5PgBUYC50sUp
+	 fjkPa1F2FMjJ7AGGl8/U4O0ODVk8YZFtjCApuwMHuLjLzU4ohIv+YFwR7raSBbaL5Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057463;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
-	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zkw5tOxflYwZkHQrjSG3RhKuvoMOHQzh9gF8+j4NM+w=;
-	b=EC5gHUVd/in2RmVfwpzhJhlLsBibpenowEP6siCa0DftQ9O+SyvvYTQkMQCW9Q8t4KJl
-	 E6el4LTRqqCf9iyuHW9iq445IohSlcHIihY1LhDyKoQ0Cz/xcHkXDhw1Tp6IYKdEbymKh
-	 AyYuaghoN3poMGRITAwC3B/sqAlz/QX8+NxP0fdST2roxD4jiDwWaNi+LC86yXQktb9qp
-	 ZI017DkOzaTz3w4ZYcORVIQzi7veZ8xKnMSR0t6Tn1Bzak5gPiOAQUz9ccuGbumOrp6lC
-	 BGJqDABqyCI3ddYAMCKwMdbPNcoB/wp5AGmai0T5QreEFiNXck5UAzkF88NF5S/VElA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057656;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=NjStlu0DsmZe/tsl7TPMCWF4GCt1EYGX85L2w0kMyRA=;
+	b=DgrtTG0hT3ybj1GPYHSlagnLOrOvgv3twwj5z58xVqTg85GlsGCW3znbFkUgayG9E1xH
+	 LG3S0YrI7jKjJy3civePfMxWztxW5ACkBqX+gUlD1WkrIx+W0nzkrjC+rhgC77Ns5gJNZ
+	 h4jC2evKyfGRrDy+I6i1MgkGABnaQv6LpgsNvWn6aEzkggqu7gUJCIBfOPIH42TpA+fi9
+	 DM43eIpqJUuDqr6CPtH/njl2Gaz0KTwU3+2PW6cKrZ1LmzStThjQ3CDCjzkbz2EZV1i9x
+	 493QiCATrj9wG5ay9LlmJ0xLF8ejKDT2ezalsJikCknNaMtJrEgQkV/v6rQVBPz01Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=H7YAfa9g;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=hKJu0lU0;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="3CA/XT8W";
+	arc=none smtp.remote-ip=103.168.172.141
+Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A3C2606A320
-	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 16:51:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A3C2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DBC5606A31C
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 16:54:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DBC5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=H7YAfa9g
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso9550559f8f.0
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 08:51:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796057460; x=1796662260; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zkw5tOxflYwZkHQrjSG3RhKuvoMOHQzh9gF8+j4NM+w=;
-        b=H7YAfa9gUlAsg4UzeYomdakakKD3haJ4qGFbD5xtFHcemkBw8hB2czPNxCR19AR0dL
-         y0YLF+Nw+G4KewKA42kIpuMCLdzKu29UnGd0PM5sIQG7g6FJpikPr8F68BxHTx1IHbEl
-         HsPWi4VAWErGvqTvjKv7nVJq6PkPgEJ1a31vixxapfU5j5zz5XCJKzd39E99RC2bzBPh
-         o1z1LXN1dphymepV0xNMblmLcdec+nauRLUxtmBrZVEGRnUxmFAPIIhPflO47rjzbJeV
-         SaZy4ZbhrzPoEzH58/2VMhDKW8DjQtIHlK6X7WYCbqtK/nreaN5301Ct88JzVqa1mXE+
-         QWGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796057461; x=1796662261;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zkw5tOxflYwZkHQrjSG3RhKuvoMOHQzh9gF8+j4NM+w=;
-        b=gn+mRxRVS4IkIx73HjK59YxgIocio57FhLOmx+AcULzz0Yd3tfG30wxw8lziTVCrEd
-         nr8Er5Fdy8SZGgNY0xFoThH+GvDGpmCiyXFFW3al5/wnyb3fXj6FGcRdwn2EB3EGLu7i
-         4syyqiVP3HEgNxiFti4jw7R0g8+lePHA9PTh/kFb1N18j6Hh92+gLeJFtgXwVO9/+Jwp
-         oTblfjpsbJDVtP00LosTldgjGVzU7azM+Rn7UHXmHg9F1Ud0ZosTRDznP1K56kBWQhHc
-         b1aG97bPyvhbzil8FTYAGIuzFsTeES5F+nwLT0JAfrSSjCmcPah3LMAwBarg3VNQ5KT5
-         K7bw==
-X-Gm-Message-State: APuU4Z/+a8e327TLoMqqlpEUJ9sraIbkQm6/n465h1jBlc6aXC3FkYDP
-	BB/9tmSyZHSDH7Dx2tgzJBxzFCR7dFG3PeTBvKoS+513a/TThNtTcCpxAtFUUOTkCwk=
-X-Gm-Gg: AZFdTZcUQjxuSx1dlsrj9OdZYalZBry6RERHP/M3QkfMXUNMxYcnfk9DOuYk7VUD+/a
-	pH1xBF6qFzgmz7zbNPv6TyBOXX+iEkhBLe/47O9uKluhXkDSjWtVUPNFWsQ7VHapQrfwOnze8li
-	PU+UeKaW5vf+eAguy+1YG7rHYVpooig3JgX1H5RQ/UZxRRWQf+E2oOPO0Es2Bnf5XjuQJmJ90et
-	jfqoWER8n16ts0H9P/GDsJ1M4RNUXB7PPJg//Px0J31HeyCRoJEzsCZM4aNI7t57GM+jbcsSR1E
-	1cIn+q9IoQOLAbtF0/rCEpw23oY8LsrcfYFnRSz1isKsmY6y3imWUUxY1/tZmr76r8EehEBFyxr
-	qKKgomKzmDgaQkE5VUfO46KJ/1+yUvGpLqxChZJ8MRG2FFmtvINAHRgOaoaYitD54e+jg2igkds
-	JPobYyMwGEcGtENGcf2aIOCjhCsV9l/IsHhIwyxR8py/ipMTOhi2pw9ilnINnEmhx/5vYOJamOl
-	Q1qpfVBvz6RSET1dkGncAVJdAxMOXCQDailMD0jBGSapw2nbokllEZBLyQpZQO8GGlvG0PfIHXE
-	xGbDM9HwAv2ZZPdD1ReeFoPznpeb5U0gRcJDPnfKZxB7TRVr176Am6NgICZywDoc+r80mEaWoVm
-	GyOg6xXU=
-X-Received: by 2002:a05:6000:18a6:b0:48d:fd4d:7fbf with SMTP id ffacd0b85a97d-4abab5ea3a8mr70603899f8f.4.1796057460308;
-        Mon, 30 Nov 2026 08:51:00 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:f889:c93:19f8:886d? ([2a01:e0a:106d:1080:f889:c93:19f8:886d])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6ae2dd55sm64272633f8f.30.2026.11.30.08.50.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 08:51:00 -0800 (PST)
-Message-ID: <f96e2c90-34b6-4273-9e6f-fe2f92b9cad4@linaro.org>
-Date: Mon, 30 Nov 2026 17:50:58 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=hKJu0lU0;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=3CA/XT8W
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 5AFD913804D1
+	for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 11:54:15 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 11:54:15 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796057650;
+	 x=1796061250; bh=NjStlu0DsmZe/tsl7TPMCWF4GCt1EYGX85L2w0kMyRA=; b=
+	hKJu0lU0xD0G46E2t+uweclAfHW61QCtk8CjHKqOgkRF/pHpyiskHUH069/0NYuB
+	YWMM/vSR6c91haSUkViqyiNrp80waqF5TSjDRcC1DRbq9ayqUHGkUEtjn7irGQSr
+	uKVrlP8kYR0r15fpGTuRtmR0dIS29nLk1U6FJqnFMyJEoASixiizVWtiZN6+ed4u
+	5d2IA0QQIfQIvwe6rFgocKSjKS4LDVWMLDHzgo8MKpteQ34ftPmPBx2sen1hlqOK
+	hVfI+1MWSZoSNZA6NnrY0pH0GWnXP2oOVJh1Zvljl1ZqMAfPNQs1hT/YxWka5sG3
+	/MiVNVA6e+pT3KfWj3Ns6Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796057650; x=
+	1796061250; bh=NjStlu0DsmZe/tsl7TPMCWF4GCt1EYGX85L2w0kMyRA=; b=3
+	CA/XT8WJ76X+4mmJWJZUpQfXEyjuFEBfIdqHJR8O1pwVIesj/LW3jMxMHPUZGQYe
+	/7hg8ITblCR27+ZP2BNB7rMRthKv11NxmRhOxGI+3XQfA/kVYDRczuWtL4LCXR93
+	EUTJKRrqALRPgYkPXGgtNGgU7jiMabBkReaadOUbS/Meyy2X4WdEVDLO7YgnR3dc
+	lsa2Ut/fbikGVJvaVbNIA/AjPlo78W146NNCFUFeOUfcPHbRk57NZLMO1Xg2BaBq
+	RL1D0Cm4pkCeJTnmn1IP3WoiaNOHpqAjQiVO3S7uX0REc6PrfEJosTWortlp2MWZ
+	dVA07zjktXDYiYw1oRRyA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796057650; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:WpWbbmHDnh6xNQNmJUmoP0EGQmwuyH/oTlSSJP726ve6rCY
+	er/NDmzUEOtphTVmkdtFnV4EWd+0GFezkXsZQV7cwkSPGwSAmpOq/S6O/UKeWvwo
+	y9/JsEl5uuVzuoxIzGy7zj9aXjhUlQZcNnwWfio59082O4/HLuFC6uwUN7ZggtCk
+	SADd/lnQ4GnNEzf81jk0GyodXIE/XBmQ8iOFCHP9TUjtO/K1y/UlLYvvpc9ZU032
+	2Rv2LnSUpR08incz+B/q2Q4+E7r38rUDbGiJrBfFNAI1AlwQOxh+v7URSkKLsdRG
+	cFccH50C/YTZAxF7sldv+eXiAah3STUAkp509XQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:VrM9skrkEmc2olznN5iFbvSpK9sMiPONabSSkV0akUs=:Fv+Itjwoc4a2VCsNN/X/2FM1uMUq3ZDsy2r0Ui0N7zg=;
+X-ME-Sender: <xms:L6oNa6-I2RrfBEQlpdYhaWhYuy9zgIMtwdrwy4o9mbcn97u4Jxrrdw>
+    <xme:L6oNa1hAT37dEGfZDdpuaxiecKNigj6b6pl0ip0DFdW79YNEi0jaCROeXBVBK9W-n
+    Fx35FSpAebZEvUeiPg9pU2AUD1mQbIjijXnzNrxtTKKEbe9RC5Km94>
+X-ME-Proxy-Cause: dmFkZTFDVnTTggqEDH70DcThH/lq9TgsES2p6hAGFrybl9jI6ictQobPuAadvmCSc8WJ6i
+    KXtS3fPCFuObjDkdUY18PMoK7sYstPvHNJqpySnm2PivA4lBjzS213vGiqFZq5THh1CPKA
+    Ub92QD/QdlJb2EYNrwtVRCSR9tAg9jqe4t7/bqJZNRrRyJshYFCQqdaxw9FOudV6gZyL3U
+    mNflLrgisn4YrfnzUVR1LDLnlQvGf8EVnF5WG1GStZPVoP0v2jM5NBSihUVEwlteOaZPO5
+    xHjn5ieFQNEp5r4VuTQGi/fGPCLC6cHvbliWUvfXYd6LhCzWSrMde34Gc8MyUEB7imHmXP
+    OZwVk3tf0UAddQ0ZGY3HdgAmoAJmVmfLbCAq4VZY+r5kZbVSH3ALQyDOZUXasQ9NMOfm7l
+    0AsGhzOTJKK1i9cPdcFdVduv239IZfXSVRxKEe3wxeJruREfSlENRlGiylWUKCm7bKUrrX
+    oBH4DmzASOEQ3N3Ua6OvQSmdBQA+75xwx+81GqQQm7BNEQp077NkHYH+4UcFb1Fp/e/64m
+    ArItKdIlGaQnIUMFSfujCFUKw+oTMOr06ZdrXar2X+0dNUjCo/dkPVbYVgj9kqKEoGgIZ5
+    qQlr5qivY20djiobYWTlpxZj3RxEejsIVMpt/1AqQA0oC4Zp1ojolhQUYqwA
+X-ME-Proxy: <xmx:MKoNa2dzcXNr5EMXy4LabgGlfKbBD6bRnFsQxtDoPwH1f3sB84qdBA>
+    <xmx:MKoNazSuZfoUs8t3aZdKVMgRz9YjxZsvga1hELJlHFUKQj5Vgb3ilQ>
+    <xmx:MKoNayK82wO1EJqP9ZMKJOK2hQVD-kzNa0FdICi_-NedjMH9OTX36g>
+    <xmx:MKoNawIe8NPXwlPe4sFtI72FM7Z4AoFDvMYleJ2--zDYVTEweAzx7Q>
+    <xmx:MqoNa8C938UPJHtxgLDor_Abm0DfhAkoXBmKGBBgw1xsZ7UOa7yXwoT9>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 69593F800A1; Mon, 30 Nov 2026 11:54:07 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,175 +115,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v8 4/5] iio: adc: add driver for the MAX34417 Four-Channel
- High Dynamic Range Power Accumulator
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261130-topic-sm8x50-iio-max34417-adc-v8-0-6efef2782816@linaro.org>
- <20261130-topic-sm8x50-iio-max34417-adc-v8-4-6efef2782816@linaro.org>
- <sashiko-outbox-241604@kernel.org>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <sashiko-outbox-241604@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+X-ThreadId: A7T842otLhjs
+Date: Mon, 30 Nov 2026 17:53:47 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Biju Das" <biju.das.au@gmail.com>
+Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Magnus Damm" <magnus.damm@gmail.com>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>
+Message-Id: <8e31dfb5-a483-4edd-98c7-a938bfc361bd@app.fastmail.com>
+In-Reply-To: <20261129-usb_rzg3l-v10-1-35311c80e9b2@bp.renesas.com>
+References: <20261129-usb_rzg3l-v10-0-35311c80e9b2@bp.renesas.com>
+ <20261129-usb_rzg3l-v10-1-35311c80e9b2@bp.renesas.com>
+Subject: Re: [PATCH v10 1/4] arm64: dts: renesas: r9a08g046: Enable TSU
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 17:43, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] iio: adc: max34417: missing hardware OVF recovery in
->    max34417_read_voltage()
-> - [Low] iio: adc: max34417: integer truncation in
->    max34417_calc_input_correction()
-> --
-> 
-> commit 9ace5564b012f4fd085ba7d50f6b5c2ae73e3e15
-> Author: Neil Armstrong <neil.armstrong@linaro.org>
-> 
-> iio: adc: add driver for the MAX34417 Four-Channel High Dynamic Range Power Accumulator
-> 
-> This commit adds an IIO ADC driver for the Analog Devices MAX34417
-> four-channel current and voltage monitor, supporting voltage, power, and
-> continuous energy accumulation over I2C/SMBus.
-> 
->> diff --git a/drivers/iio/adc/max34417.c b/drivers/iio/adc/max34417.c
->> new file mode 100644
->> index 0000000000000..71a24d62c59c1
->> --- /dev/null
->> +++ b/drivers/iio/adc/max34417.c
-> 
-> [ ... ]
-> 
->> +static int max34417_read_voltage(struct max34417_data *max34417,
->> +				 const struct iio_chan_spec *chan, int *val)
->> +{
->> +	struct regmap *map = max34417->regmap;
->> +	u8 buf[MAX34417_VOLTAGE_READ_LENGTH];
->> +	s64 delta_us;
->> +	int rc;
-> 
-> [ ... ]
-> 
->> +	/*
->> +	 * Move the new UPDATE data into the SMBus read registers.
->> +	 * This will also reset the accumulators, returning the power accumulated
->> +	 * since the last UPDATE.
->> +	 */
->> +	rc = regmap_write(map, MAX34417_UPDATE_REG, 1);
->> +	if (rc)
->> +		return rc;
->> +
->> +	/* Save the timestamp for the next read */
->> +	max34417->last_update = ktime_get();
->> +
->> +	/* Continue reading voltage even if local accumulation overflows */
->> +	if (max34417->cam_mode && !max34417->overflow) {
->> +		/* Retrieve all channels to avoid missing data for other channels */
->> +		rc = max34417_save_accumulators(max34417);
->> +		if (rc && rc != -EOVERFLOW)
->> +			return rc;
->> +	}
-> 
-> [Severity: Low]
-> Does skipping max34417_save_accumulators() when max34417->overflow is set
-> also skip max34417_check_ovf()?
-> 
-> If a hardware accumulator later saturates while in Continuous Accumulation
-> Mode, MAX34417_CONTROL_OVF is never cleared and the device stops measuring,
-> so subsequent voltage reads return stale values.  Calling
-> max34417_check_ovf() when max34417->overflow is true would keep voltage
-> measurements running.
+Hi Biju,
 
-Overflow is a software overflow, and the last max34417_save_accumulators
-call already checked OVF, but yes if someone enabled the CAM mode, left it
-run for 4 days to reach software overflow and then suddenly stopped reading
-energy (which would return -EOVERFLOW) but only Voltage, it would probably
-return stale voltage data. But according the the datasheet the OVF bit only
-stops the accumulation modes, so the voltage would probably still be valid.
+On Sun, Nov 29, 2026, at 12:02, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+>
+> Add #cooling-cells to the CPU nodes, and describe the ADC1 (used
+> exclusively by the TSU) and TSU nodes along with a CPU thermal zone
+> using passive and critical trip points, with CPU frequency cooling
+> maps for thermal mitigation.
+>
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+> ---
+> v9->10:
 
-> 
-> [ ... ]
-> 
->> +	case IIO_CHAN_INFO_SCALE:
->> +		switch (chan->type) {
->> +		case IIO_VOLTAGE:
->> +			/* Scale to mV */
->> +			*val = MAX34417_VOLTAGE_CORRECTION_SCALE * MILLI;
->> +			*val2 = MAX34417_VOLTAGE_FULL_SCALE_BITS;
->> +
->> +			return IIO_VAL_FRACTIONAL_LOG2;
->> +		case IIO_POWER:
->> +			/*
->> +			 * Scale to mW
->> +			 * (1000 * (Power Accumulation / Counter) * Correction) / 2^30
->> +			 */
->> +			*val = max34417->input_correction[chan->channel] * MILLIWATT_PER_WATT;
->> +			*val2 = MAX34417_PWR_AVG_FULL_SCALE_BITS;
->> +
->> +			return IIO_VAL_FRACTIONAL_LOG2;
->> +		case IIO_ENERGY:
->> +			/*
->> +			 * Scale to Joules
->> +			 * P=((Power Accumulation / Counter) * Correction) / 2^30
->> +			 * t=(Counter / Samples per Second)
->> +			 * E=(P * t)
->> +			 * Can be simplified to:
->> +			 * (Power Accumulation * Correction) / (2^30 * SPS)
->> +			 * And scale expressed in Femto (10^-15 precision):
->> +			 * S=(Correction * 10^15) / (2^30 * SPS)
->> +			 * With the maximum input_correction of 2400, it fits in 64bits
->> +			 */
->> +			num = (u64)max34417->input_correction[chan->channel] * FEMTO;
->> +			den = (u64)MAX34417_FAST_SPS_CAM << MAX34417_PWR_AVG_FULL_SCALE_BITS;
->> +			scale = div64_u64(num, den);
->> +			iio_val_s64_decompose(scale, val, val2);
->> +
->> +			return IIO_VAL_DECIMAL64_FEMTO;
-> 
-> [ ... ]
-> 
->> +static u32 max34417_calc_input_correction(u32 rsense_uOhm)
->> +{
->> +	/* Derived from Table 14. Correction Factors for Various Current-Sense Resistor Values */
->> +	return (MAX34417_MAX_RSENSE_uOhm * MAX34417_PWR_CORRECTION_SCALE) / rsense_uOhm;
->> +}
-> 
-> [Severity: Low]
-> Does integer division in max34417_calc_input_correction() truncate the
-> correction factor to whole Watts before max34417_read_raw() scales it to
-> mW or femtoJoules?
-> 
-> For a shunt-resistor-micro-ohms value that does not evenly divide 2400000,
-> such as 33000 uOhm, 2400000 / 33000 truncates 72.727 to 72, giving a power
-> scale numerator of 72000 mW instead of 72727 mW.
-> 
+Thanks for the update!
 
-The precision could be enhanced for low shunt values, it could be a follow-up patch.
+> - This patch has dependency on [2].
 
+But it's no a regression, so safe to apply.
+
+> - Updated the IIO channel to map to the hardware channel
+>   specified in the TSU node.
+> [2] 
+> https://lore.kernel.org/all/20261126134826.46044-1-biju.das.au@gmail.com/
+
+> --- a/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
+> +++ b/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
+> @@ -381,6 +385,37 @@ scif5: serial@1004e000 {
+>  			status = "disabled";
+>  		};
+> 
+> +		adc1: adc@108c0000 {
+
+Moving below gpu@108b0000 while applying...
+
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+i.e. will queue in renesas-devel for v7.5.
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
