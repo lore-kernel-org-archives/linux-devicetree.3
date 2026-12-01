@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130758;
-	b=ZUOxJ7Bfc6zViw6bMM7PQoM0Z6ZYSFCbPYALn10i10Zy6etvmCEdX6QyErd2Bv3aR6Wy
-	 YMZQuBcvMgtFhxjmocrAc2seTkBg6uVD6sv0m8LzyJ2HYjsXbChD8diD1J3pIlNwyujJ9
-	 fIVSf0ijKDQUhYCs9fuzy4o4/0mfOFmnwRs0O2Ids0OX6bLx2/VVV/oMdsnxxPzRAhkqc
-	 Ag58iKWOTo84IVkyifx9H6Auam10I5qQ1b9fbAOOcxyVfSqN6iWsZb06uawSfaR2EW0o9
-	 dUelQQFJTbCP6kHkMZqRjHjjXqE9wYPzWPBvKuE62UqZO8SvJP/yBG10SzIct0hgzJA==
+	t=1796130837;
+	b=R5/6xwHDc1gyr1FtgaMay2l3T2DlNICQZhDi44B0Lrllz5Iqp7xPxfny7fqdsiuBZDOc
+	 D9MQ00slGEAkrcEKJIR+vdsD/OpyKWk1swugipFt/N1NTNpjOSkHvWrCRQGq0v8dCAjKt
+	 SXEvpTjb96t0XmvOAPI7Ava+hvnyS1pZ7uKVGlBkhxMc6QOCKG2TVuzcIudm+uw9xfpNF
+	 Xg7wUZc4c4N2/KJ7X5OfmKG+09aZm6SMkhoHb36qjL13f/eNRWPMfPNk9P16driizIl0h
+	 IA0drd+9SCTtWbUgeA6tgP5NOra+jNOi4pQrL5fVI/3gkHZ07T5J+gcCDt99xTUkeSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130758;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type;
-	bh=886zc6Hyw36LqYZmwNICWoXDOL2SJ+Hf6uUcI+fzHf0=;
-	b=1fliYgZAsA7Up8QEx9HmuOI+s8k6r2Nlyog1XD0OuquBDvpW7WY7vHvvVdbzrhI4xwv8
-	 vWRvcZxFaxfztL6NekcFvpkQW9A8tVdmJYfczYlECdgdEXq+I6hcG53wcc5l7vM3u/rFh
-	 KuAo9xNsIzkIKnucQo7p4935+O3G7j7cnvVea5lOD/avRp/C0TNvEKfvXFIaK7SiDVaiA
-	 UUlpeQqOm26xDOdEYFCBdih1kvPicSEsBx04UhvDIJqXnsMXjqEAzGRnf1yudF9sRGdoY
-	 DUpTbC/OYeHNlcRbsMMV8OPbZLG5vvAHDilf2DbnMzZo4+kZczRGcuLC0cg0Zcgcwgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130837;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=WEak/uHxvi/yzkJl0Zp/8IXEyv/y5jGvbWY6vYvi26c=;
+	b=Fd4lhtGLxxB87PZHAm0ZRSXn7RYfyRbumPJ58wSQBfWhMSddpqTBS4JSaWfRG2JfUclI
+	 dF3bS+P3rhNVQRcRvNy6uCMNhrpEs7gc4DSxvjLOUdS3pvrRCpVMEkO7vrwsLK7SEMTL9
+	 5qRI8LGqVJ1Yk7e3VpnzN/AQovEqekoccKqIn8xgKDnLG2R3cyTMLFysn9OelTMLRdf3j
+	 O9L7AGYnE7JyCB9Jcd6TGQeDBbQKWvkpTvaV1jlCVnRsAsyXFE78+09pCV+s49vLUnOqv
+	 Zf447RH/HxZmdcrH92Pl5+dpzlWHX7LKUGqhG61/lpNr5PHzq3Y+6nSFfRd8wyK3E5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arduino.cc;
-	spf=pass smtp.mailfrom=arduino.cc;
-	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=Ni+VvWGG;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVGp9aKN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8CD606A691
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 13:12:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE8CD606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E113606A320;
+	Tue,  1 Dec 2026 13:13:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=Ni+VvWGG
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so6411940f8f.0
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 05:12:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=arduino.cc; s=google; t=1796130756; x=1796735556; darn=vger.kernel.org;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=886zc6Hyw36LqYZmwNICWoXDOL2SJ+Hf6uUcI+fzHf0=;
-        b=Ni+VvWGGcI6Pd/71hfJVPwXxMCKmuDYQ4SsoUpCdWQI+Q5TyzezrjNSaVytUvqBeSg
-         MJHs7MqibFBnKXzSi56iHIYKK2eGSD1ehHPoDck0nOroQZQda5GHqAGoQRRmYRM4O2y5
-         Cpd128WxArAiX/MlgzPVSrkrOhlGFWuYVJjlY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796130756; x=1796735556;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=886zc6Hyw36LqYZmwNICWoXDOL2SJ+Hf6uUcI+fzHf0=;
-        b=Zd587GsbSs/61TM42/JQ/YOcjegUgqmXl19+DAB+tParlXuQcG6EVzU47jOCCPBKCf
-         AuJawM/QsvuFjDAvbrzNQ8Rqm0hGiCyzEfpD+hC1p+t6DvMBTdKeSP/d0nCw6rVJ+jpg
-         nvGb0jdTpqd5VF1adL1amW5UIoICPINbhq2fVNi7aeozfr3mNMrTavH7gevz8sCkNMMQ
-         agvZ4o2eWbVbgyqKTWyIrje1JZk9HkaKvxz+cm5tyIU+zS97tBFww+F3JcJaNEclRuHS
-         dIRoGWV9xBCj70z67XLhvZRrSABHI69dVse+qQHZsBKsqvX+St0tpATANthzGwvsM0lF
-         pYPQ==
-X-Forwarded-Encrypted: i=1; AL+hErHVWsQwKC6nqb2l0ezCdZ1cSNRhjjkopRaEG0Rds0nNA5mo/CvQ0v6obHeHnNlFglTJb2NUQ9MNKdvV@vger.kernel.org
-X-Gm-Message-State: APuU4Z/X71SBaG0QiLSpW4tC8DS9E9YmhZ+c4lh/LX+iRpoZwA9SXYGj
-	lQlSRu5PIVjH6qb3fpH6PJmHTuejP7xl0CbUfso4BUq+i7YP++dHQwh+KZ2ZAtBpvw0oULKkSmk
-	nP5WWtUI0DeLE5KaFaW3n6fY/dAOnRN/yNt0314ay58nQYV7umzyYoUOM
-X-Gm-Gg: AZFdTZcjWGyLEAFRSD3y7Ja5U2dQgYvtG6hrA5EbFxiuAkOI1CeqLZDw5XLTahnBHzb
-	i3XclFxX1U9WXfDenZSRe40Eg/W731pv0BCU0wCIsodkTUcNzfZWbNyXqhFZnJG9lfxnz7l2JA0
-	A1NEjt9r15BqP8pQkJnMUHl/uonjvpNNfLhNJwnMe0Kw8TsGo3Gp8j5kCp9GThzw1WqwcCTSFGc
-	xUsfBiBL+d5k8svmzoi+8Me0Fbbely6WI9mtxTto1ZYVNYhHQABXguqEnPlscD1ukEQ/VTvjaWK
-	2NhIMP8rAYlQNgwLEPqOW/lvhUoC7vGjKZZenjkNIcxjZCQHfb37gDaaq+plWzK4ZWE/OYagXwA
-	4cLLxoXw911JoPn619DIgUWox8md15hY5Mw4cq2kxiY6yKOxgBYPzPJE3l5RRRvSpSIBJLkv4/e
-	Y+CXHAl9FoiKhD+iseApD+jgyvgkI5/JTjB8wjk6YTQ8oj0QXxy1LWXx31+CLIJzbhBXsqR58h6
-	Sk7gUtBUNL3S0i0nb/dLG0we8jfilj3gkR67EpGZYbK0AElNO5JCE9hNFvs1p8fVqQypnxr5G4Y
-	lUuD5n8XwVZp5KazZz3ssyPlHdR1VHuFxebLCFKikKj2mVXwh7cfJBXukSJ6sQ==
-X-Received: by 2002:adf:e010:0:20b0:492:b221:ac38 with SMTP id ffacd0b85a97d-4abb2ce4bb5mr54483631f8f.26.1796130756317;
-        Tue, 01 Dec 2026 05:12:36 -0800 (PST)
-Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm77939587f8f.59.2026.12.01.05.12.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:12:36 -0800 (PST)
-From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Riccardo Mereu <r.mereu@arduino.cc>
-Subject: [PATCH 6/6] arm64: dts: qcom: qrb2210-arduino-imola: add DP audio playback
-Date: Tue,  1 Dec 2026 14:12:09 +0100
-Message-ID: <20261201131212.161224-7-r.mereu.kernel@arduino.cc>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
-References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVGp9aKN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 625531F00898;
+	Tue,  1 Dec 2026 13:13:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796130836;
+	bh=WEak/uHxvi/yzkJl0Zp/8IXEyv/y5jGvbWY6vYvi26c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NVGp9aKNeN23rcBE51ITrcRIVGWcuSIm02rt/5nRV+9wgEOq2/9l0g+b3BJmwXL/k
+	 xcuA5raF7BeG/zDFCZjBQXWO+dciBBfWJ6kkmSl6vctrwyuehWp3/P+CLn+f11pzBP
+	 hHJt4xbtfVYhViIQobS+IUEDYZ9Wds0X4DxWspd183v84WyFFdW57CLx1QwkddCPTE
+	 78gj2ezRDyGK0Q0dHTt9lmzb4SJr/JjCr8nfBU5tTL6Ett2ba9zJ3wVJUQdcnhLB74
+	 LQiIKo3nUlT68Hv8mS+h+fg8/Ti9AUo/ZTNx1pUI3b+PBWkgBykG0n+9uQt29khZLa
+	 a7MpUGwkkMj9w==
+Message-ID: <sashiko-outbox-243363@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 08/24] ASoC: codecs: wsa884x: register the die
+ temperature as a thermal zone
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261201124753.196748-9-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261201124753.196748-9-srinivas.kandagatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 13:13:54 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,143 +60,144 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="US-ASCII"
 
-From: Riccardo Mereu <r.mereu@arduino.cc>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: codecs: wsa884x: duplicate hwmon registration in
+  wsa884x_probe()
+- [Medium] ASoC: codecs: wsa884x: missing hw_init check in
+  wsa884x_get_temp()
+- [Low] ASoC: codecs: wsa884x: 0 degC cache sentinel collision in
+  wsa884x_get_temp()
+--
 
-The UNO Q drives DisplayPort over its USB-C port through an ANX7625
-bridge. The bridge takes audio on an I2S input wired to the LPASS
-Secondary MI2S interface, data on SD0.
+commit 00e0327ff20a8e4f0dd3f6d78b99d67cb9827c8e
+Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-Describe that path: make the ANX7625 a DAI provider, give Secondary
-MI2S its data line, select the LPI I2S2 pins, and add a DP playback
-link to the sound card.
+ASoC: codecs: wsa884x: register the die temperature as a thermal zone
 
-The ANX7625 takes standard I2S with its channel length fixed to 32
-bits, so the link sets a 32-bit cpu slot width. The link name matches
-the one used on RB1, and a MultiMedia4 frontend is added because the
-qcm2290 UCM configuration plays HDMI/DP audio on it.
+This commit registers a tripless thermal zone for the WSA884x die
+temperature sensor and returns -EAGAIN to hwmon and THERMAL_TEMP_INVALID
+to the thermal zone when no temperature reading is available yet.
 
-The DSI lanes also go to a panel connector. A panel there takes DSI0
-away from the ANX7625, which then does not register its DAI, and the
-whole sound card fails to probe. Label the DP link and build the DTB
-with symbols, so that a panel overlay can disable the link.
+> diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
+> index 91aa004d7137b..d0a00aced2208 100644
+> --- a/sound/soc/codecs/wsa884x.c
+> +++ b/sound/soc/codecs/wsa884x.c
+[ ... ]
+> @@ -1935,8 +1936,10 @@ static int wsa884x_get_temp(struct wsa884x_priv *w=
+sa884x, long *temp)
+>  	if (wsa884x->pa_on) {
+>  		/*
+>  		 * Reading temperature is possible only when Power Amplifier is
+> -		 * off. Report last cached data.
+> +		 * off. Report last cached data if we have one, -EAGAIN otherwise.
+>  		 */
+> +		if (!wsa884x->temperature)
+> +			return -EAGAIN;
+>  		*temp =3D wsa884x->temperature * 1000;
+>  		return 0;
+>  	}
 
-Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
----
- arch/arm64/boot/dts/qcom/Makefile             |  1 +
- .../boot/dts/qcom/qrb2210-arduino-imola.dts   | 43 +++++++++++++++++++
- 2 files changed, 44 insertions(+)
+[Severity: Low]
+Does checking !wsa884x->temperature misidentify a valid cached 0 degC
+reading as uncached?  wsa884x_get_temp() accepts readings from
+WSA884X_LOW_TEMP_THRESHOLD (-10) to WSA884X_HIGH_TEMP_THRESHOLD (150), so
+if 0 degC was cached before the PA turned on, reads while pa_on is true
+will return -EAGAIN to hwmon and THERMAL_TEMP_INVALID to the thermal zone.
+Also, wsa884x->temperature is an unsigned int, so caching a valid negative
+reading in [-10, -1] degC wraps around and overflows when multiplied by
+1000 into signed long *temp.
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 19310879349d..21248c7525c9 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -277,6 +277,7 @@ qcs9100-ride-r3-el2-dtbs := qcs9100-ride-r3.dtb lemans-el2.dtbo
- dtb-$(CONFIG_ARCH_QCOM)	+= qcs9100-ride-el2.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= qcs9100-ride-r3-el2.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= qdu1000-idp.dtb
-+DTC_FLAGS_qrb2210-arduino-imola := -@
- dtb-$(CONFIG_ARCH_QCOM)	+= qrb2210-arduino-imola.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= qrb2210-rb1.dtb
- 
-diff --git a/arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts b/arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts
-index e99d2a56dc28..0754f3271496 100644
---- a/arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts
-+++ b/arch/arm64/boot/dts/qcom/qrb2210-arduino-imola.dts
-@@ -112,6 +112,8 @@ multi-led {
- 
- 	sound {
- 		compatible = "qcom,qrb2210-sndcard";
-+		pinctrl-0 = <&lpi_i2s2_active>;
-+		pinctrl-names = "default";
- 		model = "Arduino-Imola-HPH-LOUT";
- 		audio-routing =	"IN1_HPHL", "HPHL_OUT",
- 				"IN2_HPHR", "HPHR_OUT",
-@@ -133,6 +135,23 @@ platform {
- 			};
- 		};
- 
-+		dp_audio_link: hdmi-i2s-dai-link {
-+			link-name = "HDMI/I2S Playback";
-+
-+			codec {
-+				sound-dai = <&anx7625 0>;
-+			};
-+
-+			cpu {
-+				sound-dai = <&q6afedai SECONDARY_MI2S_RX>;
-+				dai-tdm-slot-width = <32>;
-+			};
-+
-+			platform {
-+				sound-dai = <&q6routing>;
-+			};
-+		};
-+
- 		hph-capture-dai-link {
- 			link-name = "Headphones Capture";
- 
-@@ -204,6 +223,14 @@ cpu {
- 				sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA3>;
- 			};
- 		};
-+
-+		mm4-dai-link {
-+			link-name = "MultiMedia4";
-+
-+			cpu {
-+				sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA4>;
-+			};
-+		};
- 	};
- 
- 	vreg_anx_30: regulator-anx-30 {
-@@ -256,6 +283,7 @@ anx7625: encoder@58 {
- 		vdd10-supply = <&pm4125_l11>;
- 		vdd18-supply = <&pm4125_l15>;
- 		vdd33-supply = <&vreg_anx_30>;
-+		#sound-dai-cells = <1>;
- 		analogix,audio-enable;
- 		analogix,lane0-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
- 		analogix,lane1-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
-@@ -337,6 +365,21 @@ &pm4125_vbus {
- 	status = "okay";
- };
- 
-+/* Secondary MI2S uses SD0 for audio on the ANX7625 DP bridge */
-+&q6afedai {
-+	dai@18 {
-+		reg = <SECONDARY_MI2S_RX>;
-+		qcom,sd-lines = <0>;
-+	};
-+};
-+
-+/* The qcm2290 UCM plays DP audio on MultiMedia4 */
-+&q6asmdai {
-+	dai@3 {
-+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA4>;
-+	};
-+};
-+
- &qupv3_id_0 {
- 	status = "okay";
- };
--- 
-2.56.1
+> @@ -2058,6 +2061,42 @@ static const struct hwmon_chip_info wsa884x_hwmon_=
+chip_info =3D {
+>  	.info	=3D wsa884x_hwmon_info,
+>  };
+> =20
+> +static int wsa884x_tz_get_temp(struct thermal_zone_device *tz, int *temp=
+_mdeg)
+> +{
+> +	struct wsa884x_priv *wsa884x =3D thermal_zone_device_priv(tz);
+> +	long mdeg;
+> +	int ret;
+> +
+> +	/*
+> +	 * OTP trims read back as zero until the codec is initialised. Report
+> +	 * no reading rather than -EAGAIN, which makes the core poll the zone.
+> +	 */
+> +	if (!wsa884x->hw_init) {
+> +		*temp_mdeg =3D THERMAL_TEMP_INVALID;
+> +		return 0;
+> +	}
+> +
+> +	ret =3D wsa884x_get_temp(wsa884x, &mdeg);
+> +	if (ret =3D=3D -EAGAIN) {
+> +		*temp_mdeg =3D THERMAL_TEMP_INVALID;
+> +		return 0;
+> +	}
+> +	if (ret)
+> +		return ret;
+> +
+> +	*temp_mdeg =3D (int)mdeg;
+> +	return 0;
+> +}
 
+[Severity: Medium]
+Should the !wsa884x->hw_init check live inside wsa884x_get_temp() under
+wsa884x->sp_lock (returning -EAGAIN) instead of only in
+wsa884x_tz_get_temp()?
 
--- 
+The commit message says hwmon returns -EAGAIN until the codec is
+initialised, but wsa884x_hwmon_read() calls wsa884x_get_temp() directly
+without checking hw_init.  If userspace reads hwmon before the SoundWire
+slave attaches (or after SDW_SLAVE_UNATTACHED clears hw_init),
+wsa884x_get_temp() calls pm_runtime_resume_and_get() -- which in
+wsa884x_runtime_resume() clears regcache_cache_only() and calls
+regcache_sync() on an unattached slave once the autosuspend timer expires
+-- and then returns -EINVAL when uncached OTP registers read as zero (d1
+=3D=3D d2 =3D=3D 0), or caches a bogus reading from dmeas =3D 0 if the non-=
+volatile
+OTP registers were cached during an earlier attachment.
 
+Checking hw_init in wsa884x_tz_get_temp() without sp_lock can also race
+with wsa884x_update_status(SDW_SLAVE_UNATTACHED) and let
+wsa884x_get_temp() return -EINVAL to thermal_zone_recheck(), scheduling
+250 ms polling.
 
+[ ... ]
+> @@ -2194,6 +2233,35 @@ static int wsa884x_probe(struct sdw_slave *pdev,
+>  	if (ret)
+>  		return ret;
+> =20
+> +	if (IS_REACHABLE(CONFIG_THERMAL)) {
+> +		char tz_name[THERMAL_NAME_LENGTH];
+> +		struct thermal_zone_device *tz;
+> +
+> +		/*
+> +		 * Register after runtime PM is enabled, as the zone is read
+> +		 * right away. dev_name() is too long for a zone name.
+> +		 */
+> +		scnprintf(tz_name, sizeof(tz_name), "wsa-%d-%u",
+> +			  pdev->bus->id, pdev->id.unique_id);
+> +		tz =3D thermal_tripless_zone_device_register(tz_name,
+> +							   wsa884x,
+> +							   &wsa884x_tz_ops,
+> +							   NULL);
 
+[Severity: Medium]
+Does passing NULL for tzp register a duplicate hwmon device for the same
+sensor?
 
+wsa884x_probe() already registers a hwmon device via
+devm_hwmon_device_register_with_info().  When tzp is NULL,
+thermal_zone_device_register_with_trips() calls thermal_add_hwmon_sysfs()
+when CONFIG_THERMAL_HWMON is enabled, creating a second hwmon device that
+causes userspace hwmon scanners to wake the codec and run the SoundWire
+temperature read sequence twice per scan while seeing -ENODATA on the
+thermal-hwmon bridge vs -EAGAIN on the native hwmon device.  Passing a
+struct thermal_zone_params with .no_hwmon =3D true avoids the duplicate
+registration.
 
-Privacy and Confidentiality Notice: This email and all attachments are 
-confidential and for the designated recipient(s) only. They may also be 
-privileged. If you are not the intended recipient or among the intended 
-recipients, you may not use, read, retransmit, disseminate, store/copy the 
-information in any medium or take any action in reliance upon it. Please 
-notify the sender that you have received it in error and immediately delete 
-the entire communication, including any attachments.
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201124753.1967=
+48-1-srinivas.kandagatla@oss.qualcomm.com?part=3D8
