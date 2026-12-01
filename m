@@ -1,108 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121560;
-	b=PzNLB0UsoZk7HfF3P9+IHI39KbcVq5hQx6USdUoX+LmbgzV4D/tOr2hsp/sLCIhvQ5J1
-	 i4o9FzaAPOr004h1/4En9Vn0ERgkTJj7agq+mnQKha8jd/Qs87nVY6tvgXGVOJUFNzx0w
-	 n+HKJbOybP5069xpmQhK1Ydumbn2gtsGwHezxiVVkWm3vUJ7Soo3TOLlluBD9sF/oOKUe
-	 8gP7kLFPsKjd3vQqGHF1v99oQhOPrsS+QoO2fjWfDegJJtA++c7m/OOutNzaeOIKM3sXh
-	 OcbmHN/He4lMCZibiesz4A00g3y2m0+ymvZ1HEJ8YD9AHR/3LkDe0Ozjeogb2On3asQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121560;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+fRLOtQ3wLXM1V7tk87ukC3IT60C7xfeRSOGJSivk7E=;
-	b=vH2OGru6ksRr4SthLjWuJqsxqDO7lSIEd6fK7tiikmGun30bvGZJEO4mn3X0s6tMnAOG
-	 VvxeCwOAu8bxCRXHTLk7mdSpwjzt+zQ4r6vBmNqDKOn/zyLQVJbYYzQ5F9ciaM21NcBfO
-	 WScXEbRCQKrJJJeNOyI3UZJjtB+XaREDoJUgQXYfzPLYvYFGBRMvwLv2kPWT6MgIBu5Nn
-	 unhalrXSDraFiJzo2wNN0WAK4rys+5v7uBlQ+KkY3gH+G7T7XY/9kR2VVfiJwk9+0jcPP
-	 yoG8Mex2BgIC5c4Ion33Fyq/JX/MIKtZ0nqi09a50mxHJgQeRVSZw5mRUZMTjPOyGXA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="JrWVuY/i";
-	arc=none smtp.remote-ip=209.85.222.48
-Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796122015;
+	b=wBTHt/Mj/7PGpmk4oM9wS+oQc+CfwI/8k+RMlGH/ESi95XM3pB6fO8RJM83zbAPZ4xgQ
+	 sCAerKUcfPSAc06dqTsuYZu/DODHVFW9bJWjDvuhcIQhLDwhDvncC9m52SoJaImoMQTLd
+	 VDjUcUMeFUByMrLgXoAoe5Fg6REoK7S9uCWhb+t05D0wqFpDgy4dg15crjlJmeTA4LGot
+	 HSUHdhkYUOXKgjeAl3wR6XZuwBpzCMShHRy8DC2QcO0lDKEhowu2E9HZR83b/cMCRCGfa
+	 z7mMffwl3vrSGthbj1QT9GbeBhNzSFrZvdtxEcoCFMINX7wihJ5iQB/GUUFnK9/9RPA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122015;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=h4XA391/L5Xyk9+SxTWIdbmGbnoXotNNaZx9d3Gc11o=;
+	b=dXBxQjSZVU+U6EXx0zpm8QgL0AlIlfWwrpIOQS0qAU5JsrrTsLx3PByw6cvsm/0u6Mz+
+	 +V6Fy4dFCPow+kvgscKqAyxW/ZgIZHh98/LAw1wKLGrs0tFUbUp/KhfoefzOYdMDIs7bA
+	 bqRjMhbVFMMyFNnhLyxveMds/Y1YvnL76Js2vcRyIYTj5Nsw7i9HkyHlfkSG6OEDK9tUk
+	 eW0k6sDtzj7n1IPqZtpPqyqoF+g/Hi3XNCchv1QcYBiQC3HnkP15+BykJbq2vwUj+aqzM
+	 yea2YTsanvBd4IohlwqcG8B7bhn37vzYEwKIqSYOw9WIO2nTCmUlggIfisVQdUehL3w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZJTo/hQm";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7EE606A31A;
+	Tue,  1 Dec 2026 10:46:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJTo/hQm
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796122015;
+	b=3AST4QlEbmJErWiGRRP/JNgz9TYVu3HrKvW+/Rgev5K+Y34ReMzhHK7NgfifPXDmCl3Z
+	 nulfflbCXR2fT7tcccQEASKESk76J7bIXOo5yE6VAYXKIcknIZJk4h1Nom2G3xDL/HwyQ
+	 LynziRL/ScnPpW+cnTRcbIWT6LZ2YVW4dKzP4PAVjBu4VQn74R6nTOGMdIsJf/ic7P3L7
+	 hBNwKuIXnSLmZO+czDAR/KMUxURlAjnseTGxMxWm2rbXlBnw6We+LPCHsvtgvVxSvHq0b
+	 fPbCCBP3I/5O907U9E6UW/WEpTPHskUwXUh4Ne1HVKWhAfxVioN6qKI/2MLgviZ8I0g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796122015;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=h4XA391/L5Xyk9+SxTWIdbmGbnoXotNNaZx9d3Gc11o=;
+	b=SZxPkF4y7wBCwDKqVF525X37oECZdsIlKdoyqatStRg7zZ4KYATjyqGIVWcrsUSQOCXG
+	 cjYturWGBKB1Ned7OQotywZc6htkOHho766JF7jYqCXTXpvK5jnw2R5GM0/4UuChMp6JC
+	 TUeepMS3/fzOHzVqi70lU/LPHt+5SyhQck7tK1Dt95pa5FcBrHYEgbe6r/L8zNZ//8n9O
+	 v37PgYzQQCWWJAIXh3c0/SKyR0+nSKJihDTnOB9hpq6OC+taW4PzoBpgehjReUWOERUbT
+	 fZep52porayQIqOTrmvJGtxdmW2oOuGlTTLJIqvSR17DPm5LIewqk0Lt+Vg5bZ6aqbQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D345606A320
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 10:39:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D345606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JrWVuY/i
-Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-98301b325c4so3394192241.1
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 02:39:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796121559; x=1796726359; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+fRLOtQ3wLXM1V7tk87ukC3IT60C7xfeRSOGJSivk7E=;
-        b=JrWVuY/ilXFFC8lwKOtRp4zaK0DGolQITclPUrGUiXU760QW/oObhPYuNuJhW+rMYI
-         vA/mrQ27zHamL/ysM8IQwqShV9xiQ2MIZbdJ9wY+RJMSlj394+Ec5g/0gO982J6sYL9P
-         G0I4yUU+gtorP/a9dghokRhp303BaPfEe+OwhnzI3TrAN8q24Yctm5ck/L6AkaIKOsoF
-         JRpE3pVncVLYhgvYp2SEmahd0/r+tyZ57kQ5ByzgAUnwYDAuhmykMZg2dPRQbY1fI+0M
-         A2eOVO7uz7Mr3Z1YKkZFAs1RcexF+mMoKUFv1SBAloVi9M4dUz1zcKx9CTcXXQQNCJQZ
-         Q+Yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796121559; x=1796726359;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+fRLOtQ3wLXM1V7tk87ukC3IT60C7xfeRSOGJSivk7E=;
-        b=pl4BMRlYxmRkuMHktfdka5NlZQATpVZIukgq69EJ8cLdo/kew406cWecW9pOfuP+Qw
-         xhv7GuB39tS+S81soMlEn3dbxGHreYNclll9OHIHjed0e4VXyJbdI3IKNEwSJ27UESch
-         f/t1YETrbEXYkJ9dcQiYTEkXS1DNxwl52rQW/Y1ltZ+ZwG9PoSPPYWki/qK3rMTQe9Bl
-         mnqW7nn7nYRbOfDctGGIoCHAT7X7E01w860SI8uNwdG1LcUi2hJaFnHuvUJ1AyDwoiZy
-         WtgEICypVPinLBg6Fd+LOKe34tTVOJErI3a+9uav/x1rqHUUYnvfcTcstmm2s4LB4FS2
-         xW2w==
-X-Forwarded-Encrypted: i=1; AL+hErF0xCsIJP+04XkhTGDyeShuW6gHeCdftcOvX0YtsEJWg1yrprTaOdpnyYRMk0fyhxgxoKAKfr8013Wm@vger.kernel.org
-X-Gm-Message-State: APuU4Z+759NA8tvAwHOpB7M23RTIs00glkCfij1fqTIIBwpUodxLZk6s
-	N+ucbt99BN3TUbMFp3tCRNUPzKeV0SUrc4EPXjFnFpMTgv0RuQXNXxsX
-X-Gm-Gg: AZFdTZezBBuJHVZNkRGpvMDSiDhcR/rF5/BQXqsvRj0ntSNXEOshbju1MReKwfCsqDW
-	EmaxRSAk8+g3rexYgJt3n+AftTYoz2v47UAYxETsnCJxAcQStmx+EcaO1OkyHJCwTbvIbsxxUG6
-	iRKm7WhsFfJm3jUa5wE36GCyobrWWlUi24+jz18LFyURiEWOMEAyuivNI4dmYStn0H2JzRk+/jK
-	cr65xzLee4Zr6LfEug4Oh3odaviR3hIJb6VGMzToJLdxbGCAm17MNIMENNrIhT7bD0169A/3i1S
-	nuKauXUy6LWUCDg6CAn6bXvYZw6QMUqllZz2ovQRgESxp5kM9AOIrAThrHuL9RKP1hSootT1suV
-	HI0pgtm3s9+QJYrqPViajYDtQdJyMl9eun+g2H2jIxEB/Qlqyd1zrE/t+qlK7DF7XUN3PzB0vT6
-	hji0hHCZAifreh3r1LM6dHRKEGcSa/44f7PxG5s8E6mcDxCiHgOI9XBUk6/BW2xshzSCRtAdHJF
-	sOdlLJ44VKNOHY/zfVNEtwi2WJL2rr1lNoIw5mJLaPFAAYtsv46podxirN8l1rsvpii1G32jhtv
-	Rn7dF4b7NJtupFd085Q08GpJSA4ipXX0j4tFUh+2D2qnIU4Fc2feo8Ge93AWhUXnftGCXVdO/z5
-	Py0k9P4FvMLGytFUOK+Rf0+1n0Y6Mrw0kvuSwWbQmP2YFohUcYqfLBOpUy6bc4KN1+sZgtA==
-X-Received: by 2002:a05:6102:3f13:b0:7c8:18a2:f769 with SMTP id ada2fe7eead31-7d71e3723aamr22652171137.0.1796121559152;
-        Tue, 01 Dec 2026 02:39:19 -0800 (PST)
-Received: from localhost.localdomain ([2804:1b2:aa42:d9ac:e1d2:86ee:e41b:f19e])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6df8a28dsm37815863241.4.2026.12.01.02.39.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 02:39:18 -0800 (PST)
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: Andre Przywara <andre.przywara@arm.com>
-Cc: linux-serial@vger.kernel.org,
-	gregkh@linuxfoundation.org,
-	jirislaby@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-sunxi@lists.linux.dev,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	ilpo.jarvinen@linux.intel.com,
-	Enzo Adriano <enzo.adriano.code@gmail.com>
-Subject: Re: [PATCH v2 3/4] dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733
-Date: Tue,  1 Dec 2026 07:38:54 -0300
-Message-ID: <20261201103854.14229-1-vinicius.eduardo.pedrosa@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <e4b340e0-b5ff-4612-9677-eac1e24a494e@arm.com>
-References: <cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com> <09f3a181436e6f19317224e583c2fdaa787797d7.1792439398.git.vinicius.eduardo.pedrosa@gmail.com> <414bbb7a-1018-41ac-a580-cd41708c6a78@arm.com> <20261021175822.318717-1-vinicius.eduardo.pedrosa@gmail.com> <e4b340e0-b5ff-4612-9677-eac1e24a494e@arm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id A41501F000C1;
+	Tue,  1 Dec 2026 10:46:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796122015;
+	bh=h4XA391/L5Xyk9+SxTWIdbmGbnoXotNNaZx9d3Gc11o=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ZJTo/hQmjiasY3BHev77FQs0GcZA2EizEO9wIt1zQfTfv0kqdHWAyKYl69O1cAtv+
+	 AnEwmOer0HKgoOmxLMTcrhId6f8TWq1zn8WYCxWdU6i5Z2QwxFb5yf2AAMDcAgLqMb
+	 VF2qc0sWIQ8PVzFGX28jUSCA6uq5Q603Bu60nOrKkiMhTE2doa3K1KU62FXHhmmYHA
+	 IzGjFjHsfqOujSVWXGGGeyj7xkGHwGizV15YjsF9H/XUr8g/C7/Hx7kaaHc5tuLA/+
+	 LzCUbjFNTZYdJ4QIu4NJtLWGRu5ZXRUQ67OS42YvIxHNBbdMWl4eaU98QMsX6g27AY
+	 sQxFcBqB2uAfQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 035E44ED2B;
+	Tue,  1 Dec 2026 10:46:54 +0000 (UTC)
+From: Long Zhao via B4 Relay <devnull+longzhao.ambarella.com@kernel.org>
+Subject: [PATCH 0/3] i2c: add Ambarella IDC master for CV75
+Date: Tue, 01 Dec 2026 18:46:37 +0800
+Message-Id: <20261201-cv75-i2c-v1-0-729176f61836@ambarella.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -112,44 +83,72 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAI2lDmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQyMT3eQyc1PdTKNk3UTDJKNk4xSTVNM0MyWg8oKi1LTMCrBR0bG1tQD
+ W+b/+WgAAAA==
+X-Change-ID: 20261124-cv75-i2c-a1b2c3d4e5f6
+To: Andi Shyti <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org
+Cc: Long Zhao <zl020895@163.com>, linux-kernel@vger.kernel.org, 
+ Long Zhao <longzhao@ambarella.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796122012; l=1579;
+ i=longzhao@ambarella.com; s=20260730; h=from:subject:message-id;
+ bh=sjkc4BEIIpL0AWZ9Lr6A6XnEzRqNV5V1Aj8r41Njoa4=;
+ b=/mg8+FgDBf/KsMYX5jcP9oxvEG1Cvw+xdVFjnXEBVZNk73HReBmUkpsepQfCi7UhH47ELdsnz
+ cforfSfw/PFADl7cCf1afPo+Xl2AMSmu34BzgKsFxXbz1AMaj6NFCRJ
+X-Developer-Key: i=longzhao@ambarella.com; a=ed25519;
+ pk=/xGhPTOX0/eYsyTWzyjjgAIW1Z/YD+IlnOnvcdRozow=
+X-Endpoint-Received: by B4 Relay for longzhao@ambarella.com/20260730 with
+ auth_id=903
+X-Original-From: Long Zhao <longzhao@ambarella.com>
+Reply-To: longzhao@ambarella.com
 
-Hi Andre,
+Add the Ambarella I2C master binding and driver used on the CV75.
+The driver supports standard, fast and fast-plus modes, 7-bit and
+10-bit addressing, and repeated start.
 
-On Mon, 30 Nov 2026, Andre Przywara wrote:
+Please take this series through the I2C tree. The CV75 SoC and DT
+are already in linux-next; this series is the I2C binding and
+driver only.
 
-> Thanks for that, looks simple enough. Now I'd just be interested what's
-> your use case here? Are you driving something through the serial port
-> that needs some runtime adjustment? Because normally I'd expect the
-> serial setup to be done first, while no transfers occur, and then never
-> change later again?
+The SoC support, including ARCH_AMBARELLA and the RCT clock ID
+header used by the binding example, is in the arm-soc immutable
+branch:
 
-My use case is the serial login console on the Cubie A7Z during mainline
-bring-up. I wasn't trying to support an application that keeps changing
-the serial settings.
+https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git/log/?h=ambarella/common
 
-I found the problem on a normal boot. The console stopped handling
-interrupts after the first userspace termios change, before I got a
-login prompt. That was the false DLF detection: 0xc0 is UART_485_CTL on
-the A733 and its readback was taken as a DLF. It replaced the BUSY-safe
-divisor hook, and the IER restore ended up writing DLH.
+Tested on the CV75 EVK via the local cv75-mix branch: the board
+boots with CONFIG_I2C_AMBARELLA=y and the four I2C controllers
+probe.
 
-The clock gating is a separate issue. The A733 DT provides only the UART
-bus clock, and set_termios gates it around clk_set_rate, which can cut a
-character if TX is still active. With the CLOCAL test, five runs were
-corrupted without SKIP_SET_RATE and five were clean with it. The test
-forces termios changes during TX on purpose, and I haven't measured the
-corruption on a normal boot.
+To: Andi Shyti <andi.shyti@kernel.org>
+To: linux-i2c@vger.kernel.org
+Cc: Long Zhao <zl020895@163.com>
+Cc: linux-kernel@vger.kernel.org
 
-> Just want to assess the urgency of those fixes.
+Signed-off-by: Long Zhao <longzhao@ambarella.com>
+---
+Long Zhao (3):
+      dt-bindings: i2c: add Ambarella IDC controller
+      i2c: ambarella: add IDC master for CV75
+      MAINTAINERS: add Ambarella I2C controller
 
-Only the stall hit me in normal use, and it broke the login console.
-The corruption I only have under stress.
+ .../bindings/i2c/ambarella,cv75-i2c.yaml           |  63 +++
+ MAINTAINERS                                        |   7 +
+ drivers/i2c/busses/Kconfig                         |  11 +
+ drivers/i2c/busses/Makefile                        |   1 +
+ drivers/i2c/busses/i2c-ambarella.c                 | 469 +++++++++++++++++++++
+ 5 files changed, 551 insertions(+)
+---
+base-commit: 34cf6dafc47441dfb6b356a095b89c3585a93714
+change-id: 20261124-cv75-i2c-a1b2c3d4e5f6
 
-I agree the A733 binding shouldn't wait for the driver fixes. I'll
-retest the remaining patches on the current tty-next, with James's
-divisor fix applied, before posting the next revision.
+Best regards,
+--  
+Long Zhao <longzhao@ambarella.com>
 
-Thanks for reviewing the binding.
 
-Vinicius
