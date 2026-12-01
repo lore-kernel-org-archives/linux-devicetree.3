@@ -1,91 +1,161 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796106919;
-	b=Zxvc4VlZJSrwg8Qp9eDWwguQgp0oMf816iUDY8GUypjCx3Qe4d3SpTWov2BcJJp/AzH/
-	 61OfrmfWWFcdVfXyjHjCowPwJccASQrhyCj9zDpjrJQhY/q5tf3vWX4SeTVMu8truj7ZN
-	 K2DrfEAdjaN20FKIeC0pXGHpZOJqnTbeeohHnUsffAK93Kz7gfoUWnzHZ8S79AH7W7NPY
-	 E8/6NFgxrbpjx3221owQ2Tcj6EPwT9DurdmVjXgrxn1ydx9LBe4UI+lJ0hmjjF5KTsq/z
-	 nGPWNu6IF+M2u52D4b7ZPCw6q8R4wIuAX2Y35sBPI4Kg14sql8iLXmVTIlbxlJG/AQA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796106919;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hJi9Sb5oH82OEUjh6gwTdFfjgZSCD9AtxPlp6Q3QneM=;
-	b=zTOj9kLsPYdYIMissELVj0q3AEwROMB743oias+1FDANRdeCDsC2TpMWEEBnk6WWTMI2
-	 Pr3SkmgO1wnnUAM0BicsFVTG92IZBjRmaKmxCB7ZUqtSAOBNZWaqSoKu8W5pzXVTj2umY
-	 NmH7tG9ZcjGqIWmvY73gz5Zb55D21PYDvYjEwvikgnVQJqaTo6Fw172Z3mAyCsABhHK3k
-	 kH693LcfdIhrhHqcB4BRzcQeppmdvroa3F7UYCDas3Q8wOTy3RpQM7RtMbtLaIsnocGx1
-	 yDKfq1yUEE4kqMsfFYMVgrOUtKSiUIpCLhbEr7hLqzcexxPxTZgo/O4fmAVWEwP3WAg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H0WTznD9;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.143
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796107016;
+	b=OzMIn8zNYuKIjtsz5u+/UiW7C2MVim4GPShm3El1umgeM6g+oWP5sAu4kFGPJj21xLB+
+	 Csm4vsn204MrFVm7FRw12gC7XpKwOrWJrWG8MHHSe1FAaVmvC7Kui+L7DRbWEOMtH1rJb
+	 maj+nQEM2p0PpOND2DtrXrf9KOuzOJjJMSmyGSuYaqh1AxV6PvEckHwfU+tjgXn09Ux8X
+	 f9qMTnz/XSMQp8kxktwAROPTThAiYD2jF6+0sVqUEQsHSZ1wWk28AaMwvtrCK4q34rn3o
+	 y+3Bxz4K01Cknv+AUu9kkQs6M/XL7df1BGY3jngUo5bvsuoeTOXsapIwfP+5NIbhDgQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107016;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pHN0LaMB9NHjj2Hs3vEdfCL0WEQK8Tso8o9/lbLtsUw=;
+	b=wnGkYrP+IgwQi+jC7EPQeAxCJByj9kBPo7ynCYB3p4n9FazPHGOunE0caQ7sRTzJ0FCU
+	 jE04hl3ZAm921ih3SXI3NyW3W594daV8y9u+UrBWrDD8xk1W5wP7cU19INOBrp016TY+S
+	 BcOyGZSmHtohfxUj6+3zX0cJbGK2fd3bibNviFSLgs21d8CoiMzj8X0b2Eu9rGu6sTYwv
+	 Wl4M6ZTwnTqinRquDl/G1Kb3S+yawYw9bfAX4EHR7PwX9gFfRwxCeRK8pd9FHvCwdIKrk
+	 LpWU9BsHyG+VCzB8d1QRTfJpKkfdYPUQLYAjQaAvw9j0+4301Mk7ViEB+euiP+pUi9Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=aspeedtech.com;
+	spf=pass smtp.mailfrom=aspeedtech.com;
+	dkim=pass header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=WNbF+Zqh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.143
+Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023143.outbound.protection.outlook.com [40.107.44.143])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673A8606A320;
-	Tue,  1 Dec 2026 06:35:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 673A8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF56606A320;
+	Tue,  1 Dec 2026 06:36:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BF56606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H0WTznD9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796106919; x=1827642919;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=hJi9Sb5oH82OEUjh6gwTdFfjgZSCD9AtxPlp6Q3QneM=;
-  b=H0WTznD9uEJWjaTa7TDeN7VDHv6l12/HxGHiyD9deBIGw5fra0Ai6jTy
-   IyTrzP8KKaY2GJilGVewJ8i9uosyTHh9jnaWTFCXr7I2qDg5j9hdEILkC
-   +NYr724zaBEeX0osKmy82JkdtH3PvuG7cv1DhlQPIAPuf8079gKoeMfES
-   NftYwpB0wyxBvVo1XejlfLZ23G902dsiK14h+oITbra8LfXSQ28dX+UHg
-   W8YJnQcmvber79bBldgwrAAt2xNOt1+BB8jJv54zGPB1Z/8VuLEa+2Z5+
-   RINmwftid92ImMNkhfaTcKzTio+9mjOEP9tbi85GUXUwnodlExAUaYnJe
-   Q==;
-X-CSE-ConnectionGUID: Sj0ooNR3RQOaoWixTSinoQ==
-X-CSE-MsgGUID: i8yHRSAoTOuapMgCtfYQ4A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4820935"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4820935"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:35:18 -0800
-X-CSE-ConnectionGUID: NmFI3Q1bSoOfRuN+9kCadQ==
-X-CSE-MsgGUID: zAFnsaZ4QZaGVC3QR3cHvA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13449089"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa008.fm.intel.com with ESMTP; 30 Nov 2026 22:35:12 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYHSH-00000001cHd-0TUh;
-	Tue, 01 Dec 2026 06:35:09 +0000
-Date: Tue, 1 Dec 2026 14:35:06 +0800
-From: kernel test robot <lkp@intel.com>
-To: Andreas Kemnade <andreas@kemnade.info>, Lee Jones <lee@kernel.org>,
-	Daniel Thompson <danielt@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Russell King <linux@armlinux.org.uk>
-Cc: oe-kbuild-all@lists.linux.dev, dri-devel@lists.freedesktop.org,
-	linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	Andreas Kemnade <andreas@kemnade.info>
-Subject: Re: [PATCH 2/4] video: backlight: Add Awinic AW99703
-Message-ID: <20261201142448.WLRU9hnS-lkp@intel.com>
-References: <20261130-bl-aw99703-upstr-v1-2-986a15505ad7@kemnade.info>
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=WNbF+Zqh
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=v/LZVC9pDY40N9IWkbGys3p9A0z3HHa1sBetJPC1Q/353MYAhNjtbGSFlskub6jd487W5hN1lbU456yg0ElgO+kPFafgdH6c1JmKLTSO4xPPET4AJS9sCMG/8OBh2lTvQYrpqknm0f0xEt4PT+BFMq7PGZjYNPFL5R8hMIDE5WohHK1+ffU5G+EOED7MVtL6EirKtV5xTeEIMrvMiUpX9avmX4HC2pN5F5CyFMCjdaJA5eRClvmsXlimNDl+ZELbjGwdnFWEjxeqDE8JAfo8UqpNJvKqn+Mm5H1VbC69CWD/tSHv4OgvCwmMXoeTCGvQ9Wy8b2nxOudk9F15oCRBNg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pHN0LaMB9NHjj2Hs3vEdfCL0WEQK8Tso8o9/lbLtsUw=;
+ b=SQePAfgnFX3suTDUSrfVsV42JM0tv9GCnkdWzMlhrUAYy2oemFnQlRKHL3DXttTwionm/0FmMqgS4h664zQgtX4EAxIF5m0H0kbaxSsYHgFAhE/CUc4T6Gtr/yrHYbhNU2cr0HHx3nmkD8HO4huoftIa7HjhUurlCd6CcPIWgMiBVNTcZrCuoy+R0ri5BiDadE+41iHstJf7f5G/d971GTW+w0/+neBZTTYfSjU4/it5GGcVRk7vRI44ceNkwuCTEv4qxxHZqnSI37lkhaSBPo82uFeDhWIaD/kS0twl3ze3VsUXYynjCxxPDw+xUNYTxOibbPuD6j9vDl8fRBrjuQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
+ header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pHN0LaMB9NHjj2Hs3vEdfCL0WEQK8Tso8o9/lbLtsUw=;
+ b=WNbF+ZqhyWiiYTOZw35aif7XFOev7SUfJSywtP4qF3J2wXZMmUFvNJgCM+T9lkLXyCQw5E+6ArmvbkRoIaoPQfqQOeqT7IFOF36bOZhb9dO0wCqV3DOo3AIMg/JNNz4/IOT0XNQpeSZa9ybcEYdaV4o0iqYHFKrj4U6gDHIDXdGJ72rToAGlmyK8FnkajpjepX6i4Ia4MlJATte6vMWoB64TLM0SgPqHcEmTuFZhj7YLqIWjR6RGDxLvVVTdPDdekUWbLN/AC30CB18QVN/uQs8XyoKCkjLBmCFwYXYdYjcn3dBM4WJTlEaLSWTnwz0wxja5wQP9HIENzcsR6GJDDA==
+Received: from TYZPR06MB7920.apcprd06.prod.outlook.com (2603:1096:405:24::8)
+ by OSNPR06MB8785.apcprd06.prod.outlook.com with HTTP via P2P; Tue, 1 Dec 2026
+ 06:36:51 +0000
+Received: from TYZPR06MB7920.apcprd06.prod.outlook.com
+ ([fe80::f787:b04e:6ef9:c0d9]) by TYZPR06MB7920.apcprd06.prod.outlook.com
+ ([fe80::f787:b04e:6ef9:c0d9%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 06:36:51 +0000
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+To: Borislav Petkov <bp@alien8.de>
+CC: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Tony Luck <tony.luck@intel.com>, Billy Tsai <billy_tsai@aspeedtech.com>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-aspeed@lists.ozlabs.org"
+	<linux-aspeed@lists.ozlabs.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-edac@vger.kernel.org"
+	<linux-edac@vger.kernel.org>
+Subject: RE: [PATCH v7 01/10] EDAC/aspeed: Stop keeping driver state in global
+ variables
+Thread-Topic: [PATCH v7 01/10] EDAC/aspeed: Stop keeping driver state in
+ global variables
+Thread-Index: AQHdgJvniNIn/KjT+U6tMC+R6/R8prdHePUAgABBw/A=
+Date: Tue, 1 Dec 2026 06:36:51 +0000
+Message-ID:
+ <TYZPR06MB792052F5078AC472ED08F9FEF24D2@TYZPR06MB7920.apcprd06.prod.outlook.com>
+References: <20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com>
+ <20261130-edac-v7-1-3aaf6d243f07@aspeedtech.com>
+ <20261201023846.GAaw4zNheOnmaP9Y4T@fat_crate.local>
+In-Reply-To: <20261201023846.GAaw4zNheOnmaP9Y4T@fat_crate.local>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=aspeedtech.com;
+x-ms-traffictypediagnostic: TYZPR06MB7920:EE_|OSNPR06MB8785:EE_
+x-ms-publictraffictype: Email
+client-request-id: 2ba9923b-b15d-407a-9a66-aeedd053589e
+request-id: 02387db5-b301-4479-c1b9-08df4f757b91
+x-ms-office365-filtering-correlation-id: 02387db5-b301-4479-c1b9-08df4f757b91
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|4143699003|22082099003|18002099003|56012099006|10067099003|261026121527099003|261021121427099003|261026140227099003|261028144727099003|261022105027099003|261009223027099003|261102123227099003|38070700021;
+x-microsoft-antispam-message-info:
+ N+T97ajm0r0rfFmcuqK0qKCtcVs1aheiDYabtvaZcVVC2Y9xkFw2N36MHdrrPWJ9tVzyX4Sz+vom4ZNE0qrTL/+LVwKvDbEh+GO+z29R8lFEx9QQNBsuJwQKB0QOvkwgI/E7QuyiLKX+5os0dxeqYkfCIp5/nLP9yRwClCBxgnrrFQZabhY8sra7NGaG7WRth9j5hmJbpdwmWqjqNYcb9IUNxcffaOcoxzBsTesUX9ryUjSYW/ElbpHi4apfTRJOk3n29ZWM0Wvhj+YK3wIivM72LgbvV1G0GpFgy4Ix5Q6qzg8W1LEt+3n+ak1mZT794Za0Znr8XNEp6+k5HDtOb0uvPWSUTuxlu7vtbTuSSIrBoQo8CWf4ULAQSPD7oGi4dCJ04Jn47ATEf6jGGjs+94dQxCATurW32EOaKhuG4ikz3DKCJrd0vS44CaI7LyJgL04yNGDynkd4+efsedzZV9TgmUF5OnzT6nLvBqHLwylBPslDPCuFWYTEJ+I5NGMmfI1f2ki232M138sxaoVj1QSqE902fe0Cmb6YfHedvXITmayhECdmmi6HO77B8m7/lDHrM68M94gVOoiVI6sGq21eVscKtVX6SMjeQVvTMgjp5Z5ffGI1cgCmKxgF3kiEOlHl+5uFtf9NKuzPKRoLELctjFoDMTHEZF+OjOn47o4=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-tw;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(4143699003)(22082099003)(18002099003)(56012099006)(10067099003)(261026121527099003)(261021121427099003)(261026140227099003)(261028144727099003)(261022105027099003)(261009223027099003)(261102123227099003)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?NGpNakpDaHpBZ0NmSVFUelRMdFJRd05GNG9EV3FPSkM5d2RYYlRyQndmcHpk?=
+ =?utf-8?B?Q2dNaHRZY2c2eVBZdllZdEpkRkhVYVUzNlpVNks3S3dKMHVqRGhDMWh3WGtK?=
+ =?utf-8?B?a2p2Q2o4NDFiUnA3MDdZRXBJM2ZRNGMvbWpXZmlKMlpHYkx3bkJRZDF4bXRD?=
+ =?utf-8?B?V0dqM0hQaWZXRFZxY3BoS1RvUXVQdE5Zbkl0cyt5YWxrY05sNVdUVzZ2L2l4?=
+ =?utf-8?B?RkZBQWNJZFAvZGV4K1JqN1FFWEtjaThEVFh0S0hlM1N0RVhQOHkxZVB5Nzlj?=
+ =?utf-8?B?ak5xam1NT291Uk9aVTNmQ3RUaUZpT0R0N2g3VzRPU3llVmVQM3duRXJxUkpT?=
+ =?utf-8?B?NVQ5NENTWHZBMXc1ZGVENTVvVkV4a3VPMTIyMkN6SEVFelZmYkY4bjU5Y1Vs?=
+ =?utf-8?B?NndrN3hHZDJKemJ1M2xrTGdJZ2NNaU52NjZ5d3ViSEtPWHVHTjNES2JGb3RZ?=
+ =?utf-8?B?VXhFdjNCNmYzLzE2Vk0wL2xHWUUxbHk3bkRRdlhZYXNla3hjM0d1M3ZwVmxt?=
+ =?utf-8?B?cG1zVGEzWHJLSjVxMnlubkNRb3pNRmFPNk5OdG1EcHFGeHA0SnE2Z3dmc21k?=
+ =?utf-8?B?YlV2RlVodDVNajU3Z1RURWtDcjh1dGllTUJXMnc1cmZQSVd6NG5iOXpMTjVB?=
+ =?utf-8?B?M1hiU2RYOW01d1BiVitPNnh6dlZlMEVoeStvditVY2tSUTJCTmxITEtXMHhH?=
+ =?utf-8?B?N2k5N1BJL082VzM0cHliNkRielN6STB3TERsR0JlbndnK1NPRFlJUE5GcWlv?=
+ =?utf-8?B?V3d1ajhMUVZ4WEx2bFplLytDL0ZvM21VSnV6ZG9ZQk1KUGFUTTlzUjFidElQ?=
+ =?utf-8?B?TUR6bEZ1YW5nTVRPOU8rRkVaSjRyT1pZbFRablNJaUVQZXJ5OUYzdkJHWHla?=
+ =?utf-8?B?WG9veW94V1VEd0xrSGwzcjJ3ZDZVWEg5SUFUS3Vhb25kUUJZM1h2QnlnNW5B?=
+ =?utf-8?B?STNpTXQ5MFVvQmpJRjJ1VVB3WUxBQVRpQ2FFUFZFQW51L0lxVWFmcVErNTRG?=
+ =?utf-8?B?YjdlV2l6aFhUbUpkdDJPdnpiMFE5cWlkbGVXTm9IbDc2VmhLVk1JMmJmYW1t?=
+ =?utf-8?B?V0NaM2lwZ0o0cWN5T3Z3WE9tY29udlFETjVnNEd3U2xMQ0FKTnhJR1VSaUlq?=
+ =?utf-8?B?OFpnQU52aXE1d3VsNXFkQTZsUUp2V2RzQkZmMUNpSzZoSFppRUE5Rjkzam9o?=
+ =?utf-8?B?djVXS25FVWV6YUwxUVk4clAzN1MwM0pFOXgvTktYSW1hQ2JxSlk0Q2J3QkJl?=
+ =?utf-8?B?ZzJDYmFWU2pUSEZUVXd0R1RWWVVva0djRXRnbmtrOXBtaWRUUWpuNElPSmd4?=
+ =?utf-8?B?elg4UzhSc2lmQTlwbTJRbmNpazhQRDFSK0pZb0ZoTy9vL3RjLzFlKzNpNlRX?=
+ =?utf-8?B?cWRMOTFjemh5ekw3RzYyZjhnV0Z1S0p1c0xObmt0ZFlneGYvM3VKWm4wbzhm?=
+ =?utf-8?B?Yi95bWlqbG5mMVdscmtmdmVqTXVsRkE1OWE1VGtFUDZSbHAvS2xZVWt2K25x?=
+ =?utf-8?B?VmlXL0Z4V3JsN1lxcXIreHdNRXlYLzBnUmJpSGVOMU5Md1hGMWU0TG1vVHFy?=
+ =?utf-8?B?Nmp2bjNDcXhEUVhubUI3SERhQmh1SjMwamlnbGx2VnlYVC9oMURHYldaWEo2?=
+ =?utf-8?B?MytQRUpPZ0dWLzBzQW5xVXhXeTNWc2dUSlN6b1ovSkVGVXoxZ0I5L3Z4Q3dw?=
+ =?utf-8?B?d0hHenlJMVVUN1BScy9CSUwyRU5GMkp6R2hueXNUQ3VtOHdEVk96K0loZjRB?=
+ =?utf-8?B?NHBYYkdYYU9uK3JwYVkrWm5aSWR0cnNBOGo5STdDcDRuMEZMaUwzUU0zWlhU?=
+ =?utf-8?B?YmRmdGFqZUJiY1ZaMHZsMkJvTTM0Tk9pNkJNSStMT2Y3clpua3Nacll1TXhM?=
+ =?utf-8?B?alRJZXljMFc1YzJ2OXIybGM0N0N4L0liZGhEdFV3SUs3UVlhYlU3TU5BMHA1?=
+ =?utf-8?B?TU5Ya281SCtoZEgzb1huSzlwR000Vjd3VmZHRmRFalJoV2ZzWUp5TWlRd1Za?=
+ =?utf-8?B?V3JEaGJIZUJFYVMwNHlFSXFtaElsRGorOTJTV0N6bUE3S3plTWlrSlViV2Zt?=
+ =?utf-8?B?N0RJUCtCYlBwZXliYjRicnIrQ0xua0JhWm1sYVJaNkJuZVQ1ekpXOTJqd3Fw?=
+ =?utf-8?B?NE9GZUhqZWZ6N052ZnAwUWM0U1BJS2RPS3dLS2hrUGpwSFR0TGhsWHU2NWxx?=
+ =?utf-8?B?NnE2Zk9HWWpVekVTaiswWUthdHVFVTVjQkl0MFVBMmVSS1g3cGxaMUhtd3RX?=
+ =?utf-8?B?S0tURVE5b0lKUnEzOFZWRWlGcml4MnNsVmN0amFFOTZCMVlxVjhvdStmQkpJ?=
+ =?utf-8?B?b3U0b25qOWFNd1JNemxRcFRyendZUnJFS2NYMnF5NFh1MUFXTXE1dz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,85 +165,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-bl-aw99703-upstr-v1-2-986a15505ad7@kemnade.info>
+X-OriginatorOrg: aspeedtech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYZPR06MB7920.apcprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 02387db5-b301-4479-c1b9-08df4f757b91
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 06:36:51.2599
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: PROHqgckU87hjpaw5+8jBSbItONPjAZXPZFPSNpqYSmJbVmyELFIrXKZvBreLz9ayzTlOYJD7pLCMsyu/utVF2r2escIA6nPBcNYx204tOo=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSNPR06MB8785
 
-Hi Andreas,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Andreas-Kemnade/dt-bindings-leds-backlight-Add-Awinic-AW99703-backlight/20261130-200807
-base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-patch link:    https://lore.kernel.org/r/20261130-bl-aw99703-upstr-v1-2-986a15505ad7%40kemnade.info
-patch subject: [PATCH 2/4] video: backlight: Add Awinic AW99703
-config: sparc-randconfig-1000-20261201 (https://download.01.org/0day-ci/archive/20261201/20261201142448.WLRU9hnS-lkp@intel.com/config)
-compiler: sparc-linux-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201142448.WLRU9hnS-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261201142448.WLRU9hnS-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> drivers/video/backlight/aw99703.c:419:12: warning: 'aw99703_runtime_resume' defined but not used [-Wunused-function]
-    static int aw99703_runtime_resume(struct device *dev)
-               ^~~~~~~~~~~~~~~~~~~~~~
->> drivers/video/backlight/aw99703.c:399:12: warning: 'aw99703_runtime_suspend' defined but not used [-Wunused-function]
-    static int aw99703_runtime_suspend(struct device *dev)
-               ^~~~~~~~~~~~~~~~~~~~~~~
-
-
-vim +/aw99703_runtime_resume +419 drivers/video/backlight/aw99703.c
-
-   398	
- > 399	static int aw99703_runtime_suspend(struct device *dev)
-   400	{
-   401		struct aw99703_data *drvdata = dev_get_drvdata(dev);
-   402		int ret;
-   403	
-   404		aw99703_set_work_mode(drvdata, 0);
-   405	
-   406		ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 0);
-   407		if (ret < 0)
-   408			return ret;
-   409	
-   410		ret = regulator_disable(drvdata->vin);
-   411		if (ret < 0) {
-   412			ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
-   413			return ret;
-   414		}
-   415	
-   416		return 0;
-   417	}
-   418	
- > 419	static int aw99703_runtime_resume(struct device *dev)
-   420	{
-   421		struct aw99703_data *drvdata = dev_get_drvdata(dev);
-   422		int ret;
-   423	
-   424		ret = regulator_enable(drvdata->vin);
-   425		if (ret < 0)
-   426			return ret;
-   427	
-   428		ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
-   429		if (ret < 0) {
-   430			ret = regulator_disable(drvdata->vin);
-   431			return ret;
-   432		}
-   433	
-   434		usleep_range(250, 1000);
-   435	
-   436		aw99703_backlight_init(drvdata);
-   437		aw99703_set_brightness(drvdata, drvdata->brightness);
-   438		return 0;
-   439	}
-   440	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+PiBTdWJqZWN0OiBSZTogW1BBVENIIHY3IDAxLzEwXSBFREFDL2FzcGVlZDogU3RvcCBrZWVwaW5n
+IGRyaXZlciBzdGF0ZSBpbiBnbG9iYWwNCj4gdmFyaWFibGVzDQo+IA0KPiBPbiBNb24sIE5vdiAz
+MCwgMjAyNiBhdCAwMzoyNDoyOFBNICswODAwLCBSeWFuIENoZW4gd3JvdGU6DQo+ID4gVGhlIHJl
+Z2lzdGVyIG1hcCBhbmQgdGhlIGludGVycnVwdCBudW1iZXIgYXJlIGdsb2JhbCB2YXJpYWJsZXMu
+IFRoZQ0KPiA+IGZvbGxvd2luZyBjaGFuZ2VzIG5lZWQgdG8ga2VlcCBtb3JlIHN0YXRlIGZvciB0
+aGUgZGV2aWNlLCBzdWNoIGFzIGENCj4gPiBsb2NrIGFuZCB0aGUgY2hpcCB0eXBlLCBhbmQgYWRk
+aW5nIG1vcmUgZ2xvYmFscyBmb3IgdGhhdCBpcyBub3QgdGhlDQo+ID4gcmlnaHQgd2F5Lg0KPiAN
+Cj4gQ2hhbmdlIHRoYXQgY29tbWl0IHRleHQgdG86DQo+IA0KPiAiRURBQy9hc3BlZWQ6IEFkZCBh
+IGRyaXZlciBwcml2YXRlIHN0cnVjdA0KPiANCj4gQ29sbGVjdCBhbGwgZHJpdmVyLXNwZWNpZmlj
+IHZhcmlhYmxlcyBpbiBhIHByaXZhdGUgZHJpdmVyIHN0cnVjdHVyZSwgbGlrZSBpdCBpcw0KPiB1
+c3VhbGx5IGRvbmUgZm9yIEVEQUMgZHJpdmVycy4iDQoNCldpbGwgdXBkYXRlLg0KDQo+IA0KPiBU
+aGlzIGlzIG11Y2ggY2xlYXJlci4NCj4gDQo+IEFsc28sIHdoYXQgaXMgInN0cnVjdCBhc3BlZWRf
+ZWRhYyIncyBuYW1lIHRlbGxpbmcgbWU/DQo+IA0KPiBZb3VyIHN0cnVjdCBuYW1lcyBzaG91bGQg
+YmUgZGVzY3JpcHRpdmUgYW5kIHNheSB3aGF0IHRoZXkgYXJlLiBGb3IgZXhhbXBsZToNCj4gDQo+
+IHN0cnVjdCBkcml2ZXJfcHJpdiBvciBzby4NCg0KV2lsbCByZW5hbWUgaXQgdG8gc3RydWN0IGRy
+aXZlcl9wcml2Lg0KDQo+IA0KPiBBbmQgdGhlbiBkZWNsYXJhdGlvbnMgbGlrZToNCj4gDQo+IAlz
+dHJ1Y3QgZHJpdmVyX3ByaXYgKnByaXYgPSBtY2ktPnB2dF9pbmZvOw0KPiANCj4gbWFrZSBwZXJm
+ZWN0IHNlbnNlLg0KPiANCj4gU2FtZSB3aXRoOg0KPiANCj4gc3RydWN0IGFzcGVlZF9lZGFjX2No
+aXANCj4gDQo+IHdoaWNoIGFwcGVhcnMgbGF0ZXIuDQo+IA0KPiBUaGlzIGlzIG5vdCBhbiAiRURB
+QyBjaGlwIiBidXQgYW4gYXNwZWVkIG1lbW9yeSBjb250cm9sbGVyIGNoaXAsIEFGQUlDVC4NCj4g
+UmlnaHQ/DQo+IA0KPiBTbyAic3RydWN0IGFzcGVlZF9tYyIgcGVyaGFwcz8NCg0KSSB3aWxsIHJl
+bmFtZSBpdCB0byBzdHJ1Y3QgYXNwZWVkX21jLg0KdGhlIGFzdDI0MDBfZWRhYywgYXN0MjYwMF9l
+ZGFjIGFuZCBhc3QyNzAwX2VkYWMgdGFibGVzIGJlY29tZQ0KYXN0MjQwMF9tYywgYXN0MjYwMF9t
+YyBhbmQgYXN0MjcwMF9tYy4NCg0KSSB3aWxsIGFsc28gZ28gb3ZlciB0aGUgb3RoZXIgbmFtZXMg
+aW4gdGhlIHNlcmllcyBiZWZvcmUgc2VuZGluZyB2OC4NCg0KVGhhbmtzIHlvdXIgcmV2aWV3Lg0K
+Unlhbg0KPiANCj4gTmFtaW5nIGlzIHNvb28gaW1wb3J0YW50Lg0KPiANCj4gQW5kIHNvIG9uLg0K
+PiANCj4gT3RoZXIgdGhhbiB0aGF0LCBJIGNhbm5vdCBzcG90IGFueSBtb3JlIG5hc3RpZXMuDQo+
+IA0KPiBUaHguDQo+IA0KPiAtLQ0KPiBSZWdhcmRzL0dydXNzLA0KPiAgICAgQm9yaXMuDQo+IA0K
+PiBodHRwczovL3Blb3BsZS5rZXJuZWwub3JnL3RnbHgvbm90ZXMtYWJvdXQtbmV0aXF1ZXR0ZQ0K
