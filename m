@@ -1,67 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796152949;
-	b=DiWY96rPGLvZ43RddASZfTZE4ueovqdUXUZaPTkDK00ICwY5b9ONb6dD0QkrUlcITKoh
-	 1O+nQEEkC8IexcWBP2uKg2Llb5aykOngYCTFA7raut/JHYqjY6wqyz9GTv+DQeofZvzV2
-	 vM77nvcLUlqPuexKhinX3oIKR3Fi5VYKfrX7IZPnLK//41Wpm8/6FNX2fHbW2fFo+3M//
-	 c68wYNK6TetHSU0O4+K5plySBDBAJAfYOYjc/ZZWMwz4DzVNz1d0hjDLfEwyurEtTY02b
-	 yQy54gB4NRk7updP6PcCXFlLC70X4QyNyDeoNUjZ4az9wTp1+gt7weAV4lgKtEp98cg==
+	t=1796153073;
+	b=2bkRfjNKOGqA6iGcTxWCDw9C01s6q/Zrk2tKSk18Og45gGMR3+RwoL2/qJlYdbLHzFm9
+	 xuBUW+oAVEgLX1O7yverzI26t8Bw1lcPdHc0Iq8NTPW0TotVZPrKWQ0H3eKbkpDNDKlM9
+	 6pYr4AMp+8gpN/5KDDfrdPpexX6Aenv2H6PrDynMy2/S84OTmB8fJX2i4f43Kkg3FqI5p
+	 szCWusEl4gCSeFELieEpDGr7IGKLRMxcKxB9xPvN6e41Nar4exmdzjMt3B9ENcZfYIChV
+	 aupCDqIobxSPntTWaTTagajBJa1mQtNMitWVILoNsdE6M7rcH6NihPwhpvTqdzJGlNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153073;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QWWsEm+L7k3hpsCtoMRWQ/XY8tcIZ79/uWVc21pHWYk=;
-	b=HEvxj7drMhcn7IFeKO9oTF+MnBFx1Ijlhsi3gJt/pjeGmVMG4/D6gCXZZfR9bCxwBuSl
-	 WGP2wqZESKmGsCyMshRkw6H71mkQEAdtpt/zrOXTRotcgIBemPm4aNCnkuxAwzWUjIYr4
-	 saSpsClcPlVZN1yTb02B0Jl4qR/NuNVcUJyGLaiUSvbArFbMfzHfCw2TjvZl8/O1uqaPP
-	 YN+iI7ND6sLjAIdA6PIULUdaYFXAoaFoZaCAxOZ2RmT259H3cYbelXFeMsV2Jg1zfJmPx
-	 G/oZHhMX5iWZxZnIUOmLisDndctZDfK+dN3MiEB3FrWjFJRbEnmc8w6aCmthFD8IqdQ==
+	bh=oJ+KLyh3jEtoe1J1MrVFlQgurBaqizqyqJ9C1GIXxZI=;
+	b=nS1OFMFdx67yd3Z5NimRl98GsTeEbgsX4WWFriN9Ygf7zYEqK/CJyVp5jSad6Wbn2c0F
+	 TVe7zvv01nMi4B6FgFYYV0uzs3CGKSCM77aPK7hi0qiF5lu5fwnGsF2JMVYFjjZnnXLoh
+	 ysUHjsS7lhBmDldKQCWjSSSTyKPh49Pl7dQE3FmOmL7D4L4Nh6zkqulWHwnugmq+4OvML
+	 xG/ddVGirkjDr3tXgtnxmdIEMdbLDjZJghZO3T6pEpDxa5zQJTVUzICA7GBVzmyDVt2fP
+	 4OAzxE8XH4KSTgDHez6W7Q29Yk0UGmO9zk1FhGvDr1kUzK6zfT0e8wDl+zy02PS1n1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/GqhCnL";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXwjhVWL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D1B606A31A;
-	Tue,  1 Dec 2026 19:22:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA5DE606A31A;
+	Tue,  1 Dec 2026 19:24:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/GqhCnL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8146F1F000C1;
-	Tue,  1 Dec 2026 19:22:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXwjhVWL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 303281F008A0;
+	Tue,  1 Dec 2026 19:24:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152948;
-	bh=QWWsEm+L7k3hpsCtoMRWQ/XY8tcIZ79/uWVc21pHWYk=;
+	s=k20260515; t=1796153073;
+	bh=oJ+KLyh3jEtoe1J1MrVFlQgurBaqizqyqJ9C1GIXxZI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=A/GqhCnLHvm4haA+bQi3r6IJKucE1DPfmN4oe3EP4VtuDOstdgkVvrML7MXcW9l9f
-	 dQXtVjjUwIKC6PjLbaOjlZep+XItdnZmyTHVZgqDtB47AFR9qCqgGN3sQgIi+v6PTm
-	 iZn5ppUe3CLGpFfCVFtOXkZHjZkqdakayjv1+W5Q79CPyjSAAXH7kHEMSMaIe6RYUT
-	 IpboTEVeLfWuILohWv10NptGmfJBgKXvP4yHnWvYDTir7G9qM+CGUjVyy2tRb3Dt29
-	 Px9IzyqGbo7WjTop3LZTsiEIfjt01taWyH44qDUGAc8dXLZ6MKW1zQ+6vykD3TKcnU
-	 VnhTn63g60BUA==
-Date: Tue, 1 Dec 2026 13:22:26 -0600
+	b=SXwjhVWLd+qaPe2XDYoRT9/tPN2lo055JL2GjoDmGhhbXOuCxKQFzoI9a7w4/o/S3
+	 28SZa8hIXpllZ8a/C3etIfK6qPsKNJNU7O3y+Qa3r7D8Jw5xtu6NqSdj38iP//XS7Q
+	 zBACZ8OWMmUs5IATOzQM5BKHWyS6FszuteuOn1VxxVzAboOKMo1AOt7V2A82E6+aOv
+	 7CzAmqc4e2drKsR1lbXKdyS7ap49ImwF5hTXWPtupxFneX02H+F0NBa66Za7a9qlI5
+	 XJO93U2C2LZ0dRksgEywZMGYJBtR252qD1URO5jHsOgnB+vrt0y6eiZMaVmPYFPgtF
+	 92rvndn+FoMJA==
+Date: Tue, 1 Dec 2026 13:24:30 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Vincent Jardin <vjardin@free.fr>
-Cc: Fabio Estevam <festevam@gmail.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Ioana Ciornei <ioana.ciornei@nxp.com>, Frank Li <Frank.Li@nxp.com>,
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+To: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>
+Cc: David Airlie <airlied@gmail.com>,
+	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
+	Abel Vesa <abelvesa@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Shawn Guo <shawnguo@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	imx@lists.linux.dev, Jacky Bai <ping.bai@nxp.com>,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	NXP S32 Linux Team <s32@nxp.com>, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v8 1/6] dt-bindings: pinctrl: add the NXP LX2160A RCW pad
- mux
-Message-ID: <179615294580.2975946.1139966437623174144.robh@kernel.org>
-References: <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-0-d01bc837593e@free.fr>
- <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-1-d01bc837593e@free.fr>
+	Jessica Zhang <jesszhan0024@gmail.com>, devicetree@vger.kernel.org,
+	Simona Vetter <simona@ffwll.ch>, freedreno@lists.freedesktop.org,
+	Sean Paul <sean@poorly.run>, Bjorn Andersson <andersson@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/6] dt-bindings: display/msm: gpu: Document the CX SMMU
+ aperture region
+Message-ID: <179615306949.2983111.9123834762934555522.robh@kernel.org>
+References: <20261118-adreno-scm-fallback-v1-0-e99cdbf3121d@oss.qualcomm.com>
+ <20261118-adreno-scm-fallback-v1-3-e99cdbf3121d@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,31 +75,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-1-d01bc837593e@free.fr>
+In-Reply-To: <20261118-adreno-scm-fallback-v1-3-e99cdbf3121d@oss.qualcomm.com>
 
 
-On Wed, 18 Nov 2026 12:00:15 +0100, Vincent Jardin wrote:
-> The LX2160A muxes its IIC, XSPI, SDHC, UART, IRQ, EVT, EC and USB pads
-> from fields of the RCW: read-only in RCWSR12..14 and RCWSR27 of DCFG,
-> changed at runtime through the override registers of its DCSR view.
+On Wed, 18 Nov 2026 18:38:27 +0530, Puranam V G Tejaswi wrote:
+> The CX SMMU aperture is a register block in the GPU. It holds the
+> location of the GPU SMMU context banks that the CP uses for pagetable
+> switching.
 > 
-> Describe the pad mux as a child of DCFG at its RCWSR12 to RCWSR14 and
-> RCWSR27 windows: the override registers are at the same offsets of the
-> DCSR view of the parent. One group per RCW field, one function per
-> encoding.
+> On some GPUs the block lies outside the existing GPU register regions.
+> Add it as an optional aperture region, so the driver can program it on
+> platforms where the secure world does not.
 > 
-> Each group lists the functions in the order of the lx2160 RM
-> (Reference Manual) and of the driver tables, so a pair the driver
-> would refuse, such as can on iic1, is refused by the schema.
-> 
-> Suggested-by: Vladimir Oltean <vladimir.oltean@nxp.com>
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> Reviewed-by: Vladimir Oltean <vladimir.oltean@nxp.com>
-> Signed-off-by: Vincent Jardin <vjardin@free.fr>
+> Signed-off-by: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>
 > ---
->  .../bindings/pinctrl/fsl,lx2160a-rcw-pinmux.yaml   | 417 +++++++++++++++++++++
->  1 file changed, 417 insertions(+)
+>  Documentation/devicetree/bindings/display/msm/gpu.yaml | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
