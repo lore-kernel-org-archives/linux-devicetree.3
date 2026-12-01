@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.154.183
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.154.164
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796169142;
-	b=RSuHrMFl2CDNK7qfiBGXORA3CMKKq1xc8MBCdh7LBRsaEk/qPewKKSErGjE3eIvN0kXF
-	 JATVLhO/fMFe3IxcR8sosOH+xV17vPXMEsV8fTVYt3VFzeRXTauygJiYElhZcAMawRDUM
-	 J9E5k6jGDHnOxlk17ipnOJGEjnbqCuKhjr1UuIos0cZymSzF3DutN4SL4+iflPZbkuQy+
-	 pfJ5oa5h/f2doU9LZwWVBE6OdaqRYUfsUdpVowxUmoryFujlvUlJ0+A8aKJeczLmUbaRz
-	 g10mCmDKbUKDKO5xgCcz0GZ9RokrCR3OkZl2gIKekPAMtiKzLKmwNlc9lHE2Rj20LBw==
+	b=qb4/Q/yWn1VqTD2x9s+LerQaL5k3cZRPVbYZhjoYpLPuXsHbZysVMxTniSMyBeVtzlcH
+	 b/BkfhAe2Lrbrf38HDqtlxL6GIEwDEaa6e5u4eLX9tCAQ11L5RqUS9pPkNWQvE0QmDkxj
+	 QatW9dmEZST3zpN5lN1OAJDuzrk6YapvYDNvbTqeYpsQ6txAtCM73uBfXr7Q0zfKUA0vN
+	 afXSXiURQMSaq9zfitmAjyBN/O3Hl+tMbvPPQr5Rwkta13Ox1RDadeT+9y8e0N/94ACE+
+	 BKbS5P/yMonYnbfbVzf03UgFeZAgzeBcrW9RiyYmjXKUsip0lgoe6+W8btGluDemdzg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796169142;
 	h=DMARC-Filter:DKIM-Signature:X-Virus-Scanned:Received:DKIM-Signature:
@@ -28,65 +28,65 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MDID:X-PPE-STACK:
 	 X-MDID-O:X-PPE-TRUSTED;
-	bh=+0zgmWqqdpqYajACmWFfmTfFiWhOUtnpYNI8HMVbiVs=;
-	b=zTJj3GoCOimpJGT8uXNyyD21NZdLB8x2Lk01zcaSPxJgJmF9/5waMNdGZkUm1TZpci8y
-	 RIrS7xOFWtnp+9insEXerPz2/2xGhVskkn5I8UOTuaVu1BCKImeS5JQr24jJF1Zj7ejds
-	 J7h7OXnkOTK8A0ksUvn7e0UfOFYZOtCb/zOXCwJ/fmql/AdAQZve+T7Yi5T0OoqE4ROAZ
-	 4XGk0y/udVIajopduEhvkADeu4DGDPjR2GtDk9kjWQ97V2gB6Tzb8lZT7IaQZSX2gfrev
-	 eWlJFldvu6tNE9fzzkYEyDbDs2HxMBQVSF0w9NNWLjCmpMDmvmJhtiO8Qw0LVuoV/gw==
+	bh=vfog7arn56ZXRpON5ErW/Gl2NUqa9bm8s2u+0nILZKo=;
+	b=wjM1hbJwW7Xh3Rd9EcU4IF/ihiezhiotqTNOy2WIK9yKwlWybGTsFYx5n0x9RbgZxwN9
+	 aOxP3GkZrRWSP2A7qyaxzNoCkLmsHZsi9Ri4dJMJ01mAf3GFq2vYAHqzjvHNOuU8zvenM
+	 mzkk++If0U0VQZnh1WTrxcRXQSNtw/BHWIXn2is6DNM1WD2udEyvdu3nChgZOfUjXFksB
+	 tGfD5gSw1cCJmHSGCURO0gs1tKcEbn3qZqidVGlyLA0uBI1AeyRNsd9R20rQwr56HrKfN
+	 2C7QZM3fiNqFp2qei23ZwjkPTN0ZjonAuhdop+SF5womRtvgswn7ItabeXNZbm+QUYQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sitime.com;
 	spf=pass smtp.mailfrom=sitime.com;
-	dkim=pass header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=CiJlcrfD;
-	dkim=pass header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=u7E1Ijgl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.154.183
-Received: from dispatch1-us1.ppe-hosted.com (dispatch1-us1.ppe-hosted.com [67.231.154.183])
+	dkim=pass header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=O6PlsU6D;
+	dkim=pass header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=CVDbrUOc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.154.164
+Received: from dispatch1-us1.ppe-hosted.com (dispatch1-us1.ppe-hosted.com [67.231.154.164])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9162C606BAD9;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0169A606BAE1;
 	Tue,  1 Dec 2026 23:52:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9162C606BAD9
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0169A606BAE1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sitime.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sitime.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=CiJlcrfD;
-	dkim=pass (2048-bit key) header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=u7E1Ijgl
+	dkim=pass (2048-bit key) header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=O6PlsU6D;
+	dkim=pass (2048-bit key) header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=CVDbrUOc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sitime.com;
  h=cc:cc:content-transfer-encoding:content-transfer-encoding:content-type:content-type:date:date:from:from:in-reply-to:in-reply-to:message-id:message-id:mime-version:mime-version:references:references:subject:subject:to:to;
- s=mail; bh=+0zgmWqqdpqYajACmWFfmTfFiWhOUtnpYNI8HMVbiVs=;
- b=CiJlcrfDz5u0kL0tvgGWJP3XUo1sn0jqOFXsXt8gvh9i/zCi9JOKYIxZLkRnMgrUTGRF+C5MIDDMbM0FckrXeeSwxCkVAe3dYomu/zAEstZk9nEi8+WYeYfN30wG/+EUIP2zyuAx3rl7bakqSF8hDkPwh1xEnf7oWnvWSBB9SaChCwS4Fo0/i28lkEbSP/9TMVlm54TCgOh8cx5MckXqe8OBZ61e7GCb2jyBBBHlspkPSbpqWLERTUGmil0TcltrC8GoIFnQAJZ3uFXPSMStg9WuO+4RYG2wJMwXFSQUgFm/4zFLBgE3+H9N9nChRw9NlgvlSxVxHxHcAXxyegRDgQ==
+ s=mail; bh=vfog7arn56ZXRpON5ErW/Gl2NUqa9bm8s2u+0nILZKo=;
+ b=O6PlsU6DQnkmg7YWHvJ9OzPEqxk19VltaoxSmMxa8Im4C/OcW6FKU00BUifWzQW4UbDr/+YjtitOxTrZCIV8fjZsAEDEdlJiC4v7llnChJugAsmZIN6kNpZ1K0WQEH+H1+/iN6KOo54M0XbHf0iT327ftymEaIbtMtTY57EVc5DBcxR/HJYIbNraDWFjp8nwjIROfjinrOcBc9yYu7nL9khPUOVbjApd+wvOPM0sAbrnyv5HzMGA5luaA5KNnwcTX+sNLlLelcqXo7cQ+KXEEXJm6ZdvHue54L5+2M7Tq8bmrRp2RyKx5m96ihWKMit5tsWb848gCMwt8zK1K6A+JA==
 X-Virus-Scanned: Proofpoint Essentials engine
 Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11020129.outbound.protection.outlook.com [52.101.201.129])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id 1FCE5240072;
-	Tue,  1 Dec 2026 23:52:17 +0000 (UTC)
+	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id D426E24006D;
+	Tue,  1 Dec 2026 23:52:18 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qtVjv7R4wv4r5b+sAHlSgf1RD4qp+eBGkY34zuFTyVKnBEJMyfc0NLBaeAGFLqCdHCAVvzyGfUY2jhuBdyLFZFAQEREECmZ4Jo73f/AfgkHntprvY4pMBNQskc407612S7ooswe+xY7syycxzrJEixgyrLdODqDuFpRHoGyP/5xZWIOO9o/68YQ5EET++03Hsx22MZCirDWmo/BDUAFXgjvYnOsjDdX8Yo+PBkr8qazVWkvqHIynBzCFvJ3JhL7903S8Vq85HFjNALaZifapRBUzkB3x1N/RswJFvCPiN0eyNyMcZiSZUgx6o5HCEqelZ0jRUEl3OZTM9QYOdgrnyA==
+ b=Y7RqPk1+L4qJvo4PGHIULEZI+kKJUT8EER3KN1uCCroPdxQRzfkGmFDJozzGMjpbpjRgm3JLevSe8ioYBkX59cZ34FuLBQSIB/hTpmaQrV0KDjuFcHCuiLU29vSjVRqQxHdzOO52kYGMj1NI+47cAGxVX73CVZVpbHSlW/pCH9CptEFYBjte2Us5ZAebReb/dPxa6Nzo9+aSiy9tKzRGVGDRahp+FFm+8GRu3oBDyHsQWqdUQt0DMWcT8VaeQfsP4GDylso4f/k1wu7uzsWPjSRT9YRrBP3jokdPgszq0J6tDKrpP8tXFVMRiM/5b9ULDHEfoezmEbWDZRIlyaAMJw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+0zgmWqqdpqYajACmWFfmTfFiWhOUtnpYNI8HMVbiVs=;
- b=TmKR7Rvrbb6vNCHniePLH4nrIHfZa2syqbHXygRwdwCItYKvDfExt4LC4joioAwVaroyaVRKTMO5ExlXMV58DLiKuKD9Xx4jYzadN11iTDJ5UL78Dl9MyoEiSnJyGaZj5Ya6t/FpC1JHaSBhEejGgpiPTzI8Kwe87mS54m/CxclPGmpftPj4poPg1iik5XZiNAtLTVT7fc7ckT9kUVOCalxe/SsiFUlDCsG4lPpYeJ/r+vPkqs2EP4F6Qqwxl+Ey+NJB/Sg1qP8sgluNB1OFIcLcTfwh3/yBwyI6Hm8aaWVyhgO/xjDHnt7wqSmM3NWPBnoEt0b4/JWcQu1XnJk1QA==
+ bh=vfog7arn56ZXRpON5ErW/Gl2NUqa9bm8s2u+0nILZKo=;
+ b=PCE5nMbbnrxU6nVML24skTQPRPbR6SE3WjePL5OqmfFYKDFzfD4j4r0jh40Bfg4QcDCJlyDamzbEZjCl4HLaqrNVAlfFGj55QI/kew0hVFphM0JKa0Y3RkdVYSJ+Rn42hmoQt+xKoXXWUh741Cx1TC/cNQqGKVvNOXHlHNeCV74WRWBNx5Oszp5dsIlGW9L2UYZUGFl+45UhDeKx2QM0XtBCFg0jmvhE0C7V9zmHlww2YgVKNFQ6XJSfH64EOhbOIba4F30WerDv/enoUR3A9f8TwR5VItuI2mqJeqMmN8yJu0bpi5h9iqnseHf95ZH/t7ZbswiXIZX9TNPYLojksQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=sitime.com; dmarc=pass action=none header.from=sitime.com;
  dkim=pass header.d=sitime.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=Sitime.onmicrosoft.com; s=selector1-Sitime-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+0zgmWqqdpqYajACmWFfmTfFiWhOUtnpYNI8HMVbiVs=;
- b=u7E1Ijgl5B38ZXffcb2zDO8BuM1GtDCGWMSUREeSUDWImQhwRbM6yXaM4SfHSZa4QSeWO4NsPESAoP1/mYVRFcpK5dydBcGlkxtZN0+hq5x+4h7oIm50/tDX0SlfTJVgXzFvBxWpJ5MMXGTlC+uCH5RcLnYvSJm1KtvZZ/vRldpoBsSJSWhuVzrqMj2CdB1GmXWg2BmdafVt4OFGT6iCkfABEIWgnkf1b9vcO1ASgXK7K+ZsYQf1hKMiJdKCwvQHIEr4B7fTU1p3scC0LLj907GCDu2CLpVXCjVwvzmmq9yygbnQqVwvDV8vbSH8ZMd+1aziuZb+jz8O7OLYfmXtew==
+ bh=vfog7arn56ZXRpON5ErW/Gl2NUqa9bm8s2u+0nILZKo=;
+ b=CVDbrUOcdWQTDf4yJURB14nDea9nCKKiw0IBpMBh3U4Jf51W9WzmMXwQpNb9Oj45cObkdODGEdQPK7suINma1T9vola/hLeJGe2rJcKCx/xpujhkshBk2iQEfYEevkjYP3OACtCKiG7k9w/8ovwyCvJyKandGH3hWZ7zrTl5GctIASCb44xAMAQPkJcYarpo8XUgucv8ORu5fC/dQqWm0PiMmHteVuy0D54km/zu6eDKMXhMpGZFA/t//vnrSvjNxBikDQv3IlxxPUfHMQ/FYJZtcyVY3lyIinMzkiovqNTg4lbJiILTZcJZrwD9Y4iyKTQVlW6K+o64vrZFT1Sk9A==
 Received: from LVWPR20MB994915.namprd20.prod.outlook.com
  (2603:10b6:408:3bf::16) by SJ2PR20MB6330.namprd20.prod.outlook.com
  (2603:10b6:a03:502::11) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 23:52:05 +0000
+ 2026 23:52:15 +0000
 Received: from LVWPR20MB994915.namprd20.prod.outlook.com
  ([fe80::9551:3864:128b:8c01]) by LVWPR20MB994915.namprd20.prod.outlook.com
  ([fe80::9551:3864:128b:8c01%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 23:52:05 +0000
+ 23:52:15 +0000
 From: Ali Rouhi <arouhi@sitime.com>
 To: "jiri@resnulli.us" <jiri@resnulli.us>
 CC: "ivecera@redhat.com" <ivecera@redhat.com>, "vadim.fedorenko@linux.dev"
@@ -101,13 +101,13 @@ CC: "ivecera@redhat.com" <ivecera@redhat.com>, "vadim.fedorenko@linux.dev"
 	<netdev@vger.kernel.org>, "devicetree@vger.kernel.org"
 	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
 	<linux-kernel@vger.kernel.org>
-Subject: [PATCH net-next v17 06/13] dpll: sit9531x: register DPLL devices and
- pins
-Thread-Topic: [PATCH net-next v17 06/13] dpll: sit9531x: register DPLL devices
- and pins
-Thread-Index: AQHdge7471KNnmfBskShxV9vUS2mzA==
-Date: Tue, 1 Dec 2026 23:52:05 +0000
-Message-ID: <20261201235202.97645-7-arouhi@sitime.com>
+Subject: [PATCH net-next v17 07/13] dpll: sit9531x: implement input pin state
+ on a DPLL
+Thread-Topic: [PATCH net-next v17 07/13] dpll: sit9531x: implement input pin
+ state on a DPLL
+Thread-Index: AQHdge74Je8ZjEY8MEO3SOCvCP9oDA==
+Date: Tue, 1 Dec 2026 23:52:06 +0000
+Message-ID: <20261201235202.97645-8-arouhi@sitime.com>
 References: <20261201235202.97645-1-arouhi@sitime.com>
 In-Reply-To: <20261201235202.97645-1-arouhi@sitime.com>
 Accept-Language: en-US
@@ -118,47 +118,47 @@ authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=sitime.com;
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: LVWPR20MB994915:EE_|SJ2PR20MB6330:EE_
-x-ms-office365-filtering-correlation-id: b4bf4145-0547-42ad-f0d1-08df50061aaf
+x-ms-office365-filtering-correlation-id: e8985bca-e828-42b7-81ee-08df5006206d
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|38070700021|10067099003|56012099006|5023799004|261022075727099003|261026121527099003|261021123027099003|261021135927099003|261022113327099003|261021121427099003|261026140227099003|261022105027099003|261028144727099003|261102123227099003|261009223027099003|22082099003|18002099003|6133799003|3023799007;
+ BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|38070700021|10067099003|56012099006|5023799004|261026135527099003|261022075727099003|261026121527099003|261022115727099003|261021123027099003|261026130827099003|261021135927099003|261022113327099003|261021121427099003|261026140227099003|261022105027099003|261021130227099003|261028144727099003|261102123227099003|261021133027099003|261009223027099003|22082099003|18002099003|6133799003|3023799007;
 x-microsoft-antispam-message-info:
- iQl7sN1K9/HFVk35nrH+tcusa4+Ms2KoTn5TcM3PZBvv9fHImP90JpTcQwfpnk9P/E4i49srHCDpq1SzbnjuwhV9xNSzwwJW1ju34kwt3zuYLZTGXcFQeTkPlEu1sNYK1u017E81rlnldPPYSqal4wJJaVV3ve4+S3BeeUo8Q8PfIE7XcSQivImBiH4+Hz2b2g5Y5qgIogvmzsPjsPOwQNy3OJ1WjuU1EmaLRG0ca4UhWI2TzCK/CCUFpb3EF1SAluiTEStUXDxN795ACy8ttWcw+uH+dQdTGkGbBnGDqE/kUMaNJDzPIt4nHDi2zTnKdam2nNskesrKRn4loDHFfEdGHI740Q7rLScaloXQqvefHbi8H6Dl4BnnyS60RiYGihB+3ncmrX5YHRNfBTJ/un+LFCRw1CII7SD6iNKI/Z/XYt/KIhM2SN+6HNT08cGKQPIffyMB2gYwV4SEGQ75FGkDlOvbUd+utThUI91QdWNiZuqd6/05FT1+/oRfPHNnMJ9kAWEkGBUqvlsgfMtzSSyuWAY0sokzd/dcLKKF+5Qp3QN0FUlyx+y7RC6Olh22JWQ5RM/x6uWcaXHRlBDVzZkdEgQywoB/somAw3UCeYaJ7kEfyKRAUHaFmbkCFqlsXcAA/6mfwcW6ZhBk0I633HAkFqo9DW3YikEFdHIUlUrdai7ujbNM6uAFxslmTJRO7vV8HQxpqNujDF7OgAA8HlIZ+MswPnXlEEY5GaJXtwk=
+ f4rPvWCqKAPJSKT+o2/Pj0eGyZa+TtcWJL7XlDx9KMW67f+jO+f4XJiUcWXOoxbe6uMSp8yA0eHnXhCF7nl/zgtgWlFkskF+T8W9TP+Pb05Z/+BvGYyzSvYkiFKpqq33S4PsZkJcBdDaGDRLAZeVboc5lt7gDYy/iogcdtwXQ5hYAXKapdXRCBzhjl8fT7EVjgsM+tb0yegJCRbdOAtKHWVq92heVpY1AKuti3oITNULz8Zqo82qCxr37vjlCRUh8cQPjz8SNLbZ5KWKLzIKR37dXqGsMeF2H13fG3O9JMTcnTnVAIICfeEiBFEgiyknbfLfctOTojSPT5QMeGCVH43vqR4SH0AJzWhfNFIiH/I+73COj6fX4VqT+e4t7bIZrhmjTOtMa+PGqu8195zintE9wrVQ1noFxQu/iA72hCFIgHJ0amQHXsgaFbGuIE7JjGtvbuanDQOB8YNlfgZ0ZIS5gHYURlh8tspy7r8XPiTW0QsthxagtGRQR5/D7Csd2sMK0g678MYHCHTD6k/joFtBaXW1dR7g+5ZfeQkTghhSzw4GsRjo9gI7H2WM8cuTnT+HAT4Cb8ZCgfKxFaWAoFLwCpksQ2JwsjkmSI5/GMz9tAORiORXnPhshdOEPoTET6IjcjQddp3zjyVDREhYGqhcbH72/+jOcPo0FhgFtdCGLm0EhcRYCFQwcRpD0m2sN+TMdE+8njIwKOvC69I0q3W61U4jGrRjVeZCQv3RYKo=
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVWPR20MB994915.namprd20.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(38070700021)(10067099003)(56012099006)(5023799004)(261022075727099003)(261026121527099003)(261021123027099003)(261021135927099003)(261022113327099003)(261021121427099003)(261026140227099003)(261022105027099003)(261028144727099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVWPR20MB994915.namprd20.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(38070700021)(10067099003)(56012099006)(5023799004)(261026135527099003)(261022075727099003)(261026121527099003)(261022115727099003)(261021123027099003)(261026130827099003)(261021135927099003)(261022113327099003)(261021121427099003)(261026140227099003)(261022105027099003)(261021130227099003)(261028144727099003)(261102123227099003)(261021133027099003)(261009223027099003)(22082099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?a3//geJ8Cl2YKTdvRhsrsJZxAxI+qBeJ81USxnbOMqS1GUYjD11K+r6pDU?=
- =?iso-8859-1?Q?8W+qnsx4AspGoT1CbhRTIv29ack6B/GdHdrUvjOtPbXovkK1Uye7ZOqXg5?=
- =?iso-8859-1?Q?EoukCPs+sJ5F5DdiJ7EQW0Xr37+okaO9bzQpy5/UMybhmTClspK3sYh/Uh?=
- =?iso-8859-1?Q?M0L31NPEFpoBtU915sKIzqBvs63l5OxEQ3uuQgCwk638OCV/kj64eOQhEx?=
- =?iso-8859-1?Q?IJJGeWy18Pl+dnpl335Krp0sTBsLm8pC8FsMa1bozTUPPxwiuE+DAUVl2g?=
- =?iso-8859-1?Q?k0JSrUoCP/v8Fi5M2ltG/MDNSyU00PbyFgqz853CnZbLYUE4sJM0QB4FIG?=
- =?iso-8859-1?Q?j8Z78liTnGFuBolg7E8ywjjXy7OFa007ugxpoFSe3qjLvIDgWYplNqLdx9?=
- =?iso-8859-1?Q?1k50SokjahC0IhhrJmJpoYrRKNfS6RTOw6oJu6KipB2KzBITSLJgxeYu6U?=
- =?iso-8859-1?Q?mB60sjwaaOyCGl6eaeiiWq5311A9887Cdt+SD1P0EYLjdQNrG8HiB7Dqmh?=
- =?iso-8859-1?Q?+2KFI9tIdjdUdNHnWx2Lk7xOflMVhn0h4RvHzJdWuJ/cacTgg+dcmvLiyD?=
- =?iso-8859-1?Q?Iq7o4IiLhoXvYi+4HrQqBmdlYDx/roF+1VZZBEd0Pryqi1d6QkjGJ2JpJe?=
- =?iso-8859-1?Q?i5rKzZ/lTnSUUAOOzH0afllfer+sXECB8jDgDWtPC7RMJ9aREx9MLMyuCx?=
- =?iso-8859-1?Q?quzaJK0EljPHbA3VmwYQgwptu2JFvXmF+2rih8YEVoj2sbXDbPUNfbJ8EJ?=
- =?iso-8859-1?Q?W21vZktRkHg6eL+JwFq71wg3x5VTrZ5OBmdQ6CGrF0E1Rj7G1qEL0giCKV?=
- =?iso-8859-1?Q?IDsVw8PtJYwq35Wy02VQZ07suKeOKaS9tfCjD+ilXJKdV8whaYH/C+uLSB?=
- =?iso-8859-1?Q?LRWMJLip1q/rAh3D18LWkUYj0svcpP7NXGH92c/Fxenya0Sysu2nqmv+nI?=
- =?iso-8859-1?Q?8xzmHjgLdp126+g73Cmb29EdViep3qpoPRx5DTq5sci9ywc7JySRm6K1j3?=
- =?iso-8859-1?Q?XufcL77vNB63Cg/r/y2mJxAFrKdmfhC+RL9VxgWC5Ni4AMz7dKYeMGPdEo?=
- =?iso-8859-1?Q?EEPsoUi0V1Y1fVXKLBm0Huyodh9FMi+I0ofdZIEmakaop8NjDYM3p5hxSB?=
- =?iso-8859-1?Q?EW9W+p1wr8P5SzZEpHjyEHd1jewHo3RV8ejy7cJ/vodp37n/eHxxZHLnIV?=
- =?iso-8859-1?Q?qRtR4KXhbXmcA145l71HipgBdeSbSH/F5DOY7zqfri6WN1ZKXhWrGfjt0z?=
- =?iso-8859-1?Q?rHTlldT9e7wjT2a1Q53OIRG9uDJxdYkHMot0xjwJePtTVuqGekEi7nlIKQ?=
- =?iso-8859-1?Q?TddAFOhNUSVMxcbXOO59OxYmLqFrRrfeogtTEfXPC5sQgYePnScs1qTwXV?=
- =?iso-8859-1?Q?S2b7p6ueEcxyHbCmkYN2Xr/m4+w16qLMcxqxoFhpGqcbdWnHMtlgs87CJQ?=
- =?iso-8859-1?Q?Ekzop8p98USdoLdDTUTISotLVHShGX9TKqebxixEozD2ascYuxs+M1647/?=
- =?iso-8859-1?Q?lcI5BfvVl2c0Md/hCmXU1uKWqg744e738smLObxbCnYM4zfO6S3OcPG+5l?=
- =?iso-8859-1?Q?nMEzDzzGiixoLtL3fBbVQVcbo12DoKKTOBE0AfjjpoWbmrrXKzd+MaTGY3?=
- =?iso-8859-1?Q?38Tx5RP8MWzPfMDAC/3GZuv9A3nvKLzJaWlAJHf2ChksXxnm8nXJEeKRd3?=
- =?iso-8859-1?Q?tJZQd4qkwgGRO8kHfeoE7ziA16ZtX2/ju/4IPe1ykm3yQ8Iudfp9No8BMl?=
- =?iso-8859-1?Q?6YjjI4NhNsp8H9pr4F6QHKRo3fcJL1UPVBpEtb4H8hbQ1J?=
+ =?iso-8859-1?Q?dd3B7XbMOvcMAWcGXXQxgcUiUVsOV45GxEH0e2YmJvWlrlZhBOvUs+iRJ+?=
+ =?iso-8859-1?Q?Go+Yc+MY0wdxTYUJmNbzFv4ObNU5TeSMI9U2dAh2AcLdablztE+f/d6UWS?=
+ =?iso-8859-1?Q?RvTj67Xf37rGpn0IYYxnLWjiCw2584EphRKO/YgksGAAC0zZ//jNLF4obE?=
+ =?iso-8859-1?Q?Wbtw2SIqpNaF+olviLpGB0WzWzx34Jbrb6p8TS3MnRpcO0jimTJ7MeVHxJ?=
+ =?iso-8859-1?Q?K866BwYciaodHn9CWKrkUw4kbP1K/0rfYr3u6O5GJJYbAH4ketztaKoO8p?=
+ =?iso-8859-1?Q?zZIqIuEAp0orPMPJcoh41+lnEHg0mYGSBchJ3yMAjPYLeRMcAEsp5hHEan?=
+ =?iso-8859-1?Q?AkP8D192JQBvA4ZUlh/bxkE8zRrI0qjmYdHc76P/MRZK0t1sZPIATZWBVs?=
+ =?iso-8859-1?Q?uppxkYMuiKM4ozbjKO0Lep3bbyPJUB6bHuOLtnJKRxKu3fwRTs56mdZ/UV?=
+ =?iso-8859-1?Q?tKQc/ZlyYuu3eRZJas9nEofItCdjMZeafBllVEmww4TgHhZiXqyMy14uR0?=
+ =?iso-8859-1?Q?c5dUOVGwfSZRvhRH1jpboNQu5JpOd5N0f+WG7UqP3X3OQeYUVYCua7H8Mt?=
+ =?iso-8859-1?Q?4WD3XYoE/AEuBAjWnzNRH4MrvXuaxD3eVAO2vyzoI/DPvAkdMMD4g6cc6L?=
+ =?iso-8859-1?Q?KEw8YCMlW34pl+0aovoL+1IqWfWkaDU4RAsI4XhvPsFIy+ksocQEkACWen?=
+ =?iso-8859-1?Q?BEQUGEXwWj5EODsX+lNu+zoYgOCvu/9ltbtcYlxwlUoIfTouLNiYCU60Ge?=
+ =?iso-8859-1?Q?Vv6lMUMAMEDusbk2WnlwD1Q1tmFwZVUaXR/qgsKWV5PWVZ7Efd1Y32m1mX?=
+ =?iso-8859-1?Q?C4KZDLBlfgR+TYZcsu+ny34aYx5V/H5Z/TQCtEkNJeXqIR+MBL330jonnN?=
+ =?iso-8859-1?Q?7BAboLnTiK5XAPIORbEIJOa/SPLoVUEj0tU6S64B2yrDwl3JlR9vULjz5D?=
+ =?iso-8859-1?Q?xxGy9dADUNZQSZP1LVWwGbYtMZbQg/fdLDUklAp8YqDNb+yzXTRRI4nsph?=
+ =?iso-8859-1?Q?n4tONtygl95dl1rMeMUbG/xo7hRkK9LohKz+qjzQ0v0PBuM5Cmmb9dS7eD?=
+ =?iso-8859-1?Q?KS3wInMA6zv0FJ+RPzio31dmA2927jBo1yBx52NqvRYlyhnecKx71uls3U?=
+ =?iso-8859-1?Q?PVRjqmmwDvIBn7ZQupCWud4RjxBA+SnCa6HlduDNoO342i7uMgizEyeWAJ?=
+ =?iso-8859-1?Q?8JwsONH3ZcpS2PJBeaqXItugJlkG5eLXOR1dcxaZ0B9deXlgKXRR7L7f9D?=
+ =?iso-8859-1?Q?1l3uJQxw8R1IEMS7Op5A+k9XLO+X4jrhi5obFr18nPTBaCWbZ93zgub6VE?=
+ =?iso-8859-1?Q?GywVwNeK85mC1ZIKmofYAfVpgybmE+xNzgw4D7E/yZhFhxq43pM0M/Furb?=
+ =?iso-8859-1?Q?jUMHFkboxwFlqlPNRDmDKtUbXxaAtFFGcWfzjJ+A44imXm1CpTCpSKYxD6?=
+ =?iso-8859-1?Q?qWbWtgyUvWhgmVXxrt1Lg6oXzCAaSLoeG9FFOnvf4ftKQ9jcUItBrkf1BE?=
+ =?iso-8859-1?Q?cGPz3R0bailThYbGgXWVXRx5i5Z+VCzH3BWxFiYP18tElOKBkvJQgVnmYT?=
+ =?iso-8859-1?Q?xlAJVCbTyPiW74r/KIHl/ytewHlkEet+DBusltw4/Kqo66ucIfNQpISLAg?=
+ =?iso-8859-1?Q?tiO32CC4qUCYaTopMBtKYAJ7SHp1CfH8LiBL9lMv24a1NyFgDSeuWtfILH?=
+ =?iso-8859-1?Q?AbO68mEVaX3Inl66belnYbXHlGxxov2TPSfoNDT4muqfLteEsrweSdz9m2?=
+ =?iso-8859-1?Q?bgTUVQkhJrmogji0vMJdV5zmtWhHM8Rt74hIRRndelxWhP?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -171,466 +171,807 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Exchange-RoutingPolicyChecked:
-	ONNGQJDewN6h7CWn+dQc6v3ebCGIEwBIO/LBNliOHz0vbUx2d1A6WH6F2UfH2uPO1bPhf6duT0g7xDOs/P5tVdO6YYAUu4Bh4fUPkQIScnoh24goatHUPur3J3YOuA4UKLE3lqDBLAygDgG7/nVFl4YQ997/iS9+0Q/w0wzhEViGjXMzjNwIwkDsXkmzjhV/LkrgwGyDSSeI+q1lLVobKbxkKOhx+GkwqmXZz4lVaa36WB8Bf27L9e7/rDaeJLSrxMB2Uv13AHzDJ6/6M3i+jxqFdVV1+EWTE3GD0E8SyAM0MsDzaF8CSFXh950vHP/JPHw4vcQKdobdkE4Qi150Rw==
+	c+JTBXLAgCINq4CSONkGuRQnjwJ3UPm+Pl97bZBv03/sIMHwSaAzK7xvOmQKA/guMtLifev8I+sxQTY30oAouecIqlY2uNl/cmn+S7BvNTxn9Zt2ZMd8YgQQMAfKfkWteVuI4x6vlm4hHNDik6ol1MGv1gG7tigFEQ5Tsk8LnKPEyHQvoU5nwlhyoOHh2qgyA+7tiknZQ+iMEMIdIq3Et+uL+F3dOLGkC4jxX5kcP9CCUDjQULsv0ITxbL8Rehs5tjJvuAS1kX8zNJxCnl4Rd/OanlXtFDyDKl2+hl8FXXQ868w9lCbLY80cGvmFljW5+DJrMy7mppp1Adh/f6IXAg==
 X-OriginatorOrg: sitime.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: LVWPR20MB994915.namprd20.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b4bf4145-0547-42ad-f0d1-08df50061aaf
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 23:52:05.7294
+X-MS-Exchange-CrossTenant-Network-Message-Id: e8985bca-e828-42b7-81ee-08df5006206d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 23:52:06.1921
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 8fb55916-cf10-4b0d-96f4-cf3952657263
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ghTzPHdwU3Qo0quAqioqW/71Yy+bpeUivKqa7m7ecsdY979fEu+VPTO7RbHD7PlEYOdrdZPeIFIpA6/GUsnCmA==
+X-MS-Exchange-CrossTenant-userprincipalname: hZRMmgwZhGPUGmfDQdpMyYTZz/9o/Jpu17QjpT8jF6lfnMDBThTSg5/ctsEeizN9DOzNrbAyxWFssmYeW2VBJw==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR20MB6330
-X-MDID: 1796169139-tOuseWGN8Dob
+X-MDID: 1796169139-YnBCwVlvv4-P
 X-PPE-STACK: {"stack":"us1"}
 X-MDID-O:
- us1;at1;1796169139;tOuseWGN8Dob;<arouhi@sitime.com>;ba04557de9d2da8490f5f1e6de07b967
+ us1;at1;1796169139;YnBCwVlvv4-P;<arouhi@sitime.com>;ba04557de9d2da8490f5f1e6de07b967
 X-PPE-TRUSTED: V=1;DIR=OUT;
 
 From: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>=0A=
 =0A=
-Register each PLL as a DPLL device with its lock status and mode=0A=
-callbacks, and the XO as a pin on each. Inputs and outputs are=0A=
-registered by the patches that add their state callbacks. Probe also=0A=
-reports the EEPROM profile and its CRC.=0A=
+Report and set whether an input takes part in a PLL's reference=0A=
+selection. The PLL picks its reference from a priority table: an input=0A=
+in the table is SELECTABLE, one absent is DISCONNECTED, and setting the=0A=
+state adds or removes it. CONNECTED is refused: the PLL selects by=0A=
+priority. On manual input select the selected input is CONNECTED and=0A=
+requests are refused.=0A=
 =0A=
-A kthread worker polls the status registers twice a second into a cache=0A=
-the callbacks answer from, so a netlink call does not become a burst of=0A=
-I2C transfers. A tick is about a hundred transfers, acknowledges the=0A=
-notification latches and notifies the core of what changed; a transition=0A=
-that begins and ends inside one period is not reported. INTRB, where=0A=
-wired, acknowledges them and schedules a tick early.=0A=
+A table write uses the documented procedure: force holdover, write the=0A=
+slots and the active selection, latch with a small update, release. A=0A=
+PLL whose table is emptied stays in forced holdover.=0A=
 =0A=
-The sleep PM operations stop and restart the poll. As the part may lose=0A=
-power over suspend, resume waits the start-up time, reads the input pair=0A=
-modes, the select mode of each PLL and the output routing again, and=0A=
-notifies what changed.=0A=
+A receiver, shared by the PLLs and by both lanes of a pair, is powered=0A=
+down while no PLL may select its input; SELECTABLE gives it back to the=0A=
+loaded configuration, and one it keeps off stays off.=0A=
 =0A=
-A PLL that arbitrates by priority is reported AUTOMATIC, one on manual=0A=
-input select MANUAL. The clock_id is the nine-byte die ID folded to 64=0A=
-bits; a blank or duplicate ID gives one from the SiTime OUI, the I2C=0A=
-bus number and the 7-bit address.=0A=
+The poll re-selects a PLL in holdover while a listed source has signal:=0A=
+after probe and resume, when it finds frozen a PLL that tracked a=0A=
+reference, and after 10 s frozen. It backs off to eight periods while=0A=
+the part gives no answer and rate-limits warnings. Probe warns of a pin=0A=
+node naming no pin. The debug status register is marked precious: each=0A=
+read advances its latch.=0A=
 =0A=
 Signed-off-by: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>=0A=
 Co-developed-by: Ali Rouhi <arouhi@sitime.com>=0A=
 Signed-off-by: Ali Rouhi <arouhi@sitime.com>=0A=
 ---=0A=
- drivers/dpll/sit9531x/Kconfig  |    4 +=0A=
- drivers/dpll/sit9531x/Makefile |    2 +-=0A=
- drivers/dpll/sit9531x/core.c   | 1596 +++++++++++++++++++++++++++++++-=0A=
- drivers/dpll/sit9531x/core.h   |  137 ++-=0A=
- drivers/dpll/sit9531x/dpll.c   |  279 ++++++=0A=
- drivers/dpll/sit9531x/dpll.h   |   60 ++=0A=
- drivers/dpll/sit9531x/regs.h   |  173 ++++=0A=
- 7 files changed, 2199 insertions(+), 52 deletions(-)=0A=
- create mode 100644 drivers/dpll/sit9531x/dpll.c=0A=
- create mode 100644 drivers/dpll/sit9531x/dpll.h=0A=
+ drivers/dpll/sit9531x/core.c | 1325 ++++++++++++++++++++++++++++++++--=0A=
+ drivers/dpll/sit9531x/core.h |  121 +++-=0A=
+ drivers/dpll/sit9531x/dpll.c |  301 +++++++-=0A=
+ drivers/dpll/sit9531x/dpll.h |    2 +=0A=
+ drivers/dpll/sit9531x/prop.c |   20 +-=0A=
+ drivers/dpll/sit9531x/regs.h |   59 +-=0A=
+ 6 files changed, 1750 insertions(+), 78 deletions(-)=0A=
 =0A=
-diff --git a/drivers/dpll/sit9531x/Kconfig b/drivers/dpll/sit9531x/Kconfig=
-=0A=
-index ac5b7f31a034..47aea8674327 100644=0A=
---- a/drivers/dpll/sit9531x/Kconfig=0A=
-+++ b/drivers/dpll/sit9531x/Kconfig=0A=
-@@ -9,5 +9,9 @@ config SIT9531X_DPLL=0A=
- 	  Driver for SiTime SiT9531x family clock generators=0A=
- 	  (SiT95317, SiT95316).=0A=
- =0A=
-+	  This driver registers each on-chip PLL as a DPLL device=0A=
-+	  and exposes input/output clocks as DPLL pins, providing=0A=
-+	  runtime configuration via Generic Netlink.=0A=
-+=0A=
- 	  To compile this driver as a module, choose M here: the=0A=
- 	  module will be called sit9531x.=0A=
-diff --git a/drivers/dpll/sit9531x/Makefile b/drivers/dpll/sit9531x/Makefil=
-e=0A=
-index 819af61123f5..b97d2656a460 100644=0A=
---- a/drivers/dpll/sit9531x/Makefile=0A=
-+++ b/drivers/dpll/sit9531x/Makefile=0A=
-@@ -1,4 +1,4 @@=0A=
- # SPDX-License-Identifier: GPL-2.0-only=0A=
- =0A=
- obj-$(CONFIG_SIT9531X_DPLL) +=3D sit9531x.o=0A=
--sit9531x-y :=3D core.o prop.o=0A=
-+sit9531x-y :=3D core.o dpll.o prop.o=0A=
 diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c=0A=
-index 6b9f3609f61c..4ff9e251eb77 100644=0A=
+index 4ff9e251eb77..d0305cbf12d5 100644=0A=
 --- a/drivers/dpll/sit9531x/core.c=0A=
 +++ b/drivers/dpll/sit9531x/core.c=0A=
-@@ -6,9 +6,11 @@=0A=
-  * Author: Ali Rouhi <arouhi@sitime.com>=0A=
-  * Author: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>=0A=
-  *=0A=
-- * I2C probe, paged regmap configuration and register access helpers.=0A=
-+ * Core I2C probe, regmap configuration, hardware state management, DPLL=
-=0A=
-+ * device and pin registration, and periodic work thread.=0A=
-  */=0A=
- =0A=
-+#include <linux/bitfield.h>=0A=
- #include <linux/bits.h>=0A=
- #include <linux/clk.h>=0A=
- #include <linux/delay.h>=0A=
-@@ -16,96 +18,1345 @@=0A=
- #include <linux/device.h>=0A=
- #include <linux/gpio/consumer.h>=0A=
- #include <linux/i2c.h>=0A=
-+#include <linux/interrupt.h>=0A=
- #include <linux/kernel.h>=0A=
-+#include <linux/kthread.h>=0A=
- #include <linux/module.h>=0A=
-+#include <linux/pm.h>=0A=
- #include <linux/property.h>=0A=
- #include <linux/regmap.h>=0A=
- #include <linux/regulator/consumer.h>=0A=
-+#include <linux/slab.h>=0A=
-+#include <linux/string.h>=0A=
- =0A=
- #include "core.h"=0A=
-+#include "dpll.h"=0A=
-+#include "prop.h"=0A=
- #include "regs.h"=0A=
- =0A=
-+/*=0A=
-+ * Extra pin positions: the crystal and the INTSYNC destination as inputs,=
- the=0A=
-+ * INTSYNC source as an output.=0A=
-+ */=0A=
-+#define SIT9531X_NUM_INPUT_PINS		(SIT9531X_MAX_INPUTS + 2)=0A=
-+#define SIT9531X_NUM_OUTPUT_PINS	(SIT9531X_MAX_OUTPUTS + 1)=0A=
-+#define SIT9531X_NUM_PINS_TOTAL		(SIT9531X_NUM_INPUT_PINS + \=0A=
-+					 SIT9531X_NUM_OUTPUT_PINS)=0A=
-+=0A=
- #define SIT9531X_CHIP(_id, _nin, _nout, _name, _map) \=0A=
- 	{ .id =3D (_id), .num_inputs =3D (_nin), .num_outputs =3D (_nout), \=0A=
- 	  .name =3D (_name), .clkout_map =3D (_map) }=0A=
- =0A=
--/* Per-variant output index -> physical slot mapping */=0A=
--static const u8 clkout_map_95317[] =3D {0, 3, 4, 5, 7, 8, 9, 11};=0A=
--static const u8 clkout_map_95316[] =3D {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, =
-11};=0A=
-+/* Per-variant output index -> physical slot mapping */=0A=
-+static const u8 clkout_map_95317[] =3D {0, 3, 4, 5, 7, 8, 9, 11};=0A=
-+static const u8 clkout_map_95316[] =3D {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, =
-11};=0A=
-+=0A=
-+static const struct sit9531x_chip_info sit9531x_chip_ids[] =3D {=0A=
-+	SIT9531X_CHIP(SIT9531X_VARIANT_ID_95317, 8, 8, "SiT95317",=0A=
-+		      clkout_map_95317),=0A=
-+	SIT9531X_CHIP(SIT9531X_VARIANT_ID_95316, 8, 12, "SiT95316",=0A=
-+		      clkout_map_95316),=0A=
-+};=0A=
-+=0A=
-+/*=0A=
-+ * One 256-register page is visible at a time, selected by offset 0xFF on =
+@@ -62,10 +62,21 @@ static const struct sit9531x_chip_info sit9531x_chip_id=
+s[] =3D {=0A=
+  * One 256-register page is visible at a time, selected by offset 0xFF on =
 every=0A=
-+ * page. The map covers that window, uncached; the accessors select the pa=
+  * page. The map covers that window, uncached; the accessors select the pa=
 ge.=0A=
+  */=0A=
++/*=0A=
++ * Each read of the debug status data register advances the status bus lat=
+ch;=0A=
++ * marking it precious stops a debugfs dump from reading it.=0A=
 + */=0A=
-+static const struct regmap_config sit9531x_regmap_config =3D {=0A=
-+	.reg_bits	=3D 8,=0A=
-+	.val_bits	=3D 8,=0A=
-+	.max_register	=3D SIT9531X_PAGE_SEL,=0A=
-+	.cache_type	=3D REGCACHE_NONE,=0A=
-+};=0A=
-+=0A=
-+/* Caller holds page_lock. */=0A=
-+static int sit9531x_page_select(struct sit9531x_dev *sitdev, int page)=0A=
++static bool sit9531x_precious_reg(struct device *dev __maybe_unused,=0A=
++				  unsigned int reg)=0A=
 +{=0A=
-+	int rc;=0A=
-+=0A=
-+	if (sitdev->page =3D=3D page)=0A=
-+		return 0;=0A=
-+=0A=
-+	sitdev->page =3D -1;=0A=
-+	rc =3D regmap_write(sitdev->regmap, SIT9531X_PAGE_SEL, page);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+	sitdev->page =3D page;=0A=
-+=0A=
-+	return 0;=0A=
++	return reg =3D=3D SIT9531X_PLL_REG_DBG_STATUS_DATA;=0A=
 +}=0A=
 +=0A=
-+static void sit9531x_page_cache_drop(struct sit9531x_dev *sitdev)=0A=
-+{=0A=
-+	mutex_lock(&sitdev->page_lock);=0A=
-+	sitdev->page =3D -1;=0A=
-+	mutex_unlock(&sitdev->page_lock);=0A=
-+}=0A=
-+=0A=
-+/* Caller holds page_lock. */=0A=
-+static int sit9531x_read_locked(struct sit9531x_dev *sitdev, unsigned int =
-reg,=0A=
-+				unsigned int *val)=0A=
-+{=0A=
-+	int rc;=0A=
-+=0A=
-+	rc =3D sit9531x_page_select(sitdev, SIT9531X_REG_PAGE(reg));=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+	rc =3D regmap_read(sitdev->regmap, SIT9531X_REG_OFFSET(reg), val);=0A=
-+	if (rc)=0A=
-+		sitdev->page =3D -1;=0A=
-+=0A=
-+	return rc;=0A=
-+}=0A=
-+=0A=
-+/* Caller holds page_lock. */=0A=
-+static int sit9531x_write_locked(struct sit9531x_dev *sitdev,=0A=
-+				 unsigned int reg, u8 val)=0A=
-+{=0A=
-+	int rc;=0A=
-+=0A=
-+	rc =3D sit9531x_page_select(sitdev, SIT9531X_REG_PAGE(reg));=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+	rc =3D regmap_write(sitdev->regmap, SIT9531X_REG_OFFSET(reg), val);=0A=
-+	if (rc)=0A=
-+		sitdev->page =3D -1;=0A=
-+	else if (SIT9531X_REG_OFFSET(reg) =3D=3D SIT9531X_PAGE_SEL)=0A=
-+		sitdev->page =3D val;=0A=
-+=0A=
-+	return rc;=0A=
-+}=0A=
-+=0A=
-+/* @reg is a SIT9531X_REG(page, offset) value. */=0A=
-+int sit9531x_read_u8(struct sit9531x_dev *sitdev, unsigned int reg,=0A=
-+		     u8 *val)=0A=
-+{=0A=
-+	unsigned int tmp;=0A=
-+	int rc;=0A=
-+=0A=
-+	mutex_lock(&sitdev->page_lock);=0A=
-+	rc =3D sit9531x_read_locked(sitdev, reg, &tmp);=0A=
-+	mutex_unlock(&sitdev->page_lock);=0A=
-+	if (rc) {=0A=
-+		dev_err_ratelimited(sitdev->dev,=0A=
-+				    "Failed to read page 0x%02x reg 0x%02x: %d\n",=0A=
-+				    SIT9531X_REG_PAGE(reg),=0A=
-+				    SIT9531X_REG_OFFSET(reg), rc);=0A=
-+		return rc;=0A=
-+	}=0A=
-+	*val =3D (u8)tmp;=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+/* @reg is a SIT9531X_REG(page, offset) value. */=0A=
-+int sit9531x_write_u8(struct sit9531x_dev *sitdev, unsigned int reg,=0A=
-+		      u8 val)=0A=
-+{=0A=
-+	int rc;=0A=
-+=0A=
-+	mutex_lock(&sitdev->page_lock);=0A=
-+	rc =3D sit9531x_write_locked(sitdev, reg, val);=0A=
-+	mutex_unlock(&sitdev->page_lock);=0A=
-+	if (rc)=0A=
-+		dev_err_ratelimited(sitdev->dev,=0A=
-+				    "Failed to write page 0x%02x reg 0x%02x: %d\n",=0A=
-+				    SIT9531X_REG_PAGE(reg),=0A=
-+				    SIT9531X_REG_OFFSET(reg), rc);=0A=
-+=0A=
-+	return rc;=0A=
-+}=0A=
-+=0A=
-+int sit9531x_read_pll_u8(struct sit9531x_dev *sitdev, u8 pll_idx,=0A=
-+			 u8 offset, u8 *val)=0A=
+ static const struct regmap_config sit9531x_regmap_config =3D {=0A=
+ 	.reg_bits	=3D 8,=0A=
+ 	.val_bits	=3D 8,=0A=
+ 	.max_register	=3D SIT9531X_PAGE_SEL,=0A=
++	.precious_reg	=3D sit9531x_precious_reg,=0A=
+ 	.cache_type	=3D REGCACHE_NONE,=0A=
+ };=0A=
+ =0A=
+@@ -175,6 +186,66 @@ int sit9531x_read_pll_u8(struct sit9531x_dev *sitdev, =
+u8 pll_idx,=0A=
+ 	return sit9531x_read_u8(sitdev, SIT9531X_REG(page, offset), val);=0A=
+ }=0A=
+ =0A=
++int sit9531x_write_pll_u8(struct sit9531x_dev *sitdev, u8 pll_idx,=0A=
++			  u8 offset, u8 val)=0A=
 +{=0A=
 +	u8 page =3D sit9531x_pll_page(pll_idx);=0A=
 +=0A=
-+	return sit9531x_read_u8(sitdev, SIT9531X_REG(page, offset), val);=0A=
++	return sit9531x_write_u8(sitdev, SIT9531X_REG(page, offset), val);=0A=
 +}=0A=
 +=0A=
-+static void sit9531x_input_get_regs(const struct sit9531x_dev *sitdev,=0A=
-+				    u8 index,=0A=
-+				    unsigned int *force_reg,=0A=
-+				    unsigned int *state_reg)=0A=
++int sit9531x_update_pll_u8(struct sit9531x_dev *sitdev, u8 pll_idx,=0A=
++			   u8 offset, u8 mask, u8 val)=0A=
 +{=0A=
-+	if (sitdev->ref[index].sig_mode =3D=3D SIT9531X_MODE_DE) {=0A=
-+		*force_reg =3D SIT9531X_REG_IN_DE_FORCE;=0A=
-+		*state_reg =3D SIT9531X_REG_IN_DE_STATE;=0A=
-+	} else if (sit9531x_input_is_n(index)) {=0A=
-+		*force_reg =3D SIT9531X_REG_IN_SEN_FORCE;=0A=
-+		*state_reg =3D SIT9531X_REG_IN_SEN_STATE;=0A=
-+	} else {=0A=
-+		*force_reg =3D SIT9531X_REG_IN_SEP_FORCE;=0A=
-+		*state_reg =3D SIT9531X_REG_IN_SEP_STATE;=0A=
++	u8 page =3D sit9531x_pll_page(pll_idx);=0A=
++	unsigned int reg =3D SIT9531X_REG(page, offset);=0A=
++	unsigned int orig, tmp;=0A=
++	int rc;=0A=
++=0A=
++	mutex_lock(&sitdev->page_lock);=0A=
++	rc =3D sit9531x_read_locked(sitdev, reg, &orig);=0A=
++	if (!rc) {=0A=
++		tmp =3D (orig & ~mask) | (val & mask);=0A=
++		if (tmp !=3D orig)=0A=
++			rc =3D sit9531x_write_locked(sitdev, reg, tmp);=0A=
 +	}=0A=
++	mutex_unlock(&sitdev->page_lock);=0A=
++	if (rc)=0A=
++		dev_err_ratelimited(sitdev->dev,=0A=
++				    "Failed to update page 0x%02x reg 0x%02x: %d\n",=0A=
++				    page, offset, rc);=0A=
++=0A=
++	return rc;=0A=
 +}=0A=
 +=0A=
-+/*=0A=
-+ * Output Hi-Z control: each slot has three force/state pairs on Page 0x03=
-,=0A=
-+ * for the differential path and the CMOS OutP and OutN pads. The tri-stat=
-e=0A=
-+ * buffers sit after the output driver, independent of the pad selection.=
-=0A=
-+ * ODRn_MISC0 bits 3:2 distinguish a CMOS output from a differential one.=
-=0A=
-+ *=0A=
-+ *   slot 0-7 :=0A=
-+ *     DIFF 0xF2/0xF3   CMOS OutP 0xF8/0xF9   CMOS OutN 0xF6/0xF7=0A=
-+ *   slot 8-11:=0A=
-+ *     DIFF 0xF4/0xF5 bits 3:0   CMOS OutP 0xFA/0xFB=0A=
-+ *     CMOS OutN 0xF4/0xF5 bits 7:4=0A=
-+ *=0A=
-+ * MASK =3D 1 takes control of the Hi-Z state; STATE =3D 0 forces Hi-Z, 1 =
-drives.=0A=
-+ */=0A=
++#define SIT9531X_CLOSE_TRIES		3=0A=
 +=0A=
-+enum {=0A=
-+	SIT9531X_HIZ_DIFF,=0A=
-+	SIT9531X_HIZ_CMOS_P,=0A=
-+	SIT9531X_HIZ_CMOS_N,=0A=
-+	SIT9531X_HIZ_PAIRS,=0A=
-+};=0A=
-+=0A=
-+struct sit9531x_hiz_pair {=0A=
-+	unsigned int mask;=0A=
-+	unsigned int state;=0A=
-+	u8 bit;=0A=
-+};=0A=
-+=0A=
-+static void sit9531x_output_get_hiz_regs(u8 slot,=0A=
-+					 struct sit9531x_hiz_pair *p)=0A=
++/* Write a register, retrying on failure */=0A=
++static int sit9531x_write_close(struct sit9531x_dev *sitdev, unsigned int =
+reg,=0A=
++				u8 val)=0A=
 +{=0A=
-+	struct sit9531x_hiz_pair *cmos_p =3D &p[SIT9531X_HIZ_CMOS_P];=0A=
-+	struct sit9531x_hiz_pair *cmos_n =3D &p[SIT9531X_HIZ_CMOS_N];=0A=
-+	struct sit9531x_hiz_pair *diff =3D &p[SIT9531X_HIZ_DIFF];=0A=
++	u8 attempt;=0A=
++	int rc;=0A=
 +=0A=
-+	if (slot <=3D 7) {=0A=
-+		diff->mask =3D SIT9531X_REG_HIZ_DIFF_07_MASK;=0A=
-+		diff->state =3D SIT9531X_REG_HIZ_DIFF_07_STATE;=0A=
-+		diff->bit =3D slot;=0A=
-+		cmos_p->mask =3D SIT9531X_REG_HIZ_SE_07_MASK;=0A=
-+		cmos_p->state =3D SIT9531X_REG_HIZ_SE_07_STATE;=0A=
-+		cmos_p->bit =3D slot;=0A=
-+		cmos_n->mask =3D SIT9531X_REG_HIZ_SEN_07_MASK;=0A=
-+		cmos_n->state =3D SIT9531X_REG_HIZ_SEN_07_STATE;=0A=
-+		cmos_n->bit =3D slot;=0A=
-+	} else {=0A=
-+		diff->mask =3D SIT9531X_REG_HIZ_DIFF_811_MASK;=0A=
-+		diff->state =3D SIT9531X_REG_HIZ_DIFF_811_STATE;=0A=
-+		diff->bit =3D slot - 8;=0A=
-+		cmos_p->mask =3D SIT9531X_REG_HIZ_SE_811_MASK;=0A=
-+		cmos_p->state =3D SIT9531X_REG_HIZ_SE_811_STATE;=0A=
-+		cmos_p->bit =3D slot - 8;=0A=
-+		cmos_n->mask =3D SIT9531X_REG_HIZ_DIFF_811_MASK;=0A=
-+		cmos_n->state =3D SIT9531X_REG_HIZ_DIFF_811_STATE;=0A=
-+		cmos_n->bit =3D slot - 8 + SIT9531X_HIZ_SEN_811_SHIFT;=0A=
++	for (attempt =3D 0; attempt < SIT9531X_CLOSE_TRIES; attempt++) {=0A=
++		if (attempt)=0A=
++			usleep_range(1000, 2000);=0A=
++		rc =3D sit9531x_write_u8(sitdev, reg, val);=0A=
++		if (!rc)=0A=
++			break;=0A=
 +	}=0A=
++=0A=
++	return rc;=0A=
 +}=0A=
 +=0A=
-+/*=0A=
-+ * Read whether an output is wired CMOS. Only the Hi-Z pairs for its wirin=
-g=0A=
-+ * control the pad; the other pairs hold what the profile left. Caller mus=
-t hold=0A=
-+ * sitdev->multiop_lock.=0A=
-+ */=0A=
-+static int sit9531x_output_mode_fetch(struct sit9531x_dev *sitdev, u8 out_=
-idx)=0A=
++static int sit9531x_write_pll_close(struct sit9531x_dev *sitdev, u8 pll_id=
+x,=0A=
++				    u8 offset, u8 val)=0A=
 +{=0A=
-+	const struct sit9531x_chip_info *info =3D sitdev->info;=0A=
-+	u8 slot, page, reg, val;=0A=
-+	int rc;=0A=
-+=0A=
-+	slot =3D info->clkout_map[out_idx];=0A=
-+	page =3D (slot > SIT9531X_PAGE_OUTSYS0_SLOT_MAX) ?=0A=
-+		SIT9531X_PAGE_OUTSYS1 : SIT9531X_PAGE_OUTSYS0;=0A=
-+	reg =3D SIT9531X_OUT_MISC0_BASE +=0A=
-+	      SIT9531X_OUT_MISC0_STRIDE * (slot % 6);=0A=
-+=0A=
-+	rc =3D sit9531x_read_u8(sitdev, SIT9531X_REG(page, reg), &val);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	sitdev->out[out_idx].cmos =3D !!(val & (SIT9531X_OUT_CMOS_ENP |=0A=
-+					      SIT9531X_OUT_CMOS_ENN));=0A=
-+=0A=
-+	return 0;=0A=
++	return sit9531x_write_close(sitdev,=0A=
++				    SIT9531X_REG(sit9531x_pll_page(pll_idx),=0A=
++						 offset), val);=0A=
 +}=0A=
 +=0A=
-+static int sit9531x_hiz_pair_forced(struct sit9531x_dev *sitdev,=0A=
-+				    const struct sit9531x_hiz_pair *p,=0A=
-+				    bool *forced)=0A=
+ static void sit9531x_input_get_regs(const struct sit9531x_dev *sitdev,=0A=
+ 				    u8 index,=0A=
+ 				    unsigned int *force_reg,=0A=
+@@ -192,6 +263,75 @@ static void sit9531x_input_get_regs(const struct sit95=
+31x_dev *sitdev,=0A=
+ 	}=0A=
+ }=0A=
+ =0A=
++/* Caller must hold sitdev->multiop_lock. */=0A=
++int sit9531x_input_disable(struct sit9531x_dev *sitdev, u8 index)=0A=
 +{=0A=
-+	u8 mask, state;=0A=
++	unsigned int force_reg, state_reg;=0A=
++	struct sit9531x_ref *ref;=0A=
++	u8 pair, val;=0A=
 +	int rc;=0A=
 +=0A=
-+	rc =3D sit9531x_read_u8(sitdev, p->mask, &mask);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+	rc =3D sit9531x_read_u8(sitdev, p->state, &state);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
++	lockdep_assert_held(&sitdev->multiop_lock);=0A=
 +=0A=
-+	*forced =3D (mask & BIT(p->bit)) && !(state & BIT(p->bit));=0A=
++	if (index >=3D SIT9531X_MAX_INPUTS)=0A=
++		return -EINVAL;=0A=
 +=0A=
-+	return 0;=0A=
-+}=0A=
++	ref =3D &sitdev->ref[index];=0A=
++	pair =3D sit9531x_input_pair(index);=0A=
++	sit9531x_input_get_regs(sitdev, index, &force_reg, &state_reg);=0A=
 +=0A=
-+static int sit9531x_output_forced_hiz(struct sit9531x_dev *sitdev,=0A=
-+				      u8 out_idx, bool *muted, bool *part)=0A=
-+{=0A=
-+	struct sit9531x_hiz_pair p[SIT9531X_HIZ_PAIRS];=0A=
-+	bool pad_p, pad_n;=0A=
-+	int rc;=0A=
-+=0A=
-+	sit9531x_output_get_hiz_regs(sitdev->info->clkout_map[out_idx], p);=0A=
-+=0A=
-+	*part =3D false;=0A=
-+	if (!sitdev->out[out_idx].cmos)=0A=
-+		return sit9531x_hiz_pair_forced(sitdev,=0A=
-+						&p[SIT9531X_HIZ_DIFF], muted);=0A=
-+=0A=
-+	rc =3D sit9531x_hiz_pair_forced(sitdev, &p[SIT9531X_HIZ_CMOS_P], &pad_p);=
-=0A=
++	/*=0A=
++	 * STATE before FORCE: the override applies the STATE bit as it is, so=0A=
++	 * FORCE is written only once STATE is clear.=0A=
++	 */=0A=
++	rc =3D sit9531x_read_u8(sitdev, state_reg, &val);=0A=
 +	if (!rc)=0A=
-+		rc =3D sit9531x_hiz_pair_forced(sitdev, &p[SIT9531X_HIZ_CMOS_N],=0A=
-+					      &pad_n);=0A=
++		rc =3D sit9531x_write_u8(sitdev, state_reg, val & ~BIT(pair));=0A=
++	if (!rc)=0A=
++		rc =3D sit9531x_read_u8(sitdev, force_reg, &val);=0A=
++	if (!rc)=0A=
++		rc =3D sit9531x_write_u8(sitdev, force_reg, val | BIT(pair));=0A=
++=0A=
++	ref->enabled =3D false;=0A=
++	ref->off_pending =3D rc !=3D 0;=0A=
++=0A=
++	return rc;=0A=
++}=0A=
++=0A=
++/*=0A=
++ * Release the force so the lane uses the loaded configuration, as the=0A=
++ * input_enable() of input_dsable_control.py does; a receiver the configur=
+ation=0A=
++ * keeps off stays off. Caller must hold sitdev->multiop_lock.=0A=
++ */=0A=
++int sit9531x_input_enable(struct sit9531x_dev *sitdev, u8 index)=0A=
++{=0A=
++	unsigned int force_reg, state_reg;=0A=
++	struct sit9531x_ref *ref;=0A=
++	u8 pair, val;=0A=
++	int rc;=0A=
++=0A=
++	lockdep_assert_held(&sitdev->multiop_lock);=0A=
++=0A=
++	if (index >=3D SIT9531X_MAX_INPUTS)=0A=
++		return -EINVAL;=0A=
++=0A=
++	ref =3D &sitdev->ref[index];=0A=
++	pair =3D sit9531x_input_pair(index);=0A=
++	sit9531x_input_get_regs(sitdev, index, &force_reg, &state_reg);=0A=
++=0A=
++	rc =3D sit9531x_read_u8(sitdev, force_reg, &val);=0A=
++	if (rc)=0A=
++		return rc;=0A=
++	rc =3D sit9531x_write_u8(sitdev, force_reg, val & ~BIT(pair));=0A=
 +	if (rc)=0A=
 +		return rc;=0A=
 +=0A=
-+	*muted =3D pad_p && pad_n;=0A=
-+	*part =3D pad_p !=3D pad_n;=0A=
++	ref->enabled =3D true;=0A=
++	ref->off_pending =3D false;=0A=
 +=0A=
 +	return 0;=0A=
 +}=0A=
 +=0A=
-+static u16 sit9531x_prio_reg(u8 pll_idx, u8 slot)=0A=
-+{=0A=
-+	return SIT9531X_REG(SIT9531X_PAGE_PRIOSYS,=0A=
-+			    SIT9531X_PRIO_BASE_REG +=0A=
-+			    SIT9531X_PRIO_REGS_PER_PLL * pll_idx +=0A=
-+			    slot / SIT9531X_PRIO_SLOTS_PER_REG);=0A=
-+}=0A=
+ /*=0A=
+  * Output Hi-Z control: each slot has three force/state pairs on Page 0x03=
+,=0A=
+  * for the differential path and the CMOS OutP and OutN pads. The tri-stat=
+e=0A=
+@@ -323,6 +463,16 @@ static int sit9531x_output_forced_hiz(struct sit9531x_=
+dev *sitdev,=0A=
+ 	return 0;=0A=
+ }=0A=
+ =0A=
++/*=0A=
++ * Procedure:=0A=
++ *   1. Force PLL into holdover (PLL page reg 0x6F bit 4)=0A=
++ *   2. Write priority slots on Page 1=0A=
++ *   3. Small change update (Page 0 reg 0x0F bit 1)=0A=
++ *   4. Release holdover, unless something other than this driver forced i=
+t=0A=
++ *=0A=
++ * Caller must hold sitdev->multiop_lock.=0A=
++ */=0A=
 +=0A=
-+/* Slot 2n is the high nibble of its register, 2n + 1 the low one. */=0A=
-+static u8 sit9531x_prio_slot_get(u8 val, u8 slot)=0A=
+ static u16 sit9531x_prio_reg(u8 pll_idx, u8 slot)=0A=
+ {=0A=
+ 	return SIT9531X_REG(SIT9531X_PAGE_PRIOSYS,=0A=
+@@ -340,39 +490,607 @@ static u8 sit9531x_prio_slot_get(u8 val, u8 slot)=0A=
+ 	return val >> SIT9531X_PRIO_HI_SHIFT;=0A=
+ }=0A=
+ =0A=
++static u8 sit9531x_prio_slot_set(u8 val, u8 slot, u8 src)=0A=
 +{=0A=
 +	if (slot & 1)=0A=
-+		return val & SIT9531X_PRIO_NIBBLE_MASK;=0A=
++		return (val & (SIT9531X_PRIO_NIBBLE_MASK <<=0A=
++			       SIT9531X_PRIO_HI_SHIFT)) |=0A=
++		       (src & SIT9531X_PRIO_NIBBLE_MASK);=0A=
 +=0A=
-+	return val >> SIT9531X_PRIO_HI_SHIFT;=0A=
++	return (val & SIT9531X_PRIO_NIBBLE_MASK) |=0A=
++	       ((src & SIT9531X_PRIO_NIBBLE_MASK) <<=0A=
++		SIT9531X_PRIO_HI_SHIFT);=0A=
 +}=0A=
 +=0A=
-+static void sit9531x_prio_mask_build(struct sit9531x_dev *sitdev, u8 pll_i=
-dx,=0A=
-+				     const u8 *srcs)=0A=
++/*=0A=
++ * Latch a priority table with a small change update, as in the documented=
+=0A=
++ * input_priority_sel() procedure.=0A=
++ */=0A=
++static int sit9531x_prio_prg_commit(struct sit9531x_dev *sitdev)=0A=
 +{=0A=
-+	u16 mask =3D 0;=0A=
-+	u8 slot;=0A=
++	int rc;=0A=
 +=0A=
-+	for (slot =3D 0; slot < SIT9531X_PRIO_MAX_SLOTS; slot++) {=0A=
-+		u8 src =3D srcs[slot] & SIT9531X_PRIO_NIBBLE_MASK;=0A=
++	rc =3D sit9531x_write_close(sitdev, SIT9531X_REG_GLOBAL_UPDATE,=0A=
++				  SIT9531X_SMALL_UPDATE_CMD);=0A=
++	if (rc)=0A=
++		return rc;=0A=
 +=0A=
-+		if (sit9531x_prio_src_usable(src))=0A=
-+			mask |=3D BIT(src);=0A=
++	usleep_range(1000, 2000);=0A=
++=0A=
++	return 0;=0A=
++}=0A=
++=0A=
++/*=0A=
++ * Four registers carry a nibble per lane: loss of signal and the fine and=
+=0A=
++ * coarse frequency-drift flags. Caller must hold sitdev->multiop_lock, or=
+ run=0A=
++ * before registration.=0A=
++ */=0A=
++static int sit9531x_input_mon_fetch(struct sit9531x_dev *sitdev)=0A=
++{=0A=
++	static const unsigned int regs[] =3D {=0A=
++		SIT9531X_CLKMON_P_STATUS_01, SIT9531X_CLKMON_P_STATUS_23,=0A=
++		SIT9531X_CLKMON_N_STATUS_01, SIT9531X_CLKMON_N_STATUS_23,=0A=
++	};=0A=
++	u8 val[ARRAY_SIZE(regs)], i, pair, nib;=0A=
++	int rc;=0A=
++=0A=
++	for (i =3D 0; i < ARRAY_SIZE(regs); i++) {=0A=
++		rc =3D sit9531x_read_u8(sitdev, regs[i], &val[i]);=0A=
++		if (rc)=0A=
++			return rc;=0A=
 +	}=0A=
 +=0A=
-+	sitdev->chan[pll_idx].prio_mask =3D mask;=0A=
++	for (i =3D 0; i < sitdev->info->num_inputs && i < SIT9531X_MAX_INPUTS;=0A=
++	     i++) {=0A=
++		struct sit9531x_ref *ref =3D &sitdev->ref[i];=0A=
++=0A=
++		/* Lane 2k is INkP, 2k + 1 INkN; a register holds two pairs. */=0A=
++		pair =3D sit9531x_input_pair(i);=0A=
++		nib =3D val[(sit9531x_input_is_n(i) ? 2 : 0) + pair / 2];=0A=
++		nib =3D (pair & 1) ? nib >> 4 : nib & 0x0F;=0A=
++=0A=
++		ref->los =3D !!(nib & SIT9531X_CLKMON_LOSS);=0A=
++		ref->qual_fail =3D !ref->los &&=0A=
++				 !!(nib & (SIT9531X_CLKMON_FINE_DRIFT |=0A=
++					   SIT9531X_CLKMON_COARSE_DRIFT));=0A=
++	}=0A=
++=0A=
++	return 0;=0A=
++}=0A=
++=0A=
++/*=0A=
++ * Check if the device can lock to @src now; a differential pair is watche=
+d=0A=
++ * through its P lane.=0A=
++ */=0A=
++static bool sit9531x_prio_src_live(const struct sit9531x_dev *sitdev, u8 s=
+rc)=0A=
++{=0A=
++	u8 index =3D sit9531x_hw_src_input(src);=0A=
++=0A=
++	if (index >=3D sitdev->info->num_inputs)=0A=
++		return true;=0A=
++=0A=
++	return !sitdev->ref[index].los;=0A=
++}=0A=
++=0A=
++/*=0A=
++ * Map an N-lane source of a differential pair to its P lane, the lane its=
+ DPLL=0A=
++ * pin represents.=0A=
++ */=0A=
++static u8 sit9531x_prio_src_canon(const struct sit9531x_dev *sitdev, u8 sr=
+c)=0A=
++{=0A=
++	u8 index =3D sit9531x_hw_src_input(src);=0A=
++=0A=
++	if (index >=3D sitdev->info->num_inputs)=0A=
++		return src;=0A=
++=0A=
++	if (sit9531x_input_is_n(index) &&=0A=
++	    sitdev->ref[index].sig_mode =3D=3D SIT9531X_MODE_DE)=0A=
++		return sit9531x_input_hw_src(index - 1);=0A=
++=0A=
++	return src;=0A=
++}=0A=
++=0A=
++/*=0A=
++ * @input_idx is in hardware encoding (see sit9531x_input_hw_src()). Calle=
+r must=0A=
++ * hold sitdev->multiop_lock.=0A=
++ */=0A=
++bool sit9531x_input_prio_present(struct sit9531x_dev *sitdev, u8 pll_idx,=
+=0A=
++				 u8 input_idx)=0A=
++{=0A=
++	lockdep_assert_held(&sitdev->multiop_lock);=0A=
++=0A=
++	if (pll_idx >=3D SIT9531X_NUM_PLLS)=0A=
++		return false;=0A=
++=0A=
++	input_idx =3D sit9531x_prio_src_canon(sitdev, input_idx);=0A=
++	if (input_idx >=3D SIT9531X_PRIO_NUM_SRC)=0A=
++		return false;=0A=
++=0A=
++	return !!(sitdev->chan[pll_idx].prio_mask & BIT(input_idx));=0A=
++}=0A=
++=0A=
++/*=0A=
++ * Take the configured priorities from the hardware table: a listed source=
+ gets=0A=
++ * the first slot it occupies.=0A=
++ */=0A=
++static void sit9531x_prio_cfg_seed(struct sit9531x_dev *sitdev, u8 pll_idx=
+,=0A=
++				   const u8 *srcs)=0A=
++{=0A=
++	struct sit9531x_chan *chan =3D &sitdev->chan[pll_idx];=0A=
++	u16 seeded =3D 0;=0A=
++	u8 slot, src;=0A=
++=0A=
++	for (slot =3D 0; slot < SIT9531X_PRIO_MAX_SLOTS; slot++) {=0A=
++		src =3D srcs[slot] & SIT9531X_PRIO_NIBBLE_MASK;=0A=
++		if (!sit9531x_prio_src_usable(src))=0A=
++			continue;=0A=
++		src =3D sit9531x_prio_src_canon(sitdev, src);=0A=
++		if (seeded & BIT(src))=0A=
++			continue;=0A=
++		seeded |=3D BIT(src);=0A=
++		chan->cfg_prio[src] =3D slot;=0A=
++		chan->cfg_known |=3D BIT(src);=0A=
++	}=0A=
++=0A=
++	for (src =3D 0; src < SIT9531X_PRIO_NUM_SRC; src++) {=0A=
++		if (chan->cfg_known & BIT(src))=0A=
++			continue;=0A=
++		chan->cfg_prio[src] =3D SIT9531X_PRIO_MAX_SLOTS - 1;=0A=
++		chan->cfg_known |=3D BIT(src);=0A=
++	}=0A=
++=0A=
++	memcpy(chan->seen_srcs, srcs, sizeof(chan->seen_srcs));=0A=
++	chan->seen_valid =3D true;=0A=
++}=0A=
++=0A=
++/* Order the members by configured priority */=0A=
++static void sit9531x_prio_table_build(struct sit9531x_dev *sitdev, u8 pll_=
+idx,=0A=
++				      u16 members, u8 *srcs)=0A=
++{=0A=
++	const struct sit9531x_chan *chan =3D &sitdev->chan[pll_idx];=0A=
++	u8 order[SIT9531X_PRIO_NUM_SRC], n =3D 0, i, j, src;=0A=
++=0A=
++	for (src =3D 0; src < SIT9531X_PRIO_NUM_SRC; src++)=0A=
++		if (members & BIT(src))=0A=
++			order[n++] =3D src;=0A=
++=0A=
++	for (i =3D 1; i < n; i++) {=0A=
++		u8 cur =3D order[i];=0A=
++=0A=
++		for (j =3D i; j > 0; j--) {=0A=
++			u8 prev =3D order[j - 1];=0A=
++			u16 kc, kp;=0A=
++=0A=
++			kc =3D (chan->cfg_known & BIT(cur)) ?=0A=
++			     chan->cfg_prio[cur] : U8_MAX;=0A=
++			kp =3D (chan->cfg_known & BIT(prev)) ?=0A=
++			     chan->cfg_prio[prev] : U8_MAX;=0A=
++			if (kc =3D=3D kp) {=0A=
++				/* Keep the hardware order among equals. */=0A=
++				kc =3D chan->prio_last[cur] ?: U8_MAX;=0A=
++				kp =3D chan->prio_last[prev] ?: U8_MAX;=0A=
++			}=0A=
++			if (kp <=3D kc)=0A=
++				break;=0A=
++			order[j] =3D prev;=0A=
++		}=0A=
++		order[j] =3D cur;=0A=
++	}=0A=
++=0A=
++	/* A source keeps the lane code the table last listed it by. */=0A=
++	for (i =3D 0; i < SIT9531X_PRIO_MAX_SLOTS; i++) {=0A=
++		if (i >=3D n)=0A=
++			srcs[i] =3D SIT9531X_PRIO_SRC_NONE;=0A=
++		else if (chan->lane_known & BIT(order[i]))=0A=
++			srcs[i] =3D chan->lane_code[order[i]];=0A=
++		else=0A=
++			srcs[i] =3D order[i];=0A=
++	}=0A=
++}=0A=
++=0A=
++/*=0A=
++ * Refresh the cached membership mask, per-slot copy and first-slot array =
+of a=0A=
++ * PLL's priority table.=0A=
++ */=0A=
+ static void sit9531x_prio_mask_build(struct sit9531x_dev *sitdev, u8 pll_i=
+dx,=0A=
+ 				     const u8 *srcs)=0A=
+ {=0A=
++	struct sit9531x_chan *chan =3D &sitdev->chan[pll_idx];=0A=
++	u8 first[SIT9531X_PRIO_NUM_SRC] =3D { 0 };=0A=
++	u8 slot, src, src_canon;=0A=
+ 	u16 mask =3D 0;=0A=
+-	u8 slot;=0A=
+ =0A=
+ 	for (slot =3D 0; slot < SIT9531X_PRIO_MAX_SLOTS; slot++) {=0A=
+-		u8 src =3D srcs[slot] & SIT9531X_PRIO_NIBBLE_MASK;=0A=
++		src =3D srcs[slot];=0A=
++		src &=3D SIT9531X_PRIO_NIBBLE_MASK;=0A=
++		chan->prio_srcs[slot] =3D src;=0A=
++		src_canon =3D sit9531x_prio_src_canon(sitdev, src);=0A=
++		if (!sit9531x_prio_src_usable(src))=0A=
++			continue;=0A=
++=0A=
++		mask |=3D BIT(src_canon);=0A=
++		if (!first[src_canon]) {=0A=
++			first[src_canon] =3D slot + 1;=0A=
++			chan->lane_code[src_canon] =3D src;=0A=
++			chan->lane_known |=3D BIT(src_canon);=0A=
++		}=0A=
++	}=0A=
++=0A=
++	for (src =3D 0; src < SIT9531X_PRIO_NUM_SRC; src++)=0A=
++		chan->prio_last[src] =3D first[src];=0A=
++=0A=
++	chan->prio_mask =3D mask;=0A=
++}=0A=
++=0A=
++#define SIT9531X_HO_CLEAR_TRIES		3=0A=
++=0A=
++static int sit9531x_prio_table_read(struct sit9531x_dev *sitdev, u8 pll_id=
+x,=0A=
++				    u8 *srcs);=0A=
++static int sit9531x_chan_state_fetch(struct sit9531x_dev *sitdev, u8 pll_i=
+dx);=0A=
++=0A=
++static u8 sit9531x_prio_top_live(const struct sit9531x_dev *sitdev,=0A=
++				 const u8 *srcs)=0A=
++{=0A=
++	u8 i, src;=0A=
++=0A=
++	for (i =3D 0; i < SIT9531X_PRIO_MAX_SLOTS; i++) {=0A=
++		src =3D srcs[i] & SIT9531X_PRIO_NIBBLE_MASK;=0A=
++		src =3D sit9531x_prio_src_canon(sitdev, src);=0A=
++		if (sit9531x_prio_src_usable(src) &&=0A=
++		    sit9531x_prio_src_live(sitdev, src))=0A=
++			return src;=0A=
++	}=0A=
++=0A=
++	return SIT9531X_PRIO_SRC_NONE;=0A=
++}=0A=
++=0A=
++/*=0A=
++ * Return the code by which a table lists a canonical source, or=0A=
++ * SIT9531X_PRIO_SRC_NONE. A differential pair may be listed by its N-lane=
+ code.=0A=
++ */=0A=
++static u8 sit9531x_prio_table_code(const struct sit9531x_dev *sitdev,=0A=
++				   const u8 *srcs, u8 canon)=0A=
++{=0A=
++	u8 i, src;=0A=
++=0A=
++	for (i =3D 0; i < SIT9531X_PRIO_MAX_SLOTS; i++) {=0A=
++		src =3D srcs[i] & SIT9531X_PRIO_NIBBLE_MASK;=0A=
++		if (sit9531x_prio_src_usable(src) &&=0A=
++		    sit9531x_prio_src_canon(sitdev, src) =3D=3D canon)=0A=
++			return src;=0A=
++	}=0A=
+ =0A=
+-		if (sit9531x_prio_src_usable(src))=0A=
+-			mask |=3D BIT(src);=0A=
++	return SIT9531X_PRIO_SRC_NONE;=0A=
++}=0A=
++=0A=
++/*=0A=
++ * Pick the active selection to latch. The PLL keeps the selected source=
+=0A=
++ * unless the best live source changed; an @idle PLL, found without a=0A=
++ * reference by the poll, takes the best live source. The pick is the code=
+=0A=
++ * the table lists the source by.=0A=
++ */=0A=
++static u8 sit9531x_prio_activesel_pick(struct sit9531x_dev *sitdev,=0A=
++				       const u8 *old, const u8 *srcs, u8 cur,=0A=
++				       bool idle)=0A=
++{=0A=
++	u8 top, code, i;=0A=
++=0A=
++	top =3D sit9531x_prio_top_live(sitdev, srcs);=0A=
++	if (top !=3D SIT9531X_PRIO_SRC_NONE &&=0A=
++	    (idle || top !=3D sit9531x_prio_top_live(sitdev, old)))=0A=
++		return sit9531x_prio_table_code(sitdev, srcs, top);=0A=
++=0A=
++	cur =3D sit9531x_prio_src_canon(sitdev, cur & SIT9531X_PRIO_NIBBLE_MASK);=
+=0A=
++=0A=
++	if (sit9531x_prio_src_usable(cur) &&=0A=
++	    sit9531x_prio_src_live(sitdev, cur)) {=0A=
++		code =3D sit9531x_prio_table_code(sitdev, srcs, cur);=0A=
++		if (code !=3D SIT9531X_PRIO_SRC_NONE)=0A=
++			return code;=0A=
++	}=0A=
++=0A=
++	if (top !=3D SIT9531X_PRIO_SRC_NONE)=0A=
++		return sit9531x_prio_table_code(sitdev, srcs, top);=0A=
++=0A=
++	for (i =3D 0; i < SIT9531X_PRIO_MAX_SLOTS; i++)=0A=
++		if (sit9531x_prio_src_usable(srcs[i]))=0A=
++			return srcs[i];=0A=
++=0A=
++	return srcs[0];=0A=
++}=0A=
++=0A=
++static int sit9531x_prio_table_commit(struct sit9531x_dev *sitdev, u8 pll_=
+idx,=0A=
++				      const u8 *srcs, bool reselect)=0A=
++{=0A=
++	u8 now[SIT9531X_PRIO_MAX_SLOTS], back[SIT9531X_PRIO_MAX_SLOTS];=0A=
++	u8 val, last_old, slot, attempt, top, written =3D 0, restored =3D 0;=0A=
++	struct sit9531x_chan *chan =3D &sitdev->chan[pll_idx];=0A=
++	bool pending_before =3D chan->table_pending;=0A=
++	bool empty, ho_foreign, ho_undo =3D false, pending =3D false;=0A=
++	int rc =3D 0, prg_rc, ho_rc =3D 0;=0A=
++	u16 reg;=0A=
++=0A=
++	empty =3D true;=0A=
++	for (slot =3D 0; slot < SIT9531X_PRIO_MAX_SLOTS; slot++)=0A=
++		if (sit9531x_prio_src_usable(srcs[slot]))=0A=
++			empty =3D false;=0A=
++=0A=
++	memcpy(back, chan->table_pending ? chan->table_back : chan->prio_srcs,=0A=
++	       sizeof(back));=0A=
++=0A=
++	/*=0A=
++	 * Treat a forced holdover as set by this driver only when the table is=
+=0A=
++	 * empty, when the driver kept it for an empty table, or when a release=
+=0A=
++	 * is pending; leave any other in place.=0A=
++	 */=0A=
++	rc =3D sit9531x_read_pll_u8(sitdev, pll_idx, SIT9531X_PLL_REG_HO_CTRL,=0A=
++				  &val);=0A=
++	if (rc)=0A=
++		return rc;=0A=
++=0A=
++	if (!(val & BIT(SIT9531X_PLL_HO_FORCE_BIT)))=0A=
++		chan->ho_kept =3D false;=0A=
++	ho_foreign =3D (val & BIT(SIT9531X_PLL_HO_FORCE_BIT)) &&=0A=
++		     chan->prio_mask && !chan->ho_kept &&=0A=
++		     !chan->ho_release_pending;=0A=
++=0A=
++	rc =3D sit9531x_write_pll_u8(sitdev, pll_idx, SIT9531X_PLL_REG_HO_CTRL,=
+=0A=
++				   val | BIT(SIT9531X_PLL_HO_FORCE_BIT));=0A=
++	if (rc) {=0A=
++		/*=0A=
++		 * The write may have reached the part; the release decides the=0A=
++		 * bit as after a table write, from its value before this write.=0A=
++		 */=0A=
++		ho_undo =3D !(val & BIT(SIT9531X_PLL_HO_FORCE_BIT));=0A=
++		goto release;=0A=
++	}=0A=
++=0A=
++	usleep_range(10000, 12000);=0A=
++=0A=
++	for (slot =3D 0; slot + 1 < SIT9531X_PRIO_MAX_SLOTS; slot +=3D 2) {=0A=
++		reg =3D sit9531x_prio_reg(pll_idx, slot);=0A=
++=0A=
++		val =3D sit9531x_prio_slot_set(0, slot, srcs[slot]);=0A=
++		val =3D sit9531x_prio_slot_set(val, slot + 1, srcs[slot + 1]);=0A=
++=0A=
++		written =3D slot + 2;=0A=
++		rc =3D sit9531x_write_u8(sitdev, reg, val);=0A=
++		if (rc)=0A=
++			goto rollback;=0A=
+ 	}=0A=
+ =0A=
+-	sitdev->chan[pll_idx].prio_mask =3D mask;=0A=
++	/*=0A=
++	 * The last register holds slot 10 in [7:4] and the device's active=0A=
++	 * selection in [3:0], addressed as the slot past the last.=0A=
++	 */=0A=
++	reg =3D sit9531x_prio_reg(pll_idx, slot);=0A=
++=0A=
++	rc =3D sit9531x_read_u8(sitdev, reg, &last_old);=0A=
++	if (rc)=0A=
++		goto rollback;=0A=
++=0A=
++	val =3D sit9531x_prio_slot_set(last_old, slot, srcs[slot]);=0A=
++=0A=
++	if (!empty) {=0A=
++		u8 sel =3D sit9531x_prio_slot_get(val, slot + 1);=0A=
++		bool idle;=0A=
++=0A=
++		rc =3D sit9531x_input_mon_fetch(sitdev);=0A=
++		if (rc)=0A=
++			goto rollback;=0A=
++		idle =3D reselect && (!chan->locked || chan->inner_lol ||=0A=
++				    chan->mode || chan->ho_freeze);=0A=
++		sel =3D sit9531x_prio_activesel_pick(sitdev, chan->prio_srcs,=0A=
++						   srcs, sel, idle);=0A=
++		val =3D sit9531x_prio_slot_set(val, slot + 1, sel);=0A=
++	}=0A=
++=0A=
++	written =3D SIT9531X_PRIO_MAX_SLOTS;=0A=
++	rc =3D sit9531x_write_u8(sitdev, reg, val);=0A=
++	if (rc)=0A=
++		goto rollback;=0A=
++=0A=
++rollback:=0A=
++	if (rc && written) {=0A=
++		for (slot =3D 0; slot < written; slot +=3D 2) {=0A=
++			const u8 *prev =3D &chan->prio_srcs[slot];=0A=
++			u8 old;=0A=
++=0A=
++			if (slot + 1 < SIT9531X_PRIO_MAX_SLOTS) {=0A=
++				old =3D sit9531x_prio_slot_set(0, slot, prev[0]);=0A=
++				old =3D sit9531x_prio_slot_set(old, slot + 1,=0A=
++							     prev[1]);=0A=
++			} else {=0A=
++				old =3D last_old;=0A=
++			}=0A=
++			if (sit9531x_write_u8(sitdev,=0A=
++					      sit9531x_prio_reg(pll_idx, slot),=0A=
++					      old))=0A=
++				break;=0A=
++=0A=
++			restored =3D slot + 2;=0A=
++		}=0A=
++		pending =3D restored < written;=0A=
++		written =3D restored;=0A=
++	}=0A=
++=0A=
++	/*=0A=
++	 * Latch unconditionally: the PLL uses the register contents only after=
+=0A=
++	 * a latch.=0A=
++	 */=0A=
++	prg_rc =3D sit9531x_prio_prg_commit(sitdev);=0A=
++	if (prg_rc && !rc) {=0A=
++		pending =3D true;=0A=
++		rc =3D prg_rc;=0A=
++	}=0A=
++	/* A latch starts a new acquisition; see sit9531x_reselect(). */=0A=
++	if (!prg_rc) {=0A=
++		chan->tracked =3D false;=0A=
++		chan->stall_polls =3D 0;=0A=
++	}=0A=
++=0A=
++	if (!rc) {=0A=
++		sit9531x_prio_mask_build(sitdev, pll_idx, srcs);=0A=
++		/* Re-select compares against this table's best live source */=0A=
++		top =3D sit9531x_prio_top_live(sitdev, srcs);=0A=
++		if (top !=3D chan->live_top)=0A=
++			chan->stall_shift =3D 0;=0A=
++		chan->live_top =3D top;=0A=
++		memcpy(chan->seen_srcs, srcs, sizeof(chan->seen_srcs));=0A=
++		chan->seen_valid =3D true;=0A=
++		chan->table_pending =3D false;=0A=
++	} else if (pending || pending_before) {=0A=
++		sit9531x_prio_mask_build(sitdev, pll_idx, back);=0A=
++		memcpy(chan->table_back, back, sizeof(chan->table_back));=0A=
++		chan->table_pending =3D true;=0A=
++	} else if (!sit9531x_prio_table_read(sitdev, pll_idx, now)) {=0A=
++		sit9531x_prio_mask_build(sitdev, pll_idx, now);=0A=
++		memcpy(chan->seen_srcs, now, sizeof(chan->seen_srcs));=0A=
++		chan->seen_valid =3D true;=0A=
++	}=0A=
++=0A=
++release:=0A=
++	/*=0A=
++	 * An empty table keeps the forced holdover; the PLL uses the source in=
+=0A=
++	 * the selection nibble, which still names the old one.=0A=
++	 */=0A=
++	if (!chan->prio_mask && !ho_undo) {=0A=
++		dev_dbg(sitdev->dev,=0A=
++			"PLL%c: no source listed, holdover kept\n",=0A=
++			'A' + pll_idx);=0A=
++		chan->ho_release_pending =3D false;=0A=
++		chan->ho_kept =3D true;=0A=
++		goto out;=0A=
++	}=0A=
++=0A=
++	if (ho_foreign) {=0A=
++		dev_dbg(sitdev->dev,=0A=
++			"PLL%c: holdover was forced before the write, left in place\n",=0A=
++			'A' + pll_idx);=0A=
++		goto out;=0A=
++	}=0A=
++=0A=
++	if (chan->table_pending) {=0A=
++		dev_dbg(sitdev->dev,=0A=
++			"PLL%c: priority table restore pending, holdover kept\n",=0A=
++			'A' + pll_idx);=0A=
++		chan->ho_release_pending =3D true;=0A=
++		goto out;=0A=
++	}=0A=
++=0A=
++	for (attempt =3D 0; attempt < SIT9531X_HO_CLEAR_TRIES; attempt++) {=0A=
++		ho_rc =3D sit9531x_update_pll_u8(sitdev, pll_idx,=0A=
++					       SIT9531X_PLL_REG_HO_CTRL,=0A=
++					       BIT(SIT9531X_PLL_HO_FORCE_BIT),=0A=
++					       0);=0A=
++		if (!ho_rc)=0A=
++			break;=0A=
++		usleep_range(1000, 2000);=0A=
++	}=0A=
++	if (ho_rc) {=0A=
++		dev_err(sitdev->dev, "PLL%c left in forced holdover: %d\n",=0A=
++			'A' + pll_idx, ho_rc);=0A=
++		if (!rc)=0A=
++			rc =3D ho_rc;=0A=
++	}=0A=
++	chan->ho_release_pending =3D !!ho_rc;=0A=
++	if (!ho_rc)=0A=
++		chan->ho_kept =3D false;=0A=
++=0A=
++out:=0A=
++	/* The core reads the pin getters as soon as the setter returns. */=0A=
++	if (sit9531x_chan_state_fetch(sitdev, pll_idx))=0A=
++		chan->stale =3D true;=0A=
++=0A=
++	return rc;=0A=
 +}=0A=
 +=0A=
 +/* Caller must hold sitdev->multiop_lock. */=0A=
@@ -653,2167 +994,1761 @@ x,=0A=
 +	return 0;=0A=
 +}=0A=
 +=0A=
-+/* The latches INTRB reports, each with its sticky bits */=0A=
-+static const struct {=0A=
-+	unsigned int reg;=0A=
-+	u8 bits;=0A=
-+} sit9531x_notifs[] =3D {=0A=
-+	{ SIT9531X_REG_OUTER_LOL_NOTIF, GENMASK(3, 0) },=0A=
-+	{ SIT9531X_REG_HO_FREEZE_NOTIF, GENMASK(7, 6) | GENMASK(3, 0) },=0A=
-+	{ SIT9531X_REG_PLL_INNER_LOL_NOTIF, GENMASK(7, 6) | GENMASK(3, 0) },=0A=
-+	{ SIT9531X_REG_CMON_NOTIF, GENMASK(5, 4) | GENMASK(1, 0) },=0A=
-+	{ SIT9531X_REG_EEPROM_NOTIF, GENMASK(7, 0) },=0A=
-+	{ SIT9531X_REG_EEPROM_BUS_NOTIF, GENMASK(4, 0) },=0A=
-+	{ SIT9531X_CLKMON_P_NOTIF_01, GENMASK(7, 0) },=0A=
-+	{ SIT9531X_CLKMON_P_NOTIF_23, GENMASK(7, 0) },=0A=
-+	{ SIT9531X_CLKMON_N_NOTIF_01, GENMASK(7, 0) },=0A=
-+	{ SIT9531X_CLKMON_N_NOTIF_23, GENMASK(7, 0) },=0A=
-+};=0A=
++/*=0A=
++ * Rewrite a PLL's table for a new member set; skip an unchanged table, si=
+nce=0A=
++ * each write forces holdover.=0A=
++ */=0A=
++static int sit9531x_prio_table_apply(struct sit9531x_dev *sitdev, u8 pll_i=
+dx,=0A=
++				     u16 members)=0A=
++{=0A=
++	u8 srcs[SIT9531X_PRIO_MAX_SLOTS];=0A=
++=0A=
++	if (hweight16(members) > SIT9531X_PRIO_MAX_SLOTS)=0A=
++		return -ENOSPC;=0A=
++=0A=
++	sit9531x_prio_table_build(sitdev, pll_idx, members, srcs);=0A=
++	if (!memcmp(srcs, sitdev->chan[pll_idx].prio_srcs, sizeof(srcs)))=0A=
++		return 0;=0A=
++=0A=
++	return sit9531x_prio_table_commit(sitdev, pll_idx, srcs, false);=0A=
++}=0A=
 +=0A=
 +/*=0A=
-+ * Write back the set bits of each write-1-to-clear latch; @latched is tru=
-e if=0A=
-+ * any was set. Caller must hold sitdev->multiop_lock.=0A=
++ * Removing the last source leaves an empty table, which keeps the PLL in=
+=0A=
++ * holdover. Caller must hold sitdev->multiop_lock.=0A=
 + */=0A=
-+static int sit9531x_clear_notifications(struct sit9531x_dev *sitdev,=0A=
-+					bool *latched)=0A=
++int sit9531x_input_prio_remove(struct sit9531x_dev *sitdev, u8 pll_idx,=0A=
++			       u8 input_idx)=0A=
 +{=0A=
-+	unsigned int i;=0A=
-+	u8 val;=0A=
-+	int rc;=0A=
++	struct sit9531x_chan *chan;=0A=
 +=0A=
 +	lockdep_assert_held(&sitdev->multiop_lock);=0A=
 +=0A=
-+	*latched =3D false;=0A=
-+	for (i =3D 0; i < ARRAY_SIZE(sit9531x_notifs); i++) {=0A=
-+		rc =3D sit9531x_read_u8(sitdev, sit9531x_notifs[i].reg, &val);=0A=
-+		if (rc)=0A=
-+			return rc;=0A=
-+		val &=3D sit9531x_notifs[i].bits;=0A=
-+		if (!val)=0A=
-+			continue;=0A=
-+		*latched =3D true;=0A=
-+		rc =3D sit9531x_write_u8(sitdev, sit9531x_notifs[i].reg, val);=0A=
-+		if (rc)=0A=
-+			return rc;=0A=
-+	}=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+/* Read the lane's receiver state from the Page 0x02 force and state bits =
-*/=0A=
-+static int sit9531x_ref_state_fetch(struct sit9531x_dev *sitdev, u8 index)=
-=0A=
-+{=0A=
-+	unsigned int force_reg, state_reg;=0A=
-+	struct sit9531x_ref *ref;=0A=
-+	u8 pair, force, state;=0A=
-+	int rc;=0A=
-+=0A=
-+	/* The XO (index SIT9531X_MAX_INPUTS) has no receiver to read. */=0A=
-+	if (index >=3D SIT9531X_MAX_INPUTS)=0A=
++	if (pll_idx >=3D SIT9531X_NUM_PLLS)=0A=
++		return -EINVAL;=0A=
++	input_idx =3D sit9531x_prio_src_canon(sitdev, input_idx);=0A=
++	if (input_idx >=3D SIT9531X_PRIO_NUM_SRC)=0A=
 +		return -EINVAL;=0A=
 +=0A=
-+	ref =3D &sitdev->ref[index];=0A=
-+	pair =3D sit9531x_input_pair(index);=0A=
-+=0A=
-+	/*=0A=
-+	 * A lane is disabled only while its force bit overrides it off; with=0A=
-+	 * the force bit clear the loaded configuration sets it.=0A=
-+	 */=0A=
-+	sit9531x_input_get_regs(sitdev, index, &force_reg, &state_reg);=0A=
-+=0A=
-+	rc =3D sit9531x_read_u8(sitdev, force_reg, &force);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+	rc =3D sit9531x_read_u8(sitdev, state_reg, &state);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	ref->enabled =3D !((force & BIT(pair)) && !(state & BIT(pair)));=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Read CLKINx_INPUT_MODE into both lanes of the pair; a pair with neither=
- SE=0A=
-+ * lane enabled is differential.=0A=
-+ */=0A=
-+static int sit9531x_input_mode_fetch(struct sit9531x_dev *sitdev, u8 pair)=
-=0A=
-+{=0A=
-+	enum sit9531x_signal_mode sig_mode;=0A=
-+	u8 mode;=0A=
-+	int rc;=0A=
-+=0A=
-+	rc =3D sit9531x_read_u8(sitdev, SIT9531X_REG_IN_MODE(pair), &mode);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	if (mode & (SIT9531X_IN_MODE_SE_P_EN | SIT9531X_IN_MODE_SE_N_EN))=0A=
-+		sig_mode =3D SIT9531X_MODE_SE;=0A=
-+	else=0A=
-+		sig_mode =3D SIT9531X_MODE_DE;=0A=
-+=0A=
-+	sitdev->ref[pair * 2].sig_mode =3D sig_mode;=0A=
-+	sitdev->ref[pair * 2 + 1].sig_mode =3D sig_mode;=0A=
-+=0A=
-+	dev_dbg(sitdev->dev, "CLKIN%u mode reg 0x%02x -> %s\n", pair, mode,=0A=
-+		sig_mode =3D=3D SIT9531X_MODE_DE ? "differential" : "single-ended");=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+/* Read the PLL active-state bit (PLL page reg 0x02 bit 0). */=0A=
-+static int sit9531x_pll_is_active(struct sit9531x_dev *sitdev, u8 pll_idx,=
-=0A=
-+				  bool *active)=0A=
-+{=0A=
-+	int rc;=0A=
-+	u8 v;=0A=
-+=0A=
-+	rc =3D sit9531x_read_pll_u8(sitdev, pll_idx, SIT9531X_PLL_REG_ACTIVE, &v)=
-;=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	*active =3D !!(v & SIT9531X_PLL_ACTIVE_BIT);=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Manual active select (PLL_CONFIG1F_PLL bit 6) uses the table writes and=
- is=0A=
-+ * reported AUTOMATIC. Manual input select (MISCINNER_PLL bit 5) uses the=
-=0A=
-+ * input-select pins, or GPIO_INPUT_FUNC_CTRL5..8 when bit 4 is set, and i=
-s=0A=
-+ * reported MANUAL. Caller must hold sitdev->multiop_lock.=0A=
-+ */=0A=
-+static int sit9531x_chan_select_fetch(struct sit9531x_dev *sitdev, u8 pll_=
-idx)=0A=
-+{=0A=
-+	struct sit9531x_chan *chan =3D &sitdev->chan[pll_idx];=0A=
-+	bool manual_input =3D false;=0A=
-+	u8 cfg, misc, sel;=0A=
-+	int rc;=0A=
-+=0A=
-+	rc =3D sit9531x_read_pll_u8(sitdev, pll_idx, SIT9531X_PLL_REG_CONFIG1F,=
-=0A=
-+				  &cfg);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+	if (!(cfg & SIT9531X_PLL_CONFIG1F_MANUAL_SEL))=0A=
-+		goto record;=0A=
-+=0A=
-+	rc =3D sit9531x_read_pll_u8(sitdev, pll_idx, SIT9531X_PLL_REG_MISCINNER,=
-=0A=
-+				  &misc);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+	if (!(misc & SIT9531X_PLL_MISCINNER_MAN_IN_SEL)) {=0A=
-+		dev_dbg(sitdev->dev,=0A=
-+			"PLL%c: manual active select, the selection uses the priorities\n",=0A=
-+			'A' + pll_idx);=0A=
-+		goto record;=0A=
-+	}=0A=
-+=0A=
-+	rc =3D sit9531x_read_u8(sitdev, SIT9531X_REG_MAN_IN_SEL(pll_idx), &sel);=
-=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+	manual_input =3D true;=0A=
-+	if (sel & SIT9531X_MAN_IN_SEL_FROM_REG) {=0A=
-+		sel =3D FIELD_GET(SIT9531X_MAN_IN_SEL_MASK, sel);=0A=
-+		dev_dbg(sitdev->dev,=0A=
-+			"PLL%c: the profile selects its reference from the register, input code=
- %u; reported as manual\n",=0A=
-+			'A' + pll_idx, sel);=0A=
-+	} else {=0A=
-+		dev_dbg(sitdev->dev,=0A=
-+			"PLL%c: the profile selects its reference from the input-select pins; r=
-eported as manual\n",=0A=
-+			'A' + pll_idx);=0A=
-+	}=0A=
-+=0A=
-+record:=0A=
-+	chan->manual_input =3D manual_input;=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Read the PLL's run, lock and holdover state, mode, selection and priori=
-ty=0A=
-+ * table.=0A=
-+ */=0A=
-+static int sit9531x_chan_state_fetch(struct sit9531x_dev *sitdev, u8 pll_i=
-dx)=0A=
-+{=0A=
-+	u8 status, outer_lol, input_sel, inner_lol, ho_freeze, activesel_reg;=0A=
-+	struct sit9531x_chan *chan =3D &sitdev->chan[pll_idx];=0A=
-+	u8 srcs[SIT9531X_PRIO_MAX_SLOTS];=0A=
-+	u8 pll_status_1;=0A=
-+	bool active;=0A=
-+	int rc;=0A=
-+=0A=
-+	/*=0A=
-+	 * On an inactive PLL the loss-of-lock bit stays clear and reads as=0A=
-+	 * locked.=0A=
-+	 */=0A=
-+	rc =3D sit9531x_pll_is_active(sitdev, pll_idx, &active);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	rc =3D sit9531x_read_pll_u8(sitdev, pll_idx,=0A=
-+				  SIT9531X_PLL_REG_STATUS, &status);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	rc =3D sit9531x_read_u8(sitdev, SIT9531X_REG_OUTER_LOL_STATUS,=0A=
-+			      &outer_lol);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	/*=0A=
-+	 * The active selection is CLK_ACTIVESEL_PLL, the low nibble of the last=
-=0A=
-+	 * register of the PLL's Page 1 priority block. PLL-page 0x29 is a=0A=
-+	 * config register.=0A=
-+	 */=0A=
-+	activesel_reg =3D SIT9531X_PRIO_BASE_REG +=0A=
-+			SIT9531X_PRIO_REGS_PER_PLL * pll_idx +=0A=
-+			SIT9531X_PRIO_ACTIVESEL_OFF;=0A=
-+	rc =3D sit9531x_read_u8(sitdev,=0A=
-+			      SIT9531X_REG(SIT9531X_PAGE_PRIOSYS,=0A=
-+					   activesel_reg),=0A=
-+			      &input_sel);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	rc =3D sit9531x_read_u8(sitdev, SIT9531X_REG_PLL_INNER_LOL_STATUS,=0A=
-+			      &inner_lol);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	rc =3D sit9531x_read_u8(sitdev, SIT9531X_REG_HO_FREEZE_STATUS,=0A=
-+			      &ho_freeze);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	rc =3D sit9531x_read_pll_u8(sitdev, pll_idx, SIT9531X_PLL_REG_STATUS_1,=
-=0A=
-+				  &pll_status_1);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	rc =3D sit9531x_prio_table_read(sitdev, pll_idx, srcs);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	sit9531x_prio_mask_build(sitdev, pll_idx, srcs);=0A=
-+=0A=
-+	/* STATUS_1_GENERIC reports loss of lock, so invert it. */=0A=
-+	chan->active =3D active;=0A=
-+	chan->locked =3D active && !(outer_lol & BIT(pll_idx));=0A=
-+	chan->mode =3D !!(status & SIT9531X_PLL_STATUS_OUTER_DIS);=0A=
-+	chan->selected_ref =3D=0A=
-+		sit9531x_hw_src_input(input_sel & SIT9531X_PRIO_NIBBLE_MASK);=0A=
-+	chan->inner_lol =3D !!(inner_lol & BIT(pll_idx));=0A=
-+	chan->ho_freeze =3D !!(ho_freeze & BIT(pll_idx));=0A=
-+	chan->ho_valid =3D !!(pll_status_1 & SIT9531X_PLL_STATUS_1_HO_VALID);=0A=
-+	chan->stale =3D false;=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Read routing from the PLL output map registers and drive state from the=
- Hi-Z=0A=
-+ * force bits.=0A=
-+ */=0A=
-+static int sit9531x_out_state_fetch(struct sit9531x_dev *sitdev, u8 index)=
-=0A=
-+{=0A=
-+	struct sit9531x_out *out =3D &sitdev->out[index];=0A=
-+	u8 map_lo, map_hi, slot, bit, claimed;=0A=
-+	bool muted, part;=0A=
-+	int pll_idx;=0A=
-+	u16 mask;=0A=
-+	int rc;=0A=
-+=0A=
-+	slot =3D sitdev->info->clkout_map[index];=0A=
-+=0A=
-+	rc =3D sit9531x_output_mode_fetch(sitdev, index);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	rc =3D sit9531x_output_forced_hiz(sitdev, index, &muted, &part);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	sitdev->out[index].part_muted =3D part;=0A=
-+=0A=
-+	/*=0A=
-+	 * Each PLL page holds a 12-bit output-enable mask: OUT_MAP_LO bits 0-7=
-=0A=
-+	 * and OUT_MAP_HI[3:0] bits 8-11. PLLA and PLLB map slot n to bit n,=0A=
-+	 * PLLC and PLLD to bit 11 - n, as in the documented procedures.=0A=
-+	 */=0A=
-+	claimed =3D 0;=0A=
-+	for (pll_idx =3D 0; pll_idx < SIT9531X_NUM_PLLS; pll_idx++) {=0A=
-+		rc =3D sit9531x_read_pll_u8(sitdev, pll_idx,=0A=
-+					  SIT9531X_PLL_REG_OUT_MAP_LO, &map_lo);=0A=
-+		if (rc)=0A=
-+			return rc;=0A=
-+=0A=
-+		rc =3D sit9531x_read_pll_u8(sitdev, pll_idx,=0A=
-+					  SIT9531X_PLL_REG_OUT_MAP_HI, &map_hi);=0A=
-+		if (rc)=0A=
-+			return rc;=0A=
-+=0A=
-+		mask =3D map_lo | (map_hi & GENMASK(3, 0)) << 8;=0A=
-+		bit =3D pll_idx < 2 ? slot : SIT9531X_MAX_OUTPUTS - 1 - slot;=0A=
-+		if (mask & BIT(bit))=0A=
-+			claimed |=3D BIT(pll_idx);=0A=
-+	}=0A=
-+=0A=
-+	if (!claimed) {=0A=
-+		out->pll_idx =3D 0;=0A=
-+		out->routed =3D false;=0A=
-+		out->enabled =3D false;=0A=
++	chan =3D &sitdev->chan[pll_idx];=0A=
++	if (!(chan->prio_mask & BIT(input_idx)))=0A=
 +		return 0;=0A=
++=0A=
++	return sit9531x_prio_table_apply(sitdev, pll_idx,=0A=
++					 chan->prio_mask & ~BIT(input_idx));=0A=
+ }=0A=
+ =0A=
+-/* Caller must hold sitdev->multiop_lock. */=0A=
+-static int sit9531x_prio_table_read(struct sit9531x_dev *sitdev, u8 pll_id=
+x,=0A=
+-				    u8 *srcs)=0A=
++/*=0A=
++ * A source the PLL never listed gets the priority of the last slot. Calle=
+r must=0A=
++ * hold sitdev->multiop_lock.=0A=
++ */=0A=
++int sit9531x_input_prio_add(struct sit9531x_dev *sitdev, u8 pll_idx,=0A=
++			    u8 input_idx)=0A=
+ {=0A=
+-	u8 val, slot;=0A=
+-	int rc;=0A=
++	struct sit9531x_chan *chan;=0A=
+ =0A=
+-	for (slot =3D 0; slot < SIT9531X_PRIO_MAX_SLOTS; slot++) {=0A=
+-		rc =3D sit9531x_read_u8(sitdev,=0A=
+-				      sit9531x_prio_reg(pll_idx, slot), &val);=0A=
+-		if (rc)=0A=
+-			return rc;=0A=
++	lockdep_assert_held(&sitdev->multiop_lock);=0A=
+ =0A=
+-		srcs[slot] =3D sit9531x_prio_slot_get(val, slot);=0A=
+-	}=0A=
++	if (pll_idx >=3D SIT9531X_NUM_PLLS)=0A=
++		return -EINVAL;=0A=
++	input_idx =3D sit9531x_prio_src_canon(sitdev, input_idx);=0A=
++	if (input_idx >=3D SIT9531X_PRIO_NUM_SRC)=0A=
++		return -EINVAL;=0A=
+ =0A=
+-	return 0;=0A=
++	chan =3D &sitdev->chan[pll_idx];=0A=
++	if (chan->prio_mask & BIT(input_idx))=0A=
++		return 0;=0A=
++=0A=
++	return sit9531x_prio_table_apply(sitdev, pll_idx,=0A=
++					 chan->prio_mask | BIT(input_idx));=0A=
+ }=0A=
+ =0A=
+ /* The latches INTRB reports, each with its sticky bits */=0A=
+@@ -508,7 +1226,8 @@ static int sit9531x_pll_is_active(struct sit9531x_dev =
+*sitdev, u8 pll_idx,=0A=
+ static int sit9531x_chan_select_fetch(struct sit9531x_dev *sitdev, u8 pll_=
+idx)=0A=
+ {=0A=
+ 	struct sit9531x_chan *chan =3D &sitdev->chan[pll_idx];=0A=
+-	bool manual_input =3D false;=0A=
++	bool manual_input =3D false, manual_any =3D false;=0A=
++	u8 manual_ref =3D SIT9531X_REF_INVALID;=0A=
+ 	u8 cfg, misc, sel;=0A=
+ 	int rc;=0A=
+ =0A=
+@@ -534,8 +1253,13 @@ static int sit9531x_chan_select_fetch(struct sit9531x=
+_dev *sitdev, u8 pll_idx)=0A=
+ 	if (rc)=0A=
+ 		return rc;=0A=
+ 	manual_input =3D true;=0A=
++	manual_any =3D !(sel & SIT9531X_MAN_IN_SEL_FROM_REG) ||=0A=
++		     (sel & SIT9531X_MAN_IN_SEL_INDIRECT);=0A=
+ 	if (sel & SIT9531X_MAN_IN_SEL_FROM_REG) {=0A=
+ 		sel =3D FIELD_GET(SIT9531X_MAN_IN_SEL_MASK, sel);=0A=
++		manual_ref =3D=0A=
++			sit9531x_hw_src_input(sit9531x_prio_src_canon(sitdev,=0A=
++								      sel));=0A=
+ 		dev_dbg(sitdev->dev,=0A=
+ 			"PLL%c: the profile selects its reference from the register, input code=
+ %u; reported as manual\n",=0A=
+ 			'A' + pll_idx, sel);=0A=
+@@ -544,24 +1268,81 @@ static int sit9531x_chan_select_fetch(struct sit9531=
+x_dev *sitdev, u8 pll_idx)=0A=
+ 			"PLL%c: the profile selects its reference from the input-select pins; r=
+eported as manual\n",=0A=
+ 			'A' + pll_idx);=0A=
+ 	}=0A=
++	/*=0A=
++	 * The select pins and the indirect choice are not read here: a PLL=0A=
++	 * found on them again keeps the input it last tracked.=0A=
++	 */=0A=
++	if (manual_any && chan->manual_input && chan->manual_any)=0A=
++		manual_ref =3D chan->manual_ref;=0A=
+ =0A=
+ record:=0A=
+ 	chan->manual_input =3D manual_input;=0A=
++	chan->manual_any =3D manual_any;=0A=
++	chan->manual_ref =3D manual_ref;=0A=
+ =0A=
+ 	return 0;=0A=
+ }=0A=
+ =0A=
++/*=0A=
++ * Read the reference the device feeds a PLL from the debug status bus; th=
+e=0A=
++ * active selection does not change on a fallback. The caller rules out fr=
+ee-run=0A=
++ * first and must hold sitdev->multiop_lock.=0A=
++ */=0A=
++static int sit9531x_chan_routed_ref_read(struct sit9531x_dev *sitdev,=0A=
++					 u8 pll_idx, u8 *ref)=0A=
++{=0A=
++	int rc, lock_rc;=0A=
++	u8 v, i;=0A=
++=0A=
++	lockdep_assert_held(&sitdev->multiop_lock);=0A=
++=0A=
++	rc =3D sit9531x_write_pll_u8(sitdev, pll_idx, SIT9531X_PLL_REG_DEBUG,=0A=
++				   SIT9531X_PLL_DEBUG_UNLOCK);=0A=
++	if (rc)=0A=
++		goto relock;=0A=
++=0A=
++	rc =3D sit9531x_write_pll_u8(sitdev, pll_idx,=0A=
++				   SIT9531X_PLL_REG_DBG_STATUS_ADDR,=0A=
++				   SIT9531X_DBG_STATUS_ROUTED_SRC);=0A=
++	if (rc)=0A=
++		goto relock;=0A=
++=0A=
++	/* The first reads return earlier latches; the last is current. */=0A=
++	for (i =3D 0; i < SIT9531X_DBG_STATUS_READS; i++) {=0A=
++		rc =3D sit9531x_read_pll_u8(sitdev, pll_idx,=0A=
++					  SIT9531X_PLL_REG_DBG_STATUS_DATA,=0A=
++					  &v);=0A=
++		if (rc)=0A=
++			goto relock;=0A=
 +	}=0A=
 +=0A=
-+	out->pll_idx =3D __ffs(claimed);=0A=
-+	out->routed =3D true;=0A=
-+	out->enabled =3D !muted;=0A=
++	/*=0A=
++	 * Canonicalize like the table entries: a differential pair fed through=
+=0A=
++	 * its N-lane code is the P-lane pin.=0A=
++	 */=0A=
++	v =3D sit9531x_prio_src_canon(sitdev, v & SIT9531X_DBG_ROUTED_SRC_MASK);=
+=0A=
++	*ref =3D sit9531x_hw_src_input(v);=0A=
 +=0A=
-+	if (claimed & (claimed - 1))=0A=
-+		dev_warn(sitdev->dev,=0A=
-+			 "OUT%u is in the output-enable mask of more than one PLL (0x%x); takin=
-g PLL%c\n",=0A=
-+			 index, claimed, 'A' + out->pll_idx);=0A=
++relock:=0A=
++	lock_rc =3D sit9531x_write_pll_close(sitdev, pll_idx,=0A=
++					   SIT9531X_PLL_REG_DEBUG,=0A=
++					   SIT9531X_PLL_DEBUG_LOCK);=0A=
++	sitdev->chan[pll_idx].key_pending =3D !!lock_rc;=0A=
 +=0A=
-+	return 0;=0A=
++	return rc ? rc : lock_rc;=0A=
 +}=0A=
 +=0A=
-+/*=0A=
-+ * Build ref->pll_mask from the priority tables of the PLLs that select by=
+ /*=0A=
+  * Read the PLL's run, lock and holdover state, mode, selection and priori=
+ty=0A=
+  * table.=0A=
+  */=0A=
+ static int sit9531x_chan_state_fetch(struct sit9531x_dev *sitdev, u8 pll_i=
+dx)=0A=
+ {=0A=
+-	u8 status, outer_lol, input_sel, inner_lol, ho_freeze, activesel_reg;=0A=
++	u8 status, outer_lol, inner_lol, ho_freeze, pll_status_1;=0A=
+ 	struct sit9531x_chan *chan =3D &sitdev->chan[pll_idx];=0A=
+ 	u8 srcs[SIT9531X_PRIO_MAX_SLOTS];=0A=
+-	u8 pll_status_1;=0A=
+-	bool active;=0A=
++	u8 routed =3D SIT9531X_REF_INVALID;=0A=
++	bool active, tracking;=0A=
+ 	int rc;=0A=
+ =0A=
+ 	/*=0A=
+@@ -582,21 +1363,6 @@ static int sit9531x_chan_state_fetch(struct sit9531x_=
+dev *sitdev, u8 pll_idx)=0A=
+ 	if (rc)=0A=
+ 		return rc;=0A=
+ =0A=
+-	/*=0A=
+-	 * The active selection is CLK_ACTIVESEL_PLL, the low nibble of the last=
 =0A=
-+ * priority; it decides when a receiver may be powered down. Needs the sel=
-ect=0A=
-+ * modes. Caller must hold sitdev->multiop_lock.=0A=
-+ */=0A=
-+static int sit9531x_ref_pll_mask_fetch(struct sit9531x_dev *sitdev)=0A=
-+{=0A=
-+	u8 srcs[SIT9531X_PRIO_MAX_SLOTS];=0A=
-+	u8 pll_idx, slot, index;=0A=
-+	int rc;=0A=
+-	 * register of the PLL's Page 1 priority block. PLL-page 0x29 is a=0A=
+-	 * config register.=0A=
+-	 */=0A=
+-	activesel_reg =3D SIT9531X_PRIO_BASE_REG +=0A=
+-			SIT9531X_PRIO_REGS_PER_PLL * pll_idx +=0A=
+-			SIT9531X_PRIO_ACTIVESEL_OFF;=0A=
+-	rc =3D sit9531x_read_u8(sitdev,=0A=
+-			      SIT9531X_REG(SIT9531X_PAGE_PRIOSYS,=0A=
+-					   activesel_reg),=0A=
+-			      &input_sel);=0A=
+-	if (rc)=0A=
+-		return rc;=0A=
+-=0A=
+ 	rc =3D sit9531x_read_u8(sitdev, SIT9531X_REG_PLL_INNER_LOL_STATUS,=0A=
+ 			      &inner_lol);=0A=
+ 	if (rc)=0A=
+@@ -607,23 +1373,48 @@ static int sit9531x_chan_state_fetch(struct sit9531x=
+_dev *sitdev, u8 pll_idx)=0A=
+ 	if (rc)=0A=
+ 		return rc;=0A=
+ =0A=
++	/*=0A=
++	 * Read the routed reference only while the PLL tracks one; in free-run=
+=0A=
++	 * it has none.=0A=
++	 */=0A=
++	tracking =3D active && !(outer_lol & BIT(pll_idx)) &&=0A=
++		   !(status & SIT9531X_PLL_STATUS_OUTER_DIS) &&=0A=
++		   !(ho_freeze & BIT(pll_idx));=0A=
++	if (tracking) {=0A=
++		rc =3D sit9531x_chan_routed_ref_read(sitdev, pll_idx, &routed);=0A=
++		if (rc)=0A=
++			return rc;=0A=
++	}=0A=
 +=0A=
-+	for (pll_idx =3D 0; pll_idx < SIT9531X_NUM_PLLS; pll_idx++) {=0A=
-+		/* A PLL on manual input select does not use its table */=0A=
-+		if (sitdev->chan[pll_idx].manual_input)=0A=
-+			continue;=0A=
-+=0A=
+ 	rc =3D sit9531x_read_pll_u8(sitdev, pll_idx, SIT9531X_PLL_REG_STATUS_1,=
+=0A=
+ 				  &pll_status_1);=0A=
+ 	if (rc)=0A=
+ 		return rc;=0A=
+ =0A=
+-	rc =3D sit9531x_prio_table_read(sitdev, pll_idx, srcs);=0A=
+-	if (rc)=0A=
+-		return rc;=0A=
++	/* Keep the cached table while its write-back is pending */=0A=
++	if (!chan->table_pending) {=0A=
 +		rc =3D sit9531x_prio_table_read(sitdev, pll_idx, srcs);=0A=
 +		if (rc)=0A=
 +			return rc;=0A=
 +=0A=
-+		for (slot =3D 0; slot < SIT9531X_PRIO_MAX_SLOTS; slot++) {=0A=
-+			index =3D sit9531x_hw_src_input(srcs[slot]);=0A=
-+			if (index >=3D sitdev->info->num_inputs)=0A=
-+				continue;=0A=
-+=0A=
-+			/*=0A=
-+			 * A differential pair exposes only its P lane; count an=0A=
-+			 * N-lane entry as the P lane.=0A=
-+			 */=0A=
-+			if (sit9531x_input_is_n(index) &&=0A=
-+			    sitdev->ref[index].sig_mode =3D=3D SIT9531X_MODE_DE)=0A=
-+				index--;=0A=
-+=0A=
-+			sitdev->ref[index].pll_mask |=3D BIT(pll_idx);=0A=
-+		}=0A=
++		sit9531x_prio_mask_build(sitdev, pll_idx, srcs);=0A=
+ =0A=
+-	sit9531x_prio_mask_build(sitdev, pll_idx, srcs);=0A=
++		/*=0A=
++		 * A table that differs from the last one written was changed=0A=
++		 * outside the driver; take it as the configuration.=0A=
++		 */=0A=
++		if (!chan->seen_valid ||=0A=
++		    memcmp(srcs, chan->seen_srcs, sizeof(chan->seen_srcs)))=0A=
++			sit9531x_prio_cfg_seed(sitdev, pll_idx, srcs);=0A=
 +	}=0A=
+ =0A=
+ 	/* STATUS_1_GENERIC reports loss of lock, so invert it. */=0A=
+ 	chan->active =3D active;=0A=
+ 	chan->locked =3D active && !(outer_lol & BIT(pll_idx));=0A=
+ 	chan->mode =3D !!(status & SIT9531X_PLL_STATUS_OUTER_DIS);=0A=
+-	chan->selected_ref =3D=0A=
+-		sit9531x_hw_src_input(input_sel & SIT9531X_PRIO_NIBBLE_MASK);=0A=
++	chan->routed_ref =3D routed;=0A=
++	if (chan->manual_input && routed !=3D SIT9531X_REF_INVALID)=0A=
++		chan->manual_ref =3D routed;=0A=
+ 	chan->inner_lol =3D !!(inner_lol & BIT(pll_idx));=0A=
+ 	chan->ho_freeze =3D !!(ho_freeze & BIT(pll_idx));=0A=
+ 	chan->ho_valid =3D !!(pll_status_1 & SIT9531X_PLL_STATUS_1_HO_VALID);=0A=
+@@ -739,11 +1530,53 @@ static int sit9531x_ref_pll_mask_fetch(struct sit953=
+1x_dev *sitdev)=0A=
+ 	return 0;=0A=
+ }=0A=
+ =0A=
++/*=0A=
++ * Mark the input each manual-select PLL uses, or every input when the dri=
+ver=0A=
++ * does not read which; its table need not list it. Caller must hold=0A=
++ * sitdev->multiop_lock.=0A=
++ */=0A=
++static void sit9531x_manual_claims_add(struct sit9531x_dev *sitdev)=0A=
++{=0A=
++	const struct sit9531x_chan *chan;=0A=
++	u8 pll_idx, i;=0A=
 +=0A=
-+	return 0;=0A=
++	for (pll_idx =3D 0; pll_idx < SIT9531X_NUM_PLLS; pll_idx++) {=0A=
++		chan =3D &sitdev->chan[pll_idx];=0A=
++		if (!chan->manual_input)=0A=
++			continue;=0A=
++		/*=0A=
++		 * The select pins can move such a PLL to any input at any=0A=
++		 * time, so no receiver is turned off under it.=0A=
++		 */=0A=
++		if (chan->manual_any) {=0A=
++			for (i =3D 0; i < sitdev->info->num_inputs; i++)=0A=
++				sitdev->ref[i].pll_mask |=3D BIT(pll_idx);=0A=
++			continue;=0A=
++		}=0A=
++		if (chan->manual_ref < sitdev->info->num_inputs)=0A=
++			sitdev->ref[chan->manual_ref].pll_mask |=3D BIT(pll_idx);=0A=
++	}=0A=
 +}=0A=
 +=0A=
-+static int sit9531x_dev_state_fetch(struct sit9531x_dev *sitdev)=0A=
++/* Arm the one-shot re-select of every PLL; see sit9531x_reselect(). */=0A=
++static void sit9531x_reselect_arm(struct sit9531x_dev *sitdev)=0A=
 +{=0A=
-+	int rc;=0A=
 +	u8 i;=0A=
 +=0A=
-+	/* Detect SE/DE configuration before any per-lane access */=0A=
-+	for (i =3D 0; i < sitdev->info->num_inputs / 2; i++) {=0A=
-+		rc =3D sit9531x_input_mode_fetch(sitdev, i);=0A=
-+		if (rc) {=0A=
-+			dev_err(sitdev->dev,=0A=
-+				"Failed to fetch CLKIN%u mode: %d\n", i, rc);=0A=
-+			return rc;=0A=
-+		}=0A=
-+	}=0A=
-+=0A=
-+	for (i =3D 0; i < sitdev->info->num_inputs; i++) {=0A=
-+		rc =3D sit9531x_ref_state_fetch(sitdev, i);=0A=
-+		if (rc) {=0A=
-+			dev_err(sitdev->dev,=0A=
-+				"Failed to fetch input %u state: %d\n", i, rc);=0A=
-+			return rc;=0A=
-+		}=0A=
-+	}=0A=
-+=0A=
-+	for (i =3D 0; i < sitdev->info->num_outputs; i++) {=0A=
-+		mutex_lock(&sitdev->multiop_lock);=0A=
-+		rc =3D sit9531x_out_state_fetch(sitdev, i);=0A=
-+		mutex_unlock(&sitdev->multiop_lock);=0A=
-+		if (rc) {=0A=
-+			dev_err(sitdev->dev,=0A=
-+				"Failed to fetch output %u state: %d\n", i, rc);=0A=
-+			return rc;=0A=
-+		}=0A=
-+	}=0A=
-+=0A=
-+	mutex_lock(&sitdev->multiop_lock);=0A=
 +	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
-+		rc =3D sit9531x_chan_select_fetch(sitdev, i);=0A=
-+		if (!rc)=0A=
-+			rc =3D sit9531x_chan_state_fetch(sitdev, i);=0A=
-+		if (rc)=0A=
-+			break;=0A=
++		sitdev->chan[i].reselect_armed =3D true;=0A=
++		sitdev->chan[i].stall_polls =3D 0;=0A=
++		sitdev->chan[i].stall_shift =3D 0;=0A=
 +	}=0A=
-+	mutex_unlock(&sitdev->multiop_lock);=0A=
-+	if (rc) {=0A=
-+		dev_err(sitdev->dev, "Failed to fetch PLL%c state: %d\n",=0A=
-+			'A' + i, rc);=0A=
-+		return rc;=0A=
-+	}=0A=
++}=0A=
 +=0A=
-+	mutex_lock(&sitdev->multiop_lock);=0A=
-+	rc =3D sit9531x_ref_pll_mask_fetch(sitdev);=0A=
-+	mutex_unlock(&sitdev->multiop_lock);=0A=
+ static int sit9531x_dev_state_fetch(struct sit9531x_dev *sitdev)=0A=
+ {=0A=
+ 	int rc;=0A=
+ 	u8 i;=0A=
+ =0A=
++	sit9531x_reselect_arm(sitdev);=0A=
++=0A=
+ 	/* Detect SE/DE configuration before any per-lane access */=0A=
+ 	for (i =3D 0; i < sitdev->info->num_inputs / 2; i++) {=0A=
+ 		rc =3D sit9531x_input_mode_fetch(sitdev, i);=0A=
+@@ -763,6 +1596,13 @@ static int sit9531x_dev_state_fetch(struct sit9531x_d=
+ev *sitdev)=0A=
+ 		}=0A=
+ 	}=0A=
+ =0A=
++	rc =3D sit9531x_input_mon_fetch(sitdev);=0A=
 +	if (rc) {=0A=
 +		dev_err(sitdev->dev,=0A=
-+			"Failed to fetch input priority tables: %d\n", rc);=0A=
++			"Failed to read the input clock monitors: %d\n", rc);=0A=
 +		return rc;=0A=
 +	}=0A=
 +=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+static void sit9531x_dev_ref_states_update(struct sit9531x_dev *sitdev)=0A=
-+{=0A=
-+	int i, rc;=0A=
-+=0A=
-+	for (i =3D 0; i < sitdev->info->num_inputs; i++) {=0A=
-+		rc =3D sit9531x_ref_state_fetch(sitdev, i);=0A=
-+		if (rc)=0A=
-+			dev_warn(sitdev->dev,=0A=
-+				 "Failed to get REF%u status: %d\n", i, rc);=0A=
-+	}=0A=
-+}=0A=
-+=0A=
-+static void sit9531x_dev_chan_states_update(struct sit9531x_dev *sitdev)=
-=0A=
-+{=0A=
-+	int i, rc;=0A=
-+=0A=
-+	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
-+		rc =3D sit9531x_chan_state_fetch(sitdev, i);=0A=
-+		if (rc) {=0A=
-+			sitdev->chan[i].stale =3D true;=0A=
-+			dev_warn(sitdev->dev,=0A=
-+				 "Failed to get PLL%c state: %d\n",=0A=
-+				 'A' + i, rc);=0A=
-+		}=0A=
-+	}=0A=
-+}=0A=
-+=0A=
-+static void sit9531x_dev_periodic_work(struct kthread_work *work)=0A=
-+{=0A=
-+	struct sit9531x_dev *sitdev =3D container_of(work, struct sit9531x_dev,=
-=0A=
-+						   work.work);=0A=
-+	struct sit9531x_dpll *sitdpll;=0A=
-+	bool latched;=0A=
-+	int rc;=0A=
-+=0A=
-+	/*=0A=
-+	 * Release multiop_lock before the change checks: their notifications=0A=
-+	 * take DPLL-subsystem locks, which nest outside it.=0A=
-+	 */=0A=
+ 	for (i =3D 0; i < sitdev->info->num_outputs; i++) {=0A=
+ 		mutex_lock(&sitdev->multiop_lock);=0A=
+ 		rc =3D sit9531x_out_state_fetch(sitdev, i);=0A=
+@@ -798,34 +1638,279 @@ static int sit9531x_dev_state_fetch(struct sit9531x=
+_dev *sitdev)=0A=
+ 		return rc;=0A=
+ 	}=0A=
+ =0A=
++	/* Needs the select registers and samples read above */=0A=
 +	mutex_lock(&sitdev->multiop_lock);=0A=
-+	sit9531x_dev_ref_states_update(sitdev);=0A=
-+	sit9531x_dev_chan_states_update(sitdev);=0A=
++	sit9531x_manual_claims_add(sitdev);=0A=
 +	mutex_unlock(&sitdev->multiop_lock);=0A=
 +=0A=
-+	list_for_each_entry(sitdpll, &sitdev->dplls, list)=0A=
-+		sit9531x_dpll_changes_check(sitdpll);=0A=
+ 	return 0;=0A=
+ }=0A=
+ =0A=
+-static void sit9531x_dev_ref_states_update(struct sit9531x_dev *sitdev)=0A=
++/*=0A=
++ * Read each receiver's enable and every lane's clock monitor; return true=
+ if=0A=
++ * any read succeeds.=0A=
++ */=0A=
++static bool=0A=
++sit9531x_dev_ref_states_update(struct sit9531x_dev *sitdev)=0A=
+ {=0A=
++	bool answered =3D false;=0A=
+ 	int i, rc;=0A=
+ =0A=
+ 	for (i =3D 0; i < sitdev->info->num_inputs; i++) {=0A=
+ 		rc =3D sit9531x_ref_state_fetch(sitdev, i);=0A=
+ 		if (rc)=0A=
+-			dev_warn(sitdev->dev,=0A=
+-				 "Failed to get REF%u status: %d\n", i, rc);=0A=
++			dev_warn_ratelimited(sitdev->dev,=0A=
++					     "Failed to get REF%u status: %d\n",=0A=
++					     i, rc);=0A=
++		else=0A=
++			answered =3D true;=0A=
++	}=0A=
 +=0A=
-+	/*=0A=
-+	 * Clear the W1C notification latches on pages 0 and 6 after acting on=0A=
-+	 * them; while set they keep INTRB asserted.=0A=
-+	 */=0A=
-+	mutex_lock(&sitdev->multiop_lock);=0A=
-+	rc =3D sit9531x_clear_notifications(sitdev, &latched);=0A=
-+	mutex_unlock(&sitdev->multiop_lock);=0A=
++	rc =3D sit9531x_input_mon_fetch(sitdev);=0A=
 +	if (rc)=0A=
 +		dev_warn_ratelimited(sitdev->dev,=0A=
-+				     "Failed to clear notifications: %d\n",=0A=
++				     "Failed to read the input clock monitors: %d\n",=0A=
 +				     rc);=0A=
++	else=0A=
++		answered =3D true;=0A=
 +=0A=
-+	kthread_queue_delayed_work(sitdev->kworker, &sitdev->work,=0A=
-+				   msecs_to_jiffies(SIT9531X_STATUS_POLL_MS));=0A=
-+}=0A=
-+=0A=
-+/* Queue an immediate poll tick; polling continues as a fallback. */=0A=
-+static irqreturn_t sit9531x_irq_thread_fn(int irq, void *data)=0A=
-+{=0A=
-+	struct sit9531x_dev *sitdev =3D data;=0A=
-+	bool latched;=0A=
-+	int rc;=0A=
-+=0A=
-+	/*=0A=
-+	 * Acknowledge here: IRQF_ONESHOT unmasks the line on return, and a=0A=
-+	 * still-asserted INTRB would fire again at once.=0A=
-+	 */=0A=
-+	mutex_lock(&sitdev->multiop_lock);=0A=
-+	rc =3D sit9531x_clear_notifications(sitdev, &latched);=0A=
-+	mutex_unlock(&sitdev->multiop_lock);=0A=
-+	if (rc) {=0A=
-+		dev_warn_ratelimited(sitdev->dev,=0A=
-+				     "IRQ: failed to clear notifications: %d\n",=0A=
-+				     rc);=0A=
-+		if (++sitdev->irq_ack_fails < SIT9531X_IRQ_ACK_TRIES)=0A=
-+			return IRQ_NONE;=0A=
-+=0A=
-+		dev_err(sitdev->dev,=0A=
-+			"IRQ %d disabled: notifications cannot be cleared, polling only\n",=0A=
-+			irq);=0A=
-+		disable_irq_nosync(irq);=0A=
-+		return IRQ_NONE;=0A=
-+	}=0A=
-+=0A=
-+	sitdev->irq_ack_fails =3D 0;=0A=
-+	/* No latch set: the core counts the interrupt as unhandled */=0A=
-+	if (!latched)=0A=
-+		return IRQ_NONE;=0A=
-+=0A=
-+	kthread_mod_delayed_work(sitdev->kworker, &sitdev->work, 0);=0A=
-+	return IRQ_HANDLED;=0A=
++	return answered;=0A=
 +}=0A=
 +=0A=
 +/*=0A=
-+ * Report the loaded EEPROM profile and warn on a bad load. Caller must ho=
-ld=0A=
++ * Retry turning off a receiver unless a PLL has claimed the input since. =
+Caller=0A=
++ * must hold sitdev->multiop_lock.=0A=
++ */=0A=
++static void sit9531x_input_off_retry(struct sit9531x_dev *sitdev)=0A=
++{=0A=
++	u8 i;=0A=
++=0A=
++	for (i =3D 0; i < sitdev->info->num_inputs; i++) {=0A=
++		struct sit9531x_ref *ref =3D &sitdev->ref[i];=0A=
++=0A=
++		if (!ref->off_pending)=0A=
++			continue;=0A=
++		if (ref->pll_mask)=0A=
++			ref->off_pending =3D false;=0A=
++		else=0A=
++			sit9531x_input_disable(sitdev, i);=0A=
++	}=0A=
++}=0A=
++=0A=
++/*=0A=
++ * Rebuild pll_mask from the cached priority tables of the PLLs that selec=
+t by=0A=
++ * priority and from the manual-select inputs. Caller must hold=0A=
 + * sitdev->multiop_lock.=0A=
 + */=0A=
-+static void sit9531x_eeprom_state_report(struct sit9531x_dev *sitdev)=0A=
++static void sit9531x_ref_pll_mask_rebuild(struct sit9531x_dev *sitdev)=0A=
 +{=0A=
-+	u32 rec_crc =3D 0, cal_crc =3D 0, prof_id =3D 0;=0A=
-+	u8 notif, v;=0A=
-+	int rc, i;=0A=
++	u8 pll_idx, src, index;=0A=
 +=0A=
-+	lockdep_assert_held(&sitdev->multiop_lock);=0A=
++	for (index =3D 0; index < sitdev->info->num_inputs; index++)=0A=
++		sitdev->ref[index].pll_mask =3D 0;=0A=
 +=0A=
-+	/* Profile id: three bytes, least significant first. */=0A=
-+	for (i =3D 2; i >=3D 0; i--) {=0A=
-+		rc =3D sit9531x_read_u8(sitdev, SIT9531X_REG_PROFILE_ID + i, &v);=0A=
-+		if (rc)=0A=
-+			return;=0A=
-+		prof_id =3D prof_id << 8 | v;=0A=
++	for (pll_idx =3D 0; pll_idx < SIT9531X_NUM_PLLS; pll_idx++) {=0A=
++		u16 mask =3D sitdev->chan[pll_idx].prio_mask;=0A=
++=0A=
++		/* A PLL on manual input select does not use its table */=0A=
++		if (sitdev->chan[pll_idx].manual_input)=0A=
++			continue;=0A=
++=0A=
++		for (src =3D 0; src < SIT9531X_PRIO_NUM_SRC; src++) {=0A=
++			if (!(mask & BIT(src)))=0A=
++				continue;=0A=
++=0A=
++			index =3D sit9531x_hw_src_input(src);=0A=
++			if (index < sitdev->info->num_inputs)=0A=
++				sitdev->ref[index].pll_mask |=3D BIT(pll_idx);=0A=
++		}=0A=
 +	}=0A=
 +=0A=
-+	dev_dbg(sitdev->dev, "profile id %u\n", prof_id);=0A=
++	sit9531x_manual_claims_add(sitdev);=0A=
++}=0A=
 +=0A=
-+	/* Both CRCs: four bytes, most significant first. */=0A=
-+	for (i =3D 0; i < 4; i++) {=0A=
-+		rc =3D sit9531x_read_u8(sitdev, SIT9531X_REG_REC_CRC + i, &v);=0A=
-+		if (rc)=0A=
-+			return;=0A=
-+		rec_crc =3D rec_crc << 8 | v;=0A=
++/*=0A=
++ * Retry a pending forced-holdover release; a pending table write-back rel=
+eases=0A=
++ * it instead. Caller must hold sitdev->multiop_lock.=0A=
++ */=0A=
++static void sit9531x_ho_release_retry(struct sit9531x_dev *sitdev, u8 pll_=
+idx)=0A=
++{=0A=
++	struct sit9531x_chan *chan =3D &sitdev->chan[pll_idx];=0A=
 +=0A=
-+		rc =3D sit9531x_read_u8(sitdev, SIT9531X_REG_CAL_CRC + i, &v);=0A=
-+		if (rc)=0A=
-+			return;=0A=
-+		cal_crc =3D cal_crc << 8 | v;=0A=
-+	}=0A=
++	if (!chan->ho_release_pending || chan->table_pending)=0A=
++		return;=0A=
 +=0A=
-+	rc =3D sit9531x_read_u8(sitdev, SIT9531X_REG_EEPROM_NOTIF, &notif);=0A=
-+	if (rc)=0A=
++	if (sit9531x_update_pll_u8(sitdev, pll_idx, SIT9531X_PLL_REG_HO_CTRL,=0A=
++				   BIT(SIT9531X_PLL_HO_FORCE_BIT), 0))=0A=
++		return;=0A=
++=0A=
++	chan->ho_release_pending =3D false;=0A=
++	chan->ho_kept =3D false;=0A=
++	dev_info(sitdev->dev, "PLL%c: forced holdover released\n",=0A=
++		 'A' + pll_idx);=0A=
++}=0A=
++=0A=
++/*=0A=
++ * Write back the priority table after a failed write. Caller must hold=0A=
++ * sitdev->multiop_lock.=0A=
++ */=0A=
++static void sit9531x_table_back_retry(struct sit9531x_dev *sitdev, u8 pll_=
+idx)=0A=
++{=0A=
++	u8 back[SIT9531X_PRIO_MAX_SLOTS];=0A=
++=0A=
++	if (!sitdev->chan[pll_idx].table_pending)=0A=
++		return;=0A=
++=0A=
++	memcpy(back, sitdev->chan[pll_idx].table_back, sizeof(back));=0A=
++	if (sit9531x_prio_table_commit(sitdev, pll_idx, back, false))=0A=
++		return;=0A=
++=0A=
++	dev_info(sitdev->dev, "PLL%c: priority table written back\n",=0A=
++		 'A' + pll_idx);=0A=
++}=0A=
++=0A=
++/* Lock the PLL debug key again. Caller must hold sitdev->multiop_lock. */=
+=0A=
++static void sit9531x_debug_back_retry(struct sit9531x_dev *sitdev, u8 pll_=
+idx)=0A=
++{=0A=
++	struct sit9531x_chan *chan =3D &sitdev->chan[pll_idx];=0A=
++=0A=
++	if (!chan->key_pending)=0A=
++		return;=0A=
++=0A=
++	chan->key_pending =3D !!sit9531x_write_pll_close(sitdev, pll_idx,=0A=
++						     SIT9531X_PLL_REG_DEBUG,=0A=
++						     SIT9531X_PLL_DEBUG_LOCK);=0A=
++}=0A=
++=0A=
++/*=0A=
++ * Frozen polls after which a stalled PLL is re-selected: 20, 10 s, double=
+d=0A=
++ * after each such re-select up to 1280, 640 s.=0A=
++ */=0A=
++#define SIT9531X_RESELECT_STALL_POLLS		20=0A=
++#define SIT9531X_RESELECT_STALL_SHIFT_MAX	6=0A=
++=0A=
++/*=0A=
++ * Rewrite the table of a PLL without a reference while a listed source ha=
+s=0A=
++ * signal; the write latches the active selection again. A latch restarts=
+=0A=
++ * acquisition: write once on a loss of the reference, on a change of the =
+best=0A=
++ * live source and after each stall. Caller must hold sitdev->multiop_lock=
+.=0A=
++ */=0A=
++static void sit9531x_reselect(struct sit9531x_dev *sitdev, u8 pll_idx)=0A=
++{=0A=
++	struct sit9531x_chan *chan =3D &sitdev->chan[pll_idx];=0A=
++	bool repeat =3D false;=0A=
++	u16 stall;=0A=
++	u8 top;=0A=
++	int rc;=0A=
++=0A=
++	/*=0A=
++	 * A PLL on manual input select uses no priority table, and an unused=0A=
++	 * PLL, which never goes active, has no acquisition to restart.=0A=
++	 */=0A=
++	if (chan->manual_input || !chan->active || !chan->prio_mask ||=0A=
++	    chan->mode || chan->ho_release_pending || chan->table_pending)=0A=
 +		return;=0A=
 +=0A=
 +	/*=0A=
-+	 * A clean load sets only the read-done bit, and the poll acknowledges=0A=
-+	 * it with the other latches, so a later probe reads it clear. Both=0A=
-+	 * CRCs zero means no EEPROM read happened: the configuration was=0A=
-+	 * pushed over I2C.=0A=
++	 * A PLL that tracked a reference since its last latch and is frozen now=
+=0A=
++	 * has lost it. The monitors may not show it: after a dropout shorter=0A=
++	 * than the poll period the best live source is the one it was.=0A=
 +	 */=0A=
-+	if (!rec_crc && !cal_crc)=0A=
-+		dev_dbg(sitdev->dev,=0A=
-+			"no EEPROM profile (configuration pushed over I2C)\n");=0A=
-+	else if (rec_crc !=3D cal_crc)=0A=
-+		dev_warn(sitdev->dev,=0A=
-+			 "EEPROM CRC mismatch: stored %08x, computed %08x\n",=0A=
-+			 rec_crc, cal_crc);=0A=
-+	else if (notif & ~SIT9531X_EEPROM_READ_DONE)=0A=
-+		dev_warn(sitdev->dev,=0A=
-+			 "EEPROM read reported defects (notify %02x)\n",=0A=
-+			 notif);=0A=
++	if (sit9531x_chan_tracking(chan)) {=0A=
++		chan->tracked =3D true;=0A=
++		chan->stall_polls =3D 0;=0A=
++		chan->stall_shift =3D 0;=0A=
++	} else if (chan->tracked && chan->ho_freeze) {=0A=
++		chan->tracked =3D false;=0A=
++		chan->reselect_armed =3D true;=0A=
++	}=0A=
++=0A=
++	top =3D sit9531x_prio_top_live(sitdev, chan->prio_srcs);=0A=
++	/*=0A=
++	 * A PLL that locks and loses its source between two polls is not seen=0A=
++	 * to track. It stalls when it stays frozen with the best live source=0A=
++	 * unchanged since the last latch; each re-select for a stall doubles=0A=
++	 * the count for the next one.=0A=
++	 */=0A=
++	stall =3D SIT9531X_RESELECT_STALL_POLLS << chan->stall_shift;=0A=
++	if (top !=3D chan->live_top) {=0A=
++		chan->stall_polls =3D 0;=0A=
++		chan->stall_shift =3D 0;=0A=
++	} else if (chan->ho_freeze && top !=3D SIT9531X_PRIO_SRC_NONE &&=0A=
++		   chan->stall_polls < stall && ++chan->stall_polls =3D=3D stall) {=0A=
++		chan->reselect_armed =3D true;=0A=
++		repeat =3D chan->stall_shift > 0;=0A=
++		if (chan->stall_shift < SIT9531X_RESELECT_STALL_SHIFT_MAX)=0A=
++			chan->stall_shift++;=0A=
++	}=0A=
++=0A=
++	if (chan->reselect_armed) {=0A=
++		if (top =3D=3D SIT9531X_PRIO_SRC_NONE || !chan->ho_freeze) {=0A=
++			chan->reselect_armed =3D false;=0A=
++			chan->live_top =3D top;=0A=
++			return;=0A=
++		}=0A=
++	} else {=0A=
++		if (top =3D=3D chan->live_top)=0A=
++			return;=0A=
++		/*=0A=
++		 * Tracking is locked and not frozen; the two bits are read=0A=
++		 * independently.=0A=
++		 */=0A=
++		if (top =3D=3D SIT9531X_PRIO_SRC_NONE ||=0A=
++		    (chan->locked && !chan->ho_freeze)) {=0A=
++			chan->live_top =3D top;=0A=
++			return;=0A=
++		}=0A=
++	}=0A=
++=0A=
++	rc =3D sit9531x_prio_table_commit(sitdev, pll_idx, chan->prio_srcs, true)=
+;=0A=
++	if (rc) {=0A=
++		dev_warn_ratelimited(sitdev->dev,=0A=
++				     "PLL%c: failed to re-select a returned source: %d\n",=0A=
++				     'A' + pll_idx, rc);=0A=
++		return;=0A=
+ 	}=0A=
++=0A=
++	chan->reselect_armed =3D false;=0A=
++	if (repeat)=0A=
++		dev_dbg(sitdev->dev, "PLL%c: re-selecting, still frozen\n",=0A=
++			'A' + pll_idx);=0A=
 +	else=0A=
-+		dev_dbg(sitdev->dev, "EEPROM profile loaded, CRC %08x\n",=0A=
-+			cal_crc);=0A=
++		dev_info(sitdev->dev, "PLL%c: re-selecting, a source is back\n",=0A=
++			 'A' + pll_idx);=0A=
+ }=0A=
+ =0A=
+-static void sit9531x_dev_chan_states_update(struct sit9531x_dev *sitdev)=
+=0A=
++/*=0A=
++ * Retry pending writes, then read each PLL's state; return true if any st=
+ate=0A=
++ * read succeeds.=0A=
++ */=0A=
++static bool=0A=
++sit9531x_dev_chan_states_update(struct sit9531x_dev *sitdev)=0A=
+ {=0A=
++	bool answered =3D false;=0A=
+ 	int i, rc;=0A=
+ =0A=
++	sit9531x_input_off_retry(sitdev);=0A=
+ 	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
++		sit9531x_table_back_retry(sitdev, i);=0A=
++		sit9531x_ho_release_retry(sitdev, i);=0A=
++		sit9531x_debug_back_retry(sitdev, i);=0A=
+ 		rc =3D sit9531x_chan_state_fetch(sitdev, i);=0A=
+ 		if (rc) {=0A=
+ 			sitdev->chan[i].stale =3D true;=0A=
+-			dev_warn(sitdev->dev,=0A=
+-				 "Failed to get PLL%c state: %d\n",=0A=
+-				 'A' + i, rc);=0A=
++			dev_warn_ratelimited(sitdev->dev,=0A=
++					     "Failed to get PLL%c state: %d\n",=0A=
++					     'A' + i, rc);=0A=
++			continue;=0A=
+ 		}=0A=
++		answered =3D true;=0A=
++		sit9531x_reselect(sitdev, i);=0A=
+ 	}=0A=
++=0A=
++	sit9531x_ref_pll_mask_rebuild(sitdev);=0A=
++=0A=
++	return answered;=0A=
+ }=0A=
+ =0A=
+ static void sit9531x_dev_periodic_work(struct kthread_work *work)=0A=
+@@ -834,6 +1919,7 @@ static void sit9531x_dev_periodic_work(struct kthread_=
+work *work)=0A=
+ 						   work.work);=0A=
+ 	struct sit9531x_dpll *sitdpll;=0A=
+ 	bool latched;=0A=
++	bool answered;=0A=
+ 	int rc;=0A=
+ =0A=
+ 	/*=0A=
+@@ -841,8 +1927,8 @@ static void sit9531x_dev_periodic_work(struct kthread_=
+work *work)=0A=
+ 	 * take DPLL-subsystem locks, which nest outside it.=0A=
+ 	 */=0A=
+ 	mutex_lock(&sitdev->multiop_lock);=0A=
+-	sit9531x_dev_ref_states_update(sitdev);=0A=
+-	sit9531x_dev_chan_states_update(sitdev);=0A=
++	answered =3D sit9531x_dev_ref_states_update(sitdev);=0A=
++	answered |=3D sit9531x_dev_chan_states_update(sitdev);=0A=
+ 	mutex_unlock(&sitdev->multiop_lock);=0A=
+ =0A=
+ 	list_for_each_entry(sitdpll, &sitdev->dplls, list)=0A=
+@@ -860,8 +1946,14 @@ static void sit9531x_dev_periodic_work(struct kthread=
+_work *work)=0A=
+ 				     "Failed to clear notifications: %d\n",=0A=
+ 				     rc);=0A=
+ =0A=
++	if (answered || !rc)=0A=
++		sitdev->poll_fails =3D 0;=0A=
++	else if (sitdev->poll_fails < SIT9531X_POLL_STRETCH_MAX)=0A=
++		sitdev->poll_fails++;=0A=
++=0A=
+ 	kthread_queue_delayed_work(sitdev->kworker, &sitdev->work,=0A=
+-				   msecs_to_jiffies(SIT9531X_STATUS_POLL_MS));=0A=
++				   msecs_to_jiffies(SIT9531X_STATUS_POLL_MS <<=0A=
++						    sitdev->poll_fails));=0A=
+ }=0A=
+ =0A=
+ /* Queue an immediate poll tick; polling continues as a fallback. */=0A=
+@@ -1000,6 +2092,63 @@ static void sit9531x_pll_states_report(struct sit953=
+1x_dev *sitdev)=0A=
+ 	}=0A=
+ }=0A=
+ =0A=
++static bool sit9531x_input_pin_is_registrable(struct sit9531x_dev *sitdev,=
+=0A=
++					      u8 index)=0A=
++{=0A=
++	if (index >=3D sitdev->info->num_inputs)=0A=
++		return false;=0A=
++=0A=
++	/* The N lane of a differential pair is not a standalone input. */=0A=
++	if (sit9531x_input_is_n(index) &&=0A=
++	    sitdev->ref[index].sig_mode =3D=3D SIT9531X_MODE_DE)=0A=
++		return false;=0A=
++=0A=
++	return true;=0A=
 +}=0A=
 +=0A=
-+/*=0A=
-+ * Report which PLLs are active; an unused PLL never goes active. Caller m=
-ust=0A=
-+ * hold sitdev->multiop_lock.=0A=
-+ */=0A=
-+static void sit9531x_pll_states_report(struct sit9531x_dev *sitdev)=0A=
++/* Warn about a pin node whose reg names no registrable pin */=0A=
++static void sit9531x_pin_nodes_check(struct sit9531x_dev *sitdev)=0A=
 +{=0A=
-+	unsigned int idx, i;=0A=
-+	bool routed;=0A=
++	struct fwnode_handle *pins, *node;=0A=
++	bool found;=0A=
++	u32 reg;=0A=
++	u8 i;=0A=
 +=0A=
-+	lockdep_assert_held(&sitdev->multiop_lock);=0A=
-+=0A=
-+	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
-+		if (sitdev->chan[i].active) {=0A=
-+			dev_dbg(sitdev->dev, "PLL%c active\n", 'A' + i);=0A=
++	pins =3D device_get_named_child_node(sitdev->dev, "input-pins");=0A=
++	fwnode_for_each_child_node(pins, node) {=0A=
++		if (fwnode_property_read_u32(node, "reg", &reg))=0A=
 +			continue;=0A=
-+		}=0A=
++		if (reg < sitdev->info->num_inputs &&=0A=
++		    sit9531x_input_pin_is_registrable(sitdev, reg))=0A=
++			continue;=0A=
++		dev_warn(sitdev->dev,=0A=
++			 "input-pins/%pfwP: reg %u is %s, node ignored\n",=0A=
++			 node, reg,=0A=
++			 reg < sitdev->info->num_inputs ?=0A=
++			 "the N lane of a differential pair" :=0A=
++			 "not an input lane");=0A=
++	}=0A=
++	fwnode_handle_put(pins);=0A=
 +=0A=
-+		routed =3D false;=0A=
-+		for (idx =3D 0; idx < sitdev->info->num_outputs; idx++) {=0A=
-+			const struct sit9531x_out *out;=0A=
-+=0A=
-+			out =3D sit9531x_out_state_get(sitdev, idx);=0A=
-+			if (out->routed && out->pll_idx =3D=3D i) {=0A=
-+				routed =3D true;=0A=
++	pins =3D device_get_named_child_node(sitdev->dev, "output-pins");=0A=
++	fwnode_for_each_child_node(pins, node) {=0A=
++		if (fwnode_property_read_u32(node, "reg", &reg))=0A=
++			continue;=0A=
++		found =3D false;=0A=
++		for (i =3D 0; i < sitdev->info->num_outputs; i++) {=0A=
++			if (sitdev->info->clkout_map[i] =3D=3D reg) {=0A=
++				found =3D true;=0A=
 +				break;=0A=
 +			}=0A=
 +		}=0A=
-+=0A=
-+		if (routed)=0A=
++		if (!found)=0A=
 +			dev_warn(sitdev->dev,=0A=
-+				 "PLL%c drives outputs but is not in its active state\n",=0A=
-+				 'A' + i);=0A=
-+		else=0A=
-+			dev_dbg(sitdev->dev, "PLL%c unused by the loaded configuration\n",=0A=
-+				'A' + i);=0A=
-+	}=0A=
-+}=0A=
-+=0A=
-+static int sit9531x_dev_start(struct sit9531x_dev *sitdev)=0A=
-+{=0A=
-+	struct sit9531x_dpll *sitdpll;=0A=
-+	int rc;=0A=
-+=0A=
-+	rc =3D sit9531x_dev_state_fetch(sitdev);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	mutex_lock(&sitdev->multiop_lock);=0A=
-+	sit9531x_eeprom_state_report(sitdev);=0A=
-+	sit9531x_pll_states_report(sitdev);=0A=
-+	mutex_unlock(&sitdev->multiop_lock);=0A=
- =0A=
--static const struct sit9531x_chip_info sit9531x_chip_ids[] =3D {=0A=
--	SIT9531X_CHIP(SIT9531X_VARIANT_ID_95317, 8, 8, "SiT95317",=0A=
--		      clkout_map_95317),=0A=
--	SIT9531X_CHIP(SIT9531X_VARIANT_ID_95316, 8, 12, "SiT95316",=0A=
--		      clkout_map_95316),=0A=
--};=0A=
-+	list_for_each_entry(sitdpll, &sitdev->dplls, list) {=0A=
-+		rc =3D sit9531x_dpll_register(sitdpll);=0A=
-+		if (rc) {=0A=
-+			rc =3D dev_err_probe(sitdev->dev, rc,=0A=
-+					   "Failed to register DPLL%u\n",=0A=
-+					   sitdpll->id);=0A=
-+			goto err_unregister;=0A=
-+		}=0A=
-+	}=0A=
- =0A=
--/*=0A=
-- * One 256-register page is visible at a time, selected by offset 0xFF on =
-every=0A=
-- * page. The map covers that window, uncached; the accessors select the pa=
-ge.=0A=
-- */=0A=
--static const struct regmap_config sit9531x_regmap_config =3D {=0A=
--	.reg_bits	=3D 8,=0A=
--	.val_bits	=3D 8,=0A=
--	.max_register	=3D SIT9531X_PAGE_SEL,=0A=
--	.cache_type	=3D REGCACHE_NONE,=0A=
--};=0A=
-+	kthread_queue_delayed_work(sitdev->kworker, &sitdev->work, 0);=0A=
- =0A=
--/* Caller holds page_lock. */=0A=
--static int sit9531x_page_select(struct sit9531x_dev *sitdev, int page)=0A=
-+	return 0;=0A=
-+=0A=
-+err_unregister:=0A=
-+	list_for_each_entry_continue_reverse(sitdpll, &sitdev->dplls, list)=0A=
-+		sit9531x_dpll_unregister(sitdpll);=0A=
-+=0A=
-+	return rc;=0A=
-+}=0A=
-+=0A=
-+static void sit9531x_dev_stop(struct sit9531x_dev *sitdev)=0A=
-+{=0A=
-+	struct sit9531x_dpll *sitdpll;=0A=
-+=0A=
-+	kthread_cancel_delayed_work_sync(&sitdev->work);=0A=
-+=0A=
-+	list_for_each_entry(sitdpll, &sitdev->dplls, list) {=0A=
-+		if (sitdpll->dpll_dev)=0A=
-+			sit9531x_dpll_unregister(sitdpll);=0A=
-+	}=0A=
-+}=0A=
-+=0A=
-+static struct sit9531x_dpll_pin *=0A=
-+sit9531x_dpll_pin_alloc(struct sit9531x_dpll *sitdpll,=0A=
-+			enum dpll_pin_direction dir, u8 id)=0A=
-+{=0A=
-+	struct sit9531x_dpll_pin *pin;=0A=
-+=0A=
-+	pin =3D kzalloc_obj(*pin, GFP_KERNEL);=0A=
-+	if (!pin)=0A=
-+		return ERR_PTR(-ENOMEM);=0A=
-+=0A=
-+	pin->dpll =3D sitdpll;=0A=
-+	pin->dir =3D dir;=0A=
-+	pin->id =3D id;=0A=
-+=0A=
-+	return pin;=0A=
-+}=0A=
-+=0A=
-+/* @index is the pin's absolute index in the clock_id namespace. */=0A=
-+static int sit9531x_dpll_pin_register(struct sit9531x_dpll_pin *pin,=0A=
-+				      u32 index)=0A=
- {=0A=
-+	struct sit9531x_dpll *sitdpll =3D pin->dpll;=0A=
-+	struct sit9531x_pin_props *props;=0A=
- 	int rc;=0A=
- =0A=
--	if (sitdev->page =3D=3D page)=0A=
--		return 0;=0A=
-+	props =3D sit9531x_pin_props_get(sitdpll->dev, pin->dir, pin->id);=0A=
-+	if (IS_ERR(props))=0A=
-+		return PTR_ERR(props);=0A=
- =0A=
--	sitdev->page =3D -1;=0A=
--	rc =3D regmap_write(sitdev->regmap, SIT9531X_PAGE_SEL, page);=0A=
-+	strscpy(pin->label, props->package_label, sizeof(pin->label));=0A=
-+	pin->fwnode =3D fwnode_handle_get(props->fwnode);=0A=
-+=0A=
-+	pin->dpll_pin =3D dpll_pin_get(sitdpll->dev->clock_id, index,=0A=
-+				     THIS_MODULE, &props->dpll_props,=0A=
-+				     &pin->tracker);=0A=
-+	if (IS_ERR(pin->dpll_pin)) {=0A=
-+		rc =3D PTR_ERR(pin->dpll_pin);=0A=
-+		goto err_pin_get;=0A=
-+	}=0A=
-+	dpll_pin_fwnode_set(pin->dpll_pin, props->fwnode);=0A=
-+=0A=
-+	rc =3D dpll_pin_register(sitdpll->dpll_dev, pin->dpll_pin,=0A=
-+			       sit9531x_dpll_pin_ops_get(pin), pin);=0A=
- 	if (rc)=0A=
--		return rc;=0A=
--	sitdev->page =3D page;=0A=
-+		goto err_register;=0A=
-+=0A=
-+	sit9531x_pin_props_put(props);=0A=
- =0A=
- 	return 0;=0A=
-+=0A=
-+err_register:=0A=
-+	dpll_pin_put(pin->dpll_pin, &pin->tracker);=0A=
-+err_pin_get:=0A=
-+	pin->dpll_pin =3D NULL;=0A=
-+	fwnode_handle_put(pin->fwnode);=0A=
-+	pin->fwnode =3D NULL;=0A=
-+	sit9531x_pin_props_put(props);=0A=
-+=0A=
-+	return rc;=0A=
- }=0A=
- =0A=
--/* Caller holds page_lock. */=0A=
--static int sit9531x_read_locked(struct sit9531x_dev *sitdev, unsigned int =
-reg,=0A=
--				unsigned int *val)=0A=
-+static void sit9531x_dpll_pin_unregister(struct sit9531x_dpll_pin *pin)=0A=
-+{=0A=
-+	struct sit9531x_dpll *sitdpll =3D pin->dpll;=0A=
-+	struct dpll_pin *dpll_pin =3D pin->dpll_pin;=0A=
-+=0A=
-+	/*=0A=
-+	 * Clear before unregistering: callbacks test it under the DPLL device=0A=
-+	 * lock, which dpll_pin_unregister() also takes.=0A=
-+	 */=0A=
-+	pin->dpll_pin =3D NULL;=0A=
-+=0A=
-+	dpll_pin_unregister(sitdpll->dpll_dev, dpll_pin,=0A=
-+			    sit9531x_dpll_pin_ops_get(pin), pin);=0A=
-+	dpll_pin_put(dpll_pin, &pin->tracker);=0A=
-+=0A=
-+	fwnode_handle_put(pin->fwnode);=0A=
-+	pin->fwnode =3D NULL;=0A=
-+}=0A=
-+=0A=
-+static void sit9531x_dpll_pins_unregister(struct sit9531x_dpll *sitdpll)=
++				 "output-pins/%pfwP: reg %u is not an output of %s, node ignored\n",=
 =0A=
-+{=0A=
-+	struct sit9531x_dev *sitdev =3D sitdpll->dev;=0A=
-+	struct sit9531x_dpll_pin *pin, *next;=0A=
-+	LIST_HEAD(dead);=0A=
-+=0A=
-+	/*=0A=
-+	 * Not under multiop_lock: the unregister takes the DPLL device lock,=0A=
-+	 * which nests outside it.=0A=
-+	 */=0A=
-+	list_for_each_entry(pin, &sitdpll->pins, list)=0A=
-+		sit9531x_dpll_pin_unregister(pin);=0A=
-+=0A=
-+	/*=0A=
-+	 * Detached under multiop_lock, as every list change is; the poll is=0A=
-+	 * already canceled or not yet queued.=0A=
-+	 */=0A=
-+	mutex_lock(&sitdev->multiop_lock);=0A=
-+	list_splice_init(&sitdpll->pins, &dead);=0A=
-+	mutex_unlock(&sitdev->multiop_lock);=0A=
-+=0A=
-+	list_for_each_entry_safe(pin, next, &dead, list) {=0A=
-+		list_del(&pin->list);=0A=
-+		kfree(pin);=0A=
++				 node, reg, sitdev->info->name);=0A=
 +	}=0A=
++	fwnode_handle_put(pins);=0A=
 +}=0A=
 +=0A=
-+/* Check if the pin class has a state callback, which the DPLL core requir=
-es */=0A=
-+static bool sit9531x_dpll_pin_is_registrable(struct sit9531x_dpll *sitdpll=
-,=0A=
-+					     enum dpll_pin_direction dir,=0A=
-+					     u8 index)=0A=
-+{=0A=
-+	if (dir !=3D DPLL_PIN_DIRECTION_INPUT)=0A=
-+		return false;=0A=
-+=0A=
-+	return index =3D=3D SIT9531X_MAX_INPUTS;=0A=
-+}=0A=
-+=0A=
-+static int sit9531x_dpll_pins_register(struct sit9531x_dpll *sitdpll)=0A=
+ static int sit9531x_dev_start(struct sit9531x_dev *sitdev)=0A=
  {=0A=
-+	struct sit9531x_dpll_pin *pin;=0A=
-+	enum dpll_pin_direction dir;=0A=
-+	u8 id, index;=0A=
- 	int rc;=0A=
+ 	struct sit9531x_dpll *sitdpll;=0A=
+@@ -1014,6 +2163,8 @@ static int sit9531x_dev_start(struct sit9531x_dev *si=
+tdev)=0A=
+ 	sit9531x_pll_states_report(sitdev);=0A=
+ 	mutex_unlock(&sitdev->multiop_lock);=0A=
  =0A=
--	rc =3D sit9531x_page_select(sitdev, SIT9531X_REG_PAGE(reg));=0A=
--	if (rc)=0A=
-+	for (index =3D 0; index < SIT9531X_NUM_PINS_TOTAL; index++) {=0A=
-+		if (index < SIT9531X_NUM_INPUT_PINS) {=0A=
-+			id =3D index;=0A=
-+			dir =3D DPLL_PIN_DIRECTION_INPUT;=0A=
-+		} else {=0A=
-+			id =3D index - SIT9531X_NUM_INPUT_PINS;=0A=
-+			dir =3D DPLL_PIN_DIRECTION_OUTPUT;=0A=
-+		}=0A=
++	sit9531x_pin_nodes_check(sitdev);=0A=
 +=0A=
-+		if (!sit9531x_dpll_pin_is_registrable(sitdpll, dir, id))=0A=
-+			continue;=0A=
-+=0A=
-+		pin =3D sit9531x_dpll_pin_alloc(sitdpll, dir, id);=0A=
-+		if (IS_ERR(pin)) {=0A=
-+			rc =3D PTR_ERR(pin);=0A=
-+			goto error;=0A=
-+		}=0A=
-+=0A=
-+		rc =3D sit9531x_dpll_pin_register(pin, index);=0A=
-+		if (rc) {=0A=
-+			kfree(pin);=0A=
-+			goto error;=0A=
-+		}=0A=
-+=0A=
-+		/* List changes are made under multiop_lock */=0A=
-+		mutex_lock(&sitdpll->dev->multiop_lock);=0A=
-+		list_add(&pin->list, &sitdpll->pins);=0A=
-+		mutex_unlock(&sitdpll->dev->multiop_lock);=0A=
-+	}=0A=
-+=0A=
-+	return 0;=0A=
-+=0A=
-+error:=0A=
-+	sit9531x_dpll_pins_unregister(sitdpll);=0A=
-+	return rc;=0A=
-+}=0A=
-+=0A=
-+static int sit9531x_dpll_device_register(struct sit9531x_dpll *sitdpll)=0A=
-+{=0A=
-+	struct sit9531x_dev *sitdev =3D sitdpll->dev;=0A=
-+	int rc;=0A=
-+=0A=
-+	sitdpll->ops =3D sit9531x_dpll_device_ops;=0A=
-+=0A=
-+	sitdpll->dpll_dev =3D dpll_device_get(sitdev->clock_id, sitdpll->id,=0A=
-+					    THIS_MODULE, &sitdpll->tracker);=0A=
-+	if (IS_ERR(sitdpll->dpll_dev)) {=0A=
-+		rc =3D PTR_ERR(sitdpll->dpll_dev);=0A=
-+		sitdpll->dpll_dev =3D NULL;=0A=
- 		return rc;=0A=
--	rc =3D regmap_read(sitdev->regmap, SIT9531X_REG_OFFSET(reg), val);=0A=
--	if (rc)=0A=
--		sitdev->page =3D -1;=0A=
-+	}=0A=
-+=0A=
-+	rc =3D dpll_device_register(sitdpll->dpll_dev,=0A=
-+				  sit9531x_prop_dpll_type_get(sitdev,=0A=
-+							      sitdpll->id),=0A=
-+				  &sitdpll->ops, sitdpll);=0A=
-+	if (rc) {=0A=
-+		dpll_device_put(sitdpll->dpll_dev, &sitdpll->tracker);=0A=
-+		sitdpll->dpll_dev =3D NULL;=0A=
-+	}=0A=
- =0A=
- 	return rc;=0A=
- }=0A=
- =0A=
--/* @reg is a SIT9531X_REG(page, offset) value. */=0A=
--int sit9531x_read_u8(struct sit9531x_dev *sitdev, unsigned int reg,=0A=
--		     u8 *val)=0A=
-+static void sit9531x_dpll_device_unregister(struct sit9531x_dpll *sitdpll)=
-=0A=
-+{=0A=
-+	dpll_device_unregister(sitdpll->dpll_dev, &sitdpll->ops, sitdpll);=0A=
-+	dpll_device_put(sitdpll->dpll_dev, &sitdpll->tracker);=0A=
-+	sitdpll->dpll_dev =3D NULL;=0A=
-+}=0A=
-+=0A=
-+struct sit9531x_dpll *sit9531x_dpll_alloc(struct sit9531x_dev *sitdev, u8 =
-ch)=0A=
-+{=0A=
-+	struct sit9531x_dpll *sitdpll;=0A=
-+=0A=
-+	sitdpll =3D kzalloc_obj(*sitdpll, GFP_KERNEL);=0A=
-+	if (!sitdpll)=0A=
-+		return ERR_PTR(-ENOMEM);=0A=
-+=0A=
-+	sitdpll->dev =3D sitdev;=0A=
-+	sitdpll->id =3D ch;=0A=
-+	sitdpll->lock_status =3D DPLL_LOCK_STATUS_UNLOCKED;=0A=
-+	sitdpll->lock_status_error =3D DPLL_LOCK_STATUS_ERROR_NONE;=0A=
-+	INIT_LIST_HEAD(&sitdpll->pins);=0A=
-+=0A=
-+	return sitdpll;=0A=
-+}=0A=
-+=0A=
-+void sit9531x_dpll_free(struct sit9531x_dpll *sitdpll)=0A=
-+{=0A=
-+	kfree(sitdpll);=0A=
-+}=0A=
-+=0A=
-+int sit9531x_dpll_register(struct sit9531x_dpll *sitdpll)=0A=
+ 	list_for_each_entry(sitdpll, &sitdev->dplls, list) {=0A=
+ 		rc =3D sit9531x_dpll_register(sitdpll);=0A=
+ 		if (rc) {=0A=
+@@ -1038,6 +2189,7 @@ static int sit9531x_dev_start(struct sit9531x_dev *si=
+tdev)=0A=
+ static void sit9531x_dev_stop(struct sit9531x_dev *sitdev)=0A=
  {=0A=
--	unsigned int tmp;=0A=
- 	int rc;=0A=
+ 	struct sit9531x_dpll *sitdpll;=0A=
++	u8 i;=0A=
  =0A=
--	mutex_lock(&sitdev->page_lock);=0A=
--	rc =3D sit9531x_read_locked(sitdev, reg, &tmp);=0A=
--	mutex_unlock(&sitdev->page_lock);=0A=
-+	rc =3D sit9531x_dpll_device_register(sitdpll);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	sit9531x_dpll_lock_status_baseline(sitdpll);=0A=
-+=0A=
-+	rc =3D sit9531x_dpll_pins_register(sitdpll);=0A=
- 	if (rc) {=0A=
--		dev_err_ratelimited(sitdev->dev,=0A=
--				    "Failed to read page 0x%02x reg 0x%02x: %d\n",=0A=
--				    SIT9531X_REG_PAGE(reg),=0A=
--				    SIT9531X_REG_OFFSET(reg), rc);=0A=
-+		sit9531x_dpll_device_unregister(sitdpll);=0A=
- 		return rc;=0A=
+ 	kthread_cancel_delayed_work_sync(&sitdev->work);=0A=
+ =0A=
+@@ -1045,6 +2197,44 @@ static void sit9531x_dev_stop(struct sit9531x_dev *s=
+itdev)=0A=
+ 		if (sitdpll->dpll_dev)=0A=
+ 			sit9531x_dpll_unregister(sitdpll);=0A=
  	}=0A=
--	*val =3D (u8)tmp;=0A=
- =0A=
- 	return 0;=0A=
- }=0A=
- =0A=
-+void sit9531x_dpll_unregister(struct sit9531x_dpll *sitdpll)=0A=
-+{=0A=
-+	sit9531x_dpll_pins_unregister(sitdpll);=0A=
-+	sit9531x_dpll_device_unregister(sitdpll);=0A=
-+}=0A=
-+=0A=
-+static void sit9531x_dpll_list_free(struct sit9531x_dev *sitdev)=0A=
-+{=0A=
-+	struct sit9531x_dpll *sitdpll, *next;=0A=
-+=0A=
-+	list_for_each_entry_safe(sitdpll, next, &sitdev->dplls, list) {=0A=
-+		list_del(&sitdpll->list);=0A=
-+		sit9531x_dpll_free(sitdpll);=0A=
-+	}=0A=
-+}=0A=
-+=0A=
-+/* Runs only once the device is fully started, see the caller. */=0A=
-+static void sit9531x_dev_dpll_fini(void *ptr)=0A=
-+{=0A=
-+	struct sit9531x_dev *sitdev =3D ptr;=0A=
-+=0A=
-+	sit9531x_dev_stop(sitdev);=0A=
-+	kthread_destroy_worker(sitdev->kworker);=0A=
-+	sit9531x_dpll_list_free(sitdev);=0A=
-+}=0A=
-+=0A=
-+static int sit9531x_devm_dpll_init(struct sit9531x_dev *sitdev)=0A=
-+{=0A=
-+	struct kthread_worker *kworker;=0A=
-+	struct sit9531x_dpll *sitdpll;=0A=
-+	unsigned int i;=0A=
-+	int rc;=0A=
-+=0A=
-+	INIT_LIST_HEAD(&sitdev->dplls);=0A=
-+	kthread_init_delayed_work(&sitdev->work, sit9531x_dev_periodic_work);=0A=
-+=0A=
-+	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
-+		sitdpll =3D sit9531x_dpll_alloc(sitdev, i);=0A=
-+		if (IS_ERR(sitdpll)) {=0A=
-+			rc =3D dev_err_probe(sitdev->dev, PTR_ERR(sitdpll),=0A=
-+					   "Failed to alloc DPLL%u\n", i);=0A=
-+			goto err_free_dplls;=0A=
-+		}=0A=
-+=0A=
-+		list_add_tail(&sitdpll->list, &sitdev->dplls);=0A=
-+	}=0A=
-+=0A=
-+	kworker =3D kthread_run_worker(0, "sit9531x-%s", dev_name(sitdev->dev));=
-=0A=
-+	if (IS_ERR(kworker)) {=0A=
-+		rc =3D PTR_ERR(kworker);=0A=
-+		goto err_free_dplls;=0A=
-+	}=0A=
-+	sitdev->kworker =3D kworker;=0A=
-+=0A=
-+	rc =3D sit9531x_dev_start(sitdev);=0A=
-+	if (rc) {=0A=
-+		rc =3D dev_err_probe(sitdev->dev, rc, "Failed to start device\n");=0A=
-+		goto err_destroy_worker;=0A=
-+	}=0A=
-+=0A=
-+	/* Added last: only now is every field the cleanup touches valid. */=0A=
-+	return devm_add_action_or_reset(sitdev->dev, sit9531x_dev_dpll_fini,=0A=
-+					sitdev);=0A=
-+=0A=
-+err_destroy_worker:=0A=
-+	kthread_destroy_worker(sitdev->kworker);=0A=
-+err_free_dplls:=0A=
-+	sit9531x_dpll_list_free(sitdev);=0A=
-+=0A=
-+	return rc;=0A=
-+}=0A=
-+=0A=
-+/* See SIT9531X_REG_VARIANT_ID: one byte, reg 0x03 is not part of it. */=
-=0A=
- static int sit9531x_read_variant_id(struct sit9531x_dev *sitdev, u8 *id)=
-=0A=
- {=0A=
- 	return sit9531x_read_u8(sitdev, SIT9531X_REG_VARIANT_ID, id);=0A=
-@@ -123,6 +1374,132 @@ static const struct sit9531x_chip_info *sit9531x_mat=
-ch_variant(u8 id)=0A=
- 	return NULL;=0A=
- }=0A=
- =0A=
-+/*=0A=
-+ * Build the clock id from the SiTime OUI, the I2C bus number and the I2C=
-=0A=
-+ * address.=0A=
-+ */=0A=
-+static int sit9531x_bus_clock_id(struct sit9531x_dev *sitdev)=0A=
-+{=0A=
-+	int adap =3D i2c_adapter_id(sitdev->client->adapter);=0A=
 +=0A=
 +	/*=0A=
-+	 * The part answers on 7-bit addresses; a 10-bit one would overlap the=0A=
-+	 * bus field of the clock id.=0A=
++	 * Write back tables first: forced holdover stays set while a table=0A=
++	 * write-back is pending.=0A=
 +	 */=0A=
-+	if (sitdev->client->flags & I2C_CLIENT_TEN)=0A=
-+		return dev_err_probe(sitdev->dev, -EINVAL,=0A=
-+				     "10-bit I2C address 0x%03x is not supported\n",=0A=
-+				     sitdev->client->addr);=0A=
-+=0A=
-+	/*=0A=
-+	 * The OUI with its EUI-64 filler takes the top 40 bits; the bus gets 16=
-=0A=
-+	 * bits.=0A=
-+	 */=0A=
-+	if (adap > U16_MAX)=0A=
-+		return dev_err_probe(sitdev->dev, -EINVAL,=0A=
-+				     "I2C adapter number %d does not fit the clock id\n",=0A=
-+				     adap);=0A=
-+=0A=
-+	sitdev->clock_id =3D SIT9531X_OUI << 24 | (u64)adap << 8 |=0A=
-+			   sitdev->client->addr;=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+/* Clock ids of the bound parts; parts on one id would share DPLL devices =
-*/=0A=
-+static LIST_HEAD(sit9531x_clock_ids);=0A=
-+static DEFINE_MUTEX(sit9531x_clock_ids_lock);=0A=
-+=0A=
-+static bool sit9531x_clock_id_used(u64 id)=0A=
-+{=0A=
-+	const struct sit9531x_dev *other;=0A=
-+=0A=
-+	lockdep_assert_held(&sit9531x_clock_ids_lock);=0A=
-+=0A=
-+	list_for_each_entry(other, &sit9531x_clock_ids, clock_id_node)=0A=
-+		if (other->clock_id =3D=3D id)=0A=
-+			return true;=0A=
-+=0A=
-+	return false;=0A=
-+}=0A=
-+=0A=
-+static void sit9531x_clock_id_put(void *data)=0A=
-+{=0A=
-+	struct sit9531x_dev *sitdev =3D data;=0A=
-+=0A=
-+	mutex_lock(&sit9531x_clock_ids_lock);=0A=
-+	list_del(&sitdev->clock_id_node);=0A=
-+	mutex_unlock(&sit9531x_clock_ids_lock);=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Take the clock id for this part until unbind; an id another bound part=
-=0A=
-+ * holds gives the id from the I2C bus and address instead.=0A=
-+ */=0A=
-+static int sit9531x_clock_id_take(struct sit9531x_dev *sitdev)=0A=
-+{=0A=
-+	int rc =3D 0;=0A=
-+=0A=
-+	mutex_lock(&sit9531x_clock_ids_lock);=0A=
-+	if (sit9531x_clock_id_used(sitdev->clock_id)) {=0A=
-+		dev_warn(sitdev->dev,=0A=
-+			 "clock id 0x%016llx is in use by another part, clock id from the I2C b=
-us and address\n",=0A=
-+			 sitdev->clock_id);=0A=
-+		rc =3D sit9531x_bus_clock_id(sitdev);=0A=
-+		if (!rc && sit9531x_clock_id_used(sitdev->clock_id))=0A=
-+			rc =3D dev_err_probe(sitdev->dev, -EBUSY,=0A=
-+					   "clock id 0x%016llx is in use by another part\n",=0A=
-+					   sitdev->clock_id);=0A=
-+	}=0A=
-+	if (!rc)=0A=
-+		list_add(&sitdev->clock_id_node, &sit9531x_clock_ids);=0A=
-+	mutex_unlock(&sit9531x_clock_ids_lock);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	return devm_add_action_or_reset(sitdev->dev, sit9531x_clock_id_put,=0A=
-+					sitdev);=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Build the clock id from the die ID: its last 8 bytes, with the first by=
-te=0A=
-+ * XORed into the most significant one.=0A=
-+ */=0A=
-+static int sit9531x_derive_clock_id(struct sit9531x_dev *sitdev)=0A=
-+{=0A=
-+	u8 die[SIT9531X_DIE_ID_LEN];=0A=
-+	u64 id =3D 0;=0A=
-+	int rc;=0A=
-+	u8 i;=0A=
-+=0A=
-+	for (i =3D 0; i < SIT9531X_DIE_ID_LEN; i++) {=0A=
-+		rc =3D sit9531x_read_u8(sitdev, SIT9531X_REG_DIE_ID + i, &die[i]);=0A=
-+		if (rc)=0A=
-+			return dev_err_probe(sitdev->dev, rc,=0A=
-+					     "Failed to read the die ID\n");=0A=
-+		if (i)=0A=
-+			id =3D id << 8 | die[i];=0A=
-+	}=0A=
-+	id ^=3D (u64)die[0] << 56;=0A=
-+=0A=
-+	/* Blank id bytes, or an id of zero or all ones */=0A=
-+	if (!id || id =3D=3D U64_MAX || !memchr_inv(&die[1], 0, sizeof(die) - 1) =
-||=0A=
-+	    !memchr_inv(&die[1], 0xff, sizeof(die) - 1)) {=0A=
-+		dev_info(sitdev->dev,=0A=
-+			 "die ID %*phN not usable, clock id from the I2C bus and address\n",=0A=
-+			 (int)sizeof(die), die);=0A=
-+		rc =3D sit9531x_bus_clock_id(sitdev);=0A=
-+		if (rc)=0A=
-+			return rc;=0A=
-+	} else {=0A=
-+		dev_dbg(sitdev->dev, "die ID %*phN, clock id 0x%016llx\n",=0A=
-+			(int)sizeof(die), die, id);=0A=
-+		sitdev->clock_id =3D id;=0A=
-+	}=0A=
-+=0A=
-+	return sit9531x_clock_id_take(sitdev);=0A=
-+}=0A=
-+=0A=
- static const char * const sit9531x_core_supplies[] =3D { "vdd", "vddin" };=
-=0A=
- =0A=
- static const char * const sit95316_out_supplies[] =3D {=0A=
-@@ -230,6 +1607,10 @@ static int sit9531x_dev_probe(struct sit9531x_dev *si=
-tdev)=0A=
- 				     "Unknown variant ID: 0x%02x\n",=0A=
- 				     variant_id);=0A=
- =0A=
-+	rc =3D sit9531x_derive_clock_id(sitdev);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
- 	rc =3D devm_mutex_init(sitdev->dev, &sitdev->multiop_lock);=0A=
- 	if (rc)=0A=
- 		return dev_err_probe(sitdev->dev, rc,=0A=
-@@ -239,6 +1620,27 @@ static int sit9531x_dev_probe(struct sit9531x_dev *si=
-tdev)=0A=
- 		sitdev->info->name, sitdev->info->num_inputs,=0A=
- 		sitdev->info->num_outputs);=0A=
- =0A=
-+	/* Before the IRQ: the handler queues work on sitdev->kworker. */=0A=
-+	rc =3D sit9531x_devm_dpll_init(sitdev);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	/*=0A=
-+	 * Without an "interrupts" property client->irq is 0 and only the poll=0A=
-+	 * runs.=0A=
-+	 */=0A=
-+	sitdev->irq =3D sitdev->client->irq;=0A=
-+	if (sitdev->irq > 0) {=0A=
-+		rc =3D devm_request_threaded_irq(sitdev->dev, sitdev->irq,=0A=
-+					       NULL, sit9531x_irq_thread_fn,=0A=
-+					       IRQF_ONESHOT,=0A=
-+					       dev_name(sitdev->dev), sitdev);=0A=
-+		if (rc)=0A=
-+			return dev_err_probe(sitdev->dev, rc,=0A=
-+					     "Failed to request IRQ %d\n",=0A=
-+					     sitdev->irq);=0A=
-+	}=0A=
-+=0A=
- 	return 0;=0A=
- }=0A=
- =0A=
-@@ -276,10 +1678,108 @@ static const struct of_device_id sit9531x_of_match[=
-] =3D {=0A=
- };=0A=
- MODULE_DEVICE_TABLE(of, sit9531x_of_match);=0A=
- =0A=
-+/*=0A=
-+ * Stop the poll and the IRQ across suspend so no paged I2C sequence reach=
-es a=0A=
-+ * suspended adapter; the poll worker is not freezable.=0A=
-+ */=0A=
-+static int sit9531x_suspend(struct device *dev)=0A=
-+{=0A=
-+	struct sit9531x_dev *sitdev =3D dev_get_drvdata(dev);=0A=
-+=0A=
-+	if (sitdev->irq > 0)=0A=
-+		disable_irq(sitdev->irq);=0A=
-+	kthread_cancel_delayed_work_sync(&sitdev->work);=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+static int sit9531x_resume(struct device *dev)=0A=
-+{=0A=
-+	struct sit9531x_dev *sitdev =3D dev_get_drvdata(dev);=0A=
-+	struct sit9531x_dpll *sitdpll;=0A=
-+	u8 modes_moved =3D 0;=0A=
-+	int rc;=0A=
-+	u8 i;=0A=
-+=0A=
-+	/*=0A=
-+	 * The part may have lost power and reloaded its profile: wait for it as=
-=0A=
-+	 * probe does. It then starts on page 0, not the cached page.=0A=
-+	 */=0A=
-+	fsleep(SIT9531X_START_US);=0A=
-+	sit9531x_page_cache_drop(sitdev);=0A=
-+=0A=
 +	mutex_lock(&sitdev->multiop_lock);=0A=
-+	/* Read again the configuration probe read */=0A=
-+	for (i =3D 0; i < sitdev->info->num_inputs / 2; i++) {=0A=
-+		enum sit9531x_signal_mode mode =3D sitdev->ref[i * 2].sig_mode;=0A=
-+=0A=
-+		rc =3D sit9531x_input_mode_fetch(sitdev, i);=0A=
-+		if (rc)=0A=
-+			dev_warn(sitdev->dev,=0A=
-+				 "CLKIN%u: mode not read on resume: %d\n",=0A=
-+				 i, rc);=0A=
-+		else if (sitdev->ref[i * 2].sig_mode !=3D mode)=0A=
-+			dev_warn(sitdev->dev,=0A=
-+				 "CLKIN%u: signal mode changed over suspend\n",=0A=
-+				 i);=0A=
-+	}=0A=
 +	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
-+		struct sit9531x_chan *chan =3D &sitdev->chan[i];=0A=
-+		bool manual =3D chan->manual_input;=0A=
-+=0A=
-+		rc =3D sit9531x_chan_select_fetch(sitdev, i);=0A=
-+		if (!rc && chan->manual_input !=3D manual) {=0A=
++		sit9531x_table_back_retry(sitdev, i);=0A=
++		if (sitdev->chan[i].table_pending)=0A=
 +			dev_warn(sitdev->dev,=0A=
-+				 "PLL%c: select mode changed over suspend\n",=0A=
++				 "PLL%c priority table left as written, holdover kept\n",=0A=
 +				 'A' + i);=0A=
-+			modes_moved |=3D BIT(i);=0A=
-+		}=0A=
-+		if (!rc)=0A=
-+			rc =3D sit9531x_chan_state_fetch(sitdev, i);=0A=
-+		if (rc) {=0A=
-+			dev_warn(sitdev->dev,=0A=
-+				 "PLL%c: state not read on resume: %d\n",=0A=
-+				 'A' + i, rc);=0A=
-+			chan->stale =3D true;=0A=
-+		}=0A=
-+	}=0A=
-+	for (i =3D 0; i < sitdev->info->num_outputs; i++) {=0A=
-+		struct sit9531x_out *out =3D &sitdev->out[i];=0A=
-+		bool routed =3D out->routed;=0A=
-+		u8 pll_idx =3D out->pll_idx;=0A=
-+=0A=
-+		rc =3D sit9531x_out_state_fetch(sitdev, i);=0A=
-+		if (rc)=0A=
-+			dev_warn(sitdev->dev,=0A=
-+				 "out%u: state not read on resume: %d\n",=0A=
-+				 i, rc);=0A=
-+		if (out->routed !=3D routed || out->pll_idx !=3D pll_idx)=0A=
-+			dev_warn(sitdev->dev,=0A=
-+				 "out%u: routing changed over suspend\n",=0A=
-+				 i);=0A=
 +	}=0A=
 +	mutex_unlock(&sitdev->multiop_lock);=0A=
 +=0A=
-+	/* The poll notifies a device whose mode changed */=0A=
-+	list_for_each_entry(sitdpll, &sitdev->dplls, list)=0A=
-+		if (modes_moved & BIT(sitdpll->id))=0A=
-+			sitdpll->ntf_pending =3D true;=0A=
++	mutex_lock(&sitdev->multiop_lock);=0A=
++	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
++		sit9531x_ho_release_retry(sitdev, i);=0A=
++		if (sitdev->chan[i].ho_release_pending &&=0A=
++		    !sitdev->chan[i].table_pending)=0A=
++			dev_warn(sitdev->dev,=0A=
++				 "PLL%c left in forced holdover\n", 'A' + i);=0A=
++		sit9531x_debug_back_retry(sitdev, i);=0A=
++		if (sitdev->chan[i].key_pending)=0A=
++			dev_warn(sitdev->dev,=0A=
++				 "PLL%c left with its debug window open\n",=0A=
++				 'A' + i);=0A=
++	}=0A=
 +=0A=
-+	if (sitdev->irq > 0)=0A=
-+		enable_irq(sitdev->irq);=0A=
-+	kthread_queue_delayed_work(sitdev->kworker, &sitdev->work, 0);=0A=
++	/* After the table write-back: the tables give the receiver claims */=0A=
++	sit9531x_ref_pll_mask_rebuild(sitdev);=0A=
++	sit9531x_input_off_retry(sitdev);=0A=
++	for (i =3D 0; i < sitdev->info->num_inputs; i++)=0A=
++		if (sitdev->ref[i].off_pending)=0A=
++			dev_warn(sitdev->dev,=0A=
++				 "input %u: receiver gate-off not applied at removal\n",=0A=
++				 i);=0A=
++	mutex_unlock(&sitdev->multiop_lock);=0A=
+ }=0A=
+ =0A=
+ static struct sit9531x_dpll_pin *=0A=
+@@ -1088,8 +2278,11 @@ static int sit9531x_dpll_pin_register(struct sit9531=
+x_dpll_pin *pin,=0A=
+ 	}=0A=
+ 	dpll_pin_fwnode_set(pin->dpll_pin, props->fwnode);=0A=
+ =0A=
+-	rc =3D dpll_pin_register(sitdpll->dpll_dev, pin->dpll_pin,=0A=
+-			       sit9531x_dpll_pin_ops_get(pin), pin);=0A=
++	/* Kept for the unregister: resume reads the select mode again */=0A=
++	pin->ops =3D sit9531x_dpll_pin_ops_get(pin);=0A=
 +=0A=
-+	return 0;=0A=
-+}=0A=
++	rc =3D dpll_pin_register(sitdpll->dpll_dev, pin->dpll_pin, pin->ops,=0A=
++			       pin);=0A=
+ 	if (rc)=0A=
+ 		goto err_register;=0A=
+ =0A=
+@@ -1119,8 +2312,7 @@ static void sit9531x_dpll_pin_unregister(struct sit95=
+31x_dpll_pin *pin)=0A=
+ 	 */=0A=
+ 	pin->dpll_pin =3D NULL;=0A=
+ =0A=
+-	dpll_pin_unregister(sitdpll->dpll_dev, dpll_pin,=0A=
+-			    sit9531x_dpll_pin_ops_get(pin), pin);=0A=
++	dpll_pin_unregister(sitdpll->dpll_dev, dpll_pin, pin->ops, pin);=0A=
+ 	dpll_pin_put(dpll_pin, &pin->tracker);=0A=
+ =0A=
+ 	fwnode_handle_put(pin->fwnode);=0A=
+@@ -1159,10 +2351,15 @@ static bool sit9531x_dpll_pin_is_registrable(struct=
+ sit9531x_dpll *sitdpll,=0A=
+ 					     enum dpll_pin_direction dir,=0A=
+ 					     u8 index)=0A=
+ {=0A=
++	struct sit9531x_dev *sitdev =3D sitdpll->dev;=0A=
 +=0A=
-+static DEFINE_SIMPLE_DEV_PM_OPS(sit9531x_pm_ops,=0A=
-+				sit9531x_suspend, sit9531x_resume);=0A=
+ 	if (dir !=3D DPLL_PIN_DIRECTION_INPUT)=0A=
+ 		return false;=0A=
+ =0A=
+-	return index =3D=3D SIT9531X_MAX_INPUTS;=0A=
++	if (index =3D=3D SIT9531X_MAX_INPUTS)=0A=
++		return true;=0A=
 +=0A=
- static struct i2c_driver sit9531x_i2c_driver =3D {=0A=
- 	.driver			=3D {=0A=
- 		.name		=3D "sit9531x",=0A=
- 		.of_match_table	=3D sit9531x_of_match,=0A=
-+		.pm		=3D pm_sleep_ptr(&sit9531x_pm_ops),=0A=
- 	},=0A=
- 	.probe		=3D sit9531x_i2c_probe,=0A=
- };=0A=
++	return sit9531x_input_pin_is_registrable(sitdev, index);=0A=
+ }=0A=
+ =0A=
+ static int sit9531x_dpll_pins_register(struct sit9531x_dpll *sitdpll)=0A=
+@@ -1709,6 +2906,9 @@ static int sit9531x_resume(struct device *dev)=0A=
+ 	sit9531x_page_cache_drop(sitdev);=0A=
+ =0A=
+ 	mutex_lock(&sitdev->multiop_lock);=0A=
++	/* One re-select for a source lost and restored between samples */=0A=
++	sit9531x_reselect_arm(sitdev);=0A=
++=0A=
+ 	/* Read again the configuration probe read */=0A=
+ 	for (i =3D 0; i < sitdev->info->num_inputs / 2; i++) {=0A=
+ 		enum sit9531x_signal_mode mode =3D sitdev->ref[i * 2].sig_mode;=0A=
+@@ -1720,7 +2920,7 @@ static int sit9531x_resume(struct device *dev)=0A=
+ 				 i, rc);=0A=
+ 		else if (sitdev->ref[i * 2].sig_mode !=3D mode)=0A=
+ 			dev_warn(sitdev->dev,=0A=
+-				 "CLKIN%u: signal mode changed over suspend\n",=0A=
++				 "CLKIN%u: signal mode changed over suspend; its pins stay as they wer=
+e registered\n",=0A=
+ 				 i);=0A=
+ 	}=0A=
+ 	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
+@@ -1730,7 +2930,7 @@ static int sit9531x_resume(struct device *dev)=0A=
+ 		rc =3D sit9531x_chan_select_fetch(sitdev, i);=0A=
+ 		if (!rc && chan->manual_input !=3D manual) {=0A=
+ 			dev_warn(sitdev->dev,=0A=
+-				 "PLL%c: select mode changed over suspend\n",=0A=
++				 "PLL%c: select mode changed over suspend; its pins keep the callbacks=
+ of the mode they were registered for; rebind the driver to manage its inpu=
+ts\n",=0A=
+ 				 'A' + i);=0A=
+ 			modes_moved |=3D BIT(i);=0A=
+ 		}=0A=
+@@ -1741,8 +2941,13 @@ static int sit9531x_resume(struct device *dev)=0A=
+ 				 "PLL%c: state not read on resume: %d\n",=0A=
+ 				 'A' + i, rc);=0A=
+ 			chan->stale =3D true;=0A=
++			continue;=0A=
+ 		}=0A=
++		/* A forced holdover over a listed table is the profile's */=0A=
++		if (!chan->table_pending && chan->prio_mask)=0A=
++			chan->ho_kept =3D false;=0A=
+ 	}=0A=
++	sit9531x_ref_pll_mask_rebuild(sitdev);=0A=
+ 	for (i =3D 0; i < sitdev->info->num_outputs; i++) {=0A=
+ 		struct sit9531x_out *out =3D &sitdev->out[i];=0A=
+ 		bool routed =3D out->routed;=0A=
 diff --git a/drivers/dpll/sit9531x/core.h b/drivers/dpll/sit9531x/core.h=0A=
-index 0b2dd3074122..f9bc9cce4ee7 100644=0A=
+index f9bc9cce4ee7..31c7d434978a 100644=0A=
 --- a/drivers/dpll/sit9531x/core.h=0A=
 +++ b/drivers/dpll/sit9531x/core.h=0A=
-@@ -15,6 +15,8 @@=0A=
- =0A=
- #include <linux/gpio/consumer.h>=0A=
- #include <linux/i2c.h>=0A=
-+#include <linux/kthread.h>=0A=
-+#include <linux/list.h>=0A=
- #include <linux/mutex.h>=0A=
- #include <linux/regmap.h>=0A=
- #include <linux/types.h>=0A=
-@@ -23,6 +25,7 @@=0A=
- =0A=
- #define SIT9531X_NUM_PLLS		4=0A=
- #define SIT9531X_MAX_INPUTS		8=0A=
-+#define SIT9531X_NUM_INPUT_PAIRS	(SIT9531X_MAX_INPUTS / 2)=0A=
- #define SIT9531X_MAX_OUTPUTS		12=0A=
- /*=0A=
-  * Output rates of the datasheet, Table 6: continuous up to 800 MHz, above=
- it=0A=
-@@ -37,9 +40,18 @@=0A=
-  */=0A=
- #define SIT9531X_INTSYNC_PIN_ID		(SIT9531X_MAX_INPUTS + 1)=0A=
- #define SIT9531X_INTSYNC_OUT_PIN_ID	SIT9531X_MAX_OUTPUTS=0A=
-+#define SIT9531X_STATUS_POLL_MS		500=0A=
+@@ -43,8 +43,13 @@=0A=
+ #define SIT9531X_STATUS_POLL_MS		500=0A=
  /* TSTART: no I2C access is valid until 10 ms after the supplies are up */=
 =0A=
  #define SIT9531X_START_US		10000=0A=
++/*=0A=
++ * Consecutive polls with no answer after which the poll period stops doub=
+ling:=0A=
++ * eight periods, 4 s.=0A=
++ */=0A=
++#define SIT9531X_POLL_STRETCH_MAX	3=0A=
  =0A=
-+/* selected_ref value when the active source is not a registered input */=
+-/* selected_ref value when the active source is not a registered input */=
 =0A=
-+#define SIT9531X_REF_INVALID		0xFF=0A=
-+=0A=
-+/* SiTime IEEE OUI for EUI-64 generation */=0A=
-+#define SIT9531X_OUI			0x0090C2FFFEULL=0A=
-+=0A=
-+struct sit9531x_dpll;=0A=
-+=0A=
- /*=0A=
-  * struct sit9531x_chip_info - chip variant identification=0A=
-  * @id: variant ID byte read from the device=0A=
-@@ -69,26 +81,92 @@ enum sit9531x_signal_mode {=0A=
- /*=0A=
++/* routed_ref value when the PLL is fed no registered input */=0A=
+ #define SIT9531X_REF_INVALID		0xFF=0A=
+ =0A=
+ /* SiTime IEEE OUI for EUI-64 generation */=0A=
+@@ -82,14 +87,21 @@ enum sit9531x_signal_mode {=0A=
   * struct sit9531x_ref - input reference state=0A=
   * @freq: configured frequency in Hz=0A=
-- * @sig_mode: signal mode of the input pair=0A=
-+ * @enabled: input receiver is on=0A=
-+ * @pll_mask: PLLs this input feeds (bit 0 =3D PLLA)=0A=
-+ * @sig_mode: signal mode of the input pair, read from CLKINx_INPUT_MODE a=
+  * @enabled: input receiver is on=0A=
+- * @pll_mask: PLLs this input feeds (bit 0 =3D PLLA)=0A=
++ * @off_pending: receiver gate-off to retry while no PLL claims the input=
+=0A=
++ * @pll_mask: PLLs that list this input and select by priority, or that ma=
+y=0A=
++ *   use it on manual input select (bit 0 =3D PLLA)=0A=
++ * @los: clock monitor reports loss of signal=0A=
++ * @qual_fail: clock monitor reports frequency drift while the input has s=
+ignal=0A=
+  * @sig_mode: signal mode of the input pair, read from CLKINx_INPUT_MODE a=
 t=0A=
-+ *   probe and on resume=0A=
+  *   probe and on resume=0A=
   */=0A=
  struct sit9531x_ref {=0A=
  	u64		freq;=0A=
-+	bool		enabled;=0A=
-+	u8		pll_mask;=0A=
+ 	bool		enabled;=0A=
++	bool		off_pending;=0A=
+ 	u8		pll_mask;=0A=
++	bool		los;=0A=
++	bool		qual_fail;=0A=
  	enum sit9531x_signal_mode	sig_mode;=0A=
  };=0A=
  =0A=
-+/*=0A=
-+ * struct sit9531x_out - output state=0A=
-+ * @freq: output frequency in Hz=0A=
-+ * @enabled: output is driving, not forced into Hi-Z=0A=
-+ * @cmos: single-ended; the CMOS pad Hi-Z pairs apply, not the differentia=
-l one=0A=
-+ * @part_muted: single-ended with one pad forced and the other not; report=
-ed=0A=
-+ *   as driven=0A=
-+ * @routed: mapped to @pll_idx by the loaded configuration; an output=0A=
-+ *   unrouted at probe has no pin=0A=
-+ * @pll_idx: PLL driving this output (0-3)=0A=
-+ */=0A=
-+struct sit9531x_out {=0A=
-+	u64		freq;=0A=
-+	bool		enabled;=0A=
-+	bool		cmos;=0A=
-+	bool		part_muted;=0A=
-+	bool		routed;=0A=
-+	u8		pll_idx;=0A=
-+};=0A=
-+=0A=
-+/*=0A=
-+ * struct sit9531x_chan - per-PLL channel state=0A=
-+ * @active: PLL reached its active state; an unused PLL never does and its=
+@@ -121,28 +133,87 @@ struct sit9531x_out {=0A=
+  * @stale: last state read failed; the fields hold the previous sample and=
 =0A=
-+ *   loss-of-lock bit stays clear=0A=
-+ * @locked: PLL is active and its outer loop reports lock=0A=
-+ * @stale: last state read failed; the fields hold the previous sample and=
+  *   are not reported=0A=
+  * @mode: 0 =3D sync (outer loop enabled), 1 =3D free-run=0A=
+- * @selected_ref: logical index of the selected reference (INTSYNC:=0A=
+- *   SIT9531X_INTSYNC_PIN_ID), or SIT9531X_REF_INVALID for a reserved code=
 =0A=
-+ *   are not reported=0A=
-+ * @mode: 0 =3D sync (outer loop enabled), 1 =3D free-run=0A=
-+ * @selected_ref: logical index of the selected reference (INTSYNC:=0A=
-+ *   SIT9531X_INTSYNC_PIN_ID), or SIT9531X_REF_INVALID for a reserved code=
++ * @routed_ref: input the device routes to the PLL, as a logical index=0A=
++ *   (INTSYNC: SIT9531X_INTSYNC_PIN_ID); SIT9531X_REF_INVALID if none=0A=
+  * @inner_lol: inner loop loss of lock=0A=
+  * @ho_freeze: holdover freeze active=0A=
+  * @ho_valid: holdover memory holds a valid estimate=0A=
+  * @manual_input: PLL uses its manual input select (pins or=0A=
+  *   GPIO_INPUT_FUNC_CTRL5..8), which table writes do not change; reported=
 =0A=
-+ * @inner_lol: inner loop loss of lock=0A=
-+ * @ho_freeze: holdover freeze active=0A=
-+ * @ho_valid: holdover memory holds a valid estimate=0A=
-+ * @manual_input: PLL uses its manual input select (pins or=0A=
-+ *   GPIO_INPUT_FUNC_CTRL5..8), which table writes do not change; reported=
+  *   as MANUAL=0A=
++ * @manual_ref: logical input of a manual PLL: the register choice, else t=
+he=0A=
++ *   input it last tracked; SIT9531X_REF_INVALID if unknown; its receiver=
 =0A=
-+ *   as MANUAL=0A=
-+ * @prio_mask: bit per canonical source in the priority table read back=0A=
-+ *   from hardware=0A=
-+ */=0A=
-+struct sit9531x_chan {=0A=
-+	bool		active;=0A=
-+	bool		locked;=0A=
-+	bool		stale;=0A=
-+	u8		mode;=0A=
-+	u8		selected_ref;=0A=
-+	bool		inner_lol;=0A=
-+	bool		ho_freeze;=0A=
-+	bool		ho_valid;=0A=
-+	bool		manual_input;=0A=
-+	u16		prio_mask;=0A=
-+};=0A=
-+=0A=
- /*=0A=
-  * struct sit9531x_dev - SiT9531x device instance=0A=
-+ * @info: chip variant info=0A=
-  * @dev: parent device=0A=
-  * @client: I2C client backing @regmap=0A=
-  * @regmap: the 256-byte register window=0A=
-- * @info: chip variant info=0A=
-+ * @dplls: registered DPLL devices=0A=
-  * @multiop_lock: serializes multi-register operations=0A=
-  * @page_lock: held across a page select and its transfer; nests inside=0A=
-  *   @multiop_lock=0A=
-  * @page: current page, -1 when unknown=0A=
-  * @ref: input reference states=0A=
-+ * @out: output states=0A=
-+ * @chan: per-PLL channel states=0A=
-  * @xtal_freq: crystal frequency in Hz=0A=
-+ * @kworker: poll worker=0A=
-+ * @work: poll work=0A=
-+ * @clock_id: clock identifier, from the die ID or the I2C bus and address=
++ *   stays claimed for the PLL=0A=
++ * @manual_any: manual PLL whose input the driver cannot tell from the=0A=
++ *   registers (select pins or the indirect choice); every receiver stays=
 =0A=
-+ * @clock_id_node: entry in the list of the clock ids of the bound parts=
++ *   claimed for it=0A=
++ * @ho_release_pending: forced holdover not yet released=0A=
++ * @ho_kept: forced holdover left set by the driver for an empty table=0A=
++ * @live_top: highest-priority listed source with signal at the last poll,=
 =0A=
-  * @reset_gpio: optional reset line, NULL if absent=0A=
-+ * @irq: optional INTRB IRQ, 0 if not wired=0A=
-+ * @irq_ack_fails: consecutive failed INTRB acknowledgements=0A=
++ *   or SIT9531X_PRIO_SRC_NONE; a change while the PLL tracks no source=0A=
++ *   rewrites the table=0A=
++ * @reselect_armed: the next poll rewrites the table of a PLL in holdover=
+=0A=
++ *   while a listed source has signal; set at probe, on resume, when a PLL=
+=0A=
++ *   that tracked a reference is found frozen and when @stall_polls reache=
+s=0A=
++ *   SIT9531X_RESELECT_STALL_POLLS doubled @stall_shift times=0A=
++ * @tracked: a poll saw the PLL track a reference since its table was last=
+=0A=
++ *   latched=0A=
++ * @stall_polls: polls that found the PLL frozen with @live_top unchanged=
+=0A=
++ *   since its table was last latched; cleared at each latch, when a poll =
+sees=0A=
++ *   the PLL track or finds @live_top changed, at probe and on resume=0A=
++ * @stall_shift: doublings of the stall count, one per re-select it arms, =
+up=0A=
++ *   to SIT9531X_RESELECT_STALL_SHIFT_MAX; cleared when a poll sees the PL=
+L=0A=
++ *   track, when @live_top changes, at probe and on resume=0A=
++ * @table_pending: priority table partly written or not latched; the PLL=
+=0A=
++ *   stays in forced holdover=0A=
++ * @table_back: table reported and to be rewritten while @table_pending=0A=
++ * @key_pending: debug key of the PLL page not locked again=0A=
++ * @prio_srcs: cached priority table, a source code per slot=0A=
++ * @prio_last: first slot of each source plus one, 0 if absent=0A=
+  * @prio_mask: bit per canonical source in the priority table read back=0A=
+  *   from hardware=0A=
++ * @lane_code: code the table last listed each canonical source by; a=0A=
++ *   differential pair may be listed by its N-lane code, and a table write=
+=0A=
++ *   keeps it=0A=
++ * @lane_known: bit per canonical source that has a @lane_code=0A=
++ * @cfg_prio: configured priority of each canonical source, listed or not;=
+=0A=
++ *   the table is built from it=0A=
++ * @cfg_known: bit per canonical source that has a @cfg_prio=0A=
++ * @seen_srcs: table last written or read into @cfg_prio; a read-back that=
+=0A=
++ *   differs reloads @cfg_prio from hardware=0A=
++ * @seen_valid: @seen_srcs holds a table=0A=
   */=0A=
- struct sit9531x_dev {=0A=
- 	struct device			*dev;=0A=
-@@ -101,12 +179,36 @@ struct sit9531x_dev {=0A=
- 	struct mutex			page_lock;=0A=
- 	int				page;=0A=
- =0A=
-+	u8			irq_ack_fails;=0A=
- 	struct sit9531x_ref	ref[SIT9531X_MAX_INPUTS + 1]; /* +1 for xtal */=0A=
-+	struct sit9531x_out	out[SIT9531X_MAX_OUTPUTS];=0A=
-+	struct sit9531x_chan	chan[SIT9531X_NUM_PLLS];=0A=
- 	u32			xtal_freq;=0A=
- =0A=
-+	struct list_head	dplls;=0A=
-+=0A=
-+	struct kthread_worker		*kworker;=0A=
-+	struct kthread_delayed_work	work;=0A=
-+=0A=
-+	u64			clock_id;=0A=
-+	struct list_head	clock_id_node;=0A=
-+=0A=
- 	struct gpio_desc	*reset_gpio;=0A=
-+	int			irq;=0A=
+ struct sit9531x_chan {=0A=
+ 	bool		active;=0A=
+ 	bool		locked;=0A=
+ 	bool		stale;=0A=
+ 	u8		mode;=0A=
+-	u8		selected_ref;=0A=
++	u8		routed_ref;=0A=
+ 	bool		inner_lol;=0A=
+ 	bool		ho_freeze;=0A=
+ 	bool		ho_valid;=0A=
+ 	bool		manual_input;=0A=
++	u8		manual_ref;=0A=
++	bool		manual_any;=0A=
++	bool		ho_release_pending;=0A=
++	bool		ho_kept;=0A=
++	u8		live_top;=0A=
++	bool		reselect_armed;=0A=
++	bool		tracked;=0A=
++	u16		stall_polls;=0A=
++	u8		stall_shift;=0A=
++	bool		table_pending;=0A=
++	u8		table_back[SIT9531X_PRIO_MAX_SLOTS];=0A=
++	bool		key_pending;=0A=
++	u8		prio_srcs[SIT9531X_PRIO_MAX_SLOTS];=0A=
++	u8		prio_last[SIT9531X_PRIO_NUM_SRC];=0A=
+ 	u16		prio_mask;=0A=
++	u8		lane_code[SIT9531X_PRIO_NUM_SRC];=0A=
++	u16		lane_known;=0A=
++	u8		cfg_prio[SIT9531X_PRIO_NUM_SRC];=0A=
++	u16		cfg_known;=0A=
++	u8		seen_srcs[SIT9531X_PRIO_MAX_SLOTS];=0A=
++	bool		seen_valid;=0A=
  };=0A=
  =0A=
-+int sit9531x_read_u8(struct sit9531x_dev *sitdev, unsigned int reg,=0A=
-+		     u8 *val);=0A=
-+int sit9531x_write_u8(struct sit9531x_dev *sitdev, unsigned int reg,=0A=
-+		      u8 val);=0A=
-+int sit9531x_read_pll_u8(struct sit9531x_dev *sitdev, u8 pll_idx,=0A=
-+			 u8 offset, u8 *val);=0A=
-+=0A=
-+static inline u8 sit9531x_pll_page(u8 pll_idx)=0A=
-+{=0A=
-+	return SIT9531X_PAGE_PLLA + pll_idx;=0A=
-+}=0A=
-+=0A=
  /*=0A=
-  * Input index 2n is the P lane and 2n + 1 the N lane of pair n; index=0A=
-  * SIT9531X_MAX_INPUTS is the XO.=0A=
-@@ -122,6 +224,35 @@ static inline bool sit9531x_input_is_n(u8 index)=0A=
+@@ -162,6 +233,8 @@ struct sit9531x_chan {=0A=
+  * @xtal_freq: crystal frequency in Hz=0A=
+  * @kworker: poll worker=0A=
+  * @work: poll work=0A=
++ * @poll_fails: consecutive failed polls, up to SIT9531X_POLL_STRETCH_MAX;=
+=0A=
++ *   each doubles the period=0A=
+  * @clock_id: clock identifier, from the die ID or the I2C bus and address=
+=0A=
+  * @clock_id_node: entry in the list of the clock ids of the bound parts=
+=0A=
+  * @reset_gpio: optional reset line, NULL if absent=0A=
+@@ -189,6 +262,7 @@ struct sit9531x_dev {=0A=
+ =0A=
+ 	struct kthread_worker		*kworker;=0A=
+ 	struct kthread_delayed_work	work;=0A=
++	u8				poll_fails;=0A=
+ =0A=
+ 	u64			clock_id;=0A=
+ 	struct list_head	clock_id_node;=0A=
+@@ -203,6 +277,20 @@ int sit9531x_write_u8(struct sit9531x_dev *sitdev, uns=
+igned int reg,=0A=
+ 		      u8 val);=0A=
+ int sit9531x_read_pll_u8(struct sit9531x_dev *sitdev, u8 pll_idx,=0A=
+ 			 u8 offset, u8 *val);=0A=
++int sit9531x_write_pll_u8(struct sit9531x_dev *sitdev, u8 pll_idx,=0A=
++			  u8 offset, u8 val);=0A=
++int sit9531x_update_pll_u8(struct sit9531x_dev *sitdev, u8 pll_idx,=0A=
++			   u8 offset, u8 mask, u8 val);=0A=
++=0A=
++int sit9531x_input_disable(struct sit9531x_dev *sitdev, u8 index);=0A=
++int sit9531x_input_enable(struct sit9531x_dev *sitdev, u8 index);=0A=
++=0A=
++bool sit9531x_input_prio_present(struct sit9531x_dev *sitdev,=0A=
++				 u8 pll_idx, u8 input_idx);=0A=
++int sit9531x_input_prio_remove(struct sit9531x_dev *sitdev, u8 pll_idx,=0A=
++			       u8 input_idx);=0A=
++int sit9531x_input_prio_add(struct sit9531x_dev *sitdev, u8 pll_idx,=0A=
++			    u8 input_idx);=0A=
+ =0A=
+ static inline u8 sit9531x_pll_page(u8 pll_idx)=0A=
+ {=0A=
+@@ -224,6 +312,17 @@ static inline bool sit9531x_input_is_n(u8 index)=0A=
  	return index & 1;=0A=
  }=0A=
  =0A=
--int sit9531x_read_u8(struct sit9531x_dev *sitdev, unsigned int reg, u8 *va=
-l);=0A=
-+static inline u8 sit9531x_hw_src_input(u8 src)=0A=
++static inline u8 sit9531x_input_hw_src(u8 index)=0A=
 +{=0A=
-+	if (src < SIT9531X_NUM_INPUT_PAIRS)=0A=
-+		return src * 2;=0A=
-+	if (src =3D=3D SIT9531X_PRIO_SRC_OCXO)=0A=
-+		return SIT9531X_MAX_INPUTS;=0A=
-+	if (src =3D=3D SIT9531X_PRIO_SRC_INTSYNC)=0A=
-+		return SIT9531X_INTSYNC_PIN_ID;=0A=
-+	if (src >=3D SIT9531X_PRIO_SRC_N_BASE &&=0A=
-+	    src < SIT9531X_PRIO_SRC_N_BASE + SIT9531X_NUM_INPUT_PAIRS)=0A=
-+		return (src - SIT9531X_PRIO_SRC_N_BASE) * 2 + 1;=0A=
-+	return SIT9531X_REF_INVALID;=0A=
++	if (index =3D=3D SIT9531X_MAX_INPUTS)=0A=
++		return SIT9531X_PRIO_SRC_OCXO;=0A=
++	if (index =3D=3D SIT9531X_INTSYNC_PIN_ID)=0A=
++		return SIT9531X_PRIO_SRC_INTSYNC;=0A=
++	if (sit9531x_input_is_n(index))=0A=
++		return SIT9531X_PRIO_SRC_N_BASE + sit9531x_input_pair(index);=0A=
++	return sit9531x_input_pair(index);=0A=
 +}=0A=
 +=0A=
-+static inline bool sit9531x_prio_src_usable(u8 src)=0A=
-+{=0A=
-+	return sit9531x_hw_src_input(src) !=3D SIT9531X_REF_INVALID;=0A=
-+}=0A=
-+=0A=
-+static inline const struct sit9531x_out *=0A=
-+sit9531x_out_state_get(const struct sit9531x_dev *sitdev, u8 index)=0A=
-+{=0A=
-+	return &sitdev->out[index];=0A=
-+}=0A=
-+=0A=
-+static inline const struct sit9531x_chan *=0A=
-+sit9531x_chan_state_get(const struct sit9531x_dev *sitdev, u8 pll_idx)=0A=
-+{=0A=
-+	return &sitdev->chan[pll_idx];=0A=
-+}=0A=
+ static inline u8 sit9531x_hw_src_input(u8 src)=0A=
+ {=0A=
+ 	if (src < SIT9531X_NUM_INPUT_PAIRS)=0A=
+@@ -243,6 +342,12 @@ static inline bool sit9531x_prio_src_usable(u8 src)=0A=
+ 	return sit9531x_hw_src_input(src) !=3D SIT9531X_REF_INVALID;=0A=
+ }=0A=
  =0A=
- #endif /* _SIT9531X_CORE_H */=0A=
-diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c=0A=
-new file mode 100644=0A=
-index 000000000000..e9952e578fac=0A=
---- /dev/null=0A=
-+++ b/drivers/dpll/sit9531x/dpll.c=0A=
-@@ -0,0 +1,279 @@=0A=
-+// SPDX-License-Identifier: GPL-2.0=0A=
-+/*=0A=
-+ * SiTime SiT9531x DPLL subsystem callbacks and registration=0A=
-+ *=0A=
-+ * Copyright (C) 2026 SiTime Corp.=0A=
-+ * Author: Ali Rouhi <arouhi@sitime.com>=0A=
-+ * Author: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>=0A=
-+ *=0A=
-+ * DPLL device ops, pin ops (separate input/output) and periodic change=0A=
-+ * detection.=0A=
-+ */=0A=
++static inline const struct sit9531x_ref *=0A=
++sit9531x_ref_state_get(const struct sit9531x_dev *sitdev, u8 index)=0A=
++{=0A=
++	return &sitdev->ref[index];=0A=
++}=0A=
 +=0A=
-+#include <linux/dpll.h>=0A=
-+#include <linux/err.h>=0A=
-+#include <linux/kthread.h>=0A=
-+#include <linux/list.h>=0A=
-+#include <linux/netlink.h>=0A=
-+#include <linux/slab.h>=0A=
-+=0A=
-+#include "core.h"=0A=
-+#include "dpll.h"=0A=
-+#include "prop.h"=0A=
-+#include "regs.h"=0A=
-+=0A=
-+static bool sit9531x_dpll_is_input_pin(const struct sit9531x_dpll_pin *pin=
+ static inline const struct sit9531x_out *=0A=
+ sit9531x_out_state_get(const struct sit9531x_dev *sitdev, u8 index)=0A=
+ {=0A=
+@@ -255,4 +360,10 @@ sit9531x_chan_state_get(const struct sit9531x_dev *sit=
+dev, u8 pll_idx)=0A=
+ 	return &sitdev->chan[pll_idx];=0A=
+ }=0A=
+ =0A=
++static inline bool sit9531x_chan_tracking(const struct sit9531x_chan *chan=
 )=0A=
 +{=0A=
-+	return pin->dir =3D=3D DPLL_PIN_DIRECTION_INPUT;=0A=
++	return chan->locked && !chan->inner_lol && !chan->mode &&=0A=
++	       !chan->ho_freeze && !chan->stale;=0A=
 +}=0A=
 +=0A=
-+static bool=0A=
-+sit9531x_dpll_is_xo_pin(const struct sit9531x_dpll_pin *pin)=0A=
-+{=0A=
-+	return sit9531x_dpll_is_input_pin(pin) &&=0A=
-+	       pin->id =3D=3D SIT9531X_MAX_INPUTS;=0A=
-+}=0A=
-+=0A=
+ #endif /* _SIT9531X_CORE_H */=0A=
+diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c=0A=
+index e9952e578fac..5d16183aa1ae 100644=0A=
+--- a/drivers/dpll/sit9531x/dpll.c=0A=
++++ b/drivers/dpll/sit9531x/dpll.c=0A=
+@@ -34,10 +34,23 @@ sit9531x_dpll_is_xo_pin(const struct sit9531x_dpll_pin =
+*pin)=0A=
+ 	       pin->id =3D=3D SIT9531X_MAX_INPUTS;=0A=
+ }=0A=
+ =0A=
 +/*=0A=
-+ * Report the lock status from the last poll: outer LOL (page 0 reg 0x06),=
- PLL=0A=
-+ * mode (PLL page reg 0x31), inner LOL (reg 0x92), holdover freeze (reg 0x=
-0A)=0A=
-+ * and holdover-valid (PLL page reg 0x06).=0A=
++ * A frozen PLL with an empty table is in forced holdover; report holdover=
+ only=0A=
++ * while its holdover memory is valid.=0A=
 + */=0A=
-+static int=0A=
-+sit9531x_dpll_lock_status_get(const struct dpll_device *dpll, void *dpll_p=
-riv,=0A=
-+			      enum dpll_lock_status *status,=0A=
-+			      enum dpll_lock_status_error *status_error,=0A=
-+			      struct netlink_ext_ack *extack)=0A=
++static enum dpll_lock_status=0A=
++sit9531x_dpll_frozen_status(const struct sit9531x_chan *chan)=0A=
 +{=0A=
-+	struct sit9531x_dpll *sitdpll =3D dpll_priv;=0A=
-+	struct sit9531x_dev *sitdev =3D sitdpll->dev;=0A=
++	if (!chan->prio_mask && !chan->ho_valid)=0A=
++		return DPLL_LOCK_STATUS_UNLOCKED;=0A=
++=0A=
++	return DPLL_LOCK_STATUS_HOLDOVER;=0A=
++}=0A=
++=0A=
+ /*=0A=
+  * Report the lock status from the last poll: outer LOL (page 0 reg 0x06),=
+ PLL=0A=
+- * mode (PLL page reg 0x31), inner LOL (reg 0x92), holdover freeze (reg 0x=
+0A)=0A=
+- * and holdover-valid (PLL page reg 0x06).=0A=
++ * mode (PLL page reg 0x31), inner LOL (reg 0x92), holdover freeze (reg 0x=
+0A),=0A=
++ * holdover-valid (PLL page reg 0x06) and priority table.=0A=
+  */=0A=
+ static int=0A=
+ sit9531x_dpll_lock_status_get(const struct dpll_device *dpll, void *dpll_p=
+riv,=0A=
+@@ -71,7 +84,7 @@ sit9531x_dpll_lock_status_get(const struct dpll_device *d=
+pll, void *dpll_priv,=0A=
+ 		 * The core reports the error detail only with an unlocked or=0A=
+ 		 * holdover status.=0A=
+ 		 */=0A=
+-		*status =3D chan->ho_freeze ? DPLL_LOCK_STATUS_HOLDOVER :=0A=
++		*status =3D chan->ho_freeze ? sit9531x_dpll_frozen_status(chan) :=0A=
+ 					    DPLL_LOCK_STATUS_UNLOCKED;=0A=
+ 	} else if (chan->mode) {=0A=
+ 		/*=0A=
+@@ -84,8 +97,8 @@ sit9531x_dpll_lock_status_get(const struct dpll_device *d=
+pll, void *dpll_priv,=0A=
+ 		 * Test freeze before lock: a frozen PLL tracks no reference=0A=
+ 		 * whatever its outer loss-of-lock bit reads.=0A=
+ 		 */=0A=
+-		*status =3D DPLL_LOCK_STATUS_HOLDOVER;=0A=
+-	} else if (chan->locked) {=0A=
++		*status =3D sit9531x_dpll_frozen_status(chan);=0A=
++	} else if (sit9531x_chan_tracking(chan)) {=0A=
+ 		if (chan->ho_valid)=0A=
+ 			*status =3D DPLL_LOCK_STATUS_LOCKED_HO_ACQ;=0A=
+ 		else=0A=
+@@ -156,6 +169,122 @@ const struct dpll_device_ops sit9531x_dpll_device_ops=
+ =3D {=0A=
+ 	.supported_modes_get	=3D sit9531x_dpll_supported_modes_get,=0A=
+ };=0A=
+ =0A=
++/*=0A=
++ * Pin-state contract. An input is SELECTABLE while listed in this PLL's=
+=0A=
++ * priority table and DISCONNECTED otherwise; CONNECTED is refused because=
+ the=0A=
++ * device selects by priority. Operstate is ACTIVE when the device feeds t=
+he PLL=0A=
++ * this input (chan->routed_ref), the PLL is tracking and the lane has sig=
+nal;=0A=
++ * NO_SIGNAL on loss of signal; QUAL_FAILED on frequency drift; STANDBY=0A=
++ * otherwise. The routed reference is used because on loss of signal the d=
+evice=0A=
++ * falls back to another listed source and leaves the selection naming the=
+ lost=0A=
++ * one. On manual input select, the selected input is CONNECTED: the one t=
+he=0A=
++ * select register names, or the one the PLL last tracked when the select =
+pins=0A=
++ * or the indirect choice pick it; a state request is refused. The XO pin =
+is=0A=
++ * always CONNECTED.=0A=
++ */=0A=
++=0A=
++/* Caller must hold sitdev->multiop_lock. */=0A=
++static void=0A=
++sit9531x_dpll_selection_state_get(struct sit9531x_dev *sitdev,=0A=
++				  const struct sit9531x_dpll *sitdpll,=0A=
++				  u8 pin_id, enum dpll_pin_state *state)=0A=
++{=0A=
 +	const struct sit9531x_chan *chan;=0A=
 +=0A=
-+	if (status_error)=0A=
-+		*status_error =3D DPLL_LOCK_STATUS_ERROR_NONE;=0A=
++	lockdep_assert_held(&sitdev->multiop_lock);=0A=
 +=0A=
 +	chan =3D sit9531x_chan_state_get(sitdev, sitdpll->id);=0A=
 +=0A=
-+	mutex_lock(&sitdev->multiop_lock);=0A=
-+=0A=
-+	if (chan->stale) {=0A=
-+		*status =3D DPLL_LOCK_STATUS_UNLOCKED;=0A=
-+		if (status_error)=0A=
-+			*status_error =3D DPLL_LOCK_STATUS_ERROR_UNDEFINED;=0A=
-+	} else if (!chan->active) {=0A=
-+		/*=0A=
-+		 * An unused PLL never goes active and its loss-of-lock bit is=0A=
-+		 * not driven.=0A=
-+		 */=0A=
-+		*status =3D DPLL_LOCK_STATUS_UNLOCKED;=0A=
-+	} else if (chan->inner_lol) {=0A=
-+		/*=0A=
-+		 * The core reports the error detail only with an unlocked or=0A=
-+		 * holdover status.=0A=
-+		 */=0A=
-+		*status =3D chan->ho_freeze ? DPLL_LOCK_STATUS_HOLDOVER :=0A=
-+					    DPLL_LOCK_STATUS_UNLOCKED;=0A=
-+	} else if (chan->mode) {=0A=
-+		/*=0A=
-+		 * In free-run the outer loop is disabled and its loss-of-lock=0A=
-+		 * bit is meaningless.=0A=
-+		 */=0A=
-+		*status =3D DPLL_LOCK_STATUS_UNLOCKED;=0A=
-+	} else if (chan->ho_freeze) {=0A=
-+		/*=0A=
-+		 * Test freeze before lock: a frozen PLL tracks no reference=0A=
-+		 * whatever its outer loss-of-lock bit reads.=0A=
-+		 */=0A=
-+		*status =3D DPLL_LOCK_STATUS_HOLDOVER;=0A=
-+	} else if (chan->locked) {=0A=
-+		if (chan->ho_valid)=0A=
-+			*status =3D DPLL_LOCK_STATUS_LOCKED_HO_ACQ;=0A=
++	if (chan->manual_input) {=0A=
++		if (chan->manual_ref =3D=3D pin_id)=0A=
++			*state =3D DPLL_PIN_STATE_CONNECTED;=0A=
 +		else=0A=
-+			*status =3D DPLL_LOCK_STATUS_LOCKED;=0A=
-+	} else {=0A=
-+		*status =3D DPLL_LOCK_STATUS_UNLOCKED;=0A=
++			*state =3D DPLL_PIN_STATE_DISCONNECTED;=0A=
++		return;=0A=
 +	}=0A=
 +=0A=
-+	/* An unused PLL does not drive its inner loss-of-lock bit either. */=0A=
-+	if (status_error && chan->active && chan->inner_lol)=0A=
-+		*status_error =3D DPLL_LOCK_STATUS_ERROR_UNDEFINED;=0A=
++	if (chan->prio_mask & BIT(sit9531x_input_hw_src(pin_id)))=0A=
++		*state =3D DPLL_PIN_STATE_SELECTABLE;=0A=
++	else=0A=
++		*state =3D DPLL_PIN_STATE_DISCONNECTED;=0A=
++}=0A=
 +=0A=
++/* Caller must hold sitdev->multiop_lock. */=0A=
++static bool=0A=
++sit9531x_dpll_selection_active(struct sit9531x_dev *sitdev,=0A=
++			       const struct sit9531x_dpll *sitdpll, u8 pin_id)=0A=
++{=0A=
++	const struct sit9531x_chan *chan;=0A=
++=0A=
++	lockdep_assert_held(&sitdev->multiop_lock);=0A=
++=0A=
++	chan =3D sit9531x_chan_state_get(sitdev, sitdpll->id);=0A=
++=0A=
++	if (chan->routed_ref !=3D pin_id || !sit9531x_chan_tracking(chan))=0A=
++		return false;=0A=
++=0A=
++	/*=0A=
++	 * Do not report a lane without signal as locked, whatever the lock bit=
+=0A=
++	 * says; the PLL is about to switch away from it.=0A=
++	 */=0A=
++	if (pin_id < sitdev->info->num_inputs &&=0A=
++	    sit9531x_ref_state_get(sitdev, pin_id)->los)=0A=
++		return false;=0A=
++=0A=
++	return true;=0A=
++}=0A=
++=0A=
++/* Caller must hold sitdev->multiop_lock. */=0A=
++static void=0A=
++sit9531x_dpll_selection_operstate_get(struct sit9531x_dev *sitdev,=0A=
++				      const struct sit9531x_dpll *sitdpll,=0A=
++				      u8 pin_id,=0A=
++				      enum dpll_pin_operstate *operstate)=0A=
++{=0A=
++	const struct sit9531x_ref *ref;=0A=
++=0A=
++	lockdep_assert_held(&sitdev->multiop_lock);=0A=
++=0A=
++	if (sit9531x_dpll_selection_active(sitdev, sitdpll, pin_id)) {=0A=
++		*operstate =3D DPLL_PIN_OPERSTATE_ACTIVE;=0A=
++		return;=0A=
++	}=0A=
++=0A=
++	if (pin_id < sitdev->info->num_inputs) {=0A=
++		ref =3D sit9531x_ref_state_get(sitdev, pin_id);=0A=
++		if (ref->los) {=0A=
++			*operstate =3D DPLL_PIN_OPERSTATE_NO_SIGNAL;=0A=
++			return;=0A=
++		}=0A=
++		if (ref->qual_fail) {=0A=
++			*operstate =3D DPLL_PIN_OPERSTATE_QUAL_FAILED;=0A=
++			return;=0A=
++		}=0A=
++	}=0A=
++=0A=
++	*operstate =3D DPLL_PIN_OPERSTATE_STANDBY;=0A=
++}=0A=
++=0A=
++static int=0A=
++sit9531x_dpll_input_pin_operstate_on_dpll_get(const struct dpll_pin *pin,=
+=0A=
++					      void *pin_priv,=0A=
++					      const struct dpll_device *dpll,=0A=
++					      void *dpll_priv,=0A=
++					      enum dpll_pin_operstate *state,=0A=
++					      struct netlink_ext_ack *extack)=0A=
++{=0A=
++	struct sit9531x_dpll_pin *dpin =3D pin_priv;=0A=
++	struct sit9531x_dpll *sitdpll =3D dpll_priv;=0A=
++	struct sit9531x_dev *sitdev =3D sitdpll->dev;=0A=
++=0A=
++	mutex_lock(&sitdev->multiop_lock);=0A=
++	sit9531x_dpll_selection_operstate_get(sitdev, sitdpll, dpin->id,=0A=
++					      state);=0A=
 +	mutex_unlock(&sitdev->multiop_lock);=0A=
 +=0A=
 +	return 0;=0A=
 +}=0A=
 +=0A=
-+/*=0A=
-+ * Record the lock status the create notification carried as the poll base=
-line.=0A=
-+ * Call once the device is registered.=0A=
-+ */=0A=
-+void sit9531x_dpll_lock_status_baseline(struct sit9531x_dpll *sitdpll)=0A=
-+{=0A=
-+	sit9531x_dpll_lock_status_get(sitdpll->dpll_dev, sitdpll,=0A=
-+				      &sitdpll->lock_status,=0A=
-+				      &sitdpll->lock_status_error, NULL);=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Report AUTOMATIC for a PLL on its priority table, also on manual active=
-=0A=
-+ * select, which uses the same nibble, and MANUAL on manual input select=
-=0A=
-+ * (MISCINNER_PLL bit 5), where the select pins or GPIO_INPUT_FUNC_CTRL5..=
-8=0A=
-+ * choose the input. Free-run (PLL page reg 0x31[5]) shows in the lock sta=
-tus.=0A=
-+ */=0A=
+ static int=0A=
+ sit9531x_dpll_input_pin_direction_get(const struct dpll_pin *pin,=0A=
+ 				      void *pin_priv,=0A=
+@@ -168,8 +297,150 @@ sit9531x_dpll_input_pin_direction_get(const struct dp=
+ll_pin *pin,=0A=
+ 	return 0;=0A=
+ }=0A=
+ =0A=
 +static int=0A=
-+sit9531x_dpll_mode_get(const struct dpll_device *dpll, void *dpll_priv,=0A=
-+		       enum dpll_mode *mode, struct netlink_ext_ack *extack)=0A=
++sit9531x_dpll_input_pin_state_on_dpll_get(const struct dpll_pin *pin,=0A=
++					  void *pin_priv,=0A=
++					  const struct dpll_device *dpll,=0A=
++					  void *dpll_priv,=0A=
++					  enum dpll_pin_state *state,=0A=
++					  struct netlink_ext_ack *extack)=0A=
 +{=0A=
++	struct sit9531x_dpll_pin *dpin =3D pin_priv;=0A=
 +	struct sit9531x_dpll *sitdpll =3D dpll_priv;=0A=
-+=0A=
-+	/* Written at probe and on resume, when no request runs */=0A=
-+	if (sit9531x_chan_state_get(sitdpll->dev, sitdpll->id)->manual_input)=0A=
-+		*mode =3D DPLL_MODE_MANUAL;=0A=
-+	else=0A=
-+		*mode =3D DPLL_MODE_AUTOMATIC;=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+static int=0A=
-+sit9531x_dpll_supported_modes_get(const struct dpll_device *dpll,=0A=
-+				  void *dpll_priv, unsigned long *modes,=0A=
-+				  struct netlink_ext_ack *extack)=0A=
-+{=0A=
-+	struct sit9531x_dpll *sitdpll =3D dpll_priv;=0A=
-+=0A=
-+	if (sit9531x_chan_state_get(sitdpll->dev, sitdpll->id)->manual_input)=0A=
-+		__set_bit(DPLL_MODE_MANUAL, modes);=0A=
-+	else=0A=
-+		__set_bit(DPLL_MODE_AUTOMATIC, modes);=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+const struct dpll_device_ops sit9531x_dpll_device_ops =3D {=0A=
-+	.lock_status_get	=3D sit9531x_dpll_lock_status_get,=0A=
-+	.mode_get		=3D sit9531x_dpll_mode_get,=0A=
-+	.supported_modes_get	=3D sit9531x_dpll_supported_modes_get,=0A=
-+};=0A=
-+=0A=
-+static int=0A=
-+sit9531x_dpll_input_pin_direction_get(const struct dpll_pin *pin,=0A=
-+				      void *pin_priv,=0A=
-+				      const struct dpll_device *dpll,=0A=
-+				      void *dpll_priv,=0A=
-+				      enum dpll_pin_direction *direction,=0A=
-+				      struct netlink_ext_ack *extack)=0A=
-+{=0A=
-+	*direction =3D DPLL_PIN_DIRECTION_INPUT;=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+static const struct dpll_pin_ops sit9531x_dpll_input_pin_ops =3D {=0A=
-+	.direction_get		=3D sit9531x_dpll_input_pin_direction_get,=0A=
-+};=0A=
-+=0A=
-+/* The XO feeds every PLL and is always connected. */=0A=
-+=0A=
-+static int=0A=
-+sit9531x_dpll_xo_pin_state_on_dpll_get(const struct dpll_pin *pin,=0A=
-+				       void *pin_priv,=0A=
-+				       const struct dpll_device *dpll,=0A=
-+				       void *dpll_priv,=0A=
-+				       enum dpll_pin_state *state,=0A=
-+				       struct netlink_ext_ack *extack)=0A=
-+{=0A=
-+	*state =3D DPLL_PIN_STATE_CONNECTED;=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+static const struct dpll_pin_ops sit9531x_dpll_xo_pin_ops =3D {=0A=
-+	.direction_get		=3D sit9531x_dpll_input_pin_direction_get,=0A=
-+	.state_on_dpll_get	=3D sit9531x_dpll_xo_pin_state_on_dpll_get,=0A=
-+};=0A=
-+=0A=
-+static int=0A=
-+sit9531x_dpll_output_pin_direction_get(const struct dpll_pin *pin,=0A=
-+				       void *pin_priv,=0A=
-+				       const struct dpll_device *dpll,=0A=
-+				       void *dpll_priv,=0A=
-+				       enum dpll_pin_direction *direction,=0A=
-+				       struct netlink_ext_ack *extack)=0A=
-+{=0A=
-+	*direction =3D DPLL_PIN_DIRECTION_OUTPUT;=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+static const struct dpll_pin_ops sit9531x_dpll_output_pin_ops =3D {=0A=
-+	.direction_get		=3D sit9531x_dpll_output_pin_direction_get,=0A=
-+};=0A=
-+=0A=
-+const struct dpll_pin_ops *=0A=
-+sit9531x_dpll_pin_ops_get(const struct sit9531x_dpll_pin *pin)=0A=
-+{=0A=
-+	if (!sit9531x_dpll_is_input_pin(pin))=0A=
-+		return &sit9531x_dpll_output_pin_ops;=0A=
-+	if (sit9531x_dpll_is_xo_pin(pin))=0A=
-+		return &sit9531x_dpll_xo_pin_ops;=0A=
-+	return &sit9531x_dpll_input_pin_ops;=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Send notifications for changed lock status and pin state; called from=
-=0A=
-+ * sit9531x_dev_periodic_work().=0A=
-+ */=0A=
-+void sit9531x_dpll_changes_check(struct sit9531x_dpll *sitdpll)=0A=
-+{=0A=
-+	enum dpll_lock_status_error status_error =3D DPLL_LOCK_STATUS_ERROR_NONE;=
-=0A=
 +	struct sit9531x_dev *sitdev =3D sitdpll->dev;=0A=
-+	enum dpll_lock_status lock_status;=0A=
-+	struct sit9531x_dpll_pin *pin;=0A=
++=0A=
++	mutex_lock(&sitdev->multiop_lock);=0A=
++	sit9531x_dpll_selection_state_get(sitdev, sitdpll, dpin->id, state);=0A=
++	mutex_unlock(&sitdev->multiop_lock);=0A=
++=0A=
++	return 0;=0A=
++}=0A=
++=0A=
++/* A PLL on manual input select takes no state or priority request */=0A=
++static int sit9531x_dpll_manual_select_refuse(struct netlink_ext_ack *exta=
+ck)=0A=
++{=0A=
++	NL_SET_ERR_MSG(extack,=0A=
++		       "PLL on manual input select; the select pins or register choose i=
+ts input");=0A=
++=0A=
++	return -EOPNOTSUPP;=0A=
++}=0A=
++=0A=
++/*=0A=
++ * The input receiver is shared by all DPLLs and is switched off when=0A=
++ * ref->pll_mask becomes empty.=0A=
++ */=0A=
++static int=0A=
++sit9531x_dpll_input_pin_state_on_dpll_set(const struct dpll_pin *pin,=0A=
++					  void *pin_priv,=0A=
++					  const struct dpll_device *dpll,=0A=
++					  void *dpll_priv,=0A=
++					  enum dpll_pin_state state,=0A=
++					  struct netlink_ext_ack *extack)=0A=
++{=0A=
++	struct sit9531x_dpll_pin *dpin =3D pin_priv;=0A=
++	struct sit9531x_dpll *sitdpll =3D dpll_priv;=0A=
++	struct sit9531x_dev *sitdev =3D sitdpll->dev;=0A=
++	struct sit9531x_ref *ref =3D &sitdev->ref[dpin->id];=0A=
++	u8 hw_src =3D sit9531x_input_hw_src(dpin->id);=0A=
++	u8 pll_bit =3D BIT(sitdpll->id);=0A=
++	bool enabled_here =3D false;=0A=
 +	int rc;=0A=
 +=0A=
-+	rc =3D sit9531x_dpll_lock_status_get(sitdpll->dpll_dev, sitdpll,=0A=
-+					   &lock_status, &status_error, NULL);=0A=
-+	if (rc) {=0A=
-+		dev_err(sitdev->dev, "Failed to get DPLL%u lock status: %d\n",=0A=
-+			sitdpll->id, rc);=0A=
-+		return;=0A=
++	mutex_lock(&sitdev->multiop_lock);=0A=
++=0A=
++	/* Resume can find the PLL on manual select with these callbacks */=0A=
++	if (sit9531x_chan_state_get(sitdev, sitdpll->id)->manual_input) {=0A=
++		mutex_unlock(&sitdev->multiop_lock);=0A=
++		return sit9531x_dpll_manual_select_refuse(extack);=0A=
 +	}=0A=
 +=0A=
-+	/*=0A=
-+	 * The core publishes the error detail with the status, so a change in=0A=
-+	 * either is notified.=0A=
-+	 */=0A=
-+	if (sitdpll->lock_status !=3D lock_status ||=0A=
-+	    sitdpll->lock_status_error !=3D status_error) {=0A=
-+		sitdpll->lock_status =3D lock_status;=0A=
-+		sitdpll->lock_status_error =3D status_error;=0A=
-+		sitdpll->ntf_pending =3D true;=0A=
++	switch (state) {=0A=
++	case DPLL_PIN_STATE_DISCONNECTED:=0A=
++		if (!sit9531x_input_prio_present(sitdev, sitdpll->id, hw_src) &&=0A=
++		    !ref->off_pending) {=0A=
++			rc =3D 0;=0A=
++			break;=0A=
++		}=0A=
++		rc =3D sit9531x_input_prio_remove(sitdev, sitdpll->id, hw_src);=0A=
++		if (rc && sit9531x_input_prio_present(sitdev, sitdpll->id,=0A=
++						      hw_src))=0A=
++			break;=0A=
++		ref->pll_mask &=3D ~pll_bit;=0A=
++		if (!ref->pll_mask) {=0A=
++			int off_rc =3D sit9531x_input_disable(sitdev, dpin->id);=0A=
++=0A=
++			if (off_rc && !rc)=0A=
++				rc =3D off_rc;=0A=
++		}=0A=
++		break;=0A=
++	case DPLL_PIN_STATE_CONNECTED:=0A=
++		NL_SET_ERR_MSG(extack,=0A=
++			       "Device selects its reference by priority; use selectable");=0A=
++		rc =3D -EOPNOTSUPP;=0A=
++		break;=0A=
++	case DPLL_PIN_STATE_SELECTABLE:=0A=
++		/*=0A=
++		 * The receiver can be off even when this PLL already lists the=0A=
++		 * input.=0A=
++		 */=0A=
++		if (!ref->enabled) {=0A=
++			rc =3D sit9531x_input_enable(sitdev, dpin->id);=0A=
++			if (rc)=0A=
++				break;=0A=
++			enabled_here =3D true;=0A=
++		}=0A=
++		rc =3D sit9531x_input_prio_add(sitdev, sitdpll->id, hw_src);=0A=
++		if (rc && !sit9531x_input_prio_present(sitdev, sitdpll->id,=0A=
++						       hw_src)) {=0A=
++			if (enabled_here && !ref->pll_mask)=0A=
++				sit9531x_input_disable(sitdev, dpin->id);=0A=
++			break;=0A=
++		}=0A=
++		ref->pll_mask |=3D pll_bit;=0A=
++		break;=0A=
++	default:=0A=
++		rc =3D -EINVAL;=0A=
++		break;=0A=
 +	}=0A=
 +=0A=
-+	if (sitdpll->ntf_pending && !dpll_device_change_ntf(sitdpll->dpll_dev))=
++	mutex_unlock(&sitdev->multiop_lock);=0A=
++=0A=
++	if (rc =3D=3D -ENOSPC)=0A=
++		NL_SET_ERR_MSG(extack,=0A=
++			       "Priority table is full of unique sources on this PLL");=0A=
++	else if (rc && rc !=3D -EOPNOTSUPP && rc !=3D -EINVAL)=0A=
++		NL_SET_ERR_MSG(extack, "Failed to set input pin state");=0A=
++=0A=
++	return rc;=0A=
++}=0A=
++=0A=
+ static const struct dpll_pin_ops sit9531x_dpll_input_pin_ops =3D {=0A=
+ 	.direction_get		=3D sit9531x_dpll_input_pin_direction_get,=0A=
++	.state_on_dpll_get	=3D sit9531x_dpll_input_pin_state_on_dpll_get,=0A=
++	.state_on_dpll_set	=3D sit9531x_dpll_input_pin_state_on_dpll_set,=0A=
++	.operstate_on_dpll_get	=3D sit9531x_dpll_input_pin_operstate_on_dpll_get,=
 =0A=
-+		sitdpll->ntf_pending =3D false;=0A=
++};=0A=
 +=0A=
-+	list_for_each_entry(pin, &sitdpll->pins, list) {=0A=
-+		const struct dpll_pin_ops *ops;=0A=
-+		enum dpll_pin_state state;=0A=
-+		bool changed;=0A=
++/*=0A=
++ * For a PLL on manual input select: the select pins or register choose th=
+e=0A=
++ * reference, so a state request is refused and the pin has no priority.=
+=0A=
++ */=0A=
++static int=0A=
++sit9531x_dpll_manual_pin_state_on_dpll_set(const struct dpll_pin *pin,=0A=
++					   void *pin_priv,=0A=
++					   const struct dpll_device *dpll,=0A=
++					   void *dpll_priv,=0A=
++					   enum dpll_pin_state state,=0A=
++					   struct netlink_ext_ack *extack)=0A=
++{=0A=
++	return sit9531x_dpll_manual_select_refuse(extack);=0A=
++}=0A=
 +=0A=
-+		/* Only references change state without a request */=0A=
-+		if (!sit9531x_dpll_is_input_pin(pin) ||=0A=
-+		    sit9531x_dpll_is_xo_pin(pin))=0A=
-+			continue;=0A=
++static const struct dpll_pin_ops sit9531x_dpll_input_pin_manual_ops =3D {=
+=0A=
++	.direction_get		=3D sit9531x_dpll_input_pin_direction_get,=0A=
++	.state_on_dpll_get	=3D sit9531x_dpll_input_pin_state_on_dpll_get,=0A=
++	.state_on_dpll_set	=3D sit9531x_dpll_manual_pin_state_on_dpll_set,=0A=
++	.operstate_on_dpll_get	=3D sit9531x_dpll_input_pin_operstate_on_dpll_get,=
+=0A=
+ };=0A=
+ =0A=
+ /* The XO feeds every PLL and is always connected. */=0A=
+@@ -210,10 +481,15 @@ static const struct dpll_pin_ops sit9531x_dpll_output=
+_pin_ops =3D {=0A=
+ const struct dpll_pin_ops *=0A=
+ sit9531x_dpll_pin_ops_get(const struct sit9531x_dpll_pin *pin)=0A=
+ {=0A=
++	const struct sit9531x_dev *sitdev =3D pin->dpll->dev;=0A=
 +=0A=
-+		ops =3D sit9531x_dpll_pin_ops_get(pin);=0A=
-+		rc =3D ops->state_on_dpll_get(pin->dpll_pin, pin,=0A=
-+					    sitdpll->dpll_dev, sitdpll,=0A=
-+					    &state, NULL);=0A=
+ 	if (!sit9531x_dpll_is_input_pin(pin))=0A=
+ 		return &sit9531x_dpll_output_pin_ops;=0A=
+ 	if (sit9531x_dpll_is_xo_pin(pin))=0A=
+ 		return &sit9531x_dpll_xo_pin_ops;=0A=
++	/* As read at probe, before any pin is registered */=0A=
++	if (sit9531x_chan_state_get(sitdev, pin->dpll->id)->manual_input)=0A=
++		return &sit9531x_dpll_input_pin_manual_ops;=0A=
+ 	return &sit9531x_dpll_input_pin_ops;=0A=
+ }=0A=
+ =0A=
+@@ -252,11 +528,15 @@ void sit9531x_dpll_changes_check(struct sit9531x_dpll=
+ *sitdpll)=0A=
+ 		sitdpll->ntf_pending =3D false;=0A=
+ =0A=
+ 	list_for_each_entry(pin, &sitdpll->pins, list) {=0A=
++		enum dpll_pin_operstate operstate;=0A=
+ 		const struct dpll_pin_ops *ops;=0A=
+ 		enum dpll_pin_state state;=0A=
+ 		bool changed;=0A=
+ =0A=
+-		/* Only references change state without a request */=0A=
++		/*=0A=
++		 * Only references change state or operational state without a=0A=
++		 * request.=0A=
++		 */=0A=
+ 		if (!sit9531x_dpll_is_input_pin(pin) ||=0A=
+ 		    sit9531x_dpll_is_xo_pin(pin))=0A=
+ 			continue;=0A=
+@@ -267,9 +547,16 @@ void sit9531x_dpll_changes_check(struct sit9531x_dpll =
+*sitdpll)=0A=
+ 					    &state, NULL);=0A=
+ 		if (rc)=0A=
+ 			continue;=0A=
++		rc =3D ops->operstate_on_dpll_get(pin->dpll_pin, pin,=0A=
++						sitdpll->dpll_dev, sitdpll,=0A=
++						&operstate, NULL);=0A=
 +		if (rc)=0A=
 +			continue;=0A=
-+=0A=
-+		changed =3D pin->seen && state !=3D pin->pin_state;=0A=
-+		pin->pin_state =3D state;=0A=
-+		pin->seen =3D true;=0A=
-+		if (changed) {=0A=
-+			dev_dbg(sitdev->dev, "%s state changed\n", pin->label);=0A=
-+			dpll_pin_change_ntf(pin->dpll_pin);=0A=
-+		}=0A=
-+	}=0A=
-+}=0A=
+ =0A=
+-		changed =3D pin->seen && state !=3D pin->pin_state;=0A=
++		changed =3D pin->seen && (state !=3D pin->pin_state ||=0A=
++				       operstate !=3D pin->operstate);=0A=
+ 		pin->pin_state =3D state;=0A=
++		pin->operstate =3D operstate;=0A=
+ 		pin->seen =3D true;=0A=
+ 		if (changed) {=0A=
+ 			dev_dbg(sitdev->dev, "%s state changed\n", pin->label);=0A=
 diff --git a/drivers/dpll/sit9531x/dpll.h b/drivers/dpll/sit9531x/dpll.h=0A=
-new file mode 100644=0A=
-index 000000000000..92d434200333=0A=
---- /dev/null=0A=
+index 92d434200333..f1634ef99602 100644=0A=
+--- a/drivers/dpll/sit9531x/dpll.h=0A=
 +++ b/drivers/dpll/sit9531x/dpll.h=0A=
-@@ -0,0 +1,60 @@=0A=
-+/* SPDX-License-Identifier: GPL-2.0 */=0A=
+@@ -23,12 +23,14 @@ struct sit9531x_dpll_pin {=0A=
+ 	struct list_head		list;=0A=
+ 	struct sit9531x_dpll		*dpll;=0A=
+ 	struct dpll_pin			*dpll_pin;=0A=
++	const struct dpll_pin_ops	*ops;	/* as registered */=0A=
+ 	dpll_tracker			tracker;=0A=
+ 	struct fwnode_handle		*fwnode;=0A=
+ 	char				label[8];	/* "IN0", "OUT3" */=0A=
+ 	enum dpll_pin_direction		dir;=0A=
+ 	u8				id;		/* hardware index */=0A=
+ 	enum dpll_pin_state		pin_state;=0A=
++	enum dpll_pin_operstate		operstate;=0A=
+ 	bool				seen;	/* baseline taken by the poll */=0A=
+ };=0A=
+ =0A=
+diff --git a/drivers/dpll/sit9531x/prop.c b/drivers/dpll/sit9531x/prop.c=0A=
+index 495bed45c238..7cc690d92c60 100644=0A=
+--- a/drivers/dpll/sit9531x/prop.c=0A=
++++ b/drivers/dpll/sit9531x/prop.c=0A=
+@@ -24,6 +24,22 @@=0A=
+ /* Multiples of SIT9531X_OUT_FREQ_STEP_HZ an output runs above 800 MHz */=
+=0A=
+ static const u8 sit9531x_out_freq_mult[] =3D { 15, 20, 24, 30, 32, 40, 48 =
+};=0A=
+ =0A=
 +/*=0A=
-+ * SiTime SiT9531x DPLL subsystem interface=0A=
-+ *=0A=
-+ * Copyright (C) 2026 SiTime Corp.=0A=
-+ * Author: Ali Rouhi <arouhi@sitime.com>=0A=
-+ * Author: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>=0A=
-+ *=0A=
-+ * DPLL device and pin structures, and function declarations for=0A=
-+ * the DPLL registration and callback layer.=0A=
++ * An input pin is registered with all four PLLs and takes a state request=
+=0A=
++ * on those found on automatic input selection at probe.=0A=
 + */=0A=
++static u32 sit9531x_prop_input_caps(const struct sit9531x_dev *sitdev)=0A=
++{=0A=
++	u8 i;=0A=
 +=0A=
-+#ifndef _SIT9531X_DPLL_H=0A=
-+#define _SIT9531X_DPLL_H=0A=
++	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
++		if (!sit9531x_chan_state_get(sitdev, i)->manual_input)=0A=
++			return DPLL_PIN_CAPABILITIES_STATE_CAN_CHANGE;=0A=
++	}=0A=
 +=0A=
-+#include <linux/dpll.h>=0A=
-+#include <linux/list.h>=0A=
-+#include <linux/types.h>=0A=
++	return 0;=0A=
++}=0A=
 +=0A=
-+struct sit9531x_dev;=0A=
-+=0A=
-+struct sit9531x_dpll_pin {=0A=
-+	struct list_head		list;=0A=
-+	struct sit9531x_dpll		*dpll;=0A=
-+	struct dpll_pin			*dpll_pin;=0A=
-+	dpll_tracker			tracker;=0A=
-+	struct fwnode_handle		*fwnode;=0A=
-+	char				label[8];	/* "IN0", "OUT3" */=0A=
-+	enum dpll_pin_direction		dir;=0A=
-+	u8				id;		/* hardware index */=0A=
-+	enum dpll_pin_state		pin_state;=0A=
-+	bool				seen;	/* baseline taken by the poll */=0A=
-+};=0A=
-+=0A=
-+struct sit9531x_dpll {=0A=
-+	struct list_head		list;=0A=
-+	struct sit9531x_dev		*dev;=0A=
-+	struct dpll_device		*dpll_dev;=0A=
-+	dpll_tracker			tracker;=0A=
-+	struct dpll_device_ops		ops;	/* per-instance copy */=0A=
-+	struct list_head		pins;=0A=
-+	u8				id;	/* 0 =3D PLLA .. 3 =3D PLLD */=0A=
-+	enum dpll_lock_status		lock_status;=0A=
-+	enum dpll_lock_status_error	lock_status_error;=0A=
-+	bool				ntf_pending;=0A=
-+};=0A=
-+=0A=
-+extern const struct dpll_device_ops sit9531x_dpll_device_ops;=0A=
-+const struct dpll_pin_ops *=0A=
-+sit9531x_dpll_pin_ops_get(const struct sit9531x_dpll_pin *pin);=0A=
-+=0A=
-+struct sit9531x_dpll *sit9531x_dpll_alloc(struct sit9531x_dev *sitdev, u8 =
-ch);=0A=
-+void sit9531x_dpll_free(struct sit9531x_dpll *sitdpll);=0A=
-+int  sit9531x_dpll_register(struct sit9531x_dpll *sitdpll);=0A=
-+void sit9531x_dpll_unregister(struct sit9531x_dpll *sitdpll);=0A=
-+=0A=
-+void sit9531x_dpll_lock_status_baseline(struct sit9531x_dpll *sitdpll);=0A=
-+void sit9531x_dpll_changes_check(struct sit9531x_dpll *sitdpll);=0A=
-+=0A=
-+#endif /* _SIT9531X_DPLL_H */=0A=
+ static void sit9531x_input_pin_label(struct sit9531x_dev *sitdev,=0A=
+ 				     struct sit9531x_pin_props *props, u8 id)=0A=
+ {=0A=
+@@ -149,7 +165,7 @@ sit9531x_pin_props_get(struct sit9531x_dev *sitdev,=0A=
+ 		/* INTSYNC destination: a reference the PLL can lock to. */=0A=
+ 		props->dpll_props.type =3D DPLL_PIN_TYPE_INT_OSCILLATOR;=0A=
+ 		props->dpll_props.capabilities =3D=0A=
+-			DPLL_PIN_CAPABILITIES_STATE_CAN_CHANGE;=0A=
++			sit9531x_prop_input_caps(sitdev);=0A=
+ 		curr_freq =3D 0;=0A=
+ 	} else if (sync_out) {=0A=
+ 		/* INTSYNC source: driving it is not a reference selection */=0A=
+@@ -164,7 +180,7 @@ sit9531x_pin_props_get(struct sit9531x_dev *sitdev,=0A=
+ 	} else if (dir =3D=3D DPLL_PIN_DIRECTION_INPUT) {=0A=
+ 		props->dpll_props.type =3D DPLL_PIN_TYPE_EXT;=0A=
+ 		props->dpll_props.capabilities =3D=0A=
+-			DPLL_PIN_CAPABILITIES_STATE_CAN_CHANGE;=0A=
++			sit9531x_prop_input_caps(sitdev);=0A=
+ 		curr_freq =3D sitdev->ref[index].freq;=0A=
+ 	} else {=0A=
+ 		props->dpll_props.type =3D DPLL_PIN_TYPE_EXT;=0A=
 diff --git a/drivers/dpll/sit9531x/regs.h b/drivers/dpll/sit9531x/regs.h=0A=
-index ff2ba0aeda82..52515e7e591c 100644=0A=
+index 52515e7e591c..8f0e9593022a 100644=0A=
 --- a/drivers/dpll/sit9531x/regs.h=0A=
 +++ b/drivers/dpll/sit9531x/regs.h=0A=
-@@ -20,9 +20,182 @@=0A=
- #define SIT9531X_REG_PAGE(_reg)		((_reg) >> 8)=0A=
- #define SIT9531X_REG_OFFSET(_reg)		((_reg) & 0xFF)=0A=
- =0A=
-+#define SIT9531X_PAGE_OUTSYS0		0x03=0A=
-+#define SIT9531X_PAGE_OUTSYS1		0x04=0A=
-+#define SIT9531X_PAGE_PLLA			0x0A=0A=
+@@ -65,16 +65,31 @@=0A=
+  * CLK_ACTIVESEL_PLL.=0A=
+  */=0A=
+ #define SIT9531X_PRIO_MAX_SLOTS		11=0A=
++/* Number of source encodings (0-11), unrelated to the slot count */=0A=
++#define SIT9531X_PRIO_NUM_SRC		12=0A=
+ #define SIT9531X_PRIO_NIBBLE_MASK		0x0F=0A=
+ #define SIT9531X_PRIO_HI_SHIFT		4=0A=
++/* Codes 4 and 11 both mean no source; the driver writes 4 to empty a slot=
+. */=0A=
++#define SIT9531X_PRIO_SRC_NONE			4=0A=
+ #define SIT9531X_PRIO_SRC_OCXO		5=0A=
+ #define SIT9531X_PRIO_SRC_INTSYNC		6=0A=
+ #define SIT9531X_PRIO_SRC_N_BASE		7=0A=
 +=0A=
- /* Reg 0x03 holds an unrelated revision byte, not part of the variant ID *=
-/=0A=
- #define SIT9531X_REG_VARIANT_ID		SIT9531X_REG(0x00, 0x02)=0A=
- =0A=
-+/* Die ID: 9 bytes, most significant first, read one byte at a time */=0A=
-+#define SIT9531X_REG_DIE_ID		SIT9531X_REG(0x00, 0x41)=0A=
-+#define SIT9531X_DIE_ID_LEN		9=0A=
-+=0A=
-+/* PLL inner loop loss-of-lock */=0A=
-+#define SIT9531X_REG_PLL_INNER_LOL_STATUS	SIT9531X_REG(0x00, 0x92)=0A=
-+#define SIT9531X_REG_PLL_INNER_LOL_NOTIF	SIT9531X_REG(0x00, 0x93)=0A=
-+=0A=
-+/* Clock monitor PLL / XO status */=0A=
-+#define SIT9531X_REG_CMON_NOTIF		SIT9531X_REG(0x00, 0x9E)=0A=
-+=0A=
-+/* PLL outer-loop loss-of-lock */=0A=
-+#define SIT9531X_REG_OUTER_LOL_STATUS	SIT9531X_REG(0x00, 0x06)=0A=
-+#define SIT9531X_REG_OUTER_LOL_NOTIF		SIT9531X_REG(0x00, 0x07)=0A=
-+=0A=
-+/* PLL holdover freeze status */=0A=
-+#define SIT9531X_REG_HO_FREEZE_STATUS	SIT9531X_REG(0x00, 0x0A)=0A=
-+#define SIT9531X_REG_HO_FREEZE_NOTIF	SIT9531X_REG(0x00, 0x0B)=0A=
-+=0A=
-+/*=0A=
-+ * Priority table: six registers per PLL from 0x16 + 6 * PLL, holding slot=
-s=0A=
-+ * 0-10 and the active-reference nibble; slot 2n in [7:4], 2n+1 in [3:0].=
-=0A=
-+ *=0A=
-+ * Source encoding (4-bit):=0A=
-+ *   0-3 =3D IN0P-IN3P, 5 =3D OCXO, 6 =3D INTSYNC, 7-10 =3D IN0N-IN3N=0A=
-+ *=0A=
-+ * Codes 4 and 11 take the place of a fifth input pair; they read back as =
-no=0A=
-+ * valid reference.=0A=
-+ */=0A=
-+#define SIT9531X_PAGE_PRIOSYS		0x01=0A=
-+#define SIT9531X_PRIO_BASE_REG		0x16=0A=
-+#define SIT9531X_PRIO_REGS_PER_PLL		6=0A=
-+#define SIT9531X_PRIO_SLOTS_PER_REG		2=0A=
-+/*=0A=
-+ * CLK_SPARE0SEL_PLL..CLK_SPARE10SEL_PLL; the twelfth nibble is=0A=
-+ * CLK_ACTIVESEL_PLL.=0A=
-+ */=0A=
-+#define SIT9531X_PRIO_MAX_SLOTS		11=0A=
-+#define SIT9531X_PRIO_NIBBLE_MASK		0x0F=0A=
-+#define SIT9531X_PRIO_HI_SHIFT		4=0A=
-+#define SIT9531X_PRIO_SRC_OCXO		5=0A=
-+#define SIT9531X_PRIO_SRC_INTSYNC		6=0A=
-+#define SIT9531X_PRIO_SRC_N_BASE		7=0A=
-+/*=0A=
-+ * Low nibble of the last priority register: CLK_ACTIVESEL_PLL, the PLL's =
+ /*=0A=
+- * Low nibble of the last priority register: CLK_ACTIVESEL_PLL, the PLL's =
 active=0A=
-+ * reference, in the same encoding.=0A=
-+ */=0A=
-+#define SIT9531X_PRIO_ACTIVESEL_OFF		5=0A=
+- * reference, in the same encoding.=0A=
++ * PRG_Directives_GENERIC_0; every page has a copy at offset 0x0F:=0A=
++ *   bit 6  proceed from the PRG_CMD state to loop lock / active state=0A=
++ *   bit 4  copy the written values into the active NVM bank=0A=
++ *   bit 3  read the efuse into the volatile registers=0A=
++ *   bit 2  program the efuse (the driver never issues it)=0A=
++ *   bit 1  small change update=0A=
++ *   bit 0  escape to the PRG_CMD state=0A=
+  */=0A=
+-#define SIT9531X_PRIO_ACTIVESEL_OFF		5=0A=
++#define SIT9531X_REG_GLOBAL_UPDATE		SIT9531X_REG(0x00, 0x0F)=0A=
++#define SIT9531X_SMALL_UPDATE_CMD		0x02=0A=
 +=0A=
-+/* One bit per input PAIR (bit 0 =3D CLKIN0, ..., bit 3 =3D CLKIN3) */=0A=
-+#define SIT9531X_REG_IN_DE_FORCE		SIT9531X_REG(0x02, 0xE8)=0A=
-+#define SIT9531X_REG_IN_DE_STATE		SIT9531X_REG(0x02, 0xE9)=0A=
-+#define SIT9531X_REG_IN_SEP_FORCE		SIT9531X_REG(0x02, 0xEA)=0A=
-+#define SIT9531X_REG_IN_SEP_STATE		SIT9531X_REG(0x02, 0xEB)=0A=
-+#define SIT9531X_REG_IN_SEN_FORCE		SIT9531X_REG(0x02, 0xF2)=0A=
-+#define SIT9531X_REG_IN_SEN_STATE		SIT9531X_REG(0x02, 0xF3)=0A=
++/* PLL holdover control (PLL page offset) */=0A=
++#define SIT9531X_PLL_REG_HO_CTRL		0x6F=0A=
++#define SIT9531X_PLL_HO_FORCE_BIT		4=0A=
+ =0A=
+ /* One bit per input PAIR (bit 0 =3D CLKIN0, ..., bit 3 =3D CLKIN3) */=0A=
+ #define SIT9531X_REG_IN_DE_FORCE		SIT9531X_REG(0x02, 0xE8)=0A=
+@@ -142,6 +157,29 @@=0A=
+ =0A=
+ #define SIT9531X_PLL_STATUS_OUTER_DIS	BIT(5)=0A=
+ =0A=
++/*=0A=
++ * Writing the key unlocks the page's debug registers; writing zero locks =
+them.=0A=
++ */=0A=
++#define SIT9531X_PLL_REG_DEBUG		0xBD=0A=
++#define SIT9531X_PLL_DEBUG_UNLOCK		0xC3=0A=
++#define SIT9531X_PLL_DEBUG_LOCK			0x00=0A=
 +=0A=
 +/*=0A=
-+ * SE_P_EN/SE_N_EN set: that lane is single-ended; both clear: the pair is=
-=0A=
-+ * differential.=0A=
++ * The address register selects the block the data register reports. A dat=
+a read=0A=
++ * returns what the previous read latched; the documented procedures read =
+it=0A=
++ * three times.=0A=
 + */=0A=
-+#define SIT9531X_REG_IN_MODE(_pair)		\=0A=
-+	SIT9531X_REG(0x02, 0x1B + 0x10 * (_pair))=0A=
-+#define SIT9531X_IN_MODE_SE_P_EN		BIT(0)=0A=
-+#define SIT9531X_IN_MODE_SE_N_EN		BIT(1)=0A=
-+=0A=
-+#define SIT9531X_REG_HIZ_DIFF_07_MASK	SIT9531X_REG(0x03, 0xF2)=0A=
-+#define SIT9531X_REG_HIZ_DIFF_07_STATE	SIT9531X_REG(0x03, 0xF3)=0A=
-+#define SIT9531X_REG_HIZ_DIFF_811_MASK	SIT9531X_REG(0x03, 0xF4)=0A=
-+#define SIT9531X_REG_HIZ_DIFF_811_STATE	SIT9531X_REG(0x03, 0xF5)=0A=
-+#define SIT9531X_REG_HIZ_SE_07_MASK		SIT9531X_REG(0x03, 0xF8)=0A=
-+#define SIT9531X_REG_HIZ_SE_07_STATE		SIT9531X_REG(0x03, 0xF9)=0A=
-+#define SIT9531X_REG_HIZ_SE_811_MASK		SIT9531X_REG(0x03, 0xFA)=0A=
-+#define SIT9531X_REG_HIZ_SE_811_STATE	SIT9531X_REG(0x03, 0xFB)=0A=
-+/*=0A=
-+ * The SE pairs force the OutP pad of a CMOS output; the OutN pad uses 0xF=
-6/0xF7=0A=
-+ * for slots 0-7 and 0xF4/0xF5 bits 7:4 for slots 8-11.=0A=
-+ */=0A=
-+#define SIT9531X_REG_HIZ_SEN_07_MASK	SIT9531X_REG(0x03, 0xF6)=0A=
-+#define SIT9531X_REG_HIZ_SEN_07_STATE	SIT9531X_REG(0x03, 0xF7)=0A=
-+#define SIT9531X_HIZ_SEN_811_SHIFT		4=0A=
++#define SIT9531X_PLL_REG_DBG_STATUS_ADDR	0xD1=0A=
++#define SIT9531X_PLL_REG_DBG_STATUS_DATA	0xD0=0A=
++#define SIT9531X_DBG_STATUS_READS		3=0A=
 +=0A=
 +/*=0A=
-+ * ODRn_MISC0: bit 2 enables CMOS on the OutP pad, bit 3 on the OutN pad.=
-=0A=
-+ * Either set: single-ended (one pad, or both as CMOS); neither: different=
-ial.=0A=
++ * Low nibble: the source the input subsystem routes to the PLL, in the=0A=
++ * priority-table encoding.=0A=
 + */=0A=
-+#define SIT9531X_OUT_MISC0_BASE		0x1E=0A=
-+#define SIT9531X_OUT_MISC0_STRIDE		0x10=0A=
-+#define SIT9531X_OUT_CMOS_ENP		BIT(2)=0A=
-+#define SIT9531X_OUT_CMOS_ENN		BIT(3)=0A=
++#define SIT9531X_DBG_STATUS_ROUTED_SRC	0xB0=0A=
++#define SIT9531X_DBG_ROUTED_SRC_MASK		GENMASK(3, 0)=0A=
 +=0A=
-+/*=0A=
-+ * Output divider: 34 bits in 5 bytes, LSB at the slot base, MSB in base-4=
-=0A=
-+ * [1:0]. Slots 0-5 on page 3, 6-11 on page 4; clkout_map[] gives the slot=
-.=0A=
-+ */=0A=
-+#define SIT9531X_PAGE_OUTSYS0_SLOT_MAX	5   /* slots 0-5 on Page 0x03 */=0A=
-+=0A=
-+/*=0A=
-+ * PLL page regs 0x10-0x15 hold the loop-filter coefficients (3 normal, 3=
-=0A=
-+ * fast-lock); they are GUI generated and must not be changed at runtime.=
-=0A=
-+ */=0A=
-+=0A=
-+/*=0A=
-+ * Output-enable mask, twelve bits: bits 0-7 in LO, bits 8-11 in HI[3:0].=
-=0A=
-+ * OUTn is bit n on PLLA and PLLB and bit 11 - n on PLLC and PLLD.=0A=
-+ */=0A=
-+#define SIT9531X_PLL_REG_OUT_MAP_HI		0x27=0A=
-+#define SIT9531X_PLL_REG_OUT_MAP_LO		0x28=0A=
-+#define SIT9531X_PLL_REG_STATUS		0x31=0A=
-+=0A=
-+#define SIT9531X_PLL_REG_ACTIVE		0x02=0A=
-+#define SIT9531X_PLL_ACTIVE_BIT		BIT(0)  /* PLL reached active state */=0A=
-+=0A=
-+#define SIT9531X_PLL_STATUS_OUTER_DIS	BIT(5)=0A=
-+=0A=
-+/*=0A=
-+ * PLL_CONFIG1F_PLL bit 6: manual active select, no priority arbitration. =
+ /*=0A=
+  * PLL_CONFIG1F_PLL bit 6: manual active select, no priority arbitration. =
 The=0A=
-+ * register is GUI generated; the driver only reads it.=0A=
-+ */=0A=
-+#define SIT9531X_PLL_REG_CONFIG1F		0x1F=0A=
-+#define SIT9531X_PLL_CONFIG1F_MANUAL_SEL	BIT(6)=0A=
-+=0A=
-+/*=0A=
-+ * MISCINNER_PLL bit 5: in manual active select, use the manual input sele=
-ct.=0A=
-+ * The register is GUI generated; the driver only reads it.=0A=
-+ */=0A=
-+#define SIT9531X_PLL_REG_MISCINNER		0x18=0A=
-+#define SIT9531X_PLL_MISCINNER_MAN_IN_SEL	BIT(5)=0A=
-+=0A=
-+/*=0A=
-+ * GPIO_INPUT_FUNC_CTRL5..8, one per PLL: with bit 4 set the manual input =
+  * register is GUI generated; the driver only reads it.=0A=
+@@ -159,9 +197,11 @@=0A=
+ /*=0A=
+  * GPIO_INPUT_FUNC_CTRL5..8, one per PLL: with bit 4 set the manual input =
 is the=0A=
-+ * low nibble, otherwise the input-select pins. Bit 6 enables the indirect=
+  * low nibble, otherwise the input-select pins. Bit 6 enables the indirect=
 =0A=
+- * choice and bit 5 picks active or spare; the driver does not decode them=
+.=0A=
 + * choice and bit 5 picks active or spare; the driver does not decode them=
-.=0A=
-+ */=0A=
-+#define SIT9531X_REG_MAN_IN_SEL(_pll)	SIT9531X_REG(0x00, 0xE8 + (_pll))=0A=
-+#define SIT9531X_MAN_IN_SEL_FROM_REG		BIT(4)=0A=
-+#define SIT9531X_MAN_IN_SEL_MASK		GENMASK(3, 0)=0A=
-+=0A=
+ and=0A=
++ * takes the input of a PLL on the pins or on the indirect choice as unkno=
+wn.=0A=
+  */=0A=
+ #define SIT9531X_REG_MAN_IN_SEL(_pll)	SIT9531X_REG(0x00, 0xE8 + (_pll))=0A=
++#define SIT9531X_MAN_IN_SEL_INDIRECT		BIT(6)=0A=
+ #define SIT9531X_MAN_IN_SEL_FROM_REG		BIT(4)=0A=
+ #define SIT9531X_MAN_IN_SEL_MASK		GENMASK(3, 0)=0A=
+ =0A=
+@@ -172,6 +212,17 @@=0A=
+ #define SIT9531X_PLL_REG_STATUS_1		0x06=0A=
+ #define SIT9531X_PLL_STATUS_1_HO_VALID	BIT(2)=0A=
+ =0A=
 +/*=0A=
-+ * HO_VALID: holdover memory has been acquired. HO_FREEZE (page 0, reg 0x0=
-A)=0A=
-+ * means the PLL is in holdover.=0A=
++ * Clock monitor status, one nibble per input lane; the lower-numbered inp=
+ut of=0A=
++ * each register is in the low nibble.=0A=
 + */=0A=
-+#define SIT9531X_PLL_REG_STATUS_1		0x06=0A=
-+#define SIT9531X_PLL_STATUS_1_HO_VALID	BIT(2)=0A=
-+=0A=
-+#define SIT9531X_CLKMON_P_NOTIF_01		SIT9531X_REG(0x06, 0x03)=0A=
-+#define SIT9531X_CLKMON_P_NOTIF_23		SIT9531X_REG(0x06, 0x07)=0A=
-+=0A=
-+#define SIT9531X_CLKMON_N_NOTIF_01		SIT9531X_REG(0x06, 0x93)=0A=
-+#define SIT9531X_CLKMON_N_NOTIF_23		SIT9531X_REG(0x06, 0x97)=0A=
-+=0A=
-+/*=0A=
-+ * The device compares the CRC stored in the EEPROM with the one it comput=
-es.=0A=
-+ * NOTIFY_4 bits are sticky; a good load leaves only the read-done bit set=
-.=0A=
-+ */=0A=
-+/* 4 bytes each, MSB first */=0A=
-+#define SIT9531X_REG_REC_CRC		SIT9531X_REG(0x00, 0x8A)=0A=
-+#define SIT9531X_REG_CAL_CRC		SIT9531X_REG(0x00, 0x8E)=0A=
-+#define SIT9531X_REG_EEPROM_NOTIF		SIT9531X_REG(0x00, 0x97)=0A=
-+#define SIT9531X_EEPROM_READ_DONE		BIT(0)=0A=
-+/* NOTIFY_5: EEPROM start, stop, data and timeout defects, sticky */=0A=
-+#define SIT9531X_REG_EEPROM_BUS_NOTIF		SIT9531X_REG(0x00, 0x9B)=0A=
-+=0A=
-+/* Profile identifier of the loaded configuration, page 1: 3 bytes, LSB fi=
-rst */=0A=
-+#define SIT9531X_REG_PROFILE_ID		SIT9531X_REG(0x01, 0x44)=0A=
-+=0A=
-+/* Consecutive failed INTRB acknowledgements before the IRQ is disabled */=
-=0A=
-+#define SIT9531X_IRQ_ACK_TRIES			8=0A=
-+=0A=
- #define SIT9531X_VARIANT_ID_95317	0x17=0A=
- #define SIT9531X_VARIANT_ID_95316	0x31=0A=
++#define SIT9531X_CLKMON_P_STATUS_01		SIT9531X_REG(0x06, 0x02)=0A=
++#define SIT9531X_CLKMON_P_STATUS_23		SIT9531X_REG(0x06, 0x06)=0A=
++#define SIT9531X_CLKMON_N_STATUS_01		SIT9531X_REG(0x06, 0x92)=0A=
++#define SIT9531X_CLKMON_N_STATUS_23		SIT9531X_REG(0x06, 0x96)=0A=
++#define SIT9531X_CLKMON_FINE_DRIFT		BIT(0)=0A=
++#define SIT9531X_CLKMON_COARSE_DRIFT		BIT(1)=0A=
++#define SIT9531X_CLKMON_LOSS			BIT(2)=0A=
+ #define SIT9531X_CLKMON_P_NOTIF_01		SIT9531X_REG(0x06, 0x03)=0A=
+ #define SIT9531X_CLKMON_P_NOTIF_23		SIT9531X_REG(0x06, 0x07)=0A=
  =0A=
 -- =0A=
 2.39.2 (Apple Git-143)=0A=
