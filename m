@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796153483;
-	b=mgmB1eZDsEdWTJt+x5sNeUWRLTsd7t84ZhsoEmNbrdPRO71vi3dqOc6m/Fo0ntxv/xB6
-	 6zZQd+ZldGW/N72ktw50ccQDfCYXwnQMhazfbRNgqmqufJsGSzpQ7wELy6QHD+gRmpV0N
-	 qaHkHKDcbAbX0o8LujbO0u+GcZvq9skzeeIHLzMMGVMsC8J43FG88yw9M2/Ccx+qMyNGs
-	 Kk1/W4dytQnWlmVEsuS+uFUdIz1wGzSWdfUL+3ZiIigg8a3yLzKzfjQTqiv3kN2QLaMoN
-	 m7KJRs+iVySll+X2UuPLZMKlYvuEPSokAbUS5muAItBKjytNhEl0SAfRvjYSmsOf+SA==
+	t=1796153625;
+	b=J5z4mGoHLBZe+dkwy0/qx+fMRWVI9zvT9tNGpnR/74BwibWY00Oxd9XfqQSoBYTzqe4z
+	 1CC3gouEFY3PuvDhY4d29RwAY2E8XBE0KgHvDK604PdOzyvWTojLXJE0JDUi+1xms9CcI
+	 74g4Anfq3FunlDoq61d9uUjSC2a8Pu0l6ylNCBZxIMPy52pJMuZOsLLFHdntn+0ofr+aP
+	 ow6206DL3LcOS7xZN5lXkJMe2YP9s01Dxo2oU9DtPD1SWZpptu8NAVkVc1mxUprsVnZcj
+	 omKO622SDNFJeP6NGtLzxqaoE1Rcxz10STE9mFnBOkwrkiTekrAyLgiVZiTtmk1YSQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153483;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=6AqyL6YcVR+GvSYKEs8FRKJ1BmPp6qtaedpKQJyVRbA=;
-	b=5hapm9htOIGKcQg3zn8rWAe0G6QP8uXaCBMUxZFgbcK7w/8kecdcKpLHEwtm6Wvesw06
-	 v2RmCKcNrEcuRBnJxpLUe25boLASDALiH6rO2ZbWE8iosBxzvCWJF3E56Fjorlu8EDQHB
-	 amTgYe7dJAgRXvQMJCky/raTJd61p1mGIUlU42LpJq370TTpmUwH9IZBVtWUIJD0S+ab+
-	 8oiArc1FYNxqnTcJclzQw7a5gcAPWNVIeZY7l+Pb4ZHi2O6LreNWVdbBqaHBTokemJ+BO
-	 yYZGgLwH+QM85KIVRYUscaH2Op+eVs70hOFAMjK6hnWE8SU/Dq1DOkBxQjw0cMaoQCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153625;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=195QMMIZ/44IQ0wPNwS/69/HI7XDSyTuWTHKi6nktQ8=;
+	b=4MEbAlrka2V7HoNHy97EHsvemfapWroHaNQft50mc1jtsfE7SgpKZB9+JyPJh8hIqb+n
+	 fes8wex1glvgJ5i9E7IKf9uMglPTjTnNtvKHUyEC8pefbPS8UQC37QgsMeCuKVGeU9m2d
+	 hKtz7dtO3sLn6Sfbj2lsH5oaUpQlOgnl/JwhK5wdRMkvoCn3IHiq1J6TgmD5WmoI76ry1
+	 QQm7MB8G7h3s1saXUKxd+GJbZKMNI5UZlYYK1cpSy88wwPAggRIz13sahL7lgt1RXdhjl
+	 Q8g8c1t1V/bcqGJP9iW7alPPTZZe5H4loiG5NpkYzrreOCg9VBlmBXlkPg3K5AnfsmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXlxtE4Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=COI4uIos;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0C1606A31A;
-	Tue,  1 Dec 2026 19:31:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8CB606A31A;
+	Tue,  1 Dec 2026 19:33:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXlxtE4Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF6C81F000C1;
-	Tue,  1 Dec 2026 19:31:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=COI4uIos
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AB7B1F00898;
+	Tue,  1 Dec 2026 19:33:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153482;
-	bh=6AqyL6YcVR+GvSYKEs8FRKJ1BmPp6qtaedpKQJyVRbA=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=XXlxtE4ZOxHVxLgKxEKeOPpcMMiTmZL2d4Si1EVIW6iyb/1c3YvKaFbBZx8hSLXio
-	 PlIPh229v6F17frJYwyzS05jmTU5kg7/n5KjqxF+RGYSsr3DV33DU6sdORl9con7vm
-	 fDgFTqq3pEBjh1uPqJnhYbvZb+Aywygmp4jhxVZ8RJAlCSZn8Dd2QgHkMx754LMSpc
-	 3W0aD/2KS4shFTAgz0k8S9MDLvcg2gajLSbKpiIdKjhTy5/JwSSJHZRe38ZBZKrlHV
-	 I31cy2YOcY4IwqeEAjydUkm5r6l3SP3y0voAVDNfsk5rs1RjgLcP5NjxciVrRpo1Mu
-	 nViY2vybz3zYA==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Charles Perry <charles.perry@microchip.com>, Radu Rendec
- <radu@rendec.net>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>
-Cc: Romain Caritey <romain.caritey@microchip.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, Charles Perry
- <charles.perry@microchip.com>
-Subject: Re: [PATCH 2/2] irqchip: Add Microchip PIC64-HPSC/HX NVM interrupt
- controller
-In-Reply-To: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-2-e87ed786dc1b@microchip.com>
-References: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-0-e87ed786dc1b@microchip.com>
- <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-2-e87ed786dc1b@microchip.com>
-Date: Tue, 01 Dec 2026 20:31:19 +0100
-Message-ID: <874icwpzlk.ffs@fw13>
+	s=k20260515; t=1796153624;
+	bh=195QMMIZ/44IQ0wPNwS/69/HI7XDSyTuWTHKi6nktQ8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=COI4uIosCN1ocno/tuHdT/cI9BZ9RkLZvXeGzzDdrhSgs/F+NztQCiMiPe+CB8gUf
+	 gdlaxgcA56B9umABOJm/r5ff2mxaxcA440/AUIaXJg/iFhCaa+SwDOK4FWEgjGMLeH
+	 8BwevPo9ejYXuAspO8soTOLqxqeQLs2i2/hIUfjEWWH9vy6S0cHSX1MibIRXRKL3qd
+	 8I1Kyd9Mye4AicS+mzyo9eFN8MjKi+Fi44uChotnZ8gjebt3qiqxJbU6DSqq+ODzOV
+	 hPuwv8CKyquJkXNOt+I+Wa9Vr6wVH3RA7wJX+A3cFDEXXfGNa5J8bQM0NRYOCC/VxK
+	 F8xpm3uQFTDgw==
+Date: Tue, 1 Dec 2026 13:33:42 -0600
+From: Rob Herring <robh@kernel.org>
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: Hans de Goede <hansg@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>,
+	linux-i2c@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v1 1/2] dt-bindings: i2c: Document ASUS Transformer's Dock
+Message-ID: <20261201193342.GB2983411-robh@kernel.org>
+References: <20261118134555.195479-1-clamor95@gmail.com>
+ <20261118134555.195479-2-clamor95@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,154 +63,97 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261118134555.195479-2-clamor95@gmail.com>
 
-On Tue, Dec 01 2026 at 11:06, Charles Perry wrote:
-> +struct p64h_nvm_intc {
-> +	struct device *dev;
-> +	void __iomem *base;
-> +	struct irq_domain *domain;
-> +	raw_spinlock_t lock;
+On Wed, Nov 18, 2026 at 03:45:46PM +0200, Svyatoslav Ryhel wrote:
+> Document a hardware configuration that uses a GPIO signal to determine the
+> presence and state of devices on the bus, allowing the system to
+> dynamically configure a predetermined set of I2C devices as they are
+> plugged in or removed used in Tegra based ASUS Transformers.
+> 
+> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> ---
+>  .../bindings/i2c/asus,transformer-dock.yaml   | 56 +++++++++++++++++++
+>  1 file changed, 56 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/i2c/asus,transformer-dock.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/i2c/asus,transformer-dock.yaml b/Documentation/devicetree/bindings/i2c/asus,transformer-dock.yaml
+> new file mode 100644
+> index 0000000000000..5f4a40539c2b4
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/i2c/asus,transformer-dock.yaml
+> @@ -0,0 +1,56 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/i2c/asus,transformer-dock.yaml#
 
-Tabular formatting please:
+schemas/connector/
 
-        https://docs.kernel.org/process/maintainer-tip.html
-
-> +};
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +static inline bool p64h_nvm_intc_hwirq_is_valid(irq_hw_number_t hwirq)
-> +{
-> +	return hwirq < P64H_NVM_INTC_NUM_IRQS;
-> +}
+> +title: ASUS Transformer's Dock for Tegra based devices
 > +
-> +static void p64h_nvm_intc_update_enable(struct p64h_nvm_intc *intc, u32 clear,
-> +					u32 set)
-> +{
-> +	unsigned long flags;
-> +	u32 enable;
+> +maintainers:
+> +  - Michał Mirosław <mirq-linux@rere.qmqm.pl>
+> +  - Svyatoslav Ryhel <clamor95@gmail.com>
 > +
-> +	raw_spin_lock_irqsave(&intc->lock, flags);
+> +description: An I2C bus extension found in the ASUS Transformers, where
 
-        guard(raw_spinlock)(&intc->lock);
+Start 'An ...' on the next line.
 
-irqsave is not required because this is invoked from mask/unmask() which
-are invoked by the core code with the interrupt descriptor lock held and
-interrupts disabled.
-
-> +	enable = readl(intc->base + P64H_NVM_INTC_ENABLE);
-> +	enable &= ~clear;
-> +	enable |= set;
-
-As you hold the lock, you can cache the enabled state in @intc and spare
-the read back.
-
-> +	writel(enable, intc->base + P64H_NVM_INTC_ENABLE);
+> +  certain devices are hot-pluggable, with their presence indicated by a
+> +  GPIO line. The set of potential hot-pluggable devices must be predefined
+> +  and fixed.
 > +
-> +	raw_spin_unlock_irqrestore(&intc->lock, flags);
-> +}
+> +allOf:
+> +  - $ref: /schemas/i2c/i2c-controller.yaml
 
-> +static void p64h_nvm_intc_irq_print_chip(struct irq_data *d, struct seq_file *p)
-> +{
-> +	struct p64h_nvm_intc *intc = irq_data_get_irq_chip_data(d);
+I think this should be under an 'i2c' child node.
+
 > +
-> +	seq_printf(p, "nvm-intc-%s", dev_name(intc->dev));
-
-What's the value of this print function? Why is a constant name for the
-interrupt chip not sufficient?
-
-> +}
+> +properties:
+> +  compatible:
+> +    const: asus,transformer-dock
 > +
-> +static const struct irq_chip p64h_nvm_intc_irq_chip = {
-> +	.irq_print_chip = p64h_nvm_intc_irq_print_chip,
-> +	.irq_ack = p64h_nvm_intc_irq_ack,
-> +	.irq_disable = p64h_nvm_intc_irq_mask,
-
-Why do you need a disable callback, which just points at mask()? The
-core uses the mask() callback if there is no disable callback provided.
-
-> +	.irq_mask = p64h_nvm_intc_irq_mask,
-> +	.irq_unmask = p64h_nvm_intc_irq_unmask,
-> +	.irq_set_type = p64h_nvm_intc_irq_set_type,
-
-Formatting
-
-> +};
+> +  detect-gpios:
+> +    description:
+> +      A pin whose active state indicates that detachable devices are plugged in.
+> +    maxItems: 1
 > +
-> +static int p64h_nvm_intc_domain_map(struct irq_domain *domain,
-> +				    unsigned int virq, irq_hw_number_t hwirq)
-> +{
-> +	if (!p64h_nvm_intc_hwirq_is_valid(hwirq))
-> +		return -EINVAL;
+> +  i2c-parent:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+
+We really need a common type definition, but what's one more for now.
+
+> +    description:
+> +      The phandle of the I2C bus that this multiplexer's master-side port is
+> +      connected to.
 > +
-> +	irq_set_chip_data(virq, domain->host_data);
-> +	irq_set_chip_and_handler(virq, &p64h_nvm_intc_irq_chip,
-> +				 handle_level_irq);
-
-No line break required. You have 100 characters. (all over the place)
-
-> +	irq_set_noprobe(virq);
+> +required:
+> +  - compatible
+> +  - detect-gpios
+> +  - i2c-parent
 > +
-> +	return 0;
-> +}
-
-> +static irqreturn_t p64h_nvm_intc_handler(int irq, void *data)
-> +{
-> +	struct p64h_nvm_intc *intc = data;
-> +	unsigned long pending;
-> +	unsigned int hwirq;
+> +unevaluatedProperties: false
 > +
-> +	pending = readl(intc->base + P64H_NVM_INTC_STATUS) &
-> +		  readl(intc->base + P64H_NVM_INTC_ENABLE) &
-
-I you cache the enabled bits, then you can spare the readout. No locking
-required as this demux handler and the mask/unmask operations of the
-individual interrupts are not serializable. Just use WRITE_ONCE() to
-update the cached bits under the lock and use READ_ONCE() here. The
-effect is the same as with reading the hardware. It reads either the old
-or the new value.
-
-> +		  P64H_NVM_INTC_VALID_MASK;
+> +examples:
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
 > +
-> +	if (!pending)
-> +		return IRQ_NONE;
+> +    i2c-dock {
+> +        compatible = "asus,transformer-dock";
 > +
-> +	/*
-> +	 * STATUS may hold a stale edge, already handled while masked.
-
-That's confusing at best. How is a level controller having an edge and
-how is it handled while masked?
-
-> +	 * Clear it, then dispatch only the sources whose line is still high.
-> +	 */
-> +	writel(pending, intc->base + P64H_NVM_INTC_STATUS);
-
-What happens in the case that there is only BIT(N) pending in STATUS and
-that bit is not set in ENABLED?
-
-The above !pending check will return. But the stale status bit is still
-there. Does that cause the demux handler to be invoked again?
-
-If so, you need to fix it. If not, please add a comment so people/tools
-who don't have the hardware documentation handy won't ask the same
-question.
-
-> +	writel(0, intc->base + P64H_NVM_INTC_ENABLE);
-> +	writel(P64H_NVM_INTC_VALID_MASK, intc->base + P64H_NVM_INTC_STATUS);
+> +        detect-gpios = <&gpio 164 GPIO_ACTIVE_LOW>;
+> +        i2c-parent = <&gen2_i2c>;
 > +
-> +	intc->domain = irq_domain_create_linear(dev_fwnode(dev),
-> +						P64H_NVM_INTC_NUM_IRQS,
-> +						&p64h_nvm_intc_domain_ops,
-> +						intc);
-
-devm_irq_domain_create_linear()
-
-> +	if (!intc->domain)
-> +		return dev_err_probe(dev, -ENOMEM,
-> +				     "failed to create IRQ domain\n");
-
-Either remove the line break or you need to have curly brackets
-there. See documentation.
-
-Thanks,
-
-        tglx
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +    };
+> +...
+> -- 
+> 2.53.0
+> 
