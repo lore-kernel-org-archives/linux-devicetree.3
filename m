@@ -1,103 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.130.44.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114401;
-	b=EfNBaGmt8qAWK76cJhTpuI6huQ9FFNxeNZ0UvON0Dh0BleqIYvnzp7v6Qqxk++eHXZNe
-	 JVK5Y0ECPYGfSn6RcozvtfW5L5E4SWF4xe0uw17evg5s/37JVRsWd6pfTJgtu2fnTMsj1
-	 7uuuh5mhwy9C37b8G2wj+xWKtjNgk2dl/csfU4fmo9ej6KFlFPj2YI+pSbvWJRn3emZQc
-	 ibE+plgLfDV6fMWnLugqwLxv89wH+yv6+qXA0ZfIU02eAXPfQOi6MUs0MyFNuy4MUP5Sv
-	 35wZ9V65Aso69I5XKpdaAULHYLOafrg7u/EfBV4iQIkVKoQU6QOuL7zKkwkK9+KVdEw==
+	t=1796114470;
+	b=m3HAqgxNcd3iX3/IC72ysG12QiS5hX/HKs/rFpmTdsiyaBjwYJhX6XBP+gU8yanzvVoe
+	 w1qqKhkJ5hh/9F0FHuF1361t36nYJXaIOn1ImsytxKNyqg+OMR/TmZBhaiVyTieEhUkwt
+	 G4P7t/Fnd9a4WNeiswZ2E2je5wHwXI/FweeNn/4mV7NwVlZntSRem6b3WEkC7be6ipEO7
+	 nB4ZgV6K1eYfHJmpdxgDwgO8wp+FHnOfE70HXdggflRtv/h/5n5H5jmn+qQ/kkOfeI310
+	 6SxDEfhVOWAgDt8lEBljlDykt/u46Ne01QPE5yVYMWUcx/GMi3LOzgFBfqZ5d/JutBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114401;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=q7g0KHNL5drVX1lZb8pGjmAF0NrBsrB1gG2lDqfKoWg=;
-	b=YOUocCDHGWFoAHSa9ii+vZGx5epMJrZDnL+OpGwjiTdPOR3NGPVzwqdpY85kiXxpZcE/
-	 2AxR0U5KM3d8gXu7f2oXVeCExorCl1H9vzBgiUz0DZbQGr5I/pQQvW9UP2AgR73V3eBEj
-	 fPJ7F7FnW/fGIDdLIHLzm8XMCN1tWt6jVgTsjULBAGBYvY2v8jKULAnpq5eDcPmu8O1Vp
-	 mFdssat+9KktyfXdDQlLxv783BfX1rCtVBubCLSCNWlSxuvqA5VojUsiciYq6B8zawnjh
-	 4TCh6Cy/qdBci4/dkaldBnT/ujOOp0nTCBQ1BYbWMMl0F7DU39LGeuJpRAmcoufPKfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114470;
+	h=DMARC-Filter:X-MailGates:DKIM-Signature:Received:Received:Received:
+	 Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=cvgaton33FaIfF53lkIs5P/EszgS1VTVZpkr+7NyGrc=;
+	b=iaWPAZZl5s67FtwRa4RisjVzlduoTPZTwmgQRDKyhdrAwibRMUy5X+iz27QtBfAWY2u1
+	 Fdiqi7PKmNBzEJdvuinkXxAJcmoWdDqijC7NZGQB4noEZMtPcyO95HAN5l4qIPdWEGXXT
+	 K7dL3KMjSAALE8NPkf9aAIGHFDqOTPT6syIgQ4VobSG3+lh1+F2kS30B1zwiHVom+4NF+
+	 NcgXVsUtdXOcHxI7dX+NEGSAbUJIhq89f4rBvwH6dK5GUoeXPNGAKuYXbVtwu4ttUsEgj
+	 Khzcr1B4nXc2t+xOYhRdNT0szHddg5hfOvAkv7u1yEu2dv2sqGQGrI8e6r4f/Cz1O5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aheymans.xyz;
-	spf=pass smtp.mailfrom=aheymans.xyz;
-	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ByWLIj7Y;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=richtek.com;
+	spf=pass smtp.mailfrom=richtek.com;
+	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=g7sx6+ui;
+	arc=none smtp.remote-ip=220.130.44.152
+Received: from mg.richtek.com (mg.richtek.com [220.130.44.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D51760A6F5B
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 08:40:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D51760A6F5B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=aheymans.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aheymans.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAE02606A320;
+	Tue,  1 Dec 2026 08:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAE02606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=richtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=richtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ByWLIj7Y
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso141076515e9.1
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 00:40:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796114400; x=1796719200; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=q7g0KHNL5drVX1lZb8pGjmAF0NrBsrB1gG2lDqfKoWg=;
-        b=ByWLIj7Y8pMlvGX05cIqbtdnzT5l+Y1qNB378ioSm9Md06nj9qjdyVNCHd0OKtjcpl
-         uV7lrvHA3MovYkN3cs6/FBEXX32PZLv4qLT0H9KzTaSrLtMykNKHCnlh8f7Ugd0mvX3m
-         9Odc62v0lDXdorq97hLKVPAd/JYqbfXcqJY/JbvjXMh5k0rwcFO+OGRQ+j+lIJQ7Bilz
-         z1j+U9dwwKTsqjl9zafUis/HkpEL4YPAZvkBKuU8U6gIUKWpRiQvV1seVs9ZaVDzP0XJ
-         wn9kxN91/9iku40FF5sEn+m98h6B8b/Owyr7HSPAVAhXmLnMPOXaCJ4TBIga8bHm+gUC
-         bzQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796114400; x=1796719200;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q7g0KHNL5drVX1lZb8pGjmAF0NrBsrB1gG2lDqfKoWg=;
-        b=sqC7vfbUaEnzAjoF46gzV1l1J2o9j/UAvhmEAjsROCFx6SWRt02Em1u00Trktxir9G
-         JFG8W9Ne/C2iXibxfia9Parz07Z0mxfIXNOmcYyeNyjtrTyYjB+v2C46gG18f17jx555
-         G7B+qPVWVDTf9cbjyKpk49s5zQxEpDWmNlrxQu3Wmg8ESs1i8NFnEGx1UiA8u5/HJXT9
-         BqaXAprlDSxmDnu/weeORd2/HZwFR9Gqttjep9doZb+W+ewp0JSXR9yMoH5VvRLmcLIk
-         lB7lRiIRbismgCKOQd/MEInIn9w1JeHipoisXKMpWvzHuJ2TfoJTxNbjYQyNA2tfb253
-         iarg==
-X-Forwarded-Encrypted: i=1; AL+hErGqvTk5MQ/rqpALdmWhaP8hXZ57w6GVGhgbKk1G5goDNqsLVJv61QpnnLcc32UkUFECD2lbqbSlrydK@vger.kernel.org
-X-Gm-Message-State: APuU4Z/912fhMLSaa7+eG4zMNtw15je4gsMxxsFVzz0382wzdiJCeKp3
-	zb/4qgun0WnFwmux8AXfwPHnVq9bOwf8YWWdfFM0Fqj+qwB3lUJCvoAniFUeKvkuecc=
-X-Gm-Gg: AZFdTZdFtF0osnumfaU+6tAwsy683p6ogwMlXjKfMyhG/2JiFa0mYIRiJcAJE9I0bSP
-	ggYHhC4dyBmf2Msj6ZCCG/xzkKiGUDIk7fQf/NSFGUoM5uP/ztlT8n5PKJEuSeOKosQnN2eMqSE
-	eqT44ByhFA5NdMDFNUETP7p1mOncP6xeoxHPL2kzLXNn+I0YSd0VkeWytJsBWowVfAvaefjwYpz
-	NNy/yrYYSnIwpby/prdFp+s22w3Z4RUCOXSh4P4HY+YCNsh+z9zHloun8BdMGrKZGraiL3yamwF
-	QVAkhHUTymNn0shmTBslOXh+k4pLp3V5QNe7L9LaAHfpU9mjtJZVHbBp1oKaBFL3RkDtWSAvgyz
-	LOBGbR5nE4kHvUFMytZLG7WhlX9WZSSBaUeZcvpHUS23xn+4f7JzG5qcrwRqSBdJEixyuPTvW5s
-	oIPfiWnLYbbAAxYF5rwQrziXuilxrra3Y1RINim9zu1XKoEY4SiTmmiq2/7t9iV36fMcaRiPqri
-	KwMX7jT4xZox6lGzwc6DHju/jloWWhW26MEkGJJgfeTzkZ2Ffo1QjnRleLcHbFl46aZ9JXrA3Nk
-	PZXMuSwF3guih9977AiyCuMaEuMaLDPxA+6SMybjzIzcwVelq8A0HC0jdpmygx6qgtBTwbDTrqK
-	RBcBoADMztWpd/mTTot4dPYbuUehkUaXRA381i3XfRi1dpErGeR4oaVn24lHCYLiGeZa+5fRwuG
-	yvcRbY76c6x9maojk8TSSCDj5b3TYK/TLvdkm2f5jPyWs8G+NKuK7y5UWHAwL3BbMVug==
-X-Received: by 2002:a05:600c:3ba3:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bb88813444mr829296685e9.27.1796114399433;
-        Tue, 01 Dec 2026 00:39:59 -0800 (PST)
-Received: from localhost (2a02-1810-b422-d400-ad38-4172-429b-dcc3.ip6.access.telenet.be. [2a02:1810:b422:d400:ad38:4172:429b:dcc3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba3d3679bsm236328035e9.2.2026.12.01.00.39.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 00:39:59 -0800 (PST)
-From: Arthur Heymans <arthur@aheymans.xyz>
-To: linux-wireless@vger.kernel.org,
-	Johannes Berg <johannes@sipsolutions.net>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	Ulf Hansson <ulfh@kernel.org>,
-	linux-mmc@vger.kernel.org,
-	Solomon Peachy <pizza@shaftnet.org>,
-	linux-kernel@vger.kernel.org,
-	Arthur Heymans <arthur@aheymans.xyz>
-Subject: [PATCH wireless-next v2 12/12] MAINTAINERS: add myself for the cw1200 driver
-Date: Tue,  1 Dec 2026 09:39:48 +0100
-Message-ID: <20261201083948.2283803-13-arthur@aheymans.xyz>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261201083948.2283803-1-arthur@aheymans.xyz>
-References: <20261201083948.2283803-1-arthur@aheymans.xyz>
+	dkim=pass (2048-bit key, unprotected) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=g7sx6+ui
+X-MailGates: (SIP:2,PASS,NONE)(compute_score:DELIVER,40,3)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=richtek.com;
+	s=richtek; t=1796114461;
+	bh=cvgaton33FaIfF53lkIs5P/EszgS1VTVZpkr+7NyGrc=; l=3246;
+	h=Date:From:To:Subject:Message-ID:MIME-Version;
+	b=g7sx6+uitFuCEDctgndZh+bfLuPHGCGReUKFMWUQvY5snj+VTBue8cS2522ZCutP7
+	 7KRX11n0+uEpknABZx3DVWuSNkZPqyDiVTwPl6ckpKC/r97xaWkAvT2mkHwhlHws3B
+	 5SY3NffYrpQ+Osh2AHIvtrn26nrILTBiqINp7KIc7iBeRNnoj/N2m05KUuQKLfI6Kq
+	 3YhU/QqesT1Rw7MHk1as9ezMyaX4nWlboeQ0YrX1cfT+l33NCidQQX0a2ijEwnzQpE
+	 u4TtjbrtT6N8yJkoxAXYPWA6jSEGQ0YrVPF3nohc0OuX0+5jGQeGGeJFUZ4sM1ErgM
+	 5AhdPWSUoPhww==
+Received: from 192.168.10.46
+	by mg.richtek.com with MailGates ESMTPS Server V6.0(2325288:0:AUTH_RELAY)
+	(envelope-from <cy_huang@richtek.com>)
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256); Tue, 01 Dec 2026 16:40:38 +0800 (CST)
+Received: from ex6.rt.l (192.168.10.47) by ex5.rt.l (192.168.10.46) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.53; Tue, 1 Dec
+ 2026 16:40:22 +0800
+Received: from git-send.richtek.com (192.168.10.154) by ex6.rt.l
+ (192.168.10.45) with Microsoft SMTP Server id 15.2.2562.53 via Frontend
+ Transport; Tue, 1 Dec 2026 16:40:22 +0800
+Date: Tue, 1 Dec 2026 16:40:22 +0800
+From: ChiYuan Huang <cy_huang@richtek.com>
+To: Guenter Roeck <linux@roeck-us.net>
+CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+	Alexis Czezar Torreno <alexisczezar.torreno@analog.com>, Sanman Pradhan
+	<psanman@juniper.net>, Ashish Yadav <ashish.yadav@infineon.com>, "Matti
+ Vaittinen" <mazziesaccount@gmail.com>, Colin Huang <u8813345@gmail.com>,
+	Vincent Jardin <vjardin@free.fr>, Nuno =?iso-8859-1?Q?S=E1?=
+	<nuno.sa@analog.com>, Abdurrahman Hussain <abdurrahman@nexthop.ai>, "Ziming
+ Zhu" <ziming.zhu@silergycorp.com>, Carlos Jones Jr
+	<carlosjr.jones@analog.com>, Wensheng Wang <wenswang@yeah.net>, Charles Hsu
+	<hsu.yungteng@gmail.com>, Brian Chiang <chiang.brian@inventec.com>,
+	<oliver_tai@richtek.com>, <lucas_tsai@richtek.com>,
+	<linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2 2/2] hwmon: (pmbus/rtq2886b) Add driver for Richtek
+ RTQ2886B
+Message-ID: <aw6H9p1KQPOOIwni@git-send.richtek.com>
+References: <cover.1796086905.git.cy_huang@richtek.com>
+ <9fb5fb44c4b9e38986ef2fb29d09672b130fe313.1796086906.git.cy_huang@richtek.com>
+ <e36c1665-b3d9-4381-99ed-d8f0fc1831c5@roeck-us.net>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,31 +87,93 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <e36c1665-b3d9-4381-99ed-d8f0fc1831c5@roeck-us.net>
 
-The driver has been orphaned. I am adding XR819 support to it and can
-look after fixes, so take it over as Odd Fixes.
+On Mon, Nov 30, 2026 at 10:45:04PM -0800, Guenter Roeck wrote:
+> Hi,
+> 
+> On 11/30/26 17:11, cy_huang@richtek.com wrote:
+> > From: ChiYuan Huang <cy_huang@richtek.com>
+> > 
+[...]
+> > +static int rtq2886b_read_word_data(struct i2c_client *i2c, int page, int phase, int reg)
+> > +{
+> > +	switch (reg) {
+> > +	case PMBUS_MFR_VOUT_MIN:
+> > +		return pmbus_read_word_data(i2c, page, phase, RTQ2886B_PMBUS_VOUT_MIN);
+> 
+> Is this the configured minimum output voltage, or the rated minimum
+> output voltage ? Normally 0x2b would be the _configured_ minimum
+> output voltage, and reporting it as rated minimum output voltage would
+> be wrong.
+> 
+For RTQ2886B, PMBUS_MFR_VOUT_MIN/MAX are not implemented.
 
-Signed-off-by: Arthur Heymans <arthur@aheymans.xyz>
----
- MAINTAINERS | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The device provides the minimum and maximum supported output voltage
+capability through command 0x2b and PMBUS_VOUT_MAX respectively.
+Both values are fixed device capabilities and are not board-specific
+configurable limits.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 6e7b5f6beba4..3ee6e717bfc2 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -7209,8 +7209,9 @@ S:	Maintained
- F:	Documentation/process/cve.rst
- 
- CW1200 WLAN driver
--S:	Orphan
-+M:	Arthur Heymans <arthur@aheymans.xyz>
- L:	linux-wireless@vger.kernel.org
-+S:	Odd Fixes
- F:	Documentation/devicetree/bindings/net/wireless/xradio,xr819.yaml
- F:	drivers/net/wireless/st/
- F:	include/linux/platform_data/net-cw1200.h
--- 
-2.56.0
+The driver maps those values to PMBUS_MFR_VOUT_MIN/MAX so that the
+rated voltage range can be exposed through the standard hwmon
+attributes.
 
+I'll add comments in the code to clarify this behavior.
+> > +	case PMBUS_MFR_VOUT_MAX:
+> > +		return pmbus_read_word_data(i2c, page, phase, PMBUS_VOUT_MAX);
+> 
+> PMBUS_MFR_VOUT_MAX is supposed to report the _rated_ maximum output
+> voltage for a chip. PMBUS_VOUT_MAX is a configurable value that limits
+> the output voltage that can be set on a given board. Both may be the
+> same for a chip, but usually that is not the case. The datasheet
+> is not public, so I can not know what is correct here. If the chip
+> reports the _rated_ maximum output voltage (read-only) with
+> PMBUS_VOUT_MAX, the code is ok, but this would require a comment.
+> 
+Like as the last comment.
+> > +	default:
+> > +		return -ENODATA;
+> > +	}
+> > +}
+> > +
+[...]
+> > +static int rtq2886b_probe(struct i2c_client *i2c)
+> > +{
+> > +	int ret;
+> > +
+> > +	/* The device requires SMBus PEC for PMBus transactions. */
+> > +	i2c->flags |= I2C_CLIENT_PEC;
+> > +
+> 
+> If this is mandatory, something like
+> 
+> 	if (!i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_PEC))
+> 		return -ENODEV;
+> 
+> is needed above. If it is not mandatory, the PMBus core sets the flag
+> automatically if supported by the I2C/SMBus controller, and the code above
+> is not needed.
+> 
+> It seems likely that it is not mandatory, because pmbus_init_common()
+> clears the flag before reading PMBUS_CAPABILITY, and does not re-enable
+> it if reading PMBUS_CAPABILITY (without it) fails. Of course, it might
+> be that it is only mandatory for I2C writes, but if so that should be
+> explained with a comment.
+> 
+> Sorry, but since the datasheet is not public (actually, the chip
+> does not even exist in public), you'll have to explain such details
+> in the driver.
+> 
+The RTQ2886B powers up with PEC enabled by default.
+
+As a result, writes to PMBUS_ON_OFF_CONFIG are rejected if PEC is not
+enabled on the host side. Since the driver needs to switch the device
+from hardware-controlled mode to PMBus-controlled operation during
+probe, I2C_CLIENT_PEC is enabled before issuing that write.
+
+I'll update the code comment to clarify this requirement.
+> Thanks,
+> Guenter
+> 
