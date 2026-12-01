@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130750;
-	b=uOOKo50dfXK356r32bS1ef2wR8OZPqIsXZ1oGR9y4ZoQCigbkzi7Y/A0tOJq8Botxyqy
-	 NdGDGZWJ+bEHtgFm9SC5uyRlO3EjZffl8SSvDzihLwIdxS0CZIOLrCP0ujb+WTsSRp6x4
-	 sJ63Nd5D5ujWKw0XJiixrhyKFqHQ39b2E9iaLIKybe7QmyNSStqEjqgTSo6rd+F7N1e7Y
-	 aNattXxDv9PaPmmsf2t8mxd1iuP0C+joH1D1smOPhlSroarcMW8DFQihvUoEQjhiFVgvt
-	 XHmgRkXMf2iRmpDn07QFIlxxSPAs9WoFbfMn+loeyc5l8Cox8gt2Knc3KXDMCEFEMGg==
+	t=1796130753;
+	b=O/asTR+sKw8hZhSJg/x/x741HbnUN18hPj3XUFMkA7MksCBLNJzS2d2SFrOXcFjai2Xk
+	 CELDFSQBZVaAL54bYLK/LcFf9l7Uitk1p837zCc8U2HcsFCC4h6uYUWXuMQ4IB8az5sTw
+	 ii9HMzo2+kQ9JkwUxNaXqcJQlK+QL6+0xpR8JhJ5ceYnHxyCoZ6d6CT29AwbDqCGryd/b
+	 QzAUVZf8a0v/Hbw6ej9FCdzrrFjlg+8x7UXfFimPYg9WyVYwYL3LR9JXNLNQ+A0IHJiIn
+	 zGewwmnKpsHuqz6GxAkBy13YHmDoUKdX6MRr54Okj2sDIF/cxLd5gyC7w625BlvqgfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130750;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type;
-	bh=CCeGKVbd8SpTwi8Fn+wNzWTt5NekAM4K4eiwHzMFPl0=;
-	b=EprOOonwBbK9ry0UU5CBTmpAS0DumCX3rSCUmi7dEHmMKA/OljsuBe+l65MGGIO3we+4
-	 UN4+nUYf83hDXzugSHA8DnlzAt4y7XJ3vIdbxl0D856JjD6eWQnmfqosa4cyPXxdWdouH
-	 BI7uM0xc2yqEQVlN6qjoffBWPTsZkBJSCqtcvZ4nDrGsAVjg1Hdz+5Zl9pTkHeS5tnZvP
-	 T1UybdL3apN7LP3ybev/1IoUg/oRme3A+XyUyfyhAu7myKj4LtGIdJkd/7UnHglzxLJ0/
-	 TofqeImDYFu7rXJK1lTyRD/Sm6LqERlvYVEA7GbHxAnduhFCz4ORJ/cQT+dw9+XDj1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130753;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=xgrIcX4IHDYOrR/RDTxvLGG55Qfzj39Vz/iJCEyp1Xg=;
+	b=2dDz22DWdxajcNnTL+IiWU3HguHWCrWrUBjERyoM2LES3qRKy+aBg3w9Ysidwnyl/OvW
+	 rvWFxWvuMvQCBDpCeO+rmHkTBNKe8pt0EZjcsxnsfk44q7TFoFwwjAObQ/UOwflxCb/OQ
+	 zUWMoODsU/fH/hJmkxevJ2h5JiJv+9azIPRR8r7G32MnC1ndWudTRAGBF8OaO6sCa81Bl
+	 CHPNOcrMIN53JqMLHmzErLpNYeAU9aAELggRBJYot/DAk4/qOKaXBD96UVUGjKwDZI3lY
+	 gxL020gfHbndVLGXnBgRlpuA0voetlbDUK7pLEzSnjdhgNtQAGgk1N7oNlJlaeNd8kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arduino.cc;
-	spf=pass smtp.mailfrom=arduino.cc;
-	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=WPsoq92R;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5ecwWty;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6716E606A33E
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 13:12:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6716E606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 688C5606A33E;
+	Tue,  1 Dec 2026 13:12:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=WPsoq92R
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so149848745e9.1
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 05:12:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=arduino.cc; s=google; t=1796130748; x=1796735548; darn=vger.kernel.org;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CCeGKVbd8SpTwi8Fn+wNzWTt5NekAM4K4eiwHzMFPl0=;
-        b=WPsoq92RxyqginD131907T8YfrAylKuio4f47NZW1xhZE0YHzdPy/gjJc86w7gIaaB
-         v5GfrwX0PhwiOU+m1iR+N1T3e64mE9igLEQM4Fc9HaoMA+cXi42gFvxXy89F3PW4w7hR
-         40yPz1T5HYng148q/ErCVw73mmErE/mDJRx4s=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796130748; x=1796735548;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CCeGKVbd8SpTwi8Fn+wNzWTt5NekAM4K4eiwHzMFPl0=;
-        b=xqrL0eMTeAs/uTeFKRRi8kjogQ/GY0L7sAZnk7WInXM5nS2HdsvUwT89rRmgnPcaM0
-         HQ7noO/wucXXEWA04gbi1ekjcd1fYgKWG6pzlzvlYQFMY0xnWpKlOQpnvaHdrR/1zK4l
-         /6QWNaOf86Ai6LJtBwhnWL2S0yccfXZN5MjnKtN2RFgHqCxbyAYb+++QuO0gjU8fr6ch
-         HMV6WUbrn8MlGcu5klsWFN0z6FZGMCNmPPUpftWmGGhs9Xe7375ICrrDzHggMWzrFgTE
-         gM9SxP6oYTgFe7wnOUgZxkxAeUlXoKN5TNKL/Veycf7s/CpH4Zr05K82UL4ZlG0dmxqN
-         vMjg==
-X-Forwarded-Encrypted: i=1; AL+hErGfoWlW/lVreO9EMQ8QzqlXrgoTaNbJiIf1uUHTPmGDB/SbRP0jwUBvA+xEcC9n/cqAEPERjDVhMvXy@vger.kernel.org
-X-Gm-Message-State: APuU4Z/udflrDJO6l0QGOW/rqrCUZ+URtaq/yi1dG4YrVyr9Ic2UuOTF
-	h/SyMySY40YxFucMwnydDBeC+Xua8BmKaeR/uyV/Ad2vqWzF3TY+6fbZYd6VQzablXfQAU3Y+y1
-	z6ZDbgHwi5pELTBi7tjWWO1qqe+/XTT/TeWYgDD90qHuUend0rI96fmXQ
-X-Gm-Gg: AZFdTZcg+V1e+WXsD6oy7Iiq+K3CEWTUx8nuapcH6KiWb1aWWSQzphXFfLesSpqXz1t
-	vhHo9uzr84uTuZQqiWZqDIwD1/cyC/PP8Da2AOUhE0N59hcxLUSmuradSmWKwKzKq5vuXJzRYBs
-	808aV3OlRZyRGZv/rimrbkUPi9JM9Aclcd7i36hbGDb3FCpQcZIwnJ6b87XMzFGe0UrdwNgNyVk
-	g9GoBuaBf2kuorz/DQxFszN/ZDuJEOzM3lwVbsyb1XgVbjz9DkAy8oomqLvLLq/aB5GHbCH+mO6
-	fe1oWZY8yvJmiOMRDqkixjFnP4+oGz9/tEfeJIwqNzZEeq+V14SQhPE4r838Orpvzm4PFgU6jT5
-	/d+n2NIjbVW8m51B7f3D0RofPX4CTdhuDWugziex1Gt0coPqlGXSjo0Mu7BszQcnolMxcWTd9Vb
-	sbBZ/NOqA8HH+K4mnfmwlRucJbsB/xgdL8DieCwCgMof4xJkv/tyM2SUJDhmDyw4c9YlJDZXZhl
-	o9BALFkTjwJcAEx02TFNQfgDEqgjudl6QiVc1v1GyNGXACCZs+t2S2gAMlRMMZ/lScm8U24Yi0r
-	3gshqt1xt+mjrtb5HRQKWwWY4moM1QYT8U2nhTYxpife/NNGiTTG3QmIIIql0g==
-X-Received: by 2002:a05:600c:80c1:b0:4a2:10d:5e0d with SMTP id 5b1f17b1804b1-4bb8615a739mr550965045e9.14.1796130747830;
-        Tue, 01 Dec 2026 05:12:27 -0800 (PST)
-Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm77939587f8f.59.2026.12.01.05.12.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:12:27 -0800 (PST)
-From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Riccardo Mereu <r.mereu@arduino.cc>,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Subject: [PATCH 3/6] ASoC: qcom: sm8250: support 32-bit MI2S slots
-Date: Tue,  1 Dec 2026 14:12:06 +0100
-Message-ID: <20261201131212.161224-4-r.mereu.kernel@arduino.cc>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
-References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5ecwWty
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B6971F00929;
+	Tue,  1 Dec 2026 13:12:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796130752;
+	bh=xgrIcX4IHDYOrR/RDTxvLGG55Qfzj39Vz/iJCEyp1Xg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=X5ecwWtycwmkC3wXwIGs1UAWW8RheNM3kIpsn4t58B/dET9hS2/N3rO9mSrV3jwqW
+	 YBPqeID6ElPW0jjmAZblicDUwPLg99bBoiQ7+WAE3Au9H6GjezxlXVtYNl4UtpYay6
+	 sSBU/oMPvSN8g0AvW1rr8/vryuIL5PLCxUzuaJiuIo13J4Cz5Hd1bTtd7zgMIqUnlF
+	 ZR+vzXas87z77pxMcCHA5OfThE2ITW2IBTRBUaGhmky650HkO8FR+S94qcbCd/H6Bf
+	 S26QF6bo+GE/Fkbtfv64idT6Hz7JRSVEDVgkEIdOlWy6lKaCsNxQJidJXqgzpCo4jR
+	 vH+mprOyaZjmw==
+Message-ID: <sashiko-outbox-243352@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 13/24] ASoC: qcom: audioreach: add speaker protection
+ calibration trigger infrastructure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261201124753.196748-14-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261201124753.196748-14-srinivas.kandagatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 13:12:31 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,218 +60,203 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="US-ASCII"
 
-From: Riccardo Mereu <r.mereu@arduino.cc>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] ASoC: qcom: audioreach: missing cancel_delayed_work_sync() on
+  module unload
+- [Medium] ASoC: qcom: audioreach: watchdog race in
+  audioreach_sp_finish_calibration()
+- [Medium] ASoC: qcom: audioreach: desynchronized calibration state on
+  timeout or error
+- [Medium] ASoC: qcom: audioreach: split sp_operation_mode read across
+  SP and VI modules
+--
 
-The MI2S backends always run at S16_LE with the bit clock fixed at
-MI2S_BCLK_RATE (1.536 MHz), which only fits 48 kHz, 2 channels and
-16-bit slots. That does not work for every codec: the ANX7625 DP bridge
-on QRB2210 boards has its I2S channel length fixed to 32 bits, so it
-needs 32-bit slots and twice the bit clock.
+commit 1f0f3a4d2d0ba4e2a629bbda935112fa18551e13
+Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 
-Board compatibles cannot carry this: the Qualcomm RB1 uses the same
-qcom,qrb2210-sndcard with an LT9611 HDMI bridge on the same port, at
-S16_LE. Take the setting from the dai-link node instead: with
-dai-tdm-slot-width = <32> in the cpu node, the backend runs at S32_LE.
-The DSP sizes the slots from the sample width, so this gives 32-bit
-slots. An S16_LE front end goes out MSB first at the top of each slot,
-which is the standard I2S layout.
+ASoC: qcom: audioreach: add speaker protection calibration trigger infrastr=
+ucture
 
-Set the bit clock in hw_params from the rate, the physical sample width
-and the channel count, instead of the fixed value at startup, and map
-each MI2S DAI to its IBIT clock in one helper, so startup does not
-repeat the same block for every port. Without the property, every
-current user still runs at S16_LE and 1.536 MHz.
+This commit introduces an internal speaker protection operation mode state
+with an edge-triggered calibration helper and a 60-second watchdog timer to
+return the mode to Normal.
 
-Co-developed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
----
- sound/soc/qcom/sm8250.c | 114 ++++++++++++++++++++--------------------
- 1 file changed, 56 insertions(+), 58 deletions(-)
+> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
+ioreach.c
+> index c48ba63448dbd..dd0b70013a0ec 100644
+> --- a/sound/soc/qcom/qdsp6/audioreach.c
+> +++ b/sound/soc/qcom/qdsp6/audioreach.c
 
-diff --git a/sound/soc/qcom/sm8250.c b/sound/soc/qcom/sm8250.c
-index d0015e5f5257..c4edceb71443 100644
---- a/sound/soc/qcom/sm8250.c
-+++ b/sound/soc/qcom/sm8250.c
-@@ -16,8 +16,6 @@
- #include "usb_offload_utils.h"
- #include "sdw.h"
- 
--#define MI2S_BCLK_RATE		1536000
--
- struct sm8250_snd_data {
- 	bool stream_prepared[AFE_PORT_MAX];
- 	struct snd_soc_card *card;
-@@ -65,6 +63,28 @@ static void sm8250_snd_exit(struct snd_soc_pcm_runtime *rtd)
- 
- }
- 
-+static int sm8250_mi2s_bclk_id(int dai_id)
-+{
-+	switch (dai_id) {
-+	case PRIMARY_MI2S_RX:
-+		return Q6AFE_LPASS_CLK_ID_PRI_MI2S_IBIT;
-+	case SECONDARY_MI2S_RX:
-+		return Q6AFE_LPASS_CLK_ID_SEC_MI2S_IBIT;
-+	case TERTIARY_MI2S_RX:
-+		return Q6AFE_LPASS_CLK_ID_TER_MI2S_IBIT;
-+	case QUINARY_MI2S_RX:
-+		return Q6AFE_LPASS_CLK_ID_QUI_MI2S_IBIT;
-+	case SENARY_MI2S_RX:
-+		return Q6AFE_LPASS_CLK_ID_SEN_MI2S_IBIT;
-+	case LPI_MI2S_RX_0:
-+		return Q6AFE_LPASS_CLK_ID_INT0_MI2S_IBIT;
-+	case LPI_MI2S_TX_3:
-+		return Q6AFE_LPASS_CLK_ID_INT3_MI2S_IBIT;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
- static int sm8250_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
- 				     struct snd_pcm_hw_params *params)
- {
-@@ -73,11 +93,24 @@ static int sm8250_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
- 	struct snd_interval *channels = hw_param_interval(params,
- 					SNDRV_PCM_HW_PARAM_CHANNELS);
- 	struct snd_mask *fmt = hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT);
-+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
-+	struct qcom_snd_tdm_slot_cfg cpu_cfg, codec_cfg;
- 
- 	rate->min = rate->max = 48000;
- 	channels->min = channels->max = 2;
- 	snd_mask_set_format(fmt, SNDRV_PCM_FORMAT_S16_LE);
- 
-+	/*
-+	 * The DSP sizes the MI2S slots from the sample width, so run the
-+	 * backend at S32_LE when the board asks for 32-bit slots.
-+	 */
-+	if (sm8250_mi2s_bclk_id(cpu_dai->id) >= 0 &&
-+	    !qcom_snd_get_dai_tdm_slots(rtd, &cpu_cfg, &codec_cfg) &&
-+	    cpu_cfg.slot_width == 32) {
-+		snd_mask_none(fmt);
-+		snd_mask_set_format(fmt, SNDRV_PCM_FORMAT_S32_LE);
-+	}
-+
- 	return 0;
- }
- 
-@@ -89,70 +122,34 @@ static int sm8250_snd_startup(struct snd_pcm_substream *substream)
- 	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
- 	struct snd_soc_dai *codec_dai = snd_soc_rtd_to_codec(rtd, 0);
- 
--	switch (cpu_dai->id) {
--	case PRIMARY_MI2S_RX:
--		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
--		snd_soc_dai_set_sysclk(cpu_dai,
--			Q6AFE_LPASS_CLK_ID_PRI_MI2S_IBIT,
--			MI2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
--		snd_soc_dai_set_fmt(cpu_dai, fmt);
--		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
--		break;
--	case SECONDARY_MI2S_RX:
--		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
--		snd_soc_dai_set_sysclk(cpu_dai,
--			Q6AFE_LPASS_CLK_ID_SEC_MI2S_IBIT,
--			MI2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
--		snd_soc_dai_set_fmt(cpu_dai, fmt);
--		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
--		break;
--	case TERTIARY_MI2S_RX:
-+	if (sm8250_mi2s_bclk_id(cpu_dai->id) >= 0) {
- 		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
--		snd_soc_dai_set_sysclk(cpu_dai,
--			Q6AFE_LPASS_CLK_ID_TER_MI2S_IBIT,
--			MI2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
- 		snd_soc_dai_set_fmt(cpu_dai, fmt);
- 		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
--		break;
--	case QUINARY_MI2S_RX:
--		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
--		snd_soc_dai_set_sysclk(cpu_dai,
--			Q6AFE_LPASS_CLK_ID_QUI_MI2S_IBIT,
--			MI2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
--		snd_soc_dai_set_fmt(cpu_dai, fmt);
--		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
--		break;
--	case SENARY_MI2S_RX:
--		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
--		snd_soc_dai_set_sysclk(cpu_dai,
--			Q6AFE_LPASS_CLK_ID_SEN_MI2S_IBIT,
--			MI2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
--		snd_soc_dai_set_fmt(cpu_dai, fmt);
--		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
--		break;
--	case LPI_MI2S_RX_0:
--		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
--		snd_soc_dai_set_sysclk(cpu_dai,
--			Q6AFE_LPASS_CLK_ID_INT0_MI2S_IBIT,
--			MI2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
--		snd_soc_dai_set_fmt(cpu_dai, fmt);
--		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
--		break;
--	case LPI_MI2S_TX_3:
--		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
--		snd_soc_dai_set_sysclk(cpu_dai,
--			Q6AFE_LPASS_CLK_ID_INT3_MI2S_IBIT,
--			MI2S_BCLK_RATE, SNDRV_PCM_STREAM_CAPTURE);
--		snd_soc_dai_set_fmt(cpu_dai, fmt);
--		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
--		break;
--	default:
--		break;
- 	}
- 
- 	return qcom_snd_sdw_startup(substream);
- }
- 
-+static int sm8250_snd_hw_params(struct snd_pcm_substream *substream,
-+				struct snd_pcm_hw_params *params)
-+{
-+	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
-+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
-+	int clk_id, bclk;
-+
-+	clk_id = sm8250_mi2s_bclk_id(cpu_dai->id);
-+	if (clk_id < 0)
-+		return 0;
-+
-+	/* The DSP clocks out whole slots, so use the physical sample width */
-+	bclk = snd_soc_calc_bclk(params_rate(params),
-+				 params_physical_width(params),
-+				 params_channels(params), 1);
-+
-+	return snd_soc_dai_set_sysclk(cpu_dai, clk_id, bclk, substream->stream);
-+}
-+
- static int sm8250_snd_prepare(struct snd_pcm_substream *substream)
- {
- 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
-@@ -173,6 +170,7 @@ static int sm8250_snd_hw_free(struct snd_pcm_substream *substream)
- 
- static const struct snd_soc_ops sm8250_be_ops = {
- 	.startup = sm8250_snd_startup,
-+	.hw_params = sm8250_snd_hw_params,
- 	.shutdown = qcom_snd_sdw_shutdown,
- 	.hw_free = sm8250_snd_hw_free,
- 	.prepare = sm8250_snd_prepare,
--- 
-2.56.1
+[ ... ]
 
+> @@ -1456,6 +1459,48 @@ static int audioreach_gain_set(struct q6apm_graph =
+*graph,
+>  	return q6apm_send_cmd_sync(graph->apm, pkt, 0);
+>  }
+> =20
+> +u32 audioreach_get_sp_operation_mode(void)
+> +{
+> +	return READ_ONCE(sp_operation_mode);
+> +}
+> +
+> +/*
+> + * Calibration is edge-triggered rather than a user-visible mode. Guard
+> + * against a trigger write while a run is still in flight, and bound the
+> + * armed state with a watchdog so a trigger without a matching playback
+> + * does not leave the system in Calibration forever.
+> + */
+> +#define SP_CAL_WATCHDOG_SECS	60
+> +
+> +static void audioreach_sp_cal_watchdog_fn(struct work_struct *work);
+> +static DECLARE_DELAYED_WORK(sp_cal_watchdog, audioreach_sp_cal_watchdog_=
+fn);
+> +
+> +static void audioreach_sp_cal_watchdog_fn(struct work_struct *work)
+> +{
+> +	if (cmpxchg(&sp_operation_mode, PARAM_ID_SP_VI_OP_MODE_CALIBRATION,
+> +		    PARAM_ID_SP_VI_OP_MODE_NORMAL) =3D=3D
+> +	    PARAM_ID_SP_VI_OP_MODE_CALIBRATION)
+> +		pr_info("audioreach: SP calibration watchdog fired, back to Normal\n");
+> +}
+> +
+> +static void audioreach_sp_finish_calibration(void)
+> +{
+> +	WRITE_ONCE(sp_operation_mode, PARAM_ID_SP_VI_OP_MODE_NORMAL);
+> +	cancel_delayed_work(&sp_cal_watchdog);
+> +}
 
--- 
+[Severity: Medium]
+Can a concurrent audioreach_trigger_sp_calibration() race with
+audioreach_sp_finish_calibration() and end up with no watchdog armed?
 
+CPU0                                  CPU1
+audioreach_sp_finish_calibration()
+  WRITE_ONCE(sp_operation_mode,
+             ..._NORMAL)
+                                      audioreach_trigger_sp_calibration()
+                                        cmpxchg(&sp_operation_mode,
+                                                ..._NORMAL, ..._CALIBRATION)
+                                        schedule_delayed_work(&sp_cal_watch=
+dog,
+                                                              ...)
+  cancel_delayed_work(&sp_cal_watchdog)
+    <-- cancels CPU1's watchdog
 
+Because sp_operation_mode is reset to PARAM_ID_SP_VI_OP_MODE_NORMAL before
+cancel_delayed_work(&sp_cal_watchdog), CPU1 can re-enter calibration mode
+while the previous delayed work is still pending or about to be cancelled.
+This leaves sp_operation_mode in PARAM_ID_SP_VI_OP_MODE_CALIBRATION without
+a running watchdog timer, so if no playback completes, all future triggers
+fail with -EBUSY.
 
+Similarly, because cancel_delayed_work() does not wait for an in-flight
+audioreach_sp_cal_watchdog_fn() callback to finish, a callback that already
+started for the finishing run can run cmpxchg() after CPU1 triggers a new
+run and immediately flip the new run back to Normal.
 
+> +
+> +int audioreach_trigger_sp_calibration(void)
+> +{
+> +	if (cmpxchg(&sp_operation_mode, PARAM_ID_SP_VI_OP_MODE_NORMAL,
+> +		    PARAM_ID_SP_VI_OP_MODE_CALIBRATION) !=3D
+> +	    PARAM_ID_SP_VI_OP_MODE_NORMAL)
+> +		return -EBUSY;
+> +
+> +	schedule_delayed_work(&sp_cal_watchdog,
+> +			      SP_CAL_WATCHDOG_SECS * HZ);
+> +	return 0;
+> +}
 
-Privacy and Confidentiality Notice: This email and all attachments are 
-confidential and for the designated recipient(s) only. They may also be 
-privileged. If you are not the intended recipient or among the intended 
-recipients, you may not use, read, retransmit, disseminate, store/copy the 
-information in any medium or take any action in reliance upon it. Please 
-notify the sender that you have received it in error and immediately delete 
-the entire communication, including any attachments.
+[Severity: High]
+What stops sp_cal_watchdog from firing after the snd-q6apm module is
+unloaded?
+
+CONFIG_SND_SOC_QDSP6_APM is tristate and builds audioreach.o into
+snd-q6apm.ko, but neither apm_remove() nor a module exit path calls
+cancel_delayed_work_sync(&sp_cal_watchdog).  If calibration is triggered
+and snd-q6apm is unloaded during the 60-second window, the timer expires
+after the module text and data are freed and executes
+audioreach_sp_cal_watchdog_fn() in unmapped memory (use-after-free).
+
+> @@ -1562,14 +1607,16 @@ void audioreach_vi_calibration_event(struct devic=
+e *dev,
+>  	}
+> =20
+>  	dev_info(dev, "VI calibration complete: %s\n", success ? "success" : "f=
+ailed");
+> +
+> +	/* Edge-triggered: the mode auto-returns to Normal on terminal state. */
+> +	audioreach_sp_finish_calibration();
+>  }
+> =20
+>  static int audioreach_speaker_protection(struct q6apm_graph *graph,
+> -					 const struct audioreach_module *module,
+> -					 uint32_t operation_mode)
+> +					 const struct audioreach_module *module)
+>  {
+>  	return audioreach_send_u32_param(graph, module, PARAM_ID_SP_OP_MODE,
+> -					 operation_mode);
+> +					 READ_ONCE(sp_operation_mode));
+>  }
+
+[Severity: Medium]
+Can MODULE_ID_SPEAKER_PROTECTION and MODULE_ID_SPEAKER_PROTECTION_VI be
+configured with different operation modes in the same graph?
+
+q6apm_graph_media_format_pcm() configures each module in the graph in turn
+and sleeps in q6apm_send_cmd_sync() on every command.  Because
+audioreach_speaker_protection() and audioreach_speaker_protection_vi() read
+sp_operation_mode independently without serialization against
+audioreach_trigger_sp_calibration() or audioreach_sp_cal_watchdog_fn(), a
+trigger or watchdog timeout between the two calls configures one module in
+Normal mode and the other in Calibration mode.  If SP is in Normal mode
+while VI is in Calibration mode, calibration fails with
+VI_CALIBRATION_STATE_INCORRECT_OP_MODE; if SP is in Calibration mode while
+VI is in Normal mode, sp_vi_r0 is never armed and calibration events are
+not registered, leaving sp_operation_mode stuck in Calibration until the
+watchdog expires.
+
+[ ... ]
+
+> @@ -1636,11 +1684,13 @@ static int audioreach_speaker_protection_vi(struc=
+t q6apm_graph *graph,
+>  		return -EINVAL;
+>  	}
+> =20
+> -	audioreach_arm_vi_calibration();
+> +	if (mode =3D=3D PARAM_ID_SP_VI_OP_MODE_CALIBRATION) {
+> +		audioreach_arm_vi_calibration();
+> =20
+> -	rc =3D audioreach_register_events(graph, module);
+> -	if (rc)
+> -		return rc;
+> +		rc =3D audioreach_register_events(graph, module);
+> +		if (rc)
+> +			return rc;
+> +	}
+
+[Severity: Medium]
+Does sp_vi_r0.armed stay out of sync with sp_operation_mode if the watchdog
+fires or if VI setup fails?
+
+When audioreach_sp_cal_watchdog_fn() times out after 60 seconds, it resets
+sp_operation_mode to PARAM_ID_SP_VI_OP_MODE_NORMAL without taking
+sp_vi_r0_lock to clear sp_vi_r0.armed or update sp_vi_r0.state.  If a
+calibration playback started near the end of the 60-second window or takes
+longer than 60 seconds, the watchdog flips sp_operation_mode back to Normal
+while sp_vi_r0.armed remains true; a new audioreach_trigger_sp_calibration()
+call can then succeed and later be silently reset to Normal when a terminal
+event from the earlier run reaches audioreach_vi_calibration_event() and
+calls audioreach_sp_finish_calibration().
+
+In addition, if audioreach_register_events(),
+audioreach_alloc_apm_cmd_pkt(), or q6apm_send_cmd_sync() fails in
+audioreach_speaker_protection_vi() after audioreach_arm_vi_calibration(),
+the error path returns with sp_vi_r0.armed still set to true and
+sp_operation_mode left in PARAM_ID_SP_VI_OP_MODE_CALIBRATION.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201124753.1967=
+48-1-srinivas.kandagatla@oss.qualcomm.com?part=3D13
