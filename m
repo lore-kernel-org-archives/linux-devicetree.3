@@ -1,69 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157156;
-	b=pDGKqlyFjVzTbp/CQWTZPnpYWviOcwUmZ8jpLi3lvQcSy9otOIt+ZkPD1QzzR6oCKq0U
-	 uNnNoub1JrsPly9fkpx3QrSrtusJv4m9dOvXNYeeqCvlKaLP3237k0eO2ilBHPdKvpqJe
-	 YQEuGlgfhgR2QSJ67gj1UOidKjibHEKgyl1fuSBJihU9ahSTEqKPtJQ4YM+UEutCJ3WIc
-	 n7URO3Ga0v2OdR7TpswH+j4Gz/0UoM52RzEmW7v1LKQbhH6ZhC6DPpT7jcwjBIN79bBHq
-	 3qDecCpki84PWfP9d4hNFiVrz1q7XyqHE9R42LloTceuqFCR1QkxlmgG9LTAnFPy/vg==
+	t=1796157176;
+	b=o8pgrTudscO06n0BgbfHTPDmge9GT9gMPi7dl/VgqB8WyqfIhYHxH1HQOsLSU58QEd9A
+	 j0tdAINd2bE2TKiKeb9L6lr4oJXOG5g8Q/lsEqQ++IFsl8pscOvFQE/429uNsJG05VXQ4
+	 EM17vvrfnnoj56k3XsjMTszYNrnBKNnuZlwhNPFJzOGU0afc/lUzKkD9pS9u+MjT9Hlwa
+	 TaL7QkUccEomxGvaUvk6FFpsdo5swwHpUFk75SiZnOmr6jk2nsi7NIyjhwScOBoLFBh1t
+	 3V2xCjQBRfmqy1RXMj/nWM1nXhe4CLoF9hvYq2NXXwUA6McNB3FUzC80V4AK+tfLb5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157156;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BkvvfYWdztbDEZ34MSWmJEN7wqNHBUq9DlCTmbbI7m8=;
-	b=YpZrjLkQiQPkVOa+4XUqSrulzW34dlPVauYwKXfZlXY6N+t+ZhfaiesRVY14ok6xb05t
-	 VpPTxLZ0PDcMn2nytoSOezBKaeXkTV9m/YTdZx6kco0uYfj+y4s5lV3hr/iPPj9rTK0oB
-	 sA4EKlwX+ohUlzBoYYrC0idqFD2nj9FH550AEA5TV8YIaYXCfk833GLQkDlaONpZgDrNN
-	 gAlFRVl8gdzuQAMprMn8/wJJF8fy0iqphK+OvuWQxHF8tXrngzoQzk9J+m+cwZFNzwzcM
-	 7dHxmegeO5Al1sHJqlDOqDhi0AflWICkqrIH2BwfTgmmgyomLdBLt4UoQTjNdXrxC7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157176;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=KDgoBuop+SxDfrwbKbjCT0T6nt2tP+8dn+Y42TOF8Sw=;
+	b=FU2HLtqNQz6wUsUejl/ztijJp+qJGa9oJwPckaw1+UBYvR2UWEmAwgG21WncmVuWIa7c
+	 SOkUKfFC25rFqaAKVqABDS+3a6cKZ9lItj4ITfH8y0WLVad4N7GzvtLxLFKeCi1n4JW5q
+	 MaTFd8hyjoABsEpMJ9JOvPADioCU5EJlqv6vr5+jQEFulRiBp5OfaKqlGqnVvhee6ORIs
+	 FIYPBV02K1dTh4xjtLMltpot4TVuCRet4vuw0jA6CHoT4wkfKkOx7p+85SwATSDOrHngd
+	 nWmA+1PAaNpeKCiLan05Xk2qJJ9slZxI1py+/SHhsOtXpTKFTZYAYPW79QcmZYNgziw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jg5qZLH3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INT4HplM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D14606A31A;
-	Tue,  1 Dec 2026 20:32:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D354606A31A
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 20:32:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jg5qZLH3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80CAA1F0089A;
-	Tue,  1 Dec 2026 20:32:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INT4HplM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A65301F00893;
+	Tue,  1 Dec 2026 20:32:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796157155;
-	bh=BkvvfYWdztbDEZ34MSWmJEN7wqNHBUq9DlCTmbbI7m8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jg5qZLH3pqywPg5rEDSX0kb8v/LjrT3NIacwJHPXu+VH31nUz5MOntk8FJwR4CPlQ
-	 aNh/Z4rM7mawkYBbPJHvyK4kz0cAIGLpWsZlQbue8kBafrTa5ltjUXsB2+oHliTRtl
-	 nTFsB66m3yIDaBfkIUronLLclVlu54SeRnWZeA5TCKaGNCBjN1lhJRhyiUpbocHQDK
-	 BXizA+9qTBm6aaRwTVvZ/NAJqLnHzIPM8GSwML0FCDSZh4Y9qG1muHoV/2I7XAhOOq
-	 sr1DVD4vxjsDvllrv4QRjcS5R+FE8/qcWzg11CiVwHSPvDkVJrfo93PgXqurQUkkEk
-	 SejBL3bm582WA==
-Date: Tue, 1 Dec 2026 14:32:33 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: James Clark <jjc@jclark.com>
-Cc: Vadim Fedorenko <vadim.fedorenko@linux.dev>,
-	Robert Nelson <robertcnelson@gmail.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	devicetree@vger.kernel.org, Nishanth Menon <nm@ti.com>,
-	Rahul Sharma <r-sharma3@ti.com>, netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	linux-arm-kernel@lists.infradead.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Martin Kaistra <martin.kaistra@linutronix.de>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Roger Quadros <rogerq@kernel.org>,
-	Siddharth Vadapalli <s-vadapalli@ti.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Vignesh Raghavendra <vigneshr@ti.com>, linux-kernel@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Subject: Re: [PATCH net-next v2 1/2] dt-bindings: net: ti,k3-am654-cpts: add
- ti,gtc-push
-Message-ID: <179615715270.3754409.2517844007230404686.robh@kernel.org>
-References: <cover.1795143925.git.jjc@jclark.com>
- <753a575720fa88245d12b19081741687271f6c2c.1795143925.git.jjc@jclark.com>
+	s=k20260515; t=1796157176;
+	bh=KDgoBuop+SxDfrwbKbjCT0T6nt2tP+8dn+Y42TOF8Sw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=INT4HplM9N2NjqoxMtFoa/uYejgAQgR7FiRhG1qAWBHsiH/4btZNzAtHTYCUnFNkk
+	 bL+yqLUE2etut6ukyrDbr1uXIq+x4nTIxVc2USp7DD+smElXcmiuqXN5ZuxtR7oiIr
+	 AKb7Aykm9I5wUIPnyY1v/k1qv5rNxSL+f9PO5luw5BoR4p2nqAWzVdehlCThmpYs67
+	 9azb7mpw2tce4TiF9WP/ROOs90fJ6Kx2ghyeu6n7wiXzXxQ//4NeBT/neW70fMc0fE
+	 AzwTWRXUUbg7+OeP00uNB5t+L0vJravUzo//NEic4XykgRKptAY457MLY7H+RjFnA5
+	 LOMKh3m8WSD8A==
+Message-ID: <sashiko-outbox-244207@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 12/13] arm64: dts: amlogic: Add HDMI TX PHY node for
+ GXBB
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
+Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
+In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-12-5ccdf57a6cf5@aliel.fr>
+References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
+ <20261201-meson-drm-create-hdmitx-phy-v6-12-5ccdf57a6cf5@aliel.fr>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 20:32:55 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,31 +60,55 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <753a575720fa88245d12b19081741687271f6c2c.1795143925.git.jjc@jclark.com>
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: amlogic: commit message does not match actual DT
+  changes for GXBB
+--
 
-On Fri, 20 Nov 2026 10:47:00 +0700, James Clark wrote:
-> The Global Timebase Counter (GTC) of TI K3 SoCs is the system counter,
-> the one the Arm cores read as the architected counter. It can export one
-> of its counter bits, selected by GTC_CFG0_PUSHEVT, as a push event
-> output, and the Time Sync Router can route that output to one of the
-> CPTS hardware timestamp push inputs (HWx_TS_PUSH). The CPTS then
-> timestamps edges that fall at known counter values, which gives pairs of
-> CPTS and system counter values.
-> 
-> Add an optional ti,gtc-push property giving the GTC CFG0 syscon and the
-> HWx_TS_PUSH input the push event is routed to. The CPTS driver uses this
-> to write GTC_CFG0_PUSHEVT. The router itself is configured separately, as
-> it is for ti,pps.
-> 
-> Signed-off-by: James Clark <jjc@jclark.com>
-> ---
->  .../bindings/net/ti,k3-am654-cpts.yaml          | 17 +++++++++++++++++
->  1 file changed, 17 insertions(+)
-> 
+commit fcf18238b263f550f0b3a77c5b8cea3949082c54
+Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> arm64: dts: amlogic: Add HDMI TX PHY node for GXBB
+>
+> Describe the HDMI TX PHY as a child of the HHI system controller, with
+> the amlogic,meson-gxbb-hdmi-tx-phy compatible and reference
+> it from the HDMI TX node through "phys".
+>
+> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
+> diff --git a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi b/arch/arm64/boo=
+t/dts/amlogic/meson-gxbb.dtsi
+> index 5c2fe9dc4f807..1e724958f4c57 100644
+> --- a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
+> +++ b/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
+> @@ -316,6 +316,7 @@ &hdmi_tx {
+>  		 <&clkc CLKID_GCLK_VENCI_INT0>;
+>  	clock-names =3D "isfr", "iahb", "venci";
+>  	power-domains =3D <&pwrc PWRC_GXBB_VPU_ID>;
+> +	phys =3D <&sysctrl>;
+> =20
+>  	assigned-clocks =3D <&clkc CLKID_HDMI_SEL>,
+>  			  <&clkc CLKID_HDMI>;
+> @@ -324,6 +325,8 @@ &hdmi_tx {
+>  };
+> =20
+>  &sysctrl {
+> +	compatible =3D "amlogic,meson-gxbb-hhi-sysctrl", "simple-mfd", "syscon";
+> +
+>  	clkc: clock-controller {
+>  		compatible =3D "amlogic,gxbb-clkc";
+>  		#clock-cells =3D <1>;
+
+[Severity: Medium]
+Does the commit title and message match the actual changes in the patch?
+
+The patch sets the compatible of &sysctrl to
+"amlogic,meson-gxbb-hhi-sysctrl" and points &hdmi_tx's phys property
+directly at &sysctrl, rather than adding a child PHY node with the
+"amlogic,meson-gxbb-hdmi-tx-phy" compatible.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-meson-drm-=
+create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr?part=3D12
