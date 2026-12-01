@@ -1,72 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796108328;
-	b=Te7w04YoNct+xTk36SGHsmZdrs02wxrHJCT4ielKiprzkuBuoiTL0A+by7o3nKdm/u8F
-	 zZdiictFvCLDAwSvLXANlW/rV3GG3EpeXBITRklW4F/gtv8XTU86ECI2+LmofoHfSVOSK
-	 zIwmn58qDhtc9oJ8ExB7rnG3yh8xZtF6wqP1rXUzjugM8V3/zhyq0zX6BCDYZDFwryyyi
-	 MteXAv88yKeSZ4CyaEnKlI1t9Op+EgLrewQON3gTaGfAsH2JIs33CAZEqu9mgZOI6Hj+p
-	 nf6afhxLC3tK7sZHjKS781XgcK4VvE3nuRvkHVIdLG1kY0dLEUtgQZl4trf2GpLffQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796108328;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=dkT5NtPmtNVE+5WZgo86ioIuL8/8hO/cJDx8L+2ZAu0=;
-	b=OYQjomeITd5sg4vy1xTvylZOjxGF9entsEA2TRzRcGtUgcfNNyPLvbRnnSlVuskqFxfQ
-	 0lG2T4rPAa80VCe/EDIvCLote0OkHxVSCrf/iYOiGI7UOB7O6yeI0OT6bof/jDTf85/s8
-	 Mk4J8YNJFTqTaJREIlzKcr+auLnLuendGhbqetl99BTgKkhKEMXnKOKiaQOyRF7Ch6Qha
-	 OBH0AT1KrfmB8J9S/Tl6DY4hRoLDgN0TTZOwQS67c5Hqc2jjWhJ0PQCX0XB+kOPhLsOX9
-	 8m54O2J/uOJuxUFKkLmGLrKnIMmw7TJLKLjK4N7aC+l/oVRtsNuStukuK9Q67kXipNQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=hDeiVxv1;
-	arc=none smtp.remote-ip=212.27.42.5
-Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [212.27.42.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796108429;
+	b=QfeuH1ZuixeHmE0/AoVVUxO366niBqUnxRJikq1UEIGQnrQ1teOO3ZA2jg1nY7JnnjSJ
+	 AUv+zCdnfMp23FmSOZuhHrfsfljL7xmkKSzbRTEVuC43zWr1QYByDmKRTR+pcCGhOw5vG
+	 yHg9YMTT6g8fkYGzKBSSLMbxD74sp0pjAHw+mE72koOZoiHLSI8nebwUGzuCK0nhz0g5V
+	 SKGLp9KaNCWBtPf02+ko6kCS6fSBTCBgAI1fjh/A+fdmIYu9GqB7knfud8pxmwIRnZOfG
+	 sP2zPSkbYLnHewQdHuRP4S/Ie8CEWvXzwQl9ghPLunUGI+BsCusj29YGjAih19oItnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108429;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ArazswV+VHdeM/NQtkHG9leZFPeYUJN2lZDgzSqZYYE=;
+	b=m3OjrZO6IOQHqslB7zbkQNYMUoMVuTEoX1sXMfHYwuECWvF3oR1MBZqfPtH34Jd8LKQo
+	 aS0g0/MQxdA08/EHwnbSdrJcceARYoK4UZ/oELroAheW4lUzuSn3uT3jwf3D2rM2VQTdX
+	 LFbh1Z0c7OOWgFBbmz1bMo69SZ3cegTHcGeIFnMayi8e/x+asSrN5yb3vrmwCeO8XDGZB
+	 IjYBlQ7SIHmixVnaG5aogTFLX0X6s1q7yxl9IDXK0eFHamKYKOnpJzyBFID3ULIp/Vu75
+	 x5R9HwkHruEcJC38PZYV8Ie54HzQXvWjaRE55tHnl9tGI7gnttlJ6VbZtz9kNI8hhrg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUpEwavj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D0D606A68C;
+	Tue,  1 Dec 2026 07:00:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUpEwavj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796108429;
+	b=avRCHhrKegqFTkF9ppu59QbfbNzPQCkZHLm86fo2Qmgzuh+acIEmhw6h1UCRFqM718Pz
+	 iw3Wmtqx1Uo3uiMPLrJXkno4ed7V6wLID7KWJufFYen7V1fPruk/x4gCAVlnNh+6M3wxF
+	 h17Kns1Y2noQLOcwshQ9TkgHG5PRC9xMOE8ODaQ0hE8xE/1/NehwZQJ49JSk2dCXDo4Ev
+	 ngcopf5FlUWk1JGDP4r4UnYkhXoZzUJ4kZv7zVGJnanZtHs1KRlC1wyBUJaVD2PYfmyGn
+	 z7S7zW7Caa/dgo9brlFnvdu2yT1iG1XTW72U3IDmoZBuDp6wnDnkan2oMcIoUlqswxg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796108429;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ArazswV+VHdeM/NQtkHG9leZFPeYUJN2lZDgzSqZYYE=;
+	b=irPKOL2jLwUpBZBpM3f7uzF2iOXhly/JacQ5JrYk8uIoVKfEmgiEM93un1TZ5y1nKx43
+	 WmgZ0fj6CMQIXSQlHu+LhIlAt5hV74K9FbwsLjPq/fiDIqTaNnK27IeWIA0nMRrSl08am
+	 VeDxazwR/KSiJa/9F9+kn1td26oXRuN0wd68zqyOQklknu2hyICP5pvMsZyrNv68aCNxt
+	 ZPIxbS48JTSjxF87l6I8cFtHdg2ImL9ELiVlI0GQZLmRfKLoUcriirYQwHJGrJomYMteb
+	 aPvU+uo2wzDMGtQLhXnWWTCjVnV3vcrp3KbmAT92xnnTSyeNENEltHMAA5uwVYYRjXQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B522C606A329;
-	Tue,  1 Dec 2026 06:58:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B522C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=hDeiVxv1
-Received: from L30177.local (unknown [IPv6:2a01:e0a:ac2:22b0:cc6:2dfb:42cd:8026])
-	(Authenticated sender: vjardin@free.fr)
-	by smtp5-g21.free.fr (Postfix) with ESMTPSA id 74EBA5FFBA;
-	Tue,  1 Dec 2026 07:58:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1796108318;
-	bh=5GwoTCJnxV/KF/JmzXaP0F7aFwvCJMcJDp24ZD5pURU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=hDeiVxv13HMpUG/7WNlkGuDNQ8TpFmeqNkdoQdHweyqOnY5X0erVkwT5e5Vf0SGq1
-	 rugKm2ElQL+ZOt/oVzof67xQbiH8h0mqKrsJ3lQXvm8Url8UtIP7mIAagOxOSPRG+3
-	 HYYlM2kCv0W2w9N5wCwWmUykLescLqbBAOWSv7T61a6MzgeutX00hFheftoqokzSih
-	 pdoUiOs9YIHoK+fiCg0zZrLivHTU9S3SE00D+6y/OWIZ03mXHW39UQIdzjUAH90SOC
-	 D+myxyCTrZsPLI8JaP9E+AzER3BeqjY2pVNoCtREHURBm8UfkulDTwleAWvOgrl/ez
-	 erdcIw1PYDQKA==
-Date: Tue, 1 Dec 2026 07:58:16 +0100
-From: Vincent Jardin <vjardin@free.fr>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Dong Aisheng <aisheng.dong@nxp.com>, Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>, Jacky Bai <ping.bai@nxp.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	NXP S32 Linux Team <s32@nxp.com>, Linus Walleij <linusw@kernel.org>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	Shawn Guo <shawnguo@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>, linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
-	imx@lists.linux.dev, Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Ioana Ciornei <ioana.ciornei@nxp.com>
-Subject: Re: [PATCH v8 1/6] dt-bindings: pinctrl: add the NXP LX2160A RCW pad
- mux
-Message-ID: <aw5wCHLjc9fFKQjq@L30177.local>
-References: <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-0-d01bc837593e@free.fr>
- <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-1-d01bc837593e@free.fr>
+	by smtp.kernel.org (Postfix) with ESMTPS id 5575D1F00897;
+	Tue,  1 Dec 2026 07:00:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796108429;
+	bh=ArazswV+VHdeM/NQtkHG9leZFPeYUJN2lZDgzSqZYYE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=GUpEwavjsqJLzX4vWVQXGdrHSGxrwyLEUB/cyxj2F/QWlHB6ujFTP/t1YlAmllJEz
+	 Rrasb5cXAzDOVdyJA/x/AiZtjTqRiKpglosR2g+4BwxOz7ujyM0/VCfrK6CPYzaMUu
+	 bxrXDEMe7/emB1w5H3GOJQE2QW2f8NDRKxFX9ArgAvbdTEjKt+Y+wUNFd17HO3FItF
+	 7TmwVGbj3+x+OxfcDtIhMNZukOv/hPMevO7UHVVcSWCtkEadGbu+WPcv9pg4SO3rRN
+	 1Y0j33qiGjdq3ceTvxn3KtaRpPjO0sNRcejTPl/avqi91OAS6bQQeSksxFUTQTDVa+
+	 Fg3qFK1VAPldQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D865F4EC21;
+	Tue,  1 Dec 2026 07:00:27 +0000 (UTC)
+From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
+Date: Tue, 01 Dec 2026 02:00:26 -0500
+Subject: [PATCH net-next v2 2/3] dt-bindings: net: Add Siflower SF19A2890
+ GMAC
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,20 +83,215 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-1-d01bc837593e@free.fr>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-sf19a2890-gmac-v2-2-8d2c513db496@telaak.dev>
+References: <20261201-sf19a2890-gmac-v2-0-8d2c513db496@telaak.dev>
+In-Reply-To: <20261201-sf19a2890-gmac-v2-0-8d2c513db496@telaak.dev>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Richard Cochran <richardcochran@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Jose Abreu <joabreu@synopsys.com>, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Chuanhong Guo <gch981213@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, linux-mips@vger.kernel.org, 
+ netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796108426; l=5552;
+ i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
+ bh=Y4tDZmeP9+kIiKEtr2ki+fGAL4Vjg0LyLZt/UFjolQg=;
+ b=LqggZ8BbzwL4zfBON3AdTF5rJYTlImwnzHpo0wivZnhQZYfVpF6OFZxlH463LpyibPKH+LYh5
+ Ay48v165+qvARwCj9q8S/gU9B5MJWQexqFYRYXpLZVW7jkeFbRLBnN4
+X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
+ pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
+X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
+ auth_id=1404
+X-Original-From: Joseph Telaak <joseph@telaak.dev>
+Reply-To: joseph@telaak.dev
+Content-Transfer-Encoding: 7bit
 
-Hi Rob, Krzysztof, Conor,
+From: Joseph Telaak <joseph@telaak.dev>
 
-> Once the review is complete, can I merge all patches except the DTSI
-> patch through the pin control tree, i.e. does it have the right ACKs?
+The Siflower SF19A2890 has a DesignWare GMAC 3.73a whose interface
+type and RGMII clock delays are set in a configuration block of its
+own, next to its clock and reset manager. It takes a fourth clock, the
+RGMII transmit reference.
 
-A gentle ping on this binding: I understand that Linus Walleij is
-ready to take 1/6 to 4/6 into the pinctrl tree once
-1/6 has a DT review/ack from one of you, please ?
+The delay lines are calibrated per unit at the factory, and the result
+is stored in flash in the lines' own steps, so the delays come from an
+nvmem cell, rgmii-delay. The delay of the TX line at its lowest setting
+is not known, so rx-internal-delay-ps and tx-internal-delay-ps are not
+accepted: a value in picoseconds could not be honored.
 
-  https://lore.kernel.org/all/CAD++jLnRWZrLfyBGGOikx_eeYXirahuB7E7yuDhB6KoSAQoA5w@mail.gmail.com/
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+---
+ .../bindings/net/siflower,sf19a2890-gmac.yaml      | 119 +++++++++++++++++++++
+ .../devicetree/bindings/net/snps,dwmac.yaml        |   1 +
+ MAINTAINERS                                        |   6 ++
+ 3 files changed, 126 insertions(+)
 
-Thank you,
-  Vincent
+diff --git a/Documentation/devicetree/bindings/net/siflower,sf19a2890-gmac.yaml b/Documentation/devicetree/bindings/net/siflower,sf19a2890-gmac.yaml
+new file mode 100644
+index 000000000000..f42276c25d2c
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/siflower,sf19a2890-gmac.yaml
+@@ -0,0 +1,119 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/siflower,sf19a2890-gmac.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Siflower SF19A2890 GMAC
++
++maintainers:
++  - Joseph Telaak <joseph@telaak.dev>
++
++description:
++  The Siflower SF19A2890 has a Synopsys DesignWare GMAC 3.73a. Its
++  interface type and RGMII clock delays are set in a configuration block
++  of its own. The delay lines are calibrated per unit at the factory, and
++  the MAC adds the delays only where that calibration is given.
++
++select:
++  properties:
++    compatible:
++      contains:
++        const: siflower,sf19a2890-gmac
++  required:
++    - compatible
++
++properties:
++  compatible:
++    items:
++      - const: siflower,sf19a2890-gmac
++      - const: snps,dwmac
++
++  reg:
++    items:
++      - description: MAC registers
++      - description: Interface configuration registers
++
++  interrupts:
++    maxItems: 3
++
++  interrupt-names:
++    items:
++      - const: macirq
++      - const: eth_wake_irq
++      - const: eth_lpi
++
++  clocks:
++    items:
++      - description: GMAC main clock
++      - description: Peripheral registers interface clock
++      - description: PTP reference clock
++      - description: RGMII transmit reference clock
++
++  clock-names:
++    items:
++      - const: stmmaceth
++      - const: pclk
++      - const: ptp_ref
++      - const: byp_ref
++
++  nvmem-cells:
++    minItems: 1
++    maxItems: 2
++
++  nvmem-cell-names:
++    minItems: 1
++    items:
++      - const: mac-address
++      - const: rgmii-delay
++    description:
++      rgmii-delay is the factory calibration of the RGMII clock delay
++      lines, four ASCII hexadecimal digits giving the TX setting and then
++      the RX setting, in the lines' own steps.
++
++  # The delay of the TX delay line at its lowest setting is not known, so
++  # the delays cannot be given in picoseconds.
++  rx-internal-delay-ps: false
++  tx-internal-delay-ps: false
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - interrupt-names
++  - clocks
++  - clock-names
++  - resets
++  - reset-names
++
++allOf:
++  - $ref: snps,dwmac.yaml#
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++    #include <dt-bindings/interrupt-controller/mips-gic.h>
++
++    ethernet@10800000 {
++        compatible = "siflower,sf19a2890-gmac", "snps,dwmac";
++        reg = <0x10800000 0x200000>, <0x19e04440 0x10>;
++        interrupt-parent = <&gic>;
++        interrupts = <GIC_SHARED 32 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SHARED 34 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SHARED 33 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "macirq", "eth_wake_irq", "eth_lpi";
++        clocks = <&gmac_crm 0>, <&gmac_crm 1>, <&gmac_crm 3>, <&gmac_crm 2>;
++        clock-names = "stmmaceth", "pclk", "ptp_ref", "byp_ref";
++        resets = <&gmac_crm 0>;
++        reset-names = "stmmaceth";
++        phy-mode = "rgmii-id";
++        nvmem-cells = <&macaddr>, <&rgmii_delay>;
++        nvmem-cell-names = "mac-address", "rgmii-delay";
++
++        fixed-link {
++            speed = <1000>;
++            full-duplex;
++        };
++    };
+diff --git a/Documentation/devicetree/bindings/net/snps,dwmac.yaml b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
+index 69d88a9b1925..225aa597a012 100644
+--- a/Documentation/devicetree/bindings/net/snps,dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
+@@ -99,6 +99,7 @@ properties:
+         - rockchip,rk3588-gmac
+         - rockchip,rv1108-gmac
+         - rockchip,rv1126-gmac
++        - siflower,sf19a2890-gmac
+         - snps,dwmac
+         - snps,dwmac-3.40a
+         - snps,dwmac-3.50a
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 9336fa93ce38..c279b28bce86 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -25820,6 +25820,12 @@ N:	sifive
+ K:	fu[57]40
+ K:	[^@]sifive
+ 
++SIFLOWER SF19A2890 DWMAC GLUE LAYER
++M:	Joseph Telaak <joseph@telaak.dev>
++L:	netdev@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/net/siflower,sf19a2890-gmac.yaml
++
+ SILEAD TOUCHSCREEN DRIVER
+ M:	Hans de Goede <hansg@kernel.org>
+ L:	linux-input@vger.kernel.org
+
+-- 
+Git-155)
+
+
