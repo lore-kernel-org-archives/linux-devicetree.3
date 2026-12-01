@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130753;
-	b=SMFnMYw+HgWuvMcp0y9AUm5kgHNCbbC+GG9ovqr2qmITh9OZE/M+moj8qwVxLxUkOBGT
-	 nX7uC8O/YHU7u93qc7HCou6ij/quvgkm7+OOSCNBJjx/mz3qTgYIGUNdvY+WzWFvNqrY2
-	 WtQWLmht1O2EcWnWi/TTV8ysqfCL2ZDaZTWOMZEm8n4OjkOQuxq+1ckN3E5D44Fxi2UKW
-	 RNPNUVwGWPhcMoP4OcM6Au7qJGvxLY3Ewb0/MEF2uAonoN4HiCV1OKnZlfAbqvUCmdV2v
-	 nEFDVZjs27WPcUlEirFkXv1dR+JINAFH5/ZnF/w68tztl6zyBorRJUHzAcIRQYbRtXQ==
+	t=1796130756;
+	b=A8ZYDrXm6KJ6pvLA9yMvA0Vjoir85KAwLVMq2hWoyVRfKNyChmjI/H7bZMX58exB1doQ
+	 seyTE50OF0GIw5+7HIKcc789aBs2HmVU9EMi9z2ha30VQhxEWehrwWfWBUb0wejQn2gfS
+	 jMSLBwziX9mm7bsN21hRg/aw75oRlLvYeHKIJy9VaXjzAQuXMerql2pkPQcFHhmA9O7X+
+	 n5wsWQYFpyyySfoqHiGAm8WW1g0ZlvXHDIaiC5jTq2fw5LKlWduORlSYKvYLO/kMNw/jl
+	 qfpeBOkWzm8SPviSl9dHDDgtEK+ILuK+lv4MAZg4FXyK808MDLChIgBcgv1hbQS777Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130756;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type;
-	bh=dW9ep9+3U5mlV4D/pGNDApFLEa4SjR3vhb9uY1tzpzE=;
-	b=APiaDv9CpynRg+CTCxNO/g/VJOQPqzBuvltxYvj9PECtcqUFK6BmZIfZ6Ghl4KCYbVVW
-	 RLkoJ56kqbwqEL6kBNyj5sTAXD6dgbZEmMRw/60wsyguaQk1xATRzrpE2GYPVRl7NUslK
-	 sQXaZQ32ahrstVZ2S81PPYgdtjY0IHk2uS1TdzFuluA/yrsYmTs4Wx75SPIqvjWHiDqX1
-	 26vQNyhE1/5BySAJ1On71fgpwH3/6fvUga8sVRv7gkhlHWHxZBZaMv077YsQocMW+1y0C
-	 MNECKDLPgoev+GJb6KaCrP5RVnpgLmJTJA27zkPhaJ/AuyhTJJ6fB9JLT6UmQ9i768A==
+	bh=sWT+ZHlasuYhztbgdYPM1hUpk6365dvz+Uj+N27wPlY=;
+	b=byUOyqntYB/2/ROEpTck2+WwZsOlfJCTp2jb0zm+flNRK1iqRIK9M6mMvuR/gRC7BR3Y
+	 5ab1Z9EoEyMfF/Ua2E2NndCpaLsybEPcm0IfPsj5wanMgWuvX1qs6+q+T6CQloGHkHfum
+	 +Gi73CHsu3TABc8brjixrfLj42Zb7BBQmhu2ztrtKDxnD/oL9969YNMjGwEovhsNzaLm5
+	 lj0cCWQZWOMvVO1Zlj03BsBgVWHLDDGpGJH6Poz081MU/AUZHxTFLvWaBUjDUsWc4EYq7
+	 r+6xcp3y7Ab6jNe96K+qq8Z7WM5cyiESt3JDMd2jvMoECZ2uDslea8Oo0Nkv+9Wbd7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arduino.cc;
 	spf=pass smtp.mailfrom=arduino.cc;
-	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=jEW1V2aJ;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=VuqJah1x;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50446606A33C
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 13:12:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50446606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AF9606A330
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 13:12:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95AF9606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=jEW1V2aJ
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so121224675e9.3
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 05:12:33 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=VuqJah1x
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so8267604f8f.3
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 05:12:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=arduino.cc; s=google; t=1796130752; x=1796735552; darn=vger.kernel.org;
+        d=arduino.cc; s=google; t=1796130754; x=1796735554; darn=vger.kernel.org;
         h=content-type:mime-version:references:in-reply-to:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dW9ep9+3U5mlV4D/pGNDApFLEa4SjR3vhb9uY1tzpzE=;
-        b=jEW1V2aJkmdd65Rt1H21gmjCrNmt1YBpg+RbDGKLiqwGuiJWFCfYr8BtkDimfEzt6I
-         F5IDCGzz9MzKoiznT7Hh+IMVLYuG2OcxtiANa2AXxsntbY8oKijWcyYX5ng40wk/LLs9
-         oHr2WYNK2tAXEZPcV4nKT72jctM7HrECOw/Pw=
+        bh=sWT+ZHlasuYhztbgdYPM1hUpk6365dvz+Uj+N27wPlY=;
+        b=VuqJah1xvoH2hty0yFsVds9DCdsouxICTF12rc6puc/nYyn3xZh3ZsJTsZQx8nySeT
+         emOVS8+RWbAG//Kgo4OIsUeDJVFJ6jZS0VrG1BC7gImbsx6x8xZx353jtUcS0150mvPd
+         3+avCWpO+v7jvG+ry2R1iVIbMUp9RYP9f3WrY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796130752; x=1796735552;
+        d=1e100.net; s=20260707; t=1796130754; x=1796735554;
         h=content-type:mime-version:references:in-reply-to:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=dW9ep9+3U5mlV4D/pGNDApFLEa4SjR3vhb9uY1tzpzE=;
-        b=FJ4UaAfI4YxCOYVpuKSsE1YchHJfSV9beb2SDm5Y3SCZLKL6PhNcJnjtTC8iBvbLou
-         EZUGyceemgJo2aC+BDZSjGNjYnSulV1Pzb43+yXDZxH6nLkyptsCh7S0Rl1Lu1o4RMLy
-         HAwJTnlbF3vN8BE5RnzMXp0dy8yqXUAoR/muU1MyJfVARasjGillqzV0LW21NQvZ8aMx
-         5+Fa45jwZf12wv1PVVmkDZYtttnAjlGCnUQy077hH0vgtahxyvemJQJE5Hd/P9eeUVvL
-         E2WZc6diuEcQpi9ImzlwkjrdN0c46yWv7mUqQGMaIJN74KMPSm9fgzROPUL+uEgoebs5
-         WWSQ==
-X-Forwarded-Encrypted: i=1; AL+hErE/RzMRhTqxj9n+huWNrmcxNPkIdnBdPiHw58xRuJVsSLDmiH7xAjPK1N7U1YsvQ+ETvKyW4Y7oxQq1@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Fj0f8lASRQG4bWAXKlmo3A+CgeYO273ZDp8klMGf9mN0dKCXT
-	bmFsHdDmeSazlbMj3P/cvKocxvWYrobb5FOs2duGFP4m6NMwGEogtkW4dpUdQXD60m4yCw0rQ0H
-	aX7E9beEcKQbfSlwNwECob/RFQGM5Z0zSEzNaSLWlrE7FKUWP4qa07/m/
-X-Gm-Gg: AZFdTZfv5dG4nE9W6pQ23FTKXaKZ3TNhAHhlNNvZ45BHwS6pwmK27IyHlb0xb68E4J+
-	EJgQzhVHItdPxYOc88CRj0B1A03ZhiqVQ2hSqXvfwNd20LNf2nGKJu6bAgRjjptWwvj0OWx4KUv
-	PntYCQ9KqWvNiwEr8VovykoKHg66WXBLNR0L8/wI97i5jaVF+y7YYq1K24Okeyuw6/5KUIQqI1c
-	ZMJFiBSEh/eAAhdUkC2tpkjUuT3gVR+KL0k2Naq28bwcZkvJ2EUyGpYPg8nlc1CV2JiCnIiKng4
-	5xLBVeslusrlNRolp9g6NRX1N6ygZcV/Gls+0xwoxjn7fxqsnbw+UnC+eRjbw3h3fBy2rMb9wN+
-	8JRwN8Nu0KZe8hIMTicpwr9TDPlTjoDv/XqTalH4B6YdWmdAwSCKZeDN+usRuQGWrX3I4AL7Tua
-	elZo5wfhIlOZ64wTVK8TvkidZo2lSOYh6Nugor6S07D0BKlzPmvOt0zyyupmTHKzjkN3Br2JCj9
-	HPvXtvYss/iwRm5iRV8RNuuxU5NST4Q0uzOOyjeKFWCgGLBCklJ0GBhJtt/sqbbLXQ56rCL0N5/
-	jGkwi1/CgQPkqf+FGMHkYQVlHXf4BoNYHZ2tcyWoYsv7TtB+sVVi9NnXZrTRXw==
-X-Received: by 2002:a05:600c:a08e:b0:4bb:647d:dabe with SMTP id 5b1f17b1804b1-4bb887c3afamr783584545e9.3.1796130751671;
-        Tue, 01 Dec 2026 05:12:31 -0800 (PST)
+        bh=sWT+ZHlasuYhztbgdYPM1hUpk6365dvz+Uj+N27wPlY=;
+        b=vAs15SABtc/yH14Ax+J/lvKvHtWB606Px3P7jtdLgxscwbENZO13/kMgyfafXQKmvd
+         ywE6T1JQCFDPnyHco1y4wqylKVTNdW/U7JE6kSl7pZ+ITEqPiN1sSAhp1fRioZDl7YDS
+         EiizNqsmzi7Yg+S698Y3jyvxtVJISEHNnrpZwXP/x6Z8bxgSb2rwU9BvTdIh3DpY2O+r
+         ftWHYjJctTK5E3qJQlew/8nlHxGJrAT709Z9by3kL2WlQ0psKZV8sMuyxIYgYRQ3zOa0
+         gqfs2I5AP39xqu6w4oyLGK7aTNqd+p1ouTlPIN7fosP/Z2r8RIWxg68RVmMnnZmYdt4X
+         GWdw==
+X-Forwarded-Encrypted: i=1; AL+hErG/UGQAxsGWtYylJPmV5sumV5L7QhrYk0MtlytJnrIOdZDzTqmmuFAppTltYETMClDHr7kUT9uUa065@vger.kernel.org
+X-Gm-Message-State: APuU4Z8HvlRG0s8FpECZVS/Agh6scgJr/+nMmSPsywzxWNkQ8NCpfp+S
+	y8gNxgF3Afgkd+xtY662s3T5twhaW4CFtE4IzPe+DPdqrZ69l606Tws36B2lmsb6nutpph0pfs4
+	/imBkH9L0jK7Dk96CJAWLXuHjdS4x+OT7y9psZUaaRipyMyELJGCtmIbk
+X-Gm-Gg: AZFdTZf5d7S+IQE93zDSzMKKMg7UnUt2ttWmlTOG88gfcq6k68bRdTTGQ724S50rT+w
+	uRHC5P4ncvrni/2g3MIB4auq6HIngJjRkFDv7+c27gh/NEYhXIlnZsZzifIKIaRbykhXGZKi+zV
+	BPWCVyl0U26ah4zv2MYVanpstaMllepl+DbGm+6pBGw9iENq6UO4XpFhbW4OiN0xUibsAV34c6W
+	H0jF9QeKIW24AhbytorhlxcWQKzCBLtaFzXDIWCUbcTEW/jaDzYu7bHTbZiNW2/jupgXhMIlGWK
+	1uYfSkgpomeUinsglFx8722HxzAFbcX9EnJj2HEkD2XUyEHcBxFP5zHQ5NY1ke1rkUfTqX6hOBs
+	MKBHFxnsapzJBVEcCEVwzFeF7EVHhMG0CUgWdCjFdBF7EBkGGUu3ijru94/Frg7mGninJHGpJEl
+	8bE+w5tUqtkR9ByCY+jmaepuUHP8jSAt3/EOP7Lhy/BFZxHbwiKCyWDJkQd95hPuBuo+Zoh7ZnW
+	Xkcs9MQdjng/nlAQyLEssTYQ8yp0gNXh5IdZqg+bGrrhEPWjOxl/8B9VUkU4Ts+wXkQ6rEGvt7S
+	F7Zg/AnI95yk6hwiSrURcVCuWnb0ajj4oR9VuTN4U3Hl2ywA5G1srNCL1QnWSg==
+X-Received: by 2002:a5d:64cc:0:b0:4b6:28a0:2b2c with SMTP id ffacd0b85a97d-4b628a02b39mr48960651f8f.21.1796130753945;
+        Tue, 01 Dec 2026 05:12:33 -0800 (PST)
 Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm77939587f8f.59.2026.12.01.05.12.30
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm77939587f8f.59.2026.12.01.05.12.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:12:31 -0800 (PST)
+        Tue, 01 Dec 2026 05:12:33 -0800 (PST)
 From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Dmitry Baryshkov <lumag@kernel.org>,
@@ -87,20 +87,17 @@ To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Maxime Ripard <mripard@kernel.org>,
 	Thomas Zimmermann <tzimmermann@suse.de>,
 	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Xin Ji <xji@analogixsemi.com>
+	Simona Vetter <simona@ffwll.ch>
 Cc: linux-sound@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
+	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
 	Riccardo Mereu <r.mereu@arduino.cc>
-Subject: [PATCH 4/6] dt-bindings: display: bridge: analogix,anx7625: add #sound-dai-cells
-Date: Tue,  1 Dec 2026 14:12:07 +0100
-Message-ID: <20261201131212.161224-5-r.mereu.kernel@arduino.cc>
+Subject: [PATCH 5/6] drm/bridge: anx7625: accept 32-bit I2S sample width
+Date: Tue,  1 Dec 2026 14:12:08 +0100
+Message-ID: <20261201131212.161224-6-r.mereu.kernel@arduino.cc>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
 References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
@@ -115,45 +112,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="US-ASCII"
 
-From: Riccardo Mereu <r.mereu@arduino.cc>
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-The ANX7625 driver registers an hdmi-codec device when
-analogix,audio-enable is set, so boards wire the bridge into a sound
-card as a DAI provider. The binding does not allow #sound-dai-cells,
-and with additionalProperties: false any DT doing this fails
-dtbs_check.
+Some I2S hosts, like the Qualcomm Q6 DSP on QRB2210, run the link with
+32-bit slots. The ANX7625 handles this: it takes up to 24 valid bits
+from each slot. Right now hw_params turns down a 32-bit width with
+-EINVAL, so these hosts get no audio at all.
 
-Allow #sound-dai-cells with a value of 1. The cell selects the
-hdmi-codec DAI; 0 is the I2S input, the only one the driver exposes
-today. This matches other hdmi-codec bridges such as lontium,lt9611.
+Treat a 32-bit width like 24 bits and program AUDIO_W_LEN_24_24MAX, the
+widest word length the chip has.
 
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
 ---
- .../devicetree/bindings/display/bridge/analogix,anx7625.yaml  | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpu/drm/bridge/analogix/anx7625.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml b/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml
-index 6ad466952c02..e9eff7b43806 100644
---- a/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml
-+++ b/Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml
-@@ -21,6 +21,9 @@ properties:
-   reg:
-     maxItems: 1
- 
-+  "#sound-dai-cells":
-+    const: 1
-+
-   interrupts:
-     description: used for interrupt pin B8.
-     maxItems: 1
-@@ -226,6 +229,7 @@ examples:
-             vdd10-supply = <&pp1000_mipibrdg>;
-             vdd18-supply = <&pp1800_mipibrdg>;
-             vdd33-supply = <&pp3300_mipibrdg>;
-+            #sound-dai-cells = <1>;
-             analogix,audio-enable;
-             analogix,lane0-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
-             analogix,lane1-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
+diff --git a/drivers/gpu/drm/bridge/analogix/anx7625.c b/drivers/gpu/drm/bridge/analogix/anx7625.c
+index c3af88e14f8b..cc76000c0888 100644
+--- a/drivers/gpu/drm/bridge/analogix/anx7625.c
++++ b/drivers/gpu/drm/bridge/analogix/anx7625.c
+@@ -2044,6 +2044,7 @@ static int anx7625_audio_hw_params(struct device *dev, void *data,
+ 		wl = AUDIO_W_LEN_20_20MAX;
+ 		break;
+ 	case 24:
++	case 32:
+ 		wl = AUDIO_W_LEN_24_24MAX;
+ 		break;
+ 	default:
 -- 
 2.56.1
 
