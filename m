@@ -1,105 +1,106 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796158934;
-	b=PYEoif0nh2LYq8jICgldd0HTu/HMyTHQpSV0Q9y7FibXU2TAuIKaLcwN79s83UsomV/S
-	 KqN6vHPiMM9Tktrsfbvq9/9VHL71+2hDX7I6Iq+R5ZswmHt01DZv9FrtxL9w6676oLuD4
-	 /YmcIDKTM2tgBohKLl2bemiAvbPEwYdk6YlWYg8xOaXdVxnUv7hPgEgnaoydCnb7rdOjW
-	 uiP+0SvaKtIR6qIbeTKn6TskggcNED6hgRT6/zyJ5JPtaR8PQKR3xlv0MgsuPTEwNgalu
-	 iy0I2kkgW3y9iSdTggqNrxQgZYqBBcL9jty7DxAjabKQXr1DX+FQWUdDmtm5kS7coYA==
+	b=c7BRu1zygT1rZXv9kOuRJUDRk5ZztHeXOcw6I1WQArklQ8ygwsZTUvQ7QTpMywsYNlwx
+	 WR/GM3TJItUhRv3cC25kg4nlunQsG63MAKAHDj5cZi4KRgzXdxzbPGyEu6uzM0zZPgQPx
+	 rPh9WeeCcOZiP/oAfF2UPT/rAsSIRTvUePfpPSpkeuVWGnv9r+5UzAuUKBrn3vujyPk3g
+	 WWYm6lxre9naFyeI6goFiXJY9tKbybCzuFcXlWU+o5XXyqqYnEa26y7hGuMhVKQYAppVP
+	 9rsK/43FHYcnlQkVpVMvEBMIcQQD/bsGzddji5FVCubaFjqQiAfkF/VKdME8TWfY7nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796158934;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=Gq+LmpbEkXd7EjB7JO6lReFqHZyN/gZitEV4Zm//CY0=;
-	b=JkGuadiZD15UpBupus+BXM24MUV+n6OuCaXYkQD35Id+ubfUW36Gbbz7wzpJbZrqKHdA
-	 AzLxyEQ2wyZzjf3ZKv1P39faMzVjdxx1WqpjW1yTarDeduZKpLesKWbWT7C1Cb0VjG7Lk
-	 slgZLsP9patTWzsSFQxJxaaZRokVFiua8xbMXeRcXVtRaiLKrl+tXfUkD9I3+mdQCfxv6
-	 RDUXTkmBdA+HYjF73d93Pw+GYyPCwSC1ZKARHt9jglFezueeLho6ENy6Y13wRnwjtJ0Az
-	 5nrG66NWb3XsLQxOx2WWZxG8JxnWfCoHsh0VTw3Da/oqrM38kmg6Dgp20wr7HKmeKaQ==
+	bh=Me3B8aBM4M1BI3zHV8QYdRgMEMJBdKCumVBs5B9zVVE=;
+	b=j7Hl6HKSHOn8c11yux7S0C17FlvnOljRy8R0Gg38TRoHFVvUEY5hV6OOgbWXvLG66hj6
+	 99gutsHTAW0mAeXHunx74PX6BYU9YP+2vCLiBUXlh6kHQPzU6pofToZ1t35w3BjZv6upI
+	 eI4e94QMJkDJusKISNd1AhI0OVRwgg5b3GhWh9Gq8qdvmCuByRU4hqpilPA6EAcNfGCUG
+	 l9MNOvTlHMB859heC6q1uWw5icltCLWL0OWk4fimorHIjJ3MbvwQgnGF3VSPdfyxsBiIP
+	 P/9A16lllGXUIwJSt4hljNwtL0fqE/IAu2eSKDnEGvvkQe8POjjqDIa9GcUiDNkjOzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GqGF9E3y;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aFYznTEG;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Lqe504u7;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fylXJeOK;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB222606A320
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 21:02:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB222606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E492606A33A
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 21:02:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E492606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GqGF9E3y;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aFYznTEG
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1JfYP3079661
-	for <devicetree@vger.kernel.org>; Tue, 1 Dec 2026 21:02:11 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Lqe504u7;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fylXJeOK
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1Jd2gf2728130
+	for <devicetree@vger.kernel.org>; Tue, 1 Dec 2026 21:02:13 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=Gq+LmpbEkXd7EjB7JO6lReFqHZyN/gZitEV
-	4Zm//CY0=; b=GqGF9E3y4YR4q1IlxpjRlfdk+VRZFUnIC9kZMjQ7fWF7r28HELS
-	V4zVoeJGPdUAFqiGEXF/vf/ee98gMGFCLg1Y0VhU2fuNJz0eNo8MOO2/ny0MJXK8
-	vqfbqDsygR3FNmvS1qIOGO97dN40VgspngIM1nXt2i9aO6pPIa4Dz6sis06S6J79
-	QC0pszXkQevhRMsbHtRF4QYNkc3vCb0BjYTCMl2uztUZMd1MSjXH/uKzCRVNTF6A
-	MpK6qsDupBCoPhiCNPotFAZBKkAZeSFFMp9EfCrqcQlm3dGruC97g2Cy/rYsipAZ
-	21q92KRtXZL5ntBGmEGfRUGuiU08NSeN7PA==
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=Me3B8aBM4M1
+	BI3zHV8QYdRgMEMJBdKCumVBs5B9zVVE=; b=Lqe504u7mwxh4OUZAPFOjZOgGWN
+	TYuCt+Uv6Y2yfoGFtmKR0AXnCGMuYJvhAK/kEEp2yz1YaTGy7PJVZS8R9DlMMgzM
+	2PGpri30HESYN8U/0eLZ9tRwmN03F+OTRN9osq7B31EJ7fIyS/sh1D8DrS7ZKBXz
+	06QOZ2CF6ZV9voHlI2L2RzShptRJSN6oJ1mcilvaaBOvd5N4oU45+dTn+vfLn4cx
+	qAo7jxRqh3OpHfwBColcAMShqg794QgT6IaK6jymokJm521QTH8BAmXKnSOvw1DW
+	0f6FpYjn/pVKeCQFJIh+LY+CMhE6cX03Y2vN+ZyT4zlbb0barXDrlPEXEpA==
 Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m8884p-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k088e2-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 21:02:11 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-341eff9e381so17866677eec.1
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 13:02:11 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 21:02:12 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386a65fca25so11817665eec.0
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 13:02:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796158930; x=1796763730; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Gq+LmpbEkXd7EjB7JO6lReFqHZyN/gZitEV4Zm//CY0=;
-        b=aFYznTEGQG3F8bku+Z113qkR5fxdOgbwegLpekuaXiwwt7bVu0TzAmWlrIH57jrAeW
-         mG9NbPgjg1mmpavX7iluE5ScQLQ5EcVPZxJ02I6iJnIlqweFNugsU2z7EfMd56Y4UaF+
-         ZwAm1amk+Fih+CM6ikji1vzolwdbVHu0farzNHfBVCiyQabR4k5ywtIAsezzlnCo8fSM
-         /dfQYPU8mhiFBXFBrIqdwCVQ/7Yc/5/ZU4rlHa0DgN6fowdiYZi4wTb35cCKV6Thc0QW
-         ItUKNIjq6ATIornoJ+SZcOGYeszn4vs2UBfVXhPkApl+MYFY1lHuqsBIkJaDemM4E6LT
-         VVGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796158930; x=1796763730;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1796158932; x=1796763732; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Gq+LmpbEkXd7EjB7JO6lReFqHZyN/gZitEV4Zm//CY0=;
-        b=25QQcQP/YCk7fCi3RIc86wSDsdApogKk+2s6phS39WIEUBXnjyMzcJh3aGVR4M9pGq
-         LkWWywIcUZqfgPDQ888Cxez7RjYpuy3y6L0z7/ryY6VZHYvr7zinly3+w1Yz6svfIWiE
-         ZiRzHg2Di0BK6YIzz8XohBjuvdkiRGJgHc/Tt4In9yoWFhTUaYbBOzEhdG78r3aegguE
-         48132qVmm5i09o9+WgIvkpJanDplfCuOagTTNVAxi57m0YYLNGjCIJdoh3nwrBgz/SFI
-         0EPLLd+Gzw58EOslrk/0ANAWa/2nwLgDxYaoi+ZZNHsuSWH8/fCEmLmwBbJ2I7p4Xv1i
-         t4kw==
-X-Forwarded-Encrypted: i=1; AL+hErHeysCpeYZRJWWM6HD6YVGKvdF/ChFuz2wG952m4s2yxgVvK7vx72OTpmezlQY6S2Z1hVP3knM+UCWE@vger.kernel.org
-X-Gm-Message-State: APuU4Z/azmCFfudAz2Rs4bkw4hne9GzZnbeu1V56b8WyBydsr9TfvimU
-	ZtJJp9EzAFCP/C/WmTDqhF9ITa4K79YiBS1Z+nSs2VF4k4JB9KAffF9evrUbFdF8+1goes260DM
-	2ZI1dIdsTE6dcbPHz+rvcMHar2GJDIK7GIlVV8WPYpdP8rWL2KobuQgePxKAdIj+c
-X-Gm-Gg: AZFdTZcnQ21/B/JLm6UO3KffUNSQv4/iMkJ3qecbGTys4crI1uVZBT6Y7LiaBwWGsVF
-	BwKnBa4J9xAYLGAop3P9rBrZnsTpyZ0HjCaXgA/SEkvZpaKdP/y9kXf2vfzHQyWzdRgRcghm6xn
-	s+uPS3oR1gWesucZgI0JA+l//tpBA3sQRNyLthEFA+3aYEIYacM6Pm4FwFNSO464gvxuldmy9hw
-	wEKAPLpv41UYLBTZszezX3RyDjf98cOrvMB+220x/qgPavlZ0NIDjZTqe0uN4qnH3JQJw7fBDP1
-	QP2VoanWtNtcmgetS0+co721yo4CFGLZDIlbVgPbhf2aaGUpBDTgS+P1l6E+d7e0+Mm99zZkly0
-	ALWPXyhY0zcnS7dFBzve7y3Jbh3qaLB7lry8U4TL2mThfonlpOKo5gahB97Con4qB3/+iyBAgY4
-	WgesRS6vP9taHseyQXk87bSHwKF5nB
-X-Received: by 2002:a05:7301:2419:b0:367:185e:867a with SMTP id 5a478bee46e88-38571027a5dmr40752909eec.38.1796158930139;
+        bh=Me3B8aBM4M1BI3zHV8QYdRgMEMJBdKCumVBs5B9zVVE=;
+        b=fylXJeOKRexr75vdOCWfaCv1Dw5ILoJk3l0wu3+9sVNk7PwroEuR+owpJywCpAVjAN
+         0iNtjyjj/8ZJsLGkhnUhkKSKydIgkamHApKTPEIDAdYcAhPHaIzpqVayVX59VvTjGnR0
+         xOjf1Ygqda7vIzA5a3qSGeN+D7ODaZTC6vtn+7MAczjO3daMnd7fjGwYLvE9klfUHsMc
+         KzYVB/73mV1dnkbePi5gG+LtiXrfAipkyuHD9ZEuIZmmj9K+jx/lCN4RRkdDOUEvN1xO
+         L/53pfQ6o3BO1ufjVrYzA8sHy3K/8HT/KSwbYbkcUW4fhw+DdtlzmDMOOxjdDbKgE4av
+         1+/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796158932; x=1796763732;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Me3B8aBM4M1BI3zHV8QYdRgMEMJBdKCumVBs5B9zVVE=;
+        b=oTBFOIrgziwTV+/JPZxa1dhlGAsDRZDGxELSoTCnYe5jUSF3oOvD/NFr13ybfIGaWB
+         ciFOcyG6mx/ClQEau2ZwbKffYQZbKpCN9P/6lko5bEIsBJ3tzHx3OGoBwbB4ROHDCknO
+         RwsP3yocDaO3aPIX7Va5NbF+v2hhp0fiQpF9SYqtEB3eAWSxiGb0r/qU5gKeEfWz82o8
+         MM4q4MY8ALDr+rZ7JvwxXSQaUSqPkcn+j0jN2H1QIpGSUWyKzpuRr1sZuCqC5RBjsnNw
+         PYsNuQ6DlYwkqxJZ5dIix4A3zOGM1Xxh1s0iVA6HhicJcRyDDAHf6kvFryxp/mIyV+IV
+         1alg==
+X-Forwarded-Encrypted: i=1; AL+hErF1955okK+DUswfNys6FOfjIBIKiH4JzNQgGwn0812k2h+4aA+5p28Blim6m8kYthteeeVmPSPBkZLU@vger.kernel.org
+X-Gm-Message-State: APuU4Z/17VH4Tf6Hwj5qfaAM413Q/RKtJqee4JiquBQ9uFVVRLKERhTA
+	lHAK9pr2p0F1U2N5BIZIgIimRGE8peeibNysyiN9j3uIHatutmwS81+HUDJwEdmaNpa4kvZ8bvM
+	slCDFddrqEmjB/NtPGfuGNZapSxtOo69YinWe6JfRX5GEk0/pt1rjSQ23UQ3kgx41
+X-Gm-Gg: AZFdTZeYaI+n9a8XcHyAzA5EBc7RiXzWqRBTbTPLsAJ0jH2ufdUU77ute0BHFSP0SeC
+	863rKE+WuBslFi4hL43ani0ByyyGFcMsYrO/+16eOe8I1PPn9n+0ICeei1vklcfSmNqBktIiU60
+	WPh1KSkZDLueeLPTlsvcU50/zsLF8aF6p39kBPKvqRVzkFSKDK3J9MomNkye786yzhcpCP54yV9
+	XNEZxE2ukJP/lafEcb7GPxrlwkIIWUe2ILwAdzPvfzfw9hJ4AUqRo5WlmMQvY61u1CL5fmEwBaH
+	ONHEGjmgCE015vgOhlU3gNfjempJnXqtOQzQ9B6wdh8Pr4SIbXgbNf5f4SdTWivuPc1Glp8K1Wo
+	otrjdTnU8/xbe+ZmpFWzSHl1CT2iEXwgTUFU1uP1Snak4x17oxOywmLzjVPDhLDRQtmTNgn1GoI
+	jWTjES6KqV9tkkYtC0g7/VaWQsJF+x
+X-Received: by 2002:a05:7300:d509:b0:385:ac93:91f4 with SMTP id 5a478bee46e88-385ac939fc3mr47743777eec.26.1796158931360;
+        Tue, 01 Dec 2026 13:02:11 -0800 (PST)
+X-Received: by 2002:a05:7300:d509:b0:385:ac93:91f4 with SMTP id 5a478bee46e88-385ac939fc3mr47743722eec.26.1796158930541;
         Tue, 01 Dec 2026 13:02:10 -0800 (PST)
-X-Received: by 2002:a05:7301:2419:b0:367:185e:867a with SMTP id 5a478bee46e88-38571027a5dmr40752872eec.38.1796158929252;
-        Tue, 01 Dec 2026 13:02:09 -0800 (PST)
 Received: from hu-aarunnan-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm140911461eec.11.2026.12.01.13.02.08
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm140911461eec.11.2026.12.01.13.02.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 13:02:08 -0800 (PST)
+        Tue, 01 Dec 2026 13:02:10 -0800 (PST)
 From: Anusha Arun Nandi <anusha.nandi@oss.qualcomm.com>
 To: Bryan O'Donoghue <bod@kernel.org>
 Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
@@ -109,10 +110,12 @@ Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
         jigarkumar.zala@oss.qualcomm.com, linux-phy@lists.infradead.org,
         linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-Subject: [PATCH v4 0/5] phy: qcom-mipi-csi2: Add D-PHY support for sa8775p, qcs8300 and sc7280
-Date: Tue,  1 Dec 2026 13:02:02 -0800
-Message-Id: <20261201210207.1049452-1-anusha.nandi@oss.qualcomm.com>
+Subject: [PATCH v4 1/5] dt-bindings: phy: qcom: Add common qcom,csi2-phy
+Date: Tue,  1 Dec 2026 13:02:03 -0800
+Message-Id: <20261201210207.1049452-2-anusha.nandi@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201210207.1049452-1-anusha.nandi@oss.qualcomm.com>
+References: <20261201210207.1049452-1-anusha.nandi@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -123,127 +126,270 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA4MyBTYWx0ZWRfXx3tAzP3sUUwx
- Wjo/t6KOJcokvAj6EBi36cGR8pwEo1/11eibBukZSNBAXLw4Bovk87iVfbz3YN1sLPR9jj2DaNu
- R2iM9Eg896uRklSlHgSSZeKSn90OEC8=
-X-Authority-Analysis: v=2.4 cv=P6CvFSAu c=1 sm=1 tr=0 ts=6b0f35d3 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA4MyBTYWx0ZWRfX9Gb6vhAupJoD
+ YFTeiPux29C/eD8MpTFB/ZY/96uIDUjWLw1i4GBwNxq3xtGfWW8TdpFE4JYF5v0kIfCQzMZ9onG
+ Zecra1RDeaspYR3JmPt/nflv5+yFspk9C/NwhXNu1VaJlvXQLUIkK5Y7mgELlpzT2zoGKSV66h5
+ 1FuQADgCM6PCr7hRt6HHQTTaZGWlZqMfkXjzwQmQ2GwPCVtUa+ztsWQi61AV/Cx1WuqEkJUqsgN
+ ztz0uhpoR2swi2dR64LC7ZOydMdT6DwvoE+U5SHjrGrBTQlZQPPMJnhoaL+2R72yqcYZYUvcr/O
+ gKyqankGMj84hs7okfnoqGjc/FykLpGCMk02/kN5MsjmM73PgjRpP/eD7G7hsB8Mz3wOpog3d9P
+ gBOjcpPeGny0vqYYPdiwY6uwdwGS5sMEEdst/wacCi/vIXGzl+FIxkl3oXeNEPwN13XL5E5t0Kp
+ mPvwa8b7rgJ7y28rz5g==
+X-Proofpoint-GUID: dtmBn3qrWN-v7NmPlYIOaIeyUs2w_KYQ
+X-Proofpoint-ORIG-GUID: dtmBn3qrWN-v7NmPlYIOaIeyUs2w_KYQ
+X-Authority-Analysis: v=2.4 cv=I+Tw19gg c=1 sm=1 tr=0 ts=6b0f35d5 cx=c_pps
  a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=1CCf0RsV3WIdBB_ArQoA:9 a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-ORIG-GUID: Eu2tTfCwGdLPU-5B0czUKvwfa_3npSIS
-X-Proofpoint-GUID: Eu2tTfCwGdLPU-5B0czUKvwfa_3npSIS
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA4MyBTYWx0ZWRfXxiye5CTWzV6C
- RJtzgcyui8Kcp3AmnKwtihowbZ4cBFvZY021lcHnz1mWcVhisRek+YlC8vXS0ENtS1T1+KoMJIO
- a2ELJXS9SD3fXYlZaB4xy+9nFNqpqUEsZfe70Ya27L5CwiP8eWKmP5oMVgAF70YfU8brb5jAiBF
- pVgDq98lg0o64JthxcenvoP0ykbpM+H/YaA8uoyxuF2Zod4CsOw0f3xdQ7XTedeA80eFAwTlDo+
- cRm68GiJlGSd+QFuE8Lc8QPkWsyic2xLejJCNiwN5udoFVUPAqlMUzaJ/IRaRJNJ1oCe+bA6YQC
- S0ag8oHCbzYQ0jjnGnvNFWdNta1w+AJFGsdLsGVkrvIiggwUBAqirmsVlz6LypQ7L/e7I5mU/u8
- e+lUvPTXb+t26G3QrNzPvCluTc6YaYffmgRqMH2qZ3uJBahGnJe5hz8yyM9oHGBBmMlx9A7cMpH
- va+qsfglovpmhIgB57g==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=gEfo2CItAAAA:8
+ a=EUspDBNiAAAA:8 a=Qi6pjpdL7GA_D8ehSiUA:9 a=bBxd6f-gb0O0v-kibOvt:22
+ a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA4MyBTYWx0ZWRfX31bUt/0/M690
+ BsPnIbjUmaGqPDQ9f32SnEDI6ugtrHpk00PluQrUI1GwRJHrxQaSyonk2ay8sAUytM9ZHqBcec+
+ +jMhchuXAJ3r3Sm60rBcjZbZSG4P3Qg=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_04,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015
- priorityscore=1501 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010083
+ impostorscore=0 suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0
+ phishscore=0 adultscore=0 lowpriorityscore=0 bulkscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010083
 
-This series extends the generic Qualcomm MIPI CSI2 PHY driver
-(drivers/phy/qualcomm/phy-qcom-mipi-csi2-*) with three additional
-CSIPHY variants: SA8775P, QCS8300 and SC7280. The driver currently
-only supports x1e80100; these SoCs let CAMSS consume the CSIPHY through
-the common PHY framework instead of the CSIPHY logic embedded in the
-legacy in-tree CAMSS driver.
+SA8775P, QCS8300 and SC7280 CSI2 PHYs are bit-for-bit identical in
+devicetree shape (ports, bus-type, data-lanes, operating-points-v2,
+clocks, single "top" power-domain, vdda-hs/vdda-lp supplies).
 
-QCS8300 shares the same CSIPHY D-PHY hardware as SA8775P, so it does
-not need its own of_device_id entry: the qcom,csi2-phy.yaml binding
-declares "qcom,sa8775p-csi2-phy" as QCS8300's fallback compatible, and
-QCS8300 CSIPHY nodes bind through patch 4's existing
-"qcom,sa8775p-csi2-phy" match entry.
+Describe all three with a single qcom,csi2-phy.yaml and a compatible
+oneOf, rather than one standalone schema per SoC. QCS8300 is further
+required to be paired with a qcom,sa8775p-csi2-phy fallback
+compatible. This lets the driver bind QCS8300 nodes via its 
+qcom,sa8775p-csi2-phy match entry rather than carrying a duplicate.
 
-Patch 3 restructures phy-qcom-mipi-csi2-3ph-dphy.c before sa8775p and
-sc7280 land in patches 4-5. Up to now that one file held both the only
-D-PHY register-programming code the driver has, and every SoC's
-register data (x1e80100's lane_regs[]/soc_cfg so far), fine for a
-single SoC, but adding two more would mean two more multi-hundred-line
-register tables piling into the same file as the programming logic,
-with no line between "code a reviewer needs to read" and "data a
-reviewer just needs to skim for correct addresses/values". Patch 3
-splits that: the programming functions move into
-phy-qcom-mipi-csi2-core.c, next to the rest of the PHY-framework glue,
-so there's a single file for all D-PHY logic, the register tables move
-into a new, pure-data phy-qcom-mipi-csi2-dphy-regs.h, #included at the
-top of core.c. Patches 4 and 5 then add sa8775p's and sc7280's tables
-straight into that data header instead of the old mixed file. No
-functional change in patch 3 itself, register addresses, values, and
-param_type tags are unchanged, only relocated.
-The restructured files looks something like this -
+qcom,x1e80100-csi2-phy.yaml is a separate PHY with a different shape
+(3 clocks, 3 power-domains, different supply names, DPHY split-mode
+support) and is left untouched, but port@0's DPHY split-mode
+definition (two endpoints, lane-count constraint) is cloned into this
+schema rather than dropped, since this PHY supports the same split
+mode.
 
-                 camss.c
-                     |
-                     v
-                phy-core.c
-                     |
-                     v
-          phy-qcom-mipi-csi2-core.c
-                     ^
-                     | (#include)
-      +--------------+--------------+
-      |              |              |
-    D-PHY.h         C-PHY.h     Future Modes
-      |              |              |
-      +--------------+--------------+
-       Mode-specific register headers
-       phy-qcom-mipi-csi2-dphy-regs.h
-       phy-qcom-mipi-csi2-cphy-regs.h
+The supply names are vdda-hs/vdda-lp rather than the hardware's own
+power-rail names, since those names aren't guaranteed to stay
+consistent across future platforms using this binding.
 
-Tested on sa8775p, qcs8300 and sc7280.
-
-Changes in v4:
-- Added patch 3, "restructure D-PHY into core.c and dphy-regs.h" (see
-  above for why).
-- Dropped the "Reviewed-by: Jigarkumar Zala" tags from patches 1 and
-  5: that review happened internally, not on this list, and Krzysztof
-  pointed out in v3 that a Reviewed-by with no public lore link isn't
-  verifiable.
-- Patch 2 are otherwise unchanged from v3.
-- Patches 4 and 5 are now in the header file.
-
-Link to v3: https://lore.kernel.org/all/20261105235137.2635442-1-anusha.nandi@oss.qualcomm.com/
-
-Depends-on: https://lore.kernel.org/all/20261102213936.1251316-1-anusha.nandi@oss.qualcomm.com/
-
-Anusha Arun Nandi (5):
-  dt-bindings: phy: qcom: Add common qcom,csi2-phy
-  phy: qcom-mipi-csi2: Make OPP table optional
-  phy: qcom-mipi-csi2: restructure D-PHY into core.c and dphy-regs.h
-  phy: qcom-mipi-csi2: Add sa8775p D-PHY support
-  phy: qcom-mipi-csi2: Add sc7280 D-PHY provider
-  
-Jigarkumar Zala (5):
-  dt-bindings: phy: qcom: Add common qcom,csi2-phy
-  phy: qcom-mipi-csi2: Make OPP table optional
-  phy: qcom-mipi-csi2: restructure D-PHY into core.c and dphy-regs.h
-  phy: qcom-mipi-csi2: Add sa8775p D-PHY support
-  phy: qcom-mipi-csi2: Add sc7280 D-PHY provider
-
- .../bindings/phy/qcom,csi2-phy.yaml           | 201 +++++++++
- drivers/phy/qualcomm/Makefile                 |   3 +-
- .../qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c    | 385 -----------------
- .../phy/qualcomm/phy-qcom-mipi-csi2-core.c    | 306 ++++++++++++--
- .../qualcomm/phy-qcom-mipi-csi2-dphy-regs.h   | 388 ++++++++++++++++++
- drivers/phy/qualcomm/phy-qcom-mipi-csi2.h     |  24 +-
- 6 files changed, 875 insertions(+), 432 deletions(-)
+Co-developed-by: Jigarkumar Zala <jigarkumar.zala@oss.qualcomm.com>
+Signed-off-by: Jigarkumar Zala <jigarkumar.zala@oss.qualcomm.com>
+Signed-off-by: Anusha Arun Nandi <anusha.nandi@oss.qualcomm.com>
+---
+ .../bindings/phy/qcom,csi2-phy.yaml           | 201 ++++++++++++++++++
+ 1 file changed, 201 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/phy/qcom,csi2-phy.yaml
- delete mode 100644 drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.c
- create mode 100644 drivers/phy/qualcomm/phy-qcom-mipi-csi2-dphy-regs.h
 
-Best regards,
--- 
-Anusha Arun Nandi <anusha.nandi@oss.qualcomm.com>
+diff --git a/Documentation/devicetree/bindings/phy/qcom,csi2-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,csi2-phy.yaml
+new file mode 100644
+index 000000000000..44791802a3ed
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/qcom,csi2-phy.yaml
+@@ -0,0 +1,201 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++# Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/qcom,csi2-phy.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm CSI2 PHY
++
++maintainers:
++  - Anusha Arun Nandi <anusha.nandi@oss.qualcomm.com>
++
++description:
++  Qualcomm MIPI CSI2 D-PHY. Connects MIPI CSI2 sensors to Qualcomm's Camera
++  CSI Decoder.
++
++properties:
++  compatible:
++    oneOf:
++      - enum:
++          - qcom,sa8775p-csi2-phy
++          - qcom,sc7280-csi2-phy
++      - items:
++          - enum:
++              - qcom,qcs8300-csi2-phy
++          - const: qcom,sa8775p-csi2-phy
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 2
++
++  clock-names:
++    items:
++      - const: core
++      - const: timer
++
++  interrupts:
++    maxItems: 1
++
++  operating-points-v2: true
++
++  opp-table:
++    type: object
++
++  power-domains:
++    items:
++      - description: Titan Top GDSC - Titan ISP Block, Global Distributed Switch Controller.
++
++  power-domain-names:
++    items:
++      - const: top
++
++  vdda-hs-supply:
++    description: Phandle to PHY supply.
++
++  vdda-lp-supply:
++    description: Phandle to PLL supply.
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/$defs/port-base
++        description:
++          Sensor input. Always present. A single sensor is described by a
++          single endpoint with one to four data lanes, numbered 1-4. The
++          clock lane is position 0.
++
++          DPHY split mode, where two independent sensors share the PHY, is
++          described by two endpoints. endpoint@0 uses data lanes 1 or 1-2,
++          clock lane position 0; endpoint@1 uses data lane 3, clock lane
++          position 4.
++
++        unevaluatedProperties: false
++
++        patternProperties:
++          "^endpoint(@[01])?$":
++            $ref: /schemas/media/video-interfaces.yaml#
++            unevaluatedProperties: false
++            properties:
++              bus-type:
++                enum:
++                  - 1 # MEDIA_BUS_TYPE_CSI2_CPHY
++                  - 4 # MEDIA_BUS_TYPE_CSI2_DPHY
++                default: 4
++
++              data-lanes:
++                minItems: 1
++                maxItems: 4
++                items:
++                  minimum: 1
++                  maximum: 4
++                description:
++                  Data lane positions following this endpoint's clock
++                  lane. Positions are a per-port logical numbering, not
++                  package pad or ball positions.
++
++            required:
++              - data-lanes
++              - remote-endpoint
++
++        allOf:
++          - if:
++              required:
++                - endpoint@1
++            then:
++              properties:
++                endpoint@0:
++                  properties:
++                    data-lanes:
++                      maxItems: 2
++                      items:
++                        maximum: 2
++                endpoint@1:
++                  properties:
++                    data-lanes:
++                      items:
++                        - const: 3
++              required:
++                - endpoint@0
++
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Output to the CAMSS CSID controller.
++
++    required:
++      - port@0
++      - port@1
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - interrupts
++  - operating-points-v2
++  - power-domains
++  - power-domain-names
++  - vdda-hs-supply
++  - vdda-lp-supply
++  - ports
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/qcom,sa8775p-camcc.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/media/video-interfaces.h>
++
++    phy@ac9c000 {
++        compatible = "qcom,sa8775p-csi2-phy";
++        reg = <0x0ac9c000 0x2000>;
++
++        clocks = <&camcc CAM_CC_CSIPHY0_CLK>,
++                 <&camcc CAM_CC_CSI0PHYTIMER_CLK>;
++        clock-names = "core",
++                      "timer";
++
++        interrupts = <GIC_SPI 477 IRQ_TYPE_EDGE_RISING>;
++
++        operating-points-v2 = <&csiphy_opp_table>;
++
++        power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
++        power-domain-names = "top";
++
++        vdda-hs-supply = <&vreg_l4a>;
++        vdda-lp-supply = <&vreg_l1c>;
++
++        ports {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            port@0 {
++                reg = <0>;
++                csiphy0_in: endpoint {
++                    bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
++                    data-lanes = <1 2 3 4>;
++                    remote-endpoint = <&sensor_out>;
++                };
++            };
++
++            port@1 {
++                reg = <1>;
++                csiphy0_out: endpoint {
++                    remote-endpoint = <&csid_in>;
++                };
++            };
++        };
++
++        csiphy_opp_table: opp-table {
++            compatible = "operating-points-v2";
++
++            opp-300000000 {
++                opp-hz = /bits/ 64 <300000000>;
++            };
++        };
++    };
 -- 
 2.34.1
 
