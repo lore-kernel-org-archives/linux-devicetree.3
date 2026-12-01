@@ -1,113 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129709;
-	b=T1BjYiIm4LXPi019mG6LSeB9fYAWjkuwsGxmnnqeLcQJYMYq+uzVGJCYXWcKgFEvGoZ0
-	 cttMahBRmXIZFOVAi+eyw1mXK0PVeirdyPaL8Gn3rC43gT7scjCVqi0ldc7rPvEdc5WrC
-	 WSUocFXLda62wJZixQj1ZbTQvBIwUu/77R2OxNGzORqLUrKLS8s5v3Gnuvy6zjc499vQf
-	 6h0owX576EQlu5gtUX0yLSmfxHT262oIgh0MyV+snpjZdbKGzJ+7JXXAOb4KeNn0DEiur
-	 tQD37zlTkaEwsN0fFjq6EArPZOzZnC04R5xtBwODzWm03xAqQ10vROqDMFDAbHMOIWg==
+	t=1796129956;
+	b=m43hHsxGDZ4uvlf3dJL1u2SqmukLUvG4Uu5tY4ci1Cwq7YjlbPlKdAaBqtiAFHIgXO9B
+	 pqPY/eP8VT6E1cFHHk1LZCfNYYsJcW+0Ky/EJaydqgi1kLz1E5/YKb7zFb+J/Rb0enbGu
+	 il+lcWpE5PsRHz5wVHqKa0ky7EL68cCLfWq1k3QCQT4FkhrNanatm9W1S3gceaCmVRdLe
+	 llJKXj68yYikTmhViK4rr7Zr3BWnZi2vj27SaL0LQqSukg9ettcX6+eB0oUyJK8XouPpC
+	 L80PVpdzjG+L3wsyBubeH2bdHnL+XuaimMxMrQW6mSnCd2AM7sbzcQ7/301/E9KouQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129956;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=lyZmYzidcYOQG62ruA+VqQrB/lAQgmrCy79lrQnnzYc=;
-	b=de4jFsUTsDviU2m0cLBj2UhqBdrLlmz6qoJNRpn4Weutck9+ZPAeFB9ohG8Js+mfAEYH
-	 /uaZz5q/VPYXZfoOMJveEXPVHLAUDQwZddbDsySiR6RFJFI2dK/PLVKFJo6h8dIiF2XNU
-	 wtBbpiX3OGhg978zH2D6iW0Nv5Tpvz7oaUU4cNGy3P8NIuD52UkNVQW1bFgkaTLmlOFfs
-	 A2oEfL9chTzlQ5amYJK4y+77CliaZvBdCQuWRSuomL08615nabfHtlQnStPZFy1HuULzU
-	 cMQ++KVRFHfFCfBPKgLPLAfeTYGoHl+pPjlYzIRrMciFkMNIobA2rpkerZ2Fy6YAQ0A==
+	bh=Koe+J8zTYNYTdYkjEEy4jm06qUe1+8yOlBITEvWveXs=;
+	b=NbO6X3hQq4fATfULFmVCDJC2QVvby0LAgSZQXkJRpJ/WooqVjlt3HhwYurhH/vpHza//
+	 MCVPYeEo+5HDyF9uN1HCvUssg7/qYMm6jmijt4+y9B3po8d4SlmDistKXHfgHbKwPm1XH
+	 zrXJSt5cxvrqQJipwK9rJw2PssBUVFcRx2GuoHn9Xpc14lQd8yNoX/0dmBJdQVm6UFY7h
+	 dtLz8ivXDrEzHPNrYZ0dKLHPn5Z4tRZM3Tf9rw8PH09hFvhs/zeFOSpDKpTgDRodiFXyD
+	 fxK+JT7IUIqiUGosdRL4EjQ91QLwDKA8+t8XzjUAh3pcnEoqbI6RTAYLkcR0/xOxauA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=D+g9naA3;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ibAxeP82;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TV5dYy01;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="UWZII/Zo";
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED1F606A31A
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 12:55:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ED1F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D44606A31A
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 12:59:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7D44606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=D+g9naA3;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ibAxeP82
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TV5dYy01;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UWZII/Zo
 Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AQVLA2127953
-	for <devicetree@vger.kernel.org>; Tue, 1 Dec 2026 12:55:08 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AQV1V2127949
+	for <devicetree@vger.kernel.org>; Tue, 1 Dec 2026 12:59:14 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	lyZmYzidcYOQG62ruA+VqQrB/lAQgmrCy79lrQnnzYc=; b=D+g9naA3thUJ4js5
-	1QopfeTBY4YkrK+b0rDbbvOJLj4cb9mOl8VKHSd0ztNn5Nahcd48wRlxp0Mh8A74
-	2rTF9jUCN+qQSodMibBHSSIYmR4Jag9a2YZkqTS5QQXVqLfc3k7i7CzBTYe5c58R
-	fWh1zKavKakGYswdeC9wcCouARLPEUiTI9qroc4EK2ZB5Z2Ff9hCzgZfNe1dCzFr
-	xD4QVWY7L6ZTLp5MwyrLzv25PIIo82HAJeDgAZ2OYeFUMD72QykBO3P9yd58i/eO
-	RfJ6kEw6+2ObIKTnuGSqyCVj++TW+Ik02uNEoGPNLVUOEBY4kzoBzEQGduYXFjGy
-	M86J5w==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ke32t9e-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=Koe+J8zTYNYTdYkjEEy4jm
+	06qUe1+8yOlBITEvWveXs=; b=TV5dYy01yJ/BMlJrb4PLn0MporZyQEU72yGgvu
+	6i90cLZBdkTu5fRDgf4XcIntExHMwDusNEvSttXZB+QRSpPqv/a/4r2IO37IYfJP
+	iIVco+0uNRIFhVqxoUa68FYYGJiPv5KyTnqh/uiz/Y2UWge2J6EwgMzgm3EMES1i
+	B/LPI5oTG5YsSii5p30u6OqRhJbR5XF9RP/4h+VVdfyNmhAyPuAR9zv2G2X70B++
+	e1o+QaJLuHhjAwFwq33uD8iA3fqMWju47TDy7zx8MlI75TnN5/Cb3uPLkNqOTAC4
+	I77Yx/9W/nFgEKhi/6gCSBa1QihNxwfOhtr7QbyyPtvKqmjg==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ke32tv3-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 12:55:08 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cde75c957a7so6928580a12.0
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 04:55:08 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 12:59:13 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b5d8de9619so11038066b3a.0
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 04:59:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796129707; x=1796734507; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lyZmYzidcYOQG62ruA+VqQrB/lAQgmrCy79lrQnnzYc=;
-        b=ibAxeP82R9S6xLhLgJ2zTOA1D+DpcYiwXOFV+C/SElBmkcHkAHqC/1rGNap+B7NWsN
-         cIa2uxHuxbf+HCBTXJ8Ntj/KFiZs9E5Jb8lvgbfmdv4yThYXu377wgGVojeV/gcBLAkk
-         YW7HBbK89KHo0U07FqIlryQOvmoZRiLlKYqgk1hEO9xR40AZlpS4kZ6n5vdjOURiYsVd
-         K6fi2y/DKn4UJ6h/NW2DFsYSGzjIewfQI2drEOlvKmtTA8lOvY1xtYySG7Wec78xwXB2
-         M5d4aFFnbdeIcdjYETp3dJ77DAG/Zxxq/B8pVdeeVg3qb/JXKZT7+pju8YzT0J9q7O5V
-         m1SQ==
+        d=oss.qualcomm.com; s=google; t=1796129953; x=1796734753; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Koe+J8zTYNYTdYkjEEy4jm06qUe1+8yOlBITEvWveXs=;
+        b=UWZII/ZoFf8GaBZW7dPq23aHuNJgeQzmTViNJ8NXFjqOgwv7Wnf8CvSvcTok2CXzfn
+         jOOgG/TgYgoSU4PI8HMKbwK4VPqhVMK+DEBPVJ+FfBzb/v772rfGoZEqr6avchwh0Xjo
+         bicS5G27C9ezSNTIcp0Lz2rqB+D7VwbAB2H8dv/VhpKOOQOUEq7QbT600ODirh0cyyzf
+         qLv6zYo01iHesa4etXgXHWzQgL39mjfi1D7aaM7E2JMQzjuyOwfKfnrULmjFRJ2w8Sn1
+         Gp/JDmytqvGiLt4wmO/VjJMqHfltvQb30c0UpOsMxyeoF40zhnLzLnmoCMnLnmgGhcXy
+         v/tg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796129707; x=1796734507;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lyZmYzidcYOQG62ruA+VqQrB/lAQgmrCy79lrQnnzYc=;
-        b=VcpPS55RcD1tzvKFg1L3i1qvNygKUu82JStAOfHw8LuKyR68iCYdCowfbajYEhdR1j
-         TepWPecMp+9r+ZGxpvz9UtYemXm8DmtWhAdwdGRvhxT0ZFPN+H9MOSwEek0/1Kch9L5I
-         HRAU3VjQZMznTMKNj2G3HUg8ttL+SwXqoquhB0TtNHgYNU6NlzOk2kyPDqff5uB2q6ul
-         q0MYqOTvmhex8XXeZvqIXEF4NDwZJ07ewlbdQ1QtKh1yBCReLXjJ5a89EApWZGmvAA6I
-         rnNANnr8cnHIxTV4SPqjZQganlRxTk4TAek7QOIsrnD+CeaFjY+ePWPcLsTJIt5mQiJ3
-         oxwQ==
-X-Forwarded-Encrypted: i=1; AL+hErFnawpT1dBeFoK21+SyfNpQkt+eNSztMnXQuGgz3yZ/mscDvFSQqycjYIQuJeCye+f6M6AJNZPmhhfA@vger.kernel.org
-X-Gm-Message-State: APuU4Z85mGJQW+JIrkJS4Hp3L0x9kIRM5SmSH89c38OjrG/lh7Q+8RcU
-	bYvCmZl2GyZYJF2WD+d/KkchZmPfd/DRrLeOA7hqhHInnJ9C87+9WSi6jEpgHHeX8ZmX3ejmeVo
-	qtuzV+afp6jEotNofZU+tb8NXzsCMI5y2/eGNXniADMbpZYIZr4ZSswa5aY7XFE+s
-X-Gm-Gg: AZFdTZdyPzEM1FKiCK9T31p+KoHm94Vb3vw7PeUqHc61jhIBdSn/ZPl3umlKPZfKDtQ
-	Z3OyNcLTMfI3NA0mSp4qC7affmWWgtAloD54pQsC+F5PLsu57ShzMNIkEC9AJE6tekpauKcGO7j
-	wIfP2Qzug8E00+sg12xmqVHd1dF2LmvmwuOWYzL75gtx69jRSm9UaqkKo3wCaw0HerYoHdQCAZ5
-	4QLgZRXNxrMUq54Bp8u1bhPuhIIFRP0EoJzHD0MC1v/AVheRFSeS8CwrWQ8os3Xs4QfD3VRTXEn
-	QFmMJxekmk9Eb61CFPHpM9ga3XZT3BrdMm7Nktfcin+sNfeDPrxDv0tGYLjkV5rZS7octKt2kGP
-	ept+GFyEhnMdyG8PvZX/YiK8aIiKUgaci0c/quvQybpaayYCQxKmfHft3KNVXBOIsQlDvyOXhbv
-	Nkx7h1O7A=
-X-Received: by 2002:a17:90a:d2cf:b0:3a0:e568:ed63 with SMTP id 98e67ed59e1d1-3b41c8e0507mr24296592a91.8.1796129707264;
-        Tue, 01 Dec 2026 04:55:07 -0800 (PST)
-X-Received: by 2002:a17:90a:d2cf:b0:3a0:e568:ed63 with SMTP id 98e67ed59e1d1-3b41c8e0507mr24296565a91.8.1796129706594;
-        Tue, 01 Dec 2026 04:55:06 -0800 (PST)
-Received: from hu-msarkar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41abb1b66sm59601135a91.1.2026.12.01.04.55.01
+        d=1e100.net; s=20260707; t=1796129953; x=1796734753;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Koe+J8zTYNYTdYkjEEy4jm06qUe1+8yOlBITEvWveXs=;
+        b=k8o1Nadv6lojmA5YzJteNXauM1wVVXjdXM32plJGMzaQmLvt0YjZL7ed0PlIopV6YF
+         mdYHISavVL48tH6Nunhrsuoo6WCEq/FfdJAkQoDmN5n4t14LLwGoNsxowSqyTba/DnQI
+         EChrNe7smXnW/DafD2N2YA+yIWtoTKIwaaCvkjHXQy0AOvR7zM5HpyMxK9wES5Ubx6SI
+         qj9ilKiwbubcoLdKAlSLcjyiqLSbQ+593zxP8byEbzOYrDF6ePbGXRvwZ83UUrWBN2Uo
+         z1Uw0bPKiqivbB5Uca1EPcQcjJ7rOmVjLo165ICUTTgAB2deAe81MpCOA47IgYwf4aih
+         K7Bw==
+X-Forwarded-Encrypted: i=1; AL+hErF4LQrBsE2GKarW2V6g/Csko9DFnFRvMGvkT64nDlz/0hKI21WdT0Iib+IGk5WNAZ3b2EyC3kwZjpR7@vger.kernel.org
+X-Gm-Message-State: APuU4Z9MEzykgwatjDQwKB/PpMQEx6CVqGabrz2PQemieS+EdL/fDiVM
+	jITi4mBv+c0FiQrT0nA3GzA+QSyli4sXSuj1phioeHNRMSSqgsfe8fNRJwAdPI7p7qmwlbWX9Ne
+	1l4ug/vU1UiF5SdQoU0P0iFCwGsngfrGV6IaEk+pZ4NClriUJ+WwX+6YTmkFxNiVD
+X-Gm-Gg: AZFdTZc0a9fbFjkxQaaPmI0jaSnl5ijsnQdmWxXkkoh0Hjp6mlwVU4dM+UwQ/kRJvNA
+	sh7u7PYwL4lYIdox8YGWWKqbjBi4MI4HEkpj/YevM36RAuXc0h6cFeEJrRGh64aB2jr1A98L+3z
+	7zbB8xTf6tNhRtMmgvRdODTEHpcXw91tK7XcJAdLWR1IJpRUpvDPYNuLQUmkpYHiRUhnraSMb4G
+	E2HxO1s1hLHkIDk9JRsjspQnI/5WuTcdZdulEqdmRpINilsJHQkHPALGU5yRWVX9J4Z1GFcv+hM
+	rOakYhkxInUAI1XmRJ7EQ/8zkZ2MytbsPgLC7G3UsEwR4jLR33s2uRDmPioKUPgtmL346vnr6P4
+	YsB4t/AJJ2TyF/LqVJ5Rw5fzrMMhEK7OoXCDB5iRqlqPwD4HuuofYH98fh6hCCBRutmEi+pw5WC
+	3pCYGo
+X-Received: by 2002:a05:6a00:bb8c:b0:89e:2a91:4fd1 with SMTP id d2e1a72fcca58-8c8794b8c20mr34326893b3a.6.1796129952515;
+        Tue, 01 Dec 2026 04:59:12 -0800 (PST)
+X-Received: by 2002:a05:6a00:bb8c:b0:89e:2a91:4fd1 with SMTP id d2e1a72fcca58-8c8794b8c20mr34326865b3a.6.1796129951954;
+        Tue, 01 Dec 2026 04:59:11 -0800 (PST)
+Received: from hu-gouravk-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87420be40sm19539289b3a.57.2026.12.01.04.59.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 04:55:06 -0800 (PST)
-From: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 18:24:48 +0530
-Subject: [PATCH v2 2/2] arm64: dts: qcom: nord: Enable PCIe controllers for
- GearVM variant
+        Tue, 01 Dec 2026 04:59:11 -0800 (PST)
+From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+Subject: [PATCH v3 0/3] arm64: dts: qcom: nord: Add iris video codec
+ support
+Date: Tue, 01 Dec 2026 18:28:54 +0530
+Message-Id: <20261201-nord-iris-dts-v3-0-70f2111338b8@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -119,52 +118,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-nord-pcie-fw-dt-v2-2-fde9a08b1385@oss.qualcomm.com>
-References: <20261201-nord-pcie-fw-dt-v2-0-fde9a08b1385@oss.qualcomm.com>
-In-Reply-To: <20261201-nord-pcie-fw-dt-v2-0-fde9a08b1385@oss.qualcomm.com>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-        Bjorn Helgaas <bhelgaas@google.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+X-B4-Tracking: v=1; b=H4sIAI7EDmsC/3WNwQ6CMBBEf4Xs2RJYFJCT/2E40HaRNUK1C0RD+
+ HcLnr1M8pKZNwsIeSaBKlrA08zCbgiQHSIwXTPcSLENDJhgnqaYq8F5q9izKDuKIm1ztHgs2uI
+ MYfP01PJ7913rH8uk72TGTbI1OpbR+c9+OOPW++eeUSVK67K05lRmSM3FicSvqXkY1/dxCKjXd
+ f0CgMKXl8MAAAA=
+X-Change-ID: 20261126-nord-iris-dts-ebd62d247f79
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
         Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org,
-        devicetree@vger.kernel.org,
-        Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>,
-        Rama Krishna <rama.krishna@oss.qualcomm.com>,
-        Nitesh Gupta <nitesh.gupta@oss.qualcomm.com>,
-        Ayiluri Naga Rashmi <ayiluri.rashmi@oss.qualcomm.com>,
-        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-        Shazad Hussain <shazad.hussain@oss.qualcomm.com>
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+        Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796129690; l=4221;
- i=mrinmay.sarkar@oss.qualcomm.com; s=20250423; h=from:subject:message-id;
- bh=dHQZNza4RVuaxpAo4zZ8VGTt4xcGRlsHtdtTBjlZ3ac=;
- b=12MZZamPtGjfsTgCtZRtMUfiHmw4+xaRiGn3WWcuyGm+hiz1YP+TxkpaYYydCStERDzuWyvy5
- GECtfzAZKMLASg53DOr1xQwnV0/oL7srb0aL4zXyl2Qq3x9YTyE33ng
-X-Developer-Key: i=mrinmay.sarkar@oss.qualcomm.com; a=ed25519;
- pk=5D8s0BEkJAotPyAnJ6/qmJBFhCjti/zUi2OMYoferv4=
-X-Proofpoint-ORIG-GUID: XLfuVT6H1YQfxdWfuAv9kcj2w2g2HzHi
-X-Proofpoint-GUID: XLfuVT6H1YQfxdWfuAv9kcj2w2g2HzHi
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MSBTYWx0ZWRfX23kBzQB/EB+l
- SvDtVGvZkCzYuQv5hnpBsVQsuq0lGFtujBWcy/v24a/a7TArNq/Qg1KgHMTgHh0cRZd2Dr0B/Ws
- xIN1QYTsSLS3cTWfti3/XYoPm/VJkhqwmsF0wj3vxbjy6owSxOzk2Z8YIhbrem/g5RmIdzYGOAh
- k4waghkgIO5uPsyszrYXWY5vueRmp/3Az0zinJMs8BW4Lg6kaF1/SFOs8j8p9UENJ7879QzCS+T
- 6L7YRXM4PszuHqbDKaCRyZP9vaPfMETa48QbdKs9CfIaGCuD7mIbXrTZfFUWnEg5lCLllYZyuuX
- BIb+z6OWnXxjrQ9q4icTF9efpCWgFRiNSqMuzAeDmO6+6V/gl8xRf1c0F+r0E6x+N4ouuFUQjoR
- 7n1KTu2bWlBfkYLUlsfK+b1+BgoQRBiIAQJmnlLtlZMf8nbdNR/dDIBm6biap5BRuF1EmZZP9yJ
- wx2AdQp7Jvtfvr5w4tg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MSBTYWx0ZWRfXzC8SvEtZWGI2
- /LKLvR/ZDlAQZUdBV+yqWrRNWVsXjVXp0s8n9swPoeaT2xhQ2TqfONhDppGHI+qAZhpRvGOT8Qy
- FoEVvJPbKdoM35zHAcnXBKOMzhpg/Ic=
-X-Authority-Analysis: v=2.4 cv=H8BOUOYi c=1 sm=1 tr=0 ts=6b0ec3ac cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796129947; l=14718;
+ i=gourav.kumar@oss.qualcomm.com; s=20260921; h=from:subject:message-id;
+ bh=Y/yYXydYrd2+Rp8RZs4siR2J+AkedoZuwEFfp4LOddM=;
+ b=ti/lRh8GI5mBZnr75Z6F8EKLfXlU52BtdXYopo7IPwBb0zrHt/nMfoNaGv1o6ngwWCWK87iFj
+ B3bmAk8RVuOAhwyUCpdNwgHAHXPz3JR/v8Hx+xvo02XvjvzaSBVZTfm
+X-Developer-Key: i=gourav.kumar@oss.qualcomm.com; a=ed25519;
+ pk=pp/OfJjGYucjyEYKqArAaVDesbfWZ44Dom+QtAdDZ8E=
+X-Proofpoint-ORIG-GUID: qzUqS5k-4Pw6pgiXi9Dx_gW-lAB_SAwa
+X-Proofpoint-GUID: qzUqS5k-4Pw6pgiXi9Dx_gW-lAB_SAwa
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MSBTYWx0ZWRfX+Hu63yr15wEE
+ YMAkcZ/uLlhJk3aEr9/JvAFTWySoIkX7dpyL4rWrxDlWHuhgG9oGnm4PdSWy02Hnbru5T4rbGl8
+ 0+yXbrwYoO80K0k7RvM/y8I011UO7WaxJldbIEWqyIqjgyEEGlnbA/KW5OQ+j8i7U08mrhEQjbY
+ qB3FlT1TVerH12fWGONcwWGYp4gT4qGRQl7TVpltHnqOa0DvaTwlMA/m6YGsaXKRATjuJqTWCYz
+ /te0y67QCxAowUAWEUPc4iIzYFDRYGtf2oXfmyUwLN//xR3IAqCvSd2dCbIrTXCVLnPQ2/dohGw
+ cswfoPykCb+bOcy8LYvIq0nIKf+Ny8wEgxU09d0o1bj4yJZ98+blkW1mHc5s0/Xj5hhrHcTUKg4
+ 0ES3VOO7NabF4FS8OYvLPscGl/LAWyQg7T3qwt3ZMCE+mcVKgCKBeKBEPJkwMED7E8tebu9niGc
+ IUItVssqDxZ4THrICag==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MSBTYWx0ZWRfX10PrdGWUNmll
+ BaiO0pLmENyxEsQfgtD0p+hfs6+nEiUOm/0VLEPAzT6ViUS8+n8yB8QwjUPI/osRggXpqze6pec
+ 5ftyX8lyMG25ugIL5eB5UWhXg6jnloU=
+X-Authority-Analysis: v=2.4 cv=H8BOUOYi c=1 sm=1 tr=0 ts=6b0ec4a1 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=Dv8W6xrcSC06CWUxo5MA:9 a=QEXdDO2ut3YA:10
- a=bFCP_H2QrGi7Okbo017w:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=8crZZIfrwKMuBbymnsQA:9 a=QEXdDO2ut3YA:10
+ a=2VI0MkxyNR6bbpdq8BZq:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
@@ -174,138 +170,444 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010051
 
-Add GearVM-specific overrides for the Nord PCIe controllers and enable
-the required SCMI power-domain providers to support PCIe controller
-enablement on GearVM platforms.
+Nord integrates the Qualcomm iris video codec IP, which is compatible with
+the Glymur iris IP.
 
-Expand the soc@0 identity translation range to accommodate PCIe host
-bridge resources that reside outside the currently covered address
-space.
+This series adds the iris video codec node to the Nord device tree and
+enables it on the Nord Ride Embedded and Nord RRD boards. The devicetree
+binding change is sent separately for the media tree.
 
-Enable PCIe0 and PCIe1 on the Nord RIDE platform.
+Dependencies:
+- https://lore.kernel.org/all/20261126-nord-iris-binding-v2-1-95c960de80ff@oss.qualcomm.com/
+- https://lore.kernel.org/all/20261125-glymur-v12-0-5c34dfd73fc2@oss.qualcomm.com/
+- https://lore.kernel.org/all/20261120-vpu_iommu_iova_handling-v7-0-25a771235a7f@oss.qualcomm.com/
 
-Signed-off-by: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+Test results:
+v4l2-compliance 1.28.1-5233, 64 bits, 64-bit time_t
+v4l2-compliance SHA: fc15e229d9d3 2024-07-23 19:22:15
+
+Compliance test for iris_driver device /dev/video0:
+
+Driver Info:
+        Driver name      : iris_driver
+        Card type        : Iris Decoder
+        Bus info         : platform:aa00000.video-codec
+        Driver version   : 7.2.0
+        Capabilities     : 0x84204000
+                Video Memory-to-Memory Multiplanar
+                Streaming
+                Extended Pix Format
+                Device Capabilities
+        Device Caps      : 0x04204000
+                Video Memory-to-Memory Multiplanar
+                Streaming
+                Extended Pix Format
+
+Required ioctls:
+        test VIDIOC_QUERYCAP: OK
+        test invalid ioctls: OK
+
+Allow for multiple opens:
+        test second /dev/video0 open: OK
+        test VIDIOC_QUERYCAP: OK
+        test VIDIOC_G/S_PRIORITY: OK
+        test for unlimited opens: OK
+
+Debug ioctls:
+        test VIDIOC_DBG_G/S_REGISTER: OK (Not Supported)
+        test VIDIOC_LOG_STATUS: OK (Not Supported)
+
+Input ioctls:
+        test VIDIOC_G/S_TUNER/ENUM_FREQ_BANDS: OK (Not Supported)
+        test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+        test VIDIOC_S_HW_FREQ_SEEK: OK (Not Supported)
+        test VIDIOC_ENUMAUDIO: OK (Not Supported)
+        test VIDIOC_G/S/ENUMINPUT: OK (Not Supported)
+        test VIDIOC_G/S_AUDIO: OK (Not Supported)
+        Inputs: 0 Audio Inputs: 0 Tuners: 0
+
+Output ioctls:
+        test VIDIOC_G/S_MODULATOR: OK (Not Supported)
+        test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+        test VIDIOC_ENUMAUDOUT: OK (Not Supported)
+        test VIDIOC_G/S/ENUMOUTPUT: OK (Not Supported)
+        test VIDIOC_G/S_AUDOUT: OK (Not Supported)
+        Outputs: 0 Audio Outputs: 0 Modulators: 0
+
+Input/Output configuration ioctls:
+        test VIDIOC_ENUM/G/S/QUERY_STD: OK (Not Supported)
+        test VIDIOC_ENUM/G/S/QUERY_DV_TIMINGS: OK (Not Supported)
+        test VIDIOC_DV_TIMINGS_CAP: OK (Not Supported)
+        test VIDIOC_G/S_EDID: OK (Not Supported)
+
+Control ioctls:
+        test VIDIOC_QUERY_EXT_CTRL/QUERYMENU: OK
+        test VIDIOC_QUERYCTRL: OK
+        test VIDIOC_G/S_CTRL: OK
+        test VIDIOC_G/S/TRY_EXT_CTRLS: OK
+        test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: OK
+        test VIDIOC_G/S_JPEGCOMP: OK (Not Supported)
+        Standard Controls: 12 Private Controls: 0
+
+Format ioctls:
+        test VIDIOC_ENUM_FMT/FRAMESIZES/FRAMEINTERVALS: OK
+        test VIDIOC_G/S_PARM: OK (Not Supported)
+        test VIDIOC_G_FBUF: OK (Not Supported)
+        test VIDIOC_G_FMT: OK
+        test VIDIOC_TRY_FMT: OK
+        test VIDIOC_S_FMT: OK
+        test VIDIOC_G_SLICED_VBI_CAP: OK (Not Supported)
+        test Cropping: OK
+        test Composing: OK
+        test Scaling: OK
+
+Codec ioctls:
+        test VIDIOC_(TRY_)ENCODER_CMD: OK (Not Supported)
+        test VIDIOC_G_ENC_INDEX: OK (Not Supported)
+        test VIDIOC_(TRY_)DECODER_CMD: OK
+
+Buffer ioctls:
+        test VIDIOC_REQBUFS/CREATE_BUFS/QUERYBUF: OK
+        test CREATE_BUFS maximum buffers: OK
+        test VIDIOC_REMOVE_BUFS: OK
+        test VIDIOC_EXPBUF: OK
+        test Requests: OK (Not Supported)
+
+Test input 0:
+
+Streaming ioctls:
+        test read/write: OK (Not Supported)
+the input file is smaller than 7077888 bytes
+        Video Capture Multiplanar: Captured 465 buffers
+        test MMAP (select, REQBUFS): OK
+the input file is smaller than 7077888 bytes
+        Video Capture Multiplanar: Captured 465 buffers
+        test MMAP (epoll, REQBUFS): OK
+the input file is smaller than 7077888 bytes
+        Video Capture Multiplanar: Captured 465 buffers
+        test MMAP (select, CREATE_BUFS): OK
+the input file is smaller than 7077888 bytes
+        Video Capture Multiplanar: Captured 465 buffers
+        test MMAP (epoll, CREATE_BUFS): OK
+        test USERPTR (select): OK (Not Supported)
+        test DMABUF: Cannot test, specify --expbuf-device
+
+Total for iris_driver device /dev/video0: 54, Succeeded: 54, Failed: 0, Warnings: 0
+
+v4l2-compliance report for encoder including streaming tests:
+
+v4l2-compliance 1.28.1-5233, 64 bits, 64-bit time_t
+v4l2-compliance SHA: fc15e229d9d3 2024-07-23 19:22:15
+
+Compliance test for iris_driver device /dev/video1:
+
+Driver Info:
+        Driver name      : iris_driver
+        Card type        : Iris Encoder
+        Bus info         : platform:aa00000.video-codec
+        Driver version   : 7.2.0
+        Capabilities     : 0x84204000
+                Video Memory-to-Memory Multiplanar
+                Streaming
+                Extended Pix Format
+                Device Capabilities
+        Device Caps      : 0x04204000
+                Video Memory-to-Memory Multiplanar
+                Streaming
+                Extended Pix Format
+        Detected Stateful Encoder
+
+Required ioctls:
+        test VIDIOC_QUERYCAP: OK
+        test invalid ioctls: OK
+
+Allow for multiple opens:
+        test second /dev/video1 open: OK
+        test VIDIOC_QUERYCAP: OK
+        test VIDIOC_G/S_PRIORITY: OK
+        test for unlimited opens: OK
+
+Debug ioctls:
+        test VIDIOC_DBG_G/S_REGISTER: OK (Not Supported)
+        test VIDIOC_LOG_STATUS: OK (Not Supported)
+
+Input ioctls:
+        test VIDIOC_G/S_TUNER/ENUM_FREQ_BANDS: OK (Not Supported)
+        test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+        test VIDIOC_S_HW_FREQ_SEEK: OK (Not Supported)
+        test VIDIOC_ENUMAUDIO: OK (Not Supported)
+        test VIDIOC_G/S/ENUMINPUT: OK (Not Supported)
+        test VIDIOC_G/S_AUDIO: OK (Not Supported)
+        Inputs: 0 Audio Inputs: 0 Tuners: 0
+
+Output ioctls:
+        test VIDIOC_G/S_MODULATOR: OK (Not Supported)
+        test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+        test VIDIOC_ENUMAUDOUT: OK (Not Supported)
+        test VIDIOC_G/S/ENUMOUTPUT: OK (Not Supported)
+        test VIDIOC_G/S_AUDOUT: OK (Not Supported)
+        Outputs: 0 Audio Outputs: 0 Modulators: 0
+
+Input/Output configuration ioctls:
+        test VIDIOC_ENUM/G/S/QUERY_STD: OK (Not Supported)
+        test VIDIOC_ENUM/G/S/QUERY_DV_TIMINGS: OK (Not Supported)
+        test VIDIOC_DV_TIMINGS_CAP: OK (Not Supported)
+        test VIDIOC_G/S_EDID: OK (Not Supported)
+
+Control ioctls:
+        test VIDIOC_QUERY_EXT_CTRL/QUERYMENU: OK
+        test VIDIOC_QUERYCTRL: OK
+        test VIDIOC_G/S_CTRL: OK
+        test VIDIOC_G/S/TRY_EXT_CTRLS: OK
+        test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: OK
+        test VIDIOC_G/S_JPEGCOMP: OK (Not Supported)
+        Standard Controls: 64 Private Controls: 0
+
+Format ioctls:
+        test VIDIOC_ENUM_FMT/FRAMESIZES/FRAMEINTERVALS: OK
+        test VIDIOC_G/S_PARM: OK
+        test VIDIOC_G_FBUF: OK (Not Supported)
+        test VIDIOC_G_FMT: OK
+        test VIDIOC_TRY_FMT: OK
+        test VIDIOC_S_FMT: OK
+        test VIDIOC_G_SLICED_VBI_CAP: OK (Not Supported)
+        test Cropping: OK
+        test Composing: OK (Not Supported)
+        test Scaling: OK (Not Supported)
+
+Codec ioctls:
+        test VIDIOC_(TRY_)ENCODER_CMD: OK
+        test VIDIOC_G_ENC_INDEX: OK (Not Supported)
+        test VIDIOC_(TRY_)DECODER_CMD: OK (Not Supported)
+
+Buffer ioctls:
+        test VIDIOC_REQBUFS/CREATE_BUFS/QUERYBUF: OK
+        test CREATE_BUFS maximum buffers: OK
+        test VIDIOC_REMOVE_BUFS: OK
+        test VIDIOC_EXPBUF: OK
+        test Requests: OK (Not Supported)
+
+Test input 0:
+
+Streaming ioctls:
+        test read/write: OK (Not Supported)
+        test blocking wait: OK
+        Video Capture Multiplanar: Captured 61 buffers
+        test MMAP (select): OK
+        Video Capture Multiplanar: Captured 61 buffers
+        test MMAP (epoll): OK
+        test USERPTR (select): OK (Not Supported)
+        test DMABUF: Cannot test, specify --expbuf-device
+
+Total for iris_driver device /dev/video1: 52, Succeeded: 52, Failed: 0, Warnings: 0
+
+Fluster test report for Nord:
+
+77/135 while testing JVT-AVC_V1 with
+GStreamer-H.264-V4L2-Gst1.0.JVT-AVC_V1
+The failing tests are:
+- 52 test vectors failed due to interlaced clips: Interlaced decoding
+is not supported.
+- cabac_mot_fld0_full
+- cabac_mot_mbaff0_full
+- cabac_mot_picaff0_full
+- CABREF3_Sand_D
+- CAFI1_SVA_C
+- CAMA1_Sony_C
+- CAMA1_TOSHIBA_B
+- cama1_vtc_c
+- cama2_vtc_b
+- CAMA3_Sand_E
+- cama3_vtc_b
+- CAMACI3_Sony_C
+- CAMANL1_TOSHIBA_B
+- CAMANL2_TOSHIBA_B
+- CAMANL3_Sand_E
+- CAMASL3_Sony_B
+- CAMP_MOT_MBAFF_L30
+- CAMP_MOT_MBAFF_L31
+- CANLMA2_Sony_C
+- CANLMA3_Sony_C
+- CAPA1_TOSHIBA_B
+- CAPAMA3_Sand_F
+- cavlc_mot_fld0_full_B
+- cavlc_mot_mbaff0_full_B
+- cavlc_mot_picaff0_full_B
+- CVCANLMA2_Sony_C
+- CVFI1_Sony_D
+- CVFI1_SVA_C
+- CVFI2_Sony_H
+- CVFI2_SVA_C
+- CVMA1_Sony_D
+- CVMA1_TOSHIBA_B
+- CVMANL1_TOSHIBA_B
+- CVMANL2_TOSHIBA_B
+- CVMAPAQP3_Sony_E
+- CVMAQP2_Sony_G
+- CVMAQP3_Sony_D
+- CVMP_MOT_FLD_L30_B
+- CVNLFI1_Sony_C
+- CVNLFI2_Sony_H
+- CVPA1_TOSHIBA_B
+- FI1_Sony_E
+- MR6_BT_B
+- MR7_BT_B
+- MR8_BT_B
+- MR9_BT_B
+- Sharp_MP_Field_1_B
+- Sharp_MP_Field_2_B
+- Sharp_MP_Field_3_B
+- Sharp_MP_PAFF_1r2
+- Sharp_MP_PAFF_2r
+- CVMP_MOT_FRM_L31_B
+3 test case failed due to unsupported bitstream.
+num_slice_groups_minus1 greater than zero is not supported.
+- FM1_BT_B
+- FM1_FT_E
+- FM2_SVA_C
+2 test case failed because SP_SLICE type is not supported.
+- SP1_BT_A
+- sp2_bt_b
+1 test case failed due to unsupported profile.
+- BA3_SVA_C
+
+140/147 testcases passed while testing JCT-VC-HEVC_V1 with
+GStreamer-H.265-V4L2-Gst1.0.
+
+1 testcase failed due to unsupported bitstream:
+- TSUNEQBD_A_MAIN10_Technicolor_2
+
+4 testcases failed due to unsupported resolution:
+- PICSIZE_A_Bossen_1
+- PICSIZE_B_Bossen_1
+- WPP_D_ericsson_MAIN10_2
+- WPP_D_ericsson_MAIN_2
+
+2 testcases failed due to CRC mismatch:
+- VPSSPSPPS_A_MainConcept_1
+- RAP_A_docomo_6
+
+235/305 testcases passed while testing VP9-TEST-VECTORS with GStreamer-VP9-V4L2-Gst1.0.
+
+64 testcases failed due to unsupported resolution.
+- vp90-2-02-size-08x08.webm
+- vp90-2-02-size-08x10.webm
+- vp90-2-02-size-08x16.webm
+- vp90-2-02-size-08x18.webm
+- vp90-2-02-size-08x32.webm
+- vp90-2-02-size-08x34.webm
+- vp90-2-02-size-08x64.webm
+- vp90-2-02-size-08x66.webm
+- vp90-2-02-size-10x08.webm
+- vp90-2-02-size-10x10.webm
+- vp90-2-02-size-10x16.webm
+- vp90-2-02-size-10x18.webm
+- vp90-2-02-size-10x32.webm
+- vp90-2-02-size-10x34.webm
+- vp90-2-02-size-10x64.webm
+- vp90-2-02-size-10x66.webm
+- vp90-2-02-size-16x08.webm
+- vp90-2-02-size-16x10.webm
+- vp90-2-02-size-16x16.webm
+- vp90-2-02-size-16x18.webm
+- vp90-2-02-size-16x32.webm
+- vp90-2-02-size-16x34.webm
+- vp90-2-02-size-16x64.webm
+- vp90-2-02-size-16x66.webm
+- vp90-2-02-size-18x08.webm
+- vp90-2-02-size-18x10.webm
+- vp90-2-02-size-18x16.webm
+- vp90-2-02-size-18x18.webm
+- vp90-2-02-size-18x32.webm
+- vp90-2-02-size-18x34.webm
+- vp90-2-02-size-18x64.webm
+- vp90-2-02-size-18x66.webm
+- vp90-2-02-size-32x08.webm
+- vp90-2-02-size-32x10.webm
+- vp90-2-02-size-32x16.webm
+- vp90-2-02-size-32x18.webm
+- vp90-2-02-size-32x32.webm
+- vp90-2-02-size-32x34.webm
+- vp90-2-02-size-32x64.webm
+- vp90-2-02-size-32x66.webm
+- vp90-2-02-size-34x08.webm
+- vp90-2-02-size-34x10.webm
+- vp90-2-02-size-34x16.webm
+- vp90-2-02-size-34x18.webm
+- vp90-2-02-size-34x32.webm
+- vp90-2-02-size-34x34.webm
+- vp90-2-02-size-34x64.webm
+- vp90-2-02-size-34x66.webm
+- vp90-2-02-size-64x08.webm
+- vp90-2-02-size-64x10.webm
+- vp90-2-02-size-64x16.webm
+- vp90-2-02-size-64x18.webm
+- vp90-2-02-size-64x32.webm
+- vp90-2-02-size-64x34.webm
+- vp90-2-02-size-64x64.webm
+- vp90-2-02-size-64x66.webm
+- vp90-2-02-size-66x08.webm
+- vp90-2-02-size-66x10.webm
+- vp90-2-02-size-66x16.webm
+- vp90-2-02-size-66x18.webm
+- vp90-2-02-size-66x32.webm
+- vp90-2-02-size-66x34.webm
+- vp90-2-02-size-66x64.webm
+- vp90-2-02-size-66x66.webm
+
+2 testcases failed due to unsupported format:
+- vp91-2-04-yuv422.webm
+- vp91-2-04-yuv444.webm
+
+2 testcases failed due to unsupported resolution after DRC:
+- vp90-2-21-resize_inter_320x180_5_1-2.webm
+- vp90-2-21-resize_inter_320x180_7_1-2.webm
+
+1 testcase failed with CRC mismatch:
+- vp90-2-22-svc_1280x720_3.ivf
+
+1 testcase failed due to unsupported stream:
+- vp90-2-16-intra-only.webm
+
+Changes in v3:
+- Rebase on linux-next master.
+- Reword the commit message of the node patch to explain the differences
+  from Glymur (Shawn).
+- Fix the non-pixel stream IDs, use 0x0940, 0x0944 and 0x0960 with mask 0x0
+  (Shawn).
+- Link to v2: https://lore.kernel.org/all/20261126-nord-iris-dts-v2-0-bb88dc5832ea@oss.qualcomm.com/
+
+Changes in v2:
+- Rebase on linux-next master and update the dependencies to their latest
+  revisions.
+- Fix the AXI clock and reset assignment of the iris node.
+- Split the iris node: common resources go in nord.dtsi, Nord Embedded
+  specific ones stay in nord-embedded.dtsi (Shawn).
+- Send the dt-bindings patch separately to the media tree, so this series now
+  only contains the DTS patches (Shawn).
+- List the dependencies explicitly in the cover letter instead of
+  prerequisite trailers (Shawn).
+- Drop the display driver series dependency (Shawn).
+- Collect Reviewed-by from Abel Vesa on the enable patches.
+- Link to v1: https://lore.kernel.org/all/20260919-nord-iris-v1-0-94428761ec06@oss.qualcomm.com/
+
+Signed-off-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
 ---
-Note: The GearVM PCIe nodes override the nord.dtsi nodes in place. The
-node names keep the unit address of the PARF register base from
-nord.dtsi, while "reg" is replaced with the firmware-managed ECAM base,
-so they no longer match. This triggers W=1 dtc simple_bus_reg warnings,
-which are known and acknowledged.
+Vishnu Reddy (3):
+      arm64: dts: qcom: nord: Add iris video node
+      arm64: dts: qcom: nord-ride-embedded: Enable iris video codec node
+      arm64: dts: qcom: nord-rrd: Enable iris video codec node
+
+ arch/arm64/boot/dts/qcom/nord-embedded.dtsi     | 88 +++++++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/nord-ride-embedded.dts |  6 ++
+ arch/arm64/boot/dts/qcom/nord-rrd.dts           |  6 ++
+ arch/arm64/boot/dts/qcom/nord.dtsi              | 28 ++++++++
+ 4 files changed, 128 insertions(+)
 ---
- arch/arm64/boot/dts/qcom/nord-gearvm.dtsi | 48 +++++++++++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/nord-ride.dts    | 16 +++++++++++
- arch/arm64/boot/dts/qcom/nord.dtsi        |  4 +--
- 3 files changed, 66 insertions(+), 2 deletions(-)
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+change-id: 20261126-nord-iris-dts-ebd62d247f79
 
-diff --git a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi b/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-index 5514f9a6f49f..77b1d98b23f3 100644
---- a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-+++ b/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-@@ -2098,6 +2098,54 @@ &i2c20 {
- 			     "perf";
- };
- 
-+&pcie0 {
-+	/delete-property/ num-lanes;
-+	/delete-property/ reg-names;
-+
-+	compatible = "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-+	reg = <0x50 0x00000000 0x0 0x10000000>;
-+	ranges = <0x01000000 0x0 0x00000000 0x0 0x40000000 0x0 0x100000>,
-+		 <0x02000000 0x0 0x40100000 0x0 0x40100000 0x0 0x7000000>,
-+		 <0x43000000 0x50 0x10100000 0x50 0x10100000 0x8 0x00000000>;
-+	power-domains = <&scmi5_pd 0>;
-+};
-+
-+&pcie1 {
-+	/delete-property/ num-lanes;
-+	/delete-property/ reg-names;
-+
-+	compatible = "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-+	reg = <0x48 0x00000000 0x0 0x10000000>;
-+	ranges = <0x01000000 0x0 0x00000000 0x0 0x50000000 0x0 0x100000>,
-+		 <0x02000000 0x0 0x50100000 0x0 0x50100000 0x0 0x7000000>,
-+		 <0x43000000 0x48 0x10100000 0x48 0x10100000 0x4 0x00000000>;
-+	power-domains = <&scmi6_pd 0>;
-+};
-+
-+&pcie2 {
-+	/delete-property/ num-lanes;
-+	/delete-property/ reg-names;
-+
-+	compatible = "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-+	reg = <0x40 0x00000000 0x0 0x10000000>;
-+	ranges = <0x01000000 0x0 0x00000000 0x0 0x60000000 0x0 0x100000>,
-+		 <0x02000000 0x0 0x60100000 0x0 0x60100000 0x0 0x7000000>,
-+		 <0x43000000 0x40 0x10100000 0x40 0x10100000 0x4 0x00000000>;
-+	power-domains = <&scmi32_pd 0>;
-+};
-+
-+&pcie3 {
-+	/delete-property/ num-lanes;
-+	/delete-property/ reg-names;
-+
-+	compatible = "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-+	reg = <0x4 0x00000000 0x0 0x10000000>;
-+	ranges = <0x01000000 0x0 0x00000000 0x0 0x70000000 0x0 0x100000>,
-+		 <0x02000000 0x0 0x70100000 0x0 0x70100000 0x0 0x7000000>,
-+		 <0x43000000 0x4 0x10100000 0x4 0x10100000 0x0 0x80000000>;
-+	power-domains = <&scmi33_pd 0>;
-+};
-+
- &qupv3_0 {
- 	compatible = "qcom,sa8797p-geni-se-qup",
- 		     "qcom,sa8255p-geni-se-qup";
-diff --git a/arch/arm64/boot/dts/qcom/nord-ride.dts b/arch/arm64/boot/dts/qcom/nord-ride.dts
-index 1af4117d24d7..3892830cc58a 100644
---- a/arch/arm64/boot/dts/qcom/nord-ride.dts
-+++ b/arch/arm64/boot/dts/qcom/nord-ride.dts
-@@ -45,6 +45,14 @@ &scmi3 {
- 	status = "okay";
- };
- 
-+&scmi5 {
-+	status = "okay";
-+};
-+
-+&scmi6 {
-+	status = "okay";
-+};
-+
- &scmi9 {
- 	status = "okay";
- };
-@@ -241,6 +249,14 @@ trip1 {
- 	};
- };
- 
-+&pcie0 {
-+	status = "okay";
-+};
-+
-+&pcie1 {
-+	status = "okay";
-+};
-+
- &uart4 {
- 	status = "okay";
- };
-diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
-index 56778dd444e4..1841cc651c63 100644
---- a/arch/arm64/boot/dts/qcom/nord.dtsi
-+++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-@@ -1034,8 +1034,8 @@ soc: soc@0 {
- 		compatible = "simple-bus";
- 		#address-cells = <2>;
- 		#size-cells = <2>;
--		dma-ranges = <0 0 0 0 0x10 0>;
--		ranges = <0 0 0 0 0x10 0>;
-+		dma-ranges = <0 0 0 0 0x100 0>;
-+		ranges = <0 0 0 0 0x100 0>;
- 
- 		gpi_dma2: dma-controller@800000 {
- 			compatible = "qcom,nord-gpi-dma", "qcom,sm6350-gpi-dma";
-
--- 
-2.43.0
+Best regards,
+--  
+Gourav Kumar <gourav.kumar@oss.qualcomm.com>
 
