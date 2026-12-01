@@ -1,69 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137111;
-	b=cHxQNHJ4hmDwvhao+6eRCWzseNhFPvuNGx0XDtbxyOf2/sHnlS/Cw+gA1Ri3Nv86nXWN
-	 ozHsdXEJ7r5SttlPbegKYwFJi2gsU+imYItyKp7NF1PeuwH1daXQZ6SeJGycBtZXC0erB
-	 HG8m7/cJMwnXQuVDrdWHtmXaKHw5iXH5Z9XJFoU3ESCLZzUtWVCtXomRowHqXVMkwhTdb
-	 AJnQE/H1nn7sa/yHukrDpzrhc2/gAq7lZmP/yOytGXKKHn8ZGfNbtUZhrJvZaHpw+293P
-	 +QeH+zy3l5m9/6N7nxz3CUKLTI1xW3B4Wllvz+Wv/fYWnu5EjlKAkQvmx5TTmyuSRaA==
+	t=1796137576;
+	b=cMfTgtCO/afj8rCHWvLJjp235oEv6tPgUdFINAWpRaWUb9YRsLbkhTh1rKRN+RAFQnwc
+	 lXEhESeg3gGbAWqalb6dE9oqnEA/LmoNRAx0AoVItIxDb5FIiFLSJ3wTgOXWJ8idDxQDJ
+	 r5SCSaS26muG+dWj/lAAfuHO86+cb8+TiUMA/ffn7j/0doHIHn72JNaAMQ081DDFfVqJZ
+	 jHCsFWMbktllUSMI/a8I3yqiD3SJ2edTOaqc+7SHOgtrThRxTUAyqJe3IX0HrTVFFfY/Y
+	 G6z0DgWdp8p+mPFCnzOenoxzawLqCOOI8gYiMcCYaFYRzeTaPWzy/TZH8o4mmoPNRIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137111;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KgYVYtB0N73y1IXDQszQFAd71Q45VxKMxTpfGO+XPvM=;
-	b=F737fX8YAPDr7EhQdFd+KRQPP3xNBu8Yvh+nYvoW0uXoQXWJKREXTdNha2C0uoyF4Mk3
-	 fQVdg3sEh3Y+nhUHuVRGV+FNyIX/pS9GHIBf5FNKzH+nbZ1H1YFl6uzXDVmU3WzYJfuY7
-	 QEJBdsLRGvy/UKqZRp/7jWgVi5HECTESnUW8bTzuiXv1yLl/RUU6yVQ8gCHgkjXWGrcQK
-	 2weZTcZ/Bxzz7X8v7Pz7+hcvJmdnjlZQ6ChcG1kM1r+5CgSOjulQlcx8MevcaK4q4JySU
-	 Wr7Lu3DcBSU+6NmwozN19OfOUQIYwi24CfzYsVwFZzyDPwlzvt+yAO8Djlm6Nh0XNXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137576;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=PBLSIkN8T+j/hgms0KT/TA93kwO7Hmq3BCo8/+HkbM8=;
+	b=sLspSn6X2NNa4D44gTtiee7Wkvod9aRlkMxFMHEOHF/6/tfSy5dSVNKVCdNF1W4xnkFn
+	 X24OLwYKCYXM2g0yQb/9wlGIqxmbV9e27ZKC4EV039yM2P65eaKcRhi8hf8CAsCit0RIr
+	 ChKGa443jmhW9zyeOHDYRLUHu8dr9Nu8PhTWo7yDghtKiRO1NO2bOayQDWEolJU0LwSNr
+	 5INARfQeTA1sEIEiWqEOvA/FNo0X+AAdIpApHKh/e3EitZ6n6qz3nD86DfbC3rc9532ca
+	 fDQPh53x2adcCTa6rXwHZvxPAIX+Khj3SY+O5By94lSL9c7VHybpjc12GKX99PgGOBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khSSKRY0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=I1EEjJLa;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BFB0606A688;
-	Tue,  1 Dec 2026 14:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44B71606A32D;
+	Tue,  1 Dec 2026 15:06:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44B71606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khSSKRY0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE6621F00932;
-	Tue,  1 Dec 2026 14:58:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796137110;
-	bh=KgYVYtB0N73y1IXDQszQFAd71Q45VxKMxTpfGO+XPvM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=khSSKRY0j4g6FeKGknp5npQXgYNywl0AYqWWN9UHyiTug16YPQaoWlGcywF5l9vgg
-	 QLbr3HCGUPLJMDetywJ2aMoEe9TEsVMdvnfAt+qGuDGGpo8pM21GY8iGNEH5LtW9lR
-	 BB5zw2izlfrKAI8w5z64otmPWTfq/04Px/BIZNpU0+n/Tx8q5vNfuVYmcY5zFV38Lr
-	 tWkhudxyOq5tuZLlaQ+yxIkV259nyuQf9lmrQI1eGFpcgd8Pxu39stmc3IRnYGkn3Q
-	 cYBQELdRpYc8+VP2xMnmhUliMiQoTsfURJ7HdGbulxUSlGUL0QSlHnQR3O6orYTC+M
-	 ZsWdB+gCFx77Q==
-From: Jisheng Zhang <jszhang@kernel.org>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=I1EEjJLa
+Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id C39E59A4;
+	Tue,  1 Dec 2026 16:03:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796137416;
+	bh=HUw7gWIYAtM7nSoKD/MLUrrQMMP+8J9+ptov+BrjpWk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=I1EEjJLatr8TEALRcGXZ0TpnQ3ng35+42Sqw9v9LeUZpjuU3SRvGoAdlIWM7w2awD
+	 Xm6EfpEHNmybPIxeb5tB2twC80SVh6cBWLJqj20hEt26a2Y1Fylql0mAF3bb73fhf4
+	 BlEC1xT/MBGcj7v7/pmT5oFPAZCvCKPC3ZJd6q9Q=
+Date: Wed, 2 Dec 2026 00:06:10 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: netdev@vger.kernel.org,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net-next v3 2/2] net: stmmac: Add glue layer for Synaptics SL2610 SoC
-Date: Tue,  1 Dec 2026 22:37:53 +0800
-Message-ID: <20261201143753.13916-3-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261201143753.13916-1-jszhang@kernel.org>
-References: <20261201143753.13916-1-jszhang@kernel.org>
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v5 00/11] media: imx8-isi: Add i.MX952 ISI support
+Message-ID: <20261201150610.GA356542@killaraus.ideasonboard.com>
+References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,242 +69,135 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
 
-Add dwmac glue driver to support the DesignWare-based GMAC controllers
-in the Synaptics SL2610 SoC.
+On Mon, Nov 16, 2026 at 11:28:18AM +0800, Guoniu Zhou wrote:
+> The series adds support for the i.MX952 Image Sensing Interface (ISI),
+> which is a minor silicon revision of the i.MX95 ISI.
+> 
+> The i.MX952 ISI reuses the i.MX95 ISI core with the same 8-channel
+> pipeline and 4 pixel link inputs. The key hardware improvement is the
+> addition of RAW10/12/14 output LSB alignment, which allows the ISI to
+> output right-aligned RAW data directly, matching the V4L2 format
+> requirement without the RAW16 workaround needed on earlier platforms.
+> 
+> The series is organized as follows:
+> 
+>    1. Reorder mxc_imx95_data definition to follow mxc_imx93_data,
+>       matching the order in the of_match array.
+>    2. Extend output format mask to 7 bits unconditionally since
+>       bit 30 is unused on older platforms.
+>    3. Support mbus_code filtering in mxc_isi_format_enum().
+>    4. Reuse mxc_isi_format_enum() in capture format enumeration.
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
----
- drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 ++
- drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
- .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 183 ++++++++++++++++++
- 3 files changed, 195 insertions(+)
- create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+I have sent a pull request for v7.5 with patches 1 to 4.
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-index c6559e749c0c..79ffebcaba0e 100644
---- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
-+++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-@@ -310,6 +310,17 @@ config DWMAC_SUN55I
- 	  stmmac device driver. This driver is used for A523/T527
- 	  GMAC200 ethernet controller.
- 
-+config DWMAC_SYNA
-+	tristate "Synaptics SL2610 DWMAC support"
-+	depends on OF && HAS_DMA && (ARCH_BERLIN || COMPILE_TEST)
-+	select MFD_SYSCON
-+	help
-+	  Support for the Synaptics SL2610 DesignWare Ethernet MAC glue.
-+	  This configures the PHY interface through the system controller.
-+
-+	  To compile this driver as a module, choose M here. The module
-+	  will be called dwmac-syna.
-+
- config DWMAC_THEAD
- 	tristate "T-HEAD dwmac support"
- 	depends on OF && (ARCH_THEAD || COMPILE_TEST)
-diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
-index b16a456b730e..d132353e9403 100644
---- a/drivers/net/ethernet/stmicro/stmmac/Makefile
-+++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
-@@ -35,6 +35,7 @@ obj-$(CONFIG_DWMAC_STM32)	+= dwmac-stm32.o
- obj-$(CONFIG_DWMAC_SUNXI)	+= dwmac-sunxi.o
- obj-$(CONFIG_DWMAC_SUN8I)	+= dwmac-sun8i.o
- obj-$(CONFIG_DWMAC_SUN55I)	+= dwmac-sun55i.o
-+obj-$(CONFIG_DWMAC_SYNA)	+= dwmac-syna.o
- obj-$(CONFIG_DWMAC_THEAD)	+= dwmac-thead.o
- obj-$(CONFIG_DWMAC_ULTRARISC)	+= dwmac-ultrarisc.o
- obj-$(CONFIG_DWMAC_DWC_QOS_ETH)	+= dwmac-dwc-qos-eth.o
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-new file mode 100644
-index 000000000000..b245c6cbed99
---- /dev/null
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-@@ -0,0 +1,183 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Synaptics DWMAC platform driver
-+ *
-+ * Copyright (C) 2026 Synaptics Incorporated
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ *
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/list.h>
-+#include <linux/module.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/mutex.h>
-+#include <linux/of.h>
-+#include <linux/of_device.h>
-+#include <linux/of_net.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+#include "stmmac_platform.h"
-+
-+#define CTL_PHY_INTF_SEL	GENMASK(4, 1)
-+#define CTL_PHY_INTF_RGMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RGMII)
-+#define CTL_PHY_INTF_RMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RMII)
-+
-+#define SYNA_RGMII0_CTRL	0xa18
-+#define SYNA_RGMII1_CTRL	0xa3c
-+#define SYNA_TW_PORT_CTRL	0xa04
-+#define SYNA_MDIO_MASTER_SEL	BIT(4)
-+
-+struct syna_dwmac {
-+	struct plat_stmmacenet_data *plat;
-+	struct regmap *regmap;
-+	u32 rgmii_ctl;
-+	struct device *dev;
-+	struct list_head mdio_owner;
-+};
-+
-+/* Protect the list of MDIO providers, keyed by their shared syscon regmap. */
-+static DEFINE_MUTEX(syna_mdio_lock);
-+static LIST_HEAD(syna_mdio_owners);
-+
-+static void syna_dwmac_release_mdio(void *data)
-+{
-+	struct syna_dwmac *dwmac = data;
-+
-+	guard(mutex)(&syna_mdio_lock);
-+	list_del(&dwmac->mdio_owner);
-+}
-+
-+static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
-+{
-+	struct syna_dwmac *owner;
-+
-+	if (!dwmac->plat->mdio_node ||
-+	    !of_device_is_available(dwmac->plat->mdio_node))
-+		return 0;
-+
-+	scoped_guard(mutex, &syna_mdio_lock) {
-+		list_for_each_entry(owner, &syna_mdio_owners, mdio_owner) {
-+			if (owner->regmap == dwmac->regmap)
-+				return dev_err_probe(dwmac->dev, -EINVAL,
-+						     "Shared MDIO bus already owned by %s\n",
-+						     dev_name(owner->dev));
-+		}
-+
-+		list_add(&dwmac->mdio_owner, &syna_mdio_owners);
-+	}
-+
-+	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio,
-+					dwmac);
-+}
-+
-+static int syna_dwmac_set_phy_intf_sel(void *bsp_priv, u8 phy_intf_sel)
-+{
-+	struct syna_dwmac *dwmac = bsp_priv;
-+	u32 phyif;
-+
-+	switch (phy_intf_sel) {
-+	case PHY_INTF_SEL_RMII:
-+		phyif = CTL_PHY_INTF_RMII;
-+		break;
-+	case PHY_INTF_SEL_RGMII:
-+		phyif = CTL_PHY_INTF_RGMII;
-+		break;
-+	default:
-+		dev_err(dwmac->dev, "unsupported phy interface %s\n",
-+			phy_modes(phy_intf_sel));
-+		return -EINVAL;
-+	}
-+
-+	return regmap_update_bits(dwmac->regmap, dwmac->rgmii_ctl, CTL_PHY_INTF_SEL, phyif);
-+}
-+
-+static int syna_dwmac_init(struct device *dev, void *priv)
-+{
-+	struct syna_dwmac *dwmac = priv;
-+	u32 mdio_sel;
-+
-+	/* Only the MAC providing the shared MDIO bus selects its master. */
-+	if (!dwmac->plat->mdio_node ||
-+	    !of_device_is_available(dwmac->plat->mdio_node))
-+		return 0;
-+
-+	/* Interface-control offsets identify the hardware MAC, unlike aliases. */
-+	switch (dwmac->rgmii_ctl) {
-+	case SYNA_RGMII0_CTRL:
-+		mdio_sel = 0;
-+		break;
-+	case SYNA_RGMII1_CTRL:
-+		mdio_sel = SYNA_MDIO_MASTER_SEL;
-+		break;
-+	default:
-+		return dev_err_probe(dev, -EINVAL,
-+				     "Unknown Ethernet interface register %#x\n",
-+				     dwmac->rgmii_ctl);
-+	}
-+
-+	return regmap_update_bits(dwmac->regmap, SYNA_TW_PORT_CTRL,
-+				  SYNA_MDIO_MASTER_SEL, mdio_sel);
-+}
-+
-+static int syna_dwmac_probe(struct platform_device *pdev)
-+{
-+	struct stmmac_resources stmmac_res;
-+	struct plat_stmmacenet_data *plat;
-+	struct syna_dwmac *dwmac;
-+	int ret;
-+
-+	ret = stmmac_get_platform_resources(pdev, &stmmac_res);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret,
-+				     "failed to get resources\n");
-+
-+	plat = devm_stmmac_probe_config_dt(pdev, stmmac_res.mac);
-+	if (IS_ERR(plat))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(plat),
-+				     "dt configuration failed\n");
-+
-+	dwmac = devm_kzalloc(&pdev->dev, sizeof(*dwmac), GFP_KERNEL);
-+	if (!dwmac)
-+		return -ENOMEM;
-+
-+	dwmac->regmap = syscon_regmap_lookup_by_phandle_args(pdev->dev.of_node,
-+							     "syna,syscon", 1,
-+							     &dwmac->rgmii_ctl);
-+	if (IS_ERR(dwmac->regmap))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(dwmac->regmap),
-+				     "Failed to get syscon regmap\n");
-+
-+	dwmac->dev = &pdev->dev;
-+	dwmac->plat = plat;
-+	plat->bsp_priv = dwmac;
-+	plat->init = syna_dwmac_init;
-+	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
-+
-+	ret = syna_dwmac_claim_mdio(dwmac);
-+	if (ret)
-+		return ret;
-+
-+	return devm_stmmac_pltfr_probe(pdev, plat, &stmmac_res);
-+}
-+
-+static const struct of_device_id syna_dwmac_match[] = {
-+	{ .compatible = "syna,sl2610-dwmac" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, syna_dwmac_match);
-+
-+static struct platform_driver syna_dwmac_driver = {
-+	.probe = syna_dwmac_probe,
-+	.driver = {
-+		.name = "syna-dwmac",
-+		.pm = &stmmac_pltfr_pm_ops,
-+		.of_match_table = syna_dwmac_match,
-+	},
-+};
-+module_platform_driver(syna_dwmac_driver);
-+
-+MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
-+MODULE_DESCRIPTION("Synaptics DWMAC platform driver");
-+MODULE_LICENSE("GPL");
+>    5. Apply RAW output format workaround at runtime, storing the
+>       actual hardware format in the format table.
+>    6. Add RAW14 output format support (available from i.MX8ULP).
+>    7. Select MSB-aligned RAW input from pixel link on i.MX95.
+>    8. Exclude RAW10/12/14 output formats on i.MX95.
+>    9. Add the i.MX952 compatible string to the DT binding.
+>   10. Add the i.MX952 platform data and of_match entry.
+>   11. Enable RAW10/12/14 output LSB alignment on i.MX952.
+> 
+> Review status
+> ==============
+> 
+> Most review comments received on previous revisions have been addressed
+> and several patches have already collected Reviewed-by/Acked-by tags.
+> 
+> The only remaining open topic in this series is the RAW alignment
+> handling discussed at:
+> 
+> https://lore.kernel.org/all/ar028ZyZg56Mk60M@lizhi-Precision-Tower-5810/
+> https://lore.kernel.org/all/ar00qevdwDHYAEy9@SMW015318/
+> 
+> The discussion affects the final patch:
+> 
+>   media: imx8-isi: Enable RAW10/12/14 output LSB alignment on i.MX952
+>   media: imx8-isi: Select MSB-aligned RAW input from pixel link on i.MX95
+> 
+> I would especially appreciate Laurent Pinchart's feedback on the
+> proposed approach, as this is the last unresolved topic before the
+> series is ready for merging.
+> 
+> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+> ---
+> Changes in v5:
+> - Rebase to latest media/next(7969a6f407cf)
+> - [3/11] Clarify that this preparatory patch introduces no functional change (Laurent)
+> - Collect Reviewed-by tags
+> - Link to v4: https://lore.kernel.org/r/20260929-isi_imx952-v4-0-e69f89c7c651@oss.nxp.com
+> 
+> Changes in v4:
+> - Rebase to latest media/next(2dcdfb625c3b)
+> - Split the original patch 5/5 into multiple focused patches:
+>   patches 3-8 are new, each addressing a specific aspect
+> - [3/11] New: Support mbus_code filtering in mxc_isi_format_enum()
+> - [4/11] New: Reuse mxc_isi_format_enum() in capture format enumeration
+> - [5/11] New: Apply RAW output format workaround at runtime
+> - [6/11] New: Add RAW14 output format support
+> - [7/11] New: Select MSB-aligned RAW input from pixel link on i.MX95
+> - [8/11] New: Exclude RAW10/12/14 output formats on i.MX95
+> - [11/11] Split RAW_IN_MSB_ALIGN into a separate preceding patch
+> - [11/11] Split RAW format table and RAW14 changes into separate preceding patches
+> - [11/11] Move isi_out_raw_shifted() to regs.h in the preceding workaround patch
+> - [11/11] Rewrite commit message
+> - Link to v3: https://lore.kernel.org/r/20260915-isi_imx952-v3-0-3d8ff1363dda@oss.nxp.com
+> 
+> Changes in v3:
+> - [1/5] Add Reviewed-by tag from Laurent
+> - [2/5] Use unconditional 7-bit mask instead of per-platform approach (Laurent)
+> - [2/5] Drop Reviewed-by from Frank Li due to significant change and request to review again
+> - [3/5] Add Reviewed-by/Acked-by tag from Frank, Laurent and Dooley
+> - [4/5] Extend mask globally instead of per-platform (Laurent)
+> - [4/5] Add Reviewed-by tag from Frank
+> - [5/5] Use CHNL_IMG_CTRL_FORMAT_MASK instead of the removed per-platform format_mask (Laurent)
+> - [5/5] Derive raw_out_lsb from the model field instead of dedicated platform data (Laurent)
+> - [5/5] Clarify the CHNL_IMG_CTRL_FORMAT_RAW14 comment: the format is documented
+>   on i.MX{8ULP,91,93,95,952} but only used on i.MX952
+> - [5/5] Rewrite commit message to explain why the RAW16 workaround fails on i.MX95+ (Laurent)
+> - [5/5] Add Reviewed-by tag from Frank
+> - Drop "Remove unused model field" patch; model field is now used to derive
+>   raw_out_lsb capability (Laurent)
+> - Link to v2: https://lore.kernel.org/r/20260831-isi_imx952-v2-0-fafdb4b446d4@oss.nxp.com
+> 
+> Changes in v2:
+> - Use fallback compatible fsl,imx95-isi for imx952 (Frank)
+> - Remove unused model field from platform data (Frank)
+> - Add Reviewed-by tag from Frank Li for patch 1/6 and 2/6
+> - Link to v1: https://lore.kernel.org/r/20260826-isi_imx952-v1-0-cbfaaa3f0000@oss.nxp.com
+> 
+> ---
+> Guoniu Zhou (11):
+>       media: imx8-isi: Reorder mxc_imx95_data to follow mxc_imx93_data
+>       media: imx8-isi: Extend output format mask to 7 bits
+>       media: imx8-isi: Support mbus_code filtering in format enumeration
+>       media: imx8-isi: Reuse mxc_isi_format_enum() in capture format enumeration
+>       media: imx8-isi: Apply RAW output format workaround at runtime
+>       media: imx8-isi: Add RAW14 output format support
+>       media: imx8-isi: Select MSB-aligned RAW input from pixel link on i.MX95
+>       media: imx8-isi: Exclude RAW10/12/14 output formats on i.MX95
+>       media: dt-bindings: nxp,imx8-isi: Add i.MX952 ISI compatible string
+>       media: imx8-isi: Add i.MX952 ISI support
+>       media: imx8-isi: Enable RAW10/12/14 output LSB alignment on i.MX952
+> 
+>  .../devicetree/bindings/media/nxp,imx8-isi.yaml    |  18 ++--
+>  .../media/platform/nxp/imx8-isi/imx8-isi-core.c    |  37 ++++---
+>  .../media/platform/nxp/imx8-isi/imx8-isi-core.h    |   7 +-
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c  |  56 ++++++++++-
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c |   2 +-
+>  .../media/platform/nxp/imx8-isi/imx8-isi-regs.h    |  22 ++++-
+>  .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 110 ++++++++++-----------
+>  7 files changed, 171 insertions(+), 81 deletions(-)
+> ---
+> base-commit: 7969a6f407cf55b5254c824c87875452655ef11e
+> change-id: 20260817-isi_imx952-66ca65f9b638
+
 -- 
-2.55.0
+Regards,
 
+Laurent Pinchart
