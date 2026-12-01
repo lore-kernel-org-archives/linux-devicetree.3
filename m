@@ -1,47 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118645;
-	b=1I70vil68tgyD7JRWWOcKKe+cwMOo3WMGVlwESETqfinuxCasmKOrKRL+KVSK3jEfoPO
-	 uQdfnkTTUNuC7xlYoP1QRTkZfR2tCWTaBmO4csKd2Iiom2I7q84ApJkE7DWQ5/PgVmth0
-	 Hx1MtXeNzISXtrix+iJXEoQlOlYhocAbTlSzwPUOERUs/GKdSESnCFT6E/eKhc7q7Xd9s
-	 P/qfPuSQ0oqp0R22QOG4lq+nohaOM14YjrX2ARuwoynOkTFSoPNcxNVFkw/N7EXHzX7io
-	 +Eqets+m1C9iaLoNIaauvmXI713/hftIHu6VB3eJcmYO3Q08JChuEbhS0BQUbNbKSPA==
+	t=1796118810;
+	b=DGnO+fMLaArtENRA1CMp/JPJtC8uICLmsNO8GFEUpwI5OzG5yHf8lSEhJgnb6e2gc2br
+	 pdtONPzGLTTdV4/dpJStpQ+mpA23mgWXhzLmVQ2V3JHuIO+gd4n0Ydjdm2l+jwsTyG1jc
+	 TNY2Wc1GggiOPGNKC/H7VLrQIR9xKthUolTzOkq048OrQSg+pYeShJMWxxwwOZf4WnO3p
+	 99d0CfCn7h9srNq4QoMjyzRyK54L0X5b3A2GqWIFI3bqPBU0ycJt8BFR8v5ES5MzJRHDE
+	 NjgC/xpYNPlO+sNRJQ02D+vWuHkqoS5pHXPicNehMlvaI3c+MYedrDh17t12oLYZrdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118645;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2RZ4jW9Pf6Wvz3bN+pSkmF5xdNjWG49VEoFrHXlNkOo=;
-	b=lAgOhuAo+zKikgV3JlYm/cTy/H/rlepk27MzHqhgy7FD391ihUCOtVbbV/4B2k4MAP02
-	 tlTjSX2V5hSdZp8R1PTrn0pSed6+lfJqalaDqb87uh7M4SNwaU6nTVh7QRBTxSvWTR/AJ
-	 uTJT+aFz50O2d/pq7krCTPkSDtMj71RjH9nYvpEhIfwDytPg9JlgPO9AvQqBaKRDknwde
-	 yieeaZVRUNH9etn5Qdrp7AgJrplvY2KcrdfvpYawjtU0Fqs+P57APfz5cnkF6PggpNxNm
-	 PUviDMnr8xVrv/UnZxakoWOeTOBKeHrDqyiIlCXE51cy6JYdVq2sLvTkXKM08lfYuwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118810;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=K3H5Ow2ZFzhD6XI8W/vf4dkP0CrNNnw04Fp4tXeYrnc=;
+	b=bSRA9BHfMxA/vgcN+1Hu9MJ0BaHe0/JyEiBBcDpt3OP4t+SxlY9XdUR9vXSziD2kYtqb
+	 RUX7y9U0/lrDXffi12hDjXn2M55BsgamUDM6WUKTDxWWuYaGiVmctnowMM1zuFhZ3AMOZ
+	 hjvL3tkT+f+7JtnpT6gRVnB+Vzok9m0nd4SUp4BCMFt+o/qf8DFrx/PLV6QFTUnVSLar6
+	 tT7dkX/upBfBbMNYl44v5aa1i/Ix10r9pCRcMhd0FvdPQViZ/qsyHq9fn/2bjmSH8zeHy
+	 iK0LMETENTrb+zNcTHPLsUY0Oa0HWaPbx7j61a574apeKKvazZ+k2mf2BVR5RB6Yx/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zknx/+xC";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=O1cRIex1;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5831D606A336;
-	Tue,  1 Dec 2026 09:50:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 946F9606A33E
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 09:53:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 946F9606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zknx/+xC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39DED1F0089A;
-	Tue,  1 Dec 2026 09:50:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796118645;
-	bh=2RZ4jW9Pf6Wvz3bN+pSkmF5xdNjWG49VEoFrHXlNkOo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Zknx/+xC+706QKS3oU13ryhXFzL/hmDzNXh7Xz/fIno7EDnQ/VRbNEifFK71hi713
-	 5wKLLw8akK3CU0Zvcxwt+3r7ruR8w7z6ATHfJ0l2wMM4dKW+tJy8txxOVSS7ugNtTN
-	 P/GGJmbzwpiQIa+42lYR8liplQh+rC52AnBTS35FkpXodaqyezJ9H4eeUhDhs1g6C/
-	 b5Ldep92ml+oTTxAeykIjH1RC/4LTTyspLzcvkao7n3Pi5z8ngF6YOZ6q5TTKCTXfX
-	 Vm32FaFo9n1vCPSBF5VlA4RTPEb2A0tX5KOd4i/+AVolE9AEp3kRUuH9I/tjcDLvLL
-	 bOBAtXbOgQJzg==
-Message-ID: <6184ffbb-e4db-4ee3-8078-c178079fa866@kernel.org>
-Date: Tue, 1 Dec 2026 10:50:37 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=O1cRIex1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=from:to:cc:subject:date:message-id
+	:in-reply-to:references:mime-version:content-transfer-encoding;
+	 s=k1; bh=K3H5Ow2ZFzhD6XI8W/vf4dkP0CrNNnw04Fp4tXeYrnc=; b=O1cRIe
+	x1P8XzAosce9YoJFWupQlqXnW/X6wzZoJ1W5UMTx167y3U7v/y28/+I8mEbWNPRR
+	5eHQpUo3Qk7Z5GLZEcywSCIUFrClfhaTY0dLqx6of37l3JlnYxAJKva8E1fi6YcT
+	GtYksDHwQzc1jBRdH46w0h/9LA1gDna+8Ax04K+UzyuOc+cPbTSxY4ahsspmWhQp
+	rpvwBEa+cvOcIkrPZxP0+lfnSvml2QPFcp1Ii8W0pN6ixyG6NQZUNdVhTRCcVsEZ
+	cRDLhgoiZofP+fsfSYB4Dwyrj/Lq+fRHFHXQh+FMeRLmwsEXO5/sdMZXnv1QPzGR
+	6oN86oAbBDEsRP9A==
+Received: (qmail 218376 invoked from network); 1 Dec 2026 10:53:17 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 1 Dec 2026 10:53:17 +0100
+X-UD-Smtp-Session: l3s3148p1@ThPafo9hYrEujnuD
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: linux-renesas-soc@vger.kernel.org
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	linux-i3c@lists.infradead.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH 1/2] dt-bindings: i3c: renesas,i3c: add R-Car Gen5 support
+Date: Tue,  1 Dec 2026 10:52:58 +0100
+Message-ID: <20261201095257.4446-5-wsa+renesas@sang-engineering.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201095257.4446-4-wsa+renesas@sang-engineering.com>
+References: <20261201095257.4446-4-wsa+renesas@sang-engineering.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,80 +74,170 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 5/5] MAINTAINERS: Add entry for SpacemiT timer
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
- <tglx@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
- =?UTF-8?B?RnLDqWTDqXJpYyBNYWjDqQ==?= <frederic.mahe@cirad.fr>,
- Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>
-References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
- <20261201-spacemit-soc-timer-v4-5-738bd5a1f8ec@linux.spacemit.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261201-spacemit-soc-timer-v4-5-738bd5a1f8ec@linux.spacemit.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 01/12/2026 07:01, Troy Mitchell wrote:
-> Add a maintainer entry for the SpacemiT K1/K3 timer binding and
-> clocksource driver.
-> 
-> Tested-by: Frédéric Mahé <frederic.mahe@cirad.fr> # BPI-F3
-> Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
-> Reviewed-by: Anand Moon <linux.amoon@gmail.com>
-> Tested-by: Anand Moon <linux.amoon@gmail.com>
-Really, what was tested here?
+X5H is the first member of the R-Car Gen5 family. The biggest change is
+that only one interrupt is used instead of many. Also, only one reset is
+needed.
 
-Best regards,
-Krzysztof
+Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+---
+
+Passed 'dt_binding_check' and 'dtbs_check' for all users of this I3C
+controller here.
+
+ .../devicetree/bindings/i3c/renesas,i3c.yaml  | 108 ++++++++++++------
+ 1 file changed, 70 insertions(+), 38 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml b/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml
+index a20d875086d4..ceff97a5ddf7 100644
+--- a/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml
++++ b/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml
+@@ -22,51 +22,59 @@ properties:
+               - renesas,r9a09g056-i3c # RZ/V2N
+               - renesas,r9a09g057-i3c # RZ/V2H(P)
+           - const: renesas,r9a09g047-i3c
++      - items:
++          - enum:
++              - renesas,r8a78000-i3c # R-Car X5H
++          - const: renesas,rcar-gen5-i3c
+ 
+   reg:
+     maxItems: 1
+ 
+   interrupts:
+-    items:
+-      - description: Non-recoverable internal error interrupt
+-      - description: Normal transfer error interrupt
+-      - description: Normal transfer abort interrupt
+-      - description: Normal response status buffer full interrupt
+-      - description: Normal command buffer empty interrupt
+-      - description: Normal IBI status buffer full interrupt
+-      - description: Normal Rx data buffer full interrupt
+-      - description: Normal Tx data buffer empty interrupt
+-      - description: Normal receive status buffer full interrupt
+-      - description: START condition detection interrupt
+-      - description: STOP condition detection interrupt
+-      - description: Transmit end interrupt
+-      - description: NACK detection interrupt
+-      - description: Arbitration lost interrupt
+-      - description: Timeout detection interrupt
+-      - description: Wake-up condition detection interrupt
+-      - description: HDR Exit Pattern detection interrupt
+-    minItems: 16
++    oneOf:
++      - items:
++          - description: Non-recoverable internal error interrupt
++          - description: Normal transfer error interrupt
++          - description: Normal transfer abort interrupt
++          - description: Normal response status buffer full interrupt
++          - description: Normal command buffer empty interrupt
++          - description: Normal IBI status buffer full interrupt
++          - description: Normal Rx data buffer full interrupt
++          - description: Normal Tx data buffer empty interrupt
++          - description: Normal receive status buffer full interrupt
++          - description: START condition detection interrupt
++          - description: STOP condition detection interrupt
++          - description: Transmit end interrupt
++          - description: NACK detection interrupt
++          - description: Arbitration lost interrupt
++          - description: Timeout detection interrupt
++          - description: Wake-up condition detection interrupt
++          - description: HDR Exit Pattern detection interrupt
++      - items:
++          - description: Main interrupt
+ 
+   interrupt-names:
+-    items:
+-      - const: ierr
+-      - const: terr
+-      - const: abort
+-      - const: resp
+-      - const: cmd
+-      - const: ibi
+-      - const: rx
+-      - const: tx
+-      - const: rcv
+-      - const: st
+-      - const: sp
+-      - const: tend
+-      - const: nack
+-      - const: al
+-      - const: tmo
+-      - const: wu
+-      - const: exit
+-    minItems: 16
++    oneOf:
++      - items:
++          - const: ierr
++          - const: terr
++          - const: abort
++          - const: resp
++          - const: cmd
++          - const: ibi
++          - const: rx
++          - const: tx
++          - const: rcv
++          - const: st
++          - const: sp
++          - const: tend
++          - const: nack
++          - const: al
++          - const: tmo
++          - const: wu
++          - const: exit
++      - items:
++          - const: main
+ 
+   clocks:
+     items:
+@@ -89,11 +97,13 @@ properties:
+     items:
+       - description: Reset signal
+       - description: APB interface reset signal/SCAN reset signal
++    minItems: 1
+ 
+   reset-names:
+     items:
+       - const: presetn
+       - const: tresetn
++    minItems: 1
+ 
+ required:
+   - compatible
+@@ -137,10 +147,32 @@ allOf:
+         clock-names:
+           minItems: 3
+         interrupts:
++          minItems: 16
+           maxItems: 16
+         interrupt-names:
++          minItems: 16
+           maxItems: 16
+ 
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: renesas,rcar-gen5-i3c
++    then:
++      properties:
++        clocks:
++          maxItems: 2
++        clock-names:
++          maxItems: 2
++        resets:
++          maxItems: 1
++        reset-names:
++          maxItems: 1
++        interrupts:
++          maxItems: 1
++        interrupt-names:
++          maxItems: 1
++
+ unevaluatedProperties: false
+ 
+ examples:
+-- 
+2.53.0
+
