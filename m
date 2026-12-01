@@ -1,59 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111597;
-	b=0hYzg7IvNd5dtj6g71UaJd+i3gvgReHAJRJAzBCRN23dcAzVmkbSbJ5yxWs0ioU7tyDb
-	 5WmKAtNFV4yButqsEHxh1r+9aTuMmxrvYcDtXNuSQXfuxDkKj2BuXDiCNvLvkQpaqxFIs
-	 yS/xcdGUxwRTXiCVCwaxZPBj4rk+Zs5gTFHY/F2a4cRVYsIfpAosOm9RjJbJf5WBBxwdM
-	 ZiI8tE7FCtojCohIGryUbgeLxU+yxnfj717e0W8dQuAcRADjfvqxVuL4xgL3O9+WuDW2B
-	 Y/0MNUpsDW7n916DBHEFQDbW1Z8rSuP0u0IesdG0tBYiDs0HlNZZQ0mtJZxqW8Gj8rQ==
+	t=1796112239;
+	b=3CLQUz6KA4ZWx1/lainskJvwd0neInLFiPhLVz1MOXtcLTVa2MFk3uHtGOvkcSnx5Oly
+	 iGmdRB8kNY+wrjM7D2+MSakznw/St1uhg82UWx+ydb7buWK4+Dgdoi31SAhlqBPAymxvU
+	 HXm5VPACaHd8+cFKeUNmmetzejgys9Y1QSBKkb6xz6bSDTkjayeRq9CtslMsUXSAs9vk7
+	 qnnurJTSmr8GVZe+xK7ubTm2DSajfoVEVtCfKoueaVGG3ELZyGHvOM8kj4ZY0hTrrEjlw
+	 t+KD5R3As+Xysik4PMn+wgV2NOvvzHPYjwMyI37/7eNROrcvUg/2g78aZlOuAiGgrBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111597;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mRi0+7SWnLBDNSUWyXrf/Kx0g/IYyBzkLPFV+PL/vXM=;
-	b=iTBK51kbffRxUWOVu7wnUSu29ATqBMgAYqhuA8M9/7xZPPLntqg76qICael1uutowUpN
-	 cnD+hdWVe6x15Btswg8j1s1+QiM/Rxsdxd7SdEhOOvQkxQwzzonShn6kWtt/3o8fyAwRT
-	 6Nfj9cL80MRSzn865Dz28HlEfmLNOymB60DljpqVcggf5K7mlYRrH4514ExH8zqkSUXEI
-	 lRPkMbBtTJ61yNWE6GonO2R4DIg7PxPLLzFvFxDZi0rBXTMN1Y19ejLyDMzx72XhrAFKd
-	 bkR0dimDlvOqlkScmeHOr/t8Orr56UaQ7FOx+xd0b7+VVoHGFKigjvSYNulVm0pVdlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112239;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=fs7V9pBcmnNI6oQZUeQuVeUdCpy9wqbv2+5o1Pec6Nc=;
+	b=t1mAHpWwU4zynX1P2sowjqHwHYOxPJuyvMGCXMMz5diti37W2wCyEYDXaCJJIBRG/fjj
+	 1rXHADq/TJ0KvShrfAPIiq2+DIFnI7mJORBqcNsHJXrgw6f+p4GlmcM7IdxPcEOKaUTZ1
+	 szs5vN4FuhtvnMab2XpUDwDxhZ0bpYSGjpbSwW3W4Zd12EuTo4+k5A5OybAOeFrt7mrYW
+	 PCSfb7KlqOcn9EBabmoHkPg4GDYP22LBAVurTUyrQ4cRLZBqXMK3m1ZHV6pKpH34D4Yp4
+	 kqtvJNZiu3XruB1LSRm9vO6/jP1dnV12ov28wL0cyZFhC7A1c0W6XD1gFasy5hwjFCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X4qT0JxM;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=lSFFdBpD;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="jta/vZTJ";
+	arc=none smtp.remote-ip=103.168.172.137
+Received: from flow-a2-smtp.messagingengine.com (flow-a2-smtp.messagingengine.com [103.168.172.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B91E5606A320;
-	Tue,  1 Dec 2026 07:53:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B91E5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFEB0606A31A
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 08:03:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFEB0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X4qT0JxM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796111595;
-	bh=iYvsnSz6mm0BjHCY2H7Minradpeb54X02jxYlY4Co5s=;
-	h=From:Date:Subject:To:Cc:From;
-	b=X4qT0JxMEkUu/GJ3mO54oBlDr8rG8SvTPqznjBSaDvKUk5/u9Sl4KBQVaXNjxqDrZ
-	 PTqo8tpg46JaQYJ68lC+DKiaMr3MHWSg+yYkF3ypl8NYSEfcrP95KQEL0kKqlXELTz
-	 JUIE5e1LphJSCzssIufbzc8SGiCSX3qTdhMgxqFxgDHh6GFwR+YnVxZoxFiuaMf74k
-	 DDrpSGJQj/SBh0w4bcVdajB511Cs4gpH70txSTnAZvX3VI035gv9hqK6zox9QMt0yE
-	 BhWlXTn7KFKj5th9PLd1qy7pcwwP8ArfYdxCjg0T51Zm88F28tVI9BfD7p6vzilmE0
-	 ROAETlF5BpAPw==
-Received: from yukiji.home (unknown [100.64.0.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: laeyraud)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 5FDED17E0390;
-	Tue, 01 Dec 2026 08:53:14 +0100 (CET)
-From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-Date: Tue, 01 Dec 2026 08:53:01 +0100
-Subject: [PATCH] dt-bindings: phy: mediatek,xsphy: Add support for MT8189
- SoC
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=lSFFdBpD;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=jta/vZTJ
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id CAA231380D8B
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 03:03:57 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Tue, 01 Dec 2026 03:03:57 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796112228;
+	 x=1796115828; bh=fs7V9pBcmnNI6oQZUeQuVeUdCpy9wqbv2+5o1Pec6Nc=; b=
+	lSFFdBpDcbsVanTXakTL0e5ebfWWYxu6BAtEiV8S7xCfnU32Db/XWlbvialqVswT
+	1DWrVqKalufK8Z3DKeMV9mJGXc5rsMUAfTqaFNndBwEhJNSfV66xyM5O3jACjGLh
+	OiInQN31avK8LdOrglhbC0qk5yAT3eVNPmiTKTnEH46LQan2R1vKFMARJlZGEOsJ
+	CZwaGh5QOzNKPkGtB9kAXWu8M1u/5yAI72Vrj6gZCPxu0EXRebDq2CZ6Ju3njqKh
+	X1XSJeXJiXx1ne4GSNp+G85pMD24GsVIa+qjqdqkIFIU5wyGs4eycg7bevxTnlE4
+	ZKzw1hRWDHudv89fpcCNng==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796112228; x=
+	1796115828; bh=fs7V9pBcmnNI6oQZUeQuVeUdCpy9wqbv2+5o1Pec6Nc=; b=j
+	ta/vZTJLb7K/BTN9JeOZRFtzN1qmxTImMo6Jl0KH9b8zAdAJDpyP1Y6j3oaGeTkq
+	wonmf0lh240gZ4gOlG2V9Lhbwgsd2tyPHcb02m/fGi9+Xa6QlQHEn6IFQBOD3MPu
+	6GKnRZ+yM9fpNPeksFFMOTuoI4q/CfYk6fwEsl+UsswBqM6z2NTYhPexivKgSoUF
+	0ivTwpNvjFjNPeGg3N9sJZBGt78U610s11WHxL+NwuFbmHUwcIvQfmoX1Ap6fOV0
+	J4Qcjl5Ebj+qk5KhbND6sBMq1J6m6uSlDB39Zts/j3akaeYZglG933vhizI64F5P
+	Yjn1eELattyQwNaqpuu/w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796112228; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:VaZ1pdHz/Q/k4jdu+g8V84LwKuLYsTF/U48r+mOFBj96CjB
+	GnXNJuYp/CpwPA47SximENBNrnvSrh6vmGgxKthK5KU+EEKL7ddQdkv3/ssbVwAe
+	jpr6oVhqpbIZZiQfb2rzvD1EfJ10xN/dye9dEkJ/H/OVsGHzD2lNrxO4VOKny2Hr
+	o3jiBANiLj0+PurdpyAsPm37b6F8sjO+MRKtwRwY+Rrnu9b3qO0hZ7wLmewCcVKp
+	yU7+FORqZqZWucg6yFi8uVh44Ba+0lF7iF+hemL+INYQ86YiYGWZiA72/BctZwh2
+	S+anT2hYdYbPdiDsmkqpmqsyNZUT92NplzU91gw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:N0Ay9EhxeGnRa5I1NmtCDRyD9qSroSEKf6BgJFnmy0g=:YpTiTxZQuVMI0kQwu4ybDaadr2wk2tB9xRbjbkCj6Fw=;
+X-ME-Sender: <xms:Xn8Oa-GWzDLSJGDMbj6QGhsIj5nzX1Nh9iOorFiMiTvJFIXOzEUERQ>
+    <xme:Xn8Oa6I3pYH80n4f7Wyjo6bAoPYjsvBBHtzxGcm59bXv0dovUnliC5LUYVASkoP2U
+    4DMX0ac12kNnRJpNNGygMt2riP0BOjoTF05UKAv9QTW5ZMa7xXtv-_D>
+X-ME-Proxy-Cause: dmFkZTF2jgXGk6huF/PC2rzxuzPasKsEWwWzO2ET6cqbbRHEWW/PIJNJADjiJD3pmvn8o3
+    40CBueYFYYlFrPQCLpLEF+rBKGvpLjOOKBbz2/JYndtSQ6hgXfNC9r2oAAewa3dIVJKkn+
+    HkQkI07Vg4t/YGZfCswt+srrhtBTAAGDRS6QLHY/Aojhtn9JrDKAEKNgq5Riwvkj6C4xuO
+    dVCoq5fYaOxcwDUWFQe3gyKqMObFnSFGEOsVPyX5r9OunpkUv/O/4+E8o2fwIOaedgml8g
+    HnYVCg8oUk45RZAva2THjCuNbtZawvCLgrQpd0B0A+U1Bl7z4Arm22Joyc2oajyjXcCGmL
+    Omk/YmGhlISz/Hgkj/uCg3XPlhKVIzYi4YpETmBHl6oLeZ24sazywNi50Lt0q5oNMpiDPf
+    u3HENzQNQGR8ioXN2W9cUSX/GfZpQg0x5ibgwEZnhYBIkjjH6iFys5tqIljiCVjdg4hGHP
+    pCpoSTBOuw/G883Ff3P2LzIGhK32xOHVv6kO8wbmWWlhysAYsg6JExjyH244WqSrGygz24
+    Vo4t8rJyBv88RyXd8TEvlPj4ehPjC36GWG1iL+1zvK2OOzA8AfbCYLmQ910jNmWt05JsDv
+    tnw9yksaIlpZIBZAqu8Gz+lzbyf+iWDjEdFBGe4TSA8z1GCAsGWJujxyslMg
+X-ME-Proxy: <xmx:YX8Oa40ADptUWHTTW6AHjGsXblDEcF3Ql4gxfq3fNytYHxYPXiNRdg>
+    <xmx:YX8Oazix3XzHLOzRcKwUKBpMGNqsInn3197OZJ9TQF7W40CWwpjxkQ>
+    <xmx:YX8Oa2UI-xumHAXfoy3wa8AbMQlA-mxVcyXXA6N7vDgZfEG4bnPf8A>
+    <xmx:YX8Oa_ynwdwo9f9SjPi7wtvNvBO5_w5I9gPB9jx8Dg7MbJ8EKXUymg>
+    <xmx:ZH8OazBhfUIZRnOpuUiuANxb0ez5F7pMn_LdvM__Oapoef96Dd1u0Xjy>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 048AAF8009C; Tue,  1 Dec 2026 03:03:42 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,58 +115,98 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: Ag0XD5FkW7ns
+Date: Tue, 01 Dec 2026 09:03:21 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Marek Vasut" <marek.vasut@mailbox.org>
+Cc: "Thanh Quan" <thanh.quan.xn@renesas.com>,
+ "Phong Hoang" <phong.hoang.wz@renesas.com>,
+ "Hai Pham" <hai.pham.ud@renesas.com>,
+ "Yoshihiro Shimoda" <yoshihiro.shimoda.uh@renesas.com>,
+ "Arnd Bergmann" <arnd@arndb.de>, "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Conor Dooley" <conor+dt@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Magnus Damm" <magnus.damm@gmail.com>,
+ "Manivannan Sadhasivam" <mani@kernel.org>,
+ "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Rob Herring" <robh@kernel.org>, "Tam Nguyen" <tam.nguyen.xa@renesas.com>,
+ "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>,
+ "Vinh Nguyen" <vinh.nguyen.xz@renesas.com>, "Vinod Koul" <vkoul@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
+Message-Id: <274d1d76-098a-4bb1-8ba1-c1c1689dffdf@app.fastmail.com>
+In-Reply-To: <76cc2ebc-9e5c-48eb-8219-4577045f01ac@mailbox.org>
+References: <20261129173739.282027-1-marek.vasut+renesas@mailbox.org>
+ <20261129173739.282027-2-marek.vasut+renesas@mailbox.org>
+ <8e77b7aa-b5cb-4e60-9a01-a37bd6791b22@app.fastmail.com>
+ <76cc2ebc-9e5c-48eb-8219-4577045f01ac@mailbox.org>
+Subject: Re: [PATCH v2 2/3] phy: renesas: Add Renesas Multi-Protocol PHY driver for
+ R-Car X5H
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-mt8189-dt-bindings-xsphy-v1-1-e56506d0ab47@collabora.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWNQQ6DIBBFr0Jm3UkA09Z6lcaFwKizAC1gQ2O8e
- 0lNl+8n/70dEkWmBJ3YIdKbEy+hgroIsPMQJkJ2lUFLfVOqkehzq9oHuoyGg+MwJSxpnT/oDI1
- WXaXT9wbqfY00cvmpn/3JkV5bLeRzBDMkQrt4z7kTgUrGfwX64/gC0PYifpsAAAA=
-X-Change-ID: 20261130-mt8189-dt-bindings-xsphy-dbefc150d273
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: kernel@collabora.com, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-phy@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796111594; l=950;
- i=louisalexis.eyraud@collabora.com; s=20250113; h=from:subject:message-id;
- bh=iYvsnSz6mm0BjHCY2H7Minradpeb54X02jxYlY4Co5s=;
- b=r4HhEzRGa2YAJQuKytD8jfcbY5E8TxLxUq7nVgbi/91xYRPg1nekM0wRVV7q3vCf8A7Y6L8Bg
- 0zgphScrnYkBk/RJSrtJctnJiXPtwM4GQzhv3w3223vKxeaRrPtoBkw
-X-Developer-Key: i=louisalexis.eyraud@collabora.com; a=ed25519;
- pk=CHFBDB2Kqh4EHc6JIqFn69GhxJJAzc0Zr4e8QxtumuM=
 
-Add compatible for XS-PHY IP found on MT8189 SoC
+Hi Marek,
 
-Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
----
- Documentation/devicetree/bindings/phy/mediatek,xsphy.yaml | 1 +
- 1 file changed, 1 insertion(+)
+On Tue, Dec 1, 2026, at 00:01, Marek Vasut wrote:
+> On 11/30/26 5:42 PM, Geert Uytterhoeven wrote:
+>>> +static void mp_phy_init_pcie4_ch_req(struct mp_phy_priv *priv, const int chs, const int chd,
+>> 
+>> unsigned int first, unsigned int last
+>> 
+>>> +				     const u32 cntxt2, const u32 txreq)
+>> 
+>> No need for all the consts
+>> 
+>>> +{
+>>> +	int ch;
+>>> +
+>>> +	for (ch = chs; ch <= chd; ch++) {
+>> 
+>> unsigned int ch = ...
+>> 
+>> Or perhaps drop ch and just increase first?
+>
+> Can you please clarify this "Or perhaps ..." part ?
 
-diff --git a/Documentation/devicetree/bindings/phy/mediatek,xsphy.yaml b/Documentation/devicetree/bindings/phy/mediatek,xsphy.yaml
-index c00115edf7ab..e779e21a725b 100644
---- a/Documentation/devicetree/bindings/phy/mediatek,xsphy.yaml
-+++ b/Documentation/devicetree/bindings/phy/mediatek,xsphy.yaml
-@@ -50,6 +50,7 @@ properties:
-           - mediatek,mt3611-xsphy
-           - mediatek,mt3612-xsphy
-           - mediatek,mt7988-xsphy
-+          - mediatek,mt8189-xsphy
-       - const: mediatek,xsphy
- 
-   reg:
+With the const on chs (== first) dropped, you don't need a separate
+loop counter but can just do
 
----
-base-commit: c38c0dcbcf0d701aa9775b6cdfeb219050efde8c
-change-id: 20261130-mt8189-dt-bindings-xsphy-dbefc150d273
+    for (; first < last; first++) { ... }
 
-Best regards,
--- 
-Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+>>> +static int mp_phy_init(struct phy *phy)
+>>> +{
+>>> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+>>> +	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
+>>> +	int ret;
+>>> +
+>>> +	if (chan->initialized)
+>>> +		return 0;
+>>> +
+>>> +	/*
+>>> +	 * Note: Current source code support for Ethernet, PCIe initialization
+>>> +	 * is based on the bare metal code shared by the board team.
+>>> +	 */
+>>> +	ret = pm_runtime_get_sync(priv->pd_list->pd_devs[phy->id]);
+>>> +	if (ret < 0) {
+>>> +		dev_err(priv->dev,
+>>> +			"Failed to power on domain for channel %d: %d\n",
+>>> +			phy->id, ret);
+>> 
+>> %pe and ERR_PTR(ret)?
+>
+> pm_runtime_get_sync() does not return error pointer ?
 
+Indeed, that's why ERR_PTR(ret) is needed, to convert the error code to
+an error pointer, which can be converted to a human-readable symbolic
+error string using %pe.
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
