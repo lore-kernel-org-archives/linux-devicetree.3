@@ -1,67 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149928;
-	b=qXknj1m/IxI2VUvJCAr5yJZrs19ttzwwehd771pxemtO1pVIisC0RymF0wZ4HAfITFpS
-	 ghpE2xIH/2KgZGnVvJGDKsOgPXWgEirPJYRlJcaWKsOsHDalaG8tjulz3BDylUE45YWFI
-	 9hmZXpRPoojEQb3WCXw023TaEqGul1QaNCscUu667x3KlTY98WUkdMAh4ibOFy0gF+SO2
-	 q0hdI1DcJAjsTjpNgLaUq6OjeGDc+0BDxy2qARF24IXuDGQ9jOeOTfNkZ7Ric8da/bBeV
-	 WK6MZs+QZqouKoqvYvEuwyFNT+bGvwHd3fi2TVif/nIZGXUhqtQEV6kovg3YrFrI91w==
+	t=1796150169;
+	b=FLiOBWdR9EUbFfx+qzc2rQ2y7vhQO6EjtFw77Bv9NCLWk4PKaTcmz2c3bMLgU5qGZdyO
+	 kV3mQiVEuQedqhpERqURG5uJ98urJOCheVDZH8dTQMK05CSEtwr1ZyXlYegP0u8ZJt2NV
+	 PUQqpAhOEq342AIQnsNpBmV+LevkSFBtVFsW1ZLK0mDO0MMNFODOPdLtjz2we8TjHarv6
+	 +uOf4kAmrwIBs+y5HpEknROXqXOR2zfmZRooJSGxlArG+S4INbQ/K99E18gYbOzMcb0hV
+	 7DiiO+awzHqJJjr0ndaThkFYDwYnDSMnwqnl9JJwEbr57Dy57089k1IqWEpfgIOMrzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149928;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=znLsXEejzTbsq63KQXGzGdsJsRnJRAljEVUOkidTKc0=;
-	b=mEgqsNsXt3E1udvonhCw5vSiKbCoeLjRpHWy+R2mDcqMkO360YG3TUsQpM6hBe3br+2r
-	 LgXP39HqZBiqmihNXFR+KGVjZef1jmZxoKgFa+HK4tZd49jmHLVd8+Ynid0c84ynrHm1F
-	 ZOgnY8F2+SDL1Xd3clgSUan/S09WYzNyWLbRJX22Tvm7YleSNeygeaKlkDwMfPBco3dO3
-	 i/ZG0LNh/oMl3uUD2xqNUGqllocj6TDLfr+kAyTCJS0IW+u4ouO7AWyVY5AR4/SSKbUxA
-	 M8tLEtO8M4ETl8F73Dq4ESoWsgAYQ8eVdtAI2RDGFc6UEtoPOFhAPgc1rZC81M0JLIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150169;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ARUkuNhBe2Ln7PupWO5CNilhRtKMGc5RYf89sBf1FpM=;
+	b=qxWczxneHYELwfGta01UeJSZxQjTJ9MtvhHW7Dt28EPRJcSCoJtU1dTzmQOzP1hLmm9N
+	 lK1iEIG9akuxv/eOAZL1QRoF0jw9JzsquGfKMqZgYWKS5QECa0iVB8q3v03u2dnl8+has
+	 zJrfxSLXqPE7FTMW60eXdbCJU8I5T9nNSO22Mrygx0RBAf6f7o19nrXXeMH8Qu4hLjEhL
+	 1nqkbQHa/8fybIX2GKiq6sF6B2iNhRMYkKfdhOaVxleak8xU0mXbXb4/sZxxUuOI5UUhc
+	 vPrTn2TM7K1HbYUjtAC+feyyLL5ixyc6qJospExafs3EniCTZwAQFL+7veaH7YzLSAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phrozen.org;
-	spf=pass smtp.mailfrom=phrozen.org;
-	arc=none smtp.remote-ip=46.4.11.11
-Received: from nbd.name (nbd.name [46.4.11.11])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jDRMQooL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h96oi57y;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C4AB606A31A;
-	Tue,  1 Dec 2026 18:32:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C4AB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
-Received: from [2a04:4540:1405:15fc:bd72:1c73:6cc3:2cda] (helo=bertha10..)
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xYSds-00Aqwn-1v;
-	Tue, 01 Dec 2026 19:31:52 +0100
-From: John Crispin <john@phrozen.org>
-To: Stefan Roese <sr@denx.de>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	devicetree@vger.kernel.org,
-	lei.dong@airoha.com,
-	Linqi.zhang@airoha.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	Rajeev.kumar@airoha.com,
-	upstream@airoha.com,
-	Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: [PATCH v4 3/3] i2c: mt7621: add support for Airoha AN7589
-Date: Tue,  1 Dec 2026 19:31:45 +0100
-Message-Id: <20261201183145.2953089-4-john@phrozen.org>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261201183145.2953089-1-john@phrozen.org>
-References: <20261201183145.2953089-1-john@phrozen.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E439606A325
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 18:36:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E439606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jDRMQooL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h96oi57y
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F7Mbe3650102
+	for <devicetree@vger.kernel.org>; Tue, 1 Dec 2026 18:36:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=ARUkuNhBe2Ln7PupWO5CNilh
+	RtKMGc5RYf89sBf1FpM=; b=jDRMQooLcuA3yoaZM7dG8qDbZzEQ65Bf2unUJiZt
+	6p9KqRIpkRt0yVIcMRHd2462hiVRBWlrd6HsywJQu2Bz4V36NaIQkleqda6IuR12
+	M05BRzow/7TxiSvSPK+PpZrKgU0FAsiK3TQgzBWPaoXkeBWlBcBPew1eYicteCIF
+	flQxL0jnL4sRaptow9Ym+mh/l2Cej122BHArR7fo0rLk0qCx9sQMXAqs7nX0VJTJ
+	UsrULqHP6ML3tXm2FPVrmjCqtS5HLuDkVo4yPs/BMvfdhMYSbj2ZWtH+iKnes8U+
+	xbIBWjO0qXz09K4Se1+Zi4G2+lhnxoEKQTNwbgTX1bV25A==
+Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ta1jrt7-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 18:36:07 +0000 (GMT)
+Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5ec8c86fb91so3515976e0c.1
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 10:36:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796150167; x=1796754967; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ARUkuNhBe2Ln7PupWO5CNilhRtKMGc5RYf89sBf1FpM=;
+        b=h96oi57yfGlsRpEyuxeywehu0zclKfpFW36diB4eYlsKwwNrAz15l1D6fL0XJiqR2F
+         9WNA+wT06XWgPk848/X8VZxa2Eb+hZ1cx5L+qaqcaFp44dZ3GaqylQ7iewpbf9Pojb+T
+         6FpLXQ6rM3EwSuD7GGYHUXpRTUuitxT4WkmVStzsT7T5HrHhuun1f6dcq41dGYuj80lu
+         ry6zqNAQVbWofcQ1czcqvLn87G3iFb5t2Uw065KuMJfn15fGP237ndmJukln/ZSuC6Jx
+         ENa/WcUgzj+6/ylorngInkG2twy0CCOXoSi3WWhAhWFyt6lxys7EPInxTNW1cMfm5dvN
+         +SXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796150167; x=1796754967;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ARUkuNhBe2Ln7PupWO5CNilhRtKMGc5RYf89sBf1FpM=;
+        b=n/tfVyxp/jhcxEt4qq83bz/FK8NBnbwV978HUOJvJ2W1xPiPd+DfWoRP1D0BY9aZoy
+         yoKaHEH5ycFhGLWtDFljLGFTDb7fTyqgOeV2WLbyTpz36lxmXEyHj7EfTpzyGKOFrh6/
+         YmMZaGaweS6U13k2xu+HRHrsIfSWZjyLrYkt8PSAqi7FUTTGrjiqHqtsiy2M+p8NZIA2
+         7OYJN9BK9mN59qp92w5g6eFmD1in9Mzlj1UHodA6a1D5XwZLai0sEeLuWuoZBWtXovmy
+         8YVgHN4O9akC4RMRjmgtBJ8S0qusQRkFMaq6hiCA70kYwIgaVo52xtTUUs7wkoYN9BYN
+         EU5A==
+X-Forwarded-Encrypted: i=1; AL+hErFr0T+Vq5HftZd1AaQquzLQj7vsTtleSkCPaXDbFzAqpLQd83HWxOJ6T8TdWlrL5fuIyXLe8/uRZScA@vger.kernel.org
+X-Gm-Message-State: APuU4Z8J7yN0kjzuX+UktERFmBSfMonqcbajvW7ydtTmrFzQt9dsQisa
+	Wu3VhtAcYK5TTBFfTPBkMP+YeYQXnD+XP508LHq9TzOsQtli8UlioJWjWPrYlA1tFEFX/H2bcBR
+	5emFO0SZHBZ6Xsz3S+R2z1tLR4kUMdM/Oww9sRetzJJ3WidGdVVv+rI9v1AUH7Mvv
+X-Gm-Gg: AZFdTZcQvUzJSWtCJqf1V919SKVWIC/qDOzlsAgD1GYngFvH5ah4qrfDdcTVVroBWdH
+	B/G7s1Hxge9B76CxQYAESdpTZ0ybePq9wy289lHLIoG229zcSgqMgxdO7jTMNW4PIVTIbnqRQT7
+	fsWSTumFl4G7xr9N/Q9oxzfs4578gBBVq53M89GP4MTkMCFR2biXUvPGdLXc8P7Vlq1nTZafKgc
+	MMM0vqRy6haDVS3Pvtwb8w5KCi5vqhki7udEQt573tCP+RJvAUMykbE5KKWiV6IkT80Lac2Lxvq
+	gP5mjXqCr0ecadkqqErImkQ3WvyP4Keiqmz29xQoacqSyuOEbUnrOGLgVIDyhQpUZIa7ydLuB0d
+	FubBiT4UReevscTDxHMrg3Vel7XI2AF8fEjO3kO5F9yYtsreNSvLYymLzPssaVQ==
+X-Received: by 2002:a05:6122:181c:b0:5ea:d32a:16de with SMTP id 71dfb90a1353d-5ee8af2495bmr26489652e0c.15.1796150166802;
+        Tue, 01 Dec 2026 10:36:06 -0800 (PST)
+X-Received: by 2002:a05:6122:181c:b0:5ea:d32a:16de with SMTP id 71dfb90a1353d-5ee8af2495bmr26489553e0c.15.1796150165936;
+        Tue, 01 Dec 2026 10:36:05 -0800 (PST)
+Received: from localhost ([130.25.105.85])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba6a0d65fsm554405135e9.3.2026.12.01.10.36.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 10:36:04 -0800 (PST)
+Date: Tue, 1 Dec 2026 19:36:04 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: Alex Elder <elder@riscstar.com>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
+        robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+        p.zabel@pengutronix.de, andersson@kernel.org, konradybcio@kernel.org,
+        abelvesa@kernel.org, arnd@arndb.de, gregkh@linuxfoundation.org,
+        daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
+        fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com,
+        marex@nabladev.com, changhuang.liang@starfivetech.com,
+        linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 3/4] reset: toshiba: introduce a TC9564 reset driver
+Message-ID: <aw8TlEUkFlJSoaMi@lore-desk>
+References: <20261201160810.2422466-1-elder@riscstar.com>
+ <20261201160810.2422466-4-elder@riscstar.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,202 +126,355 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="2/gciVcn557m1/LK"
+Content-Disposition: inline
+In-Reply-To: <20261201160810.2422466-4-elder@riscstar.com>
+X-Proofpoint-ORIG-GUID: cGSxuTIJego2OoFoUIe8V4aiKUA-iWpg
+X-Authority-Analysis: v=2.4 cv=SpkFe/O0 c=1 sm=1 tr=0 ts=6b0f1397 cx=c_pps
+ a=+D9SDfe9YZWTjADjLiQY5g==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=ee_2aqc6AAAA:8
+ a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=to16b3C6t7QeT9ASCgYA:9 a=CjuIK1q_8ugA:10
+ a=tRGlBdssSWujsiNY5I4A:9 a=vmgOmaN-Xu0dpDh8OwbV:22 a=VOpmJXOdbJOWo2YY3GeN:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3NCBTYWx0ZWRfX7vguZnn8Sbb3
+ laEPiVHFjKlSFc4+azFO6MjKyaiMhx7rLCm9eZIPewuniLFweBtJAVu+ObtjesOjXVcoKzO3lvL
+ D93JFhuym6XT0QSB+9vdT81nRoCd7uM=
+X-Proofpoint-GUID: cGSxuTIJego2OoFoUIe8V4aiKUA-iWpg
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3NCBTYWx0ZWRfX2trWbppSHCAO
+ zksKs5knS1L907eXjndXG/iDcPdUzJI5MEwh9A/9Dy2972ox3AgMYOv5wfyPIHmeQA4Kza6EPL9
+ VZEa2KLXDjeDqUGXXwlK2FC9vqHAKZ4P43fMEGa7DCR9NaHG7aR0XesQYm9/VjOREE/NYdTjiHT
+ 2p8Wq7xeg+bw3DEQRVuMAC1DYuHGVx5QfiXIs/XT/g3wxc7NBu+tKh6jgLZiv/5NFPzH0oJZtJM
+ SFdmwJz7LT82kzs+O5UUH2TewNLKx1rG81OYxl2tkXw2AXK9MmLDoL6hTbcLep+1foFY2qXRhAT
+ zBvOik7HPOYOW/xZAewUB8xkTDnHG86PEJB1Wu6TviafYN92oXE+tULZc8SRhGGmdn33yUVq9CL
+ CBHX/+IgUsxCwSNGrZRSmAY1QIcu++2z71P0rRl/w2hJs8ddTQLhDwcWIRgNcZ1heTFYw90uKpU
+ YqLFG0zQGPrY6pdRmbA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 malwarescore=0 bulkscore=0 impostorscore=0 spamscore=0
+ phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010074
 
-The Airoha AN7589 carries this controller with a second control
-register at 0x68. It holds a 16 bit clock divider selected by
-SM0CTL2_SCL_DIV_SEL, wider than the 11 bit field in SM0CTL0, and SDA
-wait control. The AN7589 also runs without SCL stretching.
+--2/gciVcn557m1/LK
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Describe the variants as match data: whether to set SCL_STRETCH, and
-whether to program the extended divider. The extended divider is set
-up before the controller is enabled, and the SM0CTL0 divider stays
-zero. With the extended divider and the 200 MHz clock the bus runs
-from fast mode plus down to about 3 kHz, where the SM0CTL0 divider
-stops at 97.7 kHz.
+> Define a new auxiliary device driver that manages resets implemented
+> by the Toshiba TC9564 SoC.  The TC9564 clock driver creates the reset
+> device, which will bind to this driver.
+>=20
+> The reset controller uses two registers to control a set of 13 resets
+> that can be asserted or deasserted.  Only a subset of the resets can
+> currently be managed.  The I2C and PCIE resets treated as CRITICAL,
+> meaning their state should never change (and any attempt to do so
+> results in a warning).
+>=20
+> The MMIO region containing the two control registers is mapped by
+> the clock controller driver, and passed via the auxiliary device's
+> platform data.
+>=20
+> The reset driver should normally be present whenever the TC9564 clock
+> driver is enabled, so have the COMMON_CLK_TC9564 config option *imply*
+> the reset driver's config option, RESET_TC9564.
+>=20
+> Co-developed-by: Daniel Thompson <daniel@riscstar.com>
+> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+> Signed-off-by: Alex Elder <elder@riscstar.com>
 
-Signed-off-by: John Crispin <john@phrozen.org>
----
-Changes in v4:
-- Read the clock rate after the declarations (Andi).
-- Fail the probe for a clock rate of 0. The divider wrapped before
-  (Andi).
-- Round the AN7589 divider up, so the bus never runs faster than
-  clock-frequency. The dividers for 100 kHz, 400 kHz and 1 MHz with
-  the 200 MHz clock do not change (Andi).
-- Link to the review: https://lore.kernel.org/r/aw7RHNwER6VvW7Is@zenone.zhora.eu
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-Changes in v3:
-- Cap the bus rate at 1 MHz instead of the divider from below, so the
-  limits are constant and a clock rate below 1 MHz cannot wrap the
-  divider. Same divider for every valid rate (kernel test robot,
-  sashiko).
-- Link to the report: https://lore.kernel.org/oe-kbuild-all/202611140348.p9TnfxBF-lkp@intel.com/
+> ---
+> v4: - This is a new patch containing a new auxiliary driver for the
+>       reset device.  This code was previously included in the clock
+>       driver.
+>     - Checking for attempts to update "critical" resets is no longer
+>       done at assert/deassert time.  Instead, the reset controller
+>       defines a new fwnode_xlate callback to check it at "get" time.
+>     - The spinlock used to wrap read/modify/write updates to the
+>       reset control registers is now handled by guard().
+>=20
+>  MAINTAINERS                  |   1 +
+>  drivers/clk/Kconfig          |   1 +
+>  drivers/reset/Kconfig        |   7 ++
+>  drivers/reset/Makefile       |   1 +
+>  drivers/reset/reset-tc9564.c | 190 +++++++++++++++++++++++++++++++++++
+>  5 files changed, 200 insertions(+)
+>  create mode 100644 drivers/reset/reset-tc9564.c
+>=20
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index aa52ede9a1aa3..8fe319f72eace 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -28744,6 +28744,7 @@ M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcom=
+m.com>
+>  M:	Alex Elder <elder@kernel.org>
+>  M:	Daniel Thompson <danielt@kernel.org>
+>  S:	Maintained
+> +F:	drivers/reset/reset-tc9564.c
+>  F:	include/dt-bindings/reset/toshiba,tc9564.h
+> =20
+>  TOSHIBA WMI HOTKEYS DRIVER
+> diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
+> index a3d89c55f17a5..c78c5a817adec 100644
+> --- a/drivers/clk/Kconfig
+> +++ b/drivers/clk/Kconfig
+> @@ -187,6 +187,7 @@ config COMMON_CLK_CDCE706
+> =20
+>  config COMMON_CLK_TC9564
+>  	tristate "Toshiba TC9564 clock support"
+> +	imply RESET_TC9564
+>  	help
+>  	  This enables support for the clock controller embedded in the
+>  	  Toshiba TC9564 SoC.  It is also required to support the embedded
+> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+> index 673bca1e594e0..fe46877ea1cda 100644
+> --- a/drivers/reset/Kconfig
+> +++ b/drivers/reset/Kconfig
+> @@ -369,6 +369,13 @@ config RESET_SUNXI
+>  	help
+>  	  This enables the reset driver for Allwinner SoCs.
+> =20
+> +config RESET_TC9564
+> +	tristate "Toshiba TC9564 reset controller driver"
+> +	help
+> +	  This enables support for the reset controller embedded in the
+> +	  Toshiba TC9564 SoC.  The device is created by the TC9564 clock
+> +	  controller driver as an auxiliary device.
+> +
+>  config RESET_TENSTORRENT_ATLANTIS
+>  	tristate "Tenstorrent atlantis reset driver"
+>  	depends on ARCH_TENSTORRENT || COMPILE_TEST
+> diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
+> index 2fe527a7be8e1..2144095c14b3d 100644
+> --- a/drivers/reset/Makefile
+> +++ b/drivers/reset/Makefile
+> @@ -47,6 +47,7 @@ obj-$(CONFIG_RESET_SKY1_AUDSS) +=3D reset-sky1-audss.o
+>  obj-$(CONFIG_RESET_SOCFPGA) +=3D reset-socfpga.o
+>  obj-$(CONFIG_RESET_SUNPLUS) +=3D reset-sunplus.o
+>  obj-$(CONFIG_RESET_SUNXI) +=3D reset-sunxi.o
+> +obj-$(CONFIG_RESET_TC9564) +=3D reset-tc9564.o
+>  obj-$(CONFIG_RESET_TENSTORRENT_ATLANTIS) +=3D reset-tenstorrent-atlantis=
+=2Eo
+>  obj-$(CONFIG_RESET_TH1520) +=3D reset-th1520.o
+>  obj-$(CONFIG_RESET_TI_SCI) +=3D reset-ti-sci.o
+> diff --git a/drivers/reset/reset-tc9564.c b/drivers/reset/reset-tc9564.c
+> new file mode 100644
+> index 0000000000000..017ea9f962a2b
+> --- /dev/null
+> +++ b/drivers/reset/reset-tc9564.c
+> @@ -0,0 +1,190 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +
+> +/*
+> + * Copyright (C) 2026 by RISCstar Solutions Corporation.  All rights res=
+erved.
+> + */
+> +
+> +#include <linux/auxiliary_bus.h>
+> +#include <linux/bits.h>
+> +#include <linux/io.h>
+> +#include <linux/module.h>
+> +#include <linux/reset-controller.h>
+> +#include <linux/slab.h>
+> +#include <linux/soc/qcom/tc9563.h>
+> +
+> +#include <dt-bindings/reset/toshiba,tc9564.h>
+> +
+> +/*
+> + * Two registers implement the bits that control whether our resets are
+> + * asserted.  These offsets are relative to the mapped memory passed
+> + * as platform data from the TC9564 clock driver.
+> + */
+> +#define RESET0_OFFSET	0x4
+> +#define RESET1_OFFSET	0xc
+> +
+> +struct tc9564_reset {
+> +	void __iomem *reg;	/* Mapped register base address */
+> +	spinlock_t lock;	/* Protects register updates */
+> +	struct reset_controller_dev rcdev;
+> +};
+> +
+> +struct reset_init {
+> +	u16 offset;		/* Control register offset (0x4 or 0xc) */
+> +	u16 bit;		/* Bit in the control register (0-31) */
+> +};
+> +
+> +static const struct reset_init reset_init[] =3D {
+> +	[TC9564_RST_MAC0_MAC] =3D {
+> +		.offset =3D RESET0_OFFSET,
+> +		.bit =3D 7,
+> +	},
+> +	[TC9564_RST_PCIE] =3D {
+> +		.offset =3D RESET0_OFFSET,
+> +		.bit =3D 9,
+> +	},
+> +	[TC9564_RST_I2C] =3D {
+> +		.offset =3D RESET0_OFFSET,
+> +		.bit =3D 12,
+> +	},
+> +	[TC9564_RST_MSIGEN] =3D {
+> +		.offset =3D RESET0_OFFSET,
+> +		.bit =3D 18,
+> +	},
+> +	[TC9564_RST_MAC0_PMA] =3D {
+> +		.offset =3D RESET0_OFFSET,
+> +		.bit =3D 30,
+> +	},
+> +	[TC9564_RST_MAC0_XPCS] =3D {
+> +		.offset =3D RESET0_OFFSET,
+> +		.bit =3D 31,
+> +	},
+> +	[TC9564_RST_MAC1_MAC] =3D {
+> +		.offset =3D RESET1_OFFSET,
+> +		.bit =3D 7,
+> +	},
+> +	[TC9564_RST_MAC1_PMA] =3D {
+> +		.offset =3D RESET1_OFFSET,
+> +		.bit =3D 30,
+> +	},
+> +	[TC9564_RST_MAC1_XPCS] =3D {
+> +		.offset =3D RESET1_OFFSET,
+> +		.bit =3D 31,
+> +	},
+> +};
+> +#define RESET_COUNT	ARRAY_SIZE(reset_init)
+> +
+> +static int reset_update(struct reset_controller_dev *rcdev,
+> +			unsigned long id, bool assert)
+> +{
+> +	struct tc9564_reset *reset =3D dev_get_drvdata(rcdev->dev);
+> +	const struct reset_init *init =3D &reset_init[id];
+> +	void __iomem *reg =3D reset->reg + init->offset;
+> +	u32 mask =3D BIT(init->bit);
+> +	u32 val;
+> +
+> +	guard(spinlock_irqsave)(&reset->lock);
+> +
+> +	val =3D readl(reg);
+> +	if (assert)
+> +		val |=3D mask;
+> +	else
+> +		val &=3D ~mask;
+> +	writel(val, reg);
+> +
+> +	return 0;
+> +}
+> +
+> +static int reset_assert(struct reset_controller_dev *rcdev, unsigned lon=
+g id)
+> +{
+> +	return reset_update(rcdev, id, true);
+> +}
+> +
+> +static int reset_deassert(struct reset_controller_dev *rcdev, unsigned l=
+ong id)
+> +{
+> +	return reset_update(rcdev, id, false);
+> +}
+> +
+> +static int reset_status(struct reset_controller_dev *rcdev, unsigned lon=
+g id)
+> +{
+> +	struct tc9564_reset *reset =3D dev_get_drvdata(rcdev->dev);
+> +	const struct reset_init *init =3D &reset_init[id];
+> +	void __iomem *reg =3D reset->reg + init->offset;
+> +
+> +	return readl(reg) & BIT(init->bit) ? 1 : 0;
+> +}
+> +
+> +static const struct reset_control_ops reset_control_ops =3D {
+> +	.assert =3D reset_assert,
+> +	.deassert =3D reset_deassert,
+> +	.status =3D reset_status,
+> +};
+> +
+> +static int reset_fwnode_xlate(struct reset_controller_dev *rcdev,
+> +			    const struct fwnode_reference_args *reset_spec)
+> +{
+> +	unsigned int id =3D reset_spec->args[0];
+> +
+> +	if (id >=3D rcdev->nr_resets)
+> +		return -EINVAL;
+> +
+> +	/* Warn on any attempt to get a critical reset */
+> +	if (WARN_ON(id =3D=3D TC9564_RST_I2C) || WARN_ON(id =3D=3D TC9564_RST_P=
+CIE))
+> +		return -EINVAL;
+> +
+> +	return id;
+> +}
+> +
+> +static int tc9564_reset_probe(struct auxiliary_device *adev,
+> +			      const struct auxiliary_device_id *id)
+> +{
+> +	struct reset_controller_dev *rcdev;
+> +	struct tc9564_aux_data *aux_data;
+> +	struct device *dev =3D &adev->dev;
+> +	struct tc9564_reset *reset;
+> +	int ret;
+> +
+> +	aux_data =3D dev_get_platdata(dev);
+> +	if (!aux_data)
+> +		return dev_err_probe(dev, -EINVAL, "no register pointer\n");
+> +
+> +	reset =3D devm_kzalloc_obj(dev, *reset);
+> +	if (!reset)
+> +		return -ENOMEM;
+> +
+> +	reset->reg =3D aux_data->reg;
+> +	spin_lock_init(&reset->lock);
+> +
+> +	/* This needs to be set before registering */
+> +	dev_set_drvdata(dev, reset);
+> +
+> +	rcdev =3D &reset->rcdev;
+> +	rcdev->ops =3D &reset_control_ops;
+> +	rcdev->owner =3D THIS_MODULE;
+> +	rcdev->dev =3D dev;
+> +	rcdev->of_node =3D dev_of_node(dev);
+> +	rcdev->fwnode_reset_n_cells =3D 1;
+> +	rcdev->fwnode_xlate =3D reset_fwnode_xlate;
+> +	rcdev->nr_resets =3D RESET_COUNT;
+> +
+> +	ret =3D devm_reset_controller_register(dev, rcdev);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret,
+> +				     "failed to register reset controller\n");
+> +	return 0;
+> +}
+> +
+> +static const struct auxiliary_device_id tc9564_reset_ids[] =3D {
+> +	{ TC9564_CLK_MODNAME "." TC9564_RESET_DEV_NAME },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(auxiliary, tc9564_reset_ids);
+> +
+> +static struct auxiliary_driver tc9564_reset_driver =3D {
+> +	.name =3D KBUILD_MODNAME,
+> +	.probe =3D tc9564_reset_probe,
+> +	.id_table =3D tc9564_reset_ids,
+> +};
+> +module_auxiliary_driver(tc9564_reset_driver);
+> +
+> +MODULE_DESCRIPTION("Toshiba TC9564 Reset Driver");
+> +MODULE_LICENSE("GPL");
+> --=20
+> 2.53.0
+>=20
 
-Changes in v2:
-- The extended divider supports bus rates down to about 3 kHz with
-  the 200 MHz clock. The SM0CTL0 divider stops at 97.7 kHz.
-- Set up the extended divider before the controller is enabled. The
-  SM0CTL0 divider stays zero.
+--2/gciVcn557m1/LK
+Content-Type: application/pgp-signature; name=signature.asc
 
- drivers/i2c/busses/i2c-mt7621.c | 72 ++++++++++++++++++++++++++++-----
- 1 file changed, 62 insertions(+), 10 deletions(-)
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/drivers/i2c/busses/i2c-mt7621.c b/drivers/i2c/busses/i2c-mt7621.c
-index d7d1a17c8b55..5723d7859fa4 100644
---- a/drivers/i2c/busses/i2c-mt7621.c
-+++ b/drivers/i2c/busses/i2c-mt7621.c
-@@ -10,6 +10,7 @@
-  * (C) 2014 Sittisak <sittisaks@hotmail.com>
-  */
- 
-+#include <linux/bitfield.h>
- #include <linux/clk.h>
- #include <linux/delay.h>
- #include <linux/i2c.h>
-@@ -18,6 +19,7 @@
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-+#include <linux/property.h>
- #include <linux/reset.h>
- 
- #define REG_SM0CFG2_REG		0x28
-@@ -28,6 +30,7 @@
- #define REG_PINTEN_REG		0x5c
- #define REG_PINTST_REG		0x60
- #define REG_PINTCL_REG		0x64
-+#define REG_SM0CTL2_REG		0x68
- 
- /* REG_SM0CFG2_REG */
- #define SM0CFG2_IS_AUTOMODE	BIT(0)
-@@ -54,13 +57,25 @@
- #define SM0CTL1_MODE_MASK	(0x7 << 4)
- #define SM0CTL1_TRI		BIT(0)
- 
-+/* REG_SM0CTL2_REG */
-+#define SM0CTL2_DATA_WAIT_SDA	BIT(18)
-+#define SM0CTL2_INIT_WAIT_SDA	BIT(17)
-+#define SM0CTL2_SCL_DIV_SEL	BIT(16)
-+#define SM0CTL2_CLK_DIV_EXT	GENMASK(15, 0)
-+
- /* timeout waiting for I2C devices to respond */
- #define TIMEOUT_MS		1000
- 
-+struct mtk_i2c_soc_data {
-+	bool scl_stretch;
-+	bool ext_clk_div;
-+};
-+
- struct mtk_i2c {
- 	void __iomem *base;
- 	struct device *dev;
- 	struct i2c_adapter adap;
-+	const struct mtk_i2c_soc_data *soc;
- 	u32 bus_freq;
- 	u32 clk_div;
- 	u32 flags;
-@@ -84,6 +99,7 @@ static int mtk_i2c_wait_idle(struct mtk_i2c *i2c)
- 
- static void mtk_i2c_reset(struct mtk_i2c *i2c)
- {
-+	u32 ctl0;
- 	int ret;
- 
- 	ret = reset_control_assert(i2c->rst);
-@@ -96,8 +112,17 @@ static void mtk_i2c_reset(struct mtk_i2c *i2c)
- 	 * Don't set SM0CTL0_ODRAIN as its bit meaning is inverted. To
- 	 * configure open-drain mode, this bit needs to be cleared.
- 	 */
--	iowrite32(((i2c->clk_div << 16) & SM0CTL0_CLK_DIV_MASK) | SM0CTL0_EN |
--		  SM0CTL0_SCL_STRETCH, i2c->base + REG_SM0CTL0_REG);
-+	ctl0 = SM0CTL0_EN;
-+	if (i2c->soc->ext_clk_div)
-+		iowrite32(SM0CTL2_SCL_DIV_SEL | SM0CTL2_DATA_WAIT_SDA |
-+			  FIELD_PREP(SM0CTL2_CLK_DIV_EXT, i2c->clk_div),
-+			  i2c->base + REG_SM0CTL2_REG);
-+	else
-+		ctl0 |= (i2c->clk_div << 16) & SM0CTL0_CLK_DIV_MASK;
-+	if (i2c->soc->scl_stretch)
-+		ctl0 |= SM0CTL0_SCL_STRETCH;
-+	iowrite32(ctl0, i2c->base + REG_SM0CTL0_REG);
-+
- 	iowrite32(0, i2c->base + REG_SM0CFG2_REG);
- }
- 
-@@ -253,22 +278,43 @@ static const struct i2c_algorithm mtk_i2c_algo = {
- 	.functionality = mtk_i2c_func,
- };
- 
-+static const struct mtk_i2c_soc_data mt7621_i2c_soc_data = {
-+	.scl_stretch = true,
-+};
-+
-+static const struct mtk_i2c_soc_data an7589_i2c_soc_data = {
-+	.ext_clk_div = true,
-+};
-+
- static const struct of_device_id i2c_mtk_dt_ids[] = {
--	{ .compatible = "mediatek,mt7621-i2c" },
-+	{ .compatible = "mediatek,mt7621-i2c", .data = &mt7621_i2c_soc_data },
-+	{ .compatible = "airoha,an7589-i2c", .data = &an7589_i2c_soc_data },
- 	{ /* sentinel */ }
- };
- 
- MODULE_DEVICE_TABLE(of, i2c_mtk_dt_ids);
- 
--static void mtk_i2c_init(struct mtk_i2c *i2c)
-+static int mtk_i2c_init(struct mtk_i2c *i2c)
- {
--	i2c->clk_div = clk_get_rate(i2c->clk) / i2c->bus_freq - 1;
--	if (i2c->clk_div < 99)
--		i2c->clk_div = 99;
--	if (i2c->clk_div > SM0CTL0_CLK_DIV_MAX)
--		i2c->clk_div = SM0CTL0_CLK_DIV_MAX;
-+	u32 bus_freq = i2c->bus_freq;
-+	unsigned long rate;
-+
-+	rate = clk_get_rate(i2c->clk);
-+	if (!rate)
-+		return -EINVAL;
-+
-+	if (i2c->soc->ext_clk_div) {
-+		bus_freq = min(bus_freq, I2C_MAX_FAST_MODE_PLUS_FREQ);
-+		i2c->clk_div = min(DIV_ROUND_UP_ULL(rate, bus_freq) - 1,
-+				   FIELD_MAX(SM0CTL2_CLK_DIV_EXT));
-+	} else {
-+		i2c->clk_div = clamp(rate / bus_freq - 1, 99,
-+				     SM0CTL0_CLK_DIV_MAX);
-+	}
- 
- 	mtk_i2c_reset(i2c);
-+
-+	return 0;
- }
- 
- static int mtk_i2c_probe(struct platform_device *pdev)
-@@ -281,6 +327,10 @@ static int mtk_i2c_probe(struct platform_device *pdev)
- 	if (!i2c)
- 		return -ENOMEM;
- 
-+	i2c->soc = device_get_match_data(&pdev->dev);
-+	if (!i2c->soc)
-+		return -EINVAL;
-+
- 	i2c->base = devm_platform_get_and_ioremap_resource(pdev, 0, NULL);
- 	if (IS_ERR(i2c->base))
- 		return PTR_ERR(i2c->base);
-@@ -318,7 +368,9 @@ static int mtk_i2c_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, i2c);
- 
--	mtk_i2c_init(i2c);
-+	ret = mtk_i2c_init(i2c);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret, "Invalid clock rate\n");
- 
- 	ret = i2c_add_adapter(adap);
- 	if (ret < 0)
--- 
-2.34.1
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaw8TlAAKCRA6cBh0uS2t
+rHmWAQC2m5/hq7kpHDcG5aA83ZOGdDkEU9Hg0DB81jqmF+fhhQEAvl6cL9nLIfH4
+xY1ACNhNMsYkmfdB5SFKezFNbG3TOgA=
+=KEBf
+-----END PGP SIGNATURE-----
 
+--2/gciVcn557m1/LK--
