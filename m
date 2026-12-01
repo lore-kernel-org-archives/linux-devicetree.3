@@ -1,103 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.251.158.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134074;
-	b=fKRcw7jZlB9Cw0JNc9vs66UJMtC3SgjRnlji0sE7J6NS6YmS/BE7z5bPCC8UEb/fdYuY
-	 dQcRG1j6Mo5l7r/5Jfh6dQ/oGmz2I6vNt0J0HWXzWkzmWgiFd8XMKcdPDsaR5Nv2/Q+Qj
-	 05ekcvKhSj+Vx0U3Wx/s4qVXZGtI8YGeMpWZ9ThtdmfZEuwfG66g73PBs8aYIFYucVF7B
-	 B39eV6UY+ntKaDax7slaS3cpCdUE4OwK3/XZMWvDKKFMFH0V11ztLpQFMREB+dvrr4GWY
-	 Hy0fB9A7Gb0yUckvgvN85hnwC7rq578bg4iaPBJlvlWGTISVYyKKmAD0bACQzZks6Ag==
+	t=1796134289;
+	b=jF2DJQ+MgOOQVdaG3SheTKszLYkTRdD/ofC0TYf+i3zCYHKudwCPkw0p5c1RT1+Sgoyl
+	 tO3KECcnCOHjKoHFNqQiHdolrVTGdSK3zpI8VUzCudKdDSfrKeclV8ZJJsLPFvwsjKSiN
+	 mGyaqAC3AHNdSQVyaSHCXKy57uOVUKftTH0JTtgp6T7AxqKLsLIoJLb/OU8F4bguhnkPd
+	 j7qQfrRAVw/PiIj8WJliN5Hdjuv1jr5waHM8FcrAVtcIrejwOe4UOxThrH6GA8YvPJtBA
+	 gqaGP8dDn76EYj/X8FHxxDXv/rColboJm3lKSvpFfMqlUAWL0kolttbEo7PWnIDCcPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134074;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
-	 X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=uzkoOYSjTLiLFjIMg1J4KDXdDzWCiWpckLnEMyVv5rc=;
-	b=EwYYdpLcfq1Jxt8Md+w5kELszu2iyRf+WVek9KK8+ncQlg2/55DOPZSvS6TLF1VzAR86
-	 AiHiIZqZ9YfaddurR9jZyduksZNS+9+WO0gpfpRSxdujLywt8WfGt6GZFBAX3dju4TgCA
-	 LLzKv5yOKeXCkVmzl6fLKQerWeJLlkxoORk/iyYMumbJqFv2lktYhvUYIaEYKgGUvggr2
-	 OUHn3+ANzedFbNFU6o6K/JWFJ3ou91f4VMwNBLuX1KZ7zIAG7aQ69xoJSEJX4kT7kK1yG
-	 kK+a/Xhxspu17gOPqtRfvwpftbpqfEAyn4jx9UPnFmXfrjAAQEG2riTzUd+RnrMrgIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134289;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=GdfjsdYTDv1XSoGNjtKBks02dvKZQcRhJyccKrWwc2E=;
+	b=SE+G2VCaRuPhh2W+FzCh2tA5/l/Q9hkkG1QzU2qhiRt+vgyPIX+NtD8QnmVl5xeF5u8E
+	 uxiTr4CNGwC0UL4asMjWZaZqWT5b+mdSxEbKwBa903AevzE6JO/2DzPwRkaurUThFR3FQ
+	 Uwqdb0UK0fwvKAztsd/SzRkyaeocYKtke8OZ/t7uUswNpA/KGvtspycpXp0AP+fd1FmUL
+	 EGgPcR5i0pl2vgRu5a5gd8uFDEavrxfP+i89GWpPDtXE76OpQzM8Z5dZLHF77PpPc7AnB
+	 66NYafMbbtxDdd74ZepEo7N6I7C99iukJTbkHKH/DxFgHqHpTZMKsXxA4GoS8MlSLig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=zHvT1vC8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LqCxG9T2;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yE8BmozK;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=NCaRvG+1;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=dUHWqOBw;
+	arc=none smtp.remote-ip=47.251.158.220
+Received: from mail-m158220.netease.com (mail-m158220.netease.com [47.251.158.220])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5063606A31A;
-	Tue,  1 Dec 2026 14:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5063606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2819606A327;
+	Tue,  1 Dec 2026 14:11:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2819606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=zHvT1vC8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LqCxG9T2;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yE8BmozK;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=NCaRvG+1
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 0D1D71F834;
-	Tue,  1 Dec 2026 14:07:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796134072; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=uzkoOYSjTLiLFjIMg1J4KDXdDzWCiWpckLnEMyVv5rc=;
-	b=zHvT1vC8EwI3B0Row5wEcPw6jgmCTM7LKMg1zmYUlpgmnaeot2ufVBDfSeAEMrF0A3OKXL
-	zom7pgJotfBs1ZJ8gnPAIyqvo4q4v2AyBInGjEeoBGzCKBk4x04r1C07KUNyhHw37Rji7x
-	yLZwkHr4DKAffLmRrBY7gduj3BnYAME=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796134072;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=uzkoOYSjTLiLFjIMg1J4KDXdDzWCiWpckLnEMyVv5rc=;
-	b=LqCxG9T2E9GAzqWxktL90O/sf/Yyw/dIfL7GZ+v510/vfkoe8QQasPflTLex9iFZECzvrV
-	cM8uKXsgaiGWysBw==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796134070; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=uzkoOYSjTLiLFjIMg1J4KDXdDzWCiWpckLnEMyVv5rc=;
-	b=yE8BmozKoonCnutzQBd/1HkpR7erZAj09PTMLlbAOSlbxyTSnYVRYhuEbAB9Y5ce5P7SpC
-	BdW4ZFdpUfUk13G1rUjj8kuiEtYnUpuNnW0P6LqzLcD7AgTyP/Z2t4RUWIGp4IU1y0OCif
-	h69O1biXpU1Ej3iugwCWUAtJUJ8LQ94=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796134070;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=uzkoOYSjTLiLFjIMg1J4KDXdDzWCiWpckLnEMyVv5rc=;
-	b=NCaRvG+1xhMSiImIYomtB/4eSPieeIzTRlx51JlwrtjAcCDyxZTVjZgyDJ8Pw0W+V6MJJC
-	G6STRyAaziFtv/BA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BBD89134E9;
-	Tue,  1 Dec 2026 14:07:49 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 1D5yJrXUDmtQOAAAD6G6ig
-	(envelope-from <pvorel@suse.cz>); Tue, 01 Dec 2026 14:07:49 +0000
-From: Petr Vorel <pvorel@suse.cz>
-To: devicetree@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
-	Petr Vorel <pvorel@suse.cz>,
-	Luca Weiss <luca.weiss@fairphone.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Sreeshankar K <sreeshankar0910@gmail.com>
-Subject: [PATCH 1/1] dt-bindings: clock: qcom: Mention also SM7225
-Date: Tue,  1 Dec 2026 15:07:46 +0100
-Message-ID: <20261201140746.69096-1-pvorel@suse.cz>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=dUHWqOBw
+Received: from [172.16.12.48] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56b10d1bf;
+	Tue, 1 Dec 2026 22:11:17 +0800 (GMT+08:00)
+Message-ID: <8e4cd322-a3f3-40ac-8c4e-3531f0851251@rock-chips.com>
+Date: Tue, 1 Dec 2026 22:11:16 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,56 +48,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-10.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_CC(0.00)[vger.kernel.org,suse.cz,fairphone.com,kernel.org,gmail.com];
-	RCVD_COUNT_TWO(0.00)[2];
-	TAGGED_RCPT(0.00)[dt];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[devicetree.org:url,imap1.dmz-prg2.suse.org:helo,suse.cz:email];
-	FROM_EQ_ENVFROM(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Spam-Score: -10.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Zhangqun Ming <north_sea@qq.com>
+Subject: Re: [PATCH 2/2] arm64: dts: rockchip: Add Seeed Studio reComputer
+ RK3576 Dev Kit
+To: ricardo@pardini.net, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+References: <20261201-rk3576-recomputer-devkit-v1-0-afd8fb9d7d4d@pardini.net>
+ <20261201-rk3576-recomputer-devkit-v1-2-afd8fb9d7d4d@pardini.net>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <20261201-rk3576-recomputer-devkit-v1-2-afd8fb9d7d4d@pardini.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa231f2101d03a4kunmeb71051f26321
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHx4dVh0ZSktOH09IGU5NTFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=dUHWqOBw12EcmLuQMIL7/ACQO/q0Q6eKsxcORRDISS8uDCUPzWkwch32cEDHSLoV+xuDQlwVdKbRkhxcCislQGfc0P1oIottFLvvXa6uhpmjJI+RmxqcP8Eefzr5WBIXPaQ9X05kbEgzqmWP+qX9FK1WQ8iE2vpaFRJwV2X3r1s=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=GdfjsdYTDv1XSoGNjtKBks02dvKZQcRhJyccKrWwc2E=;
+	h=date:mime-version:subject:message-id:from;
 
-SM6350 GCC clock bindings are used also for SM7225. Document that.
+> +
+> +&sdmmc {
+> +	bus-width = <4>;
+> +	cap-sd-highspeed;
+> +	disable-wp;
+> +	max-frequency = <200000000>;
+> +	no-mmc;
+> +	no-sdio;
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&sdmmc0_clk &sdmmc0_cmd &sdmmc0_det &sdmmc0_bus4>;
+> +	sd-uhs-sdr104;
+> +	vmmc-supply = <&vcc3v3_sd_s0>;
+> +	vqmmc-supply = <&vccio_sd_s0>;
+> +	status = "okay";
+> +};
 
-Follow-up: 134283324d404 ("arm64: dts: qcom: Add SM7225 device tree")
-Signed-off-by: Petr Vorel <pvorel@suse.cz>
----
- Documentation/devicetree/bindings/clock/qcom,gcc-sm6350.yaml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/Documentation/devicetree/bindings/clock/qcom,gcc-sm6350.yaml b/Documentation/devicetree/bindings/clock/qcom,gcc-sm6350.yaml
-index 098a108b81234..faf41a1fcab65 100644
---- a/Documentation/devicetree/bindings/clock/qcom,gcc-sm6350.yaml
-+++ b/Documentation/devicetree/bindings/clock/qcom,gcc-sm6350.yaml
-@@ -4,7 +4,7 @@
- $id: http://devicetree.org/schemas/clock/qcom,gcc-sm6350.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
- 
--title: Qualcomm Global Clock & Reset Controller on SM6350
-+title: Qualcomm Global Clock & Reset Controller on SM6350 and SM7225
- 
- maintainers:
-   - Konrad Dybcio <konradybcio@kernel.org>
--- 
-2.56.1
-
+Please change to use cd-gpios method for hot-plug support.
