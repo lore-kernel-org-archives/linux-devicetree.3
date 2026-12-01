@@ -1,63 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.199.235.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148440;
-	b=gW3bN7BKpRKHh3kV60OempfjKI016ZzAgXEIwzLy8NnzQ9zS6a23S/erJCuj51Ry4sxz
-	 m2xHw0WGS4UCmT9qvxOKyAyrlthsDJ2aVXFBHGTk2xP36pj7ool3cKoY845NWv146Z1nj
-	 PH+VSdbgnQ7au8aqH9o5YzJC505H8/qtPF3c8/6Uqe43n2/U+VLDz6m/vq/FZM1U1UNA/
-	 2aqXj4vyapFgA6D7VPkHz7rdJfzVdaOk8S6EA7aVhsKJXpNejAoD8MGzAh34WFzfzc8zR
-	 zOWGkAaXqhM1+NuoT/vrHXzZ/ioE6IJfj3N97ImII2OQWWfLKcESSa3BS+AyUaCf1OA==
+	t=1796148684;
+	b=J/ukqWPDgimqcG0Xhde5cv3YHnUXiEyxaOIR28q/uc5jeL9xbLTvQtlFa3DupDgY4o/D
+	 UDh58wmomJUhj4Sx1uY8ZSml8CJaf4HgtkqqO3ilUKPhHGlpGD9vh5c8zoOeYi1+AqR2Z
+	 ILGaqgeHQJ6rNQEhXPSz9wPLzOK6bbwQoEz0C/nRZWx6KDYFDe1pmmnZlS7ctOQauAOzN
+	 OY2GKyLCq1F0tSba6GjyJmin8p79tUap5JWyPrRus/Y8qemXYOcwjUoDtENuGt08cLG8R
+	 +7C0fQxVsYP0iIQvQWReQ+FgoA/p5d5fwjbMSRBXQjeGypvTnHRHVoxLZjjgNvXciSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148440;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=zoPVagDJEqg93RjUZpzvXNArsBMk9ucF/ejlJBcFgFo=;
-	b=XIh3D5os4N/NOkS05v8MBKdZie5XUPY4sqi70KN+lTwhs4gSTL0Oi31k6L5Ri9zb1QMi
-	 IEWrpBbotwhQuq6l8E0ZoD1Ey4v/2It3xUgdgh+24UY7MmLl+/SF91BYabSRVJhULoLfv
-	 lizJWUdx+IQqbSN1h4cxnNGSPTN8byzpLSulbpZB3C0zWMZu5yFIKBK7hB9bAQzL007uQ
-	 BOwoCEE930EMWtVYa/rfQp3CFPDD0ymnQA7dU0OQkRB9P+puSE7xfdGz8SP9ivaUOf5aB
-	 rYBBrqCMnoqhcBYvRGQQ6YRn7CW8p62rgT8Ce/5xdJ7vNuQpnIcyeRDXXj1RZyvvaIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148684;
+	h=DMARC-Filter:Received:Received:DKIM-Filter:DKIM-Signature:
+	 X-Virus-Scanned:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=t/1Ic+3iFTwfejt6O4amO5kf489FVZ8JEN/iSpDMjs0=;
+	b=c2pj6XYjMbk1a7onhtTZ85/3rermUCfsp3n7neyY/AUbCvdoei8VFnu6q7c6+0oeWaAy
+	 Rd/Re3zpUeaTkD0ycqRoDaq5ZnZ1PuZXMZIq6I2fC1T2rUhAnmBSrKjcfTHxrNxCLJFke
+	 LyrXDjPLYUPx3ubXpCoagXsdTS5Gr3fE8Q1vEOUdPuOtVdIaBuIyvT7amc3Nmf5nUPniE
+	 7cC0LnBfCnBL3gvGiBG84GM5yr6nXy7giv/fma6c1QmZwwzvWCPrLydOT5Gyg0FkBQxxy
+	 JzxQByzeB+1XrPukfFEiamW9SVjAz7SxG3BHhlQ4Q3Og8ScCP5VhtyM3JTeCc5yT/ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDs9zlz0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cirad.fr;
+	spf=pass smtp.mailfrom=cirad.fr;
+	dkim=pass header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=qoXC3uuQ;
+	arc=none smtp.remote-ip=194.199.235.221
+Received: from retz.cirad.fr (retz.cirad.fr [194.199.235.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777F0606A320;
-	Tue,  1 Dec 2026 18:07:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EC8606A322;
+	Tue,  1 Dec 2026 18:11:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57EC8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cirad.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cirad.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDs9zlz0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 257551F000C1;
-	Tue,  1 Dec 2026 18:07:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148440;
-	bh=zoPVagDJEqg93RjUZpzvXNArsBMk9ucF/ejlJBcFgFo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CDs9zlz07s7mMzAR8n7lAiituyM5pl8YVxWgXE+A813hM+/ujL5qDZS/BM0+kyH5v
-	 jiu+97731+7UjsFarxBijxrZJVj82FpnAP7bq6Ox1s8MZVV3iWIXLFsupFtM/EbhxF
-	 887/PVmocwWWctbpnCikMteGbPNTF5Cvy1VMaz+bQI7zxSOV234t8KZ/aQv9vucv1Y
-	 ogZv+H9O2frg2BdNfM8xwlzd02uvR0gW0NTgVtH5jcIgK/cg/PX4wsFjMoTeRMgpTt
-	 6vqqCQKE9MRjyTYJFMi4+ehm+2mSTO4LOFNw2N+zge0QglPpDf9aZCDoakEX3FFVDs
-	 cxju440+XMZGg==
-Subject:
- Re: [PATCH net-next v2 1/2] dt-bindings: net: Add Synaptics SL2610 DWMAC
-From: netdev-bot+sashiko@kernel.org
-To: jszhang@kernel.org
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- sebastian.hesselbarth@gmail.com, maxime.chevallier@bootlin.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Date: Tue, 01 Dec 2026 18:07:18 +0000
-Message-ID: <179614843869.3146.7643212432340611203@kernel.org>
-In-Reply-To: <20261130165639.12839-2-jszhang@kernel.org>
-References: <20261130165639.12839-2-jszhang@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=qoXC3uuQ
+Received: from retz.cirad.fr (localhost [127.0.0.1])
+	by retz.cirad.fr (Postfix) with ESMTPS id C451C20D4CBB;
+	Tue,  1 Dec 2026 19:11:21 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by retz.cirad.fr (Postfix) with ESMTP id 9C68B20D4CB6;
+	Tue,  1 Dec 2026 19:11:21 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr 9C68B20D4CB6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
+	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796148681;
+	bh=t/1Ic+3iFTwfejt6O4amO5kf489FVZ8JEN/iSpDMjs0=;
+	h=From:To:Date:Message-ID:MIME-Version;
+	b=qoXC3uuQScIHWXHPLyGEa0ZS+IH4eSLZVIp72iwMT5VXKt/EUIXU6dwrDp4TIhAOb
+	 QT3K6XGjaSnlSk6z9HlLR89ok62s0EM0qOkNmCnc8G9rfGQO2xn69mnEEWCMeESbMm
+	 8ONjv67rDp5nmyTeUBLRWM4DeN8DQGzehjV3N2xvZhFRpbahevLp4IfGHGT7dyG+/j
+	 bXwKJPVt/Hyn2iPo3Fcb7oVXWYaqqplL0nu6rLh4aohKzSB1mk9cyS83oiQjOVmueL
+	 Pcv/5Bpuu7w0vDtDAb53MRLqsOA9yrXqlVTtmXL1jHqEzp2vpp877hCBeS5dk1hx/O
+	 ETTeuB2l7gA3g==
+X-Virus-Scanned: amavis at retz.cirad.fr
+Received: from retz.cirad.fr ([127.0.0.1])
+ by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
+ id MHPLkxxWT3Nn; Tue,  1 Dec 2026 19:11:21 +0100 (CET)
+Received: from localhost.localdomain (78-196-243-100.subs.proxad.net [78.196.243.100])
+	by retz.cirad.fr (Postfix) with ESMTPSA id D2CFC20D4CBB;
+	Tue,  1 Dec 2026 19:11:20 +0100 (CET)
+From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>
+To: Liu Changjie <liucj1228@outlook.com>
+Cc: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Yixun Lan <dlan@kernel.org>,
+	linux-can@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	spacemit@lists.linux.dev,
+	linux-riscv@lists.infradead.org
+Subject: Re: [PATCH can-next v1 0/3] Add support for the SpacemiT K1 CAN0 controller
+Date: Tue,  1 Dec 2026 19:10:44 +0100
+Message-ID: <20261201181104.1436476-2-frederic.mahe@cirad.fr>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+References: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,190 +87,19 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Hi Liu,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Tested on a Banana Pi BPI-F3, v7.4-rc5 (patch 3 needed a small manual
+fix to apply there), with can0 enabled in the board DT. The controller
+probes at 80 MHz, and in internal loopback mode 100/100 classic frames
+(500 kbit/s) and 100/100 CAN FD frames (64 bytes, 1/5 Mbit/s) come back
+with no errors. No transceiver on my side, so the pins are untested.
+W=3D1, dtbs_check and dt_binding_check are clean.
+Testing done with the help of Claude (AI assistant).
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI-F3
 
-- [Medium] The binding does not say how the RGMII/RMII transmit clock
-  follows link speed.
-- [Low] The example in
-  Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml cannot be…
-- [Low] The 'syna,syscon' property does more than its description says.
-- [Low] The binding defines 'resets'/'reset-names' (lines 56-60), and the
-  example wires a dedicated SoC reset line (RST_SOC_GETH1), but neither…
-
---
-
-dt-bindings: net: Add Synaptics SL2610 DWMAC
-
-This adds a DT binding for the Synaptics SL2610 integration of DWMAC 5.20.
-On this SoC the PHY interface mode and the shared MDC/MDIO routing are
-controlled through system-controller registers. The patch also adds the
-compatible to the common snps,dwmac.yaml schema and adds a MAINTAINERS
-entry.
-
-> diff --git a/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
-> new file mode 100644
-> index 0000000000000..eaa8b86dd358e
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
-
-[ ... ]
-
-> +  clocks:
-> +    items:
-> +      - description: MAC clock
-> +      - description: Peripheral register interface clock
-> +      - description: PTP reference clock
-> +
-> +  clock-names:
-> +    items:
-> +      - const: stmmaceth
-> +      - const: pclk
-> +      - const: ptp_ref
-
-[Severity: Medium]
-How is the RGMII/RMII transmit clock expected to follow the link speed on
-this SoC?
-
-The binding lists only stmmaceth, pclk and ptp_ref. The example maps
-stmmaceth to CLK_GETHRGMII1.
-
-In the later patch "net: stmmac: Add glue layer for Synaptics SL2610 SoC",
-syna_dwmac_probe() sets only these two hooks:
-
-	plat->init = syna_dwmac_init;
-	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
-
-The glue sets no plat->set_clk_tx_rate and no clk_tx_i. Because of that,
-stmmac_mac_link_up() never adjusts a TX clock:
-
-	if (priv->plat->set_clk_tx_rate) {
-
-Some integrations, such as Rockchip, i.MX or T-HEAD, need software to
-switch the TX clock between 125, 25 and 2.5 MHz. If SL2610 does too, would
-RGMII links at 10/100 Mbps fail to pass traffic? Adding the clock later
-would also change the binding ABI.
-
-If the hardware derives the TX clock from the MAC speed signals on its
-own, could the binding say so?
-
-A separate point: stmmac uses the stmmaceth clock rate as the CSR clock
-when it computes the MDC divider. CLK_GETHRGMII1 may be the RGMII
-interface clock and not the CSR clock. In that case, could the MDC divider
-for the shared MDIO bus be computed from the wrong rate?
-
-[ ... ]
-
-> +  syna,syscon:
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> +    items:
-> +      - items:
-> +          - description: Phandle to the SL2610 system controller.
-> +          - description: Offset of the Ethernet interface control register.
-> +            enum: [0xa18, 0xa3c]
-> +    description:
-> +      Phandle and register offset used to configure the Ethernet PHY
-> +      interface mode.
-
-[Severity: Low]
-Does this description cover everything the property is used for?
-
-The commit message says "the routing of the shared MDC/MDIO signals are
-controlled through system-controller registers". This description only
-mentions the PHY interface mode.
-
-In the later patch "net: stmmac: Add glue layer for Synaptics SL2610 SoC",
-syna_dwmac_init() also uses the same offset (0xa18 or 0xa3c) as a MAC
-instance ID. It then sets the MDIO master-select bit in a separate,
-hardcoded syscon register, SYNA_TW_PORT_CTRL (0xa04). It does this only
-for the MAC whose mdio child is present and available:
-
-	return regmap_update_bits(dwmac->regmap, SYNA_TW_PORT_CTRL,
-				  SYNA_MDIO_MASTER_SEL, mdio_sel);
-
-This works at runtime, because the driver programs the mux before
-stmmac_dvr_probe() registers the MDIO bus.
-
-Could the binding document that the offset also selects the MDIO master?
-It could also say that the controller with the enabled mdio child takes
-over the shared pins through the syscon. This could go here or in the
-top-level description of the shared bus.
-
-[ ... ]
-
-> +required:
-> +  - compatible
-> +  - clocks
-> +  - clock-names
-> +  - syna,syscon
-> +  - phy-mode
-> +
-> +dependencies:
-> +  resets: [reset-names]
-> +  reset-names: [resets]
-
-[Severity: Low]
-Should resets and reset-names be required here?
-
-The example wires a dedicated SoC reset line (RST_SOC_GETH1) for the MAC.
-The dependencies block only makes the two properties appear together, so a
-node with no reset still passes validation.
-
-stmmac gets the stmmaceth reset as optional in
-devm_stmmac_probe_config_dt():
-
-	plat->stmmac_rst = devm_reset_control_get_optional(&pdev->dev,
-							   STMMAC_RESOURCE_NAME);
-
-The SL2610 glue driver does no reset handling of its own.
-
-Suppose such a DT is used and firmware left the GETH block in reset, for
-example on a second MAC the bootloader never touched. Would stmmac then
-access the DWMAC registers while the block is held in reset, and fail to
-probe or fault on the bus?
-
-[ ... ]
-
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/syna,sl2610.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +    #include <dt-bindings/reset/syna,sl2610-reset.h>
-> +
-> +    ethernet@f7a06000 {
-> +        compatible = "syna,sl2610-dwmac", "snps,dwmac-5.20";
-> +        reg = <0xf7a06000 0x2000>;
-> +        interrupts = <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH>;
-> +        interrupt-names = "macirq";
-> +        clocks = <&clk CLK_GETHRGMII1>, <&clk CLK_GETHRGMII1SYS>,
-> +                 <&clk CLK_GE1_PTP_REF>;
-> +        clock-names = "stmmaceth", "pclk", "ptp_ref";
-> +        resets = <&rst RST_SOC_GETH1>;
-
-[Severity: Low]
-Do these clock and reset headers exist yet?
-
-Neither include/dt-bindings/clock/syna,sl2610.h nor
-include/dt-bindings/reset/syna,sl2610-reset.h exists at this commit, and
-no later patch in the series adds them. CLK_GETHRGMII1, CLK_GETHRGMII1SYS,
-CLK_GE1_PTP_REF and RST_SOC_GETH1 are not defined anywhere in the tree.
-
-dt_binding_check runs each example through cpp. Won't it stop with a "No
-such file or directory" error on this binding?
-
-If this depends on a pending SL2610 clock/reset binding series, could the
-commit message say so? Another option is to use plain numbers in the
-example in place of the macros.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130165639.12839-1-jszhang%40kernel.org
+Fr=C3=A9d=C3=A9ric
