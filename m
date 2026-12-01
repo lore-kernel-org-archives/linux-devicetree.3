@@ -1,111 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132926;
-	b=DcIRnhRSuwHn4jpwfIOmWT9K/my2uTPl0588ci+GoM+DfKm2GwsSaqWdmWl0XUSwXBPz
-	 v0OeWJsWcaenoGRqTFoHxxnlvjhgr/F0/m7i3Z8rx2JocGD7lyTxLmVeh6evMY/JllaMl
-	 XAloHHnDwSF0AO2mIGiRPPNEtDlSdhO9d5Vg4XzlDBry4iiQ1kNkai6hvQRNVpY0p2TSJ
-	 TkUmMzJGQW+FZZ/dN+BZ28ormbrMivsW1h21jE7ETek9LMXq4K6Ru//neiwXSURlNDtUS
-	 Lu1xeqj7PC2juTOY9fS7tGpRldAVE0j9iOJ8IT7F6K24QeeBz53bDMUM7vgbjcxiBnA==
+	t=1796133112;
+	b=rEBSKQLeQPUysBvz5rVQkemq/TInQlrRYgq6jumZbKku09oB5bpQxwudJVl6gb2al+dz
+	 Cfa+Xfn/g3k/t1W7w3CJGTzouNO7xocMF6sgExlCiAnmrDcyYZi5yaGIDd8SjgPQziAGQ
+	 p/ef1yynTY7Z4jbuo12I9r4jFXSOc/iWYaUEzOMsqF+VE0pAqyQvoBQhzT5RN6pBSWH/+
+	 jcZe80bhWPfil1XUbaWLw/9sZAv3Yh8DeMFNnHekjWk/UY0BY5UI2TomIA5Rk4/wYuiMZ
+	 byporDbLF+0pTpkZSX8IccTKnohH1vlMMLQAyBL6neEVBGXJn6mhSS6DakrELUKE0KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132926;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=mH9L6ZyAQ3fIJ937qTg3SBTf/SuTMYiCW5JjCX4zaKI=;
-	b=vB1LHmmOkDu5X8muRM7sVyDpKlYLvoNMNfptMp1St7ClxvE2WCxJOIwFwMuy5XdALV2O
-	 M32LMFZb3YJj7MVDPtpjmHHKaUoWAKDA9EiTRuXQ6OMx4zTSE5MjTxmSxRRrOKUevhjv1
-	 rH9viyCCCEPDqdp9hWribo+31Wxa2rO4/ShUcHhS8+D5JBXyjeMSWIL7hOwhYK8tuNzc3
-	 gSuSTBeJgTK8K48OmN1y2tbG8nQ6R6x+RiKPGmce0oi5xk3Bvg8C4XCokyzmXwAbKpHUO
-	 XlpBdNe7Ig4m8rizvUkhbvD9afcOMlQH9HBLzqz9YqxkgWifhFZyJxMy5wHVxj13HEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133112;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=c1xbJZMDrKkTtOtLVsnH1N2rDPLg8A1T+6n9SaaWoe8=;
+	b=orUVic+WRHusfMmwfVr2KfrP8XuC834CAcKKCNat4qJrIi0BdLcsEuDuK2+246jWM+4O
+	 Rk2ImnOsVlNabMFKsTbfNj+SRYQryBcyIdydt+wJOA9jwC342XIP/q2CHj6DHXn+GOqrh
+	 +XeA744oQb0lnxkFedgzuhW4bR9wsw50OExBJqTw00qiVcabktV3WTwcELkknUWqY1OdL
+	 5hOOmU9r9gheUpHR4BblkDVUtVsPdBRZjZI8L9fMlqy8IJM7b4/VT78qu9i3mK3qEBWnk
+	 wgFJHFCMyf4zWQKsXCJWbymG1rWNOB/ho7/M9igolsKePpZhV4s+0/g/AF5cvzTnZWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LEvDReKo;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HEBLbgbh;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BIfZbs1m;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23F2606A33E
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 13:48:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C23F2606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8EB8606A325
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 13:51:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8EB8606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LEvDReKo;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HEBLbgbh
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D1LLU4001253
-	for <devicetree@vger.kernel.org>; Tue, 1 Dec 2026 13:48:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	mH9L6ZyAQ3fIJ937qTg3SBTf/SuTMYiCW5JjCX4zaKI=; b=LEvDReKoakjctlU/
-	n5Uam41ghk/VX3IPJ118kSBaJlpouU/r0AUI5vGtL6ojKgg0U01UasJRXk8WIOo1
-	TFPLHsfKKH6oZIXSF/eCCHFb+z988sJSvzy7stLp5ZrLgxI+CceALf74sf/8vsPc
-	Ss87jFH87rFVZNEb3Dkg7CoQyRsdYTWB9KCtbQq8GfMy1potL6UYfsaiboDB3/qI
-	TOYEGr4w4/93nOO9IhShIWeOtMByjvL4vBPvSRcHDe+B7/ff0nJammvqgyv0N8u+
-	XJntUycXx2eHOmCFo6SZDi2gmARESWx15s2PUv73hKbIqnyR9vbAwJvw1NeegYVg
-	F4h4EQ==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9vw78nf0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 13:48:44 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7d2b1f60da7so472232137.0
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 05:48:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BIfZbs1m
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-15dd124bbe7so587500c88.1
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 05:51:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796132923; x=1796737723; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mH9L6ZyAQ3fIJ937qTg3SBTf/SuTMYiCW5JjCX4zaKI=;
-        b=HEBLbgbhIlIq3QPcG8d7qwYKJoutf4AXqYdIsTy1lnfz9Bltvv75MYA2aBybHjLiNv
-         lb3rF6LCEs0YxBFVizgXZHvm/5VMXOmsOsMStOPz2oUo6PylTgRPR+BaKwmSMfYOSg4y
-         cePWRmAa3Lw0kPVzJOIZ/yTfm2Q9PZBb5FN/EJW1mwWK0o3QIfHunkLEFCrYmTrSD/Uu
-         oEL/EW9ojh9AevYUD9vtC+8CtpsrrUfLRu3e0b2xBpPdSWrgbVBGFrNb8SEQBwmo1cQI
-         R5bzrKMzH8QKNIpNE6K62GnKnLh/F+kIA1Fx6hsmA5XQxI7fmI0At+PSqFaT8LA4KIpk
-         uYyw==
+        d=gmail.com; s=20260707; t=1796133111; x=1796737911; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=c1xbJZMDrKkTtOtLVsnH1N2rDPLg8A1T+6n9SaaWoe8=;
+        b=BIfZbs1mvXAxPWqCPp7zHrQryChnHqpmXe7Z+qwQqyzJn7typrkYckspDTNsAOg1Hl
+         Ndrb+KtYb7giYBl84xLUqtu866zrMU5bvvEI6OAvEQhJrpZ8gWf1/n4NGV2mDC1oMwRn
+         F5Jk51A53LZmghmbI5IgHRGY+9uUtQItlfXaUSvOCXfQHV14U9zM4zw87FAIfU45km3P
+         4fgwR2vuYHsjobg5oha853VBHTuAPTObyQPGt2aWqhA4JinvMV+goQGcR3RV8qAtUw/x
+         C3JEjem/P1+3GsWm+WcGTou67UppupnwhttTaicUMJdYp0KKTlDIfhBYM0jF/VLGKy99
+         PqOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796132923; x=1796737723;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mH9L6ZyAQ3fIJ937qTg3SBTf/SuTMYiCW5JjCX4zaKI=;
-        b=SGZOlAZ5UJD5puQJZyLlmEM/KgjCKxE0KJd6Yy1D/qXCN3pRu8FsyMBRbVpdPO2+wT
-         T5BeAdHh93H7vuleupmsje2x5hWXXf6EOLS+ytub/+rpARTRhuzgLm75MRQvpYi/Snjv
-         XlaJdLAsyXYfp8RoGDDbkKXM/svmYsvJozf6/2KDJ/2ZAMLvd/aPcL6ypWmnS814TKz4
-         oSrTsHWOCZGqAcepOq7SNoEq51Oz/E/zTPgfPtJagQGwW4xzlUeZ96SlfwhySEvYskfk
-         uOt7FbZDinVvhhW9Wh5GCroTWcyeNhRnFVkeI8ArKgzdxcoOEc3ONhqUU1jZS5g6izb5
-         LOSQ==
-X-Forwarded-Encrypted: i=1; AL+hErH3640Ow+CmUJBGf4OMb95uDdEkSBYinZNEyhJX9o8etJIFJ1qMd5zb4MUENH0Q7GSiZlYNXmvxwjzx@vger.kernel.org
-X-Gm-Message-State: APuU4Z/H3YzGIj8m8pl9Ka+vRjJn+iOOzEq6KAlpL7f4vXtZjqeZ2AAC
-	jQuDB8pD8jxaXCYttgNy7B8CfqvCmdwVEi6hnwn+aGoOEBsvXc7QT2832RuOg5tssVrN+luoMrF
-	hozcm5+gUTfGoCczk0sU8rYcaLHbxz2FsslVdgel1ONxIUGfxbZxqKCLDbB0cH4Yq
-X-Gm-Gg: AZFdTZcEdrkDphlplnyZ47eJ7iSHubFcaGa91ufKsLlMWmWrvuChRqbbtsW00DDl1M/
-	3HZpDarQtgaPN5VXWdsDncMi5BSK1yp7Y/vY5k34HPyyawjEJMDAunbQq6xVDzXuV3yO+gunmfA
-	Pjae4mkWGc8tiLrJEcNvgC8w2PFL9fof+90XHRAujqLr8CsTyxbIFMdIwMf8EaqipaRvC4AMvxV
-	VtBlFOF44XiH7UWRA0XIz42sC+uaoL9DOmdqmgCienAY3IN+Nzd1yrKASoPb9lFPIw94Xmf2Jfl
-	D03k+XdqSuox/KP9e7pDNccgfdc0aguU/HTeyMQfc8KOqCnuxocambgNeCfr5SGsnNuj58cBHDv
-	+jFdS+BPVuvEsTyDbKRBFfUKQBVko3asoy5se4luOhjvRU9k3RNKwVr5OgaTNHu6Csh1BPQ==
-X-Received: by 2002:a05:6123:59c:10b0:5ca:7731:d376 with SMTP id 71dfb90a1353d-5ee8b009d61mr26822516e0c.5.1796132922826;
-        Tue, 01 Dec 2026 05:48:42 -0800 (PST)
-X-Received: by 2002:a05:6123:59c:10b0:5ca:7731:d376 with SMTP id 71dfb90a1353d-5ee8b009d61mr26822488e0c.5.1796132922296;
-        Tue, 01 Dec 2026 05:48:42 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aeca720sm1252990266b.53.2026.12.01.05.48.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 05:48:41 -0800 (PST)
-Message-ID: <bce1819f-c3f4-40e7-9a37-1697300a86db@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 14:48:39 +0100
+        d=1e100.net; s=20260707; t=1796133111; x=1796737911;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=c1xbJZMDrKkTtOtLVsnH1N2rDPLg8A1T+6n9SaaWoe8=;
+        b=2cTNaazHyaDWJErxOM6yxDjnmslL7KSxq9KFuzIKiXQ199an/DNeureO464yTKraaZ
+         /oJhVEkG/BgDYAN+TSumqLWam7WEmp1g2iH0H2zuWtjlctuV7WPZk7m9Q10Y1lHcbXeu
+         2CjqKq0btHvn3v0xM+2flmosd/hDsOg8Vh0qAO28ULXLNDn3cXDVWXavKtZveTWuNB/y
+         e37k3dOVREYiY52iME197CjvBzhqtZDhPrc1Kq5kKdSpn1kUy353VUfC0PCAz2dC9Tu1
+         D1XmCGxoiG/6NjZzrOIa8f4WCzD83k1C1ey3O3LbUW7sS9t/7I+fSh3tfLY5eKEqHSRa
+         vbEg==
+X-Forwarded-Encrypted: i=1; AL+hErF0bsCXbh92KqYiL7c924sQEhCIb4Hk4CenOwSkIEotXgXK2HtDS7T86YFA1bFSn49YhM3d+2n0DRZt@vger.kernel.org
+X-Gm-Message-State: APuU4Z/BqdVrUexz/8z6y+iDNKHJLI9Q0Ef6h5gI5ax31OxopGBYFCtE
+	6wf3uKv1eF1TWdeaZnwy1JFFWZUm1BBIf+UIn3agEYeZr+p1mPGfSvob
+X-Gm-Gg: AZFdTZeQeMvZh2iS5lS6b3Ve9UVIH6ztJnX9ZkP6ZwwWApflUrloSxdSu1IQ1R4ejDk
+	VK7SIN8U1SvqHmnuQNLxmlRWm6IzD5OmmWXOIx6ZjE1t7kq211V9LqmrjdNvMpCIwU2slSTKeHK
+	uzYXhQEfCUxXdqCyh3u5DdezOwQ0X3JvisK35hDR0SlOyILTlVdI4Sv8rVqaLoJyU2vnZsQbFIH
+	3qbR22b372hQe3q3b86ZrezgRxP3tbRPBiHFm1UIaCTMafmlCBeq1QMGHV+wPGCG/rSX9dUVQzY
+	OPHJN0Bf4lDUHe4A2/K8AuHaloriqQrRJJD9ajp2B0taw6wQwcj/LfN/hHBCJvd+P4ZBemV/L6c
+	9ALwcIDg1Qu8EuKGZdiH80ifO2Wum4kTcxNPha5/xnX9c5HDaRiZp/Ol9MFOG/P8IQcwKzYHabo
+	u0KIT/e0V9U8wITbBltlvaBJ5TN/HR5PqHDAyIsDXKXBSVC60/GSsI6AyyMmuOV0j/Chbyf/ZKg
+	Y/+3wddv1tQFFkKY0OhHjcTKuEuwd7FlVdkzR3lCwOHV1Ws/dVcmdCRmmk9BRBl8rE706l2HiYQ
+	HP+bOzgwNXwX6GGfUjN6QCsUYrVKbpa5XYDaziLTC72lWBtjwBFD0B6yy53dxHvPZVosO3Q8z26
+	cdQpqe3o=
+X-Received: by 2002:a05:7300:8188:b0:382:61d0:f375 with SMTP id 5a478bee46e88-3856e63b050mr52865492eec.7.1796133110636;
+        Tue, 01 Dec 2026 05:51:50 -0800 (PST)
+Received: from Sobhana.localdomain ([157.51.214.229])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385646633d0sm187307359eec.3.2026.12.01.05.51.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:51:50 -0800 (PST)
+From: Sreeshankar K <sreeshankar0910@gmail.com>
+Subject: [PATCH v17 0/8] Add initial support for Qualcomm SM7250 SoC
+Date: Tue, 01 Dec 2026 13:51:36 +0000
+Message-Id: <20261201-sm7250-v17-0-1477c54422e1@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,67 +93,212 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] arm64: dts: qcom: msm8916-samsung-a3u-eur: Enable
- external cap for MICBIAS1
-To: Vladimir Bely <vlwwwwww@gmail.com>,
-        Bjorn Andersson
- <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-        Stephan Gerhold <stephan.gerhold@linaro.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261129001334.988276-1-vlwwwwww@gmail.com>
- <20261129001334.988276-2-vlwwwwww@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261129001334.988276-2-vlwwwwww@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NCBTYWx0ZWRfX/Yhq07QuILLy
- CviyxNBYfeR17e4YT5BR5cpgS7tc5+EqaVR6JvXEnRU8m1WoZ+kqJzPeeXKPwX+qR8zEpibK0nI
- vDMN+L7pQ72sdCJMbsPoyY9G7dWj+dCOFuz9xCj2hLB0tNH9HntZHjnlsBM9qjRAt6bCCfcAKwZ
- ljYZYtdXkeu98VVnJxr8oI0HQ0g8cwNgo3ymoQeuQ7pPJZKY2wjf84J3OXmg04qMijYtoiwuUTG
- t27nsfNGYYNd99bFb4XLhpNPiE/dhrJ/GcU9P+mLczcnaWz+E5b56nPn/dfEl/5zQEBtKlOF5Ih
- 4zPjnhYJY8ZJnMBgW7zmm/qF6KTGYIRRJge0+YOuLs7InUmaMnGURQX1K4tDQJPqm/KRFLXwtJT
- NEgl6feU79RmHgWjzVHOL6j3rGE1lB+fNmsWvQY33w7dVJo1I0PPB7V9EaH6vehkqK2yi63O8k7
- yqNEg99q7YOwJfahzyQ==
-X-Proofpoint-ORIG-GUID: 4dWIXr2zIcZmd_LK7bxZIFugXY3atdnQ
-X-Proofpoint-GUID: 4dWIXr2zIcZmd_LK7bxZIFugXY3atdnQ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NCBTYWx0ZWRfX01RrKYsTKHj7
- xg0UBoory1e4HGJnimBHORBdbpF7qvGmFFUqENhsvH+Q3CyslT51Izq/oJY5It7LCPwG+GygXFw
- acahMpSgMJ/ZNF0fYHSZ7xElBpGb7e0=
-X-Authority-Analysis: v=2.4 cv=AItH9idw c=1 sm=1 tr=0 ts=6b0ed03c cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=U4I-awG7RyVy9Lx_oC0A:9 a=QEXdDO2ut3YA:10
- a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 adultscore=0 lowpriorityscore=0 spamscore=0 suspectscore=0
- malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010054
+X-B4-Tracking: v=1; b=H4sIAOjQDmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDM11FJSSM
+ xLz0lN1M1OAAkpGBkZmhkYGhrrFueZGpga6JkZmqYZmyWZJaYYWSkDFBUWpaZkVYJOiY2trAfJ
+ n+mdZAAAA
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+ Amit Kucheria <amitk@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-pm@vger.kernel.org, Sreeshankar K <sreeshankar0910@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Petr Vorel <pvorel@suse.cz>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796133099; l=8930;
+ i=sreeshankar0910@gmail.com; s=20261029; h=from:subject:message-id;
+ bh=YkkCW1K8p0CACmCGdL4Eu6dYEGqjSFdArY3U79kl0uo=;
+ b=bZ8Kll/IggIn4y5/cDmgR9zepWUxtvt7p3S8EH/MebhY0O2Dy3jwK4//gFkY3nMIEMKexrW6v
+ obnYq+7WLx7C9vPxzQDe3KKZWcxDbgG02BF1kQjwrJvbP+O8SlgiaGe
+X-Developer-Key: i=sreeshankar0910@gmail.com; a=ed25519;
+ pk=CGSHduvtn2hwLCNRXRc9s/fh6X8PH/zNdp08zC8hOuQ=
 
-On 11/29/26 1:13 AM, Vladimir Bely wrote:
-> The Samsung Galaxy A3 (2015) uses an external bypass capacitor on
-> MICBIAS1 (matching the downstream vendor devicetree). Without
-> qcom,micbias1-ext-cap, MICBIAS1 noise drowns out AMIC1/AMIC3 capture
-> (noise floor ~1850 vs ~55 with the property enabled, tested on
-> SM-A300F).
-> 
-> Enable qcom,micbias1-ext-cap on &pm8916_codec.
-> 
-> Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
-> ---
+This patchset introduces foundational upstream support for the Qualcomm SM7250
+SoC (internally codenamed Lito).
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+SM7250 is an ARMv8.2-A platform manufactured on a 7nm process, featuring an
+octa-core Kryo 475 CPU configuration (1x Prime Cortex-A76, 1x Gold Cortex-A76,
+and 6x Silver Cortex-A55) and Adreno 620 GPU.
 
-Konrad
+This patchset is organized as follows:
+> Document relevant device tree bindings (SoC ID, Kryo 475 CPUs, SCM, PDC,
+RPMh clocks/power domains, GCC and cpufreq hardware).
+> Add driver support for SM7250 in socinfo, rpmh-clk, rpmhpd, and GCC.
+> Add the base SoC DTSI (sm7250.dtsi) defining the cpus, PSCI,
+interrupt controllers, clock providers, power domains, and reserved memory.
+
+>-----------------------------------------------------------------------------<
+Merged patches:
+dt-bindings: arm: qcom,ids: Add SoC ID for SM7250
+soc: qcom: socinfo: Add SM7250 SoC ID
+dt-bindings: clock: qcom,rpmhcc: Document RPMHCC compatible
+clk: qcom: rpmh: Add SM7250 rpmh clocks
+dt-bindings: power: qcom,rpmhpd: Document RPMh power domain for SM7250
+pmdomain: qcom: rpmhpd: Add RPMh power domains
+dt-bindings: arm: cpus: Document Kryo 475 CPUs
+dt-bindings: interrupt-controller: qcom,pdc: Document SM7250 PDC
+
+Pending patches:
+dt-bindings: clock: Add SM7250 global clock controller
+clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+dt-bindings: thermal: lmh: Document SM7250 LMh
+thermal/qcom/lmh: Add support for Qualcomm SM7250
+dt-bindings: firmware: qcom,scm: Document SM7250 SCM
+dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
+arm64: dts: qcom: Add SM7250 devicetree file
+>------------------------------------------------------------------------------<
+
+Changelog [v17]:
+[PATCH v17 3/8] dt-bindings: clock: Add SM7250 global clock controller
+> Move dt-bindings definition to qcom,gcc-sm6350.yaml as per suggestion
+
+https://lore.kernel.org/linux-arm-msm/20261201-sm7250-v16-0-ff2a373e16d3@gmail.com/T/#t
+Changelog [v16]:
+[PATCH v16 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+> Make flags unsigned int
+> Wrap the commit message lines to 72 characters
+> Rename mapping arrays to cluster_cpu0x_map
+
+Link [v15]: https://lore.kernel.org/linux-arm-msm/20261116-sm7250-v15-0-6acbb232fef8@gmail.com/t/#t
+Changelog [v15]:
+[PATCH v15 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+> Update the patch to fix apply conflicts with Linux 7.4-rc3
+
+Link [v14]: https://lore.kernel.org/linux-arm-msm/20261106-sm7250-v14-0-7d167e993f9c@gmail.com/t/#t
+Changelog [v14]:
+Fixed various issue found from Sashiko's review, Link: https://sashiko.dev/#/patchset/20261104-master-v13-0-355b65c6f764%40gmail.com
+
+Link [v13]: https://lore.kernel.org/linux-arm-msm/20261104-master-v13-0-355b65c6f764@gmail.com/t/#t
+Changelog [v13]:
+Fixed various issue found from Sashiko's review, Link: https://sashiko.dev/#/patchset/20261104-master-v12-0-57fbe9eef978%40gmail.com
+[PATCH v13 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+> Switch to match data mapping instead of hardcoded 4-4 cpu configuration.
+[PATCH v13 5/8] thermal/qcom/lmh: Add support for Qualcomm SM7250
+> Add 6-2 cpu configuration LMh support for SM7250 SoC.
+[PATCH v13 8/8] arm64: dts: qcom: Add SM7250 devicetree file
+> Place the nodes in acesending order.
+
+Link [v12]: https://lore.kernel.org/linux-arm-msm/20261104-master-v12-0-57fbe9eef978@gmail.com/T/#t
+Changelog [v12]:
+[PATCH v12 1/6] dt-bindings: clock: Add SM7250 global clock controller
+> Move dt-binding definition to qcom,gcc-sm8250.yaml. The device tree
+schema of SM7250 matches with SM8250 for clock-controller node.
+[PATCH v12 5/6] dt-bindings: thermal: lmh: Document SM7250 LMh
+> Add LMh compatible.
+[PATCH v12 6/6] arm64: dts: qcom: Add SM7250 devicetree file
+> Remove cluster wise sorting of cpus.
+> Add LMh node.
+
+Link [RESEND v11]: https://lore.kernel.org/linux-arm-msm/20261029-master-v11-0-2c29e382162c@gmail.com/T/#t
+Link [v11]: https://lore.kernel.org/linux-arm-msm/20261016042432.824-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v11]:
+[PATCH v11 2/5] clk: qcom: Add Global Clock Controller (GCC) driver
+> Drop hw_ctl clock branches
+> Populate default values for GDSCs
+
+Link [v10]: https://lore.kernel.org/linux-arm-msm/20261015051926.13752-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v10]:
+[PATCH v10 2/6] clk: qcom: Add Global Clock Controller (GCC) driver
+> Update .halt_check and .ops are per the review.
+
+Link [v9]: https://lore.kernel.org/linux-arm-msm/20260901092447.3028-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v9]:
+[PATCH v9 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Make all clk_init_data instances const across the driver.
+
+Link [v8]: https://lore.kernel.org/linux-arm-msm/20260901070717.20513-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v8]:
+Same as v7. Resending the full patchset as v8 due to a transmission interruption during v7.
+
+Link [v7]: https://lore.kernel.org/linux-arm-msm/20260901064357.20055-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v7]:
+[PATCH v7 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Fixed missing (struct device *dev) in gcc_sm7250_clk_regs_configure
+
+Link [v6]: https://lore.kernel.org/linux-arm-msm/20260824150156.1310-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v6]:
+[PATCH v6 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Make all clk_init_data instances const across the driver.
+
+Link [v5]: https://lore.kernel.org/linux-arm-msm/20260824130437.2771-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v5]:
+[PATCH v5 13/13]: arm64: dts: qcom: Add SM7250 devicetree file
+> Reformat multi-entry phandle lists (domain-idle-states) to '<&a>, <&b>'.
+> Reformat multi-entry tuples and string lists (qcom,pdc-ranges, qcom,tcs-config, reg-names)
+  to one item per line.
+> Enable QUPv3 wrapper globally by dropping 'status = "disabled"'.
+> Move compatible property to first.
+> Remove clock-frequency property for timer.
+
+Link [v4]: https://lore.kernel.org/linux-arm-msm/20260821154030.2514-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v4]:
+[PATCH v4 04/13] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Update .fw_name with .index
+[PATCH v4 13/13] arm64: dts: qcom: Add SM7250 devicetree file
+> Added missing capacity-dmips-mhz and dynamic-power-coefficient for cpu@300
+> Added power-domains for cpus and apps_rsc
+
+Link [v3]: https://lore.kernel.org/linux-arm-msm/20260821081125.4522-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v3]:
+[PATCH v3 04/13] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Updated the way of registering critical clocks.
+> Made some more clock critical.
+        GCC_VIDEO_XO_CLK
+        GCC_CAMERA_XO_CLK
+        GCC_DISP_XO_CLK
+        GCC_NPU_CFG_AHB_CLK
+        GCC_CPUSS_AHB_CLK
+        GCC_NPU_BWMON_CFG_AHB_CLK
+  These clocks are flagged as critical in gcc-lito.c
+
+Link [v2]: https://lore.kernel.org/linux-arm-msm/20260819152545.3934-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v2]:
+[PATCH v2 12/13] dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
+[PATCH v2 13/13] arm64: dts: qcom: Add SM7250 devicetree file
+> Added SM7250 cpufreq hardware
+
+Link [v1]: https://lore.kernel.org/linux-arm-msm/20260818080754.4362-1-sreeshankar0910@gmail.com/T/#t
+
+Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
+---
+Sreeshankar K (8):
+      dt-bindings: clock: Add SM7250 global clock controller
+      clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+      thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+      dt-bindings: thermal: lmh: Document SM7250 LMh
+      thermal/qcom/lmh: Add support for Qualcomm SM7250
+      dt-bindings: firmware: qcom,scm: Document SM7250 SCM
+      dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
+      arm64: dts: qcom: Add SM7250 devicetree file
+
+ .../devicetree/bindings/clock/qcom,gcc-sm6350.yaml |   13 +-
+ .../bindings/cpufreq/cpufreq-qcom-hw.yaml          |    2 +
+ .../devicetree/bindings/firmware/qcom,scm.yaml     |    1 +
+ .../devicetree/bindings/thermal/qcom-lmh.yaml      |    1 +
+ arch/arm64/boot/dts/qcom/sm7250.dtsi               |  803 +++++++
+ drivers/clk/qcom/Kconfig                           |   10 +
+ drivers/clk/qcom/Makefile                          |    1 +
+ drivers/clk/qcom/gcc-sm7250.c                      | 2278 ++++++++++++++++++++
+ drivers/thermal/qcom/lmh.c                         |   74 +-
+ include/dt-bindings/clock/qcom,gcc-sm7250.h        |  163 ++
+ 10 files changed, 3327 insertions(+), 19 deletions(-)
+---
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+change-id: 20261201-sm7250-426e16c6bf18
+
+Best regards,
+-- 
+Sreeshankar K <sreeshankar0910@gmail.com>
+
