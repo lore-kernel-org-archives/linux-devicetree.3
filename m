@@ -1,99 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136856;
-	b=iToNp+sOEWIPDB7aKH9gsJNkhkB+zaywZ1xaD0hXD1+Zp/VcG63QMHio7xeVBpkty1bX
-	 3rlGpP/62NWbzO4gZNAyq3e3kzQSQDLDnqDUdcEIGlxSPKJGitHKylfHs4zzkYio7tV8R
-	 EEeCOgLj19/LF95nj4mBedCJiEg54zv7NcaalExdGsLefaXPQruRUi1JqXQCGJ49qSayI
-	 /tb8qf6Np3rVnHov35/27PqDURwOmfgBXBl+4LP0dDgLwhYwBZx/khuV9Xqo28BYzBZc8
-	 WW/jYGqk/ZloZKaKVhZcTEnbBpLXxgGz72GJDy2AaF4eYLoU8pbtgKzrJFpKZQlyeqw==
+	t=1796136883;
+	b=JM6Hmqpn0M0TYdCvwKcA4Ypl+KWJ8UzGkQOLdoF6TcBy9vGZWmv4jCDpjedZmJajf5s/
+	 qPkhYqHM1bg/mfK3mM3GBn4Y+EIO2/qtNDKT1gj+WWjP2p5ALI8PTlEi2rqTOF1hUktI4
+	 /ZbcC3flEaXEIFVKY27pd0Ce9ASlkvf0ihs56kxqxL290Vc4PUj6vPGg3yiEVWHMy7fn6
+	 zwHgCKskbIrwuq44yYwwRoyRwxCO0Dam+XVfhLoeGCIqqzBIkDeSuCovh8FfioAbb3IWJ
+	 Kk9+2JZx2sj+feBb87Zs8iOOGMj+ZAeHLwPKrwUBNdBm65tgvEnf5PWx1bivTOZBO6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136856;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=75ynI745JTh/eQG/NEzhD+/VsP3Y2RgOq2ZkfD8/RJI=;
-	b=COMvZ48m5u/eyObMK5Ki9e0M9fAgMI9RDLf98lULb5NGwGofx/Y+j8tKiLggOJRqpkIn
-	 eZim4PRQ4+ovzQiej/klymRrDiHrgeQX/04OlvGKyEpT66AwY7yxx3A44a7+nPWysJdxv
-	 aUq2x9wZ14Z3U9OhkjukRQ6ONaI3eJpjlTVfkuWF3eTfjHse4eZClmn36pwq/YDwg7fGP
-	 jwNWMGhGYMR5TiMc56pnVXMDWoyKYjxXkVscvo5ek5HtOIFBohbhMlDKQopiIlDmoW4tb
-	 f+E8sJtZPMzkzvKjyWAz452cfa4I7gMiIC+yCcPGYmEl+kbvD8Rc+Oy87EH9Whc3DBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136883;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
+	bh=OblqioUu3zqXABWH8XbV1iTbH8FKU9/rr0oA7MW/Gz8=;
+	b=jKxzqG+EgTdIxQdomfIT3Kfq0pSFVm/odk68fPtWAeTSENZd8PMkffJVyK/MniXKTbTz
+	 qgVuLSNGK/zNSQ0Vsu3ZaaHMEhRstt9tYmoBfYAe/yOgMWfqHt2muLzpTpZdyvJD7u831
+	 HjZzBTHdf9xua+Qa442MWHUo9ZjbaIXv8EZi1XeldIT3bWQ2js/NW0bv2uVJGtXoZgElN
+	 n+ppCAqG0Aclo3LW/FKc6m+KS+TtcjG8UQAScdC7CX5vX7Cp5qsRgVuCkeHn2q6Oz4w73
+	 aP9LB+L6a5vRv3fDVJ0c6Uh5nQusP/iMnJPYUfqrzuRd7q3kI5g21099/k7/+0a5bsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QGU3jj+J;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iBVhuvHw;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g3q2nqU7;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iBVhuvHw;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g3q2nqU7;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83E94606A322
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 14:54:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83E94606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E62F606A31A;
+	Tue,  1 Dec 2026 14:54:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E62F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QGU3jj+J
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b59e19b33bso1036935c88.1
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 06:54:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796136855; x=1796741655; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=75ynI745JTh/eQG/NEzhD+/VsP3Y2RgOq2ZkfD8/RJI=;
-        b=QGU3jj+JSElhd2Z6e7JD2DWOM75fjTSsPezmCIJi8rHvh1VWg4umXnxzJEbXbpLjQm
-         82ng8B/jYY6hlKkCiKMMqUJvMJ5P6BXx2lfhMxn01m2EHgbAgUfAcRVmt9AKaTPTHa6u
-         6UsrJ/ABMhY1FS+MxgwhmX0BcS1MTKJt2JCdS3JF2MGif31Y/4zkmOT/um59D9MhSXE4
-         qRsJAJjCprcR9bLbnhMKh7pFJ1wjoDxAXwwDNev8OWRDOkolRadS0GT4XpQa2hqhsrPa
-         K6uzYPc1vq0Hzcazwdu/0fSHfIKKAaFr+iGflDLlIP1nHLWvezAehHyAfetiuywjHh8W
-         edoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796136855; x=1796741655;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=75ynI745JTh/eQG/NEzhD+/VsP3Y2RgOq2ZkfD8/RJI=;
-        b=rk4xFwJ4n4LmE84nKl2Lzu69fc9nh/vVEQsLRJCebJ2tduL0Hj/VGjh1k/+8i80kVw
-         siftVUzB22s0l7DZbyHyRvcMn/wVOfmGEwieQFRL471OLLzyqYSZuH84pnfZFb66a5sk
-         W78XND2Fm1N7fE+IUCYOGtH7DCqiUpvH4ey82G83+6xO946D+/Pup/3G8c8gsdY9XHnn
-         BXAZf5ieIGdke0zE68kCxFr0yrWViQBGV8LB05Obrk40sHtmZ4xBWLgHjY1CMlaSxTfM
-         CeB0mqrE9EycZU0//i9DrKTQ8fQX63RgsRTBdJdiD1rCLUBUUZtVPBI98C10mx8Ffyu6
-         vw+A==
-X-Forwarded-Encrypted: i=1; AL+hErG/kds9lYqX3P90Nlo28K83iWEFMgSaHNJLjEVz0pSSAiHkR+UnAJuZV8yKcyE5lU+HwbRdAI8uDcu/@vger.kernel.org
-X-Gm-Message-State: APuU4Z/t18RqdN/wyP25fbAVoaDHI/tSq+NsNxXaZsaKLzjBQyUnecP8
-	DHflm6u/JEoDqhFFDj7m3C3i5P7Dfb4gyyJJz2J7rtJPwRpyxXveR/p9
-X-Gm-Gg: AZFdTZfyCidQzUtRLB/qup4wPIN6jZOrkL9YW2YGNfFRywk8WYFJ6gc+tHP9tfrO8Ne
-	pKHEfCFyY11dimUk4Gb5p+IcqyRaaYlArrCjTYdS6L+w2uNI3dV3O9yAtEgQa9QQkJCQ4TOs7Tn
-	LpARHM0E3MlrN+xYmHno26x0vlTGHFMPCzOF8yoghiq+VZg9lT0qxoiCkuLjy4YV+iojSUYpm4f
-	y1yEAKyY7coz3ES/kXcpilm3FLXODTegwRf+DHYvOpjF/HeetIMDvnA3SQvYoRlRR5FsxA1N70H
-	TmdzZ+ex+JLZoNghpQiVkGzGy9QFTqKzlPczZ2jvseQ/vowG/XczlWFLeijxLexk8k+YDf747EF
-	CfBk+irZLzIOwrNaHp2iGFesgymzX9tbJHeLzjBwIqEV/ra838LhWk/a9L2att2N+okkqE4ld65
-	tFLGKW1J8jCAowG6e62jt5JreKEv7LNb75CO2n37iZfdCkNk2It3fl2cRIzK8TFhHNNvDh7QMMc
-	DlAbz3YnQJ1vz51Yfs3XbZgZQNEjkz18dP984NTznCUxqXtTnUQi7Lpx1IXwZbciQfVB704ECVM
-	1kuFv39ZCcbryehQVChSvL6J/QNSiK8Cq4k=
-X-Received: by 2002:a05:7022:f513:b0:14f:4b01:40a1 with SMTP id a92af1059eb24-1b5566a6fedmr31441889c88.0.1796136855403;
-        Tue, 01 Dec 2026 06:54:15 -0800 (PST)
-Received: from localhost ([2804:30c:915:2300:82c4:399b:a3d4:4b54])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556847fdasm95768516c88.13.2026.12.01.06.54.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:54:14 -0800 (PST)
-Date: Tue, 1 Dec 2026 11:55:47 -0300
-From: Marcelo Schmitt <marcelo.schmitt1@gmail.com>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, linux-iio@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iBVhuvHw;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g3q2nqU7;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=iBVhuvHw;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g3q2nqU7
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 275A81F449;
+	Tue,  1 Dec 2026 14:54:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796136880;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OblqioUu3zqXABWH8XbV1iTbH8FKU9/rr0oA7MW/Gz8=;
+	b=iBVhuvHw4sH7KBqFVliYLdFRbvC+i9pVZnNL6r1bemFiQgnWyoQhSGhDyVZbUx4T+QpIYU
+	EWBz8Tu9DKfpZR19T3TWyZr0nsNUZL0qjkzKS/EzRl+JyFUM0MBuL0q0PJIXh10VM6cwT4
+	7mfMYJAE+t8rBdqSYeylWcZTapU0CNs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796136880;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OblqioUu3zqXABWH8XbV1iTbH8FKU9/rr0oA7MW/Gz8=;
+	b=g3q2nqU7jE0Qi4B7WXQWSLN6rCz8eEr6uZ4e2Da2TDzA6R144j/drwJcYVl6eoIDmkIIvx
+	1I0x6rPpYvlNs9AQ==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=iBVhuvHw;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=g3q2nqU7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796136880;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OblqioUu3zqXABWH8XbV1iTbH8FKU9/rr0oA7MW/Gz8=;
+	b=iBVhuvHw4sH7KBqFVliYLdFRbvC+i9pVZnNL6r1bemFiQgnWyoQhSGhDyVZbUx4T+QpIYU
+	EWBz8Tu9DKfpZR19T3TWyZr0nsNUZL0qjkzKS/EzRl+JyFUM0MBuL0q0PJIXh10VM6cwT4
+	7mfMYJAE+t8rBdqSYeylWcZTapU0CNs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796136880;
+	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+	 cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OblqioUu3zqXABWH8XbV1iTbH8FKU9/rr0oA7MW/Gz8=;
+	b=g3q2nqU7jE0Qi4B7WXQWSLN6rCz8eEr6uZ4e2Da2TDzA6R144j/drwJcYVl6eoIDmkIIvx
+	1I0x6rPpYvlNs9AQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2DC1D134E9;
+	Tue,  1 Dec 2026 14:54:37 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id uIIrAq3fDmuxbAAAD6G6ig
+	(envelope-from <pvorel@suse.cz>); Tue, 01 Dec 2026 14:54:37 +0000
+Date: Tue, 1 Dec 2026 15:54:26 +0100
+From: Petr Vorel <pvorel@suse.cz>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Sreeshankar K <sreeshankar0910@gmail.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux@analog.com, jic23@kernel.org, nuno.sa@analog.com,
-	dlechner@baylibre.com, andy@kernel.org,
-	Michael.Hennerich@analog.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org
-Subject: Re: [PATCH v6 15/16] iio: adc: ad4134: Support high-speed data
- capture
-Message-ID: <aw7f82HWlAxYHVSf@debian-BULLSEYE-live-builder-AMD64>
-References: <cover.1792792325.git.marcelo.schmitt@analog.com>
- <129d38f50d44c804d657d067a9c77691ec4b9d74.1792792325.git.marcelo.schmitt@analog.com>
- <CAMuHMdWhgcYhcjyqWDnFE8a-uFpLcoV+4_pNsWuBDyQWB0UXNQ@mail.gmail.com>
+	linux-pm@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v17 0/8] Add initial support for Qualcomm SM7250 SoC
+Message-ID: <20261201145426.GC70456@pevik>
+Reply-To: Petr Vorel <pvorel@suse.cz>
+References: <20261201-sm7250-v17-0-1477c54422e1@gmail.com>
+ <20d3cba5-74b2-44d1-8465-eacac6096394@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,61 +135,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAMuHMdWhgcYhcjyqWDnFE8a-uFpLcoV+4_pNsWuBDyQWB0UXNQ@mail.gmail.com>
+In-Reply-To: <20d3cba5-74b2-44d1-8465-eacac6096394@oss.qualcomm.com>
+X-Rspamd-Queue-Id: 275A81F449
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-11.21 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	HAS_REPLYTO(0.30)[pvorel@suse.cz];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	TO_DN_SOME(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[27];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[gmail.com,kernel.org,redhat.com,baylibre.com,intel.com,arm.com,gurudas.dev,linaro.org,vger.kernel.org,oss.qualcomm.com];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
+	TAGGED_RCPT(0.00)[clk,dt];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	REPLYTO_EQ_FROM(0.00)[]
+X-Spam-Score: -11.21
 
-On 12/01, Geert Uytterhoeven wrote:
-> Hi Marcelo,
-> 
-Hi Geert,
+> On 12/1/26 2:51 PM, Sreeshankar K wrote:
+> > This patchset introduces foundational upstream support for the Qualcomm SM7250
+> > SoC (internally codenamed Lito).
 
-> On Sat, 24 Oct 2026 at 00:38, Marcelo Schmitt
-> <marcelo.schmitt@analog.com> wrote:
-> > Make use of SPI transfer offloading to speed up data capture, enabling data
-> > acquisition at faster sample rates (up to 1.496 MSPS). In this operation
-> > mode, a PWM connected to ADC ODR pin and single-shot reads can't be
-> > supported due to that.
-> >
-> > Signed-off-by: Marcelo Schmitt <marcelo.schmitt@analog.com>
-> 
-> Thanks for your patch, which is now commit 12c531a201c92635 ("iio:
-> adc: ad4134: Support high-speed data capture") in iio/togreg.
-> 
-> > --- a/drivers/iio/adc/Kconfig
-> > +++ b/drivers/iio/adc/Kconfig
-> > @@ -123,9 +123,14 @@ config AD4130
-> >  config AD4134
-> >         tristate "Analog Devices AD4134 ADC Driver"
-> >         depends on SPI
-> > +       depends on PWM
-> 
-> Just wondering: as the PWM input is optional, would it make sense to
-> not let the driver itself depend on PWM, but only the code implementing
-> this feature?  That way users don't have to enable CONFIG_PWM to use
-> this driver without PWM input.
+> > SM7250 is an ARMv8.2-A platform manufactured on a 7nm process, featuring an
+> > octa-core Kryo 475 CPU configuration (1x Prime Cortex-A76, 1x Gold Cortex-A76,
+> > and 6x Silver Cortex-A55) and Adreno 620 GPU.
 
-Well, I've proposed that a while ago. The suggestion was to factor out PWM
-dependant code into a separate device driver file (e.g. ad4134-offload) [1].
+> > This patchset is organized as follows:
+> >> Document relevant device tree bindings (SoC ID, Kryo 475 CPUs, SCM, PDC,
+> > RPMh clocks/power domains, GCC and cpufreq hardware).
+> >> Add driver support for SM7250 in socinfo, rpmh-clk, rpmhpd, and GCC.
+> >> Add the base SoC DTSI (sm7250.dtsi) defining the cpus, PSCI,
+> > interrupt controllers, clock providers, power domains, and reserved memory.
 
-Some time later, I then proposed a device driver following that separate file
-approach, but that was dismissed [2].
+> Please slow down with the new revisions
 
-My impression is that the users of these devices either don't care or would
-enable anything to use these ADCs.
+> > base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
 
-[1]: https://lore.kernel.org/linux-pwm/51dab5dee00b95018c8bc6b7ef56b9b722d618f3.camel@gmail.com/
-[2]: https://lore.kernel.org/linux-iio/1dd07840-9a52-4f9c-8e4b-476232d2d4c2@baylibre.com/
+I also wonder what is the branch/tag on which should be new contributions based on.
+I'd expect either newest linux-next tag or HEAD of the qcom's for-next branch.
+But 19cc08c1a6a65 is based on current Linus' master.
 
-With best regards,
-Marcelo
+Kind regards,
+Petr
 
-> 
-> Gr{oetje,eeting}s,
-> 
->                         Geert
-> 
-> -- 
-> Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-> 
-> In personal conversations with technical people, I call myself a hacker. But
-> when I'm talking to journalists I just say "programmer" or something like that.
->                                 -- Linus Torvalds
+> Konrad
