@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134628;
-	b=gJReBREtnq7n0KRLfew3CitsQnXbDoUvYw/EwgAHHwTRiFKM4ed0MpyDO6XyTmihuHZF
-	 WC4/vdcwgA0pkcRwuaNQiNeaTJrTvkJFBQ6I1puPTy/fxBHbrAQKhZ9ctwMhtCdzMbSFW
-	 vPn6oKfp3qbqTp6OzrsLGQfrRFrq42JdmNt9aJ492L+xNKQq0xvj7iZVrX4ATyOsESMx1
-	 Bi+ZNtdpSkiD9Ezb2dXkctdt17I6Z3pJ7sDvxtpizbNOtk93TplcSe5tKvEb1etm7aU9S
-	 wi/QcjqK/5TrJXpIHEunI3FOrQ5L2gT2+5O+AfsltOXmbO09r6cTpnr+YBblhKqOdMQ==
+	t=1796135250;
+	b=JkGMRByl7dzD7TVPP5EE4LYbK4+0/FhsgHeJpZiOzSPAtPtSvsRy2CVaf4pSlSbcvSrQ
+	 R/NMhTsZiAA9r003sA4bJk65JGSFL+feT7DUz+8JeOOMpQ6cbDWgQvjhiG2Kbi0I7OuLf
+	 JAeI95U3Uqw3Qu4KlxC5LGaHEApIyvRnU6YAoWqjr1nuORiTx2EgAv0vxa4v55Ss+O3yL
+	 jaO1qRt/QrYPHfGeor1FBOtZ4tdlB4WQ/64jglP8yoQZAaEpLa2e/76VwyqB+4MbaTO01
+	 H/8TCZWsRd+uWlHS3tv3woGO8J2pwwSgkIfgf1GOmkboWwP6eV9wvKYZzjFTNbx2FCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134628;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=qsUt/LXoellLjCpiU3SZjgaHNTXZoulHKooJAAFaFgw=;
-	b=bVAhnaD10iQaIGv7UB2fMjqPbV7XDmk7OAgocuI/nLVk/3ATSyS9pIGHcOSKdM4iRowQ
-	 4Hyyzc02Clgm9NHfxyClLzM+t2GHrMV8NJq+PNbD0ArGj0HgTSCxWFLOxW58OEJ6f/SDp
-	 7+4mpR/HkJOg3i9PewFrNnxSX2FXjRO/R8HKl64ppuIgTNG2BqAZahbg9OvTQHWt6T2rY
-	 hHYrgIbsgH6GjZ8MngH3mNWVc4n82sahCRc9T2dkTZ7jG1MdXbuXTi4Bq+C/sQ+s69MYd
-	 EBtmsExhfhhZFeKipfcBpV5nX4uVSuNgyMtbmwgwq5gUaS3Fs+wpU6XJlGJqanBK4fQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135250;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FUzgBSI5w4h85FKz54kLsr+2Zp2n3q6D6gYvpdogqYg=;
+	b=5VknZlNn4d1y/Z0j18pqV7ERmt1XbSG7bb/d+XN633g/P+sa50jPAN/QBlP+DDoyhnxr
+	 hdOwToX2KNk3/oeBLco/fv8gWrNoWbas6JHvupbtZWwlNQjKSFbS4k/cHuSl/3/OpcO9i
+	 bh6fnKO8VGu8y6Wl5V07guokkISSWJ+Znsju5fNSybOfZcDDEGZn6NTvqOfHpXt3Rj2XA
+	 ZAWwd6cbI4xISG6eR+HtQeu/CR8IhfprfXusqylK1w/SZdinJFPcs0tiB6KGdxTCZgblx
+	 oAqfpur09OAViZr/hI9Ms77/oqdGetyLYDpCOvK4cjiRLPHWnCCuZhPLw+STz7aUYaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW24m87h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25099606A331;
-	Tue,  1 Dec 2026 14:17:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW24m87h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB7841F00897;
-	Tue,  1 Dec 2026 14:17:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796134628;
-	bh=qsUt/LXoellLjCpiU3SZjgaHNTXZoulHKooJAAFaFgw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FW24m87hfYV8qff7UmX7PQiqO/OC6qvVAHeYZLBQc3hA23SpQmXM0KNt12x95waNQ
-	 F/E+Ae78gt8PAQsuU0QyeZXflKegXPsZKCBEQQ/5SKIh7TccbK1U/KnLPRKLA83Pxl
-	 tI7eNtxVYqC8DvD7+uisvh2h23q+hz0H8MMS0XdJkaHdE2QJxNkRX+25bk+snYEPSY
-	 n9hDhZDGdUGNdBxszZxc8tgx5qIqT1ZzkOsOI+bSeTzcGBP61K9lgeHrokHyTK7tca
-	 xXV/MiTIYgeiNHyhkhQC9N9pNLuc6g52nCAUQE3P0AxfaaCBc94dfw0HoBgTRc7Bll
-	 NNiPswpBq9VJg==
-Message-ID: <sashiko-outbox-243463@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 8/8] arm64: dts: qcom: Add SM7250 devicetree file
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sreeshankar K" <sreeshankar0910@gmail.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261201-sm7250-v17-8-1477c54422e1@gmail.com>
-References: <20261201-sm7250-v17-0-1477c54422e1@gmail.com>
- <20261201-sm7250-v17-8-1477c54422e1@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 14:17:07 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5BD606A687;
+	Tue,  1 Dec 2026 14:27:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F5BD606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xYOpD-000000000x2-2xKE;
+	Tue, 01 Dec 2026 14:27:19 +0000
+Date: Tue, 1 Dec 2026 14:25:40 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Paul Kocialkowski <paulk@sys-base.io>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Shawn Guo <shawnguo@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Marco Felsch <m.felsch@pengutronix.de>,
+	Michael Tretter <m.tretter@pengutronix.de>,
+	Detlev Casanova <detlev.casanova@collabora.com>
+Subject: Re: [PATCH 02/14] media: uapi: Add H.264 stateless encode support
+Message-ID: <aw7Y5HKZhk6F7iKy@makrotopia.org>
+References: <20260522101653.2565125-1-paulk@sys-base.io>
+ <20260522101653.2565125-3-paulk@sys-base.io>
+ <1a1feaf854e6e1c34af468b7501988f2cf68ebca.camel@collabora.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,83 +66,144 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1a1feaf854e6e1c34af468b7501988f2cf68ebca.camel@collabora.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] cpufreq: qcom-hw: partial init and resource leak in
-  qcom_cpufreq_hw_cpu_init()
---
+Hi Nicolas, Paul,
 
-commit f4a8749fa80adec47ab07b0f3c55f63260609a20
-Author: Sreeshankar K <sreeshankar0910@gmail.com>
+Some input from a second encoder of a different vendor, as Paul asked
+for in the follow-ups thread.
 
-arm64: dts: qcom: Add SM7250 devicetree file
+Two weeks ago I posted an RFC for the Rockchip RKVENC v1
+encoder of the RV1126 ("vepu541") and RK3566/RK3568 ("vepu540") [1].
+It is stateful for now, but its hardware back end takes a per-picture
+description without V4L2 types, so I went through this uAPI and the
+review with that hardware in mind. It is Rockchip's own IP, not a
+Hantro/Verisilicon derivative.
 
-This commit adds the base SoC devicetree file for Qualcomm SM7250,
-defining CPUs, caches, PSCI idle states, reserved memory, clocks,
-interrupt controllers, SPMI, RPMh, cpufreq, and LMh nodes.
+What matters about the block here:
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm7250.dtsi b/arch/arm64/boot/dts/q=
-com/sm7250.dtsi
-> new file mode 100644
-> index 0000000000000..a47143c091bb0
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/sm7250.dtsi
+- The driver writes SPS and PPS (and VPS for HEVC). The hardware
+  writes the slice header and the slice data from registers. The
+  H.264 slice header registers take nal_ref_idc, nal_unit_type,
+  slice_type, pic_parameter_set_id, frame_num, idr_pic_id,
+  pic_order_cnt_lsb, cabac_init_idc, disable_deblocking_filter_idc
+  and the alpha/beta offsets, plus copies of the SPS/PPS fields the
+  slice header syntax depends on (log2_max_frame_num_minus4,
+  log2_max_pic_order_cnt_lsb_minus4, entropy_coding_mode_flag,
+  transform_8x8_mode_flag, pic_init_qp, the chroma QP offsets,
+  deblocking_filter_control_present_flag). For this class of hardware
+  the slice header fields are register inputs to the driver, never
+  bitstream the kernel writes itself.
+- It writes pic_order_cnt_type 0 slice headers (pic_order_cnt_lsb is a
+  register field), so unlike the H1/VEPU1/VEPU2 case Arun described it
+  does not need POC type 2.
+- One reconstructed picture is written and one reference is read per
+  picture. My driver alternates two slots with sliding window marking,
+  which is what this uAPI assumes today. I have not investigated
+  long-term references on this block.
+- My driver codes one slice per picture. The block has slice split
+  registers that I have not characterised. If the hardware splits
+  slices by itself, first_mb_in_slice and the header fields of every
+  slice after the first come from the hardware, so a per-slice array
+  in the uAPI would have to allow "one entry, hardware decides".
+- The bitstream buffer has a start offset register, so the CPU can
+  write the parameter sets at the head of the CAPTURE buffer and the
+  hardware appends behind them. On 32-bit SoCs that matters: only the
+  CAPTURE buffer needs a kernel mapping, OUTPUT frames are imported
+  with DMA_ATTR_NO_KERNEL_MAPPING, and 4K streams fit the vmalloc
+  space.
+- A bitstream buffer overflow raises its own interrupt and the picture
+  can be encoded again.
 
-[ ... ]
+On your review points:
 
-> +		cpufreq_hw: cpufreq@18323000 {
-> +			compatible =3D "qcom,sm7250-cpufreq-hw", "qcom,cpufreq-hw";
-> +			reg =3D <0 0x18323000 0 0x1000>,
-> +			      <0 0x18325800 0 0x1000>,
-> +			      <0 0x18327800 0 0x1000>;
-> +			reg-names =3D "freq-domain0",
-> +				    "freq-domain1",
-> +				    "freq-domain2";
-> +			interrupts-extended =3D <&lmh_cluster0 0>,
-> +					      <&lmh_cluster1 0>;
-> +			interrupt-names =3D "dcvsh-irq-0",
-> +					  "dcvsh-irq-1";
-> +			clocks =3D <&rpmhcc RPMH_CXO_CLK>, <&gcc GPLL0>;
-> +			clock-names =3D "xo", "alternate";
-> +			#freq-domain-cells =3D <1>;
-> +			#clock-cells =3D <1>;
-> +		};
+> > +	__u8 nal_ref_idc;
+>
+> This is fixed in this implementation, and will be derivable with
+> support for other reference model. I'd remove.
 
-[Severity: Medium]
-Can defining three frequency domains with only two LMh interrupts here
-cause partial cpufreq registration, leaked frequency tables and a
-use-after-free of data->policy if the LMh irqdomains are unavailable when
-qcom-cpufreq-hw probes (for example when CONFIG_QCOM_LMH=3Dn)?
+Fine for RKVENC v1, as long as the core hands the derived value to the
+driver: it is a register field here.
 
-In qcom_cpufreq_hw_cpu_init(), data->policy is assigned and
-qcom_cpufreq_hw_read_lut() allocates policy->freq_table and adds dynamic
-OPPs before calling qcom_cpufreq_hw_lmh_init():
+> > +	__u8 slice_type;
+>
+> I think we should do like Vulkan here though. They split the frame
+> invariant (StdVideoEncodeH264PictureInfo) from the slice parameters
+> (StdVideoEncodeH264SliceHeader).
 
-drivers/cpufreq/qcom-cpufreq-hw.c:qcom_cpufreq_hw_cpu_init() {
-	...
-	data->policy =3D policy;
+The split works for this hardware too. It has a single set of slice
+header registers, so its driver would constrain the slice array to
+one entry through the state constrain callback of the core, or to
+"hardware split" once the slice split registers are understood.
 
-	ret =3D qcom_cpufreq_hw_read_lut(cpu_dev, policy);
-	...
-	return qcom_cpufreq_hw_lmh_init(policy, index);
-}
+> > +	__u8 colour_plane_id;
+>
+> I'm not aware of any HW capable of != 0 here, so I'd be keen on
+> dropping.
 
-When lmh_cluster0 and lmh_cluster1 have not registered their irqdomains,
-platform_get_irq_optional(pdev, index) returns -EPROBE_DEFER for domains 0
-and 1 (CPUs 0..6), whereas domain 2 (CPU 7) has no entry in
-interrupts-extended and gets -ENXIO, which qcom_cpufreq_hw_lmh_init()
-treats as success.
+RKVENC v1 has no separate colour plane coding either.
 
-Because CPU 7 succeeds, cpufreq_register_driver() sees a non-empty policy
-list and returns 0 instead of deferring the driver probe.  For CPUs 0..6,
-cpufreq_policy_online() aborts without calling cpufreq_driver->exit() and
-cpufreq_online() frees the failed cpufreq_policy structs.  This leaves
-CPUs 0..6 without cpufreq support, leaks their policy->freq_table and
-OPPs, and leaves data->policy for domains 0 and 1 pointing to freed
-memory that qcom_cpufreq_hw_recalc_rate() dereferences when the
-registered domain clocks are queried.
+One constraint for slice_qp_delta: for HEVC the slice QP in the header
+register has to equal the QP the picture is quantised with, so the
+core must not report a slice QP that differs from the QP it hands to
+the driver. Arun already noted that the encode params are published
+before rate control sets slice_qp_delta; with this hardware that
+mismatch would be visible in the bitstream.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-sm7250-v17=
--0-1477c54422e1@gmail.com?part=3D8
+Resolution-dependent restrictions, which the state constrain callback
+or format negotiation has to be able to express:
+
+- H.264 P pictures are coded wrongly unless the picture is at least 3
+  macroblocks wide and 2 high (1x1 works); the driver codes those
+  sizes as IDR only.
+- HEVC P pictures of a single 64-pixel CTU row decode wrongly.
+- H.264 pictures at most 2 macroblocks wide and more than 1 high hang
+  the encoder and have to be refused.
+
+Rate control. Nicolas wrote in the VEPU510 thread that the in-kernel
+rate control is the part to share between interfaces. The RKVENC v1
+driver has frame-level CBR in the kernel with the hardware row rate
+control off. It has run in RV1126 IP cameras streaming RTSP since
+October, and these are the lessons from that:
+
+1. I and P pictures need one QP state. With separate I and P QP
+   histories a static camera scene showed a once-per-second pulse: the
+   P QP settled at 24-26 while the I QP stayed at 33-37. Deriving the
+   I QP from the mean P QP of the previous GOP minus a fixed delta (4
+   for HEVC, 2 for H.264, the defaults of Rockchip's MPP library)
+   removed it. Arun named the separate I and P QP histories as one
+   cause of his VEPU2 results too.
+2. A per-picture P QP step of 4 turned into a 32/36 limit cycle on
+   skip-heavy pictures. A step of 1 with an exponentially smoothed P
+   complexity removed it.
+3. The I/P complexity ratio of static scenes is large: 37 measured at
+   720p. A clamp of 16 starved the I pictures; 64 works.
+4. A bitstream overflow is a normal event, not a fault. CAPTURE
+   buffers are sized well below the worst case (half the pixel count,
+   for the vmalloc reason above), and a camera starting in the dark
+   drives the QP down until the first bright picture overflows. The
+   rate control needs the buffer size and has to re-encode the picture
+   coarser.
+5. Error reporting belongs in the spec. When an encode fails, the
+   CAPTURE buffer comes back in the ERROR state with a payload of 0.
+   GStreamer 1.28's V4L2 buffer pool treats an empty CAPTURE buffer
+   from an M2M device as the legacy drain marker, ends the stream and
+   posts no error, so the pipeline stops silently. The stateless
+   encoder spec should state how a failed encode is reported and that
+   only V4L2_BUF_FLAG_LAST marks the end of a drain.
+
+If any of this would be easier to discuss against code, the back end
+of [1] is in rkvenc-vepu541*.c and the rate control in rkvenc-rc.c.
+
+
+Cheers,
+
+
+Daniel
+
+
+[1] https://lore.kernel.org/all/cover.1794666330.git.daniel@makrotopia.org/
+
