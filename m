@@ -1,74 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796109706;
-	b=qiIBi5bBfgio3AfK9dp41p8hTzUMN2HxSZRpQyIuhKKoikT2AdKcfYphAr8UIxL2VwXM
-	 RiIKW9hf4h6FOTQVrOiHDGC55r42rLJgelUctoH/IiEpZn4YGckIcnd8zHccSLX9kjL1Z
-	 bfekjJnH5e/EX24hLh1O0RmExXRGv04rx+9nCOtSDB3R19VtPQg/In9N3xq7iNyQ93G+m
-	 VFKOfcLm3DfVTGQ3E6h4saSEQOFwq8BWyMIVFbmh+maOxJMhne1p68IrRl/kknnr47NeL
-	 io3J+uCoyvdlGoFSi8lgjN/KlR6nR5LWHOQ63KG+5EEjMQl97jq5UEwPk3hJDXw5UxQ==
+	t=1796109746;
+	b=oZwsw3ZngyohBgZiOhNrI1xvoMUsreOJOQii+YGvYVE6xFZW5MPIfj8B2MveS55OCqeq
+	 iYCx3/TZrA58Em+KKxFTfi5xil+ZNDCzUp13J0TdacMGCUTS0mQ2ta5mL3ukew/707KAu
+	 MrRyayTu38Ie23Uiz1+7WcAlQx2IwzCfUWsH0WktzSSyCqETp0zgTM41r4l5h91zITBWQ
+	 Cvj4nAM5DWIUHRP4oPiFgBYKE9wPBAPSnEuZBryUIZQ2SL4jUWsgz4jMEzWNQGCHxTM1N
+	 XdaXAEk7WLcCsZ8uBkMZ6KudIghSI2pnhGSy8NIWRcS6z9cCUw4MSUev3kqWi+YnHXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796109706;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=78wujSoBIzzNU4GbLi0R0YT0NkM82RVLoOE2Fsbd99o=;
-	b=zAi4bjEhKQLoqPCsuNpQpKXZAGyAojNWoQT5ted+15JEipYpaeGYEUVAlg1/f8Iqs413
-	 RxVLUH3OtQjhfoWQJDOrO9pcIv958/Yd2HxNMBJgjPUyUdSI1HUkV2mbP3zXtZH9DxlcV
-	 TbaPmxw35LpLoW3Hm9ydn7feVwKmfx/Wee/c3KPZqtt824AtrQQbYG5nT1sUGFsV/NgUg
-	 Vv0ujjijXGEXWiJNwKjSbmYjJTW4tRsLADmfuYz/S45wXuXE3Py/M+SFQQ3ns3wUZkp21
-	 i+OkWPC/B7aAiNGUsaTtP6SELaDFRunUe4v0DrvvUxF+zjV6Ak9TwLgWfHzprRmQlRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109746;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Virus-Scanned;
+	bh=uTROE2cPYyhVnjstIBVtjrJoSv35dnq/G6MZpBYb0Ig=;
+	b=WlndUJWo/R68+rhrROmi85Nt4/swxBzY4O/0NUl7KbhUHKtECBZv9MAW39xZ6yMWYxPD
+	 gmlxgwLAWEtgd7z/vYG2V+LDUyAPMyNx5+73CpftWui195bFVsQEtSdPlna1q70+lsyuC
+	 EVftiiOBPiGNMTmi4FC/qp1fmPZFuETIpUq0tNrnZMAV71q05lsImSMOVwJO+ZcCa6oMU
+	 QiGfXccVVfV9V4w6VHBiITb2I0hZ/o6K+k5NG4yEQwNO18m8e9tZqRF7jDzzaKNWvm9BL
+	 8q7CLlLe9ibrB+TIqHvmJZFsMkfPjjdZbtdrsAeyLeKqs5uQ4SHvcz4XNczAglkcnqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ew.tq-group.com;
+	spf=pass smtp.mailfrom=ew.tq-group.com;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=oKKrMb5x;
+	arc=none smtp.remote-ip=188.40.3.216
+Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5BCA606A68A
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 07:21:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5BCA606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b503e2a87bso118997717b3.3
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 23:21:36 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796109696; x=1796714496;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=78wujSoBIzzNU4GbLi0R0YT0NkM82RVLoOE2Fsbd99o=;
-        b=RU7QaFrBY7rM9/ov66QhafqbP3DrlWbm8AtQC/PDesIyb6nz9w2agccXSYUQ0HWv1h
-         dQ1gpRbjOn9KkveAWa0ISHrCfi9GsQUha36WztQTNWJ2FnFg8qw36mS1VFOeCbnUTTqH
-         Ghawx0aVZYef+8mbLxCbRtV6uHfo/pat77uaRVT1zRFBDmJcrYQkMiEHNN7rqHWyRx5d
-         huV4zF2qy1AmfybRE5auI8CBd4X6ppOl7gQWl1DiYKDETBBhH6RbDkiqDMrQXp29Yyd3
-         D8BqBP9cMKBCZSO7vwJkO77J6Etw2yGzw5zIpI599mEtVpntr/KWy8itYrX263ikrF3E
-         Jr4A==
-X-Forwarded-Encrypted: i=1; AL+hErFbaMRpaxom8r6F2otOqv/eKZp1+47iWFnPJ1YXpPXEijxn7iAcD5VXwGZzt9cezGPm0VhcmAWsyZv1@vger.kernel.org
-X-Gm-Message-State: APuU4Z9CqSpseVGQLmknjYG5iazW9iBJxPoq0/2IoHKYVitQg5gC/X+i
-	SBCX9blSbjPUKvJR++a68FLAKL/BEUmyz90aPxO9Yszh4FiD3iTj0812
-X-Gm-Gg: AZFdTZc9oYBfe0cKeGW2unKIjJ1TdHl6gOxxMM4Np3N5hV3rYFH9xmDJs3l7Cmq/0Ty
-	ptAvwmeU2oh8rldsnCc6dBK+I3F5xNM7O4MkNUs6AXGszOaZ/JpDS42uUIZAthRzLdQJXPdV1af
-	hWINjKIoPgtQpNYr7kG9MFooiMiWVT11i1Xrl+HuPMlDudl7a1BZrEqaaGwFm8tjyWCG0nylZ4r
-	e9cSLv/o9Z7xXVkkt+CA83VAiDpqfX9yGHuIWIeYQrejFjTHkwDLt+yo2Y4X/CSdbGJ7N2TYFcO
-	US5nxM8bASgFVeegG3gBX0KUo/3jXHn5AFjFrHMzdnZOONQpBPZoq34ZlbwMoOjxz5Jo2Gkqrdz
-	oricaEN7xurTfJmokWybX/FnZhzZdbRyNl82BC7ehspxd5olH3XJJ3VnSUXU1oR8O1Cs2D/e5EV
-	CEiRAGHBuXfldqui9aLJizfsNg9tHqo9yj2hpc3BgTpjETukuUO8cPab7FdguZ+OOasV4QVfep1
-	/DAgLiLtNZI5x8G2GI6JsVOZGvroS2JZdVsCyOyqyd3Qnv72BqcSjzoyHrqvOWjiouBSjsH4tvs
-	2hAZP8xcwrIPaPHeJIKKIlEw8S8Z3PRVtoYQOrBayYhqKdEjvhTK9v+kxQEfqjG9qVZcUVqzXA2
-	MWvs+wh9likDgtvU3s2GJmFMWZGDJALAt1evObdn9ZszZ/+Cl46fJ2mjrKBhAY3i+3oL3xtH+pn
-	U/2Tm0lhYUk5hyUEqXjH3eC/Y=
-X-Received: by 2002:a05:690c:a91:b0:8b4:dba5:f12c with SMTP id 00721157ae682-8b52047fd3fmr154783717b3.28.1796109695854;
-        Mon, 30 Nov 2026 23:21:35 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52028c7f5sm141501177b3.12.2026.11.30.23.21.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 23:21:34 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Tue, 01 Dec 2026 02:21:19 -0500
-Subject: [PATCH iwl-next 3/4] e1000: attach a CE4100 PHY through phylink
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C091D606A33B;
+	Tue,  1 Dec 2026 07:22:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C091D606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=oKKrMb5x
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=ew.tq-group.com; s=default2602; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
+	bh=uTROE2cPYyhVnjstIBVtjrJoSv35dnq/G6MZpBYb0Ig=; b=oKKrMb5xok1JY8FKk/kzPtJhBx
+	G+iJypZXLWUaoYok25jIyo+tfofBrVAe3dTEl5xfFKUUL5R7VEV/YvDQ63SD6GOKlkYpJxKVq5khO
+	g48SAj2B/kmw1fG2/lwoLlahwM1MTe+GnvY+QibME9nXgLqlcHbBYtnKmRM3zyCpeTrsbxJMjZrMf
+	XcO7siArRe0ICIu8wZX0RQx6l8pii5+zP3fQGuZrFNTHskphIMsjqlyjgRkkDgemje88c5UyFzVtu
+	Ex54t3l7guGMBCdDsSeoEzWfWFObtbCkQupMk0tma+dCxPhJjWQ3fvKUunyOTckRDZJyK9dC3g5sm
+	NrPlNIsA==;
+Received: from sslproxy04.your-server.de ([78.46.152.42])
+	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <max.merchel@ew.tq-group.com>)
+	id 1xYIBr-000NsK-2q;
+	Tue, 01 Dec 2026 08:22:15 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy04.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <max.merchel@ew.tq-group.com>)
+	id 1xYIBr-0005YT-1Z;
+	Tue, 01 Dec 2026 08:22:15 +0100
+Message-ID: <dda9054b-95c5-4979-a6f2-8b4df6bcef5d@ew.tq-group.com>
+Date: Tue, 1 Dec 2026 08:22:14 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -78,316 +68,118 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-e1000-phylink-v1-3-21e6f1c816a0@telaak.dev>
-References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
-In-Reply-To: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
- Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Joseph Telaak <joseph@telaak.dev>
-X-Mailer: b4 0.16.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ARM: dts: imx6qdl-mba6: Add EEPROM nvmem cell for all
+ board information
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org,
+ imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org,
+ Frank.Li@kernel.org, linux@ew.tq-group.com
+References: <20261119102531.2995127-1-Max.Merchel@ew.tq-group.com>
+ <sashiko-outbox-222965@kernel.org>
+ <327196f2-9063-4164-a556-3093a649b5e0@ew.tq-group.com>
+ <awSrS1rX359EgDZu@lizhi-Precision-Tower-5810>
+Content-Language: en-US
+From: Max Merchel <max.merchel@ew.tq-group.com>
+In-Reply-To: <awSrS1rX359EgDZu@lizhi-Precision-Tower-5810>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Virus-Scanned: Clear (ClamAV 1.4.6/28198/Tue Dec  1 07:26:42 2026)
 
-If the device's OF node has a phy-handle, register the MAC's MDIO bus
-from the node's "mdio" child and let phylink connect the PHY when the
-interface is opened. The bus is registered only when phylink manages the
-link, and e1000's own PHY accesses are refused then, so the bus lock
-alone serializes MDIO accesses and they can sleep while they wait. The
-bus is unregistered before the MDIO registers are unmapped. The MAC adds
-no RGMII delays: phy-mode goes to the PHY as is, and the RTL8211E test
-board runs 1G with rgmii-id.
 
-Without a phy-handle, nothing changes.
-
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
----
- drivers/net/ethernet/intel/e1000/e1000.h      |   2 +
- drivers/net/ethernet/intel/e1000/e1000_hw.c   |  56 ++++++++++++++
- drivers/net/ethernet/intel/e1000/e1000_hw.h   |   2 +
- drivers/net/ethernet/intel/e1000/e1000_main.c | 101 ++++++++++++++++++++++++--
- 4 files changed, 155 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/e1000/e1000.h b/drivers/net/ethernet/intel/e1000/e1000.h
-index 0c1986e16d76..348e2ab71f29 100644
---- a/drivers/net/ethernet/intel/e1000/e1000.h
-+++ b/drivers/net/ethernet/intel/e1000/e1000.h
-@@ -42,6 +42,7 @@
- #include <linux/mii.h>
- #include <linux/ethtool.h>
- #include <linux/if_vlan.h>
-+#include <linux/phy.h>
- #include <linux/phylink.h>
- 
- #define BAR_0		0
-@@ -273,6 +274,7 @@ struct e1000_adapter {
- 
- 	/* structs defined in e1000_hw.h */
- 	struct e1000_hw hw;
-+	struct mii_bus *mii_bus;
- 	struct phylink *phylink;
- 	struct phylink_config phylink_config;
- 	/* phylink's link state vs. MAC resets and TX enable */
-diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.c b/drivers/net/ethernet/intel/e1000/e1000_hw.c
-index 58e2d23009a7..181e684e4a0e 100644
---- a/drivers/net/ethernet/intel/e1000/e1000_hw.c
-+++ b/drivers/net/ethernet/intel/e1000/e1000_hw.c
-@@ -6,6 +6,7 @@
-  */
- 
- #include <linux/bitfield.h>
-+#include <linux/iopoll.h>
- #include "e1000.h"
- 
- static s32 e1000_check_downshift(struct e1000_hw *hw);
-@@ -2837,6 +2838,61 @@ static u16 e1000_shift_in_mdi_bits(struct e1000_hw *hw)
- 	return data;
- }
- 
-+/* The CE4100 MDIO bus is only registered while phylink owns the PHY, and
-+ * e1000's own PHY accesses are refused then: the bus lock serializes these.
-+ */
-+static int e1000_ce4100_mdio_cmd(struct e1000_hw *hw, u32 cmd)
-+{
-+	u32 val;
-+
-+	writel(cmd | INTEL_CE_GBE_MDIC_GO, E1000_MDIO_CMD);
-+
-+	return readl_poll_timeout(E1000_MDIO_CMD, val,
-+				  !(val & INTEL_CE_GBE_MDIC_GO), 50, 3200);
-+}
-+
-+/**
-+ * e1000_ce4100_mdio_read - read a register of a PHY on the CE4100 MDIO bus
-+ * @hw: Struct containing variables accessed by shared code
-+ * @addr: PHY address
-+ * @reg: register number
-+ *
-+ * Return: the register value, or a negative error code.
-+ */
-+int e1000_ce4100_mdio_read(struct e1000_hw *hw, int addr, int reg)
-+{
-+	int ret;
-+	u32 sts;
-+
-+	ret = e1000_ce4100_mdio_cmd(hw, (reg << E1000_MDIC_REG_SHIFT) |
-+				    (addr << E1000_MDIC_PHY_SHIFT) |
-+				    INTEL_CE_GBE_MDIC_OP_READ);
-+	if (ret)
-+		return ret;
-+
-+	sts = readl(E1000_MDIO_STS);
-+	if (sts & INTEL_CE_GBE_MDIC_READ_ERROR)
-+		return -EIO;
-+
-+	return sts & 0xffff;
-+}
-+
-+/**
-+ * e1000_ce4100_mdio_write - write a register of a PHY on the CE4100 MDIO bus
-+ * @hw: Struct containing variables accessed by shared code
-+ * @addr: PHY address
-+ * @reg: register number
-+ * @val: value to write
-+ *
-+ * Return: 0, or a negative error code.
-+ */
-+int e1000_ce4100_mdio_write(struct e1000_hw *hw, int addr, int reg, u16 val)
-+{
-+	return e1000_ce4100_mdio_cmd(hw, val | (reg << E1000_MDIC_REG_SHIFT) |
-+				     (addr << E1000_MDIC_PHY_SHIFT) |
-+				     INTEL_CE_GBE_MDIC_OP_WRITE);
-+}
-+
- /**
-  * e1000_read_phy_reg - read a phy register
-  * @hw: Struct containing variables accessed by shared code
-diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.h b/drivers/net/ethernet/intel/e1000/e1000_hw.h
-index c28f811fadb0..acdd12a1320e 100644
---- a/drivers/net/ethernet/intel/e1000/e1000_hw.h
-+++ b/drivers/net/ethernet/intel/e1000/e1000_hw.h
-@@ -273,6 +273,8 @@ void e1000_set_media_type(struct e1000_hw *hw);
- s32 e1000_setup_link(struct e1000_hw *hw);
- s32 e1000_setup_forced_link(struct e1000_hw *hw);
- void e1000_set_fc_watermarks(struct e1000_hw *hw);
-+int e1000_ce4100_mdio_read(struct e1000_hw *hw, int addr, int reg);
-+int e1000_ce4100_mdio_write(struct e1000_hw *hw, int addr, int reg, u16 val);
- s32 e1000_phy_setup_autoneg(struct e1000_hw *hw);
- void e1000_config_collision_dist(struct e1000_hw *hw);
- s32 e1000_check_for_link(struct e1000_hw *hw);
-diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/ethernet/intel/e1000/e1000_main.c
-index 2343252b89fa..60ccfce3c889 100644
---- a/drivers/net/ethernet/intel/e1000/e1000_main.c
-+++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
-@@ -933,6 +933,72 @@ static int e1000_init_hw_struct(struct e1000_adapter *adapter,
- 	return 0;
- }
- 
-+static int e1000_mdio_read(struct mii_bus *bus, int addr, int reg)
-+{
-+	return e1000_ce4100_mdio_read(bus->priv, addr, reg);
-+}
-+
-+static int e1000_mdio_write(struct mii_bus *bus, int addr, int reg, u16 val)
-+{
-+	return e1000_ce4100_mdio_write(bus->priv, addr, reg, val);
-+}
-+
-+/**
-+ * e1000_mdio_register - register the CE4100 MDIO bus from the device tree
-+ * @adapter: board private structure
-+ *
-+ * Register the MAC's MDIO bus with the PHYs its "mdio" child node
-+ * describes, so that their drivers probe. The bus goes before the MAC's
-+ * registers are unmapped, so it is not device-managed.
-+ *
-+ * Return: 0 on success, else an error.
-+ */
-+static int e1000_mdio_register(struct e1000_adapter *adapter)
-+{
-+	struct device *dev = &adapter->pdev->dev;
-+	struct device_node *np;
-+	struct mii_bus *bus;
-+	int err;
-+
-+	np = of_get_child_by_name(dev->of_node, "mdio");
-+	if (!np) {
-+		e_dev_err("phy-handle needs an mdio node\n");
-+		return -EINVAL;
-+	}
-+
-+	bus = mdiobus_alloc();
-+	if (!bus) {
-+		err = -ENOMEM;
-+		goto out;
-+	}
-+
-+	bus->name = "e1000 CE4100 MDIO";
-+	snprintf(bus->id, MII_BUS_ID_SIZE, "%s", pci_name(adapter->pdev));
-+	bus->priv = &adapter->hw;
-+	bus->parent = dev;
-+	bus->read = e1000_mdio_read;
-+	bus->write = e1000_mdio_write;
-+
-+	err = of_mdiobus_register(bus, np);
-+	if (err)
-+		mdiobus_free(bus);
-+	else
-+		adapter->mii_bus = bus;
-+out:
-+	of_node_put(np);
-+	return err;
-+}
-+
-+static void e1000_mdio_unregister(struct e1000_adapter *adapter)
-+{
-+	if (!adapter->mii_bus)
-+		return;
-+
-+	mdiobus_unregister(adapter->mii_bus);
-+	mdiobus_free(adapter->mii_bus);
-+	adapter->mii_bus = NULL;
-+}
-+
- static struct e1000_adapter *e1000_from_phylink(struct phylink_config *config)
- {
- 	return netdev_priv(to_net_dev(config->dev));
-@@ -1002,9 +1068,10 @@ static const struct phylink_mac_ops e1000_phylink_mac_ops = {
-  * e1000_phylink_init - hand the link of a CE4100 to phylink
-  * @adapter: board private structure
-  *
-- * If the device's OF node has a fixed-link, let phylink manage the link
-- * and force the MAC to whatever it resolves. Without one, the MAC
-- * manages its PHY itself as before.
-+ * If the device's OF node has a fixed-link or a phy-handle, let phylink
-+ * manage the link and force the MAC to whatever it resolves. A PHY is
-+ * found on the MAC's own MDIO bus, which is registered for it. Without
-+ * either property, the MAC manages its PHY itself as before.
-  *
-  * Return: 0 if phylink is not used or is set up, else an error.
-  */
-@@ -1015,8 +1082,10 @@ static int e1000_phylink_init(struct e1000_adapter *adapter)
- 	struct e1000_hw *hw = &adapter->hw;
- 	phy_interface_t interface;
- 	struct phylink *phylink;
-+	int err;
- 
--	if (!np || !of_phy_is_fixed_link(np))
-+	if (!np || (!of_phy_is_fixed_link(np) &&
-+		    !of_property_present(np, "phy-handle")))
- 		return 0;
- 
- 	if (of_get_phy_mode(np, &interface) ||
-@@ -1032,10 +1101,18 @@ static int e1000_phylink_init(struct e1000_adapter *adapter)
- 				   MAC_100 | MAC_1000FD;
- 	phy_interface_set_rgmii(config->supported_interfaces);
- 
-+	if (of_property_present(np, "phy-handle")) {
-+		err = e1000_mdio_register(adapter);
-+		if (err)
-+			return err;
-+	}
-+
- 	phylink = phylink_create(config, of_fwnode_handle(np), interface,
- 				 &e1000_phylink_mac_ops);
--	if (IS_ERR(phylink))
-+	if (IS_ERR(phylink)) {
-+		e1000_mdio_unregister(adapter);
- 		return PTR_ERR(phylink);
-+	}
- 
- 	adapter->phylink = phylink;
- 	hw->phylink = true;
-@@ -1056,6 +1133,7 @@ static void e1000_phylink_destroy(struct e1000_adapter *adapter)
- 
- 	phylink_destroy(adapter->phylink);
- 	adapter->phylink = NULL;
-+	e1000_mdio_unregister(adapter);
- }
- 
- /**
-@@ -1539,6 +1617,13 @@ int e1000_open(struct net_device *netdev)
- 
- 	netif_carrier_off(netdev);
- 
-+	if (adapter->phylink) {
-+		err = phylink_of_phy_connect(adapter->phylink,
-+					     adapter->pdev->dev.of_node, 0);
-+		if (err)
-+			return err;
-+	}
-+
- 	/* allocate transmit descriptors */
- 	err = e1000_setup_all_tx_resources(adapter);
- 	if (err)
-@@ -1595,6 +1680,8 @@ int e1000_open(struct net_device *netdev)
- 	e1000_free_all_tx_resources(adapter);
- err_setup_tx:
- 	e1000_reset(adapter);
-+	if (adapter->phylink)
-+		phylink_disconnect_phy(adapter->phylink);
- 
- 	return err;
- }
-@@ -1625,8 +1712,10 @@ int e1000_close(struct net_device *netdev)
- 	set_bit(__E1000_DOWN, &adapter->flags);
- 	clear_bit(__E1000_RESETTING, &adapter->flags);
- 
--	if (adapter->phylink)
-+	if (adapter->phylink) {
- 		phylink_stop(adapter->phylink);
-+		phylink_disconnect_phy(adapter->phylink);
-+	}
- 
- 	e1000_down(adapter);
- 	e1000_power_down_phy(adapter);
-
+On 11/23/26 22:08, Frank Li wrote:
+> On Thu, Nov 19, 2026 at 01:13:05PM +0100, Max Merchel wrote:
+>> On 11/19/26 11:37, sashiko-bot@kernel.org wrote:
+>>> Thank you for your contribution! Sashiko AI review found 1 potential
+>>> issue to consider:
+>>> - [Low] ARM: dts: imx6qdl-mba6: duplicate @20 unit-address in
+>>>     nvmem-layout
+>>> --
+>>>
+>>> commit b5a0ac272fe3356ca3f0ff5cbf739f7f5d760dab
+>>> Author: Max Merchel <Max.Merchel@ew.tq-group.com>
+>>>
+>>> ARM: dts: imx6qdl-mba6: Add EEPROM nvmem cell for all board information
+>>>
+>>> This commit adds an EEPROM fixed-layout nvmem cell at offset 0x20 covering
+>>> board information on MBa6a and MBa6b carrier boards.
+>>>
+>>>> diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6a.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6a.dtsi
+>>>> index aca320ee8f476..9b199b277c220 100644
+>>>> --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6a.dtsi
+>>>> +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6a.dtsi
+>>>> @@ -29,6 +29,10 @@ nvmem-layout {
+>>>>    			#address-cells = <1>;
+>>>>    			#size-cells = <1>;
+>>>> +			board_info: board-info@20 {
+>>>> +				reg = <0x20 0x60>;
+>>>> +			};
+>>>> +
+>>>>    			mba_mac_address: mac-address@20 {
+>>>>    				reg = <0x20 0x6>;
+>>>>    			};
+>>>> diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6b.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6b.dtsi
+>>>> index c7bbd6195fef1..517913abbc66d 100644
+>>>> --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6b.dtsi
+>>>> +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6b.dtsi
+>>>> @@ -39,6 +39,10 @@ nvmem-layout {
+>>>>    			#address-cells = <1>;
+>>>>    			#size-cells = <1>;
+>>>> +			board_info: board-info@20 {
+>>>> +				reg = <0x20 0x60>;
+>>>> +			};
+>>>> +
+>>>>    			mba_mac_address: mac-address@20 {
+>>>>    				reg = <0x20 0x6>;
+>>>>    			};
+>>> [Severity: Low]
+>>> Does adding board-info@20 alongside mac-address@20 under the same
+>>> nvmem-layout parent in both dtsi files cause duplicate unit-address dtc
+>>> warnings?
+>>>
+>>> Because both enabled sibling nodes share the @20 unit-address and overlap
+>>> at offset 0x20, building the MBa6x DTBs with W=1 or W=2 triggers
+>>> unique_unit_address_if_enabled and unique_unit_address warnings.  Could the
+>>> fields be defined as non-overlapping cells at their respective offsets, or
+>>> exposed through a dedicated nvmem layout?
+>>>
+>> Hello,
+>>
+>> the MAC address is the first part of the TQ-EEPROM structure for
+>> module/board data (MAC, serial number, type).
+>>
+>> The function “nvmem_get_mac_address” in “net/ethernet/eth.c” retrieves an
+>> nvmem cell containing the MAC address and compares its length to ETH_ALEN.
+> Can you create patch to >= ETH_ALEN? Adding new warning is not good. and it
+> also doesn't make sense to use overlap range.
+>
+> Frank
+We have discussed this internally. In our view, weakening the length 
+check in "net/ethernet/eth.c" is the wrong approach.
+>> Therefore, it is not possible to use the same nvmem layout.
+>>
+>> Consequently, two nvmem layouts are required, both starting at the same
+>> offset.
+>>
+>> I have not found a way to use only the first part of an “nvmem layout” or to
+>> create sub layouts for sections of an existing layout.
+>>
+>>
+>> --
+>> Best regards,
+>> Max
+>>
+>> TQ-Systems GmbH | Mühlstraße 2, Gut Delling | 82229 Seefeld, Germany
+>> Amtsgericht München, HRB 105018
+>> Geschäftsführer: Detlef Schneider, Rüdiger Stahl, Stefan Schneider
+>> http://www.tq-group.com/
+>>
 -- 
-Git-155)
+Best regards,
+Max
+
+TQ-Systems GmbH | Mühlstraße 2, Gut Delling | 82229 Seefeld, Germany
+Amtsgericht München, HRB 105018
+Geschäftsführer: Detlef Schneider, Rüdiger Stahl, Stefan Schneider
+http://www.tq-group.com/
 
