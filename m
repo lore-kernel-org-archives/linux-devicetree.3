@@ -1,53 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=38.242.233.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122556;
-	b=FJaapYZgiNCMbduWEeVISjDlyt/spsTA6kcuB8WuSllObOOTbdUKE27i7BCLXDdy4S3e
-	 ZITZWy/9YMIjg6lrzmE26pV/2x9Pv85rQz9yuEwhlTJtYNfuEqvRgO3EbuOJswR37tP0X
-	 aLg47bGmANuh8ftG9zmy6D1BPL70XNFAS09AmMCeYYDuJm8e5QcLse7dvNf/8zEtbZke/
-	 LWD9Yj2yCIZrUmhAJoh/jSbhvF/Zom/qJVSa1qFT3c5jDfPsI7RrZFcBMql2/woxzhqL5
-	 /QY+d87LEvbEo2S4zTkbWnvByhvA/Bd1SSp57jJcWdD8bOzeTTqPBOEfcYKYpFG9zAA==
+	t=1796122594;
+	b=WVF5pmvFFFynYwDFixFEQpPrHEJl1uifVw91X/5IJUJpQjCljHaW/dCXKCz+5XSzZu+a
+	 7I2a3CkQKP56aBO23V/Gxr/nhZ4SObfRQcGF+g9VasH/XD8bnizKAhX77wga+68qgwA8o
+	 xdJAK3VX8A6xmxx0z5jO5T83NWseJ+etDjDnrMv2s8J8AzFnkvyZM7yyABcPSdyEoPt+N
+	 dcv1qGSlpHk2o/U3WpacCpZDspFfopX4WU65ogBaStu/xrRvR5mzBk1DVnjI/3AU7cnHo
+	 ypS69lmcZ7xiPnR8AdPz2+tSqlfAy/wbAys/NyxpC5NoWXJ03M+itp1d1ajOsA2Zk4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122556;
-	h=DMARC-Filter:Received:DKIM-Signature:Content-Type:
-	 Content-Transfer-Encoding:From:Mime-Version:Subject:Date:Message-Id:
-	 References:Cc:In-Reply-To:To:X-Mailer:X-Last-TLS-Session-Version;
-	bh=g+dTPLNHdIjlDH74AzR4OlO/JZ5Z0euXuDjtRcZBfME=;
-	b=cMhR5v3udkRx48vVHSfm+BnMnP5EVvVKcBHQiDhNFIASBnuZeapDNZVqMyhBcQizTBuN
-	 9wrTkpWovKp28pFu/jEBouUbQ2NkSloTap3kSYeairIu19uAcIT8NYqMZhMOS9sKyvnvQ
-	 odQoctvAapkv/kXLtzndRcjPgkIX4rZyFJFMsBF8cZbrxTS43JCARdl/XTIYNMZFoO54H
-	 Z4uSu5/yDEqIHeZIw6VYRjOWJH359u5p5jYZbKv/Tb4fLubvwmuTlZNe15KNCoEc8M+Me
-	 g5Us/ptHuQWHD91cm9Nl7ijAW40K7VZkBFHa98iZIToSfzycvZZY/PHbY6NeRvqq28A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122594;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=AtdyQ4S8P9dRz1T227ikRRziqGlIIUYxKB+xUqAqMh0=;
+	b=i6ZEP0rfyvMLQKqaL/QJe2baNy5556Ld2G2NjJiybyjaKzUYUvIfvsDkfX3heM6T35kU
+	 ihyFA8ktn5/43yG2i4B/4e0VodP0AhaPFduarZRFAusXuQhQn2CqkeUBNtLaUelfs71nh
+	 y7oO2GgBgul6I8PM8+4sI9nzi9jUu80oLEHehxw5cPh/PDSG5EUySlgTAvLPijXZMzBFg
+	 AyuB1uBIzk/jtVYbKHvjVIuTOV7By3W/H6mPi0hoOMmF5Z5+Jlp84FEKxyRqyc8YztqqR
+	 z4nFWuKNhYkzID0egl58Z+lg8qGO1G4eyTpWa0M1rALnr8xC6MnZe3adBp4HoXWniRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=merkens.bayern;
-	spf=pass smtp.mailfrom=merkens.bayern;
-	dkim=pass header.d=merkens.bayern header.i=@merkens.bayern header.a=rsa-sha256 header.s=dkim header.b="ozrs0B/Y";
-	arc=none smtp.remote-ip=38.242.233.37
-Received: from mx.kappa-family.de (mx.kappa-family.de [38.242.233.37])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFlsU6hV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B05606A683;
-	Tue,  1 Dec 2026 10:55:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B05606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=merkens.bayern
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=merkens.bayern
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E90606A31A
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 10:56:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=merkens.bayern header.i=@merkens.bayern header.a=rsa-sha256 header.s=dkim header.b=ozrs0B/Y
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2C9CC1894613;
-	Tue, 01 Dec 2026 11:55:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=merkens.bayern;
-	s=dkim; t=1796122544;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=g+dTPLNHdIjlDH74AzR4OlO/JZ5Z0euXuDjtRcZBfME=;
-	b=ozrs0B/Yjh9ZmV2CUop9aay9bCLllODburWoQLPG7HvYv27c/VWG7+XkH571mcl5DhCSjf
-	RpWIpkF8Sr6kB/LpaUhRRzrJZ+g8KLkkEIIeIf2yElyh7xtCW7IKqo5VjtwaxVCKfedASZ
-	cqNp0BDkk1NanSjjUj5Psjz8FcjS1pE/EQNn/f+nG7OwVZWwduLgHcjrOcxf1OGx5iLzex
-	JConk+NEHexvwK9tLSDFQlIQ0d8hqnhDMJYZeyLGwnmHRfu6Zhq8Btq24YhyiVRrvlrWDe
-	T1tD9FBawCt8EIZVVfybtKpkRhdhRQyPf98d1QVtIIqpkHbGY3jiUr5LWf1+Mg==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFlsU6hV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F03301F0089A;
+	Tue,  1 Dec 2026 10:56:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796122594;
+	bh=AtdyQ4S8P9dRz1T227ikRRziqGlIIUYxKB+xUqAqMh0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BFlsU6hVTFscsdj+qj2jAQv4zqoAyX6YpAdBamJuDI3oVbRJfRnmDmmrR2WskkM3R
+	 x3VkGjeigSYDNk9r8jMyxT3aFAX+J0F0KTML/Xz72nqUJVFbc2jEAWslbPPoOXVy1c
+	 ZMnRlWWnV7S8vwSQhPOAYKAkt8hIe50p9oYD8CuCqShTei/Ch5ZdWFEHJo/Ot1E/k3
+	 5ppqeZd6jJCnVakk6NShUj6nv19AiXs3FAqnYt5Qx/dMdDQUM2O741d7wyBvDsZLLa
+	 9LiQZulZsY9Gw4lBNsfwbUh8KnWDXMosGH8EZmQDnryCDzkyQk7v7FgMdNRxSKycp3
+	 xAfjPQUsvsDPg==
+Message-ID: <sashiko-outbox-243104@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: i2c: add Ambarella IDC controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Long Zhao" <longzhao@ambarella.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261201-cv75-i2c-v1-1-729176f61836@ambarella.com>
+References: <20261201-cv75-i2c-v1-0-729176f61836@ambarella.com>
+ <20261201-cv75-i2c-v1-1-729176f61836@ambarella.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-From: Tobias Merkens <tobias@merkens.bayern>
+Date: Tue, 01 Dec 2026 10:56:33 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -56,98 +59,115 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH 1/1] arm64: dts: rockchip: Wait after SD card power-off on NanoPi R2S
-Date: Tue, 1 Dec 2026 11:55:29 +0100
-Message-Id: <2998B5ED-59E8-4EA5-967A-027526B1ADCD@merkens.bayern>
-References: <y4l6ZwP_SdyhgbQK0CfbMQ@sntech.de>
-Cc: linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-mmc@vger.kernel.org
-In-Reply-To: <y4l6ZwP_SdyhgbQK0CfbMQ@sntech.de>
-To: =?utf-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>
-X-Mailer: iPhone Mail (24B156)
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hey Heiko,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: i2c: ambarella,cv75-i2c: missing
+  ambarella,cv75-rct.h header
+- [Low] dt-bindings: i2c: ambarella,cv75-i2c: interrupts listed before
+  clocks
+- [Low] dt-bindings: i2c: ambarella,cv75-i2c: undocumented ambarella
+  vendor prefix
+--
 
-Thanks for the quick response.
-I have a look at my mailer and also trying to get a shorter commit Message b=
-y my self.=20
-Then i would submit a patch again but for the rk3328.dtsi=20
+commit 10b02ab07af3011c549ab6187e63cc6723edbba9
+Author: Long Zhao <longzhao@ambarella.com>
 
-sorry for the inconvenience, first time getting all thinks together.
+dt-bindings: i2c: add Ambarella IDC controller
 
-Tobias
+This commit adds a Device Tree binding schema for the Ambarella CV75 I2C
+master controller.
 
+> diff --git a/Documentation/devicetree/bindings/i2c/ambarella,cv75-i2c.yam=
+l b/Documentation/devicetree/bindings/i2c/ambarella,cv75-i2c.yaml
+> new file mode 100644
+> index 0000000000000..285525655dec7
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/i2c/ambarella,cv75-i2c.yaml
+> @@ -0,0 +1,63 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/i2c/ambarella,cv75-i2c.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Ambarella I2C controller
+> +
+> +maintainers:
+> +  - Long Zhao <longzhao@ambarella.com>
+> +
+> +description:
+> +  Ambarella I2C master controller on media SoCs such as the CV75.
+> +  It supports standard, fast and fast-plus modes up to 1 MHz,
+> +  7-bit and 10-bit addressing, and repeated start.
+> +  The controller input clock is the SoC APB clock (gclk_apb from the
+> +  RCT clock controller on CV75).
+> +
+> +allOf:
+> +  - $ref: /schemas/i2c/i2c-controller.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - ambarella,cv75-i2c
 
-> Am 01.12.2026 um 10:49 schrieb Heiko St=C3=BCbner <heiko@sntech.de>:
->=20
-> =EF=BB=BFHi Tobias,
->=20
-> Am Montag, 30. November 2026, 18:46:20 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Tobias Merkens:
->> On a NanoPi R2S with a UHS-I SD card in SDR104 mode, the board hangs
->> after a reboot until the power is removed. After the reboot only the SYS
->> LED lights up, and the board does not answer on the network.
->>=20
->> The cause is not confirmed, but the likely explanation is that the card
->> is still in 1.8V signalling when the SoC is reset. The boot ROM and
->> U-Boot then cannot read the card, because they communicate with it at
->> 3.3V.
->>=20
->> Commit 3c6f98b6e64e ("mmc: core: Add power-off-delay-us support") makes
->> the delay after switching off the card supply configurable, and its
->> default is 1 ms. Set the delay to 10 ms so that the card has time to
->> discharge before the SoC is reset. This keeps the UHS modes of the card
->> enabled.
->>=20
->> On one board with one card, every reboot hangs with the default delay,
->> but every tested reboot succeeds with a delay of 1.5 ms or longer. The
->> 10 ms is about seven times the shortest setting that worked.
->>=20
->> The devicetree change and this changelog were written with an AI
->> assistant (Claude, claude-sonnet-5-5). The submitter reviewed both.
->>=20
->> Signed-off-by: Tobias Merkens <tobias@merkens.bayern>
->=20
-> For that bit of changeset, this commit message is way too long.
-> Please try to write this yourself - way much shorter.
->=20
-> Also your mailer mangles message-ids, breaking threading and one-patch
-> messages don't need a cover-letter.
->=20
->> ---
->> arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi | 4 ++++
->> 1 file changed, 4 insertions(+)
->>=20
->> diff --git a/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi b/arch/a=
-rm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
->> index 308e526..cc53a3f 100644
->> --- a/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
->> +++ b/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
->> @@ -27,3 +27,7 @@
->>        };
->>    };
->> };
->> +
->> +&sdmmc {
->> +    power-off-delay-us =3D <10000>;
->> +};
->>=20
->=20
-> if this is needed to discharge cards to survive reboots, somehow part of
-> me things if that is more a property for the rk3328.dtsi, instead of later=
+[Severity: Low]
+Is the ambarella vendor prefix documented in
+Documentation/devicetree/bindings/vendor-prefixes.yaml?  Without an entry
+there, checkpatch.pl and DT schema checks report ambarella,cv75-i2c as an
+undocumented vendor prefix.
 
-> having dozens of of patches for each board, after more people actually
-> discover the issue and possible fix.
->=20
-> Afterall most boards follow the reference design and 10ms on reboot
-> (probably) don't really matter that much.
->=20
->=20
-> Heiko
->=20
->=20
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    maxItems: 1
+> +    description:
+> +      SoC APB clock that drives the controller (CV75 gclk_apb).
+> +
+> +  clock-frequency:
+> +    description: Desired I2C bus clock frequency in Hz.
+> +    minimum: 1000
+> +    maximum: 1000000
+> +    default: 100000
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - clocks
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/ambarella,cv75-rct.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    i2c@e4008000 {
+> +        compatible =3D "ambarella,cv75-i2c";
+> +        reg =3D <0xe4008000 0x1000>;
+> +        interrupts =3D <GIC_SPI 156 IRQ_TYPE_EDGE_RISING>;
+> +        clocks =3D <&rct CV75_GCLK_APB>;
 
+[Severity: Medium]
+Does this example build with make dt_binding_check?
+include/dt-bindings/clock/ambarella,cv75-rct.h and CV75_GCLK_APB are not
+present in the tree, so preprocessing the example fails with a missing
+header error.
+
+> +        clock-frequency =3D <100000>;
+> +    };
+
+[Severity: Low]
+This isn't a bug, but interrupts is listed before clocks in properties,
+required, and the example node, whereas standard DT binding property order
+places clocks before interrupts.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-cv75-i2c-v=
+1-0-729176f61836@ambarella.com?part=3D1
