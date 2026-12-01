@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796093560;
-	b=lDkFJalls+Lz0/jhXgITOqNi5zJttJP0Qxs2fPXPi+ndOJulLpSYvpVrE23zQe7vpfkB
-	 s7Tr4MyXinU6mKdsgUUl+L6z/nktC1NHPfbyqWRUeyGFzgyHMXasvMeSxys+L3CaCR7Lt
-	 KusWcSr+68gZJ7mDY62lTTGhbg+UObjjwGLeAuFILXCaKW2fYBZBdFmV1g+2olcAgk8VZ
-	 LfJbAc03AuC0Es+wVC54b6hqqNI5OFMZNIG9t1rGDnpQWJ8WP/8SZj1rPyd9V79NEbdlw
-	 /ttta7ZR3yTeDH8LPdT68e/vJbtxxouABcQ9HNP1Po47GPQfHZXnSLt0WXRzOCQGcVQ==
+	t=1796093799;
+	b=cm07uBIoUlZYqD0LNSvN+MT7VNq7kBcs+H9Q92jQEAHxzl8qQiJM5iDMMcbQyGefVdl0
+	 EoGCMq49XBT0VeIMnlqwqG+oWo67DYK7lFO9+AvXqjAhC8+/qRHBSpCEl+KBqaEml8xkg
+	 gpzgPybcDdR1maEcMG+0zd3agb4qUL8oYAS7YBQFiPC1uzEBy3CmkkmT/p7vhYpYf/CMl
+	 dPiXia/3GPjovM43Xsu/uJuxLQ7tKw8Gp32hwf0gHB10BeKJx4tUwNE8MQ1EOxFGjOWby
+	 Y9G8RE88ZriShfPg5+9HfgRwB57VvgmwTTaUjnIILdbnJKV/1Xu5qIpT9qe9hIpV9MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093799;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gt8gePihxxoHwY3Juc/PLrUs6XaJbZBdiaGF0mu83dc=;
-	b=1eAYKZOkYdHk/yeasBx6GlgFdNW0vP4ehrrmNa8XPP3FYi4HYY8bUW3OWFGLUrK+SHl3
-	 OYAyqLdsbJZkSYfUI5QG+ufJkdcAiFVKuaPpxfDXmjsA1JDWrbWXtKZL89TzCvtn8CYi0
-	 erE0aKXt3jHQyXkND5kQRTwbKYi93b5llv8/am92Bg0CysDlb+u/x92Wm4usXjF+gxx9+
-	 C2oALYB0YPyd9svkUw6W8jkclWgilVW0sLxLDQn6HXYo4PuNKYhKpvf8ZFm1d50NctV8K
-	 v2iO7xgo9nV6cpvXQxlM+kexYKhwTPpuLh7RwcZtd6MT6mjKqckHwnjeHIrDLIJMuWA==
+	bh=1RaKE8e2Ob08sKCioqzKPlyCkJ9To1j7CgoQWxL0H6g=;
+	b=cejMM+/IXAwpJ5S6wR8EQLvtks7U3ISd3zmHL7CE4HSgDnTnygANScERCOiSxQlKbNu0
+	 xi97ARqwYjDLSaJ0urBmxQHlmeF8pdCCQi59stJLhxBVLdZ37s/rriIFib4JMLPk8h/ye
+	 TdhgvcR3fagOC8JiT8jY1bO8Np76dzgATYfbzWpuFI9wFFZ7VU7uSecYUfKglVbE41le5
+	 bGtBWM5wyQ1hd6G28Q7boD6CHeEKv8C9uc7s8PwSjzcr7Atnh6nMYPzA9rRWFymAzM49B
+	 FkRiKv1Ibeo3ESjNnEkFU/ixIYedMJSOAEkUZiPfFU+j96lXHmFXBT30f5PGuL7J3Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFp8scBr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQTjxL09;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C0E606A31A;
-	Tue,  1 Dec 2026 02:52:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5919606A31A;
+	Tue,  1 Dec 2026 02:56:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFp8scBr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8311F00897;
-	Tue,  1 Dec 2026 02:52:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQTjxL09
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E83421F00898;
+	Tue,  1 Dec 2026 02:56:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796093559;
-	bh=gt8gePihxxoHwY3Juc/PLrUs6XaJbZBdiaGF0mu83dc=;
+	s=k20260515; t=1796093799;
+	bh=1RaKE8e2Ob08sKCioqzKPlyCkJ9To1j7CgoQWxL0H6g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NFp8scBrNJG7HbbgF5hYi5MLg6OKW90tdinCWauqqhDU7QhENZyJWNFTFx0f5Z5P3
-	 5Wy+jujyHz5wl5798dyHQ5QFacbTJ9TB2g5RUuTqbZwxHeaYGVyLITDGxfPOB+FU1S
-	 qCsaz/940O/NNbKLbq2H71DQD94RLF90gyv1FBDBVFHSUK6i37QKfF2nfYA5We1DNR
-	 WtfLLKdBx27hf2efNtCSrNoYVNAw+qeN5Q2Jwh2Y/7RDN9I5SzkHP5mHFCKiZLHHuS
-	 gHnQ41ydJH40W+eJ1GgNtXVewkxw32KHNMiQrTW1VXHhYg98SQ4LwicSSDb5rw6cGE
-	 W+/qSeiDu24KA==
-Date: Mon, 30 Nov 2026 20:52:37 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Vitor Soares <ivitro@gmail.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, ath12k@lists.infradead.org,
-	Jeff Johnson <jjohnson@kernel.org>, linux-kernel@vger.kernel.org,
-	Vitor Soares <vitor.soares@toradex.com>,
-	linux-wireless@vger.kernel.org, devicetree@vger.kernel.org,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-Subject: Re: [PATCH 1/2] dt-bindings: wireless: ath12k: Make WCN7850 supplies
- optional
-Message-ID: <179609355655.4014732.1808063728783682256.robh@kernel.org>
-References: <20261117174154.549590-4-ivitro@gmail.com>
- <20261117174154.549590-5-ivitro@gmail.com>
+	b=eQTjxL09dWFtaDbMCMBtflFm6MyfWChC4F835nnpZq5L17pfwrnGuhpWtZuqtsyVj
+	 YuVe5V/BM6v5xfD5RcMedFvOGnRD9uz9AHsuB1A08ei7p+OE+bf4uxfzLjLGYXHi+m
+	 kUWrrwFmvy0nTvOiMqTSscBAwbDaVOymc9pWeEm2xOHlkzHKH9JNOFUQXmdhnxlukZ
+	 G7ZTaU7DlEw30zc3y9JuTgNJ+oMC9dBHnvowJsJBxHVjLDb1YGQOaiX3wZl+kaOlj8
+	 HijIwjuC0UvaH9SRmKA9PyJyLGOql52A7SadMlTnv2Tensxp1RhzFB09OrsdNwUGbP
+	 iy6GvJ0OzWyGw==
+Date: Mon, 30 Nov 2026 20:56:37 -0600
+From: Rob Herring <robh@kernel.org>
+To: Akari Tsuyukusa <akkun11.open@gmail.com>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	Miles Chen <miles.chen@mediatek.com>,
+	"open list:MEDIATEK CLOCK DRIVERS" <linux-clk@vger.kernel.org>,
+	"moderated list:MEDIATEK CLOCK DRIVERS" <linux-mediatek@lists.infradead.org>,
+	"open list:ARM/Mediatek SoC support" <linux-kernel@vger.kernel.org>,
+	"moderated list:ARM/Mediatek SoC support" <linux-arm-kernel@lists.infradead.org>,
+	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>
+Subject: Re: [PATCH linux-next 00/33] clk: mediatek: Fix regressions and
+ pre-existing bugs
+Message-ID: <20261201025637.GA4018279-robh@kernel.org>
+References: <20261129014745.3375923-1-akkun11.open@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,33 +71,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261117174154.549590-5-ivitro@gmail.com>
+In-Reply-To: <20261129014745.3375923-1-akkun11.open@gmail.com>
 
+On Sun, Nov 29, 2026 at 10:47:12AM +0900, Akari Tsuyukusa wrote:
+> Thank you for merging my previous series migrating MediaTek clock
+> drivers to the common probe/remove helpers [1].
 
-On Tue, 17 Nov 2026 17:41:55 +0000, Vitor Soares wrote:
-> From: Vitor Soares <vitor.soares@toradex.com>
+Drop 'linux-next' from the patch subject prefix.
+ 
+> When converting from _NR macros to ARRAY_SIZE(), my oversight caused
+> clock ID mismatches (similar to [2]) and premature descriptor frees in
+> several drivers. In addition, sashiko-bot reported pre-existing bugs in
+> the common helpers and SoC drivers. This series fixes both.
 > 
-> The binding requires all nine WCN7850 power inputs. This matches designs
-> where the chip is placed on the board and its rails come from the
-> WCN7850 PMU described in DT.
+> This series splits the work into bug fixes (PATCH 1-14) and cleanup of
+> now-unused _NR definitions (PATCH 15-33):
 > 
-> WCN7850 is also used in modules, such as the Silex SX-PCEBE, where the
-> PMU and its rails are on the module and powered from the slot. None of
-> these supplies are connected to the host, so there is nothing to
-> describe. The DT node is still needed to set qcom,calibration-variant.
+> PATCH 1,4: Fix my mistakes in common helpers
+> PATCH 2,3,5: Fix pre-existing bugs in common helpers
+> PATCH 6-14: Fix clock ID and descriptor lifetime bugs in SoC drivers
+> PATCH 15-33: Drop unused _NR macros from dt-bindings
 > 
-> When the binding was introduced, it was agreed that the supplies can
-> be made optional for cases such as M.2 boards once the need arises [1].
+> PATCH 9 and PATCH 10 are separated to ease backporting:
+> PATCH 9 fixes pre-existing missing MT2701 audsys clock IDs,
+> and PATCH 10 fixes the new regressions introduced by the migration.
 > 
-> Make the supplies optional. Keep requiring all of them once any is
-> present, so designs using the PMU are validated as before.
+> Based on linux-next 20261127.
 > 
-> Link: https://lore.kernel.org/all/87ikyenx5c.fsf@kernel.org/ [1]
-> Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
-> ---
->  .../bindings/net/wireless/qcom,ath12k.yaml    | 33 ++++++++++++++-----
->  1 file changed, 24 insertions(+), 9 deletions(-)
+> Part of this series was assisted by LLM.
 > 
+> PS: The unmerged pllfh support in common helpers and per-SoC migration
+> from [1] will be improved and sent in a separated series,
+> including fixes for several bugs found in the drivers.
+> 
+> [1] [PATCH v2 00/35] clk: mediatek: Migrate to common probe/remove helpers and fix memory leaks
+> https://lore.kernel.org/all/20261013151734.3177690-1-akkun11.open@gmail.com/T/
+> [2] [PATCH 0/6] clk: mediatek: Fix descriptor clock ID allocation
+> https://lore.kernel.org/all/20260921102522.1640072-1-akkun11.open@gmail.com/T/
+> 
+> Akari Tsuyukusa (33):
+>   clk: mediatek: Skip common MMIO mapping for PLL-only controllers
+>   clk: mediatek: Fix NULL pointer dereference in pdev remove
+>   clk: mediatek: Drop unused shared_io flag
+>   clk: mediatek: Pass node to of_platform_populate() in common probe
+>   clk: mediatek: Fix MFG mux notifier use-after-free
+>   clk: mediatek: mt2701: Keep CPU mux descriptors alive
+>   clk: mediatek: mt8167: Keep muxes descriptors alive
+>   clk: mediatek: mt8516: Keep clock descriptors alive
+>   clk: mediatek: Reserve missing MT2701 audsys clock IDs
+>   clk: mediatek: Fix MT2701 onecell IDs after common probe migration
+>   clk: mediatek: Fix MT6779 onecell IDs after common probe migration
+>   clk: mediatek: Fix MT6797 onecell IDs after common probe migration
+>   clk: mediatek: Fix MT8135 onecell IDs after common probe migration
+>   clk: mediatek: Fix MT8173 onecell IDs after common probe migration
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+>   dt-bindings: clock: mt2701: Drop unused _NR macros
+>   dt-bindings: clock: mt2712: Drop unused _NR macros
+>   dt-bindings: clock: mt6765: Drop unused _NR macros
+>   dt-bindings: clock: mt6779: Drop unused _NR macros
+>   dt-bindings: clock: mt6795: Drop unused _NR macros
+>   dt-bindings: clock: mt6797: Drop unused _NR macros
+>   dt-bindings: clock: mt7622: Drop unused _NR macros
+>   dt-bindings: clock: mt7629: Drop unused _NR macros
+>   dt-bindings: clock: mt7988: Drop unused _NR macros
+>   dt-bindings: clock: mt8135: Drop unused _NR macros
+>   dt-bindings: clock: mt8167: Drop unused _NR macros
+>   dt-bindings: clock: mt8173: Drop unused _NR macros
+>   dt-bindings: clock: mt8183: Drop unused _NR macros
+>   dt-bindings: clock: mt8186: Drop unused _NR macros
+>   dt-bindings: clock: mt8188: Drop unused _NR macros
+>   dt-bindings: clock: mt8192: Drop unused _NR macros
+>   dt-bindings: clock: mt8195: Drop unused _NR macros
+>   dt-bindings: clock: mt8365: Drop unused _NR macros
+>   dt-bindings: clock: mt8516: Drop unused _NR macros
 
+All these can be 1 patch. It's all the same change and for the same 
+maintainers (clk and mediatek), so no need to split them.
+
+Rob
