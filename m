@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157176;
-	b=o8pgrTudscO06n0BgbfHTPDmge9GT9gMPi7dl/VgqB8WyqfIhYHxH1HQOsLSU58QEd9A
-	 j0tdAINd2bE2TKiKeb9L6lr4oJXOG5g8Q/lsEqQ++IFsl8pscOvFQE/429uNsJG05VXQ4
-	 EM17vvrfnnoj56k3XsjMTszYNrnBKNnuZlwhNPFJzOGU0afc/lUzKkD9pS9u+MjT9Hlwa
-	 TaL7QkUccEomxGvaUvk6FFpsdo5swwHpUFk75SiZnOmr6jk2nsi7NIyjhwScOBoLFBh1t
-	 3V2xCjQBRfmqy1RXMj/nWM1nXhe4CLoF9hvYq2NXXwUA6McNB3FUzC80V4AK+tfLb5A==
+	t=1796157491;
+	b=1ZFyNOyYxmPMCbBNhqcKRDVlls0MIM24MwRae0p7grcb0UnqTXmiV41ikdHqgRVENtos
+	 lWyIygwharKmVekYO3T6HiJkWg69I5IqS4lRV0qniEMEQjwaEsl4pq6KI/eTryGg6Deeq
+	 2Bs3SseTO+LOD2YDKEM4gNmmhM5LRrMbjHsKVByQjYqe/sYZuDhHYcbsNuGRvg2dug6rc
+	 CTekr3W/lYGN6/UZs+K/UMx4yIuxG6bosoKo2SKu7Suf0QkTMaM+cXWxuIicNgDR654TA
+	 TIhPgvuc1cOwRDNQGiKiSQFUaZF2pags5gEmRot3ZT8X61hQywzfYg0zdVHJbopnWBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157176;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=KDgoBuop+SxDfrwbKbjCT0T6nt2tP+8dn+Y42TOF8Sw=;
-	b=FU2HLtqNQz6wUsUejl/ztijJp+qJGa9oJwPckaw1+UBYvR2UWEmAwgG21WncmVuWIa7c
-	 SOkUKfFC25rFqaAKVqABDS+3a6cKZ9lItj4ITfH8y0WLVad4N7GzvtLxLFKeCi1n4JW5q
-	 MaTFd8hyjoABsEpMJ9JOvPADioCU5EJlqv6vr5+jQEFulRiBp5OfaKqlGqnVvhee6ORIs
-	 FIYPBV02K1dTh4xjtLMltpot4TVuCRet4vuw0jA6CHoT4wkfKkOx7p+85SwATSDOrHngd
-	 nWmA+1PAaNpeKCiLan05Xk2qJJ9slZxI1py+/SHhsOtXpTKFTZYAYPW79QcmZYNgziw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157491;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fH7dUbflZfVKgrrIW69l4mT21rxOt/w6MJSLGewSFWQ=;
+	b=Me9+uFq1n+IB4smmOQNFbljOEsl3lZhy0xmQ+GUmHCP+9P+//lJMkDUjikT9LaP1j1Hy
+	 vDWlUUPUgKGlqCzxHbWYD91QKVLioXaZthQqXHlRFIcbe8cG4Zvgb9AlpfP9dxNBD7bv3
+	 4au3YU3r+3zS4SQiBRNi9ajDYoISdwf2Ja3zcgeMJ9eHtUnPdS17suhPVOZhtpKuCWTUa
+	 88vqqNS0RB45skV+yDJBBTYeETQRR9GQgPNhp9+yn8JkfrTISygAxP2jqDZ5T8pzytkVA
+	 ZAbheLLZbBo36HmNYcF+y5C6b2Tcp6Oj2Td6FiIUq9DtVR4AX1WEQVnG9thri8HwwRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INT4HplM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyFzOUIp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D354606A31A
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 20:32:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1680606A320;
+	Tue,  1 Dec 2026 20:38:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INT4HplM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A65301F00893;
-	Tue,  1 Dec 2026 20:32:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyFzOUIp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56DA41F0089C;
+	Tue,  1 Dec 2026 20:38:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796157176;
-	bh=KDgoBuop+SxDfrwbKbjCT0T6nt2tP+8dn+Y42TOF8Sw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=INT4HplM9N2NjqoxMtFoa/uYejgAQgR7FiRhG1qAWBHsiH/4btZNzAtHTYCUnFNkk
-	 bL+yqLUE2etut6ukyrDbr1uXIq+x4nTIxVc2USp7DD+smElXcmiuqXN5ZuxtR7oiIr
-	 AKb7Aykm9I5wUIPnyY1v/k1qv5rNxSL+f9PO5luw5BoR4p2nqAWzVdehlCThmpYs67
-	 9azb7mpw2tce4TiF9WP/ROOs90fJ6Kx2ghyeu6n7wiXzXxQ//4NeBT/neW70fMc0fE
-	 AzwTWRXUUbg7+OeP00uNB5t+L0vJravUzo//NEic4XykgRKptAY457MLY7H+RjFnA5
-	 LOMKh3m8WSD8A==
-Message-ID: <sashiko-outbox-244207@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 12/13] arm64: dts: amlogic: Add HDMI TX PHY node for
- GXBB
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
-Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-12-5ccdf57a6cf5@aliel.fr>
-References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
- <20261201-meson-drm-create-hdmitx-phy-v6-12-5ccdf57a6cf5@aliel.fr>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 20:32:55 +0000
+	s=k20260515; t=1796157490;
+	bh=fH7dUbflZfVKgrrIW69l4mT21rxOt/w6MJSLGewSFWQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IyFzOUIpAmJds0ZrfNjeYkLL7tJ4LRu1ikgDFatJtV9zdYtVw5TOqZH3XV385X84C
+	 TIibVIWmGL5yJBRIJmeQODXso521KOT9LsbB+XQxmArTbqPQlTRTxylW8neSiU8eCl
+	 NNpRHlrnTCrp/vRSQSjye5RuHQ9qDvaB+yJE+V3eIkQPM1jATX0TdZa6nTYejhQfNl
+	 ZlWeEQdV7YF/DYMDpLEqpS5O2gbRGUVVW45s3hYziCKUArs1ceVQFJvdAfOXwKd5xX
+	 W0HvAdpu1ZPcWlwkYmLs/9/PHuJe37CLcBOkUVuuIyikqtmMIzaY9I6OoYFpx3on4D
+	 WiDPxUAQnA+4Q==
+Date: Tue, 1 Dec 2026 14:38:08 -0600
+From: Rob Herring <robh@kernel.org>
+To: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	=?iso-8859-1?Q?Bj=F6rn_Ard=F6?= <bjorn.ardo@axis.com>,
+	linux-i2c@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: i2c: Add the slave EEPROM backend
+Message-ID: <20261201203808.GA3762312-robh@kernel.org>
+References: <20261120-i2c-slave-eeprom-of-match-v2-0-0444790a0b76@gmail.com>
+ <20261120-i2c-slave-eeprom-of-match-v2-1-0444790a0b76@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,55 +62,101 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120-i2c-slave-eeprom-of-match-v2-1-0444790a0b76@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: amlogic: commit message does not match actual DT
-  changes for GXBB
---
-
-commit fcf18238b263f550f0b3a77c5b8cea3949082c54
-Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
-
-> arm64: dts: amlogic: Add HDMI TX PHY node for GXBB
->
-> Describe the HDMI TX PHY as a child of the HHI system controller, with
-> the amlogic,meson-gxbb-hdmi-tx-phy compatible and reference
-> it from the HDMI TX node through "phys".
->
-> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
-
-> diff --git a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi b/arch/arm64/boo=
-t/dts/amlogic/meson-gxbb.dtsi
-> index 5c2fe9dc4f807..1e724958f4c57 100644
-> --- a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
-> +++ b/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
-> @@ -316,6 +316,7 @@ &hdmi_tx {
->  		 <&clkc CLKID_GCLK_VENCI_INT0>;
->  	clock-names =3D "isfr", "iahb", "venci";
->  	power-domains =3D <&pwrc PWRC_GXBB_VPU_ID>;
-> +	phys =3D <&sysctrl>;
-> =20
->  	assigned-clocks =3D <&clkc CLKID_HDMI_SEL>,
->  			  <&clkc CLKID_HDMI>;
-> @@ -324,6 +325,8 @@ &hdmi_tx {
->  };
-> =20
->  &sysctrl {
-> +	compatible =3D "amlogic,meson-gxbb-hhi-sysctrl", "simple-mfd", "syscon";
+On Fri, Nov 20, 2026 at 04:32:17AM +0000, Arun Iyengar wrote:
+> A node with one of the i2c-slave-eeprom names as compatible and
+> I2C_OWN_SLAVE_ADDRESS in reg already binds to the backend, because the
+> I2C core names the client after the compatible and matches the I2C id.
+> The driver also reads firmware-name. None of this is documented.
+> 
+> Document the names without a vendor prefix, as the driver and
+> Documentation/i2c spell them (ipmb-dev and mctp-i2c-controller are
+> unprefixed too).
+> 
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> ---
+>  .../devicetree/bindings/i2c/slave-eeprom.yaml      | 59 ++++++++++++++++++++++
+>  1 file changed, 59 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml b/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml
+> new file mode 100644
+> index 000000000000..b7a6e6653a64
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml
+> @@ -0,0 +1,59 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/i2c/slave-eeprom.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
->  	clkc: clock-controller {
->  		compatible =3D "amlogic,gxbb-clkc";
->  		#clock-cells =3D <1>;
+> +title: I2C target EEPROM backend
+> +
+> +maintainers:
+> +  - Arun Iyengar <aiyengar1990@gmail.com>
+> +
+> +description:
+> +  The I2C controller answers on its own address as a target and behaves
+> +  like a 24Cxx EEPROM towards the other controllers on the bus. The
+> +  compatible selects the EEPROM type that is simulated. The "ro" variants
+> +  ignore writes from the bus.
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - slave-24c02
+> +      - slave-24c02ro
+> +      - slave-24c32
+> +      - slave-24c32ro
+> +      - slave-24c64
+> +      - slave-24c64ro
+> +      - slave-24c512
+> +      - slave-24c512ro
 
-[Severity: Medium]
-Does the commit title and message match the actual changes in the patch?
+Please avoid further uses of 'slave'.
 
-The patch sets the compatible of &sysctrl to
-"amlogic,meson-gxbb-hhi-sysctrl" and points &hdmi_tx's phys property
-directly at &sysctrl, rather than adding a child PHY node with the
-"amlogic,meson-gxbb-hdmi-tx-phy" compatible.
+For the actual devices, we have 'read-only' property IIRC. Perhaps a 
+separate property is better here.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-meson-drm-=
-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr?part=3D12
+> +
+> +  reg:
+> +    maxItems: 1
+> +    description:
+> +      Own address of the controller on the bus. The I2C_OWN_SLAVE_ADDRESS
+> +      flag must be set.
+
+The flag can be expressed with constraints on entry.
+
+> +
+> +  firmware-name:
+> +    maxItems: 1
+> +    description:
+> +      File with the initial content. Without it all bytes start as 0xff.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/i2c/i2c.h>
+> +
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        eeprom@64 {
+> +            compatible = "slave-24c02";
+> +            reg = <(0x64 | I2C_OWN_SLAVE_ADDRESS)>;
+> +        };
+> +    };
+> 
+> -- 
+> 2.55.0
+> 
