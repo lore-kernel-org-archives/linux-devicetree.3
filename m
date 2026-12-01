@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.140
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796094474;
-	b=0CKHax1fpTp8lLCpOYe1pPhButRHo6uyTSqlZTzyr/XXJW9HlYotZfGzOPyG68g4BNQF
-	 fpWKTQ4ZrzBc73wAkzlTyztPZHX1Ii1hYiim91w2z0eN4rWfD0Z5qNKOwKLxXpJmd5bm3
-	 xjdjzng2UHYJtlu3eYSltQfkZ3zph/ppZKDTWXMk2+8CG+CyrIg0qpjAyuUONZn+AC8bX
-	 qy4xFq4XBsUEIdAsUHG1ElX098QBAOMwv2EGaxknk9iIjW4Ydp6Az8p8fRrxZ9+9CAb/S
-	 YVFw1EDsJFFc9PwaSal+03zIRb8TpOSFZJkpvddyV5/PUa1lKHcMwqB7zFq7OM94D3A==
+	t=1796094861;
+	b=3Um3ztbyb7Zjb4Qgve0Rz5SQvCx2jUsPvKeWljj5PZSvWm8kr5zwDlL6bUqrPlJ+SUBj
+	 PZMwFfCZJoaueOmztoPp2I883l2Y0MqZe3S74oyT1YG6BTwEylonaUwi8xf8xXHfz5p2u
+	 Enb057LS6OkKpbkVZuqDFIYLeGDFMUNgdM2mPvcEoYuhceoap856MI41aULzIgpYBJQ4A
+	 8Wq6MTJp/OfiVur5peuEvHaQ71fIfEaOw+jErFmbmWq6opW/QNhHkBPwbUo9wyAVVawRY
+	 2kI/YItipf5/5V7JzSN69VXbNtBmRUwxkB8ozCFxcIVcp54yBzgfTpa3xuMZYn1HY+g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094474;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=agEemTq4aS+/CZ2iQ97kwka6+haCreyNJVzzYZLuCow=;
-	b=ITCInEwLyXzGNAp5jUeFq/r8t3EXcDP9ZdFtgqr1ilBKN8lfWTHe/tMAQdi8eQbgDVMG
-	 H/5tpKGutKlqShEfk91ccAdUGckabBIXYi+G94TTj4kvQuFCP6zPEbULs43mQPCKoGgn2
-	 CkuCpHHR57hPO4MCa1Qdf35hXV+abcVUzNuKrgBscsaqTf5KK+4MivrIDiny8yfa0QVPV
-	 5/SUjl3PFLAAFyHCWSQSXmhgECiTftbEETGYPmMCrSaqYh5f34qluJPQwd/A5yat/bsv3
-	 nNVJyzlORooP7B6JuWEpYetjbJ9WEWsYy5a5m5h/xs0dzqiMmucI7o3TIiBuANzUFrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094861;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=e/uXeYSaxcOUT1FJ4OAWhkaf6Daua7GQxEZtnEpy6UM=;
+	b=wv0ELrtEy7oxqvZt62xzWQ7YZAU3liRGmVw3Rw0vizKoPp4xybFyDsGR2szymcnUmNzA
+	 W91kc25pW0L8rMDt8pyo2FVaLPdbFmD+sy6f8H2xmjewsTVp8aHqcIPZcB9b8nFPdJ0Z7
+	 fTrOetwRwXmaI5MumllZ88fsmgM8NH8H3mqlcfpAqScGpt2FN2C+/lETuTv/Grl9d9pI7
+	 tzeX4dAp149FR/FscIohwb9yqar+jYMZfsJu2SLtSHoe0mCbXg7p3uULNo7ahpV/EH0UA
+	 0lMDgwMA/+EQvx9oCDtzlkdX4I/K48uKcJf8oesXefRltmks8Zpuln9oOhMs354fKxA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=Wlb3p3d6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.140
-Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022140.outbound.protection.outlook.com [52.101.126.140])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOJE8A57;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E8DB606A325
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 03:07:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E8DB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE8E5606A333;
+	Tue,  1 Dec 2026 03:14:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=Wlb3p3d6
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uIiHc6c0a4Vlu3lCNMqLKIOidL7YpM6AKVHtHtNN7Mm2fAeFCUDH4rrtXoa6fYEJz3zAbIkoBnWcU0w7dQu1UAz8bWm8WOVgt4AmsNjO0nlY4L2CCIeeNewhj+G+kNrzZDDSlPuroLzD3OKJSTiw4dbP3Opmbp5BdeAGduV3Zi/aYii9zVoGjnuTTRrb0O/ACHBT016QYsJ5rdf088Yv9uMyb+7oeNfDM+Go1zYEIFsq4mlDWF+gjAJ7hRCj8v8BI00ctg7qX7a2jpiqqNHBXaI3KZkD9EIBSNILJf6OP7Kcb3mKlrNoNUPNcmg1IQTUteWHtGk99ycE1z2jjb1vYQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=agEemTq4aS+/CZ2iQ97kwka6+haCreyNJVzzYZLuCow=;
- b=XmVqjoH7ElIONhiPW+LUeOyqKQ2I7TtCnefGKimZl04dWxAziUI5rZXYOaGGPMWSBoKK3MERAaHscAiPX2BZhk40uoVBgVIgeLZ7150TT3g1G1fOtOS7FCc37Yq5jhD1246zKms7O4dxusEnBJlX2mZUbQnwVlDMvptEclEaYqcUbZzvYd8l55sr1OkibnKzTjy1b7uZoOBCtOfPvNj7vwAUjqbIs9mLwHHMxsNzbm8yyQtgF0B7w+Yh8nsotLtC/hOL7TvCGzR23rr9ZnOETUIVDFfcKlGoHoz6kz7J9IcRlPO5BMQ9dEJ4TQM9kyHlHTppu+UtpLpQtLB6FLFeOw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=agEemTq4aS+/CZ2iQ97kwka6+haCreyNJVzzYZLuCow=;
- b=Wlb3p3d6LW7Sp+EfR9xDPD/Ie/kQsBjyrTKtdcLlCMkm/98d29s7ONZ+y0x7wgUEZj8gRWyb7sPjbnoXvFgT5Au8E3Jqo29fjkuMO+r9eFm4SW5H/cQUG4/T/NqJvi/AV9E6NLvMIseEfyThJ4eJqJub3DXSyVT9/UOX0Hh2nCXIkr6bTKmsZWjwjA9A20EdoX9GuuN/ECJxzTiMz58M0gyLHI+p90gTMrmABjvxzLxMcRgCpgDfotpQq7F+bucbGaMooLw7Nyrua0XG6ZVAL+WemD3JOmGD9APmMuxu5NtADicdKhz7w6skiiPDAOV3KpTmVaRZezdA1BC6Konvnw==
-Received: from TYZPR03MB6896.apcprd03.prod.outlook.com (2603:1096:400:289::14)
- by SEYPR03MB8580.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 1 Dec 2026
- 03:07:51 +0000
-Received: from TYZPR03MB6896.apcprd03.prod.outlook.com
- ([fe80::78d4:9dee:2e32:d1e4]) by TYZPR03MB6896.apcprd03.prod.outlook.com
- ([fe80::78d4:9dee:2e32:d1e4%7]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 03:07:51 +0000
-Message-ID: <807f4ab3-632c-46a0-8827-ca7c1f9b707d@amlogic.com>
-Date: Tue, 1 Dec 2026 11:07:48 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/3] pwm: meson: add the PWM count driver data
-Content-Language: en-US
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org,
- robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-References: <20261130-s6-s7-pwm-v5-0-396935d2987d@amlogic.com>
- <20261130-s6-s7-pwm-v5-2-396935d2987d@amlogic.com>
- <sashiko-outbox-241019@kernel.org> <aw18Za1zi5XLNV4r@monoceros>
- <aw19qgHbRH9oGfYL@monoceros>
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-In-Reply-To: <aw19qgHbRH9oGfYL@monoceros>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SEYPR04CA0014.apcprd04.prod.outlook.com
- (2603:1096:101:2ae::15) To TYZPR03MB6896.apcprd03.prod.outlook.com
- (2603:1096:400:289::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOJE8A57
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796094860;
+	b=lq6TGqx10EODsCBclgxkWjUNTyJYhgvQLBYx2hU3qSCEXypRHaa8GMCkVRgEN/msLkJG
+	 FUKepfhYirGHrQcTaIcf1liAj7zfFJzjubN0vFHqPcXfhqiD3Z0tkVF93J4j3l18l/BNz
+	 TNCy5Y3RX4pqX3s83PBB3gOHP5Bi0+uNcSub1K2MiAcwwnbcGbCmDT7aSiiG21rKoqw5U
+	 XuHzLM19WajAb0/tNpCm5aO29pCeRBY/itymYiiyq5J7b03UEtQD6rk/hrsest8WSJand
+	 V2uabS31PogVOwqHrbss4qO800rYI4xj/D6OL7UnFHksC/A5Qun8k/h8NdkRP6YC+Sg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796094860;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=e/uXeYSaxcOUT1FJ4OAWhkaf6Daua7GQxEZtnEpy6UM=;
+	b=NY7lk5/FaT3WewAcJ+hINjjYzQIJEWVzGMbxyKp37PxVYUE45d8N7zXGVZaNHHvf5akR
+	 Lf8SI7jnsbOi/kPtjbpudZNaUutT0sdu9XJ41bCK2wtVIXk68AVbNCBiX2PEe2wwdzzpX
+	 Ta5KTR54RyYMME/nEOXvcyA6KMdk4dEvhKRJxr2HH+BpIZMvTH39wzluUSLIkAp8cEsaL
+	 K5SiwdLM/hllPo0DCw8JV31sFJhrP0xGMvxFxHDMlJ0dKoWL/cdQ+dDWRjBEaIRv0bBVS
+	 DxRdOkrpJA/EYJUxXRM3GPlAHfLUDLsjSTfefqslFyT2g65xXpIXAVZzd7FfPFcfGVA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 049001F0089C;
+	Tue,  1 Dec 2026 03:14:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796094860;
+	bh=e/uXeYSaxcOUT1FJ4OAWhkaf6Daua7GQxEZtnEpy6UM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=bOJE8A57hP+V1Wq73t3ikTuEPQHgoJLg0VCog0AeRFjbfNgiqYtlVM+jgJ62Zn9ce
+	 8zuw32tiTMxLR3i8u2Pmm2oChXUk5CtUM0ZmJThPiLnwZ1QDY+8dK6KopS4Y+9AB+I
+	 9UokIZUNqlRmutogf/RI4o62LtVft4rD/kSVDAhpj7KeibtxZXK6mh3PXuXrh4qQyU
+	 1U3CYYpUEg6WXPiw9+eiaRJlgAHPV2eiwRnYZRWR0jvnRzZIQyCaEXobdzuR9Jotz7
+	 SBiF6KlIx/WmCcz7ZH9DPRJxq4JBMe9wgmpqaXFAdQ1RfPQgXGktTBsn/guoAYDd9d
+	 KTSztkhsjBi4Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 852304EB78;
+	Tue,  1 Dec 2026 03:14:14 +0000 (UTC)
+From: Jiebing Chen via B4 Relay <devnull+jiebing.chen.amlogic.com@kernel.org>
+Date: Tue, 01 Dec 2026 11:14:04 +0800
+Subject: [PATCH v9 2/2] dt-bindings: clock: meson: Add audio power domain
+ for S4 soc
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -97,102 +83,101 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYZPR03MB6896:EE_|SEYPR03MB8580:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 23475220-5ed8-41ea-aa3b-44bcd782cb84
-request-id: 12b07824-b832-46d1-129a-08df4f584936
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|10067099003|56012099006|261026121527099003|261102123227099003|261026140227099003|261022105027099003|261021121427099003|261028144727099003|22082099003|18002099003|4143699003|5023799004|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	OIMnY38NzsWou5E8+9ikwzviYWBlvpUsgXjywMVJj6LdC257nFyXjLZpBHA9yIE7rOyXbzQRySTCsdbrxPReY/DHlOKvIrh4m+Fz3imQwLN/MjYJhK1Qsje9UQ7wEj5i+0aJRjUjoBZOWN6vwIBfHgfxVhF4uYPOYyl9IMSW/JpmW/fRTLY5mbzLiLeZ1+WuCvSGxngUcZQL5I6lSOsTM9aYFGiDQt/J69VymfJP7DB4pP+UXjzkg4rXywKwAdU+97ITZjdV5BMgVHlxWyz5JhQKfb99iDOmt9tD2hgcNP7u6IFDmiUNACtzhbHG3AVScJNbJjr7mOTYhDp81ZYcqYLDVpQKah1I5UEywHA+YqVdKYBj0EZR+Kp6FV7Ts1zwgvPk6Ro/7K613bVcubvpDFaSJF6Fs+2QPLPa0E+QrKLoA+p59uEhyBM2hcSBxzw/YEFIf0aOEfYPZbHDQdh/EcyoM5NpUQfvug5cMxeWvhwBQdkT6GF8rUZwp78cFXcJ1CmFYXOWzciDcldckazfFSARlO0s4oM+jDAsgD4KjsOmNhwRv245xOmg3vtWAXbNbgby5y2/bRBf7lbnJ72mk8i9/T1N+0onir1pK7NnI4gLcvIifzaZQ8BRrjLKZsHlbpPo1NCneJGKX6XjcaHfOjgrnmgAVXqt/ACQJX6XqqU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261026140227099003)(261022105027099003)(261021121427099003)(261028144727099003)(22082099003)(18002099003)(4143699003)(5023799004)(11063799006)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?QmlsMlRvRWx2OHFGN1lBV3dXUHZ4SlE1WnJrZ3pBUnFIR0dKWkRGbWl1aFNE?=
- =?utf-8?B?UXE1LzhLMTRCTzc2azhDemtiZmZGVUR5dzhNUlVmK0cwSi9YU25VWnRDU2RI?=
- =?utf-8?B?bmVMZ1RKaks3V1JoTzFoM0pRRk9LTVZYbFNsRTFEYllXeXd2OEdEMTFrNGdX?=
- =?utf-8?B?dVBGQksrakYrRU5rVXlaNUVSTkNncGN3WVBkSitkNnA0dEV1bW5zUjJ0c3VE?=
- =?utf-8?B?Uml6TURlV1BwbFdFR1RVRVBLRUdyOEs5a0FMK1ZXb3BOcmZ6MXluQ2NDends?=
- =?utf-8?B?NlE2WlVQT3J3UDVMVDlJeWVwUWVnelNOQy91MmRZeEFQR3Y4M003TmhUUEx1?=
- =?utf-8?B?ZHlGWEtRTjUxUkZ0bWJHMHp1c1dEY21aeFR1VktHVnAwVFFibGRkQ0N2MlVw?=
- =?utf-8?B?empHTzlLNDZFNzlFanc2WDF2aUl5SjkyTVBvWXJtWS83UXFwQ2FQM2FFMnJi?=
- =?utf-8?B?aHR6MndvRVFIR0ZaSnVMUnJVT0xJU0lESjR4VXRCK2pPdFhmVG9BY3lQS3Rj?=
- =?utf-8?B?eTlpYWc0VEhnYWo0R2J6RU1QRFUvYlJKYVhFbVlnVGc3RFR4eHB1Tk1aR3lX?=
- =?utf-8?B?UHVpUGMzK2tkL2xsdXVUUDhKbVBJL3ROYWNYbE9qN1hwTTlCdkwxd2F1aG9M?=
- =?utf-8?B?OHgxbE1BV0Q5UzkxcW5NelNIeEFhRzNHVU5mM0szOEdQVEY2N0xZc2JhaWEw?=
- =?utf-8?B?WUF6clRkRFRnanRPemViaTFobXJVcEFLaG9JOGh6M3lRRU1ZVlJrS1VTSnUr?=
- =?utf-8?B?UFhZOTR6bWh0T0UxOXYzSFVuaXo1SGdiRWxSOUhWeUc1bGptVFNGTi93ZzVa?=
- =?utf-8?B?U2xFM1ZhRUpnNGJCRXU2bHBnbWVuRS96RWFnd0NuelJGa2JUa0ZUVWpPZ1pY?=
- =?utf-8?B?N1dhbEo3cjVZNHZRU3k2Y0tlWEg5eksrZGNwS2liT2dIdi9WY3RGbEwvcW4z?=
- =?utf-8?B?YXRJK2VVQjFURUNkSFd4STQySTJtVDZyVlVOVmI0R3VIOE52cEZEc0hEY0tO?=
- =?utf-8?B?dWFET3hISk1uVWpodkZxY2pNL1lhRE1VMDRGdmY3bWpJSG9yK3pmL3lEM21Y?=
- =?utf-8?B?RW9JS0pTcUNrR3NsR0dqK3Y3OW1BQUQ4ckw3WjBaRFdGemZxYXdUakVqTkMz?=
- =?utf-8?B?VXh3SXN5S0V5eVFweGZDYmZjMXlvNlZ6TFZUV0tkdldaT0gvNW92UTg0cmIz?=
- =?utf-8?B?bFluaEdWWXl5WmtMeDVxZmM3N2JTN215SWpNT0IyaTZHanVqNmJ6NE4xeW1K?=
- =?utf-8?B?ek5YREM4dEc1UDY4VEhMWGhtNk9EMzBSZ1lpSDFiTHRFMDBXSWgvMlVhZnBD?=
- =?utf-8?B?TEhjdWxxcmpzTkFDYUt2M0poUnVZZy9TMUxLOVAvWDIzTnZaak1TRW1rMkl3?=
- =?utf-8?B?QWM4VldnUmIrZm1DM09QYk5lUG9aWWhWS3lsNGZkL2U1Q0trdWd1WXl0MDVr?=
- =?utf-8?B?dVdnS3BMZ0ptakZ2TU1Tb3FPUTNuOW1WelczZFFRak5GVldjb005V2JlU0N1?=
- =?utf-8?B?enMzQUJPdUp5ZENVN2VzTWVyd2k5Sm9sdkxUUXpzRTJXQmJTNGoxbjhFOGpr?=
- =?utf-8?B?bGNrbHQ0R1ZkUlIxMUQrNWo1d2VZN0FxaHZMazc5dmN5WlY0RTVtZGIrZEtG?=
- =?utf-8?B?aFVIVXR2dVV1cS8yNEpabFpmMzQvUmFuQlI2a3Vib1pJS2hIeEkwZzNKbDR3?=
- =?utf-8?B?REh5WlovNFhBOUY4UXZrM0VtNjhCcHlLaHFlSEV1MWpCdk8vZFRtUFNKV2ZT?=
- =?utf-8?B?bC9GMVhWbG5oa3VnVUp6TndEeUtaOS96V2k4Uk90WndVSzNZNGRIUDdEWVk5?=
- =?utf-8?B?QitwZnVST3N0cjFwSkc1QjVYSFVXSUFPKzJsQW5HQkJxSlVYQTJZS21kS1ZR?=
- =?utf-8?B?ekp5TlI3a093U2JKQjl3OG5JRWRhbnZjYlFZYlVTUW1FL01CVUd6cENlNTF5?=
- =?utf-8?B?TXFYRkRTc1haQkdNZ1NleHBQdUZIODNHT1RsOHVjb2cvRmg1Uno0amZ3MVo2?=
- =?utf-8?B?ZXA1bytudnNVWExvU2JXbW1nM3cyQ2RKWXRJL3VXaUFIY1V2UFMwUGpvOXpn?=
- =?utf-8?B?UVoyUEMrN2IyWEVmbmhhMjRBMkxzcFRQVkZMNk54bDdvWnRPcE5hZkFQUjNL?=
- =?utf-8?B?K25VMFRDd2M3OFkrdHczUFIrb2dreVB1QmxDbUY5amp0QWtSUFdRY2xnWkpC?=
- =?utf-8?B?WXZiOHRPQ1BJZHVDVU81dUVKRkRIbWNXbWUyUTMvWHd2OW1RM0hUY1dNQTRp?=
- =?utf-8?B?aCs3cUZ0a1ZHQmpXRHNoRFJqSStINUdMTGJ1cjJBY2tvZ00vOGtVWmFNclRl?=
- =?utf-8?B?amJRbytMVENEaVVXNDVRNlRQOW5Oc0FxWjhtbmxRSDNacGEvVEg2WXp0MmNv?=
- =?utf-8?Q?OIc+xaiXDlUQELSo=3D?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 12b07824-b832-46d1-129a-08df4f584936
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR03MB6896.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 03:07:51.5197
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jyuhgHVjH3UDfM4eLL/nHK2Jfu6JMIVhEAZdny8uQIJSdrPmu27zh4mJl7kPmKt6Ah9Hhsem32AMCTHx4KlSdx88vJLjFxQbYMq+Vitjq+o=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR03MB8580
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-audio_drvier-v9-2-cab2614f3807@amlogic.com>
+References: <20261201-audio_drvier-v9-0-cab2614f3807@amlogic.com>
+In-Reply-To: <20261201-audio_drvier-v9-0-cab2614f3807@amlogic.com>
+To: Jerome Brunet <jbrunet@baylibre.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Michael Turquette <mturquette@baylibre.com>, 
+ Stephen Boyd <sboyd@kernel.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
+ jian.xu@amlogic.com, shuai.li@amlogic.com, zhe.wang@amlogic.com, 
+ jiebing chen <jiebing.chen@amlogic.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796094853; l=1692;
+ i=jiebing.chen@amlogic.com; s=20250110; h=from:subject:message-id;
+ bh=BW/1bhJRBKJ+S+HnCcBUVMZVn/6fLAm2uHf+E+YrLB4=;
+ b=wHpeayly3isKwm8AFGXiN19MePyh6s1aWZ89m4c07iGMvAuHGqXMwiN54v5XznBSv6L4Evv++
+ TknjRukyBLsBAxg8fCicIr0osYJUer1Zp5llI0drHEfEpRe+jo3SLnf
+X-Developer-Key: i=jiebing.chen@amlogic.com; a=ed25519;
+ pk=6rFvvF45A84pLNRy03hfUHeROxHCnZ+1KAGw/DoqKic=
+X-Endpoint-Received: by B4 Relay for jiebing.chen@amlogic.com/20250110 with
+ auth_id=316
+X-Original-From: Jiebing Chen <jiebing.chen@amlogic.com>
+Reply-To: jiebing.chen@amlogic.com
+Content-Transfer-Encoding: 7bit
 
-Hi Uwe,
-    Thanks for your review.
+From: Jiebing Chen <jiebing.chen@amlogic.com>
 
-On 2026/11/30 21:45, Uwe Kleine-König wrote:
-> Hello,
-> 
-> On Mon, Nov 30, 2026 at 02:42:10PM +0100, Uwe Kleine-König wrote:
->> On Mon, Nov 30, 2026 at 12:06:44PM +0000,sashiko-bot@kernel.org  wrote:
->>>> pwm: meson: add the PWM count driver data
->>>>
->>>> To prepare adding support for XYZ which doesn't have 2 but 1
->>>> PWM outputs, make the various loops iterater using chip->npwm
->>>> instead of the constant MESON_NUM_PWMS.
->>>>
->>>> Reviewed-by: Alexandre Mergnat<amergnat@baylibre.com>
->>>> Signed-off-by: Xianwei Zhao<xianwei.zhao@amlogic.com>
->>> [Severity: Low]
->>> The commit message still contains the literal placeholder "XYZ" instead of
->>> naming the target Amlogic SoCs (S6, S7 and S7D) and has a typo in
->>> "iterater".  It also omits that this patch adds npwm to struct
->>> meson_pwm_data, sets .npwm = 2 for existing variants, and passes
->>> pdata->npwm to devm_pwmchip_alloc() in meson_pwm_probe().
->> The typo is mine, please still fix it 🙂
-> I forgot to point out: Please don't describe every implementation detail
-> of the patch in the commit log. So mentioning that npwm is a per
-> compatible setting now is fine, but passing pdata->npwm to
-> devm_pwmchip_alloc() is too detailed.
-> 
+The audio power domain has been found on S4 device.
+It must be enabled prior to audio operations.
 
-Will do.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Jiebing Chen <jiebing.chen@amlogic.com>
+---
+ .../bindings/clock/amlogic,axg-audio-clkc.yaml          | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-> Best regards
-> Uwe
+diff --git a/Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml b/Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml
+index fd7982dd4cea..75ddaf8d8091 100644
+--- a/Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml
++++ b/Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml
+@@ -20,6 +20,7 @@ properties:
+     enum:
+       - amlogic,axg-audio-clkc
+       - amlogic,g12a-audio-clkc
++      - amlogic,s4-audio-clkc
+       - amlogic,sm1-audio-clkc
+ 
+   '#clock-cells':
+@@ -100,6 +101,9 @@ properties:
+   resets:
+     description: internal reset line
+ 
++  power-domains:
++    maxItems: 1
++
+ required:
+   - compatible
+   - '#clock-cells'
+@@ -115,6 +119,7 @@ allOf:
+           contains:
+             enum:
+               - amlogic,g12a-audio-clkc
++              - amlogic,s4-audio-clkc
+               - amlogic,sm1-audio-clkc
+     then:
+       required:
+@@ -122,6 +127,18 @@ allOf:
+     else:
+       properties:
+         '#reset-cells': false
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - amlogic,s4-audio-clkc
++    then:
++      required:
++        - power-domains
++    else:
++      properties:
++        power-domains: false
+ 
+ additionalProperties: false
+ 
+
+-- 
+2.52.0
+
+
