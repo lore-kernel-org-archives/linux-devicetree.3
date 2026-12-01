@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155390;
-	b=YymiE0VnDdiB5j9vU9u8nQrdGsXBemgEeBtPReMVXDV8T7xyx0YVEKegwRJR0ZVnYvQC
-	 4ku8MUDQe9+M1GDV1ZXXV6abTZAYSCLox/rR+liL2lJgtGuMdn9HJcSpbTnyph2KL4aOx
-	 znCCtzgDaNpiZLAQjpSF/u3dPUdPNZ1CAbMzMQMUjXDfThxMmCSm8bwczOl+SOEMJ9g5x
-	 Iy1fp25EmV0dk1xABoJ+MKVoosiEXoCQDiA67rSkb8oKL7giKg21doIDZfDrFjC93m739
-	 REpJLVBS1UNO5R5MV3h78WyXo7ONhrXaLWzl4HWxaUbGvA1DnTeMBBjFYD/NSMtzKHw==
+	t=1796155456;
+	b=yWOYCUSWnUj9UtBXBG3tpznVdfGxB5sVd+Nb0Xs8WI8kOkUoR52ys1LfrylGXVTF4hP8
+	 Zw4AquQM43c7mHwZyrud5XXmjZrRd579KZB96ny/4CttRindVIjS7BauTJf52d65zrkFv
+	 4C2f/dA7wP7QJk/sE17UIjvglqsOYjqN8t7OU7LaJh0plv3+W1iidTZD3PCzOLQ4vv9/0
+	 tSRFlwMQK+fgyEvD56MJw81XXGplqNW+vhtacV3v4dMueTH4JmqOoQcWiGAj2zi068UHm
+	 eanuopShvZMeqplkhsg7FwSTyBd2ahXKG95ZoFuXXPG2uPullBcswocs4/sF0wYOraQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155456;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NUy2uclW8+Pm5TEMiZZxDzYaMTJFLxc1n7av8K9I8jA=;
-	b=i4F8EewRtU+rofH/lHyeEPMOs4HJBTLz9amnKvh6pZ/tI/i1llE6p4a4Q44QzhT3ICyx
-	 rPdE4d73dcwJ1H9GGtuvIluUme3ezkVCQsw24OOGpKib3q4onqjvQED87U0F6OjQrkbwR
-	 e7JaHriHD8oOr5ALrWhNNLBEDhtOuRvwwc7dD2MJhufn9wvn0saH/H6U7rIAgcZFv6+Wz
-	 DeIEkyqQonhAM3s110RtKvIW9T7jjLLGR3z5TFieruze+BX0LgUorHcn7sPB8y5qottsJ
-	 QVIdK+kQRMPQtiqK7Bxa7di83JKJhESWNr/vQ0DIp6pt4vEEas0XAwrT7VpKkm/iVyA==
+	bh=KAnI7Nf+JxA+r73WHZkJxD893ZzWyKjpBfFOh3Osan0=;
+	b=sbHKZnSBpcDLTHwknyja1dN+gGRzd2y1UbtvMPXk8YwjprQl42mD21QqyCzaej9zAK87
+	 VJEvP7o6nzlSLuKxcWxTrBks8vdFm9NmnRfkK86SGVhvKaCv+cRcfdunm5AfxxIomZp6Y
+	 bgG+4OJ02DYwEImWtMv2NgVwTLEbRDRmhw6p+vBq6V6yovhhq0OfRxgSmDAsGt6gJPGlC
+	 NQ0s8lfFByf+MBweCFCXrFiOHHMDulOTmwyoHjep8EANhm67h5mU4dvSkVgNV/FsIKQ3I
+	 zlYTAZtvbNs8Iv3WEEKLvzsIA9KhxRZENqJENgOJvagIJ/ErFnVYyqTXBmQ86lvoOuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzisRhs6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAgVBbBc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25336606A31A;
-	Tue,  1 Dec 2026 20:03:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4493606A31A;
+	Tue,  1 Dec 2026 20:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzisRhs6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AB731F00893;
-	Tue,  1 Dec 2026 20:03:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAgVBbBc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4A41F00897;
+	Tue,  1 Dec 2026 20:04:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796155389;
-	bh=NUy2uclW8+Pm5TEMiZZxDzYaMTJFLxc1n7av8K9I8jA=;
+	s=k20260515; t=1796155455;
+	bh=KAnI7Nf+JxA+r73WHZkJxD893ZzWyKjpBfFOh3Osan0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mzisRhs6V5amN5s5kL05tPoR4TW5RzOovH/OwTbAJ+2NV7Kpz0Gy51aDXbN99Dgdt
-	 DT/yqoMoCX50gImuC/HvTSNlWM8l7V0ze3pL/+W/v1au5egzHMqHWcTcDb8vH1ZolO
-	 G1jTfcDWLunjAmYWRqngP0lnVFUytofXBhZOl5R+t1NQQpjurF/3OGk12Jcarpp5XX
-	 2BauLQ/AAzdLPO9ZPFZMBoKpNL7EIgB/BJNGFJmBcxChE4eKjdtI6v92BT8rdJmqcH
-	 wwHUrwSv4t7QKOL/BWek/ug7S2JjwaDJdfCFRXarjlWQesNZm1QlPFuQk83Sjv57YP
-	 ksOdmoAEoG2WQ==
-Date: Tue, 1 Dec 2026 14:03:07 -0600
+	b=dAgVBbBcbbC0KA2nQFq1KyvTriiQ7lD9vJ4T1Rp4rMdRp4tOPIjsK3/7AmVBhSUJp
+	 Xmv+3lSvRp77jZvFUDst/wgu+/XRXRfyJB5Cfzbva2tMVurPFKjqMfzS0SBPlz1y0z
+	 YlGbIAMJX20s3XnTolz88APzgg3DnIos8C1FjGHC4w/iD85NAn2LVu//xt5ZU5LqhX
+	 livGEXnXdK2XEdFRvNsRiK0ye9S7FkPWBD/73nYpomiXYKAvusq3dBE9Bs5Imyn6LI
+	 /T1dRkWKDxWp5cVpCeW7ECw4XcZD5c6gDx12C9kgl0kto0VIn64CT0FwjPV/nHSLSn
+	 kTjrncOl9dCPA==
+Date: Tue, 1 Dec 2026 14:04:12 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Prateek Agarwal <praagarwal@nvidia.com>
-Cc: Jon Hunter <jonathanh@nvidia.com>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org,
-	Prathamesh Shete <pshete@nvidia.com>,
+To: Ioana Ciornei <ioana.ciornei@nxp.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>, linux-doc@vger.kernel.org,
+	Shuah Khan <skhan@linuxfoundation.org>, devicetree@vger.kernel.org,
 	Thierry Reding <thierry.reding@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-gpio@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH v3 2/3] dt-bindings: pinctrl: Document Tegra268 pin
- controllers
-Message-ID: <179615538617.3042691.16527455843099578206.robh@kernel.org>
-References: <20261119065249.2425224-1-praagarwal@nvidia.com>
- <20261119065249.2425224-3-praagarwal@nvidia.com>
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Vinod Koul <vkoul@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+	Alex Shi <alexs@kernel.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	linux-phy@lists.infradead.org,
+	Manivannan Sadhasivam <mani@kernel.org>
+Subject: Re: [PATCH] dt-bindings: phy: Delete old 'phy-bindings.txt' bindings
+ file
+Message-ID: <179615545211.3044529.852801467793834835.robh@kernel.org>
+References: <20261119092429.2414671-1-ioana.ciornei@nxp.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,28 +69,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261119065249.2425224-3-praagarwal@nvidia.com>
+In-Reply-To: <20261119092429.2414671-1-ioana.ciornei@nxp.com>
 
 
-On Thu, 19 Nov 2026 06:52:48 +0000, Prateek Agarwal wrote:
-> From: Prathamesh Shete <pshete@nvidia.com>
+On Thu, 19 Nov 2026 11:24:29 +0200, Ioana Ciornei wrote:
+> The generic PHY provider and consumer properties ('#phy-cells',
+> 'phy-supply', 'phys' and 'phy-names') are already described by the
+> phy-provider.yaml and phy-consumer.yaml schemas in the dt-schema
+> repository, which are applied to all nodes. The old free-form
+> Documentation/devicetree/bindings/phy/phy-bindings.txt file therefore
+> only duplicates them.
 > 
-> Tegra268 contains three pin controllers. Document their compatible strings
-> and describe the list of pins and functions that they provide.
+> Delete the file and remove or update the dangling references to it in
+> the remaining binding documents and in the PHY driver-api documentation.
 > 
-> Signed-off-by: Prathamesh Shete <pshete@nvidia.com>
-> Signed-off-by: Prateek Agarwal <praagarwal@nvidia.com>
+> Signed-off-by: Ioana Ciornei <ioana.ciornei@nxp.com>
 > ---
->  .../pinctrl/nvidia,tegra268-pinmux-aon.yaml   |  78 ++++++++++
->  .../nvidia,tegra268-pinmux-common.yaml        |  64 +++++++++
->  .../pinctrl/nvidia,tegra268-pinmux-main.yaml  | 136 ++++++++++++++++++
->  .../pinctrl/nvidia,tegra268-pinmux-uphy.yaml  |  75 ++++++++++
->  4 files changed, 353 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/pinctrl/nvidia,tegra268-pinmux-aon.yaml
->  create mode 100644 Documentation/devicetree/bindings/pinctrl/nvidia,tegra268-pinmux-common.yaml
->  create mode 100644 Documentation/devicetree/bindings/pinctrl/nvidia,tegra268-pinmux-main.yaml
->  create mode 100644 Documentation/devicetree/bindings/pinctrl/nvidia,tegra268-pinmux-uphy.yaml
+>  .../phy/nvidia,tegra124-xusb-padctl.yaml      |  2 +-
+>  .../phy/nvidia,tegra186-xusb-padctl.yaml      |  2 +-
+>  .../phy/nvidia,tegra194-xusb-padctl.yaml      |  2 +-
+>  .../phy/nvidia,tegra210-xusb-padctl.yaml      |  2 +-
+>  .../devicetree/bindings/phy/phy-bindings.txt  | 72 -------------------
+>  .../devicetree/bindings/phy/phy-miphy28lp.txt |  2 +-
+>  .../bindings/phy/renesas,usb3-phy.yaml        |  1 -
+>  .../bindings/phy/rockchip,inno-usb2phy.yaml   |  2 -
+>  .../pinctrl/nvidia,tegra124-xusb-padctl.txt   |  3 +-
+>  .../bindings/usb/nvidia,tegra-xudc.yaml       |  1 -
+>  .../bindings/usb/ti,keystone-dwc3.yaml        |  1 -
+>  Documentation/driver-api/phy/phy.rst          |  4 +-
+>  .../translations/zh_CN/driver-api/phy/phy.rst |  4 +-
+>  13 files changed, 12 insertions(+), 86 deletions(-)
+>  delete mode 100644 Documentation/devicetree/bindings/phy/phy-bindings.txt
 > 
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
