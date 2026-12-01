@@ -1,88 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149370;
-	b=CBMzBUO2yZJIJRxbsIJchHNPVJMV4VG6p6VedlUNmFCQglnzLeIH4SFOelD79U0V85sg
-	 Okd3WO2QO7fAEmkWc/xWXnfaQ1l0Hs0x62DV3blsF90Uwj9oFzbZkzPHpLiKDEvB3fQap
-	 lUvb7UH9Pehev1cP2qH5kivyVbqm4wtVeiXrDooQt8Y3ReaeJYkFrwUHz8yWouSKr0Vz2
-	 QSjjPyjOS3pIwTZF+bCuaSmiRNsaOPoqcbeycp1mn4blKPZgf4WhE91U86YeUXM8mfCpT
-	 X8wcd0oi2yoVKkZejWoDjFQZTRDjlaqtOuX88Qd9aRF9W3NhvtNq8DT6V6H0H2JAUuQ==
+	t=1796149373;
+	b=UWcdxEake2gvsgtvzNlUwgYKXXWfiKQFI9p/zcgdgfzfdIhidr+SBAVgKERU9x3J52k0
+	 hZZQVtxHqF8++kf74ouQdswbMnqe/SO7MEM0VX1eXP6ytoZYZLXCpEVvUtC62YqXFNhXL
+	 0BtpQzwABopTjSFr/O4SWYrr+wXzPniXEJAUbOhyfLjp85MUHcGuQRoNjwmDjx45i7eDV
+	 /9Y0aSjoR/ckzbHbuwdGeu22L5QyrE8Gd05Cs6NC5ngCcLepmT9PM63AHTyxCyiQYqnlm
+	 g8jMXqFePtKeUTxOwj+qvZ4uAeUYnJcebV5X3QJW+hGqkQEfrR508edVThgKRmtk4xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149370;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+Ar8Y2hhH7n6TRogEZFqw0Whr4Y0maRHj6WteCnd0tk=;
-	b=LQhf4n0DRou320OELo7VT9m6tOcWw2gRoMJvASTN22Zw9t9gHkCbykWGVdDkbBKruYxE
-	 FMCsZskKWElrnu2VhTX2LMEPIhbSdGSNSAPcAyWq5LuUG6PF2fK1WrsMENuN0l7jaH/P2
-	 Pb6B26lFBqy6gcDI/BUpj1uukLRvxSQBR39GLQM1+5CDHRkmi3eJ9rcLUmlsxODbO/uP3
-	 73sMzMe0bc2MfBnimVS9PjR3dmU6CYuWCNvZNdK1M6Bi2uhEiaCFT9s1kJhffGwSQPW8Q
-	 eqGwYFn75IPEmGVZCZ+bT7WTZPZq8oP2sJbYbAoKeoZWNeiKrmyUVAC67PNvT5ag4Ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149373;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=AuFb5YgIMnmdsGdZCCZbU+HttLrlR+ucpI00gyOmpsM=;
+	b=kzZzER+S4Gs3lMlFcWZdYlFVCuT7/UYiJtZaK1f9SDVVqZxdYyfZYEBvWP+OIFLpzu8Z
+	 V/fhBEEvKc6R1n19lJtYJnjh5hYEJwzRe/KOU72p7qynmOlg01WnkC35GZGfPfLloKXmC
+	 mDCyS3uc1oj8GGVtG8JQrSzgGa0ZY/TA/FwztWYSB/Rv6hU2lG/T127jYeAAa39D+BZ8v
+	 iBQ71sdWXJEuu8Z5w5ZyLlSAH4bt8mcS350FIQ/B+GxZMoJTa6vASvXoDwpOLZ39+qSkF
+	 FmZv2ruCtOGthCK2N0fgEgVrLuKVTPuSJjvYrKtU+PCTkv+FIW2cwyYjTYjslshYYcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=w1IZGSlH;
-	arc=none smtp.remote-ip=209.85.160.53
-Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=MwOHbX83;
+	arc=none smtp.remote-ip=209.85.215.227
+Received: from mail-pg1-f227.google.com (mail-pg1-f227.google.com [209.85.215.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E333606A31A
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 18:22:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E333606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C562606A325
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 18:22:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C562606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=w1IZGSlH
-Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-46556b9e02cso8943482fac.1
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 10:22:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796149368; x=1796754168; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+Ar8Y2hhH7n6TRogEZFqw0Whr4Y0maRHj6WteCnd0tk=;
-        b=w1IZGSlHgJP1OPGX595HpJ2e+Atsz0IAS70hXHXqlwfAKkG4adC6FP6mXh2SPp5Ju7
-         fYso8qhrSZeRxyfbfKC5jShFaZl1ymVhWVQ3VNkjblAYCedi0gDdDezBREI42lfwOJ7n
-         4HV+mtefa1oZ1BjFRSUKFE+Kr5Id7GuUb97Bao1Qnj+f8UN6BFhPSEMbH7Enpjp9+Mlr
-         qkMBlMYdIFgw//74+q6QH6koj2F8Pdj0G3BiwBt6e8GtR9gWoWBF14G1Pkn+8TzvKd53
-         bZpKVKeiV1fI+TWILjNMgRuQyNeOtDoHsspVxI8JM7w9THjEP8Fu8MhsvDywPA3AiR2u
-         TM2w==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=MwOHbX83
+Received: by mail-pg1-f227.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so7728388a12.0
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 10:22:53 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796149368; x=1796754168;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+Ar8Y2hhH7n6TRogEZFqw0Whr4Y0maRHj6WteCnd0tk=;
-        b=xyJN32ejLHj8o095NZa5fzjcedhe5KJpG65Igu5hNTnsFvqKrfN4FOX/x2lbxp8fPg
-         xfZ0O9Fc1dhD2Wo2hirwdM0qFiFv7/gmvXdPXdjlgCYdDeovuUhy7XlkTXdH883c+GLr
-         Zntqe0dXTDtk0cKGSFExp+7uJWnZl94px2pvMrbZVExcZgXxO+dz9QCOfzWcpWu7kASN
-         NKrOvzgkhV+eqdaSWk65LarNaY9EJEYIPX0OKdLTeSVthJFXDOQrH6rq3t9bO8iMzFk5
-         PFvvGB4BmmmzYW76hVl/trWIDbc1R0TdyiRaxKZQkHFfyhJir3DaHYFMNiBQ9RkXT5sS
-         X/Dg==
-X-Forwarded-Encrypted: i=1; AL+hErHrp4e7k0oT0QXWC24BBMCC47yKDEuvBJkl2iz0t/sYaAUj8P8/MdKpxiXAqn7X2rcjFI76qas/ZQMc@vger.kernel.org
-X-Gm-Message-State: APuU4Z8masSLRfcE+7ZHNjP9sTDVk3dIRHmzFoLxxMiw+3xv5X8W5qRw
-	cQMpTfHKQAWAf5vEqVfWWgJPbrvShI91ur1ysR2BfQnuKVE6q1Y+RcNbOTduwjS2Q7Q=
-X-Gm-Gg: AZFdTZfYqgHrdLSlBYyyC1HXVFKPxsxY2ckCyfKtwMR4iZXHZRiIuQ7oegUg8PKm8CD
-	jOr8r2MvTm2yZFPByOsjc2A1iHbBgxQfJbambUhdQTCFwFY7cnv3t+oM8YDnYIRSy/5ARD+/mPV
-	MLf197nOsghuhMTPgQT8msfGsPsTtHFcx+EEDXuSA1o03a18oG7Y2JHnQoYWQDw2MVdL0+BbQgF
-	rkf0f5aWhW91DNyVQ6SkS/2tizLn9TWyhKnTO2GfNx8SHDd8zfW7zV5x4xXyl45N6rrR8yyS/SR
-	re6jH68ogP891o7vsEcXNrMu8/yJ8iVlseppc9jlmqXTrt3f6DM8tqYVrpe0LpgyWO6L3Nda6Xs
-	fd1NAFHxAUG1Vr7eUaNQZFHjHpl/pRzzdtwacsdMW12tdnzNO3ngsXli9vk51qbvPdqm7BEcuPl
-	bMy0WGjI91/FO98D93Jy3AG1bSs9nTusDmeMYFUGY4oPzkqn0wDP/pfJODTmjCha3uViddvR8b6
-	BAjTMLkSbVa1L0wC+ZFxvNJPdHuD04Sws7ZfwWdFssdVQNk6OK49o5WlrNH93HjAXv8cIMYZnQq
-	sWckHEvZbzjaSlJBxH8Htr6YyFdnsKo=
-X-Received: by 2002:a05:6808:250f:b0:564:57c3:2b28 with SMTP id 5614622812f47-57a095fcf70mr28618633b6e.8.1796149368549;
+        d=1e100.net; s=20260707; t=1796149372; x=1796754172;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=AuFb5YgIMnmdsGdZCCZbU+HttLrlR+ucpI00gyOmpsM=;
+        b=Xf3je2rzv1Gsjr9yAEYi4nAOKxssbnusI2xO/uEY+Ih3mK62t9nTdBqjr3YG84obxe
+         hyPJq579yjv9Jqp/8APc/F4iRqjqSQcm0fHjMWQ60wceVRnDYP3bp4+bWFwWl1qQ4tFh
+         lPvmt7+V0A1cSexFPHpSYoix4yxc5AhDtniybd/8/LEEdKo22yyFiu9ikR6wGv1xRpOL
+         b0JQM3sVGkSC4UGrcMynz3lAwojbq7q5xuOaN3XmMQ99Hvj298vQLivAMwkpX96U3Gz3
+         zTdDERjY0848L6agUorXCyt/FbkITjSH07hQH/R7EltDlQoYoNQzBIzAecFvKOKFF65E
+         9jlw==
+X-Forwarded-Encrypted: i=1; AL+hErH4wtNCoHO9bZXyxthMBDYO+HeBSCQQ+a+W4kWkk7fzYbfx7ucZRPuzAvIGYHF8Trcso3xH92t9guUi@vger.kernel.org
+X-Gm-Message-State: APuU4Z9lgvkZmSM+hUV7vQOQd/cTe35o+OprtY6HFbLzC9fFhxhWAZa3
+	DmEd4Lry4DQBUJspU3pIKKQWyv+m+3Itf3FDMDXA0tYM6Rc8RMB1BR+67dY+UY3e5kJvM0DjVgn
+	Tiv8T+qmSTVl41qkGpxe8OwWJ0/E7SdXDTaP2jYqtr9D/nBX8IGfyAk2QQm8xH2QqRletcbtaAo
+	bU9LvkoCi/n/YIo/Ecf0Nh4w/cCfaNW+H3ryqjAM3QKkH32YtDcxLJ/AywgbwuHxHm7mwWN4+w7
+	sqSZfzFzFdmntFA4CMQBQ==
+X-Gm-Gg: AZFdTZdSYVDtpnAcvkp7stYdV3MmrgoSOW3VxNr97V+Iq/OfA/3Oww6EbQmCssQuPOa
+	GT3JSFxJuadi4ex5WVDTapCvKO54KXuRntFcMsITTCCe6YzJLDzzWTIozuxR+oCzgQrLjn/3HdU
+	aC0VZY4FOAuTgEzCRM+TGLlwb7SxucIxUfMgO4S/UkKcob742uThFwZJCX+b5Ca6gFLuYQD5m5N
+	9tJL2wPOTO9uLZZrBV31NE6fe7W3N92VgnDWC1v1u4RycdOtwtjKMsKZV3peUZI3RoZGwHOpB+h
+	eDt7Kb1LXSn5KPp4wX07a+0jqo2QTgB1FaRRlNjSP8uwVCyYPaQJ0SZgKEh+1sztBhmHsgDVGLY
+	00TjD3PIgvavuBNQkVxXlczZlBg+SkoyPjcW+rckb3BXSM6Ejeig7tWqUOfvfF26gTuNaiBxR9Q
+	us2HbIziHC+gJMk1ENK7yhxiIICATbiNA9S29VO4XhgRI=
+X-Received: by 2002:a17:90b:2c86:b0:3ac:b44c:2d84 with SMTP id 98e67ed59e1d1-3b41c8d5579mr38776753a91.13.1796149372126;
+        Tue, 01 Dec 2026 10:22:52 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41ff67243sm12049959a91.3.2026.12.01.10.22.51
+        for <devicetree@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 01 Dec 2026 10:22:52 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce0f6cf2a01so826639a12.1
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 10:22:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796149370; x=1796754170; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AuFb5YgIMnmdsGdZCCZbU+HttLrlR+ucpI00gyOmpsM=;
+        b=MwOHbX83aMBGIvvGPePqUnKHV1jPmyfu3DihG26J7llOnaiOzVjGN4pSN0G72UfLIh
+         ZL+oM5I3Ww3kpF1iRwCuDLzs6zzwHQI+d6Td5UBOXsUlklXjjYL4HqcQp8jUrHm0T3Uh
+         UwWC9KuSCio9A+aQmU1pdF1KeJOqMLkBuC8XQ=
+X-Forwarded-Encrypted: i=1; AL+hErH9DKJ0LQ5ABuUoJ0LCAYsSODg8JQTwD+ae4svMmaIZrRhjOjWtlQaHGBHEW0KYej0b4XjoJnwwpdic@vger.kernel.org
+X-Received: by 2002:a05:6a21:7e0d:b0:3fb:2d3e:e61a with SMTP id adf61e73a8af0-4014b5642d5mr32442747637.30.1796149369966;
+        Tue, 01 Dec 2026 10:22:49 -0800 (PST)
+X-Received: by 2002:a05:6a21:7e0d:b0:3fb:2d3e:e61a with SMTP id adf61e73a8af0-4014b5642d5mr32442725637.30.1796149369482;
+        Tue, 01 Dec 2026 10:22:49 -0800 (PST)
+Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87392d408sm20225242b3a.44.2026.12.01.10.22.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Tue, 01 Dec 2026 10:22:48 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a35655a5bsm28434673b6e.13.2026.12.01.10.22.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 10:22:48 -0800 (PST)
-Message-ID: <872327a9-1c37-4af0-aab7-2e6707c5766f@riscstar.com>
-Date: Tue, 1 Dec 2026 12:22:47 -0600
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+To: netdev@vger.kernel.org
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
+	andrew+netdev@lunn.ch,
+	andrew@lunn.ch,
+	bcm-kernel-feedback-list@broadcom.com,
+	bridge@lists.linux.dev,
+	conor+dt@kernel.org,
+	corbet@lwn.net,
+	coreteam@netfilter.org,
+	davem@davemloft.net,
+	devicetree@vger.kernel.org,
+	edumazet@kernel.org,
+	fw@strlen.de,
+	horms@kernel.org,
+	idosch@nvidia.com,
+	jonas.gorski@gmail.com,
+	krzk+dt@kernel.org,
+	kuba@kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	netfilter-devel@vger.kernel.org,
+	olteanv@gmail.com,
+	pabeni@redhat.com,
+	pablo@netfilter.org,
+	phil@nwl.cc,
+	rafal@milecki.pl,
+	razor@blackwall.org,
+	rdunlap@infradead.org,
+	robh@kernel.org,
+	skhan@linuxfoundation.org,
+	willemb@google.com
+Subject: [PATCH net-next v2 0/6] Add Northstar FA TCP/UDP NAT offload with a bridged LAN
+Date: Tue,  1 Dec 2026 10:22:21 -0800
+Message-ID: <20261201182227.3990791-1-florian.fainelli@broadcom.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,295 +136,171 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/4] clk: toshiba: introduce a TC9564 clock driver
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-References: <20261201160810.2422466-1-elder@riscstar.com>
- <20261201160810.2422466-3-elder@riscstar.com>
- <sashiko-outbox-243673@kernel.org>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <sashiko-outbox-243673@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On 12/1/26 10:21 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [Medium] clk: tc9564: conflicting OF clock providers registered on
->    same DT node
-> - [Medium] clk: tc9564: premature kfree() of reset_aux outside
->    reset_dev_release()
-> - [Medium] clk: tc9564: missing select AUXILIARY_BUS in Kconfig for
->    COMMON_CLK_TC9564
-> - [Low] clk: tc9564: hardcoded adev->id in devm_reset_setup() breaks
->    multi-instance
-> - [Low] clk: tc9564: unused lock field, write-only gate_data, and reset
->    header
-> --
+Add nftables flowtable offload for the original flow accelerator in
+BCM4708/BCM5301X. The six patches provide bindings, B53/DSA metadata and
+exception paths, cached-path validation and invalidation, the bgmac
+backend, KUnit tests and a hardware qualification guide.
 
-Summary of what's explained further below is that all of
-these are legitimate issues that I will address in the
-next version of the series.  The first one will take a
-little more work to resolve.
+Support the usual router layout: a standalone WAN and an untagged LAN
+bridge containing four wired LAN ports and software members such as a
+PCIe WLAN interface. Wired IPv4 TCP/UDP SNAT or DNAT can use FA. Software
+members retain software forwarding. Two standalone DSA router ports also
+remain supported. Use distinct LAN/WAN router MACs, MTU 1500 and one
+hardware flowtable in the initial network namespace. Include only the
+physical wired DSA ports in the hardware flowtable.
 
-					-Alex
+Data travels through GMAC2 and switch port 8 (IMP0). B53 CFP redirects
+TCP control, low-TTL, oversized and ingress-policy exceptions through
+GMAC0 and switch port 5 (IMP1), outside inline FA. Both protocols require
+this auxiliary connection. Router-domain and source-MAC guards preserve
+ordinary LAN switching and force continued tuples from another physical
+ingress through Linux learning. Table or classifier exhaustion retains
+software forwarding. Existing board device trees must explicitly opt in.
 
-> commit 36b5909afe8d085c12caff8d18e2b1828c4c5a70
-> Author: Alex Elder <elder@kernel.org>
-> 
-> clk: toshiba: introduce a TC9564 clock driver
-> 
-> This commit adds a platform driver for the Toshiba TC9564 SoC clock
-> controller and registers an auxiliary device for the SoC reset controller.
-> 
->> diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
->> index 6bfa2c8fffe1b..a3d89c55f17a5 100644
->> --- a/drivers/clk/Kconfig
->> +++ b/drivers/clk/Kconfig
->> @@ -185,6 +185,14 @@ config COMMON_CLK_CDCE706
->>   	help
->>   	  This driver supports TI CDCE706 programmable 3-PLL clock synthesizer.
->>   
->> +config COMMON_CLK_TC9564
->> +	tristate "Toshiba TC9564 clock support"
->> +	help
->> +	  This enables support for the clock controller embedded in the
->> +	  Toshiba TC9564 SoC.  It is also required to support the embedded
->> +	  reset device, which is represented as an auxiliary device created
->> +	  by the clock controller driver.
-> 
-> [Severity: Medium]
-> Should COMMON_CLK_TC9564 select AUXILIARY_BUS?  devm_reset_setup() calls
-> auxiliary_device_init() and auxiliary_device_add(), which are only built
-> when CONFIG_AUXILIARY_BUS is enabled, so linking fails with undefined
-> references when no other enabled driver selects AUXILIARY_BUS.
+Validate both actual cached routes, neighbours and bridge FDB paths.
+FDB notifications invalidate bridge flowtable generations, including
+software-only and hardware-capacity fallback owners after client moves.
+Retirement is conservative across bridge paths in the same namespace and
+across notified IPv4 route, rule and nexthop changes. Non-bridge caches
+retain their existing automatic route-validation policy. Unnotified
+DSCP-specific route aliases must not be used for accelerated traffic.
 
-This is correct.  COMMON_CLK_TC9564 needs to select AUXILIARY_BUS
-for exactly this reason.
+Changes in v2:
+  - Describe the GMAC3-hosted register window, restrict the GMAC2 consumer
+    schema and correct the auxiliary CPU port name to IMP1.
+  - Support the bridged-LAN router layout. Add shared source-MAC guards,
+    preserve ordinary LAN switching and clear the forwarding mark on
+    auxiliary redirects which may require software bridging.
+  - Validate cached routes and neighbours without allocating entries;
+    return the owner's reverse peer MAC for ingress guards. Resolve
+    untagged bridge paths and permit STP state reads under RCU.
+  - Notify caches around FDB changes and retire stale bridge generations
+    during construction, packet lookup, GC and hardware admission,
+    including software-only flows and hardware-capacity fallback.
+  - Recheck every installed next hop, serialize block bookkeeping,
+    reject non-initial namespaces and retire before ports can receive.
+  - Match TCP control in both directions using exact tuples, including
+    IP options, and close concurrent peer-installation races. Leave
+    unparseable and non-initial fragments on the software path.
+  - Handle guard failures, MAC-change vetoes, auxiliary VLAN membership
+    and notifier teardown. Retire on bridge state and security changes.
+  - Extend the combined KUnit suite to 37 cases and document bridge
+    configuration, software-member tests and FDB movement qualification.
+  - Fold intermediate fixes into their feature commits, wrap commit
+    messages and remove redundant nftables transport matches. Every
+    feature patch passes checkpatch.pl --strict without suppressions.
+  - Repeat qualification and complete a fresh bridged-LAN mixed soak
+    lasting 23 hours 58 minutes, including TCP/UDP capacity fallback.
 
-I ran COMPILE_TEST builds on a bunch of architectures, but never
-saw this problem.  It looks like this already gets enabled on all
-the architectures that allow this to build (arm64, arm, riscv,
-loongarch, arc, mips).
+v1: https://lore.kernel.org/all/20261116222519.1416501-1-florian.fainelli@broadcom.com/
 
-Anyway, I will add this select statement for version 5.
+Dependencies:
+The base-commit trailer identifies the tested net-next snapshot. The five
+prerequisite-patch-id trailers identify independent fixes supplied in a
+separate prerequisite bundle, in this order:
 
->> diff --git a/drivers/clk/clk-tc9564.c b/drivers/clk/clk-tc9564.c
->> new file mode 100644
->> index 0000000000000..ec72a0207fd87
->> --- /dev/null
->> +++ b/drivers/clk/clk-tc9564.c
->> @@ -0,0 +1,401 @@
-> [ ... ]
->> +#include <linux/platform_device.h>
->> +#include <linux/reset-controller.h>
->> +#include <linux/slab.h>
-> [ ... ]
->> +struct tc9564_clock {
->> +	void __iomem *ioaddr;	/* Mapped clock/reset registers */
->> +	spinlock_t lock;	/* Protects reset register updates */
->> +	struct clk_hw *pll_hw;
->> +	struct clk_hw_onecell_data *fixed_data;
->> +	struct clk_hw_onecell_data *gate_data;
->> +};
-> 
-> [Severity: Low]
-> This isn't a bug, but <linux/reset-controller.h> and clock->lock appear to
-> be unused leftovers from splitting out the reset driver, and
-> clock->gate_data is only written in gate_clock_setup() and never read.
+  net: ethernet: bgmac: validate RX length against the DMA packet capacity
+  netfilter: flowtable: do not forward frames not addressed to the host
+  netfilter: flowtable: retain offload ownership until deletion completes
+  net: dsa: tag_brcm: fix link-local detection with a prepended tag
+  net: ethernet: bgmac: update netdev MTU after changing the MAC
 
-Yes the lock and reset-controller include were detritus that
-should have been removed when the reset driver was separated
-into its own file.  I'll fix this.
+Validation on BCM953012ER / BCM53012:
+  - ARM W=1 built-in, module and disabled builds, including module link
+    and modpost; targeted DT schemas, examples and board DTBs.
+  - 37 combined QEMU KUnit cases, including bridge movement, cache
+    generation, source guards and the RCU STP accessor regression.
+  - Classic, software-flowtable and hardware TCP/UDP SNAT/DNAT controls
+    with payload, checksum, TTL and raw hardware-key checks.
+  - Prior boundary, ingress-policy, invalidation and read/insert/delete
+    completion-timeout qualification, with fallback and recovery.
+  - Software-to-wired continued-tuple movement, simultaneous wired HW
+    NAT and software-member NAT/L2 traffic, wrong-ingress trapping,
+    FDB updates and bridge/auxiliary-link control transitions.
+  - The new bridge soak completed 21 mixed-traffic phases and 20 cycles
+    each of UDP overflow, aging, recovery, TCP overflow, FIN drain and
+    TCP recovery. Its 132,404,736 wired echo exchanges and 1,538,648
+    exchanges on each software bridge stream had no loss or payload
+    errors. All 144 periodic independent audits were healthy. There
+    were no campaign restarts, host OOMs or unexpected kernel/FA errors.
 
-It's also true that there's no need to store the gate_data
-pointer.  It gets cleaned up by devm_of_clk_release_provider()
-and we don't need it once the provider is added.  I will drop
-this field from this structure.
+The software bridge member was a veth; no actual WLAN radio was tested.
+Traffic through every physical LAN port, BCM4708/BCM53011 hardware,
+FA2/FA+, PPPoE and maximum throughput remain outside this qualification.
+Earlier multicast-database diagnostics are tracked separately; the NAT
+soak does not establish a fix for them. Register accessibility still
+depends on the bootloader's GMAC3 state, as the binding and guide explain.
 
-> 
-> [ ... ]
-> 
->> +/* Initialize the PLL (parent is the input oscillator); called from probe */
->> +static int pll_setup(struct device *dev)
->> +{
->> +	const char *name __free(kfree) = clock_name_alloc(dev, "pll");
->> +	struct tc9564_clock *clock = dev_get_drvdata(dev);
->> +	struct clk_hw *hw;
->> +	int ret;
->> +
->> +	if (!name)
->> +		return -ENOMEM;
->> +
->> +	hw = devm_clk_hw_register_fixed_factor_index(dev, name, 0, 0, 50, 1);
->> +	if (IS_ERR(hw))
->> +		return dev_err_probe(dev, PTR_ERR(hw),
->> +				     "failed to register pll\n");
->> +
->> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, hw);
->> +	if (ret)
->> +		return dev_err_probe(dev, ret, "failed to add pll provider\n");
->> +
->> +	clock->pll_hw = hw;
->> +
->> +	return 0;
->> +}
->> +
->> +/* Initialize the fixed rate clocks (PLL is parent); called from probe */
->> +static int fixed_clock_setup(struct device *dev)
->> +{
-> [ ... ]
->> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
->> +					  fixed_data);
->> +	if (ret)
->> +		return dev_err_probe(dev, ret,
->> +				     "failed to add fixed clock provider\n");
->> +
->> +	clock->fixed_data = fixed_data;
->> +
->> +	return 0;
->> +}
->> +
->> +/* Initialize the gate clocks; called from probe */
->> +static int gate_clock_setup(struct device *dev)
->> +{
-> [ ... ]
->> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
->> +					  gate_data);
->> +	if (ret)
->> +		return dev_err_probe(dev, ret,
->> +				     "failed to add gate clock provider\n");
->> +
->> +	clock->gate_data = gate_data;
->> +
->> +	return 0;
->> +}
-> 
-> [Severity: Medium]
-> Should only gate_clock_setup() call devm_of_clk_add_hw_provider()?
-> 
-> Calling devm_of_clk_add_hw_provider() in pll_setup(), fixed_clock_setup(),
-> and gate_clock_setup() registers three OF clock providers on the same
-> dev->of_node.  Because the PLL and fixed-factor clocks are wired as
-> internal parents via clk_hw pointers and the DT binding only exports the
-> gate clocks, the extra providers mark the DT node initialized and run
-> of_clk_set_defaults() before the gate clocks exist.  Also, in
-> of_clk_get_hw_from_clkspec(), any out-of-range clock index falls through
-> gate_data and fixed_data to of_clk_hw_simple_get(), returning pll_hw
-> instead of -EINVAL.
+OpenAI Codex assistance covered implementation, tests, documentation,
+changelogs, lab orchestration and submission preparation, using the
+requested design, Broadcom documentation, the ISC downstream driver,
+kernel sources and review feedback.
 
-OK this was something I obviously didn't understand.  I followed
-the suggestion of setting up multiple hardware providers on the
-same device, and now Jerome's "That would means have a 2 cells
-controller" makes a little more sense to me.
+Florian Fainelli (6):
+  dt-bindings: net: describe the Northstar flow accelerator
+  net: dsa: add Broadcom FA metadata and IPv4 exception paths
+  net: flow_offload: allow drivers to validate and invalidate cached
+    paths
+  net: bgmac: add Northstar IPv4 TCP/UDP NAT flowtable offload
+  net: add KUnit coverage for FA and flowtable path validation
+  docs: net: document Northstar FA setup and NAT qualification
 
-I'm going to have to look further into this and reconsider how
-to implement these different types of clocks.
+ .../bindings/net/brcm,bcm4708-fa.yaml         |   52 +
+ .../bindings/net/brcm,bcm5301x-gmac.yaml      |   33 +
+ .../ethernet/broadcom/bcm-ns-fa.rst           |  638 +++++
+ .../device_drivers/ethernet/index.rst         |    1 +
+ MAINTAINERS                                   |    7 +
+ drivers/net/dsa/b53/Kconfig                   |   12 +
+ drivers/net/dsa/b53/b53_common.c              |  520 +++-
+ drivers/net/dsa/b53/b53_fa_test.c             |  124 +
+ drivers/net/dsa/b53/b53_priv.h                |   16 +
+ drivers/net/dsa/b53/b53_regs.h                |   39 +
+ drivers/net/ethernet/broadcom/.kunitconfig    |   24 +
+ drivers/net/ethernet/broadcom/Kconfig         |   39 +
+ drivers/net/ethernet/broadcom/Makefile        |    1 +
+ .../net/ethernet/broadcom/bcm-ns-fa-test.c    |  795 ++++++
+ drivers/net/ethernet/broadcom/bcm-ns-fa.c     | 2218 +++++++++++++++++
+ drivers/net/ethernet/broadcom/bcm-ns-fa.h     |   30 +
+ drivers/net/ethernet/broadcom/bgmac-bcma.c    |    5 +
+ drivers/net/ethernet/broadcom/bgmac.c         |   30 +
+ drivers/net/ethernet/broadcom/bgmac.h         |    2 +
+ include/linux/dsa/brcm.h                      |   34 +
+ include/net/dsa.h                             |    2 +
+ include/net/flow_offload.h                    |   14 +
+ include/net/netevent.h                        |    1 +
+ include/net/netfilter/nf_flow_table.h         |   13 +-
+ include/net/netns/flow_table.h                |    3 +
+ net/bridge/br_fdb.c                           |   26 +-
+ net/bridge/br_stp.c                           |    7 +-
+ net/dsa/Kconfig                               |   23 +
+ net/dsa/tag_brcm.c                            |  166 +-
+ net/dsa/tag_brcm_test.c                       |  200 ++
+ net/netfilter/Kconfig                         |   15 +-
+ net/netfilter/nf_flow_table_core.c            |   57 +-
+ net/netfilter/nf_flow_table_core_test.c       |  203 ++
+ net/netfilter/nf_flow_table_offload.c         |  143 ++
+ net/netfilter/nf_flow_table_offload_test.c    |  242 ++
+ net/netfilter/nf_flow_table_path.c            |    8 +
+ net/netfilter/nft_flow_offload.c              |    6 +-
+ 37 files changed, 5712 insertions(+), 37 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
+ create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
+ create mode 100644 Documentation/networking/device_drivers/ethernet/broadcom/bcm-ns-fa.rst
+ create mode 100644 drivers/net/dsa/b53/b53_fa_test.c
+ create mode 100644 drivers/net/ethernet/broadcom/.kunitconfig
+ create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa-test.c
+ create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.c
+ create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.h
+ create mode 100644 net/dsa/tag_brcm_test.c
+ create mode 100644 net/netfilter/nf_flow_table_offload_test.c
 
->> +
->> +
->> +static void reset_dev_release(struct device *dev)
->> +{
->> +	of_node_put(dev->of_node);
->> +}
->> +
->> +static struct reset_aux *adev_to_reset_aux(struct auxiliary_device *adev)
->> +{
->> +	return container_of(adev, struct reset_aux, adev);
->> +}
->> +
->> +static void reset_adev_remove(void *data)
->> +{
->> +	struct auxiliary_device *adev = data;
->> +
->> +	auxiliary_device_delete(adev);
->> +	auxiliary_device_uninit(adev);
->> +	kfree(adev_to_reset_aux(adev));
->> +}
->> +
->> +/* Create the TC9564 reset auxiliary device */
->> +static int devm_reset_setup(struct device *dev)
->> +{
->> +	struct tc9564_clock *clock = dev_get_drvdata(dev);
->> +	struct tc9564_aux_data *aux_data;
->> +	struct auxiliary_device *adev;
->> +	struct reset_aux *reset_aux;
->> +	int ret;
->> +
->> +	reset_aux = kzalloc_obj(*reset_aux);
->> +	if (!reset_aux)
->> +		return -ENOMEM;
->> +	adev = &reset_aux->adev;
->> +
->> +	aux_data = &reset_aux->aux_data;
->> +	aux_data->reg = clock->ioaddr;
->> +
->> +	adev->id = 0;
->> +	adev->name = TC9564_RESET_DEV_NAME;
-> 
-> [Severity: Low]
-> Will hardcoding adev->id = 0 fail when a system has more than one TC9564
-> instance?  A second instance registers the same
-> "clk_tc9564.tc9564-reset.0" name on the auxiliary bus and fails in
-> auxiliary_device_add() with -EEXIST.
 
-I mistakenly thought that this would be unique, because
-each TC9564 instance would have a distinct clock device.
-
-I'll add an IDA to assign a unique ID value for each
-created reset device.
-
-> 
->> +	adev->dev.parent = dev;
->> +	adev->dev.platform_data = aux_data;
->> +	adev->dev.release = reset_dev_release;
->> +	device_set_of_node_from_dev(&adev->dev, dev);
->> +
->> +	ret = auxiliary_device_init(adev);
->> +	if (ret) {
->> +		of_node_put(adev->dev.of_node);
->> +		kfree(reset_aux);
->> +		return ret;
->> +	}
->> +
->> +	ret = auxiliary_device_add(adev);
->> +	if (ret) {
->> +		auxiliary_device_uninit(adev);
->> +		kfree(reset_aux);
->> +
->> +		return ret;
->> +	}
-> 
-> [Severity: Medium]
-> Can freeing reset_aux right after auxiliary_device_uninit(adev) in
-> devm_reset_setup() and reset_adev_remove() cause a use-after-free on
-> adev->dev?
-> 
-> Once auxiliary_device_init() succeeds, adev->dev is a reference-counted
-> device whose memory must be freed in its release callback.  If another
-> reference to adev->dev is still held when auxiliary_device_uninit() calls
-> put_device() (or when CONFIG_DEBUG_KOBJECT_RELEASE delays release),
-> kfree() frees reset_aux before reset_dev_release() runs.  Moving
-> kfree(adev_to_reset_aux(to_auxiliary_dev(dev))) into reset_dev_release()
-> and dropping the kfree() calls after auxiliary_device_uninit() avoids this.
-The adev pointer refers to a part of the reset_aux structure
-(which also contains data not touched after the auxiliary driver
-probes).  The lifetime of the reset_aux structure is therefore
-the same as the lifetime of the auxiliary device.
-
-The auxiliary device structure won't be touched again once
-its release callback has been called, so the device lifetime
-ends after that.  That means the reset_aux lifetime should
-end at that point as well.
-
-The comments above auxiliary_device_init() explain that
-memory cleanup is expected to be handled in the release
-callback.
-
-So this is a correct observation, and the fix will be:
-- Do not call kfree(reset_aux) here.
-- Do not call that kfree() in reset_adev_remove()
-- Instead have reset_dev_release() call that kfree().
+base-commit: d1f4b7c6b997c29de67ad7178ababac2328cb1b4
+prerequisite-patch-id: cc5740b3c0df34f00a185bc49b48af0de0b4f246
+prerequisite-patch-id: 4a2aa7a8f7a1670091364bf8856b1286bdd4e371
+prerequisite-patch-id: 4dac987af9eb210ace8e99bf06ce4273995692bb
+prerequisite-patch-id: d322079467996d4b88d7f928251d11869862b32a
+prerequisite-patch-id: bfc2b85226ebd6baac17d44e5909873c908e821c
