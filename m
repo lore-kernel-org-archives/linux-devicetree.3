@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131673;
-	b=iokhfH1qlQ2lgedwhCJrNCUVJyRot5izNaRmzVuviQL7eUYZ6VTFgoa4vEaNN5vZER5q
-	 3GQsk9e52241J9e+lcJW6vjAxDha43tK7A4OAnBS+4moH0K+npv2OEV57ScC2pNYKvaMx
-	 pEw+pRsG2uSJoeQQpwNkLzwOkA8/avkuXE0tRmMJMa1Bwq2hgESv7axNY2Qd49RlmfoKi
-	 GPHk23GpDy0drSG+g1l8FdvJSmWGX5yHIY8MaLrXQQIROvx42QiktximzpvzeRf3Lz8En
-	 xO3C80KdTl8j5ZqNomobGgCneRkXAIACmbaKiSrcRLxuoj0crYO1RMdtrbk+L6hgfvQ==
+	t=1796131805;
+	b=EsRUiRulYU/6ya2swMQoSSn6SDA/grVMRF1wUDlyqpzR/R7Q7fnwD/jadWzu73DZ9B/Z
+	 hElhpASbf/byrYMtSHTtQgBx8HUsQPDIC7gi1HAC6bIY8sm7ygv3bZcsAzrnku+QNISFQ
+	 6AcaZS1AVk81TbWSynzxWqwSxzW7sRFC67esRa2TGX5d1pBO5OwCNuARQE5icIrcueGyk
+	 3cLwGqd6siz002HY0KlqxC5AtR+/HcxAi0upV6QifEPL0dEN6qwU0Sa7nPcTse99ECUKe
+	 NmkwQRB35e0H/fehKEBB+XH/yyhe4qcYApVZMCCam79oBWm57MOzG+P35FjDLMmBO7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131805;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=nwM3N8h3rUcQTwRlKja5TQRTd8r7ltZR6LM4KAjnuak=;
-	b=LY2QwsATtiZn1n92UPo4jBhulPn9/wDEXhU7h0fjaLeGkyTgZXwy2APdyjJcLFyk5GoN
-	 qJsQ2iiYq9vwN42YWIz3t2qv2fK+P8htfRLE3VP6itIhLIN/Om31QygOyfmC4ctVz5iTi
-	 4lXPf2MvZsa3FUGQMM3l6GLPJgg0EvfR8ByKLNUFYaVmLxFL5CkCNswrz1o+KAXD8okku
-	 ZOecbA+oAGSo3+Es0cQQvTD56qWH5+gCKXFJQpt1WwRoLwJ9eCveuUXJKJdpYizOm4I1R
-	 9lmW/PMV9HKG9upq68Z8Sp6U8uhpm6qZg1QTM4LKoQRMYUSVqEYGUqMDx2rQZk8/dTQ==
+	bh=nQoD//8bQNfhV6eMumFUPH4SoqMHGveiioaSDaySCA8=;
+	b=e8PHCmEjS/tvYsjFZy7xGuKdrYycOcaI18ciGi5nkjg/SKh+SWE0uUppuIqfboiENhuB
+	 AX43JkUbMZLiByOPiwoB5r7OrmWDSkhCC54ip4flatNWK38SkRBGAclz1Aw01rqi8T3lb
+	 5S2WGLxxFQZwGYCguQ6Zr8fkVRE6zXnfEuYZnaAIo5TLV3DaL0LJhND7wthip0vkexPgJ
+	 fVytIX9yqcpi1Wy4Co2pW/kPSphV+7S8mMq1OnD3zuWE3EsDI5xv6/5AfsxfGUC8OxRz5
+	 11pHWKwbwUbL3r74X6843/OIlKME1om9jD2rVvLWDcBqcbUHKWSFeG73/yQ5lUqctJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPoY20oq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaA30DlW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D7E9606A31A;
-	Tue,  1 Dec 2026 13:27:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD991606A327;
+	Tue,  1 Dec 2026 13:30:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPoY20oq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12E6B1F000C1;
-	Tue,  1 Dec 2026 13:27:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaA30DlW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75F161F0089B;
+	Tue,  1 Dec 2026 13:30:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796131673;
-	bh=nwM3N8h3rUcQTwRlKja5TQRTd8r7ltZR6LM4KAjnuak=;
+	s=k20260515; t=1796131805;
+	bh=nQoD//8bQNfhV6eMumFUPH4SoqMHGveiioaSDaySCA8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SPoY20oqFNGUctOBJ10h1cb6husGLS8DxOOANEHgnjTk92LQh4ZTGqQT861bDMU58
-	 HXCX4c8owTao53QARi5zOhhU38lHBjfHcjzrfT2x4gPP7q7dj+NPraFmqJTWIP0mJI
-	 lZA1QCyTGKSXxn11PQUUW6g6/RIYNNmo5FxRj1ESIvhe55x+y0q3tt8com4RE/7CZd
-	 WBEfv96tsG8xvlZUmQ+11WBfpD3ZYDG5hfvQo0c26w++hFUPEkPS8yfSG3TXJXRdxp
-	 6pq9ENEIeyFPgulAGGvPyGdrrRIK9c09Beqy9BsIw/a+mCJmk/zlffeo6H4DKmb7o+
-	 DAKEJvPot75tw==
-Message-ID: <sashiko-outbox-243397@kernel.org>
+	b=KaA30DlWlwtD4XgPP0NeNkQcI5WLWHv9MLdIH5vPIsmDY4yJb0Q2tzDhEdmjJXSUc
+	 5Jckq7UVUGhiahTdYUQHcd0EAK8CtFGs5lZE4KhChgXSsT5kX+nCRb/gvay2pTJA7M
+	 5l99ti9rZDJqMB/ad4SNt1P9c1oIYIF6u8UXa+xwm2XsvpA1JvY/1AEKKtdBZtmMYp
+	 jx82ilRlko/3Yj9W/NxFK9NmkwFDFO/Q+JNxM0usjlM1Gta2k1h7aVOI9qj6MM2m6D
+	 h9oBtg9b8Gi7N8zgSgfQ0SjMcW8pVWlFbCiHpOd3OHUazKNrXjXL8vr4LcIwii8l7D
+	 1wPo3F+MsM7oQ==
+Message-ID: <sashiko-outbox-243402@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 24/24] arm64: dts: qcom: x1e78100-t14s: add WSA
- speaker protection VI feedback
+Subject: Re: [PATCH v4 23/24] arm64: dts: qcom: mahua-t14s: add WSA speaker
+ protection VI feedback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
 Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261201124753.196748-25-srinivas.kandagatla@oss.qualcomm.com>
+In-Reply-To: <20261201124753.196748-24-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261201124753.196748-25-srinivas.kandagatla@oss.qualcomm.com>
+ <20261201124753.196748-24-srinivas.kandagatla@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 13:27:52 +0000
+Date: Tue, 01 Dec 2026 13:30:05 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,53 +63,45 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] arm64: dts: qcom: x1e78100-t14s: wsa-dai-link codec sound-dai
-  exceeds maxItems
+- [Low] arm64: dts: qcom: mahua-t14s: wsa-dai-link codec sound-dai
+  exceeds maxItems 8
 --
 
-commit 6af1c59f2e59cca09bc129347b90a78a9ba9b449
+commit 3882118a6e67841f11f5957bcb7aa4ae37c14aa3
 Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-arm64: dts: qcom: x1e78100-t14s: add WSA speaker protection VI feedback
+arm64: dts: qcom: mahua-t14s: add WSA speaker protection VI feedback
 
-This commit adds the WSA8845 V/I sense DAIs, SoundWire VI ports, and WSA
-macro VI capture DAI to the WSA Playback link, and sets #sound-dai-cells to
-1 on both speaker nodes.
+This commit adds the WSA8845 speaker V/I sense DAIs, SoundWire VI ports,
+and the WSA macro VI capture DAI to the WSA playback DAI link on Lenovo
+ThinkPad T14s Gen 7, and updates the speaker nodes to use
+#sound-dai-cells =3D <1>.
 
-> diff --git a/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi =
-b/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-> index 93c7e3a02041c..c5fb20ef9f1ca 100644
-> --- a/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-> @@ -477,8 +477,20 @@ cpu {
->  				sound-dai =3D <&q6apmbedai WSA_CODEC_DMA_RX_0>;
+> diff --git a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd=
+.dts b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
+> index 26d6d8285e040..35419545d7156 100644
+> --- a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
+> +++ b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
+> @@ -269,8 +269,11 @@ cpu {
 >  			};
 > =20
-> +			/*
-> +			 * WSA SPKR playback-side codec DAIs plus the WSA
-> +			 * speaker-protection VI capture-side DAIs. One MM1
-> +			 * playback open brings up both chains via the
-> +			 * machine driver's multi_direction_codecs flag;
-> +			 * the SP<->SP_VI control link in the tplg handles
-> +			 * the DSP-side pairing.
-> +			 */
 >  			codec {
-> -				sound-dai =3D <&left_spkr>, <&right_spkr>, <&swr0 0>, <&lpass_wsamac=
-ro 0>;
+> -				sound-dai =3D <&left_spkr>, <&right_spkr>,
+> -					    <&swr0 0>, <&lpass_wsamacro 0>;
 > +				sound-dai =3D <&left_spkr 0>, <&right_spkr 0>,
 > +					    <&swr0 0>, <&lpass_wsamacro 0>,
 > +					    <&left_spkr 1>, <&right_spkr 1>,
-> +					    <&swr0 10>, <&swr0 11>,
+> +					    <&swr0 12>, <&swr0 13>,
 > +					    <&lpass_wsamacro 2>;
 >  			};
 
 [Severity: Low]
-Does expanding sound-dai to 9 entries break dtbs_check validation against
-Documentation/devicetree/bindings/sound/qcom,sm8250.yaml?
-
-The sound node uses compatible =3D "qcom,x1e80100-sndcard", whose binding
-caps codec sound-dai under ".*-dai-link$" at maxItems: 8.
+Does adding 9 entries to codec/sound-dai here cause a dtbs_check schema
+validation failure?  The sound node uses compatible =3D "qcom,glymur-sndcar=
+d",
+and Documentation/devicetree/bindings/sound/qcom,sm8250.yaml currently sets
+maxItems: 8 on codec/sound-dai.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201124753.1967=
-48-1-srinivas.kandagatla@oss.qualcomm.com?part=3D24
+48-1-srinivas.kandagatla@oss.qualcomm.com?part=3D23
