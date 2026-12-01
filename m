@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.150.161.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124416;
-	b=KsJSvUt3rXP60WX7FJ0QS8HjbJtEyUWdGO0Ej3bn/YI6TOIYMwzMhl4q9jMdyOskotjE
-	 /anpJ0PwUlPMjcy7oNKGhyOTc95eVYwcEIGOD49u0HKev1RkiuXMlpTvtoLjB/dc1ct3J
-	 xUk9B6S1Zl1dynihUcWJjNLdWT9jzi63R2kP+ZHyiCVHwvz0Merlp4Q+ADaNSEtVQ7EMH
-	 +SZDjgdnKpz/wISzeS8oGTI6TsbJFn5pzdACPtAiJ/DjN4lxZT8fKPw7GuMAUy7CVjt/Y
-	 7vF0qIdkwatwjuMN0I8vqDOizm+GidMAbsSdI534DaRVrxdcOmwMdfBiBx5vWgWp2pg==
+	t=1796124411;
+	b=T9pL3Mz2819VVHO8JYdI+dnsRTXplb9vwBwCgTmXbGOCqfsccxfyBHUkiBvARGcvNDoV
+	 VqCKo11nqiDgyzbryLP7ixyv3c7/NIA5/Mnmu0GGh2N/2rkEO2Pkw10APjiD8rui+QPwq
+	 uHGZvQolefbJJOtFpH3fQ8H/A8+5o3PktCt8sxwBq854HsY/lPqsE/HuMIn2goEmI8Mqt
+	 BnKW+rLVwEk7mrHvzsvv1hItnlq+jQAUoYaekt1a0w29VS71KMvOSmpSuneOxrHvcEGHd
+	 M3MNxpCfmqSZc/iWwCuQX+3SKbpvdaYfiNHgrQsR9aUzWetc36PaKb8DdUzk+m/FsMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124411;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-OriginalArrivalTime;
-	bh=Q+GgvTM1dkxlVYmekd3gr3uY2fF1Bb6BfroMeUk0Hkw=;
-	b=pdWIS7BuSuD9iniy6+pUDIRuWUjf75XAvDs+m6FHtuuH87M9AZv1v1HY0YkcdLSPe2Rz
-	 Ge7tDijOmDdpvM7Y91D/eunrvN5nuFeMrVXPFLoE5TSVUpEc/ZVjWpWL2fRKQgkaukbhz
-	 /NTz1fPv4ZmgSA8djzAEORpD/xzR+zZ8vbfL2tJXIJ0ZCsWrrKDPZuFst7+s0rKfRuXX1
-	 eR8xLV7l7xgTQUuwBsbGjvd8CirbKg0A4E5GuncxQy4ILK4IKBI05/ncDdHiVgwjI63BA
-	 ulIQh80BdHqErs832P0jF6Z0P0VpkUtOuTp/NvHgZBB65DhF1rdjHKFpTUdim441GMA==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-OriginalArrivalTime;
+	bh=egwyE22GYcVSKwxx8RDomzKB17P67BJ+qfj0w8XonhA=;
+	b=bi0I25xzDhDgi4cdIQlhWlhVr/vLtL6u95oeRp6Vgmf7O7xIqWbK+DxJtbLQYyFwov5R
+	 Atbeitz9rNgcjgcrVPCcjwmcd6x6xhQn8P1eX25v4vpFqjq96QD5NlTaq5lRHZv0gd+LN
+	 yXZIz1yYXGIVwCpArsUNyyRsRS8qnEZqwZOf+rfCb3VtAQRIM1NYudmSFRnLGOViPsyhA
+	 5phdG0Hn2c82TMSRSgMEwwDKtWOXeiSzWtPadBrC6+Sv797nKvDMwYFGRKsG6DDDNQGYr
+	 Ho+p2bmvJh4geRX9v1XfF8ajKBIYwoQ+N6jX+KCsi0SiJKtuYbA5A3/MVSFAZX9MGcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=einfochips.com;
 	spf=pass smtp.mailfrom=einfochips.com;
-	dkim=pass header.d=einfochips.com header.i=@einfochips.com header.a=rsa-sha256 header.s=NAESA-Selector1 header.b=nWzjdyK8;
+	dkim=pass header.d=einfochips.com header.i=@einfochips.com header.a=rsa-sha256 header.s=NAESA-Selector1 header.b="BowXg7S/";
 	arc=none smtp.remote-ip=216.150.161.27
 Received: from naesa06.arrow.com (naesa06.arrow.com [216.150.161.27])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5730B60A260D;
-	Tue,  1 Dec 2026 11:26:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5730B60A260D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F15606A31A;
+	Tue,  1 Dec 2026 11:26:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F15606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=einfochips.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=einfochips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=einfochips.com header.i=@einfochips.com header.a=rsa-sha256 header.s=NAESA-Selector1 header.b=nWzjdyK8
+	dkim=pass (2048-bit key, unprotected) header.d=einfochips.com header.i=@einfochips.com header.a=rsa-sha256 header.s=NAESA-Selector1 header.b=BowXg7S/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=einfochips.com; i=@einfochips.com; l=2173; q=dns/txt;
-  s=NAESA-Selector1; t=1796124416; x=1827660416;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=Q+GgvTM1dkxlVYmekd3gr3uY2fF1Bb6BfroMeUk0Hkw=;
-  b=nWzjdyK8wM9k9HMmPCXgLAdiY8lnn3FDR3f1oZ8J/QBIin/nWb/jrv49
-   7X+l3iW10943kdxLt4wdfpdPDuJxZwBmpCv/6c/LRysjO4Fj73qmvvXgB
-   ZNGVrOpEZ1vOwN/2SoE5jmVhRzcjForOxF/wcgEeKfpoudKDhgRsR6Fat
-   OImRo72n5DGjpoFjK3bmFNBtXxNADFBsM6EAVE9Vygb+DzAnemACiag4R
-   dLDYJTlI+0rPTL2MgrlXiocJ+VAUjqsaSGyVt5I8nHqNngIJlnG46cv0d
-   JahBv0fYa01VqZzwWa4iOstJu8fH+lTyqE3uPDU+IDr1f7emS/n45eW5w
-   A==;
-X-CSE-ConnectionGUID: bfljhOYFSXi498w7C0vEQQ==
-X-CSE-MsgGUID: 8KtIUHaoSyeuriP/ifJBdg==
+  d=einfochips.com; i=@einfochips.com; l=1360; q=dns/txt;
+  s=NAESA-Selector1; t=1796124411; x=1827660411;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=egwyE22GYcVSKwxx8RDomzKB17P67BJ+qfj0w8XonhA=;
+  b=BowXg7S/Sj1c/0fpibZlxgJonp7ZfJiJnIgVgL9Y8VRah+PcM9JTmyYp
+   63r+2ulhzo4m8m/AmbhnaakZTyRxJUDh46cglT+e3EVncUEpIBIbL6dTW
+   0ZdR30Bv9j3ImAEK6NY1nMVuVSzqVwkzsyDVHRew/4kW9GqHMo+eqDdwA
+   ECPtmu/kz/8VooEjzo1I8ZV+EDhOrFEMv/Mo5DU8tL6sSAE5GYVk916Uo
+   rB7hCquSbkFll70jD+k+5FUBPpHVigz/KcWSKLSoVOzgh7f2qaQXSL2+h
+   AM0xYguA8tigFOs1y1RXS8BRq+Aq0d+RLMB2w23Q8bEqR/OpJdq0BaPFr
+   Q==;
+X-CSE-ConnectionGUID: E03kLLj8Sd+Bu41GZt4LMA==
+X-CSE-MsgGUID: Zi34aD51SWumV3xJmrom0g==
 X-IronPort-AV: E=Sophos;i="6.27,244,1787032800"; 
-   d="scan'208";a="70283514"
+   d="scan'208";a="70283488"
 Received: from unknown (HELO eicahmirelay01.einfochips.com) ([10.100.49.50])
-  by naesa06out.arrow.com with ESMTP; 01 Dec 2026 04:26:54 -0700
+  by naesa06out.arrow.com with ESMTP; 01 Dec 2026 04:26:43 -0700
 Received: from AHMCPU1888.localdomain ([172.25.5.100]) by eicahmirelay01.einfochips.com with Microsoft SMTPSVC(10.0.20348.1);
 	 Tue, 1 Dec 2026 16:56:41 +0530
 From: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>
@@ -75,12 +75,10 @@ Cc: Yulin Lu <luyulin@eswincomputing.com>,
 	Darshan Prajapati <darshan.prajapati@einfochips.com>,
 	Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>,
 	Pritesh Patel <pritesh.patel@einfochips.com>
-Subject: [PATCH v6 7/7] riscv: dts: eswin: add watchdog support
-Date: Tue,  1 Dec 2026 16:56:41 +0530
-Message-Id: <20261201112641.493136-8-pinkesh.vaghela@einfochips.com>
+Subject: [PATCH v6 0/7] riscv: eswin: eic7700: Add support for clocks, resets, pinctrl, HSP bus, I2C and watchdog
+Date: Tue,  1 Dec 2026 16:56:34 +0530
+Message-Id: <20261201112641.493136-1-pinkesh.vaghela@einfochips.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261201112641.493136-1-pinkesh.vaghela@einfochips.com>
-References: <20261201112641.493136-1-pinkesh.vaghela@einfochips.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,75 +89,39 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-OriginalArrivalTime: 01 Dec 2026 11:26:41.0797 (UTC) FILETIME=[D6A8CB50:01DD8186]
+X-OriginalArrivalTime: 01 Dec 2026 11:26:41.0437 (UTC) FILETIME=[D671DCD0:01DD8186]
 
-From: Pritesh Patel <pritesh.patel@einfochips.com>
+Changes in v6:
+- Rebased the patches to master branch of linux-next tree having
+  latest tag: next-20261130.
+- Patch 3/7: include eic7700-pinctrl.dtsi from eic7700.dtsi (instead of
+  from the board dts) so the SoC dtsi is self-contained, since the I2C
+  nodes reference pin states defined there. Also remove
+  eic7700-pinctrl.dtsi from board dts file.
+- Removed stray new line after aon_i2c1 node in SoC dtsi file.
+- Added "Tested-by" tag of "Mervyn Pretorius" for Patch 1, 2, 4 and 7.
+- Link to v5: https://lore.kernel.org/all/20261015125454.1381941-1-pinkesh.vaghela@einfochips.com/
 
-EIC7700 have four DesignWare watchdog controllers that are
-integrated to SoC.
+Pinkesh Vaghela (1):
+  riscv: dts: eswin: add hsp bus node
 
-The controllers use only SoC-internal register, interrupt, clock and
-reset resources and have no board-level dependencies, so describe them
-as available in the SoC DTSI.
+Pritesh Patel (5):
+  riscv: dts: eswin: add reset generator for EIC7700 SoC
+  riscv: dts: eswin: add clock generator for EIC7700 SoC
+  dt-bindings: i2c: dw: add ESWIN EIC7700 SoC I2C controller
+  riscv: dts: eswin: add I2C controller support
+  riscv: dts: eswin: add watchdog support
 
-Each watchdog counter is driven by its corresponding LSP APB clock.
-The NOC_WDREF clock belongs to the separate NoC watchdog and is not
-used by these controller instances.
+Yulin Lu (1):
+  riscv: dts: eswin: eic7700: add pinctrl support
 
-Signed-off-by: Pritesh Patel <pritesh.patel@einfochips.com>
-Tested-by: Mervyn Pretorius <mervynpretorius.oss@gmail.com>
-Signed-off-by: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>
----
- arch/riscv/boot/dts/eswin/eic7700.dtsi | 36 ++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ .../bindings/i2c/snps,designware-i2c.yaml     |    1 +
+ .../dts/eswin/eic7700-hifive-premier-p550.dts |   90 ++
+ .../riscv/boot/dts/eswin/eic7700-pinctrl.dtsi | 1065 +++++++++++++++++
+ arch/riscv/boot/dts/eswin/eic7700.dtsi        |  256 ++++
+ 4 files changed, 1412 insertions(+)
+ create mode 100644 arch/riscv/boot/dts/eswin/eic7700-pinctrl.dtsi
 
-diff --git a/arch/riscv/boot/dts/eswin/eic7700.dtsi b/arch/riscv/boot/dts/eswin/eic7700.dtsi
-index a1575d1ef226..30497f838884 100644
---- a/arch/riscv/boot/dts/eswin/eic7700.dtsi
-+++ b/arch/riscv/boot/dts/eswin/eic7700.dtsi
-@@ -265,6 +265,42 @@ syscon: syscon@50440000 {
- 			};
- 		};
- 
-+		wdt0: watchdog@50800000 {
-+			compatible = "snps,dw-wdt";
-+			reg = <0x0 0x50800000 0x0 0x4000>;
-+			interrupts = <87>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_WDT0_PCLK>;
-+			clock-names = "tclk";
-+			resets = <&reset EIC7700_RESET_WDT0>;
-+		};
-+
-+		wdt1: watchdog@50804000 {
-+			compatible = "snps,dw-wdt";
-+			reg = <0x0 0x50804000 0x0 0x4000>;
-+			interrupts = <88>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_WDT1_PCLK>;
-+			clock-names = "tclk";
-+			resets = <&reset EIC7700_RESET_WDT1>;
-+		};
-+
-+		wdt2: watchdog@50808000 {
-+			compatible = "snps,dw-wdt";
-+			reg = <0x0 0x50808000 0x0 0x4000>;
-+			interrupts = <89>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_WDT2_PCLK>;
-+			clock-names = "tclk";
-+			resets = <&reset EIC7700_RESET_WDT2>;
-+		};
-+
-+		wdt3: watchdog@5080c000 {
-+			compatible = "snps,dw-wdt";
-+			reg = <0x0 0x5080c000 0x0 0x4000>;
-+			interrupts = <90>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_WDT3_PCLK>;
-+			clock-names = "tclk";
-+			resets = <&reset EIC7700_RESET_WDT3>;
-+		};
-+
- 		uart0: serial@50900000 {
- 			compatible = "snps,dw-apb-uart";
- 			reg = <0x0 0x50900000 0x0 0x10000>;
 -- 
 2.34.1
 
