@@ -1,112 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124156;
-	b=kwbOr3BQVTuCaujtFqMODVOoFhisBdpJAwZm1NaocDo/5wVDoOqzSt15m20g1EZkjnEr
-	 7HjHtD4zLQQhUl8jI6TbjvuK5M9EPatKC4ZFAj2kDiY5yGU808StVeVTofvuGusa0o+jW
-	 mydQR1XbMb2dQZsqNqYZQ5B0rzGQt3SWVK1flKnH//RLSnjvaO0YEpgngwz4nOjf4iZF4
-	 +GGYLExDApSwiCG+TYgdHEpYEzL08M3YhnDBmA3sfjayo8z0oZyPemryOna0eroPpzkAj
-	 D+0H+O8jspJGtY/1XjZslM95k9K5QGKT7RbxtUZsq0+C4xHo2qmIqzDVv8Kl3r6ayBg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124156;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=icsfJhFT9iGy+PMPFLZFAAcxekAh8AvBj9AaCl7LTYs=;
-	b=ugoTPUqXyMj6ADoURuZ+4rO33WfHJUMZZ2Z1gQFKIfhe68Cnz/BzaMDE/est22tgmg5N
-	 Qky+DS6CUZk4ChBtvJWvPr6sTICsIk3sAJN5zdAoDo9LkUxcP8CCZfKnR1QD4qcBFeATM
-	 75gH6vvdItRP8r2Ix5SWuBetXtFPOlMeImW0HOfH77M4gbM/uqV5r6MaQxHPw1zVZpZg0
-	 vrRgONVAmIQl9BYMps1dkxaa8GdEaai7ZBh/pCWwR/OHExYHV6hZFl+HtP9t8zXVpI6Kh
-	 Spw8L1qodPG5QLuZi8fR0lv2K4dp/wh87TCLIG3tGy59Fm492KsKzlqPCJQqw68X7Ig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HYsIsCcD;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Vm5JEKo3;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.23
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796124162;
+	b=z7+4AWmKPFOPUgE6+bWtH3PGcOp7X1pgc5UoUfgFXbaEfQHMyXMRpKaJ5ncTTNJKhBJ6
+	 47CGSBySE39LDXhbvdG32oOR+1+hIjzpaZ3CoFp40D74qpvdO8JCJSY5PqZXFRObLerCI
+	 MdifCeNbbWQFrCJ4YiACD7egRlCRVfg8VY4tjmt/IwIzusWUfNQ9i8JuiK/TtGlLmt+zD
+	 F3ANzHQK1mjmS1FkhxewXp2yhHdJp8VZpNC+/sbI0XOoK0DrKDjfrFCSmNhxqMChpdVs8
+	 InSk1TGkGnKrXysq9vD5QMDBXtQ4BHgt01SxKBVTpGlMAbsyVq+v0ctciIaFdv2K4Tg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124162;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:Subject:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 CC:X-Mailer:X-Developer-Signature:X-Developer-Key:X-NV-OnPremToCloud:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=EbrgZTXB4syuL2klKd2S+ZPBLcHCAtsixkX7ByZXEo4=;
+	b=W7Y23XjMMUvk2woFCxxn2FjdyPxH78qUNcmn4s5gOAJ5kZ+p00PDz+pfDQZKFh1NTjwC
+	 R0qEh4zV+49M/oBWsbVT19xW9yRZj1jXWSbtPIdgMfqqjag/F9t+j1rMg15QDG3NpKAjO
+	 gq8VeomaN++BtmeK2neQSUhCgivBzXmO7D0cWp5XE5f/B+kjJRTBkX39XYcubUepJzFZT
+	 Mt1awV2xcqaPY/XQsTyvv31QVGBYkjaPZCWZsN1I9wUKJ8bUNnSonSQQD9MUKPwrHSisJ
+	 nxcM9NngpA5/52bZs9rF0jCku1QicJWKi5gcCJDkbxvOvIk9+Wd6BrVDm+EYB87nnDA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gCkxIuKy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.23
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011023.outbound.protection.outlook.com [52.101.52.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7777F606A320
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 11:22:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7777F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4D7606A31A;
+	Tue,  1 Dec 2026 11:22:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F4D7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HYsIsCcD;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Vm5JEKo3
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1ARWob3032823
-	for <devicetree@vger.kernel.org>; Tue, 1 Dec 2026 11:22:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	icsfJhFT9iGy+PMPFLZFAAcxekAh8AvBj9AaCl7LTYs=; b=HYsIsCcDuaZBNV0G
-	cvSdlwXIUyE4LHQH3+orfB9xvcB/g6z1vfzR4I7nN4qe41y/7SLbe+qGZ7UD7vZR
-	LfA4J/tB4N2+KamhFNX0A4F5icfrT712C0Ekj60VFJY1DlGfn2znjwpLgSyJfFup
-	KqyGnJFa9kDqrMIMzTgX74U4gG7tQGcrtlMUmq4iGLEfpVFWdQkgiA4zFba9WUfr
-	5GachjNHqoud2Jp5PPQtGoyqqwCssH8m0KKuKEiXNznt0KnpZSMSDkykZ55/qDBJ
-	437CmIv9YeosZ1LGyhz2ocmtrIcJ5Hg6gCvH0hEYwrLcQQmpnyJObNc0Q7QvXpoG
-	pRjPEw==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ta1gup5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 11:22:34 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8b930598cf0so22520662b3a.1
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 03:22:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796124153; x=1796728953; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=icsfJhFT9iGy+PMPFLZFAAcxekAh8AvBj9AaCl7LTYs=;
-        b=Vm5JEKo3P1J7du5MJ0tadSXRXBtE4K75EivISzXOHyOy7iQSHSI8Zc/X+4WKZSPHXx
-         oH7LqaFZeQPROI7hOn8Nwl7SJngZGwxEMNaXw0xAgI8TI9AKRWojkoQ77I/M329AVP/S
-         6WeeSIi+mrAOHH6o3N3QaUVOPj2muhgXKbqgrLk8AoUPrk3yUDWY3RDR3IvmOH1bt/HG
-         Tjk541XLK2WQ/2smZx6Cl7PRtc8rMvsCoj/HTyr0MREstAUaWwLbrTPLd5HGUXvkbGTz
-         AbocBfRi14GcT/VkYXWkQyW0Dbm4jX9nvFfnIfvFCi4gJYygZ4T1LDefjlyqbgCdqeDL
-         vhbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796124153; x=1796728953;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=icsfJhFT9iGy+PMPFLZFAAcxekAh8AvBj9AaCl7LTYs=;
-        b=RK2cq/omTIvD/mHYxW4iiZLEnEW0wACWUItmyBjOaTPFSSEv44Vao0eMDUfn+UoyuP
-         G4kos5uEmMDmUtDNqx7GSMWSJHpxB7YhtPoxY3BgO00UUdPigHydErTiNSITxdUOUMrb
-         OMFLyBqAQog2wIuhxrJDu6N7AeNczNr59JLcboVTh0QBrgX0oNdCpXq+10xUdDvFKc1S
-         X4CxU8UjaH3dkncWYoVnYWj+WKKSppAjfQAjkom1DvQ6eFvyPvNvCwBGgIKN4bCTCXyd
-         +png/lfa00feh0OwOXtRGQy6JL4mQRbEycQuBSFpd50v2NxI4uG6c01c4TJxJ9aRTABb
-         0cqQ==
-X-Forwarded-Encrypted: i=1; AL+hErFxx9jbhHDW/PCb3lYFHWv3f7Bz3E4+mJ0M/Yq1/XGL6H0VMciNThX8mRPgsmRpmaMJNSFgNmkdd9UY@vger.kernel.org
-X-Gm-Message-State: APuU4Z9V0ddDFemo7Xb51iMnTRTfuCaaUybknIgkZbO6jls9/ipDR6vM
-	cFBNPGnZ+d22pR0SqM5eClJI8rKtukvWbft+a2hmN/FZMfnziB1rPPJUhSmHgdm4T+ukzkVdTVq
-	lNkWsI0MEdW8/+gdrKmh4WBKdsko3rn3dIykhyfJUOOVMr2KeySA1PQrEvgfMYU9O
-X-Gm-Gg: AZFdTZe1GQcfKlXTE71hssXmofuope6qF0iPx5AKVO60xZF+NN38cvpUQjaX1mHQ9aG
-	bDcuNUzxzip9TFgANSR0j8ztQbVEd/CEu3w+kTsGMDIHKngyvr7HNlHNDWC9rt1vGSuQiIXrj05
-	qp0bxYJ4afXrp5AzCunfSiFVHnIDCTi823uWGUy8ffS522NXyO3HvjHuWPyPfT+fhEsLP8Z1O8D
-	ewCzTuuCV/FMyJgGVf1GTuwGuFa4hzA6TDKoueT6GPdYHu8huHPsw7r1YvbaPPb76S/NZM3hI5J
-	nz3ssBo/jqf12i3pBGoAiWjPP4QI7E2sxMuRJIYp6WJUxGMmpaPzWncx/zct7DOYI9k3oPAeX45
-	jZXtqc8vr9YBD/wntN703JU3N+PHwQ+HEjiie5trqZZ/m1Uncr1fL5YDkw7NtxaMKlje4RnZbjQ
-	eH/V4=
-X-Received: by 2002:a05:6a00:17aa:b0:8b7:aac6:d9b8 with SMTP id d2e1a72fcca58-8c87ca51d7cmr37004134b3a.46.1796124153257;
-        Tue, 01 Dec 2026 03:22:33 -0800 (PST)
-X-Received: by 2002:a05:6a00:17aa:b0:8b7:aac6:d9b8 with SMTP id d2e1a72fcca58-8c87ca51d7cmr37004085b3a.46.1796124152522;
-        Tue, 01 Dec 2026 03:22:32 -0800 (PST)
-Received: from [10.204.101.118] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4aca2sm19673072b3a.32.2026.12.01.03.22.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 03:22:32 -0800 (PST)
-Message-ID: <0e5881d5-f7bc-4d05-a1ff-a2ca0fb39029@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 16:52:27 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gCkxIuKy
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=p6Opfnw9lEQxXsj+NfiaHD482Cr6WFiTU9r66h3hmRn9kpkTaBqC2tmcb4vaa0MtCRvPGBmkB+m3Eda9l9zzAnBLa7I/bLV8hEoSwzJ1x6szb0xArrHPfzEmA1IZDk89o8ojfN7uaArDr+atg9eZa3J6s6SfZjnczI3PINIh/bP0PBgAzFJlsTqUT4FRvc8pmhRxCdu1NNjHHkMtS9waGh/+P328lwhDkYb5p/GA04phGR24kx7QxURT7rm/siV6PsaudwS5h7oGobGdWfwDwogbNAgvUENH9Ivw4sHJfHuxGepfk0vdHDwV17OEryL59h8B1+GP5DBFVYKRt55f5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=EbrgZTXB4syuL2klKd2S+ZPBLcHCAtsixkX7ByZXEo4=;
+ b=TJZP02WUDPDj2qM2/lFgC5q4iUbGb7q5TlicGOOUCQiPbwfzw1saNfYEK7Oc+x+7lV7SzQTS4Z8FTHK1G2O4ossRJmMyD5M6WcmwikxHP0wgAslCulr4zJv7kunBbMwozxxkScSEgQkxX0Lh6w5jev3qcbeNG48MyoQgHUVZDmQ6uM8viMOf6kjGj5+GMvS2pz1ryRBCDcDJ4dHXuHMsZ/AZZEbRCKqkxzuZx3/XuYafdo771Qqd2wXC/KCimeRcJkaRKOerLuydRexSbh3HxIXhquJk0+WtbsRekfO0lJPME9lpi7TTJQEz/pRlBje0H2Z1b/BGHUhhXub6ANRqbA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.118.232) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=EbrgZTXB4syuL2klKd2S+ZPBLcHCAtsixkX7ByZXEo4=;
+ b=gCkxIuKyR8f87K+0iU7nYYTjdho/dpoxBAxldxKZSpvBhZwmpGElE1JZnVJJMFhTsb6OSFhw9LjL0f6b74ufehFiV/jEsl+Ma3Kc4/hD+KCpXkS9HYr6cdiOD05wAMUZpXRHiBxh5n6Mdvbi2GnBI7eDlm3tRvUZy+QHRyfUGMoXVGeYFOD62RBSkCShCWvL1nHDXAhTvP8KYlZjAnbTQpAhOCuOPra3KNvvz8DdAxC8MtZ/6tGw7doEN7IRy1HTCPnzQH67SzuCSIZIwcW1JuPd6ALNclkyVm4VIg+oj+gOB9UDGTEZ4ZumZizgFABpMxxaXDzgHUKRPCI7FmvNZQ==
+Received: from CY5PR22CA0074.namprd22.prod.outlook.com (2603:10b6:930:80::22)
+ by PH7PR12MB9253.namprd12.prod.outlook.com (2603:10b6:510:30d::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 11:22:36 +0000
+Received: from CY5PEPF00000E76.namprd02.prod.outlook.com
+ (2603:10b6:930:80:cafe::3) by CY5PR22CA0074.outlook.office365.com
+ (2603:10b6:930:80::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
+ Dec 2026 11:22:35 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.118.232) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.118.232 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.118.232; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.118.232) by
+ CY5PEPF00000E76.mail.protection.outlook.com (10.167.247.38) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.3 via Frontend Transport; Tue, 1 Dec 2026 11:22:35 +0000
+Received: from drhqmail203.nvidia.com (10.126.190.182) by mail.nvidia.com
+ (10.127.129.5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
+ 2026 03:22:23 -0800
+Received: from drhqmail202.nvidia.com (10.126.190.181) by
+ drhqmail203.nvidia.com (10.126.190.182) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 03:22:23 -0800
+Received: from [127.0.1.1] (10.127.8.13) by mail.nvidia.com (10.126.190.181)
+ with Microsoft SMTP Server id 15.2.2562.57 via Frontend Transport; Tue, 1 Dec
+ 2026 03:22:18 -0800
+From: Kartik Rajput <kkartik@nvidia.com>
+Subject: [PATCH v3 0/4] Add UFS host controller support for NVIDIA Tegra264
+Date: Tue, 1 Dec 2026 16:52:07 +0530
+Message-ID: <20261201-tegra264-ufs-v3-0-1d04d40388a4@nvidia.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,150 +109,116 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] arm64: dts: qcom: nord: Add iris video node
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-References: <20261126-nord-iris-dts-v2-0-bb88dc5832ea@oss.qualcomm.com>
- <20261126-nord-iris-dts-v2-1-bb88dc5832ea@oss.qualcomm.com>
- <aw147PHG--pB6dLh@QCOM-aGQu4IUr3Y>
-Content-Language: en-US
-From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-In-Reply-To: <aw147PHG--pB6dLh@QCOM-aGQu4IUr3Y>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: zMgeRTZ_Of1652AaiEFmsXuVauCqRYIk
-X-Authority-Analysis: v=2.4 cv=SpkFe/O0 c=1 sm=1 tr=0 ts=6b0eadfa cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=qQZcVRfFv-8Z6W5NjaYA:9 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0NSBTYWx0ZWRfXzaHID6msy/Mc
- 0aMVqi8jMDydEbbiqFLQe4pPFJr2m5fUZhguKoiJ7cvHOrG/kfrDoscaj5s8PkJAPY/sYV7MwqP
- tmJS/v4s+LGmopwsTKRxCyK7+AMK7hk=
-X-Proofpoint-GUID: zMgeRTZ_Of1652AaiEFmsXuVauCqRYIk
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0NSBTYWx0ZWRfX3NLhQSRGoOZ5
- vrKPtDDmFkuEPWXJbxbWhkatsl9JLw55kkBb36vyBtAIl1icmZPtYwSzmyfINP0h3U5LiHyr0FB
- Y+q1uJIfmbG6HzKOpHY+3c097pPRkdmWX1LVXYxPRp5ECm9drP+kNDoKEJ5+/7DKBwBRQVYht2i
- GcJj7PFqqus8OjJUuR4XFuX2WcvjGSEN7Wp2HUZJIy8ky5PdKr53C29LuEP/9iO+zGytZUvPLKg
- i4zHz31WcHtzgF76QKp9s126oxe7Dq8ExQVcmqOYw4YOWElCcBpj1OG5CAiYro6j7WMnM6pnEFg
- 7qiUOHmHcsV6DVpFksPTeYHzKISZO5vxaCMkxzNT4IvLZVMJDssYuHES+CSM6IfpeHklhsZjHJm
- OsOGD3g99rSssGS3EJPpYdFngaiah8gz110FAfnUPY89TjSfLeCF/gq3yi0K0gVmZToapXAtvN4
- P1zLyNdSoro0JodQ6dQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 bulkscore=0 impostorscore=0 spamscore=0
- phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010045
+X-B4-Tracking: v=1; b=H4sIAN+tDmsC/12OywrCMBBFf0VmbSRMX8SV/yFdpMm0HcFWkzQop
+ f9uWguCyzPce8/M4MkxeTgfZnAU2fM4JMiOBzC9HjoSbBMDSiylkkoE6pzGMhdT64VCslYXlak
+ KDanycNTya5u71l/2U3MjE9aNPeHoOSVP+MV69mF07+2JiOt19+GfL6KQopV5WTXKFDKjyxDZs
+ j6Z8Q71siwf4T2sOdAAAAA=
+X-Change-ID: 20260909-tegra264-ufs-92edda57c75a
+To: Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche
+	<bvanassche@acm.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Thierry Reding
+	<thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, "James
+ E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
+	<mkp@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, Bean Huo
+	<beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>
+CC: Thierry Reding <treding@nvidia.com>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
+	<u.kleine-koenig@baylibre.com>, <linux-scsi@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-tegra@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Kartik Rajput <kkartik@nvidia.com>,
+	"Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796124137; l=2758;
+ i=kkartik@nvidia.com; s=20260909; h=from:subject:message-id;
+ bh=G+rjrCemTuyRIEJQzru9h8lpri5IMDpK7JVKlGK+R0k=;
+ b=nlGO7ywUjdt2hhKZz8t30w+w8xTrAftiOAjQN3caFUxVmjH7IZJoPDiJfF0EJWrnqJZV4RZV1
+ KnqOvnRGxEtBlMNTL8XKz7yK6L+qujGwSbLcZ0tk+npUB/sqFzuSODe
+X-Developer-Key: i=kkartik@nvidia.com; a=ed25519;
+ pk=V+1YkJqxCruxUVxLXtAG3f5k8O5skT0X4/QIB75KZ64=
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PEPF00000E76:EE_|PH7PR12MB9253:EE_
+X-MS-Office365-Filtering-Correlation-Id: aa7b4950-acc3-44e5-30c1-08df4f9d6685
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|1800799024|36860700016|376014|7416014|23010399003|6133799003|18002099003|11006099006|921020|56012099006|10067099003|11063799006|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|261021123027099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	9iQPTWXh0lew5lCn8+fO+GNEwIfqCKy1oDlSVEWUP0PFqewtLBaRD98N6oBV8VJzyEGO+hz4FpiYHj9m92wNmGUZB6bAV6Lj8RgVuZUJ3QUSx5tX55+gd84zxOtzbcIgI/gR/wkmkUhK9vo+3PyQxtyg38rmroGriINv1kUisuxJFcg3SG+9MHW0mlb/exKqYelS4b86S64AE3sJPOZdcrcFSidiBwOZ2NaBwqMOrdz9CttCV1zCyzM9bhh6Pfcq6soFN9sIGlNG79v/LGiNFWfjj7qkLO0OBGMWBuo2EIbiQThf9FPpnqjxDmGGzgBkxDqUv3sDfOdGG0sWL3vv9GIS9E9sega2TaLpmahXNzajU9COtPVr8Dw4AtWOzql49dBbI2OQgz2AEQxCvtCIM/1nU8K/G+A+6iITH/+/OSoiGVXZ9T7NgAs5vjHR8sFadw2Xhbhi1zUnecJSiCz1diU5C7HD2PpNG3QLgWGuFKoPYBmEjuidvyI4abNDl2bmjjaddugFxBrO6oEXCFs8zNWcIje5iiHScFgE9gr3AmeY86/Hp+mDQsKzq704JN7dQb5MsoPsu3NsieSKO/JOd/Gltn5PsxA/XKvGdwgoYOMYM2UFxzF4jq6oQLn8w+zm5Ta79VSQqncxSNNxnFMSOpQOzaJ6666ejCH9LgUlDIiLgdaTnXxtkXssEan86oEW4NZiYPIjxfUMTR5VWvXMC8Ewyz62R7qNXVuVBV/DVNnxsMZlrOGD0KqwPTso8RgA
+X-Forefront-Antispam-Report:
+	CIP:216.228.118.232;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(376014)(7416014)(23010399003)(6133799003)(18002099003)(11006099006)(921020)(56012099006)(10067099003)(11063799006)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	CMFbTfXEppvMEePn7p+b2JPG7my27/trtVlTk8jvmHdUzPrIcpTdckI0qzBIjYQDt+/iVWGTi8CVLisKrI+p4NU8z+f5tSpUXm6gB8rBWMMo6E7VD0P3k5lK0nSGYOlNCroPLGlq837VT1DadcqKriyP6T4NliORkVmDA98x7mOJeQHml38o9iwO0IGcCOVLAC+JwA7nt6iS+ODUWt2Bi9H7wJhFPpA4+9NodVQSEULfPBK8GCkylOs4xVgqROCRkAhyfzQhHSvIOHrwz8gOF0flqsBzHVfWGJxV+vYYMKujJJvb4SHd6cmZJkKSqgvSYwxsaCUhk0aiHS1CLcWMOrpV9fRTRJaofz7zHpzy/ZiA2RPn7XgUozWyFCSd2Z9JKvs1hnGHvamGd7QuYYrI2bqeLh6oq6+ny1IewtLQDDqHlRf8W1EAWeVdD9foa3Ax
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 11:22:35.7003
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: aa7b4950-acc3-44e5-30c1-08df4f9d6685
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.232];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY5PEPF00000E76.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB9253
 
-On 11/30/2026 6:53 PM, Shawn Guo wrote:
-> On Thu, Nov 26, 2026 at 06:54:18PM +0530, Gourav Kumar wrote:
->> From: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
->>
->> Add iris video codec to nord SoC, which comes with significantly different
->> powering up sequence than previous platforms, thus different clocks and
->> resets.
-> 
-> This reads as if it was copied from the Glymur patch. Nord falls back to
-> qcom,glymur-iris and uses exactly the Glymur clocks, resets and power
-> sequence, so "significantly different from previous platforms" is
-> misleading here. Please say that Nord integrates the Glymur iris IP and
-> reuses its resources, and explain the parts that do differ from Glymur:
-> 
->  - The OPP table: the rates follow the Nord video_cc PLL0 plan
->    (720/1305/1440/1600/1680 MHz)
->  - The interconnect: only MASTER_VIDEO_MVP0 gets a vote, although Nord
->    also has MASTER_VIDEO_MVP1 (Explain why)
->  - The stream IDs (see below)
-> 
+Add UFS host controller support for NVIDIA Tegra264 SoCs. The controller
+supports UFS 3.1 up to HS-G4B on two data lanes.
 
-Agreed, I will reword the commit message in v3 and explain these three.
+Changes in v3:
+- Rework the Kconfig entry:
+  - Depend on ARCH_TEGRA instead of ARCH_TEGRA_264_SOC.
+  - Limit the driver to 64-bit architectures, not just compile testing,
+    because ARCH_TEGRA also covers 32-bit SoCs and the high-speed link
+    clock rate exceeds the range of unsigned long on 32-bit systems.
+  - Select GENERIC_PHY instead of PHY_TEGRA_MPHY, and drop the claimed
+    dependency on the M-PHY series: the driver only uses the generic
+    PHY API.
+  - Drop the Tegra264 references from the prompt and help text.
+- Drop the Tegra264 reference from the driver header.
+- Use ufshcd_is_hs_mode() instead of checking hs_rate to decide when to
+  program the high-speed link clock rate.
+- Widen the DMA mask from 32 to 39 bits.
+- Read back the auxiliary device-control register before the delays
+  that follow writes to it.
+- Use the kernel multi-line comment style, and "hibern8" instead of
+  "H8".
+- Link to v2: https://lore.kernel.org/r/20260929-tegra264-ufs-v2-0-f0467b9c503e@nvidia.com
 
->>
->> Describe the resources common to all nord variants (register space,
->> interrupt, IOMMU streams and DMA setup) in nord.dtsi, and the Nord Embedded
->> specific ones (clocks, resets, interconnects, power domains and the OPP
->> table) in nord-embedded.dtsi.
->>
->> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
->> Co-developed-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
->> Signed-off-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
->> ---
->>  arch/arm64/boot/dts/qcom/nord-embedded.dtsi | 88 +++++++++++++++++++++++++++++
->>  arch/arm64/boot/dts/qcom/nord.dtsi          | 28 +++++++++
->>  2 files changed, 116 insertions(+)
-> 
-> [...]
-> 
->> diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
->> index 56778dd444e4e..c73db8cdeafb7 100644
->> --- a/arch/arm64/boot/dts/qcom/nord.dtsi
->> +++ b/arch/arm64/boot/dts/qcom/nord.dtsi
->> @@ -2371,6 +2371,34 @@ pcie_smmu: iommu@9980000 {
->>  			#iommu-cells = <1>;
->>  		};
->>  
->> +		iris: video-codec@aa00000 {
->> +			compatible = "qcom,nord-iris", "qcom,glymur-iris";
->> +			reg = <0x0 0x0aa00000 0x0 0xf0000>;
->> +
->> +			dma-coherent;
->> +
->> +			interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
->> +
->> +			memory-region = <&video_mem>;
->> +
->> +			#address-cells = <1>;
->> +			#size-cells = <1>;
->> +			dma-ranges = <0x0 0x0 0x0 0xffe00000>;
->> +
->> +			status = "disabled";
->> +
->> +			non-pixel {
->> +				iommus = <&apps_smmu_1 0x0940 0x20>,
->> +					 <&apps_smmu_1 0x0944 0x0>,
->> +					 <&apps_smmu_1 0x0960 0x20>;
-> 
-> With mask 0x20, the first entry already matches both 0x940 and 0x960, and
-> the third entry matches the same pair again. The two describe the same
-> SMR. Glymur uses mask 0x0 for all three non-pixel SIDs, and its third one
-> is 0x19e0 (base | 0xa0) rather than base | 0x20.
-> 
-> So either the third SID is not 0x960, or the 0x20 mask is intended and the
-> third entry is redundant. Could you double check the Nord SID assignment
-> and fix whichever one is wrong? If a non-zero mask is really needed on
-> Nord, please explain why in the commit message.
-> 
-> Shawn
-> 
+Changes in v2:
+- Rename the UFS functional clock to "core" and the host-consumed UPHY
+  PLL clock to "hs" in the binding and driver.
+- Use raw M-PHY cell values in the binding example so it can be checked
+  independently of the prerequisite series.
+- Drop the unnecessary mod_devicetable.h include and clean up the OF
+  match table initializers.
+- Limit compile testing to 64-bit architectures because the high-speed
+  link clock rate exceeds the range of unsigned long on 32-bit systems.
+- Tear down the M-PHY lanes in reverse initialization order.
+- Link to v1: https://lore.kernel.org/r/20260909-tegra264-ufs-v1-0-e4a9831702a0@nvidia.com
 
-Checked against the Nord SID mapping, will fix it in v3.
+Signed-off-by: Kartik Rajput <kkartik@nvidia.com>
+---
+Kartik Rajput (4):
+      dt-bindings: ufs: Add nvidia,tegra264-ufs
+      scsi: ufs: Add UIC DEBUGSAVECONFIGTIME attribute and its field masks
+      scsi: ufs: hisi: Use VS_DEBUGSAVECONFIGTIME instead of a literal address
+      scsi: ufs: tegra: Add Tegra264 UFS host controller driver
 
-- Gourav Kumar
+ .../bindings/ufs/nvidia,tegra264-ufs.yaml          | 120 ++++
+ drivers/ufs/host/Kconfig                           |  13 +
+ drivers/ufs/host/Makefile                          |   1 +
+ drivers/ufs/host/ufs-hisi.c                        |   6 +-
+ drivers/ufs/host/ufs-tegra.c                       | 696 +++++++++++++++++++++
+ include/ufs/unipro.h                               |   6 +
+ 6 files changed, 838 insertions(+), 4 deletions(-)
+---
+base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
+change-id: 20260909-tegra264-ufs-92edda57c75a
 
->> +				iommu-ranges = <0x25800000 0xda600000>;
->> +			};
->> +
->> +			pixel {
->> +				iommus = <&apps_smmu_1 0x0943 0x0>;
->> +			};
->> +		};
->> +
->>  		pdc: interrupt-controller@b220000 {
->>  			compatible = "qcom,nord-pdc",
->>  				     "qcom,pdc";
->>
->> -- 
->> 2.34.1
->>
+Best regards,
+--  
+Kartik Rajput <kkartik@nvidia.com>
 
