@@ -1,45 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796088043;
-	b=u+KSdSQOBAEjmmDNIY7wb/zsyj7x9aZxqgVFJamdL3DeurnTxQpWMfbCrbevWFHCkiG+
-	 conVrNCbB+mJI8hUFJPQV12FdwyZBJQ8JVJqsijAnMTYOmblYk3kDJFZb0AHLYOCN5yOO
-	 vVRjA0xuAS5V9kCnqvljzZBXfbXmelxIddudV/ynnklqOAI34Wu3KOdpZdSuCHGlDwXQR
-	 W57I8jDC+xjErKqEd1f6nHpcDpXETfqSdaTz9RnBEsbqh9whgMIJ2gw2ZVOk/qzYutfHI
-	 nplAZjVfXTV6r1lHiZqCUYS8EVz8jnFeoeejgXMc/dTpCNgzHeQROfcYo205D1EsTcg==
+	t=1796088572;
+	b=UVsCn3kgynEPsBBYUdXhzMXLG8G8EalJa5uBukCdxu06lhizrbH9+L5KsepviXVfGOtW
+	 scCdlCNh5GGNixzZWwmF0CogG65g3vanhFOmAs2nTHGgCrUZmsqFLo7XVI06hCQgbPPWf
+	 cnBCFJwDXMLuN7LjxCwkLZ4EKvdcU+ZzTo0rU6W+dBY6BaF3+vaDOFSQA1RQB/XHvufW6
+	 aYfOdumtkSEjRcBAtqhgz2UOvXvo59M7ISDZNSW+Q2mPEDGpDadjkULOdMzOapRy+beMY
+	 YgSxHcM7dcrxU3QgAD/8PbP7LpqephxXmVEKpkZz8Us9Sw+ECJ4N73wyfyG2aHP0e3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088043;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Nr9x90NCRd8ZO68AdFmRGZPRcoF/jzeRE4Qx7/5DAzc=;
-	b=QlItJ7DUPUryVSE+gWK2gVA+z3fGHE77o27y2pvSGJnnItSOSxFESgOZ+rRzIOkengRz
-	 mJhndskquBPiMazKB4ObTIhIElW5w+RYqTosrqDWnEmxC6h0aH0zAUMUtYO0ZLhwWUfay
-	 TPpfXIp1Inz+gbYzQPVHOEdTWEnR9zaOmtecl4HvltseUgniL6FqVARDG+dOkkyhfOMIh
-	 L+PqQzKUMZh5JcB1wOTAAOLOSj8OFIwwX1/SQ+Vs6p0xGRnaV2goij6AhcaxlvvozlPWE
-	 UnmWVYN62Acpg7HkMQQooZ+t0+zlECnXMXCG+mG6uEBt129w3OiKnRppAX3ph299EXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088572;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=y/ShOjW6UrCdb/REceTTSJRag/Ev27Fyp5nFRgpg8v0=;
+	b=jutXxw+A2oEBedfF5w5DGB+9eZYudtrdG1/cXZcXgs9+H9rPLbz7dP/EpPVlWwYX2CxB
+	 jQsflVmTlhCOeZwZBnAqZdOiF0B4W0kDRDeAMsjQFNIoQ8nA4C5qwyB+O1cTsD9yKpKmT
+	 d7/pcsQ3BtiB1bo0IDqqcZf3Pv/NPRu9XJCi8pH8ktC4rnUadjjgAMSXkcRozMd5inatV
+	 c5f+u/hRA6NOHMgHM8w4sCF85lBBzA6N4KRhbbCASmUiXGhm89fYmRvpc2KNfxYQgVthM
+	 fylrHaYjhl9qtA2JBG26l/C3BEJ9oaLk+uqYGP6rhBvkVDchBiQTj4GWQLmvDI337NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRi+4W4i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TNftEGc8;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Rvkmx8+R;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6CBE606A320;
-	Tue,  1 Dec 2026 01:20:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 982F6606A320
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 01:29:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 982F6606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRi+4W4i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 738E41F00893;
-	Tue,  1 Dec 2026 01:20:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796088043;
-	bh=Nr9x90NCRd8ZO68AdFmRGZPRcoF/jzeRE4Qx7/5DAzc=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=HRi+4W4ii26MR8hdrCnmdzn2SA0dv6cTwxAeldDJLihJSLW4PQ5JBy3L12bZIwnW+
-	 AUrkQJ9O6wTqAgUu6HqDhQ+E4niopXc5DWP4Q+mPBeHJMFOROW7Sw8pZ4D4CcAf+QZ
-	 IdL7yeqwRc7MNso1GlFAgbFCO6UBC5b9hKrMIPev8hFSsMCHflIbr240aey+zlzFl2
-	 WUTtuAsFp/D8TZ8FTOPnyg551nk2QFQxOyhy6adNSdZnPMwwGKWlDUPs0BNcvmcOn4
-	 wr3dS8ZAnRwdfTopneRg0tK3M15b3q1CMV1cq31s+Au0Nw5AgEodzku0Kz5cO4dFwM
-	 7pnmD9tj1o1uA==
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TNftEGc8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Rvkmx8+R
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B10XJ2n3707256
+	for <devicetree@vger.kernel.org>; Tue, 1 Dec 2026 01:29:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=y/ShOjW6UrCdb/REceTTSJRa
+	g/Ev27Fyp5nFRgpg8v0=; b=TNftEGc87JvvSmVARaaJf17DAT+MFDmWoK6qYoBb
+	M6yVBpuSClThVQ8/A2G3RG0fE6GoS0ZHSuTlHgintyCKCxVYPrihnwc76UUkoMyU
+	dNVJk2JCTh1xqPZmPzraeo9KO0HjiTG5HqvX4yJTCipZ+K5g68i6ZPvNBkPGXzNV
+	SeTKSEpbnG7+H2hxNQ5WsKuoK64Qae9ZETTgdHacMPISuayPu5badVwpfqOJX9TV
+	ddb+oZ0oKqLkyrLlCbVxwO5D8DwTjsscBmMzEcRvyS2LPVg9IP7DWyr0027dmpj0
+	vKvrisjAY+nfxWRyE3ucgxQy7kxOG4ubw+QyjHz8tyk5uw==
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94wfv1s2-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 01:29:22 +0000 (GMT)
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b588e4bd7fso6721771c88.0
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 17:29:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796088562; x=1796693362; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=y/ShOjW6UrCdb/REceTTSJRag/Ev27Fyp5nFRgpg8v0=;
+        b=Rvkmx8+R7i3xbgQ+yHd5rXdGTZCPRcVPx3zRb018Ye9uIDbt+JAf97qCogvKNcIkSj
+         E+r8UDNRf+41TAJbhlMDyqyaOBd9jb+clMPTCpxBbS+rbdqohVcaSeGvACi/GwBOvYRt
+         4Eq3azUW2NKPIyaZEvkaTG5sTMFTw+d+NZE6DkQ3SYyEjGr+dRz0HMczBfGeKQFGSrFH
+         YuNtlMPrLsC8lBWwJoU9mJHwXoPaoJLweRnoqEZKBgW7eXPJTRNArk4Ehr1RcjIECWxZ
+         mmRB8U95pg5GaErHqBhQcAiG+rP7dTzK9uibHbSr0M21taXcvUxe+GsoiBEDK6etqcH7
+         TXFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796088562; x=1796693362;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y/ShOjW6UrCdb/REceTTSJRag/Ev27Fyp5nFRgpg8v0=;
+        b=igNk1S002RSAOvj9cDB1lkrn084wAfC/zvGKNSACEz6DE139vW5VqebVZO7bCPJQ5N
+         hQZoHso+6Z6ws8r0eW4BhgbV1+d+dcFUTYNRmGLF/24WzvRH4eSXC51kWkGKyo9xgmDK
+         r8by2KJh1iXUddh4h3U+kS/VGY2MG0ywWbLH7oIt1Dh+bAPx73ZV5aFl6f8rOpmyNdTC
+         V0yd+3+BiTJknTZERSRtnzXO0ZkcfrSx+NN3dpZDHdMX6RLgyCOcI1byUeR7Fl8Q1Ed8
+         9AkVqNSYKQ/X3iDd2twuN4qmLWiFmsBd0O73rN8DgahP28/lXOANuExTmIzox7JK1WHZ
+         dI2Q==
+X-Forwarded-Encrypted: i=1; AL+hErGolfatL0KmD7yF6edjVLMO63MitlWoY7ThcxamjgugvYDPRT+RjAvlGePP/mgIWSEtg+3SkPlBPXgh@vger.kernel.org
+X-Gm-Message-State: APuU4Z+mB/vXMX27m62NsLG49kuYF7N482xOLdY8+x5rgE683ZILYDxu
+	lwR8Q+SA2ILh8+WPmZv98p9zTE7TD617UMtjMpSjvlDhMLlPrGevBt4feg8sUHkYXDxt0LjqRw1
+	yLUCRza7rijc0lCBxSeyi3s6RN4AgMs2JDF2/aVT68tmdP1wC2Os+9/hwTV9KRDrw
+X-Gm-Gg: AZFdTZelC3Ud9L1b91RYVvRMNgIE2zunnbL2nTfS1AP82mF/iHgp6uIdiDJ/9VCRVtW
+	qk+AmxwxVlhzY8Ifo70coQhgIgLX7XwYiJpe75RY4PX7DIVrbrjJSY5hnRAofoq73JpRupd0neW
+	7IHMA85EwMiVdogTajSBKa8WbuF9jAwMxRinYGtbYbS3fIG/fwHceAVIk8h2ZgAD/TpG2IknlBQ
+	2t89DBD8qHqipM8ZRvsPU81u/UWrw8OhBzi2+POpT7ydqec7XD2xcVuJ4U5XlzJ56+WsHaPbiY8
+	T3TrACx5nDEBi22yWKXbdM7g2vpy136qe3vleUeGLWAyiOEe74xrM+mvkE/8W2WcluylZTvHfkw
+	m47ra/WyAO7MTsUYmdRM+ohx0SrUNo9wWyXWjb4kXKQsnckYQ3k3BJFOkBrqCh55cE3LPa47y1q
+	8ltBZD9mornT74iw==
+X-Received: by 2002:a05:701a:cc96:20b0:1b5:8265:33a7 with SMTP id a92af1059eb24-1b5826535c1mr20385769c88.17.1796088562020;
+        Mon, 30 Nov 2026 17:29:22 -0800 (PST)
+X-Received: by 2002:a05:701a:cc96:20b0:1b5:8265:33a7 with SMTP id a92af1059eb24-1b5826535c1mr20385744c88.17.1796088561542;
+        Mon, 30 Nov 2026 17:29:21 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm95397517c88.6.2026.11.30.17.29.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 17:29:21 -0800 (PST)
+Date: Tue, 1 Dec 2026 09:29:16 +0800
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Navya Malempati <navya.malempati@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org
+Subject: Re: [PATCH v2] arm64: dts: qcom: nord: Add RPMh sleep stats
+Message-ID: <aw4i7Pjz8PPMvK-R@QCOM-aGQu4IUr3Y>
+References: <20261130-nord_stats_node-v2-1-2ed355718ad7@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -49,396 +123,88 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 5/6] clk: siflower: Add SF19A2890 peripheral clock
- driver
-From: Brian Masney <masneyb@kernel.org>
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Paul Burton <paulburton@kernel.org>, Jiaxun Yang <jiaxun.yang@flygoat.com>, 
- Chuanhong Guo <gch981213@gmail.com>, Yao Zi <me@ziyao.cc>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261125-sf19a2890-sysm-v6-5-181875c10682@telaak.dev>
-References: <20261125-sf19a2890-sysm-v6-0-181875c10682@telaak.dev>
- <20261125-sf19a2890-sysm-v6-5-181875c10682@telaak.dev>
-Date: Mon, 30 Nov 2026 20:20:22 -0500
-Message-Id: <179608802262.336569.17840455953044526743.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12718; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=C1xmtE1yGwpMfsfne4I4SpJrkQ5MhxN6Wsj/wIetNbM=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLL5FO7kujbbd07PO86r47G3be95zs4zL+973z2/oOD3w
- ckqRTaHOkpZGMS4GGTFFFmW5BoVRKSusr13R5MFZg4rE8gQBi5OAZjIl+mMDJ8kvp+SPvRVZ+e5
- j6XmVTefZPMU+zxiO3rnQ93S6CVx3XEMv1lyLtY+MAsy7eGQ/3nAI+Uzs6Wa+3PNzVbSBT+MtU7
- 8YwUA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-nord_stats_node-v2-1-2ed355718ad7@oss.qualcomm.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAwNSBTYWx0ZWRfX4RxoiJLoVkDr
+ sSZeeDI1it0MqmgW+tYk1qVePzwNE0twhHOZMnS8SlRU4T7DACAUaFmkfQWZt66Pv+e96E6LcrG
+ gJdmApnMEzQx/s9ycN7G1hKhg03pZ28=
+X-Authority-Analysis: v=2.4 cv=BZ1NQbt2 c=1 sm=1 tr=0 ts=6b0e22f2 cx=c_pps
+ a=kVLUcbK0zfr7ocalXnG1qA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=ekM0m0mHu-vOeY2naEgA:9
+ a=CjuIK1q_8ugA:10 a=vr4QvYf-bLy2KjpDp97w:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-ORIG-GUID: FwOf5Sn4bk_QzqykSSUOhBwNHcbwJRNE
+X-Proofpoint-GUID: FwOf5Sn4bk_QzqykSSUOhBwNHcbwJRNE
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAwNSBTYWx0ZWRfX6DP4lCMapkFh
+ LzB9vDiehPZ0ynZt1Fw9JsLfsy2/eePBTzWMdcg3jJVOu48yOH6LOemh7jgcovfbBrSfFIuXeJq
+ tMSP4HY8UPrisOXXq+gWeuSkUT24oUMnhhvYLdEBqPmzuMU0exTyfx54A344ZL0dw+U13DvLOO1
+ rTL1bEIHcIW8GiF+GuzP6agavWbMV7qeu4T3Aka08YogzuEn/HXEzNs0w4Drhao1bJ3PuMx4Cgs
+ /YrILK1Wn4RREYGIfNX0SOj74LaJt6QmlG1bgJc9kIbFlxlEWboDZAoATTy/RqK4Ust6WlMdOox
+ fDI3bg2COPfgIlwFjhx2QB23GPy6OWOw8gpYZDlmUeclW4sFt1KJQZth6MWPNC21/kWmizpPi3A
+ zc8MfZ8wTP1AbUK2b1oONJa3q45NrXO5JcMMaJgRZ8waKXgG+vT8gDOKauM5myU7T6YAeDagJ53
+ a3xZquuINGRx3SEWGbA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 suspectscore=0 phishscore=0 bulkscore=0
+ malwarescore=0 impostorscore=0 clxscore=1015 spamscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010005
 
-Hi Joseph,
-
-> Each peripheral block of the Siflower SF19A2890 has a clock and reset
-> manager with the block's clock gates, its resets and a bus output enable
-> that the block needs to answer bus requests. Add a driver for the clock
-> gates. It turns the bus output on with the first gate and off with the
-> last, and leaves the resets to a reset driver, through an auxiliary
-> device.
+On Mon, Nov 30, 2026 at 10:40:26AM +0530, Navya Malempati wrote:
+> Add RPMh stats to read low power statistics for various subsystem
+> and SoC sleep modes.
 > 
-> Based on the driver in Chuanhong Guo's SF19A2890 branch, which handled
-> the resets too and described each block's bits with properties.
-> 
-> Link: https://github.com/981213/linux/commit/37c81bebaf54
-> Co-developed-by: Chuanhong Guo <gch981213@gmail.com>
-> Signed-off-by: Chuanhong Guo <gch981213@gmail.com>
-> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+> Signed-off-by: Navya Malempati <navya.malempati@oss.qualcomm.com>
 > ---
->  MAINTAINERS                                    |   1 +
->  drivers/clk/siflower/Kconfig                   |  12 +
->  drivers/clk/siflower/Makefile                  |   1 +
->  drivers/clk/siflower/clk-sf19a2890-periphcrm.c | 306 +++++++++++++++++++++++++
->  4 files changed, 320 insertions(+)
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 47a3a72a5d08..34ff7ec0b60e 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -25704,6 +25704,7 @@ L:	linux-clk@vger.kernel.org
->  S:	Maintained
->  F:	Documentation/devicetree/bindings/clock/siflower,sf19a2890-clk.yaml
->  F:	Documentation/devicetree/bindings/clock/siflower,sf19a2890-periph-crm.yaml
-> +F:	drivers/clk/siflower/clk-sf19a2890-periphcrm.c
->  F:	drivers/clk/siflower/clk-sf19a2890.c
->  F:	include/dt-bindings/clock/siflower,sf19a2890-clk.h
->  F:	include/dt-bindings/clock/siflower,sf19a2890-periph-crm.h
-> diff --git a/drivers/clk/siflower/Kconfig b/drivers/clk/siflower/Kconfig
-> index ad1b04b4bb9b..fa09bca275b4 100644
-> --- a/drivers/clk/siflower/Kconfig
-> +++ b/drivers/clk/siflower/Kconfig
-> @@ -9,3 +9,15 @@ config CLK_SF19A2890
->  	  and the muxes and dividers that feed the CPU, the buses and the
->  	  peripherals. The GIC timer runs from the CPU clock, so a kernel
->  	  for this SoC needs it built in.
-> +
-> +config CLK_SF19A2890_PERIPHCRM
-> +	bool "Clock driver for Siflower SF19A2890 peripherals"
-> +	depends on MACH_SIFLOWER_MIPS || COMPILE_TEST
-> +	default MACH_SIFLOWER_MIPS
-> +	select AUXILIARY_BUS
-> +	select RESET_CONTROLLER
-> +	help
-> +	  Supports the clocks of the peripheral clock and reset managers of
-> +	  the Siflower SF19A2890. Each peripheral block has one, with its
-> +	  clock gates, its resets and the bus output enable it needs to
-> +	  answer bus requests. The resets have a driver of their own.
-> diff --git a/drivers/clk/siflower/Makefile b/drivers/clk/siflower/Makefile
-> index 3f4d689f7d9b..c4f4e0b8820d 100644
-> --- a/drivers/clk/siflower/Makefile
-> +++ b/drivers/clk/siflower/Makefile
-> @@ -1,2 +1,3 @@
->  # SPDX-License-Identifier: GPL-2.0-only
->  obj-$(CONFIG_CLK_SF19A2890) += clk-sf19a2890.o
-> +obj-$(CONFIG_CLK_SF19A2890_PERIPHCRM) += clk-sf19a2890-periphcrm.o
-> diff --git a/drivers/clk/siflower/clk-sf19a2890-periphcrm.c b/drivers/clk/siflower/clk-sf19a2890-periphcrm.c
-> new file mode 100644
-> index 000000000000..0f0dc4e0e646
-> --- /dev/null
-> +++ b/drivers/clk/siflower/clk-sf19a2890-periphcrm.c
-> @@ -0,0 +1,306 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +
-> +/*
-> + * Siflower SF19A2890 peripheral clock and reset manager driver.
-> + *
-> + * Each managed block has three registers:
-> + *   RESET    at base + 0x0  - per-peripheral reset bitmasks
-> + *   CLK_GATE at base + 0x4  - one bit per clock gate
-> + *   BOE      at base + 0xc  - shared Bus Output Enable; bits [1:0] must be set
-> + *                             for any APB peripheral in the block to respond
-> + *
-> + * The resets are left to the reset driver, through an auxiliary device.
-> + */
-> +
-> +#include <linux/auxiliary_bus.h>
-> +#include <linux/clk-provider.h>
-> +#include <linux/device-id/of.h>
-> +#include <linux/idr.h>
-> +#include <linux/io.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/slab.h>
-> +#include <linux/spinlock.h>
-> +
-> +#include <dt-bindings/clock/siflower,sf19a2890-periph-crm.h>
-> +
-> +#define REG_CLK_GATE	0x4
-> +#define REG_BOE		0xc
-> +#define BOE_EN		GENMASK(1, 0)
-> +
-> +struct sf19a2890_periphcrm_gate {
-> +	const char *name;
-> +	u8 bit;
-> +	unsigned long flags;
-> +};
-> +
-> +struct sf19a2890_periphcrm_data {
-> +	const struct sf19a2890_periphcrm_gate *gates;
-> +	unsigned int num_gates;
-> +};
-> +
-> +struct sf19a2890_periphcrm {
-> +	void __iomem *base;
-> +	spinlock_t lock;	/* serializes gate and BOE updates */
-> +	struct clk_hw_onecell_data clk_data;
-> +};
-> +
-> +struct sf19a2890_periphclk {
-> +	struct sf19a2890_periphcrm *crm;
-> +	struct clk_hw hw;
-> +	u32 idx;
-> +};
-> +
-> +static inline struct sf19a2890_periphclk *hw_to_periphclk(struct clk_hw *hw)
-> +{
-> +	return container_of(hw, struct sf19a2890_periphclk, hw);
-> +}
-> +
-> +static int sf19a2890_periphclk_enable(struct clk_hw *hw)
-> +{
-> +	struct sf19a2890_periphclk *gate = hw_to_periphclk(hw);
-> +	struct sf19a2890_periphcrm *crm = gate->crm;
-> +	u32 reg;
-> +
-> +	guard(spinlock_irqsave)(&crm->lock);
-> +	reg = readl(crm->base + REG_CLK_GATE);
-> +	writel(reg | BIT(gate->idx), crm->base + REG_CLK_GATE);
-> +	writel(BOE_EN, crm->base + REG_BOE);
-> +
-> +	return 0;
-> +}
-> +
-> +static void sf19a2890_periphclk_disable(struct clk_hw *hw)
-> +{
-> +	struct sf19a2890_periphclk *gate = hw_to_periphclk(hw);
-> +	struct sf19a2890_periphcrm *crm = gate->crm;
-> +	u32 reg;
-> +
-> +	guard(spinlock_irqsave)(&crm->lock);
-> +	reg = readl(crm->base + REG_CLK_GATE);
-> +	reg &= ~BIT(gate->idx);
-> +	writel(reg, crm->base + REG_CLK_GATE);
-> +	if (reg == 0)
-> +		writel(0, crm->base + REG_BOE);
-> +}
-> +
-> +static int sf19a2890_periphclk_is_enabled(struct clk_hw *hw)
-> +{
-> +	struct sf19a2890_periphclk *gate = hw_to_periphclk(hw);
-> +	struct sf19a2890_periphcrm *crm = gate->crm;
-> +
-> +	return !!(readl(crm->base + REG_CLK_GATE) & BIT(gate->idx));
-> +}
-> +
-> +static const struct clk_ops sf19a2890_periphclk_ops = {
-> +	.enable = sf19a2890_periphclk_enable,
-> +	.disable = sf19a2890_periphclk_disable,
-> +	.is_enabled = sf19a2890_periphclk_is_enabled,
-> +};
-> +
-> +#define GATE(_name, _bit, _flags) { .name = _name, .bit = _bit, .flags = _flags }
-> +
-> +#define CRM_DATA(_g)							\
-> +	{								\
-> +		.gates = sf19a2890_##_g##_gates,			\
-> +		.num_gates = ARRAY_SIZE(sf19a2890_##_g##_gates),	\
-> +	}
-> +
-> +static const struct sf19a2890_periphcrm_gate sf19a2890_gmac_gates[] = {
-> +	[CLK_GMAC_BUS] = GATE("gate_gmac", 0, 0),
-> +	[CLK_GMAC_REG] = GATE("gate_gmac_pclk", 1, 0),
-> +	[CLK_GMAC_TX_REF] = GATE("gate_gmac_byp_ref", 2, 0),
-> +	[CLK_GMAC_TSU] = GATE("gate_ethtsu", 3, 0),
-> +};
-> +
-> +static const struct sf19a2890_periphcrm_data sf19a2890_gmac_crm =
-> +	CRM_DATA(gmac);
-> +
-> +static const struct sf19a2890_periphcrm_gate sf19a2890_wlan24_gates[] = {
-> +	[CLK_WLAN24_AXIS] = GATE("gate_wlan24_axis", 0, 0),
-> +	[CLK_WLAN24_AXIM] = GATE("gate_wlan24_axim", 1, 0),
-> +	[CLK_WLAN24_PLF] = GATE("gate_wlan24_plf", 2, 0),
-> +};
-> +
-> +static const struct sf19a2890_periphcrm_gate sf19a2890_wlan5_gates[] = {
-> +	[CLK_WLAN5_AXIS] = GATE("gate_wlan5_axis", 0, 0),
-> +	[CLK_WLAN5_AXIM] = GATE("gate_wlan5_axim", 1, 0),
-> +	[CLK_WLAN5_PLF] = GATE("gate_wlan5_plf", 2, 0),
-> +};
-> +
-> +static const struct sf19a2890_periphcrm_data sf19a2890_wlan24_crm =
-> +	CRM_DATA(wlan24);
-> +
-> +static const struct sf19a2890_periphcrm_data sf19a2890_wlan5_crm =
-> +	CRM_DATA(wlan5);
-> +
-> +static const struct sf19a2890_periphcrm_gate sf19a2890_rf_gates[] = {
-> +	[CLK_RF_TEST] = GATE("gate_rf_dft", 0, 0),
-> +	[CLK_RF_AXIS] = GATE("gate_rf_axis", 1, 0),
-> +	[CLK_RF_BOOT] = GATE("gate_rf_boot", 2, 0),
-> +	[CLK_RF_LP] = GATE("gate_rf_lp", 3, 0),
-> +};
-> +
-> +static const struct sf19a2890_periphcrm_data sf19a2890_rf_crm =
-> +	CRM_DATA(rf);
-> +
-> +/* Nothing describes a consumer of usb_axim, and gating it is not safe */
-
-Please give a little more detail about this issue in a comment. Can the
-CLK_IS_CRITICAL go away once there is a consumer for usb_axim?
-
-> +static const struct sf19a2890_periphcrm_gate sf19a2890_usb_gates[] = {
-> +	[CLK_USB] = GATE("gate_usb", 0, 0),
-> +	[CLK_USB_AXIM] = GATE("gate_usb_axim", 2, CLK_IS_CRITICAL),
-> +	[CLK_USB_PHY_REF] = GATE("gate_usbphy_ref", 3, 0),
-> +};
-> +
-> +static const struct sf19a2890_periphcrm_data sf19a2890_usb_crm =
-> +	CRM_DATA(usb);
-> +
-> +static const struct sf19a2890_periphcrm_gate sf19a2890_spi_gates[] = {
-> +	[CLK_SPI_APB] = GATE("gate_spi_apb", 4, 0),
-> +	[CLK_SPI_SSP] = GATE("gate_spi_ssp", 5, 0),
-> +};
-> +
-> +static const struct sf19a2890_periphcrm_data sf19a2890_spi_crm =
-> +	CRM_DATA(spi);
-> +
-> +/* UART0 carries the console from the bootloader on */
-> +static const struct sf19a2890_periphcrm_gate sf19a2890_uart_gates[] = {
-> +	[CLK_UART0_APB] = GATE("gate_uart0_apb", 0, CLK_IS_CRITICAL),
-> +	[CLK_UART1_APB] = GATE("gate_uart1_apb", 1, 0),
-> +	[CLK_UART2_APB] = GATE("gate_uart2_apb", 2, 0),
-> +	[CLK_UART0] = GATE("gate_uart0", 4, CLK_IS_CRITICAL),
-> +	[CLK_UART1] = GATE("gate_uart1", 5, 0),
-> +	[CLK_UART2] = GATE("gate_uart2", 6, 0),
-> +};
-> +
-> +static const struct sf19a2890_periphcrm_data sf19a2890_uart_crm =
-> +	CRM_DATA(uart);
-> +
-> +#define SINGLE_CRM(_name)						\
-> +	static const struct sf19a2890_periphcrm_gate sf19a2890_##_name##_gates[] = { \
-> +		GATE("gate_" #_name, 0, 0),				\
-> +	};								\
-> +	static const struct sf19a2890_periphcrm_data sf19a2890_##_name##_crm = \
-> +		CRM_DATA(_name)
-> +
-> +SINGLE_CRM(i2c0);
-> +SINGLE_CRM(pwm);
-> +SINGLE_CRM(timer);
-> +SINGLE_CRM(wdt);
-> +SINGLE_CRM(gpio);
-> +
-> +static DEFINE_IDA(sf19a2890_periphcrm_ida);
-> +
-> +static void sf19a2890_periphcrm_ida_free(void *data)
-> +{
-> +	ida_free(&sf19a2890_periphcrm_ida, (uintptr_t)data);
-> +}
-> +
-> +static int sf19a2890_periphcrm_probe(struct platform_device *pdev)
-> +{
-> +	const struct sf19a2890_periphcrm_data *data;
-> +	struct sf19a2890_periphclk *gates;
-> +	struct sf19a2890_periphcrm *crm;
-> +	struct device *dev = &pdev->dev;
-> +	struct auxiliary_device *adev;
-> +	u32 valid_gates = 0;
-> +	unsigned int i;
-> +	int ret, id;
-> +	u32 reg;
-> +
-> +	data = device_get_match_data(dev);
-> +	if (!data)
-> +		return -EINVAL;
-> +
-> +	crm = devm_kzalloc_flex(dev, *crm, clk_data.hws, data->num_gates);
-> +	if (!crm)
-> +		return -ENOMEM;
-> +
-> +	crm->clk_data.num = data->num_gates;
-> +
-> +	gates = devm_kzalloc_objs(dev, *gates, data->num_gates);
-> +	if (!gates)
-> +		return -ENOMEM;
-> +
-> +	crm->base = devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(crm->base))
-> +		return PTR_ERR(crm->base);
-> +
-> +	spin_lock_init(&crm->lock);
-> +
-> +	/*
-> +	 * Clear any stale bits outside the block's gates so the BOE-disable
-> +	 * check in periphclk_disable() works correctly.
-> +	 */
-> +	for (i = 0; i < data->num_gates; i++)
-> +		valid_gates |= BIT(data->gates[i].bit);
-> +	reg = readl(crm->base + REG_CLK_GATE) & valid_gates;
-> +	writel(reg, crm->base + REG_CLK_GATE);
-
-Rather than writing to these registers, could you store the valid gates,
-and in periphclk_disable() and test "!(reg & crm->valid_gates)" instead?
-
-> +
-> +	for (i = 0; i < data->num_gates; i++) {
-> +		const struct clk_parent_data parent = { .index = i };
-> +		struct clk_init_data init = {
-> +			.name = data->gates[i].name,
-> +			.ops = &sf19a2890_periphclk_ops,
-> +			.parent_data = &parent,
-> +			.num_parents = 1,
-> +			.flags = data->gates[i].flags,
+> Changes in v2:
+> - add the stats node in nord.dtsi as this change is not variant specific.
+> - remove the stats node from the nord-embedded.dtsi.
+> - Link to v1: https://patch.msgid.link/20261128-nord_stats_node-v1-1-bf12bd1afdb2@oss.qualcomm.com
+> 
+> To: Bjorn Andersson <andersson@kernel.org>
+> To: Konrad Dybcio <konradybcio@kernel.org>
+> To: Abel Vesa <abelvesa@kernel.org>
+> To: Rob Herring <robh@kernel.org>
+> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+> To: Conor Dooley <conor+dt@kernel.org>
+> Cc: linux-arm-msm@vger.kernel.org
+> Cc: devicetree@vger.kernel.org
+> ---
+>  arch/arm64/boot/dts/qcom/nord.dtsi | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
+> index 56778dd444e4..c4100208bde6 100644
+> --- a/arch/arm64/boot/dts/qcom/nord.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/nord.dtsi
+> @@ -2386,6 +2386,11 @@ pdc: interrupt-controller@b220000 {
+>  			interrupt-controller;
+>  		};
+>  
+> +		sram@c30f000 {
+> +			compatible = "qcom,rpmh-stats";
+> +			reg = <0x0 0x0c30f000 0x0 0x400>;
 > +		};
 > +
-> +		gates[i].crm = crm;
-> +		gates[i].idx = data->gates[i].bit;
-> +		gates[i].hw.init = &init;
-> +		crm->clk_data.hws[i] = &gates[i].hw;
-> +
-> +		ret = devm_clk_hw_register(dev, &gates[i].hw);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret,
-> +					     "failed to register gate %u\n", i);
-> +	}
-> +
-> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
-> +					  &crm->clk_data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Each block gets a reset device of its own, so they need distinct IDs */
-> +	id = ida_alloc(&sf19a2890_periphcrm_ida, GFP_KERNEL);
-> +	if (id < 0)
-> +		return id;
-> +
-> +	ret = devm_add_action_or_reset(dev, sf19a2890_periphcrm_ida_free,
-> +				       (void *)(uintptr_t)id);
-> +	if (ret)
-> +		return ret;
-> +
-> +	adev = __devm_auxiliary_device_create(dev, KBUILD_MODNAME, "reset",
-> +					      (void __force *)crm->base, id);
 
-Rather than passing the __iomem pointer, create the MMIO regmap here
-and use dev_get_regmap() in the reset driver.
+The node should be placed in order of unit address.
 
-Brian
+Shawn
 
--- 
-Brian Masney <masneyb@kernel.org>
+>  		tsens0: thermal-sensor@c22c000 {
+>  			compatible = "qcom,nord-tsens",
+>  				     "qcom,tsens-v2";
+> 
+> ---
+> base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
+> change-id: 20261127-nord_stats_node-2e73e579b864
+> 
+> Best regards,
+> --  
+> Navya Malempati <navya.malempati@oss.qualcomm.com>
+> 
+> 
