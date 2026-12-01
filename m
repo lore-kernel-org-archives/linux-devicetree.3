@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133112;
-	b=rEBSKQLeQPUysBvz5rVQkemq/TInQlrRYgq6jumZbKku09oB5bpQxwudJVl6gb2al+dz
-	 Cfa+Xfn/g3k/t1W7w3CJGTzouNO7xocMF6sgExlCiAnmrDcyYZi5yaGIDd8SjgPQziAGQ
-	 p/ef1yynTY7Z4jbuo12I9r4jFXSOc/iWYaUEzOMsqF+VE0pAqyQvoBQhzT5RN6pBSWH/+
-	 jcZe80bhWPfil1XUbaWLw/9sZAv3Yh8DeMFNnHekjWk/UY0BY5UI2TomIA5Rk4/wYuiMZ
-	 byporDbLF+0pTpkZSX8IccTKnohH1vlMMLQAyBL6neEVBGXJn6mhSS6DakrELUKE0KQ==
+	t=1796133122;
+	b=b9+FfIFIQVz+1bXq4HBvJsijFHmZdKCym+kFlWIsykdXDv3+BQvnuF8O2KL6v4pbYfPZ
+	 ZD2d3dS5Vv3aVufm1nWzncupJy0x5/IDQayLm+5DxJEbX4vAWt6JgbwKyTK0r2ETbLii+
+	 S7/fnPI0DEtlGT+qjk7BESZemfC+e3M9bwGx9mdx7R++xzqOaVZ0KLG2veCBu0PG3ySBU
+	 9OEtZYRogMUYCfrXjaKB16aIY/f2BQWxI2mIA6o+jII1Q7Eqn46ITYroX3JEz5hoameOf
+	 ybJB1x2sLpv/ExvCvd+Qx3c5mhMm4sPUSdHFi9CjQ1s50H4zl9uB6DN4Inu1IECSrzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133122;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=c1xbJZMDrKkTtOtLVsnH1N2rDPLg8A1T+6n9SaaWoe8=;
-	b=orUVic+WRHusfMmwfVr2KfrP8XuC834CAcKKCNat4qJrIi0BdLcsEuDuK2+246jWM+4O
-	 Rk2ImnOsVlNabMFKsTbfNj+SRYQryBcyIdydt+wJOA9jwC342XIP/q2CHj6DHXn+GOqrh
-	 +XeA744oQb0lnxkFedgzuhW4bR9wsw50OExBJqTw00qiVcabktV3WTwcELkknUWqY1OdL
-	 5hOOmU9r9gheUpHR4BblkDVUtVsPdBRZjZI8L9fMlqy8IJM7b4/VT78qu9i3mK3qEBWnk
-	 wgFJHFCMyf4zWQKsXCJWbymG1rWNOB/ho7/M9igolsKePpZhV4s+0/g/AF5cvzTnZWw==
+	bh=c1xtUjxp4qU/6JfhhlCgnI7PP/5b3kgXpcwmBRL728s=;
+	b=ilrNNifP/oKgv8ck0hh8ivi81+M4YOBJnCmcZiMpjQ5AUL42H8kjvgGG7ZGTnbZZmmUa
+	 H7JXBTMOyKdSfn7FoY24+3dNTetz32Xt2zVpp7k0ABNVI/pZ2PtnfXRe3Q6cfVN9C+Sdn
+	 vlAfag61V3RQxc6kCgAtygiAGpknLAudiB7mlNhMJmAy2w5iRwRta8yHj+FHhzpElk0hd
+	 ApdniGw9LObXPulLJRTHKPSirFtlYtcIVnGyAL4zACsP1J+wvjs4M5l1L7IVeBNC3PAJo
+	 lfTPOf0P/XukmzthwCw2jh+WarfMxpFTHfJ+UzFDT8QLs3hIuIt9zrnRqR5uXtamuYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BIfZbs1m;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a6hwxZCP;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8EB8606A325
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 13:51:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8EB8606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A5C606A325
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 13:52:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27A5C606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BIfZbs1m
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-15dd124bbe7so587500c88.1
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 05:51:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a6hwxZCP
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38699cf08dfso16277026eec.1
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 05:52:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796133111; x=1796737911; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=c1xbJZMDrKkTtOtLVsnH1N2rDPLg8A1T+6n9SaaWoe8=;
-        b=BIfZbs1mvXAxPWqCPp7zHrQryChnHqpmXe7Z+qwQqyzJn7typrkYckspDTNsAOg1Hl
-         Ndrb+KtYb7giYBl84xLUqtu866zrMU5bvvEI6OAvEQhJrpZ8gWf1/n4NGV2mDC1oMwRn
-         F5Jk51A53LZmghmbI5IgHRGY+9uUtQItlfXaUSvOCXfQHV14U9zM4zw87FAIfU45km3P
-         4fgwR2vuYHsjobg5oha853VBHTuAPTObyQPGt2aWqhA4JinvMV+goQGcR3RV8qAtUw/x
-         C3JEjem/P1+3GsWm+WcGTou67UppupnwhttTaicUMJdYp0KKTlDIfhBYM0jF/VLGKy99
-         PqOA==
+        d=gmail.com; s=20260707; t=1796133121; x=1796737921; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=c1xtUjxp4qU/6JfhhlCgnI7PP/5b3kgXpcwmBRL728s=;
+        b=a6hwxZCPYXMD2aj97iXEz/ICPvnTBayvj5eU190eO3UZRikAVv2WyoC6hODvRAfPbp
+         IEDB/8H7X8NpoUyZRiVpDgrm11RS/Fh6XKFPjKdtskrSYiYGdhKV8QIVYevbzjHY2vOQ
+         kcIsckqBRz48k+sFJZmkGhpuqHp3rIc6i1+u9FYE3mQKYIhSEwcqgBN+ISjHsX7ZtRna
+         jnwI7VsP9X8f2G3h+iqM2WQIr84ssespW3gY6adw+hWX5VFfgGxbhY9mp0wLohum5Pdt
+         QBBqEfqRCRzeTlIwek4hE5lbfhynbF2Pus2FzJ/W/vizmeMHdZlqmmGo/UFSxKKAEG0E
+         oulQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796133111; x=1796737911;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=c1xbJZMDrKkTtOtLVsnH1N2rDPLg8A1T+6n9SaaWoe8=;
-        b=2cTNaazHyaDWJErxOM6yxDjnmslL7KSxq9KFuzIKiXQ199an/DNeureO464yTKraaZ
-         /oJhVEkG/BgDYAN+TSumqLWam7WEmp1g2iH0H2zuWtjlctuV7WPZk7m9Q10Y1lHcbXeu
-         2CjqKq0btHvn3v0xM+2flmosd/hDsOg8Vh0qAO28ULXLNDn3cXDVWXavKtZveTWuNB/y
-         e37k3dOVREYiY52iME197CjvBzhqtZDhPrc1Kq5kKdSpn1kUy353VUfC0PCAz2dC9Tu1
-         D1XmCGxoiG/6NjZzrOIa8f4WCzD83k1C1ey3O3LbUW7sS9t/7I+fSh3tfLY5eKEqHSRa
-         vbEg==
-X-Forwarded-Encrypted: i=1; AL+hErF0bsCXbh92KqYiL7c924sQEhCIb4Hk4CenOwSkIEotXgXK2HtDS7T86YFA1bFSn49YhM3d+2n0DRZt@vger.kernel.org
-X-Gm-Message-State: APuU4Z/BqdVrUexz/8z6y+iDNKHJLI9Q0Ef6h5gI5ax31OxopGBYFCtE
-	6wf3uKv1eF1TWdeaZnwy1JFFWZUm1BBIf+UIn3agEYeZr+p1mPGfSvob
-X-Gm-Gg: AZFdTZeQeMvZh2iS5lS6b3Ve9UVIH6ztJnX9ZkP6ZwwWApflUrloSxdSu1IQ1R4ejDk
-	VK7SIN8U1SvqHmnuQNLxmlRWm6IzD5OmmWXOIx6ZjE1t7kq211V9LqmrjdNvMpCIwU2slSTKeHK
-	uzYXhQEfCUxXdqCyh3u5DdezOwQ0X3JvisK35hDR0SlOyILTlVdI4Sv8rVqaLoJyU2vnZsQbFIH
-	3qbR22b372hQe3q3b86ZrezgRxP3tbRPBiHFm1UIaCTMafmlCBeq1QMGHV+wPGCG/rSX9dUVQzY
-	OPHJN0Bf4lDUHe4A2/K8AuHaloriqQrRJJD9ajp2B0taw6wQwcj/LfN/hHBCJvd+P4ZBemV/L6c
-	9ALwcIDg1Qu8EuKGZdiH80ifO2Wum4kTcxNPha5/xnX9c5HDaRiZp/Ol9MFOG/P8IQcwKzYHabo
-	u0KIT/e0V9U8wITbBltlvaBJ5TN/HR5PqHDAyIsDXKXBSVC60/GSsI6AyyMmuOV0j/Chbyf/ZKg
-	Y/+3wddv1tQFFkKY0OhHjcTKuEuwd7FlVdkzR3lCwOHV1Ws/dVcmdCRmmk9BRBl8rE706l2HiYQ
-	HP+bOzgwNXwX6GGfUjN6QCsUYrVKbpa5XYDaziLTC72lWBtjwBFD0B6yy53dxHvPZVosO3Q8z26
-	cdQpqe3o=
-X-Received: by 2002:a05:7300:8188:b0:382:61d0:f375 with SMTP id 5a478bee46e88-3856e63b050mr52865492eec.7.1796133110636;
-        Tue, 01 Dec 2026 05:51:50 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796133121; x=1796737921;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c1xtUjxp4qU/6JfhhlCgnI7PP/5b3kgXpcwmBRL728s=;
+        b=lCy+rKsoQeASSbmxXbQDfGx/h8gs88c5iVntu3hPdYfGM95tBAg3+8nCOXjidTWBXk
+         10Dx3AsU6aSIxVk0Ul/gQ9W5mvpIkLXfP13WZBw/AS/PkaBCCRQAw9NDAgHDbd+Rt2sF
+         gF0xPrL8xl8AAoRDaRfPqTuubdRDKegSJK7YIH1d1HShi7tL/nW4+x1jFATciV+CE47U
+         JGnAqQCgyljkJCQ4Sexndf4Nnbn7eeqPY7ky00Rzav4vDcOaJSAFsVF5f5s2gvlPTUfa
+         CnQjg1Pf2h7QcRDpydvYK9o+9vd9aw29FwqqLH0HwUHNUz5rhY1x1OSS+/SNyLxsorHa
+         exJg==
+X-Forwarded-Encrypted: i=1; AL+hErGbK+eUPlgRWeW64ly+kSkA99dQKsAhBtHtwkQ/IQe7YnblNXw/7IYoVyCZF4BHKv3GmF2+psSsc/Hk@vger.kernel.org
+X-Gm-Message-State: APuU4Z962rh3jFUaP/hHMsanCbGM6wdmIu8chq2iSMtlsDLAhHZdk91L
+	N0NDXI6/Nw2gmu+vf0WdB9ACpohYuzQezPBPvkDWkDTsWpocxO1ttzZ/
+X-Gm-Gg: AZFdTZdlVsumZBZu6KFYT51rKBcr56XRWj9jMuKdw3lTvgLNXXpMkTp/MXJt5rlNPvX
+	OlpS8Yk3qdYRRPWNj1YFGcgqjdjhZZTIXtVB03BrpHnZnJXH/pA9iHOYANUgJB+q+xFeN37a4mU
+	VJapzcwHPnDwxjKToLdr3hUKTQPc4cZ0jvHLVP4dW+77fpY73jFju383hR0Sl4Jx3gOug+nCNeC
+	n5Fik9PB9nvTzYhdRMy810/SaAzHWGB5DlRM5qaCs9pBhlyNh/vNqImHA7a2HAueINlLf/TIgWl
+	InKY+/FncuKBJQikAcM0H6tlfjUBhE2BTOtNUo7aA4YtBpObWN8wFxPR9isVel7bVeRkzH90hGz
+	jT5OydW+TJYOHYECqnM+tU9GFw8Eb1EPJzZNahSlLzjN5lg5NcPvZqckVDlIq1CvE/9t0zWlJj1
+	joqOygf7goaUeVOXu/mc4Z00LnKNaRm8NBEkOyR4rGGfjDl+4IiuAcqQFC9VvcyXjGnXaZFYZWr
+	fLZXOe/teTPAyK079UcjJ64dxVoroJQsuAyboX/yH9UPNnJv8OHSzQcedhstr5N+PCz550Nc+B9
+	K2efahe+2dpnC7U8RpejZfyAvM+ZjX8CS2IisNUYn3GLo21sX+ThchV4MnOLrU+mNXuGs1voiTR
+	fXhLNmGncb+LRGDaSCJEfJ8iQyGJA
+X-Received: by 2002:a05:693c:87d1:20b0:386:a816:ca16 with SMTP id 5a478bee46e88-386a816ce29mr25392184eec.15.1796133121216;
+        Tue, 01 Dec 2026 05:52:01 -0800 (PST)
 Received: from Sobhana.localdomain ([157.51.214.229])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385646633d0sm187307359eec.3.2026.12.01.05.51.39
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385646633d0sm187307359eec.3.2026.12.01.05.51.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:51:50 -0800 (PST)
+        Tue, 01 Dec 2026 05:52:00 -0800 (PST)
 From: Sreeshankar K <sreeshankar0910@gmail.com>
-Subject: [PATCH v17 0/8] Add initial support for Qualcomm SM7250 SoC
-Date: Tue, 01 Dec 2026 13:51:36 +0000
-Message-Id: <20261201-sm7250-v17-0-1477c54422e1@gmail.com>
+Date: Tue, 01 Dec 2026 13:51:37 +0000
+Subject: [PATCH v17 1/8] dt-bindings: clock: Add SM7250 global clock
+ controller
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,9 +96,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOjQDmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDM11FJSSM
- xLz0lN1M1OAAkpGBkZmhkYGhrrFueZGpga6JkZmqYZmyWZJaYYWSkDFBUWpaZkVYJOiY2trAfJ
- n+mdZAAAA
+Message-Id: <20261201-sm7250-v17-1-1477c54422e1@gmail.com>
+References: <20261201-sm7250-v17-0-1477c54422e1@gmail.com>
+In-Reply-To: <20261201-sm7250-v17-0-1477c54422e1@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
@@ -114,191 +115,230 @@ Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-pm@vger.kernel.org, Sreeshankar K <sreeshankar0910@gmail.com>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Petr Vorel <pvorel@suse.cz>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+ Petr Vorel <pvorel@suse.cz>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796133099; l=8930;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796133099; l=7996;
  i=sreeshankar0910@gmail.com; s=20261029; h=from:subject:message-id;
- bh=YkkCW1K8p0CACmCGdL4Eu6dYEGqjSFdArY3U79kl0uo=;
- b=bZ8Kll/IggIn4y5/cDmgR9zepWUxtvt7p3S8EH/MebhY0O2Dy3jwK4//gFkY3nMIEMKexrW6v
- obnYq+7WLx7C9vPxzQDe3KKZWcxDbgG02BF1kQjwrJvbP+O8SlgiaGe
+ bh=fLsJHIIp+A1fRbmcPhaJUsbgSlKgIJkUMcxu6+z7rsI=;
+ b=e6IMwRzpJ5qnh69FlwRU0A5zAmBAIELtZ8zHo39eZeMBWzwC82AHEsSUD2o5Od/k8dZl6gd+r
+ /yA9t8PQDSKBGsLRE/nD43h8e/5v2XXketvTchXLPoXWBtMVFbRpRvX
 X-Developer-Key: i=sreeshankar0910@gmail.com; a=ed25519;
  pk=CGSHduvtn2hwLCNRXRc9s/fh6X8PH/zNdp08zC8hOuQ=
 
-This patchset introduces foundational upstream support for the Qualcomm SM7250
-SoC (internally codenamed Lito).
+Add device tree bindings for global clock controller on SM7250 SoC.
 
-SM7250 is an ARMv8.2-A platform manufactured on a 7nm process, featuring an
-octa-core Kryo 475 CPU configuration (1x Prime Cortex-A76, 1x Gold Cortex-A76,
-and 6x Silver Cortex-A55) and Adreno 620 GPU.
-
-This patchset is organized as follows:
-> Document relevant device tree bindings (SoC ID, Kryo 475 CPUs, SCM, PDC,
-RPMh clocks/power domains, GCC and cpufreq hardware).
-> Add driver support for SM7250 in socinfo, rpmh-clk, rpmhpd, and GCC.
-> Add the base SoC DTSI (sm7250.dtsi) defining the cpus, PSCI,
-interrupt controllers, clock providers, power domains, and reserved memory.
-
->-----------------------------------------------------------------------------<
-Merged patches:
-dt-bindings: arm: qcom,ids: Add SoC ID for SM7250
-soc: qcom: socinfo: Add SM7250 SoC ID
-dt-bindings: clock: qcom,rpmhcc: Document RPMHCC compatible
-clk: qcom: rpmh: Add SM7250 rpmh clocks
-dt-bindings: power: qcom,rpmhpd: Document RPMh power domain for SM7250
-pmdomain: qcom: rpmhpd: Add RPMh power domains
-dt-bindings: arm: cpus: Document Kryo 475 CPUs
-dt-bindings: interrupt-controller: qcom,pdc: Document SM7250 PDC
-
-Pending patches:
-dt-bindings: clock: Add SM7250 global clock controller
-clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
-thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
-dt-bindings: thermal: lmh: Document SM7250 LMh
-thermal/qcom/lmh: Add support for Qualcomm SM7250
-dt-bindings: firmware: qcom,scm: Document SM7250 SCM
-dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
-arm64: dts: qcom: Add SM7250 devicetree file
->------------------------------------------------------------------------------<
-
-Changelog [v17]:
-[PATCH v17 3/8] dt-bindings: clock: Add SM7250 global clock controller
-> Move dt-bindings definition to qcom,gcc-sm6350.yaml as per suggestion
-
-https://lore.kernel.org/linux-arm-msm/20261201-sm7250-v16-0-ff2a373e16d3@gmail.com/T/#t
-Changelog [v16]:
-[PATCH v16 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
-> Make flags unsigned int
-> Wrap the commit message lines to 72 characters
-> Rename mapping arrays to cluster_cpu0x_map
-
-Link [v15]: https://lore.kernel.org/linux-arm-msm/20261116-sm7250-v15-0-6acbb232fef8@gmail.com/t/#t
-Changelog [v15]:
-[PATCH v15 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
-> Update the patch to fix apply conflicts with Linux 7.4-rc3
-
-Link [v14]: https://lore.kernel.org/linux-arm-msm/20261106-sm7250-v14-0-7d167e993f9c@gmail.com/t/#t
-Changelog [v14]:
-Fixed various issue found from Sashiko's review, Link: https://sashiko.dev/#/patchset/20261104-master-v13-0-355b65c6f764%40gmail.com
-
-Link [v13]: https://lore.kernel.org/linux-arm-msm/20261104-master-v13-0-355b65c6f764@gmail.com/t/#t
-Changelog [v13]:
-Fixed various issue found from Sashiko's review, Link: https://sashiko.dev/#/patchset/20261104-master-v12-0-57fbe9eef978%40gmail.com
-[PATCH v13 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
-> Switch to match data mapping instead of hardcoded 4-4 cpu configuration.
-[PATCH v13 5/8] thermal/qcom/lmh: Add support for Qualcomm SM7250
-> Add 6-2 cpu configuration LMh support for SM7250 SoC.
-[PATCH v13 8/8] arm64: dts: qcom: Add SM7250 devicetree file
-> Place the nodes in acesending order.
-
-Link [v12]: https://lore.kernel.org/linux-arm-msm/20261104-master-v12-0-57fbe9eef978@gmail.com/T/#t
-Changelog [v12]:
-[PATCH v12 1/6] dt-bindings: clock: Add SM7250 global clock controller
-> Move dt-binding definition to qcom,gcc-sm8250.yaml. The device tree
-schema of SM7250 matches with SM8250 for clock-controller node.
-[PATCH v12 5/6] dt-bindings: thermal: lmh: Document SM7250 LMh
-> Add LMh compatible.
-[PATCH v12 6/6] arm64: dts: qcom: Add SM7250 devicetree file
-> Remove cluster wise sorting of cpus.
-> Add LMh node.
-
-Link [RESEND v11]: https://lore.kernel.org/linux-arm-msm/20261029-master-v11-0-2c29e382162c@gmail.com/T/#t
-Link [v11]: https://lore.kernel.org/linux-arm-msm/20261016042432.824-1-sreeshankar0910@gmail.com/T/#t
-Changelog [v11]:
-[PATCH v11 2/5] clk: qcom: Add Global Clock Controller (GCC) driver
-> Drop hw_ctl clock branches
-> Populate default values for GDSCs
-
-Link [v10]: https://lore.kernel.org/linux-arm-msm/20261015051926.13752-1-sreeshankar0910@gmail.com/T/#t
-Changelog [v10]:
-[PATCH v10 2/6] clk: qcom: Add Global Clock Controller (GCC) driver
-> Update .halt_check and .ops are per the review.
-
-Link [v9]: https://lore.kernel.org/linux-arm-msm/20260901092447.3028-1-sreeshankar0910@gmail.com/T/#t
-Changelog [v9]:
-[PATCH v9 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
-> Make all clk_init_data instances const across the driver.
-
-Link [v8]: https://lore.kernel.org/linux-arm-msm/20260901070717.20513-1-sreeshankar0910@gmail.com/T/#t
-Changelog [v8]:
-Same as v7. Resending the full patchset as v8 due to a transmission interruption during v7.
-
-Link [v7]: https://lore.kernel.org/linux-arm-msm/20260901064357.20055-1-sreeshankar0910@gmail.com/T/#t
-Changelog [v7]:
-[PATCH v7 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
-> Fixed missing (struct device *dev) in gcc_sm7250_clk_regs_configure
-
-Link [v6]: https://lore.kernel.org/linux-arm-msm/20260824150156.1310-1-sreeshankar0910@gmail.com/T/#t
-Changelog [v6]:
-[PATCH v6 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
-> Make all clk_init_data instances const across the driver.
-
-Link [v5]: https://lore.kernel.org/linux-arm-msm/20260824130437.2771-1-sreeshankar0910@gmail.com/T/#t
-Changelog [v5]:
-[PATCH v5 13/13]: arm64: dts: qcom: Add SM7250 devicetree file
-> Reformat multi-entry phandle lists (domain-idle-states) to '<&a>, <&b>'.
-> Reformat multi-entry tuples and string lists (qcom,pdc-ranges, qcom,tcs-config, reg-names)
-  to one item per line.
-> Enable QUPv3 wrapper globally by dropping 'status = "disabled"'.
-> Move compatible property to first.
-> Remove clock-frequency property for timer.
-
-Link [v4]: https://lore.kernel.org/linux-arm-msm/20260821154030.2514-1-sreeshankar0910@gmail.com/T/#t
-Changelog [v4]:
-[PATCH v4 04/13] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
-> Update .fw_name with .index
-[PATCH v4 13/13] arm64: dts: qcom: Add SM7250 devicetree file
-> Added missing capacity-dmips-mhz and dynamic-power-coefficient for cpu@300
-> Added power-domains for cpus and apps_rsc
-
-Link [v3]: https://lore.kernel.org/linux-arm-msm/20260821081125.4522-1-sreeshankar0910@gmail.com/T/#t
-Changelog [v3]:
-[PATCH v3 04/13] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
-> Updated the way of registering critical clocks.
-> Made some more clock critical.
-        GCC_VIDEO_XO_CLK
-        GCC_CAMERA_XO_CLK
-        GCC_DISP_XO_CLK
-        GCC_NPU_CFG_AHB_CLK
-        GCC_CPUSS_AHB_CLK
-        GCC_NPU_BWMON_CFG_AHB_CLK
-  These clocks are flagged as critical in gcc-lito.c
-
-Link [v2]: https://lore.kernel.org/linux-arm-msm/20260819152545.3934-1-sreeshankar0910@gmail.com/T/#t
-Changelog [v2]:
-[PATCH v2 12/13] dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
-[PATCH v2 13/13] arm64: dts: qcom: Add SM7250 devicetree file
-> Added SM7250 cpufreq hardware
-
-Link [v1]: https://lore.kernel.org/linux-arm-msm/20260818080754.4362-1-sreeshankar0910@gmail.com/T/#t
-
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Petr Vorel <pvorel@suse.cz>
 Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
 ---
-Sreeshankar K (8):
-      dt-bindings: clock: Add SM7250 global clock controller
-      clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
-      thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
-      dt-bindings: thermal: lmh: Document SM7250 LMh
-      thermal/qcom/lmh: Add support for Qualcomm SM7250
-      dt-bindings: firmware: qcom,scm: Document SM7250 SCM
-      dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
-      arm64: dts: qcom: Add SM7250 devicetree file
+ .../devicetree/bindings/clock/qcom,gcc-sm6350.yaml |  13 +-
+ include/dt-bindings/clock/qcom,gcc-sm7250.h        | 163 +++++++++++++++++++++
+ 2 files changed, 172 insertions(+), 4 deletions(-)
 
- .../devicetree/bindings/clock/qcom,gcc-sm6350.yaml |   13 +-
- .../bindings/cpufreq/cpufreq-qcom-hw.yaml          |    2 +
- .../devicetree/bindings/firmware/qcom,scm.yaml     |    1 +
- .../devicetree/bindings/thermal/qcom-lmh.yaml      |    1 +
- arch/arm64/boot/dts/qcom/sm7250.dtsi               |  803 +++++++
- drivers/clk/qcom/Kconfig                           |   10 +
- drivers/clk/qcom/Makefile                          |    1 +
- drivers/clk/qcom/gcc-sm7250.c                      | 2278 ++++++++++++++++++++
- drivers/thermal/qcom/lmh.c                         |   74 +-
- include/dt-bindings/clock/qcom,gcc-sm7250.h        |  163 ++
- 10 files changed, 3327 insertions(+), 19 deletions(-)
----
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
-change-id: 20261201-sm7250-426e16c6bf18
+diff --git a/Documentation/devicetree/bindings/clock/qcom,gcc-sm6350.yaml b/Documentation/devicetree/bindings/clock/qcom,gcc-sm6350.yaml
+index 098a108b8..ee9cb8759 100644
+--- a/Documentation/devicetree/bindings/clock/qcom,gcc-sm6350.yaml
++++ b/Documentation/devicetree/bindings/clock/qcom,gcc-sm6350.yaml
+@@ -4,20 +4,25 @@
+ $id: http://devicetree.org/schemas/clock/qcom,gcc-sm6350.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Qualcomm Global Clock & Reset Controller on SM6350
++title: Qualcomm Global Clock & Reset Controller on SM6350 and SM7250
+ 
+ maintainers:
+   - Konrad Dybcio <konradybcio@kernel.org>
++  - Sreeshankar K <sreeshankar0910@gmail.com>
+ 
+ description: |
+   Qualcomm global clock control module provides the clocks, resets and power
+-  domains on SM6350.
++  domains on SM6350 and SM7250.
+ 
+-  See also: include/dt-bindings/clock/qcom,gcc-sm6350.h
++  See also:
++    - include/dt-bindings/clock/qcom,gcc-sm6350.h
++    - include/dt-bindings/clock/qcom,gcc-sm7250.h
+ 
+ properties:
+   compatible:
+-    const: qcom,gcc-sm6350
++    enum:
++      - qcom,gcc-sm6350
++      - qcom,gcc-sm7250
+ 
+   clocks:
+     items:
+diff --git a/include/dt-bindings/clock/qcom,gcc-sm7250.h b/include/dt-bindings/clock/qcom,gcc-sm7250.h
+new file mode 100644
+index 000000000..ae81f445c
+--- /dev/null
++++ b/include/dt-bindings/clock/qcom,gcc-sm7250.h
+@@ -0,0 +1,163 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++/*
++ * Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
++ * Copyright (c) 2026, Sreeshankar K <sreeshankar0910@gmail.com>
++ */
++
++#ifndef _DT_BINDINGS_CLK_QCOM_GCC_SM7250_H
++#define _DT_BINDINGS_CLK_QCOM_GCC_SM7250_H
++
++/* GCC clocks */
++#define GPLL0							0
++#define GPLL0_OUT_EVEN						1
++#define GPLL6							2
++#define GPLL9							3
++#define GCC_AGGRE_UFS_PHY_AXI_CLK				4
++#define GCC_AGGRE_USB3_PRIM_AXI_CLK				5
++#define GCC_BOOT_ROM_AHB_CLK					6
++#define GCC_CAMERA_AHB_CLK					7
++#define GCC_CAMERA_HF_AXI_CLK					8
++#define GCC_CAMERA_SF_AXI_CLK					9
++#define GCC_CAMERA_XO_CLK					10
++#define GCC_CFG_NOC_USB3_PRIM_AXI_CLK				11
++#define GCC_CPUSS_AHB_CLK					12
++#define GCC_CPUSS_AHB_CLK_SRC					13
++#define GCC_CPUSS_GNOC_CLK					14
++#define GCC_CPUSS_RBCPR_CLK					15
++#define GCC_DDRSS_GPU_AXI_CLK					16
++#define GCC_DISP_GPLL0_CLK_SRC					17
++#define GCC_DISP_AHB_CLK					18
++#define GCC_DISP_HF_AXI_CLK					19
++#define GCC_DISP_SF_AXI_CLK					20
++#define GCC_DISP_XO_CLK						21
++#define GCC_GP1_CLK						22
++#define GCC_GP1_CLK_SRC						23
++#define GCC_GP2_CLK						24
++#define GCC_GP2_CLK_SRC						25
++#define GCC_GP3_CLK						26
++#define GCC_GP3_CLK_SRC						27
++#define GCC_GPU_CFG_AHB_CLK					28
++#define GCC_GPU_GPLL0_CLK_SRC					29
++#define GCC_GPU_GPLL0_DIV_CLK_SRC				30
++#define GCC_GPU_IREF_CLK					31
++#define GCC_GPU_MEMNOC_GFX_CLK					32
++#define GCC_GPU_SNOC_DVM_GFX_CLK				33
++#define GCC_NPU_AXI_CLK						34
++#define GCC_NPU_BWMON2_AXI_CLK					35
++#define GCC_NPU_BWMON_AXI_CLK					36
++#define GCC_NPU_BWMON_CFG_AHB_CLK				37
++#define GCC_NPU_CFG_AHB_CLK					38
++#define GCC_NPU_DMA_CLK						39
++#define GCC_NPU_GPLL0_CLK_SRC					40
++#define GCC_NPU_GPLL0_DIV_CLK_SRC				41
++#define GCC_PDM2_CLK						42
++#define GCC_PDM2_CLK_SRC					43
++#define GCC_PDM_AHB_CLK						44
++#define GCC_PDM_XO4_CLK						45
++#define GCC_PRNG_AHB_CLK					46
++#define GCC_QMIP_CAMERA_NRT_AHB_CLK				47
++#define GCC_QMIP_CAMERA_RT_AHB_CLK				48
++#define GCC_QMIP_DISP_AHB_CLK					49
++#define GCC_QMIP_RT_DISP_AHB_CLK				50
++#define GCC_QMIP_VIDEO_CVP_AHB_CLK				51
++#define GCC_QMIP_VIDEO_VCODEC_AHB_CLK				52
++#define GCC_QUPV3_WRAP0_CORE_2X_CLK				53
++#define GCC_QUPV3_WRAP0_CORE_CLK				54
++#define GCC_QUPV3_WRAP0_S0_CLK					55
++#define GCC_QUPV3_WRAP0_S0_CLK_SRC				56
++#define GCC_QUPV3_WRAP0_S1_CLK					57
++#define GCC_QUPV3_WRAP0_S1_CLK_SRC				58
++#define GCC_QUPV3_WRAP0_S2_CLK					59
++#define GCC_QUPV3_WRAP0_S2_CLK_SRC				60
++#define GCC_QUPV3_WRAP0_S3_CLK					61
++#define GCC_QUPV3_WRAP0_S3_CLK_SRC				62
++#define GCC_QUPV3_WRAP0_S4_CLK					63
++#define GCC_QUPV3_WRAP0_S4_CLK_SRC				64
++#define GCC_QUPV3_WRAP0_S5_CLK					65
++#define GCC_QUPV3_WRAP0_S5_CLK_SRC				66
++#define GCC_QUPV3_WRAP1_CORE_2X_CLK				67
++#define GCC_QUPV3_WRAP1_CORE_CLK				68
++#define GCC_QUPV3_WRAP1_S0_CLK					69
++#define GCC_QUPV3_WRAP1_S0_CLK_SRC				70
++#define GCC_QUPV3_WRAP1_S1_CLK					71
++#define GCC_QUPV3_WRAP1_S1_CLK_SRC				72
++#define GCC_QUPV3_WRAP1_S2_CLK					73
++#define GCC_QUPV3_WRAP1_S2_CLK_SRC				74
++#define GCC_QUPV3_WRAP1_S3_CLK					75
++#define GCC_QUPV3_WRAP1_S3_CLK_SRC				76
++#define GCC_QUPV3_WRAP1_S4_CLK					77
++#define GCC_QUPV3_WRAP1_S4_CLK_SRC				78
++#define GCC_QUPV3_WRAP1_S5_CLK					79
++#define GCC_QUPV3_WRAP1_S5_CLK_SRC				80
++#define GCC_QUPV3_WRAP_0_M_AHB_CLK				81
++#define GCC_QUPV3_WRAP_0_S_AHB_CLK				82
++#define GCC_QUPV3_WRAP_1_M_AHB_CLK				83
++#define GCC_QUPV3_WRAP_1_S_AHB_CLK				84
++#define GCC_SDCC1_AHB_CLK					85
++#define GCC_SDCC1_APPS_CLK					86
++#define GCC_SDCC1_APPS_CLK_SRC					87
++#define GCC_SDCC1_ICE_CORE_CLK					88
++#define GCC_SDCC1_ICE_CORE_CLK_SRC				89
++#define GCC_SDCC2_AHB_CLK					90
++#define GCC_SDCC2_APPS_CLK					91
++#define GCC_SDCC2_APPS_CLK_SRC					92
++#define GCC_SDCC4_AHB_CLK					93
++#define GCC_SDCC4_APPS_CLK					94
++#define GCC_SDCC4_APPS_CLK_SRC					95
++#define GCC_SYS_NOC_CPUSS_AHB_CLK				96
++#define GCC_UFS_1X_CLKREF_CLK					97
++#define GCC_UFS_PHY_AHB_CLK					98
++#define GCC_UFS_PHY_AXI_CLK					99
++#define GCC_UFS_PHY_AXI_CLK_SRC					100
++#define GCC_UFS_PHY_ICE_CORE_CLK				101
++#define GCC_UFS_PHY_ICE_CORE_CLK_SRC				102
++#define GCC_UFS_PHY_PHY_AUX_CLK					103
++#define GCC_UFS_PHY_PHY_AUX_CLK_SRC				104
++#define GCC_UFS_PHY_RX_SYMBOL_0_CLK				105
++#define GCC_UFS_PHY_RX_SYMBOL_1_CLK				106
++#define GCC_UFS_PHY_TX_SYMBOL_0_CLK				107
++#define GCC_UFS_PHY_UNIPRO_CORE_CLK				108
++#define GCC_UFS_PHY_UNIPRO_CORE_CLK_SRC				109
++#define GCC_USB30_PRIM_MASTER_CLK				110
++#define GCC_USB30_PRIM_MASTER_CLK_SRC				111
++#define GCC_USB30_PRIM_MOCK_UTMI_CLK				112
++#define GCC_USB30_PRIM_MOCK_UTMI_CLK_SRC			113
++#define GCC_USB30_PRIM_SLEEP_CLK				114
++#define GCC_USB3_PRIM_CLKREF_CLK				115
++#define GCC_USB3_PRIM_PHY_AUX_CLK				116
++#define GCC_USB3_PRIM_PHY_AUX_CLK_SRC				117
++#define GCC_USB3_PRIM_PHY_COM_AUX_CLK				118
++#define GCC_USB3_PRIM_PHY_PIPE_CLK				119
++#define GCC_VIDEO_AHB_CLK					120
++#define GCC_VIDEO_XO_CLK					121
++#define GCC_VIDEO_AXI_CLK					122
++
++/* GCC resets */
++#define GCC_DPM_BCR						0
++#define GCC_GPU_BCR						1
++#define GCC_MMSS_BCR						2
++#define GCC_NPU_BWMON_BCR					3
++#define GCC_NPU_BCR						4
++#define GCC_PDM_BCR						5
++#define GCC_PRNG_BCR						6
++#define GCC_QUPV3_WRAPPER_0_BCR					7
++#define GCC_QUPV3_WRAPPER_1_BCR					8
++#define GCC_QUSB2PHY_PRIM_BCR					9
++#define GCC_SDCC1_BCR						10
++#define GCC_SDCC2_BCR						11
++#define GCC_SDCC4_BCR						12
++#define GCC_UFS_PHY_BCR						13
++#define GCC_USB30_PRIM_BCR					14
++#define GCC_USB3_DP_PHY_PRIM_BCR				15
++#define GCC_USB3_PHY_PRIM_BCR					16
++#define GCC_USB3PHY_PHY_PRIM_BCR				17
++#define GCC_USB_PHY_CFG_AHB2PHY_BCR				18
++
++/* GCC power domains */
++#define UFS_PHY_GDSC						0
++#define USB30_PRIM_GDSC						1
++#define HLOS1_VOTE_MMNOC_MMU_TBU_HF0_GDSC			2
++#define HLOS1_VOTE_MMNOC_MMU_TBU_HF1_GDSC			3
++#define HLOS1_VOTE_MMNOC_MMU_TBU_SF0_GDSC			4
++
++#endif
 
-Best regards,
 -- 
-Sreeshankar K <sreeshankar0910@gmail.com>
+2.43.0
 
