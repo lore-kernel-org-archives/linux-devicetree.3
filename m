@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167834;
-	b=VFpwkJPPwze8siSidLp+IBxLtN4uYupPaqhCqENdxDFXNkj7UxDDM3qKB6lzpPVTdX6o
-	 zxHDMAJvz2tb7cdtPDoZwitE/RlnvVdQrrg2wqVc0ZrRshn9IQrm8MYUPyn0AHZF6xHpx
-	 CIlzxKylqw95p0D+WE4OE24j5rhqNv4KekK+WcsenZD9zDqVW0ZKGzkXEfn9paENydkT9
-	 OwtZUV6JGvtuyEx3TgO/UCIBq2uHK1H1Xgs9fYZqgrMCejejOkJy4+Z8p/GqKLXu2x9xm
-	 GHJ1f+z6bBjAi8DE+LEHn9uutVa3jPABwoaCN03roYFF7jM1da5BNfFlVIz1CBEIM9g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167834;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7I/cbsUK4f4d65kl6Hq19wS+VCPI/rDa6HLbv3SdxbE=;
-	b=2Tris2/nIucb4bkBXaiWREi49PZUkYXdKg85jx8qT7jdO8gmQKgh5mbzysdU3XuNucdU
-	 JmV/QHOKU0GqRFAtpF0K54hkuEozEq94u82wPRCU+HkDlIj+mYLu/nQlKOM1G97drni+X
-	 fCHsFxxOyVvIPECn2mJwcanrBQy0l+ta23BrTI+p8vCvrmEVf4XpTBmySuDEE3BcW5927
-	 CeKH5MzC1JDD9fyntSZwY281d/u7bd/kudduxedfRmVtNYeQplv3jn1SWqkDNf6yf5QEV
-	 iljwDPMxI+8g2PaaeiiA1/hMSFF3LaCkSk++5hQnnaNegSXx0wtICDEIpIEUeqlgPFA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7ihEEpN;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796168198;
+	b=475GLSGbOq+LpktIOi5GdDJWvdqSvBT9ru3qyhoRYQGXHAMrPP1W7hy2UMi4nK/Esc+b
+	 1Oe86soxjPE6itPsPZjmJ5rYrQb1YZAZbuQBb16y+j13TvRWATcK6NX7bHQZAhG3mIm7V
+	 gm7SjatSfgUcqoQp1OmzRVaoXp+tmB7RxZuid5YH+b9KUloWfH4SSU70Wa7V3EuLVglXR
+	 jPYD0vIef/fokdCgm0XWMrbVRQdsswEute8+LVTdbDuMetdUb1Fl+3DHce1LKW5+kSAj0
+	 EqIX9j58SRZQ7ih9QzcpaCdLujvAcRLLLdSbhgruZh6wyCDwczOFeL2kcwV+x+6QtRg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168198;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hVQZUeaOFBv2OQm20I6mmuwPIV1JZ6C3Xo4OIxrE3BQ=;
+	b=dUwSDZWywX4zB6kFYHF9nniUmeNbl52LhL6tUCkokFNWBPMVLxciCgiXTS6+9YAlbdjY
+	 K4GZg9fgBG6bem70Qf3LXzd3d589UGk1kLIgubdEshy4i2qE7WGVkgPhlcz5pTp4Hwtm7
+	 Z/dUFZbNElSzvjihiHckkccRbzWfAmNABHjjhkMr7BOXSQ/JbsK7onY/W9OKyuYUhhhfY
+	 BqX9qaNmt9FlBpzUw0kzz1ok6KnQpb9zpVQ8tatMS+1uxPABn/yEveMWkDzhGMkjie+A/
+	 v8TdNx6yhnLK87Y59C9Z83mqlPJPc3q3qsgzdcNppSZ3mvJJC9al6UyeFaDdvxU00mg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNpBQ3F4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C6F606A31A;
-	Tue,  1 Dec 2026 23:30:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D32606A32A;
+	Tue,  1 Dec 2026 23:36:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7ihEEpN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 746B01F000C1;
-	Tue,  1 Dec 2026 23:30:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNpBQ3F4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796168198;
+	b=DkmfaV5V61p3yoAQnawFVLXrAkNzXlFRdBpzEVmz/xfE4qGmeG1DowsQMw/V9ivBB6Mq
+	 ojrZ8VMloIT7ec2+/t4FdMPTzFPqe+2/JsN7+WK3VwyvCF7Ossq81+Dc59irYGJ40EeTr
+	 IYI18eaCRDFRssKNmKYSocFjFfke0cvtfDCJAfpwdwLYFshxlF1D7vE7L5A7DrMNz095L
+	 GiKkM3TXqosDyxKN+g7K3L8fd5/6jqkzg9CJo1t9nENbtPsbN4GBmwPzm3H3oN7MMnoDl
+	 tdVhuCy6lHrU+990swd0Swi4AgNUGzTaHvpEf6Y3MV9eFlKcIHxUbyV83FHhAGy3WIg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796168198;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hVQZUeaOFBv2OQm20I6mmuwPIV1JZ6C3Xo4OIxrE3BQ=;
+	b=c9F/V19oLDFwTTx9xmmoZZzcE2ITuGzl0GwsNfTne9zV/h5Tj2+YKoJlomtjYT+Ter3n
+	 vlizlU5dm8Dtim5/9Zx9zwJGt9jtS8gInVbTo1mFLhoWM7P4E4OZq3grSGMkfVD43imuy
+	 PhpPCyHDLO4vHp4MXONF8cG+KGJGQoYPyCG4ZXI0ypFmwwOOHRdp8Nk0N8OYrUN65gcOU
+	 N31nfob7wuutYPjeBoqbOrgQoT2FU8EgWPIM/TdGX5I6E0W+JGIPrhiEboTFQUWd5wE6+
+	 tG0mXz5Zr6c8qxSMWDzlCJ5TEbrpvg7+tamGRC2IFdZJzFW6Jsd90viDtid606zod5g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5C8551F00898;
+	Tue,  1 Dec 2026 23:36:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167834;
-	bh=7I/cbsUK4f4d65kl6Hq19wS+VCPI/rDa6HLbv3SdxbE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=G7ihEEpNYWTCHFXznwTZVWPH0qIwa5ZLQdE3UJELdpzuG4w3lzuICholCj+oBND0k
-	 gfHCaHEYdrrc4soBEkDJcBmLqsqHt8I3OKIUhya6Ji3qKpVPV7Loj1iglqferdLVEA
-	 TtUaga9qzZ5ad94y1P1QGlUXtFfF0kdVlTJidn4FdrrJglXk764moYT1KqBXCvEoQJ
-	 eN0yr0m5kAb5UzXgUyIK0k2/atL+SHJrEuT35X4hipzD6FkpT8xfeg+11n9JV/gSXH
-	 ShGOZZUhymKk8/3MlwbcHENUW60r/dLUMbCmmQ2c60x0wzTFoRC46aG0+b+ZEQ84cE
-	 OAD6PCocMqRsg==
-Date: Tue, 1 Dec 2026 17:30:32 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Gianluca Boiano <morf3089@gmail.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Dongchun Zhu <dongchun.zhu@mediatek.com>,
-	devicetree@vger.kernel.org, phone-devel@vger.kernel.org,
-	David Heidelberg <david@ixit.cz>, linux-media@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: media: i2c: dongwoon,dw9768: add DW9763
-Message-ID: <179616783242.768025.16852643813264458749.robh@kernel.org>
-References: <20261121-dw9763-v1-0-f215290602f0@gmail.com>
- <20261121-dw9763-v1-1-f215290602f0@gmail.com>
+	s=k20260515; t=1796168198;
+	bh=hVQZUeaOFBv2OQm20I6mmuwPIV1JZ6C3Xo4OIxrE3BQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=LNpBQ3F4FyH0nXFQ5XOiJ1UbBYLGDpp/4OW4xeTSshqKxtZEJzlYNwqivvdIs6yAG
+	 eOQVyimSdxitjjV6rykfVk3xJyelP/topVrBrErki2uvX8jAcSa4dBZwSZQ/Q0xJxG
+	 rHuUoTPh0J9ZecDghoTUn6ErugR4tQx3mvn+uEbTwx30K7W114CH6j4PmMJkmjhGkK
+	 Zx9MBT7Q7ueekG1aGBvtGhyVhuLPvDze6IqdGC18OsmASMDzT5VIxQlamcAxOiWFki
+	 XA9z4+gl6Ax2T1MCp8Aa0dkor0vSN5Y6syUaZiU+mrOyCfU1OaPb4D2jvEdgkgJbHp
+	 1isdURi7z/JMw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DF6914F16D;
+	Tue,  1 Dec 2026 23:36:36 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Wed, 02 Dec 2026 02:36:37 +0300
+Subject: [PATCH net-next v6 3/3] MAINTAINERS: Add CS7542 network engine
+ support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,36 +83,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261121-dw9763-v1-1-f215290602f0@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-b4-cs7542-ethernet-v6-3-a8c1905efa9f@gmail.com>
+References: <20261202-b4-cs7542-ethernet-v6-0-a8c1905efa9f@gmail.com>
+In-Reply-To: <20261202-b4-cs7542-ethernet-v6-0-a8c1905efa9f@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+ Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796168195; l=937;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=DBRJjVV3hiiIbRTZ8foq3X1SNngfkVeImNSp0P0VJEI=;
+ b=ag8ZJcxbZWSGmb4/3cUGlbnOGkzXLwNQeaKvV1em2a3BXBRoxujVncbHrtC6PzviWm2D9JL2Q
+ GX0OPCiKlJmCF7uW7KkLbrdS78QL50eiDdKJX8I2/JCoMT7b/lmXamN
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-On Sat, 21 Nov 2026 17:49:05 +0100, Gianluca Boiano wrote:
-> The Dongwoon DW9763 is a 10-bit VCM driver with 8 KiB of embedded
-> eFlash. No public register map exists, but the Rockchip and MediaTek
-> vendor drivers program it exactly like the DW9768: control at 0x02,
-> 10-bit DAC at 0x03/0x04, status at 0x05, mode/prescaler at 0x06 and
-> resonance timing at 0x07. The chip ID reads 0xf9 and DAC writes read
-> back as expected.
-> 
-> The only register-level difference is the naming of the 0x06[7:5]
-> mode field: the DW9763 calls the values SAC1/2/2.5/3/4 (0/1/2/3/5),
-> the DW9768 AAC2/3/4/8 (1/2/3/5). The encodings match, so the existing
-> dongwoon,aac-mode and dongwoon,aac-timing properties apply unchanged.
-> The dw9768 driver's settle-delay estimate assumes the AAC4 multiplier
-> for mode 3, which may be slightly off for SAC3; this only affects the
-> wait after a move, not the lens position. The eFlash is not covered by
-> this binding.
-> 
-> Document dongwoon,dw9763 with dongwoon,dw9768 as fallback. No driver
-> change is needed.
-> 
-> Signed-off-by: Gianluca Boiano <morf3089@gmail.com>
-> ---
->  .../devicetree/bindings/media/i2c/dongwoon,dw9768.yaml         | 10 +++++++---
->  1 file changed, 7 insertions(+), 3 deletions(-)
-> 
+Cover the Ethernet binding and network engine datapath. The shared
+global reset provider is maintained separately under global control.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ MAINTAINERS | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 703e95e83..53d482457 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2961,6 +2961,13 @@ F:	drivers/reset/reset-cs7542.c
+ F:	include/dt-bindings/clock/cortina,cs7542-clock.h
+ F:	include/dt-bindings/reset/cortina,cs7542-reset.h
+ 
++ARM/CORTINA SYSTEMS CS7542 NETWORK ENGINE
++M:	Fil Dunsky <filipp.dunsky@gmail.com>
++L:	netdev@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
++F:	drivers/net/ethernet/cortina/cs752x_*
++
+ ARM/CORTINA SYSTEMS GEMINI ARM ARCHITECTURE
+ M:	Hans Ulli Kroll <ulli.kroll@googlemail.com>
+ M:	Linus Walleij <linusw@kernel.org>
+
+-- 
+2.53.0
+
 
