@@ -1,101 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796118532;
-	b=a5V6CT08qaKRkFa++k9LgKlnS9WYV1tWiiR1TGgt9/SgK4Y/5PjJzlecWawCmkK+gtUv
-	 pR/xyGiQswScctUkaR3VINGDGz2CjwjD+Sj9durZUcwQNI2xG0xpThJss/B6CsPQs1AZC
-	 Q99ORHujHh/G1Q7/9HSgLlTPxieUye6txfk0IxoFsrtXJ1lGqE2ow7hMZ+UUVhaZVW+84
-	 KQuiwxjarabmINpMdjqr463oNl9hWhfYZPRlRlNj599Nmgi2NMqHaSZJh8i+ynxcxi251
-	 dwiC7cFFhtnHs6MWz4Zf924wmHfFRYu+HjTPRkQ9r/MuqBX9JLtbN4P7TrM+4WJ8jNA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118532;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:X-B4-Tracking:X-Change-ID:To:CC:
-	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZTNiYu7T44IJMJxOaREVXHftZ4r+usWUnYYMU9jEHmU=;
-	b=wsZyWGJz2xjF0Z7th6uSR/MI85ao1DiHPdLArFGqwhX+AJduU2K5H5Qvr3/XBn9yifZH
-	 Eur6i3mw9Tv1anYdQ9V9v1m70zmm7JZrpu8edPrYGVXczNBDP9mBRZST3mI1HocMIeb6T
-	 YlZZwui9MD2kdgUJ6GdXzlDzcMo2Hl30rkkcEZ33bULKD8+q5TgJmy5cCRC3WJZnK2gx9
-	 avdUrB6v2EoYP/avGwK+8RecKP6dNv4W/YzNqF0yNY+9Hk3ACmnhrIZs7WFR5QE91dRla
-	 mDy9HuRK6Xr6N8/lXZZtoCErb6LSLncJScIDLr+jeh7mxzalzo/aSJqOUmugfo52BFg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=hmqFfpap;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.17
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012017.outbound.protection.outlook.com [52.101.66.17])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796118583;
+	b=tkStE0aqahj+lBlnoQ7oNy6H8ChaFRM/4Oj22ANY/L3lBTTogT1EZR8dunvnLQv+ogQa
+	 DqHBRIlCnoRu851Jy9xZ6qas3qoGHmsGQAbkyalZgiJSqIeQ4IZotWNf0V0ejjUNq6dgs
+	 FAn9G6YVv7VT5peFUkNqr52OvzpHQqyHIGZvp9h4oXcFtTHhvCukZjKJk8qL4NgBaYFu1
+	 0Hc+cyRoCbXmcYepa0timovHUSpKDnsFLD73T4NBAVKrsbJc4oL8siVO39929WsPVOUqD
+	 HS5nGHa7PBhOGIpAKaGiFAlyGuoTVvFD+7AroKfG6VoPC64NIen2FeHZMrfM6VQiqyQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118583;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=ry9FMVKInZ5jUquUUryKAZe4JAALmRbwnVLQ6cz/Z04=;
+	b=ho3NOjglMnQTjghtDDSlihCZK0VhB+oQQMT+h1LHyeC4vhpOodtMZtj4PkPCzc5bLi6I
+	 4+XXv8hKV+qjYzyZ2TrHGdJPJ6yoSru+D2yUSifcfEDrq8iym2thl7mVcQQslPhM8zYop
+	 VrIGp+emUfRbSSqJFAvAWIjvpgVEm9Wym30/CSpl52dPqVdNcLmSUxcup/TKhXBdIp6jy
+	 Ek7ZhD1HNzPezLGCyroKVFSUTEzpbyZio/LGgZ4+qAlciQSPCMiPCMuAcVwveCiMPl1h/
+	 GBhbjhrYV/hx7wkIybUvZJJhKJyJTwE74RGf4Mmgy3crpYgMOAE8JDogRS2suleiKFQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=FIgNSHfn;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11E10606A338;
-	Tue,  1 Dec 2026 09:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11E10606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70A40606A32A;
+	Tue,  1 Dec 2026 09:49:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70A40606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=hmqFfpap
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NBu9+ZKYinsb8AJAIOXwVGonBcAfXSsemj9dGjsOVNI6B1ZJjDQ/4FIRsTo74NMyRNCOLb8TP23yHxUQe+hd2pMBt0IjHEWIcGK1UCdiRD06zhXq9S1gEEdTNaOF5trWkjz9B0UvDELU/05UZxVXEFDhr0OgKbqZw2eSisTAs+26KmRpOv6W03BkRAnC3i2FMf+UOUCV1XnMkq8gy0vOZ6CZhPeZ9xtIY0hOiwZwNtzg9qbIZhFcKqv7UfGWeeh5QB5/y+hhqgrXj2pCfZz9yEDW3PWjTz+2i/9QP3urCqdeAywa/jRNVOtenZX/NBMyTBSWsThjf1CnEQwj3kzDBw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZTNiYu7T44IJMJxOaREVXHftZ4r+usWUnYYMU9jEHmU=;
- b=r87BkfOLJDnD2CXyazaWgftIxSUrUfC4rfDpLUWsN8/FIwTTBG0fj9SRoTuZGLahoxjBbGl/kfrl34STmYCrTAdNs+7DQT30xMv9uHdh0BrfZitnYA2M65/+wgZfFTfmjcQ6NIX3VAlINzWSsHGtE3o3tvtwpYtQXe5jz10HHxRgEgHbHkovCCcd8ahxjePOoIzKGM7vFug3Tkk/RB6iBydsqb/iKSO/FKv8ZyI7n8yobptvT2PtuicRPdvWHZ61WtcnQiYrQbsLRMAakmludPhIWpmfs2mqeNzMLUEhLw6JPM9N+/aUSFGKhl6l8aMPsC6L86GQ1JQb16rk0i1zVw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=microchip.com smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZTNiYu7T44IJMJxOaREVXHftZ4r+usWUnYYMU9jEHmU=;
- b=hmqFfpaph1QRXmLwtgWWraBucFnxWgbJmdACygjzjmyTqvNKFJjIUhK2Qch1y9ZFvSNo51p3HEH3qf7X5gQz+JpPyd7pwATk+gAZPeiFWbzRtwJeiKkq3fIZA5uq0vi7NOVA1MzAi5H/UXRvkTOqZ/mg6DDFu1dJwe4Hru2Q1J79xZ4L4Dn+iM8wplFc+BogfL/4qUaypej7TQoRUCxXGxANGcN5PWysW36vleoXMH6UDf+0vcXYkZ1X2lXXiZxfP2FoH+fRpQeQEwnvzJJKVB6HP3438quCt6XdMFldVxqVSt84Q09kCQdan7ABlPj4Mz6zzFveCBwtkaoQXxeP1w==
-Received: from PR1P264CA0061.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:2ca::15)
- by PR3PR10MB4062.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:a2::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.9; Tue, 1 Dec 2026
- 09:48:44 +0000
-Received: from MI3PEPF00008553.eurprd05.prod.outlook.com
- (2603:10a6:102:2ca:cafe::5d) by PR1P264CA0061.outlook.office365.com
- (2603:10a6:102:2ca::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 09:48:44 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- MI3PEPF00008553.mail.protection.outlook.com (10.167.240.7) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 09:48:43 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 1 Dec
- 2026 10:50:02 +0100
-Received: from localhost (10.252.7.40) by STKDAG1NODE2.st.com (10.75.128.133)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 1 Dec
- 2026 10:48:43 +0100
-From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Date: Tue, 1 Dec 2026 10:48:30 +0100
-Subject: [PATCH v3] dt-bindings: nvmem: st,stm32-romem: align
- patternProperties regex on nvmem-deprecated-cells.yaml
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=FIgNSHfn
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=ry9FMVKInZ5jUquUUryKAZe4JAALmRbwnVLQ6cz/Z04=; b=FIgNSHfnBq4HO8AFPdKVp9suDo
+	1lJinyabMnTbbXPI53M6KZv9mOc+MCwxv/4EfgDEeAdD14pr50b++EIo2M4xV0EGQDbly4TuDWXIP
+	KQesS4utYolILcHur25KCZjBbK1G8XCqsqNmoPrjCKchGyr7OAkRI8O4g1pgWXDWef1syEQUmlqjP
+	knCrtW302LoCKu6Wx3rxvGB5+Fk/Z5CsCM9xfEPIx9WgPHW5TTs/QZVsJ4HR+NYTxuz59KOZBCBNf
+	uYRlnNOPPZ03vEJHYakQJv/gGOMIZ2Dacw3vUYIfWaM2gt3x7QMLVCtnapG1cYlLOXNKUVy6zBplq
+	NdGieFog==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Tobias Merkens <tobias@merkens.bayern>
+Cc: linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ linux-mmc@vger.kernel.org, Tobias Merkens <tobias@merkens.bayern>
+Subject:
+ Re: [PATCH 1/1] arm64: dts: rockchip: Wait after SD card power-off on NanoPi
+ R2S
+Date: Tue, 01 Dec 2026 10:49:34 +0100
+Message-ID: <y4l6ZwP_SdyhgbQK0CfbMQ@sntech.de>
+In-Reply-To:
+ <010201a22d909746-21eeb94f-7a0a-408b-8c55-24572d7a64ea-000000@eu-west-1.amazonses.com>
+References:
+ <20261130174550.2304-1-tobias@merkens.bayern>
+ <010201a22d909746-21eeb94f-7a0a-408b-8c55-24572d7a64ea-000000@eu-west-1.amazonses.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,100 +67,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261201-stm32-romem-v3-1-652f63020b62@foss.st.com>
-X-B4-Tracking: v=1; b=H4sIAO2XDmsC/22Nyw6CMBBFf4XM2pK2hPGx8j8MC6hTqUkp6dRGQ
- /h3C25dnuTccxdgio4YLtUCkbJjF6YCzaECM/bTg4S7FwYtNSopUXDyjRYxePLidOwtSnXGwVg
- oizmSde+9dut+zK/hSSZtic0YHacQP/td1pv3v5y1UMJqUi3aFhuDVxuYa061CR66dV2/7gpqa
- roAAAA=
-X-Change-ID: 20261006-stm32-romem-87af60196bcf
-To: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
-	<alexandre.torgue@foss.st.com>, Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-CC: <devicetree@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	Thomas Bourgoin <thomas.bourgoin@foss.st.com>, Conor Dooley
-	<conor.dooley@microchip.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PEPF00008553:EE_|PR3PR10MB4062:EE_
-X-MS-Office365-Filtering-Correlation-Id: 492e8bc1-8ad6-43d0-3ec7-08df4f90499c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|1800799024|23010399003|11063799006|261009223027099003|18002099003|13003099007|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261102123227099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	PoGc5D4qbn7tb1R9gmNMXjsdz0YlWTSkKEWr8gcpWvMXYMpYH7S4PphP2fY3GRpGmYCvOu+vhW3EOEuLI2muRRpnMQkIogLb5Xl2ysdkzZ6S9R5ncSKCx8DFDg4WgdUeTWuraaz2irpXj8+Mw4Lk/fNSmO4g0fQUUEXanRpQlcZwXSX1LdSDwc8d1xgIJ1/raZ1fo8h86FgxMtBLnBoYdNWVs0uT5WEL0TKUcl68nhGON5EWPBVaYWXSuxmnH9DQ3ZskjnazNIQ+LVD+2oP3AytSASUvALuRg4ASr6pjJq2wMVxDrDQshRsUn3J01QJuuR8HVYGfPK0lAak/jX1/Sj1HZu9Hx9YEvaQ+7f64uV4t1ohTsYponqx8juadZQ0xyOXnb1tUM+B+3C2pKIN8WCH2TdoGCBxnrwWHX7WcFAvozfekA1gWJ+pqNVRX1D5M/v8oo3tv+HoGLGBgb3M3QUUIG8QHMWzH30WzOpWlre2rMRHPcdpx0YCM76cgkY+ksEjPgPP5DbZCOYiyLl4WUSCuI6QHD6YT0kK/6pGLJNjXpHdG+qp/cweQ5zshNs855uTwxesVxlo8Q1gEPQmu/xG6Gb0Iycn39mU+0tSA7wNXljOe3JGHRQE2choPkdHtTBZlm/QMweI68I/mPJjmcQ==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(18002099003)(13003099007)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261102123227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	xbZK3M62IW50mqDbQf+e1hcSz30ijPuJq/UC/3EKLZoa0R0rIvGKltDoZVjn1VI4QvKhPST37rDPGluwVsYfjBvGJUELPJT68nEUYqipl5hd86MqTmeWySykCEPVOZSxpMorVLo/jj9PYh3ZB0aMFqCOC63BnwCAh1MAT/D8uEKcg8RUvWwJ2ZIPgq29RJ8eQwqO34n4C85Vz0q3LXskfEnI2GMlnXOBtXeJa2lbEtkCHfmxykB9CPPQGWNWaodMdrVoD7cGHyzA0oZlcPGEx0RT6gi9TlAJvTrff+8vMbHBsBt6fUCD2K8TyrWsTbaabYOETbRshZbGcJPydE2ke6XlneI976Kn2oie3NieZ5cp7AX10TUmpGCL+Xl0VNsYz6KKAnx33obduA9ksx/Sd73udjIB+uJdryjhkhNMkwpk8V/Cf1D+V+AUW819B4AE
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 09:48:43.8376
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 492e8bc1-8ad6-43d0-3ec7-08df4f90499c
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF00008553.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3PR10MB4062
 
-The patternProperties key only matched node names of the form
-"name@address" ("^.*@[0-9a-f]+$"). It did not match nodes using the
-extra unit-address index used to disambiguate cells sharing the same
-reg, e.g. "trim-rd-cc1@1e8,4", causing dtbs_check failures such as:
+Hi Tobias,
 
-efuse@44000000 (st,stm32mp25-bsec): Unevaluated properties are not
-allowed ('trim-rd-cc1@1e8,4', ...)
+Am Montag, 30. November 2026, 18:46:20 Mitteleurop=C3=A4ische Normalzeit sc=
+hrieb Tobias Merkens:
+> On a NanoPi R2S with a UHS-I SD card in SDR104 mode, the board hangs
+> after a reboot until the power is removed. After the reboot only the SYS
+> LED lights up, and the board does not answer on the network.
+>=20
+> The cause is not confirmed, but the likely explanation is that the card
+> is still in 1.8V signalling when the SoC is reset. The boot ROM and
+> U-Boot then cannot read the card, because they communicate with it at
+> 3.3V.
+>=20
+> Commit 3c6f98b6e64e ("mmc: core: Add power-off-delay-us support") makes
+> the delay after switching off the card supply configurable, and its
+> default is 1 ms. Set the delay to 10 ms so that the card has time to
+> discharge before the SoC is reset. This keeps the UHS modes of the card
+> enabled.
+>=20
+> On one board with one card, every reboot hangs with the default delay,
+> but every tested reboot succeeds with a delay of 1.5 ms or longer. The
+> 10 ms is about seven times the shortest setting that worked.
+>=20
+> The devicetree change and this changelog were written with an AI
+> assistant (Claude, claude-sonnet-5-5). The submitter reviewed both.
+>=20
+> Signed-off-by: Tobias Merkens <tobias@merkens.bayern>
 
-Align the regex with the one used in nvmem-deprecated-cells.yaml
-("@[0-9a-f]+(,[0-7])?$") so both patternProperties definitions apply
-to the same set of node names.
+=46or that bit of changeset, this commit message is way too long.
+Please try to write this yourself - way much shorter.
 
-Signed-off-by: Thomas Bourgoin <thomas.bourgoin@foss.st.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
----
-Changes in v3:
-- Collected Conor's Acked-by tag (no code changes).
-- Link to v2: https://patch.msgid.link/20261006-stm32-romem-v2-1-f2e156f563c6@foss.st.com
+Also your mailer mangles message-ids, breaking threading and one-patch
+messages don't need a cover-letter.
 
-Changes in v2:
-- Krzysztof's comment:
-  - fix commit message, invalid node names, underscores aren't allowed.
-  - split series
-- Link to v1: https://patch.msgid.link/20260821-ucpd-host-fusb340-v7-2-rfc-v1-7-c5e27cbc0795@foss.st.com
----
- Documentation/devicetree/bindings/nvmem/st,stm32-romem.yaml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> ---
+>  arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi | 4 ++++
+>  1 file changed, 4 insertions(+)
+>=20
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi b/arch/a=
+rm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
+> index 308e526..cc53a3f 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
+> +++ b/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
+> @@ -27,3 +27,7 @@
+>  		};
+>  	};
+>  };
+> +
+> +&sdmmc {
+> +	power-off-delay-us =3D <10000>;
+> +};
+>=20
 
-diff --git a/Documentation/devicetree/bindings/nvmem/st,stm32-romem.yaml b/Documentation/devicetree/bindings/nvmem/st,stm32-romem.yaml
-index ab4cdc4e3614..a9988b1d63f5 100644
---- a/Documentation/devicetree/bindings/nvmem/st,stm32-romem.yaml
-+++ b/Documentation/devicetree/bindings/nvmem/st,stm32-romem.yaml
-@@ -31,7 +31,7 @@ properties:
-     maxItems: 1
- 
- patternProperties:
--  "@[0-9a-f]+$":
-+  "@[0-9a-f]+(,[0-7])?$":
-     type: object
-     $ref: layouts/fixed-cell.yaml
-     unevaluatedProperties: false
+if this is needed to discharge cards to survive reboots, somehow part of
+me things if that is more a property for the rk3328.dtsi, instead of later
+having dozens of of patches for each board, after more people actually
+discover the issue and possible fix.
 
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261006-stm32-romem-87af60196bcf
+Afterall most boards follow the reference design and 10ms on reboot
+(probably) don't really matter that much.
 
-Best regards,
---  
-Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+
+Heiko
+
 
