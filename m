@@ -1,99 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.215.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796122421;
-	b=PIiiSMxGPg4F415cZJly1RypX30TVL/lfk286Qwve2168WwSDzyVD8ij9uP2eggjZ6qn
-	 HWyImC+1YlJS63nMaYiMiFZdysUjNfs9cN9dMy2MgiGCT9He92nYZPDpTrzOp7Qs/I04l
-	 HR6m7drkGxQTRHzLrpUE/P3BbulXweiDXRVYxKC6IRMGsNdVM/yPYR/nIb7VhJPDhBbPo
-	 yfKuGP7OTIGHpKTpnepl51hwnWwkVzXS4Lk9kShPULGb0+xeSq9znav1RziLJT+c/rLef
-	 XIaslUGrdIiByIycIeZpCpE/yh+A9rgoC7fTl3gyqpg9muWf2Zh7kXtDtdwUZD7074g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122421;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=1X/q0uc3uMJsf7Up5Qo8uro7M44Us0N/Lk8MdAiTeug=;
-	b=vBFeata/OZfssH62RefJduV/PV4QMZEqRBdu1MeBrZ4glJK7sEAXyAXiVCny1bTbaPWB
-	 9qEzvPxubi/LkHQ+QXsfSWszCOfhiSKmzLJVrd9wO1xS1Cocg/nLeGpdD9xw+asiQchMh
-	 BjLeM9Gl53N0pfePuGhEHWO6q18F6cnmlXYhk8EdR9I5mFzh/qCb/5KHhrcryrk+f3r/d
-	 fdUH98lr1M8YOyApxH2PDGB5q+d9tHdei7qbM6ZVWsH+nA1AeQb95HDNzbe0v53ATLcXI
-	 YYSrjjU81ttiNwMMDeN4tN/XD0gAiexb+Gp+wDxEfRjeRZSxolWmWlqhgNyuMirtFdQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hs2d/DS3";
-	arc=fail smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=38.242.233.37
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796122556;
+	b=FJaapYZgiNCMbduWEeVISjDlyt/spsTA6kcuB8WuSllObOOTbdUKE27i7BCLXDdy4S3e
+	 ZITZWy/9YMIjg6lrzmE26pV/2x9Pv85rQz9yuEwhlTJtYNfuEqvRgO3EbuOJswR37tP0X
+	 aLg47bGmANuh8ftG9zmy6D1BPL70XNFAS09AmMCeYYDuJm8e5QcLse7dvNf/8zEtbZke/
+	 LWD9Yj2yCIZrUmhAJoh/jSbhvF/Zom/qJVSa1qFT3c5jDfPsI7RrZFcBMql2/woxzhqL5
+	 /QY+d87LEvbEo2S4zTkbWnvByhvA/Bd1SSp57jJcWdD8bOzeTTqPBOEfcYKYpFG9zAA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122556;
+	h=DMARC-Filter:Received:DKIM-Signature:Content-Type:
+	 Content-Transfer-Encoding:From:Mime-Version:Subject:Date:Message-Id:
+	 References:Cc:In-Reply-To:To:X-Mailer:X-Last-TLS-Session-Version;
+	bh=g+dTPLNHdIjlDH74AzR4OlO/JZ5Z0euXuDjtRcZBfME=;
+	b=cMhR5v3udkRx48vVHSfm+BnMnP5EVvVKcBHQiDhNFIASBnuZeapDNZVqMyhBcQizTBuN
+	 9wrTkpWovKp28pFu/jEBouUbQ2NkSloTap3kSYeairIu19uAcIT8NYqMZhMOS9sKyvnvQ
+	 odQoctvAapkv/kXLtzndRcjPgkIX4rZyFJFMsBF8cZbrxTS43JCARdl/XTIYNMZFoO54H
+	 Z4uSu5/yDEqIHeZIw6VYRjOWJH359u5p5jYZbKv/Tb4fLubvwmuTlZNe15KNCoEc8M+Me
+	 g5Us/ptHuQWHD91cm9Nl7ijAW40K7VZkBFHa98iZIToSfzycvZZY/PHbY6NeRvqq28A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=merkens.bayern;
+	spf=pass smtp.mailfrom=merkens.bayern;
+	dkim=pass header.d=merkens.bayern header.i=@merkens.bayern header.a=rsa-sha256 header.s=dkim header.b="ozrs0B/Y";
+	arc=none smtp.remote-ip=38.242.233.37
+Received: from mx.kappa-family.de (mx.kappa-family.de [38.242.233.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 584B6606A320
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 10:53:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 584B6606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B05606A683;
+	Tue,  1 Dec 2026 10:55:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B05606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=merkens.bayern
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=merkens.bayern
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hs2d/DS3
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cddc250d815so4465504a12.2
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 02:53:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796122420; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KqkwcyJxKsNuH7gcVXdqGNdGw+Eu7X9RrVW+CzHm5Mto7J4wl1sYSrEHBcrIyGOWjM
-         XVyojIJgKHUYaCRExUySp/pHbj6ONfx13m9ZuoMZ+EZc6hA1Uyru+7E/s2mLg7dK9NVn
-         yjMqqixTvDXAwu7rRqlspFiMFnsJiqcaisnnV575ZK2dKIcFrZ5YOaVPpesJU6Zy15UT
-         KkBgsNHlaSdqOjp55VrI9w9Jdd2W8o/SAY4b8GpJuvDJGWNE/BixiQSSMQ7xQ+Tjkaq6
-         /sKvAsDGf3zS2cUXvaEvMtwBMN1OexNYQdqWQkDvPvjk4rSYE1IjLWrLXGQ9Wfon+yzA
-         hoXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=1X/q0uc3uMJsf7Up5Qo8uro7M44Us0N/Lk8MdAiTeug=;
-        fh=uMb395wjoTY64kBEReKiLz+LAgHXpdiyRnX15Lhulfs=;
-        b=ddkNWuHubOGe8E6b7DSOouGG9IjErQbH0Prckcwnoe8JKq1/vQ6RBVO25rQDrxxF+0
-         7q/Ri90eJMBSRx8q3MtZj8AQjL4KffnTwgu6RKuJr2lWCg00fkuLhcxuf8kcmKsKV/Kg
-         tIR0n3+g2uz226b5irTHmeItdnVoVGDdcZa41zbWQET9DKX7o4XtxDmmH1gUl4MmIQI8
-         dnXxLF35/uAbmxIlIOhqBx0iOkCQNfOWsvGzRoBF6ME21YVisKCmR8MPEiX0gBBsoXUw
-         F8s4EkvjTCQpxkPo0ppTliXbD0ijTLc4Ft4wWg3w9Kti9g99NtwAceV146P8dyNTD/we
-         zfog==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796122420; x=1796727220; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1X/q0uc3uMJsf7Up5Qo8uro7M44Us0N/Lk8MdAiTeug=;
-        b=hs2d/DS3PmCrxizfELF8zeeMbeCCqiCHZOfhd2sj3pm/jLImqt9lTw/6FDllFLcinh
-         tCr8dsh28skpvmGQVpOhAKGYmCtxEms3b0mmk2C3uo9VmUVEXglttzgw2edPfDp2pB8a
-         wVrHPC3sVBwVrO4Q2UbxTUiIK1FBrX/ldwnBRXAaGI9hMKDAel8GGveryfmD5kNEgQUj
-         +kiZX2WqYg2U8ByIu+7nZsLElAXfN/oHNuD9JNbjJmr2+Tvt49rpOLxkcrd7usOiZB0e
-         MS8Aw7yS+ZCityMPPZShGWXCaQmxE1/0rkVVIiPyNd7VVEHADBSgPXaCC4LlYvjWguun
-         c+5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122420; x=1796727220;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1X/q0uc3uMJsf7Up5Qo8uro7M44Us0N/Lk8MdAiTeug=;
-        b=mdoHisgOkbpeYw1bj7IarC8PVLqFwk0RJC3XXTZxKqsPmhkoF/w4SGDp04D27s/R7X
-         pE+fZQr0O1uIjIar6RDnGJwZIxzjg3Lwahraqd2/kC0YBgrgFIXUk/R9HlakLf0eR4Uc
-         VbqnmuZQwvK0mwsCEDkFmeqyZF/UY9XxwVYNBPd+8DGbcMoDNCs4dxs0yvG/KEGAK5kT
-         wEWZqE9+OMB82TRQVZ1fNxcFTqOpCAz3QAx5j9pUK+mLLdSqMNFKqMfZNlcjW2MzTxkg
-         f1PK0vvQTnQsfyuyVwP7mJXCUTmTUXIuXzTc3Nw/BK2tbZyOwZuLvVAoQHYZee1WtfgB
-         s/+g==
-X-Forwarded-Encrypted: i=1; AL+hErGEaAgZ49UzheueDbhwFinDb+ARsb/CJBANWiqkRGLWCO4pg7V76F5yLfflZ3X1854KbbHWXYihL3Pp@vger.kernel.org
-X-Gm-Message-State: APuU4Z/pl4aqfuVnM679q60cfJL1iajShHqTt+UkPjCbE0ZCk9OBDhCl
-	tSxJqsn9dfTtULKGgpJ4fdWfvskscouM54rkehO4d4jmu7UY2TCYIWbDzKi9/7sctaUH6quVwN9
-	ttpRYfM4+QlCdoI6LbyUoQGYGf/tH5fGjKv0g
-X-Gm-Gg: AZFdTZcko06RP8Ks/F44v9bMv7S0dFMpVvjSKwbfw/Ipiq8b/uyv3Wiu5qr5s5fgIRl
-	brL4BhWee/pn9AhojN+dkU4Xkzvcni+KQNdXchk9ezDrFjO4gBstQJNsx40vLIlNJmxpHcqvpAj
-	DTq6KC99a9P8LCtMOdmgHXSReZIYPhWxy+0Tz1X2kJUTGMsI3BDvwTNQq1FfTkJGWCgyTdPEkd4
-	owUNxTjPZNngCf6IhEqnX2URUsxDcZL1tBkxqk0dLEohpJwjGXq6oh1aUAekmqURr59ph19PBqS
-	u0O7Ng2BtVFhwUaSERMePAv8u+wKmy4SjsYo4oi/sBUihsr/NZkTzfpk8pExJtTwXJZiC1dOmUr
-	/PQ3Otm+JYWWyL3OcBgwJC/ygsPPk6VsGYt9i8g==
-X-Received: by 2002:a17:90b:3d50:b0:3b4:d312:8fb4 with SMTP id
- 98e67ed59e1d1-3b4d31292ebmr26119059a91.43.1796122420493; Tue, 01 Dec 2026
- 02:53:40 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=merkens.bayern header.i=@merkens.bayern header.a=rsa-sha256 header.s=dkim header.b=ozrs0B/Y
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2C9CC1894613;
+	Tue, 01 Dec 2026 11:55:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=merkens.bayern;
+	s=dkim; t=1796122544;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=g+dTPLNHdIjlDH74AzR4OlO/JZ5Z0euXuDjtRcZBfME=;
+	b=ozrs0B/Yjh9ZmV2CUop9aay9bCLllODburWoQLPG7HvYv27c/VWG7+XkH571mcl5DhCSjf
+	RpWIpkF8Sr6kB/LpaUhRRzrJZ+g8KLkkEIIeIf2yElyh7xtCW7IKqo5VjtwaxVCKfedASZ
+	cqNp0BDkk1NanSjjUj5Psjz8FcjS1pE/EQNn/f+nG7OwVZWwduLgHcjrOcxf1OGx5iLzex
+	JConk+NEHexvwK9tLSDFQlIQ0d8hqnhDMJYZeyLGwnmHRfu6Zhq8Btq24YhyiVRrvlrWDe
+	T1tD9FBawCt8EIZVVfybtKpkRhdhRQyPf98d1QVtIIqpkHbGY3jiUr5LWf1+Mg==
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Tobias Merkens <tobias@merkens.bayern>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,61 +56,98 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261105103125.2727341-1-chunyan.zhang@linux.spacemit.com> <DN70HEN4EFL9.RHMQ0H4T77RG@pigmoral.tech>
-In-Reply-To: <DN70HEN4EFL9.RHMQ0H4T77RG@pigmoral.tech>
-From: Chunyan Zhang <zhang.lyra@gmail.com>
-Date: Tue, 1 Dec 2026 18:53:03 +0800
-X-Gm-Features: Aa3M54oKVnFexD_SO-JyNStb9teBHLPXmTkIoUtTyUytHWqkreh3SaqMP6C4ASU
-Message-ID: <CAAfSe-uyETDTxp4zyLWbLHAiRhtmz=AR_N3bOPhY_aqA8OYCwQ@mail.gmail.com>
-Subject: Re: [PATCH V2] riscv: dts: spacemit: k3: add USB3 port A (DRD) nodes
-To: Junhui Liu <junhui.liu@pigmoral.tech>
-Cc: Yixun Lan <dlan@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, spacemit@lists.linux.dev, devicetree@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH 1/1] arm64: dts: rockchip: Wait after SD card power-off on NanoPi R2S
+Date: Tue, 1 Dec 2026 11:55:29 +0100
+Message-Id: <2998B5ED-59E8-4EA5-967A-027526B1ADCD@merkens.bayern>
+References: <y4l6ZwP_SdyhgbQK0CfbMQ@sntech.de>
+Cc: linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-mmc@vger.kernel.org
+In-Reply-To: <y4l6ZwP_SdyhgbQK0CfbMQ@sntech.de>
+To: =?utf-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>
+X-Mailer: iPhone Mail (24B156)
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Junhui,
+Hey Heiko,
 
-On Sun, 29 Nov 2026 at 01:15, Junhui Liu <junhui.liu@pigmoral.tech> wrote:
->
-> Hi Chunyan,
->
-> Thanks for your work, but I found an issue when testing this patch...
->
-> On Thu Nov 5, 2026 at 6:31 PM CST, Chunyan Zhang wrote:
-> > Describe the DWC3 controller and its USB 2.0 PHY for USB3 port A
-> > of the K3 SoC.
-> >
-> > Only the U2 lane is described: Port A's SuperSpeed PHY has no driver
-> > yet, so the port runs at high-speed (maximum-speed = "high-speed").
-> >
-> > On the K3 Pico-ITX, Port A is a Type-C connector behind a FUSB301 CC
-> > controller, which is not described yet. Nothing configures the
-> > FUSB301, so the port relies on its power-on CC mode. Enable Port A
-> > with dr_mode = "peripheral"; it is device-only until the CC
-> > controller is described.
->
-> In my testing, this patch alone does not make the USB gadget work unless
-> I manually run the following command after the kernel has booted:
->
->   devmem2 0xcad30040 w 0xA4080401
->
-> 0xCAD30040 is a register in Port A's USB3 PHY. It seems that even when
-> using only USB2, the USB3 PHY registers still need to be configured,
-> so USB3 PHY driver support appears to be needed first for the gadget
-> to work properly.
+Thanks for the quick response.
+I have a look at my mailer and also trying to get a shorter commit Message b=
+y my self.=20
+Then i would submit a patch again but for the rk3328.dtsi=20
 
-I re-ran it from a clean environment and confirm your finding: with
-the DT change alone the
-gadget does not enumerate, and writing 0xcad30040 bit[10] by hand makes it work.
-So the U2-only description is not self-sufficient, and my earlier test
-result was misleading -- I was focused on adb usage. Sorry for the noise.
+sorry for the inconvenience, first time getting all thinks together.
 
-Please ignore this patch for now.
+Tobias
 
-Thanks,
-Chunyan
+
+> Am 01.12.2026 um 10:49 schrieb Heiko St=C3=BCbner <heiko@sntech.de>:
+>=20
+> =EF=BB=BFHi Tobias,
+>=20
+> Am Montag, 30. November 2026, 18:46:20 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Tobias Merkens:
+>> On a NanoPi R2S with a UHS-I SD card in SDR104 mode, the board hangs
+>> after a reboot until the power is removed. After the reboot only the SYS
+>> LED lights up, and the board does not answer on the network.
+>>=20
+>> The cause is not confirmed, but the likely explanation is that the card
+>> is still in 1.8V signalling when the SoC is reset. The boot ROM and
+>> U-Boot then cannot read the card, because they communicate with it at
+>> 3.3V.
+>>=20
+>> Commit 3c6f98b6e64e ("mmc: core: Add power-off-delay-us support") makes
+>> the delay after switching off the card supply configurable, and its
+>> default is 1 ms. Set the delay to 10 ms so that the card has time to
+>> discharge before the SoC is reset. This keeps the UHS modes of the card
+>> enabled.
+>>=20
+>> On one board with one card, every reboot hangs with the default delay,
+>> but every tested reboot succeeds with a delay of 1.5 ms or longer. The
+>> 10 ms is about seven times the shortest setting that worked.
+>>=20
+>> The devicetree change and this changelog were written with an AI
+>> assistant (Claude, claude-sonnet-5-5). The submitter reviewed both.
+>>=20
+>> Signed-off-by: Tobias Merkens <tobias@merkens.bayern>
+>=20
+> For that bit of changeset, this commit message is way too long.
+> Please try to write this yourself - way much shorter.
+>=20
+> Also your mailer mangles message-ids, breaking threading and one-patch
+> messages don't need a cover-letter.
+>=20
+>> ---
+>> arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi | 4 ++++
+>> 1 file changed, 4 insertions(+)
+>>=20
+>> diff --git a/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi b/arch/a=
+rm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
+>> index 308e526..cc53a3f 100644
+>> --- a/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
+>> +++ b/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
+>> @@ -27,3 +27,7 @@
+>>        };
+>>    };
+>> };
+>> +
+>> +&sdmmc {
+>> +    power-off-delay-us =3D <10000>;
+>> +};
+>>=20
+>=20
+> if this is needed to discharge cards to survive reboots, somehow part of
+> me things if that is more a property for the rk3328.dtsi, instead of later=
+
+> having dozens of of patches for each board, after more people actually
+> discover the issue and possible fix.
+>=20
+> Afterall most boards follow the reference design and 10ms on reboot
+> (probably) don't really matter that much.
+>=20
+>=20
+> Heiko
+>=20
+>=20
+
