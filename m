@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130989;
-	b=ENl+PozUbRnnc6Q83gISE6ycn9afDpYV7jcaNqFbr78GpuVgb8tvSPvcDzdTEn6LTIUC
-	 MYBweO8SSnfq5dGDaAKnJbgBIlJ4LJezrcujtxibB2TQgzJHK4omrqcThFGbE28k9K9sa
-	 L7QeDIsmlKkJnnnzkhanP71YPgDwQSIAzp9oni0vO/chSAkqr32mIakepQWvQY8xOLVvr
-	 0PJJzImgz0k4J+sLpdDpsecSDgoJJlF8OBPBqZpsB6Od58yiStTCFMlUfhEmIk9ihbCZp
-	 qjvgl+IjN7RfSOFEKWtGNmv74TIPTd197k0GmYVby5vLoUy1rICH5QfNEWIZYyhTxOQ==
+	t=1796130994;
+	b=wsEQZCMpTrlbrFqQwriWgHCoKfndyBZYHWjkwN6I0h989tJbFZqUgLBnvCoKNVNlGWo7
+	 yJwyUs0ruz41dEqAtcSdn81hmz82IdXzefEbubRSC78IJH6UU/jZXkMCmDOsiBuRV6UQM
+	 aV4HaEjCerkcp7aRNFjWs/uOC3sz2SfgLRvLzjiGIqhpeoMj2e7Sy+hiaepdmmfFKl6ZP
+	 TrpwjSfI/IBUbyMwOv95Dv7PCkUJyzBvlp2Nm2MXOrG9q3NUF4J0UTdZEBPOobJsEJARD
+	 L7pYf8fYHEsLpG6no5TRi1q2h/NGAAgs4nnOXw6Fg5B2JfFGlj0fPNxkPn9jqg9N2qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130989;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=kheeB73KBIT4MyFa3nDpP9+Xa8LtU4f0RsUsAgD41xk=;
-	b=JhXkf+Q+Bi9gClPoulNsrfUBulLtyODPQ0Kne/JMGygeo5Hnpih7cEAwHD6nSh/1XGkn
-	 8A1YKBFmIHQEtwqJrjs15Ft1MJh0+OC/r5+wWvuS9L0TWOF9qxQsdG/n0TyIYPNuKEJ69
-	 AmVs0PvaodS4Hs2VLhMj4ZB3r/qqlhyqGcOF0km84Ib4ws1qv81uBuVpnM87CYh3t4wEd
-	 /ymrXMhbwmcL+BTJ2JjsUAJ6Yq4cIRh6fCW1O/AjyqY1gK84eeXatjzEEeqBoCsf71RNT
-	 Ypl8rAkB+a3F0t/3bu9wlMfpHRTDyDXdRlu3zRgqI5vmRt4i3EGY6OvPlBLFGlhbg4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130994;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=nx7y5ahYr+tcBfvF2r8HFrGKKLPhG9OYYQsa8ZbnzDo=;
+	b=XrhYEUtZ1sVcQP/RBdcRN9uYsYWqV352roGOtcLkzU9jB0rOz2FOmtX5Zwkz8WQmq7KH
+	 9pR/XpRxxaXpDLCfxOwOyR1IjmgcLJIpbsK/Pdl6+zKwJbIrhpM/cJj6ikKqi0dZlMM9d
+	 VJ8kYizxNasDRAlj8mvPKSTQOaj6Z1TXwIAVpDlnn0h5vdLf5DnG/YlG3qN6Ft1ZsGbOl
+	 w1bkS2/gIaFpjs6hxNw5vpdN9Kwa74zm6rGcFVud42uHBYu+3e24/rrO0syC5x+WdvVN/
+	 kU3Hk098tOEmW91w7bnhLUDsK2vr7lyfKrGQZGvxPDo8ibGVVIRrvdzy0M4gWgHaXrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=aWuZtiHb;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwdV1gY6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E581606A32A;
-	Tue,  1 Dec 2026 13:16:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E581606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01CE0606A31A;
+	Tue,  1 Dec 2026 13:16:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=aWuZtiHb
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=kheeB73KBIT4MyFa3nDpP9+Xa8LtU4f0RsUsAgD41xk=; b=aWuZtiHb26JGww1OHCW4W4LBKe
-	noysdC9qrtFPx0I6xFlFWp5prNmDLI0oeD4658SHgaYK6OXCZz8RZJ5Srfbb97DjJjE8oBnAf6X6T
-	lTaV9rXvLZLgWouG3FvDQ4w0+3HXauxPvZVeH0SteINVwneZeZ9GA/6UYd4CswR/juKQ=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xYNiL-002cVs-Mq; Tue, 01 Dec 2026 14:16:09 +0100
-Date: Tue, 1 Dec 2026 14:16:09 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH iwl-next 1/4] dt-bindings: net: add the Intel CE4100 GbE
-Message-ID: <50513673-92e6-409e-84db-7f3b5c45db83@lunn.ch>
-References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
- <20261201-e1000-phylink-v1-1-21e6f1c816a0@telaak.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwdV1gY6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 134051F0089F;
+	Tue,  1 Dec 2026 13:16:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796130993;
+	bh=nx7y5ahYr+tcBfvF2r8HFrGKKLPhG9OYYQsa8ZbnzDo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XwdV1gY6RKW1JpFmIr8wYY2b+jPNzLKI8Ht6j+HvkFbEiqZ0HcKMLJh/x63xajQpL
+	 MzW4HTun1aL2xdIc+XfPgOtPLaZXEeE8wiulUwfrUEz0EpRUtIaiu1OdHhpDoWc+Of
+	 YWM2eBR8ozuOSqHHkOz4qPJiZ5hh6KHGasySunoOPw4YRnAz1UxhJhwW5nfNCGQNGe
+	 yb1UFG7B8M/Ne420aDZTEmUtiDgD18I97f0EyJPvuCuXH9b/MoIecUzi1A2Qd8zXCK
+	 aqcxgFPGxzzNQxYWAWaTJftr6mSMibrhXDgxWQ+MrMT/QvxZLARlqM/3fnozfH0YxE
+	 2VHcCGoJFaUvw==
+Message-ID: <sashiko-outbox-243370@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 14/24] ASoC: qcom: audioreach: send cached R0/T0 to
+ the VI module in normal mode
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261201124753.196748-15-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261201124753.196748-15-srinivas.kandagatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 13:16:32 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,32 +60,147 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-e1000-phylink-v1-1-21e6f1c816a0@telaak.dev>
 
-Nice to see an intel driver actually using Linux networking subsystems
-to driver the hardware.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: qcom: audioreach: stale mode read in
+  audioreach_speaker_protection_vi()
+- [Medium] ASoC: qcom: audioreach: sp_vi_r0t0_cfg_lock held across
+  q6apm_send_cmd_sync()
+- [Low] ASoC: qcom: audioreach: zero-channel event wipes cached R0/T0
+  calibration
+--
 
-> +    pci {
-> +        #address-cells = <3>;
-> +        #size-cells = <2>;
+commit df081ac561da2f8cde68c4521af0c5c828726b29
+Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+
+ASoC: qcom: audioreach: send cached R0/T0 to the VI module in normal mode
+
+This commit caches per-speaker R0/T0 calibration values from userspace or
+successful VI calibration runs and sends them to the DSP via
+PARAM_ID_SP_TH_VI_R0T0_CFG when configuring the VI module in normal mode.
+
+> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
+ioreach.c
+> index dd0b70013a0ec..19e00563c7834 100644
+> --- a/sound/soc/qcom/qdsp6/audioreach.c
+> +++ b/sound/soc/qcom/qdsp6/audioreach.c
+[ ... ]
+> @@ -1606,6 +1704,14 @@ void audioreach_vi_calibration_event(struct device=
+ *dev,
+>  			 i, r0_int, r0_frac, sp_vi_r0.r0_cali_q24[i]);
+>  	}
+> =20
+> +	/* Only a run where every speaker succeeded gives a usable R0/T0 set */
+> +	if (success) {
+> +		guard(mutex)(&sp_vi_r0t0_cfg_lock);
+> +		sp_vi_r0t0_cfg.num_ch =3D num_ch;
+> +		for (i =3D 0; i < num_ch; i++)
+> +			sp_vi_r0t0_cfg.r0_cali_q24[i] =3D cali->cali_param[i].r0_cali_q24;
+> +	}
+
+[Severity: Low]
+Can an event with num_ch =3D=3D 0 clear the cached sp_vi_r0t0_cfg calibrati=
+on?
+
+q6apm_vi_calibration_event() permits an event payload with zero cali_param
+entries and passes num_ch =3D 0.  In that case the channel loop does not ru=
+n,
+decisive and success stay true, and sp_vi_r0t0_cfg.num_ch is overwritten
+with 0, causing later normal-mode runs to treat R0/T0 as unconfigured and
+skip sending PARAM_ID_SP_TH_VI_R0T0_CFG.
+
+> @@ -1750,6 +1856,70 @@ static int audioreach_speaker_protection_vi(struct=
+ q6apm_graph *graph,
+> =20
+>  	kfree(pkt);
+> =20
+> +	if (rc)
+> +		return rc;
 > +
-> +        ethernet@c,0 {
-> +            compatible = "pci8086,2e6e";
-> +            reg = <0x6000 0 0 0 0>;
-> +            phy-mode = "rgmii";
+> +	if (sp_operation_mode =3D=3D PARAM_ID_SP_VI_OP_MODE_NORMAL) {
 
-It would be good to add a comment here:
+[Severity: Medium]
+Should this check the local mode variable rather than re-reading
+sp_operation_mode?
 
-https://elixir.bootlin.com/linux/v6.15/source/Documentation/devicetree/bindings/net/ethernet-controller.yaml#L287
+audioreach_speaker_protection_vi() snapshots mode =3D
+READ_ONCE(sp_operation_mode) at entry and uses it to program
+PARAM_ID_SP_VI_OP_MODE_CFG in the first q6apm_send_cmd_sync() call.  If
+sp_operation_mode changes while that blocking command is in flight (for
+example via audioreach_trigger_sp_calibration() or the calibration
+watchdog), this branch disagrees with the mode just configured on the DSP: a
+normal-mode graph can skip sending PARAM_ID_SP_TH_VI_R0T0_CFG, or a
+calibration-mode graph can receive normal-mode R0/T0 configuration.
 
-This works well for MAC/PHY pairs, but not when it is MAC/MAC. I
-assume you have the switch inserting the delays? That is O.K, but
-having a comment explaining that stops DT developers trying to sneak
-passed a phy-mode = 'rgmii' for a MAC/PHY pair because there is an in
-tree DT blob doing that.
+> +		struct apm_module_sp_th_vi_r0t0_cfg *r0t0_cfg;
+> +		int r0t0_sz;
+> +
+> +		guard(mutex)(&sp_vi_r0t0_cfg_lock);
+> +
+> +		if (!sp_vi_r0t0_cfg.num_ch)
+> +			return 0;
+> +
+> +		if (sp_vi_r0t0_cfg.num_ch !=3D num_speakers) {
+> +			dev_err(graph->dev,
+> +				"SP R0T0 is for %u speakers, graph has %u\n",
+> +				sp_vi_r0t0_cfg.num_ch, num_speakers);
+> +			return -EINVAL;
+> +		}
+> +
+> +		r0t0_sz =3D APM_SP_TH_VI_R0T0_CFG_PSIZE(sp_vi_r0t0_cfg.num_ch);
+> +		pkt =3D audioreach_alloc_apm_cmd_pkt(r0t0_sz, APM_CMD_SET_CFG, 0);
+> +		if (IS_ERR(pkt))
+> +			return PTR_ERR(pkt);
+> +
+> +		p =3D (void *)pkt + GPR_HDR_SIZE + APM_CMD_HDR_SIZE;
+> +
+> +		r0t0_cfg =3D p;
+> +		param_data =3D &r0t0_cfg->param_data;
+> +		param_data->module_instance_id =3D module->instance_id;
+> +		param_data->error_code =3D 0;
+> +		param_data->param_id =3D PARAM_ID_SP_TH_VI_R0T0_CFG;
+> +		param_data->param_size =3D r0t0_sz - APM_MODULE_PARAM_DATA_SIZE;
+> +
+> +		r0t0_cfg->cfg.num_ch =3D sp_vi_r0t0_cfg.num_ch;
+> +		for (i =3D 0; i < sp_vi_r0t0_cfg.num_ch; i++) {
+> +			r0t0_cfg->cfg.r0t0_cfg[i].r0_cali_q24 =3D sp_vi_r0t0_cfg.r0_cali_q24[=
+i];
+> +			r0t0_cfg->cfg.r0t0_cfg[i].t0_cali_q6 =3D sp_vi_r0t0_cfg.t0_cali_q6[i];
+> +			r0t0_cfg->cfg.r0t0_cfg[i].reserved =3D 0;
+> +		}
+> +
+> +		rc =3D q6apm_send_cmd_sync(graph->apm, pkt, 0);
 
-Thanks
-	Andrew
+[Severity: Medium]
+Can holding sp_vi_r0t0_cfg_lock across q6apm_send_cmd_sync() stall the
+single-threaded apr->rxwq workqueue until the command times out?
+
+All incoming GPR packets on apr->rx_list, including both
+EVENT_ID_VI_PER_SPKR_CALIBRATION events and the GPR_BASIC_RSP_RESULT
+response that wakes q6apm_send_cmd_sync(), are processed sequentially on the
+single-threaded apr->rxwq workqueue:
+
+CPU0                              apr->rxwq
+audioreach_speaker_protection_vi()
+  mutex_lock(&sp_vi_r0t0_cfg_lock)
+  q6apm_send_cmd_sync()
+    audioreach_send_cmd_sync()
+                                  apr_rxwq()
+                                    ...
+                                      audioreach_vi_calibration_event()
+                                        mutex_lock(&sp_vi_r0t0_cfg_lock)
+      wait_event_timeout(apm->wait, ...)  <-- waits 5s; response stuck on r=
+xwq
+
+Also, because sp_vi_r0t0_cfg.num_ch !=3D num_speakers is checked only after
+the first q6apm_send_cmd_sync() has already sent
+PARAM_ID_SP_VI_OP_MODE_CFG, PARAM_ID_SP_VI_CHANNEL_MAP_CFG, and
+PARAM_ID_SP_VI_EX_MODE_CFG, returning -EINVAL here still leaves the VI
+module partly configured on the DSP.  Validating and snapshotting
+sp_vi_r0t0_cfg under sp_vi_r0t0_cfg_lock before sending the first command
+would avoid both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201124753.1967=
+48-1-srinivas.kandagatla@oss.qualcomm.com?part=3D14
