@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796168430;
-	b=DkyMZndHt/7VgccrQ92EUpyTB5IfK6soAOVb+g/3lPobiyXTUmKW2VPWFe6OEnBvvWBF
-	 4f033T/lCyGluDpMYgMNg25isWSZNuz9fyAwGSFLQ+0gCDvlJ4WM9RpKQAFNlYnOZfhrt
-	 cDJXAnmEa/C6L2anza/bgjQNzkxy/UOQILpiJys5ZFxsqfgIUPhfTPHcpuHqTf6wlr7xv
-	 tlcIpri3kNvpzUSlB2FrFAls97LxnTX+WpRQWCuwctotkZhhvbvXTTLogwzjPhyJtARUc
-	 PrmV9iS+wyTuBgQ7V9ZyWdcZvsgfK3iIy8uvCVBbVfK1PxZsj1fHR4DIThc1SvJNvSQ==
+	t=1796168458;
+	b=5Mnabe1X4P1Gn8nDrgkUd8cL9VfK2JElqy0vLwKC0jZvWZ22IaEsB+vuD9j9CS+hbzJh
+	 cMtaVp/Tmn2SbpLmiu/vNkpQF+7Hazcf+tFPzThhbePYy6l5VyEV/ergeiNsrCkBZGCIL
+	 1zDl1Ao3UCVPOReDaCmShMhZsarksUpHm6Ueyq9f7GmXU6bUGNy2pBsRwySSzyu0LtCH8
+	 3aVUhj3dAeO0GQ0hs1g/kWXKxRbnEeYaZvyS/d/cpymgM/bL+d+CdcJbrAW0ZswBRTGow
+	 YUqEJsLdawaJDlix+sRtYSy0CVv3+h358SHQn/Hq0NGj10Vg2LcwqeYlKMX/mb5TUgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168458;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
@@ -15,57 +15,57 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:X-Source:
 	 X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=UR6eqh3yA15r6sKwNTtNAbyjAqsdmn3caj8JfNzYZiM=;
-	b=Sf+dOuNbGQvXQ7Ttv9v+gZqRha1aLHNY6sE6h4brEcr+eXTpW4y9c/Lf77hu36rN8SgZ
-	 x9TAhlx1Z22wGXJvITWYgcTYm+s0L3pepC0RXlxy12jwm9j4AI7iyn0EPderT4jLf2IGN
-	 pzTMqa1USFrY59QVqJohv4zjHC2pu7rLVG8Jjn+Gp+AvzJ4stVwIH71PYrfm/O7ZSOJuX
-	 mlHQ8fROmtMMzIQdnkdKbiXHrcCj5zDoigR8djx200ZZCeba6ZBW08KVTFMsmaHkvynbH
-	 X+/IeOp50n0OG1NXiyuKuOpfFN4klc0W+2obw7EX6FZlZ4U5x+1mxJODwAWdckyOWRg==
+	bh=5oT4I/IDVFHuGQoeCxGBeOBaCok9indgcQ46VGwa3JI=;
+	b=X6qRPLvrZTmQG4IEWVPwVMAOJM4pBSJ80j9qgllLO0ePW6xCDZSlRCtYN9AaU1Zjhmad
+	 rdNbXucP/BNKJ93qmyuRagIOuiF4364SOVkcEt1lMDYwQkC4ewBZBDVrs7XxGzBkAOsCf
+	 9T4z2c1Gi3Ol2+CsvyyhheLpeL5n77mWMb+EOrvAq1sabqT3N3gu1gE9g/SUi6w2FNsde
+	 2DqUt5Pk1FRX1rf13+zlfhEUmYRn9SNa1mg9AckmqrtgB9wLbqH7+z1DtXF90u7ZIIfZN
+	 8BfPdhOLP1sxv8O7YgSjdenPySicFeOOw4p0t5zNdYZoutjWstoSOgvCz+lkvGPAhxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=n1tUQSxn;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=1qvtXIkM;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63F7C606A322
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 23:40:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63F7C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42B6606A320
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 23:40:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42B6606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=n1tUQSxn
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=1qvtXIkM
+Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
 	by cmsmtp with ESMTPS
-	id YSXbxyth8OOJnYXSXxH6LT; Tue, 01 Dec 2026 23:40:29 +0000
+	id YWMQxZ0XaRiNxYXSzxYDbU; Tue, 01 Dec 2026 23:40:57 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id YXSWxih4BpcaYYXSWxVa0T; Tue, 01 Dec 2026 23:40:28 +0000
-X-Authority-Analysis: v=2.4 cv=N7IpF39B c=1 sm=1 tr=0 ts=6b0f5aed
+	id YXSyxeGw1b2qJYXSzxNqM1; Tue, 01 Dec 2026 23:40:57 +0000
+X-Authority-Analysis: v=2.4 cv=A7tsP7WG c=1 sm=1 tr=0 ts=6b0f5b09
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=zkqkiKoCPh49ZjRIWbMA:9 a=3ZKOabzyN94A:10
- a=wPNLvfGTeEIA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=pGLkceISAAAA:8 a=xpxefOxew168TlSVL5YA:9 a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
+ a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=In-Reply-To:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
 	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=UR6eqh3yA15r6sKwNTtNAbyjAqsdmn3caj8JfNzYZiM=; b=n1tUQSxnAvlv
-	OIVc9M77L6Cs8lN/3oEj+ShI9IpyDhSF/yvYxep+/qq7kn1KHHSb8QtoR2gxPVDq/04HZ3bd6zyiX
-	r64JklhMoMTphMLqQMYinYezIy9jHwx5LfvWtaWb4PMia4y25hh7c0EnS5yKpTwpL5pCeALMW/o0a
-	gDnZaRWlSNB3oR4PHLRRACOim4HCtSP0ksPle+3YxwCWGEhzfvABOp6XIF4rAHOOsfyqNsJ65+Qz1
-	6Bsy7KgHI/Q5wR3dM2VrS4AnTay8fLi9iKesiOwZQtfzrjpYjsOiGB23QRWe/L0AyHi3bwdbhUBpq
-	UBNR+eeHxtoVHhvYGgVlqA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60332 helo=server.roeck-us.net)
+	List-Archive; bh=5oT4I/IDVFHuGQoeCxGBeOBaCok9indgcQ46VGwa3JI=; b=1qvtXIkMWIlo
+	45uj68kyyHm3rPZ5M5nuINEKGN3RVjGx5HBauR6D2pjKa/5z1HEr7d5eKfE0JKZvLZA017HTNR42W
+	RxZYYoUHTbpJ6oQxJeGdPGpqzgZHTfrZWNJjcIM9q4yKVoGn3TJxRwF0e6k1yQnoHD2QZtzscgrJT
+	G4ivYE4BcZwbFD8+ZxFzrDbJHeSWV/ooXnHJ3/NndngetSMcSEJ7tyk/Q+Tap6wDtwBJ9qy0p0UC4
+	PKeFCswKlYUUpE1kyMp/SZiXA2CyvunhH8LIlqxgzCfJS3S2HUEmG8OqrkvuJDUKA22wPlaoVPYoB
+	pgD/1ikLFuoGV6/24HacOg==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:43040 helo=server.roeck-us.net)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.2)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xYXST-000000035DT-1tDc;
-	Wed, 02 Dec 2026 05:10:25 +0530
-Date: Tue, 1 Dec 2026 15:40:24 -0800
+	id 1xYXSx-000000035Qx-05dd;
+	Wed, 02 Dec 2026 05:10:55 +0530
+Date: Tue, 1 Dec 2026 15:40:53 -0800
 From: Guenter Roeck <linux@roeck-us.net>
 To: Josef Schlehofer <pepe.schlehofer@gmail.com>
 Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
@@ -84,11 +84,11 @@ Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
 	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 1/3] dt-bindings: watchdog: maxim,max63xx: Add
- wdi-gpios
-Message-ID: <a975d731-fc45-412a-acb2-202361a91ea9@roeck-us.net>
+Subject: Re: [PATCH v4 2/3] watchdog: max63xx_wdt: Add support for specifying
+ WDI logic via GPIO
+Message-ID: <4c3fd749-d013-4b7e-95ce-2ddf5b59447d@roeck-us.net>
 References: <20261124050118.87944-1-pepe.schlehofer@gmail.com>
- <20261124050118.87944-2-pepe.schlehofer@gmail.com>
+ <20261124050118.87944-3-pepe.schlehofer@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,7 +101,7 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261124050118.87944-2-pepe.schlehofer@gmail.com>
+In-Reply-To: <20261124050118.87944-3-pepe.schlehofer@gmail.com>
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - vger.kernel.org
@@ -110,32 +110,34 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xYXST-000000035DT-1tDc
+X-Exim-ID: 1xYXSx-000000035Qx-05dd
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:60332
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:43040
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 39
+X-Email-Count: 60
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfKoJE50G8rGS26p4p4aZ87+TZPM/CSvI4sMIlKn91n35GcI8nhFGVFUHHBUDJbzDw6EfHhF7TPXnTD4vo5nnDFUttQ8GoHoGNsOgMUL1xYiYh+CCqdpR
- Bnv7EWoRTStjLb0rB+fyLm+pxBpECdjk2Tmyh7JkFjKwnNgexvhPFIW1/5Sw6J8y9R8XcmtfDV/Fh6jMKSlTYGbpFULsH5q473BGo4qBtNZe06xH9Z5HwGHU
+X-CMAE-Envelope: MS4xfKjBuw3nVckOOwtoGi4Wjl8tWt0j2AuYkY4PTaf4CP54F33BpmcY5NRbzcFfCCaKYwreQ30A96h3LRrQ+aIsRehandAS02PwVh21fxVa9ME3G/paW5KN
+ 6yg2etFgHuIGkF3NTlGAxsG/7tJLxsUovV0/z+Ue3OJ9jyQHdX3HqUSB+JcDaKEDcOpR4v2Vot1WtWcqg+L4HDiOdDguPPmKdCw+oc+qjKzMA7H/IHOodCKu
 
-On Tue, Nov 24, 2026 at 06:01:16AM +0100, Josef Schlehofer wrote:
+On Tue, Nov 24, 2026 at 06:01:17AM +0100, Josef Schlehofer wrote:
 > From: Pali Rohár <pali@kernel.org>
 > 
-> On some boards only the SET pins of the watchdog are mapped to the
-> register, and its WDI (watchdog input) pin is connected to a GPIO. The
-> CZ.NIC Turris 1.x routers are wired this way.
+> On some boards the WDI (watchdog input) pin of the chip is connected to
+> a GPIO, and only the SET pins are mapped to the register.
 > 
-> Add an optional wdi-gpios property for that GPIO.
+> Take the GPIO from the optional wdi-gpios property. When it is present,
+> ping the watchdog through it instead of the register.
 > 
 > Signed-off-by: Pali Rohár <pali@kernel.org>
-> [pepe.schlehofer@gmail.com: rename gpios to wdi-gpios, reword the description]
+> [pepe.schlehofer@gmail.com: use wdi-gpios, request the GPIO as an output
+>  with devm_gpiod_get_optional(), ping without the lock, include
+>  linux/delay.h, update the header comment]
 > Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
-> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
 
 Applied.
 
