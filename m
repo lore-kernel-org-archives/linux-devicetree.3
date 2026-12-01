@@ -1,83 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113771;
-	b=iEbRflSQScCI/ZNq45X8+cYnHXQh7Fp+jfzHXfbhf++lLZurKsvaaMs/Ie4Y6pjCID3s
-	 b+ozEfuXZEljIwtlMGrWnRloO1U4TtS5vr47xn1VNN+KMlVu4itEHnUOy4KLIs3lV+3r7
-	 pYzZj6yiTX5/mFkR0x9Debz0ejZLA/CJBMwaagGHDD+pL/OVCBVAhbyyXmjlcJ4td3okx
-	 iwdoTcLjjMl3txror7qHXtt8ltyj2FgX5JgjZHZQWo0M809+syH1s31F0j/SCqc3dHChs
-	 jSWcY1rjcZ5s9iCRcn2XXaRWZRdRSHaDW1MkLSRrHiwPAexTja31oBSDg6mdWBGiofA==
+	t=1796113776;
+	b=1bAQ3R/D3KqtKEGr6Tnin+dXm+fgPyTGmI1uJEJZF4s0k3ZtHN3F01/gv/dnTnib+Vr0
+	 hRiuuQI2VZ2Q6p+dBgmw8uot9Lf9A2GWchzzIEsrrv2PJkiSTACVGwZoWDVM1MGe7cNpm
+	 exhQpzXaxdEpJ4Ji14fnyvJmyPZvOfzyR59/2VkbCWEjthkqglvcPKSZBShVg5BzD6kKH
+	 SCAnMnUkL688sqFWBOfZ3kU3qKk2MDeniwykvavBm2OIUal8NayNN0gd3PVGlZ9vWGn4w
+	 QhUWB1SOY358LKKFyDQdF7dZy1EQfUsFKVLGCtwK1wM2ThgBQj4E018ezX/2VT6E0jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113776;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rxALb/2J0Lopcyg1a50poxtDnymekbd5aQ4YeDQMjS0=;
-	b=jzOvi24gCMw1alPeXRwkMTuwQ4yq2SCVOET7u8T8N6BYmh10Res3F1WAUE7NZV8lPzuQ
-	 9vr+4IXrcLfJDPOyPrOJ4wUhQ0lU9Lt1BGSzsPvTGjA1jHwuz32Xr6k+hj2v9nwi4ESNW
-	 5Z7WRJC67AIQS3bcDoQsNKz/jq3yyiOpwJn5Oc0CCdfaFTdEexRj7XLjSiQ+AxXuimd0p
-	 GsunDIBwlV7/Zw+/1JYva6peuKmWBw8kVEmzTPzzYE2BVEnygQw8078B3+fPT2wU3k7XK
-	 zEiIk/Pbc0L+jNNMIEJGdkXkaFn1qdyykFoYhqA+fgoWH0DqVbIbABzEzt9F1BGRkrg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ZEurzUDELZZGg5ciJzOXR7aMBt5XeShFJMeWWJ7iaSY=;
+	b=liGa337/P5i0HqnNm+ngxBrTkG8/rXRiPX13OqIdY5SntGdqghZwO19Rxq/oClX9qUrf
+	 ElGnOnoxFvEeXYLZfIDjFgMPexfJw1fycTl7UaUkM/A7P7eNIxJmzqU+0w+Sl4oDW2FJS
+	 F6y5fwqeIOEyFlhW607ezLemgwBU6cB/XYe1iqdEm7t+TkYbBOz4cZfCHF/ZLWIx5y4Db
+	 /K5UpK5h8VE6RyQga1vIqdu7ucNBSoD8iVxwIbQ5VBiHrvbo06nOKTHFnCzUMfC/C3/H5
+	 AULIhluVjtqzEmvvCqTC2gYP4vO4gQZtfwRiXOXI0YYEi65W5Rm70Su41lSVVh/AoSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=jclark.com;
 	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qJQktBDC;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JJfUKZoU;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA22D606A31A
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 08:29:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA22D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89BD6606A332
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 08:29:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89BD6606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qJQktBDC
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3ae691283ecso5411446a91.0
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 00:29:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JJfUKZoU
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so7298442a12.0
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 00:29:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796113770; x=1796718570; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rxALb/2J0Lopcyg1a50poxtDnymekbd5aQ4YeDQMjS0=;
-        b=qJQktBDCu1Bi9Px9P4NOTAdpgMcRkEcw0rtHIQ9LNBFOh59iKB3TlgkMpoQlPsZLMV
-         aUp0aCL0IJvYAuy33Wdy+HEgWse7/e5wO31RYfysY458EKjyM2Cg6gyJtnYdJres/TSd
-         +ANLZ8H1gjI7cwx1GMMrMcMlqye6OfPz5U4CxoASWaqb57vBb9ODN7CL7hQoMiMOeKz2
-         De1bTa4LwuOJ9wAqoo9wAF+58/p4bQERmJ7SPYnMyOVFpZsQm0okj7b4I1Fuj2Q21AoK
-         saJJRjZdgtUWr5Etyf0jdYl4E8epTBVXYfMvar9Vv/Y6dKaBsXDSWfbQCKlq55/3BETh
-         tSkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796113770; x=1796718570;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796113775; x=1796718575; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rxALb/2J0Lopcyg1a50poxtDnymekbd5aQ4YeDQMjS0=;
-        b=icvPms7+RrUldH/82zJRaS0PcC1ykSGk+T2+aNJiTgvObDm+cXumJNq1gXkOHSqUef
-         8XG+Q1GVlE76ibmTHvx+5S+NE0zIbzeJXhUGmz0sJK4/WiFQCTGvci351AkdD2sr4azv
-         ZnMfrRb8KSvS12SZBL+VsI4AYyL9bg76XGeLV2dp0LTjT8CgasSmJY9qzFD3IkTMhNCc
-         rpbiKZSDNUVmGgBImcCB/KPhvjbuEEHK6VBEZRPAfpQ18pXwdZtA1HJyZYjN2zoxAJ8E
-         zd/y5ez4xfGUawYEEhjWEc6XVErAevrBjUKXThbZJnk4qt7qyEIEm50Lz7FOdsyLHrtw
-         KGXw==
-X-Forwarded-Encrypted: i=1; AL+hErEWK7SMkIckCdMydH/dY7uOhKlWUV9/olT9nYNn1jGXZeuVb26+JF/I7QniG3bNTqgKmakkLJMtunN0@vger.kernel.org
-X-Gm-Message-State: APuU4Z97mPxsSQPBnnHhljxAvzjYkmVX+vcMrkbh5f/qD0nDkeaLSZP+
-	VbLyaG6Ma+T0KohsbZkscAGDacudzmjzCkSmm8wyDHnSDM8s3cTS5t4gb50Ci3a8BQ==
-X-Gm-Gg: AZFdTZeIhRiqK7fIhGvvzU2ldicWoOI7JWQ9ST31z8Ky0scOX8Xu0VWONoOjSatNvvx
-	7+quCg9sjoWhme4w9/uYu5EKuAe57aympWvIn1+Q7qCS45Yc6+63oW5/zvFvaiynu7SqH8RPwOo
-	4eQEANHoyr/LdTu9u582KDv5NuetmxEIIyMzWS6Gm2Yzu8ana+00jEmFIQHNsHTPE4D/qAw3HDX
-	ML5D8pCCiQXwad6N6NnRFijR0byj4PSzInsxt8Km2Mg3O6z17z/KICKxsLQGcnclVxCaRSObpOR
-	1xBxF3JeTx8iDdX9Sjbse9KZG0Mn0yofXpMatlrwKP/Bug/ST529PNyWTUd6B7QyswajMtKFIne
-	MTSp/eEzDOv0zNrBL6i93r538FRf11wcsV1ES4za4gKSTKwOhMR9Bo/o17TnMWl7GZIbQvaX1lp
-	mUdVO6WNmqLaqEDuzgL+JqHB+PZRApzQpPEb8Cns9vZIS86vB6Akzs87yBDsSQ/dWrn5bmxaOiz
-	iXTRHt0lMXshnA9QOhb4ONYuMZJ+eF1TP3pWZOCVbEshzYLPoF7sKPkXjSMlj4ZOA6OR0yFojUT
-	/7JMi3vxnU32Kdl+9Tqkvun6VrFG6TFZO48XwQP57nYsq2Bemg1uUgZj07WV2sH9N5B+lUvEa6j
-	xlIddETQzfJ3O6yngQ0g=
-X-Received: by 2002:a17:90a:e7c2:b0:3b4:f983:e52b with SMTP id 98e67ed59e1d1-3b4f983e5f7mr14789306a91.5.1796113769970;
-        Tue, 01 Dec 2026 00:29:29 -0800 (PST)
+        bh=ZEurzUDELZZGg5ciJzOXR7aMBt5XeShFJMeWWJ7iaSY=;
+        b=JJfUKZoUA3AKFOsdi5K4ZLfd93lwE64bEkg4ge2+kz0sVgth0IFye4+3KoQs020uCy
+         9d9icwA1oXGeunlxLvnkXL2Lyu2h6qahExkArWR9piPdAJT6TGnNPiwS8Wx3sopBe7Qz
+         +xqfSf4VbCz2Fh3dr/7dvVtY5uEydUsNJGVw2w2+SR+RBASxqIS3uxNwe8YBENdhchdk
+         CdsmLAi4ZvosvMC9lAyyyQqXm/Vnyauo8n+UAoicjBuBpCD6++XJ5rJRJXhT4Cjydd2r
+         VrKTPvRQw+0NRulwfNum999zw6wEsMUnFDCicbs41S3TG10tfu8t6bWQfZSoczBcCo2v
+         nLJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796113775; x=1796718575;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZEurzUDELZZGg5ciJzOXR7aMBt5XeShFJMeWWJ7iaSY=;
+        b=YHdAF12641S6+A2vcoXICDlvTCLXYfa2mY9QaQjSrS9nOOqN0sQ95IM71VrQnuo6sA
+         p8VN6Zow3qzN2hlgtT05W8uxDKpHlWRuY++fT7jRrYpXzOyTT2uWoTUqEjrFm+E9boRn
+         alJmXMAivQqENiti6y5QHP6H6z5iDihBmTcsTlx6H1Ghe0fkjuVx/XF21k5AM4EeCgPZ
+         wedSHYiiKMBbXyhbmUNW7ltWcZQIM+TiaOgkmg+LSwSG3G4217uoG0jh+ggLgeO5lqsI
+         2OykSEEwN6ci6UzqwFNANL/jNSUbErIBd03++Oovpys8P1ME3win+6x4lnAdYlmh2H5C
+         XHjA==
+X-Forwarded-Encrypted: i=1; AL+hErGJd2DoaPxQibI5zVo6s3Zu6Y/i45svzUtPHyd+W7MRKQ9xWjGA5Ze1LyZO2n8cxgQ0TzA52G1+ELga@vger.kernel.org
+X-Gm-Message-State: APuU4Z+38XLO88zJLqO8esqjdoh7/e1YbWREGG6KHRFCa1O/uAldbd2e
+	4KDxzSLA2y+nQ+cXrq5yW9s1nlYuiFs9C90BjKOexgu8R2B1FIUu8lbeXCYwVtUwdUxwN5OctpB
+	qNYc15u1TvcU=
+X-Gm-Gg: AZFdTZcdWBIHCgSe9USDwnMcNm/VlzCL0GQGK5Fh+qRr2mP43hKFtOU11B5nTeI4amQ
+	9psPFs3b8jJbWBceQAlFVthaqlRe7h9636RY4LgXLzMrRxQijmy50vG1DqpqCZIfmhEAfeaMbrj
+	2UpKG27poNxDzqw09+0Wcwmosi8y+c/HLdKeFNt9q+UfFtJpNoDMWlYT+4o6uLfC/23BJdn8aYn
+	6+36Llw25xaGCOS6EiggjRe/YvxwhJRirFrooKLKtL8mOL+HkVafhgrUteJUj8h6jWUqNuO83O+
+	9aF0fpo0gk1T2cX7cX4eoFUYzWoCcAmz1WkL40Rk4DP98R3+dKVpqIh1SZc5h+xRD/W9kdlG6fd
+	94ziU9aJahM27K6SDb/2r71waCYAQ/U1uudYfcr9s8wpVTlR9c9T3Fat+l1i2OoNMOrv5IOWQ0F
+	eWsNgXKxwfIDghh0DWOxEm30PgW++bk2uzlX+ebvQE5bIOSfMw9KQ4DD95XkMAryjB0nG5CzUpY
+	KINUaUMj+Dc/9arHXgvRUKuiB7y6iMIkxdWtkDMS7yKwzq7r65SRzxbKNO4M4Pw2iZd9DXa71pE
+	cvQ2ibGKxCIybzXKFPpyOHEWWpANU8K8rPc+LhNRKQE+gNNm+g38s1JxMdLBmHU/3ICAQcFRLJZ
+	cu/hPArLJPe+yblsRCA==
+X-Received: by 2002:a17:90b:4d10:b0:3ac:9176:e836 with SMTP id 98e67ed59e1d1-3b41c8d4860mr34692633a91.21.1796113774679;
+        Tue, 01 Dec 2026 00:29:34 -0800 (PST)
 Received: from cantal.lan ([58.136.75.118])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b3c71192sm41081844a91.5.2026.12.01.00.29.25
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b3c71192sm41081844a91.5.2026.12.01.00.29.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 00:29:29 -0800 (PST)
+        Tue, 01 Dec 2026 00:29:34 -0800 (PST)
 From: James Clark <jjc@jclark.com>
 To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -95,10 +97,12 @@ Cc: netdev@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-stm32@st-md-mailman.stormreply.com,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net-next 0/2] net: stmmac: dwmac-socfpga: route the auxiliary snapshot trigger from the FPGA
-Date: Tue,  1 Dec 2026 15:29:21 +0700
-Message-ID: <cover.1796106489.git.jjc@jclark.com>
+Subject: [PATCH net-next 1/2] dt-bindings: net: altr,socfpga-stmmac: add altr,f2h-ptp-aux-trig
+Date: Tue,  1 Dec 2026 15:29:22 +0700
+Message-ID: <4acd4753fcf66dac0f9e7a0ce4e4aeb804d64f64.1796106489.git.jjc@jclark.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796106489.git.jjc@jclark.com>
+References: <cover.1796106489.git.jjc@jclark.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -110,32 +114,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Agilex 5, an external timestamp trigger driven by the FPGA design
-never reaches the EMAC. The EMAC's trigger input takes its signal from
-an HPS pin unless a bit in the System Manager selects the FPGA fabric.
-Nothing in the kernel sets that bit.
+On Agilex 5, the trigger input that an EMAC uses for external
+timestamps, auxiliary snapshot trigger input 1, comes either from an
+HPS pin or from the FPGA fabric. The ppstrig_sel bit of the EMAC's tsn
+register in the System Manager selects which. Which one is right
+depends on the board's FPGA design. On the Terasic DE25-Nano, the
+trigger can only come from the FPGA.
 
-Patch 1 adds a boolean device tree property for an EMAC whose trigger
-is driven by the FPGA design. Patch 2 makes dwmac-socfpga set the bit
-from it.
+Add a boolean property for an EMAC whose trigger input 1 is driven by
+the FPGA design. As the FPGA design is often loaded at run time, the
+property will usually be set by the overlay that goes with the design,
+which has to be applied before the EMAC is probed.
 
-Tested on a Terasic DE25-Nano, where the trigger can only come from the
-FPGA. External timestamp events on XGMAC cores also need a separate
-series, which will follow.
+Signed-off-by: James Clark <jjc@jclark.com>
+---
+ .../devicetree/bindings/net/altr,socfpga-stmmac.yaml   | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-I used an LLM coding assistant to help prepare these patches.
-
-James Clark (2):
-  dt-bindings: net: altr,socfpga-stmmac: add altr,f2h-ptp-aux-trig
-  net: stmmac: dwmac-socfpga: route the auxiliary snapshot trigger from
-    the FPGA
-
- .../bindings/net/altr,socfpga-stmmac.yaml       | 10 ++++++++++
- .../net/ethernet/stmicro/stmmac/dwmac-socfpga.c | 17 +++++++++++++++++
- 2 files changed, 27 insertions(+)
-
-
-base-commit: d35a725a7c96504f7deece4dfaa83bee6a98fe0e
+diff --git a/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml b/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
+index ce1bd5f2c470..d634920469e4 100644
+--- a/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
++++ b/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
+@@ -130,6 +130,14 @@ properties:
+       Should be the phandle to the emac splitter soft IP node if DWMAC
+       controller is connected an emac splitter.
+ 
++  altr,f2h-ptp-aux-trig:
++    type: boolean
++    description:
++      If present, indicates that the FPGA design drives auxiliary snapshot
++      trigger input 1 of the EMAC (ptp_aux_ts_trig_i[1], used for external
++      timestamps). Otherwise, the input is taken from the HPS I/O pin
++      multiplexer.
++
+   altr,f2h_ptp_ref_clk:
+     $ref: /schemas/types.yaml#/definitions/phandle
+     description:
+@@ -196,6 +204,8 @@ allOf:
+         interrupt-names:
+           maxItems: 1
+ 
++        altr,f2h-ptp-aux-trig: false
++
+         dma-coherent: false
+ 
+ unevaluatedProperties: false
 -- 
 2.56.1
 
