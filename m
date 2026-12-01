@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796122015;
-	b=wBTHt/Mj/7PGpmk4oM9wS+oQc+CfwI/8k+RMlGH/ESi95XM3pB6fO8RJM83zbAPZ4xgQ
-	 sCAerKUcfPSAc06dqTsuYZu/DODHVFW9bJWjDvuhcIQhLDwhDvncC9m52SoJaImoMQTLd
-	 VDjUcUMeFUByMrLgXoAoe5Fg6REoK7S9uCWhb+t05D0wqFpDgy4dg15crjlJmeTA4LGot
-	 HSUHdhkYUOXKgjeAl3wR6XZuwBpzCMShHRy8DC2QcO0lDKEhowu2E9HZR83b/cMCRCGfa
-	 z7mMffwl3vrSGthbj1QT9GbeBhNzSFrZvdtxEcoCFMINX7wihJ5iQB/GUUFnK9/9RPA==
+	t=1796122016;
+	b=NH1BXuHQyI86wax0zNBAnW01ywcGVdoUzQoNJ6RG4LyY5cClbC/6ykyFTksI5hojOjoe
+	 WO8zam1feRsc/nIYzichs1KPztKWd2FAUzTccgRaXY+WucHK2mxOYtHod3VvxHKn0v2d9
+	 vA8J8UCJFbzXSdUiTCG3ZxL4gHToAsWLWQ4dk+KuliNDhxH5BtofPU/FtYNM84vGpK8Nh
+	 K+6shOzNWgzMkji76ImpImfskwnYd7BUu35IUv5OmY34k7phm9blvDICZNxs1HF21Qn6X
+	 gv8kvp2RfDdft9XT/dICRaEG3F7qe2AkQmXOzaX9NHSPH+Mq4X+Tv1hd8PYY5t3Aecg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122015;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=h4XA391/L5Xyk9+SxTWIdbmGbnoXotNNaZx9d3Gc11o=;
-	b=dXBxQjSZVU+U6EXx0zpm8QgL0AlIlfWwrpIOQS0qAU5JsrrTsLx3PByw6cvsm/0u6Mz+
-	 +V6Fy4dFCPow+kvgscKqAyxW/ZgIZHh98/LAw1wKLGrs0tFUbUp/KhfoefzOYdMDIs7bA
-	 bqRjMhbVFMMyFNnhLyxveMds/Y1YvnL76Js2vcRyIYTj5Nsw7i9HkyHlfkSG6OEDK9tUk
-	 eW0k6sDtzj7n1IPqZtpPqyqoF+g/Hi3XNCchv1QcYBiQC3HnkP15+BykJbq2vwUj+aqzM
-	 yea2YTsanvBd4IohlwqcG8B7bhn37vzYEwKIqSYOw9WIO2nTCmUlggIfisVQdUehL3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122016;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZBOAvmymvQTZZHGyLkyxhKu1agZPDRHLYyahhZ1CcGk=;
+	b=FbhfaYtxITZZ3L5Z4gg2gmn9FkRWD5WbVDq8E7FBqeXiF99cpYgOTTTP6gqbNyFK03Ja
+	 9QdnR9FADV368IN1p6nf8mz1U5Y79hCDzdA8XAgO+LmB+seCYHv64JE7Fb5EitURLX8+1
+	 7JS3znwTWEj2LaN6lMktGSQ2//cw+pvWvGChgjJ2Xm30uigPqQSJwBM7NdjHLP4iMRMI/
+	 Liy2mLLaxivyXuALVwAHodfTOBsgd3ASm/lWb1xcqoGiHr3HMw9in1SGem8dm5rCchIQq
+	 krDtsE/9+RioHEFiq05TOwsF4kqtLqtDO7cWbKr4hrfoKyRmXFcat8ubJ+Bh56pVPuw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZJTo/hQm";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFw8s9o2;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7EE606A31A;
-	Tue,  1 Dec 2026 10:46:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D2BC606A333;
+	Tue,  1 Dec 2026 10:46:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJTo/hQm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFw8s9o2
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796122015;
-	b=3AST4QlEbmJErWiGRRP/JNgz9TYVu3HrKvW+/Rgev5K+Y34ReMzhHK7NgfifPXDmCl3Z
-	 nulfflbCXR2fT7tcccQEASKESk76J7bIXOo5yE6VAYXKIcknIZJk4h1Nom2G3xDL/HwyQ
-	 LynziRL/ScnPpW+cnTRcbIWT6LZ2YVW4dKzP4PAVjBu4VQn74R6nTOGMdIsJf/ic7P3L7
-	 hBNwKuIXnSLmZO+czDAR/KMUxURlAjnseTGxMxWm2rbXlBnw6We+LPCHsvtgvVxSvHq0b
-	 fPbCCBP3I/5O907U9E6UW/WEpTPHskUwXUh4Ne1HVKWhAfxVioN6qKI/2MLgviZ8I0g==
+	b=qKagJJsxQgjZw61oSL9SgtzKAKmC7BRUxhcauN1Uir9BcWozuaa1C7aD6Jyrcut/nFhZ
+	 iPG8FofRx23r6dEO6BitsrjQJ+crW+z//p2CbnlZ8ExMyIjRkvnuztY6POmyanD8sJld3
+	 t78YA/t4Plccv3dm6D19UxzKUImz9zIVTpX+6vqid7eSTUcRXTlNgkvlX+4RQ+dB92zwc
+	 Nx7xiMtDhl26Oxtm8/HL9tQaUdSNAHzUTLkA4KqM2/QUZXwJs/DHZk4fLBCyMDHUFpLAN
+	 uDwiTuCdGjDOzp1BwRszV7OrlIBjY6N45AT8qLvQDyeM14Y1jHz5Bgt7dXmoj+evvRg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796122015;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=h4XA391/L5Xyk9+SxTWIdbmGbnoXotNNaZx9d3Gc11o=;
-	b=SZxPkF4y7wBCwDKqVF525X37oECZdsIlKdoyqatStRg7zZ4KYATjyqGIVWcrsUSQOCXG
-	 cjYturWGBKB1Ned7OQotywZc6htkOHho766JF7jYqCXTXpvK5jnw2R5GM0/4UuChMp6JC
-	 TUeepMS3/fzOHzVqi70lU/LPHt+5SyhQck7tK1Dt95pa5FcBrHYEgbe6r/L8zNZ//8n9O
-	 v37PgYzQQCWWJAIXh3c0/SKyR0+nSKJihDTnOB9hpq6OC+taW4PzoBpgehjReUWOERUbT
-	 fZep52porayQIqOTrmvJGtxdmW2oOuGlTTLJIqvSR17DPm5LIewqk0Lt+Vg5bZ6aqbQ==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZBOAvmymvQTZZHGyLkyxhKu1agZPDRHLYyahhZ1CcGk=;
+	b=miCBeXUmJIaPOOnkopOmeogb0Cz2A0ovu4pNkFt+9b49KsKaHzxvFm4WEaFKVE5Kpi48
+	 GyBK/J2fVveeoXTbKE0XdRDaAN9w3qtsTKcC8j3iwI9rXOpk0Xfo2JbAGL7Oh5steFgNR
+	 o/Fc4XQCdf0wbRI2f+D6iVK99wjyBKcp8IspEZaWZ2VVL9hbDQkQ24iA+vrANZCFC2F9v
+	 22uOxlK3rvz7uGWq6SQZhvUNW61lI5cubxRy0liQzHr++0fTQqW/IDmMMMMjs4sl5BpSn
+	 4jqU75Swq9H0pQffs2lV9FDFZNmdLnzO+alTIHhDNHoW+wZtHHV+KzWLTWiZ6FbWYqw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A41501F000C1;
+	by smtp.kernel.org (Postfix) with ESMTPS id AA9031F00893;
 	Tue,  1 Dec 2026 10:46:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796122015;
-	bh=h4XA391/L5Xyk9+SxTWIdbmGbnoXotNNaZx9d3Gc11o=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=ZJTo/hQmjiasY3BHev77FQs0GcZA2EizEO9wIt1zQfTfv0kqdHWAyKYl69O1cAtv+
-	 AnEwmOer0HKgoOmxLMTcrhId6f8TWq1zn8WYCxWdU6i5Z2QwxFb5yf2AAMDcAgLqMb
-	 VF2qc0sWIQ8PVzFGX28jUSCA6uq5Q603Bu60nOrKkiMhTE2doa3K1KU62FXHhmmYHA
-	 IzGjFjHsfqOujSVWXGGGeyj7xkGHwGizV15YjsF9H/XUr8g/C7/Hx7kaaHc5tuLA/+
-	 LzCUbjFNTZYdJ4QIu4NJtLWGRu5ZXRUQ67OS42YvIxHNBbdMWl4eaU98QMsX6g27AY
-	 sQxFcBqB2uAfQ==
+	bh=ZBOAvmymvQTZZHGyLkyxhKu1agZPDRHLYyahhZ1CcGk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=kFw8s9o23924eGTB3MpyMV5+TgYy5dKogBTO/7XFXQwg5fyhDhHLS8u+rC8mUYvv6
+	 3U78Yk1CRKwlapUh3KiCheSoU5MwDGBh4gMauSZKnAO+w3oin0CUyi4qXTUIxYEmeu
+	 h/VUF1RPe6VnX7YDBFiR25MIj8PO8aveehko0xVgVNAqD8JNgNVYp4B4ZtRjQvd/Fp
+	 s7mO0luF9Ue1bnnaOTO2PknVxYmv32iqQ4VeGdPp8uzF7e7gD9sLHeuIM4nN9okhys
+	 2HTQmuYSZgdmwrW8E+1f1DULKfjfOVwKn7s101jTLCqsp6aeDPCIvwzt3gQBerWrKr
+	 VZb/EuYAZj60w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 035E44ED2B;
+	by lkml.kernel.org (Postfix) with ESMTP id 345F64ED28;
 	Tue,  1 Dec 2026 10:46:54 +0000 (UTC)
 From: Long Zhao via B4 Relay <devnull+longzhao.ambarella.com@kernel.org>
-Subject: [PATCH 0/3] i2c: add Ambarella IDC master for CV75
-Date: Tue, 01 Dec 2026 18:46:37 +0800
-Message-Id: <20261201-cv75-i2c-v1-0-729176f61836@ambarella.com>
+Date: Tue, 01 Dec 2026 18:46:38 +0800
+Subject: [PATCH 1/3] dt-bindings: i2c: add Ambarella IDC controller
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,71 +83,116 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAI2lDmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDQyMT3eQyc1PdTKNk3UTDJKNk4xSTVNM0MyWg8oKi1LTMCrBR0bG1tQD
- W+b/+WgAAAA==
-X-Change-ID: 20261124-cv75-i2c-a1b2c3d4e5f6
+Message-Id: <20261201-cv75-i2c-v1-1-729176f61836@ambarella.com>
+References: <20261201-cv75-i2c-v1-0-729176f61836@ambarella.com>
+In-Reply-To: <20261201-cv75-i2c-v1-0-729176f61836@ambarella.com>
 To: Andi Shyti <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org
 Cc: Long Zhao <zl020895@163.com>, linux-kernel@vger.kernel.org, 
  Long Zhao <longzhao@ambarella.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796122012; l=1579;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796122012; l=2395;
  i=longzhao@ambarella.com; s=20260730; h=from:subject:message-id;
- bh=sjkc4BEIIpL0AWZ9Lr6A6XnEzRqNV5V1Aj8r41Njoa4=;
- b=/mg8+FgDBf/KsMYX5jcP9oxvEG1Cvw+xdVFjnXEBVZNk73HReBmUkpsepQfCi7UhH47ELdsnz
- cforfSfw/PFADl7cCf1afPo+Xl2AMSmu34BzgKsFxXbz1AMaj6NFCRJ
+ bh=aZuwM13trs49Mmi4Qd8c4Nr6Y9esUp0QSiohHNw8xFE=;
+ b=Guhw4OeFLOur6jUSHOFeZsxoKX0MCMDtF47EfXBXkwujy01EC3ywezYCD8YMSv5WjdxZiNCm2
+ LVuj/jQV3TEBYNYXK/Qx8khorP2JkeoKkBtZXktU65mtzioYoBpv9fA
 X-Developer-Key: i=longzhao@ambarella.com; a=ed25519;
  pk=/xGhPTOX0/eYsyTWzyjjgAIW1Z/YD+IlnOnvcdRozow=
 X-Endpoint-Received: by B4 Relay for longzhao@ambarella.com/20260730 with
  auth_id=903
 X-Original-From: Long Zhao <longzhao@ambarella.com>
 Reply-To: longzhao@ambarella.com
+Content-Transfer-Encoding: 7bit
 
-Add the Ambarella I2C master binding and driver used on the CV75.
-The driver supports standard, fast and fast-plus modes, 7-bit and
-10-bit addressing, and repeated start.
+From: Long Zhao <longzhao@ambarella.com>
 
-Please take this series through the I2C tree. The CV75 SoC and DT
-are already in linux-next; this series is the I2C binding and
-driver only.
-
-The SoC support, including ARCH_AMBARELLA and the RCT clock ID
-header used by the binding example, is in the arm-soc immutable
-branch:
-
-https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git/log/?h=ambarella/common
-
-Tested on the CV75 EVK via the local cv75-mix branch: the board
-boots with CONFIG_I2C_AMBARELLA=y and the four I2C controllers
-probe.
-
-To: Andi Shyti <andi.shyti@kernel.org>
-To: linux-i2c@vger.kernel.org
-Cc: Long Zhao <zl020895@163.com>
-Cc: linux-kernel@vger.kernel.org
+Document the Ambarella I2C master used on CV75. The compatible
+is ambarella,cv75-i2c. clock-frequency is optional and accepts any
+value from 1 kHz to 1 MHz (default 100 kHz).
 
 Signed-off-by: Long Zhao <longzhao@ambarella.com>
----
-Long Zhao (3):
-      dt-bindings: i2c: add Ambarella IDC controller
-      i2c: ambarella: add IDC master for CV75
-      MAINTAINERS: add Ambarella I2C controller
 
- .../bindings/i2c/ambarella,cv75-i2c.yaml           |  63 +++
- MAINTAINERS                                        |   7 +
- drivers/i2c/busses/Kconfig                         |  11 +
- drivers/i2c/busses/Makefile                        |   1 +
- drivers/i2c/busses/i2c-ambarella.c                 | 469 +++++++++++++++++++++
- 5 files changed, 551 insertions(+)
 ---
-base-commit: 34cf6dafc47441dfb6b356a095b89c3585a93714
-change-id: 20261124-cv75-i2c-a1b2c3d4e5f6
+Cc: Rob Herring <robh@kernel.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: devicetree@vger.kernel.org
+---
+ .../bindings/i2c/ambarella,cv75-i2c.yaml           | 63 ++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
 
-Best regards,
---  
-Long Zhao <longzhao@ambarella.com>
+diff --git a/Documentation/devicetree/bindings/i2c/ambarella,cv75-i2c.yaml b/Documentation/devicetree/bindings/i2c/ambarella,cv75-i2c.yaml
+new file mode 100644
+index 000000000000..285525655dec
+--- /dev/null
++++ b/Documentation/devicetree/bindings/i2c/ambarella,cv75-i2c.yaml
+@@ -0,0 +1,63 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/i2c/ambarella,cv75-i2c.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Ambarella I2C controller
++
++maintainers:
++  - Long Zhao <longzhao@ambarella.com>
++
++description:
++  Ambarella I2C master controller on media SoCs such as the CV75.
++  It supports standard, fast and fast-plus modes up to 1 MHz,
++  7-bit and 10-bit addressing, and repeated start.
++  The controller input clock is the SoC APB clock (gclk_apb from the
++  RCT clock controller on CV75).
++
++allOf:
++  - $ref: /schemas/i2c/i2c-controller.yaml#
++
++properties:
++  compatible:
++    enum:
++      - ambarella,cv75-i2c
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++    description:
++      SoC APB clock that drives the controller (CV75 gclk_apb).
++
++  clock-frequency:
++    description: Desired I2C bus clock frequency in Hz.
++    minimum: 1000
++    maximum: 1000000
++    default: 100000
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - clocks
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/ambarella,cv75-rct.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    i2c@e4008000 {
++        compatible = "ambarella,cv75-i2c";
++        reg = <0xe4008000 0x1000>;
++        interrupts = <GIC_SPI 156 IRQ_TYPE_EDGE_RISING>;
++        clocks = <&rct CV75_GCLK_APB>;
++        clock-frequency = <100000>;
++    };
+
+-- 
+2.34.1
 
 
