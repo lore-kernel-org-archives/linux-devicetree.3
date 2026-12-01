@@ -1,57 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130648;
-	b=Dds3/8qix95BMeAPVDCNc8fEVnIEToa6nCtEt3Tj774LsA+ooxBx163tTGW+8Q6IDANq
-	 Lt6tFXrR1fo9lefzKq6pvxqMopmpevn12hq6/7LgaGw9QpSv8jlFehrdNH5rRIEAfkGB0
-	 n58G2z1kYOAuEB42XDCBUwMPMgQxCfV05Am/oGUlTdJgsHMks3Xe+7cmpKCfGH1GhwTrM
-	 dkR4+HeWaxBdYju1QYoJBSKw9scFhGn4qEzD9gMGHgiuMVb93jFp5Ihw26xjMGJNb3LWN
-	 0gVKaS1RkYqx3tLRKN4YyOqKkxQh7GdUeMUsPXBQvxXQpRO34ocr2pApsJgQZVLTV4A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130648;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=W5JOEICjpTeH6iTed0/K3HG9n+S52BoWUKrz702LpbA=;
-	b=q+sN7Yq0WlwzDrRQADG8GLwXPgCvYNAY1CAFTxHnCC4q3TegkQwVEq9O97Y9DccKr1q7
-	 fFjdV4MCYng8E0jC8E5bmDU49E3CBpAoLaUe1yx8RiG2TEjdjkhiYXV/Cd/mAefDlu4sf
-	 XZjPcPY3mSiQuO+4F5F13gTMCzEbxDlO52A3yH3fnl7D4hA/KrxmDi4gvsTgl9ZlLlzyh
-	 aK8uFgSMVMhLWyevkgM/nz4cgHLFD3JUfrDyqKy+RRWKVR1HpXSVENDcSjLTnHcrDhMTA
-	 rAzAqgdEPEpUVlGW4/aWMjr4/VSy4MqrimIMsCzfYxEHuNUFaR0r/MAsb2qJVH/cTHw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUXjLj8i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796130663;
+	b=K6hu74LMBYW+1SNQsbIeiQvQKGu4lg68rVYiSH0XtTmXU55gFKrQTrdzJi2fAzpUIRqK
+	 QfXdS4fD9iu0S7R2/LHkMa7PMur3YkNWBoXPg1HqralFkhs7T5OpBgaaaOLYdyX7om99D
+	 dkXFdEWQ/NYaDh7MtzXOhyaIAsW7VhEmfQWa52XsaawyfPa/vHMMRL74jsyms9sZpC8/f
+	 Nh7R+2G9hc5/sPf+qwrmZHRBbiBBKro39jIeJxOe7QilFKM2ZLvZSMJZ5+zeT7g+gc1H6
+	 9nOZ0uwZFNJXh1tz6tOB+N48kbq9sWQ6sKwp30xhiMIexWigOnJMDh4kVsqMhkGdn9A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130663;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=CcSwom3LBpMU47HXagE29hU7O/MOw6RhHRQSprNZzVU=;
+	b=tQdz1x9v9YjAPl98/HfU3p1wZ8EPodll7EiY4in/1GZlefjCj+AusM6SmU3xtn/L1aC4
+	 3xHnb54K4WjN1TLWGngzmgxrFKjdG4dzyljq92kUxN2iV1vks/nRajaFZZ1KLYwnooerx
+	 Pbm/hm0UPyVxNezkRQ62cf8EdVN/2QoOmwb2V+FqiNIaAXx8tp+A5BG1hay+Ufxgfd1QD
+	 W2ZKN3l8AZWcywmsXTrdCadOCPI0CrXSwxz08pmtXnpN+3ciy3uB6V1uODoOjzjC+QJze
+	 yU4ecr+48Ox0U7ZZlSRLd9DbHRGX2IK5Jew5Rw45rkJRWPWpuLxiYjQXfEtSMaopiNA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=a8cn6KFR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69852606A31A;
-	Tue,  1 Dec 2026 13:10:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 238AE606A31A;
+	Tue,  1 Dec 2026 13:11:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 238AE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUXjLj8i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FFF81F00898;
-	Tue,  1 Dec 2026 13:10:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130648;
-	bh=W5JOEICjpTeH6iTed0/K3HG9n+S52BoWUKrz702LpbA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oUXjLj8iXriiJZWW5UUPvM2NPRZctFDcZHC+Ab7Xu3AzTZSUEld2tFxn7fy7nbobZ
-	 rGPGDscCTb3kXe9lh2/2RpYFo7FSBV110mrU6pZhjbVm8sFtQ9kopdmtRHKYyBTvR4
-	 hv3TY0Hn9Fm6Sc+5BklknMP5rBbzOQZlmhQwMp6evA3TRrWoyQVSDBQ/p4EQUCDVRA
-	 qmiQHAX8vmNh79VjR/3ONLrlhvCtn8QF4ILc6E3dXzAVejdtXK9CjtkstMOmTyY2U7
-	 F53/8pNNY4U/5oP9ojU5/rVquqOBEOwZRGGN5zE2PrGIs4RS/mV6tCnEGXMz4/XPRq
-	 RvuYO+N3z1OsQ==
-Message-ID: <sashiko-outbox-243351@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 12/24] ASoC: qcom: audioreach: cache VI calibration
- results per speaker
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261201124753.196748-13-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261201124753.196748-13-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 13:10:47 +0000
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=a8cn6KFR
+ARC-Seal: i=1; a=rsa-sha256; t=1796130632; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=TqHS0Nzg5e9LISW6WvR6JE41TFmbvQUUqeIzOWUo8uVKEeRW8tKKNMYlo6EZ8p6wKwyXDGBREp+XhvBn2ZAPXc3F5/xL/h5rRI5Bl8HVwN+5Rlty4/e4kttsCy/N8tTkDpXcDmyPTPK66LJRZG8B5Sc49VkMXiXFPuXay8gU1Tk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796130632; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=CcSwom3LBpMU47HXagE29hU7O/MOw6RhHRQSprNZzVU=; 
+	b=WEWQiUa97mPrzGy0bKQdKyMm6XJ0NK4XBeTh2jqbNEVMKIhryfSgs3MqvQFXgR3xmM0QSCBB05BmspIdcOWi/5RvGfbxitBPSe8YTOgf3U/jMxj1vSUpIVtmbEkonj0XWgB1d5TwuNsa+ap9hzMTI1vXGARSuLlrAWs13r3LILg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=a8cn6KFRMF9L7Jqs805BFRXhlCIUWKoP4Q/xiNudedbJCL2iml8dJwviIaUJZt2lYlybIFTlfSkUmvbLBewh+Hz9HFNcBQ9/QqInHueSi1Amz9Ah0+IkTaFkTqWaBdAZbaDUNco0ZCAutWWMdgSCviurqS0rWOFF6LQlgAMW1lU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=CcSwom3LBpMU47HXagE29hU7O/MOw6RhHRQSprNZzVU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17961306303421005.939790372208;
+	Tue, 1 Dec 2026 05:10:30 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Alexandre Mergnat <amergnat@baylibre.com>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-pm@vger.kernel.org, Alexandre Mergnat <amergnat@baylibre.com>,
+ Moudy Ho <moudy.ho@mediatek.com>
+Subject: Re: [PATCH 0/3] Add the MT8196 GPU temperature sensor
+Date: Tue, 01 Dec 2026 14:10:25 +0100
+Message-ID: <Vrdt09nZT2iMW5lPBHQhyQ@collabora.com>
+In-Reply-To: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
+References: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,123 +72,81 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: qcom: audioreach: false calibration success when num_ch
-  is 0
-- [Low] ASoC: qcom: audioreach: broken negative Q24 format in
-  sp_vi_q24_to_int_frac()
---
+Commenting as someone with some experience with the hardware
 
-commit d42dd2e274b061eaf9d1d04ab1acceb12bc8b91c
-Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+On Monday, 30 November 2026 15:19:30 Central European Standard Time Alexandre Mergnat wrote:
+> No mainline driver reports the temperature of the MT8196 GPU, so a
+> thermal zone cannot throttle the GPU when it heats up. This series
+> takes the temperature that the GPUEB, the microcontroller managing
+> the GPU power and frequency, reports to the kernel, and makes it a
+> thermal sensor that a device tree thermal zone can use.
+> 
+> The usual way to get this temperature would be to extend the driver of
+> the SoC thermal controller (LVTS) to its GPU sensors. This series uses
+> the value that the GPU firmware reports instead, because the firmware
+> already reads these sensors.
 
-ASoC: qcom: audioreach: cache VI calibration results per speaker
+Makes sense. We also have to do this for clocks here iirc, and the
+shader-present efuse of course. While it would've been nice to have
+the "real" source of that info, proxying it through the GPUEB firmware
+is the most reliable path since we don't know what other clocks and
+things it uses to get those ready, much less the addresses.
 
-This commit adds a mutex-protected per-speaker cache for VI calibration
-events so state transitions are logged once per speaker and the measured R0
-values are recorded once all speakers reach a terminal state.
+> Any read clears the flag that marks a new
+> measurement, so this flag cannot be shared by two readers: a read by
+> one makes the other miss that a new measurement is there. A prototype
+> Linux reader of these sensors often found the flag already cleared
+> without having read it.
 
-> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
-ioreach.c
-> index aea482270c26a..c48ba63448dbd 100644
-> --- a/sound/soc/qcom/qdsp6/audioreach.c
-> +++ b/sound/soc/qcom/qdsp6/audioreach.c
-[ ... ]
-> @@ -1436,16 +1456,112 @@ static int audioreach_gain_set(struct q6apm_grap=
-h *graph,
-[ ... ]
-> +static int sp_vi_q24_to_int_frac(s32 val, int *frac)
-> +{
-> +	*frac =3D (int)(((s64)(val & 0xffffff) * 1000) >> 24);
-> +
-> +	return val >> 24;
-> +}
+Okay yeah that's extra lovely then and reinforces the need to do this
+through the firmware.
 
-[Severity: Low]
-Does sp_vi_q24_to_int_frac() format negative Q24 values wrongly when an
-out-of-range negative R0 is logged on VI_CALIBRATION_STATE_FAILED?
+> On the test board, the value that the firmware
+> reported stayed within one degree of the average of these sensors.
 
-For a negative two's-complement s32 with a fractional part, val >> 24
-floors toward negative infinity and val & 0xffffff yields the positive
-offset above that floor (1000 - |frac|), so -0.250 ohms (-0x00400000) is
-printed via %d.%03d as -1.750 ohms.
+Is any sensor compensation already done as part of the GPUEB firmware?
+Usually hardware has some factory calibration fused into OTP registers,
+though I don't know whether that's the case specifically for MT8196.
 
-> +
-> +void audioreach_vi_calibration_event(struct device *dev,
-> +				     const struct event_id_vi_per_spkr_calibration *cali,
-> +				     u32 num_ch)
-> +{
-> +	bool decisive =3D true;
-> +	bool success =3D true;
-> +	unsigned int i;
-> +	u32 bit;
-> +
-> +	guard(mutex)(&sp_vi_r0_lock);
-> +
-> +	if (!sp_vi_r0.armed)
-> +		return;
-> +
-> +	/* First event of this run: drop the previous result */
-> +	if (!memchr_inv(sp_vi_r0.seen_states, 0, sizeof(sp_vi_r0.seen_states)))=
- {
-> +		sp_vi_r0.state =3D SP_VI_CALI_RUNNING;
-> +		sp_vi_r0.num_ch =3D 0;
-> +		memset(sp_vi_r0.r0_cali_q24, 0, sizeof(sp_vi_r0.r0_cali_q24));
-> +	}
-> +
-> +	for (i =3D 0; i < num_ch; i++) {
-> +		u32 state =3D cali->cali_param[i].state;
-> =20
-> -	/* Raised every frame; keep the per-event log at debug level */
-> -	for (i =3D 0; i < num_ch; i++)
-> -		dev_dbg(dev, "VI calibration channel %u: state %u\n",
-> -			i, cali->cali_param[i].state);
-> +		if (sp_vi_cali_state_is_failure(state))
-> +			success =3D false;
-> +		else if (!sp_vi_cali_state_is_terminal(state))
-> +			decisive =3D false;
-> +
-> +		bit =3D BIT(min_t(u32, state, SP_VI_CALI_UNKNOWN_STATE_BIT));
-> +		if (!(sp_vi_r0.seen_states[i] & bit)) {
-> +			sp_vi_r0.seen_states[i] |=3D bit;
-> +			dev_info(dev, "VI calibration channel %u: %s\n",
-> +				 i, sp_vi_cali_state_name(state));
-> +		}
-> +	}
-> +
-> +	if (!decisive)
-> +		return;
-> +
-> +	sp_vi_r0.armed =3D false;
-> +	sp_vi_r0.state =3D success ? SP_VI_CALI_SUCCESS : SP_VI_CALI_FAILED;
-> +	sp_vi_r0.num_ch =3D num_ch;
+> 
+> Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
+> ---
+> Alexandre Mergnat (2):
+>       pmdomain: mediatek: mfg: Expose GPU temperature
+>       thermal/drivers/mediatek: Add GPUEB thermal driver
+> 
+> Moudy Ho (1):
+>       dt-bindings: power: mt8196-gpufreq: Add #thermal-sensor-cells
+> 
+>  .../bindings/power/mediatek,mt8196-gpufreq.yaml    |  4 ++
+>  drivers/pmdomain/mediatek/Kconfig                  |  1 +
+>  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c       | 29 ++++++++++++
+>  drivers/thermal/mediatek/Kconfig                   |  9 ++++
+>  drivers/thermal/mediatek/Makefile                  |  1 +
+>  drivers/thermal/mediatek/gpueb_thermal.c           | 52 ++++++++++++++++++++++
+>  include/linux/soc/mediatek/mtk-mfg.h               | 13 ++++++
+>  7 files changed, 109 insertions(+)
+> ---
+> base-commit: f66469d9905b39d2c260a15d7d6db450f4db67c1
+> change-id: 20261115-mtk-mfg-thermal-9f4a7cc786ae
+> 
+> Best regards,
+> --  
+> Alexandre Mergnat <amergnat@baylibre.com>
+> 
+> 
 
-[Severity: Medium]
-What happens in audioreach_vi_calibration_event() if num_ch is 0?
+ACK from me for the general approach, as for implementation I haven't
+looked too closely at it but am wondering whether this also means I messed
+up when making the mtk-mfg-pmdomain.c driver a clock provider, instead of
+having a clock provider driver suckling on an auxiliary bus there. Any
+thoughts on whether that should be refactored, i.e. if there's a benefit?
 
-q6apm_vi_calibration_event() clamps num_ch from above by
-MAX_SP_VI_SPEAKERS, but does not reject 0 when cali->num_ch is 0 or the
-event payload carries no cali_param entry:
+Kind regards,
+Nicolas Frattaroli
 
-sound/soc/qcom/qdsp6/q6apm.c:q6apm_vi_calibration_event() {
-    ...
-	num_ch =3D (payload_size - sizeof(*event) - sizeof(*cali)) / sizeof(cali->=
-cali_param[0]);
-	num_ch =3D min_t(u32, cali->num_ch, num_ch);
-	num_ch =3D min_t(u32, num_ch, MAX_SP_VI_SPEAKERS);
 
-	audioreach_vi_calibration_event(dev, cali, num_ch);
-}
-
-With num_ch =3D=3D 0, the first-event check clears any previous sp_vi_r0
-result, the per-channel loop executes zero iterations leaving decisive and
-success true, and the run is disarmed and recorded as SP_VI_CALI_SUCCESS
-with sp_vi_r0.num_ch =3D 0, causing later events from the run to be ignored.
-Validating !num_ch || num_ch > MAX_SP_VI_SPEAKERS at the start of
-audioreach_vi_calibration_event() would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201124753.1967=
-48-1-srinivas.kandagatla@oss.qualcomm.com?part=3D12
