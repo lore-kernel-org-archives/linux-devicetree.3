@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796098786;
-	b=aADOgFnlZ7GjoYCUkLoOnKh/DILeXhSs4HwDW3ET7MfQgrs7nD0z0+bVqvgosalvyY0T
-	 k+++OFbqvnerQFSd5PYrerWaid99TF7tM+kzJezfWfntzGo7xxtwcyo39iahb+Zen6siV
-	 pbbKygpvYvAERrARuhUJnGGEj7mBmWo1CMuuT910BJEyTaJ8XO9BcnW9a108Ty4p8ufDu
-	 glISVG4akOXAkenrAcyveuLqZrgFbG9LRsMO5mLBonbZtI+bXtpi7dw82iyLvZhQH+Njf
-	 PE1lZyDei3dSVaGgCgvZ29B8j9UrRJxBNfb1y7NH6dAcs3jeV5eWol4B29a2xfU0dfw==
+	t=1796098797;
+	b=oHmw+s+ccr4hn7spQuLqkzmZdcpMRHSfsuvd92MRn4gdE6Vmhwocz6eMpo37nmyrGKLC
+	 HZSYA7RZuVsOTLgMRV6m1UdvRj5ONs/qkT8h+ROwqeINUNn5HzOgAH5SWRlx1Ss8e0Y/+
+	 dyDK3hTM8YaXfiwpY/T4nNXce6eeZIf0F3qxVpj7YSl5sgigYaR5a01MHnBmmBzh80DMU
+	 N2FszgHRUM5XBq22Y+G0vmqVwy72oYf29QzvRDXnuCDfZqndAvhZTNjc0C3iG4wWIUBEf
+	 /3UAm8vZpm7t8XAoJH4zJWeaET5zTiUKYGJRjmvbNQHKYfrKisJ8YCW93DImLh6X2cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796098786;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=1RkAWQdKwBSOXnqGJcI+NFthZTOKAOnbW6RZoB8NGzs=;
-	b=5LKbFl8fEJFC4W5UJToQ/mYyWN18hyFqNWJOyAo/xaY/8N/KEp2HQDqYYRdztQReH/iY
-	 ay6Pt5DzwWHBd+kTBSQrI099kmct0K85ajeKbndZFiqIPZUe9csIrfAFZ3cPpPEseaYi8
-	 i4IvL5xDraBxBMYY+BdU4hoB1/0qT4/Q4QtfSnxr4c+rnjqKT/cykhqSX0hzTR7hIxBh3
-	 FbWC/vPgxxzWfbgC0R3p55+IpnnwKs4vFWhnoc/hDuXYLY6R+YNPJzKQAHF59Mcb2OlsR
-	 SSA+zKzFxY4EWKdzZFE6qlpCzJaSHhyNQJIft9DVZRsozkU1UZkMqKgNklyJsrvFegg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796098797;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=FmEaPyOFfqCD12iOQHuFLQeO9rm9in/xH+bBriQaANA=;
+	b=BNYWDJaqPs/vW08onwUl1JJWUvcOoqX2clr/pMhCDBbIMQIbNkmLV6iYAfiiWtSeSuB6
+	 dg0A7SJtHRNvGsuUmA90vxsG6Whfq4/v1lHfmJXtzTIPCFfz5WYvzA+KMMhveHc2XPlxu
+	 eS6ItXjDCce9JCC/nZQhh+qrheoKM5RJDY9U/F+Y8ZxKHZWedtpsErY0qLI+Yxv7YEus/
+	 X7uxgK9baUf9oyHmE2o8doAtvh1BkT42fKfOvSHwo38izgMh7QSLjTUd8Tg19bTr6BUpd
+	 8Wh4tRRTKwycMADl1kA5LD6spxz6mrS8+Z9tEmFJvqo9UFObL+WPOvaAhzm9Vx4/n9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3oYWl5O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRSdO3rP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ADCE606A31A;
-	Tue,  1 Dec 2026 04:19:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847E8606A31A;
+	Tue,  1 Dec 2026 04:19:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3oYWl5O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DF421F00893;
-	Tue,  1 Dec 2026 04:19:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRSdO3rP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 229321F000C1;
+	Tue,  1 Dec 2026 04:19:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796098786;
-	bh=1RkAWQdKwBSOXnqGJcI+NFthZTOKAOnbW6RZoB8NGzs=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Y3oYWl5OO5xjPX2y77gU/BOTnxIxB9BXiHDDE6lJouM7onTa2MX0S8Kvh6GhJ4t0x
-	 EqCb6y0gP8Ow4msYT8iMqFHulTyLPPd+il8FWbBbKcyufFICBN+zylimO5S7kCHpiA
-	 UvgaHjYefia7GOzqMRFZAN0bWgWwGbYicQ3OKo0bV32h9VNqYWY0pH3FytdeA7sxSQ
-	 oqMM6KyaCCngwf3TpLdQE/cp89btf1PLdgfwA5SGO2htGASdGCmMQ3OvuBUYONZYzA
-	 ausKz4KSa8r8/6u2GWAtXu1zsQRJDa71gLCW8k62F9RnOgJ5uN1i3sPhG06Mn26GXT
-	 2QDd7QBheDCqQ==
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Orson Zhai <orsonzhai@gmail.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Chunyan Zhang <zhang.lyra@gmail.com>, "Rob Herring (Arm)" <robh@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261103224322.858881-1-robh@kernel.org>
-References: <20261103224322.858881-1-robh@kernel.org>
-Subject: Re: [PATCH] arm64: dts: sprd: Add SC2731 FGU calibration
- resistance
-Message-Id: <179609878303.26727.16818070078353804944.b4-ty@b4>
-Date: Tue, 01 Dec 2026 05:19:43 +0100
+	s=k20260515; t=1796098797;
+	bh=FmEaPyOFfqCD12iOQHuFLQeO9rm9in/xH+bBriQaANA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HRSdO3rPPKFPBSVtkaMgPEK921Q2gZ3NYAUOyOikzw1LA33U59PXW7E/+gZ7pjuvZ
+	 e6eKKvXYj5hvZtnsEdu1Ux7ENgZfScEmqK3LFHC3uCrgLGFPKogDTWWsoUeP0HKxOM
+	 IFxP5fzhtCZNqMIa2Zx6QCQyKbMmkzo3EsfcLjdSxom0Ge/gmox0ec8ROoL9Ivf86O
+	 a7YbZeDYuW6S0jjzkfpWfKD9Q/OTTd09X/hrI0YDGV/zEYpyO5vKKwR0TqaGe+hq99
+	 f71PhWLKKK1jBDX8gcpmY1tc2xYT/tC8zOpl28iUAVyr/BUC5Ofs/uBs6beOX2M5N/
+	 iwTA+VQC3JFFg==
+Message-ID: <sashiko-outbox-242495@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v4 1/5] HID: spi-hid: isolate DMA transfers from
+ protocol buffers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jizhou Tong" <fqwqf@fqwqf.xyz>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <010601a22fcdfd0b-f430ecea-23d6-4a94-a299-80778f7e80ff-000000@ap-northeast-1.amazonses.com>
+References: <010601a22fcab279-8d1e3d0c-e1a6-41ab-8841-3108078d406a-000000@ap-northeast-1.amazonses.com>
+ <010601a22fcdfd0b-f430ecea-23d6-4a94-a299-80778f7e80ff-000000@ap-northeast-1.amazonses.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 04:19:56 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,24 +60,88 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] HID: spi-hid: field-spanning memcpy() into body in
+  spi_hid_input_sync()
+--
 
-On Tue, 03 Nov 2026 16:43:21 -0600, Rob Herring (Arm) wrote:
-> The SC27XX fuel-gauge schema driver both require
-> 'sprd,calib-resistance-micro-ohms' property. The SC2731 PMIC binding
-> example documents the coulomb-counter resistance as 21500 micro-ohms, so
-> use that.
+commit 6f9ca8d0befdcf83f68834411f181c202482a7d3
+Author: Jizhou Tong <fqwqf@fqwqf.xyz>
 
-Applied, thanks!
+HID: spi-hid: isolate DMA transfers from protocol buffers
 
-[1/1] arm64: dts: sprd: Add SC2731 FGU calibration resistance
-      https://git.kernel.org/soc/soc/c/5ac9ff8b3cc58ad68229e374fd0ebdda5b81b4c0
+This commit allocates a separate DMA-aligned transfer buffer for SPI TX
+and RX regions and copies protocol data into and out of it instead of
+passing protocol buffer pointers directly to the SPI subsystem.
 
-Best regards,
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Link: https://lore.kernel.org/all/sashiko-outbox-199924@kernel.org/
 
+> diff --git a/drivers/hid/spi-hid/spi-hid-core.c b/drivers/hid/spi-hid/spi=
+-hid-core.c
+> index f2b21066003cb..0754ce81c585f 100644
+> --- a/drivers/hid/spi-hid/spi-hid-core.c
+> +++ b/drivers/hid/spi-hid/spi-hid-core.c
+
+[ ... ]
+
+> @@ -193,14 +194,19 @@ static void spi_hid_populate_output_header(u8 *buf,
+>  static int spi_hid_input_sync(struct spi_hid *shid, void *buf, u16 lengt=
+h,
+>  			      bool is_header)
+>  {
+> +	u8 *rx =3D shid->xfer_buf + SPI_HID_RX_OFFSET;
+>  	int error;
+> =20
+> -	shid->input_transfer[0].tx_buf =3D is_header ?
+> -					 shid->read_approval_header :
+> -					 shid->read_approval_body;
+> +	if (length > shid->xfer_size - SPI_HID_RX_OFFSET)
+> +		return -EMSGSIZE;
+> +
+> +	memcpy(shid->xfer_buf, is_header ? shid->read_approval_header :
+> +					 shid->read_approval_body,
+> +	       SPI_HID_READ_APPROVAL_LEN);
+> +	shid->input_transfer[0].tx_buf =3D shid->xfer_buf;
+>  	shid->input_transfer[0].len =3D SPI_HID_READ_APPROVAL_LEN;
+> =20
+> -	shid->input_transfer[1].rx_buf =3D buf;
+> +	shid->input_transfer[1].rx_buf =3D rx;
+>  	shid->input_transfer[1].len =3D length;
+> =20
+>  	spi_message_init_with_transfers(&shid->input_message,
+> @@ -217,12 +223,17 @@ static int spi_hid_input_sync(struct spi_hid *shid,=
+ void *buf, u16 length,
+>  		return error;
+>  	}
+> =20
+> +	memcpy(buf, rx, length);
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Does this memcpy() trigger a CONFIG_FORTIFY_SOURCE field-spanning write
+WARN_ONCE when reading a report body?
+
+In struct spi_hid_input_buf, body is a 4-byte array (u8 body[4]) followed
+by the flexible array content[]:
+
+drivers/hid/spi-hid/spi-hid-core.h:
+struct spi_hid_input_buf {
+	u8 header[HIDSPI_INPUT_HEADER_SIZE];
+	u8 body[HIDSPI_INPUT_BODY_HEADER_SIZE];
+	u8 content[];
+};
+
+When spi_hid_dev_irq() calls spi_hid_input_sync(shid, shid->input->body,
+header.report_length, false) and spi_hid_input_sync() is inlined,
+__member_size(buf) evaluates to sizeof(shid->input->body) (4 bytes) while
+header.report_length covers both the 4-byte body header and the payload in
+content[], so any report with a non-empty payload trips the fortified
+memcpy() check.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/010601a22fcab279-8d=
+1e3d0c-e1a6-41ab-8841-3108078d406a-000000@ap-northeast-1.amazonses.com?part=
+=3D1
