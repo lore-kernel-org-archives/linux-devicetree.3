@@ -1,63 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135250;
-	b=JkGMRByl7dzD7TVPP5EE4LYbK4+0/FhsgHeJpZiOzSPAtPtSvsRy2CVaf4pSlSbcvSrQ
-	 R/NMhTsZiAA9r003sA4bJk65JGSFL+feT7DUz+8JeOOMpQ6cbDWgQvjhiG2Kbi0I7OuLf
-	 JAeI95U3Uqw3Qu4KlxC5LGaHEApIyvRnU6YAoWqjr1nuORiTx2EgAv0vxa4v55Ss+O3yL
-	 jaO1qRt/QrYPHfGeor1FBOtZ4tdlB4WQ/64jglP8yoQZAaEpLa2e/76VwyqB+4MbaTO01
-	 H/8TCZWsRd+uWlHS3tv3woGO8J2pwwSgkIfgf1GOmkboWwP6eV9wvKYZzjFTNbx2FCQ==
+	t=1796135347;
+	b=qOb6wRbPdSuspkeygloxnJ3mZEZv1/dC/THtEiDtuY2cJbtICVj2Ph0eAdmrPJKj8g4n
+	 Fi20HE0loiBZzol5GgpXl1dMQUI+wXzZlMO/WehWwlvRVpBfe0IftfeuzItmKX10B3Pmx
+	 TRZwTaoSBFkHXLIRgHUHQw+5V+r9n1zkeukRLfZ7FKNYLREbE1EjduDemYQXJNVZ+Ld5X
+	 Ey0LFtxJGc8JaXSFr/z8izPRyQql0iwrdWL09mJZbSO8T+d/PANDskc8UDsJjqw6A6tkQ
+	 Qaul9H82FCySRY3B5TV1DlFr1EmeTUSur7l7xLqk7sa0/AV59kbj9ZN0FeU8EgQrslQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135250;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FUzgBSI5w4h85FKz54kLsr+2Zp2n3q6D6gYvpdogqYg=;
-	b=5VknZlNn4d1y/Z0j18pqV7ERmt1XbSG7bb/d+XN633g/P+sa50jPAN/QBlP+DDoyhnxr
-	 hdOwToX2KNk3/oeBLco/fv8gWrNoWbas6JHvupbtZWwlNQjKSFbS4k/cHuSl/3/OpcO9i
-	 bh6fnKO8VGu8y6Wl5V07guokkISSWJ+Znsju5fNSybOfZcDDEGZn6NTvqOfHpXt3Rj2XA
-	 ZAWwd6cbI4xISG6eR+HtQeu/CR8IhfprfXusqylK1w/SZdinJFPcs0tiB6KGdxTCZgblx
-	 oAqfpur09OAViZr/hI9Ms77/oqdGetyLYDpCOvK4cjiRLPHWnCCuZhPLw+STz7aUYaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135347;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=QhLwyYqxowFBZ5mCyG6qrv5mL8VNFZWfa0/y+5cZRFk=;
+	b=fo5rgOQM4IZSLCksTdk6NlkHNR55TNYEmXPKxHuCVfTyt5Hq6SaSJJ5IAiw4dlKjcy5U
+	 TpoB/IA9nFAkd7hxWkxr7nfoiY/uRNAhfCFGKaZaoKL6kNkJtEF0N5zOZu7SNwL7Svgnp
+	 xHcSpz4SeewGqYiDiG5e99/xssLV/qxbS7mQaC7bEY16MMmsYvDIRIS0LSp5CxajEo9G5
+	 HIV29ZcVA/8UIk/YqQrPrjWXVgIEQuJjo8vudQA09WiuXfZQ20lhE25ovIF7wLCn16dBg
+	 HS0cd1O3CmjVYXRhuOqj8J5kLEUZ62wuh3o8qyTrSgwA3UKW0nWFrvOv4F0z7F4IZKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SP8tCqC2;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=awBOqOIf;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5BD606A687;
-	Tue,  1 Dec 2026 14:27:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F5BD606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xYOpD-000000000x2-2xKE;
-	Tue, 01 Dec 2026 14:27:19 +0000
-Date: Tue, 1 Dec 2026 14:25:40 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Paul Kocialkowski <paulk@sys-base.io>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Shawn Guo <shawnguo@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Marco Felsch <m.felsch@pengutronix.de>,
-	Michael Tretter <m.tretter@pengutronix.de>,
-	Detlev Casanova <detlev.casanova@collabora.com>
-Subject: Re: [PATCH 02/14] media: uapi: Add H.264 stateless encode support
-Message-ID: <aw7Y5HKZhk6F7iKy@makrotopia.org>
-References: <20260522101653.2565125-1-paulk@sys-base.io>
- <20260522101653.2565125-3-paulk@sys-base.io>
- <1a1feaf854e6e1c34af468b7501988f2cf68ebca.camel@collabora.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8551A606A335
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 14:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8551A606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SP8tCqC2;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=awBOqOIf
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D1QpY799879
+	for <devicetree@vger.kernel.org>; Tue, 1 Dec 2026 14:29:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	QhLwyYqxowFBZ5mCyG6qrv5mL8VNFZWfa0/y+5cZRFk=; b=SP8tCqC2J6TtRZCy
+	K+dxlUNsOtBvLG2IGHUXX9HBwW5LWbF1EEq2o/ByvIX2XxH38Xo85fBWnR3ReBU5
+	BuGBgU+sqmHlS2we8fOLY31WNCt2fDFkVbCho5xX737Lf05SN4mqqaOIW6l1lopx
+	tq8O9/YzjdMdkYncl6QZXOqM9fbPtuGDoO7Wuv/vvNEv1zuKRxVs2xM+lK0P/wYT
+	7FKpduFU7wiNAfAPgCruP5fcgg1rIQpHPbi6e8qvNKB5o9hSbmfxjbqGshFC3TfN
+	vhXwAGBnxjDzTDZbaJvXE9DGi+IjUSAuUotq3kSx1vkhQ21xFg88ixvkA3B7vE7O
+	nIt62Q==
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9qth286e-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 14:29:05 +0000 (GMT)
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5c9e0f047a6so466430e0c.3
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 06:29:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796135345; x=1796740145; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QhLwyYqxowFBZ5mCyG6qrv5mL8VNFZWfa0/y+5cZRFk=;
+        b=awBOqOIfXhXF+UQjJIMbzusNwfuAUSB0clxJKniaya5NWWzOoZVqeXbN9YuQxpPBwn
+         UuCPyfYHxxFunk+er4znQUFCWQ2j/puN4TKRLblRs9Iy/w01gLPRMrZ8wqHvgqbZDJa6
+         dweCC4245KmmzXFw5U9JxVBeTeO+Z1pHZ8OX7TQ9nB2iq/+ZuoDOkkCILr/kvmMhtxJj
+         43/dZ1tb+owMklPUxhr0lU0W+o3Ksodfeg9s3RH4JGVX/Dp5MlrBf68pZyNGyww8xMKu
+         GciU7CExVHjYlBunUgScueEAPqH3R1rZeJfiCn7pXVQnviS25SDyJSF2EGylON57e8+J
+         jd/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796135345; x=1796740145;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QhLwyYqxowFBZ5mCyG6qrv5mL8VNFZWfa0/y+5cZRFk=;
+        b=gFRVt+Qj3gEdgh3WHJYPRJl21nfeETa3WDdy0ag1y5x+ZhfhCqtaSSnkXg1ENNVmHh
+         ObuqhGc9/iiO7LJ9ohK+elzvVzzaOGOXxBvSMgYaiNoOei+k8g+x7+z0cCtGdLrHaY+s
+         SMkewhLqnTReIZrqG4CIjbW7POpxyD8Hv6GOjN4FMTiF8fBGGTsGydTdJUp7NujKBszD
+         CZsGYYLY8uKdmEGEmlDAfuFdKE2/iSrI84FW4zRdPWVt/htPJWFFrvc8R0Q4CpXOD/9D
+         42pxVhttplaDXWRJmpQ4bQb4WjOjoNw9viDN+uPyrNXCPfeMRM18noD1/YnUb3Ryr9MN
+         jZkg==
+X-Forwarded-Encrypted: i=1; AL+hErGsttMKIgqrMnG8Jdet7teVGawggD0MY6tCKkMrWghgr0VFGdiyLF3EPEl1bXpHsa9jG2VO9wfVAYvi@vger.kernel.org
+X-Gm-Message-State: APuU4Z/gDZUg+FN5phzOjZOkJ+0HiihworfrndEsJk6YOONBkYtF+W+2
+	Qvl4K2dvOZyHBWLeyaAVUoaKwiD6sJlvkSp0Um7O7rKpm9wtISQVNvQ1zc9bG7Zgru/HVFQf08a
+	8gBUcK2uaw1VXFb/I3DkzwjovJ5vjIn3w8So0uRovxGwwxCyud8TzwH7f7hXT1aMS3fY2JEBk
+X-Gm-Gg: AZFdTZeXeFiqYegkbaDOoSlD3njxH0cWBjfoSPy33YfufkJ9WyyiagqELZwnSeyG0EL
+	WSVcvgcKlQ3rAoE4c4amAnV4LeuJqNjORo3/CYqS9CNy4JjfAwIji6oO26vWpGtB5wy+CZXtaBf
+	gtbOU84N5f1iPcq14jnEGwc6hCdI/Eh5R7iOLjc1pD4a2T2KIeOvmh0lc8CQHtQYfIvm+kRE3d2
+	EhJAiVXcZjtGEtBc3Wc6IBxZ+sb5xdliZYvrvxNRDMii+5EJ7rI72eMJAO8omUPQ81/3EQMUDVX
+	AWk3qU6p79NTCMafIiHfI6lAmBb2oaoWSJZqBGoG6+Z9bMmv3JisfQHmWOVfBm4LVeFlaqY8gJi
+	yA6yfNlZry2XXrQ88wR7YBj+sHDYgXJ7pDdNU4FTZlRTwqWFGMwy5W/SahXDXwJJkSQH6Sw==
+X-Received: by 2002:a05:6122:6107:b0:5ec:e6be:d626 with SMTP id 71dfb90a1353d-5ee8ae0f76bmr27607274e0c.2.1796135344599;
+        Tue, 01 Dec 2026 06:29:04 -0800 (PST)
+X-Received: by 2002:a05:6122:6107:b0:5ec:e6be:d626 with SMTP id 71dfb90a1353d-5ee8ae0f76bmr27607240e0c.2.1796135344103;
+        Tue, 01 Dec 2026 06:29:04 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe25asm1262054166b.11.2026.12.01.06.29.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 06:29:03 -0800 (PST)
+Message-ID: <5e5ce92d-c33f-49fe-b6cc-47f789759bef@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 15:29:01 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,143 +115,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1a1feaf854e6e1c34af468b7501988f2cf68ebca.camel@collabora.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6/6] arm64: dts: qcom: qrb2210-arduino-imola: add DP audio
+ playback
+To: Riccardo Mereu <r.mereu.kernel@arduino.cc>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Riccardo Mereu <r.mereu@arduino.cc>
+References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+ <20261201131212.161224-7-r.mereu.kernel@arduino.cc>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261201131212.161224-7-r.mereu.kernel@arduino.cc>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: Ql3tlbScrLcX8j3iRbSkpHF3JGRYdv5m
+X-Proofpoint-GUID: Ql3tlbScrLcX8j3iRbSkpHF3JGRYdv5m
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NyBTYWx0ZWRfX/PZw6aIfhqZo
+ 5wFPC2EYTFnVIsYSV59k3hIP13cZsaQTJxcA3217RrBy6m/4SVS7JMj0tco7Pk64yMymsMUVEcZ
+ SFlzTFXezNN02KoUo5R3kkMyi1tvr2k=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NyBTYWx0ZWRfXw5tPvtMAjdIL
+ McL4B5L+uc/SRRrskOt+Zrjn1ie4T5t5+0hPr2u7MUz7/Z+ByjQZLBdoz4DCy3Qc1f1eju7HomG
+ I9YQ7X+Sb+qwxlc6xfrlo2sI/BPEDVMvEpkwWg7oMPyulF3TsxPxS5oLHXn1fprV6qwqKwD9Axe
+ 923IYlRENQCBlVa0Iw9eHXxs0BIMSI1KOHAGJcw9phVeqrkEBEJsqaIW3goYAo0oqLZ2sh8/F6N
+ MyPfTC6NM4FNRFQ1HPIOKoZJ3UMneon/nBRF555wRWGJB8glO3IobruHEh+uX0EHzWNO/eTqjP1
+ 7tVXtEBe8749xE5LIXTgpZtTJK+JxWfdIPYYGpmsHOE+90MUkVHtCrJhUcBzAhcYPn3O48lNspc
+ WRIOVKWlPP3MgjpNGVaPL+oJrJeZD4gpsA3xQAZ51HUxb0jG5hdOu0xerprFcUaUe727xHQHpBs
+ l96wRcFWjCFMNj0mzEg==
+X-Authority-Analysis: v=2.4 cv=MLn1C8Zl c=1 sm=1 tr=0 ts=6b0ed9b1 cx=c_pps
+ a=wuOIiItHwq1biOnFUQQHKA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=QRcJuNPln2B67cfwCdsA:9 a=QEXdDO2ut3YA:10
+ a=XD7yVLdPMpWraOa8Un9W:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 bulkscore=0 suspectscore=0 clxscore=1015 malwarescore=0
+ impostorscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010057
 
-Hi Nicolas, Paul,
+On 12/1/26 2:12 PM, Riccardo Mereu wrote:
+> From: Riccardo Mereu <r.mereu@arduino.cc>
+> 
+> The UNO Q drives DisplayPort over its USB-C port through an ANX7625
+> bridge. The bridge takes audio on an I2S input wired to the LPASS
+> Secondary MI2S interface, data on SD0.
 
-Some input from a second encoder of a different vendor, as Paul asked
-for in the follow-ups thread.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Two weeks ago I posted an RFC for the Rockchip RKVENC v1
-encoder of the RV1126 ("vepu541") and RK3566/RK3568 ("vepu540") [1].
-It is stateful for now, but its hardware back end takes a per-picture
-description without V4L2 types, so I went through this uAPI and the
-review with that hardware in mind. It is Rockchip's own IP, not a
-Hantro/Verisilicon derivative.
-
-What matters about the block here:
-
-- The driver writes SPS and PPS (and VPS for HEVC). The hardware
-  writes the slice header and the slice data from registers. The
-  H.264 slice header registers take nal_ref_idc, nal_unit_type,
-  slice_type, pic_parameter_set_id, frame_num, idr_pic_id,
-  pic_order_cnt_lsb, cabac_init_idc, disable_deblocking_filter_idc
-  and the alpha/beta offsets, plus copies of the SPS/PPS fields the
-  slice header syntax depends on (log2_max_frame_num_minus4,
-  log2_max_pic_order_cnt_lsb_minus4, entropy_coding_mode_flag,
-  transform_8x8_mode_flag, pic_init_qp, the chroma QP offsets,
-  deblocking_filter_control_present_flag). For this class of hardware
-  the slice header fields are register inputs to the driver, never
-  bitstream the kernel writes itself.
-- It writes pic_order_cnt_type 0 slice headers (pic_order_cnt_lsb is a
-  register field), so unlike the H1/VEPU1/VEPU2 case Arun described it
-  does not need POC type 2.
-- One reconstructed picture is written and one reference is read per
-  picture. My driver alternates two slots with sliding window marking,
-  which is what this uAPI assumes today. I have not investigated
-  long-term references on this block.
-- My driver codes one slice per picture. The block has slice split
-  registers that I have not characterised. If the hardware splits
-  slices by itself, first_mb_in_slice and the header fields of every
-  slice after the first come from the hardware, so a per-slice array
-  in the uAPI would have to allow "one entry, hardware decides".
-- The bitstream buffer has a start offset register, so the CPU can
-  write the parameter sets at the head of the CAPTURE buffer and the
-  hardware appends behind them. On 32-bit SoCs that matters: only the
-  CAPTURE buffer needs a kernel mapping, OUTPUT frames are imported
-  with DMA_ATTR_NO_KERNEL_MAPPING, and 4K streams fit the vmalloc
-  space.
-- A bitstream buffer overflow raises its own interrupt and the picture
-  can be encoded again.
-
-On your review points:
-
-> > +	__u8 nal_ref_idc;
->
-> This is fixed in this implementation, and will be derivable with
-> support for other reference model. I'd remove.
-
-Fine for RKVENC v1, as long as the core hands the derived value to the
-driver: it is a register field here.
-
-> > +	__u8 slice_type;
->
-> I think we should do like Vulkan here though. They split the frame
-> invariant (StdVideoEncodeH264PictureInfo) from the slice parameters
-> (StdVideoEncodeH264SliceHeader).
-
-The split works for this hardware too. It has a single set of slice
-header registers, so its driver would constrain the slice array to
-one entry through the state constrain callback of the core, or to
-"hardware split" once the slice split registers are understood.
-
-> > +	__u8 colour_plane_id;
->
-> I'm not aware of any HW capable of != 0 here, so I'd be keen on
-> dropping.
-
-RKVENC v1 has no separate colour plane coding either.
-
-One constraint for slice_qp_delta: for HEVC the slice QP in the header
-register has to equal the QP the picture is quantised with, so the
-core must not report a slice QP that differs from the QP it hands to
-the driver. Arun already noted that the encode params are published
-before rate control sets slice_qp_delta; with this hardware that
-mismatch would be visible in the bitstream.
-
-Resolution-dependent restrictions, which the state constrain callback
-or format negotiation has to be able to express:
-
-- H.264 P pictures are coded wrongly unless the picture is at least 3
-  macroblocks wide and 2 high (1x1 works); the driver codes those
-  sizes as IDR only.
-- HEVC P pictures of a single 64-pixel CTU row decode wrongly.
-- H.264 pictures at most 2 macroblocks wide and more than 1 high hang
-  the encoder and have to be refused.
-
-Rate control. Nicolas wrote in the VEPU510 thread that the in-kernel
-rate control is the part to share between interfaces. The RKVENC v1
-driver has frame-level CBR in the kernel with the hardware row rate
-control off. It has run in RV1126 IP cameras streaming RTSP since
-October, and these are the lessons from that:
-
-1. I and P pictures need one QP state. With separate I and P QP
-   histories a static camera scene showed a once-per-second pulse: the
-   P QP settled at 24-26 while the I QP stayed at 33-37. Deriving the
-   I QP from the mean P QP of the previous GOP minus a fixed delta (4
-   for HEVC, 2 for H.264, the defaults of Rockchip's MPP library)
-   removed it. Arun named the separate I and P QP histories as one
-   cause of his VEPU2 results too.
-2. A per-picture P QP step of 4 turned into a 32/36 limit cycle on
-   skip-heavy pictures. A step of 1 with an exponentially smoothed P
-   complexity removed it.
-3. The I/P complexity ratio of static scenes is large: 37 measured at
-   720p. A clamp of 16 starved the I pictures; 64 works.
-4. A bitstream overflow is a normal event, not a fault. CAPTURE
-   buffers are sized well below the worst case (half the pixel count,
-   for the vmalloc reason above), and a camera starting in the dark
-   drives the QP down until the first bright picture overflows. The
-   rate control needs the buffer size and has to re-encode the picture
-   coarser.
-5. Error reporting belongs in the spec. When an encode fails, the
-   CAPTURE buffer comes back in the ERROR state with a payload of 0.
-   GStreamer 1.28's V4L2 buffer pool treats an empty CAPTURE buffer
-   from an M2M device as the legacy drain marker, ends the stream and
-   posts no error, so the pipeline stops silently. The stateless
-   encoder spec should state how a failed encode is reported and that
-   only V4L2_BUF_FLAG_LAST marks the end of a drain.
-
-If any of this would be easier to discuss against code, the back end
-of [1] is in rkvenc-vepu541*.c and the rate control in rkvenc-rc.c.
-
-
-Cheers,
-
-
-Daniel
-
-
-[1] https://lore.kernel.org/all/cover.1794666330.git.daniel@makrotopia.org/
-
+Konrad
