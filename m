@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796105130;
-	b=fUPP3V9EvjGoVUW7HU1XShizUKvd04F+dG/9cZOOLfkpba2claG6m/cx3y/1KUTLNbIZ
-	 JP/xrrp+IpPmV3ytTrS8ABIWC7/PnKq79fz82qjDZ+YL2Nzm6j52oBDkmiNYn5MnLizQu
-	 p60ABXuXoaVNp8K8lj+ZfpinO081QKgVqaQ/g/NkcfKecO0OhXutmUJogDGTpK7U9URCA
-	 7xQauKT80bJpVlZDlknIGQ3Y9gnRU1FucM1wVXiS5XCq9nCo4sbJuZH/Q6T2xV1pYzdd1
-	 s/nolirAS0ygC1sX78xfFj5VUYXBStHyKUMZZTxFh+hVpLMOghexEuetb/65nXDV2DA==
+	t=1796105208;
+	b=CV8mGHYkAW4RvDvKV6xvOHMS+TJbtIF+NabvlCmkNzvg7PIOlgwWJn4IYzKq8f4erRZC
+	 c50nq3QKZKnNpC9SMIoKrnDIH//Iy2mEnasa4w4tmWDARN6bkfRp73dMX61HQryzJitXq
+	 OUylzWiqPsrXc3SvqPJA48xOWlkZqqt9Tru52+gVZHQVdIro4EBrDvFhxJ7+SQ39X1onB
+	 E2Xid30JGNbpCvoHwKBNosYUYBGEtwIALVkZ10q3TcMvae2w/aWOAl95R8p+Tt8xjdo1Y
+	 cWiMXPKzZORIk6jl6Fziq6zn/9p+mt4ipByVIpPHQhOC1DpCLtLRWDL8nkAlcmiyvRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796105130;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=5hoT0tawANfYNRlTToDt4wHxRnNxhy8CE3SjaWoNWYM=;
-	b=Auszw8Hyip3WxU35ombM8INVT9gY7VOpn7qBKQrcsYIk4HrpdUc/LPToryhl/ZWmdIsg
-	 CMypCBbubImkTxHQ2BwL9kl2kTci9jU9g6oCDv6M36hqGnB6aWZibMNSKzkC0qMKJjBFx
-	 Ks8po8L3NAwP5EBXiWBs0d7vGZNRnunq9YHhVXCVYlXXm3/I+sTWCAzgz+h2i85XmzpBz
-	 66SSRXObqkegHhiFcLonKUjqFHOx/HW+rjD2fZtLbM0FV1GuOr2RlgEQb9VPXlElQpJtR
-	 +dkKOGG7OSHLG2oRXH+SpGWspB/EPXouf6cWGFrl05AhivYnWIOUeKI2aKgKgHLCaqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105208;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=wzBQNcVMsMXWqjjkH9wvU3Rg15+WWGFhtGU9eHlPk8M=;
+	b=akzUn48/1L2tmbHCaldRac3ypTikRd76CNP/kB7MikRPmSBvx8OipK+omFQDW5UtEjHk
+	 Qz8Qj9JKwvJxrWlLwduZEEiw95mwqupWuoQZdqhgACwR9uPHe4PMZxEGutAO2Gf0nFIG+
+	 PXM0kXyYzeOsjM6mP59nE8znrmYeFzwxgBnjlHAmtvEhJPs19ek5gvdkTSrC88/6IuTwn
+	 ctUTfQy5K3X0SQJJl7rzN37v4AQlsP3wkb+KN+VKZgTdYTELVZ8VRW8MfagIvMx8BGcQ6
+	 RebExNaZppa44QQEz0k2ryAHe+Vr/30TzkmGVaFfdnPbs+rrriP23dptDUaNNNIbgWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=ESbeXsKc;
-	arc=none smtp.remote-ip=54.204.34.129
-Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGEKIsDg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98EA606A327;
-	Tue,  1 Dec 2026 06:05:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D98EA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F47606A320
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 06:06:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=ESbeXsKc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796105056;
-	bh=5hoT0tawANfYNRlTToDt4wHxRnNxhy8CE3SjaWoNWYM=;
-	h=From:Date:Subject:MIME-Version:Message-Id:To;
-	b=ESbeXsKcT5YpgZ5UdQ8BpW9BCGoLP+gPVig2Wh63wUyRjI1kFxHqv+749lfE14Z8F
-	 XYwmiKFthYJw3q/VHoCUNh8cfpqaD1IPv3P7WyFlhReK34fkUfJ3XleBXhNk0b+NSl
-	 ZnOLoifeL0hMh0oIiZDqj0RUmkXMCFTLC9fEFukM=
-X-QQ-mid: zesmtpgz7t1796104937t7887791a
-X-QQ-Originating-IP: HY6AGjaOpRgxUV1wLcG6UUuiVVDG9QaIzRCT/AWY5YQ=
-Received: from = ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 01 Dec 2026 14:02:13 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 16934920113742173125
-EX-QQ-RecipientCnt: 19
-From: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Date: Tue, 01 Dec 2026 06:01:38 +0000
-Subject: [PATCH v4 5/5] MAINTAINERS: Add entry for SpacemiT timer
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGEKIsDg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D46F31F0089A;
+	Tue,  1 Dec 2026 06:06:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796105207;
+	bh=wzBQNcVMsMXWqjjkH9wvU3Rg15+WWGFhtGU9eHlPk8M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fGEKIsDgVhMGaI14BXqVyZ4NGJPZvr3RA1D5WhoNBAg20pHn94hd5BDq+7BNm8aL2
+	 qRgBNPdTKtmQBp4yJFNHjv8ECOVq8AgB6N/7iGXih8bnJ1PMx462v5VUg1XZx/OO33
+	 6s7GAfTT7JRQKLHLmE0KRzBh6L/YfTCHmsM4LNceLdQEbQBM4VY1uK9uG3CYTQkeFQ
+	 8XQ88qyNnWQ84xQWl2DTo0VcdwK5PibR1tEfirGdYGnDsZjy4HlDL49PumiPfDgv0x
+	 4kabkL9VVyw0VajD48aMzTFSnKqgWT19zMe9rw6ZkHbb5rcMrBwqP9I/FA7btXaEA0
+	 6UIjMKUH6VVXw==
+Message-ID: <sashiko-outbox-242675@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v20 2/2] drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI
+ DSI to HDMI driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: mohit.dsor@oss.qualcomm.com
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261201-lt9611c-v7-v20-2-fbe0e5581b4f@oss.qualcomm.com>
+References: <20261201-lt9611c-v7-v20-0-fbe0e5581b4f@oss.qualcomm.com>
+ <20261201-lt9611c-v7-v20-2-fbe0e5581b4f@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 06:06:46 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,86 +60,193 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-spacemit-soc-timer-v4-5-738bd5a1f8ec@linux.spacemit.com>
-References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
-In-Reply-To: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
- =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, 
- Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1006;
- i=troy.mitchell@linux.spacemit.com; h=from:subject:message-id;
- bh=HBXEoPOHmDtFT3VPUP7j1kRQRFp1AgaVrioeO5rId9Q=;
- b=owGbwMvMwCU2g/N9w09jE33G02pJDNl8SceNWfziFHedj3/+NKK58+qDVaEPpom8tuSv5S9T+
- hpgtUmto5SFQYyLQVZMkaX7Ac+2Ap8o2wKBQl+YOaxMIEMYuDgFYCLJxxn+2Vck3uGdfeX2Wt0y
- wfszN1ckXIrec0io8hDDK65FD4zvzmJk6LW6Yi0T3inhxhvMuYdhocOUvx+kj23/Wp6dbMmx8HY
- JLwA=
-X-Developer-Key: i=troy.mitchell@linux.spacemit.com; a=openpgp;
- fpr=3FE5535CF1B0E658E57DB59BAE1C2FBEA7DB42E1
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: NMmJpeSXIGQN2+STAnMsYH5y2AWRjm6chjQ8Nlg6EHREwh1oMT5iGJzs
-	Dc56SRC/Rt884E32PLosGBbNHHmDXYil2FY00X2kyw2fwcKectr47P1BeAMa9rXWEEnGnSD
-	I5WkFlIUCYG4y4RPW+65Q80PwB/i8DD/UzVBsRtoL3jW0z3SKthWZOVuyCb6OlUcoblHa8b
-	NaePr00jzIK5zFUhe3KVxLgDA0E27uPZz8mJZM1Dc9bDWCoAKyYQvLGbyVbTL8aJLs/UhF7
-	YptE9W1D60LcfH7vCUYvoXWC5kaq3VuJrHII+21zGfnC39AQ1ycNF90HxwRhkUv1N/MYhF0
-	+XM75sJ6RVtx2XIxBbj57QAXXbOCroBASSKOmrgKSikZwTD7qkXfonIJZz+0MHR+lLu5SId
-	hL810QcK4UlNx4XgiL0ENON03AJ/UjBgURzDT+ugTMgzl9K+dTa+CCW+bfTtSQ5BMFgd0kH
-	jZNyvCGFmXB4Fln2H/l2qvpp6wyvxS0mkGKAs3LpnvGuVoeTPDYK2LZP797UMQTkKcN/QsI
-	IGkg/jghyo6XTaObrK+oHQa1q4rQmMrc9SGAPXsf5I3UTzPEoruvDxWmS9Kyu4Svrrjty7Z
-	VlywZkmqq35ifSbm/smWpdnzrDMCNepfdYSLdsvT77hgXfHnyTnxDxoIG1XFTDpw39TVWs4
-	H5g9y4j8zTmXOyd1ZBvuPh4aY6JsKqp+Da806YH9bMBUJ1DlscwFJf5NxgjXOZBH783BnhA
-	se2jbx7cmUsSzb2k5H2IiMkrVnHfQang8TG7eVE5gXqcgNy5WmJIbh2je6OzNJCTKk3E6mk
-	ankcwCjr5nI4Zt20sFMBr+GJfaz5a2fvQLlRMBPbIM3fO01T4moPEn2JKH9IpvNUoUO8v5k
-	2NYip856Ax1mJR2SqG3pVwgsSl0kOywfb6kSx6tffgmwX8m2rkEzaVQH9R18+cEQAS6KDEL
-	rAznvfnfVE99RdNaGz7tXtgWXCHPXTmn5k5kSCZT534lP2Zp4woTuOqjDY9Ux9IX71LeIuV
-	nZtbg1Dx5pouk6hWizu5iiz9mU6iF4HBnjcPNConKX6RmYXZNH1CKe5nty/D+c/Vqsjov05
-	+81Lqfa9A3pITXCJ2qMJ1m/FTD/DD/sd/Td9M3Jj7VQ
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-RECHKSPAM: 0
 
-Add a maintainer entry for the SpacemiT K1/K3 timer binding and
-clocksource driver.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/bridge: missing HDMI 2.0 scrambler callbacks in
+  lt9611c_bridge_funcs
+- [Medium] drm/bridge: lt9611c: broken PM suspend/resume ordering and
+  HPD notification
+- [Low] drm/bridge: mixed __free() and goto error handling in
+  lt9611c_probe()
+--
 
-Tested-by: Frédéric Mahé <frederic.mahe@cirad.fr> # BPI-F3
-Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
-Reviewed-by: Anand Moon <linux.amoon@gmail.com>
-Tested-by: Anand Moon <linux.amoon@gmail.com>
-Signed-off-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
----
- MAINTAINERS | 6 ++++++
- 1 file changed, 6 insertions(+)
+commit b7c34121ab3b82f687b0cfa86b801eb2897b3aa6
+Author: Sunyun Yang <syyang@lontium.com>
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065..e607e9cb07a0 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -26372,6 +26372,12 @@ S:	Maintained
- F:	drivers/reset/spacemit/
- F:	include/dt-bindings/reset/spacemit,k3-resets.h
- 
-+SPACEMIT TIMER DRIVER
-+M:	Troy Mitchell <troy.mitchell@linux.spacemit.com>
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/timer/spacemit,k1-timer.yaml
-+F:	drivers/clocksource/timer-spacemit.c
-+
- SPANISH DOCUMENTATION
- M:	Carlos Bilbao <carlos.bilbao@kernel.org>
- R:	Avadhut Naik <avadhut.naik@amd.com>
+drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI DSI to HDMI driver
 
--- 
-2.56.0
+This commit adds a DRM bridge driver for the Lontium LT9611C, LT9611EX, and
+LT9611UXD MIPI DSI to HDMI bridge chips, including support for EDID reading,
+HPD detection, HDMI audio, dual-DSI mode, and firmware upgrades via sysfs.
 
+> diff --git a/drivers/gpu/drm/bridge/lontium-lt9611c.c b/drivers/gpu/drm/b=
+ridge/lontium-lt9611c.c
+> new file mode 100644
+> index 0000000000000..443981bec923e
+> --- /dev/null
+> +++ b/drivers/gpu/drm/bridge/lontium-lt9611c.c
+
+[ ... ]
+
+> +static const struct drm_bridge_funcs lt9611c_bridge_funcs =3D {
+> +	.attach =3D lt9611c_bridge_attach,
+> +	.detect =3D lt9611c_bridge_detect,
+> +	.edid_read =3D lt9611c_bridge_edid_read,
+> +	.atomic_enable =3D lt9611c_bridge_atomic_enable,
+> +	.atomic_duplicate_state =3D drm_atomic_helper_bridge_duplicate_state,
+> +	.atomic_destroy_state =3D drm_atomic_helper_bridge_destroy_state,
+> +	.atomic_create_state =3D drm_atomic_helper_bridge_create_state,
+> +
+> +	.hdmi_tmds_char_rate_valid =3D lt9611c_hdmi_tmds_char_rate_valid,
+> +	.hdmi_write_avi_infoframe =3D lt9611c_hdmi_write_avi_infoframe,
+> +	.hdmi_clear_avi_infoframe =3D lt9611c_hdmi_clear_avi_infoframe,
+> +	.hdmi_write_hdmi_infoframe =3D lt9611c_hdmi_write_hdmi_infoframe,
+> +	.hdmi_clear_hdmi_infoframe =3D lt9611c_hdmi_clear_hdmi_infoframe,
+> +	.hdmi_write_audio_infoframe =3D lt9611c_hdmi_write_audio_infoframe,
+> +	.hdmi_clear_audio_infoframe =3D lt9611c_hdmi_clear_audio_infoframe,
+> +
+> +	.hdmi_audio_prepare =3D lt9611c_hdmi_audio_prepare,
+> +	.hdmi_audio_shutdown =3D lt9611c_hdmi_audio_shutdown,
+> +};
+
+[Severity: High]
+Does connector initialization always fail with -EINVAL on LT9611UXD because
+lt9611c_bridge_funcs is missing .hdmi_scrambler_enable and
+.hdmi_scrambler_disable?
+
+In lt9611c_probe(), the driver sets DRM_BRIDGE_OP_HDMI in bridge.ops and se=
+ts
+bridge.supported_hdmi_ver to HDMI_VERSION_2_0 for CHIP_LT9611UXD, while
+lt9611c_bridge_attach() requires DRM_BRIDGE_ATTACH_NO_CONNECTOR.  When the
+display driver initializes the connector, drm_bridge_connector_init() rejec=
+ts
+any HDMI_VERSION_2_0 bridge that lacks the scrambler callbacks:
+
+drivers/gpu/drm/display/drm_bridge_connector.c:drm_bridge_connector_init() {
+	...
+			if (bridge->supported_hdmi_ver >=3D HDMI_VERSION_2_0 &&
+			    (!bridge->funcs->hdmi_scrambler_enable ||
+			     !bridge->funcs->hdmi_scrambler_disable))
+				return ERR_PTR(-EINVAL);
+	...
+}
+
+This breaks display pipeline probe on all lontium,lt9611uxd devices.
+
+[ ... ]
+
+> +static int lt9611c_probe(struct i2c_client *client)
+> +{
+> +	struct lt9611c *lt9611c;
+> +	struct device *dev =3D &client->dev;
+> +	struct device_node *dsi0_node __free(device_node) =3D NULL;
+> +	struct device_node *dsi1_node __free(device_node) =3D NULL;
+> +	struct mipi_dsi_device *dsi;
+> +	int ret;
+
+[ ... ]
+
+> +err_remove_bridge:
+> +	drm_bridge_remove(&lt9611c->bridge);
+> +	cancel_work_sync(&lt9611c->work);
+> +
+> +err_disable_regulators:
+> +	regulator_bulk_disable(ARRAY_SIZE(lt9611c->supplies), lt9611c->supplies=
+);
+> +
+> +	return ret;
+> +}
+
+[Severity: Low]
+This isn't a bug, but lt9611c_probe() declares dsi0_node and dsi1_node with
+__free(device_node) =3D NULL at the top of the function for later assignment
+while using goto labels for the rest of its error unwinding.  Per cleanup.h
+conventions, __free() variables should be defined and initialized in a sing=
+le
+statement and not mixed with goto-based cleanup in the same function.
+
+[ ... ]
+
+> +static int lt9611c_bridge_suspend(struct device *dev)
+> +{
+> +	struct lt9611c *lt9611c =3D dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	disable_irq(lt9611c->client->irq);
+> +	cancel_work_sync(&lt9611c->work);
+> +
+> +	mutex_lock(&lt9611c->mcu_lock);
+> +	gpiod_set_value_cansleep(lt9611c->reset_gpio, 1);
+> +	ret =3D regulator_bulk_disable(ARRAY_SIZE(lt9611c->supplies), lt9611c->=
+supplies);
+> +	if (ret) {
+> +		dev_err(lt9611c->dev, "regulator bulk disable failed\n");
+> +		gpiod_set_value_cansleep(lt9611c->reset_gpio, 0);
+> +		msleep(400);
+> +		mutex_unlock(&lt9611c->mcu_lock);
+> +		enable_irq(lt9611c->client->irq);
+> +		return ret;
+> +	}
+> +	mutex_unlock(&lt9611c->mcu_lock);
+> +
+> +	return 0;
+> +}
+> +
+> +static int lt9611c_bridge_resume(struct device *dev)
+> +{
+> +	struct lt9611c *lt9611c =3D dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	ret =3D regulator_bulk_enable(ARRAY_SIZE(lt9611c->supplies), lt9611c->s=
+upplies);
+> +	if (ret) {
+> +		dev_err(lt9611c->dev, "regulator bulk enable failed\n");
+> +		return ret;
+> +	}
+> +
+> +	mutex_lock(&lt9611c->mcu_lock);
+> +	lt9611c_reset(lt9611c);
+> +	mutex_unlock(&lt9611c->mcu_lock);
+> +
+> +	enable_irq(lt9611c->client->irq);
+> +
+> +	/*
+> +	 * Re-read HPD after reset so cable changes during suspend are not
+> +	 * missed. lt9611c_detect_hpd() acquires mcu_lock internally.
+> +	 */
+> +	drm_bridge_hpd_notify(&lt9611c->bridge,
+> +			      lt9611c_detect_hpd(lt9611c, 0));
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+As reported by Dmitry Baryshkov on v7 [1], can system suspend and resume dr=
+op
+hotplug changes or leave the bridge unconfigured after resume?
+
+During suspend, drm_mode_config_helper_suspend() calls
+drm_bridge_hpd_disable(), which clears bridge.hpd_cb to NULL until
+drm_mode_config_helper_resume() re-enables HPD polling.  When
+lt9611c_bridge_resume() runs before drm_mode_config_helper_resume() (for
+example on DRM drivers that suspend in .prepare and resume in .complete),
+drm_bridge_hpd_notify() sees bridge.hpd_cb =3D=3D NULL and drops the
+notification, so cable changes during suspend are still lost.
+
+Conversely, because the bidirectional OF graph links between the DSI host a=
+nd
+lt9611c form a cycle that fw_devlink relaxes to DL_FLAG_SYNC_STATE_ONLY and
+no PM device link orders lt9611c before the DRM device, DRM drivers that ca=
+ll
+drm_mode_config_helper_resume() from their .resume callback can run
+lt9611c_bridge_atomic_enable() while lt9611c is still powered off in reset,
+after which lt9611c_bridge_resume() resets the chip into an unconfigured
+state.
+
+[1] https://lore.kernel.org/r/4t3bar2svwex4wojumql2t66ivtj6bsxnt7pgmygnc7og=
+4zquh@fs7wdd4k4cjp
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-lt9611c-v7=
+-v20-0-fbe0e5581b4f@oss.qualcomm.com?part=3D2
