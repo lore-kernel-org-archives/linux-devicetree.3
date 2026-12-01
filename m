@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796125072;
-	b=Dl1+OChz6Cc4P4MAQxWUEt6wFrhpD8hWUTPnPfl6kNHhWWtORuB4h5ILbEtgd34z620T
-	 X0tHZOjK3TKvfe/Pspm9I+1hRhF/ptgn8M8oUXva/OUdDLdPOnxEQ5xhtqbN3ywjQXZuk
-	 3Oo3atgW//QU279BSFD7gRZcRipGJAn/hDh0/xuJDAJd41VaCtpxKjlzgvZHPjoVHM9FJ
-	 jEfHTntzK5jm3mzL1jU5iOVXooNrNJ3Xu+VHTIHvEB0FPn4VESw/57WtfhLrnpKE5lWgg
-	 RW0sTEdLMYbl8qZrsAHwkk/gi7HGyebkYQT4/fVsFYSdX4O/su3upYBl/GakvpMoRAQ==
+	t=1796125516;
+	b=tJ+0DFrYuYU7jFP4UECg2A16HIkugdhvf5GWL4+pLR2IGKk8gbWDPkv49fdNsrND6Fwx
+	 cQGajeIC25yNjytEply+u0I/V824mNN6WNie0AQ+z+kkbICswefLyXMR/fX/NJcG+ZIbK
+	 YOkTfpPBLypXvnYu2ABKY4bYm7NO12GZejrZsgWinmpIwMw8aHYIBRLLfGR0f0eJShIfo
+	 7vM+XGXOvscoQ8wlbWzkZ/iyfpyzVhUgEji++sJxZHClskfLH0TbjbU13Bd1+EmXmOliE
+	 J9ehWCZS1lBxqiJWp+etT19ufN/6F737FFy66SGsfqBkK0y99mCPtVEexRd+lgVTHug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125072;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=RSYYuOwe6Enc5BYp3/5OpcCbyeRnTCovQpbl8+0hZlA=;
-	b=5jEE8NX6qN9YAxlBIXrNdZ0E0ELv+r2Qc10R8aI2QoXIpmfdfpl3gOSWB+ESF1wXByg5
-	 6QgOM0UpXyptr6q39HXJTDNa1xjut31wehHlz5MEkdZvG8tGnAd5Bdr1aYNIDyxhJZ/pe
-	 aRVI0oPcDNlFoazL5Zyv8aDXkFGM+Pg5dAJKPu3/dybFMw5Avtz4MYfaMKtsFSa+dQPYC
-	 tAkcWmZsFXTa+WGNif4I0YZCJ2OQdSEhJJ89Ol1nfvO49V/7/3RDZCffK+kE+WHGPOyX2
-	 fH7ZbMtmaHP3a6nvwwTXCVNMitJ+07haF9O/HzzaTTzBNzVbvGbGoXGJDAtUuOwZTLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796125516;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=6smvMyVPExPRLf5tCeppgDG7bckOdgkskhKE2jZjNtw=;
+	b=qPlJibokPvZmJXEuc/PRCIFWMIOcAH1LfYGqdNWYu8+zRI7Q5htMB/yH60r3kGCWepao
+	 ZuO7bxoDudJt6O8NsfxkojtMuXSRNuCT5juikDquuaJG8FWIPELJnx9QcEZMuFjci+G7F
+	 tpOgmBdovS5b6R7aUgC5ZbLlUrsOJaEQd1MeNpmW0brFuq4IFGkuasIXcpTFR6hX+xZYr
+	 ah9L6r6fNir8sBaJLMVoZFDmfBogp0My6kdanXcwvqyh06eSPTkQ9wtlbCZFr5p+gvBvv
+	 hd8VkTU7//AEeCKRYFrWY+awfAU7Ak4lL1JtbdtlbOU0O6O8Z0UPnpjwqFWHC8/th9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=baqqsZxM;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpA4Cakp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 909BD606A320
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 11:37:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 909BD606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98BE2606A32C;
+	Tue,  1 Dec 2026 11:45:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=baqqsZxM
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so7409205f8f.2
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 03:37:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796125070; x=1796729870; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RSYYuOwe6Enc5BYp3/5OpcCbyeRnTCovQpbl8+0hZlA=;
-        b=baqqsZxMuHPtvHzTLAZ3PlMD5gKTqLC1bispYoadlNYdw/h0OiABKjOOr0h5BE9hFK
-         cVQ2TbgcpDjLtVhc004uitpoagZDYdNgZ1ubAD0EOZ31wuBmCwlmk5sQjbhnriG8b+XM
-         EapmuHO0fZZFBX5Adjas9f0DWXb/VMoYxrvcK0yR+TkKz4mFSnC5aznmkyyA9NTvk+xh
-         Of+cdCEgDUAhpXtykgY9LO3qitVOAM2LfvuwqnCBAHiqbKWWcsQ65D9Vkc+YSD7DoWpM
-         DABtGinHh4/ccxfBcVbGp18GpkxQpKDk5chct6jzJrlstXqTQLv9CGoKy1293lujEEZf
-         A21g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796125070; x=1796729870;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RSYYuOwe6Enc5BYp3/5OpcCbyeRnTCovQpbl8+0hZlA=;
-        b=mwKkprw/7+tPwh4YmmyUeTvf8xE3TNaWr6+SzoKQpcCzgJSU8uPgm1mGqjLt/MWzZ6
-         n/3jsXlXSC23LkaMH92bdJp8MfXr7Cp4HxN9+dhx3uMCI1Ln/PJ+dtL+7xfLFLV2WC9K
-         V0Xzt2I5j1/lcnB8dkoApRbLpy11IBWFz3mxbFYqqR74ozupluhETArSXEzJ6INV+d7M
-         Z6NssH+ygHZjrA8NISVL1Mqr6ZIKuO/QHlRobMXNUp7Cq6xIdIx0zZuXl3xQRPpH9IuK
-         r/UPdvUjWbmkmCeZqVg8wnyVy1HMCst01iG7zIzY0p+NhQHDzVpsCjiIcFFshfVfLU5J
-         iseg==
-X-Forwarded-Encrypted: i=1; AL+hErEI4iU4e/WmNW4890XCLv2ZF51BVgcWOs0ejhrgGRq40S2vLt0JZvhUHfhMsecMsOtbmE6+YQSdoZwZ@vger.kernel.org
-X-Gm-Message-State: APuU4Z+myQdrPG73vNQdP61VhaJ5RBdMWSFtkQ8Q8VQd6QWVNRpXElMy
-	1ip4tituFoT9pxE3jBut0GppRXZXilGCBy06SNj5VBugOnIOb53gL4mlwJ35LYO7His=
-X-Gm-Gg: AZFdTZdyPH+rSz/0hE9kQ7YdLcux5zShn8ig+kPwK5ylJwUjghohFJigFIS48YCTXCU
-	+LsjeIG5tzmZ8Yj4NSz5T+Pq6iS1/sHOITXlv/MPxseozXcbvX/ZKU/n2fLkzPovAz8vkRd+4Sr
-	H3I/KMnpNAaIHy8sNKCmjtBBfiKUVgW405BsgZvWWl8QA8va0VYXEaed5yoWr4t1HflLmCiXk3q
-	na8HJZVm4BA3+DQIM+cPAOZApR9AeGNsdCnkJJE/2E3My2k2/5iL2hMBBVzzkmzIH3vmCSN5zn4
-	Maf4g+AaLnNAP/GwHtmumOXNCnEsjVuZt2A2rlrwcAhh0GN5Iuos6AiFt5stP6YPFmjEGp9CC/h
-	2/DGx3LsXS782xvJvOx8EoZUaTR+LCSZHf75joq9YqwIr1aNz6uLBpTALJ1gVAxxNwLD9znMY9E
-	Fu1BdnIeV64yJZpi7arcLo6a9YxYJz/5fNoLoSW9AXbP16qlw+Atf+ohJs47FqAW+3DUTGkGtZN
-	PLrmUSJn8ZfjQqW6CMVoGbh2RVYFZYjDpGeF3I2SMU5/B++4orUKN4XFcr2z5rQZIiYyfne3ifo
-	wh3VDN23+cononD971K/6FnzwADesh9cwK8zGhDu4GDK76DTrSdT3WgXUfk1Y+nS1uhjoJOHosf
-	0esTmv61ldV4=
-X-Received: by 2002:a05:6000:61d:b0:4bf:6241:aac2 with SMTP id ffacd0b85a97d-4bf6241ad61mr29725325f8f.33.1796125069825;
-        Tue, 01 Dec 2026 03:37:49 -0800 (PST)
-Received: from macbook (host-95-246-144-141.retail.telecomitalia.it. [95.246.144.141])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf630esm72427405f8f.16.2026.12.01.03.37.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:37:49 -0800 (PST)
-Date: Tue, 1 Dec 2026 12:37:44 +0100
-From: Carlo Caione <ccaione@baylibre.com>
-To: jian.hu@amlogic.com
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH RFC RFT v3 11/13] clk: meson: s7: Model the PLL
- pre-divider as a divider clock
-Message-ID: <aw6wbLqTpp1mrPf0@macbook>
-References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
- <20261201-meson_refactor_n-v3-11-f85a4460fd80@amlogic.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpA4Cakp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7DE1F000C1;
+	Tue,  1 Dec 2026 11:45:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796125516;
+	bh=6smvMyVPExPRLf5tCeppgDG7bckOdgkskhKE2jZjNtw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VpA4Cakp4ge2qBLxolhowiIVENH9Uv4HRUngoXlqrqAKorPQNqMBiWyiOCP9fIsUY
+	 C4vfVjxG6oscbDa/d/WoVvjVU3oPeRIK2u0y8lSNcUn8TFCNlj/8XLlV4q410HbD4l
+	 jPdnWKxYLnA3+HJkG1CW02GzNFTjMLEDwlXP4b0LcyXqqRsOk5BZC+QSzX+KqxsIs6
+	 1SrFnNjmrs7Tpbd3a85cvWDaMfEFMHiwD8i+rycdmYIE7VrHD2fV5xNpKZjpHrWV+x
+	 hqei5k3gcqSuwmOIkuUGOm0ktTfykLRQ9hlPYhevX1KoS6Vy2WmdUX4YGfdQMpnmTJ
+	 vMjM6FWEMYBEA==
+Message-ID: <sashiko-outbox-243213@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 4/4] scsi: ufs: tegra: Add Tegra264 UFS host
+ controller driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kartik Rajput" <kkartik@nvidia.com>
+Cc: linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261201-tegra264-ufs-v3-4-1d04d40388a4@nvidia.com>
+References: <20261201-tegra264-ufs-v3-0-1d04d40388a4@nvidia.com>
+ <20261201-tegra264-ufs-v3-4-1d04d40388a4@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 11:45:15 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,51 +60,213 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-meson_refactor_n-v3-11-f85a4460fd80@amlogic.com>
 
-On Tue, Dec 01, 2026 at 16:56:24 +0100, Jian Hu via B4 Relay wrote:
-> From: Jian Hu <jian.hu@amlogic.com>
-> 
-> The pre-divider is currently described by a dedicated n parameter,
-> although it is a plain divider between the input clock and the DCO.
-> 
-> Model it as a regular divider clock and make it the parent of the DCO.
-> 
-> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
-> ---
->  drivers/clk/meson/s7-pll.c | 33 ++++++++++++++++++++++++++-------
->  1 file changed, 26 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/clk/meson/s7-pll.c b/drivers/clk/meson/s7-pll.c
-> index 5b115c3ff35e..0387c25082ac 100644
-> --- a/drivers/clk/meson/s7-pll.c
-> +++ b/drivers/clk/meson/s7-pll.c
-> @@ -38,6 +38,29 @@
->  #define HDMIPLL_CTRL3			0x1cc
->  #define HDMIPLL_STS			0x1dc
->  
-> +static struct clk_regmap s7_fixed_pll_prediv = {
-> +	.data = &(struct clk_regmap_div_data) {
-> +		.offset = FIXPLL_CTRL0,
-> +		.shift	= 11,
-> +		.width	= 5,
-> +		/*
-> +		 * CLK_DIVIDER_ONE_BASED: the register value is the divisor
-> +		 * itself, so a value of 1 gives a divisor of 1 and the PLL
-> +		 * input is not divided. The hardware keeps this pre-divider
-> +		 * at 1, which minimizes the PLL jitter.
-> +		 */
-
-Nit: the firmware runs the fixed PLL with N=3 (FIXPLL_CTRL0 =
-0x92091bf4), so fixed_pll_prediv is 8 MHz here. The clock is read-only,
-so I'd just drop that sentence. With that:
-
-Tested-by: Carlo Caione <ccaione@baylibre.com> # S7 BH201
-
-Thanks!
-
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] scsi: ufs: tegra: probe fails with -ENODEV in
+  ufs_tegra_parse_clock_info()
+- [High] scsi: ufs: tegra: missing prepare and complete callbacks in
+  ufs_tegra_pm_ops
+- [Medium] scsi: ufs: tegra: missing device_reset op leaves WriteBooster
+  state stale
+- [Medium] scsi: ufs: tegra: missing reset assertion and aux cleanup in
+  ufs_tegra_exit()
 --
-Carlo Caione
+
+commit 9955cb7a8be25d99221a19b3ca6c4dc209b70aaf
+Author: Kartik Rajput <kkartik@nvidia.com>
+
+scsi: ufs: tegra: Add Tegra264 UFS host controller driver
+
+This commit adds a platform driver for the UFS host controller on NVIDIA
+Tegra264 SoCs, handling Tegra-specific auxiliary registers, clocks,
+resets, and M-PHY lane operations.
+
+> diff --git a/drivers/ufs/host/ufs-tegra.c b/drivers/ufs/host/ufs-tegra.c
+> new file mode 100644
+> index 0000000000000..3819530e8371d
+> --- /dev/null
+> +++ b/drivers/ufs/host/ufs-tegra.c
+> @@ -0,0 +1,696 @@
+
+[ ... ]
+
+> +static int ufs_tegra_parse_clock_info(struct ufs_hba *hba)
+> +{
+> +	struct ufs_tegra *ufs =3D ufshcd_get_variant(hba);
+> +	struct ufs_clk_info *clki;
+> +
+> +	list_for_each_entry(clki, &hba->clk_list_head, list) {
+> +		if (!strcmp(clki->name, "core"))
+> +			ufs->core_clk =3D clki->clk;
+> +
+> +		if (!strcmp(clki->name, "hs"))
+> +			ufs->hs_clk =3D clki->clk;
+> +	}
+> +
+> +	if (!ufs->core_clk || !ufs->hs_clk)
+> +		return -ENODEV;
+> +
+> +	return 0;
+> +}
+
+[Severity: High]
+Does ufs_tegra_parse_clock_info() always fail probe with -ENODEV on a
+Device Tree node matching Documentation/devicetree/bindings/ufs/nvidia,tegr=
+a264-ufs.yaml?
+
+In drivers/ufs/host/ufshcd-pltfrm.c, ufshcd_parse_clock_info() returns
+early without populating hba->clk_list_head unless the node specifies
+freq-table-hz, and ufshcd_parse_operating_points() does the same unless
+operating-points-v2 is present.  Neither property is defined in the
+Tegra264 UFS binding (and UFS_TEGRA_HS_CLK_RATE_HZ at 5840000000UL does
+not fit in a 32-bit freq-table-hz cell or u32 clki->max_freq), so
+hba->clk_list_head stays empty, the controller clocks are never acquired
+or enabled by UFSHCD, and ufs->core_clk and ufs->hs_clk remain NULL.
+
+[ ... ]
+
+> +static int ufs_tegra_init(struct ufs_hba *hba)
+> +{
+
+[ ... ]
+
+> +	err =3D reset_control_bulk_deassert(ufs->num_resets, ufs->resets);
+> +	if (err)
+> +		return err;
+> +
+> +	ufs_tegra_aux_init(hba);
+> +	ufs_tegra_update_hclk_div(hba);
+> +
+> +	return 0;
+> +}
+
+[ ... ]
+
+> +static void ufs_tegra_exit(struct ufs_hba *hba)
+> +{
+> +	ufs_tegra_mphy_disable(hba);
+> +}
+
+[Severity: Medium]
+Should ufs_tegra_exit() also clear DEV_CTRL_CLK_EN | DEV_CTRL_RESET in
+UFSHC_AUX_DEV_CTRL and assert ufs->resets?
+
+ufs_tegra_init() deasserts the exclusive bulk resets and enables the
+auxiliary device clock and reset line via ufs_tegra_aux_init().  When
+ufshcd_init() fails after ufshcd_hba_init() or the driver is unbound,
+ufshcd_hba_exit() calls ufs_tegra_exit() and then turns off the clocks and
+regulators while UFSHC_AUX_DEV_CTRL remains enabled and the controller
+resets remain deasserted.
+
+[ ... ]
+
+> +static int ufs_tegra_hce_enable_notify(struct ufs_hba *hba, enum ufs_not=
+ify_change_status status)
+> +{
+> +	struct ufs_tegra *ufs =3D ufshcd_get_variant(hba);
+> +	u32 value;
+> +	int err;
+> +
+> +	switch (status) {
+> +	case PRE_CHANGE:
+> +		err =3D ufs_tegra_power_up_sequence(hba);
+> +		if (err)
+> +			return err;
+> +
+> +		/*
+> +		 * Assert device reset; POST_CHANGE releases it via
+> +		 * ufs_tegra_configure_aux() so the HCE toggle pulses it.
+> +		 */
+> +		value =3D readl(ufs->aux + UFSHC_AUX_DEV_CTRL);
+> +		value &=3D ~DEV_CTRL_RESET;
+> +		writel(value, ufs->aux + UFSHC_AUX_DEV_CTRL);
+> +		break;
+> +	case POST_CHANGE:
+> +		value =3D readl(ufs->aux + UFSHC_AUX_SW_EN_CLK_SLCG);
+> +		value &=3D ~CLK_OVR_ON;
+> +		writel(value, ufs->aux + UFSHC_AUX_SW_EN_CLK_SLCG);
+> +
+> +		ufs_tegra_setup(hba);
+> +		break;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +
+> +	return 0;
+> +}
+
+[ ... ]
+
+> +static const struct ufs_hba_variant_ops ufs_tegra_vops =3D {
+> +	.name =3D "ufs-tegra",
+> +	.init =3D ufs_tegra_init,
+> +	.exit =3D ufs_tegra_exit,
+> +	.suspend =3D ufs_tegra_suspend,
+> +	.resume =3D ufs_tegra_resume,
+> +	.hce_enable_notify =3D ufs_tegra_hce_enable_notify,
+> +	.negotiate_pwr_mode =3D ufs_tegra_negotiate_pwr_mode,
+> +	.pwr_change_notify =3D ufs_tegra_pwr_change_notify,
+> +	.link_startup_notify =3D ufs_tegra_link_startup_notify,
+> +	.set_dma_mask =3D ufs_tegra_set_dma_mask,
+> +};
+
+[Severity: Medium]
+Does pulsing DEV_CTRL_RESET in ufs_tegra_hce_enable_notify() without
+implementing .device_reset in ufs_tegra_vops leave WriteBooster disabled
+after system resume or host error recovery?
+
+ufs_tegra_set_caps() enables UFSHCD_CAP_WB_EN and sets hba->spm_lvl to
+UFS_PM_LVL_5.  On resume from UFS_PM_LVL_5 (or during error recovery),
+ufshcd_reset_and_restore() calls ufshcd_device_reset(), which only clears
+hba->dev_info.wb_enabled and hba->dev_info.wb_buf_flush_enabled and marks
+the device active when vops->device_reset is implemented:
+
+drivers/ufs/core/ufshcd.c:ufshcd_device_reset() {
+    ...
+	err =3D ufshcd_vops_device_reset(hba);
+
+	if (!err) {
+		ufshcd_set_ufs_dev_active(hba);
+		if (ufshcd_is_wb_allowed(hba)) {
+			hba->dev_info.wb_enabled =3D false;
+			hba->dev_info.wb_buf_flush_enabled =3D false;
+		}
+    ...
+}
+
+Because ufs_tegra_hce_enable_notify() then hardware-resets the UFS device
+via DEV_CTRL_RESET, the volatile WriteBooster flags on the device are
+cleared while hba->dev_info.wb_enabled stays true in software, causing
+ufshcd_wb_toggle() to return early without re-enabling WriteBooster.
+Leaving hba->curr_dev_pwr_mode at UFS_POWERDOWN_PWR_MODE also makes
+ufshcd_link_startup() set link_startup_again =3D true and run link startup
+twice.
+
+[ ... ]
+
+> +static const struct dev_pm_ops ufs_tegra_pm_ops =3D {
+> +	SET_SYSTEM_SLEEP_PM_OPS(ufshcd_system_suspend, ufshcd_system_resume)
+> +	SET_RUNTIME_PM_OPS(ufshcd_runtime_suspend, ufshcd_runtime_resume, NULL)
+> +};
+
+[Severity: High]
+Does omitting .prepare =3D ufshcd_suspend_prepare and
+.complete =3D ufshcd_resume_complete from ufs_tegra_pm_ops break system
+suspend when the controller is already runtime-suspended?
+
+ufs_tegra_set_caps() sets hba->spm_lvl =3D UFS_PM_LVL_5 (UIC_LINK_OFF_STATE)
+while hba->rpm_lvl stays at the default UFS_PM_LVL_3
+(UIC_LINK_HIBERN8_STATE), where ufs_tegra_suspend() leaves the M-PHY
+powered on during runtime suspend.  When the UFS device W-LUN is already
+runtime-suspended, ufshcd_wl_system_suspend() and ufshcd_system_suspend()
+both return early without running __ufshcd_wl_suspend(hba, UFS_SYSTEM_PM)
+unless ufshcd_suspend_prepare() first runtime-resumes the W-LUN because
+rpm_lvl and spm_lvl differ.  As a result, ufs_tegra_suspend() is never
+called for UFS_SYSTEM_PM, the M-PHY stays powered on during system sleep,
+and hba->uic_link_state remains UIC_LINK_HIBERN8_STATE instead of
+UIC_LINK_OFF_STATE.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-tegra264-u=
+fs-v3-0-1d04d40388a4@nvidia.com?part=3D4
