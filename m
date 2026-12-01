@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796115437;
-	b=ybEghQPVIE0UMxBnsdbFN/tDywvAx+91abtSmlfblUW0rBWDRlkfAi9SwBu6zGInh/yL
-	 cekOaI9u1zEIfo3zmB9DskgeLpz2ol7w6Qc5cMHukTI/J1yAjDtSqWkCCRwN90MLIp2D5
-	 RQcSlkN/VfZULmGsgaT+1VnAR4bL9Kluevb8SrK3SAE3LWluvBexdgRRg5VYCKxxKM0AR
-	 KWXvGBdx423sFlVuMCGYYyJxAZz80Abx6j0wsd39zDWNxpmUCtkfQi4EvODfzk5MdGB1C
-	 7Qql7FNhbKpEnlMIiKqVA8j7PmIBIhYP3w72wHXXRWjYl+9dHserdW7a5L4KIbGFFNw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115437;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ET5kw19+piuFeCXz96NMaJ7mGrm4IgCpyK2nE9sNEdQ=;
-	b=T2pPHBz4FVRFytuqVL3M8bDNJOFW8xoFL1myAOSlMdVvszUS4Gp4yE+v/qnPMqZnlkaj
-	 9VREf1mMs/fJAmM3sn9FfBL412xnsoj+t6U9e5dJVygcHeUnRFNzdP513eEFH9J5QFXbo
-	 QGksq/mozd84MnWq6vcPYX4XT9G4ox0752k2rp9LxR3Vw2dxkjOairJjQVvqStLUhw09l
-	 t7cebPdvxlQ5AjrEsstvbjnC1wv2Y+QAuZeMt8OVFQGOwk+s+l1o+A89xRsEU3lR36/0c
-	 gcvYP+/ScagDIZSl8UFBGerIIcjxgkfzE1Ckl9FfzgMiGegkDfj90F8J6yiQsdF9rpQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WI6znUxu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA65606A31A;
-	Tue,  1 Dec 2026 08:57:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WI6znUxu
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796115436;
-	b=x1Jxj6+FgS4Kqsm8Tj7zaPp+QxH+NIa2irgwPGyRgaFRr2c/HCf/f7qaqtyH5MeVz8k3
-	 ja/vhyLd5IQcEmzg3CG8m48d/utmx6Df1KFh5rv8b/UfutNDfWYzC+/TIzFZC7xJ7jIon
-	 3KeMVLKpJDvz0r8Z6DcMIWVvz/u7I7vXaY2SwmGwb0zfOPD7LjdnjM5ZEj9cOAj+QC8M/
-	 UIYArDLgkCsfNu4SU2JqepOX2XqS+ahODxA+Z32yuXlA6HPQosscXaIi9CYvUGo/1YJWP
-	 L+WkqT/IGkkTgcVHYyr19Nc5pR5oQKBxbIT+GBd9w9Wn80XoqDkJS3pM+MzNwNgPwOg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796115436;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ET5kw19+piuFeCXz96NMaJ7mGrm4IgCpyK2nE9sNEdQ=;
-	b=UIMyzBnafn0y35n+Wb6TaIqnYELICQtz9xlbftNFGHVytG8vcpMc4GEJIAeEytoMHjNJ
-	 zi/DqxfSqKUgKvCc9xtJB9Jf5XmCpUsE0xeQMmL25CL/6smf2LfU38AlOF1NLxIr3jbgl
-	 qCU85zdH+3SxlJq2iLBZqTjh1ON2tPuxmm0Dv6kmuz6fTepIUIxyD7bo3hEglCtsEHCqG
-	 ilNUviNX4M1mf2xCSNKvZnzzUoG9MMqDeBzHgVVYlBfhxxjxrGqZ72Zv3OSrQ3BREADXD
-	 taYWP7wwKrA8wS/z1+QexFCKBmyfbzWa1QVb0G5vL4nRRWK+uYh1bNZe6qZTggWXFsA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796115544;
+	b=YFb5vswsjS/1+bL8kH9FC493AawyhZtzQh0Q/cKSG9wDOVYTyODRD8ANTIfiRP5WiBEM
+	 CQ1zqwIL+CroKPbMaDOVIykkFmg9LXe7P+kyFiK4UABLlYGMjCm1ClR0dHRb+Ae2uKFTF
+	 73LIasZkLJqsjIqWJ8yKXKOwdIpLEBGLLqYUMNj2hhqE9wcxUdLw7eC2egcrrEwyXMfrJ
+	 5N3RyuWHgQrrDQ3RdLxczmBeg8MwBGDB7M5g2KnFjVsR4vz6Bx+tHajUluXPFtBqK1QlH
+	 CoOAPLcCCs1DmhmruOmWYqB+dwRLo5qAMJ+tMsfLYlzQYe+vOU77THZRy0H8zahnSiA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115544;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=d2860NLgu1LR3ZQ8peXD9QIMPs7O8agWr4DUr8rgHtA=;
+	b=I3ZISVzK9USOwh9Fz0OhbZ88uE4slRSeIKD1hMUoJUGxhEy/k3QuCGE2ZxBryi6b/ktX
+	 LcXbw6HdIDcjXp2g4n9WNGrFLNzSnEeFkYZu5tCpDsuucOdWbDnXF91ciTamK2/b7vlSB
+	 i4+zTCVKgmj7LFiEYSD4wqeXXEuuKxduXM48zaVkG6Nm8bmL0j98vmNo/AQ9+Fyjslrz9
+	 lenf+q5m/19Qzw7EfLHlLWjXFwxNzUYJp7FQMBHo0Dkug2UFogx/NTvleqb7Qt8bmF9k2
+	 PkYAv3QbwSGuo49YeRD8tZo5PaDuObX/6nunmmQjhWhQ/bcwy5jclH0+7CXWilnZREQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vBmOWWou;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4D9B51F00A2E;
-	Tue,  1 Dec 2026 08:56:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796115436;
-	bh=ET5kw19+piuFeCXz96NMaJ7mGrm4IgCpyK2nE9sNEdQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WI6znUxuOPsj2SEc970wV5qxPJz5YSxGaJD2vyqecISxDv/H5zkX3R3MRgmjY2ZK9
-	 8z5L9Cpec0vCQOSzthfMtOTgtQ4w4Q7g/v2GRQPOb4ESbZA1fe80JBW9ba/nlPL4++
-	 Pz5T97ZMuXaIs8J9DLIVmvbeoudBR7dkLc/a2Mt0o5sSawaVHFUPLJhP4x3dJrLVZ2
-	 XAMebvMz/vYRVb4jMW96H9iDRfuAPpxyF4ZZwY3eAapHGKgAmiq9YrW1x8oJzS9OZ5
-	 elofUq/Wm03RWBLJIsbk6hkPVb+2+bzFCWqGVschRfuFUNpOhM1BZpzSesnCuu2STp
-	 uPXV6NnQM842Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0608D4ECB1;
-	Tue,  1 Dec 2026 08:56:43 +0000 (UTC)
-From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
-Date: Tue, 01 Dec 2026 16:56:26 +0800
-Subject: [PATCH RFC RFT v3 13/13] clk: meson: pll: Remove the dedicated n
- parameter
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF2A606A32A
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 08:59:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DF2A606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vBmOWWou
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id BF5E64E41750;
+	Tue,  1 Dec 2026 08:59:01 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9021F603CB;
+	Tue,  1 Dec 2026 08:59:01 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 50CC311EA0AB2;
+	Tue, 01 Dec 2026 09:58:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796115540; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=d2860NLgu1LR3ZQ8peXD9QIMPs7O8agWr4DUr8rgHtA=;
+	b=vBmOWWouAbJ6fP1uuZCt6um094WgB3BjBykwink7kVFtTG9P+KRiiCSBuKp3WCdc9bfPOv
+	28tFUijwySTO6V8fNeRrTsfa8Av9PY7BipYSoZilxWBfvER+oPZCti3wt53xkmdruh3N6K
+	hr1daU7gihla0ade6yfek9CehNM9k7V4xJ2v2c4dJfrx7WedoOucrm2QRTEw1iLJtK198t
+	2Q/WSpc4TOe4ViSuTZu0Fkk6Vp3bHlVDI5dXTFVqKUyN4yV0q9Vx1mY9m3Izfs1TdqMGcQ
+	QQtavnZNs0Ng4TYEQ1MLVQujPpbttxJKoVZ22rb3QURMESDFerFkWV8yeZInKg==
+Message-ID: <4f29e730-b8e0-447f-8418-fd11907ced81@bootlin.com>
+Date: Tue, 1 Dec 2026 09:58:51 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,653 +62,784 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-meson_refactor_n-v3-13-f85a4460fd80@amlogic.com>
-References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
-In-Reply-To: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Carlo Caione <ccaione@baylibre.com>, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- Jian Hu <jian.hu@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796115399; l=19217;
- i=jian.hu@amlogic.com; s=20260415; h=from:subject:message-id;
- bh=Y2h+Q+jdQiat1fKMtheU++LzXFHpwTpTg73HxMkA0PE=;
- b=CuFW6YyVqhrTaCYvOAbpJ/hv5xF5E0JQ5JhOjhpbtvxPof0+aQLIGJ+sT3fTNR662hasr8fam
- rwkGVQ6JN6mCaQhOsH6eJ47+h4WXhU78xAg3Iu3L41SF/1KNVCwW/AI
-X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
- pk=zHUE+rNtH9z+Sb8au1/elWknjFQmy5QDVkBoxleuOIA=
-X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20260415 with
- auth_id=735
-X-Original-From: Jian Hu <jian.hu@amlogic.com>
-Reply-To: jian.hu@amlogic.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH iwl-next 2/4] e1000: use phylink for a CE4100 fixed link
+To: Joseph Telaak <joseph@telaak.dev>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
+ <20261201-e1000-phylink-v1-2-21e6f1c816a0@telaak.dev>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261201-e1000-phylink-v1-2-21e6f1c816a0@telaak.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Jian Hu <jian.hu@amlogic.com>
+Hi Joseph,
 
-The Meson PLL framework models the PLL pre-divider (N) using a dedicated
-field in struct meson_clk_pll_data. Since the common clock framework
-already provides a generic divider implementation, there is no need to
-keep PLL-specific support for it.
+On 12/1/26 08:21, Joseph Telaak wrote:
+> The CE4100 GbE MAC's only interface is RGMII. Wired straight to a switch
+> port, it has no PHY on its MDIO bus: the PHY scan finds nothing and probe
+> fails.
+> 
+> If the device's OF node has a fixed-link, create a phylink instance from
+> the node and let it own the link. The MAC is forced to the speed, duplex
+> and pause phylink resolves, with transmit enabled on link up and
+> disabled on link down; a mutex orders this against MAC resets and the
+> driver's VLAN and transmit setup. Link state, ethtool link and pause
+> settings, autonegotiation restart and the MII ioctls go to phylink,
+> which is started and stopped with the interface, across suspend and in
+> PCI error recovery. e1000's own PHY accesses are refused. Only rgmii phy
+> modes are accepted, since the MAC's only interface is RGMII.
+> 
+> A failed PHY scan now returns -EIO itself, as phylink setup leaves err
+> cleared. Without a fixed-link, nothing changes at run time; E1000 now
+> selects PHYLINK.
 
-Remove the dedicated n parameter from the framework and simplify the PLL
-rate calculation accordingly.
+Nice to see some steps to use phylink in these drivers. I wonder what's
+the amount of work to port "the rest" of the PHY logoc to phylink too here,
+likely quite a bit with the NIC handling the PHY in most cases...
 
-The parent rate is now negotiated on every rate request: the middle of the
-multiplier range is tried first, then the boundary the computed multiplier
-overflowed, and the request is rejected if the multiplier still does not fit.
+> 
+> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+> ---
+>  drivers/net/ethernet/intel/Kconfig               |   1 +
+>  drivers/net/ethernet/intel/e1000/e1000.h         |   6 +
+>  drivers/net/ethernet/intel/e1000/e1000_ethtool.c |  36 ++++
+>  drivers/net/ethernet/intel/e1000/e1000_hw.c      |  79 +++++++-
+>  drivers/net/ethernet/intel/e1000/e1000_hw.h      |   5 +
+>  drivers/net/ethernet/intel/e1000/e1000_main.c    | 220 ++++++++++++++++++++++-
+>  6 files changed, 335 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/intel/Kconfig b/drivers/net/ethernet/intel/Kconfig
+> index bd0dd8c28352..afc11b93bbd6 100644
+> --- a/drivers/net/ethernet/intel/Kconfig
+> +++ b/drivers/net/ethernet/intel/Kconfig
+> @@ -45,6 +45,7 @@ config E100
+>  config E1000
+>  	tristate "Intel(R) PRO/1000 Gigabit Ethernet support"
+>  	depends on PCI && HAS_IOPORT
+> +	select PHYLINK
+>  	help
+>  	  This driver supports Intel(R) PRO/1000 gigabit ethernet family of
+>  	  adapters.  For more information on how to identify your adapter, go
+> diff --git a/drivers/net/ethernet/intel/e1000/e1000.h b/drivers/net/ethernet/intel/e1000/e1000.h
+> index ea6ccf4b728b..0c1986e16d76 100644
+> --- a/drivers/net/ethernet/intel/e1000/e1000.h
+> +++ b/drivers/net/ethernet/intel/e1000/e1000.h
+> @@ -42,6 +42,7 @@
+>  #include <linux/mii.h>
+>  #include <linux/ethtool.h>
+>  #include <linux/if_vlan.h>
+> +#include <linux/phylink.h>
+>  
+>  #define BAR_0		0
+>  #define BAR_1		1
+> @@ -272,6 +273,11 @@ struct e1000_adapter {
+>  
+>  	/* structs defined in e1000_hw.h */
+>  	struct e1000_hw hw;
+> +	struct phylink *phylink;
+> +	struct phylink_config phylink_config;
+> +	/* phylink's link state vs. MAC resets and TX enable */
+> +	struct mutex phylink_lock;
+> +	bool phylink_up;
+>  	struct e1000_hw_stats stats;
+>  	struct e1000_phy_info phy_info;
+>  	struct e1000_phy_stats phy_stats;
+> diff --git a/drivers/net/ethernet/intel/e1000/e1000_ethtool.c b/drivers/net/ethernet/intel/e1000/e1000_ethtool.c
+> index 925f10206cdd..2ba7ce255c66 100644
+> --- a/drivers/net/ethernet/intel/e1000/e1000_ethtool.c
+> +++ b/drivers/net/ethernet/intel/e1000/e1000_ethtool.c
+> @@ -90,6 +90,9 @@ static int e1000_get_link_ksettings(struct net_device *netdev,
+>  	struct e1000_hw *hw = &adapter->hw;
+>  	u32 supported, advertising;
+>  
+> +	if (adapter->phylink)
+> +		return phylink_ethtool_ksettings_get(adapter->phylink, cmd);
+> +
+>  	if (hw->media_type == e1000_media_type_copper) {
+>  		supported = (SUPPORTED_10baseT_Half |
+>  			     SUPPORTED_10baseT_Full |
+> @@ -168,6 +171,9 @@ static int e1000_set_link_ksettings(struct net_device *netdev,
+>  	struct e1000_hw *hw = &adapter->hw;
+>  	u32 advertising;
+>  
+> +	if (adapter->phylink)
+> +		return phylink_ethtool_ksettings_set(adapter->phylink, cmd);
+> +
+>  	ethtool_convert_link_mode_to_legacy_u32(&advertising,
+>  						cmd->link_modes.advertising);
+>  
+> @@ -250,6 +256,11 @@ static void e1000_get_pauseparam(struct net_device *netdev,
+>  	struct e1000_adapter *adapter = netdev_priv(netdev);
+>  	struct e1000_hw *hw = &adapter->hw;
+>  
+> +	if (adapter->phylink) {
+> +		phylink_ethtool_get_pauseparam(adapter->phylink, pause);
+> +		return;
+> +	}
+> +
+>  	pause->autoneg =
+>  		(adapter->fc_autoneg ? AUTONEG_ENABLE : AUTONEG_DISABLE);
+>  
+> @@ -270,6 +281,9 @@ static int e1000_set_pauseparam(struct net_device *netdev,
+>  	struct e1000_hw *hw = &adapter->hw;
+>  	int retval = 0;
+>  
+> +	if (adapter->phylink)
+> +		return phylink_ethtool_set_pauseparam(adapter->phylink, pause);
+> +
+>  	adapter->fc_autoneg = pause->autoneg;
+>  
+>  	while (test_and_set_bit(__E1000_RESETTING, &adapter->flags))
+> @@ -349,6 +363,9 @@ static void e1000_get_regs(struct net_device *netdev, struct ethtool_regs *regs,
+>  	regs_buff[11] = er32(TIDV);
+>  
+>  	regs_buff[12] = hw->phy_type;  /* PHY type (IGP=1, M88=0) */
+> +	if (adapter->phylink)	/* no PHY of the MAC's: leave its words zero */
+> +		goto no_phy;
+> +
+>  	if (hw->phy_type == e1000_phy_igp) {
+>  		e1000_write_phy_reg(hw, IGP01E1000_PHY_PAGE_SELECT,
+>  				    IGP01E1000_PHY_AGC_A);
+> @@ -403,6 +420,7 @@ static void e1000_get_regs(struct net_device *netdev, struct ethtool_regs *regs,
+>  	e1000_read_phy_reg(hw, PHY_1000T_STATUS, &phy_data);
+>  	regs_buff[24] = (u32)phy_data;  /* phy local receiver status */
+>  	regs_buff[25] = regs_buff[24];  /* phy remote receiver status */
+> +no_phy:
+>  	if (hw->mac_type >= e1000_82540 &&
+>  	    hw->media_type == e1000_media_type_copper) {
+>  		regs_buff[26] = er32(MANC);
+> @@ -1452,6 +1470,14 @@ static int e1000_run_loopback_test(struct e1000_adapter *adapter)
+>  
+>  static int e1000_loopback_test(struct e1000_adapter *adapter, u64 *data)
+>  {
+> +	/* Under phylink the MAC has no PHY of its own to loop back
+> +	 * through, so the test is skipped and reports a pass.
+> +	 */
+> +	if (adapter->phylink) {
+> +		*data = 0;
+> +		return 0;
+> +	}
+> +
+>  	*data = e1000_setup_desc_rings(adapter);
+>  	if (*data)
+>  		goto out;
+> @@ -1470,6 +1496,13 @@ static int e1000_loopback_test(struct e1000_adapter *adapter, u64 *data)
+>  static int e1000_link_test(struct e1000_adapter *adapter, u64 *data)
+>  {
+>  	struct e1000_hw *hw = &adapter->hw;
+> +
+> +	/* Under phylink the MAC's link is forced; ask phylink */
+> +	if (adapter->phylink) {
+> +		*data = !adapter->phylink_up;
+> +		return *data;
+> +	}
+> +
+>  	*data = 0;
+>  	if (hw->media_type == e1000_media_type_internal_serdes) {
+>  		int i = 0;
+> @@ -1802,6 +1835,9 @@ static int e1000_nway_reset(struct net_device *netdev)
+>  {
+>  	struct e1000_adapter *adapter = netdev_priv(netdev);
+>  
+> +	if (adapter->phylink)
+> +		return phylink_ethtool_nway_reset(adapter->phylink);
+> +
+>  	if (netif_running(netdev))
+>  		e1000_reinit_locked(adapter);
+>  	return 0;
+> diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.c b/drivers/net/ethernet/intel/e1000/e1000_hw.c
+> index 0e5de52b1067..58e2d23009a7 100644
+> --- a/drivers/net/ethernet/intel/e1000/e1000_hw.c
+> +++ b/drivers/net/ethernet/intel/e1000/e1000_hw.c
+> @@ -747,8 +747,12 @@ s32 e1000_setup_link(struct e1000_hw *hw)
+>  	}
+>  
+>  	/* Call the necessary subroutine to configure the link. */
+> -	ret_val = (hw->media_type == e1000_media_type_copper) ?
+> -	    e1000_setup_copper_link(hw) : e1000_setup_fiber_serdes_link(hw);
+> +	if (hw->phylink)
+> +		ret_val = e1000_setup_forced_link(hw);
+> +	else if (hw->media_type == e1000_media_type_copper)
+> +		ret_val = e1000_setup_copper_link(hw);
+> +	else
+> +		ret_val = e1000_setup_fiber_serdes_link(hw);
+>  
+>  	/* Initialize the flow control address, type, and PAUSE timer
+>  	 * registers to their default values.  This is done even if flow
+> @@ -763,6 +767,17 @@ s32 e1000_setup_link(struct e1000_hw *hw)
+>  
+>  	ew32(FCTTV, hw->fc_pause_time);
+>  
+> +	e1000_set_fc_watermarks(hw);
+> +
+> +	return ret_val;
+> +}
+> +
+> +/**
+> + * e1000_set_fc_watermarks - set the flow control receive thresholds
+> + * @hw: Struct containing variables accessed by shared code
+> + */
+> +void e1000_set_fc_watermarks(struct e1000_hw *hw)
+> +{
+>  	/* Set the flow control receive threshold registers.  Normally,
+>  	 * these registers will be set to a default threshold that may be
+>  	 * adjusted later by the driver's runtime code.  However, if the
+> @@ -785,7 +800,6 @@ s32 e1000_setup_link(struct e1000_hw *hw)
+>  			ew32(FCRTH, hw->fc_high_water);
+>  		}
+>  	}
+> -	return ret_val;
+>  }
+>  
+>  /**
+> @@ -1407,6 +1421,50 @@ static s32 e1000_copper_link_postconfig(struct e1000_hw *hw)
+>  	return E1000_SUCCESS;
+>  }
+>  
+> +/**
+> + * e1000_setup_forced_link - force the MAC to the link phylink resolved
+> + * @hw: Struct containing variables accessed by shared code
+> + *
+> + * phylink owns the link, so set speed, duplex and link up in the MAC from
+> + * what it last reported rather than from autonegotiation.
+> + *
+> + * Return: E1000_SUCCESS, or the error from setting flow control.
+> + */
+> +s32 e1000_setup_forced_link(struct e1000_hw *hw)
+> +{
+> +	u32 ctrl, ctrl_aux;
+> +
+> +	ctrl_aux = er32(CTL_AUX);
+> +	ctrl_aux &= ~E1000_CTL_AUX_RMII;
+> +	ew32(CTL_AUX, ctrl_aux);
+> +
+> +	ctrl = er32(CTRL);
+> +	ctrl &= ~(E1000_CTRL_ASDE | E1000_CTRL_SPD_SEL | E1000_CTRL_FD);
+> +	ctrl |= E1000_CTRL_SLU | E1000_CTRL_FRCSPD | E1000_CTRL_FRCDPX;
+> +
+> +	switch (hw->forced_speed) {
+> +	case SPEED_1000:
+> +		ctrl |= E1000_CTRL_SPD_1000;
+> +		break;
+> +	case SPEED_100:
+> +		ctrl |= E1000_CTRL_SPD_100;
+> +		break;
+> +	default:
+> +		ctrl |= E1000_CTRL_SPD_10;
+> +		break;
+> +	}
+> +
+> +	if (hw->forced_full_duplex)
+> +		ctrl |= E1000_CTRL_FD;
+> +
+> +	ew32(CTRL, ctrl);
+> +	E1000_WRITE_FLUSH();
+> +
+> +	e1000_config_collision_dist(hw);
+> +
+> +	return e1000_force_mac_fc(hw);
+> +}
+> +
+>  /**
+>   * e1000_setup_copper_link - phy/speed/duplex setting
+>   * @hw: Struct containing variables accessed by shared code
+> @@ -2375,6 +2433,12 @@ s32 e1000_check_for_link(struct e1000_hw *hw)
+>  	s32 ret_val;
+>  	u16 phy_data;
+>  
+> +	/* phylink tracks the link, with no PHY access from here */
+> +	if (hw->phylink) {
+> +		hw->get_link_status = false;
+> +		return E1000_SUCCESS;
+> +	}
+> +
+>  	er32(CTRL);
+>  	status = er32(STATUS);
+>  
+> @@ -2787,6 +2851,9 @@ s32 e1000_read_phy_reg(struct e1000_hw *hw, u32 reg_addr, u16 *phy_data)
+>  	u32 ret_val;
+>  	unsigned long flags;
+>  
+> +	if (hw->phylink)
+> +		return -E1000_ERR_PHY;
+> +
+>  	spin_lock_irqsave(&e1000_phy_lock, flags);
+>  
+>  	if ((hw->phy_type == e1000_phy_igp) &&
+> @@ -2924,6 +2991,9 @@ s32 e1000_write_phy_reg(struct e1000_hw *hw, u32 reg_addr, u16 phy_data)
+>  	u32 ret_val;
+>  	unsigned long flags;
+>  
+> +	if (hw->phylink)
+> +		return -E1000_ERR_PHY;
+> +
+>  	spin_lock_irqsave(&e1000_phy_lock, flags);
+>  
+>  	if ((hw->phy_type == e1000_phy_igp) &&
+> @@ -3041,6 +3111,9 @@ s32 e1000_phy_hw_reset(struct e1000_hw *hw)
+>  	u32 ctrl, ctrl_ext;
+>  	u32 led_ctrl;
+>  
+> +	if (hw->phylink)
+> +		return E1000_SUCCESS;
+> +
+>  	e_dbg("Resetting Phy...\n");
+>  
+>  	if (hw->mac_type > e1000_82543) {
+> diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.h b/drivers/net/ethernet/intel/e1000/e1000_hw.h
+> index 95cdd17134e5..c28f811fadb0 100644
+> --- a/drivers/net/ethernet/intel/e1000/e1000_hw.h
+> +++ b/drivers/net/ethernet/intel/e1000/e1000_hw.h
+> @@ -271,6 +271,8 @@ void e1000_set_media_type(struct e1000_hw *hw);
+>  
+>  /* Link Configuration */
+>  s32 e1000_setup_link(struct e1000_hw *hw);
+> +s32 e1000_setup_forced_link(struct e1000_hw *hw);
+> +void e1000_set_fc_watermarks(struct e1000_hw *hw);
+>  s32 e1000_phy_setup_autoneg(struct e1000_hw *hw);
+>  void e1000_config_collision_dist(struct e1000_hw *hw);
+>  s32 e1000_check_for_link(struct e1000_hw *hw);
+> @@ -1388,6 +1390,9 @@ struct e1000_hw {
+>  	e1000_dsp_config dsp_config_state;
+>  	bool get_link_status;
+>  	bool serdes_has_link;
+> +	bool phylink;			/* link managed by phylink */
 
-The PLL tables are arrays of struct pll_params_table entries, which only
-carry a multiplier now that the pre-divider is gone. Replace them with
-0-terminated arrays of unsigned int.
+Not extremely familiar with that driver, but can't we just
+check if the struct phylink *phylink pointer is set in the
+e1000_adapter struct instead of maintaining a bool here ?
 
-Signed-off-by: Jian Hu <jian.hu@amlogic.com>
----
- drivers/clk/meson/axg.c     |  10 +-
- drivers/clk/meson/clk-pll.c | 241 +++++++++++++++++++++++++-------------------
- drivers/clk/meson/clk-pll.h |  14 +--
- drivers/clk/meson/g12a.c    |   7 +-
- drivers/clk/meson/meson8b.c |  58 ++---------
- 5 files changed, 150 insertions(+), 180 deletions(-)
+> +	bool forced_full_duplex;
+> +	u16 forced_speed;
+>  	bool tbi_compatibility_en;
+>  	bool tbi_compatibility_on;
+>  	bool laa_is_present;
+> diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/ethernet/intel/e1000/e1000_main.c
+> index a52fff0259a1..2343252b89fa 100644
+> --- a/drivers/net/ethernet/intel/e1000/e1000_main.c
+> +++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
+> @@ -7,6 +7,8 @@
+>  #include <linux/prefetch.h>
+>  #include <linux/bitops.h>
+>  #include <linux/if_vlan.h>
+> +#include <linux/of_mdio.h>
+> +#include <linux/of_net.h>
+>  
+>  char e1000_driver_name[] = "e1000";
+>  static char e1000_driver_string[] = "Intel(R) PRO/1000 Network Driver";
+> @@ -364,7 +366,12 @@ static void e1000_configure(struct e1000_adapter *adapter)
+>  	e1000_restore_vlan(adapter);
+>  	e1000_init_manageability(adapter);
+>  
+> +	/* phylink's link-up rewrites TCTL too */
+> +	if (adapter->hw.phylink)
+> +		mutex_lock(&adapter->phylink_lock);
+>  	e1000_configure_tx(adapter);
+> +	if (adapter->hw.phylink)
+> +		mutex_unlock(&adapter->phylink_lock);
+>  	e1000_setup_rctl(adapter);
+>  	e1000_configure_rx(adapter);
+>  	/* call E1000_DESC_UNUSED which always leaves
+> @@ -393,6 +400,14 @@ int e1000_up(struct e1000_adapter *adapter)
+>  
+>  	netif_wake_queue(adapter->netdev);
+>  
+> +	/* phylink does not report a link it still has after a reset */
+> +	if (hw->phylink) {
+> +		mutex_lock(&adapter->phylink_lock);
+> +		if (adapter->phylink_up)
+> +			ew32(TCTL, er32(TCTL) | E1000_TCTL_EN);
+> +		mutex_unlock(&adapter->phylink_lock);
+> +	}
+> +
+>  	/* fire a link change interrupt to start the watchdog */
+>  	ew32(ICS, E1000_ICS_LSC);
+>  	return 0;
+> @@ -505,8 +520,10 @@ void e1000_down(struct e1000_adapter *adapter)
+>  	 * bit to decide whether it should enable transmits again). Such
+>  	 * a race condition would result into transmission being disabled
+>  	 * in the hardware until the next IFF_DOWN+IFF_UP cycle.
+> +	 * With phylink, the carrier is phylink's.
+>  	 */
+> -	netif_carrier_off(netdev);
+> +	if (!hw->phylink)
+> +		netif_carrier_off(netdev);
+>  
+>  	netif_queue_set_napi(netdev, 0, NETDEV_QUEUE_TYPE_RX, NULL);
+>  	netif_queue_set_napi(netdev, 0, NETDEV_QUEUE_TYPE_TX, NULL);
+> @@ -520,8 +537,11 @@ void e1000_down(struct e1000_adapter *adapter)
+>  	 */
+>  	e1000_down_and_stop(adapter);
+>  
+> -	adapter->link_speed = 0;
+> -	adapter->link_duplex = 0;
+> +	/* phylink reports no new link after the reset: keep this one */
+> +	if (!hw->phylink) {
+> +		adapter->link_speed = 0;
+> +		adapter->link_duplex = 0;
+> +	}
+>  
+>  	e1000_reset(adapter);
+>  	e1000_clean_all_tx_rings(adapter);
+> @@ -542,7 +562,7 @@ void e1000_reinit_locked(struct e1000_adapter *adapter)
+>  	clear_bit(__E1000_RESETTING, &adapter->flags);
+>  }
+>  
+> -void e1000_reset(struct e1000_adapter *adapter)
+> +static void __e1000_reset(struct e1000_adapter *adapter)
+>  {
+>  	struct e1000_hw *hw = &adapter->hw;
+>  	u32 pba = 0, tx_space, min_tx_space, min_rx_space;
+> @@ -697,6 +717,18 @@ void e1000_reset(struct e1000_adapter *adapter)
+>  	e1000_release_manageability(adapter);
+>  }
+>  
+> +void e1000_reset(struct e1000_adapter *adapter)
+> +{
+> +	if (!adapter->hw.phylink) {
+> +		__e1000_reset(adapter);
+> +		return;
+> +	}
+> +
+> +	mutex_lock(&adapter->phylink_lock);
+> +	__e1000_reset(adapter);
+> +	mutex_unlock(&adapter->phylink_lock);
+> +}
+> +
+>  /* Dump the eeprom for users having checksum issues */
+>  static void e1000_dump_eeprom(struct e1000_adapter *adapter)
+>  {
+> @@ -901,6 +933,131 @@ static int e1000_init_hw_struct(struct e1000_adapter *adapter,
+>  	return 0;
+>  }
+>  
+> +static struct e1000_adapter *e1000_from_phylink(struct phylink_config *config)
+> +{
+> +	return netdev_priv(to_net_dev(config->dev));
+> +}
+> +
+> +static void e1000_mac_config(struct phylink_config *config, unsigned int mode,
+> +			     const struct phylink_link_state *state)
+> +{
+> +}
+> +
+> +static void e1000_mac_link_down(struct phylink_config *config,
+> +				unsigned int mode, phy_interface_t interface)
+> +{
+> +	struct e1000_adapter *adapter = e1000_from_phylink(config);
+> +	struct e1000_hw *hw = &adapter->hw;
+> +
+> +	mutex_lock(&adapter->phylink_lock);
+> +	adapter->phylink_up = false;
+> +	adapter->link_speed = 0;
+> +	adapter->link_duplex = 0;
+> +	ew32(TCTL, er32(TCTL) & ~E1000_TCTL_EN);
+> +	mutex_unlock(&adapter->phylink_lock);
+> +}
+> +
+> +static void e1000_mac_link_up(struct phylink_config *config,
+> +			      struct phy_device *phy, unsigned int mode,
+> +			      phy_interface_t interface, int speed, int duplex,
+> +			      bool tx_pause, bool rx_pause)
+> +{
+> +	struct e1000_adapter *adapter = e1000_from_phylink(config);
+> +	struct e1000_hw *hw = &adapter->hw;
+> +
+> +	mutex_lock(&adapter->phylink_lock);
+> +	hw->forced_speed = speed;
+> +	hw->forced_full_duplex = duplex == DUPLEX_FULL;
+> +	if (tx_pause && rx_pause)
+> +		hw->fc = E1000_FC_FULL;
+> +	else if (tx_pause)
+> +		hw->fc = E1000_FC_TX_PAUSE;
+> +	else if (rx_pause)
+> +		hw->fc = E1000_FC_RX_PAUSE;
+> +	else
+> +		hw->fc = E1000_FC_NONE;
+> +	hw->original_fc = hw->fc;
+> +
+> +	e1000_setup_forced_link(hw);
+> +	e1000_set_fc_watermarks(hw);
+> +
+> +	adapter->link_speed = speed;
+> +	adapter->link_duplex = duplex == DUPLEX_FULL ? FULL_DUPLEX :
+> +						       HALF_DUPLEX;
+> +	adapter->tx_timeout_factor = speed == SPEED_10 ? 16 : 1;
+> +	adapter->phylink_up = true;
+> +
+> +	if (!test_bit(__E1000_DOWN, &adapter->flags))
+> +		ew32(TCTL, er32(TCTL) | E1000_TCTL_EN);
+> +	mutex_unlock(&adapter->phylink_lock);
+> +}
+> +
+> +static const struct phylink_mac_ops e1000_phylink_mac_ops = {
+> +	.mac_config = e1000_mac_config,
+> +	.mac_link_down = e1000_mac_link_down,
+> +	.mac_link_up = e1000_mac_link_up,
+> +};
+> +
+> +/**
+> + * e1000_phylink_init - hand the link of a CE4100 to phylink
+> + * @adapter: board private structure
+> + *
+> + * If the device's OF node has a fixed-link, let phylink manage the link
+> + * and force the MAC to whatever it resolves. Without one, the MAC
+> + * manages its PHY itself as before.
+> + *
+> + * Return: 0 if phylink is not used or is set up, else an error.
+> + */
+> +static int e1000_phylink_init(struct e1000_adapter *adapter)
+> +{
+> +	struct device_node *np = adapter->pdev->dev.of_node;
+> +	struct phylink_config *config = &adapter->phylink_config;
+> +	struct e1000_hw *hw = &adapter->hw;
+> +	phy_interface_t interface;
+> +	struct phylink *phylink;
+> +
+> +	if (!np || !of_phy_is_fixed_link(np))
+> +		return 0;
+> +
+> +	if (of_get_phy_mode(np, &interface) ||
+> +	    !phy_interface_mode_is_rgmii(interface)) {
+> +		e_dev_err("phylink needs an rgmii phy-mode\n");
 
-diff --git a/drivers/clk/meson/axg.c b/drivers/clk/meson/axg.c
-index 8c5a2640324c..55c0f4ffb075 100644
---- a/drivers/clk/meson/axg.c
-+++ b/drivers/clk/meson/axg.c
-@@ -838,13 +838,7 @@ static struct clk_regmap axg_pcie_prediv = {
- 	},
- };
- 
--static const struct pll_params_table axg_pcie_pll_params_table[] = {
--	{
--		.m = 200,
--		.n = 3,
--	},
--	{ /* sentinel */ },
--};
-+static const unsigned int axg_pcie_pll_mult_table[] = { 200, 0 };
- 
- static const struct reg_sequence axg_pcie_pll_init_regs[] = {
- 	{ .reg = HHI_PCIE_PLL_CNTL1,	.def = 0x0084a2aa },
-@@ -883,7 +877,7 @@ static struct clk_regmap axg_pcie_pll_dco = {
- 			.shift   = 29,
- 			.width   = 1,
- 		},
--		.table = axg_pcie_pll_params_table,
-+		.table = axg_pcie_pll_mult_table,
- 		.init_regs = axg_pcie_pll_init_regs,
- 		.init_count = ARRAY_SIZE(axg_pcie_pll_init_regs),
- 	},
-diff --git a/drivers/clk/meson/clk-pll.c b/drivers/clk/meson/clk-pll.c
-index 29b5222983df..cbe1da6fe636 100644
---- a/drivers/clk/meson/clk-pll.c
-+++ b/drivers/clk/meson/clk-pll.c
-@@ -14,7 +14,7 @@
-  *        +--------------------------------+
-  *        |                                |
-  *        |             +--+               |
-- *  in >>-----[ /N ]--->|  |      +-----+  |
-+ *  in >>-------------->|  |      +-----+  |
-  *        |             |  |------| DCO |---->> out
-  *        |  +--------->|  |      +--v--+  |
-  *        |  |          +--+         |     |
-@@ -23,7 +23,7 @@
-  *        |                                |
-  *        +--------------------------------+
-  *
-- * out = in * (m + frac / frac_max) / n
-+ * out = in * (m + frac / frac_max)
-  */
- 
- #include <linux/clk-provider.h>
-@@ -31,6 +31,7 @@
- #include <linux/err.h>
- #include <linux/io.h>
- #include <linux/math64.h>
-+#include <linux/minmax.h>
- #include <linux/module.h>
- 
- #include "clk-regmap.h"
-@@ -52,8 +53,7 @@ static int __pll_round_closest_mult(struct meson_clk_pll_data *pll)
- }
- 
- static unsigned long __pll_params_to_rate(unsigned long parent_rate,
--					  unsigned int m, unsigned int n,
--					  unsigned int frac,
-+					  unsigned int m, unsigned int frac,
- 					  struct meson_clk_pll_data *pll)
- {
- 	u64 rate = (u64)parent_rate * m;
-@@ -66,7 +66,7 @@ static unsigned long __pll_params_to_rate(unsigned long parent_rate,
- 		rate += DIV_ROUND_UP_ULL(frac_rate, frac_max);
- 	}
- 
--	return DIV_ROUND_UP_ULL(rate, n);
-+	return rate;
- }
- 
- static unsigned long meson_clk_pll_recalc_rate(struct clk_hw *hw,
-@@ -74,19 +74,7 @@ static unsigned long meson_clk_pll_recalc_rate(struct clk_hw *hw,
- {
- 	struct clk_regmap *clk = to_clk_regmap(hw);
- 	struct meson_clk_pll_data *pll = meson_clk_pll_data(clk);
--	unsigned int m, n, frac;
--
--	n = MESON_PARM_APPLICABLE(&pll->n) ?
--		meson_parm_read(clk->map, &pll->n) :
--		1;
--
--	/*
--	 * On some HW, N is set to zero on init. This value is invalid as
--	 * it would result in a division by zero. The rate can't be
--	 * calculated in this case
--	 */
--	if (n == 0)
--		return 0;
-+	unsigned int m, frac;
- 
- 	m = meson_parm_read(clk->map, &pll->m);
- 
-@@ -94,21 +82,20 @@ static unsigned long meson_clk_pll_recalc_rate(struct clk_hw *hw,
- 		meson_parm_read(clk->map, &pll->frac) :
- 		0;
- 
--	return __pll_params_to_rate(parent_rate, m, n, frac, pll);
-+	return __pll_params_to_rate(parent_rate, m, frac, pll);
- }
- 
- static unsigned int __pll_params_with_frac(unsigned long rate,
- 					   unsigned long parent_rate,
- 					   unsigned int m,
--					   unsigned int n,
- 					   struct meson_clk_pll_data *pll)
- {
- 	unsigned int frac_max = pll->frac_max ? pll->frac_max :
- 						(1 << pll->frac.width);
--	u64 val = (u64)rate * n;
-+	u64 val = (u64)rate;
- 
- 	/* Bail out if we are already over the requested rate */
--	if (rate < parent_rate * m / n)
-+	if (rate < parent_rate * m)
- 		return 0;
- 
- 	if (pll->flags & CLK_MESON_PLL_ROUND_CLOSEST)
-@@ -139,58 +126,77 @@ static bool meson_clk_pll_is_better(unsigned long rate,
- 	return false;
- }
- 
--static int meson_clk_get_pll_table_index(unsigned int index,
--					 unsigned int *m,
--					 unsigned int *n,
--					 struct meson_clk_pll_data *pll)
-+static unsigned int meson_clk_pll_min_mult(struct meson_clk_pll_data *pll)
- {
--	if (!pll->table[index].n)
--		return -EINVAL;
-+	unsigned int i, min_mult = UINT_MAX;
- 
--	*m = pll->table[index].m;
--	*n = pll->table[index].n;
-+	if (pll->range)
-+		return pll->range->min;
- 
--	return 0;
-+	for (i = 0; pll->table && pll->table[i]; i++)
-+		min_mult = min(min_mult, pll->table[i]);
-+
-+	return min_mult == UINT_MAX ? 0 : min_mult;
- }
- 
--static unsigned int meson_clk_get_pll_range_m(unsigned long rate,
--					      unsigned long parent_rate,
--					      unsigned int n,
--					      struct meson_clk_pll_data *pll)
-+static unsigned int meson_clk_pll_max_mult(struct meson_clk_pll_data *pll)
- {
--	u64 val = (u64)rate * n;
-+	unsigned int i, max_mult = 0;
-+
-+	if (pll->range)
-+		return pll->range->max;
-+
-+	for (i = 0; pll->table && pll->table[i]; i++)
-+		max_mult = max(max_mult, pll->table[i]);
-+
-+	return max_mult;
-+}
- 
-+static unsigned int meson_clk_pll_rate_to_mult(unsigned long rate,
-+					       unsigned long parent_rate,
-+					       struct meson_clk_pll_data *pll)
-+{
- 	if (__pll_round_closest_mult(pll))
--		return DIV_ROUND_CLOSEST_ULL(val, parent_rate);
-+		return DIV_ROUND_CLOSEST_ULL(rate, parent_rate);
- 
--	return div_u64(val,  parent_rate);
-+	return div_u64(rate, parent_rate);
- }
- 
--static int meson_clk_get_pll_range_index(unsigned long rate,
--					 unsigned long parent_rate,
--					 unsigned int index,
-+/* m_hint must be non-zero */
-+static int meson_clk_get_pll_parent_rate(struct clk_rate_request *req,
-+					 unsigned int m_hint,
-+					 unsigned long *parent_rate,
- 					 unsigned int *m,
--					 unsigned int *n,
- 					 struct meson_clk_pll_data *pll)
- {
--	*n = index + 1;
-+	unsigned long pr;
- 
--	/* Check the predivider range */
--	if (*n >= (MESON_PARM_APPLICABLE(&pll->n) ? 1 << pll->n.width : 2))
-+	pr = clk_hw_round_rate(req->best_parent_hw,
-+			       DIV_ROUND_UP_ULL(req->rate, m_hint));
-+	if (!pr)
- 		return -EINVAL;
- 
--	if (*n == 1) {
--		/* Get the boundaries out the way */
--		if (rate <= pll->range->min * parent_rate) {
--			*m = pll->range->min;
--			return -ENODATA;
--		} else if (rate >= pll->range->max * parent_rate) {
--			*m = pll->range->max;
--			return -ENODATA;
--		}
-+	*parent_rate = pr;
-+	*m = meson_clk_pll_rate_to_mult(req->rate, pr, pll);
-+
-+	return 0;
-+}
-+
-+static int meson_clk_get_pll_range(unsigned long rate,
-+				   unsigned long parent_rate,
-+				   unsigned int *m,
-+				   struct meson_clk_pll_data *pll)
-+{
-+	/* Get the boundaries out the way */
-+	if (rate <= pll->range->min * parent_rate) {
-+		*m = pll->range->min;
-+		return -ENODATA;
-+	} else if (rate >= pll->range->max * parent_rate) {
-+		*m = pll->range->max;
-+		return -ENODATA;
- 	}
- 
--	*m = meson_clk_get_pll_range_m(rate, parent_rate, *n, pll);
-+	*m = meson_clk_pll_rate_to_mult(rate, parent_rate, pll);
- 
- 	/* the pre-divider gives a multiplier too big - stop */
- 	if (*m >= (1 << pll->m.width))
-@@ -199,50 +205,42 @@ static int meson_clk_get_pll_range_index(unsigned long rate,
- 	return 0;
- }
- 
--static int meson_clk_get_pll_get_index(unsigned long rate,
--				       unsigned long parent_rate,
--				       unsigned int index,
--				       unsigned int *m,
--				       unsigned int *n,
--				       struct meson_clk_pll_data *pll)
--{
--	if (pll->range)
--		return meson_clk_get_pll_range_index(rate, parent_rate,
--						     index, m, n, pll);
--	else if (pll->table)
--		return meson_clk_get_pll_table_index(index, m, n, pll);
--
--	return -EINVAL;
--}
--
--static int meson_clk_get_pll_settings(unsigned long rate,
--				      unsigned long parent_rate,
--				      unsigned int *best_m,
--				      unsigned int *best_n,
--				      struct meson_clk_pll_data *pll)
-+static int meson_clk_get_pll_table(unsigned long rate,
-+				   unsigned long parent_rate,
-+				   unsigned int *m,
-+				   struct meson_clk_pll_data *pll)
- {
--	unsigned long best = 0, now = 0;
--	unsigned int i, m, n;
--	int ret;
-+	unsigned long now, best = 0;
-+	unsigned int i;
-+	int ret = -EINVAL;
- 
--	for (i = 0, ret = 0; !ret; i++) {
--		ret = meson_clk_get_pll_get_index(rate, parent_rate,
--						  i, &m, &n, pll);
--		if (ret == -EINVAL)
--			break;
-+	for (i = 0; pll->table[i]; i++) {
-+		now = (unsigned long)pll->table[i] * parent_rate;
- 
--		now = __pll_params_to_rate(parent_rate, m, n, 0, pll);
- 		if (meson_clk_pll_is_better(rate, best, now, pll)) {
- 			best = now;
--			*best_m = m;
--			*best_n = n;
--
--			if (now == rate)
--				break;
-+			*m = pll->table[i];
-+			ret = 0;
- 		}
-+
-+		if (now == rate)
-+			break;
- 	}
- 
--	return best ? 0 : -EINVAL;
-+	return ret;
-+}
-+
-+static int meson_clk_get_pll_mult(unsigned long rate,
-+				  unsigned long parent_rate,
-+				  unsigned int *m,
-+				  struct meson_clk_pll_data *pll)
-+{
-+	if (pll->range)
-+		return meson_clk_get_pll_range(rate, parent_rate, m, pll);
-+	else if (pll->table)
-+		return meson_clk_get_pll_table(rate, parent_rate, m, pll);
-+
-+	return -EINVAL;
- }
- 
- static int meson_clk_pll_determine_rate(struct clk_hw *hw,
-@@ -250,16 +248,53 @@ static int meson_clk_pll_determine_rate(struct clk_hw *hw,
- {
- 	struct clk_regmap *clk = to_clk_regmap(hw);
- 	struct meson_clk_pll_data *pll = meson_clk_pll_data(clk);
--	unsigned int m, n, frac;
--	unsigned long round;
-+	unsigned int m, m_min, m_max, frac;
-+	unsigned long parent_rate, round;
- 	int ret;
- 
--	ret = meson_clk_get_pll_settings(req->rate, req->best_parent_rate,
--					 &m, &n, pll);
-+	if (!req->best_parent_hw)
-+		return -EINVAL;
-+
-+	m_min = meson_clk_pll_min_mult(pll);
-+	m_max = meson_clk_pll_max_mult(pll);
-+	if (!m_min || !m_max)
-+		return -EINVAL;
-+
-+	/*
-+	 * The pre-divider is a regular clock now, so the parent rate must be
-+	 * negotiated. Aim for the middle of the multiplier range first, so a
-+	 * divider parent, which can only round down, still leaves the
-+	 * multiplier within [m_min, m_max].
-+	 */
-+	ret = meson_clk_get_pll_parent_rate(req,
-+					    DIV_ROUND_UP(m_min + m_max, 2),
-+					    &parent_rate, &m, pll);
- 	if (ret)
- 		return ret;
- 
--	round = __pll_params_to_rate(req->best_parent_rate, m, n, 0, pll);
-+	/* Parent rounded too far: retry from the other end of the range */
-+	if (m > m_max)
-+		ret = meson_clk_get_pll_parent_rate(req, m_min, &parent_rate,
-+						    &m, pll);
-+	else if (!m || m < m_min)
-+		ret = meson_clk_get_pll_parent_rate(req, m_max, &parent_rate,
-+						    &m, pll);
-+	if (ret)
-+		return ret;
-+
-+	if (!m || m < m_min || m > m_max)
-+		return -EINVAL;
-+
-+	/*
-+	 * -ENODATA only means the multiplier was clamped to one of the range
-+	 * boundaries, which is a usable setting.
-+	 */
-+	ret = meson_clk_get_pll_mult(req->rate, parent_rate, &m, pll);
-+	if (ret && ret != -ENODATA)
-+		return ret;
-+
-+	req->best_parent_rate = parent_rate;
-+	round = __pll_params_to_rate(parent_rate, m, 0, pll);
- 
- 	if (!MESON_PARM_APPLICABLE(&pll->frac) || req->rate == round) {
- 		req->rate = round;
-@@ -270,8 +305,8 @@ static int meson_clk_pll_determine_rate(struct clk_hw *hw,
- 	 * The rate provided by the setting is not an exact match, let's
- 	 * try to improve the result using the fractional parameter
- 	 */
--	frac = __pll_params_with_frac(req->rate, req->best_parent_rate, m, n, pll);
--	req->rate = __pll_params_to_rate(req->best_parent_rate, m, n, frac, pll);
-+	frac = __pll_params_with_frac(req->rate, parent_rate, m, pll);
-+	req->rate = __pll_params_to_rate(parent_rate, m, frac, pll);
- 
- 	return 0;
- }
-@@ -440,7 +475,7 @@ static int meson_clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
- {
- 	struct clk_regmap *clk = to_clk_regmap(hw);
- 	struct meson_clk_pll_data *pll = meson_clk_pll_data(clk);
--	unsigned int enabled, m, n, frac = 0;
-+	unsigned int enabled, m, frac = 0;
- 	unsigned long old_rate;
- 	int ret;
- 
-@@ -449,20 +484,18 @@ static int meson_clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
- 
- 	old_rate = clk_hw_get_rate(hw);
- 
--	ret = meson_clk_get_pll_settings(rate, parent_rate, &m, &n, pll);
--	if (ret)
-+	ret = meson_clk_get_pll_mult(rate, parent_rate, &m, pll);
-+	if (ret && ret != -ENODATA)
- 		return ret;
- 
- 	enabled = meson_parm_read(clk->map, &pll->en);
- 	if (enabled)
- 		meson_clk_pll_disable(hw);
- 
--	if (MESON_PARM_APPLICABLE(&pll->n))
--		meson_parm_write(clk->map, &pll->n, n);
- 	meson_parm_write(clk->map, &pll->m, m);
- 
- 	if (MESON_PARM_APPLICABLE(&pll->frac)) {
--		frac = __pll_params_with_frac(rate, parent_rate, m, n, pll);
-+		frac = __pll_params_with_frac(rate, parent_rate, m, pll);
- 		meson_parm_write(clk->map, &pll->frac, frac);
- 	}
- 
-diff --git a/drivers/clk/meson/clk-pll.h b/drivers/clk/meson/clk-pll.h
-index 8384b75ae38d..1100bd795056 100644
---- a/drivers/clk/meson/clk-pll.h
-+++ b/drivers/clk/meson/clk-pll.h
-@@ -11,22 +11,11 @@
- #include <linux/regmap.h>
- #include "parm.h"
- 
--struct pll_params_table {
--	unsigned int	m;
--	unsigned int	n;
--};
--
- struct pll_mult_range {
- 	unsigned int	min;
- 	unsigned int	max;
- };
- 
--#define PLL_PARAMS(_m, _n)						\
--	{								\
--		.m		= (_m),					\
--		.n		= (_n),					\
--	}
--
- #define CLK_MESON_PLL_ROUND_CLOSEST	BIT(0)
- #define CLK_MESON_PLL_NOINIT_ENABLED	BIT(1)
- #define CLK_MESON_PLL_RST_ACTIVE_LOW	BIT(2)
-@@ -34,7 +23,6 @@ struct pll_mult_range {
- struct meson_clk_pll_data {
- 	struct parm en;
- 	struct parm m;
--	struct parm n;
- 	struct parm frac;
- 	struct parm l;
- 	struct parm rst;
-@@ -42,7 +30,7 @@ struct meson_clk_pll_data {
- 	struct parm l_detect;
- 	const struct reg_sequence *init_regs;
- 	unsigned int init_count;
--	const struct pll_params_table *table;
-+	const unsigned int *table;
- 	const struct pll_mult_range *range;
- 	unsigned int frac_max;
- 	u8 flags;
-diff --git a/drivers/clk/meson/g12a.c b/drivers/clk/meson/g12a.c
-index 09eb842e0b1a..c121c6f52ae1 100644
---- a/drivers/clk/meson/g12a.c
-+++ b/drivers/clk/meson/g12a.c
-@@ -751,10 +751,7 @@ static const struct reg_sequence g12a_pcie_pll_init_regs[] = {
- };
- 
- /* Keep a single entry table for recalc/round_rate() ops */
--static const struct pll_params_table g12a_pcie_pll_table[] = {
--	PLL_PARAMS(150, 1),
--	{0, 0},
--};
-+static const unsigned int g12a_pcie_pll_mult_table[] = { 150, 0 };
- 
- static struct clk_regmap g12a_pcie_pll_dco = {
- 	.data = &(struct meson_clk_pll_data){
-@@ -783,7 +780,7 @@ static struct clk_regmap g12a_pcie_pll_dco = {
- 			.shift   = 29,
- 			.width   = 1,
- 		},
--		.table = g12a_pcie_pll_table,
-+		.table = g12a_pcie_pll_mult_table,
- 		.init_regs = g12a_pcie_pll_init_regs,
- 		.init_count = ARRAY_SIZE(g12a_pcie_pll_init_regs),
- 	},
-diff --git a/drivers/clk/meson/meson8b.c b/drivers/clk/meson/meson8b.c
-index ae2bab501597..9a165c8cd5b3 100644
---- a/drivers/clk/meson/meson8b.c
-+++ b/drivers/clk/meson/meson8b.c
-@@ -95,29 +95,8 @@ struct meson8b_clk_reset {
- 	struct regmap *regmap;
- };
- 
--static const struct pll_params_table sys_pll_params_table[] = {
--	PLL_PARAMS(50, 1),
--	PLL_PARAMS(51, 1),
--	PLL_PARAMS(52, 1),
--	PLL_PARAMS(53, 1),
--	PLL_PARAMS(54, 1),
--	PLL_PARAMS(55, 1),
--	PLL_PARAMS(56, 1),
--	PLL_PARAMS(57, 1),
--	PLL_PARAMS(58, 1),
--	PLL_PARAMS(59, 1),
--	PLL_PARAMS(60, 1),
--	PLL_PARAMS(61, 1),
--	PLL_PARAMS(62, 1),
--	PLL_PARAMS(63, 1),
--	PLL_PARAMS(64, 1),
--	PLL_PARAMS(65, 1),
--	PLL_PARAMS(66, 1),
--	PLL_PARAMS(67, 1),
--	PLL_PARAMS(68, 1),
--	PLL_PARAMS(84, 1),
--	{ /* sentinel */ },
--};
-+static const unsigned int sys_pll_mult_table[] = { 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60,
-+						   61, 62, 63, 64, 65, 66, 67, 68, 84, 0 };
- 
- static struct clk_regmap meson8b_fixed_prediv = {
- 	.data = &(struct clk_regmap_div_data){
-@@ -257,26 +236,8 @@ static const struct reg_sequence meson8b_hdmi_pll_init_regs[] = {
- 	{ .reg = HHI_VID2_PLL_CNTL2,	.def = 0x0430a800 },
- };
- 
--static const struct pll_params_table meson8b_hdmi_pll_params_table[] = {
--	PLL_PARAMS(40, 1),
--	PLL_PARAMS(42, 1),
--	PLL_PARAMS(44, 1),
--	PLL_PARAMS(45, 1),
--	PLL_PARAMS(49, 1),
--	PLL_PARAMS(52, 1),
--	PLL_PARAMS(54, 1),
--	PLL_PARAMS(56, 1),
--	PLL_PARAMS(59, 1),
--	PLL_PARAMS(60, 1),
--	PLL_PARAMS(61, 1),
--	PLL_PARAMS(62, 1),
--	PLL_PARAMS(64, 1),
--	PLL_PARAMS(66, 1),
--	PLL_PARAMS(68, 1),
--	PLL_PARAMS(71, 1),
--	PLL_PARAMS(82, 1),
--	{ /* sentinel */ }
--};
-+static const unsigned int meson8b_hdmi_pll_mult_table[] = { 40, 42, 44, 45, 49, 52, 54, 56, 60,
-+							    61, 62, 64, 66, 68, 71, 82, 0 };
- 
- static struct clk_regmap meson8b_hdmi_pll_dco = {
- 	.data = &(struct meson_clk_pll_data){
-@@ -305,7 +266,7 @@ static struct clk_regmap meson8b_hdmi_pll_dco = {
- 			.shift   = 29,
- 			.width   = 1,
- 		},
--		.table = meson8b_hdmi_pll_params_table,
-+		.table = meson8b_hdmi_pll_mult_table,
- 		.init_regs = meson8b_hdmi_pll_init_regs,
- 		.init_count = ARRAY_SIZE(meson8b_hdmi_pll_init_regs),
- 	},
-@@ -399,7 +360,7 @@ static struct clk_regmap meson8b_sys_pll_dco = {
- 			.shift   = 29,
- 			.width   = 1,
- 		},
--		.table = sys_pll_params_table,
-+		.table = sys_pll_mult_table,
- 	},
- 	.hw.init = &(struct clk_init_data){
- 		.name = "sys_pll_dco",
-@@ -2121,10 +2082,7 @@ static const struct reg_sequence meson8m2_gp_pll_init_regs[] = {
- 	{ .reg = HHI_GP_PLL_CNTL5,	.def = 0x00003000 },
- };
- 
--static const struct pll_params_table meson8m2_gp_pll_params_table[] = {
--	PLL_PARAMS(182, 3),
--	{ /* sentinel */ },
--};
-+static const unsigned int meson8m2_gp_pll_mult_table[] = { 182, 0 };
- 
- static struct clk_regmap meson8m2_gp_pll_dco = {
- 	.data = &(struct meson_clk_pll_data){
-@@ -2148,7 +2106,7 @@ static struct clk_regmap meson8m2_gp_pll_dco = {
- 			.shift   = 29,
- 			.width   = 1,
- 		},
--		.table = meson8m2_gp_pll_params_table,
-+		.table = meson8m2_gp_pll_mult_table,
- 		.init_regs = meson8m2_gp_pll_init_regs,
- 		.init_count = ARRAY_SIZE(meson8m2_gp_pll_init_regs),
- 	},
+phylink is an internal framework, mentionning it in an error log
+is only going to bring confusion :)
 
--- 
-2.47.1
+> +		return -EINVAL;
+> +	}
+> +
+> +	config->dev = &adapter->netdev->dev;
+> +	config->type = PHYLINK_NETDEV;
+> +	config->mac_managed_pm = true;
+> +	config->mac_capabilities = MAC_SYM_PAUSE | MAC_ASYM_PAUSE | MAC_10 |
+> +				   MAC_100 | MAC_1000FD;
+> +	phy_interface_set_rgmii(config->supported_interfaces);
+> +
+> +	phylink = phylink_create(config, of_fwnode_handle(np), interface,
+> +				 &e1000_phylink_mac_ops);
+> +	if (IS_ERR(phylink))
+> +		return PTR_ERR(phylink);
+> +
+> +	adapter->phylink = phylink;
+> +	hw->phylink = true;
+> +	hw->forced_speed = SPEED_1000;
+> +	hw->forced_full_duplex = true;
+> +	hw->autoneg = 0;
+> +	adapter->fc_autoneg = 0;
+> +	hw->fc = E1000_FC_NONE;
+> +	hw->original_fc = hw->fc;
+> +
+> +	return 0;
+> +}
+> +
+> +static void e1000_phylink_destroy(struct e1000_adapter *adapter)
+> +{
+> +	if (!adapter->phylink)
+> +		return;
+> +
+> +	phylink_destroy(adapter->phylink);
+> +	adapter->phylink = NULL;
+> +}
+> +
+>  /**
+>   * e1000_probe - Device Initialization Routine
+>   * @pdev: PCI device information struct
+> @@ -1182,8 +1339,14 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+>  	adapter->wol = adapter->eeprom_wol;
+>  	device_set_wakeup_enable(&adapter->pdev->dev, adapter->wol);
+>  
+> -	/* Auto detect PHY address */
+>  	if (hw->mac_type == e1000_ce4100) {
+> +		err = e1000_phylink_init(adapter);
+> +		if (err)
+> +			goto err_eeprom;
+> +	}
+> +
+> +	/* Auto detect PHY address */
+> +	if (hw->mac_type == e1000_ce4100 && !hw->phylink) {
+>  		for (i = 0; i < 32; i++) {
+>  			hw->phy_addr = i;
+>  			e1000_read_phy_reg(hw, PHY_ID2, &tmp);
+> @@ -1192,8 +1355,10 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+>  				break;
+>  		}
+>  
+> -		if (i >= 32)
+> +		if (i >= 32) {
+> +			err = -EIO;
+>  			goto err_eeprom;
+> +		}
+>  	}
+>  
+>  	/* reset the hardware with the new settings */
+> @@ -1225,6 +1390,7 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+>  	return 0;
+>  
+>  err_register:
+> +	e1000_phylink_destroy(adapter);
+>  err_eeprom:
+>  	e1000_phy_hw_reset(hw);
+>  
+> @@ -1270,6 +1436,8 @@ static void e1000_remove(struct pci_dev *pdev)
+>  
+>  	unregister_netdev(netdev);
+>  
+> +	e1000_phylink_destroy(adapter);
+> +
+>  	/* Only kill reset task if adapter is not resetting */
+>  	if (!test_bit(__E1000_RESETTING, &adapter->flags))
+>  		cancel_work_sync(&adapter->reset_task);
+> @@ -1316,6 +1484,7 @@ static int e1000_sw_init(struct e1000_adapter *adapter)
+>  	e1000_irq_disable(adapter);
+>  
+>  	spin_lock_init(&adapter->stats_lock);
+> +	mutex_init(&adapter->phylink_lock);
+>  
+>  	set_bit(__E1000_DOWN, &adapter->flags);
+>  
+> @@ -1414,6 +1583,9 @@ int e1000_open(struct net_device *netdev)
+>  	/* fire a link status change interrupt to start the watchdog */
+>  	ew32(ICS, E1000_ICS_LSC);
+>  
+> +	if (adapter->phylink)
+> +		phylink_start(adapter->phylink);
+> +
+>  	return E1000_SUCCESS;
+>  
+>  err_req_irq:
+> @@ -1453,6 +1625,9 @@ int e1000_close(struct net_device *netdev)
+>  	set_bit(__E1000_DOWN, &adapter->flags);
+>  	clear_bit(__E1000_RESETTING, &adapter->flags);
+>  
+> +	if (adapter->phylink)
+> +		phylink_stop(adapter->phylink);
+> +
+>  	e1000_down(adapter);
+>  	e1000_power_down_phy(adapter);
+>  	e1000_free_irq(adapter);
+> @@ -2397,6 +2572,9 @@ bool e1000_has_link(struct e1000_adapter *adapter)
+>  	struct e1000_hw *hw = &adapter->hw;
+>  	bool link_active = false;
+>  
+> +	if (hw->phylink)
+> +		return adapter->phylink_up;
+> +
+>  	/* get_link_status is set on LSC (link status) interrupt or rx
+>  	 * sequence error interrupt (except on intel ce4100).
+>  	 * get_link_status will stay false until the
+> @@ -2444,7 +2622,7 @@ static void e1000_watchdog(struct work_struct *work)
+>  	u32 link, tctl;
+>  
+>  	link = e1000_has_link(adapter);
+> -	if ((netif_carrier_ok(netdev)) && link)
+> +	if (hw->phylink || (netif_carrier_ok(netdev) && link))
+>  		goto link_up;
+>  
+>  	if (link) {
+> @@ -4777,6 +4955,9 @@ static int e1000_mii_ioctl(struct net_device *netdev, struct ifreq *ifr,
+>  	u16 mii_reg;
+>  	unsigned long flags;
+>  
+> +	if (adapter->phylink)
+> +		return phylink_mii_ioctl(adapter->phylink, ifr, cmd);
+> +
+>  	if (hw->media_type != e1000_media_type_copper)
+>  		return -EOPNOTSUPP;
+>  
+> @@ -4906,6 +5087,9 @@ static void __e1000_vlan_mode(struct e1000_adapter *adapter,
+>  	struct e1000_hw *hw = &adapter->hw;
+>  	u32 ctrl;
+>  
+> +	/* phylink's link-up rewrites CTRL too */
+> +	if (hw->phylink)
+> +		mutex_lock(&adapter->phylink_lock);
+>  	ctrl = er32(CTRL);
+>  	if (features & NETIF_F_HW_VLAN_CTAG_RX) {
+>  		/* enable VLAN tag insert/strip */
+> @@ -4915,6 +5099,8 @@ static void __e1000_vlan_mode(struct e1000_adapter *adapter,
+>  		ctrl &= ~E1000_CTRL_VME;
+>  	}
+>  	ew32(CTRL, ctrl);
+> +	if (hw->phylink)
+> +		mutex_unlock(&adapter->phylink_lock);
+>  }
+>  static void e1000_vlan_filter_on_off(struct e1000_adapter *adapter,
+>  				     bool filter_on)
+> @@ -5091,6 +5277,8 @@ static int __e1000_shutdown(struct pci_dev *pdev, bool *enable_wake)
+>  
+>  		WARN_ON(test_bit(__E1000_RESETTING, &adapter->flags));
+>  		rtnl_lock();
+> +		if (adapter->phylink)
+> +			phylink_suspend(adapter->phylink, !!adapter->wol);
+>  		e1000_down(adapter);
+>  		rtnl_unlock();
+>  	}
+> @@ -5204,8 +5392,14 @@ static int e1000_resume(struct device *dev)
+>  
+>  	e1000_init_manageability(adapter);
+>  
+> -	if (netif_running(netdev))
+> +	if (netif_running(netdev)) {
+>  		e1000_up(adapter);
+> +		if (adapter->phylink) {
+> +			rtnl_lock();
+> +			phylink_resume(adapter->phylink);
+> +			rtnl_unlock();
+> +		}
+> +	}
+>  
+>  	netif_device_attach(netdev);
+>  
+> @@ -5261,8 +5455,11 @@ static pci_ers_result_t e1000_io_error_detected(struct pci_dev *pdev,
+>  		return PCI_ERS_RESULT_DISCONNECT;
+>  	}
+>  
+> -	if (netif_running(netdev))
+> +	if (netif_running(netdev)) {
+> +		if (adapter->phylink)
+> +			phylink_stop(adapter->phylink);
+>  		e1000_down(adapter);
+> +	}
+>  
+>  	if (!test_and_set_bit(__E1000_DISABLED, &adapter->flags))
+>  		pci_disable_device(pdev);
+> @@ -5329,6 +5526,11 @@ static void e1000_io_resume(struct pci_dev *pdev)
+>  			pr_info("can't bring device back up after reset\n");
+>  			return;
+>  		}
+> +		if (adapter->phylink) {
+> +			rtnl_lock();
+> +			phylink_start(adapter->phylink);
+> +			rtnl_unlock();
+> +		}
+>  	}
+>  
+>  	netif_device_attach(netdev);
+> 
 
+Overall this is a step in the right direction. It's still a bit sad that
+this is only a partial port to phylink, and given the tests I've been
+running on Intel drivers, it's likely that features such as FC, eee, WoL
+and so on will behave pretty differently now depending on wether the phylink
+path is used or not.
+
+In an ideal world, we'd go all-in and have the whole thing switched to phylink
+and add what's currently missing in phylink to cover that, but OTOH it's still
+bringing some value, so let's see how this goes :)
+
+Thanks,
+
+Maxime
 
