@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796108188;
-	b=EQHMcoTkfuY91KzTfZXBSjOnwj2ef3H2dCVa0tUTdH2I06FzmEDJHqZX8RgzQR0ourUg
-	 /Gc7rsDDTtxrrfQKVKliVjgNqeuAYSypPBFlrJw7ZAN9qBMAoE0waw8KxEs9BwzfT52by
-	 kRZ72bGaZVcJYbY9tmnIR051I+0WAvJgcycRlvI/TFVxaNG3jLcLG7Zd7ROHaYms1MHWW
-	 D3YKXuJTHqiTHe0ULj03Feh3pLjo6ccN9Yloos8b9MUmlJl7HA2HoF0yRLOJHCUyB7oYW
-	 3/ibRlOZweXQsFuEuIK9AhEuPiAYaVyuMQ0lVYVdgGCiOpovTEDChE4eFZvdQNZsMeg==
+	t=1796108328;
+	b=Te7w04YoNct+xTk36SGHsmZdrs02wxrHJCT4ielKiprzkuBuoiTL0A+by7o3nKdm/u8F
+	 zZdiictFvCLDAwSvLXANlW/rV3GG3EpeXBITRklW4F/gtv8XTU86ECI2+LmofoHfSVOSK
+	 zIwmn58qDhtc9oJ8ExB7rnG3yh8xZtF6wqP1rXUzjugM8V3/zhyq0zX6BCDYZDFwryyyi
+	 MteXAv88yKeSZ4CyaEnKlI1t9Op+EgLrewQON3gTaGfAsH2JIs33CAZEqu9mgZOI6Hj+p
+	 nf6afhxLC3tK7sZHjKS781XgcK4VvE3nuRvkHVIdLG1kY0dLEUtgQZl4trf2GpLffQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796108188;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2NiLNiDbb6GIT9FE/ASh9VIFDqRSAUDidd3oynvuPls=;
-	b=k9TqnsaKeQlKj+6+46OqldWF32brRVS3BKh7sPETIzaU2P6GjN0reDG1XB5uhpaE+1Ul
-	 iuaWLr2OH9J+eKaiPBxMxnCmADXfpLbm1Bk5H3srjaxv1UMuY+cFbOJWjZ9AqLZxtCJCy
-	 2vECxkFeR2xsxPRkeJ7AGX8HeqTDcbhT9nlOfWTbz7Nq1cCaRaEMhRb84PvOuFfxdnZ7O
-	 qRqiMt/XjpEhwVSdERRMfQte3Wa5V6Fu17MLYpqVqWHkEtyur5OCmGqUYGtdn+JIpVt8c
-	 EZuW22DNKsKW0Px35NPmzacuT7su/Doa+sbqisPc1bOZYfcIZPpiiiuW5BFzQ7GSSDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108328;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=dkT5NtPmtNVE+5WZgo86ioIuL8/8hO/cJDx8L+2ZAu0=;
+	b=OYQjomeITd5sg4vy1xTvylZOjxGF9entsEA2TRzRcGtUgcfNNyPLvbRnnSlVuskqFxfQ
+	 0lG2T4rPAa80VCe/EDIvCLote0OkHxVSCrf/iYOiGI7UOB7O6yeI0OT6bof/jDTf85/s8
+	 Mk4J8YNJFTqTaJREIlzKcr+auLnLuendGhbqetl99BTgKkhKEMXnKOKiaQOyRF7Ch6Qha
+	 OBH0AT1KrfmB8J9S/Tl6DY4hRoLDgN0TTZOwQS67c5Hqc2jjWhJ0PQCX0XB+kOPhLsOX9
+	 8m54O2J/uOJuxUFKkLmGLrKnIMmw7TJLKLjK4N7aC+l/oVRtsNuStukuK9Q67kXipNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkLPPUCa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=hDeiVxv1;
+	arc=none smtp.remote-ip=212.27.42.5
+Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [212.27.42.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAAA3606A31A;
-	Tue,  1 Dec 2026 06:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B522C606A329;
+	Tue,  1 Dec 2026 06:58:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B522C606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkLPPUCa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BDB71F00893;
-	Tue,  1 Dec 2026 06:56:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796108188;
-	bh=2NiLNiDbb6GIT9FE/ASh9VIFDqRSAUDidd3oynvuPls=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DkLPPUCay/fbp4+t0KTrF0NU5LHJmE7RPpBS1K+nAeA3Nl5WScmapmrNdt+RyMWsE
-	 +1sWXyzSj6/Clu7dqAMuodxpUGiXwaFte64WjVCHVw39q6jlsNrx1oTMiPoP68xOO3
-	 03fJtfeKS57DVMUnCAu6g7to8SExe7ssomsm8tiXQLuX0KpNP5hERzWuynQ9uCOzIa
-	 ca2wHF183poBf3cYThsEqlHTS58GsBMzIXbpLFL6M3NlzbnvA1bTcn1j3gZk1wt83S
-	 cx2py8RgrQVcWtFL7DmBArsdTAb7qNVhhbd0/ZxY7onCyAX7RTeRYhNGgu+aI+hDVS
-	 fc64QzF22S9Ug==
-Date: Tue, 1 Dec 2026 07:56:24 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ilia Snezhkov <iasnezhkov@gmail.com>
-Cc: broonie@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
-	leilk.liu@mediatek.com, me@adomerle.pw, Roman Vivchar <rva333@protonmail.com>, 
-	devicetree@vger.kernel.org, linux-spi@vger.kernel.org, linux-mediatek@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] spi: dt-bindings: mediatek,spi-mt65xx: Add compatible
- for MT6789
-Message-ID: <20261201-futuristic-complex-koel-37ee1e@quoll>
-References: <20261127030542.11696-1-iasnezhkov@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=hDeiVxv1
+Received: from L30177.local (unknown [IPv6:2a01:e0a:ac2:22b0:cc6:2dfb:42cd:8026])
+	(Authenticated sender: vjardin@free.fr)
+	by smtp5-g21.free.fr (Postfix) with ESMTPSA id 74EBA5FFBA;
+	Tue,  1 Dec 2026 07:58:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1796108318;
+	bh=5GwoTCJnxV/KF/JmzXaP0F7aFwvCJMcJDp24ZD5pURU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=hDeiVxv13HMpUG/7WNlkGuDNQ8TpFmeqNkdoQdHweyqOnY5X0erVkwT5e5Vf0SGq1
+	 rugKm2ElQL+ZOt/oVzof67xQbiH8h0mqKrsJ3lQXvm8Url8UtIP7mIAagOxOSPRG+3
+	 HYYlM2kCv0W2w9N5wCwWmUykLescLqbBAOWSv7T61a6MzgeutX00hFheftoqokzSih
+	 pdoUiOs9YIHoK+fiCg0zZrLivHTU9S3SE00D+6y/OWIZ03mXHW39UQIdzjUAH90SOC
+	 D+myxyCTrZsPLI8JaP9E+AzER3BeqjY2pVNoCtREHURBm8UfkulDTwleAWvOgrl/ez
+	 erdcIw1PYDQKA==
+Date: Tue, 1 Dec 2026 07:58:16 +0100
+From: Vincent Jardin <vjardin@free.fr>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Dong Aisheng <aisheng.dong@nxp.com>, Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>, Jacky Bai <ping.bai@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	NXP S32 Linux Team <s32@nxp.com>, Linus Walleij <linusw@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
+	imx@lists.linux.dev, Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>
+Subject: Re: [PATCH v8 1/6] dt-bindings: pinctrl: add the NXP LX2160A RCW pad
+ mux
+Message-ID: <aw5wCHLjc9fFKQjq@L30177.local>
+References: <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-0-d01bc837593e@free.fr>
+ <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-1-d01bc837593e@free.fr>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,22 +78,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261127030542.11696-1-iasnezhkov@gmail.com>
+In-Reply-To: <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-1-d01bc837593e@free.fr>
 
-On Fri, Nov 27, 2026 at 03:05:42AM +0000, Ilia Snezhkov wrote:
-> From: Arseniy Velikanov <me@adomerle.pw>
-> 
-> Add the SPI controller compatible for the MediaTek MT6789 SoC using
-> mediatek,mt6893-spi as its fallback compatible, as MT6789 SPI is
-> programming-model compatible with MT6893 and needs no driver change.
-> 
-> Signed-off-by: Arseniy Velikanov <me@adomerle.pw>
-> Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
-> ---
-> Changes in v4:
+Hi Rob, Krzysztof, Conor,
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Once the review is complete, can I merge all patches except the DTSI
+> patch through the pin control tree, i.e. does it have the right ACKs?
 
-Best regards,
-Krzysztof
+A gentle ping on this binding: I understand that Linus Walleij is
+ready to take 1/6 to 4/6 into the pinctrl tree once
+1/6 has a DT review/ack from one of you, please ?
 
+  https://lore.kernel.org/all/CAD++jLnRWZrLfyBGGOikx_eeYXirahuB7E7yuDhB6KoSAQoA5w@mail.gmail.com/
+
+Thank you,
+  Vincent
