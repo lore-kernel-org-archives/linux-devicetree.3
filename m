@@ -1,71 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135611;
-	b=GyuoPuGi2q/mLeFiXk5FYXaUDwN8e2ZJJ9JPnEuDcIioQFV378qNSDzxrvMpgaeKB7F8
-	 nUJaG1iof8cR5GzawqN+88a7ExBHo5truM9ktJByP4+mZ7Ye4j+RUte/yXyE70Znk6zXL
-	 pMCT6dyEV7FU50iVDO0fWCGYE+Xpcga7ocab21PXsqIFz1H7u+96jmVqlxiw1UXUNyEnf
-	 guEBANdwI5R680XLzmnERnn7PIZWoLCfvcQzmd6+QJAJLVtWR+SwuF0BocGAMgNXtuv+p
-	 wY09RkdlBxPgp7vaq98T5e8I757uVx+gSpto3t6DGj5zBXJ9WidBi6cdPkDUU6RjlnA==
+	t=1796135681;
+	b=pJ01HbQodwkswae5bZ8EwXnZ6LTMTBtbUfvFRAQPCwj75fSNL8EwKo/BfWAKYNg/TdJF
+	 182dkq8Go0W/bTKDaACA0ZKLOsbkGL6GBkA0pLOedDN/ko0UNIivZsPc26rIn5oDGjOC6
+	 EFWhK6Md8StBPPNFhnanznoAc+QmxdTx14o6o/05pWRAVvLbWP7Ybi0YuD1LBrh1w5DBs
+	 KwKySG1zS14A97mdi5L1hoprjiEYP5pJGPZE8YJAryfFEpZJwTMviUm+9THDMR4XPJIeq
+	 igU8TPA4Rm7x+7dbfKT3i086N0KV5gSTcWn7vz4c0kbFxhwyL9cY/GTPLrHacIZCrSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135611;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DmrVv4dQeYNECAQ70IeYDJa+RTUFfRhTrlfM+irn3wA=;
-	b=zdAQOXVY5RNN+C+aV8KZAQ320FnXRoNozx1nhvFxsDSG2blWTqF8oJZk4aQFdc6xxnL7
-	 k2SOY9lvirSR7Z/GpdUGVVb9YOR6j68K/H5P1BuHtAm0k3JGGbTNaL8mUEcySbemVd+4U
-	 JSFocQ/a70uZnTI2WY/DLAg77png4EaEeSyrEt2xBYElZSbtsh2vxng/7iV5rVS3c73sv
-	 ZkBBDnSXvr8TpDbnXyVH3uFB8zAN775XxEZD2Wipb2j/lUCX3QZ0f1mHgZbWgopfNLbeF
-	 88TnTbXCeTJan2fukHn1J8o2w84Hl2IiRt9RpHTYIbgjy9ypoakrXVx+knQoJsTpAPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135681;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=yGPqS1hVn0Z9or7d1Mw527AO79p8J8EDG7aeOVguRpk=;
+	b=AJ14YnlU+BGxBMAw0NfJ3wohGlP6khREUGraz/Og8iyrMxWaVfjXcbJIHMhk4OM0WnM6
+	 Qb+1xpSCeJHzr2a0/xWwcoQRr2KPnts9rDcfQ/3smDOsiWcgMlQwjqLYiwTFskzOnanNd
+	 00LLdkhn0BwAI7iQegZ6/lOccPbHJswKoalAjOF8F5b0J3oR/E/fe4uPWZJBb4zyoparf
+	 1Nm0+Vsi0TzPJ9ruLi0BSSbZltdAtopcQzu825JPzLK5JzMTmAAdtygO/M/N/wp4lXNHx
+	 rnYA/Ezzn7aL/niGLDXPIMiUYAe/KYltmLSD/UJX0c9EY0Xj4+uCd396CZczbpCl2uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvmrZOPN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F25D606A337;
-	Tue,  1 Dec 2026 14:33:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F25D606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xYOvA-0000000012i-1zxB;
-	Tue, 01 Dec 2026 14:33:28 +0000
-Date: Tue, 1 Dec 2026 14:33:25 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Paul Kocialkowski <paulk@sys-base.io>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Michael Nazzareno Trimarchi <michael@amarulasolutions.com>,
-	devicetree@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Shawn Guo <shawnguo@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Marco Felsch <m.felsch@pengutronix.de>,
-	Michael Tretter <m.tretter@pengutronix.de>,
-	Detlev Casanova <detlev.casanova@collabora.com>
-Subject: Re: [PATCH 00/14] media: Add V4L2 H.264 stateless encode and VC8000E
- support
-Message-ID: <aw7atQdQEvg-I5Zc@makrotopia.org>
-References: <20260522101653.2565125-1-paulk@sys-base.io>
- <ad9788bba0851dcb86c22f40c2562f2a57ac8e6c.camel@collabora.com>
- <CAOf5uwktfp0a3Vi5Jd8Zw5knGMHd_FH=iusRX1NgHYC4VSuzBA@mail.gmail.com>
- <arQxC3DmDyVIGdqq@collins>
- <CAOf5uw=SeHZSnYjPOptAGYwPkQc7L7gDpOrDWJH3UF0r1qdrtg@mail.gmail.com>
- <arVnQmik-CveaAkY@collins>
- <CAOf5uw=K5tWiodM0SEP_nFn0vBv3=YRFWrY1Bd-1jPmZtM7G4A@mail.gmail.com>
- <48271d518bb25f552309de12758e9a9995905f0c.camel@collabora.com>
- <arWIcrSFkEA4GMTY@collins>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7FA0606A32E;
+	Tue,  1 Dec 2026 14:34:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvmrZOPN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB7211F000C1;
+	Tue,  1 Dec 2026 14:34:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796135680;
+	bh=yGPqS1hVn0Z9or7d1Mw527AO79p8J8EDG7aeOVguRpk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fvmrZOPNSp6+FopfkzvY//t1rmxQdCrFSYs/J2vk0Mgmaf3TIPknKF0gcazT4WHwv
+	 sRTuhdX5HoAYAp3siqUlwHGweyg7Cvo/zQx+6FS/HXuYgSwH6fJJP3s0/1yYsM8LQM
+	 y7nJdAqHeZ60/sbnywGj0GYrpE2djy5ylEkU4iNgOHpSitQ5FlBkLtIFREO7QDOFlq
+	 ESkWuKICGBkEwG7ixugUXsw2C6FsiATR22Gdtckch5yEKpc5FB2AGigOnwIi5q+PNB
+	 psbAB3pDTbvqRSYdhp+himV7EEWlVqtrXyWh1e5xhZV0fhzZ9hvctm0Dm9ou7R7h+L
+	 NIuc6u0HeNlAw==
+Date: Tue, 1 Dec 2026 14:34:35 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: srini@kernel.org, lgirdwood@gmail.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org,
+	linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/3] dt-bindings: sound: qcom,sm8250: document widgets
+Message-ID: <a5939937-5e59-4541-bebd-a3e0bc568365@sirena.org.uk>
+References: <20261201120404.2467804-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,58 +59,48 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="UKP/M6pmaK5v8zlr"
+Content-Disposition: inline
+In-Reply-To: <20261201120404.2467804-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Cookie: Teutonic:
+
+
+--UKP/M6pmaK5v8zlr
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <arWIcrSFkEA4GMTY@collins>
 
-Hi Paul,
+On Tue, Dec 01, 2026 at 08:04:04PM +0800, Qianhui Xu wrote:
+> The Qualcomm sound card common parser (sound/soc/qcom/common.c:198)
+> reads the "widgets" property via snd_soc_of_parse_audio_simple_widgets(),
+> and qcom,apq8016-sbc-sndcard.yaml already documents the same property
+> with the same wording.  The qcom,sm8250 binding (which also covers
+> sc7280/sm8450/sm8650/sm8750 sndcards) never gained it, so sound cards
+> that declare widgets fail dtbs_check with "'widgets' does not match any
+> of the regexes: '.*-dai-link$', '^pinctrl-[0-9]+$'".
 
-On Thu, Sep 24, 2026 at 10:30:42PM +0200, Paul Kocialkowski wrote:
-> > A second implementation, not just a variant of the same brand would
-> > also be nice.
->
-> I still have it in mind to add support for the Allwinner encoder based
-> on my earlier stateful-ish attempt. Hopefully that work can be funded.
+You've not copied me on the rest of the series so I don't know what's
+going on with dependencies.  When sending a patch series it is important
+to ensure that all the various maintainers understand what the
+relationship between the patches as the expecation is that there will be
+interdependencies.  Either copy everyone on the whole series or at least
+copy them on the cover letter and explain what's going on.  If there are
+no strong interdependencies then it's generally simplest to just send
+the patches separately to avoid any possible confusion.
 
-I can offer one: the Rockchip RKVENC v1 encoder of the RV1109/RV1126
-("vepu541") and RK3566/RK3568 ("vepu540"). It is Rockchip's own IP,
-not a Hantro derivative, and it encodes both H.264 and HEVC. I posted
-a stateful RFC driver for it two weeks ago [1]. Its hardware back end
-already takes a per-picture description without V4L2 types (struct
-rkvenc_frame), and the GOP, picture numbering, parameter set writer
-and rate control sit in separate files, so a stateless front end on
-your core replaces those and keeps the back end. I have RV1126
-cameras and an RK3568 board to test on.
+--UKP/M6pmaK5v8zlr
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Since you said the core and helpers change in v2, I would rather port
-to v2 than to v1. Could you share your work-in-progress branch, or let
-me know when it has settled enough to build a second driver on?
+-----BEGIN PGP SIGNATURE-----
 
-Two questions to plan around:
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsO2voACgkQJNaLcl1U
+h9BKYQf9GpObPtMMZZX8Ewb9Q3M9ip4jqGd5nEu5b0tktTVcAfzx+G3pdXF+EGog
+jenJjYISE5pgcW8sxpRVKJ40uE60F1tTeJxKkgAn/1a3iXdFF0aWps+v6Kt3LEKU
+8vWnf/PP9nkzoWiQ/yprVc6GepI6FA8hNP+RFBE94lgu56JMC++mkXA2Smt/ErJE
+f3WhVHTSlXeVOzJNmbWFRC4M3HctnsGcTeJMDDT8YSjtN0EQD8FKu8oC9R0iSbUX
+obJYK/oOntlmKv3A3mHFA+q00qsp1us0d+mL5bD/D5TEI6ZMInIh5quw24M8KJ8y
+8p7So7ROwXLnZddyXK15NO1GZlMXww==
+=/wvw
+-----END PGP SIGNATURE-----
 
-- HEVC. RKVENC v1 is used for HEVC at least as much as for H.264 on
-  these cameras. Is an HEVC part on your roadmap for the series, or
-  would you welcome a proposal on top of it once the H.264 part and
-  the spec are settled?
-- Rate control. My driver's frame-level rate control went through a
-  few rounds on real camera streams; I summarised the lessons in my
-  reply to Nicolas's review of 02/14 [2]. I would like to feed those
-  into your helper instead of carrying a driver-local model.
-
-One open point outside our two series: in the VEPU510 thread Nicolas
-explained that encoders which can protect memory through an IOMMU,
-like this one, are meant for the DRM-style driver with Vulkan Video
-in userspace. I am asking him and Detlev in my RFC thread [1] whether
-RKVENC v1 is in scope for that work. If it is not, the V4L2 stateless
-driver would be the interface for this block, and the port is worth
-starting.
-
-
-Cheers,
-
-
-Daniel
-
-
-[1] https://lore.kernel.org/all/cover.1794666330.git.daniel@makrotopia.org/
-[2] https://lore.kernel.org/all/aw7Y5HKZhk6F7iKy@makrotopia.org/
+--UKP/M6pmaK5v8zlr--
