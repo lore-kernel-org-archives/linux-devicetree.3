@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796093090;
-	b=f3uYMmDr2jny1GhMjsWdq6npkdxS4Z0ieq1CDPSKIWUqH5S5QWiDkR23BU4Li5QQWd4h
-	 taPka+5rlGnR34S3Ggrfm/eFzGBDp3V7mXXT5xb7+FP8WT6yUX4WAZQzXC7jD00a36po9
-	 oEZ9hIyNcrPJ3d66XtvefsNOR+FiA28r5GaNibMJf2R9bUkgRc2v09dranXVxEO83Z7rY
-	 RqjD9ASErZmLJLkyOxmk4bZZeN6X/HRi9dEcomk0kfa3Gx/GsLba+uc798FP+kmFl5k8r
-	 c1yLioAZ9bxJaE9cw230wrTGg+XqA9ny/bB0vVgVNRxWMiOSAd6YM2G11f3QKEIJwCg==
+	t=1796093359;
+	b=t+0ecdAUHTFP2TkmoNEtS/8XzzD41UO6My5pBBVOCq4HP4GBu46uAFEvVN8miZcqgItV
+	 /mFlLeuOErfdVClqdGXiZHw6UbvtUJWmrDX6xgUV84oaKs3CI1rHZXIwyWjYETxe6Bjxk
+	 bfctutAo+NluXDT9m2Nt45dVH/BsQfEK51c9998BBJJvvrUcJznhx3sjSc0JDdrYU0GuX
+	 urGl+gnpGv7xKHq/EbeblnhOuT8nA+GGo+62qABlDA+jtn4ppD21CFDc+ixfPvHgbjChw
+	 DpsAmi7VYPtUB7mA8dsIbvzPpror+LzqFg6whUv1BFh9tXZSt7UPoy7HK6wZMc6xJLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093090;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093359;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LsmfkjXaar8cXo/WnM5s7oD8b/7Roselr6HK7rtxOik=;
-	b=NtCPb1G7iYtlsOPmVU6DByYyjuFN/djOonB0f9xPsjD1eBmBmuHs2D1fItz3tVk2At/Z
-	 BP2S2msfHJ7ZN7t3MB+74LrZpyonl1/BTkGRNlry+XEbd4Ra6fefTB/sCDVjJHtQxuYlM
-	 hM2g84PZZFjrNi1SUrMIQswtkxZSfLKHZnd1h0vbjmmF7sEtg13yyvlPaizba+kZYtvf8
-	 o0ZJn2fWxt0Y3RtHopwXnprRiGQAZWl8Cm+/WycIFnXdTXawuOsTrbZ7mb8mp9BLHUkEJ
-	 Kh8kvBQMKrr7HAd1c8MPKc0wwI8dQVExYtwPU+ujXezekVXaR/02U28VfRIARvh0I/A==
+	bh=1MGzofE/0ysCvk7/A9KGKE4AQyPvBz7IhbDVo8EfXpw=;
+	b=XzLEECFC+qhquI1vv90IiWPfsEoIXG66b5GtxqsliiU6xRpvH/7NSQYGoyDoFkSfvmwu
+	 h4MLkwW/BBbEuk1UcrLpuYJ9RQi4twNJUX5IykEL3NCpUhHPzK6GExVZIk3Zjr25JzB/K
+	 WPXf1yt3D7IEuMniTIL8WuA4ZQDso1oERbavpt8s3jDGBPLAAPndU62Mm1UltbLB9vcXx
+	 gBibGMJto8boRRhKCKT8jIl5T29YLfSLCW4f0bt+zi6bWqoZtA/MGaAaE7l035jUpbFts
+	 aYFj8gKjQ/WqIl5jvrTvUwUdDLzid78t6zsC8H9DG6mxeFTtN5f/0ldJYaE4j/FdV1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=feBBxYlE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i1D++0La;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 967A4606A32A;
-	Tue,  1 Dec 2026 02:44:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5751E606A31A;
+	Tue,  1 Dec 2026 02:49:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=feBBxYlE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA11B1F00897;
-	Tue,  1 Dec 2026 02:44:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i1D++0La
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9C1F1F000C1;
+	Tue,  1 Dec 2026 02:49:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796093090;
-	bh=LsmfkjXaar8cXo/WnM5s7oD8b/7Roselr6HK7rtxOik=;
+	s=k20260515; t=1796093359;
+	bh=1MGzofE/0ysCvk7/A9KGKE4AQyPvBz7IhbDVo8EfXpw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=feBBxYlEQFEPwcNrpinaRDC9cXZnDyRip7SzRiIX6hkgDKL9oTm5JyTqhEh5SagjR
-	 zzWeZRg8UOLwoHmIydaYOOv9gOA8lZBPEmIByOd/zsuUq433ZR8SPAG0nu/aV/1+n/
-	 iyZrmP2Np8Y9XjzC4okZWSjJtkPkJy+VI7soyzRdNWc9jtSNtlg00/MX2WI8HL9Yrq
-	 JKBU97rPgOP86HzvNHA4RxREHFTiXgwxhx500Ur/hjTrM+mXW2I3zO6YF6kqH8unoP
-	 GNXQScXBuab/1GCeeCWrlXu/GDiZLEllorGTVKZDAT2QKSp8QacuzVGIEC/LdvhBVZ
-	 p7GCu/sWolFfQ==
-Date: Mon, 30 Nov 2026 20:44:47 -0600
-From: Rob Herring <robh@kernel.org>
-To: Jon Hunter <jonathanh@nvidia.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	b=i1D++0LaSux74797XQu9cFWBvf63TSJokOWdX9yzimMVbmFJ8D6sncUdA+XCN54Ag
+	 ldsGOK0+Bsrk3LCTqq9eiHY5glPh+ZwvgoT6TsxJr4q2HqVYjYHbTD6gfzzT71V2a2
+	 z9qCLMrPVF6PHildtGqmsGt/LUMNguHfAmV7WwwEegehmHin3m+DHX8jfSKndcC1+k
+	 Bo1LUyQ0EMnS7akIAge+78hlJhM/nJ2/VY05pLrUx17iC68zvqILGQ4KXH8hWwKJRP
+	 YMx65QLQsmu4reTBowCiqcBe1/Wnx5LvS0mTOa/fZcwo58UH/RblKQxtYhIkE9o3+K
+	 B2j7WM3gkjL1g==
+Date: Mon, 30 Nov 2026 20:49:16 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Ben Grisdale <bengris32@protonmail.ch>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Alexandre Mergnat <amergnat@baylibre.com>,
+	linux-mediatek@lists.infradead.org,
 	Conor Dooley <conor+dt@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Nagarjuna Kristam <nkristam@nvidia.com>, JC Kuo <jckuo@nvidia.com>,
-	Mathias Nyman <mathias.nyman@intel.com>,
-	Thierry Reding <thierry.reding@gmail.com>,
-	linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org, Thierry Reding <treding@nvidia.com>,
-	Wayne Chang <waynec@nvidia.com>
-Subject: Re: [PATCH v2 03/12] dt-bindings: usb: tegra-xudc: Add Tegra238 XUDC
- support
-Message-ID: <20261201024447.GA3994443-robh@kernel.org>
-References: <20261116-tegra-usb-v2-0-42efc03a9700@nvidia.com>
- <20261116-tegra-usb-v2-3-42efc03a9700@nvidia.com>
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Flora Fu <flora.fu@mediatek.com>, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: soc: mediatek: pwrap: Add MT8163
+Message-ID: <179609335612.4008337.16758014854920159111.robh@kernel.org>
+References: <20261117-mt8163-pwrap-support-v1-0-b00fa10035a5@protonmail.ch>
+ <20261117-mt8163-pwrap-support-v1-1-b00fa10035a5@protonmail.ch>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,58 +65,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261116-tegra-usb-v2-3-42efc03a9700@nvidia.com>
+In-Reply-To: <20261117-mt8163-pwrap-support-v1-1-b00fa10035a5@protonmail.ch>
 
-On Mon, Nov 16, 2026 at 03:24:00PM +0000, Jon Hunter wrote:
-> Add a compatible string for the Tegra238 XUDC device. The Tegra238 XUDC
-> is similar to that found on the Tegra234 device but only supports 3 USB2
-> and 3 USB3 PHYs compared to the 4 USB2 and 4 USB3 PHYs on the Tegra234.
-> The XUDC binding only defines which of the available PHYs is used by the
-> XUDC controller and the Tegra XUSB pad controller binding [0] defines
-> the PHYs that are available.
+
+On Tue, 17 Nov 2026 13:28:08 +0000, Ben Grisdale wrote:
+> Add a compatible for the PMIC wrapper found on the MediaTek MT8163 SoC.
 > 
-> Unlike the other supported SoCs, Tegra238 controls the XUDC resets
-> directly instead of using power domains. Describe and require the
-> device and SuperSpeed resets for Tegra238, and keep power domains
-> required for the other SoCs.
-> 
-> [0] Documentation/devicetree/bindings/phy/nvidia,tegra194-xusb-padctl.yaml
-> 
-> Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
+> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 > ---
->  .../devicetree/bindings/usb/nvidia,tegra-xudc.yaml | 35 ++++++++++++++++++++--
->  1 file changed, 33 insertions(+), 2 deletions(-)
+>  Documentation/devicetree/bindings/soc/mediatek/mediatek,pwrap.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
-> diff --git a/Documentation/devicetree/bindings/usb/nvidia,tegra-xudc.yaml b/Documentation/devicetree/bindings/usb/nvidia,tegra-xudc.yaml
-> index c6e661e8915c..99a6322eaceb 100644
-> --- a/Documentation/devicetree/bindings/usb/nvidia,tegra-xudc.yaml
-> +++ b/Documentation/devicetree/bindings/usb/nvidia,tegra-xudc.yaml
-> @@ -23,6 +23,7 @@ properties:
->            - nvidia,tegra186-xudc # For Tegra186
->            - nvidia,tegra194-xudc # For Tegra194
->            - nvidia,tegra234-xudc # For Tegra234
-> +          - nvidia,tegra238-xudc # For Tegra238
->  
->    reg:
->      minItems: 2
-> @@ -73,6 +74,16 @@ properties:
->    iommus:
->      maxItems: 1
->  
-> +  resets:
-> +    items:
-> +      - description: XUSB device controller reset
-> +      - description: XUSB SuperSpeed reset
-> +
-> +  reset-names:
-> +    items:
-> +      - const: xusb_dev
-> +      - const: xusb_ss
 
-Drop 'xusb_'. That's redundant.
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-With that,
-
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-
-Rob
