@@ -1,97 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148075;
-	b=pn8fwJOj/HOrwtoboItapXeee12YaDp1GzvTo6VeF1CiSUH2/GWsWyEj93ealdxmIzFH
-	 P03tXbk32fJMwk6XmaNr5KtGGPMDyKJw10F9WArGAX96uYuYN3ZuWTUsiZOBfpjb7ygee
-	 WzKzfc1vd3AIvHDfh2MAEJpY1Em4xGvBFhMVh0YoeQXfc2qB6BehB4ZMNSYb706NpC/gB
-	 cmpsphehqHnVEINZT0Nn7nMH5wGo2QXWLGIYJ3Ed7vo3tKHFuqKUIC8RKKeUpHTYOAvyY
-	 YJ7u53v/PSjaX9C7AYr2rTfdivDC+z4V1jUfraO6/gxryZz+hm1UYhg0PspLzIgj11w==
+	t=1796148284;
+	b=mCCtJqv0txcRU9c7YjB7d2nM2adJJBojRpIZzwqzPw9oQLwj0YC+ki0FXFE+sxpUJKow
+	 woQbYk19ba4Mq6laLsHP+POd6iD5ulVZeLsL6CH6KqUmkECbod4rP5O0kZD9eBE7hUXT1
+	 4Id8EIZdLU+CaiagjEuzHofkFH8v2cbhPjP0o94nOUK+nSLKFqItOZMMSUKeo4Y59vPeJ
+	 ntQP/zwmnzK52oBfgqFI7wnbb2BiQcXuTbpbL0cnld80T5IMJY/XWfyWxSN2iOQ/bHsDs
+	 iugveTE11/hYxvoiboy+qJJRjfMCupx1kRJimQN6X4o2kfeYnbBjs/mEEu7BO+SSIeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148075;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=k52KFSRUDFJ5sX9DP8lRpLMlEbXiUA1zhHAzU4KPKJ0=;
-	b=tQIBk0JgZF3P9shWJjKNGeUxm9Lb+1gRisDxh44wciAMoP4vgC3RW5ZzkaY06VwfAjnt
-	 NTbf3o0jNifik7LxnBKuHWtHxPZ+zF4ILVv6ynwLyTfVpuPrQ+gzqgK7xdvLG+2MCdguq
-	 Y0F1M2AA8Obbk3FdaxhHBcNBEHeTUqCKQ5oOi05rSSrphE2pDclBHaqwSU8wLlp2EmU96
-	 MnOL9UX4W3E1rMvjb5sxnSAXgATHx87sB02IBZ3vnaT5pP5siMWkPYWyZ5NndvIzM3wcm
-	 ursyUTRAe6zHyy1qL7CMS9CjiyeJ2+ZaR08BtE4NyMj+Q1rm+/I1mR1riHkCs0LY4cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148284;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=C8jQ5PxHe78VIcPe+TrTW+hgXBeBTNWnhvB0cPtwWNc=;
+	b=HXtR4uOfugVqCPm/ZIzG7tzIPB5AON0tFHgsjAGHVIbar1u0yRONey9Z9ey1Vu+CuqU7
+	 yFgEqOPWPd4Y5dBSO/ttLltABcQmyPae0FBoh70AjRI5dzJgUU3gp022AzLPh12l+LAbE
+	 Qnv4+WDwPrF2WmzOSVRw+qr9PJVjos+SlD+re6/ibPDnCaFNA8RU2vGjpcj1Pkj4ckDvs
+	 MJAoRVod4pRuuS2bFH6XArPEV+gCTxO9BhAYSzdtB8A3d6il4cNh2PwJVTN/ox34VYcZG
+	 sWoT5o7ddhqBHCngVWRyZ0FwPodekkpDkxr+bifAodu41j3Z0riGaacjdhefaL4ETqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=n4R0ep1c;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2TdRdQ5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A97606A320
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 18:01:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1A97606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 332CC606A31A;
+	Tue,  1 Dec 2026 18:04:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=n4R0ep1c
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo2009949f8f.0
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 10:01:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796148073; x=1796752873; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=k52KFSRUDFJ5sX9DP8lRpLMlEbXiUA1zhHAzU4KPKJ0=;
-        b=n4R0ep1c0ZqMO/VtbECz4bb9vwskxUD5X2bj1dT8TLvFQf4d8HNdTePH14GTyt/LWu
-         KXPn8PmBXJ4PAjtnSLbKD/DVsbwKC2jTEw8IBnH4PswgPQ2wzoE3bffdNnAeDdDRfviw
-         laIVw55gMcTupzXrT8LdxpqXt2BxtYl/dSb4+nvqbFWAsET/vEEWvf3zp8joHccHmxa2
-         P2jeLGMdxK1jtgGIdyJknrgISsWx6CawSPE8m5hp4TmqH2kMLjn+OO2K/lwcBAvyXjvU
-         dHktMXkDrmAgBPJZPt/NZ4YM+Mno2OToLi4aiRo0lPeYpuleJD2NbHKTiO3Up3uIUC3W
-         V/NQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796148073; x=1796752873;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k52KFSRUDFJ5sX9DP8lRpLMlEbXiUA1zhHAzU4KPKJ0=;
-        b=H587X9lgdD8oOO23vgAxyddqdg2PdKfIeQ5Wk02HDUlLCW8AvAT/Kby4o1fOsaackI
-         N9NL8Nv6aFWHrQB0b83bDl4F42RiO5IVe9h00yMFVNDU8NNTgso9vbccx8ElIyFRUyvQ
-         Z3acyb5S0tTFWIYERgPoPL+iuTx1I7+IQQVIlz/ersu6W9GSJPW4EaQtlqjshYeNj5Su
-         rJ3Swu0+EJ5qAexN6h9diTRvrCJD+uvxFeRzppAj5L4ChCx0fEjiGS+c1tmbjbUFeN5b
-         3blqGmXCyrMFhIM+eH+JGlTWHywQdJM0VuHCQBl/plwPCxw9bvu2XkwPiOBVm5TfT3gh
-         eByQ==
-X-Forwarded-Encrypted: i=1; AL+hErHZuXzsbQOJiWpZl823CNRcTep+GJ6d5cCM4G1ta0g/O0v2slaOzy9BgUgv8TDY8HERAqruS2rkPelF@vger.kernel.org
-X-Gm-Message-State: APuU4Z9bh9VzxLdQ6robF3BhkezBikRYbv7TDDhUtPH2TgivLJqCKlb2
-	BMCcmLIs/HsrxL/2vW6E92wXzZGFV8U5DIigmYLV9/1TFmfJAZKbJ/rCP//kjzNUEeo=
-X-Gm-Gg: AZFdTZfjqZnrnPaxSDvv33380Xl+weMr9RkVRSZOQnvXOolIVy43+XSIVb4g5LRG4Yu
-	ueRjo/LESK5OfbOYhUyAgCkeuH8gCySHUgGum1ALpw1tewonpSqSr7HlGIYoUzOX1FWKYVmNrD9
-	PcLflmNQUjhos4xNNPQ+iIPT+vo/77d15b/geI3Drj1ZzOsSI11G7m6WJxh2w1Cj+qhTbEShPiO
-	lFrsSMzx/mU1SU0r1PTo5B0/QzNnbxyysQhhfoL4EYt5NSvqJYPGW6IL2CwtCf0ZUL7ehRd2y9K
-	IqrxHRoQkphTdUYsS28Ie/AlIOMN4xFBnUEUT/CtM8uN+bGq8KBYL84ZjTuvIQaxqvAFJvtkm4+
-	CT7UpUFdOP3dqX3/mDDOZF1mprPQXvLycrZd6o7QuTbblz4Er61YAdvsvO/R2f7iXbCPyQPbef7
-	WKiY7rUJuegj8Itne5/zcP1W9tGweMFsK7oh0HGP1r1Xwk9we53SQEFMCgWRmflDrFW9rWaD5Wt
-	TFcwwFi4Gy9IecHseQgl3hZzvZiZ62mCZZ80udy7bNO3ML7097ptRTjTZbVPcHJ/huZWtysn6J1
-	fFYj9bLoiRkJ25ovdwjaQQUtL5Oqrt5ImwJtai0=
-X-Received: by 2002:a05:6000:2288:b0:4ab:1d39:92cb with SMTP id ffacd0b85a97d-4abab6de737mr68906824f8f.2.1796148072963;
-        Tue, 01 Dec 2026 10:01:12 -0800 (PST)
-Received: from linaro.org ([2a02:2454:ff25:4f10:dbbb:7544:9b05:5bdd])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm60491484f8f.45.2026.12.01.10.01.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 10:01:12 -0800 (PST)
-Date: Tue, 1 Dec 2026 19:00:55 +0100
-From: Stephan Gerhold <stephan.gerhold@linaro.org>
-To: Vladimir Bely <vlwwwwww@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: msm8916: Add mdp0-mem interconnect to
- mdss_mdp
-Message-ID: <aw8LV05wdcpOf5St@linaro.org>
-References: <20261128235912.978710-1-vlwwwwww@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2TdRdQ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4790E1F00893;
+	Tue,  1 Dec 2026 18:04:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796148284;
+	bh=C8jQ5PxHe78VIcPe+TrTW+hgXBeBTNWnhvB0cPtwWNc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=S2TdRdQ5qusszekpPGiUD2Qqh3lWBVNOqJ1sjr2D1maaIXm2NpEdV4CVwZaVTuctH
+	 gVUd5ofBT4rXhhyZ3a2ep32hVM2NesCLUthzU0nVjg9f+4dmFKskfGN+Har9V2qsiJ
+	 JTguoMdqcpxpH14DD58x+n+GQwRSHx7/SjeZz+yjfUOiBaR6KHMQabnPYSQ+pu4Ss0
+	 dXKVmIcyL6p4704nOHviey88iz9PkjdVwAxM2HYOMn1khogdRcxcCPY+zywGjdECTX
+	 OUQdN4prCpGTf88qIr9fAXXvQJdKVYTrFSQ8RTcnlPYKEIKNWHaOB/fb+MOST3kSdD
+	 vZwnvnlLpftEQ==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Gregory CLEMENT <gregory.clement@bootlin.com>, Vladimir Kondratiev
+ <vladimir.kondratiev@mobileye.com>, =?utf-8?Q?Beno=C3=AEt?= Monin
+ <benoit.monin@bootlin.com>, =?utf-8?Q?Th=C3=A9o?= Lebrun
+ <theo.lebrun@bootlin.com>, Radu
+ Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Thomas
+ Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, Gregory CLEMENT <gregory.clement@bootlin.com>
+Subject: Re: [PATCH v5 2/5] irqchip: irq-eyeq5-msi: add EyeQ5 PCIe MSI
+ controller driver
+In-Reply-To: <20261125-eyeq5_msi-v5-2-72346cd10736@bootlin.com>
+References: <20261125-eyeq5_msi-v5-0-72346cd10736@bootlin.com>
+ <20261125-eyeq5_msi-v5-2-72346cd10736@bootlin.com>
+Date: Tue, 01 Dec 2026 19:04:40 +0100
+Message-ID: <87jylsq3lz.ffs@fw13>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,46 +66,179 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128235912.978710-1-vlwwwwww@gmail.com>
+Content-Type: text/plain
 
-On Sun, Nov 29, 2026 at 02:59:12AM +0300, Vladimir Bely wrote:
-> MSM8916 already defines the bimc/snoc interconnect providers and the
-> qnoc-msm8916 driver is enabled by default on arm64, but the mdss_mdp node
-> is missing the mdp0-mem interconnect path.
-> 
-> Without it, mdp5 logs "No interconnect support may cause display
-> underflows!" on boot and does not vote for memory bus bandwidth, leading
-> to display interface underruns (MDP5_IRQ_INTF1_UNDER_RUN), vblank
-> timeouts, and subsequent IOMMU context faults under memory/I/O load.
-> 
+On Wed, Nov 25 2026 at 20:27, Gregory CLEMENT wrote:
+> +/*
+> + * The pending bit is write-one-to-cleared in eyeq_msi_isr() before the
+> + * vector is dispatched, so there is nothing left to acknowledge here.
+> + * handle_edge_irq() nevertheless requires an ack callback.
+> + */
+> +static void eyeq_msi_ack_irq(struct irq_data *data) { }
+> +
+> +static struct irq_chip eyeq_msi_irq_chip = {
+> +	.name			= "EyeQ5-MSI",
+> +	.irq_mask		= eyeq_msi_mask_irq,
+> +	.irq_unmask		= eyeq_msi_unmask_irq,
+> +	.irq_ack		= eyeq_msi_ack_irq,
+> +	.irq_compose_msi_msg	= eyeq_msi_compose_msg,
+> +#ifdef CONFIG_SMP
+> +	.irq_set_affinity	= irq_chip_redirect_set_affinity,
+> +#endif
+> +};
+> +
+> +static void eyeq_msi_isr(struct irq_desc *desc)
+> +{
+> +	struct irq_chip *parent_chip = irq_desc_get_chip(desc);
+> +	struct eyeq_msi *msi = irq_desc_get_handler_data(desc);
+> +	void __iomem *status_reg;
+> +	unsigned long pending;
+> +	unsigned long mask;
+> +	unsigned int bit;
+> +	unsigned int i;
 
-Is that something you actually reproduced or just a theory based on the
-harmless log message? The current setup has been used on hundreds of
-devices over the past years and I have never seen any reports of actual
-display underflows.
+Please put same types into one line and bring the variable declarations
+into the scope in which they are used.
 
-The reason why it should work fine without this property is that the
-MSM8916 interconnect driver does not have .sync_state() defined, so
-effectively we should run with all interconnect clocks maxed all the
-time.
++
+> +	guard_chained_irq(parent_chip, desc);
+> +
+> +	status_reg = msi->gcsr_base + GCSR_IRQSTATUS;
+> +
+> +	for (i = 0; i < EYEQ_MSI_MAX_DRAIN; i++) {
 
-It would be nice to enable proper interconnect scaling on these older
-SoCs, but in practice this is a "all or nothing" thing. All drivers must
-vote for neccessary bandwidth or we'll run into bad performance as soon
-as the display gets disabled.
+        for (int i ...) {
+> +		pending = FIELD_GET(GCSR_IRQSTATUS_MASK, readw(status_reg));
 
-I would expect that adding individual interconnect properties without
-enabling sync_state() makes no or only very little difference in
-practice. On the other hand, it adds yet another setup that we will need
-to support for DT ABI compatibility later. The current setup is easy to
-detect because there are no interconnect consumers at all, merging this
-patch would make this more complex.
+                unsigned long mask, pending = ....
 
-Investigating which drivers currently still lack interconnect support in
-msm8916.dtsi and adding support for these would be much appreciated on
-the other hand. :-)
+> +		if (!pending)
+> +			break;
+> +
+> +		/*
+> +		 * Masked vectors must stay pending in GCSR_IRQSTATUS: unmasking
+> +		 * them must re-assert the top-level IRQ. Only dispatch and ack
+> +		 * the bits that are currently unmasked.
+> +		 */
+> +		mask = FIELD_GET(GCSR_IRQMASK_MASK,
+> +				 readw(msi->gcsr_base + GCSR_IRQMASK));
+> +		pending &= mask;
+
+That's wishful thinking....
+
+> +		if (!pending)
+> +			break;
+> +
+> +		/*
+> +		 * Write-one-to-clear status register.
+> +		 */
+> +		writew(FIELD_PREP(GCSR_IRQSTATUS_MASK, pending), status_reg);
+> +
+> +		for_each_set_bit(bit, &pending, EYEQ_MSI_MAX_VECTORS) {
+> +			if (!generic_handle_demux_domain_irq(msi->msi_domain, bit))
+> +				pr_err_ratelimited("unmapped MSI interrupt %u\n", bit);
+> +		}
+
+... because:
+
+disable_irq()
+   __disable_irq_nosync()
+        guard(irqdesc)
+        irq_disable(desc, @mask = irq_settings_disable_unlazy(desc))
+	   if (irqd_irq_disabled(irqd)) {
+                // Not taken
+                ...
+                return;
+           }
+A:         irq_state_set_disabled();
+           if (chip->irq_disable)
+B:           	chip->irq_disable();
+           if (mask)
+C:          	mask();
+
+   synchronize_irq();
+
+So with DISABLE_UNLAZY not set and no irq_disable() callback in the chip
+disable_irq() will only set the state to disabled.
+
+So if the demultiplex interrupt is raised after #A and handled (same or
+other CPU) then the readout of the mask register will have the interrupt
+unmasked, so it's acknowledged and the handler invoked.
+
+The handler observes disabled state, masks the interrupt, marks it
+PENDING and returns w/o invoking the device interrupt handler. Interrupt
+is lost. This is guaranteed to happen and if so it will be really hard
+to diagnose.
+
+Even if you set DISABLE_UNLAZY or add an irq_disable() callback this
+won't work because the demultiplex interrupt on a different CPU will
+still be able to observe the unmasked state in the mask register between
+#A and #B/ #C. The edge handler will behave exactly the same way as
+described above and the interrupt is lost. Just the race window becomes
+smaller and therefore even harder to debug.
+
+The problem is that the demultiplex handler and the device interrupt
+management are not synchronized in any way and you can't do anything
+about that.
+
+So either you enable software resend or you do the following:
+
+1) Implement the irq_pre_redirect() callback in the chip
+
+   if (!irqd_irq_disabled(irqd) || irqd_irq_masked(irqd))
+   	return;
+
+   guard(raw_spinlock)(&msi->lock);
+   // Mask in hardware
+   mask(THIS_BIT);
+   // Ensure the state is correct otherwise irq_enable() -> unmask()
+   // will not work...
+   irqd_set_masked(irqd);
+
+   This ensures that on redirect to a different CPU the interrupt is
+   masked and does not resurface in the demultiplexer. It will still be
+   handled, but the edge handler will leave when it still observes
+   disabled state.
+
+2) Implement a proper ACK callback in the eyeq_msi_irq_chip which takes
+   the state into account:
+
+   if (irqd_irq_disabled(irqd))
+   	return;
+
+   guard(raw_spinlock)(&msi->lock);
+   ack(THIS_BIT);
+
+   This prevents the ACK to be issued when the interrupt is disabled.
+
+#1 and #2 are properly serialized with the interrupt descriptor lock
+against a concurrent irq_disable().
+
+3) Remove the bulk acknowledge from the chained handler and do
+
+	if (!generic_handle_demux_domain_irq(...)) {
+		guard(raw_spinlock)(&msi->lock);
+		__eyeq_msi_mask_irq(msi, bit);
+                __eyeq_msi_ack_irq(msi, bit);
+        }
+
+   to silence spurious unmapped interrupts.
+
+That still leaves you with the MASK register readout racing against a
+concurrent write, but that's not an issue because that just results in
+one pointless edge handler invocation.
+
+You also can spare the hardware read and cache the mask register content
+in struct eyeq_msi in mask() and unmask(). You don't have to take
+msi->lock in the demux handler because that'd be just a cosmetic
+exercise w/o any actual serialization value. So you can do the writes in
+mask/unmask() under the lock with WRITE_ONCE() and use READ_ONCE() in
+the demux handler. I would do that anyway because that avoids the read
+in mask/unmask() too.
 
 Thanks,
-Stephan
+
+        tglx
+
+
+
