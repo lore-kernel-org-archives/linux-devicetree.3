@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796154288;
-	b=r69KRbEMdxrdv4lrx/E8qgnWJr0dRuWoiKgDh0He+xozVU3Y5GbmmgYYCoVwuluVNWM+
-	 sSaJKUd57mp2ryooU07wSSLa5B0jkrZIyCarowyBY+NWuzx9bWW8I5Vz3hEUHruVpmQBT
-	 T0msCEtajYGDxOzso7nb3J3LEtFZYHNGhpI2LHbEs6dtUkOfgG4DRWYSPGEqOe0Dqu5WD
-	 hPwC4TOc5xIAfFSIhmYIIoIOxEPJydam1KBTP4tim5rY/Kh6UP7nJqBZABlVQMFFeGXbu
-	 DTXNA/TNsbNMiZgdYclhqB2fMqIOYEVb/aLBJlIWkJmijt4SSOoVPMPIwrOWYz0G1Pw==
+	t=1796154294;
+	b=zEgG7mWfVpdUlkPF0YQJEnRgrHClyPgPgp4PnkEi0v0iAW4ypuL5Fw28YQkg4P6cNxPX
+	 WLK75Ke+ByJ+LImPKEZ42cAmzysYnCEnsk1CcINRh4auQWB8pxWNLBgX9/yRYKOCfHIwm
+	 gwdA2A4yW3Cfa2P3vQOoFzIXJoUIip8GMl/dNT4CPRh6kXVoPMJC070NT0VjC+W2UqZRH
+	 LK5X6o40qtDFSTzhNoe+fgoWBzdk9BHO4PM17xkFIWZEfEMVcBu6MR9stxl9GCjHQGfMD
+	 jeRRo2yW3S/u3tQHuue90ie7Ch/0yP8WpWZrU5MUUlnoUCoZrKsbSJ96sV93GfqXmDQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154294;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4Uhjs/hrwye1aJ+wAqEcZH1U19fjRRGhaFQzMr2cQiM=;
-	b=rydSRJUCPiIoSyh7bOixEeCMUR+QliTkp2+AuOJGSLNWvGAHab2MTQjvsIQoluW9iK8u
-	 3/KutvkS6RfEe4tzixTz1CGXaOkHFRozz2poqHZuGMJ4vu5VRR5U4+6USsIdrq9XhXcfL
-	 A8EwpHnlP7t2t2Ch/l1esx3qYhZOltle2XL9httj4mD/xiVvBzS62qI6HUShpAtkO5zep
-	 Pt1DTfbYgllnJH5G0iFN4RNg7Vc4mBCgEGIo6Y/aQRfETRll9GxlEHRVkHVzQkOAvanep
-	 w+dupLqmBSIuE025mWkLc2Fu07q+whkT4Ekq4XN4oIvTHxnjbJIFHA42MTcUZ6coEPw==
+	bh=Ozbyv30nG/UkcseEvvfliwUVP5Bqt9QEVOXmsw2VUoM=;
+	b=FnPydRZkLXzZtJfYBh4ATKmD67NIKnV4jxRAQT3lZ4HBCbH1WNfUxriBo38FX4ftiXDZ
+	 hDBFb9F55EA//K/jMYAzFPdYqxeaBtSRXGaF1ScL1LbQV+Nwqnlsy8BPpuq63QDsGcuAz
+	 IZS/Z5ji+u7IXPHZ2cwxDW9mguqR3AcZrj4ylYZ4OXRWtlIf6GhfeCUcqAA/bodkvItFb
+	 cfTHgSII36cCoDPthsgRZKkMlGxmuAbvIsx22ks7slO0G+CNGI+tHW18x6XZgOAyuxHVv
+	 ccn0fnoeySfcwQJWsgfD3ubIgyDjJSbWNIY9EuwomfYmgiWUjubLGd5piIFWMTaqhiw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OBBJOuG2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtTvEY1G;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E51606A32A;
-	Tue,  1 Dec 2026 19:44:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDEE060A380F;
+	Tue,  1 Dec 2026 19:44:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OBBJOuG2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtTvEY1G
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796154288;
-	b=i+ipMi/JdsG112c9KJ7XISiO6ImU2R8fS9eQ3/x9LSjiadSnZFNtePyOtoFbxs1Ot0FO
-	 BG8BAntPE43HhPSVg8YlJsydLhtlCYp5K0Gf60FWZd+CnqHE7SgZZ7KslNicpk/cp4d5H
-	 ygxdAYpyaaO7XITgAwI750j7O3d3rI+xs43lnkUYWeQZEEr1QytRkhkWYVkKiFDNIgkkN
-	 39SSQYejiOH+t9eo/rtZRj/oj5NYrsCn2jspmjnlX9nzfwEnmvlSO+QQsQpZYhLY/u/VF
-	 vM7a4Jap1DlXTvpYt7rE9UZXW+8JNcPBH9oKRhnXx5SfFLNX12p/TcDcjNUuy3UCSTA==
+	t=1796154293;
+	b=lU9JuRyYtFRKtnKMwyTWaogw7KZkPxO8ehQrJ3tpMewKuecrh5boq00R1YGcOS3gPEXZ
+	 1vEx1MglxDWMaSzHieqzXFSNX9FlcsdmwI2XAxU5AhI0k8FBaAiB/+8/XSzZ1TGbnseSl
+	 U5m0t+/IWo8RCOw3h8TwJsyyDJyDSD1Bq26tNHXirphGwAjg0tAlNcDlI84jeLHjHSd7f
+	 zRSDULxdkP67qbh5Zrb6WUM6/ipLpLT21JEmwdIZ0+NT81FnSUFIcXGgFJBu0VjtUdF6l
+	 AWB/bmDNv8BVeil5txZRiixvofFY9hXFsQxe//V1qU2iUZmUAlsrAggg60zZR9VZcnA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796154288;
+	c=relaxed/relaxed; t=1796154293;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4Uhjs/hrwye1aJ+wAqEcZH1U19fjRRGhaFQzMr2cQiM=;
-	b=02P9Pvm2Os6uOEOBD5YDO/l72fwGaLogZwbFhptoRaB6Ar6Z7DEGs8Wt16ZF1rKlUiVw
-	 cMCr9tMOjHJrU1TsKUsYDIpDNUsw/cFVvLBzrnHljvCmRzd6yjdvZOct0Rpqjp8KY5n/E
-	 IUNwFK2mwuSQ0/hc9at9oFHOjMl9fbbqw2mUkNhDLhimbledPEPh5sDD/cZsiwpL1K2bj
-	 +n1o7YOEvZzQfQSdqo+U8xCJGmQgIrxWXyclOol4MPTMa/YTw9/ZI2VTLrfpYd/brLfh4
-	 2Wm1Lh5fYPrMim0Y6olwioIovDmwhN7wLr5+vwR33S1g9ru4kO7rh+cukhlm4IEE79w==
+	bh=Ozbyv30nG/UkcseEvvfliwUVP5Bqt9QEVOXmsw2VUoM=;
+	b=nptS5XEUlsTW5Gmc3NTk4sxwmAsVi1HHIIPVyvpj1u62KUGHjjJy6aaSQOC4miQt3jE9
+	 llA7/16vvCPPwgtPay3A0flFrk6Q6nazoR4Vn1ewVSQBsqUqT/+joglY2ZbSEPKAYcFK9
+	 iRe/GoQiAnCDC1pDTQst9j949pdlkvqjia+0ZvjiHxdBaQCT4uYpBoZ3va1YnRswYDoUL
+	 booiuRDVtBLS3hOb8NRNGQ2HE/jJrdyTpCE8E40kF9Jp3l9G0pOgS6ZqKAYigzQjHojl/
+	 XmQ4+qjC533IJ5TBONKrx4bHOfw74cacEngd4TFk0JtL1VDuTjYjz1tJUuCP2MfVjxw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 04DC21F0089B;
-	Tue,  1 Dec 2026 19:44:44 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CAE731F0089A;
+	Tue,  1 Dec 2026 19:44:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796154288;
-	bh=4Uhjs/hrwye1aJ+wAqEcZH1U19fjRRGhaFQzMr2cQiM=;
+	s=k20260515; t=1796154293;
+	bh=Ozbyv30nG/UkcseEvvfliwUVP5Bqt9QEVOXmsw2VUoM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OBBJOuG2Rc+DJ/tWHWoKkUA94XVQaBK60VACK1ml045B8e+f2rbsfbIOu+UWxRvHY
-	 fshSOnR/DZJRVs9xb1sk68Y48Qb1/WodjZanTZqw9KMfBP0bvDrThfmkQ+KjrJ2Ptw
-	 wHyELozxdCQ6QwHwO2M/YccmoUyqpbaLlWgFrGNAnY9v3Fm9egnbrmF5FhrYcubl92
-	 OPn3L+E9ijzSSYNxAxtpKNFT0ZTsQvaozhfpbNMdfukWbM7Ilrmi4ZvOL2XXng5qBW
-	 wVUZaOBMl//qYBEU4HcJ5VKGzhNHndahanW/8Xfc0566ZfwY/Hval+rgI+eX1NGIQR
-	 ISKpHx2OdBJxQ==
+	b=LtTvEY1GFhUqFNiWYAEEab2YGJUl3zqqu1IXX+98FBbF/uPqOMz4SHe8EW/S69Nuo
+	 Qt8DvA2YoOjrn5nsKy6bX6emjz1o36HdyY32/BDLrMX2dgO55rTS3AsRrLltUYZ7+3
+	 BBxmYeGR3f/RWNzRhVhkMzMlaKJ3ei+30BvMvft0T1jq2h2mbIIHZY/rXmhMjmK9tm
+	 sR2wNwfED1bbTozSsUIzvPkjE32Uv3yx+iJTvVIa+s8EE2IJnxM2/qYCF/9MQXG2Mn
+	 l1D0xd3GSLlfnGSGauF3RX4edUINBo32ZbvmvjUuXq1yxZE1D8Qt1px3kbR6tuwbM+
+	 nlNvjw4/9fBRw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 813154F03F;
+	by lkml.kernel.org (Postfix) with ESMTP id 554294F03B;
 	Tue,  1 Dec 2026 19:44:43 +0000 (UTC)
 From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
-Date: Tue, 01 Dec 2026 22:43:46 +0300
-Subject: [PATCH v9 4/8] dt-bindings: clock: qcom,a53pll: Add MSM8952
+Date: Tue, 01 Dec 2026 22:43:45 +0300
+Subject: [PATCH v9 3/8] dt-bindings: mailbox: qcom: Add MSM8952 APCS
  compatible
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-msm8952-initial-support-v9-4-06eea7c97f69@mainlining.org>
+Message-Id: <20261201-msm8952-initial-support-v9-3-06eea7c97f69@mainlining.org>
 References: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
 In-Reply-To: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
 To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
@@ -116,11 +116,11 @@ Cc: David Heidelberg <david@ixit.cz>, phone-devel@vger.kernel.org,
  Muzaffer Kadir <muzafferkadir@mainlining.org>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796154276; l=1455;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796154276; l=1080;
  i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
- bh=ZxzVc819a1JakrVgnSnjMRnsK86k0KqpBEnwlvVkoLc=;
- b=fCp4gmcAC/jhg+wH7G2SNieXHBVs62GsLijOU1K3neotZyhAYkdgNnxmaGQwFNsjUG+ymOO6B
- yctvX2abD7zBp4rsIT5QGboFK48O0T8yZTvnGPMGQSuAZ5VRdd1xw+S
+ bh=I16+XN8K8rNfKU1L0bsdcINi1E7crcKCXkZEZKHHdNY=;
+ b=RjOTv+tAZVnj3lWmqIfhXhNp1zf2bRxmdZ0xOg5/yAUCZk66hoOgIFFbVBl+DGVPAmsHdnzj+
+ NIOKpD0tliHCI3iDkKsxlLVapTrlFSnaYJsjEg67xMWX890hYnuJbP/
 X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
  pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
 X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
@@ -131,50 +131,30 @@ Content-Transfer-Encoding: 7bit
 
 From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-Document the a53pll found on MSM8952.
+Document the APCS mailbox compatible for the MSM8952.
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
 ---
- .../devicetree/bindings/clock/qcom,a53pll.yaml     | 25 +++++++++++++---------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+ Documentation/devicetree/bindings/mailbox/qcom,apcs-kpss-global.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml b/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml
-index 1eec77e75a0a..4abfaa24bc71 100644
---- a/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml
-+++ b/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml
-@@ -15,16 +15,21 @@ description:
- 
- properties:
-   compatible:
--    enum:
--      - qcom,ipq5018-a53pll
--      - qcom,ipq5210-a53pll
--      - qcom,ipq5332-a53pll
--      - qcom,ipq6018-a53pll
--      - qcom,ipq8074-a53pll
--      - qcom,ipq9574-a73pll
--      - qcom,msm8226-a7pll
--      - qcom,msm8916-a53pll
--      - qcom,msm8939-a53pll
-+    oneOf:
-+      - enum:
-+          - qcom,ipq5018-a53pll
-+          - qcom,ipq5210-a53pll
-+          - qcom,ipq5332-a53pll
-+          - qcom,ipq6018-a53pll
-+          - qcom,ipq8074-a53pll
-+          - qcom,ipq9574-a73pll
-+          - qcom,msm8226-a7pll
-+          - qcom,msm8916-a53pll
-+          - qcom,msm8939-a53pll
+diff --git a/Documentation/devicetree/bindings/mailbox/qcom,apcs-kpss-global.yaml b/Documentation/devicetree/bindings/mailbox/qcom,apcs-kpss-global.yaml
+index 5110363a0717..c2b0d7394f36 100644
+--- a/Documentation/devicetree/bindings/mailbox/qcom,apcs-kpss-global.yaml
++++ b/Documentation/devicetree/bindings/mailbox/qcom,apcs-kpss-global.yaml
+@@ -31,6 +31,11 @@ properties:
+               - qcom,qcs404-apcs-apps-global
+           - const: qcom,msm8916-apcs-kpss-global
+           - const: syscon
 +      - items:
 +          - enum:
-+              - qcom,msm8952-a53pll
-+          - const: qcom,msm8939-a53pll
- 
-   reg:
-     maxItems: 1
++              - qcom,msm8952-apcs-kpss-global
++          - const: qcom,msm8939-apcs-kpss-global
++          - const: syscon
+       - items:
+           - enum:
+               - qcom,msm8974-apcs-kpss-global
 
 -- 
 2.56.1
