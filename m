@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167714;
-	b=ROjuDZRNPZPGT6y0JVI+Lv+KWV4fc5DE9nh+3Uer/KtQ25VyP72HAJLCmLA4uRw2nNa2
-	 KO+M9zqdEew8zE5p96yQdN2f2CPfrwUk7weRAVSCdAISw6hCZfiRzjXhwwpGdE+C2xAD7
-	 ZTP4Kz5yPRz/pAuRpkGC9k/BHxKacGtgpUyBwi0pyBdh5pUUt/DzADnHYuSoA8HRrBviB
-	 NryqpHkOr5QziOWY8UCWl7nLhZPawvF277kyxIdvwZDlzBFZoOEK2J744lQOFC3yZQUHM
-	 bidI9/E9SaxlDwraxY/O7fm0mEH0dYLEBJX5UYRkSl1CRcrV9VjS/Qm4HzlOOLrPs/Q==
+	t=1796167777;
+	b=god7mSHhO8B5u8mcmxi6TfXxjRgh4WMqVpZ9xoo8OEOObvEdkG6c9+DKbHz9PkRMHtdC
+	 4HBBv1IQ5Jc7BarkV3/1KoT3txT4lQVUbvyEhDEhcDmTBscamOhX+B0+c89tmgCIaPJZM
+	 lL31LozyEksQ7dxnfuX2FESoo7UZaYcdwCEnu/PCIjI8ccY2YvPX+gSrsXc7STEibh592
+	 ER08Itw6Ioy4Y14ZDkOSEEGNOMY/wQIxEhaUsfo+kcVTshDsyxjXgrAImGnbpgzNn+Rps
+	 AV56Yzn9Q9QNIB7TGe2wAMm3pvampr6RtUCWN/ANPmSX6DgxKiEMTjWQE7vNILF4t9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167777;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ohcvzDO85PYo7aHqr1pJDXyVQVN3kEUifrrHuqTsFVs=;
-	b=EVrlfdqmoIoA2LICV+QNmGBDn7cAJBrlXVKgnM/UMLjFpiDy10InWreZCAJDpCzqSIYU
-	 snGw3NPndbbVeMfoI+85v8aKCFONlEY8cAxkbpeuIeKdImelLBMSmJlAuxG9LfyftT2VZ
-	 oZywsCTR+nQibNyQ7+wzIFk6CM9/MbZgJbg0sU3tRFTLYNEqU/XNFG7fI/RhTyWc1i0Gg
-	 jItFqoNpqXGxUK2GHyZu0G0t10cU7eo9n24crqCaSamudVs2EGzMVkEEoAoUT6A1wSl2s
-	 4mDhcUONDdnUEaie6JBLEm7bCceRZRrKMvD85/PuNPG49XntB0Sc7EVeel1KpCfHS8w==
+	bh=F0P7sAlqVo8vuuU2cfT7S4Il8O4wQfaaOv7/IAIHoRo=;
+	b=nDmFjFX6efE7GXZfPs0dY16r0dlVWesnrGDllAup9ApOOAcPoAgxqle7ksYCDak8e+5C
+	 Ja7FKNP7AG8iukTDSYqVuJ7bz7IcsAiqGwrZRS1G5gGzfLLzCL2pHOAH21dR62BFLk28P
+	 1/DfYngvCY2zZOzSys/TsD5WuOZNnxw4ga27Kpfq84QlyGydUSQe5JLg4oj9rCSF5/QY6
+	 WomQMpdybtjEqiSfNVyiTNlHkNukk+GO4yASSeYqSGeQMGn32MLlBMUUHNmlN2S5ujxfO
+	 zDVsKe0czeXBdhn76ZasS/rQwK521vzLArHvDpaWuc6GeVDSZLZW8aALkDtVtbi5dTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yby3F6ZD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2HEQHhc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D669C606A320;
-	Tue,  1 Dec 2026 23:28:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37CCC606A31A;
+	Tue,  1 Dec 2026 23:29:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yby3F6ZD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4B11F00897;
-	Tue,  1 Dec 2026 23:28:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2HEQHhc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0DB71F000C1;
+	Tue,  1 Dec 2026 23:29:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167714;
-	bh=ohcvzDO85PYo7aHqr1pJDXyVQVN3kEUifrrHuqTsFVs=;
+	s=k20260515; t=1796167777;
+	bh=F0P7sAlqVo8vuuU2cfT7S4Il8O4wQfaaOv7/IAIHoRo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Yby3F6ZDNn1xUrsG+sLbQQ5o+GPo/saG9g4GmBXPaBHi1gV/Y7HKm5z/SsknUI9IZ
-	 J/wKyrFguMrIUgSxyAHralCYQROz/AehlR9m3Ouh1YGgZFDtelfga0RKFpC6D4bYHa
-	 SEdbqdJ50Bj7hH81wW/xlI0Fk6BjkCPryPF2A6wtKzqo2P9XyJQSJnTqoEn89iL9P8
-	 fF3n32TKDmu8qAV0zDHqLlYSnzNVu8PgIb/jVRTOg9UkDBlowCt4DKyOQP/SYxKSV5
-	 8cJfVdL5X5s5Sw6xtEqMD6sTLb0E+0SiP9PD9ZKZntlvkoMhBpdKGcrnxQjnvg7k5R
-	 9astEQEsUs4Hw==
-Date: Tue, 1 Dec 2026 17:28:28 -0600
+	b=a2HEQHhcyx2Uz5/hQIvTgyVLisynsZLu9SjqYrJ1RLwGnt6C+1O5KGBXRNJbfLyz7
+	 aRh9vPEH8DntKg8uMUUo6DeWzeqcfdpaJl2UlPfPAX4H2lPMv/TdtSkEjRTv5AxnwT
+	 +PXjOy30idw/V4MQiDp8TeSacJsb4ReBY2AlgSGElL+bXQea4nRJnwf64AvAQRSeE+
+	 oPbQ9lhf3TWqq3tCKG0XbHBwoZ/hhWGVrUqFCsU5vE8YzfFgEaByndxZMMfGS7mVza
+	 xPqgyFaXvbu96hBa1EnJGrcTuY4hxxbtv+w73WAbhNe8HuIfdipuiiM2447OTmbake
+	 3W4JcoePLYKPg==
+Date: Tue, 1 Dec 2026 17:29:34 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Michael Reeves <michael.reeves077@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, Lee Jones <lee@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, mfd@lists.linux.dev,
-	Conor Dooley <conor+dt@kernel.org>, Janne Grunau <j@jannau.net>,
-	Stephen Boyd <sboyd@kernel.org>, linux-kernel@vger.kernel.org,
-	Neal Gompa <neal@gompa.dev>, asahi@lists.linux.dev,
-	devicetree@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>,
-	Sasha Finkelstein <k@chaosmail.tech>, Sven Peter <sven@kernel.org>
-Subject: Re: [PATCH 1/4] dt-bindings: spmi: apple,spmi: Add t8122-spmi
- compatible
-Message-ID: <179616770819.764826.14750119123347845182.robh@kernel.org>
-References: <20261121-t8122-smc-dt-v1-0-898f3f5d6228@gmail.com>
- <20261121-t8122-smc-dt-v1-1-898f3f5d6228@gmail.com>
+To: Patrick Fischer <admin@tsv-stahl-riesa.de>
+Cc: Bruce Robertson <brucer42@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	devicetree@vger.kernel.org, David Heidelberg <david@ixit.cz>,
+	Svyatoslav Ryhel <clamor95@gmail.com>,
+	Dmitry Osipenko <digetx@gmail.com>, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mithil Bavishi <bavishimithil@gmail.com>,
+	Martin =?iso-8859-1?Q?J=FCcker?= <martin.juecker@gmail.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>
+Subject: Re: [PATCH 1/3] dt-bindings: power: supply: summit,smb347: Clarify
+ the USB current limit
+Message-ID: <179616777391.766452.11732480502224212331.robh@kernel.org>
+References: <20261121-upstream-smb347-apsd-v1-0-ca46b92bfd44@tsv-stahl-riesa.de>
+ <20261121-upstream-smb347-apsd-v1-1-ca46b92bfd44@tsv-stahl-riesa.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,21 +68,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261121-t8122-smc-dt-v1-1-898f3f5d6228@gmail.com>
+In-Reply-To: <20261121-upstream-smb347-apsd-v1-1-ca46b92bfd44@tsv-stahl-riesa.de>
 
 
-On Sat, 21 Nov 2026 08:34:15 +0000, Michael Reeves wrote:
-> From: Sasha Finkelstein <k@chaosmail.tech>
+On Sat, 21 Nov 2026 10:30:20 +0100, Patrick Fischer wrote:
+> The SMB347 detects whether its USB input is connected to a standard
+> downstream port, a charging downstream port or a dedicated charger.
+> The input current limit then depends on the port type: a PC port must
+> not be loaded with the current a dedicated charger can deliver.
 > 
-> Add the apple,t8122-spmi compatible for the SPMI controller on the Apple
-> M3 (T8122) SoC, which is compatible with apple,t8103-spmi.
+> Describe "summit,usb-current-limit-microamp" as the limit with a
+> dedicated charger, which is what boards set it to today (1.8 A on
+> exynos4412-p4note and omap4-samsung-espresso10).
 > 
-> Signed-off-by: Sasha Finkelstein <k@chaosmail.tech>
-> Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
+> Signed-off-by: Patrick Fischer <admin@tsv-stahl-riesa.de>
 > ---
->  Documentation/devicetree/bindings/spmi/apple,spmi.yaml | 1 +
->  1 file changed, 1 insertion(+)
+>  .../devicetree/bindings/power/supply/summit,smb347-charger.yaml      | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
 > 
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
