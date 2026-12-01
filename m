@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796153994;
-	b=Xg9ohtyg4L/Jr/62jOkOgDZMNWDbSuTjku/UOiKUaXUNybnHc45fg4bpP4sTDtvIjQ7D
-	 dybD1qS/IkSK4TWk/sQ7aGflCzk/g67gNc0TVsp1XZASZpLP4JjhhYhnGJXk9r3OkyDP3
-	 lfecXMCG8KHtDAZWqAkeXkKMUri0jovAOGe7s/ns0MnpCoes/iJRNvPeS+8S9Ot05dxae
-	 COaK9DR9P06LovIk5fIBczFGcpmqjRLiju420vI0bq+nl4XyXSvvVqdJS/2Jwb+7bORZ1
-	 WeKakUrt2XCBKQr3yTHh9BMSGRpNPjKpCsQJtwyScuyxoLB274XTEM9fm5Jyt28CEZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153994;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZYKvVjqnLJVSLghoEvF1A/ND5w4j3QwrzaMHuCkCU84=;
-	b=ETSOCMjr1vuUcPrZH7WW6U76LZlFkLQAGAdByUSljuAR3KBLzJnSPT9uVh8Iqm1TYXEU
-	 /fSdlFABuCAm6PHoCvVAWdQ/Jzu+m3mcQee7nTTO7TY2IGOmp5JRkgo2kDTaOE0ajeYxi
-	 I2HYCQT/7IhqQFsEv5ICeFa+aQsjMDonfP2xIlt4UV5MwQGpNNVbUZICETJFREZaaWOoy
-	 yIjJIrIJ2Gjo0lZKZE8C/PJ5xbsAmurgaSLKGcEh0kxDNASCZtQw5R8J80ZXWcyQu6Na9
-	 o7havdSVL4L70n02lmc/TiaWbCX3xXljOScUi0IBwDjnAlcZNEtQ8eQGhmyCI4a1aYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNIxW2rs;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796154285;
+	b=TnXtnHqrIJyzBK57hjJld2GPnNxY9Tcy+j4C2VHiI4xDL9k/frkgIygtXZuHb1HAAIKq
+	 1ooaDZBpngJjZTbv9AuRxsflDWe3yendzpRPqK6VHO6dsmFitcli16SfVMAuftsRusrbm
+	 BGjFmK7OIg5LcPZ0uW6zU9VLu5GwqZQm4CqqsECsm7FSosIcjr0iw90UH07Hvw1SitmXz
+	 f9xpThcq/igGzDu03gP8Tvmdxwrcab1FXiaZTV/023nRE1b+dSNp5f1+hEaRhh2gpdTe8
+	 J67BtcjaoVUhLkjPOaFtTH4GPpZwK11dKthusEcCefD6zrZZKA7TSls2GX/KF8b31gA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154285;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tiTRNn7H1EPm+ZEH/Wh+4fPBKtmbOXjSz3DwI7DKQB8=;
+	b=oGQpIRCZXP1yZZQT1EZSM0jsdCMLjJrO0p6GTpCsXEvLy1jRpoAgskCyHvR2ByMkDQ/p
+	 iKW2h5BOCIp+reGi6+tM+J2djZdujZGeGkYuiZJHOuDwKpFK8xktmdeTib2b0h1AdfD4N
+	 u28P+Vqq/45fRwj2hXqH4wLuE+luceUS9CUI2TZbugX5LYsmYVe0VaPkzS9DjPQGfPfCM
+	 LQMrsxkMlAhKYzNAHbIAnKdHUJqrVG0t5k6RfkZVzXZ5Q+NxIyPZKTaNEo7eKKvWxnjfc
+	 H1G+ZTp+6iaKWKlZFj7NRlbX4uI6fTcX9BE8tbirW8sFw3JBjcqBv+vt6Xc6ukM/DEQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bckzSZeR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40A76606A68E;
-	Tue,  1 Dec 2026 19:39:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1673F606A334;
+	Tue,  1 Dec 2026 19:44:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNIxW2rs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1ACB1F000C1;
-	Tue,  1 Dec 2026 19:39:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bckzSZeR
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796154284;
+	b=jqo4rZ8m/ogSFz+dBXJHX0SYx9/j7aZ6XEM0I0uU9anGI4c3OX8X8MxJmyKB3trhUFan
+	 mQgGKRKkodG40Jw5wU2wLE1FkuANYkVb4Okc1SLEP4vme6K9DnDLVOJvKq7LFiQ/mtn4C
+	 pk91o+/cEZiCRhhhRmUWo3NupIwTrmT8hSBadWGz+PXVfJ/2bCNptV2CPLfgeQ4Tl41pp
+	 2R8Wa5wACmSifhhmI2pw7TFJVJqcJAWaoxJu36GFj86pocBTcTEXesOMuTc2CLyLNXrkj
+	 l7mTA3ho4Gfw8mJkRF59pr7jZpz0685CSnuayCbb038J2EGzDzd+HkQJEqtH3dU+RZg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796154284;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tiTRNn7H1EPm+ZEH/Wh+4fPBKtmbOXjSz3DwI7DKQB8=;
+	b=H1AqsPI432R788p485CzhJKm/G/YWMgaSjcQ+38vKu9qnl49I0b1WmDfyITWJZOVdIZ3
+	 35RV5c62qphpRXq2J/Zp8Nbvkdh6OuLeuQQx5prn0oJWVOc1d0KYbgbyCyZlF+rH0FkHy
+	 Z3TPfSZdAQT6FaywIG+uSzfOivYsOZZzktw0DTd17dN6rcp6EvAHf8VjWycUvn78N3jYl
+	 hO4aH1F17x1MqdyeLMzLQQalxBUmZqn2nh3WRrjLuV+sAvysVVGhnHkbwsELR2fFNjKs5
+	 0YfXmvl9b8iup7JGsIhVsB7sukpYVXrsp1zwzs+7YtK/zoXieuW31C6Njms86CRaNLw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A2C281F00898;
+	Tue,  1 Dec 2026 19:44:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153993;
-	bh=ZYKvVjqnLJVSLghoEvF1A/ND5w4j3QwrzaMHuCkCU84=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MNIxW2rsWynhxwjV8oSDUVs/FXaqxOpBZn6d9Pyr/TzozjqYv9Imi5B604A8Wue3V
-	 8NVo4RYeVE13jTKsB+c8RSEHDPYgCB/VGuktysInzrKuKzOg0aeMJVDfpJNVHK0HsO
-	 OkONdLzc4oHq4+VoXYo2mN3ZBjDwivWJZKfCUV7khWkkkDbkmbj2D0XSIbF2neAOXt
-	 9RXUIW8j2QfSY0Nf3YiibaCtT7u3VDNEmNdAk31mihBVTmclyS9AC410t3ioePoeGz
-	 QNXX+LnWSH7CgcvohmDPWv0bAfk2R+8R6Vr4twidt0Fe7aYye7vDy0ZR2Cms7aqdR5
-	 x7rnXdimTFo4A==
-Date: Tue, 1 Dec 2026 13:39:51 -0600
-From: Rob Herring <robh@kernel.org>
-To: Bruno Thomsen <bruno.thomsen@gmail.com>
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org,
-	Guenter Roeck <linux@roeck-us.net>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH v2 1/2] dt-bindings: hwmon: ti,tmp401: Add channel nodes
- with label property
-Message-ID: <20261201193951.GA3001445-robh@kernel.org>
-References: <20261118174334.18759-1-bruno.thomsen@gmail.com>
+	s=k20260515; t=1796154284;
+	bh=tiTRNn7H1EPm+ZEH/Wh+4fPBKtmbOXjSz3DwI7DKQB8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=bckzSZeRlhVm5IwtopWFk2gg+JCflhtaP9QuZ2nEjTS9z/z6cpwJaco52ja+Spb/h
+	 wZlsPItPuNt+m/OzPolI1NKz85UkDTxzgNIxIA8dHruTBVmoet2AUCodrdRez2cqC9
+	 LmRhQRDFzdtu8qJPkZvGninKdzQfkipaeSbRPp9LCmjPykwqyd7cIvd7DKCROrEwtk
+	 8Eo6Y/WP9Jd7piuo1vYhNpFxrKvJbiLmU4r6uUdvMuRSm8mUikQRPHP/gKCiJi/zDJ
+	 iRgqaP9kF8D5yAS2NrslyD/3DdU6cBqPYU/z+9oasVmQhA8S/RNtldVCKlqJ3vfKr9
+	 GsAnBFtk9VRLA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2D0C34F037;
+	Tue,  1 Dec 2026 19:44:43 +0000 (UTC)
+From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
+Date: Tue, 01 Dec 2026 22:43:44 +0300
+Subject: [PATCH v9 2/8] dt-bindings: sram: qcom,imem: Document MSM8952
+ compatible
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,133 +83,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261118174334.18759-1-bruno.thomsen@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-msm8952-initial-support-v9-2-06eea7c97f69@mainlining.org>
+References: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
+In-Reply-To: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
+To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Krishna Manikandan <quic_mkrishn@quicinc.com>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Kees Cook <kees@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, 
+ "Guilherme G. Piccoli" <gpiccoli@igalia.com>
+Cc: David Heidelberg <david@ixit.cz>, phone-devel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, iommu@lists.linux.dev, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, linux-remoteproc@vger.kernel.org, 
+ Muzaffer Kadir <muzafferkadir@mainlining.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796154276; l=823;
+ i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
+ bh=39+Gp9Wq/qJwvR2dbrfdueZKHfkC3tilUc4B/XR/HF8=;
+ b=Qe64XLyaovASTL2EU7rLph8wPi+qKbdejlbfS+Pme1YE1OJTb1utRC3CGv8oD0vW1tcF6hFFF
+ VUoDCoG3mvYD/xIRC6q+JWHYlHM+vuHad0aJ7Hduy0u9dxdjzGSxcVa
+X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
+ pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
+X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
+ with auth_id=954
+X-Original-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Reply-To: muzafferkadir@mainlining.org
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 18, 2026 at 06:43:33PM +0100, Bruno Thomsen wrote:
-> TMP401, TMP411, TMP431 and TMP435 have one local and one remote
-> temperature channel; TMP432 has two remote channels. The local channel
-> measures the board where the chip sits and a remote channel measures
-> whatever diode is wired to it, so only the board design says what each
-> channel is.
-> 
-> kam,am335x-emperor-mini fits a TMP431 in place of the NXP SA56004 on
-> kam,am335x-emperor, at the same I2C address. On both boards the local
-> channel measures the baseboard and the remote channel the FPGA's
-> thermal diode. national,lm90.yaml already lets the SA56004 name its
-> channels through channel nodes with a label property; add the same
-> nodes to ti,tmp401 so the TMP431 channels get the same names.
-> 
-> Signed-off-by: Bruno Thomsen <bruno.thomsen@gmail.com>
-> ---
-> v1: https://lore.kernel.org/linux-hwmon/20260730133058.14731-1-bruno.thomsen@gmail.com/
-> 
-> Changes in v2:
-> - Rewrite commit message around the board that needs per-channel
->   labels, rather than referring to other bindings. (Krzysztof)
-> - Quote '#address-cells' and '#size-cells' consistently with the
->   patternProperties key. (Krzysztof)
-> - Drop the new example and extend the existing ti,tmp431 example with
->   the channel nodes instead. (Krzysztof)
-> - Reword subject: the patch adds channel nodes, not just a property.
-> - Rebase on the new "#thermal-sensor-cells" property, which moved
->   the patternProperties context.
-> 
-> The "kam,am335x-emperor" device tree series that consumes this is at
-> https://lore.kernel.org/linux-devicetree/20260318085420.7680-1-bruno.thomsen@gmail.com/
-> Its v2 adds "kam,am335x-emperor-mini", which uses these channel nodes.
-> ---
->  .../devicetree/bindings/hwmon/ti,tmp401.yaml  | 48 +++++++++++++++++++
->  1 file changed, 48 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/hwmon/ti,tmp401.yaml b/Documentation/devicetree/bindings/hwmon/ti,tmp401.yaml
-> index f283b567d5b6..b162bf8c043a 100644
-> --- a/Documentation/devicetree/bindings/hwmon/ti,tmp401.yaml
-> +++ b/Documentation/devicetree/bindings/hwmon/ti,tmp401.yaml
-> @@ -30,6 +30,12 @@ properties:
->    reg:
->      maxItems: 1
->  
-> +  "#address-cells":
-> +    const: 1
-> +
-> +  "#size-cells":
-> +    const: 0
-> +
->    ti,extended-range-enable:
->      description:
->        When set, this sensor measures over extended temperature range.
-> @@ -53,6 +59,26 @@ properties:
->    "#thermal-sensor-cells":
->      const: 1
->  
-> +patternProperties:
-> +  "^channel@([0-2])$":
+From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-Don't need ().
+Document the IMEM block found on the MSM8952.
 
-> +    type: object
-> +    description: Represents channels of the device and their specific configuration.
-> +
-> +    properties:
-> +      reg:
-> +        description: The channel number. 0 is local channel, 1-2 are remote channels.
-> +        items:
-> +          minimum: 0
-> +          maximum: 2
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
+---
+ Documentation/devicetree/bindings/sram/qcom,imem.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-This allows "reg = <0 1>;". Drop 'items' to prevent that.
+diff --git a/Documentation/devicetree/bindings/sram/qcom,imem.yaml b/Documentation/devicetree/bindings/sram/qcom,imem.yaml
+index 2f120376a8f4..5d7b226cc587 100644
+--- a/Documentation/devicetree/bindings/sram/qcom,imem.yaml
++++ b/Documentation/devicetree/bindings/sram/qcom,imem.yaml
+@@ -19,6 +19,7 @@ properties:
+       - enum:
+           - qcom,apq8064-imem
+           - qcom,msm8226-imem
++          - qcom,msm8952-imem
+           - qcom,msm8974-imem
+           - qcom,msm8976-imem
+           - qcom,qcs404-imem
 
-> +
-> +      label:
-> +        description: A descriptive name for this channel, like "ambient" or "psu".
-> +
-> +    required:
-> +      - reg
-> +
-> +    additionalProperties: false
-> +
->  allOf:
->    - if:
->        properties:
-> @@ -75,6 +101,16 @@ allOf:
->        properties:
->          ti,beta-compensation: false
->  
-> +  - if:
-> +      not:
-> +        properties:
-> +          compatible:
-> +            contains:
-> +              const: ti,tmp432
-> +    then:
-> +      properties:
-> +        channel@2: false
-> +
->  required:
->    - compatible
->    - reg
-> @@ -103,5 +139,17 @@ examples:
->          ti,extended-range-enable;
->          ti,n-factor = <0x3b>;
->          ti,beta-compensation = <0x7>;
-> +        #address-cells = <1>;
-> +        #size-cells = <0>;
-> +
-> +        channel@0 {
-> +          reg = <0x0>;
-> +          label = "mainboard";
-> +        };
-> +
-> +        channel@1 {
-> +          reg = <0x1>;
-> +          label = "fpga";
-> +        };
->        };
->      };
-> 
-> base-commit: 666539eecdf4db623f5e3c3e55cf9f2dfad24aa4
-> -- 
-> 2.53.0
-> 
+-- 
+2.56.1
+
+
