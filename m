@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796119638;
-	b=kXoQvvJo5H02bf283dk5CvRyOlVHNxde7rq0Ev72PB/6U+Pha9m9hCD0U9tyTkEKPGhm
-	 GyNOKChFMRp0VnE2KIiWceXb+IOgaZ4uk8DTX7Byq5jGQbOR/Uh4lLCy8FvxgHxw0UYvH
-	 CgTpwYTL8Qhuk309cuIbfxBiJq7mvtddhg2DEwVtrfYLBIki/2OPdqmS5aESuiFWgSK1f
-	 Ey238fjxKvJ2a+Xq+HMTNAYW0fotU3z7TIyxAkQylKsAd9dYRFZraha8SNaTuTjqSS9g/
-	 6RJQPW2pKQDVjCVJTGqdodwQsaS90qTitMD3Tkdcv4eQ1Y7aoxRyYJu7YUtSM01Ovpg==
+	t=1796119643;
+	b=scTj8iW4DDm5JjBybp+CzgEi8JtZVd5jviNuL7peGc3BRpA9C9loCw+BxCYbAear5RU3
+	 NoS2zW+ATs8haQ0NiwO7pgf2TDSU7BkP1cNIkymUrwqYWkowD9GmgqKGADlxVgNRiTwLa
+	 wAGIeQUpijQSNq+q0g/5E9fqRSTwHAs/CUKVXgAEbNj1ca7I7IeOcJbI3DjkmzQIcokJl
+	 8w+aHI/jF7l0cTK/T0J3UgRFs+IwrVJ7Qtucu/B09mzxB60eEaBlK/6srf4H+5qV3PrPL
+	 mrWnifQ93rP4YO+7IrRgowIFxZggpiaWN0HRTQXywe9UZqSh9INUPzFE7hJqYddpghA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119643;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w5UID8jE93mY3/EZejprDqOmjHmLVlXU2TvPBIGizMw=;
-	b=vUKWRbmE/nS47d6/oi656aRsgxspL3sys+v2IMoHb1OuK4uDhy5rQ5HSMEGf4bEKB4wC
-	 qHeWqKrIUKrLy4m0DOkecYxw86h76JGuyip+Lk/SSEaK6PX7DXSHHN/WJtnCDpmUCekA1
-	 KWLx6AIPz+tOtpQDZoIyq9Z/te8Jg1XswXTm/168eUg6tRd7W0+UkKDJ9Vjp8YpqLbIme
-	 mCH7XnhsaYNYNoIYKMTCcTFFJu7c4rtNieWY+cN4owj0iaC7mH0cOeWy14/zYQOn2t+Sd
-	 ll1mIsnR5dfm2TgEUbjg4LZhCNZijw4H6IhBFJHvNRknCrjXtyfVzJtm2SzU8PpLswg==
+	bh=x9RqgEfunhwxnFQzTsfcSBkhz6PyChZbCdz+vaXM3b0=;
+	b=jIKw93rQ9QiYHu5IWXUU7DO9GXfSyCKAS3IB5dWhHCurMiA49L+tv+Ki5P8x3sP//rvM
+	 RX6KnUOkDK2ZbKKzhGTOwerXXeAZbyrYCWvPG0Auh5YPZ88mYz1bbZ2/ujR5zNM43mVIh
+	 YFNmaBGPA6UsPceVpAsKaZCM2o+n/UQPYhDmS2GciU0zGlASfxRvNytFs45E37tYwc5x2
+	 bNygtS/9KJSi/sYXBdnPJJlMa04MyKxZNgJXVxEbho0H5cI8zHfawHhukl6vmt2YHiPo2
+	 DlJh+3MOiyBo+Dp1cE4Z2XvEfnBoT4PETiSSkRCwl31CxluSVIHbxumdllb3cWRWxiA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hy8h6O9e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQZoEfuL;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4171606A329;
-	Tue,  1 Dec 2026 10:07:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B938606A696;
+	Tue,  1 Dec 2026 10:07:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hy8h6O9e
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQZoEfuL
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796119637;
-	b=1ox10r/rMkjmqqutFj3iLhk/VYxadVdcpIVIhpUFQ2+uf9oZLnR5vQFOmIR8Cvv0PxUk
-	 wImi9Rjh3zOSZ7qGD8r6HL0u/8xagXhibWlB/vF8Rqt9aOGBBKH4d5XY/Z7De1HsxlFAF
-	 bC5tieFwhd+1msFLsgT2KsCXt2DnQk/cQNaI+L+IpAklavuYzMPeloXGVVXKvQAE3MEOF
-	 w4HPNaeFopJBi4yYZkr03KXj4TCB9QVgrD16ih4FCkm1SsHRArBxqF2bymI/tSHRZ3uyy
-	 t3Ld8rMxaG6xdaZhW96rCuC8fVqLxkSnLM+MLnwSYg1fv1CmspGPGlJ1887LI7HduaQ==
+	t=1796119643;
+	b=E34ZaZZRwBYrVz+uG0CcL8eWu4QCwsOuFpjZxXxEXj0hlW0L8Ax4gXHzz0Hx3jQYK/Ap
+	 c08QOA3v2YHlI7NfqhovUfnIygcDQ1yyzi93Qc20adH+xKsKIKEk8/uzCFkAW326iMAkV
+	 a8B+mByM7BwhyCg7Ul073dHuIbgtxfnGMWbajE7pVy8qliD0X1j6LuLxgcjb8N/0FAxH9
+	 kDl11JmmA8G10fF0fuw4lGMU+IlNNUPmYQZZO2OGSho+KunbtmDayEQL5G9CxTCsqiQG1
+	 V6opLAMnyQn2jJGUPcoM8/X4LEkmNXIoq+qf09ixqqx0fOijx344ymxhitd/9fnTqLg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796119637;
+	c=relaxed/relaxed; t=1796119643;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w5UID8jE93mY3/EZejprDqOmjHmLVlXU2TvPBIGizMw=;
-	b=M2aVoV8IVjBRe59ZOGcSDQ8y7SdE7YkII3wQHe6dIvDotHGKvDZq+WW0RX4RDLIDRWN5
-	 U/NPbCCyPqdy9YeXa3emTWO375Q+3Xa2CVptdc0h339EEIwyRFdayn/QzQlVnCwBnJmQH
-	 dnG8A/HyChaeszhyKy1GvpcKI2VtxD7nc6JwNLH5PKLgjtTLGLAqVAf5d7+vH4VBGmfJZ
-	 vRwEGDwqv8OEvujCOo7P+hV4w3FB2I9GyUEzzO0vyQaY0iAk1z03MHPkaBF647uddGEJR
-	 nxZw3WIcrEkPMj8Cqs05HmYxgeimphqPC2zM0iRlaocWj2ADNKEfA2y0/YuM1Vc9flQ==
+	bh=x9RqgEfunhwxnFQzTsfcSBkhz6PyChZbCdz+vaXM3b0=;
+	b=OcywyTFleTRNMqXcldnrPtPPzcBxfQ7A25GhCqaGyBEebWqj2bpgzr2pWg82eY/rSCQR
+	 pZZb08EMspHWRvihRyuneNtnNxiIdeEY8CnZcNhM6NlFfpFJLBq8RTdZSPWP+hRsmgnZI
+	 EYMsZAQvDLQhq/38TbKQU2qStD/kyv8a62ywC6yas3943QvW8qdlmI7GWKl5YDSZdnCeJ
+	 gd6N5+nKHFYQJ74LhrI88fGnpJo4ZkVvHyQ+7CS6GdGdQzmo2wUKlof3sDC9Q33otdQYI
+	 3IMoOqYlkPEnaCkEIUJp7klyBAPsgK6G0B64pejqR9LfGOSOYourQQqPMuN8AAQtegA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E6F021F00927;
-	Tue,  1 Dec 2026 10:07:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 74AC71F0092F;
+	Tue,  1 Dec 2026 10:07:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119637;
-	bh=w5UID8jE93mY3/EZejprDqOmjHmLVlXU2TvPBIGizMw=;
+	s=k20260515; t=1796119643;
+	bh=x9RqgEfunhwxnFQzTsfcSBkhz6PyChZbCdz+vaXM3b0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hy8h6O9eIQCyq01JOTFSNG4yzhMW6vQto7BheGdEmfzeJJdFn+VLsN/r5BdL0zZuZ
-	 KPfDcGDlkuVdLfhV/vxkMlYCe6nGSvwMUYg+rLbAptaCWV6/xAe5xKbKPdvLcwII/O
-	 S1VUr/k90u9tqtMZCCs27ViO0h6VKNF32H+lxXAcjCNcbTVyvgubpBDzzsLHaNviG3
-	 nwWczyURBlQBHeY9IO0JaN3ApYKt999twhWu12eyKb5CrNOYElJSeBKzsolqiJmaJz
-	 O4qCrvlWqp4PadA45RCBzbhgf8X9HkIRClxNbSyqyrS8omxbXg9y9OB5B53xVw/6ty
-	 6mEiEzLk7Pv1A==
+	b=VQZoEfuLrHzuX/YCdQND37kGsNgwyFaHOiNvsnbEVLDj0c2Kwlas/YfBj2ReJ5DuR
+	 Ng0/aTPZZy5W7JeRiInWC2+L90l+0zpw5Vfny0/HNKFTnzuadD6WwSjpwt3nz+ETVQ
+	 3aG9575N1Yf7bt8GAUi2E6WkLPIy/oagmFYxZQX5I2FfZ22PVE+yYubd9eSM5wAzVT
+	 R1MGjZD2QpYuxqFJX0+uz2AOfLXJz1x9SUOM/py7dc48cw46GAY3BnAhWCHr8E5RMI
+	 w7DO7DwxjpOrUV7EUfu8gUcDSuMcYP8bxX9ZUGkn4KK1BXYKbOmj0jCi2ZWWdPdibM
+	 vKzROHvoVbxWg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8E6AA4ECE2;
-	Tue,  1 Dec 2026 10:07:01 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2F94E4ECF2;
+	Tue,  1 Dec 2026 10:07:02 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Tue, 01 Dec 2026 11:07:02 +0100
-Subject: [PATCH v5 5/9] drm/panel: s6e3ha8: Correct the polarity logic
- within
+Date: Tue, 01 Dec 2026 11:07:06 +0100
+Subject: [PATCH v5 9/9] arm64: dts: qcom: sdm845-google-crosshatch: Add
+ display panel
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-crosshatch-panel-v5-5-fe5a8c0a7fb2@ixit.cz>
+Message-Id: <20261201-crosshatch-panel-v5-9-fe5a8c0a7fb2@ixit.cz>
 References: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
 In-Reply-To: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
 To: Dzmitry Sankouski <dsankouski@gmail.com>, 
@@ -101,23 +101,23 @@ Cc: Marco Mattiolo <marco.mattiolo@hotmail.it>,
  Petr Vorel <petr.vorel@gmail.com>, dri-devel@lists.freedesktop.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org, 
- David Heidelberg <david@ixit.cz>
+ David Heidelberg <david@ixit.cz>, Abel Vesa <abel.vesa@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4424; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2405; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=NokjN5ULkdw4NFc4K/Dq0PixEvAXRh2ywbzWRwvyt5Q=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrDpxDH9O/1AWKLw93mk7+OX4EXFtKQEEs6TUTl
- 8y7sxaSuK6JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaw6cQwAKCRBgAj/E00kg
- cqafEACbhQ8cxgnZLGNcmLTUkxKmUrPZ2k32t95U/NJbAM48nQs9uyPys0ElT8lLlOooSThgj/G
- YNTZIiuzqUVsdcn9P0/Sk3rQX3YIeVsi3ubvIvOQh3NkuTnIXYhRx0I2AQXlYw8b98Ql5HAWCCa
- UxvcoemwuhjmdIXMrGV1wXJJNZ4QrEaNK9PnbtD2hC7Dnm61Ho6gvd7uGklVrJ3tDLcIFia9mSM
- roVrOloErzlKBpeNfjIyJHyS5HCAnNUE6GkBBuDOEtnHY1rTrf2iVGUKOV/B0J0JijMWbqvuARl
- rxym1CJes8Wmez5US/B1xfAOO4pXCJvZyKzgWnWiYWEwBnUlhvdQe2qxiag41l7eObOoudQHlBI
- Yel05PmgU2AllhBZCXJQ0Q5tHvvR17RHZwosASuIytmRZn9qUHEpYdfIH9tRtrjAuYETirJvRSs
- 9jNIr/9rG0Ii2xnR2i57ijTssb7SmmjeE9dNTirbIMU65WsmZJ1REPO/htCA3FMnRUDcXJodUEx
- GgVU05tEVt0y+p9cnphtisHzttXGlsd4cVdB/arHrSTyqyTqXAye01HrwJQEFJb7aq49pzqRTQ0
- Lf04av3ICJ3Dd+2s6NsgJW+7gNotijXuFMq8zdvCn7o6mRPLFUxqwwALaZmrjqrwH6qTKmfTYWF
- yqcZTiVL7cGbTvA==
+ bh=l8QBTJ8ref1Msq0JKQzugHzcJFNk74/gHb4UTuaLL9s=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrDpxDGAE+U0/0MoVY/VBjNM3S8GGojuqM4FCzH
+ zy16GrOpHGJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaw6cQwAKCRBgAj/E00kg
+ cnaUEACxDzPjR33vPWVDn42ZP3FWAdu6ClDCTSPHlZN3kml6k6+msNzMVGyZawZRze+l2JNSJRn
+ N9UtQ6fc+OrBBt5x0jAuBOT3/EpUa4fA9YdSecz0+owLgGEZpTUKtsGwDDXLSWRU70ReZz2YdwM
+ cz15WsYfbQV/TSV1HEW87viHOXsidr5lCOW9afDXZ//f5B5seuBe3MWenDxJ4ADOvnz1/8BnoeA
+ geVPfFbgpgwyZyfqsL/iJPQZc1PXGX9MJEw+9jzpPq6cTVeiSLX8fTul2O+nzFNrfYnF8ttutIQ
+ Tl9IqG9q1Ym7BaKjV8lOZC/bDRuDnj+A5dBBHPL3D/p2ZcyA1bl/7epo7GiA8ASoGhSNL2m4KKD
+ kmp9XbZHKOxEK88LuzgGKVSUvDkw9humlSVmb+3ruHpWUxU1JpV/5zfAJvhwgN21liC/IfDfPHl
+ 6MBWJvj+rlsheVnVaanE/Q5feqDw1uC80y15vA6ngYzU2oQ1DX1+5XKpdbR7JYMWF7fCgjRg9vB
+ aRdWfCyljz/VhGeUjmpvW05xazNZ4R68UUnXr3oIPRvYvhH6kL6LM6eWMB8BsFAv2N4B3cwqIDf
+ lp/Fw8oYnF4ehZxGHJf/onwCi8DhKyoIK6VueyW8yv08v8xAMauJAzu5D/h5fnwNjU0oROauBuX
+ KIQr+jCMRtKy7xQ==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
@@ -127,132 +127,101 @@ Content-Transfer-Encoding: 7bit
 
 From: David Heidelberg <david@ixit.cz>
 
-The reset was introduced with wrong polarity. Correct for the future
-compatibles and keep current with reverted logic.
+Wire up the Samsung AMB630QY01 AMOLED panel on the Pixel 3 XL and drop
+the MDSS/DISPCC disables that kept simple-framebuffer alive.
 
-Old DTs keep GPIO_ACTIVE_HIGH and are fixed up via
-gpiod_toggle_active_low() on the deprecated compatible.
-
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Petr Vorel <petr.vorel@gmail.com>
 Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- drivers/gpu/drm/panel/panel-samsung-s6e3ha8.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+ .../boot/dts/qcom/sdm845-google-crosshatch.dts     | 60 +++++++++++++++++++---
+ 1 file changed, 52 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-samsung-s6e3ha8.c b/drivers/gpu/drm/panel/panel-samsung-s6e3ha8.c
-index f5b3992d948bc..99290913de69a 100644
---- a/drivers/gpu/drm/panel/panel-samsung-s6e3ha8.c
-+++ b/drivers/gpu/drm/panel/panel-samsung-s6e3ha8.c
-@@ -20,16 +20,17 @@
- #include "panel-samsung-dsi.h"
- 
- struct s6e3ha8_desc {
- 	const struct drm_panel_funcs *funcs;
- 	const struct drm_display_mode *mode;
- 	unsigned long mode_flags;
- 	const struct regulator_bulk_data *supplies;
- 	unsigned int num_supplies;
-+	bool broken_reset_polarity;
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts b/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
+index 2a81ca1d00b1b..3b788757b7303 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
++++ b/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
+@@ -10,27 +10,71 @@ / {
  };
  
- struct s6e3ha8 {
- 	struct drm_panel panel;
- 	struct mipi_dsi_device *dsi;
- 	const struct s6e3ha8_desc *desc;
- 	struct drm_dsc_config dsc;
- 	struct gpio_desc *reset_gpio;
-@@ -62,22 +63,22 @@ static int s6e3ha8_unprepare(struct drm_panel *panel)
- {
- 	struct s6e3ha8 *priv = to_s6e3ha8(panel);
- 
- 	return regulator_bulk_disable(priv->desc->num_supplies, priv->supplies);
- }
- 
- static void s6e3ha8_amb577px01_wqhd_reset(struct s6e3ha8 *priv)
- {
--	gpiod_set_value_cansleep(priv->reset_gpio, 1);
--	usleep_range(5000, 6000);
- 	gpiod_set_value_cansleep(priv->reset_gpio, 0);
- 	usleep_range(5000, 6000);
- 	gpiod_set_value_cansleep(priv->reset_gpio, 1);
- 	usleep_range(5000, 6000);
-+	gpiod_set_value_cansleep(priv->reset_gpio, 0);
-+	usleep_range(5000, 6000);
- }
- 
- static int s6e3ha8_amb577px01_wqhd_on(struct s6e3ha8 *priv)
- {
- 	struct mipi_dsi_device *dsi = priv->dsi;
- 	struct mipi_dsi_multi_context ctx = { .dsi = dsi };
- 
- 	dsi->mode_flags |= MIPI_DSI_MODE_LPM;
-@@ -243,16 +244,27 @@ static const struct drm_display_mode s6e3ha8_amb577px01_wqhd_mode = {
- static const struct drm_panel_funcs s6e3ha8_amb577px01_wqhd_panel_funcs = {
- 	.prepare = s6e3ha8_amb577px01_wqhd_prepare,
- 	.unprepare = s6e3ha8_unprepare,
- 	.get_modes = s6e3ha8_get_modes,
- 	.enable = s6e3ha8_amb577px01_wqhd_enable,
- 	.disable = s6e3ha8_amb577px01_wqhd_disable,
+ &battery {
+ 	charge-full-design-microamp-hours = <3480000>;
+ 	voltage-min-design-microvolt = <3600000>;
+ 	voltage-max-design-microvolt = <4400000>;
  };
  
-+static const struct s6e3ha8_desc s6e3ha8_amb577px01_wqhd_desc_legacy = {
-+	.funcs = &s6e3ha8_amb577px01_wqhd_panel_funcs,
-+	.mode = &s6e3ha8_amb577px01_wqhd_mode,
-+	.mode_flags = MIPI_DSI_CLOCK_NON_CONTINUOUS |
-+		MIPI_DSI_MODE_VIDEO_NO_HFP | MIPI_DSI_MODE_VIDEO_NO_HBP |
-+		MIPI_DSI_MODE_VIDEO_NO_HSA | MIPI_DSI_MODE_NO_EOT_PACKET,
-+	.supplies = s6e3ha8_vddr_supplies,
-+	.num_supplies = ARRAY_SIZE(s6e3ha8_vddr_supplies),
-+	.broken_reset_polarity = true,
+-&dispcc {
+-	/* Disable for now so simple-framebuffer continues working */
+-	status = "disabled";
+-};
+-
+ &framebuffer0 {
+ 	width = <1440>;
+ 	height = <2960>;
+ 	stride = <(1440 * 4)>;
+ };
+ 
+-&mdss {
+-	/* Disable for now so simple-framebuffer continues working */
+-	status = "disabled";
++&ibb {
++	regulator-min-microvolt = <4600000>;
++	regulator-max-microvolt = <6000000>;
++	regulator-over-current-protection;
++	regulator-pull-down;
++	regulator-soft-start;
 +};
 +
- static const struct s6e3ha8_desc s6e3ha8_amb577px01_wqhd_desc = {
- 	.funcs = &s6e3ha8_amb577px01_wqhd_panel_funcs,
- 	.mode = &s6e3ha8_amb577px01_wqhd_mode,
- 	.mode_flags = MIPI_DSI_CLOCK_NON_CONTINUOUS |
- 		MIPI_DSI_MODE_VIDEO_NO_HFP | MIPI_DSI_MODE_VIDEO_NO_HBP |
- 		MIPI_DSI_MODE_VIDEO_NO_HSA | MIPI_DSI_MODE_NO_EOT_PACKET,
- 	.supplies = s6e3ha8_vddr_supplies,
- 	.num_supplies = ARRAY_SIZE(s6e3ha8_vddr_supplies),
-@@ -283,16 +295,19 @@ static int s6e3ha8_probe(struct mipi_dsi_device *dsi)
- 		return ret;
- 	}
- 
- 	priv->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
- 	if (IS_ERR(priv->reset_gpio))
- 		return dev_err_probe(dev, PTR_ERR(priv->reset_gpio),
- 				     "Failed to get reset-gpios\n");
- 
-+	if (priv->desc->broken_reset_polarity)
-+		gpiod_toggle_active_low(priv->reset_gpio);
++&lab {
++	regulator-min-microvolt = <4600000>;
++	regulator-max-microvolt = <6000000>;
++	regulator-soft-start;
++	regulator-pull-down;
++};
 +
- 	priv->dsi = dsi;
- 	mipi_dsi_set_drvdata(dsi, priv);
- 
- 	dsi->lanes = 4;
- 	dsi->format = MIPI_DSI_FMT_RGB888;
- 	dsi->mode_flags = priv->desc->mode_flags;
- 
- 	priv->panel.prepare_prev_first = true;
-@@ -323,17 +338,17 @@ static int s6e3ha8_probe(struct mipi_dsi_device *dsi)
- 
- 	return 0;
- }
- 
- static const struct of_device_id s6e3ha8_of_match[] = {
- 	{
- 		/* deprecated */
- 		.compatible = "samsung,s6e3ha8",
--		.data = &s6e3ha8_amb577px01_wqhd_desc,
-+		.data = &s6e3ha8_amb577px01_wqhd_desc_legacy,
- 	}, {
- 		.compatible = "samsung,s6e3ha8-amb577px01",
- 		.data = &s6e3ha8_amb577px01_wqhd_desc,
- 	},
- 	{ /* sentinel */ }
++&mdss_dsi0 {
++	vdda-supply = <&vdda_mipi_dsi0_1p2>;
++
++	status = "okay";
++
++	panel@0 {
++		compatible = "samsung,s6e3ha8-amb630qy01";
++		reg = <0>;
++
++		vdd3-supply = <&vreg_l14a_1p8>;
++		vci-supply = <&vreg_l28a_3p0>;
++		vddpos-supply = <&lab>;
++		vddneg-supply = <&ibb>;
++
++		reset-gpios = <&tlmm 6 GPIO_ACTIVE_LOW>;
++
++		pinctrl-0 = <&panel_default>;
++		pinctrl-names = "default";
++
++		port {
++			panel_in: endpoint {
++				remote-endpoint = <&mdss_dsi0_out>;
++			};
++		};
++	};
++};
++
++&mdss_dsi0_out {
++	data-lanes = <0 1 2 3>;
++	remote-endpoint = <&panel_in>;
++	qcom,te-source = "mdp_vsync_e";
++};
++
++&mdss_dsi0_phy {
++	vdds-supply = <&vdda_mipi_dsi0_pll>;
++
++	status = "okay";
  };
- MODULE_DEVICE_TABLE(of, s6e3ha8_of_match);
  
+ &wifi {
+ 	qcom,calibration-variant = "Google_crosshatch";
+ };
 
 -- 
 2.55.0
