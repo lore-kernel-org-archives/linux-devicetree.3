@@ -1,115 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130742;
-	b=NcdP94Fmc5HOFSXzrxWoxHwLTzyasq7fv4XR3MenaoIBABt7KUTk2lJ9+sGBjpZ4Bub5
-	 gEWmjiZ7kM8DVsEgoFQ8eg5oAyVkFZLnaFe1kJ3CqZIgMUFv2ggEPu6alHykWUsAGhNPf
-	 olQUC1EXgUTIzXUu8ywqXEieMzLFsjYeEA7SxK2C3sVMWvIsr4P0XjecyaRz9wg9kNzdv
-	 Io89qiAjL0SDqe46Wd3PO/3CHxfsXUXdImzlnE3c2iwSlMjr0J78jRt7Wh9qpGgbPAuuQ
-	 94+s8J3QN53snXhTyVsCKdeDUwiViw4u0uf7dgv5F6QFv1e4QBRRekbz2hDDzzmfS4w==
+	t=1796130745;
+	b=vhsAOuvaVaNP2Tjr5AVL7OR/Jx1bLPQ01/KmhFB7MuobNovoYo9qcDj/q1tVIUXAncCQ
+	 yczvyQr9N8EnMFevWzVlKzB+ZjDXleywPz28gD7iFYg3jp6hwbBK2LguXa0ywp2Y8WmGH
+	 Kp1Zq6o0eLwaGxup4cCxwt5IM8NEnv1xelwxHlGTpA5q1MdQSdWkWLgMk7yYUU1ZUwicL
+	 bWElB/Tl2b1XcpZJUebSFNfj0GdInzSvoyWcllQJfbuGKcrlqaHAG8p9rIw/kdP6Jbf9+
+	 B9if7BstmWD+g74YblGvYiHS+e3Qt2dEalfEUCpZsHv1uty0zcoCts4CFITpSO3+W0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130745;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Type;
-	bh=JrscRX5CJQ5JYOwhJ4KsIaAKWJ1fJVZUGfB/9CLpevA=;
-	b=4X/imM+gNgEH68BH7oAIaw8+gtWUdrgu4wQiFFGUxssIrhyeVMZqWUac0aGsnvGmdJSK
-	 zMFXCUfM0ezKWSORIqcx+MNTdwCN6d8xJ/7X4fXEtwJ3F/hSLesP/jBios6gmwavlG837
-	 H3QJacVlhGybGFIfp/7UZryKLdDFGNYYgAz7NcnrDeP1p2ofJrlmIOQGPg9AfrLR8mE1r
-	 IDe74dbYU8cDJ95kCCKWa18vCOsmnY4Aff6jrjhiL9/hx4/6Il0qUDq7aHAY3fE6dRZvg
-	 un3avY4yIT0kSeJPB/l9DkfkjaFOh3M12WIgGBqHhQuJbBL7nd0T1ZSxbROnzSOEStw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type;
+	bh=xb8u/8DKjBCJuEeGUaXs55m/dcjjExtD1L/Nnhsiekk=;
+	b=G2Q2vub8lv+MI8I2n14V/qzkitYXgTRP2wdmD63vmpIpAqsR0kEqV+VzdWc1bfuTh4TK
+	 WfPjY4PrprNPjNRksFx3vwPo6lyIiIM+72asQPJf0kutcY7CWIjotKLpyot34IAh46tnl
+	 AlttxPsW4WsadJxuGM4ffxX6GqJSvX76VIRna982C4ywQu1nBg7FaKc0hVDEazBrdyFe1
+	 WOC8yVCaVG9XhS6ENnXwrtsCcTkyyZqdhJNawRf+EM5qJp8XgVracnPbFfX5x4zeGhXz2
+	 PLvi41Mpq0JBkHAZELW7NiqBe9q0CZ55E0VAzzaekzqEVo0CZOoi3OOdeepvMAlHUtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arduino.cc;
 	spf=pass smtp.mailfrom=arduino.cc;
-	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=dhd3oXxf;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=dvcABgWx;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD9C606A325
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 13:12:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BD9C606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA798606A334
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 13:12:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA798606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=dhd3oXxf
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5126505cb3so1580832266b.0
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 05:12:21 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=dvcABgWx
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a358881793so6266999f8f.0
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 05:12:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=arduino.cc; s=google; t=1796130740; x=1796735540; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:subject:cc:to:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JrscRX5CJQ5JYOwhJ4KsIaAKWJ1fJVZUGfB/9CLpevA=;
-        b=dhd3oXxff3zkjB8RY6cu8rC/z6OHdOvyF49JYFE/6oe8mXewVvVJVbIj3cPoSUL4L8
-         LgHQ/sHKAqPMegCK0V6SgC1Gv8F7vxUqNDFXHDCO5Nl2jrr27rHa+imIlRAoEmKnIftV
-         JYU7+V3V0EKmaDLpFnL/BahgWC+cou5XJ84X0=
+        d=arduino.cc; s=google; t=1796130743; x=1796735543; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xb8u/8DKjBCJuEeGUaXs55m/dcjjExtD1L/Nnhsiekk=;
+        b=dvcABgWxIhMbFO5JEJ7+SsN6STXRsYhnOqYfK2m+KejxlZAsn6XzeWNTIEoU//ClDj
+         azizWFVvipjXgGdzaMTbuvJFkiLSG51JN0BaRPgDjSPNFnDxQ/Q4uxP9I3BQzf5/coGM
+         PaqVKjH5Xm9Wotb1Qu3mYnZGOhvguggVxaV/Q=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796130740; x=1796735540;
-        h=content-type:mime-version:message-id:date:subject:cc:to:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=JrscRX5CJQ5JYOwhJ4KsIaAKWJ1fJVZUGfB/9CLpevA=;
-        b=dUYv+SscQDKobwacFLT1oqHLrbdpXj+t5DJCG2xvR5d2UIUThyZujhOpb2aDH6Hcq0
-         NpxOJkkthTSEpqXDaLp6dLEWxaGPH4rFKl8PsYxzJe/ae3J1o5oRBS+kJmGu/ufVY83d
-         md6EFkrFt1q2NhcWQSrmtFr8jMiCi/dwE+DsJZj/DgVrXDK7T5iSVkMVg8GXhDWlRPQi
-         /MKJEEWqJnFOFUMirhnjeV4AHlPNe4/08oFQLuSfX6YKEaYpmWMrXmAdy6eCDLMK2Z7A
-         wE49MF1d3Aebm4uZQ9XE2/uwQYBpBatVNVbwVloDmf6uetIW5qQ76DI/384JiDaMz7Xs
-         Fn/w==
-X-Forwarded-Encrypted: i=1; AL+hErEEeMKLpA5Kz8oYyjU5ROB0UPseKLrln+zU/y8B62RMGaNg2weZmzbVLjaMQ6CVE/VqNcmjj+XUW7xY@vger.kernel.org
-X-Gm-Message-State: APuU4Z+n4r8TdXLh+6l+3zGPbjptMdRqA/Rfupswg7Zkv8SOlHlNlHMV
-	ZL64A16UzetleL2LD09H26+R8r4jSc/2fvtMPB/wYAv3CaIPlu4gdSAEUnooN/JjNQFDZ+Fv9pW
-	0sa0uZguuacnFi3uqsKO2P/uqQu1swXC+Yv+YofASKEI5nNLBl9HBhhtU
-X-Gm-Gg: AZFdTZfMPJO4zFd2gecg1Ca/tcbocywvPDNkG9m1QA5rQ6wm6Yk+XEsVYdxmzzYxpS8
-	Bap19dGIS7iqT2zkWPCbAcK2yOLWKFPzMoEytjXVr/+UMD5o1Oqr29gzSRlVjQZ60r5HLId0Ujf
-	IkuOnLgxgwxpm5QPbfR6fpZkkIvmYxz+Cn9lqsdr9DnHaqejltgiBferW4BPqya1MnFDSF5M/ln
-	OJsBsYVkZM5gZovhw3btqjOz9MfqchXnH/u+wl8byS8VGIcacgOK1Pz3pDOIHy/J9AR8trB+jzk
-	TklKWG7kBQWIS0WZlmekfVRmlbwm7SrCDzfU4fzSiutu/OxwrLsmak5lj+RohtydxPB40kfXScW
-	d29Xdw3CC1hpmB15WCqFVkYNyvNdauyIOR9AxpkriyYm0aNPV51XsgZ3V1ZS5A3/sOIwcsJ6eGw
-	cEGO/DNDKm7opcuKZnNzTCee8x+xx20b7uQq5V9xOPZ33jDiEC8+zH21UFrf4S2rGQdXWwrkWwP
-	LOuoDLC5a9JU4PwyDDdUYiU0VTKWC/76VEyvX+ejsbYvyjRMxyqmPhZFcPwgdgNInI/tvoJbsrC
-	U7aZ/gQZ9YzedC4PqESG42jaKbPwWcmlX54PRIYkWYftMe56jCNVfr2TzWO8Yw==
-X-Received: by 2002:a17:906:785:b0:c43:ae92:9ad with SMTP id a640c23a62f3a-c513a999796mr2378745566b.17.1796130740370;
-        Tue, 01 Dec 2026 05:12:20 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796130743; x=1796735543;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xb8u/8DKjBCJuEeGUaXs55m/dcjjExtD1L/Nnhsiekk=;
+        b=vJsfV9sNEpIsiazb8JYXtqSzZEYcoMLMmU+lE3W/LUkWGSXw3992s1xio6gF1TRANU
+         Md1wvuI0jgHJZW4qhj9Bwfzo1plxB19wWvZpRbVkJK2h59PXRjEbt0AZS2KHSZZy3K+M
+         T8w9/x5yfdckQZVjjfinAoPCJ5zwUK/HgIsoVhf+WyigeJUkpdjYhUfRplC88SEHOcGl
+         HUTREwi0YYmk4fmgk9bedK2i95iq1NkCRj43RcDoA0g15z7aMfe1tKPCDc34YTQJvnm7
+         HhPLTVAVZ5sfoS2O0Pj5fGpp9jJ29vFmCgwt9h2QvDccWpWQJGmzpSweV+JoBqQy3Hpr
+         MgTQ==
+X-Forwarded-Encrypted: i=1; AL+hErFTXuWYqJM/qTXv8gUlsULUbX2Qv8efa5HV/D8QA0gZfy3GSMkpFzwS+lW+Y/uE7ubCEzjefRz09uz7@vger.kernel.org
+X-Gm-Message-State: APuU4Z8hTGoP2W9h+76O5vnvIAYNHa/4Daede5uw8kBaLn9haRReVoYT
+	/29FOIlrF53Eo302geVizSt2YNH270jNyoYx1TbKByRze2+0Hfx3D4Vze772nqkA3IQzL/k68Nk
+	bI0K2wE0LzHczfMV28MbusDFAWkBdEY98qz3an49NLa7KX4RAxCp0appM
+X-Gm-Gg: AZFdTZcx/QeRZlLLRWVuTHGubFJrGfXhmiOu+bL7NTeROsnt37FDPXzN7n6X9YSGEAN
+	BPgLBwcc6uwl07n3dvKbBnIQtPZ8mFFRaLaM3yDqlctEJ4aHQduow5YV1UOCwgOqJ7PSigpJzEZ
+	gPB/pGhvBINJ04bA6lWUuhOm9OeVisGlqf2X/lqfpYY/YH5uTPFACAWF0rWZkWPLiqJn2X3xO7v
+	yhwdsuiJGPXbMRK1WgjlE1rfjbkM03fiSBE3jgXbHZroF7NsQnPVtolUuHc8IEMTsRgtYuBg3He
+	PscemJK2LbJFon0tHhmHbX0L5T3W72lNppD88G6KGnoXU/TN+vCMLmsKi6AAjiq0p2VI7M5xG9P
+	YJM09Nyrw4UpVsqIfd3RWppBbPl4KupHCw91SsVhdrvth7/N03Q7ESrC0MRo1xMEyyPWkOKGd/n
+	rVX1ENHyXTztI/OU4i65Mjj+ovXalqUfVgoZglcxlVX7aqo22fyOl3qNB2AwlWThPFgJnwtgata
+	nkDdqzVIKwo64MpOAJ3czjq6dX8DlJ9XIFuA90BJM8w88ptSjyqSG8vv+qoZteJp9A9tw7uvvAq
+	yTyvG1l75XEJcOWbWsj8wC6HS8/jT9sm2dvgaBu/2E97bobuCuq7zdyAZPpvug==
+X-Received: by 2002:a05:6000:4812:b0:4aa:8da8:4bbc with SMTP id ffacd0b85a97d-4abb5702827mr66058550f8f.36.1796130743088;
+        Tue, 01 Dec 2026 05:12:23 -0800 (PST)
 Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm77939587f8f.59.2026.12.01.05.12.18
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm77939587f8f.59.2026.12.01.05.12.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:12:19 -0800 (PST)
+        Tue, 01 Dec 2026 05:12:22 -0800 (PST)
 From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Srinivas Kandagatla <srini@kernel.org>,
+To: Srinivas Kandagatla <srini@kernel.org>,
 	Liam Girdwood <lgirdwood@gmail.com>,
 	Mark Brown <broonie@kernel.org>,
 	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Xin Ji <xji@analogixsemi.com>,
-	Alexey Klimov <alexey.klimov@linaro.org>
+	Takashi Iwai <tiwai@suse.com>
 Cc: linux-sound@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Riccardo Mereu <r.mereu.kernel@arduino.cc>
-Subject: [PATCH 0/6] arm64: qcom: Arduino UNO Q: DisplayPort audio playback
-Date: Tue,  1 Dec 2026 14:12:03 +0100
-Message-ID: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Riccardo Mereu <r.mereu@arduino.cc>
+Subject: [PATCH 1/6] ASoC: qcom: common: setup fe dais before be dais
+Date: Tue,  1 Dec 2026 14:12:04 +0100
+Message-ID: <20261201131212.161224-2-r.mereu.kernel@arduino.cc>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
+References: <20261201131212.161224-1-r.mereu.kernel@arduino.cc>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -121,86 +106,254 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="US-ASCII"
 
-The Arduino UNO Q (QRB2210) drives DisplayPort over its USB-C port
-through an ANX7625 bridge. The bridge takes audio on an I2S input wired
-to the LPASS Secondary MI2S interface. This series adds DP audio
-playback on top of the sound card support for the board that is already
-in linux-next.
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-The ANX7625 has its I2S channel length fixed to 32 bits, while the MI2S
-backends of the sm8250 machine driver always run with 16-bit slots and
-a fixed 1.536 MHz bit clock. The board therefore needs a way to ask for
-32-bit slots, and the rest of the path has to accept them.
+qcom_snd_parse_of() registers DAI links in the devicetree order of
+the sound{} child nodes. q6routing wires static routes such as
 
-Patches 1-2 are fixes for bugs found while bringing the board up. They
-do not depend on the rest of the series and can be picked on their own:
+    "MM_DL1" -> "MultiMedia1" -> "HDMI Mixer"
 
- - 1: register frontend DAI links before backend ones. The board DT
-      lists its backend links first, and without this patch the card
-      does not register here ("Failed to add route ...", card -19).
- - 2: out of bounds write in pm4125 when a compander switch is set.
+which need the frontend (MultiMediaN) widgets to exist before the
+backend widgets that reference them. This is a latent ordering
+bug: any devicetree or overlay that lists a backend node before
+its matching frontend trips it with
 
-Patch 3 lets a board run an MI2S backend with 32-bit slots: the sm8250
-machine driver takes the slot width from dai-tdm-slot-width in the cpu
-node of the dai-link and derives the bit clock from the stream
-parameters. Without the property nothing changes for existing boards.
-The MI2S playback DAIs already accept S24_LE and S32_LE since
-commit e03e85ff7500 ("ASoC: qcom: q6dsp: add S24_LE and S32_LE to MI2S
-playback DAIs").
+  q6routing ...routing: ASoC: Failed to add route MM_DL1(*) -> [MultiMedia1] -> HDMI Mixer
+  q6routing ...routing: ASoC: Failed to add route MM_DL2(*) -> [MultiMedia2] -> HDMI Mixer
+  ...
 
-Patches 4-5 are for the ANX7625: the binding allows #sound-dai-cells
-and the driver accepts a 32-bit sample width.
+and today it is easily triggered just by reordering the sound{}
+children, or by an overlay that appends a backend link.
 
-Patch 6 describes the DP audio path in the board DT. An overlay that
-takes the DSI output away from the ANX7625 (a DSI panel) must also
-disable &dp_audio_link, otherwise the sound card waits for the missing
-codec and does not register at all.
+Iterate the children twice, frontends (no codec child) first and
+backends (codec child) after, so frontend PCM DAIs are always
+registered before the backends. Per-node setup is moved into a
+new qcom_snd_setup_dai_link() helper so both passes are identical;
+cards where every child has a codec child (non-DPCM) hit only the
+second pass and see no change.
 
-There are no build dependencies between the ASoC, drm/bridge and DT
-parts. Patch 6 needs patch 4 to pass dtbs_check, and patches 3 and 5
-for the link to work at runtime.
+Fixes: c25e295cd77b ("ASoC: qcom: Add support to parse common audio device nodes")
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Signed-off-by: Riccardo Mereu <r.mereu@arduino.cc>
+---
+ sound/soc/qcom/common.c | 182 ++++++++++++++++++++++++----------------
+ 1 file changed, 109 insertions(+), 73 deletions(-)
 
-Tested on the Arduino UNO Q on next-20261127, which includes the 24-bit
-fix for q6asm, commit f29b683543cc ("ASoC: qcom: q6asm: fix 24-bit PCM
-level via media format V4/V5"):
-
- - The I2S bus captured with a logic analyser: S16_LE, S24_3LE and
-   S32_LE reach the bridge bit-exact, MSB aligned in the 32-bit slots,
-   with a 3.072 MHz bit clock. S32_LE keeps all 32 bits.
- - S16_LE, S24_3LE and S32_LE at the same level on a DP monitor, left
-   and right correct, also through PipeWire, which now picks S32_LE.
- - 20 stop/prepare cycles of an open stream, 44.1 kHz resampled by the
-   DSP, and DP and headphones playing at the same time.
- - Headphone playback and headset microphone capture still work, at
-   16 and 24 bits.
- - With the DP link disabled by an overlay, the card registers without
-   it and the analog paths still work.
-
-Only this board was tested. Other users of the sm8250 machine driver
-keep S16_LE and a 1.536 MHz bit clock, but the clock is now set in
-hw_params instead of startup.
-
-Riccardo Mereu (4):
-  ASoC: codecs: pm4125: add compander channels to the RX channel table
-  ASoC: qcom: sm8250: support 32-bit MI2S slots
-  dt-bindings: display: bridge: analogix,anx7625: add #sound-dai-cells
-  arm64: dts: qcom: qrb2210-arduino-imola: add DP audio playback
-
-Srinivas Kandagatla (2):
-  ASoC: qcom: common: setup fe dais before be dais
-  drm/bridge: anx7625: accept 32-bit I2S sample width
-
- .../display/bridge/analogix,anx7625.yaml      |   4 +
- arch/arm64/boot/dts/qcom/Makefile             |   1 +
- .../boot/dts/qcom/qrb2210-arduino-imola.dts   |  43 +++++
- drivers/gpu/drm/bridge/analogix/anx7625.c     |   1 +
- sound/soc/codecs/pm4125-sdw.c                 |   2 +
- sound/soc/qcom/common.c                       | 182 +++++++++++-------
- sound/soc/qcom/sm8250.c                       | 114 ++++++-----
- 7 files changed, 216 insertions(+), 131 deletions(-)
-
-
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+diff --git a/sound/soc/qcom/common.c b/sound/soc/qcom/common.c
+index af5cacddf67d..372cf5d9813f 100644
+--- a/sound/soc/qcom/common.c
++++ b/sound/soc/qcom/common.c
+@@ -178,12 +178,104 @@ int qcom_snd_apply_dai_tdm_slots(struct snd_soc_pcm_runtime *rtd)
+ }
+ EXPORT_SYMBOL_GPL(qcom_snd_apply_dai_tdm_slots);
+ 
++static int qcom_snd_setup_dai_link(struct snd_soc_card *card,
++				   struct snd_soc_dai_link *link,
++				   struct device_node *np)
++{
++	struct device *dev = card->dev;
++	struct snd_soc_dai_link_component *dlc;
++	struct of_phandle_args args;
++	int ret;
++
++	dlc = devm_kzalloc_objs(dev, *dlc, 2);
++	if (!dlc)
++		return -ENOMEM;
++
++	link->cpus	= &dlc[0];
++	link->platforms	= &dlc[1];
++
++	link->num_cpus		= 1;
++	link->num_platforms	= 1;
++
++	ret = of_property_read_string(np, "link-name", &link->name);
++	if (ret) {
++		dev_err(dev, "error getting codec dai_link name\n");
++		return ret;
++	}
++
++	struct device_node *cpu __free(device_node) =
++		of_get_child_by_name(np, "cpu");
++	struct device_node *platform __free(device_node) =
++		of_get_child_by_name(np, "platform");
++	struct device_node *codec __free(device_node) =
++		of_get_child_by_name(np, "codec");
++
++	if (!cpu) {
++		dev_err(dev, "%s: Can't find cpu DT node\n", link->name);
++		return -EINVAL;
++	}
++
++	ret = snd_soc_of_get_dlc(cpu, &args, link->cpus, 0);
++	if (ret) {
++		dev_err_probe(dev, ret,
++			      "%s: error getting cpu dai name\n", link->name);
++		return ret;
++	}
++
++	link->id = args.args[0];
++
++	if (link->id >= LPASS_MAX_PORT) {
++		dev_err(dev, "%s: Invalid cpu dai id %d\n", link->name, link->id);
++		return -EINVAL;
++	}
++
++	if (platform) {
++		link->platforms->of_node = of_parse_phandle(platform,
++				"sound-dai",
++				0);
++		if (!link->platforms->of_node) {
++			dev_err(dev, "%s: platform dai not found\n", link->name);
++			return -EINVAL;
++		}
++	} else {
++		link->platforms->of_node = link->cpus->of_node;
++	}
++
++	if (codec) {
++		ret = snd_soc_of_get_dai_link_codecs(dev, codec, link);
++		if (ret < 0) {
++			dev_err_probe(dev, ret,
++				      "%s: codec dai not found\n", link->name);
++			return ret;
++		}
++
++		if (platform) {
++			/* DPCM backend */
++			link->no_pcm = 1;
++			link->ignore_pmdown_time = 1;
++		}
++	} else {
++		/* DPCM frontend */
++		link->codecs	 = &snd_soc_dummy_dlc;
++		link->num_codecs = 1;
++		link->dynamic = 1;
++	}
++
++	if (platform || !codec) {
++		/* DPCM */
++		link->ignore_suspend = 1;
++		link->nonatomic = 1;
++	}
++
++	link->stream_name = link->name;
++
++	return 0;
++}
++
+ int qcom_snd_parse_of(struct snd_soc_card *card)
+ {
+ 	struct device *dev = card->dev;
+ 	struct snd_soc_dai_link *link;
+-	struct of_phandle_args args;
+-	struct snd_soc_dai_link_component *dlc;
+ 	int ret, num_links;
+ 
+ 	ret = snd_soc_of_parse_card_name(card, "model");
+@@ -233,88 +325,32 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
+ 	card->num_links = num_links;
+ 	link = card->dai_link;
+ 
++	/* Register frontends first so q6routing can resolve BE targets. */
+ 	for_each_available_child_of_node_scoped(dev->of_node, np) {
+-		dlc = devm_kzalloc_objs(dev, *dlc, 2);
+-		if (!dlc)
+-			return -ENOMEM;
+-
+-		link->cpus	= &dlc[0];
+-		link->platforms	= &dlc[1];
+-
+-		link->num_cpus		= 1;
+-		link->num_platforms	= 1;
+-
+-		ret = of_property_read_string(np, "link-name", &link->name);
+-		if (ret) {
+-			dev_err(dev, "error getting codec dai_link name\n");
+-			return ret;
+-		}
+-
+-		struct device_node *cpu __free(device_node) =
+-			of_get_child_by_name(np, "cpu");
+-		struct device_node *platform __free(device_node) =
+-			of_get_child_by_name(np, "platform");
+ 		struct device_node *codec __free(device_node) =
+ 			of_get_child_by_name(np, "codec");
+ 
+-		if (!cpu) {
+-			dev_err(dev, "%s: Can't find cpu DT node\n", link->name);
+-			return -EINVAL;
+-		}
++		if (codec)
++			continue;
+ 
+-		ret = snd_soc_of_get_dlc(cpu, &args, link->cpus, 0);
+-		if (ret) {
+-			dev_err_probe(dev, ret,
+-				      "%s: error getting cpu dai name\n", link->name);
++		ret = qcom_snd_setup_dai_link(card, link, np);
++		if (ret)
+ 			return ret;
+-		}
+ 
+-		link->id = args.args[0];
+-
+-		if (link->id >= LPASS_MAX_PORT) {
+-			dev_err(dev, "%s: Invalid cpu dai id %d\n", link->name, link->id);
+-			return -EINVAL;
+-		}
+-
+-		if (platform) {
+-			link->platforms->of_node = of_parse_phandle(platform,
+-					"sound-dai",
+-					0);
+-			if (!link->platforms->of_node) {
+-				dev_err(dev, "%s: platform dai not found\n", link->name);
+-				return -EINVAL;
+-			}
+-		} else {
+-			link->platforms->of_node = link->cpus->of_node;
+-		}
++		link++;
++	}
+ 
+-		if (codec) {
+-			ret = snd_soc_of_get_dai_link_codecs(dev, codec, link);
+-			if (ret < 0) {
+-				dev_err_probe(dev, ret,
+-					      "%s: codec dai not found\n", link->name);
+-				return ret;
+-			}
++	for_each_available_child_of_node_scoped(dev->of_node, np) {
++		struct device_node *codec __free(device_node) =
++			of_get_child_by_name(np, "codec");
+ 
+-			if (platform) {
+-				/* DPCM backend */
+-				link->no_pcm = 1;
+-				link->ignore_pmdown_time = 1;
+-			}
+-		} else {
+-			/* DPCM frontend */
+-			link->codecs	 = &snd_soc_dummy_dlc;
+-			link->num_codecs = 1;
+-			link->dynamic = 1;
+-		}
++		if (!codec)
++			continue;
+ 
+-		if (platform || !codec) {
+-			/* DPCM */
+-			link->ignore_suspend = 1;
+-			link->nonatomic = 1;
+-		}
++		ret = qcom_snd_setup_dai_link(card, link, np);
++		if (ret)
++			return ret;
+ 
+-		link->stream_name = link->name;
+ 		link++;
+ 	}
+ 
 -- 
 2.56.1
 
