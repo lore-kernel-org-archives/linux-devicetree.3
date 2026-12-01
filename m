@@ -1,83 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796136325;
-	b=i7oNoR2BpoD0k09Q5YwjMtz5cgfcbqgJ7eOZ3WX7D0VSvF8CTL9q4s09/uVpNsLQODXK
-	 J+3PZj7ti9c7QX/rs4xQlHXHxu4ABfHiWn2oRaO9VF+MT70prRSn79T4N0hFWV3Mh+35E
-	 AGoS1FTYk/MQyTlV/nJbAKkVGY0As4yAKmIOwy3tDMRT+GbRjCApX90X2CQoqgknx3NGg
-	 ZO56FmV9cmko8uUjDSHOqG4jXY9IT8o51Fr9jI5L9tUoTXvVjDIl+ioTZ/+XKcL3kD7dd
-	 yDvahyDnjCEJ+7ad1iBq3v2CK8cLZ2Q/7DgmrOZg4iVNofm9jDzf++WmHoU6OF6XyYA==
+	t=1796136321;
+	b=Vj2Vp6CqTAb7myef6WcvLyMEtXs+lLJGaKI3cMZtWC+fxav5P9N6wqpFmy1RRwqqnjsu
+	 tpuMpg1lDDsxzXjlvCJyQpaSgtM6EROdoyhD5wjeCQ1+ru8x9aTMrwW5tqazkkiLAbkri
+	 zMslAFu8xqD44BJ350qZic+XjlZgfjoVacdWh46URJiRrWMY6Z36PIqYzxUIOgLi7iHN9
+	 bY4Sa/WyvJRHbzlym/qT209YwC9SXa0puK9bRJO95BKNgTEpYipVpHndUoMpZ5+b6FYWu
+	 U1EJ+bzzO2ujHBRRkUDvRqddFIV2vKqDMUmUz1oHutZSs4BsKIlfkE69nuBk5EkWQCg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136325;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=tdCvgEKdafYXKchlhcACzt7PPi3+ce/HBqmtTvWnWOY=;
-	b=qBXf/E1jHbY4uEISp1EJwri+2yTFN/R32X7mY4BlIawGJq+w7fM/x0VptRJJBlhT5a5W
-	 hkdzsMvX1USZ6+QFlok/eOHusjrI3RHQwWCbXjRaUIKqsCSWMNWCzAvmktPRHP6Ea4RF/
-	 e2rr3lRGUyM5c6fOTIaFJTRqULqYqYSAp8MyFt/MMjDAxi9jnkXZCAm+ALEwQsHw24gOb
-	 DvLxMNuS8jr1bbT7glVY+TbuwAS6SsQO15NXLFo4ndNnl1yf40Ri0FatzeMqSygrARS2U
-	 INn7MjZkZN/lH/vpGqg1Ke3KSbZziY1VwiRAnbHV+Dg+gFe6FaEWEjjM2mT97KxEZ9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136321;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=+opvdnLLhSgebABam9CU9sskz1+VN+Kw1rAZ0tTmOHg=;
+	b=RNkOdLXecUFT/8t1n+vb9a6pt1RDGIkOLewWM2I9xcfI0zF/p4GCNO7RqjEPWhoTQc2s
+	 /ZFUQdEYPKxQsgM2681AzxI1ZFl2Qd4w87s6b/oL7Kn92b65k4xnqPIAKc/+li1kuxVZ/
+	 nxzJiGrs4QpKlFEOG0a7msUb3CwkmnGYC6YK8U8+mJ33EXFigSG81kZJVOGIaQBr++kdW
+	 LnH3ods9HvpYrfLE568+3wed6TdHuyPxFCa8uPo5sOFbaSWFW+lxgh5ry3uuFeFv+UrvR
+	 0p12/TEtjt8/UGBSWcq/OV+3Xu6P+h1NLdC2lhsQTxFf8tRordQ8LVjOx/2LRkeW59Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZkEuKf9N;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=eR6Zo82W;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E17A606A690;
-	Tue,  1 Dec 2026 14:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E17A606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70CA3606A339;
+	Tue,  1 Dec 2026 14:45:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70CA3606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZkEuKf9N
-Received: from dude05.red.stw.pengutronix.de (dude05.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::54])
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=eR6Zo82W
+Received: from dude05.red.stw.pengutronix.de (dude05.red.stw.4.pengutronix.de [10.17.1.19])
 	(Authenticated sender: relay-from-dude05.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8E4EB202860;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 869FA20285B;
 	Tue, 01 Dec 2026 15:45:18 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796136318;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tdCvgEKdafYXKchlhcACzt7PPi3+ce/HBqmtTvWnWOY=;
-	b=ZkEuKf9NZzSw9cEzyBmURJu+i6OD4KmIrQzs9e3u1v9Ji5x/oxft7edYWoNW7eSCwlGx2t
-	RFSDFVT5NWWxoAMNNC5Sqc60w2RSXNFIr79n268iRRXwYHD3gNuJVFgvut3CCexdY1deYl
-	pi4tVl16SwIvdpVZtl4RG7rvinTivoj9QYe6Q30IkmdUS2FQ46UWvDYLUS6wZP43MTEGMd
-	wDe2tOKRQjcMDM1wFSshjqAmUM1lcB+U/vibosTJA+dQ4DtQbl+sTp5nkGj7azdkfCbFVe
-	38CNQbwvC1uiyORvMS0ao7bkK70kUt/5oojtqwlmqxNp0jSwNtK3Z5bVPqsWiA==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=+opvdnLLhSgebABam9CU9sskz1+VN+Kw1rAZ0tTmOHg=;
+	b=eR6Zo82W/G7RrEtReDycqIVJU4aNLLCE8tXzBJ1MgGtQ55LWLuA3qJtFaRSdnf6WFhFP7H
+	olMmAQEnR/8M5YPNoYHv05FWZXPjEr2n1BQZ99CsYF9t92apWOF0sMPzWRVneidH7jCTBd
+	fLBbzCt6AwQy/lBRL8ivabdGU217/C7j/JHCLb2VDFzCTBunr61xvI4EVYpBgojawqg/Ov
+	k9p2bQGSpZbvet6cT4uWSflkqUno38lHvExGZuFb9nNuOxWn7Mj48JaoqHNyy80ajsGRWL
+	oA+Z2Iq7VBHDH3lxZUlsmYikqGMNpFcm4AlBBMRZijNBeDKbjC65C9+WodAKbQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796136318;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tdCvgEKdafYXKchlhcACzt7PPi3+ce/HBqmtTvWnWOY=;
-	b=hDS0BG3vFckd+qeJX0oneOxwFHhsflwloscJXMzDvUIH5XE2/UObsWwLbQBxAb5I61iIZe
-	yphJRUAEu0sZaroAGY7i0FsYhgCustKi23JdJAV0Fo67aoziC2pbxRq5ecPrYWz+L3m5Bh
-	FokDncIdWwwpaSoJ/EDwH6JkjT2cv+2wdRDGGfVvfE89NIoZKKx96jdIh6notu3tNklUnH
-	IJsMSQxgj4Aue0vZ6rRjzEs/rMp4cCLMPWXBUWKdijKZONm1N4xe+857Y/T6x4wD5gpOxl
-	jjUHPy3PSsK4omvSvjx/NnJDWfDjQSK4KQlrB1+jHnv9xvBxRvPDdIJec2TpUg==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=+opvdnLLhSgebABam9CU9sskz1+VN+Kw1rAZ0tTmOHg=;
+	b=Lob6r5WNJMdK7X3E/mxFZx29Y3MKwgrkpc/6xYu5mF3wo1oGlbhQxfc/kETSs/VCeOUbXP
+	OOUFaakntX8Y3gE7mIT7dtRyisIm2tXN8oJ6DEK3GfVQyjldg9vZVWmcNSW/580sakZ9Xk
+	kuKDpeZDxyRKPK9HQT8xdyOha4JvykPRkSQoOz/DJY4isziBffQ0oDSQa0QD25w5+N3CRf
+	DUzqYiHledvivLWuWNq9wo1+L6AzzNtosY61PrlY+FiZpvpuGR9i/eIOEaep6yD0BVJRMN
+	OIYYlC1sNAzT9YtVCZfVmQKD0hMauTOGTosKYI55Kcs7gyzd+oiWWh5DHEYlHw==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude05.red.stw.pengutronix.de smtp.mailfrom=a.fatoum@pengutronix.de
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796136318; a=rsa-sha256;
 	cv=none;
-	b=QFHb5E6pwTAgaZlHErKHu6jNedkATlML6z5a2tTWWlmJ4sCAFknD54KCOf0M5apW3/STx6
-	MLy8CTHm3Px0wnk4+KSa8IdtoGfaxCE2P8QMxYryT2YzgjkwmmLwjaGkvW8ZM7VIpaSlgX
-	ukKRp8V1YPcdF+wJ2X7vciF7hHnCgbpPgosd/vUAUtA7aVwIGC2wURvd4djVgfeGD11Wj1
-	pOmEPBrS8hu6isqzDODAUPOPmmnzw2ozDEiP7xonZn9bhtKJohR6j66mO/NfWMTo4QmiuS
-	qwHukJ8MqZRnXYshome9BBMFJecNHeJc+Mt99iwhQjaRlxzAho/B+OhXwRlVbA==
+	b=GgSMfyrHLtLOafIgmzGV+aBhNT83v7/Ji0cxgIZXmiEk6l6WW9xBoK/1adK5DVwHe9CyYg
+	D2TwdylV+KQuVzftzHuO4Yt6Tdw8dOoXUZUFmyMS+VS5h1mAV/ir1iEpaForJkYpm6QhxT
+	r/MDXnPkPPCoR0JLxiwX3WXYRWICO/lKNXNSYGJSqEUpxSYkgQydMlnoZjqxQMrSIb6I7l
+	6w3qYpMSrHdX4GNLX7XL70NAL9i5Bw4dDvqEcscJ1d3wpVH2BwhJce87mjm1udkNd7NKPx
+	IEyCA5y+yF9jqbD+f36rznsG/4T5XfWBvbp9jeRBjC1XRcoLwE+X5PPLiIJALw==
 Received: from dude05.red.stw.pengutronix.de (localhost [IPv6:::1])
-	by dude05.red.stw.pengutronix.de (Postfix) with ESMTP id 740AA740E2B;
+	by dude05.red.stw.pengutronix.de (Postfix) with ESMTP id 731417405A7;
 	Tue, 01 Dec 2026 15:45:18 +0100 (CET)
 From: Ahmad Fatoum <a.fatoum@pengutronix.de>
-Date: Tue, 01 Dec 2026 15:45:19 +0100
-Subject: [PATCH 2/3] arm64: dts: ti: k3-am62-wakeup: describe DEVSTAT as
- syscon
+Subject: [PATCH 0/3] arm64: dts: ti: k3-am62x: describe DEVSTAT as syscon
+Date: Tue, 01 Dec 2026 15:45:17 +0100
+Message-Id: <20261201-am62x-devstat-v1-0-f4ad99454fa2@pengutronix.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,9 +87,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-am62x-devstat-v1-2-f4ad99454fa2@pengutronix.de>
-References: <20261201-am62x-devstat-v1-0-f4ad99454fa2@pengutronix.de>
-In-Reply-To: <20261201-am62x-devstat-v1-0-f4ad99454fa2@pengutronix.de>
+X-B4-Tracking: v=1; b=H4sIAH3dDmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwND3cRcM6MK3ZTUsuKSxBLdNFNzk1SjVANjM0NjJaCegqLUtMwKsHn
+ RsRB+cWlSVmpyCcgQpdpaALbQhtxxAAAA
+X-Change-ID: 20261201-am62x-devstat-f574e2e03613
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
  Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -101,38 +100,31 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-The mask ROM code of the AM62x reads the boot mode from the DEVSTAT
-register at 0x43000030 on every reset. It can be rewritten by software
-prior to warm reboot to change the next boot's medium, e.g. to SD or DFU.
+The AM62x and AM62L SoC's DEVSTAT register holds the boot mode
+configuration that the mask ROM evaluates to select the boot medium.
 
-Let's describe the register as syscon, so a syscon-reboot-mode node can
-be placed below it. The reboot modes themselves are left out:
-Board device trees can describe their own or the bootloader can fix them
-up as barebox already does if it finds the parent syscon in the kernel
-device tree.
+Software can rewrite it prior to a warm reset to boot from a different
+medium next time, e.g. SD or USB DFU.
 
-Signed-off-by: Ahmad Fatoum <a.fatoum@pengutronix.de>
+Add a syscon-compatible binding for it and define it in the SoC device
+trees, so it can be extended by a syscon-reboot-mode child, for which
+there's already a binding.
+
 ---
- arch/arm64/boot/dts/ti/k3-am62-wakeup.dtsi | 5 +++++
- 1 file changed, 5 insertions(+)
+Ahmad Fatoum (3):
+      dt-bindings: soc: ti: add AM62 DEVSTAT syscon
+      arm64: dts: ti: k3-am62-wakeup: describe DEVSTAT as syscon
+      arm64: dts: ti: k3-am62l-wakeup: describe DEVSTAT as syscon
 
-diff --git a/arch/arm64/boot/dts/ti/k3-am62-wakeup.dtsi b/arch/arm64/boot/dts/ti/k3-am62-wakeup.dtsi
-index 75aed3a88284..d7eaba599d03 100644
---- a/arch/arm64/boot/dts/ti/k3-am62-wakeup.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-am62-wakeup.dtsi
-@@ -27,6 +27,11 @@ opp_efuse_table: syscon@18 {
- 			reg = <0x18 0x4>;
- 		};
- 
-+		devstat: syscon@30 {
-+			compatible = "ti,am62-devstat", "syscon", "simple-mfd";
-+			reg = <0x30 0x4>;
-+		};
-+
- 		cpsw_mac_syscon: ethernet-mac-syscon@200 {
- 			compatible = "ti,am62p-cpsw-mac-efuse", "syscon";
- 			reg = <0x200 0x8>;
+ .../bindings/soc/ti/ti,am62-devstat.yaml           | 54 ++++++++++++++++++++++
+ arch/arm64/boot/dts/ti/k3-am62-wakeup.dtsi         |  5 ++
+ arch/arm64/boot/dts/ti/k3-am62l-wakeup.dtsi        |  5 ++
+ 3 files changed, 64 insertions(+)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261201-am62x-devstat-f574e2e03613
 
--- 
-2.47.3
+Best regards,
+--  
+Ahmad Fatoum <a.fatoum@pengutronix.de>
 
