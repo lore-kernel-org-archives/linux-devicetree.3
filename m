@@ -1,86 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155834;
-	b=5Ax7o0OGCi4ndaFc7GTDwUWIM9Y30WI2Kzdgs2fdgcgtMzsgIqAtvyOyycoJyeFb87Gu
-	 ILHk90jf0S5VVcgrXIimZGs9mhwDrfteqTIS0YUHGf8jCwu8qFnS41qBHLnLrrYqYCi9c
-	 7ASsIGV9axWr05hrgqq2KItmWwolLKkWLMTZHorr0+cKvCWOo1xj5hvhFRR2NQq8c9eyW
-	 7bKuetWrrHZBkGlBO4T2mZlbOO9zyHbkxGCgo+E4gXIociUb9snOVG0jAN3GMW976jcXB
-	 AFLXhOhmENwioviAtbfNEtBrTjpcCixP0g4rq0OtvSw2+zSm2VDWS6a9rLNcL+X5Mew==
+	t=1796155999;
+	b=u15h6QRizheCb6tuocklaSXMq7ZgHl05RwrbeB5CRqQ2qGMCKjC3xmEjkSJKcUnLAtMd
+	 guHt7aJbP8VaEQOj02qPnxDcsV2ctaOHmQ+3YsKQqxD4noEg7UWyk2Ja8l/Nyzfa0fjob
+	 qqH0DXKt0plYbh96gwG4KR9aRSnFUblrBhiwPXSaiMEAZm50AOKYB8Hh1AgSuxg4fvzi0
+	 qgoZJJWPxlrXE3eO3kNkzMfPnfOKCYBX+BpY/m1kd0GuCtkfJhwV9ma12/O05TT2ZtmDs
+	 H1jAscJ5Z3oaScwjdpijOV1KeD2209MoGcjmYGb0TPdv1CJun9E7+HJgq7IknzGftQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155834;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=COg8Xo6GNeFtOD20I+PiuO2oMB07PuQ5m8kKC49qnDg=;
-	b=434gjs/2zJLEd3ShaEpJC7v15gWWeL5Xpx1smUYG0g/G3gn7Lb2/NQHx/eJeOFst3hzJ
-	 xEDoBfP/DtHFUuLpW4AWBMQJxfDFGTgzZ4doZwwOuMm7+WEEC3rVjse0ExzfuHOm1eRCX
-	 JYtjIEpTZTXJWDXcgK77fnxF/TAMDypqz0nJb7BRzGuHJx9QB/A/Q2qmBVXMrn6xAV6Xo
-	 WD1hQS2PmFmEX1fWcqUN0sEIBvfIqnmGrjlE+YSQWLrRZVGxbku5YcfC6rn16FMp49NdU
-	 ZUg9NYLlrGhrmqfJ9E3HgODgfBuGz6ivb80QUyBfJ6+cmhTKnU8YqVV03MncJ6M9HIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155999;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=p7Z+MuVjMOAWorupKeAkebhf2ESYzW7Sx9is4fnqlmM=;
+	b=ZYCgZwVjVjHRW5riLP5jk8YlHLv+hmq3ImxaJHJNB48FfPaDFmyEphuEjZiJmYIUjzup
+	 nCwUH8kplVBG5pi3gR6K00nHE6N7FS7ZDu/S+lJkBg9pWkRrEN0ub67l8MSOmG8cXpaRN
+	 IRgA3cWTZ51gWKk7+I91MHl/ERdAiFPv5X0jC2Kp6bzwZU/fJlzKe5OM9E6vDGWXMVCnM
+	 +/07MZ/Tij4HDYBIaV/7AMe/irhSUHCZ5QRVC2YpUItoAIFJR2380p9VbFw7Yw//nFcmn
+	 Om6Jq3d989EzIeeCozyfTHixMjmV1kU7NJKJ0WenReQ9EeynnazcffCsHGbIWaaZyxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e1GQXiI4;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJOUFyCR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45490606A69A
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 20:10:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45490606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A2A606A31A;
+	Tue,  1 Dec 2026 20:13:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e1GQXiI4
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c51d016c75dso751939666b.1
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 12:10:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796155832; x=1796760632; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=COg8Xo6GNeFtOD20I+PiuO2oMB07PuQ5m8kKC49qnDg=;
-        b=e1GQXiI4JsH0pG8yXAAXQsQRc78POgH4p052xmzEdmWeXQQWhoFD5bZVJEobjl6LHK
-         FhQSsI875Exv/R7lCJDPpYJON/w1m+dd6MXl/5qC4rNjmGDR9LfoBILubGTJvibE9ccb
-         FpQHPuCiSp6zwltFsEHAxhnQIkTLaPg3gJozkV68tEYcG9q4Zdkczw7eZRd1VJoQlQjI
-         QNjkgZyehdjMFbN6mmJkPNN+YwhhpA2381GDXYxjekuWselbOGJA25BKqt8JfTNlgO+p
-         5trJGwVM79vZBNJCA34tTqXYxQ0MP8w20O7C9m4jmxPDemNyQpnjl47OAF8c0yA39//z
-         jjPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796155832; x=1796760632;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=COg8Xo6GNeFtOD20I+PiuO2oMB07PuQ5m8kKC49qnDg=;
-        b=fbF9lwhLLFXrWoSjHi9ufKGV+M6Xc5xVdTllTdtyuiQy0n7JT3LZlipNFeUFl4qpin
-         CgTA167Lm0teNqhHXAzhQBI5BxN9TjblWb10iN8nAQklp4mJZFqQ8M/dQxMRtGs01A1b
-         qkmESBM9crE3K1ItjYZhMtj+brcjmnN6lPHFQnYxFFbrG7RxguDiA5SUN4QKrGmfdDlm
-         N9W2mb/3sjYMKvhLoGMkkFjhkxnvwDckJ6kmHuUs+V1y1e8QuKtBJifmNXaYXAhj/Z4y
-         I5xOQrmB2bn9SXeGgAEKbkCeotBmeG1YMiEeRz6w/j0ID12uf0wVMaAyNilcfhQbox3m
-         pomg==
-X-Gm-Message-State: APuU4Z/z3WVtSnQ1V8gAkZHiuHANF8pjvYNE5jjFBZpfVPNMZdxNrLs6
-	ridYSw5JABxLG0XqvipOc0fUDqwjbnvilT+I+/uko4tfZ5CfeJw7Dyy4
-X-Gm-Gg: AZFdTZe7DjXmF9cG43ig+WtYV62sk16HfHFuHooY7i6KCKXK7t4UmbiT6Pt1fFgyKKp
-	H8fsvCuV3/T9Qao2KX24WVn6x6QHirrm6cF/mHY2EEsAr5826kcght8oVrothtjcf+0l4ucwepj
-	bslnfdO9kEAH8ZSzSN6LbeDBbevsD0pEM0KUhpzT+OFLwJ6xiX+l1I5BufLDhE3Noerpn6ZjOJg
-	/trWhp6INTQD7vKm16O18KMFOzfl9xb+SBFNrYOUlbcXFzXkCFS+QLPGoPCXyHXAPhf1IMYPcP+
-	ReXhAjFuV7kqA3D8XH+BJ0ogmd5OCDHJbnY8U0rjUxvoLU5rwwNNJ0fd897pFpOcNwmcOB7VFHl
-	hNb79t2e7xL44G3YccQ0i4cqKD++k7KOSA6OYTUHgn45pudmGABOD4cLO8aGNN0pYYvbIhkEsQ+
-	DNrcMqtBXR+qgEsyct5DPEZEUzrC5yRa7SiGVXODWiE1Se4sJalF9VgAHUzndvd9eElubMxb8Um
-	cy6ZavK4k2vuzQluyQe61MOQlVH1CpNnZDzaT/M51uqa7yoFWDiD27TrjZqAyjBI8dc8se0AUVY
-	/L3cITV1gR1OVqc/UiibUqWwPE1opE6dGCzIaMmWqgZlIRBJmYE4/GGnwuaCJ4ehUw==
-X-Received: by 2002:a17:906:9542:b0:c46:a607:6922 with SMTP id a640c23a62f3a-c513a99e9e0mr2466601366b.25.1796155831648;
-        Tue, 01 Dec 2026 12:10:31 -0800 (PST)
-Received: from [192.168.1.100] ([163.245.50.13])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51fd431524sm299863466b.32.2026.12.01.12.10.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:10:31 -0800 (PST)
-From: Alexander Letuchiy <asalde.le1@gmail.com>
-Date: Tue, 01 Dec 2026 23:10:09 +0300
-Subject: [PATCH v4 6/6] arm64: dts: mediatek: Add Xiaomi Poco X4 GT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJOUFyCR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2BD91F00899;
+	Tue,  1 Dec 2026 20:13:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796155999;
+	bh=p7Z+MuVjMOAWorupKeAkebhf2ESYzW7Sx9is4fnqlmM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mJOUFyCRJUSspiT1C1E6vosD3yTc/Kb0vH/LpbnD2ti0h5n0L66GmNs4fy/+6u4qq
+	 opjhSArB98E7+cZnE+8lrmS/8aYLCrGEHBouKFuJAtfXWJzR1+ltk2X/fvvaBts1Y8
+	 Cv6Huon4CrlUm8NCRWNZWFKETpxwrCOtCagkjdCQwgk0bO9B4C9m9axoerIEs4uZxz
+	 NjKC5tiZvdpvys6RBse/NaGhmhe6asN5deqNW+7Z94ZR48Tc/tG8qsCD7bjWGdH9wM
+	 DlKPJAnb+I9TNTqnONQKj0n53WTGobwj8Yg1ezJVCxeDxqbKQb538AGKZMygZnik0Q
+	 OymxvgMqpjSVQ==
+Date: Tue, 1 Dec 2026 14:13:12 -0600
+From: Rob Herring <robh@kernel.org>
+To: Michal Simek <michal.simek@amd.com>
+Cc: linux-kernel@vger.kernel.org, monstr@monstr.eu, git@amd.com,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>,
+	"open list:USB SUBSYSTEM" <linux-usb@vger.kernel.org>
+Subject: Re: [PATCH 1/3] dt-bindings: usb: microchip,usb5744: Allow
+ post-init-providers
+Message-ID: <20261201201312.GA3056394-robh@kernel.org>
+References: <cover.1795102838.git.michal.simek@amd.com>
+ <3ba97695bbcf616492f2dc4aea4f72373c984ae0.1795102838.git.michal.simek@amd.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,154 +63,36 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-initial-mt6895-v4-6-a7079f1d94db@gmail.com>
-References: <20261201-initial-mt6895-v4-0-a7079f1d94db@gmail.com>
-In-Reply-To: <20261201-initial-mt6895-v4-0-a7079f1d94db@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, Kees Cook <kees@kernel.org>, 
- Tony Luck <tony.luck@intel.com>, 
- "Guilherme G. Piccoli" <gpiccoli@igalia.com>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-serial@vger.kernel.org, phone-devel@vger.kernel.org
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <3ba97695bbcf616492f2dc4aea4f72373c984ae0.1795102838.git.michal.simek@amd.com>
 
-Add a device tree for the Xiaomi xaga board, which is sold as Xiaomi
-Poco X4 GT, Redmi Note 11T Pro/Pro+ and Redmi K50i. It enables a serial
-console on UART0 and the volume down key on the SoC keypad. The power
-and volume up keys are connected to the MT6363 PMIC, which isn't
-supported yet.
+On Thu, Nov 19, 2026 at 04:40:42PM +0100, Michal Simek wrote:
+> The two peer hub nodes share one reset provider. Either peer can
+> mark that provider as not required for its own initialization.
+> 
+> Signed-off-by: Michal Simek <michal.simek@amd.com>
+> ---
+> 
+>  Documentation/devicetree/bindings/usb/microchip,usb5744.yaml | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+> index c68c04da3399..d0f2e5e20197 100644
+> --- a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+> +++ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+> @@ -57,6 +57,7 @@ required:
+>    - reg
+>  
+>  allOf:
+> +  - $ref: /schemas/post-init-providers.yaml#
 
-The DT only describes the memory that Linux itself uses, which is the
-ramoops region. The bootloader updates the /memory node and adds the
-firmware carveouts to /reserved-memory, so their addresses are not
-hardcoded here. This DT must not be booted with a bootloader that does
-not do this, as Linux would then use memory owned by the firmware.
+Don't need this, just add the property.
 
-The ramoops zone sizes place the console zone at the offset where the
-bootloader expects to find it.
+post-init-providers:
+  maxItems: ?
 
-Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
----
- arch/arm64/boot/dts/mediatek/Makefile              |  1 +
- .../arm64/boot/dts/mediatek/mt6895-xiaomi-xaga.dts | 87 ++++++++++++++++++++++
- 2 files changed, 88 insertions(+)
+I'm not sure if we really need to define how many. Depends if adding or 
+removing entries will cause ABI issues.
 
-diff --git a/arch/arm64/boot/dts/mediatek/Makefile b/arch/arm64/boot/dts/mediatek/Makefile
-index a86fb313b1a9..d73489149ab5 100644
---- a/arch/arm64/boot/dts/mediatek/Makefile
-+++ b/arch/arm64/boot/dts/mediatek/Makefile
-@@ -6,6 +6,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-evb.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-sony-xperia-m5.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6797-evb.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6797-x20-dev.dtb
-+dtb-$(CONFIG_ARCH_MEDIATEK) += mt6895-xiaomi-xaga.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt7622-rfb1.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt7622-bananapi-bpi-r64.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt7981b-cudy-wr3000-v1.dtb
-diff --git a/arch/arm64/boot/dts/mediatek/mt6895-xiaomi-xaga.dts b/arch/arm64/boot/dts/mediatek/mt6895-xiaomi-xaga.dts
-new file mode 100644
-index 000000000000..66f101a81535
---- /dev/null
-+++ b/arch/arm64/boot/dts/mediatek/mt6895-xiaomi-xaga.dts
-@@ -0,0 +1,87 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2026 Alexander Letuchiy <asalde.le1@gmail.com>
-+ */
-+
-+/dts-v1/;
-+#include <dt-bindings/input/input.h>
-+
-+#include "mt6895.dtsi"
-+
-+/ {
-+	model = "Xiaomi Poco X4 GT";
-+	compatible = "xiaomi,xaga", "mediatek,mt6895";
-+	chassis-type = "handset";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:921600n8";
-+	};
-+
-+	memory@40000000 {
-+		device_type = "memory";
-+		/* The size will be filled in by the bootloader */
-+		reg = <0x0 0x40000000 0 0>;
-+	};
-+
-+	reserved-memory {
-+		ranges;
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+
-+		/* The firmware carveouts are added by the bootloader. */
-+
-+		ramoops@48090000 {
-+			compatible = "ramoops";
-+			reg = <0 0x48090000 0 0xe0000>;
-+			no-map;
-+			console-size = <0x40000>;
-+			ftrace-size = <0x10000>;
-+			pmsg-size = <0x10000>;
-+			record-size = <0x10000>;
-+		};
-+	};
-+};
-+
-+&keypad {
-+	debounce-delay-ms = <32>;
-+	pinctrl-0 = <&keypad_pins>;
-+	pinctrl-names = "default";
-+	keypad,num-columns = <1>;
-+	keypad,num-rows = <1>;
-+	linux,keymap = <MATRIX_KEY(0, 0, KEY_VOLUMEDOWN)>;
-+
-+	status = "okay";
-+};
-+
-+&pio {
-+	keypad_pins: keypad-pins {
-+		pins-col {
-+			pinmux = <PINMUX_GPIO107__FUNC_KPCOL0>;
-+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
-+			input-enable;
-+		};
-+	};
-+
-+	uart0_pins: uart0-pins {
-+		pins-rx {
-+			pinmux = <PINMUX_GPIO88__FUNC_URXD0>;
-+			bias-pull-up;
-+			input-enable;
-+		};
-+
-+		pins-tx {
-+			pinmux = <PINMUX_GPIO89__FUNC_UTXD0>;
-+		};
-+	};
-+};
-+
-+&uart0 {
-+	pinctrl-0 = <&uart0_pins>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-
--- 
-2.56.0
-
+Rob
