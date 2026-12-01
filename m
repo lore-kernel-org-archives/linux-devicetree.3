@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131382;
-	b=HdAlcLIDr/lOneAu3HT2ugLolwlR7iuC1/waFr5Dq2DxLdlCn4zD+QEffl6TLwr/IpSc
-	 W94AoJTnJZ838rJKwqfll7SHxaleel4u2pYOVPlE4xOg91br86ec9TzhWZSPU8SUa5htH
-	 0m9KF7dmT8vgAReDXvaFxp/zyA4+dDi2ov84dtJADLJZ9e9T1MJStFrP/ePPS5kfwwzBC
-	 ULgsJdUafke9ASrjBS5c9iuo4M0tASYn2VPr2a+C8t4mAvtesrgR80of5MypiMFJ9bqVI
-	 C6LsFRKb+Vnf2tvx55YwfflcBoN9BVS6VFUUqk7vUIgpKAdEA6a7NXjcOen9sdQ/l4A==
+	t=1796131400;
+	b=HTMjLOHQBjPBE1m2OS2seylT0DgS7LCQTBHwntlZ/KKSwKptBL9lIIF++jAzWCORWq8C
+	 CsTGqHBEpQZ71XUVRAfHJX8spohCe7QjOjbyaQhkcrPDkxNJJJQ+tqjjH/w6T1oI/AaVA
+	 QA6gKyWnAYiBI1bxrSiet8s4WCP1kypnnOxgE25o8kvoZ/l2XIGPe1pjEiTqbA3let2c5
+	 osOg1wbK4Mxg1WcGlGPOy9yNVTAy1ANyshyPWinBrejhzBfFYC6zKx2rqpEUqdY2JZNZI
+	 ooHUJiTtTM3Ur834mSfY8yycoaPC1ChyYITTz9IAl+zl9cNwITlBbWmtiVrSolMDFmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131382;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131400;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=QKW2UnUKzwVWXPvwGsaOkCBtOtZdYXy/J3RzA86qpzw=;
-	b=yrtQpXyqI+QayPS/5823iuR6YlMAIlXKI5R82txyt0UvrE/jOYNPtM3Dy8AdxzIZCAET
-	 iYbuEYg4grxeLtaA9mRhQodb7tAmnUX75QN9VNway1R9moxAbQUVYjIRtPIK+yxpB0UnA
-	 OH4yLkPKtFskLWTFcmrTc0uZwkvF/C+huMRRuJa9Nw4eGk+kQfMKbNttNzSIz5uhb2UMr
-	 orZtaYpdtu6sSzisHF20tHTWdFI1+/cDUS7e8yP5wtFoCczYZLAaxFAkxo3avVvBC7+KZ
-	 mWSBx37x2f+IV+eVX3MQWSMO8kf9uuR2fNB7Gp602AXS+o2GfeCpy7DRINyy0TDriPQ==
+	bh=JUtVzVFuUFcqMClVppeN85Xp1rOjaQxvcSzUMfVJnhc=;
+	b=Gcr8fqYWK9okpG52UfejRKJ20fBjOwy55XjJ6JlO8QbTjtNLzNPfk8rLjP07XGJwdHnG
+	 JUINWiCfa/mWY1Cn1zs6eHiTrV6mW5uGmDha3dMG7My33KVgiWsDAuKKbkQbj8/G1TLJM
+	 6DmrzTY8MkEsCC7QGp4pux7NB+bQJ10m8HLe478cc0MdVGj5dvt8Yheb+655aihbGyOVE
+	 j+jJRUZQr84jN5bmX12Ic07UfKPXeD5/HSEGByntjyDojF1n2bmdMkdIH+7LvNWUQ+/1V
+	 kqKXaoe86A+lNZOCemTFAEoDpMs6U7s+Jhe3i+NMa0CwTydmFgwZHKhwfahqdlQuikQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i3BP+gT+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hn8TFyOQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E3D606A32E
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 13:23:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 157D7606A335;
+	Tue,  1 Dec 2026 13:23:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i3BP+gT+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B50961F0089A;
-	Tue,  1 Dec 2026 13:23:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hn8TFyOQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84EC51F00924;
+	Tue,  1 Dec 2026 13:23:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796131381;
-	bh=QKW2UnUKzwVWXPvwGsaOkCBtOtZdYXy/J3RzA86qpzw=;
+	s=k20260515; t=1796131399;
+	bh=JUtVzVFuUFcqMClVppeN85Xp1rOjaQxvcSzUMfVJnhc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i3BP+gT+KvF/wtZo+0uPwkUv7KWE58dP8SUyn5ysaqQcZOAFAcEm7s9RQblwAsQPZ
-	 KKzIncD+u1XhotNGY4sSd+n/ChNqObprCjPwM7PENrQuY+1Uv4AKdmxo07dsks8I0v
-	 oO8SxXn5U5E/jhhlnqd/jCsmbBV3ciDihv1AOPJsHKVQHclczsTICQuWCqjcsI0N6r
-	 ZUD8xs6l0RTZZgnwMd0wFRjXBga8gw99dyave7lRExFgwXYOzuSOH6aNuRPxV/k234
-	 GNPxM/ttQed+pkDhaidrIrFtIPXQn7SXjbqF6ncq4dLJCPZH9yxK3nuDxLLHqx6lDX
-	 3SWaTkTUDP81g==
-Message-ID: <sashiko-outbox-243387@kernel.org>
+	b=Hn8TFyOQZhvTd2n0pRS4frslAJFFMviGYx05obE9N0vtvSYzRcbiPFZjoKtKtQjDG
+	 pH7VomAMP+SU/Vs8W63gy85UL6Qv5Q4PhJoE+28KjfBql9c+K/mCFM4Dv7eW9bM6S6
+	 LGELyVny3w+Cb90UmHBRga5EmyFfe4rgzd0DpZrENJc0my5xqrh8Iej2pdUGlNN/hr
+	 UxzrXwF2avLHqbZEm2VZ8Ev6lwmSofq5lokFhU4oOf0PynF6qoniDKDZWDIfKGUs2C
+	 bEGN72TRfWnqg4xlSI9jAMOMivMCrSln+m+ChVYjdltVV8XeOCtMZW3qMfJjupFPCj
+	 S1Dsuf/Fp0EzA==
+Message-ID: <sashiko-outbox-243389@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/3] arm64: dts: qcom: nord: Add iris video node
+Subject: Re: [PATCH v4 18/24] ASoC: qcom: audioreach: add live speaker
+ temperature (T0) readback
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gourav Kumar" <gourav.kumar@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261201-nord-iris-dts-v3-1-70f2111338b8@oss.qualcomm.com>
-References: <20261201-nord-iris-dts-v3-0-70f2111338b8@oss.qualcomm.com>
- <20261201-nord-iris-dts-v3-1-70f2111338b8@oss.qualcomm.com>
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261201124753.196748-19-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261201124753.196748-19-srinivas.kandagatla@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 13:23:01 +0000
+Date: Tue, 01 Dec 2026 13:23:19 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,91 +61,145 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: qcom: nord: undocumented iris binding and child
-  iommus nodes
-- [Medium] arm64: dts: qcom: nord: iris dma-ranges shrinks system-wide
-  ZONE_DMA limit
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ASoC: qcom: audioreach: T0 read in
+  audioreach_vi_calibration_event() with PA on
 --
 
-commit d1baca6fad01e34c9ef8c93479ba7a86ea197e22
-Author: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+commit d28517cfefa07bca8124d773d197683be8b7f061
+Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-arm64: dts: qcom: nord: Add iris video node
+ASoC: qcom: audioreach: add live speaker temperature (T0) readback
 
-This commit adds the iris video codec device tree node and its OS-controlled
-resources (clocks, resets, power domains, interconnects, and OPP table) for
-Qualcomm Nord and Nord Embedded platforms.
+This commit allows machine drivers to register speaker thermal zones in VI
+channel order, exposes their live temperatures in Q6 format via a read-only
+"Speaker Protection T0" control, and pairs the read T0 with R0 when speaker
+calibration completes.
 
-> diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qco=
-m/nord.dtsi
-> index 56778dd444e4e..e3fecdc21d7ed 100644
-> --- a/arch/arm64/boot/dts/qcom/nord.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-> @@ -2371,6 +2371,34 @@ pcie_smmu: iommu@9980000 {
->  			#iommu-cells =3D <1>;
->  		};
+> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
+ioreach.c
+> index 42e542f305913..3974191f9c536 100644
+> --- a/sound/soc/qcom/qdsp6/audioreach.c
+> +++ b/sound/soc/qcom/qdsp6/audioreach.c
+
+[ ... ]
+
+> @@ -1579,6 +1588,50 @@ void audioreach_get_sp_vi_r0t0(long *vals, unsigne=
+d int count)
+>  	}
+>  }
 > =20
-> +		iris: video-codec@aa00000 {
-> +			compatible =3D "qcom,nord-iris", "qcom,glymur-iris";
-> +			reg =3D <0x0 0x0aa00000 0x0 0xf0000>;
+> +int audioreach_sp_register_speaker_map(struct thermal_zone_device * cons=
+t *tzs,
+> +				       unsigned int num)
+> +{
+> +	unsigned int i;
 > +
-> +			dma-coherent;
+> +	if (num > MAX_SP_VI_SPEAKERS)
+> +		return -EINVAL;
 > +
-> +			interrupts =3D <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
+> +	guard(mutex)(&sp_speaker_map_lock);
 > +
-> +			memory-region =3D <&video_mem>;
+> +	for (i =3D 0; i < num; i++)
+> +		sp_speaker_map.tz[i] =3D tzs[i];
+> +	for (; i < MAX_SP_VI_SPEAKERS; i++)
+> +		sp_speaker_map.tz[i] =3D NULL;
+> +	sp_speaker_map.num =3D num;
 > +
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <1>;
-> +			dma-ranges =3D <0x0 0x0 0x0 0xffe00000>;
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(audioreach_sp_register_speaker_map);
+> +
+> +/* Read each speaker's T0 in Q6 (degC * 64), 0 if its zone cannot be rea=
+d */
+> +int audioreach_get_sp_vi_t0(long *vals, unsigned int count)
+> +{
+> +	unsigned int i, n;
+> +
+> +	guard(mutex)(&sp_speaker_map_lock);
+> +
+> +	n =3D min(count, sp_speaker_map.num);
+> +	for (i =3D 0; i < n; i++) {
+> +		int mdeg;
+> +
+> +		if (sp_speaker_map.tz[i] &&
+> +		    !thermal_zone_get_temp(sp_speaker_map.tz[i], &mdeg))
+> +			vals[i] =3D div_s64((s64)mdeg * 64, 1000);
+> +		else
+> +			vals[i] =3D 0;
+> +	}
+> +	for (; i < count; i++)
+> +		vals[i] =3D 0;
+> +
+> +	return n;
+> +}
+> +EXPORT_SYMBOL_GPL(audioreach_get_sp_vi_t0);
+
+[ ... ]
+
+> @@ -1704,12 +1758,20 @@ void audioreach_vi_calibration_event(struct devic=
+e *dev,
+>  			 i, r0_int, r0_frac, sp_vi_r0.r0_cali_q24[i]);
+>  	}
+> =20
+> -	/* Only a run where every speaker succeeded gives a usable R0/T0 set */
+> +	/*
+> +	 * Only a run where every speaker succeeded gives a usable R0/T0 set.
+> +	 * The DSP reports only R0, so pair it with the speakers' last T0
+> +	 * reading; a zone that cannot be read gives T0 =3D 0.
+> +	 */
+>  	if (success) {
+> +		audioreach_get_sp_vi_t0(t0_live, num_ch);
+> +
+>  		guard(mutex)(&sp_vi_r0t0_cfg_lock);
+>  		sp_vi_r0t0_cfg.num_ch =3D num_ch;
+> -		for (i =3D 0; i < num_ch; i++)
+> +		for (i =3D 0; i < num_ch; i++) {
+>  			sp_vi_r0t0_cfg.r0_cali_q24[i] =3D cali->cali_param[i].r0_cali_q24;
+> +			sp_vi_r0t0_cfg.t0_cali_q6[i] =3D (s16)t0_live[i];
+> +		}
+>  	}
 
 [Severity: Medium]
-Does placing dma-ranges =3D <0x0 0x0 0x0 0xffe00000> on video-codec@aa00000
-shrink the system-wide zone_dma_limit when the node is enabled?
+Can reading T0 in audioreach_vi_calibration_event() store 0.000 degC into
+sp_vi_r0t0_cfg.t0_cali_q6[] on WSA884x speakers when calibration runs while
+the power amplifier is active?
 
-In Devicetree, dma-ranges describes a child-bus to parent-bus (CPU physical)
-DMA address translation rather than an IOMMU IOVA aperture.  During arm64
-boot, dma_limits_init() calls of_dma_get_max_cpu_address(NULL), which parses
-dma-ranges on every available node with #address-cells, translates <0x0 0x0>
-through soc@0 to CPU physical address 0x0..0xffdfffff, and clamps the
-system-wide zone_dma_limit to 0xffdfffff (and arm64_dma_phys_limit to
-0xffe00000).
+audioreach_vi_calibration_event() runs during active playback while the PA
+is on.  In wsa884x_get_temp(), hardware temperature registers cannot be read
+while pa_on is true:
 
-> +
-> +			status =3D "disabled";
-> +
-> +			non-pixel {
-> +				iommus =3D <&apps_smmu_1 0x0940 0x0>,
-> +					 <&apps_smmu_1 0x0944 0x0>,
-> +					 <&apps_smmu_1 0x0960 0x0>;
-> +				iommu-ranges =3D <0x25800000 0xda600000>;
-> +			};
-> +
-> +			pixel {
-> +				iommus =3D <&apps_smmu_1 0x0943 0x0>;
-> +			};
-> +		};
+sound/soc/codecs/wsa884x.c:wsa884x_get_temp() {
+    ...
+	if (wsa884x->pa_on) {
+		/*
+		 * Reading temperature is possible only when Power Amplifier is
+		 * off. Report last cached data if we have one, -EAGAIN otherwise.
+		 */
+		if (!wsa884x->temperature)
+			return -EAGAIN;
+		*temp =3D wsa884x->temperature * 1000;
+		return 0;
+	}
+    ...
+}
 
-[Severity: High]
-Does video-codec@aa00000 match any in-tree Devicetree binding schema or the
-qcom-iris driver?
-
-Neither "qcom,nord-iris" nor "qcom,glymur-iris" is documented under
-Documentation/devicetree/bindings/media/ or listed in iris_dt_match[] in
-drivers/media/platform/qcom/iris/iris_probe.c.  The 9 clocks, 5
-power-domains, 6 resets, and 3-element opp-hz tuples in nord-embedded.dtsi,
-as well as the non-pixel and pixel child nodes and iommu-ranges property, a=
-re
-also undocumented and break make dtbs_check.
-
-In addition, iris_probe() expects iommus directly on the top-level platform
-device and calls iris_reserve_iova_region() -> dma_iova_try_alloc() on that
-device; placing iommus inside the unparsed non-pixel and pixel child nodes
-leaves the platform device unattached to apps_smmu_1, causing
-iris_reserve_iova_region() to fail probe with -ENOMEM.
+Because wsa884x_probe() enables its tripless thermal zone before SoundWire
+attachment (while wsa884x->hw_init is false), wsa884x->temperature starts at
+0 unless userspace manually reads the thermal zone while the codec is
+initialized and the PA is off, and nothing primes T0 in
+audioreach_arm_vi_calibration() during DAI prepare before DAPM powers on the
+PA.  When thermal_zone_get_temp() fails, audioreach_get_sp_vi_t0() falls ba=
+ck
+to 0, which is a valid Q6 temperature (0.000 degC, within
+SP_VI_T0_MIN_Q6..SP_VI_T0_MAX_Q6) that audioreach_speaker_protection_vi()
+will then send to the DSP as the calibration reference temperature in normal
+mode.  In addition, t0_live[i] is not checked against
+SP_VI_T0_MIN_Q6..SP_VI_T0_MAX_Q6 before storing, which would cause a later
+audioreach_set_sp_vi_r0t0() restore to fail with -ERANGE if an out-of-range
+value was read.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-nord-iris-=
-dts-v3-0-70f2111338b8@oss.qualcomm.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201124753.1967=
+48-1-srinivas.kandagatla@oss.qualcomm.com?part=3D18
