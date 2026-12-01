@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796156032;
-	b=J5vRgW+S7ZQcMndh/eOGoS/nTSuw8XVozL15Fc6tttvNnTCwXaYCC4FvmufsZ6UdBUuY
-	 jfM0vT0Q9DGgGmxfmcB3pFQXuuCe3L+C4rZdyqL5coZ8CqPXGfB5SZdLmqr50uS6ckQnB
-	 TW0v0H5Hh2X34X9g07AunxJmm8xPfEXmEr1Ni8MvGuoud6YGyIfTqvCsa6GvZ2qcKeCAt
-	 Kxj6Up9EKJBylJKgitYkrcSwAXnZDs5bVpHLM7Sfyb0DEp+GZBOAn+XBkhDA8gdW3Rqbb
-	 s8w0+h0m8zjPNU+6v++VGx87/euNlecvOUbbifFjeyfk4U/mNS9Io/KIJTUU4GkIEAA==
+	t=1796156037;
+	b=CLYFm9QRlJSpUr7Pdgd5vv4SIAeJXXWVZdBByVVNPWQrHJ6W+ErOd27oJ+Fgokj/tCYu
+	 jhmsPISJ1gGQJdta3NpKr8wwg86E//dng0wt8mooG1R0kAkb/2qRi/CPB+OuACwTDHC14
+	 DFQ4oqO0Pb9Bnom9Smw4/kGzJc45FSM5i4ro/qUaRTOvire07gAsXd0Ab+Oj1cG4RTTsS
+	 Jz+v1SMaziDIEIXKS9Jo2UvgttfQNx03dD01vfJ2ppbxGt9fM+m+6MSjOqRjx5uHaYY0R
+	 QQYvxxmy28PsoJgByPdAKGeXtBUMsCfOIiJWNRunblo5HWQ6QnZzTmypAuPeEhfcUMQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796156032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156037;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=K1MGyfpimtcaWFgniTbXZJPa3UqLMcEW6Qwlgo8uP3E=;
-	b=YgAWryOljsAxcX5iKzXixtVai3Pf3cITX85NVUuat54edFtrNVdZJkzaZ+p3w24pNI6O
-	 eNB+LN4K4epEr9/vhqpUDjTRQDTQScDVYCP8CqKch/aTgYbFTs+OKJDQoguOPBQpGvSlj
-	 f47qL6GbSqRYe/Q3s53Qse/4Aots6D4CzPMHKVt96PGrKH7bgvUBL45OBt98Oz+uviqi9
-	 9Tk+kqT6T/WGvWGNQ1quAh0cpSP4S1uQW0SZwgGIh26sctlm5J+vM1Rs7In/0B+W5dCNV
-	 d3qOWH8WWX2DBTwIIWHqwy4ZUAxzGQ4yZI8Q4TWWHYDJspmrzRzwF/FnXb7T/yK4amw==
+	bh=y8B3yYureNWw/gPn5TmCorzbaVWuAnwa7i0qf1DFZYY=;
+	b=WqHWtLbFD91QVogSCaTlFcH33HPu16udMihhVnc3WibgYBC4gM9FjRGltg4sxUyPbMCG
+	 ZQuIlP1CQwAo4kVbgVT9EzanfHiqTCQOEUU6vdNbDUQyIESnDg500IO4RIpUw3rMs6AqY
+	 r2kHmSk3q3UVJdEh+kktUPkorEK3wS6LaHGrqylNnDkC99c7v4sBSPDrd6OXmoEBoa7IC
+	 Hx+O3TIDtAsw71r85ZFL8pPELiN6CuYSCukJ4Prjqd/WbPDT15++ruRwcDnobbmhDSSAl
+	 Vk03fRYTkIpduDaLG4/+aOz1HqFaAn2IIwGWBJWb6MAjUE8d1+WTMEAuy43W234Pi0A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L3sWXw9L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUofdeXa;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B22606A696;
-	Tue,  1 Dec 2026 20:13:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A73606A6AC;
+	Tue,  1 Dec 2026 20:13:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L3sWXw9L
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUofdeXa
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796156031;
-	b=bhV4LkPDgoiKo5XizKeLgp/ALmq2HN/0Yo1+HUzyFNsuSQQ6xKW0Fge3iCaFagBS0fbz
-	 6QP/85C9oQx0m7/oVAQdawLXgJ53xKFe7qQMcpJ+u2Q5ffGUGXCOcZmSUEkC3GxQPHhUh
-	 98SqsDYnktgGijNbJy2rOzjD72X+dwR7amYHTPPJVD4cWhKiO1Q9b+cISMsDRTQoM1xkJ
-	 bybqCnYZiEyD9AFc+d6r76kPphTY2gFp64oC7Fm/pCcMY+T2v8n95k5mU+djgxpQARt4T
-	 Pn5pMy7BcVndsThCDghR8xJUz/lENhBbhQm2Pf9sK26dGBsE9P3HoXlRvS20TVjVLOg==
+	t=1796156037;
+	b=gLv0vkc7THaHteXvCBPg3/geerjR6cmnRh3VDbQWOe/FuBxeI7/7/N2xb7xCwxLOtK83
+	 LVLvzc7QTlm7muXV8659r4LS8t+FvCngC89HgiYulT6c18rqKAFNSahQS1DN51Sgzqg5x
+	 VnvyoeK0J8wjMzdAyOv+NShxXgSM/Vi4sm8x/ECdEWGi4B7KuFY7pOQCW/b0Gsx1vzIql
+	 8sPx5XKUXgrkP6L3gLDpjFF+TkYAPwLfSBEYZBBnyBN8LulyTgr7GiBmVWEL6OtL4DRs5
+	 sncyUif/WSPPzHZaxzk4FDHal+ra1fntHYWfInXkFqXxZ+1IfXn5bvSEwYhlYQmFyHQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796156031;
+	c=relaxed/relaxed; t=1796156037;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=K1MGyfpimtcaWFgniTbXZJPa3UqLMcEW6Qwlgo8uP3E=;
-	b=Wzs/GaWGjG1G9xPIjze3uzdXVH3UiDeaDIQOn/KGIlyyNUYrJ8qmufBWU+ci1NBHpxaH
-	 LVsFkFTx3zroGduPQPFv1v1XIMDltBbQdzAsCngkbc5S8WymW+GB/EsXtcmZVmxBOytJI
-	 L0BKDDLrRh0mf/ZeyVsh06R3lgHDtYm7q+k4Uk9ckoPzZm9OydjnpOdl7EaUB+IT+r0+V
-	 JwTbmWfHnJnk2ryVGSxCm2ae/RxnlmS7B5jcSQJtF5uhx1lXc04QaO272/qi4BuhoBrjV
-	 u1ULVTrlst4qEgjcoRxGVL4YFnA9wBvXYn3KzMTowVA2e2rYWUagdN1dDyGO/KHfv6A==
+	bh=y8B3yYureNWw/gPn5TmCorzbaVWuAnwa7i0qf1DFZYY=;
+	b=y34jTzJzjR2LK1IDiQk9xFhWZli3t+8rH6Y3d2HLj6FmieJVZ2Cq0APJCZazHtMFA7Zt
+	 QeocK2NfvWCBuTbV3UcUk6qzV8zvuc/Llj6XY2VeOv18aie1WYPdgIt/wE3Z5c9hnqoYW
+	 MB59EqPw3SoOmZbOPAHFACKXfPFCO6H9m4JHxLzHOHS40iMGDp7rD4Lib9IzPmPmmNieA
+	 Yr+bGDpsuXxFcGGTKzLqDph9zUUWIF3FQl4XUk9TL7RsPZpHphndFTNab1rFefxmWTPQE
+	 N+Dc+HHwmQkiyWCcvV95Cip2FgQzNPUlToQOTWduTiJwTvmnmtYaQi9kO2fQJ6jGCsw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D715A1F00899;
-	Tue,  1 Dec 2026 20:13:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A46531F0089C;
+	Tue,  1 Dec 2026 20:13:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796156031;
-	bh=K1MGyfpimtcaWFgniTbXZJPa3UqLMcEW6Qwlgo8uP3E=;
+	s=k20260515; t=1796156037;
+	bh=y8B3yYureNWw/gPn5TmCorzbaVWuAnwa7i0qf1DFZYY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=L3sWXw9L+rs1oE1h9s0nYhOmY3fvPEtyOzXlT1YnnKCFSBJlo1BWQzEv8IkA2qsBo
-	 21cj9/Od3aGoMvCJavFKlFFthQt21Xxy03jaLxadTzUNlc089PNiMPIcL/E850ZNcM
-	 e9+YbLAdteK/2TuTE4G+7/xqM0Do3i6HXJKuctPcx69i8LFN0hi0NXFXeJdaoz9zbN
-	 1JrYXT6V2LPGazh6ts/moqdFqBmldeGIDB7puEhupbm7tjWV3YVmAtGwl9mvq0VLSL
-	 Fj4dd6J3TUEDxRv8/fUn02LYvhCXh/lDrgsjpMc74iCDIUtgCVYPqJBTioFGHZF8jI
-	 DyeadXjBJE+Xw==
+	b=fUofdeXawgHmbjAiZtlTYu/vwHOv6IGkj20ExkVGywNU7jif7qsFDuDz+xRigULxm
+	 6DqbTC/HEcQj3IZ+OJwP93q4vzrggHRwYwMbVZfwYSDClGfEld7ej5IWSoNVgx1yn6
+	 /s1tS6DWBtOUu8abJ0y0ArahnndH0MkqApfyW1CeOfmnOS/y1Nt1sm1iSBbPhhR8E7
+	 /OPAOjRUwKyFu9ksXAWlNLj3X2mPgeO+X802u32K3U0X5SY+cbvJEl4FCKF8f0rzY7
+	 qvfAxnzq9pAeXMdeMP3Yy6eVpn1G4pOFpXB2CH01jKAVkmhJqq676c2ESSzbWGZmW5
+	 st/69yl3x8Keg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5C8F34F074;
-	Tue,  1 Dec 2026 20:13:41 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1663B4F080;
+	Tue,  1 Dec 2026 20:13:42 +0000 (UTC)
 From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Tue, 01 Dec 2026 21:12:51 +0100
-Subject: [PATCH v6 03/13] soc: amlogic: Add Meson GX HHI system controller
- driver
+Date: Tue, 01 Dec 2026 21:12:54 +0100
+Subject: [PATCH v6 06/13] dt-bindings: display: amlogic,meson-dw-hdmi: Add
+ phys
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-meson-drm-create-hdmitx-phy-v6-3-5ccdf57a6cf5@aliel.fr>
+Message-Id: <20261201-meson-drm-create-hdmitx-phy-v6-6-5ccdf57a6cf5@aliel.fr>
 References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
 In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -102,13 +102,13 @@ Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, 
  Ronald Claveau <linux-kernel-dev@aliel.fr>, linux-pm@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4268;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1278;
  i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=HaSieu6jx4MZRg6GOCITeSl8mFrR6SkXhXM/4vst2vA=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQza/Vvz0snev/l85HiS9Wk1ntoqcv2Nbr8ErtovTjvhNa
- RDnj13fUcrCIMbFICumyNI/1/LEu8tHz3zdo54CM4eVCWQIAxenAEykQ4qR4f41qZTJV44sMd/2
- 4ZFj2QWv64Vv5n6+VPamKKnKXfLaxEiGf8aFSf5rRM/PkanbdJjN7Wx8yJJgFdUzr230NthvT5z
- kxwoA
+ bh=gEM9bIkhQe1Q+n5KKc7w/RzPzlM5UABBv5gf7bLSb8c=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQza/VvKB7XwCQfyHzSZ7LGIUWnlDQ+dnb0/aS+e5akc+y
+ uW3rJLqKGVhEONikBVTZOmfa3ni3eWjZ77uUU+BmcPKBDKEgYtTACZif4mR4cvpyIYS2wC+dxX1
+ 711/1Pwwi/15/5CjlsDsum1KttbXfzH8rzAJu/14v0vixWPK7/9zf3jLwrvniF0Qx4zJV42Vr2/
+ T5AIA
 X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
  fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
 X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
@@ -119,119 +119,41 @@ Content-Transfer-Encoding: 7bit
 
 From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-The HDMI TX PHY on GXBB, GXL, GXM and G12A SoCs is controlled through
-registers of the HHI system controller and has no resources of its
-own, so it is not described in the device tree.
+The HDMI TX PHY now has its own binding and driver. Describe the link
+between the HDMI TX controller and its PHY with a "phys" property
+holding a single phandle, and update the example accordingly.
 
-Add a driver binding the HHI system controller. It registers the
-controller as a PHY provider ("#phy-cells = <0>") and creates an
-auxiliary device named after the SoC family, selected from the
-SoC-specific compatible. The auxiliary device is bound by the HDMI TX
-PHY driver, which creates the PHY with the system controller node as
-provider node.
+The property is optional so that existing DT, which do not describe
+the PHY, keep validating; the driver falls back to creating the PHY
+itself in that case.
 
 Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 ---
- drivers/soc/amlogic/Kconfig                | 13 +++++++
- drivers/soc/amlogic/Makefile               |  1 +
- drivers/soc/amlogic/meson-gx-hhi-sysctrl.c | 58 ++++++++++++++++++++++++++++++
- 3 files changed, 72 insertions(+)
+ Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/soc/amlogic/Kconfig b/drivers/soc/amlogic/Kconfig
-index d08e398bdad4..c0d05d92078b 100644
---- a/drivers/soc/amlogic/Kconfig
-+++ b/drivers/soc/amlogic/Kconfig
-@@ -36,4 +36,17 @@ config MESON_MX_SOCINFO
- 	  Meson8b and Meson8m2 SoC family information about the type
- 	  and version.
+diff --git a/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml b/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml
+index 416fe263ac92..7ece4ea262bd 100644
+--- a/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml
++++ b/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml
+@@ -108,6 +108,9 @@ properties:
  
-+config MESON_GX_HHI_SYSCTRL
-+	tristate "Amlogic Meson GX HHI System Controller driver"
-+	depends on ARCH_MESON || COMPILE_TEST
-+	depends on OF
-+	default ARCH_MESON
-+	select AUXILIARY_BUS
-+	select GENERIC_PHY
-+	help
-+	  Say yes to enable the HHI system controller driver for
-+	  Amlogic Meson GXBB, GXL, GXM and G12 SoCs. It registers
-+	  the system controller as the provider of the internal
-+	  HDMI TX PHY.
+   sound-name-prefix: true
+ 
++  phys:
++    maxItems: 1
 +
- endmenu
-diff --git a/drivers/soc/amlogic/Makefile b/drivers/soc/amlogic/Makefile
-index c25f835e6a26..b3cc34a5ae57 100644
---- a/drivers/soc/amlogic/Makefile
-+++ b/drivers/soc/amlogic/Makefile
-@@ -3,3 +3,4 @@ obj-$(CONFIG_MESON_CANVAS) += meson-canvas.o
- obj-$(CONFIG_MESON_CLK_MEASURE) += meson-clk-measure.o
- obj-$(CONFIG_MESON_GX_SOCINFO) += meson-gx-socinfo.o
- obj-$(CONFIG_MESON_MX_SOCINFO) += meson-mx-socinfo.o
-+obj-$(CONFIG_MESON_GX_HHI_SYSCTRL) += meson-gx-hhi-sysctrl.o
-diff --git a/drivers/soc/amlogic/meson-gx-hhi-sysctrl.c b/drivers/soc/amlogic/meson-gx-hhi-sysctrl.c
-new file mode 100644
-index 000000000000..d4ef41e422a2
---- /dev/null
-+++ b/drivers/soc/amlogic/meson-gx-hhi-sysctrl.c
-@@ -0,0 +1,58 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Amlogic Meson GX HHI System Controller
-+ *
-+ * Copyright (C) 2026 Ronald Claveau <linux-kernel-dev@aliel.fr>
-+ */
-+
-+#include <linux/auxiliary_bus.h>
-+#include <linux/err.h>
-+#include <linux/module.h>
-+#include <linux/phy/phy.h>
-+#include <linux/platform_device.h>
-+
-+static int meson_gx_hhi_sysctrl_probe(struct platform_device *pdev)
-+{
-+	struct phy_provider *phy_provider;
-+	struct auxiliary_device *auxdev;
-+	const char *phy_aux_name;
-+	struct device *dev = &pdev->dev;
-+
-+	phy_aux_name = device_get_match_data(dev);
-+	if (!phy_aux_name)
-+		return dev_err_probe(dev, -ENODEV, "missing PHY match data\n");
-+
-+	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
-+	if (IS_ERR(phy_provider))
-+		return dev_err_probe(dev, PTR_ERR(phy_provider),
-+				     "failed to register PHY provider\n");
-+
-+	auxdev = devm_auxiliary_device_create(dev, phy_aux_name, NULL);
-+	if (!auxdev)
-+		return dev_err_probe(dev, -ENOMEM,
-+				     "failed to create %s auxiliary device\n",
-+				     phy_aux_name);
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id meson_gx_hhi_sysctrl_of_match[] = {
-+	{ .compatible = "amlogic,meson-gxbb-hhi-sysctrl", .data = "gxbb-hdmi-phy" },
-+	{ .compatible = "amlogic,meson-gxl-hhi-sysctrl",  .data = "gxl-hdmi-phy" },
-+	{ .compatible = "amlogic,meson-g12a-hhi-sysctrl", .data = "g12a-hdmi-phy" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, meson_gx_hhi_sysctrl_of_match);
-+
-+static struct platform_driver meson_gx_hhi_sysctrl_driver = {
-+	.probe = meson_gx_hhi_sysctrl_probe,
-+	.driver = {
-+		.name = "meson-gx-hhi-sysctrl",
-+		.of_match_table = meson_gx_hhi_sysctrl_of_match,
-+	},
-+};
-+module_platform_driver(meson_gx_hhi_sysctrl_driver);
-+
-+MODULE_AUTHOR("Ronald Claveau <linux-kernel-dev@aliel.fr>");
-+MODULE_DESCRIPTION("Amlogic Meson GX HHI System Controller driver");
-+MODULE_LICENSE("GPL");
+ required:
+   - compatible
+   - reg
+@@ -136,6 +139,7 @@ examples:
+         power-domains = <&pd_vpu>;
+         #address-cells = <1>;
+         #size-cells = <0>;
++        phys = <&hdmi_tx_phy>;
+ 
+         /* VPU VENC Input */
+         hdmi_tx_venc_port: port@0 {
 
 -- 
 2.56.1
