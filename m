@@ -1,56 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796090542;
-	b=mvCEPU2+7LBlO6VjjP3UiqyaioENq2hlj1KCDcYqM7fQicTZFzdCIOdOIfznSFc0jSJS
-	 GrOnyj17gjJjAnXIHCuP25zSaBeWcvgMoEda2oBaxIe1C6DlwFNS2pWWIHCCRkZGVCqdp
-	 VwvCFR2R0CArho1KmZHjWSYTiLtzUyFK5iUvQ1RN3yC5XcAPxU7g68J/820uv7LO2PSxW
-	 J9JCCSnDs2n1GlDsNahz4LOXJCqA1bj9HIbzjjO3RNxONncC3+Mk3izBb5wFwkCOhn6dR
-	 DsGF+R78N+NEW1rd+uHZTPjvOcLsKpzT7SVeAYpjDBHUz3D7UdUVsXrrnfNVDXN41iw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796090542;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=7DvoWTJLigE5z2SsC1ecPMTH/8Te3U+dAmRltG3uMbY=;
-	b=T2Rv9bsCY1pdmUjhx6v4Xuioen6oHhurzsYfqdpv1AZxJMfgRg+mjF4v6wdVHXkI+uD+
-	 K2xAYLbm/zH4OYp19f1Q2KaqtvKVvAL4QfHQULe4Y0wYmH6fvbrU+D9AvTE9xMgTpoK4q
-	 iNG55ZzUz4vOi4vv4H1/ztYo14oJtfCWpEAr8AaHM0oTNL2ET1BsB+exK945IyK/T5t9q
-	 ZtD75CEr2PC7s5mBAKZ5+kkHehm0Vu1fOJg1vKBxWeTES+aGV7IZnNuIVTqv7A89zkLdS
-	 O72xt0NW2VSPKpAQfuf5zRLWvMled/mcEaqBPv4bIr9yf4SGYc5O4KDNksF5HHln8GQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1MgqtzP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.114
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796090815;
+	b=wVxEgMw1K9Nx7ELnzQmtPpnuEEGqnm2MvLf1cKBOpNutGY+6VcGRENXCwjyQq6CzMScw
+	 CrqrwJ6WrMgafJnBBL8iPQR5HYzLhNkn+vYjJNAhMPZLV9tU188KVpVNmrFkih/QdEWcv
+	 1h7I1kA6Snyfu2FNyvOQrDVBEmIYe0AXvt9VRncaZytoGE9sL3V80mvaWZNPiEDjMYzPT
+	 UXMfLtACU58h9kOTVHEpRbuylst69mSVNCr0dPGVEWTBMzbKkNcu6YBciNy3oSSzmZ5pr
+	 J15hSwHls/M/VDF/vcsfebJmJOsqcE7conWi/1KRLXjLcCZ5ua9X0VVagV3+aExPXBA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796090815;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=awElqN9KpO2jqU9dFPOCml9UCwY0bnyUc3ANNyycBrM=;
+	b=KGUQwj/gWTIcDxvvUgi4XljL2aEsJymmw5yQTjJfe19TAlk2Y4VYMVcX2vX/3aCr2XM/
+	 wB5hNULKMyMHO22E4GmvY+Vcu262sevbjdhhrwmYLyvOrbsWO6k9/bcrwOM6dSJMAPN6B
+	 vruqlm+a07wM2YSzYDoyJ5VwCkvaU0gZunc94Den239Cb8dSR4Ujw2FyI7JdtLWsT0VWl
+	 yQlJUDFsDc9V/dMmCZVL+w/Abk+cCwGBhNiQ9aWqtKHjgC+Tch+1rdVmQWqEkuS2jcv2m
+	 yrFXCqG/LaWuikxsn7ORo0olezmmvjpcLNFJUlncfsvaNcJdnEvPbE+ZZ62d2ohouAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.114
+Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2114.outbound.protection.partner.outlook.cn [139.219.17.114])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDBD606A31A
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 02:02:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1MgqtzP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B20E41F00926;
-	Tue,  1 Dec 2026 02:02:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796090542;
-	bh=7DvoWTJLigE5z2SsC1ecPMTH/8Te3U+dAmRltG3uMbY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d1MgqtzPPHw1gquFvjw5foflfPRD7QKJKOGkSxwCeGiwsKiRxexRKSO+3STcI3NNU
-	 xmAefcCINBhJVKKVdD7SDVwjAD7vIQsbAvjpvIBCh481bRAY4yortsRj5LeB1aQcT0
-	 BFvWt7AjYV39uXo/PARQkr4pkDuUXoCFFR3azUQonhnfAv/9mZ9ZqdoFzM84cZBRRA
-	 KKLzJEdMNPzp/q/kc3tgBUE9ZptHGemnU2w4nwgsRgrJqov03j/EIkXPyiA2CE+6Qu
-	 4iFXRN4MV04/SkUcNm2/gzNPPI5MceWOJOdGkLzDDti84WutPfBC6+IO8QTbuCvMr+
-	 kfOVahrN8gLYQ==
-Message-ID: <sashiko-outbox-242354@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/2] phy: cix: add Sky1 USB/DP combo PHY driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gary Yang" <gary.yang@cixtech.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261201014059.3811728-3-gary.yang@cixtech.com>
-References: <20261201014059.3811728-1-gary.yang@cixtech.com>
- <20261201014059.3811728-3-gary.yang@cixtech.com>
-Content-Type: text/plain; charset=utf-8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC22D606A31A;
+	Tue,  1 Dec 2026 02:06:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC22D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=A6fHFlD2UWzAMxIcyzhJKBKhP7dnl4Q6ZJlM1PXLgNpG4dTelIdSOvc18QmkD7fY321SauHjeAh25AKhCdeV67eHjJSZdLkguNA42vGTn5IkGRO7VjXdg5uDQ9G05BlSiSG5vvY7RZPB8WdGeGV0OoWUoOMVR8kBfs8E/0YUq/C/xclSdlie0epI5roQmtCvHi6UpIT0shTAi4YzljjxUZxsj3Q+yUol+4QDkC3WoU62W4wB2lujkt6oWPkYvNWsXRkJKOBXXT8A0emMNSd0Brv9aJgPYDN3R4ro88mOGjOroPyy3txsBSFjAy8hGvuDiMoKN1xo2ipwNvbA8ydKBA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=awElqN9KpO2jqU9dFPOCml9UCwY0bnyUc3ANNyycBrM=;
+ b=dZxPUdVzjfIK/FqsoSznA7qDO3s9NBaoCWxI/sUASE6fDUwlMaDWQ0arXUZkxlHWGRLx2mFHIq/005UiVjQkTAdMYu6mCp7Mqcnmk1m8iVJf3Sg03lNmarRNPYzmuKisq3Ho0nGZZkYXzNQr+rZuTs2Cu6COwCeFioD5sxFOyfUH1AnQjBTif8oqLpRZCB068gTQki40+fsKYAKOGXkixOxfGmzujP8DDefouMQjqmd4rTAMZbP1QAwL8qqgIB/QV5oUKRF0yIV8zJeDIGoEi39YcfxkWAIG5lZ6P12qg22zUnennsHoe1xj4KllbNSQOB3/M562KZpXB3zDdZIZaA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Received: from ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:17::6) by ZQ4PR01MB1266.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:16::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.17; Tue, 1 Dec
+ 2026 02:06:41 +0000
+Received: from ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn
+ ([fe80::e7d4:256c:b066:850d]) by
+ ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn ([fe80::e7d4:256c:b066:850d%6])
+ with mapi id 15.21.0639.015; Tue, 1 Dec 2026 02:06:41 +0000
+From: Changhuang Liang <changhuang.liang@starfivetech.com>
+To: =?iso-8859-1?Q?Uwe_Kleine-K=F6nig?= <ukleinek@kernel.org>
+CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, "linux-pwm@vger.kernel.org"
+	<linux-pwm@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, Hal Feng <hal.feng@starfivetech.com>
+Subject: Re: [PATCH v1 2/2] pwm: ocores: Add support for StarFive JHB100 PWM
+ polarity
+Thread-Topic: [PATCH v1 2/2] pwm: ocores: Add support for StarFive JHB100 PWM
+ polarity
+Thread-Index: AQHdX7pDOfK+1ARHdUyS7bijb0uImrdGs+0AgAD901A=
+Date: Tue, 1 Dec 2026 02:06:41 +0000
+Message-ID:
+ <ZQ4PR01MB1202587451397D59F4A8C7BFF24D2@ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn>
+References: <20261019110855.52420-1-changhuang.liang@starfivetech.com>
+ <20261019110855.52420-3-changhuang.liang@starfivetech.com>
+ <aw1VmgUFapOeuVfL@monoceros>
+In-Reply-To: <aw1VmgUFapOeuVfL@monoceros>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: ZQ4PR01MB1202:EE_|ZQ4PR01MB1266:EE_
+x-ms-office365-filtering-correlation-id: 857017d5-c622-4636-350c-08df4f4fbde2
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|38070700021|56012099006|10067099003|261021121427099003|261026121527099003|261022075727099003|261021123027099003|261102123227099003|261009223027099003|22082099003|18002099003|4143699003;
+x-microsoft-antispam-message-info:
+ pvfEqT8GcZJ6N/dvQImH6FkDmFczbgQ0w7WL38YPJ4N3PA4zcD8PzmVNkwbbB3zkcA911PJVwrDHOVrsVbZtYnt9D79t3Q7+vmZKhnbDvwlG6MfT+IQYV4Pf3zxNWjAANK18BheW21o+h6+Pb/5KcSQDvU0IB+B7yDOHeaKw+poqdsOCG5egzkkW/F37BdrkdQZ8ot1xOQF9cr/1DSRNZQi4Q+3ENE1J9NNwhQkKQuN7LYcdQKaA+tE3RIQ6gZSr2j8HwKpSfruGbzlZahFe6VFjlg/uOSMvmvwKnzdEG98tsDrJWaUA0ME5WKY6FuGsk3sSdFvIn4oGr18pw8VUdL7li+94wG7aFL+5Ve+PO/izX7bMfCadmfGyl6Gz4m2PFzPp/0q5USOG1Ar+X0A1bUoI3dhkYKAvcxTEnQx5DKLFBGS81iXASdndDJ7j80IvOa6zJhXUtFp4HbdhcQWnyiZreFL2wnfPyh6ZUwt/cIoo1CM4Euru6E1BlzGFRZSB6tBQp/CMDaY4fvKyOtIRBKClp6F21UYxR9WFvXLGSDtW9MQPnhqVGMtCQ5PmLkOg
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(38070700021)(56012099006)(10067099003)(261021121427099003)(261026121527099003)(261022075727099003)(261021123027099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?QOw+MruKCxF9O4Zn8r3V6oMqGA2kW1l/x3Qj1fyVqENDbIM+P20RGcH4Qq?=
+ =?iso-8859-1?Q?sglKcF3sQLyO3OlcO0yKtnlorVDYiGUtXgZ51M2dQeMIvL+Ohwxx6JIQbx?=
+ =?iso-8859-1?Q?UWTQcyhIzZ9LAkG7JpxA+Cqd3nrptqYHFk3v+eFod1EbIVZTd5bekUBixv?=
+ =?iso-8859-1?Q?O+GFycUDzsT86hmBiq0nROlGXOXjQmaEHvNZ7C3hWlAdzqhWDk0rRacSrG?=
+ =?iso-8859-1?Q?tYxnaWr5Hum9yQGyUuTXIhiS0uyy9ouOE2ij4g1DV17zGFZ1tfHfX1Pf4G?=
+ =?iso-8859-1?Q?NBaANmXjk1RXfFChQ/gO9K3FPuE+96M2yDxAZaG+aC7lYcLSbWlxLFZJnl?=
+ =?iso-8859-1?Q?nf9VQSgxi7HIWN8px/urUN62eXkK3ypzdAtY+iiD+zESkYO6q9oBT9q/cl?=
+ =?iso-8859-1?Q?y0S3isGgLTk2kBigDuUZ9Omy8/xIkYBKxpqV92TO6YBHy7i4OtHCisKwro?=
+ =?iso-8859-1?Q?PIQnVy7C2guA3t43EkviHCLldvJvkxpv5BgwBirO2RuwV3OrzRzmHButn2?=
+ =?iso-8859-1?Q?nMnn3YvExgHAiS0YfB/sb1yJFEuu6K2P56ro0RFkp2T47T4FYLvsIm0GDF?=
+ =?iso-8859-1?Q?4kPXqLmJw8CDMQ7crWCtp0rDDcVrFgywOHns/2WRI6TK4/iMK4V4WDYnwt?=
+ =?iso-8859-1?Q?MMCVXcXrsIo0BBQ2M2jTMxV50klXGi7w//O6r5FpmYE2zykctb8+uMV4vs?=
+ =?iso-8859-1?Q?c1j9O+nxwPv4w5qnB4Gi4xWf1QoTTXrR/8duu9DRsgNDXwtp0ufnRzXS7s?=
+ =?iso-8859-1?Q?qdj9AmPGsgA53Et8LhvbW9SW3yIM3aGGMqqZAPAc2IWCfkRfgph5DVst2b?=
+ =?iso-8859-1?Q?6/zXtWWfLDZQ2t5wDMywIHJuWvlwveYcIohcDn5saEy4nPFbeOCwcXQAdD?=
+ =?iso-8859-1?Q?B2t76FT8Ew1Jkzpn7PVSUFkGT4NifnQtvfO20q7Kh/UftK018KRtJe7iCN?=
+ =?iso-8859-1?Q?8Pm0Npazhmfyf4tCetGVTxhp/UXZy7Q6KkA/eSRitXLPzf3L5z+NbyCt9U?=
+ =?iso-8859-1?Q?gq5vXa4j8gPvWME9y81uGA+e0YjkOKab2jrcQ71Uqq/2OEqNN/w2FExlbA?=
+ =?iso-8859-1?Q?nkHsUxprFGXqcRk4ZxMyahW3vX1++5VY/tSfVYFYLhIKzGMRkTRQLAEijf?=
+ =?iso-8859-1?Q?M2PGXAtSdwr1jLqfuiFhOMM/FNZMXGqcGpgFXuIfcZgDlTKegcR/Wr9G83?=
+ =?iso-8859-1?Q?c8WV7TNQ/TKiDP8MZBL/N4KSKGDjD7vgqydSNYi60re4WQJiAx08OI2dI7?=
+ =?iso-8859-1?Q?6n/7Z1qhSVSsouVZ5YO3S3fxEXZ2vb6GRg4/fvq7nyTYkc0EqDM8aQDbmx?=
+ =?iso-8859-1?Q?s1ZxeISciWDpze4msk60uBhRqj0UztDkD0LLPREHLU/7ZAU41d7453Nk2+?=
+ =?iso-8859-1?Q?JRxsm1a8Ns3nTxnnfolg/JS/MMjY3rap8HwuvKBcrZveW85djmXXA6uMcq?=
+ =?iso-8859-1?Q?sgPwHGyl/JL/DwOylhLZtXsR9ZrZm0jQUm+6H7NvoNKiwJPP6ZmCq87x/w?=
+ =?iso-8859-1?Q?XEK4WO/6mcYAZdR7NGkLhuHxC0nq5DL7Ln/C26CQ9oXJ0/ch3GEiiWnfnv?=
+ =?iso-8859-1?Q?hH6kVyM/t1hzuySBv/AtdEuTog4eXCDQd3WU+cALtOYot6x2eZaOsUL1LQ?=
+ =?iso-8859-1?Q?5+HlMn7pr3v1d1PjjMYuh8vX3D33AFhaeSyPwHrbYFNK9Gtf8DZ0ciaerE?=
+ =?iso-8859-1?Q?pDX324KYtKIrFrmTwKuWc9dv64qM4GECPIPFg+EpP438T7d2xmV/u5Pva+?=
+ =?iso-8859-1?Q?njL4U2Y2A74oOmEfFeRqypdUVkRvBsLvVJXdVWiAFre7K/nZ8tLAtI6gkn?=
+ =?iso-8859-1?Q?Xop1nErjsrQxpF2BtrQteN0/vvTZoig=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 02:02:21 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,168 +140,161 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-Network-Message-Id: 857017d5-c622-4636-350c-08df4f4fbde2
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 02:06:41.5946
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: jUZHDU1scySGXNrG8mgXe8LQ10q7HByIZHZxPtCVT1gAp6LllDm/zUFFOIv3wx3IjRg1jpSs2UcFt2NHbYzpuV5R7AV6rPkIHm+Dw7Eox/8OBNJ8bPa/HmpVWYTeWkMH
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ4PR01MB1266
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] phy: cix: stale dp_lanes, bus_width, and cur_mode on deferred
-  DP reinit
-- [Medium] phy: cix: udphy_dp_phy_power_on() drops DP power state in
-  USB-only mode
---
+Hi, Uwe
 
-commit 4655d6dad04c97aef72f0068945521b5e297a7ae
-Author: Gary Yang <gary.yang@cixtech.com>
+Thanks for the review.
 
-phy: cix: add Sky1 USB/DP combo PHY driver
+> On Mon, Oct 19, 2026 at 04:08:55AM -0700, Changhuang Liang wrote:
+> > The StarFive JHB100 PWM is based on the OpenCores PWM v1 controller,
+> > but its polarity has been changed from inverted to normal. The generic
+> > opencores,pwm-v1 hardware only supports inverted polarity, so the
+> > driver currently hardcodes PWM_POLARITY_INVERSED and rejects any
+> other
+> > polarity, which makes the JHB100 unusable.
+> >
+> > Add a per-device OCPWM_FLAG_POLARITY_NORMAL flag to describe the
+> > polarity capability of the hardware. Devices without this flag keep
+> > the existing inverted-polarity behavior.
+> >
+> > Use the flag in ocores_pwm_get_state() to report the polarity actually
+> > supported by the device, and in ocores_pwm_apply() to validate the
+> > requested polarity accordingly.
+> >
+> > Finally, add the "starfive,jhb100-pwm" compatible with the normal
+> > polarity flag set.
+> >
+> > Signed-off-by: Changhuang Liang <changhuang.liang@starfivetech.com>
+> > ---
+> >  drivers/pwm/pwm-ocores.c | 24 +++++++++++++++++++++---
+> >  1 file changed, 21 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/drivers/pwm/pwm-ocores.c b/drivers/pwm/pwm-ocores.c index
+> > 4c7e87cb009f..1c69b856bd80 100644
+> > --- a/drivers/pwm/pwm-ocores.c
+> > +++ b/drivers/pwm/pwm-ocores.c
+> > @@ -18,6 +18,7 @@
+> >  #include <linux/module.h>
+> >  #include <linux/platform_device.h>
+> >  #include <linux/pm_runtime.h>
+> > +#include <linux/property.h>
+>=20
+> The driver compiles fine without that addition (on arm64), why do you thi=
+nk
+> you need it?
 
-This commit adds a generic PHY driver for the CIX Sky1 USB3/DisplayPort
-combo PHY, with Type-C orientation switch and mode mux integration.
+The patch adds a call to device_get_match_data(), which is declared in
+<linux/property.h>. You're right that it also builds without the explicit
+include, because <linux/pwm.h> pulls it in through <linux/of.h> and
+<linux/gpio/driver.h>. I added it to not rely on these indirect includes,
+following item 1 of Documentation/process/submit-checklist.rst.
 
-> diff --git a/drivers/phy/cix/phy-cix-usbdp.c b/drivers/phy/cix/phy-cix-us=
-bdp.c
-> new file mode 100644
-> index 0000000000000..046ded908adc4
-> --- /dev/null
-> +++ b/drivers/phy/cix/phy-cix-usbdp.c
-> @@ -0,0 +1,1570 @@
+So I'd prefer to keep it, but I can drop it if you like that better.
 
-[ ... ]
+> >  #include <linux/pwm.h>
+> >  #include <linux/reset.h>
+> >
+> > @@ -31,12 +32,15 @@
+> >
+> >  #define OCPWM_NUM_SAVED_REGS	3
+> >
+> > +#define OCPWM_FLAG_POLARITY_NORMAL	BIT(0)
+> > +
+> >  struct ocores_pwm_device {
+> >  	void __iomem *base;
+> >  	struct clk *clk;
+> >  	unsigned long clk_rate;
+> >  	struct reset_control *rst;
+> >  	u32 saved_regs[OCPWM_NUM_SAVED_REGS];
+> > +	unsigned long flags;
+> >  };
+> >
+> >  static int ocores_pwm_get_state(struct pwm_chip *chip, @@ -60,7
+> > +64,11 @@ static int ocores_pwm_get_state(struct pwm_chip *chip,
+> >  	if (state->duty_cycle > state->period)
+> >  		state->duty_cycle =3D state->period;
+> >
+> > -	state->polarity =3D PWM_POLARITY_INVERSED;
+> > +	if (ddata->flags & OCPWM_FLAG_POLARITY_NORMAL)
+> > +		state->polarity =3D PWM_POLARITY_NORMAL;
+> > +	else
+> > +		state->polarity =3D PWM_POLARITY_INVERSED;
+> > +
+> >  	state->enabled =3D (ctrl_data & OCPWM_CTRL_EN) ? true : false;
+> >
+> >  	pm_runtime_put(pwmchip_parent(chip));
+> > @@ -85,8 +93,13 @@ static int ocores_pwm_apply(struct pwm_chip *chip,
+> >  		return 0;
+> >  	}
+> >
+> > -	if (state->polarity !=3D PWM_POLARITY_INVERSED)
+> > -		return -EINVAL;
+> > +	if (ddata->flags & OCPWM_FLAG_POLARITY_NORMAL) {
+> > +		if (state->polarity !=3D PWM_POLARITY_NORMAL)
+> > +			return -EINVAL;
+> > +	} else {
+> > +		if (state->polarity !=3D PWM_POLARITY_INVERSED)
+> > +			return -EINVAL;
+> > +	}
+>=20
+> This could be simplified using something along the lines of:
+>=20
+> 	enum pwm_polarity polarity =3D
+> 		ddata->flags & OCPWM_FLAG_POLARITY_NORMAL ?
+> 		PWM_POLARITY_NORMAL : PWM_POLARITY_INVERSED;
+>=20
+> 	if (state->polarity !=3D polarity)
+> 		return -EINVAL;
+>
+> >  	period_data =3D mul_u64_u32_div(state->period, ddata->clk_rate,
+> NSEC_PER_SEC);
+> >  	if (period_data > U32_MAX)
+> > @@ -218,6 +231,7 @@ static int ocores_pwm_probe(struct
+> platform_device
+> > *pdev)
+> >
+> >  	chip->ops =3D &ocores_pwm_ops;
+> >  	ddata =3D pwmchip_get_drvdata(chip);
+> > +	ddata->flags =3D (unsigned long)device_get_match_data(dev);
+> >
+> >  	ddata->base =3D devm_platform_ioremap_resource(pdev, 0);
+> >  	if (IS_ERR(ddata->base))
+> > @@ -279,6 +293,10 @@ static int ocores_pwm_probe(struct
+> > platform_device *pdev)
+> >
+> >  static const struct of_device_id ocores_pwm_of_match[] =3D {
+> >  	{ .compatible =3D "opencores,pwm-v1" },
+> > +	{
+> > +		.compatible =3D "starfive,jhb100-pwm",
+> > +		.data =3D (void *)OCPWM_FLAG_POLARITY_NORMAL
+> > +	},
+>=20
+> Please also set .data =3D (void *)0; for opencores,pwm-v1 to make the rea=
+der
+> not wonder if that entry was forgotten to be added.
+>
 
-> +static int usbdp_typec_mux_set(struct typec_mux_dev *mux,
-> +			       struct typec_mux_state *state)
-> +{
-> +	struct cix_udphy *udphy =3D typec_mux_get_drvdata(mux);
-> +	u8 mode;
-> +	int ret;
-> +
-> +	/* Ignore mux events not involving USB or DisplayPort */
-> +	if (!usbdp_typec_is_supported_mode(state)) {
-> +		dev_dbg(udphy->dev, "ignore mux event with mode=3D%lu\n",
-> +			state->mode);
-> +		return 0;
-> +	}
-> +
-> +	if (state->mode < TYPEC_STATE_MODAL) {
-> +		/*
-> +		 * The DP altmode driver signals the safe and USB states
-> +		 * around a mode switch. The USB and the USB+DP modes share
-> +		 * one register table, so keep the DP lanes available for
-> +		 * those notifications.
-> +		 */
-> +		if (state->alt && state->alt->svid =3D=3D USB_TYPEC_DP_SID)
-> +			mode =3D UDPHY_MODE_DP_USB;
-> +		else
-> +			mode =3D UDPHY_MODE_USB;
-> +	} else {
+Will do.
 
-[ ... ]
+> >  	{ /* sentinel */ }
+> >  };
+> >  MODULE_DEVICE_TABLE(of, ocores_pwm_of_match);
+>=20
+> Best regards
+> Uwe
 
-> +static int udphy_dp_phy_power_on(struct phy *phy)
-> +{
-> +	struct cix_udphy *udphy =3D phy_get_drvdata(phy);
-> +	int ret;
-> +
-> +	guard(mutex)(&udphy->mutex);
-> +
-> +	if (!(udphy->next_mode & UDPHY_MODE_DP))
-> +		return 0;
+Best Regards,
+Changhuang
 
-[Severity: Medium]
-Can udphy_dp_phy_power_on() leave DisplayPort unpowered for the session if
-it runs while udphy->next_mode is UDPHY_MODE_USB?
-
-Port-level typec_set_mode() calls for TYPEC_STATE_SAFE or TYPEC_STATE_USB
-pass state->alt =3D=3D NULL, which sets udphy->next_mode to UDPHY_MODE_USB =
-in
-usbdp_typec_mux_set().  If the DP controller calls phy_power_on() before
-the modal DP mux notification arrives, udphy_dp_phy_power_on() returns 0
-without setting UDPHY_MODE_DP in udphy->cur_mode or recording that the DP
-consumer requested power, while the PHY core increments dp_phy->power_count
-to 1.  When the mux later switches to UDPHY_MODE_DP or UDPHY_MODE_DP_USB,
-UDPHY_MODE_DP is still never set in udphy->cur_mode, so every
-udphy_dp_phy_configure() call sees !(udphy->cur_mode & UDPHY_MODE_DP) and
-silently drops link training writes.
-
-> +	udphy->dp_lanes =3D udphy_dplane_get(udphy);
-> +
-> +	ret =3D cix_usbdp_phy_power_on(udphy);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/*
-> +	 * With 4-lane DisplayPort the DP PHY owns the PMA lanes, so the USB3
-> +	 * function cannot be active anymore even if its consumer still holds
-> +	 * phy_init(). Drop the USB bit here so that the combo PHY can really
-> +	 * be powered off once the DP PHY releases the lanes.
-> +	 */
-> +	if (udphy->next_mode =3D=3D UDPHY_MODE_DP)
-> +		udphy->cur_mode &=3D ~UDPHY_MODE_USB;
-> +
-> +	phy_set_bus_width(phy, udphy->dp_lanes);
-> +	udphy->cur_mode |=3D UDPHY_MODE_DP;
-> +
-> +	/*
-> +	 * In the USB+DP modes the USB3 controller keeps using its lanes, so
-> +	 * keep the USB mode accounted for while its consumer is initialized.
-> +	 */
-> +	if ((udphy->next_mode & UDPHY_MODE_USB) && udphy->u3_initialized)
-> +		udphy->cur_mode |=3D UDPHY_MODE_USB;
-> +
-> +	return 0;
-> +}
-
-[ ... ]
-
-> +static int udphy_dp_phy_configure(struct phy *phy,
-> +				  union phy_configure_opts *opts)
-> +{
-
-[ ... ]
-
-> +	if (dp->set_rate && udphy->needs_reinit) {
-> +		ret =3D udphy->cfg->udphy_reinit(udphy);
-> +		if (ret) {
-> +			dev_err(udphy->dev, "failed to reconfigure udphy\n");
-> +			return ret;
-> +		}
-> +
-> +		udphy->needs_reinit =3D false;
-> +
-> +		if (udphy->next_mode =3D=3D UDPHY_MODE_DP)
-> +			udphy->cur_mode &=3D ~UDPHY_MODE_USB;
-> +	}
-> +
-> +	/* All of the options are valid, so they can be applied now. */
-> +	if (dp->set_lanes)
-> +		udphy->dp_lanes =3D dp->lanes;
-> +
-> +	if (dp->set_rate) {
-> +		ret =3D udphy_dp_phy_set_rate(udphy, dp);
-> +		if (ret) {
-> +			dev_err(udphy->dev, "failed to set DP link rate\n");
-> +			return ret;
-> +		}
-> +	}
-
-[Severity: Medium]
-When a deferred udphy_reinit() runs here after a mux mode change, does it
-leave udphy->dp_lanes, the PHY bus_width, and udphy->cur_mode out of sync
-with udphy->next_mode?
-
-Unlike udphy_dp_phy_power_on(), this path does not update udphy->dp_lanes
-from udphy_dplane_get(udphy) when dp->set_lanes is not set in the same
-call, nor does it call phy_set_bus_width(phy, udphy_dplane_get(udphy)).
-If a DP controller configures link rate before lane count in separate
-phy_configure() calls, udphy_dp_phy_set_rate() iterates over the previous
-mode's udphy->dp_lanes, either leaving XCVR_DIAG_HSCLK_DIV unprogrammed on
-lanes 2 and 3 after a 2-to-4 lane switch or overwriting the 2 active USB3
-PMA lanes after a 4-to-2 lane switch.
-
-In addition, this path does not check that udphy->next_mode still includes
-UDPHY_MODE_DP, and does not restore UDPHY_MODE_USB in udphy->cur_mode when
-switching from UDPHY_MODE_DP back to UDPHY_MODE_DP_USB while
-udphy->u3_initialized is true.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201014059.3811=
-728-2-gary.yang@cixtech.com?part=3D2
