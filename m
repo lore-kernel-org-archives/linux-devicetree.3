@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157675;
-	b=MU5uig3a/Oc0gK8N7lcp+6GXqxgzmhrQDyGfu7/JS5zpKn6pvpXgsjizsb8GyuZMXArM
-	 svKM4mLnbTI3atIpa3e/Y7apqU6/nX56p/9iE0Xn/UHMYgQ7gyeAfrRAKlYehAJCUe8lb
-	 weeUZ47I8y6NN46jumNCK5Lyz5Y6oEj43TEVkGPLQcrFnbr3MFiUztUUhFPq3WKayJ+wT
-	 HkTy+xXHgCQekdBpK8NRMJgGAdoWv3lbJoZPlJ7/+o9TU3X+JNDc6KcuhyTVYDITr+ebf
-	 GZJEVEbp0Df8XU8ILYw7pw8B8Q1Hd0spyBAJE20lgza6PHWDose1otDW8nViko5ti1g==
+	t=1796158160;
+	b=Zch8FFqcAh2Uc6e41zIUnflR4eEo68CplhFjIIvIiuEFt9y6oyY0+JMFu/5q96C3CHhY
+	 54wfRitH4u6AYo4NZOgSitPbujVxHnIuI3DVPmNkLVrExA/LP76Mj+yaHPpAEiTfV9GF0
+	 lV8Sl85eaQiN5E0IEz2QMFNscn9tIB3yQsrwvaIEBtAUzBD2oqnRS9818W37b3mO5FIxA
+	 guhfvL3P3hdRJW3OHCmUy3UjXObxL90Uky7S+pcudOIEVt0xgvtYbiwc0V8t1YjQPK8F4
+	 pxi0cDHCS3IzTKby1YhBCHm/atTgojwBbNaokezZO0uDK/fHeh03oi8Uh1BEYLdXsoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158160;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=K3xs18fDsTIQNOS59pk2Thhc69LG0DOPF6dlnh9Blg4=;
-	b=336G0ayfUlIIQNYhLNqSPbXKOBg5R6GwCeVHojNf7JjkP0Vs0Lw2X+MveAwfkXpA5pv3
-	 2r6ETFfAIklx50ctivtkG4uSchxyTnUkiERt7QQsabh6HjbZ7wTTT+uipKpbcBEvgWNcm
-	 ZtDl8C78kJoCk/gNRfthrBd/RMLrvGgamygT55T8n58/OMUNrDdCnr0mMimkDWe0r8wip
-	 csO/0iaUGLWq8FRa37hBr7S4uYRgRktxQSO2awitAekzq33z/NyrRcTABDu7cE3uoT980
-	 ZoAdoeyQ4xUA5IGwukdVfnRKUn9Ohr37sxCBbP1A6jub+5OdUneWVGKaVZxtmhjUJOQ==
+	bh=CwPp5fonT0pWLcKTBhCI0JAfrBVi7hi/gTSy+ftK5X8=;
+	b=VnPZ1ZPusbkcCJ3qwecc5sS1D5vIoXLPhOzVUwCekNbQ+9k8mfYkDYxry9QiYH1nKFRA
+	 WfbWIchxHmttSxEpI6ApAtoOsJWsOu7clYBbxlR40obXcRe4Z/WJIIUBMOOkrripw3WwP
+	 6Vs9i95R/ZGHrQPYNlXkphwr19qiLbKq6PGBDvd9bUe6Ezc3RcqFk8Fq0xA7cXMgJwlJY
+	 BBX7HHRBvjUYeBJokfDzyJG0Tq52J19zVNkCSnkmpPwg8VIj23btbhBncN+efC917tkZL
+	 C1tNz6E2D+4z2LmeGpVtXqxcjl81F5UtZmiao4a0cDpwR81xATqkaXvkhsfl/LU/CdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R1j/01lH";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ubp+OdzW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCB18606A6B1;
-	Tue,  1 Dec 2026 20:41:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5289A606A31A;
+	Tue,  1 Dec 2026 20:49:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1j/01lH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34E981F00897;
-	Tue,  1 Dec 2026 20:41:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ubp+OdzW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D42221F00897;
+	Tue,  1 Dec 2026 20:49:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796157675;
-	bh=K3xs18fDsTIQNOS59pk2Thhc69LG0DOPF6dlnh9Blg4=;
+	s=k20260515; t=1796158160;
+	bh=CwPp5fonT0pWLcKTBhCI0JAfrBVi7hi/gTSy+ftK5X8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R1j/01lHBxuKeZXxrZsGd7ZDjCP00Oz2cQa/hvK7mzDqLHL727dGJjAFECfM62Tpc
-	 uCVro3TWdmyBopn4AHxkfMh4XB1OcuzCfRWj/Tdkqln+Yo0SYlugbyYH+b3fQP6bKX
-	 41jKkJWsZH5tDKRxKHMf6qDXkT0v6gohnAc59to748+7d87yN3KVd9s/znumdTw+mu
-	 m074eYKRFWkhoPame1xyJ3zVGw+uEKiWhpFGdczvYxMcHiyvYq/D8TmjB3on87yWPB
-	 jcrMQ/ckhDS3vVCIHQGbmNkgb0gCOrxdH9YSePa585bIH0CK2OnZv/ySLhHM1pTH7S
-	 Wf9wquCORoeKQ==
-Date: Tue, 1 Dec 2026 14:41:13 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Lee Jones <lee@kernel.org>, mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH] dt-bindings: mfd: ab8500: Describe the ULP PLL supply
-Message-ID: <179615767276.3849651.8467427313009503066.robh@kernel.org>
-References: <20261120-ux500-mfd-ulp-pll-supply-binding-v1-1-2740b61bd839@kernel.org>
+	b=Ubp+OdzWcmMDgzocfOL++nmgihrlBe1Kenqu3TBZuUIKPw0W2KrSDEgv77rzpR6H6
+	 ftQtEv33i9wC4bcLOXlZyqF65RCP79XACGyJ5hO6QWzmtl9IDvS/SiRRsGumsoub/p
+	 NCwiRyLI2MSJBOjmfG9NFJibJSF/BL+zJIkBrDy52Qv4qUdUYcTwaeaUpZzRNgZZUH
+	 7BmY2975Dd6CjFTz3fGsnacd3ilwF2RRRuoP71K+rFW8RHzzrbEXXz5cuYEKpLG7NO
+	 pBe86XvwB4wHBbMfsk5oInaiYrq1MWhGli8+bn9KY9StfucU49adqYycZxbP7AADWv
+	 6rGGiM5g+6FPA==
+Date: Tue, 1 Dec 2026 14:49:17 -0600
+From: Rob Herring <robh@kernel.org>
+To: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Vyacheslav Yurkov <uvv.mail@gmail.com>
+Subject: Re: [PATCH v3 1/2] dt-bindings: bus: Add Altera AXI Timeout Bridge
+Message-ID: <20261201204917.GA3857649-robh@kernel.org>
+References: <20261120-feature-timeout-ip-v3-0-affcc644af5e@bruker.com>
+ <20261120-feature-timeout-ip-v3-1-affcc644af5e@bruker.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,19 +61,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261120-ux500-mfd-ulp-pll-supply-binding-v1-1-2740b61bd839@kernel.org>
+In-Reply-To: <20261120-feature-timeout-ip-v3-1-affcc644af5e@bruker.com>
 
-
-On Fri, 20 Nov 2026 09:42:53 +0100, Linus Walleij wrote:
-> VintCore12 supplies the internal ULP clock PLL on the AB8500.
-> Require the supply on its clock controller so the PLL can be powered
-> while in use. The AB8505 does not have this dependency.
+On Fri, Nov 20, 2026 at 09:24:03AM +0000, Vyacheslav Yurkov wrote:
+> The Altera AXI Timeout Bridge is an FPGA IP core placed between an AXI
+> host, such as the HPS-to-FPGA bridge, and peripherals implemented in
+> the FPGA fabric. It forwards transactions unchanged and monitors each
+> one for completion. If a peripheral does not respond in time, the
+> bridge terminates the transaction with an error response so that the
+> host does not hang, raises an interrupt, and reports the address of
+> the timed-out transaction in its control and status registers.
 > 
-> Signed-off-by: Linus Walleij <linusw@kernel.org>
+> Signed-off-by: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
 > ---
->  .../devicetree/bindings/mfd/stericsson,ab8500.yaml    | 19 +++++++++++++++++++
->  1 file changed, 19 insertions(+)
+>  .../bindings/bus/altr,axi-timeout-bridge-1.0.yaml  | 86 ++++++++++++++++++++++
+>  1 file changed, 86 insertions(+)
 > 
+> diff --git a/Documentation/devicetree/bindings/bus/altr,axi-timeout-bridge-1.0.yaml b/Documentation/devicetree/bindings/bus/altr,axi-timeout-bridge-1.0.yaml
+> new file mode 100644
+> index 000000000000..2cf1ab537595
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/bus/altr,axi-timeout-bridge-1.0.yaml
+> @@ -0,0 +1,86 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/bus/altr,axi-timeout-bridge-1.0.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Altera AXI Timeout Bridge
+> +
+> +maintainers:
+> +  - Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
+> +
+> +description: |
+> +  The Altera AXI Timeout Bridge is an FPGA soft IP placed between an AXI
+> +  host, such as the HPS-to-FPGA bridge, and the downstream peripherals
+> +  implemented in the FPGA fabric. It forwards transactions unchanged and
+> +  monitors each one for completion.
+> +
+> +  If a downstream peripheral does not respond within a configured number
+> +  of clock cycles, the bridge terminates the outstanding transaction with
+> +  an error response so that the host does not hang,
+> +  and raises an interrupt.
+> +
+> +properties:
+> +  compatible:
+> +    const: altr,axi-timeout-bridge-1.0
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Where does 1.0 come from?
 
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  ranges:
+> +    maxItems: 1
+> +
+> +  "#address-cells":
+> +    const: 1
+> +
+> +  "#size-cells":
+> +    const: 1
+> +
+> +patternProperties:
+> +  "^[a-zA-Z][a-zA-Z0-9,+._-]*@[0-9a-f]+$":
+
+Just "@[0-9a-f]+$". A bus only needs to define the unit-address form.
+
+> +    type: object
+> +    description: |
+> +      Device connected to the timeout bridge.
+> +
+> +    required:
+> +      - compatible
+> +      - reg
+> +
+> +    additionalProperties: true
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - ranges
+> +  - "#address-cells"
+> +  - "#size-cells"
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    bus@10000 {
+> +        compatible = "altr,axi-timeout-bridge-1.0";
+> +        #address-cells = <1>;
+> +        #size-cells = <1>;
+> +        reg = <0x10000 0x10>;
+> +        interrupts = <0 12 IRQ_TYPE_LEVEL_HIGH>;
+> +        ranges = <0x0 0x10010 0x1000>;
+> +
+> +        gpio@100 {
+> +            compatible = "altr,pio-1.0";
+> +            reg = <0x100 0x10>;
+> +            interrupts = <GIC_SPI 13 IRQ_TYPE_EDGE_RISING>;
+> +            interrupt-controller;
+> +            #interrupt-cells = <2>;
+> +            gpio-controller;
+> +            #gpio-cells = <2>;
+> +        };
+> +    };
+> 
+> -- 
+> 2.34.1
+> 
