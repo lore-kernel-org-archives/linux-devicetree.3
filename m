@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128076;
-	b=BLMHsJjy85zTmtmNj3JgvAv3me/er2iQytI4u2SUmp12IC5stTvldLR+Xz2TUmn1tixI
-	 0Y6tnI/xAHw+A9Mi3BdJBl3OZBdO3HtHgCWIGonKEQwjZFG1iNjwQqEYM4hsVyQFQ8tP0
-	 VTINV8Ha/N4QhpzSc1Q0rkr2s8INC5WoX2IFVq8m1Sxsri7BwfMXQre4w3EBTkkW21lyS
-	 a1zTINWDfhYgTq8zAXmYPpG1Vn27Ks1J+eAStu6t5Pb0iRlbl+YA01QNVJueaqHTDE+k/
-	 EdCOAYlZ9WqE1RkzSKwhiO8fDXlSJJ/WtSuajuMhBQ2EaZ2qzIK66ARJ/ASWArpupKA==
+	t=1796128227;
+	b=1bEhVIPJMHsCga3xCaZnVW1sxhrpP+7AsmObksaqHQ+cHeDjfz3U2tQY6HIXVdac5SJI
+	 5seot1MuBF0W7rfF1tH6lAmvb4br8rNy7MepGSydHnt+M3aqHLdKqiirjsKwuMsTRG/dc
+	 vMHIlTGiiaaJtBlot2nZrmIJAbG5NVtokcqYRNgwMSZtKfynHdgwHxKZPPcvDtjEEidX7
+	 ovX+sh6ZAbL8moIarP7+i9Q81vCIJ4x7uB4F8H1DUW0ukCB30Xm4l7DPMPn8Tp+1N+iDe
+	 tVSiMPt3nOQgwwfVg+PUof6XWxu8LmN2F07PlCbEnFEbu45jdTSrseW4UOCSNyvm9CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128076;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=rkPZN59no/NeGAesJJjwgWm6a9rlIii9b6JDu9QpUNg=;
-	b=gWGJkFOw4u+XyYqBNWhoO3M95HkxckEOfCt3EFWIGSuNwlRfPXud9BjNLUtVW5mNqM7T
-	 K8dDA3xPtnpOeFU4NX4gIwBp4sxhs1r+jQM63LuLBhcHXL1oPi9+Dccq5fSAuk486+1eM
-	 TbAQNQNKAvEvNCB/wXlUfQzCWm9JTxDgNbEai65gp+NfySHybZj2EVaZTnka30yAfEOt8
-	 ctM2og9oKz2KxNeFnjCCtFgRpdEudDuGlUgwSDDbqph7FfcKNRQfiyfvovVBoPkPCoCv2
-	 8jc5Prex8LsuDzs8+8l7mFsOhNi8fq0AUZ5VJTuxZU2oHP5ULtTMmooGWv5yWojZi4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128227;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=JK2ycLu65Uw4V7VNADG+XhHjvH9i9g8CCC0Oc+XMlVg=;
+	b=OpsnlGTNSQKwW1vymZDTySDX6j4VG0orC6cXGet5lkDZEIq5A5dFVZxzYRmyXuUXZRXI
+	 d7+zfuuYgz2AY8QxVqyY0lQ1lz3PiJuFPsx4/y+d8BtHaszUTVWjqkI/WKE1XXyOTBMG9
+	 bhgWm4yT7cBEZomi7gdiPGp5Nz4l3deWvilh9TaKb1vKKSaNB7IEOYklF5VEDgVLUYu2K
+	 Gr53oFjOKyuCFqX7VZ6JczmoQ0RN6fEymnJh8w/Gfv5kvZpewNbeWhVcHxO5rsuJFa3fD
+	 +VK00juZwdHBXJOgApngATCnLZCrnTz6GYmVVjklBsTpUZ0UR2OVPn/xzvtSREXlimA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=1Fxl5bnW;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9866606A32E;
-	Tue,  1 Dec 2026 12:27:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9866606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pJjQS4Ue;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5F2CB606A31A;
+	Tue,  1 Dec 2026 12:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F2CB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=1Fxl5bnW
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=rkPZN59no/NeGAesJJjwgWm6a9rlIii9b6JDu9QpUNg=; b=1Fxl5bnWe9WEXLqKjmBcOqjPdB
-	nfTuIVwW9/uGl19rh/rY1WETcD4GWTanT8+qdlYvTPAkftN739CU3Ur0LNkZJnoiGASncIvUNxgr3
-	pKpWQ0MYh+DJeWl9Wbm0O8uxWGs71APC7Z+MiuuxN85cB6f+ayAkOkrk3zQ3qbqmJ7yEFG1cIFg3F
-	hfJNGWXayT7LpS1It41XTRstfxO5goQqCVSi8412SAQ9z/on4/s13Ce9oSw1s32zcy7T1ANwh1Lzf
-	TxtKE5IdFwQqn6+5WSPDjCSyWQGe4444aLZnemUxXPm34HvwLjKPxXdStICiBpMWJVywQvC7r8LJv
-	HKldEi0Q==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Tobias Merkens <tobias@merkens.bayern>
-Cc: linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- linux-mmc@vger.kernel.org
-Subject:
- Re: [PATCH 1/1] arm64: dts: rockchip: Wait after SD card power-off on NanoPi
- R2S
-Date: Tue, 01 Dec 2026 13:27:49 +0100
-Message-ID: <GoQZw9l_R8OZisfbH_rLmg@sntech.de>
-In-Reply-To: <2998B5ED-59E8-4EA5-967A-027526B1ADCD@merkens.bayern>
-References:
- <y4l6ZwP_SdyhgbQK0CfbMQ@sntech.de>
- <2998B5ED-59E8-4EA5-967A-027526B1ADCD@merkens.bayern>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pJjQS4Ue
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=JK2ycLu65U
+	w4V7VNADG+XhHjvH9i9g8CCC0Oc+XMlVg=; b=pJjQS4Ueo/5txyjaA0f/fbfKT6
+	0/UEYhMGwGhreBrosOO4iOZ0NQ4vKAOWijRyH/vBf4yCHl81KXiYPqf5D5Dcp9kD
+	pDxkiITVbiSA49sHBgEhGxxbcDTJA0FFCnhXGVB3FhSWu3pwePBhgMPbFdtyCeXz
+	Sev9nenu39+XPebfA=
+Received: from xuqianhui.ustc.edu.cn (unknown [114.214.184.233])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDXPyTavQ5rei4XAQ--.1257S2;
+	Tue, 01 Dec 2026 20:30:19 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: gregkh@linuxfoundation.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	balbi@kernel.org,
+	linux-usb@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] dt-bindings: usb: snps,dwc3: document usb-psy-name
+Date: Tue,  1 Dec 2026 20:30:18 +0800
+Message-ID: <20261201123018.2965784-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,44 +62,66 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgDXPyTavQ5rei4XAQ--.1257S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7tF1UWrWrKF1UAFWrAF43ZFb_yoW8ZFyfpa
+	yak3yqkw1vq34Sv39rKF18C3y7u3yDAF1UKr1DX347Zas8Za10vrWakw15ZFy7Ar97Aa4a
+	9FWagr98Jw1UCF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkvb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Gr0_Cr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r126r1D
+	MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr
+	0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0E
+	wIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJV
+	W8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAI
+	cVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jzVbgUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2sOByIAjwA-sg
 
-Hey Tobias,
+The DWC3 core driver reads the "usb-psy-name" string property
+(drivers/usb/dwc3/core.c, dwc3_get_usb_power_supply():
+device_property_read_string("usb-psy-name")) to find the power supply
+whose current-limit notifier drives the gadget-side VBUS draw budget
+(dwc3_psy_notifier / dwc3_vbus_draw_work).  The binding never declared
+it, so a board that names its USB power supply (e.g. "qcom-battmgr-usb"
+on Qualcomm pmic-glink platforms) fails dtbs_check with
+"'usb-psy-name' ... is not of type 'object', 'integer', 'array', ..."
+once the vendor binding's unevaluatedProperties: false applies.
 
-Am Dienstag, 1. Dezember 2026, 11:55:29 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Tobias Merkens:
-> Hey Heiko,
->=20
-> Thanks for the quick response.
-> I have a look at my mailer and also trying to get a shorter commit Messag=
-e by my self.=20
-> Then i would submit a patch again but for the rk3328.dtsi=20
->=20
-> sorry for the inconvenience, first time getting all thinks together.
+Declare it as a string in snps,dwc3-common.yaml, next to the other
+core-consumed properties.  No DT or driver change; purely a
+binding-completeness fix.
 
-no worries, everybody started somewhere - the learning is the important
-part :-) .
+Found while auditing a board that enables qcom,sm8750-dwc3
+(usb@a600000: usb-psy-name = "qcom-battmgr-usb").
 
-The mailer problem is due to the amazon mailer mangling message-ids.
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
 
-I.e. this patch itself says (probably correctly)
-In-Reply-To: <20261130174550.2304-1-tobias@merkens.bayern>
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates recorded in the send report; the design decisions and
+any errors are the author's.
 
-while amazon mangled the message-id of the cover-letter to:
-Message-ID: <010201a22d90cdae-7d210d26-ef8c-4326-b6a3-c1b9db5e53b3-000000@e=
-u-west-1.amazonses.com>
-
-hence threading breaks.
-
-b4 [0] has a web-submission thingy, which prevents that mangling altogether.
-
-
-Heiko
-
-
-
-
-[0] https://b4.docs.kernel.org/en/latest/contributor/send.html
-
+diff --git a/Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml b/Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml
+index 6c0b8b6538246..da2bd649f62e1 100644
+--- a/Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml
++++ b/Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml
+@@ -418,6 +418,12 @@ properties:
+         $ref: /schemas/graph.yaml#/properties/port
+         description: Super Speed (SS) data bus.
+ 
++  usb-psy-name:
++    $ref: /schemas/types.yaml#/definitions/string
++    description:
++      Name of the power supply to track for the gadget VBUS draw current
++      limit, as consumed by the DWC3 core driver.
++
+   wakeup-source:
+     $ref: /schemas/types.yaml#/definitions/flag
+     description:
 
