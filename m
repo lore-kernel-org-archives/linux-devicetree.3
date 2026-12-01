@@ -1,73 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796104105;
-	b=HIPZiRwspklNWdLQ8dyz2Cx6jzamt6XrbvfAxQoKgYMjDc6SW9KLeruHNiQM9mZIn4IT
-	 VHRdj6e66yMWSx8QhA8hC/eOPnw6XosaY6hGKBwLvrOEuWX1NF/RPWCgPJZyyp60N6Si5
-	 KVC8jLPQCruKiPPiItvWAHpQi0RjBO6wAhrbZtUAb/nYXAyNEufVirQTSgz9teNSTTT34
-	 HTZo75oYLVIH252ioaipXgEUCAtu+65NA8j8oP+NvRKvlIOwVUZtfwHEie7ScjmNulssL
-	 EyvwC+eMh9qV+mPRzfNsMVaBvIvLrhMFGXCr7M3iX96jin9etd/ZuK0Rt/y93bFjI/g==
+	t=1796104128;
+	b=BV9t+gHIOgg0SeWb4husx8pc/VWANXEV1NPFtrOByPXGnXM6pJcitAxE69wBUoBBH3h7
+	 geGrGdZe2U+lp3cqXDAqPx2iEYmcQg/yGcdlu5qaUUoDevBpAEp1qkFDeyFMb0Cg+yqAR
+	 AROtOIKNFVV6/eYAgsNB700UXj7p3pDtkwd53Y+B/Xr4FlsRiyBnM+k7B/I/ypdE66l6X
+	 Kwgx7rLgQaJ/j1rf7mn/XakoVU48o6ib9ARVNmky1kIuSoCXjKzGmz+tpJsHPvzWo0/As
+	 3VHN6dOQwe5xasQm5WMU/R988d8rDjyudunCGKSwDXX2Ylb5omqbnBjkS07APSqiKIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796104105;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Reinject:
-	 X-QCInternal:X-QCInternal:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=h/ff0EqLOshS3wW9uIig4qMoB/eWa9kWyk71GZndwdI=;
-	b=Su5qjSueWESWAmjFxzkTZrbc9J2L2npUw9fa0mtoob5HfEKXeM6lw3eOI05DgiMCPyl3
-	 T3+0/so9H9VTIPsAI1NmqG077DelU97MTh+uS+EabUOBdwjxrwBHAJX/H4YElk6l2gHT5
-	 d2keWZwdGakaydKPfPDI6rkFSWdMAGOXVLXO1iqM3cLgI121x4HP9+Zrqwg9ClXmWYCFr
-	 N4TT+1IOscugHFbmanE8SZuGrt8fFPihRlc+5gSH/0W1ctB3kxANjLM3OkKSojOivw2Tk
-	 uKj7Iqaq8zuIXkDJA4sVwYgl2SMjMS/EJ+jkQY8caGfOsMPFmAgHu2lzz8qjBynEWvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796104128;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=qc5fblYHIhfFOJ2qOKOJcIz1LhUKPaCyUoerT91X3Ck=;
+	b=DnqjflM1XUOiBX7G5WmMc8OrID3/B7fEQr0hjBDJdK1KHAsJ10av056vQD8wuXFD6d8T
+	 mX3WQnF1hPN60C86GcjEWsZ5sr1UboUh/NxXHYJyB6+8TIOZTe7VQW+5U0SxdG1uD4c+7
+	 lUhSiggcJJKivzOBK3Wpip6C7w7upC22HrEBM24HZSxxqk0umYD0Bu6NYtARaVjfoTwka
+	 DUBx8UxFDiyyU7xO7fYoRsZCnWJBX6W6RD1hIsWOrTq3417kakq8rczbrT9oJvkVM0PuO
+	 wOuAjCANqpMBoJkDwvv5k7b0u8nFm41NZ2oQT4Wj/pN/y3wCB3d3bwFUQWX1X6Gv36Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EzmxtJNz;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7tyUmf5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D517606A33C;
-	Tue,  1 Dec 2026 05:48:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D517606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA0D606A31A;
+	Tue,  1 Dec 2026 05:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EzmxtJNz
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12LBGS2784849;
-	Tue, 1 Dec 2026 05:47:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=h/ff0EqLOshS3wW9uIig4q
-	MoB/eWa9kWyk71GZndwdI=; b=EzmxtJNzkb/gaKyEBIddiAGzyWWpy6NCyobz2R
-	s7c4dUtjo7MOayrnycOM2CLhts3QbXPAr9+8UxDT4sBU0dKaj3vrW2CbDbmg+psN
-	jktK5wgcf2Cjg8eV4yG3k0fHVxY0M+SfcYBqBy6vzmDKoLGu6hwiDMo/ixaKEYss
-	WZIyDmdB5/311d1sZ7+L5Yn6y1SE7UsnEL7W2+OwVsmXMcJyZdO17iRQkPn2zLhT
-	hpTN0LNVD/gySvaWtdKDrkZNXEcBhYIdCU0TRzs76QLX6X6PGqiRH7k3klNkbFQD
-	I1pmNvXZjSbs14aw2M1sMyHhavzq1Q+/isyv0ULI0KUKDdpA==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9enx22sd-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 05:47:51 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B15lmuG3763687;
-	Tue, 1 Dec 2026 05:47:48 GMT
-Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-mdsor-hyd.qualcomm.com [10.147.243.209])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B15ll0d3763665
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 05:47:48 +0000 (GMT)
-Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4770534)
-	id ECF27A74; Tue,  1 Dec 2026 11:17:46 +0530 (+0530)
-From: mohit.dsor@oss.qualcomm.com
-Subject: [PATCH v20 0/2] Add Lontium LT9611C(EX/UXD) MIPI DSI to HDMI
- driver
-Date: Tue, 01 Dec 2026 11:17:43 +0530
-Message-Id: <20261201-lt9611c-v7-v20-0-fbe0e5581b4f@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7tyUmf5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E02D1F000C1;
+	Tue,  1 Dec 2026 05:48:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796104127;
+	bh=qc5fblYHIhfFOJ2qOKOJcIz1LhUKPaCyUoerT91X3Ck=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Y7tyUmf5OLHnv8K2KjlgxIY/2j1qC7GGmJPDDEgkZglV76oYchQoX80Nj2OMcvG01
+	 Hzmr4Z3k+1PRNU/qnruno51Pd328+TRvu4lBsvfpHtvSN2cvJrSaLHopdrokgIwWHc
+	 AEBjsKThK1e05hd6B5hltv3f6YESZLvREgoUd5k7B+ld3VcIcfSB/e2Ln/iihRHFr1
+	 4Ra+7kJ6R/mUNxvytd3lHu5Wxxs9IPc0oNrQiC4kjs6F02OFKnazFZSbh/15Ra9iYX
+	 +J0IAXYgvXD9pd6P3pIX6bwXWvPolcijJdFnBRJ4O6K9AnjbT400zmbrbDLZr/DvH6
+	 EPSJbutWgcfVw==
+Message-ID: <sashiko-outbox-242634@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/3] rtc: Add Cortina Systems CS7542 RTC driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fil Dunsky" <filipp.dunsky@gmail.com>
+Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, "Alexandre
+ Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261201-b4-cs7542-rtc-v5-2-4a86460e1fb5@gmail.com>
+References: <20261201-b4-cs7542-rtc-v5-0-4a86460e1fb5@gmail.com>
+ <20261201-b4-cs7542-rtc-v5-2-4a86460e1fb5@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 05:48:44 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,370 +60,121 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAH9fDmsC/3XS22oDIRAG4Fcpe90NzozHXvU9Si901WZLkm13k
- 6Ul5N2raSEaKoigjJ+D/uduCfMYlu7p4dzNYR2XcTqkBbLHh27Y2sNb6EefNjpkKJliut8djQQ
- Y+lX1MSrp0IOLInbpwMcc4vh11V5ef9fLyb2H4ZiFXLEdl+M0f1+vW1Wu+4NBlnAarFdCkAWuS
- MTheVqWzefJ7oZpv9+kqcv+qgsBq9ZWnQTnLYJ00UZSDcHcBM14JZgkEEeySmohPTUEYCVRNwE
- sGSEYZoGk12hbBhQG1m0AZMNxq8zghFGttwC8GYZRbWAyDAfu0ZHz0rcMKg1TG5QMGwYkzjUpF
- C2DFwbc9cGTIYg7TpYpKbFliNIQtSGSoXU0wZBWwbqWcYsXsPt/yfmCoFNu0WEE0zJ0YSDURk4
- YN0o7w7WREVrGLWIAePceOWMQXUCnnED4z7hcLj/tP7tYpgMAAA==
-X-Change-ID: 20260708-lt9611c-v7-ff76b2d1bf5f
-To: Andrzej Hajda <andrzej.hajda@intel.com>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Robert Foss <rfoss@kernel.org>,
-        Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-        Jonas Karlman <jonas@kwiboo.se>,
-        Jernej Skrabec <jernej.skrabec@gmail.com>,
-        Luca Ceresoli <luca.ceresoli@bootlin.com>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Vinod Koul <vkoul@kernel.org>
-Cc: Mohit Dsor <mohit.dsor@oss.qualcomm.com>, dri-devel@lists.freedesktop.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        venkata.valluru@oss.qualcomm.com,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Sunyun Yang <syyang@lontium.com>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796104066; l=15883;
- i=mohit.dsor@oss.qualcomm.com; s=20260808; h=from:subject:message-id;
- bh=1cNi4qrylL9U4BTPgcM/Q5N5EKIohsdeZ8f05ZkKOm0=;
- b=2it9OSMkhGub1hYo9TArWaefNT0zdKktff5h2GF+6kxgm7yYETsM3DRYrcqTzKDYcBU7rWRl3
- eTiVE6bmgsqA1K508s46Cvb5P/za/YUZ8NjK10xwB2xqzG1KjOnXgms
-X-Developer-Key: i=mohit.dsor@oss.qualcomm.com; a=ed25519;
- pk=outHVBN53JhozDw1xkj3G1qrqqE5scMBP7M4WL3aHQQ=
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=Lv0HWXdc c=1 sm=1 tr=0 ts=6b0e5f87 cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=Kz8-B0t5AAAA:8 a=QyXUC8HyAAAA:8 a=KKAkSRfTAAAA:8
- a=P1BnusSwAAAA:8 a=pGLkceISAAAA:8 a=P-IC7800AAAA:8 a=e5mUnYsNAAAA:8
- a=fuWjs5wF9pu3p7oxe7YA:9 a=vlkc7KdstYDA2SMw:21 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=RuZk68QooNbwfxovefhk:22 a=cvBusfyB2V15izCimMoJ:22
- a=D0XLA9XvdZm18NrgonBM:22 a=d3PnA9EDa4IxuAV0gXij:22 a=Vxmtnl_E_bksehYqCbjh:22
-X-Proofpoint-ORIG-GUID: O7LSLhTzRh-KfvzD1UTr5mamz-nOeMI4
-X-Proofpoint-GUID: O7LSLhTzRh-KfvzD1UTr5mamz-nOeMI4
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfXx9uOqBG6WKBa
- Xx/8AHsbU6NCIOqTxy6AoKwrWwnyOHRTxbyaKrznIez7L86FIFt6A4qEJ+iZtEtYuN2Ms/FK+wF
- 5vmMQvlrIMC6Jf3x9QPdERq2MTJ6Wl4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfX+WPFGAviNMsp
- qslZXwOtuolyMdLnGKU9qbxpmreSThrmQc07toFMYGKf0BmY4B70OJKjTR57s+lNWYiYsusjTPL
- Nz54sRvogYrvT1pf4QfgRDCuu7nc0qgUkvVjy3LRDtajII/E/81zZ5zCKvt9s+X3Vu/eZbw6buR
- knYzoE6YnPFujZET5DEziPv6Kl0D6ksxKPbdeEAv1o99FmnajMhsB3yn73bsla8ztwqkJDnag44
- IMUMukn/Im601ENWjDjQEfp+caTq+ju7CsgO66k6RgFB0jSIVpgtv9PWCH7IqLxycjWIVUOEO7q
- JrYdNaEeXFg6SkVD3chwnfBDZ2EarreQH1nGp29VtzMJCLYgWxyBw7k/wUlOUbiQgVpsL/69wbF
- tgald3YTy66y0jCPIO3LvBrMUH48/AaujrxuYQWa/jWJZJeugGcZyEUxxf2Pu4ZMap/NnPqy4p7
- YQYvSTqhoGu3qnHr4uw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 phishscore=0 bulkscore=0 malwarescore=0 suspectscore=0
- priorityscore=1501 spamscore=0 clxscore=1015 impostorscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010022
 
-This series introduces:
-  - A device tree binding YAML file describing the hardware
-  - A new DRM bridge driver implementing the basic functionality
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] rtc: cs75xx: g2_rtc_probe() omits range_min =3D
+  RTC_TIMESTAMP_BEGIN_0000
+- [Medium] rtc: cs75xx: g2_rtc_gettime() calls rtc_valid_tm() before
+  core validation
+--
 
-  LT9611C(EX/UXD) is an I2C-controlled chip that Receiver signal/dual port
-  mipi dsi and output hdmi, differences in hardware features:
-  - LT9611C: supports 1-port mipi dsi to hdmi 1.4
-  - LT9611EX: supports 2-port mipi dsi to hdmi 1.4
-  - LT9611UXD: supports 2-port mipi dsi to hdmi 1.4/2.0
+commit a8e8adc4666286ba8c3135f712792dd1734294d1
+Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Changes in v20:
-- Add empty firmware file check in lt9611c_firmware_upgrade() (Sashiko)
-- Replace dev_err_probe() with dev_err() in firmware upgrade runtime path
-  (lt9611c_firmware_upgrade, lt9611c_upgrade_result) (Sashiko)
-- Keep mcu_lock held during error recovery in lt9611c_bridge_suspend() (Sashiko)
-- Add block >= 64 check in lt9611c_get_edid_block() to prevent u8 overflow (Sashiko)
-- Add static qualifier to lt9611c_bridge_pm_ops (Sashiko)
-- Call drm_bridge_hpd_notify() after resume to report HPD changes missed
-  during suspend (Sashiko)
-- Remove unused write-only hdmi_connected field from struct lt9611c (Sashiko)
-- Link to v19: https://lore.kernel.org/all/20261123-lt9611c-v7-v19-0-1fbe2b7b5211@oss.qualcomm.com/
+rtc: Add Cortina Systems CS7542 RTC driver
 
-Changes in v19:
-- Remove unused includes: media-bus-format.h, drm_probe_helper.h,
-  drm_hdmi_audio_helper.h
-- Add LT9611C_MIN_TMDS_RATE define to replace 25000000 magic number
-- Move lt9611c_regulator_init() and lt9611c_attach_dsi() to just before
-  probe to make clear they are probe-only helpers using devm
-- Fold lt9611c_dual_port_enable() into lt9611c_video_setup(): eliminate
-  the race window between the two separate mutex acquisitions
-- Extract lt9611c_detect_hpd() helper with msleep_ms parameter; simplify
-  lt9611c_hpd_work() and lt9611c_bridge_detect() to call it
-- Rename lt9611c_read_version() to lt9611c_read_fw_version() for clarity
-- Use __free(device_node) in lt9611c_parse_dt() and probe; remove
-  err_put_nodes and err_put_dsi1 goto labels
-- Fix fw_version < 0 error path: propagate actual errno instead of
-  -EOPNOTSUPP; use dev_err_probe()
-- Extract lt9611c_check_firmware(): move fw version read and upgrade retry
-  into its own function, eliminating the goto-based loop in probe
-- Log errno in "failed to read new fw version" warning
-- Link to v18: https://lore.kernel.org/all/20261021-lt9611c-v7-v18-0-4978b94896f1@oss.qualcomm.com/
+This commit adds an RTC driver for the Cortina Systems CS7542 SoC with
+four-digit BCD year decoding and read/set calendar callbacks.
 
-Changes in v18:
-- Fix commit message: add hardware feature list and driver capabilities
-  description that was missing.
-- Rename lt9611c_wren/lt9611c_wrdi to lt9611c_wr_enable/lt9611c_wr_disable
-  for clarity.
-- Replace heap allocation for CRC with incremental computation over
-  fw->data followed by padding bytes, avoiding a full FW_SIZE buffer.
-- Use total_size instead of FW_SIZE - 1 in lt9611c_write_crc call.
-- Make total_size const.
-- Improve HPD delay comment: explain 200 ms is empirically required for
-  MCU debounce after interrupt.
-- Use ARRAY_SIZE() instead of hardcoded 2 in devm_regulator_bulk_get.
-- Move guard(mutex) in lt9611c_video_setup to just before the MCU command
-  instead of before timing struct setup.
-- Add NULL check in firmware_store and firmware_show to guard against
-  access before i2c_set_clientdata() is called in probe.
-- Add inline comments for MCU register addresses 0xe085.
-- Fix double blank line in lt9611c_read_write_flow.
-- Link to v17: https://lore.kernel.org/lkml/20261008-lt9611c-v7-v17-0-1e8f5f2b2f19@oss.qualcomm.com/
+> diff --git a/drivers/rtc/rtc-cs75xx.c b/drivers/rtc/rtc-cs75xx.c
+> new file mode 100644
+> index 0000000000000..7746fa689a7b3
+> --- /dev/null
+> +++ b/drivers/rtc/rtc-cs75xx.c
 
-Changes in v17:
-- Add dual DSI port enable: introduce lt9611c_dual_port_enable() which
-  sends the MCU command to enable dual DSI input mode on LT9611UXD/EX
-  chips. Called from lt9611c_bridge_atomic_enable() after video_setup
-  when two DSI hosts are connected. Add bool dual_dsi to struct lt9611c,
-  set at parse_dt when secondary DSI port is found.
-- Link to v16: https://lore.kernel.org/lkml/20260916-lt9611c-v7-v16-0-c65042fcd245@oss.qualcomm.com/
+[ ... ]
 
-Changes in v16:
-- Fix interrupt clear sequence: write BIT(0) to assert clear then 0x00
-  to deassert, instead of writing irq_status & ~BIT(0) which could
-  inadvertently toggle other pending interrupt bits
-- Fix suspend error recovery path: add msleep(400) before re-enabling
-  IRQ after reset GPIO deassert, matching the delay in lt9611c_reset()
-  to allow MCU to initialize before interrupts are enabled
-- Link to v15: https://lore.kernel.org/all/20260915-lt9611c-v7-v15-0-88f9e9387eab@oss.qualcomm.com/
+> +static int g2_rtc_gettime(struct device *dev, struct rtc_time *tm)
+> +{
+> +	struct g2_rtc *p =3D dev_get_drvdata(dev);
+> +	u32 year, ctrl;
+> +	u8 sec, min, hour, day, mon;
+> +	int ret, retry;
+> +
+> +	ctrl =3D g2_rtc_readb(p, G2_RTC_RTCCON);
+> +	if (!(ctrl & G2_RTC_RTCCON_RTCEN) || (ctrl & G2_RTC_RTCCON_CLKRST))
+> +		return -EINVAL;
+> +
+> +	for (retry =3D 0; retry < 3; retry++) {
+> +		sec =3D g2_rtc_readb(p, G2_RTC_RTCSEC);
+> +		min =3D g2_rtc_readb(p, G2_RTC_RTCMIN);
+> +		hour =3D g2_rtc_readb(p, G2_RTC_RTCHOUR);
+> +		day =3D g2_rtc_readb(p, G2_RTC_RTCDATE);
+> +		mon =3D g2_rtc_readb(p, G2_RTC_RTCMON);
+> +		year =3D g2_rtc_readl(p, G2_RTC_RTCYEAR) & 0xffff;
+> +		if (sec =3D=3D g2_rtc_readb(p, G2_RTC_RTCSEC)) {
+> +			if (!bcd_is_valid(sec) || !bcd_is_valid(min) ||
+> +			    !bcd_is_valid(hour) || !bcd_is_valid(day) ||
+> +			    !bcd_is_valid(mon) || !bcd_is_valid(year & 0xff) ||
+> +			    !bcd_is_valid(year >> 8))
+> +				return -EINVAL;
+> +
+> +			tm->tm_sec =3D bcd2bin(sec);
+> +			tm->tm_min =3D bcd2bin(min);
+> +			tm->tm_hour =3D bcd2bin(hour);
+> +			tm->tm_mday =3D bcd2bin(day);
+> +			tm->tm_mon =3D bcd2bin(mon) - 1;
+> +			tm->tm_year =3D bcd2bin(year & 0xff) +
+> +				      bcd2bin(year >> 8) * 100 - 1900;
+> +			ret =3D rtc_valid_tm(tm);
+> +			if (ret)
+> +				return ret;
+> +			rtc_time64_to_tm(rtc_tm_to_time64(tm), tm);
+> +			return 0;
 
-Changes in v15:
-- Fix firmware flash corruption: poll for flash WIP (write-in-progress)
-  bit to clear after each lt9611c_sram_to_flash() call in both
-  lt9611c_write_data() and lt9611c_write_crc(), preventing SRAM from
-  being overwritten while the SPI flash controller is still programming
-- Fix missing infoframe flush during modeset: call
-  drm_atomic_helper_connector_hdmi_update_infoframes() at the end of
-  lt9611c_bridge_atomic_enable() to ensure AVI and other infoframes are
-  transmitted after video setup
-- Fix data race on fw_version: annotate concurrent read in
-  firmware_show() with READ_ONCE and write in firmware_store() with
-  WRITE_ONCE
-- Link to v14: https://lore.kernel.org/dri-devel/20260913-lt9611c-v7-v14-0-534b43a07662@oss.qualcomm.com/
+[Severity: Medium]
+As reported by Alexandre Belloni on v2 [1], should g2_rtc_gettime() leave
+rtc_valid_tm() validation to the RTC core instead of calling it and doing a
+rtc_time64_to_tm(rtc_tm_to_time64(tm), tm) round-trip here?
 
-Changes in v14:
-- Fix device node leak: redirect GPIO and regulator init failure paths
-  to err_put_nodes label instead of returning directly, ensuring
-  dsi0_node and dsi1_node are always released via of_node_put()
-- Link to v13: https://lore.kernel.org/dri-devel/20260909-lt9611c-v7-v13-0-aec234483725@oss.qualcomm.com/
+__rtc_read_time() applies rtc_add_offset() after .read_time() returns and
+then calls rtc_valid_tm(tm) itself, and the core does not require .read_time
+callbacks to populate tm_wday or tm_yday.  Validating tm inside
+g2_rtc_gettime() rejects pre-1970 raw hardware dates with -EINVAL before
+__rtc_read_time() can apply rtc_add_offset(), and also contradicts the comm=
+it
+message ("Let the RTC core validate calendar fields").
 
-Changes in v13:
-- Fix double-free of dsi0_node/dsi1_node: remove __free(device_node) which
-  is prohibited when mixed with goto; use explicit of_node_put in all exit
-  paths
-- Fix const and named initializers for i2c_device_id table
-- Link to v12: https://lore.kernel.org/lkml/20260903-lt9611c-v7-v12-0-9414d2b3bd6d@oss.qualcomm.com/
+[ ... ]
 
-Changes in v12:
-- Fix audio deadlock in lt9611c_hdmi_audio_prepare: release mcu_lock before
-  calling drm_atomic_helper_connector_hdmi_update_audio_infoframe which
-  re-enters the driver via lt9611c_hdmi_write_audio_infoframe
-- Move lock acquisition from lt9611c_write_infoframe/lt9611c_clear_infoframe
-  helpers to individual bridge callbacks; add lockdep_assert_held in helpers
-- Remove unused includes: platform_device.h, drm_drv.h, drm_print.h, drm_of.h,
-  unaligned.h
-- Remove DRM_PANEL_BRIDGE from Kconfig (unused)
-- Fix copyright: (c) -> (C) for Qualcomm line
-- Remove dsi0_node, dsi1_node, dsi0, dsi1 from struct lt9611c; make them
-  local to probe using __free(device_node) and local dsi pointer
-- Replace chip_type/max_tmds_rate fields with single cdata pointer in struct
-- Fix sysfs NULL dereference race: move i2c_set_clientdata to top of probe
-- Fix concurrent crc8_populate_msb: move to module_init
-- Fix i2c_device_id: remove vendor prefix (was a workaround for NULL driver_data)
-- Replace timing_data byte array with named struct using __be16 fields
-- Rename page to npages in lt9611c_write_data
-- Move loop-local variables inside loop in lt9611c_write_data
-- Add DRM_BRIDGE_ATTACH_NO_CONNECTOR check in bridge_attach
-- Use sizeof(timing_data) instead of ARRAY_SIZE
-- Move regulator_bulk_enable inside lt9611c_regulator_init
-- Various nits: comment spacing, blank lines, variable initialization
-- Link to v11: https://lore.kernel.org/dri-devel/20260824-lt9611c-v7-v11-0-eb4a79cb597c@oss.qualcomm.com/
+> +static int g2_rtc_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev =3D &pdev->dev;
+> +	struct g2_rtc *p;
+> +
+> +	p =3D devm_kzalloc(dev, sizeof(*p), GFP_KERNEL);
+> +	if (!p)
+> +		return -ENOMEM;
+> +
+> +	p->base =3D devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(p->base))
+> +		return PTR_ERR(p->base);
+> +
+> +	platform_set_drvdata(pdev, p);
+> +
+> +	p->rtc =3D devm_rtc_allocate_device(dev);
+> +	if (IS_ERR(p->rtc))
+> +		return PTR_ERR(p->rtc);
+> +	p->rtc->ops =3D &g2_rtcops;
+> +	p->rtc->range_max =3D RTC_TIMESTAMP_END_9999;
+> +
+> +	return devm_rtc_register_device(p->rtc);
+> +}
 
-Changes in v11:
-- Fix firmware path: use "Lontium/lt9611c_fw.bin" to match linux-firmware layout
-- Link to v10: https://lore.kernel.org/dri-devel/20260808-lt9611c-v7-v10-0-ee90a136d82a@oss.qualcomm.com/
+[Severity: Medium]
+As reported by Alexandre Belloni on v2 [2], should g2_rtc_probe() also set
+p->rtc->range_min =3D RTC_TIMESTAMP_BEGIN_0000?
 
-Changes in v10:
-- Fix lt9611c_block_erase: check return value of read_poll_timeout to avoid writing to un-erased flash
-- Fix NULL dereference: check i2c_get_match_data() return value before dereferencing
-- Fix irq handler: return IRQ_NONE when BIT(0) is not set
-- Fix devm_drm_bridge_add: check and propagate error return
-- Fix use-after-free in remove: call disable_irq() before cancel_work_sync()
-- Fix bridge/regulator ordering in remove: use drm_bridge_add/drm_bridge_remove explicitly so bridge is unregistered before regulators are disabled
-- Promote firmware upgrade success log from dev_dbg to dev_info
-- Link to v9: https://lore.kernel.org/lkml/20260804-lt9611c-v7-v9-0-3423a76856d3@oss.qualcomm.com/
+Leaving range_min at 0 causes /sys/class/rtc/rtcN/range and
+rtc_device_get_offset() to treat 1970-01-01 rather than 0000-01-01 as the
+hardware lower bound, and contradicts the third paragraph of the commit
+message ("Describe the physical 0000-9999 calendar with
+RTC_TIMESTAMP_BEGIN_0000 and RTC_TIMESTAMP_END_9999").
 
-Changes in v9:
-- Use regmap_bulk_write for 4-byte header write in read_write_flow
-- Replace while(1) loop with read_poll_timeout in lt9611c_block_erase; read_flash_reg_status now returns unsigned int
-- Fix unchecked regmap_read in lt9611c_upgrade_result; return -EIO on CRC mismatch
-- Add struct lt9611c_chip_data with chip_type and max_tmds_rate; fix i2c_device_id table driver_data to use chip data pointers
-- Use put_unaligned_be16() to replace manual high/low byte splits in lt9611c_video_setup
-- Extract lt9611c_write_infoframe() and lt9611c_clear_infoframe() helpers; consolidate 6 infoframe functions into 2 helpers
-- Remove lt9611c_hdmi_audio_startup and its bridge_funcs entry
-- Remove hpd_enable callback from bridge_funcs
-- Fix scoped_guard(mutex) deadlock in audio_prepare: release lock before calling drm_atomic_helper_connector_hdmi_update_audio_infoframe()
-- Fix probe order: lt9611c_reset() before enable_irq()
-- Fix remove(): remove disable_irq() (IRQ is devm_request_threaded_irq-managed)
-- Fix bridge_suspend() unwind: on regulator_bulk_disable failure, de-assert reset and re-enable IRQ
-- Move devm_drm_bridge_add to after both DSI attaches; remove cancel_work_sync from err_remove_bridge label
-- Move request_firmware outside mcu_lock in lt9611c_firmware_upgrade; lock only wraps hardware access
-- Re-read lt9611c->fw_version after successful firmware_store upgrade
-- Rename ocm_lock to mcu_lock throughout
-- Use goto err_put_dsi1 to eliminate duplicate DSI cleanup in probe error path
-- Fix mcu_lock comment to correctly describe what it protects
-- dt-binding: add if:then: block to disallow port@1 when compatible is lontium,lt9611c
-- Rename sysfs ABI doc to sysfs-driver-lontium; rename sysfs attribute from lt9611c_firmware to firmware
-- Kconfig: add I2C to depends on to satisfy REGMAP_I2C dependency
-- Link to v8: https://lore.kernel.org/lkml/20260728-lt9611c-v7-v8-0-bda216bfaf37@oss.qualcomm.com/
+[1] https://lore.kernel.org/r/202611232056209fabb078@mail.local
+[2] https://lore.kernel.org/r/202611232056209fabb078@mail.local
 
-  Changes in v8:
-  - Refactor lt9611c_read_write_flow() to take a struct lt9611c_cmd parameter with an embedded struct lt9611c_cmd_hdr (func,
-  type, seq, sep) and optional data payload, eliminating raw byte arrays at call sites
-  - Add LT9611C_CMD_HDR_SIZE, LT9611C_EDID_BUF_SIZE constants to replace magic numbers
-  - Use container_of_const() in bridge_to_lt9611c_const()
-  - Remove obvious /*read only*/ comment
-  - Use unsigned long cast instead of uintptr_t for chip type initialization
-  - Replace memset + memcpy with memcpy + memset for CRC buffer preparation
-  - Add ABI documentation for lt9611c_firmware sysfs attribute
-  - Fix Kconfig help text to proper prose within line limits
-  - Add disable_irq() before cancel_work_sync() in lt9611c_remove()
-  - Add cancel_work_sync() in lt9611c_bridge_suspend()
-  - Inline lt9611c_gpio_init() into probe
-  - Use of_drm_get_bridge_by_endpoint() instead of drm_of_find_panel_or_bridge() + drm_bridge_get()
-  - Return error if LT9611C (single DSI only) is configured with dual DSI in device tree
-  - Move HPD status read_write_flow call from IRQ handler to lt9611c_hpd_work workqueue
-  - Removed second lt9611_reset call from probe as not needed
-  - Add struct lt9611c_rsp symmetric to struct lt9611c_cmd — both embed struct lt9611c_cmd_hdr
-  - Link to v7: https://lore.kernel.org/lkml/20260716-lt9611c-v7-v7-0-7553a14735fc@oss.qualcomm.com/
-
-  Changes in v7:
-  - Use i2c_get_match_data() for chip type initialization
-  - Implement hdmi_write_hdmi_infoframe/hdmi_clear_hdmi_infoframe
-  - Use drm_atomic_commit in bridge callbacks
-  - Removing redundant lt9611c_reset() call and cleanup in probe error
-    path
-  - Populate bridge.vendor and bridge.product
-  - implement hpd_enable callback
-  - fix DT parsing and bridge refcount
-  - Removed pre_enable and post_disable callbacks, it was affecting hpd
-    as regulator was disabled
-  - Changed reset gpio enablement and lt9611c_reset api.
-  - Link to v6: https://lore.kernel.org/all/20260508134009.4582-1-syyang@lontium.com/
-
-  Changes in v6:
-  - dt-binding:
-   1. sorted the compatible list alphabetically.                     [Dmitry]
-  - Link to v5: https://lore.kernel.org/lkml/20260507024214.97708-1-syyang@lontium.com/
-
-  Changes in v5:
-  - drm/bridge:
-   1. use #define FW_FILE "Lontium/lt9611c_fw.bin" to match linux-firmware    [Dmitry]
-   2. add atomic state management
-  - Link to v4: https://lore.kernel.org/lkml/20260506095100.78998-1-syyang@lontium.com/
-
-  Changes in v4:
-  - dt-binding:
-   1. fix commit message                                                    [Krzysztof]
-  - drm/bridge:
-   1. use lt9611c_fw.bin                                                     [Dmitry]
-   3. use enum lt9611_chip_type
-   4. remove *fw from the lt9611c struct
-   5. use read_poll_timeout and -ETIMEDOUT
-   6. replace mutex_lock with guard(mutex) in some places
-   7. switch to ARRAY_SIZE instead of specifying lengths directly
-   8. use dev_err_probe
-   9. add clear functions for AVI and audio infoframes
-   10. add DRM_BRIDGE_OP_HDMI and remove .hpd_notify
-   11. replace "GPL v2" with "GPL"
-  - Link to v3: https://lore.kernel.org/lkml/20260420061644.1251070-1-syyang@lontium.com/
-
-  Changes in v3:
-  - dt-binding:
-   1. lt9611c(ex/uxd) content merged into lontium,lt9611.yaml
-  - drm/bridge:
-   1. Drop the licence text, only use SPDX header
-   2. Sort the headers
-   3. Use library functions for crc8
-   4. Use paged writes as implemented for LT9611C(EX/UXD)
-   5. Use HDMI audio helpers
-   6. Replace devm_kzalloc with devm_drm_bridge_alloc
-   7. Remove extra kthread
-  - Link to v1: https://lore.kernel.org/lkml/20250903123825.1721443-1-syyang@lontium.com/
-
-  Changes in v2:
-   1. Forget modify code, operation error, Please disregard this submit.
-
-  Changes in v1:
-  - dt-binding:
-   1. Submit the first version of the code.
-  - drm/bridge:
-   1. Submit the first version of the code.
-
-Signed-off-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
----
-To: Andrzej Hajda <andrzej.hajda@intel.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-To: Robert Foss <rfoss@kernel.org>
-To: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>
-To: Jonas Karlman <jonas@kwiboo.se>
-To: Jernej Skrabec <jernej.skrabec@gmail.com>
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-To: Maxime Ripard <mripard@kernel.org>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: dri-devel@lists.freedesktop.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-
----
-Sunyun Yang (2):
-      dt-bindings: bridge: Add Lontium LT9611C(EX/UXD) MIPI DSI to HDMI driver
-      drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI DSI to HDMI driver
-
- Documentation/ABI/testing/sysfs-lontium-firmware   |   10 +
- .../bindings/display/bridge/lontium,lt9611.yaml    |   18 +-
- drivers/gpu/drm/bridge/Kconfig                     |   17 +
- drivers/gpu/drm/bridge/Makefile                    |    1 +
- drivers/gpu/drm/bridge/lontium-lt9611c.c           | 1429 ++++++++++++++++++++
- 5 files changed, 1473 insertions(+), 2 deletions(-)
----
-base-commit: ebdae09876325cb00da572d82ded6c7253c409fa
-change-id: 20260708-lt9611c-v7-ff76b2d1bf5f
-
-Best regards,
---  
-Mohit Dsor <mohit.dsor@oss.qualcomm.com>
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-b4-cs7542-=
+rtc-v5-0-4a86460e1fb5@gmail.com?part=3D2
