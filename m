@@ -1,83 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.199.235.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148684;
-	b=J/ukqWPDgimqcG0Xhde5cv3YHnUXiEyxaOIR28q/uc5jeL9xbLTvQtlFa3DupDgY4o/D
-	 UDh58wmomJUhj4Sx1uY8ZSml8CJaf4HgtkqqO3ilUKPhHGlpGD9vh5c8zoOeYi1+AqR2Z
-	 ILGaqgeHQJ6rNQEhXPSz9wPLzOK6bbwQoEz0C/nRZWx6KDYFDe1pmmnZlS7ctOQauAOzN
-	 OY2GKyLCq1F0tSba6GjyJmin8p79tUap5JWyPrRus/Y8qemXYOcwjUoDtENuGt08cLG8R
-	 +7C0fQxVsYP0iIQvQWReQ+FgoA/p5d5fwjbMSRBXQjeGypvTnHRHVoxLZjjgNvXciSA==
+	t=1796148808;
+	b=D1CkEhf8yrGliu7jXhznKbENaAkZhxnt7a7wDFCjHo7814h2koa4+Pe7AlHLH/rIQ18+
+	 kvXP1auD2F5vkU+Fb3SPmtxT1UglQa4pGXN715xDOuuXQPEydU84LXAt2TZgx/wwCBuJ/
+	 ePjBXGzCipp7HgnwSS0JkVdvN5kt5RvgUJVqwiy1Ruu1b+rmZ3qkTDh9QeVCSc5dMIAd4
+	 GbN5R8qZZgKJA5FAlrgZJzdT7UiLDNBkRR7ooSiAy3KXnCjUENKTRCQ7qZJ8yu1UDKMh0
+	 37O02uM/yiEqAH2EKAAeUjUzWwLjDVPBZajKP91kHNn5L3aD6NEt/1qtnOgndtEjJRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148684;
-	h=DMARC-Filter:Received:Received:DKIM-Filter:DKIM-Signature:
-	 X-Virus-Scanned:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=t/1Ic+3iFTwfejt6O4amO5kf489FVZ8JEN/iSpDMjs0=;
-	b=c2pj6XYjMbk1a7onhtTZ85/3rermUCfsp3n7neyY/AUbCvdoei8VFnu6q7c6+0oeWaAy
-	 Rd/Re3zpUeaTkD0ycqRoDaq5ZnZ1PuZXMZIq6I2fC1T2rUhAnmBSrKjcfTHxrNxCLJFke
-	 LyrXDjPLYUPx3ubXpCoagXsdTS5Gr3fE8Q1vEOUdPuOtVdIaBuIyvT7amc3Nmf5nUPniE
-	 7cC0LnBfCnBL3gvGiBG84GM5yr6nXy7giv/fma6c1QmZwwzvWCPrLydOT5Gyg0FkBQxxy
-	 JzxQByzeB+1XrPukfFEiamW9SVjAz7SxG3BHhlQ4Q3Og8ScCP5VhtyM3JTeCc5yT/ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148808;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PLygvvVEjB+mUr3KyL5mNMMqAMP2Z8oCF9sdpoDtDVQ=;
+	b=Lo5tE0bgFsNSkQI3TUqle8MbuNabuALJA6y9JmIxHNFiBHoK6Ve3tZ+zOcEGVzu3TgHa
+	 6+aCCJxep18xTUyWLi7eDaTYhEHOdS91vnfQW8W4Wsx2yypdLY54sO9QA9p7LuXRicgUz
+	 nQu0ZfftdND28CUKYKHYTb6/vKQq9BMxDs/wATm1Ka03F/Xmznd8sphYseA9VjB+5ClhK
+	 V2azo0Wa6+u9wnabvwBP9gJ2FRGoe1YWfza800cch6PvT2SEo27LKu0ZfYmue9X0L/JGm
+	 EEbV0f4DNmJrOsfv7AacDC3hemb/zAmBEK7E35TN3yTAuIdPmz2XS1QheqYLCkoP8+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cirad.fr;
-	spf=pass smtp.mailfrom=cirad.fr;
-	dkim=pass header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=qoXC3uuQ;
-	arc=none smtp.remote-ip=194.199.235.221
-Received: from retz.cirad.fr (retz.cirad.fr [194.199.235.221])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chQsJseI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EC8606A322;
-	Tue,  1 Dec 2026 18:11:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57EC8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cirad.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cirad.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0827C606A31A;
+	Tue,  1 Dec 2026 18:13:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=qoXC3uuQ
-Received: from retz.cirad.fr (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTPS id C451C20D4CBB;
-	Tue,  1 Dec 2026 19:11:21 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTP id 9C68B20D4CB6;
-	Tue,  1 Dec 2026 19:11:21 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr 9C68B20D4CB6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
-	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796148681;
-	bh=t/1Ic+3iFTwfejt6O4amO5kf489FVZ8JEN/iSpDMjs0=;
-	h=From:To:Date:Message-ID:MIME-Version;
-	b=qoXC3uuQScIHWXHPLyGEa0ZS+IH4eSLZVIp72iwMT5VXKt/EUIXU6dwrDp4TIhAOb
-	 QT3K6XGjaSnlSk6z9HlLR89ok62s0EM0qOkNmCnc8G9rfGQO2xn69mnEEWCMeESbMm
-	 8ONjv67rDp5nmyTeUBLRWM4DeN8DQGzehjV3N2xvZhFRpbahevLp4IfGHGT7dyG+/j
-	 bXwKJPVt/Hyn2iPo3Fcb7oVXWYaqqplL0nu6rLh4aohKzSB1mk9cyS83oiQjOVmueL
-	 Pcv/5Bpuu7w0vDtDAb53MRLqsOA9yrXqlVTtmXL1jHqEzp2vpp877hCBeS5dk1hx/O
-	 ETTeuB2l7gA3g==
-X-Virus-Scanned: amavis at retz.cirad.fr
-Received: from retz.cirad.fr ([127.0.0.1])
- by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
- id MHPLkxxWT3Nn; Tue,  1 Dec 2026 19:11:21 +0100 (CET)
-Received: from localhost.localdomain (78-196-243-100.subs.proxad.net [78.196.243.100])
-	by retz.cirad.fr (Postfix) with ESMTPSA id D2CFC20D4CBB;
-	Tue,  1 Dec 2026 19:11:20 +0100 (CET)
-From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>
-To: Liu Changjie <liucj1228@outlook.com>
-Cc: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chQsJseI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C543A1F00898;
+	Tue,  1 Dec 2026 18:13:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796148807;
+	bh=PLygvvVEjB+mUr3KyL5mNMMqAMP2Z8oCF9sdpoDtDVQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=chQsJseI/yPn97+tYP5wJu3cj5epoMAdL7ckL/y1iGFTGt4ba/BRxT2JwZ0/M/VhD
+	 /3UDwCa1mT1Bon4pmuS1RyKYgwjDgTA7jjSmcclw5I04haRKkoMYzq8SztwVZfPkr0
+	 0Wzm6dwQ1QxnZ5/MHGtlc6f48C1tvbQorJpZrOSaHmSsgfYphHCaeznJd9KPXLWvs9
+	 8nLXujfnydl8sH0bWne/2apdpDlYoepGGt/27OghiWRq5N/qjb9y+53ftavnC3topn
+	 BNEjTnZcJEPYfhus4lltAn22ihebIe6XLi4Irhzmlj6IwWcUqdR16zwQT6cLbkDZ7L
+	 N10AVfeCYC4/g==
+Date: Tue, 1 Dec 2026 18:13:23 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Charles Perry <charles.perry@microchip.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Yixun Lan <dlan@kernel.org>,
-	linux-can@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	spacemit@lists.linux.dev,
-	linux-riscv@lists.infradead.org
-Subject: Re: [PATCH can-next v1 0/3] Add support for the SpacemiT K1 CAN0 controller
-Date: Tue,  1 Dec 2026 19:10:44 +0100
-Message-ID: <20261201181104.1436476-2-frederic.mahe@cirad.fr>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
-References: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+	Romain Caritey <romain.caritey@microchip.com>,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: interrupt-controller: document
+ Microchip PIC64-HPSC/HX NVM intc
+Message-ID: <20261201-civil-scrap-ac3460e2623c@spud>
+References: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-0-e87ed786dc1b@microchip.com>
+ <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-1-e87ed786dc1b@microchip.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,19 +62,126 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="AN1FvCT+igARDRkM"
+Content-Disposition: inline
+In-Reply-To: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-1-e87ed786dc1b@microchip.com>
+
+--AN1FvCT+igARDRkM
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-Hi Liu,
+On Tue, Dec 01, 2026 at 11:06:26AM -0500, Charles Perry wrote:
+> Microchip PIC64-HPSC features 4 NVM subsystems, each composed of a NAND,
+> xSPI and pflash controller. PIC64-HX features 2 NVM subsystems, each
+> composed of the same controllers as for PIC64-HPSC, with the addition of =
+an
+> eMMC/SD controller.
+>=20
+> For each of these SoCs, the interrupts of each of the NAND, xSPI and
+> eMMC/SD controllers go through a local NVM interrupt controller which then
+> connects to the APLIC.
+>=20
+> Document PIC64-HPSC/HX NVM interrupt controller.
+>=20
+> Signed-off-by: Charles Perry <charles.perry@microchip.com>
+> ---
+>  .../microchip,pic64hpsc-nvm-intc.yaml              | 59 ++++++++++++++++=
+++++++
+>  1 file changed, 59 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/interrupt-controller/micro=
+chip,pic64hpsc-nvm-intc.yaml b/Documentation/devicetree/bindings/interrupt-=
+controller/microchip,pic64hpsc-nvm-intc.yaml
+> new file mode 100644
+> index 000000000000..3c5241a6724f
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/interrupt-controller/microchip,pi=
+c64hpsc-nvm-intc.yaml
+> @@ -0,0 +1,59 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/interrupt-controller/microchip,pic64h=
+psc-nvm-intc.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Microchip PIC64-HPSC/HX NVM interrupt controller
+> +
+> +maintainers:
+> +  - Charles Perry <charles.perry@microchip.com>
+> +
+> +description:
+> +  The PIC64-HPSC/HX NVM interrupt controller is an on-chip controller th=
+at
+> +  aggregates interrupts from the xSPI, NAND and eMMC/SD controllers.
+> +
+> +properties:
+> +  compatible:
+> +    oneOf:
+> +      - const: microchip,pic64hpsc-nvm-intc
+> +      - items:
+> +          - const: microchip,pic64hx-nvm-intc
+> +          - const: microchip,pic64hpsc-nvm-intc
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  interrupt-controller: true
+> +
+> +  "#interrupt-cells":
+> +    const: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - interrupt-controller
+> +  - "#interrupt-cells"
 
-Tested on a Banana Pi BPI-F3, v7.4-rc5 (patch 3 needed a small manual
-fix to apply there), with can0 enabled in the board DT. The controller
-probes at 80 MHz, and in internal loopback mode 100/100 classic frames
-(500 kbit/s) and 100/100 CAN FD frames (64 bytes, 1/5 Mbit/s) come back
-with no errors. No transceiver on my side, so the pins are untested.
-W=3D1, dtbs_check and dt_binding_check are clean.
-Testing done with the help of Claude (AI assistant).
+Is this block actually unclocked? Otherwise, it seems fine to me.
 
-Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI-F3
+Cheers,
+Conor.
 
-Fr=C3=A9d=C3=A9ric
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    bus {
+> +        #address-cells =3D <2>;
+> +        #size-cells =3D <2>;
+> +
+> +        nvm_intc: interrupt-controller@4001c020000 {
+> +            compatible =3D "microchip,pic64hpsc-nvm-intc";
+> +            reg =3D <0x400 0x1c020000 0x0 0x518>;
+> +            interrupts =3D <80 IRQ_TYPE_LEVEL_HIGH>;
+> +            interrupt-controller;
+> +            #interrupt-cells =3D <1>;
+> +        };
+> +    };
+>=20
+> --=20
+> 2.53.0
+>=20
+>=20
+
+--AN1FvCT+igARDRkM
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaw8OQAAKCRB4tDGHoIJi
+0vaYAP4/NKbv4lfUrK8B8BkPJx06sOQ3+DslkrB77Yi72GUQwgEA/HZodFWKCH3e
+xpV8jwqe8bk+e4jEZXkXJKQXFNXfyAI=
+=1S3Z
+-----END PGP SIGNATURE-----
+
+--AN1FvCT+igARDRkM--
