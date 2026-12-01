@@ -1,100 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796141588;
-	b=fud/4GYKoCK6HL4F3eo/iMUk88+Ng0UI2hfXzj98DZJJUKEYq2hjZ/p776NuVl2i/SY9
-	 ILJdhUyPhT3jSFBMJEcDldf142a9s59L++qz1k0H0epS/NMvp3P4pcN9qJsXHdWO/JLnK
-	 gdJrDMwjkjKJM5sFXUuZkufrJvX7NCm+42pNMJyzy89cJApijiuj1t+55FaJh2+w4tp/C
-	 C2BZjs9q6Qnrq27u2cNRQpiPBKl7SqZAQvlld4+VYi5x37QibjSFbYuMubZClNYCzmXxp
-	 khTEekBuhED08ksCQcRZGh3tGty2V+l8teB020dinAaxhhhRpBswHh542T5l7SPCM/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141588;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796141729;
+	b=dnQeEafYFQwoVQy8qk2RQdWWWrLTmCK/MFwtNhb4CSJIo+tKk4c1kEOhVLXoKIPUvnne
+	 PYWWikkcU0kkAtaJMZVOdXS7QFFpoV6pfFSs+G35iCXdjrnHMCQ9Z4Eolx1vOjzQ5lFtS
+	 Hp9bLRz5L0xorpu12A4fyLMxNIdHjGbvuS2UAhKEisQL2nOxM9BoJaXVrLG7TZE56zpQv
+	 DUdrUrLQGNJKyyEXj/NpgbVadk5is93kc5myM9FPZ7a7CSrGw0APqXnKIvB1cZO921QAH
+	 y0a4vnyQFce5tnYrbbZ3PUZyW+ClGKDV773RTCC83FRR5eOT6o/O89QckAJORKgfCLw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141729;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oVsTpcsgfgKy4ePekHa5IUIpe8fHYs0ipFnnhnrMBxw=;
-	b=WuZE89SuyoGeyGRMZHjAf6XNqaBVQTXodWnZaM01Z71k1gROD8OMqA/XijYqURcNgVKa
-	 o/uVFRXQxwj6hVUFSCP+DSLqS2C8XFROxswxDZPGAj+/hIgRfF0ILwgwaD5tZ3QCJpdKo
-	 wpHQoEZeTIdeDPwwbVsmq28RjeTzLJCGWkcfQcz7nggrgpoJDihn5SRoW9NRy+YhkRlm9
-	 /89TxiDnrySNpy5lo79u3r/IPxabaKur4BEReY82ky4DolEujjKe5wEK0xl4Xh7y8erei
-	 iHJp6QsmwA5HC/JgnLCL7ZWeVjDyK+DUFTvONnxfsCYv6ip72WFZ8242fqhAnEvOyMg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PEAcCEX7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ZvIwN8lP/EGQV8ZXwqSAIqZtMwyWAjQrzttOt8s5BGQ=;
+	b=Fa+4jDz+Oi8tJK3xerD9T7W9PUNwQwgEtQU0t3QBbFEktk+KmuVluXPv1vdw8gjCKVck
+	 40PG44KIExFnexIuQh2X69NOTSUIIrYOEpkVB7YBNftnsYn4qtiObNuG1zju+TuZ5FbON
+	 gcwUObmNpkUdenXz8K5wOxXfXVdDqbknF7innE5+6wDRW/kvC3K0wOfc4DSUIKE0RwuGr
+	 4yO2BUz24dtA9bfUOyM7gtsYGgMnhglbOSlQJTv5kfzNY7JQq4167xdBCOu51fHz4c7rD
+	 gUTbAJrhignForIekFpQWy9EE8lrwHU0QM3a3VTLelXl+tLO5MwPhH5W2m4iSo+IJSA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IH3wJUfY;
+	arc=none smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BFD7606A325
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 16:13:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BFD7606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E954606A327
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 16:15:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E954606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PEAcCEX7
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cc751eddf25so7337083a12.3
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 08:13:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796141587; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xe3r6QRYSCa20oxWNI0bwMW91911o+fqHbOma3mCGbd1epj8PiNRrWnmITH8S8/oK2
-         6BehpBj5d/LslpxHqCD9peKQ8j8XMZojUFl7DVbmykpFZiiloTm5amSjGicLMeB879sn
-         YA/OipsHCE0xgE98O9Hje7QHekEe253N537pICkk9htJXPp7JWldlEaZq9uRfZw7qW/l
-         27fk7DCsliyAiRC9HTrRSkdzXOVbF8UpfJsfzl9A1pBGS1q1nQoGJEAiRcoCQFaAoZru
-         L2R/KVo6kza5d9vohyL4/cAL16A59/j4U0fFF+iJdA2NEmGkfNliYeSIv7+fvK8750IP
-         UKkw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=oVsTpcsgfgKy4ePekHa5IUIpe8fHYs0ipFnnhnrMBxw=;
-        fh=ZhS0fu120AyGPNkUHX4Ailfl59wt1BhmnrBD6uHDvVo=;
-        b=g/OSWEPq/1xJnlu+KgXrx0eq1HTlxHQSoigXTdScFGVLjFZlS/xboKyh3ZVDKUedar
-         hciPS5M+WkYkYlp7dJVKj2HJhi93bVHw2nPo671AWPmPufmg9yXlzdszm30wQNYV2bko
-         KzuWz6rgoRcZD0Z/b2LAQAtJa++05QxwH3S5g2UsS4Qes/zzISL3Kn4YS/jG0sJ+O92/
-         INPizpGS+Oz+9KJz3J2ZBSYrXVqBYs+5Qp1V0Fai/VXwHKCN0cEhqQ5KvH9gcVSQ3ZJK
-         uiRwSyrJ2rBO6axFWUWnTF066fwoiD3yiwpHrTEDV5jy1ToEVvrD3PfXzW430YNUVYYG
-         H8ag==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IH3wJUfY
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3adef2bf7acso9431471fa.1
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 08:15:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796141587; x=1796746387; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oVsTpcsgfgKy4ePekHa5IUIpe8fHYs0ipFnnhnrMBxw=;
-        b=PEAcCEX7GJgKzkr8uYacW++u/pY5I+nlkzYZBQ3yd48jqWAtj6Vzo71BcGVgoALquh
-         Y5hiydZE+yFd/Lu7WVHXuFLfNRVKTPDxWCZm+PIuaQMc9GJUQmz+hzCV1RqDmwGoEjvm
-         eZWJntiXOObrcfM3VexGv6qqREslO2dL/LKWWA6uShVLrBy9dyjFPLdg2RiDixskACrB
-         hqxveQEaeBqi8KTaAZTRW1jFIoDczWe+7HsiAcPc6KL2GE7YIabh3DpMB/9JnYAuG5zq
-         HDhLXigpdnUjldRrX893BbXPv+PM79ow3q9/PtZBK4B7E9hf9wa37rHgqYg5rzr8+yUf
-         NFww==
+        d=linaro.org; s=google; t=1796141727; x=1796746527; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZvIwN8lP/EGQV8ZXwqSAIqZtMwyWAjQrzttOt8s5BGQ=;
+        b=IH3wJUfYcyEGtKX6Ev8z9T5AyCGpubkdmFCZW8r2nBVLULxSOrcMCUk2QNh3YkR1A9
+         ekY4chpNzo4nJ0rkiTqs5Qd87VltoB8KJzQprT7J6iN+2Cjzl0kCdt9NuIyrCi5IXY/V
+         xb5s5ENcLYMn9WB0bP+TRKHiA1EP3UIba2OLjflDfYkM78Yjh7mPlBzFoechMg+0Z3Z0
+         JPA9p7EBWiP3xFi7T3xP4GtcYc8Tpx02ZSFFFEG+4+m2wY/jTke5azksQpdF00DSCxDZ
+         padEm6wdoDn7ks2SnwLJUkrzQuhWJVJ0TirjZ4TqJklGxrCM3LRJsRE/1PAM5IlXTARb
+         3p6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141587; x=1796746387;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796141727; x=1796746527;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oVsTpcsgfgKy4ePekHa5IUIpe8fHYs0ipFnnhnrMBxw=;
-        b=JAoJ8RDTMJAFm0pZMShtybo383TeWw+VHzYsf7nWmkbi1xELL7h1c8VpsjtskVtHVn
-         Ez3O2kEG0z7AK8jOmHDMDI2SZmg05MA/0iR7vByjXbnJB17RUure+TBtoacU5LX24TXC
-         HvCyzl5bevUrJy4wChGV9jISkG1PUwxW4ww46iB09qvBrnDqcjQ74FJ4rSHI1Awo1tDv
-         LMgT16jaVcRtF3IVNKG9Mx/1mS+sQTmBJ4qeD5CbE0/+S1rvhV7rZ8ueYIRej1u1rQ3l
-         3zDTRquxVKEbN/yfM4rEzEV50tT1j44N1ROcVQqKRM9wHdV33XJsbKJVmnQb2pTAkNfo
-         MEhQ==
-X-Forwarded-Encrypted: i=1; AL+hErGttEvIhRwIfV5N6/t2ptsi7Pmy17oOCaNjgh+yfBN5k0aPAu90+7BG4GFqqbuioMnriqY68p+prQGY@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Vpg5NlbkZuNO7IDRrIc6H4m1LVOOvpB1dWIjbRmGUBazw7BUX
-	lLcXXztjWLJmy148O8mYnwWAi8ggLWT91pxQJuRs/O5Uw0SDhc0d6tu3iQ8ZouikPO29f+z/80g
-	AEoVCGkU0rvMTp8SKAQNl6CzZfr946d8=
-X-Gm-Gg: AZFdTZd/diuvmuOOV2KokL8sTQ4cL4rPcidsjI0dypWzWOTnSFW9pZihJILeqIivwOA
-	SDgzmKbblHHnKkUIh2on6+53rHtOQEUuCRpQkcjUgtziFqDagdr6nMgCEx0Dh1S61R7b5EmkxWa
-	IBPIYFxiiOvP57JmXHcp4HOlF7rjWWLQ4PiVrB9aFIr9e/rLp+RqXI1hHm2VVQO+pOLvIWsKLL6
-	8uJU1gQZnWl6p/WP1mTJIxir/90ujQ1RTgEFMOlhNezqZv9iJJcsUcOlQZgM7xJvKhdyxYfU842
-	5fFy8gCw1VUSRh6Gag2rXHXYq9bKn12bB1xxuZB+WFSrfmpAd4PkWnpwBvP5vnIKLUqeeBTlN2g
-	iliW49DimiuU5NMC07/YAbD/6IFFBvlXCGaGZyU1W/M+gTQ+8D4o9
-X-Received: by 2002:a17:90b:2e49:b0:3a4:b0f3:6597 with SMTP id
- 98e67ed59e1d1-3b41c58ae4dmr37000270a91.0.1796141586951; Tue, 01 Dec 2026
- 08:13:06 -0800 (PST)
+        bh=ZvIwN8lP/EGQV8ZXwqSAIqZtMwyWAjQrzttOt8s5BGQ=;
+        b=yCLB1wol82OzeZApFtoyLIcidaO9y8A2H6dhKVmkr6KA5/KMQIz4hcKau07GjHZite
+         B8uYKaGMt9QLq+vfpY/uCONxfiM8GqZlMT2w0bsNP1su5xZPQ87Q3T3DG3QQ7nRx2GF0
+         NWCPFutGvPDnVLGNLqGz0Z4Pk81vxc6GspBpOqlF8oi/jyZb2irtawz6KmVgyzRwpILV
+         MM4UosmHC2gQHMJGG+ugcCPt+aFJBdTqo9dH9U3oNyCsnuL9NMYyC5VjF2QZLzSTkjk/
+         GHr5jfcMZOm3eWxkWWmbgdwFGXOzDx8HmZeSFhgbZ08jQaaMCh8F2s5F7NE2OlS9wFwk
+         pwdw==
+X-Forwarded-Encrypted: i=1; AL+hErGWzXacaOzpp/a9OGdPf4zuEel/VRnj/HxQ4he3+iGa03P3RD1eCW0WFYpYCu+zr8KWsq04mDVJ/Tgg@vger.kernel.org
+X-Gm-Message-State: APuU4Z+GNJsgXF9Gz/BCgQB+J5XObVB8h6xuTPqV6LfBUsr5KmkogvOE
+	pPkTG0CEkUodIG1+v+MmfNy5tBF7q03r3e6Lgfia1mI6y2LQZFQv2TzmidBBxcBu8R8=
+X-Gm-Gg: AZFdTZc6XQnlbRyaGHcrqS3BsFFfk1EmRRGSP0tjKJRZaIhyaHbpL0GJsTGYqhrJoiO
+	4g2pTLeFNzyfcXmQocLK2zQ5yrVZgr/iRhruN2kKGdvev4rDhg6OONOve+pHs/+5xuNIgwKWJpL
+	zJASqt7xKaFb6uj2Gn/rhqQfOGgWEn8j4iSAaRo2d0N5xZsGt1OFLLYmV75/eebmAPBciU4FEeB
+	Kjw6ODibTAsbohH5K2TthkcPnPICwUgQ3B4Y5BVh1SgxsK7Pmt6YC8Xm7A2VZBdR9LK85Hu0MBH
+	XFmjr+XSZwk00LLBKwiOE1OtoZmruhkVWLmrnQdgAOL226cJTeaNLAXOKPGk8rKldA+A2YbzoPS
+	GrKLD2cBTBywHttB9AkTLAz3WwRd7TbTw2xQlDIAvMVIJXUMR+SII6TDiI+eeB0VeDdaXdYf1tx
+	WMnWd/rahFHCpklo9ZFiFc6/J2286331xjUCKCH1e4suHX55m4s2dIaJKFvghNirh8Xahnngkd/
+	vi84TbF2KnefnoS2Etagni+kWgNOf6QhkN75EHNcTg6BpzLIMYXV4BK8a/5d/MsKCQ6gB5ve0y6
+	ajDovXjgCEOj6ZN6MMEsuTp3c6EmDy7BxFaUJ3773BIFzDqhoX0HpqCt8Q3/X24OEuR7iVgFVsd
+	3+rVDdw==
+X-Received: by 2002:a05:6512:1320:b0:5bf:cf6d:ef1 with SMTP id 2adb3069b0e04-5c1bc5767fdmr13897265e87.0.1796141727367;
+        Tue, 01 Dec 2026 08:15:27 -0800 (PST)
+Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcff8bc8sm9295426e87.20.2026.12.01.08.15.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 08:15:26 -0800 (PST)
+Message-ID: <9e468f1d-0744-4670-88a8-bddb3f7fac99@linaro.org>
+Date: Tue, 1 Dec 2026 18:15:24 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,79 +91,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124215048.42074-1-pmazzini@gmail.com> <CAD++jLmUpXKE8b-2twbSON-JcaUbruM6LqZyiA7juDFSWT77jQ@mail.gmail.com>
- <CAD++jLnmjgrm7vsYxxHtdPGyWBEbaJsqA91Vqr66DJjgFwy1=g@mail.gmail.com>
- <CAD++jLmxAS+JTto4Q52jqdJcUkOLkCQddNZ8zD30ZgEaCx-SUA@mail.gmail.com> <afa809f9-d849-405e-9fd2-e017a82a374b@arm.com>
-In-Reply-To: <afa809f9-d849-405e-9fd2-e017a82a374b@arm.com>
-From: Pablo Mazzini <pmazzini@gmail.com>
-Date: Tue, 1 Dec 2026 16:12:04 +0000
-X-Gm-Features: Aa3M54oT3EovQpZvmtdyZrPzQ1ALDQXXvkjnnND1_4RNDXRJm-z-ODW-nCpXl94
-Message-ID: <CAAxh=jsuxaUG7yx2sk66Z5cr8D_Le862tSGJG=-BcEqrgU1iRA@mail.gmail.com>
-Subject: Re: [PATCH RESEND v3 0/3] pinctrl: sunxi: number the IRQ banks from
- the first one that has IRQs
-To: Andre Przywara <andre.przywara@arm.com>
-Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] dt-bindings: media: qcom,sm8650-camss: Fix swapped
+ clocks in example
+To: Luca Weiss <luca.weiss@fairphone.com>, Bryan O'Donoghue <bod@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20261201-sm8650-camss-clocks-v2-0-aa78a823751b@fairphone.com>
+ <20261201-sm8650-camss-clocks-v2-1-aa78a823751b@fairphone.com>
+From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+In-Reply-To: <20261201-sm8650-camss-clocks-v2-1-aa78a823751b@fairphone.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 12/1/26 14:42, Andre Przywara wrote:
-> Pablo, can you wait for a bit with the rebase? I have some comment on
-> the IRQ banking patch, I will reply there shortly.
+On 12/1/26 18:01, Luca Weiss wrote:
+> While CSI PHY 0 uses CSIPHY0_CLK for "csiphy0" and CSI0PHYTIMER_CLK for
+> "csiphy0_timer", the CSI PHYs 1-5 have those swapped around.
+> 
+> Fix this situation by swapping the clocks around to match.
+> 
+> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+> ---
+>   Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml | 10 +++++-----
+>   1 file changed, 5 insertions(+), 5 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml b/Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml
+> index 9c8de722601e..4d9f37915196 100644
+> --- a/Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml
+> +++ b/Documentation/devicetree/bindings/media/qcom,sm8650-camss.yaml
+> @@ -254,16 +254,16 @@ examples:
+>                        <&camcc CAM_CC_CSID_CLK>,
+>                        <&camcc CAM_CC_CSIPHY0_CLK>,
+>                        <&camcc CAM_CC_CSI0PHYTIMER_CLK>,
+> -                     <&camcc CAM_CC_CSI1PHYTIMER_CLK>,
+>                        <&camcc CAM_CC_CSIPHY1_CLK>,
+> -                     <&camcc CAM_CC_CSI2PHYTIMER_CLK>,
+> +                     <&camcc CAM_CC_CSI1PHYTIMER_CLK>,
+>                        <&camcc CAM_CC_CSIPHY2_CLK>,
+> -                     <&camcc CAM_CC_CSI3PHYTIMER_CLK>,
+> +                     <&camcc CAM_CC_CSI2PHYTIMER_CLK>,
+>                        <&camcc CAM_CC_CSIPHY3_CLK>,
+> -                     <&camcc CAM_CC_CSI4PHYTIMER_CLK>,
+> +                     <&camcc CAM_CC_CSI3PHYTIMER_CLK>,
+>                        <&camcc CAM_CC_CSIPHY4_CLK>,
+> -                     <&camcc CAM_CC_CSI5PHYTIMER_CLK>,
+> +                     <&camcc CAM_CC_CSI4PHYTIMER_CLK>,
+>                        <&camcc CAM_CC_CSIPHY5_CLK>,
+> +                     <&camcc CAM_CC_CSI5PHYTIMER_CLK>,
+>                        <&camcc CAM_CC_CSID_CSIPHY_RX_CLK>,
+>                        <&gcc GCC_CAMERA_HF_AXI_CLK>,
+>                        <&camcc CAM_CC_QDSS_DEBUG_XO_CLK>,
+> 
 
-Sure, no problem. Let me know when I'm good to go, and I'll send a v4
-on top of the fixes branch.
+Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
 
-Thanks,
-Pablo
+Thank you for the fix!
 
-On Tue, Dec 1, 2026 at 2:43=E2=80=AFPM Andre Przywara <andre.przywara@arm.c=
-om> wrote:
->
-> Hi,
->
-> On 12/1/26 14:25, Linus Walleij wrote:
-> > On Tue, Dec 1, 2026 at 11:48=E2=80=AFAM Linus Walleij <linusw@kernel.or=
-g> wrote:
-> >> On Tue, Dec 1, 2026 at 11:47=E2=80=AFAM Linus Walleij <linusw@kernel.o=
-rg> wrote:
-> >>> On Tue, Nov 24, 2026 at 10:51=E2=80=AFPM Pablo Mazzini <pmazzini@gmai=
-l.com> wrote:
-> >>>
-> >>>> The DT pinctrl helper numbers the IRQ banks from PA, even when PA ha=
-s
-> >>>> none. The A523 got a DT interrupt for its unimplemented PA bank to w=
-ork
-> >>>> around that, the A733 would need the same, and on both PK is written
-> >>>> past the end of irq_array.
-> >>>>
-> >>>> Number the IRQ banks like the static drivers do, with irq_bank_map f=
-or
-> >>>> the A523 and A733, and drop the PA interrupt from the binding and th=
-e
-> >>>> A523 DT. The B288 (IRQ banks on PB, PD, PF and PG) then needs no
-> >>>> made-up interrupt.
-> >>>
-> >>> Patches 1+2 applied for pinctrl fixes.
-> >>
-> >> Uh rather this goes for-next because it doesn't apply for fixes.
-> >> I guess depends on stuff merged for -next.
-> >
-> > Andr=C3=A9 tells me these need to go into fixes so I'm awaiting a serie=
-s
-> > based on my "fixes" branch:
-> > https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.gi=
-t/log/?h=3Dfixes
->
-> Ah yeah, that one irq_read_needs_mux patch trivially conflicts, I think.
->
-> Pablo, can you wait for a bit with the rebase? I have some comment on
-> the IRQ banking patch, I will reply there shortly.
->
-> Cheers,
-> Andre
->
+-- 
+Best wishes,
+Vladimir
