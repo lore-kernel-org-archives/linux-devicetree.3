@@ -1,106 +1,106 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796108541;
-	b=t0+UlfmgOcbNyQvrmaQW5fSnieXg3bPGXG5TniMdtX6qB/zgluEieOly//qEz54r9kvr
-	 SXtj2ur70wR3u2CnmGLjEhaloMwmv9t2XMw/4vmF8PKvtTaSDlsyHV51SZZ3wdgu7NBSG
-	 aM3exN77egQDkLMl78ugDoIJdvSH9XqLA/vp+45pzvGobi8IzpGsxz5h1HSoqg8ok1iun
-	 augIaT8T/r+dIy++5JSBkLJK/AUVf/x3MNs5MgG4A+DqwNZkJK723eOMy/lybO1R4gsXR
-	 yFskvG+zUeih8XvcpdhoTgttw8nNp6kDvnCqAgqHOKAIFT8yadmiiWEfOysSym6EFdQ==
+	t=1796108550;
+	b=vU3hXLb09MyuV50lqbSrXqAd01zaXHt8BVQAgDJzW10qrcZJkXytqsSWil42XQLHaEbF
+	 tG07KLGl6RcixZeCPcXIntLtJpHknFWPdwE59O9/zdYTuzdUzdosxTEivR6bGNtPLWmkq
+	 fHIRwQoX7WJhpJHFzj/WAEpkgkpTZnGZrBAR8EDz6oRuUJl4ymsVyTHmM94/HZrpqCOFk
+	 nxNhTnvbMUGIl9mx5I29GqNgdLHZiq+XRXX9K8wPGALsWrBQS/8K4VlYrWqWVam1cmJ49
+	 pNvy2l3DSact/Xqtqn1C4nbw4wz4AAOvRG14E0QEN6oALDipczktO/PDR8FoHQ5WI+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796108541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108550;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=toodXziaZDj94gNfTvof+Ra+stE4WzhXNWIY77/4Szk=;
-	b=UVhDAGYutTMZ6u6GPuA69m0eAYviX3YBN0cgDKRgWrczD/FTbSqhBF4f8dhKoxA/VDa7
-	 EuKavmmzgQw/39FmPbBb7iBRRvMxhV0JzQkfMtosYvEJskROOOHRffYxs3er3mXnWvoau
-	 fBP4QHy9kxqC44UBytca6u9ZMYgq7ALEs9u7zdjhAo17CVnzyhn74WRdBn4bUm5iuDyzv
-	 95biUuQDWTu1hgcR/+SzZilq2lE3abudqzERu8a3VRqO5qt2mGQ5Unl2AuZLAWiNgQ7Uc
-	 pSWxHBZoeojLyeRXFtGRC2nJ7REMAYJvriwUn4FMhYaGLgW+ivT1sLON64CxfppTk/g==
+	bh=eR+3MMAgm4ZhCui9RJgrBu6UiFb74rYzdYIalNGCgr4=;
+	b=Q3ycMUmgzbB/RhBZet4P+glrdc8ejTR+anSEAmqMTF5o5NoGuVA8nwz8yYEEpp2xzEIv
+	 OXxY2rYl0Z2g9SuryTy9HaVfEAMmCEkf3ahzSKX3VS5Ocxv9zLMk1GXJflZmCwggjEmf3
+	 lisyVmjpOzE694oujD+z14dCUpc8K3vKgYxp3G4jcPM3/KbjKSFYGDl4v2STbpQuRgy4F
+	 /Fv4tmWKroZFfulO/nbocjZ+cbrlHk6GJzv/5QsINvAdKr2powk2OgttN4hBjTINqxIrW
+	 it9OFR/GPSzd/19zWlg8Q/buYVhz/jRzxuzsZvMgtcGVmnFM+v9vlGuCTv4qTjDzjDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PbGsskjv;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Mif5ym+q;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bpw2YqME;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LosL82oz;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 028CD606A31A
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 07:02:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 028CD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABDC9606A327
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 07:02:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABDC9606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PbGsskjv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Mif5ym+q
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12Kp10305568
-	for <devicetree@vger.kernel.org>; Tue, 1 Dec 2026 07:02:20 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bpw2YqME;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LosL82oz
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12KvUS2784503
+	for <devicetree@vger.kernel.org>; Tue, 1 Dec 2026 07:02:29 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=toodXziaZDj
-	94gNfTvof+Ra+stE4WzhXNWIY77/4Szk=; b=PbGsskjvZKPAE0v9LustpfLS58w
-	+3vup6cMxP0+T5ilVAEGJn7e/49Los/UYZgPLwbLqhLmzFS5n57DReewn5+MO2Uc
-	m2QbN5x29ImjAI03vAjX0vA+dFELmsm6nx6WCzuVgJRgBP0RVfy3/N37iLfRdh6s
-	6RoOrBaYXYRxqjiuQ++jgOxVQ75hrJtv5p5fjeHybUpWlcZxXpH9cV7d2lYUbQky
-	+OeQFsCRP8G+SuBsdYVrJ7bi+bL6tLv900ZBxfMmuFmml6em6rF+SspARosl0fSr
-	3n4oC8Ysk18O4yi5bjze4t9zUabzqC2Y0fmXEI1PoOMoYGsL6K0jUS0EWcg==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9gnbhwe9-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=eR+3MMAgm4Z
+	hCui9RJgrBu6UiFb74rYzdYIalNGCgr4=; b=bpw2YqMEd+Jpdki9gqwZFk4aqk2
+	NfB7SSPwPqMZ22INgNrkOx7Dy8iXGpsNbU0unByTnqTeHBnRqLj8BEXdedonBvAr
+	u98nFzqFKYaYm0sHThOWh5zjYBjLN5kcTZPyX38aC6vrhdriYenezSA1g4zfmmuh
+	PLiv0AbxJug5N9GEAQ2fWgU3rSxPaam5GcaJJ0eCK2dMnwlR5efM4Jep8ANBnOQs
+	glZFvf9KjifBZec0TuzsWif5RRkpxfcj/7azXy9O79eyBnpPxhq4d5Q8Yki0e+ly
+	nfvanvylQ4Y/8BDbmcgtEfsK0ju9FyopvQ+P7FgA3z2Dcl4FeYyL3VROMXA==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9enx2c39-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 07:02:20 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0ac2d8225so70490305ad.3
-        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 23:02:20 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 07:02:28 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f0ac2d8225so70491255ad.3
+        for <devicetree@vger.kernel.org>; Mon, 30 Nov 2026 23:02:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796108539; x=1796713339; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796108548; x=1796713348; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=toodXziaZDj94gNfTvof+Ra+stE4WzhXNWIY77/4Szk=;
-        b=Mif5ym+qTBMJ8kN4QkCzSkyyUgjUCZ0MPiRr6LIyD+wx9cLTAHliYRk3nZG1Vhy3tW
-         SVyxlgCuMQP29jaEQqaRCIKBerr5wYtxatzzdi3MGaxe9FxPI37K9OJu0WS9Zlb/3q26
-         fo9adq0/C15EOYsWxcrorf8puFki9P7g2RevC/ucaNh6T/VhBVLXEv5ZBGOflxDrw2zS
-         jMEiP+QyMILizgHLmzHjYqBX5JqWusrIpUHymCggYcma0V8ktjNSB5DhrPWkdhXwrKss
-         Rwll8sF2jHCYZ7EF2Y08yzJRHzl8WiGYHRfgAhkrX6ONrVCiKk8+evzWJh6QJse9GA1C
-         KZzA==
+        bh=eR+3MMAgm4ZhCui9RJgrBu6UiFb74rYzdYIalNGCgr4=;
+        b=LosL82ozGUHiCzPzsWxp6Y7N4oX8RBH3s6X7rf+UkLVJaNgiE15jfuDLkCEG3KOz0k
+         iOuhIdWvhS9qiwAnz/87X4mCBV3OrdtdtGRhi8uAC+Uv5jLGXq3+g8OJDRoNz8Vm8jAS
+         SRTxKp09ulbCsJtbH3KcBA94TriiRQOg3d59p6n+dxQITqfugVEU4XgW6LF2czlvyOIZ
+         eNKBassRXsO53BM6Nz0StGC0USrRjU/aLNfB3PqNG/tjC2AEaUZaAq6FUhO5N94U8YbH
+         1IsTHzb0/ZD8pDfAKqBmoixr8vbleNvJ/gJETwSWcko0HDZD9BSdU8PDqr+yvn9moNZl
+         R3yw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796108539; x=1796713339;
+        d=1e100.net; s=20260707; t=1796108548; x=1796713348;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=toodXziaZDj94gNfTvof+Ra+stE4WzhXNWIY77/4Szk=;
-        b=JY3ZwYinxBd/DvAqijkHuEWm5oAmVcWVPfutadJtCOuSpdROUAvNV34+C4E1M3Bxnd
-         qYZg+eUSx3XdRnFImILf/ZtrrObu211XsSRCTTTMk70mCpNf09oMRDcJVmx1tBHrgCJW
-         8Nn/YqaTQKnfxA1dMEL2tpUY3hbTYGvLweFrt+m9AxwqTwNGVorLeYDQZCSLP1j88qxf
-         0Ks9ANYZy/rlw/HqVUM1aV3pCS34peCa0eGAGZbHIp/nFQNzoXcLd/sdek1CiO74uS8y
-         QZk+G6QVFAaPPHYiLeDjyGLJlGcW4GE+kNZ7SC8uLc60+Gm4h2p1LGyCZQoSzJ99IkuQ
-         FZug==
-X-Forwarded-Encrypted: i=1; AL+hErFzAqJ5BJjv/WWO0R1v/fmtw/SIF/ciahg68uvgh15jWoNwnvJ5RpKDocwoYMXNw5+lRWPnn7g1w/Rl@vger.kernel.org
-X-Gm-Message-State: APuU4Z/dehQifiLG0N4PWuZIdUYDlTpu7IjHxwmN2EYcR9Wg9rQRyoZH
-	yIHXO8rg8QBLEhhFxc6HL7EfBc6qROqbuan8xeAIohyOa0pEF21iKCyEx1RUnLGhNsimrzN5Cih
-	/LADHbvl5o4wdcw4MqYKcBl50Rz0UIZgfS4wSqZenZhmsQeOZ5IxhsrF9vp9qG6pm
-X-Gm-Gg: AZFdTZdTLRRziSNCWUt2VKei12nLLKFZ4fD7JKZ8Om0GABBfWJiZJdlP+7QxW5+kUyU
-	gFBohUbNHuuy5QgjVRUXZUhqEljP77HXzvA3oYmVIy2x9tk5kVWvWYq3Ae/i8Oh9NglHdNFoSYa
-	NqQRWtfUqfVVi/lZBUJqvfetmNecUFRRRk0Eh1U4Y/1ed+cx+k0D66lSUXdC8cTa0/eCbJU1DZo
-	H88rnYvOROqsBVO8iC0J/AxzyfZoBkyWAybyauxTQyqRFJA4X1w1iW9WA2j74DqMZr21Da2GS3k
-	EAYSgsQe95WDE0Z2K0DIP3YpQ4m3QjscAJ0XZ3JmMvZ2N8mJdtMrn05KtK117HOFoL7hXv3jhiy
-	gFbVa4hqQF05fIitLQbhTtHLtb1uFuc4wTn108NC29Ee2Iezo+FWh56FNz5//czL2t7yDQBjNcM
-	nol1TidovZavrc9iyKR0bCPzIA98pm8sJY
-X-Received: by 2002:a17:902:db08:b0:2e9:5ed2:c394 with SMTP id d9443c01a7336-2f03f1ba92amr397917985ad.44.1796108539303;
-        Mon, 30 Nov 2026 23:02:19 -0800 (PST)
-X-Received: by 2002:a17:902:db08:b0:2e9:5ed2:c394 with SMTP id d9443c01a7336-2f03f1ba92amr397917545ad.44.1796108538751;
-        Mon, 30 Nov 2026 23:02:18 -0800 (PST)
+        bh=eR+3MMAgm4ZhCui9RJgrBu6UiFb74rYzdYIalNGCgr4=;
+        b=UHguacTWH8WOItXkBS4MYRTXIS7NB33PJAgwDjhJRFnemz9VByNiMoFrBr6iXjyyAd
+         sduMxdml/EsQkvjT/Pex1Kg1XeKl0cSouCT/UCIjoBkwDk6z5+iY38mXl3zOpAT9Qk2F
+         CQ1VPuS7efgQgxfCvsE/5UXsTtErp6S1t/mjiYfEYOCDLtFkKr6qbOloF3a8XN0fcEQn
+         UZaZj6JmMxdDNFyVAU/X62lAO2ntmcYHMmj5ji3Qamf47VORy9h2CEFmjsEAEVsM23On
+         gJo5CVgnoFZaPdEBdS0WDYVVC52brsSSvPA9LAeMwRYSbItzYolU88NAdbdbNJICESdH
+         /KoQ==
+X-Forwarded-Encrypted: i=1; AL+hErH9QtH/Yv8ZUddl+47ixeFT99Llo94GwMXuISiBISuS1YZ+OuLgB9CODYFeaCeNuGCfv7yYkrmpba+z@vger.kernel.org
+X-Gm-Message-State: APuU4Z8XtkjtYVyHUcQmaZ3TcxT6Q7tSdl9STZ0QMcIBrUNelKgFZUKp
+	YnWV1JgXvjD3P7AJum7w9W9tWf6tjgHl73TEcXjJ/iNMtWT28eAzYzXnRT/M7Sd17j5peuiFVwm
+	0ViQcarnzrj46cflC2ExQQGF4IOaBSuV/s2xyFORbauBQskEBBnrwETAPXx4YjrNy
+X-Gm-Gg: AZFdTZemUrqYgEMgpF8ls8KDCFcltA+1J5hAyWmtaUVgEGziK8xqo83MNLrEtp6b/ae
+	QHLt226xqqb65kkmsBiUcb0W3UZe13XUjt6LgO1ZlOq2h6+ExEfUhrsDldQlMcDijPYw4ZepQo4
+	IovoRjAiixDHif3Ar3Gwpi+6Pp+Qw07u40D+/W4c/8sp3/WkNK9uvokhESweqHzyUvX5jNBNr90
+	mY3nlF6a8R0mqDeA/EuR51qq8pEfGMs2QV2jrQLqV9hor8b8dzYrvxgwWi73/itzBrqVJWqnEdZ
+	ylXe4yLWYTLShabdDXjfnXQllPdDAUpg4JKkAcuBO9Vgor2LKKjI1QMByilYnzFaZBIHVKfafDD
+	zmAOwtDCWM1e7RelXfC8oCISdoImXHrPnDTkQRugoFn0z88k0WaY25FrySkntOM7eXPLPiRBtfS
+	KNrXJslTeMQkqdUvksoeDg5MnQYDSKjdDx
+X-Received: by 2002:a17:902:d2cf:b0:2ef:d79b:680f with SMTP id d9443c01a7336-2f03f1767e8mr410673815ad.15.1796108547840;
+        Mon, 30 Nov 2026 23:02:27 -0800 (PST)
+X-Received: by 2002:a17:902:d2cf:b0:2ef:d79b:680f with SMTP id d9443c01a7336-2f03f1767e8mr410673365ad.15.1796108547242;
+        Mon, 30 Nov 2026 23:02:27 -0800 (PST)
 Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm141371245ad.69.2026.11.30.23.02.14
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm141371245ad.69.2026.11.30.23.02.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 23:02:18 -0800 (PST)
+        Mon, 30 Nov 2026 23:02:27 -0800 (PST)
 From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>
 Cc: Konrad Dybcio <konradybcio@kernel.org>,
@@ -113,9 +113,9 @@ Cc: Konrad Dybcio <konradybcio@kernel.org>,
         linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
         Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH v2 4/8] rpmsg: qcom_glink_ssr: Suppress cleanup notify between cluster siblings
-Date: Tue,  1 Dec 2026 15:01:33 +0800
-Message-ID: <20261201070137.360878-5-shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH v2 6/8] remoteproc: qcom: pas: Sequence HPASS ADSP cluster boot root-first
+Date: Tue,  1 Dec 2026 15:01:35 +0800
+Message-ID: <20261201070137.360878-7-shengchao.guo@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201070137.360878-1-shengchao.guo@oss.qualcomm.com>
 References: <20261201070137.360878-1-shengchao.guo@oss.qualcomm.com>
@@ -129,338 +129,216 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Y9BtIReN c=1 sm=1 tr=0 ts=6b0e70fc cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+X-Authority-Analysis: v=2.4 cv=Lv0HWXdc c=1 sm=1 tr=0 ts=6b0e7104 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=fZP0s7_--jJOlgppkoIA:9 a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyNyBTYWx0ZWRfXzfUOSQwk/BGG
- Z4sfbkVut+qGO4gTPcftHNRdhlSbdws+iQSIRyigjmrFNqDGh4OftkqYWOths1gOvZmGyZsFgQ4
- IxxR1HgfJ0vDipPfSTMfGExoM9Ad4Lg=
-X-Proofpoint-GUID: HJYpaLr2T3idnRJ6YbOk3yKEADhXOZhw
-X-Proofpoint-ORIG-GUID: HJYpaLr2T3idnRJ6YbOk3yKEADhXOZhw
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyNyBTYWx0ZWRfX6/d5hx9V8XJ7
- Lj0XAQkyaoU6R24B0HaIjgj+UjwGWTn4jgE7CVjsXUNrOqgeTqefYnji78+X6y/ASpu9FDpN9zK
- 04iZL3fdkf/7E7gIAA8Y5ChPXsDmuIaR36IZEZEuy1vzhzLoL+nim86jdyhZ88YdWEuJX8eWt0t
- ykT9SPQqRW69coahJB+k44jQe0A6DcWs/yG+na0v2tq7eQLzMk59dpivhD5DppRo7hrRG+bIbad
- HRS4lSR+M+GQ78TNqdiI4840KqVW2Yecyb9Es/01rxV04t1GdfRBIUTxFwoaeF/3ZTVyqJdyCqk
- kBsepJ5J2Ax4llZZRL6uw7AW6lHbxNUuGSuKT9ahw4i70DqP4DjvAkS6MbbmINKkyUSJ89NLtCf
- EwmVfA9SRkv5YLAPtZ9p5UF1vAyM/jHiXBu6TgrLN8IVq5n8uzD8yKjs7kYO2bHgmQOV/zCgcFG
- W2rQ7jfVlL5YK69nq8Q==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
+ a=f-kjWi4VwYE3GG3RzIUA:9 a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-ORIG-GUID: eSlBUNVfJFSXknYVnLDq80aKDekC-IfV
+X-Proofpoint-GUID: eSlBUNVfJFSXknYVnLDq80aKDekC-IfV
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyNyBTYWx0ZWRfXwOxHGTm+MFU1
+ 4577xCV9t/bL8YaXsqJTdNaFTUETMHwUn39tkMQka9xDSfopkwqB/8HzJJYO8eFWqM74xzzVPxv
+ oPszf2I/AYK03hcESARPBEl9LOOeoHE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyNyBTYWx0ZWRfX91LqEdW7W2WS
+ JG8aBpwVVa3hOkJwbO5JlhPYGopTr13S/eh2/EDvdzaFQPrHNj2hMDabAJHGv/IcNom8JuyafW2
+ QMdlyKm4uL7dzPWH9W/C+jmh3FElLZqBykge9P1g6kX5eNqyCGa6fi/y81WqLoiGr4e5ILVCxmN
+ m0UVKY0W+8F95Ovsz4cyQ9uy4Y3du3v0KtXj1+uGStnwG9Cr9uWMk4AsiqgrXIQSp08IpP2UEz1
+ cNwhwpiCO90aHcnAw9G72wYvHum62zBA2ifh9u5NrkexDKve7bWXdgyeKdE4gWgSZ7QuB+5AZGg
+ 86wU2Fybv7RewCBeOCJ0hP8nz4dDQRhI/gIiRk9mFEFNJmMd+T3KgwfOCYGOeKIXNum8/QUKym2
+ 8w8dGPcpbRlgw2dazo1uD5EdOtaMxmdlFe+o80gx1Rlk0HK5R547KHfLfx5Q0cv2uggAVwzzRf8
+ 39CoCMO8+niJWoGkYGw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 phishscore=0 adultscore=0 malwarescore=0
- clxscore=1015 lowpriorityscore=0 priorityscore=1501 impostorscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ adultscore=0 phishscore=0 bulkscore=0 malwarescore=0 suspectscore=0
+ priorityscore=1501 spamscore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
  definitions=main-2612010027
 
-Like qcom_sysmon's SSCTL notify, clustered remote processors (e.g.
-Nord's HPASS ADSP0/1/2) cannot handle the glink_ssr DO_CLEANUP
-broadcast sent to siblings whenever one of them starts or stops,
-leaving qcom_glink_ssr_notifier_call() to time out waiting for
-CLEANUP_DONE.
+The cluster root owns the HPASS resources shared with its siblings and
+initializes them as part of its own boot, so ADSP1/ADSP2 can only cold
+boot once ADSP0 is up. Booting a dependent member first leaves it
+without the clocks, resets and NoC configuration it needs.
 
-Pass the stopping remoteproc's cluster identifier through
-qcom_glink_ssr_notify(), and plumb each edge's own cluster identifier
-down from the remoteproc that registers it, so that
-qcom_glink_ssr_notifier_call() can skip the DO_CLEANUP send when the
-sender and the receiving edge share a cluster. As in qcom_sysmon, the
-suppression is done on the receiving side, so that a cluster member
-keeps sending DO_CLEANUP to, and receiving it from, remote processors
-outside its cluster. Edges with no cluster set are unaffected.
+Gate a dependent member's qcom_pas_start() on the root having started.
+The root being enabled in DT does not imply it has already bound, as
+probe order between the two is not guaranteed, so fail the boot if the
+root has not bound rather than dereferencing it. If the root has bound
+but is not running yet, wait briefly on a completion the root signals
+from its own qcom_pas_start(), so that a member racing the root through
+a restart does not fail outright.
 
-The receiving edge's identifier is carried in struct qcom_glink rather
-than looked up from the rproc that owns it, so that glink_ssr does not
-have to reach into struct remoteproc: RPMSG_QCOM_GLINK does not depend
-on REMOTEPROC, and the identifier is deliberately opaque to keep the
-two subsystems independent of each other.
+The completion is signaled by the root's successful start or attach,
+and only cleared again once the root's own qcom_pas_stop() runs. It
+starts out cleared, so that a dependent member cold booted alongside the
+root, e.g. with both auto-booting, still waits for it. A root that has
+crashed but whose recovery has not stopped it yet leaves the completion
+signaled, so a dependent member observing it fails on the root's
+RPROC_CRASHED state instead. The state check cannot be RPROC_RUNNING,
+as the root signals the completion from its ops->start, before the
+remoteproc core marks it running.
+
+The wait is bounded at 10 s, enough for a whole root boot, which may
+spend up to 5 s in qcom_q6v5_wait_for_start() alone.
 
 Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 ---
- drivers/remoteproc/qcom_common.c  |  7 +++---
- drivers/remoteproc/qcom_common.h  |  2 +-
- drivers/rpmsg/qcom_glink_native.c | 26 +++++++++++++++++++++-
- drivers/rpmsg/qcom_glink_native.h |  5 ++++-
- drivers/rpmsg/qcom_glink_rpm.c    |  2 +-
- drivers/rpmsg/qcom_glink_smem.c   |  5 +++--
- drivers/rpmsg/qcom_glink_ssr.c    | 36 ++++++++++++++++++++++++++-----
- include/linux/rpmsg/qcom_glink.h  | 10 +++++----
- 8 files changed, 75 insertions(+), 18 deletions(-)
+ drivers/remoteproc/qcom_q6v5_pas.c | 87 ++++++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
 
-diff --git a/drivers/remoteproc/qcom_common.c b/drivers/remoteproc/qcom_common.c
-index 5294e327f158..13458bda6b24 100644
---- a/drivers/remoteproc/qcom_common.c
-+++ b/drivers/remoteproc/qcom_common.c
-@@ -217,7 +217,8 @@ static int glink_subdev_start(struct rproc_subdev *subdev)
- {
- 	struct qcom_rproc_glink *glink = to_glink_subdev(subdev);
+diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
+index 0665a9498d07..5c96b2b82903 100644
+--- a/drivers/remoteproc/qcom_q6v5_pas.c
++++ b/drivers/remoteproc/qcom_q6v5_pas.c
+@@ -178,6 +178,7 @@ struct qcom_pas {
+  * @lock:	protects @members and @root
+  * @members:	list of struct qcom_pas, linked via cluster_node
+  * @root:	the member owning the resources shared across the cluster
++ * @root_booted: signaled once @root has started, cleared when it goes down
+  * @refcount:	number of members currently attached to this cluster
+  *
+  * PAS instances whose descriptors reference the same qcom_pas_cluster_desc
+@@ -190,10 +191,22 @@ struct qcom_pas_cluster {
+ 	struct mutex lock;
+ 	struct list_head members;
+ 	struct qcom_pas *root;
++	struct completion root_booted;
  
--	glink->edge = qcom_glink_smem_register(glink->dev, glink->node);
-+	glink->edge = qcom_glink_smem_register(&glink->rproc->dev, glink->node,
-+					       glink->rproc->cluster);
- 
- 	return PTR_ERR_OR_ZERO(glink->edge);
- }
-@@ -234,7 +235,7 @@ static void glink_subdev_unprepare(struct rproc_subdev *subdev)
- {
- 	struct qcom_rproc_glink *glink = to_glink_subdev(subdev);
- 
--	qcom_glink_ssr_notify(glink->ssr_name);
-+	qcom_glink_ssr_notify(glink->ssr_name, glink->rproc->cluster);
- }
- 
- /**
-@@ -258,7 +259,7 @@ void qcom_add_glink_subdev(struct rproc *rproc, struct qcom_rproc_glink *glink,
- 		return;
- 	}
- 
--	glink->dev = dev;
-+	glink->rproc = rproc;
- 	glink->subdev.start = glink_subdev_start;
- 	glink->subdev.stop = glink_subdev_stop;
- 	glink->subdev.unprepare = glink_subdev_unprepare;
-diff --git a/drivers/remoteproc/qcom_common.h b/drivers/remoteproc/qcom_common.h
-index b0e7e336d363..7136494cbfba 100644
---- a/drivers/remoteproc/qcom_common.h
-+++ b/drivers/remoteproc/qcom_common.h
-@@ -14,7 +14,7 @@ struct qcom_rproc_glink {
- 
- 	const char *ssr_name;
- 
--	struct device *dev;
-+	struct rproc *rproc;
- 	struct device_node *node;
- 	struct qcom_glink_smem *edge;
+ 	int refcount;
  };
-diff --git a/drivers/rpmsg/qcom_glink_native.c b/drivers/rpmsg/qcom_glink_native.c
-index f848ab46161d..845031b4f25f 100644
---- a/drivers/rpmsg/qcom_glink_native.c
-+++ b/drivers/rpmsg/qcom_glink_native.c
-@@ -122,6 +122,8 @@ struct qcom_glink {
- 	unsigned long features;
  
- 	bool intentless;
-+	/* Cluster identifier of the remote processor behind this edge, or NULL */
-+	void *cluster;
- 	wait_queue_head_t tx_avail_notify;
- 	bool sent_read_notify;
++/*
++ * How long a dependent member waits for its root to finish booting before
++ * giving up. This has to outlast a whole root boot, which may spend up to 5 s
++ * in qcom_q6v5_wait_for_start() alone, whether the two are cold booting
++ * together or the root is being restarted after a crash. A dependent that
++ * gives up early from crash recovery stays offline, as rproc_boot_recovery()
++ * does not release its rproc power reference on failure, making any later
++ * rproc_boot() a no-op.
++ */
++#define QCOM_PAS_CLUSTER_ROOT_BOOT_TIMEOUT	(10 * HZ)
++
+ static LIST_HEAD(qcom_pas_cluster_list);
+ static DEFINE_MUTEX(qcom_pas_cluster_list_lock);
  
-@@ -1889,7 +1891,8 @@ struct qcom_glink *qcom_glink_native_probe(struct device *dev,
- 					   unsigned long features,
- 					   struct qcom_glink_pipe *rx,
- 					   struct qcom_glink_pipe *tx,
--					   bool intentless)
-+					   bool intentless,
-+					   void *cluster)
- {
- 	int ret;
- 	struct qcom_glink *glink;
-@@ -1904,6 +1907,7 @@ struct qcom_glink *qcom_glink_native_probe(struct device *dev,
+@@ -218,6 +231,7 @@ qcom_pas_cluster_get(const struct qcom_pas_cluster_desc *desc)
+ 	cluster->desc = desc;
+ 	mutex_init(&cluster->lock);
+ 	INIT_LIST_HEAD(&cluster->members);
++	init_completion(&cluster->root_booted);
+ 	cluster->refcount = 1;
+ 	list_add_tail(&cluster->list, &qcom_pas_cluster_list);
  
- 	glink->features = features;
- 	glink->intentless = intentless;
-+	glink->cluster = cluster;
- 
- 	spin_lock_init(&glink->tx_lock);
- 	spin_lock_init(&glink->rx_lock);
-@@ -1937,6 +1941,26 @@ struct qcom_glink *qcom_glink_native_probe(struct device *dev,
+@@ -284,6 +298,62 @@ static void qcom_pas_cluster_exit(struct qcom_pas *pas)
+ 	pas->cluster = NULL;
  }
- EXPORT_SYMBOL_GPL(qcom_glink_native_probe);
  
 +/**
-+ * qcom_glink_ept_cluster() - cluster identifier of an endpoint's edge
-+ * @ept:	endpoint to query
++ * qcom_pas_cluster_wait_for_root() - gate a dependent member's boot on its root
++ * @pas:	the non-root cluster member being started
 + *
-+ * Return: the opaque cluster identifier of the remote processor @ept talks to,
-+ * or NULL if it is not part of a cluster or @ept is not a GLINK endpoint.
++ * The cluster root owns the resources its siblings need, and initializes them
++ * as part of its own boot, so a dependent member can only be started once the
++ * root is up.
++ *
++ * Return: 0 if the root is up, negative errno otherwise.
 + */
-+void *qcom_glink_ept_cluster(struct rpmsg_endpoint *ept)
++static int qcom_pas_cluster_wait_for_root(struct qcom_pas *pas)
 +{
-+	struct glink_channel *channel;
++	struct qcom_pas_cluster *cluster = pas->cluster;
++	struct rproc *root;
 +
-+	/* The glink_ssr driver may also bind to a channel on another rpmsg bus */
-+	if (ept->ops != &glink_endpoint_ops)
-+		return NULL;
++	/*
++	 * The root's PAS instance has not necessarily bound yet, and may have
++	 * unbound again. Without it there is nothing to sequence this member's
++	 * boot against, so fail rather than boot into a DSP whose shared
++	 * resources were never initialized.
++	 *
++	 * Note that nothing refcounts members across unbind, so a root freed
++	 * under a concurrent sibling boot remains unhandled.
++	 */
++	scoped_guard(mutex, &cluster->lock)
++		root = cluster->root ? cluster->root->rproc : NULL;
 +
-+	channel = to_glink_channel(ept);
++	if (!root) {
++		dev_err(pas->dev, "cluster root not bound\n");
++		return -ENODEV;
++	}
 +
-+	return channel->glink->cluster;
++	if (root->state == RPROC_RUNNING || root->state == RPROC_ATTACHED)
++		return 0;
++
++	if (!wait_for_completion_timeout(&cluster->root_booted,
++					 QCOM_PAS_CLUSTER_ROOT_BOOT_TIMEOUT)) {
++		dev_err(pas->dev, "cluster root not started\n");
++		return -ENODEV;
++	}
++
++	/*
++	 * The completion is only re-armed once the root's own qcom_pas_stop()
++	 * runs, so a root that has crashed but not been stopped yet still
++	 * leaves it signaled. Don't trust it then. Any other state is fine:
++	 * the root signals this from inside ops->start, before the core moves
++	 * it to RPROC_RUNNING.
++	 */
++	if (root->state == RPROC_CRASHED) {
++		dev_err(pas->dev, "cluster root crashed\n");
++		return -ENODEV;
++	}
++
++	return 0;
 +}
 +
- static int qcom_glink_remove_device(struct device *dev, void *data)
- {
- 	device_unregister(dev);
-diff --git a/drivers/rpmsg/qcom_glink_native.h b/drivers/rpmsg/qcom_glink_native.h
-index 8dbec24de23e..8544f4f5c545 100644
---- a/drivers/rpmsg/qcom_glink_native.h
-+++ b/drivers/rpmsg/qcom_glink_native.h
-@@ -29,12 +29,15 @@ struct qcom_glink_pipe {
- 
- struct device;
- struct qcom_glink;
-+struct rpmsg_endpoint;
- 
- struct qcom_glink *qcom_glink_native_probe(struct device *dev,
- 					   unsigned long features,
- 					   struct qcom_glink_pipe *rx,
- 					   struct qcom_glink_pipe *tx,
--					   bool intentless);
-+					   bool intentless,
-+					   void *cluster);
-+void *qcom_glink_ept_cluster(struct rpmsg_endpoint *ept);
- void qcom_glink_native_remove(struct qcom_glink *glink);
- void qcom_glink_native_rx(struct qcom_glink *glink);
- 
-diff --git a/drivers/rpmsg/qcom_glink_rpm.c b/drivers/rpmsg/qcom_glink_rpm.c
-index 62d3f9bf9d33..7dfc8ba0a8c4 100644
---- a/drivers/rpmsg/qcom_glink_rpm.c
-+++ b/drivers/rpmsg/qcom_glink_rpm.c
-@@ -346,7 +346,7 @@ static int glink_rpm_probe(struct platform_device *pdev)
- 					0,
- 					&rpm->rx_pipe.native,
- 					&rpm->tx_pipe.native,
--					true);
-+					true, NULL);
- 	if (IS_ERR(glink)) {
- 		mbox_free_channel(rpm->mbox_chan);
- 		return PTR_ERR(glink);
-diff --git a/drivers/rpmsg/qcom_glink_smem.c b/drivers/rpmsg/qcom_glink_smem.c
-index a35f41cb2e01..adaa1ef27aca 100644
---- a/drivers/rpmsg/qcom_glink_smem.c
-+++ b/drivers/rpmsg/qcom_glink_smem.c
-@@ -225,7 +225,8 @@ static void qcom_glink_smem_release(struct device *dev)
- }
- 
- struct qcom_glink_smem *qcom_glink_smem_register(struct device *parent,
--						 struct device_node *node)
-+						 struct device_node *node,
-+						 void *cluster)
- {
- 	struct glink_smem_pipe *rx_pipe;
- 	struct glink_smem_pipe *tx_pipe;
-@@ -345,7 +346,7 @@ struct qcom_glink_smem *qcom_glink_smem_register(struct device *parent,
- 	glink = qcom_glink_native_probe(dev,
- 					GLINK_FEATURE_INTENT_REUSE,
- 					&rx_pipe->native, &tx_pipe->native,
--					false);
-+					false, cluster);
- 	if (IS_ERR(glink)) {
- 		ret = PTR_ERR(glink);
- 		goto err_free_mbox;
-diff --git a/drivers/rpmsg/qcom_glink_ssr.c b/drivers/rpmsg/qcom_glink_ssr.c
-index 950f711a47ed..3f22cd48c81c 100644
---- a/drivers/rpmsg/qcom_glink_ssr.c
-+++ b/drivers/rpmsg/qcom_glink_ssr.c
-@@ -11,6 +11,8 @@
- #include <linux/rpmsg/qcom_glink.h>
- #include <linux/remoteproc/qcom_rproc.h>
- 
-+#include "qcom_glink_native.h"
-+
- /**
-  * struct do_cleanup_msg - The data structure for an SSR do_cleanup message
-  * @version:	The G-Link SSR protocol version
-@@ -55,16 +57,34 @@ struct glink_ssr {
- 	struct completion completion;
- };
- 
-+/**
-+ * struct glink_ssr_notify_data - payload of an SSR notification
-+ * @ssr_name:	name of the remoteproc that has been stopped
-+ * @cluster:	cluster identifier of the remoteproc that has been stopped,
-+ *		or NULL if it is not part of a cluster
-+ */
-+struct glink_ssr_notify_data {
-+	const char *ssr_name;
-+	void *cluster;
-+};
-+
- /* Notifier list for all registered glink_ssr instances */
- static BLOCKING_NOTIFIER_HEAD(ssr_notifiers);
- 
- /**
-  * qcom_glink_ssr_notify() - notify GLINK SSR about stopped remoteproc
-  * @ssr_name:	name of the remoteproc that has been stopped
-+ * @cluster:	cluster identifier of the remoteproc that has been stopped,
-+ *		or NULL if it is not part of a cluster
-  */
--void qcom_glink_ssr_notify(const char *ssr_name)
-+void qcom_glink_ssr_notify(const char *ssr_name, void *cluster)
- {
--	blocking_notifier_call_chain(&ssr_notifiers, 0, (void *)ssr_name);
-+	struct glink_ssr_notify_data data = {
-+		.ssr_name = ssr_name,
-+		.cluster = cluster,
-+	};
-+
-+	blocking_notifier_call_chain(&ssr_notifiers, 0, &data);
- }
- EXPORT_SYMBOL_GPL(qcom_glink_ssr_notify);
- 
-@@ -100,18 +120,24 @@ static int qcom_glink_ssr_notifier_call(struct notifier_block *nb,
- 					void *data)
- {
- 	struct glink_ssr *ssr = container_of(nb, struct glink_ssr, nb);
-+	struct glink_ssr_notify_data *notify_data = data;
- 	struct do_cleanup_msg msg;
--	char *ssr_name = data;
-+	void *cluster;
+ static void qcom_pas_segment_dump(struct rproc *rproc,
+ 				  struct rproc_dump_segment *segment,
+ 				  void *dest, size_t offset, size_t size)
+@@ -446,6 +516,12 @@ static int qcom_pas_start(struct rproc *rproc)
+ 	struct qcom_pas *pas = rproc->priv;
  	int ret;
  
-+	/* Cluster siblings' firmware can't handle peer SSR notify; skip it */
-+	cluster = qcom_glink_ept_cluster(ssr->ept);
-+	if (cluster && cluster == notify_data->cluster)
-+		return NOTIFY_DONE;
++	if (pas->cluster && !pas->is_cluster_root) {
++		ret = qcom_pas_cluster_wait_for_root(pas);
++		if (ret)
++			return ret;
++	}
 +
- 	ssr->seq_num++;
- 	reinit_completion(&ssr->completion);
+ 	ret = qcom_q6v5_prepare(&pas->q6v5);
+ 	if (ret)
+ 		return ret;
+@@ -516,6 +592,9 @@ static int qcom_pas_start(struct rproc *rproc)
+ 	if (pas->dtb_pas_id)
+ 		qcom_pas_metadata_release(pas->dtb_pas_ctx);
  
- 	memset(&msg, 0, sizeof(msg));
- 	msg.command = cpu_to_le32(GLINK_SSR_DO_CLEANUP);
- 	msg.seq_num = cpu_to_le32(ssr->seq_num);
--	msg.name_len = cpu_to_le32(strlen(ssr_name));
--	strscpy(msg.name, ssr_name, sizeof(msg.name));
-+	msg.name_len = cpu_to_le32(strlen(notify_data->ssr_name));
-+	strscpy(msg.name, notify_data->ssr_name, sizeof(msg.name));
++	if (pas->cluster && pas->is_cluster_root)
++		complete_all(&pas->cluster->root_booted);
++
+ 	/* firmware is used to pass reference from qcom_pas_start(), drop it now */
+ 	pas->firmware = NULL;
  
- 	ret = rpmsg_send(ssr->ept, &msg, sizeof(msg));
- 	if (ret < 0)
-diff --git a/include/linux/rpmsg/qcom_glink.h b/include/linux/rpmsg/qcom_glink.h
-index bfbd48f435fa..6591d016e8cb 100644
---- a/include/linux/rpmsg/qcom_glink.h
-+++ b/include/linux/rpmsg/qcom_glink.h
-@@ -8,22 +8,24 @@
- struct qcom_glink_smem;
+@@ -572,6 +651,11 @@ static int qcom_pas_stop(struct rproc *rproc)
+ 	int dtb_ret;
+ 	int ret;
  
- #if IS_ENABLED(CONFIG_RPMSG_QCOM_GLINK)
--void qcom_glink_ssr_notify(const char *ssr_name);
-+void qcom_glink_ssr_notify(const char *ssr_name, void *cluster);
- #else
--static inline void qcom_glink_ssr_notify(const char *ssr_name) {}
-+static inline void qcom_glink_ssr_notify(const char *ssr_name, void *cluster) {}
- #endif
++	if (pas->cluster && pas->is_cluster_root) {
++		scoped_guard(mutex, &pas->cluster->lock)
++			reinit_completion(&pas->cluster->root_booted);
++	}
++
+ 	ret = qcom_q6v5_request_stop(&pas->q6v5, pas->sysmon);
+ 	if (ret == -ETIMEDOUT)
+ 		dev_err(pas->dev, "timed out on wait\n");
+@@ -707,6 +791,9 @@ static int qcom_pas_attach(struct rproc *rproc)
+ 		qcom_q6v5_report_fatal(&pas->q6v5);
+ 	}
  
- #if IS_ENABLED(CONFIG_RPMSG_QCOM_GLINK_SMEM)
++	if (pas->cluster && pas->is_cluster_root)
++		complete_all(&pas->cluster->root_booted);
++
+ 	return 0;
  
- struct qcom_glink_smem *qcom_glink_smem_register(struct device *parent,
--						 struct device_node *node);
-+						 struct device_node *node,
-+						 void *cluster);
- void qcom_glink_smem_unregister(struct qcom_glink_smem *glink);
- 
- #else
- 
- static inline struct qcom_glink_smem *
- qcom_glink_smem_register(struct device *parent,
--			 struct device_node *node)
-+			 struct device_node *node,
-+			 void *cluster)
- {
- 	return NULL;
- }
+ disable_running:
 -- 
 2.43.0
 
