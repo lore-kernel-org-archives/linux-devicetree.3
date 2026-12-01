@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149701;
-	b=xRmkpIYKZpNgA2N7Rr0OFiY+84du6tVEfxH2L1IhdzU3jwy6LCnSoF5Yqhz5zyfUrW47
-	 L1IbA4QArQwFNGEme6z53EcqejPfWzIgjfpjWk3IVmb6/ouF3ONE9T/4LSiVckWcUU9eJ
-	 EFzA1XBgKdIyMhgOav6TIXPj2IJExesYDNg9ygDd5NlB1M2x+Lb+vSMeFuFGvprLmj/5A
-	 qLgAfQ8MMaP1v0MGEbyXgGhz3XENMmAvgB8VFHZwLDR1dCsKi5PKKMuKdNUKgBvXRP4DM
-	 fNoqGnCKktF82ja1xVl2/hL726mE8ptPFxGaId52SeP53X009lrSQ82pLUCLv1BjHVQ==
+	t=1796149798;
+	b=vqgzTOtFG6+3/Ae27qnW7i39v3WM1DAackY8pM2ftfPXa7kfedq4RyVqlsYgSRhTdq9W
+	 7K0JenBKxZHsUB/8I3EAaShgQxS83B1fus8w0mVaTo5Vo+nl7ynyx6oLdWhk2XxxnzxiL
+	 yUW6/oKKLtAVAUgj8zb6AAf6a24o0cx9F2v8vbCUDwq0YQ05Bj+602lKmnhLD5Md7jrg5
+	 OwTK3yEZDCWwUYx/IeIAurvQR0BNC/kKCvOkbw/0Y35QUvjiasPF+lg6vC/Q3VMIWhqG9
+	 zIUUvFaphRw5/3epgZw/j5DSDv7LneweVbqioYwcldOafvYei3PK0j3AN3ZhNllI3Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149798;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=vQAh5rvV+VyWcRwEpgp53VcZSfo8U84EoL9P88UqFB8=;
-	b=0mumH8Wso1lSPNTrEiHc6LWAov5kvSdKvh8TsTCzTqED36A6O3hFDxpf2IPZv35pGai8
-	 w0umEwP9vFaXSIArkw8GKXs88PBQctcG1Q3iAa72fmYolMb11R283x9vy3aLeDnkEH6U+
-	 FuVPUaLZQsXX0lyecsnq2/6leED59Upne5BckzTpd1yZhCiFhddT224ZjmnTfe5RGw18R
-	 lH16RwO8aX14mnPK2T6iYhK0xruElyCiYj9TO/aKV1mtTtFsXnq1FlzDrBnpYl7EZ32h6
-	 s/jVii9gEdv4vwOUwBIe3lQgTtfZGbuHfz+w9L4K14lL2KMiWwKSDI8wqTCyHN2z0XQ==
+	bh=MhY3nqSE4ATENo3vgL6Z0arOxZ8e8Cq1HU3vZknGq6A=;
+	b=DG0JASkYJST2etkw3zjINokAOBNCMrORPg6UV4R0jpYdZ3PX7M4upr8Dr1H4maY+BGqb
+	 Lht8sp3vIJpa+FSRDnGSVnEjYZUsnYl8DbEXIhmIWrJUmOGuDdd/A400aopWQAeZJ62dT
+	 gnbJ3UkrpMw0ahGv79se7wfaNY7O0ULV1IU4Nr6Hk9MsIEW+hJahu92QrcwFtm2UyOW3u
+	 fOcgN+gVEfBgzsNkGODEv/aoaD8glR00UHxx0eioRs0zLjQQma0yU4gOIGRQZOQiuBZNX
+	 XpgoTgJtRK35Wa8GxLGiK35xd8Bv/TkQlTkm43Drj78QFypIBExBuSRMFLLVVd0YzQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeIxd8dy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LEimTVUG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C9B6606A320;
-	Tue,  1 Dec 2026 18:28:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD580606A322;
+	Tue,  1 Dec 2026 18:29:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeIxd8dy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 012A31F00893;
-	Tue,  1 Dec 2026 18:28:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LEimTVUG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77B0A1F00893;
+	Tue,  1 Dec 2026 18:29:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796149700;
-	bh=vQAh5rvV+VyWcRwEpgp53VcZSfo8U84EoL9P88UqFB8=;
+	s=k20260515; t=1796149798;
+	bh=MhY3nqSE4ATENo3vgL6Z0arOxZ8e8Cq1HU3vZknGq6A=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=aeIxd8dyy97pPTUT1eY9T5EobCGOzXZ58QjeUMT84rRzwnJ0e6MIA6v5mH2Gvb+ZX
-	 YTYo+G26nIIdydFPOJ7z3O8H2IK3WY53k4NISg+EFG8zH3EgQU/YnV+8KVyM+lMBhD
-	 dg3O+0SP0ApMQSICTBTCmSbqyrEIDQhi/odEwHYWVC/ixNxTARe1FzJj0E+xXduGVQ
-	 V4gmjxvnwq2aNNwArG9xjKqzhnZOVkkESQkFoCpDBSa8y9ml+0wJ+naNlpOtJSYKbH
-	 vnxzQ8T34F5SIaTxDu/a6TqEvbBDEai63bRoApWlZt6xXXcsxgByzagfpIjyD9yAPC
-	 NNzo7wDgghGMA==
+	b=LEimTVUGblTDWStSnK8d/2v0vJ8IRls6rsgiTHplLty93YCD2HK+TS5CG59DOhX/j
+	 l7LPHhBx9zrvcBuILRazHOiKnCPs8dXcKClQwQyvX8G/1YNDIFIOoAqzYEkw3O2gto
+	 C45FQ0OdHPBCfxSMDe3fDTIyPKGxyyhcZwJCIknu1AChKHATe6skYTRuw6yQx72Pdu
+	 KEKPaqjX0ubN2ru7FWXvl/nd+SDzo58BMIiWKyKfeee2qQ7QhGwZQmbAcpFkPC+Iqk
+	 wPObt/kkwsofu3OSg/GdO3DH+yy0RkvaZCZGxmAkjn3MSgqoNYmMuCxlUfHjW00dzt
+	 BuKAYNennUt0g==
 From: Thomas Gleixner <tglx@kernel.org>
-To: Jelly Jia <Jelly.Jia@cixtech.com>, vkoul@kernel.org,
- Frank.Li@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, robin.murphy@arm.com, sboyd@kernel.org,
- bmasney+clk@redhat.com, jbrunet+clk@baylibre.com
-Cc: devicetree@vger.kernel.org, cix-kernel-upstream@cixtech.com,
- dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Jelly.Jia@cixtech.com,
- linux-clk@vger.kernel.org, joakim.zhang@cixtech.com, radu@rendec.net
-Subject: Re: [PATCH v5 2/6] irqchip: Add the Sky1 AUDSS auxiliary interrupt
- controller
-In-Reply-To: <20261120053529.371923-3-Jelly.Jia@cixtech.com>
-References: <20261120053529.371923-1-Jelly.Jia@cixtech.com>
- <20261120053529.371923-3-Jelly.Jia@cixtech.com>
-Date: Tue, 01 Dec 2026 19:28:17 +0100
-Message-ID: <87ecc0q2im.ffs@fw13>
+To: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>,
+ Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, Fil Dunsky <filipp.dunsky@gmail.com>
+Subject: Re: [PATCH v5 2/2] irqchip: Add Cortina Systems CS75xx peripheral
+ interrupt controller
+In-Reply-To: <20261120-cs75xx-intc-v5-2-f2be75c5e97c@gmail.com>
+References: <20261120-cs75xx-intc-v5-0-f2be75c5e97c@gmail.com>
+ <20261120-cs75xx-intc-v5-2-f2be75c5e97c@gmail.com>
+Date: Tue, 01 Dec 2026 19:29:54 +0100
+Message-ID: <87bj74q2fx.ffs@fw13>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,15 +63,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-On Fri, Nov 20 2026 at 13:35, Jelly Jia wrote:
-> The AUDSS CRU gates eight DMA channel interrupts onto a shared parent line.
-> Implement its irqchip, domain and chained handler in an auxiliary driver
-> under drivers/irqchip rather than the clock subsystem.
+On Fri, Nov 20 2026 at 20:24, Fil Dunsky via wrote:
+> From: Fil Dunsky <filipp.dunsky@gmail.com>
 >
-> Reuse the parent CRU regmap and firmware node. Retain level/polled child
-> flow, explicit disable masking, mapping disposal and powered teardown. Keep
-> clock/reset control in the parent. Coordinate the parent IRQ's quiescing
-> with runtime PM and noirq system sleep, keeping sleepable power management
-> out of hard IRQ callbacks.
+> The timers, GPIO banks, I2C, MDIO, SPI and a few other low speed
+> peripherals of the Cortina Systems CS75xx SoCs share a single GIC
+> interrupt. A status register shows the level of the 15 sources and an
+> enable register masks them; there is nothing to acknowledge, each source
+> is cleared in its peripheral.
+>
+> Add a chained driver using a generic chip on a linear domain.
+> The driver depends on OF and HAS_IOMEM and can be enabled independently
+> of the CS75xx platform support.
 
 My comments on V4 still apply.
