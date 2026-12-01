@@ -1,101 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.137
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.104
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796089267;
-	b=suhyOMfpfBVc1yKOuE0KCulzEv9EHICg1OEbzGqvEn8G5YRjjs70fNABuuKDGLSi8WlW
-	 ZCTAP1YeQxpdB3YKYNCtj5resrtqSkvu9XmBq8qxrJEMH6rGc/YVW0BB4LGSU+d9y8e6c
-	 /fsb6yER2ny6Qz5AlzpEgpL5DJZa+jRSXjW79fwBAG01vDWF2Q0sWYSIQjkLZF7jBe7JQ
-	 KhdmZg5tlh73gUv7iWmFw3cjVnG7HDtIMNQas5V0GtZ6xdy6GzpUA8lTvei7Nv+Js6oP6
-	 IHWZsFzFMuL/1Oa0PrV50LxBYKMnt1CuSzwiK8cHkj67GC4oQ4BDOpCnWOe+sJH3wvw==
+	t=1796089690;
+	b=s58yV8r4epjnCAd/FMkRcJKm7yDGoq8xDTDN+JpuHSUyW74S/9tJNkGR+HyGbJQCo4vl
+	 mYSy5JrQIxzhWtStNrWDqzbaYLs597/BWgluAeLwB10tCEcJt7ZgxI03pAkjhMoEa4JtV
+	 IfxfC3w9E8JHXgFS8VCvqAQsuxYm5w6fI1GkUdGPAf9Gj2/qvX55nbgJmLKs0szUDndUP
+	 GmmzfMNHMTrSCQMo3i3KNLZcA3X4Vat6EsawfrF5vJpETWia1EjPwgiB4/txdQLMK/jmQ
+	 VYVyBNGd93B4VHDpacal6vORw+llzyfKNzYQBDeBOabq6By3CCYgiwjqt6SDSwQagzg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796089267;
-	h=DMARC-Filter:Received:Received:X-MS-Exchange-Authentication-Results:
-	 Received-SPF:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796089690;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=dqp6hPMKNC32KWxSyshwWnlFct1Wy8yjPe7qoXhl6AI=;
-	b=Uh4ipmaYuc8UHuIGwbd1p86AnRvKFhDE5E7rSUI8k/9qwbYBvqCdHuh/ma7PuI+wgKTl
-	 iwfVRVlwA6njIX3horqDuhWNejH9q7fLhMy6xSh843RVrG/H9ebugikapKMy+xrtPqc/x
-	 3r/IFHH5iTfAjy6iyWeAv8AVzeqIt/Kn4YeesQNrj5ZH2uCKRVJKtkQMU8cXPzHexXRpU
-	 EZ2oCqnVvaHtbwkR5t56OWV+n+0RpcgrCkuatDCNHmmXpVw/mQYdzGxOwp/g7fAbFITVR
-	 GgNlUwIflnG5UrCzGcoPneBOlR14RPAzqsgp6qI2MlvuH5RlHie3DlgpAPd8nMDMyBA==
+	bh=FBn+RASg+w06QE1fDioTZEaPc5n14Rr6fTzeft8t/6E=;
+	b=2rzRPmxzecDlZy0ooE3fs6sJipa709QyVZ+4wmCAasLkiM/ePvyunaWxCVJ5BP/t9DYw
+	 oZ/vFe5SrFZDTUlWM3PZ2f8cE6HdiKK9Mn4mqkCNfWRSCXnBG831OgyisvvMgmwfOXd3b
+	 /hmNLnWXTkmk8ie2O63uhl+OyIKe32/dvF85gos7Q92HDWNI+rIpL0WeU0VqnjSuNRm7O
+	 1xityKR4Su3/WtCM0+vKlGgb6Zgaq3OyL5MD0EzELHeaL8/dqltqh57AtbE6owZ6qpwwv
+	 /v+52R/UvuHarKM0Pc8U+XrD8viTk0l6vRAsjsWyCqVnvx6Xj5FMTkuXDZ/u79lrTyg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.137
-Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022137.outbound.protection.outlook.com [52.101.126.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.104
+Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (mail-sh0chn02on2104.outbound.protection.partner.outlook.cn [139.219.146.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0F97606A31A;
-	Tue,  1 Dec 2026 01:41:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0F97606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aIWfLYnDaKHCjxjsMiy7RycVui3ZGrjAAxq1n4bC7I8mj095w8O3ZAF+cO/vUaXyeFhVvqb+iI+VLfYNE0ezuvoh4vC7Bt4Ufz0cBptqkJmMpNFrK/kvc8Puu74EdOpCxSBJJaLLNVJlUuLKfPPhas6rpYGxIne4MlSUt9gBVW2RsqM9QHzuX5fIICM5TOEu77k7DXkD47jA7LBDm68QKfMRM3BuNQhNiOYAQSrfloDsdSI1vrpBCcAo/tP7En6EVk1PJhEGOdaoHn49LfSTuPX4zpDyWhFjkjgGqMy2DyQFWt/UYBzsycaH2bcv9YjNaxXb/CSMwwDbIeVX6PG+EQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0871A606A31A;
+	Tue,  1 Dec 2026 01:48:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0871A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=U4p/BVFmUNWeEH5yJLzUPsON0QM9h18b3ZMHqmuvkK4NGNJIJ5fkNqAhBwqbGp06lcuY+zv4vgbbqqoVN8ZncrmH2BMA157bRmNiODwYiOLF/lBtyZoHBlGzQTHFNwebNtnoQgt1j3e5rRiwtwqw5Z5INch95VHHGeWhXJZmpI3FccyUtpwZ32cciDzjOZePG3GLaUq89FF09+MzRNypMvAJWu8wFpHcDUHvSHjWCoHggwlNI9uWxx3xUklr38vEWlXmdA4gMv1aN5c1ruxBEwiuje2ItxHK3RQBUpMATJQXHzItf679zcCtTBIfl64VC0AaHtdUk5aJ0O2zVkK09Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
+ s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dqp6hPMKNC32KWxSyshwWnlFct1Wy8yjPe7qoXhl6AI=;
- b=vy1rXuy7ehePqln7EjO8oAb+Pgxz6nsBcTC++2sqEOPYH5J1pkXB+QtpZXGDmWoVastxu3XtZ5MZ7x6sX6i00JyhB8O0CSx4GV0MPhrhBKQfa9JEuL5+4+zsSScPdiS94mJMwH4LEwm9kFtLUmPGTYoBtMMMHl8XbglE6S6Kmd8k8PYJrz0bYUbJzlV9jv7Ke2oNDggSLLnLabXMTXuDZZjqZrwsavxh6XBUJylRci2Bgl9YIJjsfMzQDC2Lv4dwzIebGpo5PmtVMEtTlx8XmOAEpjLUff7fTAwBzrmgbgpYrFBlEkTlMJDMyu6vZWL5OZf3fdmLNYhkg/GOc90yWg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 222.71.101.198) smtp.rcpttodomain=cixtech.com smtp.mailfrom=cixtech.com;
- dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
- not signed); arc=none (0)
-Received: from PSBPR02CA0005.apcprd02.prod.outlook.com (2603:1096:301::15) by
- TYNPR06MB8452.apcprd06.prod.outlook.com (2603:1096:405:3b4::6) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.10; Tue, 1 Dec 2026 01:41:01 +0000
-Received: from OSA0EPF000000C6.apcprd02.prod.outlook.com
- (2603:1096:301:0:cafe::66) by PSBPR02CA0005.outlook.office365.com
- (2603:1096:301::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 01:41:01 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
- header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
-Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
- 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
- client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
-Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- OSA0EPF000000C6.mail.protection.outlook.com (10.167.240.52) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 01:41:00 +0000
-Received: from gary-System-Product-Name (unknown [172.16.66.27])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id C8C4740920E2;
-	Tue,  1 Dec 2026 09:40:59 +0800 (CST)
-From: Gary Yang <gary.yang@cixtech.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Fugang Duan <fugang.duan@cixtech.com>
-Cc: Gary Yang <gary.yang@cixtech.com>,
-	Luo Liu <Luo.Liu@cixtech.com>,
-	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 0/2] phy: cix: add Sky1 USB/DP combo PHY support
-Date: Tue,  1 Dec 2026 09:40:57 +0800
-Message-ID: <20261201014059.3811728-1-gary.yang@cixtech.com>
-X-Mailer: git-send-email 2.50.1
+ bh=FBn+RASg+w06QE1fDioTZEaPc5n14Rr6fTzeft8t/6E=;
+ b=nPp8QtXxJti2Yp/W0Tg578g3V/IqNH0a5OOwhrb1ErfnYbMc+u7iNsVhZZa6zK3Xe1EYtNOIYj2040/a9748WBZdWlxrszzS3yJuOslE3ExeiqjJxKXhneJGZBowFug4eQTyoGLFATBvPAIeEyBCY/NGBiT8o/Ja1l3V+IdreWUROfG9WfQzKaPzPjZ3MXlSz99z6VBvl1Sd4DB/HjAT6tWsDC034RC5Ha66aGKYR7RPLGb1kohXBZgq6i2QZeA7g6oS7GmgJqUiPyPb0Yknui8wVAwCqiueoBRlnQT+GoNskf2VpcFyPWi3q73yYyE/PSoSvS2vKD+ZZwmKO3P+Dw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Received: from ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:17::6) by ZQ4PR01MB1233.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:13::8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.17; Tue, 1 Dec
+ 2026 01:47:58 +0000
+Received: from ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn
+ ([fe80::e7d4:256c:b066:850d]) by
+ ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn ([fe80::e7d4:256c:b066:850d%6])
+ with mapi id 15.21.0639.015; Tue, 1 Dec 2026 01:47:58 +0000
+From: Changhuang Liang <changhuang.liang@starfivetech.com>
+To: =?iso-8859-1?Q?Uwe_Kleine-K=F6nig?= <ukleinek@kernel.org>
+CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, "linux-pwm@vger.kernel.org"
+	<linux-pwm@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, Hal Feng <hal.feng@starfivetech.com>
+Subject: Re: [PATCH v1 1/2] dt-bindings: pwm: opencores: Add
+ starfive,jhb100-pwm
+Thread-Topic: [PATCH v1 1/2] dt-bindings: pwm: opencores: Add
+ starfive,jhb100-pwm
+Thread-Index: AQHdX7pCpYlT5nIo80qENur7sW6aI7dGr5WAgAD88HA=
+Date: Tue, 1 Dec 2026 01:47:58 +0000
+Message-ID:
+ <ZQ4PR01MB1202C0C7D3225AED372B225AF24D2@ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn>
+References: <20261019110855.52420-1-changhuang.liang@starfivetech.com>
+ <20261019110855.52420-2-changhuang.liang@starfivetech.com>
+ <aw1RZa1FClc26M3j@monoceros>
+In-Reply-To: <aw1RZa1FClc26M3j@monoceros>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: ZQ4PR01MB1202:EE_|ZQ4PR01MB1233:EE_
+x-ms-office365-filtering-correlation-id: cdcdabc7-aefe-44ca-9b21-08df4f4d2051
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|38070700021|261021123027099003|10067099003|56012099006|261022105027099003|261022113327099003|261028144727099003|261021121427099003|261026140227099003|261026121527099003|261102123227099003|261009223027099003|22082099003|18002099003|4143699003;
+x-microsoft-antispam-message-info:
+ n/3vDAkh/ZSZRAd68YuEE6MdGSa3F3gxKwfNbyRSyTgd6pSpr8Fxb8TBwy12vI2Vke8MJtajHrGqjQYcjz+Uzs6R9tUJHc5FQ/Ximu4zHxu8MqOi168ERKI+0KpDF3SMzVmcxJmRQN0IVBeC7ImTL35aHl804PSlfk2RRSR6EpNGax6aKKXXdj/xHCNC+2omWVbHP+XJBJAoQdxCZl4PvNHIOA05DorYRfaISHeM84RO2JU0fm8jPh7Pi3g7+Y5gJfBZai/2C7yDPOzc1I6dIqjfM9fgvlqcJ6ki6S/nFS7cCUZpm9QouNW5GkyJpakwUhwFq+TkeHEmgnownPJVAzjAYtLiar6nPsejPj8EpRrS5d5lVQFejBmg6lYeE3IlVzWW8pL+pExVCDfCVpQc0BalP/cogPMx77+b/GRX8CVaFve4WMJ1E2lVA9za6ZtxcBZhUsOmQFBdcM0dssjvXDliE+oV7+l7DUhoq4zg4y69DlMSGA0506yDnDlmhSeYNsX0grRvh1vO4GXxwYdb+xVmtonM5HVB9dutapWtQVlgOewDa8s5+Hr+93C688hs
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(38070700021)(261021123027099003)(10067099003)(56012099006)(261022105027099003)(261022113327099003)(261028144727099003)(261021121427099003)(261026140227099003)(261026121527099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?eVZgQCbh+BoQJlimcwq4ulXAOhYS55ZnCn59Us9B5f9m8F+lfl4anUY5gf?=
+ =?iso-8859-1?Q?5LPKDHpawg+w/lpeXcDqjFJJpmXyvvcsWNl4J3ADo7S2TQ7CwLTbGXEfj+?=
+ =?iso-8859-1?Q?+sle+AYxuzelOj1SY0lKcIXDScnQ3l0hrouh05tKqi2FlB2y1v6yE311lI?=
+ =?iso-8859-1?Q?HNBNG6WeS0rChD8b8K/X9M+NIJ2ca8dXcoWtyW7yrZJmp3fERnt5k7hE3t?=
+ =?iso-8859-1?Q?f7yDMOz9E3V/CxHLpTJD4Tb7mXW1OI9KoF1TJF7UVcE4yvfMjAHLQdpRZz?=
+ =?iso-8859-1?Q?mW+BWYBxdgPjQ12jAkl7SwgIP2LtKOiz1rFDJul6NESOABNNPAF9iDyk8Y?=
+ =?iso-8859-1?Q?NqqNmrkTM3Ia9dXW//4XEB9vATRLWdkoWzCy4ZeRC2UHQxTmaPV9UqyxqP?=
+ =?iso-8859-1?Q?1bfIWL/fWA5Nvi3sVBFUuI78n4x1PKPmiCdymrw/sWXza14vohamY076zp?=
+ =?iso-8859-1?Q?bEb47xZtiWCeuj1Eu0FMToN69OB9UiPoTG+FmgJhGvHD3lstNi9Lin76I5?=
+ =?iso-8859-1?Q?o54fIuffpLK+ZWsSwFVUmU1hLOMk+V+6Q91PQBLaAiG4AEy8GCBzFpmUde?=
+ =?iso-8859-1?Q?paPWX4VAAc+4zW1qCT7wNeP6Uyiy7w4BeeQl3pIm1q9ItZxC+xCzMVgAWv?=
+ =?iso-8859-1?Q?G3xLL5f2Ya8eBIy9Smk9MJZKk+XP5f82oLZkc4YlZgYdHYbZyGr78TiqZX?=
+ =?iso-8859-1?Q?rzwhB8LNKTqsutXa8Ue+qDU0qol67N9qBuwPzdZIMLaCmHG2NpIKn5ZmNC?=
+ =?iso-8859-1?Q?YlPq8YdgyoRUChaYK1dp1llqr4nBubxmYmswQsla/xY01vZ/uZqAXwuV7/?=
+ =?iso-8859-1?Q?6JeNLySr1INz87YIG9Jclsp0662WX89XblT6zLanAzJjnAHMSjqmd9InU+?=
+ =?iso-8859-1?Q?KAy2+dDmIX4IjNkbR9opP4PD1noXzhcL+Vva/v9/zUCScwEGgEOhHACP4v?=
+ =?iso-8859-1?Q?AMJYhFHaxbKtT2GEts+SR4lM+FvnPefWQtAaz5juUZsmRejvbwBIjyOtg+?=
+ =?iso-8859-1?Q?FGGSpmxEcBp3kmn+mWmDlc6jINeVPrtFV/m+VjoaJ2psRyXoKkMRlUelJK?=
+ =?iso-8859-1?Q?vdlt5leI3jjRaI56Zq3fueldaa1OLR7nj5x0ChaGE0urO/MTjrW6zseuKm?=
+ =?iso-8859-1?Q?tfnj7+EZFuVEb1XpMzofuXm0wBtr6aWB5yBHntcXpUHTrtnipvWCyPZdnj?=
+ =?iso-8859-1?Q?wIDTqXzuu8TdGAFG8AUKcCTmavBvnoEC0sKPFJ1No4SEcBqUQyfyawTJ2p?=
+ =?iso-8859-1?Q?6zCD/nunmA9HGnFtVVcheF7qwXEJS8OFwvcS4ph5R5fBT6Wliu0Vxa6mvL?=
+ =?iso-8859-1?Q?Dw4EUfg5p1CgbjZeQE9TTEnxvXbcwEGXC4IVLdVkm8F6LFgClo9VSXJk+d?=
+ =?iso-8859-1?Q?WG4OQzQa5vvRJCfWTctlqY593MK5VSQOFTU9ZhQLlrSL1mjVX8a8xJ5cxZ?=
+ =?iso-8859-1?Q?As6noAwSem3eqfwSBYf9fYStg429Ep9m2JXupEl6pWhb+gJfhIhJD5MjBR?=
+ =?iso-8859-1?Q?nKZkQ7eC/WTmGnwdzKUNb3PHkn+vkrGbV0vx5yTzSfVUCHByzIoI9hAKM5?=
+ =?iso-8859-1?Q?4xXL6n06cuy+xiiUS9Ha6a9yfaYdq68Tj4uQ/Wg1zKFSAg7BWpJLC5+c/2?=
+ =?iso-8859-1?Q?0kM5h/SKaqoJvj7FF3ryRlGw+wrurXNdOjr2OiG8NAioiQc08UAOy7niSk?=
+ =?iso-8859-1?Q?k1D0+IS9C/YR3ZB6uJhXrqWvkOcSz5EatN16P7Dx7sZYU6r5MJFsgMDFe9?=
+ =?iso-8859-1?Q?Aq69JvEIMCE5U7ajqBBm9HYe6zlhjMkp3ujvwKxhJ6hI8EbiQBUithxryo?=
+ =?iso-8859-1?Q?WAfZo3EzuCbyqT+npuJVmk+xuSj/KzU=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,175 +141,80 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSA0EPF000000C6:EE_|TYNPR06MB8452:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: ac625a09-56cd-4f50-4810-08df4f4c2784
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|23010399003|1800799024|6133799003|261009223027099003|18002099003|3023799007|56012099006|261021123027099003|261026121527099003|261021121427099003|261028144727099003|261022105027099003|10067099003|261102123227099003|261026140227099003|261022075727099003|261022113327099003;
-X-Microsoft-Antispam-Message-Info:
-	23UCJJO2XMtlB2eniJzecUl2CG85fAeL1fzDNqaaXdGLNG8e1pJ3et6dzBlAqW41kzmMMgW5DE36naycAtOEYtwu5PYaHlJnooBGSbA9bTlHWBm0zp5K7jSdyi5Jgq4JBlN1Sp8q4srvp5qvbY7MJbicL++NeDDnZwVwrGO9R5h6BygEjkjJXf1MOIu2HJ5JdiYdp2CT1g/7mHX5FUbNzvJpcotpGCTy5o9LtKJYmZdUHCE9cbacCnifg+5QUFGBao0+HSccyb/m6cKpvITdSbwa0zy4nKBY2f53rwI+BXxgxNrv9PbHs6imMNdo/V1FoTbK61HkK5rgnwEX7B1RQyfHDKrsQsgfRa5EA54t0lMiQau3Doj+lkqE47xshUGJsT25C0jK+vE0/KIU5S9XAqtvyUTFdvWl78mRhuNbGolrAbus3727aY0iEp9POQO/hY0UzijhXPDkTxSIi7+ABwscZ1iKWqVwu9dANpxK1uLn6SP58gbP7g8p1ThNs/gx5CNN3sXFLnSx0ettzuQHJjFBWPJVycHITnwc+lXJqwzyhKWigs5klXsFbFvaXPN3uyqWQrZWI75RYfleGrgQwZuXnGZx35Ur/Ks/eMeGnCBydNXu2VxDdHqbfHfW6DRzhn8cQ3deYTSPioUogILHhW2rEyGPCf9UWEhizSd9XVE=
-X-Forefront-Antispam-Report:
-	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(6133799003)(261009223027099003)(18002099003)(3023799007)(56012099006)(261021123027099003)(261026121527099003)(261021121427099003)(261028144727099003)(261022105027099003)(10067099003)(261102123227099003)(261026140227099003)(261022075727099003)(261022113327099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	mzltTuaCRlP7fhUnuLHQMSW80fsH3Jhnh2mQHWEKvZ5ehjov48INmVZFg5ymxXgr3UCUwNy069Ap66xA5zhVoP+GSFEF3fIs0yVoSyyhivNOztaQ+jVfVH0Tsy0rWqObvvGAPCnB+1QtRJtQpUy7M5qi1WH9j+TFYPVHDmvlIkF2CeyR9eqZCpt/pTBhU+t8cvfVBHkx205ctf7AfxU1WDiV60nIR5S7/vGaha8HaOkrmOswqp/wf21SrkYn1jtm2fyfLUBsKLy61AT2dj2wQTybpFfAoXgZxaro/nPpj2UejsiJDcGikobHZSQ9cxQaSMZBPBND+ke+USxDIbt+d6eonnLElNKB/QzRrdqQK8ltUNsz0Q4FnzmK/kITLVpRfpqk34DDYy/VX9fHojS4tVIVIw1sAGJhdRWmoLJG+8MYpT4revVXg64u8iGeo585
-X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 01:41:00.5822
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-Network-Message-Id: cdcdabc7-aefe-44ca-9b21-08df4f4d2051
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 01:47:58.2995
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ac625a09-56cd-4f50-4810-08df4f4c2784
-X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	OSA0EPF000000C6.apcprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYNPR06MB8452
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: xERozP5uDBAUBxeo5823DYehLQSbs2zuHXaw3ChIJPWx1wxPIOshuGUNLYU/q1XzKlJ2rkUBzM4cVUw/dqeoQy/n+W/CLfWWgxOtkjhgnnvFr9QhXw+JNP7rQ7xZEYaj
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ4PR01MB1233
 
-This series adds support for the USB/DP combo PHY of the CIX Sky1 SoC.
-Each PHY instance drives one SuperSpeedPlus USB lane and up to four
-DisplayPort lanes of a USB Type-C port. The USB and the DP controller get
-their own PHY through the PHY_TYPE_USB3 and PHY_TYPE_DP cells. Plug
-orientation and the USB/DP mode decision are taken by the Type-C connector
-driver; the PHY consumes them through the Type-C switch and mux API.
+Hi, Uwe
 
-The USB and the DisplayPort controllers and the Type-C connector are not
-yet described in the CIX device trees. The graph links and the consumers
-will be added together with them.
+Thanks for the review.
 
-Patch 1 adds the binding and patch 2 the driver. The MAINTAINERS update
-is part of patch 2, so that patch 2 can be applied without patch 1. The
-SoC and board nodes are sent separately as a follow-up, since they go
-through the SoC tree.
+> On Mon, Oct 19, 2026 at 04:08:54AM -0700, Changhuang Liang wrote:
+> > Add a new compatible string "starfive,jhb100-pwm" for the PWM
+> > controller found on the StarFive JHB100 SoC.
+> >
+> > The StarFive JHB100 PWM is based on the OpenCores PWM v1 controller
+> > but with a modification: the polarity has been changed from inverted
+> > to normal. The generic opencores,pwm-v1 hardware only supports
+> > inverted polarity, so the JHB100 variant cannot reuse the
+> > "opencores,pwm-v1" fallback and must be described with a standalone
+> > compatible string.
+> >
+> > Signed-off-by: Changhuang Liang <changhuang.liang@starfivetech.com>
+> > ---
+> >  .../devicetree/bindings/pwm/opencores,pwm.yaml       | 12
+> +++++++-----
+> >  1 file changed, 7 insertions(+), 5 deletions(-)
+> >
+> > diff --git a/Documentation/devicetree/bindings/pwm/opencores,pwm.yaml
+> > b/Documentation/devicetree/bindings/pwm/opencores,pwm.yaml
+> > index b15468f97b59..a7798310d350 100644
+>=20
+> I tried to `git am` this patch series, but it fails to apply and git
+> wails:
+>=20
+> 	error: sha1 information is lacking or useless
+> (Documentation/devicetree/bindings/pwm/opencores,pwm.yaml).
+>=20
+> Indeed I don't have b15468f97b59 in my linux.git.
+>=20
+> Please use a known tree as base for your changes and ideally use the --ba=
+se
+> option for format-patch to document that.
+>=20
+> > --- a/Documentation/devicetree/bindings/pwm/opencores,pwm.yaml
+> > +++ b/Documentation/devicetree/bindings/pwm/opencores,pwm.yaml
+> > @@ -19,11 +19,13 @@ allOf:
+> >
+> >  properties:
+> >    compatible:
+> > -    items:
+> > -      - enum:
+> > -          - starfive,jh7100-pwm
+> > -          - starfive,jh7110-pwm
+> > -      - const: opencores,pwm-v1
+> > +    oneOf:
+> > +      - items:
+> > +          - enum:
+> > +              - starfive,jh7100-pwm
+> > +              - starfive,jh7110-pwm
+> > +          - const: opencores,pwm-v1
+> > +      - const: starfive,jhb100-pwm
+>=20
+> The starfive,jhb100-pwm variant isn't v2 as it is a modification that Sta=
+rfive
+> implemented for that SoC only and opencores isn't involved, right?
 
-Patch 2 builds on Luo Liu's "Add Sky1 DisplayPort PHY support" series:
+Yes, you're right.
 
-https://lore.kernel.org/linux-phy/20261102030425.1957585-1-Luo.Liu@cixtech.com
+Best Regards,
+Changhuang
 
-That series creates drivers/phy/cix/ together with the PHY_CIX_DP Kconfig
-symbol and the CIX SKY1 DISPLAYPORT PHY DRIVER MAINTAINERS entry. This
-series adds the PHY_CIX_USBDP symbol and the new binding, and renames the
-entry to CIX SKY1 PHY DRIVERS. It should be applied on top of Luo's series
-to avoid conflicts in drivers/phy/cix/{Kconfig,Makefile} and MAINTAINERS.
-
-Changes in v5:
-- Attempt the USB restore on every mux event whose requested mode
-  contains USB, instead of only on the plain USB state, so that a
-  configuration change or a disconnect after a 4-lane DP session no
-  longer leaves the initialized USB3 controller attached to a powered
-  down PHY.
-- Do not run the power-on sequence when the DP PHY releases the lanes:
-  the PHY is still powered at that point, so restoring the USB mode
-  there would enable the APB clock a second time and leak a
-  prepare/enable reference. Account the USB mode again instead and only
-  apply a deferred reprogramming.
-- Drop the USB mode bit and power the PHY down when the mux switches to a
-  DP-only configuration while USB3 is the only user, instead of keeping
-  the PHY powered with a USB bit that the DP-only register table has
-  already disconnected. The DP PHY powers the block up again when it is
-  powered on.
-- Apply a deferred mode or plug orientation reprogramming when the DP
-  link parameters are configured, before the link training starts,
-  instead of leaving it pending while the DP PHY is powered. A mode
-  change that arrives after the DP PHY has been powered on with the
-  previous table cannot be applied from the mux notification, and the
-  link would otherwise be trained against the previous lane mapping.
-
-Changes in v4:
-- Map the safe and USB states signalled by the DP altmode driver to the
-  USB+DP mode instead of the USB-only mode, so that a DP PHY power-on
-  request that races with the altmode notification no longer leaves the
-  PHY unpowered and silently drops the link training writes. Handle the
-  deprecated pin assignments A and B the same way as C and D instead of
-  mapping them to USB only.
-- Apply a deferred mode table or plug orientation reprogramming as soon as
-  the DP PHY stops using the lanes, instead of waiting for a USB3 power-on
-  that is not guaranteed while the PHY stays initialized.
-- Drop the USB mode bit when a 4-lane DP configuration takes over all the
-  lanes, so that releasing the DP PHY powers the combo PHY down instead
-  of leaving it and its apb clock enabled. Remember whether the USB3
-  controller still holds the PHY initialized and power the PHY back up
-  to USB once the last DP user releases the lanes, including when the DP
-  altmode driver switches the sink back to USB before the DP PHY is
-  powered off, so that the controller does not end up driving an
-  unpowered PHY.
-
-Patch 1 is unchanged from v4.
-
-Changes in v3:
-- Drop the inline keyword from the register access helpers, drop the
-  udphy_write() wrapper and use writel() directly.
-- Return the actual clk_prepare_enable() error instead of initialising
-  the return value to -EBUSY, and reflow the retry comment to use the
-  full 80 columns.
-- Initialise the PHY mutex with devm_mutex_init().
-
-Changes in v2:
-- Replace the hand-written regmap backend over the PHY registers with
-  direct writel()/readl() access.
-- Take the DP link rate in Mb/s, as defined by struct
-  phy_configure_opts_dp, and select the register table from the link
-  configuration entry instead of repeating it per case.
-- Protect the PHY state with guard(mutex) and drop the goto-based unlock
-  paths.
-- Use dev_err_probe() consistently in probe().
-- Fix local variable ordering in probe() and sky1_udphy_init(), and
-  drop the unused register read.
-- Lowercase hex constants, fix overlong lines, add the missing copyright
-  header and a missing newline before return.
-- Move the driver out of ARM/CIX SOC SUPPORT into the CIX SKY1 PHY DRIVERS
-  entry, and drop the commit message claim about the bootloader handing
-  over an initialized port.
-- Validate the DP link rate before the PLL is touched, so that an
-  unsupported rate no longer leaves PLL1 disabled.
-- Honour set_rate, set_lanes and set_voltages independently, and keep the
-  negotiated lane count in the driver, so that a caller that only updates
-  the voltage swing and pre-emphasis levels, as dw-dp does, works with an
-  uninitialised lanes field. Validate all of the options before any of
-  them is applied.
-- Program the TX voltage swing and pre-emphasis levels per lane instead
-  of applying the settings of lane 0 to all lanes.
-- Add .init to the USB3 PHY ops and only touch the PHY registers while
-  the PHY is powered.
-- Track the active and the requested mode separately and reprogram the
-  PHY on the next power-on only when the alt mode or the plug orientation
-  has changed, instead of enabling the APB clock a second time.
-- Reset the PHY when it is reprogrammed, and only reprogram it when the
-  register table actually changes, so that an active USB link is left
-  alone when the mode changes between USB and USB+DisplayPort.
-- Handle the deprecated DisplayPort pin assignment F as a USB+DP state,
-  like the other Type-C mux drivers do.
-- Report the DisplayPort lane count only after the PHY has been powered
-  on.
-- Ignore Type-C mux states of alt modes other than DisplayPort, which
-  used to be mistaken for a DisplayPort state because the state numbers
-  overlap.
-- Describe the two PHYs with #phy-cells = <1> instead of child nodes,
-  reference the common USB switch binding, describe the Type-C graph
-  connection, and drop the cix,default-conf property.
-- Keep the binding example limited to the PHY node and its graph ports,
-  and drop the stubbed USB and DisplayPort consumers.
-
-Patch 1 is unchanged from v2.
-
-Gary Yang (2):
-  dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
-  phy: cix: add Sky1 USB/DP combo PHY driver
-
- .../bindings/phy/cix,sky1-usbdp-phy.yaml      |  150 ++
- MAINTAINERS                                   |    4 +-
- drivers/phy/cix/Kconfig                       |   16 +
- drivers/phy/cix/Makefile                      |    1 +
- drivers/phy/cix/phy-cix-usbdp.c               | 1570 +++++++++++++++++
- drivers/phy/cix/phy-cix-usbdp.h               |  257 +++
- 6 files changed, 1997 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
- create mode 100644 drivers/phy/cix/phy-cix-usbdp.c
- create mode 100644 drivers/phy/cix/phy-cix-usbdp.h
-
---
-2.50.1
