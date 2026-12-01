@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796156042;
-	b=3FV7pHou9M98CgC6Ne9oD3N1ErBqvHJ8aGxv6wXPFZryyLE4itK3ySRGdK3IZqzCbdYH
-	 ZeDINTzN7p8IAeuUNxM1gVSp+NAU+GxUGgU4ZBRtnZ+Jy80o83HnrgHtNC5XgDCRMMbXb
-	 NqvQaMpXwAbSPDFg4C9wI4okl3aG93PW07koCVNT2OMIw4nC+H9Y35Qn8dk9cJTIjI3DV
-	 MxY9cYUdanq1b/HYp/gNsGkq4odj/EvckXzkxNVRnWxGIUTucacAu03NVbnxMkbQyb/0Q
-	 tSsOO7t3uaB+QF4QhWUmR9i02xlVc5h1xqupoDKdApZ8DuV9x19mk1Nmf37/gopC/3w==
+	t=1796156043;
+	b=Rebo11M4cmOqomoZIxBsnANVxhgVOWJEavDOw0EGq5wgmRG3DsQ8TcZDNxvrW7VYwrao
+	 ZlwFfRjiRUEtbEjiV2F86hFOdiYJ4n5Oiha/Nue/oLMuEDDUJckj/tgnoD/lGczsJcK7l
+	 TZRyYN6ih47owBrHFRY0+iyEnYI0VhWQDS7vqJCQaJ2YUJRVMA/70W9nqdv6KGnc8w21Q
+	 DqsTQwMCN9nRbUUBJf/OWypLqfvFz9v+nuYAOClurRF9QzF9FdSN0EQCXZPjWdzwOjSTo
+	 k91nMvqX8VQvLyrBZOkQguhdvpw8ow0jHnAiuEuKWRqfkenlgwRkzSrmfJOmg5oY9JA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796156042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156043;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xEEqbBfmIqW4ldaCIgBAPDmx3HR1ExBibckMHa6ank0=;
-	b=SqLfVa5d89emQit7Iej5cG+HA4Oo3mhq5b5z/QUytuhfSYnPPkGLWcLiH1nQCB+7PbgA
-	 6xMkmTYawKVJLYyBAHSHClRlID4nw9lZiwI2nBFTQzzgellsQHSH1hYhPcTjAltZIZ0tc
-	 mqlIBZczjQ4J2/NphO4IrFreNdHORM+E37gdIEMDZPVlGLp9npo8hjX6/fhGSdBrXJAe5
-	 r/1OGlJvd82adU0hdHCqQp95GzOEz7W7k4M/R/qie0WGWiLtDTreUFZOHZoG+pevTNxp2
-	 88vN7DvH4fZ8DbMfXBxsgvEi5AYappTe5EjINZg5kQJbQC32MeguKYXD3vpp/MpiZkg==
+	bh=jqGv3VpsvAgx7h8qj5kr7yAYiZ2ilt8O+8FiJhLeGF4=;
+	b=j3A2QNHd6aRaOZQ2InOya43Yb4/B7S5kRuNaBLrHaYysD0cSbNVqdDVJPhPU8HSE23NK
+	 gpN1oYKwy2wDT97N2ZwQuv1U76vpf7yGlc/j768NAr0LChn0BayGPxddsMJUIfX2x675V
+	 gNrzryoFX1xCybP179cfgKRRGAQjgrBTF5ofOmlxJ35z5oI27GSkfmie4qstnwctA2aeN
+	 TH5Jv8amorCxTLE1yEYgY9SUo/rADAlpIIjHZFiSZao68jiaCd0QIJloKbX42aCzLJ97u
+	 98Dq9IdNJt67GdS6QVVJLsO2dgltUrnR7jGq/oZHxo2qIW772lcxVTcy9xjci6kmdmQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfBD1KYs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BjeS/Yaz";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E7B60A2600;
-	Tue,  1 Dec 2026 20:14:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C177060A261D;
+	Tue,  1 Dec 2026 20:14:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfBD1KYs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjeS/Yaz
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796156042;
-	b=k82zlZEc/2X215YCETM0ROdvlAclmjA/wSSAfsM2tip0Yetbe/dWZNZhMG20QOZOqHYm
-	 /IApQRQtZEzApHea1eCrTLks3vHVRXd8h4yncHd69soEpAO8AnnXw0S5itff4RYe8053t
-	 b1o+HQ/V5mFqHoS7Nch2O+atpwyXXQJhaxc4XT0L2Q7GsgZZizaj2P6fkuJqmyqRyvr4+
-	 1qIIrdrP0aLXrNQsFRRmdJATR+WV1jorpKPTfsg9dDmDm1gOKktidn0PwKHTInDVMbu8U
-	 uzlz9f/ROl6q5wgwiweEpXk9E/hmX90GPRfYZHImd3wBkpZLSLeQNOsLlazyqXUTuXQ==
+	t=1796156043;
+	b=Brz4rauxLzGwWwX+XG0zMw5UyCWP6rt7BHFRRc1zT+kIPaEvH1+TLCPEn/mdV+TclAlB
+	 alMaAr33rdddY/m6BULn1kaBuDB1UbUI4G0WiAOinnwBA/z3ur9fPkn3IrxkN63hcZUas
+	 bAk6t7SS4QPwnJaa+wW3DclCwcRBq5Kum2W8d375qGb0YKyTUS3cJe7fiY902nVNTVDpK
+	 XNceK9FVIVLVyGQkUi+ZBamV7O2qYj8FdyW9MsYTv8w6S1UBB6eYJKc26S/1uG/ec2gVQ
+	 vO2Jv2zj2wAPps1uHpOygykSnkAmn4nxqHnDiQoRm3gNOwFxpjJJ+PHGxdVOPD8YINw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796156042;
+	c=relaxed/relaxed; t=1796156043;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xEEqbBfmIqW4ldaCIgBAPDmx3HR1ExBibckMHa6ank0=;
-	b=0y0EVKqexvP0xUaaSlVSma+rAirs5YCeFhcZODbLAjwk6bgblxClN4M27avW3vff0jQt
-	 cLc0iYiu4SshRAzUzNBevmXkOhPbgYwP9t+qEieq3ims/ftBrijNdrApwPJHA29llxu/P
-	 4ovC1DSiId7h4A7jD+flIpNWF+hREWvjiybUKI37cxZ/a4GRvCgmfj+fB8qrbfzXQJKPl
-	 y/FTt0+R8RscqcIkMFYoj6lli3bJWkAWf8FrfqESr2bj3d7XQSS9sTDKUv90IWt8uwkLZ
-	 GpU/IEj3c9cu2h+H2R4FFI0oIvQBVwSnKo0w93yndYd0xjlVLJGz6i5JIkgLRogUDeA==
+	bh=jqGv3VpsvAgx7h8qj5kr7yAYiZ2ilt8O+8FiJhLeGF4=;
+	b=WGewnwrD5RARIe6Bwl2mE9hqeC8dx0jgNuptNjGH4V8V7Hk2idl8cDOGodJMCK6B+ZW8
+	 QHpnoCuQDk0JyC0xueVxIe0eC0TDI2JyJrXeknb6ykRMjFX57+yzDVD/p0cdMeddBDCAo
+	 NIpmF8E18pEmVkQ2XaMLno1HRUFQcJtwn38j66osMn7aPck+RM3u4zpgXVHDcNkF7Vpgy
+	 5CU/sc1Uak+SAbIipntpn2IOxNcCMx9fAHAPKn3KWtM7j+EHOhah9hWOpHKWHTZ3Vryth
+	 BK0OJl7ikXPMV6ShnR3eEBXsnpP3ORP1K1MDDN+VH4WuBXAr2vdAiHgeSJSzuSvYajg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C4C141F00A20;
+	by smtp.kernel.org (Postfix) with ESMTPS id C96581F00897;
 	Tue,  1 Dec 2026 20:13:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796156042;
-	bh=xEEqbBfmIqW4ldaCIgBAPDmx3HR1ExBibckMHa6ank0=;
+	s=k20260515; t=1796156043;
+	bh=jqGv3VpsvAgx7h8qj5kr7yAYiZ2ilt8O+8FiJhLeGF4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BfBD1KYsvTjvQuF0PhgItKJmsmK8bZTsiOcSVN7hpqXnAbUX9EOKFBgQRCrfUlYWo
-	 CXC4YXvkc2ZMEOiWMgSUSbU5fXJ7nE5Y//AXzzV3ZzXDusPd6KRkrILgX0rv4mRcBP
-	 tIcDkbaRi2Nb4V8dJuyfrSexoFYBdb0aNHjbU71bnVFvE4YtrewnACifWQSFRtBhF9
-	 DSU7mPZXgTQB4dVQpVjs9QRoSu+4g6bwudCXCNUFFexB0djBaVIIk1GnNjfCpgMvDB
-	 ODSxLzAlcLCvO5bGwC+HQpsy7gU7ydpjjXDA7jgvAScb+T9QzCZwBW7739COiX2gNZ
-	 ZGUNLAAARfLuQ==
+	b=BjeS/YazQmVmgOLduWWQ3y8p0C4MLuF0ZGnP/s8Xb3HCu+TyE/vp2bXRigsHYsJYq
+	 RRntMlr+FUTEIMfPjI5sk/7RiXn2GD20K2I8YmPmab0eGmBqv/1vLNyRFUqPDeRIf/
+	 sUeANr1NaUxgmSi/AI4MeQ1ACpMYGRuUUhABifsvLKY50GhooflJz4CWaA9IdUoGYL
+	 bg+GzkNuIsAfpdwopyecRHA0869M+qz675HlqWyfG8rz17njlS6nOBTC07hc+H4tfj
+	 Zpb5sYnFUTEnIIjKFOsgwBQfS0JxTORXVILjDnyWbYuHh9gX8QTqnIUnX33Nhtyltd
+	 LHR1EMhTgJvQw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DA10F4F093;
-	Tue,  1 Dec 2026 20:13:42 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 09BE24F097;
+	Tue,  1 Dec 2026 20:13:43 +0000 (UTC)
 From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Tue, 01 Dec 2026 21:12:59 +0100
-Subject: [PATCH v6 11/13] arm64: dts: amlogic: meson-gx: Add #phy-cells to
- the HHI system controller
+Date: Tue, 01 Dec 2026 21:13:00 +0100
+Subject: [PATCH v6 12/13] arm64: dts: amlogic: Add HDMI TX PHY node for
+ GXBB
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-meson-drm-create-hdmitx-phy-v6-11-5ccdf57a6cf5@aliel.fr>
+Message-Id: <20261201-meson-drm-create-hdmitx-phy-v6-12-5ccdf57a6cf5@aliel.fr>
 References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
 In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -102,13 +102,13 @@ Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, 
  Ronald Claveau <linux-kernel-dev@aliel.fr>, linux-pm@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=824;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1065;
  i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=HHt1NF/LzM/HmVs16hm6fH6GMtuGEAmT5vswBxykTQ8=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQza/Vjaj275NJ2uFuRYdFudIaXuYLJef79+zNbzF9EpL+
- kN+j10dpSwMYlwMsmKKLP1zLU+8u3z0zNc96ikwc1iZQIYwcHEKwES2P2T4ZxJx7uMCO+lWfuWH
- eRrXw07sO7I2bGVm34VrLW+yXjyYFsnwT+nIk0OvflfuOHteduvrCUVun+ccLvh6aXvs1QPNL4+
- 5v2EDAA==
+ bh=2BSULrr7c4it/gL8LbbgZd3giDhkXV1aBF1tNRiLY8s=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQza/Vq7ChVw28Uq/Lbxfz/Lcqd2zvzhYzV+B+81qu7+O4
+ g+03Q06SlkYxLgYZMUUWfrnWp54d/noma971FNg5rAygQxh4OIUgImsZmRk2Lpris/voBmlQrFH
+ spTELhfeVTr0hPv91yPeD/zM47JPdjEy3CtiufhbI/0ZW37STke9pevYLhyruaQ4a4KibVfsZ7t
+ tbAA=
 X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
  fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
 X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
@@ -119,26 +119,36 @@ Content-Transfer-Encoding: 7bit
 
 From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-The meson-gx-hhi-sysctrl driver registers the controller as a PHY
-provider, so add the "#phy-cells" property to the sysctrl node.
+Describe the HDMI TX PHY as a child of the HHI system controller, with
+the amlogic,meson-gxbb-hdmi-tx-phy compatible and reference
+it from the HDMI TX node through "phys".
 
 Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 ---
- arch/arm64/boot/dts/amlogic/meson-gx.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
-index c1d8e81d95cb..bdea3b914da1 100644
---- a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
-@@ -589,6 +589,7 @@ hiubus: bus@c883c000 {
- 			sysctrl: system-controller@0 {
- 				compatible = "amlogic,meson-gx-hhi-sysctrl", "simple-mfd", "syscon";
- 				reg = <0 0 0 0x400>;
-+				#phy-cells = <0>;
+diff --git a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi b/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
+index 5c2fe9dc4f80..1e724958f4c5 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
+@@ -316,6 +316,7 @@ &hdmi_tx {
+ 		 <&clkc CLKID_GCLK_VENCI_INT0>;
+ 	clock-names = "isfr", "iahb", "venci";
+ 	power-domains = <&pwrc PWRC_GXBB_VPU_ID>;
++	phys = <&sysctrl>;
  
- 				pwrc: power-controller {
- 					compatible = "amlogic,meson-gxbb-pwrc";
+ 	assigned-clocks = <&clkc CLKID_HDMI_SEL>,
+ 			  <&clkc CLKID_HDMI>;
+@@ -324,6 +325,8 @@ &hdmi_tx {
+ };
+ 
+ &sysctrl {
++	compatible = "amlogic,meson-gxbb-hhi-sysctrl", "simple-mfd", "syscon";
++
+ 	clkc: clock-controller {
+ 		compatible = "amlogic,gxbb-clkc";
+ 		#clock-cells = <1>;
 
 -- 
 2.56.1
