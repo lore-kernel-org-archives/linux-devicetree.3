@@ -1,106 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122248;
-	b=Am1r9ph0HtdNvaqWffSgV62aRcQtSQ0ppZsU2yZBy2CnjqWHgtarmEwmgw9/mGUaWNaJ
-	 eer9J8KW8p+z1xUZv9GYZ5XmdZ6TT0/E1Nt8+jsw7Fnx2Drgb4fX6H0XYWi8uS58Si74p
-	 Mg1g0qckzK67s7Z7C+SMUJKxVR81NgxFb+0pzBeqrDADu2333Wz2DO0jr/7TNtGfx4gjv
-	 Gba6pT/y4umJ4lbFJM+JZ8tYIv5/xqaBENIVn2+XRmLhutNtVyn6xHcApXOzFz98calAM
-	 /eOG223BaJdxXG8nsSFbULz0ICItL00YoQw1yXktzfdFR8gY0KbP7djQlIdtwy4fJuA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122248;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796122299;
+	b=LR/UCxJ6Ed+kLJc9m03bAs1yitInTMQXD6RjiEktSCQIHQUbxSPa7i0Q77SlErlwXXXe
+	 48v5wK/lx6II77akOvKLGN9kf+W88zIecYXqAjNvZqxQyfhUAykR7F4Yp4o/CV358kHoV
+	 q6IRNCuTkCYHBs52x96a90ieY7J2+tweGvS0i1ZvwmSnMiCItweTN0QKnrvG3biAUv2Gv
+	 79mhlCMvNc6Iq7R2cCSps26fkO9GYcTVH6LgoA17e1JVuCW9BqIZ523DgTdM8caaO+43e
+	 f0aqeXTLHOVmyGa+YUAcCtCDQUjs9m+bDhmgpQUEI089grW17eruXa1wpfSW/ZWJUbA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122299;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=i26nNZwr87DRXuaXqOISNBOPmd1uRWqt32rMLpo1TPQ=;
-	b=HSGUh7Of4IqcmiXMD0VFGvymoS35TPgfmVD4Spltk0UY5EDInPoAx1o61qL8AcEfcsPC
-	 GDUNxMv+XRaB2RkMzxu18UZYtgjNkxDWzNc/YCeru8IBTEJfAfD/rj+UPkhsn6+2GAzAg
-	 3m9kH5xxv17oZmE0V2pbkWJNS5Z9oFS1DhCv98U7NagEBo3/8X5FnxhXF9SUx7fJ7SCwV
-	 pfHzCNVQCpJaVeVMV62WV9/0KvtrkoNVANsIyiS4ZXU6PEe80AK1gKvnkj5jVqBrev/20
-	 WEqWVO24XdKAb+xSA8p8uR6gazHv/O2sainbZnDitsCIazQBu8OyJbnThY6Htvp1e3Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=phwUG6jbfU8btKDX8U3dFZDhHbLs5u85ijRbNYVP1KI=;
+	b=mi/rnqsIX5xLdK0EaFfzGL6joxZv8RCuOj6uhI8adyabXdJmkp60LcWLqe4IEEfkwuRM
+	 vkYeaC6vPTQ32WXl5LpK1x2xaxWy0Ip3XQKUT+XmjUZvugnP4yAVCg/tWGHV8MLRZGx2t
+	 PCZx9I2erxF1yjND2quV2MawVhje5ud3gjhfmNYfSxm7FNmYfguISzaewT4QFnypXwIyX
+	 k2V0RTcgTKCJD9cqFOiIvV+J8/dzeujcQwhlRifqHNjDG5kmsUnUWt5ADhxoeLE1vQ4W+
+	 OUX+IZRkU8CNdVFh8n0Ak8d3LMMQvnjCJ3PAP9c2kRt1tmbm6JFXDUKRYmE1sZpeK2g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=djDS8dJ2;
-	arc=none smtp.remote-ip=209.85.221.173
-Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kRz2aYLH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A356606A320
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 10:50:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A356606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587F4606A320
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 10:51:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 587F4606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=djDS8dJ2
-Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5ea969fafeeso3998473e0c.0
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 02:50:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kRz2aYLH
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so119413615e9.3
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 02:51:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796122298; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rFT0OevmEldgUh6GPiv1c9zLw5Yqi/im5CrZOweYl9vx+bhHB1FffC4isnMT9VxuWe
+         8ukpvxi7uvPUgJhUNrbvilulKeFppOV7lBogOplOr7K8y+GYC+sjy7xkT4oz0G5CZ5Al
+         dXMgCM+yElxdHvWaMDK8rPgndIjl3OD0rQRpyDIwbqOoJ8sd0jY4K517Ft1eptA+1rSa
+         4QuPSobj3HdHNVwFXSiBd51hqnt8rql+FVhs6ZFLX5aTjWNE65eHVl3rUswwHkKfsGY7
+         QPR6BFb8VafYSncDwyrdMF0b8Y6FRqKlmSrtXco0phMEcVv34Cj1N3LIghSkRDn8MzLR
+         dunQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=phwUG6jbfU8btKDX8U3dFZDhHbLs5u85ijRbNYVP1KI=;
+        fh=uKDOAl/B/QKo2gBlAqbyiMP+GxcymEKbQ10lYt8Ara4=;
+        b=Uo5THOtDxm1yD7ZNdj7IQ+xWKx0PydmTNrlDL+ScEAs6/d4gW9r3SXrSOXcEkhY083
+         51t0b9jQYMs5JhvNOlUVGanZa9keqCm+texBnGvrOngARk4aKbGcA0bDn79figS1Baae
+         OXcTevy93HXkZo3rqz2UF7iCoJAAtMV7154RWRm43uVcD5kuHVm5NzUx841pTlPZIGV9
+         W6Ll9RMAPGnHYiC6IyuQI5z9q71rNdDIGpw20phJIzAdzibkd6QSyqQfaGif7tZXHns4
+         dG0+1Wo6eywQA8BARoza7bttIfDf1vNqqAh1yT2GpLdvZOEkv/WqujvvzJMb3CIy7lce
+         cZ8w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796122247; x=1796727047; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=i26nNZwr87DRXuaXqOISNBOPmd1uRWqt32rMLpo1TPQ=;
-        b=djDS8dJ2NH7x2hYFQ1l5NNcD6E3TM4NASM3cEu//kJOhvZsJ9lsKNQppyccTw9sns7
-         wjW9u1c/lK7ZsfstnJznNQh5/CrAhslSG0ahirD+80AYAkQcGlodLj4vBxbek7OP5Uzl
-         7ucS/dV2Sm7MEUNxgW7A1BFdzlMunLQGs3SAhm4JVHM53CQKI0zsLy8P0b2YUctZxcx6
-         2fxi9H+2bDWg/bjYDuf1NsS59ivBrZo7Hws+8/34PI96yKBk2ep25Jy94NhgD8UNrkMo
-         23gha+jfDB6dgCQoQLkF/hH6GJZcu9FCbQDyYd08EG5dJ0/F/L+W/UfQRtEipeysAd9o
-         DAoA==
+        d=gmail.com; s=20260707; t=1796122298; x=1796727098; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=phwUG6jbfU8btKDX8U3dFZDhHbLs5u85ijRbNYVP1KI=;
+        b=kRz2aYLHDDLFjbCNm8l8q0xyxGP5BwVBkSYZLss3WdPtqjg4RxkQnUpJ8nO3l0ePaX
+         D9pqu/pYxZiW/dhXDzBl3fsLW7zOvEP8tFbALFlv71QcdyfoF5x4hwdaJyhc1BRQ00Sz
+         X/nIjyJ0lEWhkcQaVNP+RSwZWXRc2jNixOM5ajvV9gIEbLClla3vq6O5Sd4zvaqqvBil
+         3uxZ5PffIO60YDfWdwQpt0BVpRQrjUlzs1BZF/r4HB4/QTkuQvqSyI5QzpgQ5kcK2ryS
+         h33Q5qovxrl6vh8hPLcFaFsgtkh3hvE9fQmAnRck8UIKJz9c9zT7G2gTHdNo4k2c2B65
+         MJtw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122247; x=1796727047;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=i26nNZwr87DRXuaXqOISNBOPmd1uRWqt32rMLpo1TPQ=;
-        b=I/IyAph3tm3+yFgLP7mPrmIGVxf2RqvSotrKysdR04vc1zKH8+LpT9ilYMO8lOLx5U
-         JFOctbuZd8cTfe4M3B/UaIjC3UA1kE1PsFj4dHbeW5WwgiODPTPoUauemNe1UTimCZKT
-         7MUeQusmg9qGatkzVztsYUT3GP6Hg7iL0b73zyMVuGyV2LXJByWVktOxEph9pA+Krwgf
-         3swiixXLIAyrY60tY9BF2vSx5kDHDUD1RFBLdx9sgiWs1r/HDMMw8XW45wzePOfO94F2
-         zNcngXSRdYardXX4WC6FkvrWhWeEE6OXZMBAXMyjpTecolCbmG5ZsC++hwDK10fgsL3l
-         zhzg==
-X-Forwarded-Encrypted: i=1; AL+hErECauEzEeBKMOYsbvdX7qIIy6DSdbeJxD912qUJAJBW56aPi0WbIv3kFJESse7EqD230u3fZcCrVUwE@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/NlkrdxSUeWdHOlqB7juja3n9AIkQIMEW363N6MTu7mPKCRN+
-	QBJiRHM/F+8MvwjyaBqJx/aUJ4Ce2fvKi71uQluQr7TZS1h/0XS26bYh
-X-Gm-Gg: AZFdTZfHvT83R4+XffU8m/q17Gq2+MewyaipbBtWr5N7cH1Aa5pa7cbzIO9T7FOL0IS
-	i52IZf9wMOr9BJLPunToU5/gqWxGCNcciL7/dFt1eciKNXeQw3QwLvf2Z61feIFSYbVZ4X+Cipb
-	JF4dGFgh7HAOpICrEWpX5jhVd0EbNgCaxPdrF8ext7gRH1LiLtnAen/rEf6HAl4U9FYTzf8o6El
-	5fqgVrS5/JHph6fZp0fCvzlfv35/2qmcHcPg1xWCXoBMds0MDjpUwm49H8uZDQv7xDF3AtpHw1s
-	+GOXS2qAvvVvqlW4EZnVSbBCliIi2wtY2RlzV+6qzdPHDOuqf87eXYM0qnpBC0ik8bkUoqDbHC+
-	MUI134HU0wosoPCDS58+X72zc5/QqtFXcER0AILrocvoQPnOwLnF7b++2BpyIghvUWvarWeEkgu
-	vhoG2Y+wjRZiXO9luh8790VoEIZ2BlNJbu3EzHxwBg7n5uYUlfJd+tbJvSv/w1QJ+Iv7SoGQ2z0
-	z37uksGLokpw6jO81BfBXj2Toq+c8c8QuDhRse/KZeGpXvaoy33d/xVq62qXsE1V94M7rBge9RC
-	iu+PKqjPF/doo6dLY2b2WyQeQSQZCuiIxaQO5eLw72fgEOBBxXlA/6zJANiuHoGfgJTbYkUyIZM
-	yPkL2nkEccKjRS/oLsWYcvqTVVJ67yj2W3vKBxo3N2VN9/2jw
-X-Received: by 2002:a05:6122:338d:b0:5ea:bfba:f540 with SMTP id 71dfb90a1353d-5ee8adf0e25mr25035593e0c.1.1796122247255;
-        Tue, 01 Dec 2026 02:50:47 -0800 (PST)
-Received: from localhost.localdomain ([2804:1b2:aa42:d9ac:e1d2:86ee:e41b:f19e])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b42f564sm36291404e0c.2.2026.12.01.02.50.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 02:50:46 -0800 (PST)
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: linux-serial@vger.kernel.org
-Cc: gregkh@linuxfoundation.org,
-	jirislaby@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	andriy.shevchenko@linux.intel.com,
-	ilpo.jarvinen@linux.intel.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-sunxi@lists.linux.dev,
-	Andre Przywara <andre.przywara@arm.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v3] dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733
-Date: Tue,  1 Dec 2026 07:50:34 -0300
-Message-ID: <20261201105034.19895-1-vinicius.eduardo.pedrosa@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796122298; x=1796727098;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=phwUG6jbfU8btKDX8U3dFZDhHbLs5u85ijRbNYVP1KI=;
+        b=yeXXLJKg9jsEjU9BpwC/RwbGcDnSieiVRHR9NAQyJMJCKBgJsDwtgpreVc7AQc01gl
+         4KTox0ATk0nhA6Z1SItL/BiOAXCZTOCLoLgZXth0gJ5Zrql9ABN48QY9CCqQmusRntUj
+         H4AP4K55VFA77N6ymlnUWEqBJhjxRnWjOJPV/4EAN+8LU7CUVoGgJYipqFF9l/1bef/c
+         l9y+Ga3WLGoLLmsC0cwNx2fzYD9HQxjTHxfp79A4ijP3ACKTc0NXybWCHI6kczrleWGu
+         aB3IjH5/Jjuqwz93IwFocvnIHHHyxeTpygHbFUAd7RauS4qZdkcncns1vYvJ6UQVA6EY
+         NlzA==
+X-Forwarded-Encrypted: i=1; AL+hErEpC9wCUgqZn0bs/g6oYanpsRh1W0z85yhT2Q0PYKVBBxKpGZClR9hX70w7oTeCXoNjDmAl+D4Fqgi/@vger.kernel.org
+X-Gm-Message-State: APuU4Z+9rey3ymgxhH6slM0ImlDxK6VtZNu8hCd3zS8ObEqW8MfBhNn4
+	YvfAF/LinH2iTXDyEqDYpKK/8p7V0sucnBud++Q3o7K6iOokh7+q6gxB30SBi51LeIVmuF9mEQs
+	YlgoYh6HUsd6E7xrb+/hKhBOE9q6Z8Zw=
+X-Gm-Gg: AZFdTZf+TF9DFJqseC2bBQCH4Zaj5n7yFTbKiNvlNS2kq/tya+Spe1e09Eh8t6n3I+u
+	ZzzMjCS/LGMZfojaLF0Zz0rWdMii9m3hbHQvST05GB2JwO7IDUlelfig60u771sUNz7d7zid+To
+	mrJ73vIVW/Zck+aXo0d3uA2qiIvnLB8nejMuve3cOURjQgUI+VdFFoKiH3hA2uxoDUnVSRiN28g
+	EDwAQUaFjIzxOnV9pd9aabI/P1SOgVFWunnzUTgFcJ0WgHLfartvDYaJ+MHCnRZ5/1k0bgneV/S
+	FA45XA/Syxa4ld1Oi+L7dS9LjvqXdDC2tE7noxq3sek3790wB4BFs8pJoDF1oK13yYpgfbfhVyU
+	gAZ2LE/10Iy7QvTrgguwqdgys+AiDGL4yz3/vDDmr+kdCTe5bEyOsuklvtLERG2dGcwQ6E+ow2A
+	f31uIDXmCNvgDn+jsRypMYkFoYSF0wkyFSrkHfNAwr4fQpp02hQyOuO7B3yw==
+X-Received: by 2002:a05:600c:a0d:b0:4a1:825a:56fd with SMTP id
+ 5b1f17b1804b1-4bb88826c1fmr705988325e9.32.1796122297460; Tue, 01 Dec 2026
+ 02:51:37 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -110,42 +105,89 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261120002549.1908299-24-prabhakar.mahadev-lad.rj@bp.renesas.com>
+ <179548719178.3135.16247387052615724547@kernel.org>
+In-Reply-To: <179548719178.3135.16247387052615724547@kernel.org>
+From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
+Date: Tue, 1 Dec 2026 10:51:11 +0000
+X-Gm-Features: Aa3M54p53TBHJt4EAs5YtzP36VcapI7y9HRcV4LbKAM2iAOyLwnraIptFapqcCM
+Message-ID: <CA+V-a8ut1yFxtX+r7Kd8oLTt+GYZqUwogi2rr9=xAtybsSSd+g@mail.gmail.com>
+Subject: Re: [PATCH net-next v5 23/24] net: dsa: rzn1-a5psw: Add support for
+ RZ/T2H Ethernet switch
+To: netdev-bot+sashiko@kernel.org
+Cc: clement.leger@linux.dev, andrew@lunn.ch, olteanv@gmail.com, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	hkallweit1@gmail.com, linux@armlinux.org.uk, horms@kernel.org, 
+	p.zabel@pengutronix.de, geert+renesas@glider.be, magnus.damm@gmail.com, 
+	f.fainelli@gmail.com, ralph.siemsen@linaro.org, 
+	linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, prabhakar.csengg+renesas@gmail.com, 
+	biju.das.jz@bp.renesas.com, fabrizio.castro.jz@renesas.com, 
+	prabhakar.mahadev-lad.rj@bp.renesas.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The Allwinner A733 UART is a DesignWare APB UART, but it needs
-SoC-specific handling so the driver can avoid stopping its clock during
-termios changes.
+On Tue, Nov 24, 2026 at 2:26=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in ca=
+se
+> you want to address the nit picks below when you respin.
+>
+> Low priority / nit picks for your consideration:
+>
+> - [Low] The commit message for "net: dsa: rzn1-a5psw: Add support for
+>   RZ/T2H Ethernet switch" does not match what the patch does.
+>
+> --
+>
+> net: dsa: rzn1-a5psw: Add support for RZ/T2H Ethernet switch
+>
+> This commit adds OF match data for the RZ/T2H ETHSW, which uses the A5PSW
+> IP but has a different port count, tagging protocol, pattern matcher
+> offsets, VLAN_RES layout and lookup table size. It also adds the
+> renesas,r9a09g077-ethsw compatible, which RZ/N2H uses as a fallback.
+>
+> > Configure the driver for the RZ/T2H variant with:
+> > - 4 ports (3 external and 1 management), with the management port
+> >   at port 3.
+> > - DSA_TAG_PROTO_RZT2H_ETHSW tagging protocol.
+> > - A fixed management port frame length of 0x3fff.
+> > - Pattern matcher register offsets of 0x3f00 and 0x3f40.
+> > - VLAN_RES fields using VLANID[15:4] and PORTMASK[3:0].
+> > - 4096 lookup table entries.
+> > - The odd MDIO clock divider formula.
+>
+> [Severity: Low]
+> Is this list still accurate after the v4->v5 change to rzt2h_of_data?
+>
+> The last bullet mentions an MDIO clock divider formula. However,
+> rzt2h_of_data has no MDIO setting, and struct a5psw_of_data has no member
+> for one. a5psw_mdio_config() uses the same formula on every SoC:
+>
+> drivers/net/dsa/rzn1_a5psw.c:a5psw_mdio_config() {
+>     ...
+>         div =3D DIV_ROUND_UP(DIV_ROUND_UP(rate, mdio_freq) - 1, 2);
+>     ...
+> }
+>
+> That formula came from the earlier commit in this series, "net: dsa:
+> rzn1-a5psw: Fix MDIO clock divider calculation". Its message says the
+> formula is the same on RZ/N1, RZ/T2H and RZ/N2H.
+>
+> The list also leaves out a setting the patch does add:
+>
+>         .keep_mac_tx_enabled =3D true,
+>
+> For the new compatible, this skips CMD_CFG.SW_RESET during setup, keeps
+> TX_ENA set, and gates user-port TX through PORT_ENA.
+>
+> Could the MDIO bullet be dropped and a bullet for keep_mac_tx_enabled be
+> added?
+>
+Agreed, I will update the commit message in the next version.
 
-Add an A733-specific compatible, with "snps,dw-apb-uart" as the
-fallback.
-
-Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
----
-v3: send the binding on its own, as Andre suggested. The patch is
-unchanged from v2 3/4 and carries the tags given there. The driver
-patches wait for James's divisor fix [1].
-
-v2: https://lore.kernel.org/all/cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com/
-[1] https://lore.kernel.org/all/20261027-submit-serial-8250-dw-divisor-v1-v4-1-41714a75e15a@gmail.com/
-
- Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-index e2ca126d58ba..532392dd54cf 100644
---- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-+++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-@@ -60,6 +60,7 @@ properties:
-           - const: renesas,rzn1-uart
-       - items:
-           - enum:
-+              - allwinner,sun60i-a733-uart
-               - anlogic,dr1v90-uart
-               - brcm,bcm11351-dw-apb-uart
-               - brcm,bcm21664-dw-apb-uart
--- 
-2.43.0
-
+Cheers,
+Prabhakar
