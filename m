@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.221.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796122890;
-	b=m103P7llz4UurD1d7ahDp26Wo7f07npxqT2EWRsu2BbGN21EwlySoUUAKr7dcWSiXNOU
-	 MiBervM/r69F30suU/gMk2dpsX5KlLy5CI5Ijirq5SOy8Vy5x4OeftZ2r+1h245v1i+ag
-	 aEYzy36vJp4jI8j/m9mhXFjZP94NgD5O/d/0YnrWYo6t2Agz0ou22/pX44Vm5grZFw2up
-	 KzLwiS5xKLQM3tTjMNzKwQ9FVbxfyCXD6IaIxtE73J2iehviI13SUaGvZ/REeQK3iryDY
-	 EeoPdpailpDpSa92ELIapG4tw0Nd8HTexsjYoRV81/RrudZIQDZ1yoZIbR5srq4KEVQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122890;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796122962;
+	b=ektTHtriFEDLAiI6DaJBeSQcrRF8AY2eyRXzoeWMmxbO5p5NSRY4SDOFDDxqr8mniaXF
+	 Ul58Y//zpAIJGYDqeAorsm11YqYp+91anOkxMft+Dm/R6P1DNH2pGO001pNX9NEr7baMt
+	 TYlj8zAI4u0XRaGLD1Vdr/Eh/9y54EaigbGDkePg0gGVMi1AVkw4vktwghX9UFYXOEeaW
+	 sckWiZXKV4ZQmfDU8NeeR7uSNlwuBkfr3S1bkRBSW9xx2ym1U1z2exPNwRZ79IkhiUv5y
+	 PBE1YbKvZxMh35Ut0i1kdXMPzKZ2Mf2LJU5hxj+786FWyPDavpbSGWIwcyuY8ET+WYQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122962;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6ZFvjE+zSyH5GexSMfD3heCnu8Hm4xU2UdZm5/UEyvY=;
-	b=bXpZTvL+KFnWFD6p6EGQG9qjzbhj4iejTiCwgX3s/ifw5pVTNfhIZHbN7C+1QFRj2ChR
-	 Nz235zB5MwLPJnpOz+K32rpr5iHIFAHFb20r6W0rZu3hfbZ5NAP37Nq54ms7bdio/iKr5
-	 UGHfmkY/uPgMTgfoXY1lMdkemVMoKwLyoX8ywQhUTVtxyTX8A73OV8R+iGipk1eoE03Bk
-	 EDPffAvDw+k+pG4sA704Gaj3NVqwxni1X55M9r9e6YKGC8pdC0YzEV4fyD7VCUomvpDgc
-	 TH+Vm/ZK8tsfaVUwrgoxvJFrEcZuFdmunkkRIu6Rb/ghtVmKGflNLCrgUPhrSXcln4Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cI8xfXGNXRwiQXmRqrvlUVqpwgNB/CsRwo7o8YMWJ/E=;
+	b=0KQa/EJ6ArkyALvZLIjb6jaGwdS9cZN4Iro1EF6Jm9VxXsaeoX/JN73BQBZxRfYg0vKk
+	 ZFDPDVRuw4bRSEINfunkkTiM8eSt/CC3vPas9OdZUuG1skalSA0KoNVRnUhPD6GYpU9Us
+	 jdrKit7eQcel53kIV4ZqjJAKezy/YEZz29ieTUCfusdtFHVTlNIXn/LYEINX4rwSrNcL0
+	 Pxndz2P0xaVoMpwRHsyvEYNMk+IonYEjtP5xPFIeORORbKT9+5XSuVJ1yJJjtdGwdb6l3
+	 Dq0rvi/1S5hAo5OMnMM/AW4GSUt3PBZI4qGPRK2M5XRX6fAaTiGm05LogMCpwYUQLVw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="cF+8/C8v";
-	arc=fail smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M9in3EMp;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A179F606A325
-	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 11:01:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A179F606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E56EC606A31A
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 11:02:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E56EC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cF+8/C8v
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48dee593f18so11080062f8f.3
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 03:01:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796122888; cv=none;
-        d=google.com; s=arc-20260327;
-        b=r9V6IDIxr0gAX6nEXZ6W85QZGgsxe+3Em2itneeFDiil6L0kZBJj2fL2K8NxZpciqV
-         fHETGBNLSN6lr/4OJZ3AJr2l3e6Lq3AH9o4hd7Vck2C/I+bh4/jwoKoiIoB/4AIHqkCu
-         RUFj84wRYqx+sOJYrCHsKI1QF1m86u6KNRjQsrBRO0YGTqQ8+wyDMjBCEpWTgfutS0tH
-         HH6As/BKMukQbN6Sru7HTv2A8Tll8gTURT9QKSEP4TJsUGsVAqitZY2u3DbnuUqDSghs
-         gF+21M4kp2T6OHtxxjtqHpj00xCbu5HRjPr6smzcWWgtKEjmExiA7qtHl4t8aQvILe+a
-         d0FQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=6ZFvjE+zSyH5GexSMfD3heCnu8Hm4xU2UdZm5/UEyvY=;
-        fh=tAy+Ud01hcuzDT+khOUffqOLYd/hGQeVNMb3S60i4xE=;
-        b=T3Rmnn33HOdkpeA4vAJVcNmEAMLfYarQfDGwF/+dBPpU/7ehwofZ1flm9AWwJOUOj+
-         srnuoXdJH9ZtE76DXqN5vRa1cbUnzR2O0XD2vjo7Tdw6zQ61uoX7zHFTpbhuRqE5WRdc
-         VN0ZwcCZjfesfAuMEOvzIweeXe6ccu29P181BQoWy47U2ysvOh7hVaOdm/gT6ofq5klw
-         TLLvuGEPOFEGxIVRX8khxdnhyKyvrqRQHEABpKr6OxLLa61O0uoW8j7rOD60jX3sxK4j
-         XpU+IoVsaDdxJICSqQwBdPiTkoL/v6wcem0PDY3r5SFJK/1hfAkqr+agn/w1/AmiG9Yb
-         jLRg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M9in3EMp
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso78504725ad.0
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 03:02:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796122888; x=1796727688; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6ZFvjE+zSyH5GexSMfD3heCnu8Hm4xU2UdZm5/UEyvY=;
-        b=cF+8/C8vlsktynQDXfYsePGoZ4UVomxHoBGAvAE1SDfoxYSNOkojU0PhCMfOt5aj5W
-         8hdZELMjUAzgvmJaX41TyjL+cA4xRTEdjQLT63Ft9hMI3rwclaoAaZcz+hQlEmOBBY+1
-         4/S7vWQCcGo/a9L4GNx1pzO/ozMLRCYYPmaJymqi4EVbIgjz/Aj8ZnBe1duy8Nt7GM/k
-         PavrEVImrsL2cE94WtPig2DH4+OsNzRVJ7A4GhybrvFTHNbM277PXwLftdPpiJggwNnZ
-         bBIzoj4ogJncF9NOOkFxCfH0u6Whr4ep2hTJSxaBsCAet2uPRz/FWNA2qlsZQtA7Oomh
-         WFJw==
+        d=gmail.com; s=20260707; t=1796122961; x=1796727761; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cI8xfXGNXRwiQXmRqrvlUVqpwgNB/CsRwo7o8YMWJ/E=;
+        b=M9in3EMpQSpvoIVUIVjZcc7dLqPv8LoOT+nFHGV16AIXr86kEaU5hLaf3OhJc3+IzN
+         xW+JVYSRc/+dnmYOlbj42kNTiynIYMAgwTSK+Pb/r/i43pcRiodJOnD9WDa4EYmzpeqz
+         vRfJLPfGRZf6+qz4OALQ3zMfK4kn8TdNL5SOzSYZt5KxYy1sPAw7M9+uhQg7N68i0IpH
+         ycffebUbWYAy+gAX/boZw8dEK3qPlPm37nRBJP+/RrDhkCwvMxIgD21e9Mb8mqJ2Yaa1
+         FMWGRV8bD8xztMcA8XMdT7nNl8zxS8rWwYqX+W8MwehCj5eHMp+ES5+P3p2vo4eSwDtl
+         t6nA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122888; x=1796727688;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6ZFvjE+zSyH5GexSMfD3heCnu8Hm4xU2UdZm5/UEyvY=;
-        b=cG8/pO5OjR+oI316UbZe0hIDHoEdGMk0GB2UIGxVvvPXDDs5KqRIUtLUk5HunreG1s
-         Zmg5Sh1ZNgt0HVLo4Afw6+TMzHQymUzVO6pOzkbZXNijJru/hwMqiYwUfMqlXfLrgyze
-         xuwenS8rNRwyIJflZApkugt3H5pc8wHzVPI72TAzFG1V1b/4q/RWpociobNSqEQz55ff
-         XcvJKBv04edoz7d5g34PRHFmv3oZBpkYUnOr69Zyx67uCyydd6xhFkazLeBqCE0NyUTp
-         saOfHD1LDKcLVs6fq0RM/akmj6deLqUYVWaYRNW42ssU2uiuwJ/yQwnhwbycm6IC2B3V
-         BomQ==
-X-Forwarded-Encrypted: i=1; AL+hErHV3tby6bv+saYJBdfK18vKj+nxsRJNPuXKFbAPie8Icl+g7GChe6/8vQMBbhzyIjfy5We6461Ud+Rc@vger.kernel.org
-X-Gm-Message-State: APuU4Z85wq61P9tsPaes2LBvBQwY+DnZ7IICAX8HKBn+kqf4zxRyv21v
-	18RZzP41SPzH3tqLTGzJW4oKjd+PEiGYoEAi3M5YPR6KlFrNU52cp1siIywVPeen0FWMSVXlnTY
-	FGpendFBftMEaBP4Cqp96jiNSWjIei5o=
-X-Gm-Gg: AZFdTZeKU62/ms6Z+a8kMopDbGET9STS5TOPCVpltCS4numRHs+/MJdYWq1WxoMs9zy
-	Q6zYwHwDIhcGfqDwVh7U1IAqt3kJEPoxVRNNc5DiPHT9gZc6EYb6sq311fkBMoWuBSWZe77keoR
-	kFviYEQQ61I5BUo/BE9CLMvLQ+lJ1cFbVDOws0p9cuRs5No5H382iVrTg4TIEkX0K4KLsNDgtW8
-	oLh1Jtivz28BMhVwrgjSyQwgul33yrBOnfDb5wEgp1MNkYtBtqM7P7sRo4tJFU3o0MM7tagK/k0
-	YKpv/UlvQYlrm1F+f2piGieAkZY607eMBMsbPaiRtvyaFK0KwAJRFJejbRdjeMSBSZIkkkdxFIN
-	pfJ+PjLndsA5kFDwSspYD1wmemTPO9mB6JeAQWCgG1ZDgHouuwElqE4IqMqlzhvtcG4GnWv/TXK
-	iQ5XJWoC9L4varIC5lPlqGpJOqC12n9zWlqE2Md15AhGzozVJGr9CXHZuJww==
-X-Received: by 2002:a05:6000:2286:b0:4a6:8d5b:7338 with SMTP id
- ffacd0b85a97d-4cb151c1ca0mr1031839f8f.37.1796122887846; Tue, 01 Dec 2026
- 03:01:27 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796122961; x=1796727761;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cI8xfXGNXRwiQXmRqrvlUVqpwgNB/CsRwo7o8YMWJ/E=;
+        b=a283FNLZ7YV+LZyMulqhzWJTiZZf26RlXuvZhmvwJ9l1zUbbEGNizoadDqkKrACKXp
+         4eWT2QBFuXKead3r74GNZZC0UrCbgMdZsuGlWJa80oi1XZw9LmpgR5VvMOAe+6ffG4s9
+         w9c74wO8Yn9zyV8pXZYEbenCOh1NUXgmA7b0X1ahWGjml7lfCic2L8bGdythVFOWEq7T
+         mIyriAxwso99LOx+GZsx4XtdmkHzqEzEom7opK9ey4d/yTEnRNXEbYjSRWUvl8WCxk5D
+         HCw0VH0yREUn6WB1Au3kP8vhAnODDiNZSgfFhlGCRV+qNvXfuHe8dWT4yrPlhVGrIV47
+         oQ9Q==
+X-Forwarded-Encrypted: i=1; AL+hErHrL2o6jLFnadDOKibijRocnGqwpgP6DmD6bC6Wzhe3hVYvoRFgTqTcxYh+9YLbJEjOUM8uvhiKyNjn@vger.kernel.org
+X-Gm-Message-State: APuU4Z8DTmUgrQr2/SZUz3iMm2bFIS88HZTXuqAvU/n2VO7qKGZg7cNB
+	VEDcsqIzQohBECr4Rxa7t1h5JWlTyCmyyMv3QxfrqZxok/2+MR1efMLn
+X-Gm-Gg: AZFdTZdb7x9as4E+spgLMbyKc10VlhLnLCq2IobViQ39g4grfX1dxFjyIKc0VVIJtgg
+	mcf9el0fwmQdhRgXfSb/Ln/cp2Gdr7dmjpMBNpBRxf5OgQ7UOFhNqHCVCFNsgKNIpXXdVwE0z/p
+	uVNX3hXDUVtjFyRSPpmR1lOmroQy0qKzkYiuIbihoUpA1iaWJHWlz1oRGYdthlTwfaA4ydkRrmj
+	n2vveaSc3OvqrORtQ/Pt9IrCisPefve7smpRQife1CSyXJFC85NzmJfUrVvqEGirGGJcZvt6jYs
+	h0tyadFXHeFd/AdE5hurflT8ybnIGs6f53hTvMxhW0Dxyxr7rxWuBiv4exHokeouHiPw7OxROsY
+	Rf1XiAQUaFNcAuWVdz/kEkWreGRls1eJndROJ1K1t4Woz2YyRoo1rvupjFCXmHvHR/1gIX29N5+
+	OHo9GSYuOECqfZkP93W1rc2EtEZJEnlyg8K2B9D370QQo+5urpw1DcpX5FyyraGm4Leh4py10gj
+	cS/YnR/9IRKKhRNS0xVFbkcQym6Q2tROjvBAMJCaXR79DM/1We5Ghkgtji+tvg+aJ3R1MEc0/l6
+	XRRKdjyIgjuHktqIY1kbHEZ9kiFnri1tLokeuLJ7cYgpBmZyD1qX3hn2rtUGoYXfjCJue3be7ns
+	G2kjm8UvdtkM2e+dC8T3obZ5RMj0abDIY0Wd76uLrdQI2VqgExw==
+X-Received: by 2002:a17:903:b4b:b0:2ed:238b:7db1 with SMTP id d9443c01a7336-2f03f18f3a2mr270687505ad.13.1796122960760;
+        Tue, 01 Dec 2026 03:02:40 -0800 (PST)
+Received: from default-vnic.defaultvcn.oraclevcn.com ([161.118.211.100])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0ea7aca93sm94095575ad.44.2026.12.01.03.02.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 03:02:40 -0800 (PST)
+From: Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
+To: linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org
+Cc: sakari.ailus@linux.intel.com,
+	mchehab@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	chernyav.a@gmail.com,
+	hikmahgumelar@gmail.com,
+	Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
+Subject: [PATCH v4 0/2] media: i2c: Add Samsung S5K5E8 camera sensor driver
+Date: Tue,  1 Dec 2026 18:02:33 +0700
+Message-ID: <20261201110235.3327189-1-huynhtuankiet33@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,178 +102,169 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120002549.1908299-5-prabhakar.mahadev-lad.rj@bp.renesas.com> <179548718033.3135.6350808715041189386@kernel.org>
-In-Reply-To: <179548718033.3135.6350808715041189386@kernel.org>
-From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Date: Tue, 1 Dec 2026 11:01:00 +0000
-X-Gm-Features: Aa3M54pMaZsyTGFnaqA5L10kXe_BwOSZFgnV2CDdfn_cmAWC3TJqJpHILmd3Css
-Message-ID: <CA+V-a8s1eddLrCQ7M2eeOjDEvBmEv808RC+MFc5K4vh9pwce4w@mail.gmail.com>
-Subject: Re: [PATCH net-next v5 04/24] net: pcs: rzn1-miic: Select ETHSW port
- speed through SWCTRL
-To: netdev-bot+sashiko@kernel.org
-Cc: clement.leger@linux.dev, andrew@lunn.ch, olteanv@gmail.com, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	hkallweit1@gmail.com, linux@armlinux.org.uk, horms@kernel.org, 
-	p.zabel@pengutronix.de, geert+renesas@glider.be, magnus.damm@gmail.com, 
-	f.fainelli@gmail.com, ralph.siemsen@linaro.org, 
-	linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org, 
-	devicetree@vger.kernel.org, prabhakar.csengg+renesas@gmail.com, 
-	biju.das.jz@bp.renesas.com, fabrizio.castro.jz@renesas.com, 
-	prabhakar.mahadev-lad.rj@bp.renesas.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 24, 2026 at 2:26=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] Possibly incomplete MAC configuration for duplex on RZ/T2H/N2H
->   ETHSW ports.
-> - [Low] This patch leaves a comment in miic_init_hw()
->   (drivers/net/pcs/pcs-rzn1-miic.c) that is now wrong for RZ/T2H.
->
-> --
->
-> net: pcs: rzn1-miic: Select ETHSW port speed through SWCTRL
->
-> On RZ/T2H and RZ/N2H, this patch programs SWCTRL.SET10/SET1000 from
-> miic_link_up() for converters routed to ETHSW ports. The commit message
-> says COMMAND_CONFIG_Pn.ENA_10 has no effect on the actual MAC speed on
-> those parts. The matched MODCTRL configuration is now kept in struct miic=
-,
-> so the switch port that a converter is routed to can be looked up at
-> link-up time.
->
-> > diff --git a/drivers/net/pcs/pcs-rzn1-miic.c b/drivers/net/pcs/pcs-rzn1=
--miic.c
-> > index 682a73cf5a87d..96f4cb533a719 100644
-> > --- a/drivers/net/pcs/pcs-rzn1-miic.c
-> > +++ b/drivers/net/pcs/pcs-rzn1-miic.c
->
-> [ ... ]
->
-> > @@ -383,6 +396,27 @@ static int miic_config(struct phylink_pcs *pcs, un=
-signed int neg_mode,
-> >       return 0;
-> >  }
-> >
-> > +static void miic_swctrl_set_speed(struct miic *miic, int port, int spe=
-ed)
-> > +{
-> > +     const struct miic_of_data *of_data =3D miic->of_data;
-> > +     u8 conf =3D miic->conv_conf[port + 1];
-> > +     u32 val =3D 0;
-> > +     int sw_port;
-> > +
-> > +     if (conf < of_data->swctrl_conf_start ||
-> > +         conf >=3D of_data->swctrl_conf_start + of_data->swctrl_conf_c=
-ount)
-> > +             return;
-> > +
-> > +     sw_port =3D conf - of_data->swctrl_conf_start;
-> > +
-> > +     if (speed =3D=3D SPEED_1000)
-> > +             val =3D MIIC_SWCTRL_SET_SPEED_1000(sw_port);
-> > +     else if (speed =3D=3D SPEED_10)
-> > +             val =3D MIIC_SWCTRL_SET_SPEED_10(sw_port);
-> > +
-> > +     miic_reg_rmw(miic, MIIC_SWCTRL, MIIC_SWCTRL_SET_SPEED_MASK(sw_por=
-t), val);
-> > +}
->
-> [Severity: Low]
-> This isn't a bug, but on RZ/T2H the comment in miic_init_hw() above the
-> probe-time SWCTRL/SWDUPC writes now seems to contradict this function:
->
-> drivers/net/pcs/pcs-rzn1-miic.c:miic_init_hw() {
->     ...
->                 /* Disable speed/duplex control from these registers, dat=
-asheet
->                  * says switch registers should be used to setup switch p=
-ort
->                  * speed and duplex.
->                  */
->                 miic_reg_writel(miic, MIIC_SWCTRL, 0x0);
->                 miic_reg_writel(miic, MIIC_SWDUPC, 0x0);
->     ...
-> }
->
-> On RZ/T2H, writing SWCTRL =3D 0 does not hand speed control to the switch=
-.
-> It selects 100 Mbps on every ETHSW port, and miic_swctrl_set_speed() now
-> uses SWCTRL as the real speed control.
->
-> Could this comment be updated to say it describes RZ/N1 only? Otherwise a
-> later cleanup that trusts it could drop the SWCTRL programming. The
-> comment is still unchanged at the end of the series.
->
-I will update the comment in the next version.
+This is v4 of the Samsung S5K5E8 sensor driver, previously posted as
+[PATCH v3 0/2] on 2026-11-22:
+Link: https://lore.kernel.org/all/20261122034656.1093369-1-huynhtuankiet33@gmail.com/
+v1 and v2 were posted on 2026-11-21:
+Link: https://lore.kernel.org/all/20261121091907.1190346-1-huynhtuankiet33@gmail.com/
+Link: https://lore.kernel.org/all/20261121120731.2028810-1-huynhtuankiet33@gmail.com/
+(v1 had no cover letter; the first link is to its 1/2 patch.)
 
-Cheers,
-Prabhakar
+A note on the competing series first, because it matters more than
+the changelog: Hikmah Gumelar posted a separate samsung,s5k5e8 series
+for the Xiaomi Mi A1 (tissot) a day later, on 2026-11-23, and it is now
+at v5 ([PATCH v5 0/7], 2026-11-27). Both series claim the same
+compatible ("samsung,s5k5e8"), the same binding file, the same driver
+file and the same Kconfig symbol, and neither series mentions the
+other. I only became aware of the overlap when a reviewer pointed me
+at it, and I would rather coordinate than race: I am happy to rebase
+this series onto a single shared driver, or to carry Hikmah's driver
+forward with the pieces below merged in -- whichever base the
+maintainers prefer. For the record, where the two stand:
 
-> >  static void miic_link_up(struct phylink_pcs *pcs, unsigned int neg_mod=
-e,
-> >                        phy_interface_t interface, int speed, int duplex=
-)
-> >  {
-> > @@ -415,6 +449,8 @@ static void miic_link_up(struct phylink_pcs *pcs, u=
-nsigned int neg_mode,
-> >
-> >       miic_reg_rmw(miic, MIIC_CONVCTRL(port),
-> >                    (MIIC_CONVCTRL_CONV_SPEED | MIIC_CONVCTRL_FULLD), va=
-l);
-> > +
-> > +     miic_swctrl_set_speed(miic, port, speed);
-> >  }
->
-> [Severity: Medium]
-> Does MIIC_SWDUPC need the same handling as SWCTRL on RZ/T2H?
->
-> Only speed is copied into the switch-control registers here. In
-> miic_link_up(), duplex only sets MIIC_CONVCTRL_FULLD on the converter.
-> MIIC_SWDUPC keeps the 0 written in miic_init_hw() and is never written
-> again.
->
-> On the switch side, half duplex is only set through COMMAND_CONFIG. That
-> is the same register block whose ENA_10 bit the commit message says has
-> no effect:
->
-> drivers/net/dsa/rzn1_a5psw.c:a5psw_phylink_mac_link_up() {
->     ...
->         if (duplex =3D=3D DUPLEX_HALF)
->                 cmd_cfg |=3D A5PSW_CMD_CFG_HD_ENA;
->     ...
-> }
->
-> a5psw_phylink_get_caps() advertises MAC_100 | MAC_10 on user ports, so
-> phylink can resolve a 10/100 half-duplex link.
->
-> Suppose SWDUPC selects duplex on RZ/T2H the way SWCTRL selects speed, and
-> HD_ENA is as ineffective as ENA_10. The MAC would then stay at whatever
-> duplex SWDUPC =3D 0 encodes, not the negotiated duplex. Could that cause =
-a
-> duplex mismatch on half-duplex links?
->
-> Nothing in the tree documents SWDUPC semantics on RZ/T2H, so this would
-> need checking against the hardware manual. Testing with full duplex only
-> would not show it. RZ/T2H ETHSW ports only carry traffic once a later
-> patch in this series, "net: dsa: rzn1-a5psw: Add support for RZ/T2H
-> Ethernet switch", is applied.
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261120002549.1908299-1-prabhakar.mahadev-lad.rj%40bp.renesas.com
+- This series is ahead on: HFLIP/VFLIP controls, a 1304x980 59.81 fps
+  binned mode, a tested device-tree node for the Redmi Note 4X (mido)
+  in the local downstream tree, an in-flight libcamera sensor
+  properties and helper series on libcamera-devel (v2 sent
+  2026-11-29, v3 to follow), hardware verification on mido, and
+  test-pattern colour controls (registers 0x0602-0x0608, verified on
+  mido). It also already uses the V4L2 CCI helpers, the active subdev
+  state with the state lock as the control-handler lock,
+  enable_streams/disable_streams with the s_stream helper, and
+  v4l2_link_freq_to_bitmap() -- all things the Nov 27 reviews of
+  Hikmah's v5 asked Hikmah to adopt (Sakari Ailus on the state lock,
+  enable_streams and the link-frequency bitmap; Vladimir Zapolskiy on
+  CCI).
+- Hikmah's series is ahead on: human review (v5 was reviewed on
+  Nov 27 by Sakari Ailus, Vladimir Zapolskiy and Bryan O'Donoghue,
+  and Krzysztof Kozlowski reviewed the cover and DT binding on
+  Dec 1), and a device-tree node plus rear-camera (OV12A10) and
+  clock-fix support for tissot. Hikmah has also had the camera path
+  running on 7.1.3, and on Nov 28 reported a physical Mi A1 booting
+  7.4.0-rc1 and validating the camera pipeline (CAMSS, OV12A10,
+  S5K5E8) on the device; no camera results have been reported yet.
+  Hikmah is splitting the series and addressing the review feedback
+  before v6.
+
+One more incompatibility between the series, in the binding itself:
+"the same binding file" above is true only as a filename. Hikmah's
+binding (v5 2/7) requires avdd/dvdd/dovdd supplies and defines
+reset-gpios as its only GPIO, while this series requires vdda/vddd/vddio
+and adds optional powerdown-gpios, so no single device-tree node can
+satisfy both bindings at once. This series follows the supply naming of
+the upstream Samsung bindings (samsung,s5kjn1.yaml and
+samsung,s5k3m5.yaml both use vdda/vddd/vddio), but that is a
+precedent, not a ruling: if the two series are merged, the
+maintainer will have to pick one naming, and I am happy to rename
+to whichever is chosen.
+
+One difference between the series I want to flag rather than silently
+adopt: Hikmah's driver declares a 418 MHz link frequency. The mode
+tables program 0x0820/0x0821 = 0x0344, which we read as 836 Mbps/lane,
+i.e. 418 MHz -- but Hikmah never states that derivation, so it is our
+inference, not his claim. I tried that value and measured the result on
+mido hardware: with the PLL/timing tables unchanged, the sensor streams
+at 29.89 fps at 2592x1944 and ~59.8 fps at 1304x980, which proves a
+168.0 Mpix/s VT pixel clock -- but that is all it proves. The D-PHY
+lane clock was not measured, and 168 Mpix/s does not by itself settle
+the lane rate either way: the pixel data of a 2592-pixel RAW10 line is
+transmitted only during the active 15.43 us of the 17.0 us line time, so
+the peak lane rate is 12,960 bits/lane / 15.43 us = 840 Mbps/lane, i.e.
+420 MHz -- exactly the driver's pixel-rate formula (420 MHz x 2 lanes
+x 2 bits / 10). Spreading the same bits over the whole 17.0 us line
+time would need only 762.4 Mbps/lane, i.e. 381.2 MHz, so that is a
+lower bound on the lane rate, not the rate itself. Note
+V4L2_CID_PIXEL_RATE is derived from LINK_FREQ, so the 0.48% figure
+below is the error 418 MHz would introduce against the measured
+168.0 Mpix/s VT clock, not an independent measurement. This version
+keeps 420 MHz because it avoids a 0.48% error in V4L2_CID_PIXEL_RATE
+(168.0 vs 167.2 Mpix/s at 418 MHz), not because the lane rate was
+measured. The meaning of 0x0820/0x0821 = 0x0344 is evidently not
+settled by that register alone; I would welcome a datasheet reference
+either way.
+
+On the driver name: v3 renamed s5k5e8yx to s5k5e8. The sensor reports
+chip ID 0x5e80 and I have found no evidence of a distinct YX variant,
+so the plain S5K5E8 name is used throughout.
+
+Changes in v4 (all in 2/2; 1/2 is unchanged from v3):
+- Add test pattern mode 4, PN9. Verified on the Redmi Note 4X: mode 4
+  captures a deterministic pseudo-random 10-bit frame (mean 512.5,
+  std 295.0, mid-row lag-1 autocorrelation 0.004 at 1304x980,
+  whole-frame -0.006, two frames byte-identical), distinct from
+  modes 0-3, which were re-checked and still work.
+  v4l2-compliance still passes 46/46. (Hikmah's v5 already has PN9
+  at index 4, so this is parity between the series, not an advantage.)
+- Use the 16-bit test-pattern register 0x0600 instead of the
+  8-bit 0x0601, and add test-pattern colour controls for registers
+  0x0602-0x0608. Verified on mido: writing 0x03ff to 0x0602 with the
+  others at 0x0000 turned the solid-colour frame red, and the inverse
+  turned it green/blue; defaults are 0x200, the sensor reset value, so
+  reset behaviour is unchanged.
+- Fix the pm_runtime handling in set_ctrl: proceed unless
+  pm_runtime_get_if_active() returns zero (device not active), and
+  only drop the reference when one was actually taken.
+- CROP_DEFAULT stays the constant modes[0] crop, (8,8)/2592x1944: it
+  is the suggested crop covering the whole picture, not the crop of
+  the currently selected mode.
+- The extra stream-on sequence from the Hikmah driver (msleep 80 plus
+  0x3c16/0x3c0d/0x0100/0x3c22 writes) was evaluated and is not adopted:
+  the sensor streamed without it before, and hardware testing on mido
+  after removing it (stream start/stop cycles at both modes, fps and
+  test patterns re-checked) shows no regression, so v4 keeps the plain
+  MODE_SELECT write.
+- Two small cleanups: the s5k5e8_subdev_entity_ops struct (which only
+  set link_validate) is removed, and S5K5E8_NUM_SUPPLIES is replaced
+  by ARRAY_SIZE(s5k5e8_supply_names) at the use sites.
+- Link frequency stays at 420 MHz, for the reason above.
+
+Changes in v3:
+- Renamed s5k5e8yx to s5k5e8 throughout (driver, binding, Kconfig
+  symbol, compatible, MAINTAINERS); renamed standby-gpios to
+  powerdown-gpios; sequential regulator enable (vddio -> vdda ->
+  vddd) with powerdown-then-reset deassertion.
+- Adopted full V4L2 subdev active state; RUNTIME_PM_OPS() with
+  pm_ptr(); HFLIP/VFLIP handling with active-pad Bayer update;
+  aligned the binned mode's MIPI link PLL registers (0x0306, 0x0308,
+  0x0820/21 = 0x0344) with the Samsung OEM binned preview.
+- Binding now requires vdda/vddd/vddio supplies and endpoint
+  data-lanes; binding maintainer added.
+
+Changes in v2:
+- Rebased onto linux-media/media-committers next; updated .set_fmt
+  and .get_selection for const struct v4l2_subdev_client_info *ci;
+  converted PM ops to DEFINE_RUNTIME_DEV_PM_OPS() with pm_ptr();
+  checkpatch --strict fixes; DT binding MAINTAINERS entry moved
+  into 1/2.
+
+One open question from downstream review, for the maintainers: a
+reviewer of the downstream mido branch mentioned a work-in-progress
+generic CCS driver covering "almost all s5kxxx sensors" and I asked
+for a link to it, which was never supplied. I could not locate a CCS
+driver covering the S5K5E8 (the mainline CCS driver lists no Samsung
+sensor). Dedicated Samsung sensor drivers (s5kjn1, s5k3m5) have been
+accepted upstream, so I proceeded with a dedicated driver, but please
+say if CCS coverage is expected for this sensor instead.
+
+Cc: Hikmah Gumelar <hikmahgumelar@gmail.com>
+
+Andrii Cherniavskyi (2):
+  dt-bindings: media: i2c: Add Samsung S5K5E8 image sensor
+  media: i2c: Add Samsung S5K5E8 camera sensor driver
+
+ .../bindings/media/i2c/samsung,s5k5e8.yaml    |  109 ++
+ MAINTAINERS                                   |    9 +
+ drivers/media/i2c/Kconfig                     |   10 +
+ drivers/media/i2c/Makefile                    |    1 +
+ drivers/media/i2c/s5k5e8.c                    | 1108 ++++++++++++++++++++
+ 5 files changed, 1237 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/samsung,s5k5e8.yaml
+ create mode 100644 drivers/media/i2c/s5k5e8.c
+
+
+base-commit: ccf78740d
+-- 
+2.43.0
+
