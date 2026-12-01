@@ -1,77 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123228;
-	b=anIY3pX44GIOcJX3PuzNWTw6LyveO/VgMo1PVsOGd3WsbEWjwhJC8rl6rQhV5gSuQJj/
-	 2p8OVrn8J2/nB+grVAvTfeptGsybe3igF5EyVCvMaIEMXpKl41FVxTjmhhrWApIAjkCtH
-	 iNXmylHFxObweOm/TLbRlmB9lBg6Y3peX9Y44ji4FChfUreBixWJYyVxLTb03NtPhhaR0
-	 VNihP2ZKfnVpzus0zBrltNNly0DyzFzhH7+6pOkXBh0LILy+ly/T/qfXsK985UiygHnJR
-	 CNqd4725jqastMTgU8DfV7s7cKh8qn69H+uZW1iBWp6nHe1C0TVra2hL5loHftjde9g==
+	t=1796123358;
+	b=1nhD8vHlt/K7G77dp6pfJmFgOVQlGOLDXQ+HqJ3/t/yboZB2rbh0rRKKaMKSRHodJ4uK
+	 ++GsFGLHCN8cLg1mQn7ZDW58JZeTl3TYN7iuk+xJvFVmpjlJyV4Z46jFEc9Ti2CQHLzWC
+	 BJFUTCtRnwz+tLbB4sMSrLYO5otywKXLVBgn84Z1sogknCe7n+jcP6XsYUFdpcnkfx7bc
+	 97Ix0rfIoqx8iMuiHtXn8YDcr+tlb4muI+WR5cT4fH15gzNDwymo84A0vC50K90ojgAwz
+	 RlfR8EnecV42+koVK+7f6HROusznwUaVHEILHSOJKu0F3Nwg3vlKi6GH4hKvIEB/+rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123228;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=YNWmhV356XP4LuG35vt2h7dikLOsnf0RQF7ZCCksJnY=;
-	b=0PDd9D/vvwgua3Y85lscdTLa5Coon6XyFpEsEzcGulnD9n3coELVbdIRpBd9WNuq+Spc
-	 4oASzj5AS7n74+XnhFKDDQl2MrkMVIxcYrGtq05jbqkQLVof0FOuP/IFpAp82uVtah55D
-	 ktrfRpzgj8v1oMnbFA1XnEwaMxECD3JjbqPmIrsJ9KFaJ4SsupWkJe1v6jhHWmFjwLoK3
-	 PqAoxWWjSCrOX1xI0ifijYkCsis3Aii3Par9HPHp7YYxYnVfj5FVaY6BY2kOqVK+uwf2t
-	 Kj69zW1X50c7c9wUw0z7S2O0phTerxKTe03gw3VTtKulpFgGe0RNTpCY8hVmuZ6J0Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123358;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=hOwLxa0oOLd1Trn2e81PLZTXCjiw/0fXkLjl6zxxsrc=;
+	b=QrMHE/a0pjcrDrdfl2cal5eWWfVMwFYabutxyU2e9vLmp7r2c/8YglqmYFGBGRzBJEU1
+	 4Cvk0pD5U6VV9F+TxbKj5Tz+w4dHwAPCI2rpaJLPqu0a5bK8BE9jcO0qZbtElAyZWXPJV
+	 jhZFCYLoG7uw1JOcACIbSpDxA3ZFiDxbqv7soroe6HfBOKk7pCUlkAF7QICa7BtiAKQv7
+	 krvuFn8s9+t8r1kdu+T4qt5ZrGG8EtmXn2cpXQ+OU7uarUSJem44hbETmumUJKjyRHII2
+	 12Qy8oPqTnZW5PqfRb6b72h+H+2tDvs7x1UpKXNiGcOi53XnE8N7OIf98Om/IQcibDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=d4JdohtR;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCEA1606A331;
-	Tue,  1 Dec 2026 11:07:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCEA1606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=B6TARWi0;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 443AF606A320
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 11:09:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 443AF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=d4JdohtR
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 0C6CA4E41799;
-	Tue,  1 Dec 2026 11:07:06 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D28A6603CB;
-	Tue,  1 Dec 2026 11:07:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A99FE11EA0985;
-	Tue, 01 Dec 2026 12:06:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796123224; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=YNWmhV356XP4LuG35vt2h7dikLOsnf0RQF7ZCCksJnY=;
-	b=d4JdohtRzmGdtHMPX4Jc6r70RlZUbTjZ7ckUy+wyTLQ4hDBDQUM6e2A4g1coXEyDKA/Rfj
-	TjZ1DXZagpDgkKQPOPnr7FHKEHPLnAjj8TEZYfieOrhDvEYyJXTcREStnOvH99qBQqen3n
-	aYoP/NXa02k8Piy2hUOBiEt/ezFx+8S9sQfvmN8ulSjBrNkBHfQC+afLybIdk+2bvcR7e2
-	5BYgUqWBPO5fY9Q0VkHag7V1wbd/m0509DMszmyHWgXiVteWUkzCR8uMciW0sv+XZ8XASW
-	rsDJuXR3owVfDzQc1ZrfxZ5bEy7ccKi9o4zH/2qL+07hJTUbrYem9xYinpfM/g==
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
-Cc: linux-clk@vger.kernel.org, imx@lists.linux.dev, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261120-dcif-upstreaming-v13-0-966ac248773f@oss.nxp.com>
-References: <20261120-dcif-upstreaming-v13-0-966ac248773f@oss.nxp.com>
-Subject: Re: (subset) [PATCH v13 0/5] Add support for i.MX94 DCIF
-Message-Id: <179612321600.746409.15285433725024342182.b4-ty@b4>
-Date: Tue, 01 Dec 2026 12:06:56 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=B6TARWi0
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CD6241762
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 03:09:14 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 6FFF33F7D8
+	for <devicetree@vger.kernel.org>; Tue,  1 Dec 2026 03:09:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796123357; bh=buefSKHC3InUq5BYA9A3+2jLtnqImscGORfxipgtW/k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=B6TARWi0qRnfdvYHQFMvR1l9TURoMR2buAYcdrrVxLiMD/QXSX1AHCzh3awjngnEW
+	 UgXexcMu7lJP+94foEGkRiZ5Nsn4eU2aujKhgKNOakssVsZ0uyPcGwh7h8wzJNAQ/g
+	 IKNFMI2gTRR38oEVqQaCg3gL0O9z+GExnLHxKKXk=
+Date: Tue, 1 Dec 2026 11:09:00 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Karunika Choo <karunika.choo@arm.com>
+Cc: dri-devel@lists.freedesktop.org, nd@arm.com,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Steven Price <steven.price@arm.com>, linux-kernel@vger.kernel.org,
+	Akash Goel <akash.goel@arm.com>,
+	Lukas Zapolskas <lukas.zapolskas@arm.com>,
+	Chris Diamand <chris.diamand@arm.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+Subject: Re: [PATCH v5 8/9] dt-bindings: gpu: mali-gen5-am: Add Mali 5th-Gen
+ AM schema
+Message-ID: <aw6qzFuJTMDAkzfU@e142607>
+References: <20261124161952.1053586-1-karunika.choo@arm.com>
+ <20261124161952.1053586-9-karunika.choo@arm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -81,29 +72,141 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261124161952.1053586-9-karunika.choo@arm.com>
 
-
-On Fri, 20 Nov 2026 12:50:35 +0000, Laurentiu Palcu wrote:
-> This patch-set adds support for the i.MX94 Display Control Interface.
+On Tue, Nov 24, 2026 at 04:19:46PM +0000, Karunika Choo wrote:
+> Add a separate device-tree schema for Mali 5th-Gen AM GPUs.
 > 
-> Thanks,
-> Laurentiu
+> AM_GOVERNOR controls GPU frequency. The GPU node does not accept OPP,
+> cooling or GPU supply properties.
+> 
+> Acked-by: Boris Brezillon <boris.brezillon@collabora.com>
+> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
 
-Applied, thanks!
-
-[1/5] dt-bindings: display: imx: Add i.MX94 DCIF
-      commit: d1768e57aed2739702092e6bb77b22842893f528
-[2/5] drm/imx: Add support for i.MX94 DCIF
-      commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
 
 Best regards,
+Liviu
+
+> ---
+> v5:
+> - Removed nvmem-cells, nvmem-cell-names, power-domains and
+>   power-domain-names. Add them when an integration needs them.
+> - Require a single unnamed GPU clock and drop clock-names.
+> v4:
+> - Pick up Ack from Boris
+> v3:
+> - Drop the $nodename constraint from the AM GPU binding.
+> - Require the arm,zena-css-mali integration compatible followed by
+>   the arm,mali-gen5-am fallback.
+> - Update the binding example to use the new compatible, three-cell
+>   interrupt specifiers, and a single GPU clock.
+> v2:
+> - Move arm,mali-gen5-am support from arm,mali-valhall-csf.yaml to a
+>   separate arm,mali-gen5-am.yaml schema.
+> - Move the AM GPU example to the new schema and add the interrupt
+>   binding headers.
+> - Add the new schema to the Panthor MAINTAINERS entry.
+> 
+>  .../bindings/gpu/arm,mali-gen5-am.yaml        | 63 +++++++++++++++++++
+>  MAINTAINERS                                   |  1 +
+>  2 files changed, 64 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am.yaml
+> new file mode 100644
+> index 0000000000000..d955476c99774
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am.yaml
+> @@ -0,0 +1,63 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/gpu/arm,mali-gen5-am.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: ARM Mali 5th Gen AM GPU
+> +
+> +maintainers:
+> +  - Liviu Dudau <liviu.dudau@arm.com>
+> +  - Boris Brezillon <boris.brezillon@collabora.com>
+> +
+> +properties:
+> +  compatible:
+> +    items:
+> +      - enum:
+> +          - arm,zena-css-mali
+> +      - const: arm,mali-gen5-am
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    items:
+> +      - description: Job interrupt
+> +      - description: MMU interrupt
+> +      - description: GPU interrupt
+> +
+> +  interrupt-names:
+> +    items:
+> +      - const: job
+> +      - const: mmu
+> +      - const: gpu
+> +
+> +  clocks:
+> +    maxItems: 1
+> +
+> +  dma-coherent: true
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - interrupt-names
+> +  - clocks
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    gpu@100000 {
+> +        compatible = "arm,zena-css-mali", "arm,mali-gen5-am";
+> +        reg = <0x100000 0x480000>;
+> +        interrupts = <GIC_SPI 168 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 168 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 168 IRQ_TYPE_LEVEL_HIGH>;
+> +        interrupt-names = "job", "mmu", "gpu";
+> +        clocks = <&gpu_clk>;
+> +    };
+> +...
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index bcade5bfbafe9..93ee837af9958 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -2404,6 +2404,7 @@ R:	Chris Diamand <chris.diamand@arm.com>
+>  L:	dri-devel@lists.freedesktop.org
+>  S:	Supported
+>  T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+> +F:	Documentation/devicetree/bindings/gpu/arm,mali-gen5-am*.yaml
+>  F:	Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
+>  F:	drivers/gpu/drm/ci/xfails/panthor*
+>  F:	drivers/gpu/drm/panthor/
+> --
+> 2.43.0
+> 
+
 -- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
