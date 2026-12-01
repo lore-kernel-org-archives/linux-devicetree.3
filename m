@@ -1,56 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796150930;
-	b=4rkfI2y7YgywuNs6W2NVZnhKrhxRDbFd1bC0frDh/twKH2yVqsAQ3Aq2lzyVOaxB9Qcq
-	 7+vu7gWb3E+LPz8BJT0Dt8JgTx6Rmer6y5rlDo4oG/OkwODPKG8NFjEZ9ZgCUdDxdpNZy
-	 ilIyGzIoSTz/7tJYTiXzmhn2JFWtYQDoAcVjDLIkDiYjpptP0cNPWsb1TRzuljITfP6gR
-	 Xrhp6dA9L4SVlRL2N9bvN7vryp/h1OKK+P5W0+sFCDJGrSquFMN/A+qz6xcr2WFHVJ8du
-	 cLWCp1C6fBi59oaMujpth4gD/ZIDb5YA0f4X+lv0+lM/GV8EDZKM5uEIwCWbV6GeeBA==
+	t=1796151448;
+	b=oLaS4uq5kvnfM3hiPJS2dUKNMQaBLAiEQxZ1MuJ846diV2zDiOu0nkA4D7Ow9xAUjlg5
+	 bcR2YnFGjqJohynXHXur12vxqTBSb0e7cjlgpPNvWZh8xZ0IH/alRHPV9ZpoiqCz9Ofs3
+	 aPPODWmSmo7/UlqGKEGRlMHhDliOAGo5xasZZXHQDo85nc0kmnn+QYwlhaGbznl8r8M/q
+	 2uwpwTm3tltMCzfC0Lcke/PwBvrYl4F1DsgD7J+Ol+I7Ad5QG0XbvWEWW02UDAXstjcdq
+	 8GeeF+GwM9KiGvXQa+yL1cIhrz+IvM1Lx9k7ehMua+eo7lrGjMFhZ1heCJGEWvd9a+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796150930;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=w1tFPBNiFo7r3o56PpCuMga8p2Jx2gzksQF+H+njt4I=;
-	b=zPJVU+fqeFjSesE6icaPnquMSTb0Nf8BP8Gqft4xGCPFhxlmA+QX2mxW8jBkN/4xwqCg
-	 wLH6Jsu82cWkQaxx/9WJrIpQK966PLttLRRovhqfcwVJOF8MN+WPRuAjFzt5IhKL18l77
-	 CjDMOh5ELHpy/gKWOJXdObnri/xoAuLsI2kJakfE8sLoUAsowLZnd1QTT8N7EuKhQ2U07
-	 6BsqZCKgs4+BLJLz7kIGEGE3IKCEKBhBQxrz091DjZHwlmHpF1GpUChmXsV/ypCbcPwz8
-	 iNabRzGEBRNzYkAtzkDVE6nAPM72Zytn0q77tE6VjFUJ6oYhwb5V0I9oBt0+59Yyzrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151448;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LVAvARAGp3S/cZb5q2KqheP6bzh0Kj3r7R7yODlnU7Y=;
+	b=ZYhdT/3rN3FQ3p2OlfkYP/N0Mt881ITaQ1wSzJvGeXGs+G6lAHoly/FxjfW60kZVMmsJ
+	 RxQf+jHjWRzRCJo4PXSQh0vF541dk/A/EYbmRBWbEDzt+zPJS+8z6hMXrTHcHacvMiRLd
+	 g4W7EvowrtXagWD8RE9RAWXvoOe7KCVFgFRuDwl23BTLTKsWZZtZ0yZ6vuYgUKDgjqPeq
+	 3MBnP7WLQoWaiiYcfBkCVhm72XKbP+Je4GoZ2NH+F9I+9q5ckFEUo6RY2wY8L/ajhXTJY
+	 8WuTGL8T0gnStEkD1TXi+uzQF+ovXrl9PhYzsLXkyifX+WlnGGyq3lkkKH3OcMBXecw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0QJhQPC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AwJdAd5v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D915606A325;
-	Tue,  1 Dec 2026 18:48:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36C17606A31A;
+	Tue,  1 Dec 2026 18:57:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0QJhQPC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6188A1F00897;
-	Tue,  1 Dec 2026 18:48:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AwJdAd5v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8471C1F000C1;
+	Tue,  1 Dec 2026 18:57:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796150929;
-	bh=w1tFPBNiFo7r3o56PpCuMga8p2Jx2gzksQF+H+njt4I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=T0QJhQPCLRfFcSGTpoCbaepK8a2G8F2fihhv//rzmgKkOYf6kdWfvl2n6rZqyg4HJ
-	 NnI7PJJyS8lxwP7C5BWcixyRLrme54wyOmqZXAFAcKFAzs/4ZmaJkQaI3kzuzglPBp
-	 kYJ1QHCrOVomaNmrIifF1VSdOZGs4MfgDRrpLpVPBCwrG6nBp2xEwHlGyGl0nrlVJI
-	 wN+Gq17yQWVx/J8I9yceMhbKWYMH5hIPA7jxl6qe3NGccy6SqdYXEosGhCGh71G0yJ
-	 J+bgRB/xtLtACCdAuACPPrY99nHv0iRYonf29PVLnif1uED6Ll0wrJ3B/o8SbD7KDz
-	 jaEKd0Zph2vIg==
-Message-ID: <sashiko-outbox-243998@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] hwmon: (max20751): Add support for MAX20754
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Debjit Ghosh" <dghosh@juniper.net>, linux-hwmon@vger.kernel.org
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261201183859.2704824-2-dghosh@juniper.net>
-References: <20261201183859.2704824-1-dghosh@juniper.net>
- <20261201183859.2704824-2-dghosh@juniper.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 18:48:48 +0000
+	s=k20260515; t=1796151447;
+	bh=LVAvARAGp3S/cZb5q2KqheP6bzh0Kj3r7R7yODlnU7Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AwJdAd5vHpPXb2B/NYbduCHjd8D1WVkqFkzZ2XK0XZc7V9UPnvP2gPnz/OrdFQ86s
+	 0gnRY3sxPFCB1Ak33HS7lEhGkvq3Hf4liuwvf1epHvGAVVUaj4vTxEblbMJFTaMmn0
+	 DAKA0iGYnHCg85KkN8qtRyRJ90QLuKai32KRL596VoJQInSGrqS4S6SqZw9haNk9bM
+	 WZAwc3X0iIvC4op8/7Zz4VQLZFTEbjgh2HlTwSZXpwKTcDgf5thvWEhoekV15Uzadh
+	 /djUE951rK6yD1U89EnJgMpvehzcYIjKn1quO5bTKlnrG1q9QZ+rnWWeA8K9ORXz94
+	 P8omHbpuWswsA==
+Date: Tue, 1 Dec 2026 12:57:21 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Jie Gan <jie.gan@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Mike Leach <mike.leach@arm.com>,
+	Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
+	coresight@lists.linaro.org, James Clark <james.clark@linaro.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>,
+	Jingyi Wang <jingyi.wang@oss.qualcomm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>, Leo Yan <leo.yan@arm.com>
+Subject: Re: [PATCH 1/4] dt-bindings: arm: coresight-tnoc: Allow
+ arm,primecell-periphid
+Message-ID: <179615144115.2775228.10745787120219872024.robh@kernel.org>
+References: <20261118-fix-tracenoc-probe-v1-0-0298dc5f05ac@oss.qualcomm.com>
+ <20261118-fix-tracenoc-probe-v1-1-0298dc5f05ac@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,111 +68,23 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261118-fix-tracenoc-probe-v1-1-0298dc5f05ac@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] docs: hwmon: broken max20754 toctree entry in
-  Documentation/hwmon/index.rst
-- [Low] hwmon: (max20751) Kconfig and sysfs doc not updated for MAX20754
---
 
-commit f8c1a12d192b45df3e5f2a2b4fe1c6ed4c75f02e
-Author: Georgi Vlaev <gvlaev@juniper.net>
+On Wed, 18 Nov 2026 15:01:43 +0800, Jie Gan wrote:
+> Reference /schemas/arm/primecell.yaml and switch to
+> unevaluatedProperties so that the TNOC device accepts the common primecell
+> properties, including "arm,primecell-periphid", as the other CoreSight
+> devices do.
+> 
+> Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/arm/qcom,coresight-tnoc.yaml | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
 
-hwmon: (max20751): Add support for MAX20754
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-This commit adds support and documentation for the Maxim MAX20754 PMBus pow=
-er
-controller to the max20751 driver.
-
-> diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
-> index ddfcd077d96e7..f6b489260b30c 100644
-> --- a/Documentation/hwmon/index.rst
-> +++ b/Documentation/hwmon/index.rst
-> @@ -173,6 +173,7 @@ Hardware Monitoring Kernel Drivers
->     max17616
->     max20730
->     max20751
-> +   max20754
->     max20826
->     max20830
->     max20860a
-
-[Severity: Low]
-Does adding max20754 to the toctree in Documentation/hwmon/index.rst break
-make htmldocs?  MAX20754 is documented in Documentation/hwmon/max20751.rst
-rather than in a separate Documentation/hwmon/max20754.rst file.
-
-[ ... ]
-
-> diff --git a/drivers/hwmon/pmbus/max20751.c b/drivers/hwmon/pmbus/max2075=
-1.c
-> index e85676433dca1..92103ca5b5758 100644
-> --- a/drivers/hwmon/pmbus/max20751.c
-> +++ b/drivers/hwmon/pmbus/max20751.c
-> @@ -1,6 +1,6 @@
->  // SPDX-License-Identifier: GPL-2.0-or-later
->  /*
-> - * Hardware monitoring driver for Maxim MAX20751
-> + * Hardware monitoring driver for Maxim MAX20751, MAX20754
->   *
->   * Copyright (c) 2015 Guenter Roeck
->   */
-> @@ -12,27 +12,47 @@
->  #include <linux/i2c.h>
->  #include "pmbus.h"
-> =20
-> -static struct pmbus_driver_info max20751_info =3D {
-> -	.pages =3D 1,
-> -	.format[PSC_VOLTAGE_IN] =3D linear,
-> -	.format[PSC_VOLTAGE_OUT] =3D vid,
-> -	.vrm_version[0] =3D vr12,
-> -	.format[PSC_TEMPERATURE] =3D linear,
-> -	.format[PSC_CURRENT_OUT] =3D linear,
-> -	.format[PSC_POWER] =3D linear,
-> -	.func[0] =3D PMBUS_HAVE_VIN | PMBUS_HAVE_VOUT | PMBUS_HAVE_STATUS_VOUT |
-> -		PMBUS_HAVE_IOUT | PMBUS_HAVE_STATUS_IOUT |
-> -		PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_TEMP |
-> -		PMBUS_HAVE_POUT,
-> +enum chips { max20751, max20754 };
-> +
-> +static struct pmbus_driver_info max20751_info[] =3D {
-> +	[max20751] =3D {
-> +		.pages =3D 1,
-> +		.format[PSC_VOLTAGE_IN] =3D linear,
-> +		.format[PSC_VOLTAGE_OUT] =3D vid,
-> +		.vrm_version[0] =3D vr12,
-> +		.format[PSC_TEMPERATURE] =3D linear,
-> +		.format[PSC_CURRENT_OUT] =3D linear,
-> +		.format[PSC_POWER] =3D linear,
-> +		.func[0] =3D PMBUS_HAVE_VIN | PMBUS_HAVE_VOUT |
-> +			PMBUS_HAVE_STATUS_VOUT |
-> +			PMBUS_HAVE_IOUT | PMBUS_HAVE_STATUS_IOUT |
-> +			PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_TEMP |
-> +			PMBUS_HAVE_POUT,
-> +	},
-> +	[max20754] =3D {
-> +		.pages =3D 1,
-> +		.format[PSC_VOLTAGE_IN] =3D linear,
-> +		.format[PSC_VOLTAGE_OUT] =3D linear,
-> +		.format[PSC_TEMPERATURE] =3D linear,
-> +		.format[PSC_CURRENT_OUT] =3D linear,
-> +		.func[0] =3D PMBUS_HAVE_VIN | PMBUS_HAVE_STATUS_INPUT |
-> +			PMBUS_HAVE_VOUT | PMBUS_HAVE_STATUS_VOUT |
-> +			PMBUS_HAVE_IOUT | PMBUS_HAVE_STATUS_IOUT |
-> +			PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_TEMP |
-> +			PMBUS_HAVE_TEMP2,
-> +	},
->  };
-
-[Severity: Low]
-Should SENSORS_MAX20751 in drivers/hwmon/pmbus/Kconfig and the Sysfs entries
-table in Documentation/hwmon/max20751.rst also be updated for MAX20754?
-Kconfig only mentions MAX20751, and Documentation/hwmon/max20751.rst does n=
-ot
-document the temp2 attributes enabled by PMBUS_HAVE_TEMP2 or note that the
-power1 attributes apply only to MAX20751.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201183859.2704=
-824-1-dghosh@juniper.net?part=3D1
