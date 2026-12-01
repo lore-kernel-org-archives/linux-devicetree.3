@@ -1,98 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796117730;
-	b=2gcyGYuFxj93fVXGbv6Ghyx8KNfD5XDBWdPRAwzLAGVYz7DYhOftM1vRw5YK24v2Minj
-	 Br4RZtDSfYOT6kG/2Gqo0N4rtjDpN8pabCmewlht2htAuYv2JS07tT+4rnDuPgwJ1KPjj
-	 4PcaQQekjQtKAhn3+WxKnwFpliicqi6MoS2BNJYZLJAOvzi2Z8ILn307kW4PFHcB6aOBy
-	 eiodbNL09ODJlb7zt/2XhHTZMQ5CCzrnsLXgoFY/h/tu6XxYzuJQQ2utC39fx8NdtpIwt
-	 rq4lY0nq0Pf3DZ8B0DGekRiejtc6/g7URJaGz4im8DYSGOLSejwQcM1/irCX++hboPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117730;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=WVFcmYGAAKOUD/GLx5oGIHt1sfn2T9eROV/ocu7eXuk=;
-	b=jYq+dxzPaWXZ/rsd/DdZDuUiegoGccvKIZHeSP3otWIatJs0kWhwfoAPQWz0RxITGvTb
-	 AXPeJUuFaOTJRN4SWKol7MULsZpcOSZ/Okb8wUHTX90q1t6Creh9IQQp0krr+fq5pacG6
-	 HfyFsN1MUj8kTAcd3CWfj/OHngGY98PxIX6xYEElwq6+VnTiDT12yv5WZXhl9gO05zUpL
-	 zg9gexjx7q4ijie7GtSrPFBVHyXw/WHUyjulc7FOA5BB40DnvAi7u8dbssJXv4hRKaB0x
-	 K2P1pOPqEi1NUPFVO/18T4/7x2jz9M162XUn/+9zJAzGFjQOOl1eVlXfn1k1GV2OH8A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="Mw4Rsa/w";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796117768;
+	b=muPrI01zIJ0nBnf2UxGEqobLeUgeJGc4CoXQMn8nM+i1kfe3v+5/MrMlga4YP13Ib8sA
+	 NRgmk/4WibQ3iugoX9HMlLVC4pOOWCOQGnaj4ya1hJDIbkKktYMaJMf+uzXQjeanrzvaA
+	 LxQ8bW17848rusrrM7Jazg77wjNvEQl17DiTD7Mb4/lBBSDeKXW7EuPScQetnSmBc9KLl
+	 HkOctnxU6s/WI1UFu+exhQOu9avOek+q61F9orxmY0Fgw91WmrdGYZLPqEw3CSUeN+H88
+	 rHihDMzJqFtLRKE9M/xwy1Z9WS0C/5lD0gHo7dmj1VJHvK2n8iHa0yjDllvWgKcwuhQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117768;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-MTK;
+	bh=kEjpEBER09MT4nu6yfGMqVjx+/1NNEG4ojArkVjKOVk=;
+	b=qYNdSRuNzXiv8TKvRbL4sfEYV2nbqTRFh37c7QW3ZMjqcNLyEfo8NrKVstG5WzHkbQRA
+	 QIqOJIrDt0csuMpjf93BU3fYhS1dfczqIbHckB1blLzkE579R08qvx5iHPF6JCO71JQeJ
+	 0BVU4v/7L5WHH5AnE1PUcYymTpR9r9esWWj5AcjfQF0pqCoimM4m2S971qoyC2MswlvOW
+	 zSmUQqumdPc6Dw2dhj7ueVbl2/YtYra1MBRLOsgDMkhAmGcye5OlzFCFzAsY954csA72u
+	 wV8kzUKVhTPhBhSbcldN8jFLn9vAhuPuHQr4J4gr4PC2VWCAM4j90Q3s4/LXpSoz3kg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=airoha.com;
+	spf=pass smtp.mailfrom=airoha.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=SeTif4PP;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 762DE606A325;
-	Tue,  1 Dec 2026 09:35:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 762DE606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA748606A31A;
+	Tue,  1 Dec 2026 09:36:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA748606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=airoha.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=airoha.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Mw4Rsa/w
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6D4B9201B44;
-	Tue, 01 Dec 2026 10:35:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796117727;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WVFcmYGAAKOUD/GLx5oGIHt1sfn2T9eROV/ocu7eXuk=;
-	b=Mw4Rsa/wvzicmdTSyyO2UzKJQCjOPBTyv3cbFn41hVogEEwlg4tpIatqMS4pDDqxcadm0l
-	QuovS+HUqLYKScKj7fLZb9QQ2LGKikS+gJ1/IyC/DtMufKcg4Jj4QFj0UCoFw7fP5ugG1X
-	WmNcWvZAKgu4k+qBeXE8w6AUgOWFFFw43o1FMVnaWZa5Pg0asZm9FEoFsDg+RBj1TwIkup
-	GK17RyOEjiexHQulNOdbDY8hZgLgkHNkFYv+EPqZFiqs6/wD2AFo3WzrLbUvlGupaUaGyH
-	fGrgwCHMvhVmyIiUIeJ1qdqXZPhY8H4DnCNib8RBNxlr+EAGjjwYHuBFA73uUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796117727;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WVFcmYGAAKOUD/GLx5oGIHt1sfn2T9eROV/ocu7eXuk=;
-	b=cI6l3LC43fN9ZQlmh4RHhpB6lOJjruskeIrXcRdHa8JPC6FwvLaa7DDspn8Rn47TMxbRHK
-	5PERB2/dEVXh22eocCXiFPQ2FZhpFuJXZtDuP4mMqvSi4CrESdqFr3L6YMCfspdfkTXUB7
-	wIff0cr4/ophO6otuntI/xM614w2EOjsYPQC4DUqfI3k+sAUdG2sNvoEnhY/J2IpfZtyAS
-	lFlInJRNmCgaJCTTaQem3Rg09dGesefIfVbOfMyGa9kCH9ZAiDGelekB0sajbvEfVIWvg6
-	vtTFso58swEsAspq44UfPlLt3AkSdDzcpBSpfKZHYJbspaaT4sQ4Gkks260c/g==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796117727; a=rsa-sha256;
-	cv=none;
-	b=SqeVlprvAe95edQoPu58mpxIRBZj4K5Hm+nEFATZt2lwgSkDIypiXwmlVkH8etLRHgPBsf
-	FOhiyNMYIGJx2Od6J8slNRPtHLw8dH9Nn1IP66vRkuQpK4oHaJxTiha7vSLNc1yPchNZBe
-	K61dGeCVoZsXlD+Ikv9FTUcRkIK2o0KTWUAstaOip92an/wSaUQKVMemGNETsoFTSE5gfm
-	lU/BDSnAe5zYW7IteubN0zv201z9yZRrtrb9Jv8U2lqntrHRnb8IHQQlqa5xUMzIcEvY2N
-	RDbrSfsGoSFFQg3yKrfMlYjeG7fC6eR66+3qyb+qYGI7umAp3UfQrljTgBQnmg==
-Message-ID: <2207b7c56435ea79eef57fb2b2152cd5cbbabf3e.camel@pengutronix.de>
-Subject: Re: [PATCH v8 6/9] phy: rockchip-samsung-dcphy: Name the
- transmitter helpers and ops
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Jason Yang <jason98166@gmail.com>, Vinod Koul <vkoul@kernel.org>, Neil
- Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam
- <mani@kernel.org>, Rob Herring	 <robh@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Conor Dooley	 <conor+dt@kernel.org>, Heiko Stuebner
- <heiko@sntech.de>, Guochun Huang	 <hero.huang@rock-chips.com>
-Cc: Michael Riesch <michael.riesch@collabora.com>, Sebastian Reichel	
- <sebastian.reichel@collabora.com>, Bryan O'Donoghue
- <bryan.odonoghue@linaro.org>,  Quentin Schulz <quentin.schulz@cherry.de>,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 10:35:27 +0100
-In-Reply-To: <20261127-dcphy-rx-v1-v8-6-9ddfef99221d@gmail.com>
-References: <20261127-dcphy-rx-v1-v8-0-9ddfef99221d@gmail.com>
-	 <20261127-dcphy-rx-v1-v8-6-9ddfef99221d@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=SeTif4PP
+X-UUID: 9eda0504ed6a11f1b9cf3d4034dccee2-20261201
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=In-Reply-To:Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:Subject:CC:To:From:Date; bh=kEjpEBER09MT4nu6yfGMqVjx+/1NNEG4ojArkVjKOVk=;
+	b=SeTif4PPEGPHAohSW6ir6ztL92MJvaRUNFZ3YsOssVhwcLCG46suoXhQNWFaKCseesibzi2/lw6typ6Rcsgrsh+w7B8qEzxuL0JdfsmBLPRp4VPbrayOL2O21Rcu6SoG58XIR7+a+JDrS9J/K9q3pH8CjSfRAI33YWWb2Fxn9V4=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.21,REQID:2e51f95a-7ce4-4b02-b47d-f129953d25e4,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:b0318ac,CLOUDID:cc359731-f289-4656-bb36-27baf4489f11,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|836|865|888|898,TC:-5,Content:
+	0|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 9eda0504ed6a11f1b9cf3d4034dccee2-20261201
+Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw01.mediatek.com
+	(envelope-from <zhengping.zhang@airoha.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 2066106761; Tue, 01 Dec 2026 17:36:01 +0800
+Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
+ MTKMBS09N1.mediatek.inc (172.21.101.35) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 1 Dec 2026 17:36:00 +0800
+Received: from mediatek.com (172.18.153.129) by mtkmbs11n1.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Tue, 1 Dec 2026 17:36:00 +0800
+Date: Tue, 1 Dec 2026 17:36:01 +0800
+From: Zhengping Zhang <zhengping.zhang@airoha.com>
+To: Linus Walleij <linusw@kernel.org>
+CC: Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>, <lorenzo@kernel.org>,
+	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+	<brgl@kernel.org>, <naseefkm@gmail.com>, <benjamin.larsson@genexis.eu>,
+	<linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<lei.dong@airoha.com>, <ansuelsmth@gmail.com>
+Subject: Re: [PATCH 00/12] pinctrl: airoha: configure GPIO muxes explicitly
+ and fix pad mappings
+Message-ID: <aw6VAQ0PjrKOgsd3@mediatek.com>
+References: <20261110094339.749110-1-zhengping.zhang@airoha.com>
+ <695991a0-ae67-4ce0-9b92-f191ae97a468@iopsys.eu>
+ <CAD++jL=_q3SWsh6AW6PLOC=h-z-h-N8AcC8SRCPVKsbzEPktfg@mail.gmail.com>
+ <av_rHJ5W-mq3UAZ3@mediatek.com>
+ <CAD++jL=RtUDro-BMUfpi3pz8GqDL6_MQ3ZOUxw4_973AyHacYg@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,48 +89,28 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAD++jL=RtUDro-BMUfpi3pz8GqDL6_MQ3ZOUxw4_973AyHacYg@mail.gmail.com>
+X-MTK: N
 
-On Fr, 2026-11-27 at 15:47 +0800, Jason Yang wrote:
-> The block is a combo PHY: it exposes a transmitter and a receiver, and a
-> later change registers one struct phy for each. Prepare for that. Give
-> every helper that programs the master lanes a tx_ prefix, and move the
-> phy pointer, the lane count, the master reset and the PLL state, which
-> only the transmitter uses, into a struct samsung_mipi_phy that the
-> receiver can have one of too.
->=20
-> Name the phy_ops and its callbacks after the transmitter as well, so
-> that the receiver can bring its own rather than share these.
->=20
-> No functional change intended.
->=20
-> Signed-off-by: Jason Yang <jason98166@gmail.com>
-> Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
-> Tested-by: Quentin Schulz <quentin.schulz@cherry.de> # RK3588 Tiger CSI1 =
-2-lane IMX219, CSI0 2-lane OV5675+DSI
-> ---
->  drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c | 193 ++++++++++++----=
-------
->  1 file changed, 103 insertions(+), 90 deletions(-)
->=20
-> diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c b/drivers/=
-phy/rockchip/phy-rockchip-samsung-dcphy.c
-> index d6acc3e2d448..7a62db810d4b 100644
-> --- a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-> +++ b/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-[...]
-> @@ -1596,9 +1608,9 @@ static int samsung_mipi_dcphy_probe(struct platform=
-_device *pdev)
->  	if (IS_ERR(samsung->pclk))
->  		return dev_err_probe(dev, PTR_ERR(samsung->pclk), "Failed to get pclk\=
-n");
-> =20
-> -	samsung->m_phy_rst =3D devm_reset_control_get(dev, "m_phy");
-> -	if (IS_ERR(samsung->m_phy_rst))
-> -		return dev_err_probe(dev, PTR_ERR(samsung->m_phy_rst),
-> +	samsung->tx.phy_rst =3D devm_reset_control_get(dev, "m_phy");
+Thanks for the clarification. I will address the issues, and post v2 of
+the series.
 
-Please don't use devm_reset_control_get() anymore. Use
-devm_reset_control_get_exclusive() directly.
+Thanks,
+Zhengping
 
-regards
-Philipp
+On Mon, Nov 30, 2026 at 10:18:52PM +0100, Linus Walleij wrote:
+> On Fri, Nov 20, 2026 at 7:39 AM Zhengping Zhang
+> <zhengping.zhang@airoha.com> wrote:
+> 
+> > Thanks for the feedback. I investigated the formatting issues on my
+> > side, but have not yet been able to reproduce the problem.
+> 
+> Maybe something transient. Ignore it, fix the issues found by
+> Sashiko and others and repost the series. If b4 can work with
+> the series then so can I.
+> 
+> Yours,
+> Linus Walleij
