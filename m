@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196410;
-	b=JBfCT8oSVSJASwr3Ar1ehtr+c0wIlWAUaE6dDoEoKZ3V//h9qxEQOsxEtqdLP93F3E9o
-	 z3uI8ke5QWbOiU85r0gV1ltjySFm03o2+WUgdpF/VPsIA00KZjQJJejyO/CObS8gVhgV4
-	 jD+BmMhHUQsF3/n+pvncaApkLSq9p6uZ0ROvQEWCHSn1tSUF2MBIYI5bI352obkUTFqTh
-	 JlVZMvNbIg60CEB1MkSOi4mvt92b8jCXolCAjifUqKy45HAdrZHizDWNNbAav6FRNfFze
-	 +YrQGfvCCcpdj7jq6Q+Pb3+XtbiBCMh+lF6TH0shp0y51dSs07lbeINC7PYgiDkq1uw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196410;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nKnB7fJvjep0KZ8/vETw3Z4BKI7BN/J9Fixt/0WNCTE=;
-	b=1Wg2Qh+oNCHCxY53ybQ4i+aQJUcZJ0+WCwimub8VY9EyqyHE/yO1JG+scXzCDCciUw6C
-	 pYIzSQ9EevDvU/j/2W+Api6CyFQUHJGiXy1e56S/uk72bu+OMWUm8Dex56M2dUnRaCQr/
-	 YpUIF9od2zhaZsuorifbqu6dfCRKFKkOX0E5nnxckD8SrvbRfioSVu8JNW79WtBfbtso3
-	 ycz0VrBRwKoriqZc7blxBuCYWeRhoMinODsAtRyxwGT6AILEX5VVFFZwZVHkiNKglCImd
-	 8pgKcznVR0SJ52YNN7zJyEjFG7IBoyzVm5DcZgMkSC2wULbec30sUkcX5M/XyOSYQ8A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcJPLARo;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796196640;
+	b=a3cP99zM0mOXbF2z242laUdcsHCbbQ5pa3ojt68XDxQko47I6sbxsmGE13g8IvyJG1y/
+	 uJBAW4UxEZ0px+lTLfnzaP6c2MkUXrKbNHna1dPwjOHFqgvpEPrMP+FuAZCcbW8mmdjNJ
+	 OvsN2v86Rmy3kDXvquICSXapEHjvdFacj50o/OVinWgD7f0dLoqedopmo2d0GJLu1vrlr
+	 M57oXr3Re9Drk4RXVqLBMutn1mBJSOXNiT91gBb8vllqGYaKL2391xTYyAUwSN6r3OvmL
+	 mvOkTho+0JNowlC9KD3Yf1SlbL5lu9GR5LtErPA/UyurPaCBO6ykIOzkTbji5FkwiyQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196640;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yR7aSyH0YA2C2AS+6Ys3lVjOBz4p9Dpu8+K2DZ+hWvQ=;
+	b=DDFPk/gsmtss200JXQgUio0bAgPfT2rHm+yBkOTaBs+2hXTHcRiL3YF7vUL8QjxdWoT6
+	 4hO33QYZlfRc7lzA3Q7oi0BmOgG3cEdt2XJExRmEa6THnIBHNHr+0b6jixQBfU6bQMB9I
+	 VZV7WwkxShKWoEkJDoluRRAaYBcundx5/9AFm85iFksKWTMMnJ/8f6AHqU1oVTxRDC7Pu
+	 88vKsTv+dTIBWGl4OfggZjEfRRB0xAaWfFKRdRDGoMcsdxyLTWu3JNo3iBlasf11bsUF9
+	 2FUb1hKp88yY3YvizkwOI3i/T7IbaWvzY7SxTbSWtq3p83a+k6Z6cy6qpJVOCTEBOvg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZidGnJiq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF1E9606A330
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 07:26:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB25D606A323;
+	Wed,  2 Dec 2026 07:30:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcJPLARo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2422F1F00925
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 07:26:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZidGnJiq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796196640;
+	b=hygZ0Lrm+V25I9JATSulTOEJnijgcn4TPJx4WEBxaVBE3+FybV6PLcWeUDJyDIrOCy1p
+	 OMSN7gDrG6Qrx4lcXYvB9N6cIXcVhk5rOSSSLNS95+mTCFBMViZvfSN8h/UwSE2pZsa/x
+	 LUd7JbyfGfpyQaqdb4RnXGC1TJzIDhU41ahaCnpfOrmfcOAf/Hbi+tIxFx/aie8Iwflbd
+	 Z+hgub0sQcfQMK3XT/C7wlKkEexa/zrHru/2dnH8tx07z6xwX+QvEU23rB2f9FzP/lf4q
+	 cnq2BcluZiw6bw+7PDe/VaR7b0JolVTeaMRRgiC5z8i5F6oylndX0tzl8A+Q/SG42zw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796196640;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=yR7aSyH0YA2C2AS+6Ys3lVjOBz4p9Dpu8+K2DZ+hWvQ=;
+	b=jaRsraUswjGCuLW1+0hLKIKmMiTRbv/XJcq3h4/5cR5mDVNcQRi/YVrQSc4JD2sCbhMm
+	 b7BVJvKg1KNqd+gvl2CiYHRfwrFU9MATn/nHIPa4EXYTDQKEBJOdiNlcC1JNxEII1uKN1
+	 hlR29coG4j8+rGuAxjg3vnPx2GsjdiI1V0z8gBE66sSNFqkUNScEDOdb780CFZXVptJSt
+	 iGUhhKIxGe2jfRWI1AS0yNkZQPPSI0TeJSmyUNQz4e/6W2x8QmE0VmfoupQsEMzUBYU8K
+	 eHgkdeIQKWumiZVwnwV/UiwIyUIkT/CXQJLSl/13S8NEM8C/kp30FwQ9iryG3CF9S7g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E2C921F00893;
+	Wed,  2 Dec 2026 07:30:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796196410;
-	bh=nKnB7fJvjep0KZ8/vETw3Z4BKI7BN/J9Fixt/0WNCTE=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=NcJPLARoJPyUiKysf6mtO9hUfB+x8pqf2OJyHf0xF2PNbVoiaVDS1lASmeNMVa98u
-	 +UgtexHL1lMidpXGyTXGxnFYPcHyXM8GfuC52kLHNTTJwLkjWSFNIzH+ymTxEUGt78
-	 NM9Hp21pUTUdzkE4tAUPBGsnvAN5C9B2JhQfQkxDPs1oZgvZl4MyFvwixktDk1WKMG
-	 /imJ7baJIvJGe03etM6jmS8zfpYCb0xk7o1GWyl1ZxS0H5vpsf8likuUxaPwTrWceT
-	 H7unz4omF1yBN6/y1ErsfPGPkTGBW6eaNEg4Y+PMzGhTGTF87CHhtVX5r1mKEZmKzP
-	 /jMJZA2O/nEjQ==
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3ae5ab4fcdcso95990801fa.3
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 23:26:50 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGYT2KVkXt7CeIV8ZUCQ+RBrTrF87uQIyGanr+UyuAHGl3zxwhezTnUEj9FEHa9XcNvXX5Ui7rxHUkG@vger.kernel.org
-X-Gm-Message-State: APuU4Z9LZtVPWr57KS2fyg4c3b0z+kkwpsfS3y+FpSbrgc+ocEka8xtj
-	vl4uO+mf49bOsse3xMej4ErbP/5vwH9KEPhbbl+NOsuaW9DMlTh5HtS0dxnXhHP9RS75Bv+1HFK
-	n7UH28RFG+4MYyDSNn4pNDfrYsH48pnU=
-X-Received: by 2002:a05:651c:421c:b0:3ad:f19b:f8e5 with SMTP id
- 38308e7fff4ca-3ae7f9f45cdmr91887421fa.17.1796196408598; Tue, 01 Dec 2026
- 23:26:48 -0800 (PST)
+	s=k20260515; t=1796196640;
+	bh=yR7aSyH0YA2C2AS+6Ys3lVjOBz4p9Dpu8+K2DZ+hWvQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ZidGnJiqA+VmWtoAZUYdlKdCLbdWx4UM8GORhvfj17UWj/74NrQkKVCXB4OXA00Xy
+	 jT9eJnaLwVetqaF9zWegYiNsdaDVztNDVcHw7gy+0SyyFR61wgzzRcNn4HwBQH8STS
+	 bUgIo0qCUPV3bYYrUANJjeFZipShxdMkuS9fZ4TGfkmrnp2JDj6S16j/+LNNRLIPuP
+	 22gy2D+yQArzemk0uV1rxeGdIaOyLQqIO20QuHI5TBsCl9Un0tsufW+6raRlXUbAfe
+	 RfdHr8m4Git4Om10T9ETiiH6a7KPq8inJEqq7/UQfdVtlK8QA46le4n5ZsOyAlpiwX
+	 Njf8rYGLiVJXA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 40CE64F2D6;
+	Wed,  2 Dec 2026 07:30:39 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Wed, 02 Dec 2026 07:30:37 +0000
+Subject: [PATCH] arm64: dts: rockchip: Lower the SPI flash frequency on
+ ROCK Pi 4A/B/C
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,80 +83,105 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260913145527.18148-1-iuncuim@gmail.com> <20260913145527.18148-2-iuncuim@gmail.com>
- <20260924151758.GA75925-robh@kernel.org> <36bac55b-c7e9-40e3-b376-fb8d163fcd40@gmail.com>
-In-Reply-To: <36bac55b-c7e9-40e3-b376-fb8d163fcd40@gmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Wed, 2 Dec 2026 16:26:36 +0900
-X-Gmail-Original-Message-ID: <CAGb2v658Yd0pyUV1+=yaY25i30mVVs2kPF32TCRN6Djs-H0wxA@mail.gmail.com>
-X-Gm-Features: Aa3M54pwdELyFhgavk2bxvspHbOKEDMkVA9Lkm4BW2BMcAkvn80X5_MaPGh2CEg
-Message-ID: <CAGb2v658Yd0pyUV1+=yaY25i30mVVs2kPF32TCRN6Djs-H0wxA@mail.gmail.com>
-Subject: Re: [PATCH v6 1/5] dt-bindings: thermal: sun8i: Add A523 THS0/1 controllers
-To: Mikhail Kalashnikov <iuncuim@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Vasily Khoruzhick <anarsoul@gmail.com>, 
-	Yangtao Li <tiny.windzz@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Lukasz Luba <lukasz.luba@arm.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Philipp Zabel <p.zabel@pengutronix.de>, 
-	=?UTF-8?Q?Juan_Manuel_L=C3=B3pez_Carrillo?= <juanmanuellopezcarrillo@gmail.com>, 
-	Andre Przywara <andre.przywara@arm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-rp4-spi-10mhz-v1-1-1aaeeee61442@iav.lv>
+X-B4-Tracking: v=1; b=H4sIABzJD2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIKFbVGCiW1yQqWtokJtRpWtuYG6WbJFobGRmmaIE1FNQlJqWWQE2Lzq
+ 2thYA1NP5PF8AAAA=
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Stefan Nagy <stefan.nagy@ixypsilon.net>, Dragan Simic <dsimic@manjaro.org>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2878; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=mQfz5XksPxkM/3p5lYr4bYSQ+5uPH96rDXeoV4fJAIU=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNn8J+XOGp3YuHFj8EOreqYLh+42+qo73XA1DFNVuR55i
+ +2K/eq6jlIWBjEuBlkxRZYJhzRuZSy5+tffw/wBzBxWJpAhDFycAjCRH80M/1Sb3//fE7/s0LYY
+ tmMhanFnso4cXGU7vVo1Ore7Jfqk6XxGhrZgTd1bZ28ULfNIP3238fzxnpYUDtXzrLt/fDzXKLZ
+ 9FgcA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
+Content-Transfer-Encoding: 7bit
 
-On Thu, Oct 1, 2026 at 11:30=E2=80=AFAM Mikhail Kalashnikov <iuncuim@gmail.=
-com> wrote:
->
-> On 9/24/26 23:17, Rob Herring wrote:
-> > On Sun, Sep 13, 2026 at 10:55:23PM +0800, Mikhail Kalashnikov wrote:
-> >> From: Mikhail Kalashnikov <iuncuim@gmail.com>
-> >>
-> >> Add dt-bindings description of the thermal sensors in the A523 process=
-or.
-> >>
-> >> The calibration data for both thermal controllers (THS0, THS1) is spli=
-t
-> >> across two nvmem cells at different offsets, requiring the two cells
-> >> to be read and merged. To maintain backward compatibility, the name of
-> >> the old cell remains "calibration" and the new cell is named
-> >> "calibration-second-part".
-> >>
-> >> Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
-> >> ---
-> >>   .../thermal/allwinner,sun8i-a83t-ths.yaml     | 34 +++++++++++++++++=
---
-> >>   1 file changed, 31 insertions(+), 3 deletions(-)
-> >>
-> >> diff --git a/Documentation/devicetree/bindings/thermal/allwinner,sun8i=
--a83t-ths.yaml b/Documentation/devicetree/bindings/thermal/allwinner,sun8i-=
-a83t-ths.yaml
-> >> index 3e61689f6..792081af5 100644
-> >> --- a/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-t=
-hs.yaml
-> >> +++ b/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-t=
-hs.yaml
-> >> @@ -24,6 +24,8 @@ properties:
-> >>         - allwinner,sun50i-h5-ths
-> >>         - allwinner,sun50i-h6-ths
-> >>         - allwinner,sun50i-h616-ths
-> >> +      - allwinner,sun55i-a523-ths0
-> >> +      - allwinner,sun55i-a523-ths1
-> >
-> > Why the 2 compatibles? What's the difference between them?
-> >
-> > Surely this has been asked already, but nothing *in this patch* answers
-> > it.
-> English isn't my native language, and I don't quite understand what
-> you're asking. It would be better if you just said, =E2=80=9CI'd like the=
- commit
-> message (or somewhere else) explaining why two compatible string are
-> required.=E2=80=9D
-> Thank you.>
+From: Igor Velkov <iav@iav.lv>
 
-Any chance you can send a v7 with a revised commit message?
+On a ROCK Pi 4A (XTX XT25F32B flash) running v7.4-rc3, reads from the
+SPI NOR flash come back corrupted from 16.5 MHz up. With clk_spi1 at
+198 MHz, three reads at each of 9.9, 12.4 and 14.1 MHz match a 4 MiB
+test image written at 9.9 MHz byte for byte; at 16.5 MHz every read
+differs from it in 90k to 450k bytes, and at 24.75 and 33 MHz the JEDEC
+ID reads as ff, so the flash is not probed. spi-rockchip caps the bus
+clock at 50 MHz and divides clk_spi1 by an even number, so the 108 MHz
+now in the device tree becomes 49.5 MHz. Raising the drive strength of
+the SPI pins to 12 mA, or setting rx-sample-delay-ns on the controller
+(5 to 45 ns), does not make 16.5 MHz reliable.
 
-> > Rob
->
+A Helios64, with the same SoC and SPI1 pins, reads its W25Q128 cleanly
+at 24.75 MHz, so the limit is not in the SoC or the driver.
+
+Go back to 10 MHz, the value used before the commit in Fixes. Tested on
+ROCK Pi 4A; 4B and 4C return to the same earlier value.
+
+Fixes: fa16d7a820e4 ("arm64: dts: rockchip: Increase maximum frequency of SPI flash for ROCK Pi 4A/B/C")
+Cc: stable@vger.kernel.org
+Signed-off-by: Igor Velkov <iav@iav.lv>
+---
+ arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4a.dts | 2 +-
+ arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4b.dts | 2 +-
+ arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4c.dts | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4a.dts b/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4a.dts
+index 32d6bce5e3d4..f2530339593c 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4a.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4a.dts
+@@ -19,6 +19,6 @@ &spi1 {
+ 	flash@0 {
+ 		compatible = "jedec,spi-nor";
+ 		reg = <0>;
+-		spi-max-frequency = <108000000>;
++		spi-max-frequency = <10000000>;
+ 	};
+ };
+diff --git a/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4b.dts b/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4b.dts
+index 55285c7c6e54..672ff0b1eb6c 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4b.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4b.dts
+@@ -37,7 +37,7 @@ &spi1 {
+ 	flash@0 {
+ 		compatible = "jedec,spi-nor";
+ 		reg = <0>;
+-		spi-max-frequency = <108000000>;
++		spi-max-frequency = <10000000>;
+ 	};
+ };
+ 
+diff --git a/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4c.dts b/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4c.dts
+index 5dc5505b58e2..12d4a4d95783 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4c.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4c.dts
+@@ -49,7 +49,7 @@ &spi1 {
+ 	flash@0 {
+ 		compatible = "jedec,spi-nor";
+ 		reg = <0>;
+-		spi-max-frequency = <108000000>;
++		spi-max-frequency = <10000000>;
+ 	};
+ };
+ 
+
+---
+base-commit: 3e016cc87fb9ff7b4174f9338cbd31314428c1a7
+change-id: 20261202-rp4-spi-10mhz-7076c8a3269d
+
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
+
+
