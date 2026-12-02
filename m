@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.203
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200460;
-	b=sQr7+YMrTFM2KSsDlgOM8ngO+q3W3s0HjZRjk/m6iXdAxlyCa1EdiTmW/SCFScE4+HJD
-	 OzdslCeiT0BS6HmFePhPo3SUsc5oZPE69Doq4gfz3y77T7uEt6Zs8kkgNfbQzY5/rcciv
-	 BMSbPxuDY//ukMqvaZ+2wrHcrh5/vATDktmUrsmMNVGPnIc0KfY3tLQJFn99q2VafD9Of
-	 nyEbJPAsnqwuN8Zj00srMx0s3FBRqO1p1d2yNro9/K1v5yK828574E0eVTfPMmR4gzNAC
-	 IGnijtd8N7eQsViGxv499AfJqQG21K0h9ZiKwMZbHPGO7xYjRAUZOldXi6pgDCdUsaw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200460;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1IpYluGAPNKH+NZrwWEbTgwstlqUmj2L/Ys67fAlJjg=;
-	b=RgF2wZsMLP/ZCcwhxCNZ7uIl15bxzpXxjzHm+cAkEhm7SzM1xGCD06j6/quf+jk7ufCG
-	 pGu8Zzw2YMGhUoUmaedXnFD++glKepJ6WK0FchOQUKrltiww/LnL2wjsUIErj+n9Zh2kg
-	 DmvmZnK6H7F2ApMdFrC/aQQct8bgmruzawbhPH3FqAqBV1g+XNHwNmmVRZA+Xowl4F0A3
-	 3gzfMB9huC3ph3O4JKhpoj8hB6oH/BX1oP/3cvT4PF4/KaCnmi1ksZECRCZqJpQDv3HKe
-	 dmHB1nIN17gbqphGpv5Uly+VZeI2Ylba1TQ9XQk+zi6K1ozzj2zfzNPWNVG5bd9StbQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PZNOEMED;
-	arc=none smtp.remote-ip=74.125.227.203
-Received: from mail-pi2-f11.google.com (mail-pi2-f11.google.com [74.125.227.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796200721;
+	b=ortGR1DptyI1mQaREBgs9eIIV+8kOzBOPqMqwwi9tYfCaIXgpVd/JA7h9UFsNlV50SaT
+	 nKb1C6K8jN5Y1UH8OTPdIR0VDB/C6k6IUsvcGz/s/W0aVlOxNQ0QLgOpHXZhPD7dba1zB
+	 ZfojqkGrh/RxcNeobqB15Mh47XrShDm1S833RwUzB6GAPgx9Cm0oZgahGXObsZ5NMT/wa
+	 r0XrYfJM9Dh2/wP5vdklr4ugTWDEy4Ls904VBxQu2VPOAP4iUgHNTrPf1zOnzMqhdNrnz
+	 CT2ZRqdVRf33fOU+0vFAdOnfZOUCk/t3sYdZ+ZBVnKZvpC4SQuSfFXhhEt6ayaO3aug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200721;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Y6jdPIWCwRJYpWzLz9mGjewXG2It3IPrHWTmlPO+dXs=;
+	b=ShemGgzOjh4QZQ3fTMrEcsOb9XovmxGMvfwEV2rKKGC/IRy5M73EmSjdZKCAeeoRakGf
+	 0LavsVoobmIvnzYGPgPeTKMByugxtOsDWWD0IRmdxz104oGErv/XR0KE81pIRGILjIyTQ
+	 BuZtI7abH4ut3kUkOTdM4IdFIkDGvoSx9gk3+5/QnNSC3Xaa4xDqOpXOZ39xOk7QL4a3q
+	 WLuyhKRozr7SoXW71o5iFd1DRy++48gTqfmmqV2L0gEyAPM3H4nOrI21hw0H+tlCdLxPy
+	 m67xMIVYL8WeqQSKQIggnFQ7FJLodnW6CiwhOqRBrTG3m8Cwq5acgEn6meEhaIOZfww==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=JcdbZJ0k;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.19
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011019.outbound.protection.outlook.com [52.101.70.19])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5D8606A6A3
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 08:34:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D5D8606A6A3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D93606A332;
+	Wed,  2 Dec 2026 08:38:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32D93606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PZNOEMED
-Received: by mail-pi2-f11.google.com with SMTP id 41be03b00d2f7-cde795fea95so3549093a12.1
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 00:34:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796200459; x=1796805259; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1IpYluGAPNKH+NZrwWEbTgwstlqUmj2L/Ys67fAlJjg=;
-        b=PZNOEMEDNb53oo1PBty3JEIucmdfLQYWMfLVWV35BnHy2zVFPIFKJTtvZScbcLkjlz
-         UFdqxNRnYw4iWI1ZDKnGxVLnR5G/0VfNcCv1wsAouLluX2IBbKrqcmqxuUU1/2NCwhyh
-         OuDaAnHEQCdh/uOEcsZWfCX64ceNOcuInWOabHlrIzqZB0wSWcruBxogvc8Z2idbNTEc
-         tTagH7jfqowerbseFLUyeLWZ+Bbyhyy9pTImVHFMhmOB8Y2Ao+0MI8y/hWjxKsQ40jY4
-         BK3ACqYuSriABs3VSrIbtq1sVacvOMP83DCwC0fTBAGWygpRcdoYPiL7jov3u32cL3iO
-         ckUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796200459; x=1796805259;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1IpYluGAPNKH+NZrwWEbTgwstlqUmj2L/Ys67fAlJjg=;
-        b=ZSrLIevmHcls/Yvsh8IHditm95Y5cpN8u+9tGo81npaNaehgTg297LG+/8oGHZstwR
-         SC3iEJqGWk4RbD9WWOSLR1lzIt82NSD/FXQBTWHN/4U5zd5XT97L8wo2yHw44d1b8+i7
-         QKkyIw5jXwit3F7NwA1p7A2JDrobg4OrDosNwOlBjHHqtHH3m0GM90dVsZfRDBHQDqqe
-         4Q+QoE3USx/haLXdUy6Xcz0q4FAqkI58kxA7WuUb2FLMuNBNBv9mcVbVCc42mx23OotU
-         PhR2PFIpvLFvxNeCQjDSSNX67lk370s7N6vR1JtkfWN8/8U7qqK0pfMR2wvM0dWHoYkp
-         XZEQ==
-X-Forwarded-Encrypted: i=1; AL+hErF19NE5+0HsqD0TiBvS6mVqpssik5S0QUEsePuA1ln6QfxuY4tKJ3/HME3J4srv6S5+1mQuGOP4hzPs@vger.kernel.org
-X-Gm-Message-State: APuU4Z/zXOBSGoYoez1iwNmi5rRe+6FLgUesolT+XaIB14A4A9Zq4jA/
-	lgxQBY6K/MVOz1g/iIwqFBdhgXSTHhvR7VpwtZVkE5Tle6PqGNbP8+ZD
-X-Gm-Gg: AZFdTZcbradkXoZ4MN3HJ1s/5oLLvbEPhDxT3aC38oRYeYSVLfKGrZe967K74TMGGgk
-	Sj/VZPcQA3SKpC1XId4g7uFcq9sWvb/4K3QEcGdnEj7fPpj8FzGfMyK99BML0lBrwseepV7vAYa
-	pKFz9HLl7O0GPIa6v9MQ/eg//8jUR42t+naFAPmjxWzKcRB94nVlPDE1kNv/ByAQaqIUzj8ofPZ
-	aZae8YbB7JbR2NJeEm3gxsH5PeifLEI/BNg1PSKlTRlEPmJy1dKVK5OOg8YW+55N09Hfc5di7k7
-	z3+FerXEf7pqXTGrag+jwHB2bLz8qYth0F+BYmiLqeKKB+9+ABTC7ORfS/InpMZo2aLuoJYtX6l
-	wlxuEVAvQcxKXINvWx94bN8/UZe0OixTN6RYo1E8fytB8CcOCjSuYKDx/9B7/EZFJrvJ/3RkK0K
-	iDpTWNqnNUAs+tEBw3U0ZZJnbyrnezOZhQP1DEzq6Ro/BTNMogURDIMFygDuSHZQuRz8L9U6DRh
-	uZM8B67w6U50ErakhenEV/kL5fWkOeF62iNDj9uqjf3C1WXhh2mPTWfI8OER7cGlzpJmsP37PnO
-	7pk150luQWPchIUxMByBuVHkO3FvkgHOchc=
-X-Received: by 2002:a05:6a00:4518:b0:89e:f2d2:1eab with SMTP id d2e1a72fcca58-8c87cf2a12amr34923018b3a.42.1796200459233;
-        Wed, 02 Dec 2026 00:34:19 -0800 (PST)
-Received: from [10.125.112.22] ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c219sm21458569b3a.18.2026.12.02.00.34.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 00:34:18 -0800 (PST)
-Message-ID: <fb9d1bde-a3a1-4479-b296-5a2dafc45669@gmail.com>
-Date: Wed, 2 Dec 2026 16:34:06 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=JcdbZJ0k
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=boq1QmNRps9n7lY5AFyQ1wOX8G8yZPIVpE5o2Wv0x6RfkX4jiFFxg4sgFhUrGtFWr1NjXeeAQ60U4vPwsgBlQZ4Dn+XZWffcvArN5GmtiBwXPpP/zDPuseHAdrBq7V7ciKlX730HN8BI2LdZaiuS7q/EOl8UvIDna34SDXATj41OLtjHnlsSt+ggyUEv80jg4uWe/sO1cjxwIW2sxmlO4eixBzfWdvlLgTmySF6c2lXeDYbJXojIntElHv0Mg6ItMV9IuqLl6JOvsr38kX5yWSRqkFhVEiA9eXwQCiqH/XDAa/e058vhh7LLtb/JNTMhM5ZM8f5fVWa4Pu7LOaAtlg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Y6jdPIWCwRJYpWzLz9mGjewXG2It3IPrHWTmlPO+dXs=;
+ b=Z0zsoGy7FjNeBOvdqBwwIX3Q8mwo0emfZOYEs8p0RbN4eSZY4zOwo6MLAIr0IjsU2t7X8YbR2B+7bFuXcDYpNcY05DcPkeTAPgJFG+mN2nALYHifEB/q2p+S7+lJ/HfWJfePZfJuaGzKpZWBCnT3vZo/XpSmOZsVmURjpziZEZ6yghtLflxyZYqORdvUVcroimFIyjoCwTE3efett9+xiVPJY9/8elpK3pyXaMcbMrKbXRVlHsYKbWFqYukBMtsu/Snxz84xf+LPChb+WNZcddq0EFuVYavE+pogANbcJYA7mOsqBkdathpxqDrXx2se0ru2IwvC8KnOxLNRJyBgcg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Y6jdPIWCwRJYpWzLz9mGjewXG2It3IPrHWTmlPO+dXs=;
+ b=JcdbZJ0khK+ore8HeEJ7iU26E4ThLC5agov1LjV7coCgL1KYuVCS0FslTquulrFmQzVahq8w7XaKv1EMrvsmck2NSKh89bgrbAX9KWXqIwjSVoSyRYyKKnN0FCIsBWDtUGsC0rmNERsyibobkyWzv2e7anUQ45/oaE5HU/XPTI5llVP/h1urxV2SKPkeGLn8hHjQUkeZgTQwHKwDZiiFv3sNDBONunQDx07R7T15VCCtrdMWnEO528XzkyKMW6DuxWohK8zLsYW2Er01E8D9z3vHscYElSrNAf+1f/CFuNkQqgWEqWhgavtWtMJKQTH1L6ez94jQDSkZiolJM0ZXXQ==
+Received: from GVZP280CA0003.SWEP280.PROD.OUTLOOK.COM (2603:10a6:150:273::16)
+ by AMBPR10MB9526.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:736::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.4; Wed, 2 Dec 2026
+ 08:38:32 +0000
+Received: from WA1PEPF000099CE.eurprd04.prod.outlook.com
+ (2603:10a6:150:273:cafe::b) by GVZP280CA0003.outlook.office365.com
+ (2603:10a6:150:273::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.639.14 via Frontend Transport; Wed, 2
+ Dec 2026 08:38:32 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ WA1PEPF000099CE.mail.protection.outlook.com (10.167.242.22) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 08:38:32 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 09:39:38 +0100
+Received: from [10.252.9.7] (10.252.9.7) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 09:38:30 +0100
+Message-ID: <fa352885-4c43-40a5-9e45-230662328147@foss.st.com>
+Date: Wed, 2 Dec 2026 09:38:29 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,241 +105,121 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 7/8] of: reserved_mem: mark /reserved-memory entries
- with MEMBLOCK_NODUMP
-To: sashiko-reviews@lists.linux.dev, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, robh@kernel.org, baoquan.he@linux.dev,
- rppt@kernel.org, m.szyprowski@samsung.com
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
- chenhuacai@kernel.org, kernel@xen0n.name, tglx@kernel.org, mingo@redhat.com,
- bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
- saravanak@kernel.org, akpm@linux-foundation.org, pasha.tatashin@soleen.com,
- pratyush@kernel.org, ruirui.yang@linux.dev, robin.murphy@arm.com,
- ruanjinjie@huawei.com, devicetree@vger.kernel.org,
- kexec@lists.infradead.org, linux-mm@kvack.org, conor+dt@kernel.org
-References: <20261127090723.741253-1-chenwandun1@gmail.com>
- <20261127090723.741253-8-chenwandun1@gmail.com>
- <sashiko-outbox-238578@kernel.org>
+Subject: Re: [PATCH v5 0/5] clk: stm32: Add the STM32MP2 SYSCFG LTDC pixel
+ clock mux
+To: Brian Masney <masneyb@kernel.org>
+CC: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>, Christophe Roullier
+	<christophe.roullier@foss.st.com>, <amelie.delaunay@foss.st.com>, "Dario
+ Binacchi" <dario.binacchi@amarulasolutions.com>, <linux-clk@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261201-ups_mp25_clk_syscfg-v5-0-aaf559bf6c15@foss.st.com>
+ <179614106114.410917.589914279362224901.b4-review@b4>
 Content-Language: en-US
-From: Wandun <chenwandun1@gmail.com>
-In-Reply-To: <sashiko-outbox-238578@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: Gabriel FERNANDEZ <gabriel.fernandez@foss.st.com>
+In-Reply-To: <179614106114.410917.589914279362224901.b4-review@b4>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: WA1PEPF000099CE:EE_|AMBPR10MB9526:EE_
+X-MS-Office365-Filtering-Correlation-Id: ccdd347b-bcf9-4425-17f2-08df504fa5cd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|36860700016|1800799024|376014|7416014|4143699003|11063799006|18002099003|22082099003|3023799007|13003099007|10067099003|56012099006|261026140227099003|261028144727099003|261022113327099003|261021121427099003|261022105027099003|261026121527099003|261021123027099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	P705li43Ai/vD+hikbtJGmKBIAtO0Y+J1S/fmc28NBiRr3jI/wsnz9M2Ocx8Upm01kyDr4Hw5NVP5X7ADA2gK7LgFp2R50JtzMH2I57AWQDxgJUtShbd83RIesy4vOSvDNgRoZxYTruE+BTI0RZ+DmMahL1FQjTM+b2rprNflmQ4+He+fDwlNuzgHOryVcqsMdO2nW0xiKPDvObIQ4nmu1jiGGuJacCb8Phxl3rsJNzea+DMGQ6u+G/6RCBJRQVKSKIRaTUJKpbUh4BWgbzKeOE8SVRHMWPBvOcw8G9Q6AjpuAiMbNBWGNZ62AFRqFHkq9dChsBA62eJZWfFvuup3Ou+DPpj50ULBYRbM1uoRzPtmiB2LF4s1gbrB+1qe5+dG+2RW6gecS9vUewyBHEiqZDilhKOxM0WPx9jN3l+sdGmlEreU6UKayPLT1Shf/lKvMIAdizKCySIJne3svStCc3LqisTYU1HAbcArB/Y6lJZVmPPwfkMteNLo43ZB+u3br/G9xhtRkghaTwisSmRjglrgJ2kao1kcZROqijYNqmeRvfBJRes/WatSp9TJLX9id4kFDSXM5Sm7JYUBASJmQyIuB2pBjc+VsWkagH/72q7/3npkQAopObY+MIbP45aJ71tSA9s2E3Kntos3tkNRJ1YAfHUEsmTP6M0B2BRjRs=
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(1800799024)(376014)(7416014)(4143699003)(11063799006)(18002099003)(22082099003)(3023799007)(13003099007)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261022113327099003)(261021121427099003)(261022105027099003)(261026121527099003)(261021123027099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	fnAXSzO1AuxsDEvkZ4rcwmyMW6ZXLu/S16iC+rS+tMR+cEy5B//iCRzbjN4SQ+RDQOLptx3wQfliZWrPTB15EjnpebMUqTVqClZaVIMJ6Nq2hD+7/evmippJlS9zDJMCw1CIgZN7at77TVcQ0HItwMfuFTf62ZkPP0iwt8LFjV1Jv0bZzSV3tDIfBgdi1fCpP3tsOdw4XFPdAbPSm2GelSyHCe3qjKYAb2GfqWQRrVjKFVUBEWbMXe/yr/Vc+OS22CYpAYHGWvhKjC38jjAAM1FJv3Ozr9HOqvbHFDr+hNp3yMCjxSzNRdoto9dYzx3vzeggFfOaUxHmoF4FGdGayRTwtTs8v7Y7fDk/oSdb5+gFRxMIQJf14zLZds5j7CbDdWU2laizEFOKxyd1jssu2gbQACJpFJYtz6E99j/CNJ4A2EG9tINZRyg3ppqNZg36
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:38:32.3107
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ccdd347b-bcf9-4425-17f2-08df504fa5cd
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	WA1PEPF000099CE.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR10MB9526
 
+Hi Brian,
 
+On 12/1/26 17:04, Brian Masney wrote:
+>> On STM32MP23x and STM32MP25x, the LTDC pixel clock is selected in the
+>> SYSCFG DISPLAYCLKCR register among the LTDC kernel clock (RGB output),
+>> the LVDS PHY pixel clock (reset value) and the DSI PHY byte lane clock.
+>> The SYSCFG node is already described as the provider of this clock, used
+>> as the LTDC "ref" clock, but no driver registers it, so the RGB output
+>> can't be used.
+>>
+>> This series adds a clock driver for this mux. It is based on the RFC
+>> sent by Dario [1] and on the driver delivered in the ST downstream
+>> kernel.
+>>
+>> The SYSCFG node remains the clock provider ('#clock-cells = <0>'), and
+>> the inputs of the mux are described by its "clocks" property. They are
+>> only described on STM32MP235 and STM32MP255, which have the LVDS and the
+>> DSI and whose LTDC uses this clock, with new SoC specific SYSCFG
+>> compatibles. As the SYSCFG node is bound to the STM32MP2 SYSCFG driver,
+>> the clock driver is an auxiliary driver, whose device is created by the
+>> SYSCFG driver. The LTDC "ref" clock is left unchanged.
+>>
+>> As the SYSCFG node is a syscon, the syscon core attaches its first
+>> clock to the SYSCFG regmap, i.e. the LTDC kernel clock on STM32MP235 and
+>> STM32MP255: this clock is kept prepared, with its parents, and enabled
+>> around each register access. The SYSCFG registers don't need it, but
+>> this has no functional impact. The LTDC kernel clock is listed first as
+>> it is always provided by the RCC, while the LVDS may be disabled, which
+>> would defer all the SYSCFG users.
+>>
+>> v3 avoided this by registering the SYSCFG regmap from the SYSCFG
+>> driver, but the syscon users could create it before, all the more as
+>> fw_devlink defers the SYSCFG probe until its clocks are available. As
+>> doing it reliably would require an early initcall, this patch is
+>> dropped. Please let me know if you would prefer this approach.
+>>
+>> Changes compared to the RFC [1]:
+>> - parents described by clocks/clock-names instead of global names
+>> - auxiliary device created on STM32MP23x too
+>> - SoC devicetrees updated, Engicam board patches dropped
+>>
+>> [1] https://lore.kernel.org/all/20261028135915.2665857-1-dario.binacchi@amarulasolutions.com/
+>>
+>> Signed-off-by: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
+> What's the merge strategy for this? Does it all need to go in together?
 
-On 11/28/26 17:15, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] of: reserved_mem: sub-page memblock split in
->   fdt_mark_reserve_mem_nodump()
-> - [Medium] of: reserved_mem: early nodump split in
->   unflatten_device_tree() before kasan
-> --
-> 
-> commit 47a5a6000f1f57782ed8a71e5ff4a13ee231c6bd
-> Author: Wandun Chen <chenwandun@lixiang.com>
-> 
-> of: reserved_mem: mark /reserved-memory entries with MEMBLOCK_NODUMP
-> 
-> This commit adds fdt_mark_reserve_mem_nodump() and calls it from
-> unflatten_device_tree() to mark page-clamped non-dumpable
-> /reserved-memory regions with MEMBLOCK_NODUMP.
-> 
-> Link: https://sashiko.dev/#/message/sashiko-outbox-181183@kernel.org [1]
-> 
->> diff --git a/drivers/of/fdt.c b/drivers/of/fdt.c
->> index a58efdcbac7f1..f3a766310d119 100644
->> --- a/drivers/of/fdt.c
->> +++ b/drivers/of/fdt.c
->> @@ -1283,6 +1283,8 @@ void __init unflatten_device_tree(void)
->>  {
->>  	void *fdt = initial_boot_params;
->>  
->> +	fdt_mark_reserve_mem_nodump();
->> +
->>  	/* Populate an empty root node when bootloader doesn't provide one */
->>  	if (!fdt) {
->>  		fdt = (void *) __dtb_empty_root_begin;
-> 
-> [Severity: Medium]
-> Does calling fdt_mark_reserve_mem_nodump() in unflatten_device_tree()
-> split memblock.memory too early for kasan_init() and kvm_hyp_reserve()?
-> 
-> Mapped (!no-map) reserved-memory regions were previously only recorded in
-> memblock.reserved, keeping memblock.memory contiguous.  Splitting
-> memblock.memory with MEMBLOCK_NODUMP at PAGE_SIZE boundaries before the
-> rest of setup_arch() causes for_each_mem_range() and
-> for_each_mem_region() to iterate over the split ranges separately.
-> 
-> On arm64 and loongarch, when a mapped non-dumpable region boundary is
-> PAGE_SIZE-aligned but not aligned to PAGE_SIZE << KASAN_SHADOW_SCALE_SHIFT
-> (e.g. 32 KiB or 64 KiB on 4 KiB pages), the two adjacent regions share a
-> KASAN shadow page.  Because kasan_pte_populate() checks pte_none() only in
-> its do-while loop condition after the first iteration, the second region
-> allocates a duplicate shadow page, overwrites the PTE, and leaks the first
-> page:
+No, there is no build or bisect dependency between the patches, so
+they can go through two trees without an immutable branch:
 
-This leak is pre-existing: nomap markings already split memblock.memory
-the same way and trigger this today. This patch only adds one more source
-of split points.
+- Patches 1 and 2 (binding and clk driver) are for the clk tree. The
+   clk driver is standalone: it only depends on SOC_STM32MP2, which is
+   already upstream, and it binds on the "stm32mp2_syscfg.clk"
+   auxiliary device. As long as that device is not created, the driver
+   is just never probed.
 
-> 
-> arch/arm64/mm/kasan_init.c:kasan_pte_populate() {
->     ...
-> 	do {
-> 		phys_addr_t page_phys = early ?
-> 				__pa_symbol(kasan_early_shadow_page)
-> 					: kasan_alloc_raw_page(node);
-> 		if (!early)
-> 			memset(__va(page_phys), KASAN_SHADOW_INIT, PAGE_SIZE);
-> 		next = addr + PAGE_SIZE;
-> 		__set_pte(ptep, pfn_pte(__phys_to_pfn(page_phys), PAGE_KERNEL));
-> 	} while (ptep++, addr = next, addr != end && pte_none(__ptep_get(ptep)));
-> }
-> 
-> On riscv, splitting 16 MiB physical ranges before kasan_init() prevents
-> kasan_populate_pmd() from mapping a full 2 MiB shadow PMD, falling back to
-> 4 KiB PTEs. 
+- Patches 3, 4 and 5 (SYSCFG driver and DTS) will be taken by
+   Alexandre Torgue through the stm32 tree. Patch 3 only creates the
+   auxiliary device, and only when the SYSCFG node has a "clocks"
+   property, which is only the case with the DTS of patches 4 and 5.
 
-Same here: nomap regions already cause this today.
+   Without the clk driver, the device simply stays unbound.
 
- On arm64 with pKVM, splitting memblock.memory before
-> bootmem_init() -> kvm_hyp_reserve() consumes extra slots in the fixed
-> 128-entry hyp_memory[] array and increases per-region hypervisor
-> page-table and vmemmap reservations.
+Do you agree with Alexandre’s approach ?
 
-Agreed, and to me this is the most serious of the three points.
+Gabriel
 
-
-All three points introduced by this patch will be fixed in v11 by
-moving the call to an early_initcall.
-
-The marking is done from an early_initcall instead of from
-unflatten_device_tree(), so the boot-time memblock walkers (KASAN,
-pKVM on arm64) use the unsplit memblock ranges.
-
-The main reason to use early_initcall() instead of any other initcalls
-is that some driver initcalls can trigger updates to memblock.memory
-that may race with fdt_mark_reserve_mem_nodump(), which does not take
-a lock. For example, virtio_mem can queue work during probe to add guest
-memory to memblock.memory. Therefore, run fdt_mark_reserve_mem_nodump()
-as early as possible in the initcall sequence.
-
-> 
-> [ ... ]
-> 
->> diff --git a/drivers/of/of_reserved_mem.c b/drivers/of/of_reserved_mem.c
->> index a5cd8c2fffc35..cef444d4c1a38 100644
->> --- a/drivers/of/of_reserved_mem.c
->> +++ b/drivers/of/of_reserved_mem.c
->> @@ -610,6 +610,36 @@ static void __init fdt_init_reserved_mem_node(unsigned long node, const char *un
->>  	reserved_mem_count++;
->>  }
->>  
->> +void __init fdt_mark_reserve_mem_nodump(void)
->> +{
->> +	struct reserved_mem *rmem;
->> +	int i;
->> +
->> +	if (!IS_ENABLED(CONFIG_CRASH_DUMP))
->> +		return;
->> +
->> +	if (!IS_ENABLED(CONFIG_KEXEC_FILE) && !IS_ENABLED(CONFIG_CRASH_HOTPLUG))
->> +		return;
->> +
->> +	if (reserved_mem_reserve_failed)
->> +		return;
->> +
->> +	for (i = 0; i < reserved_mem_count; i++) {
->> +		phys_addr_t base, end;
->> +
->> +		rmem = &reserved_mem[i];
->> +		if (!rmem->size || rmem->dumpable)
->> +			continue;
->> +
->> +		base = round_up(rmem->base, PAGE_SIZE);
->> +		end = round_down(rmem->base + rmem->size, PAGE_SIZE);
->> +		if (base >= end)
->> +			continue;
->> +
->> +		memblock_mark_nodump(base, end - base);
->> +	}
->> +}
-> 
-> [Severity: High]
-> Can clamping each region to PAGE_SIZE here leave sub-page fragments in
-> memblock.memory when a no-map region or an adjacent region is not
-> page-aligned?
-> 
-> During fdt_scan_reserved_mem(), no-map regions are marked with
-> MEMBLOCK_NOMAP in memblock.memory at byte granularity (for example,
-> cont_splash_mem in arch/arm64/boot/dts/exynos/exynos2200-g0s.dts has size
-> 0x9a3f80, and 4 KiB-aligned no-map regions are unaligned under 16 KiB or
-> 64 KiB PAGE_SIZE).  Because fdt_mark_reserve_mem_nodump() does not skip
-> MEMBLOCK_NOMAP regions, calling memblock_mark_nodump(base, end - base) on
-> the page-clamped interior range gives [base, end) flags
-> MEMBLOCK_NOMAP | MEMBLOCK_NODUMP while leaving the unaligned head
-> [rmem->base, base) and tail [end, rmem->base + rmem->size) as sub-page
-> regions with only MEMBLOCK_NOMAP.
-> 
-> Similarly, if a mapped non-dumpable region abuts an unaligned no-map
-> region, clamping inward to PAGE_SIZE leaves a sub-page MEMBLOCK_NONE
-> fragment between the two regions; and if two adjacent non-dumpable regions
-> meet at a sub-page boundary, clamping each entry before coalescing leaves
-> their shared page unmarked.
-> 
-> On riscv, init_resources() converts every memblock.memory region
-> (including MEMBLOCK_NOMAP) using PFN_UP for start and PFN_DOWN - 1 for
-> end:
-> 
-> arch/riscv/kernel/setup.c:init_resources() {
->     ...
-> 	for_each_mem_region(region) {
-> 		res = &mem_res[res_idx--];
-> 		non_resv_res++;
-> 
-> 		if (unlikely(memblock_is_nomap(region))) {
-> 			res->name = "Reserved";
-> 			res->flags = IORESOURCE_MEM | IORESOURCE_EXCLUSIVE;
-> 		} else {
-> 			res->name = "System RAM";
-> 			res->flags = IORESOURCE_SYSTEM_RAM | IORESOURCE_BUSY;
-> 		}
-> 
-> 		res->start = __pfn_to_phys(memblock_region_memory_base_pfn(region));
-> 		res->end = __pfn_to_phys(memblock_region_memory_end_pfn(region)) - 1;
-> 
-> 		ret = add_resource(&iomem_resource, res);
-> 		if (ret < 0)
-> 			goto error;
-> 	}
->     ...
-> }
-> 
-> Any sub-page fragment produces res->start > res->end, which fails
-> add_resource() and tears down iomem_resource.  On arm64 and loongarch, a
-> sub-page MEMBLOCK_NONE fragment likewise produces res->start > res->end in
-> request_standard_resources() / resource_init(), and an unaligned no-map
-> region split by MEMBLOCK_NODUMP is broken into multiple reserved entries
-> in /proc/iomem.
-> 
-
-Same here, also a pre existing issue, and will also be fixed by moving
-fdt_mark_reserve_mem_nodump to early_initcall.
-
-For riscv, I have already sent a separate patch to fix it.
-
-https://lore.kernel.org/linux-riscv/20261130124221.2500317-1-chenwandun1@gmail.com/
-
-
-Thanks,
-Wandun
-
-
-> Since crash_should_skip_region() already skips MEMBLOCK_NOMAP regions,
-> skipping no-map entries and coalescing adjacent non-dumpable ranges before
-> clamping to page boundaries would avoid creating sub-page MEMBLOCK_NOMAP
-> splits and unmarked shared pages.
-> 
-
+>
+> Brian
+>
