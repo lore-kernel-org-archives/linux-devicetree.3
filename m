@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218057;
-	b=oLyhRFa2U88hF7gFr//KBO/U8rCMkCnZ7Kv/azuzKbRTaNgs4/2P7Fc91+l61Cl8GUEp
-	 hCspcYuW1wEnJokIegqQ4WWWjZfLB9Fy9EJzlBTNlF+i/OFiX7OjkFSr1y7fwg3qVAgEx
-	 MuGPfcLQoOetRbNR89/rA8/2Q0ClrFH90AdFDVytDsdoFMVnml50nzRcuU+Z+1iZzfOAU
-	 T8h6sJuC7PrqgvDqeo7opX84u0Pw8CJwAotk/zXwJsU9g2MFS9sGU+gqEUse993QmrqCG
-	 NokPjxXzF1tEs+H4IxyMGV8pQ7S7jYx+fvgcMGjLiYTAVTCEIFZ847UjXf0FQQPVBRw==
+	t=1796218075;
+	b=ohr07X2oO5foJW6feYqILrqETFHW7gd6Q7O8gXzmUJuF977hdnDvvuPHvbQH5tdv4EK7
+	 5Bupco3yClL5PhEvdkLwHLHswUpyZOUCoJAuDj5wDpjpIUUP42QiLaOBMcjxK8okmJqvX
+	 UEsOZREv8F3yQdBzmeIWJvhouZXxg10GzKHgnWxsKlX+PBg285LnxfL8iC/KtdfgVBqil
+	 wx7LNZ5OrYMPV/BEATNQtBoBIuxfJnCw6aM1yEq3FFSrMqmEmyT9UPsaWf7MYzd+3Lk5I
+	 io2ai6QKvMcGPTtVn48y44/q9OY+oXzEARWivWUs7eCcUciTo2LkZWIUHISv3Xhd/OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218057;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vMvOogHkYGS9dfOhH/CkKghbrwG15C+ADoIXWYO0ScI=;
-	b=n8D3Tf5+xXAvDRQZQmXES0UWCkh1ZZD4fy3w0EPPqGVPQShl/ifRP49ObJU6QoHnYtEx
-	 M1dOKUEvILaEGXe+F0HDL1NX3yeATLCfy6So/QGtLf6Tcg7vlQm0lpz10h6DrBKGi0lIV
-	 HzD7YnVUWjJ6dqQPkkOcNE7O9ocu2dro4/VhULl4Uj5n8C3RWAhlDgOViL3EUYwisCSD7
-	 UwekILQGoJdn65E1AUfrubEy1P7DCrYYB85NkwGnZPjBop0ZKrOcwWitMmGX5ItnmUXuW
-	 cv+6qFPehmfyURG+dGyQrPTVmUEvpr3YUY/aceYIa0ALmLRbpIDZEICG1Ms3Opxn9Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218075;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=6WEpuUfVK2230cipxvX0ZtEWF1J4F5cxCiRRNdrXyow=;
+	b=BTrZAg7MV+DEFgAtaTN6SaAWQnz2RaBFnX0H+wDMiV+mYHlS92fnUijVMR+DLcmHDkGU
+	 m2wo14/7Z1f0I3gi0wkMZffGMWpQSlgG+E6XheVIpPsoZHKdtoC8+yIIgJVi8wir7+OO1
+	 PNaDGEPN4AXPxHMsD/M0AZwDa1pglsyiq2ALmjE1gDoAnDw5cKOfeCxpFcDNh6cJ6Bhws
+	 4rra/Pw3n5mL0MG6bHgfmF1SFwdZfe7Sawd+poIKlQ8GP2NL2p2R07qpgJKY/ZlLRkSMK
+	 Pa4TeGb2tupKCG+KDTJsyE60hmQGllKPKbKS6ZvpT+GmNz/MyUHvNttA8H+LNZ3eHaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfX7bXpT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbpaBewb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB1B606A322;
-	Wed,  2 Dec 2026 13:27:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804EE606A322
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 13:27:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfX7bXpT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 060EF1F0089C;
-	Wed,  2 Dec 2026 13:27:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbpaBewb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B88E1F00893;
+	Wed,  2 Dec 2026 13:27:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796218056;
-	bh=vMvOogHkYGS9dfOhH/CkKghbrwG15C+ADoIXWYO0ScI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kfX7bXpTh2sJKukpxCG5tYNPPKkcjMrv04qo3uhcGVgcF9tBJbtMdQZIm1G8CxFEM
-	 hAPkExT5ZrORhx9/uqNe7op34yVPmVnJ4u+1KyptnCzbtR2R8TLjrOaFq8uZBGjAve
-	 NSDiEk6YxM7tCnQ7eMu54RcxKB3p9i9gQEDUJGyQhWFNf+WRA0JGjALF6LFMG7tMMQ
-	 SoxKltnaKvI/eNoqDHUS/SfWNyVFlXPrmo7/X4hjuX/8qP2of10hTAW7CMxebR2eey
-	 y+7ifMZ2Qeah/XNFcuLpaMRhxxru2lKDG1JlMDXOPeoSeJRxPBA4KF/0a9tpionGFB
-	 IpYVtmVR0FDvQ==
-Date: Wed, 2 Dec 2026 14:27:33 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Cc: Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
-	Loic Poulain <loic.poulain@oss.qualcomm.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
-	Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>, linux-phy@lists.infradead.org, 
-	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
-Subject: Re: [PATCH v8 04/23] dt-bindings: media: qcom,eliza-camss: Add Eliza
- CAMSS
-Message-ID: <20261202-slick-marten-of-tact-5791bf@quoll>
-References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
- <20261202-add-support-for-camss-on-sm8750-v8-4-a07210023c55@oss.qualcomm.com>
+	s=k20260515; t=1796218075;
+	bh=6WEpuUfVK2230cipxvX0ZtEWF1J4F5cxCiRRNdrXyow=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MbpaBewbGDWWP6dKPTDh+WFIBR9cZPWvBWwHPZmeEBD/+Ejcgr3jPPRF7bv5kFI5f
+	 l43KwM616/VE9yzM3NtY+vtJ/BVDpBA/b11Fr/cIdIdMhx65t/kWsINCRjBZnssDOS
+	 0SmqFDC3X2ICLmBDd8maFas+B+Kq/S3S6AkB6PwRCBBHyjJ6uiogLscBm6t1l2G9rM
+	 c8HAWV0UlCBpwNmQYGJP/jTWtF9R5hQva4QFWLhKDcz6jSwntvPu0dLzGALBuLR5Ww
+	 n6rU330PJqU8J3FJMCvK9AU/wY/hRh7OOFZEH916to61pT4K6TPOxR8TfeFDxq+yeE
+	 fbpxYI27T3yOA==
+Message-ID: <sashiko-outbox-245877@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/4] spi: cadence-xspi: Handle SDMA errors in
+ cdns_xspi_is_sdma_ready()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Paul Cercueil" <paul.cercueil@bootlin.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261202132135.470814-2-paul.cercueil@bootlin.com>
+References: <20261202132135.470814-1-paul.cercueil@bootlin.com>
+ <20261202132135.470814-2-paul.cercueil@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 13:27:54 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,31 +60,60 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-4-a07210023c55@oss.qualcomm.com>
 
-On Wed, Dec 02, 2026 at 05:59:36PM +0800, Wenmeng Liu wrote:
-> Add bindings for Camera Subsystem (CAMSS) on the Qualcomm Eliza platform.
-> 
-> The Eliza platform provides:
-> - 3 x CSID (CSI Decoder, version 970)
-> - 1 x CSID Lite
-> - 3 x VFE (Video Front End, version 970), 4 RDI per VFE
-> - 1 x VFE Lite, 4 RDI per VFE Lite
-> - 2 x TPG (Test Pattern Generator, version 2.3.0)
-> 
-> The CSIPHYs are standalone PHY devices connected to CAMSS through the OF
-> graph, so they are not described here.
-> 
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-> ---
->  .../bindings/media/qcom,eliza-camss.yaml           | 283 +++++++++++++++++++++
->  1 file changed, 283 insertions(+)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] spi: cadence-xspi: uncleared SDMA error bit in
+  cdns_xspi_is_sdma_ready()
+--
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+commit 122949242af56dfda1b41fa7001f1b06306596ab
+Author: Tanmay Jagdale <tanmay@marvell.com>
 
-Best regards,
-Krzysztof
+spi: cadence-xspi: Handle SDMA errors in cdns_xspi_is_sdma_ready()
 
+This commit updates cdns_xspi_is_sdma_ready() to poll for
+CDNS_XSPI_SDMA_ERROR alongside CDNS_XSPI_SDMA_TRIGGER and return false
+if an SDMA error bit is set.
+
+> diff --git a/drivers/spi/spi-cadence-xspi.c b/drivers/spi/spi-cadence-xsp=
+i.c
+> index a42fab719b7af..f5106df933552 100644
+> --- a/drivers/spi/spi-cadence-xspi.c
+> +++ b/drivers/spi/spi-cadence-xspi.c
+> @@ -1236,12 +1236,17 @@ static bool cdns_xspi_is_sdma_ready(struct cdns_x=
+spi_dev *cdns_xspi, bool sleep)
+>  	if (readl_relaxed_poll_timeout
+>  	    (cdns_xspi->iobase + CDNS_XSPI_INTR_STATUS_REG,
+>  	     ctrl_stat,
+> -	     (ctrl_stat & CDNS_XSPI_SDMA_TRIGGER),
+> +	     ctrl_stat & (CDNS_XSPI_SDMA_TRIGGER | CDNS_XSPI_SDMA_ERROR),
+>  	     sleep ? MRVL_XSPI_POLL_DELAY_US : 0,
+>  	     sleep ? MRVL_XSPI_POLL_TIMEOUT_US : 0)) {
+>  		return false;
+>  	}
+> =20
+> +	if (ctrl_stat & CDNS_XSPI_SDMA_ERROR) {
+> +		dev_err(cdns_xspi->dev, "Slave DMA transaction error\n");
+> +		return false;
+> +	}
+> +
+>  	/* Clear the flag */
+>  	writel(CDNS_XSPI_SDMA_TRIGGER,
+>  	       cdns_xspi->iobase + CDNS_XSPI_INTR_STATUS_REG);
+
+[Severity: Medium]
+Should the error path clear CDNS_XSPI_SDMA_ERROR (and
+CDNS_XSPI_SDMA_TRIGGER if also set) in CDNS_XSPI_INTR_STATUS_REG before
+returning false?
+
+CDNS_XSPI_INTR_STATUS_REG is write-1-to-clear, and polled callers such
+as cdns_xspi_transfer_one_message_b0() run with interrupts disabled and
+do not clear the status register on error unwind.  Leaving
+CDNS_XSPI_SDMA_ERROR latched will cause subsequent calls to
+cdns_xspi_is_sdma_ready() to immediately see the stale error bit and
+fail.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202132135.4708=
+14-1-paul.cercueil@bootlin.com?part=3D1
