@@ -1,110 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201781;
-	b=zqiz0Tt12SlyfzWItUjadajKfa44YF8SLIF42ptjYdEj5iPAZIJhAmH2F/oHjpLR+JxM
-	 AfbqFrEkaofuXSZ2Sjwl5KHdhES52LExd7IfmZ9ICPUPsk+rU3qsku0Fbmw8QxU1j1HT4
-	 LUcCdKHMK02IL4KOF+UFZ67oorT1fdVB0mXeHauhHbXwANIV6g0ab2oqQxGBkZKn982Xz
-	 FXnxFHVzLihNwDthEMzPFDgwHVUne1wO2gnjUetH7cr6xWNbuMFs85NGq0hZiULp3iClE
-	 qz2JyppIygfZpTCSqu/OQ+434O9A1Q/vzJl42PTcVqv+qo3wgMM0BqLE6NEIKHO/F2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201781;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=R/+QSnDlC5V4a7hVOcUxSUteoc/wgDwflgQszGI+SDE=;
-	b=mnNPDSBMZki+qCdwjbzJKW8i3FE5mwetzJ5A6BD7hQOoaZTv5u6llVM1w45upxj3w7cB
-	 4tI9FbLXu/+eN+Pzlkr0kLlR0z+WIcdSN3u+fzkrQ23OgO3XBR+4Ph5piYUcAWRgL/aeC
-	 4kqntWA/BX8drv/OulYkVOua3eGqy4lepJfkR6SQnzcIpoflCM6PBxRTFpIPJRUcPk+gM
-	 JQQoTDVZ6JWvdiwCBsVC7ARRUbFnnIhXKutW1Ib+DE2slmX8y2xnxXfXc4jFKeW51RLFs
-	 XHRbsobd5XcdYzajKiFhQZsVbwpZOiE3+zygbo3mxfZHNocI14GnI3ITBAZQymO9jBA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fbUgvysR;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RxXQzyIC;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796202054;
+	b=PoLqeO5gmqD8MmskSBUdO6CRcOGZAISfylyo0G3kiwknBk+ZBIYuEZdLiGWlWfdIUSr0
+	 W7H8ewTSvjxhUHXvImKOIuo/l7164FTDTA7WDbmy/0LhUVU3qMRSzZpQ58aNsAC5eX5jf
+	 smeTIRrfubNM6Rq7DjBLc3kDPl5HLwd7/IWjFc3OAE7lf7KfYOVFCXiGvWfYsyF/dUSM1
+	 oeSFIVy+8LE82HSwZlLKxvg1Nv9cvvP7TJaRLZtXwMzZys6IgfI7A1sUbdElcUUMEbKaV
+	 kqKdN08VYnJ0P+XM3b422Zhrkw70kzqjigS556HL0oAxFqudcNsMMFPEp86VXzD1okw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202054;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=G8aAbVXvBVqiCk89jgUNc7+UTGw/cU8JI4IZgJaWbgo=;
+	b=PB3QuFy/38Tui82pcthUDiOd123LYKISLwbSOm16CTJz7ymDyYXZBcPyDbDPuEyILtor
+	 cQR3DmuRBiZyh8No8vYgyZALtON8sq7BNtWZnZrVv2icpEpeG5hiT17WojpHLDEeHmFNN
+	 feTyrN5VvLfRGc/1n0FrCcjbg04yie3YBUEW4TJcJWLMXqj9LpN7lYgm6kld423m9P6JS
+	 4GFPXnoBU8b7lf9Xi59HRZZ0xkd/Iw6WBYctN02cZ4aW7ByLoGUtEd6wq130TndBQSf2f
+	 SfZxBXMqO1/MySlkY4YxfASOUKekdeGvDDJFfRS69MbrFzrbJ+/2G5lrAqfajXoFvbg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=SVXvRHbM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.15
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013015.outbound.protection.outlook.com [40.107.159.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F25B606A33B
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 08:56:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F25B606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C582E606A336;
+	Wed,  2 Dec 2026 09:00:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C582E606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fbUgvysR;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RxXQzyIC
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p5kC2201533
-	for <devicetree@vger.kernel.org>; Wed, 2 Dec 2026 08:56:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=R/+QSnDlC5V4a7hVOcUxSU
-	teoc/wgDwflgQszGI+SDE=; b=fbUgvysR636WfAOjnlMHT0V9v1/rt7RLiUBtwz
-	/xK68ssFyCI3utuupjVLbT0XOl0p5rAsuz2/1JgLjX7Qji1/Xtp9oK30N1s4oB1s
-	zZJZZnYFARoGdp9xhH+Tf0jUH9Cz61tqJTEIP129tESsmBFs/bC0abtGSD69/KNO
-	54LaLpLwIyLe9wnJlGhBZBzRaaGYiwi7RzwmsZ8218xFJFZG3Vj4tm+EYuvSqQcC
-	Uf87zqGRHl6HhO+A0TlhvE1BTLoNE7V6R7rEbDvjIRvY237W83EZYw5miJyaivJJ
-	x3nyJzQftCSLbTFbmgWrOHPl+eIrAbG1fSscw40g0ZOQWXxg==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja7v3hxun-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 08:56:19 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38355b03cb8so11972197eec.0
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 00:56:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796201778; x=1796806578; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=R/+QSnDlC5V4a7hVOcUxSUteoc/wgDwflgQszGI+SDE=;
-        b=RxXQzyICUJMf9ItPdt/S8foAzbBvP1BnHnTuzHHmdEBKIvcL4sC5mreLa8oOW7qjXT
-         0X47g8qZB3XW2bss/m91XrwBvuQ9vX8WXMAAOeM1KYWUNRiaGjOZpxILG6eFJehcuEmC
-         3hlXqw26EBDISRWewrzti54C4W2UjeI32GivklU2W+YoVpVRTKJ4V6y4xwLaNhzNiN/Y
-         dp6Gqa8ljBGo5QL5YRFQ/CeWzmhLyvzQ1xAM7qSxZuz/DRVdI0EMDks0xNvGIEMJAUvb
-         6pQhUupDY9m5hB7C7/q1pdX6qz2GN7gbWv7DsvFv306cBL9I3cEd+numMceWhhrtUiDp
-         qA6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796201778; x=1796806578;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=R/+QSnDlC5V4a7hVOcUxSUteoc/wgDwflgQszGI+SDE=;
-        b=YL2efo1PuujZU6+0oYV9JyCNEUzXXt8VGPk1W7ic38SuhmGA61qTJnViwfr2zFtlMh
-         PLX5n5KsJfLHLfFcWzx1s8maxAomeqgWXna8mp22ynkRwICmY0WuzHAhmFjLAVVlP1+7
-         5mlgsCT/88i2eHh6gkZexlwNLynH8yxlc0I/d9FwWCSW6RrdnCR5sSuewiK9/H4tAFeL
-         i3GX/OB2wMHjnbZnU/wKnegJY/jodoMAUGAgfd0X8F+mDnC334CgEi1SsCocxAH3ZbnA
-         PQkuzqESXKNtt/lOupG97Rv3QXrIrn+JCU/XvJGeM9gMTwLF0ncXua3tfufh/4aT/WLl
-         ugHA==
-X-Forwarded-Encrypted: i=1; AL+hErENwBNVH3oTGEqzuBVS0fSEt9oYTAHIXvnvJN/3vFJSBVUwl7VH+F1ybQvPJLIlZAiI1gieysAeB7kI@vger.kernel.org
-X-Gm-Message-State: APuU4Z9MiUhoL0PfbHmVHzqk2UBjPWOyDpA0Zk50A25MAU42OSClA9xD
-	ESDXjbPkxNpl5wYA+iLCMfYlPeF3pND1CDPvmNowRr6ujaWi9YAm1yVy4uV8i1TjSmkWG3Wcbqk
-	O6/3fNqdU/RENDKzrTHtEGOfu3pwCplCcQTOPkEBUHMWLB6bCoMaL2sjIuzwWNqaV
-X-Gm-Gg: AZFdTZc1q/uNVsGXGM6o83DVfnCEy8WAdjxX5nU74PsEnTjmPYPULh+pQE5bfSNQBTi
-	TVQfKrUBIVVZgHmhCeTFwNecnKOGQpzwdhlphMZbchIq+GVPv6b2zU8yx2RnCsGSbgi6uT6EdHk
-	WlcexTqJuuOskzjcQkfc+y5TqA+6FwL4QL34NHFPyCxY41FMLqV/SYxA1aqf1D8lvWUN9SJFE5o
-	+GBSfNtm5MaFflBYWZzxyBhaoV3LgK34RjCGuDg8OkfkqV87vu78lPjAgn7bH41WAABNniHi2Zj
-	PktGqCo59ddCnQho7QxpHl0efrd2uQG75BPL0LWXzJiOjWSxxhOj9ZKMNq4snzWB4sU3mDyz6vv
-	gMyIRJgSVlgqt3nIJ8SoTS/XLsJI18nNsTehi9fegUXYBccebkSKD5wZb+MYs46HAIzovckPkUh
-	lA3x/lfngxCg81bOAm69k=
-X-Received: by 2002:a05:7300:d941:b0:385:4b9:18e9 with SMTP id 5a478bee46e88-3856f94f874mr41815899eec.18.1796201777981;
-        Wed, 02 Dec 2026 00:56:17 -0800 (PST)
-X-Received: by 2002:a05:7300:d941:b0:385:4b9:18e9 with SMTP id 5a478bee46e88-3856f94f874mr41815883eec.18.1796201777301;
-        Wed, 02 Dec 2026 00:56:17 -0800 (PST)
-Received: from hu-qianyu-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38730405b61sm4605919eec.24.2026.12.02.00.56.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:56:16 -0800 (PST)
-From: Qiang Yu <qiang.yu@oss.qualcomm.com>
-Date: Wed, 02 Dec 2026 00:56:07 -0800
-Subject: [PATCH v3] arm64: dts: qcom: glymur-qcb: Add PCIe3a support
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=SVXvRHbM
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RxemsJsZqqdlMTsw3kmkRQWHgGRlM216a5q3mlZoSWROoMXDH8Xx5it2LDDEVYPObjaRIPGh9ZJdkN6B1Zy+KOAEKehLCsUbo/hDKmLK+KYUkXYgqIk905iCq27AXPnFQIldzxwULbR54ZrfOSWFC0VU1Bg3SzWjVBoeo+zbyYazmtolfDgUWNNlsTEqT1omRpFVQ1SKjpahUwJqJaoSbbldUD60EC1Ei71UuFT+Hqsf7LBPmVf2XbnAXV3D7jOxzefGhGo73kmjSv8AhW6DZfEaYTGOghoU7CcmmJVgZMFecbOnhLHKs1RxFjx25jGhnZgVnMybebTJ1txe5plQLA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=G8aAbVXvBVqiCk89jgUNc7+UTGw/cU8JI4IZgJaWbgo=;
+ b=mnnBNhZo+g+QfATqExSkNxZDfrzs86bcYW0JDNs6uOA99YDZYUFpLFtxKx4OI+6NDQsKgPqR873kfqBlaVu98d8n9dXAF2m2gX3W5Fp4cq+/nLqUACNGX4HybduXNLYZNaNeNv6x8KEFrts1DZF2z4sO78XEHU8jsyEChoJvmNgX73icc4P7P23XuzBF1iHHNFJXpyZUbFdZZHmTA9HKVW3K1j71ThodY9b12/qxxDiV2fhJot/4vubMFIMOKFhkVhIGPTyqI2ccX1L7i3rhTP7mCP6q/JNpOc1XoPGjRGVBEJ/1pYIY7+oBi6Ky16+/XOM62rTHSCNz6XcwbOEpMw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=G8aAbVXvBVqiCk89jgUNc7+UTGw/cU8JI4IZgJaWbgo=;
+ b=SVXvRHbMfEbJhzpK8/u05zMkVam8luRZzawfS9o6Gojowd+93bEl+m5zMxFkd2Je8igxsEJIr5g9TWmj8t4IWvpwwBiBic2Ba3ot7s+ZMFIeY+Y4OUGWG+x3WXW0J1Cmxim1kl1VfFWvTGn2vcELi+vRaMkTdNgwEZ8KTI/B0DubJRKdzWoNob2aspdjiQW3c5qYpjhN+IQBDG36Y3bKK+RYB08okYrbGbwAoRrLpcVyU6flQhr4hgvBhzgg8ZOS1d1PYXkTT3V2OVCpv6Wv8/XpvaBgzF9XukZo8PXQFY34HZNfTGsMZG7LEbY/jekEM9wMogLKCvfMtEZJR1N4Ig==
+Received: from LO4P123CA0035.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:151::22)
+ by DU4PR10MB9192.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:55a::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Wed, 2 Dec 2026
+ 09:00:50 +0000
+Received: from MI3PEPF00008488.eurprd02.prod.outlook.com
+ (2603:10a6:600:151:cafe::b) by LO4P123CA0035.outlook.office365.com
+ (2603:10a6:600:151::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 09:00:50 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ MI3PEPF00008488.mail.protection.outlook.com (10.167.240.135) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 09:00:49 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 10:01:51 +0100
+Received: from [10.48.87.222] (10.48.87.222) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 10:00:31 +0100
+Message-ID: <bbdeebac-15fb-4dce-bd3c-d2aa87e85265@foss.st.com>
+Date: Wed, 2 Dec 2026 10:00:31 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,217 +104,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: st: add optee interrupt on stm32mp211
+To: <gabriel.fernandez@foss.st.com>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>
+CC: <devicetree@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+References: <20261008080738.21355-1-gabriel.fernandez@foss.st.com>
+Content-Language: en-US
+From: Amelie Delaunay <amelie.delaunay@foss.st.com>
+In-Reply-To: <20261008080738.21355-1-gabriel.fernandez@foss.st.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-glymur_qcb_pcie3a_1202-v3-1-df47f4fee7d2@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIACbdD2sC/yXMQQqDMBCF4avIrBswE3HhVUoJyTjqiLU20VIR7
- 27U5ffg/RtEDsIRqmyDwD+J8hkTzCMD6tzYspI6GTDHUmOuVTus7yXYL3k7kbBxNs2oiGsssCi
- 1Nw7SeQrcyP8KP1+34+J7pvmswb4fBjN+JHoAAAA=
-X-Change-ID: 20261201-glymur_qcb_pcie3a_1202-ced242461b3a
-To: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        Qiang Yu <qiang.yu@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796201776; l=4259;
- i=qiang.yu@oss.qualcomm.com; s=20250513; h=from:subject:message-id;
- bh=s1AWVyIN9Qc66ErgcgiorqjBA+8PWrpM4AhY0vID3ug=;
- b=06jWotY+WvXwiomJ6h/3peJIODfVwM0u/JuTH+wy/lAkymeGzwpMbDyo7esXdivcnxGt3IA2q
- 5nc1RzqDzh5D6UN+Ux7he+amsCL/iLgi0BOjhMCtG4j3DPlv0jzO0jR
-X-Developer-Key: i=qiang.yu@oss.qualcomm.com; a=ed25519;
- pk=Rr94t+fykoieF1ngg/bXxEfr5KoQxeXPtYxM8fBQTAI=
-X-Authority-Analysis: v=2.4 cv=WJ7qzXsR c=1 sm=1 tr=0 ts=6b0fdd33 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=D8DCdwBsA8ZJtYRxZYgA:9 a=QEXdDO2ut3YA:10
- a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-GUID: 089hgrR7vltCDRmX-xQatdl_V0VErOJB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzNSBTYWx0ZWRfX5Sl7SilfGYEO
- 2fai2igcxqLN6lrC4P/EHiNl0oaWdGXA9YwqhLTjSo2n/I4K95SgD9SzVmDf47FIFX6tTgUA0gY
- LtZz/GPyQmC/w3y883Ej+Zb7GN7NG60=
-X-Proofpoint-ORIG-GUID: 089hgrR7vltCDRmX-xQatdl_V0VErOJB
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzNSBTYWx0ZWRfX+ePHQBD/gq6E
- cDrGgSpOp8NjCTUcCyzyGGr5twbpNrALN+2XGR/W3xFXIbDS1t/skw1ygOTKyDWqd3f+htfZWbq
- rm5JLnT3Z7jeasM4q1iBdKQ10ErUUL5uhAM20SeKipqQtBrE8xQUZShkold0MC5XURwXrOhaOZy
- 243oUsUSG9i2jBy28XfN2qUVEydXI7Oh1PCaU64v7ydPWN08w0Vfz3cRWt7E0XkUgI96dyU+o71
- c0DPw+kUBPc/uwEhDl/DOQaeLIRBgrqcdN3DTulM0zdR2QgyTfVW4t2zh1TG9swbKV91tWhdYWs
- OqIqV1kSVtKya2UF7FSFxlRkpV/9GUidkd4Y3Lf06/BwJ7+hsk2pDHa+AUlJfENurL8TXvoCl9A
- 7ABT4x4PpgblWX5OdMSckTfS9pioKLAhoqYky467mw2zf7UFk9Bqj4rXRv+Dq+0Oo7ekVvaj+b9
- /yldUklgTYUx/EKRp6w==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 priorityscore=1501 bulkscore=0 malwarescore=0 adultscore=0
- spamscore=0 phishscore=0 impostorscore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020035
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PEPF00008488:EE_|DU4PR10MB9192:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6d364c2a-b1fd-4312-7c2f-08df5052c2bd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|82310400026|36860700016|23010399003|11063799006|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261021121427099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info:
+	BcJyxP3SbmZGpda1HFhVEBfT0Vpm5pZYy3163m34YQcrLsrbh9YqJBSAo+wKjSkQQBJkTv5j26tfAN3dyvwCUv6y77zUckFyfiiHAgUBiIVNwVCMcUvhu05OZie60O3tTELRaZng1fM4d788L5SG5Ai+oMSgY885TKmosbXVer5KENvDsfjEqUiPOvl6TtnDBVMMlzeLrLfqTK24P+AR/Rq+5B6vD+QkunYFoTEG/3K5KJ4uik6lZdFLMB3zSF+pGabCvdrsPCNHqw31Yo9XEJuqLVH7FRzCghQc+jNkiYpUu4tk9ci5cpAp5vTc+uPiAbtG/5ZmJ3XB5srWCi0aiKWN4nU6GflEf/thLaB+LsU0/nGQcK1G9XghNlVaqj2yI2Uv/j+1QXZ0GySpebR8pNISAFEQY0N9iN4GnbutBkIl9mK8B8NUOUniZfFjv/Q6kO+BD+DWL+Qv3D7DJT4CawDjBVHDrt1Ut+/PGfy8cd9WcNEE0E5iRn0ZQBLm37wxeXRSrIci07xRtYe93ONW3o0nTq87CrAePzIhdVoE6OFeUD45RZT7YW5p20zcxLoyEsXhMWp++tG/5mfd6uCWTkAGEhOFlXrumbturAv3DNDPY4/+mXdS7nMKEZR/4bxl9uTc9n3f1SFF5l1AMdzg3Wyyd50X3fKwnWAo/9M3l5x1wsk/d3B6Ej/N7vT1u1N8ZWjrU4601ZW+Vn6GgF15cA==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(376014)(82310400026)(36860700016)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	Ol5w1c2l6Voot94c6xFG2Kxj99AHQs4aeMLIZ+iyVfyg7YSOZ3L1vSA9MjpEv0sPSilXExC0nGTt4H6Zn2ZEBIbj+R+/3Mj6LA7CBXIGRrvTg2/Dgo6FZGC05qtA4i71h2NRV1qXZbZ/ZcJvQG1jjUi8iXnwzrQH2RXioseJnOva2fL+6AKkaIQIaHWS6TlbDWR8KN9gxE4mTRt96Uu01Wt7ygNeUsUK8XN2weWbqDezmA5p+1jOJca3z+fvRgnjCcO5Jt+15QkPvEEGETggQKIZpAzTdwezj5uerJirQpjJZkX5nEmP3d+Cx2VAqtMi9OW1EM2SDfu19UbH0i8C9L4NgpvUhxe0oVePQr/4J0HQ6ELXyWSikfLiErXmrMZTduWpUDLfg5EBkh2K0QHrGZX7AzRXj3FwkQ1KdUfqJrDHEB8Y+kCgUpT0g+j4ufhk
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:00:49.3887
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6d364c2a-b1fd-4312-7c2f-08df5052c2bd
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MI3PEPF00008488.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR10MB9192
 
-Add support for the PCIe3a x8 slot on the Glymur QCB board, wiring up its
-regulators, pinctrl states, and PHY/port power supplies.
+On 10/8/26 10:07, gabriel.fernandez@foss.st.com wrote:
+> From: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
+> 
+> Describe the secure-world notification interrupt of the OP-TEE node
+> by adding interrupt-parent and interrupts properties.
+> OP-TEE uses the GIC PPI 15 (level low) as asynchronous notification
+> to the non-secure OS.
+> 
+> Signed-off-by: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
 
-Signed-off-by: Qiang Yu <qiang.yu@oss.qualcomm.com>
----
-Changes in v3:
-- Rebase on latest linux-next master branch
-- Link to v2: https://lore.kernel.org/all/20261110-glymur_qcb_pcie3a_1110-v2-1-5f00e79613c4@oss.qualcomm.com/
+Hi Gabriel,
 
-Changes in v2:
-- Rebase on patch series [PATCH 0/4] arm64: dts: qcom: Add support for Mahua QCB
-- Drop output-enable and output-high from pcie_x8_12v, pm_aux_3p3_en and pm_main_3p3_en.
-- Link to v1: https://lore.kernel.org/all/20261105-pcie3a_x8_1105-v1-1-d09aa0601186@oss.qualcomm.com/
----
- arch/arm64/boot/dts/qcom/glymur-qcb.dts  | 45 +++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/glymur-qcb.dtsi | 63 ++++++++++++++++++++++++++++++++
- 2 files changed, 108 insertions(+)
+Reviewed-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
 
-diff --git a/arch/arm64/boot/dts/qcom/glymur-qcb.dts b/arch/arm64/boot/dts/qcom/glymur-qcb.dts
-index 3242f8ffbba5..42ef34c2bbbf 100644
---- a/arch/arm64/boot/dts/qcom/glymur-qcb.dts
-+++ b/arch/arm64/boot/dts/qcom/glymur-qcb.dts
-@@ -13,6 +13,51 @@ / {
- 	compatible = "qcom,glymur-qcb", "qcom,glymur";
- };
- 
-+&pcie3a {
-+	pinctrl-0 = <&pcie3a_default>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&pcie3_phy {
-+	status = "okay";
-+};
-+
-+&pcie3a_port0 {
-+	vpcie12v-supply = <&vreg_pcie_12v>;
-+	vpcie3v3-supply = <&vreg_pcie_3v3>;
-+	vpcie3v3aux-supply = <&vreg_pcie_3v3_aux>;
-+
-+	reset-gpios = <&tlmm 143 GPIO_ACTIVE_LOW>;
-+	wake-gpios = <&tlmm 145 GPIO_ACTIVE_LOW>;
-+};
-+
-+&tlmm {
-+	pcie3a_default: pcie3a-default-state {
-+		clkreq-n-pins {
-+			pins = "gpio144";
-+			function = "pcie3a_clk";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+
-+		perst-n-pins {
-+			pins = "gpio143";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-disable;
-+		};
-+
-+		wake-n-pins {
-+			pins = "gpio145";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+	};
-+};
-+
- &ufs_mem_hc {
- 	reset-gpios = <&tlmm 250 GPIO_ACTIVE_LOW>;
- 
-diff --git a/arch/arm64/boot/dts/qcom/glymur-qcb.dtsi b/arch/arm64/boot/dts/qcom/glymur-qcb.dtsi
-index 7173ab5bbeba..af9530bf374c 100644
---- a/arch/arm64/boot/dts/qcom/glymur-qcb.dtsi
-+++ b/arch/arm64/boot/dts/qcom/glymur-qcb.dtsi
-@@ -64,6 +64,48 @@ vreg_nvme: regulator-nvme {
- 		regulator-boot-on;
- 	};
- 
-+	vreg_pcie_12v: regulator-pcie-12v {
-+		compatible = "regulator-fixed";
-+
-+		regulator-name = "VREG_PCIE_12V";
-+		regulator-min-microvolt = <12000000>;
-+		regulator-max-microvolt = <12000000>;
-+
-+		gpio = <&tlmm 26 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+
-+		pinctrl-0 = <&pcie_x8_12v>;
-+		pinctrl-names = "default";
-+	};
-+
-+	vreg_pcie_3v3: regulator-pcie-3v3 {
-+		compatible = "regulator-fixed";
-+
-+		regulator-name = "VREG_PCIE_3P3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+
-+		gpio = <&tlmm 135 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+
-+		pinctrl-0 = <&pm_main_3p3_en>;
-+		pinctrl-names = "default";
-+	};
-+
-+	vreg_pcie_3v3_aux: regulator-pcie-3v3-aux {
-+		compatible = "regulator-fixed";
-+
-+		regulator-name = "VREG_PCIE_3P3_AUX";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+
-+		gpio = <&tlmm 136 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+
-+		pinctrl-0 = <&pm_aux_3p3_en>;
-+		pinctrl-names = "default";
-+	};
-+
- 	vreg_wcn_0p95: regulator-wcn-0p95 {
- 		compatible = "regulator-fixed";
- 
-@@ -434,6 +476,27 @@ wake-n-pins {
- 		};
- 	};
- 
-+	pcie_x8_12v: pcie-12v-default-state {
-+		pins = "gpio26";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		bias-disable;
-+	};
-+
-+	pm_aux_3p3_en: pcie-aux-3p3-default-state {
-+		pins = "gpio136";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		bias-disable;
-+	};
-+
-+	pm_main_3p3_en: pcie-main-3p3-default-state {
-+		pins = "gpio135";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		bias-disable;
-+	};
-+
- 	wcn_wlan_bt_en: wcn-wlan-bt-en-state {
- 		pins = "gpio116", "gpio117";
- 		function = "gpio";
+Regards,
+Amelie
 
----
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
-change-id: 20261201-glymur_qcb_pcie3a_1202-ced242461b3a
-
-Best regards,
---  
-Qiang Yu <qiang.yu@oss.qualcomm.com>
+> ---
+>   arch/arm64/boot/dts/st/stm32mp211.dtsi | 2 ++
+>   1 file changed, 2 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/st/stm32mp211.dtsi b/arch/arm64/boot/dts/st/stm32mp211.dtsi
+> index 4bfd58b26b51..11929bf00ecd 100644
+> --- a/arch/arm64/boot/dts/st/stm32mp211.dtsi
+> +++ b/arch/arm64/boot/dts/st/stm32mp211.dtsi
+> @@ -50,6 +50,8 @@ firmware {
+>   		optee {
+>   			compatible = "linaro,optee-tz";
+>   			method = "smc";
+> +			interrupt-parent = <&intc>;
+> +			interrupts = <GIC_PPI 15 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_LOW)>;
+>   		};
+>   
+>   		scmi: scmi {
+> 
+> base-commit: f831584128ac2a36fb4fa62fe106793d08c2dbf1
 
