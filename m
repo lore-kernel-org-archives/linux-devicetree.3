@@ -1,57 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223645;
-	b=W1KND8sywRnZyzErVGaBsbFfswob/EFXNl0nytvxeQ1OjdX5aD0rjJkKz0iTQEA3mE2h
-	 Kdhdup0vK4Wl3wMBfBFKSsij8+mNmqNKGNLsaA73xnVBgo4yn0p6C0W67pzU2zPDNACgC
-	 5yvpEBnRAyxoJBwJdQ3YJQAZz/CpRQr4NlOQhpXIqxM7blg9bGODfrVU9pcgsY2/xK95V
-	 8uJmu+sBZuKwiKpH7fytHshBaGtUG132lIHa91OsJq3Y/c6+0nHTAdWhRjTlhBw/4QohR
-	 JScH3DgmkGM2nhiQXIze7MeJJNDzxRMQCJLK04Re6AzTsxEORK0BM45wNRK5wqn2RVQ==
+	t=1796223824;
+	b=PxP0zz05WenJQQ4glOfOUllnRefyRnisdjtd1QwzXERJZIC6y2n8QEwNci9jZM/IkmsV
+	 CpQeM5iv0KBfyUTKdadBqgv9QHcjoz7bFP+2fPiQqIy/b6ydCKKUr3in39VOBYIy1xq6i
+	 eAPbVTsZhPs9WiQQI9rggP1L0dH5xCexQAbQWaf8D9/bE6aGWXIlTOeixVfAPsjAZCqwU
+	 XbKbWwnRY2vEPNL3/tFDSsyuGDgXDMun8m18Yhh46+o/msTqoLZlWnjQHTVe+nuJcc5tx
+	 f6RaF/dfwNMsjeLx0F0eJEbf0hlxZv9mBO0v2WpSuaIKiZxKvleDCwoYN+zNQOV2tvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223645;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=1AgbIvnXm0LbvhM9VsXFuGgmB5zTWqrjMz4a4NzevGY=;
-	b=THD2o0qCAgqoHGpU2A83YWdj/Wuwt7qz1Ra4atRb5uDmD1K3LXl+nYjgpZBgQoH7U4yr
-	 VzNCY8bDIyAqljj29Mikgjfm3y1VKtldPcsQj8waRAshcameqQuc+B49nYeLV7eHXTHD0
-	 u2gizXsSlGfQblAyFaq1bALaqdbfQcLqVWMBJDckhFSK3TDNWM2iGlgmO1oLWkLjkfeoY
-	 JmGnOysxNn+L/MI8d2FdUmmlnnx3ZwK36XsdqPnPhiGzDRzLMKDV3nYKYeL5GkrGoeReK
-	 +lxM6rBXN+TKiS2gcJGX61mLUsljZG/PAO2SRV+nQt5kvRlp7q80nF7U+1rZ4GW6tSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223824;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Last-TLS-Session-Version;
+	bh=i5Yn3FZdiWKz7ePc4d1tai/nXsfBLBdoA+BXpAy9e9o=;
+	b=LXtrw4Z0qxxHfwHCZXqQjOtDqmUqOT/CzwB1ZCE4MSFH85M9rAgZtdHCVGntcwKganyj
+	 MAp/JpD13+yQnrQ2nkccHleB414Uj8teOpmg7BnOZzDdSTjf4lryULurRM3Qqtn6sXh2Z
+	 0MZCqB1ED8CECU1CCI1AXszehndOcpgmNAoPvS3Y3W2bAbfxMrFWCWnRPIFjb0cV8B2Cd
+	 TwbOrrq9RTIrttD3hZYUw5QdQAt4YULcy8SnL9akrAoy7zn2cvbBdDllpWlyJeCUW2uAo
+	 d+3Q/s5oLkZXXlNr6FP6ZK5/zOeqghZ1cbM6y2mGCUbJpt2V0FiNEwT6tUneN97XyNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QF6gTLFJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Fowb5CYn;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196FB606A325
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:00:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FEC606A31A;
+	Wed,  2 Dec 2026 15:03:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8FEC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QF6gTLFJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A41C01F000C1;
-	Wed,  2 Dec 2026 15:00:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223644;
-	bh=1AgbIvnXm0LbvhM9VsXFuGgmB5zTWqrjMz4a4NzevGY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QF6gTLFJHRrc1N6KhzXp6H2DSqLud/QMWJ73il7pFQ1A/PUAN2Um9/nPpeZTY/bzI
-	 0Z65ubaOKygReSv22Fa9f9MX8/ZiaAlA7KTHmR6oIsA5H/CuEeXu/N6il+jfDGUMuP
-	 AOAlX7ZopVa1KdkKPJcdT7N1221bo1AHGQ9+yRAJsf4nXd+XDvIC+J4/Np5cAAHozp
-	 Ykr18ym6AqHRN4G9ggkU1yvRgIrRhoUTMZlzU25LEDaDQJ4jiwuUUqOFoYbaPkmx/2
-	 p3cyKSvc6GG967nJSgaVUdK4mGstKj8UYDsFOJ36MMECLqaps/wH4Bi4OSD7lEU5/o
-	 XV+u0CTllpr9A==
-Message-ID: <sashiko-outbox-246030@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v23 3/6] remoteproc: Introduce optional release_fw
- operation
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arnaud Pouliquen" <arnaud.pouliquen@foss.st.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261202-rproc_tee_v23-b4-v23-3-bac8e36eb405@foss.st.com>
-References: <20261202-rproc_tee_v23-b4-v23-0-bac8e36eb405@foss.st.com>
- <20261202-rproc_tee_v23-b4-v23-3-bac8e36eb405@foss.st.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Fowb5CYn
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id B6E81C0133D;
+	Wed,  2 Dec 2026 15:03:52 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B36676075F;
+	Wed,  2 Dec 2026 15:03:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3597911EA1BC4;
+	Wed, 02 Dec 2026 16:03:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796223821; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=i5Yn3FZdiWKz7ePc4d1tai/nXsfBLBdoA+BXpAy9e9o=;
+	b=Fowb5CYnr1OXHr1551lsj0lLfMX/q0Bp8r8eMjQj2gkpCoKMrUlyUmkuA011SV0UuKquJ2
+	VFYFFvFZ2twPrUbGRhjniCk50JCSxW/f5qy5hbsd79PA0UWKkCxLzdHRtkgihKWncoL0Q8
+	Nat5BLZeTx1OJ8E1CEdbNLjrT2CCo6VPoi4a8f9EeVqaOeIs3cTbzSJZD1C1aD/EgbVw3c
+	FLfpWlIHlPEhOTSW/71FDRwe/T2ryL0KxXUf5WiHaB19qi6J6xpv/sq1JhVuraVOi7nGZ8
+	/tZAo8qgWfVEhmTgGzJWZYDF7DoZs5D+BEGNLYF7DauMP9cBoTCgHby+0OC/Og==
+Message-ID: <0196da78c17884c1af3064b1dd7a7e047c8a7e24.camel@bootlin.com>
+Subject: Re: [PATCH v5 0/4] spi: cadence-xspi: Add support for panic mem
+ writes
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski
+	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Kees Cook
+	 <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, "Guilherme G. Piccoli"
+	 <gpiccoli@igalia.com>
+Cc: linux-spi@vger.kernel.org, devicetree@vger.kernel.org, Thomas Petazzoni	
+ <thomas.petazzoni@bootlin.com>, Sunil Kovvuri Goutham <sgoutham@marvell.com>
+Date: Wed, 02 Dec 2026 16:03:34 +0100
+In-Reply-To: <20261202132135.470814-1-paul.cercueil@bootlin.com>
+References: <20261202132135.470814-1-paul.cercueil@bootlin.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 15:00:44 +0000
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,123 +76,63 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] remoteproc: out-of-order rproc_release_fw() teardown in boot
-  and shutdown
-- [High] remoteproc: missing and asymmetric rproc_release_fw() in
-  rproc_boot_recovery()
-- [Medium] remoteproc: unpaired rproc_release_fw() when rproc_parse_fw()
-  never ran
---
+Sashiko found some easily fixable medium-level issues, so I'll fix them and=
+ send
+a v6 tomorrow.
 
-commit 3fd59c00f1c96ac05a0265ff37076176eaff24d9
-Author: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+Cheers,
+-Paul
 
-remoteproc: Introduce optional release_fw operation
-
-This commit introduces an optional release_fw callback in struct rproc_ops
-to release firmware resources on boot failure, recovery failure, and
-shutdown.
-
-> diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/re=
-moteproc_core.c
-> index e31c6b2094242..a9b3d0f4a0d6b 100644
-> --- a/drivers/remoteproc/remoteproc_core.c
-> +++ b/drivers/remoteproc/remoteproc_core.c
-> @@ -1849,6 +1849,8 @@ static int rproc_boot_recovery(struct rproc *rproc)
-> =20
->  	/* boot the remote processor up again */
->  	ret =3D rproc_start(rproc, firmware_p);
-> +	if (ret)
-> +		rproc_release_fw(rproc);
-> =20
->  	release_firmware(firmware_p);
-> =20
-
-[Severity: High]
-Does rproc_boot_recovery() miss releasing the previous firmware before
-reloading, and leak resources when recovery fails?
-
-When request_firmware() succeeds, rproc_start() calls rproc_load_segments()
-without a prior rproc_release_fw() after rproc_stop() and coredump(), so
-ops->load() runs while the crashed boot's firmware resources are still
-allocated.
-
-Conversely, if request_firmware() fails after rproc_stop() has set
-rproc->state to RPROC_OFFLINE, rproc_release_fw() is skipped, and later
-calls to __rproc_shutdown() reject RPROC_OFFLINE with -EINVAL, permanently
-leaking those firmware resources.  And if rproc_start() fails here,
-rproc_release_fw() runs while rproc->carveouts, rproc->cached_table, the
-prepared device, and the IOMMU remain active in RPROC_OFFLINE where
-__rproc_shutdown() will no longer clean them up.
-
-> @@ -2000,6 +2002,8 @@ int rproc_boot(struct rproc *rproc)
->  		}
-> =20
->  		ret =3D rproc_fw_boot(rproc, firmware_p);
-> +		if (ret)
-> +			rproc_release_fw(rproc);
-> =20
->  		release_firmware(firmware_p);
->  	}
-
-[Severity: Medium]
-Can this invoke rproc_release_fw() when rproc_parse_fw() and
-rproc_load_segments() never ran?
-
-rproc_fw_boot() can fail in rproc_fw_sanity_check(), rproc_enable_iommu(),
-or rproc_prepare_device() before reaching rproc_parse_fw(), or inside
-rproc_parse_fw() after the callback has already cleaned up its own partial
-state.  A similar unpaired call happens in __rproc_shutdown() when stopping
-a remote processor that was attached via rproc_attach() rather than booted
-via rproc_fw_boot().
-
-> @@ -2052,6 +2056,8 @@ static int __rproc_shutdown(struct rproc *rproc, bo=
-ol force)
-> =20
->  	rproc_disable_iommu(rproc);
-> =20
-> +	rproc_release_fw(rproc);
-> +
->  	/* Free the copy of the resource table */
->  	kfree(rproc->cached_table);
->  	rproc->cached_table =3D NULL;
-
-[Severity: High]
-Isn't rproc_release_fw() called too late in the teardown sequence both here
-and on the rproc_boot() error path?
-
-During boot, rproc_fw_boot() enables the IOMMU, prepares the device, calls
-rproc_parse_fw(), allocates carveouts, and loads segments.  Here in
-__rproc_shutdown(), rproc_release_fw() runs only after
-rproc_resource_cleanup(), rproc_unprepare_device(), and
-rproc_disable_iommu() have already freed rproc->carveouts, unprepared
-hardware clocks or power, and detached the IOMMU.  On the rproc_boot()
-error path, rproc_fw_boot() has additionally freed and cleared
-rproc->cached_table and rproc->table_ptr before rproc_release_fw() is
-called:
-
-drivers/remoteproc/remoteproc_core.c:rproc_fw_boot() {
-    ...
-clean_up_resources:
-	rproc_resource_cleanup(rproc);
-	kfree(rproc->cached_table);
-	rproc->cached_table =3D NULL;
-	rproc->table_ptr =3D NULL;
-unprepare_rproc:
-	/* release HW resources if needed */
-	rproc_unprepare_device(rproc);
-disable_iommu:
-	rproc_disable_iommu(rproc);
-	return ret;
-}
-
-Any release_fw() implementation that accesses carveouts, hardware
-resources, IOMMU mappings, or rproc->cached_table will see them already
-torn down or in an inconsistent state between boot failure and shutdown.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-rproc_tee_=
-v23-b4-v23-0-bac8e36eb405@foss.st.com?part=3D3
+Le mercredi 02 d=C3=A9cembre 2026 =C3=A0 14:21 +0100, Paul Cercueil a =C3=
+=A9crit=C2=A0:
+> Hi Mark,
+>=20
+> Here is the v5 of my patchset that updates the cadence-xspi driver to
+> add support for panic mem writes to a memory partition configured as
+> pstore.
+>=20
+> I decided to split the spi-nor parts which have to go through a different
+> tree, and they depend on the v4's [1/7] (see [1]) to land on 7.5-rc1.
+>=20
+> This version 5 attempts to address a few concerns that Sashiko had. I
+> expect it to still complain about a few things, some of which I will
+> debunk.
+>=20
+> Changes in v5:
+>=20
+> - [1/4]:
+> =C2=A0=C2=A0=C2=A0 New patch, to address cdns_xspi_is_sdma_ready() not
+> =C2=A0=C2=A0=C2=A0 handling DMA errors.
+>=20
+> - [2/4]:
+> =C2=A0 - Use forward declarations for cdns_xspi_is_{sdma,stig}_ready()
+> =C2=A0=C2=A0=C2=A0 instead of moving them.
+> =C2=A0 - Increase MRVL_XSPI_POLL_TIMEOUT_US timeout value
+>=20
+> - [3/4]:
+> =C2=A0=C2=A0=C2=A0 Update the new cdns_xspi_sdma_handle() introduced by a=
+ third-party
+> =C2=A0=C2=A0=C2=A0 since the v4, so that it will work with panic writes.
+>=20
+> Cheers,
+> -Paul
+>=20
+> [1]:
+> https://lore.kernel.org/linux-spi/20261016102917.171095-2-paul.cercueil@b=
+ootlin.com/T/
+>=20
+> Tanmay Jagdale (4):
+> =C2=A0 spi: cadence-xspi: Handle SDMA errors in cdns_xspi_is_sdma_ready()
+> =C2=A0 spi: cadence-xspi: Add irq-less support
+> =C2=A0 spi: cadence-xspi: Add support for panic writes
+> =C2=A0 spi: dt-bindings: cadence: Make XSPI's IRQ line optional
+>=20
+> =C2=A0.../devicetree/bindings/spi/cdns,xspi.yaml=C2=A0=C2=A0=C2=A0 |=C2=
+=A0=C2=A0 1 -
+> =C2=A0drivers/spi/spi-cadence-xspi.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 133 +++++++++++---=
+----
+> =C2=A02 files changed, 80 insertions(+), 54 deletions(-)
