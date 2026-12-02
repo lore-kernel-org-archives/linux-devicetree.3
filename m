@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220563;
-	b=Oe9BxVsbiH3LlgwNGIUhgJAS9/j/Rb7LBWTQB1hpK6uCT8fpX9EYUPg383cUxza6YSoM
-	 QYkb/oPPUxZmpI/FRvt4QcP4Ymu7jL9FM5ncDy/vfYXUt0wYYD5gBOmXL7+7eWdPEpdoc
-	 bGHFxQpn82vbG6WhmPSCDGYuHuKLP9ev51hsgHfPjgiEYX+e/VWEYtfHjExQbEb791mGG
-	 +1plyUw1y1DgFFAec1NP98561JaipHpN2Y9RtgyMGc1WD1sS9/ao3qs25/iDwvdFimsGd
-	 slTyMFuqYrdCi+FKBN79BpqEb54N55teazwV8jgaNSI9fGf6ExVymCgIV34UwDJpFjg==
+	t=1796220775;
+	b=zowSVQLcwF5lDHHjoT+fVI6voBxxlyxEgdp2FKo44uXlrss2ieaMfP4BgNKaGx1Sclhp
+	 L82N9G2Ebd54ylvkt3HKsM+QaBG4krbHqNlzn8Fjms3/0XVHEFRNi1X+V4V8hezJj1RSO
+	 eBvKLNZaS6PJwHokwllaUcPPy1imDa+6HSNDLtfx71EHzgxfuqOOWHq4z7OJ7Z/RWy/t2
+	 l4X9Wl/Sj8Wz0ekEMuLE1L8MzTeBNhn4cp4hTd11yxbbl5Sn/QgSpFlMJzE9r1aEgobnr
+	 iH/+NNqSw1bwFGFNrs7jA9jtOM5yTFAs8yUj9D5elOEbUTvreXBxQrD71rWHlmAvVtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220775;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bwazyYwdlbJ2D6/yT0MHyap+Hes50pcTmyBUZY6MiZE=;
-	b=qi185pRI4P7hTWRsT6CF+w7hVa5oXZcju95k5DUFjXnWzz/b/tfr3TH4gxvEyvl57aMa
-	 dUD+mCkaIeriBbYEEbG0QqFa3q9m6doK2e7jlImjefGEhMpfz2+7doUhTaPNXSymoOesD
-	 Pt7KNzormjLplD1cnNPgX94jR567QZq8kLrZaSTTaBsmmKS5exx2HFyYrgrcT0GN0Retm
-	 y3vZMsUklobQF8Pa3Z/JEtquiefrq5H39poxnhpmCUANypPNCrZxzNluFRkEffp0etMy7
-	 Ak/BURA8SXIYAFUwBgWtxX2rjnpgahZmROhunTcjoTdPfma3s2zN7Zpzf/wCVDjWPSg==
+	bh=eh1+/keLPNyD3DOpYpRoYLbs2NLOEZ5uX6tkTEuUt88=;
+	b=QHbFZGH2vXQ3WJVK6+yrofXeHk69CwX1EJycqScVLYNrnJhOKRXa4u1Sn5KHHvvk4eji
+	 5lYvzqWx+2j7O1W1cHEiJHq87BCDnmAOZKN/nVy+/S0gvlZgfhhl71iOrZ7ZQCT9QFHaT
+	 gRuxI3UZ9sn1jpXqTEvQGz9uIa31tE0tK/ZJyQ6gxAqmLgHSzG2ajxsFcJtGRNc4vh9ZL
+	 UAc8LxeDDkFzLiSTYcswsXy3cB2+kiv90uLuAgUIkD08+MEvFIzwLlNQ+OBH2Ra7zqt6M
+	 yeFQk8Z66z2IgseIeD3KkcLcAWfeuYHgIsI6aUPpT8amkwmi1cIFJQrJ5o6sFHS6DGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzOvdxVw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TeglkraA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 84F09606A322;
-	Wed,  2 Dec 2026 14:09:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C82B606A336;
+	Wed,  2 Dec 2026 14:12:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzOvdxVw
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 666C91F00896;
-	Wed,  2 Dec 2026 14:09:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TeglkraA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4DBE1F00A1C;
+	Wed,  2 Dec 2026 14:12:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796220563;
-	bh=bwazyYwdlbJ2D6/yT0MHyap+Hes50pcTmyBUZY6MiZE=;
+	s=k20260515; t=1796220774;
+	bh=eh1+/keLPNyD3DOpYpRoYLbs2NLOEZ5uX6tkTEuUt88=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mzOvdxVweIlYg8ju6ujnPQ2KYJkdVKeHKamL5IwQala/i2MngW4eDctrhxECJPSFH
-	 bQHF+fVgyZ6X8+JjAWme3vX/VtWvJ/y5zX4RnZ+oioEhWpEKaG/H28mdsGukd1WlID
-	 Gm6aHHTtrER596/B/TSGkYeJR5IMdZ9+IkPp5tyoqBBTuLEKUs85aDiUGjjesOmg/W
-	 G1wFRcapRGtzNsw5Qt5JvAmmC9GwnIpZ/IgNRa8CVzPYbU5LMSJtWOJj33PNkYK/U2
-	 dZlIwJASUw4rDsJjxT33ozEPZHe4h+/cfOINVDPhdqis+bBH6r3wwFu1oUZS5PQBQT
-	 5K0WPV/ncHpeQ==
-Date: Wed, 2 Dec 2026 15:09:19 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Conor Dooley <conor@kernel.org>, 
-	Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 2/2] soc: qcom: llcc: add configuration for Seca
-Message-ID: <poldsq2yaml6ymg62ds7c2v65xqojd32g2tq2ovph24uobvgp5@s5cc372agsau>
-References: <20261130-seca-llcc-v1-0-c44750b05f34@oss.qualcomm.com>
- <20261130-seca-llcc-v1-2-c44750b05f34@oss.qualcomm.com>
- <ec9a35e4-3751-4583-a9ec-685804a49556@oss.qualcomm.com>
+	b=TeglkraASLyTJK0+pKMBB0EtBWT4OvI4z8jhMy8pnxe5+y1ZyLFEf9ajFJoTlBGxx
+	 c+7y9FTsiSynept7drENW9vujZjFQwObpz++Wva1c7ESMm7yBKVtAS62JNO6aAgf5J
+	 9ayTeDMLz9WRJNK1o0Icty2Qa43HutBOHGhlqp98kKp/K/0U4A6WjyRfit98bNJzF5
+	 ToWUn3CxKGvAGf/azutM0ozyUuu2pksCcN0SVYDODjyzdARubP6FgehaItOyUhciqJ
+	 dblvanAra/utCcBNBIIlPd7M8ClbWRir7lYC9qvKMrJYx9cobLWTby+NbQXqSM3wDk
+	 hlv4dID1yM3Pw==
+Date: Wed, 2 Dec 2026 15:12:51 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Artem Shimko <a.shimko.dev@gmail.com>
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, 
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	maxime.chevallier@bootlin.com, pavel@ucw.cz, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-leds@vger.kernel.org, netdev@vger.kernel.org, 
+	andrew+netdev@lunn.ch
+Subject: Re: [PATCH net-next v7 2/3] dt-bindings: net: dptel,dap8211r: add
+ LED nodes
+Message-ID: <20261202-vagabond-metal-hyena-8a2bfd@quoll>
+References: <20261127063708.3074433-1-a.shimko.dev@gmail.com>
+ <20261127063708.3074433-3-a.shimko.dev@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,35 +62,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <ec9a35e4-3751-4583-a9ec-685804a49556@oss.qualcomm.com>
+In-Reply-To: <20261127063708.3074433-3-a.shimko.dev@gmail.com>
 
-On Wed, Dec 02, 2026 at 12:01:48PM +0100, Konrad Dybcio wrote:
-> On 11/30/26 4:25 PM, Bartosz Golaszewski wrote:
-> > The LLCC on Qualcomm Seca is v6.1 with eight banks of twelve ways. Add
-> > its own slice table as none of the existing ones can be reused.
-> > 
-> > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> > ---
+On Fri, Nov 27, 2026 at 09:37:04AM +0300, Artem Shimko wrote:
+> Document the optional "leds" node supported by the DAP8211R PHY.
 > 
-> [...]
+> The PHY exposes three configurable LED outputs, each of which can be
+> assigned a color, a function and a default trigger.
 > 
-> > +static const struct qcom_llcc_config seca_cfg[] = {
-> > +	{
-> > +		.sct_data	= seca_data,
-> > +		.size		= ARRAY_SIZE(seca_data),
-> > +		.reg_offset	= llcc_v6_reg_offset,
-> > +		.num_banks	= 8,
-> > +		.no_edac	= true,
+> Signed-off-by: Artem Shimko <a.shimko.dev@gmail.com>
+> ---
+>  .../bindings/net/dptel,dap8211r.yaml          | 41 +++++++++++++++++++
+>  1 file changed, 41 insertions(+)
 > 
-> Please make a follow-up patch wiring up the other irq register
-> which seca needs for error reporting
->
+> diff --git a/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml b/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
+> index 4cd0f9730d95..84efee27400e 100644
+> --- a/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
+> +++ b/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
+> @@ -20,6 +20,7 @@ description: |
+>      - IEEE 802.3az-2010 Energy Efficient Ethernet
+>      - IEEE 1588 SyncE support
+>      - Internal packet generator and checker for link diagnostics
+> +    - Three configurable LEDs (link, speed, duplex, TX/RX activity)
+>  
+>  allOf:
+>    - $ref: ethernet-phy.yaml#
+> @@ -45,10 +46,31 @@ properties:
+>      maximum: 2250
+>      default: 1950
+>  
+> +  leds:
+> +    type: object
+> +
+> +    properties:
+> +      '#address-cells':
+> +        const: 1
+> +      '#size-cells':
+> +        const: 0
+> +
+> +    patternProperties:
+> +      '^led@[0-2]$':
+> +        type: object
 
-Will do, thanks!
+missing additionalProperties/unevaluatedProperties false
 
-Bartosz
+missing $ref to led common schema
 
-> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> 
+
+> +        properties:
+> +          reg:
+> +            items:
+
+Drop items.
+
+Best regards,
+Krzysztof
+
