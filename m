@@ -1,54 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204556;
-	b=Jp+0gnVJQ1OWwJYuyVypmPb6B/Ts0ZHL7iuUfh0bGHZZfoxRZE3AQ1BxYVJf/GzAsEfw
-	 fRSO2KxbvTbVJt8DAaTAcD9qTIcNRJjV7/TPT7KlOQTQLX3aPxJ/Aab0Bz4QGXHXjVJzz
-	 eVsYgFmmfQ+5Wsuk9q/GN40e7xnp59lAEn19tze9EgEKLLlMaJOtlFBx9iVoIvh+6QQ1f
-	 sYxVPW/M8D9Og0NvfCb2hf9tWsl/Qn4isv69OoPUSjqxAX20xo0H8QOAHfgLo4sZSjAUX
-	 rPLSbFPclbSRksOMcYMw/8EBlKRW34jGBKjMJrD3WeveMaT4NMDgqoE/173/CflrIDg==
+	t=1796204795;
+	b=hgJCITctegVP2XnmQ6b803IOXa0mIBTVN9kwvhIiW4X0hCDo9nJvGYHrG9bfrgamrjgN
+	 vVoraJnJOg1iKGdL8ELn2GmpEyrl1nPoZgSj6fynq7zxU0qAiD88I8ez/PNU8uygsqNlI
+	 UFK0z1nMQ8TmUk/RiAxdJIIRdTqzxFswsQO7ZXfN6CGH73Tac9oace5x9UqGQkqhiPDdJ
+	 zHTnRzflRK1RGoe5zN+pFgN81hzbiZvp0EoV9sJ/2ASgckrd53cgbGHuG3SMb6Jqcazi+
+	 R40uEyTtl4KYso9w9gnuLUBgXtgeI0oiOEYoncysIT/BzcvtnfrTjWZbGbVO9hUMO9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204556;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=V0PTDUoGpHpzUKP8wNR2z2vTK+iNpqsCNB2tX3HOA0Y=;
-	b=IlkKRGSDv5aop1Txkd9fJujGVQEa07BJmziPCCy3ALAbVV0sCY7jkZQRCi9fdDiWdOm4
-	 h6GU0Lk3Y5hVmdhU0TO30IC56rYM8jhQjUfpPPO/xJrPt9r2BMsNg177ZpGKuoCbyQ/Zb
-	 8XDztKpRcV9fjdtVGyoE+5AeET+gPp2HSgBCDpZobHbucCATzyiE9/i2piy3BCYy16Zxw
-	 uiYXo72PLrxlJtkezhop/L5iMr3CRgP2GbYiHswNmoECLR2NVZyOqbn9rx54z3LM5NJP2
-	 fMduTKaN1cTgbDGPidoSIJMgn1Gk3xXlg1Fa+SwTqod1aYgm8f3WDHC+MBBZThEFS0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204795;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ydRpuKwVYmJ4dEqMXyqowf1q10yYfdccWtEHytK+bOI=;
+	b=XqS8HgJA4atGCb/fwBXuoCnEW3rWKEEgc4TnbPvD1MqPP4+0nfwVaWK+6WuNDnJjQeR4
+	 NZkiWX0JaTHkKa2Q1qRx9sC0k2Tl/ws9HqK2wXaISZriIKqxJHsCXASCAYx6zPwB5NUOV
+	 AlASUKxNGhyGIcTXE8vt+RgQJU+V3jl8Gm9BS3RH/Afv5hO5D5WtytTyOdKL17J95WLlz
+	 xeFW3OY3MjtxyitGF7kScMy6ze1Zfyr+KInEtY9oYn5wrknpDDu6pbmW3R0Ltt4m4wQi/
+	 sHtZyrEQoAT/qqkzF2B2u9t2+CRQ1Re0IejVlSHzwVQzKPc0L2RK73JKL0bQNZLWayg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gqKafSqv;
-	arc=none smtp.remote-ip=95.215.58.223
-Received: from mta1.migadu.com (out-223.mta1.migadu.com [95.215.58.223])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="U/+ss3/Y";
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF374606A32A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:42:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF374606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9746606A32A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:46:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9746606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gqKafSqv
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=jtDQFgrS9zjW2GTkydB8CwUxVF1rRBudpZFBuhgIFmM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796204552; v=1; x=1796809352;
- b=gqKafSqvokDOX7k0qpoeZD+yITkIBEoyR/PeKUMfeJ3774cpmAiBBvM0YLDJjV16nRS4ajoZ
- gvOo37ckIXIsbPv4ZWkvUwVix/Bp5JmqeNp+GYhF51nB6h2g7ibv3Mhg5XAgAoefYV7YzCX7QAI
- M0kX4A7CyAFgHfS542cjp9E4=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d7797c1663e99bf7;
-	Wed, 02 Dec 2026 09:42:32 +0000
-X-Mizu-Trace-ID: d7797c1663e99bf7
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <39436a71-d7ed-4a69-8d07-f244f6c4dc2f@linux.dev>
-Date: Wed, 2 Dec 2026 10:42:29 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=U/+ss3/Y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=ydRp
+	uKwVYmJ4dEqMXyqowf1q10yYfdccWtEHytK+bOI=; b=U/+ss3/YzkKejaRdtKDh
+	JY4ooSIJk/U9KsI27dv/+HU630APUgLhNbmEEGQKErpXUxEJHP9/APQEVvhEHCJH
+	vGL/AH0sOlgSwL/oSbMw5TNggvcTnZcdK3Ylxgeq1Aqb+V+oXHItnwV+2EvHywt2
+	yjXOMDg0fHye6nq/BAOqT/iP63fVGhoNMTmx1iPPFvDFPWiB0B9uzF9VmsFMSfUe
+	OBkdeiGUvqxI5ed8yzinl1FjeFuRv3yo90c1Nna6E8FmfebXLBekyZlW4sAvXvyl
+	MVihpGgmyFwJSPsdDDW6q/QcwRPRD/l9iO7HXsvoTdv8EfDK3F+eC37vngO2opCf
+	xQ==
+Received: (qmail 688049 invoked from network); 2 Dec 2026 10:46:31 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 10:46:31 +0100
+X-UD-Smtp-Session: l3s3148p1@Ob+EhKNhGOMujnvT
+Date: Wed, 2 Dec 2026 10:46:31 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Geert Uytterhoeven <geert@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
+	Paul Elder <paul.elder+renesas@ideasonboard.com>,
+	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clegoffic@baylibre.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: Re: [PATCH v7 05/14] clk: renesas: r8a78000: Add SCMI remapping
+ support
+Message-ID: <aw_o942HNn1zoBHp@ninjato>
+References: <cover.1796043912.git.geert+renesas@glider.be>
+ <59fef401875be3fa436de1e46d51d4a7c93b73c1.1796043912.git.geert+renesas@glider.be>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,134 +84,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v6 12/15] net: dsa: rzn1-a5psw: Add fixed frame
- length workaround for management port
-To: Prabhakar <prabhakar.csengg@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
- Vladimir Oltean <olteanv@gmail.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>
-Cc: linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, Prabhakar <prabhakar.csengg+renesas@gmail.com>,
- Biju Das <biju.das.jz@bp.renesas.com>,
- Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
- Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <20261202093357.15693-13-prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Language: en-US
-From: Clement Leger <clement.leger@linux.dev>
-In-Reply-To: <20261202093357.15693-13-prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <59fef401875be3fa436de1e46d51d4a7c93b73c1.1796043912.git.geert+renesas@glider.be>
 
-
-
-On 12/2/26 10:33, Prabhakar wrote:
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+On Mon, Nov 30, 2026 at 02:12:36PM +0100, Geert Uytterhoeven wrote:
+> From: Geert Uytterhoeven <geert+renesas@glider.be>
 > 
-> The ETHSW IP used in SoCs such as RZ/T2H and RZ/N2H has a hardware issue
-> where the internal mgmt_tag_vld signal is asserted as a level instead of
-> a single-cycle pulse. This causes the frame length counter on the
-> management (CPU) port to over-increment, so valid frames are falsely
-> detected as oversized and dropped.
+> Extend the Clock Pulse Generator driver for R-Car X5H with SCMI support,
+> to remap DT clock IDs to abstractions (clocks) offered by the SCMI
+> firmware when running on a system with SCMI, and SCMI support is
+> enabled.  Take into account some peculiarities of the current SCMI
+> firmware implementations, and fall-back to fixed-rate clocks as
+> replacements for SCMI clocks that are not available.
+> Support for bus clocks used by serial, I2C, and SPI devices is included.
 > 
-> The recommended workaround is to program the maximum frame length
-> register (FRM_LENGTH) of the management port with a fixed, large value.
+> This lets us avoid putting SCMI IDs in DT, and allows us to use the same
+> hardware description in SoC DTS for systems with and without SCMI
+> firmware.
 > 
-> Add a management_port_fixed_frame_len member to struct a5psw_of_data to
-> hold the SoC-specific value. When it is set, program A5PSW_FRM_LENGTH
-> for the CPU port with this value in a5psw_setup(), and skip updating
-> FRM_LENGTH for the CPU port in a5psw_port_change_mtu() so that MTU
-> changes do not override the workaround.
+> Note that fixed-rate clock IDs are now offset to maintain a clear
+> separation with the SCMI clock ID space, and that the default fallback
+> map is now populated using a macro, to prevent accidental inclusion of
+> SCMI firmware clock IDs.
 > 
-> No functional change for existing SoCs, which leave the value unset.
+> For now, it is assumed SCMI clock IDs are stable, and match SCP FW
+> SDKv4.31.0 and later.
 > 
-> Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-> ---
-> v6:
->    - No change
-> v5: https://lore.kernel.org/all/20261120002549.1908299-18-prabhakar.mahadev-lad.rj@bp.renesas.com/
->    - No change
-> v4: https://lore.kernel.org/all/20261104182105.1102555-13-prabhakar.mahadev-lad.rj@bp.renesas.com/
->    - No change
-> v3: https://lore.kernel.org/all/20261014131906.990077-12-prabhakar.mahadev-lad.rj@bp.renesas.com/
->    - Marked of_data as const pointer to avoid build warning
-> v2: https://lore.kernel.org/all/20261001154326.754314-11-prabhakar.mahadev-lad.rj@bp.renesas.com/
->    - Added info about the IP issue and the workaround.
->    - Updated commit message
-> v1: https://lore.kernel.org/all/20251121113553.2955854-10-prabhakar.mahadev-lad.rj@bp.renesas.com/
-> ---
->   drivers/net/dsa/rzn1_a5psw.c | 17 ++++++++++++++++-
->   drivers/net/dsa/rzn1_a5psw.h |  3 +++
->   2 files changed, 19 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/dsa/rzn1_a5psw.c b/drivers/net/dsa/rzn1_a5psw.c
-> index a768b0545e02..05753538c5ed 100644
-> --- a/drivers/net/dsa/rzn1_a5psw.c
-> +++ b/drivers/net/dsa/rzn1_a5psw.c
-> @@ -217,6 +217,10 @@ static int a5psw_port_enable(struct dsa_switch *ds, int port,
->   static int a5psw_port_change_mtu(struct dsa_switch *ds, int port, int new_mtu)
->   {
->   	struct a5psw *a5psw = ds->priv;
-> +	const struct a5psw_of_data *of_data = a5psw->of_data;
-> +
-> +	if (dsa_is_cpu_port(ds, port) && of_data->management_port_fixed_frame_len)
-> +		return 0;
->   
->   	new_mtu += ETH_HLEN + A5PSW_EXTRA_MTU_LEN + ETH_FCS_LEN;
->   	a5psw_reg_writel(a5psw, A5PSW_FRM_LENGTH(port), new_mtu);
-> @@ -993,8 +997,19 @@ static int a5psw_setup(struct dsa_switch *ds)
->   		if (dsa_port_is_unused(dp))
->   			continue;
->   
-> -		/* Enable egress flooding and learning for CPU port */
->   		if (dsa_port_is_cpu(dp)) {
-> +			/*
-> +			 * Workaround for ETHSW IP issue, mgmt_tag_vld is asserted as a level
-> +			 * instead of a single-cycle pulse, causing the frame length counter
-> +			 * to over-increment and trigger false oversize frame drops.
-> +			 * The recommended workaround is to set the maximum frame
-> +			 * length on the management port.
-> +			 */
-> +			if (a5psw->of_data->management_port_fixed_frame_len)
-> +				a5psw_reg_writel(a5psw, A5PSW_FRM_LENGTH(port),
-> +						 a5psw->of_data->management_port_fixed_frame_len);
-> +
-> +			/* Enable egress flooding and learning for CPU port */
->   			a5psw_flooding_set_resolution(a5psw, port, true);
->   			a5psw_port_learning_set(a5psw, port, true);
->   		}
-> diff --git a/drivers/net/dsa/rzn1_a5psw.h b/drivers/net/dsa/rzn1_a5psw.h
-> index 58690f5f3887..942931cbc402 100644
-> --- a/drivers/net/dsa/rzn1_a5psw.h
-> +++ b/drivers/net/dsa/rzn1_a5psw.h
-> @@ -237,12 +237,15 @@ union lk_data {
->    * @npcs: Number of PCS connected to the switch
->    * @cpu_port: CPU port number
->    * @tag_proto: DSA tag protocol used by the switch
-> + * @management_port_fixed_frame_len: Fixed frame length for the management
-> + *   port to account for the HW issue.
->    */
->   struct a5psw_of_data {
->   	unsigned int nports;
->   	unsigned int npcs;
->   	unsigned int cpu_port;
->   	enum dsa_tag_protocol tag_proto;
-> +	unsigned int management_port_fixed_frame_len;
->   };
->   
->   /**
+> Suggested-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+> Reviewed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 
-LGTM,
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-Reviewed-by: Clément Léger <clement.leger@linux.dev>
+Only some more places to add a 'r8a78000_' prefix if we want that.
 
-Thanks,
+One further question:
 
-Clément
+> +#define MAP_FIXED(id, rate) { id, FIXED_CLK(rate) }
+> +	MAP_FIXED(R8A78000_CPG_SGASYNCD4_PERW_BUS,	266M),
+> +	MAP_FIXED(R8A78000_CPG_SGASYNCD8_PERW_BUS,	133M),
+> +	MAP_FIXED(R8A78000_CPG_SGASYNCD16_PERW_BUS,	66M),
+> +#undef MAP_FIXED
+
+Why the undef? Couldn't we find a better name and keep the macro?
+
