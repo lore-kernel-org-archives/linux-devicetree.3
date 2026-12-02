@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200842;
-	b=kmjslS+03w4NcQDRTC9FFStcQIr24xHgFUNS/uONVjTgpAelcPx27qmOtmTTj9SDeP0z
-	 HQaa2LgKAwYgZQScYuVQ6oe5ku2yywbfTSO8OpO5V673GeymMzhEGJ3TlRLnBoWUK7qwZ
-	 QpJQrjAg2OLBjcpbMzErqotjynEPaLET5o27EAaiU14Twz0oJu/OQjJD1+ZjfKoKSYNb4
-	 RGRuP+AcR3MQ7rRYbBhKNexpCz800o/lc2szWXMZGdrYqbxPgk97FwZcfTLOvBZo1jf4A
-	 UM6ia6grDo8GJICU4Z02FWsX8aca/bsWA40FkhqAgEgOS5AwQFAHDtMJnsojmSHJ8BQ==
+	t=1796200840;
+	b=pLwmjU1+fLq5FmAmuDUeIJOO9mH2OCKEXWAvqGUfo7DZqWu0JQErV4ZtJFuhsyvKLZoP
+	 hxrtU3Aj2ecPQCkasGzcTbiEkpqnkcE65liyAMLBMbwMtPQgUBSlQZBumWzj+XcX4jBB0
+	 xbI9zQBzAg6t+K2+E3zyHGMlae64m496qKEEB8a+lGaANlvX9Gu22p4Y5oKnw7Uwohl9q
+	 z9HEM06WH3pVwEUWWTnv15UjCG3pgocrHoemrlnkSqe1g0qNbtrY0pIZ2oE0oD9WVh7/0
+	 wQlrRQTMoGPwe5dxdFsaemy8pIuLXWDZJV6TPCpJ0OVYZGZU/BlXHGs/kvX9lfrBTYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200840;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ockzD6GLMzML1n+IpcphdK+uxsER8mV+QtdMXTaAqBE=;
-	b=3zTkYZMb6BwspphZjEBhXMmaoD/yfrHUt3T2GNY844/t9KG2iATIwczolG1SArsMRG6h
-	 BOQYVMluNB75bDjxQqzmiJilmz13Pl4hj/2V3RdNARGZlVeuh1hqueUMy6bDlr4RND6tf
-	 1BoGGKIHSIjFliEYko3sLtGMIloTYYnp/Va8je/Vk1BNfOuNJe2LSLsfNQvEGcWQi1eJN
-	 i8gv8Fh4XV6F3Hr89JPYf6LVww/qQzn9PwAaJaFWsSyzKfAXxi8pBnd+S1e4BiwKrkelr
-	 t1Kht0wQ5KhnFyedBkkmU+hdW8hKpRGJRWU/WuZXTrzXcHpylH+8sot6+0D+ZFiZk6A==
+	bh=5a4gdUvZygk7wMpHqYWpzsvPksEktnfBv6SgSna7FJI=;
+	b=RLS6ofO8vw/hz4GZej1RP6bHqHqbXQesW6mxqbuSXpL5bzxHm0GNgK+mLTF86m1q2EMk
+	 3zGmqwoi2JhApPbZfqXy1BIGsaslo9IFrREVIxIfXXOsrYV/vY4a59r3cO5bwns/J4AO0
+	 SO7qrbMGTajWBR9VCNSrZMSa7wbrXo1qsoqrRFUr9tzIMxlg57PQaX02WwLpbGf4ElXu8
+	 N3q+VbUhW/vM9+ASONSgSgrkBbniuZYEau/6DvWlB+k1nQleeSbsbACLnZX7qmI44Xwa2
+	 M85YvHDK+2yaEa0yg3tJkeYc5wlwRIrsrByGVcgTP0EXGbvHb6aPki/WMDKDjwriSpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=motor-comm.com;
 	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.196
-Received: from out28-196.mail.aliyun.com (out28-196.mail.aliyun.com [115.124.28.196])
+	arc=none smtp.remote-ip=115.124.28.124
+Received: from out28-124.mail.aliyun.com (out28-124.mail.aliyun.com [115.124.28.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C034F606A687;
-	Wed,  2 Dec 2026 08:40:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C034F606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E101606A6B0;
+	Wed,  2 Dec 2026 08:40:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E101606A6B0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436318|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0208765-0.00028719-0.978836;FP=12889194641507524112|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=20;RT=20;SR=0;TI=SMTPD_---.kEtRdkh_1796200832;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kEtRdkh_1796200832 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07572671|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00780706-0.00041437-0.991779;FP=11707007026674192018|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037028158;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=20;RT=20;SR=0;TI=SMTPD_---.kEtRdhO_1796200829;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kEtRdhO_1796200829 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 16:40:32 +0800
+          Wed, 02 Dec 2026 16:40:30 +0800
 From: Kyle Switch <kyle.switch@motor-comm.com>
 To: andrew@lunn.ch,
 	olteanv@gmail.com,
@@ -55,9 +55,9 @@ Cc: devicetree@vger.kernel.org,
 	jianmin.wang@motor-comm.com,
 	wei.zhang@gl-inet.com,
 	sijia.huang@gl-inet.com
-Subject: [PATCH net-next v18 5/6] net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
-Date: Wed,  2 Dec 2026 16:40:21 +0800
-Message-Id: <20261202084022.3716891-6-kyle.switch@motor-comm.com>
+Subject: [PATCH net-next v18 2/6] net: dsa: motorcomm: use max_ports in series for port bounds checking
+Date: Wed,  2 Dec 2026 16:40:18 +0800
+Message-Id: <20261202084022.3716891-3-kyle.switch@motor-comm.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261202084022.3716891-1-kyle.switch@motor-comm.com>
 References: <20261202084022.3716891-1-kyle.switch@motor-comm.com>
@@ -72,232 +72,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add DSA tag support for Motorcomm YT922x switches.  YT922x uses the
-same ETH_P_YT921X EtherType and the same 8-byte tag length as YT921x,
-but the tag layout differs, so a separate tag driver is needed instead
-of extending tag_yt921x.c.
+Replace the hardcoded YT921X_PORT_NUM macro with the per-series
+max_ports field in port validation and in the internal mii_bus
+phy_mask setup. This removes family-specific constants from the
+common code path and simplifies adding new switch families with
+different port counts.
 
-The new driver documents both the to-CPU and from-CPU tag layouts.
+Validate max_ports against the size of priv->ports (and the u32
+width of phy_mask) before using it in GENMASK().
 
-Update the co-maintainer for the Motorcomm DSA driver.
+No functional change for existing YT921X devices, as their
+max_ports equals YT921X_PORT_NUM.
 
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
 ---
- MAINTAINERS          |   2 +
- include/net/dsa.h    |   2 +
- net/dsa/Kconfig      |   6 ++
- net/dsa/Makefile     |   1 +
- net/dsa/tag_yt922x.c | 133 +++++++++++++++++++++++++++++++++++++++++++
- 5 files changed, 144 insertions(+)
- create mode 100644 net/dsa/tag_yt922x.c
+ drivers/net/dsa/motorcomm/mdio_bus.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 864777388be6..cc9117ea56b3 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -18934,6 +18934,7 @@ F:	drivers/net/phy/motorcomm.c
+diff --git a/drivers/net/dsa/motorcomm/mdio_bus.c b/drivers/net/dsa/motorcomm/mdio_bus.c
+index a4062e6b0f00..a06e2cc94a3e 100644
+--- a/drivers/net/dsa/motorcomm/mdio_bus.c
++++ b/drivers/net/dsa/motorcomm/mdio_bus.c
+@@ -113,7 +113,7 @@ static int yt921x_mbus_int_read(struct mii_bus *mbus, int port, int reg)
+ 	u16 val;
+ 	int res;
  
- MOTORCOMM YT921X ETHERNET SWITCH DRIVER
- M:	David Yang <mmyangfl@gmail.com>
-+M:	Kyle Switch <kyle.switch@motor-comm.com>
- L:	netdev@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
-@@ -18941,6 +18942,7 @@ F:	Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml
- F:	Documentation/networking/devlink/yt921x.rst
- F:	drivers/net/dsa/motorcomm/
- F:	net/dsa/tag_yt921x.c
-+F:	net/dsa/tag_yt922x.c
+-	if (port >= YT921X_PORT_NUM)
++	if (port >= priv->series->max_ports)
+ 		return U16_MAX;
  
- MOXA SMARTIO/INDUSTIO SERIAL CARD
- M:	Jiri Slaby <jirislaby@kernel.org>
-diff --git a/include/net/dsa.h b/include/net/dsa.h
-index 09f3043d57f0..63ad6e6729be 100644
---- a/include/net/dsa.h
-+++ b/include/net/dsa.h
-@@ -63,6 +63,7 @@ struct tc_action;
- #define DSA_TAG_PROTO_MT7628_VALUE		35
- #define DSA_TAG_PROTO_KS8995_VALUE		36
- #define DSA_TAG_PROTO_LAN9645X_VALUE		37
-+#define DSA_TAG_PROTO_YT922X_VALUE		38
+ 	mutex_lock(&priv->reg_lock);
+@@ -131,7 +131,7 @@ yt921x_mbus_int_write(struct mii_bus *mbus, int port, int reg, u16 data)
+ 	struct yt921x_priv *priv = mbus->priv;
+ 	int res;
  
- enum dsa_tag_protocol {
- 	DSA_TAG_PROTO_NONE		= DSA_TAG_PROTO_NONE_VALUE,
-@@ -103,6 +104,7 @@ enum dsa_tag_protocol {
- 	DSA_TAG_PROTO_MT7628		= DSA_TAG_PROTO_MT7628_VALUE,
- 	DSA_TAG_PROTO_KS8995		= DSA_TAG_PROTO_KS8995_VALUE,
- 	DSA_TAG_PROTO_LAN9645X		= DSA_TAG_PROTO_LAN9645X_VALUE,
-+	DSA_TAG_PROTO_YT922X		= DSA_TAG_PROTO_YT922X_VALUE,
- };
+-	if (port >= YT921X_PORT_NUM)
++	if (port >= priv->series->max_ports)
+ 		return -ENODEV;
  
- struct dsa_switch;
-diff --git a/net/dsa/Kconfig b/net/dsa/Kconfig
-index bdeb60af764b..3baa56563a97 100644
---- a/net/dsa/Kconfig
-+++ b/net/dsa/Kconfig
-@@ -244,4 +244,10 @@ config NET_DSA_TAG_YT921X
- 	  Say Y or M if you want to enable support for tagging frames for
- 	  Motorcomm YT921x switches.
+ 	mutex_lock(&priv->reg_lock);
+@@ -155,6 +155,7 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
+ {
+ 	struct device *dev = yt921x_priv_to_device(priv);
+ 	struct mii_bus *mbus;
++	u32 max_ports;
+ 	int res;
  
-+config NET_DSA_TAG_YT922X
-+	tristate "Tag driver for Motorcomm YT922x switches"
-+	help
-+	  Say Y or M if you want to enable support for tagging frames for
-+	  Motorcomm YT922x switches.
-+
- endif
-diff --git a/net/dsa/Makefile b/net/dsa/Makefile
-index 3cd53124448d..ce53586c7eee 100644
---- a/net/dsa/Makefile
-+++ b/net/dsa/Makefile
-@@ -46,6 +46,7 @@ obj-$(CONFIG_NET_DSA_TAG_TRAILER) += tag_trailer.o
- obj-$(CONFIG_NET_DSA_TAG_VSC73XX_8021Q) += tag_vsc73xx_8021q.o
- obj-$(CONFIG_NET_DSA_TAG_XRS700X) += tag_xrs700x.o
- obj-$(CONFIG_NET_DSA_TAG_YT921X) += tag_yt921x.o
-+obj-$(CONFIG_NET_DSA_TAG_YT922X) += tag_yt922x.o
- 
- # for tracing framework to find trace.h
- CFLAGS_trace.o := -I$(src)
-diff --git a/net/dsa/tag_yt922x.c b/net/dsa/tag_yt922x.c
-new file mode 100644
-index 000000000000..ee5d44df0dc7
---- /dev/null
-+++ b/net/dsa/tag_yt922x.c
-@@ -0,0 +1,133 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * Motorcomm YT922x Switch Extended CPU Port Tagging
-+ *
-+ * Copyright (c) 2026 Kyle switch <kyle.switch@motor-comm.com>
-+ *
-+ */
-+
-+/*
-+ * To define the from cpu tag format 8 bytes.
-+ *
-+ * +----+----+-------+-----+----+---------
-+ * | DA | SA | TagET | Tag | ET | Payload ...
-+ * +----+----+-------+-----+----+---------
-+ *   6    6      2      6    2       N
-+ *
-+ * To-CPU (RX) tag format, 8 bytes:
-+ *
-+ *   tag[0]: TPID (default: 0x9988)
-+ *   tag[1]: VID lookup
-+ *   tag[2]: bit 5:2  - RX source port
-+ *   tag[3]: reserved (set to 0)
-+ *
-+ * From-CPU (TX) tag format, 8 bytes:
-+ *
-+ *   tag[0]: TPID (default: 0x9988)
-+ *   tag[1]:
-+ *	bit 8:0 - Dst port mask (bit n maps to port n+1)
-+ *	bit 9 - Force Dst Port mask
-+ *	bit 12:10 - Inter priority
-+ *	bit 13 - Inter priority valid
-+ *   tag[2]: bit 15  - Dst port 0
-+ *   tag[3]: reserved (set to 0)
-+ *
-+ */
-+
-+#include <linux/etherdevice.h>
-+
-+#include "tag.h"
-+
-+#define YT922X_TAG_LEN 8
-+#define YT922X_TAG_NAME		"yt922x"
-+#define YT922X_TAG_PORTMASK_0	BIT(15)
-+#define YT922X_TAG_PORTMASK_M	GENMASK(8, 0)
-+#define  YT922X_TAG_PORTS(x)		FIELD_PREP(YT922X_TAG_PORTMASK_M, (x))
-+#define YT922X_TAG_FORCE_DST	BIT(9)
-+#define YT922X_TAG_PRIO_M	GENMASK(12, 10)
-+#define YT922X_TAG_PRIO_EN	BIT(13)
-+#define  YT922X_TAG_PRIO(x)	(FIELD_PREP(YT922X_TAG_PRIO_M, (x)) | YT922X_TAG_PRIO_EN)
-+#define YT922X_TAG_RX_PORT_M	GENMASK(5, 2)
-+
-+static struct sk_buff *
-+yt922x_tag_xmit(struct sk_buff *skb, struct net_device *netdev)
-+{
-+	unsigned long ports;
-+	__be16 *tag;
-+	u16 ctrl;
-+
-+	skb_push(skb, YT922X_TAG_LEN);
-+	dsa_alloc_etype_header(skb, YT922X_TAG_LEN);
-+	tag = dsa_etype_header_pos_tx(skb);
-+
-+	tag[0] = htons(ETH_P_YT921X);
-+	ports = dsa_xmit_port_mask(skb, netdev);
-+	/*To fill in the case where the port index is not 0 */
-+	ctrl = YT922X_TAG_PRIO(skb->priority) | YT922X_TAG_FORCE_DST |
-+	       YT922X_TAG_PORTS(ports >> 1);
-+	tag[1] = htons(ctrl);
-+	if (ports & BIT(0)) {
-+		/* To fill in the case where the port index is 0 */
-+		ctrl = YT922X_TAG_PORTMASK_0;
-+		tag[2] = htons(ctrl);
-+	} else {
-+		tag[2] = 0;
+ 	mbus = mdiobus_alloc();
+@@ -167,7 +168,12 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
+ 	mbus->read = yt921x_mbus_int_read;
+ 	mbus->write = yt921x_mbus_int_write;
+ 	mbus->parent = dev;
+-	mbus->phy_mask = (u32)~GENMASK(YT921X_PORT_NUM - 1, 0);
++	max_ports = priv->series->max_ports;
++	if (max_ports == 0 || max_ports > ARRAY_SIZE(priv->ports)) {
++		dev_err(dev, "Invalid max_ports: %u\n", max_ports);
++		return -EINVAL;
 +	}
-+	tag[3] = 0;
-+
-+	return skb;
-+}
-+
-+static struct sk_buff *
-+yt922x_tag_rcv(struct sk_buff *skb, struct net_device *netdev)
-+{
-+	unsigned int port;
-+	__be16 *tag;
-+	u16 rx;
-+
-+	if (unlikely(!pskb_may_pull(skb, YT922X_TAG_LEN))) {
-+		kfree_skb(skb);
-+		return NULL;
-+	}
-+
-+	tag = dsa_etype_header_pos_rx(skb);
-+
-+	if (unlikely(tag[0] != htons(ETH_P_YT921X))) {
-+		dev_warn_ratelimited(&netdev->dev,
-+				     "Unexpected EtherType 0x%04x\n",
-+				     ntohs(tag[0]));
-+		kfree_skb(skb);
-+		return NULL;
-+	}
-+
-+	/* Locate which port this is coming from */
-+	rx = ntohs(tag[2]);
-+	port = FIELD_GET(YT922X_TAG_RX_PORT_M, rx);
-+	skb->dev = dsa_conduit_find_user(netdev, 0, port);
-+	if (unlikely(!skb->dev)) {
-+		dev_warn_ratelimited(&netdev->dev,
-+				     "Couldn't decode source port %u\n", port);
-+		kfree_skb(skb);
-+		return NULL;
-+	}
-+
-+	/* Remove tag and update checksum */
-+	skb_pull_rcsum(skb, YT922X_TAG_LEN);
-+	dsa_strip_etype_header(skb, YT922X_TAG_LEN);
-+
-+	return skb;
-+}
-+
-+static const struct dsa_device_ops yt922x_netdev_ops = {
-+	.name = YT922X_TAG_NAME,
-+	.proto = DSA_TAG_PROTO_YT922X,
-+	.xmit = yt922x_tag_xmit,
-+	.rcv = yt922x_tag_rcv,
-+	.needed_headroom = YT922X_TAG_LEN,
-+};
-+
-+MODULE_DESCRIPTION("DSA tag driver for Motorcomm YT922x switches");
-+MODULE_LICENSE("GPL");
-+MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_YT922X, YT922X_TAG_NAME);
-+
-+module_dsa_tag_driver(yt922x_netdev_ops);
++	mbus->phy_mask = (u32)~GENMASK(max_ports - 1, 0);
+ 
+ 	res = of_mdiobus_register(mbus, mnp);
+ 	if (res) {
 -- 
 2.25.1
 
