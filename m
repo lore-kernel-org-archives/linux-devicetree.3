@@ -1,81 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796250049;
-	b=zksc5pimCAjM4X7iQlIXXL5Ag8155FOqxFo0JksW4EdO4AVTR96a8AMB8IeA+6T03RL1
-	 M4c0yzOpV66kY+CyxLs9+AG2ha265v7WBb9iODlQ8QpOfndKLRIwkASPZWibYW2wFbRwf
-	 TeKltGrvX/HU5x2FNzhXCg+mIca5ByEDVc6vnPNg0NUvDxZsDcappQV/43HfTi/DwCUvQ
-	 ZjQELpcyD81Gwdd/R6er/KWPZbMmNAnX/sUKmWkTusdaFw0tbgoWrnaAe067N/2HesjXS
-	 VvH1xsZRj+RbU7mjHHOARdrnxevoWcFwlw5iFQacLgK6Ywd2YO/Q6CKzKhHr7iy4c8A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796250049;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=SjTbBSIhHFklTswxwSuV+9K+zAS2T1whUMZDcqNk0y4=;
-	b=JE+Clx25B2sg9iDihSI7BGHu0zVY8B38e+8BMd+xCxuCz9Xgk8HlLGuyiCpZn51kqzbn
-	 GuDA+k2ZRGI+fx/htZtO2sw9UUR81DUMki90yRDgEzRUce2NfajfFQzsFAL4lBKq/ut54
-	 FjE6Kj2Y1MeiMto0RstWD0raofCBh4HDUOAosVWaoKprbDeEyec805/6Ab+lVok1dW/Xo
-	 s4UlPP9IQf4XAh6dI4h9kom6pA015v6mAr7w4kLhXFvpm6aOmoFfRxu1k8cJhQRP1JG2i
-	 7hmpHnTt54iqvBLX8ZiDeURd/2biS2jXQif3nbZgW/CXLJMY2gjP3ej0E1PkqtHNOBg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=AFCVDpvn;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796250512;
+	b=DFWqxi2P14gpLXuiuCJmZfUwnjqN+TTQOLS3MLApQIkV6vkzGWXb8LsXJjv3eEAeU5G5
+	 kjUQ97EUTS14xf9qhssWXVuaPYvEvEvLoxXWa7pK/KwP24iQES7KtcCzGsgLH7PT4LgE0
+	 7eyxED/NcruqNQtfaB5txtbIQiOrF8PL+GDF78+mThXoy/3IbP+AJmYaMZIvVnLGRB+eN
+	 asLc4RyI6NduI/7rls9GCLEJpWN1ZRNVnbsI3CR2HjeqZ0LZGTyYqowH9vuGYbtHp4xHi
+	 Sb88IySotpWoBhYPiQkd7P/urAbDljaUriif4EG4ZsM+V8MTQvFHAJiIwLbhfuiFnpQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796250512;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=2QNFiXdooplfj/MiWxLc1NkqCqKQ8WQH+kCNIQI+UNU=;
+	b=oYpWfNphSjX3uJnu+irCQYdzLB+rXt6l9EEZUIPM86OvpXLUAm9Rq00Qfhi+NBe1Iwnr
+	 9rVn+x0indZ3feogUoyPb87dD41Ddtk/vFM2wxNnv3A6IF44IxFTys47CIQEvZIJoavhm
+	 IS5df8wNcr70s6e78a103EVyQIkYkbJl1wyicoGCgScaWdr/xkQZUfX+dXK1N6+nP7ygT
+	 Sd+TuaF1VyeqGD3X9vU7QRo+73kvuu4grXMWqio6d8eAppr5miOaxm6gMwxqqx8gXG1rf
+	 ycXvbKNWdjkwua5M0IMhfmfnwIuafRMJPJ0HR752r1ksWqI6HwvEuOIQaVZAm5SBM5g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=D5wmVgiE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.70
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010070.outbound.protection.outlook.com [52.101.84.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B720606A322;
-	Wed,  2 Dec 2026 22:20:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B720606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B82C6606A322
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 22:28:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B82C6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=AFCVDpvn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796250057; x=1827786057;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=IbLEUe/gbamFWm+KNopSAcPJJeKLRoLnJtJMtaVNtWI=;
-  b=AFCVDpvnSFS0Ms4hgFGd4RurhTD9OFPxyIbHJKkGrG+OJ7u6c7Ig+AH3
-   IkogcvIeUCoph3KGt/NW/NEUTFppJfcZrU07kloDRG2KSTPxvfFk0TGzX
-   eRt53UFUko2hPc7HM2b9cLVb5Q/NyPALC4UBQn/+ThJWJrIT6sLXoqh+K
-   e7GhNXLUgZJUqmvHgrRfhFCK9WD5qB0YupgttKGKHjEjj0ce1NMCffe3i
-   BCGQg8jF4Tz6dalYU8el6bz7Q75qP4gUgNYi/M/poGb/u1bZalojd0iwE
-   PGH2mTrUS4iNwdSJDPvsJLIr811/1FGV3B4aI4/Nfppv9jLnrJytjX9lX
-   g==;
-X-CSE-ConnectionGUID: WJChmaAzTQuuvn1N6raXBQ==
-X-CSE-MsgGUID: yptW0JJGSGSIM0p48PHLYg==
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="67376511"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:20:51 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
- chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Wed, 2 Dec 2026 15:20:41 -0700
-Received: from MON-LT-C78453.mchp-main.com (10.10.85.11) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 15:20:39 -0700
-Date: Wed, 2 Dec 2026 17:20:37 -0500
-From: Charles Perry <charles.perry@microchip.com>
-To: Thomas Gleixner <tglx@kernel.org>
-CC: Charles Perry <charles.perry@microchip.com>, Radu Rendec
-	<radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Romain Caritey
-	<romain.caritey@microchip.com>, <linux-kernel@vger.kernel.org>,
-	<devicetree@vger.kernel.org>
-Subject: Re: [PATCH 2/2] irqchip: Add Microchip PIC64-HPSC/HX NVM interrupt
- controller
-Message-ID: <axCZtXnNOrJlH01G@MON-LT-C78453.mchp-main.com>
-References: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-0-e87ed786dc1b@microchip.com>
- <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-2-e87ed786dc1b@microchip.com>
- <874icwpzlk.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=D5wmVgiE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lu3YqeC8hjMOkXefNVXKDKij5DSUJjpNjjE1vlyMlh+O7ANaklb05EZyfhbY5R0HkVDQ+HiLKvV4s+IRdLMvkYwlGGZBbLKZeH+4dzLJYaHZy9BejBFXPHuiU/xipNw/CfVPui3AjrrD4MK/86LtaJSUJjZHAXG/y9ScGn4pBcgHytPG6UW2B6EREh94p6mfx53m/T48OiNHpPAep+R3md8umNDhtogDq0x6b3EqDcCFsidJIQ961UQbVCldFFiR8Hf7/A4HeKpkbnJtyjcHC1S57K8c9OFI/Zhrr2uXFLo+gWaRpr+yt3q0YUwGcg6jHoZevL2tU+URfKkXyDl+HQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2QNFiXdooplfj/MiWxLc1NkqCqKQ8WQH+kCNIQI+UNU=;
+ b=OpTefOcOH+YNR2TTQL25KoEGlCHFLB1fWmRkh0/aWCubYVL4f08cDyd0G0coAS2Dtr4QYpliSAWlpRXEfOcxXMECWmAsX9cW9bz+AIOLVYDY0qbkqdiSpGByXyaPK8IhBq+uKq6jfrO+M30JY7/Lioca0ub+QSoVRQwcB4PY8nUnRA5tmt9X4Nn3fmIhkJO6bTsWa+yE0Z4HJa6etGKcp4lqNa2mpVn3mtx/OfXrvfMH/QWbggIR3YMKxxk/oD6xBLTiqs5L+gCrQdSWXopC+vsy8sANAaE4l++mPLqq04q2u7r+hGCsFK1YyOJGjU6Qz48KqMBnVFC4j+5wUzf3xQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2QNFiXdooplfj/MiWxLc1NkqCqKQ8WQH+kCNIQI+UNU=;
+ b=D5wmVgiEwvj/Pv4Hgzvoz4psitNZi8LZ6kKe3xKR5f9Wxvuq5u7WlhSy74Kl9kemuHWu04iAAHnORN9YD1IzQ0xFlpnIX9TDlTBe5MEU3YjUwO+ukU7s8rH+E/uwVGxOKd0BoTajeEaLfT4n2783SKKYxqzt1iJRQrqzIZB1NySkqNMGeQS0SAn+hQepAo6zawQxxPiLw4LxvLBfBiwJ/V771+Eu1WIK4zHyREhb5Ves096hS00TjGYKbD/9kR4c+qjHD3zP9ieFH5ibfe16XE0QWhbPlB1O4l8wpBpvXN25uwXDidvb/k/4x3Z+XSFt/9JT/KfXHmzRkdnM+oajfA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by DBAPR04MB7384.eurprd04.prod.outlook.com (2603:10a6:10:1b1::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
+ 2026 22:28:27 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 22:28:27 +0000
+Date: Wed, 2 Dec 2026 17:28:21 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Waldemar Rymarkiewicz <external.Waldemar.Rymarkiewicz@bshg.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Waldemar Rymarkiewicz <waldemar.rymarkiewicz@gmail.com>,
+	devicetree@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	Michael Trimarchi <michael@amarulasolutions.com>
+Subject: Re: [PATCH 2/2] arm64: dts: imx8mn-bsh-smm-s2/pro: keep SDIO Wi-Fi
+ powered during suspend
+Message-ID: <axCbhSlXJ04DENvP@lizhi-Precision-Tower-5810>
+References: <20261125094825.3873696-1-external.Waldemar.Rymarkiewicz@bshg.com>
+ <20261125094825.3873696-3-external.Waldemar.Rymarkiewicz@bshg.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125094825.3873696-3-external.Waldemar.Rymarkiewicz@bshg.com>
+X-ClientProxiedBy: CPCP307CA0010.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::9)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,213 +102,93 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <874icwpzlk.ffs@fw13>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DBAPR04MB7384:EE_
+X-MS-Office365-Filtering-Correlation-Id: 92e032e6-72dd-4fa7-4f79-08df50c395c1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|261102123227099003|56012099006|261028144727099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261026140227099003|261026121527099003|261009223027099003|18002099003|22082099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	cKWvPV/92krwE5ALmrsHWUTLXwLVeNDb1qBuAjxjtNfKk8V2JBev4mvFu5KvRWFB6S+irFo13L1tcTj6jw8gCcHtduTdFSRdGRrv5LfwB63HBTNOAk5SLWosqr9dhJ6V60vy7V2Io3JW9hwp1HWW+nmqYT5VFptP3KARY5G33OSZG6J5DdS2koND29+zJESiSARpKIYYiGzWPvpMIEcYEn2tiIy9hJcxTuLtJxRwwtcwFdnhQ/vZu9DzuEFHD9qPYBNdsrB2sjC0kCX59xnt9NSnyx3pEnjtZAWr4fn7280G+5cphX7+sBif/LGDEfJ1L9bNc7BIbOyRCG66Zutw7HbNm4PNbISyBWj1ZPBsM5K6hX8y11x06dnCXePh6kBctfs0MKDMKjzuEkuobJyYfn4ODCKyol81DiUK+HwxH+hrwGRdrO0NQRV2CB8T3tItvcgTgKIcixAkvj61Ji2Vd2ERk6isxP7LQ2poizAgT2+g1GbsKt9v6jVxCxtv2BMfCZPT7ddWHpLKwg10ZEilL3KRKw6zBT9Ep8voGQQbGlmctaZIRHfV9RhkfwE20hkGCfJxrUkq/vOfPeboRXT4YCwfhFrkeHQB2/rkFtoONI0JEhcxVLh8xNsHtXbgEgppdI5Co0CXLSS6Qr7gWfLeC402AotDA5pzhPr94MWVf6o=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(261102123227099003)(56012099006)(261028144727099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026140227099003)(261026121527099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?T3aTeNx8POJHRRKZaCglBjivAgdFSKtS53Aeld7uKLUEC5l/NezEbqNMNYNT?=
+ =?us-ascii?Q?8iEFVng+LcG07K1ySa7PBCPvbiE9GvPiec1ddnoTsemvyws+bXmAgHayQwqh?=
+ =?us-ascii?Q?DACKrycHtdMd6yg+fXvVjMKRCjt+tSKWl/RDx4n5/7yhFzXyrsa7p0cbR8pA?=
+ =?us-ascii?Q?XyNG3H7g9DlS9dHJ0z8xb+wlj8jaqN53nm13TIKhD/cv0T1p28vS1LI872Ci?=
+ =?us-ascii?Q?f5wQOlWGhkfv6QVP4ZsvFLCUxmVltQBXvPnx6aQpKXvwfGfODgk2q5B3mctk?=
+ =?us-ascii?Q?2BYXY93W60fjhbDrHtK1QpZqdUtfpwAIhE4CskWUSLDuSUtxtATDPTfPU+ny?=
+ =?us-ascii?Q?CdFfpYE5tcerW/PP2CpIwDjx5BjdaJf/GlwjZ3qNU1UPk9aP0zvuS6Czg7Gk?=
+ =?us-ascii?Q?9aJoCucAwsDMPp4KiIJH5Ob3MgwuVyuKo8JmwaVckyp9GUgzcRDJfwfHhUgo?=
+ =?us-ascii?Q?+iRPTba7gcPXGVAY9r2dWhEPjtLSBB0c82ogmjfj3XrldlZmCWJq0vEbVgVJ?=
+ =?us-ascii?Q?dnK+XRCpKqBkBYBqa4dYM3fqCJD7Pxokg2k46jauDHnXVKeWjVGp2MMTs9RL?=
+ =?us-ascii?Q?J82IsNHEDgxyhjcmEF+1QI51qA8ZDE49633GxpM2Nhp6etoBxdEF819zPV7g?=
+ =?us-ascii?Q?YMcs7DE9hHDJLTzSEnG/6ZzwbnJt01yfxQYgvJ35YXR8OsuApwEXyIml36Hi?=
+ =?us-ascii?Q?kRw/Ho1TR5arWTeu/p9zj3oAUnF2k/YgOY1cznJ9QfgM6sFtZOZHvooYeogk?=
+ =?us-ascii?Q?HIJdFg4KIhOekFpAzu9xK4lVH8L47ZnbIX3j5nPtqX/TS69u/x+yui7QQ46L?=
+ =?us-ascii?Q?kHL2mB2ib/uBNT70tbgbh7BSijWDlyuPnEpReKvIyIYEpNUHoACvDf/z+uA9?=
+ =?us-ascii?Q?Fx+xrS9lomUCfdPkPAYm6AP+4PCqyYcA0XEgkxhka/2LJ88fAlq5Y7ftjSEm?=
+ =?us-ascii?Q?ifToxvBbCb49dHJC7BqRaW1gAlgxG9ICqZemCDGWDdAULfgBr0MZ6CLtQV9h?=
+ =?us-ascii?Q?cT49YYKZH3vhAjSO6qmeRnVJghMMR5kRDRPTFmgZZOfKdkVR6WD0jSxvL67S?=
+ =?us-ascii?Q?jmzspfCOohUatvBGq2l7nzFa3v1AqvlpkDoVK6q2OybiLn0tAdjv/O4zS17A?=
+ =?us-ascii?Q?R7OWIEAh9m5eUVPLY6M/oQ7Q/z2So0RQhhuPcp+Optl+RBKwjV+P+YMFkS9r?=
+ =?us-ascii?Q?a7P2BD2/81t6wEMlho8cCq1/WaNWZWv6pRPMYziILrLUSVv5eS+qq1hGSXeV?=
+ =?us-ascii?Q?ZD2WxCA2s0STkIqblW2USEjJVZXp8CXQlVfGo1O201tk3FIB5Dt7H4tBJlgC?=
+ =?us-ascii?Q?L2ZlXVxMUmgs5/rn/ESmNTnTXBGnH8kP+HmzUCiMfHEGA8SwUzGDdrF7bXCC?=
+ =?us-ascii?Q?qaL8OwjI1vvF8Hov1AAw8rnBqBiHTT76l6pF/xv5P99M6eoBikD1rU5UwK1C?=
+ =?us-ascii?Q?AnYUzDyNxWDVfX7DxmeTshW6QmuBXGrFWKf2PELDu+zxaFx3usFC45K04rgw?=
+ =?us-ascii?Q?D4TFEHPYYOKbV6TCRNxPlwDG7An+ZLR1XEt1JyhXCewOY9GcZTkDzLxhbI2V?=
+ =?us-ascii?Q?1ywJe+oG43IQTN0xrXwSwPjRe94s5pE7l7GqVj/b1JYdgQ0hziLpIwb/m6YN?=
+ =?us-ascii?Q?4bsGcQ6o753807mkmbadB59nb8QWf5fQ0DkRUevwa5m4Fn8zWN71O4jcIuFi?=
+ =?us-ascii?Q?7bZM07CABMA4ld9q2PWSui0LLsEtPLH79L+wM0hcVgydnVRbeDHaDo2QtSXO?=
+ =?us-ascii?Q?7ZppLdiFGSLlbZoSb/yyjrNxSNMokK9FttnqZysOeP640R5nAp94?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 92e032e6-72dd-4fa7-4f79-08df50c395c1
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 22:28:27.2068
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: PzFKw8kfTeAsc0mvmQkmIRfv52eADhljNODc2xGqoz4upNXN1LjIsdEOxtqm7bs5rgt9qeWE85/Kpg2jwC5LSQUfbPn+Z4bzh5Y/zI1vO4mWQpAFpPde6X7wwlIXJxTy
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBAPR04MB7384
 
-On Tue, Dec 01, 2026 at 08:31:19PM +0100, Thomas Gleixner wrote:
-> On Tue, Dec 01 2026 at 11:06, Charles Perry wrote:
-> > +struct p64h_nvm_intc {
-> > +	struct device *dev;
-> > +	void __iomem *base;
-> > +	struct irq_domain *domain;
-> > +	raw_spinlock_t lock;
-> 
-> Tabular formatting please:
-> 
->         https://docs.kernel.org/process/maintainer-tip.html
-> 
+On Wed, Nov 25, 2026 at 10:48:25AM +0100, Waldemar Rymarkiewicz wrote:
+> From: Michael Trimarchi <michael@amarulasolutions.com>
+>
+> Add the keep-power-in-suspend property to the usdhc2 node so the onboard
+> SDIO Wi-Fi module retains power across system suspend instead of
+> being powered down and re-initialized on resume.
 
-Ok.
+Does it conflict with previous patch to add cap-power-off-card, which
+allow power during runtime suspend. You set keep-power-in-suspend to keep
+power.
 
-> > +};
-> > +
-> > +static inline bool p64h_nvm_intc_hwirq_is_valid(irq_hw_number_t hwirq)
-> > +{
-> > +	return hwirq < P64H_NVM_INTC_NUM_IRQS;
-> > +}
-> > +
-> > +static void p64h_nvm_intc_update_enable(struct p64h_nvm_intc *intc, u32 clear,
-> > +					u32 set)
-> > +{
-> > +	unsigned long flags;
-> > +	u32 enable;
-> > +
-> > +	raw_spin_lock_irqsave(&intc->lock, flags);
-> 
->         guard(raw_spinlock)(&intc->lock);
-> 
-> irqsave is not required because this is invoked from mask/unmask() which
-> are invoked by the core code with the interrupt descriptor lock held and
-> interrupts disabled.
+Frank
 
-Ok, thank you for that info.
-
-> 
-> > +	enable = readl(intc->base + P64H_NVM_INTC_ENABLE);
-> > +	enable &= ~clear;
-> > +	enable |= set;
-> 
-> As you hold the lock, you can cache the enabled state in @intc and spare
-> the read back.
-
-Ok, good idea.
-
-> 
-> > +	writel(enable, intc->base + P64H_NVM_INTC_ENABLE);
-> > +
-> > +	raw_spin_unlock_irqrestore(&intc->lock, flags);
-> > +}
-> 
-> > +static void p64h_nvm_intc_irq_print_chip(struct irq_data *d, struct seq_file *p)
-> > +{
-> > +	struct p64h_nvm_intc *intc = irq_data_get_irq_chip_data(d);
-> > +
-> > +	seq_printf(p, "nvm-intc-%s", dev_name(intc->dev));
-> 
-> What's the value of this print function? Why is a constant name for the
-> interrupt chip not sufficient?
-
-There's either 2 or 4 of those interrupt controllers in our SoC so it
-allows to identify more easily the irq domain in /proc/interrupts by adding
-the dev_name() that is unique per nvm-intc.
-
-> 
-> > +}
-> > +
-> > +static const struct irq_chip p64h_nvm_intc_irq_chip = {
-> > +	.irq_print_chip = p64h_nvm_intc_irq_print_chip,
-> > +	.irq_ack = p64h_nvm_intc_irq_ack,
-> > +	.irq_disable = p64h_nvm_intc_irq_mask,
-> 
-> Why do you need a disable callback, which just points at mask()? The
-> core uses the mask() callback if there is no disable callback provided.
-
-No reason, I didn't knew about this. I'll remove it.
-
-> 
-> > +	.irq_mask = p64h_nvm_intc_irq_mask,
-> > +	.irq_unmask = p64h_nvm_intc_irq_unmask,
-> > +	.irq_set_type = p64h_nvm_intc_irq_set_type,
-> 
-> Formatting
-
-Ok.
-
-> 
-> > +};
-> > +
-> > +static int p64h_nvm_intc_domain_map(struct irq_domain *domain,
-> > +				    unsigned int virq, irq_hw_number_t hwirq)
-> > +{
-> > +	if (!p64h_nvm_intc_hwirq_is_valid(hwirq))
-> > +		return -EINVAL;
-> > +
-> > +	irq_set_chip_data(virq, domain->host_data);
-> > +	irq_set_chip_and_handler(virq, &p64h_nvm_intc_irq_chip,
-> > +				 handle_level_irq);
-> 
-> No line break required. You have 100 characters. (all over the place)
-
-Ok, sorry I'm used to netdev which prefer 80. Will change.
-
-> 
-> > +	irq_set_noprobe(virq);
-> > +
-> > +	return 0;
-> > +}
-> 
-> > +static irqreturn_t p64h_nvm_intc_handler(int irq, void *data)
-> > +{
-> > +	struct p64h_nvm_intc *intc = data;
-> > +	unsigned long pending;
-> > +	unsigned int hwirq;
-> > +
-> > +	pending = readl(intc->base + P64H_NVM_INTC_STATUS) &
-> > +		  readl(intc->base + P64H_NVM_INTC_ENABLE) &
-> 
-> I you cache the enabled bits, then you can spare the readout. No locking
-> required as this demux handler and the mask/unmask operations of the
-> individual interrupts are not serializable. Just use WRITE_ONCE() to
-> update the cached bits under the lock and use READ_ONCE() here. The
-> effect is the same as with reading the hardware. It reads either the old
-> or the new value.
-
-Ok, will do.
-
-> 
-> > +		  P64H_NVM_INTC_VALID_MASK;
-> > +
-> > +	if (!pending)
-> > +		return IRQ_NONE;
-> > +
-> > +	/*
-> > +	 * STATUS may hold a stale edge, already handled while masked.
-> 
-> That's confusing at best. How is a level controller having an edge and
-> how is it handled while masked?
-
-This comment makes no sense, I'll remove it.
-
-> 
-> > +	 * Clear it, then dispatch only the sources whose line is still high.
-> > +	 */
-> > +	writel(pending, intc->base + P64H_NVM_INTC_STATUS);
-> 
-> What happens in the case that there is only BIT(N) pending in STATUS and
-> that bit is not set in ENABLED?
-
-That happens only with PREEMPT_RT.
-
-> 
-> The above !pending check will return. But the stale status bit is still
-> there. Does that cause the demux handler to be invoked again?
-
-Yes, if the STATUS bit is not cleared, the handler will re-run until
-something clears it.
-
-> 
-> If so, you need to fix it. If not, please add a comment so people/tools
-> who don't have the hardware documentation handy won't ask the same
-> question.
-
-Ok, the issue I'm trying to solve with all these register reads and masking
-is that when doing xSPI+SD with PREEMPT_RT, I have some spurious interrupts
-in the SD irq. Its possible that there is a PREEMPT_RT issue within the SD
-driver.
-
-I'm now realizing that my handler can return IRQ_HANDLED while not handling
-anything if the VALUE read mask some of the pending bits. This needs to be
-fixed too.
-
-> 
-> > +	writel(0, intc->base + P64H_NVM_INTC_ENABLE);
-> > +	writel(P64H_NVM_INTC_VALID_MASK, intc->base + P64H_NVM_INTC_STATUS);
-> > +
-> > +	intc->domain = irq_domain_create_linear(dev_fwnode(dev),
-> > +						P64H_NVM_INTC_NUM_IRQS,
-> > +						&p64h_nvm_intc_domain_ops,
-> > +						intc);
-> 
-> devm_irq_domain_create_linear()
-
-Ok, this looks very new. Thanks.
-
-> 
-> > +	if (!intc->domain)
-> > +		return dev_err_probe(dev, -ENOMEM,
-> > +				     "failed to create IRQ domain\n");
-> 
-> Either remove the line break or you need to have curly brackets
-> there. See documentation.
-
-Ok.
-
-> 
-> Thanks,
-> 
->         tglx
-
--- 
-Thanks,
-Charles
+>
+> Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
+> Signed-off-by: Waldemar Rymarkiewicz <waldemar.rymarkiewicz@gmail.com>
+> ---
+>  arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi b/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi
+> index 67c4f3e364eb..dee126fbf4e2 100644
+> --- a/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi
+> +++ b/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi
+> @@ -264,6 +264,7 @@ &usdhc2 {
+>  	bus-width = <4>;
+>  	non-removable;
+>  	cap-power-off-card;
+> +	keep-power-in-suspend;
+>  	status = "okay";
+>
+>  	brcmf: wifi@1 {
+> --
+> 2.43.0
+>
