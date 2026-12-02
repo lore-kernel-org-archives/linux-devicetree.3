@@ -1,117 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211707;
-	b=A5Opj+jlY11mznXIWjA6FEjpipNnWiNX5lYAIFDcuv+atv8ha/B8POX5EUG4FbHP2+sO
-	 FZAeMvnbhEWorRBEpzILau8vMShMHbRMzACuZh2fTcpHmyfCyVNowwwhx+mVh/dONJWxn
-	 hp5WzCLyLGPug+ZR/wEq0UIZUtk6lvqlXy4bjjtBdKR8Mkac3khcEPdtRkyQgXOIOJWbj
-	 0Yl8UhdHu+bQZiEELGjOnM9ZbMylFZeOQ2awcxZJcQY/FjJ2gNcuLTiSSOTZ0avHY9SyJ
-	 Iw6JHnDNg203jWCP+xh8OkPBfHz++T3QhZqqV9bbhYHLhy8DeScBT2bG9E+yTBGuqTg==
+	t=1796211955;
+	b=TRPBjXEqTqvoYRVZ+3DvOlmiEQZMBWLtZYfZo9xX1ycZ66lkeQEpaT7rZVNRi2WBhdrC
+	 VBPFd8eINb1BJwy/WfesvXE1J7yLETfH/6YlE05CDadCP9UAy029RkmVcCL6/xZ31aNuF
+	 ugMk3jZ4MU6NfNcmSTtySQUpjsUv7zfpnrOhJKoXwuBH233ZlCzEDptUCQQC6CYTErDGm
+	 Sl6yhABqHYXLw8ZOV+OQK4AL+kvLMB4IaCdHukVXk/N/eXUOfJs9kr/j1exnEr8shajLR
+	 BNaVXECwwXbKbBRWQTTnHh8T8tpRiaIplsQIye5Wu/uzltgX+DqyRfnUhMRre8wH5xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211707;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=X56bzjTqyGmZuluCEVMYXskdJ0C3OmvHEUgFFRTsorQ=;
-	b=0oIo89ZoWNnFqvQnSrPmSHgtDwNnwD/FaGqyosxHegTREaQsjn6p31JebNbhxJXOv+N0
-	 GXIIQUwlE/+jzUoTUw1F/lXqLrlgfIYwK7ETYjmLnwCbc7910Af2DVCJlp6bS74YkTEDa
-	 2Wqlxs74EFaS9DKnpzZJANdU4GaYJRpsVfvYl+6ybET8BBD3o7eWQFunwdaqFs7OtZt9U
-	 5+Qg/W8vcuTH/EkYZWMxWWxMXL71pH1kdLAeJLg+XfiwZ4mEh84ddAlaoYcY7jtqL/W5J
-	 +OXmQImZrY/ZKbQFaSqjGJqOhIOlKQe28HHS3iv2MAwHg6lL3s6Unx0lvhoGnJSngdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211955;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=12PLEVPAlQ7TuUKsL1RA/9hehB3yey2VZAIfodZlc1I=;
+	b=PhqiQDkabnjJPeOyh6nXk6STguchpLW9xZ6uWd728hQspTH4U4KON7OBaNYxdiRglyyB
+	 pw+gob8QZARsPdK4azlnuHzJeLH+ERsD11NOB0sx72UdjwE5MgpSxIhwPuGMurP7E5C/K
+	 ba3Fe5In2t6TswgUlzkw/rvmMIHYmZdw77pSYZItsWLM/wjj71R6MAoSS5ad7wg3A+T9t
+	 JJowDXG8PFCmk+L6UZqfEiGmg0Oi0K55sfEZWYT2dfZzjd9hjL12H+zeukWrThQ6vLsvB
+	 tIPOtJB5IBt9rr14eJ8pnTuLfYXcorQion87Nvl44BIRyww4aSkp6PAfXi72xzbkZbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mKKpWRet;
-	arc=none smtp.remote-ip=74.125.227.131
-Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw4HWdQW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B595F606A322
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 11:41:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B595F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 662A7606A31A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 11:45:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mKKpWRet
-Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b509dc9d79so1366325a91.1
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 03:41:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796211706; x=1796816506; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=X56bzjTqyGmZuluCEVMYXskdJ0C3OmvHEUgFFRTsorQ=;
-        b=mKKpWRetPb+7Ne/vvUnWc3n/H6QLGv69qvRkkvoFlPP46CBy8MV1qcDHFSXakHCrYP
-         cOTx2Wks790HrxfL0gu+0Pm4jnnc89/3VptLK4tqWuP7TItekUKNLpU664edpPFBJn/9
-         mmlB+CU7VdvfGs95JNmwVHoAojXCA/A86N11oauTphzqh1HnvLuMEcEum5p6b81GE9hJ
-         m00aWrYrgZbLxDkUQBIQSg9CHehpm3qOWq6MMRqCsVIwzvP1Kbe4xxCOSPLQImptydaU
-         LwmkQhQXS0jjrSHH4PnkM8ckFrR+JpPnR3lmX7O6O+UevLrIKrgWS3Li22KXuQvJJxuY
-         YMWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796211706; x=1796816506;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=X56bzjTqyGmZuluCEVMYXskdJ0C3OmvHEUgFFRTsorQ=;
-        b=FMAxy5X3GEo6cJcQ3MvWLrs4EDHrI4u+oOLUzspa2QFi8iCRKzAykSgI+F8kBfuSML
-         5ZAJCnXWPz+P9R/9b7HtQLkvCbw/ulBiFCwQM1y4rRq4PZ5Oux7YaeqQfN/Sniumonc2
-         CK6Xu8EKx99aajGTXYm6tRe+umSmiI7usr2JuLaYaOjLKpOplQyeyKn7PC4Ej1w9Z+L5
-         mxJx0MlKWFdLLowSxzWKnLF/JPd3sD4fMDkzMUPKJJSgTGGyNjDH9vuFrftbxvd5nBj/
-         i8zB2z+qFgqzIOQ/JcqRf7g8wxIb9tn8hEbVfj1RuvFDpj5tcJPCmnlnLv9ujahx8WYU
-         ycOw==
-X-Forwarded-Encrypted: i=1; AL+hErFRDrO9sY+Ea0V0oGVs+MeFztCgI18fL/y2sFDAnLU8D7ANzoYFKlTfxML6KA1TiqQvtsk/BjI5xsOv@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Lkihe0tug2MfdoWqndXHaAQuGS+rfLkknHdhZZtiiryFJMY9D
-	u8hxK9AcmlZPTziWQ+ipe8R2leoxqEoseT2Cr9Q4ExF6H7jylk8yQmI+
-X-Gm-Gg: AZFdTZcukAb7DtTtraUKjjnpbO3aQhxxoEAfAJxmt9XxolWCyA8ch2O4lNl7MXPda6M
-	9GENJs/yzNaCO4slf7Y3Y+LikH45aTYIYwJJNqGEPdGoOGlXD4LXcnduqfRnYWTxp2BX23yixSM
-	kqevbPv0LI+09otFuwg1JiTOT1BZs8LD9SzUCoyl5PNsV4kExsGrF4IDohCcsyoXFlH+U73O70i
-	2GCCjaEmrGb0TJrxc6Hbz7wGmPq9GGjnGB6TvxLtpzw0wkOP/mTHAij3ZwBIq33N8sbGnhg5llC
-	vYJdjwhMxRtXCy7ipIvBiC34zlR1bnlyD4/2mIRsmZ1R/6YvnFFV4JnEuIW/jEpZusnANKep0as
-	/V1cPt4ntmOGPUTvzEDplLOvKKOPsvv9Rx33umIFfJTVfoDXR+tBcscFpfsLhWQec/mPtoAodZR
-	LTXJtZPu0LE2xMn2tJwEilWM/HjnX5fmwM9tQmSq3z9eH+49xDj90WOwyCzBpHARzeXgyUlynUv
-	yd3KMSwxSmocBgxEG6AVMi29gmZL++dNKcnY+gvrXVPt0/n1YTl+6lb5UUWZ83IXjhH3pB/oztK
-	oS8DrGu4Qw93iGo5Y5JDiAKEfFalCKPu6/sWcR9ivJ7DYZBaRI9WheGEPhErBQ==
-X-Received: by 2002:a17:90b:4d11:b0:3b4:d00b:d0b3 with SMTP id 98e67ed59e1d1-3b4d00bd2cemr30988086a91.51.1796211706077;
-        Wed, 02 Dec 2026 03:41:46 -0800 (PST)
-Received: from localhost ([2403:2c80:17:1e::2032])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b8c2fcesm23931138a91.4.2026.12.02.03.41.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 03:41:45 -0800 (PST)
-Date: Wed, 02 Dec 2026 19:41:37 +0800
-From: Cody Kang <codykang.hk@gmail.com>
-To: Encrow Thorne <encrow.thorne@linux.spacemit.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Haylen Chu <heylenay@4d2.org>,
- Michael Turquette <mturquette@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Philipp Zabel <p.zabel@pengutronix.de>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Yao Zi <me@ziyao.cc>,
- Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- Guodong Xu <docular.xu@gmail.com>, Icenowy Zheng <uwu@icenowy.me>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Sarah Emery <sarah.emery@canonical.com>, Ze Huang <ze.huang@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, James Morris <jmorris@namei.org>,
- dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org,
- devicetree@vger.kernel.org, spacemit@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
- linux-clk@vger.kernel.org
-Subject: Re: [PATCH v4 00/16] drm/spacemit: add SpacemiT K3 display support
-Message-ID: <98410ce2-7a6f-4645-9081-6dbf41da0164@gmail.com>
-In-Reply-To: <9931b8ab-7960-472a-a966-3599e3dce32e@gmail.com>
-References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
- <DN90EP3HICAS.2V5E55RXWCDYV@linux.spacemit.com>
- <9931b8ab-7960-472a-a966-3599e3dce32e@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw4HWdQW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6A8C1F0089C;
+	Wed,  2 Dec 2026 11:45:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796211955;
+	bh=12PLEVPAlQ7TuUKsL1RA/9hehB3yey2VZAIfodZlc1I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Hw4HWdQWNL5EcSQFOAHRa+FxVaDvdXOoynymWNX6fwo3sUmd6fve4LHbUTDrHjjTy
+	 IsAZ9c/vkOY/pgMa8Oa84lerGP4LbCPuL/nnR71RNSlA9Q8XX2XPuTZv2FNLWWY2zp
+	 fXTyfj0/NAtsPSI9weZbXA6i4spieEDzeaxVpVV6o/VUXjfcJT+HoMxyuZUsrJPK5N
+	 LzZK+abN8ST5P8aMnvxmsPk2hsWGAMJ4TxKVDk4IzCv0rNh0sPxGpkJxI89X1RHH+8
+	 keVcPs502h3aqlmG4BupWnA7zXCnwPeHgTrI8h3mWGbDuTRmpvZWXBsS1A3AdJcl86
+	 /BajG61S7SGlQ==
+Message-ID: <sashiko-outbox-245630@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 1/3] dt-bindings: nvmem: add byte-mask property for
+ non-contiguous byte selection
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261202-nvmem-byte-mask-for-split-macaddr-v4-1-039f1b0afeca@oss.qualcomm.com>
+References: <20261202-nvmem-byte-mask-for-split-macaddr-v4-0-039f1b0afeca@oss.qualcomm.com>
+ <20261202-nvmem-byte-mask-for-split-macaddr-v4-1-039f1b0afeca@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 11:45:54 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -120,47 +60,126 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-Hi Encrow and all,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: nvmem: byte-mask redefines reg size and reads
+  beyond reg
+- [Medium] dt-bindings: nvmem: byte-mask added to fixed-cell against
+  maintainer direction
+- [Low] dt-bindings: nvmem: unrelated qcom,nord-qfprom addition in
+  qcom,qfprom.yaml
+--
 
-On Tue, 01 Dec 2026 19:33:30 +0800, Cody Kang wrote:
-> I tried your reproducer on the two monitors I have and cannot
-> reproduce it. I would be happy to talk with you off the list, to get
-> your logs and to send you a fix to test.
+commit 4a212237811eb974de49d8b89d27971b7e08603b
+Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
-A follow-up for the list. With logs Encrow sent me today, I think the root
-cause is clear: when the ViewSonic VX2762-4K-MHDU wakes from standby it
-drops HPD for about 1.4 s right after link training starts. The driver
-does not start AUX transfers while HPD is low, so the training fails.
+dt-bindings: nvmem: add byte-mask property for non-contiguous byte selection
 
-I proposed a solution of waiting for HPD 2 seconds (maximum) and train
-again in this case. Encrow tested the change on his four monitors, result
-pass, no regression, including that ViewSonic one.
+This commit adds the byte-mask property to the fixed-cell NVMEM layout
+binding to support selecting non-contiguous physical bytes for a cell,
+and adds the qcom,nord-qfprom compatible string to qcom,qfprom.yaml.
 
-Here is a chart of what is observed on ViewSonic with this proposed fix
-(not to scale). The first two rows are a monitor without the issue
-(majority), to compare:
+> diff --git a/Documentation/devicetree/bindings/nvmem/layouts/fixed-cell.y=
+aml b/Documentation/devicetree/bindings/nvmem/layouts/fixed-cell.yaml
+> index 38e3ad50ff4fb..46e1101ee98ae 100644
+> --- a/Documentation/devicetree/bindings/nvmem/layouts/fixed-cell.yaml
+> +++ b/Documentation/devicetree/bindings/nvmem/layouts/fixed-cell.yaml
+> @@ -34,6 +34,20 @@ properties:
+>          description:
+>            Size in bit within the address range specified by reg.
+> =20
+> +  byte-mask:
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    minimum: 1
+> +    description: >
+> +      Bitmask selecting which physical bytes within the NVMEM device reg=
+ion
+> +      contribute to this cell's output. Bit N set means physical byte N
+> +      relative to the cell's base offset is included; selected bytes are
+> +      packed into the output buffer in ascending byte order. Byte positi=
+ons
+> +      are relative to the cell's base offset and limited to a 32-byte wi=
+ndow.
+> +      The highest set bit must not reference a byte beyond the device si=
+ze.
+> +      The number of set bits must not exceed the cell's logical size giv=
+en by
+> +      reg. Cannot be used together with bits. Cells using byte-mask are
+> +      read-only; write operations are not supported.
+> +
 
-ms          0       28  30                       1438       1647  1653
-            |       |   |                        |          |     |
+[Severity: Medium]
+Does byte-mask redefine reg from the cell's physical address range to its
+logical output size?
 
-HPD         ____________________________________________________________
-(majority)                      high all the time
+In Devicetree bindings and in fixed-cell.yaml (where bits selects a sub-ran=
+ge
+"within the address range specified by reg"), reg =3D <offset size> describ=
+es
+the physical address span occupied in the parent NVMEM device.  For any
+non-contiguous selection of K bytes, the highest set bit spans at least K +=
+ 1
+physical bytes.
 
-driver      enable  trains  video on (about 50 ms)
-(with fix)
+If a DT author sets the reg size to the logical size K, physical reads exte=
+nd
+beyond the declared [offset, offset + K) reg range and hide physical address
+overlaps between sibling cells.  If the author instead sets the reg size to
+the full physical span M > K, this description leaves the contents of the
+trailing M - K output bytes unspecified, and consumers expecting an exact
+K-byte cell (such as a 6-byte MAC address) receive an M-byte buffer.
 
-HPD         ____________                          ______________________
-(ViewSonic)             |________________________|
-                              low for 1.4 s
+>  allOf:
+>    - if:
+>        properties:
+> @@ -48,6 +62,13 @@ allOf:
+>            const: 1
+>        required:
+>          - "#nvmem-cell-cells"
+> +  - if:
+> +      required: [ byte-mask ]
+> +    then:
+> +      properties:
+> +        bits: false
+> +      description:
+> +        byte-mask and bits are mutually exclusive.
+> =20
+>  required:
+>    - reg
 
-driver      enable  trains, fails  waits for HPD   trains again   video on
-(with fix)
+[Severity: Medium]
+As reported by Srinivas Kandagatla on v3 [1], should non-contiguous byte
+selection be handled by an NVMEM layout driver rather than adding a
+byte-mask property to fixed-cell.yaml?
 
-For a monitor that keeps HPD high the fix adds no time: the wait returns
-at once and the enable takes about 50 ms, as the second row shows.
+The NVMEM layout infrastructure already supports custom multi-byte cell
+extraction and post-processing callbacks without extending the generic
+fixed-cell binding ABI.
 
-Thanks Encrow for the report and the testing.
+> diff --git a/Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml b/D=
+ocumentation/devicetree/bindings/nvmem/qcom,qfprom.yaml
+> index 566304ed4c786..d7f48d4ed1ba7 100644
+> --- a/Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml
+> +++ b/Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml
+> @@ -42,6 +42,7 @@ properties:
+>            - qcom,msm8976-qfprom
+>            - qcom,msm8996-qfprom
+>            - qcom,msm8998-qfprom
+> +          - qcom,nord-qfprom
+>            - qcom,qcm2290-qfprom
+>            - qcom,qcs404-qfprom
+>            - qcom,qcs615-qfprom
 
-Cody
+[Severity: Low]
+Should the addition of qcom,nord-qfprom to qcom,qfprom.yaml be split into a
+separate patch?  It is unrelated to the generic fixed-cell byte-mask proper=
+ty
+and is not mentioned in the commit message.
+
+[1] https://lore.kernel.org/r/ef5c8902-2a55-4879-8deb-5109f7bd3cd2@kernel.o=
+rg
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-nvmem-byte=
+-mask-for-split-macaddr-v4-0-039f1b0afeca@oss.qualcomm.com?part=3D1
