@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202613;
-	b=v8ARG5Wcg2D565dJZG1BaIF1/9W1Sl98Wf8PjK7tJ1curSJ+xOaNCZF+c7/q+5oNf7f5
-	 u5WabtQGkpIaMwpOy2gcWghJrfuYB8kHyxmUEhPrXAd9Hfkxfar5Xj5GNabV7vRKcfXAS
-	 NKbgsnKckN4OPFhg3XTBJwOufJ1LGRNlc+6aAYzUO3BFZwfsMM3rjXM0bI7c8I+M+zet8
-	 S5crfHxWZLjgEtK4MPdvQ5yjeIvabEleF7lTwUY2AwifgSa5Aq+bX2chpzbBXCFZvdmM1
-	 EhOqr+I5M34YZc/ipj3Keeh23HGklkFtadFAspEcWvHtNRlR+hNwR+KNT7xkCd8kjdw==
+	t=1796202623;
+	b=r2RL9IYty+bNhKxF37EvZbpGwh4z0/aiwi9Z6L53EXau6FS6wR578wuXyjmRTvRVqpSC
+	 HR8h09tmROilDdIOCdUgHulPb6sonHlLVm9LD4maQzTTQQ+Ih/Amo8O1OdTeq0qn20UcP
+	 yQYZxT3JCSFBrlqJ97RUFqmRXEbp5Fhh6TVxKEGI3xDWegTMd8fUNk/m9DYo2BjVv2Vdv
+	 5y9FjmcBmK5srVhQOQu23L0ojZSykMnoxib5siahb8ft6wg8b9m5ZXeSx4Fl+dECVOF8B
+	 6znr9hZDm2KA9f8VlVy0wbqfNJoCzB32YHVEIbIn2Qjzgc4OFIq2EytSlgO2CHEeL9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202623;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=O/C1Sngj/PBuWLi5GwZyVNwyXbkT3sPLrX9t731M1Ys=;
-	b=T2+Oe2uvOub4/EKZW7hiw5VXcK4F3cHT8cQBTy3MEqEz4zyc8DER6Rml1loNTOAHYnG4
-	 y2aFK9PuV/bqgzPgkQv3OWn7kTBYAw7kf+BoMQVar54Rt6QOaEev1JrrnqhTttvHi8yrw
-	 h22Em6mfiIdLy87NGJ6+p2gUNMnieT7Lblen3nYAfdm167rHbb0eiK9ajg2/OfzqVkRh7
-	 Dcnxb6i+/Fl/7mwB7QGI+zj9iCRbT1+ZUMLsbV/cnfb2VpiZz/0F0gPBtCtjQ5JjiiKyN
-	 2coa2XODVpvzLgo/n1Z47Jf+rQwgS30RbqkKlDIC17M5sRH0M6UKv1JrpqHk5PL6Hzg==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Pmo2iWYSkPnhPQI50oskQSX9bnpTBBXh7PTPZQKM3xY=;
+	b=sb6W7uN1wXxFH524rP2mfnuI+GeafolMCqCchHXrn0GkInTCHsdPa8bqWfq7KOzf/wye
+	 Jsx61E4OTi9q3r2rgeRYOzWTItUDIx0PdfAdjkMmQcLeIQHIXE+iQ0grIo9a1zwZOlipG
+	 IWCoOlxHqz4iw90aGMG/ktg8ZRY+ukhmb3RitzU0Cf8gT5AyzmRTh/9EzgteW0/WC1U+s
+	 QdFTn7y/P91XzPm6KmAVCTHYSrAT2yJDH9/h0vF81Wdpv+B3659tOJLH23Cg7Smadfy98
+	 YLXYD7KAp5Kt2ZkYWGnUuthkqsi4FNgmvUVS+uWeOGc/YYftVGZZuSkUhPxni6qaAxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=BXGEyrU+;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Y5GtB1iK;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 507F3606A31A;
-	Wed,  2 Dec 2026 09:10:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 507F3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 447E8606A336;
+	Wed,  2 Dec 2026 09:10:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 447E8606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=BXGEyrU+
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Y5GtB1iK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=O/C1Sngj/PBuWLi5GwZyVNwyXbkT3sPLrX
-	9t731M1Ys=; b=BXGEyrU+exDKnFqClYsGDteU97Jvx2741oI7VUfdQRQG5Bo3Ll
-	9hbR6pByQB2qieZkCEK0CQsm7a7ub6Q4t1F9vbWjGicXUXcjBy/FPnHkzt4gljWR
-	B6HrS+yLRYGEn6Jc92WaEFpC+7BOVdFeS6e5TyD3rKZasDBYz2W9U95f8=
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=Pmo2iWYSkP
+	nhPQI50oskQSX9bnpTBBXh7PTPZQKM3xY=; b=Y5GtB1iKaR5raByKrcN8vM+XZG
+	ikWeMER9NvHLBAXsUIloYUz+oproj4Mmfu14eh5CT4asPXW9XjpiLP3JDJlpeXCC
+	2sJ8S+xwUQbpIJpHuSR0D3YkwYsavlKsyVodnHQ6C/zzhngcysat5F00cuvpthPC
+	u6yPrDwpXUnFE0cNY=
 Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgCnJzxN4A9rpSQcAQ--.730S5;
-	Wed, 02 Dec 2026 17:09:52 +0800 (CST)
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCnMkd34A9rvSUcAQ--.867S2;
+	Wed, 02 Dec 2026 17:10:16 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org
-Cc: devicetree@vger.kernel.org,
+To: dmitry.torokhov@gmail.com,
+	hansg@kernel.org
+Cc: linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>
-Subject: [PATCH v6 3/3] arm64: dts: qcom: sm8750: describe the second MDSS block reset
-Date: Wed,  2 Dec 2026 17:09:33 +0800
-Message-ID: <20261202090933.3989092-4-xiaqinghuan@mail.ustc.edu.cn>
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	konrad.dybcio@oss.qualcomm.com,
+	kholk11@gmail.com,
+	gchan9527@gmail.com
+Subject: [PATCH v5 1/7] Input: novatek-nvt-ts - add transport ops abstraction
+Date: Wed,  2 Dec 2026 17:10:09 +0800
+Message-ID: <20261202091015.4003538-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202090933.3989092-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261202090933.3989092-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,68 +66,197 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgCnJzxN4A9rpSQcAQ--.730S5
-X-Coremail-Antispam: 1UD129KBjvJXoW7KFy5Zw1DAw48XFyDZFW7CFg_yoW8uw18pa
-	17Ca17Wr1v93WFgw17KrWjg3yrCwn5KryUGFZxK3yUCwsxtFnxXF93KFnagFyUAFs5ua1r
-	WrWagr4IqF1kA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBvb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUWwA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv
-	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
-	02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVW8JVWxJwAm72CE
-	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82
-	IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC2
-	0s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMI
-	IF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI
-	42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z2
-	80aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07joE_NUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKIDYAA4sb
+X-CM-TRANSID:3pYKCgCnMkd34A9rvSUcAQ--.867S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxtFW8ur48ZF4DXw43uF17KFg_yoW7tF17pF
+	WUCanIyr4vqwn29anrtFWDZ3W3tF1xGryfC3srG34fJF1Ygr9YqFW0yr1rZF1Sk34xGw1q
+	gF4jyFW29w4qyF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvEb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Gr0_Cr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY
+	04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
+	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
+	b7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0x
+	vE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF
+	0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWI
+	evJa73UjIFyTuYvjxUcco7DUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKIDYAA5sa
 
-The SM8750 display clock controller provides two block resets for the
-MDSS core area: DISP_CC_MDSS_CORE_BCR and DISP_CC_MDSS_CORE_INT2_BCR,
-at 0x8000 and 0xa000.  The second one belongs to a domain that dispcc
-describes with its own GDSC (mdss_int2_gdsc) and its own clock family
-(disp_cc_mdss_mdp1_clk, disp_cc_mdss_ahb1_clk, ...).
+The controllers supported by this driver can be wired to either I2C or SPI
+depending on the board; only the framing of a register read differs.
 
-Bootloaders hand over with the display hardware still running, so the
-MDSS reset should return the whole group to a known state before any
-display hardware is programmed.  Describe both resets so that the
-array-API change in the previous patch asserts and releases the group
-together.
+Move the register read into a bus ops structure selected by the transport
+specific probe function, and keep the I2C message construction in
+nvt_ts_i2c_read(). Store the device and the IRQ number in the common
+private structure so that the IRQ, open/close, and PM paths no longer reach
+back into the I2C client.
 
-On this board, resetting only DISP_CC_MDSS_CORE_BCR leaves the display
-intermittently broken at cold boot (command DMA timeouts followed by a
-panel init failure, 5 of 9 cold PORs), while asserting the group gave
-15 clean boots out of 15.  That measurement used the three-reset shape
-that also included RSCC; it has not been repeated for this two-reset
-shape, and the second reset has not been isolated as a single variable.
-What is observable is that resetting the group correlates with a working
-display at cold boot.
+No functional change for existing I2C devices.
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
- arch/arm64/boot/dts/qcom/sm8750.dtsi | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/qcom/sm8750.dtsi
-index dd738d13df..e8e2832f91 100644
---- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
-@@ -3071,7 +3071,8 @@ mdss: display-subsystem@ae00000 {
- 				 <&gcc GCC_DISP_HF_AXI_CLK>,
- 				 <&dispcc DISP_CC_MDSS_MDP_CLK>;
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+
+ drivers/input/touchscreen/novatek-nvt-ts.c | 54 ++++++++++++++++------
+ 1 file changed, 41 insertions(+), 13 deletions(-)
+
+diff --git a/drivers/input/touchscreen/novatek-nvt-ts.c b/drivers/input/touchscreen/novatek-nvt-ts.c
+index fa718a99e2ba5..d1aa42533db2a 100644
+--- a/drivers/input/touchscreen/novatek-nvt-ts.c
++++ b/drivers/input/touchscreen/novatek-nvt-ts.c
+@@ -47,13 +47,28 @@ static const int nvt_ts_irq_type[4] = {
+ 	IRQF_TRIGGER_HIGH
+ };
  
--			resets = <&dispcc DISP_CC_MDSS_CORE_BCR>;
-+			resets = <&dispcc DISP_CC_MDSS_CORE_BCR>,
-+				 <&dispcc DISP_CC_MDSS_CORE_INT2_BCR>;
++struct nvt_ts_data;
++
++/**
++ * struct nvt_ts_bus_ops - transport specific operations
++ * @read: read @count bytes of the controller into @buf
++ *
++ * The controller exposes a flat register space; transports differ only in
++ * how a register read is framed on the wire.
++ */
++struct nvt_ts_bus_ops {
++	int (*read)(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t count);
++};
++
+ struct nvt_ts_i2c_chip_data {
+ 	u8 chip_id;
+ };
  
- 			interconnects = <&mmss_noc MASTER_MDP QCOM_ICC_TAG_ALWAYS
- 					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
--- 
-2.53.0
+ struct nvt_ts_data {
+-	struct i2c_client *client;
++	struct device *dev;
++	const struct nvt_ts_bus_ops *bus_ops;
+ 	struct input_dev *input;
++	int irq;
+ 	struct gpio_desc *reset_gpio;
+ 	struct regulator_bulk_data regulators[2];
+ 	struct touchscreen_properties prop;
+@@ -61,8 +76,10 @@ struct nvt_ts_data {
+ 	u8 buf[NVT_TS_TOUCH_SIZE * NVT_TS_MAX_TOUCHES];
+ };
+ 
+-static int nvt_ts_read_data(struct i2c_client *client, u8 reg, u8 *data, int count)
++static int nvt_ts_i2c_read(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t count)
+ {
++	struct i2c_client *client = to_i2c_client(data->dev);
++
+ 	struct i2c_msg msg[2] = {
+ 		{
+ 			.addr = client->addr,
+@@ -73,7 +90,7 @@ static int nvt_ts_read_data(struct i2c_client *client, u8 reg, u8 *data, int cou
+ 			.addr = client->addr,
+ 			.flags = I2C_M_RD,
+ 			.len = count,
+-			.buf = data,
++			.buf = buf,
+ 		}
+ 	};
+ 	int ret;
+@@ -87,15 +104,24 @@ static int nvt_ts_read_data(struct i2c_client *client, u8 reg, u8 *data, int cou
+ 	return 0;
+ }
+ 
++static const struct nvt_ts_bus_ops nvt_ts_i2c_bus_ops = {
++	.read = nvt_ts_i2c_read,
++};
++
++static int nvt_ts_read_data(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t count)
++{
++	return data->bus_ops->read(data, reg, buf, count);
++}
++
+ static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
+ {
+ 	struct nvt_ts_data *data = dev_id;
+-	struct device *dev = &data->client->dev;
++	struct device *dev = data->dev;
+ 	int i, error, slot, x, y;
+ 	bool active;
+ 	u8 *touch;
+ 
+-	error = nvt_ts_read_data(data->client, NVT_TS_TOUCH_START, data->buf,
++	error = nvt_ts_read_data(data, NVT_TS_TOUCH_START, data->buf,
+ 				 data->max_touches * NVT_TS_TOUCH_SIZE);
+ 	if (error)
+ 		return IRQ_HANDLED;
+@@ -147,11 +173,11 @@ static int nvt_ts_start(struct input_dev *dev)
+ 
+ 	error = regulator_bulk_enable(ARRAY_SIZE(data->regulators), data->regulators);
+ 	if (error) {
+-		dev_err(&data->client->dev, "failed to enable regulators\n");
++		dev_err(data->dev, "failed to enable regulators\n");
+ 		return error;
+ 	}
+ 
+-	enable_irq(data->client->irq);
++	enable_irq(data->irq);
+ 	gpiod_set_value_cansleep(data->reset_gpio, 0);
+ 
+ 	return 0;
+@@ -161,14 +187,14 @@ static void nvt_ts_stop(struct input_dev *dev)
+ {
+ 	struct nvt_ts_data *data = input_get_drvdata(dev);
+ 
+-	disable_irq(data->client->irq);
++	disable_irq(data->irq);
+ 	gpiod_set_value_cansleep(data->reset_gpio, 1);
+ 	regulator_bulk_disable(ARRAY_SIZE(data->regulators), data->regulators);
+ }
+ 
+ static int nvt_ts_suspend(struct device *dev)
+ {
+-	struct nvt_ts_data *data = i2c_get_clientdata(to_i2c_client(dev));
++	struct nvt_ts_data *data = dev_get_drvdata(dev);
+ 
+ 	guard(mutex)(&data->input->mutex);
+ 
+@@ -180,7 +206,7 @@ static int nvt_ts_suspend(struct device *dev)
+ 
+ static int nvt_ts_resume(struct device *dev)
+ {
+-	struct nvt_ts_data *data = i2c_get_clientdata(to_i2c_client(dev));
++	struct nvt_ts_data *data = dev_get_drvdata(dev);
+ 
+ 	guard(mutex)(&data->input->mutex);
+ 
+@@ -213,7 +239,9 @@ static int nvt_ts_probe(struct i2c_client *client)
+ 	if (!chip)
+ 		return -EINVAL;
+ 
+-	data->client = client;
++	data->dev = dev;
++	data->bus_ops = &nvt_ts_i2c_bus_ops;
++	data->irq = client->irq;
+ 	i2c_set_clientdata(client, data);
+ 
+ 	/*
+@@ -244,7 +272,7 @@ static int nvt_ts_probe(struct i2c_client *client)
+ 
+ 	/* Wait for controller to come out of reset before params read */
+ 	msleep(100);
+-	error = nvt_ts_read_data(data->client, NVT_TS_PARAMETERS_START,
++	error = nvt_ts_read_data(data, NVT_TS_PARAMETERS_START,
+ 				 data->buf, NVT_TS_PARAMS_SIZE);
+ 	gpiod_set_value_cansleep(data->reset_gpio, 1); /* Put back in reset */
+ 	regulator_bulk_disable(ARRAY_SIZE(data->regulators), data->regulators);
+@@ -292,7 +320,7 @@ static int nvt_ts_probe(struct i2c_client *client)
+ 	data->input = input;
+ 	input_set_drvdata(input, data);
+ 
+-	error = devm_request_threaded_irq(dev, client->irq, NULL, nvt_ts_irq,
++	error = devm_request_threaded_irq(dev, data->irq, NULL, nvt_ts_irq,
+ 					  IRQF_ONESHOT | IRQF_NO_AUTOEN |
+ 						nvt_ts_irq_type[irq_type],
+ 					  client->name, data);
 
