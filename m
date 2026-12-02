@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796190395;
-	b=oKwE66EsoiBVkDo6cRztYlHJiVtssVAVmvu5m4MPivkvHRjms4WU/LSNoau9w0qeZ5CR
-	 qNDjyqsGqoRe0dtJjztJRuCAbdvxwVwU6nLILS9u4of6NBryZ1CaVaG6XXtKhMRJpK6MB
-	 Pk0DySFZZa9OiYtZlc/VeSJUD2TCxbn+xCyvyEuaQLSyUFKMg8N6RmstL1tXpV9HTs1z1
-	 HrgHgZAdypwhZrEltVjH09D0QAOeKn1sz98mOZ0/Y3OEBxi3fJMabaWxk2cHoyjs1hyLw
-	 jDp2hMnBS5Qi+Me98kkJ/SjKQWLpwak7d7mICvbeyPzK1Nd5v/MeB6t6hO4BUmi3pug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796190395;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=AII/WK/zSy9rRMdNlM4LypKtpr6pb4PkVgCQoa13bzo=;
-	b=rVKLL+/O5BcVeZb5qa4Pa161HscG51hpqQsRQwjTI8ZGik6hXMy8NXm73zwEiVLqjqA4
-	 XNG7E+HdjAfgr4i2yWVOSRi+tRsCNNNVk/P1b5qi3Go9Nu1Vsk14LH9IzSsiWg3elKuBs
-	 ex8edN7qHSvNvlZ8JpSpWW1c3i+nkxLbLKCCdqVWZAolIF2z8n/lL/EOhVLHno3cifacN
-	 WtCIxrkZNPACZBV6WpKn6IC9DYm5R1GdDWr4NDechLTy75/p4Axyu2gDuY7ulWE19rIba
-	 a8c/4HUHoGVLoAcq3yEatNMm+sO47cCWHCJjLRQK5lfVaIO3yTXrX/rAExm51cE4oug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=DtDM+DRt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796191726;
+	b=REEf2jFZY2YtdGVWvv5mXd543a3LjBStiuXw4wC9ARaWKQn4y3uJPXSYPS7uYzC2VUuh
+	 sWirmpe5xoWm8f4GyY6Tc1Lp/S/ZXfaIyxBPS71OVgGs0V4wnbzf1mkAeTbyi0QNG123U
+	 ixaljUFSEeoFdrRuygvlylcAK2xV4I9pOf9T2b8zIg0XI3CNNJY0Bjs1oe0NchDgBJqaZ
+	 P5D05dpaCigSLpdP8sX70sCWFvKRFQDFk8Q1Vpo/h6Hg+xMQM64JTGXEVRSqLBge/Bclz
+	 DiZv+7fWHGb5bpwkPxR4qs/K0a7zT60TXZyY3nkn7zqms6r4BD982HImTs03Fm+r+Gg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796191726;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
+	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
+	 References:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=dx+Kjzl3QP+zYJmMEJlOK50wJLINeDSgFYLxR2o5jC0=;
+	b=JYli7chfMvN/r5j2FJEX/qIJWQH9LxnC7PPxmGgKYfbzQOzwFYZL2HfYhP90Yz5hqHI2
+	 GiNrV9R2myo7AZtSpKW+SoIMBgNETud5LnkFIcHIia5NjIOAWQncM7+kAaQl7IW7ixZWS
+	 fO9DHIGMjpMAW7KuElPYQyaDPbHGFm6O3wvUxGWpLpoDxKL4R78poppuxhkWj9mO8e3vD
+	 rvhzUII+NI5ukrt3y6OboAL7mL7HKyl1b0/Wd0WC/8ecvGDSUWnBZp1gjfpAIfTNqja+N
+	 9vU2nzituOQdvy8DqNxqeMX5tkWk6hbl9NSIpgUzu9tL7tpY6U0aGXYATP2S+c+uUHA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=CICMuuNW;
+	arc=none smtp.remote-ip=54.204.34.130
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D128A606A33D;
-	Wed,  2 Dec 2026 05:46:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D128A606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 180CE606A31A;
+	Wed,  2 Dec 2026 06:08:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 180CE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=DtDM+DRt
-ARC-Seal: i=1; a=rsa-sha256; t=1796190348; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=G2ciWuvuRdUrMjh34w/amdpb+aTTYOB4b1r8tCrBNBaPmHI7q88S3PqDgTtnNgxBcop3UpmgLLffxCgB0QNuRqQU7iDyJXzGljbl6kRpTB1bsMPvjHEVw9PFnMTnl0rUBWEIkYXAWKJmq44lsPMI7ipdMFkGvGnLfnUJDmPKhOM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796190348; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=AII/WK/zSy9rRMdNlM4LypKtpr6pb4PkVgCQoa13bzo=; 
-	b=B1HgKXTxN9KGNrV/rtF9iEwd6ldraW7s4tURVemsi4cHsczaTxcNs+7QFFyLVsTqPrh9FiGtc3VwjdPrR2ocAVrm+n1qyOQvAW95b6S1A/7OioKDuWUSBR9KKpT2UrYAPNYxN0E+j1Ui+wLOBJSu8yg1XFOGCb7fGgElzWZ76Hs=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=DtDM+DRt/Hq9drlKIMKRvCVfRb4TsIybSoPYgZuF4nVkrARl8nyICaYbko85Zz0focm80o5IqS85LzJIen/2HEiFFQ2kFvrUShsuRuk73ogoyoSsrzrofPlg4dd8Jksqi5Dz7jIIdF8zwyhkAecOjH5mINyQMRwRW5d0tcEbslw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=AII/WK/zSy9rRMdNlM4LypKtpr6pb4PkVgCQoa13bzo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796190346904165.2784218983361;
-	Tue, 1 Dec 2026 21:45:46 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id A8F7518205A; Wed, 02 Dec 2026 03:56:41 +0100 (CET)
-Date: Wed, 2 Dec 2026 03:56:41 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: david@ixit.cz
-Cc: Abel Vesa <abelvesa@kernel.org>, 
-	Alexey Minnekhanov <alexeymin@minlexx.ru>, Bjorn Andersson <andersson@kernel.org>, 
-	Casey Connolly <casey.connolly@linaro.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Markus Rathgeb <maggu2810@mailbox.org>, Rob Herring <robh@kernel.org>, Robin Snyders <robin@snyders.xyz>, 
-	Wesley Cheng <quic_wcheng@quicinc.com>, Richard Acayan <mailingradian@gmail.com>, 
-	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH v3 04/12] power: supply: qcom_smbx: Stop clearing
- software control select
-Message-ID: <aw-Iwgd3mBTWXCMh@venus>
-References: <20261121-pmi8998-vbus-v3-0-91ba2e61a877@ixit.cz>
- <20261121-pmi8998-vbus-v3-4-91ba2e61a877@ixit.cz>
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=CICMuuNW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796191663;
+	bh=dx+Kjzl3QP+zYJmMEJlOK50wJLINeDSgFYLxR2o5jC0=;
+	h=Mime-Version:Date:Message-Id:Subject:From:To;
+	b=CICMuuNWtwLB02ttqpinZUzbjdSXhH+iVLR/uZNFoZFcmgRc76J+4JsPUYibSglF1
+	 bQxaRJ15RQKG8v5iljGWo2nFWk65BIyvTsH3OEqxqQdSdaUWxJhRAw29TcSvFBi4Iw
+	 t4qBoHeftKpRMdkjLuhZGLDnWCY3WaLdHZs8nIks=
+X-QQ-mid: zesmtpgz8t1796191656t0eb13863
+X-QQ-Originating-IP: HtAwoOWvnzjv1OAr+8Oc1pl7AO2pMceaBoe9qkCLSzA=
+Received: from = ( [120.237.158.181])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 02 Dec 2026 14:07:33 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 18404907456986530157
+EX-QQ-RecipientCnt: 20
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,124 +58,85 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ggj2bqfcuoajlczj"
-Content-Disposition: inline
-In-Reply-To: <20261121-pmi8998-vbus-v3-4-91ba2e61a877@ixit.cz>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.168.99
-X-ZohoMailClient: External
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=50d1af355813c56ffbed8e30f0e6e63e2735f43ec5f826afc0acec778dde;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Wed, 02 Dec 2026 06:07:31 +0000
+Message-Id: <DNA0STECN4Y5.333G3CELZSPL2@linux.spacemit.com>
+Subject: Re: [PATCH v4 1/5] dt-bindings: timer: Add SpacemiT K1 timer
+From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
+To: "Krzysztof Kozlowski" <krzk@kernel.org>
+Cc: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Daniel Lezcano"
+ <daniel.lezcano@kernel.org>, "Thomas Gleixner" <tglx@kernel.org>, "Rob
+ Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Yixun Lan" <dlan@kernel.org>,
+ "Philipp Zabel" <p.zabel@pengutronix.de>, "Paul Walmsley" <pjw@kernel.org>,
+ "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Alexandre Ghiti" <alex@ghiti.fr>, <linux-kernel@vger.kernel.org>,
+ <devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+ <spacemit@lists.linux.dev>, =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?=
+ <frederic.mahe@cirad.fr>, "Iker Pedrosa" <ikerpedrosam@gmail.com>, "Anand
+ Moon" <linux.amoon@gmail.com>
+In-Reply-To: <54842438-6569-4144-a63a-ba6ee04d3dfd@kernel.org>
+References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
+ <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com>
+ <54842438-6569-4144-a63a-ba6ee04d3dfd@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: N4ZILu3POr3OQZKky/sjN/sYbqHOL3PwpfmdzYAKeIqOMhI5lWf/0U79
+	3ma1OBziMOkMvFjmnWDPVhNYYTk0DKHrbKoapXMhZF81XPxJ0cZPOJFpOTkzvNwu5VerHXS
+	8sYTo1YtVhVF0GqaKQ8hdBR3g0FyC5dyKwrApx0C5DpfIL4NW2Ng9U60FLTRia5T3dwPWMq
+	cObPBvJ/WGBwEflpC/0fUpitSQ7DUHf66oc2UZzX++gHC34t8iniXaP7wFXj//ROoUEp7F6
+	vywmROY4wDMgHKwkoBmXVsfJoxsKVss+jTqjjeTK+cXwLdKBUT7xaB4rKR5C9Hbe3vODoxR
+	a7TzKHwgcoIwyPwHphYPKiT8ncTs9/leyti+WDz8MMMQnmWmVmtFHxcx/GqXLPcjcMElZkc
+	aq3hkMHBi5UpdyMdIP9XpsSZ9awWAHw1fCEvcVXSQSgrsPUn4WV7Lar9pDx1F4sA4s4onIW
+	Ez38++3fYbyFPxc+C8bwnmzKX0d4xDG9R+BGHd+oXA/UYSHlU2LD3vuhyGyqA2pDZ6Du1rz
+	AmQiuoxQEbMYKC3kuooSKJl4LbiKQL5bFq6ElrnE0QH/7v9KwNoDB5rc9YmBbBjhbNGBCnx
+	oKxjZGQBJXizQenXENYAta9+ussQNaezy5YEuAWDRTBFPOWEbwWQE8o/OnoscCJYVKSWk1x
+	CXIasCP/Itpnb7RLLGJp9iBkxqRmiQWqlR7YNixQKLHbBJ8GThSEdpZzbKPfH9X93gwKoZu
+	ksg9GihXcxnLMpuFGek5M8Y+K0j1r9b78xHb7Bd+24+xtM0cLKUMOgStH2M16PJNVRtdA0s
+	r6UYzqmm1PkMl02iftahj4eDzYTflhAayIKRWpPCEX64Om6xb6kYiFGOR7LbduLAZBvIw+R
+	IBS4nhaGCXfiZplLMiXSmbT1ZunHSaTw4NXLyXRbnN2O6rGF2jiqX/BooU+iwVpnA3aCCx1
+	4Tqb1KOQmspBSL+hdh2N87zwFSollmp+hw9aI+Zkb+qysgCGPWu+c3jQaRVBdsRKZEHY731
+	QfmYI3DGFm/bBQEcKUo/16lYEAeTxf4pmCfkrrw2cbTxutCqC3
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-
---ggj2bqfcuoajlczj
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
+--50d1af355813c56ffbed8e30f0e6e63e2735f43ec5f826afc0acec778dde
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v3 04/12] power: supply: qcom_smbx: Stop clearing
- software control select
-MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 
-Hi,
+On Tue, 1 Dec 2026 10:50:16 +0100, Krzysztof Kozlowski wrote:
+> On 01/12/2026 07:01, Troy Mitchell wrote:
+> > Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI-=
+F3
+> > Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
+> > Reviewed-by: Anand Moon <linux.amoon@gmail.com>
+> > Tested-by: Anand Moon <linux.amoon@gmail.com>
+>
+> Drop Tested-by tags, not applicable.
+>
+> Please do not add them blindly, when they make no sense.
 
-On Sat, Nov 21, 2026 at 11:37:58PM +0100, David Heidelberg via B4 Relay wro=
-te:
-> From: David Heidelberg <david@ixit.cz>
->=20
-> Charger should not touch OTG block registers now handled by the vbus
-> driver. This change stops clearing OTG_EN_SRC_CFG_BIT (software control
-> select).
->=20
-> Signed-off-by: David Heidelberg <david@ixit.cz>
-> ---
+Sorry, will do. I'll drop them from the binding, the K3 DTS and the
+MAINTAINERS patches, and keep them only on the driver and the K1 DTS,
+which is what was tested on the BPI-F3.
 
-Acked-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+--=20
+Troy Mitchell
 
-Greetings,
-
--- Sebastian
-
->  drivers/power/supply/qcom_smbx.c | 14 --------------
->  1 file changed, 14 deletions(-)
->=20
-> diff --git a/drivers/power/supply/qcom_smbx.c b/drivers/power/supply/qcom=
-_smbx.c
-> index c6188c915703a..a4f5ffd3cd6e5 100644
-> --- a/drivers/power/supply/qcom_smbx.c
-> +++ b/drivers/power/supply/qcom_smbx.c
-> @@ -96,28 +96,16 @@
->  #define USBIN_ICL_CHANGE_RT_STS_BIT			BIT(6)
->  #define USBIN_SOURCE_CHANGE_RT_STS_BIT			BIT(5)
->  #define USBIN_PLUGIN_RT_STS_BIT				BIT(4)
->  #define USBIN_OV_RT_STS_BIT				BIT(3)
->  #define USBIN_UV_RT_STS_BIT				BIT(2)
->  #define USBIN_LT_3P6V_RT_STS_BIT			BIT(1)
->  #define USBIN_COLLAPSE_RT_STS_BIT			BIT(0)
-> =20
-> -#define OTG_CFG						0x153
-> -#define OTG_RESERVED_MASK				GENMASK(7, 6)
-> -#define DIS_OTG_ON_TLIM_BIT				BIT(5)
-> -#define QUICKSTART_OTG_FASTROLESWAP_BIT			BIT(4)
-> -#define INCREASE_DFP_TIME_BIT				BIT(3)
-> -#define ENABLE_OTG_IN_DEBUG_MODE_BIT			BIT(2)
-> -#define OTG_EN_SRC_CFG_BIT				BIT(1)
-> -#define CONCURRENT_MODE_CFG_BIT				BIT(0)
-> -
-> -#define OTG_ENG_OTG_CFG					0x1C0
-> -#define ENG_BUCKBOOST_HALT1_8_MODE_BIT			BIT(0)
-> -
->  #define APSD_STATUS					0x307
->  #define APSD_STATUS_7_BIT				BIT(7)
->  #define HVDCP_CHECK_TIMEOUT_BIT				BIT(6)
->  #define SLOW_PLUGIN_TIMEOUT_BIT				BIT(5)
->  #define ENUMERATION_DONE_BIT				BIT(4)
->  #define VADP_CHANGE_DONE_AFTER_AUTH_BIT			BIT(3)
->  #define QC_AUTH_DONE_STATUS_BIT				BIT(2)
->  #define QC_CHARGER_BIT					BIT(1)
-> @@ -811,18 +799,16 @@ static const struct smb_init_register smb_init_seq[=
-] =3D {
->  	  .val =3D VCONN_EN_SRC_BIT },
->  	/*
->  	 * Disable Type-C factory mode and stay in Attached.SRC state when VCONN
->  	 * over-current happens
->  	 */
->  	{ .addr =3D TYPE_C_CFG,
->  	  .mask =3D FACTORY_MODE_DETECTION_EN_BIT | VCONN_OC_CFG_BIT,
->  	  .val =3D 0 },
-> -	/* Configure VBUS for software control */
-> -	{ .addr =3D OTG_CFG, .mask =3D OTG_EN_SRC_CFG_BIT, .val =3D 0 },
->  	/*
->  	 * Use VBAT to determine the recharge threshold when battery is full
->  	 * rather than the state of charge.
->  	 */
->  	{ .addr =3D FG_UPDATE_CFG_2_SEL,
->  	  .mask =3D SOC_LT_CHG_RECHARGE_THRESH_SEL_BIT |
->  		  VBT_LT_CHG_RECHARGE_THRESH_SEL_BIT,
->  	  .val =3D VBT_LT_CHG_RECHARGE_THRESH_SEL_BIT },
->=20
-> --=20
-> 2.55.0
->=20
->=20
-
---ggj2bqfcuoajlczj
+--50d1af355813c56ffbed8e30f0e6e63e2735f43ec5f826afc0acec778dde
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsPiOEACgkQ2O7X88g7
-+prTvQ//dqod7bAKtE3Y5iby+xffP1eWqrbDIAhqA8TZNz9DI7/973Kag5DtgrJ+
-0nBJw6MgmcVCunFSGh0tTQkQz3vJd1l4nTYENkkik3ATWM4Bun+3Q6hn1U/bBr8T
-8BwAxQoigek8sUV6V0s+jnUhJEeb5IadXEg5O5Ykpx9evQWdzG5+8corX8UqyuG6
-GWlrfhABAM0+dIBf86gzIpvPAiNPQpUwtPOymEdOcGmCKeWkQary3CV4Xt6zoKzO
-DyvpRUMHXQmgznfW81zQgMdUJfztZ1cakMxWgt1cBsXgx/lsF/tbSznwr7ZDl0rb
-DFzqUwgUiW7/miJShL3r2ntvWrFc5wJ6crAEFLEITCI7OfGh+njB3hlbRDs4cj6n
-D3cM4P6eCEl49Qd7JZu56ahUy9CuqutcMVTcAZF0aeplJY7DPVc7zBEu0tAHIxbN
-uv16Q6sKKq5wHIh3odRa6c38jTjG6Ir4HswrRg6uUedzzg8C1GK2idxV9uC4fM8A
-BMviwdM1eE+VwyF8X5Zun6H398RGRJ+/7+3Em0xs+DeiD9T+zDDbbAKuIHBzCxIL
-KnkEGxphhlihdEYebhxr0BFJlgXkkaeFSyvupoHwFKo0VaOJsrsP2X/UzLnphZGq
-nmWhXcuidbQvBJYB+GqCNkEtsiji/P3pQ2gSlf3TUz5bXvWCxJ0=
-=g5iQ
+iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaw+1oyEcdHJveS5taXRj
+aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC8arAD9FyxZoBB5yuTO
+JTZcDpNpxWs018/MXTmvinY419gbotQBAJpqN6svxtDqZUoCuuSBubSz6MDuNNuT
+uBoc8/nNDDcO
+=qmQf
 -----END PGP SIGNATURE-----
 
---ggj2bqfcuoajlczj--
+--50d1af355813c56ffbed8e30f0e6e63e2735f43ec5f826afc0acec778dde--
