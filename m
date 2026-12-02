@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796192472;
-	b=lKpBrFaXSr5xLzYIcw+pO+/nUhdpLmDiO7LwPc3bMi3oawTLUL9A52hYvkfxWDG93xpB
-	 7QYH92ri40CZZleaC3/fAFSHNlvr5Q1w3hWUDe8VF2UXobQP8ySpWaR5LYQ8s3aRLMDp6
-	 xB5J7GgpKKnoyqVhifb+Flgw5GB2hA732Z9jRjg2BC8//SKYCjqJgBJGgvr5qvO21eYgL
-	 l4yVsDLyMAGeoINSWphgui9z67stcitWD7hTsrWpsVuo5brIk7VE8JUDCGc3viq70Z121
-	 AfeU5IUD8VfxHYxwBwT4oFwNwYpLIOXOuOeWQXPpXxr3VkHO3UELPEq5qkJNfCuz2cg==
+	t=1796192494;
+	b=N2PHKJpzYW+k77e6gSOXQIisNpknXXysbc3hlfVF7F9deNrK3lhvAy4hM6QZBG/BdZqA
+	 Of1RoQ0cVv9L4b8Bsl3idI6MzQrbCOMqXVZxWfpC9HSuVpP1oVHRDD9Pmq16O8xF6Qxu8
+	 SNBdvaqCcICZ2SANHeigV3HiULljAkdLWUsuawqgW0hIcAqkHPkvu8l9VB1/+6lLS//Z2
+	 Pq5HjGcfkGobcH8jMK9cNU+sdmGFON7M442VtD5qLQRkd9QYZGQOAZdSyzO/EoiS3Nvmh
+	 lxR1wpOuFWiitX1Y2FgOq1Rvx0kTfc98ga8t59Iri96sIIC9XNVtvfQHwvC1GWJ6Gqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796192472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796192494;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=XtEva68IEmuobQxqvBhZDPFL5G+IMShWYlRkl57IhDg=;
-	b=vztXAeouzrstOuytd54vNaEnHGHspwVyfMQxKOSCSXu9B1GiNicN2CKgbW6HZIWzMJEy
-	 C+EF+CO2PFG8n3AryYSQruK78ZtiiKWonAltrrnVAx3vowAH1Hk1/4oDPgaqUhmr+c62w
-	 qIKGWDO5DuyLi2MgaQH0C0EN7oYfo5MuQRqlsikbshoKd9u1upfsJZrMl1YnQdspydElY
-	 zHK3B4THqRZTvAE9s6suacFn70Oy9Tpz9GGytPMfjQE8KCZvS8XQHZO/0BmA4yp9HOziA
-	 erPwMaAIgRc3km1j78aI7bJDJcUzKqq7nI2d4fzEwU8JVTEzyGZ+1sa5EX2LQX+hw0Q==
+	bh=nOc7uDGu2U7odhKph8arfqLUNZh86nws5ITU4FX/NMM=;
+	b=OMm333vsjIMw22I+KrjzF92Zt07thjM8MLUXqtdpZVOYNQiYvGB1AP8r+EvHG75lo0+m
+	 3rbJYuQPuZ7yucQDRqxKV6EzTY1YKlEgLz5J28DuVyMNEc3M2HtI7Lbs0d6U9gZLIScxT
+	 humXtKcN4M1p3wVnD2X5Bjv2a6s95BZCMjzWLizy0NSuNoIDfKWOvUqLOulTpaGFbzUAC
+	 YNrGGZ5bXa58L5r2/oA4tfThiDX5suG7RX4hUU2fMRQnQRY14+9kvDHvWHsbwMCg2F9D7
+	 YT3s615U7qBBa0g0ZrN/QGij/1bXr6auMWcmF23XFVSqGm/A8LyK9ZtdFKM2wskpNCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VA9hJSHk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvE1jYUW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5DC8606A31A;
-	Wed,  2 Dec 2026 06:21:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772CD606A31A;
+	Wed,  2 Dec 2026 06:21:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VA9hJSHk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5275E1F00893;
-	Wed,  2 Dec 2026 06:21:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvE1jYUW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C14801F00897;
+	Wed,  2 Dec 2026 06:21:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796192472;
-	bh=XtEva68IEmuobQxqvBhZDPFL5G+IMShWYlRkl57IhDg=;
+	s=k20260515; t=1796192494;
+	bh=nOc7uDGu2U7odhKph8arfqLUNZh86nws5ITU4FX/NMM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VA9hJSHk1g95xMRn9Q6eTY9atN7qM3c2BKXDkdGkZhclrVqfYXbAzXzwngkuVS54K
-	 aKsTBa3ko5xKfZGHSNAyKZBENGC/B1SPtRZpOkHgbG83ZW5Brp70Ap3m+CZj3vIdMT
-	 hF2JqOKFHMvTMoM2BTY7Tgf4tavEBIh7lKejN4UfuQDZErf2IrpQHPwLLO7SBNj907
-	 BwD8uj8TK5rmGsCh/qiJz8MEvJYpkYvGs0faiXAu8cVjITo8iBLJu1sz98e4zBhKTZ
-	 +TWk8Lq0l7DJrMFkt4iPO4Fct4XR9YNIcktgurxQSf/2vEReTTQaGtgBUUM/TAArMX
-	 WJ9cIh3nGqy7w==
-Message-ID: <sashiko-outbox-244954@kernel.org>
+	b=BvE1jYUW/S++WI85XS54hfuaVWcEgeOzOlgluP3CLS3m5h0z+v87SkPHZm0sdh0D2
+	 oooirfQ/tevmGS2UcCZ1fDiVfhbn4coHHlrylxQjH1XXJAqNwdhqRaYdf1yEOtIUB0
+	 035YAXKfpqFNY/qWCPh2Psc7f8DJ/Hult5Ln0OhEWUQ+nyh0HTSFI8AJxZ1jkPpfr0
+	 bPhsHNcuJMeaNan+NHD9SisbA42cl2SEjeUjEMh/FmyXf0EbQ9WhjRVAxQ82y2PExs
+	 SnqIHqoYg12dw6PmjaRIU4SEDU9+ahknv8P1h4ug36swMOyvKpHugoM04D6n1f6BU0
+	 eSLszo+F1F94A==
+Message-ID: <sashiko-outbox-244955@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 7/7] Input: novatek-nvt-ts - add no-flash firmware
- download
+Subject: Re: [PATCH v4 3/7] Input: novatek-nvt-ts - add SPI bus support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
 Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261202061414.548247-7-xiaqinghuan@mail.ustc.edu.cn>
+In-Reply-To: <20261202061414.548247-3-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261202061414.548247-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261202061414.548247-7-xiaqinghuan@mail.ustc.edu.cn>
+ <20261202061414.548247-3-xiaqinghuan@mail.ustc.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 06:21:11 +0000
+Date: Wed, 02 Dec 2026 06:21:33 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,57 +62,73 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] Input: novatek-nvt-ts - define and init __free() xfer in
-  nvt_ts_fw_upload()
+- [Low] Input: novatek-nvt-ts - open-coded kzalloc() and kfree() in
+  nvt_ts_spi_read()
 --
 
-commit 37d2804e1f12997c5e5c4cc59ef2a593b658cd11
+commit 5f4104996cb50a4abaced3ceff54734af0768c3b
 Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-Input: novatek-nvt-ts - add no-flash firmware download
+Input: novatek-nvt-ts - add SPI bus support
 
-This commit adds host-side SRAM firmware upload support for Novatek
-touchscreen controllers without on-board flash.
+This commit adds an SPI driver for Novatek NVT touchscreen controllers and
+builds the shared core as a separate Kconfig symbol.
 
-> diff --git a/drivers/input/touchscreen/novatek-nvt-ts-core.c b/drivers/in=
-put/touchscreen/novatek-nvt-ts-core.c
-> index 89e7f1eaf39c9..fb03ef3202622 100644
-> --- a/drivers/input/touchscreen/novatek-nvt-ts-core.c
-> +++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
-
-[ ... ]
-
-> @@ -160,6 +168,505 @@ static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
+> diff --git a/drivers/input/touchscreen/novatek-nvt-ts-spi.c b/drivers/inp=
+ut/touchscreen/novatek-nvt-ts-spi.c
+> new file mode 100644
+> index 0000000000000..8840e764623d3
+> --- /dev/null
+> +++ b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
+> @@ -0,0 +1,103 @@
 
 [ ... ]
 
-> +static int nvt_ts_fw_upload(struct nvt_ts_data *data,
-> +			    const struct firmware *fw)
+> +static int nvt_ts_spi_read(struct nvt_ts_data *data, u8 reg, u8 *buf,
+> +			   size_t count)
 > +{
-> +	u8 *xfer __free(kfree) =3D NULL;
-> +	struct nvt_ts_fw_partition partitions[NVT_TS_FW_MAX_PARTITIONS] =3D {};
-> +	unsigned int num_partitions, i;
-> +	u8 reset_done[7] =3D { NVT_TS_FW_EVENT_RESET_DONE | BIT(7) };
-> +	u8 host_cmd[] =3D { NVT_TS_FW_EVENT_HOST_CMD | BIT(7), 0xae, 0 };
-> +	bool cascade;
+> +	struct spi_device *spi =3D to_spi_device(data->dev);
+> +	struct spi_transfer xfer =3D { };
+> +	u8 *tx, *rx;
 > +	int error;
 > +
-> +	error =3D nvt_ts_fw_parse(fw, partitions, &num_partitions, &cascade);
-> +	if (error)
-> +		return error;
+> +	/*
+> +	 * The read has to be one full-duplex transfer: the address byte and one
+> +	 * dummy byte go out while the payload comes in.  Split into a write and
+> +	 * a read transfer the controller hands back the bytes it was sent
+> +	 * instead of the payload.
+> +	 *
+> +	 * Both buffers are mapped for DMA as is, so neither the caller's buffer
+> +	 * nor a stack buffer can be used.
+> +	 */
+> +	tx =3D kmalloc(count + 2, GFP_KERNEL);
+> +	rx =3D kmalloc(count + 2, GFP_KERNEL);
+> +	if (!tx || !rx) {
+> +		error =3D -ENOMEM;
+> +		goto out;
+> +	}
 > +
-> +	xfer =3D kmalloc(NVT_TS_FW_XFER_LEN + 1, GFP_KERNEL);
-> +	if (!xfer)
-> +		return -ENOMEM;
+> +	memset(tx, 0, count + 2);
+> +	tx[0] =3D reg & 0x7f;
+> +	xfer.tx_buf =3D tx;
+> +	xfer.rx_buf =3D rx;
+> +	xfer.len =3D count + 2;
+> +
+> +	error =3D spi_sync_transfer(spi, &xfer, 1);
+> +	if (!error)
+> +		memcpy(buf, rx + 2, count);
+> +out:
+> +	kfree(rx);
+> +	kfree(tx);
+> +
+> +	return error;
+> +}
 
 [Severity: Low]
-This isn't a bug, but cleanup.h conventions prefer defining and initializing
-__free() variables in a single statement at the allocation site rather than
-declaring xfer =3D NULL at the top of nvt_ts_fw_upload() and assigning it l=
-ater:
-
-	u8 *xfer __free(kfree) =3D kmalloc(NVT_TS_FW_XFER_LEN + 1, GFP_KERNEL);
+This isn't a bug, but could tx and rx use __free(kfree), with tx allocated
+via kzalloc() instead of kmalloc() followed by memset()?  That would drop
+the manual memset() and the out label.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202061414.5482=
-47-1-xiaqinghuan@mail.ustc.edu.cn?part=3D7
+47-1-xiaqinghuan@mail.ustc.edu.cn?part=3D3
