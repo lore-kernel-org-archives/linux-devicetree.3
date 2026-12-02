@@ -1,68 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231907;
-	b=KVPu3FRdKAaEGQJ21ahyICBdQjFvTNAh2NyMUA/BqyKlpsLWwuvaEDqzVI2o7FlG8D3c
-	 bHv5Ph60l7sbigut60JY+2Q0TFVazW53A5LPGbFNDQ7VPJ7+iMbJcOPMj+BbvzprUHXZU
-	 PCUDDpDXtf4OC/qaw6X1mneVkx6kgbU1EilNdsxRMw0xalIahqDtxAo6zEXPH7ltjiNpQ
-	 VTuzVe9tB2PP8efIzxKuPxpU3mOBR9V2dsy28bqkn9LxqyJ1MNCsqe+viI8kr5PvpMRCJ
-	 48r0rAqH71zuI184KMX+m9bcey/4YUfL/6+hqrigB/0GXly9LLnkGtfOwFc7UxurVyQ==
+	t=1796232028;
+	b=5ag4n/6FjkUikQmfHQq1FvTULr3M6Ya5fiJi3hcFWAMyvPmJD06yhdU3kxzm/HOiXn52
+	 DhWW6O0+3Z5VgKOqJ0e46Ag8lpgbEdQSne/zRNMj5DyWRNIX+xFtidavya3mQ+A/cw2CT
+	 rw+/undp8IJzwLCVuaQ006UdTA4dTLO/C5fVuuAIVpMqsLNGYpU3QVpZ4nNz6cVCT2RWj
+	 EQPt4llMce3tVTLg/EhfPj7/3FcCmQ9kgLBCxjSE7GHmjgBzS4Tply1FWw5ZAofsLP/1B
+	 eWv67nTVAopEBH74hJM3/xkcaj+cMfYhwUNZjA1DJ2HJvpLKBT3VjPcpjF8pTZV41CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231907;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=TcQL7rWLyiCxlDXshow0qSOgcJqMxIhM61JXwmJx4ng=;
-	b=MjUfzxliqDLV0OGEpzeFcKAY56/5zyl+8Bk5YJwkbNjqG1x8/dwvPDHECcGaJTTLvJ+r
-	 fgQznFUeizjPwjO88hoJeeA0DxqVX+EHw+85Z2RcMSoCIpsQG2O/P7jKw7wJ1UuJD+wz1
-	 6+/fWjOhl6mY9Da4srox6SyDQoqZBbTlSE2v+tnpqPD71VOCVQzbnpDZDUaPuly+CsVqQ
-	 ET2VBdQXbBEfAjwimtLltgAFsHe9pGYBaHsU4bLdo1AsFZCwP71FTZSXtKQD6HHbSYXkg
-	 4kPi4lJA4c36L9x6FhYbZ3jO2gdOCzUOVyq47efeOgt1t1118s+9C2GyEIE4EqqA/2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232028;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=p8bx+AiwDblYvU85aKe1zBxuoKV3ozDq+HQkQM2ydag=;
+	b=iWNSW+wHn2dKnTatbeGVttAfs38V76LVdqvE6BoXQDQvT4pYfE6VzP/LxiC2vyPp9qt3
+	 JZSsDMSIvV0fpCbAIcJzKoJ1za0lJ7zUrATM1noEWT2YbkrvcZMk2VQTvMyPrbxkTg4h3
+	 wz97PFJuoZ4oz/xrJVd7igI6awMiqp5xfXHU2R+g9A49BPGxCcnTUXE4KwfZJb34ltbmV
+	 qnxxO9lxuyrpXs4VIKmV/72qjlksNIPgsZ+xa6cO1u0bV0yJFa+Qab88DeZW2hHrej9pb
+	 3GkFiVtSjgLBlHvP/RE/1f3nU9tJg5jMU/Hy6BDvAGbft9YZZM6sYsa1vjXv0341nqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=J2YpXNDw;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gD/p4t66";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87CA606A31A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 17:18:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E87CA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21049606A322;
+	Wed,  2 Dec 2026 17:20:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=J2YpXNDw
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 654481A18E5;
-	Wed,  2 Dec 2026 17:18:25 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 383716075F;
-	Wed,  2 Dec 2026 17:18:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2D8FF11EA1808;
-	Wed, 02 Dec 2026 18:18:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796231904; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=TcQL7rWLyiCxlDXshow0qSOgcJqMxIhM61JXwmJx4ng=;
-	b=J2YpXNDwIRi4gSjxHhDdIYR4ckQ9VhEq107T93jnRS/+NepSQOy3G7cXcNp7rDEp4lHVde
-	pznfaSrm4jiaH8/osLLMrwPZjNl6HI8708gfXbwT+UH2y31N4jEukvjcyhi5pfE1A0CY8H
-	vp4iBRJHSckI2Tew0/2tbrbcyMFsJ/JYSfCB3jLIMyFLT7vBm0JdqD0OuQN/iyUZnbS+DP
-	LtrxBZ7LFZuMk9+PTWlaQfOgpzLFXefPgqR9ktV9rop9eDM70Bz7/7WPE6UOIUMzclTrHN
-	ON6vLq7Gmeg0Tyqjmcbh7EZkll8vkahy/QbCJxg313MTL8fUM5D/j78rp80Tqw==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject: Re: [PATCH v2 21/22] phy: cadence-torrent: rewrite Torrent PHY driver
-Date: Wed, 02 Dec 2026 18:18:20 +0100
-Message-ID: <lbqIPw3eTcKROZQUbD6PdA@bootlin.com>
-In-Reply-To: <sashiko-outbox-246119@kernel.org>
-References:
- <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-21-0b493387347b@bootlin.com>
- <sashiko-outbox-246119@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gD/p4t66
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1617A1F000C1;
+	Wed,  2 Dec 2026 17:20:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796232027;
+	bh=p8bx+AiwDblYvU85aKe1zBxuoKV3ozDq+HQkQM2ydag=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gD/p4t66xI+k5Pc8VuCw9miTBJLZ4yv0CYGvnrsdu+AS1Qxf2+to5mVVM6h25HSu6
+	 gSV+rC+p9qOtwzLi/TNeaYn8j2++20+mLIwaa/qtnA6WCdjng63p9cPNJU4dVdhn9d
+	 V5EVyV5GwP+Jw3ouXPizRiRNJ49/EcUsjl06mG+5+LBJ3EdKxedhfXgI3Oj08wkmHO
+	 vaJrBIRkA19dsHsTCw+LgUK8apuqDz2q6p8rnu6JIdnQeDKBRrs19WjfR7CqZAdNlF
+	 JcOG7vQMtzKrCB5R5p5f1hwAtJzOK6buy0wzcQKNwaNercJmIzy4QQpQ6PF30hoeqO
+	 mIlVk/p19SxbQ==
+Date: Wed, 2 Dec 2026 17:20:21 +0000
+From: Lee Jones <lee@kernel.org>
+To: Vasilij Strassheim <v.strassheim@linutronix.de>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	mfd@lists.linux.dev, Martin Kaistra <martin.kaistra@linutronix.de>,
+	Benedikt Spranger <b.spranger@linutronix.de>
+Subject: Re: [PATCH net-next v5 7/9] mfd: soce: Add SWIP core driver
+Message-ID: <20261202172021.GC98551@kernel.org>
+References: <20261120-devel-vstrassheim-soce-dsa-ml-v5-0-5de9225715e6@linutronix.de>
+ <20261120-devel-vstrassheim-soce-dsa-ml-v5-7-5de9225715e6@linutronix.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,517 +68,158 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120-devel-vstrassheim-soce-dsa-ml-v5-7-5de9225715e6@linutronix.de>
 
-On Wednesday, December 2, 2026 at 4:38=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 8 potential
-> issues to consider:
-> - [High] phy: cadence-torrent: broken QSGMII mode check in
->   tp_add_phy_from_of_subnode()
-> - [High] phy: cadence-torrent: divide-by-zero in tp_dp_update_pll_freq()
-> - [High] phy: cadence-torrent: NULL dereference of base in
->   tp_dp_find_used_lanes()
-> - [High] phy: cadence-torrent: A3 timeout on unused DP lanes and partial
->   lane config
-> - [High] phy: cadence-torrent: NULL deref, div-by-zero, and reset bug if
->   preconfigured
-> - [Medium] phy: cadence-torrent: wrong std1 initialization in
->   tp_calc_pll_fb_div_modes()
-> - [Medium] phy: cadence-torrent: broken dual-refclk validation in
->   tp_ref_clk_init()
-> - [Medium] phy: cadence-torrent: rejected standard swap with clk1 in
->   tp_find_link_cfg()
-> --
->=20
-> commit 107a7c6a980951f00c775c6427a095f0f4912099
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: rewrite Torrent PHY driver
->=20
-> This commit rewrites the Cadence Torrent PHY driver to compute reference
-> clock and PLL register values at run time and select protocol, revision,
-> and process-node settings from compact configuration tables instead of
-> hard-coded register arrays.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 7c4c20b005a95..21ad6c30a3f20 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
->=20
-> [ ... ]
->=20
-> > +static void tp_calc_pll_fb_div_modes(struct tp_data *tp_data)
-> > +		if ((std0->flags & STD_FLAG_PCIE_ML) || std1->type =3D=3D STD_TYPE_N=
-ONE)
-> > +			tp_data->plls[PLL1_MODE0].fb_div_mode =3D div_mode;
-> > +		else
-> > +			tp_data->plls[PLL1_MODE0].fb_div_mode =3D PLL_FB_DIV_MODE_FBR;
->=20
-> [Severity: Medium]
-> Should std1 be initialized to &tp_data->standards[1] instead of
-> &tp_data->standards[0]?
->=20
-> Because std1 points to standards[0], std1->type =3D=3D STD_TYPE_NONE is a=
-lways
-> false inside the std0->type =3D=3D STD_TYPE_PCIE branch, so single-link P=
-CIe
-> configurations set plls[PLL1_MODE0].fb_div_mode to PLL_FB_DIV_MODE_FBR
-> instead of div_mode.
+On Fri, 20 Nov 2026, Vasilij Strassheim wrote:
 
-This is indeed a bug, and will be fixed in v3.
+> Add an MFD parent driver for SoC-e SWIP FPGA IP cores.
+> 
+> Validate the core version before populating the addressed switch, MDIO,
+> and MDIO mux child devices from Device Tree.
+> 
+> Signed-off-by: Vasilij Strassheim <v.strassheim@linutronix.de>
+> ---
+>  drivers/mfd/Kconfig          |  9 ++++++
+>  drivers/mfd/Makefile         |  2 ++
+>  drivers/mfd/soce-swip-core.c | 76 ++++++++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 87 insertions(+)
+> 
+> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> index 87ed55c155f0..ff3378e928fd 100644
+> --- a/drivers/mfd/Kconfig
+> +++ b/drivers/mfd/Kconfig
+> @@ -1291,6 +1291,15 @@ config MFD_QCOM_RPM
+>  	  Say M here if you want to include support for the Qualcomm RPM as a
+>  	  module. This will build a module called "qcom_rpm".
+>  
+> +config MFD_SOCE_SWIP
+> +	tristate
+> +	depends on OF
+> +	help
+> +	  Support for memory-mapped SoC-e Ethernet switch IP cores implemented
+> +	  in FPGAs. These devices integrate an Ethernet
+> +	  switch, an MDIO controller, and an MDIO bus selector.
+> +	  This is selected if Ethernet switch functionality is configured.
+> +
+>  config MFD_SPACEMIT_P1
+>  	tristate "SpacemiT P1 PMIC"
+>  	depends on ARCH_SPACEMIT || COMPILE_TEST
+> diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+> index f8101d2a9ce9..9f4d2ccc3a24 100644
+> --- a/drivers/mfd/Makefile
+> +++ b/drivers/mfd/Makefile
+> @@ -302,6 +302,8 @@ obj-$(CONFIG_MFD_QNAP_MCU)	+= qnap-mcu.o
+>  obj-$(CONFIG_MFD_RSMU_I2C)	+= rsmu_i2c.o rsmu_core.o
+>  obj-$(CONFIG_MFD_RSMU_SPI)	+= rsmu_spi.o rsmu_core.o
+>  
+> +obj-$(CONFIG_MFD_SOCE_SWIP)	+= soce-swip-core.o
+> +
+>  obj-$(CONFIG_MFD_UPBOARD_FPGA)	+= upboard-fpga.o
+>  
+>  obj-$(CONFIG_MFD_LOONGSON_SE)	+= loongson-se.o
+> diff --git a/drivers/mfd/soce-swip-core.c b/drivers/mfd/soce-swip-core.c
+> new file mode 100644
+> index 000000000000..2f7d966eeab2
+> --- /dev/null
+> +++ b/drivers/mfd/soce-swip-core.c
+> @@ -0,0 +1,76 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/io.h>
+> +#include <linux/module.h>
+> +#include <linux/of_platform.h>
+> +#include <linux/platform_device.h>
+> +
+> +#define SWIP_CORE_VERSION_OFFSET		0x0000
+> +#define SWIP_CORE_VERSION_VERSION_MASK		GENMASK(31, 24)
+> +#define SWIP_CORE_VERSION_SUBVERSION_MASK	GENMASK(23, 16)
+> +#define SWIP_CORE_VERSION_REVISION_MASK		GENMASK(15, 0)
+> +#define SWIP_MIN_CORE_VERSION			0x24
+> +#define SWIP_MIN_CORE_SUBVERSION		0x01
+> +
+> +static int swip_check_version(struct device *dev, void __iomem *base)
+> +{
+> +	u8 subversion;
+> +	u16 revision;
+> +	u8 version;
+> +	u32 regval;
+> +
+> +	regval = readl(base + SWIP_CORE_VERSION_OFFSET);
+> +	version = FIELD_GET(SWIP_CORE_VERSION_VERSION_MASK, regval);
+> +	subversion = FIELD_GET(SWIP_CORE_VERSION_SUBVERSION_MASK, regval);
+> +	revision = FIELD_GET(SWIP_CORE_VERSION_REVISION_MASK, regval);
+> +	if (version < SWIP_MIN_CORE_VERSION ||
+> +	    (version == SWIP_MIN_CORE_VERSION &&
+> +	     subversion < SWIP_MIN_CORE_SUBVERSION))
+> +		return dev_err_probe(dev, -ENODEV,
+> +				     "unsupported core version %02x.%02x.%04x\n",
+> +				     version, subversion, revision);
+> +
+> +	dev_info(dev, "SoC-e IP core version %02x.%02x.%04x detected\n",
+> +		 version, subversion, revision);
 
-> [ ... ]
->=20
-> > +static int tp_dp_update_pll_freq(struct tp_data *tp_data, const struct=
- tp_link *link,
-> > +				 enum tp_pll_id pll_id, u32 bit_rate, bool ssc)
-> >  {
-> > -	struct tp_refclk_driver *refclk =3D tp_refclk_driver_to_clk_data(hw);
-> > -
-> > -	tp_reg_field_write(&refclk->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_6], 0);
-> > -	tp_reg_field_write(&refclk->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_5], 1);
-> > -	tp_reg_field_write(&refclk->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_1], 0);
-> > +	const struct tp_link_cfg *link_cfg =3D tp_data->link_cfg;
-> > +	struct tp_pll_data *pll =3D &tp_data->plls[pll_id];
-> > +	u32 pll_freq_khz =3D 0;
-> > +	u16 val;
-> > =20
-> > -	return 0;
-> > -}
-> > +	if (link_cfg->pll_freq[pll_id] !=3D PLL_DP)
-> > +		return -EINVAL;
-> > =20
-> > -static void tp_refclk_driver_disable(struct clk_hw *hw)
-> > -{
-> > -	struct tp_refclk_driver *refclk =3D tp_refclk_driver_to_clk_data(hw);
-> > +	pll_freq_khz =3D tp_dp_pll_freq_from_bit_rate(bit_rate);
-> > +	if (pll_freq_khz =3D=3D 0)
-> > +		return -EINVAL;
-> > =20
-> > -	tp_reg_field_write(&refclk->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_1], 1);
-> > -}
-> > +	pll->freq_khz =3D pll_freq_khz;
-> > +	pll->ssc =3D ssc;
-> > +	pll->fractional_mode =3D tp_is_pll_fractional_mode_required(pll);
-> > =20
-> > -static int tp_refclk_driver_is_enabled(struct clk_hw *hw)
-> > -{
-> > -	struct tp_refclk_driver *refclk =3D tp_refclk_driver_to_clk_data(hw);
-> > -	u16 val;
-> > +	val =3D tp_dp_pll_clk_sel_from_bit_rate(bit_rate);
-> > +	tp_reg_write(&tp_data->reg_common_cdb, CMN_PDIAG_PLLx_CLK_SEL_Mx(pll_=
-id), val);
-> > =20
-> > -	val =3D tp_reg_field_read(&refclk->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_=
-1]);
-> > -	return !val;
-> > -}
-> > +	val =3D tp_dp_xcvr_diag_hsclk_div_from_bit_rate(bit_rate);
-> > +	tp_write_lanes_reg(tp_data->reg_tx_lane_cdb, link->mlane, link->max_l=
-anes,
-> > +			   XCVR_DIAG_HSCLK_DIV, val);
-> > =20
-> > -static u8 tp_refclk_driver_get_parent(struct clk_hw *hw)
-> > -{
-> > -	struct tp_refclk_driver *refclk =3D tp_refclk_driver_to_clk_data(hw);
-> > -	u16 val;
-> > +	tp_write_pll_lock_tmr(tp_data, pll_id);
-> > +	tp_write_pll_regs(tp_data, pll_id);
->=20
-> [Severity: High]
-> Can tp_dp_update_pll_freq() divide by zero when tp_data->already_configur=
-ed
-> was true at probe time?
->=20
-> When tp_data->already_configured is true, cdns_torrent_phy_probe() skips
-> both tp_ref_clks_init() and tp_configure_links() (and tp_resume_noirq()
-> also skips tp_configure_links() -> tp_init_plls_data() if nb_phy_on > 0 a=
-nd
-> the PHY remained configured), leaving tp_data->ref_clk_khz and
-> pll->ref_clk_khz at 0.  Calling phy_configure() with opts->dp.set_rate set
-> then reaches tp_dp_update_pll_freq(), where
-> tp_is_pll_fractional_mode_required() and tp_write_pll_regs() divide by
-> pll->ref_clk_khz.
+Please remove this noise.  Only log errors and warnings.
 
-This is indeed a bug. Previously the configuration was completely disabled.
-In the v3 the rate configuration will only be allowed if the reference clock
-was initialized.
-=20
-> [ ... ]
->=20
-> > +/* Configure link rate as required. */
-> > +static int tp_dp_set_rate(struct tp_data *tp_data, struct tp_link *lin=
-k,
-> > +			  const struct phy_configure_opts_dp *dp)
-> > +{
-> > +	int ret;
-> > =20
-> > -static const struct cdns_torrent_vals usb_sgmii_xcvr_diag_ln_vals =3D {
-> > -	.reg_pairs =3D usb_sgmii_xcvr_diag_ln_regs,
-> > -	.num_regs =3D ARRAY_SIZE(usb_sgmii_xcvr_diag_ln_regs),
-> > -};
-> > +	ret =3D tp_dptx_set_power_state(tp_data, link->mlane, link->max_lanes=
-, POWERSTATE_A3);
-> > +	if (ret)
-> > +		return ret;
->=20
-> [Severity: High]
-> Does tp_dptx_set_power_state() time out here when reconfiguring the link
-> rate while link->num_lanes < link->max_lanes?
->=20
-> When fewer than link->max_lanes lanes are active (for example 1 or 2 lanes
-> on a 4-lane DP link) and phy_configure() updates the link rate without
-> changing the lane count, the active lanes are in POWERSTATE_A0 while unus=
-ed
-> lanes are held in reset with PHY_PMA_XCVR_PLLCLK_EN cleared.  Passing
-> link->max_lanes to tp_dptx_set_power_state() causes (read_val & mask) to =
-be
-> non-zero, and readl_poll_timeout() then waits for the reset lanes to
-> acknowledge POWERSTATE_A3 in PHY_PMA_XCVR_POWER_STATE_ACK and fails with
-> -ETIMEDOUT.
->=20
-> In addition, tp_configure_links() programs per-lane CDB registers only up
-> to link->num_lanes instead of link->max_lanes, which leaves upper lanes
-> unconfigured after a suspend/resume cycle if the lane count is later
-> increased.
+> +
+> +	return 0;
+> +}
+> +
+> +static int swip_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct resource *res;
+> +	void __iomem *base;
+> +	int ret;
+> +
+> +	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+> +	if (!res || resource_size(res) < sizeof(u32))
+> +		return -EINVAL;
+> +	base = devm_ioremap(dev, res->start, sizeof(u32));
 
-This might be an issue. In v3 for the lanes in reset, do not try to go to
-POWERSTATE_A3 (ask 0), so it should fix the issue.
-=20
-> [ ... ]
->=20
-> > +static int tp_phy_on(struct phy *phy)
-> > +{
-> > +	struct tp_link *link =3D phy_get_drvdata(phy);
-> > +	struct tp_data *tp_data =3D dev_get_drvdata(phy->dev.parent);
-> > +	u16 val;
-> > +	int ret;
-> > =20
-> > -static const struct cdns_torrent_vals pcie_sgmii_xcvr_diag_ln_vals =3D=
- {
-> > -	.reg_pairs =3D pcie_sgmii_xcvr_diag_ln_regs,
-> > -	.num_regs =3D ARRAY_SIZE(pcie_sgmii_xcvr_diag_ln_regs),
-> > -};
-> > +	guard(mutex)(&tp_data->lock);
-> > =20
-> > -static const struct cdns_torrent_vals sgmii_pcie_xcvr_diag_ln_vals =3D=
- {
-> > -	.reg_pairs =3D sgmii_pcie_xcvr_diag_ln_regs,
-> > -	.num_regs =3D ARRAY_SIZE(sgmii_pcie_xcvr_diag_ln_regs),
-> > -};
-> > +	if (tp_data->already_configured) {
-> > +		/* Give 5ms to 10ms delay for the PIPE clock to be stable */
-> > +		usleep_range(5000, 10000);
-> > +		tp_data->nb_phy_on++;
-> > +		return 0;
-> > +	}
->=20
-> [ ... ]
->=20
-> > +static int tp_phy_off(struct phy *phy)
-> > +{
-> > +	struct tp_link *link =3D phy_get_drvdata(phy);
-> > +	struct tp_data *tp_data =3D dev_get_drvdata(phy->dev.parent);
-> > +	int ret;
-> > =20
-> > -static const struct cdns_torrent_vals qsgmii_100_no_ssc_cmn_vals =3D {
-> > -	.reg_pairs =3D qsgmii_100_no_ssc_cmn_regs,
-> > -	.num_regs =3D ARRAY_SIZE(qsgmii_100_no_ssc_cmn_regs),
-> > -};
-> > +	guard(mutex)(&tp_data->lock);
-> > =20
-> > -static const struct cdns_torrent_vals qsgmii_100_no_ssc_tx_ln_vals =3D=
- {
-> > -	.reg_pairs =3D qsgmii_100_no_ssc_tx_ln_regs,
-> > -	.num_regs =3D ARRAY_SIZE(qsgmii_100_no_ssc_tx_ln_regs),
-> > -};
-> > +	ret =3D tp_control_link_reset(link, true);
-> > +	if (ret)
-> > +		return ret;
-> > =20
-> > -static const struct cdns_torrent_vals ti_qsgmii_100_no_ssc_tx_ln_vals =
-=3D {
-> > -	.reg_pairs =3D ti_qsgmii_100_no_ssc_tx_ln_regs,
-> > -	.num_regs =3D ARRAY_SIZE(ti_qsgmii_100_no_ssc_tx_ln_regs),
-> > -};
-> > +	if (tp_data->nb_phy_on =3D=3D 1) {
-> > +		ret =3D reset_control_assert(tp_data->phy_rst);
-> > +		if (ret)
-> > +			return ret;
-> > +	}
-> > =20
-> > -static const struct cdns_torrent_vals qsgmii_100_no_ssc_rx_ln_vals =3D=
- {
-> > -	.reg_pairs =3D qsgmii_100_no_ssc_rx_ln_regs,
-> > -	.num_regs =3D ARRAY_SIZE(qsgmii_100_no_ssc_rx_ln_regs),
-> > -};
-> > +	tp_data->nb_phy_on--;
-> > +	return 0;
-> > +}
->=20
-> [Severity: High]
-> What happens if a pre-configured PHY (tp_data->already_configured =3D=3D =
-true)
-> is powered off and then powered back on?
->=20
-> tp_phy_off() asserts link->lnk_rst and tp_data->phy_rst without clearing
-> tp_data->already_configured, so a subsequent tp_phy_on() takes the early
-> already_configured return and leaves both resets asserted and the PHY
-> unconfigured.  In addition, when tp_data->already_configured is true at
-> probe time, tp_dp_find_used_lanes() dereferences tp_data->base while it is
-> still NULL and tp_dp_update_pll_freq() divides by zero because
-> ref_clk_khz is never initialized.
+This driver doesn't actually do anything.
 
-This might be an issue. In v3 if already_configured then the resets will be
-controlled normally from tp_phy_on().
+Have you investigated 'simple-mfd'?
 
-The NULL dereference is indeed a bug. To fix it tp_dp_reg_base_init() will
-be called earlier in the probe.
+Doesn't of_default_bus_match_table already do what you need?
 
-> [ ... ]
->=20
-> > +static int tp_ref_clk_init(const struct tp_data *tp_data, struct clk *=
-clk, const char *name,
-> > +			   u32 *p_ref_clk_khz)
-> > +{
-> > +	struct device *dev =3D tp_data->dev;
-> > +	u32 ref_clk_rate;
-> > +	int ret;
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_QSGMII, TYPE_SGMII, =
-NO_SSC), &qsgmii_100_no_ssc_rx_ln_vals},
-> > +	ret =3D clk_prepare_enable(clk);
-> > +	if (ret) {
-> > +		dev_err(dev, "Failed to prepare %s ref clock: %d\n", name, ret);
-> > +		return ret;
-> > +	}
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_QSGMII, TYPE_USB, NO=
-_SSC), &qsgmii_100_no_ssc_rx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_QSGMII, TYPE_USB, EX=
-TERNAL_SSC), &qsgmii_100_no_ssc_rx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_QSGMII, TYPE_USB, IN=
-TERNAL_SSC), &qsgmii_100_no_ssc_rx_ln_vals},
-> > +	ref_clk_rate =3D clk_get_rate(clk);
-> > +	if (!ref_clk_rate) {
-> > +		dev_err(dev, "Failed to get %s ref clock rate\n", name);
-> > +		ret =3D -EINVAL;
-> > +		goto disable_clk;
-> > +	}
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_NONE, NO_S=
-SC), &usb_100_no_ssc_rx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_NONE, EXTE=
-RNAL_SSC), &usb_100_no_ssc_rx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_NONE, INTE=
-RNAL_SSC), &usb_100_no_ssc_rx_ln_vals},
-> > +	for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
-> > +		if (!tp_is_ref_freq_supported(tp_data->links[i].type, ref_clk_rate))=
- {
-> > +			dev_err(dev, "Invalid ref clock rate: %u Hz\n", ref_clk_rate);
-> > +			ret =3D -EINVAL;
-> > +			goto disable_clk;
-> > +		}
-> > +	}
->=20
-> [Severity: Medium]
-> Does validating ref_clk_rate against all links in tp_data->links[] reject
-> valid dual-reference-clock configurations?
->=20
-> When both refclk (PLL0) and pll1_refclk (PLL1) are provided,
-> tp_ref_clks_init() calls tp_ref_clk_init() for each clock, and this loop
-> requires both frequencies to be supported by every link's standard.  A
-> setup such as SATA at 100 MHz on PLL0 with USXGMII at 156.25 MHz on PLL1
-> fails probe with -EINVAL because 156.25 MHz is not in SATA's supported
-> frequency list (freq_set4).
+Alternatively, since the DSA switch is the primary function of this IP
+block the switch node can simply be the top-level device and either call
+devm_of_platform_populate() itself, or have the MDIO and mux sub-blocks
+sit alongside it under a 'simple-mfd' parent.
 
-I largely agree with this remark, but this is the current behavior of the
-Cadence "Torrent Programmers Guide" spreadsheet. So for now, keep the same
-behavior as documented by Cadence, but that seems a bit strange.
+> +	if (!base)
+> +		return -ENOMEM;
+> +	ret = swip_check_version(dev, base);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return devm_of_platform_populate(dev);
+> +}
+> +
+> +static const struct of_device_id swip_of_match[] = {
+> +	{ .compatible = "soce,swip" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, swip_of_match);
+> +
+> +static struct platform_driver swip_driver = {
+> +	.probe = swip_probe,
+> +	.driver = {
+> +		.name = "soce-swip",
+> +		.of_match_table = swip_of_match,
+> +	},
+> +};
+> +module_platform_driver(swip_driver);
+> +
+> +MODULE_DESCRIPTION("SoC-e multifunction switch IP device driver");
+> +MODULE_LICENSE("GPL");
+> 
+> -- 
+> 2.39.5
+> 
 
-> [ ... ]
->=20
-> > +	switch (phy_type) {
-> > +	case PHY_TYPE_PCIE:
-> > +		std_type =3D STD_TYPE_PCIE;
-> > +		break;
-> > +	case PHY_TYPE_USB3:
-> > +		std_type =3D STD_TYPE_USB_TXRX;
-> > +		supported_flags =3D CDNS_TORRENT_MODE_USB_G1 | CDNS_TORRENT_MODE_USB=
-_IO_11V;
-> > +		break;
-> > +	case PHY_TYPE_DP:
-> > +		std_type =3D STD_TYPE_DP;
-> > +		break;
-> > +	case PHY_TYPE_XAUI:
-> > +		std_type =3D STD_TYPE_XAUI;
-> > +		supported_flags =3D CDNS_TORRENT_MODE_XAUI_LP;
-> > +		break;
-> > +	case PHY_TYPE_SGMII:
-> > +		std_type =3D STD_TYPE_SGMII;
-> > +		supported_flags =3D CDNS_TORRENT_MODE_2500_BASEX;
-> > +		break;
-> > +	case PHY_TYPE_QSGMII:
-> > +		std_type =3D STD_TYPE_SGMII;
-> > +		link_flags |=3D STD_FLAG_QSGMII;
-> > +		break;
-> > +	case PHY_TYPE_SATA:
-> > +		std_type =3D STD_TYPE_SATA;
-> > +		supported_flags =3D CDNS_TORRENT_MODE_SATA_LP;
-> > +		break;
-> > +	case PHY_TYPE_USXGMII:
-> > +		std_type =3D STD_TYPE_USXGMII;
-> > +		break;
-> > +	default:
-> > +		dev_err(dev, "Unsupported protocol: %u\n", phy_type);
-> > +		return -EINVAL;
-> > +	}
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_PCIE, NO_S=
-SC), &usb_100_no_ssc_tx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_PCIE, EXTE=
-RNAL_SSC), &usb_100_no_ssc_tx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_PCIE, INTE=
-RNAL_SSC), &usb_100_no_ssc_tx_ln_vals},
-> > +	if (link_flags & ~supported_flags) {
-> > +		dev_err(dev, "Unsupported modes 0x%X for this PHY type %u\n",
-> > +			link_flags, std_type);
-> > +		return -EINVAL;
-> > +	}
->=20
-> [Severity: High]
-> Does PHY_TYPE_QSGMII always fail this check with -EINVAL?
->=20
-> The PHY_TYPE_QSGMII case sets STD_FLAG_QSGMII in link_flags while leaving
-> supported_flags at 0, so (link_flags & ~supported_flags) is always
-> non-zero.
-
-This is indeed a bug introduced while refactoring and removing the QSGMII f=
-lag
-from dt-bindings. This will be fixed in v3.
-=20
-> [ ... ]
->=20
-> > +	link_cfg =3D tp_find_link_cfg_from_standards(std0, std1);
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_PCIE_ML, N=
-O_SSC), &usb_100_no_ssc_cmn_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_PCIE_ML, E=
-XTERNAL_SSC), &usb_100_no_ssc_cmn_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_PCIE_ML, I=
-NTERNAL_SSC), &usb_100_no_ssc_cmn_vals},
-> > +	/* Only swap the two standards if PLL1 has no dedicated reference clo=
-ck. If
-> > +	 * there are two DTS PHY nodes and the `pll1_refclk` reference clock =
-is
-> > +	 * specified, the user assumes the PLL1 reference clock will be used =
-for the
-> > +	 * second DTS PHY node. If the standards are swapped, this clock woul=
-d be used
-> > +	 * for the first DTS PHY node instead, which could be a problem, for =
-example
-> > +	 * with USXGMII, which prefers a 156.25 MHz reference clock.
-> > +	 */
-> > +	if (!link_cfg && !tp_data->clk1) {
-> > +		link_cfg =3D tp_find_link_cfg_from_standards(std1, std0);
-> > +		if (link_cfg) {
-> > +			/* Swap the 2 standards */
-> > +			swap(tp_data->standards[0], tp_data->standards[1]);
-> > +
-> > +			for (u8 i =3D 0; i < tp_data->nb_links; ++i)
-> > +				tp_data->links[i].std_idx ^=3D 1;
-> > +		}
-> > +	}
->=20
-> [Severity: Medium]
-> Does gating the (std1, std0) fallback lookup on !tp_data->clk1 break dual
-> reference clock setups where the first DT subnode uses the protocol routed
-> to PLL1?
->=20
-> tp_add_phy_from_of_subnode() populates standards[0] and standards[1] in DT
-> subnode order (typically ascending lane address, such as phy@0 then phy@2=
-),
-> whereas in tp_link_cfgs[] std0 is always clocked by PLL0 (refclk) and std1
-> by PLL1 (pll1_refclk), and most protocol pairs only exist in one PLL
-> assignment order (for example, PCIe must be std0 on PLL0).  If phy@0 is
-> USXGMII (clocked by pll1_refclk on PLL1) and phy@2 is PCIe (clocked by
-> refclk on PLL0), tp_find_link_cfg_from_standards(std0, std1) returns NULL
-> and !tp_data->clk1 prevents swapping them to match their required PLL0 and
-> PLL1 assignment, failing probe with -EINVAL.
-
-The analysis is correct: this is currently not supported. If a user really
-wants to do that, they have to declare the sub-nodes in the "right" order:
-PCIe first, then USXGMII, even if the USXGMII reg is 0 (the first lane is
-lane 0).
-To support this use case, the only solution would be to add a new DTS
-property to indicate which PLL to use.
-
-The "old" driver behavior is even more broken in this regard, so the new
-code should not introduce any issue.
-
-> [ ... ]
->=20
-> > +	tp_data->already_configured =3D tp_is_already_configured(tp_data);
-> > +	if (!tp_data->already_configured) {
-> > +		ret =3D tp_ref_clks_init(tp_data);
-> > +		if (ret)
-> > +			goto cleanup;
-> > +	} else {
-> > +		tp_init_already_configured_links_opts(tp_data);
-> > +	}
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_QSGMII, NO=
-_SSC), &usb_100_no_ssc_tx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_QSGMII, EX=
-TERNAL_SSC), &usb_100_no_ssc_tx_ln_vals},
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_QSGMII, IN=
-TERNAL_SSC), &usb_100_no_ssc_tx_ln_vals},
-> > +	ret =3D tp_read_techno_revision(tp_data);
-> > +	if (ret)
-> > +		goto cleanup;
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_USB, TYPE_DP, NO_SSC=
-), &usb_100_no_ssc_tx_ln_vals},
-> > +	tp_check_multiple_pcie_links(tp_data);
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_100_MHZ, CLK_100_MHZ, TYPE_XAUI, TYPE_PCIE, NO_=
-SSC), &ti_xaui_100_no_ssc_tx_ln_vals},
-> > +	ret =3D tp_find_link_cfg(tp_data);
-> > +	if (ret)
-> > +		goto cleanup;
-> > =20
-> > -	{CDNS_TORRENT_KEY(CLK_156_25_MHZ, CLK_156_25_MHZ, TYPE_USXGMII, TYPE_=
-NONE, NO_SSC), &usxgmii_156_25_no_ssc_tx_ln_vals},
-> > +	ret =3D tp_dp_reg_base_init(pdev, tp_data);
-> > +	if (ret)
-> > +		goto cleanup;
->=20
-> [Severity: High]
-> Does tp_init_already_configured_links_opts() dereference a NULL
-> tp_data->base when a DisplayPort link is present?
->=20
-> For DisplayPort links, tp_init_already_configured_links_opts() calls
-> tp_dp_find_used_lanes() -> tp_reg_dptx_read(tp_data, PHY_RESET), which
-> reads from tp_data->base before tp_dp_reg_base_init() maps the DPTX
-> registers.
-
-This is indeed a bug, which was already mentioned:
-
-> In addition, when tp_data->already_configured is true at
-> probe time, tp_dp_find_used_lanes() dereferences tp_data->base while it is
-> still NULL and tp_dp_update_pll_freq() divides by zero because
-> ref_clk_khz is never initialized.
-
-To fix it tp_dp_reg_base_init() will be called earlier in the probe.
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
-
+-- 
+Lee Jones
