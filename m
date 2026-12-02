@@ -1,55 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.130.44.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796191817;
-	b=5r5ijNdw8kxGPQ41nGWul5enUx0gKQujWtfDXA4294WCj3dtrxDwEXNDtdY3UzC4Iv54
-	 2mzQugOebcKdgg51SmQeHLVB8N/SklAfFj7piqQabxvlJF4E2fdegeCSpV+lCITdMP+NI
-	 8PaWxYcXdh31RjVabR+nhDbesNtkNnn22kf6FnECAsXdaKuUolkPctSr30zI1utycZnQe
-	 niBwy1Il5Yppr24WRSJGqENNNJ/H9Sxk64C4D9Lbj4fZqBc4CE0Fsaq+ntiJyIZ0al2cZ
-	 +YUkGYQkwyM2V6nxgGUNwLeburUlyfJ4izd9Vbk/kTiCBlxQtqbhENHsZeoequzB9Ww==
+	t=1796192017;
+	b=TDxCfByS5CHdhOIn6Crd3ANmdVPC/dD7RkXh7EKHo3Ue1qmtBf+5ZyvGDEEt2jhfjnwH
+	 habWmh0BjXlaB6AiB45A5hmaoSiNyT4tBarYTsFAALc7pAunRErTVv2ahxpAkaYL9Q/sd
+	 lG9PWUsyTsO3nXKeIhNzfb/1fPe9m2dSv2rzd8jemTUqLdHvwt+qrNgPLaUAHQ8b+Hjc5
+	 s5WCIV9dpVYBMQB2+eVaEXX18I83yFWM7joCvy5Z3xY/BHznc1aR4s5YkVW6Azdv+ALdu
+	 VqjJpXeYaCH+gFcPLqWTAHb5II8CJMgqIFh9eqiN8P6Hbs2d0xT9U9qgcb5zggOYynw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796191817;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:
-	 Content-Transfer-Encoding:In-Reply-To:References:X-QQ-SENDSIZE:
-	 Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=G8fu8mxhRvK5dqmavKkCQpJBIgIZ9LB0wIWu68vQo1o=;
-	b=zQUpGmx4ulGyCSkMI4/ZN21DBtbUud/+7+wkmi+AWq/2u772d7ibA+pXaEXQozVq5GY5
-	 b09UyTlexndjtlcHWR3RGmZsNGi8jVgDSwFIfCGJbJgchs4yj6RFbk9oBW42wFkoijmwf
-	 hZMgmL4FZuuPRtjlFQVaNgPs5aTuelvCwOCGT6MJyh4FlTPyJj8jSmgKbTT2CzPI87AVh
-	 gou3QGNLVk6YdHRbUbGuVn8uguezO72rBNJ8hNnRhcjAJQptZ1hwDMriXg4qtEihQXcx0
-	 h2y94MtHsWFcSVASyV09SF3ovciyAca5QUp58bzw6F98NK3x9f3t0G0t4ecrlBX7inQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796192017;
+	h=DMARC-Filter:X-MailGates:DKIM-Signature:Received:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=Mhxk440LT2PxxKHKOMN2SJoT8kzVWFtF0KbYaITtHPI=;
+	b=Ncf2XbtTIXtrQImICp1V11Z/Zkti8EYbyOEZbZ6GRWBWF6W/0mquVjyZjM6l6PNNVuPs
+	 nUHBMKgAnBdng1hcmYqlLUWsCeptEvESd/aOX74RAm8EbzzXmHn6MN/HIzQ6FhYf7tK4V
+	 0wH9nnx1K66XiY9IY5mL5LNv1uFcCC39NNnOuOsBIStW99U4EiJKS3Mt5YkHmURRtu6Di
+	 q3N4F9x22q6HeHGI4g5sZTLp24evj+nEd0JTn3Nt9cZ3k+CbPmtWMZp1bJlgSVeq8uIQj
+	 yEpVZ70Rug5ggyR4C0eIIb4+6cPQN6QDR8K9a/jXSGX30TuNd9DCEUDYL5DVllPmvnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=tkMbfz8B;
-	arc=none smtp.remote-ip=18.194.254.142
-Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=richtek.com;
+	spf=pass smtp.mailfrom=richtek.com;
+	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=tQ+mFw94;
+	arc=none smtp.remote-ip=220.130.44.152
+Received: from mg.richtek.com (mg.richtek.com [220.130.44.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CBEA606A31A;
-	Wed,  2 Dec 2026 06:10:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CBEA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A1E606A322;
+	Wed,  2 Dec 2026 06:13:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69A1E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=richtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=richtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=tkMbfz8B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796191763;
-	bh=G8fu8mxhRvK5dqmavKkCQpJBIgIZ9LB0wIWu68vQo1o=;
-	h=Mime-Version:Date:Message-Id:Subject:From:To;
-	b=tkMbfz8BMK1LQbs3BadscXwKYQv3qs00VAZJj2mfn/hxi+NmZK0jiygQqWL0t352Q
-	 pZwnPKG9PsW+Zbsj86x0JISuU1vLaq510Dw2yxSluvQBfAWiyuUpXpI2M/MzoWyUEm
-	 ISllpZ57GyJgm9xwkJaI+Nl8KlkOz5j/bQafsQqk=
-X-QQ-mid: esmtpsz19t1796191758t654d0b10
-X-QQ-Originating-IP: 0k92JWbGxnnYt8HbGsIfeMv16pS1FnPrAD/eKPZOKg4=
-Received: from = ( [183.48.246.22])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 02 Dec 2026 14:09:15 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 6977545265845611448
-EX-QQ-RecipientCnt: 19
+	dkim=pass (2048-bit key, unprotected) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=tQ+mFw94
+X-MailGates: (SIP:2,PASS,NONE)(compute_score:DELIVER,40,3)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=richtek.com;
+	s=richtek; t=1796192012;
+	bh=Mhxk440LT2PxxKHKOMN2SJoT8kzVWFtF0KbYaITtHPI=; l=2216;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=tQ+mFw94EyR1oIe53zKoE/4i2RZ8p2hCBqbMSVrSiIAg1X6Yve7+7Y+LMxBHoM8ar
+	 2jbCBaR29mj2KSNM8C9IzDsto5rf3PIZ19m/OlsPlhmFWohiFJeUjxj9Ik/RTvx+gt
+	 +bA4grum6b7pspKmQw+zKxPLKgM6lGwejIN2JT95Af0v/yOsQ3YkOVKaxO60G20S1T
+	 WqU4KwHl1p2Wn2jAIILoTehJVq4ESSEDAqISajGTp+gGidlDaXmjzWysJqAdCHkbjx
+	 9j3D/NBHVncFvVXqDvi0nnaE0p4I2WVOSdjwo9W/wmqeMBiuu8Yt1+svNiu6jijTaO
+	 IrQR395qST6Tw==
+Received: from 192.168.10.46
+	by mg.richtek.com with MailGates ESMTPS Server V6.0(2325277:1:AUTH_RELAY)
+	(envelope-from <cy_huang@richtek.com>)
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256); Wed, 02 Dec 2026 14:13:11 +0800 (CST)
+Received: from ex5.rt.l (192.168.10.46) by ex5.rt.l (192.168.10.46) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.53; Wed, 2 Dec
+ 2026 14:13:10 +0800
+Received: from git-send.richtek.com (192.168.10.154) by ex5.rt.l
+ (192.168.10.45) with Microsoft SMTP Server id 15.2.2562.53 via Frontend
+ Transport; Wed, 2 Dec 2026 14:13:10 +0800
+From: <cy_huang@richtek.com>
+To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>
+CC: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+	<rdunlap@infradead.org>, Alexis Czezar Torreno
+	<alexisczezar.torreno@analog.com>, Sanman Pradhan <psanman@juniper.net>,
+	Ashish Yadav <ashish.yadav@infineon.com>, Matti Vaittinen
+	<mazziesaccount@gmail.com>, Colin Huang <u8813345@gmail.com>, Vincent Jardin
+	<vjardin@free.fr>, =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Abdurrahman Hussain <abdurrahman@nexthop.ai>, Ziming Zhu
+	<ziming.zhu@silergycorp.com>, Carlos Jones Jr <carlosjr.jones@analog.com>,
+	Wensheng Wang <wenswang@yeah.net>, Charles Hsu <hsu.yungteng@gmail.com>,
+	Brian Chiang <chiang.brian@inventec.com>, ChiYuan Huang
+	<cy_huang@richtek.com>, <oliver_tai@richtek.com>, <lucas_tsai@richtek.com>,
+	<linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: [PATCH v3 1/2] dt-bindings: hwmon: pmbus/rtq2886b: Add Richtek RTQ2886B support
+Date: Wed, 2 Dec 2026 14:13:05 +0800
+Message-ID: <3232ef067b6d4dd6028fe47c1906031aa7e01dce.1796191596.git.cy_huang@richtek.com>
+X-Mailer: git-send-email 2.43.5
+In-Reply-To: <cover.1796191594.git.cy_huang@richtek.com>
+References: <cover.1796191594.git.cy_huang@richtek.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,78 +86,90 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=31b18ae6a04501e4db0df57873ed3e2cc21fbd0205a36a0a6408b977840c;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Wed, 02 Dec 2026 06:09:14 +0000
-Message-Id: <DNA0U4DLEMRX.26XHY3E3Z0Q3I@linux.spacemit.com>
-Cc: "Yixun Lan" <dlan@kernel.org>, "Benson Leung" <bleung@chromium.org>,
- "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Tzung-Bi Shih"
- <tzungbi@kernel.org>, "Guenter Roeck" <groeck@chromium.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Alexandre Ghiti" <alex@ghiti.fr>, "Sandie Cao"
- <sandie.cao@deepcomputing.io>, <devicetree@vger.kernel.org>,
- <chrome-platform@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 9/9] riscv: defconfig: Enable the FML13V05 EC keyboard
- modules
-From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
-To: "Wang Yang" <yang.wang@deepcomputing.io>
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261118085742.1817536-10-yang.wang@deepcomputing.io>
-References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>
-	<20261118085742.1817536-10-yang.wang@deepcomputing.io>
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: MShfLn39PbN28YYtqQKdnUCI4Xx19jxqdMfGwE7EjZyWrE4J/lNrZGU9
-	+/hqd9DYGNV05cgSDU2YhOTufbpcD/f1jzzu0TWaFuNzC36Hyt1WgjM+HIpRcBoVhJutc4a
-	RW64mpPNgp8xcvqFxdhHqdZQxT5u0w85yM4+nCTk1XEuUjhvYYZGqc1tGBJyLL+JtoWMPzl
-	H2LDAYXfSZgvfUCbyjNWdAhU95blL0swzky4/W0D9/T+XOyJsuGAxIlXoCXq1foATPN2GeJ
-	F6300w1CaoH/9ba+pCf2V6dd3Q5U435saKIGUeGlJB9P7VqrxPm7qsxpFFDZh/lW5mFjHBo
-	kMBWKfznA2zKiV79aGoRWbrvKDMWvUdPX1TUQC7+eO+jbxrFZ3FAEu3YRXnVc/mqBTMosMd
-	UroGLjv14ADiUq8uwsAA9a2bKvsUhMC9N8qQmQnkwzL+bxZUnATlvV8/R7uMLYQdUfs/0Fb
-	cIprqVx+WmM1twuVIA0y50ztZDfkX8uvANoSWDVsABttZfR+miZgPE52e/Va7C5GPp7X9tt
-	2XcSjdcv4zebvPS71wkysulcfYPAgbm3fAgocN7pU7OeBSiQcUSZ88HLM6rDK++MknBtO5R
-	wM/RYCYiHYGAdIOb8LB6nO18Ek7o1jGv0JHke2bN9jqlplwOSwU8pXGdAHh5WH1VTmoBC8b
-	knxgKfOvyP9+hjQ51rMsZNC8kDO7J9G0SARSzS3oQl/JvC5XLiMv8g0whfyOn4sFJee00lA
-	3oplSxuTuji6UlW3KqPr7X4uz2/rEtsxiPESSVfniQ8UjkHAT+BsRt41e4jztEQlNsGQ0Dh
-	BsOaISgb19541dn9jV8aY774TqkAfMAalaHWQPAqjwbPXnBgIhtdAc4rTycL9hEwJ/owUCi
-	uZCPshOjnIMUCQvriMWGIS1JBCQkYJjSzRz1uGp+xbZe6U/hyBkSe8YSasv0NPytZupUCMq
-	M3R76+ZthV8tOKFX2VUSUi0vaAt7BtOeD4OoSBlDh3yagidJyHizorOqldTJ2+1P4nViZGp
-	19dqXP36rw9sAmF2Y2ZTVYn/AYgrKMdET4aP8fsXAu8K5GXjrYIKIU7qEgsYA=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
---31b18ae6a04501e4db0df57873ed3e2cc21fbd0205a36a0a6408b977840c
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+From: ChiYuan Huang <cy_huang@richtek.com>
 
-On Wed, 18 Nov 2026 16:57:42 +0800, Wang Yang wrote:
-> @@ -145,7 +145,9 @@ CONFIG_MICREL_PHY=3Dy
->  CONFIG_MICROSEMI_PHY=3Dy
->  CONFIG_MOTORCOMM_PHY=3Dy
->  CONFIG_INPUT_MOUSEDEV=3Dy
-> +CONFIG_SPACEMIT_ESPI_BUS=3Dy
->  CONFIG_INPUT_EVDEV=3Dy
+Add a Devicetree binding schema for the Richtek RTQ2886B PMBus
+buck regulator.
 
-Did you use savedefconfig?
+The RTQ2880B and RTQ2882B are register-compatible derivatives of the
+RTQ2886B and use "richtek,rtq2886b" as a fallback compatible string.
 
---=20
-Troy Mitchell
+Signed-off-by: ChiYuan Huang <cy_huang@richtek.com>
+---
+ .../hwmon/pmbus/richtek,rtq2886b.yaml         | 60 +++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
 
---31b18ae6a04501e4db0df57873ed3e2cc21fbd0205a36a0a6408b977840c
-Content-Type: application/pgp-signature; name="signature.asc"
+diff --git a/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml b/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
+new file mode 100644
+index 000000000000..ff6638ebbdbc
+--- /dev/null
++++ b/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
+@@ -0,0 +1,60 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/hwmon/pmbus/richtek,rtq2886b.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Richtek RTQ2886B PMBus Buck Regulator
++
++maintainers:
++  - ChiYuan Huang <cy_huang@richtek.com>
++
++description: |
++  The RTQ2886B is a single-output synchronous buck regulator with a
++  PMBus interface.
++
++  The RTQ2880B and RTQ2882B are register-compatible derivatives of the
++  RTQ2886B and are supported through the same driver. The primary
++  difference among these devices is their maximum load current
++  capability and they shall use "richtek,rtq2886b" as a fallback
++  compatible string.
++
++allOf:
++  - $ref: /schemas/regulator/regulator.yaml#
++
++properties:
++  compatible:
++    oneOf:
++      - const: richtek,rtq2886b
++
++      - items:
++          - enum:
++              - richtek,rtq2880b
++              - richtek,rtq2882b
++          - const: richtek,rtq2886b
++
++  reg:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++        regulator@5e {
++            compatible = "richtek,rtq2882b", "richtek,rtq2886b";
++            reg = <0x5e>;
++            regulator-name = "vcore";
++            regulator-min-microvolt = <300000>;
++            regulator-max-microvolt = <5500000>;
++            regulator-boot-on;
++        };
++    };
++...
+-- 
+2.43.0
 
------BEGIN PGP SIGNATURE-----
-
-iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaw+2CiEcdHJveS5taXRj
-aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC+7zwD+L1usKt+P18wN
-WoDPlXJLDFbXpRnHQKWFao4gjV1AK0YBAJPwRBzx4J3ww0f/Vn3Y7Aul87SxoXjo
-sGBDbq1+JocF
-=yVtN
------END PGP SIGNATURE-----
-
---31b18ae6a04501e4db0df57873ed3e2cc21fbd0205a36a0a6408b977840c--
