@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213292;
-	b=EcxS0brvHEaiEDW9XlIEh/whbZnSKN0pIExB2i7F87s4Qm2FNidncqvTyOjEM1uudcLS
-	 trRcV+a/zzugBHykxAfBXRk47uDVqDoddB5JPA5RxdjyWFDTu896WGcxIxoufb0blh/25
-	 eG11HK+Z/NposfcP9A82pWdzoW5nOMOV+gvshwQyWJl5l5XX78MBXabf+wBaFU5U90RFf
-	 wR51HpS2tpvBQjSFbNkqvjpk8PQf++LqQP1TWyrJTG6POjS9my9fNQrhq2J0BRMWUxWhN
-	 UCTeoWU5LRkk3y4xX+m6zLkY3qXVt82mXPiuw2mZbDcqfhaIqhOCGYMJk4bssr4gLuA==
+	t=1796213354;
+	b=2hFWjKqWq1VDDuYUKtryolM+hl5m75kGLdLRitbDipparwbbiYUZattMF+UOoQZ4Bp40
+	 HfzWoxuNu/LWotopFfBd4GITeMmh485szVlTFtbwphFHNhP/7zi/entgsrV9hToCWPT3l
+	 pTgxeuRhy5Z/XPV7K5G5W41fTTwPtMIshLa2j+tojo3g+08ZRkDM2x52RvsHPl3FCrsih
+	 b4Ttw0ih0rqh2Gig7NXq9f75rURGET+GX0ZJGCxTzgXgu1TyUwwGNfiWtHNAhVGvKI0di
+	 iFD1D5ylhWhMq8ttLWAE6b5N/4XHHknjvt8xePPnL+TVp9Xn5lYo/Juq09O3qRxaQnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213292;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-AI-Review-Draft;
-	bh=SLhuPJHwfuSx/viTm+3V3T7m/N40Yn9bemNME0HK3qY=;
-	b=Y2WWWJrvj2PQ8XnmyWvPtb60OT6ScRaMjOryLTzJZViAT70qbnuxC11xtavSFnsorEan
-	 d0/G+xVn0DrNIadb+DvFMG+nEk2milYVCnAuAR0dma2mtgO9/iQo2y3LszbN/frB2+Pdf
-	 ngUrQUGoBY6CfYwTDVAl0dxQEt6+CHE6Bel0II4k8Rz3QbHeygqYnPRO/70NPYD5SCg83
-	 dVMkYyH+D6N2qcpN7l5m9Y1hCmy0jgo912kENcE61/oipOh6LToH8Y9wFtLaSjEhPRm2P
-	 /jYQrjJy9j8UjgUQzkwcMRLQj3S6tTy5O5KMd/VHE90sLEm3ahmKduLmLVXR19h0a3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213354;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=cmey/v9f87MlyCYszzshKkGR1apDg2INI2bVktJJuuc=;
+	b=oetxIo8CYIA++SrRNsbCIZN4MFO525GSpHycHgWzDj10QOVOX/odRWiIA37TPptEP3Pe
+	 bouPBToB9J1JJk98AgudGY9KsqtVECsZpWS6f2OJX+LT3a+uHx/r+62EPLoRntK9oINhf
+	 ZdM01zTbmXmfUVo0V4+hwQ12feQXGo48/9epKIubcors5B4INNv2zr57cXoUcJjghg6XO
+	 7lvzGk6p3vH8hpJ0UhR53ikeaIUzNR8uKPmH+mxybsBFWMHZRSYjb0cTLtzn70ZU+kUha
+	 s9/KtIXFzuN4dgEM6c+kI7Y2/cBc6y4clTyIjXO3L0uutpVC3lTYo2w55M4EBanB9+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5TSy6lR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F94WYKmK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B45606A336;
-	Wed,  2 Dec 2026 12:08:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FD4606A336;
+	Wed,  2 Dec 2026 12:09:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5TSy6lR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F8931F00893;
-	Wed,  2 Dec 2026 12:08:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F94WYKmK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 669BC1F0089F;
+	Wed,  2 Dec 2026 12:09:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796213291;
-	bh=SLhuPJHwfuSx/viTm+3V3T7m/N40Yn9bemNME0HK3qY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N5TSy6lRAVJNEU9M5mCjUS0I9PmrE5XapsLUWr7QNF7/mQS34toWZjIvINDOoffAC
-	 Ca3A6v3oPsBZpgRKuQwJgjF1mGaa5oLWaOf75v/LsU25LPEptfRjdQrggi0HEhzhcf
-	 d61cmytwYD71vHlxVyzcz8qSjwtvU1pHFHwSRMGFnKuuxgfxElO2lcoD9E8Y5qubxn
-	 3WOqo97ia/wk/6cgazsDY/CbxAi/sSB9eUOT4r/+AQCWGlT79z51hjfckxy/cadMnH
-	 RnfQZwSWyGV4G1Zrdr7XAv+oJNH4eWhzOjJ3DXBSUxmFLaRYmbZf6aGeLSlv/2bsfA
-	 3VcE5RcvBaDpQ==
-Date: Wed, 2 Dec 2026 12:08:04 +0000
-From: Lee Jones <lee@kernel.org>
-To: Chrispine Tinega <dev@chrispinetinega.com>
-Cc: lgirdwood@gmail.com, broonie@kernel.org, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, aaro.koskinen@iki.fi,
-	andreas@kemnade.info, khilman@baylibre.com, rogerq@kernel.org,
-	tony@atomide.com, jerome.neanne@baylibre.com,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-omap@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH v2 3/3] mfd: tps65219: Keep running past the warm
- threshold when asked
-Message-ID: <179510272267.63755.3004065732984227012@kernel.org>
-References: <20261116185811.1907811-1-dev@chrispinetinega.com>
- <20261116185811.1907811-4-dev@chrispinetinega.com>
+	s=k20260515; t=1796213353;
+	bh=cmey/v9f87MlyCYszzshKkGR1apDg2INI2bVktJJuuc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=F94WYKmKo/rLeFLjJw8RDSG6mRcKZB1UUN9JnfbnCN8jHsDqoZA0sRjk/5IVYySqY
+	 Pk+II3UzlJsSA7yxxXZqPdqYgBfCxb8DZDg63oZBsn3covzp0dLEGK9ZuzcI0WX3cE
+	 t1qGeVB54Numn1kpuwrSe5K2sdX0GjfS4xB/ShNDk9yskCIn+wU5gE0F3+vH2Agf8S
+	 Vu2Q2sKaSSPx/F4OSleNf6LCrNABxFkF/4y6Kw6d0TL/CWHIAgyWg/95hC40AiOlGR
+	 2Ce89BeRnu7iLDSOsLIK3XY8EHbK16QsOnHcpL0QUIcTLFdyPSvm7dCZMlmceL6Air
+	 xQZRaFCrfTqrA==
+From: Mattijs Korpershoek <mkorpershoek@kernel.org>
+To: Xu Yang <xu.yang_2@nxp.com>, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, Frank.Li@nxp.com, s.hauer@pengutronix.de,
+ kernel@pengutronix.de, festevam@gmail.com
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ jun.li@nxp.com
+Subject: Re: [PATCH v2 2/6] arm64: dts: imx8mp: switch usb controller to
+ flattened model
+In-Reply-To: <20260427082728.3641872-2-xu.yang_2@nxp.com>
+References: <20260427082728.3641872-1-xu.yang_2@nxp.com>
+ <20260427082728.3641872-2-xu.yang_2@nxp.com>
+Date: Wed, 02 Dec 2026 13:09:11 +0100
+Message-ID: <xhkdbcxrj51g8.fsf@mkorpers-koolstof.csb>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,79 +62,105 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261116185811.1907811-4-dev@chrispinetinega.com>
-X-AI-Review-Draft: <20261116185811.1907811-4-dev@chrispinetinega.com>
+Content-Type: text/plain
 
-On Mon, 16 Nov 2026, Chrispine Tinega wrote:
+Hi Xu,
 
-> When the devicetree sets ti,no-warm-shutdown on a TPS65219, set the
-> four SENSOR_x_WARM_MASK bits in MASK_CONFIG at probe. The PMIC then
-> reports a warm die instead of powering the board down, and powers off
-> only at its hot threshold.
+Thank you for the patch.
+
+On Mon, Apr 27, 2026 at 16:27, Xu Yang <xu.yang_2@nxp.com> wrote:
+
+> Switch to use flattened model for all USB controllers. To enable USB
+> controllers with restricted DMA access range to work correctly, add a
+> simple-bus to constrain the DMA address.
 >
-> The masks are loaded from the PMIC's NVM at every power-up, so they are
-> set on every probe.
+> Note:
+>   This changes the USB controller compatible string from "fsl,imx8mp-dwc3"
+>   to "nxp,imx8mp-dwc3". This requires a kernel with CONFIG_USB_DWC3_IMX
+>   enabled; otherwise, the new DTB will not be compatible with older one.
+>   See commit 76fc9452a6bf ("usb: dwc3: introduce flatten model driver of
+>   i.MX Soc")
 >
-> Signed-off-by: Chrispine Tinega <dev@chrispinetinega.com>
+> Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
+
+I've tested this on linux-next (next-20261130).
+I've applied patch 1/6 and 2/6.
+
+On my toradex Verdin iMX8M Plus
+(freescale/imx8mp-verdin-nonwifi-ivy.dtb), I can list usb devices:
+
+[root@localhost ~]# uname -a
+Linux localhost 7.4.0-rc5-next-20261130+ #1 SMP PREEMPT_RT Wed Dec  2 10:42:27 CET 2026 aarch64 GNU/Linux
+
+[root@localhost ~]# lsusb
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 04b4:6502 Cypress Semiconductor Corp. CY4609
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 002 Device 002: ID 04b4:6500 Cypress Semiconductor Corp.
+
+We can see that the new flatten driver is used:
+[root@localhost ~]# lsmod   | grep dwc3
+dwc3_imx               20480  1
+dwc3                  221184  1 dwc3_imx
+udc_core               90112  1 dwc3
+
+So:
+Tested-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
+
+Some review questions below:
+
+>
 > ---
 > Changes in v2:
-> - None.
+>  - add note in the commit message
+> ---
+>  arch/arm64/boot/dts/freescale/imx8mp.dtsi | 113 ++++++++++------------
+>  1 file changed, 52 insertions(+), 61 deletions(-)
 >
->  drivers/mfd/tps65219.c       | 15 +++++++++++++++
->  include/linux/mfd/tps65219.h |  6 +++++-
->  2 files changed, 20 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/mfd/tps65219.c b/drivers/mfd/tps65219.c
-> index e52fbf148..d8e352f35 100644
-> --- a/drivers/mfd/tps65219.c
-> +++ b/drivers/mfd/tps65219.c
-> @@ -507,6 +507,21 @@ static int tps65219_probe(struct i2c_client *client)
->  		}
->  	}
->
-> +	/*
-> +	 * The warm masks are loaded from NVM at every power-up, so they are set
-> +	 * again on every probe. With a sensor unmasked, the PMIC powers down at
-> +	 * the warm threshold; with all masked, only at the hot threshold.
-> +	 */
-> +	if (chip_id == TPS65219 &&
-> +	    of_property_read_bool(tps->dev->of_node, "ti,no-warm-shutdown")) {
-> +		ret = regmap_set_bits(tps->regmap, TPS65219_REG_MASK_CONFIG,
-> +				      TPS65219_REG_MASK_SENSOR_WARM_MASK);
-> +		if (ret) {
-> +			dev_err(tps->dev, "Failed to mask warm shutdown: %d\n", ret);
-> +			return ret;
-> +		}
+> diff --git a/arch/arm64/boot/dts/freescale/imx8mp.dtsi b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+> index cc0246a9c003..8b3aab14ccf1 100644
+> --- a/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+> +++ b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+> @@ -2229,67 +2229,6 @@ hdmi_tx_phy: phy@32fdff00 {
+>  			};
+>  		};
+>  
 
-This should be dev_err_probe(), right?
+[...]
 
-> +	}
+> -				phy-names = "usb2-phy", "usb3-phy";
+> -				snps,gfladj-refclk-lpm-sel-quirk;
+> -				snps,parkmode-disable-ss-quirk;
+> -			};
+> -		};
+> -
+>  		pcie0: pcie: pcie@33800000 {
+>  			compatible = "fsl,imx8mp-pcie";
+>  			reg = <0x33800000 0x400000>, <0x1ff00000 0x80000>;
+> @@ -2390,6 +2329,58 @@ gpu2d: gpu@38008000 {
+>  			power-domains = <&pgc_gpu2d>;
+>  		};
+>  
+> +		bus@38100000 {
+
+Why do we need an unit address here (the @38100000 part)?
+For the imx95 equivalent, we don't have this (it's hsio-bus instead)
+
+Looking at the commit history, adding the unit seems to add a warning
+and it was explicitely fixed by Frank via
+commit f49ad4b40070 ("arm64: dts: imx95: rename bus@4c100000 to hsio-bus")
+
+Can we do the same here?
+
+With that fixed:
+
+Reviewed-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
+
+> +			compatible = "simple-bus";
+> +			#address-cells = <1>;
+> +			#size-cells = <1>;
+> +			dma-ranges = <0x40000000 0x40000000 0xc0000000>;
+> +			ranges;
 > +
->  	ret = devm_regmap_add_irq_chip(tps->dev, tps->regmap, client->irq,
->  				       IRQF_ONESHOT, 0, pmic->irq_chip,
->  				       &tps->irq_data);
-> diff --git a/include/linux/mfd/tps65219.h b/include/linux/mfd/tps65219.h
-> index 5a6be84e2..688173044 100644
-> --- a/include/linux/mfd/tps65219.h
-> +++ b/include/linux/mfd/tps65219.h
-> @@ -196,7 +196,11 @@ enum pmic_id {
->  #define TPS65219_REG_MASK_UV_BUCK3_UV_MASK		BIT(6)
->  #define TPS65219_REG_MASK_UV_RETRY_MASK			BIT(7)
->  /* MASK Config */
-> -// SENSOR_N_WARM_MASK already defined in Thermal
-> +#define TPS65219_REG_MASK_SENSOR_3_WARM_MASK		BIT(0)
-> +#define TPS65219_REG_MASK_SENSOR_2_WARM_MASK		BIT(1)
-> +#define TPS65219_REG_MASK_SENSOR_1_WARM_MASK		BIT(2)
-> +#define TPS65219_REG_MASK_SENSOR_0_WARM_MASK		BIT(3)
-> +#define TPS65219_REG_MASK_SENSOR_WARM_MASK		GENMASK(3, 0)
->  #define TPS65219_REG_MASK_INT_FOR_RV_MASK		BIT(4)
->  #define TPS65219_REG_MASK_EFFECT_MASK			GENMASK(6, 5)
->  #define TPS65219_REG_MASK_INT_FOR_PB_MASK		BIT(7)
-> -- 
-> 2.53.0
->
 
--- 
-Lee Jones
+[...]
