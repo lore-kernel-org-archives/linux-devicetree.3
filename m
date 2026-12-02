@@ -1,111 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204077;
-	b=kZYNsVe+paa2CLXBBEuCCnRppENXJ3oHxKOXVODkjqthLGz7kOfT2xKz9PC393sPi2qL
-	 Ot47uWFgTwo9FuQx2VbX7mBrk7IueZy14zZ8/U+ryXUwA+U3Ba5+lF81G/htUFvPL+ZWX
-	 nYIORUcCeRqXNJLTnQYj/QmRBjQ5u6T/M1lweEhgHeV887MVzL5OCE9Z2wq8slf2VVYqQ
-	 SypM3hw8omQakrgxUsPHZIcNW+HMUH2/lA/Fp7K3dwIF0RqPiNR6czNz2rpvpsHHy37bQ
-	 uuFmYJIkB5Gq1T3AgwSTiV5OpvlJTbl885SwnswG8LMQhw8W6WPlhyuPHTRPAy+Z83Q==
+	t=1796204080;
+	b=lkw4vO/+jH/EDMQhCt5CYnZA7kAo59QAf1w8WN8FY5u3eAN+A+VrQIru9rHqIXnwQiLI
+	 0bcYs5ahLLfgL0FxA9YhXl6KlRJrGsDhVfDN1XEY+h40fAEqkxlmD6/LyFXj+8f3ozSTf
+	 a6RXf33dLQaQYM/k6GewpA1PxWHJk0Ec2lFdW5nOwIhsTDVTbFhORWUj+R40O5GC3ug/z
+	 sVmOh7J7jHj9sHLEbgMn1FIm13rnZPYGiDot8crlBC4QOOD+85p3NSvYybm+NyKZfyVW3
+	 USEjERDYcHb+ve8q+Ay43XXke4cnV8ixB/+rjgZ+nKJP4qrNSKhGNdMs0bCKU8qb8nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204080;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=qr+X/52t1WM+yE5bd05gdYpfUXwe5qkk5QA+G8BFnaE=;
-	b=be7gwLqTlvG3tKpXdKMGy5tDeWZT6jSS/J7lGij/Sr3iw4lvC43dxVbfycRYm5ycaKRK
-	 YBKUeC1evep1IgirR2ff3wWW1u2KaB8FCer0RH9+rQUEJ/JI//P8c0yvQ6OwkBWUVg1Oe
-	 d741CmGAbZFsdYV2HmUN0OkLVYMONEyf+g+Bk2QFdeiXjZfukhJWLTT2PVmaOUpDInkno
-	 AGxpnPAKbJJ0w1l7HeoKOXzstFYZCnZASQepKJn/oTDX+QMBoRqUnf5G4yalQqZaVY/y5
-	 av9g5p9o2iqGahFH/y7vZyf8T/Y18hMKKgcdmPn+LEYr0MXEQAOZRM08bpzvxg/1ufA==
+	bh=KEsL9Le3A+qQU3h96df0lfgiRmAP8H/Qncw3pqVFsIg=;
+	b=4qfE+T68FX8PYSNSEURD2l7OJ7/hISjTPNKSSs+CbgpewIdKcKmo/skyrNv/EOw+Pelg
+	 pZw+PDXt1PaYk9D/7dihmY18XzkA9Eq3QfUAsKAcnp6zlfvBK59vHd9Wu90hFTOUGslLz
+	 7qo8QMm8gWbbZuJVPG6V2JeS52hNmEON6RWlfsTY7RHhnqOsLe8CFx65D691ORtPLIhOI
+	 eOXtAxnUG7Y0942UKWlzzjQNyGIU6s4eHqnfCWzsFtNSi9P255u3CjJIEyvMn2QDBZRZI
+	 96TRXrwRZcxiBg5N02RyGjugI90M+xvvpLUAoBvz1MCLpnYh6Iebm0hno0MBOdWL1RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q5nP60we;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fiZWDHdj;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EsxHg5i1;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Sz4KziY4;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18085606A322
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:34:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18085606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1246606A32A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:34:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1246606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q5nP60we;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fiZWDHdj
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p81Q3684734
-	for <devicetree@vger.kernel.org>; Wed, 2 Dec 2026 09:34:36 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EsxHg5i1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Sz4KziY4
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26osuQ267542
+	for <devicetree@vger.kernel.org>; Wed, 2 Dec 2026 09:34:39 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	qr+X/52t1WM+yE5bd05gdYpfUXwe5qkk5QA+G8BFnaE=; b=Q5nP60werEkvwwEA
-	XsSSeCLW5YfxImAsiEnTkrgXKuNhsvC46HcibSeC/7o6lJ2uwAwX/LgPggG5sjlE
-	vhOghI+TTNfQBKV8ndckdlEflhmhWEonpbIYXdYEy6U8GDj4/roJWF6xvngmRvjL
-	cwVw2p7QM2W3fkLBk6ZuQ90LnTcpEbqWFk8f+Bg3GaH6rzO7k2W06yWfQszDu+Zk
-	cXp343+ICNT+AxlLmjFwrunsp5YnFDvYP1ZkJ5ipX+ECiueS5mKAWrFzI1SABnLg
-	ATkJm5Osx9oDJGqTO7dSjet05PTqm9qG+i2IzoYbjy26y3xUSZxHot9vduu4c9EL
-	0msutg==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k1av5h-1
+	KEsL9Le3A+qQU3h96df0lfgiRmAP8H/Qncw3pqVFsIg=; b=EsxHg5i1I+0g+sGK
+	zw2pybHlVTBdNKJRySIN0tTaa/b8JcGnP/ZsQU6/ZtQpcMq0VJ1EnJrK5CrTp2aV
+	x5915GAdJQfG+/sS3tqpD6UWcLfl53ShBZCNUGiJKD4Vyu263U1eghLG2rTcvb1q
+	DeadOUzOv2ECqlGKEyRYGzsK6oeA3eaHJ4nrY02oSy11t/Kejok28sIZawQq0fJX
+	MHCdedWbI6z998bP2imPW9eUNntMe46VtwmYDRKo57wLq7Eyv55fiw+lImOCUrUC
+	scczvt/64Y12jzP9gGe/N8v5j/JL0md/BlDT/AQMhtb9pmU19CcOGNDB8/zC2T4W
+	vcTJsw==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja3ax38rm-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 09:34:35 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-54e4ecd1b4cso27802111cf.0
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 01:34:35 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 09:34:39 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b58410c467so3585089a91.1
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 01:34:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796204075; x=1796808875; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qr+X/52t1WM+yE5bd05gdYpfUXwe5qkk5QA+G8BFnaE=;
-        b=fiZWDHdjn/wOR0UbyoXKR3TTRxlJ0EeJ8C+RhCKc0SbMKkmVl/RUkBKfOwuJ8ar5yA
-         3cTd0euKynIwLidxA2tfViUMogucM0GUZhrEbBMTTNvV7uQWixVlOplq9LoxeE0BqnL4
-         VIZYJYQzDXvo59PXFE3YDVTo1n0ot+Qhbdcu0/mExOlvgHaF9v0wiy3YDbXuqinF27zg
-         RjNlTB801tWJmaFhf2j50hYtRsf7Ogwx6lIlMayGLOMyf/tMe18vBagvahJupoLovY6+
-         OkEAFQsAji23FK+p8Czee2Vgqb6K+AYqf433vKKs4x9nCMExpIhzjphJ6y1KDwsc20F1
-         PYoA==
+        d=oss.qualcomm.com; s=google; t=1796204077; x=1796808877; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KEsL9Le3A+qQU3h96df0lfgiRmAP8H/Qncw3pqVFsIg=;
+        b=Sz4KziY4YIq9FxDN/p4p+ITMSiNlDJdQ9oJbcRw7FX8DgEP6TvARWp/RA+QDjR89ew
+         Z3ysgqHgx2Pi5F7tkumhy7XGNpBgBhc5nPSEk1rTXkxqGovLIumpu06MdvyP/KlhDKUA
+         2Wo8kcKnH6WFOQbMkLOf1QLsHGWANhD8E4Nsfb0/wNXOGijFcdgFLJmrrhH4n4VoRpnz
+         90iicnJJllAfj5P9VC2onOEIjqi9uJ4uyJU/NzaZxNXEvQco6mI4vUDWzZM+nKa7it6V
+         o3nN9DGNCadaG0ToiVnH2FrsrqKPDj43r6MZ/I1bnkT8mHTBS1aAVbrmi0MA9Ad2yFp4
+         SXZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796204075; x=1796808875;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qr+X/52t1WM+yE5bd05gdYpfUXwe5qkk5QA+G8BFnaE=;
-        b=fIyksW0NgCr6NK6a0WBXJ6zGalpGBqve3yPDS6Jasn2aw4VWMZw7suUwkRF50rX8YQ
-         u5j13f0CTS6B1fMiOKlHbEymy3LpSmhTxSDfiXodHx3H0jpjYMdhVikcX5g4e/6S00Hu
-         8oNCQfEl9mi/BHkgzsSXSjyMuJWs0l0BAtkalxptlzyXY02SeMYVK5h1s4PZuUGjlLh0
-         RWhnGH7PDkEgaYm8Ko/Eu067RVcohzfaYwLXmUBU8f/b/skhzTrZmoo+ft/SBjWDEV66
-         j0MJqbt/3FpLeGPbb5/i2uF2nTRF7MbXsTsXgUxFl+0c3Mjpj5y6FhF30TQVmdDU7tgc
-         52sQ==
-X-Forwarded-Encrypted: i=1; AL+hErEbQRdAvLDVPVmiOJGAAnUJyT+/ZzARYi1fxbb2uKBzw3hvGpjdy0HI7xJ8/9C98zjYYFUW3KEYTTnq@vger.kernel.org
-X-Gm-Message-State: APuU4Z+GpQ4TTg1H8adjjTNX0PpMEVpEWrrgKp8dHAHgZ6Z42D/svl//
-	ALvrqgcAUPABTpCi1WTP3gi2aHeBW+SX6ZOydAnFagOWfvuoKSSDL+/TxDU/kILUFqHnhB6xCfa
-	rR+3q8THFdDCqOvHvMATt+tYnCY7UZBry66mhZYbixvbRmXMLVrGOGqz33LeYjEh8
-X-Gm-Gg: AZFdTZdUU+E1GqZaYRXAnUalP1cjKRzupfFqsrBJPA7zcFSJKixGnttYpJ4tRj0ijmP
-	yeeembH5q+9Eh3+NS9nO1fq4yMBti4GtHTWNBXrL9Wu+ktz34vzKxH2QXwPPgzEZCpvpWZQWEOL
-	tu6+10CLxkxJzjAgU0rd0NBaq9RExfjG1ozAzH2CEckzOYHJTxtHFd1oN//B4RaWgMbYRYy1BiA
-	7FaEVdtw5Uks012DpBVRQYT3boDliEf9TzjRNbK3CnW2ORS6wN3rKOFFbKfX1O+aiMK1qrvCpKp
-	O92Yi5aWjATAFd5DT/dm9pb7M+Is5XE3cp3wvsDImnbOIl7UVNkBMH805UZsbQFnMgpo81H30RG
-	hAJhGltfCQ5GaoIMdyYnEIUM5xO5UezOnYODIZ1LZhp/cXu/fB9fSmk8eq846Hjbo0e6mSw==
-X-Received: by 2002:a05:6214:246e:b0:921:7c5a:5791 with SMTP id 6a1803df08f44-9217c5a5808mr588531406d6.1.1796204075253;
-        Wed, 02 Dec 2026 01:34:35 -0800 (PST)
-X-Received: by 2002:a05:6214:246e:b0:921:7c5a:5791 with SMTP id 6a1803df08f44-9217c5a5808mr588531016d6.1.1796204074849;
-        Wed, 02 Dec 2026 01:34:34 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b03723bsm1310453766b.87.2026.12.02.01.34.32
+        d=1e100.net; s=20260707; t=1796204077; x=1796808877;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=KEsL9Le3A+qQU3h96df0lfgiRmAP8H/Qncw3pqVFsIg=;
+        b=OxDZQVpivVm7Q+REG8o9UPiWPXHI56yEgHA0GaHHuLLGTtf3ipqivh6cAjH9+pZIJQ
+         QMLEyoIEiB5PD4FOUj/LGBQX1qQ8cieyLvc7HVWtgYE2IyLnwNFDKDyn9cXnsPnB6WYU
+         CIFOqkTcqghmz48445dYmt152t44ma+HJgfzTb8EzFjMcXRqWA99kr1UO096KRD2Nceh
+         SzQ/JPYfwMj7ALRV2jEjuQPC3TJm1IePGf1IQqz53skVB0gjHY1Hs6x6r9wIBwnlAySN
+         kf452RvhQ7toXNdDvQGN/qD3oO4yPH4VhAvlMCG7jIpiTziHsmjdB6YingcBup1tOdBW
+         p3ag==
+X-Forwarded-Encrypted: i=1; AL+hErHcJc+HpO4zNUmq8cS1+471ZHwTk5ci/6tb3MOEfRr/rfyUy7zUMj2uR3YD2EOlVarKv9QfSYRF3ilz@vger.kernel.org
+X-Gm-Message-State: APuU4Z/zg7E81IfIlZWC2L+uRFN8RdoAbe8CMv/XqIXAUYMInYaM2gt0
+	wr2/5oAYUI0W8SNqDIiaGhZr8FpzzV6EyQAM+YIgwG+4VwvkPZvDrj31YTub9NhT5Hj+CQSjriS
+	/4+bvObcsiXBJJcq/APCdrvJP7UtB+e7IGi5SUgHvKA2MjN2PLPTMCZnEMJjpXE83
+X-Gm-Gg: AZFdTZeQPcAOG3dI5wJei20bu0aXw5TsaEprqjsfmATwla5W/xqO86SnnTwEiaVs4cW
+	H7E9UcdVWbqyqRKDPC0CYaflnK7VXS5JzGlr1lYZxPIL2yUdjNhWBfKApvNDhQoRalH8Qdg1MdT
+	f9UqeLgDcTgULms1gXJi73aTIjvDx8E1HF8Tz+MKI7mJtd5K5f9dnhiu2+3/YSkBwi5LYQouts4
+	YUolOxQfS2bOqTBTawCZA1oEQuB81HTNWHhP82JkDO/S8a4VmQn2paZVeUN6xac7sZomo8x7oNx
+	aiA1PMJ22fJRgALlFDse0xX1wiQvb4izmw1hDTJ0ufWF0s8ZRvGavQRBEXUATQaQAwA/O+ryE3u
+	ItUe+AdL1ag5N4xxvSTfLNg+7PmcVVc4V0hKahq0SD1o5H/wGneyRkeZRLAK2PE5q8PjA96F58H
+	+y4Bq7wg==
+X-Received: by 2002:a17:90b:224e:b0:3b4:a63:d57a with SMTP id 98e67ed59e1d1-3b41c85306cmr41925564a91.1.1796204077220;
+        Wed, 02 Dec 2026 01:34:37 -0800 (PST)
+X-Received: by 2002:a17:90b:224e:b0:3b4:a63:d57a with SMTP id 98e67ed59e1d1-3b41c85306cmr41925527a91.1.1796204076615;
+        Wed, 02 Dec 2026 01:34:36 -0800 (PST)
+Received: from [10.204.79.28] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b703530sm27926396a91.1.2026.12.02.01.34.27
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 01:34:34 -0800 (PST)
-Message-ID: <e0269bab-47bb-4342-90b5-27c19e28eef7@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 10:34:31 +0100
+        Wed, 02 Dec 2026 01:34:36 -0800 (PST)
+From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+X-Google-Original-From: Jayant Shekhar <jshekhar.shekhar@oss.qualcomm.com>
+Message-ID: <7bda5e3c-84eb-422f-b53b-9438fabe559d@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 15:04:25 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,77 +118,462 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: monaco-arduino-monza: Disable ASPM L0s
- for switch DSP link
-To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+Subject: Re: [PATCH 01/13] dt-bindings: display: msm: Add Qualcomm DCP
+ bindings
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar
+ <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Sumit Semwal <sumit.semwal@linaro.org>,
+        =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+        Philipp Stanner <phasta@kernel.org>,
         Bjorn Andersson <andersson@kernel.org>,
         Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261202-monza_aer_fix-v1-1-2d919e277a31@oss.qualcomm.com>
+        Abel Vesa <abelvesa@kernel.org>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>, linux-arm-msm@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+        iommu@lists.linux.dev
+References: <20261015-jshekhar-drm-msm-dcp-v1-v1-0-48aad0fe4f72@oss.qualcomm.com>
+ <20261015-jshekhar-drm-msm-dcp-v1-v1-1-48aad0fe4f72@oss.qualcomm.com>
+ <hprf3vrsveovq3hwcgjrfj6uhmlxlq5u5bx4lkbswgxe476qwz@pacalsdgrjx7>
+ <ea81fcc1-c7e4-4b80-b65e-f483487bd1a1@oss.qualcomm.com>
+ <f7926ef7-1edf-4d74-9758-2ee0c8a795bc@oss.qualcomm.com>
+ <jv334lyhqugggwmagmcsygmymzpb4aa5lncmwl2aosvpe54yr3@do4dp4dztogt>
 Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261202-monza_aer_fix-v1-1-2d919e277a31@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: 4bBaq4uNQ7fRcVc8m6impwuZ9atz9Zkj
-X-Proofpoint-ORIG-GUID: 4bBaq4uNQ7fRcVc8m6impwuZ9atz9Zkj
-X-Authority-Analysis: v=2.4 cv=F5DC5ahN c=1 sm=1 tr=0 ts=6b0fe62b cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+In-Reply-To: <jv334lyhqugggwmagmcsygmymzpb4aa5lncmwl2aosvpe54yr3@do4dp4dztogt>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzNyBTYWx0ZWRfX5Wl79AkWze4r
+ 1RpOIirzS/w2hNE1gVbCl1tUJ/3ZPoUD8t5hIH60DBwkgK7e0HD4c6xKehXkKDbfA+5vSdKkUnh
+ IjBKYGEpSJk+7gtc4lhoWJCjKdjpHfg=
+X-Authority-Analysis: v=2.4 cv=J5s/fwnS c=1 sm=1 tr=0 ts=6b0fe62f cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=fmVD6mvdgdatrdQPAe4A:9 a=QEXdDO2ut3YA:10
- a=kacYvNCVWA4VmyqE58fU:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzNyBTYWx0ZWRfX8ECSZFteFPg9
- vjZREiXCBoiQAmAVaAdilOqy5vJQNy60U9vwRcc65FdAitOZsKenGRruiGhXtugjUColNX+WJ5R
- +d8xSwdDijECYkPnvhwPhm1rRdQMgMDeB9AEzTe8++8MxFlPh/8TxqApgqXiXw1dvC39MLD3m7o
- pa/FkzzWsxaO4S4Qtth3eR9bKDddQ1ts5z6loUdjtL5Lgz6LuolJ7Sy3BB7vtcuaCfph7yqElYq
- 4fTSQcxz58vKJ99IygmQJr5q7WDohkDllS/r2pHImwEo3T7JxEMmH6EDIBv7WQMS4fetWrodNO/
- wPX6fPIjsVDCfs5hhfZzldU5abF+3RlM9BSP8kI5gY+TqT5xQTgLsJWqFVz3h8HWHcW6hi33Tby
- fOk4sqazZ5B5eZ3VNVoveUMWU2Kd6g392E+VvPcFi+2bH5kfLzjVZV9gXrO5a3PqGpeclyZr3JS
- sKkO116xaIucsupyYfw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzNyBTYWx0ZWRfX4tj3rHNV+woX
- kxU6D+vLyppos/AuMPMkmmxo73WdwZt6wqFqAHG3YWQSC6UdP64CGMFg8wONklN2lSMSEavXebx
- QEFKUFiUsTr1Tl+c89YCBmtI6WLLr94=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=nuahrcV-02s8C_Qr8rIA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-GUID: m8rEg36WXMrFXnrw9taRr-f0n_SH6sSD
+X-Proofpoint-ORIG-GUID: m8rEg36WXMrFXnrw9taRr-f0n_SH6sSD
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzNyBTYWx0ZWRfX2vNyrF7eAGpx
+ Kv1lUcbmTuENEVenxctupXN29JeP8OpS+KiH1RhAva4gN/FPMqEizGL7/dS9m4M8f5Wb0iiowx+
+ +h6L+AJrJHrrJOVXtAu/XI2q86Pyv3ZBKPeq1vsXYrLPghoAGwmfzNDIiqNHJFzEDXHYAtUeYU3
+ juZVUPV/p6r5n5/edU9ci/slhYzwq2asZYmzIlGZ0+KbUEtI6g/yBXKKc0ZozqHp59GFKUpTF7h
+ mivVV5V8yydmCWQxvUfkgE6lzL+td8BTZ0Dkow8QBNwQ7nN1oseXMJsVvsW+mMJD+F/98HAU2F7
+ pzyhTTychH7QjE6ACpW8HxdFuQIItOrOSa3BHhTcB1Cy50vx1U1yYGv7LcMZ15ctkHNWkla+y5y
+ R4sVElkTxhVaxY6AVo9iI4Y9UhsG77JvSifCpmTHzB+IO0A3MyX2jxzSBkQBKpdrNaYfThR8+3x
+ ZOSU5TJ8pPHI4iKGtDQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 impostorscore=0
- phishscore=0 priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0
+ priorityscore=1501 phishscore=0 spamscore=0 clxscore=1015 bulkscore=0
+ malwarescore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020037
 
-On 12/2/26 7:57 AM, Krishna Chaitanya Chundru wrote:
-> The link between the PCIe switch downstream port and the USB controller
-> behind it reports a large number of correctable AER errors when ASPM L0s
-> is enabled. With L0s disabled on this link, no errors are seen.
-> 
-> Add the aspm-no-l0s property to the switch downstream port node so that
-> the PCI core doesn't enable L0s for this link.
-> 
-> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-> ---
->  arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts b/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts
-> index 940a03732eef..611e3c226d83 100644
-> --- a/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts
-> +++ b/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts
-> @@ -549,6 +549,9 @@ pcie@2,0 {
->  			ranges;
->  			reg = <0x021000 0x00 0x00 0x00 0x00>;
->  
-> +			/* L0s on the switch DSP <-> USB link causes AERs */
-> +			aspm-no-l0s;
 
-Is this related?
+On 22-10-2026 18:25, Dmitry Baryshkov wrote:
+> On Wed, Oct 21, 2026 at 05:09:15PM +0530, Jayant Shekhar wrote:
+>> On 21-10-2026 14:15, Jayant Shekhar wrote:
+>>> On 15-10-2026 17:47, Dmitry Baryshkov wrote:
+>>>> On Thu, Oct 15, 2026 at 01:08:21PM +0530, Jayant Shekhar wrote:
+>>>>> DCP platforms place the display pipeline under firmware control,
+>>>>> so Linux
+>>>>> cannot discover display resources through direct register
+>>>>> access. The DRM
+>>>>> driver therefore needs device-tree descriptions of the firmware
+>>>>> transport,
+>>>>> display topology, IOMMU contexts, and panel connections.
+>>>>>
+>>>>> Add bindings for the Qualcomm DCP VirtIO display function,
+>>>>> including the
+>>>>> INTF graph and DSI host outputs. Document the framebuffer IOMMU
+>>>>> context,
+>>>>> IPCC power-notify mailbox and interrupts, firmware display
+>>>>> topology, and
+>>>>> firmware-visible IOVA window supplied by the parent VirtIO-MMIO
+>>>>> transport.
+>>>>>
+>>>>> Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+>>>>> Assisted-by: LLM
+>>>>> ---
+>>>>>    .../bindings/display/msm/qcom,dcp-dsi.yaml         |  75
+>>>>> +++++++++++++
+>>>>>    .../bindings/display/msm/qcom,dcp-virtio.yaml      | 113
+>>>>> +++++++++++++++++++
+>>>>>    .../devicetree/bindings/display/msm/qcom,dcp.yaml  | 119
+>>>>> +++++++++++++++++++++
+>>>>>    3 files changed, 307 insertions(+)
+>>>>>
+>>>>> diff --git
+>>>>> a/Documentation/devicetree/bindings/display/msm/qcom,dcp-dsi.yaml
+>>>>> b/Documentation/devicetree/bindings/display/msm/qcom,dcp-dsi.yaml
+>>>>> new file mode 100644
+>>>>> index 000000000000..f7178c66c09e
+>>>>> --- /dev/null
+>>>>> +++ b/Documentation/devicetree/bindings/display/msm/qcom,dcp-dsi.yaml
+>>>>> @@ -0,0 +1,75 @@
+>>>>> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+>>>>> +%YAML 1.2
+>>>>> +---
+>>>>> +$id: http://devicetree.org/schemas/display/msm/qcom,dcp-dsi.yaml#
+>>>>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>>>>> +
+>>>>> +title: Qualcomm DCP DSI host
+>>>>> +
+>>>>> +maintainers:
+>>>>> +  - Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+>>>>> +
+>>>>> +description: |
+>>>>> +  A MIPI DSI host exposed by the Qualcomm DCP VirtIO device (see
+>>>>> +  qcom,dcp.yaml). DCP is a firmware protocol shared across multiple
+>>>>> +  Qualcomm SoCs, not specific to any one of them; Hawi is its first
+>>>>> +  platform. The DSI host and its connection to a panel are described
+>>>>> +  using the standard DSI controller and OF graph properties.
+>>>>> +
+>>>>> +allOf:
+>>>>> +  - $ref: /schemas/display/dsi-controller.yaml#
+>>>>> +
+>>>>> +properties:
+>>>>> +  reg:
+>>>>> +    maxItems: 1
+>>>>> +    description: Index of this DSI host among its siblings.
+>>>>> +
+>>>>> +  status: true
+>>>>> +
+>>>>> +  ports:
+>>>>> +    $ref: /schemas/graph.yaml#/properties/ports
+>>>>> +    description: |
+>>>>> +      port@0: Input from the DCP virtio device's DPU INTF output port.
+>>>>> +      port@1: Output to the attached panel.
+>>>>> +    properties:
+>>>>> +      port@0:
+>>>>> +        $ref: /schemas/graph.yaml#/properties/port
+>>>>> +      port@1:
+>>>>> +        $ref: /schemas/graph.yaml#/$defs/port-base
+>>>>> +        unevaluatedProperties: false
+>>>>> +        properties:
+>>>>> +          endpoint:
+>>>>> +            $ref: /schemas/media/video-interfaces.yaml#
+>>>>> +            unevaluatedProperties: false
+>>>> Why do we need OF graph here? Would it be enough to link one of the
+>>>> ports of the root node with the panel's input?
+>>>>
+>>>>> +
+>>>>> +required:
+>>>>> +  - reg
+>>>>> +  - ports
+>>>>> +
+>>>>> +unevaluatedProperties: false
+>>>>> +
+>>>>> +examples:
+>>>>> +  - |
+>>>>> +    dcp-subsystem {
+>>>>> +        #address-cells = <1>;
+>>>>> +        #size-cells = <0>;
+>>>>> +
+>>>>> +        dsi@0 {
+>>>>> +            reg = <0>;
+>>>>> +            #address-cells = <1>;
+>>>>> +            #size-cells = <0>;
+>>>>> +
+>>>>> +            ports {
+>>>>> +                #address-cells = <1>;
+>>>>> +                #size-cells = <0>;
+>>>>> +
+>>>>> +                port@0 {
+>>>>> +                    reg = <0>;
+>>>>> +                    dcp_dsi0_in: endpoint {
+>>>>> +                        remote-endpoint = <&dcp_intf1_out>;
+>>>>> +                    };
+>>>>> +                };
+>>>>> +
+>>>>> +            };
+>>>>> +        };
+>>>>> +    };
+>>>>> diff --git
+>>>>> a/Documentation/devicetree/bindings/display/msm/qcom,dcp-virtio.yaml
+>>>>> b/Documentation/devicetree/bindings/display/msm/qcom,dcp-virtio.yaml
+>>>>> new file mode 100644
+>>>>> index 000000000000..018694310dfb
+>>>>> --- /dev/null
+>>>>> +++
+>>>>> b/Documentation/devicetree/bindings/display/msm/qcom,dcp-virtio.yaml
+>>>>> @@ -0,0 +1,113 @@
+>>>>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>>>>> +%YAML 1.2
+>>>>> +---
+>>>>> +$id: http://devicetree.org/schemas/display/msm/qcom,dcp-virtio.yaml#
+>>>>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>>>>> +
+>>>>> +title: Qualcomm DCP VirtIO host
+>>>>> +
+>>>>> +maintainers:
+>>>>> +  - Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+>>>>> +
+>>>>> +description: |
+>>>>> +  Qualcomm's DCP VirtIO host provides the generic VirtIO-MMIO
+>>>>> transport and
+>>>>> +  the host-side IPCC channel used to wake the DCP firmware.
+>>>>> +
+>>>>> +properties:
+>>>>> +  compatible:
+>>>>> +    contains:
+>>>>> +      const: qcom,dcp-virtio
+>>>>> +
+>>>>> +  reg:
+>>>>> +    maxItems: 1
+>>>>> +
+>>>>> +  iommus:
+>>>>> +    maxItems: 1
+>>>>> +
+>>>>> +  iommu-ranges:
+>>>>> +    $ref: /schemas/types.yaml#/definitions/uint32-array
+>>>>> +
+>>>>> +  interrupts-extended:
+>>>>> +    minItems: 2
+>>>>> +
+>>>>> +  interrupt-names:
+>>>>> +    items:
+>>>>> +      - const: virtio
+>>>>> +      - const: dcp_power_notify_irq
+>>>>> +
+>>>>> +  dma-coherent: true
+>>>>> +
+>>>>> +  mboxes:
+>>>>> +    maxItems: 1
+>>>>> +
+>>>>> +  mbox-names:
+>>>>> +    const: dcp-power-tx
+>>>>> +
+>>>>> +  dcp-subsystem:
+>>>>> +    $ref: qcom,dcp.yaml#
+>>>>> +
+>>>>> +required:
+>>>>> +  - compatible
+>>>>> +  - reg
+>>>>> +  - interrupts-extended
+>>>>> +  - interrupt-names
+>>>>> +  - iommus
+>>>>> +  - dcp-subsystem
+>>>>> +
+>>>>> +additionalProperties: false
+>>>>> +
+>>>>> +examples:
+>>>>> +  - |
+>>>>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>>>>> +    #include <dt-bindings/mailbox/qcom-ipcc.h>
+>>>>> +
+>>>>> +    virtio@9be8000 {
+>>>>> +        compatible = "qcom,dcp-virtio", "virtio,mmio";
+>>>> Is it really compatible with virtio,mmio? Can it be handled completely
+>>>> by virtio,mmio?
+>>>
+>>> There are two possible approaches:
+>>>
+>>> Option 1 — Use the standard VirtIO-MMIO parent (preferred)
+>>>
+>>> Keep the parent as:
+>>>
+>>> compatible = "virtio,mmio";
+>>> reg = <...>;
+>>> interrupts = <...>;
+>>> iommus = <...>;
+>>> iommu-ranges = <...>;
+>>> dma-coherent;
+>>>
+>>> The generic virtio/mmio.yaml binding would be extended only to document
+>>> the generic iommu-ranges property.
+>>>
+>>> The DCP-specific resources would be placed on the virtio,deviceXX child:
+>>>
+>>> dcp-subsystem {
+>>>      compatible = "virtio,deviceXX";
+>>>      iommus = <...>;
+>>>      interrupts-extended = <&ipcc ...>;
+>>>      mboxes = <&ipcc ...>;
+>>>      mbox-names = "dcp-power-tx";
+>>> };
+>>>
+>>> The parent uses the standard VirtIO-MMIO interrupts property. The child
+>>> has one DCP-specific interrupt, so interrupt-names is unnecessary and
+>>> the driver uses interrupt index 0.
+>>>
+>>> Option 2 — Add a Qualcomm-specific VirtIO-MMIO parent binding
+>>>
+>>> Keep a Qualcomm-specific compatible such as:
+>>>
+>>> compatible = "qcom,dcp-virtio", "virtio,mmio";
+>>>
+>>> and extend the parent binding to describe iommu-ranges, the additional
+>>> IPCC interrupt, mailbox, and related DCP resources.
+>>>
+>>> However, this approach duplicates the generic VirtIO-MMIO binding and is
+>>> only justified if the transport requires Qualcomm-specific handling.
+>>> Since the DCP transport is handled completely by the standard
+>>> VirtIO-MMIO driver.
+>>>
+>>> Which one do you prefer?
+>>>
+>>> I will be addressing other comments in v2.
+>>>
+>>>
+>>> Thanks
+>>>
+>>> Jayant
+>>>
+>>>
+>> I think Option 1 is not suitable because the IPCC power-notify sequence is
+>> required before the first VirtIO-MMIO register access. The standard
+>> VirtIO-MMIO driver would otherwise probe the DT node directly and access the
+>> registers before Qualcomm-specific initialization is complete.
+>>
+>>    Would the following Qualcomm-specific transport approach be acceptable?
+>>
+>>    - qcom,dcp-virtio is the DT-compatible Qualcomm wrapper. It initializes
+>> IPCC and sends the required power notification before creating a synthetic
+>> virtio-mmio platform device.
+>>    - The unchanged generic VirtIO-MMIO driver probes the synthetic child,
+>> accesses the MMIO registers, creates the VirtIO queues, and registers the
+>> VirtIO device.
+>>    - The DCP VirtIO driver binds to the resulting VirtIO device through its
+>> VirtIO device/vendor ID table and initializes HFI, firmware capabilities,
+>> and DRM/KMS.
+>>    - The virtio,deviceXX DT child is discovered by the VirtIO core and
+>> describes the DCP-specific IOMMU context, DSI hosts, display graph, and
+>> panels.
+> Anyway, for the next iteration of the patches please be sure to CC
+> VirtIO maintainers and virtio-related mailing lists.
+>
+>>    The flow is:
+>>
+>>    qcom,dcp-virtio
+>>        → IPCC power-up
+>>        → synthetic virtio-mmio device
+>>        → generic VirtIO-MMIO driver
+>>        → virtio,deviceXX DT child
+>>        → DCP HFI/DRM driver
+>>
+>>    Since the Qualcomm wrapper creates and owns the synthetic VirtIO-MMIO
+>> device, the parent node uses only:
+>>
+>>    compatible = "qcom,dcp-virtio";
+>>
+>>    It should not also advertise "virtio,mmio", because the generic driver
+>> must not probe the parent directly before IPCC initialization.
 
-https://lore.kernel.org/linux-arm-msm/20261112-ik_disable_aspm-v1-1-f43d8ca7703b@oss.qualcomm.com/
 
-(please also see my reply there)
+Dmitry, what do you think about this. This way, we won't need a custom 
+transport.
 
-Konrad
+Do you see any issue?
+
+
+dcp: dcp-power {
+
+         compatible = "qcom,dcp-power";
+
+         #power-domain-cells = <0>;
+
+         #address-cells = <2>;
+
+         #size-cells = <2>;
+
+         ranges;
+
+         mboxes = <&ipcc 13 5>;
+
+         mbox-names = "dcp-power-tx";
+
+         interrupts-extended = <&ipcc 13 5 IRQ_TYPE_EDGE_RISING>;
+
+         interrupt-names = "dcp-power-rx";
+
+         dcp_virtio: virtio@9be8000 {
+
+             compatible = "virtio,mmio";
+
+             reg = <0x0 0x09be8000 0x0 0x1000>;
+
+             interrupts = <GIC_ESPI 956 IRQ_TYPE_LEVEL_HIGH>;
+
+             power-domains = <&dcp>;
+
+             iommus = <&apps_smmu 0x15a3 0x0>;
+
+             iommu-ranges = <0x0 0x84000000 0x0 0x04000000>;
+
+             dma-coherent;
+
+             display-subsystem {
+
+                 compatible = "virtio,device34";
+
+                 iommus = <&apps_smmu 0x400 0x2>;
+
+                 #address-cells = <1>;
+
+                 #size-cells = <0>;
+
+                 ports {
+
+                     #address-cells = <1>;
+
+                     #size-cells = <0>;
+
+                     port@1 {
+
+                         reg = <1>;
+
+                         dcp_intf1_out: endpoint {
+
+                         };
+
+                     };
+
+                 };
+
+                 interface@1 {
+
+                     reg = <1>;
+
+                     #address-cells = <1>;
+
+                     #size-cells = <0>;
+
+                     dcp_dsi0: dsi@0 {
+
+                         reg = <0>;
+
+                         #address-cells = <1>;
+
+                         #size-cells = <0>;
+
+                     };
+
+                 };
+
+             };
+
+         };
+
+     };
+
+
+
+
