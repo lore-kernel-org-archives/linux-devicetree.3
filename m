@@ -1,102 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205611;
-	b=tDkF3h6xigE+i73LBfyrdtqwJcRLHqFW/GKss5KXN3g2jYjlr7RzM1Yva9+dqv8fQFf9
-	 7CZb8o9su1tFI1jw0GWd/AkXbivSQrQujyWmhLIuPWtH1ttmrUyPbGbcoutod1LPnEXQs
-	 OVmaNExivKd1x71k90gFDAmBPl0Wrr9NZvlFmUVfNv7Hb+Oua9OPQEwlSv1zHKH0g61pW
-	 66hys5QfWLzO172dH9Y1cigQCGOoP3fgW4j0zFulNOha7G4t8ZyGJ8aAYM1T2V9wKYmr8
-	 9uVTZgO7kszbKYDLAFFPNraSVlz7Aju3nq3EihrHUEXLQ3ZmdcXVaEHRRusHH03pHfQ==
+	t=1796205612;
+	b=BiG+uRyFXwv9baqVFa4jVZVLDs8o2SjRKaSqufU5ZGqKpFtFUo6jluDdyUFFNpMw7oQ1
+	 g8omniVyrAX4zz04a8fHGe32PyjtVXNpLLaafpWsiZwAmwpC6HyYNgaNKUDrrz1y3jTZf
+	 4a8qI4EGWZWEBCmuJHREq0F1l+wCI+y6PyPJ8qRp9vqWI6pZIpnccuBRdjF0x8A32S6pg
+	 54wFoLU6hX+9opzZGHg6XNit09OF8XJ2V39OsFzuuYfjSqlpw2LFpnlvLp+HGSDN+ayMb
+	 ag0xOdQhEhITlAqNZrSFBCoc/vaBtt9blyoTyBXHpDErpjDbe2rc8PlZsD9UPQLr4CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205611;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dQ9kU0gqEE1fgeykehQXnwXkGOv5i1jSPxLaW34hTlA=;
-	b=BnN715Lq5s5pTukn5YQMhA8w2nDpSAqIPvLQXKA/+fR2yo0QKntLI0ovgV103jGrz9AK
-	 +M5vZL/8dVNOEESO41MLYK/SLrjWbQjna7OjOf344So4mTlHtsu88m9rCbru3WqcOxlg2
-	 ScIWBF3lAL9n3UbpnRTfyhV0tj9uAdETaoL712RFtRMEQ7MMwEHaZQ6aMDskLT1UWaCSK
-	 SLj9HCTqM3+aiDLP/TSDWiApSkZ9qzbAZpcMfEfC7uImmtsX6aVCCpVI2uEdTqXUuO0fM
-	 mKG3WmMj/uZRqayubnoRnCMG3FhUv4+HseFVX7WyAF4oH5aDsiU54XKPUcIcpcJgsYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205612;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status;
+	bh=I6pgGp7oo4upsUt7NSXqHutEFqJAMwrcSAUFSKkIyHQ=;
+	b=NxO5s0zDT2RBXsGFSXqZeSxnDugpByErQUCif407a6q7cl8LdZsTzcK/YHe6zP9NNG6u
+	 N936LAUatnR+iTK54GT6a0S1PLkbvNatQLAArsxmeSre4Cz7NwpXay5xMw+xK0cgj4G91
+	 uQfYRH2991tPdh/lX6aP4qHyi5D9pQUCTOg8/b0nZUrBWWYnasmLAWBhSRzxfAPg4GVbj
+	 4hfYUIMXjGc19LIWI5kykd54q9CqItMaUxpinCgFmxHKeZWA9LLKCR8XB5xBsC5MCyEpq
+	 PAw2LIzVMU6WeKjgI1cYEo0WBE5fW6vhXLSEshqsnWt6JUsdj+nAEMk9H1BcujC/8AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f0fJdhSy;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=jmu.edu.cn;
+	spf=pass smtp.mailfrom=jmu.edu.cn;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AEF8606A688
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:00:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AEF8606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f0fJdhSy
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c516a1623d0so1652730766b.2
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 02:00:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796205609; x=1796810409; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dQ9kU0gqEE1fgeykehQXnwXkGOv5i1jSPxLaW34hTlA=;
-        b=f0fJdhSyZKMfEHIlTeaiqS2A3C62iAApwk7PpGgGEa7R982CBupc4BX824xivr8SBk
-         oq92VoCHffQeQ7hUDg2qvHqsHUdNSu2J9E6HIyUo+wfCuua531eZ6fXjpidF43fZGecr
-         caeJOJ7hnOKwqRBL2i9+0SciyrW0UOcZt3AmPQAKmKjm0spIDF3cZvhJoOos/O3QCs/Y
-         J1cZiqtFV577WMvNsCj8Gw+Y+etGwlBo1O4TCsCScWDgnOfABqV++X0TZIrqoDT0ku5e
-         cwbaBWZOu99h6/6bZHwYLP4bL8d7v3L7N0Z2FFef6tjSZzgyc0sIXeuwaYVIjVqac/hW
-         cg2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205609; x=1796810409;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dQ9kU0gqEE1fgeykehQXnwXkGOv5i1jSPxLaW34hTlA=;
-        b=cgrzXXYAcFqkYHIAT5WE/MXmADuQ9lWoyAK8YRlxsNKio+2VWik/laNcI+jsnfUaWd
-         wApFaILI6OapFeepIE324vVYbBIYRJilzJG9u01Ly03kRdQqgh0+266q/T1O0KYtdw21
-         boTxj8TTAlUbQK6josvILvh5c5esGRGoXmQCpwkveO3gPqTViTGwLO9sTl7G+0PPUBW4
-         D6IbTBQjicA4LCEeIOJqMR4vFgd4gP2rzaqDapQO3VFMq1uFEMSt34gi2l0Lg2wv1eaq
-         l05FDUU/QqJwx7cnPBL7QmXykAE92gRebT4GVe4Ty0849xvIpQUkgygrcPY7pkBt4IKI
-         t7CQ==
-X-Forwarded-Encrypted: i=1; AL+hErHl58/60edNeWPEGvruCkQPV/7h73gn02sJIV1DVRPD9KIurccwKtKTJ5rajgb26vIZqTENGpkk58YT@vger.kernel.org
-X-Gm-Message-State: APuU4Z/mZzBpvzkv4aveTBV6ajmNNOmbYIiMrYFXcsp8pzgwfD4myPy9
-	d/QWta+5404nnNIoNut9csZ0eDvmXA4yQoOX4mdHABaSXe2wwv8ZG2vm
-X-Gm-Gg: AZFdTZcdPtwZXFzX+zGPli8bIgknRUu6CUvzAgEWKgcbOk7X39LfLQUwoFqfj7+8zFY
-	NEBuvYaT5Jf0zt9hWH6+22FCVw5AYYFeb1+qwaNnLwCCCksrKSJ5XumPiNbVplZATZKZOGnAMvC
-	aS9Y8FnioY/yaJdGfskmqsqjdeVTTDPfXPBgmzDWMX9Y+UCq2D8Iu8TsP5fKLC0E3GATRQpzCKO
-	Bw1BGwFaXK8lD2gbEN2BkDbWYm5Wk2PPC0X4ht5qTLLEZ0odjmAipBrwrq1KWQZDsmxgI8wdUBu
-	M7EbVo6apWcAXe8fcFiBfhnV+ysmYAV0SoCnBuE2HphHenxcpqxK5zlLSR9FGVuCv8TZW9eIAhL
-	BuezlZQahqlAjEGXeJpiGAxBJO35yh6haeXEnEjVEJihcprX8O/aKGTbPA+xHzg9cZmHXkBvQt7
-	YElkOzmoJrEPSqKK8UPu8aFIsUMdYKHd8py/yBvZQb94N0qUJVhGk38S24WYktdjvqUjZXoU4xL
-	WY60jEmCV6K/032xU0Zq+Un5YU1B9pj/j1xkmkO7l1ty6Mz6oisqBCgHFBf4qpPOdmci3zzFPWD
-	5w07UvqZlv6DHBcDbq1yioDKr26REzvFLG+NcDRD
-X-Received: by 2002:a17:907:d02:b0:c51:558c:7654 with SMTP id a640c23a62f3a-c51558cefc9mr3302207066b.7.1796205609310;
-        Wed, 02 Dec 2026 02:00:09 -0800 (PST)
-Received: from kordpc.lan ([2a13:e746:396c:c600::8f9])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc6fb3sm1313240866b.62.2026.12.02.02.00.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:00:08 -0800 (PST)
-From: Kordian Chmielewski <kudzo51@gmail.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>,
-	Rob Herring <robh@kernel.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B75A606A327
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:00:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B75A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jmu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jmu.edu.cn
+Received: from Vostro-3710.. (unknown [14.220.232.40])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56d1ff3f6;
+	Wed, 2 Dec 2026 18:00:05 +0800 (GMT+08:00)
+From: Chukun Pan <amadeus@jmu.edu.cn>
+To: Yixun Lan <dlan@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
-	bcm-kernel-feedback-list@broadcom.com,
+	linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev,
 	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] dt-bindings: arm64: bcmbca: Add TP-Link Archer AX6000 v1 based on BCM4908
-Date: Wed,  2 Dec 2026 11:00:05 +0100
-Message-ID: <20261202100006.157858-2-kudzo51@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202100006.157858-1-kudzo51@gmail.com>
-References: <20261202100006.157858-1-kudzo51@gmail.com>
+	Chukun Pan <amadeus@jmu.edu.cn>
+Subject: [PATCH 1/2] riscv: dts: spacemit: correct regulator for BPI-F3
+Date: Wed,  2 Dec 2026 18:00:00 +0800
+Message-Id: <20261202100001.1278152-1-amadeus@jmu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,26 +60,159 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa23632723d03a2kunm76ffe0d24bf171
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGE0aVktOGktITxhKHU9PS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKT1VJSUtVSUhJVU9LWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
 
-Add the TP-Link Archer AX6000 v1, a router based on the BCM4908.
+Correct the regulators name based on the schematic. Remove
+regulators that do not have driver/device dependencies.
 
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+Signed-off-by: Chukun Pan <amadeus@jmu.edu.cn>
 ---
- Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml | 1 +
- 1 file changed, 1 insertion(+)
+As per previous discussions[1], remove regulators that do not
+have driver/device dependencies.
+[1] https://lore.kernel.org/lkml/20260516134602-GKA3679294@kernel.org/
+---
+ .../boot/dts/spacemit/k1-bananapi-f3.dts      | 60 ++++++++-----------
+ 1 file changed, 25 insertions(+), 35 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml b/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
-index 354bb1420cdd..c766c16d8975 100644
---- a/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
-+++ b/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
-@@ -45,6 +45,7 @@ properties:
-               - asus,gt-ac5300
-               - brcm,bcm94908
-               - netgear,raxe500
-+              - tplink,archer-ax6000-v1
-           - const: brcm,bcm4908
-           - const: brcm,bcmbca
+diff --git a/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts b/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
+index 7994d8eaf337..32b62f9522e9 100644
+--- a/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
++++ b/arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts
+@@ -37,50 +37,40 @@ led1 {
+ 		};
+ 	};
  
+-	pcie_vcc_3v3: regulator-pcie-vcc3v3 {
++	pcie_vcc3v3: regulator-pcie-vcc3v3 {
+ 		compatible = "regulator-fixed";
+-		regulator-name = "PCIE_VCC3V3";
++		regulator-name = "pcie_vcc3v3";
+ 		regulator-min-microvolt = <3300000>;
+ 		regulator-max-microvolt = <3300000>;
+ 		regulator-always-on;
+ 	};
+ 
+-	reg_dc_in: regulator-dc-in-12v {
++	vcc4v0_sys: regulator-vcc4v0-sys {
+ 		compatible = "regulator-fixed";
+-		regulator-name = "dc_in_12v";
+-		regulator-min-microvolt = <12000000>;
+-		regulator-max-microvolt = <12000000>;
+-		regulator-boot-on;
+-		regulator-always-on;
+-	};
+-
+-	reg_vcc_4v: regulator-vcc-4v {
+-		compatible = "regulator-fixed";
+-		regulator-name = "vcc_4v";
++		regulator-name = "vcc4v0_sys";
+ 		regulator-min-microvolt = <4000000>;
+ 		regulator-max-microvolt = <4000000>;
+ 		regulator-boot-on;
+ 		regulator-always-on;
+-		vin-supply = <&reg_dc_in>;
+ 	};
+ 
+-	regulator-usb3-vbus-5v {
++	vcc5v_vbus: regulator-vcc5v-vbus {
+ 		compatible = "regulator-fixed";
+-		regulator-name = "USB30_VBUS";
++		enable-active-high;
++		gpio = <&gpio K1_GPIO(97) GPIO_ACTIVE_HIGH>;
++		regulator-name = "5v_vbus";
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+ 		regulator-always-on;
+-		gpio = <&gpio K1_GPIO(97) GPIO_ACTIVE_HIGH>;
+-		enable-active-high;
+ 	};
+ 
+-	usb3_hub_5v: regulator-usb3-hub-5v {
++	vcc5v0_hub: regulator-vcc5v0-hub {
+ 		compatible = "regulator-fixed";
+-		regulator-name = "USB30_HUB";
++		enable-active-high;
++		gpio = <&gpio K1_GPIO(123) GPIO_ACTIVE_HIGH>;
++		regulator-name = "vcc5v0_hub";
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+-		gpio = <&gpio K1_GPIO(123) GPIO_ACTIVE_HIGH>;
+-		enable-active-high;
+ 	};
+ };
+ 
+@@ -226,13 +216,13 @@ pmic@41 {
+ 		reg = <0x41>;
+ 		bootph-pre-ram;
+ 		interrupts = <64>;
+-		vin1-supply = <&reg_vcc_4v>;
+-		vin2-supply = <&reg_vcc_4v>;
+-		vin3-supply = <&reg_vcc_4v>;
+-		vin4-supply = <&reg_vcc_4v>;
+-		vin5-supply = <&reg_vcc_4v>;
+-		vin6-supply = <&reg_vcc_4v>;
+-		aldoin-supply = <&reg_vcc_4v>;
++		vin1-supply = <&vcc4v0_sys>;
++		vin2-supply = <&vcc4v0_sys>;
++		vin3-supply = <&vcc4v0_sys>;
++		vin4-supply = <&vcc4v0_sys>;
++		vin5-supply = <&vcc4v0_sys>;
++		vin6-supply = <&vcc4v0_sys>;
++		aldoin-supply = <&vcc4v0_sys>;
+ 		dldoin1-supply = <&buck5>;
+ 		dldoin2-supply = <&buck5>;
+ 
+@@ -352,11 +342,11 @@ &pcie1_phy {
+ 
+ &pcie1_port {
+ 	phys = <&pcie1_phy>;
+-	vpcie3v3-supply = <&pcie_vcc_3v3>;
++	vpcie3v3-supply = <&pcie_vcc3v3>;
+ };
+ 
+ &pcie1 {
+-	vpcie3v3-supply = <&pcie_vcc_3v3>;
++	vpcie3v3-supply = <&pcie_vcc3v3>;
+ 	status = "okay";
+ };
+ 
+@@ -368,11 +358,11 @@ &pcie2_phy {
+ 
+ &pcie2_port {
+ 	phys = <&pcie2_phy>;
+-	vpcie3v3-supply = <&pcie_vcc_3v3>;
++	vpcie3v3-supply = <&pcie_vcc3v3>;
+ };
+ 
+ &pcie2 {
+-	vpcie3v3-supply = <&pcie_vcc_3v3>;
++	vpcie3v3-supply = <&pcie_vcc3v3>;
+ 	status = "okay";
+ };
+ 
+@@ -418,7 +408,7 @@ &usb_dwc3 {
+ 	hub_2_0: hub@1 {
+ 		compatible = "usb2109,2817";
+ 		reg = <0x1>;
+-		vdd-supply = <&usb3_hub_5v>;
++		vdd-supply = <&vcc5v0_hub>;
+ 		peer-hub = <&hub_3_0>;
+ 		reset-gpios = <&gpio K1_GPIO(124) GPIO_ACTIVE_LOW>;
+ 	};
+@@ -426,7 +416,7 @@ hub_2_0: hub@1 {
+ 	hub_3_0: hub@2 {
+ 		compatible = "usb2109,817";
+ 		reg = <0x2>;
+-		vdd-supply = <&usb3_hub_5v>;
++		vdd-supply = <&vcc5v0_hub>;
+ 		peer-hub = <&hub_2_0>;
+ 		reset-gpios = <&gpio K1_GPIO(124) GPIO_ACTIVE_LOW>;
+ 	};
 -- 
-2.56.1
+2.34.1
 
