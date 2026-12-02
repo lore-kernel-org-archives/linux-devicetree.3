@@ -1,61 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209312;
-	b=P+VbsHDtFDzuc+Tin9A14OP/PuC+SL6XNB0+PgDLS4jb8ySvXtr/HOW6UFKp9eP0r5Ro
-	 9T+qS1H/d4VPLHJarzu4wKtg7SXSRc2ADVjbEk5Hou2viFW9cg+sqxWACX8EK6ae98nt2
-	 qllqrtw9caLNtp6LpDepTgz8pf/q93TKPl6lA7hWQDHD74kD2ZNlezM1D5m8MzH9Jmg5t
-	 Qx9O0h3wp8k7PQTJUhbr1PeF7KkWYllOjmemOvXj7LIFO2UMiSAnXVnsNeSozre9DfZGY
-	 MI4oJrBGbf4w6Ib3MpzqRqHgEySd2H5xFGPcO7nhytZbfmn7D+qNrJD8mM9uj70fPgA==
+	t=1796209366;
+	b=1X2kfcDIbQG32dPpUvTZNL1nkSZMGdtMrkxlY/uYtcwHyDkF/+A9KepVKtr1wiIv8+GZ
+	 6GZgs5cPVwUvfEZEcFHYYLdz49iDOTHw6nZHDsrVmCke1TVBSx4C7/KJJyln/uCwQvhSW
+	 qlecgtK6rl5zPyQRCAiYMusZTP77F01GqmgggCDD3nRLyFmgidlG6LjSZJrEcLllCOS+r
+	 nF0XzNPkmEY01n+7QJUnwEAK/1eBs5slV6uiX5PKCXpOPD5DPKZkvbLkSHZnYjVmFsk74
+	 wdEBA1CjCXcNNK6qmZrxKvqMD/jyG8ZuLGulbGPVTlzazKyFahYdDpMw22dfNNj6CRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209312;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=+5jbzfr4R/0Cw4hJqVJSM2o/OC81uPGC71qW4+ozZA8=;
-	b=JfGmEaW51tltyjTKkZdbTV9y+OGwn+Ddk4tjfC0ELbmcNA1rAzkpe9yI6MC4XII/PC0d
-	 mlLH9u+jgDF+FwMQskUffieC/ZKuti694qKT9sgSXs00DNAMA7YuClYdyR3gbJ+DZgiHl
-	 aGsi24I+USy3aO0jKFztpUn/sobSaEGLl2GILYCIuWyhsds+3UerMR7bWHQHS7uvjILdC
-	 7dSCdk80iy6AXK01cHov4vj/5udBGLuxdCLbAmlu2419YfLlUpy2eCcWrsRsaxFnrt0Aq
-	 KyszQ0P7ghOD/ceOKh8SQ+CNOsUzoz04skX/JzNKxr39sWKYo5jb26rgLDj0hhak4pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209366;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=siI+8s6Y0dYuwq1mczwrcSBMvpjCP1ReJV/UBQSdEcQ=;
+	b=wIFTAP5pmhvr049vfcOx0oXdjycKV7hFazc7H4awxzFy3a1YRgIve3MH+am/U5xn9tT2
+	 N7EOlJVToUEJACLQpdI/qVIZqTkR2itc8a0BMoHoBLm5fmOrqYRjKq40JHwELOmmGxvi+
+	 oaNn+UDr1bIVvKFjsJ7gO4xMa+RUlBgZo+m5kpX6AF8iMZU2iGBM7v+tqjSDh1bwk3YE8
+	 TqqxQEI2wok+iVQB1lw52oMVhZ5Md1R0ACRBjQOFOfB5B7PyP2ZfFIxNtHf4XFIOKvL5Y
+	 P3ui57tTi3Y21PitB3Bmd12/3MTc3UeOhce67PMuOBT/hBYWYij6gIGxbucRVpwtJLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajvkEFee;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mShQlvNY;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD76606A31A;
-	Wed,  2 Dec 2026 11:01:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C7C606A31A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 11:02:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18C7C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajvkEFee
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 794E21F000C1;
-	Wed,  2 Dec 2026 11:01:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796209311;
-	bh=+5jbzfr4R/0Cw4hJqVJSM2o/OC81uPGC71qW4+ozZA8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ajvkEFeeeVoaZNN711CpxoQZuvaLgvC5KPmP6MNO8ENV4yjuGnIXJoe3uwogPj1Sl
-	 YugOUJB4LPdBR2LIg4G7eSHnZNbJgr+YArFghpA6piGiF1Ui94dB01rdgrcHitMtKB
-	 5MJHSlSfyRt4tFvZIAaei99I35SEbdQcbxzkjHwJ3zzlmumWece75g1vbL3ImlZUD2
-	 Hfr7CeDD/m7KkdWBKhQcNM0iCkMFE3vu3XPy6dlRaGdbvrWOIPqzj4nvkc2KKNQeLw
-	 bICWZvBCVZFRArDDkn2r2fHGk1JpHYTT8lSAQ0Ejr4ySUXJd0Lb4M9aIKPT94c/6X/
-	 qiPJ3UO4LEd4w==
-Message-ID: <sashiko-outbox-245550@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 17/35] crypto: amlogic - Add support for A1-series
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jose Nieto" <jnieto.alaber@gmail.com>, "Corentin Labbe" <clabbe@baylibre.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>
-Cc: linux-crypto@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, "Neil
- Armstrong" <neil.armstrong@linaro.org>, "Kevin Hilman" <khilman@baylibre.com>, "Jerome
- Brunet" <jbrunet@baylibre.com>, "Martin Blumenstingl" <martin.blumenstingl@googlemail.com>, "Rob
- Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Alexey Romanov" <romanov.alexey2000@gmail.com>
-In-Reply-To: <20261202100714.115460-18-jnieto.alaber@gmail.com>
-References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
- <20261202100714.115460-18-jnieto.alaber@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 11:01:50 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mShQlvNY
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c0f0e04628so1146756e87.1
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 03:02:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796209364; x=1796814164; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=siI+8s6Y0dYuwq1mczwrcSBMvpjCP1ReJV/UBQSdEcQ=;
+        b=mShQlvNYinOK3DXfB/u5nTxtcyVUY+eDE80sEL7oo5f+3JeowuGwZqebN1+QxqlKP3
+         RsMs69gp9F211+xazJElmqMsHILebYDBlLvGPNIhUFwn8UPe7azJkFM+MB1YY5TCajpz
+         OXhzYlsWf4JKKNYQWbTiuPmKxtFynLkWTeFs/YX6HgUI21lXhsnSxyNhvUyMcFnMa62m
+         rNALvSkE7ckKbQEytjtj/sxlPXYl5suy3/vGohxVrGzOJfImMH7blryo5qwS/4TvIvWl
+         PKYS7iZQCpbnicfmgKMTZ/1XE0uDxGcSDhecF7S8MC/mfW6DW8qUEgeqam4Qle+c8zNZ
+         SI3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796209364; x=1796814164;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=siI+8s6Y0dYuwq1mczwrcSBMvpjCP1ReJV/UBQSdEcQ=;
+        b=tENexCUE3fub/D+Jbnb3WGwRimvtCxN2pMan+mtPwxWNw9f2FqeyRHpeUAWbSupr7T
+         0zt0vfogyoK44eKUo12EmTki7taHKh6/snASlRU4o2vgMfPBgrXQnAS6AJuzOcgoRqX/
+         UKgJWEYFhlwGeM/AAq4nxc1vyJCxAZttexvqfW7a0SgWdcYtYr2UiLUT0bqWHuxSOd0u
+         YNk68+K/a6oilT5LHStoG0xKmgW1uk7k0OC8fHc+qmw9xQ9GU2iMiUOaBi51ZKUMgsiP
+         e2NDu1Drjdr58XOb0DMtuIBCVrowR5JOs2FVDKB+7/jSachjY8QQo0UKoURZBeGlSuwi
+         hwOg==
+X-Forwarded-Encrypted: i=1; AL+hErG3mhXdDOTjFMFvu0xxYdluWc3I6EAaDTB4uH5Nxvw77VHhGIbGqyidUbxfHKuHs2sdC2xwZwaLy89J@vger.kernel.org
+X-Gm-Message-State: APuU4Z/oUE2+BfvaMop1lY4bH+6Qy392j9k7MI2pR6mkV1+pQ52iO4O5
+	wxZb7/VYxVnorieNavZSzevzlOG0+xYIV6FZdAFFJW8c5uk64KS7y+0z+Y/vhegVHGMERzqyCE4
+	pDoc8EVs=
+X-Gm-Gg: AZFdTZd2q6rpozjAq12wGuaoEKiFyouBO6WDnTD5tlgdCRYmGCmpyTAjyoXLM3OpGxk
+	a3lWNfgMrxZHKZFQKYlBch9pG/1rjlTAuNCNg3FjRWE+t2MQLiUlVnMF8+3yoWfDmSy9HiJS3B8
+	8/kif5WcczbAqLMKosMRi/aSdvSsfKoqAr/k9UasU2yLB+qMGkAtbGGSrUdTQQq6dgbTre+MM6F
+	zndFH8HPpPq9RryGScFpQ7KmfHpI1vnpvMCzvC1Q9NgAh1nt0IFbvt6ftnXgGC2qFiI187fWD9t
+	XD4XQfCPfEuZ/0XzgYwxaBXYc0HLdnF3jluGgZ+O+3l/V+hHiJ4Tqs0vxDmAhanrkYcgqb3zvhU
+	5JsVMWy2jFFDs1NfJ41QjtPj2K8UeVlZbsS0pZQ+3my2KInFbKMVFmg8NFkNXrot7dH4KiW2AKL
+	3PxhJiMQoMlowivRSq0AV11ctdhYjQ348U5C4Hc2I24T5O+d5m68l7nrQWprv5Z5PX12xYm+yGL
+	OASBUEloaCq9/WJZLXKSVsAIXEuGwTxFKnLfWXk8/MZFlLziYtO35Xt+OGrdclZ6deZ8vEo5TGg
+	AtzL4FT6rJpRXUixiMJW+vOZfPYajBQPBal79z6xWauaajcwatzZCvOtjVY6kOqxAFzzmcTUWKu
+	p28mH7g==
+X-Received: by 2002:a05:6512:4481:b0:5c0:ca1:46d3 with SMTP id 2adb3069b0e04-5c1bc7c5ee5mr12051349e87.5.1796209364198;
+        Wed, 02 Dec 2026 03:02:44 -0800 (PST)
+Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd080528sm9539954e87.83.2026.12.02.03.02.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 03:02:43 -0800 (PST)
+Message-ID: <3bfe318b-2222-4bae-8358-057565f06fb8@linaro.org>
+Date: Wed, 2 Dec 2026 13:02:42 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,78 +91,93 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 20/23] arm64: dts: qcom: eliza: Add camera MCLK pinctrl
+To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
+ Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Robert Foss
+ <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Frank Li <Frank.Li@nxp.com>
+Cc: linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
+References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
+ <20261202-add-support-for-camss-on-sm8750-v8-20-a07210023c55@oss.qualcomm.com>
+From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-20-a07210023c55@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] crypto: amlogic - 0-length SHA DMA descriptor on partial update
---
+On 12/2/26 11:59, Wenmeng Liu wrote:
+> Add TLMM pinctrl states for the camera master clocks MCLK0 to MCLK4 on
+> Eliza so camera sensor nodes can select the MCLK pin functions when
+> enabled.
+> 
+> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+> ---
+>   arch/arm64/boot/dts/qcom/eliza.dtsi | 35 +++++++++++++++++++++++++++++++++++
+>   1 file changed, 35 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/eliza.dtsi b/arch/arm64/boot/dts/qcom/eliza.dtsi
+> index 3bc3c9413f57546c981622f139cc533d83a030e5..5fe04303647055138c8619c745607b12f314dc21 100644
+> --- a/arch/arm64/boot/dts/qcom/eliza.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/eliza.dtsi
+> @@ -4027,6 +4027,41 @@ tlmm: pinctrl@f100000 {
+>   			gpio-ranges = <&tlmm 0 0 186>;
+>   			wakeup-parent = <&pdc>;
+>   
+> +			cam_mclk0_default: cam-mclk0-default-state {
+> +				pins = "gpio65";
+> +				function = "cam_mclk";
+> +				drive-strength = <2>;
+> +				bias-disable;
+> +			};
+> +
+> +			cam_mclk1_default: cam-mclk1-default-state {
+> +				pins = "gpio66";
+> +				function = "cam_mclk";
+> +				drive-strength = <2>;
+> +				bias-disable;
+> +			};
+> +
+> +			cam_mclk2_default: cam-mclk2-default-state {
+> +				pins = "gpio67";
+> +				function = "cam_mclk";
+> +				drive-strength = <2>;
+> +				bias-disable;
+> +			};
+> +
+> +			cam_mclk3_default: cam-mclk3-default-state {
+> +				pins = "gpio68";
+> +				function = "cam_mclk";
+> +				drive-strength = <2>;
+> +				bias-disable;
+> +			};
+> +
+> +			cam_mclk4_default: cam-mclk4-default-state {
+> +				pins = "gpio69";
+> +				function = "cam_mclk";
+> +				drive-strength = <2>;
+> +				bias-disable;
+> +			};
+> +
+>   			cci0_0_default: cci0-0-default-state {
+>   				sda-pins {
+>   					pins = "gpio70";
+> 
 
-commit be66e1e9ce951d55cbc35bb5ee6540ded856ef0f
-Author: Alexey Romanov <romanov.alexey2000@gmail.com>
+Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
 
-crypto: amlogic - Add support for A1-series
-
-This commit adds platform data and device tree compatible strings for the
-Amlogic A1 and S4 crypto engines, with hardware hasher support enabled.
-
-> diff --git a/drivers/crypto/amlogic/amlogic-gxl-core.c b/drivers/crypto/a=
-mlogic/amlogic-gxl-core.c
-> index 08d89db14788a..3a6bac10bb04b 100644
-> --- a/drivers/crypto/amlogic/amlogic-gxl-core.c
-> +++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
-> @@ -298,6 +298,14 @@ static const struct meson_pdata meson_axg_pdata =3D {
->  	.support_192bit_key =3D true,
->  };
-> =20
-> +static const struct meson_pdata meson_a1_pdata =3D {
-> +	.descs_reg =3D 0x0,
-> +	.status_reg =3D 0x8,
-> +	.setup_desc_cnt =3D 1,
-> +	.hasher_supported =3D true,
-> +	.support_192bit_key =3D false,
-> +};
-
-[Severity: High]
-With hasher_supported enabled here, can a non-final SHA update request
-with a trailing partial block kick a 0-length DMA descriptor reading from
-physical address 0x0 in meson_hasher_do_one_request()?
-
-For example, when an update request passes 74 bytes (one 64-byte block
-plus 10 trailing bytes), the first loop iteration queues the 64-byte data
-descriptor (incrementing ctx.tloffset) without kicking hardware because
-ctx.nbytes is still 10.  On the second iteration, the remaining 10 bytes
-are copied into rctx->partial, leaving ctx.nbytes =3D 0, ctx.todo =3D 0, and
-ctx.src_addr =3D 0:
-
-drivers/crypto/amlogic/amlogic-gxl-hasher.c:meson_hasher_do_one_request() {
-	...
-		} else if (len && len < blocksize) {
-			memcpy(rctx->partial, sg_virt(ctx.src_sg) + ctx.src_offset, len);
-
-			rctx->partial_size =3D len;
-			ctx.nbytes -=3D len;
-			ctx.src_offset +=3D len;
-		}
-	...
-		if (!ctx.todo && ctx.nbytes)
-			continue;
-
-		if (!ctx.todo && !rctx->final_req && !ctx.tloffset)
-			continue;
-
-		if (meson_setup_data_descs(&ctx)) {
-			ret =3D meson_kick_hardware(&ctx);
-	...
-}
-
-Because ctx.tloffset is non-zero, neither continue branch is taken, and
-meson_setup_data_descs() appends an extra descriptor with length 0,
-t_src =3D 0, and DESC_LAST before kicking the hardware, corrupting the SHA
-state or causing a DMA error.  The same happens on a subsequent small
-update after hardware has already run once (rctx->begin_req is false),
-because meson_setup_state_descs() sets ctx.tloffset =3D setup_desc_cnt
-before checking whether a full block is ready to be processed.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202100714.1154=
-60-1-jnieto.alaber@gmail.com?part=3D17
+-- 
+Best wishes,
+Vladimir
