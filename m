@@ -1,112 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226448;
-	b=RGfg4BS0ZcqXJl/8N/sF56dbF2Ie06lqDWu6KDxcBA3HRCMLhcWH2KpGeP0HQu1+yDp1
-	 EY7LGTDh0EBvoBKbOkiIXL19UCShQzzHAeVMClyxho2U9/E+WjGUQjiZHvY/ynr3lZXS9
-	 d6GZAgUCMicJNdng1oQpO273wstQ+OAspk1TgGwVjTwASFMkEsgVUxUoWK/Qgzmecy+gE
-	 FN4lyHKu/mDnz2TVhD0CmKrwWFZjwlPLLUaYI7R7rnMZC6goe/AyuOZC6euvi5HjVGULR
-	 famv9+z52vqkOEbT6DohTTN7ynUtakRkpQHRYHsEN4ynMQzJb4QnS2Bp+5nbvwqX0DA==
+	t=1796226480;
+	b=o5UHcNa2+EMrS8t8o6j84Hg4Fp2a1E9zEp4VVZyNt4wTa6uA9JeOsg3tdoDTQiw1uyW1
+	 MgmYfylaF3OkjNKjOvX1Ql+6IApH9roSghaShiV2HyYZyNDIWV3kRybPjf7JxUqZuGL6q
+	 /L6XXj5oi7N/zwd5qKPN5GoBAm0nADF//UK/AWQcKlMGgpnCshlC+CMGi15hUo5f+Tqe4
+	 xzOwM03LKXWkckREyqzmXkd4++u3OjtKysgIJvDSOOxjQLOc+P2fvLNw/75j/h3O+r4QK
+	 QiQI8HB8aI1f70+J8MXAdqabX2PVJPCfYyGSeSJfapFF3uHql7PsE7DPJQ0kHLQDWzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226448;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP;
-	bh=N3ZbycpkbbtmZPHoo+AydphicAZL1BJHU/p93eB8Z4w=;
-	b=G3vA51V9PQw8Nqmr/P8Qr1NI/hP4ocMjefeIeAcFU0uukyRRA1hZk5OHCEufazPBGKA7
-	 cKVNKz65o64iOSDIuXiGimZOu6P/kMlXFSrKD+QmP6eb7Ca2gCA9E38Xebi0CJBtEV7a9
-	 jxhz6tKrkIhoJAmOJUeN2OmOCor2StLXSjMcD271SNYxiVs8lZsmAC2Q3JfVsJ5QaltBX
-	 AXiLQqM11n5udXCsJeOA6MRRRrSa/HQ6PI4XxnmYYPRTf7MqbtO2t8rFpPIPZ/4fHRC+F
-	 xzzTCEt6Y1ZNOjPEloXC6uVNPCYcaIUm+NrDS0GK7YLC2nAJEV9RcYpfSyT1uoZJaJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226480;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=m7+xJ+TLw0nfHogOVNz1l0bpHdbP7lacd2TPvehS5I0=;
+	b=voF3Kw/QNY46dLbJuxMoBY+SfSLdajSSMJBBgRWoQMBWkZpcZQ974zkk8bWgnOmU1LJi
+	 7Tzp1HoInQOrG02cASVbnk/TgEwa28JuB38qnFiEIjp5gQl/X8E1rd6pHEy2Usuw77hHm
+	 6D+BaFVVEfaBeqIpPeh46FCDUcbi4shr60JGGZ2UNLHABlF0f+osyHij2Zk5s7vezybcd
+	 eJcWO3xxRPI/ut+C4FOn1RBsFQKXt5TmnqUUfyBWL3dSvE75shKWRvtUcR9jtiQlEvbkn
+	 eqkOSLTZ2zWiN/M0srC1xKVKHQOfQP9Hu32Hac04DQOHiVRqSKCPHrcmM0yW1RNY/CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=TSvqfjEv;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C89B606A323
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C89B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t9EbRfTO;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 59A70606A32C;
+	Wed,  2 Dec 2026 15:47:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59A70606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=TSvqfjEv
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 0A4FC240103
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 16:47:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796226445;
-	bh=N3ZbycpkbbtmZPHoo+AydphicAZL1BJHU/p93eB8Z4w=;
-	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP:From;
-	b=TSvqfjEvpF4Ea5QOLR/tKljoOjNi9Es5OLC7Ri7cmNjuvL3auaup/tyMMGYsF5BEW
-	 paZKowgFWJitbV/6DonZT/l9qK8gU7+IJ2y7QcqzR34MrSN9PnDdRq+Y5imkJrbdgl
-	 M7QooqV5nNexYRANrJdt9Zu1Oe45/K/Np5UWbsiTtzpnWX2FO20MiWf8JxF4A8Raaj
-	 2pwOZA1V38OL2S8My9qfQ46IWhycfpM/yvc7Qbz/7xJiGwS3suOdILltcVhYcwSNbr
-	 1j7AP6z8+AUVMm6yz6RvaUL/bpIoD0Rpjai7KKBz/cldgFI9hCfJJb/ocftOygb8hn
-	 SooX0Y5LZnQMQ==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jfhwC1yGqz9rxR;
-	Wed,  2 Dec 2026 16:47:23 +0100 (CET)
-Message-ID: <01445de680692f42c7ad5a4603dfd5d4f379ae45.camel@posteo.de>
-Subject: Re: [PATCH 2/2] leds: add driver for disk leds in synology devices
-From: Markus Probst <markus.probst@posteo.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- 	conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
-Date: Wed, 02 Dec 2026 15:47:24 +0000
-In-Reply-To: <sashiko-outbox-246118@kernel.org>
-References: <20261202-synology_disk_leds-v1-0-53249fd3a2ad@posteo.de>
-	 <20261202-synology_disk_leds-v1-2-53249fd3a2ad@posteo.de>
-	 <sashiko-outbox-246118@kernel.org>
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
- keydata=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
- jfGillcaQOqFZ3WwVqyzG1BUfTow==
-Content-Type: multipart/signed; micalg="pgp-sha256";
-	protocol="application/pgp-signature"; boundary="=-8+idQLsxJR3o1POfXv4i"
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t9EbRfTO
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB54B1570;
+	Wed,  2 Dec 2026 07:47:55 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 25BB83F7D8;
+	Wed,  2 Dec 2026 07:47:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796226478; bh=PPgOxyglWeEP1P53oMK30oyfIqWsNCm3I6IsH8EIdjI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=t9EbRfTOZEQo1IMAPkf474eKxJ0/mDzCTyKDRYTgrlus1d2QWppdyfFE/OsakHW2w
+	 uh6pmh30bzX4ph9gH53218D5213gRbyNG9yTEH5AbYD/12v6nXrUQ9cCIqu8PLpNnZ
+	 xa92kOaiRmNt4WaFmTV3VacP8t6Ydi/Ub9bQsDEI=
+Message-ID: <e9dff2e8-90fb-4233-b917-1e08e453c0ac@arm.com>
+Date: Wed, 2 Dec 2026 15:47:52 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,286 +53,206 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/8] arm64: Unmap FF-A lent memory from direct map
+To: Vincent Donnefort <vdonnefort@google.com>, catalin.marinas@arm.com,
+ will@kernel.org, rppt@kernel.org, akpm@linux-foundation.org,
+ m.szyprowski@samsung.com, jenswi@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>
+Cc: mark.rutland@arm.com, hch@lst.de, ryan.roberts@arm.com,
+ sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org,
+ thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com,
+ linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
+ iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261111110738.872947-1-vdonnefort@google.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261111110738.872947-1-vdonnefort@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 11/11/2026 11:07 am, Vincent Donnefort wrote:
+> This series is a follow-up to the discussion that has started here [1].
+> 
+> When memory is lent to the Secure world via FF-A, CPU speculative
+> accesses from NS to the lent pages can still occur as long as it retains
+> a cacheable mapping to it.
+> 
+> Ideally, lent memory would be "no-map" but that would mean giving up
+> MiBs of useful memory, so let's try to do better with the help of a CMA
+> pool.
+> 
+> On arm64, modifying the direct map at runtime is generally restricted
+> because the linear map defaults to block mapping and splitting blocks at
+> runtime may trigger fatal page fault, unless the CPU implements BBML3
+> or the entire direct map was mapped at page granularity from boot.
+> Forcing last-level mappings system-wide incurs a severe penalty we want
+> to avoid. Instead, this series introduces targeted last-level mappings
+> for designated memory regions, along with a generic "lendable-dma-pool"
+> CMA driver to manage unmapping and remapping on lend/reclaim transitions:
 
---=-8+idQLsxJR3o1POfXv4i
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+This has a lot of conceptual overlap with the ongoing CoCo work here:
 
-On Wed, 2026-12-02 at 15:38 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [Medium] leds: synology_disk: missing I2C=3Dy Kconfig dependency breaks
->   modular I2C build
-> - [Medium] leds: synology_disk: uninitialized mode registers desync
->   cache in probe()
-> - [Medium] leds: synology_disk: premature register clear in unbind()
->   before LED drop
-> - [Medium] leds: synology_disk: multi_intensity write cancels hardware
->   blink_set()
-> - [Low] leds: synology_disk: unsorted Makefile entry and non-standard
->   commit subject
-> --
->=20
-> commit 89384e625f4f23cc76bff85dcf0243a699d6bc61
-> Author: Markus Probst <markus.probst@posteo.de>
->=20
-> leds: add driver for disk leds in synology devices
->=20
-> This commit adds a Rust I2C LED driver for the Atmega1608 disk LED
-> controller used in Synology NAS devices.
->=20
-> > diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
-> > index 7ec2c8d785426..34cf2a3f0baca 100644
-> > --- a/drivers/leds/Kconfig
-> > +++ b/drivers/leds/Kconfig
-> > @@ -332,6 +332,15 @@ config LEDS_WRAP
-> >  	help
-> >  	  This option enables support for the PCEngines WRAP programmable LED=
-s.
-> > =20
-> > +config LEDS_SYNOLOGY_DISK
-> > +	tristate "LED Support for disk leds used in Synology devices"
-> > +	depends on LEDS_CLASS && LEDS_CLASS_MULTICOLOR
-> > +	depends on I2C
->=20
-> [Severity: Medium]
-> Should this depend on I2C=3Dy rather than I2C?
->=20
-> The Rust I2C abstractions in rust/kernel/lib.rs are only built when
-> CONFIG_I2C=3Dy:
->=20
-> rust/kernel/lib.rs {
->     ...
-> #[cfg(CONFIG_I2C =3D "y")]
-> pub mod i2c;
->     ...
+https://lore.kernel.org/r/20261202095446.2029567-1-aneesh.kumar@kernel.org
+
+Delegating memory to a Secure TEE should be the exact same thing as 
+delegating memory to a CCA guest in terms of kernel housekeeping - a 
+page goes into a different PAS and we can (and must) no longer touch it, 
+that's that. Shared memory is actually in the same boat too, it's just 
+"delegated" from a guest back to the host, and while the guest does 
+still touch the memory in this case, it's still a change of PAS (from 
+Realm back to NS) with a potentially similar degree of linear map 
+manipulation.
+
+I appreciate that there are still differences, like some TEEs only being 
+prepared to share specific fixed ranges of memory, that justify some new 
+DT bindings and/or other specific discovery mechanisms, but beyond that 
+can we please try to converge on a single common abstraction of memory 
+state, rather than have multiple different implementations of the same 
+thing? Not to mention the potential for conflicts - what happens if a 
+CCA guest wants to interact directly with a TEE and tries to delegate a 
+Realm IPA through this standalone dma-pool mechanism?
+
+To me this still looks suspiciously like all the previous 
+vendor-specific "secure heap" proposals in a trenchcoat...
+
+Thanks,
+Robin.
+
+> 
+> 1. memblock:
+>     - Introduce MEMBLOCK_PTEMAP to force PTE mappings only for a specific region.
+> 
+> 2. dma-mapping:
+>     - Introduce the "lendable-dma-pool" CMA reserved-memory driver, along with
+>       generic dma_zap_direct_map() and dma_restore_direct_map() APIs to unmap
+>       pages from the direct map and restore them.
+> 
+> 3. arm64 direct map support:
+>     - Implement the "lendable-dma-pool" hooks.
+> 
+> 4. OP-TEE support:
+>     - Hook OP-TEE dynamic protected memory allocation (tee_shm_alloc_dma_mem()) to
+>       dma_zap_direct_map() and dma_restore_direct_map().
+> 
+> Testing:
+> ========
+> 
+> Tested with QEMU v8 using OP-TEE OS (built with CFG_CORE_DYN_PROTMEM=y)
+> under both SMC and FF-A transports [2]
+> 
+> static void dump_direct_map(const char *label)
+> {
+> 	printf("\n=== %s ===\n", label);
+> 	fflush(stdout);
+> 	system("sed -n '/Linear Mapping start/,/Linear Mapping end/p' /sys/kernel/debug/kernel_page_tables");
+> 	fflush(stdout);
 > }
->=20
-> When CONFIG_I2C=3Dm and CONFIG_LEDS_SYNOLOGY_DISK=3Dm, compiling this dri=
-ver
-> fails with unresolved imports for kernel::i2c and
-> kernel::module_i2c_driver!.
->=20
-> > diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
-> > index 4d4b089156e24..466549f65f9ca 100644
-> > --- a/drivers/leds/Makefile
-> > +++ b/drivers/leds/Makefile
-> > @@ -101,6 +101,7 @@ obj-$(CONFIG_LEDS_UPBOARD)		+=3D leds-upboard.o
-> >  obj-$(CONFIG_LEDS_WM831X_STATUS)	+=3D leds-wm831x-status.o
-> >  obj-$(CONFIG_LEDS_WM8350)		+=3D leds-wm8350.o
-> >  obj-$(CONFIG_LEDS_WRAP)			+=3D leds-wrap.o
-> > +obj-$(CONFIG_LEDS_SYNOLOGY_DISK)	+=3D leds_synology_disk.o
->=20
-> [Severity: Low]
-> This isn't a bug, but the LED Platform Drivers section of
-> drivers/leds/Makefile asks to be kept sorted alphabetically (between
-> CONFIG_LEDS_SUNFIRE and CONFIG_LEDS_SYSCON).  Also, LED subsystem commit
-> subjects normally follow the "leds: <driver>: <Capitalized description>"
-> convention.
->=20
-> > diff --git a/drivers/leds/leds_synology_disk.rs b/drivers/leds/leds_syn=
-ology_disk.rs
-> > new file mode 100644
-> > index 0000000000000..1f339e2e429e5
-> > --- /dev/null
-> > +++ b/drivers/leds/leds_synology_disk.rs
-> [ ... ]
-> > +    fn probe<'bound>(
-> > +        idev: &'bound I2cClient<Core<'_>>,
-> > +        _id_info: Option<&'bound Self::IdInfo>,
-> > +    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-> [ ... ]
-> > +        let addr =3D Arc::new(
-> > +            KBox::pin_slice::<_, _, Error, Error>(
-> > +                |index| {
-> > +                    try_pin_init!(LedAddressData {
-> > +                        addr: LedAddress::VALUES[index],
-> > +                        data <- new_mutex!(0u8),
-> > +                    })
-> > +                },
-> > +                LedAddress::VALUES.len(),
-> > +                GFP_KERNEL,
-> > +            )?,
-> > +            GFP_KERNEL,
-> > +        )?;
-> [ ... ]
-> > +        idev.smbus_io()
-> > +            .try_write8(0, 0x01)
-> > +            .inspect_err(|err| dev_err!(dev, "unable to remove led mas=
-k: {err:?}\n"))?;
-> > +
-> > +        Ok(SynologyDiskLedDriver { _leds: leds })
-> > +    }
->=20
-> [Severity: Medium]
-> Can LedAddressData::data start out of sync with the hardware mode
-> registers 0x06..=3D0x0B in probe()?
->=20
-> LedAddressData::data is initialized to 0u8, and probe() unmasks register
-> 0x01 without clearing or reading registers 0x06..=3D0x0B.  If the
-> bootloader or a previous boot left non-zero mode bits in 0x06..=3D0x0B,
-> those physical LEDs turn on or blink as soon as 0x01 is unmasked while
-> their LED class devices report brightness 0.  Calling brightness_set(0)
-> then cannot turn them off because update_modes() skips the SMBus write
-> when goal =3D=3D *current (0 =3D=3D 0).
->=20
-> > +
-> > +    fn unbind<'bound>(dev: &'bound I2cClient<Core<'_>>, _this: Pin<&Se=
-lf::Data<'bound>>) {
-> > +        let _ =3D dev
-> > +            .smbus_io()
-> > +            .try_write8(1, 0x01)
-> > +            .inspect_err(|err| dev_err!(dev.as_ref(), "unable to set l=
-ed mask: {err:?}\n"));
-> > +
-> > +        for addr in LedAddress::VALUES {
-> > +            let _ =3D dev
-> > +                .smbus_io()
-> > +                .try_write8(0, addr as usize)
-> > +                .inspect_err(|err| {
-> > +                    dev_err!(
-> > +                        dev.as_ref(),
-> > +                        "Unable to turn off leds at address {:#2x}: {e=
-rr:?}\n",
-> > +                        (addr as u8)
-> > +                    )
-> > +                });
-> > +        }
-> > +    }
-> > +}
->=20
-> [Severity: Medium]
-> Does unbind() clear hardware registers before _leds are unregistered?
->=20
-> In the Rust driver lifecycle, i2c::Adapter::remove_callback() runs
-> unbind() before Registration::post_unbind_callback() drops
-> SynologyDiskLedDriver and its _leds vector.  While unbind() writes
-> registers 0x01 and 0x06..=3D0x0B without locking or updating
-> LedAddressData::data, active triggers or sysfs writes can still call
-> update_modes() concurrently.  Then, when post_unbind_callback() drops
-> each MultiColorDevice, led_classdev_unregister() calls brightness_set(0)
-> -> update_modes(), which compares against the stale pre-unbind cache in
-> LedAddressData::data and writes stale non-zero bits of sibling LEDs
-> sharing a register back to hardware.
->=20
-> [ ... ]
->=20
-> > +#[vtable]
-> > +impl led::LedOps for Led<'_> {
-> > +    type Mode =3D led::MultiColor;
-> > +    const BLOCKING: bool =3D true;
-> > +    const MAX_BRIGHTNESS: u32 =3D 1;
-> > +
-> > +    fn brightness_set<'bound>(
-> > +        self: &led::MultiColorDevice<'bound, Self>,
-> > +        brightness: u32,
-> > +    ) -> Result<()> {
-> > +        let mut blink =3D self.blink.lock();
-> > +
-> > +        if brightness =3D=3D 0 {
-> > +            *blink =3D false;
-> > +        }
-> > +
-> > +        self.update_modes(|subled_info| {
-> > +            if subled_info.brightness() =3D=3D 0 {
-> > +                LedMode::Off
-> > +            } else if *blink {
-> > +                LedMode::Dim0
-> > +            } else {
-> > +                LedMode::On
-> > +            }
-> > +        })?;
-> > +
-> > +        Ok(())
-> > +    }
-> > +
-> > +    fn blink_set<'bound>(
-> > +        self: &led::MultiColorDevice<'bound, Self>,
-> > +        delay_on: &mut usize,
-> > +        delay_off: &mut usize,
-> > +    ) -> Result<()> {
-> > +        let mut blink =3D self.blink.lock();
-> > +        if *delay_on =3D=3D 0 && *delay_off !=3D 0 {
-> > +            *blink =3D false;
-> > +            self.update_modes(|_subled_info| LedMode::Off)?;
-> > +            return Ok(());
-> > +        }
-> > +        if *delay_off =3D=3D 0 && *delay_on !=3D 0 {
-> > +            *blink =3D false;
-> > +            self.update_modes(|subled_info| {
-> > +                if subled_info.intensity() =3D=3D 0 {
-> > +                    LedMode::Off
-> > +                } else {
-> > +                    LedMode::On
-> > +                }
-> > +            })?;
-> > +            return Ok(());
-> > +        }
-> > +
-> > +        *delay_on =3D 90;
-> > +        *delay_off =3D 90;
-> > +
-> > +        self.update_modes(|subled_info| {
-> > +            if subled_info.intensity() =3D=3D 0 {
-> > +                LedMode::Off
-> > +            } else {
-> > +                LedMode::Dim0
-> > +            }
-> > +        })?;
-> > +        *blink =3D true;
-> > +
-> > +        Ok(())
-> > +    }
-> > +}
->=20
-> [Severity: Medium]
-> Does writing to multi_intensity while hardware blinking is active turn
-> the LED off instead of changing its color?
->=20
-> When blink_set() enables hardware blinking (for example when the timer
-> trigger is attached), led_blink_setup() does not set LED_BLINK_SW and
-> leaves led_cdev->brightness at 0.  A later write to multi_intensity runs:
->=20
-> drivers/leds/led-class-multicolor.c:multi_intensity_store() {
->     ...
-> 	if (!test_bit(LED_BLINK_SW, &led_cdev->work_flags))
-> 		led_set_brightness(led_cdev, led_cdev->brightness);
->     ...
+> 
+> int main(int argc, char *argv[])
+> {
+> 	int heap_fd;
+> 	int dmabuf_fd;
+> 	struct dma_heap_allocation_data data = { 0 };
+> 	size_t size = 1024 * 1024; /* 1MB */
+> 
+> 	if (argc > 1)
+> 		size = strtoul(argv[1], NULL, 0);
+> 
+> 	dump_direct_map("BEFORE ALLOCATION");
+> 
+> 	heap_fd = open("/dev/dma_heap/protected,secure-video", O_RDWR);
+> 	if (heap_fd < 0) {
+> 		perror("open /dev/dma_heap/protected,secure-video");
+> 		return 1;
+> 	}
+> 
+> 	printf("\nOpened /dev/dma_heap/protected,secure-video\n");
+> 	printf("Allocating %zu bytes of protected memory via DMA heap...\n", size);
+> 
+> 	data.len = size;
+> 	data.fd_flags = O_RDWR | O_CLOEXEC;
+> 	if (ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &data) < 0) {
+> 		perror("ioctl DMA_HEAP_IOCTL_ALLOC");
+> 		close(heap_fd);
+> 		return 1;
+> 	}
+> 
+> 	dmabuf_fd = data.fd;
+> 	printf("Successfully allocated %zu bytes! dmabuf_fd = %d\n", size, dmabuf_fd);
+> 
+> 	dump_direct_map("DURING LEND (EXPECT HOLE IN DIRECT MAP)");
+> 
+> 	printf("\nReleasing dmabuf_fd...\n");
+> 	close(dmabuf_fd);
+> 	close(heap_fd);
+> 
+> 	dump_direct_map("AFTER RECLAIM (RESTORED DIRECT MAP)");
+> 
+> 	return 0;
 > }
->=20
-> Because led_cdev->brightness is 0, this calls Led::brightness_set(0),
-> which sets *blink =3D false and turns all sub-LEDs off.  Likewise, handli=
-ng
-> *delay_on =3D=3D 0 or *delay_off =3D=3D 0 directly in blink_set() instead=
- of
-> letting led_set_software_blink() update led_cdev->brightness leaves
-> led_cdev->brightness stale when multi_intensity is written later.
+> 
+> [1] https://lore.kernel.org/all/20260807-tegra-vpr-v4-7-5510d16af89e@nvidia.com/
+> [2] https://optee.readthedocs.io/en/latest/building/gits/build.html#qemu-v8
+> 
+> Changelog:
+> 
+> v3:
+>    - Replace "arm,ffa-lend-pool" and OP-TEE "memory-region" DT binding with generic
+>      "lendable-dma-pool" compatible with "linux,cma-default" (Sumit).
+>    - move conflict check to flag-setting time in memblock_setclr_flag()
+>      (Mike)
+>    - Rebase onto v7.4-rc1.
+> 
+> v2 (https://lore.kernel.org/all/20260921110050.3977591-1-vdonnefort@google.com/):
+>    - Rename MEMBLOCK_LLMAP to MEMBLOCK_PTEMAP (Mike)
+>    - Warn on conflicting MEMBLOCK_NOMAP and MEMBLOCK_PTEMAP flags (Mike)
+>    - Drop DT "ll-map" property and mark MEMBLOCK_PTEMAP from ffa_lend_pool_setup() (Rob, Thierry)
+>    - Drop "reusable" and "no-map" property checks from ffa_lend_pool_setup() (Rob)
+>    - dt-bindings: Document arm,ffa-lend-pool (Rob)
+>    - Rework the Optee support with a separate ffa_lend_pool.c file.
+>    - use walk_kernel_page_table_range_lockless() for
+>      can_set_direct_map_range() to fix folded page table (Sashiko)
+>    - Add missing TLB flush in ffa_prepare_lend()
+>    - Disable hibernation
+>    - Rebase on linux-next (next-20260918) to use the new set_direct_map*() ranges (Mike)
+> 
+> v1 (https://lore.kernel.org/all/20260902104712.2399797-1-vdonnefort@google.com/)
+> 
+> Vincent Donnefort (8):
+>    memblock: Introduce MEMBLOCK_PTEMAP
+>    arm64: Add support for MEMBLOCK_PTEMAP
+>    dma-contiguous: Expose rmem_cma_ops
+>    dt-bindings: reserved-memory: Add lendable-dma-pool
+>    dma-mapping: Introduce lendable-dma-pool
+>    arm64: Introduce direct_map_is_ptemap()
+>    arm64: Add support for lendable-dma-pool
+>    optee: Add support for lendable-dma-pool
+> 
+>   .../reserved-memory/lendable-dma-pool.yaml    |  58 +++++
+>   arch/arm64/Kconfig                            |   1 +
+>   arch/arm64/include/asm/set_memory.h           |   6 +
+>   arch/arm64/mm/dma-mapping.c                   |  71 +++++
+>   arch/arm64/mm/mmu.c                           |  22 +-
+>   arch/arm64/mm/pageattr.c                      | 121 ++++++++-
+>   drivers/tee/optee/protmem.c                   |  48 +++-
+>   include/linux/dma-map-ops.h                   |   9 +
+>   include/linux/dma-mapping.h                   |  16 ++
+>   include/linux/memblock.h                      |   9 +
+>   kernel/dma/Kconfig                            |   3 +
+>   kernel/dma/Makefile                           |   1 +
+>   kernel/dma/contiguous.c                       |   4 +-
+>   kernel/dma/contiguous.h                       |  10 +
+>   kernel/dma/lendable.c                         | 243 ++++++++++++++++++
+>   mm/memblock.c                                 |  39 ++-
+>   16 files changed, 630 insertions(+), 31 deletions(-)
+>   create mode 100644 Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
+>   create mode 100644 kernel/dma/contiguous.h
+>   create mode 100644 kernel/dma/lendable.c
+> 
+> 
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 
-Everything except the last is a true positive.
-
-
---=-8+idQLsxJR3o1POfXv4i
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsQPYobFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSRS8P/24mmFDTs5Jy2h9a1tNS
-8hliEo0DYJ79JFwtW1eMZpa1ibgiAsQhU097U6ShZVfcazYKcJd15aAMFkvhvf2Y
-Dvufr595zldmCtCE9MmWpfIkf1S/74ZQFGOjYP9RgjtL/mKfXjrWxZheg67bQFo9
-5Yp5p2Dv5OUUKS6eAzd/hMdKp0Q+IQ31UYM659FT549wc0ZqGT5ZMDOJtIyUSmhz
-wXCcROPIJQX8bvRsVkIAziFHuXYv0aczjNcl76Ohty8ffJKhkAyqUyY43BjkPmUc
-kvw2BYiEWmtv9FSTVJ/30/pTlX41hpxq97D5jdPhBZ3dm3POsqGLnwtRWtJIusEc
-7bl7hsl5cVag/nW047JgZIM1+DIyyIemUsdqL973Iot/A2JeOtNBwjMVnpHivIGk
-3VdFmI5yu0uIhl4IVPKzZOyNEDJDnuGKyoyMyXmpTOO01OtYlUEFOpVSZpoJ5CX1
-rRD9zh1mKb4TZpo1/OBLnFioqjFwun5kWIKPfBxjwS6iYRuCzkjwTP+QNOuefF2R
-HBAvEFCn8AmgFnqv24dsfbJxubHL1BL6UbAoCl1HYZ38/QzdW11MY1JMmAfWDqT0
-sfobkVpda5+hbAOjY55UyIJSCkQHye38fEjCoZJXzLibPeckror4Q5q5/FlmoN9S
-2GkvJhxHdVVzoMYlzmqyT9D2
-=jQdK
------END PGP SIGNATURE-----
-
---=-8+idQLsxJR3o1POfXv4i--
