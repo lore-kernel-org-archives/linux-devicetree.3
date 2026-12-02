@@ -1,116 +1,115 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226184;
-	b=Sh1FA58OQdwvwdvMkh3LgpWd3TgK/X7jcvx9A2Pj1g0dvP3tMabTnPtiF+d3iCY/R9Eh
-	 SM5NcNe/92bDvCDV3fT91mH8BgJAV1GD0J1l90BRQHvLtNah10fC0o2wo5m1Ccn5Ytbns
-	 n4yTR+e9pYBZtay3/LFFjPIUznAL85yAbnkRiVRsyUVdzka8otpG356OyKwjYrV04iBEm
-	 v3ptJcj6CEzAtZOx/N9dQpErQa7P5Md4xyAI3BaVsECs7ld/iMFU0LbrWeYlYSlJl3YRz
-	 wTAojQrEaYLhADncqHSwA0rdzLTR/EO63BEYZjGccwNXKLIchb8mZTidIeoyOQxhyRA==
+	t=1796226189;
+	b=hgM67C4z+xfxRZcKsUGLEt22cEEKuekg+LRV27rBXv2PHSYXoOobEZ4TTIJXds5/isER
+	 xeh7GFjM1kf7CevfGEdD4UDBYnDZJF3AObNzZ6c/apKVEeHvWgIamkSp/kRmkP1y+hLli
+	 3EBk4DGBluNmCw36e6nRE/js6uHXZsoTpwm7JtusDd35IdNRsdn7Yth7AQLbK5+PEfU1+
+	 PtgnEMb7MU+EnVRxZ/qT9Q9Hazfu2WJbsbAPSd8r+MBd0Jjw4kDoH3M/kUfG5Xcmd+FhB
+	 dnQgsqUNqcJiYaXqNlmK13AJrcLpdaDff9zl70fy1WrAiWzqitjSC5CpoychyX6d7oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226189;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=V8+emnqN0hT+WBVWBCuoQBidqktWNKXNdk9O4NpfWeY=;
-	b=iWXvgkZ9ia2Xtjwytx4ldpgpt1Vcp6i8EOCw3qnl9RBw49pX2qA4pxmK5FQowch3CbY6
-	 HbcjCS28uEKG/fyyur1/LhBB2SPiPGZT+PJqEjDkgEoo9COP6aQzKpDo35XmBVaxRgRIt
-	 +ZZITUK8Sn+SmNPwCV7Z1/hYFC/HYQCdu1ONHf1tRyLCJh8Xof1mMttmkJe0ZqUPy8FzM
-	 6LzmsNzp7ky8lcNpW6oUxY0RPfV1s1qyCqPUD0JI6HoBEuw8QppVedroG4laz6CB/9H1J
-	 O+GOlL74CE1qlV9CZuAfEIuZdwZGNHwkZZPQd7DuIeiiJXgl/ZUlsWUQufSHUhmixYg==
+	bh=/eb+zEA2daZo33312AI0NfNM6Qdu3lGclFickkF2cqI=;
+	b=YVqIUhmROPP1+FwutDTrmCAp1jHnGL8iBKbonBIlScWgmMrj8JeVo+Jh51RdajIE03TK
+	 b/aMAIOG71BE8vCsIHl5V0Xdyic9Z++xdj2nrzRwuoFe0p4cURFuHwHu71MhNv0hgqhg2
+	 7Z7i8u7iFltcIkZa0SpPOIP/vmeGaPEbJIsrjhs+lb6H5hn3kWZriRWzO4JsFxoWn3Tdn
+	 1ue3Mpb884f/vK/gPtQTUg3GwjY/guAQIBeM+gAKM6VRaovAgZRJC9uPIk9Ao+9Jadf3i
+	 cNUJXPqUsvNPCs1yk6bQQIo9nBMVc2cKT7yr3hNbSXUzPpSZRwRH0AUuRXGBRiJRxXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=matheusmbar.com;
 	spf=pass smtp.mailfrom=matheusmbar.com;
-	dkim=pass header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b=ONs68GGF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=U4AO12Sp;
+	dkim=pass header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b=ugbhp0vj;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=evpPiCPc;
 	arc=none smtp.remote-ip=103.168.172.144
 Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE606606A333
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:43:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE606606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78885606A32A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:43:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78885606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=matheusmbar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=matheusmbar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b=ONs68GGF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=U4AO12Sp
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id 2A68CEC00AE
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:43:01 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b=ugbhp0vj;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=evpPiCPc
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.phl.internal (Postfix) with ESMTP id 8D331EC0101
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:43:07 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 10:43:01 -0500
+  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 10:43:07 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=matheusmbar.com;
 	 h=cc:cc:content-transfer-encoding:content-type:content-type
 	:date:date:from:from:in-reply-to:in-reply-to:message-id
 	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
-	 t=1796226181; x=1796312581; bh=V8+emnqN0hT+WBVWBCuoQBidqktWNKXN
-	dk9O4NpfWeY=; b=ONs68GGFEW8JToRl8ICdUulNnKDrqg7BNuqP9EeEOd+jXwt5
-	CYK7QsvKwOyUhqYmO4lV1mz6xmgTQlAuokadechggQFgspig1ZKIhz1RfmGVKpyw
-	B0kXMHxaN5jy+A5lkvSZt8VJ/mIDjjfo/iI0nP1SshSUqB0UGsG4yRQKTH+kBlyo
-	HilZ9JDEAmpTelEajQosnLAKkPrKuy4RxXHfFGhjiY83+z1qvC9T3tGqygFyq7uz
-	4awmnp924aHtdHls2k4NVGorGgvan/QpU59KPFsaPsYkReA5M6UiG7P+a+LxBdKH
-	OQ3BhM/HUGACUx0/7WH7zxxELxrQHD/pKNJr0A==
+	 t=1796226187; x=1796312587; bh=/eb+zEA2daZo33312AI0NfNM6Qdu3lGc
+	lFickkF2cqI=; b=ugbhp0vjsna0bDx1JGhNyHoUXex+22j6elUsqF6YYGwAO8J1
+	ynKB4y/Xv5ZEZsEqpHis4GMrDvRTrbW5xPSuit2bvyaLtGBAKUelNPSCL0zLUOWa
+	/ZsiGWXxpG44jmK+KTUWETs03ez5FGNbjVcHu1m1lc7yjOaCvvcJiHrhI1725qag
+	yJ+OVMbY5VN7BtRi7foOTzd2qCqBtvfbXDMXX1/7HpOOj1p4Zha1IwV/N6O2Gh9X
+	8ZbuWPaB2Map/VP5ilooDmuayyKVE11SrcEwFMVZDNnbDvofYw+BB3ha7xqiHSRD
+	HqzMJrI5/g/5hXpAxCDzTEYp6k+klE/0KoR9OQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796226181; x=
-	1796312581; bh=V8+emnqN0hT+WBVWBCuoQBidqktWNKXNdk9O4NpfWeY=; b=U
-	4AO12Sp7etUR4SKPUAhwmA0mjpT4zPlsId8Q2he+wk71hfFczvfW9dDA38yOa7ec
-	fH7W4MIppx1JgIPkf/FGO7YLF3Ix2MXimo0xUJA9DWzzfGnNgn+5hFnV+JP4CxV5
-	GkdvUvCoQdqYv7dchSYR4Tx+lmD1y8KhzEblKENRm6K4OtiV29GznD0IxMBu1Hi9
-	mUo75V8N7zPhBTeuGRoQEiI2/r0FscWb7omW6U7UEbAYkbxoadBO5tdsKlHdVp54
-	HgxvpivVJII05cZRMeFqQ+mngdGZnW3toaHq/pxWN1gvdiLrwIiqOfygFyfM4uR7
-	gSE1zklqM2S0SjBvqrRNQ==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796226187; x=
+	1796312587; bh=/eb+zEA2daZo33312AI0NfNM6Qdu3lGclFickkF2cqI=; b=e
+	vpPiCPcyVSm2Um+x2vk1ltN3f/lWrq98lx57Rz+wStROZbMX4RkLyEd2cQWNZvR6
+	S3M42nrEUQ7wPZ3TyrapvFEQYQK+VYUzjIqjmSrILGgVD88AO3d5BejfD6vKd5vr
+	xRVgka9YRrbtrRHH3fQow8Y5khl3JGPHg6hC0pCIqu4IeTXYcgaPfGRbQnRXKd5R
+	We+8WH+C4MHhv6cXNywLz/Em9wb8ehp6nzHwtKPKyhXtHjbS0TbXOzwBQ6H+BR/Q
+	2Ibt2JKsRN6yCByra7CMD4M7TUDkzyfGNlZDISyKs6a99Ub5JRPtPmdMRYcZQ2fR
+	0fSAWSFZK+9tpBCELC40Q==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=matheusmbar.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796226181; d=matheusmbar.com;
+DKIM2-Signature: i=1; m=1; t=1796226187; d=matheusmbar.com;
 	mf=PGNvZGVAbWF0aGV1c21iYXIuY29tPg==;
 	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:gHzuN3pmwtCzbFjuBc8WMRp2qImENZYi2Q4pkFP+IPHKEWU
-	AjFXliAPu8rH2bunzNzg83ndfmhdhFVY/A+jRDC10IRT/SJhyU9nHPREEyWuwZFc
-	qnj4bKub6d9piPSYaKYChyGYe2MnxHfQeP8BgzQHb6/UpRhxRKoCXQS1Ga5S/RAC
-	OW+qP3hZMJKnM4eqcr/28jNoigU8vnfMDbOVN/zsKudZVxac5ShwvXSsEAB+vCFi
-	UmZr32yOXXyT1CpqKWVwbrJrYTnuo1uFAlLq+DqtPVCTno7CcMy6XCndneCaVazv
-	KsGAangNE5h1njX2lxMc/WoYlbZQudLZ+B4YJ+Q==;
+	s=fm3:rsa-sha256:CsM9NulQRKInR/eekropPKCgeI0DyAPgK6bDpwpur6xLHar
+	tc8sZqz0jDs09bQeMvzJdJ//Jeo0MVa4AIXgDzHOtCphSY5ozsNubBp3dIofS3eo
+	0d4HFbvSwHoOqc5AOJiafV1SCIQyKU5aEPQm6dM7arcFAKlshc646OWUIktf0AOT
+	nQzFi9sk2IVBY+HJgY42mCsgml5QeHewZwnndZsva+xt9Flkn9ebdJznn2lvFGEE
+	YxI6PuEZMPpQJeSrDabU1SrS/1II202xm4XvWZhBB0xGIYtroX8aFT0wWyp4aTU/
+	DWOqv9KWgH1XbDwpqsz1GGLmA6KxY0bfloJDBFQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:niSo+aMMrblukYISofqBAwA3MO8PLrtWSwX3VIOn9Gg=:1sBej5odV0oiEPC164/hTzfa65s1zEuc1arJhxRSUcw=;
-X-ME-Sender: <xms:hDwQa3Dro3wrjFJRBPWG3Z6jRFefuF7rn6TJnmJkSW1bpsmi164Cbg>
-    <xme:hDwQa5axdnmHuL7kSlBQ61N6nnIz77XmHvXcwOFQEpWBV4vaoRaSIPzoZlCXY2MLa
-    -5jbxUUzgz1-yFUUXPqAefgR1hIzZ101MybifviG6jyExjXxB04T_4>
-X-ME-Received: <xmr:hDwQa_l7KfV5f210HSPmM5j5w6ouHJBiDIG2asGbpxwy2yIjqoabUhQpwrIWMts>
-X-ME-Proxy-Cause: dmFkZTE2NmWmSwNF1Klf5caeJy5dfRsAFk6wPkn4gO/4y+v5Ub/W7lTzPVT++shUdrtS2I
-    Tqv3zxjzdKlW/ztdDTnvhqI1jbrVEttpiGn5jigV0cUJhC2v6iZ77iGlERgCgnaqzbLeHL
-    9CRwBYv1wRirs7pnyJLOHcr3Xw35rBdykN/nwntvl8SHq9TNeSNjZFJV47El0+VqcWFnEi
-    uI/AqrScW0KbANQxhVo3k6OJLwKvU0c2vu9+UfiP4P3p3yXGJvIUczouNmeZVvfQGzBI2F
-    ky7DcCvzrFAtxGR2mjHXKxI0E/rYw8JkjvFoeO0KNuuC9UiVESmNZlqmFnGzFvngf9WtYX
-    eqdRAq8+Cake/vDhXqRuJnX8eJfUt5c0wi/xFgJe6HPZ4MWKoH67EznrWIUXrpOmi/R9fA
-    66Pky4T5gB3KNX2dQLrL+xyTUDPDnwBpiD2as9SJpPZYUtCFY3/t16rbPPxpxvjHhvFgzp
-    X8cbNQpOIR2dA/YWAxmIzkVfpBX65PiplppNBF1qud3xzRNsbe9bJnsCx+3rgP38e0DLBa
-    ZlGunFgOIuBE6faeCEyaTddWuwDhThoJ6KgPbPfi04k92dlFlU6LyNdmmqKbEUpPvm285f
-    y1srdIBfZFnZj3cvyW4ue7RiwX8qpbJpiT7pNbtKHXB80UcrtXsLY3vgM6DA
-X-ME-Proxy: <xmx:hDwQa-rpyJxzac74KEpL6yovp--hv8Dg-o-JoqnFu1J6Kp5ww5jrwA>
-    <xmx:hTwQaxAOvZv-nSpdWP1cwTCK7G72PkZnEV-Byc1qPgPOwVO9EhomPw>
-    <xmx:hTwQaxGajzOL38UUWQXfXgQp3ZoRRC9mfRNAQFWYnttDsAvHdKDqDg>
-    <xmx:hTwQa711xgTk6ucLBp9VJJcpdBTNcPYD9orhPWU5HpdFueZ_6qfuKw>
-    <xmx:hTwQa-9Mie8fvweKno6RG_hFfTlaIhasBI5stTSSbbedTIwI59n5UzKG>
+Message-Instance: m=1; h=sha256:alcJ/yowuBmr7p9r2E3JIZ6rnBn1ESz9htVUu2SbIPM=:aAEdFQY3GxAuQJzAm/mEL+7Rndob/Ge34dr2qVBqVe4=;
+X-ME-Sender: <xms:izwQa0hvM9o17PFoyEByeePWgf0hcQkX4b_SrtV9CCl_3NDmNIk6tQ>
+    <xme:izwQazCJQ_33x4I7bK6ggr14bTSdg5DAZyq_WjGjHuU_zVBlVhxzIM_aYh-TZsYfy
+    wWn3DEdFMy18HZzu-5jucJ7P_BMvgj395Z2j3SgR0-BWYhEgK6trZ5x7g>
+X-ME-Received: <xmr:izwQa27yAi_ObBlmA_EhAjBPcezZzPesU6lMTbe4Kf1S1IbK4ld1_wJ_8P_-4Z0>
+X-ME-Proxy-Cause: dmFkZTF028PYOWlzFr671xCAbWgkgvsq75hfJhx+ifKhWimXufDRoKBkuOreu5E0zOzIFv
+    g9MDlO6ImLrgx8ME9dbFyWh7N8rhiHcZfRZZ073MrGBiV87OmjIPluLp9okApem05c7Qcm
+    bV7wIB4PgjphsZ8VLBohn0ns/HUHiTNg122MjnOhd4UI3HdSvCJddAWhC2GCNQGTI9FT60
+    dof6MdSNyzTnzd/vUT81uzc+Yns6aBP8/D+Hc0yLEb5VB3GqN7xnNOj/w5H5WbK3YgpGWY
+    wLhMZB+daqpz52uDLz8sCC6bbnHtIj0IHMjgYW9KC9BnO97MyO3/lNHAH3NjYxgYjA5olf
+    MppUXZd69Ukq4kkh8MlOEhk9Lv+1FIrvHA8ZwsAhrMXmJ5jBCF4XYpRp99U4BxCitVwJ3b
+    G6RxkJzSXEZAavY3AfMl6yHFC1WhF72bRHYwPwRMPRO2AR4cebA6AAGsDgU6nAw/dER0rs
+    kzm0ySusWaJqEj3Ug7Am2VFv7319ecgtPLeqWqG2skE59ck3vPRQzvRYCuAmh4ho/zKfTz
+    6bJCkqg/m9jUkAygQ8/MCm8K1hfpiQoeXWFmxQsWSvnwFly5a2PnCLppTwg4AFIZtnggQW
+    jUiJ2vHRarrXM6k0hNUKmPd6S+lAVCST96HYLpKWrMWqdzYIiyCLcQztHKSg
+X-ME-Proxy: <xmx:izwQa4Ed6k0GCubIqt7TEu8ZRSy4SbRrEOjIFoHskjEkAhqRFfPz2g>
+    <xmx:izwQaxA4lx0a78fgaINmnhj7pab7-c5HNvyDHUW67Jv31e6h_Yf_vw>
+    <xmx:izwQa9zE-WaA-bCpO8sUZaIPFFk_VI47I80waobgU6wwJxRWqxA8kQ>
+    <xmx:izwQa169VHkzTLNaT34iut38LlGu_kANllxKgQBLCcJAper_QZHLOw>
+    <xmx:izwQa2MYxG1dFCTXI_1lx9j6qHQtysQwWPU5fC6Pxjqq0kdBPye1Py32>
 Feedback-ID: i91de4862:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 10:42:54 -0500 (EST)
+ 2 Dec 2026 10:43:01 -0500 (EST)
 From: Matheus Barbosa <code@matheusmbar.com>
-Date: Wed, 02 Dec 2026 12:42:19 -0300
-Subject: [PATCH 2/4] arm64: dts: ti: k3-am69-aquila: Add GPIO pingroups for
- the Lotus Carrier Board
+Date: Wed, 02 Dec 2026 12:42:20 -0300
+Subject: [PATCH 3/4] arm64: dts: ti: k3-am69-aquila: Add label to ADC node
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -122,7 +121,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-am69-aquila-v1-2-b0cc598db8e1@toradex.com>
+Message-Id: <20261202-am69-aquila-v1-3-b0cc598db8e1@toradex.com>
 References: <20261202-am69-aquila-v1-0-b0cc598db8e1@toradex.com>
 In-Reply-To: <20261202-am69-aquila-v1-0-b0cc598db8e1@toradex.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -130,108 +129,45 @@ To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
 Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Matheus Barbosa <matheus.barbosa@toradex.com>, 
- Leonardo Costa <leonardo.costa@toradex.com>
+ linux-kernel@vger.kernel.org, Matheus Barbosa <matheus.barbosa@toradex.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796226155; l=3128;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796226155; l=999;
  i=matheus.barbosa@toradex.com; s=20261126; h=from:subject:message-id;
- bh=l3jqsBuuz2FfelMud/7g54z8AOuYe2YTIUjeMr3PsTU=;
- b=SSAGQKboa2v3ukX5X0LqKi2ACh9MTVE4OdDvX6ZE9HDH2agR4uUo6dQuecdg1GVnhr2VEKsBH
- yXlGlWmXUe7CmWtL5FP4ukQkGl+jgBtSeDoj/dmuxKUfy3WPEj0h0OU
+ bh=o3DoKlc+4wv19dpm1pv4ldFTzhoP1w/bBIqBibD1Rlw=;
+ b=eT8I0UUP9VyzO80JrZvXa8HppaKH+ICdLIKQAc/c2vx3DC8qz4MtxKhyFd4f5iU/P8DyjXSrQ
+ xzIxDyweVP/ANbTPIlt+HS1yJjFJrb8FLhz3pp9Of41jDGcKGEgQWu0
 X-Developer-Key: i=matheus.barbosa@toradex.com; a=ed25519;
  pk=nbRbrhyVEeV4PdOEJwdbmmXZlxYfdmLcWcWWHCJsIbQ=
 
 From: Matheus Barbosa <matheus.barbosa@toradex.com>
 
-The PWM_4_DP and I2S_1_* signal pins, except for I2S_1_BCLK, are used as
-GPIOs for SFP+ low-speed signals on boards which contain an SFP+ cage.
+Add the aquila_adc label to the tscadc0 adc child node, so carrier board
+device trees can reference it as an IIO channel provider (e.g. through
+io-channels in voltage-divider nodes).
 
-The I2S_1_BCLK pin (AQUILA_B20) is used as an Isolated Digital IO readback
-on the Lotus Carrier Board.
+The label is needed because the IIO channel provider is the adc child
+node, which has #io-channel-cells, and not its tscadc0 parent.
 
-Add pingroups muxing those pins to their GPIO functions.
+This will be used by the Lotus Carrier Board to monitor its power rails.
 
-Co-developed-by: Leonardo Costa <leonardo.costa@toradex.com>
-Signed-off-by: Leonardo Costa <leonardo.costa@toradex.com>
 Signed-off-by: Matheus Barbosa <matheus.barbosa@toradex.com>
 ---
- arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi | 42 ++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
+ arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi b/arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi
-index caedff90365d..c2410fa3d23e 100644
+index c2410fa3d23e..e6da45d62970 100644
 --- a/arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi
 +++ b/arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi
-@@ -278,6 +278,13 @@ J784S4_IOPAD(0x034, PIN_INPUT, 7) /* (AJ34) PMIC_WAKE0n.GPIO0_13 */ /* AQUILA B4
- 		>;
- 	};
+@@ -1566,7 +1566,7 @@ &tscadc0 {
+ 	pinctrl-0 = <&pinctrl_mcu_adc0>;
+ 	status = "disabled";
  
-+	/* Aquila PWM_4_DP as GPIO */
-+	pinctrl_pwm4_dp_gpio: main-gpio0-16-default-pins {
-+		pinctrl-single,pins = <
-+			J784S4_IOPAD(0x040, PIN_INPUT, 7) /* (AF37) MCASP0_AXR0.GPIO0_16 */ /* AQUILA B58 */
-+		>;
-+	};
-+
- 	/* Aquila GPIO_02 */
- 	pinctrl_gpio_02: main-gpio0-17-default-pins {
- 		pinctrl-single,pins = <
-@@ -299,6 +306,20 @@ J784S4_IOPAD(0x054, PIN_INPUT, 7) /* (AD37) MCASP2_ACLKX.GPIO0_21 */ /* AQUILA B
- 		>;
+-	adc {
++	aquila_adc: adc {
+ 		ti,adc-channels = <0 1 2 3>;
  	};
- 
-+	/* Aquila I2S_1_D_OUT as GPIO */
-+	pinctrl_i2s1_d_out_gpio: main-gpio0-26-default-pins {
-+		pinctrl-single,pins = <
-+			J784S4_IOPAD(0x068, PIN_INPUT, 7) /* (AE38) MCAN0_RX.GPIO0_26 */ /* AQUILA B22 */
-+		>;
-+	};
-+
-+	/* Aquila I2S_1_SYNC as GPIO */
-+	pinctrl_i2s1_sync_gpio: main-gpio0-27-default-pins {
-+		pinctrl-single,pins = <
-+			J784S4_IOPAD(0x06c, PIN_INPUT, 7) /* (AJ37) MCAN1_TX.GPIO0_27 */ /* AQUILA B21 */
-+		>;
-+	};
-+
- 	/* Aquila USB_1_INT# */
- 	pinctrl_usb1_int: main-gpio0-28-default-pins {
- 		pinctrl-single,pins = <
-@@ -313,6 +334,13 @@ J784S4_IOPAD(0x074, PIN_INPUT, 7) /* (AC33) MCAN2_TX.GPIO0_29 */ /* AQUILA D25 *
- 		>;
- 	};
- 
-+	/* Aquila I2S_1_MCLK as GPIO */
-+	pinctrl_i2s1_mclk_gpio: main-gpio0-30-default-pins {
-+		pinctrl-single,pins = <
-+			J784S4_IOPAD(0x078, PIN_INPUT, 7) /* (AH37) MCAN2_RX.GPIO0_30 */ /* AQUILA B24 */
-+		>;
-+	};
-+
- 	/* Aquila GPIO_18_DSI_1 */
- 	pinctrl_gpio_18_dsi_1: main-gpio0-31-default-pins {
- 		pinctrl-single,pins = <
-@@ -369,6 +397,20 @@ J784S4_IOPAD(0x0c0, PIN_INPUT, 7) /* (AD38) MCASP1_AXR0.GPIO0_48 */ /* AQUILA B1
- 		>;
- 	};
- 
-+	/* Aquila I2S_1_D_IN as GPIO */
-+	pinctrl_i2s1_d_in_gpio: main-gpio0-49-default-pins {
-+		pinctrl-single,pins = <
-+			J784S4_IOPAD(0x0c4, PIN_INPUT, 7) /* (AD36) ECAP0_IN_APWM_OUT.GPIO0_49 */ /* AQUILA B23 */
-+		>;
-+	};
-+
-+	/* Aquila I2S_1_BCLK as GPIO */
-+	pinctrl_i2s1_bclk_gpio: main-gpio0-50-default-pins {
-+		pinctrl-single,pins = <
-+			J784S4_IOPAD(0x0c8, PIN_INPUT, 7) /* (AJ32) EXT_REFCLK1.GPIO0_50 */ /* AQUILA B20 */
-+		>;
-+	};
-+
- 	/* Aquila SD_1_PWR_EN */
- 	pinctrl_sd1_pwr_en: main-gpio0-52-default-pins {
- 		pinctrl-single,pins = <
+ };
 
 -- 
 2.53.0
