@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207677;
-	b=VVFcy73j1WExLA3dsFiHXkpNbELhwvRmQhs3TBrPKyYoCKWREao7NwCnZRtc8Ux0K/yB
-	 QR/mziEfHQ4/3syBry2MEJ/Cfkr9roEdh6S40DQ77ZyETtxEPMPJ5/WHuxp7EMicdxkPs
-	 by/BbyfJjpjR/UpDOVNr7xOXAzB2uyEGVCA4IHIqxURpALjdlt2grAeYcH/5Ec2xWfw3U
-	 l+zmEu/ru5i98VLKRbgnTew7h6MsEE/cscz4vvuWUomT4JP4xEMSJR5yFwIuYLqgeUitA
-	 Tnah4nn91Ik5J0bXOtR7JBhgpsTLm1JsIOTbVGhq/DX/qnor3Wa3Qy/Yriv+Y+0KoXw==
+	t=1796207678;
+	b=Dwcrc/gV2QG7lQijwa0jpeks/x4y7atoBVGNAoymjEGS35M4pRI6Eb6JwrTZxLESphp4
+	 xIyWK/LQswRVJR65MyCD3u5Yq3RpMUyOMUh2rAfCwAB1X9irkGnRpyGWetEDmdaylC7Er
+	 I+N95IKHnd3R5UjWNxuN9Q3qb02MtXMjWNM7GcdiUiq0e2jZqq6RpuaIRdxiFHxmWoDES
+	 W1u9j+oqcaP/Hn4tSaO1IlTJbkOCkB0HldB4TUmyv9VT/3iG0o2L2r6YNcVUrUJgq9QEa
+	 cHldgUnpgfo3qdQpDWi98CyLJQgvVSSbA8kaZMJgFI3UE46KN40iQtMBHKgAKqauv3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207678;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WVXoTBiNn3sFKbtfZ7T4sRe1XzsTROsFjJjqwxMWZh8=;
-	b=AyFfw9RUYppJseczKOv9G9pb8JJXnQfAh8kJ75IM/sB8uA7MvZYn50NvIYjLXqMB8hoi
-	 nTNjjTzzk9LlaRoExWo1q5Q/a8xMROO0EBTt1IlbEk/qUD/5lc0CSGrmBd3KdTpPmMk6a
-	 SdOJG4p2tNwvjsi+pvBvpLn3JPurjet7DDjlHMnl36gwI3mLxll9tzwOYb2pML3DUFMyl
-	 nc+xxMeigHFzVhclxzGH6OR6CFuxTHDCNhuK3PPJi2yQRZNfBHgkVgl+/MMlVvlbxCUEn
-	 ZnqBYrHdyP+Dh8Tm8rIXlBJzxTPqg2ZEKj5exJv0SjA8el1dak/HCAA3jlzsZxUs/oA==
+	bh=1vGdXIKS/Ett+tmOvLMZ+kZE+GDOsyvc8coyXFL3Js4=;
+	b=iae6umtTG53gn31l3ImYn99LvvUIoKYsORKYvjHFKjl5b2/M0rm18tzgLOcXmYdR4CrV
+	 UFyYu4Gb1wYQIgj6GBp9mC6DSm57Zeh7+OoGrv7uWm3Vgm7obHjIZ2rbFdLeGPlALL+77
+	 WQ7h3YGXz+vQKfqxrp/WB0V0ZMkvpjycNnMG3UtRI9TQ4nvF8ChEnHwwZm1UekqTFyBRq
+	 XDnuzkFsu0JFcd1s7SAMgy8ziPUuVRW2xB+XmxbtB02ejdibHhiKpFXzMSI5XfaFL5s7s
+	 0URS5J0ZY/Za1dWKrHvRPyvwblKwzkSmZOji/iQNhYQz8HLfsWL4IL4Z+0VrUVftlbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aheymans.xyz;
 	spf=pass smtp.mailfrom=aheymans.xyz;
-	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sCH5zCiS;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=S2Sp5IU7;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A1E60A2600
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:34:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8A1E60A2600
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 971F260A261B
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:34:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 971F260A261B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=aheymans.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aheymans.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sCH5zCiS
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so9056798f8f.3
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 02:34:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=S2Sp5IU7
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso157521155e9.1
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 02:34:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796207675; x=1796812475; darn=vger.kernel.org;
+        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796207676; x=1796812476; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WVXoTBiNn3sFKbtfZ7T4sRe1XzsTROsFjJjqwxMWZh8=;
-        b=sCH5zCiSctcNEhJgo6J6+iPfhugspm1F+B/r5dvtiOmsNelR6Ivlh2Zq6vtWkX4ytw
-         6ZhwmZZuM/Q1oIsvvZqje/zR6C2C48jmyL27eXwP0VaJmFsCu2aem7t5neSxbBWvVWTf
-         ikH31KnXupzqbD/f4tQ3wOC4k/cNE+gsfGvl8AtuSuRzD/VdMRJX62lXujm0Vyi9I4Na
-         XySdASiYkeUCCVIktENYUPi8bLChSXSIfbSnyKeSc2epYQDOPAf3/1fl5twVI4mipRkc
-         0yGtdIyRTgrzvfZTji2UFD0oTlPDUxfb/WJ/zoqapqpVm6YjR+RFTowxTzJnscFPQUtG
-         1ljw==
+        bh=1vGdXIKS/Ett+tmOvLMZ+kZE+GDOsyvc8coyXFL3Js4=;
+        b=S2Sp5IU7Sg4by1m0ok714ON2u6ZZnRIkN8EvtgmdzeKa7RK7K3Cj5hukvsnM6H4gQA
+         AAYYyUHcTKmvKMpTyAo99N6qHrequlQxxoFIsXX173sA70euDO78fntd9gYPjkXG50Gl
+         XKF2xv/cYXNUOJ/icPMUB5VUyZH9i3shgJdDJFdfAj/74CazuCJ28wxNi+4bAZG95//N
+         HGFZAP8qLUwvll02ySl2j81cIYfQvXDrQ7SL8ymJ9QjcnVuksTdeFe0IAODZ/mYtbUQq
+         Ocrsodm1bLERztkj6fLTckmFH/PoF8STpCRZDa/I5v+yTuAUj0c8ADU+p+z19HwJHxuz
+         35uA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207675; x=1796812475;
+        d=1e100.net; s=20260707; t=1796207676; x=1796812476;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WVXoTBiNn3sFKbtfZ7T4sRe1XzsTROsFjJjqwxMWZh8=;
-        b=icUySH0QKFqJwPzOgVSwa0WLyyhlwYBZSoMSEeD/gGI22EccSYz9CC/MsGcifwZBNT
-         JcRWxhxkZewyRZUpK9QptmwiFcjQZuwCqIcWpS78PNJIvZJ0KOlRF5/uz3Ibz4BWAMtY
-         1+Td90I69aY1L0jpUhB9/dJ2NhKN6yn2qX2jHatJJbJUi14RrHgSNkS0zl8iszyk+QtR
-         rOjcZFT0ohNC00VMWsE9j0l7ucFDeC004+O+HsY3dTCQFelVnzvTttCwohF7ZiVAAaap
-         D58jXSIrxnCwm+Ne6Y8a/HQIXge/CfGbiA1pfAWSp3rJ+5PSMWWt321bAFfCSfyePriy
-         FaLA==
-X-Forwarded-Encrypted: i=1; AL+hErHnIQ8h02tbvQQok2Io9Zrqqt8PoY2qJzZvoeTb7zS5uJHZs74DWGvoNvAN3CDbVPgAMOgm85MAhUEV@vger.kernel.org
-X-Gm-Message-State: APuU4Z8FtShANPwqSZ7Xbkuz2oxGzQQ23tx94STuq4+o8kV9fSLMqrmt
-	/YjksBJX/RMFMMitS5D51VmY+n61LNm6GqSHEukOi8q2RaTBUMjWX7Qjj0xtApanvWo=
-X-Gm-Gg: AZFdTZdB7oHBM0e1nO9NeCOJZ266XsNaqftHnFHEIrJC0F29hT1LI8BHBi1Z+JKlHCK
-	0bKHlHDO2qlO2pGs2NgDLkgdzqhs3vI2BvZm0At5W4UwhkjluWh4MRQ6Y+HWYRL1ggZDnKM6vk7
-	Tdn2dKaIMh7PnWr7RW8BESL8p4VNgLsC4zGcOpFezuYX/aOaC1PlugL8j6RpbAgSm1Mg6ui6lxl
-	2xoxJEXStam9QMdpjdmG344tHHsjhh4wEL7yzcj2w3suwIwvwIJDIQNzJAZyNMQro6AENCoH4YV
-	5/8FlPN0ktv8UxMGF6MNVkMGH6aWv0gpGpRbBtNUk0S0wrs1sh+u8iivt3GTvBCtIibQFD1Liew
-	DJ5bWeKv1dcLoGQDF4IkSIqrFk4cst4lR1ogfdW83+5bBrmk2nCp5Hw94Uw88p7iEGN+BVIRSBJ
-	1WLkbJEd8TIOOIUGSTYALQBYIyl3/YgGLcU/nZJUIsQoy+fjqEeygjiGuqVqzS6e556EV/G6+ZO
-	FBeSAkj2K+EQpneSgX23DzBP5cEDbhjCTAGrdxxGumvomxLxaPU5ynEfBnMKVx3Mo+VjD4Y/ZB7
-	9k56CRXaGZN1nVqh2oHWb1iGaDdOduNT3/D0cI8bLLoYP13ZdGcSOCH3demlEGOtDobuOouwT7x
-	xDDpMlSN5SLRfCi6w0s9QGP0uAaw2jCyOSKeNcnOHAILeHhBFlP6KXkpj5JepemlVDMtHZtzS+1
-	pJF1r1/WgkEaRZF05bnmlW3D+bxfgqTRvzbEDLqlqZHnRM88+v9MJCpLLcC908q9H+Gg==
-X-Received: by 2002:a05:6000:2c05:b0:48e:870:7791 with SMTP id ffacd0b85a97d-4abb18cbe21mr76892681f8f.26.1796207675037;
+        bh=1vGdXIKS/Ett+tmOvLMZ+kZE+GDOsyvc8coyXFL3Js4=;
+        b=IL2qxSTtYbtv9Rl2H2LihFkdETQq5oQtN4nWKrNjmYeuqAP4S+1+eThXu6nmT84wSO
+         hvHfJZMQVkmODVxWrEuhPn527mL+ECM4PzKDchZJ+Rwj4FncRkC7PtWuhzTzmMp+zbk6
+         mL2tLf6yZwjWzKX2DfW5Rv8f8IYwxeHcPJcA5neHAb/1g1fhTSrv4fD7Av2gqqU4568w
+         PoK253Ow/eGXTkrF7N+IMg0dV6fUZhT7ZIhR25qAlhHL8Hcessxu07KNQUQE6LWHCzqM
+         E6JIYXxGxxl1Ec5DcWSh8fR1/zJ6KY68IlQyY6RgnTGhCWxzIJSdOshc5is7R5nabHq9
+         jyJg==
+X-Forwarded-Encrypted: i=1; AL+hErGZvybTq3wParHBL3LUyiTp+fh6rbDdQPKgRysGXphr4KEEdWRlfnMSzy0wPYXW8YsESyzuXzvp8zzk@vger.kernel.org
+X-Gm-Message-State: APuU4Z8TPhd4aT9NKLMfwF/tsZmrmGY1+fOMfr4ned9ox8oC0Hoo5OAt
+	izxEUHY3NCRP1WsZitQDo4vmdid6txhTuWzGhcBLIJreWoRxRVt1JCiQJ2Jn0H4rhqg=
+X-Gm-Gg: AZFdTZcHwRqEIpVrtiIH8L5MDQTFvFoLT497tfbPS5uzreM/OnLMVPO3SOBpcn+pXyN
+	K6LCBYXPbgiwn99m6+MaqYJy73JGa5+fFL+K2R1VYgTM/g6Fu9Wnk5tmJNlxL2okNAf3fKLJ2KZ
+	ZR3qGeTZjQp3CfPY50dzY5sthUUVrHCQHsZVpr14D44SjxzcNNw2yLHu9NRF+hjfiaGQn5fO0di
+	v2uUJf3e3MTzYskX4CiaznIlBqvrs4Yd/iuRdEFtH0oWWybnuAVhKK6YeRe4CbYACg8k0R1b+Ll
+	Elb1MvsfTDRd4pBqkXFolUlR/cUx/bvdSLlRxXEvagVsM+9GfGXRpSqkrKucJSTyAxPkbx+h5kW
+	ulF75idNUHnbhsZfslX4SgBnSHA8VHnkpuy4soAZdgKp1dE/5YhhPIvI4/UtwiD2ucLcSR+Lci4
+	WJ+z09m6JKFP3qb3VgdiJvi6SuckGahr+tzu/5BbRR07Q4vwbBkpvXHZ4gjY9rh4SGuazMkrtfm
+	EDuiRh3STc4zZesrDhk0Ia5W4eJTU70X7nLDak+NctDlUeORB6k4YbZhzPVHDd6n9OzqVrvyFeH
+	/Ffdsa0204XKWYYUli/S0W3WHFM7fdovuuH+hi4ebEqZ8CShywyxfhq8ju4DbCY7EoHN16bJZUo
+	hzy3H/B7XQ+lDXzUoAKGJILWcy+Pgo6KyiIZVZs3z55yLm+YwZKM0Tf13phUT5qyMFQmunAOtFq
+	qutoj7eT3g8mFrmPqotZBXPTeyuz8b9Ip6EL+0YhwrL4JGB4DkllwqVnfRm0oYdG8vLg==
+X-Received: by 2002:a05:600c:4755:b0:4bb:7033:de79 with SMTP id 5b1f17b1804b1-4bb8881dd02mr827718205e9.35.1796207675871;
         Wed, 02 Dec 2026 02:34:35 -0800 (PST)
 Received: from localhost (2a02-1810-b422-d400-cd2f-cdf9-6b2a-3429.ip6.access.telenet.be. [2a02:1810:b422:d400:cd2f:cdf9:6b2a:3429])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb42absm75374594f8f.1.2026.12.02.02.34.34
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a12acsm1098961005e9.8.2026.12.02.02.34.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:34:34 -0800 (PST)
+        Wed, 02 Dec 2026 02:34:35 -0800 (PST)
 From: Arthur Heymans <arthur@aheymans.xyz>
 To: linux-wireless@vger.kernel.org,
 	Johannes Berg <johannes@sipsolutions.net>
@@ -93,9 +93,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	Pablo Mazzini <pmazzini@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	Arthur Heymans <arthur@aheymans.xyz>
-Subject: [PATCH wireless-next v3 04/12] wifi: cw1200: unwind GPIO interrupt setup on error
-Date: Wed,  2 Dec 2026 11:34:23 +0100
-Message-ID: <20261202103431.3727508-5-arthur@aheymans.xyz>
+Subject: [PATCH wireless-next v3 05/12] wifi: cw1200: unregister from mac80211 before freeing the interrupt
+Date: Wed,  2 Dec 2026 11:34:24 +0100
+Message-ID: <20261202103431.3727508-6-arthur@aheymans.xyz>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202103431.3727508-1-arthur@aheymans.xyz>
 References: <20261202103431.3727508-1-arthur@aheymans.xyz>
@@ -110,76 +110,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If requesting the GPIO interrupt fails, the wake reference and the
-card interrupt enables remain set. Drop the wake reference and restore
-the original CCCR interrupt-enable byte on the error paths.
+Removing the device unregisters the hardware from mac80211 only after the
+bus driver has freed the interrupt and cw1200_core_release() has disabled
+the device interrupts. Unregistering removes the interfaces, which sends
+WSM commands such as RESET and CONFIGURATION, and their confirmations
+then never arrive. Each unbind of an associated device waits for the
+command timeout and ends with:
+
+  CMD req (0x0009) stuck in firmware, killing BH
+  [BH] Fatal error, exiting.
+
+Add cw1200_core_unregister() and call it from the SDIO and SPI remove
+paths while the interrupt still works. The interrupt is still freed
+before cw1200_core_release() frees the device, as the handler uses it.
+
+Tested on an Orange Pi Zero (XR819 over SDIO) with both the SDIO and a
+GPIO interrupt: repeated unbind and bind while associated no longer
+logs the error. The SPI change is build-tested only.
 
 Fixes: a910e4a94f69 ("cw1200: add driver for the ST-E CW1100 & CW1200 WLAN chipsets")
 Signed-off-by: Arthur Heymans <arthur@aheymans.xyz>
 ---
- drivers/net/wireless/st/cw1200/cw1200_sdio.c | 38 ++++++++++----------
- 1 file changed, 18 insertions(+), 20 deletions(-)
+ drivers/net/wireless/st/cw1200/cw1200.h      |  1 +
+ drivers/net/wireless/st/cw1200/cw1200_sdio.c |  2 ++
+ drivers/net/wireless/st/cw1200/cw1200_spi.c  |  2 ++
+ drivers/net/wireless/st/cw1200/main.c        | 13 +++++++++++--
+ 4 files changed, 16 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/net/wireless/st/cw1200/cw1200.h b/drivers/net/wireless/st/cw1200/cw1200.h
+index 48f808cdc1cb..6dc85ef6e0fa 100644
+--- a/drivers/net/wireless/st/cw1200/cw1200.h
++++ b/drivers/net/wireless/st/cw1200/cw1200.h
+@@ -293,6 +293,7 @@ int cw1200_core_probe(const struct hwbus_ops *hwbus_ops,
+ 		      struct cw1200_common **pself,
+ 		      int ref_clk, const u8 *macaddr,
+ 		      const char *sdd_path, bool have_5ghz);
++void cw1200_core_unregister(struct cw1200_common *self);
+ void cw1200_core_release(struct cw1200_common *self);
+ 
+ #define FWLOAD_BLOCK_SIZE (1024)
 diff --git a/drivers/net/wireless/st/cw1200/cw1200_sdio.c b/drivers/net/wireless/st/cw1200/cw1200_sdio.c
-index 1894359ee9b4..dda201e69735 100644
+index dda201e69735..4f4bd668ebd2 100644
 --- a/drivers/net/wireless/st/cw1200/cw1200_sdio.c
 +++ b/drivers/net/wireless/st/cw1200/cw1200_sdio.c
-@@ -143,37 +143,35 @@ static irqreturn_t cw1200_gpio_irq(int irq, void *dev_id)
- static int cw1200_request_irq(struct hwbus_priv *self)
- {
- 	int ret;
--	u8 cccr;
-+	int err;
-+	u8 ien;
+@@ -359,6 +359,8 @@ static void cw1200_sdio_disconnect(struct sdio_func *func)
+ 	struct hwbus_priv *self = sdio_get_drvdata(func);
  
--	cccr = sdio_f0_readb(self->func, SDIO_CCCR_IENx, &ret);
--	if (WARN_ON(ret))
--		goto err;
+ 	if (self) {
++		if (self->core)
++			cw1200_core_unregister(self->core);
+ 		cw1200_sdio_irq_unsubscribe(self);
+ 		if (self->core) {
+ 			cw1200_core_release(self->core);
+diff --git a/drivers/net/wireless/st/cw1200/cw1200_spi.c b/drivers/net/wireless/st/cw1200/cw1200_spi.c
+index f71e71e06359..c08d1ce5605d 100644
+--- a/drivers/net/wireless/st/cw1200/cw1200_spi.c
++++ b/drivers/net/wireless/st/cw1200/cw1200_spi.c
+@@ -437,6 +437,8 @@ static void cw1200_spi_disconnect(struct spi_device *func)
+ 	struct hwbus_priv *self = spi_get_drvdata(func);
+ 
+ 	if (self) {
++		if (self->core)
++			cw1200_core_unregister(self->core);
+ 		cw1200_spi_irq_unsubscribe(self);
+ 		if (self->core) {
+ 			cw1200_core_release(self->core);
+diff --git a/drivers/net/wireless/st/cw1200/main.c b/drivers/net/wireless/st/cw1200/main.c
+index 5d569eeb353f..ee9fcecb0100 100644
+--- a/drivers/net/wireless/st/cw1200/main.c
++++ b/drivers/net/wireless/st/cw1200/main.c
+@@ -456,8 +456,6 @@ static void cw1200_unregister_common(struct ieee80211_hw *dev)
+ 	struct cw1200_common *priv = dev->priv;
+ 	int i;
+ 
+-	ieee80211_unregister_hw(dev);
 -
--	/* Master interrupt enable ... */
--	cccr |= BIT(0);
--
--	/* ... for our function */
--	cccr |= BIT(self->func->num);
-+	ien = sdio_f0_readb(self->func, SDIO_CCCR_IENx, &ret);
-+	if (ret)
-+		return ret;
+ 	timer_delete_sync(&priv->mcast_timeout);
+ 	cw1200_unregister_bh(priv);
  
--	sdio_f0_writeb(self->func, cccr, SDIO_CCCR_IENx, &ret);
--	if (WARN_ON(ret))
--		goto err;
-+	sdio_f0_writeb(self->func, ien | BIT(0) | BIT(self->func->num),
-+		       SDIO_CCCR_IENx, &ret);
-+	if (ret)
-+		return ret;
- 
- 	ret = enable_irq_wake(self->pdata->irq);
--	if (WARN_ON(ret))
--		goto err;
-+	if (ret)
-+		goto restore_ien;
- 
- 	/* Request the IRQ */
- 	ret =  request_threaded_irq(self->pdata->irq, cw1200_gpio_hardirq,
- 				    cw1200_gpio_irq,
- 				    IRQF_TRIGGER_HIGH | IRQF_ONESHOT,
- 				    "cw1200_wlan_irq", self);
--	if (WARN_ON(ret))
--		goto err;
--
--	return 0;
-+	if (!ret)
-+		return 0;
- 
--err:
-+	disable_irq_wake(self->pdata->irq);
-+restore_ien:
-+	sdio_f0_writeb(self->func, ien, SDIO_CCCR_IENx, &err);
-+	if (err)
-+		dev_warn(&self->func->dev, "cannot restore interrupt enables: %d\n", err);
- 	return ret;
+@@ -594,6 +592,17 @@ int cw1200_core_probe(const struct hwbus_ops *hwbus_ops,
  }
+ EXPORT_SYMBOL_GPL(cw1200_core_probe);
  
++/*
++ * Removing the interfaces sends WSM commands, which need the device
++ * interrupt for their confirmations, so the bus driver calls this before
++ * it frees its interrupt and calls cw1200_core_release().
++ */
++void cw1200_core_unregister(struct cw1200_common *self)
++{
++	ieee80211_unregister_hw(self->hw);
++}
++EXPORT_SYMBOL_GPL(cw1200_core_unregister);
++
+ void cw1200_core_release(struct cw1200_common *self)
+ {
+ 	/* Disable device interrupts */
 -- 
 2.56.1
 
