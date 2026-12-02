@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221319;
-	b=2KANGg3iUzs/XLqStGLr90GnbPdLqhXCqZuKlU14LJccFmQ9RTMMrWzafVuAGUAWOHiV
-	 7nC6hlTVorBJjJGBons9T+gBnaDtwPCEFoIVU+WWuL8N6lXrx53KUIvDR6y0XlGoME5qK
-	 H9aMoUPl6NQLvBaDLBttsnGYgI7xls58jf8mrtR5ud19A2+ZnlQMHkG67QSi5jesdQork
-	 XNd8NouIxnHGbZNxHEnglNWvGQfH/0fnl0v3iHzi1dJHfLBBd2xIUMhzDZvqZpKmG+i9J
-	 F++oPmvwa6L5/i97Bkpm0LZwyNYDMui6WHJqDjVnS/ZTBhriX7AzxEsjB74e2bmDSFw==
+	t=1796221487;
+	b=q25k7fEBzg1j0xVZ2/5liUgbfLk5x+1xN+kj9Qpr1YqNkg7mvkvD0DaDah5eqBjG1sgX
+	 E2jh+qJcukuiY1Gfkneg/FabeoEIRrMdavbNAxFLSBpEjTpQFubqAEy1HGjSKJJH4V4xV
+	 eJS5DZwGbdZZ3Ac1xylZMPHjIu7yQGDY29uMrgjlODrscKo+O1ayGJT/HolTlxyBDtPrL
+	 DViT3aWxYw90FXyb2DZXILkktHpJd6VH5Ma0hNwWFN/H7mqR8I83RPus8LqjhKdlFMy9K
+	 6ej6w7/TNc8z/On30zYjJNAoKecuPI5Q1f5YopODj5A3qIY0DMc4Y8IcuynPHedf/6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221487;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=14h0rZIVaca9a4mruHQxzmi+/t1jzl31tw2KuhN1K2s=;
-	b=VZGROhR5VCg2kfmYNkiPdnKPWXLBpmrQFThuV4TKXisGbqhhaewsbu+VWzm6Hpn7zp40
-	 zKq5xknXZjHIvJptXrWRaJl1mekA5KYYEvYMGC0K279ZPMXdRjJMScSSjenF6V3WU4oHc
-	 qT8OwOka+xiDn0OkD3nI3Ag37YHhbfir3Bz2daKbkppLab0/whwthY3VrVugi8b7cDWcy
-	 iCHbZjDN4iIapLLZjLc3zMWOwSCEn34gj0/t6fU3Rb47kuTiQdCHlrkJxg/8leyw5OuwR
-	 fnEI0DT+UAD2mc6V8gkICrA3HPXSx8tVLOTB8LJtMds5SeTZOimkzvl50HuIif+NJaw==
+	bh=woDEB5e7ZZBXdqrcJKG7rMxe+42+fDFYlFYWxx2QNgw=;
+	b=hu6jl/d75haPkIV7FDljo7KnyWqP4jaRsmRm4t1cwMxaewLB75Abc26yBckWjo5l2vDD
+	 rXUlJv3/QFcdXDbf3xmFE5H8KhNojHrnYmG/Axuca0cNt3ZeZ8SuTmWz6KRnKGsnPTum9
+	 xouVYzl0MAks8N0uTViUG3/zV5eXiyhlMX6D29FmzSPYBCEgh72a//28l1edw5gdRpSYR
+	 Ep4jK6JVsfnBNdJ0ZfZZxurrMIyNeL8w65+1Lf6rrKAN+WnTKuXv/9n5wGSGYgIsCkwP/
+	 W0GN22EOMsK8n1qj4LT7xBx6pO4igrIFOgmpDaXehCfLGl7mQp9EbQ/Jb0SADVhezYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkITTB4w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1fHDlvf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C21C606A32F;
-	Wed,  2 Dec 2026 14:21:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B001606A31A;
+	Wed,  2 Dec 2026 14:24:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkITTB4w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B79A01F000C1;
-	Wed,  2 Dec 2026 14:21:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1fHDlvf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 393661F00896;
+	Wed,  2 Dec 2026 14:24:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221319;
-	bh=14h0rZIVaca9a4mruHQxzmi+/t1jzl31tw2KuhN1K2s=;
+	s=k20260515; t=1796221487;
+	bh=woDEB5e7ZZBXdqrcJKG7rMxe+42+fDFYlFYWxx2QNgw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jkITTB4wO8uAHk17nRVstxDm+qKqx9+0D721I7GSSufPqtU1UTL/kuJSqZYtPagMl
-	 7e4t8GsI2mjhTAu9bxy5QRHfLcRiEhrXf84KJ76HXXjkKT47Qr3X5D8c6ceJ1ONJpY
-	 Xa+DIcsX/gpLlSl5sZg0eTWYfCY1EKrl4r+IlC0jUpOzaHPDTX6qMMomu9PECVnhFY
-	 h7iQMYeHvDBuomZiClrIL4tVlqw9MmloJ2RteHtXoWO0deT/gXdPpLFKM30cLxWYwQ
-	 nTKVj30Qlzd0wYuGqbElUe7486/2OyU51Pi/hZov5ytCSi1W38kX28BBXzAbzUyCxa
-	 EvgyLxOjPMa5w==
-Date: Wed, 2 Dec 2026 15:21:56 +0100
+	b=l1fHDlvf0nVwuDjmwdo0WevNIFUb1y3RHWjPaDeU9o3L0S1UwKgwmIsgzEOIWOrAC
+	 QNNAj3twfweML8qrfcptohR3zKNDE6IXr07wZS1YWUwd3kOr45j+dTzU7m3RHoDwGT
+	 n6i3GrTaUUdteyy+32new20J3O/cjBgWl8NbK0+7wACxUqThWCMpb9qkPMBEOY+OpN
+	 FoAe55QBv0+Dpt3zgtf4W4PO7EbCyUTlw4jpeNrnxE5Phahqfe321EYlMn0XUXm8Zl
+	 tn3oUoZ6hUoGF1EhGQUVskaR5BSip/G0sHYKAtPnJxdBDMZFgCbBnb3niTaxxdqnjh
+	 s8/7Nr9zVNZig==
+Date: Wed, 2 Dec 2026 15:24:43 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 1/3] dt-bindings: rtc: Add Cortina Systems CS7542 RTC
-Message-ID: <20261202-tamarin-of-serious-engineering-64c42e@quoll>
-References: <20261201-b4-cs7542-rtc-v6-0-6ada0a6f6e1b@gmail.com>
- <20261201-b4-cs7542-rtc-v6-1-6ada0a6f6e1b@gmail.com>
+To: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v6 01/13] dt-bindings: soc: amlogic:
+ meson-gx-hhi-sysctrl: Fix compatible matching in conditionals
+Message-ID: <20261202-miraculous-exotic-whippet-23c18e@quoll>
+References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
+ <20261201-meson-drm-create-hdmitx-phy-v6-1-5ccdf57a6cf5@aliel.fr>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,31 +68,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261201-b4-cs7542-rtc-v6-1-6ada0a6f6e1b@gmail.com>
+In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-1-5ccdf57a6cf5@aliel.fr>
 
-On Tue, Dec 01, 2026 at 10:12:21PM +0300, Fil Dunsky wrote:
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    items:
-> +      - description: Alarm interrupt
-> +      - description: Periodic interrupt
-> +
-> +  interrupt-names:
-> +    items:
-> +      - const: alarm
-> +      - const: periodic
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +additionalProperties: false
-
-This should be rather unevaluatedProperties: false.
-
-With this fixed:
+On Tue, Dec 01, 2026 at 09:12:49PM +0100, Ronald Claveau wrote:
+> The conditional schemas select on "compatible" with a bare enum. On a
+> list such as:
+> 
+>   compatible = "amlogic,meson-gx-hhi-sysctrl", "syscon", "simple-mfd";
+> 
+> an enum applied to the whole array only matches single-entry lists, so
+> the if: blocks never match as intended and the per-variant constraints
+> are not applied reliably.
+> 
+> Wrap the enums in "contains" so that the conditions match on any entry
+> of the compatible list.
+> 
+> Doing so exposes the "phy" child node of "amlogic,meson-gx-hhi-sysctrl":
+> it was forbidden (phy: false), but some DT legitimately describe an
+> "amlogic,g12a-mipi-dphy-analog" PHY node under this system controller,
+> which resulted in dtbs_check warnings such as:
+> 
+>   system-controller@0 (amlogic,meson-gx-hhi-sysctrl): False schema does
+>   not allow {'compatible': ['amlogic,g12a-mipi-dphy-analog'],
+>   '#phy-cells': 0, ...}
+> 
+> Allow the phy child node for amlogic,meson-gx-hhi-sysctrl by referencing
+> the amlogic,g12a-mipi-dphy-analog binding instead of rejecting it.
+> 
+> Fixes: 4d023beb3998 ("dt-bindings: soc: amlogic: document System Control registers")
+> Fixes: 960a4140ade8 ("dt-bindings: soc: amlogic,meson-gx-hhi-sysctrl: Document the System Control registers found on early Meson SoC")
+> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+> ---
+>  .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  | 32 +++++++++++++---------
+>  1 file changed, 19 insertions(+), 13 deletions(-)
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
