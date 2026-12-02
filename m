@@ -1,118 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183073;
-	b=jatQkjq6k9e3Ga1HrhIUQyTPdRM8p5F8bYlqIGV/6L2CX641Bk9wwN+eIZri+K/o2thT
-	 3kE7LknlE97yaEkJY1rfV1yXps9PDFRFidqDpkhAxNRuq4QDSdtYekhRkHSmmQTw0ZVDw
-	 LnMSFEJL/4kN/Hd/jqd/NH68KhmXPqd/rF2fEkrAFK1CF5mxcNkRcyec23TMMwefelP8M
-	 QjOXoJFOrnq2KcsKJFDWbO9YVV4s4z0o2jHKtuvcsk+uw0p3b38h7zRVRxIUlOS8DYZDi
-	 bRyZn8tkPYlt1Kjt3QLsXc+vr10bcknwTLAzi6h1lU58Wxm6Q2zha7Pg4iCOatmDiFw==
+	t=1796183323;
+	b=5VcqIPC7+UnRmhSt5ajxNp+R2hOvUgm5gUhKXjr2/azaD7rxfVHWXvTxu1DCqcde2skc
+	 lS4d7EQvBfxC/WM+Z5j7PyW/mdzwOzqdufntnM8eBGHwWkg1aimp54nxwaV9Yazd0xh9z
+	 yT6IVLNIw4eKnzekhBCucBBd5Z4gvYbA88lfz41IGsurfeozqL8Mou/JgUNct+bmv04y3
+	 kbFt1bM92v6gl5SiueJ/9QwL06r8GDfk0b6QqB795mFLFbvgitEa8U5t5NQBygB0YNjRh
+	 toMMY2B5C8xeK23KYQ/OzbP0mLEJnbkH/cETcV3RscYuj/F5WUPnEcktKP2kQn/wmqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183073;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5LStjpRdlsUQZ9fdHHXgSvA78Z770WF0LDZ37+oQGm0=;
-	b=tkuw2QfxnBt7B087nFIvPU6weo0UM38XobC8YF2GC7FlGpY9fXvLWm0iZwIxM/wXrZgM
-	 3HKVXRKBKktuWd4cVeB4azGkXcK5rjaBhlqffcXaaBD4ZWT64wDXGU2N6NoSQ7S9HzbDH
-	 XhOE8Gggs0sZb7DkjloZ5/Z9KfABq5cDj0lu1r2ENqgruy6YVXB3owDVmNJ3T8Bkqo7PG
-	 PAConnjwfRN/3bZq2UdKzkkNXrTEeqzRJO3shXjqTP5jPEGQkdO1Wy8LId431KMmeMd7l
-	 t3uecstWiRN7XwJtc4XPhXTbo5hWOAluWd9pJKrrj9C1Q5iiXFJ2rMFuMVzfPG+5HlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183323;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=0PbsFT5impULNo37M+V0w+nJt/j3r0OHLTm7plsBudk=;
+	b=0EIKfvesWd7ElY2U36OxGL0nn3DfTJCZ4qLeyQXna5kAjIo14brAknqOqD6ULKd9mfZ6
+	 C4xpC4bl1zjzu9w+olNMTTM7m5v3k7NLbB08MM9vQ6W0fFklpLUfVFITTa5mfopwKnHH+
+	 W35ZKlIf8HdLquLPIrOQ1LEmXNZIX1vnB2Yp5sTR6hDSDvWziN3yrFAh+UgTOzEl7T0if
+	 TVL1IPmnaaYHKA2AK7vqmDk1DL5edCO3UeeWrKieSmOq9E9gMztklqnRCiVc+wvvnZPcK
+	 xWzoskV2ErsI5uMm6wdHViqR2xbE5saSImY0CZRqF1eUD8GR53rcTar033rCk9MYTIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYYlAY0e;
-	arc=none smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=jjyWM58c;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8535F606A327
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 03:44:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8535F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48453606A31A;
+	Wed,  2 Dec 2026 03:48:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48453606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYYlAY0e
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b10d24345dso114595217b3.3
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 19:44:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796183072; x=1796787872; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5LStjpRdlsUQZ9fdHHXgSvA78Z770WF0LDZ37+oQGm0=;
-        b=RYYlAY0e0L/Rqnf7ntoA/+/uU8hmDaw5OjKdtpyBrXsNs6bteCNWTOzsfRWJEx9Ly8
-         dfbFy8lGUrs951dWtzISN7BxahQ/3kdzqnv7tiSXs30N3NPywWXcv0bpdSOCbx1MFkGF
-         onbfWeqUFf5hADvlwqsAl7vnVNKyfcHTUnRc4elyZEm/6pac/0/WCJ2riZb9/YBTz35e
-         Md0V32xSqgJ9JI/knvjz0drZ/tpYZ2NXipqZAhMETDGnF2+1i+Vi+wbvI+re4IyELpyP
-         zA3xKtnIcPEGzF5GMg8mkRBOIG6hzH0QD+6N+0ex3LAynQXKxKfCQZOPHtHsr4kv7/cB
-         ujNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796183072; x=1796787872;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5LStjpRdlsUQZ9fdHHXgSvA78Z770WF0LDZ37+oQGm0=;
-        b=xpDEHtBdhKG9ALB6oBognna9iLdYCMNFCkM5MfZIfMLqsX2bfO/VixExeLhadqy4D7
-         LOq/GfsD1ClEXb+kT0L/mf0MScUy7CHHp3T5fdiJwL7Tp0Y/8g53NmZdtjsx0gi//CpO
-         Ukqs2aFC/C4cG/b84ggNdvu7kemcUR3EkD9ASC9aNeE4FVzZThV5SUrGDKcPn/EN+kC5
-         aiAsyRN3eDRZl86xub4UP+STn7qFJm2sOL1KNJe85yx3FshXRrt3KK+9NFq4+MIf2WQD
-         DWNCYnSWlaScjFeQztohJGHeeOjZhtTt0ZqEBVyLd0CflLzlXLOgtiPZRCNSalAeQCVc
-         B3cQ==
-X-Forwarded-Encrypted: i=1; AL+hErF1VYiPcjrZNxsJZKCEH03uY0Q1igsOzSo/C8aQjfNmGnK2ydMqW6eDwHj0c2mNvi91S+9gpjXAtBUA@vger.kernel.org
-X-Gm-Message-State: APuU4Z/S3NHV0kNCjPR/zaUOV1YARr5Xh1xl/DPSnrFxSpnZD2T6afC8
-	3EbORFVyxMV0zjQffkzq+mu1xzjyHHUfsF4CwPvvpBNZFy5vKOFUluYKfctrhQpAmHtY+Q==
-X-Gm-Gg: AZFdTZfEdMDYRiw1TGn0JbDXC3/37lu6yEeYhSs+KCaxUf4yZeRMs2cFHigOMQ7Ni5y
-	iRcRvpiBDfm8rqe3vkcnDZnYr05Lme5IFEnkDLdFRnhuX6oSumU760KAjeLQdc4rsiXlI9HIN8H
-	oaopDG87atL56uOPNlaFkC+111xQ5T6za+W7QFiP0BvtKx90rjlKbWUiMVE2quTXXWwcYCyJMvb
-	7lJwhM8JAanXcwRx+2ax6ih6cHTAyURUHd5wndRI4RhUU0fYmB/u7qbBEpiIjd0MN4iUoC3puj4
-	TEzvWOHB8ZkQzpTM7QFiqBCSWqdb9fW5fVCSA8JuJ+hIdsBZU+mDnSQa89CjldRs6ND/Ob8n7AW
-	yWs4FcHMpZZNuOgx48m9XGWohwr4XDxAohZevNN7E9fPG5VVGg/55YY2DA+P6mlYYvyfNRA4UeR
-	4QSztRkEVJmPxeGIEAKzTHuCCt8YBDIhaE/F9OfS2nLk7yYsTAgTig/S8csZlQ8HxrlUMhgBlB0
-	fRdJmmqIm/gfXA+gDzubZ7fFi6l2hi6qpVL6c7y+X+OnadEpAR4xAixaGn5DoY36qVF2fNlT4QC
-	e3AEYDL29EAyjxPp3FSCw+KgrrrJqOMnZUOAWxZiOXR8hGJXjvgKZhaO9lSieuV7nqtTh8DxOUK
-	yz6iEbNiK6hWKcIEDKwME4N9+sq/SYwn2wEO3Wd6ZUXDyNC3A
-X-Received: by 2002:a05:690c:3010:b0:8b4:f787:a170 with SMTP id 00721157ae682-8b52044088dmr187629237b3.13.1796183072545;
-        Tue, 01 Dec 2026 19:44:32 -0800 (PST)
-Received: from zeppelin-x.sky (dhcp-9-244-177-183.gobrightspeed.net. [9.244.177.183])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202fb08csm149614867b3.24.2026.12.01.19.44.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:44:31 -0800 (PST)
-From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-To: Pragnesh Papaniya <pragnesh.papaniya@oss.qualcomm.com>
-Cc: sudeep.holla@kernel.org,
-	cristian.marussi@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	sibi.sankar@oss.qualcomm.com,
-	myungjoo.ham@samsung.com,
-	kyungmin.park@samsung.com,
-	cw00.choi@samsung.com,
-	digetx@gmail.com,
-	thierry.reding@kernel.org,
-	jonathanh@nvidia.com,
-	andersson@kernel.org,
-	konradybcio@kernel.org,
-	rajendra.nayak@oss.qualcomm.com,
-	pankaj.patil@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	arm-scmi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	amir.vajid@oss.qualcomm.com,
-	ramakrishna.gottimukkula@oss.qualcomm.com,
-	jia.yang@oss.qualcomm.com
-Subject: Re: [PATCH RFC 00/10] firmware: arm_scmi: vendors: Qualcomm Generic Vendor Extensions
-Date: Tue,  1 Dec 2026 22:42:54 -0500
-Message-ID: <20261202034358.38384-1-felipe.infante.de.castro@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260724-rfc_v8_scmi_memlat-v1-0-cb732bcff1f4@oss.qualcomm.com>
-References: <20260724-rfc_v8_scmi_memlat-v1-0-cb732bcff1f4@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=jjyWM58c
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jfNyv0l9kzMlW1;
+	Wed, 02 Dec 2026 04:48:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796183319;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0PbsFT5impULNo37M+V0w+nJt/j3r0OHLTm7plsBudk=;
+	b=jjyWM58c87haM1klLSyqrDEFaF509Psk3Uu86YVEAb1G4KlUgVgvMkM49j7ynOdj6nQn5L
+	iYOzFA3Y5Kp4meLEZCj20D3pAUXfbgDm3z3pC5Sl5cgP/Ka0r/DTN0WGVJh3YmD58d8PJ7
+	rrOnQWYSScMs0fpuoHb2IGxuIMTFJwzfUKFwhNgGKldW5dkCCyOR2y06Ws04mpnZd3RaLK
+	oDQz+kc6NQ1V5J1pzZH4vCQVMHsVLnVliEGZo5QIODXYeh2Xub7znSlYmQ5nl9mRh60GB4
+	F+V2UV0dI8ywWpWSW3nYsS6LrhQyjdwCA2tFYmDa6bUtHbEeEg3bP4sI66J3nA==
+Message-ID: <207be180-6792-4382-ac96-11ce290813b0@mailbox.org>
+Date: Wed, 2 Dec 2026 04:14:07 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -122,47 +62,98 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] phy: renesas: Add Renesas Multi-Protocol PHY
+ driver for R-Car X5H
+To: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Thanh Quan <thanh.quan.xn@renesas.com>,
+ Phong Hoang <phong.hoang.wz@renesas.com>, Hai Pham
+ <hai.pham.ud@renesas.com>,
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+ Arnd Bergmann <arnd@arndb.de>, Biju Das <biju.das.jz@bp.renesas.com>,
+ Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Magnus Damm <magnus.damm@gmail.com>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>,
+ Tam Nguyen <tam.nguyen.xa@renesas.com>,
+ Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+ Vinh Nguyen <vinh.nguyen.xz@renesas.com>, Vinod Koul <vkoul@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
+References: <20261129173739.282027-1-marek.vasut+renesas@mailbox.org>
+ <20261129173739.282027-2-marek.vasut+renesas@mailbox.org>
+ <8e77b7aa-b5cb-4e60-9a01-a37bd6791b22@app.fastmail.com>
+ <76cc2ebc-9e5c-48eb-8219-4577045f01ac@mailbox.org>
+ <274d1d76-098a-4bb1-8ba1-c1c1689dffdf@app.fastmail.com>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <274d1d76-098a-4bb1-8ba1-c1c1689dffdf@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: 54ef990c5ae244a5e9d
+X-MBO-RS-META: eyfzky1j346te7w18w8wgoe1prua8uen
 
-Hi Pragnesh,
+On 12/1/26 9:03 AM, Geert Uytterhoeven wrote:
 
-A data point from a Microsoft Surface Laptop 7 15" (X1E-80-100, 64 GB),
-on a 7.3.6 kernel that carries this series (SCMI_QCOM_MEMLAT_DEVFREQ=y)
-with the stock x1e80100-microsoft-romulus15 device tree.
+Hello Geert,
 
-Without the protocol@80 node under /firmware/scmi the memlat devices do
-not exist and memory bandwidth is capped near 50 GB/s. Adding only
+> On Tue, Dec 1, 2026, at 00:01, Marek Vasut wrote:
+>> On 11/30/26 5:42 PM, Geert Uytterhoeven wrote:
+>>>> +static void mp_phy_init_pcie4_ch_req(struct mp_phy_priv *priv, const int chs, const int chd,
+>>>
+>>> unsigned int first, unsigned int last
+>>>
+>>>> +				     const u32 cntxt2, const u32 txreq)
+>>>
+>>> No need for all the consts
+>>>
+>>>> +{
+>>>> +	int ch;
+>>>> +
+>>>> +	for (ch = chs; ch <= chd; ch++) {
+>>>
+>>> unsigned int ch = ...
+>>>
+>>> Or perhaps drop ch and just increase first?
+>>
+>> Can you please clarify this "Or perhaps ..." part ?
+> 
+> With the const on chs (== first) dropped, you don't need a separate
+> loop counter but can just do
+> 
+>      for (; first < last; first++) { ... }
 
-	protocol@80 {
-		reg = <0x80>;
-	};
+I think I will opt for easy readability with this one.
 
-gives (STREAM-style test, 3 x 2 GiB arrays, huge pages, GB/s):
+>>>> +static int mp_phy_init(struct phy *phy)
+>>>> +{
+>>>> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+>>>> +	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
+>>>> +	int ret;
+>>>> +
+>>>> +	if (chan->initialized)
+>>>> +		return 0;
+>>>> +
+>>>> +	/*
+>>>> +	 * Note: Current source code support for Ethernet, PCIe initialization
+>>>> +	 * is based on the bare metal code shared by the board team.
+>>>> +	 */
+>>>> +	ret = pm_runtime_get_sync(priv->pd_list->pd_devs[phy->id]);
+>>>> +	if (ret < 0) {
+>>>> +		dev_err(priv->dev,
+>>>> +			"Failed to power on domain for channel %d: %d\n",
+>>>> +			phy->id, ret);
+>>>
+>>> %pe and ERR_PTR(ret)?
+>>
+>> pm_runtime_get_sync() does not return error pointer ?
+> 
+> Indeed, that's why ERR_PTR(ret) is needed, to convert the error code to
+> an error pointer, which can be converted to a human-readable symbolic
+> error string using %pe.
 
-	threads   read, without   read, with   triad, without   triad, with
-	   4          50.5          107.4          41.0            68.8
-	   6          48.6          116.5          39.4            72.2
-	  12          48.4          112.5          39.1            69.7
+Oh, all right, added in V3, thanks .
 
-One observation that may be useful: without memlat the DDR clock is not
-the limit. icc-bwmon already votes the top step under load, and pinning
-the DDR through the qcom_aoss debugfs file shows read bandwidth of 17.3,
-25.7, 32.3 and 50.4 GB/s at 768, 1555, 2092 and 4224 MHz, the last equal
-to the unpinned result. With memlat the "ddr" devfreq device reads
-4224 MHz in both cases, while "llcc" goes from 466 to 1066 MHz and
-"ddr-qos" from 1 to 100 under load. So on this board the missing part is
-LLCC and/or DDR_QOS scaling.
-
-Others have reported, in the Omarchy tracker (omacom/omarchy issue
-18254), a reset under GPU load and a black screen on a warm reboot into a
-kernel without the node (GMU HFI_H2F_MSG_GX_BW_PERF_VOTE timeouts) on a
-Yoga Slim 7x. I have not seen either yet and am now running the node
-daily.
-
-Is the node expected to go into the x1e80100 board files with this
-series, and is the warm-reboot behaviour known?
-
-Assisted-by: Claude Fable 5.2
-
-Thanks,
-Felipe
+-- 
+Best regards,
+Marek Vasut
