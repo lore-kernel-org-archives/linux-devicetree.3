@@ -1,99 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796205610;
-	b=00ST0YK0uq61a9K++lSG4D3XmIq8FLE+LIlnYBgDizkpMvZmbTGEN4Xjo3Q0mD9hw94f
-	 o1O5ynMunF/iay06ymyutB4a5GgJsTu1k5ggqk7BadWXq4iCY1DJLv3IsVaZ53ZUbIUdy
-	 iuw6RC5nF0DvCA1nCMaQGkWV1HvJ2ZeovuAXfUVnfWRXg2u9RXzNWES45oET2sQ1/m32u
-	 pSK1iBYferz/8WxYFUTYPJkeUami2a5Enm1m3IdYAT4GaoyPZjiDsdGWkB+sJpir2cH+7
-	 t14foQcM9H2BYUZ1zODCF3mL96F8Ny+GCxnDpcaGp45tF9oh7JnbKyobCXYrQuxOwhQ==
+	b=xQzshZ6YR4wlDSkGwzhRiZ1ZxLcDCS4WAypUzSllJfguJgI4NdgnjOjinoKogEUGyCrl
+	 APfG/iFQDBScRN2MMxwr/MKHhef4IiUJ/SWlp+aeyM6+LgV7R9S/U4lbz7KVKdyvAVRUc
+	 1tpFFV7dXcIa4FXn4fD1m9V+MUUjdVua+YCw3J+Bgl136sh2+yyV7Cc4ddCJm+dRpS2QS
+	 icB1Mw5Evwm26wum4rze863BZdoU+6D8vWfCEtFFSNCIyIFybXdKQJiGOGxuDPeNvd7MT
+	 UZXF/RcKmP7GiDmkBv/3dsIJniX2oNIvGxQgCDV5tb3Obu7UNSzQLoZQEjiRGYA5Y1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796205610;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IwwbxVt/nRkFp+ayXWJD0jmGOZ+0cOQjasbsZsUBjV8=;
-	b=0lSvlHAYbOYgLzg0CgcxZocC9gmHjMgZmv7iXJMCrs853nLNhrZr84E7SVb/YqUYhDQh
-	 DeePwsnYOsJy0p1SVKb7rCVyvLauFLoGdHAisvJ88MIukN4GugWDp1piUg05Kl/7gYoQA
-	 7K27XMWwMY98ecNvnv+p33BWPzhoIl5Hf+ADBbesPLAbI1SWBHIZ9ISUHWxz8AIZ4i+uU
-	 Egh+MydTslqvhlBcJL35ov8rJMgRVr2tD7phUQ8ITIfdWymGd9JA1CY5QqzwhB4zagPAE
-	 amh2hX7r3Qf3dFCvpLzS+cZoxSePp9bMW5UNOreUov7fWhY6nwdn8IXKsrqZDMkCD7A==
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=gKbOBGS8cDdD26ko9jXGEvEGhJMHeelCB45f/c8x4PM=;
+	b=F+T588JJvMeRkSaR3hCMRz0HDhzVwbof7KZ8KFf8hA1zLBAdEaAU2+7oy4bQuZ6MkGM3
+	 wr0JubJemHqvBwP8IaA8KMsG0hD3NPToFq4S8vC+6D7Z3L8YHObrUK3GPgKo5cNOsm4jm
+	 qmWx321x+CbFqEGjNcHY9OwVZA5bfvi+F/xeRTGV5w8eMuhOQWUNd/12h2krdsgilgo/R
+	 wqB+V/dgjn5w7OkzYPb/Ylaw1mEeWsR2y62hw0Jfq1i4gr2Jx/63TD+zjlMsAQQ3z6GeJ
+	 z1UyK5sU1XKtUWnHb0yRndSKsiwVwgnN5zLXywuPept8wzR7BmQDM4RgBwChfyA8PGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gFKKjgMQ;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SH6MccXw;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=akpMZlGk;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF3D606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C7F606A336
 	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:00:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EF3D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58C7F606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gFKKjgMQ
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c4d581da0aaso1733814566b.2
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SH6MccXw;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=akpMZlGk
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26pANP2383079
+	for <devicetree@vger.kernel.org>; Wed, 2 Dec 2026 10:00:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=gKbOBGS8cDdD26ko9jXGEv
+	EGhJMHeelCB45f/c8x4PM=; b=SH6MccXwSdrn4h9va9d5wdIrsJf/dpNF62j+Qg
+	iUzULXMmdBM2nOLM5zK7DEoK8X+9g4oFN9y5whwlveANmb4kctOfbK4zYqscjjnk
+	QEQDHEoJfe5FDxW+D7M5syQ1CIWaZbdqJFDyymUaECEs7ocm3al384SFnr6UKHfp
+	sfZH5J5x8bwhzNhCEOjHRyvM2QWjN686V9DtHQR6OpZC4mM0ak4n82rcNk7z902+
+	aRoBKbhCkyVkvBiGX9YN8Fsiw3M5oudmzbA1DBhUtUbt1nwkrDOIz2TTvHsaAoqc
+	nGJDXwjROR/RuW3viKZRYVok5Nmhf+lEy2141aNOQVTH15wA==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja5p9jqte-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 10:00:09 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386177b0516so6696932eec.1
         for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 02:00:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796205609; x=1796810409; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IwwbxVt/nRkFp+ayXWJD0jmGOZ+0cOQjasbsZsUBjV8=;
-        b=gFKKjgMQiAqT+wWrwPYJZ8mHCwBGmO3q3xwWdUXM+kDv5UvNMX7tga5OzaIH5w4ciE
-         dwGx0gq2icyhAbhU00Zwp7iWWgiIMAf+rTcsl/jU76uIQK/PLLJdrl2SCJrpl+fYjecQ
-         CH0n//oteyoNemuGgShh3UC7xfmc+TEwHJ8EJTYnm0V8Vp0rLLgwi91Rr6I3L0Y+18ab
-         RHT/aN3WFYSYtkHgEhxJuwVjcWSXUXhhAIzcIOU0qZ/G2YR0ei5SfPe4rNkR5euZ4fQx
-         0NNLB18ZQzaeIbneJ5JctAdrl3n3X1iTfnROus2pzJxNO1f3jpBwM+HBZrLOTUdEYa+i
-         DcyA==
+        d=oss.qualcomm.com; s=google; t=1796205609; x=1796810409; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gKbOBGS8cDdD26ko9jXGEvEGhJMHeelCB45f/c8x4PM=;
+        b=akpMZlGkr5DE5SKsV6Fym2/UxqTHFTwaWHWjZ/wiBEikkLp/H+1Z6Vz0fOIFVXhoV2
+         P7Uo5ZdYc0FgRpncOLt/g4z8LA+idKU+C5yk5VQEWHchbN5ERKbLWk61xtgy/dAjHP5r
+         r7dt9qnpjwge5B/OTL6D5xlq+smJUbaLVj4gNaUjUaGT+/L2LWCiKG2l6MC/Dg0b9i0F
+         X732dak2Oa7LpqkBvyHWk+5e5R9BKB2HCqeRbL9axPt4a5Nb5BIkZfA4vMSGcHy217li
+         +jksbDe17QyaTIdbA9YN4F1HPmw/Qx74c9PfVFSpxCKvh5ufZfsRZXYYawLVQEAuqj3B
+         vQtA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796205609; x=1796810409;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IwwbxVt/nRkFp+ayXWJD0jmGOZ+0cOQjasbsZsUBjV8=;
-        b=UjXULqQCDFSq+u3zcUJDTr8WbLnnKgKu/lZfu6TWZ9x1hEfUDLJJDUPxEj0N2vvoCs
-         7+ztWtbspDQ7NfrcQ/yNNo+b08/wmeot9c3eM1fbAylx0/oGutsQiuTKcCiInSA8W/W1
-         BH2QzX7sQWNwIBCgX4RjZ3C04pduc79p00cKjV0V+uiKWTrRmkJ4DlhdxxzpBUFFpfdk
-         AA2WZg5RaH03HLvxq+YizSqE/75CzF0U12G2ivJUp4wAgfJ6lByTisBTT8SDLklk/S9X
-         o+0QBphPlDZS+rJ+FpmishgfoOSjf23QbU/tHi9esdTfpAuSZ1AciA5X9LMeBzuUWv1T
-         +hGQ==
-X-Forwarded-Encrypted: i=1; AL+hErHnmWs2nHQI0y94nOB6tLxkO1XHYvwsQID2usTm0IXJ7bxFyiJI5dZjt/mciCi4gMb+E9hApn4gY7+Q@vger.kernel.org
-X-Gm-Message-State: APuU4Z/OFYlOMCdCL2XkHm06AJtrUOlUbOjughC6Gi3CypNtHVa+G6Lj
-	jpb/d+dHhfyPgQVtbbL0JuSeAb8H7+Jgk4QkKm/WPR2z6soxPk4dWnQO
-X-Gm-Gg: AZFdTZcfUx1zTn1d0tCd1qxqX7LvHhRrH6l7+hqCKgdpjYxvx7JZY/Rzy86Kxz6toKe
-	6/CgoRDd/BRTzXMWK1UT9SkFDwHK+e25+7EuE2vUqGZdx0mBATbRZ/7KJYm3ULqgw4RpYCCGZr6
-	WayjZxiKDoXqTfK+wU8/NjtUaYEsO6TaXMxylCkdxISAFg5D2yz5WqE2OXRqTk9BaIMLoXRtSHQ
-	YiHNF2uPpW33OjsRExkHgPQpJ0itWrkuPt9u0kCrXYc3jGKRe1u4EuP1Xv9r4JkGuYre4Drtlz/
-	7Z9RAMCf5C2yNC4slTSB7rRasZH7X2sSP9mALI9EDlv5tF8qpLQE3/Za6uWi0jo6XOf+L386hLN
-	cQI1l5Ul41pse5WDrWWpUXkqdQJ0EojDClPY3b/xbAozSFvBuEIUQJ5mnsFghaKBC3E0mUVzq0O
-	A8BCW0t+xZQTzcvwe7xKzjRVXXreaixqUZiTHQDpfit4z4Q5d7O4gWTU5Tu8cmV7mqrFmHPT2lN
-	DVvmgpLNhLR+ztEapwZnk+XvPFO3G+QqMnUxST/11fpLJ+e/ApHC3YZSBLMI1xWmsGJ88dMMX32
-	SVNvwT/QJEQQJHORDT3g1xfZAencqvmYbyWngcBL
-X-Received: by 2002:a17:907:3e92:b0:c51:f490:cafe with SMTP id a640c23a62f3a-c51f490cc10mr1040885866b.11.1796205608490;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gKbOBGS8cDdD26ko9jXGEvEGhJMHeelCB45f/c8x4PM=;
+        b=JYgcRKHtrg1Z96zVpTYVpkMya8CVj/5nP4LX5r/i/cLoIeMXeG9R5avCVfNtdT66G1
+         mTleAoiFhDc/hF7GwRwQy8wM/FqroLvPngSC+YXCdDAwyCLCFIkmDiiXz1eBoesOwS+C
+         pn3P5VAm2HQQ0RxQlbdy5PFFBm+l1Ta0R9S4jQ49//n9OVksAM/FI6lgOqSrfW0bHi+A
+         U2dvFCWanmQtnX906AzaY+Cy2ybQa8gk6PK2Ed1o0zjNlMPUyoVVI9zIX9A4tck8TmRn
+         Q24Ms//Qp8WTTbFJpXHRH+cCbr4He/MfSG5A+1d4v/tmhzp6yryAYzeoVsiilvr21wh4
+         eThQ==
+X-Forwarded-Encrypted: i=1; AL+hErEx3MprnGb6MPEN8+Z8sXW7Hxj20gRh5/R6Aakam1VVdQbfOhtsb/Y5Ddx/V9+B6zGzWiBzpuubWO9U@vger.kernel.org
+X-Gm-Message-State: APuU4Z/n/GiNY9IAh2RzcTusS8nNgAbfS6o7LPdUCaTFtnhRSyPRDGUM
+	OTcQ/kyT7997OhEMHVnmX7saJKRJFnSgNA9JYG8UzFLXuYPvfGbQX5VxlF99jkaGxGMrsqppFNq
+	X4qaN+DbgMPesQhvyxVpI2IREhooDPrr5MMBTG4+cchPhxCwTBwxD67RVU6fS4goq
+X-Gm-Gg: AZFdTZdABNC6VdfKO8v4/8vub5BHEcG0gXEWYvkL5CbXmsz6IV9rtaXBZcxvUsEKTwX
+	zsZUq6Krvw27iEGaK7wL0d2W+X+PLcka1Ukjqx48JIgfzdfiUMVUPZGlsQaP372i339+foRhfm6
+	JdWXw2zRx3u8C69PwK/8i0ewGz6+H3zp1YvnNbWGXrj+Ni0vXqYbQXt3HyxbPDLo6UwUBatzFT4
+	N2BvT9PUE8i5xMPpmrfvssH4X/c2Myoiu//xtDdWlrxbN+oWJQvVL5iYyg7Jguwk1Dlz/dFxKuG
+	ksl36I5Zr2KU0RjQofZdffAmVv7buoUQWBawD8JQe7F75+1Ch60DmGM3v5yB7nFAHFyT/QO84YW
+	Uv6gtCQvpSr9V4bmj5MmDD/m3XSE3YwWM7lFvm5WQosepizzAtEvPzqKkOHIuVuMlOYVu0Lir5C
+	hzj81n5Wdi81R+OKm3yrw=
+X-Received: by 2002:a05:693c:4146:10b0:387:1be3:2c1b with SMTP id 5a478bee46e88-3871be47e6emr6619607eec.15.1796205608786;
         Wed, 02 Dec 2026 02:00:08 -0800 (PST)
-Received: from kordpc.lan ([2a13:e746:396c:c600::8f9])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc6fb3sm1313240866b.62.2026.12.02.02.00.07
+X-Received: by 2002:a05:693c:4146:10b0:387:1be3:2c1b with SMTP id 5a478bee46e88-3871be47e6emr6619549eec.15.1796205608116;
+        Wed, 02 Dec 2026 02:00:08 -0800 (PST)
+Received: from hu-qianyu-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386ffc4ab65sm30896170eec.22.2026.12.02.02.00.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:00:08 -0800 (PST)
-From: Kordian Chmielewski <kudzo51@gmail.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] arm64: dts: broadcom: bcmbca: add TP-Link Archer AX6000 v1
-Date: Wed,  2 Dec 2026 11:00:04 +0100
-Message-ID: <20261202100006.157858-1-kudzo51@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Wed, 02 Dec 2026 02:00:07 -0800 (PST)
+From: Qiang Yu <qiang.yu@oss.qualcomm.com>
+Subject: [PATCH v5 0/3] phy: qcom: qmp-pcie: Add vdda-refgen supply support
+ for Glymur
+Date: Wed, 02 Dec 2026 02:00:02 -0800
+Message-Id: <20261202-phyrefgen_1202-v5-0-0b2b82abf684@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,70 +116,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIACLsD2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyTHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIKFbkFFZlJqWnpoXD+Yap1gaJaeaGBgnmloqATUVACUzK8AGRsdC+MW
+ lSVmpySUgU5RqawFX9EnzcgAAAA==
+X-Change-ID: 20261202-phyrefgen_1202-3d92ce403a59
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+        devicetree@vger.kernel.org, Qiang Yu <qiang.yu@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796205607; l=1937;
+ i=qiang.yu@oss.qualcomm.com; s=20250513; h=from:subject:message-id;
+ bh=fOxPw+h+lE/V/cGUMgzvafzSaVJcaOcSeLLRlhAxlkc=;
+ b=s6ODKSadGCSTOkqAoj+uysMn75DV6uojdw/vxGWx5xkAah7mIVbq92MAwJ633eQnKTMv8zpe9
+ WWAG2+WNIjjDtPoQXR9+9r2nvQ3iCzdpwmF44uEwkRuCHwAZ8uME0YA
+X-Developer-Key: i=qiang.yu@oss.qualcomm.com; a=ed25519;
+ pk=Rr94t+fykoieF1ngg/bXxEfr5KoQxeXPtYxM8fBQTAI=
+X-Authority-Analysis: v=2.4 cv=Ft6QbGrq c=1 sm=1 tr=0 ts=6b0fec29 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=IXTrTkLk_8iMRye1LOkA:9 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfXyQZhIr7w7qcp
+ YkOTNNz+B9WwR9QquMbWWoBTp8xrwGcuPPVaJ7IjzJkvDqb/XJiF98ZsdT4eV0oIAI5cTaIrbMu
+ Xr6j/4eaVV2eivq782zhBzKaMdgZn1o=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfXwvdxazwF7XbX
+ rOYOacisnD75UeL7umB+zSrA8er6OGCgrA4ye4JapdmQSxdSkjerXecZFJoUaRhbZ4Bn/m2bvhB
+ Nd0tzYi3ngch5YSN/L9suoMRU0JMRPA4BFF92jRtbqjQZgH7ejBGLmS/AgdZuJeSVTu9fxCnZ78
+ SZqvy7o9MlslSoYSnNWO1ZW2sI4GUW0qbvBg4Lpb8a+I0A4AC6ZoZhs8zib/hZ2PEzt1yCm5Gcj
+ kd7fuQU8+UDtCrTF4j8UN3LWueW74b6wx3/pdeIiAoJB4SgW4CNQ5vW+/Vfezdi5R5zMkv7gycT
+ x4QUAjA67UWIniHYXy1xKKb1x9PFOzxMTBewFyxD2Nw4UXK1NWXybXlE7cfpnqJ2TsdO7kUD1Aq
+ XFOUJU+vthCY6TpFTHp6GoQrJEnO695jeLP5C396dkU8HO2sl7MxFqmgS08653azGuQJYVt18Ca
+ YtOfeRZnS1fWVZijmtg==
+X-Proofpoint-ORIG-GUID: ocBZQPN3w88MG-oilCIblJ6CX8DQ6L3A
+X-Proofpoint-GUID: ocBZQPN3w88MG-oilCIblJ6CX8DQ6L3A
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 phishscore=0 malwarescore=0 adultscore=0 suspectscore=0
+ priorityscore=1501 lowpriorityscore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020039
 
-The TP-Link Archer AX6000 v1 is a router with a BCM4908, 1 GiB of RAM and
-128 MiB of NAND. Four of its eight LAN sockets are on the SoC's switch and
-the other four on a BCM53134S; the 2.5G WAN socket is on a BCM54991E PHY,
-and two BCM43684 Wi-Fi chips sit on PCIe.
+The PCIe QMP PHYs on Glymur require both refgen for stable reference
+voltage and qref for stable reference clock. The refgen requires two power
+supplies: vdda-refgen0p9 and vdda-refgen1p2.
 
-This series describes what mainline supports today: the buttons, USB,
-the four LAN sockets on the SoC's switch, and the bootloader and firmware
-partitions of the NAND. The rest needs driver changes first and will
-follow with them; the main obstacles are:
-- the WAN port: the BCM54991E is on the SerDes, whose route in the
-  bcm_sf2 crossbar code is still "if (0) /* FIXME */", and bcm84881 does
-  not match the PHY's ID;
-- the BCM53134S: it is on the RGMII pins, which the crossbar can connect
-  to port 7 of the switch only in place of the SerDes, and b53 does not
-  enable its Broadcom tag when its conduit is a user port of another
-  Broadcom-tagged switch;
-- PCIe: bcm4908.dtsi has no PCIe nodes yet, pcie-brcmstb needs changes
-  for inbound DMA and for MSI on the BCM4908, and brcmfmac does not
-  support the BCM43684;
-- Bluetooth: a BCM20704 on the SoC's high-speed UART, and mainline has
-  no driver for that UART;
-- the LED controller, which has no driver in Linux.
+This series creates a Glymur-specific supply list including the refgen
+supplies and updates both Gen5x4 and Gen4x2 configurations to use it.
 
-The LAN labels follow the case: socket 1 is switch port 3, which the
-device trees of the Netgear RAXE500 and the TP-Link Archer C2300 v1 also
-label lan1.
+Signed-off-by: Qiang Yu <qiang.yu@oss.qualcomm.com>
 
-Port 7 of the switch is not described, so until "net: dsa: bcm_sf2:
-don't warn when BCM4908 port 7 is not used" [1], sent to netdev, is
-applied, bcm_sf2_crossbar_setup() hits WARN(1, "Invalid port mode") at
-probe.
+Changes in v5:
+- Rebase on latest linux-next master branch.
+- Link to v4: https://lore.kernel.org/all/20261104-phyrefgen_1104-v4-0-ba508fc6ab40@oss.qualcomm.com/
 
-Tested on the router with an OpenWrt build of Linux 6.18.55 that carries
-out-of-tree bcm4908 patches (bcm_sf2 and bcm4908_enet among them),
-booting a DTB built from these files and the unchanged bcm4908.dtsi (the
-same in devicetree-arm64/next and in net), with the bcm_sf2 fix above:
-the board boots from NAND with 1 GiB of RAM, the NAND partitions are
-found, the four LAN ports register with their PHYs, TCP between the router
-and a host on LAN socket 1 ran at 941 Mbit/s in both directions, and the
-EHCI, OHCI and xHCI controllers register. Each of the four buttons was
-pressed and reported the key code of its node, through OpenWrt's
-gpio-button-hotplug, which binds to gpio-keys-polled. A USB 2.0 stick
-enumerated at high speed through EHCI, and a USB 3 network adapter at
-SuperSpeed through xHCI. dt_binding_check reports nothing for
-brcm,bcmbca.yaml and dtbs_check nothing for the new DTB; with W=1, dtc
-shows only the unit_address_vs_reg warning on /soc that bcm4908.dtsi
-gives every BCM4908 board.
+Changes in v4:
+- Add reviewed-by tags.
+- Link to v3: https://lore.kernel.org/all/20261013-phy_refgen_1012-v3-0-f28305289499@oss.qualcomm.com/
 
-[1] https://lore.kernel.org/netdev/20261202095743.157195-1-kudzo51@gmail.com/
+Changes in v3:
+- Add vdda-refgen-* porperty in all glymur and mahua board.dts.
+- Reword commit msg.
+- Link to v2: https://lore.kernel.org/all/20260623-phy_refgen-v2-0-4d15983bf91d@oss.qualcomm.com/
 
-Kordian Chmielewski (2):
-  dt-bindings: arm64: bcmbca: Add TP-Link Archer AX6000 v1 based on
-    BCM4908
-  arm64: dts: broadcom: bcmbca: bcm4908: Add DT for TP-Link Archer
-    AX6000 v1
+Changes in v2:
+- Add dts patch in this series.
+- Reword commit msg of dtbinding patch.
+- Link to v1: https://lore.kernel.org/all/20260208-refgen-v1-0-87ca84fd78b3@oss.qualcomm.com/
 
- .../bindings/arm/bcm/brcm,bcmbca.yaml         |   1 +
- arch/arm64/boot/dts/broadcom/bcmbca/Makefile  |   1 +
- .../bcm4908-tplink-archer-ax6000-v1.dts       | 113 ++++++++++++++++++
- 3 files changed, 115 insertions(+)
- create mode 100644 arch/arm64/boot/dts/broadcom/bcmbca/bcm4908-tplink-archer-ax6000-v1.dts
+---
+Qiang Yu (3):
+      dt-bindings: phy: sc8280xp-qmp-pcie: Add vdda-refgen supply for Glymur
+      phy: qcom: qmp-pcie: Add vdda-refgen supplies for Glymur
+      arm64: dts: qcom: Add refgen supplies for PCIe PHY on Glymur and Mahua boards
 
--- 
-2.56.1
+ .../bindings/phy/qcom,sc8280xp-qmp-pcie-phy.yaml         | 16 ++++++++++++++++
+ arch/arm64/boot/dts/qcom/glymur-cob.dtsi                 |  6 ++++++
+ arch/arm64/boot/dts/qcom/glymur-sip.dtsi                 |  6 ++++++
+ arch/arm64/boot/dts/qcom/mahua-crd.dts                   |  2 ++
+ drivers/phy/qualcomm/phy-qcom-qmp-pcie.c                 | 12 ++++++++----
+ 5 files changed, 38 insertions(+), 4 deletions(-)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20261202-phyrefgen_1202-3d92ce403a59
+
+Best regards,
+--  
+Qiang Yu <qiang.yu@oss.qualcomm.com>
 
