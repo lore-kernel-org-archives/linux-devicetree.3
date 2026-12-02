@@ -1,100 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.128
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796210942;
-	b=zU82cB3tJXuT6ZfAt8QKiVRuQZxc3v3saiDvHi6wgAIVZ6oJrykRr8EMZF3eW6gNPV9v
-	 EVBcyZTSAhRLgiAG7pANXJ0FwVBmenRfN/YBleHCCbHtPE1QImrASKVXbXyY5iGgyMDn+
-	 LI8MlEakuGwy6Vr+x1o0pd16BP10CC9HQd3JspB3kL2zwWUFROb12NIO7BWLFopiORA36
-	 TX62l/dZUBkI5feZG15i0hCZVV7NsYyeBYe8BcBK8jIFiTiuoa0IkcpNbXlTi61Hho9/Y
-	 aN0AfSXI7xCZ4cUaDv5D7lbU67G9N3j4n0BKLSRgkkWITwzXg6qJNPvWVhP4sMVRuaw==
+	t=1796211003;
+	b=PPTFqDrEW9c43D3u8gVPVXlfL9nhJrBSYtKIa94Xj3/kKE4bN+bBcYHbgQbl19GW5bXM
+	 kklSCIFmN6xTG2KZZa7l/eKS/Ms9oowc3Dfeykv25kjeBLh3GKe1/7Ve86CSdmRiv+IXl
+	 hCNSrKsUpsGxn6Xc65r4oBGjfESuIBQdGpFrKcerfw5iGmrTTpfN6y0gv2laChYV5U973
+	 R2tfJXgoSt5dYxQ7buifgQypk5jJVCaSrDRW9t8hgzIQjb0bKRxwXMtIn/dM1ZEzgtEAR
+	 WIvD6RitJmAggN+G42QE7gVqGLW4thwc6QE8GgfRZ4LLtYWpr3Sc5rAKE2u5YygM10w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210942;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=K7SaUXgVBnrgRma9gdZnyf8hzpI3vr5R3YB13l4SDuU=;
-	b=AgRXTBIqjV27lnZmvJTHsl01D+YnjF36XB/h+ugDw+qtPG6EG27rrjuw16Xkef503Etf
-	 5yd5drmJeocVRJ5KLIFi0xex+LM2ZRq2/Sv88vVLD6NX1gl+HaypLCxA07K3/9JqjR9Np
-	 XXL3hV13iTa8Wv1fZhJL4393PVkqHkvmmitVL8iXdQOMS+pBzLQnRNqAylzcVU1fqi7Tu
-	 9r/6ZSbQRUadKaZs6F9KZ9yVyCWuBEuYDVuF2Ju7iVHZ1/SBw74FAtQyvRtvEo7UWbZnI
-	 Tm5IHWvGlq22DunVfKkTzGY0EyzD+7Cwi10FpegwlHY5SWqrNFA7nfvk7w7K/mER2SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211003;
+	h=DMARC-Filter:Received:Received:X-MS-Exchange-Authentication-Results:
+	 Received-SPF:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=V1FoHPZuKtj2SD/pr8LZfvAr/1dhF2+Bdpw6O1JwggE=;
+	b=czvd2oaY9uo0DLvLhQs5zqWtiZKIDGFVboaulG0Mikl3L/vxJvk+PYVdT69HnqmTXfgX
+	 Ym4uZQzf8JWsGUbt1Vv+GGZKiEFGyaDSDhqsYL/TV1vitYPGEH9upS/T8MFIqrwM8qP+j
+	 qkjFUL+Z9EIFr8EwlVTao1kVeI/7KyLZeu3wQxMIGq9MdGIYN29hsU+3hJqbqv4SQSkzZ
+	 UI3XE+PBlOUH/HtpdTC58pzrGvc671BtbSTjMPs/ffEFalwqkZmidB32xAYih8L+uos9j
+	 FXOUO3ABP3VipHxvLiEd1e2E273MP7LFkcouXEO5zG0coPPRsrJ/PHnoGsNwNfHzJIw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RAph8sC5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.128
+Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023128.outbound.protection.outlook.com [40.107.44.128])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2CBC606A322
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 11:29:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2CBC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RAph8sC5
-Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-67db8985419so3050194d50.1
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 03:29:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796210941; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pcRBLLs1h44abNsIR8dhPIhj4hGB0wtjccNTEmhYVud7A5/MIOQZW9W5uDJCmgG/ML
-         uHN1d9N98wECyITn9Fc4zOPxTTmcQ8km3x4zMF8JkcrsCX52Q5te6c7M6uhFxL5Ic20E
-         akdz1rmU6dyAFoQ/gCMfWBK8DddVI50GS66UrohcH4rG/ohAz/j0acRYgxorsheJhrpF
-         +1qZfpYzUvXRTF8Mp7auZW1LNIh2nqz/Hc7uUmnObusF7eGQz8smfS9ueCpg4416qLNF
-         r7UMMA+V5Zuu80Q4UDqogyvvAzTTwLIu6HdRi2k316BSSLI409JrrQuJ9GcbrV41tEMT
-         H8Yw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=K7SaUXgVBnrgRma9gdZnyf8hzpI3vr5R3YB13l4SDuU=;
-        fh=uS6SpTfnY0+mtzIyxTF7mP6pADhQIgaSfLAQcGiqrs0=;
-        b=hNBZTfU2CmxMuerMjcZCUKi1k8dlBIwG0hkLQQp4u/y+UJHU6T6jnJZLWNVdbRHl2/
-         jk2sIy0LU/6cho8f8AUDK66fxrUQiXHIZ4vmzNXdm56Cq4d+OHXeanYwi39623bkKgxF
-         9ZfqCuAsMfAFFhFPXM3EYac9Zr5lcmlwLz97k5/Mn0EFLbg9VF5GgG7wQm9eNIT1klZq
-         //IdNVAgBperBMkweTHilf1cdIVJflbl24LOhOl5Uda9Q/mS1jJQvWJeyoXi5oP1OSjn
-         orCaGYOmCMzUc1frlp79wuROm5jQGOfyKH4NNLw5AzSn+kKeAyMB8lBcfNrxPPXyy+jd
-         Yd1w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796210941; x=1796815741; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K7SaUXgVBnrgRma9gdZnyf8hzpI3vr5R3YB13l4SDuU=;
-        b=RAph8sC5tJdwEalm24eon0y92DL8fVLmE8jN9bDUQ7OkxU6xtJxjhDTT0d6rY7sLYR
-         lpR4FWytBcaXcDOIvxe+dcTwBvj7r4Ap8+FAnjW8MGDmYcXYdg6+iEJ+NOD1CrSM4fdB
-         rCqHdt5LZl3+jg2095G9WS3ecsbbdVxcNfcuU3jHsYxqopDi1utE6buPBE1GiBiyvPXS
-         t0TlSrusi67Rcuka1bIbYxo6m3O1FmnotUstq4t2jVUgiy85fErtOpfLfWRPoeaP9LE/
-         pDESagWcSYU/tKR8hrmUpVfv/RQSt5V2BKsBZGBQM0u0c07rgfeJSPqItIDO5KOKMaNn
-         BRmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796210941; x=1796815741;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=K7SaUXgVBnrgRma9gdZnyf8hzpI3vr5R3YB13l4SDuU=;
-        b=J/zcc+grXcfk1vq+UfFS1elnkiwa91ER08mJsplZKFAOPHuo06UQPDVAJ6WFo2SI0R
-         xr248Xut4lvLqZt+a6E8w4FD8If8bkBH13W19jjkjWHMoE+C7aBQzc0w7wd1v5Xkvh35
-         sGATJMXxjNgCvs4IIgwym3Rh0VecfYtFVBztR3/re4z7+KPEXSDNnb+Zlb/AMr+V4Yu+
-         bw41D83bHn1AzUtM3/Hlpzmp9sRAinXK1npVxU1CS0ro0nF1mvHBl9QCTdCIL4LTWZZ5
-         hqq0eteQGL3XjV7Dg1oElruciCqBbq/FRu2EwsTqNFD3Y5jCRlBUr44+4etEgPp1riQB
-         c54Q==
-X-Forwarded-Encrypted: i=1; AL+hErE5ABeVtePw/R5kObrDPzs5HoP8X/q5JMThumym5hoRd5LL3I2pxDJnPLRE/juiIDbrZCHJ5REAzYRG@vger.kernel.org
-X-Gm-Message-State: APuU4Z+0/mwuglTwAbJyuiaF+MghKqX9cNRx6BzphtOmghhKFWmx5nx9
-	ZvNmwmc2q+wRVOcpbkwa8u/1UkQaR3X2C/DLZq/77L5q9oO1U7znJM7f+vLc8T8YR13jhp+VvZV
-	dVpTRM4IRAFVar5OtriNHXKlMkxwb9uzFl2e5FOqKqEjy
-X-Gm-Gg: AZFdTZfQCnTpSOjt+icFoSk9mwBySAX8xBfAEuWPW7FjCy7S9RyQ5xyvCzMLzl80YeJ
-	B1TJb9A82VQNIXF+2HIGjvzYREVxQHaoMbTm6MlNd0oFUFSGVPylLhm/T6gLoay8SUbxT2El8zy
-	4/PZ8BA8xkFF7DcMqDpZd2qZihjOR+s0hRsm7/hi3pwytiIQ8p6OS2koLe5uR2OGg+Bc5Qcajre
-	Ym5B6YztSHt2yrRMUITqk14cbs+bg+mv1rGwZgWwqe+IRyVd6/uitjOFa4j4c4Fw4Cy4LrRTalH
-	Rq2oakbh9uoFbrF4bPvFUm3zCerjjSCne9ZlRvrvmiIT3YlfyaqU81YHAt4AJ6yY5jw1GEA2IJl
-	ph6V64+vsvbv4yeMiiFI9GsBmuL85fYvaKuyTmdG+75k87lGEFhT0PNPcxY6GeOnoMMKgBaBhDe
-	KOqjVWWBqQmqQ9b97Mi2SA9FOCWGISEii+mrzVnaW9GGjkDisDQRrg
-X-Received: by 2002:a05:690e:1187:b0:67d:b7ed:26cb with SMTP id
- 956f58d0204a3-67df44c5c8amr20042737d50.84.1796210941008; Wed, 02 Dec 2026
- 03:29:01 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEBD606A330;
+	Wed,  2 Dec 2026 11:30:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EEBD606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tvEXLNBDzsGV7Ki03jcFtv4tpQ9cODOclLxOAnHUirB4FUkSKenifwPq4S5YcOdrpdUQHUxWYd5+Fme/Xxft7NcME3jXEIqG0CJP4O2b39XAYp7zfHGV+fFO2c4UdziYx8MpR82vVRTTF2IY4LREXA3XTkyb2A1H1ePmAQsrGQDAUUWr3zUpyqunMhuL31FaQ9KcPvkMp0mfP9f11q1fz7Qp0Gp+MBpmGM6WsGuu6FCMJzfHOkxep2AmsWZ/ieZG3/UHVHbQi0sCOX73dbCrNS46zN0zKvaf6a4EAiDQ92BtvtFrh3HN0H5h8HGuAM4Lpx2j877zkvyRuEU/sAgFig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=V1FoHPZuKtj2SD/pr8LZfvAr/1dhF2+Bdpw6O1JwggE=;
+ b=We5M40SeQ5IVV8cLdhBnKCIw599+Mc2SnLSa+glOqWOnkA8XW+5bsbXdPA2usdo5c3pp6CEDlYZdOdZTJytZpLC3br2M7GP1CvWmjGeY653SxlPPZDCpOcVCz+rNiFP4pq2jMoEIc9HLcTbB9VqYiIpW1aAQhtM8WZOnaSr9hE2kLBYJARvhQRdTtDmdf7BVVdI6SF7HX1yzZ+57EJqiIlkcsts2p5o/H7ZvqrzlEYWDgcELJY6obJcdvVn5xxxrHkGVEOATWfYwuwchhiuMynt5c/PjptqNjeEgzpr+JLMfQdYKcHipCkCQWjx6CFv8wcVhHtqjuQ/yWJ1cz5gzLw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 222.71.101.198) smtp.rcpttodomain=cixtech.com smtp.mailfrom=cixtech.com;
+ dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
+ not signed); arc=none (0)
+Received: from TYWP286CA0021.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:262::12)
+ by JH0PR06MB6702.apcprd06.prod.outlook.com (2603:1096:990:35::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.4; Wed, 2 Dec 2026
+ 11:29:57 +0000
+Received: from TY2PEPF0000AB88.apcprd03.prod.outlook.com
+ (2603:1096:400:262:cafe::44) by TYWP286CA0021.outlook.office365.com
+ (2603:1096:400:262::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Wed, 2
+ Dec 2026 11:29:57 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
+ header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
+Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
+ 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
+ client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
+Received: from smtprelay.cixcomputing.com (222.71.101.198) by
+ TY2PEPF0000AB88.mail.protection.outlook.com (10.167.253.11) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 11:29:57 +0000
+Received: from gary-System-Product-Name (unknown [172.16.66.27])
+	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 23058427EFDD;
+	Wed,  2 Dec 2026 19:29:56 +0800 (CST)
+From: Gary Yang <gary.yang@cixtech.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Fugang Duan <fugang.duan@cixtech.com>
+Cc: Gary Yang <gary.yang@cixtech.com>,
+	Luo Liu <Luo.Liu@cixtech.com>,
+	cix-kernel-upstream@cixtech.com,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7 1/2] dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
+Date: Wed,  2 Dec 2026 19:29:54 +0800
+Message-ID: <20261202112955.4189591-2-gary.yang@cixtech.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261202112955.4189591-1-gary.yang@cixtech.com>
+References: <20261202112955.4189591-1-gary.yang@cixtech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,76 +108,209 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201213534.343361-1-robimarko@gmail.com> <20261201213534.343361-4-robimarko@gmail.com>
- <b20bc8cf-3e9a-4de8-95c4-28e2d78a36a0@kernel.org>
-In-Reply-To: <b20bc8cf-3e9a-4de8-95c4-28e2d78a36a0@kernel.org>
-From: Robert Marko <robimarko@gmail.com>
-Date: Wed, 2 Dec 2026 12:28:49 +0100
-X-Gm-Features: Aa3M54oDz4TCF9JQLW0aoC4trF4aMS0ugg-ZzINV5lG-9SvVYdPmoVRHrTnBFbs
-Message-ID: <CAOX2RU5jVu1zge0UtE_pmVoTY=HTSXoWDZC5HeoA02OxcR4iPg@mail.gmail.com>
-Subject: Re: [PATCH 3/7] pmdomain: qcom: cpr4: add IPQ8074 APSS support
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, 
-	ilia.lin@kernel.org, rafael@kernel.org, viresh.kumar@linaro.org, 
-	ulfh@kernel.org, lgirdwood@gmail.com, broonie@kernel.org, 
-	angelogioacchino.delregno@somainline.org, devicetree@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY2PEPF0000AB88:EE_|JH0PR06MB6702:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: 927c23f3-ac23-4a43-805a-08df5067982a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|23010399003|36860700016|1800799024|7416014|6133799003|21026099003|22082099003|18002099003|20046099003|5123799003|3023799007|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	kajPrCCgMuaFl8Q1Nt94nyFZyTVZ15l3wOWpxZhikJYmOQC3ZQ55tVKXMVocyjtl8+hwTuDISSkeB5KA4wAqC8h1oCa7i2Mrk++GZ5sNUL0PPQn/5FJG+OniryKHD14YOUB+pZSf9/YCQJ0hSWMpT2Gqhpv3USEyGVY5DncQ0DMNOPzARRIW9uIjdrkjCQPhWl5PHrWlIYftxVPE/tOzjUwnKDEuJEPkVvdaGQQdnZPGXfYj4DrrXIAfhernR0O1AwuREcqm9AcRR1bKT2WqkTtCctBH6trnEpFXfzyvaM6TKKpoCMJ+AFlz5KFtS9RqrPPWrCYDFxv/nVyE4yLsTBxcIjO1xq1M3xIJH82ceCdgfig6WhZv8TjA8uO58x5wKG0wiUfoHDK6PdbmiE6/2gjvG1DesQZP5k3p/g5E3fu8I6dF2ijj7YMOmSEo+JyF3TVnitCGKCEZX5Z8XMDgPsE9DXXVKcHouXovmfwexLhnAo9KAI2HJALZYtd4w4pi5HXp5qg6HNBRRTfBnFIW1APsRN+ZCdMAgPjpyRRHRKKk/FvjC+kJZnPng2ptYk5JwichhUjH+me8M6a7K5EiyRQyroOi77rjrS8q4XYeNf7zlSVUICYF1UX1vHRZLO2M8geWjP9vHICrJSN/x2LO9A==
+X-Forefront-Antispam-Report:
+	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(23010399003)(36860700016)(1800799024)(7416014)(6133799003)(21026099003)(22082099003)(18002099003)(20046099003)(5123799003)(3023799007)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	xXFbMt1QCr9C2TYCNYAW9K9vGTgCTjLp+FcIAYBYVlCTVyqbjnLwKAtiZE4QMDQWDnZs0dVujXTHe5acKxmbd3yhvdO+fnHnC1eikruZAdcbyaNs/ptKxyaPTWL+FibNy/4muxj1QM0ZDAz2GJhrqvYeykSBVf4mou+/8F2c0D4m4EIB2TlzqXppi0g3ICY16xt7kx1enxajP6PGpVylN+l3Hw90cXZZvXe2MKM+Fl1wAJqtBo7x+Jyx40iJEAM4B7qelG9KQkUs8SGV/kgo/3/sKux+Qa9Gr8Sr52OLpMv+L4HAZ9wJaKw2vf/K9e8XBejIVkisqxJ21Ir/6/UkHcwdEBM2HMSm8F8kVK/cVJZU+px25Jdwy5SYZahm59QoJMXdFMpnAX1WhbwuGdajti+nbwoyT9V0u/4hV3ZFL4vkT+V8iFqJKLLt3RIW4H7c
+X-OriginatorOrg: cixtech.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 11:29:57.2424
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 927c23f3-ac23-4a43-805a-08df5067982a
+X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	TY2PEPF0000AB88.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR06MB6702
 
-On Wed, 2 Dec 2026 at 12:19, Krzysztof Kozlowski <krzk@kernel.org> wrote:
->
-> On 01/12/2026 22:34, Robert Marko wrote:
-> > Add IPQ8074 APSS fuse corner data, ring oscillator scaling factors,
-> > and voltage limits to the CPRv4 driver. Select AC or HK CPU OPPs from
-> > the SoC ID and provide the IPQ8074 array power mux operations needed
-> > when the supply crosses its voltage threshold.
-> >
-> > Signed-off-by: Robert Marko <robimarko@gmail.com>
-> > ---
-> >  drivers/pmdomain/qcom/Kconfig |   5 +-
-> >  drivers/pmdomain/qcom/cpr4.c  | 120 ++++++++++++++++++++++++++++++++++
-> >  2 files changed, 123 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/pmdomain/qcom/Kconfig b/drivers/pmdomain/qcom/Kconfig
-> > index 7a38fca694e6..37cb042add1d 100644
-> > --- a/drivers/pmdomain/qcom/Kconfig
-> > +++ b/drivers/pmdomain/qcom/Kconfig
-> > @@ -25,12 +25,13 @@ config QCOM_CPR4
-> >       depends on PM
-> >       depends on NVMEM
-> >       depends on REGULATOR
-> > +     depends on QCOM_SMEM
-> >       select REGMAP
-> >       select PM_OPP
-> >       select PM_GENERIC_DOMAINS
-> >       help
-> > -       Say Y here to enable CPRv4 voltage control on supported
-> > -       Qualcomm SoCs. The controller uses ring oscillator measurements to
->
-> I do not understand this change. You just added these lines.
->
-> ...
->
-> >  static const struct of_device_id cpr4_match_table[] = {
-> > +     { .compatible = "qcom,ipq8074-cpr4", .data = &ipq8074_cpr_desc },
-> >       { }
->
-> Neither this. So previous patch had empty table? What is the point of an
-> empty table? How previous commit could be a functional solution?
+Document the USB/DP combo PHY of the CIX Sky1 SoC. One PHY instance
+provides one SuperSpeedPlus USB lane and up to four DisplayPort lanes of
+a USB Type-C port; consumers select the part they need with a PHY type
+cell, using PHY_TYPE_USB3 or PHY_TYPE_DP.
 
-Yes, the CPRv4 driver commit itself is not functional.
-Initially, the CPRv4 commit and IPQ8074 were one commit, but I wanted
-to preserve AngeloGioacchino-s authorship
-so I split them.
+The PHY performs Type-C plug orientation switching and USB/DP lane
+muxing in hardware and is therefore described with the properties of
+the common USB switch binding. The plug orientation is switched through
+the S5 system controller, identified by the "cix,usbphy-syscon" phandle
+followed by the PHY instance index.
 
-Though now I see how its confusing, I am open to any ideas on how to
-handle this.
+Reviewed-by: Fugang Duan <fugang.duan@cixtech.com>
+Signed-off-by: Gary Yang <gary.yang@cixtech.com>
+---
+ .../bindings/phy/cix,sky1-usbdp-phy.yaml      | 150 ++++++++++++++++++
+ 1 file changed, 150 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
 
-Regards,
-Robert
->
->
-> Best regards,
-> Krzysztof
+diff --git a/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml b/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+new file mode 100644
+index 000000000000..9bdd01e348b2
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+@@ -0,0 +1,150 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/cix,sky1-usbdp-phy.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: CIX Sky1 USB/DP Combo PHY
++
++maintainers:
++  - Gary Yang <gary.yang@cixtech.com>
++
++description:
++  The CIX Sky1 USB/DP combo PHY provides one SuperSpeedPlus USB lane and
++  up to four DisplayPort lanes for a USB Type-C port. Which of the two
++  functions is in use depends on the Type-C alt mode and on the plug
++  orientation.
++
++allOf:
++  - $ref: /schemas/usb/usb-switch.yaml#
++
++properties:
++  compatible:
++    const: cix,sky1-usbdp-phy
++
++  reg:
++    maxItems: 1
++
++  "#phy-cells":
++    description: |
++      Cell allows setting the type of the PHY. Possible values are:
++      - PHY_TYPE_USB3
++      - PHY_TYPE_DP
++    const: 1
++
++  clocks:
++    maxItems: 1
++    description: PHY APB clock.
++
++  resets:
++    items:
++      - description: PHY core reset
++      - description: PHY APB preset
++
++  reset-names:
++    items:
++      - const: core
++      - const: apb
++
++  orientation-switch:
++    description:
++      The PHY handles Type-C plug orientation switching.
++    type: boolean
++
++  mode-switch:
++    description:
++      The PHY handles multiplexing of the USB and DisplayPort lanes.
++    type: boolean
++
++  cix,usbphy-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle-array
++    items:
++      - items:
++          - description: phandle to the S5 system controller
++          - description: PHY instance index within the system controller
++    description:
++      Phandle to the system controller used for Type-C plug orientation
++      control, followed by the PHY instance index.
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      "#address-cells":
++        const: 1
++
++      "#size-cells":
++        const: 0
++
++      port@0:
++        $ref: /schemas/graph.yaml#/properties/port
++        description:
++          Output endpoint of the PHY for USB, or for DisplayPort when
++          configured into 4-lane mode, which should point to the
++          SuperSpeed port of a USB Type-C connector.
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Incoming endpoint from the USB controller.
++      port@2:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Incoming endpoint from the DisplayPort controller.
++
++    additionalProperties: false
++
++required:
++  - compatible
++  - reg
++  - "#phy-cells"
++  - clocks
++  - resets
++  - reset-names
++  - cix,usbphy-syscon
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/cix,sky1.h>
++    #include <dt-bindings/reset/cix,sky1-s5-system-control.h>
++
++    usbc_phy0: phy@9030000 {
++        compatible = "cix,sky1-usbdp-phy";
++        reg = <0x09030000 0x40000>;
++        #phy-cells = <1>;
++        clocks = <&scmi_clk CLK_TREE_USB3C_DRD_PHY3_GATE>;
++        resets = <&s5_syscon SKY1_USB_DP_PHY0_RST_N>,
++                 <&s5_syscon SKY1_USB_DP_PHY0_PRST_N>;
++        reset-names = "core", "apb";
++        cix,usbphy-syscon = <&s5_syscon 0>;
++        orientation-switch;
++        mode-switch;
++
++        ports {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            port@0 {
++                reg = <0>;
++
++                endpoint {
++                    remote-endpoint = <&usb_c_connector>;
++                };
++            };
++
++            port@1 {
++                reg = <1>;
++
++                endpoint {
++                    remote-endpoint = <&usb3_controller>;
++                };
++            };
++
++            port@2 {
++                reg = <2>;
++
++                endpoint {
++                    remote-endpoint = <&dp_controller>;
++                };
++            };
++        };
++    };
+-- 
+2.50.1
+
