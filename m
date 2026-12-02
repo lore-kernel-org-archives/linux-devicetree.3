@@ -1,63 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.42.104.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203280;
-	b=VpAfklvrif3PA36/RhKlXyC3ohKhU46Ra4X+uiOd+1yV+kGnuOTWYGFVMxbX+lK/fcuq
-	 Kozw+F5DkeT56DdggqrmXbxHyBGHQaJMZ+bfsndhpdtzeVyDI0xG8t9uGs3xxuxUYiC1r
-	 M+G4gqps8TIfg7NAX6j42aDJZC1SVJlNxmKZ+VJERfEgGKDYqIWgEtwl5T5pbwWJ//slJ
-	 snpypeBrbYhhCcs5/D2jqJGSLj1anUUu5+RVyaTBmQqk8eDJopTnPmVYbfYnlvSgCh3Uj
-	 TNzd8jFe1g8Z8Po/erJa/2rNjewrZWdqgu4Gr+rDL/ENfn9sgzNnqJW2JegeHDr8arg==
+	t=1796203321;
+	b=SNxFyrybRVTD3ZLzJUqEJNjmfDvU4BVBMV6SK7wO2P0OELdyn5k2SiX5hh2lXXEaSEUZ
+	 9YYW87kZGBWaKuLfI2AM4lSGZ3E7+1xOw4mk+pMBjxJhrBgVnjn6J/nsO79JKr8NxJpX7
+	 NtRE1KJwNAoQ14KLyomQ6f/IQDJTS/cvzLZYZQL+CyNZEFPVCWLzzo2Mdm7F5MCYYrHGW
+	 LTsV5UUC6T15c0p3oKe4zUFTIViILILUoO2hYGG7ezzlWxPFKuc9ciM1f+p5abkRrsvJ3
+	 hx78FQrgnFRHDy1lOwfIYJpKeHffz1y2EWzCjUhUqKj5zGkVp/dO7JOLq585NpviBZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203280;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
-	 X-Source-Args:X-Source-Dir;
-	bh=cSzyp1f8+9gyjiQ+vgJdk2bPjXyZawx6xGoX/Uh8Lng=;
-	b=LW89wFIYkxZPUZc8QWLxiutVADXksq8TuoLDfR54v9x1WhofNIzkDO48LNUpO4xwzUGQ
-	 VPomeKYmgFNjDdsL8jBUwRg0KPFR8N2je2ehzNH5k30cN/ChkNsXTlLbhJ/5lgWgMJB9p
-	 YDRZPjiihnrD180nRseSZh9w2Z40+dvQCJveAiB7OZprMHyGIyEIIM+gRJYtcm1uT8NVb
-	 baZGekhrf7we45GutafwYMsdZKwt2Zc+jadUXtMigRX1xNVUDGDxZTOX/KY85FGO8W2xI
-	 NLAOTy8F3G1YQ/xGXnz6Ss5M8uYmeSValu9ggHt7Y9/7RevwTkWro9ka8SneZ1Q2T1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203321;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=z+zkYtf69u3q8RTVbJ4LgW20NwluExEcchqrjbsePos=;
+	b=dRMZcD07LJVZQGx9KY53ip/apLIpPMuDK6FPtSq+MfgNPOXJWPkzrL6PZ1WAkT+m6aJT
+	 mpYcdfcx4xJXXO643qd7pikOWTLB1A0qFtATnUA7Z3+xUg94v5tiRUJ/IYdWIJsOx/v/h
+	 F0jmezQbPSPUlqK5WQ4lifZOVY8WSfaYqRznQOKnEQQrKEyi5ZNRFfgh6zspxlcxOMwZP
+	 Fqzfu9UebVC9rx66Pq5U+qJvBekYC8Gq79eBWguR1g9DnhbxDyF8jWrW6kOwtgiyM1eV7
+	 erXrh7hngRpLTUbQ2xGzUaVtruc3E4dO/zLUNBbxjVr0URZ/UJxZJXk3EHEPKtclk5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=superkali.me;
-	spf=pass smtp.mailfrom=superkali.me;
-	dkim=pass header.d=superkali.me header.i=@superkali.me header.a=rsa-sha256 header.s=default header.b=XFFGAjYP;
-	arc=none smtp.remote-ip=92.42.104.18
-Received: from fr5000-r.dnsiaas.com (fr5000-r.dnsiaas.com [92.42.104.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SVvTK13s;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D716606A692;
-	Wed,  2 Dec 2026 09:21:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D716606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=superkali.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=superkali.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B0B8606A323
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:22:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B0B8606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=superkali.me header.i=@superkali.me header.a=rsa-sha256 header.s=default header.b=XFFGAjYP
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=superkali.me; s=default; h=Cc:To:In-Reply-To:References:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=cSzyp1f8+9gyjiQ+vgJdk2bPjXyZawx6xGoX/Uh8Lng=; b=XFFGAjYPzTzml85ODXj/bRv64H
-	KP+hr8WjT2mk9OmIWf8btpQTzjKOjRy4jAAfRZiQp5bqKCmets+KJkgrDFuox0l/Of2pqXF8y8sb2
-	SehhPAKACihSUHs5OFRv1Vl90WKfvLh1DPVL2TBq2Jub4GTripAxI+cKuD5d2zWSuBBWO/aTF372Z
-	g4O44D5TRQuigIMfLlvHwwLokXnSgNZEElUtUmToO6VHnOP6kFQTiLHSMETYLzbH/0faXV0+InRER
-	sbQ/Yrt+EwkZkK1kG//7H4Q51NQPgAWUBd0vNYv0jldkH7zyZFImQhRO3fc/ppyM9sf6NF7iqWifg
-	hf6Pc11A==;
-Received: from [81.57.40.39] (port=57552 helo=vscode.iliadbox.lan)
-	by fr5000-r.dnsiaas.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <hello@superkali.me>)
-	id 1xYgWW-00000001LgX-1uPG;
-	Wed, 02 Dec 2026 10:21:12 +0100
-From: Daniele Briguglio <hello@superkali.me>
-Date: Wed, 02 Dec 2026 10:21:11 +0100
-Subject: [PATCH 3/3] arm64: dts: rockchip: use the I2S0 MCLK output gate
- for the yy3588 codec
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SVvTK13s
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso5669026f8f.2
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 01:22:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796203320; x=1796808120; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=z+zkYtf69u3q8RTVbJ4LgW20NwluExEcchqrjbsePos=;
+        b=SVvTK13stwJN4dLSE/7XuC0stisfnYWJAED3noZwcGgCLaveLGhpgCJWpHCIzsJhC3
+         NwU5LkbisDzKWGOb4ffg92QsBQUJm8zuAcivDmbu/PMzB3zJSTX2q3SMhEeFw40l6Pba
+         ylVE/qk1RKFuXQNzgh8qiuh671CmeCBndCE57L6vJoyajF+Imz6UBItvr8KLVLb6RuTj
+         cROpQOpJha81ky/rpycvCEbBVdB2SENsimQE1Eych5SHmPZT9Vz6uMthEu9wKnGL0Ptg
+         D5no7b5ERksriYHp4FP0zcH8JTSCk6G6iZr/TdtwTfusVnqSsiieqCy198Da7sdqiaU6
+         fH4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796203320; x=1796808120;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z+zkYtf69u3q8RTVbJ4LgW20NwluExEcchqrjbsePos=;
+        b=JnjwAAwWv1G8o34pQfXVfxhtPHxBNp9KFGJxEIC7tL/EpxBmBI9qLoM3pXTMeQXDca
+         r/XQKAfdx9fZzwPLyJcIIKUDy6GtRTCQqEWWVhak2fqZ7WUGlQ41il618tBuIcJRN7a4
+         +KZ4zrTuRt8sLfzyhh6n9CosOoj82f3RDdhXAPU5aw3HY9acpd/lDQEqVLtWT5get5D+
+         F38R1De/4FFiwjR017tHDCkD58NTu6MNLOrdf4Eu1N/emdVQvNZnWD9Irwf1AaNbKqfN
+         d/e772O5D1ZsnuldB6lsbfmWqefiDpxloyc/dsEH1NMWZnluyuuh5OgkRn49wbTKiLmN
+         cr7A==
+X-Forwarded-Encrypted: i=1; AL+hErFTNrnyQn4nYclj4JTGkrix18EzAJKdz0kGKo426dt1dci3UDZtNkfFKb2P4MnhzPTeNzxGx0uxyQe8@vger.kernel.org
+X-Gm-Message-State: APuU4Z+K/h+IX+64SJEgpoRl10bLxRIBIYfDNxhfFE5jYO/zB4A1d4cO
+	uWpPPVNfJl8VO35n0tf6Dfinge14US4QovZBW5C/LMgZg7i8KIBEgrxy
+X-Gm-Gg: AZFdTZfDUIiar7TTmsFijZ6AGJI1K5genLQAPlgyYfQ31HrEj1H8EydM9B3tG2onF1U
+	u+XeXVvCRutkE4tZ33lVFz+sbx9bDo4v9imbCNEtMmyCSPPn6CXSxDTkmr/qbfRtq3TjqBVWFxP
+	/x1K+D5atKjaY1/nq/liKCJvZmrTGBuRg1W6cRqYswoNHf1dmA5fF7UBieEx+23AM8mheG2hhyo
+	RKa9e4mOuDPBmcFWrQJfpFdwhv8JwuGSPmL910/t1FbQRsItazod/7Z91cy3G1MZBCqfFDGxxfu
+	cP2j+AOXtmZE8353tAAzNk6OxLS4kmfzRafT2qvBSSmwY7xPCErye3TC2ylgIjL7pPsIyNKM9iL
+	mZ9NPxn7h8+LDIPaLg3keSwUSjm47JIY52U+L+SGxWsdHvZ2maEqcxrkJCNHjZO+IdtTkSSeAUP
+	47QeeFyzlTHR+AreUBlksX37rDaDS/wCAmR1kaso4olU86pYN4IJjAQbH7dlRQaj19qVbXL1qje
+	dT6ZSyhFqKATdfrzt9wCZJe3OO5GYsRpbB0wcH4aGvh2vFjHWi2GDIYLXRcjqcqzuxg11EpGis5
+	2gMsbaiQ/ZNlMSGndTqyJYyhIbu+HzS1VsIt9Tq4uU19A2YNtzPfDqQ+rzzCD43lvrtPm5HlnlV
+	4P59Dk6yjcaEMVeuL
+X-Received: by 2002:a05:6000:310f:b0:4cd:ce7d:f3c with SMTP id ffacd0b85a97d-4cdce7d10c3mr468141f8f.9.1796203319585;
+        Wed, 02 Dec 2026 01:21:59 -0800 (PST)
+Received: from [192.168.15.3] (83.8.143.7.ipv4.supernova.orange.pl. [83.8.143.7])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3c4dsm64109381f8f.46.2026.12.02.01.21.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 01:21:59 -0800 (PST)
+Message-ID: <93d0f8f0-7a0f-49d6-a956-b66d75c4167d@gmail.com>
+Date: Wed, 2 Dec 2026 10:21:57 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,63 +93,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-yy3588-dts-fixes-v1-3-3a6316af5df3@superkali.me>
-References: <20261202-yy3588-dts-fixes-v1-0-3a6316af5df3@superkali.me>
-In-Reply-To: <20261202-yy3588-dts-fixes-v1-0-3a6316af5df3@superkali.me>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Daniele Briguglio <hello@superkali.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796203268; l=1285;
- i=hello@superkali.me; h=from:subject:message-id;
- bh=GYqEYe52D7tbkVJFPg34TmgPE+RNKh3cqggLu44MLDI=;
- b=GmMXuwjGpRn579ItUApe8cR5jsTlWQ0cBMyBeKO3tjJpMUYObzFEM1WmFkJDQw0z9PB/KHKAB
- JhN5tX2nqK+Abbg0SMHEodlz41Qj00LurztGNNgC5hffrDTb0/fzJGr
-X-Developer-Key: i=hello@superkali.me; a=ed25519;
- pk=5tynRWQdL93CDcapJ73FkcCRY2PeBOJOIAoIhRig53U=
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - fr5000-r.dnsiaas.com
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - superkali.me
-X-Get-Message-Sender-Via: fr5000-r.dnsiaas.com: authenticated_id: hello@superkali.me
-X-Authenticated-Sender: fr5000-r.dnsiaas.com: hello@superkali.me
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 15/22] ARM: dts: BCM5301X: WZR-900DHP: specify switch
+To: Rosen Penev <rosenp@gmail.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Hauke Mehrtens <hauke@hauke-m.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
+ <rafal@milecki.pl>, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org
+References: <20261121002603.25254-1-rosenp@gmail.com>
+ <20261121002603.25254-16-rosenp@gmail.com>
+Content-Language: en-US
+From: =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>
+In-Reply-To: <20261121002603.25254-16-rosenp@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-The ES8388 takes its MCLK from the I2S0_MCLK pad, which is gated by
-I2S0_8CH_MCLKOUT_TO_IO in SYS_GRF. The codec references
-I2S0_8CH_MCLKOUT, so audio only works if the boot firmware leaves that
-gate open. CLK_IGNORE_UNUSED only keeps the kernel from closing it.
+W dniu 21.11.2026 o 01:25, Rosen Penev pisze:
+> Add labels to clarify which port is what.
+> 
+> Use port 5 (gmac0) as the CPU port. No MAC address is described for the
+> board, so gmac2 would get the SPROM fallback et2macaddr, which these
+> boards do not set, while gmac0 gets et0macaddr.
+> 
+> The port mapping is taken from OpenWrt.
+> 
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> ---
+>   .../broadcom/bcm47081-buffalo-wzr-900dhp.dts  | 38 +++++++++++++++++++
+>   1 file changed, 38 insertions(+)
+> 
+> diff --git a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
+> index 7655e4ff2d1c..6cb27ea2dd94 100644
+> --- a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
+> +++ b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
+> @@ -107,3 +107,41 @@ button-restart {
+>   &usb3_phy {
+>   	status = "okay";
+>   };
+> +
+> +&srab {
+> +	status = "okay";
+> +
+> +	ports {
+> +		port@0 {
+> +			label = "lan1";
+> +		};
+> +
+> +		port@1 {
+> +			label = "lan2";
+> +		};
+> +
+> +		port@2 {
+> +			label = "lan3";
+> +		};
+> +
+> +		port@3 {
+> +			label = "lan4";
+> +		};
+> +
+> +		port@4 {
+> +			label = "wan";
+> +		};
+> +
+> +		port@5 {
+> +			label = "cpu";
+> +		};
 
-Reference the gate instead, as the NanoPC-T6 does, so the kernel opens
-it itself. The rate stays assigned on I2S0_8CH_MCLKOUT, because the
-gate does not pass rate changes on to its parent.
+This is incorrect, please see commit 2cb156debfa4 ("ARM: dts: BCM5301X: drop pointless "cpu" labels from switch CPU ports").
 
-Signed-off-by: Daniele Briguglio <hello@superkali.me>
----
- arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
-index dcb913cbc280..f5f048236f94 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
-@@ -485,7 +485,7 @@ es8388: audio-codec@11 {
- 		reg = <0x11>;
- 		assigned-clocks = <&cru I2S0_8CH_MCLKOUT>;
- 		assigned-clock-rates = <12288000>;
--		clocks = <&cru I2S0_8CH_MCLKOUT>;
-+		clocks = <&cru I2S0_8CH_MCLKOUT_TO_IO>;
- 		AVDD-supply = <&vcc3v3_sys>;
- 		DVDD-supply = <&vcc_1v8_s3>;
- 		HPVDD-supply = <&vcc3v3_sys>;
+> +
+> +		port@7 {
+> +			status = "disabled";
+> +		};
+> +
+> +		port@8 {
+> +			status = "disabled";
+> +		};
 
--- 
-2.47.3
+Same issue as in my reply to PATCH 1/22.
+
+
+> +	};
+> +};
 
