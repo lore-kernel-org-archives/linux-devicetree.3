@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233063;
-	b=CsB6D6q+f9YFAq2DFHJ9GH2SJUNnv3fYalZeEyBHwKPru+jJhpax1i1VHM0saGiG0gkK
-	 Dze0TVarMqbtKA34XhF87aID9Cg+plaqN/2b+ucqec/VJrhbg/c6j3pvGCtABJT8Xmu/t
-	 0PGUaS0CIdLyI1pszq3jsDEVb5Nah5K1eIWthiHh9jw4cw/scQC10oKb2PXH+x41Se9ZR
-	 gZoAOsXBNK8p2EYRrhoywVZUNpJuOGHTYF15C4XcoOvvV7gPrP8lFG0P6/mJqip+umBb3
-	 77H1q4AR9Z5m5DgONVDNUZJfxG9Z2JZTxPUN68b2t37ycXNYG/rbgSjiuc9IEAhhcVw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233063;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=Tnh3xuHWv04GYWHYI0sbFjblaf5rrboe/Y6gLOWDkk0=;
-	b=f4ayCdjmPk11HMgdDe/psXvpBqe8ZJRtQkOVcnP4yps5qKCPEg7SAlPpOK40wTpMJbry
-	 WFSq+HhKElNcJGZyl0B6eMPZ/o/KNIK9d9bi5/mH/BTnx8HI4Xov+/u+QFBeZ5VJZ9Zhi
-	 kW5ACMyQGJzlivV57TXu52QdID8rtmf7kUYL0/ZYPrnC/fkkc/oJDUYQ1ZF23mw3uIUmn
-	 /Y0FAeVGExzyUv/9HfQ6j5IRiHZ0ByObZxzjs5H4TqK8jC1lZH2Fhn4nW+Gt6PmwfSvKO
-	 eKhS0KwkotTBDuQkP06sCZp3Yl2KCYFbfxsZIK4UPVNP/LIz9pz/1nuBmSMdvw2M8ew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=J5Nq83to;
-	arc=none smtp.remote-ip=209.85.216.100
-Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796233083;
+	b=YJMo6tccTppXa0fCdB0cUjDhRItz4HA58GqoanUg79mTgwVFQpKrsZBtO8w3bwPmv+oR
+	 Qg/MZJJmOaoLdng0W0hwfpqSEhbFqKNFmby/0dqLaC6TZ4JQrHdNd6GFTU9oUM3hNPPC3
+	 vjMKtVPC5BizNZjcxX5JZVGCs4chU0QmSG2UhxxO8Zji5IoZIrKZMHshUTe825K/s1pPH
+	 auC4aNBqLvAUKgNFqr7I7aIiiaxHuJfZHGonK+/LsuytjVb8hskkTkkusvMSMTk5gAkIc
+	 iiG1dnRcLSayuk++9+kaS2FWYbEsBHY4tGANHsFbtJAHcNBdJdoTWm1Tlk2RTDleJWg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233083;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=80QAI7YxrPKN0op+zlfEnr2RYFuKPcKwkkozIM8XW+M=;
+	b=U3O9gFDjkYWMKD73alQSrtFquPbjnFR2Fk0xLa+qrJUwAnH1bPOZH/jF8mIk0UqKgIuR
+	 R5IAccXWxMhc81KB3eJjrPkvxItKtzj4HfzToLtXcZ9akiovqk+J7nMOSBW9RQQMzeSpQ
+	 U2RtndaxcZ/uCslzWtRdhlYwIhOry3x8k1TbCAep7WsSgQks4lXEW8yvIdZjiQFonU0KK
+	 efxAI/5cBHelUUWZkrkii8kKDeFbS9qYD1HMX2L7cT7hRnRibUuOFm9jrpOGwXxXSi/CM
+	 +e/hgGw3P9XOY4Ba0pQJIz4LwUckoUIlXQsIFQiDhTKXFnixSuZpEhWgRnVHoCYL1oQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhkdEttp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9E9E606A325;
+	Wed,  2 Dec 2026 17:38:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhkdEttp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796233083;
+	b=AssSN/lN1mM/3IsTEWqP02w+hnP94uXk1VqTF+sQVpF7LY7j8rggliwioOlriTsGBUwn
+	 BAU/Jk3P8V0ILNd3Tha6ejq2i3j4V3wIxCZt2OpQGcC95N32tJxUkvbahyptAlgp/+7CF
+	 pcLfBc8/WTqWV3gcj4yzsIE7VGiq4CuBx18FlsPw1k0AnvrL/d+93OKAMOW/cRKjdG9D/
+	 jmnTdLyCBnw5EkDDdPxPUTiSpcvf9kZO+LvWMnv/aZYdGx4/zrDXdvN0F9+vAzH3rw1Qc
+	 hoNvGNbogXmFQoOdCjp0FpPcOd6M1062cF6FIFwM0kRxD6qM203YqAMG+8oJzEtFu0w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796233083;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=80QAI7YxrPKN0op+zlfEnr2RYFuKPcKwkkozIM8XW+M=;
+	b=kU8lv6C36GB8iROja83O+DTlO18nZf63PeT/dmWXLyCKGWjjLTmHNnsWwYcapDEziJAs
+	 5nqOU1J66ybDWDR08F9pcWkuUtnOQXYhfr6eVWfRw+WPnoti1iSD001OCgDRyJosGEDdy
+	 yAO6c2YcHSpR0BfNcUbYHIzGUnPCnNORU4kvqN/QSi1WtCz969VAkK6QPg4r3J/jNkmYV
+	 v+SxKpVqtwd24XEJyZ17C+umNTZ7ZyEKU4EoGf3V5HUj4P8URCyXkVi10tlsso2/E5Y9e
+	 2ceQve64RxH0HtEDyzAaTrkh8CthtdyQt4qIzQHTtYl8da4ZPuAarC2fnpSoYJCmk3g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 665C1606A322
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 17:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 665C1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=J5Nq83to
-Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so5400365a91.1
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 09:37:43 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796233062; x=1796837862;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Tnh3xuHWv04GYWHYI0sbFjblaf5rrboe/Y6gLOWDkk0=;
-        b=P4VcFtAsXON7/mTLuPw1Z8TcNbP3aLFffHSsBaHe8hB6BGUGDn/egsf403b0imHDwI
-         aJS2agTt5W3x//dVwML3dvnYS1Dpkz/PDMcuAXbs4ZXIiX+L7iRo6BvhoUSKiqWfnVKK
-         wYQo6Mc/psLilSz/oDfrooP22yIqw0hC+w31L2yuoc2nWS8xm3FoTXN+/HLS5BCjXnn4
-         z8MRNBdWN65iSPpBNswBW5yXJ9dIFhs6rdo+fugawXsi7RuN7utUIO700EXWDZAGNGWe
-         ZvDbTwFdoPseLMi0bgY67ozvGL2jVjI5UVXUO4fLOr2W3WCCxoy6VyfXJy4f6DQR0zK4
-         YDAA==
-X-Forwarded-Encrypted: i=1; AL+hErGN4mWIVLO/uEk3SIt3LQd381CnqzSVmpCnwgy81THzNMzl9kz7vH1PkO2rNnrtTHzSNVND90T2P2kU@vger.kernel.org
-X-Gm-Message-State: APuU4Z/yz9tY0vP4R8XWCVCfuJBcw0HiS0dfhwAcLAtQjVwAa18si2Pd
-	Lw0R3Z3tk4sc8yy4S2XfLpKEhPkFvmAi4ALQV4IfSUQts7SJAUT0qxJOwb8CtMHV9qeELfNL6pT
-	T/mE/ve09mf71+a6MGyNXH6r0p8+uxV0GfBVxg1VM1gxa1ntHsKuiJEV54nE5u62Rt+1x++z6Si
-	Zs0oYSPbIqGtnDQlsKaNgGyFnVZeyuRisd+JwMaHmHhLY90MkZXQ9pqMZonFWSODeS7j0mCz7Iq
-	cCSc2YPSfUqiw8OZZ1pJg==
-X-Gm-Gg: AZFdTZeiMCMwJ84hwbxq8v205aDvwd8i+1pzTX0gi/iQJAHoxurXFL/o+H5bgqpEXDb
-	wWv6f3BFv9FiRwiueocVTfv1nVZRapE7H7AT1VC1qaiGnUklKjpUMioTaJmfp+JulzBMhEnais4
-	3VjYHvC88HE8p0ZWPJdh3y1lgN0nRIrr4jKIjWgFLbUL/snl3mHaSlvCGtczShYrIMeVxAVzXS4
-	MPfTHgmvu3jxjzqL9WpDyQrZhHrJpDehCKd2xCsQ9tqM45ZiQjDxRNfQUxBFYbjXS4ssw80TaCt
-	RWmjqekYF1jfnsr3307Of+cDGIM/7IcAoA6u7KjOuQV8luLjuUd1G+3h1cV25AmOlNW/Iwm+SIF
-	DHEf7YArQXpxUtKVmzqvWpD3sfSkovZ1maROerdl2ySxi+n6Is2UAZPj+NZkDrNTpIAw6172Ph9
-	xOJpGQ+QegOthgp7O2yNm4HLUUFBfyFZEsUjStsvdAKd4=
-X-Received: by 2002:a17:90b:5407:b0:3b3:c998:6d6e with SMTP id 98e67ed59e1d1-3b41c961528mr38974344a91.37.1796233062470;
-        Wed, 02 Dec 2026 09:37:42 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41d23cb9dsm11607657a91.1.2026.12.02.09.37.41
-        for <devicetree@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 02 Dec 2026 09:37:42 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f040c6e0ceso123660845ad.1
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 09:37:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796233060; x=1796837860; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Tnh3xuHWv04GYWHYI0sbFjblaf5rrboe/Y6gLOWDkk0=;
-        b=J5Nq83tovgxTsj8JWmGlxCYC0XvXxj6CdFZ0HrphFl0c55NsklXxtsWiBuDStBXMz3
-         F9yK8OB3GpUhHxEGBkoY/wkloNZIycrJx+/PV2bJlmwxrI98z4R/JLS+z1axZ0uueYab
-         YlgBcFrrrMXBEfoZ2/6nJ/va3a7YbzKGjrmlc=
-X-Forwarded-Encrypted: i=1; AL+hErFo/YkStJjm7jcegIurJhNPBZ6FqI4oQ3BDw9oLBa+aHOzf5iKC4NGEtdX7PAdg09wHjtgs6brX3DuV@vger.kernel.org
-X-Received: by 2002:a17:902:dacc:b0:2ea:19bc:2fe2 with SMTP id d9443c01a7336-2f03ef59bf0mr422247195ad.10.1796233060526;
-        Wed, 02 Dec 2026 09:37:40 -0800 (PST)
-X-Received: by 2002:a17:902:dacc:b0:2ea:19bc:2fe2 with SMTP id d9443c01a7336-2f03ef59bf0mr422247055ad.10.1796233060080;
-        Wed, 02 Dec 2026 09:37:40 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f15beedb08sm39487385ad.51.2026.12.02.09.37.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 09:37:39 -0800 (PST)
-Message-ID: <3bdefda1-2e22-4daf-ab61-502f5325fc31@broadcom.com>
-Date: Wed, 2 Dec 2026 09:37:38 -0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 3FB1D1F00896;
+	Wed,  2 Dec 2026 17:37:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796233083;
+	bh=80QAI7YxrPKN0op+zlfEnr2RYFuKPcKwkkozIM8XW+M=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=PhkdEttpn+61n7J9WyiBJrChs2lYJphJeIdHLFRdlz9x5bSh3PBiFN3xMuuX3ulNq
+	 mCx4PfKDxVUCBq/S0G9VtErrE3lBveHKwU2+VvAD017Yp0BQ/r9thWa0hOGfTlKu08
+	 pTF8B6aBmH1OEBnjXyBAqRMiaLeOQyr2/WgA4yYq9LdB0B23e+D8BTPMXJ3HTy695H
+	 4xYP6IpnsCpmnNNiN5PYTadiy23lX+EWeyXX5FGBfaJWCTM7kPCbThjI0/cH5aNo9B
+	 K89B1EOYTlYfbnC2MO08fmIs8JEDGUlOawgi0OYECTLAhXXD3bdTfz42RvS6+s2Jer
+	 k9Clq7PygRpBA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BB3C74F591;
+	Wed,  2 Dec 2026 17:37:51 +0000 (UTC)
+From: Selvamani Rajagopal via B4 Relay <devnull+Selvamani.Rajagopal.onsemi.com@kernel.org>
+Date: Wed, 02 Dec 2026 09:37:46 -0800
+Subject: [PATCH net-next v13 03/15] net: ethernet: oa_tc6: Move oa_tc6.c to
+ its own directory
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,79 +83,193 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 00/22] ARM: dts: BCM5301X: describe switches and use
- gmac2 as the CPU port
-To: =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>,
- Rosen Penev <rosenp@gmail.com>, Hauke Mehrtens <hauke@hauke-m.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
- <rafal@milecki.pl>, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org
-References: <20261121002603.25254-1-rosenp@gmail.com>
- <2138a3e2-51dd-4c16-a6ff-a8f5a58a9ce9@gmail.com>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <2138a3e2-51dd-4c16-a6ff-a8f5a58a9ce9@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-s2500-mac-phy-support-v13-3-a2908fad2693@onsemi.com>
+References: <20261202-s2500-mac-phy-support-v13-0-a2908fad2693@onsemi.com>
+In-Reply-To: <20261202-s2500-mac-phy-support-v13-0-a2908fad2693@onsemi.com>
+To: Selva Rajagopal <selvamani.rajagopal@onsemi.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Richard Cochran <richardcochran@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+ Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, Eric Dumazet <edumazet@kernel.org>, 
+ Piergiorgio Beruto <piergiorgio.beruto@gmail.com>, 
+ Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>
+Cc: Selva Rajagopal <Selvamani.Rajagopal@onsemi.com>, 
+ netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
+ Jerry Ray <jerry.ray@microchip.com>, 
+ Ciprian Regus <ciprian.regus@analog.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796233065; l=5342;
+ i=Selvamani.Rajagopal@onsemi.com; s=20260531; h=from:subject:message-id;
+ bh=UvLW9OoKkGwPEkq0XWMYdBzJJGHpdMnIHESs//jTKWs=;
+ b=/g8bkIJ3gcM1bRhIQcHRSChtBgd9xRcgIJcmsxT/fbeKASV6fYPEXsUyeNrNQpH8t/RTRCmLD
+ bn+s2nyL4saAgWTRfdtvKF39eqyA6PtHM9I07uqGQlddtNns6z2JuLN
+X-Developer-Key: i=Selvamani.Rajagopal@onsemi.com; a=ed25519;
+ pk=5QRdM0HS/LGWWcUZZ9hVfZ+qbPQGZCumcTXOiN7Fyug=
+X-Endpoint-Received: by B4 Relay for
+ Selvamani.Rajagopal@onsemi.com/20260531 with auth_id=803
+X-Original-From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
+Reply-To: Selvamani.Rajagopal@onsemi.com
+Content-Transfer-Encoding: 7bit
 
-On 12/2/26 01:30, Rafał Miłecki wrote:
-> W dniu 21.11.2026 o 01:25, Rosen Penev pisze:
->> This series describes the switch on fourteen more BCM5301X boards, makes
->> switch port 8 / gmac2 the CPU port on the single-CPU-port boards whose
->> MAC address can be assigned to gmac2, and disables the GMACs that a
->> board does not use.
-> 
-> I'm sorry for joining so late for review process.
+From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
-Thanks for the feedback.
+Move oa_tc6.c to its own directory, drivers/net/ethernet/oa_tc6.
+File oa_tc6.c is renamed to oa_tc6_main.c to maintain the kernel
+module's name as oa_tc6.
 
-> 
-> I sent replies to few patches but those incorrect things I pointed out
-> are present in almost every patch. I see Florian picked those already
-> but I'd really vote for working on V4 if possible. If not, at least
-> dropping 21/22 and 22/22 for now as those interact a lot with all
-> those messy DTS parts.
+Having a separate oa_tc6 directory will facilitate adding more
+files as subsequent patches will add files for hardware timestamping
+and PTP support.
 
-Rosen, would you be able to send fixup commits applying to 
-devicetree/next so I can take those?
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Signed-off-by: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
-Thanks!
+---
+changes in v13
+  - No change
+changes in v12
+  - Changed the commit message to remove the term "patch series".
+changes in v11
+  - Mentioned the renaming of oa_tc6.c in the commit message
+changes in v10
+  - Kernel module restored to oa_tc6.ko from oa_tc6_mod.ko
+changes in v9
+  - Changed MAINTAINERS to add "all files" under oa_tc6
+  - Added the missing "if COMPILE_TEST"
+  - Added Reviewed by tag
+changes in v8
+  - No change
+changes in v7
+  - No change
+changes in v6
+  - No change
+changes in v5
+  - No change
+changes in v4
+  - Removed reference to onsemi in Kconfig files
+changes in v3
+  - Moved oa_tc6.c to its own, oa_tc6 directory under ethernet.
+  - First patch
+---
+ MAINTAINERS                                             |  2 +-
+ drivers/net/ethernet/Kconfig                            | 12 +-----------
+ drivers/net/ethernet/Makefile                           |  2 +-
+ drivers/net/ethernet/oa_tc6/Kconfig                     | 15 +++++++++++++++
+ drivers/net/ethernet/oa_tc6/Makefile                    |  7 +++++++
+ drivers/net/ethernet/{oa_tc6.c => oa_tc6/oa_tc6_main.c} |  0
+ 6 files changed, 25 insertions(+), 13 deletions(-)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 1b3698d696ac..a841def286d4 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -21028,7 +21028,7 @@ M:	Parthiban Veerasooran <parthiban.veerasooran@microchip.com>
+ L:	netdev@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/networking/oa-tc6-framework.rst
+-F:	drivers/net/ethernet/oa_tc6.c
++F:	drivers/net/ethernet/oa_tc6/*
+ F:	include/linux/oa_tc6.h
+ 
+ OPEN FIRMWARE AND FLATTENED DEVICE TREE
+diff --git a/drivers/net/ethernet/Kconfig b/drivers/net/ethernet/Kconfig
+index c2b0161d0bec..5758e0fbbca5 100644
+--- a/drivers/net/ethernet/Kconfig
++++ b/drivers/net/ethernet/Kconfig
+@@ -135,6 +135,7 @@ source "drivers/net/ethernet/netronome/Kconfig"
+ source "drivers/net/ethernet/8390/Kconfig"
+ source "drivers/net/ethernet/nvidia/Kconfig"
+ source "drivers/net/ethernet/nxp/Kconfig"
++source "drivers/net/ethernet/oa_tc6/Kconfig"
+ source "drivers/net/ethernet/oki-semi/Kconfig"
+ 
+ config ETHOC
+@@ -147,17 +148,6 @@ config ETHOC
+ 	help
+ 	  Say Y here if you want to use the OpenCores 10/100 Mbps Ethernet MAC.
+ 
+-config OA_TC6
+-	tristate "OPEN Alliance TC6 10BASE-T1x MAC-PHY support" if COMPILE_TEST
+-	depends on SPI
+-	select PHYLIB
+-	help
+-	  This library implements OPEN Alliance TC6 10BASE-T1x MAC-PHY
+-	  Serial Interface protocol for supporting 10BASE-T1x MAC-PHYs.
+-
+-	  To know the implementation details, refer documentation in
+-	  <file:Documentation/networking/oa-tc6-framework.rst>.
+-
+ source "drivers/net/ethernet/pasemi/Kconfig"
+ source "drivers/net/ethernet/pensando/Kconfig"
+ source "drivers/net/ethernet/qlogic/Kconfig"
+diff --git a/drivers/net/ethernet/Makefile b/drivers/net/ethernet/Makefile
+index a306dae23bcb..e0e86c249e42 100644
+--- a/drivers/net/ethernet/Makefile
++++ b/drivers/net/ethernet/Makefile
+@@ -72,6 +72,7 @@ obj-$(CONFIG_NET_VENDOR_NETRONOME) += netronome/
+ obj-$(CONFIG_NET_VENDOR_NI) += ni/
+ obj-$(CONFIG_NET_VENDOR_NVIDIA) += nvidia/
+ obj-$(CONFIG_LPC_ENET) += nxp/
++obj-$(CONFIG_OA_TC6) += oa_tc6/
+ obj-$(CONFIG_NET_VENDOR_OKI) += oki-semi/
+ obj-$(CONFIG_ETHOC) += ethoc.o
+ obj-$(CONFIG_NET_VENDOR_PASEMI) += pasemi/
+@@ -105,5 +106,4 @@ obj-$(CONFIG_NET_VENDOR_XILINX) += xilinx/
+ obj-$(CONFIG_NET_VENDOR_XIRCOM) += xircom/
+ obj-$(CONFIG_NET_VENDOR_SYNOPSYS) += synopsys/
+ obj-$(CONFIG_NET_VENDOR_PENSANDO) += pensando/
+-obj-$(CONFIG_OA_TC6) += oa_tc6.o
+ obj-$(CONFIG_NET_VENDOR_ZTE) += zte/
+diff --git a/drivers/net/ethernet/oa_tc6/Kconfig b/drivers/net/ethernet/oa_tc6/Kconfig
+new file mode 100644
+index 000000000000..ec2787eae4b1
+--- /dev/null
++++ b/drivers/net/ethernet/oa_tc6/Kconfig
+@@ -0,0 +1,15 @@
++# SPDX-License-Identifier: GPL-2.0-only
++#
++# OA TC6 10BASE-T1x MAC-PHY configuration
++#
++
++config OA_TC6
++	tristate "OPEN Alliance TC6 10BASE-T1x MAC-PHY support" if COMPILE_TEST
++	depends on SPI
++	select PHYLIB
++	help
++	  This library implements OPEN Alliance TC6 10BASE-T1x MAC-PHY
++	  Serial Interface protocol for supporting 10BASE-T1x MAC-PHYs.
++
++	  To know the implementation details, refer documentation in
++	  <file:Documentation/networking/oa-tc6-framework.rst>.
+diff --git a/drivers/net/ethernet/oa_tc6/Makefile b/drivers/net/ethernet/oa_tc6/Makefile
+new file mode 100644
+index 000000000000..c51621fae8be
+--- /dev/null
++++ b/drivers/net/ethernet/oa_tc6/Makefile
+@@ -0,0 +1,7 @@
++# SPDX-License-Identifier: GPL-2.0-only
++#
++# Makefile for OA TC6 10BASE-T1x MAC-PHY
++#
++
++obj-$(CONFIG_OA_TC6) += oa_tc6.o
++oa_tc6-objs := oa_tc6_main.o
+diff --git a/drivers/net/ethernet/oa_tc6.c b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+similarity index 100%
+rename from drivers/net/ethernet/oa_tc6.c
+rename to drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+
 -- 
-Florian
+2.43.0
+
+
