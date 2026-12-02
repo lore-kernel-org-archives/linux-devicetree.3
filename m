@@ -1,77 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228403;
-	b=dCvvvIptDMrXlLbhp3ZWBP2pwoGD4PTiZs2JaXVZX0bUdek/WZjnY48UNf2iu8dUUxHG
-	 RnUPtKvDM9P+o8+jKWS0H1ghEFKaUwZasgYZUU+pNwGROks2IEvScuUQY0PTemoS2Rtjt
-	 EKsF3BFHCepxZZu65ZV2LXShoQXRxj1Tv6KCpqcY/GJ3pu5iYTtqwykT7P5LNIesJVxhy
-	 OfDhxRK9ZS2CKY69A0EeKUS9f8r/2EmcIP6rGIFyMFIO7EJnCUrKaDrtkiQYxqUmXnufl
-	 dRMx6BLbrDKReviXepkceZvhVIYUch2R+uqm3ss5IrNeM72zJo0ZRlcfYSaWaqQjjMw==
+	t=1796228544;
+	b=VgkxwwG1cnsKVp24yd3+wZmBwZJdk8luq7pryJ9dGcp3tI93IUdH47rZUflEi8FTWa5A
+	 LJq/i178xprBqZRc7hf6uTIYU/ALZTCB2i9YP8j+vrzaDIg/rL48b39hcotbUhCagbWP7
+	 TdGOmdzuMHOssn2q1ojR5Tb5Rbwa9fIwqpM0hTmfQIja02oTJ40i6j+5D+Gn2sHkd58Sn
+	 LFXRR8D+M5OUP6hKyg9lK18nYWZVYj+E+dAE7mHnDp2xdQUospewBwKJMbo8a0NioJDBy
+	 45952eDOzwJkUM6zRW9RhnqebfHZ5mO4+gyhrGSd0pPDrUIbR+tHyk+2yvr0v607QXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228403;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=RYBW/0qT5gsSVT57rPturEhLPcin6bg7fir1hBPW7Uw=;
-	b=rXC9g3VDfdbXi1wPZ1lfi6qVtfs5NGHmhFqPhil6RflH7ntO95AB9GeGyo2p0JIBy2Ib
-	 ATEZZNyyrVacLyFNRgMoBAHERM8Nhy6fJFtJpIBMmSJVj9ruwQAyhZwToFdMkzW3R68Hk
-	 EZAFmgRqBuV02YZMApcbSr5EG1HvGRfWMEa2T6Gj++IrTGaCChDjD+1EldrLLsE9GQSho
-	 mldASh+bX6Vwczu4yEcDc/xZIPZio/ScUYCjQJU/cWLGHXjlftYPtPqwA/qdCTfYX1dS3
-	 jY6kJWu9ARo2nDHdJ2NGtPAurWq0T85Ok2kABv0novMao3uHULhEF0DnoT0S15iLD2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228544;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=VIM4eVEhMY60Iqojy/TkaM7kmsv9kxwCLtR8XIr1eTQ=;
+	b=nq0uCeA+kgX3ObE6D1vUJlWiwGPsbKtVAvEOwlCY9Au86zlvb0VvqPxM8aCGXzkmVSex
+	 UsCY6KZ81Sff8oim0LAJszkWTwTUzDNy7fmh4D36D75OskcgyigrqS2F6+VouiIxp9h8j
+	 tIRfjaCFYT/1GMY4T3TEPwgaBGY7NR20KJavZdh46KP2nT88BNkarTUWJgCOszfHGyhK9
+	 jJfK183G2an8niE0ZGWJjZVeFUvqknpc8BCsqkl2imd9RgHbguduVLPjgBczdL0atZnc6
+	 gir3ivota4qM1G9QTw4q7SrIcZuR2rzzB3hT3aT4TEmpPE4/6COLFIqYpCo80+G67jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.182
-Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e/KrZFVF";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56CBF606A32C
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 16:20:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56CBF606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5ee3e658c72so7185182e0c.1
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 08:20:03 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796228402; x=1796833202;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RYBW/0qT5gsSVT57rPturEhLPcin6bg7fir1hBPW7Uw=;
-        b=Q2xXAwfkSnuIxjZhAFIMZrGgigM8iJ8WMsKlHx9i4dRXa3synKVU3m3btDEe4q690K
-         a3B2Ts/dOOy78fI9RM+CbFKhZLWO4recPOk2C4w4HI2+giqfepLKxQRa360pW5kW0OcD
-         ZmiSf1Ew0eXyCQEH0JORlH22wJqJVID8/dIskTQM2cJ6Jnsq09zLEruN6JcF5XjHjYID
-         b2IA1VNzjUiWeDLp44UmoTiIsoTGBd/fMDwtlXHGPlTtOyp3o1VQdjbvM1rXlAobpYjN
-         4uQOzkHhL+r5KFRT7TUqTx2JRKZrLuKc3ZCLZ8vbLCQpj2w01wk5Q+KwJ+9pLJ7W0rg6
-         5aUA==
-X-Forwarded-Encrypted: i=1; AL+hErFWt0pRUGs0c9BFEGUAhVXK9DbHWkiDYg8Rwkm80kwYOoFlCG8l37JpQBtH8nYgbgCveHz6QvrSUJh/@vger.kernel.org
-X-Gm-Message-State: APuU4Z9sxArwPC/kBIKNgsjzfOz9oq/0MW67BZD44XIitTpE23NmtnR5
-	rWzcKovYBn9xOqY6xdaBOxKeAd1iYSQOdHcr5BNzL9O58d/dyx47D7QcEK7SXFbe
-X-Gm-Gg: AZFdTZcDxDYngGDCEKnwJmezfAlt2546HWBFiTsHDYeJvpdbdHO+80mACMufwnoP+tu
-	KW80ZxMDYroBy0Zvf/of+fHiu4X10ERpGJZ6S4926CSVZDR2GlRnR1MRiFXZZD5kLj+quQ7qFcq
-	+W30F7KJDRdWMAAmUJZlRiKOOetN73rb/u7AWOR3wxlCJeZCJTC2//5moGfpAWxaBh9rNYT+LR0
-	/4sLfLe4ke4RyZx7hlA/8wCQ5KhdNNcOF6qe2BW10Mu4Sa8xvNlVGbYQ470maoP++qIMV6b0XHR
-	b3aJgY5azuTMRC1uYHAOYEvU8sJln7d7vgGDWn2tuzZkGeGX3GV79jYUaf45FAZ4dfJi9YrIp1L
-	8Ov8iTJILG7B+tFJ8MohQxk2i4u6BCnYDSQucbCKJWfAT5d94CUfMTL7fSQ+rb7GEV+mxjOdpfu
-	3xtmVOn/QE1iUmB0DO32+hpsCAC7OcPyQNoJD9oZ41nSjw6UbFOa2iYOjFljr9jgT4d6v7Jj7ct
-	5Pm+pSwx5p8jCCrj5ZbZhNf4Rq9udAGPmXi9Xi+Nx6Y2ABcM9CdNevhpFNpJSVCV1M42OG57cka
-	GhrrsC47L68QgP7iV345r+Lmp+Xdyc4xmw1usss1V9kAO/l1uTipeacHW/i+B5eW6mOE8C10NLq
-	OpyQFOGHV4iMIYck=
-X-Received: by 2002:a05:6122:3b88:b0:5ea:e197:93d9 with SMTP id 71dfb90a1353d-5ee8af6eee8mr27658365e0c.19.1796228402175;
-        Wed, 02 Dec 2026 08:20:02 -0800 (PST)
-Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com. [209.85.221.170])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b556db7sm39413934e0c.4.2026.12.02.08.20.01
-        for <devicetree@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 08:20:01 -0800 (PST)
-Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5ee3a3d281fso8287669e0c.3
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 08:20:01 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEDgLoVmPb4WGcxSij4H2ruLTAEHLozoElElVl4HAjf9Auz8NxNV/dMbn1YsI7wp3AFF4EebjwXyOw7@vger.kernel.org
-X-Received: by 2002:a05:6122:3c52:b0:5ea:e179:326a with SMTP id
- 71dfb90a1353d-5ee8af0e017mr27488647e0c.12.1796228401302; Wed, 02 Dec 2026
- 08:20:01 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B141D606A31A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 16:22:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e/KrZFVF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5397B1F000C1;
+	Wed,  2 Dec 2026 16:22:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796228544;
+	bh=VIM4eVEhMY60Iqojy/TkaM7kmsv9kxwCLtR8XIr1eTQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=e/KrZFVF2GGJRcn6kqhW7lE0yv43g6lY6NkxeeaZvkmxKVMr6V7HFgbGw+F32YFhz
+	 9NtSEdhuhN8AJaJ3A4eqkF0AGID4diPgR6gclwx+IW2bIs9uSRj+bOS3cXSoln1WZH
+	 NWN9pajJu/MSrqGYbvnY47j71Y199QdytUy/g5FO5dxSbv5bo3mFz97c8Mips7WLer
+	 5Lwzz/MMNengdp3iwIozc61OsqXKqMpJh7zDMmro2iwTi3b6Nxi5QgCVbAXnO9u+oT
+	 HPqApuWizjyRsSv4p/Rgw4WtQyaYEZnJ6gZ/DDM5cmxoJUWAxZC9yq+WwN+nXOxcdm
+	 tSL0ivrK6j2/Q==
+Message-ID: <sashiko-outbox-246203@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 1/3] dt-bindings: arm: novatek: Add NA51089 SoC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Evan Zane" <evan.zean@fastmail.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <5a6937ccf3c1e10a1dec7e80347545867b66a3b4.1796227386.git.evan.zean@fastmail.com>
+References: <cover.1796227386.git.evan.zean@fastmail.com>
+ <5a6937ccf3c1e10a1dec7e80347545867b66a3b4.1796227386.git.evan.zean@fastmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 16:22:23 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,42 +59,62 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20260929124829.237997-1-prabhakar.mahadev-lad.rj@bp.renesas.com> <20260929124829.237997-2-prabhakar.mahadev-lad.rj@bp.renesas.com>
-In-Reply-To: <20260929124829.237997-2-prabhakar.mahadev-lad.rj@bp.renesas.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Wed, 2 Dec 2026 17:19:49 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdVGrokudqa=xrKH=c8gS-yQ6ZT+M1pL9MpyEtD4Fh4EOg@mail.gmail.com>
-X-Gm-Features: Aa3M54rDJs6uQxMtPscoTdnUDSq8OwonMS6-D4pLEVGrzgyEurR7s5I7gSZKZ4c
-Message-ID: <CAMuHMdVGrokudqa=xrKH=c8gS-yQ6ZT+M1pL9MpyEtD4Fh4EOg@mail.gmail.com>
-Subject: Re: [PATCH 1/4] arm64: dts: renesas: r9a09g057: Add ADC node
-To: Prabhakar <prabhakar.csengg@gmail.com>
-Cc: Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>, linux-renesas-soc@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Prabhakar <prabhakar.csengg+renesas@gmail.com>, Biju Das <biju.das.jz@bp.renesas.com>, 
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 29 Sept 2026 at 14:48, Prabhakar <prabhakar.csengg@gmail.com> wrote:
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
->
-> Add the ADC device node to the RZ/V2H(P) SoC DTSI.
->
-> Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: arm: novatek: root compatible uses contains
+  without board items
+--
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-i.e. will queue in renesas-devel for v7.5.
+commit 1ff0d5d16f8c995386e6b5b45a93fb9a6570bdc2
+Author: Evan Zane <evan.zean@fastmail.com>
 
-Gr{oetje,eeting}s,
+dt-bindings: arm: novatek: Add NA51089 SoC
 
-                        Geert
+This commit adds the root-node Device Tree binding schema for the Novatek
+NA51089 SoC and its MAINTAINERS entry.
 
--- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+> diff --git a/Documentation/devicetree/bindings/arm/novatek.yaml b/Documen=
+tation/devicetree/bindings/arm/novatek.yaml
+> new file mode 100644
+> index 0000000000000..6a50c5d7b10a8
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/arm/novatek.yaml
+> @@ -0,0 +1,27 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/arm/novatek.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Novatek NA51089 SoC
+> +
+> +maintainers:
+> +  - Evan Zane <evan.zean@fastmail.com>
+> +
+> +description:
+> +  The Novatek NA51089 SoC combines an ARM Cortex-A9 processor with integ=
+rated
+> +  peripheral controllers.
+> +
+> +properties:
+> +  $nodename:
+> +    const: '/'
+> +
+> +  compatible:
+> +    contains:
+> +      const: novatek,na51089
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+[Severity: Medium]
+Should properties.compatible define an ordered items list pairing the
+board compatible string(s) with novatek,na51089 instead of using contains?
+
+Using contains only checks that novatek,na51089 appears somewhere in the
+root node's compatible list without bounding its length or order.  As a
+result, dtbs_check does not validate board compatibles and silently
+accepts undocumented board strings, reversed board/SoC ordering, or a bare
+SoC compatible on the root node.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796227386.gi=
+t.evan.zean@fastmail.com?part=3D1
