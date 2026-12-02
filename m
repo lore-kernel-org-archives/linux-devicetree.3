@@ -1,58 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216131;
-	b=fMtFWpVwGNrhIf56+Qz000mCoTqJTLSap8jYgkVMGCCwTAWWU3crybJnjNYn/ToHXyWK
-	 p5jgWwwb7zC4qjV1xWhDZJXAEFo8XB+thiJaTccVLG7gNPtrrEWpi2clxe7/A+ZcNePSY
-	 7cbNlaP1uBGpVsP+6kn1dRzRjUL40n/KkDZLfptuMQkWZN5PLt07D7z2Boax4X9w7J57o
-	 gtmcdBk4GiFMpZ+rEK3t/9uHfCTuTyP9UdrW06tYlqsAeiQ/6i/8cuP3W5atd0qoW2sDq
-	 qwIVqXPNTTZiPjpiNe96tsbKcJZBb07HUc6TiTfDdpvyaMHnhtRv2TzhmPL0svPWwuw==
+	t=1796216266;
+	b=QgReyHkQXJkHoS4Ox5aJm4rYBEYKTiSKarywHXFsjcDMR06/XX9fvm0tzDgLKHNStOIM
+	 gRBJlh8m/4s2cLyx78w3tbr48cq0fkFDUKQg+X2HbUdhOsk7Uy57ogZjRpimoneRpImB5
+	 9fjmwY8U07Zhr/31eSp7xrWm8y4pcPoNg1ya5C4caneUN/yJv3B+bJiV14ReNfmW6/Y48
+	 Yxd1rKJLF4s1/Fmm9+BURV25bzVQ2MqhNo758VyR+eq9jgGM6OLSivjwAB/yrNVfQfaJV
+	 iEwdNLDKxWPhVJxy6hP8ZTXJlUD8RNL82rwptquyWSp06SSK9ek+t1EBbnUBZFdiAGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216131;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=TCEf3nJBK9Lk15plCHN0vdyd2+G0oduJg5ZJtJaYnzY=;
-	b=K4qzeVi099kH2fdzQh5oiXTPP7kP8i++/YXaJvqSFhICPkFghVzrHueuz1PDE0ATAPti
-	 7S4m0ipPU/xV5IFPkiJwt2/usLWrk58TwTARq9NWEyPfr1KTdWgkkppQElnl05M230Gae
-	 opvF4R4ZfHM3dHhtU1QsGF1jtcXx1dxtTMZzEQe4giOVAp0o6lDFPyn7oN6+m3iHfJ36E
-	 phkgaF6EkiBt18V6sWbospH+0emaDTrOq5G0kkUKrPyYQ0WHsSoTj4UEsGejhUe8VWVvg
-	 shSRhWIN8lxSMCLK46xJEEuHVQI8qF8SxXMdHDE3RFwKTSR5Ex1D8WGK18/jo49ohzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216266;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3giIHGDmV1yXJuL++HQsfpkbomoqDHkNNwtoSzxpv1E=;
+	b=PlF7v70pjUGbKjR0zq7VYjjspD40DRQvpAC/8EVVTmfxpGtTH3uZWnLPUnTe/52IsEof
+	 +6YGsKEvTQJTmMD8gni/yeojYNSRchWRIuKNDJABJq11ChbLTfobU1ALA8Jgy3vWunQjR
+	 IOxrYm1DWVslOVFIIplMpmi7zdfg+I+yCdE0D3+MG5d/xbxLvHBgMqlWj550CQ3LPcd9Z
+	 zjOGI0rEivKOPYYK9XsCwZXb0x6C/MVcX8VzSeLpet/D9NZAGAysYGtNEqn//SgJFkgpD
+	 7HoZCKPXBVvh59LRt/odoMGFIhh4KBXMOro7RMWONJAVxcHPLzcO0erh6s/77CA8fNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=XUSIFb1E;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6K6gV9t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58AB5606A332;
-	Wed,  2 Dec 2026 12:55:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58AB5606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 719C5606A31A;
+	Wed,  2 Dec 2026 12:57:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=XUSIFb1E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796216129;
-	bh=kk+SHk9mTOjFoTS+9q1+6e38urXhXVPYHD5lA3Fg55o=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=XUSIFb1EEvNDRgLqfYjpdPW82cyWaXcDo54TK+i/XPtRL3UwoCnnJr59klQ9IejUt
-	 uBxdfNMdjeHBbp+Y282LK40imzrQwpTQGnLIVVJdg5sUu9TzxMq2mOPVmGeddLhJlu
-	 KgaqHu8ZPeBQawat/iSTMts7fm/0DEQqNwVuN3X+9wQjMzUdrQvT79ItGV0Ci0KFoi
-	 BlxRDwSoHKw3gz9pqiprMFfwBIFaYCwrF6ZZp7+M+pOBUl0e0RzZff6WVstjhlByif
-	 iEOOnN2QK9XNC2x6xp+o/jgy0oEdjPQ9pW6/7oLnFME8ZwqP14dfTLM0KmRGPgct0N
-	 APTdK6TEFcfHw==
-Received: from yukiji.home (unknown [100.64.0.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: laeyraud)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id EE61817E0A61;
-	Wed, 02 Dec 2026 13:55:28 +0100 (CET)
-From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-Date: Wed, 02 Dec 2026 13:55:08 +0100
-Subject: [PATCH 3/3] usb: xhci-mtk: add MT8189 remote wakeup support
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6K6gV9t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4AA1F000C1;
+	Wed,  2 Dec 2026 12:57:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796216266;
+	bh=3giIHGDmV1yXJuL++HQsfpkbomoqDHkNNwtoSzxpv1E=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=U6K6gV9t/CebIYESkzZ8FedVsHF6oSz8cD+moXbnW4j5Rz9Dz20xJ+GVKBgkdYgIr
+	 u1gYLuBDm38UaPvxvbSa5RI5qN1Q2kLsoHkd/RPViGhbpTkPxBs0whAjixh3yxdmBy
+	 SH9yr/LLp/gJD1d3LtDSWA2J+k2Cypv0zeMTjy3J1K+jxcdvfypoi4Zafb+OB4XqI1
+	 oWo2VO3k0GR6uJiyFDHxz8w5MVjFKwnRQ5fo8zeik/0A4DVzd2rP6PUciVjcCUQKBH
+	 M48fnMxv+NzZZODaxfTV4NcoYC9DN9qS+aLK/ygQAhHgn4rKKNkpTjlZOVt0fM7I2W
+	 p1OiO2yKIaTcg==
+Message-ID: <67a65ff7-04df-40f0-a09b-1bb43c674618@kernel.org>
+Date: Wed, 2 Dec 2026 13:57:40 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,83 +51,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] dt-bindings: i2c: add Ambarella IDC controller
+To: zl020895 <zl020895@163.com>
+Cc: Long Zhao <longzhao@ambarella.com>, Andi Shyti <andi.shyti@kernel.org>,
+ linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+References: <20261201-cv75-i2c-v1-0-729176f61836@ambarella.com>
+ <20261201-cv75-i2c-v1-1-729176f61836@ambarella.com>
+ <20261202-supportive-cougar-of-tempest-ba699c@quoll>
+ <75f91f1a.993d.1a236973c8d.Coremail.zl020895@163.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <75f91f1a.993d.1a236973c8d.Coremail.zl020895@163.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-mt8189-add-usb-support-v1-3-5749ab20ec84@collabora.com>
-References: <20261202-mt8189-add-usb-support-v1-0-5749ab20ec84@collabora.com>
-In-Reply-To: <20261202-mt8189-add-usb-support-v1-0-5749ab20ec84@collabora.com>
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Mathias Nyman <mathias.nyman@intel.com>
-Cc: kernel@collabora.com, linux-usb@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>, 
- Mingjin Ge <mingjin.ge@mediatek.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796216126; l=1677;
- i=louisalexis.eyraud@collabora.com; s=20250113; h=from:subject:message-id;
- bh=brUDzx5RGJLEedSt33UcCGdWZXDTRix4LcANZKteGJI=;
- b=+hfVdEIo0/wqiavQBth+aWC9L01ZHD8LWs1wY4hTgpc3Wvhu9tdPFzuDT8FMaNSSLPMckxV6D
- f0Zbs9tQ2GDAL4dlhr10882zxDM0f8CerHXMpu4WbhTd/TZIz77AM9A
-X-Developer-Key: i=louisalexis.eyraud@collabora.com; a=ed25519;
- pk=CHFBDB2Kqh4EHc6JIqFn69GhxJJAzc0Zr4e8QxtumuM=
 
-From: Mingjin Ge <mingjin.ge@mediatek.com>
+On 02/12/2026 12:50, zl020895 wrote:
+> At 2026-12-02 19:28:49, "Krzysztof Kozlowski" <krzk@kernel.org> wrote:
+>> Does this build? Look slike you need to decouple dependencies.
+> 
+> Hi Krzysztof,
+> 
+> Thanks for the review.
+> 
+> I had assumed pointing at the arm-soc immutable branch in the cover
 
-Add specific register definitions and handling to support
-remote wakeup for the MT8189 SoC.
+This goes - and every other future patch - through subsystem tree, so
+other bases or external dependencies won't work.
 
-Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
-Signed-off-by: Mingjin Ge <mingjin.ge@mediatek.com>
-[Louis-Alexis Eyraud: reworded title and description, modified
-SSUSB_UWK_V1_10 value to match MT8189 mediatek,syscon-wakeup
-parameter value from bindings]
-Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
----
- drivers/usb/host/xhci-mtk.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> was enough for the example include. I will drop the rct.h dependency
+> in v2 and use clocks = <&rct 3>; instead.
 
-diff --git a/drivers/usb/host/xhci-mtk.c b/drivers/usb/host/xhci-mtk.c
-index 122104eea048..45ec1e98c287 100644
---- a/drivers/usb/host/xhci-mtk.c
-+++ b/drivers/usb/host/xhci-mtk.c
-@@ -96,6 +96,10 @@
- #define WC0_IS_P	BIT(12)	/* polarity */
- #define WC0_IS_EN	BIT(6)
- 
-+/* mt8189*/
-+#define PERI_WK_CTRL0_8189	0x0
-+#define WC0_IS_EN_P_89		BIT(18)
-+
- /* mt8192 */
- #define WC0_SSUSB0_CDEN		BIT(6)
- #define WC0_IS_SPM_EN		BIT(1)
-@@ -129,6 +133,7 @@ enum ssusb_uwk_vers {
- 	SSUSB_UWK_V1_4,		/* mt8195 IP1 */
- 	SSUSB_UWK_V1_5,		/* mt8195 IP2 */
- 	SSUSB_UWK_V1_6,		/* mt8195 IP3 */
-+	SSUSB_UWK_V1_10 = 110,	/* mt8189 IP all */
- };
- 
- /*
-@@ -381,6 +386,11 @@ static void usb_wakeup_ip_sleep_set(struct xhci_hcd_mtk *mtk, bool enable)
- 		msk = WC0_IS_EN_P3_95 | WC0_IS_C_95(0x7) | WC0_IS_P_95;
- 		val = enable ? (WC0_IS_EN_P3_95 | WC0_IS_C_95(0x1)) : 0;
- 		break;
-+	case SSUSB_UWK_V1_10:
-+		reg = mtk->uwk_reg_base + PERI_WK_CTRL0_8189;
-+		msk = WC0_IS_EN_P_89;
-+		val = enable ? msk : 0;
-+		break;
- 	case SSUSB_UWK_V2:
- 		reg = mtk->uwk_reg_base + PERI_SSUSB_SPM_CTRL;
- 		msk = SSC_IP_SLEEP_EN | SSC_SPM_INT_EN;
+Yes, that's correct approach.
 
--- 
-2.56.1
-
+Best regards,
+Krzysztof
