@@ -1,114 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179406;
-	b=R+4mx6hZZI/VihnJQJFiFbJu7Dn2VJcMu+SwegnqMga2fysB20FoJJC5WdBs9/t8UhxA
-	 SBIL1dl6gLsIHrsTv9729z4c2o1zSAxyZKQ96vF0ri8Qbnb+a5t2eUE4DT6nBKo0NZUjM
-	 QSmBdtV+Q57bKYt5jvDEu1dOMAfoPnvYJ+P2MoA1ic+LgwU3mIFSKepOCM4XstxakcKU+
-	 GjkSg4OFrd2dyjCZpo9bKviZ30BL5jOJCcuNxfPpvkDiKsdKhepkgkO6yDzG23AZF1brx
-	 03gQOv4rH8Op6YC7w4kClxCaB0F/TJNyI34LTitCU+S+wcktDhdiGJzVc2T1ZQXij0w==
+	t=1796180373;
+	b=Rv8xQFqLhU5FaZ7xau4UFw4EktQnFSJNMYHWoibd738+8yfutuEMBXYf3ph1uGoLxmfB
+	 BsV8l8EFGE/jKFwh0hx4DKLcrQLq1zsMk8pniJcjkWOuc62kE6Ez2jYIJJqLscWvIUCGu
+	 lT8YCnilbcZYgea7fEV6XF6M+TEBrVMvEfd0sA4PY116L1MZR1r/T9DQN4b/Hl/wj0UXx
+	 RxW9b1CeTbK2OkoccyrwMj6EaQC11KjdPF3qCsz4KZf9g/r1H/TiscNzxIShEkEz6uvmK
+	 dbrYddiBNKt65ghYEI8PpeeUrh4Gh8EIfHtSDpoibbxXvVcQg/nyGnpGyiW99j6gn2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179406;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hZpwFYIK6KWx/5Di1K41mi/R5ejebLeRykZdOvCRMu8=;
-	b=Y/65engz4diO+LjiRMosXYCL9VuqJa7683DSjWjBhELPk+1uDwaO2O4Svve4fXu6A4dT
-	 qmnNQNi7uzqdUgp3tuCTY/1dtglrOH4D/HIaJMiIYui5jHlk66R7gy3QZ8KATtX1aXVQd
-	 2jepnzCE+CBKY+jnrPi4jHMAU5lkUiN4wJVgaO0++MWOIjuhmnbKyaMPXlw5T7hwxlofo
-	 fryartSWJtINovDOt2/GHFUchfUFkpMt4An504jtd/yJDMC9bOaQkK12S2j2IO6pAY/03
-	 FmubFUmq4gIGAPXgSIRToTPTYn1kUW7NVFACYS29NwQjoFcH+dnTlfX/wNSKFbwclTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796180373;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=QX90eN5uPQTUSLtlt3fwy+qwN9oiyy8vzxi5jR84Xt8=;
+	b=s/WWCvSWbkDrMu/RWnBb3NC9Rpw3FQ9uNL2iHgQ4jZhzimHjL8HgY/jt9lug7ArKJyPr
+	 RKVJwpMWc3rauJ8s6FCsE1e/KaYyTkPGr8unrpyRfC679Y4ZeVEmH7uYllxjj4lvBonlm
+	 3qpST6OTbhgrtY5CN2l78f7ywttRHq1SAC8LILjEbnEXYc39omtgaQDTqdizzFmR7vQAG
+	 jfqNrNd4QNMGDwXb06vyf9QK7aPH/hcZjDTS0APJzkRnd8GvVhvOqs8CRMyG+DSH9wYmO
+	 mipYlJ4ZSFlmsQtcPmjnrE1t4FAXuNqbM0DZlWvmKhD8/fL/sFxoFJzQSKkBrBfPUOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jclark.com;
-	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bLdR9mpr;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b="BD/jV/v8";
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36845606A325
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 02:43:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36845606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D5E7606A322;
+	Wed,  2 Dec 2026 02:59:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D5E7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bLdR9mpr
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3282db206d3so207041eec.0
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 18:43:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796179405; x=1796784205; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hZpwFYIK6KWx/5Di1K41mi/R5ejebLeRykZdOvCRMu8=;
-        b=bLdR9mprkQDgw245AIlyW4jNcUC18L9RrKz+BuXWeYmNgpByNn7tUmGSKj6j30SyYS
-         9Vf2z4yfHbQJVPDxcQxOUDJk7OkT+3+UP8cIueax93ilO6fvjXnFc69BsTWlgQU02khL
-         6JJ/1KaGllUCayr5kKtUZ4AEtlshh4vJu0B2YIpOQOVPOclLF7uhUZqoQgASp8Gbs1XC
-         xu88ySBwSYovHrxr7Uw1ZgAgTWHsqFb/xwm8nZMxQrXaJ4ngrTaDQz5qqEgST64Jvox5
-         DTE2SKXAKYPSG6tqNI6jK8oohBcNbclmhtqEaFzobd67SwLr+Tgt6u3VsA2a+iyYs3Om
-         BC/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179405; x=1796784205;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hZpwFYIK6KWx/5Di1K41mi/R5ejebLeRykZdOvCRMu8=;
-        b=0JiXUigVdax9P9TLgpKkw/9G02wIZ0NUWI8U4ti8Fsy/wCd5kapGpeMale0FMruy1A
-         KTRAbSiu2VyBbaYTYx6k8gx7on/pHkiQ/PQ4caXN5MXDfZKAJlGJrw3X/t+o1HuFRhvW
-         TrYSKDlIzImkF3cOfSmVVfx1MqFVAtrVsJfWLzSnE7CUTzvvBoYg0aY4Ktb7zeNEV2JR
-         IPykaD88II6FDYs9rrvGSk7a1Uq175Arbd9Kg01ZUV1J9SaXbLsYXXkQJzgULXsfOgOt
-         X/FWEUrpA5gLJ0yLBd6Z8seFbCpPu67WdQ+chWxX/BWHrskpvVvzYAqFccKr/QfoeFm2
-         Zr/g==
-X-Forwarded-Encrypted: i=1; AL+hErF3Yuijm40IDzH91SH5oyi5XJqhHfRqxJLS7XZfqYfqKXi0R2cjNaE0+4bf2xn1hQCZ7NAhe9TqXV//@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Ob8625ktcdxqHxkfvx01E5PMEgXW2Nc4vnlq5sgsCoC/L+v+s
-	qNPpOlQGpAYg6eNFEGo+bzMVfl+2RWvyEJM+8pKZkR9DjXel3ZzTjMMy2T5/felUnA==
-X-Gm-Gg: AZFdTZfxC9GOH1VptMURvH48BuPCxouDOaqu39hD80z9D4tPpuTstBtQzXKGbqEMRzj
-	6G54Wb1st+DYbAaczwQ6Yn9JDQISp3H8PARWZWA64Z6hvBzTyxFwZoVXXzcThSWOS+qNYGtaf1/
-	IvnE2DXIYBpJyb3YbxrBEwvLNQoNviCMp4T0ByU9I0zPDZEdcc/5dAcFkPqPX+kYe1WoJSFDvIP
-	qV+x6qBLbwMlM/dJo2hbbxTaniW0Tepy/CYldNj4PtlpIsD9RBNOjjmwPWPNqC6aaU1GBgKmfEH
-	rEYs8Gmm6ttit4rWJlbmuyo48mQFFp547dYu1einYWtcm3jH9SzGRxyrjRdp4PIDXFGQC3oAeB6
-	S1OjP1Co6jVolBVFtBtAHO0MWlPA+qY1ZKOtqf88AhrSazY8Wj+H9sQo8yiYLKd//yJs6Lyi0hl
-	fJFZd/Amgt2LrDHSqfDHn7r9Oh7lboQjtvfrCKkoV7rOxvnoBqh8Q5DQpcvEJl628sFcc5Zm3VO
-	mgHEJo/HLUPt4QdhVmpB+y28pR+rxt9rruJWo90/8sABSoT+UcbmACTXxk9KWuMXi1Ak0OV6twb
-	MTcmL03cAVyqgHD5QQ4HSVvSqdtXKrwaZ8CwUPcj1thHz/Zy3/JstAz2qXSzUfz574VPT8X7vQd
-	LAh15RuN3nDZTqFxEGw==
-X-Received: by 2002:a05:7301:fe91:b0:386:e392:5031 with SMTP id 5a478bee46e88-386e3925531mr19307755eec.14.1796179405068;
-        Tue, 01 Dec 2026 18:43:25 -0800 (PST)
-Received: from cantal.lan ([58.136.75.118])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7fc3sm100925531eec.8.2026.12.01.18.43.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 18:43:24 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Richard Cochran <richardcochran@gmail.com>,
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=BD/jV/v8
+Received: from killaraus.ideasonboard.com (M106072015001.v4.enabler.ne.jp [106.72.15.1])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 09D8973;
+	Wed,  2 Dec 2026 03:56:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796180205;
+	bh=64aiopUcDFpOhrl8uYKtqHhAtRn1/tnIc65foqLlxps=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=BD/jV/v80P81bkafQrstkG6vTUQ0bS9BN2DRRr0vDGC43836f3mzkAnX73RVw9/GK
+	 zsVGTsqVxzlFp9R4zW2LDm4Wjn5EdhSQMYr390+EIdVQ7DM7csbqI8ucg2qwvxRYAg
+	 i72cPCmhfnKaPhGNjfcRx0Ae1JF88KbFHUFFpCII=
+Date: Wed, 2 Dec 2026 11:59:19 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: Paul Elder <paul.elder+renesas@ideasonboard.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Siddharth Vadapalli <s-vadapalli@ti.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Martin Kaistra <martin.kaistra@linutronix.de>,
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
-	Rahul Sharma <r-sharma3@ti.com>,
-	Robert Nelson <robertcnelson@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Nishanth Menon <nm@ti.com>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net-next v3 3/3] net: ethernet: ti: am65-cpts: implement PTP_SYS_OFFSET_PRECISE
-Date: Wed,  2 Dec 2026 09:42:58 +0700
-Message-ID: <023fbf9c6866eb976bb77673aca2704b5c6121e7.1796179313.git.jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796179313.git.jjc@jclark.com>
-References: <cover.1796179313.git.jjc@jclark.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>,
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-media@vger.kernel.org,
+	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+Subject: Re: [PATCH DNI v4 13/13] media: rcar-fcp: Check device revision at
+ probe time
+Message-ID: <20261202025919.GD372687@killaraus.ideasonboard.com>
+References: <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
+ <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-13-1b2072e8c37e@ideasonboard.com>
+ <CAMuHMdVh2RiRhBHmuYupK5H81njgaqNCuFWVUiHjTN17+8a+dQ@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -118,501 +76,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAMuHMdVh2RiRhBHmuYupK5H81njgaqNCuFWVUiHjTN17+8a+dQ@mail.gmail.com>
 
-Add hardware-supported PTP_SYS_OFFSET_PRECISE to the CPTS driver for
-TI K3 SoCs.
+CC'ing Niklas.
 
-The system counter of these SoCs, the Global Timebase Counter (GTC),
-can export one of its bits on a push event output, selected by the
-PUSHEVT_EXPBIT_SEL field of GTC_CFG0_PUSHEVT. The Time Sync Router can
-route that output to a CPTS hardware timestamp input. The CPTS then
-timestamps rising edges that fall at known counter values (with bit b
-selected, at k * 2^(b + 1) + 2^b), so each timestamp gives an exact
-pair of PHC time and system counter value.
+On Mon, Nov 09, 2026 at 03:10:41PM +0100, Geert Uytterhoeven wrote:
+> On Mon, 9 Nov 2026 at 14:36, Paul Elder wrote:
+> > From: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+> >
+> > Verify that the device revision register reports a valid value,
+> > otherwise reject the device.
+> >
+> > Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+> > Signed-off-by: Paul Elder <paul.elder+renesas@ideasonboard.com>
+> 
+> Thanks for the update!
+> 
+> > ---
+> > Changes since v2:
+> 
+> You missed the changes since v3...
+> 
+> > --- a/drivers/media/platform/renesas/rcar-fcp.c
+> > +++ b/drivers/media/platform/renesas/rcar-fcp.c
+> > @@ -14,28 +14,80 @@
+> 
+> >
+> > -#define RCAR_FCP_REG_RST               0x0010
+> > -#define RCAR_FCP_REG_RST_SOFTRST       BIT(0)
+> > -#define RCAR_FCP_REG_STA               0x0018
+> > -#define RCAR_FCP_REG_STA_ACT           BIT(0)
+> > +#define RCAR_FCP_REG_VCR                       0x0000
+> > +#define RCAR_FCP_REG_VCR_CATEGORY              (1 << 8)
+> > +#define RCAR_FCP_REG_VCR_REVISION_H3_ES1       (1 << 0)
+> > +#define RCAR_FCP_REG_VCR_REVISION_M3W          (2 << 0)
+> > +#define RCAR_FCP_REG_VCR_REVISION_V3M          (3 << 0)
+> > +#define RCAR_FCP_REG_VCR_REVISION_H3           (4 << 0)
+> > +#define RCAR_FCP_REG_VCR_REVISION_D3           (5 << 0)
+> > +#define RCAR_FCP_REG_VCR_REVISION_M3N          (6 << 0)
+> > +#define RCAR_FCP_REG_VCR_REVISION_V3H          (7 << 0)
+> > +#define RCAR_FCP_REG_VCR_REVISION_E3           (8 << 0)
+> 
+> For R-Car V3U, the revision number is 9 (according to the documentation,
+> I haven't boot-verified this), which is missing.
 
-Implement getcrosststamp with these timestamps when the CPTS node has a
-ti,gtc-push property. The property names the GTC CFG0 syscon and the
-push input to which the router delivers the push event. The router is
-set up separately, as it is for ti,pps. If the input is one of the extts
-channels, that channel can no longer be enabled.
+Niklas, do you still have a Falkon board ? Would you be able to read the
+value of the RCAR_FCP_REG_VCR register ?
 
-A push event timestamp contains just the PHC time, so the driver needs
-to work out which GTC edge it corresponds to. The push input is
-normally disabled. For each getcrosststamp request, the driver reads
-the GTC, enables the input, reads the GTC again, waits for a push
-event and then disables the input. The timestamp in that event must
-correspond to the first edge after the earlier reading, provided that
-edge is also after the later reading. If not, the driver retries. The
-driver also has to detect a push event lost to an overflow of the CPTS
-event FIFO. So it reads the GTC a third time when it takes the event
-from the FIFO, and retries if that reading is a period or more after
-the expected edge. After three failed attempts, the request fails with
--EBUSY.
+> > +#define RCAR_FCP_REG_VCR_REVISION_V4H          (10 << 0)
+> > +#define RCAR_FCP_REG_VCR_REVISION_V4M          (11 << 0)
+> > +#define RCAR_FCP_REG_VCR_REVISION_X5H_V1       (12 << 0)
+> 
+> "git grep -l renesas,fcp -- arch/arm64/boot/dts/renesas/*dtsi"
+> shows a few more SoCs having FCP blocks.
+> 
+> Interestingly, the documentation for all of the recent RZ parts (G2UL,
+> G2L, V2L, G3L, G3E, V2N, V2H, T2H, N2H) claims they use 9, just like
+> R-Car V3U.
 
-Usually drivers capture the pair in the callback to
-get_device_system_crosststamp(), but this works only when the capture
-is fast, because the core calls the callback inside a timekeeper
-seqcount loop and repeats it whenever the timekeeper is updated. So
-this driver captures the pair before the call, and the callback just
-returns it.
-
-The choice of counter bit is a tradeoff: each attempt waits for half a
-period on average; a longer period makes retries rarer but makes each
-attempt longer. The driver uses bit 15, which at 200 MHz gives a period
-of 328 us, chosen after testing a range of possible values. This is
-sufficiently long to ensure each attempt fails rarely (0.2% to 0.9%
-depending on CPU and memory load); failure of all three attempts
-required extreme conditions (50 kHz extts flood with memory load).
-
-The driver reads the GTC through the clocksource, which assumes that
-the clocksource counter value equals the GTC count, that is a CNTVOFF
-of 0. This holds on the tested boards. The cross-timestamp in
-dwmac-socfpga makes the same assumption.
-
-The timestamps are not corrected for the delay from the push output to
-the CPTS latching the edge, estimated at about 11ns on a BeagleY-AI; the
-driver similarly does not correct extts timestamps for their input
-delay.
-
-Tested on a BeagleY-AI (TI AM67A / J722S), on the MCU CPSW of a
-BeagleBone AI-64 (TI TDA4VM / J721E) and on a BeaglePlay (TI AM625).
-
-Signed-off-by: James Clark <jjc@jclark.com>
----
-v3:
-- Dropped the wait before testing TS_PEND when arming, now done after
-  every pop by patch 2
-- Corrected the comment on draining the FIFO (Sashiko)
-
-v2:
-- Checked the EXPBIT_SEL read-back (Sashiko)
-- Made a failed ti,gtc-push lookup a warning; the probe continues
-  without PTP_SYS_OFFSET_PRECISE (Rob Herring)
-- Added a wait after a FIFO pop before testing TS_PEND when arming, to
-  comply with the TRM
-- Zeroed the snapshot in the push event handler
-
- drivers/net/ethernet/ti/am65-cpts.c | 304 ++++++++++++++++++++++++++++
- 1 file changed, 304 insertions(+)
-
-diff --git a/drivers/net/ethernet/ti/am65-cpts.c b/drivers/net/ethernet/ti/am65-cpts.c
-index d5c0a6a07965..a00e34954a9f 100644
---- a/drivers/net/ethernet/ti/am65-cpts.c
-+++ b/drivers/net/ethernet/ti/am65-cpts.c
-@@ -5,12 +5,14 @@
-  *
-  */
- 
-+#include <linux/bitfield.h>
- #include <linux/clk.h>
- #include <linux/clk-provider.h>
- #include <linux/delay.h>
- #include <linux/err.h>
- #include <linux/if_vlan.h>
- #include <linux/interrupt.h>
-+#include <linux/mfd/syscon.h>
- #include <linux/module.h>
- #include <linux/netdevice.h>
- #include <linux/net_tstamp.h>
-@@ -20,6 +22,7 @@
- #include <linux/pm_runtime.h>
- #include <linux/ptp_classify.h>
- #include <linux/ptp_clock_kernel.h>
-+#include <linux/regmap.h>
- 
- #include "am65-cpts.h"
- 
-@@ -129,6 +132,10 @@ struct am65_cpts_regs {
- #define AM65_CPTS_EVENT_2_REG_DOMAIN_MASK	(0xFF)
- #define AM65_CPTS_EVENT_2_REG_DOMAIN_SHIFT	(0)
- 
-+/* GTC_CFG0_PUSHEVT_REG */
-+#define AM65_CPTS_GTC_PUSHEVT			0x8
-+#define AM65_CPTS_GTC_PUSHEVT_EXPBIT_SEL	GENMASK(5, 0)
-+
- enum {
- 	AM65_CPTS_EV_PUSH,	/* Time Stamp Push Event */
- 	AM65_CPTS_EV_ROLL,	/* Time Stamp Rollover Event */
-@@ -153,6 +160,11 @@ struct am65_cpts_event {
- #define AM65_CPTS_EVENT_RX_TX_TIMEOUT	(20) /* ms */
- #define AM65_CPTS_SKB_TX_WORK_TIMEOUT	1 /* jiffies */
- #define AM65_CPTS_MIN_PPM		0x400
-+#define AM65_CPTS_GTC_PUSH_BIT		15 /* 328 us period at 200 MHz */
-+#define AM65_CPTS_GTC_PUSH_PERIOD	BIT_ULL(AM65_CPTS_GTC_PUSH_BIT + 1)
-+#define AM65_CPTS_GTC_PUSH_TIMEOUT	(20) /* ms */
-+#define AM65_CPTS_GTC_PUSH_TRIES	3
-+#define AM65_CPTS_GTC_PUSH_DRAIN_PASSES	8
- 
- struct am65_cpts {
- 	struct device *dev;
-@@ -187,6 +199,13 @@ struct am65_cpts {
- 	bool pps_present;
- 	u32 pps_hw_ts_idx;
- 	u32 pps_genf_idx;
-+	struct regmap *gtc;
-+	u32 gtc_push_hw_idx;
-+	u64 gtc_push_ts;
-+	u64 gtc_push_cycles; /* the counter when the event was read */
-+	bool gtc_push_armed;
-+	wait_queue_head_t gtc_push_wq;
-+	struct mutex gtc_push_lock; /* serialises crosststamp requests */
- 	/* context save/restore */
- 	u64 sr_cpts_ns;
- 	u64 sr_ktime_ns;
-@@ -299,6 +318,22 @@ static bool am65_cpts_fifo_pop_event(struct am65_cpts *cpts,
- 	return true;
- }
- 
-+static void am65_cpts_gtc_push_event(struct am65_cpts *cpts,
-+				     struct am65_cpts_event *event)
-+{
-+	/* an invalid snapshot leaves cycles at 0, which is before any edge */
-+	struct system_time_snapshot snap = {};
-+
-+	/* keep the first event of a request; later edges are not used */
-+	if (!cpts->gtc_push_armed)
-+		return;
-+	ktime_get_snapshot_id(CLOCK_REALTIME, &snap);
-+	cpts->gtc_push_ts = event->timestamp;
-+	cpts->gtc_push_cycles = snap.cycles;
-+	WRITE_ONCE(cpts->gtc_push_armed, false);
-+	wake_up(&cpts->gtc_push_wq);
-+}
-+
- static int __am65_cpts_fifo_read(struct am65_cpts *cpts)
- {
- 	struct ptp_clock_event pevent;
-@@ -354,6 +389,11 @@ static int __am65_cpts_fifo_read(struct am65_cpts *cpts)
- 			break;
- 		case AM65_CPTS_EV_HW:
- 			pevent.index = am65_cpts_event_get_port(event) - 1;
-+			if (cpts->gtc &&
-+			    pevent.index == cpts->gtc_push_hw_idx) {
-+				am65_cpts_gtc_push_event(cpts, event);
-+				break;
-+			}
- 			pevent.timestamp = event->timestamp;
- 			if (cpts->pps_enabled && pevent.index == cpts->pps_hw_ts_idx) {
- 				pevent.type = PTP_CLOCK_PPSUSR;
-@@ -629,6 +669,9 @@ static int am65_cpts_extts_enable(struct am65_cpts *cpts, u32 index, int on)
- 	if (cpts->pps_present && index == cpts->pps_hw_ts_idx)
- 		return -EINVAL;
- 
-+	if (cpts->gtc && index == cpts->gtc_push_hw_idx)
-+		return -EINVAL;
-+
- 	if (((cpts->hw_ts_enable & BIT(index)) >> index) == on)
- 		return 0;
- 
-@@ -806,6 +849,235 @@ static int am65_cpts_ptp_enable(struct ptp_clock_info *ptp,
- 	return -EOPNOTSUPP;
- }
- 
-+struct am65_cpts_gtc_push {
-+	u64 ts;
-+	u64 cycles;
-+};
-+
-+/* the first rising edge of the exported bit after cycles */
-+static u64 am65_cpts_gtc_push_next_edge(u64 cycles)
-+{
-+	u64 half = AM65_CPTS_GTC_PUSH_PERIOD / 2;
-+
-+	return round_down(cycles - half, AM65_CPTS_GTC_PUSH_PERIOD) + half +
-+	       AM65_CPTS_GTC_PUSH_PERIOD;
-+}
-+
-+static int am65_cpts_gtc_push_read(ktime_t *device,
-+				   struct system_counterval_t *system,
-+				   void *ctx)
-+{
-+	struct am65_cpts_gtc_push *push = ctx;
-+
-+	*device = ns_to_ktime(push->ts);
-+	system->cycles = push->cycles;
-+	system->cs_id = CSID_ARM_ARCH_COUNTER;
-+	system->use_nsecs = false;
-+
-+	return 0;
-+}
-+
-+/* select the counter bit the GTC exports on its push event output */
-+static int am65_cpts_gtc_push_select(struct am65_cpts *cpts)
-+{
-+	u32 val;
-+	int ret;
-+
-+	ret = regmap_update_bits(cpts->gtc, AM65_CPTS_GTC_PUSHEVT,
-+				 AM65_CPTS_GTC_PUSHEVT_EXPBIT_SEL,
-+				 FIELD_PREP(AM65_CPTS_GTC_PUSHEVT_EXPBIT_SEL,
-+					    AM65_CPTS_GTC_PUSH_BIT));
-+	if (ret)
-+		return ret;
-+	/*
-+	 * Read the register back. This flushes the posted write before the
-+	 * input is enabled, and checks that the selection took effect.
-+	 */
-+	ret = regmap_read(cpts->gtc, AM65_CPTS_GTC_PUSHEVT, &val);
-+	if (ret)
-+		return ret;
-+	if (FIELD_GET(AM65_CPTS_GTC_PUSHEVT_EXPBIT_SEL, val) !=
-+	    AM65_CPTS_GTC_PUSH_BIT)
-+		return -EIO;
-+	return 0;
-+}
-+
-+/*
-+ * Read the FIFO until it is empty, then accept the next push event. A push
-+ * event left in the FIFO would be taken for the next attempt's. One
-+ * __am65_cpts_fifo_read() takes at most AM65_CPTS_FIFO_DEPTH events, and
-+ * events can keep arriving while it runs, so it may take more than one pass.
-+ * If the FIFO is still not empty after AM65_CPTS_GTC_PUSH_DRAIN_PASSES
-+ * passes, the request fails with -EBUSY. The lock is dropped between passes;
-+ * a push event read meanwhile by the IRQ thread is ignored, as nothing is
-+ * armed.
-+ */
-+static int am65_cpts_gtc_push_arm(struct am65_cpts *cpts)
-+{
-+	unsigned long flags;
-+	int i;
-+
-+	for (i = 0; i < AM65_CPTS_GTC_PUSH_DRAIN_PASSES; i++) {
-+		spin_lock_irqsave(&cpts->lock, flags);
-+		__am65_cpts_fifo_read(cpts);
-+		if (!(am65_cpts_read32(cpts, intstat_raw) &
-+		      AM65_CPTS_INTSTAT_RAW_TS_PEND)) {
-+			cpts->gtc_push_armed = true;
-+			spin_unlock_irqrestore(&cpts->lock, flags);
-+			return 0;
-+		}
-+		spin_unlock_irqrestore(&cpts->lock, flags);
-+	}
-+	return -EBUSY;
-+}
-+
-+static void am65_cpts_gtc_push_disarm(struct am65_cpts *cpts)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&cpts->lock, flags);
-+	cpts->gtc_push_armed = false;
-+	spin_unlock_irqrestore(&cpts->lock, flags);
-+}
-+
-+/*
-+ * Enable or disable the push input and read CONTROL back. After a disable,
-+ * the read-back means no event of an edge captured before the disable
-+ * reaches the FIFO after the next drain.
-+ */
-+static void am65_cpts_gtc_push_enable(struct am65_cpts *cpts, bool on)
-+{
-+	mutex_lock(&cpts->ptp_clk_lock);
-+	am65_cpts_extts_enable_hw(cpts, cpts->gtc_push_hw_idx, on);
-+	am65_cpts_read32(cpts, control);
-+	mutex_unlock(&cpts->ptp_clk_lock);
-+}
-+
-+/*
-+ * Wait for the event of the edge at counter value edge. Returns -EAGAIN if no
-+ * event arrives in time or the event may not be of that edge.
-+ */
-+static int am65_cpts_gtc_push_wait(struct am65_cpts *cpts, u64 edge,
-+				   struct am65_cpts_gtc_push *push)
-+{
-+	unsigned long tmo = msecs_to_jiffies(AM65_CPTS_GTC_PUSH_TIMEOUT);
-+	unsigned long flags;
-+	u64 popped;
-+
-+	if (!wait_event_timeout(cpts->gtc_push_wq,
-+				!READ_ONCE(cpts->gtc_push_armed), tmo)) {
-+		dev_dbg(cpts->dev, "%s: no event for edge %llu\n",
-+			__func__, edge);
-+		return -EAGAIN;
-+	}
-+
-+	/*
-+	 * The event handler read the counter when it took the event from the
-+	 * FIFO. The event of the edge cannot be taken before the edge. If it
-+	 * was taken a period or more after the edge, the event may be of a
-+	 * later edge: when the FIFO overruns, the CPTS loses events.
-+	 */
-+	spin_lock_irqsave(&cpts->lock, flags);
-+	push->ts = cpts->gtc_push_ts;
-+	popped = cpts->gtc_push_cycles;
-+	spin_unlock_irqrestore(&cpts->lock, flags);
-+	if ((s64)(popped - edge) < 0 ||
-+	    (s64)(popped - edge) >= (s64)AM65_CPTS_GTC_PUSH_PERIOD) {
-+		dev_dbg(cpts->dev, "%s: event read at %llu, edge %llu\n",
-+			__func__, popped, edge);
-+		return -EAGAIN;
-+	}
-+
-+	push->cycles = edge;
-+	return 0;
-+}
-+
-+/*
-+ * Make one attempt to capture a push event. Whatever the outcome, the input
-+ * is left disabled and the request disarmed.
-+ */
-+static int am65_cpts_gtc_push_try(struct am65_cpts *cpts, clockid_t clock_id,
-+				  struct system_time_snapshot *before,
-+				  struct am65_cpts_gtc_push *push)
-+{
-+	struct system_time_snapshot after;
-+	u64 edge;
-+	int ret;
-+
-+	ret = am65_cpts_gtc_push_arm(cpts);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * Read the counter before and after enabling the input. An edge at or
-+	 * before the first read reaches the CPTS long before the enable does,
-+	 * which needs a CONTROL read first. After the read-back of CONTROL the
-+	 * input is enabled, so an edge after the second read is captured. If
-+	 * no edge lies between the two reads, the first event is of the first
-+	 * edge after the first read.
-+	 */
-+	ktime_get_snapshot_id(clock_id, before);
-+	am65_cpts_gtc_push_enable(cpts, true);
-+	ktime_get_snapshot_id(clock_id, &after);
-+
-+	if (!before->valid || !after.valid ||
-+	    before->cs_id != CSID_ARM_ARCH_COUNTER ||
-+	    after.cs_id != CSID_ARM_ARCH_COUNTER) {
-+		ret = -ENODEV;
-+		goto disable;
-+	}
-+
-+	edge = am65_cpts_gtc_push_next_edge(before->cycles);
-+	if (edge <= after.cycles) {
-+		dev_dbg(cpts->dev, "%s: edge %llu during enable\n",
-+			__func__, edge);
-+		ret = -EAGAIN;
-+		goto disable;
-+	}
-+
-+	ret = am65_cpts_gtc_push_wait(cpts, edge, push);
-+
-+disable:
-+	am65_cpts_gtc_push_enable(cpts, false);
-+	am65_cpts_gtc_push_disarm(cpts);
-+
-+	return ret;
-+}
-+
-+static int am65_cpts_ptp_getcrosststamp(struct ptp_clock_info *ptp,
-+					struct system_device_crosststamp *cts)
-+{
-+	struct am65_cpts *cpts = container_of(ptp, struct am65_cpts, ptp_info);
-+	struct system_time_snapshot before;
-+	struct am65_cpts_gtc_push push;
-+	int i, ret;
-+
-+	mutex_lock(&cpts->gtc_push_lock);
-+
-+	ret = am65_cpts_gtc_push_select(cpts);
-+	if (ret)
-+		goto out;
-+
-+	for (i = 0; i < AM65_CPTS_GTC_PUSH_TRIES; i++) {
-+		ret = am65_cpts_gtc_push_try(cpts, cts->clock_id, &before,
-+					     &push);
-+		if (ret != -EAGAIN)
-+			break;
-+	}
-+	/* as other drivers do when a cross-timestamp cannot be had now */
-+	if (ret == -EAGAIN)
-+		ret = -EBUSY;
-+	if (ret)
-+		goto out;
-+
-+	/* before can serve as history_begin: the edge is after it */
-+	ret = get_device_system_crosststamp(am65_cpts_gtc_push_read, &push,
-+					    &before, cts);
-+out:
-+	mutex_unlock(&cpts->gtc_push_lock);
-+	return ret;
-+}
-+
- static long am65_cpts_ts_work(struct ptp_clock_info *ptp);
- 
- static struct ptp_clock_info am65_ptp_info = {
-@@ -1163,6 +1435,7 @@ static int cpts_of_mux_clk_setup(struct am65_cpts *cpts,
- 
- static int am65_cpts_of_parse(struct am65_cpts *cpts, struct device_node *node)
- {
-+	struct regmap *gtc;
- 	u32 prop[2];
- 
- 	if (!of_property_read_u32(node, "ti,cpts-ext-ts-inputs", &prop[0]))
-@@ -1188,6 +1461,29 @@ static int am65_cpts_of_parse(struct am65_cpts *cpts, struct device_node *node)
- 		}
- 	}
- 
-+	if (of_property_present(node, "ti,gtc-push")) {
-+		gtc = syscon_regmap_lookup_by_phandle_args(node, "ti,gtc-push",
-+							   1, &prop[0]);
-+		/*
-+		 * Don't return -EPROBE_DEFER. The lookup returns it for a
-+		 * phandle to a node that is not a syscon, and the probe
-+		 * would then be deferred for ever.
-+		 */
-+		if (IS_ERR(gtc)) {
-+			dev_warn(cpts->dev, "Failed to get GTC syscon: %pe\n",
-+				 gtc);
-+		} else if (prop[0] > 7 ||
-+			   (cpts->pps_present &&
-+			    prop[0] == cpts->pps_hw_ts_idx)) {
-+			dev_err(cpts->dev,
-+				"invalid GTC push HWx_TS_PUSH index: %u\n",
-+				prop[0]);
-+		} else {
-+			cpts->gtc = gtc;
-+			cpts->gtc_push_hw_idx = prop[0];
-+		}
-+	}
-+
- 	return cpts_of_mux_clk_setup(cpts, node);
- }
- 
-@@ -1224,11 +1520,13 @@ struct am65_cpts *am65_cpts_create(struct device *dev, void __iomem *regs,
- 		return ERR_PTR(ret);
- 
- 	mutex_init(&cpts->ptp_clk_lock);
-+	mutex_init(&cpts->gtc_push_lock);
- 	INIT_LIST_HEAD(&cpts->events_tx);
- 	INIT_LIST_HEAD(&cpts->events_rx);
- 	INIT_LIST_HEAD(&cpts->pool);
- 	spin_lock_init(&cpts->lock);
- 	skb_queue_head_init(&cpts->txq);
-+	init_waitqueue_head(&cpts->gtc_push_wq);
- 
- 	for (i = 0; i < AM65_CPTS_MAX_EVENTS; i++)
- 		list_add(&cpts->pool_data[i].list, &cpts->pool);
-@@ -1257,6 +1555,8 @@ struct am65_cpts *am65_cpts_create(struct device *dev, void __iomem *regs,
- 		cpts->ptp_info.n_per_out = cpts->genf_num;
- 	if (cpts->pps_present)
- 		cpts->ptp_info.pps = 1;
-+	if (cpts->gtc)
-+		cpts->ptp_info.getcrosststamp = am65_cpts_ptp_getcrosststamp;
- 
- 	am65_cpts_set_add_val(cpts);
- 
-@@ -1304,6 +1604,10 @@ void am65_cpts_suspend(struct am65_cpts *cpts)
- {
- 	/* save state and disable CPTS */
- 	cpts->sr_control = am65_cpts_read32(cpts, control);
-+	/* the GTC push input is enabled only during a request */
-+	if (cpts->gtc)
-+		cpts->sr_control &= ~BIT(AM65_CPTS_CONTROL_HW1_TS_PUSH_OFFSET +
-+					 cpts->gtc_push_hw_idx);
- 	cpts->sr_int_enable = am65_cpts_read32(cpts, int_enable);
- 	cpts->sr_rftclk_sel = am65_cpts_read32(cpts, rftclk_sel);
- 	cpts->sr_ts_ppm_hi = am65_cpts_read32(cpts, ts_ppm_hi);
 -- 
-2.56.1
+Regards,
 
+Laurent Pinchart
