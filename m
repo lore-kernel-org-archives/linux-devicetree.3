@@ -1,57 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203356;
-	b=B35DE2Z4P7vDsfJEG11uh50Kvd7isg9ImJ+S0WScetTeiKXk/83viDbCyX1SgX5ZlgGB
-	 bgppe17pXzZQUMqUygjWRKdk4cLXLr7HSmuG2M5ZxxSrUM1xNX34Ca0ZUPmWuEG0+gdK2
-	 Q3VWRaJG04ZKWC7vlINNVRaDyK5kntSI/OY+JM10bwFfnX9OBUB0obyVDvumKl6sPKbYM
-	 T5cxrQkVjOVBCs2nDFl5okJtGUsqizQ/b0lQgHJ1OoS1OEcWpfn8gFJ0oeHcosH7OJ657
-	 v/fDDo17NqsKr0GBVyxWjZctDoNK6TEiBlXdzmtpqzW5CToCg61p1EaF/vWtH95qmyQ==
+	t=1796203374;
+	b=p6HFUIB6P+kNWmIboTvPmNARl+swQ2UOlUXJRahCwDZvpktchacnVmQJJ+o5TFenyi/e
+	 DyCLORtG6HHAqaKk2lQhsOI0mkA/sP0DgCt5bTfpCdlNeHmETRQLz+QgyDvLUlhoVEqDC
+	 OfgosaxMN0Mm52GfhL8MfvOfBi6Q2tqzsHmJdNX6SC6PAasMtZ7CnRnEi49fMYYjk94pX
+	 79KM5DssZAynsQUQcE5tGEX52gTXRfdQNpuaZpl8rEqNd0UdMdAdKjHwLmZ2jYCzqB2Cw
+	 pRGkjLoLxOUtiwximdHTMYNuN23cLLQuiXFVZY2c5gMC+rHM90UHLAKTAEEuJ66mXew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203356;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2Mvw0QnKf3FxxxK/1Wt3RqMEesD+T/3cBlaLo9saiQA=;
-	b=hH4AB48t8kNd30LSamBMQA1O9tfNymtJPTK3vNCD0DFSJEjYBC24CVK4M2rxAqw/q32i
-	 nDX15yLaR5x0HSY0EwSj+QrO+H+HlfO1kFz25ft1fupgD4gP/GS/lQrgdWWoqF4JfkBzs
-	 Z9ExFQUpoQicU/oJcT1kQJCww5Ou303Pq2vEY/e/5dSBfiMGG3+2zg2bYDyA2VmO6d5z9
-	 XoGMEZgEcdtY8aEtd20gLuSgI6yXo981Q+6PzrZxNojwFw0zbsvm/yTM36SDLGLj+HBD2
-	 aTnDBwfHss5S/LgMza2z5rihXpMhqdVZ/VbT+1r84z5vL/H+FioZsh9qK69zcuq3x5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203374;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=w5fDha/RKwqMuWBFedFKw5Wh9XZc1liLr8J3db4xxko=;
+	b=VDGhhD6mIIuXJrB0STlZVzOJlZnatn+BXfNBpcv7mxxasigrNXE0C9rs2ZBz+ZGPLkFb
+	 8Mz10cDEPHMwosznfanhgVdHJlKMzajTxJCGzjvv8r0B3LfkvcAIuxSxf8goH3ckIc3IR
+	 c2mvSPk3QJmSKjYUn2XUb4sLAjTA6r2BOZSznRFOW63K82bpI/+QWqWY/l2phywUuyY2Q
+	 5VPLapTpfZSjYOwP4YKkmngwzcpLMIjjIprWsTV2aEkHLs15bWJMgrU79Pt4H4vCWPyhN
+	 0i2oy8Q5OXEkzpPzIk8PiyAKr++WD3Qk8Upd1nVdFLbHoymHWvCmHOINZS7ijzoveMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXyMvlem;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yr2OjRnm;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 766DB606A31A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:22:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ACBE606A31A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:22:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ACBE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXyMvlem
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A9841F00925;
-	Wed,  2 Dec 2026 09:22:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203355;
-	bh=2Mvw0QnKf3FxxxK/1Wt3RqMEesD+T/3cBlaLo9saiQA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XXyMvlemXI1llbDqMb6WzTJMga0bfQbSUTKMXbK0tFZVkbzZrxhGCaHxpgMPxGnlB
-	 aFVg1/dNL7aMEuKDGv4eNdqUptrqG/h/uEYdlw0m7kNtSk/J7Y4VeXkFYtfnm3Yceu
-	 nhmkkFMA/0A7XhX5U37vWnI7pB3QJyyq5l4mXQymRVhoO2nlo99nNZCtX+DvJoowh+
-	 TTNxnm1e+xS4L0Y/c4LkdAMtL3RQeGHe9bXwipXDh1FYATM7JHM3i7EuPINPMFy35N
-	 /sPIOw6DZk5eTIK0tGge0oVsyQ4tFgGQSXzDAfsGmq+2JI0rr9gDNej5RA1uKkaeOe
-	 eu3bFulbt5nFw==
-Message-ID: <sashiko-outbox-245292@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/3] dt-bindings: display: msm: mdss-common: describe
- additional block resets
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>, dri-devel@lists.freedesktop.org
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261202090933.3989092-2-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261202090933.3989092-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261202090933.3989092-2-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 09:22:34 +0000
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yr2OjRnm
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 99714C01332;
+	Wed,  2 Dec 2026 09:23:03 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AE22A6075F;
+	Wed,  2 Dec 2026 09:22:52 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F11DF11EA2802;
+	Wed, 02 Dec 2026 10:22:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796203370; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=w5fDha/RKwqMuWBFedFKw5Wh9XZc1liLr8J3db4xxko=;
+	b=yr2OjRnm/DLLH8XPxGMQpU864sx1/FLfIGwRgWgtDzuMhdXU5pzOer1M3VczvSOlwrDBEs
+	YsC5LGNoqs+fEnClR7Gb1RrRBM6py1dvmBo3XoS1WoZ4jh5rzrFLehpd0FO8Db269Xzkbj
+	vsmx7Vl83wqMGynklByeglnmm9lFgug053qKIVrD31Rpma99jkuXL2FLE0TTEPdrb/TSEA
+	ewkoYJyYUarvxCfhqKmpCNSW+SeZz/7JItCq0W7hVXIDnwIxB1m+4S1+x6uLy43EZE9oHV
+	M6GpEh4gkUqmwtTR12rytvod6Mnz+u3hNvVgZNNK+yGwMggu/DhqVShxxGcalQ==
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: dri-devel@lists.freedesktop.org, Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, devicetree@vger.kernel.org, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, Conor Dooley <conor+dt@kernel.org>, 
+ David Airlie <airlied@gmail.com>, Fabio Estevam <festevam@gmail.com>, 
+ =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Jonas Karlman <jonas@kwiboo.se>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Maxime Ripard <mripard@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Philippe Cornu <philippe.cornu@foss.st.com>, 
+ Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
+ Robert Chiras <robert.chiras@nxp.com>, Robert Foss <rfoss@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Sam Ravnborg <sam@ravnborg.org>, 
+ Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Yannick Fertre <yannick.fertre@foss.st.com>
+In-Reply-To: <20261125075455.772826-1-stefan.ghetu@nxp.com>
+References: <20261125075455.772826-1-stefan.ghetu@nxp.com>
+Subject: Re: [PATCH 0/2] drm: Fix rm68200 panel shutdown on nwl-dsi
+Message-Id: <179620335957.894022.13536491719682322381.b4-ty@b4>
+Date: Wed, 02 Dec 2026 10:22:39 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,47 +86,34 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: display: msm: misdescribed MDSS_CORE_INT2 reset in
-  mdss-common
---
 
-commit c267506a213b04f1a6f8cf4d3153a4fc5c38aee1
-Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+On Wed, 25 Nov 2026 09:54:53 +0200, Stefan Ghetu wrote:
+> The Raydium RM68200 panel sends MIPI_DCS_SET_DISPLAY_OFF and
+> MIPI_DCS_ENTER_SLEEP_MODE from its unprepare() callback. On i.MX8MQ
+> with the nwl-dsi host, those commands never reach the panel, because
+> nwl-dsi has already shut down the DSI controller and PHY by then.
+> 
+> Two changes are needed, one on each side of the link:
+> 
+> [...]
 
-dt-bindings: display: msm: mdss-common: describe additional block resets
+Applied, thanks!
 
-This commit updates the MDSS common Device Tree binding to allow a second
-reset entry for the MDSS_CORE_INT2 domain and adds the second reset to the
-SM8750 MDSS example.
+[1/2] drm/bridge: nwl-dsi: Move DSI host disablement to ->atomic_post_disable()
+      commit: 5bc8032bca8f4a39c458674a3ee1210514ae7f06
+[2/2] drm/panel: raydium-rm68200: Set prepare_prev_first
+      commit: 69623df21da0b0f429af1bdad8465c0f29346a91
 
-> diff --git a/Documentation/devicetree/bindings/display/msm/mdss-common.ya=
-ml b/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
-> index c6305a6e03346..51ef4cc74e818 100644
-> --- a/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
-> +++ b/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
-> @@ -84,8 +84,10 @@ properties:
->            - const: cpu-cfg
-> =20
->    resets:
-> +    minItems: 1
->      items:
-> -      - description: MDSS_CORE reset
-> +      - description: MDSS core reset
-> +      - description: MDSS core INT2 interrupt controller reset
+Best regards,
+-- 
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-[Severity: Low]
-Should the second reset item be described as the second MDSS core domain
-reset rather than an interrupt controller reset?
 
-As noted in the commit message and defined in
-drivers/clk/qcom/dispcc-sm8750.c, DISP_CC_MDSS_CORE_INT2_BCR resets the
-second internal MDSS core domain (paired with mdss_int2_gdsc and the
-disp_cc_mdss_mdp1_clk / disp_cc_mdss_ahb1_clk clock branches), not an
-interrupt controller.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202090933.3989=
-092-1-xiaqinghuan@mail.ustc.edu.cn?part=3D1
