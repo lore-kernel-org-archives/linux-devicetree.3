@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196112;
-	b=LYJVQS+pp0xmcJu/TYiEo+N8/btTCRvNGFhJIE24aLSvKDbDbpjj2c0fevOwKmzZNgQo
-	 kOP9po9s2FMgb3MdhKw4bmP9FQVGMud5Efur8LUX6LQvPzNEOaGswpm0d8VX+9DBpiQEW
-	 ZnrYWVu343KhF8eY5L7cq4BFjOdTUrx6DojkZ/Y2Wdiir58y1XlB2F1x6DJeaeRoDTDlw
-	 byPkurLYE9mv7/nL4CbL4mW/ZoC+m3NoNK3pJT7pysyWz0ZayEa3zLFJPU/OWzZxl1EnP
-	 C0C1t2Z2F8qE3asHWfj/mUIxZm4Tg/cTF7+OkNRio/gEeXlzekdMHwworuua29NElNw==
+	t=1796196410;
+	b=JBfCT8oSVSJASwr3Ar1ehtr+c0wIlWAUaE6dDoEoKZ3V//h9qxEQOsxEtqdLP93F3E9o
+	 z3uI8ke5QWbOiU85r0gV1ltjySFm03o2+WUgdpF/VPsIA00KZjQJJejyO/CObS8gVhgV4
+	 jD+BmMhHUQsF3/n+pvncaApkLSq9p6uZ0ROvQEWCHSn1tSUF2MBIYI5bI352obkUTFqTh
+	 JlVZMvNbIg60CEB1MkSOi4mvt92b8jCXolCAjifUqKy45HAdrZHizDWNNbAav6FRNfFze
+	 +YrQGfvCCcpdj7jq6Q+Pb3+XtbiBCMh+lF6TH0shp0y51dSs07lbeINC7PYgiDkq1uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196112;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=mzOzU/7rbhYgqnmmaq6q0FHLTS9H9wShKjPppwdmdRM=;
-	b=DiJUPubyKrNftkHDDA/mBAXJM40Hz4+pHm16Hh2R+aG6sVsAveC5fc/beVj3epqnXbyP
-	 rSoCHM+qo8w53NzKrE8QwGnCHarvgyN/wXowwKSS0sh6P34v7rcVm2iswTUkP0zntFRl6
-	 SWHcz8U/gSpw7UAVUTw8pHRnTpMCpuCnYcdq2DKqgSE8zaMZRWsMSdzNlhpHf4vXYZJUW
-	 zTiQCwzLnnZn1pDJe8Qbhlx72t1PX81utwBQePFdxvTKV4ZHPkUAYdUa42xACt/BjA35S
-	 cuiX91SV81BBrRGNqubabct70XQVYsaVVpQUL9ITLJx+u2DvEoB+teaPsjNjjOZbd+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196410;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=nKnB7fJvjep0KZ8/vETw3Z4BKI7BN/J9Fixt/0WNCTE=;
+	b=1Wg2Qh+oNCHCxY53ybQ4i+aQJUcZJ0+WCwimub8VY9EyqyHE/yO1JG+scXzCDCciUw6C
+	 pYIzSQ9EevDvU/j/2W+Api6CyFQUHJGiXy1e56S/uk72bu+OMWUm8Dex56M2dUnRaCQr/
+	 YpUIF9od2zhaZsuorifbqu6dfCRKFKkOX0E5nnxckD8SrvbRfioSVu8JNW79WtBfbtso3
+	 ycz0VrBRwKoriqZc7blxBuCYWeRhoMinODsAtRyxwGT6AILEX5VVFFZwZVHkiNKglCImd
+	 8pgKcznVR0SJ52YNN7zJyEjFG7IBoyzVm5DcZgMkSC2wULbec30sUkcX5M/XyOSYQ8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSEXwE+v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcJPLARo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDCDD606A32A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 07:21:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF1E9606A330
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 07:26:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSEXwE+v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 672401F00893;
-	Wed,  2 Dec 2026 07:21:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcJPLARo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2422F1F00925
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 07:26:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796196112;
-	bh=mzOzU/7rbhYgqnmmaq6q0FHLTS9H9wShKjPppwdmdRM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PSEXwE+vxAJoUHNqQLU0TuoRwPvJUB1kS6VFxSPjEeCk/4SAFQpZxWT0kWHyuoeTp
-	 U5Sp/29hH7ku/vaHXk5YjP+4HtakGITPBGQu9USsiXhNJifVlZUcZILqUF4DBsQDHG
-	 9OmXqzkMKYxpK/IX+YBji8hh0zn/ZMf2BQ/NJYx7w6e0tXkOrlJiZenwd2F0cLhofh
-	 J9PH4xoox77Lry58/aKUaJyVUaQmsGXBzVetvExUlLcF0apuFiei4r+SrIhLCBz5e9
-	 19sXKHKY6LKj2WgqsOFeunjemuxWQwNCzWYi6DqodE39Ro05zgU85H0omE3aINt7zW
-	 OW50C0g9SpJ6Q==
-Message-ID: <sashiko-outbox-245055@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH iwl-next 3/4] e1000: attach a CE4100 PHY through phylink
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joseph Telaak" <joseph@telaak.dev>
-Cc: intel-wired-lan@lists.osuosl.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261201-e1000-phylink-v1-3-21e6f1c816a0@telaak.dev>
-References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
- <20261201-e1000-phylink-v1-3-21e6f1c816a0@telaak.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 07:21:52 +0000
+	s=k20260515; t=1796196410;
+	bh=nKnB7fJvjep0KZ8/vETw3Z4BKI7BN/J9Fixt/0WNCTE=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=NcJPLARoJPyUiKysf6mtO9hUfB+x8pqf2OJyHf0xF2PNbVoiaVDS1lASmeNMVa98u
+	 +UgtexHL1lMidpXGyTXGxnFYPcHyXM8GfuC52kLHNTTJwLkjWSFNIzH+ymTxEUGt78
+	 NM9Hp21pUTUdzkE4tAUPBGsnvAN5C9B2JhQfQkxDPs1oZgvZl4MyFvwixktDk1WKMG
+	 /imJ7baJIvJGe03etM6jmS8zfpYCb0xk7o1GWyl1ZxS0H5vpsf8likuUxaPwTrWceT
+	 H7unz4omF1yBN6/y1ErsfPGPkTGBW6eaNEg4Y+PMzGhTGTF87CHhtVX5r1mKEZmKzP
+	 /jMJZA2O/nEjQ==
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3ae5ab4fcdcso95990801fa.3
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 23:26:50 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGYT2KVkXt7CeIV8ZUCQ+RBrTrF87uQIyGanr+UyuAHGl3zxwhezTnUEj9FEHa9XcNvXX5Ui7rxHUkG@vger.kernel.org
+X-Gm-Message-State: APuU4Z9LZtVPWr57KS2fyg4c3b0z+kkwpsfS3y+FpSbrgc+ocEka8xtj
+	vl4uO+mf49bOsse3xMej4ErbP/5vwH9KEPhbbl+NOsuaW9DMlTh5HtS0dxnXhHP9RS75Bv+1HFK
+	n7UH28RFG+4MYyDSNn4pNDfrYsH48pnU=
+X-Received: by 2002:a05:651c:421c:b0:3ad:f19b:f8e5 with SMTP id
+ 38308e7fff4ca-3ae7f9f45cdmr91887421fa.17.1796196408598; Tue, 01 Dec 2026
+ 23:26:48 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,62 +58,81 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20260913145527.18148-1-iuncuim@gmail.com> <20260913145527.18148-2-iuncuim@gmail.com>
+ <20260924151758.GA75925-robh@kernel.org> <36bac55b-c7e9-40e3-b376-fb8d163fcd40@gmail.com>
+In-Reply-To: <36bac55b-c7e9-40e3-b376-fb8d163fcd40@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Wed, 2 Dec 2026 16:26:36 +0900
+X-Gmail-Original-Message-ID: <CAGb2v658Yd0pyUV1+=yaY25i30mVVs2kPF32TCRN6Djs-H0wxA@mail.gmail.com>
+X-Gm-Features: Aa3M54pwdELyFhgavk2bxvspHbOKEDMkVA9Lkm4BW2BMcAkvn80X5_MaPGh2CEg
+Message-ID: <CAGb2v658Yd0pyUV1+=yaY25i30mVVs2kPF32TCRN6Djs-H0wxA@mail.gmail.com>
+Subject: Re: [PATCH v6 1/5] dt-bindings: thermal: sun8i: Add A523 THS0/1 controllers
+To: Mikhail Kalashnikov <iuncuim@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Vasily Khoruzhick <anarsoul@gmail.com>, 
+	Yangtao Li <tiny.windzz@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Lukasz Luba <lukasz.luba@arm.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Philipp Zabel <p.zabel@pengutronix.de>, 
+	=?UTF-8?Q?Juan_Manuel_L=C3=B3pez_Carrillo?= <juanmanuellopezcarrillo@gmail.com>, 
+	Andre Przywara <andre.przywara@arm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [High] e1000: ad-hoc spinlock via __E1000_RESETTING flag in
-  e1000_reinit_locked() [1]
+On Thu, Oct 1, 2026 at 11:30=E2=80=AFAM Mikhail Kalashnikov <iuncuim@gmail.=
+com> wrote:
+>
+> On 9/24/26 23:17, Rob Herring wrote:
+> > On Sun, Sep 13, 2026 at 10:55:23PM +0800, Mikhail Kalashnikov wrote:
+> >> From: Mikhail Kalashnikov <iuncuim@gmail.com>
+> >>
+> >> Add dt-bindings description of the thermal sensors in the A523 process=
+or.
+> >>
+> >> The calibration data for both thermal controllers (THS0, THS1) is spli=
+t
+> >> across two nvmem cells at different offsets, requiring the two cells
+> >> to be read and merged. To maintain backward compatibility, the name of
+> >> the old cell remains "calibration" and the new cell is named
+> >> "calibration-second-part".
+> >>
+> >> Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
+> >> ---
+> >>   .../thermal/allwinner,sun8i-a83t-ths.yaml     | 34 +++++++++++++++++=
 --
+> >>   1 file changed, 31 insertions(+), 3 deletions(-)
+> >>
+> >> diff --git a/Documentation/devicetree/bindings/thermal/allwinner,sun8i=
+-a83t-ths.yaml b/Documentation/devicetree/bindings/thermal/allwinner,sun8i-=
+a83t-ths.yaml
+> >> index 3e61689f6..792081af5 100644
+> >> --- a/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-t=
+hs.yaml
+> >> +++ b/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-t=
+hs.yaml
+> >> @@ -24,6 +24,8 @@ properties:
+> >>         - allwinner,sun50i-h5-ths
+> >>         - allwinner,sun50i-h6-ths
+> >>         - allwinner,sun50i-h616-ths
+> >> +      - allwinner,sun55i-a523-ths0
+> >> +      - allwinner,sun55i-a523-ths1
+> >
+> > Why the 2 compatibles? What's the difference between them?
+> >
+> > Surely this has been asked already, but nothing *in this patch* answers
+> > it.
+> English isn't my native language, and I don't quite understand what
+> you're asking. It would be better if you just said, =E2=80=9CI'd like the=
+ commit
+> message (or somewhere else) explaining why two compatible string are
+> required.=E2=80=9D
+> Thank you.>
 
-commit da0da53a09c5ef0583118763d6a533519b6d4ad7
-Author: Joseph Telaak <joseph@telaak.dev>
+Any chance you can send a v7 with a revised commit message?
 
-e1000: attach a CE4100 PHY through phylink
-
-This commit registers the CE4100 MAC's MDIO bus when the device's OF node
-has a phy-handle property and connects the PHY through phylink on open.
-
-> diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/=
-ethernet/intel/e1000/e1000_main.c
-> index 2343252b89fa6..60ccfce3c8895 100644
-> --- a/drivers/net/ethernet/intel/e1000/e1000_main.c
-> +++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
-
-[ ... ]
-
-> @@ -1625,8 +1712,10 @@ int e1000_close(struct net_device *netdev)
->  	set_bit(__E1000_DOWN, &adapter->flags);
->  	clear_bit(__E1000_RESETTING, &adapter->flags);
-> =20
-> -	if (adapter->phylink)
-> +	if (adapter->phylink) {
->  		phylink_stop(adapter->phylink);
-> +		phylink_disconnect_phy(adapter->phylink);
-> +	}
-> =20
->  	e1000_down(adapter);
->  	e1000_power_down_phy(adapter);
-
-[Severity: High]
-This problem wasn't introduced by this patch, but e1000_close() and
-e1000_reinit_locked() serialize concurrent reset and administrative paths
-using an open-coded lock on __E1000_RESETTING in adapter->flags [1]:
-
-drivers/net/ethernet/intel/e1000/e1000_main.c:e1000_reinit_locked() {
-	while (test_and_set_bit(__E1000_RESETTING, &adapter->flags))
-		msleep(1);
-    ...
-	clear_bit(__E1000_RESETTING, &adapter->flags);
-}
-
-Spinning with test_and_set_bit() and sleep calls bypasses lockdep and
-scheduler tracking, which can hide lock ordering inversions and cause
-priority inversion when multiple tasks contend for adapter resets. Could
-this use a mutex instead?
-
-[1] https://sashiko.dev/#/bug/linux-6ec4586c-3f46-44f1-86b8-f8ee2578cebf
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-e1000-phyl=
-ink-v1-0-21e6f1c816a0@telaak.dev?part=3D3
+> > Rob
+>
