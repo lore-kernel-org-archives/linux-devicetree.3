@@ -1,60 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223288;
-	b=Ne36iWGsdMFv81x0TPVxqtLX0c1WEQFM0CrMg6ORYX/49x482qweNMVcq8RD7WaUwNMk
-	 6qgK6zmRyBVxmNtacE3YIlmo3dT2FOaSNNMUhTTY6wszCzc/wBwg4PIEmdsY1vppGwFPl
-	 Ir0MTxX9VUcn3A9PYCvYDwm0vD0kA6G0egoUXfvPrrveLusTRSOe6xDKPWob/MCqSpFg/
-	 zxM4c0gHkAN8ZtzYdPyG+KNxJ5C5MQSVORZlP+3qju+JIkVrFKEsheaeCAEABmLFjlCDI
-	 gxCrtR2/4luUae5YOUlTmB/MRjmJ/LuEpp5vPWovg46AeHtJtzpcldcSjyVbEGgDjEw==
+	t=1796223340;
+	b=Zk37Cs40UU+2MkDKNoGdt20vGyy0aeDaTU+q9Fja70H6VRt8nOnItmmf8Eepxe75PeLC
+	 iBBa7hl+Kr4+NUyJCM23FU1KNbcDvrjD0Deg2OsEnI9yGMtsd/5BBlzmdZNEr7WQvzG0m
+	 AxxCBDFmZQm9cFlaiU6RDduDXL7/uOoibnJ3Pyeo29CTS+DsC5wcDKv43JZ40UxBQdBDX
+	 MloXhd4K32U5sUHGqKpx3AlBKXlrsH68xHqmlEm0Fx70SOt7BCRowwv75OBP6V8E+K2Ez
+	 tm5yez/FubZpMZEkyByUZfIgM8EJ3jHUkz1WOJBR2GZRqc1ZVT6ftBh7YkuNfnVbmJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223288;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cuWeO856cOBB1DWrzQIcjeQljTLFtFfu390av7BbEmE=;
-	b=dMEDHbZ8csuUQ85o5rElmHpncp8Y3EUWM+QXNnRPkcnKyEBsq15XzqBoFMIkCeevIx4Z
-	 FoRE04YCQ71ob0K5AK1FO5/lPHm3kA2eFR70IB3pV55FjpbKdouHB5u6wrZ4/N3EhbWNJ
-	 JXmv4LslhNC4436L+cIQxe1yZdpqmgH+3k1/auYvNKui+hpm2BiIpJppGprNgg7HPWrxY
-	 k349Ug0yTeL3v/SoC1OXbRHR1fX4diKVViFLDwe39M6GrSs65HPsca8Pfa/W9HQf0hdMj
-	 ccgDFx44qeEcr/YnyOp2nOcRa1GhTez9pvFOZyvwGMOvCHpvdXrnqWzoLBIwFjlAumQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223340;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RaR4KIyrhrJnveerPTdG07BMJxy/z+hs7oTrDCX0DGM=;
+	b=S2GruDlZW3plMLcJ8dxsNbCqWVvB/3PdH5q+6Jgqhfy6ipMCcDv+a6ljlPIEVw8h/ngY
+	 XyT/yiMTZjvFnyJX3zz4074QsZrv2rhY/zva7LfcnPikn61Y/bHEEqcO4MjXfjKWe+3/0
+	 AlIym4fhRnwviqhMlW8fEpyzhZRP/8bBqSxPtzma4CYYExyHReQpllkNxj80t5d3RaKHs
+	 rcH3JfnZSwY+yX9A4DUJaJcrIx3p2jakB6xAAVOFNvRuXSS1GpzFRcNyanWdBoD2Ci5uM
+	 IP1ZUK1CLjaDbWh6JaIK2v7aljcD/rN9TMXYnefKMy9xwUlVf+8TQq9AZueoZT2jKLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VwsAg3Uq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P8YAKfqg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB274606A322;
-	Wed,  2 Dec 2026 14:54:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67E5E606A31A;
+	Wed,  2 Dec 2026 14:55:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VwsAg3Uq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D2C51F0093B;
-	Wed,  2 Dec 2026 14:54:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P8YAKfqg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72A051F00929;
+	Wed,  2 Dec 2026 14:55:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223288;
-	bh=cuWeO856cOBB1DWrzQIcjeQljTLFtFfu390av7BbEmE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VwsAg3UqZ6QdLE5z1T1PfAhq/8Zwq3yNJvrpREjFUzMUWuev4CvUixBrSsZ5eIUuQ
-	 KuPbC+NmfKcTuIc9twaTkUWg1knxhXcDmTl9TY0vqsomCkKHkChdDMPrkROejawxgu
-	 rV2wb0D8XQg8WZeE3L9sbeGQghy9Lt2DUJGHr/DdOQ59lkwS072TFQDnHpqpK5ziCr
-	 u5Vqad9pUsEFuIoSJuIQxcY455U3/khi7LhDGhIfNhf2IUiKX8yV1BpeZDMvzjXKxO
-	 olEs7o2l8GbOcQi/J8+vwT5R8gC8+KddopdSN6OhDUa73WcqUKIIaOafQQYxPo/Cwd
-	 l9g/AX9UJ66QQ==
-Date: Wed, 2 Dec 2026 08:54:46 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Michael Reeves <michael.reeves077@gmail.com>
-Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	Hector Martin <marcan@marcan.st>, Neal Gompa <neal@gompa.dev>,
-	linux-pm@vger.kernel.org, Janne Grunau <j@jannau.net>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	s=k20260515; t=1796223340;
+	bh=RaR4KIyrhrJnveerPTdG07BMJxy/z+hs7oTrDCX0DGM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=P8YAKfqg4dODNYMtVXTEfhKHoRC626lMzO0sUTA8ie0vMN/6k1qMNFWJi+FNQd9pE
+	 N8mvA6P1vKC3R0CH1IrT0xdz62dZPiMZWjKfW/S4ztXUBqE0NpxMXnp+4/noI6hewd
+	 WCIGywpA5+Xg8vj2PBtiKLWRSMnA/+Q/hsnhJ/5SVb9ldJvBmyZXt7HQGu9sZ6kRRw
+	 PgGrARL6L8xZOo2e+0O5+ZmCMpFjNX/JGG9gzSOvVCJs17E475ArQH449KBZUWl5x+
+	 A6q/IAMVqB3XV/S1xJmLHdJC/hJ+OBeeBWRsl6macUpDBy4Ea3Wqc06WB39KqKEv99
+	 QG0+bRnnF4ypw==
+From: Geert Uytterhoeven <geert@kernel.org>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sven Peter <sven@kernel.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/5] dt-bindings: cpufreq: apple,cluster-cpufreq: Add
- M3 family compatibles
-Message-ID: <179622328574.2469678.11948916806063137497.robh@kernel.org>
-References: <20261122-m3-cpufreq-opp-v2-0-3c19963f55ee@gmail.com>
- <20261122-m3-cpufreq-opp-v2-1-3c19963f55ee@gmail.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Magnus Damm <magnus.damm@gmail.com>
+Cc: linux-renesas-soc@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: [PATCH v2 01/10] dt-bindings: clock: renesas,r8a78000-cpg: Add remaining PERW clocks
+Date: Wed,  2 Dec 2026 15:55:17 +0100
+Message-ID: <5d312e7e9801ca97da58b2d09991808cef0533e0.1796221861.git.geert+renesas@glider.be>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796221861.git.geert+renesas@glider.be>
+References: <cover.1796221861.git.geert+renesas@glider.be>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,27 +69,92 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261122-m3-cpufreq-opp-v2-1-3c19963f55ee@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-On Sun, 22 Nov 2026 00:18:22 +0000, Michael Reeves wrote:
-> Add compatible strings for the Apple M3 family cluster cpufreq
-> controllers:
-> 
-> - apple,t8122-cluster-cpufreq (M3)
-> - apple,t6030-cluster-cpufreq (M3 Pro)
-> - apple,t6031-cluster-cpufreq (M3 Max / M3 Ultra)
-> 
-> All three are compatible with the M2 (T8112) cluster cpufreq controller
-> and fall back to "apple,t8112-cluster-cpufreq".
-> 
-> Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
-> ---
->  .../devicetree/bindings/cpufreq/apple,cluster-cpufreq.yaml          | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
+Add all remaining clocks in the PERW Hierarchy, as listed in "Clock List
+(PERW)" of attachment RCarX5H_TS_015_Clock_Controller_supplement.xlsx in
+the R-Car X5H 1.0 Series User’s Manual: Hardware Rev.0.72.  Include
+comments for already-defined clocks (which are part of the DT ABI and
+thus cannot be changed), for easier comparison with the documentation.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Some of these are consumed by the DMAC, GPIO, I3C and PWM modules.
+
+Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+---
+Note that the documentation lists S0ASYNCD8_PERW_{MAIN,BUS} twice.
+
+v2:
+  - Add all PERW clocks, instead of just the ones we need for GPIO and
+    PWM.
+---
+ .../dt-bindings/clock/renesas,r8a78000-cpg.h  | 53 +++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+
+diff --git a/include/dt-bindings/clock/renesas,r8a78000-cpg.h b/include/dt-bindings/clock/renesas,r8a78000-cpg.h
+index 14b3885f2d9933a3..7415f196277f81a1 100644
+--- a/include/dt-bindings/clock/renesas,r8a78000-cpg.h
++++ b/include/dt-bindings/clock/renesas,r8a78000-cpg.h
+@@ -13,4 +13,57 @@
+ #define R8A78000_CPG_MSO_SCP_MAIN		3
+ #define R8A78000_CPG_MSOCK_PERW_BUS		4
+ 
++/* PERW Hierarchy */
++#define R8A78000_CPG_SGD4_PERW_MAIN		5
++#define R8A78000_CPG_SGD8_PERW_MAIN		6
++#define R8A78000_CPG_SGD16_PERW_MAIN		7
++#define R8A78000_CPG_SGD32_PERW_MAIN		8
++#define R8A78000_CPG_SGASYNCD4_PERW_MAIN	9
++#define R8A78000_CPG_SGASYNCD8_PERW_MAIN	10
++#define R8A78000_CPG_SGASYNCD16_PERW_MAIN	11
++#define R8A78000_CPG_SGASYNCD32_PERW_MAIN	12
++#define R8A78000_CPG_S0ASYNCD8_PERW_MAIN	13
++#define R8A78000_CPG_POSTCK_PERW_MAIN		14
++#define R8A78000_CPG_RCLK_PERW_MAIN		15
++#define R8A78000_CPG_CBFUSA_PERW_MAIN		16
++#define R8A78000_CPG_CL16M_PERW_MAIN		17
++#define R8A78000_CPG_MSOCK_PERW_MAIN		18
++#define R8A78000_CPG_SASYNCCK_I3C_PERW_MAIN	19
++#define R8A78000_CPG_HOCO_DIV20_PERW_MAIN	20
++
++#define R8A78000_CPG_SGD4_PERW_BUS		21
++#define R8A78000_CPG_SGD8_PERW_BUS		22
++#define R8A78000_CPG_SGD16_PERW_BUS		23
++#define R8A78000_CPG_SGD32_PERW_BUS		24
++/* R8A78000_CPG_SGASYNCD4_PERW_BUS at top */
++/* R8A78000_CPG_SGASYNCD8_PERW_BUS at top */
++/* R8A78000_CPG_SGASYNCD16_PERW_BUS at top */
++#define R8A78000_CPG_SGASYNCD32_PERW_BUS	25
++#define R8A78000_CPG_S0ASYNCD8_PERW_BUS		26
++#define R8A78000_CPG_POSTCK_PERW_BUS		27
++#define R8A78000_CPG_RCLK_PERW_BUS		28
++#define R8A78000_CPG_CBFUSA_PERW_BUS		29
++#define R8A78000_CPG_CL16M_PERW_BUS		30
++/* R8A78000_CPG_MSOCK_PERW_BUS at top */
++#define R8A78000_CPG_SASYNCCK_I3C_PERW_BUS	31
++#define R8A78000_CPG_LBCK_PERW_BUS		32
++
++#define R8A78000_CPG_SGD4_MP_MAIN		33
++#define R8A78000_CPG_SGD8_MP_MAIN		34
++#define R8A78000_CPG_SGD16_MP_MAIN		35
++#define R8A78000_CPG_SGD32_MP_MAIN		36
++#define R8A78000_CPG_POSTCK_MP_MAIN		37
++#define R8A78000_CPG_CL16M_MP_MAIN		38
++#define R8A78000_CPG_ADGHD1CK_MP_MAIN		39
++#define R8A78000_CPG_ADGHD4CK_MP_MAIN		40
++
++#define R8A78000_CPG_SGD4_MP_BUS		41
++#define R8A78000_CPG_SGD8_MP_BUS		42
++#define R8A78000_CPG_SGD16_MP_BUS		43
++#define R8A78000_CPG_SGD32_MP_BUS		44
++#define R8A78000_CPG_POSTCK_MP_BUS		45
++#define R8A78000_CPG_CL16M_MP_BUS		46
++#define R8A78000_CPG_ADGHD1CK_MP_BUS		47
++#define R8A78000_CPG_ADGHD4CK_MP_BUS		48
++
+ #endif /* __DT_BINDINGS_CLOCK_RENESAS_R8A78000_CPG_H__ */
+-- 
+2.43.0
 
