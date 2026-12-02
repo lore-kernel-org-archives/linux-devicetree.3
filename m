@@ -1,116 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226200;
-	b=phGnL83w8F+nXRVenWyqGJsUKxMEcDcAIatKSJw8Vuf8IArW8nU90KPDKwDe0B98XAgP
-	 Z6SqGlb8k2P+OheOCBTW6GmrqOIBOmcIyS2P8LwxZVIZBndbIGquH/RoHGE74roavOR76
-	 hM8OWI5mq9Ef5Usum3mGnlWroOw+VYnXXo8FTfXE7UKhRRse6DQ4tHXp8sKxojauvqdYc
-	 6iQg3ZrOBBwTmz/ZHktCpKS0B8b+4cfFyUr7TkCXYel7l9vWoxV/Fd8rbvgMZusdC/p7S
-	 VSjCvK/TcIOEX16mqu09Z49hWuWuWWAyT6LIdOnK+O9/0mbafMSy3odtPoy++U7YXqQ==
+	t=1796226448;
+	b=RGfg4BS0ZcqXJl/8N/sF56dbF2Ie06lqDWu6KDxcBA3HRCMLhcWH2KpGeP0HQu1+yDp1
+	 EY7LGTDh0EBvoBKbOkiIXL19UCShQzzHAeVMClyxho2U9/E+WjGUQjiZHvY/ynr3lZXS9
+	 d6GZAgUCMicJNdng1oQpO273wstQ+OAspk1TgGwVjTwASFMkEsgVUxUoWK/Qgzmecy+gE
+	 FN4lyHKu/mDnz2TVhD0CmKrwWFZjwlPLLUaYI7R7rnMZC6goe/AyuOZC6euvi5HjVGULR
+	 famv9+z52vqkOEbT6DohTTN7ynUtakRkpQHRYHsEN4ynMQzJb4QnS2Bp+5nbvwqX0DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226200;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Wah0LUbVD0nIcXpsbnBA971WXOK2BCjosCKmzCQCGAs=;
-	b=VC8qyakwYh6fsH/WcYvUk8CVvPbmIJzUym6HadTaDzv4fyFnQU2CVMS4IBn8hZif93uK
-	 gt22fEUcnequnXlymeY4+JMMZoGdUvJUhEEaZPupdNxHmyCdFAJIqrostD+OSFQhIaCUi
-	 YmcdXzPU2GP7G+Pn39SNZgcplOP5Yq9oMnskpP5yBSfxAFv3psKcSzfzs0ljigZ2y2K0+
-	 LCGbHQYCDcMPtEhtVYmQPuu+43DlrNl39Y5Y0PA0QCjHNDiUCMwgnn+VYY6xo+tZ+oFSj
-	 XPpY8R0N0k0JepPZw9CAi1CB7TVuucpOoY59DsK01CrJJWcUjKZ7EcIKoLB9NsU9qFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226448;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP;
+	bh=N3ZbycpkbbtmZPHoo+AydphicAZL1BJHU/p93eB8Z4w=;
+	b=G3vA51V9PQw8Nqmr/P8Qr1NI/hP4ocMjefeIeAcFU0uukyRRA1hZk5OHCEufazPBGKA7
+	 cKVNKz65o64iOSDIuXiGimZOu6P/kMlXFSrKD+QmP6eb7Ca2gCA9E38Xebi0CJBtEV7a9
+	 jxhz6tKrkIhoJAmOJUeN2OmOCor2StLXSjMcD271SNYxiVs8lZsmAC2Q3JfVsJ5QaltBX
+	 AXiLQqM11n5udXCsJeOA6MRRRrSa/HQ6PI4XxnmYYPRTf7MqbtO2t8rFpPIPZ/4fHRC+F
+	 xzzTCEt6Y1ZNOjPEloXC6uVNPCYcaIUm+NrDS0GK7YLC2nAJEV9RcYpfSyT1uoZJaJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=matheusmbar.com;
-	spf=pass smtp.mailfrom=matheusmbar.com;
-	dkim=pass header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b=x5qYIpRv;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=5Nj7UTZI;
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=TSvqfjEv;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B878A606A337
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:43:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B878A606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=matheusmbar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=matheusmbar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C89B606A323
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:47:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C89B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b=x5qYIpRv;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=5Nj7UTZI
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.phl.internal (Postfix) with ESMTP id DD634EC02F6
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:43:18 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Wed, 02 Dec 2026 10:43:18 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=matheusmbar.com;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
-	 t=1796226198; x=1796312598; bh=Wah0LUbVD0nIcXpsbnBA971WXOK2BCjo
-	sCKmzCQCGAs=; b=x5qYIpRvvbQYDIy5re/pUSWtrnmjVD8XFZq8Kzs/m7JRTZFN
-	1LEy3uw1Cy3if2Dw7oI7cndynNWt9nBZo7Y0z/VK3q4bFiWwpvI/4SexpZ5RaZte
-	sX3biBkGPlQf7Nq7JzRiCh5ofIReg0oS6OutQz/5P6bh5ECI47s9tiXh/kg9JFX5
-	8RKhCzjTdpQCZM4llNOXjfogS42YumUfNAXGGmm0e/RqVTa/jC7HN4mhKP6Gcb3O
-	C+1Ei6BVnUdn/q9sYXqAGTkiMwOR/oWjLZZeB+mkQWeUIv+WKYM4tSn2fuFTRQRS
-	Cqpe+0mZvyJdgx64nPYwB0/749hWghxx0IlnNg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796226198; x=
-	1796312598; bh=Wah0LUbVD0nIcXpsbnBA971WXOK2BCjosCKmzCQCGAs=; b=5
-	Nj7UTZIRYDKiEcUGlrVUwvRJ3nOvKhaUJgkoO0CyESiuRw/h6dwJSh3qaxCo32Pf
-	tx2AG+C2yJEsQV2prZlv0DqAvSO5vziaSTKssa+0cP2JGPQE+EIIQu7N1jTCWH/D
-	cutAURyQbxFvr76vBVIGBv/o7dqjWg135BxATq+Av8v3jeY2//hrSqH2L23NCbNP
-	deQZ8FxcEXlrSfi2z66DsNooiQbzbRnpgFrrZLYhSE9xWUuWpDZ2rPNYN1qMi5Ch
-	j/yldwnuFroZwt6VzfqThsu7J2NMawlW1oZJwUmenQfDydGJUTOcmHN2BtRBD9P1
-	6/etHezt5LhA/UMlgMDbg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=matheusmbar.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796226198; d=matheusmbar.com;
-	mf=PGNvZGVAbWF0aGV1c21iYXIuY29tPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:DAgXPlFyU1UJvF5HuXpC8a9VPANGjgMmzEC+WOWetVxHheQ
-	6N6Q9tVV3yGSH1au1Jn1qJm2Bd/PqsMGG4ngN7mQGaOHzKdGAy0mdsGIfUaAbgMz
-	DD1SbhjY4FD4z5Ns30vVOzOrSU8YUgtSAnUgUNQK9K98tzAsVMxMpMClcMObZELQ
-	IgFR0E68bAJuWN6gFv4pExuOSXjNk8nzDkAauNjEofdMqa3VNSovh7Yz8HDDxCY9
-	FIikQMSw+jeZAXt4MRekdbGjRAsYwlYjm49sHODJJC/NpgdYO3DtmyM0oNrz2LQ8
-	MPy6TRgAOlwliy6OOyuS4HkU7vhc8jS+7ji5bvw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:sj//WaZTCfqotIAvisKjJspH9iGXZn6Fhs2Gfgbssac=:AeQoLxiPRUYGQM4EsvC+mG6CNmyAgGo6ctM70guj7TI=;
-X-ME-Sender: <xms:ljwQa78cnU7XhPKT-opY8HHOED1CMbTYVEWI8a6acebpJvJAsHQnig>
-    <xme:ljwQazmqsblMFuT0RQYMIBCnjkiQChcy4Zl9bvI6k1yfi9WbCClC5_5biDw0jddW6
-    -yzntaTRpX92cde5R_MFs3eFsfyS2TpK6dGaebl80aMel3vMDtuwV0>
-X-ME-Received: <xmr:ljwQa2DL69m6zh18yVVXEv9J9QOYL262dE2eUK4XpF1QGn6MUJ4n0VZKRK3LHQs>
-X-ME-Proxy-Cause: dmFkZTGuPNbRVUqdinJ+fd/rX4EuFCgZy4lK76pVHw/f9CQO7Cz+qMGz3mTrVZ0OANIzfS
-    XEYU8X8acMSANzo25JgLt+L6DUI99HHIsbgREU/mAeu+N3FCENt0x/Q240DcNt/fnwmFKn
-    1AaAT5/fBNzk0mjPmr+kiov23k5p+60nOgg1bN/UIZOjMM7JO+LPhzuvHclEcQu/85lmgV
-    v9cWIy4akqFX0PQWpUIiuQm9vCN6iXPU7TJ2OwdMMoIp6ZGurd2Gqcut5rhVM+8FRsm1PQ
-    IbxvO4baenipsXMxJT5oOsQnm/m84ZMS12MCsqKyzvRRgBvVopD24/LcJIZOr3jId7OrlC
-    oT3gvIHppx1ssjBZdGwqAveyntZS4yg92BtMDCkS60GTxGujHN8gEPEHP+0Fush/N336yr
-    C6U28xegm0MMY6I0PO69VCX287U9wW1y/t4juVckcpmvTSfCH/NtX7ta0QdthbiqMqYJ89
-    f7Gpbo1df5h2HeevPqe9VU2v5RSDPIq71qz2DpXTg4gpinc239IOcgyeabJUTvVwBuJWOo
-    NO9J3Lh4erf1K8h9+KfSHfu2sYF+kwDigHpyvdtjf54F3IbrbPSqK/7D0Qz1h50LQODmlX
-    /8mUCndsdq2+3f5bkjVWqLME5Ydz5A82zIC8JCg0ZEfc3217K/cLhhOyRUww
-X-ME-Proxy: <xmx:ljwQa8VCzxsMh7W2h_GO_Wi7XO6XCzYWiJr1RKSnck89Cl2rVgFJFQ>
-    <xmx:ljwQa0-lKTmqda900jBe3CBRWBZXiUTN2uohG9VPYCmRhXBlUQLwEw>
-    <xmx:ljwQa-SZwtrN6-_8gDJgHzFsvZesMpA-7Fa-Z96WGYnRG7q2c2hUqA>
-    <xmx:ljwQa5T02NfXkRxtsjqVqUMHaXnVXtuq64fIMXHF4Px0XvJ8j61y-A>
-    <xmx:ljwQa-IxirDqrssun-p-XgtZLKSdOQIbbzxieyBqgHuSigDmVhgWr9A0>
-Feedback-ID: i91de4862:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 10:43:10 -0500 (EST)
-From: Matheus Barbosa <code@matheusmbar.com>
-Date: Wed, 02 Dec 2026 12:42:21 -0300
-Subject: [PATCH 4/4] arm64: dts: ti: k3-am69-aquila: Add Lotus carrier
- board
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=TSvqfjEv
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 0A4FC240103
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 16:47:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796226445;
+	bh=N3ZbycpkbbtmZPHoo+AydphicAZL1BJHU/p93eB8Z4w=;
+	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP:From;
+	b=TSvqfjEvpF4Ea5QOLR/tKljoOjNi9Es5OLC7Ri7cmNjuvL3auaup/tyMMGYsF5BEW
+	 paZKowgFWJitbV/6DonZT/l9qK8gU7+IJ2y7QcqzR34MrSN9PnDdRq+Y5imkJrbdgl
+	 M7QooqV5nNexYRANrJdt9Zu1Oe45/K/Np5UWbsiTtzpnWX2FO20MiWf8JxF4A8Raaj
+	 2pwOZA1V38OL2S8My9qfQ46IWhycfpM/yvc7Qbz/7xJiGwS3suOdILltcVhYcwSNbr
+	 1j7AP6z8+AUVMm6yz6RvaUL/bpIoD0Rpjai7KKBz/cldgFI9hCfJJb/ocftOygb8hn
+	 SooX0Y5LZnQMQ==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jfhwC1yGqz9rxR;
+	Wed,  2 Dec 2026 16:47:23 +0100 (CET)
+Message-ID: <01445de680692f42c7ad5a4603dfd5d4f379ae45.camel@posteo.de>
+Subject: Re: [PATCH 2/2] leds: add driver for disk leds in synology devices
+From: Markus Probst <markus.probst@posteo.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ 	conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
+Date: Wed, 02 Dec 2026 15:47:24 +0000
+In-Reply-To: <sashiko-outbox-246118@kernel.org>
+References: <20261202-synology_disk_leds-v1-0-53249fd3a2ad@posteo.de>
+	 <20261202-synology_disk_leds-v1-2-53249fd3a2ad@posteo.de>
+	 <sashiko-outbox-246118@kernel.org>
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+ keydata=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
+ jfGillcaQOqFZ3WwVqyzG1BUfTow==
+Content-Type: multipart/signed; micalg="pgp-sha256";
+	protocol="application/pgp-signature"; boundary="=-8+idQLsxJR3o1POfXv4i"
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -120,652 +116,286 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-am69-aquila-v1-4-b0cc598db8e1@toradex.com>
-References: <20261202-am69-aquila-v1-0-b0cc598db8e1@toradex.com>
-In-Reply-To: <20261202-am69-aquila-v1-0-b0cc598db8e1@toradex.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Matheus Barbosa <matheus.barbosa@toradex.com>, 
- Leonardo Costa <leonardo.costa@toradex.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796226155; l=14693;
- i=matheus.barbosa@toradex.com; s=20261126; h=from:subject:message-id;
- bh=RSQgTTbdBaPtJA//67/K9GmyElPx9igm5wgm68xray8=;
- b=xTwbiUHMpfRVWzWZh8AlrmqMro5TlkqYV5o1G8a/trF0H+wrW4Yy8/A0oNz3/EfsN4m9aXILe
- fy+vyo0gi+vDLVTD+GO/z9C/SkAdWGQ1VkQvZGfSJxtprTq5O7hvWxH
-X-Developer-Key: i=matheus.barbosa@toradex.com; a=ed25519;
- pk=nbRbrhyVEeV4PdOEJwdbmmXZlxYfdmLcWcWWHCJsIbQ=
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-From: Matheus Barbosa <matheus.barbosa@toradex.com>
 
-Add support for the Aquila AM69 SoM mated with the Lotus Carrier Board.
-Lotus is a carrier board for the Aquila family featuring a small form
-factor (Nano-ITX 120mm x 120mm) and built for volume production.
+--=-8+idQLsxJR3o1POfXv4i
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-It features 1x 1Gbit/s Ethernet, 1x 10Gbit/s SFP+ cage, 2x RS-485 (Isolated
-and Non-Isolated), 4x CAN (3x Non-Isolated, 1x Isolated), 3x isolated
-digital I/O, 1x CSI, 1x DSI, 1x TPM 2.0 chip, 1x microSD slot,
-1x USB-C DRP, 1x USB 3 hub, DisplayPort through a Mini DP connector,
-1x M.2 Key-B slot with USB / SIM card connector for a modem and
-1x M.2 Key-M slot for NVMe SSD.
+On Wed, 2026-12-02 at 15:38 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issues to consider:
+> - [Medium] leds: synology_disk: missing I2C=3Dy Kconfig dependency breaks
+>   modular I2C build
+> - [Medium] leds: synology_disk: uninitialized mode registers desync
+>   cache in probe()
+> - [Medium] leds: synology_disk: premature register clear in unbind()
+>   before LED drop
+> - [Medium] leds: synology_disk: multi_intensity write cancels hardware
+>   blink_set()
+> - [Low] leds: synology_disk: unsorted Makefile entry and non-standard
+>   commit subject
+> --
+>=20
+> commit 89384e625f4f23cc76bff85dcf0243a699d6bc61
+> Author: Markus Probst <markus.probst@posteo.de>
+>=20
+> leds: add driver for disk leds in synology devices
+>=20
+> This commit adds a Rust I2C LED driver for the Atmega1608 disk LED
+> controller used in Synology NAS devices.
+>=20
+> > diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
+> > index 7ec2c8d785426..34cf2a3f0baca 100644
+> > --- a/drivers/leds/Kconfig
+> > +++ b/drivers/leds/Kconfig
+> > @@ -332,6 +332,15 @@ config LEDS_WRAP
+> >  	help
+> >  	  This option enables support for the PCEngines WRAP programmable LED=
+s.
+> > =20
+> > +config LEDS_SYNOLOGY_DISK
+> > +	tristate "LED Support for disk leds used in Synology devices"
+> > +	depends on LEDS_CLASS && LEDS_CLASS_MULTICOLOR
+> > +	depends on I2C
+>=20
+> [Severity: Medium]
+> Should this depend on I2C=3Dy rather than I2C?
+>=20
+> The Rust I2C abstractions in rust/kernel/lib.rs are only built when
+> CONFIG_I2C=3Dy:
+>=20
+> rust/kernel/lib.rs {
+>     ...
+> #[cfg(CONFIG_I2C =3D "y")]
+> pub mod i2c;
+>     ...
+> }
+>=20
+> When CONFIG_I2C=3Dm and CONFIG_LEDS_SYNOLOGY_DISK=3Dm, compiling this dri=
+ver
+> fails with unresolved imports for kernel::i2c and
+> kernel::module_i2c_driver!.
+>=20
+> > diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
+> > index 4d4b089156e24..466549f65f9ca 100644
+> > --- a/drivers/leds/Makefile
+> > +++ b/drivers/leds/Makefile
+> > @@ -101,6 +101,7 @@ obj-$(CONFIG_LEDS_UPBOARD)		+=3D leds-upboard.o
+> >  obj-$(CONFIG_LEDS_WM831X_STATUS)	+=3D leds-wm831x-status.o
+> >  obj-$(CONFIG_LEDS_WM8350)		+=3D leds-wm8350.o
+> >  obj-$(CONFIG_LEDS_WRAP)			+=3D leds-wrap.o
+> > +obj-$(CONFIG_LEDS_SYNOLOGY_DISK)	+=3D leds_synology_disk.o
+>=20
+> [Severity: Low]
+> This isn't a bug, but the LED Platform Drivers section of
+> drivers/leds/Makefile asks to be kept sorted alphabetically (between
+> CONFIG_LEDS_SUNFIRE and CONFIG_LEDS_SYSCON).  Also, LED subsystem commit
+> subjects normally follow the "leds: <driver>: <Capitalized description>"
+> convention.
+>=20
+> > diff --git a/drivers/leds/leds_synology_disk.rs b/drivers/leds/leds_syn=
+ology_disk.rs
+> > new file mode 100644
+> > index 0000000000000..1f339e2e429e5
+> > --- /dev/null
+> > +++ b/drivers/leds/leds_synology_disk.rs
+> [ ... ]
+> > +    fn probe<'bound>(
+> > +        idev: &'bound I2cClient<Core<'_>>,
+> > +        _id_info: Option<&'bound Self::IdInfo>,
+> > +    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
+> [ ... ]
+> > +        let addr =3D Arc::new(
+> > +            KBox::pin_slice::<_, _, Error, Error>(
+> > +                |index| {
+> > +                    try_pin_init!(LedAddressData {
+> > +                        addr: LedAddress::VALUES[index],
+> > +                        data <- new_mutex!(0u8),
+> > +                    })
+> > +                },
+> > +                LedAddress::VALUES.len(),
+> > +                GFP_KERNEL,
+> > +            )?,
+> > +            GFP_KERNEL,
+> > +        )?;
+> [ ... ]
+> > +        idev.smbus_io()
+> > +            .try_write8(0, 0x01)
+> > +            .inspect_err(|err| dev_err!(dev, "unable to remove led mas=
+k: {err:?}\n"))?;
+> > +
+> > +        Ok(SynologyDiskLedDriver { _leds: leds })
+> > +    }
+>=20
+> [Severity: Medium]
+> Can LedAddressData::data start out of sync with the hardware mode
+> registers 0x06..=3D0x0B in probe()?
+>=20
+> LedAddressData::data is initialized to 0u8, and probe() unmasks register
+> 0x01 without clearing or reading registers 0x06..=3D0x0B.  If the
+> bootloader or a previous boot left non-zero mode bits in 0x06..=3D0x0B,
+> those physical LEDs turn on or blink as soon as 0x01 is unmasked while
+> their LED class devices report brightness 0.  Calling brightness_set(0)
+> then cannot turn them off because update_modes() skips the SMBus write
+> when goal =3D=3D *current (0 =3D=3D 0).
+>=20
+> > +
+> > +    fn unbind<'bound>(dev: &'bound I2cClient<Core<'_>>, _this: Pin<&Se=
+lf::Data<'bound>>) {
+> > +        let _ =3D dev
+> > +            .smbus_io()
+> > +            .try_write8(1, 0x01)
+> > +            .inspect_err(|err| dev_err!(dev.as_ref(), "unable to set l=
+ed mask: {err:?}\n"));
+> > +
+> > +        for addr in LedAddress::VALUES {
+> > +            let _ =3D dev
+> > +                .smbus_io()
+> > +                .try_write8(0, addr as usize)
+> > +                .inspect_err(|err| {
+> > +                    dev_err!(
+> > +                        dev.as_ref(),
+> > +                        "Unable to turn off leds at address {:#2x}: {e=
+rr:?}\n",
+> > +                        (addr as u8)
+> > +                    )
+> > +                });
+> > +        }
+> > +    }
+> > +}
+>=20
+> [Severity: Medium]
+> Does unbind() clear hardware registers before _leds are unregistered?
+>=20
+> In the Rust driver lifecycle, i2c::Adapter::remove_callback() runs
+> unbind() before Registration::post_unbind_callback() drops
+> SynologyDiskLedDriver and its _leds vector.  While unbind() writes
+> registers 0x01 and 0x06..=3D0x0B without locking or updating
+> LedAddressData::data, active triggers or sysfs writes can still call
+> update_modes() concurrently.  Then, when post_unbind_callback() drops
+> each MultiColorDevice, led_classdev_unregister() calls brightness_set(0)
+> -> update_modes(), which compares against the stale pre-unbind cache in
+> LedAddressData::data and writes stale non-zero bits of sibling LEDs
+> sharing a register back to hardware.
+>=20
+> [ ... ]
+>=20
+> > +#[vtable]
+> > +impl led::LedOps for Led<'_> {
+> > +    type Mode =3D led::MultiColor;
+> > +    const BLOCKING: bool =3D true;
+> > +    const MAX_BRIGHTNESS: u32 =3D 1;
+> > +
+> > +    fn brightness_set<'bound>(
+> > +        self: &led::MultiColorDevice<'bound, Self>,
+> > +        brightness: u32,
+> > +    ) -> Result<()> {
+> > +        let mut blink =3D self.blink.lock();
+> > +
+> > +        if brightness =3D=3D 0 {
+> > +            *blink =3D false;
+> > +        }
+> > +
+> > +        self.update_modes(|subled_info| {
+> > +            if subled_info.brightness() =3D=3D 0 {
+> > +                LedMode::Off
+> > +            } else if *blink {
+> > +                LedMode::Dim0
+> > +            } else {
+> > +                LedMode::On
+> > +            }
+> > +        })?;
+> > +
+> > +        Ok(())
+> > +    }
+> > +
+> > +    fn blink_set<'bound>(
+> > +        self: &led::MultiColorDevice<'bound, Self>,
+> > +        delay_on: &mut usize,
+> > +        delay_off: &mut usize,
+> > +    ) -> Result<()> {
+> > +        let mut blink =3D self.blink.lock();
+> > +        if *delay_on =3D=3D 0 && *delay_off !=3D 0 {
+> > +            *blink =3D false;
+> > +            self.update_modes(|_subled_info| LedMode::Off)?;
+> > +            return Ok(());
+> > +        }
+> > +        if *delay_off =3D=3D 0 && *delay_on !=3D 0 {
+> > +            *blink =3D false;
+> > +            self.update_modes(|subled_info| {
+> > +                if subled_info.intensity() =3D=3D 0 {
+> > +                    LedMode::Off
+> > +                } else {
+> > +                    LedMode::On
+> > +                }
+> > +            })?;
+> > +            return Ok(());
+> > +        }
+> > +
+> > +        *delay_on =3D 90;
+> > +        *delay_off =3D 90;
+> > +
+> > +        self.update_modes(|subled_info| {
+> > +            if subled_info.intensity() =3D=3D 0 {
+> > +                LedMode::Off
+> > +            } else {
+> > +                LedMode::Dim0
+> > +            }
+> > +        })?;
+> > +        *blink =3D true;
+> > +
+> > +        Ok(())
+> > +    }
+> > +}
+>=20
+> [Severity: Medium]
+> Does writing to multi_intensity while hardware blinking is active turn
+> the LED off instead of changing its color?
+>=20
+> When blink_set() enables hardware blinking (for example when the timer
+> trigger is attached), led_blink_setup() does not set LED_BLINK_SW and
+> leaves led_cdev->brightness at 0.  A later write to multi_intensity runs:
+>=20
+> drivers/leds/led-class-multicolor.c:multi_intensity_store() {
+>     ...
+> 	if (!test_bit(LED_BLINK_SW, &led_cdev->work_flags))
+> 		led_set_brightness(led_cdev, led_cdev->brightness);
+>     ...
+> }
+>=20
+> Because led_cdev->brightness is 0, this calls Led::brightness_set(0),
+> which sets *blink =3D false and turns all sub-LEDs off.  Likewise, handli=
+ng
+> *delay_on =3D=3D 0 or *delay_off =3D=3D 0 directly in blink_set() instead=
+ of
+> letting led_set_software_blink() update led_cdev->brightness leaves
+> led_cdev->brightness stale when multi_intensity is written later.
 
-Route CPSW9G port 2 to SERDES2 lane 3 for the ETH_2 SFP+ cage (10 Gbps).
-No other SGMII port can be routed into SERDES1 lane 3, so MSP_9 is unused.
+Everything except the last is a true positive.
 
-Link: https://www.toradex.com/computer-on-modules/aquila-arm-family/ti-am69
-Link: https://www.toradex.com/products/carrier-board/lotus
-Co-developed-by: Leonardo Costa <leonardo.costa@toradex.com>
-Signed-off-by: Leonardo Costa <leonardo.costa@toradex.com>
-Signed-off-by: Matheus Barbosa <matheus.barbosa@toradex.com>
----
 
-The description of main_cpsw0_port2 matches the hardware: the SFP+ cage
-is wired to CPSW9G port 2 through SERDES2 lane 3, and "10gbase-r" is the
-correct phy-mode for it. The binding already accepts it, and dtbs_check
-is clean.
+--=-8+idQLsxJR3o1POfXv4i
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
 
-Driver support for 10GBASE-R in am65-cpsw-nuss and phy-gmii-sel is under
-review on netdev:
-https://lore.kernel.org/all/20261130-v1-aquila-am69-add-xfi-support-v1-0-d2a3ca4f284f@toradex.com/
+-----BEGIN PGP SIGNATURE-----
 
-The series does not depend on it at build time and can be merged as is.
-Until the driver support lands, only the SFP+ port stays down; the rest
-of the board works. Once it lands, the SFP+ port works with no DT change.
----
- arch/arm64/boot/dts/ti/Makefile                 |   1 +
- arch/arm64/boot/dts/ti/k3-am69-aquila-lotus.dts | 566 ++++++++++++++++++++++++
- 2 files changed, 567 insertions(+)
+iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsQPYobFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSRS8P/24mmFDTs5Jy2h9a1tNS
+8hliEo0DYJ79JFwtW1eMZpa1ibgiAsQhU097U6ShZVfcazYKcJd15aAMFkvhvf2Y
+Dvufr595zldmCtCE9MmWpfIkf1S/74ZQFGOjYP9RgjtL/mKfXjrWxZheg67bQFo9
+5Yp5p2Dv5OUUKS6eAzd/hMdKp0Q+IQ31UYM659FT549wc0ZqGT5ZMDOJtIyUSmhz
+wXCcROPIJQX8bvRsVkIAziFHuXYv0aczjNcl76Ohty8ffJKhkAyqUyY43BjkPmUc
+kvw2BYiEWmtv9FSTVJ/30/pTlX41hpxq97D5jdPhBZ3dm3POsqGLnwtRWtJIusEc
+7bl7hsl5cVag/nW047JgZIM1+DIyyIemUsdqL973Iot/A2JeOtNBwjMVnpHivIGk
+3VdFmI5yu0uIhl4IVPKzZOyNEDJDnuGKyoyMyXmpTOO01OtYlUEFOpVSZpoJ5CX1
+rRD9zh1mKb4TZpo1/OBLnFioqjFwun5kWIKPfBxjwS6iYRuCzkjwTP+QNOuefF2R
+HBAvEFCn8AmgFnqv24dsfbJxubHL1BL6UbAoCl1HYZ38/QzdW11MY1JMmAfWDqT0
+sfobkVpda5+hbAOjY55UyIJSCkQHye38fEjCoZJXzLibPeckror4Q5q5/FlmoN9S
+2GkvJhxHdVVzoMYlzmqyT9D2
+=jQdK
+-----END PGP SIGNATURE-----
 
-diff --git a/arch/arm64/boot/dts/ti/Makefile b/arch/arm64/boot/dts/ti/Makefile
-index da654153a35b..e18facaa2c6b 100644
---- a/arch/arm64/boot/dts/ti/Makefile
-+++ b/arch/arm64/boot/dts/ti/Makefile
-@@ -230,6 +230,7 @@ dtb-$(CONFIG_ARCH_K3) += k3-am69-aquila-dev-dsi-to-hdmi.dtb
- dtb-$(CONFIG_ARCH_K3) += k3-am69-aquila-dsi-to-hdmi.dtbo
- dtb-$(CONFIG_ARCH_K3) += k3-am69-aquila-dsi-to-lvds-panel-cap-touch-10inch.dtbo
- dtb-$(CONFIG_ARCH_K3) += k3-am69-aquila-dsi-to-lvds-v2-panel-cap-touch-10inch.dtbo
-+dtb-$(CONFIG_ARCH_K3) += k3-am69-aquila-lotus.dtb
- dtb-$(CONFIG_ARCH_K3) += k3-am69-aquila-panel-cap-touch-10inch-dsi.dtbo
- dtb-$(CONFIG_ARCH_K3) += k3-am69-aquila-panel-cap-touch-7inch-dsi.dtbo
- dtb-$(CONFIG_ARCH_K3) += k3-am69-sk.dtb
-diff --git a/arch/arm64/boot/dts/ti/k3-am69-aquila-lotus.dts b/arch/arm64/boot/dts/ti/k3-am69-aquila-lotus.dts
-new file mode 100644
-index 000000000000..9550adc11915
---- /dev/null
-+++ b/arch/arm64/boot/dts/ti/k3-am69-aquila-lotus.dts
-@@ -0,0 +1,566 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
-+/*
-+ * Copyright (c) Toradex
-+ *
-+ * https://www.toradex.com/computer-on-modules/aquila-arm-family/ti-am69
-+ * https://www.toradex.com/products/carrier-board/lotus
-+ */
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/phy/phy.h>
-+#include <dt-bindings/pwm/pwm.h>
-+#include "k3-am69-aquila.dtsi"
-+
-+/ {
-+	model = "Toradex Aquila AM69 on Lotus Board";
-+	compatible = "toradex,aquila-am69-lotus",
-+		     "toradex,aquila-am69",
-+		     "ti,j784s4";
-+
-+	aliases {
-+		eeprom1 = &carrier_eeprom;
-+		ethernet1 = &main_cpsw0_port2;
-+	};
-+
-+	/* Aquila DP_1 */
-+	dp-connector {
-+		compatible = "dp-connector";
-+		dp-pwr-supply = <&reg_3v3_dp>;
-+		label = "Display Port";
-+		type = "mini";
-+
-+		port {
-+			dp_connector_in: endpoint {
-+				remote-endpoint = <&dp0_out>;
-+			};
-+		};
-+	};
-+
-+	lotus-1v8-voltage {
-+		compatible = "voltage-divider";
-+		full-ohms = <39000>; /* 12k + 27k */
-+		/* Aquila ADC_3 */
-+		io-channels = <&aquila_adc 2>;
-+		output-ohms = <27000>;
-+	};
-+
-+	lotus-3v3-voltage {
-+		compatible = "voltage-divider";
-+		full-ohms = <54000>; /* 27k + 27k */
-+		/* Aquila ADC_2 */
-+		io-channels = <&aquila_adc 1>;
-+		output-ohms = <27000>;
-+	};
-+
-+	lotus-5v-voltage {
-+		compatible = "voltage-divider";
-+		full-ohms = <39000>; /* 27k + 12k */
-+		/* Aquila ADC_1 */
-+		io-channels = <&aquila_adc 0>;
-+		output-ohms = <12000>;
-+	};
-+
-+	reg_3v3_dp: regulator-3v3-dp {
-+		compatible = "regulator-fixed";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_gpio_21_dp>;
-+		/* Aquila GPIO_21_DP (AQUILA B57) */
-+		gpio = <&main_gpio0 21 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-max-microvolt = <3300000>;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-name = "DP_3V3";
-+		startup-delay-us = <10000>;
-+	};
-+
-+	sfp: sfp {
-+		compatible = "sff,sfp";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_i2s1_sync_gpio>,
-+			    <&pinctrl_i2s1_d_out_gpio>,
-+			    <&pinctrl_i2s1_d_in_gpio>,
-+			    <&pinctrl_i2s1_mclk_gpio>,
-+			    <&pinctrl_gpio_19_dsi_1>,
-+			    <&pinctrl_pwm4_dp_gpio>;
-+		i2c-bus = <&mcu_i2c0>;
-+		los-gpios = <&main_gpio0 13 GPIO_ACTIVE_HIGH>;
-+		maximum-power-milliwatt = <4000>;
-+		mod-def0-gpios = <&main_gpio0 27 GPIO_ACTIVE_LOW>;
-+		rate-select0-gpios = <&main_gpio0 49 GPIO_ACTIVE_HIGH>;
-+		rate-select1-gpios = <&main_gpio0 16 GPIO_ACTIVE_HIGH>;
-+		tx-disable-gpios = <&main_gpio0 30 GPIO_ACTIVE_HIGH>;
-+		tx-fault-gpios = <&main_gpio0 26 GPIO_ACTIVE_HIGH>;
-+	};
-+};
-+
-+/* On-module ETH_1 MDIO */
-+&davinci_mdio {
-+	status = "okay";
-+};
-+
-+&dp0_ports {
-+	port@4 {
-+		reg = <4>;
-+
-+		dp0_out: endpoint {
-+			remote-endpoint = <&dp_connector_in>;
-+		};
-+	};
-+};
-+
-+&dss {
-+	status = "okay";
-+};
-+
-+&main0_thermal {
-+	cooling-maps {
-+		map0 {
-+			cooling-device = <&fan 1 1>;
-+			trip = <&main0_alert0>;
-+		};
-+
-+		map1 {
-+			cooling-device = <&fan 2 2>;
-+			trip = <&main0_alert1>;
-+		};
-+	};
-+};
-+
-+&main1_thermal {
-+	cooling-maps {
-+		map0 {
-+			cooling-device = <&fan 1 1>;
-+			trip = <&main1_alert0>;
-+		};
-+
-+		map1 {
-+			cooling-device = <&fan 2 2>;
-+			trip = <&main1_alert1>;
-+		};
-+	};
-+};
-+
-+&main2_thermal {
-+	cooling-maps {
-+		map0 {
-+			cooling-device = <&fan 1 1>;
-+			trip = <&main2_alert0>;
-+		};
-+
-+		map1 {
-+			cooling-device = <&fan 2 2>;
-+			trip = <&main2_alert1>;
-+		};
-+	};
-+};
-+
-+&main3_thermal {
-+	cooling-maps {
-+		map0 {
-+			cooling-device = <&fan 1 1>;
-+			trip = <&main3_alert0>;
-+		};
-+
-+		map1 {
-+			cooling-device = <&fan 2 2>;
-+			trip = <&main3_alert1>;
-+		};
-+	};
-+};
-+
-+&main4_thermal {
-+	cooling-maps {
-+		map0 {
-+			cooling-device = <&fan 1 1>;
-+			trip = <&main4_alert0>;
-+		};
-+
-+		map1 {
-+			cooling-device = <&fan 2 2>;
-+			trip = <&main4_alert1>;
-+		};
-+	};
-+};
-+
-+&main_cpsw0 {
-+	status = "okay";
-+};
-+
-+/* Aquila ETH_2_XGMII, SFP+ cage */
-+&main_cpsw0_port2 {
-+	managed = "in-band-status";
-+	phy-mode = "10gbase-r";
-+	phys = <&cpsw0_phy_gmii_sel 2>, <&serdes2_sgmii_link>;
-+	phy-names = "mac", "serdes";
-+	sfp = <&sfp>;
-+
-+	status = "okay";
-+};
-+
-+/* Aquila PWM_1 */
-+&main_ehrpwm0 {
-+	status = "okay";
-+};
-+
-+/* Aquila PWM_2 */
-+&main_ehrpwm1 {
-+	status = "okay";
-+};
-+
-+&main_gpio0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_gpio_01>,
-+		    <&pinctrl_gpio_02>,
-+		    <&pinctrl_gpio_03>,
-+		    <&pinctrl_i2s1_bclk_gpio>; /* DI1_RB */
-+};
-+
-+/* Aquila I2C_3_DSI1 */
-+&main_i2c0 {
-+	status = "okay";
-+};
-+
-+/* Aquila I2C_4_CSI1 */
-+&main_i2c1 {
-+	status = "okay";
-+};
-+
-+/* Aquila I2C_5_CSI2 */
-+&main_i2c2 {
-+	status = "okay";
-+};
-+
-+/* Aquila I2C_6 */
-+&main_i2c5 {
-+	status = "okay";
-+};
-+
-+/* Aquila CAN_1 */
-+&main_mcan10 {
-+	status = "okay";
-+};
-+
-+/* Aquila CAN_3 */
-+&main_mcan13 {
-+	status = "okay";
-+};
-+
-+/* Aquila SD_1 */
-+&main_sdhci1 {
-+	status = "okay";
-+};
-+
-+/* Aquila SPI_2 */
-+&main_spi0 {
-+	status = "okay";
-+};
-+
-+/* Aquila SPI_1 */
-+&main_spi2 {
-+	pinctrl-0 = <&pinctrl_main_spi2>,
-+		    <&pinctrl_main_spi2_cs0>,
-+		    <&pinctrl_gpio_05>;
-+	/* Aquila SPI_1_CS (Aquila D09), Aquila GPIO_05 (Aquila C21) */
-+	cs-gpios = <&main_gpio0 39 GPIO_ACTIVE_LOW>,
-+		   <&wkup_gpio0 29 GPIO_ACTIVE_LOW>;
-+
-+	status = "okay";
-+
-+	tpm@1 {
-+		compatible = "infineon,slb9670", "tcg,tpm_tis-spi";
-+		reg = <1>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_gpio_06>;
-+		/* Aquila GPIO_06 (Aquila C22) */
-+		interrupt-parent = <&wkup_gpio0>;
-+		interrupts = <30 IRQ_TYPE_EDGE_FALLING>;
-+		spi-max-frequency = <12000000>;
-+	};
-+};
-+
-+/* Aquila UART_1 as Non-Isolated RS-485 */
-+&main_uart4 {
-+	rs485-rts-active-low;
-+	linux,rs485-enabled-at-boot-time;
-+
-+	status = "okay";
-+};
-+
-+/* Aquila UART_3, used as the Linux console */
-+&main_uart8 {
-+	status = "okay";
-+};
-+
-+&mcu_cpsw {
-+	status = "okay";
-+};
-+
-+/* On-module ETH_1 RGMII */
-+&mcu_cpsw_port1 {
-+	status = "okay";
-+};
-+
-+/* Aquila I2C_1 */
-+&mcu_i2c0 {
-+	clock-frequency = <100000>;
-+
-+	status = "okay";
-+
-+	fan_controller: fan@18 {
-+		compatible = "ti,amc6821";
-+		reg = <0x18>;
-+		#pwm-cells = <2>;
-+
-+		fan: fan {
-+			cooling-levels = <102 179 255>;
-+			#cooling-cells = <2>;
-+			pwms = <&fan_controller 40000 PWM_POLARITY_INVERTED>;
-+		};
-+	};
-+
-+	gpio@20 {
-+		compatible = "ti,tca6408";
-+		reg = <0x20>;
-+		#gpio-cells = <2>;
-+		gpio-controller;
-+		gpio-line-names =
-+			"DO1_EN",
-+			"DO2_EN",
-+			"DO3_EN",
-+			"",
-+			"DI1_EN",
-+			"DI2_EN",
-+			"DI3_EN",
-+			"";
-+	};
-+
-+	temperature-sensor@4f {
-+		compatible = "ti,tmp1075";
-+		reg = <0x4f>;
-+	};
-+
-+	/* USB-C DRP (TCPC USB PD PHY) */
-+	tcpc@52 {
-+		compatible = "nxp,ptn5110", "tcpci";
-+		reg = <0x52>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_usb1_int>;
-+		interrupt-parent = <&main_gpio0>;
-+		interrupts = <28 IRQ_TYPE_EDGE_FALLING>;
-+
-+		connector {
-+			compatible = "usb-c-connector";
-+			data-role = "dual";
-+			op-sink-microwatt = <0>;
-+			power-role = "dual";
-+			self-powered;
-+			sink-pdos = <PDO_FIXED(5000, 0, PDO_FIXED_USB_COMM)>;
-+			source-pdos = <PDO_FIXED(5000, 3000, PDO_FIXED_USB_COMM)>;
-+			try-power-role = "sink";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					usb_1_con_hs: endpoint {
-+						remote-endpoint = <&usb0_hs>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					usb_1_con_ss: endpoint {
-+						remote-endpoint = <&usb0_ss_mux>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+
-+	carrier_eeprom: eeprom@57 {
-+		compatible = "st,24c02", "atmel,24c02";
-+		reg = <0x57>;
-+		pagesize = <16>;
-+	};
-+};
-+
-+/* Aquila I2C_2 */
-+&mcu_i2c1 {
-+	status = "okay";
-+};
-+
-+/* Aquila CAN_2 */
-+&mcu_mcan0 {
-+	status = "okay";
-+};
-+
-+/* Aquila CAN_4 */
-+&mcu_mcan1 {
-+	status = "okay";
-+};
-+
-+/* Aquila UART_4 */
-+&mcu_uart0 {
-+	status = "okay";
-+};
-+
-+&mhdp {
-+	status = "okay";
-+};
-+
-+/* Aquila QSPI_1 */
-+&ospi0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_mcu_ospi0_4bit>, <&pinctrl_mcu_ospi0_cs0>;
-+
-+	status = "okay";
-+
-+	flash@0 {
-+		compatible = "jedec,spi-nor";
-+		reg = <0>;
-+		spi-max-frequency = <66000000>;
-+		spi-rx-bus-width = <4>;
-+		spi-tx-bus-width = <4>;
-+		cdns,read-delay = <0>;
-+		cdns,tchsh-ns = <3>;
-+		cdns,tsd2d-ns = <10>;
-+		cdns,tshsl-ns = <30>;
-+		cdns,tslch-ns = <8>;
-+	};
-+};
-+
-+/* Aquila PCIE_1, M.2 Key-M */
-+&pcie0_rc {
-+	status = "okay";
-+};
-+
-+/* Aquila PCIE_2, M.2 Key-B */
-+&pcie1_rc {
-+	status = "okay";
-+};
-+
-+&serdes2 {
-+	status = "okay";
-+};
-+
-+/* Aquila ETH_2_XGMII. USXGMII shares the 10GBASE-R PHY layer */
-+&serdes2_sgmii_link {
-+	cdns,phy-type = <PHY_TYPE_USXGMII>;
-+};
-+
-+&serdes4 {
-+	status = "okay";
-+};
-+
-+/*
-+ * Route CPSW9G port 2 to SERDES2 lane 3 for the ETH_2 SFP+ cage (10 Gbps).
-+ * SERDES1 lane 3 (MSP_9) can only carry port 2, so it is left unused.
-+ */
-+&serdes_ln_ctrl {
-+	idle-states = <J784S4_SERDES0_LANE0_PCIE1_LANE0>,     /* Aquila PCIE_2 L0          */
-+		      <J784S4_SERDES0_LANE1_PCIE1_LANE1>,     /* Aquila PCIE_2 L1          */
-+		      <J784S4_SERDES0_LANE2_PCIE3_LANE0>,     /* On-module PCIe Wi-Fi      */
-+		      <J784S4_SERDES0_LANE3_USB>,             /* Aquila USB0 SS            */
-+		      <J784S4_SERDES1_LANE0_PCIE0_LANE0>,     /* Aquila PCIE_1 L0          */
-+		      <J784S4_SERDES1_LANE1_PCIE0_LANE1>,     /* Aquila PCIE_1 L1          */
-+		      <J784S4_SERDES1_LANE2_PCIE2_LANE0>,     /* On-module PCIe USB Bridge */
-+		      <J784S4_SERDES1_LANE3_IP4_UNUSED>,      /* Aquila SGMII MSP_9        */
-+		      <J784S4_SERDES2_LANE0_QSGMII_LANE5>,    /* Aquila SGMII MSP_6        */
-+		      <J784S4_SERDES2_LANE1_QSGMII_LANE6>,    /* Aquila SGMII MSP_7        */
-+		      <J784S4_SERDES2_LANE2_QSGMII_LANE7>,    /* Aquila SGMII MSP_8        */
-+		      <J784S4_SERDES2_LANE3_QSGMII_LANE2>,    /* Aquila ETH_2 xGMII        */
-+		      <J784S4_SERDES4_LANE0_EDP_LANE0>,       /* Aquila DP L0              */
-+		      <J784S4_SERDES4_LANE1_EDP_LANE1>,       /* Aquila DP L1              */
-+		      <J784S4_SERDES4_LANE2_EDP_LANE2>,       /* Aquila DP L2              */
-+		      <J784S4_SERDES4_LANE3_EDP_LANE3>;       /* Aquila DP L3              */
-+};
-+
-+&serdes_wiz2 {
-+	/* 156.25 MHz reference clock required for USXGMII/XFI */
-+	assigned-clock-parents = <&k3_clks 406 9>;
-+
-+	status = "okay";
-+};
-+
-+&serdes_wiz4 {
-+	status = "okay";
-+};
-+
-+/* Aquila ADC_[1-4] */
-+&tscadc0 {
-+	status = "okay";
-+};
-+
-+&usb0 {
-+	status = "okay";
-+
-+	port {
-+		usb0_hs: endpoint {
-+			remote-endpoint = <&usb_1_con_hs>;
-+		};
-+	};
-+};
-+
-+&usb0ss_mux {
-+	status = "okay";
-+
-+	port {
-+		usb0_ss_mux: endpoint {
-+			remote-endpoint = <&usb_1_con_ss>;
-+		};
-+	};
-+};
-+
-+&usbss0 {
-+	status = "okay";
-+};
-+
-+&wkup0_thermal {
-+	cooling-maps {
-+		map0 {
-+			cooling-device = <&fan 1 1>;
-+			trip = <&wkup0_alert0>;
-+		};
-+
-+		map1 {
-+			cooling-device = <&fan 2 2>;
-+			trip = <&wkup0_alert1>;
-+		};
-+	};
-+};
-+
-+&wkup1_thermal {
-+	cooling-maps {
-+		map0 {
-+			cooling-device = <&fan 1 1>;
-+			trip = <&wkup1_alert0>;
-+		};
-+
-+		map1 {
-+			cooling-device = <&fan 2 2>;
-+			trip = <&wkup1_alert1>;
-+		};
-+	};
-+};
-+
-+&wkup_gpio0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_gpio_04>,
-+		    <&pinctrl_gpio_07>, /* DI2_RB */
-+		    <&pinctrl_gpio_08>; /* DI3_RB */
-+};
-+
-+/* Aquila UART_2 as Isolated RS-485 */
-+&wkup_uart0 {
-+	rs485-rts-active-low;
-+	linux,rs485-enabled-at-boot-time;
-+
-+	status = "okay";
-+};
-
--- 
-2.53.0
-
+--=-8+idQLsxJR3o1POfXv4i--
