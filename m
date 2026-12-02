@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195119;
-	b=Vej2p2SlC/03coPQ+Yc37+Q1AIJKor+3Z52BQs842aZYrGQtT2lsdLk6s5LY5L4tpuM5
-	 UOKiSuYh0W9O2TwTCjHT9pVEzxbXLB+0PE1N7ESneeHs7slSt3I7OpEYg1SCYzjwtdGwb
-	 a8ZWQaMie/eyP4yTcNleg5wvbePoRgIIXS5hNL23M6+yZy+6Qjthwf+L3C7wckADX7Nmq
-	 G0DAI8zlAy9qGJvmm4J5K77OSdw1YMCChMdKo00ltxMrkpL5vMc0zZ5Gg3/VzLxDFZSaq
-	 NPc1kJPv97jpEcSt789u03zN5LSZuA5jFzezlqx5Ni8WbLacPHNuXoFzXqkhMOfbUbQ==
+	t=1796195129;
+	b=cZ9d/7G/zc5T/cP4N/KsksKZifqvCGG3mioJ8XwXL7ciBm6GJATe1pBnsD714F5lzw1P
+	 d3J3AZYG4aRmWP0IUyzRIIiFN3fdJcMH5NCbiHY9HKfW4Qh8G/hJeaBuBJ6hbnAD4GCXy
+	 XMVHuRl6BypeplKbq1jCr7ZOrbJ2MEH/qyTwhyzllxGda/Ii4UAYWkgZuNVFZ0RrU8WMz
+	 6DEXP1x4CbO7RaPfl0ryF6/a4tj6styLgOxPacsaWsImzTqoDQ7dkvtACt6e9709EgGb2
+	 SRrOgr4ZQF4b/DM8vXteJmByE/Fd3Mhum6CxnFauJkkneJDMUYd5ekOMgj77wpVEZWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195129;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=DU+4ru2ojBWGjFOXOtG3QmkpY5ZFzlNN9qKQXVPKEXw=;
-	b=GZBaSVbxZwteyc6SOGzZ/anxU092tnBpGIt9TfTcYIKSA2K48l/jBcZRVF0/+WagUmGO
-	 nGmsqdZZL5ZbHvQr3dGCOClqrYBHqN8MNnYLOun6HiGeeMegClXvHmCL1QjEybERXCp6t
-	 lojZnejmCWaKVI+xO0m9+4KhFHs+0kGvcz1kfwrTeYy8M+fFl0Yd+Hnt2i2GYD4ItMSBx
-	 IjcQofxqyL66sEK5/jRUk0ppu5+zxRCBPhWQEukMC6Q8gA3Uwi6WXETHlMu5eH2T+M6Mw
-	 c1o/Qg5BooEKCHV9ifAmxYYs4zDiGvXcwAD+QhlOnW6zDz2CqkpN0b6GSEjqPoxPlZg==
+	bh=XOh+ZwInbXQiDjHFZ5qe12sUnJzMSlzi2jhqvKXyiEo=;
+	b=uqgWJXNkEZTHVbdu2kX8vowgdt0PLphIHf2Ng2jS5cTn8yBlwoX/4mwoBRPWN5eyLg+E
+	 rWfbhoaBrKC2B+o/82188/XUafo8hw8AiisU9xjOsRX5AAWqCam3tvD6B7mRTpHM8kb0e
+	 1nEk75tAmFgEs/1XrFWBW9PJzZ0zV27gNkYqzHNFEfXjH8ViFM3NKbCg+8Vbfb8JFaADx
+	 KXSRw3yOt4zCSfRMy0oPS1rWSKylV4eqLkyPRGjgiaO2CYdV7bvVG/X84w2v4CVWPZQCJ
+	 e2UZdwxEIiEJ3RYbNBrgdLwgbKpUuyNW1RqVTbWUkQqSihY0lpr4g8LfA6cO0P3NgAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=FORgEQeW;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=hKX3qHnJ;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85443606A339;
-	Wed,  2 Dec 2026 07:05:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85443606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C5B606A327;
+	Wed,  2 Dec 2026 07:05:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69C5B606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=FORgEQeW
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=hKX3qHnJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796195118; x=1827731118;
+  t=1796195129; x=1827731129;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=fjc6Z2DXUeYn1ELMBccztwOAA8TD3Qije1srqj505Fg=;
-  b=FORgEQeWkkg04QV1Lcescd4tfw1jJdjhS/QfEiLjlGYW1Od3zbcJe1V6
-   qK33kEmOwX6ADTQ7Xn0hEdY2g9/nbtN/FRGEgRx9ryG1NKVcDJc4AOejV
-   qSYuOFkFft0X6jHoWiNIDNo4UlNuXpyBiJSjnqy43Quf+U1oe3E594qn0
-   vhVl0o59vI2nIXn90qfRbyxfPTbefKPyO59ifbC5xfYSUWNqJ6GIqwYMQ
-   rdPJE1WCWg+b1ISHrgPCCsb2K1O0V+DdKZvT1os5iW6+Ie9LgFe4r6VPY
-   1HwRN8mdjYd4QkqCZPS0ZipJsmrE884lBrc2+9uG4aiaR2UMIO8JagtU4
-   Q==;
-X-CSE-ConnectionGUID: R0Htc7/GQgS6Qf901wk7MA==
-X-CSE-MsgGUID: Nfvo6Q3ESFy29Sg0eBl/Pg==
+  bh=Vcq4Qpa7ZGrSi2wVbly9Jex0Y3J6Pqx/6rRZClb9uqg=;
+  b=hKX3qHnJuc/mOob0xKvXr+sGbQrXFcJHdFyyH/hXeMFf16aUOyDS6KPN
+   7u/8jNHjBcb924ORGJbxlz+S2yGO6w8vgb8Khm5qIHy0GLfpQmlxqU4dS
+   nZY8LUpGD63pcZH1kjyhFu6J6QvRRHxSEbYZr1AzGsYa/f/ZD9HeROfSB
+   WFmc2zExskE4hZXnocTpGDlPUITWo4CVgYoY4NcTPfQ+sENhu6r/h8C9l
+   RZETEFgEcCnQYeCGNJOvyw7aEXlf9Exsa1Ubx5TBR79DjeGV+qbF25bvG
+   thwAkzMXLQmMu6Mn3g4BJdfCuQflVxmB8Ygo7vqJoqFeZLdf8Vzc+cE1z
+   g==;
+X-CSE-ConnectionGUID: bp8qBLGwSQuB9K54thqi7g==
+X-CSE-MsgGUID: 1zgGJuycSv2VSh9ik5pqmw==
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="78212692"
+   d="scan'208";a="67550380"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:05:17 -0700
+  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:05:28 -0700
 Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
  chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Wed, 2 Dec 2026 00:05:16 -0700
+ 15.2.2562.57; Wed, 2 Dec 2026 00:05:27 -0700
 Received: from che-ll-i67070a.microchip.com (10.10.85.11) by
  chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 00:05:11 -0700
+ 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 00:05:22 -0700
 From: Varshini Rajendran <varshini.rajendran@microchip.com>
 To: Jonathan Cameron <jic23@kernel.org>, Srinivas Kandagatla
 	<srini@kernel.org>, Claudiu Beznea <claudiu.beznea@tuxon.dev>
@@ -71,10 +71,11 @@ CC: Eugen Hristev <ehristev@kernel.org>, David Lechner
  Ferre" <nicolas.ferre@microchip.com>, Alexandre Belloni
 	<alexandre.belloni@bootlin.com>, <linux-iio@vger.kernel.org>,
 	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <varshini.rajendran@microchip.com>
-Subject: [PATCH v7 02/18] dt-bindings: iio: adc: at91-sama5d2: document nvmem-cells
-Date: Wed, 2 Dec 2026 12:34:40 +0530
-Message-ID: <20261202070458.87970-3-varshini.rajendran@microchip.com>
+	<linux-kernel@vger.kernel.org>, <varshini.rajendran@microchip.com>, "Andy
+ Shevchenko" <andriy.shevchenko@intel.com>
+Subject: [PATCH v7 04/18] iio: adc: at91-sama5d2_adc: use cleanup.h for NVMEM buffer
+Date: Wed, 2 Dec 2026 12:34:42 +0530
+Message-ID: <20261202070458.87970-5-varshini.rajendran@microchip.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202070458.87970-1-varshini.rajendran@microchip.com>
 References: <20261202070458.87970-1-varshini.rajendran@microchip.com>
@@ -90,49 +91,73 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-The SAMA7G5 and SAMA7D65 ADCs read their temperature sensor calibration
-from the OTP memory through an nvmem cell named "temperature_calib", and
-the sama7g5 and sama7d65 device trees use these properties.
-Document nvmem-cells and nvmem-cell-names and only allow them for the SoCs
-that have the temperature sensor.
+Use __free(kfree) and __free(nvmem_cell_put) cleanup helpers in
+at91_adc_temp_sensor_init() to simplify error handling paths.
 
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Signed-off-by: Varshini Rajendran <varshini.rajendran@microchip.com>
 ---
- .../bindings/iio/adc/atmel,sama5d2-adc.yaml   | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ drivers/iio/adc/at91-sama5d2_adc.c | 25 ++++++++++---------------
+ 1 file changed, 10 insertions(+), 15 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/iio/adc/atmel,sama5d2-adc.yaml b/Documentation/devicetree/bindings/iio/adc/atmel,sama5d2-adc.yaml
-index b1d2416013f4..6e5668690c94 100644
---- a/Documentation/devicetree/bindings/iio/adc/atmel,sama5d2-adc.yaml
-+++ b/Documentation/devicetree/bindings/iio/adc/atmel,sama5d2-adc.yaml
-@@ -59,6 +59,27 @@ properties:
-   "#io-channel-cells":
-     const: 1
+diff --git a/drivers/iio/adc/at91-sama5d2_adc.c b/drivers/iio/adc/at91-sama5d2_adc.c
+index 78081cbfde5e..52d2bdff3203 100644
+--- a/drivers/iio/adc/at91-sama5d2_adc.c
++++ b/drivers/iio/adc/at91-sama5d2_adc.c
+@@ -2252,8 +2252,6 @@ static int at91_adc_temp_sensor_init(struct at91_adc_state *st,
+ 				     struct device *dev)
+ {
+ 	struct at91_adc_temp_sensor_clb *clb = &st->soc_info.temp_sensor_clb;
+-	struct nvmem_cell *temp_calib;
+-	u32 *buf;
+ 	size_t len;
+ 	int ret = 0;
  
-+  nvmem-cells:
-+    maxItems: 1
-+    description: Temperature sensor calibration data stored in the OTP memory.
-+
-+  nvmem-cell-names:
-+    const: temperature_calib
-+
-+allOf:
-+  - if:
-+      not:
-+        properties:
-+          compatible:
-+            contains:
-+              enum:
-+                - microchip,sama7d65-adc
-+                - microchip,sama7g5-adc
-+    then:
-+      properties:
-+        nvmem-cells: false
-+        nvmem-cell-names: false
-+
- additionalProperties: false
+@@ -2261,7 +2259,8 @@ static int at91_adc_temp_sensor_init(struct at91_adc_state *st,
+ 		return 0;
  
- required:
+ 	/* Get the calibration data from NVMEM. */
+-	temp_calib = nvmem_cell_get(dev, "temperature_calib");
++	struct nvmem_cell *temp_calib __free(nvmem_cell_put) =
++		nvmem_cell_get(dev, "temperature_calib");
+ 	if (IS_ERR(temp_calib)) {
+ 		ret = PTR_ERR(temp_calib);
+ 		if (ret != -ENOENT)
+@@ -2269,16 +2268,14 @@ static int at91_adc_temp_sensor_init(struct at91_adc_state *st,
+ 		return ret;
+ 	}
+ 
+-	buf = nvmem_cell_read(temp_calib, &len);
+-	nvmem_cell_put(temp_calib);
+-	if (IS_ERR(buf)) {
+-		dev_err(dev, "Failed to read calibration data!\n");
+-		return PTR_ERR(buf);
+-	}
+-	if (len < AT91_ADC_TS_CLB_IDX_MAX * 4) {
++	u32 *buf __free(kfree) = nvmem_cell_read(temp_calib, &len);
++	if (IS_ERR(buf))
++		return dev_err_probe(dev, PTR_ERR(buf),
++				     "Failed to read calibration data!\n");
++
++	if (len < AT91_ADC_TS_CLB_IDX_MAX * sizeof(*buf)) {
+ 		dev_err(dev, "Invalid calibration data!\n");
+-		ret = -EINVAL;
+-		goto free_buf;
++		return -EINVAL;
+ 	}
+ 
+ 	/* Store calibration data for later use. */
+@@ -2291,9 +2288,7 @@ static int at91_adc_temp_sensor_init(struct at91_adc_state *st,
+ 	 */
+ 	clb->p1 = clb->p1 * 1000;
+ 
+-free_buf:
+-	kfree(buf);
+-	return ret;
++	return 0;
+ }
+ 
+ static int at91_adc_probe(struct platform_device *pdev)
 -- 
 2.43.0
 
