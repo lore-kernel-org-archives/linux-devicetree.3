@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221235;
-	b=pKBOwWqFBN5Lx+y7B6KR/InyMN2bQhorltLdxzC+v4GcYKePPCz6weOthlN5cvW+owOG
-	 shDNd7BYKxRMlfsowqeDiQ0aiPQ5KdGaGuKE+4/u9nokoTkgMeSJC/sxub91NVjoX4BXU
-	 hGXJEAroEBz8iH2ubJId8MjMYhmyjHyYDCr14ROpwkeUjKGT6aNoUcpg9KxYEGu03BTYb
-	 Xo8YAZp7EejgFz/L7F8jaL51OzTpl3TBk065ePfGdCw3QIAuHzdkrpWqMLqrOGX4OGbv8
-	 6PFTEGXPuugH7RMV6UwodJUZ7eu2Vc3bKTGC3d7W6vsCzBGaXr/BlMHDIKi32hDfyow==
+	t=1796221319;
+	b=2KANGg3iUzs/XLqStGLr90GnbPdLqhXCqZuKlU14LJccFmQ9RTMMrWzafVuAGUAWOHiV
+	 7nC6hlTVorBJjJGBons9T+gBnaDtwPCEFoIVU+WWuL8N6lXrx53KUIvDR6y0XlGoME5qK
+	 H9aMoUPl6NQLvBaDLBttsnGYgI7xls58jf8mrtR5ud19A2+ZnlQMHkG67QSi5jesdQork
+	 XNd8NouIxnHGbZNxHEnglNWvGQfH/0fnl0v3iHzi1dJHfLBBd2xIUMhzDZvqZpKmG+i9J
+	 F++oPmvwa6L5/i97Bkpm0LZwyNYDMui6WHJqDjVnS/ZTBhriX7AzxEsjB74e2bmDSFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221235;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
-	 MIME-Version:Subject:To:Cc:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=aITgGFHb7vqFRIWncBPxlw+PNWmfzQsE8DvJ+GZ0rE8=;
-	b=xpS6XTZX+3heDnBUFsOSxnVYX317NGI0p7I4+dIMw9nRsssudtcZkVZd6l7Wxc/vLGm6
-	 u5fd7xemyEdF3WXR3/aiehkXnnHTNAO0B3C6qW6moRwV1IeGzDwiyD/9ShC/NkGc0Dz2L
-	 8wg3bHH2SOJSgG3U8FGQWCqCD82bIvzJwvlLbqCog1sNWzx6LgJbnitkui84qHkTT81zO
-	 iTmfZ/qvRTWECFJ5uCVzSKWeaH+cSZlJ8py0vduvzqLdg0T0L0mCKlBy918GVJpprZ5VG
-	 zpw++kCFqoKRgP9JfQ0AMDUkM2BbyrBo+BOG6vcX/Vm7e/be0Ve2+LzW98S5PHZCPVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221319;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=14h0rZIVaca9a4mruHQxzmi+/t1jzl31tw2KuhN1K2s=;
+	b=VZGROhR5VCg2kfmYNkiPdnKPWXLBpmrQFThuV4TKXisGbqhhaewsbu+VWzm6Hpn7zp40
+	 zKq5xknXZjHIvJptXrWRaJl1mekA5KYYEvYMGC0K279ZPMXdRjJMScSSjenF6V3WU4oHc
+	 qT8OwOka+xiDn0OkD3nI3Ag37YHhbfir3Bz2daKbkppLab0/whwthY3VrVugi8b7cDWcy
+	 iCHbZjDN4iIapLLZjLc3zMWOwSCEn34gj0/t6fU3Rb47kuTiQdCHlrkJxg/8leyw5OuwR
+	 fnEI0DT+UAD2mc6V8gkICrA3HPXSx8tVLOTB8LJtMds5SeTZOimkzvl50HuIif+NJaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.net;
-	spf=pass smtp.mailfrom=posteo.net;
-	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=VYxq3jkn;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkITTB4w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F72606A322
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 14:20:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16F72606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C21C606A32F;
+	Wed,  2 Dec 2026 14:21:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=VYxq3jkn
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 827FE240101
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:20:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
-	s=1984.8680eb; t=1796221231;
-	bh=aITgGFHb7vqFRIWncBPxlw+PNWmfzQsE8DvJ+GZ0rE8=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:From:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=VYxq3jknRPQ1E1AJmMw980fhJRdibSerBDQG70ags/WixroT+0dQkcbdgoiyMfFEj
-	 iWjs3szWxi7vK2my41ylrJCJUxEkVSafr39Ww9cXG9nhg+UoVIA7fC6n58aIkcvQfI
-	 jP6U1gesdWfKCNmoaN3sXJZ4nPNn4zSLbdsePr21ARXJQE4HHfuSalV/sH2KcaayBY
-	 NSxqDgaa7nEYLx995ypz4Db/kWRJNQPuujtUnFx3RjKwjZdWJ+m6xsmA8eV0uIy44d
-	 sdA8uSY3RONa4eqQkG+8Wd8IDHnDpKcdHq8l/hAKkv2k1B+BHgTPEeqGHV6b9NaI0g
-	 cce+OXPqAZtpg==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jffzx0xFsz6v4F;
-	Wed,  2 Dec 2026 15:20:29 +0100 (CET)
-Message-ID: <7e0b5ab7-8422-4953-90de-6e70a1f05f70@posteo.net>
-Date: Wed, 02 Dec 2026 14:20:30 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkITTB4w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B79A01F000C1;
+	Wed,  2 Dec 2026 14:21:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796221319;
+	bh=14h0rZIVaca9a4mruHQxzmi+/t1jzl31tw2KuhN1K2s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jkITTB4wO8uAHk17nRVstxDm+qKqx9+0D721I7GSSufPqtU1UTL/kuJSqZYtPagMl
+	 7e4t8GsI2mjhTAu9bxy5QRHfLcRiEhrXf84KJ76HXXjkKT47Qr3X5D8c6ceJ1ONJpY
+	 Xa+DIcsX/gpLlSl5sZg0eTWYfCY1EKrl4r+IlC0jUpOzaHPDTX6qMMomu9PECVnhFY
+	 h7iQMYeHvDBuomZiClrIL4tVlqw9MmloJ2RteHtXoWO0deT/gXdPpLFKM30cLxWYwQ
+	 nTKVj30Qlzd0wYuGqbElUe7486/2OyU51Pi/hZov5ytCSi1W38kX28BBXzAbzUyCxa
+	 EvgyLxOjPMa5w==
+Date: Wed, 2 Dec 2026 15:21:56 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 1/3] dt-bindings: rtc: Add Cortina Systems CS7542 RTC
+Message-ID: <20261202-tamarin-of-serious-engineering-64c42e@quoll>
+References: <20261201-b4-cs7542-rtc-v6-0-6ada0a6f6e1b@gmail.com>
+ <20261201-b4-cs7542-rtc-v6-1-6ada0a6f6e1b@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,111 +59,36 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v3 00/13] arm64: add Synaptics SL2610 SoCs and RDK boards
-To: Jisheng Zhang <jszhang@kernel.org>, Rob Herring <robh@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
- linux-gpio@vger.kernel.org
-References: <20261130170352.12853-1-jszhang@kernel.org>
-Content-Language: en-US, fr
-From: Richard GENOUD <richard.genoud@posteo.net>
-In-Reply-To: <20261130170352.12853-1-jszhang@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261201-b4-cs7542-rtc-v6-1-6ada0a6f6e1b@gmail.com>
 
-Hi Jisheng,
+On Tue, Dec 01, 2026 at 10:12:21PM +0300, Fil Dunsky wrote:
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    items:
+> +      - description: Alarm interrupt
+> +      - description: Periodic interrupt
+> +
+> +  interrupt-names:
+> +    items:
+> +      - const: alarm
+> +      - const: periodic
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +additionalProperties: false
 
-Le 30/11/2026 à 18:03, Jisheng Zhang a écrit :
-> Add initial support for the Synaptics SL261X SoCs and corresponding
-> RDK boards.
-> 
-> The SL261X SoCs include five pin-to-pin compatible SoCs: SL2611, SL2613,
-> SL2615, SL2617, and SL2619.
-> 
-> Only reset, pinctrl, clk/pll, uart, gpio, i2c, spi, i3c are included in
-> this series. The support for Ethernet, USB, SDHCI, CAN, DMAC, XSPI will
-> be submitted after this series is merged.
-> 
-> Since this series may be split once got acks from maintainers. So a
-> consolidated MAINTAINERS update will follow once the subsystem series
-> have merged, avoiding overlapping changes to the Synaptics entry.
-> 
-> Hi Linus Walleij, Conor,
-> 
-> I didn't split the series in this version, because the same syscon node
-> exports reset, pinctl and clk, so I want to collect some acks before
-> split.
-> 
-> And query one question: the reset IDs, clk IDs header files are
-> needed by both pinctrl/reset drivers and soc dtsi/dts, so I'm not sure
-> how to split the series, any suggestion is appreciated.
-> 
-> Thanks
-> 
-> since v2:
->   - fix a typo in "GPIO54" offset, 0x887c instead of 0x87c
->   - adopt Philipp suggestions into reset-sl2610.c
->   - put sl2610-syscon.c into mfd/ instead of soc/synapitcs/
->   - dt coding style fixes
->   - Drop bootargs
->   - Split the binding file
->   - move i2c timing properties to board dts
-> 
-> since v1:
->   - rebase on latest rcN
->   - drop some patches which have been merged
->   - let the "gbl" node export pinctrl/reset/clk devices with
->     MFD_CELL_NAME()
->   - use <linux/platform_device.h> instead of <linux/mod_devicetable.h>
->   - adopt some coding suggestions from Uwe
->   - Use 0 and 1 to select normal and strong pull-up on 10-bit pads
->   - collect Acked-by tag
-> 
-> 
-> Jisheng Zhang (13):
->    arm64: kconfig: let ARCH_BERLIN cover Synaptics arm64 SoCs
->    pinctrl: berlin: use u16 instead of u8 for the offset
->    pinctrl: berlin: enable module build support
->    pinctrl: berlin: add optional pinconf support
->    dt-bindings: soc: synaptics: add SL2610 system controllers
->    soc: synaptics: add SL2610 system controller support
->    reset: add Synaptics SL2610 reset controller support
->    pinctrl: berlin: add Synaptics SL2610 pin controller support
->    clk: berlin: add Synaptics clock controller helpers
->    clk: berlin: add Synaptics SL2610 clocks and PLLs
->    dt-bindings: arm: berlin: add Synaptics SL2610 SoCs and RDK boards
->    arm64: dts: synaptics: add SL2610 family SoCs
->    arm64: dts: synaptics: add SL2610 family RDK boards
-> 
->   .../bindings/arm/marvell,berlin.yaml          |  20 +
->   .../synaptics/syna,sl2610-avio-syscon.yaml    |  44 +
->   .../soc/synaptics/syna,sl2610-cpu-syscon.yaml |  58 ++
->   .../soc/synaptics/syna,sl2610-mcu-syscon.yaml |  97 +++
->   .../soc/synaptics/syna,sl2610-soc-syscon.yaml | 104 +++
->   arch/arm64/Kconfig.platforms                  |   4 +-
->   arch/arm64/boot/dts/synaptics/Makefile        |   5 +
->   arch/arm64/boot/dts/synaptics/sl2611-rdk.dts  |  16 +
->   arch/arm64/boot/dts/synaptics/sl2611.dtsi     | 476 +++++++++++
->   arch/arm64/boot/dts/synaptics/sl2613-rdk.dts  |  16 +
->   arch/arm64/boot/dts/synaptics/sl2613.dtsi     |  12 +
->   arch/arm64/boot/dts/synaptics/sl2615-rdk.dts  |  16 +
->   arch/arm64/boot/dts/synaptics/sl2615.dtsi     |  46 ++
->   arch/arm64/boot/dts/synaptics/sl2617-rdk.dts  |  16 +
->   arch/arm64/boot/dts/synaptics/sl2617.dtsi     |  46 ++
->   arch/arm64/boot/dts/synaptics/sl2619-rdk.dts  |  16 +
->   arch/arm64/boot/dts/synaptics/sl2619.dtsi     |  44 +
->   .../boot/dts/synaptics/sl261x-rdk-common.dtsi | 137 ++++
+This should be rather unevaluatedProperties: false.
 
-I don't see those files in the series.
-https://lore.kernel.org/lkml/20261130170352.12853-1-jszhang@kernel.org/
-It seems it stops at patch 10/13
+With this fixed:
 
-Is it just me?
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
 
