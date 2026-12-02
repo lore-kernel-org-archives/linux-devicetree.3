@@ -1,43 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229528;
-	b=1wEHNZDdkBknylu60hF12HzK0Ilnoo6aBOo+hLYz9XuAddkRySPEMVt21me+nSy0/0XZ
-	 ea9sB1W13kSjJRvXTyLgujoE6Kaup4oUsAhw8XvUUgT644fr8DW86OKa5AF+UdQziv8rv
-	 3m/DuMjq8PcfM0VrCFn8ib5srjvEbJqF6m6xExnjDgglarz83AZPJwKEkBuUcI5LPa+c2
-	 /s5omKq2du+P6N9Bic5//Nihfk8e7ev2icuU49aV5VsLFYET1671v0w2Ey0nLXx2K88Rn
-	 506jy8TTx9hCLET/FTKfB7UFt+UUocp7vwW/yyeZjMMA+vqyYAwp87tEToUEQMNmemA==
+	t=1796229541;
+	b=eOq5xlhG5fcl54HeI5ZoHdGeiuphEi4/gdt/UCI7fWHh11higMdrwHk1Y1Qk/U9CMxRH
+	 ffnxE+QPvzBtm86p7t3PGitJrp49FDNl8eIl1azx4anGiWqMk1bM4iLAmkMQPN+K0Z+tq
+	 bFcWJIJViBbUdXfj/rTb1XOqr9CzlGxDworB13Rq878F4ksbUMz6PT7VNT5vcZsMv1hEa
+	 KuJoMTMHPb5WCCzb+zRzpUpim7Yp94XymP2M+2El8BcWbMXWpQLiJvPIpK3U5afkIWXQE
+	 frp2lNyMy6xTTJwOPZAW5jH20T6hgJHl9E8OQ+hCimIBBPrTCxt1I651xZekL2dpzbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229528;
-	h=DMARC-Filter:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=VXFMKz8zn7pZy3xRDv8QWjQwWW+6Sqv12Rya9/ukbMI=;
-	b=13wnGFmiev4WjB5keo+V149jWFzx1sux2TnOyVECI/Q4JqYvtZ2OmuMGpNhtCCisj6U/
-	 h+HjkDy0iVk6ws5SJKBK6CS8P9Lh8j7/7cjywue8ElNhzqZsAOxWrU1Yq9E5tRARGxYPn
-	 7rUdAb6CKnLyU4LZEKJ038ESLEVT86PFwRbKkbP9Vz95TAQmTbGfMhJgJ2NuSDqyB6Ev9
-	 2nH/zJa3zOY6MYQOWLThmgIZ6h+4bNYZ8noaq6lH6pmrmoZ6qhvPtZ3bxi/JsaNDJnc6i
-	 7w+7t94oB29xxR+rr2rkWhY1gB269a8TuD47Xjuh6+5xVuGYVdTt+Z3S6p+0LLJyJVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229541;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=W6YCuoJAtSW9G4lVNxJ5Q+YFM+HLYxgiGZZWm2s6BKM=;
+	b=vWl0t9mAvnkpEBf98+BYyQ9WAC3iBIyS83isabkiF+AceuXI9yg85BZhpmWrJtgICFwT
+	 Atu1huSuiAnLxb4Jk3bqZvYYsNnq2R7EiABEeh74cytemlgNZnSz+tGGSIO7uZfl7ikEQ
+	 C17MVDdZlXVNZgSZ0+Ywjfo95pX+H5zH3t+UIRsvFUxRXKw1oMUo+x7mCFGq49brcIP4U
+	 IMDRzVC5gwzD+RCSFDRfQaHq+QvckkA+4xM4k0qq+5wlJT41Uza1QbQIpoY8Zc99BnJ2w
+	 cquRSV/UYcu4ptyS52sL8/TgZS00A2z7IJreIS1mPj71lBlu+OE8n5GP0iSY19y6ngw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5Jxo31R;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878A6606A325;
-	Wed,  2 Dec 2026 16:38:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 878A6606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [120.85.98.99])
-	by APP-05 (Coremail) with SMTP id zQCowABH4rd1SRBr2nZwAg--.8009S2;
-	Thu, 03 Dec 2026 00:38:15 +0800 (CST)
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Subject: [PATCH v6 0/2] phy: add support for TH1520 USB PHY
-Date: Thu, 03 Dec 2026 00:38:09 +0800
-Message-Id: <20261203-b4-th1520-usb-phy-v6-0-2f78f81d6d78@iscas.ac.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEBED606A331
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 16:39:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5Jxo31R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 105831F00919;
+	Wed,  2 Dec 2026 16:39:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796229541;
+	bh=W6YCuoJAtSW9G4lVNxJ5Q+YFM+HLYxgiGZZWm2s6BKM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=I5Jxo31RSgooaMWgeKLMl966zYjAdNhqECcpS03Dp/XEClPZielf5OvHuqrj2HyzH
+	 sQo5xD9qlPdcsIv/2GBinfvgp+3bBiAMKpFMe/a0GNTtYJpPMHHKAoorSOO3lXkBD7
+	 L5/6FYFiB7MOWnXGp0w2b8BLCHbRAdBZ0i/lsOGBxq4tMnjymH3TapUq7McezWfxdr
+	 NoXqKV2CkC0e+AXCphTVZDpueQLC6i+HBI+16F+ZjBe3N8KhMX45yMTHJgBYzzPwxm
+	 IEIscGjzJw+trd6085kFMyqGGM/OKdDHrrcKs/9jDEadfjPwt6QJ4xBBIBLsTSqOzV
+	 kreRu2yQy20pQ==
+Message-ID: <sashiko-outbox-246236@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 09/16] drm/bridge: inno-hdmi: Make the PHY
+ configuration table optional
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Michal Wilczynski" <m.wilczynski@samsung.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261202-jh7110-clean-send-v9-9-6e546abf0ee8@samsung.com>
+References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
+ <CGME20261202162827eucas1p21db7ed0b30a922f56a02db5876cabc5f@eucas1p2.samsung.com>
+ <20261202-jh7110-clean-send-v9-9-6e546abf0ee8@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 16:39:00 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -46,108 +61,87 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Oyw6CMBREf8V07SW3LxRX/odx0ZYLrYtiKBKQ8
- O8CutDE5UlmzszEErWBEjvtJtZSH1Jo4gL5fsecN7EmCOXCTKDIORc5WAWd51ogPJKFux9BOtI
- yLzR32rCld2+pCsPmvFzfnB72Rq5bRWvCh9Q17biN9mrNffwo8ciVUhkvjhIPHDg8PcV6CLEuz
- TkkZ1JmXOYiW829/upK/POt14AgJBrU9kDaVr+OeZ5fzc07ZwIBAAA=
-X-Change-ID: 20261126-b4-th1520-usb-phy-3ce536951c5a
-To: Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Wei Fu <wefu@redhat.com>, 
- Drew Fustini <dfustini@tenstorrent.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
- Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
- Conor Dooley <conor.dooley@microchip.com>, 
- Drew Fustini <fustini@kernel.org>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-X-Mailer: b4 0.15.0
-X-CM-TRANSID:zQCowABH4rd1SRBr2nZwAg--.8009S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7uryDuw1rArWfAryxCryUZFb_yoW8Kryfpa
-	yfGr4Fyr4DtF9Ika1fGr1xCa4Sk3Z3Xry3JryxGw1rZa15uF18Z3s0kF45Zr4DGrs7Z3yU
-	Ka45WF1fuF1IyrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9014x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0
-	I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r
-	4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628v
-	n2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7x
-	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
-	67AF67kF1VAFwI0_GFv_WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCw
-	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1x
-	MIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIda
-	VFxhVjvjDU0xZFpf9x0pRHUDLUUUUU=
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 
-This patchset is split from the "Add TH1520 USB support" patchset,
-with only the PHY binding/driver part.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/bridge: inno-hdmi: asymmetric integrated PHY register
+  accesses when phy_configs is NULL
+--
 
----
-Changes in v6:
-- Removed `binding for` in the binding commit's subject per Sashiko
-  suggestion.
-- Removed Kconfig dependency on RESET_CONTROLLER as suggested by
-  Philipp.
-- Link to v5: https://patch.msgid.link/20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn
+commit b5c37672b7fcadb9307812a7844f27f900f814d0
+Author: Michal Wilczynski <m.wilczynski@samsung.com>
 
-Changes in v5:
-- Removed the platform device pointer in the PHY data struct as it's
-  never used.
-- Added Drew's and Manivannan's R-b to the driver.
-- Link to v4: https://patch.msgid.link/20261103081444.1983071-1-zhengxingda@iscas.ac.cn
+drm/bridge: inno-hdmi: Make the PHY configuration table optional
 
-Changes in v4:
-- Added Conor's R-b to the binding.
-- Make exit callback always success to prevent PHY state machine desync
-  with clk/rst state as suggested by Sashiko.
-- Re-wrap some comments targetting full 80 columns.
-- Use dev_err_probe for PHY creation error handling, to prevent spamming
-  the kernel log with -EPROBE_DEFER.
+This commit makes plat_data->phy_configs optional so platforms with a
+separate PHY device can skip the table lookup in .mode_valid and the
+PHY register writes in inno_hdmi_power_up().
 
-Changes in v3:
-- Re-add avdd33-usb3-supply to the required DT properties list.
-- Add reg to the required DT properties list, as this is a MMIO
-  peripheral.
-- Use fsleep() to replace udelay(), and add proper inclusion of
-  linux/delay.h for this function. (fsleep() suggested by Drew and
-  inclusion suggested by Sashiko)
-- Adapt Drew's suggestion on the wording of the commit message's 2nd
-  paragraph.
+> diff --git a/drivers/gpu/drm/bridge/inno-hdmi.c b/drivers/gpu/drm/bridge/=
+inno-hdmi.c
+> index da6f8f693c58b..70766dff23b5e 100644
+> --- a/drivers/gpu/drm/bridge/inno-hdmi.c
+> +++ b/drivers/gpu/drm/bridge/inno-hdmi.c
+> @@ -533,8 +533,14 @@ static void inno_hdmi_power_up(struct inno_hdmi *hdm=
+i,
+>  			       unsigned long mpixelclock)
+>  {
+>  	struct inno_hdmi_phy_config *phy_config;
+> -	int ret =3D inno_hdmi_find_phy_config(hdmi, mpixelclock);
+> +	int ret;
+> +
+> +	inno_hdmi_sys_power(hdmi, false);
+> +
+> +	if (!hdmi->plat_data->phy_configs)
+> +		goto out;
+> =20
+> +	ret =3D inno_hdmi_find_phy_config(hdmi, mpixelclock);
+>  	if (ret < 0) {
+>  		phy_config =3D hdmi->plat_data->default_phy_config;
+>  		DRM_DEV_ERROR(hdmi->dev,
+> @@ -544,8 +550,6 @@ static void inno_hdmi_power_up(struct inno_hdmi *hdmi,
+>  		phy_config =3D &hdmi->plat_data->phy_configs[ret];
+>  	}
+> =20
+> -	inno_hdmi_sys_power(hdmi, false);
+> -
+>  	hdmi_writeb(hdmi, HDMI_PHY_PRE_EMPHASIS, phy_config->pre_emphasis);
+>  	hdmi_writeb(hdmi, HDMI_PHY_DRIVER, phy_config->voltage_level_control);
+>  	hdmi_writeb(hdmi, HDMI_PHY_SYS_CTL, 0x15);
+> @@ -555,6 +559,7 @@ static void inno_hdmi_power_up(struct inno_hdmi *hdmi,
+>  	hdmi_writeb(hdmi, HDMI_PHY_SYNC, 0x00);
+>  	hdmi_writeb(hdmi, HDMI_PHY_SYNC, 0x01);
+> =20
+> +out:
+>  	inno_hdmi_sys_power(hdmi, true);
+>  };
 
-Changes in v2:
-- Lifted avdd33-usb3-supply from required DT properties list.
-- Removed unreferenced register names.
-- Changed the behavior to leaving bus clock on instead of binding it to
-  the regmap.
-- Removed early return for reset deassert failure in phy exit callback.
-- Tweaked the Kconfig item (removed default value and added "select
-  REGMAP_MMIO).
+[Severity: Medium]
+Should inno_hdmi_standby() and inno_hdmi_config_video_timing() also skip
+integrated PHY register writes when hdmi->plat_data->phy_configs is NULL?
 
----
-Icenowy Zheng (2):
-      dt-bindings: phy: add T-Head TH1520 USB PHY
-      phy: add a driver for T-Head TH1520 USB PHY
+inno_hdmi_power_up() skips HDMI_PHY_PRE_EMPHASIS, HDMI_PHY_DRIVER,
+HDMI_PHY_SYS_CTL, HDMI_PHY_CHG_PWR, and HDMI_PHY_SYNC, but the companion
+power-down path in inno_hdmi_standby() (called from inno_hdmi_init_hw()
+and inno_hdmi_bridge_atomic_disable()) still writes to those registers:
 
- .../bindings/phy/thead,th1520-usb-phy.yaml         |  75 +++++++++
- drivers/phy/Kconfig                                |   1 +
- drivers/phy/Makefile                               |   1 +
- drivers/phy/thead/Kconfig                          |  11 ++
- drivers/phy/thead/Makefile                         |   2 +
- drivers/phy/thead/phy-th1520-usb.c                 | 176 +++++++++++++++++++++
- 6 files changed, 266 insertions(+)
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261126-b4-th1520-usb-phy-3ce536951c5a
+drivers/gpu/drm/bridge/inno-hdmi.c:inno_hdmi_standby() {
+	inno_hdmi_sys_power(hdmi, false);
 
-Best regards,
---  
-Icenowy Zheng <zhengxingda@iscas.ac.cn>
+	hdmi_writeb(hdmi, HDMI_PHY_DRIVER, 0x00);
+	hdmi_writeb(hdmi, HDMI_PHY_PRE_EMPHASIS, 0x00);
+	hdmi_writeb(hdmi, HDMI_PHY_CHG_PWR, 0x00);
+	hdmi_writeb(hdmi, HDMI_PHY_SYS_CTL, 0x15);
+};
 
+Likewise, inno_hdmi_config_video_timing() still writes
+HDMI_PHY_PRE_DIV_RATIO, HDMI_PHY_FEEDBACK_DIV_RATIO_LOW, and
+HDMI_PHY_FEEDBACK_DIV_RATIO_HIGH unconditionally.  If the controller on
+platforms with a separate PHY does not implement these registers, probe
+and modeset still write to unowned offsets; if HDMI_PHY_CHG_PWR or
+HDMI_PHY_SYS_CTL do affect the hardware, inno_hdmi_standby() powers them
+down and inno_hdmi_power_up() never re-enables them.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-jh7110-cle=
+an-send-v9-0-6e546abf0ee8@samsung.com?part=3D9
