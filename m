@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225875;
-	b=nAK3KDicFMf2Eqj9gtoSGEYd15Msqyz9IYoDN/v0MkQx3WxW8B+PrZ/7qAUTNlQQ1lGv
-	 2XKkNBl8qldJ8hWmA4eUkD5IpG8zGRe1Z3Rhg7mYz7KPT891IwY26qhJDxHSxBQeUEWyF
-	 Spc2Oig/q2jdvRBjaKhCEnn3zI7Vh9Rd+RQajctoUkR73CjX7p/5CkTk72EHSx4+un4jW
-	 Ccqr/il5X/DUavsa4aPJyYkjzoxDFXsnny3KlxK7GWzM0Wf/8fcu3o1SMzMeYCc3CxJUN
-	 h8RtXCJStWdo8CvajwXB/iOSLxrJLr296pVVhsyuFFn35zqluQV/9tdnK4qRtrmr4QQ==
+	t=1796225916;
+	b=sONbQxZYFwCtFGKLMcBp6tJCf31qZjd0g+BWuWO/27K31fYrJIR6AKQqiYByt9VEW8UV
+	 0x+lz34CoFDTDORBufmgKsWZHoACFawrNcx+tf0uVgFPSvW+HRjIRUVnkvaDKowWczPGg
+	 zdI0rNT7qTfMuhtm9dcMMp0m+Eq4ZUHrgbO6lyx15r+Bj12xPqiqUA+Pi2WsRQ47rGt0W
+	 qqxM4p7l3oyuJibWq5E6xFw22vgHFZMjPCELHBVYhxL9jYcVp+CBQiCVXe7XxmtmhRWmb
+	 2RG+KqbtY1GeDJB4H+Sz3y7eFNSTq3XasgQCDrdImyeeSRw9aPo8R4RddHbZMjVHaLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225916;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=aCWyK9XLgt2ZOxz6YK8gzBeC6QVl1viB0TnrBqVNGjU=;
-	b=UBNzrqbTVSFK3oJxcmaM9fClSANdEr1xVsbm0qgvHBVGsOYk25SnyBWYMprPdBocCOcq
-	 DOT6mMBcgX+t4vkfykDxO97Z3PKyXurBh+tkQa0SV1muXuB6Q/S729yb1ripsO1F6YNWv
-	 amVKpHAqb357vKQSZhvpRbdnaQddCWyq2z4tFQPP+8/WyM1OC2M0cz3kRK3NY5bNwh4c6
-	 Mpr8Lu96vGwUTbrv/tHvGyPfBGoCW6sH6jCQnQ/zxHgnOVwUi16o+nrEzeK8L3er/FgP9
-	 MKx4FzYT5s2EvkKQZ/qP1bLUFelI2Q7eB6hwJEPro/J3Gr6yfIiIIH3xDIrwB46jEFg==
+	bh=4D2wKmf3Re4a2rHUHpFLFsUDPEp+F7zHupI1r5lQzmw=;
+	b=26GpjGcKUKFal0HVgz2A0XyuoYlNMm813kaBtUb6SR/6ZDDnpFqzucKsTCzSfK6p7d73
+	 vo4lJF8csnis/tejt2IIXAXJLyulgyUWrOJoXlWd06ArTIDUyIRkIGDsKsTfZq0/H4NoN
+	 y7iFvAcX53hzy9fpnZJhqvm6YeVoGKgQ720TzbEOwPBSvFjRQleniYvFjG1evXEbDuhp4
+	 qPmFB7NTeiOii4PFOECfe/nSENe8uBdL2L39JnDlTdkmVdb4xzd+YpBqTZKXY1M0zVWfk
+	 X7VgmreWrpPqgvW85dbsmVmEPL58tDbLtpw7GslgQU8cxq5hbme6mGuBBTH8RVl5BJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=edN85CCv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWA3Gf4p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0853606A329
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:37:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2F64606A33D;
+	Wed,  2 Dec 2026 15:38:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=edN85CCv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D36B31F0089F;
-	Wed,  2 Dec 2026 15:37:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWA3Gf4p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07DF51F00931;
+	Wed,  2 Dec 2026 15:38:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225875;
-	bh=aCWyK9XLgt2ZOxz6YK8gzBeC6QVl1viB0TnrBqVNGjU=;
+	s=k20260515; t=1796225916;
+	bh=4D2wKmf3Re4a2rHUHpFLFsUDPEp+F7zHupI1r5lQzmw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=edN85CCvFunN5ojB43DiNStyS5fSzTpdKUSpzFZDyBvweloUHxUv6RLchPd3M5V7L
-	 E0ixPTtgOzjvw8BmLYABmG7uuzwDNOlD0XUaQzwsQk2V04fsJcLuX2xyG4p0hRlYSq
-	 Qo9ZlysfeKOAgYBtk/CFgYlKcj6+8AIEGi3mgZEs68l+7kc9dRmfGie+OU+BXAoYHQ
-	 7w3z+7z6omXyByqJS853TMvJ/iV/CbZIYX1UJvdqO9K1FszmSL8EUF+mDbQghcxsJB
-	 /CtrNQbRQP2xMrthiavZhzcX4VBDVsK7GELhnesvj9A2vAzBD0/tklzCp3dgcOjrjx
-	 oAv5sHKAtOkFg==
-Message-ID: <sashiko-outbox-246116@kernel.org>
+	b=hWA3Gf4pIadJD/SvMqdUtXppO4coUiO9L3qe3sBv7GNqZfruhDn02litcWhD8F6Lz
+	 jitQm8HCiiSWwf4tCkCcfWMlbfhkQdh/+dKdwGrwNLzZZRtBa2ioW/YnujhB2fUL4q
+	 wcW+z/kW905lvWxnMoobd3nGwp8WxA845hAuKM8+GdpzVMkqMnar3pTHz0c+wxBYL/
+	 E6cZFzn4pz4bUhqXmoNCLdfpHsmzrFEGGw0mh7nfuYN8OoRTfBnwFt+5jSpNGYKnnF
+	 F3d049Sv70RSzO9xllKUI/vIKlXeoanbek3hR2xwEvP3HdgBiRav3/0adAkgE7CCkl
+	 O+PUucnzzTJsQ==
+Message-ID: <sashiko-outbox-246118@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/6] dt-bindings: arm: qcom-soc: add Seca to Qualcomm
- SoC names
+Subject: Re: [PATCH 2/2] leds: add driver for disk leds in synology devices
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261202-seca-base-dts-v2-1-43d1951f68e7@oss.qualcomm.com>
-References: <20261202-seca-base-dts-v2-0-43d1951f68e7@oss.qualcomm.com>
- <20261202-seca-base-dts-v2-1-43d1951f68e7@oss.qualcomm.com>
+To: "Markus Probst" <markus.probst@posteo.de>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261202-synology_disk_leds-v1-2-53249fd3a2ad@posteo.de>
+References: <20261202-synology_disk_leds-v1-0-53249fd3a2ad@posteo.de>
+ <20261202-synology_disk_leds-v1-2-53249fd3a2ad@posteo.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 15:37:54 +0000
+Date: Wed, 02 Dec 2026 15:38:35 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,58 +60,251 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: arm: qcom-soc: missing secaau prefix in compatible
-  pattern
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] leds: synology_disk: missing I2C=3Dy Kconfig dependency breaks
+  modular I2C build
+- [Medium] leds: synology_disk: uninitialized mode registers desync
+  cache in probe()
+- [Medium] leds: synology_disk: premature register clear in unbind()
+  before LED drop
+- [Medium] leds: synology_disk: multi_intensity write cancels hardware
+  blink_set()
+- [Low] leds: synology_disk: unsorted Makefile entry and non-standard
+  commit subject
 --
 
-commit dfc1c931837c30ecf3ebba6fa3299d983565dea9
-Author: Yadu M G <yadu.mg@oss.qualcomm.com>
+commit 89384e625f4f23cc76bff85dcf0243a699d6bc61
+Author: Markus Probst <markus.probst@posteo.de>
 
-dt-bindings: arm: qcom-soc: add Seca to Qualcomm SoC names
+leds: add driver for disk leds in synology devices
 
-This commit adds the Seca codename to the Qualcomm SoC compatible patterns
-in qcom-soc.yaml.
+This commit adds a Rust I2C LED driver for the Atmega1608 disk LED
+controller used in Synology NAS devices.
 
-> diff --git a/Documentation/devicetree/bindings/arm/qcom-soc.yaml b/Docume=
-ntation/devicetree/bindings/arm/qcom-soc.yaml
-> index 179aadc86a9f0..d6032309e1854 100644
-> --- a/Documentation/devicetree/bindings/arm/qcom-soc.yaml
-> +++ b/Documentation/devicetree/bindings/arm/qcom-soc.yaml
-> @@ -30,7 +30,7 @@ select:
->        contains:
->          oneOf:
->            - pattern: "^qcom,.*(apq|ipq|mdm|msm|qcm|qcs|q[dr]u|sa|sar|sc|=
-sd[amx]|sm|x1[ep])[0-9]+.*$"
-> -          - pattern: "^qcom,.*(eliza|kaanapali|kuno|glymur|hawi|mahua|ma=
-ili|milos|nord|shikra).*$"
-> +          - pattern: "^qcom,.*(eliza|kaanapali|kuno|glymur|hawi|mahua|ma=
-ili|milos|nord|seca|shikra).*$"
->    required:
->      - compatible
+> diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
+> index 7ec2c8d785426..34cf2a3f0baca 100644
+> --- a/drivers/leds/Kconfig
+> +++ b/drivers/leds/Kconfig
+> @@ -332,6 +332,15 @@ config LEDS_WRAP
+>  	help
+>  	  This option enables support for the PCEngines WRAP programmable LEDs.
 > =20
-> @@ -42,7 +42,7 @@ properties:
->          - pattern: "^qcom,(apq|ipq|mdm|msm|qcm|qcs|q[dr]u|sa|sc|sd[amx]|=
-sm|x1[ep])[0-9]+(pro)?-.*$"
->          - pattern: "^qcom,sar[0-9]+[a-z]?-.*$"
->          - pattern: "^qcom,(sa|sc)8[0-9]+[a-z][a-z]?-.*$"
-> -        - pattern: "^qcom,(eliza|kaanapali|kuno|glymur|hawi|mahua|maili|=
-milos|nord|shikra)-.+$"
-> +        - pattern: "^qcom,(eliza|kaanapali|kuno|glymur|hawi|mahua|maili|=
-milos|nord|seca|shikra)-.+$"
+> +config LEDS_SYNOLOGY_DISK
+> +	tristate "LED Support for disk leds used in Synology devices"
+> +	depends on LEDS_CLASS && LEDS_CLASS_MULTICOLOR
+> +	depends on I2C
+
+[Severity: Medium]
+Should this depend on I2C=3Dy rather than I2C?
+
+The Rust I2C abstractions in rust/kernel/lib.rs are only built when
+CONFIG_I2C=3Dy:
+
+rust/kernel/lib.rs {
+    ...
+#[cfg(CONFIG_I2C =3D "y")]
+pub mod i2c;
+    ...
+}
+
+When CONFIG_I2C=3Dm and CONFIG_LEDS_SYNOLOGY_DISK=3Dm, compiling this driver
+fails with unresolved imports for kernel::i2c and
+kernel::module_i2c_driver!.
+
+> diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
+> index 4d4b089156e24..466549f65f9ca 100644
+> --- a/drivers/leds/Makefile
+> +++ b/drivers/leds/Makefile
+> @@ -101,6 +101,7 @@ obj-$(CONFIG_LEDS_UPBOARD)		+=3D leds-upboard.o
+>  obj-$(CONFIG_LEDS_WM831X_STATUS)	+=3D leds-wm831x-status.o
+>  obj-$(CONFIG_LEDS_WM8350)		+=3D leds-wm8350.o
+>  obj-$(CONFIG_LEDS_WRAP)			+=3D leds-wrap.o
+> +obj-$(CONFIG_LEDS_SYNOLOGY_DISK)	+=3D leds_synology_disk.o
 
 [Severity: Low]
-Should this pattern also allow the qcom,secaau-* prefix (for example via
-seca(au)?)?
+This isn't a bug, but the LED Platform Drivers section of
+drivers/leds/Makefile asks to be kept sorted alphabetically (between
+CONFIG_LEDS_SUNFIRE and CONFIG_LEDS_SYSCON).  Also, LED subsystem commit
+subjects normally follow the "leds: <driver>: <Capitalized description>"
+convention.
 
-The select pattern above has a trailing .* after seca and matches both
-qcom,seca-* and the qcom,secaau-* compatibles used for SCMI-managed IP
-blocks on SecaAU, whereas properties.compatible requires a hyphen right
-after seca.  Any node with a qcom,secaau-* compatible that lacks an sa8*
-fallback (or only carries a generic fallback like syscon) will be selected
-by this schema and fail dtbs_check.
+> diff --git a/drivers/leds/leds_synology_disk.rs b/drivers/leds/leds_synol=
+ogy_disk.rs
+> new file mode 100644
+> index 0000000000000..1f339e2e429e5
+> --- /dev/null
+> +++ b/drivers/leds/leds_synology_disk.rs
+[ ... ]
+> +    fn probe<'bound>(
+> +        idev: &'bound I2cClient<Core<'_>>,
+> +        _id_info: Option<&'bound Self::IdInfo>,
+> +    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
+[ ... ]
+> +        let addr =3D Arc::new(
+> +            KBox::pin_slice::<_, _, Error, Error>(
+> +                |index| {
+> +                    try_pin_init!(LedAddressData {
+> +                        addr: LedAddress::VALUES[index],
+> +                        data <- new_mutex!(0u8),
+> +                    })
+> +                },
+> +                LedAddress::VALUES.len(),
+> +                GFP_KERNEL,
+> +            )?,
+> +            GFP_KERNEL,
+> +        )?;
+[ ... ]
+> +        idev.smbus_io()
+> +            .try_write8(0, 0x01)
+> +            .inspect_err(|err| dev_err!(dev, "unable to remove led mask:=
+ {err:?}\n"))?;
+> +
+> +        Ok(SynologyDiskLedDriver { _leds: leds })
+> +    }
+
+[Severity: Medium]
+Can LedAddressData::data start out of sync with the hardware mode
+registers 0x06..=3D0x0B in probe()?
+
+LedAddressData::data is initialized to 0u8, and probe() unmasks register
+0x01 without clearing or reading registers 0x06..=3D0x0B.  If the
+bootloader or a previous boot left non-zero mode bits in 0x06..=3D0x0B,
+those physical LEDs turn on or blink as soon as 0x01 is unmasked while
+their LED class devices report brightness 0.  Calling brightness_set(0)
+then cannot turn them off because update_modes() skips the SMBus write
+when goal =3D=3D *current (0 =3D=3D 0).
+
+> +
+> +    fn unbind<'bound>(dev: &'bound I2cClient<Core<'_>>, _this: Pin<&Self=
+::Data<'bound>>) {
+> +        let _ =3D dev
+> +            .smbus_io()
+> +            .try_write8(1, 0x01)
+> +            .inspect_err(|err| dev_err!(dev.as_ref(), "unable to set led=
+ mask: {err:?}\n"));
+> +
+> +        for addr in LedAddress::VALUES {
+> +            let _ =3D dev
+> +                .smbus_io()
+> +                .try_write8(0, addr as usize)
+> +                .inspect_err(|err| {
+> +                    dev_err!(
+> +                        dev.as_ref(),
+> +                        "Unable to turn off leds at address {:#2x}: {err=
+:?}\n",
+> +                        (addr as u8)
+> +                    )
+> +                });
+> +        }
+> +    }
+> +}
+
+[Severity: Medium]
+Does unbind() clear hardware registers before _leds are unregistered?
+
+In the Rust driver lifecycle, i2c::Adapter::remove_callback() runs
+unbind() before Registration::post_unbind_callback() drops
+SynologyDiskLedDriver and its _leds vector.  While unbind() writes
+registers 0x01 and 0x06..=3D0x0B without locking or updating
+LedAddressData::data, active triggers or sysfs writes can still call
+update_modes() concurrently.  Then, when post_unbind_callback() drops
+each MultiColorDevice, led_classdev_unregister() calls brightness_set(0)
+-> update_modes(), which compares against the stale pre-unbind cache in
+LedAddressData::data and writes stale non-zero bits of sibling LEDs
+sharing a register back to hardware.
+
+[ ... ]
+
+> +#[vtable]
+> +impl led::LedOps for Led<'_> {
+> +    type Mode =3D led::MultiColor;
+> +    const BLOCKING: bool =3D true;
+> +    const MAX_BRIGHTNESS: u32 =3D 1;
+> +
+> +    fn brightness_set<'bound>(
+> +        self: &led::MultiColorDevice<'bound, Self>,
+> +        brightness: u32,
+> +    ) -> Result<()> {
+> +        let mut blink =3D self.blink.lock();
+> +
+> +        if brightness =3D=3D 0 {
+> +            *blink =3D false;
+> +        }
+> +
+> +        self.update_modes(|subled_info| {
+> +            if subled_info.brightness() =3D=3D 0 {
+> +                LedMode::Off
+> +            } else if *blink {
+> +                LedMode::Dim0
+> +            } else {
+> +                LedMode::On
+> +            }
+> +        })?;
+> +
+> +        Ok(())
+> +    }
+> +
+> +    fn blink_set<'bound>(
+> +        self: &led::MultiColorDevice<'bound, Self>,
+> +        delay_on: &mut usize,
+> +        delay_off: &mut usize,
+> +    ) -> Result<()> {
+> +        let mut blink =3D self.blink.lock();
+> +        if *delay_on =3D=3D 0 && *delay_off !=3D 0 {
+> +            *blink =3D false;
+> +            self.update_modes(|_subled_info| LedMode::Off)?;
+> +            return Ok(());
+> +        }
+> +        if *delay_off =3D=3D 0 && *delay_on !=3D 0 {
+> +            *blink =3D false;
+> +            self.update_modes(|subled_info| {
+> +                if subled_info.intensity() =3D=3D 0 {
+> +                    LedMode::Off
+> +                } else {
+> +                    LedMode::On
+> +                }
+> +            })?;
+> +            return Ok(());
+> +        }
+> +
+> +        *delay_on =3D 90;
+> +        *delay_off =3D 90;
+> +
+> +        self.update_modes(|subled_info| {
+> +            if subled_info.intensity() =3D=3D 0 {
+> +                LedMode::Off
+> +            } else {
+> +                LedMode::Dim0
+> +            }
+> +        })?;
+> +        *blink =3D true;
+> +
+> +        Ok(())
+> +    }
+> +}
+
+[Severity: Medium]
+Does writing to multi_intensity while hardware blinking is active turn
+the LED off instead of changing its color?
+
+When blink_set() enables hardware blinking (for example when the timer
+trigger is attached), led_blink_setup() does not set LED_BLINK_SW and
+leaves led_cdev->brightness at 0.  A later write to multi_intensity runs:
+
+drivers/leds/led-class-multicolor.c:multi_intensity_store() {
+    ...
+	if (!test_bit(LED_BLINK_SW, &led_cdev->work_flags))
+		led_set_brightness(led_cdev, led_cdev->brightness);
+    ...
+}
+
+Because led_cdev->brightness is 0, this calls Led::brightness_set(0),
+which sets *blink =3D false and turns all sub-LEDs off.  Likewise, handling
+*delay_on =3D=3D 0 or *delay_off =3D=3D 0 directly in blink_set() instead of
+letting led_set_software_blink() update led_cdev->brightness leaves
+led_cdev->brightness stale when multi_intensity is written later.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-seca-base-=
-dts-v2-0-43d1951f68e7@oss.qualcomm.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-synology_d=
+isk_leds-v1-0-53249fd3a2ad@posteo.de?part=3D2
