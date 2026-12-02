@@ -1,61 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251655;
-	b=tqmqSDGr054LvEgrU4NKG5NxTWZXWg41H/U6R/f66tSKK8NqVVk5FUWlyXUFOc9orqYc
-	 O6nWsNykcYiScQrubmpGTRG4SpQlgtD0yMiSfALzyw6wQQtnHfV+cvBhfewZaAjWP9VNF
-	 +r8YdybDJZndNfi4dt6YQrhHtQeDJ+tCkSv9Ysw8xqvHNgy9TS+jzZHe4CxMam4VE5C0R
-	 0sHBeQsfouU0R//U2PuhGt4EsSXif4FjJ7escgCIC06pQ0U7ZBwWsO7SxbiufL58nhWDW
-	 4nx8oeoRkVFbWCoD36lBR1fEd/GsaB229ysSJnFd3vx6o1giL+wevNdlppgHdqpq3MA==
+	t=1796251661;
+	b=exm6GMsXxvV/tQd+rjRpm5SbhWYAo8j4JZqqk/lWYEIDi9Wa08NE1f3VFmwmlDeNrsN9
+	 HbGhXcvf8cc+FV/uAykB6s4+BcL/Ny4rPfvZem40/Y2KvfbZHPGkw3Y594y/kLHb4baD/
+	 pR3f4+Ak0r1jzxFSWgF8GUPLD1gnH7kCh3IQOPGCBsqDMe397cZIODcsmIIyN67zQScFA
+	 aCxzJjgHZ+OUvgJsnyXiMhXkfEeU+Ov7/w8ssSzcwX//X3uXJ80psTC5RoapMQZizKD88
+	 O5k1u2iaY2Wif8QC4VqjQw23iw8Gw6ZBuN1uWxmldZn8s47Kv7OaosfjPdqJ/MsDifA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796251661;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=yVG29yWd1n2zzqx1Zp6Sk66GMTj7mn7CFvrmUqnAEJM=;
-	b=Un52tJzq1grrYPkKhcSV1vcxcHVzPQ4VdkfMCwPtdIbBUL3UlCEqOk176IobprQhdTaW
-	 nTMGHRX5kFuLSWHu+I855Zed1+NZ964LkOtk/QEXUV0P/3XIZsscQJpSUK0zMrnyD24re
-	 mlFAJEN+SIVJ1LY/PV1bms7V2/G+RqClsYHBa8FxxbhvV506Ek4wnNFFpADNDcMblY4mW
-	 2fs6VLIHj8+YSuv8+JtuBioABQHGZTL9XJPInyDRjptpdWl2MOhIB1+fuhhpTq1briuDE
-	 lZOixjl8Bs/5Rfa8c41f9WHqoaD349LRxhtJo6iXa7sPaW6ox2FzpxwWVEMht2jT/2Q==
+	bh=aKwd2lakGOR8anohevj++ovsNiOuv0aGwbOIkLxy2vg=;
+	b=e3atAUaEKnEGMfXbP3LeLF5E/xYUrvNm6TgAk3GotGirqXjHUs8mUc0ay0khUzOS+Mlk
+	 eZWi/PQ3+qdbYV7/tauyjh8Z4pt6ao7EwKw+69zuJEqMrmvUxE4Xv1/gROtk5XMZC/L4K
+	 PWos0iR0k8sNn82saLoE4omF/UzL9L3ixiZoKdOmHF+AToYWjj4WpaHzbHLxNrRS2iOL1
+	 pTo/z70pajz1IeGsvRZhcMYBn1IbjER/duCiYXMEMhZ6ZSdXTP17AhzYjZttFYeC/eqdF
+	 2blNmWDYtdQI+d111/05DV8oe1Ql4UvJoiQXr/OptC07xqL9seokZ7P3ky5IcEZwr+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+sEYxO3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nb+XfsgO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D672606A691;
-	Wed,  2 Dec 2026 22:47:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDEAE606A6BF;
+	Wed,  2 Dec 2026 22:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+sEYxO3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9111F0092B;
-	Wed,  2 Dec 2026 22:47:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nb+XfsgO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F47D1F008A0;
+	Wed,  2 Dec 2026 22:47:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796251655;
-	bh=yVG29yWd1n2zzqx1Zp6Sk66GMTj7mn7CFvrmUqnAEJM=;
+	s=k20260515; t=1796251661;
+	bh=aKwd2lakGOR8anohevj++ovsNiOuv0aGwbOIkLxy2vg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m+sEYxO3MDlb5ca3ID1XsHRGjHdQdxtYHwwdSvLnUVUEARN+rf9/9JeW0q/29b1YR
-	 c5jxXGQFnlDRtlbG+Nz0pEB7pqGikP+XU3+sKgEgGGVwyURDwOSu4D/wDJElftlO6L
-	 WiTFTKwXmUlwacLT0xxxSuMnAoKlDWF53pfsMS5y13T7Y8cz1uD00vNU/9SpVU7Qfs
-	 nZCAxftt1Pz5rv82Y/mxOUjoW8isMFf1WetXWoUuvwv3ISyJ/EVHpgbKeBFooowBgU
-	 Dmk1Xl2nDB5s5JGKEMgRN94oDxMCSlCdZCgCIBZlxLNfH0iNORGRH5RclSnf5XPJ3o
-	 H9yAVQFKRe4ng==
+	b=nb+XfsgOzzljNs6zowPRFB9zGsQR0VBQ4VS7l6eCUsHYx7d3/Aa5DlvEN1UphrJJA
+	 5ks7lqu3nKMAQFTgVmJ/1e25oz+GhgN+LLcpyQhNSjQzd79Cl6HGgfoJKM0zpv7B9W
+	 tkQsBaJV5ILnMIJGrHdbbOkRma7Czn8NkFFqS0jsnYbJqiCner04HE9rVRohq7k6n6
+	 gvpzi6jQsvNO6qlgd3kg2UKqZnrUL+EtspO1Fz/mJf0LB2DXbZPE3XKYvW/AF4341a
+	 /SG2qaYd27GrUY4684epuvqzEcZMgrU0SoVfQPMsAMCrKqdISZdGHS8LurbHwfH09J
+	 T6LBhxRZJJKnw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Ajit Singh <blfizzyy@gmail.com>
-Cc: konradybcio@kernel.org,
-	abelvesa@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Amir Dahan <system64fumo@tuta.io>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	David Heidelberg <david@ixit.cz>,
+	Paul Sajna <sajattack@postmarketos.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH v4 0/1] arm64: dts: qcom: Add Vicharak Axon Pro
-Date: Wed,  2 Dec 2026 16:47:15 -0600
-Message-ID: <179625164027.296460.7193929375444626612.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	~postmarketos/upstreaming@lists.sr.ht
+Subject: Re: [PATCH v2] arm64: dts: qcom: sdm845-lg-judyln: Drop qcom,te-source property
+Date: Wed,  2 Dec 2026 16:47:19 -0600
+Message-ID: <179625164015.296460.15955522628832910733.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261126094818.77473-1-blfizzyy@gmail.com>
-References: <20261126094818.77473-1-blfizzyy@gmail.com>
+In-Reply-To: <20261127-judyln-panel-glitch-fix-v2-1-f47fd12a04d9@postmarketos.org>
+References: <20261127-judyln-panel-glitch-fix-v2-1-f47fd12a04d9@postmarketos.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,22 +75,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 26 Nov 2026 15:18:17 +0530, Ajit Singh wrote:
-> Add initial devicetree support for the Vicharak Axon Pro SBC based on
-> the Qualcomm QCS9075 platform.
+On Fri, 27 Nov 2026 09:51:14 -0700, Paul Sajna wrote:
+> It was introduced without proper verification, and causes
+> graphical glitches on the display.
 > 
-> The board description includes the debug UART, UFS, USB 2.0 host with
-> an onboard hub, PCIe1 (NVMe), GPIO LEDs, GPU and DSPs.
+> The default value of mdp_vsync_p is correct.
 > 
-> The compatible string was merged separately as a917cf9dc0e9
-> ("dt-bindings: arm: qcom: Add Vicharak Axon Pro").
+> Fixes: c6c66aa3ef33 ("arm64: dts: qcom: sdm845-lg-judyln: Add display panel")
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: lemans: Add Vicharak Axon Pro
-      commit: a975def376c2d53c4fe20354c4f4173f5f9752f9
+[1/1] arm64: dts: qcom: sdm845-lg-judyln: Drop qcom,te-source property
+      commit: 8b9ed8e58dd61600a1a3fe1adaea9095dd0d2339
 
 Best regards,
 -- 
