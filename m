@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796194224;
-	b=43j/+oHGn0E716FQXXirUarhspDP31TSJl9S+/vNZNVzdhJs35VAWpn3nzHgYmdUI/qu
-	 Bqu0/6tWdGLQR+yuiQZS29Nz6lJ6dCYAObZR/UefPWutoqGxLThe5bPzfj0mQ7bRCXA9g
-	 1rPVD4k9PsRcx9ugN5ZmcapHHgMgtSFvO1ym9pZA25woXgzOMBhQcVbivMaFry3YySXRC
-	 i3o4f1w2hGc53ed4fhkeUrSzQDt6FIstLSy7xJXuKJQFSXtF7FUM351zOr7iSGr2sVvfv
-	 Iwjq0v4VQ851yjYrUi43MYEI3ZEVIeYCDexUt3xte9HIsQ55NSMkN9R2ovFSY8qXRew==
+	t=1796194231;
+	b=DaO7QZPJ3MOxBM3riwHsWM+Gx+w+ot3xmiT7vLEUuTIoxZy/36jYe135nb6w96YWS6tk
+	 z9UpahO9chidZThi4k48Ej8l5EUvpz9+wQhXSRt6bM5kjJkwT3RJqH/tiSVSp08qdFWLV
+	 MZMLXwgdgTeQwuGfTvIitxnWwfokR6waKzLA5enJXC+pOx+9DQTRlEFTNIAOK0qzz50NV
+	 Tvf2Mzuw94aBrOT0CKpb529MNGM7B/ahUqNGpqJVIEIKNd56q8cq1SWvBfzvpurA1COra
+	 j0vkf/Hclazd58o8LHdo8pouJPeLvUwOx2+AcfX4ie2gBl3U7IOt4s8Cq30u0KFn9wQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796194224;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=gSo62BH3GQEyqIaS3sqc3DbMA28slTETiuCBYZHf2uY=;
-	b=xroPm9OuMwFZPKHhhCLGh2M1vvxT9WLHoQ7Ju2OlL/QHojeC+aVb+WrOZ8dCwn/OUf3T
-	 vtVAKrlsdgLKEAey8UzA6CAqRmdXMa9l7Sfy59mqc9qnjRPOZUUk/rUGZQN2rRFSkDsT/
-	 AnFb+KzdmpJQbUwkahBO2K6nLrsBEPeODQe2VaZqwP56+kNB9M8fS2Fp3S/PEn6Kd/mlu
-	 HNW413sMh86FzLm5kE/3x1dZ8t4HqCPO5Wd9il9H9Ax+HoZNSsxSHmZJVetEdKMTSwF59
-	 wtw8hYSFjCw5xs24qZJilHFictkn4r7SFXhiIC4aA6amV8urSmLYhEHUWI8GE0UqsOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796194231;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=k2fGg0kdOAhduqhECjSmo0KSeYv9tUNqqhUFxIA5pjQ=;
+	b=oiiIcPn742xfltbnUtI61uHcXmXWmbZ2cgJLnfMaaPBkXAmDeZbKZ+Vpj7IvD+zYEMm3
+	 WHctCk7+vIfGBwRyhjrVfpful977I8GMctdZryyp0IZXct9LEPncXw2sSEpiZzGMHTw/i
+	 cuKjmc3mbBhH2PTc/b2YozJBGIDHSv6R0arvOn1Uielb69cKL/REjsQU//ABByWDnB985
+	 oEUeQ2gKofRsZTaqv+i7VA3hjEyd7meONrbi+rwBu0HnD/P79pXGqJbZrvUUmIHy0ryiD
+	 ay9NehyPAIoy8K4MiTkousUHPiVKvJ1FvqTjHameUC4g+s4YNw/2ZomKsLxTbjYDs5A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqK03JvC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRlgxAUf;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BDDF606A329;
-	Wed,  2 Dec 2026 06:50:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16084606A327;
+	Wed,  2 Dec 2026 06:50:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqK03JvC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRlgxAUf
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796194223;
-	b=C7rwBY8iBbVIcwM4yjBc5/u/Y8X9T1UusURE2dLOf6QHl6h33ROrfw5oMNp426zU8DOt
-	 Yswr3hqks/EjDq+NglooV4X6EinUpqIBUnFe0HVBkezkP2sweTM2Um+PUFNomB/234Nka
-	 0EJkD30pWvaW+lN8PgV2WzvxL8ihj1KnJVgutUq67HxCAhrxo62cC0cKJFG71Z3lZWNzN
-	 w5VC2duCCsSm4r1Gd4ndhNuc8uDKpt0ysYzVEc7cPbLObuuG0u2qmF561XaHrWFpArw/O
-	 kSzh3cD9LM07WSW4K/+3uAoYCugiFlfRa9f9dEUtqI/gOIFM6Vfqmbid+KUhlTxJSIQ==
+	t=1796194230;
+	b=3LFa+0faI9P+rkVAk52RQGfWTV4uYKAnTGgfEyOArdLSxYJ7qcu8VV0AMUg+a0RU1z1b
+	 Ly3ANwiTLyFpd0hHj/+OmMmVjoE1o2LOTKBmYaEy1wpGxJjVueRvWc/GduqjPgePBS87v
+	 T/gp6KJbQV9A7t/DbwbeYroo+pTeDUtdqc6GeacBEjXmsHGQ4mSAgjWdH/V81gYvI/mjE
+	 n3e11vdw0ET+k6jXtdODr+bh6p4vslQZG1v6OGqHv7HcJYw03W8UYQLpllG5sCl0kU1PJ
+	 d0hEu3lYwdneLIpzVBWsA83PecfcWL6LYT7xj8luty6vBCnt4IEHua4/hFmfkL4cJQA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796194223;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=gSo62BH3GQEyqIaS3sqc3DbMA28slTETiuCBYZHf2uY=;
-	b=ZL31UTkr7lHTNzvyi3ZjmimiwEK6VO7Zi3n67kJFE3yHyFv/KE0pgTOpqIAMVdnjX0jt
-	 XBJP6J8vyPSbu4u7L7Tb+L2iRgPPdjtNfoMd3Wl2wbL7afhSW1/2z8lvoWBMVOkX4Tepp
-	 F45d+0lRf1SOS1PS81KN14zLfseI0NYMUehy0TKWrGI5aeFaEwso6PijY5rHT913yqV9y
-	 eCyeM7INWk6+q+LdbWZX7htTAyijMOki1i2uIcOrKfl2B9+YXbnqibyuFZfNz9XBNsgkK
-	 G3zuXte6sRQE2B8i8y6AoI2RbNns8mGgvnzj1moBWWfbs1rq7AF1xvQ35YO4iQbhg7g==
+	c=relaxed/relaxed; t=1796194230;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=k2fGg0kdOAhduqhECjSmo0KSeYv9tUNqqhUFxIA5pjQ=;
+	b=jDJYidlLWxO4UlispCfdQz5mPV6J4cbd0QU7VskgEbpOz0PyxIuweKZHRllHflylhAip
+	 kYACpQbToWd6LU5bjq1gBbpxF1PFpWV9zPqC0aEkqs0e7dRNQPnQzRBl78OJeGdRV3miD
+	 U7F3PsCz62aYgEaDbutX+hGbQX3mtu1pEynZKRNDBjjMLqYJA8HI6n/2h1Gt4NXFREhLI
+	 K7CzJYt5LzsfNOHpEyhQ6EMSRJqI8pj8yhVlkIdw/sek7d2buzc/Ow5p3MkR23gU9x6Uj
+	 jwdvH+/kdWoaE1ZsstsUV6hqQEnXntD7DEcF4lRChqCkDMQEJZ38x/n+Ji+m3HQmsrg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8D9701F000C1;
+	by smtp.kernel.org (Postfix) with ESMTPS id B38931F00897;
 	Wed,  2 Dec 2026 06:50:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796194223;
-	bh=gSo62BH3GQEyqIaS3sqc3DbMA28slTETiuCBYZHf2uY=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=VqK03JvC/iNKJRV8Sp6xXdB+belhc71cvqq/sFP4rLq+cmDeaYLQdhHJHv7pw9R+e
-	 rG6dXdWtgyH04ONpwIakGq0JdSxpYH8ugOZPLTANeunvg6tlypMK3xdWAJooXgVSYX
-	 PDnJj2EbarNGQ9Em1tQa6WQ6DjE8wfiW4XpqfqnOTDa0sASE6IQEGf5G8Ei/5N3ZHP
-	 7+tBQa63nciLmMJhnqyTKpXEiWViZhd+CbXnp+1tm7nGOPGTed1n50u7wGedHapAV2
-	 kQ+33SIaMuDoXU9830BB0HlTq4y6kbW9+k79zu/8KL/LrhDPxqwixSL8XVsAlDusyw
-	 8zvAVP9IUtgYQ==
+	s=k20260515; t=1796194230;
+	bh=k2fGg0kdOAhduqhECjSmo0KSeYv9tUNqqhUFxIA5pjQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=fRlgxAUf8WzDYr2XsRb7VukiwGGDl0YyvgkszzN3e9ErHjke4ctMfmHDzfshCBdvp
+	 jcniEVamjGKezk80NltA30anSdX+uNEKGkrjsIaB7t9bGyWUDA/NgKuH8mZs8iBDsh
+	 sE9QzjC0/ZmgMYKIBL/R0rRJe7OelMDaY87tutM9XZkjmRpI67TRUGyF5vU3OI7vKQ
+	 SaV5a6WkV/dPBkN169Z81iKwtnf6/5ZBJ7XDQglh3FqZpdWNhhn0w6a+DUdFE5o5B0
+	 EwwK2o+bvTIeNsWaQfaPu3wpbYDduvYAHGOWrC2sjrQl0E9nBI0C4Rz2NOglzhMikG
+	 gbm65rujdHgPg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E2C0C4F2AF;
-	Wed,  2 Dec 2026 06:50:15 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3F4BB4F2B3;
+	Wed,  2 Dec 2026 06:50:16 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH v7 0/3] Add Cortina Systems CS7542 NAND controller support
-Date: Wed, 02 Dec 2026 09:50:01 +0300
-Message-Id: <20261202-b4-cs7542-nand-v7-0-81d3ed341c77@gmail.com>
+Date: Wed, 02 Dec 2026 09:50:03 +0300
+Subject: [PATCH v7 2/3] mtd: rawnand: Add Cortina CS7542 controller support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,13 +83,9 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NTWrDMBCG4asEraswo39l1XuULixpnKg0drFS0
- xB898jJosamXX4wzzs3VmjIVNhhd2MDjbnkvqvDvuxYPDXdkXhOdTMBwiAKyYPisVitBO+aLnF
- nvbckAcB6VtHXQG3+eQTf3p+7fIcPipe5Ml+ccrn0w/XxccT57s/4iBy4jYTWR0Ak8Xo8N/lzH
- /szm+Oj+J+Lyn3yLTgDTku15nLJ9YbLyiGYhAojgqA1V0tuNlxVLh0p51rTuoBrrpfcbriuXOm
- AjRchoUxrbn65ANxwUzmZAMnWeO0s+TRNdz0hUon5AQAA
-X-Change-ID: 20261123-b4-cs7542-nand-87997e300079
+Message-Id: <20261202-b4-cs7542-nand-v7-2-81d3ed341c77@gmail.com>
+References: <20261202-b4-cs7542-nand-v7-0-81d3ed341c77@gmail.com>
+In-Reply-To: <20261202-b4-cs7542-nand-v7-0-81d3ed341c77@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
  Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -99,141 +94,868 @@ To: Miquel Raynal <miquel.raynal@bootlin.com>,
 Cc: linux-mtd@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796194214; l=6664;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796194214; l=27863;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=P9yRmOV1VuuoO5fagEpf+P8vVrVfFYKZQEJWg+ZugBE=;
- b=7r5qnymdYeLooX2YpwJQeSogsxkddpQwL+zHp0f2mffryO8x3hfz1M36nFenYqZ0bE6nPyFDi
- FoboOObUGryD0kW9RVZOAIkPWaBlKPGm0NZqysfwToGh25QYwx1Yiqc
+ bh=dC/ucLmbva92izyjDsJ35Mi6C9nHKD8+w63TSryxhPg=;
+ b=Er7Xev+BzqfLRQuSQsTzZqTOTF/L41HUo09oZ10NPrrV/Wb5xMCNLkkYLy2595CCB/0baN5MK
+ u15oPPa236yANzDmsqtD9qgVz3k9qaExhGxJUz+nPAoWOAD+e+bTSYT
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
  auth_id=1085
 X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Add the CS7542 programmed-I/O NAND controller independently of the
-platform series and ARCH_CORTINA_ACCESS.
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Describe the hardware's two chip selects, 8/16-bit bus and Hamming/BCH
-capabilities in the binding. The initial driver supports one connected
-8-bit target on either CS, on-host Hamming with 256-byte steps, software
-ECC and raw transfers. ECC_NONE is rejected: the core installs split
-raw-page callbacks for that mode, which are not safe for this sequencer. It preserves firmware bus timing by retaining
-the AXI clock rate. The optional flash reset is acquired without a pulse;
-PIO polls completion without claiming the flash IRQ or shared SSP DMA.
+Add programmed-I/O support for the CS7542 flash controller. Validate
+operations against the sequencer capacity: three command bytes, five
+address bytes and one bounded data phase. Separate supports_op() from
+execution and allow operations beyond the initial opcode list.
 
-Validate generic operation descriptors separately from execution. Use
-NAND core page-operation builders in the hardware ECC callbacks instead
-of assembling read/program opcodes independently. Preserve the existing
-Almond+ Hamming/OOB layout.
+Use the NAND core page-operation helpers for hardware Hamming callbacks,
+passing their commands and addresses through exec_op(). Retain the
+256-byte/three-byte Hamming layout used by existing Almond+ firmware.
+Support software ECC with the core monolithic raw-page helpers and
+standalone data transfers. The initial driver supports one connected
+8-bit target on either chip select; its on-host Hamming path supports
+2KiB/64-byte and 4KiB/128-byte page/OOB geometries.
 
-Retained v4 validation (the on-host Hamming path is unchanged in v5):
-- Full ARM vmlinux/modules builds with the driver =y and =m, without the
-  platform series and with COMPILE_TEST=n; software Hamming enabled.
-- Binding/example validation and strict source checkpatch.
-- Actual NAND core builders and the driver validator: 9815 cases each
-  against native and OpenWrt 6.18 headers, GCC and Clang ASan/UBSan.
-- Actual hardware-ECC sequencing versus v3: 240 cases per compiler,
-  including command/address registers, CS/bank selection, main/ECC/OOB
-  ordering and fault cleanup.
-- Exact driver compilation with the installed OpenWrt 6.18.64 headers.
+Use bounded polling, wait for tWB before sampling NAND R/B, and preserve
+the firmware bus timing by holding the AXI clock rate. Acquire the
+optional flash reset without pulsing it. PIO does not claim the SSP DMA
+engine shared with Ethernet. Suppress manual bind/unbind for the fixed
+SoC flash controller; MTD references protect ordinary module unloading.
 
-The v4 NAND driver booted on Almond+ in a combined OpenWrt
-6.18.64 RAM kernel. It read 56 MiB of protected regions with matching
-SHA-256 and matched raw/generic 64-byte OOB reads in all four banks.
-The real UBI stack created a temporary two-LEB volume, wrote/compared
-two 253952-byte patterns, physically erased both LEBs and read back ff.
-The temporary volume was removed and the normal reserve restored to
-80 blocks (free 0/bad 0, original five volumes intact). The independent
-fixed-deadline watchdog returned to installed OpenWrt automatically;
-all 13 protected hashes and all configuration hashes matched, and the
-four LCD services and normal 30-second watchdog were running.
+Allow up to 100 ms for a generic PIO transfer. A NAND WAITRDY
+instruction sets the ready/busy timeout independently, so a short
+read-ready timeout cannot cut off the entire page or parameter
+transfer. Poll the controller with timekeeping and no sleep. Preserve
+the cached read position when rejecting a change-column request.
 
-The RAM run tested the retained hardware Hamming layout. Software ECC
-was checked by compilation and the core-operation host tests, rather
-than changing the ECC format of the existing flash. No kernel image
-was installed by the RAM test. Native driver source bytes were identical
-to the tested 6.18 integration; the native full builds are separate.
+Bound hardware-ECC NAND data and OOB transfers to a common 100 ms
+budget. Keep the 10 ms stall limit for an individual word and leave
+separate waits for ECC completion and NAND ready/busy.
 
-New v5 checks: full native ARM vmlinux/modules with COMPILE_TEST=n,
-exact Linux 6.18 ARM object compilation with Werror, and 52 actual-source
-attach/child-selection cases per compiler under GCC/Clang ASan/UBSan.
-These cover a disabled CS0 sibling with enabled CS1 and rejection of
-ECC_NONE while retaining software ECC. The board uses a single enabled
-CS0 with on-host Hamming; these changes do not alter that tested path.
-No new hardware write test or installation is claimed for the v5 delta.
+Once the final word has completed, continue to the ready/busy wait
+even if the transfer deadline has just expired. Do not reset the
+controller while the NAND chip may still be programming.
 
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
-Changes in v7:
-- Keep the 100 ms PIO transfer budget independent of NAND WAITRDY.
-- Use time-based tight polling for generic PIO completion.
-- Reproduce the v6 regression and check full parameter and page reads,
-  readiness errors and a stuck request in mocked MMIO; compile the
-  affected ARM object for Linux and OpenWrt.
-- Share the 100 ms transfer budget across Hamming page data and OOB.
-  Keep separate ECC and ready/busy waits, and the per-word stall limit.
-- Treat a cleared request bit on the final word as completion. Cover
-  expiry at the boundary, a delayed observation of completion and a
-  final request still pending at the deadline in the MMIO model.
-- Before the final-word change, the driver in an OpenWrt RAM kernel
-  on Almond+   matched ECC data and raw/generic OOB for 128 pages across all four
-  banks, with all MTD partitions read-only. The watchdog returned to
-  OpenWrt. The Hamming write and timeout faults were tested in MMIO
-  mocks with GCC and Clang.
-- Link to v6: https://patch.msgid.link/20261201-b4-cs7542-nand-v6-0-e6b0d712745b@gmail.com
+ drivers/mtd/nand/raw/Kconfig       |  12 +
+ drivers/mtd/nand/raw/Makefile      |   1 +
+ drivers/mtd/nand/raw/cs752x_nand.c | 767 +++++++++++++++++++++++++++++++++++++
+ 3 files changed, 780 insertions(+)
 
-Changes in v6:
-- Bound each PIO transfer with one deadline and preserve the cached
-  read position when rejecting a change-column request.
-- Link to v5: https://patch.msgid.link/20261127-b4-cs7542-nand-v5-0-45b1a92bd13d@gmail.com
+diff --git a/drivers/mtd/nand/raw/Kconfig b/drivers/mtd/nand/raw/Kconfig
+index 1f4053e53..4b1447934 100644
+--- a/drivers/mtd/nand/raw/Kconfig
++++ b/drivers/mtd/nand/raw/Kconfig
+@@ -12,6 +12,18 @@ if MTD_RAW_NAND
+ 
+ comment "Raw/parallel NAND flash controllers"
+ 
++config MTD_NAND_CS752X
++	tristate "Cortina Systems CS7542 NAND controller"
++	depends on OF && HAS_IOMEM
++	help
++	  Support the CS7542 controller with programmed I/O, software ECC, and
++	  hardware Hamming ECC compatible with existing Almond+ firmware.
++	  The NAND bus timing is initialized by the platform firmware.
++	  Transfers use bounded polling and the native command sequencer.
++
++	  To compile this driver as a module, choose M here: the module
++	  will be called cs752x_nand.
++
+ config MTD_NAND_DENALI
+ 	tristate
+ 
+diff --git a/drivers/mtd/nand/raw/Makefile b/drivers/mtd/nand/raw/Makefile
+index 619760138..3562f8940 100644
+--- a/drivers/mtd/nand/raw/Makefile
++++ b/drivers/mtd/nand/raw/Makefile
+@@ -71,3 +71,4 @@ nand-objs += nand_micron.o
+ nand-objs += nand_sandisk.o
+ nand-objs += nand_samsung.o
+ nand-objs += nand_toshiba.o
++obj-$(CONFIG_MTD_NAND_CS752X) += cs752x_nand.o
+diff --git a/drivers/mtd/nand/raw/cs752x_nand.c b/drivers/mtd/nand/raw/cs752x_nand.c
+new file mode 100644
+index 000000000..42784ba99
+--- /dev/null
++++ b/drivers/mtd/nand/raw/cs752x_nand.c
+@@ -0,0 +1,767 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <linux/kernel.h>
++#include <linux/slab.h>
++#include <linux/module.h>
++#include <linux/sched.h>
++#include <linux/platform_device.h>
++#include <linux/reset.h>
++#include <linux/mtd/mtd.h>
++#include <linux/mtd/rawnand.h>
++#include <linux/mtd/partitions.h>
++#include <linux/bitops.h>
++#include <linux/err.h>
++#include <linux/unaligned.h>
++#include <linux/io.h>
++#include <linux/iopoll.h>
++#include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/jiffies.h>
++#include <linux/ktime.h>
++#include <linux/of.h>
++
++#define CS75XX_OWN_BUF_SIZE	(SZ_4K + 512)
++#define CS75XX_PIO_TIMEOUT_MS	100
++
++#define FLASH_STATUS		0x08
++#define FLASH_TYPE		0x0c
++#define FLASH_NF_ACCESS		0x28
++#define FLASH_NF_COUNT		0x2c
++#define FLASH_NF_COMMAND	0x30
++#define FLASH_NF_ADDRESS_1	0x34
++#define FLASH_NF_ADDRESS_2	0x38
++#define FLASH_NF_DATA		0x3c
++#define FLASH_NF_ECC_STATUS	0x44
++#define FLASH_NF_ECC_CONTROL	0x48
++#define FLASH_NF_ECC_OOB	0x4c
++#define FLASH_NF_ECC_GEN0	0x50
++#define FLASH_FLASH_ACCESS_START 0xa4
++#define FLASH_NF_ECC_RESET	0xa8
++#define FLASH_FLASH_INTERRUPT	0xac
++#define FLASH_NF_BCH_CONTROL	0xd0
++
++#define NF_ACCESS_EXTADDR(x)	((x) & 0xff)
++#define NF_ACCESS_WIDTH8	(0x0 << 10)
++#define NF_ACCESS_WIDTH32	(0x2 << 10)
++#define NF_ACCESS_CE_ALT	BIT(15)
++
++#define NF_CNT_CMD(x)		((x) & 0x3)
++#define NF_CNT_ADDR(x)		(((x) & 0x7) << 4)
++#define NF_CNT_DATA(x)		(((x) & 0x3fff) << 8)
++#define NF_CNT_OOB(x)		(((x) & 0x3ffU) << 22)
++#define NCNT_EMPTY_OOB		0x3ff
++#define NCNT_EMPTY_DATA		0x3fff
++#define NCNT_EMPTY_ADDR		0x7
++#define NCNT_EMPTY_CMD		0x3
++
++#define FLASH_START_REGREQ	BIT(0)
++#define FLASH_START_CMD(x)	(((x) & 0x3) << 12)
++#define FLASH_RD		0x2
++#define FLASH_WT		0x3
++
++#define ECC_RESET_ECC_CLR	BIT(0)
++#define ECC_RESET_FIFO_CLR	BIT(1)
++#define ECC_RESET_NF_RESET	BIT(2)
++
++#define FLASH_INT_REGIRQ	BIT(0)
++
++#define ECC_CTL_CODESEL(x)	(((x) & 0xf) << 4)
++#define ECC_CTL_EN		BIT(8)
++
++#define ECC_STS_STATUS(v)	((v) & 0x3)
++#define ECC_STS_ERRBIT(v)	(((v) >> 3) & 0xf)
++#define ECC_STS_ERRBYTE(v)	(((v) >> 7) & 0x1ff)
++#define ECC_STS_DONE		BIT(31)
++#define ECC_NO_ERR		0x0
++#define ECC_1BIT_DATA_ERR	0x1
++#define ECC_1BIT_ECC_ERR	0x2
++#define ECC_UNCORRECTABLE	0x3
++
++#define FLASH_STATUS_NSTATE_MASK	(0x0f << 8)
++
++struct cs752x_nand_host {
++	struct nand_controller	controller;
++	struct nand_chip	chip;
++	struct device		*dev;
++
++	void __iomem		*iobase_fl;
++	u8			own_buf[CS75XX_OWN_BUF_SIZE];
++	unsigned int		buf_offs;
++	unsigned int		buf_data_len;
++	unsigned int		cache_column;
++	u8			read_mode;
++	u8			cs;
++	bool			use_hwecc;
++
++	u8			*ecc_calc;
++	u8			*ecc_code;
++};
++
++/* The controller sequences complete transactions; do not split CMD/ADDR. */
++struct cs752x_nand_op {
++	u32 command;
++	u64 address;
++	unsigned int ncmds;
++	unsigned int naddrs;
++	const struct nand_op_instr *data;
++	unsigned int waitrdy_timeout_ms;
++	unsigned int delay_ns;
++	bool wait_ready;
++};
++
++static inline struct cs752x_nand_host *to_host(struct nand_chip *chip)
++{
++	return container_of(chip, struct cs752x_nand_host, chip);
++}
++
++static inline u32 fl_readl(struct cs752x_nand_host *h, u32 reg)
++{
++	return readl(h->iobase_fl + reg);
++}
++
++static inline void fl_writel(struct cs752x_nand_host *h, u32 reg, u32 val)
++{
++	writel(val, h->iobase_fl + reg);
++}
++
++static int check_flash_ctrl_status(struct cs752x_nand_host *h)
++{
++	u32 val;
++	int ret;
++
++	ret = readl_poll_timeout(h->iobase_fl + FLASH_STATUS, val,
++				 !(val & FLASH_STATUS_NSTATE_MASK), 1, 1000000);
++	if (ret)
++		dev_err(h->dev, "FLASH_STATUS busy: 0x%x\n", val);
++	return ret;
++}
++
++static int wait_reg(struct cs752x_nand_host *h, u32 reg, u32 bit, const char *what)
++{
++	u32 val;
++	int ret;
++
++	ret = readl_poll_timeout(h->iobase_fl + reg, val, val & bit, 1, 2000000);
++	if (ret)
++		dev_err(h->dev, "%s timeout\n", what);
++	return ret;
++}
++
++static void reset_ecc_bch_registers(struct cs752x_nand_host *h)
++{
++	fl_writel(h, FLASH_NF_ECC_RESET, ECC_RESET_ECC_CLR | ECC_RESET_FIFO_CLR);
++	fl_writel(h, FLASH_FLASH_INTERRUPT, FLASH_INT_REGIRQ);
++	fl_writel(h, FLASH_NF_ECC_RESET, ECC_RESET_ECC_CLR);
++	fl_writel(h, FLASH_NF_BCH_CONTROL, 0);
++	fl_writel(h, FLASH_NF_ECC_CONTROL, 0);
++}
++
++static int cs752x_page_op_begin(struct cs752x_nand_host *h)
++{
++	int ret = check_flash_ctrl_status(h);
++
++	if (ret) {
++		fl_writel(h, FLASH_NF_ECC_RESET,
++			  ECC_RESET_ECC_CLR | ECC_RESET_FIFO_CLR | ECC_RESET_NF_RESET);
++		return ret;
++	}
++	reset_ecc_bch_registers(h);
++	return 0;
++}
++
++static int cs752x_nand_words(struct cs752x_nand_host *h, u8 *buf,
++			     unsigned int len, bool write, u64 deadline)
++{
++	u32 value;
++	unsigned int i;
++	int ret;
++
++	if (len % sizeof(u32))
++		return -EINVAL;
++	for (i = 0; i < len; i += sizeof(u32)) {
++		if (ktime_get_ns() >= deadline)
++			return -ETIMEDOUT;
++		if (write)
++			fl_writel(h, FLASH_NF_DATA, get_unaligned_le32(buf + i));
++		fl_writel(h, FLASH_FLASH_ACCESS_START,
++			  FLASH_START_REGREQ | FLASH_START_CMD(write ? FLASH_WT : FLASH_RD));
++		ret = readl_poll_timeout_atomic(h->iobase_fl + FLASH_FLASH_ACCESS_START,
++						value, !(value & FLASH_START_REGREQ) ||
++						ktime_get_ns() >= deadline, 1, 10000);
++		if (ret || (value & FLASH_START_REGREQ))
++			return -ETIMEDOUT;
++		if (!write)
++			put_unaligned_le32(fl_readl(h, FLASH_NF_DATA), buf + i);
++	}
++	return 0;
++}
++
++static int fill_hamming_oob_data(struct cs752x_nand_host *h)
++{
++	struct nand_chip *chip = &h->chip;
++	struct mtd_info *mtd = nand_to_mtd(chip);
++	u8 *ecc_calc = h->ecc_calc;
++	int eccsteps = chip->ecc.steps, eccbytes = chip->ecc.bytes;
++	int i, j, ret;
++
++	ret = wait_reg(h, FLASH_NF_ECC_STATUS, ECC_STS_DONE, "ecc gen");
++	if (ret)
++		return ret;
++	fl_writel(h, FLASH_NF_ECC_CONTROL,
++		  fl_readl(h, FLASH_NF_ECC_CONTROL) & ~ECC_CTL_EN);
++
++	for (i = 0, j = 0; eccsteps; eccsteps--, i++, j += eccbytes) {
++		u32 v = fl_readl(h, FLASH_NF_ECC_GEN0 + 4 * i);
++
++		ecc_calc[j]     = v & 0xff;
++		ecc_calc[j + 1] = (v >> 8) & 0xff;
++		ecc_calc[j + 2] = (v >> 16) & 0xff;
++	}
++	return mtd_ooblayout_set_eccbytes(mtd, ecc_calc, chip->oob_poi, 0,
++					  chip->ecc.total);
++}
++
++static int hamming_correct(struct cs752x_nand_host *h, u8 *buf, int page)
++{
++	struct nand_chip *chip = &h->chip;
++	struct mtd_info *mtd = nand_to_mtd(chip);
++	u8 *ecc_code = h->ecc_code;
++	int eccsteps = chip->ecc.steps, eccbytes = chip->ecc.bytes;
++	int eccsize = chip->ecc.size;
++	int i, max_bitflips = 0, ret;
++	u8 *p = buf;
++
++	ret = wait_reg(h, FLASH_NF_ECC_STATUS, ECC_STS_DONE, "ecc gen");
++	if (ret)
++		return ret;
++	fl_writel(h, FLASH_NF_ECC_CONTROL,
++		  fl_readl(h, FLASH_NF_ECC_CONTROL) & ~ECC_CTL_EN);
++
++	ret = mtd_ooblayout_get_eccbytes(mtd, ecc_code, chip->oob_poi, 0, chip->ecc.total);
++	if (ret)
++		return ret;
++
++	for (i = 0; eccsteps; eccsteps--, i += eccbytes, p += eccsize) {
++		u32 sts, ctl;
++		int step = i / eccbytes;
++
++		fl_writel(h, FLASH_NF_ECC_OOB,
++			  ecc_code[i] | (ecc_code[i + 1] << 8) | (ecc_code[i + 2] << 16));
++		ctl = fl_readl(h, FLASH_NF_ECC_CONTROL) & ~ECC_CTL_CODESEL(0xf);
++		fl_writel(h, FLASH_NF_ECC_CONTROL, ctl | ECC_CTL_CODESEL(step));
++
++		sts = fl_readl(h, FLASH_NF_ECC_STATUS);
++		switch (ECC_STS_STATUS(sts)) {
++		case ECC_NO_ERR:
++			break;
++		case ECC_1BIT_DATA_ERR:
++			if (ECC_STS_ERRBYTE(sts) >= eccsize || ECC_STS_ERRBIT(sts) >= 8) {
++				mtd->ecc_stats.failed++;
++				break;
++			}
++			p[ECC_STS_ERRBYTE(sts)] ^= BIT(ECC_STS_ERRBIT(sts));
++			mtd->ecc_stats.corrected++;
++			max_bitflips = max(max_bitflips, 1);
++			dev_dbg(h->dev, "page %d step %d: 1-bit data error corrected\n",
++				page, step);
++			break;
++		case ECC_1BIT_ECC_ERR:
++			mtd->ecc_stats.corrected++;
++			max_bitflips = max(max_bitflips, 1);
++			dev_dbg(h->dev, "page %d step %d: 1-bit ecc error\n", page, step);
++			break;
++		case ECC_UNCORRECTABLE:
++			mtd->ecc_stats.failed++;
++			dev_dbg(h->dev, "page %d step %d: uncorrectable\n", page, step);
++			break;
++		}
++	}
++	return max_bitflips;
++}
++
++static int cs752x_nand_supports_op(const struct nand_operation *op,
++				   struct cs752x_nand_op *p)
++{
++	unsigned int i, state = 0;
++
++	memset(p, 0, sizeof(*p));
++	if (op->cs || !op->ninstrs || op->ninstrs > 8)
++		return -EOPNOTSUPP;
++	for (i = 0; i < op->ninstrs; i++) {
++		const struct nand_op_instr *in = &op->instrs[i];
++		unsigned int j;
++
++		p->delay_ns = max(p->delay_ns, in->delay_ns);
++		switch (in->type) {
++		case NAND_OP_CMD_INSTR:
++			/* Two prefix commands and one confirm cover small-page NAND. */
++			if (p->ncmds == 3 || state == 2 || state == 4 || state == 5 ||
++			    p->wait_ready ||
++			    (state == 0 && p->ncmds == 2))
++				return -EOPNOTSUPP;
++			p->command |= (u32)in->ctx.cmd.opcode << (p->ncmds++ * 8);
++			if (state == 3)
++				state = 5;
++			else if (state == 1)
++				state = 2;
++			break;
++		case NAND_OP_ADDR_INSTR:
++			if (state || p->wait_ready || !p->ncmds || p->naddrs ||
++			    !in->ctx.addr.naddrs || in->ctx.addr.naddrs > 5)
++				return -EOPNOTSUPP;
++			p->naddrs = in->ctx.addr.naddrs;
++			for (j = 0; j < p->naddrs; j++)
++				p->address |= (u64)in->ctx.addr.addrs[j] << (j * 8);
++			state = 1;
++			break;
++		case NAND_OP_DATA_IN_INSTR:
++		case NAND_OP_DATA_OUT_INSTR:
++			if (p->data || !in->ctx.data.len ||
++			    in->ctx.data.len > CS75XX_OWN_BUF_SIZE || state == 5)
++				return -EOPNOTSUPP;
++			if (in->type == NAND_OP_DATA_OUT_INSTR &&
++			    (state == 2 || p->wait_ready ||
++			     in->ctx.data.len % sizeof(u32)))
++				return -EOPNOTSUPP;
++			p->data = in;
++			state = in->type == NAND_OP_DATA_IN_INSTR ? 4 : 3;
++			break;
++		case NAND_OP_WAITRDY_INSTR:
++			if (p->wait_ready || !in->ctx.waitrdy.timeout_ms ||
++			    state == 3 || state == 4)
++				return -EOPNOTSUPP;
++			p->wait_ready = true;
++			p->waitrdy_timeout_ms = in->ctx.waitrdy.timeout_ms;
++			break;
++		default:
++			return -EOPNOTSUPP;
++		}
++	}
++	if (!p->ncmds)
++		return op->ninstrs == 1 && (p->wait_ready || p->data) ?
++		       0 : -EOPNOTSUPP;
++	return 0;
++}
++
++static int cs752x_nand_wait_ready(struct cs752x_nand_host *h,
++				  unsigned int timeout_ms)
++{
++	const struct nand_interface_config *conf;
++	u32 value;
++
++	/* R/B can remain high for tWB after a command has been issued. */
++	conf = nand_get_interface_config(&h->chip);
++	ndelay(NAND_COMMON_TIMING_NS(conf, tWB_max));
++
++	/* nflash_rbIn_d is the sampled NAND R/B input, not the FSM state. */
++	return readl_poll_timeout(h->iobase_fl + FLASH_STATUS, value,
++				 value & BIT(26), 1, (u64)timeout_ms * 1000);
++}
++
++static int cs752x_nand_hwecc_op(struct cs752x_nand_host *h,
++				const struct cs752x_nand_op *p)
++{
++	struct nand_chip *chip = &h->chip;
++	struct mtd_info *mtd = nand_to_mtd(chip);
++	bool write = p->data->type == NAND_OP_DATA_OUT_INSTR;
++	u64 deadline;
++	u32 count, access;
++	int ret;
++
++	ret = cs752x_page_op_begin(h);
++	if (ret)
++		return ret;
++	h->buf_data_len = 0;
++	h->buf_offs = 0;
++	fl_writel(h, FLASH_NF_ECC_CONTROL, ECC_CTL_EN);
++	count = NF_CNT_DATA(mtd->writesize - 1) | NF_CNT_OOB(mtd->oobsize - 1) |
++		NF_CNT_ADDR(p->naddrs - 1) | NF_CNT_CMD(p->ncmds - 1);
++	access = NF_ACCESS_WIDTH32 |
++		 NF_ACCESS_EXTADDR(((p->address >> 16) << chip->page_shift) >> 27);
++	if (h->cs)
++		access |= NF_ACCESS_CE_ALT;
++	fl_writel(h, FLASH_NF_COUNT, count);
++	fl_writel(h, FLASH_NF_COMMAND, p->command);
++	fl_writel(h, FLASH_NF_ADDRESS_1, lower_32_bits(p->address));
++	fl_writel(h, FLASH_NF_ADDRESS_2, upper_32_bits(p->address));
++	fl_writel(h, FLASH_NF_ACCESS, access);
++	/* Data and OOB share one transfer budget. */
++	deadline = ktime_get_ns() + CS75XX_PIO_TIMEOUT_MS * (u64)NSEC_PER_MSEC;
++	ret = cs752x_nand_words(h, write ? (u8 *)p->data->ctx.data.buf.out :
++				       p->data->ctx.data.buf.in,
++			       mtd->writesize, write, deadline);
++	if (!ret && write) {
++		u64 ecc_start = ktime_get_ns();
++
++		ret = fill_hamming_oob_data(h);
++		/* ECC completion has its own timeout. */
++		deadline += ktime_get_ns() - ecc_start;
++	}
++	if (!ret)
++		ret = cs752x_nand_words(h, chip->oob_poi, mtd->oobsize, write, deadline);
++	if (!ret && p->wait_ready)
++		ret = cs752x_nand_wait_ready(h, p->waitrdy_timeout_ms);
++	if (p->delay_ns)
++		ndelay(p->delay_ns);
++	if (ret)
++		fl_writel(h, FLASH_NF_ECC_RESET,
++			  ECC_RESET_ECC_CLR | ECC_RESET_FIFO_CLR | ECC_RESET_NF_RESET);
++	/* Read ECC registers remain live until the caller corrects the data. */
++	return ret;
++}
++
++static int cs752x_nand_pio(struct cs752x_nand_host *h,
++			   const struct cs752x_nand_op *p, u8 *buf,
++			   unsigned int len, bool write)
++{
++	u64 deadline;
++	u32 value;
++	unsigned int i, step = write && len ? sizeof(u32) : 1;
++	int ret;
++
++	ret = check_flash_ctrl_status(h);
++	if (ret)
++		return ret;
++	reset_ecc_bch_registers(h);
++	fl_writel(h, FLASH_NF_COUNT,
++		  NF_CNT_OOB(NCNT_EMPTY_OOB) |
++		  NF_CNT_DATA(len ? len - 1 : NCNT_EMPTY_DATA) |
++		  NF_CNT_ADDR(p->naddrs ? p->naddrs - 1 : NCNT_EMPTY_ADDR) |
++		  NF_CNT_CMD(p->ncmds ? p->ncmds - 1 : NCNT_EMPTY_CMD));
++	fl_writel(h, FLASH_NF_COMMAND, p->command);
++	fl_writel(h, FLASH_NF_ADDRESS_1, lower_32_bits(p->address));
++	fl_writel(h, FLASH_NF_ADDRESS_2, upper_32_bits(p->address));
++	/*
++	 * Explicit row cycles are in ADDRESS_1/_2. Match the vendor erase
++	 * and OOB register-PIO paths, which leave aperture EXTADDR zero.
++	 */
++	fl_writel(h, FLASH_NF_ACCESS,
++		  (write && len ? NF_ACCESS_WIDTH32 : NF_ACCESS_WIDTH8) |
++		  (h->cs ? NF_ACCESS_CE_ALT : 0));
++
++	/* The PIO transfer has one budget, independent of the NAND R/B wait. */
++	deadline = ktime_get_ns() + CS75XX_PIO_TIMEOUT_MS * (u64)NSEC_PER_MSEC;
++	for (i = 0; i < max(len, 1U); i += step) {
++		u64 now = ktime_get_ns();
++
++		if (now >= deadline) {
++			ret = -ETIMEDOUT;
++			goto out;
++		}
++		if (write && len)
++			fl_writel(h, FLASH_NF_DATA, get_unaligned_le32(buf + i));
++		fl_writel(h, FLASH_FLASH_ACCESS_START,
++			  FLASH_START_REGREQ | FLASH_START_CMD(write ? FLASH_WT : FLASH_RD));
++		/* Poll without sleeping and measure the remaining wall-clock time. */
++		ret = readl_poll_timeout(h->iobase_fl + FLASH_FLASH_ACCESS_START,
++					 value, !(value & FLASH_START_REGREQ), 0,
++					 DIV_ROUND_UP_ULL(deadline - now, NSEC_PER_USEC));
++		if (ret)
++			goto out;
++		if (!write && len)
++			buf[i] = fl_readl(h, FLASH_NF_DATA) >> ((i % 4) * 8);
++	}
++	ret = p->wait_ready ? cs752x_nand_wait_ready(h, p->waitrdy_timeout_ms) : 0;
++	if (p->delay_ns)
++		ndelay(p->delay_ns);
++out:
++	fl_writel(h, FLASH_NF_ECC_RESET,
++		  ECC_RESET_ECC_CLR | ECC_RESET_FIFO_CLR | ECC_RESET_NF_RESET);
++	return ret;
++}
++
++static int cs752x_nand_exec_op(struct nand_chip *chip,
++			       const struct nand_operation *op, bool check_only)
++{
++	struct cs752x_nand_host *h = to_host(chip);
++	struct mtd_info *mtd = nand_to_mtd(chip);
++	struct cs752x_nand_op p;
++	unsigned int len, requested, col;
++	int ret;
++
++	ret = cs752x_nand_supports_op(op, &p);
++	if (ret || check_only)
++		return ret;
++	requested = p.data ? p.data->ctx.data.len : 0;
++	if (!p.ncmds && p.wait_ready) {
++		ret = cs752x_nand_wait_ready(h, p.waitrdy_timeout_ms);
++		if (p.delay_ns)
++			ndelay(p.delay_ns);
++		return ret;
++	}
++	if (h->use_hwecc && p.data && p.ncmds == 2 &&
++	    p.naddrs >= 4 && !(p.address & 0xffff) &&
++	    requested == mtd->writesize)
++		return cs752x_nand_hwecc_op(h, &p);
++	if (!p.ncmds && p.data->type == NAND_OP_DATA_OUT_INSTR) {
++		h->buf_data_len = 0;
++		h->buf_offs = 0;
++		return cs752x_nand_pio(h, &p, (u8 *)p.data->ctx.data.buf.out,
++				      requested, true);
++	}
++	if (!p.ncmds) {
++		if (h->read_mode != NAND_CMD_STATUS)
++			goto cached;
++		if (requested != 1)
++			return -EOPNOTSUPP;
++		p.command = NAND_CMD_STATUS;
++		p.ncmds = 1;
++	}
++	if (p.command == (NAND_CMD_RNDOUT | (NAND_CMD_RNDOUTSTART << 8))) {
++		col = p.address;
++		if (h->read_mode != NAND_CMD_PARAM && h->read_mode != NAND_CMD_READ0)
++			return -EINVAL;
++		if (col < h->cache_column)
++			return -EINVAL;
++		col -= h->cache_column;
++		if (col > h->buf_data_len)
++			return -EINVAL;
++		if (requested > h->buf_data_len - col)
++			return -EOPNOTSUPP;
++		h->buf_offs = col;
++		goto cached;
++	}
++	h->buf_offs = 0;
++	h->buf_data_len = 0;
++	h->read_mode = p.command & 0xff;
++	h->cache_column = 0;
++	len = p.data && p.data->type == NAND_OP_DATA_IN_INSTR ? requested : 0;
++	switch (p.command) {
++	case NAND_CMD_READID:
++		len = max(requested, 8U);
++		break;
++	case NAND_CMD_PARAM:
++		/* Keep all standard ONFI copies plus room for extended parameters. */
++		len = sizeof(h->own_buf);
++		break;
++	case NAND_CMD_STATUS:
++		len = 1;
++		break;
++	case NAND_CMD_READ0 | (NAND_CMD_READSTART << 8):
++		col = p.address & 0xffff;
++		if (col >= mtd->writesize + mtd->oobsize)
++			return -EINVAL;
++		h->cache_column = col;
++		len = mtd->writesize + mtd->oobsize - col;
++		break;
++	default:
++		break;
++	}
++	if (len > sizeof(h->own_buf) || (requested > len &&
++					 (!p.data || p.data->type == NAND_OP_DATA_IN_INSTR)))
++		return -EOPNOTSUPP;
++	if (p.data && p.data->type == NAND_OP_DATA_OUT_INSTR)
++		return cs752x_nand_pio(h, &p, (u8 *)p.data->ctx.data.buf.out,
++				      requested, true);
++
++	ret = cs752x_nand_pio(h, &p, h->own_buf, len,
++			      p.command == NAND_CMD_RESET);
++	if (ret)
++		return ret;
++	h->buf_data_len = len;
++cached:
++	if (!requested)
++		return 0;
++	if (h->buf_offs > h->buf_data_len ||
++	    requested > h->buf_data_len - h->buf_offs)
++		return -EOPNOTSUPP;
++	memcpy(p.data->ctx.data.buf.in, h->own_buf + h->buf_offs, requested);
++	h->buf_offs += requested;
++	return 0;
++}
++
++static int cs752x_nand_read_page_hwecc(struct nand_chip *chip, u8 *buf,
++				       int oob_required, int page)
++{
++	struct cs752x_nand_host *h = to_host(chip);
++	struct mtd_info *mtd = nand_to_mtd(chip);
++	int ret;
++
++	h->use_hwecc = true;
++	ret = nand_read_page_op(chip, page, 0, buf, mtd->writesize);
++	h->use_hwecc = false;
++	if (ret)
++		return ret;
++	return hamming_correct(h, buf, page);
++}
++
++static int cs752x_nand_write_page_hwecc(struct nand_chip *chip, const u8 *buf,
++					int oob_required, int page)
++{
++	struct cs752x_nand_host *h = to_host(chip);
++	struct mtd_info *mtd = nand_to_mtd(chip);
++	int ret;
++
++	h->use_hwecc = true;
++	ret = nand_prog_page_op(chip, page, 0, buf, mtd->writesize);
++	h->use_hwecc = false;
++	return ret;
++}
++
++static int cs752x_nand_attach_chip(struct nand_chip *chip)
++{
++	struct mtd_info *mtd = nand_to_mtd(chip);
++	struct cs752x_nand_host *h = to_host(chip);
++	int ecc_total;
++
++	/* Byte-bus transfer handling and the staging buffer are driver limits. */
++	if (chip->options & NAND_BUSWIDTH_16 ||
++	    mtd->writesize + mtd->oobsize > sizeof(h->own_buf) ||
++	    mtd->writesize % sizeof(u32) || mtd->oobsize % sizeof(u32))
++		return -EOPNOTSUPP;
++	chip->ecc.read_page_raw = nand_monolithic_read_page_raw;
++	chip->ecc.write_page_raw = nand_monolithic_write_page_raw;
++	/* The core overrides raw callbacks for NONE with split program ops. */
++	if (chip->ecc.engine_type == NAND_ECC_ENGINE_TYPE_SOFT)
++		return 0;
++	if ((mtd->writesize != SZ_2K && mtd->writesize != SZ_4K) ||
++	    (mtd->oobsize != 64 && mtd->oobsize != 128))
++		return -EOPNOTSUPP;
++	if (chip->ecc.engine_type != NAND_ECC_ENGINE_TYPE_ON_HOST ||
++	    (chip->ecc.placement != NAND_ECC_PLACEMENT_UNKNOWN &&
++	     chip->ecc.placement != NAND_ECC_PLACEMENT_OOB) ||
++	    (chip->ecc.algo != NAND_ECC_ALGO_UNKNOWN &&
++	     chip->ecc.algo != NAND_ECC_ALGO_HAMMING) ||
++	    (chip->ecc.size && chip->ecc.size != 256) ||
++	    (chip->ecc.strength && chip->ecc.strength != 1))
++		return -EOPNOTSUPP;
++
++	ecc_total = mtd->writesize / 256 * 3;
++	/* The standard Hamming layout reserves the last 24 or 48 OOB bytes. */
++	if (ecc_total > (mtd->oobsize == 64 ? 24 : 48))
++		return -EINVAL;
++	chip->ecc.placement = NAND_ECC_PLACEMENT_OOB;
++	chip->ecc.algo = NAND_ECC_ALGO_HAMMING;
++	chip->ecc.size = 256;
++	chip->ecc.bytes = 3;
++	chip->ecc.strength = 1;
++
++	h->ecc_calc = devm_kzalloc(h->dev, mtd->oobsize, GFP_KERNEL);
++	h->ecc_code = devm_kzalloc(h->dev, mtd->oobsize, GFP_KERNEL);
++	if (!h->ecc_calc || !h->ecc_code)
++		return -ENOMEM;
++
++	mtd_set_ooblayout(mtd, nand_get_large_page_hamming_ooblayout());
++
++	chip->ecc.read_page	 = cs752x_nand_read_page_hwecc;
++	chip->ecc.write_page	 = cs752x_nand_write_page_hwecc;
++
++	dev_info(h->dev, "HW Hamming ECC, %d bytes per %d-byte step, page %u, oob %u\n",
++		 chip->ecc.bytes, chip->ecc.size, mtd->writesize, mtd->oobsize);
++	return 0;
++}
++
++static const struct nand_controller_ops cs752x_nand_controller_ops = {
++	.attach_chip = cs752x_nand_attach_chip,
++	.exec_op = cs752x_nand_exec_op,
++};
++
++static int cs752x_nand_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct cs752x_nand_host *h;
++	struct nand_chip *chip;
++	struct mtd_info *mtd;
++	struct device_node *flash;
++	struct reset_control *reset;
++	struct clk *clk;
++	u32 cs;
++	int err;
++
++	h = devm_kzalloc(dev, sizeof(*h), GFP_KERNEL);
++	if (!h)
++		return -ENOMEM;
++	h->dev = dev;
++
++	clk = devm_clk_get_enabled(dev, NULL);
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk), "AXI clock\n");
++	err = devm_clk_rate_exclusive_get(dev, clk);
++	if (err)
++		return dev_err_probe(dev, err, "retain firmware bus timing\n");
++	reset = devm_reset_control_get_optional_exclusive(dev, NULL);
++	if (IS_ERR(reset))
++		return dev_err_probe(dev, PTR_ERR(reset), "flash reset\n");
++	/* Preserve the bootloader timing and data: never pulse flash reset. */
++	err = reset_control_deassert(reset);
++	if (err)
++		return dev_err_probe(dev, err, "release flash reset\n");
++
++	h->iobase_fl = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(h->iobase_fl))
++		return PTR_ERR(h->iobase_fl);
++
++	nand_controller_init(&h->controller);
++	h->controller.ops = &cs752x_nand_controller_ops;
++
++	chip = &h->chip;
++	mtd = nand_to_mtd(chip);
++	chip->controller = &h->controller;
++	if (of_get_available_child_count(dev->of_node) != 1)
++		return dev_err_probe(dev, -EOPNOTSUPP,
++				     "one connected NAND target is supported\n");
++	flash = of_get_next_available_child(dev->of_node, NULL);
++	if (!flash || !of_node_name_eq(flash, "nand")) {
++		of_node_put(flash);
++		return dev_err_probe(dev, -ENODEV, "missing NAND chip node\n");
++	}
++	err = of_property_read_u32(flash, "reg", &cs);
++	if (err || cs > 1) {
++		of_node_put(flash);
++		return dev_err_probe(dev, -EINVAL, "invalid chip select\n");
++	}
++	h->cs = cs;
++	nand_set_flash_node(chip, flash);
++	of_node_put(flash);
++	nand_set_controller_data(chip, h);
++	mtd->dev.parent = dev;
++	if (!mtd->name)
++		mtd->name = "cs752x_nand_flash";
++
++	chip->options |= NAND_NO_SUBPAGE_WRITE;
++
++	dev_info(dev, "flash type 0x%08x\n", fl_readl(h, FLASH_TYPE));
++
++	err = nand_scan(chip, 1);
++	if (err)
++		return dev_err_probe(dev, err, "NAND scan failed\n");
++
++	err = mtd_device_register(mtd, NULL, 0);
++	if (err) {
++		nand_cleanup(chip);
++		return err;
++	}
++
++	platform_set_drvdata(pdev, h);
++	return 0;
++}
++
++static void cs752x_nand_remove(struct platform_device *pdev)
++{
++	struct cs752x_nand_host *h = platform_get_drvdata(pdev);
++	struct nand_chip *chip = &h->chip;
++
++	WARN_ON(mtd_device_unregister(nand_to_mtd(chip)));
++	nand_cleanup(chip);
++}
++
++static const struct of_device_id cs752x_nand_dt_ids[] = {
++	{ .compatible = "cortina,cs7542-nand" },
++	{}
++};
++MODULE_DEVICE_TABLE(of, cs752x_nand_dt_ids);
++
++static struct platform_driver cs752x_nand_driver = {
++	.driver = {
++		.name	= "cs752x_nand",
++		.of_match_table = cs752x_nand_dt_ids,
++		/* Fixed flash has no safe manual detach with active MTD users. */
++		.suppress_bind_attrs = true,
++	},
++	.probe		= cs752x_nand_probe,
++	.remove		= cs752x_nand_remove,
++};
++module_platform_driver(cs752x_nand_driver);
++
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("NAND flash driver for Cortina CS7542");
++MODULE_ALIAS("platform:cs752x_nand");
 
-Changes in v5:
-- Select the available NAND child, including CS1 when CS0 is disabled.
-- Reject ECC_NONE; retain software ECC and monolithic raw transfers.
-- Check the changed attach and probe paths with actual-source tests.
-- Link to v4: https://patch.msgid.link/20261126-b4-cs7542-nand-v4-0-38e488f6f8b1@gmail.com
-
-Changes in v4:
-- Address Miquel Raynal's binding and driver review on v2.
-- Describe controller capabilities rather than only the initial driver.
-- Add the AXI clock, flash IRQ, optional reset and data aperture binding.
-- Separate supports_op() and remove the NAND opcode whitelist.
-- Use core page helpers for hardware ECC; allow software ECC/raw transfers.
-- Support either chip select and reject multiple connected targets explicitly.
-- Preserve bus timing through clock rate exclusivity; do not pulse flash reset.
-- Clarify the vendor EXTADDR convention; retain the existing Hamming layout.
-- Link to v3: https://patch.msgid.link/20261125-b4-cs7542-nand-v3-0-0b6d141c102e@gmail.com
-
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Richard Weinberger <richard@nod.at>
-To: Vignesh Raghavendra <vigneshr@ti.com>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-mtd@lists.infradead.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-
----
-Fil Dunsky (3):
-      dt-bindings: mtd: Add Cortina CS7542 NAND controller
-      mtd: rawnand: Add Cortina CS7542 controller support
-      MAINTAINERS: Add Cortina CS7542 NAND controller entry
-
- .../bindings/mtd/cortina,cs7542-nand.yaml          |  90 +++
- MAINTAINERS                                        |   7 +
- drivers/mtd/nand/raw/Kconfig                       |  12 +
- drivers/mtd/nand/raw/Makefile                      |   1 +
- drivers/mtd/nand/raw/cs752x_nand.c                 | 767 +++++++++++++++++++++
- 5 files changed, 877 insertions(+)
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-change-id: 20261123-b4-cs7542-nand-87997e300079
-
-Best regards,
---  
-Fil Dunsky <filipp.dunsky@gmail.com>
+-- 
+2.53.0
 
 
