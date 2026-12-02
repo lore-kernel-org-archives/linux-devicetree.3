@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205685;
-	b=zxbGdU4e16oOm0/MNicKVSGfmFX3hqB0vAC2EYyVekc8OSRg6pJvrXa2KDzAVjZ9sRWi
-	 XN+r+MhK+4kITucXlmZW8AJnlAWTiqZwblSocDVaMNgUsGg0EqMssUes8yykIZFONV9pK
-	 x94TIjbjLXCn0ACgknV0H2M6peWIJ6Ii3Z/4/nTbmhfeYrgj2Rg2YKNdZNrUwxkXwkRfL
-	 Pg/dHT3AYpns0vGNLMutop4qBwxXfsjlISnwoaO01MllQHnZveV02PODLBhT9dG9RVHVE
-	 dYRwh4RnA7Dm7wOmvzedUYV0c8lx9PqS3v19c6mjDN8HYNIt6bCBtWtszllHkQyDHPw==
+	t=1796205693;
+	b=A/nbRgfaxvPM4R1eDUVv/DfTMz/iHrojIraRtknxYCoQQNS0JRK2sk7Qw7qYdWbCk+E+
+	 FCobVe0er0flCgjEd3ftDLOfd4K+U1qaq+SXObPeyKPYUQfU5wpkU80tXqo39BLAJlG5e
+	 vdZ7PDRBO4Ycgmo3osrDdYhPohzILcynw4P67ZujsnWspFo6MaOW0jIWqw2MlQ9jRzurB
+	 p+/GhyPTDNGPzGgb9yw5pvrcmKXdnNWccXzWiCZz1Q6e8SNEjXKbmQwElXl2HV2Kfa97o
+	 qIueeTOKpN7JFCFgfBZDRq5MftkrZOE5uWjEdOX+0fLLErRKK//I54M1NX2O8Y/A7/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205693;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=8zZVJC72/nVcd3w5v3DJRhCk7H2hfEVPaWrBz4VVSSA=;
-	b=EzvttpQVLreok+oUhZlTeddCe3TpNVHYOtVPIea8n5JZvYubHk2fn8KFct3Qis5xcy3B
-	 +s50f8YPnpBFltgda+XhRbgTStG9w3OC8LqpxHra4tQnUPfhMP0EnbT/v0QBCIocngzaF
-	 W32rLPAJIT6Y3bfuWT696zGJJlZCrvDv8tv7hIvd2jeJzGSzTeWI2f6BUi2sddyVex22w
-	 HvKDak+veX4bmKkSJ1TKbRZM+kHWZEMS/tQAXnxaBq2kxWdjdHBg1n8dVZ7Qw0IE4smEH
-	 JtbM9eW2z08HqhtkbG59YjhZHnXcGnUayhnaeAua88/4pLRCYapQrJyVDeB3WJh961w==
+	bh=RQsc2gjOvGVsQJ1QskOJg07UZlYuYkA5E6LV9TjFMq0=;
+	b=a5+BL4OZ/5eK0v3xBpm7YNpvQnGr64p4tZXv68mwo5B3TfytObnhAbtj2zg0WuANuSNW
+	 Wj0aJqCu+KKB2wjCB3/yzOTcz4JefDmXUoeJi4LMJ7W0kr8iakvOXFUVKvzOiryPhVS5F
+	 PdXpSQGwjGQzsYU3qxQxG+Hbxv58MWUYxTMJffzgAXNuHd4BnM163OuQXjetrZu7BNbzI
+	 xz2GpZz+TvhHN60C6rbHocwdq221uMGZ6rK2r23CcESotJGOHPw/Za5VaGRnkwV+e3dAf
+	 mEwDdCQHqm6Hf+H0yj/H41J74oTyMFkvTAZZsdxIHE8l+tl0T4rFptegN3BLyxnUIvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HQqD8W8R;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y9bb8i+n;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d522LxtW;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CFzsdDic;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECAA7606A323
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:01:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECAA7606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77DB6606A325
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:01:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77DB6606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HQqD8W8R;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y9bb8i+n
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p91L018913
-	for <devicetree@vger.kernel.org>; Wed, 2 Dec 2026 10:01:24 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d522LxtW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CFzsdDic
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26qCvM1566422
+	for <devicetree@vger.kernel.org>; Wed, 2 Dec 2026 10:01:31 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	8zZVJC72/nVcd3w5v3DJRhCk7H2hfEVPaWrBz4VVSSA=; b=HQqD8W8RUTG73P24
-	rmvjo0gxuNWbifpo8JMk8V8Qnk9SCCD5yTjBcLNSvo2HBPd4asHxfgDIrOaq7LOU
-	hBmVNfYiRTGOHTYobRXXhRc7Zbaa86YgRKLwIeWro5I9q9gwY/0cN9iCa1h2NWwJ
-	k+8VLRe1Xapqr36/XrCMlyN6ayDd48Lx/fesKlynj6gHT4c71Db09C2PQ0upUBVp
-	JibcgcV0mzTrQ+jRchsnR/yoGDeLiA3fVMtt7xTHu4rE9x7M5Hje8cjv3LeJFrDo
-	VRIX1PfJ7KmSaRvOehkr9r+A1dYTqmqHLrfy9++wrY++O35604N/OlaSSbYSpF+P
-	hhRAPg==
-Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k0ax5x-1
+	RQsc2gjOvGVsQJ1QskOJg07UZlYuYkA5E6LV9TjFMq0=; b=d522LxtWJqGFqaPV
+	BoGSS4Yu30RFdSXzc+SDUMxu2Rqv647YEBDeq3MVQuZIXGzXyYtqzKG7EVb9GKZ1
+	MyRugaDpeEKJaHRMAseK/5DGflh2lFOMNQVi1KFxJXjVSZKOjXJAQ+YZRUO8Ad/m
+	VYKbCRcemSIvJqAD+WWwv3kFCx+PFlYt0X8ekqbYaTb37DRwn5bgPe1ZKNDPhm5v
+	trGSsvn26kk8VnzRAIsADCmfpWnJZb8c8imi9qu/+mNGpoEjE1rvPxwtR52l+xPu
+	M2+sJrV/U+9Qc8J1PwbooCuxk2WFKq4LYZQq23wOf0CS0y9Idg8UHqZpJa2ffR8i
+	fyUj+A==
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m8ax7g-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 10:01:23 +0000 (GMT)
-Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-99be6943b20so8147377241.0
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 02:01:23 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 10:01:31 +0000 (GMT)
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-9211d51dcefso231257736d6.3
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 02:01:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796205683; x=1796810483; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796205690; x=1796810490; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8zZVJC72/nVcd3w5v3DJRhCk7H2hfEVPaWrBz4VVSSA=;
-        b=Y9bb8i+naW6sUhFR4BpyEZTGuFK/Jiy8glF/3b+awiOtf1vexb7kbtYh7zPwXtC8uJ
-         EGbWqzRpKh0NZqeLjgTye68kRnj0/PZmVVoJaGsMpp6w0Y8xAwOzlQLUOb+ew+f7ZMI/
-         pUwTxi3QHAWEcQtD5dSMGU3Ym4N1MCdY22efj5DEdR9XT3TJWLd5bbSSKM8NTBu0yaTA
-         i/Ill919AyhIb1nH8PDC5ytvkVY6P7Kpz5boeaRhOPqpxiPwwtyPTGgXFnvAb4/XZRLg
-         ke/Ks761B/5gavKRAHrWbCK9QrKthLfuqoJ+NraLC6NzKf8MpnVsZUb7sF1w5CDb7u7q
-         d3gw==
+        bh=RQsc2gjOvGVsQJ1QskOJg07UZlYuYkA5E6LV9TjFMq0=;
+        b=CFzsdDicc31Iwd0bFaySOGIRJQLNK+YybnSTITIlg6KXFat4IUmnbejvnSYcP9kzTh
+         rGrNg6pnk15WSafuJ+s05yPPUNjneoN09eMRP0t8Xz+3LCEEBlQcqKjdjvs5SCBH+5Vl
+         rXM635Thwu1b43EdBLnj3LrR6QUTjogIoScNgBRAfGLu7HPXEgvbu8nrqLQUsZFJ0wfH
+         omenFqGBIn1vigzY7N3r4pHccGNI0fkS8j3uDbiCLKaz//7BsFgPPBBUJK3Ae667eF7m
+         iqmUqL9l5/nhbaBesrKON4QRtqn1XwKxNSU3Haej6NkYXoS3biPD/xEHJSPOXV2ynX/5
+         +h1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205683; x=1796810483;
+        d=1e100.net; s=20260707; t=1796205690; x=1796810490;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8zZVJC72/nVcd3w5v3DJRhCk7H2hfEVPaWrBz4VVSSA=;
-        b=CbJg6055D7OGLn7AUq4d4Ir/ChM8jGEBfw2NMqr1nGRKbzeSsVCFily3n7T6CMMcIF
-         D/KL9i49fkhshTFOQhb4LW3bQWR7P+ZT/vRZL9NhBMriR93q98L1/Zhx5+TU5rqOC71T
-         XT+d/RwkX/sruPlXZcE/d0dFuOjjMSF0oFuA4OHOkaJcQ+PG09dmqf+XIVbJuAPQD+bF
-         dUV8o6Cpqcxr8N+Segmwk7zk0xRtG8Nv4wsr2DDrw/LIRQHv2N04KLJbMvdMYKfla74J
-         ewVMIbwrKkL/xmbQMnJCwnAqVfV8jtWsl5+TPOageZYzR0NvyOtzE0e059VvjH+P0xLz
-         HDZg==
-X-Forwarded-Encrypted: i=1; AL+hErFiWV+eb22ES9p1CX8oiKv18EjjUtIKjxVqL6cEuV27oVee0UjnOg2BVbhaTUUP2ySGDrp7N3H6FqNw@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kfTozhb8yHw9A6JuvJtEhYrjawWq5shp/lM+P24BM5ZxgcTur
-	wKpdfPoqgOU+U9PJpvZlQ3NiixTKd6x17pc1izNmjqmYnGtApvgzNR9IftNqjqDK3xioLD+a8cA
-	+d57UjCnNX01rubsUJac5agETjsV9BnVUa4AW0kvax7TH1BCED+xGNgPBmHORVTR+
-X-Gm-Gg: AZFdTZehX+B6l8DHzmfh+JRyV8oTGW9SEIfKyrgRnKOICzYqsg2+apMIFY/lDfNhSX0
-	F+cR4NqbBpClsK/S0jQ6lMeywEJ8iac9IuNGsYau/3uDMUbvMkVyZhi+IH8Aty4cyrdfRFLOCcG
-	YvL3b1H6eIHxy5I/f+2T40zK3I4CncCBChVyVCrLipnt0kFcU/QcyL2TKbYf1Hgrfw7m82SPMnI
-	eRPsV82n1eaoFAGfj+Lu5oU24095CsC3RmslohpX/qD61kEYJtsGNc0c7sdExe3AFgbGb6zPoU7
-	vh2X1LgLM36dJsFNnAKOoO/Ah1GxxbLV4K6Il5iQ8OP3y0StbwqBRRM7xzJ+in+2azK/DnGGQFv
-	QceiLZx3uCgRqKiDlTBbDuLYk9e+5wsSptChB1NDvPNuaVhgUy5by6YYF/p0dUyh6xjG+gDsr/e
-	zm+d1Ldk45hTYEELxWOSYzmZ30sQnBBHB8akyE+x3jTg==
-X-Received: by 2002:a05:6102:6489:20b0:7cc:9a7:7b83 with SMTP id ada2fe7eead31-7d7393ff595mr22127983137.15.1796205682390;
-        Wed, 02 Dec 2026 02:01:22 -0800 (PST)
-X-Received: by 2002:a05:6102:6489:20b0:7cc:9a7:7b83 with SMTP id ada2fe7eead31-7d7393ff595mr22127945137.15.1796205681785;
-        Wed, 02 Dec 2026 02:01:21 -0800 (PST)
+        bh=RQsc2gjOvGVsQJ1QskOJg07UZlYuYkA5E6LV9TjFMq0=;
+        b=oqQEmEBYu974glM0lQz1Eb8kHzjaUvYyJTJrgHC6m3zYSN1Ny9FnQgin4+OP+f7/ct
+         4QOOybxoQXaFKSgMAcWHcs4mHq4a7hqNWBIX7HVHhtVrWGzPcLzTYxwJwsd6kjFfYR94
+         suzkwKv86xCexizWgYmCJLep8fF+8DXdiNA1WhQRUgho2mYbR4mrFfbCQOKn2+atNb+g
+         LaZCTxyYLmK/DV7t1p4wj+KlyrZlJTugd4fTbmj9O4MPCWMgygV97CE7kx+L4iFTAMqE
+         cw9xgi8Rh+t3PeOUoXxU9QvB2CVUuWcqWCFndob/iWJkgX2+A+ErhtM/f6/gCzk8X5zg
+         0BnA==
+X-Forwarded-Encrypted: i=1; AL+hErEtXqvwuSxh2dRz6R/K8b+ebSWg8Mwvqnc75x7B/GaSoFHloWN7cy9UQkZwn5G6VcmNUnyxS57Mnfza@vger.kernel.org
+X-Gm-Message-State: APuU4Z+cwVFNCS9rUtsCJPfkCS5cBUZOE7zzEdBv5hX/RRgY9zt6p3H7
+	ZLNQ49gXIS+l183euDLf5b3iCSFhUC7olSdhRle/JCMrboLnvCwrdOZPhBVaUIAquUBSssVWyDu
+	Lt+rYmsYRt+UFQuxX/hvvT6omN/f9tS7iGNx/7rcXR8AjAQVxSwm3GWBFbuwzqPDn
+X-Gm-Gg: AZFdTZcRN2buDzKFKCbNM7wq983xzgBxU2s696tpxKjJbRJ7pOf83WLdyDGVXaYibXJ
+	TEcvHP19M+vvY8j8Iyzn5NIFKNHxdt/5oYEY2hzYPzMQlRSPumFlTlG/FfPvhS+Po8jFspD2UQB
+	KWXRBNSpj3f5/Kg0o/xZVXQEl8NzbFmXtIz8rHrOTbSpzhRByXHG5oG7sZ8pwDVDZaHB9ZnCPaw
+	Bdrirq1WP6wSbcRPpufKhQ8g9vOMjaAr7ezFWFJHAzR5LezWU3RUHUQjY0qJDY9PBpLzkMg/mk1
+	iCulaDiw+/sm8MK+EQRuEYiO8PyQqctmOmvvJu/9p67tSVDu0ZnxsKqyqY6sKnSDsyZl2TzyTa9
+	vNsV7WOcAbv9JU79Xl7UbEXUtkp5HMBqVpPMXSkzGC+Fh734ybA7W7W6pLHzJhSd5xnwwOQwLDL
+	p6L+BjEjXu6t8lgEWYTe8m/oFXVlHGNGwM/8T61rp+3w==
+X-Received: by 2002:a05:6214:5243:b0:921:98:ab59 with SMTP id 6a1803df08f44-92134b28bf7mr766047616d6.48.1796205690208;
+        Wed, 02 Dec 2026 02:01:30 -0800 (PST)
+X-Received: by 2002:a05:6214:5243:b0:921:98:ab59 with SMTP id 6a1803df08f44-92134b28bf7mr766046896d6.48.1796205689585;
+        Wed, 02 Dec 2026 02:01:29 -0800 (PST)
 Received: from WENMLIU-LAB01.ap.qualcomm.com (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a0f5d7sm347274266d6.37.2026.12.02.02.01.14
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a0f5d7sm347274266d6.37.2026.12.02.02.01.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:01:21 -0800 (PST)
+        Wed, 02 Dec 2026 02:01:29 -0800 (PST)
 From: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Date: Wed, 02 Dec 2026 17:59:42 +0800
-Subject: [PATCH v8 10/23] media: qcom: camss: vfe: Add support for VFE 980
+Date: Wed, 02 Dec 2026 17:59:43 +0800
+Subject: [PATCH v8 11/23] media: qcom: camss: Add TPG support for SM8750
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-add-support-for-camss-on-sm8750-v8-10-a07210023c55@oss.qualcomm.com>
+Message-Id: <20261202-add-support-for-camss-on-sm8750-v8-11-a07210023c55@oss.qualcomm.com>
 References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
 In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
 To: Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
@@ -140,449 +140,115 @@ Cc: linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
         linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org,
         Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796205591; l=12821;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796205591; l=3077;
  i=wenmeng.liu@oss.qualcomm.com; s=20250925; h=from:subject:message-id;
- bh=UJY0m9+SlaWnKFvn/r7IFGA9LYKuanxFZGj1IkmM47o=;
- b=uMOczn2KhlqvIyepzDS5jA9GS/7v1bU+AZJT972luFQvi2Qe/r5z8bBCx8jVlQCur2/tmenIj
- wZ0eQp3r1CwB1U1xBPDG+90c5av7/w9LNydbhBpUZTd5sq8ltR0Ztix
+ bh=4hamhGtl1Y0kpbdW0e28RhZagW4jo463f3zeVQGGznw=;
+ b=fdAwI9nq6BBWvuB92pkvR7XadlXtlmpqE8S8K24WDGErM0o6UnOZMDLRbh8dZBi6IAF5AVHUC
+ vd0X5Yy/2CoD9hLIe2wdllchnliqCV7CbJScMzhtW7fWNHZnKOV0HVW
 X-Developer-Key: i=wenmeng.liu@oss.qualcomm.com; a=ed25519;
  pk=fQJjf9C3jGDjE1zj2kO3NQLTbQEaZObVcXAzx5WLPX0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfXzrbMzeUb01+o
- Nb7naqbW1baXE4oxzBIk4dN5DutH7kxrTk7q3wbYsQlb8lubA2My1UG6bHAn/YL9g1LabYLAOX1
- KEmkcaC9hW5a+TtrAzsQHNmr3byhTrWAyQlIfqIW49Ek0yiTi831Bd2B2WXnDHZ5n906x/g2qcf
- 4Q/iM8z7XwdWrVNhqDSmmR7EZ22HuueU1l2LqCPA6thyOwdpr9HtAJQ9tXjgQFvLPNHjn7A8Hit
- hk5Ns3TpNsyplyPDcvLGeRH1AyUKJIZWGq71OUQwjkCWTEQoWc2+bHGmiThSc8QOqkdd3ZX9Kuj
- uGK5O6UuBHXAiUfbjp8E4jwPzZ4arZm19zzTUNV4dxSD5APWQoIQMuVhQfsgZE0YqrYaEsb7wKu
- GJY1Yr9CwnBEhtcla4BHHN+Lr/O+lsxH1jlKJZSbrqf4V8vabPdjp4x21dSUqCjg9Tvrr0UYodh
- F3XtFuMvu4blKETS8Ew==
-X-Proofpoint-GUID: kqxQqYVvRYG5scLf-WjaEl6T5ykpCAVb
-X-Proofpoint-ORIG-GUID: kqxQqYVvRYG5scLf-WjaEl6T5ykpCAVb
-X-Authority-Analysis: v=2.4 cv=I+Tw19gg c=1 sm=1 tr=0 ts=6b0fec73 cx=c_pps
- a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfX8gByeo2ZhJ76
+ 5/aHzQ7HjaoAPWxdeQx8zhXpHrw3M81uFqxPpPJjAAkPpLgDULNzIjxJnC/FgfFZWu9uLMZiA6a
+ TDFQY6iQXIm7tf7u/PudkcI7uVG3pkI=
+X-Authority-Analysis: v=2.4 cv=P6CvFSAu c=1 sm=1 tr=0 ts=6b0fec7b cx=c_pps
+ a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=MF5GGWwJVXFIdQ_HTw4A:9 a=QEXdDO2ut3YA:10
- a=TOPH6uDL9cOC6tEoww4z:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfXw2SRjPWY9XD3
- 61WOoIFGgDUmq3z4ty/NHbcNpwgiPQEBKyhiQs9P+BqSe4Lok/D6vQNdYoPQRcKCZ277GM268nQ
- E4aRIjVPJz0TV6WzSksbKl8EDwJvHqM=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=VtpX1Wfq1oSUGpXdhv4A:9 a=QEXdDO2ut3YA:10
+ a=pJ04lnu7RYOZP9TFuWaZ:22
+X-Proofpoint-ORIG-GUID: 7tcPbYG9bwCHx6lQsdORyjpUvA3E993J
+X-Proofpoint-GUID: 7tcPbYG9bwCHx6lQsdORyjpUvA3E993J
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfX3XiWhbnk7SJR
+ nFJGK7PLqMjNaDWjxwZ2ZP6bSBV19twfLv5FqPsx0jxuSlcg8rXBHkDblUhlKbMIkh2lTRIkKlZ
+ +B0RAqJBMjed1938O3JhC+FVv7kzbFqaGgc73V++Fbmdi/r4zBCcAR837a4keHpmGVqEJb84KLa
+ +QB2p/hwPlmW675Z08iGScLobSpjVbodTC1AuJP1WIhlO6kCz7GkaMRlsCbdYLyeqgQkwmZ3qTB
+ W6LutgDtZLV15f9H3gngHtozxSeVe12x5keCB1slO2d+gMSQ2cq5ubjDTot7tixFofm0wpkz16r
+ 66n2sGR9XSnztjKUbb2UF87p6ERE4+0V6GawkbLGby8DJfuBc7zzrbHkHnYW2Hx1YoYoyzaul57
+ RbRhQTVo9xRakJS0eV355YILVF6V4Lwh2vaEmPWslmfuuczZ0lPonbcFVgOYwCrjgxAUg3BI5Dm
+ uGq8Kfmw4QWI+5auvrw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0
- phishscore=0 adultscore=0 lowpriorityscore=0 bulkscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020039
+ suspectscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015
+ priorityscore=1501 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020039
 
 From: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
 
-Add support for the VFE (Video Front End) 980 found on SM8750 SoC.
-The bus register base of the lite VFEs starts at 0x200 and that of the
-full VFEs at 0x800.
+SM8750 TPG is hardware version 2.3.0, which the TPG gen1 driver already
+supports. Reuse the SA8775P TPG resources for SM8750 and add the TPG mux
+selection to the CSID 980 RX configuration.
 
 Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
 Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
 ---
- drivers/media/platform/qcom/camss/Makefile        |   1 +
- drivers/media/platform/qcom/camss/camss-vfe-980.c | 213 ++++++++++++++++++++++
- drivers/media/platform/qcom/camss/camss-vfe.c     |   1 +
- drivers/media/platform/qcom/camss/camss-vfe.h     |   1 +
- drivers/media/platform/qcom/camss/camss.c         | 115 ++++++++++++
- 5 files changed, 331 insertions(+)
+ drivers/media/platform/qcom/camss/camss-csid-980.c | 16 ++++++++++++++--
+ drivers/media/platform/qcom/camss/camss.c          |  2 ++
+ 2 files changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/camss/Makefile b/drivers/media/platform/qcom/camss/Makefile
-index 1aef4267543dfa1c25dbbf351252862bf94a847d..b955b3c735ddcd0f8c733553188cef8b48fe4e9f 100644
---- a/drivers/media/platform/qcom/camss/Makefile
-+++ b/drivers/media/platform/qcom/camss/Makefile
-@@ -27,6 +27,7 @@ qcom-camss-objs += \
- 		camss-vfe-340.o \
- 		camss-vfe-480.o \
- 		camss-vfe-680.o \
-+		camss-vfe-980.o \
- 		camss-vfe-1080.o \
- 		camss-vfe-gen1.o \
- 		camss-vfe-gen3.o \
-diff --git a/drivers/media/platform/qcom/camss/camss-vfe-980.c b/drivers/media/platform/qcom/camss/camss-vfe-980.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..47f6c18190acfbf3c6ab49186fc73fde6a0ac799
---- /dev/null
-+++ b/drivers/media/platform/qcom/camss/camss-vfe-980.c
-@@ -0,0 +1,213 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * camss-vfe-980.c
-+ *
-+ * Qualcomm MSM Camera Subsystem - VFE (Video Front End) Module 980
-+ *
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
+diff --git a/drivers/media/platform/qcom/camss/camss-csid-980.c b/drivers/media/platform/qcom/camss/camss-csid-980.c
+index d7e1c72ff41ca7bbb4c4010f9f2f9a3c24777532..3228f76baedba2972402ec38febfb80dde8bd9fe 100644
+--- a/drivers/media/platform/qcom/camss/camss-csid-980.c
++++ b/drivers/media/platform/qcom/camss/camss-csid-980.c
+@@ -6,6 +6,7 @@
+  *
+  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+  */
++#include <linux/bitfield.h>
+ #include <linux/completion.h>
+ #include <linux/delay.h>
+ #include <linux/interrupt.h>
+@@ -67,6 +68,8 @@
+ #define		CSI2_RX_CFG0_NUM_ACTIVE_LANES		0
+ #define		CSI2_RX_CFG0_DL0_INPUT_SEL		4
+ #define		CSI2_RX_CFG0_PHY_NUM_SEL		20
++#define		CSI2_RX_CFG0_TPG_MUX_EN			BIT(27)
++#define		CSI2_RX_CFG0_TPG_MUX_SEL		GENMASK(29, 28)
+ #define		CSI2_RX_CFG0_PHY_SEL_BASE_IDX		1
+ #define CSID_CSI2_RX_CFG1			(csid_is_lite(csid) ? 0x204 : 0x404)
+ #define		CSI2_RX_CFG1_ECC_CORRECTION_EN		BIT(0)
+@@ -195,12 +198,21 @@ static void __csid_reg_update_clear(struct csid_device *csid, int port_id)
+ static void __csid_configure_rx(struct csid_device *csid,
+ 				struct csid_phy_config *phy)
+ {
++	struct camss *camss = csid->camss;
+ 	int val;
+ 
+ 	val = (phy->lane_cnt - 1) << CSI2_RX_CFG0_NUM_ACTIVE_LANES;
+ 	val |= phy->lane_assign << CSI2_RX_CFG0_DL0_INPUT_SEL;
+-	val |= (phy->csiphy_id + CSI2_RX_CFG0_PHY_SEL_BASE_IDX)
+-	       << CSI2_RX_CFG0_PHY_NUM_SEL;
 +
-+#include "camss.h"
-+#include "camss-vfe.h"
-+
-+/* VFE-980 Bus Register Base Addresses */
-+#define BUS_REG_BASE				(vfe_is_lite(vfe) ? 0x200 : 0x800)
-+
-+#define VFE_BUS_WM_CGC_OVERRIDE			(BUS_REG_BASE + 0x08)
-+#define		WM_CGC_OVERRIDE_ALL			(0x7FFFFFF)
-+
-+#define VFE_BUS_WM_TEST_BUS_CTRL		(BUS_REG_BASE + 0x128)
-+
-+#define VFE_BUS_WM_CFG(n)			(BUS_REG_BASE + 0x500 + (n) * 0x100)
-+#define		WM_CFG_EN				BIT(0)
-+#define		WM_VIR_FRM_EN				BIT(1)
-+#define		WM_CFG_MODE				BIT(16)
-+#define VFE_BUS_WM_IMAGE_ADDR(n)		(BUS_REG_BASE + 0x504 + (n) * 0x100)
-+#define VFE_BUS_WM_FRAME_INCR(n)		(BUS_REG_BASE + 0x508 + (n) * 0x100)
-+#define VFE_BUS_WM_IMAGE_CFG_0(n)		(BUS_REG_BASE + 0x50C + (n) * 0x100)
-+#define		WM_IMAGE_CFG_0_DEFAULT_WIDTH		(0xFFFF)
-+#define VFE_BUS_WM_IMAGE_CFG_2(n)		(BUS_REG_BASE + 0x514 + (n) * 0x100)
-+#define		WM_IMAGE_CFG_2_DEFAULT_STRIDE		(0xFFFF)
-+#define VFE_BUS_WM_PACKER_CFG(n)		(BUS_REG_BASE + 0x518 + (n) * 0x100)
-+
-+#define VFE_BUS_WM_IRQ_SUBSAMPLE_PERIOD(n)	(BUS_REG_BASE + 0x530 + (n) * 0x100)
-+#define VFE_BUS_WM_IRQ_SUBSAMPLE_PATTERN(n)	(BUS_REG_BASE + 0x534 + (n) * 0x100)
-+
-+/* VFE lite has no such registers */
-+#define VFE_BUS_WM_FRAMEDROP_PERIOD(n)		(BUS_REG_BASE + 0x538 + (n) * 0x100)
-+#define VFE_BUS_WM_FRAMEDROP_PATTERN(n)		(BUS_REG_BASE + 0x53C + (n) * 0x100)
-+
-+#define VFE_BUS_WM_MMU_PREFETCH_CFG(n)		(BUS_REG_BASE + 0x560 + (n) * 0x100)
-+#define VFE_BUS_WM_MMU_PREFETCH_MAX_OFFSET(n)	(BUS_REG_BASE + 0x564 + (n) * 0x100)
-+
-+/*
-+ * IFE write master client IDs
-+ *
-+ * VIDEO_FULL			0
-+ * VIDEO_DC4_Y			1
-+ * VIDEO_DC4_C			2
-+ * VIDEO_DC16_Y			3
-+ * VIDEO_DC16_C			4
-+ * DISPLAY_DS2_Y		5
-+ * DISPLAY_DS2_C		6
-+ * FD_Y				7
-+ * FD_C				8
-+ * IR_OUT			9
-+ * STATS_AEC_BG			10
-+ * STATS_AEC_BHIST		11
-+ * STATS_TINTLESS_BG		12
-+ * STATS_AWB_BG			13
-+ * STATS_AWB_BFW		14
-+ * STATS_AF_BHIST		15
-+ * STATS_ALSC_BG		16
-+ * STATS_FLICKER_BAYERRS	17
-+ * STATS_TMC_BHIST		18
-+ * PDAF_0			19
-+ * PDAF_1			20
-+ * PDAF_2			21
-+ * PDAF_3			22
-+ * RDI0				23
-+ * RDI1				24
-+ * RDI2				25
-+ * RDI3				26
-+ * RDI4				27
-+ *
-+ * IFE Lite write master client IDs
-+ *
-+ * RDI0			0
-+ * RDI1			1
-+ * RDI2			2
-+ * RDI3			3
-+ * GAMMA		4
-+ * STATES_BE		5
-+ */
-+#define RDI_WM(n) ((vfe_is_lite(vfe) ? 0x0 : 0x17) + (n))
-+
-+static void vfe_wm_start(struct vfe_device *vfe, u8 wm, struct vfe_line *line)
-+{
-+	struct v4l2_pix_format_mplane *pix =
-+		&line->video_out.active_fmt.fmt.pix_mp;
-+
-+	wm = RDI_WM(wm);
-+
-+	/* no clock gating at bus input */
-+	writel(WM_CGC_OVERRIDE_ALL, vfe->base + VFE_BUS_WM_CGC_OVERRIDE);
-+
-+	writel(0x0, vfe->base + VFE_BUS_WM_TEST_BUS_CTRL);
-+
-+	writel(ALIGN(pix->plane_fmt[0].bytesperline, 16) * pix->height >> 8,
-+	       vfe->base + VFE_BUS_WM_FRAME_INCR(wm));
-+	writel((WM_IMAGE_CFG_0_DEFAULT_WIDTH & 0xFFFF),
-+	       vfe->base + VFE_BUS_WM_IMAGE_CFG_0(wm));
-+	writel(WM_IMAGE_CFG_2_DEFAULT_STRIDE,
-+	       vfe->base + VFE_BUS_WM_IMAGE_CFG_2(wm));
-+	writel(0, vfe->base + VFE_BUS_WM_PACKER_CFG(wm));
-+
-+	/* no dropped frames, one irq per frame */
-+	if (!vfe_is_lite(vfe)) {
-+		writel(0, vfe->base + VFE_BUS_WM_FRAMEDROP_PERIOD(wm));
-+		writel(1, vfe->base + VFE_BUS_WM_FRAMEDROP_PATTERN(wm));
++	if (camss->tpg && csid->tpg_linked &&
++	    camss->tpg[phy->csiphy_id].testgen.mode != TPG_PAYLOAD_MODE_DISABLED) {
++		val |= FIELD_PREP(CSI2_RX_CFG0_TPG_MUX_SEL, phy->csiphy_id + 1);
++		val |= CSI2_RX_CFG0_TPG_MUX_EN;
++	} else {
++		val |= (phy->csiphy_id + CSI2_RX_CFG0_PHY_SEL_BASE_IDX)
++			<< CSI2_RX_CFG0_PHY_NUM_SEL;
 +	}
 +
-+	writel(0, vfe->base + VFE_BUS_WM_IRQ_SUBSAMPLE_PERIOD(wm));
-+	writel(1, vfe->base + VFE_BUS_WM_IRQ_SUBSAMPLE_PATTERN(wm));
-+
-+	writel(1, vfe->base + VFE_BUS_WM_MMU_PREFETCH_CFG(wm));
-+	writel(0xFFFFFFFF, vfe->base + VFE_BUS_WM_MMU_PREFETCH_MAX_OFFSET(wm));
-+
-+	writel(WM_CFG_EN | WM_CFG_MODE, vfe->base + VFE_BUS_WM_CFG(wm));
-+}
-+
-+static void vfe_wm_stop(struct vfe_device *vfe, u8 wm)
-+{
-+	wm = RDI_WM(wm);
-+	writel(0, vfe->base + VFE_BUS_WM_CFG(wm));
-+}
-+
-+static void vfe_wm_update(struct vfe_device *vfe, u8 wm, u32 addr,
-+			  struct vfe_line *line)
-+{
-+	wm = RDI_WM(wm);
-+	writel(addr >> 8, vfe->base + VFE_BUS_WM_IMAGE_ADDR(wm));
-+
-+	dev_dbg(vfe->camss->dev, "wm:%d, image buf addr:0x%x\n", wm, addr);
-+}
-+
-+static void vfe_reg_update(struct vfe_device *vfe, enum vfe_line_id line_id)
-+{
-+	int port_id = line_id;
-+
-+	camss_reg_update(vfe->camss, vfe->id, port_id, false);
-+}
-+
-+static void vfe_reg_update_clear(struct vfe_device *vfe,
-+				 enum vfe_line_id line_id)
-+{
-+	int port_id = line_id;
-+
-+	camss_reg_update(vfe->camss, vfe->id, port_id, true);
-+}
-+
-+static void vfe_addr_update(struct vfe_device *vfe, enum vfe_line_id line_id)
-+{
-+	int port_id = line_id;
-+
-+	camss_addr_update(vfe->camss, vfe->id, port_id, false);
-+}
-+
-+static void vfe_addr_update_clear(struct vfe_device *vfe, enum vfe_line_id line_id)
-+{
-+	int port_id = line_id;
-+
-+	camss_addr_update(vfe->camss, vfe->id, port_id, true);
-+}
-+
-+static const struct camss_video_ops vfe_video_ops_980 = {
-+	.queue_buffer = vfe_queue_buffer_v2,
-+	.flush_buffers = vfe_flush_buffers,
-+};
-+
-+static void vfe_subdev_init(struct device *dev, struct vfe_device *vfe)
-+{
-+	vfe->video_ops = vfe_video_ops_980;
-+}
-+
-+static void vfe_global_reset(struct vfe_device *vfe)
-+{
-+	vfe_isr_reset_ack(vfe);
-+}
-+
-+static irqreturn_t vfe_isr(int irq, void *dev)
-+{
-+	/* nop */
-+	return IRQ_HANDLED;
-+}
-+
-+static int vfe_halt(struct vfe_device *vfe)
-+{
-+	/* rely on vfe_disable_output() to stop the VFE */
-+	return 0;
-+}
-+
-+const struct vfe_hw_ops vfe_ops_980 = {
-+	.addr_update = vfe_addr_update,
-+	.addr_update_clear = vfe_addr_update_clear,
-+	.global_reset = vfe_global_reset,
-+	.hw_version = vfe_hw_version,
-+	.isr = vfe_isr,
-+	.pm_domain_off = vfe_pm_domain_off,
-+	.pm_domain_on = vfe_pm_domain_on,
-+	.reg_update = vfe_reg_update,
-+	.reg_update_clear = vfe_reg_update_clear,
-+	.subdev_init = vfe_subdev_init,
-+	.vfe_disable = vfe_disable,
-+	.vfe_enable = vfe_enable_v2,
-+	.vfe_halt = vfe_halt,
-+	.vfe_wm_start = vfe_wm_start,
-+	.vfe_wm_stop = vfe_wm_stop,
-+	.vfe_buf_done = vfe_buf_done,
-+	.vfe_wm_update = vfe_wm_update,
-+};
-diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c b/drivers/media/platform/qcom/camss/camss-vfe.c
-index 3225174c063eb1b351d00d6f369c0c5c80a0b587..0a199f75134998ebd7fc051644fac422c603fc79 100644
---- a/drivers/media/platform/qcom/camss/camss-vfe.c
-+++ b/drivers/media/platform/qcom/camss/camss-vfe.c
-@@ -2047,6 +2047,7 @@ static int vfe_bpl_align_rdi(struct vfe_device *vfe)
- 	case CAMSS_845:
- 	case CAMSS_8550:
- 	case CAMSS_8650:
-+	case CAMSS_8750:
- 	case CAMSS_8775P:
- 	case CAMSS_KAANAPALI:
- 	case CAMSS_X1E80100:
-diff --git a/drivers/media/platform/qcom/camss/camss-vfe.h b/drivers/media/platform/qcom/camss/camss-vfe.h
-index c37526caf9a6fc052c3f4ab4215e635167f6da95..a9b640023fd20fe7bb08630173f6fddcc7251afb 100644
---- a/drivers/media/platform/qcom/camss/camss-vfe.h
-+++ b/drivers/media/platform/qcom/camss/camss-vfe.h
-@@ -252,6 +252,7 @@ extern const struct vfe_hw_ops vfe_ops_170;
- extern const struct vfe_hw_ops vfe_ops_340;
- extern const struct vfe_hw_ops vfe_ops_480;
- extern const struct vfe_hw_ops vfe_ops_680;
-+extern const struct vfe_hw_ops vfe_ops_980;
- extern const struct vfe_hw_ops vfe_ops_1080;
- extern const struct vfe_hw_ops vfe_ops_gen3;
+ 	writel(val, csid->base + CSID_CSI2_RX_CFG0);
  
+ 	val = CSI2_RX_CFG1_ECC_CORRECTION_EN;
 diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-index 371697ec26e3479cc5d2c1058e419dacb6407bd8..5d1ec9ff8010ebb07c7a5af9e1b4abad7b274865 100644
+index 5d1ec9ff8010ebb07c7a5af9e1b4abad7b274865..92793863fac09cb6b402da4b5aaa7fe7062ec439 100644
 --- a/drivers/media/platform/qcom/camss/camss.c
 +++ b/drivers/media/platform/qcom/camss/camss.c
-@@ -4604,6 +4604,119 @@ static const struct camss_subdev_resources csid_res_sm8750[] = {
- 	}
- };
- 
-+static const struct camss_subdev_resources vfe_res_sm8750[] = {
-+	/* VFE0 - TFE Full */
-+	{
-+		.clock = { "vfe0_fast_ahb", "vfe0",
-+			   "cpas_vfe0", "cpas_vfe1", "cpas_vfe2",
-+			   "camnoc_rt_axi", "qdss_debug_xo" },
-+		.clock_rate = { { 0 },
-+				{ 360280000, 480000000, 630000000, 716000000,
-+				  833000000 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 },
-+				{ 200000000, 300000000, 400000000 },
-+				{ 0 } },
-+		.reg = { "vfe0" },
-+		.interrupt = { "vfe0" },
-+		.vfe = {
-+			.line_num = 3,
-+			.has_pd = true,
-+			.pd_name = "ife0",
-+			.hw_ops = &vfe_ops_980,
-+			.formats_rdi = &vfe_formats_rdi_845,
-+			.formats_pix = &vfe_formats_pix_845
-+		}
-+	},
-+	/* VFE1 - TFE Full */
-+	{
-+		.clock = { "vfe1_fast_ahb", "vfe1",
-+			   "cpas_vfe0", "cpas_vfe1", "cpas_vfe2",
-+			   "camnoc_rt_axi", "qdss_debug_xo" },
-+		.clock_rate = { { 0 },
-+				{ 360280000, 480000000, 630000000, 716000000,
-+				  833000000 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 },
-+				{ 200000000, 300000000, 400000000 },
-+				{ 0 } },
-+		.reg = { "vfe1" },
-+		.interrupt = { "vfe1" },
-+		.vfe = {
-+			.line_num = 3,
-+			.has_pd = true,
-+			.pd_name = "ife1",
-+			.hw_ops = &vfe_ops_980,
-+			.formats_rdi = &vfe_formats_rdi_845,
-+			.formats_pix = &vfe_formats_pix_845
-+		}
-+	},
-+	/* VFE2 - TFE Full */
-+	{
-+		.clock = { "vfe2_fast_ahb", "vfe2",
-+			   "cpas_vfe0", "cpas_vfe1", "cpas_vfe2",
-+			   "camnoc_rt_axi", "qdss_debug_xo" },
-+		.clock_rate = { { 0 },
-+				{ 360280000, 480000000, 630000000, 716000000,
-+				  833000000 },
-+				{ 0 },
-+				{ 0 },
-+				{ 0 },
-+				{ 200000000, 300000000, 400000000 },
-+				{ 0 } },
-+		.reg = { "vfe2" },
-+		.interrupt = { "vfe2" },
-+		.vfe = {
-+			.line_num = 3,
-+			.has_pd = true,
-+			.pd_name = "ife2",
-+			.hw_ops = &vfe_ops_980,
-+			.formats_rdi = &vfe_formats_rdi_845,
-+			.formats_pix = &vfe_formats_pix_845
-+		}
-+	},
-+	/* VFE3 - IFE Lite */
-+	{
-+		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
-+			   "camnoc_rt_axi", "qdss_debug_xo" },
-+		.clock_rate = { { 0 },
-+				{ 266666667, 400000000, 480000000 },
-+				{ 0 },
-+				{ 200000000, 300000000, 400000000 },
-+				{ 0 } },
-+		.reg = { "vfe_lite0" },
-+		.interrupt = { "vfe_lite0" },
-+		.vfe = {
-+			.line_num = 3,
-+			.is_lite = true,
-+			.hw_ops = &vfe_ops_980,
-+			.formats_rdi = &vfe_formats_rdi_845,
-+			.formats_pix = &vfe_formats_pix_845
-+		}
-+	},
-+	/* VFE4 - IFE Lite */
-+	{
-+		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
-+			   "camnoc_rt_axi", "qdss_debug_xo" },
-+		.clock_rate = { { 0 },
-+				{ 266666667, 400000000, 480000000 },
-+				{ 0 },
-+				{ 200000000, 300000000, 400000000 },
-+				{ 0 } },
-+		.reg = { "vfe_lite1" },
-+		.interrupt = { "vfe_lite1" },
-+		.vfe = {
-+			.line_num = 3,
-+			.is_lite = true,
-+			.hw_ops = &vfe_ops_980,
-+			.formats_rdi = &vfe_formats_rdi_845,
-+			.formats_pix = &vfe_formats_pix_845
-+		}
-+	},
-+};
-+
- static const struct resources_icc icc_res_sm8750[] = {
- 	{
- 		.name = "ahb",
-@@ -6497,10 +6610,12 @@ static const struct camss_resources sm8750_resources = {
- 	.pd_name = "top",
- 	.pm_clks = { "cpas_fast_ahb", "cpas_ahb", "gcc_axi_hf" },
+@@ -6612,8 +6612,10 @@ static const struct camss_resources sm8750_resources = {
  	.csid_res = csid_res_sm8750,
-+	.vfe_res = vfe_res_sm8750,
+ 	.vfe_res = vfe_res_sm8750,
  	.icc_res = icc_res_sm8750,
++	.tpg_res = tpg_res_8775p,
  	.icc_path_num = ARRAY_SIZE(icc_res_sm8750),
  	.csiphy_num = 6,
++	.tpg_num = ARRAY_SIZE(tpg_res_8775p),
  	.csid_num = ARRAY_SIZE(csid_res_sm8750),
-+	.vfe_num = ARRAY_SIZE(vfe_res_sm8750),
+ 	.vfe_num = ARRAY_SIZE(vfe_res_sm8750),
  };
- 
- static const struct camss_resources x1e80100_resources = {
 
 -- 
 2.34.1
