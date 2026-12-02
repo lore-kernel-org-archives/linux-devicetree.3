@@ -1,60 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233704;
-	b=BrviF0R1u2JqPSfyv0iNsLGOQVIGZPkXq2sF+fSI9UMR10NNUbG5u34qt0r81EX95zLO
-	 1Wp74U1LxpGFCipJ6kg50zAeRRJsr5MyCTE10RK6Jm7ws/CAALy/facURCGclcsrPrkpx
-	 xlT0sVOcoFsufb/O0jNZmIYFIXQtVYGo/xVfXxlXfS3K4oIshVLpx1HAM+Xsj/8vro/Oa
-	 sodjOdt5LdnVCFkxvOAvayiYcbULbpUS5QwLe5q+kpTTBww4m/8hsOs3F9WkCc5Wr9sOy
-	 Ec2ZTCECJtkYgqHkJJmh9b3Ks4qp9WxyDYUokoxdNZPUO0Ykaxlw/YFoquhS6USr/XQ==
+	t=1796233957;
+	b=NBdQEqvF+yCCYxFTvRQA7wdwN548FmgF+A39BC/3rvNiWWAayFNFtLcBQJhLHGH29UHn
+	 O7t3kCFtPHTEwW9SNOmyRKa5Z34Rlq0E0GLwLrjWfRK8qaB/pVzjHmoA6Z5mdnLJ6KXN5
+	 nW8H3qz41iBhTvlXietJODBJxZjKa6GO0uiSwamLUHNJdnCtMcS4jSYMkjqPoJfarvF2M
+	 RG3h1UsQO/y9O/Z94McJpSI1bibHNFhJ/YnffJ9w+Hu0/fEntgfCATzkPE5Q+qQ2EL8J2
+	 k+9DJ3Nz/EftRAZJKl4yGJ4MAuN4c4moXiAMxR6Dt7E7eDkp6zr9CgTuhUIKnXxkS2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233704;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Qdc1wS3MalzsknHyhmTzCnySUbliNvSzUjQEbIEwwqY=;
-	b=mZfwNfNreMpFNJxY1KHdLJ47/147J0TPRMpwx5aRz9qcJWxpB1Y1Ji1r1E0K1GrRnh+s
-	 BeeuThfDvjwxcBcOcaIvG35kSC05Ib9nG8DtyoL+mBM1I2VNZ//WguVuxt8uoZQEW1q5p
-	 Y3vO9yvuzp6Gl6kjXwWtSrYYR/Zf7Zgy2YKQqxgHOVlTUAN/u0VlvCDMZgXHMjY2IbNOw
-	 hXrSYPuoQuEEcOeJhSkopAt7ebXi82g8iJlQ25I+0dvJmHyUUjFE7nBBgmWWKVjwHTfVP
-	 gYPJkCpNWVS3pFO88VoUSK+3LJZDRGYGQye8q+zWXzbX/vDRZakH8t1j7+Qk4yljXnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233957;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=nFAOErAt3PBdi6X2x7ucuE6rFVbaFJpegAlbnCglC+Q=;
+	b=O0qAy8ISvLX5C35vMJMQ3SHGM7LEahKmDyB3dcHUZhyF+noH9/Blyb6jEF+Lxw5Sy9kP
+	 l6o+JZpp7cupn5i7OE4Il1Cgx3e+d5hQWD118OPGzFui17TLwo1nnqHoPKBOQu23CNHni
+	 UAo/5+48uGQ/B7NnOnq4+7KfzI43wuzJFbes0hlWD1l43gX70f3+9uzsqgWQPeC3C3Kxf
+	 B5x7ay7Rv+Ydjwc+dh0bDAfoq26C1YvZKbQsWdEF+GFsMvOocwgtuqXGTFxqRn9KfrgMo
+	 siwgGIbZE5Vs+NVu6ADWbneAFnRlrxBB+HyYnjYa2mUqb1a9qjOnO3iXizqNyCHRXjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=XLJFsZxK;
-	arc=none smtp.remote-ip=79.135.106.30
-Received: from mail-10630.protonmail.ch (mail-10630.protonmail.ch [79.135.106.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDmGpqo8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F46606A330
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 17:48:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37F46606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6270606A322;
+	Wed,  2 Dec 2026 17:52:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=XLJFsZxK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796233700; x=1796492900;
-	bh=Qdc1wS3MalzsknHyhmTzCnySUbliNvSzUjQEbIEwwqY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=XLJFsZxK3raSw0W+YlB69nsxZLGww4jtI2TnCxjp8iXNSs1xn85BDE5pmRrRaZN37
-	 zHRyd/FkwdGRKXTvb/7S65wh6zruJnfuMUaSkQDYoGnnxi572MIacS843rswg6QVlh
-	 q4jjUdVl+1SHbdsKIX6t5TKDlAnw/q6DZbq1hktiRmm4juU8vj015SAkXuI/Tp0glu
-	 YYR8jYo42HYYECBQjMgF8cHeFz9GOnuGF3XT1L9wncpfF4b5hHuvwhr2qUcw+a07Lv
-	 NhAU5RJtkbc87Fn1fbdV0li8zw1US8mh+kBrgGrRkeMQ9CBaZh5VcjCl46OfKOEhjc
-	 xwY+yF6hxkc7g==
-Date: Wed, 02 Dec 2026 17:48:14 +0000
-To: bengris32@protonmail.ch
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Sean Wang <sean.wang@kernel.org>, Yassine Oudjana <y.oudjana@protonmail.com>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Andy Teng <andy.teng@mediatek.com>, linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 2/4] pinctrl: mediatek: mt6797: Add pin configuration support
-Message-ID: <BKEX3DsmX44SzwILvrST0ZaEmP_fJtxW6d1WnracnEbqaJjGoH7BfQnuzrrt9qyZm4OtjZh76Y3-8FVjk7VJFOwF91G6TKlfCpWQPY37K_k=@protonmail.com>
-In-Reply-To: <20261202-mt6797-pinctrl-improvements-v1-2-86e87235fcb8@protonmail.ch>
-References: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch> <20261202-mt6797-pinctrl-improvements-v1-2-86e87235fcb8@protonmail.ch>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 7bb9d5ec089dcd436c1e50a99f9cef91fe877bfa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDmGpqo8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBDFD1F000C1;
+	Wed,  2 Dec 2026 17:52:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796233957;
+	bh=nFAOErAt3PBdi6X2x7ucuE6rFVbaFJpegAlbnCglC+Q=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=DDmGpqo8erym+x2xKu9Ps0Z8hVslZ4WMC+Y/tn1psdR+xunACXJQ2C3bTDpyYsXot
+	 XllFYZDFYQf0TOxmocgu4uxSVmEMFZgVlWGo6X1lDBeL/GzCksMGxQlIUvxUq01OEv
+	 jCbmxscZRkH5l/xYCYTzQ+hipQ9I+MqfHbMEirJTSqiy6EypK7QWYOSKBy0kDj/WWw
+	 Svr5P2QwfyOdM7z6AmVqh0FCg5xNHqbQGgldUaVuSx6JIps/Il2nycBZTMHtXGorDl
+	 a96mjqy/qQENPnS/6N4D+qHcCH5BXx581NTbLs8w0UXRgkiSEkK3djFIcQSIwRiCcR
+	 Q4FYX7Dsi/fxQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 14122355D32B;
+	Wed, 02 Dec 2026 17:52:30 +0000 (GMT)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,26 +52,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] dt-bindings: sound: qcom,sm8250: document widgets
+From: Mark Brown <broonie@kernel.org>
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: srini@kernel.org, broonie@kernel.org, lgirdwood@gmail.com, 
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261202003154.1321334-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261202003154.1321334-1-xiaqinghuan@mail.ustc.edu.cn>
+Date: Wed, 02 Dec 2026 17:52:28 +0000
+Message-Id: <179623394875.888730.8284371371506854582.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=804; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=P7vv7gdcYygmNOURjtdjRLOTuG+yYHKMnWRq5i4RqNk=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFou7q6Ms6PNbU+7Lqv1nEnPYnk0OXnH0dWZoeZLe8v
+ qlVY3FCRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACay7QEjw4E/uSnThFfdFv1W
+ wbAhadHNrx8EDN7xr3ma/HypwInLTP6MDEc+8FjWpcgmR9Svijx6T+KhoNIul8SIK/OCvMw1e13
+ ZuQA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wednesday, December 2nd, 2026 at 6:47 PM, Ben Grisdale via B4 Relay <dev=
-null+bengris32.protonmail.ch@kernel.org> wrote:
+> The Qualcomm sound card common parser (sound/soc/qcom/common.c:198)
+> reads the "widgets" property via snd_soc_of_parse_audio_simple_widgets(),
+> and qcom,apq8016-sbc-sndcard.yaml already documents the same property
+> with the same wording.  The qcom,sm8250 binding (which also covers
+> sc7280/sm8450/sm8650/sm8750 sndcards) never gained it, so sound cards
+> that declare widgets fail dtbs_check with "'widgets' does not match any
+> of the regexes: '.*-dai-link$', '^pinctrl-[0-9]+$'".
 
-> From: Ben Grisdale <bengris32@protonmail.ch>
->=20
-> The MT6797 pinctrl driver currently only provides support for GPIO
-> mode, direction and data, whilst pull, drive strength, input enable,
-> Schmitt trigger and slew rate cannot be configured.
->=20
-> Add the IES, SMT, SR, PU, PD, PUPD, R0, R1, DRV, TDSEL and RDSEL fields
-> of the four IOCFG banks, along with the pull type and drive strength
-> group of each pin, as described in the MT6797 register tables [1].
->=20
-> Link: https://www.96boards.org/documentation/consumer/mediatekx20/additio=
-nal-docs/docs/MT6797_Register_Table_Part_1.pdf [1]
-> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-> ---
+> +  widgets:
+> +    description: User specified audio sound widgets.
+> +    $ref: /schemas/types.yaml#/definitions/non-unique-string-array
 
-Tested-by: Roman Vivchar <rva333@protonmail.com> # Xiaomi Redmi Note 4 (MTK=
-)
+If you do end up redoing this note that there's a description of this
+property in audio-graph.yaml that should be used.
+
+-- 
+Mark Brown <broonie@kernel.org>
