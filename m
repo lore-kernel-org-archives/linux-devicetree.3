@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224168;
-	b=jADjh9WnmZBIOQlZEpystQjXKLzdpq+iVow71aWiYRPtwYmp7iv7Fp09hPoEezGW7rbL
-	 D5p4n8lGpfRVDYfMe6deu5FI1aMzZ+IZs6lYZkrhtjagk+yEw+cJ3yxJrovu8xJyT5e21
-	 NQhSjbGTlMYX2P+X3nAoPlGwgjLAMDQqm5TiojoerhgKTyh3YmDVvA3Ow5tb8nBpFYlyR
-	 pTZFol4ucAVt6tbDhnciflHxZjcNaYnYIYoxKBc6et24aKuWVBHh/ajDsX8y6zWGAcSCb
-	 QPWe51hdLkKwOL5/9/H8jG9bnsXtOovfOycV3bgdwRvX1ZuPBk6sLS8J0wcTjaOpd5A==
+	t=1796224181;
+	b=kjojbbjI5iYVzcZyfI6guQ+bAgN99o5YwuLSxUtiBJxmqc3w2WhZe2mvpZ+Z4khi+ST+
+	 Un7FTOb8jtnCTBjWpM8mr7OiKN8yR88zmtyvxGC5xzhVnludkM5tPRM6zRUptks0Do/Jj
+	 48Cx+sutTrJ5++PKGg/P57C3G4zi8vj071HG8U2IN4yrlmwBebenI24pbI0BP0aP27RcM
+	 UgPJIsgHFcZAFZ02j19SkMiiyDiQjwrJOTwvJhQ4E2nhnSoHMWEM5W6TVq7+TUt7MrBWI
+	 vZqj8kRBVStFio4JtZiFePnUrQuDy4IH3JkZwO5itPHzUnn6FeDGj0cMPRjVEBXGHIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224168;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=r+2D6yj59hZ7HqdmiJNciPQSUyR2gEBGx8vi1e/Na04=;
-	b=NYmDbFa2RhrH5hZJqF7SnoyFc+C/hkTbycE3PxC8Iyj2ueFIiBQL+HXQCl8UDC8cl2LD
-	 UpOSvUmT2bKpHw7X6gnbNoe0jpIomqjS56Q/XVNQH7z4JWJqZTcZ9eZ42ZKetrflko6Uf
-	 +q81xtSmTrCDK0/Y/c6NKwKbQnpu8i9OBGQwaLKDernVEd3kGceV2oAx0jYMRfAH9p7h2
-	 XbTHoZGL4/O47cd5fqeqeHg1HEvdFeY5hfT/olZuT7DYpLvnBXNhkUOTsVRNwuLMOOrAI
-	 xk989U6rsCHo64NRFxd+pwIraIr4KQz6s/VSeyZtkNtv+zXc9MUG3xUrf7WfL9QoZYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224181;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=UjTi2WgBuY4K6mA4vz1cuzMKJc9RdTqMDx3SXQKS82c=;
+	b=gjrJm2Fag+c8XYgVFmWjCTWpan9wXb/Qa9VDSGLDYraIKeA/vMHjX+wm06QjbbCjqMFI
+	 gj0OlpoFgBvvLeQ1Pqot6lczzplZv2kw83fcvltEzkaPjePhmaeBsuFUh+Icr93+ivYkt
+	 Z7ftNaq1ubNk7y8e5eY7IQjS3OuYPPwwIIaSgcFVOTFDg6qp27OYxhK68jF8slZq1kJ3V
+	 wYWR6MnHtqo4ek8pACoNve2E+O2BbExUjaeUxPU5U7S+mgC69uZzktPT3i7UZQ5eRXEkk
+	 UnzlGQonRgKtJvH7maD+J6Uj31Z7LGwFMFTQpWEy13P6+zB4juXlFvSMlVCWF31MG7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPl14CTF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tTizn8MC;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4789D606A322;
-	Wed,  2 Dec 2026 15:09:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8533A606A329;
+	Wed,  2 Dec 2026 15:09:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8533A606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPl14CTF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 406D01F0092B;
-	Wed,  2 Dec 2026 15:09:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224167;
-	bh=r+2D6yj59hZ7HqdmiJNciPQSUyR2gEBGx8vi1e/Na04=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gPl14CTF2d6gcGoPqAjWC72Ae6dqqZG3fIJcHywZuNLaMnpTKCAcAiysW/Ugy7qlQ
-	 aWHJjoLrbsM6Rzt41bO4LvwTXbrcSKML67okefTRM9XxYdxg/9uCmTR6QkhIYiXFeA
-	 S88/ANLdiAWzNFfFgWYrM72EUYwGIeA/kdVMU+QP/FO7sYA2DSel5498vlEXw5335O
-	 qI5VvBeKiCIHjpgNyIPLbz0ZllAnECg7VL2htA5AXAqjOrS4K+qk1a5Ah2fJ/Pz0dz
-	 8PrFjH0oBaxmHW0/wlTgMGG1DB4OZxTnJmLabds9UC2mYmo1OHoFgVLf4ueRj+5vqI
-	 JTIu+djfDmShQ==
-Date: Wed, 2 Dec 2026 16:09:25 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Zi-Yu Chen <zychennvt@gmail.com>
-Cc: linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Jacky Huang <ychuang3@nuvoton.com>, 
-	Shan-Chun Hung <schung@nuvoton.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Andrew Jeffery <andrew@codeconstruct.com.au>
-Subject: Re: [PATCH RESEND v12 2/3] i2c: ma35d1: Add Nuvoton MA35D1 I2C
- driver support
-Message-ID: <axAxYeQGI5HEZ-yi@zenone.zhora.eu>
-References: <20261130032346.1720769-1-zychennvt@gmail.com>
- <20261130032346.1720769-3-zychennvt@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tTizn8MC
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 1FDD7C01336;
+	Wed,  2 Dec 2026 15:09:50 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1B21F6075F;
+	Wed,  2 Dec 2026 15:09:39 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 39EFA11EA1BA3;
+	Wed, 02 Dec 2026 16:09:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796224176; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=UjTi2WgBuY4K6mA4vz1cuzMKJc9RdTqMDx3SXQKS82c=;
+	b=tTizn8MCndwJv9GBjJXI04MkrrSswQEs3xNBYPwyrsjaTutvzPVO6+2OdLIXbCermkw9Zy
+	QGxjlOfUyf8idRsx9aUZ3KK32XRFa6wRMPg/j1tR3w47hPyE6rHtIcP2ekyt9Qtv2BKnDv
+	MESWOWhL5dI3xNHYhCK74JspHBkHFdOuQWyK9+JvEmfJ0cJ7vjBHnqWx/hTCCFr/2zGaGk
+	Pjpr8XiV9pS9EyLj51O2prWhr94rOn0JZMjk5W1gQP6Tk708/5MgfSR6PfBiIUHRh2Dp49
+	mjnoDlLHBFdADTYNcORJq9SyYLig6kQiiF/ziysaWpryrk5YMoJshcOCqie4VA==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+Date: Wed, 02 Dec 2026 16:08:49 +0100
+Subject: [PATCH v2 04/22] dt-bindings: phy: cadence-torrent: add phy-mode
+ constants
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,26 +64,114 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130032346.1720769-3-zychennvt@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-4-0b493387347b@bootlin.com>
+References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
+ Abhash Kumar Jha <a-kumar2@ti.com>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Zi-Yu,
+Add the CDNS_TORRENT_MODE_* constants to
+`include/dt-bindings/phy/phy-cadence.h`. They are used by the Cadence
+Torrent PHY driver and referenced by the "cdns,phy-mode" property to
+select an optional configuration for a given PHY standard.
 
-...
+The Torrent PHY supports multiple standards (PCIe, USB, SATA, XAUI,
+SGMII, ...). Some of them expose additional configuration options,
+each encoded as a bit in "cdns,phy-mode":
 
-> +	if (!device_property_read_u32(dev, "clock-frequency", &val)) {
-> +		if (val != 0 && val <= MEGA)
-> +			busfreq = val;
-> +	}
-> +	/* Calculate divider based on the current peripheral clock rate */
-> +	clkdiv = DIV_ROUND_CLOSEST(clk_get_rate(i2c->clk), busfreq * 4) - 1;
+- USB:
+  CDNS_TORRENT_MODE_USB_IO_11V selects the 1.1 V I/O supply voltage
+  (instead of 1.2 V), which affects the TX full-swing magnitude
+  multiplier configuration for the USB TX/RX pad supply.
 
-I would use DIV_ROUND_UP() here: rounding the divisor to the
-nearest integer can make SCL exceed the requested bus frequency.
+  CDNS_TORRENT_MODE_USB_G1 limits the link to SuperSpeed Gen 1 (5 Gb/s)
+  instead of Gen 2 (10 Gb/s, SuperSpeed+) to reduce power.
 
-Andi
+- SATA:
+  CDNS_TORRENT_MODE_SATA_LP limits the link to SATA Gen 2 (3 Gb/s)
+  instead of allowing Gen 3 (6 Gb/s), to reduce power.
 
-> +	if (clkdiv < 0 || clkdiv > 0x3ff)
-> +		return dev_err_probe(dev, -EINVAL, "invalid clkdiv value: %d\n",
-> +				     clkdiv);
+- XAUI:
+  CDNS_TORRENT_MODE_XAUI_LP restricts the link to 1X operation
+  (3.125 Gb/s lane rate), dropping the 2X rate (6.25 Gb/s), again to
+  reduce power.
+
+- SGMII:
+  CDNS_TORRENT_MODE_2500_BASEX overclocks the link to 2500BASE-X
+  (called "SGMII+" in the user guide) instead of 1 Gb/s.
+
+Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+---
+ Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml | 8 ++++++++
+ include/dt-bindings/phy/phy-cadence.h                          | 7 +++++++
+ 2 files changed, 15 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
+index 827f76e5edba..b91a957ef422 100644
+--- a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
++++ b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
+@@ -101,6 +101,14 @@ patternProperties:
+         $ref: /schemas/types.yaml#/definitions/uint32
+         enum: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12]
+ 
++      cdns,phy-mode:
++        description:
++          Specifies an optional mode of PHY for which the group of PHY lanes is used.
++          Refer include/dt-bindings/phy/phy-cadence.h for the constants to be used.
++        $ref: /schemas/types.yaml#/definitions/uint32
++        enum: [0, 1, 2, 3, 4, 8, 16]
++        default: 0
++
+       cdns,num-lanes:
+         description:
+           Number of lanes.
+diff --git a/include/dt-bindings/phy/phy-cadence.h b/include/dt-bindings/phy/phy-cadence.h
+index 0671991208fc..ed2c11b3150d 100644
+--- a/include/dt-bindings/phy/phy-cadence.h
++++ b/include/dt-bindings/phy/phy-cadence.h
+@@ -15,6 +15,13 @@
+ #define CDNS_TORRENT_DERIVED_REFCLK	1
+ #define CDNS_TORRENT_RECEIVED_REFCLK	2
+ 
++#define CDNS_TORRENT_MODE_NONE		0x00
++#define CDNS_TORRENT_MODE_USB_G1	0x01
++#define CDNS_TORRENT_MODE_USB_IO_11V	0x02
++#define CDNS_TORRENT_MODE_XAUI_LP	0x04
++#define CDNS_TORRENT_MODE_SATA_LP	0x08
++#define CDNS_TORRENT_MODE_2500_BASEX	0x10
++
+ /* Sierra */
+ #define CDNS_SIERRA_PLL_CMNLC		0
+ #define CDNS_SIERRA_PLL_CMNLC1		1
+
+-- 
+2.56.1
+
