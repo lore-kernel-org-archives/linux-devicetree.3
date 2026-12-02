@@ -1,60 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239621;
-	b=kCmyEY8V+VDf28uoQK2YDug0kCi6ZjVADKz/oSHRhi0QFEP6srMPfPOUSBOyrkFTxOx/
-	 4gi/PYbq6r+bIxPqODilygbX7VZaixFreEEwA+YdW7s5UeUZNt7+QscwX+0dvi3u7Ge0I
-	 6/GrnpYTz/gv8JR60SdeOkEFuRXmf2dyb4taMo5U/dokE0WBLRXPbtLWum+gPZDzJCEPu
-	 1pQ4igEimYR4Ek8VnmaAwXzdC6BY06lKqU8ntlGQ6mLPVLCqfN0D7sURpgwaTh4IYSlPf
-	 dtBKiaeYByIO/2ERvE5W6AmSSKWGOwhye7QG2qxvNr49WGnYg3hNHDPaBFraWIurlgQ==
+	t=1796240009;
+	b=w+M5ewzxmShCcfyIgQeCbhngTvk8Ce33DnqHFmZnz/gJ0aeU2LNQpPScYGHk/laGMT4H
+	 yBN4jE0X/caXSzc1e2zwD4ec1Ip7P5Ft0321LXHzZRB+86cFgMTZouCCKBMVbWemYPmcY
+	 zu2H0nVNiJ6hjtD8gU8qMrcaaCcuq9Z/0h1RqKQPaL869iG5PQyAQuLIe9XHKeBiPtMcV
+	 8VuKn98cdk3lFIticIY9Q1WZLwp5oGxYPHEOT3vt1gujRQsft4P4jWm41oeYnTKgYFTEp
+	 AnUbQytu53lUpSAye6MqmfbjqkTpTv7gelyB1jhwpbL/0JBSwZ+f0NIDiWEpFn3YYKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239621;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UDG7rQA1YW+C5ueP0zc1Km7HWHA24N4OSlURFJU8JyY=;
-	b=I8rj3B3AkLVIK/fdzWqpaF92W2jmc7Qym4PqCBPw8Dwdi6SfM8U/R1dne4oqFB0mZoMY
-	 Uv/BGmj6DDw81UddTKczLsDYvd+/hiINC/yYABMMjB7BDT2eT05qoO2ED8DWHs5G97JTu
-	 ly+q50QWqoCDI4/2w42RqLDbYt/gMNDt+X5fI4NbIJL0HABjtmWuZZakHVGOJV7Pikr8G
-	 4ODMCt8h4RLGlnEtlieAptgbBN9l1vAWN8QT5sUwHyzFCF47IiaohplLqdo1nnDYGsWBT
-	 OygZhDB1nUoYAzmJKageedkGCkQDjtBtgrB7j/HnKxP1rqZnMTQKZcqQsN2zb+9Ppug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240009;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=1c17NNB9an2nqqe/XZhcM9yTjxjh2SwV5bjNwxST7Yk=;
+	b=HUWNS0k+8uosGXRJhxOUesOsz3r0kL+Qxu+XbDkTuNTmDpEBgaSemEXiP0sTjTZ96wJa
+	 fET7yYggl8u9FE4unIm6oSdhB/iSozQWaxNqfVSinUzjHJPCZgl8Ql4KiFxS/InIOhqug
+	 z5Mhh8R02WzcRjPwqoYrjcBkscI4Yphq0mdXh6lku3J9xrmMnLOtAgCxIasPN2V97rThN
+	 f23fwEP8XZmTws/RTwl1pOGKUP/sXbh8jRE8207xsr/pv1d6Za+ap9/1SQhFNGYV3Vehj
+	 mT4lkhIi5RF3uKwlSqElz+m6ARmmdVqgi99TnlXD+fslNN/4xmLPV6qVZRA34CW3uUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=PQiDb4Ee;
-	arc=none smtp.remote-ip=79.135.106.29
-Received: from mail-10629.protonmail.ch (mail-10629.protonmail.ch [79.135.106.29])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=LM9sVj7V;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8565A606A33B;
-	Wed,  2 Dec 2026 19:27:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8565A606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1674606A322
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 19:33:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1674606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=PQiDb4Ee
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796239617; x=1796498817;
-	bh=UDG7rQA1YW+C5ueP0zc1Km7HWHA24N4OSlURFJU8JyY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=PQiDb4EeeagiSo0olQMExw+ZE+Vd3+6lx0MFR7tRbaAFRwjQ3h3tuL89TBqllOPrW
-	 xKo3OVGcfFIqhtrU/V1DqzKVv2OXPSI/OFtwBKBCfxWi0t4f1TwLbN9fc3eVsSfgw6
-	 y+xqvlEobTs25DGoDz1++pjMl/bpQON1HfD6hyWOXeuosFjHNdLPFXVRMNnn9wYluj
-	 K8sa34v1+icd953cjmgqdwtqTwnEPlnd+Gqd/msYGb6T880VbPaMyqnDmmGteUMeAk
-	 Ym5tHcqOWspS4wjtR9wknL4qwmNb4ykTvyHIGukpnm4JGlTDCHRoZFrJOy1FzKQOnc
-	 w1F1RkD9iXHpQ==
-Date: Wed, 02 Dec 2026 19:26:51 +0000
-To: bengris32@protonmail.ch
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Sean Wang <sean.wang@kernel.org>, Yassine Oudjana <y.oudjana@protonmail.com>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Andy Teng <andy.teng@mediatek.com>, linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 4/4] pinctrl: mediatek: mt6797: Add EINT support
-Message-ID: <_vFb3r5kDATAykHHhW5Wad0nnzJc1mpx6XP-qFW3i924QTbZLO7I1dc6ssUnA0cCJLgwLDTTboyLm0Sdxm2Ib4UlQCGDraKgZDtqERSFpP4=@protonmail.com>
-In-Reply-To: <20261202-mt6797-pinctrl-improvements-v1-4-86e87235fcb8@protonmail.ch>
-References: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch> <20261202-mt6797-pinctrl-improvements-v1-4-86e87235fcb8@protonmail.ch>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 02ef3cf7af74b9b3fc50f8beee0d611b18e39e9b
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=LM9sVj7V
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so18126652a12.0
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 11:33:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796240007; x=1796844807; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1c17NNB9an2nqqe/XZhcM9yTjxjh2SwV5bjNwxST7Yk=;
+        b=LM9sVj7VVi62irfbb5xnpGwdR+AT54dUtrVQmJwqbRss3EpGxv8eV+wzu8LHyZBqUz
+         4+G8NWc2NvY6A6+B30vxEmU0yMFQuQCft/rGasHb0Twg5J2vb4ymfANDGT4IQleGBoOX
+         DO2r0oX4QJRdf9ytixqPW7dmCZidqJI9iN/0m/8zuhhDy1ctdtS30qbEcFvvr/Pr1GcP
+         FKJ0RfxM7LVut/6aI3errkErbzmve9PJuFDrSDIcVLys3D3we8/dBMgW8IpPOk4xS+rL
+         rlorb1QCI/nYdZAo7Kuhp6QjNTtnHj8f+7aTFRivtI7FvtYswTHkVJkq0aKjxRFtelJH
+         kJHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796240007; x=1796844807;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1c17NNB9an2nqqe/XZhcM9yTjxjh2SwV5bjNwxST7Yk=;
+        b=SFHr6HY4AAJ53zslQgh/QSC6M1fNPil9NICG1i+yoZNvCaHe8ebb7E5A0EyvMf3R4o
+         kNQiAZtBlmetgYlgfCyZqTNXs0bSy9OuIjX/dXfs8tp6fbhxrr5bhntRsQCPNjY4dhSA
+         KQgQcVeLNXQzPP9l9k2fZ1HC3iFIhrfPchd/c6VUDjuJMtEWIaNCn5AwkUpOcUcUUK9u
+         cRfzwzmIH/Na1ZpuS3LlN+gIeVSXiaoPonVRRwXz4MTUrlhJ3vTcJ23oMhmNJjbfH5Rx
+         YsHrvNjsmZ/g67Te9xSMlc5ikfSPgQ9w718iANAYTP+vdvHImPAolzSU7IxLbIglK9do
+         Vb0g==
+X-Forwarded-Encrypted: i=1; AL+hErGYr9BilXELWAzJnQ+fkyifl/Oe5IcI4bM2sJULF8UyYmm/UBjF7cWZackT7pmhkHhIzZGBxle7SObH@vger.kernel.org
+X-Gm-Message-State: APuU4Z+dGkx8wEonoCrISyjh1itAcQOHOilbd+jxZAi2sPchfjWp0SER
+	aEpS1RFPo9rA0JB4UivCxdAKrPlR4fFvtRLahI24wst9ACA5drFIvXoS2493+WBtsCc=
+X-Gm-Gg: AZFdTZfFX13vRnV6RZjZeGiyST2h6CN22Gte57P1gVrjcUtWU86KQUfWlRwrnePKq3H
+	oYmrAemI/5am3GkVil8lvvG99FoHFI+PdwywFPhitW/hAe/+k4Hh/GLPVnuki0v51qsHp+/hW0b
+	xhQlHLyo7BOuEZplxI2iqbknRnQZJ2rY+AzLqyS7rosPNfdwI6cAsiztpweS3zfA/YFTmv19gkb
+	Up88jza9eav52egBJ4muuOVpat1eT/2M7anf1dM/Nlxtz+swPmomMbADhdNWsES4UcivpqsKsjN
+	fnva7NZXqLobXhtKPBj/EAlKLl8bGVbpcAlDuWUr2XmO09cjYRpFQ0l7gpIx45PRRrcTlEAPdaQ
+	EEdz3ZGqnf91ZatcfW3WD/klEuvl+9K7Rxf8YMOql//k9dzzH1CEXKDWnAJm430uxHUSHaR+1tD
+	ddpNPOZzRi+y9O81kNDOJs6lI60olmTVeDNqxr3YBQlEIQr3oPGnMBUwjtcSqGhxntXh0/Cd6vC
+	cdK94Lxjr8P/i1CSawkm8YXWSoyBiiF74bQMxYYGTapMxDShVCEgqTnYM/VicKUU/dNrbhQqtQN
+	5I6LiS4ljPmdEcGlczhenDqsMR34lo7jGcwyZBFT/J+O4WVS
+X-Received: by 2002:aa7:db4d:0:b0:6b9:2910:423a with SMTP id 4fb4d7f45d1cf-6ba37c7bbfcmr22321851a12.2.1796240007240;
+        Wed, 02 Dec 2026 11:33:27 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370faeeasm17322258a12.22.2026.12.02.11.33.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 11:33:26 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,42 +89,109 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v2 0/2] clk: sophgo: sg2042: Keep gates used by
+ firmware enabled
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Icenowy Zheng <uwu@icenowy.me>
+Cc: Rob Herring <robh@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Han Gao <gaohan@iscas.ac.cn>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>, 
+ Inochi Amaoto <inochiama@gmail.com>, Yao Zi <me@ziyao.cc>, 
+ Chen Wang <unicorn_wang@outlook.com>, Han Gao <rabenda.cn@gmail.com>, 
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+ sophgo@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
+References: <20261122-b4-sg2042-efi-rtc-v2-0-6d087e03e4e8@iscas.ac.cn>
+ <179579169278.2788166.8963233310700352675.b4-review@b4>
+ <20261202145034.GA768275-robh@kernel.org>
+ <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
+Date: Wed, 02 Dec 2026 20:33:24 +0100
+Message-Id: <179624000421.3767986.8173736547788472972.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3592; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=CJzoZicZTSaWgD0YhUFtPGelbl9CVtU8IbuYqn/rEBs=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNkCRS2hrzYd3Sn19vAib/H8jGVSATe3PPn27KlQ8KFnO
+ SblGS0tHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZjIikKG/8EyzQkW/YtOZPiv
+ VLp52jWq9qU0Z6n2Vq4VRTYunP94fjP8Zp9hYxTQLpmc+DwzxCxdv+K0eidvx5djRQxWTe3HnyS
+ yAwA=
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-On Wednesday, December 2nd, 2026 at 6:47 PM, Ben Grisdale via B4 Relay <dev=
-null+bengris32.protonmail.ch@kernel.org> wrote:
+On 2026-12-03 00:29 +0800, Icenowy Zheng wrote:
+> 在 2026-12-02三的 08:50 -0600，Rob Herring写道：
+> > On Fri, Nov 27, 2026 at 04:01:32PM +0100, Jerome Brunet wrote:
+> > > > On Milk-V Pioneer, firmware uses I2C0 for the EFI RTC and the serial
+> > > > flash for its own image and EFI variables. Both sit behind clock gates
+> > > > shared with devices Linux drives, so runtime PM on the Linux side can
+> > > > turn them off under the firmware, and GetTime() returns EFI_NOT_READY.
+> > > > 
+> > > > Let firmware list such gates in protected-clocks on the clkgen node,
+> > > > and keep them enabled.
+> > > > 
+> > > > qcom, the only current user of protected-clocks, does not register such
+> > > > clocks at all. That would break the I2C controllers Linux uses, as the
+> > > > DesignWare driver needs the clock rate, so here they stay registered and
+> > > > are only kept on. I'm not sure this fits the intended use; suggestions
+> > > > welcome.
+> > > > 
+> > > > Tested on Milk-V Pioneer.
+> > > > 
+> > > > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> > > > ---
+> > > > Changes in v2:
+> > > > - Drop the EFI MMIO patch, Ard is taking it through the EFI tree
+> > > > - Use protected-clocks instead of scanning reserved nodes under /soc
+> > > >   (Krzysztof)
+> > > 
+> > > Hey Krzysztof,
+> > > 
+> > > Using protected-clocks in the way proposed in this series would give it a different
+> > > behavior/meaning compared to what introduced it in Qcom:
+> > > 
+> > > - Qualcomm skips registering listed clocks. A consumer requesting a listed ID gets NULL.
+> > > - SG2042 still registers listed gates and marks them CLK_IS_CRITICAL.
+> > >   A consumer gets a valid clock handle, can read its rate, but releasing its enable
+> > >   reference won’t turn off the hardware gate.
+> > > 
+> > > Having different meaning for the same property is not ideal, is it ?
+> > > Eventually that might be something we could fold into the framework, but that can only
+> > > happen if the meaning is consistent.
+> 
+> Well in fact the purpose isn't the same on QCOM and SG2042 here:
+> 
+> - On Qualcomm platforms, all resources specified as "protected" in DT is
+> really protected by the TEE. If Linux even dare to touch these resources,
+> the TEE will consider this as tamper of TEE security and hang the system,
+> so these resources should never be touched by Linux.
+> - On SG2042, there's no security enforcement on these resources, and Linux
+> has the permission to access them. However this will render some part of
+> the EFI runtime service unavailable, so for the sake of EFI runtime service
+> availability these resources need to be kept on by Linux.
+> 
+> These two behaviors are not possible to be unified, although the latter
+> isn't restricted to SG2042 and is common on EFI-booted embedded systems.
+> 
+> Maybe a new name (instead of protected-*) could be chosen for the latter
+> behavior. Considering it would behaves like the `assigned-clock*` family
+> when in the clock framework, maybe something like `assigned-clock-on = <0>
+> /* doing nothing */, <1> /* keep the corresponding assigned-clocks entry on
+> */;` ?
 
-> From: Ben Grisdale <bengris32@protonmail.ch>
->=20
-> The MT6797 EINT controller supports 192 external interrupts. 174 of
-> these are routed to GPIOs, though EINT70-EINT72 are unusable as noted
-> in the EINT table of the MT6797 functional specification [1].
->=20
-> Among the GPIO EINTs, only EINT0-EINT15 provide debounce registers [2],
-> sharing the same debounce time configuration as MT6765. The functional
-> specification also marks EINT16 as debounced, but there is no debounce
-> register for it.
->=20
-> The EINT signals for the EINT0-EINT16 pins are only routed to the
-> controller when they are set to their dedicated EINT function (mode 1).
-> The other GPIO EINTs are routed to the controller by default in GPIO
-> mode (mode 0).
->=20
-> In addition to the EINTs wired to GPIOs, 12 EINTs are wired internally
-> to the PMIC, the C2K modem and SSUSB. Define virtual GPIOs for these
-> after the last real GPIO (GPIO262-GPIO273), as they have no physical
-> pin. The remaining EINTs marked as "RESERVED" [1] are not included.
->=20
-> Add the EINT number of each pin and describe the EINT hardware. Also
-> use the Paris PM ops, which handle EINT wakeup sources during suspend.
->=20
-> Link: https://www.96boards.org/documentation/consumer/mediatekx20/additio=
-nal-docs/docs/MT6797_Functional_Specification_V1_0.pdf [1]
-> Link: https://www.96boards.org/documentation/consumer/mediatekx20/additio=
-nal-docs/docs/MT6797_Register_Table_Part_1.pdf [2]
-> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-> ---
 
-Tested-by: Roman Vivchar <rva333@protonmail.com> # Xiaomi Redmi Note 4 (MTK=
-)
+For sure, It'd prefer if a property had single meaning regardless of the SoC so
+not protected-clocks please.
+
+I thought this reminded me of something and we have been down that road before:
+https://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git/tree/drivers/clk/clk.c?h=clk-next#n5600
+
+So apparently there was good reason not to do this 10y ago but I don't have
+the history on it. I'll try to dig.
+
+-- 
+Jerome
+
