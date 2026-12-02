@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225376;
-	b=ijTFh3zKAeDM90nwAsolorDeiZ8WYx0T2x1uScyCyELFU5ZH+LFreQZ7ZMpE7sQuuRFH
-	 iFhNamkSI1SDzmHAzAXDwXBzBNhMyiRleazCtlIEY1VquTCBYCEZlpcHAWG2Amxnbrcsy
-	 UQoKs5lpPqqv+JaYXVcDR3JPoTGK6GC5VH2LfHU4DJ2CdzfM5cnU+DrH77MY/CbngNYWd
-	 ueDWz3HGS20IUqNh8niCp77c1vqeHuKG+0u3tPWYwVX0Ig8ueBZGcx8mjnqEPqWplbsit
-	 q83YvYcvtD1LOXhf23q2vv1V97M0io+YmQ6Z05nHCWvGxqgTz7lWRcICWOsDFUGIYpQ==
+	t=1796225454;
+	b=rjcdr91OWoRBxQwN11hCsbzZeXsUcI7pIBqpLvClYRBIw0Lz44c+3jTtzX78jTL8toTE
+	 tpKQC636AzqEs5b9pYo6bANK9SX9DfiWGNv79QIFhWfWmOr/t0AIJheJJUHKugkD2GlN1
+	 874cZxZNno3l0p6xFAHKtHIHRFf88lnOWCwnEOfkIJpGLpSTXJYT+fQJaTQFVScFw5M+3
+	 heOUD3YVkjoPSDCDnTmXXIeIyKuMPZRJHBtpLju4PIEsnwFpsdUfX0CXjV1SZwbgPO44T
+	 EKhKPsosFHwS1hNb9z60KgQBmr0VbF2D3k/Q3/W7iXJdbR3XUo4N5vjUOr9p9e0NFrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225454;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=THRYKRH6ig1FN2vqLOSGpWTRobpTwfDX4rn7eT7l06U=;
-	b=DpFkzPC4z0rYwrmaNN/WF6TEkEurthN7IfvR7NidUMr1bOoXq7AxGwK9SiOII/02zFC3
-	 jqUMSmRsXT2BNN1UfktXwFIW1D3BNGZUb1XHlBGUOL/Ke8ORXbDcXdsYUYvizlGEZy5l0
-	 ZSu1kJLW7IT2OThS+WuoF72XHLyM4uVNvZOD1JGcZxVAlc5AJVEJajTk5iDQuWUyoVvQ6
-	 eIUBz84BFMCpPziIDpPsLdT4pgsi/4P1998t5KT5drkWYq/Iz5ueJr9Ski8M4GYlL+EJh
-	 eUQBkwSPyZjGG3IZVMdhK4XZ3664txBvla5GCR91UkpQ7jeYVa29AguOHGehYJLFmfQ==
+	bh=q2R8tIFRJrq9JGzFT6kMOhaVbomaCIgpB1IIDySlkJs=;
+	b=TtlOCjN5ifoAzAovaxQTLAjgrSo53Lgm4+W+7YvmrLVg5ohqok1GrHJFH6QVYAbJ3nEp
+	 8MkySxDbO7t5S+LsPHQI4L1IEEyho0QiaCUvYh8p3C48EE4wtnygSZ6856m3ubQ0/j/Ff
+	 aqGILeqcKz7ZtabZ/Wpvqyb5BpvMeeUyc1zeP4GegOKPlGG2LXKzrkFsjH7ICPQFG7yxY
+	 p8PMhzVTqNmJTMrasI5ayYf94Hjf+0PdD5fNx0tEj+af9X73cuV5n8HXF6t5nis9veYX3
+	 uSsjZDIkWnw1XesuIh4MsIo7LMZGFF62ymrq6f7L1vN0Z+k6bqDqjrpqxzR36MBSjCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbO9iqk6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKuYSkRJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7720606A322;
-	Wed,  2 Dec 2026 15:29:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1656D606A330
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:30:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbO9iqk6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FA161F00897;
-	Wed,  2 Dec 2026 15:29:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKuYSkRJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E58791F00899;
+	Wed,  2 Dec 2026 15:30:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225376;
-	bh=THRYKRH6ig1FN2vqLOSGpWTRobpTwfDX4rn7eT7l06U=;
+	s=k20260515; t=1796225453;
+	bh=q2R8tIFRJrq9JGzFT6kMOhaVbomaCIgpB1IIDySlkJs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CbO9iqk6kNFChQQwneQS0UQSEWCa6W5JfmpPCrMBSXpP6Y6BfkvKxq5ti6lLMEWUX
-	 nTpw9b1VAHEJ9D0XmFnHmf+938kA9jhzkZhQMDP5WXLb6kYr23/9Uil+sjrEJzEpfg
-	 9xErLZSYddBgc9XK2H+wI1CxeBW6amvU3u8AnLbRmOX9daN3Td//vnUF+xpI2qouzE
-	 H0sFCiXKOVKEjOogjWnVHfr/eU9+M4ZY3jLUNujUNoME4HCutXJsfLYcJfDzh3OLP2
-	 u0p09x7T/O/XM1coi6TiZODxwTKJR/DahNf1nqeQYCEk9YuarnWpxkm239SW9ALvlp
-	 9O75JIE0yshtA==
-Message-ID: <sashiko-outbox-246102@kernel.org>
+	b=GKuYSkRJJ8rKDqK4+hzgqHbVAZ/CEYJP2+PqvuUbwhjnichhIZ71HFFZvH9QID6VY
+	 6Prrb0rr7ENG6p0S00jBWTX+LZlRGuR3evicfqunEUlImwg9yJADGG+XhU2rrOWhZF
+	 c/Pq5EaI3i+QPtcUXNh6nid70k77nrWCAP1mfR6Dz11hhX9ihBKuitTcZetxbxHDfp
+	 DOtNz4XLvsYd/7BbFw0IjHr93jnSDVNC49B0oDPV5zxGpcw28JwZTuJ4z9rHOzQJrH
+	 kfckpIgLxoSNzAleRid9uwbTDH2NJepmS3Ua53czFbC0ZqKYOIObveoOdFz0+KWZMB
+	 hSfG4ShcwgpuA==
+Message-ID: <sashiko-outbox-246107@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: leds: Add synology disk led controller
+Subject: Re: [PATCH v2 22/22] phy: cadence-torrent: support 8 lanes on the
+ sd0801 PHY
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Markus Probst" <markus.probst@posteo.de>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261202-synology_disk_leds-v1-1-53249fd3a2ad@posteo.de>
-References: <20261202-synology_disk_leds-v1-0-53249fd3a2ad@posteo.de>
- <20261202-synology_disk_leds-v1-1-53249fd3a2ad@posteo.de>
+To: "Benjamin Robin" <benjamin.robin@bootlin.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-22-0b493387347b@bootlin.com>
+References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+ <20261202-phy-cadence-torrent-ng-v2-22-0b493387347b@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 15:29:35 +0000
+Date: Wed, 02 Dec 2026 15:30:52 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,91 +61,41 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] dt-bindings: leds: disk-[0-9]+ node pattern conflicts with
-  multicolor schema
-- [Medium] dt-bindings: leds: led@[0-9]+ pattern rejects hex unit
-  addresses 0xa to 0xf
-- [Low] dt-bindings: leds: sub-LED node redefines color instead of
-  common.yaml ref
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] phy: cadence-torrent: mask_available_lanes 0x0F blocks 8-lane
+  support
 --
 
-commit e8aa6261363feedc9e09aa356cf6da1d57e34dcb
-Author: Markus Probst <markus.probst@posteo.de>
+commit 4cd07b2392984febe0d7ed29322fdd4014b9aee3
+Author: Benjamin Robin <benjamin.robin@bootlin.com>
 
-dt-bindings: leds: Add synology disk led controller
+phy: cadence-torrent: support 8 lanes on the sd0801 PHY
 
-This commit adds a devicetree binding schema for the I2C-connected Atmega16=
-08
-disk LED controller used in Synology devices.
+This commit raises MAX_NUM_LANES from 4 to 8 to support up to 8 lanes on
+the Cadence Torrent SD0801 PHY.
 
-> diff --git a/Documentation/devicetree/bindings/leds/synology,disk-leds.ya=
-ml b/Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
-> new file mode 100644
-> index 0000000000000..e9a8df77c8b42
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
-> @@ -0,0 +1,151 @@
+> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
+nce/phy-cadence-torrent.c
+> index 21ad6c30a3f20..5a3e307f6c969 100644
+> --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+> @@ -22,7 +22,7 @@
+>  #include <linux/reset.h>
+> =20
+>  #define DEFAULT_NUM_LANES	4
+> -#define MAX_NUM_LANES		4
+> +#define MAX_NUM_LANES		8
 
-[ ... ]
+[Severity: High]
+Does cdns_map_torrent.mask_available_lanes also need to be updated from
+0x0F to 0xFF?
 
-> +patternProperties:
-> +  "^disk-[0-9]+$":
-> +    type: object
-> +    $ref: leds-class-multicolor.yaml#
-> +    unevaluatedProperties: false
-
-[Severity: Medium]
-Can a child node satisfy both "^disk-[0-9]+$" and leds-class-multicolor.yam=
-l#?
-
-Documentation/devicetree/bindings/leds/leds-class-multicolor.yaml enforces
-$nodename matching "^multi-led(@[0-9a-f]|-[0-9]+)?$".  Because the two
-patterns are disjoint, dt_binding_check fails on the disk-1 through disk-4
-nodes in the example and rejects any node written against this binding.
-
-> +
-> +    properties:
-> +      "#address-cells":
-> +        const: 1
-> +
-> +      "#size-cells":
-> +        const: 0
-> +
-> +    patternProperties:
-> +      "^led@[0-9]+$":
-> +        type: object
-> +        additionalProperties: false
-> +
-> +        properties:
-> +          reg:
-> +            description: Index of the LED.
-> +            minimum: 0
-> +            maximum: 23
-
-[Severity: Medium]
-Does "^led@[0-9]+$" reject valid hexadecimal unit addresses for LEDs 10
-through 15?
-
-Since reg permits indices up to 23 (0x17), sub-LEDs at indices 10 through 15
-must use unit addresses led@a through led@f to avoid dtc unit_address_vs_reg
-warnings, which this pattern does not allow.  Should this match hex unit
-addresses such as "^led@([0-9a-f]|1[0-7])$"?
-
-> +
-> +          color:
-> +            description: Color of the LED.
-> +            $ref: /schemas/types.yaml#/definitions/uint32
-> +            minimum: 0
-> +            maximum: 14
-
-[Severity: Low]
-This isn't a bug, but redefining color here with additionalProperties: false
-duplicates common.yaml and prevents sub-LED nodes from using standard
-properties such as default-intensity.  Could the sub-LED schema reference
-common.yaml# with unevaluatedProperties: false instead?
+tp_set_used_lanes() checks mask_lanes against
+tp_data->init_data->mask_available_lanes, which is still 0x0F in
+cdns_map_torrent, so probing any subnode that uses lanes 4..7 will fail
+with -EINVAL.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-synology_d=
-isk_leds-v1-0-53249fd3a2ad@posteo.de?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-phy-cadenc=
+e-torrent-ng-v2-0-0b493387347b@bootlin.com?part=3D22
