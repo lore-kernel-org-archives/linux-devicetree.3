@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796233094;
-	b=QthQwBJFodoraUzNzw+1el4b+SZKX3PC+IHaA5dTaFO1xrKiZ+XxRMCT1uRMIzlruk3t
-	 pI7cncaTRJqoOLAKVAdKWUAqGEa8cy2GekGsHA2UMuvsqrp5vNJX2gpc8HhVvjzMGp3/S
-	 Ciygdjdgq67NWeSghzoI1+uxQMVGGFL5Kx/0ShyVgewOyvs+p+MPpGhdxZJdXQGEfRMIw
-	 tWRNMcQC3t45itl9JPwWd9t31l6nsCEhuHhJ2uXibh1QgumPU7doyiRAqBkP7/hDmvUgb
-	 CVOl41yLCBOR30osu9F47vnL2nSIJSGsl9GbVIp4MoWUcqm1CRn4ihodOaGFPw55pLQ==
+	t=1796233106;
+	b=vPswBIWpjIE3iuBty6nTY/3ITrRSORjnnCugkuXWlnrSVrXQ/vKEkiAOVdnLLkv2ad0Y
+	 +qARUcDPlemHdWi3F9XLUxImKhx+DmKMz8p0LLS+OkQQDgxZnQlj25tQ0ynLTyRKLIwJ0
+	 sanbICORpkW1oGWz29pYKw0vBbEW5fCdidJbwI0cLoLAbMZnexSV5sm8FcU1ZO/nT4XUl
+	 hmiHVsdDWuykcdTrcNf8mZcpL+srsaOB0Yq8t2jaPGf/g1KI66d5aUpVPrmkp/XxFTxN1
+	 I2qRHSV9xDR6LVPEXPZEEMETCkthTFMxwfqoKvh+tTppslz2X/9VUClMma/OiS8WJIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233106;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/h+1vYj1aQ1BPL9vX+rlTaC9kPTGBKWaZKIQJh0eIjU=;
-	b=zT+1ogIcC4ugDvpPmrsgXJ/nyWPBd8aCQA4j6v8aHKcaycDtIWQXVR/5fJ+GHxjNhQE9
-	 JbyzoCCUH+XfmIs9otlI8UEDXZH+3Pd/YPSZYdWOtUDEqjK2+gz3jqPZZcNGNkfLHx15y
-	 amnzzbjo+dmfxcHLYSdTuXqLmZal6oMPIiegchY+x9gadDcnqEEiRPHhiNdO4IKPWx957
-	 ZZxRMT83sqUYhyOfmgH0lbmhWdWZBJgLoS6iN1Qi+PhjI8CKPO7oW3wGHTMY7NFXKgEUB
-	 7OppPFMi71XD70D9jY8LHdIMjFenB6JPv7s/qBHWwI/Gdh0BMTfzKD4Mf0YduGky/nA==
+	bh=xpH/p5y8g+jRVNDHItZbf8OEy4pShtxLkHtugKwqE54=;
+	b=nxkGepl0+HK+baF2fD1yjIXvtgZL92M/BjQ2cQuJoLspVKecJgCHUUrp5kfZuhNBjzQg
+	 Gs+nX+WQIAl6/OnGdhHGDl3oPCrK0Ns/l0CfaPx/TP7O8BmO4I4Bd/GAywbQ2ZfUoAtQX
+	 XbJaRXqicDsqD8iUZsJxQJSW8EMRBnQQ76CTGC+WjzNIe0r6WzsA1lHqk9vCakGZgDm6e
+	 n4AUfUKluZ39fac937Kku7b/3xM4zFZNgG2ucX5INtTK0xhk+Iqv1nt5PLnSDWj/JTgNP
+	 T6HJu/TS4KctmSTFFYUPmByh9zGaWhyv97zwK7qNH/ie/XaRl0NK9qb3rfje6Dkahag==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PBAyFR/X";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPbwgkeO;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC40606A68C;
-	Wed,  2 Dec 2026 17:38:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12560606A6BC;
+	Wed,  2 Dec 2026 17:38:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBAyFR/X
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPbwgkeO
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796233094;
-	b=glVqL3oYbeGbl/hXMmYkSxJFKW5WPB2P+kRcI6h7EDvOmZ1FPoixutdlkGyAIx8PhUd8
-	 9zaKjEEi7tbwsBt75RQSS+jVoyRqPcUqwCeFUgz3CjtKZccErz1utCe+HOLYj3Q5J+unp
-	 81jTqh0pz8UxGiQfhfgC3Ihii9Pij222JXPrKvWxft2Rb6Pwu0NTKzY1h90CMgJyPxhhr
-	 JbCGZ87Y677aFWSKNHj4+Sla9OgZ1osQIsBM4nYeT0zjF2UP1v04l/cUL/pHKANzHqMK4
-	 Zn3m9huwwJUCK6Y4/NNouR4hJ1iAA2NhjmV/uM3PgMMmfG5d5GdZYGpktZv2y7OoH/A==
+	t=1796233105;
+	b=pPWb59I+4d4FgJ2CfGwrDgfvl3PwJgep9wlQYRGG/pksP3TyvUgqPrSFsg3g6r/XYSFI
+	 m5yQ84wnzhon+VfSYAZqWPIgGk62msVpW/jbdXVmXiZ275wAfBoWX0vZrZSdSrLdg3riv
+	 QnpjNUWtbyJhJEBxI2r9MZsCFzzSGLSHnaVSm3DyNESqCFtbPV+gEezcDkaoVtGv7GH0c
+	 Lt4u88he9zDZnW2KTXlB6sGYvFyY3mn7U/LiZGwBsDba8e7WAHeFCIGu2b3PBotAQUh5Y
+	 UmmOcff/D8HHMfC0xu7GWYoMfvfUnvFccosAPUR6AmSQPH1fqf2TMucC5ElLQy8vx7w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796233094;
+	c=relaxed/relaxed; t=1796233105;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/h+1vYj1aQ1BPL9vX+rlTaC9kPTGBKWaZKIQJh0eIjU=;
-	b=asGAvqlDqBmsT2/ZrO2c3i/gDTNvMRHfGj9w31kkhY8IHpZP7VNeiCwsVjf1wgsfia3I
-	 WpbcrOW3bZgEb7b8azT6t95Hd1Go4SDeVgH4XulwxWnmHtSwv+QXEsdLHm/GwRsSi3Tn1
-	 kixmlUf1yoBMEE/kskyaJuV50rdfp8goQJTKMwlQjSyxX4oyG8rGSIAkDKLqf5geAmYPT
-	 6ls8IhIggA4dx5ENENWNqCBoKBX+PQ8rZtr7J3ejfLHGqv7PnzwzmEQnnTTO8K2lSQWPi
-	 J4Htl4ZAHlfMol79o9Z7NIGYNIvNOjAhEn5BeSpv7EYGpOeUYKKlPA4cNIeclY+jPiw==
+	bh=xpH/p5y8g+jRVNDHItZbf8OEy4pShtxLkHtugKwqE54=;
+	b=OFuoQuubuaHLC7w6GmgwBIvCrPQ5PStN6wYoalfeiUDGg/K+5tJ/ER8cThKAhP1/kCZc
+	 h+zuMDJT0h3b+oRC/J0frTuc8KtIuNHMBB62SpYO8GSzJhJdMUpDNMv5bKAqvGxdWWf5D
+	 UXKelKKefRx6q0kJEXhUWUU5IWH636zNSfrnNTrivG2+kggVS3HDgAAlZjJqghZ0rP4fC
+	 SBX5841t2WqqwTiJzgCD1cSumTDxgHdmIZjFZI/8Ya3Sc79GyxNTBt9yY5mzkRQ5aU+Gt
+	 sw8zOw0YCKkjmrCisiZzFvqgkWa9d9DXhO8i+E3dtadn8QpUitiv0A/JMZh4FZ+V8Dw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 159FF1F00929;
-	Wed,  2 Dec 2026 17:38:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1DC541F00929;
+	Wed,  2 Dec 2026 17:38:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796233094;
-	bh=/h+1vYj1aQ1BPL9vX+rlTaC9kPTGBKWaZKIQJh0eIjU=;
+	s=k20260515; t=1796233105;
+	bh=xpH/p5y8g+jRVNDHItZbf8OEy4pShtxLkHtugKwqE54=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PBAyFR/X7Ni4wioOJkKsUZzGaqyzOjOJdl/og9Nx4ZzhDhsxDiU4weNWjUBPjHLd6
-	 Xllse2lcHS3xQxTd/5f5YE7a+bkEcxcrlvmuXSoP4g8nlWebD6PC0kejco2/tNhz8n
-	 /lQZ51xdPjfbQTAU+y/uBq+Ijq+OBrpzXH7rZEqVezXZ2h5qWdt3qh4wLYtCOvZRhv
-	 9rip4UfLbZ9sBzdkd6n4ifsVew3bTx6c5FBKBJEaXZqPYra5aNcqhr9olYqnFr+A44
-	 6SZWEn/EsfEdCN03AjRy+VNMnYVs9MCHX6kumA9Pej0JvVgNeSY6i+NeFmmYyfyUI8
-	 CTSXYDWwm40Gw==
+	b=FPbwgkeOQ2aNiToJYLD4eSYsh4zXLhyrtBL806MWpRC7vJtks8cyYoIdDzjx/W4Xb
+	 SjxdzskZjAY1M5MkIhns/oqjubhc0xnctrROzgVgl/uSk7BxA+FoOAVZePBCeVvU28
+	 O5qWw1CudZneXAbScypOsz3i35V0DWwt8IfzgPwLQLem9uUoAyWGva0A7wBAUFsNw8
+	 k/fikpnQdVsqb6hR/tsccg8GyKil4IGRIfd5ydfgSGzAh50VPtAmXWOymAqGR3RdoH
+	 lk0fY1KRIXs+eSWg4z+Vw+EXVufdJW8PhqxHAg/URwWDhCC/Ecpg096s9NRqdqwbuh
+	 ChLYCqG52+6ug==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 498E64F59D;
-	Wed,  2 Dec 2026 17:37:52 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9F7504F5BC;
+	Wed,  2 Dec 2026 17:37:53 +0000 (UTC)
 From: Selvamani Rajagopal via B4 Relay <devnull+Selvamani.Rajagopal.onsemi.com@kernel.org>
-Date: Wed, 02 Dec 2026 09:37:49 -0800
-Subject: [PATCH net-next v13 06/15] net: ethernet: adi: adin1140: Depends
- on PTP_1588_CLOCK_OPTIONAL
+Date: Wed, 02 Dec 2026 09:37:57 -0800
+Subject: [PATCH net-next v13 14/15] net: phy: dp83867: Use
+ genphy_loopback_no_speed()
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-s2500-mac-phy-support-v13-6-a2908fad2693@onsemi.com>
+Message-Id: <20261202-s2500-mac-phy-support-v13-14-a2908fad2693@onsemi.com>
 References: <20261202-s2500-mac-phy-support-v13-0-a2908fad2693@onsemi.com>
 In-Reply-To: <20261202-s2500-mac-phy-support-v13-0-a2908fad2693@onsemi.com>
 To: Selva Rajagopal <selvamani.rajagopal@onsemi.com>, 
@@ -108,11 +108,11 @@ Cc: Selva Rajagopal <Selvamani.Rajagopal@onsemi.com>,
  Jerry Ray <jerry.ray@microchip.com>, 
  Ciprian Regus <ciprian.regus@analog.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796233065; l=1002;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796233066; l=1434;
  i=Selvamani.Rajagopal@onsemi.com; s=20260531; h=from:subject:message-id;
- bh=wv+YHehYHQ4B33a6sZOBUor3PVJaq0HZzNZsRduCpnM=;
- b=2EnnMRMEu0m2npS0ePILrPUVUqZLS95LDx4v3rzLX4V1oZKSTeZvA+87+fiDJY05RQ9RGniP+
- ixEHvd4GV8FB5FOhhCkCjRiwSJFY4/nBSW1wZUOs5zqdNEsbQkj8+xj
+ bh=6WrC+2Z9ZXcehynbUzNcp2gavOcG7S3SKpgerJ0nHRk=;
+ b=p7CbWboh3Z3aW0P/NxM7vb4GPWXZ/y8DBFxt0MUR6N10R2dxZM5w1R+2pmnh3clnxEkSKz0nU
+ ATdSU3HOOy1AIJctHeOQ3rtSLiQ88mEd1nmCLvESukCxqon4iNt7XyL
 X-Developer-Key: i=Selvamani.Rajagopal@onsemi.com; a=ed25519;
  pk=5QRdM0HS/LGWWcUZZ9hVfZ+qbPQGZCumcTXOiN7Fyug=
 X-Endpoint-Received: by B4 Relay for
@@ -123,12 +123,9 @@ Content-Transfer-Encoding: 7bit
 
 From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
-Add the PTP_1588_CLOCK_OPTIONAL dependency to ADIN1140. A following
-patch makes OA_TC6 depend on it, but "select" ignores that, so
-ADIN1140 built in with PTP_1588_CLOCK=m would link-fail on
-ptp_clock_register().
+Replace dp83867_loopback() with genphy_loopback_no_speed(), which
+does the same. No functional change.
 
-Reviewed-by: Ciprian Regus <ciprian.regus@analog.com>
 Signed-off-by: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
 ---
@@ -140,21 +137,38 @@ changes in v11
   - Moved the vendor changes into its own patch.
   - New patch in v11.
 ---
- drivers/net/ethernet/adi/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/phy/dp83867.c | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/drivers/net/ethernet/adi/Kconfig b/drivers/net/ethernet/adi/Kconfig
-index bdb8ff7d15da..120a52e6b283 100644
---- a/drivers/net/ethernet/adi/Kconfig
-+++ b/drivers/net/ethernet/adi/Kconfig
-@@ -29,6 +29,7 @@ config ADIN1110
- config ADIN1140
- 	tristate "Analog Devices ADIN1140 MAC-PHY"
- 	depends on SPI
-+	depends on PTP_1588_CLOCK_OPTIONAL
- 	select ADIN1140_PHY
- 	select OA_TC6
- 	help
+diff --git a/drivers/net/phy/dp83867.c b/drivers/net/phy/dp83867.c
+index b4b4931c6f8c..dc00484c6c7a 100644
+--- a/drivers/net/phy/dp83867.c
++++ b/drivers/net/phy/dp83867.c
+@@ -1057,15 +1057,6 @@ static void dp83867_link_change_notify(struct phy_device *phydev)
+ 	}
+ }
+ 
+-static int dp83867_loopback(struct phy_device *phydev, bool enable, int speed)
+-{
+-	if (enable && speed)
+-		return -EOPNOTSUPP;
+-
+-	return phy_modify(phydev, MII_BMCR, BMCR_LOOPBACK,
+-			  enable ? BMCR_LOOPBACK : 0);
+-}
+-
+ static int
+ dp83867_led_brightness_set(struct phy_device *phydev,
+ 			   u8 index, enum led_brightness brightness)
+@@ -1291,7 +1282,7 @@ static struct phy_driver dp83867_driver[] = {
+ 		.resume		= dp83867_resume,
+ 
+ 		.link_change_notify = dp83867_link_change_notify,
+-		.set_loopback	= dp83867_loopback,
++		.set_loopback	= genphy_loopback_no_speed,
+ 
+ 		.led_brightness_set = dp83867_led_brightness_set,
+ 		.led_hw_is_supported = dp83867_led_hw_is_supported,
 
 -- 
 2.43.0
