@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195762;
-	b=VjfrU/uiUkyRkGNF9R8LULFCysvMCnedVEdi1kQhxx75SHPu0q789FNfil07OddXlWrq
-	 nehLAVhPJlJ7ly7+QdfCZQEiZSSYEMcawcvBxrJCS6T4TZiMOU+hoBZEPjeSrxnBJVhyP
-	 5BUVy143dXhGfIr6ePDftMt59C8qbwqFlEab2rqRyZ4/B9TPghzR6W6fdGRiQNXEvzApJ
-	 7Z3aYtBexxim3jOhwIKpqhlRJvvHSloYpwJ7ZmPuM2UbvBRJxPuTZc2IvpJG/9vYgc9eO
-	 2egy1fZYV8oGPTXjSaS24dGCX8BTF6HmB9vnR+WCLMeegzCljfP1ym2gBD6cF6wpgSA==
+	t=1796195793;
+	b=qMy3X4ieV8Bgz7io5kMDJvLBieS52OZhusifOeyFeCeEa69z0nDkV6c+P3lB+KidhW6u
+	 vDgRQRUu0BZ32DtWgW/70cP96hsMPLjDyLT5RCVwQXrhkQGx3St3yxlTqzdPjmg+oswlF
+	 Qwbmbd+qwKYtk0NT/jgFZGm98hgZitNtYGozzkqgt/kT/dye1QJimtmdkiPGbyhTUU0Aj
+	 sFT8RLzfxlYbk/mxmnVnQRw/ribOww+P9YnmqQXlhczODO7P2QiAGrjEhHVNx5nNeWDph
+	 K5cpVTDRPgdMkMJJ+2qp/uRWAOpvpDD0eMNRiatLQaxXoYnu4u7/fm91im+eAPN8GQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195793;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=s9hqUk3uwFIZh5vig8LJ2ocQ+0sV4DQ1qAjFxEUXHyk=;
-	b=tJX4DrS6If8FX6y2i6zvUIo6HBJscijxxeZ3YgQE1HpAIdiwX6OHOMIJY8MN7560etbb
-	 0xyqTmbw1+YExbY1CEoVT/QbspSyMhk3ZjMby/o8vT/KXXu1JAWFeUb1rYgSFs1NKPfZ8
-	 /mOPKzZCqzMrG8BaFIGWlnNv6TNSNRWL168QhAHPM5U+YEi4daVaQyImzrc7hhJj05GgT
-	 Sje8WGIfJQhXhNWvMAmK9wX1DhXoMLzrBuBFEfcYi3JV7Z9hRa9clKb+n3QV9uA3lyEVS
-	 rIzGiwKPpQPHC6TjifEa7fkLfCKALTMV0FxbhUh1I7bdZOMpk8otCTqobBVLURUGLqw==
+	bh=UVsm2WEtOuNpi1/S4cvnb5D7lB213ynicm+X5K6OvMQ=;
+	b=UcKbN80Jp9zVyOwjKHiL5mv8jRWSIyEikNjjZtRTOwX8UL/RSuG3CzGQoNf559hWXnMU
+	 uhtHg9sau0keYhhWm01TYJJvIqeE6U0TZeYj3TfK5x+JX/KeaYVvydpXkaWW5TJeNpETM
+	 7VHOy/4YTFeGbW+rxahur30mK3IDQYyzoS3cPWGUj33DKBz+iW/TDAkbNuPmVKh7k++QG
+	 8Y0PQ6kwrgIEFY6cg5H6Q0omDdbfIa6cdh+7nzZgkjhha3S7szL1lpzaIUw9jp9DbHhQ4
+	 EQ/LOx0aNp36sVvea/PNVY7aXag5+Ukf4iVhwWbKLdg59nIYjVsOgf6xdgiAZ8uAkHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TawOVGjh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ooxpp/RH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1773B606A333
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 07:16:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B631606A6A6
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 07:16:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TawOVGjh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80AC11F00896;
-	Wed,  2 Dec 2026 07:16:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ooxpp/RH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B7F71F00897;
+	Wed,  2 Dec 2026 07:16:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796195761;
-	bh=s9hqUk3uwFIZh5vig8LJ2ocQ+0sV4DQ1qAjFxEUXHyk=;
+	s=k20260515; t=1796195793;
+	bh=UVsm2WEtOuNpi1/S4cvnb5D7lB213ynicm+X5K6OvMQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TawOVGjhmXQWOZUeetEVh97ZtkkQ7zJkLp6eHOBMMY/j+KqfANVvKMrXXm8G/GdCl
-	 eTinpXSBtma6NYVTGMlZVMF9Z9J5cHAl8CZaxtZkmoyraz4r2zEPyS1VXOl4leO9Vl
-	 njemlKjuaGesGJUfiew+LCPKeo2jSSinJs9DjW3sw/t0LUcaM+/eaV88zbHjRVzQeQ
-	 LkrXeESWcwxy6brAY03jxOeICllJhWe4OzP5bwo2kfTtEULHF6T81dVIMhpKBrRdjV
-	 6a4earH7GyhPkOPxfx/2b9c4nyq/YpBZSyFtekzeUEQSFiQ4oWVWx1eJY0Q1mr7IIy
-	 HdV83yE3L3eJw==
-Message-ID: <sashiko-outbox-245042@kernel.org>
+	b=Ooxpp/RHHV6BMIcUbxsaTU4jT0Rmi62LKFJbdRJgNp4y5Jjd4sLLQWreol/hKml77
+	 PajfHuEuRGkVFRGu69xCEHnGFq99P14+ZEo3sJD9s86UL/n7CESqqQQvsGNz0duhet
+	 lrmwE9TdpAvo8s/kmIWa8EkWTErnsf9Yzh7azUUbk8yYUxtpjPDIPtN9a1PvLXFtEY
+	 TEcZcM9OqLnR+KQ+eemNUVinVeOxkQgZAkF8ZrIne8wwSS9cPwuT8KJKQdC+XzaEzp
+	 ETm/g7Dy/RuxGEUl04jmuM/HO7VNHgNUdJDNmLMuNlRMe4L26Q3FI9HVdD1aUIUUfw
+	 lKflY/NukXBkw==
+Message-ID: <sashiko-outbox-245044@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 08/18] iio: adc: at91-sama5d2_adc: adapt the driver
- for sama7d65
+Subject: Re: [PATCH v7 13/18] ARM: dts: microchip: sama7d65: Add ADC node
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Varshini Rajendran" <varshini.rajendran@microchip.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261202070458.87970-9-varshini.rajendran@microchip.com>
+In-Reply-To: <20261202070458.87970-14-varshini.rajendran@microchip.com>
 References: <20261202070458.87970-1-varshini.rajendran@microchip.com>
- <20261202070458.87970-9-varshini.rajendran@microchip.com>
+ <20261202070458.87970-14-varshini.rajendran@microchip.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 07:16:01 +0000
+Date: Wed, 02 Dec 2026 07:16:32 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,72 +60,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] iio: adc: at91-sama5d2_adc: channel 0 misclassified as
-  touchscreen on sama7d65
-- [High] iio: adc: at91-sama5d2_adc: temp channel scan_index exceeds
-  max_index
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ARM: dts: microchip: sama7d65: deprecated
+  fixed-regulator-vddout25 node name
 --
 
-commit cbf4642d17b27b4bed86ec8eb7a607a2edb01be3
+commit 6b30d13d338b63661794c7a6b5febb0f40d16520
 Author: Varshini Rajendran <varshini.rajendran@microchip.com>
 
-iio: adc: at91-sama5d2_adc: adapt the driver for sama7d65
+ARM: dts: microchip: sama7d65: Add ADC node
 
-This commit adds platform configuration, temperature sensor calibration
-layout, and a device tree match entry for the SAMA7D65 ADC.
+This commit adds the ADC controller node and the vddout25 2.5V reference
+voltage fixed regulator node for the SAMA7D65 SoC.
 
-> diff --git a/drivers/iio/adc/at91-sama5d2_adc.c b/drivers/iio/adc/at91-sa=
-ma5d2_adc.c
-> index 604434fec2ba9..7403d62e8120b 100644
-> --- a/drivers/iio/adc/at91-sama5d2_adc.c
-> +++ b/drivers/iio/adc/at91-sama5d2_adc.c
+> diff --git a/arch/arm/boot/dts/microchip/sama7d65.dtsi b/arch/arm/boot/dt=
+s/microchip/sama7d65.dtsi
+> index dfac17e34e651..c35f27615bc49 100644
+> --- a/arch/arm/boot/dts/microchip/sama7d65.dtsi
+> +++ b/arch/arm/boot/dts/microchip/sama7d65.dtsi
 [ ... ]
-> @@ -766,6 +775,23 @@ static const struct at91_adc_platform sama7g5_platfo=
-rm =3D {
->  	.temp_calib_layout =3D &sama7g5_temp_calib,
->  };
+> @@ -95,6 +96,15 @@ slow_xtal: clock-slowxtal {
+>  		};
+>  	};
 > =20
-> +static const struct at91_adc_platform sama7d65_platform =3D {
-> +	.layout =3D &sama7g5_layout,
-> +	.adc_channels =3D &at91_sama7g5_adc_channels,
+> +	vddout25: fixed-regulator-vddout25 {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "VDDOUT25";
+> +		regulator-min-microvolt =3D <2500000>;
+> +		regulator-max-microvolt =3D <2500000>;
+> +		regulator-boot-on;
+> +		status =3D "disabled";
+> +	};
 
-[Severity: High]
-Does leaving touch_chan_x, touch_chan_y, and touch_chan_p zero-initialized =
-in
-sama7d65_platform cause single-ended voltage channel 0 (scan_index 0) to be
-treated as a touchscreen channel?
-
-In at91_adc_probe(), bitmap_set() unconditionally sets those indices in
-st->touch_st.channels_bitmask, marking bit 0 as a touchscreen channel.
-Enabling channel 0 together with any other channel then fails with -EINVAL =
-in
-at91_adc_update_scan_mode(), while enabling buffered capture on channel 0
-alone causes at91_adc_current_chan_is_touch() to return true and call
-at91_adc_configure_touch(), writing touchscreen settings to layout->TSMR
-(offset 0x00 in sama7g5_layout, which aliases the CR control register).
-
-> +	.nr_channels =3D AT91_SAMA7G5_SINGLE_CHAN_CNT +
-> +		       AT91_SAMA7G5_DIFF_CHAN_CNT +
-> +		       AT91_SAMA7G5_TEMP_CHAN_CNT,
-> +	.max_channels =3D ARRAY_SIZE(at91_sama7g5_adc_channels),
-> +	.max_index =3D AT91_SAMA7G5_MAX_CHAN_IDX,
-
-[Severity: High]
-Does setting max_index to AT91_SAMA7G5_MAX_CHAN_IDX (25) leave out the
-temperature channel in at91_sama7g5_adc_channels, which has scan_index 31
-(AT91_SAMA7G5_ADC_TEMP_CHANNEL)?
-
-at91_adc_update_scan_mode() and at91_adc_current_chan_is_touch() pass
-max_index + 1 (26) to bitmap_subset().  When userspace enables buffered
-capture with in_temp_en and in_timestamp_en, only bit 31 is set in
-active_scan_mask, so the lower 26 bits are all zero and bitmap_subset()
-treats the active scan mask as a subset of st->touch_st.channels_bitmask.
-at91_adc_buffer_prepare() and at91_adc_buffer_postdisable() then take the
-touchscreen path and call at91_adc_configure_touch(), writing to offset 0x00
-(CR).
+[Severity: Low]
+Should vddout25 use a generic regulator node name such as regulator-2v5 or
+regulator-vddout25 instead of fixed-regulator-vddout25?
+Documentation/devicetree/bindings/regulator/fixed-regulator.yaml expects
+node names matching ^regulator(-[0-9]+v[0-9]+|-[0-9a-z-]+)?$ and marks
+other node names as deprecated.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202070458.8797=
-0-1-varshini.rajendran@microchip.com?part=3D8
+0-1-varshini.rajendran@microchip.com?part=3D13
