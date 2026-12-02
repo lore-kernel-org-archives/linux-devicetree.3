@@ -1,76 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796198118;
-	b=WkdwjjsboykyfT2XgbyaAZEnGVxo1SFc7/dQN//pYl2MMn2CRtTc6KUt5DNRqF4F7H2J
-	 Ggsq0eO9AEZsuDaRPLezU4Q83GQiQPTeoENtsFG0djBUWs3IbHNUDbz0J+u94y4kwOyWF
-	 cIVoS+cL+YLpV69Zj/XmVJ3G9X5zOnayeKEK3+N/ZCo7XEQIx5gbzJpxX01DT05dW4Yza
-	 8s5M+xLVljcHtp/zr5jOVyzDefZhg1uHjXNXNpSfXpxblG6PU6vFT9sl1R/SY9m/XXtgz
-	 DOz8FNMAjuu1yGxsnVJMiya1CIyNAeZfQqifU5uGICVEOQBNmu5rvz+jTLIV1AWyLeQ==
+	t=1796198145;
+	b=QERoSVPZzrUWRwdbvjzy+syZkoe3pxcQ76QLd9wKfXJSBJcPnipT2C7k4Rv4H1qhS+IO
+	 9ZwGeMpzAQJBgfC5HxjXwglfP3W8fLbhZTG9Tl/VGpIXGKzJosymxcyw4UAvj6UsCDU/b
+	 BtUn75fVh8BoqysF1CX+qn2cNKd3V5qjWMxqe7+8/+3VJGG+ZGWiw/s99Y52YDFkmFisl
+	 fi3CNZhaiQfPF7iC3YCI/xaJu44GHLxvZ6JDDCDk/ab4zeJQ/sKTNy3dR3CvYnd0dxC9W
+	 lCjlGcfGcObtNdIk9fzfyF6fOAOMVNTGpD3uXUg+GpC3J9g6ChIa3zmTl3Q9UmBir/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796198118;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=tL0LE8ERlqVjZM50f/FaNbWLqu9xPQ3srLyxZVVtYCU=;
-	b=z9hPsdAGtw7CdKHJfjiI01HbmXqKiMdEC1QF9z+ywWf5uTV9oNRRBtMWtz60xAAfKAMs
-	 nsat+/aGctTN9eP1Xi9exRjEcA1dOjMn4n89k7t9on2lqlxT2BCdBelSSPFbCKGqOm3Ag
-	 9yS78R2ZlvK7fj2UMPzokCZKAzBUHboIS05ZANjWqUQR1vwiFhX9xiGBkqnoG2k/NE/BB
-	 UUG6syi4NN+Xr9+cd9YzP+sAPX3XOKyiIGfUZuqI3PAexTzmSkHdFeOh5ba+LaqReuFzJ
-	 KFPwMqDQGEsdkFNsWTql7A04Ezhy48sZW6au80qdIE/oLOqCIRFtpFE5ukc5sVLOKmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198145;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
+	 X-QCInternal:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=g4CBZGFbWD9Vn7/+70YO2tTTlUUR/uYVZrzG0GMGX1M=;
+	b=1Sa8KUftMcvVTIHYC6hS0NWiUx9RwJRpY//dsQ83Tc2Iad57WquiUmgO5XPBrqRBMMvf
+	 YZbz1CgTA79n7hLI9FoNydQlJe/qvrarA0qRE3Kf5Mod56s/Wz1MYO/XuK3LyQMoi1yNl
+	 yVlPgvur69u8OtxYS4mnodxqGd1SaJhwjuy/YbjxQoIysf/RebDm3sjZeUz7tUVsmvk2i
+	 lNUw+A+4QF32ZgHyOeeA0iBkA+QW/s1PpCHMAsqhg5EkVJVU9vpUnIh5+1osZmtfOec98
+	 w4bLzzn7FeAK/fwwKaU1vvbwJQUurQFtE0ak6H52iigQiQ4c2fmGABXirFTdd9nxfNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.42
-Received: from mail-ua1-f42.google.com (mail-ua1-f42.google.com [209.85.222.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KQ1nRDlJ;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 237D1606A31A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 07:55:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 237D1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ua1-f42.google.com with SMTP id a1e0cc1a2514c-9828fee1b4bso4175032241.3
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 23:55:16 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796198116; x=1796802916;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tL0LE8ERlqVjZM50f/FaNbWLqu9xPQ3srLyxZVVtYCU=;
-        b=bo3rQSWvbaSuWUtRmv2v5TuTB2lcIpuCkxwfstt61vO0/oiJZ4SnH02Iidn+h+HFiU
-         UuRVY/ecitfjhEXuGqoukQkYC12rPS5kYOCZJHzO1ol2ugt7fOIRs32RQdDldAt3y76z
-         ePZgZOIKGFy/5Ef3q57grFGOezgrhMUDbQwum/OAwqHLLawGIev0e5pWSBq+4s+eumZL
-         KQ6kPnToZD4l8GfkevyFI42CaoTx+v+oXa6jIWYtN52nhgx92oVer0VF4wjzJeK1AED4
-         G65CcwOK/LFcl40XqYuxcCyfM8XeHiLiACF6G5v+bbk42MTJkaCqimhg1H3YkBZSD4ti
-         9Wdw==
-X-Forwarded-Encrypted: i=1; AL+hErEnm2+IOQBVNXaACuD9KkVnus+qEw4Ima7ZaeRCsAIhq0C3P48oKU0O1xX+iKiCHJqC8j1GD8vmTGzY@vger.kernel.org
-X-Gm-Message-State: APuU4Z+GG9cLCbQPu/hZLY6gh7x4YX7rwSPXJ+aFGJaq7NjIJn3d1eVc
-	sEBVxzWypf2YWi+lkImjx/w6Uxjkt9qbOl+vtQVOFGnWUmkug+R7IOaBV6ii3Oi/
-X-Gm-Gg: AZFdTZdxdclZchF5YCM5bp6SqEkPOx7/YYnq17+An6E76DxkxlPLpG3Gwdx+yKN3dGD
-	FISTsJGPKTHcsB1ESizhSjN0RF2s/dHtui4I8Ozm9CcqjJ+AB9XisUVieIhqa4WIFIssc19HF1m
-	dOxSS8nNyRgftCwWEYeTt/N25QIZZ5/cBJseHdMzyYWf6aGYumK7bEkVnoWGAP3UyRh1IrhPKK0
-	fFggarHU4ipU4B6lTXzrnuWY56uy7UFfsh1UF6Uo2A4+lroIG+qPfoW45ul7uKDnqjynEUSxnbU
-	W4xOGyQP1BIgdcqPgB9qOQKuJdD9HhYFvO2P2eG2R7gFv8Ri9l1fj2pqJHuf/KIcH7oyGCbzaWG
-	cwuqHjA2c/iu6M970XeN4hJHj4ywNqMt1E52UQ80MMylfm1mDSVFMEdiUuRdKYDj+aFohv4vo9T
-	1hJJ8K6ETR4+XOXV1Vq9YwaZhjHA6y2RcbNcBNE1FT52DIiiXqLuXXCz7YRkGvKtJE8Wont7QRd
-	Hs3WPUYWgPI+YBZjCWSKZjr/q0/lyV4ft1uuBFXXymyDSCpLtffjWfZweMS1N2iChWraaYjuGuA
-	jn6hPAXkmiFkK8OQws1gV1NBxPCHP5/Pkxb/sb8YzjQ6iqRaDtC7SenaiGXFB+VUlA==
-X-Received: by 2002:a05:6122:d91:b0:5ea:b1f5:a657 with SMTP id 71dfb90a1353d-5ee8aeb4a46mr26572315e0c.7.1796198115881;
-        Tue, 01 Dec 2026 23:55:15 -0800 (PST)
-Received: from mail-ua1-f53.google.com (mail-ua1-f53.google.com. [209.85.222.53])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b4335e1sm40035816e0c.1.2026.12.01.23.55.15
-        for <devicetree@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 23:55:15 -0800 (PST)
-Received: by mail-ua1-f53.google.com with SMTP id a1e0cc1a2514c-99e145569c6so2978217241.2
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 23:55:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEvUVXr4Z9xnHnLNN2ISjAVmtJ0doKqhrn0T4BaDJCU+nHDgPLjLE6F70ob3XfGvx6hNhA6hSTw6UYs@vger.kernel.org
-X-Received: by 2002:a05:6102:374c:b0:7c1:75c5:c4c with SMTP id
- ada2fe7eead31-7d739570939mr23187905137.25.1796198115011; Tue, 01 Dec 2026
- 23:55:15 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6550A606A322;
+	Wed,  2 Dec 2026 07:55:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6550A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KQ1nRDlJ
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p81T3576326;
+	Wed, 2 Dec 2026 07:55:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=g4CBZGFbWD9Vn7/+70YO2tTTlUUR/uYVZrz
+	G0GMGX1M=; b=KQ1nRDlJYuevpSAS+knrUFK2eAYns8w20gev+PM0/3g7mCsFagW
+	SwlJHWOkzQowE0rfU3kGhbZASdc4SBe6OgCeJYT3kPXprS7R3xzZTzMYe1QnAm6o
+	aWTVNpll354Gi5eIk/lwbes2i9BSRmccUAuzmUTcKxMMTaFQosVteFMm5UAReQck
+	4RAsv+ygaDv04ZUakfR14KGpLwHodzHnTtMlmBugtN6t0c2KiSrpGa8d7TjNqp8J
+	1xuWaE/u7bYPOlJplxWUb/QHCP1nl1mmYAeC10G6/sqj6+i9pGSNVUVA3w2fj49z
+	xPloaNJUE5O31DbL7LubYMxKlIT8cUEHhTA==
+Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja3aj2sxd-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 07:55:16 +0000 (GMT)
+Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B27pFZY3246643;
+	Wed, 2 Dec 2026 07:55:13 GMT
+Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-mohis-hyd.qualcomm.com [10.147.253.64])
+	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B27tD3T3251437
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 07:55:13 +0000 (GMT)
+Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4840500)
+	id 808F465D; Wed,  2 Dec 2026 13:25:12 +0530 (+0530)
+From: Mohit Sharma <mohit.sharma@oss.qualcomm.com>
+To: Srinivas Kandagatla <srini@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Mark Brown <broonie@kernel.org>
+Cc: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
+        Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        Joerg Roedel <joro@8bytes.org>, Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org,
+        Mohit Sharma <mohit.sharma@oss.qualcomm.com>
+Subject: [PATCH v2 0/4] Fix Shikra q6apm DAI under KVM/EL2
+Date: Wed,  2 Dec 2026 13:25:08 +0530
+Message-Id: <20261202075512.3112173-1-mohit.sharma@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,129 +92,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
- <CAMuHMdVeX=6DCLv5GZo1UFU2Nn1Y4zGxCMovxyQGefO+JpuZ8w@mail.gmail.com> <20261202022652.GA372687@killaraus.ideasonboard.com>
-In-Reply-To: <20261202022652.GA372687@killaraus.ideasonboard.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Wed, 2 Dec 2026 08:55:03 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdU5mXQ3g1d-vtGqQoJR7c=O2yECMuvPOURwfPChH-FFgw@mail.gmail.com>
-X-Gm-Features: Aa3M54pL7IFZRuvhqLJsMOP67ofSpFMM75sedAKRQJa5CoFs3Cv0mlTLf6YJLjY
-Message-ID: <CAMuHMdU5mXQ3g1d-vtGqQoJR7c=O2yECMuvPOURwfPChH-FFgw@mail.gmail.com>
-Subject: Re: [PATCH v4 00/13] media: rcar-fcp, vsp1: Enable on R-Car X5H
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Paul Elder <paul.elder+renesas@ideasonboard.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Magnus Damm <magnus.damm@gmail.com>, Ulf Hansson <ulfh@kernel.org>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>, linux-renesas-soc@vger.kernel.org, 
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-media@vger.kernel.org, Phong Hoang <phong.hoang.wz@renesas.com>, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Authority-Analysis: v=2.4 cv=Y7xtIReN c=1 sm=1 tr=0 ts=6b0fcee5 cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=FdZBeAntQVJhsXRJsjQA:9
+X-Proofpoint-GUID: yy6r1hri97fnMsc3AbHTOdMvoLfnIPwg
+X-Proofpoint-ORIG-GUID: yy6r1hri97fnMsc3AbHTOdMvoLfnIPwg
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzMSBTYWx0ZWRfX+/uX8wHWGeiY
+ YPCeFlhgEisNRNamfbttxEVj/7ftJImzpXOvDdKWMhBoa6cNtYyYEScG3IIG/lc21D3wsAN5AyI
+ rKjGHCpt8eI/1GMuAEZ+LWMMrx1hEuw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzMSBTYWx0ZWRfXyrYD1HZ4AO7O
+ RtVeNnJU1xVji5br5FGuYP0J39hhO88nLkr8K+39HfTBbXsK5usmJAQ2a7E7bk0tLKx4AIn8XYo
+ 99NvkSC7aFrruMSSRfKdFEPQRtV6UdXTba0NUJwmJO8eUm5LapOvcVakF3v6MV/Dd93qKQsDRBz
+ hUNIcy4qG3eJV4v4RkznOgldpceKEyVgequFy0QCbdHv63B8GnCX/s2XdClyKhOI4sis+3t0pzA
+ mQIRbvBq7BzKSBV6Rj9N1TnKA0HU2x3Tm6NYnY2aDEcj+NoQHrHacF1wt0z3rzxwWwDwKYQBrCg
+ WR6wXWs82/5BpbNcuge6yQQIpznwWUJuFNcS//Vd/MTu2s+59qz0rfq6MiKVLxCMpS3YqKnXCRw
+ LFwnJZxSWHrKO6LnesyshOozbo7x6GQQOXuztrbR+S5ppiY+6cHpefBjP6peEaYjOHH+wS0xEDN
+ 9R0s5QkXPs5jMZP3Z1g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 suspectscore=0 malwarescore=0 clxscore=1015 spamscore=0
+ phishscore=0 priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020031
 
-Hi Laurent,
+Shikra's q6apm DAI is hosted on the modem DSP. In the hypervisor
+configuration its shared memory is assigned directly, but when Linux runs
+at EL2 it owns the apps SMMU and the audio stream must be described and
+mapped there. Using the normal translating domain causes context faults
+because the firmware consumes SID-tagged physical addresses.
 
-On Wed, 2 Dec 2026 at 03:27, Laurent Pinchart
-<laurent.pinchart@ideasonboard.com> wrote:
-> On Thu, Nov 12, 2026 at 02:37:46PM +0100, Geert Uytterhoeven wrote:
-> > On Mon, 9 Nov 2026 at 14:34, Paul Elder wrote:
-> > > This series is based on Geert's
-> > > "topic/rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-v4-rebased" branch [0].
-> > > A branch including this series is available here [1].
-> > >
-> > > This series enables the FCPV{B,I,D} and the VSP{B,I,D} blocks on the Renesas
-> > > R-Car X5H SoC.
-> > >
-> > > This has been tested on an Ironhide with the vsp-tests test suite [2].
-> > >
-> > > Full summary:
-> > > /dev/media0 (VSP2-D (a)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > > /dev/media1 (VSP2-D (a)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > > /dev/media10 (VSP2-I): 157 tests: 150 passed, 0 failed, 7 skipped
-> > > /dev/media11 (VSP2-I): 157 tests: 150 passed, 0 failed, 7 skipped
-> > > /dev/media12 (VSP2-I): 157 tests: 150 passed, 0 failed, 7 skipped
-> > > /dev/media13 (VSP2-I): 157 tests: 150 passed, 0 failed, 7 skipped
-> > > /dev/media14 (VSP2-B): 127 tests: 116 passed, 0 failed, 11 skipped
-> > > /dev/media15 (VSP2-B): 127 tests: 116 passed, 0 failed, 11 skipped
-> > > /dev/media16 (VSP2-B): 127 tests: 116 passed, 0 failed, 11 skipped
-> > > /dev/media17 (VSP2-B): 127 tests: 116 passed, 0 failed, 11 skipped
-> > > /dev/media18 (VSP2-B): 127 tests: 116 passed, 0 failed, 11 skipped
-> > > /dev/media2 (VSP2-D (a)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > > /dev/media3 (VSP2-D (a)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > > /dev/media4 (VSP2-D (a)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > > /dev/media5 (VSP2-D (b)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > > /dev/media6 (VSP2-D (b)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > > /dev/media7 (VSP2-D (b)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > > /dev/media8 (VSP2-D (b)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > > /dev/media9 (VSP2-D (b)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > >
-> > > The last patch checks the device revision and prints it, which is useful
-> > > for debugging but is unnecessary processing for driver operation so it
-> > > is marked as DNI as well.
-> > >
-> > > In v3, most of the patches have become DNI because they depend on wip
-> > > cpg and mdlc driver work. The non-DNI patches are targets for immediate
-> > > upstreaming though.
-> > >
-> > > In v4, thanks to Geert's new rebased branch, all the clocks and power
-> > > domains that were in DNI limbo have now graduated from DNI status.
-> > >
-> > > [0] https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-drivers.git/log/?h=topic/rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-v4-rebased
-> > > [1] https://git.ideasonboard.com/epaul/linux/src/branch/epaul/v7.4-rc1/x5h/vsp/fcp
-> > > [2] https://git.ideasonboard.com/renesas/vsp-tests/src/branch/epaul/fix
-> > >
-> > > Signed-off-by: Paul Elder <paul.elder+renesas@ideasonboard.com>
-> >
-> > Thanks for the update!
-> >
-> > > Changes in v4:
-> > > - Change the clocks in the dt nodes to use SGD1 instead of SGD4. (see
-> > >   patch 1 for details)
-> > > - Removed "clk: renesas: r8a78000: Add clock for FCPV and VSP for SCP FW SDKv4.36"
-> >
-> > And it still works without providing these clocks because the fcpv
-> > and vsp2 drivers do not manage clocks, right?
->
-> That patch added the SGD4 clocks as fixed clocks.
->
-> On X5H, the FCPV uses both the SGD1 and SGD4 clocks. The documentation
-> doesn't tell what each clock is used for, but the FCPC documentation
-> indicates that SGD1 is the AXI clock and SGD2 (FCPC uses SGD2 while FCPV
-> uses SGD4) the APB clock. I assume SGD1 is the AXI clock for FCPV as
-> well, and SGD4 the APB clock (for register acceess).
->
-> On previous generations, we only listed the MSTP clock in DT, as
-> documentation didn't mention any other clock. It may be that the
-> functional clock was used for both AXI and APB, but it may also be that
-> the APB interface used a different clock that can't be gated separately
-> from the AXI clock.
->
-> So for X5H, we decided to keep a single clock in DT, and list the SGD1
-> (AXI) clock there. SGD1 and SGD4 can't be controlled separately, so
-> listing both SGD1 and SGD4 would create complexity for no gain (as far
-> as I can tell). It would also cause failures with current SCP firmware,
-> which reference-counts those clocks separately. The SGD4 clock is
-> therefore not used in DT any more.
+Shikra also retains its reserved-memory carveout as the backing pool for
+the audio DMA heap. The EL2 overlay adds an IOMMU description over the
+base DTB, so the resulting DAI node contains both memory-region and
+iommus. Allow both properties while continuing to require at least one.
 
-How can it cause failures if no driver actually manages the
-clock(s)? ;-)
-This is now purely (unused) hardware description in DTS.
+Select an identity domain for the Shikra q6apm DAI. Also allow
+modem-domain q6apm DAIs carrying an IOMMU specifier to use the DMA/IOMMU
+path, while retaining SCM assignment for modem-domain DAIs without an
+IOMMU.
 
-> The situation is similar for VSP.
->
-> What's your opinion on this design ?
+The series is ordered as follows:
 
-OK.
+  1. Add the Shikra-specific compatible and allow both memory properties.
+  2. Select an identity domain for that compatible.
+  3. Add the compatible to the Shikra q6apm DAI node.
+  4. Select SCM or IOMMU operation from the presence of an IOMMU stream.
 
-Gr{oetje,eeting}s,
+The Shikra EL2 overlay is expected to provide the q6apm DAI SMMU stream
+description. That overlay change is maintained separately from this
+series.
 
-                        Geert
+Validated on a Shikra EVK booted under KVM/EL2. The q6apm DAI probes
+through the IOMMU path without the previous SCM/IOMMU mutual-exclusion
+failure, and playback and capture use the per-stream identity domain.
+
+Changes in v2:
+- Updated the patch subjects to follow the conventions used by the
+  respective subsystems.
+- Replaced the q6apm-dai schema's oneOf requirement with anyOf. The
+  Shikra EL2/KVM overlay adds iommus to a base node that already contains
+  memory-region, so the final node legitimately contains both properties.
+  The schema continues to require at least one of the two memory
+  descriptions.
+- Link to v1:
+  https://lore.kernel.org/all/20261119164705.1594066-1-mohit.sharma@oss.qualcomm.com/
+
+Mohit Sharma (4):
+  ASoC: dt-bindings: qcom,q6apm-dai: Add Shikra support
+  iommu/arm-smmu-qcom: Use identity domain for Shikra q6apm DAI
+  arm64: dts: qcom: shikra: Add q6apm DAI compatible
+  ASoC: qcom: q6apm-dai: Allow the mDSP IOMMU path
+
+ .../devicetree/bindings/sound/qcom,q6apm-dai.yaml        | 8 ++++++--
+ arch/arm64/boot/dts/qcom/shikra.dtsi                     | 3 ++-
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c               | 1 +
+ sound/soc/qcom/qdsp6/q6apm-dai.c                         | 9 ++-------
+ 4 files changed, 11 insertions(+), 10 deletions(-)
 
 -- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+2.34.1
