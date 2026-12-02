@@ -1,69 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225769;
-	b=ZZTmMqjOdIsuvspx95PXvEr97jI8XMuCgO0HMrXnceuvaIF/CEaGCOnjA3jqVfpvuDBu
-	 kAfsYIsGEcgTaEHFhbRXGPK/9W9a1w6h0I3khvOZilqH52E2iiXjb/l4JfaIjqCi07mGk
-	 onOFECcJ7j0Bq1f1m4o0qcKeeWrjNz3WeuDY3Ak8UYHk52cUNMm4Y1pIfMMHnFVWoWTSC
-	 KSCJgeW104/seg5isSKnsCap3gax0uq2lRRS/PoDNxZYUZvednKien6k/nTvBGk+R1Ia/
-	 dJLYons4ssAqVJRyHwOdoMQnGZ0e+lro8MOm8gI0EXLjd9BJbzUYAXfXW0TEaHJVXuA==
+	t=1796225849;
+	b=R3D8KcryOewOGA0dBMN8w8p3gWZC6SQDW2XdfZ4YLoTHh+5VytG7wEgZuwg//ccA8JM0
+	 gbvaU6ilWK0wTQMc+z7NJZDugZK3JWxmty3GEQeg7yt1Mw44ZRtb2kAhyoJjsxXQQPbDs
+	 91afKNql1pTEIDgUqBUYG4v3gWidupiaksebUd7Xk5XcId6oCP60LOTDImZZkg/TUgdTc
+	 dw3FRLksTOSZzOeKamQgljwJCjT4U66dM+5l/ep/sVIz0NuheH6wtGkVxk5cRA0AmOba7
+	 c5u28FWQYS6h26Up3LioHMNRgGbMUGnpZVYYt7FTCQGBHuWcO2EyTyh1pNvx40s/fgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225769;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uIVci+6EhLuoljffK23huRQ3+cVzvBivu7dolrievKM=;
-	b=jQxfSV5T3Z/BYBbC4OA9uDDcsiKSbVL0yyEVMenfvvNiUCS38MIU6kNsP8s+A1Ztd+5R
-	 Q2D8lKTV7uGI9S3xPAJII3O4KbfCO2PKHLZeLyJ13i477xLCTl2b7UOAsJ689493Kexx9
-	 6XomkfccxH7AgnkUQOrrKd5n3dBl7Dd9A+YPB/4Ec5thNDYglZ5HlOj9gIXa3bgOi2qgQ
-	 xE4b3pmacVuIz9lB+n2Ukgc6SiAZlJfZB5oco2cX8siGvmSSdaunKKSXqD0vYQssRFaHp
-	 KWFzjKap/7NvPi6gkTZqVIRYBB8xF0WkL+Jg1+vKMnegH97o6E6JJtpqFzbG8xExQbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225849;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=b0KLj/mHp8CFMP89ybdE/d340mwioMWq5I2pR7L5flA=;
+	b=IJo1n7KXYKEq5jfr3pxCrnNq8s31422KQ5nmZFQ64fEZ9yIHob6WjODCC/SP4aTzyJdn
+	 U6oHwftlEpIAfURnzvl/c+eo0ZSbjVPKGbsR0RDdLg1/TcKKgR+7Yj1sqWYeiaW2SSTQ5
+	 9L/UmmFB0HDSG7yoZ3Hfwg1VlVFi3PQ5AE6zQ/fIXLvIz127CqwX39zkT1UAlIwSCM1o5
+	 lRQLS70M2/CxM74osYE8Dapf0ZKsJ7DpDV2no2W7YdWWQmECUFkyWYne7L4JKhPk1U/cO
+	 4HHD41Od5ynxmqNeewFljkoveIA6uK2yh7o9Nod4Pn7ah/zRdcCIHbN9dD4oazvMnaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANk9yFJE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loeD3Scc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7932C606A335;
-	Wed,  2 Dec 2026 15:36:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 696E3606A31A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:37:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANk9yFJE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D08D1F00930;
-	Wed,  2 Dec 2026 15:36:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loeD3Scc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48A8A1F00925;
+	Wed,  2 Dec 2026 15:37:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225768;
-	bh=uIVci+6EhLuoljffK23huRQ3+cVzvBivu7dolrievKM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ANk9yFJEfJwpzEa3ZIWHJx0Cv/iOX1hoWHMV2OfwMCC37g6JKBSpJc9Ye3KoCV66t
-	 gspj+5Fkkvzhy8lr6Iif0J7/GfbqzjhxGwFAEGBmp836xU/CUGA3PpuA3aF56Nf2I9
-	 45QX1FMgeVzqDMx3zEq7vtw6eout7AHfc4RwqEfKa8cbIF4CShJ8Ip/Zh60fVXpO+F
-	 vfhdN92kL3Frvvu2Xsd4tSoukCENtzr5jgxl55d0CoKtfinIDDZnrmQOQGLgI3f1nx
-	 Vt58KUNQO4IMwf7dj63299OyLkrwZmDU9P2k/RhMz8uKRU0bBSNCwlH9W95q1SuIAD
-	 MNChxCCkxs2Hg==
-From: Jisheng Zhang <jszhang@kernel.org>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net-next v4 2/2] net: stmmac: Add glue layer for Synaptics SL2610 SoC
-Date: Wed,  2 Dec 2026 23:15:31 +0800
-Message-ID: <20261202151531.28480-3-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261202151531.28480-1-jszhang@kernel.org>
-References: <20261202151531.28480-1-jszhang@kernel.org>
+	s=k20260515; t=1796225848;
+	bh=b0KLj/mHp8CFMP89ybdE/d340mwioMWq5I2pR7L5flA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=loeD3Scct8oKsTS/0TL95L9ddQHh0E4Ll2kBGW/oym6X8BrE1fwvVOeMPey8cofzK
+	 JaQG1I2XgJbCIpjHULSPpB82nG9hy460sFJ6eLBu827aevxh7s0c+KHtcK7O0GKYZE
+	 BgIBKfEN+p599rfh2Nhlmrjd7HQ3MW518L876ILKJim4yFqSdJnGA+ivb2ZANrVv27
+	 NYlRgiOlheTztIlx4bZBDr/YQLgCRKXwdvU6yn1APGuySCk+sxsoXBKOya26UqemlW
+	 1uJpr+QzKCUnfF49O4tKI41LgjWa4eVlQ258ljBFSV+Nc2BmlpLGZBbnf7F15rLh95
+	 MB6Yu7jltE/Fw==
+Message-ID: <sashiko-outbox-246115@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 17/22] phy: cadence-torrent: unify link configuration
+ in the probe
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Benjamin Robin" <benjamin.robin@bootlin.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-17-0b493387347b@bootlin.com>
+References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+ <20261202-phy-cadence-torrent-ng-v2-17-0b493387347b@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 15:37:27 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,227 +60,173 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add dwmac glue driver to support the DesignWare-based GMAC controllers
-in the Synaptics SL2610 SoC.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] phy: cadence-torrent: missing return statement in
+  tp_configure_links()
+- [High] phy: cadence-torrent: A3 power-state timeout in
+  tp_dp_set_rate()
+- [Medium] phy: cadence-torrent: tp_phy_off() leaves PHY in reset when
+  already_configured
+--
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
----
- drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 ++
- drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
- .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 167 ++++++++++++++++++
- 3 files changed, 179 insertions(+)
- create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+commit d9682d304dc8f77ceb7780c5aacc3465f1589265
+Author: Benjamin Robin <benjamin.robin@bootlin.com>
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-index c6559e749c0c..79ffebcaba0e 100644
---- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
-+++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-@@ -310,6 +310,17 @@ config DWMAC_SUN55I
- 	  stmmac device driver. This driver is used for A523/T527
- 	  GMAC200 ethernet controller.
- 
-+config DWMAC_SYNA
-+	tristate "Synaptics SL2610 DWMAC support"
-+	depends on OF && HAS_DMA && (ARCH_BERLIN || COMPILE_TEST)
-+	select MFD_SYSCON
-+	help
-+	  Support for the Synaptics SL2610 DesignWare Ethernet MAC glue.
-+	  This configures the PHY interface through the system controller.
-+
-+	  To compile this driver as a module, choose M here. The module
-+	  will be called dwmac-syna.
-+
- config DWMAC_THEAD
- 	tristate "T-HEAD dwmac support"
- 	depends on OF && (ARCH_THEAD || COMPILE_TEST)
-diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
-index b16a456b730e..d132353e9403 100644
---- a/drivers/net/ethernet/stmicro/stmmac/Makefile
-+++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
-@@ -35,6 +35,7 @@ obj-$(CONFIG_DWMAC_STM32)	+= dwmac-stm32.o
- obj-$(CONFIG_DWMAC_SUNXI)	+= dwmac-sunxi.o
- obj-$(CONFIG_DWMAC_SUN8I)	+= dwmac-sun8i.o
- obj-$(CONFIG_DWMAC_SUN55I)	+= dwmac-sun55i.o
-+obj-$(CONFIG_DWMAC_SYNA)	+= dwmac-syna.o
- obj-$(CONFIG_DWMAC_THEAD)	+= dwmac-thead.o
- obj-$(CONFIG_DWMAC_ULTRARISC)	+= dwmac-ultrarisc.o
- obj-$(CONFIG_DWMAC_DWC_QOS_ETH)	+= dwmac-dwc-qos-eth.o
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-new file mode 100644
-index 000000000000..899b12842bff
---- /dev/null
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-@@ -0,0 +1,167 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Synaptics DWMAC platform driver
-+ *
-+ * Copyright (C) 2026 Synaptics Incorporated
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ *
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/module.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/of.h>
-+#include <linux/of_device.h>
-+#include <linux/of_net.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+#include "stmmac_platform.h"
-+
-+#define CTL_PHY_INTF_SEL	GENMASK(4, 1)
-+#define CTL_PHY_INTF_RGMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RGMII)
-+#define CTL_PHY_INTF_RMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RMII)
-+
-+#define SYNA_RGMII0_CTRL	0xa18
-+#define SYNA_RGMII1_CTRL	0xa3c
-+#define SYNA_TW_PORT_CTRL	0xa04
-+#define SYNA_MDIO_MASTER_SEL	BIT(4)
-+
-+struct syna_dwmac {
-+	struct plat_stmmacenet_data *plat;
-+	struct regmap *regmap;
-+	u32 rgmii_ctl;
-+	struct device *dev;
-+};
-+
-+/* Only one MAC can provide the shared external MDIO bus. */
-+static unsigned long syna_mdio_claimed;
-+
-+static void syna_dwmac_release_mdio(void *data)
-+{
-+	clear_bit(0, &syna_mdio_claimed);
-+}
-+
-+static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
-+{
-+	if (!dwmac->plat->mdio_node ||
-+	    !of_device_is_available(dwmac->plat->mdio_node))
-+		return 0;
-+
-+	if (test_and_set_bit(0, &syna_mdio_claimed))
-+		return dev_err_probe(dwmac->dev, -EINVAL,
-+				     "Shared MDIO bus already claimed\n");
-+
-+	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio, NULL);
-+}
-+
-+static int syna_dwmac_set_phy_intf_sel(void *bsp_priv, u8 phy_intf_sel)
-+{
-+	struct syna_dwmac *dwmac = bsp_priv;
-+	u32 phyif;
-+
-+	switch (phy_intf_sel) {
-+	case PHY_INTF_SEL_RMII:
-+		phyif = CTL_PHY_INTF_RMII;
-+		break;
-+	case PHY_INTF_SEL_RGMII:
-+		phyif = CTL_PHY_INTF_RGMII;
-+		break;
-+	default:
-+		dev_err(dwmac->dev, "unsupported phy interface %s\n",
-+			phy_modes(phy_intf_sel));
-+		return -EINVAL;
-+	}
-+
-+	return regmap_update_bits(dwmac->regmap, dwmac->rgmii_ctl, CTL_PHY_INTF_SEL, phyif);
-+}
-+
-+static int syna_dwmac_init(struct device *dev, void *priv)
-+{
-+	struct syna_dwmac *dwmac = priv;
-+	u32 mdio_sel;
-+
-+	/* Only the MAC providing the shared MDIO bus selects its master. */
-+	if (!dwmac->plat->mdio_node ||
-+	    !of_device_is_available(dwmac->plat->mdio_node))
-+		return 0;
-+
-+	/* Interface-control offsets identify the hardware MAC, unlike aliases. */
-+	switch (dwmac->rgmii_ctl) {
-+	case SYNA_RGMII0_CTRL:
-+		mdio_sel = 0;
-+		break;
-+	case SYNA_RGMII1_CTRL:
-+		mdio_sel = SYNA_MDIO_MASTER_SEL;
-+		break;
-+	default:
-+		return dev_err_probe(dev, -EINVAL,
-+				     "Unknown Ethernet interface register %#x\n",
-+				     dwmac->rgmii_ctl);
-+	}
-+
-+	return regmap_update_bits(dwmac->regmap, SYNA_TW_PORT_CTRL,
-+				  SYNA_MDIO_MASTER_SEL, mdio_sel);
-+}
-+
-+static int syna_dwmac_probe(struct platform_device *pdev)
-+{
-+	struct stmmac_resources stmmac_res;
-+	struct plat_stmmacenet_data *plat;
-+	struct syna_dwmac *dwmac;
-+	int ret;
-+
-+	ret = stmmac_get_platform_resources(pdev, &stmmac_res);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret,
-+				     "failed to get resources\n");
-+
-+	plat = devm_stmmac_probe_config_dt(pdev, stmmac_res.mac);
-+	if (IS_ERR(plat))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(plat),
-+				     "dt configuration failed\n");
-+
-+	dwmac = devm_kzalloc(&pdev->dev, sizeof(*dwmac), GFP_KERNEL);
-+	if (!dwmac)
-+		return -ENOMEM;
-+
-+	dwmac->regmap = syscon_regmap_lookup_by_phandle_args(pdev->dev.of_node,
-+							     "syna,syscon", 1,
-+							     &dwmac->rgmii_ctl);
-+	if (IS_ERR(dwmac->regmap))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(dwmac->regmap),
-+				     "Failed to get syscon regmap\n");
-+
-+	dwmac->dev = &pdev->dev;
-+	dwmac->plat = plat;
-+	plat->bsp_priv = dwmac;
-+	plat->init = syna_dwmac_init;
-+	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
-+
-+	ret = syna_dwmac_claim_mdio(dwmac);
-+	if (ret)
-+		return ret;
-+
-+	return devm_stmmac_pltfr_probe(pdev, plat, &stmmac_res);
-+}
-+
-+static const struct of_device_id syna_dwmac_match[] = {
-+	{ .compatible = "syna,sl2610-dwmac" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, syna_dwmac_match);
-+
-+static struct platform_driver syna_dwmac_driver = {
-+	.probe = syna_dwmac_probe,
-+	.driver = {
-+		.name = "syna-dwmac",
-+		.pm = &stmmac_pltfr_pm_ops,
-+		.of_match_table = syna_dwmac_match,
-+	},
-+};
-+module_platform_driver(syna_dwmac_driver);
-+
-+MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
-+MODULE_DESCRIPTION("Synaptics DWMAC platform driver");
-+MODULE_LICENSE("GPL");
--- 
-2.55.0
+phy: cadence-torrent: unify link configuration in the probe
 
+This commit moves PHY register configuration for both single-link and
+multi-link setups into probe and resume, and moves reset and DisplayPort
+link startup handling into the PHY power_on and power_off callbacks.
+
+> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
+nce/phy-cadence-torrent.c
+> index 9a2621fb3ac74..3b4d52ee7a531 100644
+> --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+[ ... ]
+> @@ -1065,6 +1089,13 @@ static int tp_dptx_set_power_state(const struct tp=
+_data *tp_data, u32 mlane, u32
+>  		mask |=3D PMA_XCVR_POWER_STATE_REQ_LN_MASK << PHY_POWER_STATE_LN(mlane=
+ + i);
+>  	}
+> =20
+> +	/* Do not got to power state A3 if already off */
+> +	if (powerstate =3D=3D POWERSTATE_A3) {
+> +		read_val =3D tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_POWER_STATE_ACK);
+> +		if ((read_val & mask) =3D=3D 0)
+> +			return 0;
+> +	}
+> +
+>  	/* Set power state A<n>. */
+>  	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_POWER_STATE_REQ, value);
+[ ... ]
+> @@ -1353,55 +1368,29 @@ static int tp_dp_set_lanes(struct tp_data *tp_dat=
+a, struct tp_link *link, u32 nu
+>  	/* update the number of used lanes */
+>  	link->num_lanes =3D num_lanes;
+[ ... ]
+>  }
+> =20
+>  /* Configure link rate as required. */
+>  static int tp_dp_set_rate(struct tp_data *tp_data, struct tp_link *link,
+> -			  struct phy_configure_opts_dp *dp)
+> +			  const struct phy_configure_opts_dp *dp)
+>  {
+>  	int ret;
+> =20
+> -	ret =3D tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, =
+POWERSTATE_A3);
+> +	ret =3D tp_dptx_set_power_state(tp_data, link->mlane, link->max_lanes, =
+POWERSTATE_A3);
+>  	if (ret)
+>  		return ret;
+
+[Severity: High]
+Will tp_dptx_set_power_state() time out waiting for POWERSTATE_A3 when a
+running DisplayPort link uses fewer than link->max_lanes lanes?
+
+tp_dp_set_lanes() holds unused lanes (link->num_lanes .. link->max_lanes - =
+1)
+in reset with PHY_PMA_XCVR_PLLCLK_EN cleared, and tp_dp_run() only brings
+up link->num_lanes lanes to POWERSTATE_A0.  When tp_dp_set_rate() passes
+link->max_lanes on an active link, the active lanes have non-zero bits in
+PHY_PMA_XCVR_POWER_STATE_ACK, so the early return in
+tp_dptx_set_power_state() is not taken.  readl_poll_timeout() then waits
+for all link->max_lanes lanes to acknowledge POWERSTATE_A3 (0x08), which
+unused lanes held in reset never do, failing link rate changes for 1-lane
+or 2-lane configs on a 4-lane PHY with -ETIMEDOUT.
+
+Also, when tp_phy_configure() is called on a running link with both
+set_lanes and set_rate set, tp_dp_set_lanes() runs first and clears
+PHY_PMA_XCVR_PLLCLK_EN on all lanes and puts newly disabled lanes into
+reset before tp_dp_set_rate() requests POWERSTATE_A3.
+
+[ ... ]
+
+> @@ -1479,46 +1476,65 @@ static int tp_phy_on(struct phy *phy)
+>  	u16 val;
+>  	int ret;
+> =20
+> +	guard(mutex)(&tp_data->lock);
+> +
+>  	if (tp_data->already_configured) {
+>  		/* Give 5ms to 10ms delay for the PIPE clock to be stable */
+>  		usleep_range(5000, 10000);
+> +		tp_data->nb_phy_on++;
+>  		return 0;
+>  	}
+[ ... ]
+>  static int tp_phy_off(struct phy *phy)
+> @@ -1527,112 +1543,79 @@ static int tp_phy_off(struct phy *phy)
+>  	struct tp_data *tp_data =3D dev_get_drvdata(phy->dev.parent);
+>  	int ret;
+> =20
+> -	if (tp_data->nb_links !=3D 1)
+> -		return 0;
+> +	guard(mutex)(&tp_data->lock);
+> =20
+> -	ret =3D reset_control_assert(tp_data->phy_rst);
+> +	ret =3D reset_control_assert(link->lnk_rst);
+>  	if (ret)
+>  		return ret;
+> =20
+> -	return reset_control_assert(link->lnk_rst);
+> +	if (tp_data->nb_phy_on =3D=3D 1) {
+> +		ret =3D reset_control_assert(tp_data->phy_rst);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	tp_data->nb_phy_on--;
+> +	return 0;
+>  }
+
+[Severity: Medium]
+If tp_data->already_configured is true, does a runtime phy_power_off()
+followed by phy_power_on() leave the PHY held in reset?
+
+tp_phy_off() unconditionally asserts link->lnk_rst and tp_data->phy_rst,
+but tp_phy_on() returns early when tp_data->already_configured is set
+without deasserting either reset (and probe skipped tp_ref_clks_init() and
+tp_configure_links()).
+
+[ ... ]
+
+> +static int tp_configure_links(struct tp_data *tp_data)
+> +{
+> +	int ret;
+> +
+> +	if (tp_data->nb_links > 1)
+> +		ret =3D cdns_torrent_phy_configure_multilink(tp_data);
+> +	else
+> +		ret =3D tp_configure_single_link(tp_data, &tp_data->links[0]);
+> +
+>  	if (ret)
+>  		return ret;
+> =20
+> -	return 0;
+> +	/*
+> +	 * PHY PMA registers configuration functions
+> +	 * Initialize PHY with max supported link rate, without SSC.
+> +	 */
+> +	for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
+> +		struct tp_link *link =3D &tp_data->links[i];
+> +
+> +		if (link->phy_type =3D=3D TYPE_DP)
+> +			tp_dp_update_pll_freq(tp_data, link, link->max_bit_rate, false);
+> +	}
+>  }
+
+[Severity: High]
+Does tp_configure_links() fall off the end without returning 0 on the
+success path?
+
+This breaks bisection by failing the build with -Werror=3Dreturn-type until
+commit "phy: cadence-torrent: rewrite Torrent PHY driver" later in the
+series adds the return statement.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-phy-cadenc=
+e-torrent-ng-v2-0-0b493387347b@bootlin.com?part=3D17
