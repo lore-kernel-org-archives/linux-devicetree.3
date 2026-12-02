@@ -1,85 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204058;
-	b=FdkI7ve7O8mLHjwfGs2+oKERpUVqVksydWHQfiYPlK8xOdspq3nKyM+GonvxRN7VgWLk
-	 H680fYmNYVP3F0eZVpceVDR5QUwA0g7OEbE6DFixu2jDydq4Ow3BnK+oNwu4xHBBBF4dU
-	 wUnms7HgRtYqorv4xwXgbD8p3A7ekwusyYWxOmZZaUxHvLa0UKF7gTnaf8uVUGiGcrSbz
-	 w3B8ld/riaMq6ZAHPbDo8pS+tcRxwo7jQ9V2MZ9S6UZJpcFYgsTIj7DfLZnoS2r4HeDEv
-	 5iQoW4Dpzl1ygDkWmmvu4zz5mHsx00A8MwjnkVN2b8uXe3AVQ/15lt4QdqyZIXedOZw==
+	t=1796204060;
+	b=HHrC9HcnwIe5mL/1gVYVO9V3b8eFk3B0w+kdCZJ+RLHNrhQacALgiHibJj5NMF7cKRH0
+	 bSH3n9xf82yEFjLyBCiJNSnzXI0AKM29mmwwyw13Bykhr/OMMmeScNaYJGmXNGYzG0xxb
+	 z28gGBdtVOieISp333CE4C+7B871+ujNQXIx2VYNsaH1RaMcydLjbRg5ucqAKKDAOuG6S
+	 rJOu4c1BZgDQyZn0h1q9JligSeI/C4X1je8sQ26/gNz1iEIzS7w/Uvlp3T5wVp/IE/NoL
+	 hRLzZ+HiwOiYWB/NszhtCGUv59IxbL9Ph/wE2uivmp1tIcRt9GQiuGcdEJevJjyf81w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204058;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204060;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ROXzNWh21mt+q6Rx3QEwt0z9XSt53zI9+r+gXzcxpTk=;
-	b=qE0Sak/CZeriE54RVL888WDimZ7ZfrubTafUTSuEcrAcVT+L5RkncM5gOu8gcE/Sgm0O
-	 rxfH4zoC7O9Hqp15o7dWg5t55vPc44KYjUDowMx1asHH2XiKERU1RLhpnZfGqB2Ig7rw7
-	 kY8IVpUTWTAAmThQythWtZli9q6dFxQanDg/u7v97nM+vpXYzW++4MjFnc3s8HFx/orti
-	 1HZOALmVzAANIQ70Gz+7gNvtDoQAZMUMNRo6ESrJ17WWQh2vGZGxnPNKaHcsOqP71SFaE
-	 TisWKImC+u2WQDDeSNpRxZRJKB4xH0uYFNIQ/YKzTNX1g7BjOYhnuDRMb5p0N/0YwqA==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JekV0SfUx3WXE2uFoy3pjOt1pZVRbTjtKrzjKH7pfoo=;
+	b=wIwi8WKRskWn2jY33prsgeMmb4InJRzJ8kn20fgc9RdlP7m7jbacKEDFplInL6Hm6Paq
+	 5FObCsqtAAsgH8gdP7QQb9xViJCHL7Hr3vg0bGr6nDaP+1hAOFeeNGiVyJNRMMmURrJRp
+	 ryIc40fCQfFblr+Ohuur+y1oMQ5JOadg/hgDLtmKhTFicS0kIA/tzA3pmy7GN2rV8f3kg
+	 q193f25hZ8zYb0+xbkMIk903Y21NAm/vQ+Tbm1FfrjAuMi67FjIo57GsPaFgVNMzOOdkZ
+	 0IkL8gtcpqKP1GRBFM132ZdpBpIbTA3ESG41zBKAK6Y3Hcaq2Ygs2qPtB/35wCqcryQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c8dNW5OO;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ueTwZEzo;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C94606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1817F606A68A
 	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43C94606A32C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1817F606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c8dNW5OO
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-490d59c3edaso8752823f8f.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ueTwZEzo
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso122200745e9.3
         for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 01:34:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796204057; x=1796808857; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ROXzNWh21mt+q6Rx3QEwt0z9XSt53zI9+r+gXzcxpTk=;
-        b=c8dNW5OOqQWxIuR3gwdw1FEOxkFVS8ZwxbvyjVaPGc1RRU03M57NmkHKkKO7TlWp71
-         v905bVRU8MkOm8uVsGPtYuiOKmFy6oxXAWU7zSrOa3j9i000IMO1iAdngNfr5W3VNoGh
-         Iw0/AvBuf+bqV6tMld2qoZ7kVOaIxoiPDE+sYeNZZxZqXSHnCqxbzQZ/yU+eq80Plgnc
-         XNh983B/ymFFRSCdPznMQ9rpcCqXtEQwRCtJcIadvFRnTqLPhS/cVOIF0iaTs4YM8uPD
-         SYlqNKMhdWd2MWCaQ3TUfqKcYUNMhSqW/EYTVdI98KuqIU5lHG7ifDpwykgssvg16qZw
-         nW1A==
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JekV0SfUx3WXE2uFoy3pjOt1pZVRbTjtKrzjKH7pfoo=;
+        b=ueTwZEzo9e6auTPUB3VYCU8iY1/mRWMzbxefVTcSump/zd6tk4Kiszg+K43OKFdvIm
+         o5XKrO3fLKsrNfeR3cC9x8bflFNT28RIT84EKiIFjE3efa/9UDlxOqXXiQXuTWRYmYGe
+         n3avqwES8bnhpomvc7L3sYF5HzSjz12n2SsCazspq1snhDleGyKJSQWhGYe0qHgHkF8V
+         rj5qbY6bg0sK6+TmKIzCqN9rpPafpr20L/oiZwBp6pYKpOIk2Q73UfATWLCa3yll2buM
+         PP9ULkCO/6Hb048yip1i43d9w2Lp3wrBRKi8u1s4yteH+F9J9Ij9oXmjv+OVKSajbsQX
+         qIjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796204057; x=1796808857;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ROXzNWh21mt+q6Rx3QEwt0z9XSt53zI9+r+gXzcxpTk=;
-        b=mDSZngbAiGXjTL4dcOKZVFPWoEFE/60ACInnOTB5KR5XLHpiY43fZdECExfSNBWf6G
-         HFYf4dKL6tM6CYQGJgXn8wCdZD23cYRsuY7WgsK7xNVVkDHBIZ8qC683Okjn5pQjB2uy
-         AFVb+qR2EKk0k2c6M6GKRxTysWvAZmAhtPO9WuQX9peu5qi7crvPhtj6LVO88SKQVO35
-         oz4B0l3FYfHGdZMMfAq8zQ1IwyTrBA+gRyCG5Va96BmoSEXIAiq9hd1nua1yIB7ujH7Z
-         iGXY6oKT0sGY1/Z3084bg13w5dxGW221tdAgU1gsLYlVJqQbudVAhFvzNdQpXGQ2rCqa
-         RTFA==
-X-Forwarded-Encrypted: i=1; AL+hErGWVlYKYz5wAuYf0Vdi1fbzoPOUtBiR6a7xe1g1O2tfErxZ4Z39ccMiAvJq66EUTK/hyfgK30TIgR/i@vger.kernel.org
-X-Gm-Message-State: APuU4Z/oA1yOUyHI+TpMjkBbXeodUzdV7zDJXlGi2oiJGaYigqJnlG1d
-	NHNOsMiiagSJx3cy7P0w7ArGx893Mh9A7XMFIJgHtzbqmxJIHDHwH3OD
-X-Gm-Gg: AZFdTZejHZTxXAllyT7nifEZ6pMsm6FqF6VhFGZQC/Xdd2PDygBM6Y96eHNxAMV8kJ9
-	DeMzVhPkiTS90rn7ffVBqWAzOGMh6A0BjZKR9ptIvX52TUiI4aiCw5ir/MXMYSAv9JSuYZKsIcK
-	5iOeWdm2HGMw6MRfwJLc0Emecxm/6HbdmfApVUV5pIaNkqKAhcAtyCPKAZxv2OyhFIYS5jt5BM1
-	Zug6sP5o3fuDOd2LpGfZMYGCQ9fcUaujLJWqmWmDEIdI5BKMQL3qkusn7BEVtmJo0/ZfAv/RyKF
-	qBCGC4wpuC+5X+XT1t8TH7laPZZLU3/nQOvBYEgW6sB8SdYPhAxr8KcKZN1BIyA/Y92lEhPMZe9
-	EDWso4Kj+0ZkPYUb78w7M9eQh5cy5JXFElFATaJnez0nHuM3xQCpXJ593d5t7CoR+xS6lKQkF24
-	Yn5VkacQQkCTgyRB+HsVfmWKn2ps3DBe0JyHIcsrAFsHqBLCtYQSEE2kas0z/v64B6groN+UUoI
-	j4a528sOU3ODWXyhJ79LWZrFa3ZkuSZOx5X1BvYylZY6CtiUWttSvd8uOTZC7dBhjRw+VDVy2IJ
-	q0zMzjcH6iJ+8nkXj1utQzDTC7p2KScK8WPiTlcQe1ZsQnstHqhY/pl0BE9VaC7ADhzrj6Yj7fI
-	Lfgt44O5BeEhAWBjBNTLKBFI8ct4qDnVHJgCpRzrinZpLOtozVOLlswCNbASkhqn7uLfFQu7PUY
-	Y=
-X-Received: by 2002:a5d:59c3:0:b0:491:632f:2c8f with SMTP id ffacd0b85a97d-4aa4e01e2e6mr94201173f8f.2.1796204056523;
-        Wed, 02 Dec 2026 01:34:16 -0800 (PST)
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JekV0SfUx3WXE2uFoy3pjOt1pZVRbTjtKrzjKH7pfoo=;
+        b=rgVjXEL5fHLb/SpSctQp3FREM1K6asYGryR+MpD+RYbNzOnCWO72yMYUCvNNFpzb7w
+         l4uUNGIGR2/oqqWiWZzz/4quSzhnYMoXn1v50sJMmkfOLlRd7bwMLtApLhEHSuknWg01
+         Wa/ZLzDeqEsDPC/pYxFJkyj6ujcdrFr8OVCAFhnZUgtWK5aPHb8GvEjWqeHmfOuD8UsB
+         RsmbuaJy3QKe3A+c3Iaan6BsRe1LVPcs9y9Qwt+cCPl8Ul+NHu8n/Fnp9ELy24yEsrMm
+         M22nUuraf4xayyhdJeSw3NGp9kCtpChxtFjW+3a0omrwFJB1tQBb99bWF3/ooc2Gzzse
+         VvjQ==
+X-Forwarded-Encrypted: i=1; AL+hErG5+HLRDruwua65XYC+0iCkADTwE1ARWwq+BO0VmHPjg5ray/5nt54R9DHufhpUSx92HV9rQA0AYr0r@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Q3Ji1o3XrCffGpM0ALOGdpEscAh6DLe5bZM9asuZRGDxKSFK6
+	YHLaKZyc9zNuFf6IfYyt6ACHJWdwpKORCwH70oNj2M8COaA/13XlbqJa
+X-Gm-Gg: AZFdTZe1zuzXhIdAbQcULFfxKGs3BspuoG5l9nXeIFBpVmWEgoseoy9qh1zXbQBrcIZ
+	rfVnba2dMhEou4vq/7DwUvf0DsPizOe6wXsS1x1Gg2DbkiwKHPHJN4Eq2APGwVe6fGBKttoeQvA
+	ugXV+68gete76cmaIXlVdZBnZHIiir6on1OqJjOVYxIarUIPdBPkhH5vWdV6wOLtsX2w/QF3Y2b
+	dpAB03unjCSeyDEmIGrGN7GwDLon6K2bZa00TKoBvBK0AQhtdhiZ88JIUyYaVP9lnMiXWdZpVfr
+	ViisxPuFvPb9Q6G0foXeVN4Ewl2B2uEsEo0Ba/lL7kjk5niml3JkTs26STqeH2/k4xbyiLlse3H
+	jgMrbH7c/QnCD97/vZB0kcHmRgTBMOCr/CC/i9JgeCvOTv9ws1WpaFw/z9mTDfM3L+UDMC4J7YY
+	whs3YIyFQLjyZjdo9/thpuHtK9HTLC/YmH6V2GM7yp0NiI+cheDJ0XkLFa68S1hnRMmD6pu4YVD
+	OPTsM7dPzzNELtZ981vSxqvnpcFLVvSBwdnANjkDTyJCX0lPKA5oTBHdYhsCsKXPJU79wGS1ltf
+	o5cM1hH1OdUyFMGgK4szgxOU858OCKfX8CvZEAJAF5AVTjv8WMvoNd5BAiaHmBzslyZJvS9Ondh
+	sxP5lh0iYlfhPuMihTSRWJu8DChe9GIszhPywr1JTe7ciIvr06jvHHdRbxOPDwFEitjNSLbCYZv
+	M=
+X-Received: by 2002:a05:600c:3b88:b0:4a1:e672:5721 with SMTP id 5b1f17b1804b1-4bb8880789dmr894563515e9.13.1796204057483;
+        Wed, 02 Dec 2026 01:34:17 -0800 (PST)
 Received: from iku.lan ([2a00:23c8:254f:fd01:46f2:a7e1:88ba:8a31])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm76203121f8f.42.2026.12.02.01.34.15
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm76203121f8f.42.2026.12.02.01.34.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:34:15 -0800 (PST)
+        Wed, 02 Dec 2026 01:34:17 -0800 (PST)
 From: Prabhakar <prabhakar.csengg@gmail.com>
 X-Google-Original-From: Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 To: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
@@ -106,9 +108,9 @@ Cc: linux-renesas-soc@vger.kernel.org,
 	Biju Das <biju.das.jz@bp.renesas.com>,
 	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
 	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: [PATCH net-next v6 09/15] net: dsa: rzn1-a5psw: Add support for optional timestamp clock
-Date: Wed,  2 Dec 2026 09:33:50 +0000
-Message-ID: <20261202093357.15693-10-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: [PATCH net-next v6 10/15] net: dsa: rzn1-a5psw: Make use dev_err_probe()
+Date: Wed,  2 Dec 2026 09:33:51 +0000
+Message-ID: <20261202093357.15693-11-prabhakar.mahadev-lad.rj@bp.renesas.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
 References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
@@ -121,64 +123,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-Add support for an optional "ts" (timestamp) clock to the RZN1 A5PSW
-driver. Some SoC variants provide a dedicated clock source for
-timestamping or time synchronization features within the Ethernet
-switch IP.
+Replace dev_err() with dev_err_probe() when reporting failures from
+devm_clk_get_enabled(). Clock retrieval may legitimately return
+-EPROBE_DEFER, and the current use of dev_err() incorrectly reports
+such cases as hard errors.
 
-Request and enable this clock during probe if defined in the device tree.
-If the clock is not present, the driver continues to operate normally.
-
-This change prepares the driver for Renesas RZ/T2H and RZ/N2H SoCs, where
-the Ethernet switch includes a timestamp clock input.
-
+Suggested-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Reviewed-by: Clément Léger <clement.leger@linux.dev>
 ---
 v6:
   - No change
-v5: https://lore.kernel.org/all/20261120002549.1908299-14-prabhakar.mahadev-lad.rj@bp.renesas.com/
+v5: https://lore.kernel.org/all/20261120002549.1908299-15-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - Added reviewed-by tag
+v4: https://lore.kernel.org/all/20261104182105.1102555-10-prabhakar.mahadev-lad.rj@bp.renesas.com/
   - No change
-v4: https://lore.kernel.org/all/20261104182105.1102555-9-prabhakar.mahadev-lad.rj@bp.renesas.com/
+v3: https://lore.kernel.org/all/20261014131906.990077-9-prabhakar.mahadev-lad.rj@bp.renesas.com/
   - No change
-v3: https://lore.kernel.org/all/20261014131906.990077-8-prabhakar.mahadev-lad.rj@bp.renesas.com/
-  - No change
-v2: https://lore.kernel.org/all/20261001154326.754314-7-prabhakar.mahadev-lad.rj@bp.renesas.com/
-  - No change
-v1: https://lore.kernel.org/all/20251121113553.2955854-7-prabhakar.mahadev-lad.rj@bp.renesas.com/
+v2: https://lore.kernel.org/all/20261001154326.754314-8-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - New patch
 ---
- drivers/net/dsa/rzn1_a5psw.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/net/dsa/rzn1_a5psw.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/dsa/rzn1_a5psw.c b/drivers/net/dsa/rzn1_a5psw.c
-index 038b6b963761..fef107c9627c 100644
+index fef107c9627c..679242c1a8be 100644
 --- a/drivers/net/dsa/rzn1_a5psw.c
 +++ b/drivers/net/dsa/rzn1_a5psw.c
-@@ -1215,6 +1215,7 @@ static int a5psw_probe(struct platform_device *pdev)
- 	struct device_node *mdio;
- 	struct dsa_switch *ds;
- 	struct a5psw *a5psw;
-+	struct clk *ts;
- 	int ret;
+@@ -1238,15 +1238,15 @@ static int a5psw_probe(struct platform_device *pdev)
  
- 	a5psw = devm_kzalloc_obj(dev, *a5psw);
-@@ -1249,6 +1250,13 @@ static int a5psw_probe(struct platform_device *pdev)
+ 	a5psw->hclk = devm_clk_get_enabled(dev, "hclk");
+ 	if (IS_ERR(a5psw->hclk)) {
+-		dev_err(dev, "failed get hclk clock\n");
+ 		ret = PTR_ERR(a5psw->hclk);
++		dev_err_probe(dev, ret, "failed get hclk clock\n");
  		goto free_pcs;
  	}
  
-+	ts = devm_clk_get_optional_enabled(dev, "ts");
-+	if (IS_ERR(ts)) {
-+		ret = PTR_ERR(ts);
-+		dev_err_probe(dev, ret, "failed get ts clock\n");
-+		goto free_pcs;
-+	}
-+
- 	reset = devm_reset_control_get_optional_exclusive_deasserted(dev, NULL);
- 	if (IS_ERR(reset)) {
- 		ret = PTR_ERR(reset);
+ 	a5psw->clk = devm_clk_get_enabled(dev, "clk");
+ 	if (IS_ERR(a5psw->clk)) {
+-		dev_err(dev, "failed get clk_switch clock\n");
+ 		ret = PTR_ERR(a5psw->clk);
++		dev_err_probe(dev, ret, "failed get clk_switch clock\n");
+ 		goto free_pcs;
+ 	}
+ 
 -- 
 2.56.1
 
