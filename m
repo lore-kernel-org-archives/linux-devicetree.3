@@ -1,65 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236007;
-	b=KkOfy6p3l/jxoh15hQnZYTViEEnq6hQXYkl399n+ckMrXfmfdv9c2ucHcZ+0ju/BESvq
-	 YLK36Kl6I60WcqW04LrskAK+LOLgtmBLSNA+QO3Ue59xOKh2SM9bTDOohU2ENI++ToW/r
-	 caXymvM8e20Oshj5+2SjJUW6DNyYtsSzdRPCtHW2abbn87L3YqW3ao4+/ZzehZf1hd+0N
-	 nCaRZSr7Tcki3BK8QQNJ8Z37laY2CWJkGkhnEvpaO3PXieyanS6udM6yfzvF1EKN+2LwR
-	 FfK19sWYiZ5Jjix5vg3vacW10irdTSMCip8vrsWXLKuidh7pkucxIZWzt7yWo7UHEGQ==
+	t=1796236207;
+	b=4OZjHtPBG98BcNE5S5L0+dY8V13kK10BdM+nDXYS30Mu8zGGtF6gU6BKCuaxVquojuqF
+	 YVNa2DDCPuUwKCpTP7tjVuhWE6DOEbaBFJZFjx/FvVvZzusrTPZPeOUa+C7X6XMFNrLLL
+	 n1O3HddE3kh8oYDBQr5cB57PQc9EnUdXqGEMCUfqD8F/PeGaS+EH9c8VZbyrkKMwH4mp3
+	 UODrVYpAiqhLIIzc8B/TwBpJDG++yabXQkJrdBc0szBnNI+RnlclNn2AzdDjya63+Dozi
+	 m/EXwpkuYMJS8NSkUjzyIBf1CYeIkz7F5Y9LWt536lR187E6QHwGpAsviDaE+LsAStw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236007;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Y2eMZafeIBMm2gp3YvXq7VzVEzrezQG9bKUVewKmog4=;
-	b=LOL3V3qUBsL+5URFPmSk+E8AqPpQlOb2KrA6MOMbgyxQiKHFAKjQBH5rymqruU/TTs15
-	 w22eXXhZwwv3PrGJcmk8P2ykhZt95Ey75XjMP3sbSajTqIcC9ltlAw5h+pF0Izp17kdzF
-	 X+ERW3PkT9SPwrWhYnL6TGSA6OHuwIAN+J5rLwlS2KtzVGI7Y4DHdiJTbh+AugjfBC/Lw
-	 Xz9WD4Uwuk62wxp6noR44ZpOmOgJu7gt1OTr4/zvLV8Zovm+dzLn4u9JlP390yR1No6Ab
-	 Pg9zEXu5QO0GpDk7205aWOLtqTZEPfFyN9Ty8aD51O7bcQxuPXadj48maFmxrn1ytSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236207;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=t6Ly4Jw6jyBA/LT7nfRj171DYeSiBHdlaDs4RVGXYnE=;
+	b=WcZN2QpctsuZPck0Z1zx/psDYoTJ2xgKpTzkmpiCNQAo51hw1ghbcj+GbXxc1JcvCL2e
+	 S8hd9lVS9HBNhmKMy+VF8noa0WYJPtOnoWwO4toSSy0Lo9Tpqu0iTHZsnMs+25k6vq05m
+	 9cTgJ7ARPE0fNixDYKLyU5QtwxwY9URe6Gq9zd4IFheNAqaj2nHSGPAlLEpfWdnqbaQun
+	 CKNupV3DcOE2sLh/5g1LA8URSSEV+QUb3Zh5gGvOSYC8N6Awed7pS+4Xf2j+SN2rtS/Uu
+	 D+mUXb2Zs4JCJETFAnXS7CAjdTA8IJJulgqcFke6BDIJVtk+M7xwP9jNeW47tAWjVDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byMV3bdY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.ch;
+	spf=pass smtp.mailfrom=protonmail.ch;
+	dkim=pass header.d=protonmail.ch header.i=@protonmail.ch header.a=rsa-sha256 header.s=protonmail3 header.b=KJam2sQz;
+	arc=none smtp.remote-ip=79.135.106.118
+Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C937F606A322;
-	Wed,  2 Dec 2026 18:26:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C9B4606A6A6
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 18:30:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C9B4606A6A6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byMV3bdY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5DB61F00899;
-	Wed,  2 Dec 2026 18:26:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796236007;
-	bh=Y2eMZafeIBMm2gp3YvXq7VzVEzrezQG9bKUVewKmog4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=byMV3bdYBGtVq6dPRwerIxnl4+SxpXKVc5RHN/rbFrY3Y/D+3nLjIzNzfX2HhnEgb
-	 hv7hg77DHtxgLl8YGduvIbCC/aK4vFP4gQWiVrQ80cu/s1o5FFSI/yFz7y9eiSna0k
-	 LBYPH5ZvgO+CFoLeGgcex2NMSgY7xCD3lacCQcTQCmrusDsBYRa20gb+Zktis6uYxn
-	 VW3fNrT8mj2P62oQwUsKuq35VnQeAEJ4sgrSCUDSNadKONWg6LRIyrKyrBxop2VJIO
-	 qrVaKxJxTJCFcIFEJOP7GF94MnBHK5bnu1urLBPY0xElmAOshVhzVvd9hnu+UCwuxy
-	 UJuKvUFEhWPLw==
-Date: Wed, 2 Dec 2026 18:26:41 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Varshini Rajendran <varshini.rajendran@microchip.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Eugen Hristev <ehristev@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 02/18] dt-bindings: iio: adc: at91-sama5d2: document
- nvmem-cells
-Message-ID: <20261202-flight-showman-7458b6dfb342@spud>
-References: <20261202070458.87970-1-varshini.rajendran@microchip.com>
- <20261202070458.87970-3-varshini.rajendran@microchip.com>
+	dkim=pass (2048-bit key) header.d=protonmail.ch header.i=@protonmail.ch header.a=rsa-sha256 header.s=protonmail3 header.b=KJam2sQz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.ch;
+	s=protonmail3; t=1796236204; x=1796495404;
+	bh=t6Ly4Jw6jyBA/LT7nfRj171DYeSiBHdlaDs4RVGXYnE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=KJam2sQz58xEzjq/YTdyPoguCkFW+hA1cS7GQX05X8yuwzPTVahrZSc7MbCARW2L4
+	 Uz34eSbXuu6LKBeSjmQphN3jXFr+9FRZHDirOVedopaRQ2uc0E4If0PmDo+eSMSZ+I
+	 ZICw3e1SuhqG45hsZDUdL1+Yg8tt2+W1MCLfc/Q/5Pru1pcJ34HgIRd89RixHMvXN0
+	 ZdEVO77KrLZ8o0M0i/YD9xvYS4mt91O1KfOPcMV8O/fGaw34NfoHfyRoOQv0L2NK4t
+	 rJPWe5dNSdz3nQDz6RHH2m6QzZ5PkHZwZEDjDWxfkCWy+XI4tA3BFC/cOe5ioMavSP
+	 v1NGHwUxjm6Cw==
+Date: Wed, 02 Dec 2026 18:29:59 +0000
+To: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
+From: Ben Grisdale <bengris32@protonmail.ch>
+Cc: rva333@protonmail.com, Yong Wu <yong.wu@mediatek.com>, Krzysztof Kozlowski <krzk@kernel.org>, Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 0/3] memory: mtk-smi: mt6797 support
+Message-ID: <20261202182953.6ba6f5dc@ben-desktop>
+In-Reply-To: <20261202-6797-smi-v1-0-993ac3c36b8e@protonmail.com>
+References: <20261202-6797-smi-v1-0-993ac3c36b8e@protonmail.com>
+Feedback-ID: 27291966:user:proton
+X-Pm-Message-ID: 1b05377435ca2de1f404a0dd1303ec170cd02e00
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,27 +64,28 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="6USztwgKYPQ8pPIB"
-Content-Disposition: inline
-In-Reply-To: <20261202070458.87970-3-varshini.rajendran@microchip.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
---6USztwgKYPQ8pPIB
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On Wed, 02 Dec 2026 20:11:45 +0200
+"Roman Vivchar via B4 Relay" <devnull+rva333.protonmail.com@kernel.org> wro=
+te:
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+> This series adds mt6797 SMI common and SMI LARB support. SMI common
+> requires both dt-bindings and driver changes, while SMI LARB only needs
+> a dt-bindings update as it falls back to mt8167.
+>=20
+> The support was tested on Xiaomi Redmi Note 4 (MTK) with out-of-tree
+> DRM support.
+>=20
+> Based on Krzysztof's for-next tree.
+>=20
+> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
 
---6USztwgKYPQ8pPIB
-Content-Type: application/pgp-signature; name=signature.asc
+Whole series,
 
------BEGIN PGP SIGNATURE-----
+Reviewed-by: Ben Grisdale <bengris32@protonmail.ch>
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxBi4QAKCRB4tDGHoIJi
-0kT4AP9o4G5pxbsEu5PWg9xprDsJCRRH6nZWUY/WU3KjDF1sRAD/TGzOXxxq/XDD
-lMo8wEyIqwyRFYnnhOBc+24dAsc6mAk=
-=0a/2
------END PGP SIGNATURE-----
+Best regards,
+Ben Grisdale
 
---6USztwgKYPQ8pPIB--
