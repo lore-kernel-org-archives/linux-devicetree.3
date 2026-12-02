@@ -1,111 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228160;
-	b=2Djw8CAp3rHcj04uKckXJoQ6OnSD9Rli4TL8gkkMQMyv0J4nTm/OBEnqt5vdStfby/qc
-	 afvFytQZq9aOGwHogiF3Li+qYEA7qNqx2+/bPZBNGviKJ+Ym31P+X6A1ghDyz7bPCt464
-	 EXqWOTlKwFiNpugiDUEtHrp+6JO+OdiLjHbJght2RK9l2Ak7mAZkA4qGx+TlKFS73PGzp
-	 WK3cP2faRXxVQQAwYF1IQfZTcumtBFOcdG3M7RuDZ3fCEL5E3acjUJYlTlrvzMq3lyw9F
-	 qlnVMiNnShFl6fjZZJxmAODcei1oQbBovO90chqSv+j7Q5rmCQFLeB1KFAAU2/KMWBQ==
+	t=1796228179;
+	b=4NYYYlYl6nwh/Df2Ag8oLN2mKV+ghmSaWaCHz9wkZ5fucOvggOywkLLqTU3aPpWpZ4QB
+	 YUWNxPITEXJC0fcvUbcao9oGeYqRmE75vbvQfrDjctWhk/t1adUVxEsNxvdFQ4vpC2hiK
+	 geKXkLZQLLGwNgHH9ZB1i7jlCkNGQ2Capn911g8fhsLsXkPerDbj6nFCBE8DTMMY9LR8d
+	 azz6rOte8dyp3fTrVXbJStBDYiZNKzSc4jY84fTBvB8fcWj6b5ih4tfHGqOiy/wNXm2J0
+	 prgo8bfBVKVcm9iXJpUoRd65yawpluPZLC6nKrF0nMrXoZQACM1mD9x85v1Xzqrn75A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228179;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WZcB7sNJv8H/b7ogcXsT4mf1ZLWf0xPIeL6eni+VGWY=;
-	b=pcRPcTPxmj+6LLq3DmhU/PdjNn6vEvRrxccJlexoP1Bft9yhs50i3sc1m3mgIJXz2CBn
-	 8te9yLaMtWUhzpwwdbkIq2rRUwZfwSLwT+WdS7QT6vj7fTsmv3tHy+mn2DKfvYjGWzhlv
-	 QHyWi0471MDXYILhDB9RMGi51ysSl8YNqMlUW9vjuRk8qLgG80GEKVGEl5n/zs84NbwWw
-	 LLEJEqMowqVnTpilRrgbrYoX3h8hiuY/496aAf69rhGTM6JWklHpvJSDmcZfbTluLJaYv
-	 HJwIGkjFsZ1F5PsiQdUtO2CLpd8Be+581pm/SV4zN0dzC6sOt9zyVHDzEuTUU3dxMSA==
+	bh=omNc4871nzKoWv/Oj81HzjARHJTI2U8uq3bBkFXB6P0=;
+	b=KrKf4OmZBOWhQTiq/rauA7l2cPASuH/MMIEP6909A60U/rQy42sGLgUsAeK5PsgJBaXw
+	 9wFwyl4fqzciyzebEGcatQZ7oOJ2CeAnXsrZoeq8V4LOMV9eMIEuVpOLpc4zed3Xt2cqk
+	 kU49ULBkQIqcrTGx6AZUvRJREOamtUv6DHDS0MnSq6WfP//u99BhTLT/8H/Rwkr5W89WX
+	 xvp9DIqek/fJsTxNOORe1ST+YyHGxRUtiTGfTLxQvm2ZdqNMF21LafOlKQ0tXXlYbNuTc
+	 EarM5+8Qzbg+C7bTlc2ituwYU8VywbbzfemBt8t/d4oy6yM6U51QeWpEB7wVDhz3sEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fastmail.com;
 	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b="i39PWg/q";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=GNLOVe03;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=ONRZMf5A;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=u3nDSPvW;
 	arc=none smtp.remote-ip=103.168.172.140
 Received: from flow-a5-smtp.messagingengine.com (flow-a5-smtp.messagingengine.com [103.168.172.140])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A21B2606A322
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 16:15:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A21B2606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7901D606A323
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 16:16:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7901D606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=i39PWg/q;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=GNLOVe03
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailflow.phl.internal (Postfix) with ESMTP id D0F2313801E2
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 11:15:58 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=ONRZMf5A;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=u3nDSPvW
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.phl.internal (Postfix) with ESMTP id A872A13801E2
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 11:16:17 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 11:15:58 -0500
+  by phl-compute-04.internal (MEProxy); Wed, 02 Dec 2026 11:16:17 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796228158; x=
-	1796231758; bh=WZcB7sNJv8H/b7ogcXsT4mf1ZLWf0xPIeL6eni+VGWY=; b=i
-	39PWg/qaRP9ooZ5NoX2OlokYkUMsE1NccD96d9ws1P7W3bpn+w73qpbyEHnAIReY
-	zJdbEu++j/29Cw58zs7sr/EluS6wzybQvYbhemL/3j4YHkKHBDbMcpSuHoDZqkdd
-	xoTgkNIZQxS0XSjXwp1z4pftK5DTBe6tudAdTzhrRHAElNqSxlJttVZfiP9fog8t
-	lyuXDGa1/cnc/ZjLlBO8dNTPYkJgGIvkyla04epJXDag/oq3GvhpzTYmY006x3bS
-	gQE9Rqm1c+R89OQqRjZMQ6roNzn4/tiw5Ed+bhw/wQlPTD7ToDjqdGhZnPlS5dRs
-	sFEYQRbdPcSESu3g/YWGg==
+	:reply-to:subject:subject:to:to; s=fm3; t=1796228177; x=
+	1796231777; bh=omNc4871nzKoWv/Oj81HzjARHJTI2U8uq3bBkFXB6P0=; b=O
+	NRZMf5ALYsnBUM5NQJxl7I2p3x5O71M3rqPo7sREvZYeIYM2rc06fWrVVZdpDc6r
+	wQ8rjuj84PTABfu9o11AB0FT3LejhPTA8A5Y6fzhr4dry21hcIXVyz3t6El2H+ju
+	m9irpllXHe3q7qgIyvS4O4AxHtNHcCpGh7psC/zr5KZeJl2QnHFtbqDNomu7W29j
+	cuNn62tYAMJeWXC6oPlryzKihnee6+CBNpwh1fFkbjkQHnuJWZSC6IxT3OOB7G4C
+	dBwCJt5jfReXGBeWajGEG8XyEfP5AeY8GeGz2WRWZ75qHJKu1q5U+hK/iIhi4DfZ
+	7QB9Ze5nXY+afp/8PblQw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796228158; x=1796231758; bh=W
-	ZcB7sNJv8H/b7ogcXsT4mf1ZLWf0xPIeL6eni+VGWY=; b=GNLOVe03VSsxk87Jp
-	U+o6qwkXgnUVwxLXSbhGYoeOYcYzvHqB4WCgMB8lcOIatL8z5Cql5Daa5XtHoUdT
-	2VPolNgXZfO2QYwtG2kgAe5aPLuXwR7CFC9imhUPkGt4V0stOM7NBXCgrW4qHQPD
-	4b5flQqQxDsLJGjnsh5rR1dLsU38ABJJ3Gh6mkcsBWhM+biI7PF0CjohHEveZzF4
-	ekb6RQU4iL3iVnz3Ba2lCvpcH+G8SIMwGgrFAP7MB+z96bfVtq5HKlucyhJRSwpc
-	PbQ+YyKRFPW6cgq+msCYRFBeHrkVvhbRiot0LH7U8qTPT0BMkmaj9FBffFYhh3Z3
-	iqU9Q==
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796228177; x=1796231777; bh=o
+	mNc4871nzKoWv/Oj81HzjARHJTI2U8uq3bBkFXB6P0=; b=u3nDSPvWuAhAWphK7
+	X3fvFAjCH1WqwRUh7om7XQGV84wTUt/Kz8KvENhzd3XW+76i8QLqIZlQ/5oXZbK9
+	mymWIABQ9dP2Cr1uKnUA7ROgQ4j8LBT6yuBO4QHJ2PIiKZzLjHv9WRPfnLhw5gA+
+	PDEC8qk6QFDaiVCLsKaJFjHeWShsnfS/SwqbCqWiCjQQTVcmaaIvLOAc0Oqus83I
+	j+9352uMk6WDxwJp+VA8hbpAFkk2ixEAzT3tlWIjjaQpOfnAsVVKE9GU+SdGtaWF
+	ItmGJ9lvPAhtgZqPMwkR0ITf98Blw+9E3jnbP03GQgN9Cdb85XleTRnXuvJL/u7I
+	G+SFg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796228158; d=fastmail.com;
+DKIM2-Signature: i=1; m=1; t=1796228177; d=fastmail.com;
 	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
 	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:F9FuQBF3HWP3cqGM5ImfW9XoKeugapSQ3oxCxQUnz1734bg
-	Zhb5stwZYBVUA7/t2mPOQdoXAyFHcfPKSkw9TDnQLAqlbQT1SQ8KdjNI5XGvX+GN
-	5ApvRrZCQBTrWizRdgOe+nwOuNMwFUv597bjF/Pmf5AvibggDcpbMFxWMbwWDjpp
-	pJptnynbGhqzvM6wVkllCysZkuh6H/5nbLIWJrcRnDglIR0KWdwzcDASD0v8kzif
-	9+B2h9utSksKoEX8WwKMRt9y+o4ZZ2wUO3IU3fp4L1d8ldt3W44iKjF4ZaY1cchI
-	6Kr4JDNJP+TFP9/jEdJojbnrv/h4I2mez5eK3xA==;
+	s=fm3:rsa-sha256:dikJ1s8lYiGAJfJY2NlkyB2ozHxVFLzGAmRTTJp7VwSwERo
+	yOJaJYyGZGc54pBa7ixj3b16JxeGxhLnsTjGaZEyf7I1hXY1SFFZUvsu6tx+kDk5
+	ctMJlp9MdyqT5i1IT/uKMtVzYwS91rP6BwkuFwpc4BRojRRmmtvezbeiXgSWFANt
+	jjwQlf2B7lsu67mQUMmUNqEmY2smuqnA/f8XYXXw0bY4EUNsXf5MG+jJsNdM2X/O
+	UqSWIJBSJhTbwLV0itqI/qFeGcVMRO91L8c+W72Z8dSlCpg9iHvC4yyOE6wwiAbu
+	4XROllZ5fN2HjffdWGpmIhaXoMz1zai+THQeSoQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:p0tnr9E2wNbZLrpsmKjyv2wqHYgDC9t5LKxPl00kR5Y=:VlybWv54muyYO421HS6mIW53qz3aNhFGTlnT7HG1hjk=;
-X-ME-Sender: <xms:PkQQazIHkGlo6XdvGVXfmoy2MXuT8YhlmkVbERmo6xxS2brz2jlMLg>
-    <xme:PkQQaxMHzO91LQNbb7mpW_iR5ERRRiZIWy_Vjxo_uMsmipHEeMqXiNHtYuq_JpixF
-    OvDlylC3P2XSU2j_ZvL7tcgX22IGKywsCYf7x0XrjecYs2mblRTwA4>
-X-ME-Received: <xmr:PkQQawphaHUYYcx3s21V-BWmvOgqpoxFhg8GafBg8KL_oYBwf-6OEnNk8NY5-1U>
-X-ME-Proxy-Cause: dmFkZTGK+PCTWlRQRc/MbiEHq19DU++FyOpd/rVZL79TGAkTCxsMjOJpkZFhSicJWNzUfe
-    asEXf6VHP1GZ+mX9AwXVwLm03dzviO4HS1o6uo1Y4SpsNFCtS1IcGrYgBJ6PDCrIKRe+2n
-    mXePoG4m5bYQzgdVCHpn1dH4YOC7F31G43mH0MpPtknat3qWr2TjIfz7DOZA979UF8QELW
-    zXG2TVaq4DEi5FUL1AMFPivdFvmKdjsaD2PeoMKDG7Rmdf7XXpiU4pVHLyx8j1RoA3Oym1
-    7yMJ1xjRPgxiTYMqMLPwAePlWDis9/XEQL0Dqx8Hesc0nZIfniiTR48TH6BmieTt3vMVGz
-    KqHTL5QZ/P+3x7hZBQAopmYNvCSTWBcD04m/mF7sSeyOxeXL0G8Tb4ljbxlAR3Avmnu0sz
-    W9hHoNMiLWQNwnMLRFEgNp2crxh+/j9SbORw/bdsnKmrItfVR3i4Gh2F1+BIZQUcXKN9Kx
-    S9AjjExDhu02LDQ65BQjHJ+vZeicNh6GfolFxV/WbzQP/Txy47Yh5OvinaR/sf9sCRZhJ9
-    utQjpqZX8K21aFAOCzgA/IRleWZcHsijU839pkkiQ6jH+fZqYDUxKtSTOo9c661hjqtzzd
-    iffa0bycgf+NNNE/STEeORQrdfP/9eshjswrsZRs9TKxQQPSOB1DnQVCCP9w
-X-ME-Proxy: <xmx:PkQQa0Iwxl9nQXXV0lYi9SD0Nnb6rtKpwVyWkOJ-BFpkNI4mN6I3gA>
-    <xmx:PkQQa33LWy0vRZxwbDs4nNP_ihYIQ3PBDk9bF86xbP8S2v3zIarwBw>
-    <xmx:PkQQa9U_m40_x5CrwlvarbnSYlRp644hu32Sw16YgcxbJJo8-X_n1Q>
-    <xmx:PkQQayzTT4WhG-NOoIEnGWo-kuiQq5WTJJkBxVAD61-BW5w44-HJCQ>
-    <xmx:PkQQa4Ef9mxfzV5panUqykfHbg5O-ifRfpo0sZxSqQ4rKOcKx05fVunM>
+Message-Instance: m=1; h=sha256:GhwP5mBkKTTAcasAaVh54lEKcBOAe4/2/aOiDwC7jaw=:cl0Bi8DkPJaNo2p/uSaOSyV+ILwn3mNiRZM6ZMDrjr4=;
+X-ME-Sender: <xms:UUQQa0hpdoxY2sGwU7vj2M4eb0CqZDGdqPfKoKI-NjclCy37f3phKA>
+    <xme:UUQQazgjzxQy8rqwA1RKh4dVbGk6byRdn9BI1dB8bYN-G7_QSgOhq0TN-mGKyB-df
+    F3zDiZYg9JwILOuYi0HKFG1Dyrp4T6BJFnGY2aGdqUYJJb3CEsFCv0w>
+X-ME-Received: <xmr:UUQQa6FZYJZ8_ypcvCrWxRSNxnrwFzXVi2G67rUt21UEuEaanMq9XqP6MTwPKlg>
+X-ME-Proxy-Cause: dmFkZTEVxPBAuu0VDpNzGeQzuuk6HMgT0LHHgJwvClsQVM6Mil3aRWdyDB/SDoqaKrDwMr
+    vX01FUqG82+5sNfBG00fjJFKSHon68k6g6/geM6q408wWZB50Ww6RfVKFY+e4Fffab/p6N
+    MG39C6jSa96grcFkvGdlfpE+pW9OnleTCMYtl+WHj+i1i8Dfi1TryYYCQPLJ6Baak80xc8
+    c37CRTtJG1Y/6kZXJ2gDgccEjveOpozrbWdMGxHoRXsM7YBbOqT0Alrph9Jx0qpOacf/Dc
+    r7XML+VcI7ey1a+TFM5RNO0f9S4a4OJSz5xlaU5C+KWKBfR/P39gJFHtQ9EBB4A5VkjwBH
+    GfZsMKtsoPTuvZQmm7wL2Vhj3exU8XWDK4S/MhTjFq268U+XgJWkgpAF987TQB8nyw2RU2
+    2vAdNy8jJKclRQoaKGUNFm11G6wBSem4Dkn/MpG8TctgdCVZiAG7uG2OrXYMk8f0AHExa9
+    IsMdh96AhbtFUn6bjt41EvKByVzgia2eWM4R2Q+xC+uPLTJB6Ukd8KdrjmEllwT6cSTVA5
+    iS7yOq/8XB4SQipu3ynmK0foXqqIkGqOdUK5RwmehrLv8Jmw9ugijMaNQjG39DlA0l77SD
+    wcwQO7hYEu6rS+s4inLTRRlbySMHPyNS2gWRDDPxbeTXpJAOV6jU0zxTJg/Q
+X-ME-Proxy: <xmx:UUQQa4Abo-NwSTAaQ4-QU0utIIuJoHLORW8R5xNOtSsCyfQ9P8iRpw>
+    <xmx:UUQQa4CYFUuyP-xnAzyYzEsjNIJS1jNK5Xw3Q9xSHlwDefv-_3ruzw>
+    <xmx:UUQQa-Ph-pKhmhxM3mE0F8q11gJ-fJN4gj7iCxzulkGwC5mIwV0rdA>
+    <xmx:UUQQa0Ntf9obS57D-ZekiXuKd6auO7kTRY3ep_dKeHvjzySIovz3Ww>
+    <xmx:UUQQa1Vm2Jm9AB2eTnzHjfw-Lvz602k5MeL_H3s01XyLZzGAnSAsFhEC>
 Feedback-ID: i7c6e4a98:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 11:15:52 -0500 (EST)
+ 2 Dec 2026 11:16:11 -0500 (EST)
 From: Evan Zane <evan.zean@fastmail.com>
 To: linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org
@@ -119,9 +119,9 @@ Cc: arnd@arndb.de,
 	fustini@kernel.org,
 	soc@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 2/3] arm: novatek: Add NA51089 SoC support
-Date: Wed,  2 Dec 2026 16:15:39 +0000
-Message-ID: <08de0c51e04b7c42c6eaf4738c1da74048331cfa.1796227386.git.evan.zean@fastmail.com>
+Subject: [RFC PATCH 3/3] arm: dts: novatek: Add NA51089 SoC
+Date: Wed,  2 Dec 2026 16:15:59 +0000
+Message-ID: <92aba2aa1f27e27fbc32afbb1c3a8f6b9041cede.1796227386.git.evan.zean@fastmail.com>
 In-Reply-To: <cover.1796227386.git.evan.zean@fastmail.com>
 References: <cover.1796227386.git.evan.zean@fastmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
@@ -135,66 +135,136 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add ARMv7 platform support for NA51089.
+Add the Cortex-A9 CPU, PMU, GIC, global timer, L2 cache and UART0 nodes
+for NA51089.
 
 Signed-off-by: Evan Zane <evan.zean@fastmail.com>
 ---
- MAINTAINERS                   |  1 +
- arch/arm/Kconfig              |  2 ++
- arch/arm/mach-novatek/Kconfig | 22 ++++++++++++++++++++++
- 3 files changed, 25 insertions(+)
- create mode 100644 arch/arm/mach-novatek/Kconfig
+ MAINTAINERS                            |  7 +++
+ arch/arm/boot/dts/Makefile             |  1 +
+ arch/arm/boot/dts/novatek/Makefile     |  0
+ arch/arm/boot/dts/novatek/na51089.dtsi | 76 ++++++++++++++++++++++++++
+ 4 files changed, 84 insertions(+)
+ create mode 100644 arch/arm/boot/dts/novatek/Makefile
+ create mode 100644 arch/arm/boot/dts/novatek/na51089.dtsi
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index ab5350eaacc5a..42951d66a72c0 100644
+index 42951d66a72c0..34ed78c13bed1 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -3374,6 +3374,7 @@ M:	Evan Zane <evan.zean@fastmail.com>
+@@ -3369,11 +3369,18 @@ F:	drivers/rtc/rtc-ab8500.c
+ F:	drivers/rtc/rtc-pl031.c
+ F:	drivers/soc/ux500/
+ 
++ARM/NOVATEK NA510XX SOC SUPPORT
++M:	Evan Zane <evan.zean@fastmail.com>
++L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
++S:	Maintained
++F:	arch/arm/boot/dts/novatek/na51089.dtsi
++
+ ARM/NOVATEK SOC SUPPORT
+ M:	Evan Zane <evan.zean@fastmail.com>
  L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
  S:	Maintained
  F:	Documentation/devicetree/bindings/arm/novatek.yaml
-+F:	arch/arm/mach-novatek/Kconfig
++F:	arch/arm/boot/dts/novatek/Makefile
+ F:	arch/arm/mach-novatek/Kconfig
  
  ARM/NUVOTON MA35 ARCHITECTURE
- M:	Jacky Huang <ychuang3@nuvoton.com>
-diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
-index 0cc289a7184ab..051ce5addff9e 100644
---- a/arch/arm/Kconfig
-+++ b/arch/arm/Kconfig
-@@ -421,6 +421,8 @@ source "arch/arm/mach-mxs/Kconfig"
- 
- source "arch/arm/mach-nomadik/Kconfig"
- 
-+source "arch/arm/mach-novatek/Kconfig"
-+
- source "arch/arm/mach-npcm/Kconfig"
- 
- source "arch/arm/mach-omap1/Kconfig"
-diff --git a/arch/arm/mach-novatek/Kconfig b/arch/arm/mach-novatek/Kconfig
+diff --git a/arch/arm/boot/dts/Makefile b/arch/arm/boot/dts/Makefile
+index 28fba538d5520..5165111e82f98 100644
+--- a/arch/arm/boot/dts/Makefile
++++ b/arch/arm/boot/dts/Makefile
+@@ -20,6 +20,7 @@ subdir-y += marvell
+ subdir-y += mediatek
+ subdir-y += microchip
+ subdir-y += moxa
++subdir-y += novatek
+ subdir-y += nspire
+ subdir-y += nuvoton
+ subdir-y += nvidia
+diff --git a/arch/arm/boot/dts/novatek/Makefile b/arch/arm/boot/dts/novatek/Makefile
 new file mode 100644
-index 0000000000000..466cfb84f80d8
+index 0000000000000..e69de29bb2d1d
+diff --git a/arch/arm/boot/dts/novatek/na51089.dtsi b/arch/arm/boot/dts/novatek/na51089.dtsi
+new file mode 100644
+index 0000000000000..90071e53aee4d
 --- /dev/null
-+++ b/arch/arm/mach-novatek/Kconfig
-@@ -0,0 +1,22 @@
-+# SPDX-License-Identifier: GPL-2.0-only
++++ b/arch/arm/boot/dts/novatek/na51089.dtsi
+@@ -0,0 +1,76 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 +
-+menuconfig ARCH_NOVATEK
-+	bool "Novatek SoC support"
-+	depends on ARCH_MULTI_V7
-+	help
-+	  Support for Novatek ARMv7 SoCs.
++#include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/interrupt-controller/irq.h>
 +
-+if ARCH_NOVATEK
++/ {
++	compatible = "novatek,na51089";
++	#address-cells = <1>;
++	#size-cells = <1>;
++	interrupt-parent = <&gic>;
 +
-+config MACH_NA51089
-+	bool "Novatek NA51089 SoC support"
-+	default ARCH_NOVATEK
-+	select ARM_GIC
-+	select ARM_GLOBAL_TIMER
-+	select CACHE_L2X0
-+	select PM
-+	select PM_GENERIC_DOMAINS
-+	help
-+	  Support for Novatek NT9856x (NA51089) SoCs.
++	periph_clk: clock-periph {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <120000000>;
++	};
 +
-+endif
++	cpus {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		cpu0: cpu@0 {
++			compatible = "arm,cortex-a9";
++			reg = <0>;
++			device_type = "cpu";
++			next-level-cache = <&l2>;
++		};
++	};
++
++	pmu {
++		compatible = "arm,cortex-a9-pmu";
++		interrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH>;
++		interrupt-affinity = <&cpu0>;
++	};
++
++	soc {
++		compatible = "simple-bus";
++		ranges;
++		#address-cells = <1>;
++		#size-cells = <1>;
++
++		uart0: serial@f0290000 {
++			compatible = "ns16550a";
++			reg = <0xf0290000 0x1000>;
++			clock-frequency = <24000000>;
++			interrupts = <GIC_SPI 43 IRQ_TYPE_LEVEL_HIGH>;
++			reg-io-width = <4>;
++			reg-shift = <2>;
++			status = "disabled";
++		};
++
++		timer@ffd00200 {
++			compatible = "arm,cortex-a9-global-timer";
++			reg = <0xffd00200 0x20>;
++			clocks = <&periph_clk>;
++			interrupts = <GIC_PPI 11
++				      (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_EDGE_RISING)>;
++		};
++
++		gic: interrupt-controller@ffd01000 {
++			compatible = "arm,cortex-a9-gic";
++			reg = <0xffd01000 0x1000>,
++			      <0xffd00100 0x100>;
++			#address-cells = <0>;
++			#interrupt-cells = <3>;
++			interrupt-controller;
++		};
++
++		l2: cache-controller@ffe00000 {
++			compatible = "arm,pl310-cache";
++			reg = <0xffe00000 0x1000>;
++			cache-level = <2>;
++			cache-unified;
++		};
++	};
++};
