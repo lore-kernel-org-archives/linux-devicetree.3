@@ -1,87 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209017;
-	b=b9AKh6Eoy/cyWQxQmw5SyEOqN4o3Cof0rz98WL1GmhahwoopRJ/duivp/e+B8hLEO7Xd
-	 VmK6mEz66jm/8bL3Wt9H2efdTnQA2++E+uS2I7tPxTaNObOWF3ZTVoBzG/QZtxu6WLFtO
-	 vc8y3ugBCJODkEyKfyoL21oykX2PP6hl0Ixuq4WXoLNBfG2PC7eWUW6ykVohFCLxUPJEM
-	 7zn65iK5lnJULlBL0hSYCagnHsdXn1JZXXFwQltmqlapsYMS4StLZ7/r7MLHEffglb8k2
-	 ZqjGKcWmWbDbXDKF8v/2RqciNzJUQnvY6khB3k09LLX3END2VqphXKFR/NyGqk6BGhQ==
+	t=1796209035;
+	b=aG5IauwZudYzpqHLCsf4QYQc2+xN3Nd4LSzkiTdhwyS6Z/6+Hg0NlNcv6YsFlMTmHQ5a
+	 eloTEWQS+8wP6j3zVUEtH4XW1yBnDTn0JrnTOu2rsjcxTaqT8lXCrgTMuG+lOttopmdH2
+	 YCSP4k8tpnCR/L+KD/nYZBtrXiGZvqoCEFjiTuY/YBzO3J21BL1P7eMU7JvhTZ/st/jVz
+	 XQecEGmkIpHu1gREnZ5WuFT0sZOESpEW029Hijec3aDaFS18mY14AXbZEp1PSXpAN/aH5
+	 hPyWAtQf242mPKZeuoudj3F8gGLQK2XgGzd3C89g3aAbyZ51uVcM8GkW2jFTz9qsF+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209017;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=3/ONLzxLqOA+G8XRo0ttoTODXFsuOM6iAdK3TAV6+4c=;
-	b=nlmugPaeAzFnFF92EE/3rAIbL+py8p5LwRKsefPRRbz4H24GtA3Gfm0J3jLnYCHE6KjI
-	 c7x6UCr5d0vaqsBWNrga626zz2Kb5wVNERCR3WijTTX50BFGQSIjyv6wQqKlp0WmoRtUj
-	 +d3Q+PgZQAX1GSAPL5v9CnqDEGlniO430LCSCVdUuYa4FIC7Lg0eBmazIXDhSprDxpJ0L
-	 yw7njsEgTuEFIiflLPPIky05Cvi23sZA7hfoOHAUIo3PioTQrXw3KQGAm8Sm7A4ODY86v
-	 ppY+JCIjo8nQ5Pqf/mE/av8dzg1J8UB+s1RLcSepRKxwb0Se4CfXaVapIw0FfEqBULQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209035;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=lyYe8aFOTOQyE0d4ImvWz1u+bibDwqlzmbExnmCIPKs=;
+	b=CRjhhaNscNIZhl6QUojxZeO8fWCLNxl3/AgsDukvD5aWoJeBaX0ZioD8i4ChalAvNGMz
+	 1aMI17h+3v9LiA1rNmm6PfPaS4xhTDP2VVqv13b1Qa1k6RPzbPaEbjAFlm513Vd82t3Rs
+	 h6rKt6EfG3BcYdEcPwiYgRkD3DUR7Kn0VDgenoEkb+R5XC0AcGLkqtF0MMwWZrAXyMMKJ
+	 LOYFHxH4uWkoTXFcKsib4XA76xpDWt5b733RT8PnmwqB91Gs3mF0cQIJV3CsfCQrwoIDk
+	 q32IENf2yo7eS5qNe1ajdQQsAmDbOzFCQhXsevO1gdCHsGGrVFCXHzIMJiMRTdLurjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qeNDdCX+;
-	arc=none smtp.remote-ip=209.85.208.174
-Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CHI8f1qt;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A121606A323
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:56:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A121606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69757606A322
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:57:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69757606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qeNDdCX+
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3adb75e65ecso8720681fa.1
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 02:56:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796209015; x=1796813815; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3/ONLzxLqOA+G8XRo0ttoTODXFsuOM6iAdK3TAV6+4c=;
-        b=qeNDdCX+4DSiQSbTtbOlFjMxS+QTNk5jFyvahqoUqjzKwmnBS7TCsvOdwmUwAhdhfn
-         H5DZvJOWWWWadfpf9D3cnwhjvZvz/hhQw9ql6lgY+jOz56BGIOnvqvc/vNoQykDtwwap
-         FLYK37eikr8dgG+K36gsnyZ5WSsHt+l/1rsrj7tLt5xyiIZeQcL03L49CCEuei5bJnOF
-         mkg4XneY4nk3mHWE2FOiSmoXcQrfP93hjRuleKFbIYOPQeFCnZt7LKXBfWY2Ez5kekwr
-         LID+5RnJNfCXCrwqqB5Zsrm5QQgBnW1c8Jz0jZE4FkIEl4wLyL1l3fbINf2jPOFuRNBs
-         rSdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796209015; x=1796813815;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3/ONLzxLqOA+G8XRo0ttoTODXFsuOM6iAdK3TAV6+4c=;
-        b=DsnFKcf1K4g6Emc8bQcTO3VUVSN0emBpUf3W+JQ3pc8yaWs3uU33kyIo2vRsNkIG1M
-         2HfZnGVaObzReAxL67Rn67MgFLUkLkAxwMYL8P8f6VfaCXk4eZOYOtmw9ZNdL3IQw6s5
-         mOkTrkn5Jt0xFL9b+pwuJNuuEm0KLrbmXuRj9STJTWBOEdQkO5fiUKIlH3ECx/gZsVz5
-         s3RwHoRTpy3N9BGo4FRwNJF9dAdfGSNRXAgGQlstp56A7SE2z9f2cEdmEIlnPb/Dk0kp
-         9SsWxWVz8jq/edLslsn6g+6tlv2RoSLdF+HgwBsFksHNM+GPGIaVT7hkcKChB6xqM/n3
-         zCiA==
-X-Forwarded-Encrypted: i=1; AL+hErF5s03rnTY6f2a8jseU0k/w0Loaa2BrWwJ4mjyHAvKB/lUS00NthIaIOVXFDONyZZyNj8oyVS9oAEIn@vger.kernel.org
-X-Gm-Message-State: APuU4Z+dRhmFtCLPSJKp7Ii7BURBqxgxbr9/5cwwavM2RtGx+pCjtNGR
-	j5/MBWWrt9HtKHy6H3fH4h0Yx3FaXnJe4BCHawiWBCFoZFb+XN/W4c6xK3OHrQ7tP4w=
-X-Gm-Gg: AZFdTZc/MvUlEVpPztGZLsq/V/xVabNfLJI8tvWxSHYGWwA6p6fxFnUsxX398V3rhgN
-	AuhXsjRIdcBdnJtbyORYJvPxC7S2GfJHD1uTcE86wI9rgI4jRKEaiEFP4CVCe7xM5yUjwQl106k
-	qkU7sc53y5gSFPOaEfkR+WAhQI6En7kLW/eL3PoO6l3DHy+KIzngBPYNHJ9jX0U9gU0YHSBlVYr
-	m2bFWL+7Xz4PjUKWL0kVzAw2EJ6XDz2pqQ1z2UeQ3Y6/Bkzd0y2fBsUR32CcZoxVBHUz9SseANW
-	reajrG3q/flPUtY5121iIM3lNyaAcfOFgNi9xjbEhkljn+ubXEOuQEJzNOIP5QVEhCjRYBPvZUm
-	KzyHIuRlPtvzzu1105/lt9bj+ywGJCphSYmsHoVdEsWRqh8nKkiI+4TZDTNv5ga1+oyAmj2B0Y/
-	OYGmuR55Q8sjqJs/ZVvfofgCor61F3fCLCNtsU3RLIU0b1o5idoiEJ8x9TuvfMPU2IVA54F7kyQ
-	hoh8zSmWIPCy8vKgdBfPvp7w6QY+2DUauh9kHAUMVjMF6+dng+owsY1CqcvNXrrGClENH/0dvku
-	IIhGa4RWZruf8NxV3sYmc7MlA0ZqT3tcyLIegCHTfBVTJOkBxqVcMJ8VEuEXciex8komiDVuo0R
-	pvXJcRVZxanwUITVB+WIN0gHxU74=
-X-Received: by 2002:a05:6512:1318:b0:5c0:465:3fc6 with SMTP id 2adb3069b0e04-5c1bc8601a5mr14023727e87.4.1796209015137;
-        Wed, 02 Dec 2026 02:56:55 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8056f133sm96221291fa.38.2026.12.02.02.56.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 02:56:54 -0800 (PST)
-Message-ID: <bdcb6846-bda9-4993-ae2a-a70da669ffff@linaro.org>
-Date: Wed, 2 Dec 2026 12:56:53 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CHI8f1qt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=lyYe
+	8aFOTOQyE0d4ImvWz1u+bibDwqlzmbExnmCIPKs=; b=CHI8f1qtihevXj5MEsAW
+	jWYZ1vzN+GyWnuu1821qWgjkPwnusim2Tt04kKFRx667P1otXQvsXiEFyyi6sHWV
+	UGLe8RkpAzy3HjGvMZYpuOzFB45rWTLx8vk/IaoRTvB7pzDGYjo6ZK0a2XVwXAwO
+	9Wf+jQeYpD4J/EoDja1w9DVmAthqCRoEkk8a3Zpiee/DzFu7ABN7/JlW7oPAmjoi
+	sjsjEqAuKDy8m22jOwd0RE1OTiUl3wuy0YDTh70bt66EbXxDHrKW8B0kicFJpcQG
+	7QXIAe+hgJ0nun0T/GFeVqk/YW5+7184bSU7w2kGuIB9T7r5n8aBh2Jb+5Cf2L1/
+	Dg==
+Received: (qmail 716028 invoked from network); 2 Dec 2026 11:57:09 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 11:57:09 +0100
+X-UD-Smtp-Session: l3s3148p1@AGokgaRhCrAujnvT
+Date: Wed, 2 Dec 2026 11:57:09 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Geert Uytterhoeven <geert@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
+	Paul Elder <paul.elder+renesas@ideasonboard.com>,
+	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clegoffic@baylibre.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: Re: [PATCH v7 13/14] pmdomain: renesas: r8a78000: Add SCMI remapping
+ support
+Message-ID: <aw_5hSNi7koCuann@ninjato>
+References: <cover.1796043912.git.geert+renesas@glider.be>
+ <080405b489d4fc780ad319cd09692ca33e039260.1796043912.git.geert+renesas@glider.be>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,146 +84,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 16/23] arm64: dts: qcom: sm8750-qrd: Enable S5KJN1
- camera sensor
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
- Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Robert Foss
- <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Frank Li <Frank.Li@nxp.com>
-Cc: linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
-References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
- <20261202-add-support-for-camss-on-sm8750-v8-16-a07210023c55@oss.qualcomm.com>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-16-a07210023c55@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <080405b489d4fc780ad319cd09692ca33e039260.1796043912.git.geert+renesas@glider.be>
 
-On 12/2/26 11:59, Wenmeng Liu wrote:
-> Enable CAMSS, CCI1 and CSIPHY3 on the SM8750 QRD board. The S5KJN1
-> camera sensor is connected to CCI1 I2C bus 0, uses MCLK3 at 24 MHz and
-> connects to CSIPHY3 over a 4-lane D-PHY link.
+On Mon, Nov 30, 2026 at 02:12:44PM +0100, Geert Uytterhoeven wrote:
+> From: Geert Uytterhoeven <geert+renesas@glider.be>
 > 
-> Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-> Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-> ---
->   arch/arm64/boot/dts/qcom/sm8750-qrd.dts | 71 +++++++++++++++++++++++++++++++++
->   1 file changed, 71 insertions(+)
+> Extend the Module Controller driver for R-Car X5H with SCMI support, to
+> remap hardware power domain, module, and reset IDs to abstractions
+> (power domains, clocks, and resets) offered by the SCMI firmware when
+> running on a system with SCMI, and SCMI support is enabled.  Take into
+> account some peculiarities of the current SCMI firmware implementations,
+> like missing handling of gateable functional clock parents.
+> Support for power domains, and module clocks and resets used by serial,
+> I2C, and SPI devices is included.
 > 
-> diff --git a/arch/arm64/boot/dts/qcom/sm8750-qrd.dts b/arch/arm64/boot/dts/qcom/sm8750-qrd.dts
-> index 75927e1f7b9ab0316781c64dbcc82d3394c414f6..020652e2b892e5dffaf79bffa139c1f997256f7d 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8750-qrd.dts
-> +++ b/arch/arm64/boot/dts/qcom/sm8750-qrd.dts
-> @@ -7,6 +7,7 @@
->   
->   #include <dt-bindings/gpio/gpio.h>
->   #include <dt-bindings/leds/common.h>
-> +#include <dt-bindings/media/video-interfaces.h>
->   #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
->   #include "sm8750.dtsi"
->   #include "pm8010.dtsi"
-> @@ -858,6 +859,69 @@ vreg_l7n_3p3: ldo7 {
->   	};
->   };
->   
-> +&camss {
-> +	status = "okay";
-> +};
-> +
-> +&camss_csiphy3_in_port {
-> +	camss_csiphy3_in_ep: endpoint {
-> +		data-lanes = <1 2 3 4>;
-> +		remote-endpoint = <&csiphy3_out_ep>;
-> +	};
-> +};
-> +
-> +&cci1 {
-> +	status = "okay";
-> +};
-> +
-> +&cci1_i2c0 {
-> +	camera@56 {
-> +		compatible = "samsung,s5kjn1";
-> +		reg = <0x56>;
-> +
-> +		reset-gpios = <&tlmm 109 GPIO_ACTIVE_LOW>;
-> +		pinctrl-0 = <&cam_mclk3_default &cam3_reset_default>;
-> +		pinctrl-names = "default";
-> +
-> +		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK3_CLK>;
-> +		assigned-clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK3_CLK>;
-> +		assigned-clock-rates = <24000000>;
-> +
-> +		vdda-supply = <&vreg_l4m_2p8>;
-> +		vddd-supply = <&vreg_l2m_1p056>;
-> +		vddio-supply = <&vreg_l5m_1p8>;
-> +
-> +		port {
-> +			s5kjn1_out_ep: endpoint {
-> +				data-lanes = <1 2 3 4>;
-
-Drop 'data-lanes' property, the sensor does not support any other configuration.
-
-> +				link-frequencies = /bits/ 64 <700000000>;
-> +				remote-endpoint = <&csiphy3_in_ep>;
-> +			};
-> +		};
-> +	};
-> +};
-> +
-> +&csiphy3 {
-> +	vdda-0p9-supply = <&vreg_l1f_0p88>;
-> +	vdda-1p2-supply = <&vreg_l3g_1p2>;
-> +
-> +	status = "okay";
-> +};
-> +
-> +&csiphy3_in_port {
-> +	csiphy3_in_ep: endpoint {
-> +		bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
-> +		data-lanes = <1 2 3 4>;
-> +		remote-endpoint = <&s5kjn1_out_ep>;
-> +	};
-> +};
-> +
-> +&csiphy3_out_port {
-> +	csiphy3_out_ep: endpoint {
-> +		remote-endpoint = <&camss_csiphy3_in_ep>;
-> +	};
-> +};
-> +
->   &gpu {
->   	status = "okay";
->   };
-> @@ -1081,6 +1145,13 @@ &tlmm {
->   	/* reserved for secure world */
->   	gpio-reserved-ranges = <36 4>, <74 1>;
->   
-> +	cam3_reset_default: cam3-reset-default-state {
-> +		pins = "gpio109";
-> +		function = "gpio";
-> +		drive-strength = <2>;
-> +		bias-disable;
-> +	};
-> +
->   	sdc2_card_det_n: sd-card-det-n-state {
->   		pins = "gpio55";
->   		function = "gpio";
+> Note that SCMI clocks representing hardware modules expose access to
+> Module Standby control: they are fake clocks, with a zero clock rate,
+> that can just be enabled and disabled.  Hence they are controlled from
+> the clock domain's start/stop callbacks, together with gateable
+> functional clock parents.
 > 
+> This lets us avoid putting SCMI IDs in DT, and allows us to use the same
+> hardware description in SoC DTS for systems with and without SCMI
+> firmware.
+> 
+> For now, it is assumed SCMI power domain, clock, and reset IDs are
+> stable, and match SCP FW SDKv4.31.0 and later.
+> 
+> Suggested-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
--- 
-Best wishes,
-Vladimir
+I haven't reviewed everything in detail but I use it for weeks now while
+enabling IP cores on that SoC. It follows the same pattern we use for
+handling the clocks and that I reviewed in more detail and the pattern
+works well for us. I discussed some parts of this patch with Geert while
+using it, so to sum it up:
+
+Acked-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+
