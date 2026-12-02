@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796249173;
-	b=GnPCjcFx7mOTLPX/RWIg7hkWsTjVDrDzYFRCCLsO3/sC2V8bOZSdwFfBl6HY7TCuqOxc
-	 8Xi7dpGmx/5ykZLBV8TLkYb94K4Zn9fTmjxVCDS0bXbEXhPBjnyyeO2ulwIypcj0sGH7P
-	 i5sagDzQzYorPZ7OySIg0JsDd83B/F774noI770QBYGBgbaJxUkmFlxcpkfCjXhh+mEMX
-	 sudM1Ewoc8IfvRsyNLoRjK2zo5DH7/tlUwDkf7Sc+GNwA4elGpiZ+EgjtOU1Frpg1/Skm
-	 ED6yOcw+aZStWpbV583KU06zF2ckKx/E/Z06Cuws5n6LKAOFKB6l70DQB4ktOSR7Xhw==
+	t=1796249176;
+	b=Ksy3/BepjrXfAU4Tu+MUY8GbYstt4/f7t+gXlBvDpv38r9WdIENLNz/PoxHeMtjWXrn6
+	 YnaJJk1GJXn7uBwLxtgdAq8TMIAk1xh8zX+PvgXb+Cu+3s41roxhpGhKoGQHlqmr3r6lt
+	 i4SU2cTN+DvZTawZ02qhPSoFv4gR5Iwmo4iTwJYDBbZCC76MensuJEcDCcw+JAKRWWF8T
+	 k6QJq4lUOKrm2pb6GmV629XLKoXXsxNDCLX06zdw8CQn2I53tDf7uNj6fC1cGwUpd/i46
+	 Dhmfr5L4cHzjp0xaNIV/eFso2W9TrvV9GWgAtvUWKeRh8bm3eyExtfGyhTjC7UmC7Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796249173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249176;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=qMFLZHu50sZ8MomrNlZCf9waZ+w76+ceHxCkgWeR+0o=;
-	b=swx7w410vOwrslP3uRwPMm0TEGVQjTZiW7CUO/VtklCT4WlNI6WZnnwZwZK1UK+Rb8IA
-	 rSXJ7Ts8f/8Gy10VW7I6NuONDozJwDIwodE2vYtx2cpLZUscHdx/HOveTwTTlMEXGAQ+t
-	 kma8E8e8C/KFFJX/2LkqQ+e5bpGBL7lIaEWfDWk68yKCIHmziNcFPq8WYgLgD46YBbeCc
-	 +Wr42ecti43LJe7EDcusZL9IUABEa7v0PhHfp9zSkfOoV2FJmcaEk9+17rdygShY459ik
-	 w92aFLpZUyeCymCdmcTu0OZ09ZGzeem54h2qzh/8Q4iTo+fyg9JGUBRPezSheTsW0Lw==
+	bh=FL50W6Ljow7AkanMkbnFg66UkS4cp1itqGi1vx1YpkA=;
+	b=lpbP1ftlInCRVkSZMZSo6NOv4UdvR94898hUXOe/a/eofraLAT/AcqLKH1SjBR52LPIs
+	 HBCOLRSmJ7KI8HkCfpwgN3tOKvslD/tAvvSWopjpbZJLrrHxlgfJlp+Dz7Q+bzSImW6iD
+	 oP9V3zveqFOtqo8JUFTS5PA9uczPfaTmDXtlord4iS0pSwkWEQGX1k7dct1TujuFMukeK
+	 1JLQNPOKuEJhGtX9O4IcuAhxBfJbs+p9hq9brpaOnNGemXD32/x3LkDbOZGDxmR+8TIqt
+	 ZSFjwqeEDJeO0aT2V8LELpv7c/embSiksFQaoR1AsDER0rCQUcZsnLMrZ8WgqDQG4PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PT9E9vpo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfRD44yS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15790606A322;
-	Wed,  2 Dec 2026 22:06:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B7C606A681;
+	Wed,  2 Dec 2026 22:06:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PT9E9vpo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D9221F00893;
-	Wed,  2 Dec 2026 22:06:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfRD44yS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE7401F0092B;
+	Wed,  2 Dec 2026 22:06:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796249172;
-	bh=qMFLZHu50sZ8MomrNlZCf9waZ+w76+ceHxCkgWeR+0o=;
+	s=k20260515; t=1796249175;
+	bh=FL50W6Ljow7AkanMkbnFg66UkS4cp1itqGi1vx1YpkA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PT9E9vpogdizkuGfBFNoRRqVY/xDivnuOUc5Lgo2Y88RrqObktWUzjGmHHT5lTnPI
-	 +3iBR2kcLbCvGvxIJfRQAiw+yD21Cx8J5YBvfAsq5BFCp/WzrKeUlBAdd9GZcVKVoO
-	 sQDFHLqVfD9OralV+q+VnQhMyyoOYObUUvV9s6CT7tl5pRTlxmVsFm0s0SZ8fmkdID
-	 kmjYPIVlMJzIzEnCOxS04T8K22Z0L17O3PByNX5ISJYzNyWUIOT2jCkEfje4u97W6G
-	 bcM2a5pz/9yuxPyXENBT/EjpuptoIzbXD5QqlCXqTZ7Yq4sBS+0krFUIgkcpag8X71
-	 X+t59XPS8iJiQ==
+	b=PfRD44ySHeC/jOiVCOH/HRYZCLun7aqFWFijHX/Bula69O3R2Ap52kcuPYv3FebeX
+	 ymNXp5qFjAj2I9RsBMNKzuSW6GYs6Pw/KHBc5OIWbU4EQ9W7iYsXW3ujSad6nAZT1B
+	 QtJLAqMFcE6ADel/4l9ddrlunOo2LM27imeZMWcA8Tv0owQfkCGQQSLgQdkCMCV/xC
+	 d2eXe9FcLwlxkXXiRCJzGKIGk3E+UkKhLAYsTeF7VvsuaZQ229/6wbTl/vZWqpnequ
+	 R5XN2P7zgQUaT2PHN2tHWh9KvIuYdUIBAeGZi/93ByDedsllW2BD8VyJsC+jLLApJi
+	 pn0FlsjvNQILA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-	Nickolay Goppen <setotau@mainlining.org>
+	Yijie Yang <yijie.yang@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Gianluca Boiano <morf3089@gmail.com>
-Subject: Re: (subset) [PATCH 0/2] qcom: scm: fix cp_adsp_shared vmid and assignment on sdm660
-Date: Wed,  2 Dec 2026 16:05:56 -0600
-Message-ID: <179624915608.215017.18025320710711852802.b4-ty@b4>
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] arm64: dts: qcom: Enable WCN7850 on Maili MTP
+Date: Wed,  2 Dec 2026 16:05:58 -0600
+Message-ID: <179624915610.215017.1362891449778562446.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261124-qcom-adsp-shared-vmid-fixes-v1-0-f1a808dc41a5@mainlining.org>
-References: <20261124-qcom-adsp-shared-vmid-fixes-v1-0-f1a808dc41a5@mainlining.org>
+In-Reply-To: <20261201-wlan-bt-v3-0-c09de113daa1@oss.qualcomm.com>
+References: <20261201-wlan-bt-v3-0-c09de113daa1@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,18 +68,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 24 Nov 2026 19:52:36 +0300, Nickolay Goppen wrote:
-> In previous commit adding CP_ADSP_SHARED vmid the mistake has been made
-> in interpretation of vmid value, downstream sets it in decimal, but
-> upstream sets it in hex, so fix this mistake by changing vmid value.
-> Also fix vmid assignment on sdm660 adsp.
+On Tue, 01 Dec 2026 14:04:48 +0800, Yijie Yang wrote:
+> Enable WLAN and Bluetooth support for the WCN7850 on the Maili MTP
+> reworked with the Hamilton module.
+> 
+> Patch 1 describes the shared PMU and PCIe WLAN function. Patch 2 adds
+> the Bluetooth enable resources and UART connection.
+> 
+> 
+> [...]
 
 Applied, thanks!
 
-[1/2] dt-bindings: firmware: qcom: scm: fix CP_ADSP_SHARED VMID value
-      commit: 0178a07a2cd2ad163418287cf7cf3030535ae4b9
-[2/2] arm64: dts: qcom: sdm630: fix ADSP FastRPC heap assignment
-      commit: 512cda41bf1d3d46842e4e709c34a6b2918d945e
+[1/2] arm64: dts: qcom: maili-mtp: Add WCN7850 WLAN support
+      commit: 15c47126848254523f1481a4ed1c7e29c8464936
+[2/2] arm64: dts: qcom: maili-mtp: Add WCN7850 Bluetooth support
+      commit: 72ceb6291a510b6266941cb7805827923bd82f04
 
 Best regards,
 -- 
