@@ -1,62 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208111;
-	b=aMFhqfeu0z5BzkFXRVuZ2FNwu4DjgtSZadyH4vRLCwIoKpvJ6irDW6n3gCwJx+r0IW0S
-	 18mlTnu4iXHNRVKs2XYlV+crCcJrfGITH8JiwWrGwT0ARwkJxMokryruN3Z5BlqK2XrYW
-	 dalf7I2ZtghOEQxnAYtu6EQPGySy5g89BMQ/BNi+FbaLanCcWQZLaKhBA4SuoNEB2c6tE
-	 BjCUjCNbTGD996G9CzYuWGADg5gS0HXF7coxdePtfMhAloIaGcy+/SoI2oAxGMoI/yFBE
-	 nZ60koxZx1zEfAKqtsqLLQFEQUpuM9x74DyIflEZohdqHnbLAwvelEAWgFHQhd9toGg==
+	t=1796208184;
+	b=3nr7qnqUnJSiUQq1ME44geoUc/aeq3f4twGwQ4Z8uoArZXukyNYVs04hmlT6ggrzNApM
+	 35LJyGvOiVYDfIrunSRisuyhOixuyZx8+Sule32cl0qod5/OiMq5wJ7o0h8QnTl4zN298
+	 unOWLSWvHP21FD1w1b5hbs3Ipd9FhzEQ0aSdHA7aw3zu2BdJ0V9nOy2Z6Aczprs7izDsc
+	 eUPDsoMWKr5eKllMBqFXsgwP7q1hUpT34kl0QORzUD6N4DHN1T4EY3lQI08dJy2Uig8Rf
+	 uiX9SoHKGav3vPDWS/qmrskl6cMTBWpqAGqgE5yrsE/OGza3OSUO1r4Fuh1B+btd20g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208111;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=UoMOkgi3TKnnDrPK3DhWjuvRpbzF0dANIFVO3Q11688=;
-	b=VR0tNNxiLLd8t/mTAlozqrls2P5UrErO0aVj0H7Y+uwQCipS9fdXVrRGMcLy/5s2Lp26
-	 FwnrcjZAuyqIlPW7DXkAyBpKZ38qza+Q60TDtWcnFPiHDHG01ds/j1CyZUWhavEbQ2OAq
-	 bTXzHAQH3UjaydZrPscw2ZdKslhOSgK//+FZQt/rOiSsTNZuswZbYELTGIrMF5VpCVTv1
-	 4WGDNf4fvzFUZ7i5AmbliRV2Av54Fs4OH+2mpG+9qFcVsh85+xaFrxAq5I6opgrwjywkW
-	 Ps8r9qMyPDRXRxOw4Lp42uvgOxWeWPRRI9D5Jt1ntt9fVPBFdt1NLihfTzNgVHKXu1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208184;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=QLXSrJtksKFsxsSn5RkfvDf+iyVVqLvDlpGnF4z6GVI=;
+	b=woLl/LwqIv2UN/Re7ciW1tzreDbiHwVotBKx77XzV8Q7MD43h3JtCrT5WxDaFXfedbIg
+	 DtdqdO1tEJK19M7J2Xefm6FhMm4cfzQZ/8hw/Oa7lmfGhzta3yL6FCDAGl5fOJhoEL1UN
+	 1xL1b6ubyxEs1HZaXjE+1iVeYKRv31SpEItYtEgEoHVl4aUu0nHheF8FyuIuAkuk6OA1Q
+	 7p5SsiNFk5RlDjEZhtZ/cVFZWz2yz4PGtz9MzjVg9bv0Z+vduwUlprqQfsfEfFKCmaF8s
+	 7kxbKol6LJyFrT6+/yboWaOTbpt8o777nqZs1472EUhJijQwJxzyvE034bX1Nl8ehQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P4XiX0LF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I4OEEJaY;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cjnDbE9a;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4AE1606A687;
-	Wed,  2 Dec 2026 10:41:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD393606A33B
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:43:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD393606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P4XiX0LF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9F321F00896;
-	Wed,  2 Dec 2026 10:41:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796208109;
-	bh=UoMOkgi3TKnnDrPK3DhWjuvRpbzF0dANIFVO3Q11688=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P4XiX0LF6tjzhhtv8d1kVyLGCvPpPh0LyEOBclTU+stPJD+nHkHNlsVEdT92SgfYn
-	 U7yR00NeB3l9j/IalHQjejBvb4RnO8tuIOmvxPseGI8CKXrH3HxSW+fZ3q5Z8+maUF
-	 g51dlBR/jg4OsokuZrNd5zujkHxb9lzXU0IgMzgY+7xtYpzvpw3G/+TSzyK5QXQkQ2
-	 5IMYjDfm/EflGjPMqqc+TVDoDFabHlch8AwuX86V8Dv+do25Nx4KXe1QqCmULa8ivv
-	 xIjBuCATBJLD9TRFNc/t6luX8fT5aXnS1Nto+eZqMkAFFQhd0RZpNvRG8kGYtydjmN
-	 WAS9m/3nOLWvA==
-Message-ID: <sashiko-outbox-245492@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 11/35] crypto: amlogic - Process more than MAXDESCS
- descriptors
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jose Nieto" <jnieto.alaber@gmail.com>, "Corentin Labbe" <clabbe@baylibre.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>
-Cc: linux-crypto@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, "Neil
- Armstrong" <neil.armstrong@linaro.org>, "Kevin Hilman" <khilman@baylibre.com>, "Jerome
- Brunet" <jbrunet@baylibre.com>, "Martin Blumenstingl" <martin.blumenstingl@googlemail.com>, "Rob
- Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Alexey Romanov" <romanov.alexey2000@gmail.com>
-In-Reply-To: <20261202100714.115460-12-jnieto.alaber@gmail.com>
-References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
- <20261202100714.115460-12-jnieto.alaber@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 10:41:47 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I4OEEJaY;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cjnDbE9a
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p3o63576175
+	for <devicetree@vger.kernel.org>; Wed, 2 Dec 2026 10:43:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	QLXSrJtksKFsxsSn5RkfvDf+iyVVqLvDlpGnF4z6GVI=; b=I4OEEJaYW+7NJrJY
+	i/Z4LRDsugZuBkgXxvJeEddmsSVJ9Cy/H9Hf4ZQrZCVvm/tHgBrI5oKxRo6yYlho
+	BjEAos43IOcWYQtma9GJXg5bxT2SpIpsnQARvWQ6MBm/wn5Lil1Sqz9KIh7ZDD1R
+	/xmFj+aZOCE+kN95/lq3lA8NwTjDEAHTUVA/xWsSg/2fve8wNF6DMVNYrK7OpYXk
+	u8N/lrCIpBJp1Fd6I9R2ziakA88iV0rlC4JgvTTLboIlPJ9ZhftRkWXvRriTYcFF
+	W4xMpR0llT2rq4LszJF6wyZuDcyGpXoxVoHf7tqeGFEBWZLGxwxLcwJKwrwVqG/7
+	/cx4jA==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja3aj3h2v-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 10:43:02 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9495f7e03b9so130607785a.2
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 02:43:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796208182; x=1796812982; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QLXSrJtksKFsxsSn5RkfvDf+iyVVqLvDlpGnF4z6GVI=;
+        b=cjnDbE9aUdt307JgSxu5OxPYzZ9xSYy8OzUB2Kc8+ifGMefVUj4kNHCrni3Td+s/lv
+         VzkIooAL36+d8u0skqPB2GsaE/8Qvt9xZWtS1p6qdfKKifuNQ19EuC6mB7B0wVPY4cI8
+         /xfj2W6nVBSPggadSVx1IjkTKJAEqc/uQLjR1kj/a+a8QMwYylWc9COV8WjqxP63at4C
+         BauLvXP8exBO7PV4BivTn5eq8WjfXRGbiRmUcWtJl/LnwspwcQE8kxbtfi/vFeG8xw7G
+         7anMAEfzMSfBi3wpid237hpfctxdMLG3wOIaaGFSeLU/fDi/dp8ROVwt7pnag365HsKS
+         ZNCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796208182; x=1796812982;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QLXSrJtksKFsxsSn5RkfvDf+iyVVqLvDlpGnF4z6GVI=;
+        b=tb+64GeMKlGLgoqLUUF7gBSBG9qC1/PS7041ls60mj1oi0/xuggbVJ6gInQ8rLgMve
+         cjZnWiF/VcLMCPFaci8BgavXteSFsdpWHxRciIIxTrFwuENDC/vtmPjUf24hxs0HQ23z
+         ZllNnUi0SpykHsu1WK35cvOBui3VK8yQ3SD9AlLSZNo3sFA5TbbI/4KpNhgp0z0ZqxQK
+         v09sAd+IOneurVlsDwQgKgU1qhctW+pfeodtzaIQjmEu9T0iZns1diJrpYSc2rr0uwiK
+         bfNA3OmvsZgnBeWJ51097D/rMk6cxeUVytiefF+HVU2gTMb8fd3xGkYevVsj22Bo2c5k
+         gckg==
+X-Forwarded-Encrypted: i=1; AL+hErEFyBVqBoirxwaBLr1BUQuvLpnfxCYargCJVmBexX2uSelNY3BBiweP5Esn5lm+l+c3C3JZn5uC8FW+@vger.kernel.org
+X-Gm-Message-State: APuU4Z+S3PFQbAOT3sRDUlXQv6eqZvjZIaBAtvhyGbLN4bdPbyBsuzeV
+	1uM/y5F6NHZZeWuYII3DmftpU01pbbGpyhRQm0alyRS6gdEO0oepB2JNWfmZvtGk30Q+HctpoG+
+	A6W2NKbQ7RHstVik9NoqvbneuwaMuEcImL/ITCzhzFyInT4f0nkPToIj5eqAjKYxn
+X-Gm-Gg: AZFdTZfZQFpAKw9M7ddVc5ShTxLuw+R1y+vcJImoOh+lpQu1TWSZeobmlEAm1yY462W
+	0VB58BOvnl5am1zid5cI6/0HySJH2oQY6NkUEaJKLmhKU1vU131SuXWNXeYS5PpUmRWFZuzud2n
+	3VXEj0jbvtRufTV/OzDNvx7/vz4SLFpMU227aswGNZJ4cM+HAYoa9Pb9iokAdxoo+uJo3hNtiYO
+	vtEPoLNd5XlOl8qDV8RHPnvORxXfuGH9DVk0PNrLUGNJDOow+DxGpXgeVGwb2FLNI+L0EjQy1xF
+	llkEjIRR7twBMXUrmMI8FO7fuxDXN5wuPHsDcPUJLKoweEAQw8ySomqXkKteik6cDNMfU//QyzV
+	N1X2g5+dPcflzFyq5EmHTcuQC2rxpbSJ+UTYG5ElI5J171A22alDRpUt89l58kcF0jSdx9g==
+X-Received: by 2002:a05:620a:5408:20b0:949:ae35:480 with SMTP id af79cd13be357-949bab50fdbmr7052864485a.6.1796208181994;
+        Wed, 02 Dec 2026 02:43:01 -0800 (PST)
+X-Received: by 2002:a05:620a:5408:20b0:949:ae35:480 with SMTP id af79cd13be357-949bab50fdbmr7052859685a.6.1796208181386;
+        Wed, 02 Dec 2026 02:43:01 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae66053sm1334874666b.19.2026.12.02.02.42.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 02:43:00 -0800 (PST)
+Message-ID: <42a4b218-f55b-4e36-8ca5-efe534f4eba4@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 11:42:57 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,142 +114,148 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] arm64: dts: qcom: Add Microsoft Surface Laptop 8th
+ Edition
+To: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+        Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+Cc: Rajendra Nayak <rajendra.nayak@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261129-mahua-surface-laptop-v4-1-b6ceb31303fd@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261129-mahua-surface-laptop-v4-1-b6ceb31303fd@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=Y7xtIReN c=1 sm=1 tr=0 ts=6b0ff636 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=Q_VWtdgGr52IKfSHvuwA:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-GUID: tuC_oTfYutCd1kiq1x5zCweiIGNtjW5x
+X-Proofpoint-ORIG-GUID: tuC_oTfYutCd1kiq1x5zCweiIGNtjW5x
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0MiBTYWx0ZWRfX7CSB5My4SeAh
+ aYvXhih3l27vtQzwscqZfPFYFD831LnMkHs3meGfCg8t5HX5rAuqa6mSXZ+hvnHjZdZvicJnLmX
+ nH+0G/P7Ft9TCxpLY03tMK5tBZg6Qrg=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0MiBTYWx0ZWRfXwftXPZRV0H8d
+ Pzn3byCdP5aGpjjgv89M2LRTLfkmC/iz7yGh5snoM8Zntk5AMD8RHgV52vC8HwV6wKRqCuTCBAM
+ Vlkuy6TXvnoZwTBQTxVnTM2EQrocXYqSS6zuHcj6eAQcJ6wC4HRV+bcBsRkrSqpYtSjJ93achM4
+ uNSZH+Ltrr64MpGRabPsafdHg/QiHR5+cSc472h0vUyVjhk8h/3/oGJdKYbjGCR3j2bB2XepSZK
+ wD8VUhlAIiuEPHsSYHXaCcwJoRfTfobRXMiVkTRzHvyW8hOYK0hb6oQGiaBNFvRB1HEFyZzvR5J
+ LMJSfSbl48TtRexWkzpu1nH1l36yAQ09LUDjDa6a0oYUNOHWoxtwAH0XpHPDWuRANc1VajzyxgX
+ kHqe8vseEaCx3VoSpGP+2i9vHELKpo+zFRwAhbAuy0s0L3SN/z5m0G50IaY6ne4UUsucTYndVnb
+ 24kzsmHyJcomu7I4EZA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 suspectscore=0 malwarescore=0 clxscore=1015 spamscore=0
+ phishscore=0 priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020042
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] crypto: amlogic: bad DMA sync and sg_virt() offset in
-  meson_kick_hardware()
---
+On 11/30/26 7:58 AM, Gopikrishna Garmidi wrote:
+> Add support for the Microsoft Surface Laptop 13.8" 8th Edition, which is
+> built on the Mahua SoC. Most of the board follows the Qualcomm reference
+> design. The keyboard, fan and platform profile sit behind the Surface
+> Aggregator Module on uart22, same as on the Surface Laptop 7.
+> 
+> What works:
+> - internal eDP panel (link capped at HBR, see below)
+> - both USB-C ports, data and charging
+> - USB multiport controller behind the two PTN3222 eUSB2 redrivers
+> - Wi-Fi and Bluetooth (WCN7850)
+> - speakers (2x WSA8845) and the two DMICs
+> - NVMe
+> - keyboard, fan and platform profile via SAM
+> - touchpad and touchscreen (HID over I2C)
+> - lid switch
+> - GPU and GMU
 
-commit 9ef5ecacd53eb7473d5f6fbe59891e20dfe4da6d
-Author: Alexey Romanov <romanov.alexey2000@gmail.com>
+[...]
 
-crypto: amlogic - Process more than MAXDESCS descriptors
 
-This commit refactors the Amlogic GXL skcipher driver to split large
-requests across multiple descriptor batches and adds a platform data
-field for the number of KEY/IV setup descriptors.
+> +	model = "Microsoft Surface Laptop 8th Edition (13.8 inch)";
+> +	compatible = "microsoft,surface-laptop-8-13p8", "qcom,mahua";
 
-> diff --git a/drivers/crypto/amlogic/amlogic-gxl-cipher.c b/drivers/crypto=
-/amlogic/amlogic-gxl-cipher.c
-> index c17ce5cc70a87..cb6b959bb1f96 100644
-> --- a/drivers/crypto/amlogic/amlogic-gxl-cipher.c
-> +++ b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
+An LLM flagged this discrepancy in the SSAM driver:
 
-[ ... ]
+drivers/platform/surface/surface_aggregator_registry.c
+521:    { .compatible = "microsoft,surface-laptop-8-13in", (void *)ssam_node_group_sl7 },
 
-> @@ -76,6 +82,213 @@ static int meson_cipher_do_fallback(struct skcipher_r=
-equest *areq)
+[...]
 
-[ ... ]
-
-> +static bool meson_setup_data_descs(struct cipher_ctx *ctx)
-> +{
-
-[ ... ]
-
-> +	todo =3D min(ctx->cryptlen, maxlen);
-> +	todo =3D min(todo, ctx->cryptlen);
-> +	todo =3D min(todo, sg_dma_len(ctx->src_sg) - ctx->src_offset);
-> +	todo =3D min(todo, sg_dma_len(ctx->dst_sg) - ctx->dst_offset);
+> +	sound {
+> +		compatible = "qcom,glymur-sndcard";
+> +		model = "Microsoft-Surface-Laptop-8-13p8";
+> +		audio-routing = "SpkrLeft IN", "WSA WSA_SPK1 OUT",
+> +				"SpkrRight IN", "WSA WSA_SPK2 OUT",
+> +				"VA DMIC0", "vdd-micb",
+> +				"VA DMIC1", "vdd-micb";
 > +
-> +	desc->t_src =3D cpu_to_le32(sg_dma_address(ctx->src_sg) + ctx->src_offs=
-et);
-> +	desc->t_dst =3D cpu_to_le32(sg_dma_address(ctx->dst_sg) + ctx->dst_offs=
-et);
+> +		wsa-dai-link {
+> +			link-name = "WSA Playback";
 > +
-> +	ctx->cryptlen -=3D todo;
-> +	ctx->src_offset +=3D todo;
-> +	ctx->dst_offset +=3D todo;
+> +			cpu {
+> +				sound-dai = <&q6apmbedai WSA_CODEC_DMA_RX_0>;
+> +			};
+> +
+> +			codec {
 
-[ ... ]
+'co'dec < 'cp'u
 
-> +}
-> +
-> +static int meson_kick_hardware(struct cipher_ctx *ctx)
-> +{
-> +	struct meson_cipher_req_ctx *rctx =3D skcipher_request_ctx(ctx->areq);
-> +	struct crypto_skcipher *tfm =3D crypto_skcipher_reqtfm(ctx->areq);
-> +	struct meson_cipher_tfm_ctx *op =3D crypto_skcipher_ctx(tfm);
-> +	struct skcipher_alg *alg =3D crypto_skcipher_alg(tfm);
-> +	struct meson_alg_template *algt =3D container_of(alg,
-> +						       struct meson_alg_template,
-> +						       alg.skcipher.base);
-> +	struct meson_dev *mc =3D op->mc;
-> +	unsigned int ivsize =3D crypto_skcipher_ivsize(tfm);
-> +	unsigned int blockmode =3D algt->blockmode;
-> +	enum dma_data_direction new_iv_dir;
-> +	struct scatterlist *sg_head;
-> +	void *new_iv;
-> +	int err;
-> +
-> +	if (blockmode =3D=3D DESC_OPMODE_CBC) {
-> +		struct scatterlist *sg_current;
-> +		unsigned int offset;
-> +
-> +		if (rctx->op_dir =3D=3D MESON_ENCRYPT) {
-> +			sg_current =3D ctx->dst_sg;
-> +			sg_head =3D ctx->areq->dst;
-> +			offset =3D ctx->dst_offset;
-> +			new_iv_dir =3D DMA_FROM_DEVICE;
-> +		} else {
-> +			sg_current =3D ctx->src_sg;
-> +			sg_head =3D ctx->areq->src;
-> +			offset =3D ctx->src_offset;
-> +			new_iv_dir =3D DMA_TO_DEVICE;
-> +		}
-> +
-> +		if (ctx->areq->src =3D=3D ctx->areq->dst)
-> +			new_iv_dir =3D DMA_BIDIRECTIONAL;
-> +
-> +		offset -=3D ivsize;
-> +		new_iv =3D sg_virt(sg_current) + offset;
-> +	}
-> +
-> +	if (blockmode =3D=3D DESC_OPMODE_CBC &&
-> +	    rctx->op_dir =3D=3D MESON_DECRYPT) {
-> +		dma_sync_sg_for_cpu(mc->dev, sg_head,
-> +				    sg_nents(sg_head), new_iv_dir);
-> +		memcpy(ctx->areq->iv, new_iv, ivsize);
-> +	}
-> +
-> +	reinit_completion(&mc->chanlist[rctx->flow].complete);
-> +	meson_dma_start(mc, rctx->flow);
-> +	err =3D wait_for_completion_interruptible_timeout(&mc->chanlist[rctx->f=
-low].complete,
-> +							msecs_to_jiffies(500));
-> +	if (err =3D=3D 0) {
-> +		dev_err(mc->dev, "DMA timeout for flow %d\n", rctx->flow);
-> +		return -EINVAL;
-> +	} else if (err < 0) {
-> +		dev_err(mc->dev, "Waiting for DMA completion is failed (%d)\n", err);
-> +		return err;
-> +	}
-> +
-> +	if (blockmode =3D=3D DESC_OPMODE_CBC &&
-> +	    rctx->op_dir =3D=3D MESON_ENCRYPT) {
-> +		dma_sync_sg_for_cpu(mc->dev, sg_head,
-> +				    sg_nents(sg_head), new_iv_dir);
-> +		memcpy(ctx->areq->iv, new_iv, ivsize);
-> +	}
+and the link nodes should be sorted too
 
-[Severity: Medium]
-Does meson_kick_hardware() violate the DMA API ownership rules and perform
-quadratic cache syncs on multi-batch CBC requests?
+[...]
 
-On every batch, dma_sync_sg_for_cpu() walks and syncs the entire
-scatterlist from sg_head just to read the 16-byte IV, without calling
-dma_sync_sg_for_device() before meson_dma_start() on the current decrypt
-batch or subsequent encrypt batches.
+> +&rpmh_vregs_b_e0 {
+> +	vreg_bob1_e0: bob1 {
 
-On MESON_DECRYPT, copying new_iv into ctx->areq->iv before
-meson_dma_start() also clobbers the caller's IV if
-wait_for_completion_interruptible_timeout() times out or is interrupted.
-In addition, ctx->src_offset and ctx->dst_offset are bounded by
-sg_dma_len() in meson_setup_data_descs(), so indexing sg_virt(sg_current)
-by offset can read past sg_current->length if dma_map_sg() coalesces
-segments.
+Some of these regulators are needlessly redefined vs glymur-cob
++ the label diverges from there
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202100714.1154=
-60-1-jnieto.alaber@gmail.com?part=3D11
+[...]
+
+> +&vreg_l7b0 {
+> +	regulator-min-microvolt = <2790000>;
+> +	regulator-max-microvolt = <2792000>;
+> +};
+> +
+> +&vreg_l1c1 {
+> +	regulator-min-microvolt = <832000>;
+> +	regulator-max-microvolt = <832000>;
+> +};
+
+And most of these overrides are probably invalid (or neutered by
+something else in the chain, as PHY voltages are preset for a SoC)
+- see the consolidation commit
+
+[...]
+
+
+> +&tlmm {
+> +	gpio-reserved-ranges = <4 4>,  /* EC TZ Secure I3C */
+> +			       <10 2>, /* OOB UART */
+> +			       <44 4>; /* Security SPI (TPM) */
+> +
+> +	edp_bl_en: edp-bl-en-state {
+> +		pins = "gpio18";
+> +		function = "gpio";
+> +		drive-strength = <2>;
+> +		bias-disable;
+> +	};
+> +
+> +	edp_reg_en: edp-reg-en-state {
+> +		pins = "gpio70";
+
+Please keep the TLMM subnodes sorted by pin idx
+
+Konrad
