@@ -1,111 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213739;
-	b=22HzpbifTopkT19VZFyehAgSTlzjCcdlDdyWDZdAoQ8GtnqqJR/leqHlG12/y+cYYApk
-	 SOjz7986gCq0IoLC03uEwXQsz8ExHhf0uks8qs1rVsrOhBxn3UeEoWLVJzx89JIOWkUEL
-	 orVJ+1Kc354GVUsitpNZfoNN0lK1AOVYq29nARi/leiBVH+yAGBWKC7M3IFV7yg94vuhZ
-	 XyIi2fZolBrBCvakKFs+vWawm0i9K7EIkw0z58N1g10ir1Z8fOwqHmU9q7xj8DxZXsYwo
-	 dM+e0xcD7gWofLMOGh2S3J86JX4/JWwEp9gXIffiABn9uzWaj6jTgF2PxBqfkB+DepQ==
+	t=1796213841;
+	b=3X+Z4K5lYimUCgLAjZ0w+uQwHTvwOqtEV8sz2VZoxmWoD3HWRgomRI1VyDWwo/+Q/lwI
+	 I2dSwk7H6u5pNMURJDXiRiYojWAIW2+c9ckp9QySxS5PmSNovZDqCD0sufjkoD2R9OCan
+	 0zyiAQcNHlDwV5GLLbptI11kyWkdGYj7PUSoRwnY0Jtkd+3JEWkDtfsaiCWArO+xduT5H
+	 83j00punNKiQM92PRagAIu4nGUTO36jyQXn/8yD8iwlbA8iZSWRw4RcmltIUAGSOX6yIV
+	 qW8bEh4tb0HmQ7m+c1z4M28cyBXCuQI2AmTfVbOddjumMZneUuZ9pohuxKa4fixl4fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213739;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=cU05nhxQtWmggZbWE3FJqrfHjOBuzi8iRI0xlG4PBUg=;
-	b=pJmwOJ4YRrFUkhWV+QSjPMVb3UI8Nrp1lUyQtklp0w5mU2xV7A0q/8bG1B1RblqICxkG
-	 4DYhaU326W7maUibYu7K7Gr7sBLoPgomdz9fTloREc9vu8QzomIAODuHcgdTI3qK5pj7d
-	 stwq/QPXlW+P3oICRB5O0LWF9DPnRZfRyjYNu6WIvWPdIJ/JqDDqFv5Vaz7DSRKKCSo1M
-	 SWO37bOGNInz22fGnl+K9Zae3BvEsaeU92a4m1j1sXLakBk+cn9ekMnOZza3zUXoxQmQd
-	 aYCcHvHGwyA1kaBC61+xRFeN6bD6UqpWLyZkTFO2FTUKSoO+FZR8dQ3xuEPsjfhxjUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213841;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cihWBOVQvia94Fh43Q+R5gtP9SvILjqA8fAE39RXk34=;
+	b=RW2FMdae6m8Q9KQHzgOHbW5/jUuGunZWUg7/y6oguzpMqoV6bKyJl40RZqJxDwdNoHno
+	 WaOb9+ZhxMp/bMheyBT5uckZr8SeIogNeXtX0dYmcpWYKxW4c6SwmSN2SVZaFZLSYpKP3
+	 K2zz7ktFT9u6ANRWLVP4KCf2IDKiJKMtt3G7DOFkFirRp59PKI90KEJOXlcGre1876DEH
+	 38UeLGml9ya5WN2fhzoSWcPIqAosPAdVsbP+dnAp7OueeR9r1QQsPMjee/2OD4Hd7EmTP
+	 8rjmCnD+eVcB8LunBE9NRvg4+ebXa392gyPEdaDfwid1kHMjv+tM0HmGDGg6cBxnQQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Us5G0nWz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=L15qFess;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KplzmQTy;
+	arc=none smtp.remote-ip=91.218.175.48
+Received: from mta0.migadu.com (out-48.mta0.migadu.com [91.218.175.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4272B606A330
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 12:15:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4272B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 774C0606A33A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 12:17:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 774C0606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Us5G0nWz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=L15qFess
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AmmcP459723
-	for <devicetree@vger.kernel.org>; Wed, 2 Dec 2026 12:15:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	cU05nhxQtWmggZbWE3FJqrfHjOBuzi8iRI0xlG4PBUg=; b=Us5G0nWzESAcMilc
-	+LbH4zg2p/2T2xyBBBPZg6Sr18x8LvZ2N8MOKRaD6KSr58Nu4Deql2qZo9NGUWnc
-	lfOzuDzPkecljmH+CFfz4uOcPDyKxmhd9LL5uIrxEGf4q3s8V1AVmAI4MSpIPPKy
-	zbePtnE+s2FxoYI/5Hy5955G6WJ3foQawZhKxMjpYnYb3K96zRgrJs6wq9zASzCY
-	qRtbYI8u+az7VZK9kAA7xTxAJMe9nQzDV+5xNcYct38EDnUVpOcUoA0K61W+nlmi
-	ikR4EiC8cV2IRnwYyc9HrFNngQDiMWGvPXo7rSjJWba7JJfOzC50DTja00AQIq87
-	rTA+Vw==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jahwjraf8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 12:15:37 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94965dfec53so129264185a.1
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 04:15:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796213736; x=1796818536; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cU05nhxQtWmggZbWE3FJqrfHjOBuzi8iRI0xlG4PBUg=;
-        b=L15qFessEfomHV/a2L+H6FfpF3nue7FofOICLrOp+DitayAAlD/ps1q0fudBWwupPW
-         LcUD/y17Kyqweb0Exi93DaziKObU3h6/+S+AGD7x7aX9UiVTACcXEqaVDvYv8bhnz4cq
-         GBCqHyDMIKtFbTpkORUhdC+ZS0S9+KIOnsebAboKC0aGjgUBHbFILhOwx4D7pTxT+lT4
-         srlwpvvUSUuFKPDvhj6cIKTqvXYR887RP207VaMxHvXaOtsg0V0KeqSC5Agx+K2+sWb7
-         hdxZYjq6LHCxgd/j57ru8vS7Q+qpyXf6sw+aE/rg4ml72zRaZNOl8lX0QB4a7iHSHQak
-         FxFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796213736; x=1796818536;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cU05nhxQtWmggZbWE3FJqrfHjOBuzi8iRI0xlG4PBUg=;
-        b=BfCiBm34z1TdDcg0FV7/YTevxd8sZlx61Z2XqMFPyYf4A2hPJZ9g32GJUF5T4/LeEN
-         09qF4ICPLAWhoQyZmOpXZLJsyTtd0b6Z7BQGhzOMrqV4+3UnMYlvPYOfU+Rc5FhOA1dR
-         BrPrEnUhH3DgDeiMjsYVdlj9HJ0Xs3J+ANxXSc5BDgVYYx86Q+x2kHy2sUgqBUSOHUr6
-         HqYKZ+jdmqwl3UKjF6e6soUhXvGTSqb5YBLCWsOBWT8KLAJn/71vseOfCPy3tjctkQw5
-         Y1cSHB8AvKsJjXXjdR3r7XeL7UDyPZuyTRnCxzsGuT3abCk8awxXYayDMPPEq0Vxbgmi
-         Z/Ng==
-X-Forwarded-Encrypted: i=1; AL+hErHVm4LEL0fe75ZjcVY/vj+uBH5EFDXvykuvn1cgBzrPZbANPZuJZhuJZdwp0HoHPe2smengLDAxp+wP@vger.kernel.org
-X-Gm-Message-State: APuU4Z+i1TUFkx++qrYcDD5csUOCHUQN7+yhF8JL/6wfkgRu50NjlSti
-	iu94jG3O4PVFrX6ZCOUvtRDE3xq4H6DPxwshKDYQhhmh5IyAslZsEYlm9lzWib+tEXPEPk0vcuy
-	ZtgN38UG4/T1GY9aXh91z4FCA+CtF2iUe7sndWsUejs6325e1pa3J6Cn0CQAV7wbd2uM+8Ux/
-X-Gm-Gg: AZFdTZeMYm7Ig6nHOIBADyOVJrn+OW/faqsdKptIWEOcLl0DRGGrLbdI747UVhQfjhX
-	rJuPT5X4XgcKSU1PwFyQ144NXavu/x0mOmRBG3qgj83iC5cQhw1zdmq0Bs60baYkRfRlMnoRK9q
-	FLdGFlcCFch5Q7zjJbQgr+XYK5/BvSHcpCoHKrcid8ExHHMJLflcY5LlKIlGeaKyCoiwarwF994
-	PBDoi47wbsL4pli6Ne830WRFRBETQRgzB7O2EqNizT0SG6rCQE7pXT/xEg45/B3GgSi9gqgD9Ii
-	Pl3pC1DvwSPGj5pWotFyau4AM0lLdzEtzgsOOHEol6eOce2KJjTqKI2gORFPo1aUyd3X9lL4rOz
-	IFgknQiJoq103taHpI4nYW1/cD1Fh4eQbADJAh8p0CaYDuyPRhKuNvZ81+SglJFbDdGLd6w==
-X-Received: by 2002:a05:620a:8cd:b0:949:821d:98 with SMTP id af79cd13be357-949baa042abmr7322641585a.4.1796213735938;
-        Wed, 02 Dec 2026 04:15:35 -0800 (PST)
-X-Received: by 2002:a05:620a:8cd:b0:949:821d:98 with SMTP id af79cd13be357-949baa042abmr7322632485a.4.1796213735416;
-        Wed, 02 Dec 2026 04:15:35 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae65965sm1342496666b.23.2026.12.02.04.15.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 04:15:34 -0800 (PST)
-Message-ID: <a37ac054-112f-49bd-b062-3a0c2b2f50a7@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 13:15:32 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KplzmQTy
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=VTQF9BHcNjkjCXJArmQUQAIMvCIARatapldueyPcrWs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796213836; v=1; x=1796818636;
+ b=KplzmQTyYBSbqb41aEyy1vwc05OlI/q53IWf9Ccs7a7s5TXrRgNhjkzpFTWaI0ou2zY5liox
+ 2a8HE5r1R2HvEEmK69xdsDcyFZI5TlYmWSlecZE6NP8ln4TQNMzV5gx+25TrL9sEQJPWn3tx8Qy
+ JNmWwn7UIrObRciF3iMn1+7o=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f3e34fdf09026901;
+	Wed, 02 Dec 2026 12:17:16 +0000
+X-Mizu-Trace-ID: f3e34fdf09026901
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 12:17:06 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, maxwell@maxwelld.cc,
+	u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	akhileshpatilvnit@gmail.com, akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH 2/2] iio: chemical: acd10: Add driver for ACD10 CO2 sensor
+Message-ID: <20261202121706.GA698171@u5ce4748bae3b54.ant.amazon.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,89 +66,498 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 04/10] clk: qcom: gcc: Add configurable PDM XO4 div
- clocks across targets
-To: Taniya Das <taniya.das@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Linus Walleij <linusw@kernel.org>,
-        Richard Cochran
- <richardcochran@gmail.com>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-        Imran Shaik <imran.shaik@oss.qualcomm.com>,
-        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-gpio@vger.kernel.org, netdev@vger.kernel.org,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-References: <20261124-b4-pdm_clk_gp_mnd_v2-v3-0-98db26a87500@oss.qualcomm.com>
- <20261124-b4-pdm_clk_gp_mnd_v2-v3-4-98db26a87500@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261124-b4-pdm_clk_gp_mnd_v2-v3-4-98db26a87500@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: fW2oqc07uSpOZcxrpnkiIQNNnhd9aT-j
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfX+w+4Bz/kSpCi
- ZSMIeFdpNonu1+2NxiRGeOJQGZB/bUgfNN3K7b5Kx21Zq1eRFGx5TfE/aF/vko8Wub8QFdj0AD3
- iU0flnVhGBfy+3MS5h7Wv3rfFgcki1k=
-X-Proofpoint-GUID: fW2oqc07uSpOZcxrpnkiIQNNnhd9aT-j
-X-Authority-Analysis: v=2.4 cv=JLuuIMKb c=1 sm=1 tr=0 ts=6b100be9 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=Fd0jXNLfNPL6Mm0AG3wA:9 a=QEXdDO2ut3YA:10
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfXwd3+JraX1eMj
- urBJrnHl1/CMtvTevxhXAwRkuM3bqJPC2odLEgfg6VAMGhTgLDwOk4cqtQ1wuAlSQ5q4BQfrZeN
- Jwj0unE8K04bMkI39qY5ZkKV/pAwDIJFIDNpwRtRpQ8vyBARyuvEMoZQ6vbWcfi3+AZN5mIYIBw
- IAkrsEE2o34JLedKXGHYgR6Y2UrgPPLgKvQ7StCKOd2AUo8IqgOPPe4boPcWRwOVv5w3Eb/BJ9b
- nWI1QxbTmDrzepFISD7hHlKEKLQjaA7/9oJuIhNk0etzx6zvYkYO0JVHDRHDv3X9A3r0EmCUlam
- nhEgw2+0GpnYHXR/BhML+gClfqaGzM35j7qZrbGHDN47K/S12jF4vZsfPqLQYdxn94to3x1fkSb
- VnkWxhUxqg2YmgfURl90ROFqZniQnN0UhuBqlxCki+fm0djXGrrMjrJOFwm8ARU4qp6KwG4Njfi
- d9bSSE92qgWxnsWf+Pw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
- lowpriorityscore=0 impostorscore=0 bulkscore=0 phishscore=0 clxscore=1015
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020048
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261122192823.6a3430e6@jic23-hlaptop>
 
-On 11/23/26 8:51 PM, Taniya Das wrote:
-> Add PDM XO4 divider clocks and make the PDM XO4 branches propagate rate
-> requests to them on QCS615, QCS8300, SA8775P, SC7280, SM8750, and
-> Shikra. This lets GP_MND select the supported PDM source clock rates.
+On Sun, Nov 22, 2026 at 07:31:55PM +0000, Jonathan Cameron wrote:
+> On Sun, 22 Nov 2026 06:32:46 +0000
+> Akhilesh Patil <akhilesh.patil@linux.dev> wrote:
 > 
-> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
-> ---
+> > Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
+> > Use serdev interface to communicate with sensor over UART.
+> > Implement read co2, get software revision, get instrument number
+> > commands.
+> > 
+> > Tested on TI am62x sk board on UART5 with 1200 baud rate.
+> > 
+> > Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
+> 
+> A few things from sashiko. I didn't look at whether they were correct or not
+> https://sashiko.dev/#/patchset/cover.1795326744.git.akhilesh.patil%40linux.dev
 
-[...]
+My judgement on AI review: There are 3 issues flagged. 
 
-> --- a/drivers/clk/qcom/gcc-shikra.c
-> +++ b/drivers/clk/qcom/gcc-shikra.c
-> @@ -3191,6 +3191,20 @@ static struct clk_branch gcc_pdm_ahb_clk = {
->  	},
->  };
+1) Buffer overflow and race -->  overstated and very less likely
+
+Sashiko: Can a late UART response after a signal-interrupted or 
+timed-out read race with the next transfer and overflow 
+drv_state->buf[16]?
+
+It is possible but very less likely according to me.
+
+I have intentionally kept Rx design less complex.
+Sensor does not send data on its own, every response is sent upon 
+receiving command. stray bytes are less likely.
+
+Aborted transfers, or stray bytes, even if occurs in rare cases, will 
+cleanly reset during next read.
+
+I have added bound check on buf_idx in v2, just to be memory safe if 
+this by any chance happens in rarest of the rare case.
+
+2) Missing regulator support in driver --> applicable
+
+I use fixed 5v supply for sensor on my board, so regulator support is 
+not needed, I have kept that property not mandatory in DT bindings.
+But there is no harm adding devm_regulator_get_enabled() to support 
+driver for boards with power controlled over regulator. Added this in v2 
+patch.
+
+
+3) Missing MODULE_DEVICE_TABLE() --> applicable
+
+MODULE_DEVICE_TABLE(of, acd10_of_match_table) was indeed missing in the
+driver. Without this, this breaks loadable module. Hence, Added that in 
+v2.  I usually test with statically built module, hence missed this in 
+v1.
+
+> 
+> Some other comments below.  Given this is a new driver, give it about a week
+> before sending v2 to allow others time to review.
+
+ACK.
+
+Thanks for the review, I am publishing v2 series addressing the review 
+comments.
+
+Regards,
+
+Akhilesh
+
+> 
+> Thanks,
+> 
+> Jonathan
+> 
+> > diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
+> > new file mode 100644
+> > index 000000000000..b92f01e7bf4a
+> > --- /dev/null
+> > +++ b/drivers/iio/chemical/acd10.c
+> > @@ -0,0 +1,365 @@
+> > +// SPDX-License-Identifier: GPL-2.0
+> > +/*
+> > + * ACD10 CO2 gas sensor driver
+> > + *
+> > + * Copyright (c) 2026 Akhilesh Patil <akhilesh.patil@linux.dev>
+> > + *
+> > + * Datasheet:
+> > + * https://www.es.co.th/Schemetic/PDF/ACD10.PDF
+> > + *
+> > + * TODO additional features:
+> > + *	1) single-point calibration feature.
+> > + *	2) Sensor preheat wait feature.
+> > + */
+> > +
+> > +#include <linux/array_size.h>
+> > +#include <linux/bits.h>
+> > +#include <linux/cleanup.h>
+> > +#include <linux/completion.h>
+> > +#include <linux/dev_printk.h>
+> > +#include <linux/device.h>
+> 
+> I haven't checked for things actually in device.h but make
+> sure this shouldn't be replaced with more specific headers.
+
+Dropped device.h. This driver does not need anything extra from it.
+
+> 
+> > +#include <linux/errno.h>
+> > +#include <linux/iio/iio.h>
+> > +#include <linux/iio/types.h>
+> > +#include <linux/jiffies.h>
+> > +#include <linux/mod_devicetable.h>
+> 
+> Not needed any more unless something is wrong in the serdev
+> header. These are now assumed to always come from the bus header.
+
+bus header linux/serdev.h does not include this.
+I think we need to keep mod_devicetable.h here, otherwise build breaks.
+
+> 
+> > +#include <linux/module.h>
+> > +#include <linux/mutex.h>
+> > +#include <linux/serdev.h>
+> > +#include <linux/string.h>
+> > +#include <linux/types.h>
+> > +#include <linux/unaligned.h>
+> 
+> > +
+> > +enum acd10_cmds {
+> > +	ACD10_CMD_READ_CO2 = 0,
+> 
+> Where they line up with values on the datasheet, I would always
+> specify them all. Doesn't matter so much when there are only 4
+> but for large lists it saves on a lot of counting!
+
+This enum is used for indexing into cmd_info[] array to get metadata
+for commands such as command_code, frame lengths which actually come
+from datasheet. I used enum here for better readability while calling
+acd10_serdev_transfer(indio_dev, ACD10_CMD_READ_CO2), also debugger can
+recognize them as compared to using macros.
+
+Sure. I will specify all of them explicitly here as list is small.
+
+> 
+> > +	ACD10_CMD_CAL,
+> > +	ACD10_CMD_READ_SWREV,
+> > +	ACD10_CMD_READ_INS_NUM,
+> > +};
+> > +
+> > +struct acd10_cmd_info {
+> > +	u8 cmd_code;
+> > +	u8 tx_frame_len;
+> > +	u8 tx_data_len;
+> > +	u8 rx_frame_len;
+> > +};
+> 
+> 
+> > +
+> > +/*
+> > + * Do transfer based on command and fill drv_state->buf with received data.
+> > + * Caller of this function should use mutex drv_state->lock.
+> 
+> __must_hold() markings can change that documentation to something enforced
+> but the static analysis tools.
+
+Okay. I use GCC, but I got to know with LLVM it can help fix locking at 
+compile time. So, added __must_hold() and did quick compile check with 
+LLVM, this will also need taking lock in get sw rev and instrument num 
+functions. Locks are not needed there as they are only called during 
+probe, but no harm adding it, hence added lock there as well. Added 
+entry in Makefile also.
+
+drivers/iio/chemical/acd10.c:184:8: warning: calling function 
+'acd10_serdev_transfer' requires holding mutex
+      'iio_priv(indio_dev).lock' exclusively [-Wthread-safety-analysis]
+        184 |         ret = acd10_serdev_transfer(indio_dev, drv_state, 
+        ACD10_CMD_READ_SWREV);
+              |               ^
+
+> 
+> > + */
+> > +static int acd10_serdev_transfer(struct iio_dev *indio_dev, enum acd10_cmds cmd)
+> > +{
+> > +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> > +	struct serdev_device *serdev = drv_state->serdev;
+> > +	struct device *dev = &indio_dev->dev;
+> > +	int ret;
+> > +
+> > +	/* Prepare transmit buffer along with checksum */
+> > +	drv_state->buf[0] = ACD10_FRAME_START;
+> > +	drv_state->buf[1] = ACD10_FRAME_FIXED_CODE;
+> > +	drv_state->buf[ACD10_FRAME_DATA_LEN_IDX] = cmd_info[cmd].tx_data_len;
+> 
+> Why do these two get IDX defines whils previous do not?
+
+Fixed.
+Defined and used ACD10_FRAME_START_IDX and ACD10_FRAME_FIXED_CODE_IDX 
+wherever applicable.
+
+> 
+> > +	drv_state->buf[ACD10_FRAME_CMD_CODE_IDX] = cmd_info[cmd].cmd_code;
+> > +	drv_state->buf[cmd_info[cmd].tx_frame_len - 1] =
+> > +		acd10_get_checksum(drv_state->buf, cmd_info[cmd].tx_frame_len);
+> 
+> Are there even any entries between this and the previous?  I would kind of
+> expect to see some zeroing of those prior to CRC given the code here.
+> If there aren't what is tx_frame_len for?
+
+For 3 commands which are implemented in this series (tx_frame_len = 5), 
+there are no data entries. CRC is followed right after CMD_CODE.
+
+Only for calibration command (tx_frame_len = 7), there should be 2 data 
+bytes before CRC. This will be filled by the caller of 
+acd10_serdev_transfer() OR can be handled specially for calibration 
+command here itself. For now, I have kept CMD_CAL out of scope of this 
+series.
+
+tx_frame_len is total # of bytes in tx command which is 5 for 3 commands 
+and 7 only for calibration command.
+
+> 
+> 
+> > +	drv_state->buf_idx = 0;
+> > +	drv_state->rx_expected_len = cmd_info[cmd].rx_frame_len;
+> > +	reinit_completion(&drv_state->buf_ready);
+> > +
+> > +	/* Transmit the buffer over serdev */
+> > +	ret = serdev_device_write(serdev, drv_state->buf, cmd_info[cmd].tx_frame_len,
+> > +				  ACD10_SERDEV_TIMEOUT);
+> > +	if (ret < 0)
+> > +		return ret;
+> > +	if (ret != cmd_info[cmd].tx_frame_len)
+> > +		return -EIO;
+> > +
+> > +	/* Read the received bytes in buffer */
+> > +	ret = wait_for_completion_interruptible_timeout(&drv_state->buf_ready,
+> > +							ACD10_SERDEV_TIMEOUT);
+> > +	if (ret < 0)
+> > +		return ret;
+> > +	if (!ret)
+> > +		return -ETIMEDOUT;
+> > +
+> > +	/* validate frame header */
+> > +	if (drv_state->buf[0] != ACD10_FRAME_START ||
+> > +	    drv_state->buf[1] != ACD10_FRAME_FIXED_CODE) {
+> > +		dev_err(dev, "RX frame invalid\n");
+> > +		return -EIO;
+> > +	}
+> > +
+> > +	/* Maximum data len can be max 11 */
+> > +	if (drv_state->buf[ACD10_FRAME_DATA_LEN_IDX] > ACD10_FRAME_DATA_LEN_MAX)
+> > +		return -EIO;
+> > +
+> > +	/* Validate command echo */
+> > +	if (drv_state->buf[ACD10_FRAME_CMD_CODE_IDX] != cmd_info[cmd].cmd_code)
+> > +		return -EIO;
+> > +
+> > +	/* Validate checksum */
+> 
+> That's fairly obvious from the code.  Keep comment for where they add
+> value over what can be seen without.  Same applies to at least some of the ones above.
+
+ACK. Removed obvious comments. 
+
+> 
+> > +	if (drv_state->buf[cmd_info[cmd].rx_frame_len - 1] !=
+> > +	    acd10_get_checksum(drv_state->buf, cmd_info[cmd].rx_frame_len)) {
+> > +		dev_err(dev, "Checksum error\n");
+> > +		return -EIO;
+> > +	}
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +static int acd10_get_sw_rev(struct iio_dev *indio_dev)
+> > +{
+> > +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> > +	struct device *dev = &indio_dev->dev;
+> > +	int ret;
+> > +
+> > +	ret = acd10_serdev_transfer(indio_dev, ACD10_CMD_READ_SWREV);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	memcpy(drv_state->sw_rev, &drv_state->buf[ACD10_FRAME_DATA_START], 10);
+> > +	drv_state->sw_rev[10] = '\0';
+> > +
+> > +	dev_info(dev, "Software revision: %s\n", drv_state->sw_rev);
+> 
+> dev_dbg() probably.  
+> 
+> We tend to not print this stuff by default as it leads to ever more bloated
+> kernel logs.
+> 
+
+Agree. Used dev_dbg()
+
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +static int acd10_get_instrument_num(struct iio_dev *indio_dev)
+> > +{
+> > +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> > +	struct device *dev = &indio_dev->dev;
+> > +	int ret;
+> > +
+> > +	ret = acd10_serdev_transfer(indio_dev, ACD10_CMD_READ_INS_NUM);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	memcpy(drv_state->inst_num, &drv_state->buf[ACD10_FRAME_DATA_START], 10);
+> > +	drv_state->inst_num[10] = '\0';
+> > +
+> > +	dev_info(dev, "Instrument number: %s\n", drv_state->inst_num);
+> 
+> Noisy.  I'm not sure what this is. Can it map to serial_number which is
+> standard ABI?
+> 
+
+Used dev_dbg() here.
+
+This is 10 bytes ASCII code per device. Yes, this can be mapped to IIO 
+standard ABI serialnumber. Added this in v2.
+
+My main intent of getting and printing software version and instrument 
+number here is to sanity check communication with the device before 
+probe is marked success. As device supports commands to get these 
+values, I thought to implement it along with core raw read
+function.
+
+On my device it comes: 
+
+# cat /sys/bus/iio/devices/iio:device0/serialnumber
+0188152356
+
+> > +
+> > +	return 0;
+> > +}
+> 
+> > +static int acd10_read_raw(struct iio_dev *indio_dev,
+> > +			  struct iio_chan_spec const *chan,
+> > +			  int *val, int *val2, long mask)
+> > +{
+> > +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> > +	int ret;
+> > +
+> > +	switch (mask) {
+> > +	case IIO_CHAN_INFO_RAW:
+> > +
+> > +		/* Read CO2 sensor value*/
+> > +		scoped_guard(mutex, &drv_state->lock) {
+> Preference where it is applicable is to use scope definition for case blocks that
+> need a guard.
+> 	case IIO_CHAN_INFO_RAW: {
+> 		int ret;
+> 
+> 		guard(mutex)(&drv_state->lock);
+> 
+> 		ret = acd10_serdev_transfer(indio_dev, ACD10_CMD_READ_CO2);
+> 		if (ret)
+> 			return ret;
+> 
+> 		*val = get_unaligned_be16(&drv_state->buf[ACD10_FRAME_DATA_START]);
+> 
+> 		return IIO_VAL_INT;
+> 	}
+> 
+> Mostly because it remove unnecessary indent.
+
+Sure. Used guard() instead of scoped_guard() for mutex here to improve 
+on indentation. No functional impact.
+
 >  
-> +static struct clk_regmap_div gcc_pdm_xo4_div_clk_src = {
-> +	.reg = 0x20028,
-> +	.shift = 0,
-> +	.width = 4,
+> > +			ret = acd10_serdev_transfer(indio_dev, ACD10_CMD_READ_CO2);
+> > +			if (ret)
+> > +				return ret;
+> > +
+> > +			*val = get_unaligned_be16(&drv_state->buf[ACD10_FRAME_DATA_START]);
+> > +		}
+> > +
+> > +		return IIO_VAL_INT;
+> > +
+> > +	case IIO_CHAN_INFO_SCALE:
+> > +		*val = 0;
+> > +		*val2 = 100;
+> > +		return IIO_VAL_INT_PLUS_MICRO;
+> > +
+> > +	default:
+> > +		return -EINVAL;
+> > +	}
+> > +}
+> 
+> > +
+> > +static int acd10_probe(struct serdev_device *serdev)
+> > +{
+> > +	int ret;
+> 
+> Where ordering isn't required due to dependencies mild preference for
+> reverse xmas tree.
 
-My robot found out that on shikra, the register reference claims the
-field is only 2 bits wide
+Fixed.
+Ordered as per reverse xmas tree for probe function.
+Checked other functions in the driver - others already in order.
 
-Konrad
+> 
+> > +	struct device *dev = &serdev->dev;
+> > +	struct iio_dev *indio_dev;
+> > +	struct acd10_state *drv_state;
+> > +	unsigned int baudrate;
+> > +
+> > +	indio_dev = devm_iio_device_alloc(dev, sizeof(struct acd10_state));
+> 
+> sizeof(*drv_state)
+
+Fixed.
+
+> 
+> > +	if (!indio_dev)
+> > +		return -ENOMEM;
+> > +
+> > +	indio_dev->name = "acd10";
+> > +	indio_dev->channels = acd10_channels;
+> > +	indio_dev->num_channels = ARRAY_SIZE(acd10_channels);
+> > +	indio_dev->info = &acd10_info;
+> > +
+> > +	serdev_device_set_drvdata(serdev, indio_dev);
+> > +
+> > +	drv_state = iio_priv(indio_dev);
+> > +	drv_state->serdev = serdev;
+> > +
+> > +	init_completion(&drv_state->buf_ready);
+> > +	ret = devm_mutex_init(dev, &drv_state->lock);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	serdev_device_set_client_ops(serdev, &acd10_ser_ops);
+> > +	ret = devm_serdev_device_open(dev, serdev);
+> > +	if (ret) {
+> > +		dev_err(dev, "ACD10: serial device open failed\n");
+> > +		return ret;
+> 		return dev_err_probe(dev, ret, ...
+> 
+> It's both shorter and saves any effort by reviewer to figure
+> out if deferral is possible on a given call.  Use this for every
+> error print in probe + any in functions only called from probe.
+
+ACK. Used dev_err_probe() for devm_serdev_device_open() and 
+_set_baudrate() during probe. In our case although at both places 
+deferral is not possible, but yes, it improves readability and compacts 
+code.
+
+> 
+> > +	}
+> > +
+> > +	baudrate = serdev_device_set_baudrate(serdev, ACD10_SERIAL_BAUDRATE);
+> > +	dev_info(dev, "baud rate set to: %u\n", baudrate);
+> 
+> Too noisy for a production driver.  dev_dbg() or drop it entirely.
+
+ACK. Used dev_dbg()
+
+> 
+> > +	if (baudrate != ACD10_SERIAL_BAUDRATE) {
+> > +		dev_err(dev, "baud rate expected: %u, got: %u\n",
+> > +			ACD10_SERIAL_BAUDRATE, baudrate);
+> > +		return -EIO;
+> > +	}
+> > +	serdev_device_set_flow_control(serdev, false);
+> > +	ret = serdev_device_set_parity(serdev, SERDEV_PARITY_NONE);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	ret = acd10_get_sw_rev(indio_dev);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	ret = acd10_get_instrument_num(indio_dev);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	ret = devm_iio_device_register(dev, indio_dev);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	return 0;
+> 
+> 	return devm_iio_device_register();
+
+Fixed.
+
+> 
+> > +}
+> 
+> 
