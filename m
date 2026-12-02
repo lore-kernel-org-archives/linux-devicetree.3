@@ -1,111 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205956;
-	b=3b2ppWJVr+8L5NuSWQddBgHDESwDeNETEufNIPAt65mDa8lVLhk06ZpgsWwaey1V7R1y
-	 FBAAeAWVVdz8djdPcg56kh7Wcw6IeczDdPmbyHvYTv72R2dpm0QWK4zKDtTSrVOLLegoI
-	 IlJFLCP590Csk8PdINAM+QBGsB9H7zH4UqmMBOUSVX3xT+SP/V0TSEYAfls64vs3eTYCR
-	 6J6AE1AIUsbgPbSnZyMuNLg3DV7DpQCpFTdRxZFXWJns9n9vXWr43kmgx/I7j3gBl1uR7
-	 RiyMY52RpaPeJddE2bEq3Ni6rcoqniVxg9G4j+oUWBjr/y+CW6dvQnsGFI1q8F4vwHQ==
+	t=1796206047;
+	b=wX2QBRT8OVCDk9qzDdvq1nicWZsrULJA5XnB0crhP+G8nkwISvqI2w3NRvancrgk0E9T
+	 cv+3YarzyT6A5+sYd/NFZUxLvZWRPNI6fdyE6aKJ7csSj62vT7SZhRGi7WPEj2YBCpS5H
+	 UT+8bd1FX/SKJ0x1cz5XgEa+Eb4RFaM1QT9piGsI4qX3RikA7hcOLS0wkoLUegnSENnHF
+	 7Zyx2q3zCk82mkSIgZGHN6y7lNiGWZGyNUH3APrso2xr8zd3aaJkSkSUq+3gawobWKGg8
+	 t/RUHEEyXc5D+cMG4GJydpGMo2LFB9bNJELn9lptmHzNlM0Z/KuqfKG2PFjr/NwPuAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205956;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=QtLiVwgA6GBgZTuiw6dybnWfvauDjx5nQhMZDNUTzZU=;
-	b=WCa8rJXr7/CnOB63tP7nnDuh+nA/RQ3bhPbawUdJ1+RWh0Sm690oZtWg29tZhcUFy5od
-	 wIp7DRNie5d07nnFFjGlbuggFSdEKjsJ4AG39wFqx6Q9IBhWyIhMo6xo6F80AMCaj2zuw
-	 Fzy8w7P6AWA79U09tRcWjqrPbCF25cfhVP8Twvrig8Ri+Edl9HN1mLK3HS8IzwqLFiPmb
-	 fIrHnUNtAaiG9Dt0tq+EiBNDqKhKKaV52/FdTHyC8Yb2HmYpM2vMhhBSmsBXVGo1Cwhwc
-	 EX1nZzJG55hqu5MIRj5gJH9epvuZ0Pn7zJrQYCCItcScVGMIK6A7gMLqHXBJNZXRrpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206047;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=DiRbfOZjXTGq+9OuGojy3b375mToHkVFIUQk2Gd5mJ4=;
+	b=ktXMLnAdPkfCNYkny7/r2Fo7z4hwpwyaU2GVvw2z3BeU4KqVXPyqq8cUJRI/4i8j/Wy2
+	 XjkQzghmMtqHqIzyNXOsB7jjbdUaUu1Eje/50BazG65bU1OoyaSjz/xP32LEIcHOGTJBA
+	 3KzjP33kwAoHZdMAlDy5Ao+mVk+6nM1ToxdtRHKVwRD4/ocixA7rXRcRiorX/yJt3Rf6a
+	 EMyfnZ2MrS4b74p6ZynpHd3hJ/8awOiq1/d3XLV4Njt2Y/bLS58JHqcmcsb7TEp6aBO/+
+	 skreio7goJtbWgkJchZRX+Ol/5cR9fUImPrBL9gTKvVZpDEpH45CcKKMH5hOsoYTBXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=bCjysGml;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=cmb1IQIx;
-	arc=none smtp.remote-ip=103.168.172.138
-Received: from flow-a3-smtp.messagingengine.com (flow-a3-smtp.messagingengine.com [103.168.172.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X+rtnOpO;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A57E606A322
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:05:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A57E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBBD6606A33C
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:07:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBBD6606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=bCjysGml;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=cmb1IQIx
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 248DA1380108
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 05:05:55 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:05:55 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796205943;
-	 x=1796209543; bh=QtLiVwgA6GBgZTuiw6dybnWfvauDjx5nQhMZDNUTzZU=; b=
-	bCjysGmlv/Hbkb3WCJ0hsAhKA5IV0bblBldXiUawKJqn1E8/ZwIu++RqOlfrwlsz
-	d5f9OcgDYpO1KqeSKmGPPB1NmrN7Qx669Qh1v/JxXWy/iGv3brprV0bQizIdpmMW
-	NOaR3kW74kHxfCxEVHxNefRkPMHQilH28MWVIEw0BE7GI9Yj/Vme2Bp43xcoOZiD
-	L137fV4ztlCB7p+BiXBKCyXRzA2FPUbG2JvQqHkrnGQBJFCHiQ9Bmnp0aBAKbodm
-	tYLeJD0IWQJyUriqHBeYgudwMjAI0Afv7idewFB7c7P9mOUCBEZFShZJErCAjT8B
-	OeK/9rY+Q6GWr+kDatS7Hw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796205943; x=
-	1796209543; bh=QtLiVwgA6GBgZTuiw6dybnWfvauDjx5nQhMZDNUTzZU=; b=c
-	mb1IQIxo9aDFwewvJevFXkFUdBiVczpW0rqTT9nXQgOPYn8pB+mEoZrfvKxGv0Ud
-	yUoAYAcIWguSbsvLeHxfst8FYVq6svv2rUE7umQg91+j+Fk+9Qf2AO1dRIc6JGLO
-	KJaUryvZ61tSKLd+3qJuxw9WOkQheoWUp+N9fSzEWoHaCcO1WR8Q64VF1Q0ABvS9
-	MsHy8ywqvJVK/F0Y61lQwoj4Xa+lVY/cmKsHglbHNkQW2DTmxrHEgtcw+z7YH1Ia
-	7Pf825gZzsJGaRKnQzG5JOCTLToGJBUay1WYxHMrZk7IvD4neELDLR24XSeZwtyZ
-	0ryAA1x3jqOnSSREaXc6w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796205943; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:fuXsA/Hggrv9pYNhgwF29/rEpVQfDnVWV6qXT0X5vNYzbLv
-	JF3zC8aqtV0pBQpcjIkFXWF+9Jz1zM2JdKOOys3iwe+29QMBWupcRPu9Op/iHk30
-	0b90yHisFWkGiKxPeouumr8GhCMraOjX8onAnTKy+F0e5MFhRh0tK3bZdiZ9ziFW
-	tSDlHkpD6dAsQOW+qtOYtUOZ9GDTgedlTlgLhYMkIoqZBu+7cZ8Ss8fDIfUYhMDw
-	TaK2Us+EDMJAoS5GyRZgmHuTc81j8oJATIkYn+R8+rfNLvyjXdnWbr5DSwAkpZBO
-	FaSUDNLLoydEESikhkYvbHNulzbRfB1/H1Q/Ayg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:xJD/4SxEmcDHannLzXkQdgxilJgqDGeiKvAH+S4B4VM=:4mtulDRqt37dGQ3AmKkyIpvaUF3QsgROC7BiNtow17o=;
-X-ME-Sender: <xms:b-0Pa70Gi-4rme8VOg8jg9IT1buvgfn6AcjMRtyis9j0hDW_bhnU2w>
-    <xme:b-0Pa06ACnERGFeA5-SIpfbhoHFSWFxQ_8RyK6LoEfsWWypf0vU6yGtxeUKW2txex
-    8YapRlAK-DUqQygXYfulDunekDDC_gRNZ6BMAcamHaank5KF9DdMDZD>
-X-ME-Proxy-Cause: dmFkZTEdLhbaYCJ/cXsWYkpOzap3t1NHRT8rfmmShMc0mKmZAJsYH+YvBt72164LqESxY6
-    hi9tfN9ooX4e+8RfMnqlH0P0HvnEBp3qFfnzO7fsBB984cfpsIVRpbzjymyF+Elv7x1gtV
-    GmIIoqP5OUoBWkm9QwpmBoZoPb32lxTyFakH9XAYYB1AxuVYE5KZC/M2/w03wlFsRPwAXp
-    zuBNQsByaIEi1AxqnWCM7OloRb0Cl0ec/Z7ET+i9u15oIJJBVJS6K0CANal4qeIvjPdhb4
-    33xl0N/yYSsOa9CuJFkXxfGQ5kARq2ywuHkmG4/83IStKD5w6uWp9roa/PRcgXChPeagZz
-    4XLkGISaKZtyZhTGeL+0YtWqGF34dzNQFYe9qLMRz/rY8OtzPk+zrfYmyXzcRvTwMz7hI0
-    pyvbCyOnWLNzIw3aat2bsmDfziYg7kWbNRyOpTCbHC/ioNhBTyjYhZWf1vXMZSx7PHR5WW
-    C+/fcmPR7Kgx/hr1ki84TYkHkzEXIwinynnSnr/XebxAIqhsnUABXTTHkjMZrk16P+F39E
-    ASuAqgjEzIu1A/ryOkIrLaE15Pd0ZBnftMC2r7yEpMmf/X5ED9YcXKq7b536R9HHxsGiBm
-    x5/3UKb9Zmm7oEuof4pEL7NH7FwxHeSBLeStwXlJ0QwjS5o4+kCzQuhtOMxA
-X-ME-Proxy: <xmx:c-0Pa_VUMkFBJ5UnEa3v8itRBpYJl7VAWUGalUDAy15mTkjfhLZjMA>
-    <xmx:c-0Pa6OJk1YUA8kfv1zSi-Ze0nlGe9FGVsIcLStBpQVk-Lcx635ymg>
-    <xmx:c-0Pa6661wBdxVYg1QS583RNtLgImtRp0RDksCRhtJ--W8IgYMOjDg>
-    <xmx:c-0Pa7rDgNkCzh6IkmXL0KONjMVE-FVQOb1SeWAzmaYqAPdQNju0hA>
-    <xmx:d-0Pax81oh17fz6vx-QPFfKo6VFXOEdULdIAROX5QwYgQUJREat1aHRt>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 7FDFFF8009C; Wed,  2 Dec 2026 05:05:35 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X+rtnOpO
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c40e30c26a4so2379862566b.0
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 02:07:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796206045; x=1796810845; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DiRbfOZjXTGq+9OuGojy3b375mToHkVFIUQk2Gd5mJ4=;
+        b=X+rtnOpOGstzqZA1WzxCWkSJ340hjcm1b4zoIUMXHpU76NQy8qoHBMMDIt5L6sIeBU
+         BIdTvqoNLNUhxao/60e/QZ7OFk4WpWV7cAAuI158pFQRhjIe4npNjjd/fo0KVYOstdir
+         qQMuSOqTgKH3gm0XBxXzgPH2U+HM1t7rZ46Q/kP1khY1itoIjPPjySqKsNjV9/HrkPMJ
+         6jgnunb6d06JQ18ZsSqu7spJG/w0ntjcFDPXWlvBgynuCnb4tS5EmQsXtqiNLw9oLw6F
+         Q8+WFiUKoGj0uM2pLkvGBoLNird65LhFCBQVT9PMBPJIbKZu62CcDalgEJ56MdC9I/Dj
+         IIBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206045; x=1796810845;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DiRbfOZjXTGq+9OuGojy3b375mToHkVFIUQk2Gd5mJ4=;
+        b=vqcSKDj7My+WI+CHb5O4SnDgNz3cq7WTHlVHX9MrJZ8mJIf30ofE7o49e4wrEA0RWR
+         IQxrQyRbM79wXHR9rg2zV+Ms1WF1JN2yoIalUARPMY0wRTcA5BNCTpY9EONxA/q4YbIU
+         v6VWqZ8sR1P8zs/qdQMzPdcWPUrOWvfAOjkApk2hquEEHEhDbQPbg3Ht6gWq7/OhG1WP
+         TjoL9FoGa1lxBbWboNhcgJCX5Ya0I0O3t18d0Mm9nzp40wCbGI/CDWmOrLpNw/5Stv2F
+         uVnmoa07jD4RQ3GdNMydtdPuwV5ii7xajrKhXdkR7/jhsQi3/SHuRdcvS7sKqkHCvRS6
+         CZAA==
+X-Forwarded-Encrypted: i=1; AL+hErG0dk6/Gd3hL+gd719p/V4H7cRLAgtyNMwOrgcE5V7IFejqQ67t1mAC+ZGWOvEmU78b74cv7ZMWjaAv@vger.kernel.org
+X-Gm-Message-State: APuU4Z+NgQFrzF+IFxzB3Q7B6v5red3/6hnovgOMZF70mIHitpRsjl8t
+	J6CpHuDrqwjftMwAs8+dO5wBg1AbEvuO+12MRd7ecqbjuNbnWFIyRuSi
+X-Gm-Gg: AZFdTZfpfkMWFm27tnvooqyrBgb5+hd1YD191eD5tKQ8iUBMu+Rdw2e9ZGGsP3c/Kc8
+	+fCO75S7qNs/kY/UDotPC5NJdOAkiH3JDrn8lwrS0VKAclA7y6XCy0cD6iID4synYy5svE/ea7+
+	mrUHoSDWJOKlBaYQGro6aEaAAw9uwe2SidDFPmx3LpA/BCFRuWy4sY0lTcDJEOHS9EuipDe2gqP
+	DaeqUW4bEv40vt5pM1gwLPHiN9iiC+exc6vIEiSXvc5vM+543VVbjtP++Gip2k1qZ0/vuMICJyq
+	STgc1e9HYLy0hTxRScHUaD1WaRCDJ1DmHnxjaB2H/wM4Y5AoSQRPUR7c1kRw0zPViF2K/LW27eV
+	RnygngB6oOiF0ppRxUU01OjFaHEUIQckxBuHGHFsxfr+45jpLMR9aTzRwvvQPoxaakGwzDdwlXS
+	VU1vQ7m8oygZv+7hN4jBzCI/6amoAerxcTyP4XAbN8ktC9mzKCyWukAJ9OLLYcPYAhEdDxFrzDm
+	7Ew+B5+1gAfmwZfgQVkYL2tofajXA49sSt4NSMwvzCvn2U/4k7oBzlneFqujFVyrX0RxAGC7Unk
+	5gTuH6U0dXAB7kq7z6mULpZX0JMycAlkRwaIrKl6jf6jsPnK+ukku1QffPinkJtsiBc=
+X-Received: by 2002:a17:907:7b8c:b0:c42:4557:4532 with SMTP id a640c23a62f3a-c51317e487bmr3186028466b.5.1796206045011;
+        Wed, 02 Dec 2026 02:07:25 -0800 (PST)
+Received: from localhost.localdomain ([79.117.198.103])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:07:24 -0800 (PST)
+From: Jose Nieto <jnieto.alaber@gmail.com>
+To: Corentin Labbe <clabbe@baylibre.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Alexey Romanov <romanov.alexey2000@gmail.com>,
+	Jose Nieto <jnieto.alaber@gmail.com>
+Subject: [PATCH v15 01/35] dt-bindings: crypto: amlogic,gxl-crypto: correct clk and interrupt lines
+Date: Wed,  2 Dec 2026 11:06:40 +0100
+Message-ID: <20261202100714.115460-2-jnieto.alaber@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,93 +111,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AuyGxEXtAo5g
-Date: Wed, 02 Dec 2026 11:05:15 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
- "Geert Uytterhoeven" <geert@kernel.org>
-Cc: "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
- "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Ulf Hansson" <ulfh@kernel.org>,
- "Philipp Zabel" <p.zabel@pengutronix.de>,
- "Rafael J . Wysocki" <rafael@kernel.org>,
- "Marek Vasut" <marek.vasut+renesas@mailbox.org>,
- "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
- "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>,
- "Kevin Hilman" <khilman@baylibre.com>, "Vinod Koul" <vkoul@kernel.org>,
- "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>,
- "Laurent Pinchart" <laurent.pinchart+renesas@ideasonboard.com>,
- "Paul Elder" <paul.elder+renesas@ideasonboard.com>,
- =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>,
- "Sudeep Holla" <sudeep.holla@kernel.org>,
- "Cristian Marussi" <cristian.marussi@arm.com>, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, arm-scmi@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-Message-Id: <1a408154-72f5-4b1c-b0b9-fbe1ae618e1f@app.fastmail.com>
-In-Reply-To: <aw_nCRWgQnS4_RDX@ninjato>
-References: <cover.1796043912.git.geert+renesas@glider.be>
- <2662280c1da8bef86018c4ea2663ddf5b14f1639.1796043912.git.geert+renesas@glider.be>
- <aw_nCRWgQnS4_RDX@ninjato>
-Subject: Re: [PATCH v7 04/14] clk: renesas: r8a78000: Add clk_hw to clk_map
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Wolfram,
+From: Alexey Romanov <romanov.alexey2000@gmail.com>
 
-On Wed, Dec 2, 2026, at 10:38, Wolfram Sang wrote:
-> On Mon, Nov 30, 2026 at 02:12:35PM +0100, Geert Uytterhoeven wrote:
->> From: Geert Uytterhoeven <geert+renesas@glider.be>
->> 
->> Prepare for mapping to other than fixed-rate clocks by adding an array
->> of clk_hw pointers, indexed by the clock map entry index, and populating
->> it up-front.
->> 
->> Move r8a78000_cpg_priv.fixed_hws into get_hws(), as it is no longer
->> needed afterwards, and drop NUM_FIXED_CLKS.
->
-> This one I didn't really get, but I trust you and Marek. Just some
-> namespace issues I discovered now...
+GXL and newer SoC's uses the DMA engine (not blkmv) for crypto HW.
+Crypto HW doesn't actually use the blkmv clk. At RTL level, crypto
+engine is hard-wired to a clk81 (CLKID_CLK81). Drop clock-names
+field from schema: name "blkmv" is invalid and "clk81" is confusing
+and sounds like something global.
 
-r8a78000_cpg_priv no longer contains the array of fixed clocks,
-only the final mapping array.
+Also, GXL crypto IP isn't connected to the second interrupt line.
+This binding is useless, there are no users of this line.
+We must remove it from dt-bindings.
 
->> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
->> Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
->
-> This one still stands. It works fine for me.
->
->> Reviewed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
->
->> -static const unsigned long fixed_clk_rates[NUM_FIXED_CLKS] = {
->> +static const unsigned long fixed_clk_rates[] = {
->
-> r8a78000_fixed_clk_rates?
->
->> +static int clk_id_map_find(const struct clk_id_map *map, u32 dt_id)
->
-> r8a78000_clk_id_map_find?
->
->> +static struct clk_hw **register_fixed_clks(struct device *dev)
->
-> r8a78000_ prefix?
->
->> +static struct clk_hw **get_hws(struct r8a78000_cpg_priv *priv)
->
-> r8a78000_ prefix?
+Fixes: 7f7d115dfb51 ("dt-bindings: crypto: Add DT bindings documentation for amlogic-crypto")
+Signed-off-by: Alexey Romanov <romanov.alexey2000@gmail.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
+---
+ .../devicetree/bindings/crypto/amlogic,gxl-crypto.yaml | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-Do we really need r8a78000_cpg_-prefixex (yes, including _cpg to be
-consisten) for each and every local symbol?
+diff --git a/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml b/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
+index 948e11ebe4ee..fdc39797a2a9 100644
+--- a/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
++++ b/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
+@@ -20,20 +20,15 @@ properties:
+   interrupts:
+     items:
+       - description: Interrupt for flow 0
+-      - description: Interrupt for flow 1
+ 
+   clocks:
+     maxItems: 1
+ 
+-  clock-names:
+-    const: blkmv
+-
+ required:
+   - compatible
+   - reg
+   - interrupts
+   - clocks
+-  - clock-names
+ 
+ additionalProperties: false
+ 
+@@ -46,7 +41,6 @@ examples:
+     crypto: crypto-engine@c883e000 {
+         compatible = "amlogic,gxl-crypto";
+         reg = <0xc883e000 0x36>;
+-        interrupts = <GIC_SPI 188 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 189 IRQ_TYPE_EDGE_RISING>;
+-        clocks = <&clkc CLKID_BLKMV>;
+-        clock-names = "blkmv";
++        interrupts = <GIC_SPI 188 IRQ_TYPE_EDGE_RISING>;
++        clocks = <&clkc CLKID_CLK81>;
+     };
+-- 
+2.47.3
 
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
