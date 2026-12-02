@@ -1,56 +1,138 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230493;
-	b=hMqIhSqnOFKVLxEsoIM668kvMiu5Vvyp08iAnXugniq46MyagiimUrIC76rFMGk3xOQK
-	 d1s5exqBXVD/cWQHGTAA6kfKwokI5d7+Iy71MDlGpcqKhu1w0A3cXl33YwQsVSXt93Y/j
-	 7KIMbVonrvZJ/R6b1oP19bFOzFy7DYrNebw5l3ZHJoU4WwmPecwIbcxrQ5ipYn77vsNnO
-	 /YtJ5WEeWl71Cd2CSfDBenZdfvGklZr5MAPNKv2fj8i9g+NUKqAoCvZR5ySmdc6H3BuhN
-	 4zmlJSXBgSkxd/EGe9cokUjr0CBNWuz6TstmMM5TIJjU1obMbRD8IMl38YkdF8qgkeg==
+	t=1796230564;
+	b=WcL3A53zBrJyXr6TBTNvh94ew9UVKKTPIuykxDIedoDtx0JnvnTWmqLs4zb1vi26jUjS
+	 K1PPXdwXeMpBEtqkuvIhosmGHQ1ja9D795que0d001X3F5VkccWZU8teBr1n6m1bgqcUC
+	 0/wGRCdxqqULSYBOsZJZ0eGtfJCbOb2QTA8Ey66budBVxyDcS6Pf+fgWAdG9SILzeFzpN
+	 k5C2ZwPOdbE0EX3rvBS+zabjMlnmKrNoUc6WpHGMhRrbAAkbonnjP0xpbaUrODud9OKle
+	 NKPoEQ1UnBLVKqe5Y47WOgDAwwHUoO01rbFEwZi86xGBDlpiPqBk1cKcKp797TaXUIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230493;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MEAyyv+D3h/QnYJIZUyMKNlo9oCVx8f8Xm+BF5R1Dv4=;
-	b=j0gas102U+OlLx/CofIcIISrEE43aJigEp5icqIm52zVeEA6O5tguY0OObjpI1cxMWf+
-	 zz8Sxo3xDznWpO3MnF2bpKwyqulZMxvHt52Exf+SYmYGYZa/S0hd35N7HBXmLwoFAzwqd
-	 kspVFY8OL/D5y3I4UY9af9ypCei5AAhL2AM/hCxrQ7VQV/v0b0tYJMAVG2w9GBDhOCy6R
-	 EAvfAU5oEbejewziNEVBa5YTq6Uvrj+hJ+hBw/YlAIzCVUffpla8k4uk/dFtkFFbsnSAE
-	 3i9VrpBdOk4OEx1AOt2tfFoQdSiEC1Cc2jRzdCeA9FQmOCE/dYMgT6kFcgHMlBis6pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230564;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=ivMW31+PRNgCGbFgaIFk7kPDg/rckH0CkiowexVupFA=;
+	b=xwiiBoYb+5T5f473Aru6Mj2pl4iFCKhwkDOMPa3ldyJvHjzvLBo3aCm00hI9ffDajEqJ
+	 muQ20iqiD9xPNnFr7ZeGpIHWXguCTzEusAo7Fe0MiZBpZ+MvKqyVHvgVgGbutVH+JM9BK
+	 BAvACjwDkMQK0bDmXqroFKBLh1jGQaXGDYbD6bQFpx/1WhnDiO6B759A4UE16DwtyYYoz
+	 b67/m+L7d6S6HBGyE0rsvbu13iWTflnUL6TK/kz66E4vlaYNXOYGISArQYfpcMMTA/3Bo
+	 YtiBNoh+ldo4kfVmxM7A9QoffB48LZfmTX6QPlzd4yLvTcf8Cp6NU8OndRot71ikieg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHEU7Owk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=tuLZosYH;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=bllO8Fr0;
+	arc=none smtp.remote-ip=103.168.172.156
+Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B0F606A325;
-	Wed,  2 Dec 2026 16:54:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75944606A327
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 16:56:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75944606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHEU7Owk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA4F61F000C1;
-	Wed,  2 Dec 2026 16:54:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230492;
-	bh=MEAyyv+D3h/QnYJIZUyMKNlo9oCVx8f8Xm+BF5R1Dv4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RHEU7OwkpnwiXYY3eb33G3MvtRhFLMnAIDtXScq99FbEPOcbuYjW+SagJgWxsGmzG
-	 wbL20qOdbPvGzpHD0TLCjvTD1OLbWIxwgrOd5j4laGYDPjPlUqvO3VAtpgKu65mx8S
-	 rnsVN2dqpWa2P6C+H9U2HFQge/kW0Bge0l+7KFYdIpE/IJObfvW9QF22FKQzr1GJmm
-	 zN6e5i/e/8+9IpwfezXCEvSNfzR57hyk7hDcVxwK5mohIY/NVKQaZ3SDR7JxuVAo2b
-	 JF5r9/3aka8AD07ujPKSuOk7kCRmwSnJ6nYy3R1zX/Hf6hnqX5fdRml9xRev8btOl1
-	 l8GXtjIdStsvw==
-Message-ID: <sashiko-outbox-246267@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] regulator: Add Maxim MAX17135 driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michiel van Beers" <michielvanbeers@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261202-max17135-v1-2-beae6b70d575@gmail.com>
-References: <20261202-max17135-v1-0-beae6b70d575@gmail.com>
- <20261202-max17135-v1-2-beae6b70d575@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 16:54:51 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=tuLZosYH;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=bllO8Fr0
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id A94D01400157
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 11:56:02 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 11:56:02 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796230562;
+	 x=1796316962; bh=ivMW31+PRNgCGbFgaIFk7kPDg/rckH0CkiowexVupFA=; b=
+	tuLZosYH2W1N3Bj/arR5cBNNRF872CnVRtEEHhltBcWbgLjhneBHzQ+AVc5FSduE
+	IeBBSAqNlC+hpHLEXSxk6DQ1lv/d0hKO65uiDYyvW4zQoyQL1F6zGcxTETDyrMuv
+	uAjznZGOMiKGpeOmQSWxRBOkVEBJNgU7sMa32ja+KHeBW6I3v1KMvOqKGxFemmpE
+	0qiJ2scFI01SD9gMmbzPhwVH2AhYGxWiHOb8t/VCiceZqtwat1LX2KUGRs91DYdQ
+	k+NSJywDh8l/9jyAKNLOK+6zePVA2omfBtuleCHpHjPu633nOWBiw+vHA772sU9b
+	++raqfyZCGb8OfJwe0zKKQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796230562; x=
+	1796316962; bh=ivMW31+PRNgCGbFgaIFk7kPDg/rckH0CkiowexVupFA=; b=b
+	llO8Fr0kneNhG5RN4h8X7Q3ffBj3y7dshq40iTrpYiCLaUj1FI1k9wsqQ5JXfLdX
+	q2wtWmBxrmYWy8YMsHjEWHhuCwHMBf27HIyW746aGtR75ANToamLYIsuCKz/ozuc
+	Gos7rWVKKi7oiV3d1SzvbFDKCiRLUQMfg/bWBcV7/KNHV8dhConhHNkxTRW0F5U3
+	SqNbPb93tiVUb/N+y4JKrumfjuftZFQH9wkNjP3ogRSbUxIP83cd/+F05h7rO3Wv
+	WC7m9smIiIdDhjnKzYVx08PQftNL9JbIDHs/hxo9OZBnlXvx5XqjXSKx2P60YNwu
+	xqOAig6TD7Q5kYABChZqQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796230562; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm2:rsa-sha256:B775B/Z7Fr1hBYJZl/1L5QmoPHyyXpVV1PwZOGBjTG6uyve
+	gpp+jseTIT/qWJWREOFsCIY77RvsppeYrwXAfoMVPiTvNPuii9Ri8VQarzGrvHLj
+	Wul4+CaPx/qI83IJ07YlPsHHPKMiwQqY6IKv12p00AtrR936y1NejWSRyaLwhiYU
+	Y3RaJDC5CPHPJXAdFK/CgQZcnztCFilYNQK/BpxhmmExqTaeR5w5HkBtZ9IjKQ4x
+	ZIkvM3feBMoSVMNeorCprsBsorBIqqRW4vQp0pn1aK7plVAUZNlG7BenjBeFYO2t
+	uc12ZB/AQ1uY8c+zlwBl8PDjgLD5+EC17RVt9FA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:z3guga7okKZ4NwlDcdg7XJGzEwAU2vvtTR/d/7UvS7k=:T+oVGCMRqFEUeVyN7jqvRCcvHP0yDjDb37+yvbKpLqo=;
+X-ME-Sender: <xms:ok0Qa5yOnR4JZ7Ygwc8_EdZqeY-gbfb89L01zLHFxqJ6NjQhHMVl1Q>
+    <xme:ok0QawV3YRfrRXbolgzWjguJuY8yqQixX4FYBmGSUMhTC567XBInKu3C4dDr0ZRMl
+    8C4kornEazps4JP6mYC9mrkg9DsnK74dyRsGXqALAPOZTynUeYfefs>
+X-ME-Received: <xmr:ok0Qa7BM1J1FowgTFLkpVoXWjKYFYcHbUyySWoOv0_11uigAsCB4FIlZJTb-kDKTjt5jzBAeDelSyxKD3zYLUBLdJLJADJs>
+X-ME-Proxy-Cause: dmFkZTEsLrJxNtMV7i3ERQbLI0kpPRtr/M7rYjTHj2rZyLBADixHR+ZiPQ1rTEPk2wqI63
+    9ouw/SWSWz8oLLVV50BznXW7obEpWjC9FvzRQZ55MPDN48XKP0sfGCuR8yLIgmpVLzy3Ej
+    KWLIWRAw+mTzCmvXcAJ+JK6fPSWQE49H5YjkZEH+zsxL+jQ2Kt4e4/NVg286BjdlFkH9Ay
+    Im5S/Bd0TQ2yrw+xi2RoVnZZ2Rjxezig9r/EfeB4Q+eGY9rWq/ImYRqGJDIfR6K6KEzFR0
+    +z2xDLOtFEWKCS7JEvfNmx7CY1PucjcV5zPBsD67VbO07PXbFwj5jBknNzpGRmtVFosgpb
+    aRnbg7nUXs5H3SlGCD7Y9dPEA7BmVm72AKK7KKAex0pTFN0tSc86aTveGPelfN1OX1vzJd
+    U7/4w+1Y4Xxnw+OmlMR0aKrOJmHmrw7oz8D3z4TxH/OThUKBViUe/2juVKJlB6f8U+Kria
+    9XHkmtSc9kJpMA8Kq/QNC7Lyu7PDrEPwduXlmPwyIMCVKrdmHZxkn7G/uxV/e16nWlBqfe
+    EHMrgY/BQub0AqLTSsI4YonGvri4G1LGmv7RUzy7w1qjzkmSB7n6g5zn2Ngf9Ng39j6l0N
+    Rxzb39FYsL8pSR6Hg6yPpFbID6rOZQAaJRnafjxwAYJ4cO84OG6+YPP8JBkA
+X-ME-Proxy: <xmx:ok0Qax57mQxMJ0pNkVpZnMq767LyRtFLYuKysdGVHvfvxhExDWHctg>
+    <xmx:ok0Qa3ttWEQdt76zi0OEmvwRWBwE7DuEEB5wAU8hFvPDWbRbJ2ADfg>
+    <xmx:ok0Qa5zQOMGQifoSxT82iaka6_jP5wdAi3qzKf3iyZhb08-C-bF8Mw>
+    <xmx:ok0Qa_b-m4NAN7U8deUR_RW0hA6l82QtzHuniGOEByxreUw_7xxzzg>
+    <xmx:ok0Qa_54YPqMU5o8b9iztLDNKqcQ2JxCQXs0jmPVkDKFxNMTt2hUnjMV>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 2 Dec 2026 11:56:01 -0500 (EST)
+Date: Wed, 2 Dec 2026 17:55:59 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
+	Paul Elder <paul.elder+renesas@ideasonboard.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>,
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-media@vger.kernel.org
+Subject: Re: [PATCH DNI v4 13/13] media: rcar-fcp: Check device revision at
+ probe time
+Message-ID: <20261202165559.GJ3157946@ragnatech.se>
+References: <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
+ <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-13-1b2072e8c37e@ideasonboard.com>
+ <CAMuHMdVh2RiRhBHmuYupK5H81njgaqNCuFWVUiHjTN17+8a+dQ@mail.gmail.com>
+ <20261202025919.GD372687@killaraus.ideasonboard.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,88 +141,102 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202025919.GD372687@killaraus.ideasonboard.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] regulator: max17135: range clamping marks VCOM programmed in
-  max17135_probe()
---
+On 2026-12-02 11:59:19 +0900, Laurent Pinchart wrote:
+> CC'ing Niklas.
+> 
+> On Mon, Nov 09, 2026 at 03:10:41PM +0100, Geert Uytterhoeven wrote:
+> > On Mon, 9 Nov 2026 at 14:36, Paul Elder wrote:
+> > > From: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+> > >
+> > > Verify that the device revision register reports a valid value,
+> > > otherwise reject the device.
+> > >
+> > > Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+> > > Signed-off-by: Paul Elder <paul.elder+renesas@ideasonboard.com>
+> > 
+> > Thanks for the update!
+> > 
+> > > ---
+> > > Changes since v2:
+> > 
+> > You missed the changes since v3...
+> > 
+> > > --- a/drivers/media/platform/renesas/rcar-fcp.c
+> > > +++ b/drivers/media/platform/renesas/rcar-fcp.c
+> > > @@ -14,28 +14,80 @@
+> > 
+> > >
+> > > -#define RCAR_FCP_REG_RST               0x0010
+> > > -#define RCAR_FCP_REG_RST_SOFTRST       BIT(0)
+> > > -#define RCAR_FCP_REG_STA               0x0018
+> > > -#define RCAR_FCP_REG_STA_ACT           BIT(0)
+> > > +#define RCAR_FCP_REG_VCR                       0x0000
+> > > +#define RCAR_FCP_REG_VCR_CATEGORY              (1 << 8)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_H3_ES1       (1 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_M3W          (2 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_V3M          (3 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_H3           (4 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_D3           (5 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_M3N          (6 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_V3H          (7 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_E3           (8 << 0)
+> > 
+> > For R-Car V3U, the revision number is 9 (according to the documentation,
+> > I haven't boot-verified this), which is missing.
+> 
+> Niklas, do you still have a Falkon board ? Would you be able to read the
+> value of the RCAR_FCP_REG_VCR register ?
 
-commit 35331644fea93af4e5f64e9e127a8eda105b1887
-Author: Michiel van Beers <michielvanbeers@gmail.com>
+I added a print,
 
-regulator: Add Maxim MAX17135 driver
+diff --git a/drivers/media/platform/renesas/rcar-fcp.c b/drivers/media/platform/renesas/rcar-fcp.c
+index 93584fdc19cf..132fbc4e0bdf 100644
+--- a/drivers/media/platform/renesas/rcar-fcp.c
++++ b/drivers/media/platform/renesas/rcar-fcp.c
+@@ -235,6 +235,8 @@ static int rcar_fcp_setup(struct rcar_fcp_device *fcp)
+        /* Check the device version register. */
+        version = rcar_fcp_read(fcp, RCAR_FCP_REG_VCR);
 
-This commit adds a regulator driver for the Maxim MAX17135 E-paper display
-PMIC, exposing the vposneg and vcom regulators and creating an auxiliary
-device for the temperature sensor.
++       pr_err("version: 0x%08x\n", version);
++
+        for (i = 0; i < ARRAY_SIZE(versions); ++i) {
+                if (versions[i].version == version)
+                        break;
 
-> diff --git a/drivers/regulator/max17135.c b/drivers/regulator/max17135.c
-> new file mode 100644
-> index 0000000000000..b192a228d0aa6
-> --- /dev/null
-> +++ b/drivers/regulator/max17135.c
-[ ... ]
-> +static int max17135_vcom_set_voltage_sel(struct regulator_dev *rdev,
-> +					 unsigned int selector)
-> +{
-> +	struct max17135 *ddata =3D rdev_get_drvdata(rdev);
-> +	int ret;
-> +
-> +	ret =3D regulator_set_voltage_sel_regmap(rdev, selector);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ddata->vcom_sel =3D selector;
-> +	ddata->vcom_programmed =3D true;
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct regulator_ops max17135_vcom_ops =3D {
-> +	.list_voltage =3D regulator_list_voltage_linear,
-> +	.map_voltage =3D regulator_map_voltage_linear,
-> +	.get_voltage_sel =3D regulator_get_voltage_sel_regmap,
-> +	.set_voltage_sel =3D max17135_vcom_set_voltage_sel,
-> +	.enable =3D max17135_vcom_enable,
-> +	.disable =3D max17135_vcom_disable,
-> +	.is_enabled =3D max17135_vcom_is_enabled,
-> +};
-> +
-> +static int max17135_vcom_of_parse(struct device_node *np,
-> +				  const struct regulator_desc *desc,
-> +				  struct regulator_config *config)
-> +{
-> +	struct max17135 *ddata =3D config->driver_data;
-> +	u32 min, max;
-> +
-> +	/* A single voltage in the DT is the calibration of this panel. */
-> +	if (!of_property_read_u32(np, "regulator-min-microvolt", &min) &&
-> +	    !of_property_read_u32(np, "regulator-max-microvolt", &max) &&
-> +	    min =3D=3D max)
-> +		ddata->vcom_programmed =3D true;
-> +
-> +	return 0;
-> +}
+And got this,
 
-[Severity: Medium]
-Can constraint clamping during devm_regulator_register() prematurely mark
-ddata->vcom_programmed true when the device tree defines a voltage range
-(min < max)?
+[    3.010125] version: 0x00000109
+[    3.040161] version: 0x00000109
+[    3.057781] version: 0x00000109
+[    3.075450] version: 0x00000109
+[    3.093067] version: 0x00000109
+[    3.110683] version: 0x00000109
 
-When both regulator-min-microvolt and regulator-max-microvolt are
-specified, of_get_regulation_constraints() sets constraints->apply_uV =3D
-true.  If the chip's default MAX17135_REG_DVR value (such as
-MAX17135_DVR_POR at 3.05 V or MAX17135_DVR_FACTORY at 1.77 V) falls
-outside [min, max], machine_constraints_voltage() clamps the voltage into
-range by calling max17135_vcom_set_voltage_sel() before
-devm_regulator_register() returns.
+So 9 seems to be correct?
 
-That writes the uncalibrated range boundary into MAX17135_REG_DVR and sets
-ddata->vcom_programmed =3D true, which suppresses the uncalibrated VCOM
-warning in max17135_probe() and allows max17135_vcom_enable() to enable
-VCOM at the boundary voltage before a consumer sets a calibrated value.
+> 
+> > > +#define RCAR_FCP_REG_VCR_REVISION_V4H          (10 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_V4M          (11 << 0)
+> > > +#define RCAR_FCP_REG_VCR_REVISION_X5H_V1       (12 << 0)
+> > 
+> > "git grep -l renesas,fcp -- arch/arm64/boot/dts/renesas/*dtsi"
+> > shows a few more SoCs having FCP blocks.
+> > 
+> > Interestingly, the documentation for all of the recent RZ parts (G2UL,
+> > G2L, V2L, G3L, G3E, V2N, V2H, T2H, N2H) claims they use 9, just like
+> > R-Car V3U.
+> 
+> -- 
+> Regards,
+> 
+> Laurent Pinchart
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-max17135-v=
-1-0-beae6b70d575@gmail.com?part=3D2
+-- 
+Kind Regards,
+Niklas Söderlund
