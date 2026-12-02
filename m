@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179382;
-	b=sBxi5voe2P5x0Vrb/Mx5qNu/fx7Ev6lQeN48p5yMVfUwlwMy91M0YeNYoojKiOuQbDP4
-	 r/zOqxjt3hFzuWbis0gpSvY/aRZ7OYU9xpju2EOWcfAYrWwPY/Kpwv0MptHYbre6qHtV9
-	 9uwUk44Ym8Stc/UKj8X6y9DrKL72Bv3k5Zb3UN2M6vDoT8d/JNEHK3rKiOIJ2YkdBiHG/
-	 nE2JcDDqh7ay+J9HIsBO9/+BYWA2+Th3O3/MRSTaiQdfBS4pe0RJFYm5V/0b6p7Lx6AlV
-	 COgtFzs4puyzzHk1N9fs4dEILZwVsLY1O2hNH3fXpgymt+FL0uJOwpK3v1lEjDwJnww==
+	t=1796179388;
+	b=GIL/YbuzAwWnOsF4fnoYOirNCr5nFQLp7NN2ABl+Po29cYmbcCV2hzECOi8jIXvyJ999
+	 AmOaPChPKoeT9noluWBL3CS/OYR8MupxtU+CLMDnQKZ5BFdnkJMSXv9D7PootbjaNyn2w
+	 KSn5pt9UxKmJcDcgbBqMLbRezu30aUR7WjgLiLJIQabcLLgjZrTsMbHn/qAV/KVvMgGht
+	 ZVT3brGfgfKTe+IsAXQhVks+kESNnUBBqGrSJPKQ/J/DRZHQ3wKF8v2/PjM6G8Ou50X1q
+	 TAnRNXTttJ4dVx/2frrVQ7BttET/gz/RPML6QouLzGaD95xm7wkJYZHancansXrCVBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179382;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=FV+7g7YIZSkc0aBbnfAcak0jgz/Dw6aR3pSS9Do7P0g=;
-	b=GB5WN+2tzq8hiJ9O+ifNCZdATKV1fpAdJmCmDsJZJzU2irSizX3fEy+iWZDCD0BXjs8/
-	 5HaR+C3ud0Pw7oZ502rxKL6ytGMtAl27Hx7tx2ND8bOOQA8JSL/CG1CecHnXEtzVMz3nL
-	 qU6KUGDwI7rL660Q8EzZg+3H836AoWtwUm9tX5SdIptQe7KW4GnKfz0A2wveEEDCKGC8V
-	 g2cGp+qDbg3ROhpYV8g7mcvS0KEK1zvYZAXetVBfPtm+T1NZzrPDdOjHipLEmxWx7Jy2k
-	 M+8j8BBFOQGzb9i1E0lZpu5mu2xqQy3wRWL0FOEGskbNVu36XGhNZbDaPoprZVVDLMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179388;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=s5D2Fhcp1cwGVqmjs3lLFJp99hBIRKSK3B+6M2Wc1To=;
+	b=jfdBq0sJThiphZDq1RWhm2jMqFHDn0bIXcKEMkdrgxHQOxycsbL2JBxU0IRw4jHmQVX5
+	 8YynrKqVoRIPwXaRZZYrI1fz7+fZnQZwzcAm0+JAkV8LP7Q2IEWF71q/He24Wocz/Ze0o
+	 wA6sA5Ceu1VIBgWfGaVMqjHMk43LUrEobwXGZQ+avhS2VAKjkNC7X+kq3wMG3eYUMX28W
+	 +AI8NIJXd3yjxs4x9FDQpvrz/t68/wMZKkI7uDDg/ZBXgobUciCsDQJAe5/wlPRCYjb9t
+	 SYwV3Gi5++1IVsYRncN+UBrHiyTgfAoHi7WO2FfxQ7bgCKppZY/ZKSuTlsZKt+IRAkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laR4RV+N;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=jclark.com;
+	spf=pass smtp.mailfrom=jclark.com;
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=T95gCYKu;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6562606A31A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 02:43:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CCC2606A322
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 02:43:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CCC2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laR4RV+N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 549A41F00893;
-	Wed,  2 Dec 2026 02:43:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796179382;
-	bh=FV+7g7YIZSkc0aBbnfAcak0jgz/Dw6aR3pSS9Do7P0g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=laR4RV+NnEKuiDWnW4qQrVBEq78cUHDalNcG9s6ndjDQLLs6Kjc0ZlF34mfzZPtsw
-	 0CMiBH+UiIl1Id8/btKmf+BKeBzjb19uxPzieZNRN2GaKUBDb9tPnalXSZM7ZDgpt5
-	 CdkNEJdSAQ5khRA942isrdD9KNi7M9CLFLxRJrve9zdHyBVmw135RJYstKv0qVQDZi
-	 nJsmpHmxYZK/KIkN55ymGzgfS06emj+tPcuqYAKkUHpHkb098Q8IOn2GDumNSNPT3v
-	 G3V20iNljRAPlHk93TPtYknuCVCrxw/OVVwsH1v9X6NNiqS0WfIpkn0cNAJFVEZZrW
-	 JGe+LVX5EVvOA==
-Message-ID: <sashiko-outbox-244709@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/2] drm/bridge: Add ITE IT6162 MIPI DSI to HDMI
- bridge driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hermes Wu" <Hermes.wu@ite.com.tw>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261202-upstream-6162-v6-2-508a142766a2@ite.com.tw>
-References: <20261202-upstream-6162-v6-0-508a142766a2@ite.com.tw>
- <20261202-upstream-6162-v6-2-508a142766a2@ite.com.tw>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 02:43:01 +0000
+	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=T95gCYKu
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38190551625so23376300eec.1
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 18:43:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796179386; x=1796784186; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=s5D2Fhcp1cwGVqmjs3lLFJp99hBIRKSK3B+6M2Wc1To=;
+        b=T95gCYKuIkj3NJsF2jddwVD9VvZqZZAR/aBy2XRKHnY/QrjKGjJegbTyiaUCatpTXC
+         iI+29rzc+fE9pWI+lEzh1uD9UeHMfrNjI5whd+TpcY2JKpsyB7fDSQn/mtyTy1ho24Hi
+         rZpv5pHhNniw0yaMr35wUdDPIWSeHUvXR02dyUnG2W4GHeFyezX24kfZPfkzLfPBX4w9
+         mafpkysStnYXUTtFF6kehwZqJauzYWOMsDvQLhNuX4zIzWgVf4OKJ9Fv6VNTkz2C+Sud
+         VoA812GlsQvPRkO2NlcDbAXCQvN4rNqzJEOqpGohJGhBfh7/23amNpxWoYCqfr3E5RCI
+         aoOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796179386; x=1796784186;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=s5D2Fhcp1cwGVqmjs3lLFJp99hBIRKSK3B+6M2Wc1To=;
+        b=GaVqPolbaZyvdlIheiqvOHukC6IJlo+EmzjP6+0fS7RNe+qFCTGQng9U4uaQRDz2Bk
+         re9lWsnIuSQx86aWAkp9lTneDhrWkEv3OFuQJLYWsCNxfoSkR1KQ93mI5u7kMF/xl+RD
+         ZYspCl7h9AghfIBXt1VebREN/buzihXjAC+hI+P0NgazeK5nVRtUYBImRCjhrfo/c+qd
+         1UZwp8S8+r9gAoKnnepSTGZK7cvXwryOPIcEl8ratFmUhAl18ue4/1L6pFISD/hsSpkP
+         rHM0pejbqth3KSSCo05j2DUwhov9YdbsLhPVPGzBA96lWcBy4zSrdODghexn7uPfPNul
+         6ljQ==
+X-Forwarded-Encrypted: i=1; AL+hErElZavn3sSQyevEHFyt/e4YU5ubcwD0T+k5b4NWHIHs4xZOp2GxsAERQe9xFAohL5hPg012xpp4SI0Q@vger.kernel.org
+X-Gm-Message-State: APuU4Z9dY/NuTQTbAimI+zC/1dlAqwFG5KGPRZx/V0pIY9lM96c7yMdX
+	y51fX36baSBuCqdRblrPz/8em+MrGqaUQWInTU8NO/jNAH+bqyUgRiwohBI0SnGnfw==
+X-Gm-Gg: AZFdTZcHLFG632PY2h7tnIEy0dFM4ul4BfyuPVkpRC8YCCzfZeVVbfB/g+3bMmpQEhf
+	a+s+HkGhzYI0+w8kMtnKm6OvJgcRxnjWn9fPyBVtBG/m9S/mOapSgZGHiQ5gnQHtbp0vDbqTEqz
+	Mqi8SFX3HB3aUHKFWDdBqdJC0BSfi9HQeiJpErs8Oc0+3R6bUXC+dvPq3YVa6gH+7WzPlQW3sve
+	rDBM/14tvceYEMnMxSylV3IXg45NnYjNo3uQlsyI+K+6JdERad3I3kwTKkYFeH1DQfihevnLzqZ
+	VRgTyLxoh35/cuh9yoNj1gToner6In9xWvQncutt5NmwirZqcu4mTLkglZGs5meqZXNsDE6Peuq
+	+iGP8sr6SmJxA2ue+cSyVZWckf/e3gfZxbst3s+267q5jHMbFSzN26KkqUKifastQ2jbI9hcU/o
+	2HG99iiyypIMAUu6S1lFf6l91aVXzczLiOHT6Rh0+MSd2XkPMyxdxeoHv8f9HnZ2G+DudoXL6DV
+	SNrd47E5B9ZjJX5oSV1Lz9STrkUfM/hdjx7NDyaHg8Lpq7fkYszymvT9rXQ4ZhmxHYOT+ej+yue
+	bnbITtyf5ew0wB2mLNawT224FoSK/20bukjf4T9lUXpX18LJ4hwSBvKQiEd8GWgX5jtcHtSiRuz
+	0oVTGd+zsza3bsklCwA==
+X-Received: by 2002:a05:693c:69c7:b0:386:b745:ac60 with SMTP id 5a478bee46e88-386b745b019mr25562495eec.18.1796179386419;
+        Tue, 01 Dec 2026 18:43:06 -0800 (PST)
+Received: from cantal.lan ([58.136.75.118])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7fc3sm100925531eec.8.2026.12.01.18.43.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 18:43:05 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Siddharth Vadapalli <s-vadapalli@ti.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Martin Kaistra <martin.kaistra@linutronix.de>,
+	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+	Rahul Sharma <r-sharma3@ti.com>,
+	Robert Nelson <robertcnelson@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Nishanth Menon <nm@ti.com>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH net-next v3 0/3] net: ethernet: ti: am65-cpts: add PTP_SYS_OFFSET_PRECISE support
+Date: Wed,  2 Dec 2026 09:42:55 +0700
+Message-ID: <cover.1796179313.git.jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,399 +114,142 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] drm/bridge: it6162: missing downstream bridge attach on DT
-  port@3
-- [High] drm/bridge: it6162: missing modeset on HDCP property changes in
-  atomic_check()
-- [High] drm/bridge: it6162: incomplete mipi_cfg and disabled IRQ during
-  attach
-- [Medium] drm/bridge: it6162: unpropagated HDCP topology errors in
-  it6162_update_hdcp()
-- [Medium] drm/bridge: it6162: infinite HDCP 1.4 fallback loop in
-  it6162_hdcp_handler()
-- [Medium] drm/bridge: it6162: race on hdcp_work queueing and unlocked
-  HDCP state
-- [Low] drm/bridge: it6162: error codes overwritten with -ENODEV in
-  probe path
---
+This series adds PTP_SYS_OFFSET_PRECISE to the CPTS driver for TI K3
+SoCs. This brings a similar hardware-supported level of precision to the
+transfer of time from the PHC to the system clock as already exists for
+the transfer of time into the PHC, whether over the network using
+hardware timestamping of packets, or from a GNSS receiver using hardware
+timestamping of its PPS signal.
 
-commit b7302ef734d960c18ef7e381678faab767cea1d0
-Author: Hermes Wu <Hermes.wu@ite.com.tw>
+The system counter of these SoCs, the Global Timebase Counter (GTC), can
+export one of its bits on a push event output. The Time Sync Router can
+route that output to a CPTS hardware timestamp input. The CPTS then
+timestamps edges that fall at known counter values, so each timestamp
+gives an exact pair of PHC time and system counter value. This is
+similar to the PCIe PTM integration on these SoCs, where a selected bit
+of the PTM timer drives a push input of the PCIe CPTS.
 
-drm/bridge: Add ITE IT6162 MIPI DSI to HDMI bridge driver
+Patch 1 adds a ti,gtc-push property to the CPTS binding, which names
+the syscon for the GTC register frame that selects the bit [2] and the
+CPTS input. Patch 2 makes the driver wait after each pop from the CPTS
+event FIFO, as the TRM requires; patch 3 relies on this. Patch 3
+implements getcrosststamp.
 
-This commit adds a DRM bridge driver for the ITE IT6162 MIPI DSI to HDMI
-2.0 bridge chip, supporting single and dual MIPI DSI inputs, EDID
-retrieval, HPD, HDMI audio, and HDCP.
+The series does not set up the Time Sync Router. Mainline has no binding
+for it on the J722S, so for now a board overlay sets the route, as it
+does for ti,pps. With Rahul Sharma's proposed binding for the router
+[1], the CPTS node could select the route itself. ti,gtc-push would stay
+the same.
 
-> diff --git a/drivers/gpu/drm/bridge/ite-it6162.c b/drivers/gpu/drm/bridge=
-/ite-it6162.c
-> new file mode 100644
-> index 0000000000000..05e8d0f34173c
-> --- /dev/null
-> +++ b/drivers/gpu/drm/bridge/ite-it6162.c
-> @@ -0,0 +1,1876 @@
+Tested on a BeagleY-AI (AM67A / J722S), a BeagleBone AI-64 (TDA4VM /
+J721E) and a BeaglePlay (AM625).
 
-[ ... ]
+With this series, phc2sys steering the system clock from a free-running
+PHC sees an offset that never varies by more than 1ns, whether idle or
+under memory load. Since the PHC and the system counter run from the
+same oscillator, this is the noise of PTP_SYS_OFFSET_PRECISE itself.
+Without this series, phc2sys falls back to PTP_SYS_OFFSET_EXTENDED and
+the offset has a standard deviation of 2.5 to 10ns when idle and 22 to
+31ns under load, with excursions of up to 200ns.
 
-> +static void it6162_update_hdcp14(struct it6162 *it6162)
-> +{
-> +	struct drm_device *drm =3D it6162->drm;
-> +	int dev_count;
-> +	u8 bksv[5];
-> +	u8 bstatus[2];
-> +	u8 ksvlist[5 * 30];
-> +	int ret;
-> +
-> +	ret =3D it6162_hdcp_read_information(it6162, bstatus, bksv);
-> +	if (ret < 0) {
-> +		drm_err(drm, "fail to read Bstatus");
-> +		return;
-> +	}
-> +
-> +	dev_count =3D DRM_HDCP_NUM_DOWNSTREAM(bstatus[0]);
-> +	if (dev_count =3D=3D 0)
-> +		return;
-> +
-> +	if (DRM_HDCP_MAX_DEVICE_EXCEEDED(bstatus[0]) ||
-> +	    DRM_HDCP_MAX_CASCADE_EXCEEDED(bstatus[1])) {
-> +		drm_err(drm, "HDCP1.4 Max Topology Limit Exceeded");
-> +		return;
-> +	}
-> +
-> +	dev_count =3D dev_count > 30 ? 30 : dev_count;
-> +	ret =3D it6162_hdcp_read_list(it6162, ksvlist, dev_count);
-> +	if (ret < 0) {
-> +		drm_err(drm, "fail to read KSV list");
-> +		return;
-> +	}
-> +}
-> +
-> +static void it6162_update_hdcp23(struct it6162 *it6162)
-> +{
-> +	struct drm_device *drm =3D it6162->drm;
-> +	int dev_count;
-> +	u8 rxid[5];
-> +	u8 rxinfo[2];
-> +	u8 rxid_list[5 * 30];
-> +	int ret;
-> +
-> +	ret =3D it6162_hdcp_read_information(it6162, rxinfo, rxid);
-> +	if (ret < 0) {
-> +		drm_err(drm, "fail to read Rxinfo");
-> +		return;
-> +	}
-> +
-> +	dev_count =3D (HDCP_2_2_DEV_COUNT_HI(rxinfo[0]) << 4 |
-> +		     HDCP_2_2_DEV_COUNT_LO(rxinfo[1]));
-> +	if (dev_count =3D=3D 0)
-> +		return;
-> +
-> +	if (HDCP_2_2_MAX_CASCADE_EXCEEDED(rxinfo[1]) ||
-> +	    HDCP_2_2_MAX_DEVS_EXCEEDED(rxinfo[1])) {
-> +		drm_err(drm, "HDCP2.3 Topology Max Size Exceeded");
-> +		return;
-> +	}
-> +
-> +	dev_count =3D dev_count > 30 ? 30 : dev_count;
-> +	ret =3D it6162_hdcp_read_list(it6162, rxid_list, dev_count);
-> +	if (ret < 0) {
-> +		drm_err(drm, "fail to read RxID list");
-> +		return;
-> +	}
-> +}
-> +
-> +static void it6162_update_hdcp(struct it6162 *it6162, u8 version)
-> +{
-> +	if (version =3D=3D HDCP_23)
-> +		it6162_update_hdcp23(it6162);
-> +	else
-> +		it6162_update_hdcp14(it6162);
-> +}
+When the PHC is disciplined (by ptp4l or ts2phc, to within 4 to 7ns rms
+of its reference), the offset seen by phc2sys with this series has a
+standard deviation of 2 to 5ns, whether idle or under memory load.
+Without this series, it has a standard deviation of 5 to 12ns when idle
+and 22 to 29ns under load, again with excursions of up to 200ns.
 
-[ ... ]
+PTP_SYS_OFFSET_PRECISE has a fixed bias, the capture delay of the push
+event through the Time Sync Router and the CPTS input (about 11ns, plus
+an undocumented delay in the GTC), which did not measurably change under
+any load or CPU clock. This series does not correct for this bias. The
+driver similarly does not correct for timestamping delay on extts
+inputs, nor for ingress/egress latency in hardware timestamping of
+packets. It turns out that the bias in PTP_SYS_OFFSET_PRECISE and the
+delay in extts timestamping largely cancel each other out. The offset of
+PTP_SYS_OFFSET_EXTENDED relative to PTP_SYS_OFFSET_PRECISE is about
+-50ns when idle, and moves by up to 40ns with memory load and by up to
+60ns with CPU clock frequency.
 
-> +static void it6162_hdcp_handler(struct it6162 *it6162)
-> +{
-> +	struct regmap *regmap =3D it6162->regmap;
-> +	unsigned int tx_status, sink_cap;
-> +	enum hdcp_state hdcp_sts;
-> +	struct it6162_hdcp_cfg *hdcp_cfg =3D &it6162->hdcp_cfg;
-> +	u8 hdcp_ver;
-> +	u64 cp_status =3D DRM_MODE_CONTENT_PROTECTION_DESIRED;
-> +
-> +	if (hdcp_cfg->hdcp_version =3D=3D HDCP_DISABLE || !READ_ONCE(it6162->en=
-_hdcp))
-> +		return;
-> +
-> +	if (it6162->hdcp_version !=3D HDCP_DISABLE) {
-> +		if (regmap_read(regmap, OFFSET_TX_STATUS, &tx_status) < 0 ||
-> +		    regmap_read(regmap, OFFSET_SINK_CAP, &sink_cap) < 0)
-> +			return;
-> +
-> +		if (!GET_TX_VIDEO_STATUS(tx_status)) {
-> +			drm_dbg(it6162->drm, "video not stable, skip hdcp check");
-> +			return;
-> +		}
-> +
-> +		hdcp_sts =3D GET_TX_HDCP_STATUS(tx_status);
-> +		hdcp_ver =3D GET_SINK_CAP_HDCP_VER(sink_cap);
-> +		if (it6162->hdcp_sts !=3D hdcp_sts ||
-> +		    it6162->hdcp_sts =3D=3D HDCP_STATE_IDLE) {
-> +			it6162->hdcp_sts =3D hdcp_sts;
-> +			switch (hdcp_sts) {
-> +			case HDCP_STATE_AUTH_DONE:
-> +				it6162_update_hdcp(it6162, hdcp_ver);
-> +				cp_status =3D DRM_MODE_CONTENT_PROTECTION_ENABLED;
-> +				break;
+The implementation was also stress tested by using ntpperf to load the
+CPTS (-D 0 -M at 15,000/s and -N 0 at 5,000/s). No errors or wrong pairs
+were seen.
 
-[Severity: Medium]
-Should it6162_update_hdcp() return an error code so HDCP_STATE_AUTH_DONE
-does not report DRM_MODE_CONTENT_PROTECTION_ENABLED when Bstatus/RxInfo
-reads fail or topology limits are exceeded?
+To try it on a BeagleY-AI, apply this overlay:
 
-In addition, it6162_update_hdcp14() and it6162_update_hdcp23() return
-early when dev_count =3D=3D 0 before checking the MAX_DEVICE_EXCEEDED and
-MAX_CASCADE_EXCEEDED overflow bits, and the bksv, ksvlist, rxid, and
-rxid_list buffers are read over I2C into stack arrays that are never
-checked or passed to drm_hdcp_check_ksvs_revoked().
+	// SPDX-License-Identifier: GPL-2.0-only OR MIT
+	/dts-v1/;
+	/plugin/;
 
-> +			case HDCP_STATE_AUTH_FAIL:
-> +				/* Content Type 1 needs HDCP 2.3: no fallback */
-> +				if (hdcp_ver =3D=3D HDCP_23 &&
-> +				    !READ_ONCE(it6162->hdcp_stream_type))
-> +					it6162_tx_hdcp_setup(it6162, HDCP_14,
-> +							     true);
-> +				else
-> +					it6162_tx_hdcp_disable(it6162);
-> +
-> +				break;
-> +			default:
-> +				it6162_tx_hdcp_setup(it6162,
-> +						     it6162->hdcp_version,
-> +						     true);
-> +				break;
-> +			}
-> +			it6162_hdcp_queue_prop_update(it6162, cp_status);
-> +		}
-> +	}
-> +}
+	&{/} {
+		#address-cells = <2>;
+		#size-cells = <2>;
 
-[Severity: Medium]
-If the HDCP 1.4 fallback also fails with HDCP_STATE_AUTH_FAIL, will this
-retry HDCP 1.4 forever instead of calling it6162_tx_hdcp_disable()?
+		wkup_gtc: syscon@a80000 {
+			compatible = "ti,am654-gtc", "syscon";
+			reg = <0x0 0xa80000 0x0 0x400>;
+		};
+	};
 
-hdcp_ver is read from OFFSET_SINK_CAP (the sink's capability, which stays
-HDCP_23) and it6162_tx_hdcp_enable() resets it6162->hdcp_sts to
-HDCP_STATE_IDLE without recording that the driver has already fallen back
-to HDCP_14.  On the next failure, hdcp_ver =3D=3D HDCP_23 is still true, so
-it6162_hdcp_handler() calls it6162_tx_hdcp_setup(it6162, HDCP_14, true)
-again and never reaches the else branch.
+	&cbass_main {
+		#address-cells = <2>;
+		#size-cells = <2>;
 
-> +static void it6162_interrupt_handler(struct it6162 *it6162)
-> +{
+		timesync_router: pinctrl@a40000 {
+			compatible = "pinctrl-single";
+			reg = <0x0 0xa40000 0x0 0x400>;
+			#pinctrl-cells = <1>;
+			pinctrl-single,register-width = <32>;
+			pinctrl-single,function-mask = <0x000107ff>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&gtc_push_route>;
 
-[ ... ]
+			gtc_push_route: gtc-push-route {
+				/* input 11 (GTC push event) -> output 14 (CPTS HW5_TS_PUSH) */
+				pinctrl-single,pins = <0x3c 0x1000b>;
+			};
+		};
+	};
 
-> +	if (READ_ONCE(it6162->en_hdcp) && GET_TX_VIDEO_STATUS(tx_status) &&
-> +	    connector_status =3D=3D connector_status_connected)
-> +		queue_delayed_work(system_percpu_wq, &it6162->hdcp_work,
-> +				   msecs_to_jiffies(2000));
-> +}
+	&{/bus@f0000/ethernet@8000000/cpts@3d000} {
+		ti,gtc-push = <&wkup_gtc 4>;
+	};
 
-[Severity: Medium]
-Can it6162_interrupt_handler() race with it6162_bridge_atomic_disable() to
-leave hdcp_work pending after the bridge is disabled?
+I used an LLM coding assistant to help prepare this series.
 
-CPU0 (modeset)                    CPU1 (threaded IRQ)
-it6162_bridge_atomic_disable()
-                                  it6162_interrupt_handler()
-                                    if (READ_ONCE(it6162->en_hdcp) && ...)
-  scoped_guard(mutex, &it6162->lock)
-    WRITE_ONCE(it6162->en_hdcp, false)
-  it6162_tx_disable()
-    cancel_delayed_work_sync(&it6162->hdcp_work)
-                                      queue_delayed_work(..., &it6162->hdcp=
-_work, ...)
-                                        <-- hdcp_work queued after cancel
+Changes in v3:
+- Patch 1: added Rob Herring's Reviewed-by
+- New patch 2: wait after each event FIFO pop, as the TRM requires
+  (Sashiko, Simon Horman)
+- Patch 3: dropped the arm path's own wait, now done by patch 2;
+  corrected the comment on draining the FIFO (Sashiko)
+- Rebased on net-next
+- Link to v2: https://lore.kernel.org/all/cover.1795143925.git.jjc@jclark.com/
 
-Furthermore, in it6162_bridge_atomic_enable(), it6162->en_hdcp is set to
-true before it6162_tx_enable() sets it6162->hdcp_version and before
-it6162_mipi_enable() starts video, so a pending hdcp_work (or an interrupt
-arriving during enable) can run before hdcp_version is initialized or keep
-the 2000 ms stabilization timer from being reset when video becomes
-stable.  it6162->hdcp_version and it6162->hdcp_sts are also read and
-modified without it6162->lock in it6162_tx_hdcp_disable(),
-it6162_tx_enable(), and it6162_hdcp_handler().
+Changes in v2:
+- Rebased on net-next
+- Dropped the syscon compatible patch, applied to mfd by Lee Jones
+- Made a failed ti,gtc-push lookup a warning; the probe continues
+  without PTP_SYS_OFFSET_PRECISE (Rob Herring)
+- Three smaller fixes to the driver, listed in patch 2
+- Link to v1: https://lore.kernel.org/all/cover.1794284248.git.jjc@jclark.com/
 
-[ ... ]
+[1] https://lore.kernel.org/all/20260828100615.1700223-1-r-sharma3@ti.com/
+[2] https://lore.kernel.org/all/179511436097.97786.7515300839199702588.b4-ty@b4/
 
-> +static int it6162_detect_devices(struct it6162 *it6162)
-> +{
-> +	struct device *dev =3D it6162->dev;
-> +	const struct it6162_chip_info *chip_info;
-> +	u32 chip_id, version;
-> +	u8 buf[6];
-> +	int ret =3D -ENODEV;
-> +
-> +	chip_info =3D i2c_get_match_data(it6162->it6162_i2c);
-> +	if (!chip_info)
-> +		return -ENODEV;
-> +
-> +	if (it6162_platform_set_power(it6162) < 0)
-> +		return -ENODEV;
+James Clark (3):
+  dt-bindings: net: ti,k3-am654-cpts: add ti,gtc-push
+  net: ethernet: ti: am65-cpts: wait after each event FIFO pop
+  net: ethernet: ti: am65-cpts: implement PTP_SYS_OFFSET_PRECISE
 
-[Severity: Low]
-Should this propagate the error returned by it6162_platform_set_power()
-(and should it6162_probe() propagate the return value of
-it6162_detect_devices()) instead of overwriting it with -ENODEV?  The
-driver core treats -ENODEV as an absent device and silently suppresses
-probe failure logging for regulator, I2C, or devres errors.
+ .../bindings/net/ti,k3-am654-cpts.yaml        |  17 +
+ drivers/net/ethernet/ti/am65-cpts.c           | 313 ++++++++++++++++++
+ 2 files changed, 330 insertions(+)
 
-[ ... ]
 
-> +static int it6162_attach_dsi(struct it6162 *it6162)
-> +{
-> +	struct device *dev =3D it6162->dev;
-> +	const struct mipi_dsi_device_info info =3D {
-> +		.type =3D "it6162-mipi",
-> +		.channel =3D 0,
-> +		.node =3D NULL,
-> +	};
-> +	struct mipi_dsi_device *dsi;
-> +	struct mipi_dsi_host *host;
-> +	struct it6162_mipi_cfg *mipi_cfg =3D &it6162->mipi_cfg;
-> +	int ret =3D 0;
-> +
-> +	it6162->dsi =3D NULL;
-> +	for (int port =3D 0; port < 2; port++) {
-> +		host =3D it6162_of_get_dsi_host_by_port(it6162, port);
-> +		if (IS_ERR(host))
-> +			continue;
-> +
-> +		mipi_cfg->en_port[port] =3D true;
-> +
-> +		dsi =3D devm_mipi_dsi_device_register_full(dev, host, &info);
-> +		if (IS_ERR(dsi)) {
-> +			dev_err(dev, "failed to create dsi device");
-> +			return PTR_ERR(dsi);
-> +		}
-> +		/* uses a single DSI configuration for both ports in dual-link mode */
-> +		if (!it6162->dsi) {
-> +			ret =3D it6162_load_mipi_pars_from_port(it6162, port);
-> +			if (ret <=3D 0)
-> +				return ret;
-> +			it6162->dsi =3D dsi;
-> +		}
-> +
-> +		dsi->lanes =3D mipi_cfg->lane_num;
-> +		dsi->format =3D mipi_cfg->format;
-> +		dsi->mode_flags =3D mipi_cfg->mode_flags;
-> +		ret =3D devm_mipi_dsi_attach(dev, dsi);
-> +		if (ret) {
-> +			dev_err(dev, "failed to attach dsi device %d", port);
-> +			return ret;
-> +		}
-> +	}
-> +
-> +	return it6162_hw_start(it6162);
-> +}
+base-commit: d7f7fac1c3220a430559c6d43904e27917ae1eb0
+-- 
+2.56.1
 
-[Severity: High]
-Can the DRM pipeline bind and access the bridge during
-devm_mipi_dsi_attach() (or after devm_drm_bridge_add()) before mipi_cfg is
-populated for both ports and before it6162_hw_start() initializes the chip
-and enables the IRQ?
-
-Many DSI host drivers bind the DRM component master inside their
-mipi_dsi_host_ops.attach callback.  When that happens during port 0's
-devm_mipi_dsi_attach() in dual-DSI mode, mipi_cfg->en_port[1] is still
-false, so it6162_bridge_mode_valid() computes ports =3D 1 and rejects dual-
-DSI 4K@60Hz modes with MODE_CLOCK_HIGH.  In addition, because
-it6162_hw_start() has not run yet, an EDID read on a forced connector will
-time out waiting for an IRQ still disabled with IRQF_NO_AUTOEN, and when
-it6162_hw_start() -> it6162_reset_init() finally runs, it overwrites
-OFFSET_MIPI_CONFIG_L and OFFSET_TX_SETTING with 0, clobbering any initial
-modeset that already ran it6162_bridge_atomic_enable().
-
-[ ... ]
-
-> +static int it6162_bridge_attach(struct drm_bridge *bridge,
-> +				struct drm_encoder *encoder,
-> +				enum drm_bridge_attach_flags flags)
-> +{
-> +	struct it6162 *it6162 =3D bridge_to_it6162(bridge);
-> +	struct drm_device *drm =3D bridge->dev;
-> +
-> +	it6162->drm =3D drm;
-> +	if (!drm_core_check_feature(drm, DRIVER_ATOMIC)) {
-> +		drm_dbg(drm, "it6162 driver only copes with atomic updates");
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
-> +		drm_err(drm, "DRM_BRIDGE_ATTACH_NO_CONNECTOR must be supplied");
-> +		return -EINVAL;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: High]
-Does the driver need to look up and attach the downstream bridge on DT
-port@3?
-
-The ite,it6162.yaml binding defines port@3 as the HDMI output port
-connected to an hdmi-connector node, but it6162_probe() only checks ports
-0..2 and it6162_bridge_attach() never calls drm_bridge_attach() on a next
-bridge, leaving any downstream display-connector or HDMI bridge unattached
-from the encoder bridge chain.
-
-[ ... ]
-
-> +static int it6162_bridge_atomic_check(struct drm_bridge *bridge,
-> +				      struct drm_bridge_state *bridge_state,
-> +				      struct drm_crtc_state *crtc_state,
-> +				      struct drm_connector_state *conn_state)
-> +{
-> +	struct drm_display_mode *adj =3D &crtc_state->adjusted_mode;
-> +	struct drm_display_mode *mode =3D &crtc_state->mode;
-> +	struct it6162 *it6162 =3D bridge_to_it6162(bridge);
-> +	struct drm_connector_state *old_conn_state;
-> +	u32 hfp, hsw, hbp;
-> +	u32 clock;
-> +	u32 hfp_check;
-> +
-> +	/*
-> +	 * A new HDCP content type needs a new authentication, which happens
-> +	 * at the next modeset; report DESIRED until then.
-> +	 */
-> +	old_conn_state =3D drm_atomic_get_old_connector_state(conn_state->state,
-> +							    conn_state->connector);
-> +	if (old_conn_state &&
-> +	    old_conn_state->hdcp_content_type !=3D conn_state->hdcp_content_typ=
-e &&
-> +	    conn_state->content_protection !=3D
-> +	    DRM_MODE_CONTENT_PROTECTION_UNDESIRED) {
-> +		conn_state->content_protection =3D
-> +			DRM_MODE_CONTENT_PROTECTION_DESIRED;
-> +	}
-
-[Severity: High]
-How are changes to conn_state->content_protection or
-conn_state->hdcp_content_type applied when userspace updates those
-properties on an already active display without changing the mode?
-
-Because the driver only reads content_protection and hdcp_content_type in
-it6162_bridge_atomic_enable() and stops HDCP in
-it6162_bridge_atomic_disable(), and it6162_bridge_atomic_check() never
-sets crtc_state->mode_changed =3D true when those properties change,
-enabling or disabling HDCP without a modeset will never start or stop HDCP
-in hardware.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-upstream-6=
-162-v6-0-508a142766a2@ite.com.tw?part=3D2
