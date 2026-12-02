@@ -1,67 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210466;
-	b=uz84EEyVFObkeAAtGMuC04Fj2VbeBVnxlAGyOeRnBjImKHFyq7IcB5Id2VCbb5pHJ3vy
-	 HgN8SihkI6ps6KZ4XSEoKeBT5BM6sXisbyLy/nreEAs//VE7vu96eLKld38fgbt8vyfBS
-	 oyGP5e/VW1/KBcmZb+mLpClWZ/jIQz31db7Pea+/n0nGUsYU2GNC8sLnhFpcS9cv2Rknf
-	 y4hu2sas6Il5d53vwq55jiaVpx9lwAYbqSKM/RvAKMvQdVuk+w+PaAAA85uA4VBKj8VNY
-	 pbyyq3obhKS3jhkQcP5EnLgq8Ab/Q2KU6+xixt0NycgWjE7Eb2cow5h3pSvWUSVrclQ==
+	t=1796210673;
+	b=RIqcJfAIyd5wUT5i8pV+hrF+fKzns8e/VNp9HGz3yefFfnNMrFKrQw4jXj1SfZzp6PBi
+	 1Rh5Yjdsxxu3l/JENMK/w8MxV31WnhQdP172Zq+2MP2opexAAMmSCV7dmdrPQ6xMniWcN
+	 I5ddvDT1Vvrt+hMs5U1//PVd5ZKNq22M4c3u6YX0QbqgFJni3ORdBa4HyOtKf/E7TaJEu
+	 Mmf2ljAFQBlvzwpmxpactEofhsqzRAYe78rP5OgJ1dN8ld0Xkj8JjET0AGWJma7FWcg6y
+	 cL35DyiEfOx0zYqT4hjho1szfZLw4t+w9/aPoK+e3nONMcy8yO87T1XBF1cWZA5wnPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210466;
-	h=DMARC-Filter:DKIM-Signature:X-Lms-Return-Path:
-	 Content-Transfer-Encoding:To:In-Reply-To:X-Original-From:X-Mailer:
-	 References:Content-Type:Subject:Message-Id:From:Mime-Version:Received:
-	 Cc:Date;
-	bh=Hx9ycWhbTIn7Xgvg5k3iHKhms/avTNC2TMXeb54Q1lE=;
-	b=yBVlsbjGfEyALWtseNQ3sety0z7agKVelN7dR3vnY+cJB4v6h6Qjvohkl6FPhOnlhO1q
-	 /VLu1SPeGuMPWdAAhLZpj6A3KChz318MYjuQyrIDmrFBXWcjkWZ0s8Uim79TuWNwfXh4q
-	 vawuuxJHpZP3Xa+BPAFpuY+ciB1sObUIPOElUjT0IqahUoI5piHDA2DYECC604vmDbdir
-	 UX6aepDEsnqEPLfWTXzALUpy+Uv66tYDq3IkSlcf6Hab8iwUcuOCYXueE5xm0veEeox6M
-	 zxMqrM0/jOaQ4Ir1JRk2Wh7G/ZRX38tXd/e+opUwnVHZ5YW5aCHBPY0J7lw4eQvFa+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210673;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=BdlMIBONPRkonc3HXG/YrGRelsxvYE3cspNHFHdicL4=;
+	b=yNXAoDcp244VDH3wuSLu0MtmoUq2yErHg9xG+p6ByW5Br7TiZ09a22vq9fghQz0ORXYk
+	 5efFCv4h426gVsobwbb0Maf3WtE62QuY59s6ZqrqRiRNmGjN/rLiodbzB+TdL9QRAE93u
+	 /ZYAPzSdQ7E5kdeSy4kTv1A7AIKggpsP5VR9DGJyP1vcNzJ7zBDWSTLG3z747mUZQsa6i
+	 0ps2KKS6+YxNRojDnfDOsTRwEUhsoDVJhHS7YVyAgPuFNWs0sALlox5tZBZWqCxMBEK7+
+	 y8aX2EF+h3mOgGbfv3qe6Q7BotpApBVyIeUipNuRUxdpg4CBNereZswrK8yOxdNgPng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.cipunited.com;
-	spf=pass smtp.mailfrom=oss.cipunited.com;
-	dkim=pass header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=bJe2mHXq;
-	arc=none smtp.remote-ip=209.127.231.51
-Received: from va-2-51.ptr.blmpb.com (va-2-51.ptr.blmpb.com [209.127.231.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SN+E/xMa";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC7C8606A69B
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 11:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC7C8606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cipunited.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cipunited.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5699606A32F;
+	Wed,  2 Dec 2026 11:24:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=bJe2mHXq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2303200042; d=oss.cipunited.com; t=1796210460;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=Hx9ycWhbTIn7Xgvg5k3iHKhms/avTNC2TMXeb54Q1lE=;
- b=bJe2mHXq3+N10QBreKp5cWmaJLhL+hJlzubizShm0Gu/bZ9wkBx4voSbVGek4jhmHmYgKE
- I72OOOmoGLJjyqSdKiuUIfQIcuPbUaAsPbfRaGV4S5nc2B8JnkPJOT+3A/TTm0FnT3PNhu
- xg38122RSnXWWOFgW10wmN/MYp5YxyP2kmXeW3mvG9WvnHDeGXq09jTStKrhSI21QR5TTF
- IZo9x3G5G1x8iIFQFjoSI0PQTDYv7WIe+46f6k2fPiqpMt6AIBwMdc7Ohuv92fSuWB/CRN
- 9tAaYc2gHmd07kOQrWKlcILvDZUY9IfzcQ778ebEriRY9u2ToA6kuAeMeX/u3A==
-X-Lms-Return-Path: <lba+26b0fff1a+574c7c+vger.kernel.org+rongrong@oss.cipunited.com>
-Content-Transfer-Encoding: 7bit
-To: "Keguang Zhang" <keguang.zhang@gmail.com>, 
-	"Wim Van Sebroeck" <wim@linux-watchdog.org>, 
-	"Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>, 
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
-	"Conor Dooley" <conor+dt@kernel.org>, 
-	"Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, 
-	"Huacai Chen" <chenhuacai@kernel.org>, 
-	"Jiaxun Yang" <jiaxun.yang@flygoat.com>
-In-Reply-To: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-X-Original-From: Rong Zhang <rongrong@oss.cipunited.com>
-X-Mailer: b4 0.17-dev-ce4c1
-References: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-Content-Type: text/plain; charset=UTF-8
-Subject: [PATCH v4 7/7] MIPS: loongson3_defconfig: Enable LOONGSON1_WDT by default
-Message-Id: <20261202-mips-ls7a-wdt-v4-7-4f98cc1fa3ec@oss.cipunited.com>
-From: "Rong Zhang" <rongrong@oss.cipunited.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SN+E/xMa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4F0C1F00899;
+	Wed,  2 Dec 2026 11:24:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796210673;
+	bh=BdlMIBONPRkonc3HXG/YrGRelsxvYE3cspNHFHdicL4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SN+E/xMamAUI5x3PL+cB86hEh9hsFSYZS+MVO1KbXPX5t25vz4GczdaF8hu0Q9U0s
+	 GTSZJH1HpAjqLH3VsdhmmFfqamyFBzz4WyeXK1YlBqEbtPW+OXagFYKJ5xde2qMAM0
+	 YZjh0do9970oyLa+Sh6VvX2MwVyNc5hBhXpJ9ZGeV0NgJkBhz27d1IWY4zjjmGxyVT
+	 3r4ifzo4s92Kb0bMmruy5zSToUG07/oXh6xnHH4+DV8AMxQV+xysLKLWhlWjEEppaC
+	 6+5MFdQJkuqXwGWFwO/+D/s/5VNG9M4N9UHWHf8SlRrcZ3J7OQPf/xqt9DwJSkwohu
+	 9uftX3mf9t7yA==
+Message-ID: <sashiko-outbox-245591@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 30/35] crypto: amlogic: fix hasher request
+ completion and DMA context
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jose Nieto" <jnieto.alaber@gmail.com>, "Corentin Labbe" <clabbe@baylibre.com>, "Herbert
+ Xu" <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Kevin Hilman" <khilman@baylibre.com>, "Jerome
+ Brunet" <jbrunet@baylibre.com>, "Martin Blumenstingl" <martin.blumenstingl@googlemail.com>, "Rob
+ Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>
+In-Reply-To: <20261202101036.116145-10-jnieto.alaber@gmail.com>
+References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+ <20261202101036.116145-1-jnieto.alaber@gmail.com>
+ <20261202101036.116145-10-jnieto.alaber@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 11:24:32 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,161 +66,98 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Received: from [127.0.1.1] ([1.192.71.178]) by smtp.feishu.cn with ESMTPS; Wed, 02 Dec 2026 19:20:57 +0800
-Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>, 
-	"Icenowy Zheng" <uwu@icenowy.me>, <linux-mips@vger.kernel.org>, 
-	<linux-watchdog@vger.kernel.org>, <devicetree@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, 
-	"Rong Zhang" <rongrong@oss.cipunited.com>
-Date: Wed, 02 Dec 2026 19:19:58 +0800
 
-The Loongson-7A has a watchdog compatible with the one on Loongson
-2K0300. With the relevant node added to ls7a-pch.dtsi, enable
-LOONGSON1_WDT in defconfig to make it work by default.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] crypto: amlogic: wrong src/nbytes checks in
+  meson_hasher_req_map()
+--
 
-This basically mirrors commit 5e73ad3ffceb ("MIPS: Loongson1: Add
-watchdog support for Loongson1 board") except that the driver is built
-as a module, since some LOONGSON64 platforms are not LS7A-based.
+commit 06867dbbd9dd4f6ba89b65f5368bc69072bde740
+Author: Jose Nieto <jnieto.alaber@gmail.com>
 
-The defconfig file is outdated, so this also refreshes it with
-savedefconfig.
+crypto: amlogic: fix hasher request completion and DMA context
 
-Tested on Loongson-LS3A4000-7A1000-NUC-SE and Lenovo KaiTian M530Z.
+This commit updates the hardware hasher to use ahash_request_ctx_dma(),
+return 0 from meson_hasher_do_one_request() after finalizing the request,
+unmap the partial buffer on error, and check req->src before DMA mapping.
 
-Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
----
- arch/mips/configs/loongson3_defconfig | 54 ++++++-----------------------------
- 1 file changed, 9 insertions(+), 45 deletions(-)
+> diff --git a/drivers/crypto/amlogic/amlogic-gxl-hasher.c b/drivers/crypto=
+/amlogic/amlogic-gxl-hasher.c
+> index 710dd413bd513..c8216de207846 100644
+> --- a/drivers/crypto/amlogic/amlogic-gxl-hasher.c
+> +++ b/drivers/crypto/amlogic/amlogic-gxl-hasher.c
+[ ... ]
+> @@ -77,7 +77,7 @@ static int meson_hasher_req_map(struct ahash_request *r=
+eq)
+>  	struct meson_dev *mc =3D tctx->mc;
+>  	int ret;
+> =20
+> -	if (!req->nbytes)
+> +	if (!req->nbytes || !req->src)
+>  		return 0;
+> =20
+>  	ret =3D dma_map_sg(mc->dev, req->src, sg_nents(req->src), DMA_TO_DEVICE=
+);
+> @@ -95,7 +95,7 @@ static void meson_hasher_req_unmap(struct ahash_request=
+ *req)
+>  	struct meson_hasher_tfm_ctx *tctx =3D crypto_ahash_ctx_dma(tfm);
+>  	struct meson_dev *mc =3D tctx->mc;
+> =20
+> -	if (!req->nbytes)
+> +	if (!req->nbytes || !req->src)
+>  		return;
+> =20
+>  	dma_unmap_sg(mc->dev, req->src, sg_nents(req->src), DMA_TO_DEVICE);
 
-diff --git a/arch/mips/configs/loongson3_defconfig b/arch/mips/configs/loongson3_defconfig
-index 12cb1a6a1360..00c591f21938 100644
---- a/arch/mips/configs/loongson3_defconfig
-+++ b/arch/mips/configs/loongson3_defconfig
-@@ -66,7 +66,6 @@ CONFIG_NF_CONNTRACK_SNMP=m
- CONFIG_NF_TABLES=m
- CONFIG_NFT_CT=m
- CONFIG_NFT_NAT=m
--CONFIG_NETFILTER_XT_TARGET_CHECKSUM=m
- CONFIG_NETFILTER_XT_TARGET_CLASSIFY=m
- CONFIG_NETFILTER_XT_TARGET_MARK=m
- CONFIG_NETFILTER_XT_TARGET_NFQUEUE=m
-@@ -91,33 +90,11 @@ CONFIG_NF_TABLES_ARP=y
- CONFIG_IP_NF_IPTABLES=m
- CONFIG_IP_NF_MATCH_AH=m
- CONFIG_IP_NF_MATCH_ECN=m
--CONFIG_IP_NF_MATCH_RPFILTER=m
- CONFIG_IP_NF_MATCH_TTL=m
--CONFIG_IP_NF_FILTER=m
--CONFIG_IP_NF_TARGET_REJECT=m
--CONFIG_IP_NF_NAT=m
--CONFIG_IP_NF_TARGET_MASQUERADE=m
--CONFIG_IP_NF_MANGLE=m
--CONFIG_IP_NF_TARGET_ECN=m
--CONFIG_IP_NF_TARGET_TTL=m
--CONFIG_IP_NF_RAW=m
--CONFIG_IP_NF_SECURITY=m
--CONFIG_IP_NF_ARPFILTER=m
--CONFIG_IP_NF_ARP_MANGLE=m
- CONFIG_NF_TABLES_IPV6=y
- CONFIG_IP6_NF_IPTABLES=m
--CONFIG_IP6_NF_MATCH_RPFILTER=m
--CONFIG_IP6_NF_FILTER=m
--CONFIG_IP6_NF_TARGET_REJECT=m
--CONFIG_IP6_NF_MANGLE=m
--CONFIG_IP6_NF_RAW=m
--CONFIG_IP6_NF_SECURITY=m
--CONFIG_IP6_NF_NAT=m
--CONFIG_IP6_NF_TARGET_MASQUERADE=m
- CONFIG_NF_TABLES_BRIDGE=m
- CONFIG_BRIDGE_NF_EBTABLES=m
--CONFIG_BRIDGE_EBT_T_FILTER=m
--CONFIG_BRIDGE_EBT_T_NAT=m
- CONFIG_IP_SCTP=m
- CONFIG_L2TP=m
- CONFIG_BRIDGE=m
-@@ -189,7 +166,6 @@ CONFIG_VIRTIO_NET=m
- # CONFIG_NET_VENDOR_ATHEROS is not set
- # CONFIG_NET_VENDOR_BROADCOM is not set
- # CONFIG_NET_VENDOR_CHELSIO is not set
--# CONFIG_NET_VENDOR_CIRRUS is not set
- # CONFIG_NET_VENDOR_CISCO is not set
- # CONFIG_NET_VENDOR_DEC is not set
- # CONFIG_NET_VENDOR_DLINK is not set
-@@ -250,9 +226,9 @@ CONFIG_SERIAL_8250=y
- CONFIG_SERIAL_8250_CONSOLE=y
- CONFIG_SERIAL_8250_NR_UARTS=16
- CONFIG_SERIAL_8250_EXTENDED=y
--CONFIG_SERIAL_8250_MANY_PORTS=y
- CONFIG_SERIAL_8250_SHARE_IRQ=y
- CONFIG_SERIAL_8250_RSA=y
-+CONFIG_SERIAL_8250_MANY_PORTS=y
- CONFIG_SERIAL_OF_PLATFORM=y
- CONFIG_SERIAL_NONSTANDARD=y
- CONFIG_VIRTIO_CONSOLE=y
-@@ -263,11 +239,14 @@ CONFIG_GPIO_LOONGSON=y
- CONFIG_SENSORS_LM75=m
- CONFIG_SENSORS_LM93=m
- CONFIG_SENSORS_W83627HF=m
-+CONFIG_WATCHDOG=y
-+CONFIG_WATCHDOG_NOWAYOUT=y
-+CONFIG_WATCHDOG_SYSFS=y
-+CONFIG_LOONGSON1_WDT=m
- CONFIG_MEDIA_SUPPORT=m
- CONFIG_MEDIA_USB_SUPPORT=y
- CONFIG_USB_VIDEO_CLASS=m
- CONFIG_DRM=y
--CONFIG_DRM_RADEON=m
- CONFIG_DRM_AMDGPU=m
- CONFIG_DRM_AMDGPU_SI=y
- CONFIG_DRM_AMDGPU_CIK=y
-@@ -276,6 +255,7 @@ CONFIG_DRM_AMD_ACP=y
- CONFIG_DRM_AMD_DC_SI=y
- CONFIG_DRM_AST=m
- CONFIG_DRM_QXL=y
-+CONFIG_DRM_RADEON=m
- CONFIG_DRM_VIRTIO_GPU=y
- CONFIG_FB=y
- CONFIG_FB_RADEON=y
-@@ -288,27 +268,12 @@ CONFIG_SND=m
- CONFIG_SND_SEQUENCER=m
- CONFIG_SND_SEQ_DUMMY=m
- # CONFIG_SND_ISA is not set
--CONFIG_SND_HDA_INTEL=m
- CONFIG_SND_HDA_PATCH_LOADER=y
--CONFIG_SND_HDA_CODEC_REALTEK=m
--CONFIG_SND_HDA_CODEC_REALTEK_LIB=m
--CONFIG_SND_HDA_CODEC_ALC260=m
--CONFIG_SND_HDA_CODEC_ALC262=m
--CONFIG_SND_HDA_CODEC_ALC268=m
--CONFIG_SND_HDA_CODEC_ALC269=m
--CONFIG_SND_HDA_CODEC_ALC662=m
--CONFIG_SND_HDA_CODEC_ALC680=m
--CONFIG_SND_HDA_CODEC_ALC861=m
--CONFIG_SND_HDA_CODEC_ALC861VD=m
--CONFIG_SND_HDA_CODEC_ALC880=m
--CONFIG_SND_HDA_CODEC_ALC882=m
-+CONFIG_SND_HDA_INTEL=m
- CONFIG_SND_HDA_CODEC_SIGMATEL=m
--CONFIG_SND_HDA_CODEC_HDMI=m
--CONFIG_SND_HDA_CODEC_HDMI_GENERIC=m
--CONFIG_SND_HDA_CODEC_HDMI_INTEL=m
--CONFIG_SND_HDA_CODEC_HDMI_ATI=m
--CONFIG_SND_HDA_CODEC_HDMI_NVIDIA=m
- CONFIG_SND_HDA_CODEC_CONEXANT=m
-+CONFIG_SND_HDA_CODEC_REALTEK=m
-+CONFIG_SND_HDA_CODEC_HDMI=m
- # CONFIG_SND_USB is not set
- CONFIG_HIDRAW=y
- CONFIG_HID_A4TECH=m
-@@ -406,7 +371,6 @@ CONFIG_PRINTK_TIME=y
- CONFIG_STRIP_ASM_SYMS=y
- CONFIG_MAGIC_SYSRQ=y
- CONFIG_DEBUG_FS=y
--# CONFIG_SCHED_DEBUG is not set
- CONFIG_FUNCTION_TRACER=y
- CONFIG_FTRACE_SYSCALLS=y
- CONFIG_CMDLINE_BOOL=y
+[Severity: High]
+Can returning 0 from meson_hasher_req_map() when req->src is NULL while
+ctx.nbytes > 0 cause meson_hasher_do_one_request() to spin forever in the
+crypto_engine worker?
 
--- 
-2.55.0
+When req->nbytes =3D=3D 0, !req->nbytes already returns 0, so checking
+!req->src only changes behavior when req->nbytes > 0 and req->src is NULL.
+In that case meson_hasher_do_one_request() enters its loop with
+ctx.nbytes > 0 and ctx.src_sg =3D=3D NULL, where len is 0, ctx.todo stays 0,
+ctx.nbytes is never decremented, and "if (!ctx.todo && ctx.nbytes)
+continue;" loops infinitely:
+
+drivers/crypto/amlogic/amlogic-gxl-hasher.c:meson_hasher_do_one_request() {
+	...
+	struct hasher_ctx ctx =3D {
+		.tloffset =3D 0,
+		.src_offset =3D 0,
+		.nbytes =3D (rctx->final_req && !rctx->digest_req) ? 0 : req->nbytes,
+		.src_sg =3D req->src,
+		.areq =3D areq,
+	};
+	...
+	for (;;) {
+		unsigned int len =3D ctx.src_sg ?
+			min(sg_dma_len(ctx.src_sg) - ctx.src_offset, ctx.nbytes) : 0;
+		...
+		if (!ctx.todo && ctx.nbytes)
+			continue;
+	...
+}
+
+Also, for a pure final request (rctx->final_req && !rctx->digest_req),
+ctx.nbytes is forced to 0, but meson_hasher_req_map() and
+meson_hasher_req_unmap() still check req->nbytes and ctx.src_sg is still
+set to req->src.  When crypto_ahash_finup() runs via ahash_def_finup(),
+ahash_def_finup_finish1() calls meson_sha_final() without clearing
+req->nbytes or req->src, redundantly DMA-mapping and unmapping req->src;
+when crypto_ahash_final() is called after crypto_ahash_update(),
+req->nbytes is 0 while req->src still points to the already-unmapped (or
+freed) scatterlist, which the loop then accesses via sg_dma_len() and
+sg_next().
+
+Should meson_hasher_do_one_request() ignore req->src whenever ctx.nbytes
+is 0 (for example, by passing ctx.nbytes into meson_hasher_req_map() /
+meson_hasher_req_unmap() and initializing ctx.src_sg to NULL when
+ctx.nbytes =3D=3D 0), and reject requests where ctx.nbytes > 0 && !req->src
+with -EINVAL?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202100714.1154=
+60-1-jnieto.alaber@gmail.com?part=3D30
