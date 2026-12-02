@@ -1,80 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209035;
-	b=aG5IauwZudYzpqHLCsf4QYQc2+xN3Nd4LSzkiTdhwyS6Z/6+Hg0NlNcv6YsFlMTmHQ5a
-	 eloTEWQS+8wP6j3zVUEtH4XW1yBnDTn0JrnTOu2rsjcxTaqT8lXCrgTMuG+lOttopmdH2
-	 YCSP4k8tpnCR/L+KD/nYZBtrXiGZvqoCEFjiTuY/YBzO3J21BL1P7eMU7JvhTZ/st/jVz
-	 XQecEGmkIpHu1gREnZ5WuFT0sZOESpEW029Hijec3aDaFS18mY14AXbZEp1PSXpAN/aH5
-	 hPyWAtQf242mPKZeuoudj3F8gGLQK2XgGzd3C89g3aAbyZ51uVcM8GkW2jFTz9qsF+g==
+	t=1796209090;
+	b=jdFGxYk7Qo5X3+LnPe03tlHxDZgUxbnaCnG/G9mQ7BMebRkMuRZxLiCEMNq6Zu7Nl3oF
+	 9lZ27md3OV7B7n1sWmMMqWHxHj7nMhJvlByhGQuUuNYqwy2ize5eEKbAqyTllryj3wChk
+	 +Dj71tQWUlDdqAghVlcljVULOIx6vM25g3or6GPDcKZyoh6dpBrduNng4/9MpgemW6rsW
+	 L/vmgmRqCg3RPqHz4WRyQ6S3U4ATKZSPI7oPJPdRANLO+Oz3dluKC6ZzOfiwxgMzNwkWj
+	 vW+woPIQ6EBh6Ei7N/5fywJRy0u+09abmW5eHiFOUjoTdcFOLGa1tn7Fnpc5h3wxx5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209035;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lyYe8aFOTOQyE0d4ImvWz1u+bibDwqlzmbExnmCIPKs=;
-	b=CRjhhaNscNIZhl6QUojxZeO8fWCLNxl3/AgsDukvD5aWoJeBaX0ZioD8i4ChalAvNGMz
-	 1aMI17h+3v9LiA1rNmm6PfPaS4xhTDP2VVqv13b1Qa1k6RPzbPaEbjAFlm513Vd82t3Rs
-	 h6rKt6EfG3BcYdEcPwiYgRkD3DUR7Kn0VDgenoEkb+R5XC0AcGLkqtF0MMwWZrAXyMMKJ
-	 LOYFHxH4uWkoTXFcKsib4XA76xpDWt5b733RT8PnmwqB91Gs3mF0cQIJV3CsfCQrwoIDk
-	 q32IENf2yo7eS5qNe1ajdQQsAmDbOzFCQhXsevO1gdCHsGGrVFCXHzIMJiMRTdLurjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209090;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=BNV4W6wv0YAR8XC3VdYwFRFMoMUQMD2xxKPEImpxgck=;
+	b=Vn/+rOU1J0hPZS7tJRdfDDovgDeTmi4M2ohvpjACZ6BfIGhff4zoDdqf8b2bP1YzZBeM
+	 KILyjQgeNnNRAJl/WB+LLgNKt3omao+sNhAKJHEN0HEd7m9Yzk8K7PFr50qPwzGCtH13y
+	 Qgm5vnjad/n2kW8u1ODy4f33oJKEyvqZvCk18JTwnIsEnqR0uSdCd13X9BDzM2NNeexKV
+	 kyl+eQVMD1dLzKs+S2wohazh/pC8/idiFErPlG3vQcFTdF27bf8h3XG/i6vaajMKcPHCk
+	 A5VHvkC1LNtUO4YR/CMcj7RpXrHYyyvslPuNGA9cNUyjY6E5LcXPHbzzwahG9o1KFgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CHI8f1qt;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToEHI4rI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69757606A322
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69757606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FDB8606A339;
+	Wed,  2 Dec 2026 10:58:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CHI8f1qt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=lyYe
-	8aFOTOQyE0d4ImvWz1u+bibDwqlzmbExnmCIPKs=; b=CHI8f1qtihevXj5MEsAW
-	jWYZ1vzN+GyWnuu1821qWgjkPwnusim2Tt04kKFRx667P1otXQvsXiEFyyi6sHWV
-	UGLe8RkpAzy3HjGvMZYpuOzFB45rWTLx8vk/IaoRTvB7pzDGYjo6ZK0a2XVwXAwO
-	9Wf+jQeYpD4J/EoDja1w9DVmAthqCRoEkk8a3Zpiee/DzFu7ABN7/JlW7oPAmjoi
-	sjsjEqAuKDy8m22jOwd0RE1OTiUl3wuy0YDTh70bt66EbXxDHrKW8B0kicFJpcQG
-	7QXIAe+hgJ0nun0T/GFeVqk/YW5+7184bSU7w2kGuIB9T7r5n8aBh2Jb+5Cf2L1/
-	Dg==
-Received: (qmail 716028 invoked from network); 2 Dec 2026 11:57:09 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 11:57:09 +0100
-X-UD-Smtp-Session: l3s3148p1@AGokgaRhCrAujnvT
-Date: Wed, 2 Dec 2026 11:57:09 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Geert Uytterhoeven <geert@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
-	Paul Elder <paul.elder+renesas@ideasonboard.com>,
-	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clegoffic@baylibre.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: Re: [PATCH v7 13/14] pmdomain: renesas: r8a78000: Add SCMI remapping
- support
-Message-ID: <aw_5hSNi7koCuann@ninjato>
-References: <cover.1796043912.git.geert+renesas@glider.be>
- <080405b489d4fc780ad319cd09692ca33e039260.1796043912.git.geert+renesas@glider.be>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToEHI4rI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 516071F0092F;
+	Wed,  2 Dec 2026 10:58:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796209089;
+	bh=BNV4W6wv0YAR8XC3VdYwFRFMoMUQMD2xxKPEImpxgck=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ToEHI4rIQGgKy67hz44+9us8v5zik7CC2ipY1lXcjryLFzm+mJBtXMyQBar1oMbVG
+	 h1BYI8nhJcKUZc0vp8+s3ygpKWWi+AH9iuHvVoyuNIq7xIZZAebZnZVBHq9El2Pt5r
+	 l/cd3Xigr0lXR087rYNdHIgQ/sxQu3v32Q0KnNu+qBxm8etbC/ImSem6Db/ppp5erf
+	 /Ce0akcPO3qwLwvMfheaNSAwmqgNzaxmlbmyCzoqnByjM1M6iRE0UPE6QRrP/2oZ2g
+	 nL8l3pyur6ew5//dtvlA5zCRmS+tuV+p6UrmTKfyBeVsonEjYcSKDkOK41Zwk/xIbD
+	 snun06A15RnbQ==
+Message-ID: <sashiko-outbox-245539@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 25/35] arm64: dts: amlogic: axg: add crypto node
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jose Nieto" <jnieto.alaber@gmail.com>, "Corentin Labbe" <clabbe@baylibre.com>, "Herbert
+ Xu" <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Kevin Hilman" <khilman@baylibre.com>, "Jerome
+ Brunet" <jbrunet@baylibre.com>, "Martin Blumenstingl" <martin.blumenstingl@googlemail.com>, "Rob
+ Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Alexey Romanov" <romanov.alexey2000@gmail.com>
+In-Reply-To: <20261202101036.116145-5-jnieto.alaber@gmail.com>
+References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+ <20261202101036.116145-1-jnieto.alaber@gmail.com>
+ <20261202101036.116145-5-jnieto.alaber@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 10:58:08 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,45 +65,99 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <080405b489d4fc780ad319cd09692ca33e039260.1796043912.git.geert+renesas@glider.be>
 
-On Mon, Nov 30, 2026 at 02:12:44PM +0100, Geert Uytterhoeven wrote:
-> From: Geert Uytterhoeven <geert+renesas@glider.be>
-> 
-> Extend the Module Controller driver for R-Car X5H with SCMI support, to
-> remap hardware power domain, module, and reset IDs to abstractions
-> (power domains, clocks, and resets) offered by the SCMI firmware when
-> running on a system with SCMI, and SCMI support is enabled.  Take into
-> account some peculiarities of the current SCMI firmware implementations,
-> like missing handling of gateable functional clock parents.
-> Support for power domains, and module clocks and resets used by serial,
-> I2C, and SPI devices is included.
-> 
-> Note that SCMI clocks representing hardware modules expose access to
-> Module Standby control: they are fake clocks, with a zero clock rate,
-> that can just be enabled and disabled.  Hence they are controlled from
-> the clock domain's start/stop callbacks, together with gateable
-> functional clock parents.
-> 
-> This lets us avoid putting SCMI IDs in DT, and allows us to use the same
-> hardware description in SoC DTS for systems with and without SCMI
-> firmware.
-> 
-> For now, it is assumed SCMI power domain, clock, and reset IDs are
-> stable, and match SCP FW SDKv4.31.0 and later.
-> 
-> Suggested-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
-> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] crypto: amlogic: spurious 0-byte DMA desc in
+  meson_hasher_do_one_request()
+--
 
-I haven't reviewed everything in detail but I use it for weeks now while
-enabling IP cores on that SoC. It follows the same pattern we use for
-handling the clocks and that I reviewed in more detail and the pattern
-works well for us. I discussed some parts of this patch with Geert while
-using it, so to sum it up:
+commit d6413ff29b6f1b6e862879e118ab3c6eaef958f4
+Author: Alexey Romanov <romanov.alexey2000@gmail.com>
 
-Acked-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+arm64: dts: amlogic: axg: add crypto node
 
+This commit adds the crypto engine device tree node to meson-axg.dtsi to
+enable hardware SHA1/224/256 and AES support on Amlogic AXG SoCs.
+
+> diff --git a/arch/arm64/boot/dts/amlogic/meson-axg.dtsi b/arch/arm64/boot=
+/dts/amlogic/meson-axg.dtsi
+> index 5b8ef98f6d03b..e755a019b384b 100644
+> --- a/arch/arm64/boot/dts/amlogic/meson-axg.dtsi
+> +++ b/arch/arm64/boot/dts/amlogic/meson-axg.dtsi
+> @@ -321,6 +321,13 @@ ethmac: ethernet@ff3f0000 {
+>  			status =3D "disabled";
+>  		};
+> =20
+> +		crypto: crypto@ff63e000 {
+> +			compatible =3D "amlogic,axg-crypto";
+> +			reg =3D <0x0 0xff63e000 0x0 0x48>;
+> +			interrupts =3D <GIC_SPI 180 IRQ_TYPE_EDGE_RISING>;
+> +			clocks =3D <&clkc CLKID_CLK81>;
+> +		};
+> +
+>  		pcie_phy: phy@ff644000 {
+>  			compatible =3D "amlogic,axg-pcie-phy";
+>  			reg =3D <0x0 0xff644000 0x0 0x1c>;
+
+[Severity: High]
+In commit "crypto: amlogic - Introduce hasher" earlier in this series, can
+meson_hasher_do_one_request() emit and execute a spurious 0-byte DMA
+descriptor with t_src =3D 0 during non-final SHA updates?
+
+drivers/crypto/amlogic/amlogic-gxl-hasher.c:meson_hasher_do_one_request() {
+	...
+	for (;;) {
+		...
+		meson_setup_state_descs(&ctx);
+
+		if (rctx->partial_size && rctx->partial_size < blocksize) {
+			ret =3D meson_fill_partial_buffer(&ctx, len);
+			if (ret)
+				goto fail;
+		} else if (len && len < blocksize) {
+			memcpy(rctx->partial, sg_virt(ctx.src_sg) + ctx.src_offset, len);
+
+			rctx->partial_size =3D len;
+			ctx.nbytes -=3D len;
+			ctx.src_offset +=3D len;
+		} else if (len) {
+			...
+		}
+		...
+		if (!ctx.todo && ctx.nbytes)
+			continue;
+
+		if (!ctx.todo && rctx->final_req && rctx->partial_size)
+			continue;
+
+		if (!ctx.todo && !rctx->final_req && !ctx.tloffset)
+			continue;
+
+		if (meson_setup_data_descs(&ctx)) {
+			ret =3D meson_kick_hardware(&ctx);
+			if (ret)
+				goto fail;
+		}
+	}
+}
+
+When a non-final meson_sha_update() request has a length greater than
+blocksize that is not a multiple of blocksize (for example, 100 bytes),
+the first iteration queues the 64-byte block into flow->tl[0] without
+DESC_LAST and increments ctx.tloffset to 1.  The second iteration copies
+the remaining 36 bytes into rctx->partial, leaving ctx.nbytes =3D 0,
+ctx.todo =3D 0, and ctx.src_addr =3D 0.  Because ctx.tloffset is non-zero, =
+all
+three continue checks fail and meson_setup_data_descs() appends a 0-byte
+descriptor at t_src =3D 0 with DESC_LAST before kicking the hardware,
+corrupting the intermediate hash state.
+
+The same fallthrough happens on a subsequent sub-block update after
+rctx->begin_req is false, because meson_setup_state_descs() increments
+ctx.tloffset before the remaining bytes are buffered into rctx->partial
+with ctx.todo =3D 0.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202100714.1154=
+60-1-jnieto.alaber@gmail.com?part=3D25
