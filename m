@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228902;
-	b=b5Q6Oa/wFnbfPz9lLDZUkUuLQm1wOmYjivmKf4OKaU515tWxaJ2sRXyepzZx92p++cQD
-	 IgbToGSmMzUpVIW3SPDIg6mJ8MnGKfcRcO7i3wBKOvWGL2YxQMbCoD/OfGMbGzKUJlPes
-	 aWu3GFW7wDGscEQ8aSJ/viyZldupv0hmKgyzbwigOJ0aylLTvhnxkuIRMyR0NpyQJmZyw
-	 uCQqWiH2COZ/WG75eNIb0Y5QA9CXeThPAoJe7EWt7CesjQ5pGiyZ5RL27Ha7oEFqKZcCq
-	 e30q4X2wrgSqcHzdcsPKW1eawTfGAr6ALsx0nlCL35BrXvm0zRbdCSAynPeEJzA2Zsg==
+	t=1796228908;
+	b=oifbutlHrgol7lLrgSC6aDn5i0nUzqk3VR8NCIHKwf39QXcIg8dzQfQtqkvFyKIxTy2j
+	 v9MPRj26w9WYw3FQDUMBMelEgIhRJ79NDr4SVtK4/cn1KyG0AOp9ued8w0Yx4QudGDWWz
+	 woV4CJKgDwAY0OfWAxQ1vUsLw227VlHjxNV0AZiTwcK27QYLBWapjbJEGXpmBiZ4I48K8
+	 vVW6rVhREiSRGmL4pud4D+UwaWmcmYtspAfwJ6noMM+FOmpXkJjZF1SHfezCKwoRV/1XN
+	 QEbOco44swbNEhvHc6l52B9dG/drpMUUrUD55CPdaQWaL1TSJm/32t+1G7X0KvlsHHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228902;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228908;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
 	 X-CMS-RootMailID:References;
-	bh=TgQX7pgSrq96UsKGrvA4DcwAtXY+DoC9PBBW8vQWysE=;
-	b=zD+oUgW81lkfT+WqJneXCLxHANQPKTrKMPgadvKiADPApPyYZme9YYAGLB+CNV3J0Ook
-	 vMurK2FkFGE7Q+uERstbT2oU2JUF2ANqtm6abgaD0m1APjQQPtovVRjxDGQ1sgc9TEByM
-	 44LX5Ff3/OKt5ZPo9LptUQzOllN+R95UWv417L1+HnK1mck30F5k8a0Yl0inC9SdS1CW7
-	 kD8SLFn75zg0zK4VtXqDa39wvcZCIttSZNodsbNYDmb1jP9/wL1gwNM8GbORaKRZqJDNQ
-	 xMkP/ZZBJ9kPkE4PpgePDLLu1s3fEmnrvTAl7nOKyF899VJ4Vgm3HTFyL4gk+h5eVDg==
+	bh=mIwiIKD7jFyB4T0jaPXzGPSPuRvVrL5s6NDDoa6B0No=;
+	b=azGtTPkbwtghWD3uqFEaaMsscxqNrAkD5ESovcrSWi39c9lZRGd/b9giV0SSbZQzzars
+	 K0gdGOekt31sAkq4PyO/BjGdX7l+BUb8UnHK0a/UVK7nekFAoDeN3CIpgJWX1Mil2MUp8
+	 zv42nRjz+2EeuwmnsNPVWFE4+yX9p9bSp2OTK/mjFv7GSXXSR3BJ273YEPmV/SCTdCAky
+	 91eSa2W5Y+KVFDIVx2cZmKYo1qFx0PQhAYwrSF908a8uwnoKIT5r1S2p8HtZN1SXX5+6B
+	 fyE8wThX9S5K9Sufg0mluaL05azvdp4Lryzv/qb6q+3FWCA6JYfZ6DQhkZtl6vFFOhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=XEySBiwS;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=sfUxc14e;
 	arc=none smtp.remote-ip=210.118.77.12
 Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115C1606A684;
-	Wed,  2 Dec 2026 16:28:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 115C1606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76D26606A691;
+	Wed,  2 Dec 2026 16:28:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76D26606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=XEySBiwS
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=sfUxc14e
 Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162820euoutp022d67dbf440241d0948849b40dda7c947~tfKr8gyzo3226532265euoutp026;
-	Wed,  2 Dec 2026 16:28:20 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162820euoutp022d67dbf440241d0948849b40dda7c947~tfKr8gyzo3226532265euoutp026
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162826euoutp02fa32831660520ba5d108c3cbfe19d789~tfKxWONOR3226532265euoutp028;
+	Wed,  2 Dec 2026 16:28:26 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162826euoutp02fa32831660520ba5d108c3cbfe19d789~tfKxWONOR3226532265euoutp028
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796228900;
-	bh=TgQX7pgSrq96UsKGrvA4DcwAtXY+DoC9PBBW8vQWysE=;
+	s=mail20170921; t=1796228906;
+	bh=mIwiIKD7jFyB4T0jaPXzGPSPuRvVrL5s6NDDoa6B0No=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=XEySBiwShysyP8KVwj0XiCASagflLqgJ60nVgpdChFCfeH1CCLg6aaz22I4tz9gez
-	 MgweRmJxn5ea3xtFaprhtgusf7XSJyJD4Jvlyr/CaKLmJSbe1bavhTTatopN+aq9dd
-	 KXxNIt+G3CmAocUUMI1hOlgF1uU3bwY5WTYZVIso=
+	b=sfUxc14ehsl+VrdtgyjLudxUKDQUj8/XdfaDoi7DBKpHKxB97zPV/ZvlUJMVjai3q
+	 yN4h2bZJr8f+C9qim8zt/GIC2Sb9lIUMUEGMkZDjkRkU+akCqbKiXswMnHkC/nfK1s
+	 +qnYTpJB4c3ia9aOVkU4tlkHkylF5OXU3sizMjzw=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162819eucas1p18a0c094f07dbfb4859c6e4f93094eacd~tfKrtTiMK2036120361eucas1p1e;
-	Wed,  2 Dec 2026 16:28:19 +0000 (GMT)
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162825eucas1p2b4e6020196287d2387225244e836819b~tfKxHOp0m2900629006eucas1p2s;
+	Wed,  2 Dec 2026 16:28:25 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162818eusmtip2911a069348e7020f007d10d1a69dba21~tfKp-HKBT0662906629eusmtip2K;
-	Wed,  2 Dec 2026 16:28:18 +0000 (GMT)
+	20261202162823eusmtip236df9b8ed36092be485d8b3d9940b51b~tfKvXeJAv0662906629eusmtip2L;
+	Wed,  2 Dec 2026 16:28:23 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 17:28:03 +0100
-Subject: [PATCH v9 05/16] drm/bridge: inno-hdmi: Split probe out of bind
+Date: Wed, 02 Dec 2026 17:28:06 +0100
+Subject: [PATCH v9 08/16] drm/bridge: inno-hdmi: Add .mode_valid platform
+ operation
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,7 +67,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-jh7110-clean-send-v9-5-6e546abf0ee8@samsung.com>
+Message-Id: <20261202-jh7110-clean-send-v9-8-6e546abf0ee8@samsung.com>
 In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
 	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
@@ -97,141 +98,98 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
 	<cristian.ciocaltea@collabora.com>,  Byron Stanoszek <gandalf@winds.org>,
 	Owen O'Hehir <oo.hehir@gmail.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4781;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2977;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=f1+bQpuvrSAk2onmcMWpll2kr4HyUrn4WiFPCUuTAWg=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIu/vakkqHmyPfBv+ZlsVWahfTMlp5l+/WktZSk9s
-	T9g8nz3jlIWBjEOBlkxRZazG6ONJP8xPC0//vgXzBxWJpAhDFycAjCRZRwM/51t7FReR16fmPlp
-	x1eVft4p79Ke91h61ujkSSQ8f7mBdxnDX9lzf/fc4dF7ck03xm2b0oPGNq41bLwHVN7rvovyKPv
-	HzA8A
+	bh=d60Mp6aRFGFuYaPstbm2NSGXjl/0EInMHEy9ikMEg9M=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuItPVV3/O+zvp4e7zp7manq7tfLxi4ubppSYiM9Nt
+	PTnKEpW7ShlYRDjYJAVU2Q5uzHaSPIfw9Py449/wcxhZQIZwsDFKQAT+b+akaGrzNGi5ll2wfVF
+	/6NbdjkJvj1x9frs2ENCb29fXzx5T3wrI8PXB0ailR8vfZ7Ys+NoZNbKt/azZYuCT0pWnnLZalx
+	4/xYbAA==
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202162819eucas1p18a0c094f07dbfb4859c6e4f93094eacd
+X-CMS-MailID: 20261202162825eucas1p2b4e6020196287d2387225244e836819b
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202162819eucas1p18a0c094f07dbfb4859c6e4f93094eacd
+X-RootMTR: 20261202162825eucas1p2b4e6020196287d2387225244e836819b
 X-EPHeader: CA
-X-CMS-RootMailID: 20261202162819eucas1p18a0c094f07dbfb4859c6e4f93094eacd
+X-CMS-RootMailID: 20261202162825eucas1p2b4e6020196287d2387225244e836819b
 References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
-	<CGME20261202162819eucas1p18a0c094f07dbfb4859c6e4f93094eacd@eucas1p1.samsung.com>
+	<CGME20261202162825eucas1p2b4e6020196287d2387225244e836819b@eucas1p2.samsung.com>
 
-inno_hdmi_bind() both sets up the bridge and attaches it to a DRM
-encoder. A platform whose HDMI controller is a child of a larger device
-needs the first half without the second, since it registers as its own
-platform driver and lets the DRM core bind the bridge later.
+inno_hdmi_bridge_mode_valid() validates the pixel clock against
+hdmi->refclk, but that clock is optional and is only present on
+platforms that describe a "ref" clock. Platforms where the pixel clock
+is produced by a separate device - such as the StarFive JH7110, whose
+PHY is both the clock and the PHY provider - have no "ref" clock, so
+the check is skipped entirely and every mode is reported as valid.
 
-Move the setup into a new exported inno_hdmi_probe(), and reduce
-inno_hdmi_bind() to a wrapper around it. Like inno_hdmi_probe() and
-dw_hdmi_bind(), it now takes the platform_device, so the Rockchip glue
-does the to_platform_device() conversion instead.
+A mode the platform cannot generate is then advertised to userspace.
+The subsequent modeset appears to succeed, since the atomic enable path
+cannot fail, and the display silently stays blank.
 
-No functional change intended.
+Add a .mode_valid platform operation so platforms can reject modes they
+are unable to drive. Platforms that do not implement it are unaffected.
 
 Reviewed-by: Joshua Peisach <jpeisach@ubuntu.com>
 Tested-by: Byron Stanoszek <gandalf@winds.org>
 Tested-by: Owen O'Hehir <oo.hehir@gmail.com>
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- drivers/gpu/drm/bridge/inno-hdmi.c            | 39 +++++++++++++++++++++++----
- drivers/gpu/drm/rockchip/inno_hdmi-rockchip.c |  2 +-
- include/drm/bridge/inno_hdmi.h                |  6 ++++-
- 3 files changed, 40 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/bridge/inno-hdmi.c | 9 +++++++++
+ include/drm/bridge/inno_hdmi.h     | 5 ++++-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/bridge/inno-hdmi.c b/drivers/gpu/drm/bridge/inno-hdmi.c
-index e7b743607e4db849d809915f444a8ac0af25d740..a3824e23a46093494bad2c70a3b10e223bd18516 100644
+index 556edb5282a780efd88c3fcf79e41d338ab87f64..da6f8f693c58b66348e020a79943be55a8ee9fb4 100644
 --- a/drivers/gpu/drm/bridge/inno-hdmi.c
 +++ b/drivers/gpu/drm/bridge/inno-hdmi.c
-@@ -1060,11 +1060,24 @@ static struct i2c_adapter *inno_hdmi_i2c_adapter(struct inno_hdmi *hdmi)
- 	return adap;
- }
- 
--struct inno_hdmi *inno_hdmi_bind(struct device *dev,
--				 struct drm_encoder *encoder,
--				 const struct inno_hdmi_plat_data *plat_data)
-+/**
-+ * inno_hdmi_probe - Internal helper to perform common setup
-+ * @pdev: platform device
-+ * @plat_data: SoC-specific platform data
-+ *
-+ * This function handles all the common hardware setup: allocating the main
-+ * struct, mapping registers, getting clocks, initializing the hardware,
-+ * setting up the IRQ, and initializing the DDC adapter and bridge struct.
-+ *
-+ * It registers the bridge but does not attach it, for glue drivers that probe
-+ * as their own platform device rather than through a component bind.
-+ *
-+ * Return: the inno_hdmi instance on success, or an ERR_PTR() on failure.
-+ */
-+struct inno_hdmi *inno_hdmi_probe(struct platform_device *pdev,
-+				  const struct inno_hdmi_plat_data *plat_data)
+@@ -818,6 +818,7 @@ static enum drm_mode_status inno_hdmi_bridge_mode_valid(struct drm_bridge *bridg
+ 							const struct drm_display_mode *mode)
  {
--	struct platform_device *pdev = to_platform_device(dev);
-+	struct device *dev = &pdev->dev;
- 	struct inno_hdmi *hdmi;
- 	int irq;
- 	int ret;
-@@ -1132,7 +1145,23 @@ struct inno_hdmi *inno_hdmi_bind(struct device *dev,
- 	if (ret)
- 		return ERR_PTR(ret);
+ 	struct inno_hdmi *hdmi = bridge_to_inno_hdmi(bridge);
++	const struct inno_hdmi_plat_ops *plat_ops = hdmi->plat_data->ops;
+ 	unsigned long mpixelclk, max_tolerance;
+ 	long rounded_refclk;
  
--	ret = drm_bridge_attach(encoder, &hdmi->bridge, NULL, DRM_BRIDGE_ATTACH_NO_CONNECTOR);
-+	return hdmi;
-+}
-+EXPORT_SYMBOL_GPL(inno_hdmi_probe);
+@@ -833,6 +834,14 @@ static enum drm_mode_status inno_hdmi_bridge_mode_valid(struct drm_bridge *bridg
+ 	if (inno_hdmi_find_phy_config(hdmi, mpixelclk) < 0)
+ 		return MODE_CLOCK_HIGH;
+ 
++	if (plat_ops && plat_ops->mode_valid) {
++		enum drm_mode_status status;
 +
-+struct inno_hdmi *inno_hdmi_bind(struct platform_device *pdev,
-+				 struct drm_encoder *encoder,
-+				 const struct inno_hdmi_plat_data *plat_data)
-+{
-+	struct inno_hdmi *hdmi;
-+	int ret;
++		status = plat_ops->mode_valid(hdmi->dev, mode);
++		if (status != MODE_OK)
++			return status;
++	}
 +
-+	hdmi = inno_hdmi_probe(pdev, plat_data);
-+	if (IS_ERR(hdmi))
-+		return hdmi;
-+
-+	ret = drm_bridge_attach(encoder, &hdmi->bridge, NULL,
-+				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
- 	if (ret)
- 		return ERR_PTR(ret);
- 
-diff --git a/drivers/gpu/drm/rockchip/inno_hdmi-rockchip.c b/drivers/gpu/drm/rockchip/inno_hdmi-rockchip.c
-index 33ff195bd2e65367792710ed2bcfb2f7c217d8e6..1f04489477e07f61e8793e08e03e73566366c725 100644
---- a/drivers/gpu/drm/rockchip/inno_hdmi-rockchip.c
-+++ b/drivers/gpu/drm/rockchip/inno_hdmi-rockchip.c
-@@ -127,7 +127,7 @@ static int inno_hdmi_rockchip_bind(struct device *dev, struct device *master, vo
- 
- 	dev_set_drvdata(dev, hdmi);
- 
--	hdmi->base = inno_hdmi_bind(dev, encoder, plat_data);
-+	hdmi->base = inno_hdmi_bind(to_platform_device(dev), encoder, plat_data);
- 
- 	connector = drm_bridge_connector_init(drm, encoder);
- 	if (IS_ERR(connector)) {
+ 	if (hdmi->refclk) {
+ 		rounded_refclk = clk_round_rate(hdmi->refclk, mpixelclk);
+ 		if (rounded_refclk < 0)
 diff --git a/include/drm/bridge/inno_hdmi.h b/include/drm/bridge/inno_hdmi.h
-index 5bbcaeea94e2a20fd0dc0ae0c6946eb5604bbaf6..507d5e999183ca02e7dcbe4ce7568acc21426a89 100644
+index 0864f0d8862a4325821a84db6d04f14011d9aa78..790633fcea97a6b9840da7b19a0c0b0d7271fb83 100644
 --- a/include/drm/bridge/inno_hdmi.h
 +++ b/include/drm/bridge/inno_hdmi.h
-@@ -12,6 +12,7 @@ struct device;
+@@ -8,15 +8,18 @@
+ 
+ #include <linux/types.h>
+ 
++#include <drm/drm_modes.h>
++
+ struct device;
  struct drm_encoder;
- struct drm_display_mode;
+-struct drm_display_mode;
  struct inno_hdmi;
-+struct platform_device;
+ struct platform_device;
  
  struct inno_hdmi_plat_ops {
  	void (*enable)(struct device *pdev, struct drm_display_mode *mode);
-@@ -29,7 +30,10 @@ struct inno_hdmi_plat_data {
- 	struct inno_hdmi_phy_config *default_phy_config;
+ 	void (*disable)(struct device *pdev);
++	enum drm_mode_status (*mode_valid)(struct device *pdev,
++					   const struct drm_display_mode *mode);
  };
  
--struct inno_hdmi *inno_hdmi_bind(struct device *pdev,
-+struct inno_hdmi *inno_hdmi_bind(struct platform_device *pdev,
- 				 struct drm_encoder *encoder,
- 				 const struct inno_hdmi_plat_data *plat_data);
-+
-+struct inno_hdmi *inno_hdmi_probe(struct platform_device *pdev,
-+				  const struct inno_hdmi_plat_data *plat_data);
- #endif /* __INNO_HDMI__ */
+ struct inno_hdmi_phy_config {
 
 -- 
 2.34.1
