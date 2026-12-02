@@ -1,90 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796198330;
-	b=CYTsGnaW2bKiIt2IrrRd51P++lhsBHzx6XvboXGDVsiMPpaVZnSYhfvlyDEdVx4RJAfv
-	 SkmLoPj2Qb739GIDZ6ZqmSc27PQNzx2yqExTzCZh73o1Ly9l8uo9NyyQ/9tSx6Kot09sl
-	 Dd+9bR7IEddg9i4TrniVlUOrmDnGWnQw/PicPOVnpuAfe9OVlbhA8bvDaXi8JAdFiu6s7
-	 nKbRy2vFTp5q/bbZJ5PeSEzYn2cpJrYk8Vq7yz+WMhFJj72P6WMo3MCGuY5RFu4/YtbYQ
-	 XyE3/ekWF/gLsgckNS5Vpeh64iUOtocPbRww26pX9FOUIuiPCEU2HYOIgYgeFhlL+ag==
+	t=1796198597;
+	b=xPFIVAu9jckR1HzutVlXQ7fa3XvTV+u+xapWWHliFsgCbWdaaNpnzqtpxmtTLcqhnsz2
+	 EMu1ipAT4PvsBYPbcfEiYdOrEjK24Vq+lTnRLc+21UZkliZtyNq7o4Xr/ewDR9yrlZ9IB
+	 updUxgoXp3F0flf8iOdTrGfwioLc9WhnIBqQyPQFXCkFhIBsVH/5fbzKi9NZdV/DOXWDN
+	 m2WsomLUOHiMf7ibzqiLBjIvdzamD50ooUZeDR8ZWPNkgozMhfrIAFwmU5JTB0CRASIaT
+	 zJlaYqkf53tr8hncM/AUOpB4yQeYrL2RbY6hCEABHcDIVCWW3OFeUJVwuQdX77qfQ/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796198330;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=K9GE5EqxXG5dSPh7D6jFDueWLhRzAd8DelVKAgzkI0Y=;
-	b=oW6r3Ue07o7zV4PJWeJ13wbX6bx0jRC40QXCOhRMXI4wi8KDZAr81EWf8yscSqd364wi
-	 Zv5urBfnWO2tHY6scVy/PJCIaD8hAvHJQO/gxj1oUGbER4caiujijI04k3/pUtd4G7uiK
-	 3NIR6jPqvwsVzeCiyiNWYMO5EzshDeRE4SBv8yMh6VsjAMeZ7tMxmC363nacEmcfH0LbE
-	 7YHm7wiczn8W7wz1/LQM7HPymvollv3pmaC1yEJvBe9hGS+QbY25mt9nIvxZDaUPlefo/
-	 pzmb4GjlVtzNcZzogkUxan+7oLr30fYH3N2sNp5eddsDProIizYFFnpKi3ykhzGXR3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198597;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=2RHl7843wY7DWqQhSGuz7ypAo8GgYXCWtgufopXJ1PM=;
+	b=06VlVWH7OmqNgh26rMpsvorAkv6jGv349Y9f4WtBGLGh4FfraeQKlQtzRC0y9ljSwTTu
+	 V8NdZmVop/AsRdQyKFQnzzmeVBvs6OGyFXv+hjWYiDSTyT3EHAFHxeXRCJBKNxNPivWzi
+	 ZmUq+PcAbqK/9wAZNaJvGtVX7yRreGH3h/y1KlS44bmS8ZbnI7LxgqQpHiRh07rdT1EHc
+	 0KMZ3pFgVNzTbyNjemna+9lSrqUNM75QNeye+ee94CbZA4hZS5i4PigcAVx7z9kE4ucbd
+	 FuVeXypVe+xrPMdfPJ7+GYk/UrkJhZtMJGkmMIplYPBwPRIZblJDE6ZVHeHaE0ZTJJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RnRopBL+;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=telaak.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84240606A32C;
-	Wed,  2 Dec 2026 07:58:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84240606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RnRopBL+
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26pJJs672436;
-	Wed, 2 Dec 2026 07:58:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=K9GE5EqxXG5
-	dSPh7D6jFDueWLhRzAd8DelVKAgzkI0Y=; b=RnRopBL+/c5gTGqNIpacXAHDVWi
-	n6J2pQS9VBpdvBTWpmiHSm5r6raNGq3l2mxKIatJfpeC04AQ0mWSJQ/fJZoJiK9H
-	ZA7EnJgjxR/IWAD8wmv1u90L7VHmpZQy3TlAxDMZMZSPlLAVLkpJORJp811GIuRy
-	T5Q9WDNCs1aPIiwRUgHR5BJs8vHTYz6r/yhqEOQd0bavzu4uSff5/MiQSBobm4Oe
-	qls2rdombMqa+3flhOj4HRKEgrEK4gAuM4moeOUsvxZ7asy9YBHcMKtAdzAKYif5
-	dli1I+Wl4v0pSpphT/y6obwKMjS7H34j86YiWX8Ojf0muepARWH79s1tfiw==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4jm2ef5-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 07:58:28 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B27tD2X1879014;
-	Wed, 2 Dec 2026 07:55:13 GMT
-Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-mohis-hyd.qualcomm.com [10.147.253.64])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B27tDxU1878996
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 07:55:13 +0000 (GMT)
-Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4840500)
-	id 871466AE; Wed,  2 Dec 2026 13:25:12 +0530 (+0530)
-From: Mohit Sharma <mohit.sharma@oss.qualcomm.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Mark Brown <broonie@kernel.org>
-Cc: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
-        Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        Joerg Roedel <joro@8bytes.org>, Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org,
-        Mohit Sharma <mohit.sharma@oss.qualcomm.com>
-Subject: [PATCH v2 3/4] arm64: dts: qcom: shikra: Add q6apm DAI compatible
-Date: Wed,  2 Dec 2026 13:25:11 +0530
-Message-Id: <20261202075512.3112173-4-mohit.sharma@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202075512.3112173-1-mohit.sharma@oss.qualcomm.com>
-References: <20261202075512.3112173-1-mohit.sharma@oss.qualcomm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A4BD606A31A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 08:03:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A4BD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b5e5e64494so6828054b3a.1
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 00:03:17 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796198597; x=1796803397;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2RHl7843wY7DWqQhSGuz7ypAo8GgYXCWtgufopXJ1PM=;
+        b=b4oazjulNAZBhmFf1URQkh4yKFokcJxAsoE1F43/TO8255bfJKtKedeoreqMZWLpB/
+         g4OGoNQVDB1E4inmKKayoF2r/9EzdIg/vuTZxOyF/JV0PcKvBM20oOOWQXXCAfEAjEVJ
+         eq54w4KzUnVPWx7sk3xe50Qrbio7XwcRQ9YuWp2/qKf+AuykarDPIh4RDPR8tBSqajwu
+         aCdfx1f1KibcjRKE3a6g92Ue7NtYUVzc8efPtmxjst321bMjCBxh4SXsomtlafOx6O9K
+         guRmo2j3r4o8KrFSB2j1TUuGgz3H6YIQZt+VJFWXKUFdY0X1JrrSjUFiDLZG745P65ii
+         qugA==
+X-Forwarded-Encrypted: i=1; AL+hErGWCFI3hbnKCWg4j/tkOOaw9un2MLcyE8JNsYDVS6aZMkbha5NKeBW+PZAjz0C9gZO3dSs4l4Rhuj+n@vger.kernel.org
+X-Gm-Message-State: APuU4Z/qFwWdbCLxsUgyA3aOkNQub82/G1O2D1cxNiulRNbcfk2819zU
+	XXL/pkG2gBUZ/7jZCK/CNz0a4U5RO3irshKqzac+BqL43FdqKe7jHH4keyr9K1Ba
+X-Gm-Gg: AZFdTZftzmnHwgBVaeuInetRkt31B/5z8ONMShP25CiEF092nxjEfX9xfeSJ6N1zAWF
+	kdiqHFhmBp/yYK/yWcHOxSOGV20nJnnsnsU42P8xq7C+s8HdzKx7x2vdRjUXHo0YNFljuM/vn4K
+	NyPW/xd7ubCOKcVJmn3Wwh6T+dOuGv6urPAtvnDuqNnnbyl3lzdH9tmlCLVhl/GqiQcTV0fj4uF
+	IHVSOYff1bDrSIk51X2X2b1kpmu5HCMkEofhWVdz5mPokUqovJAK+4gt++K5ACXWMcYBowoylOK
+	/zIwoYN+P/Wh9xg9mIcfMCuW/gTfrHdHkLsoAIIYLCFc+wIyyfvactv+DkG2UUOMRUUtk9EENl+
+	g5Gg2LZmeGaOcDkjVm09mAeQjj1STXlgdAEFukIVCcB6XgtSaWMi2xt6xAzbQoQe6Zc1Qb5+Hia
+	ot9a0iw0j+VYX4IIkGN2O8jZC/2tNrzPKBt5OWn4a3ZaUCgC4b0glBx9HN8Y1+A6TkYKb6r5oMC
+	T/cO1mVtavyLlTE+K1dPdHDGozlRjxYihQSNJnkZqXscTD/w8FC5NTqEgsb7Q2v8fFqDH9DlPkR
+	rD+13f0QEpje8u7kwETLZzE3Mrt1bgY0RJbieKMeNNCkaIUKhu0XZHyKA5eoSNzVS0iCHH8XpBH
+	jaf1ejjBIy6fPOyXSxkU72pjF0TPbvHOvS1RgKXTimR/lNeMxcg==
+X-Received: by 2002:a05:6a00:2345:b0:878:3538:8f7d with SMTP id d2e1a72fcca58-8c87cc42712mr39448589b3a.43.1796198596710;
+        Wed, 02 Dec 2026 00:03:16 -0800 (PST)
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com. [74.125.82.173])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4c43bsm20794932b3a.26.2026.12.02.00.03.16
+        for <devicetree@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 00:03:16 -0800 (PST)
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386bd881d39so7434398eec.1
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 00:03:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGo4JOsaTHYm127VcbCEeoZFSBjzSwuE0Ne9I00/Ls+pR9QlEc5F2650BCsQ9ly8PfX7zley3xqZ0F/@vger.kernel.org
+X-Received: by 2002:a05:7301:4284:b0:382:1aea:c21d with SMTP id
+ 5a478bee46e88-3857191bcf7mr39746189eec.41.1796198595483; Wed, 02 Dec 2026
+ 00:03:15 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,65 +81,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzMSBTYWx0ZWRfX9tmqxYlgmDfn
- aCnmwH+rrfR/S9rrQsW5e2w87kzY5jmnwX1hEoR/ddXGKcjEj2Mdn8s7g65/kkxBV9YbiBal0Sq
- 7Q+0tcdaZTMiy+TCG4tiMG+IA9qxWqo=
-X-Proofpoint-ORIG-GUID: TE-00znYajBLtkCcAX14xrDo-XLe0Ui3
-X-Proofpoint-GUID: TE-00znYajBLtkCcAX14xrDo-XLe0Ui3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzMSBTYWx0ZWRfXwCw6xOp1dR+R
- xTB+qQgzZiqocAa8pariGyLP7212bWyPb7B99xuZGemt3V26rfekbnUQzdgM5tgH1L+F1Cp3pBD
- ufJNg5S45jPr9fCMVDxzKU2SLjtnEJxEmASJuooebne4exIXISR/q5yMvotCllUZNAK+YJ69233
- xJsVmCadn0LWzEJnXaJ8MBPbRV4W23Iu/ZZCf0AhhhT0LQ9TApsZQgAbK/pxJirBodgFcmbbR3m
- 0aKbdfybSQ+qpFN3ScXEENViRUj3S7sd3rYJ+FcIs7hqC5JXqLVdOkC/CSA7OvEcLPHzwUS9MBD
- UrHnW7Vu3DyPZ6vIstOO66dsmdxtN6k/D/yjRZktP1ZAtKGiAduzX81d+UNX59/Yhn4Z8qN9imc
- 3+4OahlzDdIRfT2wS4ZwjRHNGTxNx3DTLyLViJf3XIevs73O1OY2t8ptv1bi97C4C392izQXS2x
- Baq1SYp1BdWfdEImeZg==
-X-Authority-Analysis: v=2.4 cv=KYBHIgYD c=1 sm=1 tr=0 ts=6b0fcfa4 cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8 a=5Lo-wh1e_jXiNIEOTl4A:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 spamscore=0 lowpriorityscore=0
- priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020031
+References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
+ <20261201-e1000-phylink-v1-2-21e6f1c816a0@telaak.dev> <sashiko-outbox-245054@kernel.org>
+In-Reply-To: <sashiko-outbox-245054@kernel.org>
+From: Joseph Telaak <joseph@telaak.dev>
+Date: Wed, 2 Dec 2026 03:03:04 -0500
+X-Gmail-Original-Message-ID: <CAPY4CJ4aYotbbuKPP8h=fS89oNryx14e2fK_9DLd7vhN9SHTrA@mail.gmail.com>
+X-Gm-Features: Aa3M54rEZqhtSOuUKWDPsxQXMnu2MgNydtWo5g9HTPNrtKCIpSP330WqhSCnbN4
+Message-ID: <CAPY4CJ4aYotbbuKPP8h=fS89oNryx14e2fK_9DLd7vhN9SHTrA@mail.gmail.com>
+Subject: Re: [PATCH iwl-next 2/4] e1000: use phylink for a CE4100 fixed link
+To: sashiko-reviews@lists.linux.dev
+Cc: intel-wired-lan@lists.osuosl.org, devicetree@vger.kernel.org, 
+	robh@kernel.org, conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Add the Shikra-specific compatible to the q6apm DAI node while retaining
-the generic fallback used by the ASoC driver.  The specific compatible
-lets arm-smmu-qcom select the identity domain required by the firmware
-ABI when the EL2 overlay describes this stream to the SMMU.
+On Wed, Dec 02, 2026 at 07:21:51AM +0000, sashiko-bot@kernel.org wrote:
+> Can e1000_mac_link_up() race with e1000_down() and re-enable E1000_TCTL_EN
+> while the adapter is being brought down?
 
-The EL2 stream description is part of the prerequisite Shikra EL2
-overlay series.
+Yes. The MAC reset later in e1000_down() takes phylink_lock and clears
+TCTL again before the rings are cleaned, but frames already on the ring
+can still go out during teardown. v2 will clear TCTL_EN under
+phylink_lock in e1000_down(), and link-up will enable TX only while a
+flag that e1000_down() clears in the same section is set. It no longer
+tests __E1000_DOWN, which e1000_down() sets only after the IRQs are off.
 
-Co-developed-by: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
-Signed-off-by: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
-Signed-off-by: Mohit Sharma <mohit.sharma@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/shikra.dtsi | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> This problem wasn't introduced by this patch, but skipping
+> cancel_work_sync(&adapter->reset_task) when __E1000_RESETTING is set
+> [1] allows e1000_remove() to call free_netdev() while
+> adapter->reset_task is still running or pending, causing a use-after-free in
+> e1000_reset_task().
 
-diff --git a/arch/arm64/boot/dts/qcom/shikra.dtsi b/arch/arm64/boot/dts/qcom/shikra.dtsi
-index 0a95ad5a5582..796d5225d161 100644
---- a/arch/arm64/boot/dts/qcom/shikra.dtsi
-+++ b/arch/arm64/boot/dts/qcom/shikra.dtsi
-@@ -2358,7 +2358,8 @@ q6apmbedai: bedais {
- 						};
- 
- 						q6apmdai: dais {
--							compatible = "qcom,q6apm-dais";
-+							compatible = "qcom,shikra-q6apm-dais",
-+								     "qcom,q6apm-dais";
- 							memory-region = <&audio_heap_mem
- 									 &audio_mdsp_carveout_mem>;
- 						};
--- 
-2.34.1
+That one predates this series and is not specific to the CE4100, so I
+will keep it out of this series.
 
+Thanks,
+Joseph
