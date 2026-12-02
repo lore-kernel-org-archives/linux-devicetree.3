@@ -1,98 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796249169;
-	b=QDVS3VG2cvkB1Q8kAOV/eZHu7pFIo55ThZNxAtOMWEjdX0Uzx7YpnaI+RNNJKr2DN027
-	 4fE3yNrie7xHGoTtoQgQKmY+9p0F+MzpWrk5qvpAT6Pl8AzPyq7vvsow4Yeb9d8CbIn/U
-	 QDv6Vsl2OPoy4YsrU9w8lz6LL5fzYdXm+1YxiuRqDRVSmFNSmTWHI3oyGujniU+ZR+vS9
-	 GC1TjnLQepdZ/qs/wy/Mu9m9PYhSnOHifYukpyQ0iaTqr4m0pETfTTGNhdTrwx8B4X4/l
-	 sT9AK05VqZXq2RSjmqdIYDETa2jrmVlodtfWKmH5lG4e4mzuFx0f8ODm8PbnYqvu/Zw==
+	t=1796249170;
+	b=hWhq/vD8IoPx+86l0vz7tQQ4+8ZjHZK8uoSm9RggqKoJ/ZbZ8PxXiRgrk+eps+zltomw
+	 NI134Ehpzz0eCC11w20yGDKc27ZV+MXkBniLJcs24ismmgG5aD4unMATI/BhWvPBGM1pZ
+	 KftRVeeK4F7IXzV0Z2NJVG5zR+FMAQmkoGEZgVYKlCqB3vg+jlEKT36m2nuetZLkF5HCz
+	 5L79lhHMKqyD6/o6WlqK4vUboMEqCbXORQ5F0eljIpiUv6IaSExqwJO/xV9A2uPFOYj/B
+	 8BV/sfd81DK6x4PmvunQZrm9I/yW30ekPPm8zPDzh9c+2VwZnVfhhFjHY7h9GOSPrdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796249169;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249170;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+HUxNxkzWy2tvKeuBb+0ZF565FrET/SlnjxBEah1OV4=;
-	b=zruqxpl3ucAPEfBigf8Hl0j5a/mNdsWs4sV8qd+MtQcAZsB8GkI5LYZJhq/g49k6WyRC
-	 mY3UM3Agh1+PanxOP0jXju8CBOimSpT1gdjWKuN3ZlOthvisxZKaHio95eQhwzV/QSRh2
-	 HNnPr+OFSpZXVkhMp9Rq1sEwGBqOjlKsjfwTQRz6Hf9Oh/upGt8wWaDVk/88SOevjme7u
-	 /+0D9rlSVBXI2qMGaX6ZC4MjccP+dUQIPUuRLfKTsF7KUyM5T47gAIrt524DbD9CFTcAC
-	 m5GeJtYY378kGQGe3bgLJijDNssuTj6G+pil9skrln126SOVqYg/WxDXavutsW1RSXg==
+	bh=a5m7T69XtGS0Bxn8GIN3IW5CZmWfAlYW1Y3g1VJT6Jk=;
+	b=fLoY/H5QrxB65l3jJV5HtYMpW1SceVzNdvUlVRLSM2nwQ88W9TdMHx1rlRIX/hUNMUFb
+	 3GBtJPVVI2btqtdITw1O+8ny6kGlsIAHqSOhKuWnvoZoMnRulcLe6R8v+NUjjsc5uj7Ts
+	 CCRIZCtVbsCl6eJXInW1nkY+86rYfYsnNiROpTME4f/JoS8UtGf1PCSthuZLz651ZFBkX
+	 Sr9g1QcmursMcRfx+MkUBIxeLqt5lUu5aVuYGZBQb6l4Hkvh44g3UlU1ysqVCebGnX51F
+	 J8c5gBoxL6b4mNJMLQHUZSKe5HhLHLMiDCPh2klQ44/ZYtIpJ5ixamb26KnqsJDBs9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPQHaYag;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5Vj0FKn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA1F606A332;
-	Wed,  2 Dec 2026 22:06:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6759E606A692;
+	Wed,  2 Dec 2026 22:06:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPQHaYag
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9C991F008A0;
-	Wed,  2 Dec 2026 22:06:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5Vj0FKn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16B031F00893;
+	Wed,  2 Dec 2026 22:06:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796249168;
-	bh=+HUxNxkzWy2tvKeuBb+0ZF565FrET/SlnjxBEah1OV4=;
+	s=k20260515; t=1796249170;
+	bh=a5m7T69XtGS0Bxn8GIN3IW5CZmWfAlYW1Y3g1VJT6Jk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gPQHaYagdhuVDh7rceqH3ZPmVWOToeSTeoZ8ctjxvA8rVYjUiOR5TSeGMPT4Pz7yR
-	 qHUJE7jezY/caVFZlmzl8Lm7PhTdrahLmEMr3VesFJ1TIhf9UdSNNOGVXsOMfJYdYD
-	 cRCVzzPvwDLKN3MXcnJCsgm/AnFZycTI38Cp2BTBkf+1L/4Hk0mgONFP1DAXX8/iJ6
-	 C4c9wJRO5cL3nQujXOqFv8/EM3W7oJmAvPHtgqE06+3YDM+IQj3kA/b95CyWG9nr0l
-	 7EtYMAVDitLELhnZVckkKa3LurMPqRYfW6TUoakmplAG/lDmLAYxSUB/xSrVP3cl2f
-	 ZPWdE22vptSVA==
+	b=Q5Vj0FKnUhJk8UyJs3edD3GxavjXhpJ393IfbjtQ+JTUu9fFkE/jJtcYvLi1vDgep
+	 ANZO8RfJIujOA2s8nurpiDEqkpwnj3ydLjjQzish3kITrSekeWPZrW3eF3+r6YBxOx
+	 J91IESO8Tjv2nDd8KeIPgWxzGCAJo70i+7AzPwss8LiBBn45LURDOlENYfS8dyecnV
+	 JY19jZ4/xtMFq1/c/abysH0ZrPvEfAvTIoW/xzwsj+ouDOs/P9P7QYDlw9cJOI9NmW
+	 RIHVAlgGaLSzkAWBTn+VcLEd8Qp56Prp5HYvfc3zTB5mh/5YVk4nTawneZYvGJ/ZJQ
+	 faInH3e67LKOA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Robert Marko <robimarko@gmail.com>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Bean Huo <beanhuo@micron.com>,
-	Stanley Jhu <stanleyjhu@google.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Georgi Djakov <djakov@kernel.org>,
-	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	iommu@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-scsi@vger.kernel.org,
-	linux-crypto@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v4 00/12] Add initial support for Qualcomm Halliday and Samsung Galaxy XR
-Date: Wed,  2 Dec 2026 16:05:53 -0600
-Message-ID: <179624915638.215017.8843952533107463154.b4-ty@b4>
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Luca Weiss <luca.weiss@fairphone.com>
+Cc: ~postmarketos/upstreaming@lists.sr.ht,
+	phone-devel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: sm8650: Fix swapped CSI*PHY & CSI*PHYTIMER clocks
+Date: Wed,  2 Dec 2026 16:05:54 -0600
+Message-ID: <179624915618.215017.12342934669232166338.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
-References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
+In-Reply-To: <20261201-sm8650-camss-clocks-v1-1-23004083a876@fairphone.com>
+References: <20261201-sm8650-camss-clocks-v1-1-23004083a876@fairphone.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,20 +72,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 30 Nov 2026 13:46:14 +0000, Stanislav Aleksandrov wrote:
-> This series introduces initial Devicetree support for the Qualcomm Halliday
-> (SXR2250P / Snapdragon XR2+ Gen 2) and the Samsung Galaxy XR headset
-> (board compatibles "samsung,xrvst2-rev22" and "samsung,xrvst2-rev25").
+On Tue, 01 Dec 2026 12:09:56 +0100, Luca Weiss wrote:
+> While CSI PHY 0 uses CSIPHY0_CLK for "csiphy0" and CSI0PHYTIMER_CLK for
+> "csiphy0_timer", the CSI PHYs 1-5 have those swapped around.
 > 
-> With this DT and the driver series, the headset boots to an initramfs
-> with a shell over USB NCM.
+> Fix this situation by swapping the clocks around to match.
+> 
+> Found by manual code review. Since in the current camss driver both
+> clocks get the same rate set, I don't expect any changes in behavior.
 > 
 > [...]
 
 Applied, thanks!
 
-[08/12] dt-bindings: firmware: qcom,scm: Document Halliday SCM
-        commit: 56215dd70c784aab4d18642fc12f78f214216759
+[1/1] arm64: dts: qcom: sm8650: Fix swapped CSI*PHY & CSI*PHYTIMER clocks
+      commit: 50a4a952f88c2cfaf4d7c91169f834784f62bd98
 
 Best regards,
 -- 
