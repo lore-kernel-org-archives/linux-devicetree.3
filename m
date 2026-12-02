@@ -1,117 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204064;
-	b=dBj/3Gq2GPkhPy0pNyeloeaTHG1LBWFngDuW+dKgcgRRT8YTJvvNWAnrTcEmqS5ITCGv
-	 G4VKWFhnqzU7iWcMoIr06G33jVZzwFuqZe4ATVZO2hVachJUi8LqHCwnUmkmC+mjpHAga
-	 2wkG0MDcm/qceNyCjlf9iPmA6+fevfqVsYHheK42zvim3tNk68hVY6hBeus5Os7poTHQL
-	 LJKP/ts907GP3kPyEuVYKFY9ehAZ0PTDHURikTv+zxbGTScnJRaoqChwjcyOucYFtsaan
-	 VFvg4dYdVfdH8aWBlHln57l+VMbXCWL0dL4WzOepzB2kZgmGkbBC6gLVtZhGyxGHCyg==
+	t=1796204077;
+	b=kZYNsVe+paa2CLXBBEuCCnRppENXJ3oHxKOXVODkjqthLGz7kOfT2xKz9PC393sPi2qL
+	 Ot47uWFgTwo9FuQx2VbX7mBrk7IueZy14zZ8/U+ryXUwA+U3Ba5+lF81G/htUFvPL+ZWX
+	 nYIORUcCeRqXNJLTnQYj/QmRBjQ5u6T/M1lweEhgHeV887MVzL5OCE9Z2wq8slf2VVYqQ
+	 SypM3hw8omQakrgxUsPHZIcNW+HMUH2/lA/Fp7K3dwIF0RqPiNR6czNz2rpvpsHHy37bQ
+	 uuFmYJIkB5Gq1T3AgwSTiV5OpvlJTbl885SwnswG8LMQhw8W6WPlhyuPHTRPAy+Z83Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204064;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=U+Jr4OE9iqgoDj/wGFskgLC84kReXNPB1c1yg5li7cE=;
-	b=PWGzsgABecH9TXRYHwTbrsciptJIr7s5AlZbHjU0oe57ChEWEIlDnxoJOpaugxqJ/w1f
-	 KnHq4wuXGnGbErUXmmwu5pcy2HXlSYZC/XyekJbIuqizrJ1bZCEfmBxfUJzQO/YOMLA78
-	 g8bC/xwZoOMOn/lQ1lA9YY25bul8Vo47UY6VMigSdaGjIt6P7VDZJPBkLdqdFmCgb4LRs
-	 6zvR6BEGHelBhriIFZtVL77xeKu6lkkBQTeqAB46g6ZiyU2g6JHa+hZJTAL+6Tl+jQSjD
-	 rMSmKm8z20NylmdX7PTs9F13vnspc25FsXMjQauRcTeDI9Dk1tBVe+tjGiUvN5hSjRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204077;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=qr+X/52t1WM+yE5bd05gdYpfUXwe5qkk5QA+G8BFnaE=;
+	b=be7gwLqTlvG3tKpXdKMGy5tDeWZT6jSS/J7lGij/Sr3iw4lvC43dxVbfycRYm5ycaKRK
+	 YBKUeC1evep1IgirR2ff3wWW1u2KaB8FCer0RH9+rQUEJ/JI//P8c0yvQ6OwkBWUVg1Oe
+	 d741CmGAbZFsdYV2HmUN0OkLVYMONEyf+g+Bk2QFdeiXjZfukhJWLTT2PVmaOUpDInkno
+	 AGxpnPAKbJJ0w1l7HeoKOXzstFYZCnZASQepKJn/oTDX+QMBoRqUnf5G4yalQqZaVY/y5
+	 av9g5p9o2iqGahFH/y7vZyf8T/Y18hMKKgcdmPn+LEYr0MXEQAOZRM08bpzvxg/1ufA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViI7+j2+;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q5nP60we;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fiZWDHdj;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45FC606A6A5
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E45FC606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18085606A322
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:34:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18085606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViI7+j2+
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso11414115f8f.2
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 01:34:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q5nP60we;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fiZWDHdj
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p81Q3684734
+	for <devicetree@vger.kernel.org>; Wed, 2 Dec 2026 09:34:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	qr+X/52t1WM+yE5bd05gdYpfUXwe5qkk5QA+G8BFnaE=; b=Q5nP60werEkvwwEA
+	XsSSeCLW5YfxImAsiEnTkrgXKuNhsvC46HcibSeC/7o6lJ2uwAwX/LgPggG5sjlE
+	vhOghI+TTNfQBKV8ndckdlEflhmhWEonpbIYXdYEy6U8GDj4/roJWF6xvngmRvjL
+	cwVw2p7QM2W3fkLBk6ZuQ90LnTcpEbqWFk8f+Bg3GaH6rzO7k2W06yWfQszDu+Zk
+	cXp343+ICNT+AxlLmjFwrunsp5YnFDvYP1ZkJ5ipX+ECiueS5mKAWrFzI1SABnLg
+	ATkJm5Osx9oDJGqTO7dSjet05PTqm9qG+i2IzoYbjy26y3xUSZxHot9vduu4c9EL
+	0msutg==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k1av5h-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 09:34:35 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-54e4ecd1b4cso27802111cf.0
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 01:34:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796204062; x=1796808862; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U+Jr4OE9iqgoDj/wGFskgLC84kReXNPB1c1yg5li7cE=;
-        b=ViI7+j2+rfHTAkHOrwclp4GK4Q/Nn+bLAU7E65IGEzS7u/J1BZqvM+sSewcLTAFSLw
-         xGtMmvUx2xtWLsffyQsun2NA2TTqtJHhaz6hK0OUBB7dJbcyCDtgmuEkObBTqi+wjjok
-         Z3kk2mqNmgsRjDl9+f+5wDB1rEyYxHHVTcukxYMW6fUyRaIG6YVGQ0zlKgazR3gdVF5s
-         7HHouXWGZGRSAFrtTX/XhbN6ag3gqoYTtcZdPkY/uyR08TNxojuiT0Sbr25b8NfrxkX/
-         T3kzo+IgtKP2O5fPElxu3fPsou5Cbc1gmwy2+NaZwABCwjI5kr69QcaWDd0xEqp4xujZ
-         yUBQ==
+        d=oss.qualcomm.com; s=google; t=1796204075; x=1796808875; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qr+X/52t1WM+yE5bd05gdYpfUXwe5qkk5QA+G8BFnaE=;
+        b=fiZWDHdjn/wOR0UbyoXKR3TTRxlJ0EeJ8C+RhCKc0SbMKkmVl/RUkBKfOwuJ8ar5yA
+         3cTd0euKynIwLidxA2tfViUMogucM0GUZhrEbBMTTNvV7uQWixVlOplq9LoxeE0BqnL4
+         VIZYJYQzDXvo59PXFE3YDVTo1n0ot+Qhbdcu0/mExOlvgHaF9v0wiy3YDbXuqinF27zg
+         RjNlTB801tWJmaFhf2j50hYtRsf7Ogwx6lIlMayGLOMyf/tMe18vBagvahJupoLovY6+
+         OkEAFQsAji23FK+p8Czee2Vgqb6K+AYqf433vKKs4x9nCMExpIhzjphJ6y1KDwsc20F1
+         PYoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796204062; x=1796808862;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U+Jr4OE9iqgoDj/wGFskgLC84kReXNPB1c1yg5li7cE=;
-        b=tpIR/YFHS3G8td32PWVz0J32ZMwcAnHiy0i0LGb4KijRn5wDSl8iXi797JorMBG2Zt
-         va0lMWROKBM3rMFIXMGzE6Vs7kMtMFZB+ApaD6rUYpkqJpzKfO1qs7cPFY7izM4ytuIC
-         Glm/CLVgL5zfHl65PxVazvsngnrRAm2KqVv/whAJsHYxQPx5H1oZrK5g5hjFOUr8r18W
-         MOTvdWbiXeafK05tJVfwADmvTdeOhBpWFAkp8hbAu2cHRVE11Re67rRySD5hn8/bnxTM
-         ndyGJGPkSNMu91u2yxHlyoN3eB42FC8+4mJEm1btZK5Fw/G30YSPA+IIE+bocOeY9kvH
-         VBaw==
-X-Forwarded-Encrypted: i=1; AL+hErEeqgUfxzhAr+TjrlQIidzCemFj/6s3AtUVH/Oi5Ten/viTx7lY0bqgus7Osem68qiGjCZ+YN2yZPh5@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Il1CnFvXNTmuNZNz8jmHK5z/mZnSqmjOAOA9UFmRi84IXrWgR
-	neo3sezQD69pezPuMSl9+FMq1afTK6KNDVbDl9oR02JuyQ9MrEbWNyxb
-X-Gm-Gg: AZFdTZetx5lOakcVKLISu/kE8xMBlFm9AsmXA5C6/a313NI6IE/+Z65MM/oUeUE+NrB
-	ArxeniWU4niPY/U5ecYqrfmhjLMxApT5qbjQ2J+sHXOJib/yucSQytxzf32k8jjb6J31AJH+FtL
-	MLr4SJeuDoCu7srdJ/u6vOrn9PBL6il6WFTud+kpHdVNBba0ilC8FbuIHRFoBQyHgN7hX62ysc2
-	D3myUSKwOcy9uhQUnjlMDW5u8lMArsYckG0AC7Sdxf3SEpSUDa29CdL7Ben+0nwPK81DI1f+tfR
-	gPN+p9IuumpEkBiUPHqa7QnSQ4hkzxhKYr0dI+X2jaxlUkhG8lptVAps5P0Ld4vW+GE0R0QSp//
-	bY7FImKnN4uT+MWNdRbsOf6EsTr3mzvB4ZOBWjTImA+GW5mlqFhEPD64MfhLcAmmgVqSxB0YOHe
-	yf5HZKvZUgmPCX0H3kwzdzXuYzawtivGAsTwObHLO7ehIRLanPST4IfStGUeIALeX95LSf1Tys8
-	vln60SC6aXqH7frupjjnezxPgJ8LmytjZUk9YYE2WIzlHoCagyJSy+IXibLRJa1CEWgrQeShB/j
-	QuWdOQ7QWtUSLzOC8JDHk08EsC/hFZwtGdZ5aFJIGxksnaax9EZYi/Abh475NoZrD5nkAH3iV6i
-	Lypm2Xr7TS5H806XDxXy9YHNSLe4ZIWNHMw6sfzvIaEVluTSkruhDmd7z8oM/vBOizjvMAsRurp
-	s=
-X-Received: by 2002:a05:6000:2b92:b0:493:8847:841b with SMTP id ffacd0b85a97d-4abb400bc12mr48536532f8f.19.1796204062305;
-        Wed, 02 Dec 2026 01:34:22 -0800 (PST)
-Received: from iku.lan ([2a00:23c8:254f:fd01:46f2:a7e1:88ba:8a31])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm76203121f8f.42.2026.12.02.01.34.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:34:22 -0800 (PST)
-From: Prabhakar <prabhakar.csengg@gmail.com>
-X-Google-Original-From: Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-To: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>
-Cc: linux-renesas-soc@vger.kernel.org,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Prabhakar <prabhakar.csengg+renesas@gmail.com>,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: [PATCH net-next v6 15/15] net: dsa: rzn1-a5psw: Add support for RZ/T2H Ethernet switch
-Date: Wed,  2 Dec 2026 09:33:56 +0000
-Message-ID: <20261202093357.15693-16-prabhakar.mahadev-lad.rj@bp.renesas.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+        d=1e100.net; s=20260707; t=1796204075; x=1796808875;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qr+X/52t1WM+yE5bd05gdYpfUXwe5qkk5QA+G8BFnaE=;
+        b=fIyksW0NgCr6NK6a0WBXJ6zGalpGBqve3yPDS6Jasn2aw4VWMZw7suUwkRF50rX8YQ
+         u5j13f0CTS6B1fMiOKlHbEymy3LpSmhTxSDfiXodHx3H0jpjYMdhVikcX5g4e/6S00Hu
+         8oNCQfEl9mi/BHkgzsSXSjyMuJWs0l0BAtkalxptlzyXY02SeMYVK5h1s4PZuUGjlLh0
+         RWhnGH7PDkEgaYm8Ko/Eu067RVcohzfaYwLXmUBU8f/b/skhzTrZmoo+ft/SBjWDEV66
+         j0MJqbt/3FpLeGPbb5/i2uF2nTRF7MbXsTsXgUxFl+0c3Mjpj5y6FhF30TQVmdDU7tgc
+         52sQ==
+X-Forwarded-Encrypted: i=1; AL+hErEbQRdAvLDVPVmiOJGAAnUJyT+/ZzARYi1fxbb2uKBzw3hvGpjdy0HI7xJ8/9C98zjYYFUW3KEYTTnq@vger.kernel.org
+X-Gm-Message-State: APuU4Z+GpQ4TTg1H8adjjTNX0PpMEVpEWrrgKp8dHAHgZ6Z42D/svl//
+	ALvrqgcAUPABTpCi1WTP3gi2aHeBW+SX6ZOydAnFagOWfvuoKSSDL+/TxDU/kILUFqHnhB6xCfa
+	rR+3q8THFdDCqOvHvMATt+tYnCY7UZBry66mhZYbixvbRmXMLVrGOGqz33LeYjEh8
+X-Gm-Gg: AZFdTZdUU+E1GqZaYRXAnUalP1cjKRzupfFqsrBJPA7zcFSJKixGnttYpJ4tRj0ijmP
+	yeeembH5q+9Eh3+NS9nO1fq4yMBti4GtHTWNBXrL9Wu+ktz34vzKxH2QXwPPgzEZCpvpWZQWEOL
+	tu6+10CLxkxJzjAgU0rd0NBaq9RExfjG1ozAzH2CEckzOYHJTxtHFd1oN//B4RaWgMbYRYy1BiA
+	7FaEVdtw5Uks012DpBVRQYT3boDliEf9TzjRNbK3CnW2ORS6wN3rKOFFbKfX1O+aiMK1qrvCpKp
+	O92Yi5aWjATAFd5DT/dm9pb7M+Is5XE3cp3wvsDImnbOIl7UVNkBMH805UZsbQFnMgpo81H30RG
+	hAJhGltfCQ5GaoIMdyYnEIUM5xO5UezOnYODIZ1LZhp/cXu/fB9fSmk8eq846Hjbo0e6mSw==
+X-Received: by 2002:a05:6214:246e:b0:921:7c5a:5791 with SMTP id 6a1803df08f44-9217c5a5808mr588531406d6.1.1796204075253;
+        Wed, 02 Dec 2026 01:34:35 -0800 (PST)
+X-Received: by 2002:a05:6214:246e:b0:921:7c5a:5791 with SMTP id 6a1803df08f44-9217c5a5808mr588531016d6.1.1796204074849;
+        Wed, 02 Dec 2026 01:34:34 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b03723bsm1310453766b.87.2026.12.02.01.34.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 01:34:34 -0800 (PST)
+Message-ID: <e0269bab-47bb-4342-90b5-27c19e28eef7@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 10:34:31 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -121,119 +115,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: qcom: monaco-arduino-monza: Disable ASPM L0s
+ for switch DSP link
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261202-monza_aer_fix-v1-1-2d919e277a31@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261202-monza_aer_fix-v1-1-2d919e277a31@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: 4bBaq4uNQ7fRcVc8m6impwuZ9atz9Zkj
+X-Proofpoint-ORIG-GUID: 4bBaq4uNQ7fRcVc8m6impwuZ9atz9Zkj
+X-Authority-Analysis: v=2.4 cv=F5DC5ahN c=1 sm=1 tr=0 ts=6b0fe62b cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=fmVD6mvdgdatrdQPAe4A:9 a=QEXdDO2ut3YA:10
+ a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzNyBTYWx0ZWRfX8ECSZFteFPg9
+ vjZREiXCBoiQAmAVaAdilOqy5vJQNy60U9vwRcc65FdAitOZsKenGRruiGhXtugjUColNX+WJ5R
+ +d8xSwdDijECYkPnvhwPhm1rRdQMgMDeB9AEzTe8++8MxFlPh/8TxqApgqXiXw1dvC39MLD3m7o
+ pa/FkzzWsxaO4S4Qtth3eR9bKDddQ1ts5z6loUdjtL5Lgz6LuolJ7Sy3BB7vtcuaCfph7yqElYq
+ 4fTSQcxz58vKJ99IygmQJr5q7WDohkDllS/r2pHImwEo3T7JxEMmH6EDIBv7WQMS4fetWrodNO/
+ wPX6fPIjsVDCfs5hhfZzldU5abF+3RlM9BSP8kI5gY+TqT5xQTgLsJWqFVz3h8HWHcW6hi33Tby
+ fOk4sqazZ5B5eZ3VNVoveUMWU2Kd6g392E+VvPcFi+2bH5kfLzjVZV9gXrO5a3PqGpeclyZr3JS
+ sKkO116xaIucsupyYfw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzNyBTYWx0ZWRfX4tj3rHNV+woX
+ kxU6D+vLyppos/AuMPMkmmxo73WdwZt6wqFqAHG3YWQSC6UdP64CGMFg8wONklN2lSMSEavXebx
+ QEFKUFiUsTr1Tl+c89YCBmtI6WLLr94=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 impostorscore=0
+ phishscore=0 priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020037
 
-From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+On 12/2/26 7:57 AM, Krishna Chaitanya Chundru wrote:
+> The link between the PCIe switch downstream port and the USB controller
+> behind it reports a large number of correctable AER errors when ASPM L0s
+> is enabled. With L0s disabled on this link, no errors are seen.
+> 
+> Add the aspm-no-l0s property to the switch downstream port node so that
+> the PCI core doesn't enable L0s for this link.
+> 
+> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+> ---
+>  arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts b/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts
+> index 940a03732eef..611e3c226d83 100644
+> --- a/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts
+> +++ b/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts
+> @@ -549,6 +549,9 @@ pcie@2,0 {
+>  			ranges;
+>  			reg = <0x021000 0x00 0x00 0x00 0x00>;
+>  
+> +			/* L0s on the switch DSP <-> USB link causes AERs */
+> +			aspm-no-l0s;
 
-Add OF match data for the Ethernet switch (ETHSW) found on the Renesas
-RZ/T2H SoC. The ETHSW is based on the same A5PSW IP as the RZ/N1, but
-has a different port configuration and register layout.
+Is this related?
 
-Configure the driver for the RZ/T2H variant with:
-- 4 ports (3 external and 1 management), with the management port
-  at port 3.
-- DSA_TAG_PROTO_RZT2H_ETHSW tagging protocol.
-- A fixed management port frame length of 0x3fff.
-- Pattern matcher register offsets of 0x3f00 and 0x3f40.
-- VLAN_RES fields using VLANID[15:4] and PORTMASK[3:0].
-- 4096 lookup table entries.
-- Keep MAC TX enabled, gating transmission through PORT_ENA.TXENA.
+https://lore.kernel.org/linux-arm-msm/20261112-ik_disable_aspm-v1-1-f43d8ca7703b@oss.qualcomm.com/
 
-Add the renesas,r9a09g077-ethsw compatible string to the OF match
-table. The RZ/N2H SoC uses this compatible as a fallback.
+(please also see my reply there)
 
-Update the Kconfig prompt and help text to reflect support for the
-RZ/T2H and RZ/N2H ETHSW variants.
-
-Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
----
-v6:
-  - Squashed patches #21 and #24 to limit the number of patches in the series
-  - Updated commit message
-v5: https://lore.kernel.org/all/20261120002549.1908299-24-prabhakar.mahadev-lad.rj@bp.renesas.com/
-    https://lore.kernel.org/all/20261120002549.1908299-25-prabhakar.mahadev-lad.rj@bp.renesas.com/
-    https://lore.kernel.org/all/20261120002549.1908299-22-prabhakar.mahadev-lad.rj@bp.renesas.com/
-  - No change
-v4: https://lore.kernel.org/all/20261104182105.1102555-14-prabhakar.mahadev-lad.rj@bp.renesas.com/
-  - No change
-v3: https://lore.kernel.org/all/20261014131906.990077-13-prabhakar.mahadev-lad.rj@bp.renesas.com/
-  - No change
-v2: https://lore.kernel.org/all/20261001154326.754314-12-prabhakar.mahadev-lad.rj@bp.renesas.com/
-  - Added reviewed-by tag
-v1: https://lore.kernel.org/all/20251121113553.2955854-11-prabhakar.mahadev-lad.rj@bp.renesas.com/
----
- drivers/net/dsa/Kconfig      |  9 +++++----
- drivers/net/dsa/rzn1_a5psw.c | 20 ++++++++++++++++++--
- 2 files changed, 23 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/net/dsa/Kconfig b/drivers/net/dsa/Kconfig
-index d62f0cccf13d..5af8bc1a4dce 100644
---- a/drivers/net/dsa/Kconfig
-+++ b/drivers/net/dsa/Kconfig
-@@ -103,13 +103,14 @@ source "drivers/net/dsa/xrs700x/Kconfig"
- source "drivers/net/dsa/realtek/Kconfig"
- 
- config NET_DSA_RZN1_A5PSW
--	tristate "Renesas RZ/N1 A5PSW Ethernet switch support"
--	depends on OF && (ARCH_RZN1 || COMPILE_TEST)
-+	tristate "Renesas RZ/N1 A5PSW and RZ/{T2H,N2H} ETHSW Ethernet switch support"
-+	depends on OF && (ARCH_RENESAS || COMPILE_TEST)
- 	select NET_DSA_TAG_RZN1_A5PSW
- 	select PCS_RZN1_MIIC
- 	help
--	  This driver supports the A5PSW switch, which is embedded in Renesas
--	  RZ/N1 SoC.
-+	  This driver supports the Advanced 5-Port Switch (A5PSW) found on
-+	  Renesas RZ/N1 SoCs, and the Ethernet Switch (ETHSW) found on
-+	  Renesas RZ/T2H and RZ/N2H SoCs.
- 
- config NET_DSA_KS8995
- 	tristate "Micrel KS8995 family 5-ports 10/100 Ethernet switches"
-diff --git a/drivers/net/dsa/rzn1_a5psw.c b/drivers/net/dsa/rzn1_a5psw.c
-index e4fd4425f52e..3114268e009c 100644
---- a/drivers/net/dsa/rzn1_a5psw.c
-+++ b/drivers/net/dsa/rzn1_a5psw.c
-@@ -272,8 +272,9 @@ static void a5psw_phylink_get_caps(struct dsa_switch *ds, int port,
- 	config->mac_capabilities = MAC_1000FD;
- 
- 	if (dsa_is_cpu_port(ds, port)) {
--		/* GMII is used internally and GMAC2 is connected to the switch
--		 * using 1000Mbps Full-Duplex mode only (cf ethernet manual)
-+		/* GMII is used internally and the conduit GMAC (GMAC2 on RZ/N1,
-+		 * GMAC0 on RZ/T2H and RZ/N2H) is connected to the switch using
-+		 * 1000Mbps Full-Duplex mode only (cf ethernet manual)
- 		 */
- 		__set_bit(PHY_INTERFACE_MODE_GMII, intf);
- 	} else {
-@@ -1410,6 +1411,20 @@ static void a5psw_shutdown(struct platform_device *pdev)
- 	platform_set_drvdata(pdev, NULL);
- }
- 
-+static const struct a5psw_of_data rzt2h_of_data = {
-+	.nports = 4,
-+	.npcs = 3,
-+	.cpu_port = 3,
-+	.tag_proto = DSA_TAG_PROTO_RZT2H_ETHSW,
-+	.management_port_fixed_frame_len = 0x3fff,
-+	.rxmatch_config_base = 0x3f00,
-+	.pattern_ctrl_base = 0x3f40,
-+	.vlan_res_vlanid = GENMASK(15, 4),
-+	.vlan_res_portmask = GENMASK(3, 0),
-+	.lk_table_entries = 4096,
-+	.keep_mac_tx_enabled = true,
-+};
-+
- static const struct a5psw_of_data rzn1_of_data = {
- 	.nports = 5,
- 	.npcs = 4,
-@@ -1423,6 +1438,7 @@ static const struct a5psw_of_data rzn1_of_data = {
- };
- 
- static const struct of_device_id a5psw_of_mtable[] = {
-+	{ .compatible = "renesas,r9a09g077-ethsw", .data = &rzt2h_of_data },
- 	{ .compatible = "renesas,rzn1-a5psw", .data = &rzn1_of_data },
- 	{ /* sentinel */ }
- };
--- 
-2.56.1
-
+Konrad
