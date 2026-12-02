@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224227;
-	b=ZAHK6TAk24M/pus3L0wFh6VhNrug8LUyWO2zluxpWfMqPD3qdewgzlYyOhffllhD2grw
-	 Kxvtt76eRzAzG0Gh0JNxgljfyvDpHjViKOVTORw+HZMAY07EmL30A44gXfA0vX5bcKNj7
-	 gkb8xeUG9jSQ2Yqg6tLokQMIaesQSiLGMpwNP8TxuhrsKRcrEYkszU5RjDG4xLeziLFsT
-	 0PruLDcbNG3rVFRdJw6jON8dtZPuMAyr2gkv8mE8+IN/5rieemCPTUGWo1MucBx7Qwyl4
-	 PuHLWUdy4lHe4iWjk25IOxbxDvvQHtO8rcOvz+K1SfjWo9+9mXAx1fHO9QViORPvnBw==
+	t=1796224231;
+	b=W2aVsb9r33eDLEBEpWoM+kMi9np5wCkk+YA8qSorRmd2d/IPwsiccEtuLWzRysXr0x09
+	 UDqcU1XK8OSn9ZkrMIXuSo56990UwxgOi/b18XDlaiXsu/iCnuR/+31HZo11u9k0ECnFj
+	 TezDQX0QRZPFXm/szWLuxbGcFEL/1tf7yFidUwcuV0h4/kxRxc1pBx0LtBLhyINiuHgga
+	 X3AtZjJnv/AeZBmmHkkyOYihw0nvwzXI64IAuq8FYaP0SctE3UU1BhcriNUH7WuFL+szn
+	 /hiOqJIjp/S+98VDkbvLwpZJWfN2+pvoY8le+9lJ5X24hMYCSax6qkHdgLg6QZFvSLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224227;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=Ef/O7jKVGhNIEeocHnoVEX+w/QMBFLqxlCr7HidaIgQ=;
-	b=DkSSHY7qgKdp/UrMSGgqxV3iPJh1mT14b6oUUvIZsjd9uUFaF2Sz6aN/IKNfGmTdry9Y
-	 mVNN1UEi7X/FJnvd4T+pYAaB3kj9RlNR6QUSolHvmQwHk8XdPp3oVqOde8lm3vcDZrKKl
-	 SJGRMZLIgB/Lc5fGb43RgniF7k36tamsrrhlYVq/LV2en1eBw+SZ7+I/1Te41ZutgqiRD
-	 Rw+wW80QLgs7e6UNmE+I8cJxA1sjhzSfKLXirbOE/UQ5Kh+mlqOcGH9vRLA8ufbkKIj45
-	 5wiI3CNj8moKZic3gGostJdJPYyJG9H1mIoBSAaEiS3GhVOctcA/eGwGNmq6d3UCcRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224231;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Qv12zssk84CIVRaMXgU+2VqmGEslMPclbA4+kpi7E8Q=;
+	b=mEdLWMg9IOqDKLop+sNu+dWU941Smmu3JfJUChRn16vLNMpVKrDZKxhgX3LqyCFjHAWe
+	 1RpUd0VPMg60ayGgbSV/AfP8gncBlFKoiWJ8ODm1DfWIxr691AGa2BOt803HbLu1SX/yW
+	 sdpESCQAUidzIZXJCamiIpE+5BfF9/rbQfNySibWVLgIwNVjfzCVBT5fzlNrjXP9zHErH
+	 vDNso5+cN3Md8hfTg+bxGn8RuE0vo1EjKMeWqJWFvy+GoRX/IAz41okhcz5Wr2OeUh1gC
+	 I5CaMAlex6slB0TFu6PeayZDWw3hImNBAxc+6TZJpSZ9XNqkmbKDzLD0BGbXuPjRf4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=h9YtehKZ;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jIUb3CQW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E99606A327
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:10:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10E99606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C0F3606A32C
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:10:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=h9YtehKZ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id C77304E41851;
-	Wed,  2 Dec 2026 15:10:25 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 951DD6075F;
-	Wed,  2 Dec 2026 15:10:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1F9AB11EA1BF4;
-	Wed, 02 Dec 2026 16:10:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796224223; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Ef/O7jKVGhNIEeocHnoVEX+w/QMBFLqxlCr7HidaIgQ=;
-	b=h9YtehKZxUfNejGk15hO5imDxq1otrzPiC1sbk4aNeuK2F7RnjLHPNjRCi0gjlTJt1uyzD
-	8zIf8ngDyJD4zyYgtXA2xYG8otkN8MW0y+Dk5FYcybleoiHeya5TzPZwEEuHx8dhxLFWmk
-	L35pyR+g4x1I3/Y/ndpMfTMXQWK6JzN342Oi98C/G2sP1+SZisJlgf73A0RvgUMHRkwrmA
-	LOo36KjKZSfiE0ymf3psmOnXg0PbTralFga+5QFPHU6GC/reEhxlj6tjqIyxJKsW5JETiX
-	LsNDZk09vhU99A7Mm3mwUZcyXdpu/jibb/RtVmJNKQvswS97dhgMT3a3BJuKvQ==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Wed, 02 Dec 2026 16:08:56 +0100
-Subject: [PATCH v2 11/22] phy: cadence-torrent: use link lane count and
- mlane for DP config
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jIUb3CQW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D88681F0093A;
+	Wed,  2 Dec 2026 15:10:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796224231;
+	bh=Qv12zssk84CIVRaMXgU+2VqmGEslMPclbA4+kpi7E8Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jIUb3CQWWy2NGYPBkF5BmEZVcyoSdIDUtTVMgwxJldgoaAPeSTS29ll7IkDsq6uw8
+	 jdgzokro4DeUUv+eEk47sB0HhVqlvGPxWrqoFjuXNYwMYjKV7TD1pm87EvabcHs6dJ
+	 U5cwYY3dIgAaPEJumcq43gHvwIV6Lsl4mHKL6pQjkq24PNxVwGgakFRnFiO2L2Rsqa
+	 H3As4bcDvO4rPfnoOkmPX1i7PgW85XEMeLdpFGiacf7vgb4BW5nvYi8XqP2UWvgG4F
+	 kaE2o2ZfwuTWs4a4o2nzgrU6ZYnfAyZJGQAMVb7wf1UTTVwGdtugTtpuVvY/dkWrnp
+	 SRM5F/gkraqNQ==
+Message-ID: <sashiko-outbox-246060@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v23 4/6] remoteproc: Add TEE support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arnaud Pouliquen" <arnaud.pouliquen@foss.st.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261202-rproc_tee_v23-b4-v23-4-bac8e36eb405@foss.st.com>
+References: <20261202-rproc_tee_v23-b4-v23-0-bac8e36eb405@foss.st.com>
+ <20261202-rproc_tee_v23-b4-v23-4-bac8e36eb405@foss.st.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 15:10:30 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,512 +59,255 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-phy-cadence-torrent-ng-v2-11-0b493387347b@bootlin.com>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
-In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
- Abhash Kumar Jha <a-kumar2@ti.com>, 
- Thomas Richard <thomas.richard@bootlin.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Last-TLS-Session-Version: TLSv1.3
 
-The dp->lanes field of struct phy_configure_opts_dp is only valid when
-dp->set_lanes is set, but it was used unconditionally when programming
-the PLL clock enable, the PCS lane count, the power-state registers and
-the lane-reset bits. A rate-only or voltage-only reconfiguration could be
-realized based on an invalid lane count.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] remoteproc: tee: missing resource table bounds check in
+  rproc_tee_parse_fw()
+- [Medium] remoteproc: tee: unsafe table_sz update in
+  rproc_tee_find_loaded_rsc_table()
+- [Medium] remoteproc: tee: duplicate firmware release when
+  rproc_tee_parse_fw() fails
+- [Medium] remoteproc: tee: missing session_open checks in
+  rproc_tee_register() and ops
+- [Medium] remoteproc: tee: interruptible lock in rproc_tee_stop() on
+  teardown
+- [Medium] remoteproc: tee: out-of-bounds read in rproc_tee_parse_fw()
+  on truncated table
+- [Low] remoteproc: tee: unlocked rproc_tee_ctx.dev access in
+  rproc_tee_parse_fw()
+--
 
-Split the link lane count into two fields of struct tp_link:
+commit 8c9b0f1db642d51c414b231f4b341810c93277ab
+Author: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
 
-  - max_lanes: the number of lanes available on the link (from
-    cdns,num-lanes, defaulted to DEFAULT_NUM_LANES);
-  - num_lanes: the number of lanes currently in use.
+remoteproc: Add TEE support
 
-tp_dp_verify_config() now validates dp->lanes against max_lanes only
-when set_lanes is set, and otherwise keeps the current num_lanes.
-tp_dp_set_lanes() receives the requested lane count, updates
-link->num_lanes once the lanes are programmed.
+This commit adds a remoteproc TEE client driver that delegates remote
+processor firmware authentication, loading, and lifecycle management to a
+Trusted Application in OP-TEE.
 
-All outgoing per-lane register values are also shifted by the link
-master lane: the PLL enable bits, the PHY_PMA_XCVR_POWER_STATE_REQ lane
-fields, the pma_tx_elec_idle mask and the PHY_RESET lane-reset bits are
-now relative to link->mlane instead of lane 0. The per-lane loops in
-tp_dp_set_lanes() are replaced with single mask compute/apply steps.
+> diff --git a/drivers/remoteproc/remoteproc_tee.c b/drivers/remoteproc/rem=
+oteproc_tee.c
+> new file mode 100644
+> index 0000000000000..a9e9cdb7f6579
+> --- /dev/null
+> +++ b/drivers/remoteproc/remoteproc_tee.c
 
-Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
----
- drivers/phy/cadence/phy-cadence-torrent.c | 222 ++++++++++++++++--------------
- 1 file changed, 115 insertions(+), 107 deletions(-)
+[ ... ]
 
-diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 28627bd23445..6e48c315e6b1 100644
---- a/drivers/phy/cadence/phy-cadence-torrent.c
-+++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -344,8 +344,9 @@ struct tp_link {
- 	struct phy *phy;
- 	struct reset_control *lnk_rst;
- 	enum cdns_torrent_phy_type phy_type;
--	u32 mlane;
--	u32 num_lanes;
-+	u8 mlane;
-+	u8 num_lanes;
-+	u8 max_lanes;
- 	enum cdns_torrent_ssc_mode ssc_mode;
- };
- 
-@@ -610,6 +611,25 @@ static const char *cdns_torrent_get_phy_type(enum cdns_torrent_phy_type phy_type
- 	}
- }
- 
-+static bool tp_dp_is_valid_bit_rate(u32 bit_rate)
-+{
-+	switch (bit_rate) {
-+	case 1620:
-+	case 2430:
-+	case 3240:
-+	case 2160:
-+	case 4320:
-+	case 2700:
-+	case 5400:
-+	case 8100:
-+		return true;
-+	default:
-+		break;
-+	}
-+
-+	return false;
-+}
-+
- /*
-  * Set registers responsible for enabling and configuring SSC, with second and
-  * third register values provided by parameters.
-@@ -972,30 +992,26 @@ static int cdns_torrent_dp_get_pll(struct tp_data *tp_data,
- /*
-  * Enable or disable PLL for selected lanes.
-  */
--static int tp_dptx_set_pll_en(struct tp_data *tp_data, struct tp_link *link,
--			      struct phy_configure_opts_dp *dp, bool enable)
-+static int tp_dptx_set_pll_en(const struct tp_data *tp_data, u32 mlane, u32 num_lanes,
-+			      bool enable)
- {
- 	void __iomem *addr;
--	u32 rd_val, pll_ack_val;
-+	u32 rd_val;
- 	int ret;
- 
--	/*
--	 * Used to determine, which bits to check for or enable in
--	 * PHY_PMA_XCVR_PLLCLK_EN register.
--	 */
--	u32 pll_bits;
-+	/* Used to determine which bits to check for or enable in PHY_PMA_XCVR_PLLCLK_EN reg */
-+	u32 pll_bits = ((1U << num_lanes) - 1) << mlane;
- 	/* Used to enable or disable lanes. */
- 	u32 pll_val;
-+	u32 pll_ack_val;
- 
--	/* Select values of registers and mask, depending on enabled lane count. */
-+	/* Select reg value and mask, depending on enabled lane count. */
- 	pll_val = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_PLLCLK_EN);
- 
- 	if (enable) {
--		pll_bits = ((1 << dp->lanes) - 1);
- 		pll_val |= pll_bits;
- 		pll_ack_val = pll_bits;
- 	} else {
--		pll_bits = ((1 << link->num_lanes) - 1);
- 		pll_val &= (~pll_bits);
- 		pll_ack_val = 0;
- 	}
-@@ -1006,39 +1022,42 @@ static int tp_dptx_set_pll_en(struct tp_data *tp_data, struct tp_link *link,
- 	addr = tp_data->base + PHY_PMA_XCVR_PLLCLK_EN_ACK;
- 	ret = readl_poll_timeout(addr, rd_val, (rd_val & pll_bits) == pll_ack_val, 0,
- 				 POLL_TIMEOUT_US);
-+	if (ret < 0) {
-+		dev_err(tp_data->dev, "timeout waiting for link PLL clock enable ack\n");
-+		return ret;
-+	}
-+
- 	ndelay(100);
--	return ret;
-+	return 0;
- }
- 
--static int tp_dptx_set_power_state(struct tp_data *tp_data, struct tp_link *link,
--				   u32 num_lanes, enum phy_powerstate powerstate)
-+static int tp_dptx_set_power_state(const struct tp_data *tp_data, u32 mlane, u32 num_lanes,
-+				   enum phy_powerstate powerstate)
- {
--	/* Register value for power state for a single byte. */
- 	void __iomem *addr;
--	u32 value_part, i;
-+	u32 value_part;
- 	u32 value = 0;
- 	u32 mask = 0;
- 	u32 read_val;
- 	int ret;
- 
- 	switch (powerstate) {
--	case (POWERSTATE_A0):
-+	case POWERSTATE_A0:
- 		value_part = 0x01U;
- 		break;
--	case (POWERSTATE_A2):
-+	case POWERSTATE_A2:
- 		value_part = 0x04U;
- 		break;
-+	case POWERSTATE_A3:
- 	default:
--		/* Powerstate A3 */
- 		value_part = 0x08U;
- 		break;
- 	}
- 
- 	/* Select values of registers and mask, depending on enabled lane count. */
--
--	for (i = 0; i < num_lanes; i++) {
--		value |= (value_part << PHY_POWER_STATE_LN(i));
--		mask |= (PMA_XCVR_POWER_STATE_REQ_LN_MASK << PHY_POWER_STATE_LN(i));
-+	for (u32 i = 0; i < num_lanes; ++i) {
-+		value |= value_part << PHY_POWER_STATE_LN(mlane + i);
-+		mask |= PMA_XCVR_POWER_STATE_REQ_LN_MASK << PHY_POWER_STATE_LN(mlane + i);
- 	}
- 
- 	/* Set power state A<n>. */
-@@ -1073,7 +1092,7 @@ static int tp_dptx_wait_pma_cmn_ready(const struct tp_data *tp_data)
- 	return 0;
- }
- 
--static int tp_dp_run(struct tp_data *tp_data, struct tp_link *link, u32 num_lanes)
-+static int tp_dp_run(struct tp_data *tp_data, struct tp_link *link)
- {
- 	void __iomem *addr;
- 	unsigned int read_val;
-@@ -1092,11 +1111,11 @@ static int tp_dp_run(struct tp_data *tp_data, struct tp_link *link, u32 num_lane
- 
- 	ndelay(100);
- 
--	ret = tp_dptx_set_power_state(tp_data, link, num_lanes, POWERSTATE_A2);
-+	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A2);
- 	if (ret)
- 		return ret;
- 
--	ret = tp_dptx_set_power_state(tp_data, link, num_lanes, POWERSTATE_A0);
-+	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A0);
- 
- 	return ret;
- }
-@@ -1190,7 +1209,7 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
- 		/* PMA common configuration 100MHz */
- 		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, dp->link_rate, dp->ssc);
- 
--	cdns_torrent_dp_pma_cmn_rate(tp_data, link, dp->link_rate, dp->lanes);
-+	cdns_torrent_dp_pma_cmn_rate(tp_data, link, dp->link_rate, link->num_lanes);
- 
- 	/* Enable the associated PLL (cmn_pll0_en or cmn_pll1_en) */
- 	tp_reg_set_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
-@@ -1207,56 +1226,46 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
- /*
-  * Verify, that parameters to configure PHY with are correct.
-  */
--static int tp_dp_verify_config(struct tp_link *link, struct phy_configure_opts_dp *dp)
-+static int tp_dp_verify_config(const struct tp_link *link,
-+			       const struct phy_configure_opts_dp *dp)
- {
--	u8 i;
-+	u32 num_lanes;
- 
- 	/* If changing link rate was required, verify it's supported. */
- 	if (dp->set_rate) {
--		switch (dp->link_rate) {
--		case 1620:
--		case 2160:
--		case 2430:
--		case 2700:
--		case 3240:
--		case 4320:
--		case 5400:
--		case 8100:
--			/* valid bit rate */
--			break;
--		default:
-+		if (!tp_dp_is_valid_bit_rate(dp->link_rate))
- 			return -EINVAL;
--		}
- 	}
- 
- 	/* Verify lane count. */
--	switch (dp->lanes) {
--	case 1:
--	case 2:
--	case 4:
--		/* valid lane count. */
--		break;
--	default:
--		return -EINVAL;
-+	if (dp->set_lanes) {
-+		switch (dp->lanes) {
-+		case 1:
-+		case 2:
-+		case 4:
-+			/* valid lane count. */
-+			break;
-+		default:
-+			return -EINVAL;
-+		}
-+
-+		/* Check against actual number of PHY's lanes. */
-+		if (dp->lanes > link->max_lanes)
-+			return -EINVAL;
-+
-+		num_lanes = dp->lanes;
-+	} else {
-+		num_lanes = link->num_lanes;
- 	}
- 
--	/* Check against actual number of PHY's lanes. */
--	if (dp->lanes > link->num_lanes)
--		return -EINVAL;
--
--	/*
--	 * If changing voltages is required, check swing and pre-emphasis
--	 * levels, per-lane.
--	 */
-+	/* If changing voltages is required, check swing and pre-emphasis levels, per-lane. */
- 	if (dp->set_voltages) {
- 		/* Lane count verified previously. */
--		for (i = 0; i < dp->lanes; i++) {
-+		for (u32 i = 0; i < num_lanes; ++i) {
- 			if (dp->voltage[i] > 3 || dp->pre[i] > 3)
- 				return -EINVAL;
- 
--			/* Sum of voltage swing and pre-emphasis levels cannot
--			 * exceed 3.
--			 */
-+			/* Sum of voltage swing and pre-emphasis levels cannot exceed 3. */
- 			if (dp->voltage[i] + dp->pre[i] > 3)
- 				return -EINVAL;
- 		}
-@@ -1286,58 +1295,53 @@ static void cdns_torrent_dp_set_a0_pll(struct tp_data *tp_data,
- }
- 
- /* Configure lane count as required. */
--static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *link,
--			   struct phy_configure_opts_dp *dp)
-+static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *link, u32 num_lanes)
- {
--	u32 value, i;
-+	u32 pma_tx_elec_idle_mask;
-+	u32 used_lane_mask;
-+	u32 all_lane_mask;
-+	u32 value;
-+	u32 mlane = link->mlane;
- 	int ret;
--	u8 lane_mask = (1 << dp->lanes) - 1;
--	u8 pma_tx_elec_idle_mask = 0;
--	u32 clane = link->mlane;
- 
--	lane_mask <<= clane;
-+	used_lane_mask = ((1U << num_lanes) - 1) << mlane;
-+	all_lane_mask = ((1U << link->max_lanes) - 1) << mlane;
- 
- 	value = tp_reg_dptx_read(tp_data, PHY_RESET);
-+
- 	/* clear pma_tx_elec_idle_ln_* bits. */
--	pma_tx_elec_idle_mask = ((1 << link->num_lanes) - 1) << clane;
--
-+	pma_tx_elec_idle_mask = ((1U << link->max_lanes) - 1) << mlane;
- 	pma_tx_elec_idle_mask <<= PMA_TX_ELEC_IDLE_SHIFT;
- 
- 	value &= ~pma_tx_elec_idle_mask;
- 
- 	/* Assert pma_tx_elec_idle_ln_* for disabled lanes. */
--	value |= ((~lane_mask) << PMA_TX_ELEC_IDLE_SHIFT) &
--		 pma_tx_elec_idle_mask;
-+	value |= ((~used_lane_mask) << PMA_TX_ELEC_IDLE_SHIFT) & pma_tx_elec_idle_mask;
- 
- 	tp_reg_dptx_write(tp_data, PHY_RESET, value);
- 
- 	/* reset the link by asserting master lane phy_l0*_reset_n low */
--	tp_reg_dptx_write(tp_data, PHY_RESET,
--			      value & (~(1 << clane)));
-+	value &= ~(1U << mlane);
-+	tp_reg_dptx_write(tp_data, PHY_RESET, value);
- 
- 	/*
--	 * Assert lane reset on unused lanes and master lane so they remain in reset
--	 * and powered down when re-enabling the link
-+	 * Assert lane reset on unused lanes and master lane so they remain in
-+	 * reset and powered down when re-enabling the link
- 	 */
--	for (i = 0; i < link->num_lanes; i++)
--		value &= (~(1 << (clane + i)));
--
--	for (i = 1; i < link->num_lanes; i++)
--		value |= ((1 << (clane + i)) & lane_mask);
--
-+	value &= ~all_lane_mask;
-+	value |= used_lane_mask;
-+	value &= ~(1U << mlane);
- 	tp_reg_dptx_write(tp_data, PHY_RESET, value);
- 
--	cdns_torrent_dp_set_a0_pll(tp_data, link, dp->lanes);
--
--	/* release phy_l0*_reset_n based on used laneCount */
--	for (i = 0; i < link->num_lanes; i++)
--		value &= (~(1 << (clane + i)));
--
--	for (i = 0; i < link->num_lanes; i++)
--		value |= ((1 << (clane + i)) & lane_mask);
-+	cdns_torrent_dp_set_a0_pll(tp_data, link, link->max_lanes);
- 
-+	/* release master lane reset */
-+	value |= 1 << mlane;
- 	tp_reg_dptx_write(tp_data, PHY_RESET, value);
- 
-+	/* update the number of used lanes */
-+	link->num_lanes = num_lanes;
-+
- 	/* Wait, until PHY gets ready after releasing PHY reset signal. */
- 	ret = tp_dptx_wait_pma_cmn_ready(tp_data);
- 	if (ret)
-@@ -1347,10 +1351,10 @@ static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *link,
- 
- 	/* release pma_xcvr_pllclk_en_ln_*, only for the master lane */
- 	value = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_PLLCLK_EN);
--	value |= (1 << clane);
-+	value |= 1 << mlane;
- 	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_PLLCLK_EN, value);
- 
--	ret = tp_dp_run(tp_data, link, dp->lanes);
-+	ret = tp_dp_run(tp_data, link);
- 
- 	return ret;
- }
-@@ -1361,10 +1365,10 @@ static int tp_dp_set_rate(struct tp_data *tp_data, struct tp_link *link,
- {
- 	int ret;
- 
--	ret = tp_dptx_set_power_state(tp_data, link, dp->lanes, POWERSTATE_A3);
-+	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A3);
- 	if (ret)
- 		return ret;
--	ret = tp_dptx_set_pll_en(tp_data, link, dp, false);
-+	ret = tp_dptx_set_pll_en(tp_data, link->mlane, link->max_lanes, false);
- 	if (ret)
- 		return ret;
- 	ndelay(200);
-@@ -1374,13 +1378,13 @@ static int tp_dp_set_rate(struct tp_data *tp_data, struct tp_link *link,
- 		return ret;
- 	ndelay(200);
- 
--	ret = tp_dptx_set_pll_en(tp_data, link, dp, true);
-+	ret = tp_dptx_set_pll_en(tp_data, link->mlane, link->num_lanes, true);
- 	if (ret)
- 		return ret;
--	ret = tp_dptx_set_power_state(tp_data, link, dp->lanes, POWERSTATE_A2);
-+	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A2);
- 	if (ret)
- 		return ret;
--	ret = tp_dptx_set_power_state(tp_data, link, dp->lanes, POWERSTATE_A0);
-+	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A0);
- 	if (ret)
- 		return ret;
- 	ndelay(900);
-@@ -1435,7 +1439,7 @@ static int tp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
- 	}
- 
- 	if (opts->dp.set_lanes) {
--		ret = tp_dp_set_lanes(tp_data, link, &opts->dp);
-+		ret = tp_dp_set_lanes(tp_data, link, opts->dp.lanes);
- 		if (ret) {
- 			dev_err(&phy->dev, "tp_dp_set_lanes failed\n");
- 			return ret;
-@@ -1587,7 +1591,7 @@ static int cdns_torrent_dp_start(struct tp_data *tp_data, struct tp_link *link,
- 	if (ret)
- 		return ret;
- 
--	ret = tp_dp_run(tp_data, link, link->num_lanes);
-+	ret = tp_dp_run(tp_data, link);
- 
- 	return ret;
- }
-@@ -2525,6 +2529,7 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 	struct tp_data *tp_data;
- 	struct device *dev = &pdev->dev;
- 	struct phy_provider *phy_provider;
-+	u32 num_lanes = DEFAULT_NUM_LANES;
- 	const struct cdns_torrent_data *data;
- 	struct device_node *child;
- 	int ret, subnodes, node = 0, i;
-@@ -2582,6 +2587,7 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 
- 	for_each_available_child_of_node(dev->of_node, child) {
- 		struct phy *gphy;
-+		u32 mlane;
- 
- 		/* PHY subnode name must be 'phy'. */
- 		if (!(of_node_name_eq(child, "phy")))
-@@ -2596,14 +2602,15 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 			goto put_lnk_rst;
- 		}
- 
--		if (of_property_read_u32(child, "reg",
--					 &tp_data->links[node].mlane)) {
-+		if (of_property_read_u32(child, "reg", &mlane)) {
- 			dev_err(dev, "%s: No \"reg\"-property.\n",
- 				child->full_name);
- 			ret = -EINVAL;
- 			goto put_child;
- 		}
- 
-+		tp_data->links[node].mlane = mlane;
-+
- 		if (of_property_read_u32(child, "cdns,phy-type", &phy_type)) {
- 			dev_err(dev, "%s: No \"cdns,phy-type\"-property.\n",
- 				child->full_name);
-@@ -2639,10 +2646,11 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 			goto put_child;
- 		}
- 
--		tp_data->links[node].num_lanes = DEFAULT_NUM_LANES;
--		of_property_read_u32(child, "cdns,num-lanes", &tp_data->links[node].num_lanes);
-+		of_property_read_u32(child, "cdns,num-lanes", &num_lanes);
-+		tp_data->links[node].num_lanes = num_lanes;
-+		tp_data->links[node].max_lanes = num_lanes;
- 
--		total_num_lanes += tp_data->links[node].num_lanes;
-+		total_num_lanes += num_lanes;
- 
- 		/* Get SSC mode */
- 		tp_data->links[node].ssc_mode = NO_SSC;
+> +int rproc_tee_parse_fw(struct rproc *rproc, const struct firmware *fw)
+> +{
+> +	phys_addr_t rsc_table;
+> +	void *rsc_va;
+> +	size_t table_sz;
+> +	int ret;
+> +
+> +	if (!rproc)
+> +		return -EINVAL;
+> +
+> +	/* We need first to Load the firmware, to be able to get the resource t=
+able. */
+> +	ret =3D rproc_tee_load_fw(rproc, fw);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D rproc_tee_get_loaded_rsc_table(rproc, &rsc_table, &table_sz);
+> +	if (ret)
+> +		goto release_fw;
+> +
+> +	/* A missing resource table is valid for some firmware images. */
+> +	if (!table_sz) {
+> +		rproc->table_ptr =3D NULL;
+> +		rproc->table_sz =3D 0;
+> +		return 0;
+> +	}
+> +
+> +	/*
+> +	 * We assume here that the memory mapping is the same between the TEE
+> +	 * and Linux kernel contexts. Else a new TEE remoteproc service could be
+> +	 * needed to get a copy of the resource table.
+> +	 */
+> +	rsc_va =3D memremap(rsc_table, table_sz, MEMREMAP_WC);
+> +	if (!rsc_va) {
+> +		dev_err(rproc_tee_ctx.dev, "Unable to map memory region: %pa+%zx\n",
+> +			&rsc_table, table_sz);
+> +		ret =3D -ENOMEM;
+> +		goto release_fw;
+> +	}
 
--- 
-2.56.1
+[Severity: Low]
+Is rproc_tee_ctx.dev safe to read here without holding ctx_lock?
+rproc_tee_remove() clears rproc_tee_ctx.dev under ctx_lock, so logging with
+&rproc->dev instead avoids a race if the TEE device unbinds concurrently.
 
+> +
+> +	/*
+> +	 * Create a copy of the resource table to have the same behavior as the
+> +	 * ELF loader. This cached table will be used by the remoteproc core
+> +	 * after the remoteproc stops to free resources and for crash recovery
+> +	 * to reapply the settings.
+> +	 * The cached table will be freed by the remoteproc core.
+> +	 */
+> +	rproc->cached_table =3D kmemdup(rsc_va, table_sz, GFP_KERNEL);
+> +	memunmap(rsc_va);
+> +
+> +	if (!rproc->cached_table) {
+> +		ret =3D -ENOMEM;
+> +		goto release_fw;
+> +	}
+
+[Severity: Medium]
+Should rproc_tee_parse_fw() validate the resource table header and offset
+array against table_sz the way find_table() in remoteproc_elf_loader.c does?
+In addition, rproc_tee_get_loaded_rsc_table() checks pa > PHYS_ADDR_MAX and
+rproc_u64_fit_in_size_t(size) separately without checking whether pa + size
+overflows before memremap().
+
+> +
+> +	rproc->table_ptr =3D rproc->cached_table;
+> +	rproc->table_sz =3D table_sz;
+
+[Severity: Medium]
+Can setting rproc->table_ptr and rproc->table_sz without checking that
+table_sz covers sizeof(struct resource_table) and struct_size(table, offset,
+table->num) cause an out-of-bounds slab read of rproc->cached_table?
+
+When rproc_fw_boot() subsequently runs rproc_handle_resources(),
+rsc_table_for_each_entry() reads table->num and table->offset[i] before
+checking individual entry offsets against table_sz:
+
+include/linux/rsc_table.h:rsc_table_for_each_entry() {
+	...
+	for (i =3D 0; i < table->num; i++) {
+		u32 offset =3D table->offset[i];
+	...
+}
+
+> +
+> +	return 0;
+> +
+> +release_fw:
+> +	rproc_tee_release_fw(rproc);
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Does calling rproc_tee_release_fw() here release the firmware twice when
+rproc_tee_parse_fw() fails?
+
+When rproc_parse_fw() returns an error to rproc_fw_boot(), rproc_boot() also
+calls rproc_release_fw(rproc) on its error path, invoking
+TA_RPROC_CMD_RELEASE_FW a second time.
+
+[ ... ]
+
+> +struct resource_table *rproc_tee_find_loaded_rsc_table(struct rproc *rpr=
+oc,
+> +						       const struct firmware *fw)
+> +{
+> +	phys_addr_t rsc_table;
+> +	size_t table_sz;
+> +	int ret;
+> +
+> +	ret =3D rproc_tee_get_loaded_rsc_table(rproc, &rsc_table, &table_sz);
+> +	if (ret)
+> +		return NULL;
+> +
+> +	rproc->table_sz =3D table_sz;
+> +	if (!table_sz)
+> +		return NULL;
+> +
+> +	/*
+> +	 * At this step the memory area that contains the resource table should
+> +	 * have been registered by the remote proc platform driver and allocated
+> +	 * by rproc_alloc_registered_carveouts().
+> +	 */
+> +	return rproc_pa_to_va(rproc, rsc_table, table_sz, NULL);
+> +}
+
+[Severity: Medium]
+Can overwriting rproc->table_sz here trigger a NULL pointer dereference or
+out-of-bounds read in rproc_start()?
+
+Right after rproc_find_loaded_rsc_table() returns a non-NULL pointer,
+rproc_start() runs:
+
+drivers/remoteproc/remoteproc_core.c:rproc_start() {
+	...
+	loaded_table =3D rproc_find_loaded_rsc_table(rproc, fw);
+	if (loaded_table) {
+		memcpy(loaded_table, rproc->cached_table, rproc->table_sz);
+		rproc->table_ptr =3D loaded_table;
+	}
+	...
+}
+
+During crash recovery, rproc_boot_recovery() reloads the firmware image and
+calls rproc_start() directly without re-running rproc_parse_fw().  If the n=
+ew
+table_sz is larger than the rproc->cached_table allocated at initial boot (=
+or
+non-zero when initial boot had no resource table and left rproc->cached_tab=
+le
+NULL), memcpy() reads past rproc->cached_table or dereferences NULL.  Updat=
+ing
+rproc->table_sz before rproc_pa_to_va() also leaves rproc->table_sz out of
+sync with rproc->cached_table if rproc_pa_to_va() returns NULL.
+
+[ ... ]
+
+> +int rproc_tee_stop(struct rproc *rproc)
+> +{
+> +	struct tee_param param[MAX_TEE_PARAM_ARRAY_MEMBER];
+> +	struct rproc_tee *trproc;
+> +	struct tee_ioctl_invoke_arg arg;
+> +	int ret;
+> +
+> +	ret =3D mutex_lock_interruptible(&ctx_lock);
+> +	if (ret)
+> +		return ret;
+
+[Severity: Medium]
+Should rproc_tee_stop() use uninterruptible mutex_lock(&ctx_lock) like the
+other teardown paths?
+
+If a signal is pending when rproc_start() rolls back after a subdevice start
+failure (or when rproc_del() shuts down the remote processor during
+rproc_tee_unregister()), mutex_lock_interruptible() returns -EINTR without
+sending TA_RPROC_CMD_STOP.  rproc_start() ignores the return value of
+rproc->ops->stop(), so rproc_fw_boot() and rproc_boot() proceed to free
+carveouts and call rproc_tee_release_fw() while the remote processor is sti=
+ll
+running.
+
+[ ... ]
+
+> +	list_add(&trproc->node, &rproc_tee_ctx.rproc_list);
+> +	mutex_unlock(&ctx_lock);
+> +
+> +	ret =3D rproc_add(rproc);
+> +	if (ret)
+> +		goto del_trproc;
+> +
+> +	return 0;
+
+[Severity: Medium]
+What happens if rproc_tee_remove() runs while ctx_lock is dropped across
+rproc_add(), or if the TEE driver re-probes while a previously registered
+trproc remains on rproc_tee_ctx.rproc_list?
+
+If rproc_tee_remove() runs during rproc_add(), it closes trproc->session_id
+and sets trproc->session_open =3D false, but rproc_tee_register() still ret=
+urns
+0 with a closed session.  Furthermore, because rproc_tee_remove() leaves
+registered entries on rproc_tee_ctx.rproc_list with session_open =3D false,=
+ if
+rproc_tee_probe() later repopulates rproc_tee_ctx.dev and
+rproc_tee_ctx.tee_ctx, neither rproc_to_trproc() nor the TEE command helpers
+check trproc->session_open before invoking tee_client_invoke_func() with the
+stale session_id.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-rproc_tee_=
+v23-b4-v23-0-bac8e36eb405@foss.st.com?part=3D4
