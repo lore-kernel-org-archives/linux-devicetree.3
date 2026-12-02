@@ -1,68 +1,142 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227346;
-	b=XpbzrAfgqBsyIIHvGSfguKeGR1IrCMHHI1pW4sEF3W9lzqg6YGO0SCELpltaoOiNptQL
-	 sx7tk1WkR8NoO+E6zG/nC5qm1DgiHudqCk7jHIU8XcKI8wlwWLtzqtbehxZPZLnfYZ580
-	 oZK0WDLW0Dvl8VJp8m7EoIRjVgdzivJgL03TVMrhcAWqxd0Cw+rwzBbFSMXlJci3fQRRb
-	 yhXxCVEeSgqFewoMujikDEXOOFkY/PXUJEJ5igXXWMvrtjX92TBrhtCNKHraUHRB2YVPt
-	 g+3W39UH8wEzuhePMKll3j3pwuLgzRhSvi15Nnh0JssdXuy3vz/Y1MH+hAnuTu4cX3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227346;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=SQyTUkxaLcyHVB0aOLpddwWglRtmY+RoxocpRb/dWBg=;
-	b=RuSLZXWOwKU/4l8v1X0STJtRZArDWdtLQgzu2lqMEcotqSjuZfzJxlabYXrxBrfLNpiJ
-	 9VOUnVpW6AeDgf6QDMTHJ3wTCW3OTItWBLTMJAgSGOOBCpXFPZTKVHabFCC0lx5Pl/nN4
-	 g1CmfPsVWmIiFTh95pjQmqk7iN7wtj2JjU6bJs+IwxmTp6Ym3zMESyTINMupwwn51i7C2
-	 LQLCfzUn4gc3MZ6WcE2ZnnK0UD2D5Y1EcU/M2OYpSDyVJb0d5NkDO0J4gwoXtbm5aqCCz
-	 z2fX0GXonXsmFKYvnx5wckBlvYHLxMkYzh2mVeT11rfB0LcRms4EVmHZLh4AHtlqHhg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=crE8ia77;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.67
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796227425;
+	b=5Jp0rwHUfVzeWhAFsdq/8rDcEG46ElW8aHfV5vBBd/tDqP4iAHscgfMe6diBxw8xzGf2
+	 CNPYPbSmnYNRJTNDW4ZQ6HnCvGlDpFGAo2ya+XMUH1Boya3FLoJOX4hrOtfYlxSrIH7bN
+	 HtrjA0mmBEcff3l67GyHft586rA8fzb2Dq/l9mH1wWxeOKPtz1tVzGC8nc2JlwXpiYOMd
+	 Y4fDTv9qC3cQ8uPM2vgQD/GzvUE6bcRydeCdc/5qvyIZOe8lSRJyasoAm14ejbNGEQ3i+
+	 7bBBDyYqYuYMv7hBOAMlb3yvs7XF8Xhtl9oaKVbk4HaULGi2ltXHKgz/GR2vqZHcHaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796227425;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=47aFXBMgRaP7jFjV40aOlhqwwaKxBifiEfbS6iC6VF8=;
+	b=y5z+nwG61686XjLYHTqf85dvhmTd+yhCMxjgBSSTTm/Oe1LBcpPB2yl3t4efhtGH5Oe2
+	 yYcaNBXqdGsyMl8BCRYDufEQc093M2AcEZj1cFVw5y5ULutgyUowJfz/G6C6RcGxT/b/b
+	 TvZnO+2W3j9oAX1W41q32WBNTLnwtVZxB18UnRsrkpLLado3TUsEgHxnllTxiP9hp5oH9
+	 QitNMI6erOivFzZZnMFji4EXUhzShXgT3/0LEpOW73qrWsaIIj9LN3T1wgN0w2FjsjxrQ
+	 5j/Syg74q4kQ7oQIhpgPsg/mne35A/t8d7wHmw9kF+zPwt0TPFlW1LEPgHFQTLM5DLg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ENExGV1W;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.67
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010067.outbound.protection.outlook.com [52.101.201.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB34606A33A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 16:02:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB34606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C73F606A31A;
+	Wed,  2 Dec 2026 16:03:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C73F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=crE8ia77
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id CDD631A18DE;
-	Wed,  2 Dec 2026 16:02:22 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9BDB66075F;
-	Wed,  2 Dec 2026 16:02:22 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9750611EA1C42;
-	Wed, 02 Dec 2026 17:02:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796227342; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=SQyTUkxaLcyHVB0aOLpddwWglRtmY+RoxocpRb/dWBg=;
-	b=crE8ia77HU3GQDhteB0qHiZKcwetDwDl9OPi/iELFyx/46TBjf8KoNU1bVPksT3Mt429v/
-	iBTuBtlP7C1OZt5pGvXWN2jvWxJf6fKaSsk8d3ho0U9EXrZondPP2kV7kHM/lehqaQ7vYL
-	hOjg05tZ/ChiprCUHbqQyPh7tp6Bx2bXDbSaZ6kCZ4lzV3eGfKAOXcAVZ/THJbR3aBvSi+
-	Dr7fkHZ6cZ9B4FJdpBFmh2mkvDxsxDPPTomHLMj4Ihw9+sggyC6veMjs1426zcas4njFnN
-	C17WMpAfo7Kz37Ebfw57ig20aqog4AMuV6vOCd9oE3qQrGchHKGaSEpMF5woOg==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, linux-phy@lists.infradead.org,
- robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org,
- neil.armstrong@linaro.org, olteanv@gmail.com
-Subject: Re: [PATCH 4/4] phy: cadence-torrent: rewrite Torrent PHY driver
-Date: Wed, 02 Dec 2026 17:02:18 +0100
-Message-ID: <5K7Md9-NTQeBZUihR_WipA@bootlin.com>
-In-Reply-To: <sashiko-outbox-225247@kernel.org>
-References:
- <20261120-phy-cadence-torrent-ng-v1-0-da2db7125cd7@bootlin.com>
- <20261120-phy-cadence-torrent-ng-v1-4-da2db7125cd7@bootlin.com>
- <sashiko-outbox-225247@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ENExGV1W
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fy1bYGsBWYXYtaBkbKFScTytTmbvrWeBVX/QXC2stuAZurKgksZNAJEi/WQ2dN31dVYGbBtmv79ansyy4sxTxeFXQRH24/IB5nR//rm8hxYcS7Rfv+s3Z/hlvTAqbaKH4fCbHmO0YQTSzOAj1uWZ+84yerkaWMAvSC93KnWEzZ0M6v9YcL3eRWBK4KKaWX+KOxF2yjjw9/R/kCa875oXdH5akqNk2THYpcCVy+zfhk4vSd7/kZI363vbG3m5l21BCeZrvCRqswwa8u0nYWMjrgyfjc8DUm0in0GnMLkooLrWxLK+oH/H9Jj+4+N9FnCB2X50el6CwDrYlOijI8Vspg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=47aFXBMgRaP7jFjV40aOlhqwwaKxBifiEfbS6iC6VF8=;
+ b=TlDn0kyrp4iQRU8bNUPVC9856HXhH+cqQ96o7KjKwgC52qUFTL5mSIzNYBw0w4qEnBOWBnLOyhyZkpRNzS3u+rqu53RTM0TDV6gFCnyJAqZd2cl0m7Tem0v3+mWPcGjK9qpE7Df3a0pgVsfRp0OfSH+Od6odIIcvX3TyT094NtjxRee3e8r7k98GunYDheh4yyyClkJPuwyRAprzNzStj2SwgBWNa5MsdUoSa5tReD8uKmg47gWav89tUnBXxTrVFt6cGcwsB3sEhLIDNbbW2nlk1XGa3EYUepXimzJ/lKqpLhi/SjvlkVfavKhVbm/NJt4MZMs82Y7Xg184rj039w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=47aFXBMgRaP7jFjV40aOlhqwwaKxBifiEfbS6iC6VF8=;
+ b=ENExGV1W3C8PkhXNU38TUrkjlnKKgGiY/bIQgqTX6ZeFyJDb+gotCLaKfKgi2tXIkBNB5JrFRSdNeTaqrNpfYkRWbfm6jcjFb/Ygnw5eAzYDh7tcY8ey5xErs/ylzLqSbAArGxzJ69iXGAg8O8JR5wLo6t4CCn9F3ndk0rq7G4o=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DS5PR12MB052986.namprd12.prod.outlook.com (2603:10b6:8:47e::11)
+ by CY5PR12MB6454.namprd12.prod.outlook.com (2603:10b6:930:36::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
+ 2026 16:03:27 +0000
+Received: from DS5PR12MB052986.namprd12.prod.outlook.com
+ ([fe80::4e51:5777:a687:af48]) by DS5PR12MB052986.namprd12.prod.outlook.com
+ ([fe80::4e51:5777:a687:af48%3]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
+ 16:03:25 +0000
+Message-ID: <aa40f287-a123-4450-8561-d5c3b67f00f7@amd.com>
+Date: Wed, 2 Dec 2026 17:03:12 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] dt-bindings: xilinx: Remove description for hwicap IP
+To: Rob Herring <robh@kernel.org>,
+ Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+Cc: krzk+dt@kernel.org, conor+dt@kernel.org, arnd@arndb.de,
+ gregkh@linuxfoundation.org, Aravind.Thokala@amd.com,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, git@amd.com
+References: <20261201101002.336643-1-radhey.shyam.pandey@amd.com>
+ <20261201101002.336643-3-radhey.shyam.pandey@amd.com>
+ <20261202152906.GA2712594-robh@kernel.org>
+Content-Language: en-US
+From: Michal Simek <michal.simek@amd.com>
+Autocrypt: addr=michal.simek@amd.com; keydata=
+ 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
+ mpwx1d8=
+In-Reply-To: <20261202152906.GA2712594-robh@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: VIVP296CA0041.AUTP296.PROD.OUTLOOK.COM
+ (2603:10a6:800:356::6) To DS5PR12MB052986.namprd12.prod.outlook.com
+ (2603:10b6:8:47e::11)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,905 +146,96 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
-
-On Friday, November 20, 2026 at 2:33=E2=80=AFPM, sashiko-bot@kernel.org wro=
-te:
-> Thank you for your contribution! Sashiko AI review found 14 potential
-> issues to consider:
-> - [High] phy: cadence-torrent: 32-bit shift overflow in
->   tp_write_pll_regs()
-> - [High] phy: cadence-torrent: CDB register access before apb_rst
->   deassertion
-> - [High] phy: cadence-torrent: DP init and configure break cdns-mhdp8546
->   consumer
-> - [High] phy: cadence-torrent: missing mlane shift in
->   tp_dptx_set_pll_en() and lanes
-> - [High] phy: cadence-torrent: nb_phy_on underflow in tp_phy_off() when
->   preconfigured
-> - [High] phy: cadence-torrent: tp_resume_noirq() leaves active links
->   held in reset
-> - [Medium] phy: cadence-torrent: REV_R110 enum typo in
->   tp_write_pll_cp_padj()
-> - [Medium] phy: cadence-torrent: unreachable FBR mode in
->   tp_calc_pcie_pll_fb_div_mode()
-> - [Medium] phy: cadence-torrent: stale SSC and divider regs in
->   tp_write_pll_regs()
-> - [Medium] phy: cadence-torrent: unbalanced clk disable in
->   tp_phy_cleanup()
-> - [Medium] phy: cadence-torrent: skipped refclk check in
->   tp_ref_clks_init()
-> - [Medium] phy: cadence-torrent: missed PCIe ML flag in
->   tp_check_multiple_pcie_links()
-> - [Medium] phy: cadence-torrent: rejected standard swap with clk1 in
->   tp_find_link_cfg()
-> - [Medium] phy: cadence-torrent: unchecked tp_dp_run() and missing reset
->   rollback
-> --
->=20
-> commit 3480ec972d0cd2d542d547f1d45d7f4f38415bc8
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: rewrite Torrent PHY driver
->=20
-> This commit rewrites the Cadence Torrent PHY driver to compute clock and
-> PLL register values at runtime and look up remaining protocol, revision,
-> and process-node register settings per register instead of using static
-> register tables.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 1e178aa2ffd76..74a65f0f4b242 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
->=20
-> [ ... ]
->=20
-> > @@ -394,5453 +515,4629 @@ enum phy_powerstate {
-> >  	POWERSTATE_A3 =3D 3,
-> >  };
-> > =20
-> > +static const struct tp_link_cfg tp_link_cfgs[] =3D {
-> > +	{
-> > +		/* PLL 0 M0: PCIe, PLL 0 M1: PCIe, PLL 1: None */
-> > +		.std0 =3D STD0_PCIE_SL,	.std1 =3D STD1_NONE,
-> > +		.pll_freq =3D { PLL_10_00_GHZ, PLL_8_00_GHZ, PLL_8_00_GHZ },
-> > +		.phy_pll_cfg =3D 0x0001,
-> > +		.pll_clk_sel =3D { 0x0601, 0x0400, 0x0400 },
-> > +		.xcvr_diag_plldrc_ctrl =3D { 0x0012, 0x0012 },
-> > +		.xcvr_diag_hsclk_sel =3D { 0x0000, 0x0000 },
-> > +		.xcvr_diag_hsclk_div =3D { 0x0001, 0x0001 },
-> > +	},
->=20
-> [ ... ]
->=20
-> > +static enum tp_pll_fb_div_mode tp_calc_pcie_pll_fb_div_mode(const stru=
-ct tp_phy *tp_phy)
-> > +{
-> > +	u32 tech_tag =3D tp_phy->tech_tag;
-> > +	enum tp_revision rev =3D tp_phy->rev;
-> > +	enum tp_pll_fb_div_mode div_mode;
-> > +
-> > +	if (tech_tag & (TECH_TSMC_16 | TECH_TSMC_12)) {
-> > +		if (rev =3D=3D REV_R100) {
-> > +			if (tp_phy->plls[PLL1_MODE0].freq_khz =3D=3D 0)
-> > +				div_mode =3D PLL_FB_DIV_MODE_FBR;
-> > +			else
-> > +				div_mode =3D PLL_FB_DIV_MODE_D32;
-> > +		} else {
->=20
-> [Severity: Medium]
-> Can tp_phy->plls[PLL1_MODE0].freq_khz ever be 0 here?
->=20
-> Every entry in tp_link_cfgs[], including single-link PCIe (STD0_PCIE_SL
-> with STD1_NONE), sets pll_freq[PLL1_MODE0] to a non-zero frequency
-> (PLL_8_00_GHZ) rather than PLL_UNUSED.  Because tp_init_plls_data()
-> populates plls[PLL1_MODE0].freq_khz from pll_freq[PLL1_MODE0] before
-> calling tp_calc_pll_fb_div_modes(), single-link PCIe on TSMC 16nm/12nm
-> REV_R100 hardware always selects PLL_FB_DIV_MODE_D32 instead of
-> PLL_FB_DIV_MODE_FBR, misprogramming the PLL control, VCO calibration, and
-> lock registers.
-
-It was indeed a bug, and fixed in v2. If there is no second standard
-we should select PLL_FB_DIV_MODE_FBR.=20
-
-> [ ... ]
->=20
-> > +static void tp_write_pll_cp_padj(const struct tp_phy *tp_phy, enum tp_=
-pll_id pll_id)
-> > +{
-> > +	u32 tech_tag =3D tp_phy->tech_tag;
-> > +	u32 rev_msk =3D BIT(tp_phy->rev);
-> > +	const struct tp_pll_data *pll =3D &tp_phy->plls[pll_id];
-> > +	u16 val;
-> > +
-> > +	/* PLL charge pump proportional path adjust register */
-> > +	if (pll->freq_khz < 8000000) {
-> > +		val =3D 0x0B17;
-> > +	} else if (pll->fractional_mode) {
-> > +		if (tech_tag & TECH_TSMC_7)
-> > +			val =3D 0x0B17;
-> > +		else if (tech_tag & (TECH_SS_5 | TECH_SS_7))
-> > +			val =3D 0x0309;
-> > +		else
-> > +			val =3D 0x0509; /* TSMC_5, TSMC_12, TSMC_16, TSMC_16_0805 */
-> > +	} else if (pll->freq_khz >=3D 10000000) {
-> > +		if (tech_tag & TECH_TSMC_7)
-> > +			val =3D (rev_msk & (REV_MSK_R100 | REV_MSK_R110)) ? 0x0023 : 0x0035;
-> > +		else if (tech_tag & TECH_TSMC_5)
-> > +			val =3D (pll_id =3D=3D PLL0_MODE0) ? 0x002D : 0x0035;
-> > +		else if (tech_tag & (TECH_SS_5 | TECH_SS_7))
-> > +			val =3D 0x013E;
-> > +		else
-> > +			val =3D 0x0028; /* TSMC_12, TSMC_16, TSMC_16_0805 */
-> > +	} else {
-> > +		if (tech_tag & TECH_TSMC_16)
-> > +			val =3D (rev_msk & REV_MSK_R100) ? 0x0028 : 0x0128;
-> > +		else if (tech_tag & TECH_TSMC_16_0805)
-> > +			val =3D 0x0128;
-> > +		else if (tech_tag & TECH_TSMC_12)
-> > +			val =3D 0x0028;
-> > +		else if (tech_tag & TECH_TSMC_7)
-> > +			val =3D (rev_msk & (REV_MSK_R100 | REV_R110)) ? 0x001D : 0x0031;
->=20
-> [Severity: Medium]
-> Should REV_R110 be REV_MSK_R110 in the TECH_TSMC_7 check?  REV_R110 is
-> the enum value 1 (equal to REV_MSK_R100) rather than BIT(REV_R110), so R1=
-10
-> hardware (rev_msk =3D=3D 0x2) never matches and programs
-> CMN_PDIAG_PLLx_CP_PADJ_Mx with 0x0031 instead of 0x001D for 8 GHz
-> integer-mode PLLs.
-
-It was indeed a bug, and fixed in v2. Use the correct macro.
-=20
-> [ ... ]
->=20
-> > +static void tp_write_pll_fd_div_regs(const struct tp_phy *tp_phy, enum=
- tp_pll_id pll_id,
-> > +				     u32 div_ratio)
-> > +{
-> > +	const struct tp_reg_base *base =3D &tp_phy->reg_common_cdb;
-> > +	const struct tp_pll_data *pll =3D &tp_phy->plls[pll_id];
-> > +	u32 tech_tag =3D tp_phy->tech_tag;
-> > +	u16 high_div;
-> > +	u16 low_div;
-> > +
-> > +	/* In fractional mode, we use default/reset value */
-> > +	if (pll->fractional_mode)
-> > +		return;
-> > +
-> > +	if (pll_id =3D=3D PLL0_MODE0 && pll->ref_clk_khz =3D=3D 100000 && pll=
-=2D>freq_khz =3D=3D 10000000) {
-> > +		/* 100 MHz refclk, 10 GHz PLL */
-> > +		if (tech_tag & (TECH_TSMC_12 | TECH_TSMC_16 | TECH_TSMC_16_0805)) {
-> > +			high_div =3D 30;
-> > +			low_div =3D 12;
-> > +		} else {
-> > +			high_div =3D 36;
-> > +			low_div =3D 6;
-> > +		}
-> > +	} else if (pll->ref_clk_khz =3D=3D 100000 && pll->freq_khz =3D=3D 800=
-0000) {
-> > +		/* 100 MHz refclk, 8 GHz PLL */
-> > +		if (tech_tag & (TECH_TSMC_12 | TECH_TSMC_16 | TECH_TSMC_16_0805)) {
-> > +			high_div =3D 16;
-> > +			low_div =3D 16;
-> > +		} else {
-> > +			high_div =3D 28;
-> > +			low_div =3D 4;
-> > +		}
-> > +	} else {
-> > +		/* Generic calculations */
-> > +
-> > +		/* PLL high integer divider val: EVEN(div_ratio_2 * 67/100) - 4 */
-> > +		high_div =3D DIV_ROUND_UP((div_ratio >> 1) * 67U, 100U);
-> > +		high_div -=3D (high_div & 1U) ? 3U : 4U;
-> > +
-> > +		/* PLL low integer divider val: div_ratio_2 - 8 - high_div */
-> > +		low_div =3D (div_ratio >> 1) - 8 - high_div;
-> > +	}
-> > +
-> > +	tp_reg_write(base, CMN_PLLx_DSM_FBH_OVRD_Mx(pll_id), high_div);
-> > +	tp_reg_write(base, CMN_PLLx_DSM_FBL_OVRD_Mx(pll_id), low_div);
-> > +}
-> > +
-> > +static void tp_write_pll_itrim_reg(const struct tp_phy *tp_phy, enum t=
-p_pll_id pll_id)
-> > +{
-> > +	const struct tp_reg_base *base =3D &tp_phy->reg_common_cdb;
-> > +	const struct tp_pll_data *pll =3D &tp_phy->plls[pll_id];
-> > +
-> > +	if (tp_phy->tech_tag & TECH_TSMC_ALL) {
-> > +		u16 val =3D (pll->freq_khz >=3D 10000000) ? 0x003F : 0x007F;
-> > +
-> > +		tp_reg_write(base, CMN_PDIAG_PLLx_ITRIM_Mx(pll_id), val);
-> > +	}
-> > +}
-> > +
-> > +static void tp_write_pll_regs(const struct tp_phy *tp_phy, enum tp_pll=
-_id pll_id)
-> > +{
-> > +	const struct tp_reg_base *base =3D &tp_phy->reg_common_cdb;
-> > +	const struct tp_pll_data *pll =3D &tp_phy->plls[pll_id];
-> > +	u32 fd_div_prescale;
-> > +	u32 div_ratio;
-> > +	u16 fracdivl;
-> > +	u16 val;
-> > +
-> > +	if (pll_id !=3D PLL0_MODE1)
-> > +		tp_write_pll_vco_regs(tp_phy, pll_id);
-> > +
-> > +	/* Divide ratio */
-> > +	div_ratio =3D pll->freq_khz / pll->ref_clk_khz;
-> > +
-> > +	/* PLL feedback divider prescale */
-> > +	fd_div_prescale =3D ((!pll->fractional_mode) || (div_ratio > 512)) ? =
-1 : 0;
-> > +
-> > +	/* PLL integer divider value */
-> > +	val =3D (pll->fractional_mode) ? (div_ratio >> fd_div_prescale) : 0;
-> > +	tp_reg_write(base, CMN_PLLx_INTDIV_Mx(pll_id), val);
-> > +
-> > +	/* PLL fractional divider value */
-> > +	if (pll->fractional_mode) {
-> > +		u32 den =3D pll->ref_clk_khz << fd_div_prescale;
-> > +		u32 rem =3D pll->freq_khz % den;
-> > +
-> > +		fracdivl =3D DIV_ROUND_CLOSEST(rem << 16, den);
-> > +	} else {
-> > +		fracdivl =3D 0;
-> > +	}
-> > +
-> > +	tp_reg_write(base, CMN_PLLx_FRACDIVL_Mx(pll_id), fracdivl);
-> > +	tp_reg_write(base, CMN_PLLx_FRACDIVH_Mx(pll_id), pll->fractional_mode=
- ? 2 : 0);
-> > +
-> > +	/* PLL high threshold value */
-> > +	if (pll->fractional_mode) {
-> > +		/* EVEN(CEIL((fracdivl/65536 + (div_ratio >> fd_div_prescale)) * 2 /=
- 3)) */
-> > +		u32 num =3D fracdivl + (div_ratio << (16 - fd_div_prescale));
->=20
-> [Severity: High]
-> Can rem << 16 overflow 32-bit u32 when computing fracdivl in
-> tp_write_pll_regs()?
->=20
-> When rem >=3D 65535 (for example, DisplayPort at the default 8100 Mbps ra=
-te
-> with a supported 156.25 MHz reference clock, where den =3D 156250 and
-> rem =3D 131250), rem << 16 overflows u32 and corrupts both
-> CMN_PLLx_FRACDIVL_Mx and CMN_PLLx_HIGH_THR_Mx (producing fracdivl =3D 0x0=
-04B
-> instead of 0xD70A).  Also, when fd_div_prescale =3D=3D 1 and div_ratio is=
- odd
-> (e.g. 20 MHz refclk with 10.3125 GHz USXGMII where div_ratio =3D 515),
-> div_ratio << (16 - fd_div_prescale) retains bit 0 of div_ratio instead of
-> using (div_ratio >> fd_div_prescale) << 16, double-counting the odd
-> remainder already included in fracdivl.
-
-It was indeed a bug, and fixed in v2. This part of the computation is now
-done in 64 bits. Also the computation when fd_div_prescale =3D=3D 1 and
-div_ratio is odd was fixed.
-
-> > +
-> > +		val =3D DIV_ROUND_UP(num, 3 << 15);
-> > +		if (val & 1)
-> > +			val++;
-> > +	} else {
-> > +		val =3D 0;
-> > +	}
-> > +
-> > +	tp_reg_write(base, CMN_PLLx_HIGH_THR_Mx(pll_id), val);
-> > +
-> > +	/* PLL delta sigma modulator diagnostics register */
-> > +	tp_reg_write(base, CMN_PLLx_DSM_DIAG_Mx(pll_id),
-> > +		     pll->fractional_mode ? 0x0004 : 0x4004);
-> > +
-> > +	/* PLL high and low integer divider value */
-> > +	tp_write_pll_fd_div_regs(tp_phy, pll_id, div_ratio);
-> > +
-> > +	if (pll->ssc)
-> > +		tp_write_ssc_ctrl(tp_phy, pll_id, fd_div_prescale);
->=20
-> [Severity: Medium]
-> Does dynamic DisplayPort rate reconfiguration leave stale values in
-> CMN_PLLx_SS_CTRL1_Mx..CTRL4_Mx and CMN_PLLx_DSM_FBH/FBL_OVRD_Mx?
->=20
-> When tp_dp_update_pll_freq() -> tp_write_pll_regs() reconfigures a DP link
-> from SSC enabled to SSC disabled, skipping tp_write_ssc_ctrl() leaves
-> CMN_PLLx_SS_CTRL1_Mx..CTRL4_Mx enabled in hardware while VCO and lock
-> counters are programmed for non-SSC operation.  Similarly, if a DP PLL
-> switches from integer mode (e.g. 2.7/5.4 Gbps with 100 MHz refclk and no
-> SSC) to fractional mode, returning early in tp_write_pll_fd_div_regs()
-> leaves the previous integer divider overrides in CMN_PLLx_DSM_FBH_OVRD_Mx
-> and CMN_PLLx_DSM_FBL_OVRD_Mx instead of restoring their reset values.
-
-It was indeed a bug, and fixed in v2. CMN_PLLx_SS_CTRL1_Mx is now written
-to 2 when SSC is disabled.
-But returning early in tp_write_pll_fd_div_regs() is fine, a comment was
-added when returning early to explain why.
-
-> [ ... ]
->=20
-> > +static int tp_dptx_set_pll_en(const struct tp_phy *tp_phy, u32 num_lan=
-es, bool enable)
-> > +{
-> > +	void __iomem *addr;
-> > +	u32 pll_ack_val;
-> > +	u32 rd_val;
-> > +	int ret;
-> > +
-> > +	/* Used to determine which bits to check for or enable in PHY_PMA_XCV=
-R_PLLCLK_EN reg */
-> > +	u32 pll_bits;
-> > +	/* Used to enable or disable lanes. */
-> > +	u32 pll_val;
-> > +
-> > +	/* Select reg value and mask, depending on enabled lane count. */
-> > +	pll_val =3D tp_reg_dptx_read(tp_phy, PHY_PMA_XCVR_PLLCLK_EN);
-> > +
-> > +	if (enable) {
-> > +		pll_bits =3D ((1 << num_lanes) - 1);
-> > +		pll_val |=3D pll_bits;
-> > +		pll_ack_val =3D pll_bits;
-> > +	} else {
-> > +		pll_bits =3D ((1 << num_lanes) - 1);
-> > +		pll_val &=3D (~pll_bits);
-> > +		pll_ack_val =3D 0;
-> > +	}
->=20
-> [ ... ]
->=20
-> > +static void tp_dp_set_lanes(const struct tp_phy *tp_phy, struct tp_lin=
-k *link, u32 num_lanes)
-> > +{
-> > +	u32 pma_tx_elec_idle_mask;
-> > +	u8 used_lane_mask;
-> > +	u8 all_lane_mask;
-> > +	u32 pll_clk_en;
-> > +	u32 pwr_state;
-> > +	u32 value;
-> > +	u32 mlane =3D link->mlane;
-> > +
-> > +	used_lane_mask =3D ((1U << num_lanes) - 1) << mlane;
-> > +	all_lane_mask =3D ((1U << link->max_lanes) - 1) << mlane;
->=20
-> [ ... ]
->=20
-> > +	/* Clear requested power state set PLL clock enable to 0 on all used =
-lanes. */
-> > +	pwr_state =3D tp_reg_dptx_read(tp_phy, PHY_PMA_XCVR_POWER_STATE_REQ);
-> > +	pll_clk_en =3D tp_reg_dptx_read(tp_phy, PHY_PMA_XCVR_PLLCLK_EN);
-> > +
-> > +	for (u32 i =3D 0; i < num_lanes; ++i)
-> > +		pwr_state &=3D ~(PMA_XCVR_POWER_STATE_REQ_LN_MASK << PHY_POWER_STATE=
-_LN(mlane + i));
-> > +
-> > +	pll_clk_en &=3D ~used_lane_mask;
-> > +
-> > +	tp_reg_dptx_write(tp_phy, PHY_PMA_XCVR_POWER_STATE_REQ, pwr_state);
-> > +	tp_reg_dptx_write(tp_phy, PHY_PMA_XCVR_PLLCLK_EN, pll_clk_en);
-> > +
-> > +	/* release master lane reset */
-> > +	value |=3D 1 << mlane;
-> > +	tp_reg_dptx_write(tp_phy, PHY_RESET, value);
-> > +
-> > +	/* update the number of used lanes */\n+	link->num_lanes =3D num_lane=
-s;
-> > +}
->=20
-> [Severity: High]
-> Should pll_bits in tp_dptx_set_pll_en() be shifted by link->mlane?
->=20
-> Unlike tp_dp_set_lanes() and tp_dptx_set_power_state(), tp_dptx_set_pll_e=
-n()
-> computes pll_bits =3D ((1 << num_lanes) - 1) without shifting by link->ml=
-ane,
-> so any DisplayPort link with mlane > 0 modifies PHY_PMA_XCVR_PLLCLK_EN for
-> lane 0 and times out polling PHY_PMA_XCVR_PLLCLK_EN_ACK.
->=20
-> In addition, tp_dp_set_lanes() only clears PHY_PMA_XCVR_POWER_STATE_REQ a=
-nd
-> PHY_PMA_XCVR_PLLCLK_EN across used_lane_mask instead of all_lane_mask,
-> leaving disabled lanes' PLLCLK_EN bits set when reducing the lane count.
-> And when both set_lanes and set_rate are requested in tp_phy_configure(),
-> running tp_dp_set_lanes() before tp_dp_set_rate() resets the lanes, clears
-> PLLCLK_EN, and updates link->num_lanes before tp_dp_set_rate() transitions
-> the previously active lanes to POWERSTATE_A3 (while tp_write_lanes_reg()
-> also only programs link->num_lanes instead of link->max_lanes).
-
-It was indeed a bug, and fixed in v2. Fixed various register values that
-were not shifted by link->mlane. Also now clear PHY_PMA_XCVR_POWER_STATE_REQ
-and PHY_PMA_XCVR_PLLCLK_EN across all lanes (max_lanes)
-
-> [ ... ]
->=20
-> > +static int tp_phy_configure(struct phy *phy, union phy_configure_opts =
-*opts)
-> > +{
-> > +	struct tp_phy *tp_phy =3D dev_get_drvdata(phy->dev.parent);
-> > +	struct tp_link *link =3D phy_get_drvdata(phy);
-> > +	bool run_needed =3D false;
-> > +	int ret;
-> > +
-> > +	guard(mutex)(&tp_phy->lock);
-> > +
-> > +	if (tp_phy->already_configured)
-> > +		return 0;
-> > +
-> > +	if (link->type !=3D STD_TYPE_DP)
-> > +		return -EINVAL;
-> > +
-> > +	ret =3D tp_dp_verify_config(link, &opts->dp);
-> > +	if (ret) {
-> > +		dev_err(&phy->dev, "invalid params for phy configure\n");
-> > +		return ret;
-> > +	}
-> > +
-> > +	if (opts->dp.set_lanes && opts->dp.lanes !=3D link->num_lanes) {
-> > +		tp_dp_set_lanes(tp_phy, link, opts->dp.lanes);
-> > +		run_needed =3D true;
-> > +	}
-> > +
-> > +	if (opts->dp.set_rate) {
-> > +		ret =3D tp_dp_set_rate(tp_phy, link, &opts->dp);
-> > +		if (ret) {
-> > +			dev_err(&phy->dev, "Set rate failed\n");
-> > +			return ret;
-> > +		}
-> > +		run_needed =3D true;
-> > +	}
-> > +
-> > +	if (opts->dp.set_voltages)
-> > +		tp_dp_set_voltages(tp_phy, link, &opts->dp);
-> > +
-> > +	if (phy->power_count && run_needed)
-> > +		ret =3D tp_dp_run(tp_phy, link);
-> > +
-> > +	return ret;
-> > +}
->=20
-> [Severity: High]
-> Does moving DisplayPort reset deassertion and tp_dp_run() out of
-> tp_phy_init() and gating tp_dp_run() on phy->power_count break
-> cdns-mhdp8546?
->=20
-> The in-tree DisplayPort bridge consumer
-> (drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c) calls phy_init() in
-> cdns_mhdp_probe() and phy_configure() in cdns_mhdp_link_training_init(),
-> but never calls phy_power_on().  Because tp_dp_phy_init() no longer
-> deasserts phy_rst/lnk_rst or starts the DP PLL and lanes, and
-> tp_phy_configure() skips tp_dp_run() when phy->power_count is 0, the PHY
-> remains held in reset and tp_dp_set_rate() polls PHY_PMA_CMN_CTRL2 on an
-> unstarted PHY.
-
-This is fine, the series depends on a patch that add the calls to
-phy_power_on() / phy_power_off()
-
-> > +
-> > +static int tp_phy_on(struct phy *phy)
-> > +{
-> > +	struct tp_link *link =3D phy_get_drvdata(phy);
-> > +	struct tp_phy *tp_phy =3D dev_get_drvdata(phy->dev.parent);
-> > +	u16 val;
-> > +	int ret;
-> > +
-> > +	guard(mutex)(&tp_phy->lock);
-> > +
-> > +	if (tp_phy->already_configured) {
-> > +		/* Give 5ms to 10ms delay for the PIPE clock to be stable */
-> > +		usleep_range(5000, 10000);
-> > +		return 0;
-> > +	}
-> > +
-> > +	if (tp_phy->nb_phy_on =3D=3D 0) {
-> > +		/* Take the PHY out of reset */
-> > +		ret =3D reset_control_deassert(tp_phy->phy_rst);
-> > +		if (ret)
-> > +			return ret;
-> > +	}
-> > +
-> > +	/* Take the PHY lane group out of reset */
-> > +	ret =3D reset_control_deassert(link->lnk_rst);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	/*
-> > +	 * Wait for cmn_ready assertion
-> > +	 * PHY_PMA_CMN_CTRL1[0] =3D=3D 1
-> > +	 */
-> > +	ret =3D read_poll_timeout(tp_reg_read, val, val & 1, 1000, PLL_LOCK_T=
-IMEOUT, false,
-> > +				&tp_phy->reg_phy_pma_common_cdb, PHY_PMA_CMN_CTRL1);
-> > +	if (ret) {
-> > +		dev_err(tp_phy->dev, "Timeout waiting for CMN ready\n");
-> > +		return ret;
-> > +	}
-> > +
-> > +	if (link->type =3D=3D STD_TYPE_DP) {
-> > +		tp_dp_run(tp_phy, link);
-> > +	} else if (link->type =3D=3D STD_TYPE_PCIE || link->type =3D=3D STD_T=
-YPE_USB_TXRX) {
-> > +		struct tp_reg_base *reg_base;
-> > +
-> > +		reg_base =3D &tp_phy->reg_phy_pcs_lane_cdb[link->mlane];
-> > +		ret =3D read_poll_timeout(tp_reg_read, val, (val & 2) =3D=3D 0, 1000,
-> > +					PLL_LOCK_TIMEOUT, false, reg_base,
-> > +					PHY_PCS_ISO_LINK_CTRL);
-> > +		if (ret < 0) {
-> > +			dev_err(tp_phy->dev, "Timeout waiting for PHY status ready\n");
-> > +			return ret;
-> > +		}
-> > +	}
-> > +
-> > +	tp_phy->nb_phy_on++;
-> > +	return 0;
-> > +}
->=20
-> [Severity: Medium]
-> Should tp_phy_on() check the return value of tp_dp_run() and re-assert
-> link->lnk_rst and tp_phy->phy_rst on error?
->=20
-> Right now a timeout in tp_dp_run() is ignored and tp_phy_on() increments
-> nb_phy_on and returns 0.  Conversely, if deasserting link->lnk_rst or
-> polling PHY_PMA_CMN_CTRL1 or PHY_PCS_ISO_LINK_CTRL fails, tp_phy_on()
-> returns an error without re-asserting the resets it deasserted and without
-> incrementing phy->power_count, so tp_phy_off() will not be called to clean
-> them up.
-
-It was indeed a bug, and fixed in v2. Return value of tp_dp_run() is now
-taken into account. Also reset handling was completely rework.
-
-> > +
-> > +static int tp_phy_off(struct phy *phy)
-> > +{
-> > +	struct tp_link *inst =3D phy_get_drvdata(phy);
-> > +	struct tp_phy *tp_phy =3D dev_get_drvdata(phy->dev.parent);
-> > +	int ret;
-> > +
-> > +	guard(mutex)(&tp_phy->lock);
-> > +
-> > +	ret =3D reset_control_assert(inst->lnk_rst);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	if (tp_phy->nb_phy_on =3D=3D 1) {
-> > +		ret =3D reset_control_assert(tp_phy->phy_rst);
-> > +		if (ret)
-> > +			return ret;
-> > +	}
-> > +
-> > +	tp_phy->nb_phy_on--;
-> > +	return 0;
-> > +}
->=20
-> [Severity: High]
-> Can tp_phy_off() underflow tp_phy->nb_phy_on when tp_phy->already_configu=
-red
-> is true?
->=20
-> When tp_phy->already_configured is true, tp_phy_on() returns early without
-> incrementing nb_phy_on (leaving it at 0), but tp_phy_off() has no
-> already_configured check: it asserts inst->lnk_rst and decrements the u8
-> nb_phy_on counter from 0 to 255.  A subsequent phy_power_on() then either
-> returns early with inst->lnk_rst still asserted, or after system suspend
-> clears already_configured, sees nb_phy_on !=3D 0, skips deasserting
-> tp_phy->phy_rst, and times out waiting for CMN ready.
-
-It was indeed a bug, and fixed in v2. Increment nb_phy_on when returning ea=
-rly.
-=20
-> [ ... ]
->=20
-> > +static int tp_ref_clk_init(const struct tp_phy *tp_phy, struct clk *cl=
-k, const char *name,
-> > +			   u32 *p_ref_clk_khz)
-> > +{
-> > +	struct device *dev =3D tp_phy->dev;
-> > +	u32 ref_clk_rate;
-> > +	int ret;
-> > +
-> > +	ret =3D clk_prepare_enable(clk);
-> > +	if (ret) {
-> > +		dev_err(dev, "Failed to prepare %s ref clock: %d\n", name, ret);
-> > +		return ret;
-> > +	}
-> > +
-> > +	ref_clk_rate =3D clk_get_rate(clk);
-> > +	if (!ref_clk_rate) {
-> > +		dev_err(dev, "Failed to get %s ref clock rate\n", name);
-> > +		ret =3D -EINVAL;
-> > +		goto disable_clk;
-> > +	}
-> > +
-> > +	for (u8 i =3D 0; i < tp_phy->nb_links; ++i) {
-> > +		if (!tp_is_ref_freq_supported(tp_phy->links[i].type, ref_clk_rate)) {
-> > +			dev_err(dev, "Invalid ref clock rate: %u Hz\n", ref_clk_rate);
-> > +			ret =3D -EINVAL;
-> > +			goto disable_clk;
-> > +		}
-> > +	}
->=20
-> [Severity: Medium]
-> Does this loop skip reference clock validation during probe and reject
-> valid dual-refclk configurations during resume?
->=20
-> In cdns_torrent_phy_probe(), tp_ref_clks_init() is called before the child
-> subnodes are parsed, so tp_phy->nb_links is 0 and this loop does not run
-> at probe time (allowing unsupported clock rates, or rates < 1000 Hz that
-> set ref_clk_khz to 0 and divide by zero in tp_write_pll_regs()).  Then in
-> tp_resume_noirq(), where nb_links > 0, tp_ref_clk_init() checks every link
-> against both tp_phy->clk and tp_phy->clk1 instead of only the links using
-> that PLL, failing resume with -EINVAL when PLL0 and PLL1 use different
-> protocol-specific reference frequencies.
-
-It was indeed a bug, and fixed in v2. The functions call were reordered.
-=20
-> [ ... ]
->=20
-> > +static void tp_check_multiple_pcie_links(struct tp_phy *tp_phy)
-> > +{
-> > +	struct tp_standard *std0 =3D &tp_phy->standards[0];
-> > +	u32 num_pcie_links =3D 0;
-> > +
-> > +	/* First check if the first standard is PCIe */
-> > +	if (std0->type !=3D STD_TYPE_PCIE)
-> > +		return;
-> > +
-> > +	/* Count the number of links with PCIe protocol. */
-> > +	for (u8 i =3D 0; i < tp_phy->nb_links; ++i) {
-> > +		if (tp_phy->links[i].type =3D=3D STD_TYPE_PCIE)
-> > +			num_pcie_links++;
-> > +	}
-> > +
-> > +	/* PCIe Multilink configuration can be supported along with a non-PCI=
-e protocol.
-> > +	 * Such configurations are handled by adding a flag named STD_FLAG_PC=
-IE_ML
-> > +	 */
-> > +	if (num_pcie_links > 1)
-> > +		std0->flags |=3D STD_FLAG_PCIE_ML;
-> > +}
->=20
-> [Severity: Medium]
-> Does tp_check_multiple_pcie_links() miss multi-link PCIe when a non-PCIe
-> subnode appears first in Device Tree?
->=20
-> tp_add_phy_from_of_subnode() populates tp_phy->standards[] in DT subnode
-> order, so if phy@0 is USB or SGMII and phy@1 and phy@2 are PCIe, PCIe is =
-in
-> standards[1] when tp_check_multiple_pcie_links() runs.  Because
-> tp_check_multiple_pcie_links() only checks standards[0], it returns witho=
-ut
-> setting STD_FLAG_PCIE_ML, and when tp_find_link_cfg() subsequently swaps
-> standards[0] and standards[1], the driver matches single-link PCIe
-> (STD0_PCIE_SL) instead of multi-link PCIe (STD0_PCIE_ML).
-
-It was indeed a bug, and fixed in v2. Both standards are now checked.
-
-> [ ... ]
->=20
-> > +static int tp_find_link_cfg(struct tp_phy *tp_phy)
-> > +{
-> > +	const struct tp_link_cfg *link_cfg;
-> > +	struct device *dev =3D tp_phy->dev;
-> > +	struct tp_standard *std0 =3D &tp_phy->standards[0];
-> > +	struct tp_standard *std1 =3D &tp_phy->standards[1];
-> > +
-> > +	/* Verify the validity of standard index in links */
-> > +	for (u8 i =3D 0; i < tp_phy->nb_links; ++i) {
-> > +		const struct tp_link *link =3D &tp_phy->links[i];
-> > +
-> > +		if (WARN_ON(link->std_idx >=3D MAX_NUM_STANDARDS))
-> > +			return -EINVAL;
-> > +	}
-> > +
-> > +	link_cfg =3D tp_find_link_cfg_from_standards(std0, std1);
-> > +
-> > +	/* Only swap the two standards if PLL1 has no dedicated reference clo=
-ck */
-> > +	if (!link_cfg && !tp_phy->clk1) {
-> > +		link_cfg =3D tp_find_link_cfg_from_standards(std1, std0);
-> > +		if (link_cfg) {
-> > +			/* Swap the 2 standards */
-> > +			swap(tp_phy->standards[0], tp_phy->standards[1]);
-> > +
-> > +			for (u8 i =3D 0; i < tp_phy->nb_links; ++i)
-> > +				tp_phy->links[i].std_idx ^=3D 1;
-> > +		}
-> > +	}
->=20
-> [Severity: Medium]
-> Why is swapping standards[0] and standards[1] disallowed when tp_phy->clk1
-> is present?
->=20
-> standards[0] and standards[1] are populated in DT child subnode order (la=
-ne
-> order), whereas tp_link_cfgs[] orders entries by PLL assignment (std0 on
-> PLL0 clocked by refclk, std1 on PLL1 clocked by pll1_refclk).  When
-> pll1_refclk is provided and the protocol on lower lanes (phy@0) uses PLL1
-> (for example, USXGMII on phy@0 with PLL1 at 156.25 MHz and PCIe on phy@2
-> with PLL0 at 100 MHz), refusing to swap standards[0] and standards[1]
-> causes tp_find_link_cfg() to fail probe with -EINVAL.
-
-A better comment was added to explain why swapping standards are disallowed
-when clk1 is present.
-
-> [ ... ]
->=20
-> > +static void tp_phy_cleanup(const struct tp_phy *tp_phy)
-> > +{
-> > +	reset_control_assert(tp_phy->phy_rst);
-> > +	reset_control_assert(tp_phy->apb_rst);
-> > +
-> > +	for (u8 i =3D 0; i < tp_phy->nb_links; ++i) {
-> > +		reset_control_assert(tp_phy->links[i].lnk_rst);
-> > +		reset_control_put(tp_phy->links[i].lnk_rst);
-> > +	}
-> > +
-> > +	clk_disable_unprepare(tp_phy->clk1);
-> > +	clk_disable_unprepare(tp_phy->clk);
-> > +	tp_clk_cleanup(tp_phy);
-> > +}
->=20
-> [Severity: Medium]
-> Can tp_phy_cleanup() call clk_disable_unprepare() on clocks that were nev=
-er
-> enabled or were already disabled?
->=20
-> In cdns_torrent_phy_probe(), jumping to cleanup when tp_of_get_clk() fails
-> on pll1_refclk after acquiring tp_phy->clk, when tp_ref_clks_init() fails
-> (after already disabling any clock it enabled), or when tp_phy->already_c=
-onfigured
-> is true (where tp_ref_clks_init() is skipped, which also affects
-> cdns_torrent_phy_remove()) unconditionally calls clk_disable_unprepare() =
-on
-> tp_phy->clk1 and tp_phy->clk, triggering clock enable/prepare count
-> underflow warnings.
-
-It was indeed a bug, and fixed in v2. A new variable was added  named
-ref_clks_initialized to track the state of ref clocks init.
-
-> [ ... ]
->=20
-> > +static int tp_suspend_noirq(struct device *dev)
-> > +{
-> > +	struct tp_phy *tp_phy =3D dev_get_drvdata(dev);
-> > +
-> > +	tp_refclk_driver_suspend(tp_phy);
-> > +
-> > +	for (u8 i =3D 0; i < tp_phy->nb_links; ++i)
-> > +		reset_control_assert(tp_phy->links[i].lnk_rst);
-> > +
-> > +	reset_control_assert(tp_phy->phy_rst);
-> > +	reset_control_assert(tp_phy->apb_rst);
-> > +
-> > +	if (tp_phy->already_configured) {
-> > +		tp_phy->already_configured =3D false;
-> > +	} else {
-> > +		clk_disable_unprepare(tp_phy->clk1);
-> > +		clk_disable_unprepare(tp_phy->clk);
-> > +	}
-> > +
-> > +	return 0;
-> > +}
-> > +
-> > +static int tp_resume_noirq(struct device *dev)
-> > +{
-> > +	int ret;
-> > +	struct tp_phy *tp_phy =3D dev_get_drvdata(dev);
-> > +
-> > +	ret =3D tp_refclk_driver_resume(tp_phy);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	ret =3D tp_ref_clks_init(tp_phy);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	/* Enable APB */
-> > +	reset_control_deassert(tp_phy->apb_rst);
-> > +
-> > +	ret =3D tp_configure_links(tp_phy);
-> > +	if (ret)
-> > +		goto put_lnk_rst;
-> > +
-> > +	return 0;
->=20
-> [Severity: High]
-> Does tp_resume_noirq() leave active links held in reset after suspend?
->=20
-> tp_suspend_noirq() asserts lnk_rst for every link and asserts phy_rst
-> without changing tp_phy->nb_phy_on, but tp_resume_noirq() only deasserts
-> apb_rst and calls tp_configure_links() without deasserting phy_rst or
-> lnk_rst.  Consumers that keep their PHY powered on across suspend (such as
-> am65-cpsw-nuss for SGMII/QSGMII/USXGMII) are left held in reset after
-> resume, and sibling consumers on the same SERDES that call
-> phy_power_off()/phy_power_on() across suspend/resume (such as pci-j721e)
-> see tp_phy->nb_phy_on !=3D 0 in tp_phy_on(), skip deasserting phy_rst, and
-> time out waiting for CMN ready.
-
-It was indeed a bug, and fixed in v2. The suspend/resume part was completely
-reworked.
-
-> > +
-> > +put_lnk_rst:
-> > +
-> > +	for (u8 i =3D 0; i < tp_phy->nb_links; ++i)
-> > +		reset_control_assert(tp_phy->links[i].lnk_rst);
-> > +
-> > +	reset_control_assert(tp_phy->apb_rst);
-> > +	reset_control_assert(tp_phy->phy_rst);
-> > +
-> > +	clk_disable_unprepare(tp_phy->clk1);
-> > +	clk_disable_unprepare(tp_phy->clk);
-> > +
-> > +	return ret;
-> > +}
-> > +
-> > +static DEFINE_NOIRQ_DEV_PM_OPS(tp_pm_ops, tp_suspend_noirq, tp_resume_=
-noirq);
-> > +
-> > +static int cdns_torrent_phy_probe(struct platform_device *pdev)
-> > +{
->=20
-> [ ... ]
->=20
-> > +	tp_reg_bases_init(tp_phy);
-> > +	tp_reg_fields_init(tp_phy);
-> > +
-> > +	ret =3D tp_read_techno_revision(tp_phy);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	ret =3D tp_clk_register(tp_phy);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	ret =3D tp_of_get_reset(tp_phy);
-> > +	if (ret)
-> > +		goto cleanup;
-> > +
-> > +	ret =3D tp_of_get_clk(tp_phy);
-> > +	if (ret)
-> > +		goto cleanup;
-> > +
-> > +	tp_phy->already_configured =3D tp_is_already_configured(tp_phy);
-> > +	if (!tp_phy->already_configured) {
-> > +		ret =3D tp_ref_clks_init(tp_phy);
-> > +		if (ret)
-> > +			goto cleanup;
-> > +
-> > +		/* Enable APB */
-> > +		reset_control_deassert(tp_phy->apb_rst);
-> > +	}
->=20
-> [Severity: High]
-> Are CDB registers accessed here and in tp_resume_noirq() while
-> tp_phy->apb_rst is still asserted?
->=20
-> cdns_torrent_phy_probe() reads the PHY ID registers in
-> tp_read_techno_revision(), writes CMN_CDIAG_REFCLK_DRV0_CTRL in
-> tp_clk_register(), and reads PHY_PMA_CMN_CTRL1 in
-> tp_is_already_configured() before tp_of_get_reset() and
-> reset_control_deassert(tp_phy->apb_rst) run.  Similarly, tp_resume_noirq()
-> calls tp_refclk_driver_resume() (reading and writing
-> CMN_CDIAG_REFCLK_DRV0_CTRL) before deasserting tp_phy->apb_rst, which was
-> asserted in tp_suspend_noirq().  On platforms using the torrent_apb reset
-> (or when re-probing after driver removal, which asserts apb_rst), accessi=
-ng
-> CDB registers while APB is in reset can fail probe with -ENODEV, lose
-> register writes, or fault.
-
-It was indeed a bug, and fixed in v2. APB reset is now deasserted before
-accessing any register.
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS5PR12MB052986:EE_|CY5PR12MB6454:EE_
+X-MS-Office365-Filtering-Correlation-Id: b27669a7-7681-4bec-27e6-08df508dcbdf
+X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|4143699003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	CxGZtMopJj7FiHFHW87jpC3PNe16hTzmk5tmvSdE4t22dmG57Xb/St0daOMt34X+bSyCOWwPEyQdgQmbtAN68tKEmUdHo7FXOv8vHATFY3NoqBNYoVjm56QftB0T8oNu9WPLMis/5D3ZIOcyg/SEZUI3f2eN+RJ4iZsXRFEzBOB75/MdgkVHvtVn9OxLA+z3RH+0uvGnqie5uRs61fy6xeFdv7I+6dxZky8eeValdBZWJ6wTTszQAvQLWjeqacx/vWYGF9iGO1eSMmTUU52JnB7VRSesq8hR952GAf10dr7/FoTCmdYl+bzRSpaIQZu9kMsXghnxz1vkSqhtTnuQlf0JW4JQRe0b1iCyF80JL8VIdPTxhotB7a+ZkQpiccCdx/I0B8+OhHLoCJan624RtwkLlT06wiiC9l6wtr+ALGU6UF6MUDVZ3hqFjJmkRZGgxLImf5TvxCMC0DovvU54PptrPkvXP4r55U/r57JbuqtDBZURBDa3kZqJqpcX/smNqK8IoCK1v2qIbPHNS+Pb/glT0qQYnRcHw3XxGKSFs3qyzt7i6hhUqgI8Y3GzlJ+0a0J4744uWr/kPCfgpFUgDuIBJU+tC1oEd4SBUPNSmd/MPxChsxvb4oB6MbstbBRdopTS3ba8hWnRjzRHByALaMFARvI5SibqYiMZXP7UFpo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS5PR12MB052986.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?d1UxaFllMGliOFhTT3ZROThZZnJoN0JGOEVFMWxMRlc2NE5SZ2o0Y1FkbHNv?=
+ =?utf-8?B?c1d5OFlSMnRmM1BBNElSWFFLanQzTXcvTmRIK3ovVFUwclQzNnowVTBDOXls?=
+ =?utf-8?B?Z2FHaWFsVDhYaktQNXNNQXdFY0hHN0t2OUFJd2J4cHFmNFp6SjE0YmN5MWZK?=
+ =?utf-8?B?cWE5ZEwvcmhpMGpzUEdwaDc3bENQc243Q2JqZGxGc1FKOVJkMnZLTlJRd3c0?=
+ =?utf-8?B?QlJoNnUrS1FsTmgxQlhJcXJVbzJtR01iVGthQmY5dkhNNXprdmluc3FjZ2R4?=
+ =?utf-8?B?OHJUdTRRQ2l5TmJlemNVU2FXb01DVmMySHM5TFpSbUZiR29FeUNiMTlaTFEz?=
+ =?utf-8?B?SHV5MFZvQlE0bVBMYjRTVDNZM2xqQkhrUU0xZCtnUnJ1bC9hY2IrS1Y3WGpW?=
+ =?utf-8?B?ZHRaS09mdkxOUTRPWEU0NzlzQXJ3cFBOellhSmdZeVExY3oxSVllZkNoNVFS?=
+ =?utf-8?B?aDZwUFAwUzFXY0JMMjAvalBKeEpwRENVU1pSNmhRd0xzMmF6bmE4UVlRVUpn?=
+ =?utf-8?B?N0lsd2VwRFE0cm02eVdsZmJoQ0dQaFFMclk2WVRPeTJyWVRacGxMZjF2SEJZ?=
+ =?utf-8?B?VjM1Z0IwRjVBY3JwbUxYU283UEc0TXNZSmIxMjVCbm5GZEUvTnFsNUtqbzdH?=
+ =?utf-8?B?UE1rajd4S3NhM0FWYVdQVTJQbmVWenBVTFhkVG1zVXNCUHlLVjhDSXhqa1lz?=
+ =?utf-8?B?SkU3SlNyMFdnSk5xSTV6NXNOaHI5N3FiZjFuMG5oYy8rZlh5RnpPM2J1MlRs?=
+ =?utf-8?B?eUl2U21ndGJtd1ZrOHd3bGxnZkcyNllKVTRsZXdMYTBpRUlxMElmMU84ZTdq?=
+ =?utf-8?B?U3Z0YWNoanNQOWxqL0QvRXZRcHZzbFVlZDE2eEF3LzZKVVpINlNjNndqYnFs?=
+ =?utf-8?B?Wm9ienk3T0wzUEtpdUJhNXJEUU5OWktnNXREZy9hZWhHUEFwZGtOWFNlN3BO?=
+ =?utf-8?B?U0dNSGVmSlp4OGFSbGtWcXR6bmRLNk5MTkFMYUo5UHhyQmFDbmVoTG1abThT?=
+ =?utf-8?B?M0FEaWRTb0NRODlkdS94WmhhNFJuSHlJdHBDUFVpWURkK0QxNEk1emlJd1Z1?=
+ =?utf-8?B?S0lmTTg1dXd6RnhydzBBb1k5dEZmY2Nxd2VPRW5qZldSakthRktqeVYzMFdn?=
+ =?utf-8?B?c1dLSmhRbDFobjdJSE9vUHdxTWd1V01RVGt2ekxRRitDM1hPT0NKMG1xNjlt?=
+ =?utf-8?B?anFPU0c3SERUcDZsd3RDMmd2MGxPR1ZGZGEybHg1MVM4N2Z1TnRjd1dSYWJp?=
+ =?utf-8?B?bVN3eDAxVjJRVm50QUpVd1Vzdk1oNzN3c1liUmxLL2VzQ3VqUllqd3l3bito?=
+ =?utf-8?B?VnU1S0h2NWlhYjAxRGV0V1FUdVIxd2lveEJBeHJXQ1o0eFYyTlZJdXpqR0J2?=
+ =?utf-8?B?R2hVZ3JVU0U2dUNGSDdqVS9kQThlQ0M1VlpJMDRiNUQxWG5Va0FucFFTMjNV?=
+ =?utf-8?B?ZVQwVUVLbHRHRFZ3QUpicVZUd04yVXgyVjdvS0NzT3Y3V1ViN3hlYk5NUnRU?=
+ =?utf-8?B?RytIMW5SMG5RRmNKMVpVZUZsQ05WamttcUhzOU54SUFzb3BZbVBoVzVNc0Jh?=
+ =?utf-8?B?TFR5Uk00aDJodlpkN1JUcDdJQ3R5ZlJORHRCUXY4OWdDWU01L2dzY0ZWWm03?=
+ =?utf-8?B?OVdLLzZNVWhmQ2tNVkxROWNDR3FYUC9JOUFia00yZzJPM2VSTGlhM1FjN2Qz?=
+ =?utf-8?B?T2Nnb2pqMm9BUCsyVWpXcDlwNlN1RGJUU1ZUYmtmY0FJQlNrbTNRdjY2TmtI?=
+ =?utf-8?B?dzVkVFovRHNFWkJjR0RBbXhVZlVLSElucWR6MFdvdkRiaE94Uk8yallhNFVo?=
+ =?utf-8?B?em5nd2hLdjRRTGRoaDlnb3pFRGpqazV2SmpPaW44T1UwdzFlQTV5V0NTS0JJ?=
+ =?utf-8?B?QTdrVm5aMFd0TXNaa3ExWmZncFdGOHFrdmNYcVJVQUtUOWVWek4zUFFCU3Nj?=
+ =?utf-8?B?aDR0eStzd254Y3hsWmtxUW1VbW1KMnRtTE1UZm0wbzNSYWlreFF5aTFKUk5P?=
+ =?utf-8?B?dHZsOC82azdJUDdUTzlCdWl1dlFJZ3VUMWFCM1VUZ1Z3OE82MndMYkFrWGtX?=
+ =?utf-8?B?ZWpncE1Kc1lWMjRobEFFakVJVk8yZTVEVW1IQ1hjVGhkU2Z5L3JPTXhyalRa?=
+ =?utf-8?B?bU1OeTJyaDBubG1CczB2Rkp3ZTdqMjlWSHc4SW9tOXFGMjladE4zRm5UTTRR?=
+ =?utf-8?B?UXZTWGdNYnRXTGZSQUdzSkJFMlljWXdKOWhyenVDdWlNenVuUWo0akJIQ2Zl?=
+ =?utf-8?B?Kzd1YXBING1zWExKQ1ZHRnQzdEVwQTl6aGN2elNnZE9zd1FNZXV4TmlpNm9s?=
+ =?utf-8?B?TUcxQzViQk4yeHU2N21MOUNjWnZIdVc5YlI3emhvai9MdTI3VHh4UT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b27669a7-7681-4bec-27e6-08df508dcbdf
+X-MS-Exchange-CrossTenant-AuthSource: DS5PR12MB052986.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 16:03:25.2966
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5cGZc9FKSKIwS5CC4maQ1FU5hTg33MXZUxhKLoWWokeiuGhcZJ+Tsgte2xm513gX
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6454
 
 
 
+On 12/2/26 16:29, Rob Herring wrote:
+> On Tue, Dec 01, 2026 at 03:40:02PM +0530, Radhey Shyam Pandey wrote:
+>> The Xilinx hwicap IP relies on Xilinx Platform Studio and the ISE Design
+>> Suite, both of which were discontinued years ago.
+>>
+>> Driver support for the controller is removed by the preceding patch. Keep
+>> the bindings in sync by removing the corresponding Xilinx hwicap
+>> description.
+>>
+>> Signed-off-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+>> ---
+>>   Documentation/devicetree/bindings/xilinx.txt | 18 ------------------
+>>   1 file changed, 18 deletions(-)
+>>   delete mode 100644 Documentation/devicetree/bindings/xilinx.txt
+> 
+> The problem here is you have been removing one device at a time from
+> this file. So now we have those spread out in different trees and this
+> won't apply for any maintainer. It can be fixed up, but then we'll have
+> conflicts. The driver can be removed, but send this again when it
+> applies to Linus's tree.
+tbh that was my suggestion too. The first part was removed from top, second from 
+bottom and this stay in the middle.
+I can't see any issue to wait with this and send it for 7.6.
+
+Thanks,
+Michal
