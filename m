@@ -1,85 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204060;
-	b=tplq9u6lZumJ/Yogd755LLVdFQ7M037Bi+mEjgL897oeU04XgqsE0BBKAExTOHpN8IfI
-	 04gAX1SYpk9gTdEITH7zDj0oUR2PYTq0EEXwY3GlHqFxpamnKtLk/zGSIxCGzNLliSHZO
-	 YlQkA8kOSXhm1vZTEo44j1SL+TnvVPpsPpjOOow++ps17mJOkD6QxqnIqJ7FuvqgLSSfo
-	 iQkMP02qHwAljetM4dlVV49q/EvtczTdSAc3Jf8rTiS2lanZTeMUSEm2VMi4t2gfbmP+L
-	 dMnkMkbDiHE+guxaFiiEJPMMnLw0120fAWTWMOckYWjMeilmeP4XzGqW7c6tEm9dKjQ==
+	t=1796204061;
+	b=Q+AuPTy3X626jROVMXSXzdukBrOUIVDBLkl101X0speSSp2t2PAsRWaseKQM75fJcHXC
+	 su3/3r9OaijSOdDQbNfK008YhwxDL7wU2Fjw3sShckqOMHxEeYaCT0XxsJN2wLG5bvLRA
+	 acEaj/qHWqBiPysSMFsbugnDqgq4qYQ+MyhvaeULm8H/Pw7mBPxuaPKH+edevC2LjrvXT
+	 MB9HU5nxVraWjei9YnK3uMdmP3H26T3I33EAwTSsbJ1XmxcApylp7p55hWY5bUe6Wd6gx
+	 Fb771ewPxPXJBLB/BGC8O9t9RYEf7fItRg87oC+EZZfr/pv76UbvSHtLDAKARdMr2CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204061;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5xjcRCBhPRd3F1QyRYBY8mNn0nZ5Cq65/z73t/l9gnA=;
-	b=A+O/Qp5hVCFMXbodywGcrAFluzG+bZWhon4dmOiyz2Wj6yb/lydzURP4CtiRZ0jkaa0Y
-	 hO2mxEIE3qMFNXg52LLj4gD2o4gR6WbNSA79sOxV+MVAeN1aHceMMhTlyQtbXm3BL19R7
-	 WZGO9psj89YqdBaiJdvoVEb+J4b/Xx6stKSrjftffNmTuEO+CkgBumXAwll3QuyN8dFg+
-	 flkBNntZNQwY1jdbIrAHFnpYBwZZcxqXketx48zzWMc13+teNcRMSC4CTcEfiyLgvol/J
-	 iLdvjRIZccgMWFVDlYsCCTWHV4jsJr8gAS1EaaXr9r3LfhHFd5cNqzc/ywnG8s32F2w==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=uWa0io9QUnYzCELcxbrhoArfh0ccLi5pmZpPVLDc5lY=;
+	b=OFtYPU/0dU+hFWv75ZG2zBFOq7lgkCkeN4PHArnS47ttLFDEjFImPt/pGLjpJ12twCsj
+	 sxEqqlAt6n/ThxJDInYbqYCC/Lg5sxjo+Y8gfxjku/IKvFKz1XJxtjGyGV7EMTHh627s5
+	 jR7qoIg8eEEl8bRlyBB8IWdEf6lwpWpQFXoEET7xSRQ+5YclwVaPv7XMqTZg36Abxnhyy
+	 bdC6Mb6BNjm2LPiPkI34Z48JgFp4taGasWD4LtXu9RjTg+ggZHo83EACOcejhnji2In8V
+	 X1oXPjeBjSEXAWNXLx/1VBF8aYkxUuUKrurHcpk07NPawjSl68qe+n2JHI5sOf+Ap9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WStKQdy0;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nljyplSN;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1730E606A69D
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:34:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1730E606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F3E2606A32A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:34:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F3E2606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WStKQdy0
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a3e706b5dfso8225356f8f.2
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 01:34:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nljyplSN
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a358881793so6807666f8f.0
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 01:34:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796204058; x=1796808858; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5xjcRCBhPRd3F1QyRYBY8mNn0nZ5Cq65/z73t/l9gnA=;
-        b=WStKQdy0owiYlAh1y4dW0Cy5E8xoMuSMZXWuMQuqJhsl38/IqWob/BRgG0plNr09E2
-         7mcOJQB03XUOLgJIOITnlD34i7YL8fAhlaRNWAixPrwEVJv9OKDAFNTjVuP/yHqUoKLv
-         0cmkJ63fICyVYAe2nH0jagqOTaXBbc5ovvNGVfKwMwQI4l2eGjqm9R1+a/cIO/QMxICe
-         e/pJHlg3BJ08m2iLB0LRwziJ56FAORSqirsRysUoIQZ8Zhr0LXxX9UDeShpyxfwYmiZm
-         +Mo59tH+psJa1mZqxIQ94lDtuPuSOWsa/ONhm0UERWeonICi/pc/T61pzMKV9NtuhZeu
-         +uKA==
+        d=gmail.com; s=20260707; t=1796204060; x=1796808860; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uWa0io9QUnYzCELcxbrhoArfh0ccLi5pmZpPVLDc5lY=;
+        b=nljyplSNihP2tLEY8rpJpueaHt5jfAgosiROtpEPyF9QvrjitmgXto73FOq4OrdU8N
+         ZIY3tX2O7KAFtxP0QFdwoWUuEuZv80MBVQugfoiiye7OpuUohPuN8nb62vovob8lDowj
+         h+VEE2BjpzxdvA2U+16jRfxQQccE9HciB7jrzIB09S9rUUfSUj+oXOHs1tI+0XWdzO/Q
+         xZv0yNxHxAvow1cCsrcWy4YITipkqNtvYVEgLwNqpux/lAEmiMoBycjEB0vCYMBoL2gv
+         SgSzrAotqxGJKB3vdrpxlgQF8GkdGsCG7LqzbDvi9avWJUu8rVqCgvnuh4RS3OkYMXDo
+         BMGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796204058; x=1796808858;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5xjcRCBhPRd3F1QyRYBY8mNn0nZ5Cq65/z73t/l9gnA=;
-        b=XKl/t+Qn8HWhQqxUokE+UhEqZaxJMcrxuzq13TmR7cbeNRTovhcQRWpbMIRY1RIIYC
-         2UVLnaS02idIYmr1Q5iRCz247mMcSc+P3POv5PJoEjy3oL828KzpNDyQkhBh+1JL/hGG
-         sXWE747ybv5rmgcKpHVhme+AWs4+VhWY2O87AiLsM1AZn75kS8wPy6IAsIYp9R6ynx+3
-         Qbu+k6X2L4YavpSSVWlrwp6OB8/S8MG0isdgsOu0uVnoDB+T//OwT/apupUjZxSKQQCb
-         ievVMLfZwO8zSvs3E2bwZOQWmRl1wpyTZQLRWTxUDuJfb2tgxayRMaSBPRnMXtC7nREF
-         rb4Q==
-X-Forwarded-Encrypted: i=1; AL+hErGKIj/VrclTOeIVPmiEtMNkrl9rINEygGjFn+zuHwx6iOaUfmEEzIl3jJGQadceFN2umrXpaAQvtRLo@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Z1MqI0hC11gXlT4E8qOH5OO6j5PyHnFUcSfzStjws9bEgozvd
-	+2sEWhzpAkQUfNZU47qxeLnFz3HQ+862xM4oy92H2TpsIkNjhHGg1iaB
-X-Gm-Gg: AZFdTZeOPDX73YBiul0CxRm9pT6xky3cM4HIrF9CsR8rLWUPJN9l9wv7diIoafov3jN
-	xB47iTWOe653quMDdK8Z6iVh54vR0UghbT/0r69T2tqRYdq8knZeWSpnelhFhn8lw+rtd2L4iDi
-	MsnwPwfIO7fj9IxPQvoy6SaQTfm5SQi6GB5mUYS+RIUkB1Ilx2p+vBX32Vb73qBIPGOKo5HfnwE
-	0TGlPHee5mbpHtUJSUDJHA8EVrRT0D1SWFjLWSBx+LspEdwkjXaJFNFgLXMy4rpVrVd+lclTZhQ
-	IcR+WySFrt2SknATEvyXxlTIlDvPeG9OABnWhlJlrO7DyO3Ig419uavHppvqEx6WlldebTqfBW1
-	93fD+1AZB/DVzXOkz3jf91DITXkYRaI9M962KAWJonz3L3d6JXAZbiiNDA16lu21pyf4UFLWqF0
-	m/32WBrUdUuGSJtP0dM9+bBccVHLiSnFybryxcX7BQ9Xkde/oYzw8P7XzB04M8nut/POG/KQ79Z
-	q15Tdtu+9edAcl9knzAXoV3eZsI8ERcgG2Gx49ZcWO8I6j2Gv6LEdqzg2gsnDIDT3ovLxPKI7sD
-	0oF6ep52kQEg3lEZhybsvgiZWA9eWr06Rl54Q6HDasTaGDKPjnlttKvTzWY64vLTBXbAPJbY8+2
-	04Zgbd1uNzuvHGgN3zgzp8JsKnDAjz4lRthOIwYxFcc6XK+xY9DwXA6TNafgYCsFHGE3RQuL3Aj
-	8=
-X-Received: by 2002:a05:6000:2c13:b0:48e:bf0:352 with SMTP id ffacd0b85a97d-4abad6a42e7mr72110380f8f.5.1796204058364;
-        Wed, 02 Dec 2026 01:34:18 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796204060; x=1796808860;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uWa0io9QUnYzCELcxbrhoArfh0ccLi5pmZpPVLDc5lY=;
+        b=VgNPg7vXxIURnGGYMQWVBov/1R6sdqmlzt/AluCnPFmiEV+artrYTtCJ5ggd+zU5sB
+         u90HSk8dvv3gUiCjCdx59xtVwh3rvQsKC+kcW/bn4oH6zPzR5eD7HhaHNJ9XDt/bgZtG
+         9kCbSSrNCSQYSRvo7osP78xVG6JGsCceAb2xjVFltbYpAbrmRBd0HcEX2LTm4dBa+ZiE
+         L6eSrK9mf/0x5NPvGSEJLy4uEwRnrKF8pUAgdC46o8WnT892giz+xFO/Z2PQ/CyMz5hZ
+         f7YjvFgcR8/XF5hdmgwgQ8Al8cSrCiGbRLIk8nmWUqNfWZShS2o3k3ShZKqDGHw2JtnW
+         q7Kw==
+X-Forwarded-Encrypted: i=1; AL+hErEvnTTZD+L18er+eHzf9nIN0XgX3sPAB2NXMm510aC3rbAoq2bCB3kzqG179KKcZrGnZGFHVhnId39P@vger.kernel.org
+X-Gm-Message-State: APuU4Z+mopYt2lwzH4Q5vsXJaAPYx1lXdcwtj+q2+i3UZG+BfySTsg1S
+	5Zu29V+nr4FPRlM6jM7C79WBPnHev55us8MhJZrUhDlejra1MVOmo/wl
+X-Gm-Gg: AZFdTZcIr2Mo8JtVtX1F8REJAu0pfmqyr+jmzf4w6dVngJdGD25jys4d63mC07TlaPs
+	1Dt99rB++00rv4CnwOlunIdPqtJa1F1AMAKAVSyD3KAtOUAKBpSucqT48t3zzPhnKYdARdbAQ/q
+	5wClAitGf/FVBeLPuAkhowB/NypaXUxrMgjKG0o9+p650vE28uAl3oC2YmCHUi+FMdGo7jEubPU
+	3T4+2Vow0QC4PnF1Ve2KiXAOg/8KDVgWgHKAiEbVA4Rlhv3MAoqM0TAHMujoJCaXOubinkCjcV7
+	tBxhDQvSzErkSRMVYtBuQ78iyphseLRzhIogvfbuzOSrBkEvVxhVOUGsbdP7wnlZeHOL/mn0pGE
+	1mwpFpFGeZq1NjMmdP2E6L1FdBgCNiObg2i2fsdEOe/nN6h5f8dQ16cHmv6Bt74L7b7RZyarylr
+	3R2qCUuwmaU+JG7M0u2uzGclIE7lYI3+y5i2zTjidyvJWxQdn3LebNCHCr0ACRA6F2SU82mSeZX
+	8SSDT8ngZH7cOkT5qkBFt0wrTtoAlcmaeFRwDhBFR3ohBuMk2vuzEESpAzFmoP8WJXDcvni0LB4
+	ZaojuBS3gEQcTfSXHH7jL+XO2KomGOjwrQa5wvdxGbhgywmkzSyeluAa9AASaPUlx+vbLWmUOuh
+	HXuDmIhV507hV4d8XZmPpb3s4i/E39NV/F0/duCVEct3cWUiyFwUcoO7ZSSUeZb1F3sU0PJ/gFu
+	k=
+X-Received: by 2002:a05:6000:4a14:b0:49d:7e8c:e89c with SMTP id ffacd0b85a97d-4abb6a26cfbmr73502177f8f.42.1796204059162;
+        Wed, 02 Dec 2026 01:34:19 -0800 (PST)
 Received: from iku.lan ([2a00:23c8:254f:fd01:46f2:a7e1:88ba:8a31])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm76203121f8f.42.2026.12.02.01.34.17
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm76203121f8f.42.2026.12.02.01.34.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 02 Dec 2026 01:34:18 -0800 (PST)
 From: Prabhakar <prabhakar.csengg@gmail.com>
@@ -108,9 +106,9 @@ Cc: linux-renesas-soc@vger.kernel.org,
 	Biju Das <biju.das.jz@bp.renesas.com>,
 	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
 	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: [PATCH net-next v6 11/15] net: dsa: rzn1-a5psw: Get switch configuration from OF data
-Date: Wed,  2 Dec 2026 09:33:52 +0000
-Message-ID: <20261202093357.15693-12-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: [PATCH net-next v6 12/15] net: dsa: rzn1-a5psw: Add fixed frame length workaround for management port
+Date: Wed,  2 Dec 2026 09:33:53 +0000
+Message-ID: <20261202093357.15693-13-prabhakar.mahadev-lad.rj@bp.renesas.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
 References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
@@ -123,206 +121,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-The driver hardcodes the switch port topology and uses a fixed DSA tag
-protocol. Store the number of ports, number of PCS instances, CPU port
-and tag protocol in per-SoC OF match data, and use those values in the
-driver.
+The ETHSW IP used in SoCs such as RZ/T2H and RZ/N2H has a hardware issue
+where the internal mgmt_tag_vld signal is asserted as a level instead of
+a single-cycle pulse. This causes the frame length counter on the
+management (CPU) port to over-increment, so valid frames are falsely
+detected as oversized and dropped.
 
-This allows variants with different port layouts or tag protocols to
-use the driver while preserving the existing RZ/N1 configuration.
+The recommended workaround is to program the maximum frame length
+register (FRM_LENGTH) of the management port with a fixed, large value.
+
+Add a management_port_fixed_frame_len member to struct a5psw_of_data to
+hold the SoC-specific value. When it is set, program A5PSW_FRM_LENGTH
+for the CPU port with this value in a5psw_setup(), and skip updating
+FRM_LENGTH for the CPU port in a5psw_port_change_mtu() so that MTU
+changes do not override the workaround.
+
+No functional change for existing SoCs, which leave the value unset.
 
 Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Reviewed-by: Clément Léger <clement.leger@linux.dev>
 ---
 v6:
-  - Squashed patch #15 and #16 from v5 to limit the number of patches
-  - Updated the commit message
-  - Added reviewed-by tag
-v5: https://lore.kernel.org/all/20261120002549.1908299-16-prabhakar.mahadev-lad.rj@bp.renesas.com/
-    https://lore.kernel.org/all/20261120002549.1908299-17-prabhakar.mahadev-lad.rj@bp.renesas.com/
-  - New patch
+  - No change
+v5: https://lore.kernel.org/all/20261120002549.1908299-18-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - No change
+v4: https://lore.kernel.org/all/20261104182105.1102555-13-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - No change
+v3: https://lore.kernel.org/all/20261014131906.990077-12-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - Marked of_data as const pointer to avoid build warning
+v2: https://lore.kernel.org/all/20261001154326.754314-11-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - Added info about the IP issue and the workaround.
+  - Updated commit message
+v1: https://lore.kernel.org/all/20251121113553.2955854-10-prabhakar.mahadev-lad.rj@bp.renesas.com/
 ---
- drivers/net/dsa/rzn1_a5psw.c | 36 ++++++++++++++++++++++++++----------
- drivers/net/dsa/rzn1_a5psw.h | 22 +++++++++++++++++++---
- 2 files changed, 45 insertions(+), 13 deletions(-)
+ drivers/net/dsa/rzn1_a5psw.c | 17 ++++++++++++++++-
+ drivers/net/dsa/rzn1_a5psw.h |  3 +++
+ 2 files changed, 19 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/dsa/rzn1_a5psw.c b/drivers/net/dsa/rzn1_a5psw.c
-index 679242c1a8be..a768b0545e02 100644
+index a768b0545e02..05753538c5ed 100644
 --- a/drivers/net/dsa/rzn1_a5psw.c
 +++ b/drivers/net/dsa/rzn1_a5psw.c
-@@ -99,7 +99,9 @@ static enum dsa_tag_protocol a5psw_get_tag_protocol(struct dsa_switch *ds,
- 						    int port,
- 						    enum dsa_tag_protocol mp)
- {
--	return DSA_TAG_PROTO_RZN1_A5PSW;
-+	struct a5psw *a5psw = ds->priv;
-+
-+	return a5psw->of_data->tag_proto;
- }
- 
- static void a5psw_port_pattern_set(struct a5psw *a5psw, int port, int pattern,
-@@ -390,13 +392,14 @@ static void a5psw_port_bridge_leave(struct dsa_switch *ds, int port,
- 				    struct dsa_bridge bridge)
+@@ -217,6 +217,10 @@ static int a5psw_port_enable(struct dsa_switch *ds, int port,
+ static int a5psw_port_change_mtu(struct dsa_switch *ds, int port, int new_mtu)
  {
  	struct a5psw *a5psw = ds->priv;
-+	unsigned int cpu_port = a5psw->of_data->cpu_port;
- 
- 	a5psw->bridged_ports &= ~BIT(port);
- 
- 	a5psw_port_set_standalone(a5psw, port, true);
- 
- 	/* No more ports bridged */
--	if (a5psw->bridged_ports == BIT(A5PSW_CPU_PORT))
-+	if (a5psw->bridged_ports == BIT(cpu_port))
- 		a5psw->br_dev = NULL;
- }
- 
-@@ -928,20 +931,21 @@ static void a5psw_vlan_setup(struct a5psw *a5psw, int port)
- static int a5psw_setup(struct dsa_switch *ds)
- {
- 	struct a5psw *a5psw = ds->priv;
-+	unsigned int cpu_port = a5psw->of_data->cpu_port;
- 	int port, vlan, ret;
- 	struct dsa_port *dp;
- 	u32 reg;
- 
--	/* Validate that there is only 1 CPU port with index A5PSW_CPU_PORT */
-+	/* Validate that there is only 1 CPU port with index matching cpu_port */
- 	dsa_switch_for_each_cpu_port(dp, ds) {
--		if (dp->index != A5PSW_CPU_PORT) {
-+		if (dp->index != cpu_port) {
- 			dev_err(a5psw->dev, "Invalid CPU port\n");
- 			return -EINVAL;
- 		}
- 	}
- 
- 	/* Configure management port */
--	reg = A5PSW_CPU_PORT | A5PSW_MGMT_CFG_ENABLE;
-+	reg = cpu_port | A5PSW_MGMT_CFG_ENABLE;
- 	a5psw_reg_writel(a5psw, A5PSW_MGMT_CFG, reg);
- 
- 	/* Set pattern 0 to forward all frame to mgmt port */
-@@ -1152,7 +1156,7 @@ static void a5psw_pcs_free(struct a5psw *a5psw)
- {
- 	int i;
- 
--	for (i = 0; i < ARRAY_SIZE(a5psw->pcs); i++) {
-+	for (i = 0; i < a5psw->of_data->npcs; i++) {
- 		if (a5psw->pcs[i])
- 			miic_destroy(a5psw->pcs[i]);
- 	}
-@@ -1179,7 +1183,7 @@ static int a5psw_pcs_get(struct a5psw *a5psw)
- 			goto free_pcs;
- 		}
- 
--		if (reg >= ARRAY_SIZE(a5psw->pcs)) {
-+		if (reg >= a5psw->of_data->npcs) {
- 			ret = -ENODEV;
- 			goto free_pcs;
- 		}
-@@ -1226,11 +1230,16 @@ static int a5psw_probe(struct platform_device *pdev)
- 	a5psw->dev = dev;
- 	mutex_init(&a5psw->lk_lock);
- 	spin_lock_init(&a5psw->reg_lock);
++	const struct a5psw_of_data *of_data = a5psw->of_data;
 +
-+	a5psw->of_data = of_device_get_match_data(dev);
-+	if (!a5psw->of_data)
-+		return -ENODEV;
++	if (dsa_is_cpu_port(ds, port) && of_data->management_port_fixed_frame_len)
++		return 0;
+ 
+ 	new_mtu += ETH_HLEN + A5PSW_EXTRA_MTU_LEN + ETH_FCS_LEN;
+ 	a5psw_reg_writel(a5psw, A5PSW_FRM_LENGTH(port), new_mtu);
+@@ -993,8 +997,19 @@ static int a5psw_setup(struct dsa_switch *ds)
+ 		if (dsa_port_is_unused(dp))
+ 			continue;
+ 
+-		/* Enable egress flooding and learning for CPU port */
+ 		if (dsa_port_is_cpu(dp)) {
++			/*
++			 * Workaround for ETHSW IP issue, mgmt_tag_vld is asserted as a level
++			 * instead of a single-cycle pulse, causing the frame length counter
++			 * to over-increment and trigger false oversize frame drops.
++			 * The recommended workaround is to set the maximum frame
++			 * length on the management port.
++			 */
++			if (a5psw->of_data->management_port_fixed_frame_len)
++				a5psw_reg_writel(a5psw, A5PSW_FRM_LENGTH(port),
++						 a5psw->of_data->management_port_fixed_frame_len);
 +
- 	a5psw->base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(a5psw->base))
- 		return PTR_ERR(a5psw->base);
- 
--	a5psw->bridged_ports = BIT(A5PSW_CPU_PORT);
-+	a5psw->bridged_ports = BIT(a5psw->of_data->cpu_port);
- 
- 	ret = a5psw_pcs_get(a5psw);
- 	if (ret)
-@@ -1275,7 +1284,7 @@ static int a5psw_probe(struct platform_device *pdev)
- 
- 	ds = &a5psw->ds;
- 	ds->dev = dev;
--	ds->num_ports = A5PSW_PORTS_NUM;
-+	ds->num_ports = a5psw->of_data->nports;
- 	ds->ops = &a5psw_switch_ops;
- 	ds->phylink_mac_ops = &a5psw_phylink_mac_ops;
- 	ds->priv = a5psw;
-@@ -1317,8 +1326,15 @@ static void a5psw_shutdown(struct platform_device *pdev)
- 	platform_set_drvdata(pdev, NULL);
- }
- 
-+static const struct a5psw_of_data rzn1_of_data = {
-+	.nports = 5,
-+	.npcs = 4,
-+	.cpu_port = 4,
-+	.tag_proto = DSA_TAG_PROTO_RZN1_A5PSW,
-+};
-+
- static const struct of_device_id a5psw_of_mtable[] = {
--	{ .compatible = "renesas,rzn1-a5psw", },
-+	{ .compatible = "renesas,rzn1-a5psw", .data = &rzn1_of_data },
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(of, a5psw_of_mtable);
++			/* Enable egress flooding and learning for CPU port */
+ 			a5psw_flooding_set_resolution(a5psw, port, true);
+ 			a5psw_port_learning_set(a5psw, port, true);
+ 		}
 diff --git a/drivers/net/dsa/rzn1_a5psw.h b/drivers/net/dsa/rzn1_a5psw.h
-index 9693f8503b0b..58690f5f3887 100644
+index 58690f5f3887..942931cbc402 100644
 --- a/drivers/net/dsa/rzn1_a5psw.h
 +++ b/drivers/net/dsa/rzn1_a5psw.h
-@@ -195,8 +195,8 @@
- #define A5PSW_aCarrierSenseErrors		0x924
- 
- #define A5PSW_VLAN_TAG(prio, id)	(((prio) << 12) | (id))
--#define A5PSW_PORTS_NUM			5
--#define A5PSW_CPU_PORT			(A5PSW_PORTS_NUM - 1)
-+/* Maximum number of PCS instances (excludes CPU port) */
-+#define A5PSW_MAX_NUM_PCS			4
- #define A5PSW_MDIO_DEF_FREQ		2500000
- #define A5PSW_MDIO_TIMEOUT		100
- #define A5PSW_JUMBO_LEN			(10 * SZ_1K)
-@@ -231,12 +231,27 @@ union lk_data {
- 	struct fdb_entry entry;
+@@ -237,12 +237,15 @@ union lk_data {
+  * @npcs: Number of PCS connected to the switch
+  * @cpu_port: CPU port number
+  * @tag_proto: DSA tag protocol used by the switch
++ * @management_port_fixed_frame_len: Fixed frame length for the management
++ *   port to account for the HW issue.
+  */
+ struct a5psw_of_data {
+ 	unsigned int nports;
+ 	unsigned int npcs;
+ 	unsigned int cpu_port;
+ 	enum dsa_tag_protocol tag_proto;
++	unsigned int management_port_fixed_frame_len;
  };
  
-+/**
-+ * struct a5psw_of_data - OF data structure
-+ * @nports: Number of ports in the switch
-+ * @npcs: Number of PCS connected to the switch
-+ * @cpu_port: CPU port number
-+ * @tag_proto: DSA tag protocol used by the switch
-+ */
-+struct a5psw_of_data {
-+	unsigned int nports;
-+	unsigned int npcs;
-+	unsigned int cpu_port;
-+	enum dsa_tag_protocol tag_proto;
-+};
-+
  /**
-  * struct a5psw - switch struct
-  * @base: Base address of the switch
-  * @hclk: hclk_switch clock
-  * @clk: clk_switch clock
-  * @dev: Device associated to the switch
-+ * @of_data: Pointer to OF data
-  * @mii_bus: MDIO bus struct
-  * @mdio_freq: MDIO bus frequency requested
-  * @pcs: Array of PCS connected to the switch ports (not for the CPU)
-@@ -252,8 +267,9 @@ struct a5psw {
- 	struct clk *hclk;
- 	struct clk *clk;
- 	struct device *dev;
-+	const struct a5psw_of_data *of_data;
- 	struct mii_bus	*mii_bus;
--	struct phylink_pcs *pcs[A5PSW_PORTS_NUM - 1];
-+	struct phylink_pcs *pcs[A5PSW_MAX_NUM_PCS];
- 	struct dsa_switch ds;
- 	struct mutex lk_lock;
- 	spinlock_t reg_lock;
 -- 
 2.56.1
 
