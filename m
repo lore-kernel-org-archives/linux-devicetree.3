@@ -1,108 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796175633;
-	b=B7Z2VBFcRoIA1x+g7sN/Qw7aV5POVTCzhguou1v+l81yZkapSZVQuoi+WURvtLaZVsub
-	 O3tfBzmxUW6xmO92aOOIeTgReHiu+LEItlFmVi9rX4oQ35BkwBw4f9trryCa39NZdqudr
-	 ASXLjcJkrhaLcnSezOeACgQ13LPm76iabl88SeQVGw6Y83TLNXBSoC1svAlUpazrh7nUp
-	 tfDZQIltL/cvroQSQLTPs2gnGDDpqfAOeN2iXh9amFf6IpJNDvFg4wzkLqzSN2r80yKnl
-	 Ds6/+IKxW4GS1doqV6QrBCviljJuCsoa0srrc0KCvpwobCGkZQCgT47VepxQqAnBGFw==
+	t=1796176408;
+	b=UOs7syCbU3ra9H2YLnVPlXSV2yMZ8SVuTDy+3RNWnqUHuh30aJJJxP+7YuWCapmZIeUE
+	 UKEeANR2bugVykC2uhxg58s0MZmVlHmIWMs/iRmMU9pUy7OehvoEutYrKgSk6pBbRf/3z
+	 d4Dx62ufwVQtcz6fKsO5zJA2QAFlJDMy/njdoEZEwVM+KCuZWlC4kJju3oT/1/iLflZXw
+	 dnl0j1QQYwOjphvbDBxgnbQQo47n17Z9Jw2dn5XSOtgANXo4daSw/zJ1pbveaNX7dRVY7
+	 EKsJXVrDcepVuOcsvq7pCEqns7JxOA81puW5QHjdhuwQ1ly6p2VjplDQKHVHXOtJqXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796175633;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FKG2pmxAIMFhQNG1lgy4+O8ijPQJUl1drabJzFh2+2s=;
-	b=t9SG2TGb9tmlhFGGi2YZNbnjVKuH7Wg1Xanv7Jss4eCyBVVKUSVs+mmf2tfmZd/dK5X9
-	 bcVonkTbPOinJnkoICT1E475MMjnyRlkalUPeCITHu3mQy6+2oOcHGEqoSt/1UyEO2LXB
-	 IBi83hSXf6xrVq+ghyph1DseQ8x7n4B8GseLutxEWyWgNnn55yc1KE+v1en/KbvP+i8wt
-	 ft33onXyBgXU8L9maOSMHuHsUmIRPI2w/8sc0LtlKSeZ6ByJ4MZ5Nbm17U8jFnmUFx7FB
-	 ExYCCe3NFjOz0t3cDBSN9U1oZquxYT8b/Xt4XdIqxiId/pW9s+trBhw1vRK3hI1AnPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796176408;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=YVJxS2NjS/sJQDpuA/OVXi7NtlZNmFYG8Rf+7Ovup3k=;
+	b=Fw8sRru2QGg1cfXf8TAEQoQaG4jWuGHTHORz0hfihF9uEZDrMjaNmJh1pqDGOVTa04/P
+	 6MPOYlGTYBK6jyr/6TrurPma+XBHpulqIEfqxx6pnj6n4jfv/Zdf78e9Tngkm0PJ50wxN
+	 R27S/9Fyisaa/A8hyNvKCmBJ/cQdp/EOdB6yRbeRk4eWUqcqdN8bPII73yTBN9xLTmS+s
+	 +PdzN/c012QONbK9q+AKzfQrw9STdmHtMNe3gjEbGO9sprX59Zu0kAEpW+9U74dXwMW8Z
+	 cziIMTV8XYHlmOgrl2StqkhC7M8M0kaEkS8szrFYavG6mUSdC7gsNBsNGpHdDCwt8xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r2oYhVUH;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hT8dED6J;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cC4O4x73;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D20DC606A337
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 01:40:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D20DC606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3AEC606A327
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 01:53:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3AEC606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r2oYhVUH
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cde7e8abf9cso5032946a12.0
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 17:40:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hT8dED6J;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cC4O4x73
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1NXU4K591051
+	for <devicetree@vger.kernel.org>; Wed, 2 Dec 2026 01:53:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	YVJxS2NjS/sJQDpuA/OVXi7NtlZNmFYG8Rf+7Ovup3k=; b=hT8dED6JjSWp9gdP
+	N+VlX+5DrXYYqWSAZMDFaDNC7ms0tYW4Gxf5DuFUmnje14NCarLKUbAjgblRT0lt
+	lz9koYRNy5v0SmTLpekt6CqjRwHkUVVFWGba/LXu49C1zGVDerR1xSI6u6HyKOyS
+	WIixq36EEmTHfU71am8Ur0kQkECayIuj+H/p95xocHShVCL0fD3OVWpKgnQmqtuA
+	iovzil0epndMcxebhcKhIiGP3xazgUG9tv/EQq9IVlspeRvX/tTASdCiV065lKt0
+	Dn44S2tTc1vz9qI/dpapY3+i0HQlY7ReMYd0tRuq1rguxl3xCCgCqouDGFrcN0xO
+	i2Rx7g==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m895s1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 01:53:26 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cd66551e02cso11831952a12.2
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 17:53:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796175632; x=1796780432; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FKG2pmxAIMFhQNG1lgy4+O8ijPQJUl1drabJzFh2+2s=;
-        b=r2oYhVUHZuoT7vXKCJCgOU6jW+qqrmY8Ih2Z5L9lN6iE+1O8wNppjdRadz3sYQkHQs
-         OGmOOhQrun+JXbjFeHJ5wMQWfQUhzpfk0DxVx7AaNCELU+eXM47TLjIdNZhtUM+drKuP
-         zGt6G9UTYJg7NvdTwAZZmdVnL3+MlEVvx4ILaMDsPckGuVrFDFVDtRA9FE1KlE3FMx91
-         IggMQW8MiXAuQmqtYNvrgNrK+FHRgJ96pQNxE3Y1ILs9jKfYQ0iIeJv8OpcZguD8GwwM
-         T8PlGHDjAE5qMb+bfO+BDno5i+v0fS8/HEl+b23TIk+vnUZe1FwmkJIHb1WGFBXAWIMc
-         Azpw==
+        d=oss.qualcomm.com; s=google; t=1796176405; x=1796781205; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YVJxS2NjS/sJQDpuA/OVXi7NtlZNmFYG8Rf+7Ovup3k=;
+        b=cC4O4x735LUk3RVRtu2snSx5RHcG9TVep+JEBlo52qwwJdb3ggutQu3hhMpfYDOK+T
+         Fyn4AnN6M5dXD7Jf0jB1ia6PfQQvQ0YAICaXATl4W1jEvcHPKlHvGkQWfzbHtEnqtqvC
+         ch/ULRt4bn+ZGRPI9FhGU5RquEud+lBrEZAL6CLD4IFRjWfps1MRKFANi8SQL1Qb+Jdz
+         ryoE2v9md28hn7DDhcN7TxLu+zaYoJ64tBUL2cwH7xKGO06hO/PZje+yup6fxPilIu7J
+         duxvazfJdagP+No7YaTvXyGmSiHNHlW5uchsnrSEwbHVtvijRt66Z4Xf0jnc0H99D7pk
+         xk/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796175632; x=1796780432;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FKG2pmxAIMFhQNG1lgy4+O8ijPQJUl1drabJzFh2+2s=;
-        b=Vv5lMbUrY+nF7AqzbDrgb/VHihC1c1fO2hC9ipkM/l/km3GVoUDbu2Eb8KspyCaXKr
-         sxfisE2SAolmvXjbNRVepAf8xJo+w9fIiWrVxb/3TkAV4NS/RQT+u1Y3yZg5oIOeDR5O
-         8zdDFWyCngzNtcXPNsmaIPGm1NTJWW4roWb6GFYiSomOMNTb7UugT5DryILtDeAQzLHQ
-         ZI+0WIJuYMWpiHQfPF7kx+AISgr3IThVsOUFXiN5nyDr/zpNVbbTUfmLlIXO7C26pxhR
-         DQL9PSWb9mKU1pFqju/1d0Yd+B7awDFaq/NMLaPhPk+l7rXNuep1EY6oJQtKhq7i4IG/
-         hZGA==
-X-Forwarded-Encrypted: i=1; AL+hErFzEgj6aA6GY/SJmDXwgzlygMt9SBKscb4+NXbD65EYKZVWt7bFHARY7Njw/0rFT45wdHf8YGfOwg89@vger.kernel.org
-X-Gm-Message-State: APuU4Z/57FUsWfwjv0w9x9dhvyfLplY7ruLgNTWyaC06f+L0tNV8T1rB
-	UEg4uVzbhKP4cTpzdr0rfPrPEm9ETNdTw8sYZCdA9Y6zdVE+JABrvi/S
-X-Gm-Gg: AZFdTZdH3BW4V60m7e8caDqlw4tvxM66izx9PNDYw9W6Dos6frhb2B4DCKrhJqK5K1W
-	DALbkxpk4P1cpxiCPhQkP5T67G83i8UbxSe2xX6kf2laxw2pOXjdsLItWKPzloiKi1iMXYWnzc7
-	g12ZQlAu7WOV0cFFiKJDeTot5o4CE7IOcNWMNVLhCy/s3ScPCNLOoMnRFLZ5kEUfnXFZ3AHSJ95
-	s+4mSGClIXLL5P/v8gd5ifq300hgjYbIml3dPCOrzrjE2uwuO9fiKqN3epqzOXs6XIkBVg+tJGf
-	vr2hsS66Gd/EsUAFJSMZndbkT1N2vaCOPIeJDJz0JEztKCnSw8ZayJRf7EdmJ5rR+U+bwUqjRoX
-	7xFGVpiRKobiQeRHkbKaq6fFtUzA9uslE0ZhBe6Rof/w9v689e+Wx5IsxcqF2+bYtRemCWW/1jW
-	zoEt/Q+CZlDYB1zaYoYSJPVLubio0wayF+mo68tuJCSjLBnwQcZ5Qf34PAguOXC5SpoK8MBPxlL
-	7fTfiXQfXTc8LoW2QFJVV5AVvOGItTAy9dbdeTkbphvyr0a1m3xDvOufXl4teYDPTFIQFawfjMv
-	u+KQrtXn++BLxamqmMp1TgWJuA42SLcY7r7iPlbmkghkZxhzQA/aA9t9yvaTotOS3R9Ewk/D6zl
-	UZ0/w5vl4teO8c5EKyA==
-X-Received: by 2002:a17:90b:4a48:b0:3a8:495b:d64b with SMTP id 98e67ed59e1d1-3b41c7b5dedmr36432008a91.4.1796175631836;
-        Tue, 01 Dec 2026 17:40:31 -0800 (PST)
-Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b0f482bdsm44652325a91.14.2026.12.01.17.40.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 17:40:31 -0800 (PST)
-From: Joey Lu <a0987203069@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
-	Hui-Ping Chen <hpchen0nvt@gmail.com>,
-	Joey Lu <yclu4@nuvoton.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Joey Lu <a0987203069@gmail.com>
-Subject: [PATCH v10 4/4] phy: nuvoton: phy-ma35d1-usb2: extend to dual-port with OTG support
-Date: Wed,  2 Dec 2026 09:40:01 +0800
-Message-ID: <20261202014001.424366-5-a0987203069@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202014001.424366-1-a0987203069@gmail.com>
-References: <20261202014001.424366-1-a0987203069@gmail.com>
+        d=1e100.net; s=20260707; t=1796176405; x=1796781205;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YVJxS2NjS/sJQDpuA/OVXi7NtlZNmFYG8Rf+7Ovup3k=;
+        b=GLNEi/1tNmrHMM7fJQpnAmFXoTDI7pQhDW9C68lOq2dIHjRiPvis9dZxRRcKLuTsol
+         TbuYPEgu6YwESuVTo9hN11bwtdEioWiX5WNoObO4go+Ck96kRVEr55/bbHCzcWuGs5UO
+         4RkmsX61UQ1ne5QJ0NEnJnJOh8Clb01yaKxure8rN9VUQPqk9IgKIM1rlHJfcI0JMZ13
+         7E9md3rq/uLTJ+G2pMdghOS9GYSk+qmUxenpUFXl74jcDwS6ph6Jz4VqHhkUukpwj3BN
+         c/ipBqiyyuh7Z73KT/DuAQfTHs5cJ2/Ugs/X/hKd9UNfvX27iAHChOzC76d7J7GAj0Ba
+         8Yug==
+X-Forwarded-Encrypted: i=1; AL+hErHE/ebDjlWYTr5mJ9IuoFLNuUVpHLQHiPj5PvI6vJ6VcFQQC2r6AMSlbpvSJpvmVqKOLTT29/Eug0e8@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Q9MpVUUN6Gw2cNJEoLFBCFgoUUFzz1fwFqsns4HqHMsjidbth
+	7xpXKQPxY/c4arXH2zGJALldZL4FM6XCLn4FBJc7pXSKr4IaEILX8Fm2N9UbLNOS76RvFv0q131
+	eMDeSb7s/azJ+RkSzXMqLLT7vVVFyBSzoKkhMYDtlUvLh6mLiHQ7pvoieZSfk3C6m
+X-Gm-Gg: AZFdTZc4AF3MiYwazR8C+gzNeaY45hFgHdv8AuyXG5P3fbE2YARM4TpSCfEUsQL4iaZ
+	faR+pNTlIMo0JoMPpDxyV7wFxC+R1KwWldJaMyVdkbI6iDLaS7tG6YJY0EUXHpLG9G7xpWRYVCi
+	E4NLX3UIydSHTyu+LBaelA+XBqXXnbRLeiffSceVhZJ9HpsI2T1upBZegzYtOiuZYc9l3y9hl5H
+	9R8v1WRT1qXYbc4mb5/xzifjc/GYHQrY+F7VMslJ+eq2nO2QcG4SvfWCRt05iBftgQr0YZeECFv
+	eAXRmMOyPn4SpgiwenQzDzwsc+KEv/CdRDRrsBpP763JRKvCJoSKELQxVn4RKaq31PzPpMAY483
+	VJGzpuOzdh3/FlQNzTpXpSU54UMfCwRYgguGMOU/yZOXiszH25RIOaA//A3gd91ycz3lZXEYEPd
+	03DWjMPwk9J6xS+ZRgODpXJk2Gf86dZBPf2xxzG6Kl34A=
+X-Received: by 2002:a05:6a21:493:b0:3db:4e0a:df51 with SMTP id adf61e73a8af0-4014b65da7dmr43466979637.22.1796176405541;
+        Tue, 01 Dec 2026 17:53:25 -0800 (PST)
+X-Received: by 2002:a05:6a21:493:b0:3db:4e0a:df51 with SMTP id adf61e73a8af0-4014b65da7dmr43466953637.22.1796176405006;
+        Tue, 01 Dec 2026 17:53:25 -0800 (PST)
+Received: from [10.133.33.61] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c8707792e8sm21236618b3a.7.2026.12.01.17.53.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 17:53:24 -0800 (PST)
+Message-ID: <833718a6-b964-45a2-9e69-acf98bd24de6@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 09:53:19 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -112,437 +114,200 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH ath-next v4 00/14] wifi: ath12k: add initial Wi-Fi 8
+ support for QCN9575
+To: Madhavan Ganesan <madhavan.ganesan@oss.qualcomm.com>,
+        Johannes Berg <johannes@sipsolutions.net>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Jeff Johnson <jjohnson@kernel.org>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers <ndesaulniers@google.com>,
+        Bill Wendling
+ <morbo@google.com>,
+        Justin Stitt <justinstitt@google.com>
+Cc: linux-wireless@vger.kernel.org, devicetree@vger.kernel.org,
+        ath12k@lists.infradead.org, linux-kernel@vger.kernel.org,
+        llvm@lists.linux.dev
+References: <20261124-wifi8_qcn9575_bringup-v4-0-1f5b87ece6a3@oss.qualcomm.com>
+From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261124-wifi8_qcn9575_bringup-v4-0-1f5b87ece6a3@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAwNyBTYWx0ZWRfX0K3F6shC1Pai
+ 9eOKoTrNrLYjqsmgLaFifdxXpZyVR6yuMWAuhhvFbKCCH3pVwu2yGy2w1dnBhVtu1A2CoTafror
+ 2y/QmOPaY3IOYh0xItQLP3Ei6VXyUE8=
+X-Authority-Analysis: v=2.4 cv=P6CvFSAu c=1 sm=1 tr=0 ts=6b0f7a16 cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=stkexhm8AAAA:8 a=VwQbUJbxAAAA:8
+ a=1XWaLZrsAAAA:8 a=JfrnYn6hAAAA:8 a=BwtDmdOm_RcmM6cCN5sA:9 a=QEXdDO2ut3YA:10
+ a=_Vgx9l1VpLgwpw_dHYaR:22 a=FO4_E8m0qiDe52t0p3_H:22 a=pIW3pCRaVxJDc-hWtpF8:22
+ a=1CNFftbPRP8L7MoqJWF3:22
+X-Proofpoint-ORIG-GUID: LmOKnn-Fj3bZq_enjlaYbV37AyllUM8N
+X-Proofpoint-GUID: LmOKnn-Fj3bZq_enjlaYbV37AyllUM8N
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAwNyBTYWx0ZWRfX18SEYS2NGKbY
+ BPtphBQpHycwIXbNIR/NE7/bJE9CUmWoIHsoxPJU2fHMutsoav36dq50O/kxtAuWQ30d/AXz3ok
+ s9jymXC6ErR7EpgnmSQhWa3xDV+iufJ08SSNJ7TLq5woSnvUWr0PGwR0qg/NAqPAb3qMw3wbcng
+ TODKNlFFWlkg+apsl+GRrzaNAVoLFRJFAbirw9r5bGuuNMIbe88uyRzyBNs4wPT6Vw2qCFItl54
+ P4bZhhYYRjm+yjnhy8TNkSC1kfV0mG+WSylOdBug6cZvoIwkSPm5MV0T7wDT4lJJSbzxgRpCwSj
+ qww21UdBBhT9sRcLZIA2Yh4WoTpRRf8xM2UBHSfMwFMGkX4KZuqGFJ/TTBNEHazy8mZzRM1qnaQ
+ Ijsvvhjwg68Po7MA7q62GQBSrzJE+BjrWlBGsZbuN7EuFQLSjOsg5/s4CMH7hxhKKsbyY7in/jF
+ etvOEwFpHR6YXw78Yfw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_05,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015
+ priorityscore=1501 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020007
 
-PHY0 and PHY1 use the same power-on/reset sequence in USBPMISCR, with
-PHY1 control bits shifted 16 positions relative to PHY0.  A separate
-driver for PHY1 would duplicate this logic, so the existing driver is
-extended to manage both ports.
 
-The original driver polled only DEVCKSTB after releasing PHY0 from
-reset.  When USB0 operates in host mode (USB ID pin floating or tied
-high) only HSTCKSTB and CK12MSTB assert; DEVCKSTB never sets.  Polling
-exclusively for DEVCKSTB in host mode causes a 1 ms timeout on every
-phy_init() call from the EHCI driver.  The init callback is changed to
-accept either host-mode or device-mode clock stability, whichever
-asserts first.
 
-The init callback handles PHY reset and clock-stable polling.  The
-power_on and power_off callbacks only gate the HUSBH0_GATE clock shared
-by both ports, so it stays off when neither port is in use.  If a PHY
-already in operation mode does not report stable clocks, it is reset
-before failing.
+On 11/25/2026 12:43 AM, Madhavan Ganesan wrote:
+> QCN9575 is a Wi-Fi 8 (802.11bn) PCIe target that represents a new
+> hardware family distinct from the existing Wi-Fi 7 devices (QCN9274,
+> IPQ5424). It supports 2.4 GHz, 5 GHz, and 6 GHz bands across upto two
+> radios.
+> 
+> This series adds the initial bring-up scaffolding needed to register
+> QCN9575 with the ath12k driver. No protocol-level 802.11bn features are
+> enabled yet; the goal is to establish a functional base with the new
+> ATH12K_DEVICE_FAMILY_WIFI8 family tag and a dedicated wifi8/ subdirectory
+> that follow-up series can build on.
+> 
+> Patch 1 moves the PCI window register constants from pci.c into
+> per-device structures, so Wi-Fi 7 and Wi-Fi 8 can each define
+> independent window layouts instead of sharing one fixed set of
+> constants.
+> 
+> Patches 2 and 3 extend the shared QMI layer: a larger WLAN config
+> message to describe the CE and service pipe count QCN9575 requires,
+> and support for downloading an extended firmware binary.
+> 
+> Patches 4 through 12 introduce the wifi8/ subdirectory with its own
+> Makefile, followed by the hardware scaffolding: hw_params, HAL
+> register table, HAL ops and descriptors, unified firmware image
+> support, MHI channel/event config, CE and service pipe map, WMI
+> resource config, and hw ops.
+> 
+> The final two patches integrate QCN9575 into the driver: a mac80211
+> ops skeleton is added and hooked in, and the series closes with the
+> Wi-Fi 8 PCI driver scaffolding. QCN9575's device ID is intentionally
+> left out of the PCI id table in this series, so the module builds and
+> links cleanly but no physical device can match and probe; the id
+> table entry lands in the follow-up CP/DP series once the device is
+> actually functional.
+> 
+> Each patch compiles and links cleanly on its own; where follow-up
+> patches fill in callbacks, stubs are used to keep the tree
+> bisect-safe.
+> 
+> This series has been boot-validated on internal firmware version
+> WLAN.WBO.1.0-01410-QCAHKSWPL_SILICONZ-1 together with the remaining
+> Wi-Fi 8 enablement patches (CP, DP setup, MAC datapath) that complete
+> device bring-up; those patches will be posted as a follow-up series.
+> 
+> In addition, each ath12k driver patch contains Tested-on: tags for
+> existing platforms where it was verified that there are no
+> regressions.
+> 
+> ---
+> Changes in v4:
+> - Dropped patch "dt-bindings: net: wireless: add ath12k wifi device
+>   QCN9575" per Krzysztof's review comment.
+> - Link to v3: https://patch.msgid.link/20261118-wifi8_qcn9575_bringup-v3-0-9875d2a3953f@oss.qualcomm.com
+> 
+> Changes in v3:
+> - Replaced u32_replace_bits() with a plain AND/OR in "refactor PCI window selection to per-device layout" to fix a build failure.
+> - Link to v2: https://patch.msgid.link/20261118-wifi8_qcn9575_bringup-v2-0-d81a3046290e@oss.qualcomm.com
+> 
+> Changes in v2:
+> - Addressed sashiko's review comments in patch "refactor PCI window selection to per-device layout"
+> - Link to v1: https://patch.msgid.link/20261112-wifi8_qcn9575_bringup-v1-0-3f30fbc2bb69@oss.qualcomm.com
+> 
+> To: Johannes Berg <johannes@sipsolutions.net>
+> To: Rob Herring <robh@kernel.org>
+> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+> To: Conor Dooley <conor+dt@kernel.org>
+> To: Jeff Johnson <jjohnson@kernel.org>
+> To: Nathan Chancellor <nathan@kernel.org>
+> To: Nick Desaulniers <ndesaulniers@google.com>
+> To: Bill Wendling <morbo@google.com>
+> To: Justin Stitt <justinstitt@google.com>
+> Cc: linux-wireless@vger.kernel.org
+> Cc: devicetree@vger.kernel.org
+> Cc: ath12k@lists.infradead.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: llvm@lists.linux.dev
+>  
+> ---
+> Madhavan Ganesan (14):
+>       wifi: ath12k: refactor PCI window selection to per-device layout
+>       wifi: ath12k: add extended QMI WLAN cfg for CE and service pipes
+>       wifi: ath12k: add QMI support for extended firmware binary download
+>       wifi: ath12k: add Wi-Fi 8 directory and base module scaffolding
+>       wifi: ath12k: add initial Wi-Fi 8 hw params and init helper for QCN9575
+>       wifi: ath12k: add Wi-Fi 8 HAL register table and hal init hook for QCN9575
+>       wifi: ath12k: add Wi-Fi 8 HAL ops and descriptor definitions for QCN9575
+>       wifi: ath12k: add unified firmware image support for QCN9575
+>       wifi: ath12k: add Wi-Fi 8 MHI config for QCN9575
+>       wifi: ath12k: add Wi-Fi 8 CE config and service pipe map for QCN9575
+>       wifi: ath12k: add Wi-Fi 8 WMI init for QCN9575
+>       wifi: ath12k: add Wi-Fi 8 hw ops for QCN9575
+>       wifi: ath12k: add and hook Wi-Fi 8 mac80211 ops skeleton for QCN9575
+>       wifi: ath12k: add Wi-Fi 8 PCI driver scaffolding for QCN9575
+>  
+>  drivers/net/wireless/ath/ath12k/Makefile           |   1 +
+>  drivers/net/wireless/ath/ath12k/ahb.h              |   6 +
+>  drivers/net/wireless/ath/ath12k/core.h             |   4 +
+>  drivers/net/wireless/ath/ath12k/fw.c               |   8 +
+>  drivers/net/wireless/ath/ath12k/fw.h               |   1 +
+>  drivers/net/wireless/ath/ath12k/hal.h              |  10 +
+>  drivers/net/wireless/ath/ath12k/htc.c              |  18 +-
+>  drivers/net/wireless/ath/ath12k/htc.h              |   8 +
+>  drivers/net/wireless/ath/ath12k/hw.h               |   5 +
+>  drivers/net/wireless/ath/ath12k/mhi.c              |   4 +-
+>  drivers/net/wireless/ath/ath12k/pci.c              |  46 +-
+>  drivers/net/wireless/ath/ath12k/pci.h              |  11 +-
+>  drivers/net/wireless/ath/ath12k/pcic.c             |  27 +-
+>  drivers/net/wireless/ath/ath12k/qmi.c              | 484 ++++++++++++++++++++-
+>  drivers/net/wireless/ath/ath12k/qmi.h              |  73 +++-
+>  drivers/net/wireless/ath/ath12k/wifi7/ahb.c        |   6 +
+>  drivers/net/wireless/ath/ath12k/wifi7/hal.h        |   9 -
+>  drivers/net/wireless/ath/ath12k/wifi7/hw.c         |  14 +
+>  drivers/net/wireless/ath/ath12k/wifi7/pci.c        |   4 +
+>  drivers/net/wireless/ath/ath12k/wifi7/pci.h        |   8 +
+>  drivers/net/wireless/ath/ath12k/wifi8/Makefile     |  10 +
+>  drivers/net/wireless/ath/ath12k/wifi8/ce.c         | 404 +++++++++++++++++
+>  drivers/net/wireless/ath/ath12k/wifi8/ce.h         |  13 +
+>  drivers/net/wireless/ath/ath12k/wifi8/core.c       |  31 ++
+>  drivers/net/wireless/ath/ath12k/wifi8/hal.c        | 434 ++++++++++++++++++
+>  drivers/net/wireless/ath/ath12k/wifi8/hal.h        | 171 ++++++++
+>  drivers/net/wireless/ath/ath12k/wifi8/hal_desc.h   |  88 ++++
+>  .../net/wireless/ath/ath12k/wifi8/hal_qcn9575.c    | 124 ++++++
+>  .../net/wireless/ath/ath12k/wifi8/hal_qcn9575.h    |  15 +
+>  drivers/net/wireless/ath/ath12k/wifi8/hw.c         | 250 +++++++++++
+>  drivers/net/wireless/ath/ath12k/wifi8/hw.h         |  14 +
+>  drivers/net/wireless/ath/ath12k/wifi8/mhi.c        |  70 +++
+>  drivers/net/wireless/ath/ath12k/wifi8/mhi.h        |  10 +
+>  drivers/net/wireless/ath/ath12k/wifi8/pci.c        | 105 +++++
+>  drivers/net/wireless/ath/ath12k/wifi8/pci.h        |  11 +
+>  drivers/net/wireless/ath/ath12k/wifi8/wmi.c        |  57 +++
+>  drivers/net/wireless/ath/ath12k/wifi8/wmi.h        |  13 +
+>  37 files changed, 2510 insertions(+), 57 deletions(-)
+> ---
+> base-commit: 03b7c601b6e314115015a57061f5b377afe13190
+> change-id: 20261112-wifi8_qcn9575_bringup-a76e76a1361e
+> 
+> 
 
-A read-only USB role switch is registered for PHY0 to expose the USB0
-role to userspace via the standard role-switch sysfs interface.  The
-.set callback returns -EOPNOTSUPP because the hardware mux is fully
-automatic with no software override path.  When CONFIG_USB_ROLE_SWITCH
-is not enabled, the registration returns -ENODEV and the driver skips
-the role switch gracefully without failing probe.
-
-Two new optional device-tree properties are implemented:
-  - nuvoton,rcalcode: writes per-port 4-bit resistor calibration trim
-    codes to the RCALCODE field in USBPMISCR.
-  - nuvoton,oc-active-high: sets the UHOVRCURH bit in MISCFCR0 to treat
-    the over-current detect input as active-high.  When absent, the bit
-    is cleared (active-low) regardless of the bootloader setting.
-
-Signed-off-by: Joey Lu <a0987203069@gmail.com>
----
- drivers/phy/nuvoton/Kconfig           |   2 +
- drivers/phy/nuvoton/phy-ma35d1-usb2.c | 300 ++++++++++++++++++++------
- 2 files changed, 236 insertions(+), 66 deletions(-)
-
-diff --git a/drivers/phy/nuvoton/Kconfig b/drivers/phy/nuvoton/Kconfig
-index d02cae2db315a..573acd03e6c58 100644
---- a/drivers/phy/nuvoton/Kconfig
-+++ b/drivers/phy/nuvoton/Kconfig
-@@ -6,7 +6,9 @@ config PHY_MA35_USB
- 	tristate "Nuvoton MA35 USB2.0 PHY driver"
- 	depends on ARCH_MA35 || COMPILE_TEST
- 	depends on OF
-+	depends on USB_ROLE_SWITCH || !USB_ROLE_SWITCH
- 	select GENERIC_PHY
-+	select MFD_SYSCON
- 	help
- 	  Enable this to support the USB2.0 PHY on the Nuvoton MA35
- 	  series SoCs.
-diff --git a/drivers/phy/nuvoton/phy-ma35d1-usb2.c b/drivers/phy/nuvoton/phy-ma35d1-usb2.c
-index 0b9976fb15c17..c81c157d91bd9 100644
---- a/drivers/phy/nuvoton/phy-ma35d1-usb2.c
-+++ b/drivers/phy/nuvoton/phy-ma35d1-usb2.c
-@@ -1,5 +1,11 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-+ * Nuvoton MA35D1 USB 2.0 PHY driver
-+ *
-+ * Supports PHY0 (USB0 OTG port, shared between DWC2 gadget and EHCI0/OHCI0)
-+ * and PHY1 (USB1 host-only port, used by EHCI1/OHCI1). The hardware mux on
-+ * PHY0 switches automatically via the USB ID pin.
-+ *
-  * Copyright (C) 2024 Nuvoton Technology Corp.
-  */
- #include <linux/bitfield.h>
-@@ -12,116 +18,276 @@
- #include <linux/phy/phy.h>
- #include <linux/platform_device.h>
- #include <linux/regmap.h>
-+#include <linux/usb/role.h>
- 
--/* USB PHY Miscellaneous Control Register */
--#define MA35_SYS_REG_USBPMISCR	0x60
--#define PHY0POR			BIT(0)  /* PHY Power-On Reset Control Bit */
--#define PHY0SUSPEND			BIT(1)  /* PHY Suspend; 0: suspend, 1: operaion */
--#define PHY0COMN			BIT(2)  /* PHY Common Block Power-Down Control */
--#define PHY0DEVCKSTB			BIT(10) /* PHY 60 MHz UTMI clock stable bit */
-+#define MA35_SYS_PWRONOTP		0x04
-+#define PWRONOTP_USBP0ID		BIT(16)
-+
-+#define MA35_SYS_USBPMISCR		0x60
-+#define USBPMISCR_PHY_POR(n)		BIT(0  + (n) * 16)
-+#define USBPMISCR_PHY_SUSPEND(n)	BIT(1  + (n) * 16)
-+#define USBPMISCR_PHY_COMN(n)		BIT(2  + (n) * 16)
-+#define USBPMISCR_PHY_HSTCKSTB(n)	BIT(8  + (n) * 16)
-+#define USBPMISCR_PHY_CK12MSTB(n)	BIT(9  + (n) * 16)
-+#define USBPMISCR_PHY_DEVCKSTB(n)	BIT(10 + (n) * 16)
-+/* Mask for control bits (POR, SUSPEND, COMN) */
-+#define USBPMISCR_PHY_CTL_MASK(n)	(0x7u << ((n) * 16))
-+/* Host-mode ready */
-+#define USBPMISCR_PHY_HOST_READY(n)	(USBPMISCR_PHY_SUSPEND(n)  | \
-+					 USBPMISCR_PHY_HSTCKSTB(n) | \
-+					 USBPMISCR_PHY_CK12MSTB(n))
-+/* Device-mode ready */
-+#define USBPMISCR_PHY_DEV_READY(n)	(USBPMISCR_PHY_SUSPEND(n)  | \
-+					 USBPMISCR_PHY_DEVCKSTB(n))
-+/* RCALCODE: 4-bit resistor trim */
-+#define USBPMISCR_RCAL_SHIFT(n)		(12 + (n) * 16)
-+#define USBPMISCR_RCAL_MASK(n)		GENMASK(USBPMISCR_RCAL_SHIFT(n) + 3, \
-+						USBPMISCR_RCAL_SHIFT(n))
-+
-+#define MA35_SYS_MISCFCR0		0x70
-+/* USB host over-current detect polarity (shared, both ports) */
-+#define MISCFCR0_UHOVRCURH		BIT(12)
-+
-+#define MA35_PHY_NUM			2
-+
-+struct ma35_phy_port {
-+	struct phy *phy;
-+	u32 idx;
-+};
- 
- struct ma35_usb_phy {
--	struct clk *clk;
- 	struct device *dev;
- 	struct regmap *sysreg;
-+	struct clk *clk;
-+	struct ma35_phy_port port[MA35_PHY_NUM];
-+	struct usb_role_switch *role_sw;
- };
- 
--static int ma35_usb_phy_power_on(struct phy *phy)
-+static int ma35_usb_phy_wait_ready(struct ma35_usb_phy *p, u32 n,
-+				   u32 *val)
- {
--	struct ma35_usb_phy *p_phy = phy_get_drvdata(phy);
--	unsigned int val;
-+	if (n == 0)
-+		return regmap_read_poll_timeout(p->sysreg, MA35_SYS_USBPMISCR,
-+						*val,
-+						((*val & USBPMISCR_PHY_HOST_READY(0)) ==
-+						 USBPMISCR_PHY_HOST_READY(0)) ||
-+						((*val & USBPMISCR_PHY_DEV_READY(0)) ==
-+						 USBPMISCR_PHY_DEV_READY(0)),
-+						10, 1000);
-+
-+	return regmap_read_poll_timeout(p->sysreg, MA35_SYS_USBPMISCR, *val,
-+					(*val & USBPMISCR_PHY_HOST_READY(n)) ==
-+					USBPMISCR_PHY_HOST_READY(n),
-+					10, 1000);
-+}
-+
-+static int ma35_usb_phy_init(struct phy *phy)
-+{
-+	struct ma35_phy_port *port = phy_get_drvdata(phy);
-+	struct ma35_usb_phy *p = container_of(port - port->idx,
-+					      struct ma35_usb_phy, port[0]);
-+	u32 n = port->idx;
-+	u32 val;
- 	int ret;
- 
--	ret = clk_prepare_enable(p_phy->clk);
--	if (ret < 0) {
--		dev_err(p_phy->dev, "Failed to enable PHY clock: %d\n", ret);
-+	ret = clk_prepare_enable(p->clk);
-+	if (ret) {
-+		dev_err(p->dev, "failed to enable clock: %d\n", ret);
- 		return ret;
- 	}
- 
--	regmap_read(p_phy->sysreg, MA35_SYS_REG_USBPMISCR, &val);
--	if (val & PHY0SUSPEND) {
--		/*
--		 * USB PHY0 is in operation mode already
--		 * make sure USB PHY 60 MHz UTMI Interface Clock ready
--		 */
--		ret = regmap_read_poll_timeout(p_phy->sysreg, MA35_SYS_REG_USBPMISCR, val,
--						val & PHY0DEVCKSTB, 10, 1000);
--		if (ret == 0)
--			return 0;
--	}
-+	regmap_read(p->sysreg, MA35_SYS_USBPMISCR, &val);
- 
--	/*
--	 * reset USB PHY0.
--	 * wait until USB PHY0 60 MHz UTMI Interface Clock ready
--	 */
--	regmap_update_bits(p_phy->sysreg, MA35_SYS_REG_USBPMISCR, 0x7, (PHY0POR | PHY0SUSPEND));
-+	if ((val & USBPMISCR_PHY_SUSPEND(n)) &&
-+	    !ma35_usb_phy_wait_ready(p, n, &val))
-+		goto out;
-+
-+	regmap_update_bits(p->sysreg, MA35_SYS_USBPMISCR,
-+			   USBPMISCR_PHY_CTL_MASK(n),
-+			   USBPMISCR_PHY_POR(n) | USBPMISCR_PHY_SUSPEND(n));
- 	udelay(20);
- 
--	/* make USB PHY0 enter operation mode */
--	regmap_update_bits(p_phy->sysreg, MA35_SYS_REG_USBPMISCR, 0x7, PHY0SUSPEND);
-+	regmap_update_bits(p->sysreg, MA35_SYS_USBPMISCR,
-+			   USBPMISCR_PHY_CTL_MASK(n),
-+			   USBPMISCR_PHY_SUSPEND(n));
- 
--	/* make sure USB PHY 60 MHz UTMI Interface Clock ready */
--	ret = regmap_read_poll_timeout(p_phy->sysreg, MA35_SYS_REG_USBPMISCR, val,
--					val & PHY0DEVCKSTB, 10, 1000);
--	if (ret == -ETIMEDOUT) {
--		dev_err(p_phy->dev, "Check PHY clock, Timeout: %d\n", ret);
--		clk_disable_unprepare(p_phy->clk);
--		return ret;
--	}
-+	ret = ma35_usb_phy_wait_ready(p, n, &val);
-+	if (ret)
-+		dev_err(p->dev, "USB PHY%u clock not stable (USBPMISCR=0x%08x)\n",
-+			n, val);
-+out:
-+	clk_disable_unprepare(p->clk);
-+	return ret;
-+}
- 
--	return 0;
-+static int ma35_usb_phy_power_on(struct phy *phy)
-+{
-+	struct ma35_phy_port *port = phy_get_drvdata(phy);
-+	struct ma35_usb_phy *p = container_of(port - port->idx,
-+					      struct ma35_usb_phy, port[0]);
-+
-+	return clk_prepare_enable(p->clk);
- }
- 
- static int ma35_usb_phy_power_off(struct phy *phy)
- {
--	struct ma35_usb_phy *p_phy = phy_get_drvdata(phy);
-+	struct ma35_phy_port *port = phy_get_drvdata(phy);
-+	struct ma35_usb_phy *p = container_of(port - port->idx,
-+					      struct ma35_usb_phy, port[0]);
- 
--	clk_disable_unprepare(p_phy->clk);
-+	clk_disable_unprepare(p->clk);
- 	return 0;
- }
- 
- static const struct phy_ops ma35_usb_phy_ops = {
-+	.init = ma35_usb_phy_init,
- 	.power_on = ma35_usb_phy_power_on,
- 	.power_off = ma35_usb_phy_power_off,
- 	.owner = THIS_MODULE,
- };
- 
-+static int ma35_role_sw_set(struct usb_role_switch *sw, enum usb_role role)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static enum usb_role ma35_role_sw_get(struct usb_role_switch *sw)
-+{
-+	struct ma35_usb_phy *p = usb_role_switch_get_drvdata(sw);
-+	u32 val;
-+
-+	regmap_read(p->sysreg, MA35_SYS_PWRONOTP, &val);
-+
-+	return (val & PWRONOTP_USBP0ID) ? USB_ROLE_HOST : USB_ROLE_DEVICE;
-+}
-+
-+static int ma35_role_switch_init(struct platform_device *pdev,
-+				 struct ma35_usb_phy *p)
-+{
-+	struct usb_role_switch_desc sw_desc = {0};
-+
-+	sw_desc.set = ma35_role_sw_set;
-+	sw_desc.get = ma35_role_sw_get;
-+	sw_desc.allow_userspace_control = true;
-+	sw_desc.driver_data = p;
-+	sw_desc.fwnode = dev_fwnode(&pdev->dev);
-+
-+	p->role_sw = usb_role_switch_register(&pdev->dev, &sw_desc);
-+	if (IS_ERR(p->role_sw)) {
-+		if (PTR_ERR(p->role_sw) == -ENODEV) {
-+			p->role_sw = NULL;
-+			return 0;
-+		}
-+		return dev_err_probe(&pdev->dev, PTR_ERR(p->role_sw),
-+				     "failed to register role switch\n");
-+	}
-+
-+	return 0;
-+}
-+
-+static void ma35_role_switch_exit(struct ma35_usb_phy *p)
-+{
-+	if (p->role_sw) {
-+		usb_role_switch_unregister(p->role_sw);
-+		p->role_sw = NULL;
-+	}
-+}
-+
-+static struct phy *ma35_usb_phy_xlate(struct device *dev,
-+				      const struct of_phandle_args *args)
-+{
-+	struct ma35_usb_phy *p = dev_get_drvdata(dev);
-+	u32 idx;
-+
-+	if (args->args_count == 0)
-+		idx = 0;
-+	else
-+		idx = args->args[0];
-+
-+	if (idx >= MA35_PHY_NUM)
-+		return ERR_PTR(-EINVAL);
-+
-+	return p->port[idx].phy;
-+}
-+
- static int ma35_usb_phy_probe(struct platform_device *pdev)
- {
- 	struct phy_provider *provider;
--	struct ma35_usb_phy *p_phy;
--	struct phy *phy;
-+	struct ma35_usb_phy *p;
-+	int n, ret;
-+	u32 code;
- 
--	p_phy = devm_kzalloc(&pdev->dev, sizeof(*p_phy), GFP_KERNEL);
--	if (!p_phy)
-+	p = devm_kzalloc(&pdev->dev, sizeof(*p), GFP_KERNEL);
-+	if (!p)
- 		return -ENOMEM;
- 
--	p_phy->dev = &pdev->dev;
--	platform_set_drvdata(pdev, p_phy);
-+	p->dev = &pdev->dev;
-+	platform_set_drvdata(pdev, p);
-+
-+	p->sysreg = syscon_regmap_lookup_by_phandle(pdev->dev.of_node,
-+						     "nuvoton,sys");
-+	if (IS_ERR(p->sysreg))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(p->sysreg),
-+				     "failed to get SYS regmap\n");
-+
-+	p->clk = devm_clk_get(&pdev->dev, NULL);
-+	if (IS_ERR(p->clk))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(p->clk),
-+				     "failed to get clock\n");
-+
-+	for (n = 0; n < MA35_PHY_NUM; n++) {
-+		if (of_property_read_u32_index(pdev->dev.of_node,
-+					       "nuvoton,rcalcode", n, &code))
-+			continue;
-+
-+		if (code > 15)
-+			return dev_err_probe(&pdev->dev, -EINVAL,
-+					     "rcalcode[%d] %u out of range (0-15)\n",
-+					     n, code);
-+
-+		regmap_update_bits(p->sysreg, MA35_SYS_USBPMISCR,
-+				   USBPMISCR_RCAL_MASK(n),
-+				   code << USBPMISCR_RCAL_SHIFT(n));
-+	}
-+
-+	regmap_update_bits(p->sysreg, MA35_SYS_MISCFCR0, MISCFCR0_UHOVRCURH,
-+			   of_property_read_bool(pdev->dev.of_node,
-+						 "nuvoton,oc-active-high") ?
-+			   MISCFCR0_UHOVRCURH : 0);
- 
--	p_phy->sysreg = syscon_regmap_lookup_by_phandle(pdev->dev.of_node, "nuvoton,sys");
--	if (IS_ERR(p_phy->sysreg))
--		return dev_err_probe(&pdev->dev, PTR_ERR(p_phy->sysreg),
--				     "Failed to get SYS registers\n");
-+	for (n = 0; n < MA35_PHY_NUM; n++) {
-+		p->port[n].idx = n;
- 
--	p_phy->clk = of_clk_get(pdev->dev.of_node, 0);
--	if (IS_ERR(p_phy->clk))
--		return dev_err_probe(&pdev->dev, PTR_ERR(p_phy->clk),
--				     "failed to find usb_phy clock\n");
-+		p->port[n].phy = devm_phy_create(&pdev->dev, pdev->dev.of_node,
-+						 &ma35_usb_phy_ops);
-+		if (IS_ERR(p->port[n].phy))
-+			return dev_err_probe(&pdev->dev, PTR_ERR(p->port[n].phy),
-+					     "failed to create PHY%d\n", n);
- 
--	phy = devm_phy_create(&pdev->dev, NULL, &ma35_usb_phy_ops);
--	if (IS_ERR(phy))
--		return dev_err_probe(&pdev->dev, PTR_ERR(phy), "Failed to create PHY\n");
-+		phy_set_drvdata(p->port[n].phy, &p->port[n]);
-+	}
- 
--	phy_set_drvdata(phy, p_phy);
-+	ret = ma35_role_switch_init(pdev, p);
-+	if (ret)
-+		return ret;
- 
--	provider = devm_of_phy_provider_register(&pdev->dev, of_phy_simple_xlate);
--	if (IS_ERR(provider))
-+	provider = devm_of_phy_provider_register(&pdev->dev, ma35_usb_phy_xlate);
-+	if (IS_ERR(provider)) {
-+		ma35_role_switch_exit(p);
- 		return dev_err_probe(&pdev->dev, PTR_ERR(provider),
--				     "Failed to register PHY provider\n");
-+				     "failed to register PHY provider\n");
-+	}
-+
- 	return 0;
- }
- 
-+static void ma35_usb_phy_remove(struct platform_device *pdev)
-+{
-+	struct ma35_usb_phy *p = platform_get_drvdata(pdev);
-+
-+	ma35_role_switch_exit(p);
-+}
-+
- static const struct of_device_id ma35_usb_phy_of_match[] = {
- 	{ .compatible = "nuvoton,ma35d1-usb2-phy", },
- 	{ },
-@@ -129,9 +295,10 @@ static const struct of_device_id ma35_usb_phy_of_match[] = {
- MODULE_DEVICE_TABLE(of, ma35_usb_phy_of_match);
- 
- static struct platform_driver ma35_usb_phy_driver = {
--	.probe		= ma35_usb_phy_probe,
--	.driver	= {
--		.name	= "ma35d1-usb2-phy",
-+	.probe = ma35_usb_phy_probe,
-+	.remove = ma35_usb_phy_remove,
-+	.driver = {
-+		.name = "ma35d1-usb2-phy",
- 		.of_match_table = ma35_usb_phy_of_match,
- 	},
- };
-@@ -139,4 +306,5 @@ module_platform_driver(ma35_usb_phy_driver);
- 
- MODULE_DESCRIPTION("Nuvoton ma35d1 USB2.0 PHY driver");
- MODULE_AUTHOR("Hui-Ping Chen <hpchen0nvt@gmail.com>");
-+MODULE_AUTHOR("Joey Lu <a0987203069@gmail.com>");
- MODULE_LICENSE("GPL");
--- 
-2.43.0
+Reviewed-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
 
