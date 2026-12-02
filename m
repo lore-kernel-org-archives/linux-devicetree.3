@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.103.20.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796223465;
-	b=4sAtuzlzcZVodDKnwjgC/48lrRUljP2WLRQxctucodjNOFfbEClEDzs83QRBh92iYCd+
-	 kLqkHWri9EQYubmBzriH9a94EiGZJFc4jDILuexfyuzD3BNNKUgJMEV/dnL60ed8bxcND
-	 x9DOi/BI+JHZDpLcl3ofu1wb+Ws1wCdLZde6JVy4LwlLscdkUnOGnLHutaXW4IxdgHsfp
-	 rwICVAiGaxHvf7GCntmXjFnvPPEV3zByoMM33R3omMpldpUhduMHFh5pvsP/Z8fBmlIv+
-	 QexaSKSg9MUT+sQyZw+ahcSp5T/zfkOpTjdcksLSWwT2cBeMuTqBuYrLQNyMs+w6IbA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223465;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=jBxJ4BfU6htzCz6sCG7tyWMGfKHvQM9CxRyJXxhk/qk=;
-	b=TAEFCwxaN0bcW/wD6qvuZvHCiJSJACM3eZOJZpw3MoIWf7am0ovvezLxH1F1THJwoU84
-	 dpq8UfeW3lUfqXcL5h41GIXsDpK9kfxanU+1avE0AwoPdlxBiYshkT6o8gGkoXZKiahqY
-	 FGWeX8NaJFcs4D3gwBttk6o/U1w/1RKIXwU2536Z43wtljRHaCpCH/o7WfS52qio1+947
-	 oQlMSzCsI91iWRoReqAEEJ9lTzlsuMz0JU0oq1EbMxI2O7Tv+8h4DaxqWww7fR73BWlqr
-	 ehbsJV2YJOzKXztkyxkf6zbh0sP5zbNqdgU961AONAJu13DEOxpNUekqfkTdN3a5Zzw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=qexsEuNt;
-	arc=fail smtp.remote-ip=52.103.20.52
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazolkn19012052.outbound.protection.outlook.com [52.103.20.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796223522;
+	b=X6dBjQ93YJoi3kcDyWjXqhlWRbrUf58wGyVPkudUo/83ZfwOh+BRmVokbf7aEaY1qcl2
+	 0hN/8LDwFpJ3zeprIq7RhiPndSbvpWu4f8h+OZZw+3T9HsSMdHKN2hnQxJ5v8Gcwo0jeJ
+	 Rfie30P55gVgQI59efnTNIH3JlRtmCHDcPibZ8CHxpa3JZ+KPSYUT+kEdNESoIoY1F8T2
+	 hpMvPinf0CL9Ve8jYit+/wjEFiKEtHOi1i9MTVNgOGNtGjtil6SB5Ph9vJPtEJR2Nj5OR
+	 myVl8jj7OrLKkAp0t2U3UluLYJypbXteXHahPCCG7EqIAvenzWQUXf5YuPG1ZDEERFA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223522;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=MyBER0laF8cC6dLPBwMMaFs4lrTE+lpeqhvDTYnR3zI=;
+	b=UfHvDsVGbn6Hv7qemUREKAJm81wn0LS9R23U9UsqMAQk06HPq4WRAL/dFaEf5yVg8e9F
+	 11Muo/tFNkNIYKq3avjm1ccs4nZsJXT2uMDeuCSIgGED+zEhU9CCUSVIzt395fJo6xybp
+	 SmL4pDrmMzYyYmbzDrhqMg+VkgfZGAtEAGNaL3Rsq9UG5ahvVIcvNzQbpKIFpmJCGL66s
+	 fN+7t7OtSHo8qbwyBmvY5/rMcySb9Pa3D/n4DtRTd7J/H7BYZFav5ipnjEVCv3SvY31w/
+	 q0hljBO4q6j/oP3qrBP8jMfDDJBGmWzRQSFlzV5x8fc2Vx09TX5OCay0EvoINlCCA9g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQRgTo8u;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA9E606A322;
-	Wed,  2 Dec 2026 14:57:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFA9E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A8B606A31A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 14:58:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=qexsEuNt
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sl6/4lrUMD7tp4h3yQx/Rx7+OVYFCmeRrzA1Sa2xqVxBZJJ0pZnWZRGzbEHFbWfC4ZlbzJH4KQ8k6Ivw5D1u2IS/VMAkOgM6mVYjlwj22LVsY8o9zKH0v4xUgeFiHx+ZUZx8iUIGpRUraP1ZnVYqp83/aHy259+OgTdmH5BW1VC7FBOP98M2cuFqUOxHoFdNmuNAD1lLgbUJFGOeOygmNc6yL/hEsQQsxR0NH7GKuHLpJ9YA8YcnctV95hvIfdlryK+a+5jifNNtp0Ef08zlD4icA3gLy9/a91kOZ6C/AIIpGCPkTDt6prXFuDZGFi6QcY4iYMc3gHU0W/pfoLrsKg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jBxJ4BfU6htzCz6sCG7tyWMGfKHvQM9CxRyJXxhk/qk=;
- b=jbvkFn55hk4v89/o+Kyij5Bil0k86qZONg/egYASiWYj2V0/x18QVDF59gYYYZ9tp9wPqu/cGJs94LqNczydCyb3y/zb3ypWM/ZoLFvWsJcMS/oE4mLaqq3jvG9K+8des4kB8jNfb+oDgW/rQz+gERPU7JVEtafSm+uqzTbr984//usy9PVrNRtTOYPDcFauxPjss6h0fJpT/Cz/9C6C2hAZ2QkRk2Vr0uBC5JNTym/bTQwWp7ecD3P8/CQdaUft0nKIAc1Jk8B5vVqN02sNzVdW8QWGw2Gs6dMdpOQd9w2Xc/xVqx/Ht6t2MrfilfAmD8Y1qHWDM85XtDo7e4Olkg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jBxJ4BfU6htzCz6sCG7tyWMGfKHvQM9CxRyJXxhk/qk=;
- b=qexsEuNtlC3zYilKiAa7m9P3r12hyOgBtn7vIezN8RW/RTYLkXN2ywr1WbBeNd1zOGfimvq+eVLDG+3iXAdRFHeHTaV9Ev/Dhmdihjc7in9MTGfuWRJhpjJd73Ok19lzPTFNsGsmVkB2IvQRo3B6Ng8WbNc+UTO3gEXKcU2yo8n98xQslP45iNx+nm1EljLVE5vnpdJT4yzdxD/hUbjX283aBwHfgw7JX0urgh0ljT8Tvqv8Kqqs0gGJ12/h8JRRwvNDG0H4QKzWvJk4s7cpLFJPK7TbXR18oLrjQYsBZkzcv0YbcTAHbYMr7HLMxOJwjVtMGfuQjgAElzBxXBtHkA==
-Received: from CH5PR19MB997156.namprd19.prod.outlook.com
- (2603:10b6:610:2f1::23) by MW4PR19MB6933.namprd19.prod.outlook.com
- (2603:10b6:303:221::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 14:57:39 +0000
-Received: from CH5PR19MB997156.namprd19.prod.outlook.com
- ([fe80::4f59:5a3e:6e0d:ee17]) by CH5PR19MB997156.namprd19.prod.outlook.com
- ([fe80::4f59:5a3e:6e0d:ee17%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 14:57:39 +0000
-From: Liu Changjie <liucj1228@outlook.com>
-Date: Wed, 02 Dec 2026 22:57:34 +0800
-Subject: [PATCH can-next v2 4/4] can: flexcan: document SpacemiT K1
- hardware features
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID:
- <CH5PR19MB997156B61660E31688E1F05772AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
-References: =?utf-8?q?=3CCH5PR19MB997156F41FAD95AC9CE2D38588AC4C2=40CH5PR19M?=
- =?utf-8?q?B997156=2Enamprd19=2Eprod=2Eoutlook=2Ecom=3E?=
-In-Reply-To: =?utf-8?q?=3CCH5PR19MB997156F41FAD95AC9CE2D38588AC4C2=40CH5PR19?=
- =?utf-8?q?MB997156=2Enamprd19=2Eprod=2Eoutlook=2Ecom=3E?=
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-can@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- spacemit@lists.linux.dev, linux-riscv@lists.infradead.org, 
- Yixun Lan <dlan@kernel.org>, 
- =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, 
- Liu Changjie <liucj1228@outlook.com>
-X-Mailer: b4 0.15.2
-X-ClientProxiedBy: SL2P216CA0107.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:3::22) To CH5PR19MB997156.namprd19.prod.outlook.com
- (2603:10b6:610:2f1::23)
-X-Microsoft-Original-Message-ID:
- <20261202-can0-v2-v2-4-07ca7f8b58a9@outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQRgTo8u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57DE1F00919;
+	Wed,  2 Dec 2026 14:58:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796223522;
+	bh=MyBER0laF8cC6dLPBwMMaFs4lrTE+lpeqhvDTYnR3zI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QQRgTo8u3jaObvfDMONyDh27jm2Vl9zijhslmH8T6SN0FG4hYbMSQsVpeRqaLSmMb
+	 WrDr4wEitEAYv0kGxwwViEQvMMMMJ3tW5VaVq9PLHzGoOxuGU1tFifgkuEDhIFSoYb
+	 yYH7+dlKsD3a8j6QSi0VIwIYov/SsZlI63DrCyRh8mzphTWLZJZXtasPpM1u2990Tk
+	 XF5xhVYqPAAxqEfMJlb3tQ6xGHE3fs67a357uj+gFfo5+uctZsoHQmNcMEJKv4auMJ
+	 oqqP2aF2ktupkZyTakiEtOsVGx2YVt/4a0TORO2kW179ub4ROsYdFP5lmP8rwFGK2Z
+	 aSDQDTC/Ozlsg==
+Message-ID: <sashiko-outbox-246025@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v3 1/2] dt-bindings: net: Add Synaptics SL2610
+ DWMAC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jisheng Zhang" <jszhang@kernel.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261201143753.13916-2-jszhang@kernel.org>
+References: <20261201143753.13916-1-jszhang@kernel.org>
+ <20261201143753.13916-2-jszhang@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 14:58:41 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,109 +60,120 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH5PR19MB997156:EE_|MW4PR19MB6933:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5471565d-c146-4710-5536-08df50849bbd
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|5072599009|51005399006|6090799003|15080799012|37011999003|23021999003|16051099003|24021099003|19110799012|8060799015|25010399006|260925184616899003|26104999009|3412199025|440099028|4302099013|40105399003|10035399007|1602099012|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?N2pYYVlldlErKzhzV3F5Y3JJK0g4Tm52aXhOODFSaHZMN1lPbTJDbVQxSTZx?=
- =?utf-8?B?RVZReU5CT0VrYVJ0NGNTdmJVc08venhUbm8vT3NwOGdLb1BiN2Q1MHdnTlN4?=
- =?utf-8?B?UFpHU2E1YW5EQXJLZFMvdHNGWTBJWWw2cHV0M3NDQmpnZVhOd2FNcEJsV2tz?=
- =?utf-8?B?TW9GNW1maWNBVTVvbjJRdStBUjhXcm5tK0pHaTlXNkh2bVg2K0x1ajdtVHlJ?=
- =?utf-8?B?N0FzclNHRUwwYWcvWWc4dUttaUxSZXYyTnJndGY5TFBrYVNPY041YVMxT092?=
- =?utf-8?B?Z3dJVkhveGJHTEdPSmdGYW5ISVVhelpvRzF6eHJib0lheDVJWW90U29GYW5a?=
- =?utf-8?B?VEVjSnFpbTZNc2xwSTVtekcvWWJXM3dUUU1oY2ovYS92dFM1b2RxQXNCeEg2?=
- =?utf-8?B?UjQzY0lmVDFCdVlVSitmN0IxVXFtM0VWQ3UrZlhHcFNFSWdGOXZvRVFGR3FG?=
- =?utf-8?B?dXZtZGZ4a050QVFZSGd1RzJVVnhOZU5CN05zNEtmaXlTb0hxME81eC9jendx?=
- =?utf-8?B?NklLM0dBc3ZSamMyTUgxd2N4b2RyV0RVSFJmMEYrbDRRZUEySEN2SU5HSU5a?=
- =?utf-8?B?MjZaMWZQbG1oNlRoM3gxVTkwMzNjV21MOStkOGtpOGJQams1VnowL2JMUmtD?=
- =?utf-8?B?aTFqaGxwNSs5L2RpTjlvcWxDUjFUdk9nMk12VXE1bllFYTQ4dGw0cUhsanc5?=
- =?utf-8?B?TVhWZlYyQWlmNVI5eTlxdXphS2hReHBDa0s1dWd1cldSMXYxRkliTFcwa1NW?=
- =?utf-8?B?VWx4VmhUdkdBSWlPbEw3MDFTOGhWakp5Y3BGMHcwd1pFWlJoZWJ3L0NhZml5?=
- =?utf-8?B?Mitlc2lZSEd6SFkyZlo4cmdtcUgyUUJzaG5hc3lTeEZVc2ZnS1llSkhCbVU4?=
- =?utf-8?B?cU5UUzVsWFovK1Bzc1AyRDNWYlN4VW9lRGM5eW5iVTVXc1NtSjFVZkVXWUpl?=
- =?utf-8?B?dWZPbUhoYnY4MFM3YklNZ2NOSUNNRVhORlRsb1l2UG5tN2V0M1dHdm1aTTNj?=
- =?utf-8?B?dE9qNzNyNXZwQkxScm9sY2VGaGpxMW1qU3ZqR282RzVBbHFvcUNjTUY3Zlgz?=
- =?utf-8?B?azRmRnFSNUczRGY3WDZvbDJVdHVPZVR5NkgrVW02RndQQXZZS3JnNlp0Tmt5?=
- =?utf-8?B?bmtsS3dhY2x0UGFVczBVN2tESnFXMnpsbmxHWjZSMFdEWW5seEZrQWxPdS9G?=
- =?utf-8?B?VURvOVhESGZYbXlXYVdGUTNUaGVjVFRDV2xCTmZIRW54a293aUd4WTV3Zm9T?=
- =?utf-8?B?elliOVczbi9rZTZXSHRvSlpmV053MlF2TDRqeUQ4RXBNR1Q3KzMwVGtzTmhS?=
- =?utf-8?B?V29SdSt2dkp1cWplNTNLSUZ1VHZLM3UwQ3ovREJFNnZwKyt2TEVIWlFZdEtW?=
- =?utf-8?B?ZXBvNkRRa1B1MzVyZlowN2s3QnByOWxxRzFGaTE3ekVQQWlXdFhUaWRBblVM?=
- =?utf-8?B?cGJmV3ZYQ3Q5Q0ZEY21JZTJFM1h6SElKRW5GME93PT0=?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?N3ZEeklZOS9KT0hpakF1azlrc2xJdDhlaFhyUTFxTWpLRUNNSE5TeFN6dlJD?=
- =?utf-8?B?MDNtaFR5SFNLMXYraytMc3JNUDhVRElLRXZnZlRvU3RkR3FZRUFBUlEyM0Q2?=
- =?utf-8?B?alQzdWZ3SVROYjRxbmtVRllZNkRWcWNXYndEQllmUXpuTFhQMERDRmMvbWV2?=
- =?utf-8?B?S1dnYThuM3Z4K0k2czZHeWYyc3ZyUG8xWDh0VjlCOHQ1clYvbWJZZk4vdVkz?=
- =?utf-8?B?cWl3Qi8wWU5FdThKaXpZQUk1ZnkyZUlwVkpDSkxwSW1uaTFQTDhNTU5UKzZV?=
- =?utf-8?B?ZThrV29hQlU3TVNpYXU0bmJWK0s3Q1pzVUNJbXFKMDVjVENFejRyczRZTWQ3?=
- =?utf-8?B?QU1EODgwS2JDbVZtRnRnT1pacnVTYzVuRWhyOGdqTk9HUFhOUDZWQ1lXZEZw?=
- =?utf-8?B?NHVRUUtRT004MU0yZWRjV0NJdDViL04vSmN5SUpmK0U5UjRRTTh5aEhBYnls?=
- =?utf-8?B?Q1NqV1RmclRydXgxZjVERGU0Z3dKRGc3U1ZmYzBPdW1tbW95dDc4QXEvdW0v?=
- =?utf-8?B?enFETGJDWlJoY3M1ZndaY0U5RkxESldLZ0NrY3FqbnV5ZWdORnZGOFdGSFRE?=
- =?utf-8?B?SW1HYmxEUSsvUEJLYVpDMUpFS1RlcmFuMGZnZnR6eitXRGxIREc0aTIyeVFV?=
- =?utf-8?B?SUxBVWRTL2FnWUR3VktDbGpNU1NncG1sU1lRNUFrVVVLclMrczUzdU9WdkE0?=
- =?utf-8?B?dTFxUEZsL0ZMWG9DUCsrY014L2I0MDlObS8vNWg3REc1ak5tT09VL1VwZ1RJ?=
- =?utf-8?B?SlV5Rm5sQ2JvZjUwZHEwZWVDYnpKTDB1LzVlUkdBcnRaWDJSN1RYd0dveEsx?=
- =?utf-8?B?aTBtT2Erd0VRRnBPL05xQjZsOElabWQ1T0tCMFBCMVQ4K0xvUFZJVitWWnBI?=
- =?utf-8?B?bmVVWkkwVmtlalFFZjV0VVRnd3doVmQ3TklBUmtrYXhDcmMxcy92SmhtMEN5?=
- =?utf-8?B?bmE4L0VNU0ZVc0gyMS9HT1ZXZHNHTEpsSnpjNWM4bFkwdzdrM3g4S05xckZZ?=
- =?utf-8?B?dzkraVcyY2Q0d2lsSXpMdVhPSnVIUHRlaUNDOEloaHp6WVhwVDU3cnF6R1Qv?=
- =?utf-8?B?NXhxVFJhK3oxdkRvZlBGN09wN1hydEN2RUFIZm5qYjExUkdhY3c2VzRjTmt0?=
- =?utf-8?B?bFdxVUpOYjVWVnZEUHgwVEhmc0tiSStuNk1XbWVOeHNVdjE5Z2N6VGN5cjFy?=
- =?utf-8?B?SHRPSkgyOTlTdkdveWtidS9wZVJheG9TMTQyVHNDZFpRVEJrd3VMVGNBRUtj?=
- =?utf-8?B?ZXJtY2huUVlJd1JIRkEvTWNIQjVxcmNUZHg5Z0R3c0pYa25kMjJMMHprS29C?=
- =?utf-8?B?QU8vK0FkWlRpU0YxV25YdDY1ekVoczFDc09EN09LWTc4a0x3TXJNSGMxRWdv?=
- =?utf-8?B?VXZMNEQzQ1pwM1RXYU00V25WVjkzTTh4clV3TzVpdFF5YVJCMURKaHI5MUZL?=
- =?utf-8?B?TVljb0R6b1h0N1o5S0IvWktpRWJXcTRQTzBIWkZpV3JhVDRWOW5MSmpVTnUx?=
- =?utf-8?B?R1ZJQ3VWeW1FbkRCQVI1cFYrOFFveC9hcUJ3ZWdMVS96SVF0S0NzakYxb2Na?=
- =?utf-8?B?SzN0SFFFRjV3VVpyNmFGY2Z3VUxnbWVlNG5rbU5VV0QzN3Zud2NRU0JOZ3h3?=
- =?utf-8?B?aWw1M0dnaEtRNmVLMWJxaW0rRzJwRVdxaS9VbkNHLy9OWkpEc2NoN01JbHJi?=
- =?utf-8?B?UGpRaHJLNkJ2b0Zzd1NxS2NzTVZSWWhVamMreTdnMVdiTXgxU3Y5alZaUWhN?=
- =?utf-8?B?RmRsaXhqbDJVcGQ5cU40cVB0aUZtWW8zRm00QjFra0xoeDBpYlNUVUtRWmln?=
- =?utf-8?B?VkpvKytXb1h5TkVxUlpWTGhiSDZudWd2K3RtQWFqWjEwSTBjMTBxYkpEaitY?=
- =?utf-8?B?eXQ4NDlIeXMxRmdSSW96T0NsMGdKMEVaVWJidXdJWXRuRWc9PQ==?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5471565d-c146-4710-5536-08df50849bbd
-X-MS-Exchange-CrossTenant-AuthSource: CH5PR19MB997156.namprd19.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:57:39.0778
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR19MB6933
 
-Add K1 to the FlexCAN feature table. The K1 data sheet lists 128
-message buffer slots with an 8-byte payload. The current driver uses
-64 mailboxes in Classical CAN mode. Leave the IP revision and glitch
-filter fields unknown.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: net: non-canonical property order in
+  syna,sl2610-dwmac.yaml
+--
 
-Link: https://github.com/spacemit-com/docs-chip/blob/06f141f49e02003f18c607056233822a7b1665fc/en/key_stone/k1/k1_docs/k1_ds.md#can-fd-interface
-Signed-off-by: Liu Changjie <liucj1228@outlook.com>
----
- drivers/net/can/flexcan/flexcan.h | 1 +
- 1 file changed, 1 insertion(+)
+commit 32a30e5df7dbed46d64215a1ce0df8698875a083
+Author: Jisheng Zhang <jszhang@kernel.org>
 
-diff --git a/drivers/net/can/flexcan/flexcan.h b/drivers/net/can/flexcan/flexcan.h
-index 16692a250..8e0edccb6 100644
---- a/drivers/net/can/flexcan/flexcan.h
-+++ b/drivers/net/can/flexcan/flexcan.h
-@@ -32,6 +32,7 @@
-  *    VF610 FlexCAN3  ?               no       yes        no      yes       yes?          no     64
-  *  LS1021A FlexCAN2  03.00.04.00     no       yes        no       no       yes           no     64
-  *  LX2160A FlexCAN3  03.00.23.00     no       yes        no      yes       yes          yes     64
-+ *     K1  ?         ?                ?       yes        no      yes       yes          yes    128
-  *
-  * Some SOCs do not have the RX_WARN & TX_WARN interrupt line connected.
-  */
+dt-bindings: net: Add Synaptics SL2610 DWMAC
 
--- 
-2.56.1
+This commit adds a Device Tree binding schema for the Synaptics SL2610
+integration of the DWMAC 5.20 Ethernet controller and adds its compatible
+string to the common DWMAC schema.
 
+> diff --git a/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml=
+ b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+> new file mode 100644
+> index 0000000000000..37f91fdfddb1e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+
+[ ... ]
+
+> +properties:
+> +  compatible:
+> +    items:
+> +      - const: syna,sl2610-dwmac
+> +      - const: snps,dwmac-5.20
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  interrupt-names:
+> +    const: macirq
+> +
+> +  clocks:
+> +    items:
+> +      - description: MAC clock
+> +      - description: Peripheral register interface clock
+> +      - description: PTP reference clock
+> +
+> +  clock-names:
+> +    items:
+> +      - const: stmmaceth
+> +      - const: pclk
+> +      - const: ptp_ref
+> +
+> +  resets:
+> +    maxItems: 1
+> +
+> +  reset-names:
+> +    const: stmmaceth
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +  syna,syscon:
+> +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> +    items:
+> +      - items:
+> +          - description: Phandle to the SL2610 system controller.
+> +          - description: Offset of the Ethernet interface control regist=
+er.
+> +    description:
+> +      Phandle and register offset used to configure the Ethernet PHY
+> +      interface mode.
+> +
+> +  phy-mode:
+> +    enum:
+> +      - rmii
+> +      - rgmii
+> +      - rgmii-id
+> +      - rgmii-rxid
+> +      - rgmii-txid
+> +
+> +required:
+> +  - compatible
+> +  - clocks
+> +  - clock-names
+> +  - syna,syscon
+> +  - phy-mode
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    ethernet@f7a06000 {
+> +        compatible =3D "syna,sl2610-dwmac", "snps,dwmac-5.20";
+> +        reg =3D <0xf7a06000 0x2000>;
+> +        interrupts =3D <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH>;
+> +        interrupt-names =3D "macirq";
+> +        clocks =3D <&clk 13>, <&clk 45>, <&clk 15>;
+> +        clock-names =3D "stmmaceth", "pclk", "ptp_ref";
+> +        resets =3D <&rst 6>;
+> +        reset-names =3D "stmmaceth";
+> +        phy-mode =3D "rgmii-id";
+> +        syna,syscon =3D <&chip 0xa3c>;
+> +        phy-handle =3D <&phy1>;
+
+[Severity: Low]
+This isn't a bug, but the property order in properties:, required:, and
+the example node does not follow the standard DT binding convention.
+clocks and clock-names should come before interrupts and interrupt-names,
+and the vendor-specific syna,syscon property should be placed after
+standard properties such as phy-mode and phy-handle.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201143753.1391=
+6-1-jszhang@kernel.org?part=3D1
