@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796238296;
-	b=qKEpgbPKNRgH1wqr56IzGhfb40fUamRW7syk7Jbldnof9UdAvkeYVkDApXYrHWtcTjP+
-	 CpixA3TB+2J7lUXNHxNHwIEYs5cRgSl5qs7ELIuKUD++chg8w48p+UO6cIEKFxJ+JNB+E
-	 eLj/QNiY6T+I41fumN0/cvBFC3TBFiede2WXyB27m1XcP8lm/94N4nuP7EbK5NaNt7cJ5
-	 VZQH8sFXfV7/+Uqz57QZMdWT4Ob6zMseffCw4syyZDWhZYggwCpdGvHr36XqLMDFf/Z8C
-	 ocBQVlICRw+4vHzjjHg+0A1b71f6U1Fqedeaf0k3JHMoJnq8VOCWCh1Nm1bEMR814MA==
+	t=1796238806;
+	b=t0FdaYBVn8vjrm2JO4hWnwZZIrnqiGKw/MIkOW85mnQnLs5sILZHQS+i+Y8wLAmOoM3+
+	 9+qzbuBNgvcxFMemVumW7hTRIjou/DvrxE4pyevln9522YJ0bPojF8K/fLrNgzMZKYITd
+	 04f+e2vJfzmU+FQlw7H9DdTnilCZef7rdPqosD/3cxbaRFEl8OqtRC6ZQxAh6JBYxpVj0
+	 twV6veHGv3M5h4uyiOcxWa10qOsiZL490tf+MnIFRONxelJqiG1nvq5g8/BJ2vMDgTvCx
+	 Wgg0Ux1c0gCydcjXg0B99+h/v/e2+q9p6mkw5JoolXGY3mGAj/ocYdPYJh+z16d3iPQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238296;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dWix+WSdXWUCv3WMGY6m5qfBRIxhPJZmJ//BbLR8Cdg=;
-	b=nLaNT1XWA6tIIagkv0BQBfti1ZZ/0tG3dHTeToV6MyPXG3unOxrGAwY1gogvTH6OjkOv
-	 7Z9by4pSTiH4Z1Kjp6ZirS28ilH2R1FDZz7qBWeZqYYRdV51LR8jImjblKQPm+wGYvPRI
-	 0CHP1h1mx7lYPrgSjf29bjfLfV+ke7WlVy3Axz9k6pkdLPs3JZ5P3OvBYESzC1rFsRiLp
-	 2D4J+Ia2L1D10vKGIOg2KZVV6hbPVsdQVu9mzcm8ixn/D/MwwlIaTY0CTQRl933B8agx+
-	 RH2uICLVXRS1DwOFIQAOGMEugyFTDCbC0/BJjVkEgTiLo3YYdlb+l6a1uIBwq21qWpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238806;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=PZVDitPLXVvep7oAn3KFpIx/th8KivwJRX2Qm8juT7g=;
+	b=nMJX2r8FneCyWi5zqxi+uEhaERmTbdxb7dhYKaX3ejdGAPqKdrr4/413f9fXZVwOI6sq
+	 DhgvsAyB1KnL5mYDaPRW7Og3IMcwPpAJ0A1zovzZHSgPkwNq0CLV9nfCx/SjqvC0CfSsS
+	 MmmtW8XKjmJP24Ycn9sy7gdXUUZevr6dFogIN14f3M9doFz/2xGx3D/ZRbkPOr2QHfgRT
+	 rjpnVXnvk1wM+GgjCuVVmiomJ5W5BeXx+e/wsyhYv7q8SqrjGZ7nG/YYe4g57l6yLX38i
+	 tLGrP+UOR7qXYPj2t1XGPjSq16Sp5pSqX+peneU/tZrlkb65WOAYwdWF/O70U323LBw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uANalgI/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cw8Mxxjf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C1DF606A322;
+	Wed,  2 Dec 2026 19:13:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cw8Mxxjf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796238805;
+	b=cesNVZ05fFZ8P8GCJimSP3JgAZstAPoD26AymsKh2wmTyuacaOMGgBz6yrHlTaT2aQgr
+	 O/218O7P5h92KaxcXymuHnb9UJo0VO8Uh3NxCKKb+1lCs8n/4hGQAaiK34GgC3jwC7lz6
+	 FOq34ej8BoymdTGpXySOClEEDMzyuTqCRepMMjRgtujREFAoSkJmtpqoUQ+lnsJQjBqgO
+	 NFJvVeJw2HUtOepSwqjGoJIaqvbaQOzACpFblGU9HwCBKGuDmwIFfFjk6+D7GTzQFKtAV
+	 PAAwIWF3kwHm67A/bJ83MQA7VLW+LOapxUDrVEojPbtzFeyDWhcz+d/kumtg12xW+SQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796238805;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=PZVDitPLXVvep7oAn3KFpIx/th8KivwJRX2Qm8juT7g=;
+	b=whZGVAzrFAzh2AZ3LZeWoxRE7X8nuuTA9tjRzJqqUvTzI9z3rmQsPda0LhoT3hnIuU4V
+	 Itnh6n2VxxfHt25gIolAo973cB5DT/RhjRodfyz86OcUxmpZYnNf6HEOlQsciKwBg5SDZ
+	 /AMtDLgVoUkoRMW3tYVSeI3BzZIhdDckm4OoCFHWinm4PR5An5mz8XbMuciGBh9OfRCpR
+	 2orIRYVqhsn46lx86Th69olDiDqmeHI+aAUeHZcYrDHriYXQPuBK//LTC31EvhoEd/Jqv
+	 STE1R09INFXal7uScBcLMVcfG2H8A1XY/cJswXiOMBSI58MkNpKjYc9YatvaoXKoDXg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0955A606A32C
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 19:04:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0955A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uANalgI/
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b2d14968c9so130861637b3.0
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 11:04:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796238295; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Pj5O5bjLQkA60lJQYL83Vbb0wiPtcMxlyRAdRy/0cz9htGTrEXffEq0mHKy2CKLVw/
-         0dBg3xCjHRpIK2hBk0K9G+5nH7mHSrNYdibN4Ma7YOUY8gm8PQwzU/PzM9w/86kbH5sc
-         StHWF0o1BiPDTi/nRnrbyB4gJqIA1Ma7kZMjHbLepdZRl1/0IbLalP5DLJ6+bLQXKxXc
-         2ytNwTIlmML8faTOUp+SGVKG6A4j8/VbYBbWaRpNMgbxC66iOaqHwgCBSHbhQNX2z3Nu
-         f69xerrHpEbToNibh2m+Vir1LGgZ2xM/yubMbATFt6FLLj/NQwC/CP3C4Q2iIarE2cml
-         sHhA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dWix+WSdXWUCv3WMGY6m5qfBRIxhPJZmJ//BbLR8Cdg=;
-        fh=5WxNX3fU/++BNV3L3vhN0gZi4GWI+jqnI5gYBqvgsfU=;
-        b=mZkBgZcc+S9m0bSbNrR0qImofZ/qEAhhzyEMqWDJhxMjC6pfgdoOYglssC+X6NzYWN
-         kCkheuvxRl1yAhrrGkk2eEfe1dBR2MaDUL9Ovq3uhVPI8tn4joYQH5/ZEHdVMsKHPBIY
-         wPCKXvCqEfgvsw1ObSGe6/WtfmCR4yTYhnJri/otDYs6oVK2K94UPtsQzbzstUvhdiHy
-         qQJBRbyNUJQAx9Ku5NrDLrzfH3eyxhYvSeiVNL5FNRhjoBZoPK99yFQEZ1zFBuepqZ6X
-         5mThOuEnRAyXyli+IZbnmTD2A+QCMv1M9cvIQ6ewT/OpPqDLdsouNuyqeMTcTPTRQ+63
-         Gfzg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796238295; x=1796843095; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dWix+WSdXWUCv3WMGY6m5qfBRIxhPJZmJ//BbLR8Cdg=;
-        b=uANalgI/TEIDnTel2E1aDYg+qbMIDH0UL2g2DrDMRZ1vda19O6PRSzIskT7EHU/0kJ
-         9hSmD0Fuf4JUIDEidVtH1w4C/poMqKe+unlCPRPbu0fAPKjHWt1sNynMREGyY1raGSqK
-         U+Fzkk4VzB8mZ5OIbHHK3AtCbXpQrLBw0/i8TL3mtff3k8MdyRATDWVnT2hF/HANCzzS
-         k+C29oRnSM1GV7Kn816EQRtyoLCKAC6d0PcLhXRS4LLiGD87sxtS5gn4dbPJp7RO/16J
-         ZQ3ixW79zFePW8T/rQQHiZH+OTBgDHgmd+6nFyj8xLJ306N3sb1cRTm/VF1Rp3NfcIWG
-         AqnA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796238295; x=1796843095;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dWix+WSdXWUCv3WMGY6m5qfBRIxhPJZmJ//BbLR8Cdg=;
-        b=xlOZdVpfQuHHFK7kChHR4TiOn74pQPmNThu42G/MAkpHztMD3Cc7FBbUj0IyoUJ1w6
-         hXkFJe613mxQUBSNZDaCfg6JR0yBdJ077Oxn1Lc5VZ9MDqE4ALQoEZJup9UsNvpOYxHR
-         bCmuxQNj3rxGegIwRLWjJz9jMoqvDDiZqP5z1ub7ECy+M1Uz2TherNIT5CbMUNiBZEdQ
-         HyVP9nt1rruNoPDk6FAa6xb5JkJPr6o3EEbvKwwSSRjtwgrVpfq+RR/zAlQgulB8us7G
-         q9gasWkyhAjPK4e8XsaOzlE65v4Lc0W0zD4pvEcBaDd7qJ6Uls4mVLV2zwnop3vDXEpy
-         2SOA==
-X-Forwarded-Encrypted: i=1; AL+hErHvwN8HVOg7G9HwzghUoHLsbErv+vzlADrdQBq5B37sQ/oY/hkJXkkw4Wjid6qXN0nZnzJK8uuBVXEA@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Z7B5HTQ4mrxDu9vt8BkR9kLMu/kmZbaFuHaBnv2MY4B06Fa88
-	JXh6CIlzKlE35uSdOFu9E+3m/OJoRPnlXtFoz2cAqU1xaldm5NJeK/gXp/QOaUw0CNMj9ria/5p
-	N09kPJNyvcUONc+QWDbe1j03K8vMini8=
-X-Gm-Gg: AZFdTZc/zxDuYuJT5Y7yn/dtRbvBgRH8QonXC5EyvFYTBfKFnhNyR2NDIzhI29QPf7Y
-	ZK+hbSymUSqxdyxtJSTd66fTfS299DxEllAJgPhM8yP4cqOSI4ga97iIYyo0xF9TsCEaXOvbJOV
-	QL+sEgbwFIHzXCS7SmPbxrZvlr+eZVplNBzFi7hVKbsQUXk1apusimNqUUYEKIkj1PqHnPYfUbH
-	0OyYesApSn+eLSVDjUOBQizHvwKgX8Wx/GUd09qbB9LOqkkUkOL9heMJh5evaV8C9qc+enzUATV
-	zfvhhxjAmK43Q5nqOGlGBqVdp4LbttVUINR5v1uV8jDVD6mB0khTzNqfqadhttzRVVMgIPpC2eK
-	AWE2H3vurjEt6xkivEPkmoloije4eKCC621cHNPmtS26Afll5Q/Y2exW1y5/30Efv4K3R
-X-Received: by 2002:a05:690c:4d02:b0:8b0:97f5:a858 with SMTP id
- 00721157ae682-8b520500410mr154613327b3.59.1796238294862; Wed, 02 Dec 2026
- 11:04:54 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 391EC1F00896;
+	Wed,  2 Dec 2026 19:13:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796238805;
+	bh=PZVDitPLXVvep7oAn3KFpIx/th8KivwJRX2Qm8juT7g=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=cw8MxxjfomJgyQJqrYA49gSoaQzNdhvuJakLl/JOLYDw0WR3A6JQRlSq9KeapC4v7
+	 qFNqWmTAffUc7SN/KyAvUhyeWZHUkZfDKrWxMStVzOMsrhVy02vv0g8umUCYWX6goi
+	 4en3nGQfX0Csnct2JB9rvLlUvPZWKajSgyblp0deQqcFMMeJgH+69EC/A/sgqVfmj6
+	 OOeyWHfAm/ZnaDyydBdFn+7CfJXwJ8Qck5qHzJYuqU2gJr1yxco4/Q3n1dDJd6ZG9Q
+	 H8zSzwnQJp2KPO7E3ApE9rkvsvlVCAcQg9ipp38AbH7AnIc8mN7VAkzx08XPHqq85t
+	 cq9l1LSfDOfLQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 86C934F5FC;
+	Wed,  2 Dec 2026 19:13:21 +0000 (UTC)
+From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
+Subject: [PATCH 0/2] mmc: mtk-sd: Add support for MSDC on MT6797 SoC
+Date: Wed, 02 Dec 2026 19:13:06 +0000
+Message-Id: <20261202-mt6797-msdc-support-v1-0-1e78263a95c2@protonmail.ch>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,37 +83,59 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202-max17135-v1-0-beae6b70d575@gmail.com>
- <20261202-max17135-v1-3-beae6b70d575@gmail.com> <20261202183602.0dc10175@kemnade.info>
-In-Reply-To: <20261202183602.0dc10175@kemnade.info>
-From: Michiel van Beers <michielvanbeers@gmail.com>
-Date: Wed, 2 Dec 2026 20:04:42 +0100
-X-Gm-Features: Aa3M54oFhRN4vJBWO5mSSbndhzE5eM4MU20w_8hgj-RbQPRxFXIH1pBjorecsCk
-Message-ID: <CALcvxfE6KDQ1iRZyMjX1ww3O9DitiZD55jXfJuRv_h68pRECqA@mail.gmail.com>
-Subject: Re: [PATCH 3/3] hwmon: Add Maxim MAX17135 temperature sensor driver
-To: Andreas Kemnade <andreas@kemnade.info>
-Cc: Michiel van Beers via B4 Relay <devnull+michielvanbeers.gmail.com@kernel.org>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
-	Pablo Mazzini <pmazzini@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrB0wQTT2KsVFk4w6ghoysQji3
+ Rvr5sG3eP8JQpFJ4FWcEOnLwtuaocoC3PRZR0L22aAr3ag8uKSm7VpcxDuUPYQtJqyMsZ2tnTJ
+ eQ36GSAMf/+q7fyy7ncmlOwXX9QO2DkeldwAAAA==
+X-Change-ID: 20261202-mt6797-msdc-support-088b9b4c18d2
+To: Chaotian Jing <chaotian.jing@mediatek.com>, 
+ Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Wenbin Mei <wenbin.mei@mediatek.com>
+Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Ben Grisdale <bengris32@protonmail.ch>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796238801; l=882;
+ i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
+ bh=uwprcOfqX+oCHQmHQPXP0cZtAicrFIXg5MXFQ4dOSGE=;
+ b=quqY1H2lqpIh/Mkp9TGtYvck/zvGMHeYLPDCUA998GNjYijq8Lr2DuwgAcWosGxJEuh4kmTUt
+ X2yZ/KnNwH1DMEi7r66zlTbMckBDNiE26o3X+iXXqs8ruO3Cm9im4E3
+X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
+ pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
+X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
+ auth_id=1233
+X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
+Reply-To: bengris32@protonmail.ch
 
-On Wed, Dec 2, 2026 at 6:36=E2=80=AFPM Andreas Kemnade <andreas@kemnade.inf=
-o> wrote:
-> just in general: do have something cooking to use temperature you graphic=
-s
-> driver?
+This patch series introduces required device tree compatible string
+and platform data to support MSDC on the MT6797 SoC.
 
-No, unfortunately not. On the Leaf the panel is driven from user space for
-now, which reads the temperature through sysfs and picks the waveform.
+The associated device tree updates (adding MSDC nodes) will be submitted
+in a later series that includes many fixups for the existing MT6797 device
+tree.
 
-The vendor kernel does it the repaper way: its display driver averages
-two thermal zones, the battery and a thermistor near the eMMC.
+This series has been tested on a 96boards Helio X20 development board.
 
-Regards,
-Michiel
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+---
+Ben Grisdale (2):
+      dt-bindings: mmc: mtk-sd: Add MT6797 compatible
+      mmc: mtk-sd: Add support for MT6797
+
+ Documentation/devicetree/bindings/mmc/mtk-sd.yaml |  2 ++
+ drivers/mmc/host/mtk-sd.c                         | 14 ++++++++++++++
+ 2 files changed, 16 insertions(+)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20261202-mt6797-msdc-support-088b9b4c18d2
+
+Best regards,
+--  
+Ben Grisdale <bengris32@protonmail.ch>
+
+
