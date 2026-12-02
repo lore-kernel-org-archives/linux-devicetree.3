@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228544;
-	b=VgkxwwG1cnsKVp24yd3+wZmBwZJdk8luq7pryJ9dGcp3tI93IUdH47rZUflEi8FTWa5A
-	 LJq/i178xprBqZRc7hf6uTIYU/ALZTCB2i9YP8j+vrzaDIg/rL48b39hcotbUhCagbWP7
-	 TdGOmdzuMHOssn2q1ojR5Tb5Rbwa9fIwqpM0hTmfQIja02oTJ40i6j+5D+Gn2sHkd58Sn
-	 LFXRR8D+M5OUP6hKyg9lK18nYWZVYj+E+dAE7mHnDp2xdQUospewBwKJMbo8a0NioJDBy
-	 45952eDOzwJkUM6zRW9RhnqebfHZ5mO4+gyhrGSd0pPDrUIbR+tHyk+2yvr0v607QXQ==
+	t=1796228555;
+	b=BVfice71Q9Eg3nBdKW1/6YYdNQNS7FoAyMUbT2e1JD4qu+NU5Uh9s/aNRcDVt06mOP7v
+	 dBnKyvbkDk1d7LnpgSnQjczm2O81SUwAhJtUHK5cXvb42BSSep/bzUj4hmp42Jt6iiUKd
+	 W3S70k1h9JxOwM6U41AXw6q7j0Y2gO5qYmYIHM5CGBZ9zSqKXMj8w32nKgyemvKneujAz
+	 MRL5AeA26P8Bsq5UJnNXJGLKQVSpjYzXyyuRSg/m19LtGsOSadAct8OQLldg9fWJrvE4G
+	 RLV1lNFkQEm6qLDRn9yX3pe3GwJBrw+oqsC+3fOE5qc+k7cy+s5E3qAfWf+Jg1tupVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228555;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=VIM4eVEhMY60Iqojy/TkaM7kmsv9kxwCLtR8XIr1eTQ=;
-	b=nq0uCeA+kgX3ObE6D1vUJlWiwGPsbKtVAvEOwlCY9Au86zlvb0VvqPxM8aCGXzkmVSex
-	 UsCY6KZ81Sff8oim0LAJszkWTwTUzDNy7fmh4D36D75OskcgyigrqS2F6+VouiIxp9h8j
-	 tIRfjaCFYT/1GMY4T3TEPwgaBGY7NR20KJavZdh46KP2nT88BNkarTUWJgCOszfHGyhK9
-	 jJfK183G2an8niE0ZGWJjZVeFUvqknpc8BCsqkl2imd9RgHbguduVLPjgBczdL0atZnc6
-	 gir3ivota4qM1G9QTw4q7SrIcZuR2rzzB3hT3aT4TEmpPE4/6COLFIqYpCo80+G67jg==
+	bh=+LGKANYgDJP0eGcT0+BPLU96Ou2xSixFUXNMnkLypKE=;
+	b=vhIfEhPGqmrtvXButf1rRBaL74WVLLcS9/UKD/6akXko66C1s7/n9n/4nFTPBpn5QykQ
+	 Qy0mfYDx1Nacc6ZgIVxkrsosNB7A2f3PqfYSrO0M0k20hcwMLnoUBldpWaz0PYXNyoKrV
+	 V2M/mQF+ZbEygERiMKCnTWlyhKfyWmIvCfAjs8rEomIygdY8HT/+7uaPg69s/nnzCgvHC
+	 23GMGgBf2FDn5HcYqHpnI7hqKHnNvn4tXZUmmXhj1Ihl5MDkeoGuuNV5jgwkqgIx3ZOgj
+	 HkXADrrNA+T5TCbSrJRLWvVTBH714/gqehe83FZXQ/d6wpwOit6xYkGH3FHuh3YAAxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e/KrZFVF";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZIF1774;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B141D606A31A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 16:22:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B9F6606A31A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 16:22:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e/KrZFVF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5397B1F000C1;
-	Wed,  2 Dec 2026 16:22:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZIF1774
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CA221F000C1;
+	Wed,  2 Dec 2026 16:22:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796228544;
-	bh=VIM4eVEhMY60Iqojy/TkaM7kmsv9kxwCLtR8XIr1eTQ=;
+	s=k20260515; t=1796228555;
+	bh=+LGKANYgDJP0eGcT0+BPLU96Ou2xSixFUXNMnkLypKE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=e/KrZFVF2GGJRcn6kqhW7lE0yv43g6lY6NkxeeaZvkmxKVMr6V7HFgbGw+F32YFhz
-	 9NtSEdhuhN8AJaJ3A4eqkF0AGID4diPgR6gclwx+IW2bIs9uSRj+bOS3cXSoln1WZH
-	 NWN9pajJu/MSrqGYbvnY47j71Y199QdytUy/g5FO5dxSbv5bo3mFz97c8Mips7WLer
-	 5Lwzz/MMNengdp3iwIozc61OsqXKqMpJh7zDMmro2iwTi3b6Nxi5QgCVbAXnO9u+oT
-	 HPqApuWizjyRsSv4p/Rgw4WtQyaYEZnJ6gZ/DDM5cmxoJUWAxZC9yq+WwN+nXOxcdm
-	 tSL0ivrK6j2/Q==
-Message-ID: <sashiko-outbox-246203@kernel.org>
+	b=LZIF1774jb8g2O9dbH6GpCqK+Jn2RLptkabFNzt97ON5cKgZe7nR7NCKTdyxKe99U
+	 WGVPVyEiKskZYEO2wwE270sNIzEhhvS2KfWqv5I1eYhd0cZq203IWxUr6hQKrVss08
+	 CXFAvkMlWEG8vY4LL7Wo5oEzxsPgWVCtWKTQPd3RyKnnQKr5SPQTvxLSduZGoc/40e
+	 FQZs4IbLgS/wD3Q3mnKc5wzPQCAJpcSgSCl9S4jbT92uCT9GOV753ituyCWLCuPcKi
+	 krzahe2jWrineSjehd1ncXYmyqD88+LusIPdFHrWCfjdIKgy1iPqXKVajPFWjkqHN6
+	 xSej6lzktblrQ==
+Message-ID: <sashiko-outbox-246205@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 1/3] dt-bindings: arm: novatek: Add NA51089 SoC
+Subject: Re: [RFC PATCH 3/3] arm: dts: novatek: Add NA51089 SoC
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Evan Zane" <evan.zean@fastmail.com>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <5a6937ccf3c1e10a1dec7e80347545867b66a3b4.1796227386.git.evan.zean@fastmail.com>
+In-Reply-To: <92aba2aa1f27e27fbc32afbb1c3a8f6b9041cede.1796227386.git.evan.zean@fastmail.com>
 References: <cover.1796227386.git.evan.zean@fastmail.com>
- <5a6937ccf3c1e10a1dec7e80347545867b66a3b4.1796227386.git.evan.zean@fastmail.com>
+ <92aba2aa1f27e27fbc32afbb1c3a8f6b9041cede.1796227386.git.evan.zean@fastmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 16:22:23 +0000
+Date: Wed, 02 Dec 2026 16:22:34 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,61 +60,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: arm: novatek: root compatible uses contains
-  without board items
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] ARM: dts: novatek: missing SPDX-License-Identifier in Makefile
+- [Low] ARM: dts: novatek: na51089.dtsi violates DTS property order and
+  blank-line style
+- [Low] MAINTAINERS: duplicate ARM/NOVATEK NA510XX SOC SUPPORT entry
 --
 
-commit 1ff0d5d16f8c995386e6b5b45a93fb9a6570bdc2
+commit 0c9db8c75849875d5572d37dbd9b98770adfb928
 Author: Evan Zane <evan.zean@fastmail.com>
 
-dt-bindings: arm: novatek: Add NA51089 SoC
+arm: dts: novatek: Add NA51089 SoC
 
-This commit adds the root-node Device Tree binding schema for the Novatek
-NA51089 SoC and its MAINTAINERS entry.
+This commit adds the base Devicetree source for the Novatek NA51089 SoC
+ along with its build directory and MAINTAINERS entry.
 
-> diff --git a/Documentation/devicetree/bindings/arm/novatek.yaml b/Documen=
-tation/devicetree/bindings/arm/novatek.yaml
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 42951d66a72c0..34ed78c13bed1 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -3369,11 +3369,18 @@ F:	drivers/rtc/rtc-ab8500.c
+>  F:	drivers/rtc/rtc-pl031.c
+>  F:	drivers/soc/ux500/
+> =20
+> +ARM/NOVATEK NA510XX SOC SUPPORT
+> +M:	Evan Zane <evan.zean@fastmail.com>
+> +L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+> +S:	Maintained
+> +F:	arch/arm/boot/dts/novatek/na51089.dtsi
+> +
+>  ARM/NOVATEK SOC SUPPORT
+>  M:	Evan Zane <evan.zean@fastmail.com>
+>  L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/arm/novatek.yaml
+> +F:	arch/arm/boot/dts/novatek/Makefile
+>  F:	arch/arm/mach-novatek/Kconfig
+
+[Severity: Low]
+This isn't a bug, but why split arch/arm/boot/dts/novatek/ across two
+MAINTAINERS entries with identical M:, L:, and S: fields?  Using
+F: arch/arm/boot/dts/novatek/ under ARM/NOVATEK SOC SUPPORT would avoid
+the duplicate entry and cover future files added to this directory.
+
+[ ... ]
+
+> diff --git a/arch/arm/boot/dts/novatek/Makefile b/arch/arm/boot/dts/novat=
+ek/Makefile
 > new file mode 100644
-> index 0000000000000..6a50c5d7b10a8
+> index 0000000000000..e69de29bb2d1d
+
+[Severity: Low]
+This newly added Makefile is 0 bytes and lacks an SPDX-License-Identifier
+header, which causes scripts/spdxcheck.py and checkpatch.pl to report a
+missing license identifier.
+
+> diff --git a/arch/arm/boot/dts/novatek/na51089.dtsi b/arch/arm/boot/dts/n=
+ovatek/na51089.dtsi
+> new file mode 100644
+> index 0000000000000..90071e53aee4d
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/arm/novatek.yaml
-> @@ -0,0 +1,27 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/arm/novatek.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Novatek NA51089 SoC
-> +
-> +maintainers:
-> +  - Evan Zane <evan.zean@fastmail.com>
-> +
-> +description:
-> +  The Novatek NA51089 SoC combines an ARM Cortex-A9 processor with integ=
-rated
-> +  peripheral controllers.
-> +
-> +properties:
-> +  $nodename:
-> +    const: '/'
-> +
-> +  compatible:
-> +    contains:
-> +      const: novatek,na51089
+> +++ b/arch/arm/boot/dts/novatek/na51089.dtsi
+> @@ -0,0 +1,76 @@
 
-[Severity: Medium]
-Should properties.compatible define an ordered items list pairing the
-board compatible string(s) with novatek,na51089 instead of using contains?
+[ ... ]
 
-Using contains only checks that novatek,na51089 appears somewhere in the
-root node's compatible list without bounding its length or order.  As a
-result, dtbs_check does not validate board compatibles and silently
-accepts undocumented board strings, reversed board/SoC ordering, or a bare
-SoC compatible on the root node.
+> +	cpus {
+> +		#address-cells =3D <1>;
+> +		#size-cells =3D <0>;
+> +
+> +		cpu0: cpu@0 {
+> +			compatible =3D "arm,cortex-a9";
+> +			reg =3D <0>;
+> +			device_type =3D "cpu";
+> +			next-level-cache =3D <&l2>;
+> +		};
+> +	};
+
+[ ... ]
+
+> +		uart0: serial@f0290000 {
+> +			compatible =3D "ns16550a";
+> +			reg =3D <0xf0290000 0x1000>;
+> +			clock-frequency =3D <24000000>;
+> +			interrupts =3D <GIC_SPI 43 IRQ_TYPE_LEVEL_HIGH>;
+> +			reg-io-width =3D <4>;
+> +			reg-shift =3D <2>;
+> +			status =3D "disabled";
+> +		};
+
+[Severity: Low]
+Running scripts/dtc/dt-check-style --mode=3Dstrict reports two DTS coding
+style warnings here: in cpu@0, device_type should appear first before
+compatible and reg, and in serial@f0290000, status should be preceded by
+a blank line.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796227386.gi=
-t.evan.zean@fastmail.com?part=3D1
+t.evan.zean@fastmail.com?part=3D3
