@@ -1,83 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203374;
-	b=p6HFUIB6P+kNWmIboTvPmNARl+swQ2UOlUXJRahCwDZvpktchacnVmQJJ+o5TFenyi/e
-	 DyCLORtG6HHAqaKk2lQhsOI0mkA/sP0DgCt5bTfpCdlNeHmETRQLz+QgyDvLUlhoVEqDC
-	 OfgosaxMN0Mm52GfhL8MfvOfBi6Q2tqzsHmJdNX6SC6PAasMtZ7CnRnEi49fMYYjk94pX
-	 79KM5DssZAynsQUQcE5tGEX52gTXRfdQNpuaZpl8rEqNd0UdMdAdKjHwLmZ2jYCzqB2Cw
-	 pRGkjLoLxOUtiwximdHTMYNuN23cLLQuiXFVZY2c5gMC+rHM90UHLAKTAEEuJ66mXew==
+	t=1796203520;
+	b=f5owjHXK7TVhMisvCvffzWM96oX+BrGUsaAbwDei79MzlqvC/VqmNr+dU3QTk7fvR7Qs
+	 i6OscnJutxQRnBa/H2/rImKWRecNR4L6ajrNQP3GkDqhUI2dSpYnUauMv4Z8aEoefw9eq
+	 PGja/ZjBczuGcWzbTeX8LJXTvWS8GqIlx4xOwmAusHgr+r4PsYAfVcJOD6WWoL9H6t6VP
+	 6C9Q6nFpbfHSgm/cea/bpQhvopD1cM4uvDg9bK8nLny2P+RANL07dlqhuqdiMb+52Q+vX
+	 ytKer/xgel5qdMW1TOutlaLN+6oPWaXKauVNMA+s5KwkO8mNqvQD4ZOp1Ft1LU0AfMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203374;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=w5fDha/RKwqMuWBFedFKw5Wh9XZc1liLr8J3db4xxko=;
-	b=VDGhhD6mIIuXJrB0STlZVzOJlZnatn+BXfNBpcv7mxxasigrNXE0C9rs2ZBz+ZGPLkFb
-	 8Mz10cDEPHMwosznfanhgVdHJlKMzajTxJCGzjvv8r0B3LfkvcAIuxSxf8goH3ckIc3IR
-	 c2mvSPk3QJmSKjYUn2XUb4sLAjTA6r2BOZSznRFOW63K82bpI/+QWqWY/l2phywUuyY2Q
-	 5VPLapTpfZSjYOwP4YKkmngwzcpLMIjjIprWsTV2aEkHLs15bWJMgrU79Pt4H4vCWPyhN
-	 0i2oy8Q5OXEkzpPzIk8PiyAKr++WD3Qk8Upd1nVdFLbHoymHWvCmHOINZS7ijzoveMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203520;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=BkeX8auhZP2v1n9ZOB+Ny2qgDVeQTLt9tnibGaypdCU=;
+	b=aZoaJ82MAlLefMkR8UMACF2hYqXoE1EDQE4MJqgD2uVz+T8YWwfqO5hK8I67Wl3KR1nh
+	 CwTtc33Iz+fTG86+cqrfhFjUcPInE3HADAHzfHqYLHPwBsTOoJFM51gzagveU/Da80Xzq
+	 RRxGkyuIQvEKrdLVTRA5NUtJ1IaAzVyZxSHsV3Juudqoq0t1qjV1g9R2ZVeNPgLkM6Ufk
+	 qkvKQps4CYlls3be+c0l/d+z9C2tqnsgjJKpursuuhdx04yhY98K2aRHKjDK8jERSnv+Z
+	 7g11XzvtuBD9wkvGTjub4ApApmHOXow5xtFaVi5hsud/YPz+f/c3WJxeBsqk/27aHTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yr2OjRnm;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=RHHDMa1l;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ACBE606A31A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:22:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ACBE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BDD606A323
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:25:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83BDD606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yr2OjRnm
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 99714C01332;
-	Wed,  2 Dec 2026 09:23:03 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id AE22A6075F;
-	Wed,  2 Dec 2026 09:22:52 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F11DF11EA2802;
-	Wed, 02 Dec 2026 10:22:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796203370; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=w5fDha/RKwqMuWBFedFKw5Wh9XZc1liLr8J3db4xxko=;
-	b=yr2OjRnm/DLLH8XPxGMQpU864sx1/FLfIGwRgWgtDzuMhdXU5pzOer1M3VczvSOlwrDBEs
-	YsC5LGNoqs+fEnClR7Gb1RrRBM6py1dvmBo3XoS1WoZ4jh5rzrFLehpd0FO8Db269Xzkbj
-	vsmx7Vl83wqMGynklByeglnmm9lFgug053qKIVrD31Rpma99jkuXL2FLE0TTEPdrb/TSEA
-	ewkoYJyYUarvxCfhqKmpCNSW+SeZz/7JItCq0W7hVXIDnwIxB1m+4S1+x6uLy43EZE9oHV
-	M6GpEh4gkUqmwtTR12rytvod6Mnz+u3hNvVgZNNK+yGwMggu/DhqVShxxGcalQ==
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: dri-devel@lists.freedesktop.org, Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-stm32@st-md-mailman.stormreply.com, devicetree@vger.kernel.org, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, Conor Dooley <conor+dt@kernel.org>, 
- David Airlie <airlied@gmail.com>, Fabio Estevam <festevam@gmail.com>, 
- =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Jonas Karlman <jonas@kwiboo.se>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Maxime Ripard <mripard@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Philippe Cornu <philippe.cornu@foss.st.com>, 
- Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
- Robert Chiras <robert.chiras@nxp.com>, Robert Foss <rfoss@kernel.org>, 
- Rob Herring <robh@kernel.org>, Sam Ravnborg <sam@ravnborg.org>, 
- Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Yannick Fertre <yannick.fertre@foss.st.com>
-In-Reply-To: <20261125075455.772826-1-stefan.ghetu@nxp.com>
-References: <20261125075455.772826-1-stefan.ghetu@nxp.com>
-Subject: Re: [PATCH 0/2] drm: Fix rm68200 panel shutdown on nwl-dsi
-Message-Id: <179620335957.894022.13536491719682322381.b4-ty@b4>
-Date: Wed, 02 Dec 2026 10:22:39 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=RHHDMa1l
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=BkeX
+	8auhZP2v1n9ZOB+Ny2qgDVeQTLt9tnibGaypdCU=; b=RHHDMa1lOhWABhbCtont
+	lsN7AsRHpUGapPbpf4OD0lJAF/VivnUtDbfNm5jAyGOPxdIkFvDn5DAdRS7D9xOU
+	dHhHHnPdONXw+E27DtA0zixiyNpurY92FfAMTchryKa53CLyWQRP9jH92wsjJ0BA
+	UNGYOziM0fWlbCzYpyb8UHdYDjIpEKelOxiWzne5dRrUSobIzjsT6Wk7yOFX/MVh
+	dQNM1VY+0S43Gisg6XdTsH+g3L6MnmKfeE10yp7Xt3VUIWwrfC9/+s7/z6AMACbM
+	3nz5In+RhmpwmV7XPFrcBylVXvcVbS+1ltiL/wWYNUJQm6eGHcIBzASHkGa+Mi4j
+	Rw==
+Received: (qmail 677978 invoked from network); 2 Dec 2026 10:25:12 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 10:25:12 +0100
+X-UD-Smtp-Session: l3s3148p1@AylOOKNh1uoujnvT
+Date: Wed, 2 Dec 2026 10:25:12 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Geert Uytterhoeven <geert@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
+	Paul Elder <paul.elder+renesas@ideasonboard.com>,
+	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clegoffic@baylibre.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: Re: [PATCH v7 01/14] clk: renesas: r8a78000: Merge debug prints in
+ r8a78000_clk_get()
+Message-ID: <aw_j-K8G2LPvkDYs@ninjato>
+References: <cover.1796043912.git.geert+renesas@glider.be>
+ <375192b6f64eb102ccf2a3d57e9a3de314d57fae.1796043912.git.geert+renesas@glider.be>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,33 +84,27 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <375192b6f64eb102ccf2a3d57e9a3de314d57fae.1796043912.git.geert+renesas@glider.be>
 
-
-On Wed, 25 Nov 2026 09:54:53 +0200, Stefan Ghetu wrote:
-> The Raydium RM68200 panel sends MIPI_DCS_SET_DISPLAY_OFF and
-> MIPI_DCS_ENTER_SLEEP_MODE from its unprepare() callback. On i.MX8MQ
-> with the nwl-dsi host, those commands never reach the panel, because
-> nwl-dsi has already shut down the DSI controller and PHY by then.
+On Mon, Nov 30, 2026 at 02:12:32PM +0100, Geert Uytterhoeven wrote:
+> From: Geert Uytterhoeven <geert+renesas@glider.be>
 > 
-> Two changes are needed, one on each side of the link:
+> The two debug prints in r8a78000_clk_get() are very similar.
+> Merge them into a single debug print.
 > 
-> [...]
+> Note that the clock's name is still printed, but its ID no longer is, as
+> that is purely internal.  The printing of real firmware IDs will be
+> readded when their handling is added.
+> 
+> While at it, unwrap the (wrongly-indented) continuation of the
+> r8a78000_clk_get() function header, as it fits on a single line.
+> 
+> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> Reviewed-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+> Reviewed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 
-Applied, thanks!
-
-[1/2] drm/bridge: nwl-dsi: Move DSI host disablement to ->atomic_post_disable()
-      commit: 5bc8032bca8f4a39c458674a3ee1210514ae7f06
-[2/2] drm/panel: raydium-rm68200: Set prepare_prev_first
-      commit: 69623df21da0b0f429af1bdad8465c0f29346a91
-
-Best regards,
--- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
