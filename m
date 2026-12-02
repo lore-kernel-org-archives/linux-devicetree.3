@@ -1,47 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228929;
-	b=sKsJsRWwXvPLuJQh347eww2TlfmLUgebSUpWZJfKVXWG9LQxVos7aXCLR/UwbSEH4B06
-	 n/sj/rlnMoVCHnmQ5DLrpGCIVy632JC07C0AsNPSP04suSgbO4Z+gjufxTgbsLDDScEoC
-	 TJBt8jVmJmNnWOTzXtn/fuO/nqvkr1NTuU7qSTfvofUSUtUV8FKQNyu2PcRGe57VzHyje
-	 G2KY8VBMEEHlYXbcjLXshBj2ftozptYIgZpBx4N0YarcSMWGsPHVUHlqCE8bxJubFpdac
-	 FrfnrDvwfR5VzkwVx+G3kcxS58hDsmpjV3zbzjX6mO59xu87REz7xOLE0HBSMWAkOCw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228929;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=dwEfj1L61R1tW7Fl/ZUFtNQcd/6zqAgWI1kuB1FdW94=;
-	b=0FdyHSNcd9plULwupm9Jo85dWD7x4JzrJOd1SKqLK7D/k6K5RdmtUAm8r7y+5yx7fYAO
-	 f+laIzWXMgGIn61YhIfe3Jh4TEESr6mKZVElWMa099kE/iAgMSwkpjH8vuGduzUCnWhNc
-	 lnlzln8tlsUG6QVbodfNYOH5TjOrLrl5JsaPP458rsD7Rym/vbmGaDeaNHyVFx5K9ooNi
-	 zunl+d/GQNH5yhgrguB8N2uhZtJwjNBj8ScFH4FpUbhedHX2RaJK+VGodyOkXgPWHJVNA
-	 hMVe/o7rSs0fCBVhemYeT1tmUFqTgiJgX8LtqxQUgMo09AdqGKrbjLqF3yaYqEzjWBA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhupeGuC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796229021;
+	b=Sbgb6uRQIzE/Usw7yhwT/q+X0sUx6rnMsqbjXWU4h/CKWAlI6W4fRdxqbGYP6pdZV+em
+	 gvPz5K1nC/0MqVz/NWKUTdOtG8+uxn2d2kWsHqRkqXx7NHLpSRPx2bCpL8bGnqrHsdJNl
+	 WQCKtxeY/EOIDWIi/O6vVK4Ue2Cdw0Jrt1rkJBoXvsgREYcERhOpWVVsEdKL2Z4FsyKaC
+	 gtgNXXxywI/CFhG8XEXqXxG4p/TTef6e6X+6u2qZMJIS3Bc6c+N9un2pC5GAA5WWfiNNb
+	 R70nno4CbVLu3qZIEaijDJMoGI57Z9/AVIe9KzyPbsfMv3jDLjPRrv2CwlXIf/cikfA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229021;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-ZohoMailClient;
+	bh=X/O5Nnh8Z66HlsRZd5Nwjewi2FmcbkEPMwaCSctDSk0=;
+	b=brtB3L+qUs0nJ0o6CIHls2IUN8kkhtsZ+bu3kkdB/MnwJUXasM5ALU6pxKxVslxMj87+
+	 Z/PVqZAVpT7XqbI+svC/UWMBOAKjZuKSOVK1mDjBZgzlrohLjlD85YjP3PsMqT5BwA7OH
+	 wvuSmO8IhuopgBXBqcXUQDn/pwhDwVbcZoVfABoaJcTmz0+SxdAdzf6iZQ99BK89Ah2tW
+	 AwWKi/bGPVqKLgZRTf032aX/V/yaI8BYACJDSzmtKxXHluK1btmkGt+2G0p47yAItArkI
+	 nKeN60yNcGl3lP84oieocTjr4PLMoYADeq7B+EwtqR7J3Jlj/RY9YSqS9dZfJKloEXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=icenowy.me;
+	spf=pass smtp.mailfrom=icenowy.me;
+	dkim=pass header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=WCzYKZI+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D37606A329;
-	Wed,  2 Dec 2026 16:28:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF660606A323;
+	Wed,  2 Dec 2026 16:30:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF660606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=icenowy.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icenowy.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhupeGuC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7AB1F00919;
-	Wed,  2 Dec 2026 16:28:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796228929;
-	bh=dwEfj1L61R1tW7Fl/ZUFtNQcd/6zqAgWI1kuB1FdW94=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=dhupeGuCHzCXIeRUHylR7ht2A60Izxn+zocRdDgSLExh7Kn6K1DmwIW8zog/Ss7b6
-	 7CmoUNeNARcaNxpCELgnXmA3iiB5hLD8sKKfYpBLdB4zYMztvYl7lYh6IuWnj8+6FS
-	 EeDzSkHn9hW73oNUgnAfadrsh6f8jKKXrBiuYzSEUBZNDCZpthrpIhQwSVXKaz3WVb
-	 3qHflM5Csv41y6vgEbgEdTFoawf8GaYzvULv8ssovykiCACofYCf8PCUZmy8P+NxF6
-	 7fK13goZ4pAHqP9bUWOsgYHGPLfareqyr1HvZbw01YlfGcXIlG0kODOyRjj9OmeXUu
-	 TbRJsYLkDYbkA==
-Message-ID: <7c3d76ef-3f87-478b-889a-cdc6e321d83c@kernel.org>
-Date: Wed, 2 Dec 2026 16:28:46 +0000
+	dkim=pass (2048-bit key) header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=WCzYKZI+
+ARC-Seal: i=1; a=rsa-sha256; t=1796228981; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=kr9YkXZ3dYd30cve8/M/X0NW9u9hGoU1DdoRLMbmk7ds+iThvhth63YxWahrAY97enUxZDnULKzm3+SrFO/j/Q4i6q3ArMeK4n2gN6d7B+az+1Q47EcmGAgYwCm8L3b7wXiLvGJ1kiNyoNlGVBBSQu6aDNgrRZdmXFkx+892Ly4=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796228981; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=X/O5Nnh8Z66HlsRZd5Nwjewi2FmcbkEPMwaCSctDSk0=; 
+	b=dLUrWac9Zcr2P6cRKzrCe4pq6eIefRgb7/c4DXnnm2JN5fm+5yjW1uM/x1/03VkxrHNMFoFVNaiStkFLjbi2JG+weOdzjhj1k5DI7wtIieMwme7fJrCxeRcMyC0FAUdKu1iC6gCsBZZeYtHBpaXktwDcea1UhxWQdcGQslSvhlI=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=icenowy.me;
+	spf=pass  smtp.mailfrom=uwu@icenowy.me;
+	dmarc=pass header.from=<uwu@icenowy.me>
+DKIM-Signature: a=rsa-sha256; b=WCzYKZI+zBXMUjKTFThFo7fgsZzPWKP21VAb/iXUmkEstTrOozT1pZtjqLlXE90xDqMFYt0pK5soJpO2uJ7W1Z8sBGAb76dvHq1rK7rEVVZKMM6/iTsjin5CEQ+GNUg1a+jjjADoS0/xciLaK+7PuLg+YX1hPxCnI/rrXYUTR4uxKNa+qHOiPver5V77JgySCVdYXO4IwgAg0RXrgyT+B9QOBxnVmFUunLFUmCYOuQ45REBchqwMhpADQyKpDsvWHMg+XS2DlcJbdJkdhdiosMg2IYXvozszKlSpT9V3aKPihzSpskA/A2HRR20jfCNLpStJdIfr1j3UUKjOT+0r/w==; c=relaxed/relaxed; s=zmail2; d=icenowy.me; v=1; bh=X/O5Nnh8Z66HlsRZd5Nwjewi2FmcbkEPMwaCSctDSk0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796228979169540.6740492331701;
+	Wed, 2 Dec 2026 08:29:39 -0800 (PST)
+Message-ID: <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
+Subject: Re: [PATCH v2 0/2] clk: sophgo: sg2042: Keep gates used by firmware
+ enabled
+From: Icenowy Zheng <uwu@icenowy.me>
+To: Rob Herring <robh@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>
+Cc: Han Gao <gaohan@iscas.ac.cn>, Stephen Boyd <sboyd@kernel.org>, Brian
+ Masney	 <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>,
+  Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Chen Wang	 <chen.wang@linux.dev>, Inochi Amaoto
+ <inochiama@gmail.com>, Yao Zi <me@ziyao.cc>,  Chen Wang
+ <unicorn_wang@outlook.com>, Han Gao <rabenda.cn@gmail.com>,
+ linux-clk@vger.kernel.org, 	devicetree@vger.kernel.org,
+ sophgo@lists.linux.dev, linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 00:29:33 +0800
+In-Reply-To: <20261202145034.GA768275-robh@kernel.org>
+References: <20261122-b4-sg2042-efi-rtc-v2-0-6d087e03e4e8@iscas.ac.cn>
+	 <179579169278.2788166.8963233310700352675.b4-review@b4>
+	 <20261202145034.GA768275-robh@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,120 +77,96 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/3] nvmem: Add byte-mask support for non-contiguous
- byte selection
-To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>,
- Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261202-nvmem-byte-mask-for-split-macaddr-v4-0-039f1b0afeca@oss.qualcomm.com>
-From: Srinivas Kandagatla <srini@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261202-nvmem-byte-mask-for-split-macaddr-v4-0-039f1b0afeca@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-ZohoMailClient: External
 
+=E5=9C=A8 2026-12-02=E4=B8=89=E7=9A=84 08:50 -0600=EF=BC=8CRob Herring=E5=
+=86=99=E9=81=93=EF=BC=9A
+> On Fri, Nov 27, 2026 at 04:01:32PM +0100, Jerome Brunet wrote:
+> > > On Milk-V Pioneer, firmware uses I2C0 for the EFI RTC and the serial
+> > > flash for its own image and EFI variables. Both sit behind clock gate=
+s
+> > > shared with devices Linux drives, so runtime PM on the Linux side can
+> > > turn them off under the firmware, and GetTime() returns EFI_NOT_READY=
+.
+> > >=20
+> > > Let firmware list such gates in protected-clocks on the clkgen node,
+> > > and keep them enabled.
+> > >=20
+> > > qcom, the only current user of protected-clocks, does not register su=
+ch
+> > > clocks at all. That would break the I2C controllers Linux uses, as th=
+e
+> > > DesignWare driver needs the clock rate, so here they stay registered =
+and
+> > > are only kept on. I'm not sure this fits the intended use; suggestion=
+s
+> > > welcome.
+> > >=20
+> > > Tested on Milk-V Pioneer.
+> > >=20
+> > > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> > > ---
+> > > Changes in v2:
+> > > - Drop the EFI MMIO patch, Ard is taking it through the EFI tree
+> > > - Use protected-clocks instead of scanning reserved nodes under /soc
+> > >   (Krzysztof)
+> >=20
+> > Hey Krzysztof,
+> >=20
+> > Using protected-clocks in the way proposed in this series would give it=
+ a different
+> > behavior/meaning compared to what introduced it in Qcom:
+> >=20
+> > - Qualcomm skips registering listed clocks. A consumer requesting a lis=
+ted ID gets NULL.
+> > - SG2042 still registers listed gates and marks them CLK_IS_CRITICAL.
+> >   A consumer gets a valid clock handle, can read its rate, but releasin=
+g its enable
+> >   reference won=E2=80=99t turn off the hardware gate.
+> >=20
+> > Having different meaning for the same property is not ideal, is it ?
+> > Eventually that might be something we could fold into the framework, bu=
+t that can only
+> > happen if the meaning is consistent.
 
+Well in fact the purpose isn't the same on QCOM and SG2042 here:
 
-On 12/2/26 11:36 AM, Hongmei Xu wrote:
-> Some hardware stores NVMEM cell data in non-contiguous bytes. For
-> example, a MAC address cell may span 7 physical bytes with one byte
-> unused, requiring the driver to skip that byte during readout.
-> 
-> The existing 'bits' property can only selects a contiguous range of
-> bits within a cell's declared region. This series adds a 'byte-mask'
-> property to the fixed-cell binding and implements it in the nvmem
-> core, allowing consumers to describe and read cells whose bytes are
-> non-contiguous within the NVMEM device.
+- On Qualcomm platforms, all resources specified as "protected" in DT is
+really protected by the TEE. If Linux even dare to touch these resources,
+the TEE will consider this as tamper of TEE security and hang the system,
+so these resources should never be touched by Linux.
+- On SG2042, there's no security enforcement on these resources, and Linux
+has the permission to access them. However this will render some part of
+the EFI runtime service unavailable, so for the sake of EFI runtime service
+availability these resources need to be kept on by Linux.
 
-This belongs to a custom nvmem layout driver not in the core.
+These two behaviors are not possible to be unified, although the latter
+isn't restricted to SG2042 and is common on EFI-booted embedded systems.
 
-For that reason NAK in the current form.
+Maybe a new name (instead of protected-*) could be chosen for the latter
+behavior. Considering it would behaves like the `assigned-clock*` family
+when in the clock framework, maybe something like `assigned-clock-on =3D <0=
+>
+/* doing nothing */, <1> /* keep the corresponding assigned-clocks entry on
+*/;` ?
 
---srini
-> 
-> An example: assume a MAC address is assembled from efuse registers
-> 0xFFFF4320[31:0] (bytes 0-3), 0xFFFF4324[7:0] (byte 4), and
-> 0xFFFF4324[23:16] (byte 6), with 0xFFFF4324[15:8] unused (byte 5).
-> Map the efuse region as an 8-byte nvmem device and define the cell
-> skipping byte 5:
-> 
->   efuse: efuse@ffff4320 {
->     compatible = "...";
->     reg = <0x0 0xffff4320 0x0 0x8>;
->     #address-cells = <1>;
->     #size-cells = <1>;
-> 
->     nvmem-layout {
->       compatible = "fixed-layout";
->       #address-cells = <1>;
->       #size-cells = <1>;
-> 
->       mac_addr: mac-addr@0 {
->         reg = <0x0 0x6>;
->         byte-mask = <0x5f>;
->       };
->     };
->   };
-> 
->   With byte-mask = 0x5f (0101_1111), bytes 0-4 and 6 are selected
->   (byte 5 is skipped), forming the 6-byte MAC address output.
-> 
-> Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-> ---
-> Changes in v4:
-> - Add nvmem-layout eFuse node in Nord dtsi to expose EMAC0/EMAC1
->   MAC address cells using the new byte-mask property
-> - Update cover letter usage example to use nvmem-layout style
-> - Link to v3: https://patch.msgid.link/20261117-nvmem-byte-mask-for-split-macaddr-v3-0-c02177658f66@oss.qualcomm.com
-> 
-> Changes in v3:
-> - Align cell->raw_len to word_size in byte-mask branch to avoid false
->   unaligned error log
-> - Remove redundant nvmem_validate_byte_mask() call from
->   nvmem_add_cells_from_dt(); validation already happens inside
->   nvmem_cell_info_to_nvmem_cell_entry_nodup()
-> - Fix DT binding commit message: remove misleading "multiple reg
->   entries" comparison
-> - Update cover letter description for bits property limitation
-> - Link to v2: https://patch.msgid.link/20261116-nvmem-byte-mask-for-split-macaddr-v2-0-96f4a0c08264@oss.qualcomm.com
-> 
-> Changes in v2:
-> - Move nvmem_validate_byte_mask() before the nbits block so byte_mask+nbits
->    is rejected even when nbits is set (mutual exclusion bypass fix).
->  - Run nvmem_validate_byte_mask() after fixup_dt_cell_info() in the DT path
->    so the provider callback can adjust cell info before validation.
->  - Set cell->raw_len = fls(byte_mask) instead of nvmem->size - cell->offset,
->    limiting the physical read to only the bytes needed; avoids large
->    allocations and read failures on providers with protected trailing regions
->    (e.g. sec-qfprom).
->  - Tighten the device-size check to ALIGN(fls(byte_mask), word_size) so
->    word-alignment cannot push the read past the device end.
->  - Zero-fill output bytes beyond the last selected byte with memset.
->  - Simplify compaction loop guard from i < raw_len && i < 32 to i < raw_len
->    since raw_len is now bounded by fls(byte_mask) <= 32.
-> - Link to v1: https://patch.msgid.link/20261113-nvmem-byte-mask-for-split-macaddr-v1-0-138f715f18c1@oss.qualcomm.com
-> 
-> ---
-> Hongmei Xu (3):
->       dt-bindings: nvmem: add byte-mask property for non-contiguous byte selection
->       nvmem: core: add byte-mask support for non-contiguous cell bytes
->       arm64: dts: qcom: Add eFuse nvmem cells for Ethernet MAC addresses
-> 
->  .../bindings/nvmem/layouts/fixed-cell.yaml         | 21 +++++
->  .../devicetree/bindings/nvmem/qcom,qfprom.yaml     |  1 +
->  arch/arm64/boot/dts/qcom/nord.dtsi                 | 22 +++++
->  drivers/nvmem/core.c                               | 95 ++++++++++++++++++++--
->  include/linux/nvmem-provider.h                     |  8 ++
->  5 files changed, 141 insertions(+), 6 deletions(-)
-> ---
-> base-commit: d26955e57475434b59d43ba372b2a50d33d5e0ed
-> change-id: 20261110-nvmem-byte-mask-for-split-macaddr-a4698a128057
-> 
-> Best regards,
-> --  
-> Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-> 
+Thanks,
+Icenowy
 
+> >=20
+> > IMO what they are trying to do here might be more appropriate, but Qcom=
+ was there first.
+> > OTOH, actually registering the clock in Qcom would not be a breaking ch=
+ange DT wise, the driver
+> > would start returning a handle where it would previously have returned =
+NULL.
+> >=20
+> > What is your view on this ?
+>=20
+> > From a DT perspective, I don't think it matters too much if the OS=20
+> behavior varies in the way you describe. It would be nice if the=20
+> framework handled it rather than individual drivers though and providing=
+=20
+> read-only clocks seems more useful than hiding the clocks.
+>=20
+> Rob
