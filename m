@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223364;
-	b=o61MMfs50V9jz3vSZH7DXIqY8OA65RH2NBWtzGcPxLqbz/1Fsp8ZyemTEDdg2ruHc/G/
-	 cXz8BPFSMCCUhTCIxNfyGcvKOXFT6KpZU75nGIkZyJkpv/F8vgX+ecpjRwE6tP+yYJXIs
-	 mL50+kQY/TLvkZWKiR7730teajvsDOC1ReBvAf/RQ46Tr6lM7iXVd5DRudxlrCGtTZxN2
-	 qZk0aMhjcZeRAOOUTZjlE4qKXuR1DtP0umHN4cBJ8yKxys/FiHuHm2raQsgkfwQUn2GZA
-	 FAt8LgtNbjGTGyfbpE0euNgt5brXGYmEDaiqCwET275PI/WaHgTYWFuP68hKR1NVscQ==
+	t=1796223366;
+	b=rRuhAeeLvFn9AHTm6jHTM6S9NVwHlEbY8LYqfqiDOBjn4xK9PmQdc01u3EQjv7HVFMSP
+	 Qqw4KLXLi95t0oW6ZTSryt+qfGC8DVQKTEf8DKK7W+algIF0Ha00CYyIPC2xqYA9pSAN2
+	 ZFuXfp1TooBtrX0u0gdaF8GSvCrkaf4fxykGq/p2OQxFvqJQpd/DK9F6NkI3nWK+kX91+
+	 5HPc21m1FS7Wx6Z58YWTJte29wGqPnKm6BlreQ/7GmbAYZ/qKvzeSEuXVSpGFPScDPazp
+	 tc2RhwqkIH6rZ4haeyVrRfKtnhsfmdhRVUColaSFcJjgd3zzHGrtkzOu+aCsJ6ZixAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223364;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=OOyJ4qpOy5rHONwmkSDRmMddEJw5T0TOjSjFen9XIfQ=;
-	b=nGZ1I7gLQ/U0dLbWT+y3vdE2ye66i6ZT1b5qt9p7o+65EEv/75fl1xmsyvWVug1DVDjs
-	 sAiB05/f/W321sBZNqK+CkzB40hMe6kB8Hpf14T5qK0rk4wfqSbsIEDTdyghddEzTVLwi
-	 /1MFNSH+x8BH8fQ3jEcy6q4BAu2RYrDEQpZfCW9OxrBmv6HfXsWf6mkJE8zfvaUUGmMbk
-	 VQ/xxbHZDz7jaMmrs4TL4M7CbOD/o9Bz6+EP7NB0rll56+Pc0Fr/6w5crHVGMRrZ1r+hM
-	 /K31dPF/cm2yOAmVuIUZI5o1PloNRqYC++cMCfUweIWimcwzvKFTSdl/jvueWHIiJig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223366;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=l8iebDeIORl7J/MxIUgpflduPVxs6914t+OHQVAAfls=;
+	b=LaPdx43vScY5c45iOkgbR2ge6OPfeGmT7lLkFfQXC7TMOI5C6MGV6UZSpZ01A2wBTXKJ
+	 A5gOQKmbSzr2NhzWHGSmaybZeY2k3NEvslpncoiDpMgjorGP0DohSyEHlNRh59hain5VH
+	 Tt+yG4jYXD9MMs5WM0x6T+K5luQgq6hK7/kv6n4Ej0gNjnAgdQGGnS2q8GmUP6hozTwxu
+	 ymgCAwtkynFg5wf7rnvPXvzHamCojB63Jp6CE4ORX2kGPAVQUfayoax0KHrW2gXVq3f0h
+	 IFNwd9OXgt6/2l6pKSMPBvPrFZYBw1jnQ8U3peTq9FUSBjLopdYvCyRtUpc7PWBBPRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJdAt4tM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=he5qFbYx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D537606A334
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 14:56:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D7C6606A33F;
+	Wed,  2 Dec 2026 14:56:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJdAt4tM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8C601F0182F;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=he5qFbYx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 426231F00A1F;
 	Wed,  2 Dec 2026 14:56:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223363;
-	bh=OOyJ4qpOy5rHONwmkSDRmMddEJw5T0TOjSjFen9XIfQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KJdAt4tMXZP4btNZ/d9s8gf3ddaXJRXClcwjrpqey1HNP34aMz+5d5YXF9nd70//4
-	 2KO+0t2Lmpud09OKykSv4VShy1ho0gLBV3OKcSJYmM3i1LEdy4YC55QFURxnxuvbCD
-	 m6ERBbViqKi0CIOdNoZorwMs1AtW+XpQ8OMvBPH2Nrv0JbgBWgpaVU4Mmv0znrpfeR
-	 KVU7R8l8RQq+vy8XwxJwsYL7DqKOS5Ts1U9hp6szulkELHmDlQL7FWkSu/264oF1xF
-	 HTZw9Y/odXlG528/jNlNxm+vWWEKRr9F2c6wSK0JzKjXVqY4bk4C7Twi9sg3O24G2Q
-	 yTnmqvgb2x5cQ==
-Message-ID: <sashiko-outbox-246020@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v26 1/4] arm64: dts: qcom: kaanapali: Add CAMSS and
- CSIPHY block definitions
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hangxiang Ma" <hangxiang.ma@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261202-kaanapali-camss-v26-1-1b7285860a7d@oss.qualcomm.com>
-References: <20261202-kaanapali-camss-v26-0-1b7285860a7d@oss.qualcomm.com>
- <20261202-kaanapali-camss-v26-1-1b7285860a7d@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 14:56:03 +0000
+	s=k20260515; t=1796223366;
+	bh=l8iebDeIORl7J/MxIUgpflduPVxs6914t+OHQVAAfls=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=he5qFbYxoqtZyG5EVBifMe4FVzL8kjflfX1rYnNFfQGSFuVcfQB6jyK5KzZRvUNr5
+	 q82iJRbjKa3L5E2dvqAjgx4PKFUAU5ETkCWT/zDHTRtOU31U4iLmSekum8ThNp/+cd
+	 0moisg6yKdGUkWdPPOTrPqBMsEQ5o2jQUJ+SXz9eMWbbppb9g5PtjJ8QnrrrkIRlxg
+	 xbDxEQCrzktF7VNmqP1l9cOH8riuiNnLLiW3OtyBFFw4HrsS7b6f0YXPWNMHDoKG27
+	 I4ww+5aSAYPEeQKsMd4mLPz+uo2uFNTnaElwE1sKIKwTEP1BhUQPokCr9qKMVR+JBf
+	 xGpVok79yPpzw==
+From: Geert Uytterhoeven <geert@kernel.org>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Magnus Damm <magnus.damm@gmail.com>
+Cc: linux-renesas-soc@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: [PATCH v2 08/10] clk: renesas: r8a78000: Add GPIO clocks
+Date: Wed,  2 Dec 2026 15:55:24 +0100
+Message-ID: <25134e6a1a8d592ac6e3c8dcee291fc30e480ca8.1796221861.git.geert+renesas@glider.be>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796221861.git.geert+renesas@glider.be>
+References: <cover.1796221861.git.geert+renesas@glider.be>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,90 +67,72 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: qcom: kaanapali: csiphy_mxc_opp_table uses invalid
-  300 MHz OPP
-- [Low] arm64: dts: qcom: kaanapali: unused phy.h include and
-  opp-table-mxc order
---
+From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-commit b7929ea53a4609ad74d3aaa49a2d3680b0247558
-Author: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+Add support for the clocks used by the GPIO modules on R-Car X5H.
+This includes SCMI remapping table entries and fixed-clock fallbacks.
 
-arm64: dts: qcom: kaanapali: Add CAMSS and CSIPHY block definitions
+Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+---
+This depends on "[PATCH v7 05/14] clk: renesas: r8a78000: Add SCMI
+remapping support"[1].
 
-This commit adds device tree nodes for the CAMSS camera subsystem, six
-CSIPHY instances, and the CSIPHY MXC OPP table on the Qualcomm Kaanapali
-SoC.
+v2:
+  - Reword,
+  - Rebase,
+  - Use DT binding definition sort order.
 
-> diff --git a/arch/arm64/boot/dts/qcom/kaanapali.dtsi b/arch/arm64/boot/dt=
-s/qcom/kaanapali.dtsi
-> index 132577d540bfb..807bca6d5bfa7 100644
-> --- a/arch/arm64/boot/dts/qcom/kaanapali.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
-> @@ -20,6 +20,7 @@
->  #include <dt-bindings/interconnect/qcom,kaanapali-rpmh.h>
->  #include <dt-bindings/interrupt-controller/arm-gic.h>
->  #include <dt-bindings/mailbox/qcom-ipcc.h>
-> +#include <dt-bindings/phy/phy.h>
->  #include <dt-bindings/phy/phy-qcom-qmp.h>
->  #include <dt-bindings/power/qcom-rpmpd.h>
->  #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+[1] https://lore.kernel.org/59fef401875be3fa436de1e46d51d4a7c93b73c1.1796043912.git.geert+renesas@glider.be
+---
+ drivers/clk/renesas/r8a78000-cpg.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-[Severity: Low]
-This isn't a bug, but dt-bindings/phy/phy.h is not used in this file.
-Also, the top-level opp-table-mxc node added below sits between soc@0 and
-thermal-zones instead of in alphabetical order by node name (between
-memory@a0000000 and pmu).
+diff --git a/drivers/clk/renesas/r8a78000-cpg.c b/drivers/clk/renesas/r8a78000-cpg.c
+index 314a765fcd6caf4b..2f44c84d88bebea6 100644
+--- a/drivers/clk/renesas/r8a78000-cpg.c
++++ b/drivers/clk/renesas/r8a78000-cpg.c
+@@ -39,12 +39,16 @@ struct cpg_data {
+ };
+ 
+ enum fixed_clk {
++	FIXED_CLK_33M,
++	FIXED_CLK_37M5,
+ 	FIXED_CLK_66M,
+ 	FIXED_CLK_133M,
+ 	FIXED_CLK_266M,
+ };
+ 
+ static const unsigned long fixed_clk_rates[] = {
++	[FIXED_CLK_33M] = 33333000,
++	[FIXED_CLK_37M5] = 37500000,
+ 	[FIXED_CLK_66M] = 66666000,
+ 	[FIXED_CLK_133M] = 133330000,
+ 	[FIXED_CLK_266M] = 266660000,
+@@ -281,6 +285,10 @@ static const struct clk_id_map_entry r8a78000_cpg_default[] = {
+ 	MAP_FIXED(R8A78000_CPG_SGASYNCD4_PERW_BUS,	266M),
+ 	MAP_FIXED(R8A78000_CPG_SGASYNCD8_PERW_BUS,	133M),
+ 	MAP_FIXED(R8A78000_CPG_SGASYNCD16_PERW_BUS,	66M),
++	MAP_FIXED(R8A78000_CPG_SGD32_PERW_BUS,		33M),
++	MAP_FIXED(R8A78000_CPG_SCPBUSD16_SCP_MAIN,	37M5),
++	MAP_FIXED(R8A78000_CPG_S0D24_PERE_MAIN,		33M),
++	MAP_FIXED(R8A78000_CPG_S0D24_HSCN_OTHER,	33M),
+ #undef MAP_FIXED
+ };
+ 
+@@ -290,6 +298,10 @@ static const struct clk_id_map_entry r8a78000_cpg_fw[] = {
+ 	{ R8A78000_CPG_SGASYNCD16_PERW_BUS,	1663 },
+ 	{ R8A78000_CPG_MSO_SCP_MAIN,		1459 },
+ 	{ R8A78000_CPG_MSOCK_PERW_BUS,		1667 },
++	{ R8A78000_CPG_SGD32_PERW_BUS,		1660 },
++	{ R8A78000_CPG_SCPBUSD16_SCP_MAIN,	1454 },
++	{ R8A78000_CPG_S0D24_PERE_MAIN,		1690 },
++	{ R8A78000_CPG_S0D24_HSCN_OTHER,	1499 },
+ };
+ 
+ static const struct cpg_data r8a78000_cpg_data = {
+-- 
+2.43.0
 
-[ ... ]
-
-> @@ -6566,6 +6943,28 @@ pdp_tx: scp-sram-section@100 {
->  		};
->  	};
-> =20
-> +	csiphy_mxc_opp_table: opp-table-mxc {
-> +		compatible =3D "operating-points-v2";
-> +
-> +		opp-300000000 {
-> +			opp-hz =3D /bits/ 64 <300000000>;
-> +			required-opps =3D <&rpmhpd_opp_low_svs_d1>,
-> +					<&rpmhpd_opp_low_svs_d1>;
-> +		};
-> +
-> +		opp-400000000 {
-> +			opp-hz =3D /bits/ 64 <400000000>;
-> +			required-opps =3D <&rpmhpd_opp_low_svs>,
-> +					<&rpmhpd_opp_low_svs>;
-> +		};
-
-[Severity: High]
-Should opp-300000000 in csiphy_mxc_opp_table be 266666667 Hz instead?
-
-The CSIPHY core clocks (CAM_CC_CSIPHY0_CLK through CAM_CC_CSIPHY5_CLK)
-derive from cam_cc_cphy_rx_clk_src, which uses clk_rcg2_shared_ops
-(ceiling rate lookup) with the following frequency table:
-
-drivers/clk/qcom/camcc-kaanapali.c:
-static const struct freq_tbl ftbl_cam_cc_cphy_rx_clk_src[] =3D {
-	F(266666667, P_CAM_CC_PLL0_OUT_MAIN, 4.5, 0, 0),
-	F(400000000, P_CAM_CC_PLL0_OUT_MAIN, 3, 0, 0),
-	F(480000000, P_CAM_CC_PLL0_OUT_MAIN, 2.5, 0, 0),
-	{ }
-};
-
-When phy_qcom_mipi_csi2_set_clock_rates() powers on a CSIPHY for a sensor
-link frequency at or below 1.2 GHz (link_freq / 4 <=3D 300 MHz),
-dev_pm_opp_find_freq_ceil() selects opp-300000000 and
-dev_pm_opp_set_rate() votes RPMHPD_MMCX and RPMHPD_MXC to
-rpmhpd_opp_low_svs_d1 before requesting 300 MHz on the core clock.
-Because 300 MHz exceeds 266666667 Hz, the RCG rounds the core clock up to
-400 MHz while leaving MMCX and MXC at rpmhpd_opp_low_svs_d1 instead of
-the rpmhpd_opp_low_svs level required for 400 MHz, and 266.67 MHz can
-never be selected.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-kaanapali-=
-camss-v26-0-1b7285860a7d@oss.qualcomm.com?part=3D1
