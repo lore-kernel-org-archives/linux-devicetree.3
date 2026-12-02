@@ -1,47 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208532;
-	b=uvyGY9ugyJgl5X25wAD01e3r4RlsX8TvPKuF/1+ShuicJEVbjD89zf7AesYOPXfO8Tj+
-	 Th2XpP0H0Tzm6hulFRiqaJFwn81MRwOepiLvo+dej2J9FzxE3KmSJrcSFFTfdRg32iNDw
-	 b8WitHX8A6MicOP+KmbXXe3333/mVAeK/KCh0UzVsMXrD0y1d3ik7lXSViIPXgPRWzu3R
-	 TzjTGtSKQa0+W5xT0vHCiz8NbjAFGKUmN1i9+OhNxgJMTnGPlFL48ciOtRg8Gt+hHHM+r
-	 IPhmU7Tp3TSJnACdw6Lw9y0GogyLxEFTe/17TtLH0SbbYRjX7yXe+xk+XCfK2kpR7fw==
+	t=1796208564;
+	b=TmRJmsaULMqAUrblvnzQcncX1emd7+RUf8eBIwzWeIP2RU3TZWWrUjyHSuqhbAoAU32j
+	 tn3BS1ybzHeTQjz2ElE/g7yBHH+7l7cwGvQUW/7VXNtfqir1/yMw3l3XISWEqISporeai
+	 4raMieN0Jcs/IINMqD59Wz4vzkmeHVOK/dxcT1Ap19W5BZVLXL6itaRO27kj8VZlFWgGD
+	 z7cT1QcvNQsARv25EMFbKNKdXnteaaumilzkI0Msq+cHkX7Q/F5hNJj/VksVieq2hJCdK
+	 Fn/hlnW9HQnPcaKpjJt0E1Q/ZAuoqbqm2/RMqqb7g9M2kSKw9buFhG19DacgiI2r+xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208532;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wifkTwpCm4FRZ61JOD8VDToyoxXmWIp/Zajfe3gI+vU=;
-	b=thRiMr1grYmBaCCCgFMEmE004Cfg9U0dshOwWyAJGIi6e0JyXHiUBJN5RjASgdL1HJjw
-	 m/sZJmrAsUZy6Sfc/NSZngKvY+R3XOPHQJ5e0D6pkN4/NVMsQpAYDq7/MtPApEWC7X+Bn
-	 i0i8DQZLyEpzeP0Fu4woPM2aYF3zFJbqKtX9XwEbiLbDw0xzwhULcwGSLyLhTs9X/GjWL
-	 IGrD1h8oS2Y0erNm8o1PkMpS7rVnXSIc/wsQDP74AV+f/PZQyiwKf+MZ4EmQePsTzC9op
-	 DC+hJvN9O50ibq8sByqIGDLmoyWDfdLYCBVfHxZZBozNc+aX/pzcB11lnfB5qzOY+gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208564;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Ncif6PYPqBIh4dP8Ab/7oRWgbhw+/Ett/VfOXXeR+nQ=;
+	b=xhK7GhnrG9PyjpqoouYGezvS90ZgTzn+I2v62f906hpC7TYsNAX50V38N/AJyMvQU7Hh
+	 WGnzsl9TWBsQG4BDIBKaT02MMHhl6vT++h8V3whDfdWNXwxBr0IeNgEHsD4JbyWuCKpT+
+	 bN0xPIBjksjTuUlWsqVgBg4cxTaCGyN+fMcgO0JzGcd4l8PWQpkbPnkYXMsYktnqugfrG
+	 qrpn04LkmIA9SGVwUovdXDqDOSxx/elUpw0StM1xh3ppl6/S3MO0dxsCHocaQPBMS8Aks
+	 HZoBhshSqyWNRjpTWBts4TuWnnCl0NMslwjnUI9HdhYKd7CWEWhQ+2E0PCET6pE1PUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQD+QkBI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LBQkk6pF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4C2606A330;
-	Wed,  2 Dec 2026 10:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD8F606A339;
+	Wed,  2 Dec 2026 10:49:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQD+QkBI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED7871F00899;
-	Wed,  2 Dec 2026 10:48:45 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LBQkk6pF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 706B71F0089F;
+	Wed,  2 Dec 2026 10:49:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796208532;
-	bh=wifkTwpCm4FRZ61JOD8VDToyoxXmWIp/Zajfe3gI+vU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RQD+QkBIZn+3dVJflZQ0ILIDP3YXFXF6aBA7ockM3u+y/o5VNg/GmC7EqV78fzXdj
-	 ezs7503VibqEtt7HkyG9m2uQGAturCFXOs9PAF6CXq2IM/PqfITwslObixZ4NJxxNJ
-	 Z2ayNCBl/qjLB5OtLoU/NG9RBQnqVxOwThNMTUA1euZjU1DU6BYu0NepYLZi0ydVYK
-	 ttPTeHImHFT8rt+qs7XIjpNslXOSZWO1Xx4BHDF6J/y1evPdfZPB1Y9hyfhhay4Skg
-	 BkKMn7yB7eGp+NSYAVpEjWvyPyPBmv67qqADvnTysmG1b7mnD+U/sdZ2/p1FW9Asrq
-	 T0tn/a1elSHGw==
-Message-ID: <ff361636-cb9f-44ad-801b-ee129cf4bba1@kernel.org>
-Date: Wed, 2 Dec 2026 11:48:42 +0100
+	s=k20260515; t=1796208564;
+	bh=Ncif6PYPqBIh4dP8Ab/7oRWgbhw+/Ett/VfOXXeR+nQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LBQkk6pFEdqBbZfwc8swwT8cth5tKVMa85SPVwphChZfgW1gmxcX8zSHVIuCMd5dR
+	 zwyc2WbZioCO/rRNgdfnUTpjl23y3gzv9qvoIPefPHY9eCqBM0h4bVJ/12cn2/sBOO
+	 6gh9HlV/Vj18n88fsPQrzTstwfRtTjxzqNKyMNTNH3TVSMeczSypsHvkk/zXlMGSjy
+	 5PYnC/vdSJUll1dzMPr+O7AINCDuypD31I+3L1EYtQi79NetPyWPZEkEg2PneiKvYd
+	 FUW+GnIeLoezE4dwBvwDp+v8goXXp+h8hG4d19G5xshn+xLzsVU4+VA/502bo+J0qe
+	 s/jUYXqwEQpJA==
+Message-ID: <sashiko-outbox-245519@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 13/35] crypto: amlogic - Introduce hasher
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jose Nieto" <jnieto.alaber@gmail.com>, "Corentin Labbe" <clabbe@baylibre.com>, "Herbert
+ Xu" <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Kevin Hilman" <khilman@baylibre.com>, "Jerome
+ Brunet" <jbrunet@baylibre.com>, "Martin Blumenstingl" <martin.blumenstingl@googlemail.com>, "Rob
+ Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Alexey Romanov" <romanov.alexey2000@gmail.com>
+In-Reply-To: <20261202100714.115460-14-jnieto.alaber@gmail.com>
+References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+ <20261202100714.115460-14-jnieto.alaber@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 10:49:23 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -50,93 +64,260 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/5] dt-bindings: timer: Add SpacemiT K1 timer
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Alexandre Ghiti <alex@ghiti.fr>, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev, =?UTF-8?B?RnLDqWTDqXJpYyBNYWjDqQ==?=
- <frederic.mahe@cirad.fr>, Iker Pedrosa <ikerpedrosam@gmail.com>,
- Anand Moon <linux.amoon@gmail.com>
-References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
- <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com>
- <54842438-6569-4144-a63a-ba6ee04d3dfd@kernel.org>
- <DNA0STECN4Y5.333G3CELZSPL2@linux.spacemit.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <DNA0STECN4Y5.333G3CELZSPL2@linux.spacemit.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-On 02/12/2026 07:07, Troy Mitchell wrote:
-> On Tue, 1 Dec 2026 10:50:16 +0100, Krzysztof Kozlowski wrote:
->> On 01/12/2026 07:01, Troy Mitchell wrote:
->>> Tested-by: Frédéric Mahé <frederic.mahe@cirad.fr> # BPI-F3
->>> Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
->>> Reviewed-by: Anand Moon <linux.amoon@gmail.com>
->>> Tested-by: Anand Moon <linux.amoon@gmail.com>
->>
->> Drop Tested-by tags, not applicable.
->>
->> Please do not add them blindly, when they make no sense.
-> 
-> Sorry, will do. I'll drop them from the binding, the K3 DTS and the
-> MAINTAINERS patches, and keep them only on the driver and the K1 DTS,
-> which is what was tested on the BPI-F3.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] crypto: amlogic: 0-byte SHA DMA descriptor in
+  meson_hasher_do_one_request()
+- [High] crypto: amlogic - req->src accessed and DMA-mapped when
+  ctx.nbytes is 0
+--
 
-For the DTS they should stay - the are valid. Only the bindings and
-maintainers file are non-testable on hardware.
+commit 470bf846a5e172d8d1063a72443d578ed344e352
+Author: Alexey Romanov <romanov.alexey2000@gmail.com>
 
+crypto: amlogic - Introduce hasher
 
-Best regards,
-Krzysztof
+This commit adds asynchronous SHA1, SHA224, and SHA256 hash algorithm
+support to the Amlogic GXL crypto driver.
+
+> diff --git a/drivers/crypto/amlogic/amlogic-gxl-hasher.c b/drivers/crypto=
+/amlogic/amlogic-gxl-hasher.c
+> new file mode 100644
+> index 0000000000000..c83739ec34566
+> --- /dev/null
+> +++ b/drivers/crypto/amlogic/amlogic-gxl-hasher.c
+> @@ -0,0 +1,485 @@
+
+[ ... ]
+
+> +static int meson_hasher_req_map(struct ahash_request *req)
+> +{
+> +	struct crypto_ahash *tfm =3D crypto_ahash_reqtfm(req);
+> +	struct meson_hasher_tfm_ctx *tctx =3D crypto_ahash_ctx_dma(tfm);
+> +	struct meson_dev *mc =3D tctx->mc;
+> +	int ret;
+> +
+> +	if (!req->nbytes)
+> +		return 0;
+> +
+> +	ret =3D dma_map_sg(mc->dev, req->src, sg_nents(req->src), DMA_TO_DEVICE=
+);
+> +	if (!ret) {
+> +		dev_err(mc->dev, "Cannot DMA MAP request data\n");
+> +		return -ENOMEM;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static void meson_hasher_req_unmap(struct ahash_request *req)
+> +{
+> +	struct crypto_ahash *tfm =3D crypto_ahash_reqtfm(req);
+> +	struct meson_hasher_tfm_ctx *tctx =3D crypto_ahash_ctx_dma(tfm);
+> +	struct meson_dev *mc =3D tctx->mc;
+> +
+> +	if (!req->nbytes)
+> +		return;
+> +
+> +	dma_unmap_sg(mc->dev, req->src, sg_nents(req->src), DMA_TO_DEVICE);
+> +}
+
+[ ... ]
+
+> +static unsigned int meson_setup_data_descs(struct hasher_ctx *ctx)
+> +{
+> +	struct ahash_request *req =3D ahash_request_cast(ctx->areq);
+> +	struct meson_hasher_req_ctx *rctx =3D ahash_request_ctx(req);
+> +	struct crypto_ahash *tfm =3D crypto_ahash_reqtfm(req);
+> +	struct meson_hasher_tfm_ctx *tctx =3D crypto_ahash_ctx_dma(tfm);
+> +	struct meson_dev *mc =3D tctx->mc;
+> +	struct meson_flow *flow =3D &mc->chanlist[rctx->flow];
+> +	struct hash_alg_common *alg =3D crypto_hash_alg_common(tfm);
+> +	struct meson_alg_template *algt =3D container_of(alg,
+> +		struct meson_alg_template, alg.ahash.base.halg);
+> +	struct meson_desc *desc =3D &flow->tl[ctx->tloffset];
+> +	u32 v;
+> +
+> +	ctx->tloffset++;
+> +
+> +	v =3D DESC_OWN | DESC_ENCRYPTION | DESC_OPMODE_SHA |
+> +	    ctx->todo | algt->blockmode;
+> +	if (rctx->begin_req) {
+> +		rctx->begin_req =3D false;
+> +		v |=3D DESC_BEGIN;
+> +	}
+> +
+> +	if (!ctx->nbytes && rctx->final_req) {
+> +		rctx->final_req =3D false;
+> +		v |=3D DESC_END;
+> +	}
+> +
+> +	if (!ctx->nbytes || ctx->tloffset =3D=3D MAXDESC || rctx->partial_mappe=
+d)
+> +		v |=3D DESC_LAST;
+> +
+> +	desc->t_src =3D cpu_to_le32(ctx->src_addr);
+> +	desc->t_dst =3D cpu_to_le32(ctx->state_addr);
+> +	desc->t_status =3D cpu_to_le32(v);
+> +
+> +	return v & DESC_LAST;
+> +}
+
+[ ... ]
+
+> +static void meson_setup_state_descs(struct hasher_ctx *ctx)
+> +{
+> +	struct ahash_request *req =3D ahash_request_cast(ctx->areq);
+> +	struct crypto_ahash *tfm =3D crypto_ahash_reqtfm(req);
+> +	struct meson_hasher_req_ctx *rctx =3D ahash_request_ctx(req);
+> +	struct meson_hasher_tfm_ctx *tctx =3D crypto_ahash_ctx_dma(tfm);
+> +	struct meson_dev *mc =3D tctx->mc;
+> +	struct meson_desc *desc;
+> +	int i;
+> +
+> +	if (ctx->tloffset || rctx->begin_req)
+> +		return;
+> +
+> +	for (i =3D 0; i < mc->pdata->setup_desc_cnt; i++) {
+> +		int offset =3D i * 16;
+> +
+> +		desc =3D &mc->chanlist[rctx->flow].tl[ctx->tloffset];
+> +		desc->t_src =3D cpu_to_le32(ctx->state_addr + offset);
+> +		desc->t_dst =3D cpu_to_le32(offset);
+> +		desc->t_status =3D cpu_to_le32(MESON_SHA_BUFFER_SIZE |
+> +					     DESC_MODE_KEY | DESC_OWN);
+> +
+> +		ctx->tloffset++;
+> +	}
+> +}
+> +
+> +static int meson_hasher_do_one_request(struct crypto_engine *engine, voi=
+d *areq)
+> +{
+> +	struct ahash_request *req =3D ahash_request_cast(areq);
+> +	struct crypto_ahash *tfm =3D crypto_ahash_reqtfm(req);
+> +	struct meson_hasher_tfm_ctx *tctx =3D crypto_ahash_ctx_dma(tfm);
+> +	struct meson_hasher_req_ctx *rctx =3D ahash_request_ctx(req);
+> +	struct meson_dev *mc =3D tctx->mc;
+> +	struct hasher_ctx ctx =3D {
+> +		.tloffset =3D 0,
+> +		.src_offset =3D 0,
+> +		.nbytes =3D rctx->final_req ? 0 : req->nbytes,
+> +		.src_sg =3D req->src,
+> +		.areq =3D areq,
+> +	};
+> +	unsigned int blocksize =3D crypto_ahash_blocksize(tfm);
+> +	unsigned int digest_size =3D crypto_ahash_digestsize(tfm);
+> +	bool final_req =3D rctx->final_req;
+> +	int ret;
+> +
+> +	ctx.state_addr =3D dma_map_single(mc->dev, rctx->state,
+> +					sizeof(rctx->state), DMA_BIDIRECTIONAL);
+> +	ret =3D dma_mapping_error(mc->dev, ctx.state_addr);
+> +	if (ret) {
+> +		dev_err(mc->dev, "Cannot DMA MAP SHA state buffer");
+> +		goto fail_map_single;
+> +	}
+> +
+> +	ret =3D meson_hasher_req_map(req);
+> +	if (ret)
+> +		goto fail_map_req;
+> +
+> +	for (;;) {
+> +		unsigned int len =3D ctx.src_sg ?
+> +			min(sg_dma_len(ctx.src_sg) - ctx.src_offset, ctx.nbytes) : 0;
+
+[Severity: High]
+Can meson_hasher_do_one_request() dereference and DMA-map a stale req->src
+during final()?
+
+When rctx->final_req is true, ctx.nbytes is 0, yet ctx.src_sg is still
+initialized to req->src and dereferenced via sg_dma_len(ctx.src_sg) before
+the loop checks ctx.nbytes.  If a caller frees its scatterlist after
+crypto_ahash_update() and then calls crypto_ahash_final() (which sets
+req->nbytes =3D 0 without clearing req->src), this causes a use-after-free
+read on ctx.src_sg.
+
+In addition, meson_hasher_req_map() and meson_hasher_req_unmap() check
+req->nbytes instead of ctx.nbytes, so the final() step of
+crypto_ahash_finup() (via ahash_def_finup_finish1(), which leaves
+req->nbytes non-zero) still walks and DMA-maps req->src even though
+final() consumes no input bytes.  Even with later commits in this series
+("crypto: amlogic: fix hasher request completion and DMA context" and
+"crypto: amlogic: hasher: add one-shot digest path"), req->src is still
+accessed and mapped whenever ctx.nbytes is 0.
+
+> +
+> +		ctx.src_addr =3D 0;
+> +		ctx.todo =3D 0;
+> +
+> +		if (!rctx->final_req && !ctx.nbytes)
+> +			break;
+> +
+> +		meson_setup_state_descs(&ctx);
+> +
+> +		if (rctx->partial_size && rctx->partial_size < blocksize) {
+> +			ret =3D meson_fill_partial_buffer(&ctx, len);
+> +			if (ret)
+> +				goto fail;
+> +		} else if (len && len < blocksize) {
+> +			memcpy(rctx->partial, sg_virt(ctx.src_sg) + ctx.src_offset, len);
+> +
+> +			rctx->partial_size =3D len;
+> +			ctx.nbytes -=3D len;
+> +			ctx.src_offset +=3D len;
+> +		} else if (len) {
+> +			ctx.src_addr =3D sg_dma_address(ctx.src_sg) + ctx.src_offset;
+> +			ctx.todo =3D min(rounddown(DESC_MAXLEN, blocksize),
+> +				       rounddown(len, blocksize));
+> +			ctx.nbytes -=3D ctx.todo;
+> +			ctx.src_offset +=3D ctx.todo;
+> +		}
+> +
+> +		if (ctx.src_sg && ctx.src_offset =3D=3D sg_dma_len(ctx.src_sg)) {
+> +			ctx.src_offset =3D 0;
+> +			ctx.src_sg =3D sg_next(ctx.src_sg);
+> +		}
+> +
+> +		if (!ctx.todo && ctx.nbytes)
+> +			continue;
+> +
+> +		if (!ctx.todo && !rctx->final_req && !ctx.tloffset)
+> +			continue;
+> +
+> +		if (meson_setup_data_descs(&ctx)) {
+> +			ret =3D meson_kick_hardware(&ctx);
+> +			if (ret)
+> +				goto fail;
+> +		}
+> +	}
+
+[Severity: High]
+Does a non-final update() that leaves trailing sub-block bytes in
+rctx->partial emit and kick a bogus 0-byte SHA DMA descriptor with
+t_src =3D 0?
+
+This happens in two ways when a non-final update() buffers < blocksize
+bytes into rctx->partial, reducing ctx.nbytes to 0 with ctx.todo =3D=3D 0:
+
+1. If an earlier block was already processed by the hardware (so
+   rctx->begin_req is false), meson_setup_state_descs() runs before the
+   sub-block check and advances ctx.tloffset to setup_desc_cnt.
+2. If the same update() queued one or more full blocks before the trailing
+   sub-block tail (for example, a 74-byte update), meson_setup_data_descs()
+   did not set DESC_LAST on the full block because ctx->nbytes was still
+   non-zero, leaving ctx.tloffset > 0.
+
+In both cases, when the trailing bytes are copied into rctx->partial,
+ctx.todo is 0, ctx.nbytes becomes 0, rctx->final_req is false, and
+ctx.tloffset is non-zero.  Neither continue guard matches (even after
+commit "crypto: amlogic: hasher: add one-shot digest path"), so execution
+falls through to meson_setup_data_descs() and meson_kick_hardware() with
+ctx.src_addr =3D 0 and ctx.todo =3D 0, programming a 0-length non-final SHA
+descriptor at physical address 0 and corrupting the hash state or timing
+out DMA.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202100714.1154=
+60-1-jnieto.alaber@gmail.com?part=3D13
