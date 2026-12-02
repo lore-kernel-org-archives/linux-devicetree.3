@@ -1,64 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242452;
-	b=ucadfekVCSy2L3pgzJksmhcDjySOCYF2zdEYlcHnLNdhNdf4xMr1pQ9RY2oEhv4s3RH9
-	 kOsfGnIwsaMKNBPdSKgZHm8AYCJNL7CRdnSW7TYxea6soLdgYJUW4/myvCjjYlat6ntI7
-	 upEkge/PrmYLoa4ApwZdxIjySLC9us709oMEBhWOx5IfZb3/fvfcyXjauxNejRdd9qjkl
-	 iC/bBd7Vi5kcyQvx3DpF0Vg7iVATOt52eG8Mqk8xy35I62hn9Dye6WA25Xw89LWO4WEvU
-	 0VGdZNO+OeSRuunp8g/TSF4nplmgkCzUDvHYswsdd/NZl+gapW9DuaJa75pX/+3kGSA==
+	t=1796242472;
+	b=T2CtvllPcqFTpk/xiGA06YZrXk/OwhKPB81kwqOVyR+qGz4zFvOI4YS0KRozARJWj9fT
+	 gsWKRlzf4VtZPGSwqczDE7r/F1U2gN10fO2LdGwr0z2NHlVl9pX9TXsKUJDtoq0AWkNQA
+	 Svc58CPrIiPZ+BWf6SZWjFSCWytxeGyzRaYFiqoqulGkZjgwYa8rD6LGdoYkZmAJ2Sutn
+	 p819rXpFCRDXUIdMHQKX4RsVwpBQUynteIE2sZYrq8FFHWLns7sn5YbGtt0evSv57rA2O
+	 Av+fYfkuT72rYs4q1Kd0uPhvmda8k6MP6JPX4azDDFT7wzOBAedFGTpO0pvGhGUijDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242452;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FTeTAgQSxrrsKotNG6qTf+lns3zepkqfho/sVJZlizs=;
-	b=mO+NIvlvObVfd20ep/U/x1wq8h9H494hQv5gxk/pN0BVTxxy7f8H5AAX17FeVAcHeT/S
-	 sw3YJFoKvfrBiTbyXHz8LCUX78lMZZvXcJjXF7jZ8R6KvxVLDdoBVTe1Zztab7crjVik8
-	 sT1OSj645kzrGKMp2l2QfncT2WniOOKoTK4eTDq6gpl8HHwE0yo3GB08ece/RE8X6EIjj
-	 hS/LqeMl7sNfOgIXqY1Fk9sDjXAxDrvE4KC011ZVHTn/0rrCaM5z0GHVsZz4C0w/t7Kbe
-	 N7NE8PYFGbTNDp7gE1cpmDy4/h/rEBKtH9feY6mASXrjzqy56rWPsjT1Xwb+spYy2XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242472;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=UfLaBT81GcLHkh0eV6eFbPTz5c53gzxni1oBMlhZRh4=;
+	b=BCyfh1Vxo6hJ4dCWCqXmJ1yq2ag6Ihr+9Eh2JoWVrrM+RAgP2Qk8bpjTS9tUZVDC2ibl
+	 T52T15w2fgnhHqbKD5Wy4tfliBffsM94n7elIdcFwsUFfy7LnjbEfatO2CsB9jR/8upUO
+	 C3Hqo1uOwyiWfuFnJa6A6ynlKg+rP6mERXV0sKrc51KrEkyQ8mPAO0+7zE/7TVQYoIE1U
+	 sI1mBlHS+SN9XyDljhOont6Gvw+24nDpFV/XH1k9xtARbMzx/N/E/evcja1lCKxbH998+
+	 +hCDwWW7KATAaPkbJ+PxD8BlIe8Dv8bpHVDLSnijdXGXi4qb/Z11xiMJgIlZxnZPZSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ong9qsPa;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsDBQOAc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5CB0606A322;
-	Wed,  2 Dec 2026 20:14:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5CB0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810E4606A322;
+	Wed,  2 Dec 2026 20:14:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ong9qsPa
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=FTeTAgQSxrrsKotNG6qTf+lns3zepkqfho/sVJZlizs=; t=1796242451; x=1797452051; 
-	b=ong9qsPaH28I+fBfPFUqGOMEI8P8L6f79SMzuXbH2S4MmxFi+m6dGPLT5aJ3uJJ5gApT0sYVyjq
-	wmK37icOYOMNI7fP5nr1+PDrqIOxDBfRC8Q6RdSROxlcdrTeQ8BlizYk4OrIsP57VADWVLeFjnEsW
-	JGot8iS9NU/wdGRYynuEADdFlGFWhgk22EorZDP+l/7obsLMdQzfH3+0AHMjSdyMLmD8hvJDg/W6c
-	e4yuWx6PAC1e7UetdVmSPYxggJKvP1HiFP0pypU3rm8e+3BOeAiMZKRwemY7ed5PHsOrv94RV8q9O
-	rWqECtW7nOg/AjVZl+LP7dBCaalO5WVR5twQ==;
-Date: Wed, 2 Dec 2026 21:13:54 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: michielvanbeers@gmail.com, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org,
- linux-doc@vger.kernel.org, Pablo Mazzini <pmazzini@gmail.com>
-Subject: Re: [PATCH 3/3] hwmon: Add Maxim MAX17135 temperature sensor driver
-Message-ID: <20261202211354.5ebfd746@kemnade.info>
-In-Reply-To: <6f90353b-5f7b-4279-9d4b-6f900a143be0@roeck-us.net>
-References: <20261202-max17135-v1-0-beae6b70d575@gmail.com>
-	<20261202-max17135-v1-3-beae6b70d575@gmail.com>
-	<6f90353b-5f7b-4279-9d4b-6f900a143be0@roeck-us.net>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsDBQOAc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A472F1F00893;
+	Wed,  2 Dec 2026 20:14:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796242472;
+	bh=UfLaBT81GcLHkh0eV6eFbPTz5c53gzxni1oBMlhZRh4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GsDBQOAcTruqaONz+MvfKKW7DFvtVbJUALbsgn3txaFl3IbqTsA7+vwLAoVhPOn+P
+	 lRDibmOMoBDaXRQGBNde1uFwenEtr0MiVR1Z2MLCfLHv//1LMN5J2X6nrMVIa5C3Kw
+	 Gmgk9l5VoCt7G2p36SCSQv3C8QsnpV6e8kjse19JSNZU5+xTc00EQE4lN3NLBsvjHC
+	 wksQhV5MYRD0kzStWNrfOWqabIBu+JVjfk0xZbEr72IdjvcBQA6V1dGHQOIpB8Kq4G
+	 ISg0W0p3yAHGWpcrQ6ZGsPUNn1cGNWrHusGpxqX9+asg0xSOwSRB+7aFbDMFLbVmRu
+	 MF/xiBfnR5fwA==
+Date: Wed, 2 Dec 2026 20:14:27 +0000
+From: Lee Jones <lee@kernel.org>
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org,
+	mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v6 4/5] mfd: max8907: Convert to use device managed
+ poweroff handler
+Message-ID: <20261202201427.GG98551@kernel.org>
+References: <20261123150224.199601-1-clamor95@gmail.com>
+ <20261123150224.199601-5-clamor95@gmail.com>
+ <sashiko-outbox-229503@kernel.org>
+ <20261202164246.GN43081@kernel.org>
+ <CAPVz0n0xfz56ok_5qZFCa8MSK=zf89_ZiPFZWh7m3Z78CJeL6Q@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,43 +62,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPVz0n0xfz56ok_5qZFCa8MSK=zf89_ZiPFZWh7m3Z78CJeL6Q@mail.gmail.com>
 
-On Wed, 2 Dec 2026 11:55:31 -0800
-Guenter Roeck <linux@roeck-us.net> wrote:
+On Wed, 02 Dec 2026, Svyatoslav Ryhel wrote:
 
-> On 12/2/26 08:43, Michiel van Beers via B4 Relay wrote:
-> > From: Michiel van Beers <michielvanbeers@gmail.com>
-> > 
-> > The MAX17135 E-paper display PMIC has a temperature sensor that measures
-> > the die and an external diode. Add a driver for it. The driver binds to
-> > the auxiliary device that the regulator driver creates.
-> > 
-> > Reading the external channel fails with -ENODATA while the chip reports
-> > the diode as open or shorted.
-> > 
-> > Signed-off-by: Michiel van Beers <michielvanbeers@gmail.com>
-> > ---  
-> ...
-> > +
-> > +static const struct hwmon_channel_info * const max17135_hwmon_info[] = {  
+> ср, 2 груд. 2026 р. о 18:42 Lee Jones <lee@kernel.org> пише:
+> >
+> > On Mon, 23 Nov 2026, sashiko-bot@kernel.org wrote:
+> >
+> > > Thank you for your contribution! Sashiko AI review found 1 potential
+> > > issue to consider:
+> > > - [Medium] mfd: max8907: max8907_i2c_probe() drops
+> > >   maxim,system-power-controller check
+> > > --
+> > >
+> > > commit b8bc64d186feb8ec318721e193d4a0bf70c6eebf
+> > > Author: Svyatoslav Ryhel <clamor95@gmail.com>
+> > >
+> > > mfd: max8907: Convert to use device managed poweroff handler
+> > >
+> > > This commit replaces devm_register_sys_off_handler() with
+> > > devm_register_power_off_handler() and switches the DT check from
+> > > maxim,system-power-controller to of_device_is_system_power_controller().
+> > >
+> > > > diff --git a/drivers/mfd/max8907.c b/drivers/mfd/max8907.c
+> > > > index f1cabb666d8ed..5d17971a8e9ab 100644
+> > > > --- a/drivers/mfd/max8907.c
+> > > > +++ b/drivers/mfd/max8907.c
+> > > > @@ -189,8 +189,6 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
+> > > >     struct device *dev = &i2c->dev;
+> > > >     struct max8907 *max8907;
+> > > >     int ret;
+> > > > -   bool pm_off = of_property_read_bool(dev->of_node,
+> > > > -                                   "maxim,system-power-controller");
+> > > >
+> > > >     max8907 = devm_kzalloc_obj(dev, struct max8907);
+> > > >     if (!max8907)
+> > > > @@ -241,12 +239,10 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
+> > > >     if (ret)
+> > > >             return dev_err_probe(dev, ret, "Failed to add MFD devices\n");
+> > > >
+> > > > -   if (pm_off) {
+> > > > -           ret = devm_register_sys_off_handler(dev, SYS_OFF_MODE_POWER_OFF,
+> > > > -                                               SYS_OFF_PRIO_DEFAULT,
+> > > > -                                               max8907_power_off, max8907);
+> > > > +   if (of_device_is_system_power_controller(dev->of_node)) {
+> > > > +           ret = devm_register_power_off_handler(dev, max8907_power_off, max8907);
+> > > >             if (ret)
+> > > > -                   return dev_err_probe(dev, ret, "failed to register sys-off handler\n");
+> > > > +                   return dev_err_probe(dev, ret, "failed to register power-off handler\n");
+> > > >     }
+> > > >
+> > > >     return 0;
+> > >
+> > > [Severity: Medium]
+> > > Should max8907_i2c_probe() continue checking the legacy
+> > > maxim,system-power-controller property as a fallback alongside
+> > > of_device_is_system_power_controller()?
+> > >
+> > > of_device_is_system_power_controller() only checks the standard
+> > > system-power-controller property.  In commit "regulator: dt-bindings:
+> > > maxim,max8907: Convert to DT schema" earlier in this series,
+> > > Documentation/devicetree/bindings/regulator/maxim,max8907.yaml keeps
+> > > maxim,system-power-controller as a deprecated property rather than
+> > > removing it, and commit "mfd: max8907: Remove platform_data based probing"
+> > > notes that external DTBs may exist.  On a board booting with an existing
+> > > DTB that uses maxim,system-power-controller, max8907_i2c_probe() will now
+> > > skip registering the power-off handler, leaving the system unable to power
+> > > off via the PMIC.
+> >
+> > Do I assume that your silence means that you do not agree?
+> >
+> > I usually like submitters to at least acknowledge the warning.
+> >
 > 
-> If this driver isn't dropped (there seems to be a request to implement
-> it as iio driver), you might want to consider adding
-> 	HWMON_CHANNEL_INFO(chip, HWMON_C_REGISTER_TZ),
-> here if there is interest to support thermal zones for this chip.
->
-I think the decision is taken: comparable chips (FP9931, TPS65185, SY7636)
-provide hwmon interface. It would be a mess with any consumer to deal with
-different interfaces. TPS65185 (which the Pinenote has) is also hwmon
-in mainline, but they have their independently developed driver.
+> Literally in the commit message:
+> 
+> "There are no in-kernel users of maxim,system-power-controller property and
+> all new users will use generic system-power-controller so check for the
+> legacy property can be removed."
 
-MAX17135 is also used in some i.MX epaper evalboards, so the same
-EPDC as the Kobo readers.
+Interesting that Sashiko didn't pick that up.
 
-So just the in-kernel interface has to be added. It moves up on my
-todo list.
-
-Regards,
-Andreas
+-- 
+Lee Jones
