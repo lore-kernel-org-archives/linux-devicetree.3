@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.234
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214199;
-	b=06dsHehSAEDWTYphJOl4QuoVKRyRnLZYfRCMQAej1YPw/6CYDxUJlQIiyIZphBPaN9/h
-	 lQskeRnEsloBoJ4apQlBKjEq7W0tifdDsKmFK5vvMVuV+MSDTVVzR7UP3HDeh5Ev3sViK
-	 /Z54ssOxQkJmcSPN6+ZB5G+DL97qNpqnViREhaRes8oSSKzleisrvUB8Di/oWHmsSVWXR
-	 y6lWkJAJoFfFKLo555PK2vWRY6OnYAMYdPy7RVQKHy307CHJyZiA0PaU0AmLrNM0Fr7dV
-	 yQEQNYp5sdbd7Dbjw8u8c7LYG5iySqA8FBZt96baM/xZZOCiFhL2jIuGUHbcSK4P9aw==
+	t=1796214257;
+	b=HQsMsmZBCJk+XGwFoPbfFO9PQOSxGJSIHqo3zF7rLkFweok0qsiyoMcoh9iYUuwxJD6l
+	 o5wESDwaC2rdkhTyks96N7Utw9vXPiYlNkoB1S18fKpGXoOmP/ScvQI51BlDY4VPU+m2a
+	 Nj/ag7vFFrdTviaQY1gFky67FeP2ARvQEJ+W7QLghWLUL5D1iqOGdRyAZr3Mb0cugJdzE
+	 vXdv9bQxFS+2F8KI7gBCUU2sEpE8sZzNEGYkIhztqf0QJvoUlXlerUoOxlZWvZFYl+aGh
+	 SCcYcP9thmHd7sbvQ9Co5LWLlKJfvxH2UFsnTjRnpl8MdvEi1nkp2TRRGPC1OziI3oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214257;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=uX9WNjYLpTIgw5w/syyFnZrff7JRIx1muJf0sZtoenY=;
-	b=fDG3N9IbXc2wX3Z2lSCKxkMWLg7eOJTOlP5fWFk0Xlt3jMGhPLDE//OExUFCuPQp0/WT
-	 L5FuJ8mgHFZGHht/DzcLVP/MhSDmep4zVUfhSPs26vCQfXwgwduTaW0Er8BQtnvLwdYWy
-	 jq2xIBHXogUH14OZ2CFAC0PI2duEAyzs+LP623jwE1+AbMEgcINua3zgbfPL2o/bP6lXW
-	 1hpOqm0vkkKZH6ttCxfWrFH7piCPxTbQ+7HsARbZFguCaadKyTZhiALJAC3RuYZHgX70Z
-	 OrOxuanZxuteM/CQv53ZYgpMnzJ+vqcY6cN5XDaXk06P3rw/y1/6HlTZ8ydGG//L/rw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Wsg3BjglTLTmRLGyC57EsYH3YV9hlJeE0KAaIAYSe7U=;
+	b=ensxG5E8O5XVmytsoPndIf2ZGzTmPyYG7K6YBX4z1HbJ06hOpaaWdcvwk38WAn6IWZ4j
+	 5NCOrDAKkGWyClsFeiOaapJQ4xO8ImTZTlwymooh8ZAfc6/3cs6r55pAHoY5c22/NWrWm
+	 sLCtyjcDh7jt45545npX+ctuAqpw/rPqjrZ14Eek9W95fnn3mku2ZK8J02ry4veGdovW7
+	 I2rF7aFcvrHeaZSJ/hjMihSqHfQQThbbqftQww6nOdk6rBmQ3daTqTHVY0p3BHGYoHjW1
+	 LVEVmUorOWtHB2U/D6v8lxSJxn106WBoKGtfg7pL9AjXM9+mXwoGwtMXyltSsT0j0dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qIXgW9aU;
-	arc=none smtp.remote-ip=91.218.175.200
-Received: from mta0.migadu.com (out-200.mta0.migadu.com [91.218.175.200])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lQ1dnw4s;
+	arc=none smtp.remote-ip=91.218.175.234
+Received: from mta0.migadu.com (out-234.mta0.migadu.com [91.218.175.234])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDB7606A325
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 12:23:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FDB7606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B02606A31A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 12:24:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31B02606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qIXgW9aU
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lQ1dnw4s
 X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=QZhOa9vZ1NuTXdy+FDn4p5/oFObkitExjVFO1yRLun0=;
+DKIM-Signature: a=rsa-sha256; bh=fy4214U4nEGoGa3smWlKi7CUDB4S9Rd1+HeWfT3oEV4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796214196; v=1; x=1796818996;
- b=qIXgW9aUg/OZJPLyqobTa5+pNaDRNJMv0iosbw9jv099Ei6ZMI5yPQbI0roAgy0ax3zo/Bub
- DWRTG59Fq1IczuLukriHNxmgB3+b10WPE9oQXpVWyyjUUlwdVckVcNkup5zEcToaq1VIacw5EdH
- e2iAE72mO5Jg8WcJNM2lM1kE=
+ t=1796214255; v=1; x=1796819055;
+ b=lQ1dnw4svLCRPxJO7ObCM3/rN08ilrEXCOsJ7KIzKAcmIWzGj+cSDPPXHcpOobrMqmaihmbE
+ Yicbjy4BMSZ26Ol5q9WBQmBW2nvp03zb8Ljdwp/4pzPfpmrziKb6/2krPtxhlHR2/XN3d2LPyQB
+ Fa0A+S4oWTqe5lRA6sY6pKXw=
 X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2ef2b86f5786bcc0;
-	Wed, 02 Dec 2026 12:23:16 +0000
-X-Mizu-Trace-ID: 2ef2b86f5786bcc0
+Received: by smtp.migadu.com with ESMTPS id 3fe4dc39515dca09;
+	Wed, 02 Dec 2026 12:24:14 +0000
+X-Mizu-Trace-ID: 3fe4dc39515dca09
 X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 12:23:09 +0000
+Date: Wed, 2 Dec 2026 12:24:09 +0000
 From: Akhilesh Patil <akhilesh.patil@linux.dev>
 To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
 	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
@@ -55,8 +55,9 @@ To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
 Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
 	akhilesh@ee.iitb.ac.in
-Subject: [PATCH v2 0/2] iio: chemical: Add driver and bindings for acd10
-Message-ID: <cover.1796211342.git.akhilesh.patil@linux.dev>
+Subject: [PATCH v2 1/2] dt-bindings: iio: chemical: Add aosong acd10
+Message-ID: <45372cd111b6f23539227e6b568fd807a0b7cd91.1796211342.git.akhilesh.patil@linux.dev>
+References: <cover.1796211342.git.akhilesh.patil@linux.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,94 +69,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <cover.1796211342.git.akhilesh.patil@linux.dev>
 
-This patch series adds support for Aosong ASAIR acd10 CO2 (Carbon
-dioxide) sensor driver in IIO subsystem. 
+Add bindings for acd10 CO2 sensor. This sensor has UART serial interface
+with 1200 baudrate and can measure CO2 concentrations in the range of 400
+to 5000 ppm.
 
-Patch 1: Adds bindings for this hardware
-Patch 2: Adds driver code for acd10 under drivers/iio/chemical
-
-Why new driver under iio/chemical ?
-I have checked existing chemical drivers from iio/chemical.
-Many of the drivers are for other vendors and are I2C based with
-different register layout. They do not match with serial interface of
-acd10 co2 sensor. ags02ma is the same vendor, but it is an I2C based 
-with a different protocol. There are few drivers with serial
-interface - scd30, pms7003, sps30, and mhz19b. however their framing,
-command positions, padding, checksum calculation, supported commands, reply etc,
-all differ from acd10. Given the above differences from existing drivers,
-it is my judgement to add a new driver for it.
-
-Quick overview of acd10: 
-- This is CO2 sensor based on NDIR technology.
-- Can measure CO2 concentration up to 5000ppm
-- Supports serial interface over UART with 1200 baud rate. 
-
-Datasheet: https://www.es.co.th/Schemetic/PDF/ACD10.PDF
-
-Protocol: 
-acd10 defines 4 types of UART frames - read co2, get software version,
-get instrument number and set single point calibration.
-Frame format: fixed header, length of data, command code, Actual data,
-checksum. Response from the sensor follows same format. 
-Total length of each tx and rx frame for 4 commands is fixed and defined in
-the datasheet. Driver uses this information to write and read from
-sensor for each command over serdev interface.
-
-Testing: 
-Driver is tested on Texas Instruments am62x sk board with sensor
-connected on UART5 on 40pin IO expander. Additional 3.3 to 5v
-bidirectional logic translator is used to interface with 3.3v IOs of
-am62x. Values are read using iio sysfs interface. Also I have blown into
-the sensor to observe sensor output increase due to CO2 in my exhale.
-Waveforms for read co2, get sw rev and get ins num commands are
-validated on logic analyzer. 
-
-Slight deviation from datasheet: 
-For command get software version, datasheet mentions frame length of 16
-bytes including D11 reserved, however it is observed that sensor sends
-15 bytes with length field 0xb (11 bytes of data), but actual data is 10
-bytes. Hence, this is handled in the driver.
-
-Scope of this series:
-Driver supports reading co2, getting sw version and instrument number(serialnumber).
-As sensor serial protocol is fairly simple, I have intentionally kept receiver
-implementation simple. Single point calibration and preheat implementation is left for
-future contributions and are maked as TODO items in the driver file.
-
-Changes in v2:
-- Fixed possibility of buffer overflow in acd10_receive_buf() by doing bound checks.
-- Added regulator support in driver.
-- Added missing MODULE_DEVICE_TABLE() for loadable kernel modules.
-- Dropped device.h from include files.
-- Initialized all enum acd10_cmds members explicitly.
-- Used __must_hold markings for acd10_serdev_transfer() mutex usage.
-- Protected functions acd10_get_sw_rev() and acd10_get_instrument_num() with mutex lock.
-- Defined and used ACD10_FRAME_START_IDX and ACD10_FRAME_FIXED_CODE_IDX wherever applicable.
-- Removed obvious comments from acd10_serdev_transfer().
-- Used dev_dbg() instead of dev_info() wherever applicable to avoid more bloated kernel logs.
-- Mapped instrument number to standard IIO ABI serialnumber and added sysfs attribute code to export it.
-- Used guard() instead of scoped_guard() inside acd10_read_raw()
-- Arranged _probe function's local variables as per reverse xmas tree convention.
-- Used sizeof(*drv_state) instead of sizeof(struct acd10_state) inside _probe function.
-- Used dev_err_probe() to handle err during probe wherever applicable.
-- Clean up of devm_iio_device_register() call from _probe function.
-- Added section "Why new driver" in cover letter of the patch series.
-- Link to v1: https://lore.kernel.org/linux-iio/cover.1795326744.git.akhilesh.patil@linux.dev/
-
-Akhilesh Patil (2):
-  dt-bindings: iio: chemical: Add aosong acd10
-  iio: chemical: acd10: Add driver for ACD10 CO2 sensor
-
- .../bindings/iio/chemical/aosong,acd10.yaml   |  34 ++
- MAINTAINERS                                   |   7 +
- drivers/iio/chemical/Kconfig                  |  10 +
- drivers/iio/chemical/Makefile                 |   3 +
- drivers/iio/chemical/acd10.c                  | 389 ++++++++++++++++++
- 5 files changed, 443 insertions(+)
+Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
+---
+ .../bindings/iio/chemical/aosong,acd10.yaml   | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
- create mode 100644 drivers/iio/chemical/acd10.c
 
+diff --git a/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml b/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+new file mode 100644
+index 000000000000..bd6bad01550f
+--- /dev/null
++++ b/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+@@ -0,0 +1,34 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/iio/chemical/aosong,acd10.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: aosong acd10 carbon dioxide sensor
++
++maintainers:
++  - Akhilesh Patil <akhilesh.patil@linux.dev>
++
++description:
++  aosong acd10 is NDIR CO2 sensor with measurement range of 400 to 5000 ppm.
++  It provides serial interface over UART communication with fixed baud rate of 1200.
++
++properties:
++  compatible:
++    const: aosong,acd10
++
++  vcc-supply: true
++
++required:
++  - compatible
++
++additionalProperties: false
++
++examples:
++  - |
++    serial {
++        co2-sensor {
++            compatible = "aosong,acd10";
++        };
++    };
++...
 -- 
 2.47.3
 
