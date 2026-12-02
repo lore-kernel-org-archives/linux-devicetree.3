@@ -1,80 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206754;
-	b=yElxXrjU+7EdXMwRQrna5tsSXK0bgnon1FH3EFKeqQ7Opi1QswhgCc7W9cZRVBEEnNfk
-	 Egtkc4PeKD8aHjgE3yIm9lTYLV0Y47FapBV9qmutGACNAcBKoGEYHhlaqzBHj5ahQQ9E4
-	 VMiB9tIuwgH6gvoY5z1NuOTUkFGG+nBRmtax3RSD99jG1Fc8xwRfMmJolrHMtMm0QUTaK
-	 kQqvWLacgqoXuOCOdxdxWNXVD2HaDTwBX5DZTkBH9x49D8E0lx16vzaiKYVj2SgYUzCPO
-	 mfWriS1ajuHHrsgL4R4Vu76SVmHAvhBAP1X/744lKxb8YhLvE4RmwenDAZdAyroLSuQ==
+	t=1796206757;
+	b=gkA5YQ8sY8Tlrxgq2bPQXFk89hA3asNkxaRnVvImFprjjOuFFl7NA2gg9DwsNIVs8BAy
+	 ZEQ+kuzAuT1RmA3PU83YlsbhJp5294E3yajOKZwmDFdceLMzdvqiiCCiXCst7Q+UGyDC2
+	 nzsxZ0+KjVQEnnbRyNFqW2h4y/0CXWdnNnfsziVyM0g8G3SGUvBCmntrMsnxxIktd+M4B
+	 x+RU8BdB5M+kJSy1ROyE8052FYrObKOnfG9TQgQLplg9q8f1++Q+UP+EYzRngDrCjj/CP
+	 FSqu09YF8OSHMiYgbPADclvvKUI67rJEMM2wSHBy1A/8mpeiQcEvIl1j8gQ0fF4wmLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206754;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=9CHVEGJGl6WfiWZVE8PrMUJFYNSaLrPHsJB8WlMDy7U=;
-	b=xMWmxJQWgeAlEciwq0H1fO48UgTW3+OygCA+jp9OeoLQB0zsMZ5OALfFbTbJ2A/dOd7c
-	 vOcho+HDVEZP6Pxo+GROPZSV0RWJgE+VSTpknQrN/0gVKh8Jj7LeU7UNSWLNbiO3xILTu
-	 a5mO8TxsJsWs4pzopYNoMVNU7swaYpfp82SztN5s+zMKUx5vM6/UCBKDTUH1KZcbvNagN
-	 Xb7hIAMZfqiQNDDepjY1lBah5wbsXxxyD8qfm5PKvXPKvA8ZJpis0bo9LPeWW2RawXUWg
-	 acagY4X7tUYehsSluuAKFrso7xOl9kRJbghNj7lzJUzEN3gh+Q1t1c5F2MXe+LhXc4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206757;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=3CSvLMXnm3H5Oa4P8BO86d7hxWpg2Ao6krTfrEe+eyM=;
+	b=rsphLGO7iujAbhj8Z9hewuknevGPgETd5bUejmzs34c6Bhp12hMF/stFjBFCVDjucmbf
+	 u2YCslyq/yZVGr887okW+Sn5lGLNOGhk05embGrwha593E+2qXsm1vLnKNcaSLue4xk8f
+	 M+lqClKTlLxgN1a2OSYu+VjOEKWUyD+RKY1RL/3X+jPaLAvgJLmFX2Pdy/N2aQ2Rqe78n
+	 qPvf7kd6HF5KEiSCr29hTJr9TQNruoXG23isTWGb/iHwzkfZbmhfVoudjdsrw71gNIw1z
+	 GqMnZjfKgEdS/b2c8svP9b1Jn+LQDDgecEZdlSG3vDtJa52catbLmLzsEhocUNi5XXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=EVQf6W2x;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xlgeq2Mg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39B32606A32D
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39B32606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D89CD606A325;
+	Wed,  2 Dec 2026 10:19:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=EVQf6W2x
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=9CHV
-	EGJGl6WfiWZVE8PrMUJFYNSaLrPHsJB8WlMDy7U=; b=EVQf6W2xI/PjQl+/6p2N
-	wmpoKhbKAur188iP1/jTAd05Z2x/oSH90rkJrLNWkVbc1DxDztjmdWOa5RHfOXMQ
-	HMB9Gp4OCR+0dNJkzLezydY1+cRGWM2hilkm3BjuwXAqslhMuM+AY6v3J1hBcCeT
-	k0mnjpn8xmOdFYGrbNKmk0aR5BdWxllg2g+wnuaVdlspa38UFS0yykIMSZ1Ku6Ld
-	t4XAvwi9nLTXzswajB/O40ODxaSe7K4GC/XDXEnkuLYkq3n4nz5UecKIXtcme3Oh
-	7VhmUxM9Ho7rC2jPMSrmN/0uI78rXy6/ETmcJcaQD65MuV9LCWB40P2mr1IG3Pgj
-	yQ==
-Received: (qmail 701839 invoked from network); 2 Dec 2026 11:19:10 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 11:19:10 +0100
-X-UD-Smtp-Session: l3s3148p1@hltB+aNhJMAujnvT
-Date: Wed, 2 Dec 2026 11:19:09 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Geert Uytterhoeven <geert@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
-	Paul Elder <paul.elder+renesas@ideasonboard.com>,
-	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clegoffic@baylibre.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: Re: [PATCH v7 11/14] pmdomain: renesas: r8a78000: Replace sentinel
- by explicit ID map size
-Message-ID: <aw_wnWLS9gnkWKC_@ninjato>
-References: <cover.1796043912.git.geert+renesas@glider.be>
- <4800b598ec648c3472eb438f0b0cc82bcc895a3b.1796043912.git.geert+renesas@glider.be>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xlgeq2Mg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A20961F0092A;
+	Wed,  2 Dec 2026 10:19:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796206757;
+	bh=3CSvLMXnm3H5Oa4P8BO86d7hxWpg2Ao6krTfrEe+eyM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Xlgeq2MgvGRK1bODC+uNVJHW58HbGvylIc7JhcwYHxtWQcmZGyqn4lAK1ChBRw2Dq
+	 hiOLDEd2PfuwonP0NTEXSxJ/8/Z2zhm5WUZbmRes5jr64enl06xELEqqrZUQR2eHmj
+	 YeBBnPdKDsaucVHO9EddnyQzjc97AUSEDQckfy3Afu1Plq/BOpjp1G50FqD8/1+R8e
+	 K0OGUwlqPIo4ahOz1cC5pwKxec428p7DKFAgXZwrhEHkh5pR9JeNnwhxh8qJUtoztp
+	 Qzhg3p/D1cv8DqUduTxDk3cqNe4CjOeO31tQjCsuYuTDZwZf7MuMfZEH12ILuw3V54
+	 dYt+xSQTNbNJg==
+Message-ID: <sashiko-outbox-245419@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 01/35] dt-bindings: crypto: amlogic,gxl-crypto:
+ correct clk and interrupt lines
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jose Nieto" <jnieto.alaber@gmail.com>, "Corentin Labbe" <clabbe@baylibre.com>, "Herbert
+ Xu" <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Kevin Hilman" <khilman@baylibre.com>, "Jerome
+ Brunet" <jbrunet@baylibre.com>, "Martin Blumenstingl" <martin.blumenstingl@googlemail.com>, "Rob
+ Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Alexey Romanov" <romanov.alexey2000@gmail.com>
+In-Reply-To: <20261202100714.115460-2-jnieto.alaber@gmail.com>
+References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+ <20261202100714.115460-2-jnieto.alaber@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 10:19:16 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,30 +65,65 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4800b598ec648c3472eb438f0b0cc82bcc895a3b.1796043912.git.geert+renesas@glider.be>
 
-On Mon, Nov 30, 2026 at 02:12:42PM +0100, Geert Uytterhoeven wrote:
-> From: Geert Uytterhoeven <geert+renesas@glider.be>
-> 
-> The use of a sentinel in the module ID mapping array will become
-> cumbersome when the need arises to find out the actual number of
-> elements in the array.  Rework the mapping data structure to fix this,
-> also improving naming.  Let mod_id_map_find() return an index, to be
-> used for indexing additional mapping target arrays later.
-> Add a MOD_ID_MAP() initialization macro for brevity.
-> 
-> While at it, drop the check for "!map" in mod_id_map_find(), as that
-> pointer can never be NULL.
-> 
-> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> Reviewed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
-> Reviewed-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: crypto: interrupts listed before clocks in
+  gxl-crypto schema
+--
 
-As helpful as the similar change in the clock driver!
+commit 8ce95de18fb36c7a55753dd3491858707fd245b8
+Author: Alexey Romanov <romanov.alexey2000@gmail.com>
 
-Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+dt-bindings: crypto: amlogic,gxl-crypto: correct clk and interrupt lines
 
+This commit removes the clock-names property and second interrupt entry
+from the Amlogic GXL crypto binding schema and updates the example clock
+to CLKID_CLK81.
+
+> diff --git a/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.=
+yaml b/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
+> index 948e11ebe4eeb..fdc39797a2a9c 100644
+> --- a/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
+> +++ b/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
+> @@ -20,20 +20,15 @@ properties:
+>    interrupts:
+>      items:
+>        - description: Interrupt for flow 0
+> -      - description: Interrupt for flow 1
+> =20
+>    clocks:
+>      maxItems: 1
+> =20
+> -  clock-names:
+> -    const: blkmv
+> -
+>  required:
+>    - compatible
+>    - reg
+>    - interrupts
+>    - clocks
+> -  - clock-names
+> =20
+>  additionalProperties: false
+> =20
+> @@ -46,7 +41,6 @@ examples:
+>      crypto: crypto-engine@c883e000 {
+>          compatible =3D "amlogic,gxl-crypto";
+>          reg =3D <0xc883e000 0x36>;
+> -        interrupts =3D <GIC_SPI 188 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 189 =
+IRQ_TYPE_EDGE_RISING>;
+> -        clocks =3D <&clkc CLKID_BLKMV>;
+> -        clock-names =3D "blkmv";
+> +        interrupts =3D <GIC_SPI 188 IRQ_TYPE_EDGE_RISING>;
+> +        clocks =3D <&clkc CLKID_CLK81>;
+>      };
+
+[Severity: Low]
+Should clocks be listed before interrupts in the properties block, the
+required list, and the example node to follow the standard DT binding
+property ordering (compatible, reg, clocks, interrupts)?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202100714.1154=
+60-1-jnieto.alaber@gmail.com?part=3D1
