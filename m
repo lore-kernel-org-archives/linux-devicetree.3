@@ -1,73 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223824;
-	b=PxP0zz05WenJQQ4glOfOUllnRefyRnisdjtd1QwzXERJZIC6y2n8QEwNci9jZM/IkmsV
-	 CpQeM5iv0KBfyUTKdadBqgv9QHcjoz7bFP+2fPiQqIy/b6ydCKKUr3in39VOBYIy1xq6i
-	 eAPbVTsZhPs9WiQQI9rggP1L0dH5xCexQAbQWaf8D9/bE6aGWXIlTOeixVfAPsjAZCqwU
-	 XbKbWwnRY2vEPNL3/tFDSsyuGDgXDMun8m18Yhh46+o/msTqoLZlWnjQHTVe+nuJcc5tx
-	 f6RaF/dfwNMsjeLx0F0eJEbf0hlxZv9mBO0v2WpSuaIKiZxKvleDCwoYN+zNQOV2tvg==
+	t=1796223867;
+	b=sWhP/n+WrvoKp8cLkKvEchj3eGHxQl/HH/a2ZeiZ9C0DIznniyVNczN9tzEHmV3ELxp7
+	 x/Itc3nDqNIFZDxVFJPnt3fRSx4UtArcgbacaQJAaPScG0Xxb2KneSoWN6k20j24PfrJB
+	 pZKW4Ju/5Etkv7nv8hOhQaItXGFuAp3YN81pTcIgaaSYd7WTZBgw9EW1XuZC41r8hNs99
+	 YbvJ8a+tlzEMDsfXG31RKceDQeD4cVQkvAiqFFv4eSxqwDOPeytCqV1MZx7LCms/PIGJP
+	 wUGstIHR282ZkZOTgrAOM3Egm6rDDYQFNsUTWMGMqmPpJT2TL44QRzGfa5GYR0RrQ5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223824;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Last-TLS-Session-Version;
-	bh=i5Yn3FZdiWKz7ePc4d1tai/nXsfBLBdoA+BXpAy9e9o=;
-	b=LXtrw4Z0qxxHfwHCZXqQjOtDqmUqOT/CzwB1ZCE4MSFH85M9rAgZtdHCVGntcwKganyj
-	 MAp/JpD13+yQnrQ2nkccHleB414Uj8teOpmg7BnOZzDdSTjf4lryULurRM3Qqtn6sXh2Z
-	 0MZCqB1ED8CECU1CCI1AXszehndOcpgmNAoPvS3Y3W2bAbfxMrFWCWnRPIFjb0cV8B2Cd
-	 TwbOrrq9RTIrttD3hZYUw5QdQAt4YULcy8SnL9akrAoy7zn2cvbBdDllpWlyJeCUW2uAo
-	 d+3Q/s5oLkZXXlNr6FP6ZK5/zOeqghZ1cbM6y2mGCUbJpt2V0FiNEwT6tUneN97XyNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223867;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=I4WQeu1sGBa8MeRWfnDPD1fpxV2vNugB9dcF4yKeXBo=;
+	b=BxEibz3P8lPZOl0rUSOTD4F3VHK51JTls8t45ydXMnUD19JO4mvpzJ8lPQ8E5eNNXNTL
+	 Bfi2gJMylVkxtD73twxLBm2hVvKAitPpkgTDaKbtrE5Xxj38vRbUds3Rw0Lm42kSBxCtW
+	 d1nukQnvDt1NSuAO2JvOCO6rOgaTRbvF/22uqlxEbXdv+tt8u/UPZKWFJjiJp4vOSB1FR
+	 36yadIKCRZVwAxB5Y1gKeCbCJ1EMiMdQqmedIvtJBRlk5phPw6ohYe7qItSlMC6Tzm5Fe
+	 FFCLorRbDxvnDLbBPpwIOhbBWpyhx9dA5oDqxTiZhj+SBgxJ/ITQd9UQ4FPAOHF3MwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Fowb5CYn;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=embeddedlinux.blog;
+	spf=pass smtp.mailfrom=embeddedlinux.blog;
+	dkim=pass header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=i+UVijAE;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FEC606A31A;
-	Wed,  2 Dec 2026 15:03:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8FEC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D984606A323
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:04:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D984606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=embeddedlinux.blog
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=embeddedlinux.blog
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Fowb5CYn
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id B6E81C0133D;
-	Wed,  2 Dec 2026 15:03:52 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B36676075F;
-	Wed,  2 Dec 2026 15:03:41 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3597911EA1BC4;
-	Wed, 02 Dec 2026 16:03:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796223821; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=i5Yn3FZdiWKz7ePc4d1tai/nXsfBLBdoA+BXpAy9e9o=;
-	b=Fowb5CYnr1OXHr1551lsj0lLfMX/q0Bp8r8eMjQj2gkpCoKMrUlyUmkuA011SV0UuKquJ2
-	VFYFFvFZ2twPrUbGRhjniCk50JCSxW/f5qy5hbsd79PA0UWKkCxLzdHRtkgihKWncoL0Q8
-	Nat5BLZeTx1OJ8E1CEdbNLjrT2CCo6VPoi4a8f9EeVqaOeIs3cTbzSJZD1C1aD/EgbVw3c
-	FLfpWlIHlPEhOTSW/71FDRwe/T2ryL0KxXUf5WiHaB19qi6J6xpv/sq1JhVuraVOi7nGZ8
-	/tZAo8qgWfVEhmTgGzJWZYDF7DoZs5D+BEGNLYF7DauMP9cBoTCgHby+0OC/Og==
-Message-ID: <0196da78c17884c1af3064b1dd7a7e047c8a7e24.camel@bootlin.com>
-Subject: Re: [PATCH v5 0/4] spi: cadence-xspi: Add support for panic mem
- writes
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski
-	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Kees Cook
-	 <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, "Guilherme G. Piccoli"
-	 <gpiccoli@igalia.com>
-Cc: linux-spi@vger.kernel.org, devicetree@vger.kernel.org, Thomas Petazzoni	
- <thomas.petazzoni@bootlin.com>, Sunil Kovvuri Goutham <sgoutham@marvell.com>
-Date: Wed, 02 Dec 2026 16:03:34 +0100
-In-Reply-To: <20261202132135.470814-1-paul.cercueil@bootlin.com>
-References: <20261202132135.470814-1-paul.cercueil@bootlin.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=i+UVijAE
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cd69954c755so9536813a12.3
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 07:04:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=embeddedlinux.blog; s=google; t=1796223866; x=1796828666; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=I4WQeu1sGBa8MeRWfnDPD1fpxV2vNugB9dcF4yKeXBo=;
+        b=i+UVijAEVQRAu54Kb0KAox6iVah/hZVtReWXLWmw7ftpU8Td6zEsQ/y2jKQKw6gpTT
+         vAa+GptaoEwFNzxOkFpiEy2YmaYRhd52iMf7j4kkesmbczTLrnp7DdgyhNUE2mJSlxCW
+         b+CsZHCODdlhtZToVw9B+JSVPW7wM9DH5Cw4zUDaTEgFGIQda3d2FPY0K+1PJPKqleUf
+         VDws09yFOVgpkDYLXG0F/puEkPib67ZmDFjakW4MLK26mSSESb3s81K4Z2VbijJfTQmL
+         pbLnJ0YAesqzlj9UvfGE00oZQ+bjbzsFkw7PcTrhGCeqDtQPJ+xgTqKJbgtdN8rgeElQ
+         Qm3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796223866; x=1796828666;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=I4WQeu1sGBa8MeRWfnDPD1fpxV2vNugB9dcF4yKeXBo=;
+        b=qRi++Oo1vOrwaIrcpnYPH50Pk1vHFE/U/YPlJbgZs+5QW4smX52BLQl22KRI0u/YdB
+         SyVVtUdtxj7r+0azbJVM3qxcrId+B2yVvsMDuHFG+4FOtWKNJlvLnKc2xKqXOpH4ecfF
+         9QPaX0oRJsX7Vjrcuq0rdYyQ57rgA1o6AGuWJTb4hr1BwHEqI0W977Y3VkIJ9fKuY5Lo
+         MJbZ2uooufUHrmmhJ4z75R3Z3KuGm6KLr0/t8YQvejZvHQt6IVp48OTInmB/nUJ3pXWb
+         Kbc/YpUeigtGYjMIqPgn0AUuF7pJCfVSZz72avnpPhfc8QFjAw/qsxnM8Q611irMJ0no
+         Gvqg==
+X-Forwarded-Encrypted: i=1; AL+hErFTCWLykheeREg3hut2gJNxMWGFyT/rWVC7wfsigQyOn5LenuTffE+KaMmYdz0RxGZbb7JrbsWAN2ce@vger.kernel.org
+X-Gm-Message-State: APuU4Z/io5MkwoxslzrvkXwiVD8da0TnnJKQdlgxQAojCbyQyq4amyQa
+	ORem0VF4Q48MkKIxo79MpcIDiWw/lJQ6PqbiFWRYcUHM0eTJd3bQZzZX1UYTt7JXYZlo
+X-Gm-Gg: AZFdTZeq1jbGtd94ILUvp5cD+oChkjKoqaLKF+EAxqJBNOpQvvg/7iKtm/wmhazyc9J
+	TzoMNca2BVuxMcztI+7SvPrwIcwqYOE7nyChrDlkhChDt3GdzILlTbJoLaccMrBr0NpBEo5qRUN
+	EzBgeJQTUtEddVb1Y1iqOuBTuBmUs5f/c+PnUePMnXNNTGo95hVoVlGibBu2V2yAnooVx8cj6rh
+	Ox9n6w8c48cCnfsOz5FvIonaqZUyE1oYF8zulIqeJDJtkyR2MM9Srv6VcOIGz5BF6xcTqAYUJdk
+	jOMlnAurvJFNhG6VaznS+d3HViurz/HMO1+lvFcikxiC9HuFGQ+Qac9m9kV8dNOlDf/3s5uvgdn
+	5SyR0hoSZOhzONcYuMxMG2waex0yfTd5C/3U9/kh6pu+auimj9CDTOacqu3ng2bVdOZ1lTEptWP
+	IK47ZFUhuak1DHJ5UX5e8UohzCOSrwodoHXEhNP32q8NY1PLhl77AF1CWSpHSbN1izxDOOqdVhu
+	59YS86dDt0UO4w9zvn6hfmVYLUcnAd2yVwoJBKdNs1+dVUoe04Pe5VKsYncKYGUkIXNiEILCJvv
+	GCugAxDjAb9a4CDH85Mmgrw7fMtFFI5d/pR3Fkw=
+X-Received: by 2002:a17:90b:2e8c:b0:3b3:b373:6a6a with SMTP id 98e67ed59e1d1-3b41c9e45c3mr42309434a91.28.1796223866314;
+        Wed, 02 Dec 2026 07:04:26 -0800 (PST)
+Received: from ltu.. ([171.245.23.133])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad48786sm62687492a91.9.2026.12.02.07.04.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 07:04:25 -0800 (PST)
+From: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+To: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev
+Subject: [PATCH] dt-bindings: sound: sun4i-i2s: Add Allwinner A733 compatible
+Date: Wed,  2 Dec 2026 22:04:16 +0700
+Message-Id: <20261202150416.174091-1-tien.nguyenminh@embeddedlinux.blog>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,62 +104,31 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Sashiko found some easily fixable medium-level issues, so I'll fix them and=
- send
-a v6 tomorrow.
+The A733 I2S controller shares the D1 register interface supported by
+the R329 variant. Add its compatible with the R329 fallback, retaining
+the existing clock, DMA and reset requirements.
 
-Cheers,
--Paul
+Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+---
+ .../devicetree/bindings/sound/allwinner,sun4i-a10-i2s.yaml       | 1 +
+ 1 file changed, 1 insertion(+)
 
-Le mercredi 02 d=C3=A9cembre 2026 =C3=A0 14:21 +0100, Paul Cercueil a =C3=
-=A9crit=C2=A0:
-> Hi Mark,
->=20
-> Here is the v5 of my patchset that updates the cadence-xspi driver to
-> add support for panic mem writes to a memory partition configured as
-> pstore.
->=20
-> I decided to split the spi-nor parts which have to go through a different
-> tree, and they depend on the v4's [1/7] (see [1]) to land on 7.5-rc1.
->=20
-> This version 5 attempts to address a few concerns that Sashiko had. I
-> expect it to still complain about a few things, some of which I will
-> debunk.
->=20
-> Changes in v5:
->=20
-> - [1/4]:
-> =C2=A0=C2=A0=C2=A0 New patch, to address cdns_xspi_is_sdma_ready() not
-> =C2=A0=C2=A0=C2=A0 handling DMA errors.
->=20
-> - [2/4]:
-> =C2=A0 - Use forward declarations for cdns_xspi_is_{sdma,stig}_ready()
-> =C2=A0=C2=A0=C2=A0 instead of moving them.
-> =C2=A0 - Increase MRVL_XSPI_POLL_TIMEOUT_US timeout value
->=20
-> - [3/4]:
-> =C2=A0=C2=A0=C2=A0 Update the new cdns_xspi_sdma_handle() introduced by a=
- third-party
-> =C2=A0=C2=A0=C2=A0 since the v4, so that it will work with panic writes.
->=20
-> Cheers,
-> -Paul
->=20
-> [1]:
-> https://lore.kernel.org/linux-spi/20261016102917.171095-2-paul.cercueil@b=
-ootlin.com/T/
->=20
-> Tanmay Jagdale (4):
-> =C2=A0 spi: cadence-xspi: Handle SDMA errors in cdns_xspi_is_sdma_ready()
-> =C2=A0 spi: cadence-xspi: Add irq-less support
-> =C2=A0 spi: cadence-xspi: Add support for panic writes
-> =C2=A0 spi: dt-bindings: cadence: Make XSPI's IRQ line optional
->=20
-> =C2=A0.../devicetree/bindings/spi/cdns,xspi.yaml=C2=A0=C2=A0=C2=A0 |=C2=
-=A0=C2=A0 1 -
-> =C2=A0drivers/spi/spi-cadence-xspi.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 133 +++++++++++---=
-----
-> =C2=A02 files changed, 80 insertions(+), 54 deletions(-)
+diff --git a/Documentation/devicetree/bindings/sound/allwinner,sun4i-a10-i2s.yaml b/Documentation/devicetree/bindings/sound/allwinner,sun4i-a10-i2s.yaml
+index ae86cb5f0..2391d1cb8 100644
+--- a/Documentation/devicetree/bindings/sound/allwinner,sun4i-a10-i2s.yaml
++++ b/Documentation/devicetree/bindings/sound/allwinner,sun4i-a10-i2s.yaml
+@@ -36,6 +36,7 @@ properties:
+           - enum:
+               - allwinner,sun20i-d1-i2s
+               - allwinner,sun55i-a523-i2s
++              - allwinner,sun60i-a733-i2s
+           - const: allwinner,sun50i-r329-i2s
+ 
+   reg:
+
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+-- 
+2.34.1
+
