@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200265;
-	b=zC4yTl1/SgR2HDaHU2FgtJ6lGSj9h26DhNvOgz77en68DQVrPe+MMoDt+kdu92DSJjAt
-	 7VNMB6fFWjKVA78+zHEI5UiIwSEEz68A0f+TYRFz5oaVQE9+0DZCZnRGuzAbzSkZrDB9g
-	 NicjdBFPzprD/Nka1aAhcAR1Db64SFqH21SUvlBxZHC1uiMeU2TsTGvLiWkxbPMWbeWqZ
-	 lGrSvy36UD4I5x+OYuS08KUsj4zrDUIQgVgErpgStzmqY0YG20Le/gE7ZRhD+6iVDs+zW
-	 NAvbhbXwhp5uq2Dn41oktEG8I5UeNHsXfu+Oznudr6cCC+TVrqtiXkvc+WoFJxxYfvA==
+	t=1796200348;
+	b=wSOCVX2PsznBDrvRtFRFhw9HUWkR9Wfs8ZvJSgXNTjb5Dtw3ajjUggaqGJ5o2C+0adNT
+	 0lOvVV9A2mWWnGEXJV4hl/qstWRvteJc1hJnPMwpcM6Y5u3FGd6d+mHB2yEVSV3o0VU/6
+	 7Arv1f7sLwUhuySeCziC6SoS9C2UiCvnDJEv4MU49L7FUFMW1Tax70CqTpS3gkhIKmNrk
+	 9CnKEr98nKOUDhddMnzeXhli7HUBN/LzbZnbMQHp/A113VrdcUKxK+KYYHBsBe8jaQLFR
+	 zASwrItQkVVp1bsgsecWqT0MaOk3At9ehBEaWOD/2C5mudoDF/uUvAN4N1phbzVTqUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200265;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=luX/vCNMpbfQ/2csxO/EYiLUMoNjBtWiQg2Q8SWQa7Q=;
-	b=njSnlak8sVn1Yz+xC6XdU0fsNsJNDLpsZk5PjGU0GgY63x43YEILspjevHxJtjOi45uJ
-	 C01A5cqCq6VxOIzXxSyXHz+gO99PGxDCuLV9zHSZtixwdwJ7kuw5mooiVdHEVc/kL1h6J
-	 81MrZPyg/sIjPstPQrAkazJpuWXUSKgN4GAWIdxewEv/hT+mxz1VDdDBaTYZw6s4SsYZd
-	 XIJeL38Mabu5CWqKdqnwfno93VfEzT2NdmVFS1Nfewc+0Vmpo6PyTA4+t6JaKWJxlUVAW
-	 qRPIVAIUtVHsI3wu7qAIKzPGuSf3j48AeHTGSS9sVnqPhGhACdV9/A0Vyp9x/Evn5gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200348;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=sMh8dxEnYnADldq0LvQLNt0yDZbuUZeT2pUOFyNp2bE=;
+	b=VKoSrUrvVNSWuizS6EpSjc7PXlPzsUXeR1fOGwPcGfDNurh4DiPSf8D2fecWhPFMDE+d
+	 EfSj7sGI33BvMD266g+9wUMTgBu5ShneiSYu79/OmoILeeKb7C9pql87Ts8ZS+f4uJc4S
+	 hGg21/5LGVEtZBzeh1jc+ssa8zhUj7vOABE1BcmPjLvYetz0VfjFuX0meyMYnJjxYnqgw
+	 gN68myN33khmP24Gint764+oaEqZuE+yuPMwSsWi2Ai3/WJJniSDZRdH8brOC3Fs6YGUy
+	 dMDtrIj3//rU37rH6gSHIRbURBrq7kv2Cukf2tlZu8YvmaJMuuGpTnqxQflN5PciTqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7rP+Epp;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHXRCkeU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3976606A325
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 08:31:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3976606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F549606A322;
+	Wed,  2 Dec 2026 08:32:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7rP+Epp
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cdb1199bfd8so6031668a12.1
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 00:31:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796200264; x=1796805064; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=luX/vCNMpbfQ/2csxO/EYiLUMoNjBtWiQg2Q8SWQa7Q=;
-        b=r7rP+Epp+X//3f7HlnmRib4TPUiJpOtMQHvbSoPZqFrVsmtyp7bRRpplEqNqXArKHh
-         DhvRHnFTg8VdjpehAImKjywItH5dCBctzeuiZ6p1PhaPGdmE1IHGrykxmkA7CLBosxFx
-         BWHnHOyrzyJTlTFN/Bv2erOiqceVZhaWNhdG6I2WWsCXplyW3i6A3oFCWKVdJKBhwS+R
-         lPviE8ml/IJCCN0J+zuDs7eKkjW6LbmEFVEBMoXXrMR7Nar98ZttCVqpjI9+NTOwgjZP
-         v/oCyckUtH+iT4xhOezNvaf+irAhn4Q0jzKH95fuKazxYjgq5SstdC4qsGCiono3jgh4
-         F83g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796200264; x=1796805064;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=luX/vCNMpbfQ/2csxO/EYiLUMoNjBtWiQg2Q8SWQa7Q=;
-        b=ti+liHj7reaBPvrdUglVAgF39XW22GUQmM4tCyGzMwKzR9y7ZxYh9ABV8qAX7rQvwB
-         DLfUCfoNHLVCS29u69jD8AJwLztkeeyhWirHCyygmJzZ4k82NBfyEamUBryFx/F6V23I
-         LVDXV+N1bkDQlL9ilN6qdNvW31Yq7KwiCQD7Vs9qIOfQbMPDkz3P3brNCHsbPaJ/9itx
-         bSFlMDnApTCV6h8UkjDtC/DH0OzDPs38mz4n0skbi38eKrl+7PS92iBGlBIHvm1JbFst
-         ZEbH9CB56/GJjWmcees1huQtDZg3j9S9Y1TjZfaM+PskYSJTns+Y9FbvbL396SIEgIDv
-         enNw==
-X-Forwarded-Encrypted: i=1; AL+hErF5ZshUP6ElXdd2DF8aOjcxeZ1hm7n29U01uZOv6ynVnvV/ooyn/d/NWbQgxxZhAGaFhHOyUtBIprAd@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NqHYQk63f0QYJpKWGBErSwtKiffVBkLkU7jWkhAP2ryXe06LR
-	CuBrLq9dV3GBpsnukpAAP6K28jAEETnlOuueetlLBe8jJcI51UeNACNW
-X-Gm-Gg: AZFdTZeC47YfexFzCuP1KGhU5VyOH/NRe3Ufpy3awDy6oNaRs77kfiGaYhTWIuPxO2B
-	NiXXm2LhtCnnjC5vto2Kr531XDfvIYlJVcrQBYSeQYkbCthd/A1O9luboguX2d6FF7od9GQbO1a
-	IPrl39qDlwoB7h6kFXlfWK5DGyDKQ59NzQ+SVAKhlXIBtiPn0+XqYlLCSrPMRnDWlGyiv5fVT9I
-	LiHU4winOv49vloXvAyWAF6PCbJIytT/HX2Goc+fVgjvTbnVSheFiPZVDwVVvipK/4RE4lb2lKQ
-	sXbd4+KazMghzEf+CgsKCKDRl9mgcoPb9FWyGnX3syeT6QVxHuGGi2RxztArjstqR6l6JNRBZcP
-	KIVkJkHtUiQ4GWFLDVurqL5vZhylawzswJKjMsYpvNkXkfdPPFJWgm4p37HPVfTT3ZQTW2bWp8n
-	QakCySJt58Met0CP3z8w1MWjTwaReL4psajUa2HRvRdIXabuWILUTBRyt2ZeaLjWaJ2gHdsnhKR
-	n1IoENi5eGCHK2vzIfy9YPFnLcW/S1Ytv0emLmTMjEw2y1IM67aEZX40pN5qoc/1WXBGexZADFd
-	zYRoSu60mwFkPd4Z5hz+oxd1TMn131D9X2wofw==
-X-Received: by 2002:a17:90b:390c:b0:3a7:9e3d:b3 with SMTP id 98e67ed59e1d1-3b41c9beafamr37842998a91.66.1796200264254;
-        Wed, 02 Dec 2026 00:31:04 -0800 (PST)
-Received: from m3pro ([36.110.14.169])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5b59f520bsm2296822a91.15.2026.12.02.00.31.01
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 00:31:03 -0800 (PST)
-From: Harry Bit <idleassetsd@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Harry Bit <idleassetsd@gmail.com>
-Subject: [PATCH v2 3/3] perf: arm_pmuv3: add Phytium FTC310 and FTC664 PMU support
-Date: Wed,  2 Dec 2026 16:30:46 +0800
-Message-ID: <20261202083046.13304-4-idleassetsd@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261202083046.13304-1-idleassetsd@gmail.com>
-References: <20261202083046.13304-1-idleassetsd@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHXRCkeU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDDE01F000C1;
+	Wed,  2 Dec 2026 08:32:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796200348;
+	bh=sMh8dxEnYnADldq0LvQLNt0yDZbuUZeT2pUOFyNp2bE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GHXRCkeUFrSwRJdZvdxtpgLFYt2Bipia8s2nwqK6AQeXZYyxCa4dyW4+ICmbiL+N4
+	 vlMc+yh2uoB6znjpdAz3Is1WBE9xPOlGpspJXSzZ+yV4tzhsSDT5+lEXPSOS0TsL64
+	 ZDqfoIh6O6cFYFO80cIoQlJkeFPiwY8K//uD5x9EZ+cyqqg5AUqKpH1jVHaJ2S2LAQ
+	 FjmyWwoTehW4uaciprlH5lg88HNk7EuwjlCnaetgrDbRCRi+X0/keeuydDo3QvBgXB
+	 FmOPs0+JC4EuSdQ2YKz+PCJbtZwrTxfcp4rRsY8T/6QjaOagLaSM+hkl0KKGROpJSG
+	 7E7tLpJiZ8VEw==
+Message-ID: <sashiko-outbox-245203@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/3] scsi: ufs: ufs-qcom: Add specified gear support
+ for multi gear scaling
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Giri Prasad Goriparthi" <giri.goriparthi@oss.qualcomm.com>
+Cc: linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261202-b4-ufs-qcom-multi-gear-scaling-v2-1-e2fe4cbce19d@oss.qualcomm.com>
+References: <20261202-b4-ufs-qcom-multi-gear-scaling-v2-0-e2fe4cbce19d@oss.qualcomm.com>
+ <20261202-b4-ufs-qcom-multi-gear-scaling-v2-1-e2fe4cbce19d@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 08:32:27 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,41 +60,124 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add PMUv3 device table entries and event mapping initializers for the
-Phytium FTC310 and FTC664 ARMv8 cores.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] scsi: ufs: ufs-qcom: opp-level gear clobbers PM domain
+  performance state
+- [Medium] scsi: ufs: ufs-qcom: ufs_qcom_freq_to_gear_speed() fails to
+  clamp opp-level
+--
 
-Based on original work by Chen Baozi <chenbaozi@phytium.com.cn>.
+commit 73d84f7e8cb1062be352f4560a2e81fc675ef5ff
+Author: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
 
-Signed-off-by: Harry Bit <idleassetsd@gmail.com>
----
- drivers/perf/arm_pmuv3.c | 5 +++++
- 1 file changed, 5 insertions(+)
+scsi: ufs: ufs-qcom: Add specified gear support for multi gear scaling
 
-diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
-index 03359e0783..42f043444c 100644
---- a/drivers/perf/arm_pmuv3.c
-+++ b/drivers/perf/arm_pmuv3.c
-@@ -1559,6 +1559,9 @@ PMUV3_INIT_SIMPLE(armv8_rainier)
- PMUV3_INIT_SIMPLE(armv8_nvidia_carmel)
- PMUV3_INIT_SIMPLE(armv8_nvidia_denver)
- 
-+PMUV3_INIT_SIMPLE(armv8_phytium_ftc310)
-+PMUV3_INIT_SIMPLE(armv8_phytium_ftc664)
-+
- PMUV3_INIT_SIMPLE(armv8_samsung_mongoose)
- 
- PMUV3_INIT_MAP_EVENT(armv8_cortex_a35, armv8_a53_map_event)
-@@ -1613,6 +1616,8 @@ static const struct of_device_id armv8_pmu_of_device_ids[] = {
- 	{.compatible = "cavium,thunder-pmu",	.data = armv8_cavium_thunder_pmu_init},
- 	{.compatible = "brcm,vulcan-pmu",	.data = armv8_brcm_vulcan_pmu_init},
- 	{.compatible = "nvidia,carmel-pmu",	.data = armv8_nvidia_carmel_pmu_init},
-+	{.compatible = "phytium,ftc310-pmu",	.data = armv8_phytium_ftc310_pmu_init},
-+	{.compatible = "phytium,ftc664-pmu",	.data = armv8_phytium_ftc664_pmu_init},
- 	{.compatible = "nvidia,denver-pmu",	.data = armv8_nvidia_denver_pmu_init},
- 	{.compatible = "samsung,mongoose-pmu",	.data = armv8_samsung_mongoose_pmu_init},
- 	{},
--- 
-2.54.0
+This commit reads the opp-level property from the UFS OPP table in
+ufs_qcom_freq_to_gear_speed() to select the HS gear for a given operating
+frequency, falling back to the hardcoded frequency-to-gear table when
+opp-level is unset or exceeds the maximum Rx gear.
+
+> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+> index 6afb8498b8c26..cc6380ebb1458 100644
+> --- a/drivers/ufs/host/ufs-qcom.c
+> +++ b/drivers/ufs/host/ufs-qcom.c
+
+[ ... ]
+
+> @@ -2535,12 +2535,32 @@ static unsigned long ufs_qcom_opp_freq_to_clk_fre=
+q(struct ufs_hba *hba,
+> =20
+>  static u32 ufs_qcom_freq_to_gear_speed(struct ufs_hba *hba, unsigned lon=
+g freq)
+>  {
+> -	u32 gear =3D UFS_HS_DONT_CHANGE;
+>  	unsigned long unipro_freq;
+> +	struct dev_pm_opp *opp;
+> +	u32 gear =3D UFS_HS_DONT_CHANGE;
+> =20
+>  	if (!hba->use_pm_opp)
+>  		return gear;
+> =20
+> +	opp =3D dev_pm_opp_find_freq_exact_indexed(hba->dev, freq, 0, true);
+> +	if (IS_ERR_OR_NULL(opp)) {
+> +		dev_err(hba->dev, "Failed to find OPP for exact frequency %lu\n", freq=
+);
+> +		return gear;
+> +	}
+> +
+> +	/* Get HS gear speed from 'opp-level' */
+> +	gear =3D dev_pm_opp_get_level(opp);
+> +	dev_pm_opp_put(opp);
+
+[Severity: High]
+Does repurposing opp-level in the UFS controller's OPP table to store UFS
+HS gear values (1..6) overwrite the device's required-opps PM domain
+performance state vote when scaling up clocks?
+
+On Qualcomm SoCs, the UFS host controller has a single power-domains entry
+(GCC_UFS_PHY_GDSC, a subdomain of RPMHPD_CX) and per-OPP required-opps
+entries pointing to RPMHPD voltage corners (for example,
+RPMH_REGULATOR_LEVEL_NOM =3D 256).  When a single power domain is attached,
+__genpd_dev_pm_attach() -> genpd_set_required_opp_dev() registers hba->dev
+itself as opp_table->required_devs[0].
+
+During clock initialization and devfreq scaling, ufshcd_opp_set_rate()
+calls dev_pm_opp_set_opp(hba->dev, opp) -> _set_opp():
+
+drivers/opp/core.c:_set_opp() {
+	...
+	if (!scaling_down) {
+		ret =3D _set_required_opps(dev, opp_table, opp, true);
+		if (ret) {
+			dev_err(dev, "Failed to set required opps: %d\n", ret);
+			return ret;
+		}
+
+		ret =3D _set_opp_level(dev, opp);
+		if (ret)
+			return ret;
+	...
+}
+
+When scaling up, _set_required_opps() first votes the required RPMHPD
+corner on hba->dev via dev_pm_domain_set_performance_state().  With
+opp-level populated on the UFS OPP node, _set_opp_level(hba->dev, opp)
+immediately calls dev_pm_domain_set_performance_state(hba->dev, opp->level)
+on the same device, replacing the required RPMHPD corner vote with the raw
+UFS gear number (1..6) and dropping the CX rail vote to its floor corner
+before raising the UFS clock rates.
+
+> +
+> +	/*
+> +	 * If opp-level is not configured in DT or the specified gear exceeds
+> +	 * the max supported gear, fall back to the frequency-to-gear table.
+> +	 */
+> +	if (gear !=3D OPP_LEVEL_UNSET && gear <=3D hba->max_pwr_info.info.gear_=
+rx)
+> +		return gear;
+
+[Severity: Medium]
+When opp-level is configured in DT with a gear above
+hba->max_pwr_info.info.gear_rx (for example, when attached to a lower-gear
+UFS device or constrained by limit-hs-gear), should this clamp gear to
+hba->max_pwr_info.info.gear_rx with min_t() as the bottom of
+ufs_qcom_freq_to_gear_speed() does, instead of falling back to the
+hardcoded unipro_freq switch table?
+
+Falling back to the switch table defeats the platform-specific mapping
+whenever the platform's UniPro clock frequency maps to a different gear in
+the switch table (such as 150 MHz mapping to UFS_HS_G2 in the switch table
+instead of UFS_HS_G3), or returns UFS_HS_DONT_CHANGE (0) if the frequency
+is not in the switch table.  Returning 0 causes ufshcd_scale_gear() to fall
+into its legacy two-gear scaling path, where a subsequent scale-up copies
+an uninitialized zeroed hba->clk_scaling.saved_pwr_info into new_pwr_info.
+
+Also, if opp-level is 0, gear !=3D OPP_LEVEL_UNSET && gear <=3D
+hba->max_pwr_info.info.gear_rx evaluates to true and returns
+UFS_HS_DONT_CHANGE (0) directly instead of falling back.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-b4-ufs-qco=
+m-multi-gear-scaling-v2-0-e2fe4cbce19d@oss.qualcomm.com?part=3D1
