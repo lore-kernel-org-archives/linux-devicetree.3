@@ -1,58 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245775;
-	b=Qob2ESa/GA3aznyNm+xi/mQ9QKL2zFLnXjhI7bjQNxr1lsz2Ok1NbODVXwnaGu4nuuTF
-	 myChf23txyYbUrhXpkj4l1tSBX7kXNNopylWTCwYPTpDptPGs7yAnoLuqtEM4QiVeOF3X
-	 +9R6hPGNW6uvK2fmzobWLkmNc682b9VvmNsDhSTDZZllkhytr1aMBQIohUcXO+1xYPmJZ
-	 tSD/dz7rHRa2QdmPdFpFsAtNHxGRr0fsCfPsM0uffo3qBSdvxEl6cPUJJtVj3268XCg/N
-	 pLZQ/Pjwdyj7zwIxOqZNwkCs6NIndl1pNdpw20b44/oZ3Vv/dKFmp7MGsZjskLz4Y+g==
+	t=1796245957;
+	b=WkZKG51uJRKnNIJEggMv0COlBEsE0h7+AkLoLWEsXLhzmBeppKOZMaJEUS7QoyGW8+RL
+	 vs4K3+8UmW19f2jUTlb0wYtZE0o4vqW8erB7QnPOZqxKQd+509m19D52W69yPEoB/zvUr
+	 2NlIw8OC3XNnRp4QTGGIb0wgMiqsUYikvtAUCNF1tHAxgs1xTV+z3dQH/RJdNfnRWZ9gw
+	 KqxijU8Z9RL8uHmLn0KjxhwdTMhfzMJRJWFAFi3TsuuCACUwZgK6gh6BGdci+fR8FHQ+E
+	 OC4U/gLZvyF2I8AHDmfI6gTEJxgqLZ6BHFlFeQCxdeFb3Kj1tEwEH+871ke9Gg7CXOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245775;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=2Gh/cLbLF6z7fOTUImloj1AvJL992tuOGE9TJwgZ/UQ=;
-	b=1vRocsUqzwjJRQ9IPcz45fHTSK5toW8fn8j3f19VSaqbOfrL2t36morAqTHWpnlDikS4
-	 em87Scnvukg5D64Vp+KXtiTwCTaC268rsp7uWs7UeUs8vHi649SOij3paUTGGOWzw+5TE
-	 A5Vm0SYxJleiRh+PnwNp65i3WR5rjZR8JPkbwdRwDPh2W8+rJ0mBEQVX5SRlhMCo8HOLh
-	 +OEGD4LJkgVgwtwS+9ZbRUcf1wwPsMjtH025GZv2FFw2aDQOgJbLIACIufmbB6XjaxtUf
-	 UDDLbLOW/0q8SlUTotiX4Nv5k9s0EOB8ikXiTj7mbMSQW2JeHUKVxMwcjFFRfXBYfoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245957;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+Xkk/Z06SQfDk2kbPhj/FxVgq9+r3h9DwCadZe6/zRs=;
+	b=S0+JMbgCk2IU3SLgr8c/iv05eMpskjE8e5bLthovqYcY/0BAFXvluVD4FCA+ajobR8Px
+	 yCm5+pyqSFG3ofFST+egbNtZkKIiYMNM7x+mOS2f/oUlaG882WirFjXj+D9qVRMkI2aHm
+	 yJnWXjer4ADtT9heHRRYI04GT51J3j32ZFhrCYyKUj17XwJPD82RFIU8ZORxa4er0nDfc
+	 C+ok1HMfIAnEsoEsGQijYwkunl7ybvbaARIic01wo/5h8w80MaIT0D6Y1bM1H1/lBOCiB
+	 a3aH3hggj85yBpAvtwQ9kIT2GD+FQUzaDudcWOdzbJ6J3VZksCCdi9ItKtf9FZWHePQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ovTrkQoO;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTSJz31f;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D3D606A32C;
-	Wed,  2 Dec 2026 21:09:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0D3D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F20FC606A32D
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 21:12:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F20FC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ovTrkQoO
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jfr3v3ct8zKmMt;
-	Wed, 02 Dec 2026 22:09:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796245771;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2Gh/cLbLF6z7fOTUImloj1AvJL992tuOGE9TJwgZ/UQ=;
-	b=ovTrkQoOe/+1G4sZ2eCqB4b6b2r+iVrTctAqyI17uGSJcuH/VkeSdVxOKJo080lZG0XB6C
-	4OiOf0xzjN7NJMWE9Y5GM0nyCckr5DKLSkR5REvIHrPPEL0d8iDSPZx78uD4O4TcnZQX3E
-	tU/3nKqQMcG+PKtgl88FZCopd8mqnSjwT2XZhbA4TV5PE3SIlP80fQaR4CtQc51d1Ndcr+
-	kjR0/vrrUnVcaIVDlgEiYBnH647j5yRWqJnMlUD8nnoPDbOxM+6OHuMyzDKkcjalBO0vO7
-	O3xsoNAnfYSRJ98Sx9/bM/b42xQrNp0pyOz4t/PbLmpYGR/3+BckidxuCaYAzw==
-Message-ID: <e96af57d-1c17-4530-9f75-2ef69e441f49@mailbox.org>
-Date: Wed, 2 Dec 2026 21:15:34 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTSJz31f
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so142240805e9.0
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 13:12:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796245955; x=1796850755; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+Xkk/Z06SQfDk2kbPhj/FxVgq9+r3h9DwCadZe6/zRs=;
+        b=lTSJz31fe1FzY4u2HyySlKkTqtaFp1zvUIoZPfALLtYzVHCF/hZWej0zU6pjCytxK4
+         7vOtcZYqMQmR60tj2Mkb2sE5ZP2sGpGEILFVji1UBm0B1b/x85VLFFni4qmYCFLjyz/+
+         leeLMXWOnDIEShE95tdO/XelAoWm9AGZ4cs1PbiiMuelr6ZhzaDpgI+MpwcLDWQw1ZBB
+         4li3V8SP4OvQpSikNQ1hF+Uj0yu2D0DpY4FhHmCjfhjPhpLXHEiWHEfrmfAmeGarAFer
+         wW9NAPZ5WpEqtaoA9sWK5jwPzTO0P7T6aSBciMPWyuEfYFMw1Y2NtEHjxV8SU0HtbQB1
+         pKng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796245955; x=1796850755;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+Xkk/Z06SQfDk2kbPhj/FxVgq9+r3h9DwCadZe6/zRs=;
+        b=cw5agBG1lYmxjFRcvoGth0li923sPuwM7mLUPyoH8rk7KA+HzfVvstYHoGjQz5vyfj
+         u8GmUpcKNNbkvJpMJXZX/UDlvyiwTYhnKaCbB2QugXWe8yAIlI5MfF8xuZGyuzXQZBHG
+         cmBR3yyjNqT2rH3N1UfObO4q0BikOmQblCD1krJtkM+HqlOAOw8/kRjLISJQ42uaRQYK
+         yscCgEta4sFyXHYN8xO11hEtajQmaX1/m2Qq49FizHNVbFL5OUzMuSFVR0mQGLjVCh1y
+         RIS7NGVMl1ZspJS2pWcM46egesjK1qL6KL4+ClLRKz5jPG/8Td26ADjIkC2DVEdsz63c
+         QTVQ==
+X-Forwarded-Encrypted: i=1; AL+hErFj84fgsUNDMsU6VoY1stW3ivK2itfOcVVhpGb/I1hetLxof1aci0eubKN5nExFW02hF0IBNBYi5u+p@vger.kernel.org
+X-Gm-Message-State: APuU4Z/DssPF2z2FCIdrvDleUEfmUSS/X6Ya3NvfG/0R/lp61l64xw6O
+	po7+HHyx18ySeXXgUUHOxPb2Vd4L02d/F6FjAdj0Q3c++5sgGDFuO2sQ
+X-Gm-Gg: AZFdTZd3/9Q3VcKFa5bHzV95E4/8XQQl1/uK2ay/svy7SRwVL+zptEozI3h99dE3d5I
+	BpxlZ+A3Xu9bloMSXOgslcPE+aRbGAmjmVgzmPjlxIG4s1EM/tPro/TwG9VCw9ArBZa3mH5JDxY
+	7z+98zp3vnkNgLWH3wU62cYggfG88BG5AKLU9BI6WBKH1tSeRaTU7c+F5pLHIn+BJbMQZpBjBCD
+	pjx1pFZFC2CxMVHOtAX8XfH84HOzo+cku/DkfK6p6Nr07LHz6xQPMlJkYfrI6djZGPFH+p64iaU
+	qKu7X7li20gBjhlRwr7K2Smg80SiCzveLla31vE7GHYPIvPQ54JuVD+XI6SieRhKRPqVgY7BCD4
+	BRM9r9xB0JIcYqioyZVzXdKK1rhWWH7J6m3qTo88l8G7mCAGe1BoBmm2jDyDHsQPJZ6Wa8AKscr
+	fiq4tRzz+JyQLcAX5Py+4o8GiLHZ5v68sPG7Ob5mEgsIQxa1HYQHzQKtrEEi+xWE+QA0FLHQLbz
+	HjqJu0xUI2Lpwzsq25IrdsOYLcARLcWjhVp1Nyz/6Pd5eZ7xFYRM+PcLC81kGk8Qr7DJj83CjU7
+	6F/gl6ImiLkxNWXR9O2ssqv+TJMtVz1msxDRVzTddahcwbYvLh8f+Q5/6qT9rYFisRDGbDmfpNn
+	p/WJAaNsiZSKesCgFkh+kmkQ0tBbIp12irU6ZLzW0VyLVpVWy0A4Iqks+0Se54skx7nADDrdUQM
+	TUjvJTDGqWGqoJ
+X-Received: by 2002:a05:600c:638f:b0:4bb:6752:8400 with SMTP id 5b1f17b1804b1-4bb8881a2bbmr766483795e9.17.1796245955200;
+        Wed, 02 Dec 2026 13:12:35 -0800 (PST)
+Received: from romain-ThinkPad-P14s-Gen-5-AMD.tail433d9c.ts.net (lfbn-ncy-1-251-132.w83-194.abo.wanadoo.fr. [83.194.94.132])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00704ebsm15576725e9.13.2026.12.02.13.12.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 13:12:34 -0800 (PST)
+From: Romain TISSERAND <romain.tisserand@gmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Pierre-Hugues Husson <phh@phh.me>,
+	Icenowy Zheng <zhengxingda@iscas.ac.cn>,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev
+Subject: [PATCH 0/3] drm/panel: ilitek-ili9881c: Add the GPD XD panel
+Date: Wed,  2 Dec 2026 22:12:30 +0100
+Message-ID: <20261202211233.3024959-1-romain.tisserand@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,81 +109,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] PCI: rcar-gen4: Set SRIS mode in
- rcar_gen4_pcie_common_init()
-To: Niklas Cassel <cassel@kernel.org>, Rob Herring <robh@kernel.org>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, devicetree@vger.kernel.org
-Cc: linux-pci@vger.kernel.org, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
- <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Koichiro Den <den@valinux.co.jp>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Magnus Damm <magnus.damm@gmail.com>, Manivannan Sadhasivam
- <mani@kernel.org>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
- linux-renesas-soc@vger.kernel.org
-References: <20261129154135.277882-1-marek.vasut+renesas@mailbox.org>
- <aw3a7iOx369PG8Ge@ryzen>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <aw3a7iOx369PG8Ge@ryzen>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-MBO-RS-ID: 8f2d362911f831124ee
-X-MBO-RS-META: i4snmka1ja56tgdb9rdszjrc1txfo5tf
+Content-Transfer-Encoding: 8bit
 
-On 11/30/26 9:22 PM, Niklas Cassel wrote:
+The GPD XD is an RK3288 handheld from 2015 with a 5.0" 720x1280 MIPI
+DSI panel driven by an ILI9881C. This series adds the gpd vendor
+prefix, the panel compatible to the ilitek,ili9881c binding, and the
+panel entry to the driver.
 
-Hello Niklas,
+The initialization sequence and the timings are the ones of the stock
+Android firmware's device tree. Pierre-Hugues Husson first used this
+sequence in his RK3288 tree; he is co-author of patch 3.
 
-> On Sun, Nov 29, 2026 at 04:40:52PM +0100, Marek Vasut wrote:
->> Except for R-Car S4 variant of this controller, all other variants of
->> this PCIe controller set PCIEMSR0 APP_SRIS_MODE bit as part of their
->> .link_up callback. Simplify this, introduce .sris_mode flag in driver
->> data and set it for all but R-Car S4 controller, and then set PCIEMSR0
->> APP_SRIS_MODE bit based on this flag in rcar_gen4_pcie_common_init()
->> already. Removes one read-modify-write round. No functional change.
-> 
-> Which clocking modes a controller supports is a property of the SoC,
-> but which mode (Common Clock, SRNS or SRIS) should actually be used is
-> a property of the board, i.e. it depends on how the board provides the
-> reference clock (from the slot, or from an on-board clock generator,
-> and in the latter case, with or without SSC).
-> 
-> So I don't think that per-compatible driver data is the right place to
-> decide this.
+The board device tree is not upstream yet; it will follow in its own
+series. On RK3288 the panel needs "drm/bridge: dw-mipi-dsi: let the
+glue compute the hcomponent lbcc" (v2, under review):
+https://lore.kernel.org/all/20261101143031.880389-1-romain.tisserand@gmail.com/
+Without it the DSI line timing is too short in non-burst mode and the
+picture breaks up. That is not a build dependency.
 
-I agree with this.
+Testing: dt_binding_check for both bindings; W=1 builds for arm
+(multi_v7, =y and =m) and arm64 (defconfig, =m), no warnings. Tested
+live on the GPD XD on 6.18.60 with the same entry backported and the
+lbcc v2 patch above: the panel initializes, runs at the 448 Mbps lane
+rate the Rockchip glue picks, shows a clean and stable picture in the
+UI, and comes back after suspend to RAM. Burst mode was tried again on
+the same kernel and gives a striped picture, so the entry stays
+non-burst.
 
-> This is even more apparent in endpoint mode, where whether the refclk
-> is sourced from the PCIe slot or from an on-board clock generator is
-> entirely up to the board design.
-> 
-> We have discussed this a few times before, see:
-> https://lore.kernel.org/linux-pci/aCQ9ge1eROhh9RVE@ryzen/
-> https://lore.kernel.org/linux-pci/aMp0hNnBUwTV5cbp@ryzen/
-> 
-> In the first thread, Rob agreed that this information is needed in DT
-> (although he suggested to describe the clock source using the clock
-> binding, with SSC described separately):
-> https://lore.kernel.org/linux-pci/20250519145636.GA2090206-robh@kernel.org/
-> 
-> In the second thread, the S32G driver dropped its vendor specific
-> "nxp,phy-mode" property "until we agreed on a generic binding", and
-> simply uses CRNS for now:
-> https://lore.kernel.org/linux-pci/20251121164920.2008569-1-vincent.guittot@linaro.org/
-> 
-> So rather than adding more per-SoC hardcoding, I would much prefer if
-> we could finally agree on a generic DT property for this. At least
-> Tegra, Qcom, Rockchip and S32G would benefit from such a property as
-> well.
+Tool disclosure: this series was prepared with Claude Opus 5.5
+(Anthropic) as a coding assistant, in an interactive session where I
+asked it to prepare the panel for upstream. It regenerated the
+initialization table from the stock device tree with a script and
+checked it against the table running on the device, and drafted the
+patches and the messages. I reviewed and understand them, and tested
+them on the GPD XD as described above.
 
-I agree with this as well. I think "[RFC PATCH v2 0/3] PCI: Describe the 
-reference clock architecture of a Link" is the proposal ?
+Romain TISSERAND (3):
+  dt-bindings: vendor-prefixes: Add Shenzhen GPD Technology
+  dt-bindings: display: panel: ilitek,ili9881c: Add GPD XD panel
+  drm/panel: ilitek-ili9881c: Add GPD XD panel
 
-(I need to catch up on all the threads yet)
+ .../display/panel/ilitek,ili9881c.yaml        |   1 +
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ drivers/gpu/drm/panel/panel-ilitek-ili9881c.c | 216 ++++++++++++++++++
+ 3 files changed, 219 insertions(+)
 
+
+base-commit: d7248c50b2b09f2680071b0b6d02ce9c2a569f5f
 -- 
-Best regards,
-Marek Vasut
+2.43.0
+
