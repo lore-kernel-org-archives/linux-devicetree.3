@@ -1,111 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210449;
-	b=YRM7+jWKzrEm5efS2jV+dsMa9fqhUCBN3rSWnEFrhdDvUmgVK0FcLnmk26GFAn4courM
-	 JnrZv+df0te2xKE/hq4Cf3mnIQAncvFUC0JD6MJ9VmNLSJLs3lA9SLXYZJoEhTYJHQ1ef
-	 yJMr3lL3E6UuAGVz1gFQ53n0f+m6VZmBmOcIbKFxRedEG6Pn2sKmm7M7yYjnlL2KDIvLW
-	 6KFYb9kiwIZwlefah8QL0LyzChYw9PzdGu9pdIUvqH2AhWagz1zcbrNswTIKUVZtBsNts
-	 5mMzW4ylRQJRUE/zoyHx1UR+YByz7sgY2Q+cM8VsePzf/Tjs/aR4bsIqBncG7s8qwAQ==
+	t=1796210451;
+	b=T22Ql1bACK5nqCNUdOCq0YfqD1DP8DAA6CgKE8cnTLHVchymZwmd26C0blY8Du2tfPyI
+	 c4+5uV/phGLJV498VskznXkWA1GECaYou3UAvccP4AGRdItv0SWbXMt+JR4Yrk0w/4+Q/
+	 3zkBNLwkdXxFoN+hdwYWJ4tkmjZHzrv9Hnxv1aBU6FY3Yu6zB31n2Xr6/gqnbsA0n+tIM
+	 ItlmUsrajQobbZJxqup7ntOxaxmo5MePjrCAlUOBgTWnhI/2sY37aZpEjPcuwfQpyo+GN
+	 vX72tyvfUK8zr5sHfaI9r8U0KbNu0YmCwWYUmLZ6irhXljNvaAUa02qrBlOirS7UaYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210449;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=msq4wLyZav213NPfiaX8Lb6H9oLWIrG51MZUZdoQAHM=;
-	b=QmJU6YTye3IJEhAj3fTRFwCQcJFItNPDYppe624L0/1Y7VdvZMe8QaQFIkiAIoTk0Yd1
-	 v3pXH5MHzmLY52spAi0VrCsvWt+CPdced/6cM9tVnUu+1Pm3OQ71o5D1HPntadiorKdrU
-	 6W3g/utDCK3kP4AIqGCeFWKIRm6AjkVIXaKXEe3SHGzPIXIKpWloopmp65LAI7Ba9asvv
-	 /A2E3P4X3o7SYtt6/2z4aIPfm1mRNnPFdmgYdw5V5V3jbA29ssKd9kYUEwfm7hlTlnLCT
-	 ypooduIrIAmqkyjZ/wHIdyMlvJmI2znxjvXwUM7RbHF2JjS9Jx7KNyeJ5Bf/7JnX/Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210451;
+	h=DMARC-Filter:DKIM-Signature:Mime-Version:X-Original-From:Received:
+	 X-Lms-Return-Path:X-Change-Id:X-Mailer:Content-Transfer-Encoding:Cc:
+	 From:Subject:Message-Id:To:Date:Content-Type:X-B4-Tracking;
+	bh=FV8o8J3LZIb2rsWPc1/4VA3fA6AnX5MZopC0cI0P/48=;
+	b=h7HAyp9GJVYAI5kqdXo+g/7KVbqjMF8XlEWomze+RiAE4Ux3qjXJVMsLtVc+YfhG6h1B
+	 GN2Ls2YIS1pHdhcJFfCPUSmeHQfDbjZTtc76nGC+LQr/tK9e+/cyT7XtAyLRxDHnaTpOk
+	 d3jeaR+4azgXC4DQ/8HDbGE/wdBB0ljKBO0do6ZhGfXfwHtpclt88zrxafGawAx/0ZJEO
+	 DauY/gOyXN6BH2aCrjpGfHtX+tKFo+iWkrC+f6TsDecP0M/ENjVXomJQpRDO6uYi6bEKh
+	 IGwTDWoXsbKrxrM3j6UJMWPrTlIy/Z+11RmjktjK18U62ZkYcmqnYC7QJhQdtKQKVJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NWs5mKmg;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NSfD2CHO;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=oss.cipunited.com;
+	spf=pass smtp.mailfrom=oss.cipunited.com;
+	dkim=pass header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=HXPgQx4Q;
+	arc=none smtp.remote-ip=209.127.231.20
+Received: from va-2-20.ptr.blmpb.com (va-2-20.ptr.blmpb.com [209.127.231.20])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7171606A322
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 11:20:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7171606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D635606A322
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 11:20:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D635606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cipunited.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cipunited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NWs5mKmg;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NSfD2CHO
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26pGKo3829938
-	for <devicetree@vger.kernel.org>; Wed, 2 Dec 2026 11:20:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	msq4wLyZav213NPfiaX8Lb6H9oLWIrG51MZUZdoQAHM=; b=NWs5mKmgH6xlgZCt
-	XJ6LWF57kEgl5E/cQXW8d0yPwm1XQ6I8MCOUtiyw1RjbblWVwSmbFmuE3nTIvQKK
-	+wW+H0vfzYZRrVu9dMJXnKPS3pWwzj6RwFc7C3Un82yIvzFOiXRnCslp2jx83mgu
-	M1cXFabrUYxRe0APNKfEoP8INbzrBH61r7MByqL+y0ZKqsEF3sLnu6fSpSYXQfZ0
-	Vhrj/IY2xKhbPv+cz6fa8X2Z1Fba1CzQMH/WY84P5CBlo9hlr5yKxj1UrcDqg3cR
-	7aY9K3YQjfwgTgni3D/rFLw0J9+XZa9qiyc7TD+cxkrhToOJA0LzlFbChXlSZ/Tu
-	J+yGrA==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m9k8s6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 11:20:47 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94965dfec53so128323885a.1
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 03:20:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796210447; x=1796815247; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=msq4wLyZav213NPfiaX8Lb6H9oLWIrG51MZUZdoQAHM=;
-        b=NSfD2CHOKV5xJo7t99Pkjzk2z71G6Ns9AhQhZ/IBWx5y1dSym4VZ0kBHpm1hLqUtyY
-         YDBIrv3xJVW9458TpnoTocP8SKzUAd+6RLfuNQsaGv5dsJcRrkElUX+YWL0dF6Rvd1Ih
-         5JoqR8WMw+gHtKrS+k21b3zY442QlocU2hfrvL/GW995IFE1M+4Gvg8RcnwR5tz1PqnU
-         qem0Vsv/3n6UqwU5t50lGj2OHjw1pU0mhKeA6N0ygFsJVw1ZOlGavh6DtaHEQlxYLFVh
-         7IJUggsfeo6sniMslGf69Tuyo+AvYtreTAUzqgyn8pJBj/Fa6DgwbyXSd5ExSFbWxDvu
-         rC3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796210447; x=1796815247;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=msq4wLyZav213NPfiaX8Lb6H9oLWIrG51MZUZdoQAHM=;
-        b=bgmjnjDTVwUBvCUNpRaFoEW+1vYvyyoBoDzj4I0/4b+3aOd9HTuhNocNCaR+ofcbB5
-         WQhc7vRTOmD8fVm74bWvrCjy+5YCJvuR+CSRWvoM2BioTQqMyOdS6BDPVe8awP1xXKqc
-         r05TmABBlE2gqb7jogWjq5otBcc43t5hCLAhfxgkRDQPHMpFA+GM3hM+72qSU1XEXRwm
-         /tIGuwq/7nkVfAre64P5lZxCPfk2ngbc1tqbzg8mGbcGkeG54xpi0CvKq+hW38M3sdNE
-         TMEiVMiWJ9M+n0VpfqhyHr1TusBqXLfup5UHYdyC3aZivxeXqJbCgOvurn7CPxxTyJis
-         69WA==
-X-Forwarded-Encrypted: i=1; AL+hErGS2E6ComvfvYV36EPiyeI1sX1GgIvlcXfccBqHJW9imE60IfTy+edFCYIWJ7s5vYwIgCj36quCWCd3@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lTIReeKkC+1PG/9ivrFb4bkdvRUZQUbqvGyWQRAAQDSFAD1Af
-	rm4Tr9DrpAVrwFCHOfvS/J5NbIPsj4DPYQbknx2lxlkcuGx+03g0S1TCc2LnW3WtxDT5Mbynv6u
-	cqQtz1fJYHhqJgcfS/PJhpWlMFEt0QHFSYBx0JT/udKwK8/EajT+YLat2Mzea7fbu
-X-Gm-Gg: AZFdTZcjoQb7C0nQL+p6aqo1jpcLSrrEcNs97rF+RGC7FjYUcHPhUTpys9c6597pvXe
-	oKN+7atfs/EmikuAkZdyclrzvj4I+qcU8Saubp5L6BMrsKTyZI8JfAt05ABZLMS/Cwm+YDUxskN
-	sU/2v3m0r84leycnO8VCJkNqNESuMFl+7gPDNlxlESWFOYCqqhZ1oGi8qGQI3ePX8Np6Jb3KRH/
-	5u2I/ZHrRBuOxwYJ+ErohMEZkU0f6R3R+2RE6PE7cP6aiuOTtb1fL92+eG+qEjZoAGDGtUm0b4F
-	ZsFekOG2U0Y0ykeD3iTJcJsMBFe1fjV4FtgPRMNRCIfQpzDxTHfYpmB2Dx5bDzD1OFsxNqHdrTC
-	rFER9Zgq3uFxSpVas05fbC+mfiXcMF2wB7b81PK6kPtcQ+VkDKMb+pNJD97XIrOX5RbSxKQ==
-X-Received: by 2002:a05:620a:8cd:b0:949:821d:98 with SMTP id af79cd13be357-949baa042abmr7297702885a.4.1796210446972;
-        Wed, 02 Dec 2026 03:20:46 -0800 (PST)
-X-Received: by 2002:a05:620a:8cd:b0:949:821d:98 with SMTP id af79cd13be357-949baa042abmr7297694785a.4.1796210446279;
-        Wed, 02 Dec 2026 03:20:46 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba36e35641sm16270024a12.1.2026.12.02.03.20.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 03:20:45 -0800 (PST)
-Message-ID: <ace21a2a-df5a-4158-b962-9f39fab8aa4f@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 12:20:41 +0100
+	dkim=pass (2048-bit key) header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=HXPgQx4Q
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2303200042; d=oss.cipunited.com; t=1796210443;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=FV8o8J3LZIb2rsWPc1/4VA3fA6AnX5MZopC0cI0P/48=;
+ b=HXPgQx4QbNsavrWlvyj9lQmg6jOp2RbxYgnAQyTFAQfZyFImWILjZ5VP5RJemZxlqryY8D
+ qGkEh9aWzSzOpJTd3de1UIGQ3xvLjtprB9uCoqcMfCKmeoShWbb7WZsooLDNN9TWqWFd1l
+ VFLeR5efstsyePvbfZ37auc67G7VX0nDsumZHQRc9pwS51lhm835CFK/w4yE4Z0Nnr78xD
+ awNM+U/RcU2TKABMNsIOpaQANmbbxVB6Xzkis6QsRIjMHqXJIRW4zkqcE+7Dw44yXHs7RC
+ +xCekiV9nqmTiJB9IHpLHeyU3VZjDEo+7PE9UUYXQQEsDP51VmPgAAhjQeKZIw==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,95 +51,99 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] scsi: ufs: ufs-qcom: Add specified gear support
- for multi gear scaling
-To: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-        "Martin K. Petersen" <mkp@kernel.org>,
-        Bjorn Andersson
- <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: Nitin Rawat <nitin.rawat@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
-        linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org, Ziqi Chen <ziqi.chen@oss.qualcomm.com>
-References: <20261202-b4-ufs-qcom-multi-gear-scaling-v2-0-e2fe4cbce19d@oss.qualcomm.com>
- <20261202-b4-ufs-qcom-multi-gear-scaling-v2-1-e2fe4cbce19d@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261202-b4-ufs-qcom-multi-gear-scaling-v2-1-e2fe4cbce19d@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Mime-Version: 1.0
+X-Original-From: Rong Zhang <rongrong@oss.cipunited.com>
+Received: from [127.0.1.1] ([1.192.71.178]) by smtp.feishu.cn with ESMTPS; Wed, 02 Dec 2026 19:20:41 +0800
+X-Lms-Return-Path: <lba+26b0fff09+94a8b9+vger.kernel.org+rongrong@oss.cipunited.com>
+X-Change-Id: 664fad58-mips-ls7a-wdt-1e614643b33d
+X-Mailer: b4 0.17-dev-ce4c1
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: wehXH_0ZDlAMDLX-fTAuy0Gi46pgmwEB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NCBTYWx0ZWRfX96Hrdp4P7TXE
- clboJAugBOcm/fjezfZjP9rjOMLlAGZeROnCkhWNmhR9iS2e+E+hnHN0Wry0kL7kfXE8gB/dOsb
- r78mA8i34+gORDeUSmPfklRlRhz9VE8=
-X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b0fff0f cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=XYNQBLmXZCThkMBn6D8A:9 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-ORIG-GUID: wehXH_0ZDlAMDLX-fTAuy0Gi46pgmwEB
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NCBTYWx0ZWRfXzHyvXtDJuaox
- /M7x9zKc10uAnrrReOwnQowc96HYu+MElfNIapj6QiyqzE7NJJNMoUEIhJVp1B1t+n5+rb+90HM
- I5ZmgyIONrzhKufTrF+Z8FbvNQmKTAGou5/9uXV8oLy0ENB08EFH6vhsNQ8fuophJkwT6U636pm
- bpUaNkzLf8AB1iO6YTFc4eZkjnQh/I1kf8qEmVU3bwwcGS/LozacS0fLDZFjR8KfjxNH0dselwL
- X+cNPUpdc2nuguj9lP3wmHW1dWdIoTWyZiaDVe0AyEvtH1l7xvUqAyVfGiLiFxuQqZXjFTEheb5
- HjTOLXs5UGqkqb1gLJX5sZhqC5ZZ65HEtzJFrswr6g0U2OnV2mnA1om47Etfn8iQ6i0MWDXulD1
- eV1VpyJ9+MmP6X0SukrWv1J5GVo/m/+R76bv+JopWJNRhoyrkweoyG0cggOEwZzy90O4xYOidGg
- qlXqWCSe7bLje0nyzrg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0 impostorscore=0
- malwarescore=0 priorityscore=1501 suspectscore=0 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020044
+Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>, 
+	"Icenowy Zheng" <uwu@icenowy.me>, <linux-mips@vger.kernel.org>, 
+	<linux-watchdog@vger.kernel.org>, <devicetree@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, 
+	"Rong Zhang" <rongrong@oss.cipunited.com>, 
+	"Conor Dooley" <conor@kernel.org>
+From: "Rong Zhang" <rongrong@oss.cipunited.com>
+Subject: [PATCH v4 0/7] MIPS: Loongson64: Add Loongson-7A watchdog support
+Message-Id: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
+To: "Keguang Zhang" <keguang.zhang@gmail.com>, 
+	"Wim Van Sebroeck" <wim@linux-watchdog.org>, 
+	"Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>, 
+	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
+	"Conor Dooley" <conor+dt@kernel.org>, 
+	"Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, 
+	"Huacai Chen" <chenhuacai@kernel.org>, 
+	"Jiaxun Yang" <jiaxun.yang@flygoat.com>
+Date: Wed, 02 Dec 2026 19:19:51 +0800
+Content-Type: text/plain; charset=UTF-8
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XNwW7CMBAE0F9BPmOUtZO14cR/IA6xvSlblSTKh kCF8u916AVF7XGkmTdPJTQwiTpsnmqgiYW7Nodyu1HxUrcfpDnlrBDLpk6V11fuRX+Jq/U9jRo IocTSBmuTypt+oIYfL+90/s1yC58UxwVZGheWsRu+X4cTLD1lCoMAUKzsCXSh9+hD8BUYQ3jsR HaR+1vLI6Vd7K5q+ZjMu2LXiskK+TokDKZxLv6n2HfFrRWbFUPeN44gYaz+UuZ5/gHO00VJUAE AAA==
 
-On 12/2/26 9:14 AM, Giri Prasad Goriparthi wrote:
-> The UFS clock frequency and gear speed do not necessarily have a strict
-> one-to-one correspondence on all platforms. Introduce a device tree
-> based configuration interface that allows specifying the HS gear
-> speed for each supported operating frequency via the "opp-level"
-> property in the OPP table. When this property is not configured, the
-> driver falls back to the default frequency-to-gear mapping table.
-> 
-> Signed-off-by: Ziqi Chen <ziqi.chen@oss.qualcomm.com>
-> Signed-off-by: Nitin Rawat <nitin.rawat@oss.qualcomm.com>
-> Signed-off-by: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
-> ---
->  drivers/ufs/host/ufs-qcom.c | 24 ++++++++++++++++++++++--
->  1 file changed, 22 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-> index 6afb8498b8c2..cc6380ebb145 100644
-> --- a/drivers/ufs/host/ufs-qcom.c
-> +++ b/drivers/ufs/host/ufs-qcom.c
-> @@ -2506,7 +2506,7 @@ static unsigned long ufs_qcom_opp_freq_to_clk_freq(struct ufs_hba *hba,
->  	bool found = false;
->  
->  	opp = dev_pm_opp_find_freq_exact_indexed(hba->dev, freq, 0, true);
-> -	if (IS_ERR(opp)) {
-> +	if (IS_ERR_OR_NULL(opp)) {
->  		dev_err(hba->dev, "Failed to find OPP for exact frequency %lu\n", freq);
->  		return 0;
->  	}
-> @@ -2535,12 +2535,32 @@ static unsigned long ufs_qcom_opp_freq_to_clk_freq(struct ufs_hba *hba,
->  
->  static u32 ufs_qcom_freq_to_gear_speed(struct ufs_hba *hba, unsigned long freq)
->  {
-> -	u32 gear = UFS_HS_DONT_CHANGE;
->  	unsigned long unipro_freq;
-> +	struct dev_pm_opp *opp;
-> +	u32 gear = UFS_HS_DONT_CHANGE;
+The Loongson-7A has a watchdog compatible with the one on Loongson
+2K0300. It uses an internal 50MHz clock source of the PCH, which is also
+shared among other miscellaneous peripherals in the PCH.
 
-nite: spurious reshuffling
+Add a 50MHz fixed-clock node with label "pch_misc_clk" to represent the
+miscellaneous clock, and migrate existing miscellaneous peripherals
+(namely, ls7a_uart*) to use it rather than clock-frequency.
 
-Konrad
+With that, add "loongson,ls7a-wdt" compatible to dt-bindings and the
+corresponding watchdog node to ls7a-pch.dtsi. Afterward, enable
+LOONGSON1_WDT in defconfig to make it work by default.
+
+Tested on Loongson-LS3A4000-7A1000-NUC-SE and Lenovo KaiTian M530Z.
+
+Since the series modifies ls7a-pch.dtsi here and there, it also fixes
+the weird semi-dec-semi-hex style in ranges and reg properties and add
+the missing #address-cells = <0> properties to interrupt-controller
+nodes.
+
+Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
+---
+Changes in v4:
+- pch_misc_clk: Move `compatible' on top (thanks Yao Zi)
+- Link to v3: https://patch.msgid.link/20261117-mips-ls7a-wdt-v3-0-2e88f7e1d6c5@oss.cipunited.com
+
+Changes in v3:
+- Do not add #address-cells to the lpc node (thanks Sashiko)
+- Strip applied material (rebase on top of watchdog-next)
+- Link to v2: https://patch.msgid.link/20261113-mips-ls7a-wdt-v2-0-e8abd6b2f77c@oss.cipunited.com
+
+Changes in v2:
+- Add a fixed-clock node to represent the clock source for miscellaneous
+  peripherals instead of introducing a new clock-frequency node (thanks
+  Guenter Roeck, Conor Dooley)
+- With the above change, "loongson,ls7a-wdt" is now compatible with
+  "loongson,ls2k0300-wdt" (ditto)
+- Replace pre-existing clock-frequency nodes by utilizing the new
+  fixed-clock node (thanks Conor Dooley)
+  - Suppress warnings in lefi_fixup_fdt_serial() when the UART has a
+    clocks node
+- Fix weird semi-dec-semi-hex style addresses and ranges (ditto)
+  - Also fix pre-existing ones, as their context (clock-frequency) is
+    touched by the series due to the previous change
+- Rephrase commit messages (ditto)
+- Add missing #address-cells to interrupt controllers, as its absence
+  causes a flood of warning when verifying my changes
+- Link to v1: https://patch.msgid.link/20261110-mips-ls7a-wdt-v1-0-968bb85122e6@oss.cipunited.com
+
+---
+Rong Zhang (7):
+      MIPS: Loongson64: env: Don't warn if UART has clocks node when fixing up FDT
+      MIPS: Loongson64: dts: ls7a-pch: Add missing #address-cells to pic node
+      MIPS: Loongson64: dts: ls7a-pch: Use hex in ranges and reg properties
+      MIPS: Loongson64: dts: ls7a-pch: Add miscellaneous clock node
+      MIPS: Loongson64: dts: ls7a-pch: Bind UART nodes to miscellaneous clock
+      MIPS: Loongson64: dts: ls7a-pch: Add watchdog node
+      MIPS: loongson3_defconfig: Enable LOONGSON1_WDT by default
+
+ arch/mips/boot/dts/loongson/ls7a-pch.dtsi | 49 +++++++++++++++++-----------
+ arch/mips/configs/loongson3_defconfig     | 54 ++++++-------------------------
+ arch/mips/loongson64/env.c                |  6 ++++
+ 3 files changed, 46 insertions(+), 63 deletions(-)
+---
+base-commit: df146790ce61af674924e65a80b71a98484cfc7a
+change-id: 664fad58-mips-ls7a-wdt-1e614643b33d
+
+Thanks,
+Rong
