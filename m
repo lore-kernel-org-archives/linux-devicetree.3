@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204054;
-	b=E/wG91vyMDirZ+ZAcE0hIgMH31ukLlWfRPyx+oHB2GwM9Cy0bB4POmHRekLXvsXW22pn
-	 IJD5StNUJ4enVdVw8QVZf38I2nDKd2iNoyt+lsncagOqRUvmGxpEx62dcVWt+1/d+Xs/m
-	 EFjk7xlgOZf15DseVYnXvummClXzQsTJ1EYqb8JvdldRZVqS6KD+Iai7bJ/6mHbhipA4p
-	 0ZP55y9GroGO1HcPa+Jaz4qsOpVePzB0joCir85BGWEhuD7lMgTJZjwnF3zCQVyaqXrVf
-	 +apUmcYyy/jVmgRK1pD44PxdTq3s4l1KgDrdCvghODJZZIo8dmOFMnu+K5KjrPMZVEw==
+	t=1796204055;
+	b=qp4dgSEXFHB/wnZ9tIy8FkdWXgqjw4c+N14pe52PsZhe98iZKfpStOrNlZ9seOw62BLI
+	 OqlogudWUXPShMp5s+CdkAfgwMBvAOVL+EypcM8L8WNSza0SEELnQm5Oxg+aMj01eZ567
+	 OGhrMcvkXY7SHk/iT9PtuofwFamaIDNLU5s6ILuGUNhsF6NjYSweJyMi9NP6g07fUMG5K
+	 UoZbwFwtRJVVRGiSkkZBf2MDmkGtqNp+3wYyUCQENyftEjO/SNzbbD1iQQVL8HsVNSqCB
+	 zDsEKmSPgayJPBfoWK2dLXGEnLiAFZ9//78PTY4hwM4v7CKOayWMqmTfRPvctUWntTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204055;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=muP2985+93ZYYI+bS287JDZMYJXZL+FBMiF9KcpYAVc=;
-	b=0QFK/QdOiO0lE3fQWIfJu/NLwJ/0WbvgzXBBteiPDf2s+AbBTiTzSLO+Venax5Z+qiZP
-	 vXmIH/4t27oWWjddCn086s7f7cg8Lrtx6BA0WB+Zc/ANITIZ2GkgfMmq8eX/rxHMffwv9
-	 HeYLTnBAh+FoVqwE0BbIDFhbuvw6jQ6XOxP5qassNNf6AmBaTHeqAOWe48MU7rVzE0LoT
-	 65rLmXm+QPeZHRLNFnM3zdQAM8yWs3XtpfeBoHqMTuhyZWEGU5bPSiwmy3UWGCNzleG4q
-	 7/ZR82Pzji8NnDN7pqCcRVrWtqXSx3ErttfCBt+pqqCSFtRB3Bde8fxGDZlMnBzdrig==
+	bh=T7sM0RdLOcJQy5PctRGL/dOotq7KymYV0M1F/XyephU=;
+	b=M2tHKIR9PFGNasaMAWiaLgMnFVRiv2x7jpyItA0AJADUfZZgLmIH4t9IQ24VFdzvx1Ni
+	 RTI9KXe6J869w+lHEUyJhsdnOUUCtpic8nEOXZCj2sszUTd+fHP5x2h8sowSYGkQmRGad
+	 uWFk/SgA4kIdUcij9O1tNFEtRbCqoYC/f1rq+WvpfQC7iPqIUBiWR2kxis8/SazPM6QsZ
+	 BktLpgwyA6/W9+QoaBBCUG/9jT1oE/9UkcLTx8EBveVX083YoQL+DISeLaA8mfyFPVb4u
+	 C38h5cF+XCAAH63KHt/my8psLBoje+rstDNNXR5zSIiOmdOd7qC4HMX+P/xjIZV/jyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ig0+ZK+s;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r4mi6eyQ;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDA6606A692
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:34:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDA6606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 168E1606A333
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:34:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 168E1606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ig0+ZK+s
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-492690dd5daso9902835f8f.1
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 01:34:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r4mi6eyQ
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso1505024f8f.1
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 01:34:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796204052; x=1796808852; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796204053; x=1796808853; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=muP2985+93ZYYI+bS287JDZMYJXZL+FBMiF9KcpYAVc=;
-        b=ig0+ZK+sa5OEWylTfUlzhsdhRuEJ8/JatHGUMuEJao9ZHNksK2iIm/ePtK9cGPhAl1
-         u8f1eGRdd6t3PLTEjDXZsFrqWXVUViCsIFVggaFsmMVTL8GbGFUmADTLXgjPjf3ZFATf
-         3iFzQmbRbGNaEFkjJKzBWUJyJYGPdDvBodsbJDdqdlc6KS+cci8CxLF2J9/0VmxVr66f
-         Kqjfk19xgry7a+AkH/fSw32RcJZzyTfQYvy/kC4T9YluIyMNqW8BoLEbLvhBUte8jCsn
-         UZNxIen7fh/vhc+EL6EFEvH3CD6lWcOQ0kK0HZC4v7ya1lWiBNN8ufm4mRP849mp+cZH
-         0z6A==
+        bh=T7sM0RdLOcJQy5PctRGL/dOotq7KymYV0M1F/XyephU=;
+        b=r4mi6eyQ0j/Ll6lEvRZo1ChIF/nWnERAEfDJWfzuD1IRUJHfeV+xrkDEcbzlg5e81N
+         f+oSpSDF8mrdTQFA7aDGDx2nIaYKlIvg/mdcE5/pb26SWmK9dtemDCHPMvO5AHhAMxD9
+         bPIqvaIVyGywMjgqWop8O3mgTeLMO/Hay0LQHTA7+UP4tdk9fPdCEIk/KmWYwMSOucth
+         ZVOo2OQJNEQWUSozkRh2Vj50wdoUYPVtnR0CGmFAgkjb9OF60B6sL8M8bhX+2aN5nNSt
+         Q+1hMbQaQCZNjUMiwe5kHb060DTfpSwDArWQuvDBU1aKtspwOIX7xNpJGhk0TWqqo7Pa
+         yT/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796204052; x=1796808852;
+        d=1e100.net; s=20260707; t=1796204053; x=1796808853;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=muP2985+93ZYYI+bS287JDZMYJXZL+FBMiF9KcpYAVc=;
-        b=xGlLAquN2OZhUylbYjgx+A3gTGudsbW0VzM08QVKPfASNeTR6/2GQ2u2Q+2F1Fp/3P
-         SRJVm1pLJpY/tboEMJspH4dHGlokIX8cwgDAiHqa+8ZCT4S/jgKcJqruGOxBxI7Hs/IQ
-         0hTjxLhLTci5a66bVM9EqjTYSSFUtXZ9cxBjD/a4sWihXUYCjArXYXcteIMmASJDlob/
-         YMmBzt0G6199J/N7rCNYAjxJzCrmvBT5RZbFRooWXcXD+EtZGqJFl/kAs9zP0jRdjW6A
-         7DissjJGFY5bOk4IErLnWsNL5iPDLTSsllZhg7zG5dH4/CrUmgS23gWE4EfHdwYIQiR7
-         s0TQ==
-X-Forwarded-Encrypted: i=1; AL+hErHKTLsfCRmXvQWul5N/nAXpdX/XLj0bEjxqI011HDOsWOqjh8xI6MoyeLqMXW93yvLC3tp3G+VIAm3t@vger.kernel.org
-X-Gm-Message-State: APuU4Z/KzF0WO3gNQazoSBccTdjtuTfSqdsK7SLNoY4uu0fQ4dp/8fop
-	ibszhyJ7hyp9gjed9wAf0AR+GYA3yfoOYhLB2ISIDYZ7qMr/k6bUiOkE
-X-Gm-Gg: AZFdTZdWIArJz54hPsiUsrv/N8vsWZfvMFA+ooFC9P3TuGCh8QAJXQKg8s86E49CDvd
-	D6W2VTZ04z/dYmXOPzXcpNzK+3CZoHikyljDv6bb5RsIhEw0rBUXkRYPvaDpnoChboYPYY+ox8/
-	Joxq3m9kyYgaqp6xZaNE79X3JpxE1MTM9BoJ8oI1ggf7D0fBXB9SV9se9drs0HN6lg0DLAChHr1
-	rKhuD0sCdKgjh2v20w8w6ZXOg8cxnGNT6l5IXandZb7orq9nLpMKyNVrf/N9ZwWAR99MTkt6MXG
-	FpSpMqhOrn6rjuxZp9A4/EImjskUtKCYisl2r38hBMiU+wKIXOBJkrxD5M80kvJtszt5GQZOzmy
-	NZuvNwA9GBsrLXhCGNotgrMYrmKLIfpWoM6xeLRXLNjLPnrWWYGgxSphCrfgGQoe1Rk/4oVowoJ
-	aJe+dReOdCug6W7vMWc5XftI2GkhOPCT9OrQeFfSHz48q0tpsDpih0y3QGkmPMimlgc9xQxs6z3
-	CIAgMpCHK1MKHQi3XpKC/LzPEniqB8alySi/KGp3QtnMfT2dFpql+d70WcBN/ai5c3lkpDZfyDj
-	zxj82w4cZoAyhQswuyojlsGqILJuyb24nss2jlMT8UjsqxjaiuQq9rrD2agv+F2/TCGDYbO0Abd
-	0xoCmvqT9aS5ENQB9IbwMHT8kD+26Q3HNCFjzl2zR1GC+9tZlpVc1O/oHMKCLsHXgiGjrSDFjXZ
-	M=
-X-Received: by 2002:a05:6000:26cb:b0:4ac:f59:60de with SMTP id ffacd0b85a97d-4ac0f596109mr86965061f8f.18.1796204051893;
-        Wed, 02 Dec 2026 01:34:11 -0800 (PST)
+        bh=T7sM0RdLOcJQy5PctRGL/dOotq7KymYV0M1F/XyephU=;
+        b=DO7SzIkUDciUzl7ZgHHd7f0aFt76/3qUVx5PXJITAKFY7h2oqBcZ0Ow6izEq+3MzWv
+         LKaTJPBtFKgk9yCsD47BdESt83CG51QeCLTmEZpsh6FpicafCYqEZE+3+v9QNjnePOgV
+         CN0O0b4iyTg1GRwgOtbc2eF1H/RcK8SmYud/hSGO5WtmKSroTedDI8XXsvTBA1ZDq1Oq
+         CXzSkdg+6shg+x/oAFJxHOWgeqoU1cVA27sCMfbq7soylKS/OUsd3aFa7pchF9Fej8Sk
+         6AxVrT196tNeqVi1O+2B117ZHsIXzeq0DyTYTjCxaT6KBxBylbVm5y6pnhWtAL8oN4XH
+         x+9w==
+X-Forwarded-Encrypted: i=1; AL+hErFQ2hEOPT6TAdgcCzrRvLLH9PJSO0SMY/2aoDwQAOKulQgwH7BSMGUZBpRIChU8CP+0mJk3/nIL2KgU@vger.kernel.org
+X-Gm-Message-State: APuU4Z9kGGJ3d8UzBwdIKsEacQMn0RK6SF2vVcTPQxuP2BtaU2UqMJid
+	AaFAvjxspINjrYiYHmRk1RFvN9BUfNRbkrM1yNFXUKmD/9EFiKzflPNU
+X-Gm-Gg: AZFdTZcGWMKfRwO4Qfbc1GHksE3mA8x1N/y1rrHzfpBE4EBR77vQYQcNhNOoNZ9jq6U
+	buijUDwoVjL6kLR9h6MKfBgqK+86CnpltqU2SLbkc8rcCAFzOOO1NhaRDEhRX7d0hfMRCY11ndW
+	zhnLfOoT98jiPeyB9Es4OdRKOf/Nm6HKB/PsDsn2z6aP2suQh02M4NhoR4qx9HzbfwXqJJgmKxu
+	pqZOtOUiIsFpluyOqwL91WtrB/mqloSi0FAwusdtPB7UB+qEVlU6l0dADVdxVzq5n26cTDLPtuu
+	YS20kVvE838VTXwhhNZkm3ZR/GKKZBCtk6Rc6MJr/SHzEmkex741/OtfJDIX2pICa8bFdxZP8FS
+	rLCHFIUd9pv8VhxualQ2ZY86C9zsLsr+lzz5fIiSioBekGdXocU78irkMxnAfuTuP7Udlp0WP+F
+	SXL50fk7ROupjuw5QB0+zP7+PrYxXf18+lJzGErKQdI8EWgh0bBgU1fZXCVTvihsFNHCUUFcbvU
+	uJq460fm8szwQnmBX35KoesnIB5BmBj3wn0PPi2vphRWh2aLkstZN2HuxWz2ocHIQ9deJJklagj
+	xLGPnbYQCaaseZK8GpcxEn7riigB6nrZbgnzefPwDVBYI84+WO09EBcyFIPxKTE4szTHJx+xN9Q
+	C95A+amnYl0OdsnBGfSifCDQkDLWcsAcHoZcqb6fygh1E5n0mCMDfzhIlRqnLzBBPokS9fyAWFZ
+	c=
+X-Received: by 2002:a05:6000:2913:b0:4a8:7115:fa08 with SMTP id ffacd0b85a97d-4abb0f3c202mr80636503f8f.13.1796204052699;
+        Wed, 02 Dec 2026 01:34:12 -0800 (PST)
 Received: from iku.lan ([2a00:23c8:254f:fd01:46f2:a7e1:88ba:8a31])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm76203121f8f.42.2026.12.02.01.34.11
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm76203121f8f.42.2026.12.02.01.34.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:34:11 -0800 (PST)
+        Wed, 02 Dec 2026 01:34:12 -0800 (PST)
 From: Prabhakar <prabhakar.csengg@gmail.com>
 X-Google-Original-From: Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 To: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
@@ -106,9 +106,9 @@ Cc: linux-renesas-soc@vger.kernel.org,
 	Biju Das <biju.das.jz@bp.renesas.com>,
 	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
 	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: [PATCH net-next v6 04/15] net: pcs: rzn1-miic: Select ETHSW port speed through SWCTRL
-Date: Wed,  2 Dec 2026 09:33:45 +0000
-Message-ID: <20261202093357.15693-5-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: [PATCH net-next v6 05/15] dt-bindings: net: dsa: renesas,rzn1-a5psw: Reject the "ports" node
+Date: Wed,  2 Dec 2026 09:33:46 +0000
+Message-ID: <20261202093357.15693-6-prabhakar.mahadev-lad.rj@bp.renesas.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
 References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
@@ -125,157 +125,60 @@ Content-Transfer-Encoding: 8bit
 
 From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-On RZ/T2H and RZ/N2H, the ETHSW MAC speed is not fully controlled
-through the switch registers. COMMAND_CONFIG_Pn.ENA_10 has no effect
-on the actual MAC speed, and 10 Mbps and 1000 Mbps operation must
-instead be selected through SWCTRL.SET10 and SWCTRL.SET1000,
-respectively.
+dsa.yaml accepts either a "ports" or an "ethernet-ports" property. A
+devicetree using "ports" therefore passes validation.
 
-Without updating SWCTRL when the link speed changes, ETHSW ports
-cannot operate correctly at 10 Mbps.
+Replace the top-level unevaluatedProperties with additionalProperties
+to reject the unsupported "ports". Also explicitly declare dsa,member
+to keep existing devicetrees validating.
 
-Select the ETHSW port speed through SWCTRL when bringing up the link
-to ensure the MAC operates at the negotiated speed. Limit this
-behaviour to the converters routed to ETHSW ports so that RZ/N1
-remains unaffected.
+Also Add ethernet-ports to the required list.
+
+Existing in-tree device trees use ethernet-ports, so they are unaffected.
 
 Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 ---
 v6:
-  - Updated the comment to clarify the SWCTRL port speed selection mechanism
-v5: https://lore.kernel.org/all/20261120002549.1908299-5-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - No change
+v5: https://lore.kernel.org/all/20261120002549.1908299-6-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - Added RB tag
+v4: https://lore.kernel.org/all/20261104182105.1102555-5-prabhakar.mahadev-lad.rj@bp.renesas.com/
   - New patch
 ---
- drivers/net/pcs/pcs-rzn1-miic.c | 46 ++++++++++++++++++++++++++++++---
- 1 file changed, 43 insertions(+), 3 deletions(-)
+ .../devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml      | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/pcs/pcs-rzn1-miic.c b/drivers/net/pcs/pcs-rzn1-miic.c
-index 682a73cf5a87..47ca29084910 100644
---- a/drivers/net/pcs/pcs-rzn1-miic.c
-+++ b/drivers/net/pcs/pcs-rzn1-miic.c
-@@ -11,6 +11,7 @@
- #include <linux/clk.h>
- #include <linux/device.h>
- #include <linux/device/devres.h>
-+#include <linux/ethtool.h>
- #include <linux/mdio.h>
- #include <linux/of.h>
- #include <linux/of_platform.h>
-@@ -52,6 +53,10 @@
- #define MIIC_CONVRST_PHYIF_RST_MASK	GENMASK(4, 0)
+diff --git a/Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml b/Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml
+index fab6aa6237e9..9c477ceb170b 100644
+--- a/Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml
++++ b/Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml
+@@ -45,6 +45,8 @@ properties:
+   power-domains:
+     maxItems: 1
  
- #define MIIC_SWCTRL			0x304
-+#define MIIC_SWCTRL_SET_SPEED_10(x)	(BIT(0) << (x))
-+#define MIIC_SWCTRL_SET_SPEED_1000(x)	(BIT(4) << (x))
-+#define MIIC_SWCTRL_SET_SPEED_MASK(x)	((BIT(0) | BIT(4)) << (x))
++  dsa,member: true
 +
- #define MIIC_SWDUPC			0x308
+   mdio:
+     $ref: /schemas/net/mdio.yaml#
+     unevaluatedProperties: false
+@@ -73,7 +75,7 @@ properties:
+               phandle pointing to a PCS sub-node compatible with
+               renesas,rzn1-miic.yaml#
  
- #define MIIC_MODCTRL_CONF_CONV_MAX	6
-@@ -197,6 +202,7 @@ struct miic_phy_link_cfg {
-  * @rsts: Reset controls for the MII converter
-  * @of_data: Pointer to OF data
-  * @link_cfg: MIIC PHY_LINK configuration
-+ * @conv_conf: Matched MODCTRL configuration of the ethernet port muxes
-  */
- struct miic {
- 	void __iomem *base;
-@@ -205,6 +211,7 @@ struct miic {
- 	struct reset_control_bulk_data rsts[MIIC_MAX_NUM_RSTS];
- 	const struct miic_of_data *of_data;
- 	struct miic_phy_link_cfg link_cfg;
-+	const u8 *conv_conf;
- };
+-unevaluatedProperties: false
++additionalProperties: false
  
- enum miic_type {
-@@ -230,6 +237,10 @@ enum miic_type {
-  *  before access.
-  * @miic_write: Function pointer to write a value to a MIIC register
-  * @type: Type of MIIC
-+ * @swctrl_conf_start: First configuration value of the switch ports whose
-+ *  speed has to be selected through SWCTRL
-+ * @swctrl_conf_count: Number of switch ports whose speed has to be selected
-+ *  through SWCTRL, 0 if not needed
-  */
- struct miic_of_data {
- 	struct modctrl_match *match_table;
-@@ -247,6 +258,8 @@ struct miic_of_data {
- 	bool init_unlock_lock_regs;
- 	void (*miic_write)(struct miic *miic, int offset, u32 value);
- 	enum miic_type type;
-+	u8 swctrl_conf_start;
-+	u8 swctrl_conf_count;
- };
+ required:
+   - compatible
+@@ -81,6 +83,7 @@ required:
+   - clocks
+   - clock-names
+   - power-domains
++  - ethernet-ports
  
- /**
-@@ -383,6 +396,27 @@ static int miic_config(struct phylink_pcs *pcs, unsigned int neg_mode,
- 	return 0;
- }
- 
-+static void miic_swctrl_set_speed(struct miic *miic, int port, int speed)
-+{
-+	const struct miic_of_data *of_data = miic->of_data;
-+	u8 conf = miic->conv_conf[port + 1];
-+	u32 val = 0;
-+	int sw_port;
-+
-+	if (conf < of_data->swctrl_conf_start ||
-+	    conf >= of_data->swctrl_conf_start + of_data->swctrl_conf_count)
-+		return;
-+
-+	sw_port = conf - of_data->swctrl_conf_start;
-+
-+	if (speed == SPEED_1000)
-+		val = MIIC_SWCTRL_SET_SPEED_1000(sw_port);
-+	else if (speed == SPEED_10)
-+		val = MIIC_SWCTRL_SET_SPEED_10(sw_port);
-+
-+	miic_reg_rmw(miic, MIIC_SWCTRL, MIIC_SWCTRL_SET_SPEED_MASK(sw_port), val);
-+}
-+
- static void miic_link_up(struct phylink_pcs *pcs, unsigned int neg_mode,
- 			 phy_interface_t interface, int speed, int duplex)
- {
-@@ -415,6 +449,8 @@ static void miic_link_up(struct phylink_pcs *pcs, unsigned int neg_mode,
- 
- 	miic_reg_rmw(miic, MIIC_CONVCTRL(port),
- 		     (MIIC_CONVCTRL_CONV_SPEED | MIIC_CONVCTRL_FULLD), val);
-+
-+	miic_swctrl_set_speed(miic, port, speed);
- }
- 
- static int miic_pre_init(struct phylink_pcs *pcs)
-@@ -544,9 +580,10 @@ static int miic_init_hw(struct miic *miic, u32 cfg_mode)
- 
- 	for (port = 0; port < num_ports; port++) {
- 		miic_converter_enable(miic, port, 0);
--		/* Disable speed/duplex control from these registers, datasheet
--		 * says switch registers should be used to setup switch port
--		 * speed and duplex.
-+		/* RZ/N1 port speed and duplex are configured through the
-+		 * switch registers. On RZ/T2H, SWCTRL selects port speed and
-+		 * is updated at link-up. Keep SWDUPC at 0 so duplex is
-+		 * controlled through COMMAND_CONFIG_Pn.HD_ENA.
- 		 */
- 		miic_reg_writel(miic, MIIC_SWCTRL, 0x0);
- 		miic_reg_writel(miic, MIIC_SWDUPC, 0x0);
-@@ -599,6 +636,7 @@ static int miic_match_dt_conf(struct miic *miic, s8 *dt_val, u32 *mode_cfg)
- 		if (miic_modctrl_match(table_entry->conv, dt_val,
- 				       miic->of_data->conf_conv_count)) {
- 			*mode_cfg = table_entry->mode_cfg;
-+			miic->conv_conf = table_entry->conv;
- 			return 0;
- 		}
- 	}
-@@ -875,6 +913,8 @@ static struct miic_of_data rzt2h_miic_of_data = {
- 	.reset_count = ARRAY_SIZE(rzt2h_reset_ids),
- 	.miic_write = miic_reg_writel_locked,
- 	.type = MIIC_TYPE_RZT2H,
-+	.swctrl_conf_start = ETHSS_ETHSW_PORT0,
-+	.swctrl_conf_count = 3,
- };
- 
- static const struct of_device_id miic_of_mtable[] = {
+ examples:
+   - |
 -- 
 2.56.1
 
