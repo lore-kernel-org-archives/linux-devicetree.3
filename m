@@ -1,57 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206934;
-	b=VBop+zKOeA+bWmY6EQKCm59+5pxskaX5inzRL6doZWeBl33cZbVixBv4J3DEx5F/YEYJ
-	 lPsWqiFq82Q3QMdMAItJ6mnIBIqVyGwA8kFYmh0o1uv5nZ5yBSqX8XeTY8jmxRHwmAvpl
-	 5inXf9W4NP5qUnKjT3/F+gpAoEr9XtAcOJaqLPq89H2N8RvkaxVZhOLWBInISj8OP+7fp
-	 t3H5OqWOBMC978OJNTXA5GnvGwLdzQUWnWBusSX715opxzaPm0AuORFJ6RtpouLGbJ0wn
-	 QKLKvL/dRDuez3fLjIp6FQNJ+POlZnvg2Zvi+K/cR7PxNJ8y6PBbkE0TlA0Fo4SGnUA==
+	t=1796207209;
+	b=M+pcz9GU9YI6jMruXfiPFuEayKNij25rVNA7C9Se0A04UdE3btP14ARCqiwIQ7A+MBRB
+	 oAblSSCjNDthafUE3X+SW83etcAZNS5kUmqe2ok8yOrIS+XQetjOp8MPxpVKFRnaQcHzx
+	 IYytbNTWGccnvJ3Q8JeZRpAT3pPZfvIlYYTkMgHDQ88Sczppdpe5HXZpeN1PfioDAc3WW
+	 kH9Gq40f8NgH7qYIPVuQD4KNwr7FAYGQIhsUUHogyVsHFFdb2E8IfgmeHPeaHLqDtyfcj
+	 j+/iI+CqOMReMwMjpXfJ39j4fUrfilHzvwnC2qGj/yJd0WJtuonM4ypU/qWPCOtAPXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206934;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=NHhKhLA20eyPxr9l83p+4W8YJXpefe9DlkGHNePPdB4=;
-	b=DTKnZp4zz+kjxoTuwQMFOTL9YsVwY2zGxOlO71TBIzCn7IBbUYdFM9ymghWDu4ZXFDl4
-	 OMGouYRosjiWWXlxiFxOKcTYSolqYnJARn1INrisyfz7eWAR0Q/i6jttL0c13T3anWJuR
-	 OaUiQO8GY8ialQ+xVgmxN4FRwzZ2ZBn3nmXk48Ho8TSBmmZyMaaZ9eoi4MdnQ1PGSxsJH
-	 OUzZmQM3OX6N8YXvGsoTCia2F2p6f6IUVXaLCFi0xDKaY0dmIB+2ZhDsaqzwn33jkn4Lx
-	 dHT/JaUcfLmRF+O1gJvadB6ZBWSdc7O80x4Zo1MtkAw1wwhrSEpVVUaQoEWl9z2POOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207209;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=odtDkPPK7b6RZZnrPLVWGzUAY5P3mY4m3lU9XPKv+6o=;
+	b=sp5kMWPDogBDTMcx3ljf/X5cKYAM9IVZ9tkqJQ3zePlnCGiW2aJq+izHwSf8NN6754VX
+	 ZeTmzz4N7jEnBQ6nx3eMbKHVmZZnHhvPqfg4NcnsLcjkIR0Js9rf8ueoO987m7R2Zjb2g
+	 XVxHWDA3vpIMwVjwKEBVM0uwEQq6/cweHDnSp8r3LQP82exda5ieHMNJ3mw4QziEZIRAM
+	 B8ox1ZOQ0tSygsQOVkUQFbFlO130UYxt/uI2w650Vp2ROn1z3NGv6hnk7BwvH1qcjNFbt
+	 h3y04iNFOvK40n77Ors3ltYnNggqdWQOXfTKgQfPA3YuTtF/YLkXKjJmv9T9MYfLScw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReSQXCL5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KEeaYU14;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="4/p1hiNS";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361D7606A31A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:22:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D2F606A322;
+	Wed,  2 Dec 2026 10:26:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62D2F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReSQXCL5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E4E21F000C1;
-	Wed,  2 Dec 2026 10:22:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796206933;
-	bh=NHhKhLA20eyPxr9l83p+4W8YJXpefe9DlkGHNePPdB4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ReSQXCL5BOrWUeT43z2NKINLNVmf5H1owkMCldek0zQp5eyKk/8RUtulkTrbYFma1
-	 s77EM7TwsyCxPxY1Wt8ci1GkTH8It3br+mSkq3jOJ4Swctp442TSs2VzlkWYwsaMcI
-	 zPSyMCdGBRrnnccZEPZqngeBmOiwjjqBXhvXwrkiRF0RnBJaUNUqTfA88zY0ZJR9XL
-	 D0k2oR8mTx1cYwBNTtSX6c2QUb678ZprUAtMCWIxW/cO4Vi5It90AqEZ31LeDYho8Z
-	 WkLJ1iZ9QF+Fcdruf11gjwKDXVvuPoCA9HgCT2DCL0xa15zpaOJ4hQufntD991K9ad
-	 q6ASjMzSCgLGQ==
-Message-ID: <sashiko-outbox-245440@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 09/23] media: qcom: camss: csid: Add support for CSID
- 980
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wenmeng Liu" <wenmeng.liu@oss.qualcomm.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-9-a07210023c55@oss.qualcomm.com>
-References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
- <20261202-add-support-for-camss-on-sm8750-v8-9-a07210023c55@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 10:22:13 +0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KEeaYU14;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=4/p1hiNS
+Date: Wed, 2 Dec 2026 11:26:44 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796207205;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=odtDkPPK7b6RZZnrPLVWGzUAY5P3mY4m3lU9XPKv+6o=;
+	b=KEeaYU14H2BJr8TU9bZKgwNpv/vv0ysUpqglXQ3Z8PByyAWY+znlIS7BIKSfzO6fNX2N03
+	PWDrb+sa3XFeVxLX7jG3D31AChpoQKa+UrMHciKxwIxYejaEczCwQyS6XgcjQDh/eEJli1
+	sDS6m5WsPTIh90gihmNLbS9KJc7JJ7paT/FuMfS40y6LptEzqsfOC/aELa2n4CBncVpdLr
+	d8Pvg2NxXn3aHLdQf6jLcWJnGTuwGBdMcltfJcv6uRjOgmm5aB4PaSSWVWcgRltLH11BdF
+	JnNX8vmvI9Ic8pQWBMANMBJfIox6pGIOV3h8GGPZm8vgkANBfOp07Zgd5mdTaA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796207205;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=odtDkPPK7b6RZZnrPLVWGzUAY5P3mY4m3lU9XPKv+6o=;
+	b=4/p1hiNSMrrYhziVSZ8uDXaoGCXXCoOiarCzltYuvYps5Z5v74PHABz4pdOBoA0YnJ0lKY
+	ByHWNnF35VbRSJAg==
+From: Benedikt Spranger <b.spranger@linutronix.de>
+To: Rob Herring <robh@kernel.org>
+Cc: Vasilij Strassheim <v.strassheim@linutronix.de>, Krzysztof Kozlowski
+ <krzk@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean
+ <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
+ <horms@kernel.org>, Russell King <linux@armlinux.org.uk>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Eric
+ Dumazet <edumazet@kernel.org>, Lee Jones <lee@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, mfd@lists.linux.dev, Martin Kaistra
+ <martin.kaistra@linutronix.de>
+Subject: Re: [PATCH net-next v5 4/9] dt-bindings: mfd: Add SoC-e SWIP parent
+Message-ID: <20261202112644.483fd845@mitra>
+In-Reply-To: <20261201224803.GA3882869-robh@kernel.org>
+References: <20261120-devel-vstrassheim-soce-dsa-ml-v5-0-5de9225715e6@linutronix.de>
+	<20261120-devel-vstrassheim-soce-dsa-ml-v5-4-5de9225715e6@linutronix.de>
+	<20261121-lurking-bulky-crab-b9619f@quoll>
+	<4d56bd92d27429c3ac2cbcefac74c0327b3b3af8.camel@linutronix.de>
+	<20261201224803.GA3882869-robh@kernel.org>
+Organization: Linutronix GmbH
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,150 +87,59 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] media: qcom: camss: wrong dt_id calculation in
-  __csid_configure_rdi_stream()
-- [Medium] media: qcom: camss: race on reg_update and addr_update in
-  csid_isr()
---
+On Tue, 1 Dec 2026 16:48:03 -0600
+Rob Herring <robh@kernel.org> wrote:
 
-commit d1226f7193af8f57eddb4c47ad863bf85fd1129c
-Author: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+> > I will describe the individual register regions for switch in the
+> > next version:
+> > 
+> >     reg = <0x0 0x50>, <0xb00 0x1200>,
+> >           <0x3000 0x14>, <0x3200 0x400>;
+> >     reg-names = "global", "switch", "ports", "statistics";
+> 
+> I still don't think this is correct. Correct me if I'm wrong, but
+> your MDIO controller/mux is not a separate h/w block from the switch.
+Depends on the definition of "separate". If the question is: "Can I use
+the MDIO controller standalone?" The answer is yes.
 
-media: qcom: camss: csid: Add support for CSID 980
+On the other hand, the MDIO controller, the switch-IP, the I2C
+controller, etc. are behind the same address decoder and part of the
+same FPGA bitstream blob. And these IP blocks can be separately switched
+on and off by the FPGA build configuration, i.e. they can be compiled
+in and out.
 
-This commit adds the CSID 980 hardware operations driver and SM8750 CSID
-resource definitions for stream configuration, reset, and BUF_DONE IRQ
-handling.
+Our goal is to handle the different IPs inside the FPGA by there own to
+be able to share as many driver code as we can.
 
-> diff --git a/drivers/media/platform/qcom/camss/camss-csid-980.c b/drivers=
-/media/platform/qcom/camss/camss-csid-980.c
-> new file mode 100644
-> index 0000000000000..d7e1c72ff41ca
-> --- /dev/null
-> +++ b/drivers/media/platform/qcom/camss/camss-csid-980.c
+> So again, "soce,swip" and "soce,swip-switch-00-04-0c-10" nodes should
+> be merged. For mdio mux, either it can be a child of the switch or
+> not in DT at all and instantiated from the switch driver.
+OK. We can do that. And the I2C controller, the interrupt controler or
+the future 507th incarnation of the D-CAN IP, which someone compiled in?
 
-[ ... ]
+To enlighten this:
+The board we are working with is a PLC. This PLC has an extension bus.
+There are modules available for this extension bus, like analog
+IO, digital IO, power measurement, PWM, and also some communication
+modules. This bus is capable of transporting a CAN signal, so why not
+add some glue logic and a transceiver in the module? The heavy stuff
+can be done by putting a D-CAN IP in the FPGA behind the existing
+addressdecoder. Should that D-CAN IP be part of the switch?
 
-> +static void __csid_configure_rdi_stream(struct csid_device *csid, u8 ena=
-ble, u8 port, u8 vc)
-> +{
-> +	u32 val;
-> +
-> +	/* Source pads matching RDI channels on hardware.
-> +	 * E.g. Pad 1 -> RDI0, Pad 2 -> RDI1, etc.
-> +	 */
-> +	struct v4l2_mbus_framefmt *input_format =3D &csid->fmt[MSM_CSID_PAD_FIR=
-ST_SRC + port];
-> +	const struct csid_format_info *format =3D csid_get_fmt_entry(csid->res-=
->formats->formats,
-> +								   csid->res->formats->nformats,
-> +								   input_format->code);
-> +
-> +	/*
-> +	 * DT_ID is a two bit bitfield that is concatenated with
-> +	 * the four least significant bits of the five bit VC
-> +	 * bitfield to generate an internal CID value.
-> +	 *
-> +	 * CSID_RDI_CFG0(vc)
-> +	 * DT_ID : 28:27
-> +	 * VC    : 26:22
-> +	 * DT    : 21:16
-> +	 *
-> +	 * CID   : VC 3:0 << 2 | DT_ID 1:0
-> +	 */
-> +	u8 dt_id =3D vc & 0x03;
-> +	u32 rdi_cfg0_offset =3D CSID_RDI_CFG0(port);
-> +	u32 rdi_cfg1_offset =3D CSID_RDI_CFG1(port);
-> +	u32 rdi_ctrl_offset =3D CSID_RDI_CTRL(port);
-> +
-> +	val =3D RDI_CFG0_TIMESTAMP_EN;
-> +	val |=3D RDI_CFG0_TIMESTAMP_STB_SEL;
-> +	val |=3D RDI_CFG0_RETIME_BS;
-> +
-> +	/* note: for non-RDI path, this should be format->decode_format */
-> +	val |=3D DECODE_FORMAT_PAYLOAD_ONLY << RDI_CFG0_DECODE_FORMAT;
-> +	val |=3D vc << RDI_CFG0_VC;
-> +	val |=3D format->data_type << RDI_CFG0_DT;
-> +	val |=3D dt_id << RDI_CFG0_DT_ID;
-> +	writel(val, csid->base + rdi_cfg0_offset);
+Hopefully this example makes clear that we can look at our FPGA like a
+breadboard. The base part (MFD) simply contains an addressdecoder and
+some configuration space to detect what is on our breadboard. The
+"chips" on our breadboard are the different IPs, which can be
+individually used in that bitstream.
 
-[Severity: High]
-Should dt_id be computed from port & 0x03 instead of vc & 0x03?
+Therefore: different "chip" (IP) -> different MFD cell
 
-csid_configure_stream() always passes vc =3D 0 to
-__csid_configure_rdi_stream(), so every RDI port gets dt_id =3D 0 and the
-same internal CID value, breaking capture on RDI1, RDI2, and RDI3 (as
-fixed in sibling CSID drivers, e.g. 93ea81d16570 ("media: qcom: camss: Fix
-RDI streaming for CSID 680")).
+If that is not the intended view on how to deal with this kind of
+hardware devices, please let us know.
 
-[ ... ]
-
-> +static irqreturn_t csid_isr(int irq, void *dev)
-> +{
-> +	struct csid_device *csid =3D dev;
-> +	u32 val, buf_done_val;
-> +	u8 reset_done;
-> +	int i;
-> +
-> +	val =3D readl(csid->base + CSID_TOP_IRQ_STATUS);
-> +	writel(val, csid->base + CSID_TOP_IRQ_CLEAR);
-> +
-> +	reset_done =3D val & INFO_RST_DONE;
-> +
-> +	buf_done_val =3D readl(csid->base + CSID_BUF_DONE_IRQ_STATUS);
-> +	writel(buf_done_val, csid->base + CSID_BUF_DONE_IRQ_CLEAR);
-> +
-> +	for (i =3D 0; i < MSM_CSID_MAX_SRC_STREAMS_980; i++) {
-> +		if (csid->phy.en_vc & BIT(i)) {
-> +			val =3D readl(csid->base + CSID_CSI2_RDIN_IRQ_STATUS(i));
-> +			writel(val, csid->base + CSID_CSI2_RDIN_IRQ_CLEAR(i));
-> +
-> +			if (val & INFO_RUP_DONE) {
-> +				__csid_addr_update_clear(csid, i);
-> +				__csid_reg_update_clear(csid, i);
-> +			}
-> +
-> +			if (buf_done_val & BIT(BUF_DONE_IRQ_STATUS_RDI_OFFSET + i))
-> +				camss_buf_done(csid->camss, csid_index(csid), i);
-> +		}
-> +	}
-
-[Severity: Medium]
-Can __csid_addr_update_clear() and __csid_reg_update_clear() in csid_isr()
-race with concurrent updates to csid->reg_update and csid->addr_update?
-
-The VFE callbacks (such as vfe_queue_buffer_v2() when active_num < 2) hold
-vfe->output_lock while calling into __csid_addr_update() and
-__csid_reg_update(), whereas csid_isr() clears the bits in
-csid->addr_update and csid->reg_update without any lock before
-camss_buf_done() acquires vfe->output_lock:
-
-CPU0                                  CPU1 (<hardirq>)
-vfe_queue_buffer_v2()
-  spin_lock_irqsave(&vfe->output_lock)
-  ...
-    __csid_addr_update(csid, i)
-      csid->reg_update |=3D CSID_LITE_AUP_RDI(i)
-      writel(csid->reg_update,
-             ... + CSID_LITE_RUP_AUP_CMD)
-                                      csid_isr()
-                                        __csid_addr_update_clear(csid, i)
-                                          csid->reg_update &=3D
-                                            ~CSID_LITE_AUP_RDI(i)
-    __csid_reg_update(csid, i)
-      csid->reg_update |=3D CSID_LITE_RUP_RDI(i)
-      writel(csid->reg_update,
-             ... + CSID_LITE_RUP_AUP_CMD) <-- overwrites AUP bit as 0
-
-Because the read-modify-write operations on csid->reg_update and
-csid->addr_update are not serialized, RUP/AUP bits across RDI ports can be
-lost or retained, and on CSID Lite __csid_reg_update() can overwrite
-CSID_LITE_RUP_AUP_CMD with CSID_LITE_AUP_RDI cleared before hardware
-consumes the newly queued buffer address.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-add-suppor=
-t-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com?part=3D9
+Regards
+    Benedikt Spranger
