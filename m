@@ -1,57 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796194846;
-	b=CDLHWvFGjwSw7TuJM4pcusgy+DxQxeiyGEl+QwaLrFBYC5cJyVgqNq2o8OaSJOm1F5M+
-	 EbUUFGJ3ulufbYQIYTRIvaSLpAERf1VrgC6jank15zleJ5q3N7ZqSA0F1MyfyLYKfMDtL
-	 z3Yfeqit8JL1qbOTVp34BOtoSkLqo1Tp0talBQ7qs796W/9IJ7hhLN6npNzbM8J93RrLT
-	 p8q/vrikS993P2jXVDWVDBSBkRTWIVvtyXlBRIRYJTATRr/FjBLjHsCJeoXcHowBGALDJ
-	 24/lpQqfE4O5IXPsILst+M92r01PwyKP+vd6N4+CR/m6pM5jcQAHO2we+8CPMHGkD9w==
+	t=1796195107;
+	b=DKQRnEKTFcZ8Ec/nXskGg3kRcrkv/g3uSUKqX4un74CMAcHjceISoVeBDH9v/cIHXxMW
+	 FyDJUVWwBrKtYGAOVYcBOo7+MzsgsGRi5Tw4YU5iXA+Pk5IO0ZlSWBCaeMQGQr6QQ26YA
+	 NUa0ODutKEkuxGMK/R9LlgtpzgYWAYM2ENsh/iuda/QHVlzjcji0KNoGeJVXt/LiIov7T
+	 hXOV8gFHIE5e8I3OziMeraYzpkWjgUgqXaU52lX9rQoaWWcrvZc0IVZWnAQobcoumNHM/
+	 nX+JxhO8A1t5SQP+B+9KsI3bfxV8suBWohFBPYxFoMNqPSlOMPiUlkBR8c7CgKs9Kzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796194846;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=/8Imk74z6yxz5y0Yn7Y+mQ+SketNFzJ85ex0khNLf+M=;
-	b=bXxd7Dy6mGTwmKXUN+eyURgeFqcGFgNOQF8C6GKcdNTWUEuRjv6nOj0yl8+281WewQfy
-	 0cZskG4/rT5E5ObJwt/IWlhNOeXPBJaW8ZiyP/LlEsC5iS4BZ0I5I9ZX0UmZ2DBl4HVaP
-	 5Ys+UUYji20xnOZ20SLydJQeDi4VVOtouJdfGks47+dT+/liSqFZKxYFb8tuSVrHrKPR5
-	 AmWuOC2qmaJjHR4uNPB3MBZ33imqSLvGceC0IoRDabEomYtO3bibdpMB1kYgAU8z300z4
-	 GC8521bfKcSz0T1UXy1gSCew2OlEZvd7XPYBQBGOZDWc9BJUu0Q7guUuqGZ62UmrzCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195107;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pTVHhCTF3ZpyOjew8s4LoS3DCsk1XfqAgnOV2GmkVMU=;
+	b=4Gvcm6aiSxs7VFTr3v3uqpxgcUZs754qn1rSs3rsSyoU178ve68dz5U1fs2IFZ0cX5b8
+	 eR7OJ7MqR43mJtZqJdO8Szdr5QUyif76xJ6v0fW2Tnc1oKFA11GFR7ECOgkXGM84vsWqx
+	 hiPdMZ8Iu8RaklPWkNLeou/DnWz1NZlw8kYCmUe/w8d+/5ug53WwisLpcgxBQbhR57LiM
+	 gedjmUdIDhR82SFmOPspWO0fDcEp44UiwWOZ9ykErA9QvgC5YZCtli/Of+b/ieWbAl6Xa
+	 rjX/+p0K8TyptbztT2ilrAm28OsX9PwABnEO9fjw817+3fh2aRrg5uQhYgj0KhtRrAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4urJMgr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Ygt6xJhq;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8576606A325
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 07:00:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D75F2606A323;
+	Wed,  2 Dec 2026 07:05:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D75F2606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4urJMgr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB9DA1F00923;
-	Wed,  2 Dec 2026 07:00:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796194846;
-	bh=/8Imk74z6yxz5y0Yn7Y+mQ+SketNFzJ85ex0khNLf+M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k4urJMgrzQ/EnwwYgZYecVO1SoWezK6oY+TIRMM8bTK7JidG+O0qt9aSVKg6X6mbe
-	 +aa7FhH56hlE3AnxoxwxKkSay7NbTvnTvdZ8N5b32JALbnyRj5/HpPOdoCz1OvUMZj
-	 P1Hh73hNS+mBRPuAP0h9pXVy75q7/XjfeNkkil4pZqOucXBLtD5LIDipqEuPROLv8t
-	 2SprBPC+bGnPcucUp6cQLNZvjkoRpwNnIKT+C34RYxh15vDsH1iPw/Bq14yk2q6iwI
-	 qyzmHtSXWEt8w3Rs1CJJOphnro/enSGdAYwYpAvAxVozd8+/bGb4ddBoII7jj0kiuc
-	 SzKuNDiCNKE7A==
-Message-ID: <sashiko-outbox-245015@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v2 3/3] net: stmmac: Add Siflower SF19A2890
- glue
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joseph Telaak" <joseph@telaak.dev>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261201-sf19a2890-gmac-v2-3-8d2c513db496@telaak.dev>
-References: <20261201-sf19a2890-gmac-v2-0-8d2c513db496@telaak.dev>
- <20261201-sf19a2890-gmac-v2-3-8d2c513db496@telaak.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 07:00:45 +0000
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Ygt6xJhq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796195106; x=1827731106;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=9aZThIxtnUWW5p+BlOcV9xRwQhbR+J6n0DRCH43yHGI=;
+  b=Ygt6xJhqEbj/VkXhG45I4xAanncyVSUltCb7VwgARXiSuSGysktC0+zH
+   DwZoM4gkXnM3DdAtBn3HZUrIFz0d/E5Tnm3jt+k8qcg2Du548g2Iqe3oJ
+   BFqlBR22W8d25RMWH1rMRm4G/8qRsGef/pDrQfv9z6nI9UGOJ5l7qFi1K
+   5E9Ae+e+eNsTntouZZ6aNoR1iWy0HzWOX0KY36gM/97ljFW4fOaGylbUV
+   MFVk0UtVKMdennQMLYnDJoSadCQDXMzP3ADE0MbnS8dZlmJ04CdW0pAl7
+   HgqxASXkkPTDO8Pa4Y3m5fRvLFOR4707M/9GCkcH5Q2ehHJ6Z60cY1IG+
+   w==;
+X-CSE-ConnectionGUID: b7aqdNhIQRqaOHWP8HMBww==
+X-CSE-MsgGUID: miWd+INpQS+oMWB5H5m04g==
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="66350566"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:05:05 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Wed, 2 Dec 2026 00:05:05 -0700
+Received: from che-ll-i67070a.microchip.com (10.10.85.11) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 00:05:00 -0700
+From: Varshini Rajendran <varshini.rajendran@microchip.com>
+To: Jonathan Cameron <jic23@kernel.org>, Srinivas Kandagatla
+	<srini@kernel.org>, Claudiu Beznea <claudiu.beznea@tuxon.dev>
+CC: Eugen Hristev <ehristev@kernel.org>, David Lechner
+	<dlechner@baylibre.com>, =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Nicolas
+ Ferre" <nicolas.ferre@microchip.com>, Alexandre Belloni
+	<alexandre.belloni@bootlin.com>, <linux-iio@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <varshini.rajendran@microchip.com>
+Subject: [PATCH v7 00/18] Add thermal management support for sama7d65
+Date: Wed, 2 Dec 2026 12:34:38 +0530
+Message-ID: <20261202070458.87970-1-varshini.rajendran@microchip.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,116 +84,162 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] net: stmmac: missing internal delay flags in
-  sf19a2890_gmac_set_delays()
-- [Low] net: stmmac: DWMAC_SF19A2890 depends on undefined symbol
-  MACH_SIFLOWER_MIPS
-- [Low] net: stmmac: sf19a2890: probe fails with -EOPNOTSUPP when
-  CONFIG_NVMEM=3Dn
---
+Thermal management system of sama7d65 includes:
 
-commit 498d2750a64a561804e902e01f161960b94efa83
-Author: Joseph Telaak <joseph@telaak.dev>
+- Temperature sensor as a part of ADC channel
+- Temperature calibration data retrieved from the OTP memory for
+  improved accuracy of the readings
+- DVFS implementation
+- Thermal system with DVFS as cooling cell.
 
-net: stmmac: Add Siflower SF19A2890 glue
+This patch series adds support for the following:
 
-This commit adds the stmmac platform glue driver for the DesignWare GMAC
-on the Siflower SF19A2890 SoC, configuring the PHY interface selection and
-RGMII clock delays from factory nvmem calibration data.
+- Tag-based packet lookup for the NVMEM OTPC driver while preserving
+  backward compatibility with existing ID-based access
+- Temperature calibration layout handling in the ADC driver to support
+  different SoC-specific calibration data formats
+- ADC driver adaptation for sama7d65
+- DT nodes for OTP, ADC, temperature sensor, and thermal zones for
+  sama7d65
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/et=
-hernet/stmicro/stmmac/Kconfig
-> index c6559e749c0ce..3175f3c2bbc95 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
-> +++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-> @@ -201,6 +201,18 @@ config DWMAC_S32
->  	  SOCs GMAC ethernet controller, ie. S32G2xx, S32G3xx and
->  	  S32R45.
-> =20
-> +config DWMAC_SF19A2890
-> +	tristate "Siflower SF19A2890 GMAC support"
-> +	default MACH_SIFLOWER_MIPS
-> +	depends on OF && (MACH_SIFLOWER_MIPS || COMPILE_TEST)
+Changes in v7:
 
-[Severity: Low]
-Is MACH_SIFLOWER_MIPS defined in the tree?  Because that Kconfig symbol
-does not exist, it evaluates to n and prevents DWMAC_SF19A2890 from being
-enabled unless COMPILE_TEST is set.
+	- Rebased on v7.4-rc5
+	- dt-bindings: iio: kept the compatible list in alphabetical order
+	- Move AT91_TEMP_CALIB_TAG_ACST in the patch that first uses it
+	- Dropped the unused .temp_chan for sama7d65
+	- New patch to document nvmem-cells and nvmem-cell-names (fixes
+	  dtbs_check on sama7g5 and sama7d65)
+	- Inline the tag read in mchp_otpc_init_packets_list()
+	  without reloading the packet; drop the redundant else
+	- Use unsigned int and sizeof(tag) in the FourCC check
+	- Fixed duplicated "nvmem: microchip-otpc:" subject prefixes
+	- ARM: dts: sama7d65: dropped the unused otpc header include
+	- Collected tags
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sf19a2890.c b/driv=
-ers/net/ethernet/stmicro/stmmac/dwmac-sf19a2890.c
-> new file mode 100644
-> index 0000000000000..d53f8fbede71d
-> --- /dev/null
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sf19a2890.c
-[ ... ]
-> +static int sf19a2890_gmac_set_delays(struct device *dev,
-> +				     struct sf19a2890_gmac *gmac,
-> +				     struct plat_stmmacenet_data *plat_dat)
-> +{
-> +	char str[SF19A2890_DELAY_CAL_LEN + 1] =3D {};
-> +	struct nvmem_cell *cell;
-> +	size_t len;
-> +	void *buf;
-> +	u16 cal;
-> +
-> +	cell =3D devm_nvmem_cell_get(dev, "rgmii-delay");
-> +	if (IS_ERR(cell)) {
-> +		if (PTR_ERR(cell) =3D=3D -ENOENT)
-> +			return 0;
-> +		return dev_err_probe(dev, PTR_ERR(cell),
-> +				     "failed to get the delay calibration\n");
-> +	}
+Link to v6: https://lore.kernel.org/lkml/20260806074024.531259-1-varshini.rajendran@microchip.com/
 
-[Severity: Low]
-Does sf19a2890_gmac_set_delays() fail probe when CONFIG_NVMEM is disabled?
-The !CONFIG_NVMEM stub for devm_nvmem_cell_get() returns
-ERR_PTR(-EOPNOTSUPP), so without checking for -EOPNOTSUPP (or adding an
-NVMEM dependency in Kconfig), probe aborts instead of falling back to the
-bootloader's delay settings.
+Changes in v6:
+	- Moved DEFINE_FREE helper outside the CONFIG_NVMEM conditional
+	  #if / #else block
 
-> +
-> +	buf =3D nvmem_cell_read(cell, &len);
-> +	if (IS_ERR(buf))
-> +		return dev_err_probe(dev, PTR_ERR(buf),
-> +				     "failed to read the delay calibration\n");
-> +
-> +	memcpy(str, buf, min(len, sizeof(str) - 1));
-> +	kfree(buf);
-> +
-> +	/* An uncalibrated unit reads back erased flash */
-> +	if (len !=3D SF19A2890_DELAY_CAL_LEN || kstrtou16(str, 16, &cal)) {
-> +		dev_warn(dev, "no valid delay calibration, keeping the bootloader's\n"=
-);
-> +		return 0;
-> +	}
-> +
-> +	writel(FIELD_GET(SF19A2890_DELAY_CAL_TX, cal),
-> +	       gmac->cfg + SF19A2890_GMAC_TX_DELAY);
-> +	writel(FIELD_GET(SF19A2890_DELAY_CAL_RX, cal),
-> +	       gmac->cfg + SF19A2890_GMAC_RX_DELAY);
-> +	/* With RX_DELAY_EN clear, the RX delay line is bypassed */
-> +	writel(1, gmac->cfg + SF19A2890_GMAC_RX_DELAY_EN);
-> +
-> +	/* The MAC adds the delays, so stmmac must not ask the PHY for them */
-> +	plat_dat->has_internal_tx_delay =3D true;
-> +	plat_dat->has_internal_rx_delay =3D true;
+Link to v5: https://lore.kernel.org/lkml/20260804113338.261782-1-varshini.rajendran@microchip.com/
 
-[Severity: Medium]
-Should plat_dat->has_internal_tx_delay and plat_dat->has_internal_rx_delay
-also be set when falling back to the bootloader's delay settings on an
-uncalibrated unit?
+Changes in v5:
+	- Placed the DEFINE_FREE helper in the header file and added it as a
+	  new commit
+	- Added IS_ERR_OR_NULL(_T) condition to the DEFINE_FREE of nvmem_cell_put
+	- Reorder signing tags alphabetically in Patch 1
+	- Kept the changes minimal by retaining ret variable
+	- Collected the Rb tags
 
-When the calibration cell is invalid or erased, returning early leaves
-both flags false while the MAC's delay lines remain enabled with the
-bootloader's configuration.  stmmac_pltfr_probe() then skips
-phy_fix_phy_mode_for_mac_delays(), so plat_dat->phy_interface keeps the
-RGMII delay mode from Device Tree and the PHY adds its own RGMII delays
-on top of the MAC's.
+Link to v4: https://lore.kernel.org/lkml/20260727122633.117435-1-varshini.rajendran@microchip.com/
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-sf19a2890-=
-gmac-v2-0-8d2c513db496@telaak.dev?part=3D3
+Changes in v4:
+	- Reworked cleanup.h usage: define and assign __free() variables at point
+	  of use after early returns, add DEFINE_FREE(nvmem_cell_put, ...) for
+	  nvmem_cell cleanup
+	- Split patch 3/13 into two: refactoring (layout struct) and tag validation
+	- Used struct u32_fract for p1 scaling factors
+	- Return -ENODEV instead of -EINVAL when layout is missing
+	- New precursor patch to remove unnecessary casts in of_device_id
+	- Removed trailing comma from single-line initializer array
+	- Moved emulation mode validation into a separate patch
+	- Added FourCC validation for packet tags; invalid tags fall back to ID-only
+	  access
+	- Mentioned FourCC in commit message and comments
+	- Used intermediate variable for off % 4
+	- Rename tmp → mr_val, val→ tag
+	- Addressed style issues: Removed comment blocks, put functions in
+	  one line
+	- Remove blank line after compatible in regulator node
+	- Reorder properties.
+
+Link to v3: https://lore.kernel.org/lkml/20260630093603.38663-1-varshini.rajendran@microchip.com/
+
+Changes in v3:
+    - Updated the commit message with reasoning for a new compatible
+      without a fallback (sama7d65-adc)
+    - Split patch 2/12 into two patches: a patch with cleanup.h changes only
+      and the rework patch
+    - Added comment explaining the TAG ACST
+    - Fixed the holes identified in the at91_adc_platform struct by
+      pahole tool
+    - Dropped labels in the dt document example
+    - Added temp variable in mchp_otpc_resolve_packet() to avoid % and /
+      operations in the same instruction (avoiding compiler optimization)
+    - Added the SoC details in the ADC driver Kconfig help section
+    - Maintained reverse xmas ordering in declarations
+    - Fixed node ordering (alphabetically) in the board dts file
+
+Link to v2: https://lore.kernel.org/lkml/20260623105944.128840-1-varshini.rajendran@microchip.com/
+
+Changes in v2:
+    - Preserved backward compatibility with ID-based packet lookup to
+      avoid breaking existing users
+    - Removed sama7g5 DTS changes (not needed with backward compatible
+      driver - will be sent later to update to the new access method)
+    - Preserved the packet data structure returned not to break the
+      consumers
+    - Reworked ADC driver to use a calibration layout structure instead of
+      hardcoded indexes, for scalability
+    - Fixed kernel-doc Return section
+    - Removed stray blank line in mchp_otpc_read()
+    - Removed unnecessary UL suffix in writel_relaxed()
+    - Dropped unused packet types
+    - Fixed stray spaces before exclamation marks in error messages
+    - Added ASCII representation to TAG macro definition
+    - Removed odd MAX enum with trailing comma and refactored
+    - Moved DTS patches to the end of series
+    - Used cleanup.h helpers for NVMEM data buffer handling in ADC driver
+    - Combined multiple v1 patches into logical units
+    - Used correct subject prefixes for dt-bindings patches
+    - Used fixed-layout NVMEM syntax for sama7d65 DTS and binding
+      instead of deprecated syntax
+    - Added cpu-supply linkage for proper DVFS voltage scaling
+    - Updated stale stride=4 comment in dt-bindings header
+
+Link to v1: https://lore.kernel.org/linux-arm-kernel/20250804100219.63325-1-varshini.rajendran@microchip.com/
+
+
+Varshini Rajendran (18):
+  dt-bindings: iio: adc: at91-sama5d2: document sama7d65
+  dt-bindings: iio: adc: at91-sama5d2: document nvmem-cells
+  nvmem: add DEFINE_FREE for nvmem_cell_put cleanup
+  iio: adc: at91-sama5d2_adc: use cleanup.h for NVMEM buffer
+  iio: adc: at91-sama5d2_adc: rework temp calibration layout handling
+  iio: adc: at91-sama5d2_adc: add condition to validate calibration data
+  iio: adc: at91-sama5d2_adc: remove unnecessary casts in of_device_id
+  iio: adc: at91-sama5d2_adc: adapt the driver for sama7d65
+  dt-bindings: nvmem: microchip,sama7g5-otpc: add sama7d65 and dt node
+    example
+  nvmem: microchip-otpc: add tag-based packet lookup
+  nvmem: microchip-otpc: add emulation mode and OTP access validation
+  ARM: dts: microchip: sama7d65: add cpu opps
+  ARM: dts: microchip: sama7d65: Add ADC node
+  ARM: dts: microchip: sama7d65_curiosity: Enable ADC, DVFS
+  ARM: dts: microchip: sama7d65: add otpc node
+  ARM: dts: microchip: sama7d65: add cells for temperature calibration
+  ARM: dts: microchip: sama7d65: add temperature sensor
+  ARM: dts: microchip: sama7d65: add thermal zones node
+
+ .../bindings/iio/adc/atmel,sama5d2-adc.yaml   |  22 +++
+ .../nvmem/microchip,sama7g5-otpc.yaml         |  28 +++-
+ .../dts/microchip/at91-sama7d65_curiosity.dts |  27 ++++
+ arch/arm/boot/dts/microchip/sama7d65.dtsi     | 131 ++++++++++++++++++
+ drivers/iio/adc/Kconfig                       |   2 +-
+ drivers/iio/adc/at91-sama5d2_adc.c            | 123 +++++++++++-----
+ drivers/nvmem/microchip-otpc.c                | 114 +++++++++++++--
+ .../nvmem/microchip,sama7g5-otpc.h            |   4 +-
+ include/linux/nvmem-consumer.h                |   3 +
+ 9 files changed, 404 insertions(+), 50 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.43.0
+
