@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214806;
-	b=EizXXKoEHDJQTPgJA5slCFwNymXW/W5+RtqcEEmmBjy6ZC1nV8c90e/StNnY7kiICPKH
-	 cjCbGVgHNO6KCsvsDjZpVueenS2//WLe7gmEBGJtr6KEzuzhjSN/W7h5tTZxZREIc/rX1
-	 LudwAGwUX0WxS5+Df8aIxvGx9d2EujHO4dXYw9+mxZHeMIw2xXRW/wiNVi9FCQFWwg+Cz
-	 vA9wFHze8F577XtaAOSX+XGMfp/exH3ZoUZNQ0AUbzuKJCAL87dw/vt/o6AVkbZ4qYt0R
-	 tcwkEmQuK3TmQN/oGzZsegzbmXBFm9YlMdgX4mx3HIap3BGrUx/XlH2mrB1YoWIJDIw==
+	t=1796214807;
+	b=UUy7mzoDlL9Tv+MGZH9qqp0gdbvn/D7tuibFufZyfCboEEjfWLKDV6+jpNeCp/jaksqi
+	 Le+1ic0Cl7AtJLyhpZE6r7uy+OCgO6OkO0TUojyte5hnRiNcpuAyszjuhfSfx5ha5EqEW
+	 87cgp0ZHINew3m1lNxAMHbBbWCCHj6ZvL/LdzEDZn6ZFtEROqcJg8PAgcqCQzSNTKB+9X
+	 Hctl4+FzCH2ESFbyt764MYqh2qcIfN7kFKZ/hC24jj98yJcAfJjWnZXTpW1PDBENwNrHk
+	 EEhtPsTgbpDrhQVlz4uzRj1orsaGlZ1i5kX0VD7Wtg9zxAYbRksz9Puc8WaWK7uViRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214806;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=B2LcLH6dZcQ+AjEwV2J5LrjW4fdd7+1FW1HctIyEoGs=;
-	b=B3wgjWjSg6I1uGJjdPyJtuRqmoCF5th7tuTCDxf893PT0Fdm1FfhNLLObdmWmgArvygK
-	 tYiAqYktIZW5P1qHfmbSp2EgHKUUSj4akcPiFshLPCprEHjWZP/9nAaXjidtpiR45GPOT
-	 LFlTPTLc7qWIZhwuV+xnT5P9ebWxpXXnGnG1Yo+Qew70lexpzVg3b+Gzl9Ln81E2uft2x
-	 oQ464qQoY51KJhoUJYtMhcdpok9/fU5uIenXB/YsD5wN5b4ZVf16Fb+7mLqRnAWKjRoyG
-	 LmJ0w+zkRIStq+v71QsuT7mH9gN5uCIr6a3CGRcG9pb+6EUzzb+zMEzBxWzqY6wW/zQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214807;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=X3TUL0Y54sZ+jScmqknQw+EpUaDETg5FJS96xvjFo7Q=;
+	b=qwFMhfLA36DYO0MLMCbc7/kRv5ved4Ild9mvQUKBxmy7WYgezZyRXGjpCD1FTrvtelx+
+	 PC8+TqN7novcU2S3Cq0zlLQq6Y+vuYIIvigPSWy6M0mRZ817ULpRijoF42usy3RYxJwyK
+	 rkUTlRW8k5wBErEfiQDJ6i2Hi8bNjttB3xnvbGNl21mdcI1wLpuPKwGDiPDC+nIrXZB9+
+	 SFFDbnlPO5GiR2yeCwCQL9XFhFvuEA9/Gxv+Zs9X+hTA8zsCngjOqCx8xIqqpqVg/mt1l
+	 ITe8D7xnXNEXnDt15f6mTZ+Xu3P6/poImxzXOZCpMp9xO86YUoJAID8dsP6FbfNbXJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iegF3DJM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w24pHAlk;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 283C3606A31A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 12:33:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F33606A31A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 12:33:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30F33606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iegF3DJM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A844D1F00893;
-	Wed,  2 Dec 2026 12:33:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214805;
-	bh=B2LcLH6dZcQ+AjEwV2J5LrjW4fdd7+1FW1HctIyEoGs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iegF3DJM7zq7iu4S8yVKhSCQ1SBMsu/q31H8myHj0nAGSnwVkD3BV+2cmFEmbyu1U
-	 nzk71ekGOuQB4CjFfHPBP9mAlnsm3N3Bg7vSZwIwZRh/M28KiJT52KlFxHznoZfLq2
-	 sMlTaGF/lL4czncViVRvrzBCJMFNmdEReu72YsI3ubnA9K9crXw4SrbQ5R7xPh1j4/
-	 pgjVXoxSu6xlndWtBZFWB82Y261kUypZsZA9/TV0PXAFOriWcwICYJLSpdDGW++foH
-	 JNLvRsyBjtCHVbqptVnU7oxqYhmMKHC0bQA8IV1xXLMog5MJyfXLmaeV/KIH7EcVP9
-	 OstX5ygyDLdlQ==
-Message-ID: <sashiko-outbox-245727@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Akhilesh Patil" <akhilesh.patil@linux.dev>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
-References: <cover.1796211342.git.akhilesh.patil@linux.dev>
- <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 12:33:25 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w24pHAlk
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b59e19b33bso1679285c88.1
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 04:33:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796214806; x=1796819606; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X3TUL0Y54sZ+jScmqknQw+EpUaDETg5FJS96xvjFo7Q=;
+        b=w24pHAlk4uma0gqxWDW2AGk+GRYn4zIGiER929cv4lJv7BSOJYkFxUJlqsI1r3FmOn
+         COECHJ8wqaO1/8EtRYTrtjvjSaLAU0fNV3qaxJ4USGXLgczzs0Y6EWQWUQeBh21n8YP3
+         WIp9snIq4eKCVH3KlDeY9KAEx9F2QkSqeiZsYZ8eArXEUUxtPKVxzaRSHth2/RGMhW8K
+         6+Krlat9gCOYktChNOYaNZ1XohnR1LCViNTJ1C3beja/molvinPRKrO9YdBJ/MY3UY0U
+         PW7i4WZThaN1JuE3QWUGc+mFBP2k7+w5x5FdS9bGaZl+2qkTXqy1vNq12uR99THXPB6D
+         pJDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796214806; x=1796819606;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X3TUL0Y54sZ+jScmqknQw+EpUaDETg5FJS96xvjFo7Q=;
+        b=yisV1Qp2r06HgcxmDGlfCEavU6XI5v6LkOI2CsyekzN5U6Ms6HCGwYRfIkImVP8u1b
+         om4B++LnZg3KSjbRVWugHH/9C6SiFaT5SooIhWJ8idIe77qc89AVbCLQkDvgZJdTlul1
+         okv0TWG490rhzqf2RJ5IqmQ5Qf9+4CUdZRYESse1vYYvEoNUrboY9vZkFfWNIw8/nFOm
+         ad8x8F6Ht422V55zMQBdpPqfbji40wHUDPf5p7P6tLs/hos39oi/IWgdz3n4mioL/aA3
+         CeMTox2a54UUxaMvGB5a1Xg7Ngl+7UI/g1u7Ba6Au+Nm3LKDmylpu/o3gba3GEWjt5YE
+         kqBA==
+X-Forwarded-Encrypted: i=1; AL+hErGvrxFMGiXkOTvBCbbBzrb+m8IZbmxyRl443t6NsUsM+yPQVWHj05/Bh5Kffqn6iR/Ttcf0XY79O0Ig@vger.kernel.org
+X-Gm-Message-State: APuU4Z89bibseADRWCizJzC9R3o/6OWIsWxHswc2ZntZYRB9zK1q9Yxy
+	aJhIAT1hXTn0A/z1vSgMnT55hOopGvHBOGKakFIMqbP8j6jeJJ5TcGhU
+X-Gm-Gg: AZFdTZfREvLxyIUgyOjcOqj7OhosfLbAEnB1J0KSC8qrCCRtbiaLkwLbmajin/MtD4f
+	TnNHfH3ElUz09usao3FZxmMBP2Y06MTwmNAU4GIzhx9Fg1wuikktHQ5TSGhLuXVyoZ+VAsMTFhC
+	Q6WEOmdhxubYpHFx8iLqQQ3IoKtbwbMTUGlrjh7YGzKuuAAddYigL5kVZPfG35NomNAOdfFMA2m
+	B0xGYrqbY9dcCjJJgcOiKu0FxR0+kpfuenb5cPRO6F/7C9/gOfZN6fNGfh9Bu1OJoMaVV7n6wxs
+	nC6RsjpO1JaVWmbHJY42TY75Yd75TMTsctzAzx5YKxBp5kelZ9J6GMZHo1dzJPFwECPe6KoG0lg
+	NV2GKi+7VKe6A/O5GKFld2tqLzBjw+D+PsRq5CFiYhVin1Yev+DXSpkbuVcVSdmJGwLZyGkTQZO
+	P5qlI/wRDONOiaKcoZ7kz3gzvImOQ9JvItrn9SBqOAvFfrTCn6X6OQJQf5+9gGk1p8knCq6bHcG
+	hsfI+e98xm3H9f6U9QrLGjOnTk3isMaZNVtBFrA4Axli5yxVzzozaCJQGOzsfXUo6g58I/U8EQC
+	zPdv3iKXVlGzvfEzPAs=
+X-Received: by 2002:a05:7022:b058:10b0:1b5:330f:6209 with SMTP id a92af1059eb24-1b5568a32damr38491486c88.20.1796214806108;
+        Wed, 02 Dec 2026 04:33:26 -0800 (PST)
+Received: from debian.tfbnw.net ([2620:10d:c090:400::5:8953])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5569bffd2sm86868873c88.0.2026.12.02.04.33.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 04:33:25 -0800 (PST)
+From: Pablo Mazzini <pmazzini@gmail.com>
+To: Arthur Heymans <arthur@aheymans.xyz>
+Cc: Pablo Mazzini <pmazzini@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	Ulf Hansson <ulfh@kernel.org>,
+	linux-mmc@vger.kernel.org,
+	Solomon Peachy <pizza@shaftnet.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH wireless-next v3 00/12] wifi: cw1200: add XRadio XR819 support
+Date: Wed,  2 Dec 2026 12:32:25 +0000
+Message-ID: <20261202123225.45487-1-pmazzini@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202103431.3727508-1-arthur@aheymans.xyz>
+References: <20261202103431.3727508-1-arthur@aheymans.xyz>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,124 +105,21 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] iio: chemical: acd10: shared TX/RX buffer race in
-  acd10_serdev_transfer()
---
+On Wed, Dec 2, 2026 at 11:34 AM Arthur Heymans <arthur@aheymans.xyz> wrote:
+> it reads bits 6-7 of the message ID as an
+> interface number where cw1200 puts a link ID,
 
-commit 0d5d850b993452ce98f539b196f7b69e4ad1b6e8
-Author: Akhilesh Patil <akhilesh.patil@linux.dev>
+As I wrote on v2, cw1200 only uses non-zero link IDs in AP mode. In
+station mode these bits are 0, so this does not stop the vendor
+firmware from working.
 
-iio: chemical: acd10: Add driver for ACD10 CO2 sensor
+The vendor firmware is what existing XR819 boards ship. My series
+"[PATCH wireless-next 0/4] wifi: cw1200: add XRadio XR819 support"
+from Nov 2 runs it in station mode. Now that the open firmware has its
+own file names, could cw1200 also support the vendor firmware?
 
-This commit adds an IIO driver for the Aosong ASAIR ACD10 CO2 sensor
-using the serdev UART interface.
-
-> diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
-> new file mode 100644
-> index 0000000000000..a77dde636ea74
-> --- /dev/null
-> +++ b/drivers/iio/chemical/acd10.c
-[ ... ]
-> +static int acd10_serdev_transfer(struct acd10_state *drv_state, enum acd=
-10_cmds cmd)
-> +				 __must_hold(&drv_state->lock)
-> +{
-> +	struct serdev_device *serdev =3D drv_state->serdev;
-> +	struct device *dev =3D &serdev->dev;
-> +	int ret;
-> +
-> +	/* Prepare transmit buffer along with checksum and send over serial */
-> +	drv_state->buf[ACD10_FRAME_START_IDX] =3D ACD10_FRAME_START;
-> +	drv_state->buf[ACD10_FRAME_FIXED_CODE_IDX] =3D ACD10_FRAME_FIXED_CODE;
-> +	drv_state->buf[ACD10_FRAME_DATA_LEN_IDX] =3D cmd_info[cmd].tx_data_len;
-> +	drv_state->buf[ACD10_FRAME_CMD_CODE_IDX] =3D cmd_info[cmd].cmd_code;
-> +	drv_state->buf[cmd_info[cmd].tx_frame_len - 1] =3D
-> +		acd10_get_checksum(drv_state->buf, cmd_info[cmd].tx_frame_len);
-> +	drv_state->buf_idx =3D 0;
-> +	drv_state->rx_expected_len =3D cmd_info[cmd].rx_frame_len;
-> +	reinit_completion(&drv_state->buf_ready);
-> +
-> +	ret =3D serdev_device_write(serdev, drv_state->buf, cmd_info[cmd].tx_fr=
-ame_len,
-> +				  ACD10_SERDEV_TIMEOUT);
-> +	if (ret < 0)
-> +		return ret;
-> +	if (ret !=3D cmd_info[cmd].tx_frame_len)
-> +		return -EIO;
-> +
-> +	/* Wait till we receive expected number of bytes for sent cmd */
-> +	ret =3D wait_for_completion_interruptible_timeout(&drv_state->buf_ready,
-> +							ACD10_SERDEV_TIMEOUT);
-> +	if (ret < 0)
-> +		return ret;
-> +	if (!ret)
-> +		return -ETIMEDOUT;
-[ ... ]
-> +static size_t acd10_receive_buf(struct serdev_device *serdev,
-> +				const u8 *data, size_t len)
-> +{
-> +	struct iio_dev *indio_dev =3D serdev_device_get_drvdata(serdev);
-> +	struct acd10_state *drv_state =3D iio_priv(indio_dev);
-> +	size_t consume =3D len;
-> +	int i =3D 0;
-> +
-> +	while (drv_state->rx_expected_len && consume > 0 &&
-> +	       drv_state->buf_idx < sizeof(drv_state->buf)) {
-> +		drv_state->buf[drv_state->buf_idx++] =3D data[i++];
-> +		consume -=3D 1;
-> +		drv_state->rx_expected_len -=3D 1;
-> +	}
-> +
-> +	if (drv_state->rx_expected_len =3D=3D 0) {
-> +		drv_state->buf_idx =3D 0;
-> +		complete(&drv_state->buf_ready);
-> +	}
-> +
-> +	return len;
-> +}
-
-[Severity: Medium]
-Can an interrupted or timed-out transfer leave drv_state->rx_expected_len
-non-zero and allow acd10_receive_buf() to race on the shared drv_state->buf
-during the next transfer?
-
-At 1200 baud, a 9-byte response takes around 75 ms to arrive.  If
-wait_for_completion_interruptible_timeout() is interrupted by a signal
-(or times out) while the response is in flight, acd10_serdev_transfer()
-returns without resetting drv_state->rx_expected_len:
-
-CPU0                              kworker (tty flip buffer)
-acd10_serdev_transfer()
-  rx_expected_len =3D 9
-  serdev_device_write(...)
-  wait_for_completion...()
-    -> -ERESTARTSYS
-
-acd10_serdev_transfer()
-  buf[0] =3D ACD10_FRAME_START
-  ...
-                                  acd10_receive_buf()
-                                    buf[buf_idx++] =3D data[i++]
-  buf[4] =3D acd10_get_checksum(buf)
-  serdev_device_write(buf)        <-- sends corrupted TX frame
-
-Because acd10_receive_buf() does not take drv_state->lock and shares
-drv_state->buf with the transmit path, late bytes from the previous
-response overwrite the outgoing frame or shift the receive buffer of subseq=
-uent
-transfers out of alignment.
-
-In addition, in acd10_receive_buf(), if an unexpected byte arrives when
-drv_state->rx_expected_len is already 0, the while loop does not run, but
-the if (drv_state->rx_expected_len =3D=3D 0) check still calls
-complete(&drv_state->buf_ready).  And in acd10_serdev_transfer(),
-drv_state->rx_expected_len is armed before reinit_completion() and
-serdev_device_write(), so a completion that fires before
-reinit_completion() is lost.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796211342.gi=
-t.akhilesh.patil@linux.dev?part=3D2
+Thanks,
+Pablo
