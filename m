@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203321;
-	b=SNxFyrybRVTD3ZLzJUqEJNjmfDvU4BVBMV6SK7wO2P0OELdyn5k2SiX5hh2lXXEaSEUZ
-	 9YYW87kZGBWaKuLfI2AM4lSGZ3E7+1xOw4mk+pMBjxJhrBgVnjn6J/nsO79JKr8NxJpX7
-	 NtRE1KJwNAoQ14KLyomQ6f/IQDJTS/cvzLZYZQL+CyNZEFPVCWLzzo2Mdm7F5MCYYrHGW
-	 LTsV5UUC6T15c0p3oKe4zUFTIViILILUoO2hYGG7ezzlWxPFKuc9ciM1f+p5abkRrsvJ3
-	 hx78FQrgnFRHDy1lOwfIYJpKeHffz1y2EWzCjUhUqKj5zGkVp/dO7JOLq585NpviBZg==
+	t=1796203356;
+	b=B35DE2Z4P7vDsfJEG11uh50Kvd7isg9ImJ+S0WScetTeiKXk/83viDbCyX1SgX5ZlgGB
+	 bgppe17pXzZQUMqUygjWRKdk4cLXLr7HSmuG2M5ZxxSrUM1xNX34Ca0ZUPmWuEG0+gdK2
+	 Q3VWRaJG04ZKWC7vlINNVRaDyK5kntSI/OY+JM10bwFfnX9OBUB0obyVDvumKl6sPKbYM
+	 T5cxrQkVjOVBCs2nDFl5okJtGUsqizQ/b0lQgHJ1OoS1OEcWpfn8gFJ0oeHcosH7OJ657
+	 v/fDDo17NqsKr0GBVyxWjZctDoNK6TEiBlXdzmtpqzW5CToCg61p1EaF/vWtH95qmyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203321;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=z+zkYtf69u3q8RTVbJ4LgW20NwluExEcchqrjbsePos=;
-	b=dRMZcD07LJVZQGx9KY53ip/apLIpPMuDK6FPtSq+MfgNPOXJWPkzrL6PZ1WAkT+m6aJT
-	 mpYcdfcx4xJXXO643qd7pikOWTLB1A0qFtATnUA7Z3+xUg94v5tiRUJ/IYdWIJsOx/v/h
-	 F0jmezQbPSPUlqK5WQ4lifZOVY8WSfaYqRznQOKnEQQrKEyi5ZNRFfgh6zspxlcxOMwZP
-	 Fqzfu9UebVC9rx66Pq5U+qJvBekYC8Gq79eBWguR1g9DnhbxDyF8jWrW6kOwtgiyM1eV7
-	 erXrh7hngRpLTUbQ2xGzUaVtruc3E4dO/zLUNBbxjVr0URZ/UJxZJXk3EHEPKtclk5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203356;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=2Mvw0QnKf3FxxxK/1Wt3RqMEesD+T/3cBlaLo9saiQA=;
+	b=hH4AB48t8kNd30LSamBMQA1O9tfNymtJPTK3vNCD0DFSJEjYBC24CVK4M2rxAqw/q32i
+	 nDX15yLaR5x0HSY0EwSj+QrO+H+HlfO1kFz25ft1fupgD4gP/GS/lQrgdWWoqF4JfkBzs
+	 Z9ExFQUpoQicU/oJcT1kQJCww5Ou303Pq2vEY/e/5dSBfiMGG3+2zg2bYDyA2VmO6d5z9
+	 XoGMEZgEcdtY8aEtd20gLuSgI6yXo981Q+6PzrZxNojwFw0zbsvm/yTM36SDLGLj+HBD2
+	 aTnDBwfHss5S/LgMza2z5rihXpMhqdVZ/VbT+1r84z5vL/H+FioZsh9qK69zcuq3x5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SVvTK13s;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXyMvlem;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B0B8606A323
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:22:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B0B8606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 766DB606A31A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 09:22:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SVvTK13s
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso5669026f8f.2
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 01:22:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796203320; x=1796808120; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z+zkYtf69u3q8RTVbJ4LgW20NwluExEcchqrjbsePos=;
-        b=SVvTK13stwJN4dLSE/7XuC0stisfnYWJAED3noZwcGgCLaveLGhpgCJWpHCIzsJhC3
-         NwU5LkbisDzKWGOb4ffg92QsBQUJm8zuAcivDmbu/PMzB3zJSTX2q3SMhEeFw40l6Pba
-         ylVE/qk1RKFuXQNzgh8qiuh671CmeCBndCE57L6vJoyajF+Imz6UBItvr8KLVLb6RuTj
-         cROpQOpJha81ky/rpycvCEbBVdB2SENsimQE1Eych5SHmPZT9Vz6uMthEu9wKnGL0Ptg
-         D5no7b5ERksriYHp4FP0zcH8JTSCk6G6iZr/TdtwTfusVnqSsiieqCy198Da7sdqiaU6
-         fH4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796203320; x=1796808120;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z+zkYtf69u3q8RTVbJ4LgW20NwluExEcchqrjbsePos=;
-        b=JnjwAAwWv1G8o34pQfXVfxhtPHxBNp9KFGJxEIC7tL/EpxBmBI9qLoM3pXTMeQXDca
-         r/XQKAfdx9fZzwPLyJcIIKUDy6GtRTCQqEWWVhak2fqZ7WUGlQ41il618tBuIcJRN7a4
-         +KZ4zrTuRt8sLfzyhh6n9CosOoj82f3RDdhXAPU5aw3HY9acpd/lDQEqVLtWT5get5D+
-         F38R1De/4FFiwjR017tHDCkD58NTu6MNLOrdf4Eu1N/emdVQvNZnWD9Irwf1AaNbKqfN
-         d/e772O5D1ZsnuldB6lsbfmWqefiDpxloyc/dsEH1NMWZnluyuuh5OgkRn49wbTKiLmN
-         cr7A==
-X-Forwarded-Encrypted: i=1; AL+hErFTNrnyQn4nYclj4JTGkrix18EzAJKdz0kGKo426dt1dci3UDZtNkfFKb2P4MnhzPTeNzxGx0uxyQe8@vger.kernel.org
-X-Gm-Message-State: APuU4Z+K/h+IX+64SJEgpoRl10bLxRIBIYfDNxhfFE5jYO/zB4A1d4cO
-	uWpPPVNfJl8VO35n0tf6Dfinge14US4QovZBW5C/LMgZg7i8KIBEgrxy
-X-Gm-Gg: AZFdTZfDUIiar7TTmsFijZ6AGJI1K5genLQAPlgyYfQ31HrEj1H8EydM9B3tG2onF1U
-	u+XeXVvCRutkE4tZ33lVFz+sbx9bDo4v9imbCNEtMmyCSPPn6CXSxDTkmr/qbfRtq3TjqBVWFxP
-	/x1K+D5atKjaY1/nq/liKCJvZmrTGBuRg1W6cRqYswoNHf1dmA5fF7UBieEx+23AM8mheG2hhyo
-	RKa9e4mOuDPBmcFWrQJfpFdwhv8JwuGSPmL910/t1FbQRsItazod/7Z91cy3G1MZBCqfFDGxxfu
-	cP2j+AOXtmZE8353tAAzNk6OxLS4kmfzRafT2qvBSSmwY7xPCErye3TC2ylgIjL7pPsIyNKM9iL
-	mZ9NPxn7h8+LDIPaLg3keSwUSjm47JIY52U+L+SGxWsdHvZ2maEqcxrkJCNHjZO+IdtTkSSeAUP
-	47QeeFyzlTHR+AreUBlksX37rDaDS/wCAmR1kaso4olU86pYN4IJjAQbH7dlRQaj19qVbXL1qje
-	dT6ZSyhFqKATdfrzt9wCZJe3OO5GYsRpbB0wcH4aGvh2vFjHWi2GDIYLXRcjqcqzuxg11EpGis5
-	2gMsbaiQ/ZNlMSGndTqyJYyhIbu+HzS1VsIt9Tq4uU19A2YNtzPfDqQ+rzzCD43lvrtPm5HlnlV
-	4P59Dk6yjcaEMVeuL
-X-Received: by 2002:a05:6000:310f:b0:4cd:ce7d:f3c with SMTP id ffacd0b85a97d-4cdce7d10c3mr468141f8f.9.1796203319585;
-        Wed, 02 Dec 2026 01:21:59 -0800 (PST)
-Received: from [192.168.15.3] (83.8.143.7.ipv4.supernova.orange.pl. [83.8.143.7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3c4dsm64109381f8f.46.2026.12.02.01.21.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 01:21:59 -0800 (PST)
-Message-ID: <93d0f8f0-7a0f-49d6-a956-b66d75c4167d@gmail.com>
-Date: Wed, 2 Dec 2026 10:21:57 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXyMvlem
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A9841F00925;
+	Wed,  2 Dec 2026 09:22:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796203355;
+	bh=2Mvw0QnKf3FxxxK/1Wt3RqMEesD+T/3cBlaLo9saiQA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XXyMvlemXI1llbDqMb6WzTJMga0bfQbSUTKMXbK0tFZVkbzZrxhGCaHxpgMPxGnlB
+	 aFVg1/dNL7aMEuKDGv4eNdqUptrqG/h/uEYdlw0m7kNtSk/J7Y4VeXkFYtfnm3Yceu
+	 nhmkkFMA/0A7XhX5U37vWnI7pB3QJyyq5l4mXQymRVhoO2nlo99nNZCtX+DvJoowh+
+	 TTNxnm1e+xS4L0Y/c4LkdAMtL3RQeGHe9bXwipXDh1FYATM7JHM3i7EuPINPMFy35N
+	 /sPIOw6DZk5eTIK0tGge0oVsyQ4tFgGQSXzDAfsGmq+2JI0rr9gDNej5RA1uKkaeOe
+	 eu3bFulbt5nFw==
+Message-ID: <sashiko-outbox-245292@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 1/3] dt-bindings: display: msm: mdss-common: describe
+ additional block resets
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>, dri-devel@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261202090933.3989092-2-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261202090933.3989092-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261202090933.3989092-2-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 09:22:34 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,91 +60,47 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 15/22] ARM: dts: BCM5301X: WZR-900DHP: specify switch
-To: Rosen Penev <rosenp@gmail.com>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Hauke Mehrtens <hauke@hauke-m.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
- <rafal@milecki.pl>, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org
-References: <20261121002603.25254-1-rosenp@gmail.com>
- <20261121002603.25254-16-rosenp@gmail.com>
-Content-Language: en-US
-From: =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>
-In-Reply-To: <20261121002603.25254-16-rosenp@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-W dniu 21.11.2026 o 01:25, Rosen Penev pisze:
-> Add labels to clarify which port is what.
-> 
-> Use port 5 (gmac0) as the CPU port. No MAC address is described for the
-> board, so gmac2 would get the SPROM fallback et2macaddr, which these
-> boards do not set, while gmac0 gets et0macaddr.
-> 
-> The port mapping is taken from OpenWrt.
-> 
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
-> ---
->   .../broadcom/bcm47081-buffalo-wzr-900dhp.dts  | 38 +++++++++++++++++++
->   1 file changed, 38 insertions(+)
-> 
-> diff --git a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
-> index 7655e4ff2d1c..6cb27ea2dd94 100644
-> --- a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
-> +++ b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
-> @@ -107,3 +107,41 @@ button-restart {
->   &usb3_phy {
->   	status = "okay";
->   };
-> +
-> +&srab {
-> +	status = "okay";
-> +
-> +	ports {
-> +		port@0 {
-> +			label = "lan1";
-> +		};
-> +
-> +		port@1 {
-> +			label = "lan2";
-> +		};
-> +
-> +		port@2 {
-> +			label = "lan3";
-> +		};
-> +
-> +		port@3 {
-> +			label = "lan4";
-> +		};
-> +
-> +		port@4 {
-> +			label = "wan";
-> +		};
-> +
-> +		port@5 {
-> +			label = "cpu";
-> +		};
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: display: msm: misdescribed MDSS_CORE_INT2 reset in
+  mdss-common
+--
 
-This is incorrect, please see commit 2cb156debfa4 ("ARM: dts: BCM5301X: drop pointless "cpu" labels from switch CPU ports").
+commit c267506a213b04f1a6f8cf4d3153a4fc5c38aee1
+Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
+dt-bindings: display: msm: mdss-common: describe additional block resets
 
-> +
-> +		port@7 {
-> +			status = "disabled";
-> +		};
-> +
-> +		port@8 {
-> +			status = "disabled";
-> +		};
+This commit updates the MDSS common Device Tree binding to allow a second
+reset entry for the MDSS_CORE_INT2 domain and adds the second reset to the
+SM8750 MDSS example.
 
-Same issue as in my reply to PATCH 1/22.
+> diff --git a/Documentation/devicetree/bindings/display/msm/mdss-common.ya=
+ml b/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
+> index c6305a6e03346..51ef4cc74e818 100644
+> --- a/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
+> +++ b/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
+> @@ -84,8 +84,10 @@ properties:
+>            - const: cpu-cfg
+> =20
+>    resets:
+> +    minItems: 1
+>      items:
+> -      - description: MDSS_CORE reset
+> +      - description: MDSS core reset
+> +      - description: MDSS core INT2 interrupt controller reset
 
+[Severity: Low]
+Should the second reset item be described as the second MDSS core domain
+reset rather than an interrupt controller reset?
 
-> +	};
-> +};
+As noted in the commit message and defined in
+drivers/clk/qcom/dispcc-sm8750.c, DISP_CC_MDSS_CORE_INT2_BCR resets the
+second internal MDSS core domain (paired with mdss_int2_gdsc and the
+disp_cc_mdss_mdp1_clk / disp_cc_mdss_ahb1_clk clock branches), not an
+interrupt controller.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202090933.3989=
+092-1-xiaqinghuan@mail.ustc.edu.cn?part=3D1
