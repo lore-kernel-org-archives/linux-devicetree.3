@@ -1,115 +1,116 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226175;
-	b=30vYq6VfDOj6UBwHCJiwUzG1/iTTwwiuRwopeGjWePYCvzt81vpUTWlVA9zg/j/1AbrC
-	 GWYE9yHdYgW19a/v1IkXbY4ahDk4Uz1uxaTUMPWvJyhC0qaAkVcEeM2ztzKPPU3Rm++Ni
-	 IhmgyoFTYlxXY2moInnIaizfJjaeNVkHjogSjhGEcararPTZQgMixfTP2EZrZJNvook/C
-	 6kImsoYximxsLSgAauEoFe4ma0aUm7mFFph7sfAjwirKbyC/wwt8rEpK3DLQxUStzs4ap
-	 NzJBw9R2QHrFD4yruu6qLJec5d50+u6l2cq3CrS0B4S0hEt4uy4ippajP8DLHtSGWGg==
+	t=1796226184;
+	b=Sh1FA58OQdwvwdvMkh3LgpWd3TgK/X7jcvx9A2Pj1g0dvP3tMabTnPtiF+d3iCY/R9Eh
+	 SM5NcNe/92bDvCDV3fT91mH8BgJAV1GD0J1l90BRQHvLtNah10fC0o2wo5m1Ccn5Ytbns
+	 n4yTR+e9pYBZtay3/LFFjPIUznAL85yAbnkRiVRsyUVdzka8otpG356OyKwjYrV04iBEm
+	 v3ptJcj6CEzAtZOx/N9dQpErQa7P5Md4xyAI3BaVsECs7ld/iMFU0LbrWeYlYSlJl3YRz
+	 wTAojQrEaYLhADncqHSwA0rdzLTR/EO63BEYZjGccwNXKLIchb8mZTidIeoyOQxhyRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226184;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=cbGtKJgMYGH63bn7wv5BTQigI6bfJ+SlSHLNGso0jHY=;
-	b=f/D54GIT1cZW44O0XQKUGBDQ6zVzcrzd3+iU5q6w2dOD/uIydqsk9prj3ABNdFCQ2Mo4
-	 ssslTGfEhJuu1/Eox842NVnFHZR+epvxBArDfIw03n6o/VqhZRfiGM/b9UhZJfPfNp6n6
-	 aQMRPKH5Xgw5Y/yvCI3HRmdq/DzSPd9pfPf4WZ0QUkbQnPepBXatOGIJKSfA+pgH959a0
-	 cKexyv0tK7dWXA5uPTmxcO/Fo5UvNj8O5B0lS2Aqbbs1k8PMj+7VW9zV2qJEXpDMu8Xnm
-	 1tqqq3ZeReFQcbLxdF0tKldUIXWhPMoJWspfNydxF2yDM4Y2o/aTy2m1coMfPLAxqoQ==
+	bh=V8+emnqN0hT+WBVWBCuoQBidqktWNKXNdk9O4NpfWeY=;
+	b=iWXvgkZ9ia2Xtjwytx4ldpgpt1Vcp6i8EOCw3qnl9RBw49pX2qA4pxmK5FQowch3CbY6
+	 HbcjCS28uEKG/fyyur1/LhBB2SPiPGZT+PJqEjDkgEoo9COP6aQzKpDo35XmBVaxRgRIt
+	 +ZZITUK8Sn+SmNPwCV7Z1/hYFC/HYQCdu1ONHf1tRyLCJh8Xof1mMttmkJe0ZqUPy8FzM
+	 6LzmsNzp7ky8lcNpW6oUxY0RPfV1s1qyCqPUD0JI6HoBEuw8QppVedroG4laz6CB/9H1J
+	 O+GOlL74CE1qlV9CZuAfEIuZdwZGNHwkZZPQd7DuIeiiJXgl/ZUlsWUQufSHUhmixYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=matheusmbar.com;
 	spf=pass smtp.mailfrom=matheusmbar.com;
-	dkim=pass header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b="i//eX968";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=C8Vg2S3M;
+	dkim=pass header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b=ONs68GGF;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=U4AO12Sp;
 	arc=none smtp.remote-ip=103.168.172.144
 Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C34606A338
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:42:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C34606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE606606A333
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:43:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE606606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=matheusmbar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=matheusmbar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b=i//eX968;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=C8Vg2S3M
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.phl.internal (Postfix) with ESMTP id 91429EC00AE
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:42:53 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b=ONs68GGF;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=U4AO12Sp
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.phl.internal (Postfix) with ESMTP id 2A68CEC00AE
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:43:01 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 10:42:53 -0500
+  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 10:43:01 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=matheusmbar.com;
 	 h=cc:cc:content-transfer-encoding:content-type:content-type
 	:date:date:from:from:in-reply-to:in-reply-to:message-id
 	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
-	 t=1796226173; x=1796312573; bh=cbGtKJgMYGH63bn7wv5BTQigI6bfJ+Sl
-	SHLNGso0jHY=; b=i//eX968k8yKb9RD82PypXEQwl2yXjI0+Y8gQBAlykrCmTaU
-	zhvcbe0EEDsjZEf+FtSSiSDOH5CCgYDGYOwY42fRlI6Aqy0H13w1A8pTh+TqvbvH
-	zBs9tTw/J6yldJ1PUIb+QJQz412W8w9ef/+nbwr4hTYQ85/LIrO8iIIH3uY0t0J9
-	nvK4mjWaalpKi+DUZW04PTAXnQN+ggPqB9zC3sEVoVkGdGaQTrifApNeJRuVMxBj
-	m1/kw/iMY+3qJjQp5FC5SRbqtrQrq4aP2EA183yJXUrcqXOdFp7ChThOY0xq8/ro
-	wWVgZ6iXpA7+GEs5iXExqj9Bpgp7Do/hMmDU3Q==
+	 t=1796226181; x=1796312581; bh=V8+emnqN0hT+WBVWBCuoQBidqktWNKXN
+	dk9O4NpfWeY=; b=ONs68GGFEW8JToRl8ICdUulNnKDrqg7BNuqP9EeEOd+jXwt5
+	CYK7QsvKwOyUhqYmO4lV1mz6xmgTQlAuokadechggQFgspig1ZKIhz1RfmGVKpyw
+	B0kXMHxaN5jy+A5lkvSZt8VJ/mIDjjfo/iI0nP1SshSUqB0UGsG4yRQKTH+kBlyo
+	HilZ9JDEAmpTelEajQosnLAKkPrKuy4RxXHfFGhjiY83+z1qvC9T3tGqygFyq7uz
+	4awmnp924aHtdHls2k4NVGorGgvan/QpU59KPFsaPsYkReA5M6UiG7P+a+LxBdKH
+	OQ3BhM/HUGACUx0/7WH7zxxELxrQHD/pKNJr0A==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796226173; x=
-	1796312573; bh=cbGtKJgMYGH63bn7wv5BTQigI6bfJ+SlSHLNGso0jHY=; b=C
-	8Vg2S3MmPiNz/D5jDhTEFrZ6YIvF7dv8zuRRhHl8dLgJ0TMuz9/L8FLMv2EBKXNQ
-	zeO+KWMeC+TtjcnGuoXKyr8GUBjIFuaOO9d0ELCs+0TJFRPS1cAJ5ubeb2Y2owCc
-	Yo6H6WRkPBmYl49UHmfWqhdiXbjaE7snAKmm4vOIGENkPtNSKpUEB+zumPTnZbGH
-	Z+uCaxwOGo/HgkukuDQajHh3rQvPYbg5UP/O/2+X6gQO0tDAWLsKxDmyeR5Ig1qf
-	CL+4TwPMzBSv89wrvrXGqwxGwHzdAB1eJrju2+WaNQk5SUfo839/6GMIYcLEIIM9
-	5q14HP+JAI5uySVRmTlkA==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796226181; x=
+	1796312581; bh=V8+emnqN0hT+WBVWBCuoQBidqktWNKXNdk9O4NpfWeY=; b=U
+	4AO12Sp7etUR4SKPUAhwmA0mjpT4zPlsId8Q2he+wk71hfFczvfW9dDA38yOa7ec
+	fH7W4MIppx1JgIPkf/FGO7YLF3Ix2MXimo0xUJA9DWzzfGnNgn+5hFnV+JP4CxV5
+	GkdvUvCoQdqYv7dchSYR4Tx+lmD1y8KhzEblKENRm6K4OtiV29GznD0IxMBu1Hi9
+	mUo75V8N7zPhBTeuGRoQEiI2/r0FscWb7omW6U7UEbAYkbxoadBO5tdsKlHdVp54
+	HgxvpivVJII05cZRMeFqQ+mngdGZnW3toaHq/pxWN1gvdiLrwIiqOfygFyfM4uR7
+	gSE1zklqM2S0SjBvqrRNQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=matheusmbar.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796226173; d=matheusmbar.com;
+DKIM2-Signature: i=1; m=1; t=1796226181; d=matheusmbar.com;
 	mf=PGNvZGVAbWF0aGV1c21iYXIuY29tPg==;
 	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:H15sgaomAjSeq1BNecsym4P1gMSGJaoVp34APIxAePkEmEY
-	lacTrDs2buUuklNYAENygeeGabjvYkgHBPfoO1KgXmEJg8CcgXfzXEJUCQDUirW1
-	2+PzL+YakEfKLMlqxtRnZoBsIbg6MpA9KyHFnOIydFwBZjzNj/UsUTQwWMobj3W0
-	TNxlPh1GDk+erRusmdhIH2995sa1uNZji1ocldbMiw/DXGCv+XrB6o3n1EhkOe16
-	6ZWZZJ87rweskshkJoNzDD9RMfRIeKv/ILpDHaxiY2ySGDytN6z5J92d0DKdkcss
-	ZpJ4dAvg7PnolffnYSoSauqQmwd24+7ZWXQ1mAg==;
+	s=fm3:rsa-sha256:gHzuN3pmwtCzbFjuBc8WMRp2qImENZYi2Q4pkFP+IPHKEWU
+	AjFXliAPu8rH2bunzNzg83ndfmhdhFVY/A+jRDC10IRT/SJhyU9nHPREEyWuwZFc
+	qnj4bKub6d9piPSYaKYChyGYe2MnxHfQeP8BgzQHb6/UpRhxRKoCXQS1Ga5S/RAC
+	OW+qP3hZMJKnM4eqcr/28jNoigU8vnfMDbOVN/zsKudZVxac5ShwvXSsEAB+vCFi
+	UmZr32yOXXyT1CpqKWVwbrJrYTnuo1uFAlLq+DqtPVCTno7CcMy6XCndneCaVazv
+	KsGAangNE5h1njX2lxMc/WoYlbZQudLZ+B4YJ+Q==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:WM5/W955KHE0UD33PLm6ZeEaUT3B9t3fYVKrmQAA/PI=:cxl6trKqP4ri9aKRWZZqKuTt0ZH2a8ZRWEddlOMUqHY=;
-X-ME-Sender: <xms:fTwQa5CGcwqHrVtyhfT7AQdg22UQa61senKEsETyxDRTErZzSPVyjQ>
-    <xme:fTwQa9gi2AM45G3u1hmbDjlUetZBScuFmoK9UaWdCUqzzgP9jLNWPqSbEkzdJjF7f
-    mmTKRyP3KedcO4wQ9bXnK-rLgfCwZN5k-CYb1O79nkRvM7CJktMe9KC>
-X-ME-Received: <xmr:fTwQa_ZONdWVHdjR1JMrXmWZV79MPtCw0Yp1mL1jclDI1KxJrDwm6Zwpb3KZO5M>
-X-ME-Proxy-Cause: dmFkZTEk69G+5XqkYXqSPLeUqksi14Zsx8RXYlA/uR3Hd0cOtq76ZCP3KCFjl3jPtHbDhk
-    iq1qyRrNAR38UR05N2uvaA3tt3IcArNuaZT1J1us1cPtv5XfY7AbQjwgeTWF6igEt7Sgp8
-    Uk8SWUGBjvRNx34bZd+DRo9Mnu4xZ5MUNEb1bJRh3HqRcKBJwB99AOvQRauMk3j6pLk+bf
-    RSgQJl7RSJ48KVSyBBG5xf+Q2NfvYO0L5g4tu7V3AuASoxC9Sy0C2xkocWpqGU3cCGSJ7H
-    gvKNFBZPFeHomitq/ZSNUzvsK/caIctIULn/8zZEMyZlMj+/VX0VvWxuLQTFgu3nbm/mKx
-    M8JyunNF/TAd3aOjmGFqK2Ca1BG5fDmx2BtjfuOCg7hZBWMNtt3ucBLOK4issie24YQVb+
-    RyGMXPfQtdvLv2H68PzOZDthQaKG9B9A5XpNubinkNVYSvauwUhvtqqCM2uxsAwPsVVLuc
-    NT3K/GkFBxyB4VM30MqQnVh4E9rnEEvUL7gjdP0zxI0sSSHenn4LqyW6GPlH4aO2Lquu2l
-    SEUxadTQxp4SWmaS9S9OApBWNe7yVmgbINyCalq3g0SEMQ/ImUzfju8jyReX3LbHyS1qpf
-    IMNMkl3YTxD0qOokV+L3Obph7agveh8ckk2ZuwOJoxg7qX3Vn6samLQYrP9Q
-X-ME-Proxy: <xmx:fTwQa2mz3Y0QigmeIiItuXmYna8jp7_ZRQ0k6eLMloOS7tlbCBgvUw>
-    <xmx:fTwQa9h73JLNmI7-1WB4HEbhNb4UjCyfV4OVPn95-PifTokA1TGYKA>
-    <xmx:fTwQawRRvXzt9rO2rzCmDS1TyMleEKKfmtL1AYUXLJk-ZmG1KuCaxQ>
-    <xmx:fTwQa2ZaY1IOzOKXmflLksLkRDK6ig_WuGQlj_bfz0HAoxF1qEDmUA>
-    <xmx:fTwQazluP7qXBSlLTLNLu_aIlDY1kyb8BL2qO57DxqpcazTlZQl5ItZG>
+Message-Instance: m=1; h=sha256:niSo+aMMrblukYISofqBAwA3MO8PLrtWSwX3VIOn9Gg=:1sBej5odV0oiEPC164/hTzfa65s1zEuc1arJhxRSUcw=;
+X-ME-Sender: <xms:hDwQa3Dro3wrjFJRBPWG3Z6jRFefuF7rn6TJnmJkSW1bpsmi164Cbg>
+    <xme:hDwQa5axdnmHuL7kSlBQ61N6nnIz77XmHvXcwOFQEpWBV4vaoRaSIPzoZlCXY2MLa
+    -5jbxUUzgz1-yFUUXPqAefgR1hIzZ101MybifviG6jyExjXxB04T_4>
+X-ME-Received: <xmr:hDwQa_l7KfV5f210HSPmM5j5w6ouHJBiDIG2asGbpxwy2yIjqoabUhQpwrIWMts>
+X-ME-Proxy-Cause: dmFkZTE2NmWmSwNF1Klf5caeJy5dfRsAFk6wPkn4gO/4y+v5Ub/W7lTzPVT++shUdrtS2I
+    Tqv3zxjzdKlW/ztdDTnvhqI1jbrVEttpiGn5jigV0cUJhC2v6iZ77iGlERgCgnaqzbLeHL
+    9CRwBYv1wRirs7pnyJLOHcr3Xw35rBdykN/nwntvl8SHq9TNeSNjZFJV47El0+VqcWFnEi
+    uI/AqrScW0KbANQxhVo3k6OJLwKvU0c2vu9+UfiP4P3p3yXGJvIUczouNmeZVvfQGzBI2F
+    ky7DcCvzrFAtxGR2mjHXKxI0E/rYw8JkjvFoeO0KNuuC9UiVESmNZlqmFnGzFvngf9WtYX
+    eqdRAq8+Cake/vDhXqRuJnX8eJfUt5c0wi/xFgJe6HPZ4MWKoH67EznrWIUXrpOmi/R9fA
+    66Pky4T5gB3KNX2dQLrL+xyTUDPDnwBpiD2as9SJpPZYUtCFY3/t16rbPPxpxvjHhvFgzp
+    X8cbNQpOIR2dA/YWAxmIzkVfpBX65PiplppNBF1qud3xzRNsbe9bJnsCx+3rgP38e0DLBa
+    ZlGunFgOIuBE6faeCEyaTddWuwDhThoJ6KgPbPfi04k92dlFlU6LyNdmmqKbEUpPvm285f
+    y1srdIBfZFnZj3cvyW4ue7RiwX8qpbJpiT7pNbtKHXB80UcrtXsLY3vgM6DA
+X-ME-Proxy: <xmx:hDwQa-rpyJxzac74KEpL6yovp--hv8Dg-o-JoqnFu1J6Kp5ww5jrwA>
+    <xmx:hTwQaxAOvZv-nSpdWP1cwTCK7G72PkZnEV-Byc1qPgPOwVO9EhomPw>
+    <xmx:hTwQaxGajzOL38UUWQXfXgQp3ZoRRC9mfRNAQFWYnttDsAvHdKDqDg>
+    <xmx:hTwQa711xgTk6ucLBp9VJJcpdBTNcPYD9orhPWU5HpdFueZ_6qfuKw>
+    <xmx:hTwQa-9Mie8fvweKno6RG_hFfTlaIhasBI5stTSSbbedTIwI59n5UzKG>
 Feedback-ID: i91de4862:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 10:42:45 -0500 (EST)
+ 2 Dec 2026 10:42:54 -0500 (EST)
 From: Matheus Barbosa <code@matheusmbar.com>
-Date: Wed, 02 Dec 2026 12:42:18 -0300
-Subject: [PATCH 1/4] dt-bindings: arm: ti: Add Aquila AM69 with Lotus board
+Date: Wed, 02 Dec 2026 12:42:19 -0300
+Subject: [PATCH 2/4] arm64: dts: ti: k3-am69-aquila: Add GPIO pingroups for
+ the Lotus Carrier Board
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -121,7 +122,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-am69-aquila-v1-1-b0cc598db8e1@toradex.com>
+Message-Id: <20261202-am69-aquila-v1-2-b0cc598db8e1@toradex.com>
 References: <20261202-am69-aquila-v1-0-b0cc598db8e1@toradex.com>
 In-Reply-To: <20261202-am69-aquila-v1-0-b0cc598db8e1@toradex.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -129,39 +130,108 @@ To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
 Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Matheus Barbosa <matheus.barbosa@toradex.com>
+ linux-kernel@vger.kernel.org, Matheus Barbosa <matheus.barbosa@toradex.com>, 
+ Leonardo Costa <leonardo.costa@toradex.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796226155; l=1063;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796226155; l=3128;
  i=matheus.barbosa@toradex.com; s=20261126; h=from:subject:message-id;
- bh=hy+BZki5g2SIvz+PQ8K5MHj0Nzdo2Dk9SCHy5rdpksg=;
- b=VBR0UPenPa70cPGPIsR9nCceFg2+iQnsjivvul+iOIWzv0uxoMLNLQ2+D0AhuKp10jfHlmsro
- SxsY/4aaLwGDxLu8gUcmFhIiw91aB58SrrmCYp6Y1cydHepMKyFOnG7
+ bh=l3jqsBuuz2FfelMud/7g54z8AOuYe2YTIUjeMr3PsTU=;
+ b=SSAGQKboa2v3ukX5X0LqKi2ACh9MTVE4OdDvX6ZE9HDH2agR4uUo6dQuecdg1GVnhr2VEKsBH
+ yXlGlWmXUe7CmWtL5FP4ukQkGl+jgBtSeDoj/dmuxKUfy3WPEj0h0OU
 X-Developer-Key: i=matheus.barbosa@toradex.com; a=ed25519;
  pk=nbRbrhyVEeV4PdOEJwdbmmXZlxYfdmLcWcWWHCJsIbQ=
 
 From: Matheus Barbosa <matheus.barbosa@toradex.com>
 
-Add the Lotus Carrier Board mated with the Toradex Aquila AM69.
+The PWM_4_DP and I2S_1_* signal pins, except for I2S_1_BCLK, are used as
+GPIOs for SFP+ low-speed signals on boards which contain an SFP+ cage.
 
-Link: https://www.toradex.com/computer-on-modules/aquila-arm-family/ti-am69
-Link: https://www.toradex.com/products/carrier-board/lotus
+The I2S_1_BCLK pin (AQUILA_B20) is used as an Isolated Digital IO readback
+on the Lotus Carrier Board.
+
+Add pingroups muxing those pins to their GPIO functions.
+
+Co-developed-by: Leonardo Costa <leonardo.costa@toradex.com>
+Signed-off-by: Leonardo Costa <leonardo.costa@toradex.com>
 Signed-off-by: Matheus Barbosa <matheus.barbosa@toradex.com>
 ---
- Documentation/devicetree/bindings/arm/ti/k3.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi | 42 ++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/ti/k3.yaml b/Documentation/devicetree/bindings/arm/ti/k3.yaml
-index 9a0d62234058..99894be6e9f8 100644
---- a/Documentation/devicetree/bindings/arm/ti/k3.yaml
-+++ b/Documentation/devicetree/bindings/arm/ti/k3.yaml
-@@ -187,6 +187,7 @@ properties:
-           - enum:
-               - toradex,aquila-am69-clover   # Aquila AM69 Module on Clover Board
-               - toradex,aquila-am69-dev      # Aquila AM69 Module on Aquila Development Board
-+              - toradex,aquila-am69-lotus    # Aquila AM69 Module on Lotus Board
-           - const: toradex,aquila-am69       # Aquila AM69 Module
-           - const: ti,j784s4
+diff --git a/arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi b/arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi
+index caedff90365d..c2410fa3d23e 100644
+--- a/arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi
++++ b/arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi
+@@ -278,6 +278,13 @@ J784S4_IOPAD(0x034, PIN_INPUT, 7) /* (AJ34) PMIC_WAKE0n.GPIO0_13 */ /* AQUILA B4
+ 		>;
+ 	};
  
++	/* Aquila PWM_4_DP as GPIO */
++	pinctrl_pwm4_dp_gpio: main-gpio0-16-default-pins {
++		pinctrl-single,pins = <
++			J784S4_IOPAD(0x040, PIN_INPUT, 7) /* (AF37) MCASP0_AXR0.GPIO0_16 */ /* AQUILA B58 */
++		>;
++	};
++
+ 	/* Aquila GPIO_02 */
+ 	pinctrl_gpio_02: main-gpio0-17-default-pins {
+ 		pinctrl-single,pins = <
+@@ -299,6 +306,20 @@ J784S4_IOPAD(0x054, PIN_INPUT, 7) /* (AD37) MCASP2_ACLKX.GPIO0_21 */ /* AQUILA B
+ 		>;
+ 	};
+ 
++	/* Aquila I2S_1_D_OUT as GPIO */
++	pinctrl_i2s1_d_out_gpio: main-gpio0-26-default-pins {
++		pinctrl-single,pins = <
++			J784S4_IOPAD(0x068, PIN_INPUT, 7) /* (AE38) MCAN0_RX.GPIO0_26 */ /* AQUILA B22 */
++		>;
++	};
++
++	/* Aquila I2S_1_SYNC as GPIO */
++	pinctrl_i2s1_sync_gpio: main-gpio0-27-default-pins {
++		pinctrl-single,pins = <
++			J784S4_IOPAD(0x06c, PIN_INPUT, 7) /* (AJ37) MCAN1_TX.GPIO0_27 */ /* AQUILA B21 */
++		>;
++	};
++
+ 	/* Aquila USB_1_INT# */
+ 	pinctrl_usb1_int: main-gpio0-28-default-pins {
+ 		pinctrl-single,pins = <
+@@ -313,6 +334,13 @@ J784S4_IOPAD(0x074, PIN_INPUT, 7) /* (AC33) MCAN2_TX.GPIO0_29 */ /* AQUILA D25 *
+ 		>;
+ 	};
+ 
++	/* Aquila I2S_1_MCLK as GPIO */
++	pinctrl_i2s1_mclk_gpio: main-gpio0-30-default-pins {
++		pinctrl-single,pins = <
++			J784S4_IOPAD(0x078, PIN_INPUT, 7) /* (AH37) MCAN2_RX.GPIO0_30 */ /* AQUILA B24 */
++		>;
++	};
++
+ 	/* Aquila GPIO_18_DSI_1 */
+ 	pinctrl_gpio_18_dsi_1: main-gpio0-31-default-pins {
+ 		pinctrl-single,pins = <
+@@ -369,6 +397,20 @@ J784S4_IOPAD(0x0c0, PIN_INPUT, 7) /* (AD38) MCASP1_AXR0.GPIO0_48 */ /* AQUILA B1
+ 		>;
+ 	};
+ 
++	/* Aquila I2S_1_D_IN as GPIO */
++	pinctrl_i2s1_d_in_gpio: main-gpio0-49-default-pins {
++		pinctrl-single,pins = <
++			J784S4_IOPAD(0x0c4, PIN_INPUT, 7) /* (AD36) ECAP0_IN_APWM_OUT.GPIO0_49 */ /* AQUILA B23 */
++		>;
++	};
++
++	/* Aquila I2S_1_BCLK as GPIO */
++	pinctrl_i2s1_bclk_gpio: main-gpio0-50-default-pins {
++		pinctrl-single,pins = <
++			J784S4_IOPAD(0x0c8, PIN_INPUT, 7) /* (AJ32) EXT_REFCLK1.GPIO0_50 */ /* AQUILA B20 */
++		>;
++	};
++
+ 	/* Aquila SD_1_PWR_EN */
+ 	pinctrl_sd1_pwr_en: main-gpio0-52-default-pins {
+ 		pinctrl-single,pins = <
 
 -- 
 2.53.0
