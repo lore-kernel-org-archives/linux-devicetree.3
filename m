@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796229528;
-	b=jkXuC3gKJKtdWeZi+jP24B83j56DqlxIkKd222vsrcE6pmJ3JsDOtan+6kJxDAgMY5CG
-	 VctV3pX8XNMIDP2/45LMgkXQ38XYuqWzo2S9K+bokKdhmuIU/Oqcww374z98uStsnK9XS
-	 3QBne6nJtFWTOI+zU05kEORYwazwvb0hrZhQybtLjpXVsMICr/5r2E+R9QBVnn1eIJXcE
-	 EwSPONSIzUmUYC2wFDTXSjTHXyUy1mMNgy+VfADDz5fbtaC2HS5NJ1fP9gPtz1mPsZE8S
-	 KsYVDEBm34ZPxoj2fOfacwzFYy+1Jxg8ygl5NLH5CilZglZOLt2izw5xPSMehWsdC0A==
+	b=1wEHNZDdkBknylu60hF12HzK0Ilnoo6aBOo+hLYz9XuAddkRySPEMVt21me+nSy0/0XZ
+	 ea9sB1W13kSjJRvXTyLgujoE6Kaup4oUsAhw8XvUUgT644fr8DW86OKa5AF+UdQziv8rv
+	 3m/DuMjq8PcfM0VrCFn8ib5srjvEbJqF6m6xExnjDgglarz83AZPJwKEkBuUcI5LPa+c2
+	 /s5omKq2du+P6N9Bic5//Nihfk8e7ev2icuU49aV5VsLFYET1671v0w2Ey0nLXx2K88Rn
+	 506jy8TTx9hCLET/FTKfB7UFt+UUocp7vwW/yyeZjMMA+vqyYAwp87tEToUEQMNmemA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796229528;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
+	h=DMARC-Filter:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
 	 X-CM-SenderInfo;
-	bh=bRn0Le3yFMaWv6y6Uj5nHtrxxBTNuDev7CEenOlcGWA=;
-	b=wVjvJ1u4LmnOINobvQzzoU5sxuT0HW2pIIEureU1VvoiYysEyaKRHm5x1n5Tpsj3ThAL
-	 7Z8Kr85wwwF3q6CBr4a6P1RZycggWj3e8vz8HPtJErkcY24lay91wRHAyhPx9Ni0tSGZt
-	 WLnLSkm5NEDmvsQHy+ysEeyfG+kI9Ge9F2PxMBNlzZc3TQI7F26D8mDwE3tAtFMH4rKVq
-	 mO/cFYLxa7IVL++qN4zSWxCZgBBr1Jy49uCBnmrEpDhO8M+qgxXd1Htj2b4tfq0cZ/PIm
-	 gzMbw6EmAx010FYfF9tVKjloBOzDQO+g5Otnhu27PSJQNuVRj2XNigcRCff6U5Cf6Yw==
+	bh=VXFMKz8zn7pZy3xRDv8QWjQwWW+6Sqv12Rya9/ukbMI=;
+	b=13wnGFmiev4WjB5keo+V149jWFzx1sux2TnOyVECI/Q4JqYvtZ2OmuMGpNhtCCisj6U/
+	 h+HjkDy0iVk6ws5SJKBK6CS8P9Lh8j7/7cjywue8ElNhzqZsAOxWrU1Yq9E5tRARGxYPn
+	 7rUdAb6CKnLyU4LZEKJ038ESLEVT86PFwRbKkbP9Vz95TAQmTbGfMhJgJ2NuSDqyB6Ev9
+	 2nH/zJa3zOY6MYQOWLThmgIZ6h+4bNYZ8noaq6lH6pmrmoZ6qhvPtZ3bxi/JsaNDJnc6i
+	 7w+7t94oB29xxR+rr2rkWhY1gB269a8TuD47Xjuh6+5xVuGYVdTt+Z3S6p+0LLJyJVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iscas.ac.cn;
 	spf=pass smtp.mailfrom=iscas.ac.cn;
@@ -26,17 +26,18 @@ Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0039D606A31A;
-	Wed,  2 Dec 2026 16:38:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0039D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878A6606A325;
+	Wed,  2 Dec 2026 16:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 878A6606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
 Received: from edelgard.fodlan.icenowy.me (unknown [120.85.98.99])
-	by APP-05 (Coremail) with SMTP id zQCowABH4rd1SRBr2nZwAg--.8009S4;
-	Thu, 03 Dec 2026 00:38:17 +0800 (CST)
+	by APP-05 (Coremail) with SMTP id zQCowABH4rd1SRBr2nZwAg--.8009S2;
+	Thu, 03 Dec 2026 00:38:15 +0800 (CST)
 From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Date: Thu, 03 Dec 2026 00:38:11 +0800
-Subject: [PATCH v6 2/2] phy: add a driver for T-Head TH1520 USB PHY
+Subject: [PATCH v6 0/2] phy: add support for TH1520 USB PHY
+Date: Thu, 03 Dec 2026 00:38:09 +0800
+Message-Id: <20261203-b4-th1520-usb-phy-v6-0-2f78f81d6d78@iscas.ac.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -48,9 +49,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-b4-th1520-usb-phy-v6-2-2f78f81d6d78@iscas.ac.cn>
-References: <20261203-b4-th1520-usb-phy-v6-0-2f78f81d6d78@iscas.ac.cn>
-In-Reply-To: <20261203-b4-th1520-usb-phy-v6-0-2f78f81d6d78@iscas.ac.cn>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Oyw6CMBREf8V07SW3LxRX/odx0ZYLrYtiKBKQ8
+ O8CutDE5UlmzszEErWBEjvtJtZSH1Jo4gL5fsecN7EmCOXCTKDIORc5WAWd51ogPJKFux9BOtI
+ yLzR32rCld2+pCsPmvFzfnB72Rq5bRWvCh9Q17biN9mrNffwo8ciVUhkvjhIPHDg8PcV6CLEuz
+ TkkZ1JmXOYiW829/upK/POt14AgJBrU9kDaVr+OeZ5fzc07ZwIBAAA=
+X-Change-ID: 20261126-b4-th1520-usb-phy-3ce536951c5a
 To: Vinod Koul <vkoul@kernel.org>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
  Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -60,278 +63,91 @@ To: Vinod Koul <vkoul@kernel.org>,
  Philipp Zabel <p.zabel@pengutronix.de>
 Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
- Icenowy Zheng <zhengxingda@iscas.ac.cn>, Drew Fustini <fustini@kernel.org>, 
+ Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Drew Fustini <fustini@kernel.org>, 
  Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 X-Mailer: b4 0.15.0
-X-CM-TRANSID:zQCowABH4rd1SRBr2nZwAg--.8009S4
-X-Coremail-Antispam: 1UD129KBjvJXoW3GrykCw4kJFW8KFWxWFW5trb_yoW3GFWDpa
-	nxAFWFyr1ktFsFgw4fJr1UCFWSqay2ya4aqry7G3WfZa43tryrWayDWFW5Zryvvrs7uryf
-	tr95GFy2kF1UG37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmj14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
-	x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
-	ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2AI
-	xVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20x
-	vE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xv
-	r2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04
-	v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
-	6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7
-	AF67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE
-	2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcV
-	C2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kfnx
-	nUUI43ZEXa7VUbH5lUUUUUU==
+X-CM-TRANSID:zQCowABH4rd1SRBr2nZwAg--.8009S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uryDuw1rArWfAryxCryUZFb_yoW8Kryfpa
+	yfGr4Fyr4DtF9Ika1fGr1xCa4Sk3Z3Xry3JryxGw1rZa15uF18Z3s0kF45Zr4DGrs7Z3yU
+	Ka45WF1fuF1IyrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9014x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0
+	I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r
+	4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628v
+	n2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7x
+	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
+	67AF67kF1VAFwI0_GFv_WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCw
+	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1x
+	MIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIda
+	VFxhVjvjDU0xZFpf9x0pRHUDLUUUUU=
 X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 
-The USB PHY on T-Head TH1520 SoC is a Synopsys USB 3.0 FemtoPHY, with
-some PHY parameters exported as another system controller along with it.
+This patchset is split from the "Add TH1520 USB support" patchset,
+with only the PHY binding/driver part.
 
-A few PHY parameters have unusable defaults. Add a driver that programs
-them before releasing the PHY from reset in addition to
-clock/reset/regulator management.
-
-Reviewed-by: Drew Fustini <fustini@kernel.org>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 ---
- drivers/phy/Kconfig                |   1 +
- drivers/phy/Makefile               |   1 +
- drivers/phy/thead/Kconfig          |  11 +++
- drivers/phy/thead/Makefile         |   2 +
- drivers/phy/thead/phy-th1520-usb.c | 176 +++++++++++++++++++++++++++++++++++++
- 5 files changed, 191 insertions(+)
+Changes in v6:
+- Removed `binding for` in the binding commit's subject per Sashiko
+  suggestion.
+- Removed Kconfig dependency on RESET_CONTROLLER as suggested by
+  Philipp.
+- Link to v5: https://patch.msgid.link/20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn
 
-diff --git a/drivers/phy/Kconfig b/drivers/phy/Kconfig
-index 105fbe408aa25..55c058e2d96ea 100644
---- a/drivers/phy/Kconfig
-+++ b/drivers/phy/Kconfig
-@@ -201,6 +201,7 @@ source "drivers/phy/st/Kconfig"
- source "drivers/phy/starfive/Kconfig"
- source "drivers/phy/sunplus/Kconfig"
- source "drivers/phy/tegra/Kconfig"
-+source "drivers/phy/thead/Kconfig"
- source "drivers/phy/ti/Kconfig"
- source "drivers/phy/xilinx/Kconfig"
- 
-diff --git a/drivers/phy/Makefile b/drivers/phy/Makefile
-index c6dd02003bbe9..8bf431454dcea 100644
---- a/drivers/phy/Makefile
-+++ b/drivers/phy/Makefile
-@@ -53,5 +53,6 @@ obj-$(CONFIG_GENERIC_PHY)		+= allwinner/	\
- 					   starfive/	\
- 					   sunplus/	\
- 					   tegra/	\
-+					   thead/	\
- 					   ti/		\
- 					   xilinx/
-diff --git a/drivers/phy/thead/Kconfig b/drivers/phy/thead/Kconfig
-new file mode 100644
-index 0000000000000..22717ae80ca40
---- /dev/null
-+++ b/drivers/phy/thead/Kconfig
-@@ -0,0 +1,11 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+config PHY_TH1520_USB
-+	tristate "USB PHY driver for T-Head TH1520 SoC"
-+	depends on ARCH_THEAD || COMPILE_TEST
-+	depends on COMMON_CLK
-+	depends on HAS_IOMEM
-+	depends on OF
-+	select GENERIC_PHY
-+	select REGMAP_MMIO
-+	help
-+	  Enable support for the USB PHY on the T-Head TH1520 SoC.
-diff --git a/drivers/phy/thead/Makefile b/drivers/phy/thead/Makefile
-new file mode 100644
-index 0000000000000..5b459bc7004bd
---- /dev/null
-+++ b/drivers/phy/thead/Makefile
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+obj-$(CONFIG_PHY_TH1520_USB) += phy-th1520-usb.o
-diff --git a/drivers/phy/thead/phy-th1520-usb.c b/drivers/phy/thead/phy-th1520-usb.c
-new file mode 100644
-index 0000000000000..01140c361450a
---- /dev/null
-+++ b/drivers/phy/thead/phy-th1520-usb.c
-@@ -0,0 +1,176 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2026 Institute of Software, Chinese Academy of Sciences (ISCAS)
-+ *
-+ * Authors:
-+ * Icenowy Zheng <zhengxingda@iscas.ac.cn>
-+ */
-+
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/phy/phy.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/reset.h>
-+
-+#define USB_SYSCON_OFFSET		0xf000
-+
-+/* All the below registers are in the USB syscon region */
-+#define USB_SSP_EN			0x34
-+#define USB_SSP_EN_REF_SSP_EN		BIT(0)
-+
-+#define USB_SYS				0x3c
-+#define USB_SYS_COMMONONN		BIT(0)
-+
-+/* The last register according to the manual */
-+#define USB_TEST_REG3			0x5c
-+
-+struct th1520_usb_phy {
-+	struct phy *phy;
-+	struct regmap *regmap;
-+	struct clk *ref_clk;
-+	struct reset_control *phy_reset;
-+};
-+
-+static int th1520_usb_phy_init(struct phy *phy)
-+{
-+	struct th1520_usb_phy *th1520_phy = phy_get_drvdata(phy);
-+	int ret;
-+
-+	ret = clk_prepare_enable(th1520_phy->ref_clk);
-+	if (ret)
-+		return ret;
-+
-+	ret = reset_control_assert(th1520_phy->phy_reset);
-+	if (ret)
-+		goto err_disable_clk;
-+
-+	/*
-+	 * Do some initial PHY setup:
-+	 * - Set COMMONONN to allow the PHY to automatically power down.
-+	 * - Set REF_SSP_EN to enable feeding reference clock to SuperSpeed PHY
-+	 *   clock PLL.
-+	 */
-+	regmap_set_bits(th1520_phy->regmap, USB_SYS, USB_SYS_COMMONONN);
-+	regmap_set_bits(th1520_phy->regmap, USB_SSP_EN, USB_SSP_EN_REF_SSP_EN);
-+
-+	ret = reset_control_deassert(th1520_phy->phy_reset);
-+	if (ret)
-+		goto err_disable_clk;
-+
-+	fsleep(10);
-+
-+	return 0;
-+
-+err_disable_clk:
-+	clk_disable_unprepare(th1520_phy->ref_clk);
-+	return ret;
-+}
-+
-+static int th1520_usb_phy_exit(struct phy *phy)
-+{
-+	struct th1520_usb_phy *th1520_phy = phy_get_drvdata(phy);
-+
-+	reset_control_assert(th1520_phy->phy_reset);
-+	clk_disable_unprepare(th1520_phy->ref_clk);
-+
-+	return 0;
-+}
-+
-+static const struct phy_ops th1520_usb_phy_ops = {
-+	.init		= th1520_usb_phy_init,
-+	.exit		= th1520_usb_phy_exit,
-+	.owner		= THIS_MODULE,
-+};
-+
-+static const struct regmap_config phy_regmap_config = {
-+	.reg_bits = 32,
-+	.val_bits = 32,
-+	.reg_stride = 4,
-+	.max_register = USB_TEST_REG3,
-+};
-+
-+static int th1520_usb_phy_probe(struct platform_device *pdev)
-+{
-+	struct phy_provider *phy_provider;
-+	struct device *dev = &pdev->dev;
-+	struct th1520_usb_phy *th1520_phy;
-+	struct reset_control *bus_reset;
-+	struct clk *bus_clk;
-+	void __iomem *base;
-+	int ret;
-+
-+	th1520_phy = devm_kzalloc(dev, sizeof(*th1520_phy), GFP_KERNEL);
-+	if (!th1520_phy)
-+		return -ENOMEM;
-+
-+	base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	th1520_phy->ref_clk = devm_clk_get(dev, "ref");
-+	if (IS_ERR(th1520_phy->ref_clk))
-+		return PTR_ERR(th1520_phy->ref_clk);
-+
-+	/* Enable the bus clock and leave it that way */
-+	bus_clk = devm_clk_get_enabled(dev, "bus");
-+	if (IS_ERR(bus_clk))
-+		return PTR_ERR(bus_clk);
-+
-+	/* De-assert the bus reset and leave it that way */
-+	bus_reset = devm_reset_control_get_exclusive_deasserted(dev, "bus");
-+	if (IS_ERR(bus_reset))
-+		return PTR_ERR(bus_reset);
-+
-+	th1520_phy->phy_reset = devm_reset_control_get_exclusive(dev, "phy");
-+	if (IS_ERR(th1520_phy->phy_reset))
-+		return PTR_ERR(th1520_phy->phy_reset);
-+
-+	/*
-+	 * Schematics of several boards (Lichee Module 4A/Milk-V Meles) describe
-+	 * this power rail as always-on.
-+	 */
-+	ret = devm_regulator_get_enable(dev, "avdd33-usb3");
-+	if (ret)
-+		return ret;
-+
-+	th1520_phy->regmap = devm_regmap_init_mmio(dev,
-+						   base + USB_SYSCON_OFFSET,
-+						   &phy_regmap_config);
-+	if (IS_ERR(th1520_phy->regmap))
-+		return dev_err_probe(dev, PTR_ERR(th1520_phy->regmap),
-+				     "Failed to init regmap\n");
-+
-+	th1520_phy->phy = devm_phy_create(dev, dev->of_node, &th1520_usb_phy_ops);
-+	if (IS_ERR(th1520_phy->phy))
-+		return dev_err_probe(dev, PTR_ERR(th1520_phy->phy),
-+				     "Failed to create PHY\n");
-+
-+	phy_set_drvdata(th1520_phy->phy, th1520_phy);
-+
-+	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
-+
-+	return PTR_ERR_OR_ZERO(phy_provider);
-+}
-+
-+static const struct of_device_id th1520_usb_phy_of_table[] = {
-+	{ .compatible = "thead,th1520-usb-phy" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, th1520_usb_phy_of_table);
-+
-+static struct platform_driver th1520_usb_phy_driver = {
-+	.driver = {
-+		.name = "th1520-usb-phy",
-+		.of_match_table = th1520_usb_phy_of_table,
-+	},
-+	.probe = th1520_usb_phy_probe,
-+};
-+
-+module_platform_driver(th1520_usb_phy_driver);
-+
-+MODULE_DESCRIPTION("T-Head TH1520 USB PHY driver");
-+MODULE_LICENSE("GPL");
+Changes in v5:
+- Removed the platform device pointer in the PHY data struct as it's
+  never used.
+- Added Drew's and Manivannan's R-b to the driver.
+- Link to v4: https://patch.msgid.link/20261103081444.1983071-1-zhengxingda@iscas.ac.cn
 
--- 
-2.56.0
+Changes in v4:
+- Added Conor's R-b to the binding.
+- Make exit callback always success to prevent PHY state machine desync
+  with clk/rst state as suggested by Sashiko.
+- Re-wrap some comments targetting full 80 columns.
+- Use dev_err_probe for PHY creation error handling, to prevent spamming
+  the kernel log with -EPROBE_DEFER.
+
+Changes in v3:
+- Re-add avdd33-usb3-supply to the required DT properties list.
+- Add reg to the required DT properties list, as this is a MMIO
+  peripheral.
+- Use fsleep() to replace udelay(), and add proper inclusion of
+  linux/delay.h for this function. (fsleep() suggested by Drew and
+  inclusion suggested by Sashiko)
+- Adapt Drew's suggestion on the wording of the commit message's 2nd
+  paragraph.
+
+Changes in v2:
+- Lifted avdd33-usb3-supply from required DT properties list.
+- Removed unreferenced register names.
+- Changed the behavior to leaving bus clock on instead of binding it to
+  the regmap.
+- Removed early return for reset deassert failure in phy exit callback.
+- Tweaked the Kconfig item (removed default value and added "select
+  REGMAP_MMIO).
+
+---
+Icenowy Zheng (2):
+      dt-bindings: phy: add T-Head TH1520 USB PHY
+      phy: add a driver for T-Head TH1520 USB PHY
+
+ .../bindings/phy/thead,th1520-usb-phy.yaml         |  75 +++++++++
+ drivers/phy/Kconfig                                |   1 +
+ drivers/phy/Makefile                               |   1 +
+ drivers/phy/thead/Kconfig                          |  11 ++
+ drivers/phy/thead/Makefile                         |   2 +
+ drivers/phy/thead/phy-th1520-usb.c                 | 176 +++++++++++++++++++++
+ 6 files changed, 266 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261126-b4-th1520-usb-phy-3ce536951c5a
+
+Best regards,
+--  
+Icenowy Zheng <zhengxingda@iscas.ac.cn>
 
