@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796220328;
-	b=sIBNQHjRDpyd3broDkSZX4A/cDlGKsf/YRHe6M+w5Z6WV3p3w4hlcu7VWIsKGd1pe6au
-	 FWK3R5CGTjJ8DTpEe+dJ4hJsoKe5Tgm0o+sfp6QFGE94NK0jKIEbs+dUEqdqxF3ekksj+
-	 UBj3CKvEeCt82TeYaIec5oXhGI2Zw2dkAd6sSprNZXgmTl7+0mzFMNuX6VVJnVZ75rlDk
-	 3Wf5tj2EWjLb/A7Gi4wxO7hVNtE4If/241gyOT9fYL68lP+2GCcTwa3i4Ybz7Tdoh3+nZ
-	 UOANs0zCUEKnJLDa3X5V8aMcEso/4eZH+jtmn2QG41ADv//78QdjNJlxMbbHQgrv5fA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220328;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zFxMfAgigZZqkYiW24xewli4gHWzIeKCMQy9uK/CteE=;
-	b=4BRelIQNDcqAjFZhbcyA0laX9ku4b5SyaKVk808BEZFtAjMmnYXjcKJ9iXhvmNzQ3xwf
-	 nFDzfygQ28oEIFuSgF/ybN9HFOWEiwJGX4LfzhX2H62CQej8qfoqHKyWFweWaHimpoBVG
-	 ZMXCe6e5IHr6xWxJZsmp+0T8ApXp0f6TcXGyOeda1wj7YM2xoIjxo69ssIyH9kbj913s7
-	 vAx4z2UPkI+uYYlPQHXt20vmTsHo1cJHoOJ/WQCFuuwJgVgWn1rs0Bksc6yo645NPC3PM
-	 84qcfeuF5TGi/1mohY6gG7gB431gN/6QSZRW2DrUXzEjwnX20oaj9CTtRUbciRiFiXg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZkW1UPKK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796220348;
+	b=5sxjn82uXTkqSdtaHaQww7+sKIhmrK4iJ3vcbJs8fysHp4zB5SXV10QM2/DMwUWq/FbG
+	 2G2gKY94zNqTO9OeO6R+pEDdd0QtXYfvOofszHVyVD8eWclJlE8wTdnGMfR78IHeTCYZR
+	 NmzGKLJX5/uBR209INHwntgONZ8hij4qtANMqec6kd8ZPLuHxi8HMMrWQaXb5XbN5v3qV
+	 HYj+/ZssNkfCqWRYEkVIvtpCc85gbac8wyUoE9fPGWkN3dgy4BxHig0u4TlXaA6UhM7A2
+	 JIkua/+fbozAHLJarqKT9wz6OHJaoZd6U+Oqqzej93jrdQaPewgLcIM2eLC4PuWDq+Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220348;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=TydDmmKVJ8OJFAM/gYGKz3EEjvTuBCZONkBy2G2mW/E=;
+	b=SpjUoDQ0TplWFM2xQangw76wKI5BzPfY+WwspwtYI6AKgliEGM8hIWR3McqNtXthscr+
+	 7mdqKYGEjZi5gZpeujUKkocZwuh5GJWTP0/Kai59dH1hjDZh8O0S/3BYnAGT9kmI22dWO
+	 OeOngy2OyMK8NlHKu+6UmhiES/XSikKJFeQRRbYgN6amSqLNK/BYxVNXK4DoAWjk1WzJk
+	 t45HOfsLTnb5beMeDw5i1FvTgmOmDz0Uf2n9K8aO8aToFqsKAIqAzNQIHaYsZEZmpH96M
+	 K11SaD5X03XzzPH2Kq6vCao2m0KwiI9ZzXZOxraoiL9uJ/uENjcK4u/BTkWXCD9E8Pg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MMVsh8tu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 483E5606A330
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 14:05:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 483E5606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A500606A329
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 14:05:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZkW1UPKK
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b6b22be970so4977908b3a.1
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 06:05:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796220327; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IkDmYu+Er+4kd/+ip2nmFl4qL9f5x9GuLJ3dIuyoJ4KHATMQu+R4uHl65yRy8BDlns
-         rWIURETTBgpxle0KzBmblsF64rQcrExyUvD775aLZyoo9pPoSYkq6FZAOchheET5y4vd
-         kHpvPzl3YclZU5X8l8UbTg7qApIyLhAJBpIzbLtO+5tDmNF1W9ucWVzLMfqrWPnffoJj
-         fE/PS8Gcy6AMGDmX1MO1JR07IAPXAFVbuX7oVrTUW2cwlHU/oY5loLwxYZifFqALz7bN
-         jnedgapy3fW7DJPqVhSXwNM3bJRmdZC7tnICv2osspbhy2cCMcH/u6nIHJS/9QXOZFD7
-         F4RA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zFxMfAgigZZqkYiW24xewli4gHWzIeKCMQy9uK/CteE=;
-        fh=FN+RUMc4bmSUNfharku/tMiEQZi5nGED3X0I1WmAjKU=;
-        b=JRt0dYFqW0cn7K5LfaIB3G6jGjDtqzMyhKxbx+jj1rsvboh2CiqlSi2D4BMIZpTkiC
-         yT3Boi57ZokFhNZtiCJIHdNZx+T/6ckhYEOVMEIw9ww6l1+7aec4+rCf2Ag41a6gfd6I
-         ApcFgAKquTTBJFd8Zgsf7DntQjRrCNGwjCgSI5wCDHnF6mxo72FJw1/VzdiRP3eMdcE9
-         2e5oOra+bCTKmRgJc/Tu5yP2paDRT2NW6xO/HO2ygC0d7Gz88P915hBptxZgRAAMDCDn
-         K+DaYN84jX7Nb9piKNKQ7PtumdsLDwh19TifCde3m2RUDdqLj126herV1Bvrzlwsuc1j
-         Qkpg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796220327; x=1796825127; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zFxMfAgigZZqkYiW24xewli4gHWzIeKCMQy9uK/CteE=;
-        b=ZkW1UPKKgjvs6VgQjv9ZPbtJneCjohq2/0WV0VVkAd9aAfYEco77VlkGC4EYe6na5b
-         T9CDrkpCKGV9hUTBIg1f5/k4uuEgEDqgfWDflc1IDCRiVWZt6Hf1BkMUhcaxSX8vMz5m
-         Ymg5jaoE0Ct2Ztk7X3Fmb1g04wjfQCdtZeGb0lG2lGdv63RSmIdrsRPIw4P3+tO7XBXk
-         B6R3sHFVP4pUGfS7IiXJMuPYoDVSLhxdRPyxojmusqmCZz86pI4jcmPrp8fJBNQfKg32
-         sAgPipD3HNgnXigjhuTMRDjedf8A4KdRalARZgf9hg3I1iLDpMLD/pfmyPSumRyhk96k
-         DtMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796220327; x=1796825127;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zFxMfAgigZZqkYiW24xewli4gHWzIeKCMQy9uK/CteE=;
-        b=yQqfHNqhqaBcluHrp8YX4/I0AHXc0O+bS8prBCOdcq0I8Wyhp9bL919WFnhifNBjcr
-         j2fjWoH/xrp1qrWxYoXQpsn6SEECe795WIY9kZax3bVyovyEjC6/+w6Wi/eAUv+f9fKn
-         ByPU2O8RHsjihUsQU3PuQ2IHEsTwHfqS/6zZud1fjOvlgqtxdIui3HgSZRiLCuDa7X6p
-         PfhKQzv0U+RGf16CR5JDIfURhD6aOY80G2bzOaWh8UXug2oC//UYqpq+kK8RItw9C8YR
-         tMKJlQGeft96Ch3+m9WOQReZHUsTi+j90EK6gia1iaHoDexIwST9/Y4pkv6Dzf7p3wFf
-         0n8Q==
-X-Forwarded-Encrypted: i=1; AL+hErE5gVdj8UgyWp/e3a6fj8nAVNetN+rwnDsEm6V7Lx0EJ/N3Cq0pJJhn21jBPrcDWLoHSQxemNMZAzqA@vger.kernel.org
-X-Gm-Message-State: APuU4Z9vqAzWTmm5eb9h5aswslIJpt/gr4bP+uFQDmFPagETa8cbye7k
-	w/Wny/Wff6Br+z4xjzDZKBe6JJw/tXQK/yXbW3REtXuld3oZSN/BgaPQRKul0x3BMXnMO4Encgk
-	bPZ+LXnRjrYDFL9TFFiN0uehgAuTMoEWg0MRrgv7tH61V
-X-Gm-Gg: AZFdTZcYYD1yAaWzZ2YcrPdz5mFCmNS+fbY0BPQQAgjZfzjrhkBoNHCBRab0vzNQviN
-	etUaNlPKXGs9ist7/mQEhiYfy+X2KBsgTpFOdSUhioYDvennFUUjSldV01HRPbzwsite3gDZvCd
-	739aLvohGdjwc2DrAZEguR7Pth/kakMNjr5G5WLeacLWJhqmO9u/fgYTSFEQEHHoZVel5/AE03o
-	NgzyNAi+8mj8BEKLiQq4mXG9dfJxipc9WCl99zrAcMn2+6bsGNuOxjLWAjYCFWlSMjhJolcmfNs
-	kvoQEpvYCVJH5l27QlklD1ubsxtxDp512x3oLhrsPG5F/pef75hGrLjYYjE4JPubn3WJ+qVDQdc
-	dWGbv4AImzX6wUlz7+mkwGonhsgmLIZ5XX43dIlUDpjvVyn5DkUEp2RcYBi7LDJ298CQbzyrx4O
-	IZ8xpg5SEPKJ473/YcEH1Qw2GNGUQnkeNzUQ==
-X-Received: by 2002:a05:6300:8941:b0:3e1:1e99:9463 with SMTP id
- adf61e73a8af0-4014d4663c7mr42479994637.38.1796220327461; Wed, 02 Dec 2026
- 06:05:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MMVsh8tu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDEE01F00893;
+	Wed,  2 Dec 2026 14:05:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796220347;
+	bh=TydDmmKVJ8OJFAM/gYGKz3EEjvTuBCZONkBy2G2mW/E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MMVsh8tuAsCBl5Dfi7xF4aPjTExMEYJHk5D4+sY/IbICT+bpluK7qBl8HYMUHJiRm
+	 VvBU/5+umVmyoQyxsraY3WXFN+eiJZMEPGJttCDQg0I869yZ8lSkJIX1oARCQVlVwr
+	 AZcZ1ocVaNwA12luLK/J+0fBGIiVS4iMU+nnpAUyRIoxfUhKQlZaNJhhKJYUVyesmK
+	 4faaF8nIsWR5DUkk/7YoTa8S7xeIPcPZyqyub4XYGMWDkNPj3eKF4iLq+RSW8lWEI/
+	 Kr2cDa1BC6LGPMBJZVxktsE51SynO1WWIFcV4sMrRbAfZD0ntBxECfIF9T1RV6cCtt
+	 PUKNKUmumQIaQ==
+Message-ID: <sashiko-outbox-245926@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v14 2/2] block: implement NVMEM provider
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Loic Poulain" <loic.poulain@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261201-block-as-nvmem-v14-2-3a07f4ff246c@oss.qualcomm.com>
+References: <20261201-block-as-nvmem-v14-0-3a07f4ff246c@oss.qualcomm.com>
+ <20261201-block-as-nvmem-v14-2-3a07f4ff246c@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 14:05:47 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,63 +59,182 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261202103431.3727508-1-arthur@aheymans.xyz> <20261202123225.45487-1-pmazzini@gmail.com>
- <20261202132255.1-reply-pablo@aheymans.xyz>
-In-Reply-To: <20261202132255.1-reply-pablo@aheymans.xyz>
-From: Pablo Mazzini <pmazzini@gmail.com>
-Date: Wed, 2 Dec 2026 14:04:23 +0000
-X-Gm-Features: Aa3M54qFqxBqsk6Qs20UXDdjqZEqEP-YoU6c47ZiPat-teRB57OD8D87mYCpl_Q
-Message-ID: <CAAxh=jtF26vsZhS5j6N0usP8G-M=34_1qs7-00KKT-0jNjxMRg@mail.gmail.com>
-Subject: Re: [PATCH wireless-next v3 00/12] wifi: cw1200: add XRadio XR819 support
-To: Arthur Heymans <arthur@aheymans.xyz>
-Cc: linux-wireless@vger.kernel.org, Johannes Berg <johannes@sipsolutions.net>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	devicetree@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org, 
-	Solomon Peachy <pizza@shaftnet.org>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 2:22 PM Arthur Heymans <arthur@aheymans.xyz> wrote:
-> As far as I know the vendor firmware isn't redistributable (at least
-> it's not in linux-firmware), and I'm not sure what the linux-wireless
-> policy is on adding driver workarounds for it
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] block: uninitialized i_blkbits and open race in
+  blk_nvmem_reg_read()
+- [High] block: blk_nvmem_del() called before setting GD_DEAD in
+  __del_gendisk()
+- [Medium] block: incomplete exclusive claim checks and race in
+  bdev_open()
+--
 
-Several upstream drivers support firmware that is not in linux-firmware.
+commit f9f9b1014c54843ace4a0a5b1f337b992b4d78ce
+Author: Loic Poulain <loic.poulain@oss.qualcomm.com>
 
-These are not workarounds either. The vendor firmware supports a few
-things differently from the cw1200 firmware, and my series describes
-that per chip, with flags for the join and the channel switch, like
-other drivers describe firmware capabilities.
+block: implement NVMEM provider
 
-Thanks,
-Pablo
+This commit registers block devices and partitions that describe an NVMEM
+layout in device tree as read-only NVMEM providers backed by the block
+device page cache, and rejects exclusive claims on them in bdev_open().
 
-On Wed, Dec 2, 2026 at 1:23=E2=80=AFPM Arthur Heymans <arthur@aheymans.xyz>=
- wrote:
->
-> On Wed, Dec 02, 2026 at 12:32:25PM +0000, Pablo Mazzini wrote:
-> > The vendor firmware is what existing XR819 boards ship. My series
-> > "[PATCH wireless-next 0/4] wifi: cw1200: add XRadio XR819 support"
-> > from Nov 2 runs it in station mode. Now that the open firmware has its
-> > own file names, could cw1200 also support the vendor firmware?
->
-> Hi Pablo,
->
-> As far as I know the vendor firmware isn't redistributable (at least
-> it's not in linux-firmware), and I'm not sure what the linux-wireless
-> policy is on adding driver workarounds for it =E2=80=94 maybe the maintai=
-ners
-> can weigh in on that.
->
-> For what it's worth, the open firmware detects the host WSM dialect
-> from CONFIGURATION_REQ and works with both the upstream cw1200 and
-> the XR819 vendor firmware WSM dialects, so once it's in
-> linux-firmware it shouldn't need vendor-specific quirks in cw1200.
->
-> With the separate *_open.bin filenames in v3, nothing here gets in
-> the way of adding a fallback to the vendor firmware as a follow-up
-> patch on top if the maintainers are fine with carrying those quirks.
->
-> Thanks,
-> Arthur
+> diff --git a/block/bdev.c b/block/bdev.c
+> index e0a3dbb06837f..730a42c6161af 100644
+> --- a/block/bdev.c
+> +++ b/block/bdev.c
+> @@ -976,6 +976,13 @@ int bdev_open(struct block_device *bdev, blk_mode_t =
+mode, void *holder,
+>  	int ret;
+> =20
+>  	if (holder) {
+> +		/*
+> +		 * A block device providing NVMEM cells is not a filesystem,
+> +		 * md or dm member and must not be claimed exclusively.
+> +		 */
+> +		if (bdev_is_nvmem(bdev))
+> +			return -EBUSY;
+> +
+>  		mode |=3D BLK_OPEN_EXCL;
+>  		ret =3D bd_prepare_to_claim(bdev, holder, hops);
+>  		if (ret)
+
+[Severity: Medium]
+Can an exclusive opener still claim the underlying disk, or race with
+blk_nvmem_add() to claim the NVMEM block device itself?
+
+bdev_is_nvmem(bdev) only checks bdev->bd_nvmem on the exact block_device
+being opened, and blk_nvmem_add() does not mark whole->bd_holder or
+increment bd_openers / disk->open_partitions.  When a partition is an
+NVMEM provider, an exclusive open of disk->part0 (or vice versa) sees
+bdev_is_nvmem() =3D=3D false and bd_may_claim() =3D=3D true, claiming the w=
+hole
+disk, and BLKPG_DEL_PARTITION or BLKRRPART can delete the partition.
+
+In addition, add_disk_final() and add_partition() call bdev_add() and emit
+KOBJ_ADD before calling blk_nvmem_add(), which only sets bdev->bd_nvmem
+after nvmem_register() finishes probing layout drivers, and bdev_open()
+does not recheck bdev_is_nvmem(bdev) under disk->open_mutex:
+
+CPU0                                  CPU1
+add_disk_final() / add_partition()
+  bdev_add(bdev, ...)
+  kobject_uevent(..., KOBJ_ADD)
+                                      bdev_open(bdev, ..., holder, ...)
+                                        if (bdev_is_nvmem(bdev)) -> false
+                                        bd_prepare_to_claim(...)
+  blk_nvmem_add(bdev)
+    nvmem_register(&config)
+    WRITE_ONCE(bdev->bd_nvmem, nvmem)
+                                        mutex_lock(&disk->open_mutex)
+                                        bd_finish_claiming(...)  <-- claimed
+
+> diff --git a/block/blk-nvmem.c b/block/blk-nvmem.c
+> new file mode 100644
+> index 0000000000000..8d29fd338f0b0
+> --- /dev/null
+> +++ b/block/blk-nvmem.c
+> @@ -0,0 +1,121 @@
+[ ... ]
+> +static int blk_nvmem_reg_read(void *priv, unsigned int from,
+> +			      void *val, size_t bytes)
+> +{
+> +	struct block_device *bdev =3D priv;
+> +	struct address_space *mapping =3D bdev->bd_mapping;
+> +	loff_t pos =3D from;
+> +
+> +	/* the device may have shrunk since the NVMEM device was registered */
+> +	if (pos + bytes > bdev_nr_bytes(bdev))
+> +		return -EIO;
+> +
+> +	while (bytes) {
+> +		struct folio *folio;
+> +		size_t offset, len;
+> +
+> +		folio =3D read_mapping_folio(mapping, pos >> PAGE_SHIFT, NULL);
+> +		if (IS_ERR(folio))
+> +			return PTR_ERR(folio);
+
+[Severity: High]
+Does reading from bdev->bd_mapping without opening bdev use an
+uninitialized inode->i_blkbits and race with set_init_blocksize() on the
+first open?
+
+bdev_alloc() allocates BD_INODE(bdev) from blockdev_superblock with
+i_blkbits =3D PAGE_SHIFT and minimum folio order 0; set_init_blocksize()
+only configures them in blkdev_get_whole() / blkdev_get_part() when
+bd_openers transitions from 0 to 1:
+
+block/bdev.c:blkdev_get_part() {
+	...
+	if (!atomic_read(&part->bd_openers)) {
+		disk->open_partitions++;
+		set_init_blocksize(part);
+	}
+	...
+}
+
+When blk_nvmem_reg_read() runs before bdev has been opened (such as during
+synchronous layout probing in nvmem_register()), i_blkbits is still
+PAGE_SHIFT.  If the partition or disk size is not a multiple of PAGE_SIZE,
+reading the last page under CONFIG_BUFFER_HEAD=3Dy submits a PAGE_SIZE read
+bio past bdev_nr_sectors(bdev) that bio_check_eod() fails with -EIO (while
+under !CONFIG_BUFFER_HEAD, iomap_read_folio_iter() sees one block per
+folio and marks the folio uptodate without zeroing the post-EOF tail).
+
+Because bd_openers stays 0, those PAGE_SIZE folios and buffer_heads remain
+cached in bdev->bd_mapping.  When a non-exclusive opener such as udev or
+blkid later opens bdev for the first time, set_init_blocksize() mutates
+i_blkbits and mapping->flags without locking or invalidating the mapping,
+racing with concurrent blk_nvmem_reg_read() calls and leaving cached
+buffer_heads whose b_size no longer matches i_blkbits (triggering
+WARN_ON(bh->b_size !=3D blocksize) in block_read_full_folio()).
+
+[ ... ]
+> diff --git a/block/genhd.c b/block/genhd.c
+> index 69204d44adae1..39adc6f5e44cf 100644
+> --- a/block/genhd.c
+> +++ b/block/genhd.c
+[ ... ]
+> @@ -708,6 +710,8 @@ static void __del_gendisk(struct gendisk *disk)
+> =20
+>  	disk_del_events(disk);
+> =20
+> +	blk_nvmem_del(disk->part0);
+> +
+>  	/*
+>  	 * Prevent new openers by unlinked the bdev inode.
+>  	 */
+
+[Severity: High]
+Can calling blk_nvmem_del(disk->part0) before __blk_mark_disk_dead(disk)
+deadlock when the request queue is frozen or runtime-suspended?
+
+As noted in the comment above blk_nvmem_del(), draining NVMEM readers
+relies on GD_DEAD already being set so that __bio_queue_enter() errors out
+instead of waiting for the queue to unfreeze or resume.  In
+__del_gendisk(), however, blk_nvmem_del(disk->part0) runs before
+__blk_mark_disk_dead(disk):
+
+CPU0                                  CPU1
+__del_gendisk(disk)                   nvmem_reg_read()
+                                        srcu_read_lock(&nvmem->srcu)
+                                        blk_nvmem_reg_read()
+                                          ...
+                                            __bio_queue_enter()
+                                              wait_event(q->mq_freeze_wq,
+                                                ... || GD_DEAD)
+  blk_nvmem_del(disk->part0)
+    nvmem_unregister()
+      synchronize_srcu(&nvmem->srcu)  <-- deadlocks waiting for CPU1
+  ...
+  __blk_mark_disk_dead(disk)          <-- never reached
+
+This also clears disk->part0->bd_nvmem before bdev_unhash(disk->part0)
+runs under disk->open_mutex, leaving a window while disk_live(disk) is
+still true where an exclusive bdev_open() on disk->part0 sees
+bdev_is_nvmem() =3D=3D false.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-block-as-n=
+vmem-v14-0-3a07f4ff246c@oss.qualcomm.com?part=3D2
