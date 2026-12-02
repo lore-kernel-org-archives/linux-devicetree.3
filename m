@@ -1,60 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224301;
-	b=lRQY06xMr95B/I2PdBQIpmGGjOG8S22MohkJaDwc4sBDDE036P6ZSo7BMS9ngrPnGuVU
-	 pdqPjKJ1XDpoKwZQPPJiNuVCYvTSA0CpIjOvEww386bqKOvOmiaSq3qCbwllOuP/+tgwS
-	 4BMLPnWlvd5MjRqHXOoIJo03rIDsEY/aGQNDBZstu/VnyPbH++KnIdWG8wTYV6u53lpWO
-	 OAs8bL9COYcry8RbLaBqDzllScpGjBFBA1jAMzZMM8iOQi55z+8MF9yUigwZWoUBlGgIn
-	 3eM9gqV1dthXrLZU+Gi9v3AcbUkHq8AWagdLhLkjyGBya4qUaJZq3viRhx76UmORimw==
+	t=1796224729;
+	b=yaLQL1ek6BI1/a9DaNrjQSXGN1X67ziao0zaWaEaxZ0WuiQ2SNxYFEJItk1wmUnyIjzu
+	 viTizRR46JF2e0+grsbQx6gyj1OJHHuIuHzRQG3fU0NWyueTJjT5g3W0iDl90zT7C/bHG
+	 9HkwV0yc0xkFFr4qFEgV6j0RZ+IG/s8Q9fIF8b6MW+7LJYY+lrnFUuP+n02JiBsJlt5w2
+	 Uk06KS4V9IBYsVbN/RD5aq/ss4Io7K4AgKocXocavLgDYot0TtzRLcJGYi4VojF+UY2ua
+	 fjw3aTrWtHs6mcIUKs+9X7sytanONFj9MlGly7ZkfXNBrfP51bxkOFuG1meJu2n8aVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224301;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=K5MXHopQ/vB2PDBtBhBBUkxQUYN9nlskTvs+R59Nlo4=;
-	b=DBW1jqdey1U922F9ZQT3Rtq+4ZCZuyYcH8eyx7hJ1mzFJgTtSkvyBH0twuNLiR69yB1f
-	 xeGlMwraZu0u1dPDC3D2p+cjxytwQcZgoHmtTApFpv2PxTHy87NS//kMheULLjs+KzR0Y
-	 rVbvfonSyTlAH7RzmHIZhfRbeHTH5FPWAE4y2dzxpueYpBUc+Fek8pG8LI4ab35f6i6LD
-	 omGh5xTwFYRZRVLntJSQ0duGgKlALDPT6GsRBiRbU2Vfs8Y5p6QOLl2wXMZ5vipn8//pH
-	 4QEAKWVnoX6ln+A/HQsJ3IJf0fKrRmxLQKu9VRVci2nxa2TbWIZi4mcLIQTZYAXzGmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224729;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=6yOQSaKyb4uqSfxAus/30rc6+P0JBfSs8N/dTBxeGkY=;
+	b=z1gFS0BPVzM/7qmEeY54PDudx+eP21DknOWS9GEpjFMcKe/HTWAe6voTMnCaElXBUDg2
+	 LLofa74YyiG7YUwLo+ICDBGtLyUCPqxfLoP3U9Y7XXA+eCY//gdKvR0v5edohQYPyboGr
+	 DJEVardji4hkKFLbTr5iiGA3M4NNZSAwnrxBsRsuzf2P0wZgNk/WFByQCAOD30Nf/WqXe
+	 jfqi42I0BAS56F4dV5L4tJZh/e+LenDoYrOQHvjjOzq4fsqm7gjBnJZeDYiVGyQ33iMtx
+	 20Y0zk90vaC2+OjZO5uKxMuM8FSbMINcNO3udFY78pD6FczwYFvfyJlWuwxIQcl2DfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ixiiNXkb;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 725A5606A33A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 15:11:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 725A5606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=S3AtVdFM;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 662A4606A327;
+	Wed,  2 Dec 2026 15:18:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 662A4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ixiiNXkb
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 0FEA6C003C2;
-	Wed,  2 Dec 2026 15:11:51 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0C3296075F;
-	Wed,  2 Dec 2026 15:11:40 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 725D311EA05D1;
-	Wed, 02 Dec 2026 16:11:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796224297; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=K5MXHopQ/vB2PDBtBhBBUkxQUYN9nlskTvs+R59Nlo4=;
-	b=ixiiNXkbSFr16HFz0uz7Tn6sBbw1VGtD1aC/7+9+q/KufoO/N8q1jO6W+kr8Q3FHGgK7Gn
-	6qFBK8ye2ntHujeBu2cDLKqP1V5dN5gqChiRu8E3LBpt90I1cauoTNcvpNz+z/gb8eD5lG
-	XrTH1AHXoTEbXfzteBMROaNTLPknqNluFDMlwa9xitcad1yArsIrR7MC3unuyii/Ri4JAj
-	FFPsjwcZqnbAK4diLJg3bcTaNOqO7FPM7kUGVsuCDBsfBOYOJWllghB3KMzlH6hbQfiBIu
-	O025IfLOTjZmEnmxgo1oXNZ78iNGtNjbhxQFF4llL4Jp39YbGxRHnmLQdUvYgA==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Wed, 02 Dec 2026 16:09:07 +0100
-Subject: [PATCH v2 22/22] phy: cadence-torrent: support 8 lanes on the
- sd0801 PHY
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=S3AtVdFM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=6yOQSaKyb4uqSfxAus/30rc6+P0JBfSs8N
+	/dTBxeGkY=; b=S3AtVdFMGOsRFriGQzxnY6vjlfnygdlTDm7BrAFd0LJcMKA3Ll
+	rzHBYgpLutAoUFSV7u/R2J/O2AnZbzNVQgIUzmQdIDNhtWKcwVRvw8x4RvV50W/1
+	fpJ7eQl5JD4KIOsCmYucjRTOy+mkmfNj76HYYYqGcyK8u7DGtOlxdRKmc=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCXDjPPNhBr_qsdAQ--.3416S2;
+	Wed, 02 Dec 2026 23:18:40 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: sound: qcom,sm8250: document widgets
+Date: Wed,  2 Dec 2026 23:18:39 +0800
+Message-ID: <20261202151839.699832-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <7b3b306d-ca17-46db-8871-94df0c6a7509@oss.qualcomm.com>
+References: <20261202003154.1321334-1-xiaqinghuan@mail.ustc.edu.cn> <7b3b306d-ca17-46db-8871-94df0c6a7509@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,64 +67,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-phy-cadence-torrent-ng-v2-22-0b493387347b@bootlin.com>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
-In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
- Abhash Kumar Jha <a-kumar2@ti.com>, 
- Thomas Richard <thomas.richard@bootlin.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgCXDjPPNhBr_qsdAQ--.3416S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7Jw43ArWkCr4fCrWfXw1xGrg_yoWkZwcEka
+	nrW3Z7J34qyFZxJrsxGr48tF93tay5uasY9ry8XF12grWDAFWDCFykt347AFy8G39Yyry8
+	Gw1FvrykCF47GjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbVkYjsxI4VW3JwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVW8JVWxJw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
+	wI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
+	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
+	17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
+	C0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
+	6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2Kf
+	nxnUUI43ZEXa7IU8WxR3UUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKJcrgAPs9
 
-The Cadence Torrent PHY (sd0801) supports up to 8 lanes, but the driver
-capped the number of lanes at 4. Raise MAX_NUM_LANES to 8, enlarging the
-links array and the per-lane register base arrays (TX/RX lane CDB and PHY
-PCS lane CDB) accordingly, so the full 8-lane capability can be used.
+Prepared with an LLM assistant; I verified every claim below.
+Srini: NAK accepted, I withdraw this patch.
 
-Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
----
- drivers/phy/cadence/phy-cadence-torrent.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Auditing the DTs: "widgets" appears in exactly five in-tree DTs, all
+msm8916 boards under qcom,apq8016-sbc-sndcard (grep -rln 'widgets'
+arch/arm64/boot/dts/qcom/*.dts): alcatel-idol347:278, longcheer-l8910:271,
+wingtech-wt86518:57, wingtech-wt86528:98, wingtech-wt88047:225.  No DT
+using qcom,sm8250.yaml declares it, so you are right that the patch
+documents a property with no consumer under that binding.
 
-diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 21ad6c30a3f2..5a3e307f6c96 100644
---- a/drivers/phy/cadence/phy-cadence-torrent.c
-+++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -22,7 +22,7 @@
- #include <linux/reset.h>
- 
- #define DEFAULT_NUM_LANES	4
--#define MAX_NUM_LANES		4
-+#define MAX_NUM_LANES		8
- #define DEFAULT_MAX_BIT_RATE	8100 /* in Mbps */
- 
- #define POLL_TIMEOUT_US		5000
-
--- 
-2.56.1
+The consumer is the board I hit this on: a sound node with
+  compatible = "qcom,sm8750-sndcard", "qcom,sm8450-sndcard";
+  widgets = "Speaker", "Left Speaker", "Speaker", "Right Speaker";
+That DT is not upstream, and qcom,sm8250.yaml:157 sets
+additionalProperties: false, so such a node fails dtbs_check while
+"widgets" is undocumented.  The binding change belongs in the board
+series that adds the consumer; I will carry it there.  If a real
+consumer under this binding lands later, is the acceptable form
+documenting "widgets" in qcom,sm8250.yaml with that consumer's series,
+or only in a board-specific binding?
 
