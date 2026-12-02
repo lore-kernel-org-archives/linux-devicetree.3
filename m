@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229903;
-	b=TE6eVAhLHb0MBwEW2uzf9a+jwrrhE4rKvCDkxkTE+Rs8O2yQEr5NsrqROfdMciN24S+j
-	 ec8fIiDBUagJsP7+WpAM1ub5HOcHmuhH6X6pAcNIRvnMb3AG1l8SL0NdjEPmV2/U3gfT5
-	 3ys9HA9qff7mFePrrCdXMQtHlbnvxNy2uBXOv3wWtR9TswEe41jDlAwuEvVCJ1ZnGl1Oo
-	 B4iFh9oaWOG0exJrAPQmeMRYEEPKp06XdOqdeulbbgD0z5GWoXudt4BaBuk/vQqlQ8LbM
-	 n464shdI+jaiYYRVe+xsiPUHYo++HnQ1HHET3/QXUaN9pk9ZmVMGq6sAt1kTne3+KUg==
+	t=1796229905;
+	b=YFHnBxkvvuIbjbypEfN5PqqAO1rs+ftWoxPm/WXjwuLFYqPu3Pru0we1aMtG6oheyZRd
+	 TmsZDFAp6Mc4dlit3lZcVZn/A3Wg0EAAHCXDgKCi4ZGqiPUClk3oI47A42wTTUxJdAlrF
+	 MkgDA2FoYYJp4M/1Ja5c1XjMLI1qBL6WZq7vRi3mU/ChsUj/c9lvABbNp5jU0/lcSHf4K
+	 ea7a6VaPZDCQfuANwEqKbyjEGugIMjPXrjeKQqLVXLOghUEiYZoXbguiQ76Xmxo1J5d9H
+	 oXHPJc5Iy1cO+g4PcJHC8t76GTgyNTlTa55UGU1OWe0ePfZ6Vc3D6i/tF6IPQQIrg0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229903;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229905;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lYK73AXEt3CHivmpYpIFlVuMNsuPhI1h/CreKWFHq34=;
-	b=iaRKPTYGilKGZD8gttp4ZGW0qFOVhmb+ijEwJgqrqjBUBQG2RA1yF6huBrx2lo82NaRX
-	 99NZXsC9h/eZAtkODr56R2oqFIm8LIfySTd/iFFf1zgws+voXSPFcgDSa83K7EKsRAO1B
-	 A3DfK8O1fgFB+Li5ilbDFV+4Wq7Tjybs/QNuz4/j01Qm3NpX/RfTK34xT1bRIPbsAmvGz
-	 SFDZXfrT7s5WXzbM9clrc+T3q69dOOSgQ/Uwxmt7qlaFuwspDUi6HeR+sh9cDDW8DTrqF
-	 gXwEnM/27r1EjHotGk7+jfSMpErHw+jH7Iq3iV4mjuRo0Y4Wtti4r1hZljNRu2Rau8A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=s5+tukC4ydTEIAM5FKj45jJEaxEnnRCsYo4AMmiHxoU=;
+	b=p9PByBdIV6R6fabPgH/Ciu2mJYCgZCX+sjN4PmA0m+aFl3iE7YvN5H9Ie24xsnjHhYAF
+	 xRghoWWYZx1UkLgn/+Y8vji1gKV/VdBGr0xhwiKvT4CVGL06Dpz/MBK/gdFTzR/dSB9Qs
+	 Gd9V8z8F3YalAmHiRpgUVOCIj0JR1xfNaNWUDXK2d5wSNBdwMvkaUdwyMJCUE2o+AzS+C
+	 0xhUdQLq5BMYjkDfB5PqsmbXZA8Rcjt4suG2d7h/JzZ05TDiBSaGa4G/IA/iGmKXyCUKN
+	 tn3LZ48kbVXvweTnGZbECVYxOr4BiMcjQFOevNAgZtqcvFGE6+eLdB6n1ODKEO0tEPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="MZX5d/px";
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JzD7fthe;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D9B9606A32D
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 16:45:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D9B9606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ABCD606A332
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 16:45:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ABCD606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZX5d/px
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b5e5e64494so7165842b3a.1
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 08:45:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JzD7fthe
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-89d6bd67045so16723b3a.0
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 08:45:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796229902; x=1796834702; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lYK73AXEt3CHivmpYpIFlVuMNsuPhI1h/CreKWFHq34=;
-        b=MZX5d/pxMsbXTfVsP9JJJD/9VXXCSfVGe1ODNNDP/S6MeSCSCPv2fDwMxdVSIBoUdv
-         FFezdEEVC6gqKIHOr8BwVZF9vhSYSjHG0rM67+uNaQbZUTfhv3w4NyjHTyN/kizIBY9j
-         3nGEy9Deihq0BOEEZrRZDzcGpQI/HOzGau94r71W3/lpO+SiBV8r3zOtxS5YjmPxPurJ
-         pJfrNwGFKwCNb/LZ6lHstvdrgs54W/qFwC0WJflXM2IxIbZzuA40rZUdLQnHKr9JdDvq
-         dXdUA8aiEM2N/Cenb8L51qxSCSqAdGr2vBt7ezr+rdxqEw8NIXFNIwxl0EV5nrjXUojc
-         mlzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796229902; x=1796834702;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796229904; x=1796834704; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lYK73AXEt3CHivmpYpIFlVuMNsuPhI1h/CreKWFHq34=;
-        b=l/DcGwGiGFTzPhjOJaPvv/LvXZ3609zpaShtz+Z7M+n4GNkZ0R0ck+lNMifj4jSTpt
-         baZzcxGwwPGBDiR7l0+xcH74mK8xAEYYxp4jqhnjGJGTXjuY4xk1vRXnL85vfDTfAlNA
-         3Wyad5AmmTX5aRnWnPoiTvkVkb4Fc/AsfxqYfdssMEYaYURkVqbNekffUeOIdIRPn3SQ
-         13dBKvzU00L2eCL6NXnwYnXS1eMPyL/JmHvGCmS3VVOZrq68QCnM1RFAcl49b1SUfq3S
-         U0+RE0YzrXWweTZYNAmjvd0IVkyUuPRuGCffMH9uvyV3lPwJp9TDBy9RV/qxNJ6ioOYp
-         nR8Q==
-X-Forwarded-Encrypted: i=1; AL+hErFYQYy+5kVFPc4Bp5wxlxx7yflLyzjXek4mknMaQyh1I1bbuxYqOuK1qt2RNzWhezrLMhbrdzHAeLj8@vger.kernel.org
-X-Gm-Message-State: APuU4Z/who1eiplW8UsjrhKy5J/CgXpoQQgadZ8ACqsgUyscOrE6l31i
-	IfxbUmvdp8r0H70oHKa7PBGPMqtvQbO3E44hBDy8YQDDETP5/7JNmjOW
-X-Gm-Gg: AZFdTZfB7ouXDeCCDCRynkSCfA8Dkd3CTDtsl0o+/H36NVkp0rTIxUqy3VivW7w60j6
-	eKaM00mmawOSpvrSKKccv9bhtto6dUmPBCpTppWDClSe+hBeEb6w/NmLcXX2pcJN69FsV4iCgGp
-	eGBgL8w0qGSp1iSYjmlFaIoDrtwaoridAcJESvKjatAtIPciE1Zfs82qIyI8mLaP+cwjg0SlDiI
-	K7dy6DKYQFGMOzcrNSq/dWSr4EulFE1aEK0BI4d5IPkL1c+0JqiucjPVxTewDEnJXNNtdzjKVsN
-	bXHkbsC4lYt1goI+ONw710DGg8yM+2dhCWggfqtQ2qzi5UXffH5LKjHI3VlLEBj9nq/VQmwR3sa
-	CC0K0XDqhGyaCsVQtMeVl1qSRBXvDsagmPltd9GckpzKGE4qWwLwiJzo/HsO9BmgZQKaKDvktnA
-	fTWXBjdaW10pxl4fI5kPTS9odnbVg06XujANPanHiNhMMGwGzXSIy8bUT5ogdYOJ5tHK3RHqyzS
-	C+jh2L77kmluiri/Y94V5lsL+8sxRl9L4e/sY+MGhwS45/8yJ0owg9769CUztU8kDR+rGztb5dX
-	Kr8aqbY=
-X-Received: by 2002:a05:6a00:3d16:b0:899:394d:2976 with SMTP id d2e1a72fcca58-8c87ca50249mr45473351b3a.39.1796229901627;
-        Wed, 02 Dec 2026 08:45:01 -0800 (PST)
+        bh=s5+tukC4ydTEIAM5FKj45jJEaxEnnRCsYo4AMmiHxoU=;
+        b=JzD7fthecBMQ/nkG3okK1ZLIdQhsTvfR9S2twFoaHjp6v9sua8Yx9eOGXlAU4tTXkU
+         rNxGfrESs/sjTIM55hCw7QlCoYxhEHbtrZPnmIboQ1Zu4bi2xvK/b2ZZXnmL1dz77QS4
+         moL+jrEq+d+QksrfDmnfQMwW1OMBYi6iOgmTXVLxlJWiDfa1Pk5GgxlhuNF8NIHbDRXr
+         1hQD6FOWCYydf5nz+PLXD3qjqAOqkPtlLR9j8mlrTWRZ/CAqymAo+zSLOlQtS3qQ6XR4
+         WhwEfBtj7tFt05ka1oOUtyA/kYWlJ9COaKaIPQjsLsQxaZlvcxZ2W/nmJPDyYygiqkRz
+         vZQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796229904; x=1796834704;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=s5+tukC4ydTEIAM5FKj45jJEaxEnnRCsYo4AMmiHxoU=;
+        b=v2SNqSVcFg0UKvL2P2ZSitxvxdFW0GCjynEHCx6ATgkj+MDUdmhhmq4/adfLs7qPYE
+         fNslejnY3d0PWV2iOIYd2XcWHzJqAu70/j0Z62ox4RDP/flyujSUtInKbM4nV8m4GEP+
+         TPbjFQMZxf/T9xKbqNPKFFIVqWyYxFuXB/mpskzPnwTzc6TerdVhW8LUSxsrinuNVWJO
+         w18sQtjkhMWpEjz77EOlfKCt6STypS75Z+3QPfuSqch7Rwfq+Ndb7iPVQA0s3l8F87N3
+         i4FfFHYwViucmo8Og+dzQxe8eDRNjDuB1nGK5ND/t+JJSj7P+kyuCSop9v39spM1su69
+         qfRQ==
+X-Forwarded-Encrypted: i=1; AL+hErGI25oXTAvL+uP5y+Z+vBaIErFTf5leWQBaXeMWLcsr8+T1hR5XYyg8VrAeRsCluVir2MBeVqNRYwGK@vger.kernel.org
+X-Gm-Message-State: APuU4Z8TVpLIjqQlUnPRFVSKVRhFB4srB+un6k/hx0P+Ehh2FOKB38VF
+	lbjxOj0Gobc360og1lHg2rT6Ebv66gVucHhgf996JusTaagn5epL0y/D
+X-Gm-Gg: AZFdTZcZs0WD5nwE7cFmAneY7JLhteZbmVqBYjUWbNF5sklqxQPJ3FWieWKUDFvmJgH
+	khyjq2wx+jtfjBKo56Fif4YfkB6Z6MsHXZ1IE8Wbe0HL7zL/wxt4KJ9DUwwISjksXIZ9h/TNgKZ
+	iMgqCHsEhpG6ZbsDzcCZnDM+O+Y73VaxV605reJzhJhlLSqs3qlSqz7UdzLZpAus9/DAayRtrel
+	7EBeXeiL3u7i4FEf6wJj/6HsY+69kabcZDvuxnP4N46ZNPdoiUYrDhmYX5DuWUERZuse5817vOA
+	34ATfc9TifhaMaSdU7OpNJNrFNiLYYzDVKfPXjoRGG8wPb7yOKI1vf3t3o+kQVdSz7DXDZRsCJq
+	a8MVy1CvNJWSx5quz3tYvEYqc2/73V8ouTQ8g4lJwiogs/Iy03led/ZPSdwO4qvIkUvPjwmz8sB
+	wL2mr0/WLvTfdaRLRFvVUqH7WfwHHLx6kK72NvskIN0Yt6hVOPlQGmvSr0luZrjJd5lOvvX7EcR
+	H9v6BD3ZYrxUHjryFqCxflXdeb7i1xvK+NMbzXy2rgqpFPdsB94ZQ4hTbK/jrmSgHOphk6/H/kV
+	937Sbe8=
+X-Received: by 2002:a05:6a00:414a:b0:8c6:37f1:16ed with SMTP id d2e1a72fcca58-8c7de67d8camr29264009b3a.45.1796229904300;
+        Wed, 02 Dec 2026 08:45:04 -0800 (PST)
 Received: from wyb-ms7e59 ([2001:df1:7880:4::50a])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c14fsm22196082b3a.15.2026.12.02.08.44.59
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c14fsm22196082b3a.15.2026.12.02.08.45.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 08:45:01 -0800 (PST)
+        Wed, 02 Dec 2026 08:45:04 -0800 (PST)
 From: wyibo6109@gmail.com
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
 	linux-input@vger.kernel.org
@@ -86,10 +87,12 @@ Cc: Krzysztof Kozlowski <krzk@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yibo Wang <wyibo6109@gmail.com>
-Subject: [PATCH v8 0/2] Input: add support for OnePlus/OPPO Pad pogo-pin keyboards
-Date: Wed,  2 Dec 2026 10:44:55 -0600
-Message-ID: <20261202164457.1577424-1-wyibo6109@gmail.com>
+Subject: [PATCH v8 1/2] dt-bindings: input: add OnePlus pogo-pin keyboard
+Date: Wed,  2 Dec 2026 10:44:56 -0600
+Message-ID: <20261202164457.1577424-2-wyibo6109@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202164457.1577424-1-wyibo6109@gmail.com>
+References: <20261202164457.1577424-1-wyibo6109@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,116 +106,139 @@ Content-Transfer-Encoding: 8bit
 
 From: Yibo Wang <wyibo6109@gmail.com>
 
-This series adds support for the magnetic pogo-pin smart keyboards of
-the OnePlus Pad 3 Pro / Pad 4 and the OPPO Pad 5 Pro.  The keyboard is
-built around a Tinno MCU attached to a tablet UART.  Both sides share a
-single data wire, so the host gates its transmission onto the bus with a
-PMIC GPIO for the duration of a frame, and every host frame is echoed
-back on RX.
+Binding for the OnePlus Pad 3 Pro / Pad 4 and OPPO Pad 5 Pro pogo-pin
+smart keyboards, built around a Tinno keyboard MCU and attached to a
+tablet UART.  Describes the supply, the TX-gate and enable GPIOs and
+the wake line, with a MAINTAINERS entry.
 
-The MCU speaks a framed "one wire bus" protocol over the half-duplex
-921600 8N1 UART: 8x 0x55 preamble, 0xF1, src/dst addresses, command,
-length, payload, CRC16-IBM (poly 0x8005, init 0xC596), 0xFE and 4x 0xAA.
-The protocol was reverse engineered from the vendor kernel driver; this
-is a clean-room serdev reimplementation that replaces the downstream
-platform driver, which depends on a private msm_geni_serial callback and
-a user-space held tty fd.
+The compatible names the tablet project the pogo port belongs to
+(caihong, erhai or iceland), which pins the keyboard generation and
+with it the protocol extensions the host may use: the 0x3A general
+sub-commands grew over time, from the caihong (sm8650 era) keyboards
+with neither wake notification nor backlight, through erhai (sm8750
+era, wake notification) to iceland (sm8850 era, keyboard backlight).
 
-The core protocol (framing, keys, touchpad, sync/heartbeat) has been
-carried unchanged across four SoC generations of these keyboards, from
-the sm8550 era to the sm8850 ones covered here; only the 0x3A general
-sub-commands grew over time.  Patch 1 adds the DT binding, patch 2 the
-driver.
+The keyboard is a fixed physical device, so the touchpad geometry and
+the product names are per-project constants and live in the driver.
 
-Changes in v8, addressing Dmitry Torokhov's and Krzysztof Kozlowski's
-comments:
+The keyboard power is described with an optional vdd-supply regulator
+and an optional enable-gpios pin, mirroring the vendor driver: it keys
+its supply handling on the presence of a pogopin-power-supply property
+(feeding the connector from an LDO) and otherwise drives a pinctrl
+power enable:
 
-- the power handling now covers both vendor models: an optional
-  vdd-supply regulator and an optional enable-gpios pin, powered up in
-  that order and down in reverse, with either or both allowed to be
-  absent;
+https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/tree/oneplus/sm8850_b_16.0.0_oneplus_15/vendor/oplus/kernel/device_info/pogo_keyboard
 
-- renamed power-gpios to enable-gpios to say what the pin does;
+Boards that provide neither keep the supply and the enable always-on.
 
-- reworded the compatible description so it needs no block scalar
-  (Rob's comment on v7).
-
-Changes in v7, addressing Krzysztof Kozlowski's comments:
-
-- dropped the touchscreen size/mm properties from the binding as
-  agreed: the touchpad geometry is per-project driver data and neither
-  the binding documents it nor the driver parses it from DT;
-
-- moved the MAINTAINERS entry to its alphabetical place, after
-  ONENAND;
-
-Changes in v5, addressing Rob Herring's comments on the binding:
-
-- dropped the block scalar from the top-level description;
-
-- rewrapped the descriptions to stay within 75 columns;
-
-- restored the serial parent node in the example.
-
-Changes in v4, after Krzysztof Kozlowski's comment that the binding
-describes the keyboard rather than the MCU (wording only, no functional
-change):
-
-- the binding description and the commit messages now describe the
-  keyboard (built around the Tinno MCU) instead of the MCU itself, and
-  spell out that a keyboard is a fixed physical device, so the touchpad
-  geometry and the product names are per-compatible constants in the
-  driver.
-
-Changes in v3:
-
-- the compatible names the tablet project the pogo port belongs to
-  (oneplus,caihong- / erhai- / iceland-pogo-keyboard, the codenames
-  used by the vendor trees), and the driver carries a per-project
-  description in the OF match data: feature flags gate each 0x3A
-  general sub-command (caihong, sm8650 era, has no wake notification
-  and no backlight; erhai, sm8750 era, adds the wake notification;
-  iceland, sm8850 era, adds the keyboard backlight), while the touchpad
-  geometry and the per-brand product names are per-project constants -
-  the wake notification is skipped and the backlight LED only
-  registered where supported;
-
-- the touchpad geometry and product names are no longer DT properties:
-  they are fixed per project and live in the driver; the common
-  touchscreen properties (touchscreen-size-x/y, touchscreen-x-mm/y-mm)
-  remain as an optional override, parsed with
-  touchscreen_parse_properties(), for the unlikely case of a variant.
-
-Changes in v2:
-
-- dropped the redundant "binding" from the dt-bindings subject;
-
-- replaced the custom oneplus,touchpad-xy-max/-resolution properties
-  with the common touchscreen properties;
-
-- dropped the serial wrapper node from the binding example;
-
-- the MAINTAINERS entry added with the binding references only the
-  binding file; the driver F: line is added together with the driver
-  patch.
-
-Tested on the OnePlus Pad 4 (iceland) running Linux 7.2.0-sm8850
-(v7.2-based iceland tree).
-
-
-Yibo Wang (2):
-  dt-bindings: input: add OnePlus pogo-pin keyboard
-  Input: add OnePlus/OPPO Pad pogo-pin keyboard serdev driver
-
- .../bindings/input/oneplus,pogo-keyboard.yaml |   78 ++
- MAINTAINERS                                   |    7 +
- drivers/input/keyboard/Kconfig                |   13 +
- drivers/input/keyboard/Makefile               |    1 +
- drivers/input/keyboard/oneplus-pogo-kbd.c     | 1272 ++++++++++++++++++++
- 5 files changed, 1371 insertions(+)
+Signed-off-by: Yibo Wang <wyibo6109@gmail.com>
+---
+ .../bindings/input/oneplus,pogo-keyboard.yaml | 78 +++++++++++++++++++
+ MAINTAINERS                                   |  6 ++
+ 2 files changed, 84 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml
- create mode 100644 drivers/input/keyboard/oneplus-pogo-kbd.c
 
+diff --git a/Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml b/Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml
+new file mode 100644
+index 0000000000..48aad7bf22
+--- /dev/null
++++ b/Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml
+@@ -0,0 +1,78 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++# Copyright (c) 2026 Yibo Wang <wyibo6109@gmail.com>
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/input/oneplus,pogo-keyboard.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: OnePlus / OPPO Pad pogo-pin smart keyboard
++
++maintainers:
++  - Yibo Wang <wyibo6109@gmail.com>
++
++description:
++  The OnePlus Pad 3 Pro / Pad 4 and OPPO Pad 5 Pro pogo-pin smart
++  keyboards, built around a Tinno keyboard MCU.  The keyboard is
++  attached to a tablet UART and speaks a framed half-duplex protocol
++  over a shared single wire; host transmission is gated onto the wire
++  by a PMIC GPIO for the duration of a frame.  It provides a keyboard
++  matrix, a touchpad and a keyboard backlight.
++
++allOf:
++  - $ref: /schemas/serial/serial-peripheral-props.yaml#
++
++properties:
++  compatible:
++    description:
++      Names the tablet project the pogo port belongs to, which pins the
++      keyboard generation and the protocol extensions the host may use.
++      The caihong (sm8650 era) keyboards support neither the wake
++      notification nor a backlight, erhai (sm8750 era) adds the wake
++      notification, and iceland (sm8850 era) adds the keyboard
++      backlight.
++    enum:
++      - oneplus,caihong-pogo-keyboard
++      - oneplus,erhai-pogo-keyboard
++      - oneplus,iceland-pogo-keyboard
++
++  vdd-supply:
++    description:
++      Keyboard supply regulator, for boards that feed the pogo
++      connector through an LDO.  Boards that tie it always-on can
++      leave it out.
++
++  enable-gpios:
++    description:
++      Enable for the keyboard, driven high while attached.  On boards
++      without an LDO this pin gates the keyboard power; boards that
++      tie it always-on can leave it out.
++    maxItems: 1
++
++  tx-enable-gpios:
++    description: GPIO gating host TX onto the shared one-wire bus.
++    maxItems: 1
++
++  wake-gpios:
++    description: GPIO signalling attach/detach, also used as the wake line.
++    maxItems: 1
++
++required:
++  - compatible
++  - tx-enable-gpios
++  - wake-gpios
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    serial {
++        keyboard {
++            compatible = "oneplus,iceland-pogo-keyboard";
++            enable-gpios = <&pmic_gpios 12 GPIO_ACTIVE_HIGH>;
++            tx-enable-gpios = <&pmic2_gpios 6 GPIO_ACTIVE_HIGH>;
++            wake-gpios = <&tlmm 151 GPIO_ACTIVE_LOW>;
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 8014b9f825..7730128d6c 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -20163,6 +20163,12 @@ S:	Maintained
+ F:	drivers/mtd/nand/onenand/
+ F:	include/linux/mtd/onenand*.h
+ 
++ONEPLUS POGO-PIN KEYBOARD DRIVER
++M:	Yibo Wang <wyibo6109@gmail.com>
++L:	linux-input@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml
++
+ ONEXPLAYER HID DRIVER
+ M:	Derek J. Clark <derekjohn.clark@gmail.com>
+ L:	linux-input@vger.kernel.org
 -- 
 2.53.0
 
