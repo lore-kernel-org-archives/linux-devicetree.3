@@ -1,114 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179394;
-	b=IglniBi9assewIDnJtxaD/3Hy3J626zvBdX62PTKOEr8GJgZ+L6wOzCX5fBPU+ItSQPB
-	 69bSSUDLR7CLVNX7Lnb8O9wNk566E+TFaC3Ffp/WwHe7Dmin8P/8SaLb2pWHyusHqv7sb
-	 AJi5G/U/K5xKks878ZNT7g+ULVGdn6t0ibT3vz8JVoDAajx/zUkSNN4sQCwgMjM8yXHEa
-	 gTYPzH3Y0VKbSJBgiLWtB1zUB2/afAhvM6wFiI+BmbLLW8yzEZTLfDZ7VGKbYdfoiVJhc
-	 T/fAd4ng0C0o/l9OTwp/HueNGI6+34e4otgIexdQbDzP+B66siwyKlTbgzPFnj/ID0w==
+	t=1796179395;
+	b=vkaxW8k6iZP4kDBK8bh9brfxQJY+6trN0klABgU4sGaAIiJFoWAKWlTM0ZKn3ThQBYwB
+	 1vJdlBQFxmOrOM44l3Zuske+sxteRmOnSVJGSWQzU5sQLH+YV0FQ3jUG4VeS6uC8ED+B+
+	 vuRS1mcgWfMUCvUz0bZIsLirTlhrqvDDyvU+4pT6TVFTpItwYY/gM8Eaoi6bDaoFpMFq/
+	 OaFFGkfhQ8awRSBJm2bWYHRcN1IJrVCGtf6086Bm26I7bVUP8GNAiEdpiYPCBSsYrRgy8
+	 Xe4An0t0di/9EQZdalPze9enCRDrRPpIUj1viCBD2UneR9W01M1PEQRtPIbHgqgUTzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179395;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0Ju6bWfngD9rK29pul3NvUrMc7rDU8Z+jWsL+cPSjrk=;
-	b=EZBPj8WSB8+qE0on1JIKr1bFhG2TgbiR2uwXrkBO0ok4sQYX4B9/Noxau5QKK4xT15C9
-	 ysW8nOUHx5oEBl5e1jPusYaN18StuaWSzGIcsn04K2wN8cI3/cODDuQD8bbZfQ/FKz5eP
-	 WCPO6xVO/f+E5qHUGsebshETCLGP2FWTK/lLlPSy50e8Dtu5p/b2UdBJGTBet1TInnOWO
-	 fiIjYTJLqxlZBXizSrhSwSo5zb3J3J7ayw45rQJmwE94PjxO6unp4n4xRCNQEqmIW5uRr
-	 MMwbH4P9974oO7lz/5UdS1T1py7Cw3qKlIAO5ue5LESq/XDZsUKi9qsND03TAggjHIQ==
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 Content-Transfer-Encoding:MIME-Version:Content-Type;
+	bh=v8gflL3kbdD5oh3Q5+DO5LDa07H1vJieSKUhzUBKDok=;
+	b=rVCxfzN+pjBNcyD77WYQy4Khyr0pCLEmoJd1YNz/cT9H3jshSCj8JHPqR0NJa4sYCRsK
+	 fH/cgOMGrbrG3CMQcZo+vQ7SKBcuajmusf7SSTw0cUE+kZvoVVDMGSrzHdGcaN+zexIAv
+	 dRqzgg+k0UKW3GQ45WNQDdUvS6YOyMVBgMCm6lk3PQwRpdy4A5nngveNAorJ/mFUZWcla
+	 hjP+RrWe1BQAIDSDHg5AH0rUJoab7AQz8EGwvA71Ae7YA7VUnm7I6KJXXs49bFnzfZZWx
+	 QdBSQwKuM6+GD/GiNcCQ/XVN9+jWKXLJWiGiOzW8ol2VDsWDZf3GnYuKKvLnXnkOqDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jclark.com;
-	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=H0QGHetR;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwX84GZG;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2905606A31A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 02:43:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2905606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5415C606A33A
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 02:43:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5415C606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=H0QGHetR
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5adf7eacdso1576245c88.1
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 18:43:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwX84GZG
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-49d05d51553so85543805e9.2
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 18:43:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796179393; x=1796784193; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796179394; x=1796784194; darn=vger.kernel.org;
+        h=content-type:mime-version:content-transfer-encoding:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0Ju6bWfngD9rK29pul3NvUrMc7rDU8Z+jWsL+cPSjrk=;
-        b=H0QGHetRG4AminODXZkqM+AiZr6h0GEyx6cv4zRw5ILGv6t2TgWLac+lhr4rMM1mkf
-         tyRO4v3jH417OVJj18O8ggg1IwUP+k77S5vBJL6a8Itd2MBuoYmKQ6QzQfntzwCQnExp
-         vpudNRws6awE0U+lxrCMoPGZy+4m425oREn4VRMdKPkeYmc9ClhmakCCsPZuyDr7ezkZ
-         +P/nS16FZW7udjAUD+OKLu3xtZ8fGQ86jjrlhqxKur42MIHKNLJdgdldCaSUDSQ5HjAl
-         fylOyj2myU5ZvWCtArLsYnLshQPxdEeKKvKWyonGDDlCrO3dmpOSk5zIUQHDoIBuXdqc
-         ISOQ==
+        bh=v8gflL3kbdD5oh3Q5+DO5LDa07H1vJieSKUhzUBKDok=;
+        b=IwX84GZGRwlz5fWYnqai0FwQn8qg1jCPbTELuXbisz7ix0tK7AUPoGVrCDydlZ9hVb
+         v+Xo0V57iqVLZC7TEejBCUUSIDQfCrbi97nz1HOVSGXrlgVHYCkLvooPEUXXQowFj0hZ
+         FMgv2J8SodFuUevbNOe+yElZ2zTpyzS4wnYbrgUoCTNp76+uLpf3GBYNwwlMdnmZk3+N
+         DwfY0gCbD6DVShF8dIDR3+/96ROgEaHbv8KYHJLw6GO1Pz+WOORmn1tQERCCyZOg2FOu
+         Acm4C/Vng1puhv/XHdd4TD7sqm/BrN4YBCZWWjwLGyLqFxUGxpOEip6pBqdwVqmD+brp
+         qmkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179393; x=1796784193;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0Ju6bWfngD9rK29pul3NvUrMc7rDU8Z+jWsL+cPSjrk=;
-        b=Ejg9DoOzsiUYxOLND3UV7W/IXPXE51yuJTZNFxx/gxkAXwf2wf2+p6pWkVe5/veof3
-         dK39PC4wtKiZUR/dtn8lIcFLSkWP0UfojMtBdUBaxVRUeE6GR9dqepgtZL6b2A94Lbx+
-         SEiTpKt/lpCWYiFErJlwxi/HFPRzkPtfBXONYJHWObQr3XTaupB1/Z1WecRzhJZh36h/
-         Xj2T2501aEhHPfdJzgsWd7abExwm0oIHs+wRHdrRoVWIJoevwN3Xn2ZiuaM5pq9p4agg
-         vMmNbEJVItTym0AiFdjxz7/bbaPVqq6wybEFh7cMqMWcPNHbURPS3i2ttcfxm0GMwDre
-         1QFg==
-X-Forwarded-Encrypted: i=1; AL+hErEJjc2W0J9X7gCVKYEDbrSO5wToNnWB+buJPUS57V8HsmKSlBd/SYMTaCrtWVkhWQMiauunARbns8Vy@vger.kernel.org
-X-Gm-Message-State: APuU4Z+PeWn4w1wUCypJvjn+Yu4IuCQX9BP5j/+zN2PvD9zTB7W+4+4Z
-	o4v3EzMaM7Tp5ISaRX4jSLyIoIlNip6G/BQVwJHq2GAToI9R/vAjeO7sssCkhiUWmA==
-X-Gm-Gg: AZFdTZfbJ6iNBL3VlxwVCjxWW3rBLI/xfI2JnRQf8EhWx1tO+2DwG0uiZKEfQ7BZJ3s
-	GiVbhVY0BOHoOBhCFbxqp85OZbbrwEw7nEzxwe6hhU86vbel7SAhq6zT09kY6nLKO0Ho8PnSiHL
-	SfRLk0eoC9C1zM9uPjxG8Uibd27ZApWhvxR+ilmrwWJo3x8TxLLVvEysqBoFhdvDnAc8txXZqwY
-	YygJDAEHDT7XDBCXR9sPsCzjCX2ROSMtvjkiOUUXQkCwk6ZygqsGCnRUhdyW476EmYJtzh0i+2Y
-	HPyv90opZZ72R9DFwS+gARnZu1BLdvAvjEcI8nWz/eTd/5zFoBN2hip4AyGGvGWxlgr7DIipUia
-	59BFLWtq0quWxgP6PioxNS79AEQyO8qyM/pZyKS0HoxcdZw7dlKizxC6/dTA7gGiYawXwNGkhtX
-	fYTh2n3jQ5avSAGz29wzLX9ntSaeC1GzeCGBvMjg68QjtBg3Ol4EYUv7QbQxrVdVwZvTI6aWKx0
-	i3Wrsl48msCMyimdrrS3JEdNIQjOrqDfFe0DJLT1+FB+TmyzCVJeIdTbcxieitfHXK/twPEfGdF
-	Ywel/cm1j1sks2X4Hh7wNCy1amKlhs8RI3UIvr9aeIjzXEJakVfz9GhBhSbH5EYtmqgWyax+N5a
-	gIzmraMJGgg0cixvG1Q==
-X-Received: by 2002:a05:7022:4398:b0:1b2:610b:878 with SMTP id a92af1059eb24-1b556877921mr51957755c88.6.1796179392652;
-        Tue, 01 Dec 2026 18:43:12 -0800 (PST)
-Received: from cantal.lan ([58.136.75.118])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7fc3sm100925531eec.8.2026.12.01.18.43.06
+        d=1e100.net; s=20260707; t=1796179394; x=1796784194;
+        h=content-type:mime-version:content-transfer-encoding:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v8gflL3kbdD5oh3Q5+DO5LDa07H1vJieSKUhzUBKDok=;
+        b=Xy1eaeltJGncJ1aesdFiGjUXboPWGnq9a2G0I8BPcIm5+u0E9Su4TojhaVga0WGhxr
+         Mjfixs1CEQSfTefWxDBHZw+BwoPuUHjviz2XYvGfAs9ECwenzxKi+goS2l0M2cuCepDi
+         4wr/BJsvaZLKnWAASsyLpiiBbOIxOBBoC8zQ+sXULpFP8EP+pID/uSuFJp32lygCYQj7
+         6uR399vjxTdhTouIVBgv8ghYMa/0/LLUYaEjf0MoIuRRUs2yF/RUMWqS2DBuYktwChnV
+         4ayrYev3Jwhz1iKgyNwAkv4Qp3ubSKdzCUpVZxPB/QtFVCnm+k3xT1nEaL9muRDQ7Y6q
+         xehw==
+X-Forwarded-Encrypted: i=1; AL+hErHd7kmIu8mXQ8pKSUvQnFShEIEnVGJsM3wNL/59sBVm20hBwy10cKV/KF8ySmiyggRzvnN7pAxIqjpW@vger.kernel.org
+X-Gm-Message-State: APuU4Z+5/AwQ/0JefWFXlfA5gITI+6JZd45BKyHd6doHOsGyaSTBGm1f
+	cBIbYpYrTBFLs3pNCrIRnt63lRPc+aiAPAlTfOHmpsEPCOadDdx7oGcV
+X-Gm-Gg: AZFdTZe+nVe+bzn5AJ7RI8usOTCv9kMx+KF9s7H9/xJobdVnFsKabra9vctt5yKxDX7
+	xbDH8wdMULdDImmIMzEukd5u1hHHw3NqKsBj0/BmoqpKP7L4iiEsvby0+9zgvui22lDKs0NYDPm
+	FaybNNDBZy1z7Ws7p6+XK+XzXBsmFp26zIZ7ndjR3g9pdidRxF2FfhvcSwEae27ODN17kvp1Q68
+	AA7F2YV/HrJo8GCdKnD9PjG6OnwNUlTDLEzQyyKRmToGGLw3YdNhs8jrJ9nIKy7Add5KvHxiJ8P
+	qAKb70sbaWHf0u1OqcA3pFRkuV03MP1tr4iRHfuedsU6AuLvGJsX7peCPV/1k3AXNY/Ii+wWueP
+	nErFI8a9eJ8OMZHULfpCfPIhCwISr+FXMdME22WaeiiSFoklKDC4O+YS+UOUomCfMPU/yyUq8ls
+	Wop/KN8+PgQCW5B+oEnuVa7OEFcD5bufnwcaYsk776M2/9HJb43CMRGfu3IWG8SksaPf7ioZGVV
+	0iSnwRwjTBZC2XUxukt9n/jAidyX3t6U9sgDDO1eDpiDD48OEkz8mxZvlRET5QVpsRkEOTqiL9Q
+	bUfxTaHuHWnjymG3zLHfXQYspKjt8QKK+BwKmGkMZiY039msvZdE4uYumT03hm3bx7A4c48a+UL
+	5tA==
+X-Received: by 2002:a05:600c:6219:b0:4bb:60b1:4409 with SMTP id 5b1f17b1804b1-4bb88816525mr768962195e9.19.1796179393604;
+        Tue, 01 Dec 2026 18:43:13 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853c9170sm1108336465e9.14.2026.12.01.18.43.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Tue, 01 Dec 2026 18:43:12 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Siddharth Vadapalli <s-vadapalli@ti.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Martin Kaistra <martin.kaistra@linutronix.de>,
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
-	Rahul Sharma <r-sharma3@ti.com>,
-	Robert Nelson <robertcnelson@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Nishanth Menon <nm@ti.com>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net-next v3 1/3] dt-bindings: net: ti,k3-am654-cpts: add ti,gtc-push
-Date: Wed,  2 Dec 2026 09:42:56 +0700
-Message-ID: <2616eafad8a35118a41eb6085eb357a39c176d3f.1796179313.git.jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796179313.git.jjc@jclark.com>
-References: <cover.1796179313.git.jjc@jclark.com>
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>,
+ Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH net-next v6 2/3] net: cortina: Add CS7542 CPU network datapath
+In-Reply-To: <8fc46e0b-0b85-4bad-9c78-58cb5f2dd2d3@lunn.ch>
+References: <20261202-b4-cs7542-ethernet-v6-0-a8c1905efa9f@gmail.com>
+ <20261202-b4-cs7542-ethernet-v6-2-a8c1905efa9f@gmail.com>
+ <8fc46e0b-0b85-4bad-9c78-58cb5f2dd2d3@lunn.ch>
+Date: Wed, 02 Dec 2026 05:42:58 +0300
+Message-ID: <179617937855.5.11721813140107507027@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -118,55 +110,28 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"; format="fixed"
 
-The Global Timebase Counter (GTC) of TI K3 SoCs is the system counter,
-the one the Arm cores read as the architected counter. It can export one
-of its counter bits, selected by GTC_CFG0_PUSHEVT, as a push event
-output, and the Time Sync Router can route that output to one of the
-CPTS hardware timestamp push inputs (HWx_TS_PUSH). The CPTS then
-timestamps edges that fall at known counter values, which gives pairs of
-CPTS and system counter values.
+Hi Andrew,
 
-Add an optional ti,gtc-push property giving the GTC CFG0 syscon and the
-HWx_TS_PUSH input the push event is routed to. The CPTS driver uses this
-to write GTC_CFG0_PUSHEVT. The router itself is configured separately, as
-it is for ti,pps.
+Thanks for the review. The Cortina NI has one MAC_ADDR0 register for
+octets 0–3 and one MAC_ADDR1 field for octet 4. Each GE port has its own
+CONFIG2.mac_addr6 field at 0x18 + 12 * port. The vendor driver describes
+the resulting address as the source for generated pause frames and
+the address for WoL detection. It programs a separate, full-width
+FE AN_BNG_MAC table for ingress destination addresses.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: James Clark <jjc@jclark.com>
----
- .../bindings/net/ti,k3-am654-cpts.yaml          | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+The v6 CPU path classifies ingress by logical source port. Our
+five-octet restriction came from programming the shared NI prefix for
+hardware pause. I have a candidate that allows independent addresses
+using eth_mac_addr() and leaves hardware pause disabled. I'll test
+arbitrary addresses on both ports, including RX and TX after changing
+just one port, before rerolling.
 
-diff --git a/Documentation/devicetree/bindings/net/ti,k3-am654-cpts.yaml b/Documentation/devicetree/bindings/net/ti,k3-am654-cpts.yaml
-index 3572749147fb..7bf5bedc2b9c 100644
---- a/Documentation/devicetree/bindings/net/ti,k3-am654-cpts.yaml
-+++ b/Documentation/devicetree/bindings/net/ti,k3-am654-cpts.yaml
-@@ -101,6 +101,23 @@ properties:
-       The pair of HWx_TS_PUSH input and TS_GENFy output indexes used for
-       PPS events generation. Platform/board specific.
- 
-+  ti,gtc-push:
-+    $ref: /schemas/types.yaml#/definitions/phandle-array
-+    items:
-+      - items:
-+          - description: phandle to the Global Timebase Counter (GTC) CFG0
-+              syscon
-+          - description: HWx_TS_PUSH input index (0-based) the GTC push event
-+              is routed to
-+            maximum: 7
-+    description: |
-+      The GTC is the SoC's system counter (the Arm architected counter). Its
-+      push event output, one counter bit selected by GTC_CFG0_PUSHEVT, reaches
-+      a CPTS hardware timestamp push input through the Time Sync Router. With
-+      this property the CPTS timestamps that signal to provide hardware
-+      cross-timestamps of the CPTS and the system counter. The router is
-+      configured separately. Platform/board specific.
-+
-   refclk-mux:
-     type: object
-     additionalProperties: false
--- 
-2.56.1
+I've split packet handling out of the NAPI loop and addressed the
+declaration order and FE return. I'll keep the ndo_stop callback's
+required int signature. It returns zero after teardown.
+
+Thanks,
+Fil
 
