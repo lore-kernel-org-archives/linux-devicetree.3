@@ -1,71 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796254187;
-	b=dxhN38E6VMLQ7POC/elUTlte9Gd2858O+RTe7qyIEOSzmjZ1IWh/S1uxJUi3VIBO1v71
-	 srs6s9240pZxGDUsqXiYwjG+4P99w5ByFOK94DRbqt8YzuEJ4/qXIS63pgblaOtloCscD
-	 6ElUCpyeYEnb5yJNa+Gl+83XbMPX53Z/t+4DQHSgiHdk7QntfYhp0zLCvwqzdvPTVClyH
-	 Pxf7lB7vbkVdlF5Bwgqqo9i/2SSOwINIkGycO/BSat7NtUKbJ0DPABlucJRNsQbBPZQif
-	 tG6IImzy/LxxIcCj0N+q174ET/9Y6i7Qq8zIQznnLmxz5RU6POEiDKnlUpbwJHpeHkw==
+	t=1796254269;
+	b=2p9l7GzCN0c/4sBIIuL4HR10Gg4rnnbfKclxRSCDPG/+JCX99vOHmczTbPxAJs2FkpNq
+	 aHOBx7oGpPVNmGZbtRt3QdEMR/f2lf6V1P0lwXOBKMyzyTl209zGUx8MviVUEQoJTtCp6
+	 tl88MrLYD932FWMMBIE++YUPsnsp/msYzcTEpFupx3li8w/zWjIfeihKddtlo3B6Pe/Xo
+	 43OKlUpIrdfHDmQsceJ3n8Q2Xt9uqk7MKyIVZODGKz6mjaV09N+2zotFkA1Db8PsoD92w
+	 +573vqKDJfb5eUZwTu0csvCYs+yTxYiLXnqnvfAJA3L3DwbkWvaAuy3QPPSWWgYhsuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796254187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796254269;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=k1/U/w9Bbhy/v57LeRnV9RVrPM5ynxWQJ8xvC1Gcak0=;
-	b=qU3Kv4Jmx675Z8/hIRv6k1xda8Jg0LhgAN4ER+kCGfi+uXGcnD08f3dLIhVjNitVRsoI
-	 ACcujv3zd2eKrUYtMCXDefBJ80wdZKZUYLWkk9KIHPG74+UhuLBwrt5rknUSlq0+SiucM
-	 ScEk+kbngMP+oS3XEUWwW8wyXHnoqnaDg9ocmcCCjqbsRGA4MDQ27le2nGDbG3B34hHHS
-	 gz1emmlFKz4bRQ/+eQafIFfg1qlDsiIDI/fGPTmzSX0mJ+NOU9MiubCr4nZMQU8xHtGmC
-	 MzFoGf09zUZCwC3SXhI9DPpfdRRLDk857VO0y7LCQT6nhrvbwIwnm4drznrX22ZpRuA==
+	bh=gR2j1spb6dThSalLKX7nIWFgFMnPTFMcuVYjtOoLMYU=;
+	b=h0HMRmHABb254/jOC0l/7JuYSC57bZcHbrXjpPcVVzhKHFtJsjg7kI0WbGMPMXMtyy8R
+	 svdGTUlmSRo7RY1HZX3H4C5966yE8ZETGCdxXRMiBjy+fGZP/wv92/K4bh4cERe/pS4Er
+	 wp0pm4Echodu/xI3kYnZ1XTgRHoAHD+1kNGMTDZt8V+DEZGodzo+I4n+CJCY4AcO4876Q
+	 7UubJ4o4POlchDI9gvUOLXq9ZTChLK9xlJH6Ai7F1kH6av/c8VZ63ur174MbDPeu5lkS6
+	 AEUogyHebBzx4h5/G+vXzZBa/esw2H+uOK/A+PKnlGCyhlmqHny34q+U8oPhO3FvnsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtfAmw2u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxHopINg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB89B606A322;
-	Wed,  2 Dec 2026 23:29:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B826606A322;
+	Wed,  2 Dec 2026 23:31:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtfAmw2u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EA7D1F00896;
-	Wed,  2 Dec 2026 23:29:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxHopINg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5D4E1F00893;
+	Wed,  2 Dec 2026 23:31:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796254187;
-	bh=k1/U/w9Bbhy/v57LeRnV9RVrPM5ynxWQJ8xvC1Gcak0=;
+	s=k20260515; t=1796254269;
+	bh=gR2j1spb6dThSalLKX7nIWFgFMnPTFMcuVYjtOoLMYU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EtfAmw2uQVSQh/s3ybEpd4esOH+12qRhVBp6g7gfcxQ8vi3mFh6pHvHXwNunqQIxD
-	 XynDJd2/J2bWmjEY9bxYAhowiOUiRLUMxFoazieuOEYtuAmCztZ8DVE3cVnb2pNa4Z
-	 lGa0JDkgBMkIcC6vgYLlE36/+iaWdm0ZYd2vBcEbrjQAlZRazvJ0lsLGmtGumEHEwL
-	 YcGbARoEr/x2fvEteIKHOZRUmo3NJfHj85MSiR492WOrt9zM54gUUcozAI6vxibGI1
-	 xyHaJUJhomYZVt7xIqUCSYf7spCT37t6/v59j1j3tALU/+Is+57kuOYA37v7DydU9p
-	 QQ2Q2kbXVL4xA==
-Date: Wed, 2 Dec 2026 17:29:41 -0600
+	b=NxHopINg01zDKMHRni/wtre5kK+1ATSiOsnBOe0Ki93yYLa0j7zmCkuIpLoUfmNdh
+	 9UlG2QuoE9vyhcY3L/Tk0AYBPAr3KVZaBm3mJPAhh6WFSoNLBnwuk9r7IHs7OXJD/O
+	 +8BI9FWfGgPVSwFxokQQD7n/W6kSuJGTJ+zWFdzVYO5/dUlHRYkHmVjEyvufOoTa/a
+	 hdGFFGoaKyhDJGAujvSGmiX7TPPrYp4YgB/ALBychkOhE7zvCh4SyLBcmmRzYiRd9Q
+	 10gKqQhW7cRNcEJ9OQFY75Q9ucvIsSZm/9bT4UMHoYIdu5+dHUKpvo7rOi75ArPzVr
+	 eDHcmAlyc0/xA==
+Date: Wed, 2 Dec 2026 17:31:06 -0600
 From: Rob Herring <robh@kernel.org>
-To: Kyrie Wu <kyrie.wu@mediatek.com>
-Cc: Tiffany Lin <tiffany.lin@mediatek.com>,
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
-	Yunfei Dong <yunfei.dong@mediatek.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Hans Verkuil <hverkuil@xs4all.nl>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Nathan Hebert <nhebert@chromium.org>, Arnd Bergmann <arnd@arndb.de>,
-	Irui Wang <irui.wang@mediatek.com>,
-	George Sun <george.sun@mediatek.com>, linux-media@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
-	Yilong Zhou <yilong.zhou@mediatek.com>
-Subject: Re: [PATCH v13 01/10] dt-bindings: media: mediatek: decoder: Add
- MT8189 mediatek,vcodec-decoder
-Message-ID: <20261202232941.GA2039525-robh@kernel.org>
-References: <20261128095014.3128536-1-kyrie.wu@mediatek.com>
- <20261128095014.3128536-2-kyrie.wu@mediatek.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v12 1/2] dt-bindings: clock: Add gpio-enabled-clock
+Message-ID: <20261202233106.GA2615990-robh@kernel.org>
+References: <20261130-feature-clock-guard-v12-0-d0978ad15207@bruker.com>
+ <20261130-feature-clock-guard-v12-1-d0978ad15207@bruker.com>
+ <sashiko-outbox-240687@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,96 +60,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261128095014.3128536-2-kyrie.wu@mediatek.com>
+In-Reply-To: <sashiko-outbox-240687@kernel.org>
 
-On Sat, Nov 28, 2026 at 05:50:05PM +0800, Kyrie Wu wrote:
-> Add compatible for video decoder on MT8189 platform. Compared with
-> former ICs, the MT8189 decoder use iommu to instead of smmu, and
-> use scp architecture, the frequency is only 406MHZ, and cannot reach
-> more than 700MHZ. It uses two clocks named soc-vdec and vdec. At the
-> same time, the decoder supports the vp9 decoding protocol for the first
-> time in single IC.
+On Mon, Nov 30, 2026 at 08:25:08AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] dt-bindings: clock: clock-output-names required for
+>   single-output clock
+> - [Low] dt-bindings: clock: inconsistent property order in
+>   gpio-enabled-clock
+> --
 > 
-> Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
-> Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-> Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-> ---
->  .../media/mediatek,vcodec-subdev-decoder.yaml | 38 ++++++++++++++++++-
->  1 file changed, 37 insertions(+), 1 deletion(-)
+> commit 4de5e714db611b25c9657a1bfe4bea32cde35ab0
+> Author: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
 > 
-> diff --git a/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml b/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
-> index 90722552d..5e8a9e11d 100644
-> --- a/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
-> +++ b/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
-> @@ -76,6 +76,7 @@ properties:
->        - mediatek,mt8192-vcodec-dec
->        - mediatek,mt8186-vcodec-dec
->        - mediatek,mt8188-vcodec-dec
-> +      - mediatek,mt8189-vcodec-dec
->        - mediatek,mt8195-vcodec-dec
->        - mediatek,mt8196-vcodec-dec
->  
-> @@ -138,7 +139,7 @@ patternProperties:
->            Refer to bindings/iommu/mediatek,iommu.yaml.
->  
->        clocks:
-> -        minItems: 4
-> +        minItems: 2
->          maxItems: 5
->  
->        clock-names:
-> @@ -163,6 +164,11 @@ patternProperties:
->                - const: lat
->                - const: top
->  
-> +          - description: MT8189 clocks
-> +            items:
-> +              - const: soc-vdec
-> +              - const: vdec
-> +
->        assigned-clocks:
->          maxItems: 1
->  
-> @@ -202,6 +208,35 @@ required:
->    - ranges
->  
->  allOf:
+> dt-bindings: clock: Add gpio-enabled-clock
+> 
+> This commit adds a devicetree binding for a clock provider whose output
+> rate comes from its parent clock and whose enabled state is reported via
+> a GPIO.
+> 
+> > diff --git a/Documentation/devicetree/bindings/clock/gpio-enabled-clock.yaml b/Documentation/devicetree/bindings/clock/gpio-enabled-clock.yaml
+> > new file mode 100644
+> > index 0000000000000..0eb0281309294
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/clock/gpio-enabled-clock.yaml
+> > @@ -0,0 +1,53 @@
+> 
+> [ ... ]
+> 
+> > +properties:
+> > +  compatible:
+> > +    const: gpio-enabled-clock
+> > +
+> > +  clocks:
+> > +    maxItems: 1
+> > +
+> > +  "#clock-cells":
+> > +    const: 0
+> > +
+> > +  clock-output-names:
+> > +    maxItems: 1
+> > +
+> > +  enabled-gpios:
+> > +    description: GPIO that indicates whether the clock is enabled or disabled.
+> > +    maxItems: 1
+> > +
+> > +  poll-timeout-us:
+> > +    description: Maximum time to wait for the enabled GPIO to be asserted.
+> > +
+> > +required:
+> > +  - compatible
+> > +  - "#clock-cells"
+> > +  - clocks
+> > +  - clock-output-names
+> > +  - enabled-gpios
+> > +  - poll-timeout-us
+> 
+> [Severity: Low]
+> Should clock-output-names be optional here?  With #clock-cells fixed to 0,
+> this is a single-output clock provider referenced directly by phandle, so
+> the clock name can default to the devicetree node name when
+> clock-output-names is omitted, matching sibling bindings such as
+> gpio-gate-clock.yaml and fixed-clock.yaml.
 
-If this was based on my fix, there is no allOf...
-
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: mediatek,mt8189-vcodec-dec
-> +
-> +    then:
-> +      patternProperties:
-> +        '^video-codec@[0-9a-f]+$':
-> +          properties:
-> +            clocks:
-> +              minItems: 2
-> +              maxItems: 2
-> +
-> +            clock-names:
-> +              items:
-> +                - const: soc-vdec
-> +                - const: vdec
-
-Why define the names twice?
-
-> +
-> +    else:
-> +      patternProperties:
-> +        '^video-codec@[0-9a-f]+$':
-> +          properties:
-> +            clocks:
-> +              minItems: 4
-> +
-> +            clock-names:
-> +              minItems: 4
-
-In my fix, I didn't try to maintain this complex if/then schema, so why 
-are you adding it back? 
+Yes, clock-output-names should never be required.
 
 Rob
