@@ -1,70 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796178749;
-	b=fhXbQsorTWOH3RwzdfTZkeittTNnCOghyVVXEj7yfNfutIpDzscrtK+rIKP/TE2+zB2+
-	 3hoq7SUt5xQZUv7LOL8N8DsT5TUTvqMaeYrz++B64oVcuINpFgJ4yzt4gXVrW97xkoxqI
-	 FT0UChDXtHs/hUzxj8K67LQKpSIZrfW2fKwI2LHhfVZLRlQD6Nb+lw+CeHZppzzDsq0yX
-	 g5+wJh25g9TaYmCjw8PguDHVdOkyYvf0tbZyJGOETt1PGHaK+kLX60gs9Lu2fV9lfrsiG
-	 TvHFftnhg6XS9eSFc0WXFAaVo/DIw/hIP4mXgTkfW6idipN7/DpiIuYD9yZUATa+bEw==
+	t=1796178901;
+	b=22TCATQ6rptxQyLy/yNbf5dhmxjNwTIdnkkfNFNO0kj7KMMJ/B6AOP/I6371bZgZS6Ks
+	 mb2Ok4VccQDmH1FvebpjO+nyCBu1y6gpfmX9PWx4gX1oxOJNXyzfc+/tKp6elFTrgN06p
+	 IWQK5kvSxOvkvGNXq7vujxkRtU+XU7IMMC6lRtsdY+VbHMuCkKnKnFBCkeasB3lhSu4C0
+	 F6KWuHph4ir39dcUktf/LUM6YA52sHk8E90fnEv6UW2fd4zajAd6ZhOGhkayVVVncVrbi
+	 vAPeGs10Dt+PtpalzM5qpNWX4lWbFCIqP1CacJgEER+A4bWg2G9L3unjGoH6FWJIq3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796178749;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=DeZyTub9mHLYtWNWhshxb6tCFEtooTFxTyLVj7khAgU=;
-	b=K0/jchB4XX5fdRrDW3IEA8VznexwTrsCO61JtoTWe0kClPRedsDZ8hvy09/+iRUzh6Oe
-	 80JidCyQpsK/Wws/j1gXHxGK5sNaGOF6PskTAvK7VqY6YvnX0FXM+Euxzis07/7qL7wVZ
-	 0vsKMcedZvGNUQgmj7zHRpylddk+uFUeNPXFCFt2vQwB4hLhyn3B5yqf6F9v2iYR/l8Jc
-	 eU6A/6WCCTvq+iMEyK6PmgkB/FRv2+HngPJHxHsw6nV9aycGawMdJnQ6yaznoCvmTFBNr
-	 TCyV0I7mse1Gu1IqDlx9aYAP9SYFTQSiJXBQLeTrmWP3cpby8+PWSnWiE7Ns0+R5/bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178901;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=7pZgnReBQKopmS2atQeneKI2Hw6o8CWxCrcBhtWelA4=;
+	b=elnmOavE2E9ETpeNiG22Kjda3wwztaxGIzeGZkMYQVSI0bZJN+PHSdao8BJ9Zx8urPMZ
+	 6eOpqIWLF6YaAwvZChDj3miAeghW/po8NM/RXjMaAqDvhiHnLa8tBIR2+tU7pPyrEK4jD
+	 6QeCbS8D7SUhO924b6/8TXMvmg5L9N5yRqjKEUxlXZ8SFx+7FG0tBRXvuPeFRjZYXyUaF
+	 Hp5P1dwmgPaML0tYsS+Q3qAr22JoFscKpidEyWn2a4sTlKp04lUPtqxWL+TeWWAWSj4Mi
+	 UHXe2ItXzi3D3p+u+tOC0pw55/XHIyWCTuRkUlPlkTEK+Yx7CehSuQ84iZlZ/nof2Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=oghlx+RU;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="jXF/T2Ju";
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E2C606A325;
-	Wed,  2 Dec 2026 02:32:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96E2C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDF64606A32D
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 02:35:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDF64606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=oghlx+RU
-Received: from killaraus.ideasonboard.com (M106072015001.v4.enabler.ne.jp [106.72.15.1])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 481DFC13;
-	Wed,  2 Dec 2026 03:29:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796178588;
-	bh=sK68okJRFaLvmIcLL8UoMeEqedfNtp8bujdLSoqOlWg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=oghlx+RU4sxq9Tb1eJh3OHrVOTRJvi7rNn4XzTyYEObuJX6YvOhPND/LRxT1h27+X
-	 Ks4070G/A39HGIl5Vy6uz0WfKSelVLQmFwC9kA8MtT2UjNfHqMsoxxEdA9d7gOOU4p
-	 3vAVk1V772vtHApI+0XB5r/7WPgxqA2a1hEcXxb4=
-Date: Wed, 2 Dec 2026 11:32:22 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Paul Elder <paul.elder+renesas@ideasonboard.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>,
-	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-media@vger.kernel.org
-Subject: Re: [PATCH v4 03/13] arm64: renesas: r8a78000: Add FCPV[BI] nodes
-Message-ID: <20261202023222.GB372687@killaraus.ideasonboard.com>
-References: <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
- <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-3-1b2072e8c37e@ideasonboard.com>
- <CAMuHMdVKr2fGN3k0LYHhoFp3Rp7_=KfTB6tQkGYDof0Em0HVtA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jXF/T2Ju
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8b68e59ab33so9109882b3a.2
+        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 18:35:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796178900; x=1796783700; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7pZgnReBQKopmS2atQeneKI2Hw6o8CWxCrcBhtWelA4=;
+        b=jXF/T2Ju8gh1zjJd5Xif1j2Z6LGD07so3APoE465wdo1ImbEyKBit74l3BEoWIB+8u
+         IRwAY+OEFeqYt90++2ry6gaB+vKK50D1cSGuoIM3G1v29k6T2Oztr3UTvqD2hvkwAi3i
+         w1Z2t0cWAXrBXPNM4pK2AoWxN1BjIwOgo7BUfHEu7NGrFXencQsH9Kj+HkGfVSlQEyZi
+         nEgWEB2Ym9Qm/q9wVnMMgKhs/I9Ok1PwYNnswExyOx7DnHImKLupTQxALIi9YRyjoa3G
+         yfLveXytnisVjGzdlwqsDWtr0StZgKvF4MdzMgVQBT+ZqKnzNO8u9amh60cPH5wNy2IO
+         MhUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796178900; x=1796783700;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7pZgnReBQKopmS2atQeneKI2Hw6o8CWxCrcBhtWelA4=;
+        b=VwPGxc2gEzGhFT4nLMS0gYODcOBNpesZgSJ+Cb4Dj2eCki4aANI1rSmWnycG/w1blv
+         6u2gWT0aajw/LSZTccOf82brGhXhgLd8Gjqc1U84mkf/HL85RGzQtDpXX17sXSuzBJ7W
+         VY9gLelWfkCtxY1qPsnOSMm709HvCKdGGBfZ89lNYYj8kYSZ7S5DvLna86p3927tH8VG
+         rxFxins5uKIsBmz56jnYc23wf/9VKRKV80NQJ9RXrW8HOPmv0oAeMQ08jg/RcQfkYO+f
+         r92LUNObVsMdgh6iVN2bUJWpxU+5KAmpFQkOvKCqeLYxcmxK/y412w+oaN9+fhELfQeE
+         vE8Q==
+X-Forwarded-Encrypted: i=1; AL+hErFQTZPgKU6fbxCLJtdSEQrelxEAdUlxpRGP9nSBcvJ5HC7illNsxv/8bzMW8LR49aMqIROkdq35FGTK@vger.kernel.org
+X-Gm-Message-State: APuU4Z9HLb+0KYkPJFUcoeu/Ght3ux6tj660EV7uW0KiTi+T4WWTFY57
+	g7oHnSbgl+M8XvDBwhh2C25TvJPLHgGP5qJGa52DcbQ9qW2kJTgzWr1K
+X-Gm-Gg: AZFdTZdgr1ywseHZgRkjSqI1PrroemL7S38WygyBXiiMO3WGx+oIBehvPzRn4BCwatE
+	VnNftvyTKpEJ0hzVR58kYUsXDSQNZs0A2cgFo7A4k5UV8j/SI1RjvTOFbLtmVNOr/vhIDbj+DMe
+	w1QW1BJx7VySZvbY4U4XZ6i1VmQ0UPvl8bJEnk1zP+QM84CapTbLVeezSNGdHUMS6wA/IRsByLt
+	sTnZ+mmyumMkGx11o//GYnBdsMeZKknqDmSdfhs6cvYgmcZzOBAuoAoPCnnkczzoaZb0yBjD9Ce
+	qPohgblxhKSSMWgYt9B5QK3puQ6T+lN/EPxPM5+nVf+ORXwFbJVo9cDlgSmQz2WCnHbUFbHSR+G
+	K9umxL7iYgsY8KW5313Z0fxCxuEFPAC00sY/iOxzXfm7jDGUM6PVOK+i9jLm7R5MbdPUZ6wkc1Z
+	3u2PBUXQkbU2O2eRxXRoXtIVNajYVVp3NJIWwP7zXdvEWZ6vmRW1UoXz1G/VLNhU76qsiF/gBUG
+	1YviFAjB8YPlLDS6dsaSiMq7m7XgJipAuOva/UYWZqPMcfFNPMmKQf85oonMO5yeX4vov63puiL
+	BsKXhMW4+dggosEbHc5QALyiQObM3+vj8RraXOsapX/2eXXVkXK38EclD/Z7NGZiXbu8+KjqLuN
+	siyKrPVXvA9lvaFkQsew=
+X-Received: by 2002:a05:6a20:a128:b0:3eb:af80:78c4 with SMTP id adf61e73a8af0-401493a6873mr45067422637.3.1796178899876;
+        Tue, 01 Dec 2026 18:34:59 -0800 (PST)
+Received: from default-vnic.degu-barley.ts.net ([161.118.211.100])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c05fsm20987465b3a.17.2026.12.01.18.34.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 18:34:59 -0800 (PST)
+From: Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
+To: Hikmah Gumelar <hikmahgumelar@gmail.com>
+Cc: Tuan Kiet Huynh <huynhtuankiet33@gmail.com>,
+	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	sakari.ailus@linux.intel.com,
+	mchehab@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	chernyav.a@gmail.com
+Subject: Re: [PATCH v4 0/2] media: i2c: Add Samsung S5K5E8 camera sensor driver
+Date: Wed,  2 Dec 2026 09:34:54 +0700
+Message-ID: <20261202023454.2807804-1-huynhtuankiet33@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CADA=zOMiL_b=Um75022qghGtfhgY_Y0zm8irDk3cogH0JWZbyA@mail.gmail.com>
+References: <20261201110235.3327189-1-huynhtuankiet33@gmail.com> <CADA=zOMiL_b=Um75022qghGtfhgY_Y0zm8irDk3cogH0JWZbyA@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,51 +106,27 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAMuHMdVKr2fGN3k0LYHhoFp3Rp7_=KfTB6tQkGYDof0Em0HVtA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 12, 2026 at 03:46:34PM +0100, Geert Uytterhoeven wrote:
-> On Mon, 9 Nov 2026 at 14:35, Paul Elder wrote:
-> > Add DT nodes for the FCPVB and FCPVI IP cores in the R-Car X5H SoC.
-> >
-> > Use the SGD1 clock as it is likely to be the clock used for data flow.
-> >
-> > Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-> > Signed-off-by: Paul Elder <paul.elder+renesas@ideasonboard.com>
-> > Reviewed-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-> > Tested-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-> 
-> Thanks for your patch!
-> 
-> > --- a/arch/arm64/boot/dts/renesas/r8a78000.dtsi
-> > +++ b/arch/arm64/boot/dts/renesas/r8a78000.dtsi
-> > @@ -1574,6 +1574,78 @@ mdlc_aon: system-controller@c1338000 {
-> >                         bootph-all;
-> >                 };
-> >
-> > +               fcpvi0: fcp@c5030000 {
-> 
-> Please preserve sort order:
->   1. Sort by unit address,
->   2. Keep similar nodes together.
+Hi Hikmah,
 
-I don't see where this patch breaks sorting. It inserts nodes in the
-0xc503xxxx range between system-controller@c1338000 and
-system-controller@ca410000, and all inserted nodes are sorted by unit
-address.
+Thanks for the reply and for being open to collaborating on the S5K5E8
+driver.
 
-> > +               fcpvb0: fcp@c5038000 {
-> 
-> Do you want to sort the FCPs within the FCP group by unit address,
-> or by label?
+To avoid duplicating maintainer review across two competing submissions,
+we will step aside and let your series lead as the upstream base for
+samsung,s5k5e8, and we will not send a competing v5. Please feel free
+to mark our [PATCH v4 0/2] series as Superseded / Withdrawn on
+Patchwork.
 
-As you maintain this file, please tell us what you prefer :-) 
+Once your base series lands (or during your next revision if helpful),
+I would be glad to help test on mido and send follow-up patches on top
+for any remaining items such as the 1304x980 @ 60 fps binned mode, PN9 /
+solid-colour test-pattern controls, or runtime PM / control-range
+corner cases.
 
-> For the contents of the nodes:
-> Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Good luck with your v7.4.0-rc1 validation on tissot!
 
--- 
-Regards,
-
-Laurent Pinchart
+Best regards,
+Tuan Kiet Huynh
