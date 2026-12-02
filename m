@@ -1,79 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.250.43.91
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232669;
-	b=jMyB41J8v7Cr8WZaYYD3R+6JHuwFY5Q5mo3zq2NyOTe9zyNbnWC6xF7mHJPM1VOvYchd
-	 uWYsIufyGUK3LpmFEofKjSKBYKbEK5oco6BQqxwjg1M3aSMJNVCqrt5iVJOOGHSXtEcM0
-	 Sepp1ew0/J5E6VYOqgPIWtMkCyam6yQS4t0jn7N7FS5ROzW2Bb4yt146H3j16cwnZ0ozn
-	 kjxG5sgywTQIbAYReUqYJawkXFcp6z8oT80ZPOBAS2WHXyhSfW9l06EEuLxE2iWu5vEea
-	 QJxOiM3JesNgXAaxZabEYblJW8xxnD05W8r/tNIvLobrQZBoseC8ZJceyEssbWNq7iw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232669;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=WTSmgimmYhdLljHnkrGQg2PMrm+ibGoecXAJclFXoLg=;
-	b=BnIdsi6X85KpqBBdN6gR6Xq8QF1cw9pMYvtCR0nCfVouuBcFWfXo2FeJDT9usGbKMm5D
-	 jf9CvxYRvTBqL6er7PFO+KUcNoJT1/OhGqggMIZQtPZ15YGx7fpXBrvMUWaq0R6P1u1oe
-	 hp6063Wy2zPQ3sMN8cYNs5mcbNlKLIXtSNrxKPoYyvaF3u7zcRZPX2V3Y57tEhT9ZjRc4
-	 V+w7nIK6UlBtX3l02qb36qGRha8lbHOzfjtD74LGoCzV71DivdZ2UAF77W6wYnNDuWkj3
-	 9IgwyR3lwNxif+JsvHsaL8ljNKNOu7HqoQ1jFSl0nx5BfPodkv2Pd02IU3enckBZp9g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrispinetinega.com;
-	spf=pass smtp.mailfrom=chrispinetinega.com;
-	dkim=pass header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=eGTrabmc;
-	arc=none smtp.remote-ip=63.250.43.91
-Received: from out-2uec-a91.jellyfish.systems (out-2uec-a91.jellyfish.systems [63.250.43.91])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796232816;
+	b=lbL/Oc4AkxLE3Hse/RSLD4iPKJR29SiLfpl1IJAoZdiAvZ8zLm7/DsYRrPO5SOHt7wbI
+	 QXj6DPiMBY9ANkQy9+RN028cjlwhc5aKOphh1975PLfhbWgzz9FJrPI6hVsjkN+rR63tO
+	 gw5+BJ4v/fpR3zwENMg4f/FMjHK7Hx5InSZGxDUcDpivIH7ifqeINrlup9//Oa4jQU0O7
+	 kVqGU94KxGRvra9Q1lGpnOu31ckHvrZHQ3AepQ0Ik4baCXRGHzTc61EGfsf1a84BpoTaT
+	 vtW47guwYUlkgTJ2QGwIqXZTLkcrHL1iSOJxhXSg05QgvigjtT4YvKjZ0Yr7syXrDTQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232816;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=21sgcIe34uabMJsrs3buhY9IFT2BlRgsdznSkcYC4JI=;
+	b=V7qOKZq+AlwpVlo+6z/esgJX/Q9MtQEPEEl+ytB39mOy9HNcvTBcCR9oxw7uAE9Ojqot
+	 StMFLPQ3egpNNntMZ6rJRvrx6gTMNyFDpMNAOU+iEvOK/NK36D/rSWziGJ1joWxBhGW7p
+	 u71k797D4R486yFfR80q1kPT9TN82AC9tNoD7+hZ1Y4dF5fuQf37SJXqp21C1co5atmaR
+	 2pPHxehSdaQ9TF1zzPPit/f/5Aoe4SZ3N5FxuiL7kk2V9IYkBKBnfBKKRNOYIguKnbE9W
+	 6ctfnGtEBjbhK72fg/m36O5jGub96OtVjtChYLS33czJFAAGA8EvEaD7/lk6o9H7enQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Y3aJhY4m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F97606A325
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 17:31:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6F97606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chrispinetinega.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrispinetinega.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D46A606A322;
+	Wed,  2 Dec 2026 17:33:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D46A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=eGTrabmc
-Received: from mail.privateemail.com (unknown [62.8.90.37])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.privateemail.com (Postfix) with ESMTPSA id 4jflCL0K7Nz8sWN;
-	Wed, 02 Dec 2026 17:30:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chrispinetinega.com;
-	s=default; t=1796232646;
-	bh=WTSmgimmYhdLljHnkrGQg2PMrm+ibGoecXAJclFXoLg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=eGTrabmcQdkSfMcZ5/J8MyCVgoEW6OjcW3LFUf1Xlz6HCveZJZY54VdeI/98icexX
-	 cKIPifklZUcrLYLcdFUlCElj+Fyuhl4t8Ewpfcvs+ogSjGpcjXd64YIfMFIay9gVNQ
-	 yeRdhG1UQd4kAlGKX3mwO+LGe1CPH2WD0L3SUJvE6qdPj+5XZtg5OWRqXqDXgfApef
-	 4Pfffeuj2t2kHqGfQJMS5lmTBGyv6srjjbVciFp97VNAvsmsbeezMfdUE/4FkFTVv/
-	 qoW//zrPvsWrxz78pWAid0aNBeCT+jXPwJTXLL0zBtbK8G5ANQ9x0akFADTd6MCqFi
-	 +F4v6X79eLIEA==
-From: Chrispine Tinega <dev@chrispinetinega.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Tony Lindgren <tony@atomide.com>,
-	Jerome Neanne <jerome.neanne@baylibre.com>,
-	Markus Schneider-Pargmann <msp@baylibre.com>,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-omap@vger.kernel.org,
-	mfd@lists.linux.dev,
-	Chrispine Tinega <dev@chrispinetinega.com>
-Subject: [PATCH v3 3/3] mfd: tps65219: Keep running past the warm threshold when asked
-Date: Wed,  2 Dec 2026 20:29:35 +0300
-Message-ID: <20261202172935.1641341-4-dev@chrispinetinega.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202172935.1641341-1-dev@chrispinetinega.com>
-References: <20261202172935.1641341-1-dev@chrispinetinega.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Y3aJhY4m
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C0E49200EBD;
+	Wed, 02 Dec 2026 18:33:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796232809;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=21sgcIe34uabMJsrs3buhY9IFT2BlRgsdznSkcYC4JI=;
+	b=Y3aJhY4mCsMtDXB1guRsalZtZZR8cwCBb+KJnxLEO5hjgQCYESdg77K8ounVIb1zCjDrln
+	0R8MIVgJK3aXTwVhI5MSlDwe4Q4IlZNtMAgCZ1ShGMt6ylBPrroM49H1xehbzaU1VBqF31
+	gjM7m3SYKubz3P8mldIXWO9+7ySi3uYXFazGtp+DyDV3+WxDw7e3O5vDLP04EtGigsc45s
+	Yi7qLDwg0k+N7BVvyCYNhpTRtiUo4JOrcyC+VdBYGmV+nuB1Dlhl+iOzNPQQ3esdjfClR3
+	UCvjTM3c7N2p0RByBPN6cTQxynK+B32eLk6cXBX72uZ73euR34MKAA2hdVq35g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796232809;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=21sgcIe34uabMJsrs3buhY9IFT2BlRgsdznSkcYC4JI=;
+	b=c4D6/e/ln0UV8tfLToMqXXUxGyshbWnL7b/CpnCi+dIy0z1HBc7jmZxoCQ8HHMEFXQHuUT
+	7Q3fQrFZhGBOOps6NvuARl9d003dohvGeBDGUZT4zLyMEjz1TWAGsXrzSnu6Cn6jgWVwHO
+	K4cLHqlB07WjoXhZ+XSgYwNqQt8gRfu9jhCDR3lbbvhd8J36xwoHkOJx5igsdPElHTtYVa
+	NLecYj2F6Ujtn9U4NHA7Vexzxmz715BTiEJ0nN8pIIKSyTb/7semTH279i3bEXAeEo1mUb
+	1JCewkGm1sz3vkP3FrvI22ZFU8nMUsSQIREYdPYDVuZ9aPUMgORIjUyO0BKbEg==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796232809; a=rsa-sha256;
+	cv=none;
+	b=dwglRVS31uCEkj25fvmY7C0JFghEfj7B9s57yfFTAfBbGZEHfZvJdaeX2/G4AH0XSeKlpC
+	WFxLr3TI9shTsQvu+RTVDjXJ204LHyDQ7qU2/6iHCq+rALC9V6SFYBm30lYQiNK6DWLn1a
+	qVWwcptHdj1JkSVuz7A7TfoqPkQnpB8zqMT9SsDQrHPETZkgbVDAhhVebzK59SaGGhnBQG
+	K9pCNtmGk6Hpy7ngEZerM0A9WoKcVPwpyjMBUR6Pn9bkAXenl2b6n7pbqTF77OSQnMuZox
+	/rLbhg0yLeH1njm4GuAFeRt+Xvu8aQPKXasgZWStaSX0kParsTQVD64mzGIiww==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+Date: Wed, 2 Dec 2026 18:33:27 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Liu Changjie <liucj1228@outlook.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-can@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, spacemit@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, Yixun Lan <dlan@kernel.org>, 
+	=?utf-8?B?RnLDqWTDqXJpYyBNYWjDqQ==?= <frederic.mahe@cirad.fr>
+Subject: Re: [PATCH can-next v2 4/4] can: flexcan: document SpacemiT K1
+ hardware features
+Message-ID: <20261202-hopping-alligator-of-destiny-6d8b38-mkl@pengutronix.de>
+References: <CH5PR19MB997156F41FAD95AC9CE2D38588AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
+ <CH5PR19MB997156B61660E31688E1F05772AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,71 +91,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Envelope-From: dev@chrispinetinega.com
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jyjpypy6zkwp7eg5"
+Content-Disposition: inline
+In-Reply-To: <CH5PR19MB997156B61660E31688E1F05772AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
 
-When the devicetree sets ti,no-warm-shutdown on a TPS65219, set the
-four SENSOR_x_WARM_MASK bits in MASK_CONFIG at probe. The PMIC then
-reports a warm die instead of powering the board down, and powers off
-only at its hot threshold.
 
-The masks are loaded from the PMIC's NVM at every power-up, so they are
-set on every probe.
+--jyjpypy6zkwp7eg5
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH can-next v2 4/4] can: flexcan: document SpacemiT K1
+ hardware features
+MIME-Version: 1.0
 
-Signed-off-by: Chrispine Tinega <dev@chrispinetinega.com>
----
-Changes in v3:
-- Use dev_err_probe() on the regmap_set_bits() failure path. (Lee)
+On 02.12.2026 22:57:34, Liu Changjie wrote:
+> Add K1 to the FlexCAN feature table. The K1 data sheet lists 128
+> message buffer slots with an 8-byte payload. The current driver uses
+> 64 mailboxes in Classical CAN mode. Leave the IP revision and glitch
+> filter fields unknown.
+>
+> Link: https://github.com/spacemit-com/docs-chip/blob/06f141f49e02003f18c6=
+07056233822a7b1665fc/en/key_stone/k1/k1_docs/k1_ds.md#can-fd-interface
+> Signed-off-by: Liu Changjie <liucj1228@outlook.com>
+> ---
+>  drivers/net/can/flexcan/flexcan.h | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/drivers/net/can/flexcan/flexcan.h b/drivers/net/can/flexcan/=
+flexcan.h
+> index 16692a250..8e0edccb6 100644
+> --- a/drivers/net/can/flexcan/flexcan.h
+> +++ b/drivers/net/can/flexcan/flexcan.h
+> @@ -32,6 +32,7 @@
+>   *    VF610 FlexCAN3  ?               no       yes        no      yes   =
+    yes?          no     64
+>   *  LS1021A FlexCAN2  03.00.04.00     no       yes        no       no   =
+    yes           no     64
+>   *  LX2160A FlexCAN3  03.00.23.00     no       yes        no      yes   =
+    yes          yes     64
+> + *     K1  ?         ?                ?       yes        no      yes    =
+   yes          yes    128
 
-Changes in v2:
-- None.
+Please align the columns, if you re-spin the series.
 
- drivers/mfd/tps65219.c       | 14 ++++++++++++++
- include/linux/mfd/tps65219.h |  6 +++++-
- 2 files changed, 19 insertions(+), 1 deletion(-)
+Thanks for using b4 for patch submission. However don't use outlook to
+send your mail, it breaks tooling. There is a web endpoint to send the
+mail:
 
-diff --git a/drivers/mfd/tps65219.c b/drivers/mfd/tps65219.c
-index 3af0020324b3..5897561bac36 100644
---- a/drivers/mfd/tps65219.c
-+++ b/drivers/mfd/tps65219.c
-@@ -507,6 +507,20 @@ static int tps65219_probe(struct i2c_client *client)
- 		}
- 	}
- 
-+	/*
-+	 * The warm masks are loaded from NVM at every power-up, so they are set
-+	 * again on every probe. With a sensor unmasked, the PMIC powers down at
-+	 * the warm threshold; with all masked, only at the hot threshold.
-+	 */
-+	if (chip_id == TPS65219 &&
-+	    of_property_read_bool(tps->dev->of_node, "ti,no-warm-shutdown")) {
-+		ret = regmap_set_bits(tps->regmap, TPS65219_REG_MASK_CONFIG,
-+				      TPS65219_REG_MASK_SENSOR_WARM_MASK);
-+		if (ret)
-+			return dev_err_probe(tps->dev, ret,
-+					     "Failed to mask warm shutdown\n");
-+	}
-+
- 	ret = devm_regmap_add_irq_chip(tps->dev, tps->regmap, client->irq,
- 				       IRQF_ONESHOT, 0, pmic->irq_chip,
- 				       &tps->irq_data);
-diff --git a/include/linux/mfd/tps65219.h b/include/linux/mfd/tps65219.h
-index 5a6be84e2c44..688173044510 100644
---- a/include/linux/mfd/tps65219.h
-+++ b/include/linux/mfd/tps65219.h
-@@ -196,7 +196,11 @@ enum pmic_id {
- #define TPS65219_REG_MASK_UV_BUCK3_UV_MASK		BIT(6)
- #define TPS65219_REG_MASK_UV_RETRY_MASK			BIT(7)
- /* MASK Config */
--// SENSOR_N_WARM_MASK already defined in Thermal
-+#define TPS65219_REG_MASK_SENSOR_3_WARM_MASK		BIT(0)
-+#define TPS65219_REG_MASK_SENSOR_2_WARM_MASK		BIT(1)
-+#define TPS65219_REG_MASK_SENSOR_1_WARM_MASK		BIT(2)
-+#define TPS65219_REG_MASK_SENSOR_0_WARM_MASK		BIT(3)
-+#define TPS65219_REG_MASK_SENSOR_WARM_MASK		GENMASK(3, 0)
- #define TPS65219_REG_MASK_INT_FOR_RV_MASK		BIT(4)
- #define TPS65219_REG_MASK_EFFECT_MASK			GENMASK(6, 5)
- #define TPS65219_REG_MASK_INT_FOR_PB_MASK		BIT(7)
--- 
-2.53.0
+https://b4.docs.kernel.org/en/latest/contributor/send.html#configuring-the-=
+web-endpoint
 
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--jyjpypy6zkwp7eg5
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxBWZAAKCRDMOmT6rpmt
+0q9eAP99loukQrbXDXvarqbDL0rXEEwYriAQqcptCw4xHZzNJgD9FnDlSUuG+KDn
+bvt6vOFRFlEGiVckYLONv3rGMeVd4QQ=
+=djLo
+-----END PGP SIGNATURE-----
+
+--jyjpypy6zkwp7eg5--
