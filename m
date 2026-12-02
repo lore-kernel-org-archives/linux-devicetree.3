@@ -1,106 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206084;
-	b=k+2xccKKoxS8ElzSu+nheE/u3rzlB/BmHo63ypNBQoEE0GArjMU8nMiIMBvsRw6atZWa
-	 fjHrR/FQSbDG+c1p/Jgam/Jj3RupWzhXWmfO7eSRL8fseyna9UUMZirDNLxTgW1myt+xL
-	 UtFmd0NclmdgZrUg7Z7dCFW/bp5kSmI72qHz/DYePAdpoVt/+9CaKrcN/X9jJEqqGiNKa
-	 Q3qcirqjqNvptnwX+VfsjqukU501UOm2i0+6APQenHyVxBKn/ZzqkUSUlqZPlGb95QxTD
-	 uh3vIDOALw2HxKtDEuznyXZq9R3HkwdkQo9SKC9R5/CYaCsSKtIr/CCO02c+Ig7yFLw==
+	t=1796206088;
+	b=PXHUNuekA5tlkA+8O9lOOf7XAMQLjXXXpvLzUTlrVeCr19omFsWO215iZNF2tohabRGM
+	 POODWZmK0Ew/L3Spo8HJyfwxm8duaZUP9tWu/O6237jT4W70aVwRyFR/xZVBMOKJVh+kb
+	 A0jDNWdfaeYCQPCw1nxWYe/evDatjDjIUHj2UP0vDUucwDJ2PEMzNuWW/285coelHIrBI
+	 7TBO+dRDhsuxVToDMjrQh3OAWF3kMgblQunG4xmrHUocM767vFEz6ph9rAJC9HtmPgQAG
+	 lyrfuJEQLdp4gGhd0FkQPg0CVHqcO1rxPvRNKWiDGQMG5wIRomKbM6A+Qf4Cm48aR/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206084;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cyu2YD+0JiTqu9p5NWdi6X2hohcRvSGgQozAHaYtXMQ=;
-	b=bMBfuSQYsVpR/n0d9BKMyB0Ga1rsn1Fqmw/9grr84oMJ2FWK8v3eqkHauLVB16QDhxX4
-	 r33YHUNRqCJSjyGOb6LUAsef8iAPa/dyKJlF95iimmy8kqgp1SIVdGWx6zp+dYPxhG5rX
-	 Eae59RhMoOu6odxz7Qkufqgpn9LGuNLsl8l6Y29bd7Ny10/4vPnE7a7mELDANRHkBfT1N
-	 Lx01cdtz+gggmLKv1gG4pacH+WL3WNgJsJSgfXwZwUXjFWkA1J73PaGP/ZSC2M7H+eenO
-	 em4W+KprkX0n4pNP3xswBlPeuy9PaFkAsS0Y+INtPo+JhbdNL490+Yte6ocePChPgPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206088;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=drnZesHsgtB1VhZUWFpddLqIES7QD8IvD84W65XU1uk=;
+	b=p+Is6VEvkwP+CQFtYRYCU8Thf1Fu5IaTMpodzG2EvrXPf6v0nXQHR04FZZzE8n+YcWpF
+	 iYvYKOS8Qsj6iFnp0Xv7Q6AhOzV75tanPXOG5JUcG/EUbBOR58x5oct1RMs8Aks8X3mcS
+	 2R8dxr4IGpuQgv+eSpLeP4TVwKJIMWtaq/NEAIP2OVmOIA+2c7CwZFDoSBNPjaW7AWWzn
+	 arxG7mRgHO4uQ+dfkahgWPJ59kqecmGNpzjNEp9jIqnsAq+qJhH0umck/UdQfFNS8S6zF
+	 IazxAnn68Q46ADORSFLGvGKeHYf28dtSRzSEWODR2fPYWRH8QSF+7qGtR0s1CAG2nuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUjfViBN;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoevQcTc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A51F60A2633
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:08:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A51F60A2633
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C714606A327
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 10:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUjfViBN
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so11774814f8f.0
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 02:08:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206082; x=1796810882; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cyu2YD+0JiTqu9p5NWdi6X2hohcRvSGgQozAHaYtXMQ=;
-        b=jUjfViBNfFD731C+T/G22HFJs1aGTC+7/kH9f+H+DG5SI/zOLR2Ez+cl+paCyf/U96
-         78XOwmljHreImXNfmYf/SMVfOyoHIbyn8ixhvIUuQugu4bmQwO9gUgW7EU9jIKDoUH2N
-         dlxxr/O51qTKM4HNXRqynmzGmYIANCekbfdy2siqmN0SxT45nUM5oTdw1HhpcLjqCeWa
-         bohH+nAFTrufdwowTlheaslPMiYjTcCjE3EGM5qJ33zX2jdOo2j9Kzuweiz/8muLU1r2
-         Nbav7692CGucv3y9cT9CYCbIRtSu4Ykmuy+7R9cypLAEWldYCy3waJ+Ll5aZhh0InhFB
-         it+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206082; x=1796810882;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cyu2YD+0JiTqu9p5NWdi6X2hohcRvSGgQozAHaYtXMQ=;
-        b=VUH0nA18y6izJHPOQamszfwWeAt86Yjkf9HWnkIaDrQC+YfZHH+az4Dw/YqW94LpJj
-         59GXjKMy7ARiPfqsyZSQm9axv6Ic83Vs5lAuUgGcUXiO6jh+jegTlAGKLLkrIMJbvKRs
-         gNIu8sMe5ZB9asc/uDPM93S3rKkKwRXdi3d+0YMo/Ta04Bbn4/qOQEK8Dxn8WED4BkeF
-         uv+yUphWxDD4f3B05nrr/EP97tqUQisHK2ldlHyJ0NPtcdVuwl2Syty7equzHk8V2JxU
-         1jRvZzfwZXmg2r9OLk8tdeFPbRTII/5UDQ17K8rGuzZIn98YpafjEZAt8BPXJjC7HK5V
-         u8Tg==
-X-Forwarded-Encrypted: i=1; AL+hErEg/Zl92+XB8VCr70Ys8VQ8z3Eq2sltS823hYalG7AhqMa6ZbRv02lq8F0rlwwLhH4iVjjHMgH8b/VO@vger.kernel.org
-X-Gm-Message-State: APuU4Z/8H3bCX28ycEKBHJXMEnvD0CDRaKxaCcO1/GDes9o0qoNH3EZ/
-	Q8w4Ev8rIbJOvC7ZaP82WRm9cYjmBtic3uou+HV2t/YbbERFuXBwPp3t
-X-Gm-Gg: AZFdTZdTp7JFIdEWvCTxxw3gCo0rrjtfRmgOjJcBwH3v5H/Pv7SD9TkNedXaCw2V4Hw
-	S7Gu5vb66EPU21KFnWTqxjaM1eURkCAzsb5RIYAyukAC5rYDSCHXP/38lCBg8ArcAA8aed685W4
-	cXN4vOL2YMNPNiVwGYyYkqpimVkcMxTqyqoE4QEvkrdduYD1ho/ZvPip2xmFn5WnUen84qHk04X
-	MSa/CkPFZnUYiM7W+7gLIvJ605XvSv+yuGlx/eKisojZrt+eC70dbeznFafZKf4nKuweWOsadz1
-	K5e6e/+IIXrzkCaQ3Pxjv3LKhN+xxucmekqest0XisktZe714yw+KQpR78vbd7v0NlED6XZCvc9
-	pSiJFZPWSXfmA2JjZGoAs9P91/+gVB/XDRcOGlxUpG3dXqQT6yhFZB3bTide6PFO/AiFOXEVWXW
-	c6jyJ7itbjI075Pcs87jyvbWcWfWRo3LjefDI1vuuJO4hFSpJb01MRlX2eFP6nphC4SLdkbUSs6
-	uMXCj4IhAVESlWW7710nqDEAZXvmZSQ/2MUSO/0rUqAdBHU9TyqZ+Ge+ZLweILgqumzUrpSKfWf
-	E75A5k0eCxnTs8FxYfgqiXB6Z4yxxaidAuCenwXBJIzoFQ==
-X-Received: by 2002:a05:600c:46cc:b0:4bb:69b3:2b42 with SMTP id 5b1f17b1804b1-4bb888277b3mr847408765e9.16.1796206081287;
-        Wed, 02 Dec 2026 02:08:01 -0800 (PST)
-Received: from localhost.localdomain ([79.117.198.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:08:00 -0800 (PST)
-From: Jose Nieto <jnieto.alaber@gmail.com>
-To: Corentin Labbe <clabbe@baylibre.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: linux-crypto@vger.kernel.org,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jose Nieto <jnieto.alaber@gmail.com>
-Subject: [PATCH v15 20/35] crypto: amlogic: drop unused field and stale includes
-Date: Wed,  2 Dec 2026 11:06:59 +0100
-Message-ID: <20261202100714.115460-21-jnieto.alaber@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261202100714.115460-1-jnieto.alaber@gmail.com>
-References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoevQcTc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821E21F00893;
+	Wed,  2 Dec 2026 10:08:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796206087;
+	bh=drnZesHsgtB1VhZUWFpddLqIES7QD8IvD84W65XU1uk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eoevQcTcZQfoSBftn91a+Cb+euo2eJBRUFOy1YMBTRQrr11ZSKbzvSzCXsbR1hl1u
+	 edniIkmikxQuf+m/ZN+R0U8qTQtjU9j9w0CvyNnGKqFjlYgvXqWrXrJ8Kh+bo+MPKI
+	 ZDp1Ibea5xuVV6uyDmU4EZnCOltqaEV5gaNGTJp8xEPEDti5Dj7IYmgKfmtegHk7T7
+	 DHE9oxRSAm8d69TPXd+49e4+GURlZPGtGnihABfI4M05oORNBc25AVs6bWRK4kHZsa
+	 qnIFj2KIGFrUley11h0JfeLihY7f+EKqxg/vh9xTYyXG5RsVb9EKkvAcWnczj097WF
+	 nlPN/OdCuVWaQ==
+Message-ID: <sashiko-outbox-245388@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] media: iris: add firmware loading in EL2
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261202-topic-sm8650-el2-iris-v1-1-18a504583922@linaro.org>
+References: <20261202-topic-sm8650-el2-iris-v1-0-18a504583922@linaro.org>
+ <20261202-topic-sm8650-el2-iris-v1-1-18a504583922@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 10:08:07 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,98 +59,179 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Remove the unused meson_flow.keylen field, drop unused includes in the
-cipher and core files, and fix stale kernel-doc field names.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] media: iris: double unregister of cb devices via
+  iris_deinit_cb_devs()
+- [Medium] media: iris: wrong pointer checked on error path in
+  iris_init_cb_devs()
+- [Medium] media: iris: unclocked MMIO write in iris_fw_unload_no_tz()
+  on PM error
+--
 
-Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
----
- drivers/crypto/amlogic/amlogic-gxl-cipher.c |  3 ---
- drivers/crypto/amlogic/amlogic-gxl-core.c   |  2 --
- drivers/crypto/amlogic/amlogic-gxl.h        | 10 +++-------
- 3 files changed, 3 insertions(+), 12 deletions(-)
+commit d845ca11020d998847969f004d5e9f1153fc246c
+Author: Stephan Gerhold <stephan.gerhold@linaro.org>
 
-diff --git a/drivers/crypto/amlogic/amlogic-gxl-cipher.c b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
-index 72892fdcd55d..c11ccbaf920d 100644
---- a/drivers/crypto/amlogic/amlogic-gxl-cipher.c
-+++ b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
-@@ -9,9 +9,6 @@
-  */
- 
- #include <linux/crypto.h>
--#include <linux/delay.h>
--#include <linux/io.h>
--#include <crypto/scatterwalk.h>
- #include <linux/scatterlist.h>
- #include <linux/dma-mapping.h>
- #include <crypto/internal/skcipher.h>
-diff --git a/drivers/crypto/amlogic/amlogic-gxl-core.c b/drivers/crypto/amlogic/amlogic-gxl-core.c
-index 38b9645386ae..8ce3f6640753 100644
---- a/drivers/crypto/amlogic/amlogic-gxl-core.c
-+++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
-@@ -19,9 +19,7 @@
- #include <linux/of.h>
- #include <linux/of_device.h>
- #include <linux/platform_device.h>
--#include <crypto/internal/skcipher.h>
- #include <crypto/internal/hash.h>
--#include <linux/dma-mapping.h>
- 
- #include "amlogic-gxl.h"
- 
-diff --git a/drivers/crypto/amlogic/amlogic-gxl.h b/drivers/crypto/amlogic/amlogic-gxl.h
-index 3f1ce6c05558..9c3df0d162b9 100644
---- a/drivers/crypto/amlogic/amlogic-gxl.h
-+++ b/drivers/crypto/amlogic/amlogic-gxl.h
-@@ -69,18 +69,16 @@ struct meson_desc {
- /*
-  * struct meson_flow - Information used by each flow
-  * @engine:	ptr to the crypto_engine for this flow
-- * @keylen:	keylen for this flow operation
-  * @complete:	completion for the current task on this flow
-  * @irq:	IRQ number for amlogic-crypto
-  * @t_phy:	Physical address of task
-- * @tl:		pointer to the current ce_task for this flow
-+ * @tl:		pointer to the current descriptor for this flow
-  * @stat_req:	number of request done by this flow
-  */
- struct meson_flow {
- 	struct crypto_engine *engine;
- 	struct completion complete;
- 	int irq;
--	unsigned int keylen;
- 	dma_addr_t t_phy;
- 	struct meson_desc *tl;
- #ifdef CONFIG_CRYPTO_DEV_AMLOGIC_GXL_DEBUG
-@@ -90,8 +88,8 @@ struct meson_flow {
- 
- /*
-  * struct meson_pdata - SoC series dependent data.
-- * @reg_descs:	offset to descriptors register
-- * @reg_status:	offset to status register
-+ * @descs_reg:	offset to descriptors register
-+ * @status_reg:	offset to status register
-  * @setup_desc_cnt:	number of setup descriptor to configure.
-  * @hasher_supported:	indecates whether hasher is supported.
-  * @support_192bit_key:	indicates whether platform support AES 192-bit key
-@@ -112,7 +110,6 @@ struct meson_pdata {
-  * @flow:	flow to use in next request
-  * @flow_cnt:	flow count for amlogic-crypto
-  * @dbgfs_dir:	Debugfs dentry for statistic directory
-- * @dbgfs_stats: Debugfs dentry for statistic counters
-  */
- struct meson_dev {
- 	void __iomem *base;
-@@ -181,7 +178,6 @@ struct meson_hasher_req_ctx {
- 
- /*
-  * struct meson_hasher_tfm_ctx - context for a hasher TFM
-- * @enginectx:		crypto_engine used by this TFM
-  * @mc:			pointer to the private data of driver handling this TFM
-  */
- struct meson_hasher_tfm_ctx {
--- 
-2.47.3
+media: iris: add firmware loading in EL2
 
+This commit adds support for loading video firmware on platforms running in
+EL2 without TrustZone PAS support by using a dedicated video-firmware
+context bank device and direct register resets.
+
+> diff --git a/drivers/media/platform/qcom/iris/iris_firmware.c b/drivers/m=
+edia/platform/qcom/iris/iris_firmware.c
+> index 21f57d37da187..7c6278b7a8b68 100644
+> --- a/drivers/media/platform/qcom/iris/iris_firmware.c
+> +++ b/drivers/media/platform/qcom/iris/iris_firmware.c
+
+[ ... ]
+
+> @@ -171,6 +187,72 @@ static void iris_detect_firmware(struct iris_core *c=
+ore, const char *fw_name,
+>  	core->iris_firmware_desc =3D desc;
+>  }
+> =20
+
+[ ... ]
+
+> +static int iris_fw_unload_no_tz(struct iris_core *core)
+> +{
+> +	struct iommu_domain *domain =3D iommu_get_domain_for_dev(core->fw_dev);
+> +	struct iris_firmware_state *state =3D dev_get_drvdata(core->fw_dev);
+> +	size_t ret;
+> +
+> +	writel(WRAPPER_XTSS_SW_RESET_BIT, core->reg_base + WRAPPER_TZ_XTSS_SW_R=
+ESET);
+
+[Severity: Medium]
+Can this writel() access unclocked VPU registers if runtime PM resume fails
+during core deinitialization?
+
+In iris_core_deinit(), iris_fw_unload() is called even when
+pm_runtime_resume_and_get() returns an error:
+
+drivers/media/platform/qcom/iris/iris_core.c:iris_core_deinit() {
+    ...
+	ret =3D pm_runtime_resume_and_get(core->dev);
+
+	mutex_lock(&core->lock);
+	if (core->state !=3D IRIS_CORE_DEINIT) {
+		iris_fw_unload(core);
+
+		if (!ret)
+			iris_vpu_power_off(core);
+    ...
+}
+
+Unlike qcom_pas_shutdown(), iris_fw_unload_no_tz() performs a direct MMIO
+write to WRAPPER_TZ_XTSS_SW_RESET, which will trigger a synchronous
+external abort if the VPU power domain and clocks are still off.
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/medi=
+a/platform/qcom/iris/iris_probe.c
+> index 3c6c170a3d75f..d03d19cb7edb2 100644
+> --- a/drivers/media/platform/qcom/iris/iris_probe.c
+> +++ b/drivers/media/platform/qcom/iris/iris_probe.c
+> @@ -257,9 +258,17 @@ static int iris_init_cb_devs(struct iris_core *core)
+> =20
+>  	core->p_dev =3D dev;
+> =20
+> +	dev =3D iris_create_cb_dev(core, "video-firmware");
+> +	if (IS_ERR(dev))
+> +		goto unreg_np_dev;
+> +
+> +	core->fw_dev =3D dev;
+> +
+>  	return 0;
+> =20
+>  unreg_np_dev:
+> +	if (core->fw_dev)
+> +		platform_device_unregister(to_platform_device(core->fw_dev));
+>  	if (core->np_dev)
+>  		platform_device_unregister(to_platform_device(core->np_dev));
+>  	core->np_dev =3D NULL;
+
+[Severity: Medium]
+Should the unreg_np_dev error path check and clear core->p_dev instead of
+core->fw_dev?
+
+When iris_create_cb_dev(core, "video-firmware") fails, core->fw_dev is
+still NULL while core->p_dev has already been registered and assigned, so
+core->p_dev is left registered on failure.
+
+> @@ -273,6 +282,8 @@ static void iris_deinit_cb_devs(struct iris_core *cor=
+e)
+>  		platform_device_unregister(to_platform_device(core->p_dev));
+>  	if (core->np_dev)
+>  		platform_device_unregister(to_platform_device(core->np_dev));
+> +	if (core->fw_dev)
+> +		platform_device_unregister(to_platform_device(core->fw_dev));
+>  }
+> =20
+>  static int iris_register_video_device(struct iris_core *core, enum domai=
+n_type type)
+> @@ -376,6 +387,8 @@ static void iris_remove(struct platform_device *pdev)
+>  	v4l2_device_unregister(&core->v4l2_dev);
+> =20
+>  	iris_unreserve_iova_region(core->dev, core->iova_state);
+> +
+> +	iris_deinit_cb_devs(core);
+>  }
+> =20
+>  static void iris_sys_error_handler(struct work_struct *work)
+> @@ -454,9 +467,13 @@ static int iris_probe(struct platform_device *pdev)
+>  	if (ret)
+>  		goto err_unresv_iova_region;
+> =20
+> +	ret =3D iris_fw_init(core);
+> +	if (ret)
+> +		goto err_destroy_cb_devs;
+> +
+>  	ret =3D v4l2_device_register(dev, &core->v4l2_dev);
+>  	if (ret)
+> -		goto err_unresv_iova_region;
+> +		goto err_destroy_cb_devs;
+> =20
+>  	ret =3D iris_register_video_device(core, DECODER);
+>  	if (ret)
+> @@ -491,6 +508,8 @@ static int iris_probe(struct platform_device *pdev)
+>  	video_unregister_device(core->vdev_dec);
+>  err_v4l2_unreg:
+>  	v4l2_device_unregister(&core->v4l2_dev);
+> +err_destroy_cb_devs:
+> +	iris_deinit_cb_devs(core);
+>  err_unresv_iova_region:
+>  	iris_unreserve_iova_region(dev, core->iova_state);
+
+[Severity: High]
+Won't calling iris_deinit_cb_devs() in iris_remove() and at
+err_destroy_cb_devs unregister core->p_dev, core->np_dev, and core->fw_dev
+twice?
+
+iris_probe() registers a devm action for iris_core_put(), which invokes
+iris_core_release() when the v4l2_dev refcount drops to zero:
+
+drivers/media/platform/qcom/iris/iris_probe.c:iris_core_release() {
+	struct iris_core *core =3D container_of(v4l2_dev, struct iris_core, v4l2_d=
+ev);
+
+	iris_deinit_cb_devs(core);
+	mutex_destroy(&core->lock);
+	put_device(core->dev);
+	kfree(core);
+}
+
+Because iris_deinit_cb_devs() does not clear the device pointers, calling
+it in iris_remove() or on the probe failure path unregisters and frees the
+child platform devices, and iris_core_release() then calls
+platform_device_unregister() on the freed pointers a second time.
+Unregistering the context-bank devices in iris_remove() also destroys
+core->p_dev and core->np_dev before open V4L2 sessions finish releasing
+their DMA buffers on close.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-topic-sm86=
+50-el2-iris-v1-0-18a504583922@linaro.org?part=3D1
