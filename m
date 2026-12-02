@@ -1,58 +1,42 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229395;
-	b=J+Q+0TQF5KXOvnJ2PZOcPLMdiOQRp1Eo0+OO5HYuwKgL0zxbM6OJvbnvxcJXpFUSu+2T
-	 pPXDBGG7LLnG+CG2jiWzXH5eT1qhQ9inaRrq/w4gjxpblgNqwEWsL88uUKf5sJImWuBCY
-	 40on1iyyu15rCyOk164C7AHzamp+YlXpbRe8q8A4HURX/GvTbSejWcje229WHroBQMevU
-	 vOPFxEf++Us56jrFXox6MPWoe1dQhfwmVLQQN7Tjs3s0R154Y+913H52YEWaF7xscoXKE
-	 DycpmjLX9wvAYQZ0WLVbN4zX+sALmuZuK4ZjDdbNdV+qgAcd/wEgYb31BUhlS6VdwLQ==
+	t=1796229528;
+	b=fSVRtBEVCbCUTlZAriWy+tNnT+Nbxswh6Kla9jW8YQHn1SUcS/J+tux3jEDYZzOvlTtm
+	 Vc5Z463kkoGDWFF/rps/RQIvjgaLEoqstrugtNYyad3zh/2BiyZByLBssudLQLcUkh7d5
+	 fusszyTmIwuJMU5PUR0hV2UoSmL9PEpARk73mdg7BCBy/pICQcRyNU+Ix61X52JTHW8rh
+	 3wkzpDMykbwacb8OVyKRrtOWZN6IyBiXcM/1PgpYpWOrwuryNxjmWxtU5609vS/b+WiUM
+	 /EDoyFloQyKBjPhH8zfL+Br1oA2gofLTdNu1z1PGQmLtn+rZVXX7znp3fiO8UFBeMpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229395;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=soaI0syHAjPoiyOBQpgVb0kuBZGYZKNcgOYwV2tXU/o=;
-	b=f8XRHTDXve1uTeOdOBBZeVJ8rSew/j7yaXLfafkImTAl7owgjEwlpLir9YMVdjXPz4Md
-	 MOcYIr2Pk7mQjw/IfDhtrjpue5aygTnqZGSM6ZxsyPEcbMiUqhV9roRv86H59fEEuwu20
-	 SIie135baPDw8GLwt3dmcgrqmQlug6K6UFwKvwoMiIzWzWNGrWtjkn9mRFDlvoNwT/FPh
-	 gBFMhq6PEfPnFg9NPidQbM3MRLTDELDHaNZ/0EIWGck5uMmAgm82M1FmNgti0f3lKYddn
-	 seC9HU5w70pIs2IdqQL/lHMn3OsxTYrjp1S7dUfk7LsEqcAfJxGbKrVVJ+qzIs47Qaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229528;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
+	 X-CM-SenderInfo;
+	bh=iv3badRAocQpakzETdspqivRFV5ebVByK5aEfKo+tKM=;
+	b=zhfrIFq0SVIZoCDynsP8XiURalTXBP8y44rDcrdvQHrgcthLBCYq2HjZKlyeqxiNNls2
+	 DdL/Q/KqcUmXLzGpLV1n2NrOBTnyuIFrz1sBi71IToCTZ9oW7DrogOWHJFl34PC2TMEIe
+	 aZizKAnKCoXlTyXf3YN9RZr99nhM5zha4tXszlCB36Bry8W/qxqFtDL56sJAHH4zHQ92b
+	 XPxWQI3dbVhtXMzNF+oHdS7ODTh/CSKaYqKjlhC1zI6b0p7wDgAjvwm0Gz1FT+uh20XeK
+	 hGFYq8dpUuGH1OwutiKcWd/nAeodaadudUWUpi7+hFQ/2JQ9twtUnAvsUUIQDIdY9cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbhXME6y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F83606A31A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 16:36:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbhXME6y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 521951F0092A;
-	Wed,  2 Dec 2026 16:36:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796229394;
-	bh=soaI0syHAjPoiyOBQpgVb0kuBZGYZKNcgOYwV2tXU/o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BbhXME6yhGhYsPrxTAqP8dlFdEw9hks2rdq39raJpJxOCUwRkk33xHyA81Bf4CbPn
-	 Pyw9H7X/yG23xqlw55DBi2tfm15ug711FWYMTws21pX67U77fzqSnqIwoX68Wo7/Pp
-	 FxM7mgDjoo+rUAICeM4pnr5b6waswDjtoHUzIGjjjsARoYXOF20iF2YDYExAcR35sq
-	 V8CFYSQx4VdyT+5WSbVEuFAwrsCk1/GPdY6rcmez2H1pBTrFKFUv07MAmEzZX3ZJv8
-	 wjMyUZB+KVzwjiTc12ZhuFY9XpNFEHpECA0uykeP6tp7Uy7pOcaTh3e8PS7kqJIfs1
-	 MwTzkEgxr5ssA==
-Message-ID: <sashiko-outbox-246230@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 07/16] drm/bridge: inno-hdmi: Add .disable platform
- operation
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michal Wilczynski" <m.wilczynski@samsung.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261202-jh7110-clean-send-v9-7-6e546abf0ee8@samsung.com>
-References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
- <CGME20261202162823eucas1p23bffd32acd11c19158cd713c91400a14@eucas1p2.samsung.com>
- <20261202-jh7110-clean-send-v9-7-6e546abf0ee8@samsung.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 16:36:33 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 877E7606A323;
+	Wed,  2 Dec 2026 16:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 877E7606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from edelgard.fodlan.icenowy.me (unknown [120.85.98.99])
+	by APP-05 (Coremail) with SMTP id zQCowABH4rd1SRBr2nZwAg--.8009S3;
+	Thu, 03 Dec 2026 00:38:16 +0800 (CST)
+From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Date: Thu, 03 Dec 2026 00:38:10 +0800
+Subject: [PATCH v6 1/2] dt-bindings: phy: add T-Head TH1520 USB PHY
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,51 +45,137 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-b4-th1520-usb-phy-v6-1-2f78f81d6d78@iscas.ac.cn>
+References: <20261203-b4-th1520-usb-phy-v6-0-2f78f81d6d78@iscas.ac.cn>
+In-Reply-To: <20261203-b4-th1520-usb-phy-v6-0-2f78f81d6d78@iscas.ac.cn>
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Wei Fu <wefu@redhat.com>, 
+ Drew Fustini <dfustini@tenstorrent.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
+ Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.15.0
+X-CM-TRANSID:zQCowABH4rd1SRBr2nZwAg--.8009S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7Kw4UXFW5tw13AF4UXw4Dtwb_yoW8trWrpa
+	93CryfJFnagrn3uw4SqF10yF1ftrZ5ZF1Fqr17Ww10gws0gF1Fq3sIkF1UZF48Jr48XFW7
+	uF4Y9Fy7KF12k3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmj14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
+	x26xkF7I0E14v26r4j6ryUM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
+	Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
+	ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2AI
+	xVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20x
+	vE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xv
+	r2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04
+	v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
+	6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7
+	AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE
+	2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcV
+	C2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kfnx
+	nUUI43ZEXa7VUjrHUDUUUUU==
+X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/bridge: inno-hdmi: LIFO teardown inversion in
-  atomic_disable()
---
+The TH1520 SoC features a Synopsys USB 3.0 FemtoPHY with some custom
+glue logic configuring PHY parameters.
 
-commit fa1076c5905c14ed22ffc675387f7daefd68b005
-Author: Michal Wilczynski <m.wilczynski@samsung.com>
+Add a binding for it.
 
-drm/bridge: inno-hdmi: Add .disable platform operation
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+---
+ .../bindings/phy/thead,th1520-usb-phy.yaml         | 75 ++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
 
-This commit adds a .disable callback to struct inno_hdmi_plat_ops and
-invokes it in inno_hdmi_bridge_atomic_disable() for platform-specific
-power-down sequences.
+diff --git a/Documentation/devicetree/bindings/phy/thead,th1520-usb-phy.yaml b/Documentation/devicetree/bindings/phy/thead,th1520-usb-phy.yaml
+new file mode 100644
+index 0000000000000..0d2494a71b2bd
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/thead,th1520-usb-phy.yaml
+@@ -0,0 +1,75 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/thead,th1520-usb-phy.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: T-Head TH1520 USB PHY
++
++description: |
++  The T-HEAD TH1520 USB PHY is a Synopsys USB 3.0 FemtoPHY glued with some
++  custom logic to configure PHY parameters.
++
++maintainers:
++  - Icenowy Zheng <zhengxingda@iscas.ac.cn>
++  - Wei Fu <wefu@redhat.com>
++  - Drew Fustini <dfustini@tenstorrent.com>
++
++properties:
++  compatible:
++    const: thead,th1520-usb-phy
++
++  reg:
++    maxItems: 1
++
++  "#phy-cells":
++    const: 0
++
++  clocks:
++    items:
++      - description: PHY bus clock
++      - description: PHY reference clock
++
++  clock-names:
++    items:
++      - const: bus
++      - const: ref
++
++  resets:
++    items:
++      - description: PHY bus reset
++      - description: PHY reset
++
++  reset-names:
++    items:
++      - const: bus
++      - const: phy
++
++  avdd33-usb3-supply:
++    description: |
++      3.3V power supply for the PHY, named AVDD33_USB3 in the SoC pin list.
++
++required:
++  - compatible
++  - reg
++  - "#phy-cells"
++  - clocks
++  - clock-names
++  - resets
++  - reset-names
++  - avdd33-usb3-supply
++
++additionalProperties: false
++
++examples:
++  - |
++    phy@ec030000 {
++      compatible = "thead,th1520-usb-phy";
++      reg = <0xec030000 0x10000>;
++      #phy-cells = <0>;
++      clocks = <&clk_misc 1>, <&clk_misc 3>;
++      clock-names = "bus", "ref";
++      resets = <&rst_misc 6>, <&rst_misc 7>;
++      reset-names = "bus", "phy";
++      avdd33-usb3-supply = <&avdd33_usb3>;
++    };
 
-> diff --git a/drivers/gpu/drm/bridge/inno-hdmi.c b/drivers/gpu/drm/bridge/=
-inno-hdmi.c
-> index b1087f3e86a6a..556edb5282a78 100644
-> --- a/drivers/gpu/drm/bridge/inno-hdmi.c
-> +++ b/drivers/gpu/drm/bridge/inno-hdmi.c
-> @@ -881,6 +881,10 @@ static void inno_hdmi_bridge_atomic_disable(struct d=
-rm_bridge *bridge,
->  					    struct drm_atomic_commit *state)
->  {
->  	struct inno_hdmi *hdmi =3D bridge_to_inno_hdmi(bridge);
-> +	const struct inno_hdmi_plat_ops *plat_ops =3D hdmi->plat_data->ops;
-> +
-> +	if (plat_ops && plat_ops->disable)
-> +		plat_ops->disable(hdmi->dev);
-> =20
->  	inno_hdmi_standby(hdmi);
->  }
+-- 
+2.56.0
 
-[Severity: Medium]
-Should inno_hdmi_standby(hdmi) run before plat_ops->disable(hdmi->dev)?
-
-On the enable path, inno_hdmi_setup() runs plat_ops->enable() in
-inno_hdmi_config_video_timing() before powering on the controller via
-inno_hdmi_power_up() -> inno_hdmi_sys_power(hdmi, true).  Calling
-plat_ops->disable() first powers off the PHY and gates the pixel/TMDS
-clock while the controller is still active, and inno_hdmi_standby() then
-writes to HDMI_SYS_CTRL and the internal PHY registers after their TMDS
-clock source has been turned off.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-jh7110-cle=
-an-send-v9-0-6e546abf0ee8@samsung.com?part=3D7
