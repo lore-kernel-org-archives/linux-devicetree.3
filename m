@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220546;
-	b=lgAD36XOKffDuwvBMrJORjs858bhjtxU0E629ExjGbpM9Ts5sC8Z/VTGHnBMyPB5x0eO
-	 hz0MjFeJyOWdxPMgDigI9Mgz6T3ZkqPQNEi/d79rz/O4UZtyUHR5+aAMJK7RkZp4Hhdb9
-	 UAjuGTQMJz58+cw2M9pOxjNiPxbR1zm+2gnCCP7syB91/Xb+14TfzAw8B9P4LRklBoTey
-	 MGkq19zE038sksHBU1ddnc8I2nllQSQCDrRguKRg4K1ue01VFLov31SQ6MZg78cFwsAOW
-	 4+l37YfMmYQvz+aBKQlfUJtlXtSDVPHaOedggUSwPDdMqiYZlZ30iP8NJLbQCp1sPBg==
+	t=1796220563;
+	b=Oe9BxVsbiH3LlgwNGIUhgJAS9/j/Rb7LBWTQB1hpK6uCT8fpX9EYUPg383cUxza6YSoM
+	 QYkb/oPPUxZmpI/FRvt4QcP4Ymu7jL9FM5ncDy/vfYXUt0wYYD5gBOmXL7+7eWdPEpdoc
+	 bGHFxQpn82vbG6WhmPSCDGYuHuKLP9ev51hsgHfPjgiEYX+e/VWEYtfHjExQbEb791mGG
+	 +1plyUw1y1DgFFAec1NP98561JaipHpN2Y9RtgyMGc1WD1sS9/ao3qs25/iDwvdFimsGd
+	 slTyMFuqYrdCi+FKBN79BpqEb54N55teazwV8jgaNSI9fGf6ExVymCgIV34UwDJpFjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220546;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=1kfUBQK6yqI2chTASwcXQ87j1/Le+2INsEmE76XRf80=;
-	b=GlonFciEkhEOYMwjGmpEcR3HmQtQs0WxX41fCutLaqYSOANbAmMeFl9sLxXK5jn6WfD0
-	 pY9nIGO/mNyxTItW2AV9Xc8QD+N32O90pFTA1zyuI3Wxiz0cAg9CoaCkgXEVp7mQrhznW
-	 3ZKrqE4gACypdW3NRsrZo8yB/S5hcn2jdNSBso3XboPQIlOsMdEfU/cnviIsvYqn/BmN/
-	 JdOx1RvoYmINIzJVq7JlsaZo4ghGkGpb7DTQzED7BxxPIEinBMXX07r4h9IammxR1RKo/
-	 FoPYvAGglnRNZ7s9cB1zW04TVqdVSZoPNJTiwbIQUYT6nJqqXWIemZI3MuSfUQE08pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220563;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bwazyYwdlbJ2D6/yT0MHyap+Hes50pcTmyBUZY6MiZE=;
+	b=qi185pRI4P7hTWRsT6CF+w7hVa5oXZcju95k5DUFjXnWzz/b/tfr3TH4gxvEyvl57aMa
+	 dUD+mCkaIeriBbYEEbG0QqFa3q9m6doK2e7jlImjefGEhMpfz2+7doUhTaPNXSymoOesD
+	 Pt7KNzormjLplD1cnNPgX94jR567QZq8kLrZaSTTaBsmmKS5exx2HFyYrgrcT0GN0Retm
+	 y3vZMsUklobQF8Pa3Z/JEtquiefrq5H39poxnhpmCUANypPNCrZxzNluFRkEffp0etMy7
+	 Ak/BURA8SXIYAFUwBgWtxX2rjnpgahZmROhunTcjoTdPfma3s2zN7Zpzf/wCVDjWPSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xaDhyghd;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzOvdxVw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85E67606A31A;
-	Wed,  2 Dec 2026 14:09:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85E67606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 84F09606A322;
+	Wed,  2 Dec 2026 14:09:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xaDhyghd
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 2CD6AC0133B;
-	Wed,  2 Dec 2026 14:09:15 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2B3206075F;
-	Wed,  2 Dec 2026 14:09:04 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9CBEA11EA19F6;
-	Wed, 02 Dec 2026 15:08:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796220539; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=1kfUBQK6yqI2chTASwcXQ87j1/Le+2INsEmE76XRf80=;
-	b=xaDhyghdKEi2vZPAs63SkH+RCwhUwxi4rcDSPDb1rX8fZdlUhoJ73cCna6Zc0UDuH3grty
-	RfPmVIt7Jgza6/VvNfcqxmQRWZ5KiiwOG2sbJ6pWWaURYpU6uz8VYfrBQg27k4H7/JOFAG
-	SosOBubhefDgI50+q27hC6WoDnqgAjBdEkiKdYOMcHVE7P+hyMPsYy/8eMyRb6LgMMh/jv
-	6Wgp0hFr7I1pTF7XuRT+GCL86peY6XGN1fdhWdh71hMitDOJakGZ6egE7xCKe9lRh6VFVG
-	DkEnd3sC3N6aa70ti9bTIytg+t+jlBiQzRiFW3t6iy8WE13iTMWSxBr7O4vH1g==
-From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Date: Wed, 02 Dec 2026 15:08:15 +0100
-Subject: [PATCH net-next 8/8] net: pse-pd: tps23881: Add support for Vdd
- and Vpwr power supply
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzOvdxVw
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 666C91F00896;
+	Wed,  2 Dec 2026 14:09:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796220563;
+	bh=bwazyYwdlbJ2D6/yT0MHyap+Hes50pcTmyBUZY6MiZE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mzOvdxVweIlYg8ju6ujnPQ2KYJkdVKeHKamL5IwQala/i2MngW4eDctrhxECJPSFH
+	 bQHF+fVgyZ6X8+JjAWme3vX/VtWvJ/y5zX4RnZ+oioEhWpEKaG/H28mdsGukd1WlID
+	 Gm6aHHTtrER596/B/TSGkYeJR5IMdZ9+IkPp5tyoqBBTuLEKUs85aDiUGjjesOmg/W
+	 G1wFRcapRGtzNsw5Qt5JvAmmC9GwnIpZ/IgNRa8CVzPYbU5LMSJtWOJj33PNkYK/U2
+	 dZlIwJASUw4rDsJjxT33ozEPZHe4h+/cfOINVDPhdqis+bBH6r3wwFu1oUZS5PQBQT
+	 5K0WPV/ncHpeQ==
+Date: Wed, 2 Dec 2026 15:09:19 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Conor Dooley <conor@kernel.org>, 
+	Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/2] soc: qcom: llcc: add configuration for Seca
+Message-ID: <poldsq2yaml6ymg62ds7c2v65xqojd32g2tq2ovph24uobvgp5@s5cc372agsau>
+References: <20261130-seca-llcc-v1-0-c44750b05f34@oss.qualcomm.com>
+ <20261130-seca-llcc-v1-2-c44750b05f34@oss.qualcomm.com>
+ <ec9a35e4-3751-4583-a9ec-685804a49556@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,59 +61,35 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-feat_tps23861-v1-8-7d8320369817@bootlin.com>
-References: <20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com>
-In-Reply-To: <20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com>
-To: Oleksij Rempel <o.rempel@pengutronix.de>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: roman@damex.org, maxime.chevallier@bootlin.com, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com, 
- devicetree@vger.kernel.org, 
- "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-X-Mailer: b4 0.16.1-dev-17221
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ec9a35e4-3751-4583-a9ec-685804a49556@oss.qualcomm.com>
 
-Add support for the Vdd and the Vpwr power supply, and enable them at
-probe time.
+On Wed, Dec 02, 2026 at 12:01:48PM +0100, Konrad Dybcio wrote:
+> On 11/30/26 4:25 PM, Bartosz Golaszewski wrote:
+> > The LLCC on Qualcomm Seca is v6.1 with eight banks of twelve ways. Add
+> > its own slice table as none of the existing ones can be reused.
+> > 
+> > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> > ---
+> 
+> [...]
+> 
+> > +static const struct qcom_llcc_config seca_cfg[] = {
+> > +	{
+> > +		.sct_data	= seca_data,
+> > +		.size		= ARRAY_SIZE(seca_data),
+> > +		.reg_offset	= llcc_v6_reg_offset,
+> > +		.num_banks	= 8,
+> > +		.no_edac	= true,
+> 
+> Please make a follow-up patch wiring up the other irq register
+> which seca needs for error reporting
+>
 
-Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
----
- drivers/net/pse-pd/tps23881.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Will do, thanks!
 
-diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-index 5736f052732a2..759b3039ce21c 100644
---- a/drivers/net/pse-pd/tps23881.c
-+++ b/drivers/net/pse-pd/tps23881.c
-@@ -1419,6 +1419,7 @@ static int tps23881_setup_irq(struct tps23881_priv *priv, int irq)
- 
- static int tps23881_i2c_probe(struct i2c_client *client)
- {
-+	static const char * const regulators[] = { "vdd", "vpwr" };
- 	struct device *dev = &client->dev;
- 	const struct tps23881_info *info;
- 	struct tps23881_priv *priv;
-@@ -1439,6 +1440,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
- 	if (!priv)
- 		return -ENOMEM;
- 
-+	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
-+					     regulators);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to enable regulators\n");
-+
- 	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
- 	if (IS_ERR(reset))
- 		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
+Bartosz
 
--- 
-2.43.0
-
+> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> 
