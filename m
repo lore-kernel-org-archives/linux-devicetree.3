@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796253059;
-	b=LMt4WRygyIIdMrRtN4Rmijtig7O0gW9LYDAovWPy96a6Efj/sXlbrKcUEh5mis+8IlPb
-	 X32QXaQIChuPyPHdhQMH2Q2/hW+9w903ReHy8N0LIK7F2/xjJFj2ZTPjcEzRavg1Q1U43
-	 H7Npu0QNS4aeEMt+FZ6Ju7NntT98CbaSOWmECPE/0JAOd1p7ytG8zhuFm42a7mvUY5RnA
-	 EwdtDZWYN/kyxwRFu+w4rNBw2Af28oMHxI7v/pNDqYSAsNXWUJLOsXCRI1AG0U44qpLkG
-	 ESuNY5QtAbb/aus6CJUyE9QiYSQ9iSSWvFB4iAlMVfcLLKnQhsCLbIODo3JX45lFSjQ==
+	t=1796253280;
+	b=Q3oX0zMm/fMIkoPiM2M0rKMJaaJ1elHxslM2NdAWfG9xrKhzCfXpDZKoNk/ARlvA2sCC
+	 6nDojwi2ViipOLPcm5fLyPi9P4+dROdWXiVeLQXR8DiSbmrjdIqtyNI5dj82SIy1sIP/r
+	 obU2ivzLESn4nhNSP1jsWShOe/IkM2pUkSOlgbliYVXW6yZZZFw1vzeYH1InCOdsS45wb
+	 s5k3bdWKXK9qBcV/WPtV5RUOoGecNYsC615vcIx8SFTXOauCo0qyLh2q7iFEnMpoLMqlP
+	 +CxNilVX5BWvUBXNUp4Tysj6eu0A7Di8CND/8pqVf2fyezON5l4KLxw6HLczjZMo41w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796253059;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=QX4JEuBPJX7tr72OVE/eKPkOPowppPZZwCsifOGJV0M=;
-	b=4lRUNGwWvhtW8EXhwfrU2zoGkZ4zVwmbOqphVWivA7PBiJV7kqdfDsvDHLKo0G1HI9NY
-	 zSmvbBbh8PGAFzDudm5NO0JsYi8iVe9QPsAj5O9Tkf7SJF4xR9iKYl8wOGFLDJymu8Lrd
-	 C3q0ZNI38EhR2iwvhvji+9ybic+rCH8ybbZ3wslvdRCXBvtVAV9k6H47oa52miCIwoxEy
-	 XVeotacMDGh7VX7loOOYhYss0LjN/dLl5QVSP2BjeLaFpGRMUeDqWjB1fCgBJ6lMVifkJ
-	 yRuFGoyHgonH6HOunRgCT3kLrkYs/eaCEKAuGPmjpN0gSzpCAbGHNBHjSmFTHOmemkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796253280;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=udpA52sOxyV+6Fi+mQ0MIDgcX7U8Eo71UjU06tJKBHg=;
+	b=EIvpEdV8sbhw/DSWp6NHoxfvOlFWyvJl6B29o1bZ9xaqNGfZEDX+8a0iJh2QPoZJkbZv
+	 vpYOHbEG0utCxmk93pGx/ljRpEDB7mkTHD/BbiXr+De2EcqzzwNlkDn9sp+GVkTL9VaSR
+	 YbUr3EvLpRiYKdjZr7FQbOt5GmUV2sGIItpRI6IJW7tHdRDbN0tGo0vE9+VYfkLqZHXUf
+	 cyIg57qJclGOOiYNe4VYQB/Ix4vVekF1JO3ldk3E6ld3FBu3XlqV2zjNxZvqCM+LsiOTe
+	 9c73CTLZ5Ix5LmcgSUC2nuFwLF1xX8yBJ610vAEaJq3cSV5TeahSJ8o9qViDeFcgNpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAH0VxlF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPw4SXrI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7012606A322;
-	Wed,  2 Dec 2026 23:10:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1EAF606A322;
+	Wed,  2 Dec 2026 23:14:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAH0VxlF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 257D41F000C1;
-	Wed,  2 Dec 2026 23:10:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPw4SXrI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAFCF1F00893;
+	Wed,  2 Dec 2026 23:14:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796253059;
-	bh=QX4JEuBPJX7tr72OVE/eKPkOPowppPZZwCsifOGJV0M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EAH0VxlFbM3HJ5hlxhJ3PNvSkNjB0TzwCn1bBIz3+7kEwVoLWB0Qs+0aspL4mvEWr
-	 CLjx1A8UBBWyR1Wf2Dom4IbjXSMpGsddRSlJ20XOERAvQ/i7R17vzUxRSDRuUlDuft
-	 mYkimPiazvYiEuDM0qsBbKamTwk3GYOKhtiy5KZx/MRT1qfOHYlwFZHlmBqsdMlRX+
-	 WByM9BTEj7MnTdLsTiFAUK8YMr+YPkwMpGIgHlt2Bx7VdP/PecSwOtWr59AceMEwCh
-	 mna3rytk07IVPC4/X5zJ68JIJO8MZJPwAQFAq63mYW28dcjzLuwyiydzyidDGsy4+Q
-	 i25yV1TIRYwpQ==
-Message-ID: <sashiko-outbox-246704@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andreas Kemnade" <andreas@kemnade.info>
-Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, lee@kernel.org
-In-Reply-To: <20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
-References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
- <20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 23:10:58 +0000
+	s=k20260515; t=1796253279;
+	bh=udpA52sOxyV+6Fi+mQ0MIDgcX7U8Eo71UjU06tJKBHg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iPw4SXrI+iArd8GDaeUWwKVdFlx5CgIMwwAHhddfPQqKGFfWtpWFzDMA4R1KE4ESW
+	 04iSftQweG/4Z+w+WFBymmcfLE4OqbmD2MTpqqyqKKfuLYr9xsCLwWwUU08aMVoHpB
+	 0rn5jUti1HMajBUHJaLY+dGPkDaJWLiURhOXZBKppWlptwsOt3MIbUIOmg+yOWQh32
+	 N8heN8ZleAJh2UQUrjwWWXHYcpGL8lXxxO0b+Xjr84MWOHASL3PaOSBorM8JjU/X1M
+	 ZBsBjcu+1GsHFf3IYCvZ7ZQ/0b+C0RaOaK27wAmp28deO58aI5nZh9G01qENKzwCuW
+	 5F89mh751J+TA==
+Date: Wed, 2 Dec 2026 17:14:36 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>, 
+	Mahadevan P <mahadevan.p@oss.qualcomm.com>, Nabige Aala <nabige.aala@oss.qualcomm.com>, 
+	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC v3 0/3] arm64: dts: qcom: nord: Add display support
+Message-ID: <axCmNF-ztB3bdQja@zenbook>
+References: <20261029034728.633495-1-shengchao.guo@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,214 +58,52 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261029034728.633495-1-shengchao.guo@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] backlight: aw99703: default-brightness DT property ignored in
-  aw99703_probe()
-- [Medium] backlight: aw99703: regulator leak and state desync in
-  aw99703_set_brightness()
-- [Low] backlight: aw99703: unused struct aw99703_data fields and
-  TURNCFG macros
---
+On Thu, Oct 29, 2026 at 11:47:25AM +0800, Shawn Guo wrote:
+> This series adds the display and remaining clock controller nodes for
+> the Nord SoC, and enables the eDP outputs on the Ride Embedded (eDP0-3)
+> and RRD (eDP0/1) boards.
+> 
+> Dependencies:
+> - [PATCH v2 00/13] Add Qualcomm Nord display and eDP PHY support
+>   https://lore.kernel.org/all/20261012-nord-drv-dt-v2-0-a2ab9af954d2@oss.qualcomm.com/
 
-commit 95c9396e9149f789acacb52aefc88017d878d71c
-Author: Andreas Kemnade <andreas@kemnade.info>
+Seems like there's plenty of discussions there. Please resubmit this
+series once dt-validate passses on linux-next.
 
-video: backlight: Add Awinic AW99703
+Thanks,
+Bjorn
 
-This commit adds a backlight driver for the Awinic AW99703 supporting
-brightness control over I2C.
-
-> diff --git a/drivers/video/backlight/aw99703.c b/drivers/video/backlight/=
-aw99703.c
-> new file mode 100644
-> index 0000000000000..ef310bda74513
-> --- /dev/null
-> +++ b/drivers/video/backlight/aw99703.c
-
-[ ... ]
-
-> +#define AW99703_REG_LEDLSB			0x06
-> +#define AW99703_REG_LEDMSB			0x07
-> +#define AW99703_REG_TURNCFG			0x09
-
-[ ... ]
-
-> +/* TURNCFG:0x09 */
-> +#define AW99703_TURNCFG_ON_TIM_MASK		GENMASK(7, 4)
-> +#define AW99703_TURNCFG_OFF_TIM_MASK		GENMASK(3, 0)
-> +
-> +#define MAX_BRIGHTNESS		(2047)
-> +
-> +struct aw99703_data {
-> +	struct device *dev;
-> +	struct regmap *regmap;
-> +	struct regulator *vin;
-> +	unsigned int brightness;
-> +	bool enable;
-> +	u8 pwm_cfg;
-> +	u8 full_scale_current;
-> +	struct gpio_desc *hwen_gpio;
-> +	const char *label;
-> +	u8 ovp_level;
-> +	u8 ocp_level;
-> +	u8 channel_mask;
-> +	u8 map_type;
-> +	u8 inductor;
-> +
-> +	struct backlight_device *bl_dev;
-> +};
-
-[Severity: Low]
-This isn't a bug, but pwm_cfg, bl_dev, and the AW99703_REG_TURNCFG
-definitions are unused, and drvdata->brightness is only written in
-aw99703_set_brightness() to check whether brt_val is zero on the next
-line.
-
-[ ... ]
-
-> +static int aw99703_powerdown(struct aw99703_data *drvdata)
-> +{
-> +	int ret;
-> +
-> +	ret =3D gpiod_set_value_cansleep(drvdata->hwen_gpio, 0);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	ret =3D regulator_disable(drvdata->vin);
-> +	if (ret < 0) {
-> +		gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
-> +		return ret;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +
-> +static int aw99703_set_brightness(struct aw99703_data *drvdata, int brt_=
-val)
-> +{
-> +	int ret;
-> +
-> +	if (!drvdata->enable && brt_val > 0) {
-> +		ret =3D aw99703_powerup(drvdata);
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		ret =3D aw99703_backlight_init(drvdata);
-> +		if (ret < 0) {
-> +			aw99703_powerdown(drvdata);
-> +			return ret;
-> +		}
-> +
-> +		drvdata->enable =3D true;
-> +	}
-> +
-> +	if (brt_val > 0) {
-> +		ret =3D regmap_write(drvdata->regmap,
-> +				   AW99703_REG_LEDLSB,
-> +				   brt_val & 0x07);
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		ret =3D regmap_write(drvdata->regmap,
-> +				   AW99703_REG_LEDMSB,
-> +				   (brt_val >> 3) & 0xff);
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		ret =3D aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_BACKLIGHT=
-);
-> +		if (ret < 0)
-> +			return ret;
-> +	} else if (drvdata->enable) {
-> +		ret =3D aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_STANDBY);
-> +		if (ret < 0)
-> +			return ret;
-> +	}
-> +
-> +	drvdata->brightness =3D brt_val;
-> +
-> +	if (drvdata->brightness =3D=3D 0) {
-> +		if (drvdata->enable) {
-> +			/*
-> +			 * do not report error, the backlight is off with a bit
-> +			 * more power consumption, turning it back on together
-> +			 * with an error is probably even worse.
-> +			 */
-> +			ret =3D aw99703_powerdown(drvdata);
-> +			if (ret < 0)
-> +				return 0;
-> +		}
-> +		drvdata->enable =3D false;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can error paths in aw99703_set_brightness() and aw99703_powerdown() leak
-the vin regulator enable count or leave drvdata->enable out of sync with
-the hardware?
-
-When brt_val is 0 and aw99703_set_work_mode() fails over I2C,
-aw99703_set_brightness() returns before calling aw99703_powerdown().  If
-this happens during the devm cleanup callback aw99703_disable() on driver
-unbind, drvdata->vin is never disabled before devm releases it.
-
-Similarly, during power-up, drvdata->enable is set to true before writing
-AW99703_REG_LEDLSB, AW99703_REG_LEDMSB, and AW99703_MODE_WORKMODE_BACKLIGHT;
-if any of those writes fails, the function returns with drvdata->vin
-enabled, hwen_gpio asserted, and drvdata->enable set to true.
-
-In aw99703_powerdown(), pulling hwen_gpio low resets the chip's internal
-registers.  If gpiod_set_value_cansleep() fails, regulator_disable() is
-skipped; if regulator_disable() fails, hwen_gpio is re-asserted high and
-aw99703_set_brightness() returns early before clearing drvdata->enable,
-so later brightness updates will skip aw99703_backlight_init() and drive
-an unconfigured chip.
-
-[ ... ]
-
-> +static int aw99703_probe(struct i2c_client *client)
-> +{
-
-[ ... ]
-
-> +	props.type =3D BACKLIGHT_RAW;
-> +	props.scale =3D drvdata->map_type ? BACKLIGHT_SCALE_LINEAR :
-> +					  BACKLIGHT_SCALE_NON_LINEAR;
-> +	props.max_brightness =3D MAX_BRIGHTNESS;
-> +
-> +	ret =3D devm_add_action_or_reset(&client->dev, aw99703_disable, drvdata=
-);
-> +	if (ret)
-> +		return ret;
-> +
-> +	bl_dev =3D devm_backlight_device_register(&client->dev,
-> +						drvdata->label,
-> +						&client->dev, drvdata,
-> +						&aw99703_bl_ops, &props);
-> +	if (IS_ERR(bl_dev))
-> +		return dev_err_probe(&client->dev, PTR_ERR(bl_dev),
-> +				     "Failed to register backlight!\n");
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should aw99703_get_dt_data() and aw99703_probe() apply the
-default-brightness and max-brightness properties from the DT binding and
-call backlight_update_status(bl_dev)?
-
-The binding in Documentation/devicetree/bindings/leds/backlight/awinic,aw99=
-703.yaml
-inherits common.yaml and uses default-brightness =3D <100> in its example,
-but the driver never parses default-brightness or max-brightness, leaves
-props.brightness at 0, and does not update the backlight status at probe
-time.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-bl-aw99703=
--upstr-v2-0-cc41570c0404@kemnade.info?part=3D2
+> - [PATCH v5 0/7] arm64: dts: qcom: nord: Add remoteproc and PMIC support
+>   https://lore.kernel.org/all/20261014063953.549379-1-shengchao.guo@oss.qualcomm.com/
+> 
+> Changes for v3:
+> - Tag the series with RFC due to dependencies
+> - Prefix DP PHY labels with mdssN_ (Konrad)
+> - Share a single MDP and a single DP OPP table across instances (Konrad)
+> - Drop odd blank lines in OPP table and redundant comments (Konrad)
+> - Link to v2: https://lore.kernel.org/all/20260920091930.2215803-1-shengchao.guo@oss.qualcomm.com/
+> 
+> Changes for v2:
+> - Rename label mdss to mdss0
+> - Drop clock controller DTS change from the series
+> - Link to v1: https://lore.kernel.org/all/20260918013740.1355096-1-shengchao.guo@oss.qualcomm.com/
+> 
+> Ritesh Kumar (3):
+>   arm64: dts: qcom: nord: Add display subsystem nodes
+>   arm64: dts: qcom: nord-ride-embedded: Enable eDP0-3 display output
+>   arm64: dts: qcom: nord-rrd: Enable eDP0/1 display output
+> 
+>  arch/arm64/boot/dts/qcom/nord-embedded.dtsi   | 407 +++++++++++++++++-
+>  .../boot/dts/qcom/nord-ride-embedded.dts      | 124 ++++++
+>  arch/arm64/boot/dts/qcom/nord-rrd.dts         |  62 +++
+>  arch/arm64/boot/dts/qcom/nord.dtsi            | 264 ++++++++++++
+>  4 files changed, 849 insertions(+), 8 deletions(-)
+> 
+> -- 
+> 2.43.0
+> 
