@@ -1,63 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230650;
-	b=NWhi69WEFkCskTonqmW6BY6jyVErxDfjy7wb+/yv9XD3JYHarNh/fu0gVFj6ufpFt+z/
-	 TdbKtLTjfJiHbBk/yKtYVuvgOgl+E1gHqTUZHqB2OS27F/uEt/kg3QN6xjTH4PpnXYMZP
-	 GfIcHV+YKv40Bu9SLT02KLPhEYUpH3ggPdpJskMXQfFay0KrO26i8Pp0+APz1bVwVbaWS
-	 S208NQIjcq+/jAXpq0jwlkwHVsyfEzMOZKb6PAKfPGrNiY7Vd1h7OFDvxvAvIRfgHx/7Z
-	 ClWSTL1nJimL9zlHSJ/sl72M5xTD74LEnYpk1fvtG19ar0GDTO+us6ddURkZbC18Waw==
+	t=1796230812;
+	b=KYcMx6ffsElQJIr1cJenTSy2eR4ZWYTNHVYG9UwScEgVdwhWxfmOOluWQqgu4vZMYhrq
+	 y36+tVeYF//sjWQwl9xTDy9IyBwk5piUjHtgWN1+X2j3H9fr1gI4o5Ni7VP6iuFPZMDkI
+	 8x5WntJ0AhTQGbCEgP67ycLp/q7m3ND3N0s0pkMQyGS8HAud43byw4yFKUFQCHs7OiAGr
+	 QPKRlDuGVrn7fgKkInb8SWdjr2VT94VR3GBaFLPbPRLpmfM63wiWSw2OvlylyatyHHwgG
+	 6wNcdxM1FJZ1TrcLzuAwDjhMmhqEIcfijRjHFIn6aX28192uktzfLSmfTfSV0PRlzRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230650;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zz+cilqVEA/cAuzMDKbb1xieRetQMseh4qZJhHhVWeA=;
-	b=dKJC0py5LyMrypnInTpiCZGQF+TeI7TgZiKMDCz9TYVZ2JAfEk3+XoHZvwBYg/tQJcGm
-	 nQOUOL+MaGb3Le9vMs+CYwOih/4dUxEIMQbN7iv4efBW8AEPxo257c+AAU6Vad4CwEz0Q
-	 0hEhnrIkhkPUPxlaS8dzM+vomAubudEh7nWR3QEk8+nX+xSfEdE2hVHCKpFrEkX326PcX
-	 2ICFc67z0G2WWz1hcbXJCxD6CMREZ34RYHMmr7pmAJXbk3RykO3naEbtQcCjOVjzncG/u
-	 ASX7UsA3mJl9nnaBtctaXPRVL6K3g70qwY2fInP/bQXf7DgJCy/dSxog78+bA5PuhPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230812;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Bm/5P3RRCAgrOTe2V5e8Jh5xL9CZ6MKlcg+kKBK0NdY=;
+	b=xDYfkG4DWmKAag32Rc0QCSlOp0yqizJqvCj3yi6N/0rF0E+IRY1139yYbWWh+9GAwCEl
+	 rhpmDnR3v+ATaM10SQi+neAVjOqR/A0Qa360sR3B/pO3FbMYrIKHsdmmI65GXw5lQ8tjC
+	 Hh5mIjrJT5E8dJhet+f4E7YFy6ViG2eNFpw5kHmGAyKuAPWwQuzwCBM89vTkf8UU1e4pe
+	 vpEtkNMQHyGYlmrO9UFQI9DOJtUxVJxuuv54aMpY/g7oKy6EIA6lNEdv/RVW1YqlWWPgk
+	 9/LT5vCNCnYUA9aJ0jMhIzmwy9hemXw9ofAf7G1TJSQoIzybhAbqk+Chbd99SPuUerQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jeBHq3mb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1Mn24s2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5BBB606A322;
-	Wed,  2 Dec 2026 16:57:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77460606A33A;
+	Wed,  2 Dec 2026 17:00:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jeBHq3mb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B6631F00899;
-	Wed,  2 Dec 2026 16:57:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1Mn24s2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B43281F00925;
+	Wed,  2 Dec 2026 17:00:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230650;
-	bh=zz+cilqVEA/cAuzMDKbb1xieRetQMseh4qZJhHhVWeA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jeBHq3mbrTmkzRFDLNbNjOeTe85SgJ4wTqkqREo/xqx+KkqJ0TZIjjoV5egW6yDOI
-	 /niiOXNmidDN7/3D7yj8Ig5yZYg2waHRs4IWPDiKJti3TeY5+c/OEesjFheSBeON/H
-	 PTX0ThoLQo2rSp64QDeBhIzwIiSFm4US8fdnMF3AgXGMB36lQIeDvOnNBUsdJvbSPJ
-	 eINX6WcbmMsq/ilkJKiWV8DggQ0lqXzkjvh0Fd8G6aFiGWPyoFyksABCFc2Yxf5Yta
-	 MbMMFjYhNKiMEOww59N9vRpid0kj3Kt9hWiDonUy7fRG3dugdEpdm3T1cNDW159S4X
-	 b+6SfvRvIY6zw==
-Date: Wed, 2 Dec 2026 16:57:24 +0000
-From: Lee Jones <lee@kernel.org>
-To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>, linux-arm-msm@vger.kernel.org,
-	mfd@lists.linux.dev, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dhruvin Rajpura <drajpura@qti.qualcomm.com>,
-	Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Oleg Keri <okerixx@gmail.com>, Burke Cates <burke.cates@gmail.com>,
-	Christian Cortner <ccortner@gmail.com>
-Subject: Re: [PATCH v5 0/7] mfd: qcom-pm8008: Add support for PM8010 over I2C
-Message-ID: <20261202165724.GO43081@kernel.org>
-References: <20261116-pm8010_i2c_support-v5-0-5626ba17c0fb@oss.qualcomm.com>
+	s=k20260515; t=1796230812;
+	bh=Bm/5P3RRCAgrOTe2V5e8Jh5xL9CZ6MKlcg+kKBK0NdY=;
+	h=From:Subject:Date:To:Cc;
+	b=H1Mn24s2MKCnrTLn6F0xnExkBiIxBQ45urPJ5B0r0HFBS3ywRNreEg7D2rf7I0I81
+	 ryqtW/jPpnpudz+IRGKf2HZ8aaQOWSA9hSA6oZ5N2RvubKZd+Xgb+znN/0eMAOb1yb
+	 Y7oVmENlQzoJMHH+u6nbADns3JkP+GOoycWlVuk1895SkeFN5p8ztaaMnX/bPldrsM
+	 x/j8gumRf7tq+hvFKxEK1Ld7tioEAg0F5ynd34jxLh1nwdAfS0MQdlrChS3GhmpoRa
+	 T3B6VwHcQvzYhiVx1sTcTGFX5GL80cPad8rGQK3YgGMK2jaj+2CHMwVAhjEbbXuNlf
+	 680ZUCkFlrUWg==
+From: Konrad Dybcio <konradybcio@kernel.org>
+Subject: [PATCH 0/3] PMI632 flash/torch support
+Date: Wed, 02 Dec 2026 18:00:02 +0100
+Message-Id: <20261202-topic-pmi632_flash-v1-0-b4a092729377@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,21 +53,47 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261116-pm8010_i2c_support-v5-0-5626ba17c0fb@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDMBCF4VeRWRswGciiryJSNJnRKV5CxpaC+
+ O6NdXPgW5z/AKUspPCoDsj0EZVtLbB1BWHq15GMxGJwjfO2jNm3JMGkRTy6J8+9TgYb9siIluM
+ A5ZgysXz/0ba7re/hRWG/SnCeP3jKUAB2AAAA
+X-Change-ID: 20261202-topic-pmi632_flash-30f63f331fdb
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Fenglin Wu <quic_fenglinw@quicinc.com>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-leds@vger.kernel.org, 
+ devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796230808; l=772;
+ i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
+ bh=+VLxFVaAA/TO+MrZhr6wGRY2TjIRU1EFtFesUV3710E=;
+ b=M+c2bmjr6ljqZERTsF0x4Uo7yIXk1Ab8lGkdMCLOMWghjs1uJ20iajeumHQ6Z5y7JAe0I9FWp
+ y/vfGMKunYmAZ6Sb5YlQ4d93iUlqmW1yub3iZ3dSnG4cwRMAaNLSg5V
+X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
+ pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 
-On Mon, 16 Nov 2026, Jishnu Prakash wrote:
+Just some boring plumbing, tested on a SM6115P Lenovo Tab P11.
 
-> PM8010 is the next generation PMIC following PM8008 and has similar
-> functionality, providing 7 LDOs that power camera sensors and associated
-> hardware, with some differences from PM8008 LDOs. The series also adds
-> support for skipping interrupt configurations which is needed to support
-> SoCs where the PMIC's interrupt pin is grounded, such as Glymur.
+Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+---
+Konrad Dybcio (3):
+      dt-bindings: leds: qcom,spmi-flash-led: add PMI632
+      leds: flash: qcom: add PMI632 flash subtype
+      arm64: dts: qcom: pmi632: add flash LED controller
 
-4-7 do not apply to for-mfd-next.
+ Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml | 1 +
+ arch/arm64/boot/dts/qcom/pmi632.dtsi                            | 7 +++++++
+ drivers/leds/flash/leds-qcom-flash.c                            | 8 ++++++++
+ 3 files changed, 16 insertions(+)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20261202-topic-pmi632_flash-30f63f331fdb
 
-Please rebase onto it directly or -next.
+Best regards,
+--  
+Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
--- 
-Lee Jones
