@@ -1,79 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796177936;
-	b=IdB2u4wyoEb/Ee36/2/g7yMtBSYQmaJhYSceZ1qnKvjOSGkaCtuI7H22o4N7z9Zh+0LN
-	 mfSWs16SgV+9PHWgJqk+JYr17xNsj6n+SCra6RNkbnxnDPG+jRph+RXO3AOCAK+q+bTZS
-	 TzcCrcJdeIcRXkRU7l2jOudQtHlpnZhy+8aD/WJQK+/M4br/QXFDSFs8wGMnCVwWtrvyD
-	 fgoeLApyLZTnSuo3A62elA81mqQNHBWzSaUSK7xoFitvEC3fBAwETOngBaXrwX+Z0BnAa
-	 H0tqoY6P+G+Zpac4blqKK60gJk9ZHm3t0qRRtkETl7qmSf75ns+B695x9SKqJ8JCrRQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796177936;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mmsqtvi6sx8Nfwh4IDLDQBwYo1cW4Ww4jmUzMWk2vnc=;
-	b=DxiPKxDrPYOWJrWlhCe+9IunYWipFxVUBwgj4yDOfuuzOaWSSjTqoB8fo5whtVFR6p5c
-	 Cd5og5RBaJBeBpd7lGshipeCAK9ju6wbQdoQIQNqa5mvMqEwtrh8yBOTszajJmdWwur4d
-	 xZkb3B5tJ5kFqabp+Eh9yTRV0jvFUzXdKJyvv+/TyO+J+mYrhdu4GgGHcmxhc+Fxxn+kA
-	 YBCe64QcAQanZseNdbaG9ASGyve/lRT1bU+9kD4XLKfd8lYkt60cOoscBiySRbk3kLMku
-	 kjUhSqwFlynbxH662ozHkzWumNOiteO3DhvCfm5MMpyKt/USqIfwY2F5X02252ebcWw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PwQrrlbP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796178420;
+	b=O61amDa8UcqS+Youx6/wD0qSzXjxBqOrZ7CwhezhlF3qAQCf310qGpiWZxXqcqUQtAKw
+	 hmdl8roNggftw5+CmtUIuMMadsJrN/yAyCYwSE99+7UjsX5dDwokaVO4AMFjqvVhDdu9r
+	 9Yf+qbDJKYduj54rRV35tep2mP2CUnL21dBRjI0JBLlChqElmY93amWY/AH8TJ4Kyi3uT
+	 HGtX65Gt3m5bSEkoI3b+ADB//FlxBPiCnkPWsShxGH67/OmCP1kTCteBsWBEhowoyW7gt
+	 8J8G00ZZ1W4YTKRpc0vzGexu7Cv1xazE8goldVmQlUyZgkFjLqYj3Dy452noiK/pPxg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178420;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Ab8DKjtO06fFbzDNvJdC6pIpViJnFwB483qAxPJeuIk=;
+	b=TRJnV3et8gJHntDeRq42nDjmN08tFmPbPmOYAMwNMXFjdh2uF6ymXx7w4AKuMmRiUk6p
+	 g7QcVM6ADFdI9zlb7rzkHXf3KkvukgTGrzoUSWQVet7g2DNby5THGS7v6WZDuChyK5z20
+	 n91zZbqUqunZGPVpsyzkeplS9rgYYA4XXQ44rly2fT8c0gVDKgH7D3I+rNrDHFYbpyXtb
+	 zogGNwn+MvVb8NKxieUlGefbsuNKi3MfhYESCn2cQMuGfvOAfSXoLcSS+vsC5b9oe82ux
+	 mBgCws+xHdX6TN9FZrDZqfGydna5+px+7VVv9I8j1zj2jjHu4Z7Ez/wMTWJIwPx7tTA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sG49d4fG;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 040F1606A31A;
-	Wed,  2 Dec 2026 02:18:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6CA6606A31A;
+	Wed,  2 Dec 2026 02:26:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6CA6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PwQrrlbP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796177935;
-	b=ib1rNmjTncbQd/BkeoGDsmyBL/epsDSHwJVejVRgLgx3XDt64XtQB93YcRiKYVEXjQwn
-	 wNG+M2Yin40o8Fo5C8YnrZyiva5ZiNeZHzml8onq2H582qcUHiweTxrFjommLQTc1mSE5
-	 S+pNB+DGG2YlpEQluFIyzfKmATDVogSnIeza0O94EPRhaVDx1yf2mS0lYHCB7BPAFUn8K
-	 qQdUQiM4N2g6MpjJzJ/o0VUzsi63kIUrxNqLnVy3LvwoSZ8xDoU99MZG1ScgzmFfEe0W0
-	 8VHYLQlu9WYQ77jJk4FiMHllnz0PNC7B/C4n7wh2BiHjiGu5m726rQH+Edehh7fStwA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796177935;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mmsqtvi6sx8Nfwh4IDLDQBwYo1cW4Ww4jmUzMWk2vnc=;
-	b=ymefbv8i8QWjQ+PbbKw4elz9uxC5DKXdm0o51pRnQlW7J3Ta2fb/vxfw5z3fHnpOMJCd
-	 Y+WKtN19hpVpZpPxKJ1N6maGgw+QRL8ZQFK0byF8EUcfaIz/0EsZXOcp5xU6/V9A7tSt4
-	 k540twwqKLbhA1FgHh/TMwZA0TZpBMYxWG1/DHko5gNGLaj8YQUgqT6F6gUrf6VuUP3sA
-	 2LEGlYXQaCavSNg9DP7XlYNF527G7r20lot/tx+04zCta0TXtUF+eV4lvhTAVGYYmO22A
-	 3Fxm46DhADTlIrBwp5MOF1PjInTFny4RUvGC7dwt9CpiMkl+e2gmeiuNEuD+95lO4WA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DB9AA1F00897;
-	Wed,  2 Dec 2026 02:18:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796177935;
-	bh=mmsqtvi6sx8Nfwh4IDLDQBwYo1cW4Ww4jmUzMWk2vnc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PwQrrlbPl9rPtEoQqAJICL+3rmsXYfDNtkH2ttIinrewx0NYZf8cxYup/IrG5ME2s
-	 iBkg4uh7W3vxks8HrTnLCwmkKeRYmL01EkrDG+LjXkDT8ALWOSMCYY1g407mAn+aJI
-	 lhwsT/2GdX55PokbtIgtEvnANppO+pte7FQt9ARAQu3c9nkJBCFP6NQOSm7mQjSdcL
-	 WgMSWDe0lv442tGRB4OBmWoy/rTihtCIKZzq6tbX/EyuxxrFpN8JSnqcVBERdHaLCJ
-	 Ypj1s45CIdkjbXGaD1zZHX/mgHC6ebfT4+RXOn6F5kZ0uKwokj35Yj9/YHiKS5qOBe
-	 eKVwHo3DFmOxw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 667D24F1BE;
-	Wed,  2 Dec 2026 02:18:54 +0000 (UTC)
-From: Hermes Wu via B4 Relay <devnull+Hermes.wu.ite.com.tw@kernel.org>
-Date: Wed, 02 Dec 2026 10:18:35 +0800
-Subject: [PATCH v6 1/2] dt-bindings: display: bridge: Add ITE IT6162 MIPI
- DSI to HDMI bridge
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sG49d4fG
+Received: from killaraus.ideasonboard.com (M106072015001.v4.enabler.ne.jp [106.72.15.1])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 0E606C13;
+	Wed,  2 Dec 2026 03:24:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796178258;
+	bh=Atxbboq+usR8L+zv6IARSkRgHIbARp6EB4eVG+GuD/I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=sG49d4fGmZ38gZffp7/7KBqSxHxJyOGUDlynjjmwq9ZM1xLMw8VA8N9ExWfGVfoRt
+	 qORU5mT0VN0TuSiF6PlSrK0BPcAuHPGm0zE+DMiOf1idivvoa3Hg+eOTM2wrhgjLBu
+	 wjv61aMMLi6U5wr2az2MhEfKCdsr7zi72nzpNChM=
+Date: Wed, 2 Dec 2026 11:26:52 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: Paul Elder <paul.elder+renesas@ideasonboard.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>,
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-media@vger.kernel.org,
+	Phong Hoang <phong.hoang.wz@renesas.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v4 00/13] media: rcar-fcp, vsp1: Enable on R-Car X5H
+Message-ID: <20261202022652.GA372687@killaraus.ideasonboard.com>
+References: <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
+ <CAMuHMdVeX=6DCLv5GZo1UFU2Nn1Y4zGxCMovxyQGefO+JpuZ8w@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,271 +75,95 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-upstream-6162-v6-1-508a142766a2@ite.com.tw>
-References: <20261202-upstream-6162-v6-0-508a142766a2@ite.com.tw>
-In-Reply-To: <20261202-upstream-6162-v6-0-508a142766a2@ite.com.tw>
-To: Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: Pet.Weng@ite.com.tw, Kenneth.Hung@ite.com.tw, 
- Hermes Wu <Hermes.Wu@ite.com.tw>, dri-devel@lists.freedesktop.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Hermes Wu <Hermes.wu@ite.com.tw>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796177933; l=6524;
- i=Hermes.wu@ite.com.tw; s=20241230; h=from:subject:message-id;
- bh=mwGrF3Z1aPu3PutsCt0hNRNZDyQXCmzLczDOZoXsNcs=;
- b=YSBqSsk/xuwbC/Quws0nlFP7saEdbes0M5onV6WBQL14dPda6DZTLrcOKxcn/gLSTDfcfL3MG
- llIREDa+WxCCvp8SGvckC+/TbMNLOFKtm/BsT2fKW2hAhFdcoemxtq+
-X-Developer-Key: i=Hermes.wu@ite.com.tw; a=ed25519;
- pk=qho5Dawp2WWj9CGyjtJ6/Y10xH8odjRdS6SXDaDAerU=
-X-Endpoint-Received: by B4 Relay for Hermes.wu@ite.com.tw/20241230 with
- auth_id=310
-X-Original-From: Hermes Wu <Hermes.wu@ite.com.tw>
-Reply-To: Hermes.wu@ite.com.tw
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAMuHMdVeX=6DCLv5GZo1UFU2Nn1Y4zGxCMovxyQGefO+JpuZ8w@mail.gmail.com>
 
-From: Hermes Wu <Hermes.wu@ite.com.tw>
+On Thu, Nov 12, 2026 at 02:37:46PM +0100, Geert Uytterhoeven wrote:
+> On Mon, 9 Nov 2026 at 14:34, Paul Elder wrote:
+> > This series is based on Geert's
+> > "topic/rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-v4-rebased" branch [0].
+> > A branch including this series is available here [1].
+> >
+> > This series enables the FCPV{B,I,D} and the VSP{B,I,D} blocks on the Renesas
+> > R-Car X5H SoC.
+> >
+> > This has been tested on an Ironhide with the vsp-tests test suite [2].
+> >
+> > Full summary:
+> > /dev/media0 (VSP2-D (a)): 114 tests: 99 passed, 0 failed, 15 skipped
+> > /dev/media1 (VSP2-D (a)): 114 tests: 99 passed, 0 failed, 15 skipped
+> > /dev/media10 (VSP2-I): 157 tests: 150 passed, 0 failed, 7 skipped
+> > /dev/media11 (VSP2-I): 157 tests: 150 passed, 0 failed, 7 skipped
+> > /dev/media12 (VSP2-I): 157 tests: 150 passed, 0 failed, 7 skipped
+> > /dev/media13 (VSP2-I): 157 tests: 150 passed, 0 failed, 7 skipped
+> > /dev/media14 (VSP2-B): 127 tests: 116 passed, 0 failed, 11 skipped
+> > /dev/media15 (VSP2-B): 127 tests: 116 passed, 0 failed, 11 skipped
+> > /dev/media16 (VSP2-B): 127 tests: 116 passed, 0 failed, 11 skipped
+> > /dev/media17 (VSP2-B): 127 tests: 116 passed, 0 failed, 11 skipped
+> > /dev/media18 (VSP2-B): 127 tests: 116 passed, 0 failed, 11 skipped
+> > /dev/media2 (VSP2-D (a)): 114 tests: 99 passed, 0 failed, 15 skipped
+> > /dev/media3 (VSP2-D (a)): 114 tests: 99 passed, 0 failed, 15 skipped
+> > /dev/media4 (VSP2-D (a)): 114 tests: 99 passed, 0 failed, 15 skipped
+> > /dev/media5 (VSP2-D (b)): 114 tests: 99 passed, 0 failed, 15 skipped
+> > /dev/media6 (VSP2-D (b)): 114 tests: 99 passed, 0 failed, 15 skipped
+> > /dev/media7 (VSP2-D (b)): 114 tests: 99 passed, 0 failed, 15 skipped
+> > /dev/media8 (VSP2-D (b)): 114 tests: 99 passed, 0 failed, 15 skipped
+> > /dev/media9 (VSP2-D (b)): 114 tests: 99 passed, 0 failed, 15 skipped
+> >
+> > The last patch checks the device revision and prints it, which is useful
+> > for debugging but is unnecessary processing for driver operation so it
+> > is marked as DNI as well.
+> >
+> > In v3, most of the patches have become DNI because they depend on wip
+> > cpg and mdlc driver work. The non-DNI patches are targets for immediate
+> > upstreaming though.
+> >
+> > In v4, thanks to Geert's new rebased branch, all the clocks and power
+> > domains that were in DNI limbo have now graduated from DNI status.
+> >
+> > [0] https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-drivers.git/log/?h=topic/rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-v4-rebased
+> > [1] https://git.ideasonboard.com/epaul/linux/src/branch/epaul/v7.4-rc1/x5h/vsp/fcp
+> > [2] https://git.ideasonboard.com/renesas/vsp-tests/src/branch/epaul/fix
+> >
+> > Signed-off-by: Paul Elder <paul.elder+renesas@ideasonboard.com>
+> 
+> Thanks for the update!
+> 
+> > Changes in v4:
+> > - Change the clocks in the dt nodes to use SGD1 instead of SGD4. (see
+> >   patch 1 for details)
+> > - Removed "clk: renesas: r8a78000: Add clock for FCPV and VSP for SCP FW SDKv4.36"
+> 
+> And it still works without providing these clocks because the fcpv
+> and vsp2 drivers do not manage clocks, right?
 
-Add device tree binding documentation for the ITE IT6162 MIPI DSI to
-HDMI 2.0 bridge chip. The IT6162 is an I2C-controlled bridge that
-supports the following configurations:
+That patch added the SGD4 clocks as fixed clocks. 
 
-  - Single MIPI DSI input: up to 4K @ 30Hz
-  - Dual MIPI DSI input (combined): up to 4K @ 60Hz
+On X5H, the FCPV uses both the SGD1 and SGD4 clocks. The documentation
+doesn't tell what each clock is used for, but the FCPC documentation
+indicates that SGD1 is the AXI clock and SGD2 (FCPC uses SGD2 while FCPV
+uses SGD4) the APB clock. I assume SGD1 is the AXI clock for FCPV as
+well, and SGD4 the APB clock (for register acceess).
 
-The chip also supports up to 8-channel audio output via 4 I2S data
-channels.
+On previous generations, we only listed the MSTP clock in DT, as
+documentation didn't mention any other clock. It may be that the
+functional clock was used for both AXI and APB, but it may also be that
+the APB interface used a different clock that can't be gated separately
+from the AXI clock.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Hermes Wu <Hermes.wu@ite.com.tw>
----
- .../bindings/display/bridge/ite,it6162.yaml        | 205 +++++++++++++++++++++
- 1 file changed, 205 insertions(+)
+So for X5H, we decided to keep a single clock in DT, and list the SGD1
+(AXI) clock there. SGD1 and SGD4 can't be controlled separately, so
+listing both SGD1 and SGD4 would create complexity for no gain (as far
+as I can tell). It would also cause failures with current SCP firmware,
+which reference-counts those clocks separately. The SGD4 clock is
+therefore not used in DT any more.
 
-diff --git a/Documentation/devicetree/bindings/display/bridge/ite,it6162.yaml b/Documentation/devicetree/bindings/display/bridge/ite,it6162.yaml
-new file mode 100644
-index 0000000000000000000000000000000000000000..50a6e1e8a4c6a6b62f98b7755ca0c103df3a2960
---- /dev/null
-+++ b/Documentation/devicetree/bindings/display/bridge/ite,it6162.yaml
-@@ -0,0 +1,205 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/display/bridge/ite,it6162.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: ITE IT6162 MIPI DSI to HDMI 2.0 Bridge
-+
-+maintainers:
-+  - Hermes Wu <Hermes.Wu@ite.com.tw>
-+
-+description: |
-+  The ITE IT6162 is a high-performance, low-power HDMI bridge that converts
-+  2 MIPI DSI signals to 1 HDMI 2.0 output. It supports dual MIPI D-PHY 2.0
-+  links up to 10 Gbps each (20 Gbps total), compatible with DSI-2 v2.0.
-+
-+  The HDMI transmitter supports resolutions up to 4Kx2K@60Hz and is compliant
-+  with HDMI 2.0 specifications.
-+
-+  For audio, it supports up to 8-channel LPCM via I2S (multi-line or TDM mode),
-+  with optional S/PDIF or DSD (for SACD). Audio sampling rates up to 192 kHz
-+  are supported.
-+
-+allOf:
-+  - $ref: /schemas/sound/dai-common.yaml#
-+
-+properties:
-+  compatible:
-+    const: ite,it6162
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  reset-gpios:
-+    maxItems: 1
-+
-+  ivdd-supply:
-+    description: Core voltage supply
-+
-+  ovdd-supply:
-+    description: I/O voltage supply
-+
-+  ovdd1833-supply:
-+    description: Flexible I/O voltage supply (1.8V domain)
-+
-+  "#sound-dai-cells":
-+    const: 0
-+
-+  ports:
-+    $ref: /schemas/graph.yaml#/properties/ports
-+
-+    properties:
-+      port@0:
-+        $ref: /schemas/graph.yaml#/$defs/port-base
-+        unevaluatedProperties: false
-+        description: Input port for MIPI DSI-0
-+
-+        properties:
-+          endpoint:
-+            $ref: /schemas/media/video-interfaces.yaml#
-+            unevaluatedProperties: false
-+
-+            properties:
-+              data-lanes:
-+                description: array of physical DSI data lane indexes.
-+                oneOf:
-+                  - minItems: 1
-+                    items:
-+                      - const: 1
-+                      - const: 2
-+                      - const: 3
-+                      - const: 4
-+                  - items:
-+                      - const: 4
-+                      - const: 3
-+                      - const: 2
-+                      - const: 1
-+
-+            required:
-+              - data-lanes
-+
-+      port@1:
-+        $ref: /schemas/graph.yaml#/$defs/port-base
-+        unevaluatedProperties: false
-+        description:
-+          Input port for MIPI DSI-1, the preferred port for a single MIPI DSI
-+          input.
-+
-+        properties:
-+          endpoint:
-+            $ref: /schemas/media/video-interfaces.yaml#
-+            unevaluatedProperties: false
-+
-+            properties:
-+              data-lanes:
-+                description: array of physical DSI data lane indexes.
-+                oneOf:
-+                  - minItems: 1
-+                    items:
-+                      - const: 1
-+                      - const: 2
-+                      - const: 3
-+                      - const: 4
-+                  - items:
-+                      - const: 4
-+                      - const: 3
-+                      - const: 2
-+                      - const: 1
-+
-+            required:
-+              - data-lanes
-+
-+      port@2:
-+        $ref: /schemas/graph.yaml#/properties/port
-+        description: Audio input port
-+
-+      port@3:
-+        $ref: /schemas/graph.yaml#/properties/port
-+        description: HDMI output port
-+
-+    required:
-+      - port@1
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - reset-gpios
-+  - ivdd-supply
-+  - ovdd-supply
-+  - ovdd1833-supply
-+  - ports
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        bridge@58 {
-+            compatible = "ite,it6162";
-+            reg = <0x58>;
-+
-+            #sound-dai-cells = <0>;
-+
-+            interrupt-parent = <&pio>;
-+            interrupts = <128 IRQ_TYPE_LEVEL_LOW>;
-+
-+            pinctrl-names = "default";
-+            pinctrl-0 = <&it6162_pins>;
-+
-+            reset-gpios = <&pio 127 GPIO_ACTIVE_LOW>;
-+
-+            ivdd-supply = <&pp1000_hdmi_x>;
-+            ovdd-supply = <&pp3300_vio28_x>;
-+            ovdd1833-supply = <&pp1800_vcamio_x>;
-+
-+            ports {
-+                #address-cells = <1>;
-+                #size-cells = <0>;
-+
-+                port@0 {
-+                    reg = <0>;
-+
-+                    it6162_dsi0: endpoint {
-+                        data-lanes = <1 2 3 4>;
-+                        remote-endpoint = <&dsi_0_out>;
-+                    };
-+                };
-+
-+                port@1 {
-+                    reg = <1>;
-+
-+                    it6162_dsi1: endpoint {
-+                        data-lanes = <1 2 3 4>;
-+                        remote-endpoint = <&dsi_1_out>;
-+                    };
-+                };
-+
-+                port@2 {
-+                    reg = <2>;
-+
-+                    it6162_audio_in: endpoint {
-+                        remote-endpoint = <&i2s0_out>;
-+                    };
-+                };
-+
-+                port@3 {
-+                    reg = <3>;
-+
-+                    it6162_hdmi_out: endpoint {
-+                        remote-endpoint = <&hdmi_connector_in>;
-+                    };
-+                };
-+            };
-+        };
-+    };
+The situation is similar for VSP.
+
+What's your opinion on this design ?
 
 -- 
-2.34.1
+Regards,
 
-
+Laurent Pinchart
