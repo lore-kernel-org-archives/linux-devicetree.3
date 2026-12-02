@@ -1,48 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233957;
-	b=NBdQEqvF+yCCYxFTvRQA7wdwN548FmgF+A39BC/3rvNiWWAayFNFtLcBQJhLHGH29UHn
-	 O7t3kCFtPHTEwW9SNOmyRKa5Z34Rlq0E0GLwLrjWfRK8qaB/pVzjHmoA6Z5mdnLJ6KXN5
-	 nW8H3qz41iBhTvlXietJODBJxZjKa6GO0uiSwamLUHNJdnCtMcS4jSYMkjqPoJfarvF2M
-	 RG3h1UsQO/y9O/Z94McJpSI1bibHNFhJ/YnffJ9w+Hu0/fEntgfCATzkPE5Q+qQ2EL8J2
-	 k+9DJ3Nz/EftRAZJKl4yGJ4MAuN4c4moXiAMxR6Dt7E7eDkp6zr9CgTuhUIKnXxkS2Q==
+	t=1796234212;
+	b=I+NEqHjI30HZD2Azf0SEZ0tQ09m9lozKCXTTFaWewpO/KD0ahYZ1iDVWpL06zuW1gwb/
+	 vyTOPhExAyJw5ILp1vxRUcIutDl6TnJxNdjE2LW4k2obu0ZdG2/ltRA1nX2HsPXhTIeze
+	 os5kGseBzq+j5oxPfRb2m8IUxlBxoMXUlUtTj/WImvO70QwWFOCd8/l8yifyItUAU7UWT
+	 L9P2SsT9k0ax1xdZ/f4fU+so4AFqSg/zfZ4t5lgV009FFjDmP1RPyw8iWXMGa3k32Bh/4
+	 DPoEjeRCLvYuol+WopHZgjky3eLOWZu7HqM7CUG2nevIOztgu7TiGAwH784s/7sNQAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233957;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=nFAOErAt3PBdi6X2x7ucuE6rFVbaFJpegAlbnCglC+Q=;
-	b=O0qAy8ISvLX5C35vMJMQ3SHGM7LEahKmDyB3dcHUZhyF+noH9/Blyb6jEF+Lxw5Sy9kP
-	 l6o+JZpp7cupn5i7OE4Il1Cgx3e+d5hQWD118OPGzFui17TLwo1nnqHoPKBOQu23CNHni
-	 UAo/5+48uGQ/B7NnOnq4+7KfzI43wuzJFbes0hlWD1l43gX70f3+9uzsqgWQPeC3C3Kxf
-	 B5x7ay7Rv+Ydjwc+dh0bDAfoq26C1YvZKbQsWdEF+GFsMvOocwgtuqXGTFxqRn9KfrgMo
-	 siwgGIbZE5Vs+NVu6ADWbneAFnRlrxBB+HyYnjYa2mUqb1a9qjOnO3iXizqNyCHRXjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234212;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=a+9NtUzcNgz5bP4rewu+U4U8S19Yz2gff/r7Jv4EpOA=;
+	b=xsbNZGmZ1PGJq4W2Z6UcoW1TIOkdEsPHVSep42zmA9HPoTGaJvz0ScKCcEBx3w/bq+RZ
+	 Xi/hgMRQrc40WiW3ZIWiHXU0sWfhgj5DNYXVDcZtSFR0c/+WYF5TDI0g062OueNcqORJ/
+	 y+5RY/K+UoqQPVhoNu4Fwyk269/YZtgTuNwy6U46QmhF5RL7GI9SWSIGoMQ2INOUyPgJG
+	 X0LKm3nd3NElYGf1u0OEbRCCXDyOOnvUtFNIlAR03EhNFA8+VwOwT5kFeio2UYSi8JLEE
+	 yz+ylUdEy9w9kDLPWaVVocJzGNtTItA4NtmyCo55hWmf7kG+OieTVn0+UA/4ox7dF6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDmGpqo8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MoSFQ6U1;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6270606A322;
-	Wed,  2 Dec 2026 17:52:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11597606A322
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 17:56:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11597606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDmGpqo8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBDFD1F000C1;
-	Wed,  2 Dec 2026 17:52:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796233957;
-	bh=nFAOErAt3PBdi6X2x7ucuE6rFVbaFJpegAlbnCglC+Q=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=DDmGpqo8erym+x2xKu9Ps0Z8hVslZ4WMC+Y/tn1psdR+xunACXJQ2C3bTDpyYsXot
-	 XllFYZDFYQf0TOxmocgu4uxSVmEMFZgVlWGo6X1lDBeL/GzCksMGxQlIUvxUq01OEv
-	 jCbmxscZRkH5l/xYCYTzQ+hipQ9I+MqfHbMEirJTSqiy6EypK7QWYOSKBy0kDj/WWw
-	 Svr5P2QwfyOdM7z6AmVqh0FCg5xNHqbQGgldUaVuSx6JIps/Il2nycBZTMHtXGorDl
-	 a96mjqy/qQENPnS/6N4D+qHcCH5BXx581NTbLs8w0UXRgkiSEkK3djFIcQSIwRiCcR
-	 Q4FYX7Dsi/fxQ==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 14122355D32B;
-	Wed, 02 Dec 2026 17:52:30 +0000 (GMT)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MoSFQ6U1
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c4d28f75d62so2279094366b.0
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 09:56:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796234210; x=1796839010; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=a+9NtUzcNgz5bP4rewu+U4U8S19Yz2gff/r7Jv4EpOA=;
+        b=MoSFQ6U1JtiT9m8qcl1sujwiBPfCHVRO4cJNlLCnpvfY3dw5c4PLtKfZ71x8bGgD6J
+         YZJKFp0i1wDaMLvsgyTAme+ge7KgQDFnP1lT/i7jcLpEfpLBebl9g4H6UVMUGduQd4vL
+         CtgtLpxg9VGj9/5g7WtpJCEGEevK0mvODjiPOj9VKkF/4gOJon7PGJcIqDRQAwPODf52
+         y5lpudQ2KFN5a3oYVC0ih1h8cD++JqPad316zriT7iFzeboy28djuHVL1ZYYmt6Zsy8Y
+         0DYm9kys2oPb/GTkqxKaELLz6nXSRWmAZFjxD9uY9jnKm8AV8tEKBL1oyvKrqD6EXkGc
+         mhtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796234210; x=1796839010;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=a+9NtUzcNgz5bP4rewu+U4U8S19Yz2gff/r7Jv4EpOA=;
+        b=U9hSK8LkTr1wZQcvZLyvOF8tKl3X25l6X8Ete5J1POekGciwV7yWspcRUnjLWuq2Yx
+         Lrp2bRFz1hgqPR37vTtCPHLg4Fv5Oeb8KBDW6E6pAZIeR3xU9ThLZtQsdsN1mkGPBvA+
+         sy4Tt9TBLARDLAKl5P5CXRu6UXttluhj+sYQQOZIpR8kzk9jdTxoMtYusaGuwzLuqpqr
+         /mr/UKMkbCFz88ZEMGgkNmEtEC4Tsq4Xn5h5LD9i74EVOmqyoi5gyJgyzUDx7RjKWWRs
+         BoCW30tlprNtIjg3fuKrSrLspjsjuafJAy91HLH5mBBe9kmZcbNp6nhzugTAPF2kRw+W
+         kBig==
+X-Forwarded-Encrypted: i=1; AL+hErHmk7ZDev0VWFyly6rPJPk+bAI4ubczZ9aj/u93Px9sWkZKJVyUvqYvi4T6+t+m/BbyWSqTGbEHfDJz@vger.kernel.org
+X-Gm-Message-State: APuU4Z/FYGR9wVXNHroUXP967AkDabVysI3zgXt8NKIHtFA4q9Sn01j+
+	QsScMpPc+1Kp8C/ESZU+qcR2iLWbOnSnLjMWUvGOvF9tToEJr43AND7G
+X-Gm-Gg: AZFdTZcabNI0hrhYVZe2o7T5L3TjJkx5uMInnRlMmG3vGSXGBX8AGUo7jULNJlx6FOW
+	uQV8JEicsrgwoj6n/jymYHnlXpEbR5pMVqI5QFusXls12yUkB2DTB0YQabxXwTaMoo/N0pD9daj
+	txN835duINRScTRHmoWqZUSqt2ZDd/0FBMufEqorcs2JmBp3tWQacq0CRwLGe5RvjBdQlp6EkCK
+	aMjRJhySL+dD1wC9Oh9F9COhNS2RaPcgmC1RsZ9vlRB2/Vka71YxO27exXnnsSmuotwzB2xNodw
+	tTp6ZK4MW0AInasL0gCMl+d3C7xK7WhKEC4aYv0whwTD/v31Jsdsy3oa6R+u6kHFOlJMtk84qEx
+	8XXU1c31IyKlTKpegsZ1p0ZTGfQdeY39n65/z09zzfm37fEjQvEyUVj+Psww2pFqvPC/8qQCGEK
+	Lmw7MVAuSY8QcoP+E8dVIbYzdXar3emLuAsI7QT7LqcHU89vfeYxa05HJO0/+dpz66HYuQzFNFT
+	fEW7w8tH2ziF3DOnpMr/j6jRLMJqdeMq20N6Xbt4qCynL8COf/Z0GtCExtkjL2JhFIwcY5C3gH8
+	S9X4BJbRJM1HzB9CmbbMCSoshYg35lgj4mhqp7we748W
+X-Received: by 2002:a17:906:694f:b0:c50:ff1c:22be with SMTP id a640c23a62f3a-c513aace676mr2532567766b.16.1796234210430;
+        Wed, 02 Dec 2026 09:56:50 -0800 (PST)
+Received: from crispy-cucumber.local ([79.133.247.80])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aea6e29sm1349184966b.43.2026.12.02.09.56.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:56:50 -0800 (PST)
+From: Erikas Bitovtas <erikas99876@gmail.com>
+Date: Wed, 02 Dec 2026 19:56:15 +0200
+Subject: [PATCH v2] arm64: dts: qcom: sm7125-samsung: add fuel gauge
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -54,41 +92,175 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] dt-bindings: sound: qcom,sm8250: document widgets
-From: Mark Brown <broonie@kernel.org>
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Cc: srini@kernel.org, broonie@kernel.org, lgirdwood@gmail.com, 
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261202003154.1321334-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261202003154.1321334-1-xiaqinghuan@mail.ustc.edu.cn>
-Date: Wed, 02 Dec 2026 17:52:28 +0000
-Message-Id: <179623394875.888730.8284371371506854582.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=804; i=broonie@kernel.org;
- h=from:subject:message-id; bh=P7vv7gdcYygmNOURjtdjRLOTuG+yYHKMnWRq5i4RqNk=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFou7q6Ms6PNbU+7Lqv1nEnPYnk0OXnH0dWZoeZLe8v
- qlVY3FCRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACay7QEjw4E/uSnThFfdFv1W
- wbAhadHNrx8EDN7xr3ma/HypwInLTP6MDEc+8FjWpcgmR9Svijx6T+KhoNIul8SIK/OCvMw1e13
- ZuQA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Message-Id: <20261202-sm7125-samsung-fuelgauge-v2-1-4a8f2977d50f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WPzWrDMBCEX8XonC1ahci1T3mPkoMirRWFyE71Y
+ 1KC371rJ9BTLwsDM/PtPEWmFCiLvnmKRHPIYRpZqF0j7MWMniA41kJJpREVQo4tqgNkE3MdPQy
+ Vbt5U9plDa7WRtkNtBcfviYbw2Kq/Ti+d6/lKtqx9b0ei78rM8rL9IfmDDYgMtC1+SvD3AC4aM
+ G3b6b3rCK3tZ1x7ziYT2CnGUPpmpEeBLcxHrOBLyGVKP9tEDqyc95r9/2tmBARy1tEgpdE0HH0
+ 04fbBGHFaluUXzUN6zzkBAAA=
+X-Change-ID: 20261121-sm7125-samsung-fuelgauge-a57c6a0c916c
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ Erikas Bitovtas <erikas99876@gmail.com>
+X-Mailer: b4 0.15.2
 
-> The Qualcomm sound card common parser (sound/soc/qcom/common.c:198)
-> reads the "widgets" property via snd_soc_of_parse_audio_simple_widgets(),
-> and qcom,apq8016-sbc-sndcard.yaml already documents the same property
-> with the same wording.  The qcom,sm8250 binding (which also covers
-> sc7280/sm8450/sm8650/sm8750 sndcards) never gained it, so sound cards
-> that declare widgets fail dtbs_check with "'widgets' does not match any
-> of the regexes: '.*-dai-link$', '^pinctrl-[0-9]+$'".
+Samsung Galaxy A52 and A72 use Silicon Mitus SM5714 interface PMIC,
+which includes a fuel gauge as one of its features. Enable GPI DMA and
+I2C controllers, add battery bindings and enable the interface PMIC fuel
+gauge.
 
-> +  widgets:
-> +    description: User specified audio sound widgets.
-> +    $ref: /schemas/types.yaml#/definitions/non-unique-string-array
+Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
+---
+Samsung Galaxy A52 and A72 use Silicon Mitus SM5714 interface PMIC which
+includes a fuel gauge to measure battery state of charge. Add device
+tree bindings for their lithium-ion 4,500 and 5,000 mAh batteries
+respectfully, enable GPI DMA and I2C controllers and enable the SM5714
+fuel gauge.
 
-If you do end up redoing this note that there's a description of this
-property in audio-graph.yaml that should be used.
+Tested on Samsung Galaxy A72. The driver reports the same SoC and energy
+as on Android.
 
--- 
-Mark Brown <broonie@kernel.org>
+This patch depends on a currently unmerged series for SC7180 GPI DMA:
+https://lore.kernel.org/all/20261112-sc7180-gpi-dma-v1-0-2a8eceb49563@gmail.com/
+---
+Changes in v2:
+- Included additional properties for batteries. The values were taken
+  from vendor code (https://github.com/LineageOS/android_kernel_samsung_sm7125/blob/lineage-24.0/arch/arm64/boot/dts/samsung/drivers/)
+  as follows:
+  - battery,low_temp_topoff -> trickle-charge-current-microamp
+  - fuelgauge,sw_v_empty_voltage -> voltage-min-design-microvolt
+  - battery,full_condition_vcell -> voltage-max-design-microvolt
+  - battery,recharge_condition_vcell -> re-charge-voltage-microvolt
+  - battery,max_charging_current -> constant-charge-current-max-microamp
+- Link to v1: https://patch.msgid.link/20261123-sm7125-samsung-fuelgauge-v1-1-edcdef00a6ef@gmail.com
+
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+---
+ arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts   |  6 ++++
+ arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts   |  6 ++++
+ .../arm64/boot/dts/qcom/sm7125-samsung-common.dtsi | 41 ++++++++++++++++++++++
+ 3 files changed, 53 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+index ecba5be8164e..33ce9e454017 100644
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+@@ -15,6 +15,12 @@ / {
+ 	qcom,board-id = <0x22 0x6>;
+ };
+ 
++&battery {
++	charge-full-design-microamp-hours = <4500000>;
++	trickle-charge-current-microamp = <225000>;
++	constant-charge-current-max-microamp = <2800000>;
++};
++
+ &rmtfs_mem {
+ 	reg = <0x0 0xf4f00000 0x0 0x202000>;
+ };
+diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
+index f18d03de1585..fef0db054e1f 100644
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a72q.dts
+@@ -15,6 +15,12 @@ / {
+ 	qcom,board-id = <0x22 0x5>;
+ };
+ 
++&battery {
++	charge-full-design-microamp-hours = <5000000>;
++	trickle-charge-current-microamp = <250000>;
++	constant-charge-current-max-microamp = <2700000>;
++};
++
+ &rmtfs_mem {
+ 	reg = <0x0 0xf3700000 0x0 0x202000>;
+ };
+diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
+index 59ef4921f31e..a90e3b3184cd 100644
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
+@@ -22,6 +22,14 @@ / {
+ 
+ 	qcom,msm-id = <QCOM_ID_SM7125 0x0>;
+ 
++	battery: battery {
++		compatible = "simple-battery";
++		device-chemistry = "lithium-ion";
++		voltage-min-design-microvolt = <3200000>;
++		voltage-max-design-microvolt = <4330000>;
++		re-charge-voltage-microvolt = <4310000>;
++	};
++
+ 	chosen {
+ 		#address-cells = <2>;
+ 		#size-cells = <2>;
+@@ -379,6 +387,25 @@ &dispcc {
+ 	status = "disabled";
+ };
+ 
++&gpi_dma0 {
++	status = "okay";
++};
++
++&gpi_dma1 {
++	status = "okay";
++};
++
++&i2c4 {
++	status = "okay";
++
++	fuel-gauge@71 {
++		compatible = "siliconmitus,sm5714-fuel-gauge";
++		reg = <0x71>;
++
++		monitored-battery = <&battery>;
++	};
++};
++
+ &pm6150l_gpios {
+ 	key_vol_up_default: key-vol-up-default-state {
+ 		pins = "gpio8";
+@@ -421,6 +448,20 @@ &qfprom {
+ 	vcc-supply = <&vreg_l11a_1p8>;
+ };
+ 
++/* External pull-up */
++&qup_i2c4_default {
++	drive-strength = <2>;
++	bias-disable;
++};
++
++&qupv3_id_0 {
++	status = "okay";
++};
++
++&qupv3_id_1 {
++	status = "okay";
++};
++
+ &sdhc_2 {
+ 	vmmc-supply = <&vreg_l9c_2p95>;
+ 	vqmmc-supply = <&vreg_l6c_3p0>;
+
+---
+base-commit: 368dbf53b0d21903f0b6d13a223c0a40ac7c2da8
+change-id: 20261121-sm7125-samsung-fuelgauge-a57c6a0c916c
+prerequisite-change-id: 20261111-sc7180-gpi-dma-a77963d9e1cc:v1
+prerequisite-patch-id: 70dc64e33232cae6744eeb11e8f53e099eb49c1f
+prerequisite-patch-id: 1ba00e1d0ffd80fa49f64e8b627ab07ce9478e74
+
+Best regards,
+--  
+Erikas Bitovtas <erikas99876@gmail.com>
+
