@@ -1,99 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.27
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796245468;
-	b=w41BSai7SnJt7ly1AmAtgq+E+kjO1paNJPa0mnKxIcKx1V4I3T4b6U4gpR8IKrumjsm2
-	 vih42fDbFHf3S16whaim/VDlp7D5WlgDjj+mb+Gx4FNJfEuQ41DAuoQ9zPUz5qiHeOiVk
-	 9gJVM/AL3DuOqp8mPeMBfCMKgPxyD02AKtGtV8gNVlOWOixDaYvgRT1u8YpgptTfQqe9r
-	 +v82jql7a1yuh+f2ZuKGyq/jRV2f1B3bhu1bSW8ZMkYIVHYkuaFq1aIQMdP1foFDD8uUh
-	 QHxKloZuTSuCXJZJJIxFMghmRGtyryv3NVr3Q4YZyRcT5xaDNFSAW6NkSZI4wjqp1Jw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245468;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=8Micpr4fLWJYAWH7eLqiMswcsLh0hHCxCDO0VILohCQ=;
-	b=nUG0C0NmarYX/n+8GSIxQUqXB18Fl+CpiI3JsmDCIn9XUKom9uXpJUPSiuur5yOQL6G5
-	 hqJQgqQXyJ6xnDG7Gj5j00PWMLQSFn6mLO7sy6UE3Y2zRc9vZKTf0DmDg298YBoMsocN0
-	 QpudU6Rfa1D8b6+RU98qUVYsc01/Tf/wXB1HWT19k6UQoPDRRvu/DGMSrQr2VuPTZe+9E
-	 rVtK/8AVbZk0DKnBGqsi8nUt57x4Tmi91C56MBL5piZFi1BV24M+bw35Smedh49SWJdXu
-	 fdZKhKSiNxRNuIcnTJdVH97xNmkR8XHH9yelqGlXg/wbsM/PQykjbZJCjEBdxgKaN/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=EP0qEJpI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.27
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011027.outbound.protection.outlook.com [52.101.70.27])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796245775;
+	b=Qob2ESa/GA3aznyNm+xi/mQ9QKL2zFLnXjhI7bjQNxr1lsz2Ok1NbODVXwnaGu4nuuTF
+	 myChf23txyYbUrhXpkj4l1tSBX7kXNNopylWTCwYPTpDptPGs7yAnoLuqtEM4QiVeOF3X
+	 +9R6hPGNW6uvK2fmzobWLkmNc682b9VvmNsDhSTDZZllkhytr1aMBQIohUcXO+1xYPmJZ
+	 tSD/dz7rHRa2QdmPdFpFsAtNHxGRr0fsCfPsM0uffo3qBSdvxEl6cPUJJtVj3268XCg/N
+	 pLZQ/Pjwdyj7zwIxOqZNwkCs6NIndl1pNdpw20b44/oZ3Vv/dKFmp7MGsZjskLz4Y+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245775;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=2Gh/cLbLF6z7fOTUImloj1AvJL992tuOGE9TJwgZ/UQ=;
+	b=1vRocsUqzwjJRQ9IPcz45fHTSK5toW8fn8j3f19VSaqbOfrL2t36morAqTHWpnlDikS4
+	 em87Scnvukg5D64Vp+KXtiTwCTaC268rsp7uWs7UeUs8vHi649SOij3paUTGGOWzw+5TE
+	 A5Vm0SYxJleiRh+PnwNp65i3WR5rjZR8JPkbwdRwDPh2W8+rJ0mBEQVX5SRlhMCo8HOLh
+	 +OEGD4LJkgVgwtwS+9ZbRUcf1wwPsMjtH025GZv2FFw2aDQOgJbLIACIufmbB6XjaxtUf
+	 UDDLbLOW/0q8SlUTotiX4Nv5k9s0EOB8ikXiTj7mbMSQW2JeHUKVxMwcjFFRfXBYfoA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ovTrkQoO;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F0A7606A689
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 21:04:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F0A7606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D3D606A32C;
+	Wed,  2 Dec 2026 21:09:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0D3D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=EP0qEJpI
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KBTh+TPi4WeGzHdUCK2rUUjbpVz0Y30XNrg1Lk/aMc4iLXGUA4Xi1qdfxb+ti45kyl0zzDQj9UQ8b37s7iA7CislrjHvZJbQPnFROYZFUUJ3/YBPOoXYXlUAPyQsMIDJ0TYPEYnbHGGS2HVUiQ4xnFDJgTI3LdEp7/wzftEnUsFMNTqHJLrrc6xYNWGaBHAKfOrCsztjV++2ToiFzrH1VUQSK+kNpsTvdUE8bWpehgZ+zHCbgIjKb9PsboLRqJmyc33Mp7XrYCBWIzv2i3rBSi2D4YcZP4yoWgjjRVNQg7YPBP4RliOJ0di2qZQGxxTlGO1eoFvXzI/BysSLw9FhNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8Micpr4fLWJYAWH7eLqiMswcsLh0hHCxCDO0VILohCQ=;
- b=sMLshRtubSv1maCi4eYLQ1rKn9BwOhxB0/V+pxinDjGimF7n/PhSH1oviOFDVWpQe6kCgVmrpQEsmmHjOYc43CUvMtxEIxlo6JuN4RV9ETrjoluWSxT0RbAF1u9/jrzdnLFPb47T791ANWwZ+WSWxmjS7QT4Gak2cPtXKfGfb/befv9cTbJADd5EtN0hcHzory5SvI7BB98yKZk7Fl/c59SohbNUezCp+hgK7/WmiuGzgSyh7hZu88nm8ey7QDHoqyN4xZxQK5hDShFPaQk/TnUYYGMJbistptgxC/qA6UnGbdtS7kiAdJhNC6NYerhOWRD+JujkULjCyqBIDBg+Lw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8Micpr4fLWJYAWH7eLqiMswcsLh0hHCxCDO0VILohCQ=;
- b=EP0qEJpIaK4ZHxgVJopqTsSgv418HTs0pvCDvJm29Xc1g7O0MCQRICshjEOQDdm8txUoCe4gffm1tkJt5Alzx9nu0Sl41WQdy9UZUXqVk4AEmQR/6gKaZzJVkx8opK7b3eFyAW3lqzEMn0luOZEr2UOPg4yOLq0QQ0W7n2gZQZoHtDlg1FcJmcfrfejeWtb/IGZeQvBoerpVKsWRzJPm9ekEWYbhwC8Q+zJwHfRfyrxcfraGITPyP+weeduyy5NctolCxx0wSNavkTCXdI0m5EpXfOJKWSRI9e+dTnn1RlZSSTsLPaqwc6T9poI/1Xn9BIV8Zh/1aD60Rb6vdiiRMQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by MI9PR04MB637574.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 2 Dec
- 2026 21:04:25 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 21:04:25 +0000
-From: Frank.Li@oss.nxp.com
-To: Sascha Hauer <s.hauer@pengutronix.de>,
-	imx@lists.linux.dev,
-	Ioana Ciornei <ioana.ciornei@nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	kernel@pengutronix.dd,
-	Fabio Estevam <festevam@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 0/5] arm64: dts: ls1088ardb, ls208xa-qds: wire up SerDes lanes and SFP+ cages
-Date: Wed,  2 Dec 2026 16:04:17 -0500
-Message-ID: <179624541408.26765.6989599615887838473.b4-ty@b4>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261127104820.1990733-1-ioana.ciornei@nxp.com>
-References: <20261127104820.1990733-1-ioana.ciornei@nxp.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: PH7P220CA0003.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:326::25) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ovTrkQoO
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jfr3v3ct8zKmMt;
+	Wed, 02 Dec 2026 22:09:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796245771;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2Gh/cLbLF6z7fOTUImloj1AvJL992tuOGE9TJwgZ/UQ=;
+	b=ovTrkQoOe/+1G4sZ2eCqB4b6b2r+iVrTctAqyI17uGSJcuH/VkeSdVxOKJo080lZG0XB6C
+	4OiOf0xzjN7NJMWE9Y5GM0nyCckr5DKLSkR5REvIHrPPEL0d8iDSPZx78uD4O4TcnZQX3E
+	tU/3nKqQMcG+PKtgl88FZCopd8mqnSjwT2XZhbA4TV5PE3SIlP80fQaR4CtQc51d1Ndcr+
+	kjR0/vrrUnVcaIVDlgEiYBnH647j5yRWqJnMlUD8nnoPDbOxM+6OHuMyzDKkcjalBO0vO7
+	O3xsoNAnfYSRJ98Sx9/bM/b42xQrNp0pyOz4t/PbLmpYGR/3+BckidxuCaYAzw==
+Message-ID: <e96af57d-1c17-4530-9f75-2ef69e441f49@mailbox.org>
+Date: Wed, 2 Dec 2026 21:15:34 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,103 +62,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|MI9PR04MB637574:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 262bec5f-2504-4cfa-9cf4-ec26786b4cf8
-request-id: 9a3d257a-46a7-4827-11ca-08df50b7d88f
-X-MS-Office365-Filtering-Correlation-Id: 9a3d257a-46a7-4827-11ca-08df50b7d88f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|366016|376014|23010399003|1800799024|11063799006|261009223027099003|22082099003|18002099003|56012099006|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	/XU3UPe2rCyXBOCDG3kgIqWRMrhuGURiE09aw/jq28PFvRYYigMgrsWhwPA+g8+uWt1DF87Mm+8sYHmAsqptt2Pr7dtDXXDPak2V1EiqRyEy+mmIkkEwTIK9Bj9z25Cy/6ZKwFl3/9rrU0QqD6nZeB6RatIZfbxev1o+11mgaBsFSGaux7UyrDbEkP2b8rwZpPe6bcT7+kjCSkjyvp24Eut1kPe8gnwY2u191ErvzUWwkgDDU/qb4Bc2ULjEtd3q26M3DplEO46Ot86RVNr3Pt/6Lu5pmsYAO6DdNqvU/Nz5zD43ZE9Lj8pYZaGk/Y3dnbwz/1QWnROYrWpiOSVdnf5bM04TXzXdyHDcWlaK103dyTqzXgLuHDZaaRRgUvIVbSJDswrRI18/Ef3QLhkn0OVK51Jv6folc+6E5qLm8M8ZJebzWiAmlSN9bRI6ZzQKycjs2eH1XceNJOzZrjAjIp9B+0onNHoSfv2owRz46u1ckRdJEEgMI14k0E5zdYuLcY9JXoLvRyUAM1ThyKxB8qjyXJpPKVq9LqmcKcOyX3TDQvxLcyPU2Td4gagSXtMTX62VR7XTzfkll8XEkSbRwZyQ36+u/L9jQhBdvzvPIXueLvxHX+HhuPLJeW0NUe5nAKIWkVG8doyLtyGOuKpUzLGuqcw06j9K3QgDZIpU2M0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(376014)(23010399003)(1800799024)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?a1hGTHBsS3VmS1BRbG1pSE96aGxVQXJhZ1MzOERYYUNpYmx3UWZIWFhiNW1W?=
- =?utf-8?B?ckg5SUtLV1Z2VHFrQ1pBZllJUFNDL3ZIaTZqRThyejlFbnJvMm9WSW9KZURS?=
- =?utf-8?B?T05YSUw1czBHSG83NS9tMlJZdlp4T1FmYUZNdzJNU0M5Y1FwelpUd2c5elhB?=
- =?utf-8?B?OGtMM2dSRVdmeEdWdEpmd1BjVkNPb3FzelpHY0hzcGhYcnpweGRBeGtiWUNj?=
- =?utf-8?B?LzZEbktabmdjY1hYby9VYVFzNE5YWE52ekFDaWtBMk9pV04wdlQ3MDVGcXdx?=
- =?utf-8?B?dXcrU1JPZi90Z25LeU1vbVY1ZWpST2I5Q0svYnJnd0U4K1NWWHZ3cXl4b3dF?=
- =?utf-8?B?d3AySWFDTzY3UEtvdHd1dWxaMnBDSXJJRnMyc0c3VzczdHBtOFp4Qm84em9a?=
- =?utf-8?B?Zi84RUFkbStLOXlES3pTUWxKcHNkYU9wRXVhREJBdklzcTdtUUlpZnV3R0dT?=
- =?utf-8?B?YnBjdm5scGJVM3hrMjZlN1I2dkxMdXdWTzZlMDR3UCtTWnZhdVpHVVZwRlNL?=
- =?utf-8?B?NDNCTTIxZkU2VzdKMitmdFlOS2pwa3lQKzF5OUZRbE9hTmV2T1dYczQwOTR0?=
- =?utf-8?B?MTlUcnArNGtpanBYdXp0S2x5bTdwL1lscGFvUzBzQnoveHRVMGE1YjViYXJP?=
- =?utf-8?B?RzVxaWJTdEwxZmxhaStGMVljV1Nwa1JBUm4xcytqS2ZmalFMMmd0Ykp6Z09s?=
- =?utf-8?B?SHNSZ3k3K0xaYXJxb0Q3N29kWi9vamM3S0hVelRocHRpamptenFnRVhNUkFk?=
- =?utf-8?B?YURPQVNwQUlRaXM4dTFSTXZsaERPNUxVUGs1cDdMRDZrU1lYejkyU1k3dkdW?=
- =?utf-8?B?Y2k3VFZTUWw0R3ZzZE45M3ZKUTNZdFFOM0U3b1ZBSDJZTlMyRGhXV2twajNK?=
- =?utf-8?B?NE9iVE5RdmFoUGJSSStSNGp6TXNlcVJLQmZ1V25kZEVqd2YzS3dCZ1d3WG1z?=
- =?utf-8?B?SUFrZHdWb0tkQlgxalhpTm1mZmRKRWdlUkp1bGhmSFM0eUdmQ2VZTmV3c1pt?=
- =?utf-8?B?cWt6UXpqSVh5MUlBbHZPdDN5blY5Q0FlV3dFenVwaThkVkJWNjZCdUc4SFEz?=
- =?utf-8?B?N3VaSGFTd0dtZ3JTY0t2NTdwdE9CcFZUOUhoTkI2YmJKZTBOOCtCak9jODNH?=
- =?utf-8?B?cm4xLzBoUW4rRjQrWjhhQnNtd0Joc1hwSHFtZFRJZ3FWejdiVDZwQ0luM01x?=
- =?utf-8?B?WVZYZmJ1SGVJVzdKcTJXOE9zVmd4RkNWYmY1c00ycVZGaXFjMHFGYldHVjBy?=
- =?utf-8?B?WDVIRU9QbXJDbVZrSkxxTUt4NFEvZGt2L3FOZHRBdlYyMG93Q3RHTXltc05s?=
- =?utf-8?B?Q2ZhVDhZMGFLeklYV1hsSmN1RXJuaTllcldyZ3NucG9NU0FxS0JudkJqcTI2?=
- =?utf-8?B?elppMC92KzFORUhVSEIySFlzeTU3cmU4eGJ5bXNBVldOOXJsbW05VzdaZmh2?=
- =?utf-8?B?OVJ0N1pDS0VHNDVKVzdyUFVhRnNRUXJYRGs0dTlvZjQ2cm13LzFUWm9qdXFG?=
- =?utf-8?B?cTNubWcwcEhZSVg2QmZRNHJMQ1RScDBQemdNNVcyUlVSQ2lSUWJIRG9pNHp1?=
- =?utf-8?B?bVpVT2ljaGdqODJDSVprakJRbE42bGtiQkptV0ZkaElyeWtUa2hzRWdENjRy?=
- =?utf-8?B?aXg4Lzl1UXVGb2FRODZVcVl1WDZmVkVPZXZiUER3R2JLdHNQYUpHZzVKcVM4?=
- =?utf-8?B?T3dFaHhycEY4Mm9ZQzdLaEFqMU5xMUdTNWtaT3NZb1ZhYjA1RTJkVmRXdldl?=
- =?utf-8?B?NzYxY00xWjJQVW0vb3ZVYS91NmY2SGgrTUVBcllFd1NiZFZia1h1MDFJRWtI?=
- =?utf-8?B?QUZZTkFPR2s1WEJ2ZzArQ1RxcXhsa2JWWmM0TlBYeHVGN2x4N05qSHVWNkl0?=
- =?utf-8?B?SGlDVmtUeUt4OXdOamhUNitxeml0MkQva2N0bERWWXBsWWZWbUhuNDAxOVNo?=
- =?utf-8?B?SG4vQ3lhc0J2SWZaRE1mVjdYMUVRcWRmRk1rSDJZVFA0M05oSXB0MUhJdXQy?=
- =?utf-8?B?ZXBIVWduVTdMZzVGMDcxSnkvS3RmQVhEc1FsR29MOEZiUTRzTXZodHZ5K1l0?=
- =?utf-8?B?Z3dncnRHV0NiYnBJSU82cXM3MVllVWpKRllpaXpkM0Z1MXZmaWpnaUo5U25W?=
- =?utf-8?B?YWRvUk9haE8rQzhlaHR2Z3l1V3BvMmYwblN1QjNKa2JMcTlTRGJLTk9ITHV1?=
- =?utf-8?B?Q3Z2S2lnN2lCU1p3YWlwWmtDdklqUVNJNll0RVYxWTBFK0VJY05ySTBEeTBZ?=
- =?utf-8?B?RnN3M3pUMnFzQmc3RDFnYnlUZjJ0UTEwbEFOaGs0Y2xBZVVLN3VXYWhDbFpk?=
- =?utf-8?B?TFZpQUdYbVBZcHNFMjJmOFJURWZWY3k4TXBjZUNYN2I4RnRia25qWUNVUi9m?=
- =?utf-8?Q?DsjtGlzVQ+Us6eT/0ioYSvvk8WdgpytcVUgP1?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9a3d257a-46a7-4827-11ca-08df50b7d88f
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 21:04:25.3098
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: IAk1Uk/w63AWPUZlqFhVuwJn6XLc3ph1h0Pz6nY8YjcVW7uqEF5sfz496alEaUD4eEVvP07z+j+QwqUvhlzjlNHVLU37yys8guWicrb2JIKhz/0YRIij6mMfFsuyShzn
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9PR04MB637574
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] PCI: rcar-gen4: Set SRIS mode in
+ rcar_gen4_pcie_common_init()
+To: Niklas Cassel <cassel@kernel.org>, Rob Herring <robh@kernel.org>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, devicetree@vger.kernel.org
+Cc: linux-pci@vger.kernel.org, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
+ <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Koichiro Den <den@valinux.co.jp>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Magnus Damm <magnus.damm@gmail.com>, Manivannan Sadhasivam
+ <mani@kernel.org>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+ linux-renesas-soc@vger.kernel.org
+References: <20261129154135.277882-1-marek.vasut+renesas@mailbox.org>
+ <aw3a7iOx369PG8Ge@ryzen>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <aw3a7iOx369PG8Ge@ryzen>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: 8f2d362911f831124ee
+X-MBO-RS-META: i4snmka1ja56tgdb9rdszjrc1txfo5tf
 
-From: Frank Li <Frank.Li@nxp.com>
+On 11/30/26 9:22 PM, Niklas Cassel wrote:
 
+Hello Niklas,
 
-On Fri, 27 Nov 2026 12:48:15 +0200, Ioana Ciornei wrote:
-> The Lynx 10G SerDes driver can reconfigure SerDes lanes at runtime, and
-> the TI DS125DF111 retimer driver can configure retimers along the way.
-> This series updates the DTs of the LS1088ARDB and LS208xAQDS boards so
-> that they can make use of these drivers.
->
-> On the LS1088ARDB, describe the SFP cage of DPMAC1, link all DPMACs to
-> their SerDes 1 lanes, and describe the TI DS125DF111 retimer that sits
-> between lane C and the SFP cage.
->
-> [...]
+> On Sun, Nov 29, 2026 at 04:40:52PM +0100, Marek Vasut wrote:
+>> Except for R-Car S4 variant of this controller, all other variants of
+>> this PCIe controller set PCIEMSR0 APP_SRIS_MODE bit as part of their
+>> .link_up callback. Simplify this, introduce .sris_mode flag in driver
+>> data and set it for all but R-Car S4 controller, and then set PCIEMSR0
+>> APP_SRIS_MODE bit based on this flag in rcar_gen4_pcie_common_init()
+>> already. Removes one read-modify-write round. No functional change.
+> 
+> Which clocking modes a controller supports is a property of the SoC,
+> but which mode (Common Clock, SRNS or SRIS) should actually be used is
+> a property of the board, i.e. it depends on how the board provides the
+> reference clock (from the slot, or from an on-board clock generator,
+> and in the latter case, with or without SSC).
+> 
+> So I don't think that per-compatible driver data is the right place to
+> decide this.
 
-Applied, thanks!
+I agree with this.
 
-[1/5] arm64: dts: ls1088ardb: describe the on-board SFP cage
-      commit: 9334bcf3a13641d7f5327060076849c95c91326d
-[2/5] arm64: dts: ls1088ardb: add the SerDes lane to all ethernet ports
-      commit: c96118b5ae1ff88a34208cdaf57da491fdc8be4f
-[3/5] arm64: dts: ls1088ardb: describe the on-board TI retimer
-      commit: ceb794377f8e1a8a1cd7c8ec23d21da06924ba05
-[4/5] arm64: dts: ls208xa-qds: describe the on-board SFP+ cages
-      commit: 9ee074edbd5f518639ef8f0bfce53a643a54c09e
-[5/5] arm64: dts: ls208xa-qds: add overlay for on-board SFP+ cages
-      commit: d149de64d6fe36a9d5a3f5d76e9e96d02a555ac5
+> This is even more apparent in endpoint mode, where whether the refclk
+> is sourced from the PCIe slot or from an on-board clock generator is
+> entirely up to the board design.
+> 
+> We have discussed this a few times before, see:
+> https://lore.kernel.org/linux-pci/aCQ9ge1eROhh9RVE@ryzen/
+> https://lore.kernel.org/linux-pci/aMp0hNnBUwTV5cbp@ryzen/
+> 
+> In the first thread, Rob agreed that this information is needed in DT
+> (although he suggested to describe the clock source using the clock
+> binding, with SSC described separately):
+> https://lore.kernel.org/linux-pci/20250519145636.GA2090206-robh@kernel.org/
+> 
+> In the second thread, the S32G driver dropped its vendor specific
+> "nxp,phy-mode" property "until we agreed on a generic binding", and
+> simply uses CRNS for now:
+> https://lore.kernel.org/linux-pci/20251121164920.2008569-1-vincent.guittot@linaro.org/
+> 
+> So rather than adding more per-SoC hardcoding, I would much prefer if
+> we could finally agree on a generic DT property for this. At least
+> Tegra, Qcom, Rockchip and S32G would benefit from such a property as
+> well.
 
-Sort nodes for patch 5.
+I agree with this as well. I think "[RFC PATCH v2 0/3] PCI: Describe the 
+reference clock architecture of a Link" is the proposal ?
 
+(I need to catch up on all the threads yet)
+
+-- 
 Best regards,
---
-Frank Li <Frank.Li@nxp.com>
+Marek Vasut
