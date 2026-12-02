@@ -1,70 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218768;
-	b=KIIDQNyNwgwKK2mz9+VzyLuV3IQuXJd3o0SWcxspbF9omDsu7CgIdUGo+v7XK++GoMq5
-	 aMj57ZAS3TzaGUdcCN6+1J8GpweHYeG9foKkVv5dV9Hix1ieyaaLS0l9196VfCvVrP1zK
-	 8nGNtcIbU9GafkDzsTEojluMzqHaxVOjfC/HxaWDCwe4dK7gygocOIgear8N75rGNCKRt
-	 G2yPZ6mSWjtv7qYcslCyVEsDWLSVrAnvhy/mK2kELtEKTo7XJJ65nYfCKZHOEQFeh2gpB
-	 EjPJZD38C609VqLb0uQufBxpv59pVOPtbIzmN5lSv8RqxzrTYzCgQfG2hdCDeI3zf2A==
+	t=1796219205;
+	b=4vVYMp+fx1u76rn84RiyDenER8VPh7W/zYqQTsVfO65k/kPNJuWLy/MmLM55XhsSKxUS
+	 PUqqh4A9V/ecQezz4EqSz4YOT3QW0RUQAmyhJ33jTs8UgGZjKFYzmqsTTpXGD3H4r+8+K
+	 bQcgKcXub9be9iXmSgChI4y+iU5Md0zcygpgJZXhKdWgt4L8b2dr+D+PXl8wtBXxEZYbv
+	 Hce+E96XOK0xrJh9u7N1+A1ewfCNYwb3QhFRDsfifNwRU4O6fiN5RpDbL6VSRuZnsk2gQ
+	 aZC7jDOuIENm8l4k1Ceby9CIC3iX2zoOQ6hjTAf2ScRPnY2bMIC06NM4L0/vHrPLzjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218768;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=BXooIMlIURBIdknkgmPv/1srdS0u+WDFWu5gCYWL3mc=;
-	b=Drmid+xKJf9GglNpIrJ7117uUHHjms8sKVOfHRm9Dz7ybaEQEnc0NCkKzQqRBjxNdYHb
-	 W7esrGwO0ou2Th5y3EAWiR57smsWWZEuT/f4QyxRbOCCeziMJoQP74R4OJIyXNqdNN+fm
-	 INO4haeqlKpW8UWgZ7FjLTg06npw2jfzO/EsbLzwe3P65Y29mHE5Fi+IaOVf/QJySNfvf
-	 mY3Fxepp7MsY7QS4WrJgLYpeclS5wtOld696VVdR4Bwm4FmlahasiaGtfjdmZ8I08jqje
-	 xiXUxMwJeBlpd3VnSYQNwLi2OP/YQDGqq2B2NFr9skZl5k4rxoceZYzlZjBZhW/Mulg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219205;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=aIBvQitjuaOK56e4fCv92hTulTmoH4xrfY90ZFrVuBM=;
+	b=G/mpEhrXKorHKUjgt3CS2/cqmRGspH9O9bP0oLSSZ/AzbWundNlE6kvNlx6iYM7oxI3+
+	 8o1cBbfwNGIhd7ziX/TkB/B3kIH4j5uN6fVYJ2niXcbXPdKNYiCpmu5B1A3CjJQ1m6RYy
+	 /aEGEEWa48ZSEtG5RvOpktVPuZ15ZyD4yvk3tyVgqDKgfWCLjrssNa32S44sRGOPvKyVu
+	 HypCjg82lrImwiCI+tUXLCTLAMiYLTM0LYP9ds7aIfL9fs/EAm3zg+V544dEDgbJZlvNs
+	 PNuda2dj1ba5psBRmWnEUqx0YFB7T40JTG5MF08uHH3+/L3r0cFC0LauHjfz5A5oV4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rh46NnIT;
-	arc=none smtp.remote-ip=91.218.175.130
-Received: from mta0.migadu.com (out-130.mta0.migadu.com [91.218.175.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RmnwS3Vc;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PWhQHBic;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB268606A322
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 13:39:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB268606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB5A606A322
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 13:46:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BB5A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rh46NnIT
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ZRNkjw3vKu8QFdmpfDN5tQxTz5jmNHFKVPeuc4OeA/A=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796218765; v=1; x=1796823565;
- b=rh46NnITmIwt0PpwfF6eCjj+tJ/+y1z6hf12ICvVkB6x1WKs2leYOw3NkNzdePMEcK+jXE3y
- zUitMrhCTBHNmAQ+ggrctn8tnIg+7d7mihdW4/mYFAGtl9Ygq3LwYQ11/AQ4XgWVc2DssLx7Y3/
- HbpemHwHaR5nxMj2sa/VGNDA=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id a073a6167f8a4247;
-	Wed, 02 Dec 2026 13:39:25 +0000
-X-Mizu-Trace-ID: a073a6167f8a4247
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 15:39:21 +0200
-From: Matti Vaittinen <matti.vaittinen@linux.dev>
-To: Matti Vaittinen <mazziesaccount@gmail.com>,
-	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
-	Matti Vaittinen <matti.vaittinen@linux.dev>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/4] bd79703: Support ROHM BD7971x DACs
-Message-ID: <dad8730304665b9a8bed56c3b7b5eaf3d58c78fb.1796049052.git.mazziesaccount@gmail.com>
-Reply-To: Matti Vaittinen <mazziesaccount@gmail.com>
-References: <cover.1796049052.git.mazziesaccount@gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RmnwS3Vc;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PWhQHBic
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BPGo8018889
+	for <devicetree@vger.kernel.org>; Wed, 2 Dec 2026 13:46:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=aIBvQitjuaOK56e4fCv92hTulTmoH4xrfY9
+	0ZFrVuBM=; b=RmnwS3Vcyr2TXLn8WCzUf9AiAod6Hd4aSF0XIQf3SPSIBRe0yvH
+	8wDKsS4mMw0j2BZI85K8WdpzMH9PQGERRV+NEuPasXLjS47l9WtuheYojXGMCWbm
+	55hoK5u3T+jEu+bzhJQeebJkPOvvK01NeNPj9vzw+w/t6gmnurwaNl7+7vYLQgTn
+	RU8Y9d5wlzxDJNfl42kbf7ToIORETzaB2vvcw+/400A5sBZcptWGlvuKOzKzisss
+	u3s7O0r0cliszdZNx9WKTkTglOFZgoatjtyh0oywS1f7OEx6oM0FbrDxa4NRD9bZ
+	NmES+by11nBUEFlrJHxfrkUZBWmCtM+3e1g==
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k0bs7v-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 13:46:43 +0000 (GMT)
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-92125693bc6so257857596d6.1
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 05:46:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796219203; x=1796824003; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aIBvQitjuaOK56e4fCv92hTulTmoH4xrfY90ZFrVuBM=;
+        b=PWhQHBicqDzQd8HspcuNmIQTuUizWo0qEDhdDn2IBAk0Tz/dZ6v5a9hZshUGKhE3Gs
+         MGT9YVPYHdjTz8V8WoVQL6B1syWmholKKA1R8VXFVDBu62HspSH1ZGvRRvWoUBjEv9po
+         fgZuqniNQnyGVQ30IO7sOfVMWls+JKTeQ2URo7i3iqZeXoP/s3byXmv3ZLi8gy4OqCAn
+         1b24z8KQYQUs/4ShmVCzHELnCz1ySU5dGbyOapVCv6SAQBfcetnHW7SUGQ8CAo+ol3Bx
+         vWxiw8ciJOm6TBHPyPgC9P+UWr5MnYyXXPr/BNjgi7bzE4IBkd6MheMOmdW/PXRqx1I/
+         LwLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796219203; x=1796824003;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aIBvQitjuaOK56e4fCv92hTulTmoH4xrfY90ZFrVuBM=;
+        b=WCORShsYYfdaotbA/I+cCq+8yaJUavVWEv7yOgO8Ux96KASXi4pfcKBJToO4eQ25Qs
+         eBJZfauNJ75Vbf5LSMiAATJGfV6gkP0/p2Y8dstY/JOYVMe7rWc+yzP1Oli7uPDHnKXm
+         D2nsdy+5MaQsP2rSqgHjDYMyis91MTUF8/bpfN7lrVxPjW8x89MEyafFqxiYhzw+Cnn9
+         4l/4xYRbVrpgAd205N70lX5CF+EZeOxOtoc36Zu32Ch1w1vVjymIxAqfPyBF2SHQpnGL
+         F718G6Y/lUyhH1AshqDihZGbuIeT+1IVzwdkjC8vIt1qA+LPOmITPAYXAIbzMtERMwOq
+         o9HQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYhZgzWKR97v8zhjE+buQFiXsW5GliqK7Fj+VHA98amHdp4uwnlMbT+cR42XMixghQbgtIuOOxdQS4@vger.kernel.org
+X-Gm-Message-State: APuU4Z/hwBElm63shply/lj6Cxkwwh8aPKWl2gpEHtdB3IA69cgY+wL+
+	PrIhVOottmkT30GV2pJzS8sA1lpSYZoBxVCDro5ISzrMBo0BcqIir//Y9Cuca9Mn3puYzsa+MYi
+	YJHyh20Rbey7LU/Tn7x3LiKEqKTePWw83o3aVX+zyqNGd3w4SSwSJNJU4V9a2FDeg
+X-Gm-Gg: AZFdTZe3OZHb61avYliMXbsOjeeQotNrH7oK2nWvZcdefd8FyRsI7UY3bo6g5lJHDMu
+	WzFfanPGORXec49dyKgvNqzuL2n4+HbXGI8ZJxaYGR0R3Md7paEwVHsMkRo+LhkzC9N45f1WfZV
+	WkdISQj2/67+dMjNnjEg5QrjIscTdBsOBcRYcD8vAIfyhAN+EgIxOBXB87agIFXRde0XSo3JN9r
+	rn9a0Ap730YZOifp3wVZKMuwVWDgLXk9cWS5drHh8LEbC8Nuj+8MyjBFR+rfw81Kx4H0tnw0E1k
+	r1dXRC4FcdHcmeoqUDIKxvbFGgkpfbmaLLvwLRI5nyLR/zUOGSLCMUe7vFiMfSdPGTY8OhnUY/i
+	RhVXnQS8k4LjlV3n/urfwuxbQuNQF2QTXY72UUtjN+BCCMZPC2c9z6QoLajKcItXLTt+f2zHD6d
+	oM2hkkjoYZwaB2YD85gZD6IpP74NFQ8TSCtrrIKP13xEKzoJT4hVaOOsU=
+X-Received: by 2002:a05:6214:2dc4:b0:921:3475:4bf2 with SMTP id 6a1803df08f44-92134b9d275mr732188116d6.25.1796219202482;
+        Wed, 02 Dec 2026 05:46:42 -0800 (PST)
+X-Received: by 2002:a05:6214:2dc4:b0:921:3475:4bf2 with SMTP id 6a1803df08f44-92134b9d275mr732187676d6.25.1796219201838;
+        Wed, 02 Dec 2026 05:46:41 -0800 (PST)
+Received: from hu-ymg-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9217fcf5b5csm195957216d6.16.2026.12.02.05.46.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 05:46:41 -0800 (PST)
+From: Yadu M G <yadu.mg@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>,
+        Guru Das Srinagesh <linux@gurudas.dev>,
+        Praveen Talari <praveen.talari@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
+Subject: [PATCH v2 0/2] dt-bindings: qcom: Add Seca SCM and QUP wrapper compatibles
+Date: Wed,  2 Dec 2026 19:16:32 +0530
+Message-ID: <cover.1796219194.git.yadu.mg@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,250 +122,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rxBe38RIoxL84mar"
-Content-Disposition: inline
-In-Reply-To: <cover.1796049052.git.mazziesaccount@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1NCBTYWx0ZWRfXzGHB4/U4G4P9
+ srsRFNYxD3ofhfArcU8xiLe5pK3MxVO5jROeUaIod/G1WvsjF4D/gIFAi1aLcsnWRA+ijdsUyy7
+ /XLAZrPxvDoWupE6AaNRLDYiYbgTpcQzRRvfcqLiadaPEnYvWB8/VQrTDjY18sQgnHr1iOYdE6l
+ Xe7VOANZ6qrrGMiXYdkv5JtdKszoY/MBye68puglx2uDQko5MC8pFnzrcI3HZ33rN4dRgB4O7hq
+ YUSdScf0bGv30QeruBqMTwbIaYFRWmPlqENEH2p/wDRFPjK7bYpwh69HeomOpG209oauvpG+yyE
+ Cq08fzHQX8t8EGGnbkqxG9sX4go1nMXdNt3FzV6Od55GVI3uVkuLlO/cLojSVplfx0LAM2FKDwP
+ qj8JUWlsS1qtWq2dpJUbWt/J28YOk1nRkMFzUMsCxKWxPEvtk1Kw4hXHp7I13MAA3u+MUpBPuV7
+ ZFUPsUiwgzXxPiWi2kg==
+X-Proofpoint-GUID: odYqyn2lprYjXXYDXFxp0knmdrQV9mbg
+X-Proofpoint-ORIG-GUID: odYqyn2lprYjXXYDXFxp0knmdrQV9mbg
+X-Authority-Analysis: v=2.4 cv=I+Tw19gg c=1 sm=1 tr=0 ts=6b102143 cx=c_pps
+ a=oc9J++0uMp73DTRD5QyR2A==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=lHObh2IfMKzVuqTG74EA:9 a=iYH6xdkBrDN1Jqds4HTS:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1NCBTYWx0ZWRfX9NVSFMD4h+8m
+ Rz/wF3MWSEpwD3QUH/2wWKo3ZUrDRkuy92qUg2AqGRNJkxLU1DeHwkyHw67e/z6WxmOBJdBX6ps
+ TnSLDmSHQSCr3nBc6tQ+oxut6TpXrKM=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0
+ phishscore=0 adultscore=0 lowpriorityscore=0 bulkscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020054
 
---rxBe38RIoxL84mar
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Seca is a Qualcomm automotive SoC. On its SecaAU variant, resources of
+several peripherals (clocks, regulators, PHYs, resets) are managed by
+firmware and exposed to Linux over SCMI. Those firmware-managed
+controllers use qcom,secaau-* compatibles, while blocks managed by
+Linux use qcom,seca-*.
 
-=46rom: Matti Vaittinen <mazziesaccount@gmail.com>
+Document the SCM and the firmware-managed GENI QUP wrapper on Seca.
 
-The BD7971x are logically similar to BD7970x. Main difference is the
-amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
-BD7971x use 10-bit DAC word.
+The Seca SoC device tree using these compatibles will be posted
+separately, once the bindings are in place.
 
-The SPI data format differs. The BD7971x requires two least significant
-bits to be zeroes, and carries the DAC word in following 10 bits. The
-channel number is in highest 4 bits.
+Changes in v2:
+- Send the SCM and QUP wrapper patches together (Krzysztof)
+- qup: fold the new compatibles into enums with the SA8797P entries
+  (Krzysztof, Sashiko), and explain the qcom,secaau- prefix
+- scm: use the qcom,scm subject prefix
 
-Add support for the BD7971x family of DACs.
+v1: https://lore.kernel.org/r/80dec38b30da490c8c7a2d0e9c03c9acaae0b8ad.1795517637.git.yadu.mg@oss.qualcomm.com
+v1: https://lore.kernel.org/r/6e09e1ce0d9250af78da72e464b7f99f942e1d7d.1795517657.git.yadu.mg@oss.qualcomm.com
 
-Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
----
- drivers/iio/dac/rohm-bd79703.c | 91 ++++++++++++++++++++++++++++++++--
- 1 file changed, 87 insertions(+), 4 deletions(-)
+This series was prepared with help from an AI coding assistant
+(Claude). It assisted with review on the device tree, bindings and
+driver (formatting and alignment fixes), rewording commit messages,
+and running the validation steps (checkpatch, dt_binding_check,
+dtbs_check and W=1 builds). All changes were reviewed and tested on the
+Seca Ride board.
 
-diff --git a/drivers/iio/dac/rohm-bd79703.c b/drivers/iio/dac/rohm-bd79703.c
-index b6508e1e1c4f..32f283714852 100644
---- a/drivers/iio/dac/rohm-bd79703.c
-+++ b/drivers/iio/dac/rohm-bd79703.c
-@@ -17,6 +17,8 @@
- #define BD79703_DAC_BITS 8
- #define BD79703_REG_OUT_ALL GENMASK(2, 0)
-=20
-+#define BD7971X_DAC_BITS 10
-+
- /*
-  * The BD79703 uses 12-bit SPI commands. First four bits (high bits) define
-  * channel(s) which are operated on, and also the mode. The mode can be to=
- set
-@@ -38,11 +40,27 @@ static const struct regmap_config bd79703_regmap_config=
- =3D {
- 	.cache_type =3D REGCACHE_MAPLE,
- };
-=20
-+/* The BD7971X uses 16-bit data transfers. Four high bits define the chann=
-el
-+ * and following 10 bits define the DAC word. Two last bits must be zero.
-+ *
-+ * Let's try having the 4 channel-bits as an address and following bits as=
- data
-+ */
-+static const struct regmap_config bd7971x_regmap_config =3D {
-+	.reg_bits =3D 4,
-+	.val_bits =3D 12,
-+	.max_register =3D BD79703_MAX_REGISTER,
-+	.cache_type =3D REGCACHE_MAPLE,
-+};
-+
- /* Static, IC type specific data for different variants */
- struct bd7970x_chip_data {
- 	const char *name;
-+	const struct regmap_config *regmap_conf;
- 	const struct iio_chan_spec *channels;
- 	int num_channels;
-+	unsigned int num_bits;
-+	unsigned int l_shift; /* BD7971x have DAC word shifted by 2 */
-+
- 	/*
- 	 * Some ICs use VFS-pin for full-scale voltage for first N channels.
- 	 * We need to know these channels to get correct scale
-@@ -72,7 +90,7 @@ static int bd79703_read_raw(struct iio_dev *idev,
- 	else
- 		*val =3D data->vcc_mv;
-=20
--	*val2 =3D BD79703_DAC_BITS;
-+	*val2 =3D data->cd->num_bits;
-=20
- 	return IIO_VAL_FRACTIONAL_LOG2;
- }
-@@ -82,14 +100,17 @@ static int bd79703_write_raw(struct iio_dev *idev,
- 			     int val2, long mask)
- {
- 	struct bd79703_data *data =3D iio_priv(idev);
-+	unsigned int tmp =3D val;
-=20
- 	if (mask !=3D IIO_CHAN_INFO_RAW)
- 		return -EINVAL;
-=20
--	if (val < 0 || val >=3D 1 << BD79703_DAC_BITS)
-+	if (tmp >=3D 1 << data->cd->num_bits)
- 		return -EINVAL;
-=20
--	return regmap_write(data->regmap, chan->address, val);
-+	tmp <<=3D data->cd->l_shift;
-+
-+	return regmap_write(data->regmap, chan->address, tmp);
- };
-=20
- static const struct iio_info bd79703_info =3D {
-@@ -156,30 +177,84 @@ static const struct iio_chan_spec bd79703_channels[] =
-=3D {
-=20
- static const struct bd7970x_chip_data bd79700_chip_data =3D {
- 	.name =3D "bd79700",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79700_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79700_channels),
- 	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79701_chip_data =3D {
- 	.name =3D "bd79701",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79701_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79701_channels),
- 	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79702_chip_data =3D {
- 	.name =3D "bd79702",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79702_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79702_channels),
- 	.num_vfs_chan =3D 2,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79703_chip_data =3D {
- 	.name =3D "bd79703",
-+	.regmap_conf =3D &bd79703_regmap_config,
-+	.channels =3D bd79703_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79703_channels),
-+	.num_vfs_chan =3D 3,
-+	.num_bits =3D BD79703_DAC_BITS,
-+};
-+
-+/*
-+ * The BD7971[0,3] have same amount of channels as BD7970[0,3]. Also the S=
-PI
-+ * command number for 'set DAC and output fir channel N' is same, although
-+ * bits where the value is placed differ. We can still use the same channel
-+ * config and only provide a different regmap config.
-+ */
-+static const struct bd7970x_chip_data bd79710_chip_data =3D {
-+	.name =3D "bd79710",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79700_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79700_channels),
-+	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79711_chip_data =3D {
-+	.name =3D "bd79711",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79701_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79701_channels),
-+	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79712_chip_data =3D {
-+	.name =3D "bd79712",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79702_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79702_channels),
-+	.num_vfs_chan =3D 2,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79713_chip_data =3D {
-+	.name =3D "bd79713",
-+	.regmap_conf =3D &bd7971x_regmap_config,
- 	.channels =3D bd79703_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79703_channels),
- 	.num_vfs_chan =3D 3,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
- };
-=20
- static int bd79703_probe(struct spi_device *spi)
-@@ -200,7 +275,7 @@ static int bd79703_probe(struct spi_device *spi)
-=20
- 	data =3D iio_priv(idev);
-=20
--	data->regmap =3D devm_regmap_init_spi(spi, &bd79703_regmap_config);
-+	data->regmap =3D devm_regmap_init_spi(spi, cd->regmap_conf);
- 	if (IS_ERR(data->regmap))
- 		return dev_err_probe(dev, PTR_ERR(data->regmap),
- 				     "Failed to initialize Regmap\n");
-@@ -247,6 +322,10 @@ static const struct spi_device_id bd79703_id[] =3D {
- 	{ .name =3D "bd79701", .driver_data =3D (kernel_ulong_t)&bd79701_chip_dat=
-a },
- 	{ .name =3D "bd79702", .driver_data =3D (kernel_ulong_t)&bd79702_chip_dat=
-a },
- 	{ .name =3D "bd79703", .driver_data =3D (kernel_ulong_t)&bd79703_chip_dat=
-a },
-+	{ .name =3D "bd79710", .driver_data =3D (kernel_ulong_t)&bd79710_chip_dat=
-a },
-+	{ .name =3D "bd79711", .driver_data =3D (kernel_ulong_t)&bd79711_chip_dat=
-a },
-+	{ .name =3D "bd79712", .driver_data =3D (kernel_ulong_t)&bd79712_chip_dat=
-a },
-+	{ .name =3D "bd79713", .driver_data =3D (kernel_ulong_t)&bd79713_chip_dat=
-a },
- 	{ }
- };
- MODULE_DEVICE_TABLE(spi, bd79703_id);
-@@ -256,6 +335,10 @@ static const struct of_device_id bd79703_of_match[] =
-=3D {
- 	{ .compatible =3D "rohm,bd79701", .data =3D &bd79701_chip_data },
- 	{ .compatible =3D "rohm,bd79702", .data =3D &bd79702_chip_data },
- 	{ .compatible =3D "rohm,bd79703", .data =3D &bd79703_chip_data },
-+	{ .compatible =3D "rohm,bd79710", .data =3D &bd79710_chip_data },
-+	{ .compatible =3D "rohm,bd79711", .data =3D &bd79711_chip_data },
-+	{ .compatible =3D "rohm,bd79712", .data =3D &bd79712_chip_data },
-+	{ .compatible =3D "rohm,bd79713", .data =3D &bd79713_chip_data },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, bd79703_of_match);
---=20
-2.56.1
+Yadu M G (2):
+  dt-bindings: firmware: qcom,scm: Document SCM on Seca SoC
+  dt-bindings: qcom: geni-se-qup: Add compatible for Seca SoC
+
+ .../bindings/firmware/qcom,scm.yaml           |  1 +
+ .../soc/qcom/qcom,sa8255p-geni-se-qup.yaml    | 20 ++++++++++++++-----
+ 2 files changed, 16 insertions(+), 5 deletions(-)
 
 
---rxBe38RIoxL84mar
-Content-Type: application/pgp-signature; name=signature.asc
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+-- 
+2.43.0
 
------BEGIN PGP SIGNATURE-----
-
-iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsQH4kACgkQeFA3/03a
-ocXDOwf/d9yT2G1XiIfbQYupomSpNXlS/2yHSRpRykmEzrLz97+JdA3DPrjPsTu+
-6JHNSinlf5iEYPF7p27b7+WzP7pOV4iz8skP6svBVYROIuRaIFQhq6sH/Zb1bYs3
-cmHNNukfC7UCgrzr4S/HodEz1bqrmX696aBTGWF9M5ihdxLNbIE8HKv3JiXVkKDd
-GdcCuCK8VokL7R2S9LabZ3a9uP8/tGxoJuKX936QqrN5cVAWySy2kkytwop1xOI0
-ZP1hq7FY2YeODpXcmjJGkKDJA+O8V2mzsOTecCh4SpBSBDlE0J7FXH4MC6vD/nc8
-oLcwegEY7zwSsY2tpBzPbsp5W8H2+g==
-=0/X7
------END PGP SIGNATURE-----
-
---rxBe38RIoxL84mar--
