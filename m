@@ -1,109 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246651;
-	b=oI35d4cUyShOTGjNvmkHf/vdvolHYCYylwRKMm6t2EbnyeHOFxNgYMAAXXZhBapXbvip
-	 1N5hUQHRiS5Iaq7ydHCCWf8MVg+Xdmp1xb3X82G0zUVixukfgIGzRzXcL4ggw5IAa6cvm
-	 ARxLBKvg/p3fF1YPRhe7LWDhNVufDEdrbehOYK/oOWMcX51vlhi7o8LFzu5vG+3+/fncC
-	 aT2FFh7uprIu3riAyYOrmUT7/h9Mla7Vc80GfcyuzHV+tu4VMU/y51uXCRDN/i67P/rhR
-	 emypYddoeGvLCVR8BtkyE0ni+DDj0zLBLmy4eyS3YSLnnzE++H9CVEB+yNi4YY2NB9g==
+	t=1796247997;
+	b=togzAGySLm0sYtMfOlXYCTKGB2M4F6CGsGS2r09HViYf6qk48brFpO43YeRqrSYlYxZr
+	 a3JfQ+a+vnAzSuskmurxBaz7Byhj7JaXfK64DF0z0ClHyWzPeE7CP3cg2hHWRq/+y/CMc
+	 iUR1rRTTK7QRIkbEr6z1TpArqV/vRvXyCSiHqDqMq8F2h3rkRXmMmnNpsfIq8tmwhZAXy
+	 41V6KYxpI/C782gaJTv98DqX4wbnzp0c1ATKj4zxW2NXxUSDteKxN5brY/RV3+bkwZnnh
+	 bD3aIq1bg1JN9RlKHfDtiLDVk1y0GDf08s+SMENzmdt8L/rPnRcRWRFeeySCoO1hMZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246651;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=eSYEnKV0ji/ITmGmZMb0RrUcfT9rx8urHsaodKt+C0k=;
-	b=cQ5nbaULj+eueXNDmPVRs35SrwdUqX1URB/WIVcu9Igwubpk9PH1GVUcg4xRyrTt3Zbo
-	 PWC+c6lVtu/HCCyI/U0SbTwk552+8t6ZlJMVm/gchtuhfWviFfUWS8GrNHLUpcJEARDFj
-	 CHTUA8Fq0VcQTgFoLA5th6UZHL+v+QQxuIyY0IAh+UCjZIlfGB9R5w8gxBAaqHl/LmWP3
-	 3dqvSJix7Mp8XEMAQVa5ASRlHOEfi9AE+NOlmmt/C+yhd24zH3GIiMvCowqwVv0FKxtk4
-	 JI1xx6g1nkyAbHGSVlKTZL6N5/IJVdbw+MEd4N9kJe90Azo924i1GBMCup4mskwxLwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247997;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=RpEZ1LcmPRB7fNsto7IXNIHvVWwoC9ZshG1sTQoEHSs=;
+	b=xQ2lLYo84E1NohzN6A/pTi9LOTz1wvjq4w54Sqcafn+jPRwsfKJ8SUHrMxhwjv02m8eH
+	 tFAPZxnJhn5yT+/m+/yNxnO/R1zwPAOMcomqLHfjFC3OnomKfI71SbETkPB5Gw03meorW
+	 Qm7EzgSqE6GmkD+SOXivtJ3OeWt/DLWF55A8YsOtJcUT5BLW36wdp2q5KkeXw52IDl2Iv
+	 YWPQE329Lz4gP0EPtW0bHJU8NhLsOmFn+3DfQcocDTaJ4ncnzzzRMm4Kn45RbGOrjpSvk
+	 rtWho+RTbo5dBj5nAqAe5+nIr+CHv0/48RPMXmv601kLsWLSHFFIIjzcSitTTDM1c4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oakwQN1b;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=blZg59WE;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 437BB606A32C
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 21:24:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 437BB606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB7C606A32C
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 21:46:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDB7C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oakwQN1b
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so3509695e9.1
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 13:24:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796246650; x=1796851450; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eSYEnKV0ji/ITmGmZMb0RrUcfT9rx8urHsaodKt+C0k=;
-        b=oakwQN1bIxP8Jg6rEbwkGe0fG6jruAuEuBSRGbhUWyIkNbXTfZZuIflBsUVZSM6vXM
-         wRZI570YnbV7wF6VRFtx9MuJysCyX2VGTiIo+3fD5LGPbQlA9JOFRfeo2qWw36ljfds3
-         YbFx/M7ZoDx6BHjra4yNuqpzywhMIAGhGaILcpE3ccgI00Al36cpg8gU9Axgxl5gggPD
-         1kD5ulyP2WQdappZ2nNjJo0nsvscgnNP+r9UYKN9Z1Yw2tUmuOE7+7y3yr+3TBoAo/Ed
-         Tw1UQjleMqGFeWmU7aurpbgULrjaOz0nA3oE2VfN4U7WugSFSOuJ4F3XJbtKyuDC8UI8
-         KBFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796246650; x=1796851450;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eSYEnKV0ji/ITmGmZMb0RrUcfT9rx8urHsaodKt+C0k=;
-        b=mlLA1oy18qdrA/EH2e5dBVkbOfhNCxQ/PRGAZ/ofgN+KWcRC41lT07dJaENrhdmAp5
-         c+BLUSOarVjGQqQAVq9urQjW5ZF1/a8oMqW3R9teEUooyDRfzrpM0ww8RixX9jWJsPjS
-         rWrDw6T69d41uv15/39I1yZa64wx/AKxmbTyR0M5tvX8dWSAlUKgUzcAXHnhFvse4p9g
-         3dxj2bQk3fb8DuDIYwr2xaKV/RP0PJb2DVsrQzQZ/PBzxlRGbvwynbEdgQ/rYMy17tjo
-         hWwdcctvCIgHjaNZXLAWbswMV7gK9yAPgIQJxviFWaiQIgsTfcP4kguGnfFAaH/qUust
-         AxKg==
-X-Forwarded-Encrypted: i=1; AL+hErEF1hz5x+Dc4Lhr+LWIK8Wmecxsv1l6+ZYuwA+XEmR3TsLIEnX8hDyBVbS0uyln0rPRH8ftK1bQIMoJ@vger.kernel.org
-X-Gm-Message-State: APuU4Z9anrPpuhQEgnGp2iSZSOe7qNp1YtQ+0Zw+VWh44S6oG2Nq5qQr
-	1Jqqjp88uLATWx5P0e9eLmGBi9dzB/LHS5TurNF9NZwy4SOLiOFmmcaS
-X-Gm-Gg: AZFdTZfQdPLgMr5FVvxBg0XwvRxV2h/lqgG+5BvelHjLSoDdxXEHRgguYprC8UA+upx
-	dWvsbHkQo8JUgmBYCJZDbyyFFhOxZltncDOBsdyFSJQAbyxHuxpcr4hf5z8rBsvP4IC7dTLToJI
-	13x8k2+tlm1AdnYekMSLXrFQ2XgR2XzVsHbI5KjrytDHjNApajP7/gxYFf5gXj4LwZpcUgIVFon
-	MZULAqNA4gx1MV/eSzMhZAcIyDq4PFuzu71I6HVkTnN4V99CC4RmNkKSKyPNYEAQe6NHuIkxD0u
-	LRSsDki5isZSGJQj+uAAEBbocprQH5goy+oZxb0LWkMArI4VetesEQLEI0i5qqxAXff26if/vUL
-	apTA6Dx6PRAJirPFvjFPUDymLHhBlTRur+jlet77U0cHfCnALJ8uSS1orF9+DyaKHTCCV8/4L2u
-	beaVlrjQhgU4CGheCR0HVknyMUN4yKexTCTtEvLgWBfpuKtlSAXqX1NCLQ7sMbcO9g7jFv0apru
-	A2rLY8Inrfmbz74jDpp5Unh11O9LULK2SqVixYBO4WbJH1m6De2usm+kXXVHv8VfC9boph9g+Zu
-	rnzDM5/lrNMYzs6nItlUoX0QlgJNI8zL1ewXPxIM7Xb2PMO4dClR3VryzVZ/pHO2Y6Nqeop4eoR
-	ajT13BRaLC4v7GuqizwAwNZmiu0LWxTxfiGRsL2hvChOYpoxt84jl7qt5EginYjHQYkkGfPKTnM
-	zLuiwlOnEzwcAvSg==
-X-Received: by 2002:a05:600c:46d4:b0:4a0:20b4:ba93 with SMTP id 5b1f17b1804b1-4bbe19926c2mr554795e9.16.1796246649761;
-        Wed, 02 Dec 2026 13:24:09 -0800 (PST)
-Received: from romain-ThinkPad-P14s-Gen-5-AMD.tail433d9c.ts.net (lfbn-ncy-1-251-132.w83-194.abo.wanadoo.fr. [83.194.94.132])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792dasm17200045e9.5.2026.12.02.13.24.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:24:09 -0800 (PST)
-From: Romain TISSERAND <romain.tisserand@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>,
-	Icenowy Zheng <uwu@icenowy.me>
-Cc: Igor Reznichenko <igor@reznichenko.net>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=blZg59WE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:content-transfer-encoding
+	:in-reply-to; s=k1; bh=RpEZ1LcmPRB7fNsto7IXNIHvVWwoC9ZshG1sTQoEH
+	Ss=; b=blZg59WEk7h6M5XyouCjY2P4TVCRt44c7GyPEEMrhlW4NmubEiZKcGz5p
+	jngbA256R+TYbbNEhUFcMY3O0+cLTkVAVz6USlAW+0vGEaDzueWmvqTG8EB+kK5e
+	W21CUnN2m7xXe53z1YjL6CnCPKdgiAEjOzyUHTrbkysLZEiqnZqbJsxRvjbO8VmI
+	2xGhllJ/Be3f/04QWaod+3k2SnHDRUULPTBWHRnzsgqyu/mqy/hGmhw45DBBMAwS
+	N7xmTZZNKaEcj2xv8ng5+T56rDaO1H5KoqGJujMZijJVI3ZMAOG6LEYRZzAG5NDj
+	9S8GtvW+oKsFkDXdZbE/KBtRphPCQ==
+Received: (qmail 931694 invoked from network); 2 Dec 2026 22:46:31 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 22:46:31 +0100
+X-UD-Smtp-Session: l3s3148p1@nNlzk61h4N0ujnvT
+Date: Wed, 2 Dec 2026 22:46:30 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Geert Uytterhoeven <geert@kernel.org>
+Cc: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	dri-devel@lists.freedesktop.org,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v2 1/3] dt-bindings: display: panel: ilitek,ili9488: make the port optional
-Date: Wed,  2 Dec 2026 22:23:55 +0100
-Message-ID: <20261202212408.3031755-1-romain.tisserand@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <5398114b-538c-4e7a-9b36-35029f301630@kernel.org>
-References: <20261109160706.2272332-1-romain.tisserand@gmail.com> <20261109160706.2272332-2-romain.tisserand@gmail.com> <20261110-comical-adder-from-saturn-8c8fbb@quoll> <68b5a51d767248a71c050110d5faf6c50c964d50.camel@icenowy.me> <5398114b-538c-4e7a-9b36-35029f301630@kernel.org>
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: Re: [PATCH v2 01/10] dt-bindings: clock: renesas,r8a78000-cpg: Add
+ remaining PERW clocks
+Message-ID: <axCRtqqP039bxLS2@shikoro>
+References: <cover.1796221861.git.geert+renesas@glider.be>
+ <5d312e7e9801ca97da58b2d09991808cef0533e0.1796221861.git.geert+renesas@glider.be>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -113,26 +73,26 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <5d312e7e9801ca97da58b2d09991808cef0533e0.1796221861.git.geert+renesas@glider.be>
 
-On 11/11/2026 11:28, Krzysztof Kozlowski wrote:
-> Yes, the same for Qualcomm. So I actually wonder who needs the change here.
+On Wed, Dec 02, 2026 at 03:55:17PM +0100, Geert Uytterhoeven wrote:
+> From: Geert Uytterhoeven <geert+renesas@glider.be>
+> 
+> Add all remaining clocks in the PERW Hierarchy, as listed in "Clock List
+> (PERW)" of attachment RCarX5H_TS_015_Clock_Controller_supplement.xlsx in
+> the R-Car X5H 1.0 Series User’s Manual: Hardware Rev.0.72.  Include
+> comments for already-defined clocks (which are part of the DT ABI and
+> thus cannot be changed), for easier comparison with the documentation.
+> 
+> Some of these are consumed by the DMAC, GPIO, I3C and PWM modules.
+> 
+> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 
-Sorry for the late answer. The Allwinner sun6i-a31-mipi-dsi host needs
-it, and the PocketGo S30 of patch 3 uses that host (A33). Its binding
-has only the input port, no output port for a panel endpoint, and the
-driver finds the panel from the DSI child node with
-of_drm_find_panel(device->dev.of_node), as Icenowy described. Panels on
-this host are described that way upstream today, e.g. the PinePhone
-one in sun50i-a64-pinephone.dtsi, without a port.
+Didn't check all the numbers, but this resembles what Geert and I
+discussed when he sent v1 internally, so:
 
-The S30 board devicetree is not posted yet; it will follow with the
-panel as a child of the DSI host in the same way. With the port
-required, it could not pass dtbs_check, as there is nothing on this
-host for the port to point at.
+Acked-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-The Rockchip and Qualcomm hosts keep linking their panel through the
-graph; panel-common still allows the port for them.
-
-Thanks,
-Romain
