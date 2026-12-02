@@ -1,98 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229634;
-	b=mequ0IWfu68HW//0s62dgapcfEOEC38MiI3YEfXecZR0nl9unu8QKfsZASWFKwADzRww
-	 JdbqrfpCQlJpJlZ7hkBfuPGLjT3nu6tyn0pMYlwNZKo29vPx9C3QooPypPcNYMuwIKM+0
-	 apm2aBSVjNwlJPEdVG/mep6/ShZOF6V7PqZrLRZJ6elsFH8WQ4aERry5Jvh9fhLtlFUpK
-	 YVpoqnvfSIabnkc3D1RLBTQtQCLG7SzTfE+V1l1SsF0G0cE35FrFMt6wLOvnkumEgknEH
-	 rlWMNGfSWDO9MNi71KF/UQrRsNXceF+KLO7Q6PJOuErI+qDhbnJo0Mc05l0t88xHWQA==
+	t=1796229694;
+	b=MSLAJ0iqShRMxYlNW2fayjrQz6dAjKXZHUawOGOAV3QnwB/oMFl9PEPOt0dsHCrZJ5VL
+	 //yIthd4SuOKLYAPl7LE14jIOFBZv7w5wX52we1zMKLSgo6nnb9fQ784QspbSJYE0Nq/8
+	 VN59Sc2MotXzZCVY8fLimnhVn6qv86iOtw/vNkWU6Qlds4uXlGEv5TIU2VRlh27yv+It/
+	 9s0W4tt0Su8/Ond0yYkAo16f80xWHXTUHr21evayP5CV1FCFD2ALlfQ456AdnSPtry/lE
+	 wNxQgSi6Kf2hm8SpNxbxf8TBdvYropeNIfJH+sjF1fAxaohlJzyXLr+niTv5fhGW1Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229634;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GmzECkECEEA47fMoyzaPGyRK4Qh20cYyutjusEDp8sY=;
-	b=DKofLz7VzKF/dyOIOhkrwd+XK+Neg5lqPUHgYPt4xCdYu74pS1/fD+Xk5Vg1uQzVnQIK
-	 NiBKuWlILX9aOMKbTYY7JykI3YQac6wijS1QnjI8VenZLIczgNaO1b1ljVE/yFskhhs9f
-	 2rnT2xE0ZKHYC3ujJlhGWS+Ksex1g6ItSDXYEju/7BV0Kq1yyArpCh9R+gypxgRnpuGht
-	 DtIX6HggLPLs76gEA4r2wIBWwYwwqjk89K4Hn1CAg6iPXcQpzxUQe8Qb1kh5LX+L0eT9J
-	 PZOeNyruNOmdvy1LI3seNZsGxcFLj1xx93CoAQAcYn4YYp6xuy9fJsnKMNsRRbJnpiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229694;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
+	b=SiEomqDN6sYroltXButT6E8pyMMe9yGQvJaOB1gOdMNHhIT2+okAiPPdrOqxtSNL44qj
+	 hypN/Qpf3J2QG+ldQna0itoVWO0mtY+XfdixWtopSXYf3nUUVAYzsP+yBkCOUTY9kHeEJ
+	 tATXAlW9rPwBAd4MN2Tb++EBVgtnYOpzTTBApuLpg9p8VSqsksQWrjOXI2ygHb25KsQwH
+	 OZcsaEFAQiI5VPvFCYE/4FIbCqHegrD6kvtBrtY2847QFNkMIb1doUR8r6iZVCn2050EY
+	 6m1HOYplrgRq8fJOQ3LujWlx9+Iju+rNM0txeZduWD/TSDpTmcjVyyQdEzTasmzymsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a8JLUiqg;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D5F606A322
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 16:40:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9D5F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7995606A31A;
+	Wed,  2 Dec 2026 16:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a8JLUiqg
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8b5a6f2f27fso5144420b3a.3
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 08:40:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796229633; x=1796834433; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GmzECkECEEA47fMoyzaPGyRK4Qh20cYyutjusEDp8sY=;
-        b=a8JLUiqgFu7hhMf+yiWIAaPFwOuY+G47wXCGfC1bmDEp6iX1zPKzTDWl9g/bWCqPlF
-         HQSDfuLU5SDt3K+E/VHtTTKE0wZmrew4nPxa+FCDC3pCz3D5c+7gJ8s3DbfSAxychhD3
-         aUnyyrfQdrbYy5t5cTyGVS9DACqFqUz66mnz+TbUqZJyMRPb1iJqlI88wKPRIsmSMz45
-         Cgebw5DgUFXu5Z4iqmqGOzW38qEIAxJjdYWZu939hB5Uqxf7Pz4luOaJgJlvl0hPP3R6
-         UESYBYoyiYVAA76ta8t08sq7ZzVJ/OW2H2TzIwF0pv2VI9z+VtKA2/JKU/V4tnOClKX4
-         zgHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796229633; x=1796834433;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GmzECkECEEA47fMoyzaPGyRK4Qh20cYyutjusEDp8sY=;
-        b=s32SSoB5ncajUt3paeMbeuKUm/rz8Dwq/2pbkNALozYsWd4MC47skNexSTlkCv9P56
-         fteRS/wDViG3ol3slU8/1XYXwuUw9cxO0wgrWQXnzR1na8QKKczzYqIl5ZWUlcBNuOW0
-         my6PZGrEycmbfvbg8HTCa2FHmddIVAGz0EannoxC7772ytuSweo2BafJpJbyuX0ThYi5
-         DddAN8++xqi30pWX4TyJm9caV3Rqra5FhxRIwtsZARw1HKYOqbVxNy2NYERxv/gE438B
-         25bF93pydhb/QnLzA0kq8WjpQkpH6UQHxo4Z4iePfefcX+paA9dxDwSErG3WF/XAUsXb
-         hNig==
-X-Forwarded-Encrypted: i=1; AL+hErHGnZFEmOTBj0w8CRhoPitcDYX7QzyH2WwRDZSkJyKq3lKcDq0ACl8hqB2QT61QaAorMJhfl5RYXHjo@vger.kernel.org
-X-Gm-Message-State: APuU4Z+5th2EbmgmhHl0e2uUax3k73hNoCQWstJM4Zc55J0RoXgwp2cf
-	uxyT9ntdGoC56577H8dgeVjdDh+eYi1MNKLdI9+nbWCexwhY0BQbs1yhvui8oWQ6
-X-Gm-Gg: AZFdTZcUh2SgfjZK9ft55A8aBEBeC1QuDadhrRhL9ATFpDiEMubzRTy70uJLFxHgZ4M
-	ViYXCs82Rmwqrn3m9wBpxUHKrRivS0aInIqld7WOPDBfgU/x5MaE3uelSWqKtXKKVc0BE8wqRUn
-	3SX1R/gFbjMxSp6xyW+3z1VMXtieUTPuuJURn3uVyuUFHgvoz2TihjYogxfWSASi/SWYCsfcyLF
-	dW3XNhfS7q9i/Mpl730dLrYGDcY96Sd07jswqtBjtB8KO83cqcGXupw6d+M/LaxR5RpvcxnItyM
-	3dqhvglOnxOT35bd7ISWheFKjBnxiw84yt3zbzqKUHXSKnQreU5Cfhx9cSy7dnybwujkQv+5xnz
-	Uwg0FQCf1RVnVd+PKuXmKSEllkcIk9Oo44fUnxJx9amC2J++59bVhB0kdrukFQvhaVc93NMpmJh
-	mPj2yXU4x4/Gdz8i/oW2b8THd0rAHZDHQ7Wbm92sXt/6QH2ZD19BW37XyrY0QOCpi/lwhIjciZp
-	jBmZVFj7+Tk9rjsgHhqiX3IMVYa8ww+BYM7/bWMGSeQnCLBLOkInSmUy9si2fdS1pOXaf4y30mX
-	FCqwhw==
-X-Received: by 2002:a05:6a21:39b:b0:3e8:b7fd:626c with SMTP id adf61e73a8af0-4014ca4523emr42721609637.20.1796229632881;
-        Wed, 02 Dec 2026 08:40:32 -0800 (PST)
-Received: from wyb-ms7e59 ([2001:df1:7880:4::50a])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4af1fsm22534987b3a.28.2026.12.02.08.40.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 08:40:32 -0800 (PST)
-From: wyibo6109@gmail.com
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Yibo Wang <wyibo6109@gmail.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-input@vger.kernel.org,
-	Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40AB1F00893;
+	Wed,  2 Dec 2026 16:41:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796229693;
+	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XFqbr4xVj2pg5nPG6onTFHYGwL3fB1Z7s8JFVoG6kxHQW9pnjlH2HPvd2dOl1dweq
+	 1joMgAXzsjSmsudHBmFV/mQ8UKCenlypcY7MnM5wuXMmDlj3Yk5O55hFjnwG9zKV6E
+	 euUwpPPs9EU4gWDc4PoNFXdKxpkatQnuQtskpqSdntdym+RhUA1XdJ4AzMK6h9BhsB
+	 gKYR1b7/D5JusNDR9Q1w6axVTuBBLNOzWkQ7C09Y+jxwiOfMEvBoccH02JYAqih+cu
+	 90B3q5I0olxf90VC54nMnJf9GvADthk1V7lkvqJ34ZbhrQceGsbpcYcoaJwRfJk7FD
+	 bOG/9dI7BcyPw==
+Date: Wed, 2 Dec 2026 10:41:30 -0600
+From: Rob Herring <robh@kernel.org>
+To: 1579567540@qq.com, Linus Walleij <linusw@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 1/2] dt-bindings: input: add OnePlus pogo-pin keyboard
-Date: Wed,  2 Dec 2026 10:40:27 -0600
-Message-ID: <20261202164027.1571792-1-wyibo6109@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cb2c3f10-6073-4b3b-99d6-fe6118695dcd@kernel.org>
-References: 
+	Heiko Stuebner <heiko@sntech.de>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Elaine Zhang <zhangqing@rock-chips.com>, Lee Jones <lee@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Jisheng Zhang <jszhang@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	David Wu <david.wu@rock-chips.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Jaehoon Chung <jh80.chung@samsung.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev, linux-gpio@vger.kernel.org,
+	netdev@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-i2c@vger.kernel.org, linux-serial@vger.kernel.org,
+	linux-mmc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+	linux-phy@lists.infradead.org, linux-usb@vger.kernel.org
+Subject: Re: [PATCH 08/27] pinctrl: rockchip: Add RK3572 support
+Message-ID: <20261202164130.GA3326332-robh@kernel.org>
+References: <20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com>
+ <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,38 +92,30 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
 
-From: Yibo Wang <wyibo6109@gmail.com>
+On Thu, Oct 22, 2026 at 12:11:05AM +0800, Cunhao Lu via B4 Relay wrote:
+> From: Cunhao Lu <1579567540@qq.com>
+> 
+> Support RK3572 pinmux, bias, drive-strength, and Schmitt controls.
+> Enable input buffers during mux changes for the RGMII receive clocks.
+> 
+> Signed-off-by: Cunhao Lu <1579567540@qq.com>
+> ---
+>  drivers/pinctrl/pinctrl-rockchip.c | 230 ++++++++++++++++++++++++++++++++++++-
+>  drivers/pinctrl/pinctrl-rockchip.h |   1 +
+>  2 files changed, 230 insertions(+), 1 deletion(-)
 
-Hi Krzysztof, Dmitry,
 
-On 01/12/2026 04:57, Krzysztof Kozlowski wrote:
->> Should it be a supply instead of GPIO? And then use "regulator-gpio".
->
-> Indeed, wording is quite confusing. I assumed this is some internal
-> XPWRDN pin, but supply suggests, well, supply.
+> @@ -4296,6 +4503,7 @@ static const struct pinconf_ops rockchip_pinconf_ops = {
+>  
+>  static const struct of_device_id rockchip_bank_match[] = {
+>  	{ .compatible = "rockchip,gpio-bank" },
+> +	{ .compatible = "rockchip,rk3572-gpio-bank" },
 
-The vendor driver shows it depends on the board: it keys its power
-handling on the presence of a pogopin-power-supply property (feeding
-the connector from an LDO) and otherwise drives a pinctrl power
-enable, see setup_power_config() in
-https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/tree/oneplus/sm8850_b_16.0.0_oneplus_15/vendor/oplus/kernel/device_info/pogo_keyboard
+This now warns as undocumented in linux-next because the GPIO binding 
+change has not been picked up.
 
-So v8 describes both, each optional:
-
-- vdd-supply for boards that feed the connector through an LDO;
-
-- enable-gpios for the enable pin, active high, driven high while the
-  keyboard is attached.  It is an enable and not a powerdown input:
-  the vendor pinctrl states it replaces are named pogo_power_enable /
-  pogo_power_disable.
-
-Power-up enables the regulator first and then raises the enable pin;
-power-down lowers the enable pin first and then disables the regulator.
-A board that provides neither keeps both always-on.
-
-v8 follows as a new thread.
-
-Best regards,
-Yibo
+Rob
