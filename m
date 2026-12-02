@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796193803;
-	b=uQoWNYH8ZySa+EycUriDADZbmehdC/wBOubmdXUxSqH5+kCB5Fk7AbOEGU3qnulBZL1T
-	 N/ysOSBeSHikXMQWHs4QZF/NxzxqwOZPJ4LfUWumH7ngfU0pKO31H2nA2TJLeug1Ilrfi
-	 v3lf1yLf3zhO6DMsL2G9hghScldQpmgKZhRtwqVV3+A2pWT1RZHl7jHGtiTMIpf/VQgbj
-	 eS88h5nI/hX+dqJBMUiMNAKKn5xGAUu8eU41RwLlG6y5QnWrXAG0EEgN6QnyHY/9kULSn
-	 7/lcTD4oGmXKvm5CmjaUXAUPqvnzFD46c7Gm8Vi8Dqj+ehbu8m6p/bo/UHPQWta5Idg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796193803;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NdLVTGUGYLn0DaxKOefjsxn6dPRyWG2b+CxaFsDiUfY=;
-	b=ys//pxzEuJr7BkgGB9SlhaYHpauUDeGrii155iXPqa7EJpiz0G2i/8BSvek0xx7SE2XD
-	 D71QwAhc3KpET6SPqhn8P31OlUQfE7I9qjH/XdDz2H4rzHf5qCxcx5sCDKZTGhmPdMQxD
-	 Yti6F8VPpuT4GBhMqSNEBQYr2Uejp3j9TOsklVd/iPLxN4NrWbi/0e1cgg86fHGz8qWZ7
-	 CLL9mZkYfkCVZtwJXhfwzd3ljsi5THVWRpfviA3TZ4HjVmLVgvKf+6kMXyryN4MyMoxNT
-	 8UOZ6YfRVwC1sPX6aoJRlsEm7U6KYptScQhpWjb5ExJcKB/KWqlLTINtrEEuJxyIhUg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tw30Ygv2;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796194227;
+	b=et+37ZR4oTrDZ7ImXIeft8jGrrueKLPW/hQdvDzhGvJlMzqy66FF1yMthMxQtNj124sR
+	 v5ukIKiPBY2vezLi8Wrsm522HPE1ANb6y40qK+YA/jv4jyJd/us0O4pMKIo9hzVz7//KY
+	 euBMygNU9x8gb4jJ+spzHbiHZcb2Xdk4/yzGkGnGh3TFrkHiN0vip2Pw/uzbs5pODNn08
+	 hZNwFTHw9G4oy+/fMolACesvjl/pQPEy9eURYUwPDAy4ONKaQfx4YTrDxPc0uBI04OsH6
+	 YvFg8ddL2c+ouojeH5djfvNocdP1bu9v+zvK5XYjR4hv3u+p5S6itO7vuYan+y9B8Gg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796194227;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Hf4PCkVLe4C9mj55hr0JQem2q97kwDEzG8r1Ux4pINo=;
+	b=xkH4BUrILbiVw54RRbIguFsSzjIozNQCZe1wwAAGoGo2QzmV5XIwhPJn+JervoOmFQo5
+	 GzYHQTIH8kbTPD/2hdDyjzvWbpc8WttSATyjPe41ko+PBUxkGXB2z18CwGx65aYT2AYge
+	 drxsZt5Z+C8HAQt6gOhxptT5wHJwm+37gmeehIWuzKruwTZA+GVqFbQ8VgZ6WYRdVc06q
+	 f69gnNrMTX2piGLHtUqQhCE8/HLlSVKBV/ylHR1JMCxT/kYgHXOXSGWzQeu0DnODgL1qT
+	 flWel99K3g6xxoo45phCFnuYk4NR4ZyhxDjhXEBzKbcyzh2J4KXYxifMlatisGtkLaQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECkU+eJF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB6A606A33B;
+	Wed,  2 Dec 2026 06:50:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECkU+eJF
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796194227;
+	b=I4/mjpgUnkSXOcZxbcAFzhEHiePKrwbgmnuLlre1M9NmhnE0fH29ifciG7Cbql4Q+pQi
+	 yC2ZnrKjDq9zPrPZ1CXxSuj+XJjVS875MQjr1Mh1vnkwVIFG6R+fz8h9G7NLTXAOI/rUH
+	 /nVBQXWZPRnxkQ7uDhjdoNpVYzKUmMsTl4VZ6FAY5A9Q/vH85DoZA+lL1t2PL4hd+qZ9j
+	 rSbF+nozTx3avxq8XGcUr2UnZ/vmnpPhRx1+ww6U6NdcrDreFaTam9kSf+PRc+ex2nhuB
+	 TAJ1kGlu+jannLjW0sgTGbN8Eqay5pFg4xpsxjF9ofFYjQagniHVLrIdxLTes7Y3NMg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796194227;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Hf4PCkVLe4C9mj55hr0JQem2q97kwDEzG8r1Ux4pINo=;
+	b=BPQWmlH1CDKGYI5vNKC+W4uBPxS5CV/q3Wn9g8AizPQMO7zxr6sQbnlOzR5kVuXpxL1k
+	 ZSl8RyQCCbiDrbTu6+XN7FCUbdY2Cwy2OLqeaecd5advr4qcCMHwduXt/qaz9Dwmvn7Y4
+	 3/WZKIHO1PwM7HuhXZQXS8kICU8PEmsjk0Nagb0O5fLZElF23W1gHLc/qCowf+n7SJsPY
+	 731iZPH2i/9qdrczX3LkHgP+iShLXHpOX80QR3yZgqEFTXlwTd4eNyjOSVjjDTTc3+fN5
+	 9+4vkqfv6bJQKKjyl3mKU3GGU4vSQ72yzYlAP4diYcAxxook/SASmo5XVMDNkT7cHRA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4E5D606A31A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 06:43:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4E5D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tw30Ygv2
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so120682235e9.3
-        for <devicetree@vger.kernel.org>; Tue, 01 Dec 2026 22:43:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796193801; x=1796798601; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NdLVTGUGYLn0DaxKOefjsxn6dPRyWG2b+CxaFsDiUfY=;
-        b=Tw30Ygv24qqikQpEBBY4EShvSE2qIxaJuuhGztyzCYqqwJjZWClY0y7ykL5xHPmvJ8
-         tX2ZC9q67XRcjoILRRe6829Fy8mnl0B93JXWjl5UHm2IzLX66omdUO6eI78Bqe1KuGt8
-         SHkTA09toziXpfenPfy4s9kHCQcEKtA7Ra0Fd5tjlzmo7Ka1o5UeXXXjjKk6niynG5WY
-         l6KzoivUuuJtAAji5Dhx0GR2Rn2pvVS0fIdEMMNYI+1AxIEmp06E+PFOAN2mIp/pDyug
-         7UchBCMW7tp1xVo1qdyBvPmvmG6ENh8YeWI7KTmyjcEow9M08O36sl4DmOMGFaq2APPA
-         T3XQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796193801; x=1796798601;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NdLVTGUGYLn0DaxKOefjsxn6dPRyWG2b+CxaFsDiUfY=;
-        b=yWNHLc2MvUr+ApV8wqeH2lU26C69TsUrmXjaNMRm7rSDauNBZFTxIpEwmDFJR8tyhv
-         7gaVsOTsarv+v8MBWdJdZgI8Id4ZNBUiR7bhDlQBbHSB+idkYKf9m0QEiqkVlcTxNByQ
-         LSnsOnABPYsJz5mSsFscnsF173Lm9Rj0dgJhotPItV5ENfYabWltovPMh/J8B7d+RH5J
-         shixB72ACCbDbnNNvaLRCrKUvVf2NtyycTD0ntpVAdvyUOGIPpKMd4bHYu2J7VSp9Rd1
-         Xrki5lDyQjPZbumHZ8CC8oCQFfDoizmzMglyW61JG7kj1ESYP/79QXsQZDDSiSzjNf2e
-         a1hQ==
-X-Forwarded-Encrypted: i=1; AL+hErGGNds4pF/XwrIOaWpLFI4VdC6ILwf1dEFz/DCfgBNawOYRYcbFetxaWMX5fjz7fAgV2Qw1UtVkiU9n@vger.kernel.org
-X-Gm-Message-State: APuU4Z8llvne6R2k09hFHfTigugMWtKqIbjQJQ9mrfLClqY+sLkKIkiS
-	Dno1EJeXmxAXD/pMYOndZPdfgpSJ7vk43KLf6mcuxX/AWtbLIWSvbslE
-X-Gm-Gg: AZFdTZffro6cBzk57iFmoNmvMNHe+zLZzIUXsNwrtUQonmETAI8ujLegmNqYo2ctKbt
-	6l/zyo3g0zLcUGwrFnpjv35grKjKBXPArSTVazVbruMvUKHofPv7/b715ffmytUvXIaC0iAaMwD
-	QXVMe6cWM+lnU9fSCWx9Pxtrns/p8tiIKBa7l/fC1MOtLsp3+wWkxIG9kTqf5xNzhLgVGLtThLA
-	sgabe5xPDmN9X8VVyQsS1frG8/KPgBNjVhQwG+Ltz58spLsSqUR/m79NYYZC7qlofUpRAJw8T8K
-	uYh+Tc2CqCLL59BRfORj0RHywgiRgU+gNtAwh5AFhIhEKy00VuK8Qf9Udu5iIySY+YroHRIuYFR
-	FvnB4LrEm0BIVVZFkOIWZg8rVlxK7ZRIA0rf+Y4y7vX31wj66PqhEJj4SXsEJhCtlo23XqcGzOK
-	hzfQqCW97PgeqpAFJxLPXYE1Bg17j3aPGEi33/ahKVqW/Rr+ERzw4fXpSto1mmfHsCVQgrW+qJN
-	Q+Itn31hX+mzTYMCR3Imlwh2B/V7Cyxyt7HSQbCDjTMIol6h/IA9FTmWCwVoqBVhggF8FrbE0+/
-	NPElxXN55zh7zVeymyl2u4DQvKzKhHoJPy6isRLoXbQ=
-X-Received: by 2002:a05:600c:154c:b0:4a2:729:f7ce with SMTP id 5b1f17b1804b1-4bb8881c378mr788550395e9.8.1796193801199;
-        Tue, 01 Dec 2026 22:43:21 -0800 (PST)
-Received: from [10.51.13.84] ([193.118.38.73])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b10b1ebsm74528531f8f.33.2026.12.01.22.43.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 22:43:20 -0800 (PST)
-Message-ID: <4d006f6d-aa47-4828-9fe4-daab0b2b7e99@gmail.com>
-Date: Wed, 2 Dec 2026 07:43:18 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 8DCAF1F00893;
+	Wed,  2 Dec 2026 06:50:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796194227;
+	bh=Hf4PCkVLe4C9mj55hr0JQem2q97kwDEzG8r1Ux4pINo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ECkU+eJFSARBZaYYVcGao4PXw383tJWC46OaQALSwBnNXdjtYMXtxnnaM2QBwOI7k
+	 AL7/pJTX/v2yxruJHHDyO5J7YlsJqI9EeLLcCKcNgttHbMdLgIE7MO+xGV/ylPKsCe
+	 KkNaHblSPrjdNOdnb0qGmTc41/X+BwofyQVhYE5OLliiASNPgNBspsKM9TBQJ2bF3t
+	 eUlIMXeWYIg+CRR75faV95vjkR8alM4gjKeO21Yi7DSvlq7blGSTvNq/hawpOCu/iQ
+	 7LLUT/DkJHCsqreRt1u0LNrgW3QLj1NJBpKzuHdNHQUPbwOKWUvwKcTS2f6LTDJA2W
+	 0HxFHDzSrKvCA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1A14A4F2AE;
+	Wed,  2 Dec 2026 06:50:16 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Wed, 02 Dec 2026 09:50:02 +0300
+Subject: [PATCH v7 1/3] dt-bindings: mtd: Add Cortina CS7542 NAND
+ controller
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,29 +83,145 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] dt-bindings: bus: Add Altera AXI Timeout Bridge
-To: Rob Herring <robh@kernel.org>, Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-b4-cs7542-nand-v7-1-81d3ed341c77@gmail.com>
+References: <20261202-b4-cs7542-nand-v7-0-81d3ed341c77@gmail.com>
+In-Reply-To: <20261202-b4-cs7542-nand-v7-0-81d3ed341c77@gmail.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Fil Dunsky <filipp.dunsky@gmail.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-mtd@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org
-References: <20261120-feature-timeout-ip-v3-0-affcc644af5e@bruker.com>
- <20261120-feature-timeout-ip-v3-1-affcc644af5e@bruker.com>
- <20261201204917.GA3857649-robh@kernel.org>
-Content-Language: en-US
-From: Vyacheslav Yurkov <uvv.mail@gmail.com>
-In-Reply-To: <20261201204917.GA3857649-robh@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796194214; l=3294;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=0qXWSMESZjG+Rrjv+OyLzyU3xQh2VijD/dbwXnwp4EU=;
+ b=WELdt9H4P5CSo5Kfz0WDQ4xIjDpES18BgDIuK+8oUj7N+na5ERwSU8KgRSchMPhuTZ96zYI9a
+ Fx3bH3kTgFcA+6Yj5M8vF/7y2sAvhoVXMt8qF4y+IOjJdWjklwDN6mc
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On 01.12.2026 21:49, Rob Herring wrote:
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
->> +properties:
->> +  compatible:
->> +    const: altr,axi-timeout-bridge-1.0
-> 
-> Where does 1.0 come from? 
-I tried to follow the naming from other Altera drivers. The IP itself 
-does not provide any version information 
-https://docs.altera.com/r/docs/683609/26.1/quartus-prime-pro-edition-user-guide-platform-designer/axi-timeout-bridge-ip 
-.
+Describe the flash controller registers, optional banked data aperture,
+AXI bus clock, flash interrupt and shared flash reset. The controller has
+two chip selects, 8/16-bit bus support and Hamming/BCH hardware, rather
+than only the configuration supported by the initial driver.
+
+Inherit the standard NAND chip ECC properties. The example explicitly
+selects the ROM-compatible 256-byte Hamming layout used on Almond+.
+Firmware initializes the NAND bus timing.
+
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ .../bindings/mtd/cortina,cs7542-nand.yaml          | 90 ++++++++++++++++++++++
+ 1 file changed, 90 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
+new file mode 100644
+index 000000000..3b7fdf6ee
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
+@@ -0,0 +1,90 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mtd/cortina,cs7542-nand.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 NAND controller
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description:
++  The flash controller has two NAND chip selects and supports 8-bit and
++  16-bit devices, programmed I/O, hardware Hamming ECC with 256-byte or
++  512-byte steps, and hardware BCH ECC. It is on the AXI peripheral bus.
++  The data aperture selects a bank through the controller registers.
++  The flash controller also has access to the shared SSP DMA engine;
++  the programmed-I/O interface does not require that DMA resource.
++  Firmware initializes the NAND bus timing.
++
++allOf:
++  - $ref: nand-controller.yaml#
++
++properties:
++  compatible:
++    const: cortina,cs7542-nand
++
++  reg:
++    minItems: 1
++    items:
++      - description: Flash controller registers
++      - description: Banked NAND data aperture
++
++  reg-names:
++    minItems: 1
++    items:
++      - const: regs
++      - const: data
++
++  clocks:
++    maxItems: 1
++    description: AXI bus clock
++
++  interrupts:
++    maxItems: 1
++    description: Flash controller interrupt
++
++  resets:
++    maxItems: 1
++    description: Shared flash controller reset
++
++patternProperties:
++  "^nand@[01]$":
++    type: object
++    $ref: raw-nand-chip.yaml#
++    properties:
++      reg:
++        minimum: 0
++        maximum: 1
++    unevaluatedProperties: false
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - interrupts
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    nand-controller@f0050000 {
++        compatible = "cortina,cs7542-nand";
++        reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
++        reg-names = "regs", "data";
++        clocks = <&axi_clk>;
++        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        nand@0 {
++            reg = <0>;
++            nand-ecc-mode = "hw";
++            nand-ecc-algo = "hamming";
++            nand-ecc-step-size = <256>;
++            nand-ecc-strength = <1>;
++        };
++    };
+
+-- 
+2.53.0
+
+
