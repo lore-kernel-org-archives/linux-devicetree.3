@@ -1,69 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210451;
-	b=lk0O78WPJw7a0zagj3c3u11BSY+A1YQDFJ1wmnvM9qvH+rw7HECxB7muVuNSZF0Wmkq6
-	 SFDlGEobz2zsqk/nrmEwT2VcGie7pwp+/YVF3umd8qRdl7XT11W5Skb4sV+ecCHRLK6hg
-	 ErrwboI+JA2R4Hhuz3h2tH7IQEcwQpRY+KlwZ79AEVSi5HfCl8pG1scCYw+cCOdQqX0l1
-	 RLCJRoht4JKd1UPGjY3ejoM9s4DYQfWKLMsTwQkfIH7SHVRvSZ0hzdiXu1axF+DLc3ZhE
-	 Gv0RDdfBTQchUmn+wxC02U/XvWQ8lGINif+2j2xQonm8Lv9ReWBZGfPVYJjQZb1JfqQ==
+	t=1796210453;
+	b=ig8ApI9Yg0GS8hDh67L9wDsGSfBoWDgZMhSaLtp9/IvvDr2sfuoieGnL+AMKKXtkN15T
+	 tyWExXnBKkeINn+3UXnReGrHO/T94DF6g+N3DkvXjllXzo1bAIr4iI1m4vzGAOXcIsUFT
+	 jAY07Bp4X2d4Ryu3bb8wTFv17PY4yCuKNh8JMeVKSBnt+D+BmjBQV0jIJSlRtvyza0ghx
+	 TnHPeNeKeHNI1VVU08g0VBxPN21bp2F1wYBhRieh3G9TI1ltsYfk+yotWvlRg9XUQAYcj
+	 /sWCkf846xyoDdg5LctvzsNSQKgul+izttGAueM8r8ynCFqZtmJhb1mmaRZ8y9Wq7zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210451;
-	h=DMARC-Filter:DKIM-Signature:Date:Message-Id:Mime-Version:
-	 X-Lms-Return-Path:In-Reply-To:Cc:From:Received:
-	 Content-Transfer-Encoding:To:X-Mailer:References:X-Original-From:
-	 Content-Type:Subject;
-	bh=VMdenQr9IZWAxshzwA9HVckJqtXVvhwVQuGES233IgU=;
-	b=nQh+owvLrjOnAcH34E8xV89kzVDLHaWace5d4vR3pjzye/okvPiKAJbZ5dNIw6FoE74x
-	 b+vjBKdyFG1sN1HTSEPu9WW+Vfc6JpUbxiwSQij7f0kdXIwDD3tzoGMYazLJJrdQTEGFM
-	 E1Q4amOCbHOJzK+buP9UGz2iiPGhSpabuZBdFOE0JKyt6spnPgzrBsv9aRQVGG8p8/SNm
-	 rpBPuxcVPdescPdUk0zURUMVvhalrg62aAXTWIECGqODJb32J9f98knzFFVQzsk03jZO3
-	 2zPXOwRBx/iVNjxFAgeAdh6KFBLG5VYm6LnC6ilD2G3BrLbmrn2G+ejHGSp4DOAXdRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210453;
+	h=DMARC-Filter:DKIM-Signature:Cc:X-Original-From:In-Reply-To:Received:
+	 Content-Type:X-Mailer:From:Message-Id:X-Lms-Return-Path:
+	 Content-Transfer-Encoding:To:Subject:Mime-Version:References:Date;
+	bh=haS4pNMIbV0FeZB0f+udav1mKC4zCxBB23/t2ZQ+5w0=;
+	b=fjOh+vJ5AHS9EI4hx+IIMaHA74HpBbQpn/lh3IaEMWbsvPmcA/HL1Ef93paDVIl6KVRg
+	 bHFdcogWHCf9NtcnwD1PUPJumlaT0U0EVC3W5takGxlLjj+G6sjFT+pqnfPY1TfvyOPhL
+	 Zq6OolEFLXMZhz+c3hWFBv148vNngFKObFAcWVexRPsZhkWvaqAv2281Jd5m1U5YdEhV3
+	 V7qkshjXNrTb50JfSxriFzNp52wP9hn8+UQsfxwLPSMn8QyCPpe40XoIpNYigLUcKYPnN
+	 +tya4oSF/gdlP4KRkn+omPyAAS++76u1yq1Yg3QBfE300Gb/Lf0Qj/jGk4nRwZ2JK0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.cipunited.com;
 	spf=pass smtp.mailfrom=oss.cipunited.com;
-	dkim=pass header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=2AYlshOW;
-	arc=none smtp.remote-ip=209.127.231.58
-Received: from va-2-58.ptr.blmpb.com (va-2-58.ptr.blmpb.com [209.127.231.58])
+	dkim=pass header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=lgJI89U9;
+	arc=none smtp.remote-ip=209.127.231.44
+Received: from va-2-44.ptr.blmpb.com (va-2-44.ptr.blmpb.com [209.127.231.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68112606A32A
-	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 11:20:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68112606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 908E8606A693
+	for <devicetree@vger.kernel.org>; Wed,  2 Dec 2026 11:20:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 908E8606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cipunited.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cipunited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=2AYlshOW
+	dkim=pass (2048-bit key) header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=lgJI89U9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2303200042; d=oss.cipunited.com; t=1796210445;
+ s=feishu2303200042; d=oss.cipunited.com; t=1796210448;
   h=from:subject:mime-version:from:date:message-id:subject:to:cc:
  reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=VMdenQr9IZWAxshzwA9HVckJqtXVvhwVQuGES233IgU=;
- b=2AYlshOWL5SWV7veCLQroTcePQfZ5Xmv415D/HkFgGe6/mqenQvR/k2r3NJofv6n/jLl6A
- eXb8mrCRRFbYkkpX9B56sjPQnBHeV0bkqmRDNAkg4h762QP9PX5feS5i/xl4xLluqInODX
- hvzoQRP9nwzSRjuZnk8ssRjhWjmZIAc5HOwjBfBmGZcNN3iqGk149T8GkKoGAv6D31B0WF
- 1sGkuSEarxnEIXPACSOa9J9LtD9/JWfvgFkZx4ciILNfAcN2aVMYkONbDYxO0jZcOmA3Os
- PKOtDwcvgAZ6RSfrsQJEbxdofAaHIJzscFmJVGUUkPdkBWyByYKspCRMY33DGw==
-Date: Wed, 02 Dec 2026 19:19:52 +0800
-Message-Id: <20261202-mips-ls7a-wdt-v4-1-4f98cc1fa3ec@oss.cipunited.com>
-X-Mailing-List: devicetree@vger.kernel.org
-List-Id: <devicetree.vger.kernel.org>
-List-Post: <mailto:devicetree@vger.kernel.org>
-List-Help: <mailto:devicetree+help@vger.kernel.org>
-List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
-List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
-List-Owner: <mailto:devicetree+owner@vger.kernel.org>
-Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b0fff0b+f5018c+vger.kernel.org+rongrong@oss.cipunited.com>
-In-Reply-To: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
+ bh=haS4pNMIbV0FeZB0f+udav1mKC4zCxBB23/t2ZQ+5w0=;
+ b=lgJI89U9+TUxUNbUYXdVsChB+sRIpA152jjdZDBukxV6yX4i6UV4ueJGz/dFw/0MbPGgnO
+ NaLsqeeWkgli63G5+zWGqfFUUkRzgvTS8SrvmmGZPrNaYZRWoa0FrVsw89us2ZTcx9QCKU
+ btghTSDpQ4dr/dyrfxC8i8/LnFeJpjiff3QLS38//veTXYa5jGs0vSpTztmB4otmwXlvaz
+ iWckWq/Sbktl7BiWFbHp1rfvGhU73SKQMIZh6lluLAd8IR2L9vLUI9P8Ww9wxk9ji5PbF5
+ S+IgEMo236PPNlXCn1mPjILBkwxVKuUA7NhF6JqlLEBoFalmWfHr64NiR0lWfw==
 Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>, 
 	"Icenowy Zheng" <uwu@icenowy.me>, <linux-mips@vger.kernel.org>, 
 	<linux-watchdog@vger.kernel.org>, <devicetree@vger.kernel.org>, 
 	<linux-kernel@vger.kernel.org>, 
 	"Rong Zhang" <rongrong@oss.cipunited.com>
+X-Original-From: Rong Zhang <rongrong@oss.cipunited.com>
+In-Reply-To: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
+Received: from [127.0.1.1] ([1.192.71.178]) by smtp.feishu.cn with ESMTPS; Wed, 02 Dec 2026 19:20:45 +0800
+Content-Type: text/plain; charset=UTF-8
+X-Mailer: b4 0.17-dev-ce4c1
 From: "Rong Zhang" <rongrong@oss.cipunited.com>
-Received: from [127.0.1.1] ([1.192.71.178]) by smtp.feishu.cn with ESMTPS; Wed, 02 Dec 2026 19:20:43 +0800
+Message-Id: <20261202-mips-ls7a-wdt-v4-2-4f98cc1fa3ec@oss.cipunited.com>
+X-Lms-Return-Path: <lba+26b0fff0e+63cc74+vger.kernel.org+rongrong@oss.cipunited.com>
 Content-Transfer-Encoding: 7bit
 To: "Keguang Zhang" <keguang.zhang@gmail.com>, 
 	"Wim Van Sebroeck" <wim@linux-watchdog.org>, 
@@ -73,47 +65,44 @@ To: "Keguang Zhang" <keguang.zhang@gmail.com>,
 	"Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, 
 	"Huacai Chen" <chenhuacai@kernel.org>, 
 	"Jiaxun Yang" <jiaxun.yang@flygoat.com>
-X-Mailer: b4 0.17-dev-ce4c1
+Subject: [PATCH v4 2/7] MIPS: Loongson64: dts: ls7a-pch: Add missing #address-cells to pic node
+X-Mailing-List: devicetree@vger.kernel.org
+List-Id: <devicetree.vger.kernel.org>
+List-Post: <mailto:devicetree@vger.kernel.org>
+List-Help: <mailto:devicetree+help@vger.kernel.org>
+List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
+List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
+List-Owner: <mailto:devicetree+owner@vger.kernel.org>
+Precedence: list
+Mime-Version: 1.0
 References: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-X-Original-From: Rong Zhang <rongrong@oss.cipunited.com>
-Content-Type: text/plain; charset=UTF-8
-Subject: [PATCH v4 1/7] MIPS: Loongson64: env: Don't warn if UART has clocks node when fixing up FDT
+Date: Wed, 02 Dec 2026 19:19:53 +0800
 
-A UART with clocks node cannot (and doesn't need to) be fixed up.
+The pic node of Loongson-7A lacks an #address-cells property, causing a
+lot of dtc warnings about them falling back to 0.
 
-The fixup is solely for the case in which the UART use a dedicated clock
-source on board (say, a crystal oscillator). IOW, when a UART has a
-valid clocks node, it should use an internal clock source that is either
-nonconfigurable by the board manufacturer, or retrievable by software.
-
-When fixing up FDT using UART information from LEFI, don't warn if a
-UART has a valid clocks node.
+Add the missing #address-cells = <0> property.
 
 Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
 ---
-Currently no Loongson64 platform has such UART nodes, so this is not a
-fix. Later changes will convert some nodes and depends on this.
+This series will modify ls7a-pch.dtsi here and there, so I fix the
+pre-existing warnings to make me more comfortable.
 ---
- arch/mips/loongson64/env.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ arch/mips/boot/dts/loongson/ls7a-pch.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/mips/loongson64/env.c b/arch/mips/loongson64/env.c
-index 7abcca7ab4ed..8135d50c777e 100644
---- a/arch/mips/loongson64/env.c
-+++ b/arch/mips/loongson64/env.c
-@@ -73,6 +73,12 @@ static int __init lefi_fixup_fdt_serial(void *fdt, u64 uart_addr, u32 uart_clk)
- 		if (!reg || len <= 8 || fdt64_ld(reg) != uart_addr)
- 			continue;
+diff --git a/arch/mips/boot/dts/loongson/ls7a-pch.dtsi b/arch/mips/boot/dts/loongson/ls7a-pch.dtsi
+index f304f99946f1..71d4c882d3f6 100644
+--- a/arch/mips/boot/dts/loongson/ls7a-pch.dtsi
++++ b/arch/mips/boot/dts/loongson/ls7a-pch.dtsi
+@@ -17,6 +17,7 @@ pic: interrupt-controller@10000000 {
+ 			interrupt-parent = <&htvec>;
+ 			loongson,pic-base-vec = <0>;
+ 			#interrupt-cells = <2>;
++			#address-cells = <0>;
+ 		};
  
-+		if (fdt_getprop(fdt, node, "clocks", &len) && len >= 4) {
-+			/* The UART cannot (and doesn't need to) be fixed up. */
-+			pr_devel("UART 0x%llx has clocks property\n", uart_addr);
-+			return 0;
-+		}
-+
- 		clk = fdt_getprop_w(fdt, node, "clock-frequency", &len);
- 		if (!clk) {
- 			pr_warn("UART 0x%llx misses clock-frequency property\n",
+ 		lpc: interrupt-controller@10002000 {
 
 -- 
 2.55.0
