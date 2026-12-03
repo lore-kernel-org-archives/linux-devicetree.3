@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321948;
-	b=PA447+XDH/4XD0ON+QsKTN5bbZiH0rCQ5M9APfgKEItwH/YNCbXTvDMKCEWd5gzsgZ0i
-	 XzF1kXovaWLngvGuceob9Fw5n6LzTczbPWv908ivP6L/EPCKSd4VIDcE/3GakhgThJnjK
-	 87FLpJulCc5e0Buh3H/ykJx/YCh5AX8ZGwxX0LYaNxbtfKYsgqOak03/1TNEOYSZFE3e0
-	 iGkglahHMwvq9z3XbtUrHsWG/MTEwemi+nqMAzCMgDho7qDVfZMmpv9U+YHEZqF7432hb
-	 8s72ES6wfdLstQXx8uu8UC1pfIhLA3iMBgoupSbGiGAA5zfxP+aJ7fXk6ar0CrvCReA==
+	t=1796321963;
+	b=0AEabNn00fIbfyPw/94i80ZiOUTJRi+OGw2q3oEVD3/k10GtsCKEJhwnH6N4akyDzwKX
+	 dWK6IANmzx94IBphwiunX4xicP/zpesW77Y64sJCESn/70nHhYR5ykUvZ0wYi9M113Q/f
+	 dRH2PasTIpY1R7wpB99qzDrX0/Pe2Sqd9CBAfnvTxAMYsCOCFedC736v7LGL5RFi7f6ds
+	 Ahfn2lC0ubvu6O4nuICYbZOq656Z4xIy9W8ew3/axzDXF8e7UrMES/LsR9lFOIgM9nHEy
+	 CDn5+oYYh3sDfcJQ8Ut0VX0U/+460+T8UN2wszEvH2hP0tSgoB9vjDgMHOoZ9fobG+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321963;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=/rJUsBuwuwftH4vqg6E04sM03cNiNENIt1BfeDLYrSo=;
-	b=va5hRwUiy0XHlDw+CGR12/NicHima8O0i3OUzoyX3/BMbQuKHrR7JGzT52+DX69hMNBB
-	 LGEA9iQEKniz8K9xfH5I+FsQ8XpiHtE8IRzT9ETeenxU7dVyKrxI8DqznQpxdgAD5PVeD
-	 IH7XnagLl7E4UQj+E/tmRHcd16E5nWvpbzp7F9RvDWEKwCYldplfr9EvsdZ/XiSaNwxPF
-	 pgFPWz3XarFLtQsynmFyOwTyWLdp7Sd+Fo4H4mf78gaMJTtCSwYaYLq9JPDybgiiFxYHd
-	 CUH82HA7qE0cqpPTlWjN3fb/EU3LWbgXT+OwyS5eTJ97OmNQ4pSBVYTvbilAeOgYtBw==
+	bh=QGC6HSooa2b436CVMZbaD4lejzurNTdbdk2xKaMES8A=;
+	b=1CPWrSE0+ycdQwXDpgIjV5aVsnJGeLjUaDTPwbhcPeSYP8fwGrw46tP7O7K4lgk5nTAV
+	 NDt2170zHQuKAf3Ae3LWvueJfruHuxiV1pcY8pgFxkOdEGWbO71EI0KgedUgvvxmODfgS
+	 sgyw5qWMUb+z3RqPDmK9/QNpGZWh2li4ewNQNKz3gIrIYPtT4X9vLTtMt5ZweRVFVa2hw
+	 t5IupqWBkYCj7XmY8XUN9WOo/Beb/Ot7JIGcRPw97EW7dFRaw8E/bOK0BZiiBuVtiDGtU
+	 VRmI8JlN6IBHzfCs2Cmkug1PjDME4XDhdgaW3DIuwbTpiLFDSh5ZuHpCxAsWbu9a3/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqrEbaDu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYe5eyPP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E566E606A32F;
-	Thu,  3 Dec 2026 18:19:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE8B0606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 18:19:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqrEbaDu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 727591F00924;
-	Thu,  3 Dec 2026 18:19:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYe5eyPP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BC1C1F000C1;
+	Thu,  3 Dec 2026 18:19:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796321947;
-	bh=/rJUsBuwuwftH4vqg6E04sM03cNiNENIt1BfeDLYrSo=;
+	s=k20260515; t=1796321963;
+	bh=QGC6HSooa2b436CVMZbaD4lejzurNTdbdk2xKaMES8A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iqrEbaDuySgfMBL//wpDXqrbAv2AJjGRoYARVIMDifh/7lMKqVwfyy/PSkMhX9mtz
-	 f7oBujYOQv0y2rhspmSu7jtvnz1+g0rmq2usS1uqcCtAAFW27tuHayjdpJEZmOCSGw
-	 X4whdM2c9IY7vGfBIRrUbM3a85Dvo+9wOUMLuCVr0N9Dd0MTBXwlVbUhs0Q1gUv73b
-	 lJ298wRN4y3o45qzLqFo88fodtWpkuI7/qEs6v4GjvoLgMT2/lP94bmS6cgfOx/Ltl
-	 J22eEZJAbXWuFnaHxX2g9l8BL+66T8JWRzTAk6p7XgzDLfOZ/oLV3Cf+huuF/Sv0FS
-	 kh16xBe/q3tPg==
-Message-ID: <sashiko-outbox-248366@kernel.org>
+	b=UYe5eyPP0oMR8YnlWXIBIJF1BvBbqETBGDn7/fUCiyc1G9O3eHSLd3jvi/ELUBtyi
+	 9XbBT8V9QO3R9Hs0oWlGIMcHO2s7allx+esOFelFnXavl6dYvSNBWDjgNt0E/OaKru
+	 YBDJnMvSitTzAQ+XV0zWP31UxLWBmamhlMG04430AnGox2qmZi8AitZTHKIUxx/MyO
+	 WsaQjs0XfQ9k4WK8Rvn+QPcB78ClYMboLhHOlfNm7YkXxymEiRV0ZwxkGEaw6BJ9w6
+	 LZHIsqUQS4nW2hUZkFZrQHRk4nLmbGqmqiECf/XrvI6i3yS6V4mg/hCpBlbqufd3kb
+	 u1VrdwLeY3Dmw==
+Message-ID: <sashiko-outbox-248367@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/5] dt-bindings: arm: stm32: Add clock inputs to
- STM32MP2 SYSCFG
+Subject: Re: [PATCH v3 1/7] dt-bindings: power: st: add STM32MP PM domain
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gabriel Fernandez" <gabriel.fernandez@foss.st.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-ups_mp25_clk_syscfg-v6-1-76d65d1b811d@foss.st.com>
-References: <20261203-ups_mp25_clk_syscfg-v6-0-76d65d1b811d@foss.st.com>
- <20261203-ups_mp25_clk_syscfg-v6-1-76d65d1b811d@foss.st.com>
+To: "Patrick Delaunay" <patrick.delaunay@foss.st.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203181556.v3.1.If3d55e03486413ca40ac73f9bf07046e76a00f0a@changeid>
+References: <20261203171721.1525015-1-patrick.delaunay@foss.st.com>
+ <20261203181556.v3.1.If3d55e03486413ca40ac73f9bf07046e76a00f0a@changeid>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 18:19:07 +0000
+Date: Thu, 03 Dec 2026 18:19:22 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,68 +60,104 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: arm: stm32: syscon hijacks CK_KER_LTDC as SYSCFG
-  register clock
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: power: st: resource-less virtual
+  power-controller node in DT
+- [Low] dt-bindings: power: st: generic family compatible
+  st,stm32mp-pm-domain
 --
 
-commit ecf1ac1c1204c5b9b0e91c51ad320f4722c22c75
-Author: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
+commit 972218ae1b021da75a049c0fa22e93c28248970a
+Author: Patrick Delaunay <patrick.delaunay@foss.st.com>
 
-dt-bindings: arm: stm32: Add clock inputs to STM32MP2 SYSCFG
+dt-bindings: power: st: add STM32MP PM domain
 
-This commit adds the st,stm32mp235-syscfg and st,stm32mp255-syscfg
-compatibles and documents the three display mux input clocks on the
-STM32MP2 SYSCFG syscon node.
+This commit adds a Device Tree binding schema for the STM32MP D1 power
+domain, modeling the RCC clock dependency of CPU1 peripherals on the PSCI
+cluster power domain.
 
-> diff --git a/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.=
-yaml b/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml
-> index a559f8b03b842..2a3c0ce903914 100644
-> --- a/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml
-> +++ b/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml
+> diff --git a/Documentation/devicetree/bindings/power/st,stm32mp-pm-domain=
+.yaml b/Documentation/devicetree/bindings/power/st,stm32mp-pm-domain.yaml
+> new file mode 100644
+> index 0000000000000..b4118e1e5a38f
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/power/st,stm32mp-pm-domain.yaml
+> @@ -0,0 +1,48 @@
 
 [ ... ]
 
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - st,stm32mp235-syscfg
-> +              - st,stm32mp255-syscfg
-> +    then:
-> +      properties:
-> +        clocks:
-> +          items:
-> +            - description: LTDC kernel clock
-> +            - description: LVDS PHY pixel clock
-> +            - description: DSI PHY byte lane clock
+> +description: |
+> +  The STM32MP SoCs contain a D1 domain for PWR and RCC, which defines the
+> +  devices assigned by RIFSC to CPU1, the Cortex A cluster powered by VDD=
+_CPU.
+> +  the devices in this domain are functional and clocked by RCC only when=
+ the
+> +  cluster domain is active, not in Idle state. The devices in this domai=
+n are
+> +  not powered by VDD_CPU and are wake-up capable in Stop1 low power mode=
+s.
+> +
+> +  This power domain node represents this dependency (see PWR table
+> +  "Functionalities depending on system operating mode").
+> +
+> +properties:
+> +  compatible:
+> +    const: st,stm32mp-pm-domain
+
+[Severity: Low]
+Should this binding use a SoC-specific compatible string instead of the
+generic family name st,stm32mp-pm-domain?
+
+Documentation/devicetree/bindings/writing-bindings.rst prohibits
+device-family names in compatible strings and requires SoC-specific ones
+(like st,stm32mp25-rcc and st,stm32mp25-rifsc), so future SoC differences
+can be distinguished in the DT ABI.
+
+The description also attributes STM32MP2-specific hardware (RIFSC, D1,
+VDD_CPU) to all STM32MP SoCs, whereas STM32MP13x and STM32MP15x use
+Cortex-A7 and ETZPC.  If kept, using a SoC-specific compatible such as
+st,stm32mp25-pm-domain and scoping the text to STM32MP2x avoids both issues.
+
+> +
+> +  '#power-domain-cells':
+> +    const: 0
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - '#power-domain-cells'
+> +  - power-domains
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    power-controller {
+> +      compatible =3D "st,stm32mp-pm-domain";
+> +      #power-domain-cells =3D <0>;
+> +      power-domains =3D <&cluster_pd>;
+> +    };
 
 [Severity: Medium]
-Does putting the LTDC kernel clock at clocks index 0 on a syscon node
-cause drivers/mfd/syscon.c to hijack it as the SYSCFG register clock?
+As reported by Krzysztof Kozlowski on v1 [1], does this binding introduce a
+resource-less virtual power-controller node in DT solely to work around
+Linux genpd wakeup handling?
 
-When any consumer looks up the SYSCFG regmap, of_syscon_register() calls
-of_clk_get(np, 0) and passes ck_ker_ltdc to regmap_mmio_attach_clk(),
-which permanently keeps it prepared for the lifetime of the regmap.
+The node has no hardware resources (no reg, clocks, resets, or supplies)
+and controls no power switch; it only wraps cluster_pd to avoid
+GENPD_FLAG_ACTIVE_WAKEUP set by psci_pd_init().  This commits a virtual
+node into the permanent DT ABI, contrary to writing-bindings.rst.
 
-Because ck_ker_ltdc is parented by the non-atomic OP-TEE SCMI clock
-FLEXGEN_27, scmi_clk_ops_alloc() maps clock enable to ops->prepare.
-That leaves FLEXGEN_27 enabled in OP-TEE for the entire system uptime,
-even on headless boards or while the display is off.
+Could the existing RCC node provide this power domain if the dependency
+belongs to RCC, or could out-of-band wakeup signaling via
+device_out_band_wakeup() in genpd_finish_suspend() handle EXTI1 wakeup on
+cluster_pd directly?
 
-Every unrelated SYSCFG register read or write also calls clk_enable() and
-clk_disable() in regmap_mmio_read() and regmap_mmio_write(), repeatedly
-toggling the LTDC hardware gate (GATE_LTDC).
-
-Ordering clocks around of_syscon_register() also bakes a Linux syscon.c
-quirk into the DT ABI, and ck_ker_ltdc is guarded by SEC_RIFSC(80) in
-clk-stm32mp25.c rather than always being provided by RCC.
-
-Could the display clock mux instead be placed in a dedicated subnode, or
-otherwise avoid generic syscon clock attachment on SYSCFG?
+[1] https://lore.kernel.org/r/20261123-pretty-strict-caracara-bfcaac@quoll
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-ups_mp25_c=
-lk_syscfg-v6-0-76d65d1b811d@foss.st.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203171721.1525=
+015-1-patrick.delaunay@foss.st.com?part=3D1
