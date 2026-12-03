@@ -1,47 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295921;
-	b=gukjnaxdSmouImXTX6YV067LyJ5c9rANyJG7feeXwkBEK8lKfbG9mDqX5OtbZtDj+fmm
-	 NrBLKNusqrOz/gE4fUIGJDOTAP5gYrVekGNX/JQLZUrkhjDnKEJhAxX+mqyxcdZb9BXuQ
-	 jxR6bmYC8StW2/eTJZdC6T0rux8Pyf8UmUCkbyArBzGjyJhNBWDfUG+q8qBuYQro4JloS
-	 cozbtb79Z3D7w+j2tcF/VNGYr4WQOZMzWvO2rFxDNxauTXNBcSD7o8nN3HJeH9T1eBEEe
-	 k9q5TaFbNMEeN2AnIAzNMfSoaEXow8xEtmAr6bBwPhTUMc3WMhHS3/EjW66zEYiY7Tg==
+	t=1796295992;
+	b=QbDqBRN3tWXRdjKHPuzR8y8uhL4zvvOhh3fqFwE8DhkD5m91KZz/HDS0ruE5VXOkWO1K
+	 FZi/V7eqfkl4hWZY0a1+hyyq751rABFxOzSmY8LMhhanbWB8GQu6c5c/H4EIu3R9sBnZ/
+	 h4ckFgItKoY5GEILN60WNpri7gEmPU8l2B9hWLHmlXewzYBne1l+nJeZnfp2iTddqbPkQ
+	 h4yyPL/2kFNQmKDeF8+tHmfcdRP8kPdCTef/Rm22gnqzTDO5pRk6EBxRiULfCeKXJW8YW
+	 3XPTdHsQ1Nd8825XTtCO/ndxoKvn2QWY1+4iMgQirurgroMnx7b0snPgYxP5cUwHnFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295921;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=U4jxBKAnH/n1ZuTVutTmuwCiMtgWHwBROAUi/s74azk=;
-	b=frxBYyM3pfcAudw6IveWJd7bev/HWDRfhjz4ANUsmmI0lP6KB2wzpY+H6c5QQ5WUXcYI
-	 7lPxiJG6znydqdcP+UE7bjKvMT36OOZ3+qmpBIRtj9kW9TJ6NEPWLkw0MTc7LnXXeLk+j
-	 ARWAs5wV3kXf0uhxm86kG2VQ9pXtEosRSWF9xrgRx4TXoID+fKx66S80NB2wQheROaY5I
-	 2PL8HQ0U0bWSjAJfmsi0R2qs1H3M1HNmRBl8B+ZKjkAxfdTquOajiGpkhn/+pdiE5JSv4
-	 uVnZhdt6D7uosijX/ktAQGZcoh6YhCiWfxj+Ew0R/SmrX6bRplBIC66/+ctuLzbf+WA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295992;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=XZilPxcC98GXuPctgQDl8lghpLPqV8cTNgqlgT8lvgA=;
+	b=ksc/4YxDnUQLooDCh2e9kYgJVSYbO5MeYWk2pXSpebEWpB1Uxv7Of+fMxe16EY0hwlDY
+	 VYgPZI/f6p8lSjKsy7itbLbN5nmGRrAgpXjgV1McQo3+mUzkxi+nhDNk4cmGTc2Alag63
+	 e5DerQRl9JTedC0YHm+udUfMRL+XhUr5hBVIF4z/WS8u1tme/7vXC/xUw9o2Us+WDeuxz
+	 g+Sq1JFxYzLxKkP5aDeaw9xjVKSgvkFXbsywhc0EWgCSz0jXBw09cQqGfSreaFf4ueijc
+	 xrZ6i+UCFPNECcQ9LkVM/zHw5cBw712wQ+cuXp25cb2ktNznUF42JlxXf/k0kQeTprA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1UZuz6Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrzSb7v+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D776606A322;
-	Thu,  3 Dec 2026 11:05:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60C11606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 11:06:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1UZuz6Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C75501F00893;
-	Thu,  3 Dec 2026 11:05:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrzSb7v+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86AFB1F00896;
+	Thu,  3 Dec 2026 11:06:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295921;
-	bh=U4jxBKAnH/n1ZuTVutTmuwCiMtgWHwBROAUi/s74azk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=m1UZuz6ZOq6WTiApewdyZGNM2iDONZNXYB/LOfKrhji0QewAClKr7hQhOJOV4lnkv
-	 k05Ne+AhgpXLYiCxOSEjQU7ClDewQqQ3Pho5SGEA55ClsEoUN3qaJ+cmMgHD/gOQi3
-	 Z4SUxy+b9UU4yM3JEfVTvtQ7KlZi1cfqCgXYdMCxklfLCVlxxGSm6B60cDSy42GTpJ
-	 sM5TV4s0mwuZeEtmbV2x64K2y3bPDlh2vBSod7eKj5mym5YhvFpaMj1K3CIy/A9BK1
-	 w/WVPOFMmj0nXrbPX3Z+/6+V+TrOKCPkz0LlMw22SgDY9kAw6T+YJZDiX0YR3oa4DE
-	 q4VEJec3h31QA==
-Message-ID: <97b489c1-bc45-4f3e-86b3-b491e4c5bc7d@kernel.org>
-Date: Thu, 3 Dec 2026 12:05:16 +0100
+	s=k20260515; t=1796295991;
+	bh=XZilPxcC98GXuPctgQDl8lghpLPqV8cTNgqlgT8lvgA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZrzSb7v+BjdIgy4J/cxPEp01QLueN2etZ1KTRpt2NUZrXAVGVnJDeSKFZxy9warDM
+	 Ex4oriT9xnE3CwVK56VeHjQ6aosCFR6O0mVNukU4wKqGJyszhu8C242aNLcFjAznMV
+	 dWG+7fm48/brduJL/s8PmEzKJj1j5IKwFtIS2PhXPaAfTQE6P5rlCzx9euMI46Sc68
+	 gx0TjwQwjppDypWySCsNdq0+9AoV2GmQo4wprkA5sH7U7ZihE4LveTTNe0rK/ASdMH
+	 5cK1SLLrkTBbMJt0YE9pLHahK5Z6jwxRKOITn75LhaqlwCUrR4u/yIi4OH1hMUfRPa
+	 sXnoUFRksPGug==
+Message-ID: <sashiko-outbox-247644@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 10/10] phy: qcom: edp: Add Nord DP PHY support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nabige Aala" <nabige.aala@oss.qualcomm.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261203-nord-drv-dt-v4-10-a899d23af07a@oss.qualcomm.com>
+References: <20261203-nord-drv-dt-v4-0-a899d23af07a@oss.qualcomm.com>
+ <20261203-nord-drv-dt-v4-10-a899d23af07a@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 11:06:31 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -50,91 +59,189 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 1/2] dt-bindings: input: add OnePlus pogo-pin keyboard
-To: wyibo6109@gmail.com
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org,
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261202164027.1571792-1-wyibo6109@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261202164027.1571792-1-wyibo6109@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 02/12/2026 17:40, wyibo6109@gmail.com wrote:
-> From: Yibo Wang <wyibo6109@gmail.com>
-> 
-> Hi Krzysztof, Dmitry,
-> 
-> On 01/12/2026 04:57, Krzysztof Kozlowski wrote:
->>> Should it be a supply instead of GPIO? And then use "regulator-gpio".
->>
->> Indeed, wording is quite confusing. I assumed this is some internal
->> XPWRDN pin, but supply suggests, well, supply.
-> 
-> The vendor driver shows it depends on the board: it keys its power
-> handling on the presence of a pogopin-power-supply property (feeding
-> the connector from an LDO) and otherwise drives a pinctrl power
-> enable, see setup_power_config() in
-> https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/tree/oneplus/sm8850_b_16.0.0_oneplus_15/vendor/oplus/kernel/device_info/pogo_keyboard
-> 
-> So v8 describes both, each optional:
-> 
-> - vdd-supply for boards that feed the connector through an LDO;
-> 
-> - enable-gpios for the enable pin, active high, driven high while the
->   keyboard is attached.  It is an enable and not a powerdown input:
->   the vendor pinctrl states it replaces are named pogo_power_enable /
->   pogo_power_disable.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] phy: qcom: edp: qcom_edp_dcc_calibrate_nord() polls all lanes
+  in 1-lane mode
+- [Low] phy: qcom: edp: duplicate v6/v8 code and misplaced Nord
+  definitions
+- [Low] phy: qcom: edp: extra AUX/DRV_LVL writes in
+  qcom_edp_tx_res_config_nord()
+--
 
-No, this is one thing. Based on schematics or datasheet. It cannot be
-both - GPIO and power supply.
+commit a5802c72f11d33fa941a827664efb57ba7c55383
+Author: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
 
-Best regards,
-Krzysztof
+phy: qcom: edp: Add Nord DP PHY support
+
+This commit adds DisplayPort PHY support for the Qualcomm Nord SoC,
+reusing the v6 QSERDES COM register layout and making com_ldo_config
+optional in struct phy_ver_ops.
+
+> diff --git a/drivers/phy/qualcomm/phy-qcom-edp.c b/drivers/phy/qualcomm/p=
+hy-qcom-edp.c
+> index 46bc9a7797675..77e8a92c1bc67 100644
+> --- a/drivers/phy/qualcomm/phy-qcom-edp.c
+> +++ b/drivers/phy/qualcomm/phy-qcom-edp.c
+
+[ ... ]
+
+> @@ -1521,6 +1525,299 @@ static int qcom_edp_phy_probe(struct platform_dev=
+ice *pdev)
+
+[ ... ]
+
+> +static int qcom_edp_tx_res_config_nord(const struct qcom_edp *edp)
+> +{
+> +	u32 aux_cfg2;
+> +	u32 tx_band;
+> +
+> +	if (edp->dp_opts.link_rate =3D=3D 8100) {
+> +		aux_cfg2 =3D 0xa0;
+> +		tx_band =3D 0x07;
+> +	} else {
+> +		aux_cfg2 =3D 0xa4;
+> +		tx_band =3D 0x05;
+> +	}
+> +
+> +	writel(aux_cfg2, edp->edp + DP_PHY_AUX_CFG(2));
+> +	writel(0x06, edp->tx0 + TXn_RES_CODE_LANE_OFFSET_TX0);
+> +	writel(0x06, edp->tx0 + TXn_RES_CODE_LANE_OFFSET_TX1);
+> +	writel(0x06, edp->tx1 + TXn_RES_CODE_LANE_OFFSET_TX0);
+> +	writel(0x06, edp->tx1 + TXn_RES_CODE_LANE_OFFSET_TX1);
+> +	writel(0x06, edp->tx0 + TXn_TX_EMP_POST1_LVL);
+> +	writel(0x06, edp->tx1 + TXn_TX_EMP_POST1_LVL);
+> +	writel(tx_band, edp->tx0 + TXn_TX_BAND_NORD);
+> +	writel(tx_band, edp->tx1 + TXn_TX_BAND_NORD);
+> +	writel(0x12, edp->edp + DP_PHY_TX_LN0_DRV_LVL_NORD);
+> +	writel(0x12, edp->edp + DP_PHY_TX_LN1_DRV_LVL_NORD);
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+As reported by Dmitry Baryshkov on v2 [1], should
+qcom_edp_tx_res_config_nord() be reprogramming DP_PHY_AUX_CFG(2) and
+DP_PHY_TX_LN0/1_DRV_LVL_NORD inside tx_res_config()?
+
+qcom_edp_tx_res_config_default() only configures TXn_TX_BAND,
+TXn_RES_CODE_LANE_OFFSET_TX0/1, and TXn_TX_EMP_POST1_LVL, leaving the
+initial drive-level writes to TXn_TX_DRV_LVL hardcoded in
+qcom_edp_phy_power_on().  Because of that, qcom_edp_phy_power_on() still
+unconditionally writes 0x1f to edp->tx0/tx1 + TXn_TX_DRV_LVL on Nord right
+after tx_res_config() returns, even though Nord relocates drive-level
+control to DP_PHY_TX_LN0/1_DRV_LVL_NORD.
+
+Moving the initial TXn_TX_DRV_LVL writes into
+qcom_edp_tx_res_config_default() and keeping DP_PHY_AUX_CFG(2) outside
+tx_res_config() would avoid those legacy writes on Nord and keep the
+callback symmetric across SoCs.
+
+[ ... ]
+
+> +static int qcom_edp_dcc_calibrate_nord(const struct qcom_edp *edp)
+> +{
+> +	u32 tx0_done =3D 0;
+> +	u32 tx1_done =3D 0;
+> +	int tx0_ret;
+> +	int tx1_ret;
+> +
+> +	writel(0x07, edp->tx0 + TXn_DCC0_CTRL_NORD);
+> +	writel(0x07, edp->tx0 + TXn_DCC1_CTRL_NORD);
+> +	writel(0x07, edp->tx1 + TXn_DCC0_CTRL_NORD);
+> +	writel(0x07, edp->tx1 + TXn_DCC1_CTRL_NORD);
+> +
+> +	usleep_range(200, 250);
+> +
+> +	tx0_ret =3D readl_poll_timeout(edp->tx0 + TXn_DCC_DONE_NORD, tx0_done,
+> +				     (tx0_done & 0x03) =3D=3D 0x03, 50, 10000);
+> +	tx1_ret =3D readl_poll_timeout(edp->tx1 + TXn_DCC_DONE_NORD, tx1_done,
+> +				     (tx1_done & 0x03) =3D=3D 0x03, 50, 10000);
+> +
+> +	qcom_edp_dcc_disable_nord(edp);
+> +
+> +	return tx0_ret ?: tx1_ret;
+> +}
+
+[Severity: Medium]
+Can qcom_edp_dcc_calibrate_nord() time out in 1-lane mode?
+
+nord_edp_phy_cfg sets .bias1_en_2lane =3D 0x03 to keep TX1 transceiver bias
+enabled in 2-lane mode, but in 1-lane mode qcom_edp_phy_power_on() still
+hardcodes bias0_en =3D 0x01 and bias1_en =3D 0x00 right before calling
+dcc_calibrate().  Yet qcom_edp_dcc_calibrate_nord() enables DCC and polls
+both sub-lanes of tx0 and tx1 regardless of edp->dp_opts.lanes.
+
+With a 1-lane sink or after lane down-shift via
+msm_dp_ctrl_link_lane_down_shift() -> msm_dp_ctrl_enable_mainlink_clocks(),
+TX0 lane 1 and both TX1 lanes are unbiased during calibration.  If DCC
+completion depends on transceiver bias, qcom_edp_phy_power_on() returns
+-ETIMEDOUT, skipping clk_set_rate() for the link and pixel clocks while
+msm_dp_ctrl_enable_mainlink_clocks() ignores the error and breaks 1-lane
+bring-up.
+
+Separately, if tx0_ret already timed out, polling tx1 still waits up to
+another 10 ms before discarding tx1_ret.  Either gating DCC enablement and
+polling on edp->dp_opts.lanes (or biasing all calibrated lanes in 1-lane
+mode) and skipping the tx1 poll on tx0_ret failure would address this.
+
+[ ... ]
+
+> +static int qcom_edp_phy_com_resetsm_cntrl_nord(const struct qcom_edp *ed=
+p)
+> +{
+> +	u32 val;
+> +
+> +	writel(0x20, edp->pll + QSERDES_V6_COM_RESETSM_CNTRL);
+> +
+> +	return readl_poll_timeout(edp->pll + QSERDES_V6_COM_C_READY_STATUS,
+> +				  val, val & BIT(0), 500, 10000);
+> +}
+
+[ ... ]
+
+> +static const struct phy_ver_ops qcom_edp_phy_ops_nord =3D {
+> +	.com_power_on		=3D qcom_edp_phy_power_on_nord,
+> +	.com_resetsm_cntrl	=3D qcom_edp_phy_com_resetsm_cntrl_nord,
+> +	.com_bias_en_clkbuflr	=3D qcom_edp_com_bias_en_clkbuflr_v8,
+> +	.com_clk_fwd_cfg	=3D qcom_edp_com_clk_fwd_cfg_v4,
+> +	.com_configure_pll	=3D qcom_edp_com_configure_pll_nord,
+> +	.com_configure_ssc	=3D qcom_edp_com_configure_ssc_nord,
+> +	.tx_res_config		=3D qcom_edp_tx_res_config_nord,
+> +	.set_voltages		=3D qcom_edp_set_voltages_nord,
+> +	.dcc_calibrate		=3D qcom_edp_dcc_calibrate_nord,
+> +};
+
+[ ... ]
+
+>  	{ .compatible =3D "qcom,x1e80100-dp-phy", .data =3D &x1e80100_phy_cfg, =
+},
+> +	{ .compatible =3D "qcom,nord-dp-phy", .data =3D &nord_edp_phy_cfg, },
+>  	{ }
+>  };
+
+[Severity: Low]
+As reported by Dmitry Baryshkov on v1 [2], can qcom_edp_phy_ops_nord reuse
+the existing v6/v8 definitions instead of duplicating them?
+
+qcom_edp_phy_com_resetsm_cntrl_nord() is an exact duplicate of
+qcom_edp_phy_com_resetsm_cntrl_v6(), and edp_phy_vco_div_cfg_nord is an
+exact duplicate of edp_phy_vco_div_cfg_v8.  In addition,
+qcom_edp_phy_ops_nord assigns qcom_edp_com_bias_en_clkbuflr_v8 instead of
+qcom_edp_com_bias_en_clkbuflr_v6 even though Nord uses the
+QSERDES_V6_COM_* register layout everywhere else.
+
+Also, placing the Nord macros, tables, callbacks, ops, and config structs
+after qcom_edp_phy_probe() differs from the other SoCs defined earlier in
+the file, and qcom,nord-dp-phy is out of alphabetical order in
+qcom_edp_phy_match_table[].
+
+[1] https://lore.kernel.org/r/qqfucmyebsvemdr5px33wabsxxq4owozwmxcqu62sprs5=
+k32bo@kb5pjx2m4ucq
+[2] https://lore.kernel.org/r/53h45tzuwxcpa3dgto5jcpc74hpeifzuhdjwvwlgsbvkx=
+axlcg@p2p5rciv3e2g
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-nord-drv-d=
+t-v4-0-a899d23af07a@oss.qualcomm.com?part=3D10
