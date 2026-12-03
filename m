@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268035;
-	b=uD+h3PitiU8QplYUCysgIPFRIh52CbKxVHmf1ssJ884fgTE9u3Vd/K7iebVxbe/SaZOh
-	 xx/WD0TYpDPA7SifMnxMAS3E3/3eRqLE4IgbQ5tp7nhv8Ag4yEd11yHLubrQFXjqcTh5U
-	 2fU/v29S4RpEKGZYeZw4lTurvyYX3MynXwhajzTcnhl6knufvpuRtUL7fDdnlCOtnMiWp
-	 y0X0uCoSahn6SpJa+nyHt22epiCd/mFAa+hgfIrC0xSssVUluVjBri7SRk3qV9vt543sV
-	 a4grMD44ex7D+QpqyBqP7JIT9JYxIy6W4D7GiAtfaA1Hnc0jg2GS9KYRgjJ/n+e+8AA==
+	t=1796268043;
+	b=Jdg1/1Vi3i5yDuJlvtbPVEipR/wptQiAo8zfR+GGoL4nSgPmxKY67FJGoy0CSvBlO3JX
+	 rEVjUkuioE9ANTZ1dw/jsC7ArWJ/5e7RCOayF0BZMTi8NKKeeq+gcKrYWPfqZkgQQrxDw
+	 TPZI+U+OpBmy6DT6+Z8fSD9LXQRCMXj7oI4DZq+8WjLeVc0f9c8YJAG8oSVH0OjBW50ud
+	 MIdjDG/IIfiOwg7BNPT3kzjebqPnqiCRBrGDhgCQB13ypZ6FoeRZUjX8i7ilOmPyLHp6n
+	 1HwCm3n/m1okMgTbsdEyX9OJJHu2WECOq+pJGPtrDZzIBR4c1IDwCms3V/Xn6Z7uPPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796268043;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Fa5+/s4C8bANdG/qbg1265bGnG21v+Ys9kwVkAqPoMw=;
-	b=PQwJXmG5b5QWdWItedWJR8/iibyq6Zh6dVXdE+Wh2tS1Kemd/hl5VrPFLq+4PAJ8ZJHU
-	 wkSohBCeDxwLHxaWkGy1V3PJaoq7oZCn1rUWiiWO80JnM2TTH1JhP9mADd3NniISaYLM5
-	 IpAtmP3N6e0ONA+bt8G7V+ZT/OPCZpYlCyK8k0+qgV+UrdZgTOMTPHdSACebeZbEhOghK
-	 RoQ83aR7zI6FdWhz5mSM8HMtDGZ95wVtxtp0aINZBj/5Ly0wLxDD1tB+IAETKpmbLav7m
-	 WvK44S7IKMlq9jiMB7vBI/EmX86TK/l1egnLhZFaIcpkufrNgG7KXSah2L/AzWRe4FA==
+	bh=SRysOtQ1GcCxSIip6OSH5OwlcazymNbAVcMBxFSUqS0=;
+	b=JzQYjG9SJPqDThh4H+6vZ0HDx8yhYDBrhM+muZn3fmMZLuMl0Qx5kyeuLE6rUVbTZnYN
+	 gndgtM4o4mt/MBU6skPO0vl0vbqxR3KiyoKV2NhxFbn5qS0wz14XAYC/3TNslzcPvT4RH
+	 u4tnxMvGiP4MIQiYRVaiQKfwDRdNlhGZNR41DHzeNXyPlYssvhkAcCSyWSKr93328uHRa
+	 vRHU76Ua/Kcu1NDAdCHU2zOo1yrj5UOWW/R5BlXIxjuvqeGsmbBerwVQi3upO79drvojs
+	 sHAIdoHMgyhwAwe9bEXmzUiCDJgf/9JN2ary//yA6lPxWRBLLv71o8lRGVONQ+dSO4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=jclark.com;
 	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ZUFuvAZG;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QGNK+C6X;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B006606A32D
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 03:20:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B006606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D98606A32D
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 03:20:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1D98606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ZUFuvAZG
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cde827b7b95so5099397a12.0
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 19:20:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QGNK+C6X
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8a0880a46e7so327782b3a.1
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 19:20:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796268034; x=1796872834; darn=vger.kernel.org;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796268042; x=1796872842; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Fa5+/s4C8bANdG/qbg1265bGnG21v+Ys9kwVkAqPoMw=;
-        b=ZUFuvAZG6Oj0gZyQMd0WDgyVCymYeTWhXZCe4p/wrocNl++6EWcaySIUXalVuNUcCo
-         hVMuhJn3m+gQQNM9gRsmK6mJcNtNFSpbJI5bhnQEUqw800QtNhccNJWruo3MnZUS38HW
-         LCufJanva6CUhLueSYVtuZB9ocY1y1OnutKdVUkxpeRHyxF2D9PhyIN6SbhXABWJoIus
-         YrDcxAk6xJOVdzv4Y+lR7ZXM4qdAzd3XqvDn2Lh6ickTK2h6qkSWYrOOtyqvSMhzjeWM
-         LlePbJp+5Hmo5deb9HsWsF2uyjDI789PkFYRNVC6dNAGxXRNZ4be2EDS+vewpCqPcD4K
-         FTkQ==
+        bh=SRysOtQ1GcCxSIip6OSH5OwlcazymNbAVcMBxFSUqS0=;
+        b=QGNK+C6XeakGJSM2IRCrb9DoJ3+WQ+BD/78OL50wBx++cde+Pog4ETuzMrzN8ti0y+
+         xD1GN+aXK1ppQ5sC0hRJ33rDZ3g7iofPU8eKjlTKFpNWEhu7S5lZ1mdhYo9MDLzIlOit
+         4wAK61PvgfLGM8f8zYq6psp2IKUnvzSyEeXE+xhnZqDUbxoVe7uA/4Cu74T0pXv5DbSs
+         3cLX/nHIBsQm4BrES6I1CrmANMAylh547ULlUqxqB/jqoDeRLh1z7p/tnoV17hlgxaqv
+         fG6cXDSyVeEqrYeo2QdUybwJyMTIVBnnmd7KgEvfXJ6+c4m+XYMU1SuoDiKy+v2EqcUU
+         Zf+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796268034; x=1796872834;
+        d=1e100.net; s=20260707; t=1796268042; x=1796872842;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Fa5+/s4C8bANdG/qbg1265bGnG21v+Ys9kwVkAqPoMw=;
-        b=cqTINhvkkDeTCcAyL9/Y31ud8ToFxETEkbrBcYCIRTHsDTPaSl+nnPfEd0QJ55aKA9
-         xRpx+XdVCqlYExFd0rVnNQ/QjHV0aEhfTi6gzpt04Snf0fV8lmZnOhacLYJdyMSOTxmD
-         zI44+2EiY+zBZL5jmPdBM6fvXPcAvEFUaBnZxrr/UIKAYOpdr5AxzsFvTzeysWMqWphx
-         5axry0Njsj5vMS3VXGzX+tXH0M2fWoFJpA22Mn4ChLjDiXCFb3bd3r6OtPpIV3TPzQUd
-         j8Tc3ceH0bw2pXhjFcHWm8OhcBUxSaiqM+IasLg8ucwXrwMajkY0AZ4oZrsUkFv0RZ+x
-         Rq8A==
-X-Forwarded-Encrypted: i=1; AL+hErFD2WJs5/SwW+EwfZBXRdEmlOyZwKuQU2wxHqoAMqzOJDUSV9J/5RXDt8jy8Dxcz61XzklZb2tQ9v39@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6aUGCRUF2XjnL7Ng0o11Plt4yRNRVZ958YYqgco2egN95rfUh
-	Ifv89/BXGZY94ilu1Q3/ZXO6BqoI575Nn7XW/fJBOPSxl4FO588KrEusWQyP1Dg6WA==
-X-Gm-Gg: AZFdTZeks9RKPUIsivbKba/3eBET1MKzrS+islnBIlg/vHosphyMJxt7gjwIANPRRnG
-	et8mY9WMM/+nO4GRoW4bbK1mfNVoliz7uxe/ziy2U8GIm58KyZmVPooxcV1GlbioVINAW/fHAG4
-	+grICTEXN+6gDQjKjCVgs6Qz2MbaMRFlgep7pyr4RS1Cb1yD9z4SPdZ7gJVevvzLEESOSecju+c
-	8KlRgKmRN+1LoRQpASof20QmLnR3u/FHvfKKMg+3Qb1VdEMkJbxSVnDalX7KpPjYuDC8k+3sQZu
-	sbCQwBQTrSZDgSSaQ/Bqe4YxQ9gr67FeC8hxFUpbExFFxhG71V0gwHUyo0/9EKVYgvIXQ95i/BM
-	K27VK74ow6yywSxfVFnoyvXZST0uVwBz6cr/yTP39lja1Cr/JreuRGP9fiU3q1ERuMkstrtnQWm
-	6Qztd1c9CfQAoqBFZl6WyFkFJ74m/HfDJmYVqIwyYQ7MtHQ0VFSSluPW2Uy3ZXZ6uBliWBcZWUf
-	Npg4Fp50/O4DKoq9bJk9K8k0mbKBtum69o99TM+l6l+DVC5/Of3nj3xE4Q2wpHQvxBnAb2TPTDB
-	JVfRKt37ozPm7pqTblyssAYe7G8vsQA1p+tF0+Dz69LPAJ94wQE0ercYcXHxcjiphttQdtzOnQk
-	0X/+rz9ck4rHHZUTI6lo=
-X-Received: by 2002:a17:90b:39a7:b0:3b0:ac2c:1619 with SMTP id 98e67ed59e1d1-3b41c961e33mr41213722a91.39.1796268034224;
-        Wed, 02 Dec 2026 19:20:34 -0800 (PST)
+        bh=SRysOtQ1GcCxSIip6OSH5OwlcazymNbAVcMBxFSUqS0=;
+        b=AQsIGiUa5M96MfzGUU3FJ0HssRW3ioS/i/IF4hEDVvKHQsQaO5Mf6ujWcj0zIXd47L
+         /SKMAI+rkifEUTCpgaEp8RpUOK5uot3BjTvogPQswiWJwt6BDZv32xZHa8om9hhqMaUC
+         J3C/TzucG4Q0gliFL9dJu62yPxzuP5zKvZogJBtWp4ounDCYydJfqNaZvuNaXp0N9IXF
+         H8qhTF3CFQLbhbcIbMEXuBvRl9TYE2FzaC2RDnTiB7DbxcDLyapvr6mrpKAQS+Jh0DWF
+         3ZSZFcnc+/7LMGh1frSt9mL+RVW1vZlE7LbR8aWTrUgm4RacbslsC32KDZIrtwqXiVON
+         qk6A==
+X-Forwarded-Encrypted: i=1; AL+hErHyyDEnDMGtFvPAuJ5SNE6nP1ZJJ1Gt5WBCziY3WxSpUHGiKaMY9NDxBaC4l22OEbMJPafEv4hlHXZZ@vger.kernel.org
+X-Gm-Message-State: APuU4Z+yuoTsFLOSFjmmHkz264x1Z3j++mSHa+NjbXxHZ47weIUAnJcd
+	X9F4/QXVLnMg8rC07xKFLiHobU+1jJzaTVuNcAGSXIVNjZ5MFER7uxh62lsgxBa2hQ==
+X-Gm-Gg: AZFdTZeDDyDPfnAkKo+4ujTKElvltCIPEjJ29hEVcablOqKKovRSwWYopDvjfs1tF9C
+	eD9oh2N5WImk1MFxgSg17fScuxrh7n598KYnCs530uqe6n0FyN46VyFyIwaIzkJopSraapo1aGv
+	8VbDiRLt09u0buzFU5e6wW2CLtgOPyyQFk541nTIStxRy6YomD+bkLQAZuFchLZbPrCGhIL6JAl
+	9g6eXL/tLD9rQSoheE5maqCfZf7+DRUwjRGn+FjOgBEo3LVhpy29AecYWSDaJmmJESp0GAHZs9a
+	RVuV2obcWUKvY0iDOgEyx3ZGlGUNw7Ht1CW+vlEN95SaKPKasXLRl7I0WSObFEdDbtiCJBlL1uC
+	DNY+/eJOtzVI9oneFh+fto84cV5ez3c7VlA8QqgqSEIAONMGtwi/aEzJxHoFPzt2885RpB/IWl3
+	TqXsH495lFAI9lRKi0NQzonG0QiK+ZWCiLaO8yidhI4vGWIxtfrOR3a7115DqhjQ3QSB0JoxmdW
+	DF6Ev21JRJlraIzElSjgNdyNJyqgvC3ZMyiq0Nlj78jFWdtZpXnD6Vou5NGZPtchhvbdK/cPRpp
+	W3zh2DwbD0SGZQ9O/Be4nCBsx2WAaQbk+enPxWovGomq200O3GSCe8sbd1rJCZfV2SskBtwlOtu
+	8eM22EuXbWo1x/BujVqIOu8y2wqu0ufTzM6zZ6kBH
+X-Received: by 2002:a05:6a00:a209:b0:88b:8701:b869 with SMTP id d2e1a72fcca58-8dccbc1dc9emr507987b3a.24.1796268042158;
+        Wed, 02 Dec 2026 19:20:42 -0800 (PST)
 Received: from cantal.lan ([58.136.231.126])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b457a58d04sm29141298a91.0.2026.12.02.19.20.28
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873b278f0sm22915229b3a.51.2026.12.02.19.20.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 19:20:33 -0800 (PST)
+        Wed, 02 Dec 2026 19:20:41 -0800 (PST)
 From: James Clark <jjc@jclark.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: andrew+netdev@lunn.ch,
@@ -104,12 +104,12 @@ Cc: andrew+netdev@lunn.ch,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net-next v3 2/3] net: ethernet: ti: am65-cpts: wait after each event FIFO pop
-Date: Thu,  3 Dec 2026 10:20:26 +0700
-Message-ID: <20261203032026.3938698-1-jjc@jclark.com>
+Subject: Re: [PATCH net-next v3 3/3] net: ethernet: ti: am65-cpts: implement PTP_SYS_OFFSET_PRECISE
+Date: Thu,  3 Dec 2026 10:20:34 +0700
+Message-ID: <20261203032034.3938726-1-jjc@jclark.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179626594448.3146.5046422925015545198@kernel.org>
-References: <11860c23c6bf9e54dfb10715615641aab8415ee1.1796179313.git.jjc@jclark.com> <179626594448.3146.5046422925015545198@kernel.org>
+In-Reply-To: <179626594629.3146.11520970966751095781@kernel.org>
+References: <023fbf9c6866eb976bb77673aca2704b5c6121e7.1796179313.git.jjc@jclark.com> <179626594629.3146.11520970966751095781@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -121,11 +121,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [Severity: Low]
-> Should this have a Fixes: tag? The EVENT_POP write with no wait after it
-> in am65_cpts_fifo_pop_event() has not changed since the driver was added:
+> [Severity: Medium]
+> What happens here when the arch timer clocksource is reading the virtual
+> counter with a non-zero CNTVOFF?
+[ ... ]
+> The commit message states the assumption:
+>
+>   The driver reads the GTC through the clocksource, which assumes that
+>   the clocksource counter value equals the GTC count, that is a CNTVOFF
+>   of 0.
+>
+> The code does not enforce it, though. Could getcrosststamp be withheld
+> when !is_hyp_mode_available(), or the setup otherwise detected, so that
+> an unsupported configuration gets -EOPNOTSUPP instead of wrong values?
 
-I omitted the Fixes: tag because I haven't seen the failure. This patch
-is just to make the driver follow the TRM's procedure.
+is_hyp_mode_available() can't be used from a module. The other drivers
+that cross-timestamp a hardware capture of the Arm counter
+(dwmac-socfpga, and mlx5 and idpf on arm64) make the same assumption
+without checking it. A check would belong in common code rather than in
+each driver, so I would rather leave the assumption stated in the commit
+message.
 
 James
