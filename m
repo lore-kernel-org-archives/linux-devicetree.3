@@ -1,131 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312219;
-	b=sVlbWNXBMozcelDCZqp4oZrWejdMxdoT0+GHjfMxjtRyCGOjL6gqMdVYHKXzPn37PazJ
-	 lM/OPFzKNmP8B2jTl36w/auR7+MOwCB69q03zP8zLVRFMzUaAA04WUs57AW6cRctzhdIj
-	 j7v9d5V3qTYCaGk+45UYyEhvNsgN86qUiU4fFB3/h+0tboWke0dwBH6cGx7JxE3WtoBGb
-	 Jdn/3zp8+83+RXbunSsglduVQZbn/+b1PV4g9EJk0HOKCdRo4GO7qJP6LJhGXg/XJ677E
-	 xTsXep0dIpQy72nLrmkjms5EmQ8RcgAYvQXncGNlc8l69kkOkIoee4cU/LL8DFGCx8g==
+	t=1796312262;
+	b=TYY79wiHMIZwXLQw2okhxTRlqsycOphP4m/DcXLYd6EXDxhae5qW99GQf02Lzz0q1/kT
+	 dNsrKPI9bZYzTUMn9Zk/Okc7CZYKI+D5pklJzW37nbtLaoOAXsf7bCu0/mnHi6raD9GsH
+	 nwZ8zFzlHu99x3oBDADTiEHzG+RPCI71QEAULM36nUpb9oJdldw8sqiqQI+GRQdg153Ih
+	 jIuVF4mKjaCrfXoD+gfKJdhqKM06t69eIoaNH0TG3p3oPxrvo10soqR9f9qsT1F1+Sy+m
+	 xY31B8fl9s5k5/5GJYhiyYHz7K3boxMn98qf5X3ykP0Cjkwo23bU78wDgr4CEiZWp0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312219;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=6iSBOkTd3kRsaBhBlsHe/Do9/1W5SzZSH4VMwNLzi/k=;
-	b=S188F2evBUL1dzrLRXQBI3AIFFPpY/fmtx5O7Xo5OVF6GuW+EfZS0DDOMcEBOBlyViap
-	 mj6v0TymxU9XmANrBG6XJ6a/E75DcM5s4pj6g8dkp2/ZxdY1OWQx2cmvp8Tx2qDhzjOrf
-	 IwJrwmzLk3/Gq3lVJCtjNcx4N9EGpqBXWLO3VajiRIn2KkvSNjoRO+grYWvqkf5gimWiE
-	 Qwm+oGKuNsHGaC3mlndx/B+MYwWn90s7YgmTXG5etZSWLP9DUtfaZGpVLEP6JgoNWwmde
-	 XIZx9lsXwG1KwgWhMwyTVLloDIBU+LRrIrtD4/DZl2CR93usKX32guLXAhdThhSLo+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312262;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=9DMIsTHazKbpYO3EW1MjQ/BXLIn3m68Ib6vav5KIPUE=;
+	b=DJTmE6UCu0l/DtswJakoc7bCsplVPhNISe8e8OepdDQz2S2nyR/ZYUqYGGeV2W0Evrve
+	 7i5VH6FxSGbBOEvzsrm03qFAPOWqHOxN0P8qPRipNkeU6F1jNBW6+9oQ1FQhVzuBO+0sc
+	 p5hVSNSHiO1Ao4KZK/tf+EwbEiDHknZnHaxUWCwKuB2ZnAvTTOwPQ3Laxubx159xWIEZB
+	 z9w/4iq0bvnZPFtGTiHimcnsruXhqDEYrrkz7nB3r6WLJOPAZJCjGt42Iw42bZ2znWCso
+	 TU1Wy57eeE5ByJs8iHaBXjU52WZnbdP5jrDZ4+qkwJQX7nTDvKcXYaGvIJ5rSAOnSHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=jFKvjSB7;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=CWSFJ2XP;
-	arc=none smtp.remote-ip=103.168.172.136
-Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6zorieO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24EFE606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:36:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24EFE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CF79606A32C;
+	Thu,  3 Dec 2026 15:37:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=jFKvjSB7;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=CWSFJ2XP
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailflow.phl.internal (Postfix) with ESMTP id 464891380345
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 10:36:58 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 10:36:58 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796312218; x=
-	1796315818; bh=6iSBOkTd3kRsaBhBlsHe/Do9/1W5SzZSH4VMwNLzi/k=; b=j
-	FKvjSB7wZUZ6A1aL5KaayWTGU73YOoSsWHsaya62D3I56JoHN2ogb8QpmhqGJ1fk
-	CkMB1jvHmTUX8CfLWFFkG1HDamGt/xM1t+Izs3zwcT3EIsGeL5zE+qkNO65HNcX8
-	L1b2JhlmyXyRAxVnLAhLQPmHU0iXQwpOZNpwkMk3LAl4EoelWALwWcp7OUDEwiRl
-	e3tD5cXWfoCiiZ1rurFERoL6Li3zXwHG+yLvjKyNv0OWj4INzssdPtyyy9gxGhfv
-	Mr5RMA+jOqpQSQyKhoSXYbbqd+f4fwt7czYX6CkSDqOHZ+JV4CaMgJRCp6Nni4SP
-	s1FdODS3YzrDljfo6kFcw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796312218; x=1796315818; bh=6
-	iSBOkTd3kRsaBhBlsHe/Do9/1W5SzZSH4VMwNLzi/k=; b=CWSFJ2XPYX5x30YEa
-	HwvhlG0nNA3bi6eARHXPqdbiIkgZ/8z4qnXv/cyHGGNjWnqQdwrROr7/pO5ooJ/S
-	lNuwsN50lRnnPRzWCLsV9QZGvFn0gfQjg35DnVMaknooTmG+bzFD/+9cQ4ZqiI0w
-	wSe0VL+o7qEkeCYix/RSJMDbJTLB6T4Ux4g/56vqa70DXZcCs/DKh1UDoLP/efFq
-	c8VVGcOEWD9YTgmX5/O+dWCNodznZbxfXx4foQ4FKvkeoS79ECoOBX+0HvOCkdwQ
-	UCZ/gVvO7I/GkphA62kyroUMeHQkdqJ9W9URf2Wg00Yib7keXYIED3Az3n7IyxwC
-	lRCkQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796312218; d=fastmail.com;
-	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:GoP4Q6nucUJpmgr8Xf5oXDcw0rs2QmDo+1TDOeNKEWOe2bA
-	RU4TVTL21x/vc+mzOUR7aNRUydjdjHXZaOVLKSeySYuKxoIBdRcdtpRm64INWZjV
-	F5qCifZctxnNbhJvC+5mbij2EQjMzG6vYo/zRBwNbiABXWzg/ZZ4Y6OK3rMWlaTM
-	SS6KVa9hfvV9pK5RtcwzNxSfLrjkbb3sbGZXkAqPNjczQxtX8NcaomGgS7FeqY52
-	PrnZw8M9wnpHzq+yhnFqXbBchWpYD4gBLuSA/7oNfv63arCkJEdA0qu73zBpPIyk
-	9KViup/QZ+S1QRJhZ7jTTrnNLkM2af6b6tiKq/w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:7ulQxP7f2L0JgEBtgbK4jk1F/uV5Ogu8ymaOCssoCxs=:yijIb7/dyNP+5O2Rw6Hio5TH5uw6nAgMFJ1Xd+bbx/A=;
-X-ME-Sender: <xms:mYwRa1Oguy7tP55b1u43-lqEtWS_jkXk37xqIdwJ6PL8ViDeQueFdA>
-    <xme:mYwRa9Ic8m5ZKTkHfbSsVHBDHMQxRSNJi7cvKqlI8cbINvSu1REqnIhmfB97_vnKQ
-    ce9cENS2HJrWohH9M-_jsOj3jeQL2SJjMPK-1hEFPyLS1mcgGNYJC5T>
-X-ME-Received: <xmr:mYwRa3p5_Y9ZUQ0sXac8S_DgWQ4xMrQUuoXBpq97aOF36GyUjRray1FSWRw>
-X-ME-Proxy-Cause: dmFkZTGW90PBguxfb0eyAUwsGM15bHzEBT2ehMnjqJGR29MBeX0sfdicLZ1hxEs2qpBwf+
-    4N8rz0jBNEuXMuR6hqq2qiQT6MkTbWIitjbd+vuKQXKjN5/1TzOS6HGrgX2ppvPG8oFweU
-    yebhYVTfNXXhkiS3IgkEk7eSpuRvKSejEQJWETRv5HgYOnr6utZ/UzS8F8KTitm/n78Xuo
-    Feo+Ek8Qe0ZNKrAwkn70vNbXI0CA/CTORNBB7SXGTdZCFIeldNjISgA7x4b57DUIKL6uVB
-    3RBPT8m68dqGNkNrSN1fDjJf3BYE/TClf3yWAm7WlJBIrUtvk2x0sqMtSVX/wXQY4N+BDi
-    Vwisib2GahJPTXApyCamYX1IuRZBneXa7/LvQUFj/DoLlBOHHdf54j2C4DT7aaeFK8X6wZ
-    dXAD6beTr0n5JJbKN5TwkGQJ7/A0eITBTlIkE9oDXG+NYbHwkrNWhEQiYHjVC06nEysY+4
-    1x1zofL2+5KdM1Gke6LUVFC7i/R7edGBZ5tEpkQ5Ywb+AN5hXzwqaWc1piHtlnoo3BqDeW
-    otWOMSZFbtnl2EWKRc4m2d0HTHl4hKv65OPeVOCVCcDPkIdkeiQDEmxPcGxjrHPxxUjGWP
-    QU1X11NXGF1BAHqVEQBgp21K7LwEClG2RgKXacI/1yzmTj5yz9A3EG7CBxtA
-X-ME-Proxy: <xmx:mYwRaxOUpnBFNeiaA9-dMlA58TPrNeQo1JNU78FaUn4hdIUeB_RxHA>
-    <xmx:mYwRa4ix9X05ETorg0Gj1cEzjXX6rX0c4kH6he0oYVIPO3s0YM_RXg>
-    <xmx:mYwRa9ZGXTnLQLRI71M-T4PB_FY_oFGOxcPM_XLspTasUSbsBaugew>
-    <xmx:mYwRa0j-Xl6V-POGJp2H27NH77qHkot3a2YHonLQfm8grAsa7ATpDA>
-    <xmx:mowRa3cRaUWsunejQWHEPN-5dkmsOEUbTd6WbwvqY-Gmxxpqd_Mfx0gU>
-Feedback-ID: i7c6e4a98:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 10:36:52 -0500 (EST)
-From: Evan Zane <evan.zean@fastmail.com>
-To: linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org
-Cc: Russell King <linux@armlinux.org.uk>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Drew Fustini <fustini@kernel.org>,
-	soc@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Evan Zane <evan.zean@fastmail.com>
-Subject: [RFC PATCH v3 4/4] arm: dts: novatek: Add NT98566 EVB 2V3
-Date: Thu,  3 Dec 2026 23:34:40 +0800
-Message-ID: <55b68a06aae91c224071d28f2bdd7fd43021a5bd.1796311961.git.evan.zean@fastmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796311961.git.evan.zean@fastmail.com>
-References: <cover.1796311961.git.evan.zean@fastmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6zorieO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6BA21F00896;
+	Thu,  3 Dec 2026 15:37:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796312262;
+	bh=9DMIsTHazKbpYO3EW1MjQ/BXLIn3m68Ib6vav5KIPUE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=f6zorieOpQ0ZVb9cc/aIfLptF5GLMpu+5Apci2um/IUeE/92vvTt+Xck0MM1+hrOp
+	 qGRFfh6PvfYiR2bPhD8e9zEy3TF0xxzxlFhuVKQlLd8ALHqyA5jvyiBdQSoIMnQKHw
+	 m2KOr2DMBfD0lUbQ/Ly4R3GHZu+wY3oLwnx1ptkcx5z7p0iMVu3kJDCjv/DY5S8i78
+	 gXnsIws0SHKCeiYGNfydXWp9NXzHnbgqfKAqnpozNasp8Px5mKAf1EqiXEixZaP0LB
+	 crHHaKBHNr37egGZ+3fs11oLYGPuWp6Qq9tVEieEBgZtPtq5J9C2rikgBhuA6jwzba
+	 fQ+NWapidGJNw==
+Message-ID: <sashiko-outbox-248126@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 06/14] clk: samsung: exynos8855: add block top clock
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Raghav Sharma" <raghav.s@samsung.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203151046.1562399-7-raghav.s@samsung.com>
+References: <20261203151046.1562399-1-raghav.s@samsung.com>
+ <CGME20261203145328epcas5p4c699a3fee113e30710e551324ba255c5@epcas5p4.samsung.com>
+ <20261203151046.1562399-7-raghav.s@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 15:37:41 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -134,50 +61,146 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Describe the NT98566 EVB 2V3 and use UART0 on its debug header as
-the serial console.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] clk: samsung: exynos8855: CMU_TOP dividers bypass
+  top_gate_clks gates
+- [Medium] clk: samsung: exynos8855: duplicate parent names in six
+  CMU_TOP mux tables
+- [Low] clk: samsung: exynos8855: duplicate cmu-top entry in
+  exynos8855_cmu_of_match
+--
 
-Signed-off-by: Evan Zane <evan.zean@fastmail.com>
----
- arch/arm/boot/dts/novatek/Makefile            |  1 +
- arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts | 21 +++++++++++++++++++
- 2 files changed, 22 insertions(+)
- create mode 100644 arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
+commit f1aa8a3fdb16cc401753a2a51723ac942a29e3e2
+Author: Raghav Sharma <raghav.s@samsung.com>
 
-diff --git a/arch/arm/boot/dts/novatek/Makefile b/arch/arm/boot/dts/novatek/Makefile
-index a4e40e534e6a..50144caea57f 100644
---- a/arch/arm/boot/dts/novatek/Makefile
-+++ b/arch/arm/boot/dts/novatek/Makefile
-@@ -1 +1,2 @@
- # SPDX-License-Identifier: GPL-2.0-only
-+dtb-$(CONFIG_MACH_NT9856X) += nt98566-evb-2v3.dtb
-diff --git a/arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts b/arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
-new file mode 100644
-index 000000000000..7293abcdf9e4
---- /dev/null
-+++ b/arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
-@@ -0,0 +1,21 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/dts-v1/;
-+
-+#include "nt98566.dtsi"
-+
-+/ {
-+	model = "Novatek NT98566 EVB 2V3";
-+	compatible = "novatek,nt98566-evb-2v3", "novatek,nt98566";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+};
-+
-+&uart0 {
-+	status = "okay";
-+};
+clk: samsung: exynos8855: add block top clock support
+
+This commit adds the Exynos 8855 clock driver and registers CMU_TOP clocks,
+including PLLs, muxes, dividers, fixed factors, and output gates.
+
+> diff --git a/drivers/clk/samsung/clk-exynos8855.c b/drivers/clk/samsung/c=
+lk-exynos8855.c
+> new file mode 100644
+> index 0000000000000..3fade1d1155f9
+> --- /dev/null
+> +++ b/drivers/clk/samsung/clk-exynos8855.c
+> @@ -0,0 +1,1474 @@
+
+[ ... ]
+
+> +PNAME(mout_clkcmu_gnpu0_noc_p)          =3D { "dout_shared2_div1", "dout=
+_shared3_div1",
+> +						"dout_shared1_div2", "dout_shared1_div4",
+> +						"dout_shared4_div3", "dout_shared2_div1",
+> +						"dout_shared4_div3", "dout_shared3_div3"};
+> +PNAME(mout_clkcmu_gnpu0_xmaa_p)         =3D { "dout_shared2_div1", "dout=
+_shared3_div1",
+> +						"dout_shared1_div2", "dout_shared1_div4",
+> +						"dout_shared4_div3", "dout_shared2_div1",
+> +						"dout_shared4_div3", "dout_shared3_div3"};
+> +PNAME(mout_clkcmu_sdma_noc_p)           =3D { "dout_shared0_div2", "dout=
+_shared0_div3",
+> +						"dout_shared0_div3", "dout_shared1_div3",
+> +						"dout_shared2_div2", "dout_shared2_div3",
+> +						"dout_shared4_div3", "dout_shared3_div3"};
+> +PNAME(mout_clkcmu_dnc_htu_p)            =3D { "dout_shared0_div2", "dout=
+_shared0_div3",
+> +						"dout_shared0_div3", "dout_shared1_div3",
+> +						"dout_shared2_div2", "dout_shared2_div3",
+> +						"dout_shared4_div3", "dout_shared3_div3"};
+> +PNAME(mout_clkcmu_dnc_noc_p)            =3D { "dout_shared0_div2", "dout=
+_shared0_div3",
+> +						"dout_shared0_div3", "dout_shared1_div3",
+> +						"dout_shared2_div2", "dout_shared2_div3",
+> +						"dout_shared4_div3", "dout_shared3_div3"};
+> +PNAME(mout_clkcmu_psp_noc_p)            =3D { "dout_shared0_div2", "dout=
+_shared0_div3",
+> +						"dout_shared0_div3", "dout_shared1_div3",
+> +						"dout_shared2_div2", "dout_shared2_div3",
+> +						"dout_shared3_div2", "dout_shared3_div3"};
+
+[Severity: Medium]
+Are the duplicate parent names in these six mux tables intentional?
+
+mout_clkcmu_gnpu0_noc_p and mout_clkcmu_gnpu0_xmaa_p repeat
+dout_shared2_div1 (indices 0 and 5) and dout_shared4_div3 (indices 4 and
+6).  The other four tables repeat dout_shared0_div3 at indices 1 and 2
+instead of listing dout_shared1_div2 at index 2 like the sibling NOC muxes.
+
+Because clk_fetch_parent_index() returns the first matching entry, the
+higher duplicated indices cannot be selected via clk_set_parent().  If
+hardware wires distinct PLL dividers to those slots, CCF will also
+miscalculate rates whenever hardware or firmware selects them.
+
+[ ... ]
+
+> +/* ---- DIV ---- */
+> +static const struct samsung_div_clock top_div_clks[] __initconst =3D {
+> +	DIV(CLKCMU_DOUT_PERIC_NOC, "dout_clkcmu_peric_noc",
+> +	    "mout_clkcmu_peric_noc", CLK_CON_DIV_CLKCMU_PERIC_NOC,
+> +	    0, 4),
+
+[ ... ]
+
+> +	GATE(CLK_GOUT_CLKCMU_PERIC_NOC, "gout_clkcmu_peric_noc",
+> +	     "mout_clkcmu_peric_noc",
+> +	     CLK_CON_GAT_GATE_CLKCMU_PERIC_NOC,
+> +	     21, CLK_SET_RATE_PARENT, 0),
+
+[Severity: Medium]
+Should the dividers in top_div_clks parent to gout_clkcmu_* instead of
+mout_clkcmu_*?
+
+All 59 dividers in top_div_clks currently parent directly to mout_clkcmu_*,
+leaving the corresponding CLK_GOUT_CLKCMU_* gates in top_gate_clks as
+orphaned leaves.  Because downstream CMUs consume CLKCMU_DOUT_* outputs,
+enabling or disabling them never propagates to the CMU_TOP output gates.
+
+If automatic clock gating falls back to manual mode (for example when the
+DT reg size is not 0x10000 and samsung_is_auto_capable() returns false),
+exynos_arm64_init_clocks() switches these gates to manual mode and
+clk_disable_unused() disables all of them, hanging the SoC on boot.
+
+Parenting top_div_clks to gout_clkcmu_* (matching sibling drivers such as
+clk-gs101.c) restores the mout -> gout -> dout hierarchy.
+
+[ ... ]
+
+> +/* Register CMU_TOP early, as it's a dependency for other early domains =
+*/
+> +CLK_OF_DECLARE(exynos8855_cmu_top, "samsung,exynos8855-cmu-top",
+> +	       exynos8855_cmu_top_init);
+> +
+> +static int __init exynos8855_cmu_probe(struct platform_device *pdev)
+> +{
+> +	const struct samsung_cmu_info *info;
+> +	struct device *dev =3D &pdev->dev;
+> +
+> +	info =3D of_device_get_match_data(dev);
+> +	exynos_arm64_register_cmu(dev, dev->of_node, info);
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct of_device_id exynos8855_cmu_of_match[] =3D {
+> +	{
+> +		.compatible =3D "samsung,exynos8855-cmu-top",
+> +		.data =3D &top_cmu_info,
+> +	},
+> +	{ }
+> +};
+
+[Severity: Low]
+Should the "samsung,exynos8855-cmu-top" entry be removed from
+exynos8855_cmu_of_match[]?
+
+CMU_TOP is already registered early via CLK_OF_DECLARE(), which marks the
+node OF_POPULATED so this match entry is dead during normal boot.  If a
+matching platform device is instantiated later via a DT overlay,
+exynos8855_cmu_probe() calls into freed __init code and top_cmu_info.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203151046.1562=
+399-1-raghav.s@samsung.com?part=3D6
