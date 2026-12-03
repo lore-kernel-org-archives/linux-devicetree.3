@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267309;
-	b=WH+6dpxlnsxxyTk3p7V8j73cQFW/5FocVTA11qZGijnGX0xpOMiG4NQb2u7HtM1VPKMz
-	 WjNCoajeMNE2tYUDf48QxrbdBSmZD+Po1tni5lcbMScPQRlr93JHY5ioUg7MtqXx1i/40
-	 nt0Ba/WclLZiRpyG9qVk2PTNt4wfzvBhiOcSxINmCgak7f+890CEwx08V6eJwlqBy+KoH
-	 JAJKQ6zHl6jjuGAppWeHqvyyvK2zTSDO+R3cMU/WemMSpW/yrg17IrALsNfghI9Zekdyt
-	 8RYOIXfaucvBoP/glhe2S2onywe3U+h2DIBbrPe706OV2yUqaamd7ZOWDGO23OFbkng==
+	t=1796267311;
+	b=YReU7OcVn0Lw3/CMRNqfza013yPEX+rIX7rXMq7rUhYC9MXUL0MLqZD81sk0cXp6OoIS
+	 Y0kBB+xOntPJzUvDgi0MjN2CS3Hm41uCsFkSTIGVOfjU9fi0r0jl/1RiUpNEUjZIvQxOu
+	 q1PNPHK1Te2g/UISUWoBBEv//sYo9SyBWjr+hKxW24oxgQawAfi9TS1UsXObGHgZI22Tm
+	 kaTlsBObJzzNnBGQQEuIO3SRP3dXvZPQK3WSXqok/kdZ6KF/cKG6ABUh/Y6r44gyKgJoJ
+	 sQYBUUJD2+oJlajBlbedcdQ/HzkpKo/zAJlP5WMSzz/6n3+Lv48mWvu6L6rpjzBz1QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267311;
 	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
 	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=F/6ejX3hwTnCMwGZN3aPI6tfHtlKSnjLL4SjZ6mBVHg=;
-	b=BMp9AcnFAAZcch0a7mN7IjsvLWcOWY6SSyfCzJvkl/9+u4pPGPMWKKzGfWYKxGTGdXLR
-	 RUMx6bktI+O6zUDxMaR8bR/kqBRR0yoAaeTT+AOlrVN36QZ/HR2ZcOq4zySeiH6s7ulii
-	 vX8fO14huXwLH7asHxDG7iTyRHAY/i6821dsH6wu8Es7gTWC2ivzWrWq3YZMPW+9wgSTH
-	 GIMdqHB6+STsUErcYa7cImxIQjIVEmwCkciKkEVZ9+GHgNnOZ8V9u6IPPjKay/pkyXW8U
-	 4PxOtR8hJZqsQvSc5+4GqhHxEDEInaEv128QZkcOi3huvxBug/hkMLbEygPBIARG7pA==
+	bh=YsJez8/6/UAAho31rhpZBuRlFrlIaf+pv4nkj8vhW7g=;
+	b=R1NgrF2yjAwpTiQPkDys/kJwQEToR50ixtzIDgOKTuL5GECTOMnKhFzIegJsIvWXtChA
+	 wEz/eMTWxY4d6SWvl7OlXfI4XA+nMW3ItaayTC1I+Kuuxt7QyT5I94NzQOLOLj270NAu8
+	 v20fLZcO1LiqU1wAa5mW0Wa/BolRTYTQwdv1GPfGvupdPAmctV7j7soWDgQ+9wz/5D+at
+	 NNqeE8F28Bp1M9rNLXg9oVpGR/r3YMyQas+2u23eKyBB8yhXIG5UQcbA3cF7RXkxIQrgL
+	 ZjYUHzNE8x7CAqOre0L+s4LcyhQ55P8XZnWj38TqbmHM57z1LycSUkYk8pmkweYwV9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aspeedtech.com;
 	spf=pass smtp.mailfrom=aspeedtech.com;
@@ -24,22 +24,22 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE5F4606A33E;
-	Thu,  3 Dec 2026 03:08:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE5F4606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B2A606A6BD;
+	Thu,  3 Dec 2026 03:08:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5B2A606A6BD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Thu, 3 Dec
- 2026 11:08:24 +0800
+ 2026 11:08:25 +0800
 Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Thu, 3 Dec 2026 11:08:24 +0800
+ Transport; Thu, 3 Dec 2026 11:08:25 +0800
 From: Billy Tsai <billy_tsai@aspeedtech.com>
-Date: Thu, 3 Dec 2026 11:07:27 +0800
-Subject: [PATCH v3 02/10] dt-bindings: i3c: Document the AST2700 I3C
- controller
+Date: Thu, 3 Dec 2026 11:07:30 +0800
+Subject: [PATCH v3 05/10] i3c: mipi-i3c-hci: Add a quirk to clear the TX
+ start threshold
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261203-b4-i3c-hci-ast2700-v3-2-e8b9553560ed@aspeedtech.com>
+Message-ID: <20261203-b4-i3c-hci-ast2700-v3-5-e8b9553560ed@aspeedtech.com>
 References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
 In-Reply-To: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li
@@ -65,140 +65,101 @@ CC: <tbevis@amazon.com>, <linux-i3c@lists.infradead.org>,
 	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>, Billy Tsai
 	<billy_tsai@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796267304; l=4066;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796267304; l=3959;
  i=billy_tsai@aspeedtech.com; s=20251118; h=from:subject:message-id;
- bh=Lnp1pNv0KLn0A6QzVqhAoHz23Y/B9qW2RgH7i4y39Bk=;
- b=lRQMySgs8KVKgsiQZvDZsH/uSR2h3Jv7VfdVlvPMp78OGrnpI6UR1TMNY8qgljeptfP5A8vic
- lyy+gxn7bKRCT06KhpyIFNlPKk/nem/pHdpizzbiAYzNcDNvVQAGDV0
+ bh=TT6DVgROupJj3o1NofDpSO7UhBTyX4AHTZoi/iJQSlA=;
+ b=Q5A/26+TYYkBkIj9J4B/CaSp1HzMhShTZWv4XsMCoibaDsOzMggg2o3YHJZrx7VXVPDenvXcR
+ Mi/BGy4m1ExC9exnc2ydsZpWB0C273pH5B3u7jYyblRwfbfExVLx7q8
 X-Developer-Key: i=billy_tsai@aspeedtech.com; a=ed25519;
  pk=/A8qvgZ6CPfnwKgT6/+k+nvXOkN477MshEGJvVdzeeQ=
 
-The AST2700 I3C controller implements the MIPI I3C HCI programming
-model, extended with an ASPEED in-house control block and a PHY
-programming window advertised through an HCI vendor extended
-capability.
+The DATA_TX_START_THLD field of the PIO data buffer threshold register
+holds off the start of a TX transfer until the FIFO holds a set amount
+of data, which in PIO mode cuts down on the number of software writes.
+The field resets to 0x1, requiring at least (2 ^ 2) DWORDs (16 bytes)
+in the FIFO before transmission starts.
 
-The controller takes a core clock for PHY timing and two resets,
-named in reset-names as the controller's own reset and its DMA engine
-reset.
+HCI controllers that support both PIO and DMA can expose the two as
+separate register blocks; nothing in the specification says selecting
+DMA mode disables the PIO block's own gating logic. On ASPEED
+platforms it doesn't: DATA_TX_START_THLD still holds up transfer
+start regardless of which mode feeds the FIFO, and in DMA mode that
+threshold is never satisfied for some transfer sizes:
 
-Boards without external I3C pull-up resistors can use the PHY's
-built-in pull-ups instead, selected with bias-pull-up; the achievable
-strength set depends on which pin group backs the bus, since that
-fixes the pin voltage domain. Reuse bias-pull-up (pincfg-node.yaml)
-for the strength in Ohms; it is declared on this node rather than a
-pin-config node since the pull-up switch is part of the I3C PHY, not
-the broader SoC pin control IPs.
+ - 1-4 bytes: uses the Immediate Data Transfer Command.
+ - 13+ bytes: since the hardware fetches data in 4-byte chunks, a
+   13-byte transfer fetches 16 bytes into the FIFO and reaches the
+   threshold.
+ - 5-12 bytes: the threshold is never reached and the transfer stalls.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Add HCI_QUIRK_TX_START_THLD to clear the field whenever DMA mode is
+selected. The clear lives in i3c_hci_set_io_mode() rather than in
+probe so the reset-and-restore recovery path also reapplies it after
+a controller soft reset.
+
 Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
 ---
-We considered expressing bias-pull-up's dependency on a pinctrl state
-in the schema, but couldn't find a clean way to say "depends on
-whichever pinctrl-N is active" without hard-coding pinctrl-0
-specifically, which would be wrong in general (a node's active pin
-state doesn't have to sit at index 0). We've added pinctrl-0 to the
-example to illustrate the typical usage instead, without a formal
-schema-level dependency.
----
- .../bindings/i3c/aspeed,ast2700-i3c-hci.yaml       | 89 ++++++++++++++++++++++
- 1 file changed, 89 insertions(+)
+ drivers/i3c/master/mipi-i3c-hci/core.c | 8 ++++++++
+ drivers/i3c/master/mipi-i3c-hci/hci.h  | 2 ++
+ drivers/i3c/master/mipi-i3c-hci/pio.c  | 7 +++++++
+ 3 files changed, 17 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/i3c/aspeed,ast2700-i3c-hci.yaml b/Documentation/devicetree/bindings/i3c/aspeed,ast2700-i3c-hci.yaml
-new file mode 100644
-index 000000000000..873398cbbcf6
---- /dev/null
-+++ b/Documentation/devicetree/bindings/i3c/aspeed,ast2700-i3c-hci.yaml
-@@ -0,0 +1,89 @@
-+# SPDX-License-Identifier: GPL-2.0 OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/i3c/aspeed,ast2700-i3c-hci.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/i3c/master/mipi-i3c-hci/core.c b/drivers/i3c/master/mipi-i3c-hci/core.c
+index 25d0aba6b300..da77384e985c 100644
+--- a/drivers/i3c/master/mipi-i3c-hci/core.c
++++ b/drivers/i3c/master/mipi-i3c-hci/core.c
+@@ -884,6 +884,14 @@ static int i3c_hci_set_io_mode(struct i3c_hci *hci, bool dma)
+ 	else
+ 		reg_set(HC_CONTROL, HC_CONTROL_PIO_MODE);
+ 
++	/*
++	 * On the ASPEED AST2700 the TX start threshold gates transfer start
++	 * even in DMA mode. Clear it so DMA transfers are not held back
++	 * waiting for a PIO FIFO level that will never be reached.
++	 */
++	if (dma && (hci->quirks & HCI_QUIRK_TX_START_THLD) && hci->PIO_regs)
++		mipi_i3c_hci_pio_clr_tx_start_thld(hci);
 +
-+title: ASPEED AST2700 I3C controller
+ 	if (!is_version_1_1_or_newer(hci))
+ 		return 0;
+ 
+diff --git a/drivers/i3c/master/mipi-i3c-hci/hci.h b/drivers/i3c/master/mipi-i3c-hci/hci.h
+index 18a28360c728..3f28f821bf0d 100644
+--- a/drivers/i3c/master/mipi-i3c-hci/hci.h
++++ b/drivers/i3c/master/mipi-i3c-hci/hci.h
+@@ -180,12 +180,14 @@ struct i3c_hci_dev_data {
+ #define HCI_QUIRK_DMA_REQUIRES_HC_ABORT		BIT(9)  /* Use HC_CONTROL ABORT to abort DMA */
+ #define HCI_QUIRK_DAT_INDEX_IS_ADDR	BIT(10)  /* DAT entries are indexed by device address */
+ #define HCI_QUIRK_DMA_64BIT		BIT(11)  /* Controller DMA supports 64-bit addressing */
++#define HCI_QUIRK_TX_START_THLD		BIT(12)  /* Clear TX start threshold in DMA mode */
+ 
+ /* global functions */
+ void mipi_i3c_hci_resume(struct i3c_hci *hci);
+ void mipi_i3c_hci_abort(struct i3c_hci *hci);
+ void mipi_i3c_hci_pio_reset(struct i3c_hci *hci);
+ void mipi_i3c_hci_pio_reset_all_queues(struct i3c_hci *hci);
++void mipi_i3c_hci_pio_clr_tx_start_thld(struct i3c_hci *hci);
+ void mipi_i3c_hci_dct_index_reset(struct i3c_hci *hci);
+ void amd_set_od_pp_timing(struct i3c_hci *hci);
+ void amd_set_resp_buf_thld(struct i3c_hci *hci);
+diff --git a/drivers/i3c/master/mipi-i3c-hci/pio.c b/drivers/i3c/master/mipi-i3c-hci/pio.c
+index 439578a6eb54..a95ef7fc351c 100644
+--- a/drivers/i3c/master/mipi-i3c-hci/pio.c
++++ b/drivers/i3c/master/mipi-i3c-hci/pio.c
+@@ -118,6 +118,13 @@
+ 					 STAT_LATENCY_ERRORS | \
+ 					 STAT_PROG_ERRORS)
+ 
++void mipi_i3c_hci_pio_clr_tx_start_thld(struct i3c_hci *hci)
++{
++	u32 val = pio_reg_read(DATA_BUFFER_THLD_CTRL);
 +
-+maintainers:
-+  - Billy Tsai <billy_tsai@aspeedtech.com>
++	pio_reg_write(DATA_BUFFER_THLD_CTRL, val & ~DATA_TX_START_THLD);
++}
 +
-+description:
-+  The AST2700 I3C controller implements the MIPI I3C HCI programming model,
-+  extended with an ASPEED in-house control block and a PHY programming window
-+  that are advertised through an HCI vendor extended capability.
-+
-+properties:
-+  compatible:
-+    const: aspeed,ast2700-i3c-hci
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  clocks:
-+    maxItems: 1
-+
-+  resets:
-+    items:
-+      - description: Core controller reset.
-+      - description: DMA engine reset shared by all I3C controllers.
-+
-+  reset-names:
-+    items:
-+      - const: core
-+      - const: dma
-+
-+  bias-pull-up:
-+    $ref: /schemas/pinctrl/pincfg-node.yaml#/properties/bias-pull-up
-+    enum: [177, 231, 261, 317, 400, 470, 550, 600, 750]
-+    description:
-+      Enable the PHY-internal pull-ups on SCL and SDA and select their
-+      strength, in Ohms. High-voltage pins support 400, 470 or 600 Ohms, and
-+      low-voltage pins support 177, 231, 261, 317, 400, 550 or 750 Ohms. When
-+      absent the internal pull-ups stay disabled and the bus relies on
-+      external pull-ups.
-+
-+  i3c-od-scl-high-period-ns:
-+    default: 380
-+
-+  i3c-od-scl-low-period-ns:
-+    default: 620
-+
-+  i3c-pp-sda-hold-ns:
-+    default: 10
-+
-+  i3c-sr-p-scl-low-period-ns:
-+    default: 40
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - clocks
-+  - resets
-+  - reset-names
-+
-+allOf:
-+  - $ref: i3c.yaml#
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    i3c@14c24000 {
-+        compatible = "aspeed,ast2700-i3c-hci";
-+        reg = <0x14c24000 0x1000>;
-+        interrupts = <100>;
-+        clocks = <&syscon 20>;
-+        resets = <&syscon 37>, <&syscon 34>;
-+        reset-names = "core", "dma";
-+        bias-pull-up = <177>;
-+        pinctrl-names = "default";
-+        pinctrl-0 = <&pinctrl_i3c4_default>;
-+        #address-cells = <3>;
-+        #size-cells = <0>;
-+    };
+ struct hci_pio_dev_ibi_data {
+ 	struct i3c_generic_ibi_pool *pool;
+ 	unsigned int max_len;
 
 -- 
 2.34.1
