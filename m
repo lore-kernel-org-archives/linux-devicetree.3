@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286797;
-	b=qKqT5glJ41nCc3Kxq+igmGaTyY+FE1CQyXrjxvnM8i2vJcuW0y3afiOOcTM9czLm6WaT
-	 RvMXo8IbD7gzzYLIEAo1TJ+CO1DUkAOaVCDdLgIp/IMm+vRC5yo1Z/Y29VpqvWR3vEyqz
-	 Tic8BUUMrOM8R5zEabXxuu5TQT+r03bbPNAwVjUjUm33SB5OQliQq/VTkmtljHBvcFzz7
-	 HTXs8qFPIr5lj9N8YFfJKmd0mk4mT6zEfvHcCTrW/rhgx20YZ8IXsCPVsOk5kRZ4sqb+a
-	 tQGF0qRq6vINaUO/pExIlpRHE5ZMKh5d0Lr2jRsUYAsukgTGkRfsX9U9mO+2HmtcrXg==
+	t=1796286912;
+	b=p08ru+mWUT8+y4keljq3aeqKPmB6nXNobjmN+nAuRVEHaC2ca2lU/4WVZ/RD/eqi19Rm
+	 jq1aWIJuePjbikuvWnsTKxV3ppU9Rdx4aqu3hDp3psmC4GOQLCGL0UHe7NuWv/n9Nl0sI
+	 44/Qv35ZUApQ4KQaeuk7OwTAVVALikhepo5OnIWZm/zam/oKzsCw+0eQ3Uq301bbeSt2x
+	 ta9mJuEKcpn51/qLTYIYBdIY82LHcqnEYXMcSEvTnWg9IlvH42wk1pQtFYJvkEqRKkH0b
+	 dIxVOjEqhUDPqGD2mlS6rGoeB00ozTbo53p8LkUYqRvZqBFu08XF0XQ+/SlX5vxTeKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286797;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286912;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nXOGZkEuHxPNapBj0bGTJynhX614S5xcncoMZbDi0Ng=;
-	b=2ySaE6d6t0B/NqikKdWD6oz/oQ/U+Q2FnW28wVvsBihtlV1kn+NV5qtfRFUcaAd6r51C
-	 B1DnywCDgVNkkot2qBQHsRSpK9cwdeAoxbhETRplYM5jzwljifxP9qeOJivjFpVnjQ/ur
-	 b2l2kV+tJVTPGmx9geFwbksq8+Rcgw4nFCwGtwRlx7SZvTsVlrJP7ILWX7YblcMapSyEz
-	 wCZod8NEHHO2KVboqLI8TBbV4/I6LbZ4iM+YUujRxuJiOFY/zSwkBCsgkLfVaMayZgWo0
-	 q5i6qd4fgA6IvRR+QdfB4rT0KsFT5HwuOWc/nVPXFNgeizpraVO3qcLz2WyXYof3PSA==
+	 Subject:To:Cc:Content-Type;
+	bh=l5N8bttShKrR4F6yFW/KO9nK0Dn2wLDbtmHN9iy6d+c=;
+	b=bbMPrqPsLHsqKsYhZ4u1CMX4z3Ax9rvBcJPmii1KmOAEi9aVNru2yvTbDy8oP5e1NUIN
+	 cqrE34A9RCFOCVcLOiF/ZiYU5vQREo7Ykl8WdRN5BKBSZzJJuCoJUBF9CAQnARZqzq52o
+	 OEMmMqg+WjHxFEB8wVJNoZDCsQMBYQ4Qm/RYfKdf4upaPRQil6CqUeJNzKrznGK7+Dt7y
+	 9RDZjsnBRfXvqgPXb8tax8cyHuTM+F2XhNVlGm7sDtdpD7ppbVB7wycZWT6GTJ1cV2wH3
+	 brE6mp3T5o9u+OoNpWeb8omi6EPu4yAvFE1VjH51IslpEdiJ4TRGYr1CR2L2Q/TNEFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BG97oMav;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.217.50
+Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06173606A339
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 08:33:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BG97oMav
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE1A31F00924
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 08:33:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286796;
-	bh=nXOGZkEuHxPNapBj0bGTJynhX614S5xcncoMZbDi0Ng=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=BG97oMav1Z+bPca02aZqWRTTuzy5XOwmt2PWdmvBWsludgLLkRTyCYLG3qFYLS+m8
-	 0ZsoBH9Bn+YdqQC8MGN+w6t4SfH6krblIiBO8q+jvZlkiDXNZuuuCvoUgJTxIUtS9d
-	 6rH1Ww3oMNX1MH1NAsMUNoxjjEMvA95r2Y6gJ6A6CtzGkTzIdmiVQ3wyGugsDOgBwE
-	 qrR0fBZVZHQ64TUPOVy9jagKWVYwE6jilChRMk5XQ9dRbm2LOGwiuQXBB/GZgHGnuh
-	 9XffEl2U8o6ylMSMpRsSBwDkMs7FfUF9ERO/fhZA2RhGzm4Uk2CuJV4077HmO6fJ1m
-	 9DU81lqIifiUg==
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3ae85e3685cso100891071fa.2
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 00:33:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFeSOc3u8Wt8wXw2OD7BzhKQwo/FpOtBLO2uLqLvKimgxzxErbPWEok7PUYQRp0yXFZu/K8eWFB0G+5@vger.kernel.org
-X-Gm-Message-State: APuU4Z+TUzhAdH9Rdi3gFuw2S1SaDs0/nOOvgCvqWGD8h5huPH047mU3
-	cUz7JGrcB8CmxcGkszQDW39i4c8p3pOf0zT6ht7YvW5h62CP3k63YDYz10rOdVtxmJMsHbnFprf
-	UAGcqCCiJy4Y+KLQZeXNmy4FHAiS2DBM=
-X-Received: by 2002:a05:6512:1193:b0:5c1:57d3:efd0 with SMTP id
- 2adb3069b0e04-5c1bc80fd63mr12170083e87.35.1796286795561; Thu, 03 Dec 2026
- 00:33:15 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8848606A330
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 08:35:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8848606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7cc013095d4so5698654137.2
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 00:35:11 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796286911; x=1796891711;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=l5N8bttShKrR4F6yFW/KO9nK0Dn2wLDbtmHN9iy6d+c=;
+        b=IaYcQK0IY4tcLRiYq0kQli8iUQBvF/8Ac+Gl4tNt9pxMt99kK1Cdaxk4Id27N/2hY1
+         8BKJER8j+D/19QHRNk5VkFlkhRZWId/Osk7WqwtHKdHr6tRo5rLan7dzDqxnKpzR115h
+         2UThJ09mM2C3wkfqzN71oNYLay5AXN1L6XpfqAE2LtmdNhSqWGpouvAwYVYMJG2en/ei
+         TAbAASkHzoQXKES8BBJviJRZo01LTI9pcZ6kOyKrUja8RnlxeLnrnzNhUZu0itw56pUs
+         wo1juAypIclZQse4vy+THq5MRSR5JbLhk59Vklbj+ESCeINVAYAE94N4I9gcJ+yefKYW
+         8FDg==
+X-Forwarded-Encrypted: i=1; AL+hErHDIur4wSx/dB4y+KD46hVQ+Pmh4u6xqIvSza0abEXtafEhaoq7k2iaYViky5tW07M5oNYgvPNQms2o@vger.kernel.org
+X-Gm-Message-State: APuU4Z96PgqgE7aeaPtNftlYb2KaibEeUyN4f6Q6br0ONUq7YT/1Ss4n
+	TWjYU8TEzN1cWPHhQz1SEOSbGBTBHTp4F5tYb4WVfEc+lMTpr3XgeSFFq3YyEHmb
+X-Gm-Gg: AZFdTZfRCP8mPXhFdcs53ib2t8HJLdPtRFlGOnQ8ioD4djlKz3Xe86m1VqP3AxNCdmf
+	mbFHYTj2vVKpHlREPjtNklbQhry8DxNdSEOK4daVJm2PkLoqBpm/XRLgWZaGFQCk9phfRMvSuoV
+	GooPOntpn3LoLTZGginggmxQTGulozAFm22CC50f/It9G9fYl+1ft6jne40iPNMXYIGB1TzyqY3
+	qfNHDbf7F8FAwwVr7dks2y6TvCMC96kWnvgKvftbGmVPjLR8lxWXZWspFwCmXW/r1taNZrB3d2v
+	TSwDZGVgrKwrrzUVBog7727uxTCQUqKgKC+HAS6PxtJ/5BfHT8yJBpY1RFvMDVL0dri1+i46b2q
+	CTj7+r7DBQcK6qSh2NYIro27G6KHe8FRUsVgoO6azzS6QHFoS01piY9OVOgf6L7G0YAjFbs9y1K
+	cyHpIOwrTxibs/uGTGYk5Vo2fIEzW9TU1WB6dGdBF7N8dd1NNESji4i0c1VXqZfaXmUArgaO7A3
+	iOg8H0XFi03x6E1hXfKf55rA60oXvcQ+WF32QJFqWOLtySH0614YSrvqic5kLn6VtdrKD4cOk8l
+	rzvwIwI7WeuygX7C9yFrqOE9YAYd+lKulFYZFpe6xmMepso5fnss6/bejOvow3uujA==
+X-Received: by 2002:a05:6102:2ad6:b0:7cc:2152:4f95 with SMTP id ada2fe7eead31-7d72b3685d7mr26984632137.3.1796286910662;
+        Thu, 03 Dec 2026 00:35:10 -0800 (PST)
+Received: from mail-vs1-f47.google.com (mail-vs1-f47.google.com. [209.85.217.47])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e8265e55sm44398095137.11.2026.12.03.00.35.09
+        for <devicetree@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 00:35:09 -0800 (PST)
+Received: by mail-vs1-f47.google.com with SMTP id ada2fe7eead31-745497ac8fcso5156654137.0
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 00:35:09 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHqLDBzXYllkO3cf7JEjxT5RTIxW0ZrKwqPg1zbZPvM/4gcok7iOcrpkAdbSGvRAPJId0aKlMnITjho@vger.kernel.org
+X-Received: by 2002:a05:6102:580b:b0:7b2:7490:fd75 with SMTP id
+ ada2fe7eead31-7d7393c670emr29218067137.7.1796286909487; Thu, 03 Dec 2026
+ 00:35:09 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,51 +80,41 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-almondplus-offload-rfc-v1-0-703175c6340c@gmail.com> <20261125-almondplus-offload-rfc-v1-1-703175c6340c@gmail.com>
-In-Reply-To: <20261125-almondplus-offload-rfc-v1-1-703175c6340c@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 3 Dec 2026 09:33:03 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkMSKSUe75hnaUfm7OcWiHJxcDJ9M2H-TW15gh5di2yKQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qs6TD_yIsrxitpTYGFNFfn_sPVRNWewOA9bc71rnkFKR-CFuP3Hoe31QE
-Message-ID: <CAD++jLkMSKSUe75hnaUfm7OcWiHJxcDJ9M2H-TW15gh5di2yKQ@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next 1/7] dt-bindings: net: dsa: allow the QCA
- four-byte tag protocol
-To: filipp.dunsky@gmail.com
-Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+References: <20260929124829.237997-1-prabhakar.mahadev-lad.rj@bp.renesas.com> <20260929124829.237997-5-prabhakar.mahadev-lad.rj@bp.renesas.com>
+In-Reply-To: <20260929124829.237997-5-prabhakar.mahadev-lad.rj@bp.renesas.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Thu, 3 Dec 2026 09:34:58 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdXphoc2Yv=6QwWO9KL2dF9t_9SoAuJawPfVhZf9=0St8A@mail.gmail.com>
+X-Gm-Features: Aa3M54pFsBFIy9uW9H7AvuQVWQac31oE_5LEnQD0xp9mkknr3_LNPy9a4G1BIGU
+Message-ID: <CAMuHMdXphoc2Yv=6QwWO9KL2dF9t_9SoAuJawPfVhZf9=0St8A@mail.gmail.com>
+Subject: Re: [PATCH 4/4] arm64: dts: renesas: r9a09g056n48-rzv2n-evk: Enable ADC
+To: Prabhakar <prabhakar.csengg@gmail.com>
+Cc: Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Florian Fainelli <f.fainelli@gmail.com>, Simon Horman <horms@kernel.org>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
-	Hans Ulli Kroll <ulli.kroll@googlemail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Russell King <linux@armlinux.org.uk>, Christian Marangi <ansuelsmth@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
-	coreteam@netfilter.org, linux-arm-kernel@lists.infradead.org, 
-	linux-doc@vger.kernel.org
+	Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>, linux-renesas-soc@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Prabhakar <prabhakar.csengg+renesas@gmail.com>, Biju Das <biju.das.jz@bp.renesas.com>, 
+	Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Fil,
+On Tue, 29 Sept 2026 at 14:48, Prabhakar <prabhakar.csengg@gmail.com> wrote:
+> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+>
+> Enable the ADCs on the RZ/V2N EVK.
+>
+> Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-On Wed, Nov 25, 2026 at 9:50=E2=80=AFPM Fil Dunsky via B4 Relay
-<devnull+filipp.dunsky.gmail.com@kernel.org> wrote:
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+i.e. will queue in renesas-devel for v7.5.
 
->      enum:
->        - dsa
->        - edsa
-> +      - qca4
+Gr{oetje,eeting}s,
 
-Why should this be selectable in the device tree?
+                        Geert
 
-dsa-tag-protocol is documented as:
+-- 
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-"Useful when a device supports multiple protocols and
- the default is incompatible with the Ethernet device."
-
-So when does this situation occur? Does this device
-*really* support multiple protocols??
-
-Yours,
-Linus Walleij
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
