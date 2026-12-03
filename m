@@ -1,70 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308052;
-	b=wvDYhYm8ESNgcOhY5GfwwayBI02XJr7Mo3HV5VucZHOmvZ2UA+zgbevb44lBuiEzb4vB
-	 0gToMdM0fp6ZaTh2MZbPyBEMxkQxuhGWAOCzbKjCglkaHNUztkeKMnBKvYCVmmfiiyQ3+
-	 NFCMUvDIW+VTvpCIUIz1QoRwP2UxGQb2SOp+JddE72qqAWLZ5+x40elzUMKAn4PsRZ7sQ
-	 doEXllzSvXly0OcsmVSzQsZKsRykcUK4/1TxyyaLDKYlLa9WZRl618w7zbfs0nyCEz15D
-	 xopQs0zwMXlb1jJerdNxiBCoT9pzRCTupeexbgGvlUNgiOZ9y7uMYKlTUTiZdGHCn6w==
+	t=1796308120;
+	b=Qivbpfwso4UZQ3uTbGfPyHt8pLwr5oKgVoSE6QWk4XgCWRScMZDk/P+G8tNtC6IsGsFV
+	 TrOLpC8EcknC3LMgS89OfTfq/vML5jbQ5GVXvxKpKoCZ0+J0Mf3tBR2Ubxf+jq5MBAHBh
+	 VNn9nxKipKS5ROHwvNMSEJr7UUvYYrjGB7p7AYPIKsNJ1BI+an1locajb3jDfiw6xGiC7
+	 ycim+Q9gO2kRkDyU/epUguyr8M9w8M08/9/aXw9yejcICZQ69vLMrfDgQoObEIU9iRhcQ
+	 LxTxdtAc779SVOLFi7R6bwQFmJixiZjly7BiBYiMwSREUtHSazzOEHzwaE0efqTlntg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308052;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=Z+K2Gm0HZkhxP5TNxY5JCU0jn4Yo6zBY4cgvBe3XIWE=;
-	b=GQnpUaw5wUERn/zZqFHWWYTuwmYeX4ejYjbw2t++rBar7zp5p+vPcwTLS4SEL3Q6Wn1K
-	 pN39qdu7KolvlA24XQ4gudNFzbRaQ9gWwRT4I1K8XwM2NywA9WCBqCtmrhrXq9YEyBId5
-	 cOsUAJLUNOoMs9lMjDawW2hZcmonyRHRDSAukiuG0yGUMLkQKQdnVJu+yKiLPV2adnSko
-	 TJyWXMFueV50j1CwOMsfDOtyEwSIRCRn/Nnt3BDFHqnQ1u2cg1K5ttKncQR+sc0HSpK4S
-	 OForuwKTl1NbX05wWOKFdaXRBIVEZcTW6oE2UbYpqC/yFAKpHr+Cy/N2ytt5cs60K9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308120;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ube+qp1nhjkyaLqrrjXF7Ud6fnqS6x02gB2fDzVuBnU=;
+	b=UzOEiMEV66RdTA9zY+7wa45/0ya1G+Wuw9hXdVa+FYq8R7kvW0sabzvzWCKm5VRWX5fn
+	 X15/r1pP/39vpkhqSE2WM6v3XgEv0Jal12LWuwZvTEYlZgq8j01ykip/55MQ/E7BKY8XN
+	 tsI5s01l0Fo44Qyq5OpQhvRKCwEcSyf6htezMd4eZwEpmIKpsX4GJcf+7M2uavFb+vQm1
+	 hTjbDfuXExHUMJtAGTbtnUiC8BFXx2rO0vIgJRaqjKXvfeenKJjYMw/Ji0GbLLTlTtFaz
+	 4VbjUy4zjhXSTnxIxEYDfoLnbVbF/WosHyljMGmIBNbabMtiW4tCP+JPSUSEuNisH6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xCUS8+Iu;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FlmKse8F;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB4B5606A332
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 14:27:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB4B5606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A88E7606A330;
+	Thu,  3 Dec 2026 14:28:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xCUS8+Iu
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 8EA961A190F;
-	Thu,  3 Dec 2026 14:27:22 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5C62D604ED;
-	Thu,  3 Dec 2026 14:27:22 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5E79C11EA1688;
-	Thu, 03 Dec 2026 15:27:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796308037; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Z+K2Gm0HZkhxP5TNxY5JCU0jn4Yo6zBY4cgvBe3XIWE=;
-	b=xCUS8+IuBfbBO3YAVnORJLqN/ZNBoxuy8RwQsXIcmjaimqiMYnS9ghGYP/jKDWPo8ZjjUp
-	UyQnm4Zk3QhNvRGA9B6v2FqedEudk9BBXD/vfzdrCo9gaMz0wu2Pcev+FzgfbeysyRiN31
-	wkLGq8Hw9vs2W/L/qNHjh6o61G1hNGKJOwuVxmQUWdfCRHaqNJeLKF7R+hYYwsOi9edGW5
-	Ge/CLRkobraudW6EAEp7O6Qzx7s+1rtdP1SdJ9jsi8lHxXvBDYoAZeZmFce2WG0SX4g/0i
-	SHD70mzP8zt9HuxPZ0+3Vkge+Isdp3nmSyiGqN40+BD4ixool2y1HVxsSo/QTA==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v2 14/22] phy: cadence-torrent: rework ref clock init and probe
- cleanup
-Date: Thu, 03 Dec 2026 15:27:14 +0100
-Message-ID: <oXlCtJIpSP6W1-0euXAKGg@bootlin.com>
-In-Reply-To: <sashiko-outbox-246089@kernel.org>
-References:
- <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-14-0b493387347b@bootlin.com>
- <sashiko-outbox-246089@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FlmKse8F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9FF31F00927;
+	Thu,  3 Dec 2026 14:28:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796308120;
+	bh=ube+qp1nhjkyaLqrrjXF7Ud6fnqS6x02gB2fDzVuBnU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FlmKse8F0wYK0+I0TCop6IGTj0Op6ibC8CHGlaga54GZlPLsFBs3a1+rT5dh+O7D4
+	 n0bfYFVkaeMAtpvTPQ1mvrXSoQX6MnmkX8UbxqJKtCByuGYOpsVgcPXmAO2B7FSLll
+	 3V9bweIZACW4SM0E3FZZkahVIFvSJ/O72Kkb9wwCVv55I7iEyi6cpL7V6jDF3RBvPy
+	 b8z40bO97rUqPVVwqsDm2gIGBS8KlG4tjOzfUCctHB5tvgDNTfF7EWrXwPJZb9/EG4
+	 xTlWBNeL9/DHdTu7yqjvrNMFiJfwD8aZVMcEpfdUV7v0lPqrb/+2JYFIl46nKdecTD
+	 eBTn8/9xm5l7w==
+Message-ID: <sashiko-outbox-247966@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 22/22] RAS: add firmware-first CPER provider
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ahmed Tiba" <ahmed.tiba@arm.com>
+Cc: linux-cxl@vger.kernel.org, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+ <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 14:28:39 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,193 +59,220 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
 
-On Wednesday, December 2, 2026 at 4:24=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] phy: cadence-torrent: invalid reset_control_assert() calls on
->   probe error
-> --
->=20
-> commit d8ca83553938e7b813b4701d8d1a0be332d25133
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: rework ref clock init and probe cleanup
->=20
-> This commit refactors reference clock initialization into helper functions
-> and consolidates probe error handling and driver removal into a shared
-> tp_cleanup_remove() helper.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 69e5323b1d689..de4ff3a133ffa 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> [ ... ]
-> > @@ -2672,6 +2671,18 @@ static int tp_dp_reg_base_init(struct platform_d=
-evice *pdev, struct tp_data *tp_
-> >  	return 0;
-> >  }
-> > =20
-> > +static void tp_cleanup_remove(struct tp_data *tp_data)
-> > +{
-> > +	for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
-> > +		reset_control_assert(tp_data->links[i].lnk_rst);
-> > +		reset_control_put(tp_data->links[i].lnk_rst);
-> > +	}
-> > +
-> > +	reset_control_assert(tp_data->phy_rst);
-> > +	reset_control_assert(tp_data->apb_rst);
-> > +	tp_ref_clks_uninit(tp_data);
-> > +}
-> > +
-> >  static bool tp_is_already_configured(const struct tp_data *tp_data)
-> >  {
-> >  	u16 val =3D tp_reg_read(&tp_data->reg_phy_pma_common_cdb, PHY_PMA_CMN=
-_CTRL1);
-> > @@ -2721,21 +2732,11 @@ static int cdns_torrent_phy_probe(struct platfo=
-rm_device *pdev)
-> > =20
-> >  	ret =3D tp_of_get_reset(tp_data);
-> >  	if (ret)
-> > -		return ret;
-> > +		goto cleanup;
-> > =20
-> >  	ret =3D tp_of_get_clk(tp_data);
-> >  	if (ret)
-> > -		return ret;
-> > -
-> > -	tp_data->already_configured =3D tp_is_already_configured(tp_data);
-> > -	if (!tp_data->already_configured) {
-> > -		ret =3D cdns_torrent_clk(tp_data);
-> > -		if (ret)
-> > -			return ret;
-> > -
-> > -		/* Enable APB */
-> > -		reset_control_deassert(tp_data->apb_rst);
-> > -	}
-> > +		goto cleanup;
-> > =20
-> >  	for_each_available_child_of_node(dev->of_node, child) {
-> >  		/* PHY subnode name must be 'phy'. */
-> > @@ -2744,29 +2745,39 @@ static int cdns_torrent_phy_probe(struct platfo=
-rm_device *pdev)
-> > =20
-> >  		ret =3D tp_add_phy_from_of_subnode(tp_data, child);
-> >  		if (ret)
-> > -			goto put_lnk_rst;
-> > +			goto cleanup;
-> >  	}
-> >  	child =3D NULL;
-> > =20
-> >  	if (tp_data->nb_links =3D=3D 0) {
-> >  		ret =3D -ENODEV;
-> > -		goto put_lnk_rst;
-> > +		goto cleanup;
-> > +	}
-> > +
-> > +	/* Enable APB */
-> > +	reset_control_deassert(tp_data->apb_rst);
-> > +
-> > +	tp_data->already_configured =3D tp_is_already_configured(tp_data);
-> > +	if (!tp_data->already_configured) {
-> > +		ret =3D tp_ref_clks_init(tp_data);
-> > +		if (ret)
-> > +			goto cleanup;
-> >  	}
-> > =20
-> >  	ret =3D tp_dp_reg_base_init(pdev, tp_data);
-> >  	if (ret)
-> > -		goto put_lnk_rst;
-> > +		goto cleanup;
-> > =20
-> >  	if (tp_data->nb_links > 1 && !tp_data->already_configured) {
-> >  		ret =3D cdns_torrent_phy_configure_multilink(tp_data);
-> >  		if (ret)
-> > -			goto put_lnk_rst;
-> > +			goto cleanup;
-> >  	}
-> > =20
-> >  	phy_provider =3D devm_of_phy_provider_register(dev, of_phy_simple_xla=
-te);
-> >  	if (IS_ERR(phy_provider)) {
-> >  		ret =3D PTR_ERR(phy_provider);
-> > -		goto put_lnk_rst;
-> > +		goto cleanup;
-> >  	}
-> > =20
-> >  	if (tp_data->nb_links > 1)
-> > @@ -2781,33 +2792,19 @@ static int cdns_torrent_phy_probe(struct platfo=
-rm_device *pdev)
-> > =20
-> >  	return 0;
-> > =20
-> > -put_lnk_rst:
-> > +cleanup:
-> >  	if (child)
-> >  		of_node_put(child);
-> > =20
-> > -	for (u8 i =3D 0; i < tp_data->nb_links; i++)
-> > -		reset_control_put(tp_data->links[i].lnk_rst);
-> > -
-> > -	reset_control_assert(tp_data->apb_rst);
-> > -	clk_disable_unprepare(tp_data->clk1);
-> > -	clk_disable_unprepare(tp_data->clk);
-> > +	tp_cleanup_remove(tp_data);
-> >  	return ret;
-> >  }
->=20
-> [Severity: Medium]
-> Can jumping to cleanup from cdns_torrent_phy_probe() trigger a WARN_ON()
-> in reset_control_assert() or reset a SERDES that was already configured by
-> the bootloader?
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [High] RAS: RAS_CPER_ESOURCE selects ACPI-only Kconfig symbols on
+  non-ACPI arches
+- [Medium] ACPI: APEI: unguarded acpi/acpi_io.h include breaks non-ACPI
+  builds
+- [Medium] cxl: CXL_RAS depends on ACPI_APEI_GHES, dropping
+  RAS_CPER_ESOURCE errors
+- [Medium] RAS: RAS_CPER_ESOURCE lacks HAS_IOMEM dependency for
+  devm_ioremap()
+- [Medium] RAS: cper_esource_probe() uses devm_kzalloc() for up to 64
+  KiB estatus
+- [Low] RAS: commit message omits cross-subsystem AER, extlog, CXL, and
+  GHES changes
+- [Low] RAS: cper_esource_map_region() maps full region before length
+  clamping
+- [Low] RAS: cper_esource_map_region() returns ERR_PTR() for void
+  __iomem *
+--
+
+commit d8e05a1aeeac8369e2236d27e4905ba75243e89a
+Author: Ahmed Tiba <ahmed.tiba@arm.com>
+
+> RAS: add firmware-first CPER provider
 >
-> If tp_of_get_reset() fails (for example with -EPROBE_DEFER),
-> tp_data->phy_rst or tp_data->apb_rst holds an ERR_PTR, which
-> tp_cleanup_remove() passes to reset_control_assert(), hitting
-> WARN_ON(IS_ERR(rstc)):
->=20
-> drivers/phy/cadence/phy-cadence-torrent.c:tp_of_get_reset() {
-> 	tp_data->phy_rst =3D devm_reset_control_get_exclusive_by_index(dev, 0);
-> 	if (IS_ERR(tp_data->phy_rst)) {
-> 		dev_err(dev, "%s: failed to get reset\n",
-> 			dev->of_node->full_name);
-> 		return PTR_ERR(tp_data->phy_rst);
-> 	}
->     ...
-> }
->=20
-> Although commit "phy: cadence-torrent: store clock and reset handles only
-> on success" later in this series avoids storing the ERR_PTR, ordering that
-> change before this one would avoid breaking bisection.
+> Add a firmware-first CPER provider that reuses the shared
+> GHES helpers, wire it into the RAS Kconfig/Makefile and
+> document it in the admin guide.
+>
+> Update MAINTAINERS now that the driver exists.
+>
+> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 
-This indeed could be an issue. In v3 the commit "store clock and reset
-handles only on success" will be put before this one.
+[Severity: Low]
+Should the commit message also describe the cross-subsystem changes in
+this patch, or could they be split into preparatory commits?
 
-> In addition, calling tp_cleanup_remove() on probe failure after
-> tp_of_get_reset() (such as -EPROBE_DEFER in tp_of_get_clk() or
-> tp_add_phy_from_of_subnode(), or any failure when
-> tp_data->already_configured is true) unconditionally asserts
-> links[i].lnk_rst, phy_rst, and apb_rst.  Previously, probe failure never
-> asserted phy_rst or links[i].lnk_rst, and asserting these resets on probe
-> deferral resets an already-configured SERDES and clears PHY_PMA_CMN_CTRL1,
-> so subsequent probe retries no longer detect already_configured.
+Beyond adding drivers/ras/cper-esource.c, the diff introduces
+CONFIG_GHES_CPER_PCIEAER_HELPERS, moves ghes_helpers.o out of
+drivers/acpi/apei/Makefile, switches PCIe AER and CXL headers to the
+new symbol, adds recovery flags to ghes_cper_handle_status(), and
+guards cxl_cper_post_prot_err() in acpi_extlog.c.  Explaining why those
+changes are needed would help reviewers and future readers of the git
+history.
 
-I guess there is no reason to put the PHY in resets in case of probe failur=
-e.
-We should keep the reset in their default state.
-However when configuring the torrent PHY, everything should be in reset.
-This will be changed in v3.
+[ ... ]
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+> diff --git a/drivers/acpi/apei/ghes_cper.c b/drivers/acpi/apei/ghes_cper.c
+> index bceac27ac2747..330150f43f5e3 100644
+> --- a/drivers/acpi/apei/ghes_cper.c
+> +++ b/drivers/acpi/apei/ghes_cper.c
+> @@ -42,8 +42,10 @@
+>  #include <acpi/acpi_io.h>
+>  #include <acpi/ghes_cper.h>
+> =20
+> +#ifdef CONFIG_ACPI_APEI
+>  #include <asm/fixmap.h>
+>  #include <asm/tlbflush.h>
+> +#endif
+> =20
+>  #include "apei-internal.h"
 
+[Severity: Medium]
+Does leaving <acpi/acpi_io.h> outside the CONFIG_ACPI_APEI guard break
+non-ACPI builds on RISC-V?
 
+include/acpi/acpi_io.h unconditionally includes <asm/acpi.h> and
+defines an inline acpi_os_ioremap() fallback calling ioremap_cache()
+when acpi_os_ioremap is not defined.  On RISC-V with CONFIG_ACPI=3Dn,
+arch/riscv/include/asm/acpi.h does not define acpi_os_ioremap and
+ioremap_cache() does not exist, so compiling ghes_cper.c fails.
 
+Guarding <acpi/acpi_io.h> (and apei_unmap_generic_address() in
+apei-internal.h, which calls acpi_os_unmap_generic_address()) with
+CONFIG_ACPI_APEI would avoid pulling in ACPI I/O headers on non-ACPI
+builds.
+
+[ ... ]
+
+> @@ -868,7 +882,7 @@ struct work_struct *cxl_cper_prot_err_work;
+>  void cxl_cper_post_prot_err(struct cxl_cper_sec_prot_err *prot_err,
+>  			    int severity, u32 len)
+>  {
+> -#ifdef CONFIG_ACPI_APEI_PCIEAER
+> +#ifdef CONFIG_GHES_CPER_PCIEAER_HELPERS
+>  	struct cxl_cper_prot_err_work_data wd;
+> =20
+>  	if (cxl_cper_sec_prot_err_valid(prot_err, len))
+
+[Severity: Medium]
+Can CXL protocol errors reported through RAS_CPER_ESOURCE ever be
+delivered when ACPI_APEI_GHES is disabled?
+
+In drivers/cxl/Kconfig, CXL_RAS still depends on ACPI_APEI_GHES &&
+PCIEAER && CXL_BUS.  When ACPI_APEI_GHES=3Dn with RAS_CPER_ESOURCE=3Dy,
+cxl_ras_init() compiles to a stub, cxl_cper_register_prot_err_work() is
+never called, and cxl_cper_post_prot_err() returns early with
+cxl_cper_prot_err_work =3D=3D NULL, silently dropping every CXL protocol
+error.
+
+[ ... ]
+
+> diff --git a/drivers/ras/Kconfig b/drivers/ras/Kconfig
+> index 070e17639faa3..f416b71ea80ae 100644
+> --- a/drivers/ras/Kconfig
+> +++ b/drivers/ras/Kconfig
+> @@ -56,6 +56,19 @@ config RAS_CEC_DEBUG
+> =20
+>  source "drivers/ras/amd/atl/Kconfig"
+> =20
+> +config RAS_CPER_ESOURCE
+> +	bool "Firmware-first CPER error source block provider"
+> +	select GHES_CPER_HELPERS
+> +	select GHES_CPER_PCIEAER_HELPERS if PCIEAER
+
+[Severity: High]
+Does selecting GHES_CPER_HELPERS and GHES_CPER_PCIEAER_HELPERS here
+break builds on architectures that do not source drivers/acpi/Kconfig?
+
+Both symbols are defined in drivers/acpi/Kconfig, which is only sourced
+by arm64, loongarch, riscv, and x86, whereas drivers/ras/Kconfig is
+sourced on all architectures.  On any other little-endian architecture
+with OF_RESERVED_MEM (such as 32-bit ARM), those symbols remain
+undefined, ghes_cper.o and ghes_helpers.o are not built, and linking
+cper-esource.o fails with undefined references to the GHES and CPER
+helpers.
+
+Note that moving the Kconfig symbols alone is not enough while
+ghes_cper.c still pulls in <asm/acpi.h> via <acpi/acpi_io.h>, since
+<asm/acpi.h> only exists on those same four architectures.
+
+> +	depends on OF_RESERVED_MEM && !CPU_BIG_ENDIAN
+
+[Severity: Medium]
+Is a HAS_IOMEM dependency missing here?
+
+cper_esource_map_region() calls devm_ioremap(), which is only built
+when CONFIG_HAS_IOMEM is enabled.  OF_RESERVED_MEM does not depend on
+HAS_IOMEM, so configurations like UML with CONFIG_OF=3Dy and
+CONFIG_NO_IOMEM=3Dy can enable RAS_CPER_ESOURCE and fail to link.
+
+[ ... ]
+
+> diff --git a/drivers/ras/cper-esource.c b/drivers/ras/cper-esource.c
+> new file mode 100644
+> index 0000000000000..221b5f97e335c
+> --- /dev/null
+> +++ b/drivers/ras/cper-esource.c
+
+[ ... ]
+
+> +static void __iomem *cper_esource_map_region(struct device *dev,
+> +					     unsigned int index, size_t *size,
+> +					     resource_size_t *start)
+> +{
+> +	resource_size_t resource_len;
+> +	struct resource res;
+> +	void __iomem *addr;
+> +
+> +	if (of_reserved_mem_region_to_resource(dev->of_node, index, &res))
+> +		return ERR_PTR(dev_err_probe(dev, -EINVAL,
+> +					     "unable to resolve memory-region %u\n",
+> +					     index));
+
+[Severity: Low]
+Should the error returns in cper_esource_map_region() use
+IOMEM_ERR_PTR() instead of ERR_PTR()?
+
+The function returns void __iomem *, so returning ERR_PTR() triggers
+sparse address-space mismatch warnings on all four error paths.
+
+[ ... ]
+
+> +	*size =3D resource_len;
+> +	if (start)
+> +		*start =3D res.start;
+> +
+> +	addr =3D devm_ioremap(dev, res.start, *size);
+
+[Severity: Low]
+Could cper_esource_map_region() clamp the mapping length before calling
+devm_ioremap()?
+
+cper_esource_probe() clamps ctx->status_len to GHES_ESTATUS_MAX_SIZE
+after mapping the entire reserved-memory region, and
+cper_esource_init_ack() only accesses a single 32-bit word.  Mapping
+the full unclamped region wastes ioremap virtual address space and can
+cause unnecessary -ENOMEM failures if DeviceTree describes a large
+region.
+
+[ ... ]
+
+> +	ctx->status_len =3D min_t(size_t, size, GHES_ESTATUS_MAX_SIZE);
+
+[ ... ]
+
+> +	ctx->estatus =3D devm_kzalloc(dev, ctx->status_len, GFP_KERNEL);
+
+[Severity: Medium]
+Should ctx->estatus be allocated with kvzalloc() instead of
+devm_kzalloc()?
+
+ctx->status_len can be up to GHES_ESTATUS_MAX_SIZE (64 KiB).  Because
+devm_kzalloc() prepends struct devres and rounds up to a power-of-two
+page order, a 64 KiB status buffer turns into a 128 KiB (order-5)
+physically contiguous allocation on 4 KiB page kernels, wasting nearly
+64 KiB per device and risking compaction stalls or -ENOMEM on
+fragmented systems.
+
+ctx->estatus is only accessed by the CPU, so kvzalloc() paired with a
+devm_add_action_or_reset() callback calling kvfree() avoids both the
+high-order contiguous allocation and the rounding overhead.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-topics-ahm=
+tib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com?part=3D22
