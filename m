@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312646;
-	b=oguegi/RROu5qrWLafngZTi+DuQNX0bvAzXed7dJjiy3jowicn14/ILFpMIOGqBqJxm1
-	 PJZUc95uLYx19a3WL6Stl784qXVHE5hv0/BPk4KWozi98jlUP1Aa/eSSd3UWTvnLSqz75
-	 l9RVBI9WXYDz784tC7sQBVFkT+BLQoIaxt2zXLm4fXpzjbZ38VotKe+BlEpGF2yodQpYz
-	 8AKcy8YNR1CcoDG8sFf8jR2sO2tMwzaP6JkYuRYldwLasX6y+8TcoX7YEaSQ6ZUVz8xYT
-	 id9sEuh8ayG+gc8qdV0+p5Oe4ID9E+ObH/0FFvzHZ2gznf0XXpLxi9PBteuGE3w9TTA==
+	t=1796313032;
+	b=sN8ZF2fC9KW7ywaGLr7fCsGJyLRBAvsVXsBtqvO/uRYmZhF3Ay48gIhHtw9B85P5e+Sd
+	 cRcShptE29um7dmGS9QDhf2w7klIvKkMI7GV9/J+o3TKcZF9kt46mYOvBcfauh/L9BGhD
+	 sVAHhEo+vDfq7sG5VPW6vkem5Pg9+HUiJ68cilbbCwUhV1wWJumCgkpmzkTzoXTmEq5en
+	 OHPgEqndj0ryTLrkFOO7Ywcf/Agvvnc7j8HbhNapR1MB9iSt5J1GUmD0eV0RJUrtdONDt
+	 7MmbQyNJMluSdnFpdfie0K5j+9aI2Zg4pPCIk5CI8RpCCfdIf59/3xQ2CqJz/kKDZfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313032;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=SmP923msmeCFvNJ1/2eZU+d1Nrx7R+CSC3/FrsVuYRM=;
-	b=X0MxuX3jFiCN8ZRcVgYNxTM3Wrg+q/VehVCt8o6uvOgHjz4be8gw290izwv0xTF+KNoO
-	 x/LE/qCOXMRuOhSwkLdYyJNgXy40+ksbXq7bZkcCRQAqHoi3+fqTegRUwCzjGgrQRZtRu
-	 oXUzNUL133vAcIyZ2DvAqKlPG/ToFx8vXbHbB4aUnKllEjZI++4z5iupGxB/rrGmJ0jJr
-	 Bi4XhcZPfrRT9nCBcsZ5MW6pvHxOSiFCDuJbgvu5KZDmjWQcoq3MAcqZQtKmn5BZsw9kE
-	 3fk4LPXkJi4TW3gOJU4LusWD5VFWEglzZgo7TAUVAkd5nNjygPs4fsseJzj7xM8sI1A==
+	bh=1oUl/D/PsXarOq8tQ9oTXL5IUqKCnOn1EUo+aG5ij1o=;
+	b=vFMM61NsMd1nv7r/tuW7HfFkzLlfezze014i+wJOaomiHzMEu7XV2kpVJqOgg3ZfrsLe
+	 DYRMuaW1CblGm28mWLJV7ei1RlTt+tlYoiphxXyMe0ytaZpnpA4tuBpZ2ukKSqTOwP6GL
+	 uJHnSzwW54cv/sfRUYDPKDJ75RRaDTinbcgZnrpOEMs56s8bY8n+hP6qFkgbswpzuckkS
+	 hphRTb1yvMWVVtWAJdZsUcU3W/Bh/z5OsGbvb0xvJ7cvfiCKaF3f5uJNwGxCr1yovzu5y
+	 0ID6Cx/g8w/QnH8lrSd5eAWJh04tdiWsGSMTY1UDLFdtPNt9iVHRn+krrTiT/FqjGkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfVCdbcr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEe3FWFz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 924C3606A322;
-	Thu,  3 Dec 2026 15:44:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A36A606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:50:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfVCdbcr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1B561F000C1;
-	Thu,  3 Dec 2026 15:44:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEe3FWFz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9D211F00893;
+	Thu,  3 Dec 2026 15:50:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796312646;
-	bh=SmP923msmeCFvNJ1/2eZU+d1Nrx7R+CSC3/FrsVuYRM=;
+	s=k20260515; t=1796313032;
+	bh=1oUl/D/PsXarOq8tQ9oTXL5IUqKCnOn1EUo+aG5ij1o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mfVCdbcrs2JSANTbrlsBWoBScvoOu9C8EzraTZKekZ0cmQcgdjuIH/ytxkjZlRj1d
-	 eIaQKNcx8YoAfYAe95+ph51N8ECIBCkLFoV/+55ASG2oSgxeyDAPGaysOeSpiSiZIK
-	 +x8alYeLqC3dB55N7PjPS1h5l+GF4sQRgiw2+lhK8dZ7kbWGqemGhLu7RW1+C+cGn3
-	 q+5So8lF82PNih2VvjLtvBcJiUEWHFelTSPp0cEInW3YHQjQSBidFd63jJB9bHvTRa
-	 UDdb1RQTlnlAmaz3pPaaaXFywh+vQ5kuMbHlwpx6Brc+hgSanz7nyeEW0uAdLIb0+5
-	 mbG1/nq1iQTYw==
-Message-ID: <sashiko-outbox-248138@kernel.org>
+	b=YEe3FWFz6Y8LDs4QTcjjy5+GJC4U59jCDJOnCJgFAA+jROzsCztX4o3fN7+mTSuSR
+	 CwhOusu6qBK2sjzQhAxtF9dQDOTfayOCWupl6Kr5uv/SAvKJfNj4Kvoa6WGN4nFw35
+	 x/5Sp6++l6wE3ZQQ4ehfzBpI159Fe7K1Anz7DGVlEoBbFfXbb7YAOwwt5QV4fIAvKi
+	 vUf+w5aLHqqm/GWJKMHezeWmgrjKeO1iQrvTtIe9HTwZzCKlEbpZg/6kKrIFwlYwvu
+	 BkL5G70vxdUrcyelWiTQEc0TU0Y3t0b33J4gQxalDdMLIlKyXmew/w1bbn/QOoKnBS
+	 2Nm2znD3PNN8A==
+Message-ID: <sashiko-outbox-248148@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 07/14] clk: samsung: exynos8855: add block peric
- clock
+Subject: Re: [RFC PATCH v3 2/4] arm: novatek: Add NT9856x SoC support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Raghav Sharma" <raghav.s@samsung.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203151046.1562399-8-raghav.s@samsung.com>
-References: <20261203151046.1562399-1-raghav.s@samsung.com>
- <CGME20261203145330epcas5p332fdabee390cab483d23aa1a83ef5855@epcas5p3.samsung.com>
- <20261203151046.1562399-8-raghav.s@samsung.com>
+To: "Evan Zane" <evan.zean@fastmail.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <ed7f315745d79e3f223fb8a62c8babb0d2ba9e3d.1796311961.git.evan.zean@fastmail.com>
+References: <cover.1796311961.git.evan.zean@fastmail.com>
+ <ed7f315745d79e3f223fb8a62c8babb0d2ba9e3d.1796311961.git.evan.zean@fastmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 15:44:05 +0000
+Date: Thu, 03 Dec 2026 15:50:31 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,114 +60,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] clk: samsung: exynos8855: wrong parent for
-  CLK_GOUT_PERIC_UART_DBG_PERIC_PCLK
-- [Medium] clk: samsung: exynos8855: missing CLK_SET_RATE_PARENT on
-  PERIC MMC/USI clocks
-- [Low] clk: samsung: exynos8855: typo in
-  CLK_GOUT_PERIC_SYSREG_PERIC_PCLK name
-- [Low] clk: samsung: inconsistent gate clock naming in peric_gate_clks
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ARM: novatek: add Kconfig-only mach-novatek instead of
+  Kconfig.platforms
 --
 
-commit 4b050255623eea61177d8075078a7fbd095bce80
-Author: Alim Akhtar <alim.akhtar@samsung.com>
+commit ba7769f3cbe176b484891f4ef714978151bd6f59
+Author: Evan Zane <evan.zean@fastmail.com>
 
-clk: samsung: exynos8855: add block peric clock
+arm: novatek: Add NT9856x SoC support
 
-This commit adds the CMU_PERIC clock definitions and registers the
-"samsung,exynos8855-cmu-peric" compatible in the Exynos8855 clock driver.
-
-> diff --git a/drivers/clk/samsung/clk-exynos8855.c b/drivers/clk/samsung/c=
-lk-exynos8855.c
-> index 3fade1d1155f9..e5b3e4f03b31a 100644
-> --- a/drivers/clk/samsung/clk-exynos8855.c
-> +++ b/drivers/clk/samsung/clk-exynos8855.c
+This commit adds the ARCH_NOVATEK and MACH_NT9856X Kconfig options for
+Novatek NT98560, NT98562, and NT98566 ARMv7 SoCs under a new
+arch/arm/mach-novatek/ directory and registers the file in MAINTAINERS.
 
 [ ... ]
 
-> @@ -1439,6 +1441,720 @@ static void __init exynos8855_cmu_top_init(struct=
- device_node *np)
-
-[ ... ]
-
-> +/* ---- MUX ---- */
-> +static const struct samsung_mux_clock peric_mux_clks[] __initconst =3D {
-> +	MUX(CLK_MOUT_PERIC_IP_USER, "mout_clkcmu_peric_ip_user",
-> +	    mout_clkcmu_peric_ip_user_p, PLL_CON0_MUX_CLKCMU_PERIC_IP_USER, 4, =
-1),
-> +	MUX(CLK_MOUT_PERIC_MMC_CARD_USER, "mout_clkcmu_peric_mmc_card_user",
-> +	    mout_clkcmu_peric_mmc_card_user_p, PLL_CON0_MUX_CLKCMU_PERIC_MMC_CA=
-RD_USER,
-> +		4, 1),
-
-[Severity: Medium]
-Should CLK_MOUT_PERIC_MMC_CARD_USER,
-CLK_GOUT_PERIC_MMC_CARD_IPCLKPORT_SDCLKIN, and the USI functional IPCLK
-gates (CLK_GOUT_PERIC_USI*_IPCLKPORT_IPCLK) set CLK_SET_RATE_PARENT?
-
-Because peric_cmu_info sets auto_clock_gate, these gates have no rate ops,
-and MUX() omits CLK_SET_RATE_PARENT.  Without it, clk_set_rate() from
-dw_mci_exynos_adjust_clock() and s3c64xx_spi_config() returns 0 without
-updating the upstream dividers, breaking SD/MMC and SPI frequency scaling.
-
-[ ... ]
-
-> +/* ---- GATE ---- */
-> +static const struct samsung_gate_clock peric_gate_clks[] __initconst =3D=
- {
-> +	GATE(CLK_GOUT_PERIC_CMU_PERIC_PCLK, "gout_peric_cmu_peric_pclk",
-> +	     "dout_clkcmu_peric_nocp",
-> +	     CLK_CON_GAT_BLK_PERIC_UID_CMU_PERIC_IPCLKPORT_PCLK,
-> +	     21, 0, 0),
-> +	GATE(CLK_GOUT_PERIC_SYSREG_PERIC_PCLK, "gout_preic_sysreg_peric_pclk",
-> +	     "dout_clkcmu_peric_nocp",
-> +	     CLK_CON_GAT_BLK_PERIC_UID_SYSREG_PERIC_IPCLKPORT_PCLK,
-> +	     21, 0, 0),
+> diff --git a/arch/arm/mach-novatek/Kconfig b/arch/arm/mach-novatek/Kconfig
+> new file mode 100644
+> index 0000000000000..0e0f2f9ad3c54
+> --- /dev/null
+> +++ b/arch/arm/mach-novatek/Kconfig
+> @@ -0,0 +1,21 @@
+> +# SPDX-License-Identifier: GPL-2.0-only
+> +
+> +menuconfig ARCH_NOVATEK
+> +	bool "Novatek SoC support"
+> +	depends on ARCH_MULTI_V7
+> +	help
+> +	  Support for Novatek ARMv7 SoCs.
+> +
+> +if ARCH_NOVATEK
+> +
+> +config MACH_NT9856X
+> +	bool "Novatek NT9856x SoC support"
+> +	default ARCH_NOVATEK
+> +	select ARM_GIC
+> +	select ARM_GLOBAL_TIMER
+> +	select CACHE_L2X0
+> +	select PM_GENERIC_DOMAINS if PM
+> +	help
+> +	  Support for the Novatek NT98560, NT98562 and NT98566 SoCs.
+> +
+> +endif
 
 [Severity: Low]
-There is a typo in the clock name string: "gout_preic_sysreg_peric_pclk"
-should be "gout_peric_sysreg_peric_pclk".
+Should ARCH_NOVATEK and MACH_NT9856X be placed in arch/arm/Kconfig.platforms
+instead of creating a new arch/arm/mach-novatek/ directory?
 
-> +	GATE(CLK_GOUT_PERIC_UART_DBG_PERIC_PCLK, "gout_peric_uart_dbg_peric_pcl=
-k",
-> +	     "dout_clkcmu_peric_uart_dbg",
-> +	     CLK_CON_GAT_BLK_PERIC_UID_UART_DBG_IPCLKPORT_PCLK,
-> +	     21, 0, 0),
+This platform has no machine-specific C code or Makefile.  Since commit
+20e3ab9ecb37 ("ARM: Kconfig: move platform selection into its own Kconfig
+file"), DT-only ARM platforms are consolidated in arch/arm/Kconfig.platform=
+s,
+which already hosts menuconfig/if blocks like ARCH_MOXART and ARCH_SUNPLUS.
 
-[Severity: Medium]
-Should CLK_GOUT_PERIC_UART_DBG_PERIC_PCLK be parented to
-"dout_clkcmu_peric_nocp" instead of "dout_clkcmu_peric_uart_dbg"?
-
-Its gate register (0x2064) sits in the NOCP bus gate block where all other
-PCLK gates use "dout_clkcmu_peric_nocp", while the separate functional
-clock gate CLK_GOUT_PERIC_UART_DBG_IPCLKPORT_IPCLK (0x20c4) is already
-under "dout_clkcmu_peric_uart_dbg".
-
-With the current parent, clk_get_rate() and enable refcounts for the
-UART_DBG PCLK track the UART functional divider instead of the PERIC NOCP
-bus clock.
-
-> +	GATE(CLK_GOUT_PERIC_USI_PERIC_PCLK, "gout_peric_usi_peric_pclk",
-> +	     "dout_clkcmu_peric_nocp",
-> +	     CLK_CON_GAT_BLK_PERIC_UID_USI00_USI_IPCLKPORT_PCLK,
-> +	     21, 0, 0),
-> +	GATE(CLK_GOUT_PERIC_MMC_CARD_IPCLKPORT_SDCLKIN,
-> +	     "gout_peric_mmc_card_ipclkport_sdclkin",
-> +	     "mout_clkcmu_peric_mmc_card_user",
-> +	     CLK_CON_GAT_BLK_PERIC_UID_MMC_CARD_IPCLKPORT_SDCLKIN,
-> +	     21, 0, 0),
-
-[Severity: Low]
-As reported by Peter Griffin on v1 [1], these gates do not follow the
-clk-gs101.c convention of stripping _IPCLKPORT and _RSTNSYNC from gate
-names and DT IDs.  The first four entries in peric_gate_clks strip
-_IPCLKPORT, while the other 67 keep it and 12 also keep _RSTNSYNC.
-
-[1] https://lore.kernel.org/r/CADrjBPrBMea9kmYG-=3D0w=3DgA6xZYk1+1uFNvjqJUe=
-NXeRaxaHZA@mail.gmail.com
+Moving ARCH_NOVATEK between ARCH_MOXART and ARCH_NSPIRE in
+arch/arm/Kconfig.platforms avoids a Kconfig-only mach-* directory, an extra
+source line in arch/arm/Kconfig, and a single-file entry in MAINTAINERS.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203151046.1562=
-399-1-raghav.s@samsung.com?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796311961.gi=
+t.evan.zean@fastmail.com?part=3D2
