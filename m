@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267051;
-	b=KFYYtqXNdqhLodlL/+b/3fYxQvBwQraA+6EAKQR3BWjn0lHQ6zAmHpsUYfQEtflyPeQQ
-	 TKJNxpBabsVMILFDAGGiK2pi4Dc7x2Ap/TkMPmfZcNyTAt/G/amHiSl7SIwfXhvsVh4c/
-	 WU/nI6toVRZYmFCWftSzG9Ei1Ep2UBZ+gtfp9K4LnkEqjectOSinuswHVTutjJnCN+27f
-	 iTGJ0gHTGQpi7EQ8mnNWwjXUHOFtXtWRzWnrGFQ+DTMjr2drOD3TzJpPZfPSdcaE1gOBt
-	 T15H336eYSByLKxDz1r87HpKt4RgDTd1aH1xSlkZnqgkrAddkpGXU5TW6L81jWLMeXw==
+	t=1796267057;
+	b=le38iTzfaOxIqc58bnRf8mZ7c/tdy81rtI1s+8RzDSNsfLvQm/91fLOhRd0dxfephCbM
+	 EdgmFUc+uSdlxiEIHq6CbRilKdszsjV0RZ2WK715kVDA1wwqOOo2pZO7wezMJSzG6PO/T
+	 mBoFU5NJCn2V0XwGwSp2WU5TBwEzFq+qfHzMWWLcCW30y+CY3uYPBYDMysHd2rPpianSR
+	 F/W60XXF9qP+mB7kfYPjHpn6g8FTgr9gQikWkq7wNkz8ZZej7d1zUcQCDHi7Od+nnNwy1
+	 3w+1EwIez2mPhr3EsDHtxsptAeGFLbvyDn2rOKKps8Zj1y1UGLdi9jZlv9ZniQECxqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267057;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NpZ5Y1OqrMjQAHuxBdggno7zFr99Dlg9I4gv/UU3XA8=;
-	b=DpNwak+DSufspCq2NUGxMAAr7Y/kQilTpIvOcs/tbqnjwxRw8ANzc4bzZpG1VQkIzMxI
-	 Z5mjSku+japu4UQdYI3xKkO+hAowRnucT1CXLPFkZEvvvUorgifayLossWZVVfK8na6wD
-	 M+c9O9n6YD8NmPrADeHLtF+L41UKMQPn9XehlLdH7NXKx2SwDoDAz2TqB+3gXdJamObQv
-	 B+DjUBxm22ozwSnDUI6E50YjjS9rsi+oefAA5YgGVR2NbiZzcVNb6dBOLHDGVuqZViBQo
-	 4ruX3unBcM3vYKYj/Xke8YV3Ovi9N7x80j3thFU70hQdkav6Sp32yTkGHxe9DgPfirA==
+	bh=xbEXpC0SvWpYMsB5PMtiPiktfLzDXVlLZVR2d7i5wE0=;
+	b=Z4qOGOPcLrBGkR2Mb7wFlSYQw/m2iqBETHEmItBMVjr8DpIvYI2K5rjQZjSc97K+OAO0
+	 zEuyYBCXKnooJUmg6J1cDapEN9EMnvxH21VCZ7ysXKbFb7xBwL+CacuCIXRAQKhZ/PnVT
+	 wQbrhXGE0lGSHxwRYjOkxoRSALysaKUJbsM+xkM8JpiyItYcmk+M0j2ZDF+SBPY/H0KOn
+	 xJnE3R7U2KDewwZjLjKTiH8RoHWwkamcvdAbPXEDpNIVHYFCVSdASLtNSUUdTO7soeQJi
+	 7p3BLxrb0Z23ZHjFsuVDUXL3Qknr7WcaK5jtnw2kw81NRSSTDTcFVy0dcbIuKOR3eng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UeI24fio;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ol98iTmI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9415D606A322;
-	Thu,  3 Dec 2026 03:04:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE8A606A6B1;
+	Thu,  3 Dec 2026 03:04:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UeI24fio
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B807B1F00A1B;
-	Thu,  3 Dec 2026 03:04:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ol98iTmI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBCE91F0089F;
+	Thu,  3 Dec 2026 03:04:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267051;
-	bh=NpZ5Y1OqrMjQAHuxBdggno7zFr99Dlg9I4gv/UU3XA8=;
+	s=k20260515; t=1796267057;
+	bh=xbEXpC0SvWpYMsB5PMtiPiktfLzDXVlLZVR2d7i5wE0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UeI24fioKNh6bvHYA3GbY9zXkVaGZoyWox7csIXjquiaUkCTbC3HL3IGpORRkZ6uz
-	 lp0zGUrGbFVRT9UqdjGoQ34XJAiXutOb8ckiOL998lt1QI+GoI9TBUhYWD4Bq3kdm3
-	 ZbD5Ie5UE5sIcYdBKp4CwhufGwpKZxYO5mSjzyKVQbkj4dZ9fU3x0+Y6QioHyQNXE2
-	 UbQM2L0QRMwgMhmRILD6GZ6t2o+Yp9wdx8YeVfXIHBuk3UmrmZqWyePC7I6mkoI9jr
-	 wWvlfVl6b90qdhRvVnb/jaxob2y41HIlVqQkvCRNX4jYFG8kMvpaA5cHyBgEpfZQj/
-	 DJF/2yZ87kSvg==
+	b=Ol98iTmIchgV5qMJcr8l3RI1GYBbY4ZjcwoYuMGYuaX0LFR1eCBampQ5ziFl3fFZe
+	 ea+dq55Iwq96iX/bWHWEi38NGOLH5tiir1BhXyeHufB79s2LLQojt1dE7FcEs5Va+d
+	 3/RQ9PA3HKuhm9Em3anJCXp5I1RlvRiG0XDdv/vM6Vj32ef7iJqwKS9a5xn+25xX5L
+	 IpYfHWKaRcZ1IQ+3IA5uBILcJf9LDNZeiOETWcyRN66VpBUo91uyRgmZ52ot480sL9
+	 inGHfbVoVlSf1aCd4hxi6P/ICuKy/hvFFzQDMSAv2xGPG6KHUnH22GppQcRo7gGfwQ
+	 jC9UN1admemyA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Liviu Nicoara <lnicoara@thinkoid.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Vinod Koul <vkoul@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 0/3] SC8280XP USB4 clock fixups
-Date: Wed,  2 Dec 2026 21:03:40 -0600
-Message-ID: <179626703001.392760.15117737249964702162.b4-ty@b4>
+	Aleksandrs Vinarskis <alex@vinarskis.com>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] arm64: dts: qcom: x1e80100-dell-xps13-9345: Add thermal zones
+Date: Wed,  2 Dec 2026 21:03:44 -0600
+Message-ID: <179626702971.392760.439962920600419410.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261124-topic-8280_usb4_clks-v1-0-be083a711eb4@oss.qualcomm.com>
-References: <20261124-topic-8280_usb4_clks-v1-0-be083a711eb4@oss.qualcomm.com>
+In-Reply-To: <20261022201803.22530-1-lnicoara@thinkoid.org>
+References: <20261022201803.22530-1-lnicoara@thinkoid.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,20 +72,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 24 Nov 2026 14:30:15 +0100, Konrad Dybcio wrote:
-> This is an echo of the Glymur series [1] for SC8280XP, as it has the
-> same issues. Not validated on hw, but matches the docs.
+On Thu, 22 Oct 2026 16:18:03 -0400, Liviu Nicoara wrote:
+> The XPS 13 9345 has seven board thermistors on the PMK8550 VADC: AMUX1
+> to AMUX5 THM and AMUX1 and AMUX2 GPIO, each with a 100k pull-up. The
+> ADC configuration in Dell's Windows driver package lists the same seven
+> channels as SYS_THERM1 to SYS_THERM7, the two GPIO channels first and
+> the five THM channels after them. Name the zones after that list: where
+> each thermistor sits on the board is not established, and a name that
+> guesses a location misleads whoever reads it next.
 > 
-> https://lore.kernel.org/linux-arm-msm/20261123-topic-usb4_clks-v1-0-531ab5635c03@oss.qualcomm.com/
+> [...]
 
 Applied, thanks!
 
-[1/3] dt-bindings: clock: qcom,gcc-sc8280xp: Add USB4 MISC resets
-      commit: fe7ca82c6375188fed6f5b550a834fd903795d99
-[2/3] clk: qcom: gcc-sc8280xp: Describe USB4 MISC resets
-      commit: 7b628f14adffd757dd3a778bfbacc0c453f77977
-[3/3] clk: qcom: gcc-sc8280xp: Keep USB4 uC memory powered
-      commit: 4e6c474528c2b417468d7d07039c3ea89a28e403
+[1/1] arm64: dts: qcom: x1e80100-dell-xps13-9345: Add thermal zones
+      commit: 1738fe52e5fdc4abc1393112fae1c03861cd0e99
 
 Best regards,
 -- 
