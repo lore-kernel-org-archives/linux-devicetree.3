@@ -1,111 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286392;
-	b=HdzIngpgIZVWrbQKaQ878lPT4IgDfuhwlcj8aHsV8EawJy9ii8xZlWzoJPQp+Nrk3t6m
-	 egxp1A5oNitMyu8a1sDPvXiCTKGEM/8J/PpW6vOPjcvNZe3Mt4jMDHKbUJivL/CBGA7dG
-	 AN3LqntUbngWTrA0Gumiir46ivSp8M8KluCYGeoz2vjCp6BPuNfKrkngUbRbAFnAnIRCh
-	 gPrVlvjYtaEYmRI6ZCa+dWRQuP6ANz0RPV2THZr8EYQIMkgFeF0XvR/JhU35CLEiH/eQX
-	 sxre1y3knJJpqTiP+nwi9vRA61TXnID1ef7GuNkdxvR5vJo0XznrVKckbq0OXXw4ZJw==
+	t=1796286575;
+	b=b1T+0u35vjgQbIzxmUFvzDJR3yBifuXm/Nqazi+IYVU9wBO2kVI1VfTrHzuLCR2u0RwO
+	 wv9ErY6H8MNqF8gp2b/3L3AEGvVLWnK07wAara09ODIEWwcIHpP8uVCIDhQbi6EmKsrcJ
+	 OROMFJhl6r3bC3de/yTpXYooswxSkm/aUNrWk+j9UuHgJnhotriUyW93BWV4QG7PYD1Kw
+	 D+8dCmW5le5xjTp0CbuiYMVWK+qpbPjYIFAw9JAe6jF2vrSuG+u2EGBynoEU4812Uv045
+	 9nTSgDSZmayV7fWIo0LsoC0bEJv8RYlFPbCsbeyYa925qIoyTPYBaZv1a3lpHZOCnVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286392;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=2YsT0AHH2C0b9L6CNP4Q0/1yP7LYgxsPsL9c8Dnvo1o=;
-	b=Sz5g8eJc9u9Alo0ntHG8h7Pbe1E1RZhSrXm5b62jlS9uBua2965/bPDOFbRmwH+z9OZ1
-	 4c5nvciPYA0KfDJdwP5KDYG0cskvYyokjEGw5BVL50lk+Txw1KTana+DvDPUDLKoRgZDA
-	 d4vV8qgv+Xksj4H+06GVMAk7yqVdfVZbHLNSDVpiYvIhNzPILTtlDvYhnoR0jglQvORzN
-	 L5aQYS8F0buZVwTLwx7mc9TWi+G8y1FQVpqY/P4s7ow+AQbcyVNO99H+wacsmBbQaDVyD
-	 GStOoo9jaCDlNIpJp6RsJADj5O9O/EpHycJv5Y7RvY3FMayPiGg+pM9DKTnjY9JfAsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286575;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=XwIy3zsdNA5CPbMjfeaGgN4as3MANqVvK+TxzD77T6g=;
+	b=uKmgp7vgYlpyoH80W0T/HxJJqjdMMXykf+DXITE9QPq/M9GDjw5TLeD4zmR19jD5QLKw
+	 QGkExRzpgAeT7WTkcivmY70bFEOXDCdSubJwaS1L//yCglY+Iygm4qJkXu9fhoebZ75xW
+	 z0wKE+8ezdNNjGgvkggDQKFR4cF6uTWMOjNllYAHRk7e2n2zUOhBpfZ5xYot6FkdQ/CJ5
+	 os2XE7/em2E1pG48A6n43KJJTB4gUGT9CIA9aiHnc1QZPsbT/t+zVkueNkuJgwa/Wn0/M
+	 1Cx9dqjwZyGWxwU11lzzjCE+K5NjCZZd1aYJ+nY+H1REW3zxpKYHTVNsIz2e8IWxc6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=PNi8aE3l;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=a+ClWVM4;
-	arc=none smtp.remote-ip=103.168.172.139
-Received: from flow-a4-smtp.messagingengine.com (flow-a4-smtp.messagingengine.com [103.168.172.139])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3GGF77O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BC50606A69F
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 08:26:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BC50606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14EE2606A322;
+	Thu,  3 Dec 2026 08:29:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=PNi8aE3l;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=a+ClWVM4
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 3656C13802D4
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 03:26:31 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 03:26:31 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796286385;
-	 x=1796289985; bh=2YsT0AHH2C0b9L6CNP4Q0/1yP7LYgxsPsL9c8Dnvo1o=; b=
-	PNi8aE3lvHgzcdVBFx3e91Di0RHptR/UtIXzb1DLhdbOonvY+Am3UvEjPvsk4u6z
-	7NbzPcM70vd2AQ21zLhRlz+6Bztyzzcq4R5N8xiww1jEd1zFjMTNVWDBWrvHFBq/
-	Vz37Hx2jwgFlXeweggN8gUUJmv1BXgJIGfNrr8HbvQSKZgREhI+1SWgxsvIGHYv2
-	XbJ32qaiUJbKcsAlTdzQNqFW22Kz4umleMrQsuIHmfC0cZqVJABoQLItY1ndWe98
-	VrRxI3561miJtv2zTdTR3uK+ot8bh4LsxLBjk+BIZ0GgZ3fXPyM8kW2+DUmsrBPT
-	96kdqSwenxL1ltEYw66uJQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796286385; x=
-	1796289985; bh=2YsT0AHH2C0b9L6CNP4Q0/1yP7LYgxsPsL9c8Dnvo1o=; b=a
-	+ClWVM4I0e6wGAwAffMp2h+s6eJV1sZmHAdbVWR9LQM2+NFknMo2ptezZXMtcELK
-	YKtYVmIw4HLk83NQUjTO5AKiwuac3JW4woj470cQ18TNdWPPtWaOpMg16yd407Cu
-	2r52sJGtg4f+cveoZEE4lhbKY3UxAWF1IAl7fTaZRM+IRG8T6qhWjCZ06vrlCAER
-	LAL9VWBiMC0ey/h1zG9k8keauww9DIlspu5NQYRp9cVNnjIcBRgaXUGlM/+a79y8
-	xmoGs8SrpT9jf3XslMp+r+8RZtIJSyO+qb4j8k/q8ahoYkskMdvO/S1FWfhSzlUb
-	g4k3F47cTjgd2hS1m1BKA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796286385; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:YIGO2nx5BAP4zWTv/qzmGWy2GFK6nifredOiWp+Gwr9WBYE
-	OKbP9lZq6U5VCRsUNtgTYCMStAAJeZPZUrQkx/HKWlEYY5NrMhxHUk2qfddR5zX6
-	rKR9OPURA1v71AMolkSMCzRxYQ15f/5h3ETuI6K9PRjZD/a0eX4z99w6m/kxd8FM
-	/5ZRLsMiviPv9ifcH2xGdJKXQFz8p/vgBO61bPu0VtkWUdhniCycoNzYG930HYXw
-	NCSZIuyKf38snz88DZRLR6H6mqa9AQYA1R0CRlyrp7o9zlc/berTcb4pgmGtbopg
-	oZKiSHxcXRoE86MrDlE88Fakp6rvUmQrcdS5JRw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:8qUejsGkPD+sLq5ZKfBS0QtUInKHBcELSLeHFYjMawM=:LUHzohodHkZxmN0TONgJrC3hqW8XRVPQZYuIbQnew0E=;
-X-ME-Sender: <xms:ricRa7WurVDrvWJyLcxujgPHEHrIJ7XlnsSjYFFf5ECiq7_bDT-duQ>
-    <xme:ricRa-bUVEVHn1tjmjckg2p4yvZ1A3MK54Q9xLdH8rKWTox3TBWZdjr07GhhjrzFS
-    vs6VqUVzPVeBT-FBwujjtSGA7V-VT6EYqpsLK8iV8w1IKyDN2bb3sY>
-X-ME-Proxy-Cause: dmFkZTEeKGBt6JSt5K8o6qb33WrRVrv3WA15uW9lmgNJcIFDHw+SAhbXeDyzt+/liAheYL
-    CB39ALPQeSE12nIVkVSSk3FceJ9PEoS/ur2SVKzwG4PyFghjWfZMz358ZjX5H6Q88Z6Xod
-    T97ktS15jbaa5BwfN661i44LrZ/drg8TOfTFwl9M5n+jNNDYOQ/VwAeFcsVAhsspgiCXOL
-    u9KNRUO59PlZOnlfCQ19e135sMtr+el8wpj/W64fZ8YDnsdv5eUJZLpE1PrvZoNp74lcB5
-    xbPVNeRe2Qd/5y9IMT/2HyDnPH5OLC+CdwjAAQuYjSfWrxyKMRTKROL4wiWJ2ZJN0FsOr7
-    +0iPd8bvDR0xrynmTQtEyCWjTazkpF/Per8cCc+WOoJbQ3i2icikJL3ZLb/ZB8Kv65eZUF
-    3awc0xuwGNNPndj7Hqs1w9Wq5jww7iRSNrUcvyiHxuLS+C46EfY05umoJL0cD34OWYTAaz
-    gbT/CXzqS/8OIHWBe5BwN2hsU4X0yAzlk8NLZebYQ5fXltobkr2YWBRx1sP8cu6Tts83G8
-    E1NVKQhx1FBIw7X5O6vv8iy4x9kcwhMhmyBZgX3bEQTACVyfSafi4HqN5HeuHUkAQxRLAn
-    h77kDxDu1dniG6Tqc0A9QJ0Sx85WSqcx38pTDg6tQCZp/q/Mhi30FxckruJQ
-X-ME-Proxy: <xmx:sCcRazj5TyZ00-c5ZJBWvBNN-TDZw9fZvKiro9gOQIWW145Qb7V-kQ>
-    <xmx:sCcRa0kAEVyJnIAVjKsNv65T2WWuho2YBt7AASNLAyZFI61SovaQwg>
-    <xmx:sCcRawM1q0v-RBYevUKsZpZ5B3etgddko5zPf7_XJzJyl7TDzMcodQ>
-    <xmx:sCcRa3HVBcWlrTGtD7ZLOzs-qKiVifAB2HmAau2DNtSal-1QJGYKEA>
-    <xmx:sScRazqcYw6BJATUXdGEtqgiPwZf3mDyrIrhq0S9hltLS-ublLHb0CKA>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id DC599F8009E; Thu,  3 Dec 2026 03:26:22 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3GGF77O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C644B1F00893;
+	Thu,  3 Dec 2026 08:29:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796286574;
+	bh=XwIy3zsdNA5CPbMjfeaGgN4as3MANqVvK+TxzD77T6g=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=D3GGF77OA8+udHd52+uIGYWrhoBw+SZXDm1kaQzn7qv0MdAFCs+9zYmEHo3AMpGxs
+	 pRj8jwBkRPOxiNHOlB/+Epq54jFUjePAOyAn/NvDlD3OyRqTQouCskfVFZOl3sK+ps
+	 gpVy86JPOwLrnH59Ao+O3gGW4ejidmHa/abR82c6pdF0Tr7Q5LpeTMiPqT+6uKnDSI
+	 k9kX1YpGBl7OfgPiZokLDeXCbmfmHZzoDbLdL5zIsW+l7VhEzGHSJ1VdVW8FyA7ore
+	 7LfEdrSeaOhWtLK9D8hrUnKMgvS02eBUxkxLJyg37k+UWWqnx15z1lcG0yJhp12Qc4
+	 cazVgimm719yw==
+Subject: Re: [PATCH net-next 2/2] net: stmmac: dwmac-socfpga: route the
+ auxiliary snapshot trigger from the FPGA
+From: netdev-bot+sashiko@kernel.org
+To: jjc@jclark.com
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, richardcochran@gmail.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+Date: Thu, 03 Dec 2026 08:29:33 +0000
+Message-ID: <179628657335.3146.8324183269390775648@kernel.org>
+In-Reply-To: <c0bc9280fa492b03753d6eea686fe387e4373df5.1796106489.git.jjc@jclark.com>
+References: <c0bc9280fa492b03753d6eea686fe387e4373df5.1796106489.git.jjc@jclark.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,96 +67,95 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A_ORz6yItLwZ
-Date: Thu, 03 Dec 2026 09:26:02 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>,
- Prabhakar <prabhakar.csengg@gmail.com>
-Cc: "Magnus Damm" <magnus.damm@gmail.com>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>,
- "Cosmin Tanislav" <cosmin-gabriel.tanislav.xa@renesas.com>,
- "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Prabhakar <prabhakar.csengg+renesas@gmail.com>,
- "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Fabrizio Castro" <fabrizio.castro.jz@renesas.com>
-Message-Id: <b044bcee-efaf-4d44-8870-060e2b436120@app.fastmail.com>
-In-Reply-To: 
- <TY4PR01MB4439297A38953121F8BA3837DFAA4C2@TY4PR01MB443929.jpnprd01.prod.outlook.com>
-References: <20260929124829.237997-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <20260929124829.237997-3-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <CAMuHMdUCfhgLT19hyARVdQMkpv-=5ULPpaG4=631NXDoYxCz6w@mail.gmail.com>
- <TY4PR01MB4439297A38953121F8BA3837DFAA4C2@TY4PR01MB443929.jpnprd01.prod.outlook.com>
-Subject: Re: [PATCH 2/4] arm64: dts: renesas: r9a09g056: Add ADC nodes
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-Hi Prabhakar,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-On Wed, Dec 2, 2026, at 17:51, Prabhakar Mahadev Lad wrote:
->> From: Geert Uytterhoeven <geert@linux-m68k.org>
->> On Tue, 29 Sept 2026 at 14:48, Prabhakar <prabhakar.csengg@gmail.com>
->> wrote:
->> > From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
->> >
->> > Add the three ADC device nodes to the RZ/V2N SoC DTSI.
->> >
->> > Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
->> 
->> Thanks for your patch!
->> 
->> > --- a/arch/arm64/boot/dts/renesas/r9a09g056.dtsi
->> > +++ b/arch/arm64/boot/dts/renesas/r9a09g056.dtsi
->> > @@ -626,6 +626,150 @@ wdt1: watchdog@14400000 {
->> >                         status = "disabled";
->> >                 };
->> >
->> > +               adc0: adc@11c00000 {
->> 
->> Please preserve sort order.
->> 
-> I will fix that and send a v2 (along with patch #4)
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-No need to resend, I will fix that while applying.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
->> > +               adc1: adc@11c02800 {
->> > +                       compatible = "renesas,r9a09g056-adc",
->> > + "renesas,r9a09g057-adc";
->> 
->> > +                       dmas = <&dmac0 0x25b5>, <&dmac1 0x25b5>, <&dmac2
->> 0x25b5>,
->> > +                              <&dmac3 0x25b5>, <&dmac4 0x25b5>;
->> 
->> 
->> > +               adc2: adc@11c02c00 {
->> 
->> > +                       dmas = <&dmac0 0x25ba>, <&dmac1 0x25ba>, <&dmac2
->> 0x25ba>,
->> > +                              <&dmac3 0x25ba>, <&dmac4 0x25ba>;
->> 
->> I can't find the MID/RID values for the second and third instance.
->> Largest DkRQ_SELn value documented in Table 4.7-22 ("DMA Transfer Request
->> Detection Operation Setting Table") is 0x1b4?
->> 
-> This info is missing in the current HW manual the next updated manual
-> should have the updated info. I got the below info from HW team[0]
->
-> [0] https://github.com/prabhakarlad/img/blob/main/adc-dmac.png
-
-OK, thanks!
-
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-i.e. will queue in renesas-devel for v7.5.
-
-Gr{oetje,eeting}s,
-
-                                                Geert
+- [Medium] In socfpga_gen10_set_phy_mode()
+  (drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c), the new…
 
 --
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+net: stmmac: dwmac-socfpga: route the auxiliary snapshot trigger from the FPGA
+
+On Agilex 5, this sets the ppstrig_sel bit in the EMAC's System Manager
+tsn register when the device tree has altr,f2h-ptp-aux-trig, and clears
+it otherwise. When the bit is set, auxiliary snapshot 1 is triggered from
+the FPGA fabric instead of an HPS pin. The bit is written while the EMAC
+is held in reset, in the same place the PHY mode is written.
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
+> index 4e0187ffe0d32..0a706624d2856 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
+
+[ ... ]
+
+> @@ -481,6 +487,16 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
+>  		ctrl &= ~SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK;
+>  	}
+>  
+> +	/* Take the trigger of auxiliary snapshot 1 from the FPGA fabric, or
+> +	 * from the HPS I/O pin multiplexer
+> +	 */
+> +	if (dwmac->ops->has_ppstrig_sel) {
+> +		if (dwmac->f2h_ptp_aux_trig)
+> +			ctrl |= SYSMGR_AGILEX5_TSN_PPSTRIG_SEL;
+
+[Severity: Medium]
+Does the FPGA-to-EMAC interface gate also need to be opened when
+f2h_ptp_aux_trig is set?
+
+Earlier in socfpga_gen10_set_phy_mode(), only this block writes the
+per-EMAC bit in SYSMGR_FPGAINTF_EMAC_REG:
+
+	if (dwmac->f2h_ptp_ref_clk ||
+	    phymode == PHY_INTERFACE_MODE_MII ||
+	    phymode == PHY_INTERFACE_MODE_GMII ||
+	    phymode == PHY_INTERFACE_MODE_SGMII) {
+		ctrl |= SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK;
+		regmap_read(sys_mgr_base_addr, SYSMGR_FPGAINTF_EMAC_REG,
+			    &module);
+		module |= (SYSMGR_FPGAINTF_EMAC_BIT << reg_shift);
+		regmap_write(sys_mgr_base_addr, SYSMGR_FPGAINTF_EMAC_REG,
+			     module);
+	} else {
+
+The altr,socfpga-stmmac.yaml binding describes the altr,sysmgr-syscon
+shift on Arria10/Stratix10/Agilex as the bit that "enable/disable
+signals from the FPGA fabric to the EMAC modules". A trigger driven by
+the fabric looks like one of those signals.
+
+Take an Agilex 5 board with an RGMII or RMII PHY, no
+altr,f2h_ptp_ref_clk, and altr,f2h-ptp-aux-trig set. The else branch
+would run, so the gate is never opened. The trigger mux would still be
+pointed at the FPGA.
+
+Would external timestamp channel 1 then see no events, with no error
+reported, unless the firmware had already opened the gate? The
+f2h_ptp_ref_clk path always pairs the FPGA-sourced signal with opening
+this gate. Should f2h_ptp_aux_trig be added to that condition as well?
+
+I can't tell from the source whether the aux trigger line actually goes
+through this gate. The DE25-Nano test may have passed because U-Boot or
+ATF had already set the bit, so it doesn't settle the question either
+way.
+
+> +		else
+> +			ctrl &= ~SYSMGR_AGILEX5_TSN_PPSTRIG_SEL;
+> +	}
+> +
+>  	regmap_write(sys_mgr_base_addr, reg_offset, ctrl);
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796106489.git.jjc%40jclark.com
