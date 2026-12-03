@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307465;
-	b=WBikHok72KPDN/FVCkCJLq+45+lux/POqqK4yKoa5ijTrjn8K9qJY17vX9AdiM6AVBY8
-	 ETd94liWDJAA4rktyC9AbCyhWocuwymrZUPPRPJEfvItLTr1GzSyNlhI3JUExx6XDPpD8
-	 6DHmt5+ngQirPWmLXTesVXouGqhU1BEZ2ZzwczvtjNZ+jJwHqJmq+Fft1+3p/KZvInmbQ
-	 1CXjVkeYTv2WVIT6a+891WLM7lxOyjrgCRH8oCyGppilWMedpWb+5ykWU7++wGaLRz93/
-	 RFJALCAGVMgprDJVZsL/7dpUgOcwE5s2dk6bXkCpS3St/3z5gI5FozdY2WWEv6izb6w==
+	t=1796307559;
+	b=eS6RMCpjr06COHJH8pMic9JHoJ9QdFDYCiaNHYOC1GDdEmloUgyORaFGq4CDJFxlpqEE
+	 Mii4Oc7aNaEtyAQhyeYMizcciV2DqszyDOLTlI7Cvt34UL2G4MBppmRfdk7wGXM+4tH/0
+	 VKRO8nlFhBmOLqc8UZhwS4a7JCwOxSMpvpkGMtNi/AhndrsNVwmqTFpdfcfX2PRv1GYYl
+	 K/w3xBdpfzqZx6/5ztY67nyyN4FGAiRuKBFZBDBUsOG5T/1Vo7O+OeSsRXPwj9PztvO6m
+	 rVNcGhZsr27Y5SUhGIrdU6Fj7qtbFBphVzirkCYzgGwSUkwC/mcB9z4QeTgyLy+hzTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307465;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JXsStPoMb3luc6/v5d2+f3Q2SjIHYPU7tbbu3Srqnuo=;
-	b=VfKmFb1ERme/6/Z0hXhHU2+gwCbgCZugo+mUVlUinoQa/2TTDWVlusZAN2wu31jJOOns
-	 4BPL8y2xorQjss8XURE4TCunZiwhsJiGkttyzGLl6yWWC/vyYJbnUtkE4W045EHQ82Han
-	 QJH2/zi2BeTH4upMFjx1bhfaJbUW0l1OLqgSCB93FFEJjE18/ZfDqXPA6HXIk+OUKfEHB
-	 ntCQOS0/CV+C9nk2har1Qx6O8gCPo1bzPABRXj1axrhI5p4jhvGi6OtkN55ZWzDJIr4RX
-	 MB67KQtfCkaQhS1L10b8fg41A/Kbg4TNY63UyOrs+3TawaewFbQdFD5npMpJ4rwA1Lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307559;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ACMUAcGK85s2tVoAEL8pqL6/OqM2qkkCKgQUBhdUaZc=;
+	b=PnEdZDr+CddEGC/cm26HF8zO0h8w5gKVl1Pu16E+oTWxWM7bprqOGrPCKku75mM2kKFG
+	 +j0VXSDTIfQSAZ4Ku8YK/RBK3zNMLvSczOK8pfUB9611AU1hOSHsPaVmFtC9PI1ZfgOwQ
+	 aqO+EJ9AEoqVPwtNX0XfvWFpMZJDRMG4zbWkjJ6YrVohwCLba2N8vs9LDc37z6ovrHj4X
+	 /ZYHmIIKBvcAb2sFZgTs8W14IW0vkxQEkfviqhaeApZgspBb0eJRfiFBZDNVZO5w/WVLD
+	 hprtlwLfK69owcpH+EibzPNJQhbvvK1QvHmsLhHl1f+zVty8mL9Y3afS/a0vwoA9ygQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rwoPu6JT;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuPQifyr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0593C606A32C
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 14:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0593C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B87C606A322;
+	Thu,  3 Dec 2026 14:19:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rwoPu6JT
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c515369b627so1661603866b.1
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 06:17:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796307463; x=1796912263; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JXsStPoMb3luc6/v5d2+f3Q2SjIHYPU7tbbu3Srqnuo=;
-        b=rwoPu6JTxuEFsIsefoQnLEf8ltkb3Z7eciPEidaEZ6UyRHTCxqXDvj2j4pvW9jJrm0
-         9QYfV1Kh0HUZukZFDE+h9bFwPSS+gjtmjkIzGtuWALhP9hAoz3k8aS9pbws6xnKOu/8+
-         RKfeX4yHD0AAzHt61wgE7wSoHLqS1l0IR9gbUMF8dJXhUZe9ncukkB1UPo5ih13MjXI2
-         Kzk+LXEGOtVvll7ni39kaSWqgLki0VUI9W6ef77kJvusejXOmQ1nEUdq0FzH3ocjHzmP
-         nR0oCKPwT99xF4RpNDWscR7WsiCVvduvHfFjZybFPuOR4vAQN/KqyNesOXAvOXS9zg7+
-         wQ2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796307463; x=1796912263;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JXsStPoMb3luc6/v5d2+f3Q2SjIHYPU7tbbu3Srqnuo=;
-        b=Dk97MEr2OSbJPMMu6x2GSRAG3YEPhDqrGLhmvFSpzTkRse+KRfJyn3gB1mosY2ImGD
-         k2rN3Pr4vjuqe+fu482r0fGXAx9AnnVWzEUjrW0O67br0vxpNITiHeDyr4EY+NNznxZ9
-         8rUyDbmsXsOYq95l6+vdPVA4SpK+h6fZ80fHsvaTDRwEFnAAle+nMikOvBZrqZK+kwEJ
-         LETmewhJ5/CiJ54UGeZgqwLvKzsTIR0EPLzU7ldcM4AhMneSIxnLTzskogJVWIi+fDcC
-         SgM1twfaHKyDPhkKdc2KJr1ol9CzOc43g3sb1ABZS9oFVSmFngNaGDLQAEZI62e5Nyna
-         uq6Q==
-X-Forwarded-Encrypted: i=1; AL+hErF94KeG3IW3CK9yXluRwG0huuB693UUlXZ45yMUHwSBUekcB+zXFYZKK3eKVIbqiwx9kuSQkX809a3R@vger.kernel.org
-X-Gm-Message-State: APuU4Z+y9OYxy5jaXPSp7IrOpQH6WE5F4/1g2bqqTDA/yj1/XllvnV+d
-	KfndUW7oOMO1zoZgriAqm+ZOiAZPxJ+8ekq5GXMoNu3PuTMWoOq43XNc
-X-Gm-Gg: AZFdTZc/XJDG2CkR6W1piVFDX3ZHeGqbEHe2/v0H/F0lQuZ6v4WkDCytECECzT9yqTv
-	wm4VGG0rizOLG4RNqFpZrn3uvJMzsvhbw1tNwHjvfc5RwGtQnejRd0MX2l/gWJ/7t0+q0p8krsB
-	BnGuWMsYP3i2ttPh2l2bKG+xrskaeaxePeoba2o/BO3ysNFQehbXAP2GfcVajoym78fexW7pIn/
-	cdAyLNyjUatvTanMmzeFEazeHx0Etqxp52d7oiPiNloZLVjoHN8NvtDr3RCYVLR6yviE4tQlpAo
-	3WWRwExyQLjmNxjv1Wwy59MbMSun9UuvpabryaSsgMI9APRjN8a77wgUmxDAJ0IaEbAs4nuUWLj
-	1H9FlSgjQiAET9xWn2oa1FINAdcnm7zorFQdVwA8sXZ8zwrv34WupQqbXCE/sWVHW5Xi+HLIbzo
-	RNPi5rVrHTUNilVeWJDAHtiDWkIFEfGIY8ABaSMhHWOfVo8fwlmkIADKKD+agsyedzbxVFonLg8
-	8W2ALuFANfKmj9lpzzxJqEhK+kriZM+hA/t4ngXSuuz1CLpyTkwj8ixf0j/+MaNH1N2pJ7BIPr/
-	J8IsNjriIebQEAqFTB0B5spVWxszyf9un2q9KeI/9qt9GIh7YNvCXAZR0hv9n1f2aErXDRtgdQ1
-	w6sJd9zS+PEqNzA3mG8ToIMCg
-X-Received: by 2002:a17:907:3e06:b0:c2e:2944:d6cb with SMTP id a640c23a62f3a-c513aace994mr3384393966b.13.1796307463192;
-        Thu, 03 Dec 2026 06:17:43 -0800 (PST)
-Received: from [192.168.1.30] (23-239-166-62.ftth.glasoperator.nl. [62.166.239.23])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c524df5499fsm57666766b.24.2026.12.03.06.17.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 06:17:42 -0800 (PST)
-Message-ID: <7ca4fea0-f4f0-4cc9-8fb2-bac4aeea3e37@gmail.com>
-Date: Thu, 3 Dec 2026 15:17:41 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuPQifyr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 633071F000C1;
+	Thu,  3 Dec 2026 14:19:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796307558;
+	bh=ACMUAcGK85s2tVoAEL8pqL6/OqM2qkkCKgQUBhdUaZc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WuPQifyrblVFoNJEnOmxAI3LFw2gWz3TnNOqTxhBCDgn32XOv3McwI0hlo0ej8cLQ
+	 yzr2Aw6imc+3VKsIshSpIIW+xsVHPLNUYNNURRBYK5jmonfY2kRz+OCZMLDdQ517z2
+	 FwO/g3qMMZFiGCwEyCc1y4k2S1/9MGXd2PKNpZ31nUw+jsAtYQYAGc9IEqgwUx/QyT
+	 8MjJU+p00Y4Fw6Wr8GJ8rX0Tfy++FYwF242CqnqE5VU0ZNUsq6FNt4phuH8rGf4O7d
+	 J/y4zc8uYNS4SdT5Yh7F4hEgWMeQQgMMpzpvU/A2jOKoBrpgdkdNuTYgaqruRXzpsl
+	 Id2H11b+AY4fg==
+Message-ID: <sashiko-outbox-247946@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 19/22] ACPI: APEI: introduce GHES CPER helper
+ configuration
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ahmed Tiba" <ahmed.tiba@arm.com>
+Cc: linux-cxl@vger.kernel.org, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-19-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+ <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-19-157aac88560b@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 14:19:18 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,76 +60,112 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/3] Add Xiaomi 12 Lite 5G (taoyao) battery support
-To: Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Sebastian Reichel <sre@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-References: <20261005164303.1208127-1-zstaseg@gmail.com>
-Content-Language: en-US
-From: Stanislav Zaikin <zstaseg@gmail.com>
-In-Reply-To: <20261005164303.1208127-1-zstaseg@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 10/5/26 6:43 PM, Stanislav Zaikin wrote:
-> Xiaomi 12 Lite 5G (taoyao) has an additional property with ID 12 that
-> breaks the parsing in qcom_battmgr. Fix that by introducing separate
-> maps for lookups properties in both directions.
-> 
-> The other approach that I tried is manual shifting properties:
-> 
-> +	if (battmgr->variant == QCOM_BATTMGR_TAOYAO && prop > BATT_CHG_CTRL_LIM_MAX)
-> +		prop++;
-> ...
-> +		if (battmgr->variant == QCOM_BATTMGR_TAOYAO && property > BATT_CHG_CTRL_LIM_MAX + 1)
-> +			property--;
-> 
-> But I found that more obscure.
-> 
-> Will be happy to switch if the maintainers prefer this one.
-> 
-> Changed in v5:
-> - Fixed the commit message (patch #1)
-> 
-> Changes in v4:
-> - Added Konrad's r-b (patch #2)
-> - Dropped RFC tag
-> 
-> Changes in v3:
-> - Fix QCOM_BATTMGR_TAOYAO enum ordering (patch #2)
-> - Order in qcom_battmgr_of_variants[] is already right (no change)
-> - Revert the qcom,sm7325-pmic-glink SoC fallback (patch #1 and #3)
-> - Rephrased commit message (patch #3)
-> - Design question from v1/v2 still open: lookup tables vs. inline shift
-> 
-> Changes in v2:
-> - Keep the qcom,sm7325-pmic-glink SoC fallback in the compatible chain
->    of the taoyao pmic-glink node (review feedback, patch #1 and #3)
-> 
-> Stanislav Zaikin (3):
->    dt-bindings: soc: qcom: qcom,pmic-glink: Document Xiaomi taoyao
->      compatible
->    power: supply: qcom_battmgr: add Xiaomi taoyao support
->    arm64: dts: qcom: sm7325-xiaomi-taoyao: switch to device-specific
->      pmic-glink compatible
-> 
->   .../bindings/soc/qcom/qcom,pmic-glink.yaml    |  1 +
->   .../boot/dts/qcom/sm7325-xiaomi-taoyao.dts    |  2 +-
->   drivers/power/supply/qcom_battmgr.c           | 86 ++++++++++++++++++-
->   3 files changed, 84 insertions(+), 5 deletions(-)
-> 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ACPI: APEI: GHES_CPER_HELPERS Kconfig hidden on non-ACPI
+  architectures
+- [Medium] ACPI: APEI: unconditional acpi_io.h include breaks non-ACPI
+  builds
+- [Low] ACPI: APEI: direct ghes_cper.o build in drivers/Makefile breaks
+  Kbuild
+--
 
-Hello Bjorn, Konrad,
+commit 99a3ea65531ce94ebb1d728428b0a385d9b7dd27
+Author: Ahmed Tiba <ahmed.tiba@arm.com>
 
-A friendly ping on the remaining patch. The binding and driver were
-applied to the power-supply tree on Nov 9.
+ACPI: APEI: introduce GHES CPER helper configuration
 
--- 
-Best regards,
-Stanislav
+This commit adds a GHES_CPER_HELPERS Kconfig symbol selected by
+ACPI_APEI_GHES, builds ghes_cper.o from drivers/Makefile under that
+symbol, and updates the public declarations in ghes.h and cxl/event.h to
+follow it.
 
+> diff --git a/drivers/Makefile b/drivers/Makefile
+> index 0841ea851847e..27a664cb45ea7 100644
+> --- a/drivers/Makefile
+> +++ b/drivers/Makefile
+> @@ -31,6 +31,7 @@ obj-y				+=3D idle/
+>  obj-y				+=3D char/ipmi/
+> =20
+>  obj-$(CONFIG_ACPI)		+=3D acpi/
+> +obj-$(CONFIG_GHES_CPER_HELPERS)	+=3D acpi/apei/ghes_cper.o
+> =20
+>  # PnP must come after ACPI since it will eventually need to check if acpi
+>  # was used and do nothing if so
+
+[Severity: Medium]
+Can ghes_cper.c build when CONFIG_GHES_CPER_HELPERS=3Dy and CONFIG_ACPI=3Dn?
+
+ghes_cper.c unconditionally includes <acpi/acpi_io.h>, which pulls in
+<asm/acpi.h> and defines a fallback acpi_os_ioremap() calling
+ioremap_cache().  On RISC-V with CONFIG_ACPI=3Dn, ioremap_cache() is
+undefined, breaking compilation.
+
+On architectures outside arm64, loongarch, riscv, and x86, <asm/acpi.h>
+does not exist at all.  Guarding <acpi/acpi_io.h> under CONFIG_ACPI_APEI
+would also require guarding apei_unmap_generic_address() in
+apei-internal.h or relocating cper_estatus_len().
+
+> diff --git a/drivers/acpi/Kconfig b/drivers/acpi/Kconfig
+> index fa3eb52b22cd8..3cec674cf788d 100644
+> --- a/drivers/acpi/Kconfig
+> +++ b/drivers/acpi/Kconfig
+> @@ -6,6 +6,10 @@
+>  config ARCH_SUPPORTS_ACPI
+>  	bool
+> =20
+> +config GHES_CPER_HELPERS
+> +	bool
+> +	select UEFI_CPER
+> +
+>  menuconfig ACPI
+>  	bool "ACPI (Advanced Configuration and Power Interface) Support"
+>  	depends on ARCH_SUPPORTS_ACPI
+
+[Severity: Medium]
+Is GHES_CPER_HELPERS visible on non-ACPI architectures when defined in
+drivers/acpi/Kconfig?
+
+drivers/acpi/Kconfig is only sourced by arm64, loongarch, riscv, and x86,
+unlike UEFI_CPER in drivers/firmware/efi/Kconfig which is sourced on all
+architectures.
+
+When a globally sourced Kconfig such as drivers/ras/Kconfig selects
+GHES_CPER_HELPERS on an architecture like 32-bit ARM, Kconfig treats the
+symbol as undefined, omits CONFIG_GHES_CPER_HELPERS and CONFIG_UEFI_CPER,
+and leaves the build with link failures for the missing helper objects.
+
+Moving GHES_CPER_HELPERS to a globally sourced file such as
+drivers/firmware/efi/Kconfig (or restricting consumers to
+ARCH_SUPPORTS_ACPI) would avoid this.
+
+[ ... ]
+
+> diff --git a/drivers/acpi/apei/Makefile b/drivers/acpi/apei/Makefile
+> index f57f3b009d8e8..66588d6be56fe 100644
+> --- a/drivers/acpi/apei/Makefile
+> +++ b/drivers/acpi/apei/Makefile
+> @@ -1,6 +1,6 @@
+>  # SPDX-License-Identifier: GPL-2.0
+>  obj-$(CONFIG_ACPI_APEI)		+=3D apei.o
+> -obj-$(CONFIG_ACPI_APEI_GHES)	+=3D ghes.o ghes_cper.o
+> +obj-$(CONFIG_ACPI_APEI_GHES)	+=3D ghes.o
+
+[Severity: Low]
+Does moving ghes_cper.o out of drivers/acpi/apei/Makefile into
+drivers/Makefile break Kbuild subdirectory and single-target builds?
+
+Subdirectory builds (make drivers/acpi/ or make drivers/acpi/apei/) will
+now skip ghes_cper.o.  Also, full builds from drivers/Makefile set
+KBUILD_MODFILE to drivers/ghes_cper instead of
+drivers/acpi/apei/ghes_cper.
+
+When CONFIG_ACPI=3Dy, make drivers/acpi/apei/ghes_cper.o delegates into
+drivers/acpi/apei/Makefile where ghes_cper.o is no longer in real-obj-y,
+so is-kernel-object evaluates to empty and silently drops instrumentation
+flags such as KASAN and UBSAN.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-topics-ahm=
+tib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com?part=3D19
