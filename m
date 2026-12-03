@@ -1,127 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796326205;
-	b=nFDnXUhRkpF9MHk1mh1Ew/2AUUtuGTloweLkNd0f3WixVZLFKakTr9cj9X67LvYpvHM2
-	 9yY6kyErXXdKRW07UQUpz/ziSj/z65F6At0pYOG74YklT8JhC1n9+C/G93SMynSiD7oc8
-	 kSabGugpNfaVpZgCV2Qm2ePajlrclIFZnfAF0sQ+9PC8DjPzBzjv1z/WFoHT+Jg806nFx
-	 m5UquKVnV2ANwk8/glH0tT1GR/JvLB72Hpq8FYNnqkTPr3MwlCuu+kfKxeUOwh+E8U1RL
-	 IFZSfLzE8rf0TNto8mPtMmgIQeO7avrnXhGkptWQi3mQGCkWt8yTI75XspwTdUiNpLw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326205;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Content-Language:From:To:CC:Subject:
-	 Content-Type:Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=nuBqQchW5P+n8PmfH8qI2fJFrp+pYYqoVcrD2YpWyLo=;
-	b=nUdkRaGcN1APZOB7YRBWONjjYjEffUDLKEM+fMo4tHYjpF7utdCCmmI+YsJ0UNf5tNOp
-	 zH4w+/yTML4JaRldmwsaCsAJpsGugubIGqci3gVfjoooJzpHrd6fiJST9S/dkABQPUuGT
-	 E5rx+mb1M48hE9/FpMMo/+ZgX3RAikeqgZYLzvprpkSfAW8rMP8QoCbhSpD3Xg4i5RcJ6
-	 csZMAbpBD0/yL1h2M0AswRqA6QYczDuzoVuquxqyHL/JsxybayDRVv+6YTF4AxSMSO8Wl
-	 pvi2pxxP5ixjXU6fsEaXq/RgTf7Sx+nhVquc91TkOS4XyhciaAgC/mw5ntCgEmTxGBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=pOCh3CDR;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b="hgU/IHyV";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796326609;
+	b=fXp6mIM43z+3mMQkpAR87U7H2CDrcsRWMaw0dRoHFnI6mrE0QqHXA1Fo6gz1IwS8IaqL
+	 xtCEHKT72hMswPeUO8a6c8FPb103eA5oJMvwnJ+vxv5iCIBV14ghRVepGT1g8SMdlL6y8
+	 U+FIVYA8gwtLmvYBbRjYSA+UoYLF0c66h6uD/WXxDiIZSa343hdv1w3FqRGoiBejDK0IF
+	 eaXoqr0bn1Gu6HqQLGHjeKO7oekD8WjqFcGhrpRwFBeIwjvkRSP6EySJKpuqGQofgvwp4
+	 ZUY+gZ1b5PXzunvCFKmfA0mOePb91ogJz5Jdj7AUTOJkePESL8aL887NNqD2GTXqLnA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326609;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=Ezl5IU8oQIy9JhUodA4kLq0UFMYJKar7NA4oyCG/u1I=;
+	b=jiPCm0n14TYsCc3e1vi4h2RVqyJK1SzKDts8iur86FK3AxGZE2Ip8w4pCFlk+y7hSC3U
+	 mxlEd2I1QZuyaPM3hvXQOnYb8JvCvjueaeVU4gg2KYgZaXly/bnkGwvCN8fFGj5pApus+
+	 sacD0/B/hfwEzVPClpxt0vaBkS3LXYjCDH4+DaTKVj1SoWtPPugzOslFVfmVktMYqFjIs
+	 adPw8JcErjTu6dvvleOYDMAPF++IXfa47pkk1HsBxtNpj4PiEUxc4dX35fb/ZMDxB840v
+	 ae2Pl7rcIlDFUD/7s/rSAPgVR4451DenHMVHQ0+NyhdPh9Bfw1EiAJKVJwEhKmBgRRw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LRR4znlo;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12CF606A338;
-	Thu,  3 Dec 2026 19:30:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D12CF606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0492E606A69D
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 19:36:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0492E606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=pOCh3CDR;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=hgU/IHyV
-Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3JK7DW2140320;
-	Thu, 3 Dec 2026 13:29:40 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=proofpoint-05-2026; bh=nuBqQchW5P+n8
-	PmfH8qI2fJFrp+pYYqoVcrD2YpWyLo=; b=pOCh3CDRT6OwoNm1tFDfTwoKq/eTg
-	mbHlFE1hJ++jYNQZbEexqtYnOQ1BnxZL8z2xIr7DdqjXpAqpFSi8uqzNNXU+jAwb
-	lk4go1xL35W1R5eIQiHmunsJsCZXwNTWt8VstyefuFnc0KVTPlrzIGSBvhMZnTWJ
-	O5fcVV2sRWmzw58uoCXW02snilI4rF7CAtHqd4rU7ge2s2G7h5irIAPx/8shUrnY
-	kaoWmJf0y5T0gmy7IK2+7mOP/HZ3y10lIxg2wnQOTn6dyubMVeYBo8SgWsGDetDi
-	ytz5hIUNvn2zdh9vTrtFJH81vebr5H9ASEC5ztuoU7+MPBKZVlujg5WVw==
-Received: from co1pr03cu002.outbound.protection.outlook.com (mail-westus2azon11010025.outbound.protection.outlook.com [52.101.46.25])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jbby9h1eh-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 13:29:40 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QaN6jIZBeX/9kVv94u2BlSto+/k2/K6ism4dBCN1HKdHycOja7B/qrOEg1JWvk3XUkPRHBiLSsFRp9MoEn5RUwFIEHWcza2vIE48rNemyWOE3rTZE940vTlU2PNvwWfsirj4rpdYcXjdqre8PPG2nyboB/ZlN1xEBlF2F9XHaVAV8/tbq1DYJGk7Y858gWxTNH/Z5V/OrYJVIZyTFGsGfETqKs8i30LPTXp8EJ1vj0TNW5N6WKZ7zvVluNPTblpvUQuAorJozt5Pze2tdSQ0mHKhy4zdytVC7T3kawjXsSOemAPSHfVkogsRYVm/Aacjoe2ieafSHIAOkQEaav7pZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nuBqQchW5P+n8PmfH8qI2fJFrp+pYYqoVcrD2YpWyLo=;
- b=hVlnLujLqTR63S16CS+6OJ4bWTo1ConqVp08+gCotrMwlHWBYIzL8OCi2qQSO5MPuyN+3RSsSXFTUUqW3E9K7bdYy+pOXHFvkKjp1gE5zXzzMDeo/TXOiTOK+jV5H9tWMwLBPsSQX5nWAbXdmqeudZcJZhQ3x6/V0rV3m4+9DTBjt4bC/FT9DL0jqnjdNKmm1jRxBUqoUh12HuUQEJEJ76fWrVk5MGmBFyYuNe6dzdT5iWHjfm8iUyk+L4hbZ88YzpYfDSr6XdXDQAMfbOA1jetROKEAutKp59jyJM5XO+9q+Z9+IT4A9YWDTaJ2k19R+FqDFPVJjpjClee49kQTwQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.21.194) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LRR4znlo
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so1197285e9.3
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 11:36:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nuBqQchW5P+n8PmfH8qI2fJFrp+pYYqoVcrD2YpWyLo=;
- b=hgU/IHyVOwhtejj+aBP98evlDGEiAbHMBBiVoJpXi6/AID/m8/zL4x5FX1g7H68xQ5Cqn9qjIX7tlktiGQygqDtDbnV3UN1B7xbl9aQnrvnkzC45T4dyw+JZpZ7zWIHcSZFRK25v9aIEI81PeuXvhU97vwr0Yna5gs6NVYaQOW0=
-Received: from DS7PR05CA0083.namprd05.prod.outlook.com (2603:10b6:8:57::29) by
- IA3PR10MB562419.namprd10.prod.outlook.com (2603:10b6:208:70b::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 19:29:37 +0000
-Received: from DS4PEPF000001C3.namprd21.prod.outlook.com
- (2603:10b6:8:57:cafe::1d) by DS7PR05CA0083.outlook.office365.com
- (2603:10b6:8:57::29) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6 via Frontend Transport; Thu, 3
- Dec 2026 19:29:37 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
-Received: from flwvzet200.ext.ti.com (198.47.21.194) by
- DS4PEPF000001C3.mail.protection.outlook.com (10.167.23.169) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.0 via Frontend Transport; Thu, 3 Dec 2026 19:29:35 +0000
-Received: from DFLE206.ent.ti.com (10.64.6.64) by flwvzet200.ext.ti.com
- (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 13:28:36 -0600
-Received: from DFLE210.ent.ti.com (10.64.6.68) by DFLE206.ent.ti.com
- (10.64.6.64) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 13:28:36 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE210.ent.ti.com
- (10.64.6.68) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Thu, 3 Dec 2026 13:28:36 -0600
-Received: from [10.249.144.74] ([10.249.144.74])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3JSVmP3224258;
-	Thu, 3 Dec 2026 13:28:32 -0600
-Message-ID: <b6c27681-f4c5-491a-82c0-7475e256f881@ti.com>
-Date: Fri, 4 Dec 2026 00:58:30 +0530
+        d=linaro.org; s=google; t=1796326607; x=1796931407; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ezl5IU8oQIy9JhUodA4kLq0UFMYJKar7NA4oyCG/u1I=;
+        b=LRR4znlooI72wuEkbIVIFrwkWsHmiYfUzkIRxISrJYIV5qyySN6Jll1RbSnG1/u7iA
+         tyjpWtK7Cd3MymY8whAJJbmf3ra4DtdbYeIS/TC1J1MRmmbYQSLiv75YA+mLG4v7ByA0
+         6EQEm0bcPAGi0bCTq76tC9QsYJyH2+BHndn99Oi0/d317VpybzomGzbpWvpJ85eG8z9j
+         9iail9VBfOD8sgCxqTUdaAerz509829TLj528vSaC31iXVdM5JoGuG2kUlnhHVkiL91T
+         /zxiua7TSxRDN/ysb0hGsIo9zdItlYQHL0dLOv4YqQ2PwQW94I0Hycmb/UuRyM4f1Isi
+         OMsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796326607; x=1796931407;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ezl5IU8oQIy9JhUodA4kLq0UFMYJKar7NA4oyCG/u1I=;
+        b=I9MgdpY5nI+0v4eiIbBgBd+FLV4Lj+XXMXS81kE48VVCTvocP/k9yM4L54DuGwkS+f
+         UntDv88Oamac08qMbfHWtvPDLjM7GfqdoV7Wmefl8jUzHs1b0aWPrbtnRYxGbvJgCTge
+         YbbG5q17pnDDdMxoS/zG1Mqw0WFmb+iPe1Kt1V+VIsNdxUdx/q4sjWvAD9/rnQo4SKbU
+         As9nyWIyKiW5TvgRHTXz90yWg5JNFE6KUIr83g0zFfXx6mzHMyGRxBhT0H1+O8yjz/d5
+         mamELWei1KBR0MQYrCjiX7XSlhaJZncRiH7NBNYIu+F7LZbZ34KiHmux8XrkCIZ5wO0j
+         K9rw==
+X-Forwarded-Encrypted: i=1; AL+hErEqQEjW0SFcMghqH0Py+XkFItRKE4W+bd0hlcBIxyTjLytUMTC1tKtx5abw4A+u1X06h5xPO8SfQ/kY@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jl2f/knJn7B7j5R/5v1LfTjdOOgmrqqX7A5lJbLprscWIVfyX
+	xHJeXvtU5bUtCbppN5WxKREL/OABajIG2Il1GfvtHqwyqEFLAi64UmYCqoRF9fAORTQ=
+X-Gm-Gg: AZFdTZd9DkU8bXOl6a0Kn0k8bqayT9EznDvP4lSnemNs23xPbW/isrLWQP89m4SdhmS
+	hvtKrw9O0NOAK8xSdO9cHhz+//DECf5/e1AZx8MmY86Vl5ACc5kw4lCrFkJwWoibSjs4wJ367XI
+	JD54Dya90d/lNuuRf7cQGfiVhAOOx2U0G+Ca8agwpfYWdxxnE5tWvXfcxKsMzcVXkpcoLhM/GBG
+	LUCu9AYeuT30x04eB79KgArlPIWRaEfkqn2KJHO6LQOkvZUxQhmL7DlUYKsGO8C/zTg54PpXZN7
+	f+rstZK2GIWhqAiDNTvg2R8tEm/WaL3q+g6Pw7zlocif4uCaxv6bxCYnjpipWln+ySxzEo00/63
+	DCjuik0Bsvc48VEXQ5bl1NzNKFnbJWUSMH92gDBaHjNA2B478gsydrE535wozi/sDJyDdSNFlOL
+	OiQQ+Qe6Xw/VWmeutkUYXYJwvuteNgTKL9m5ywgVg1iAhXXKtllrexQTkLgiR0qs1s34tmycOol
+	LFESXyso8XCteTRd63DI0do6Djo36klAfe2POWMsUhZi/LTaC7cLPIyx9+VG3iJGqWPdF8jT8Ui
+	oMkhXSjZ9zuJSFGHSE1JugJmsiU9wc61NxNq+EgsAmYWkHSXmw==
+X-Received: by 2002:a05:600c:3ba3:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bb88813444mr1017697315e9.27.1796326607405;
+        Thu, 03 Dec 2026 11:36:47 -0800 (PST)
+Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe008d0c8sm105223395e9.6.2026.12.03.11.36.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 11:36:47 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+To: Dzmitry Sankouski <dsankouski@gmail.com>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ David Heidelberg <david@ixit.cz>
+Cc: Marco Mattiolo <marco.mattiolo@hotmail.it>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Petr Vorel <petr.vorel@gmail.com>, dri-devel@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Abel Vesa <abel.vesa@oss.qualcomm.com>
+In-Reply-To: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
+References: <20261201-crosshatch-panel-v5-0-fe5a8c0a7fb2@ixit.cz>
+Subject: Re: (subset) [PATCH v5 0/9] Pixel 3 XL display panel support
+Message-Id: <179632660653.1541542.12377092224886458793.b4-ty@b4>
+Date: Thu, 03 Dec 2026 20:36:46 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -131,206 +110,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-From: "Padhi, Beleswar" <b-padhi@ti.com>
-To: <m.szyprowski@samsung.com>
-CC: <linux-mm@kvack.org>,
-        "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>,
-        "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>,
-        <rppt@kernel.org>, Rob Herring
-	<robh@kernel.org>,
-        <saravanak@kernel.org>, <oreoluwa.babatunde@oss.qualcomm.com>,
-        <chenwandun1@gmail.com>, <akpm@linux-foundation.org>,
-        <regressions@lists.linux.dev>, Nishanth Menon
-	<nm@ti.com>,
-        <b-padhi@ti.com>
-Subject: [REGRESSION] of: reserved_mem: allocate and map the reserved_mem
- array early
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PEPF000001C3:EE_|IA3PR10MB562419:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1e484035-99fc-4d5c-0076-08df5173c3b4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|36860700016|376014|7416014|5023799004|261009223027099003|3023799007|18002099003|261026140227099003|56012099006|261021123027099003|10067099003|261022105027099003|261102123227099003|261028144727099003|261021121427099003|261022075727099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	keZnieiIp2PKJ4Q0/wu3CRHfTD2+Q6sjM7J2GocDJwuB3at/1+c5pDCQVDzOzqZ8Ty3NyarX9/we6sUkUjyulDfrEYD672vFZUITmbd0gi6QDr10V4R4YplTXWwHNnhnagmtmy7sX2sgWZhh4glkjCu2+PBMK5L9P/OUpaL0xGJADtemWu/L81NlLNYBEt2cdRShkuGMJsUDRVcXW6q4N+uFh3OVG4g2QoxiTlhwDgNa2/Vj3+pqh+uBeeDX2xzsZKRsquSWcV5Mj/7uSL1nJvbd9RKMAbO+R2sygDNuB2m3p/RxZDbxZ2i7zvZufporuf58ZutsGfgIBvnu8OgVO0YiyWN5X+eYss92ayaQg63R35k3xgqHcRieLtS3GLTOUIkkUUZg9nfYk8d1utyye7/o6tGAcIV0bJVBuZ2SMbo5iEhoArFQ0GzD9IarAU3NYQVqPjzZh2S5Z6gwN9n31oVjEHReL2LKTveKMXOhQJS80FGbzLW9s6hct371Pwgbg2MMbTozAuo7Zk12thOl9MSNUpHQb6c+rON2+/KcusSllPOxgUVloi8INMDClNu2NKjXBO3Rzcx41ynfNGjjQmkIJko8A/iT5IOMxPE2UGrt/OzgFruj+fspu0Zv4JwLdqd+FdTvst1KkH9qwKlGOtJyzmSKylvevGGhNtM0iXpWiF7f/5qSbvlukk/rkTb4EFCqbXxtInYpgS4KXVmkPg==
-X-Forefront-Antispam-Report:
-	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(36860700016)(376014)(7416014)(5023799004)(261009223027099003)(3023799007)(18002099003)(261026140227099003)(56012099006)(261021123027099003)(10067099003)(261022105027099003)(261102123227099003)(261028144727099003)(261021121427099003)(261022075727099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	W9MHf9jSBvt72LiIu/ispkBMzKaSHXhSL+jlh0QaZCerwWfyc8w8HXA21D2fuDz1yOHPyyUymxsB51k3UlitoMzSFiceOlHyf0+KSyzvhXJZOIAiLxB4vxpqCYcTFVspoHkv89Tey7Y8ZG2MwrIbSP2kz7dckl9HxY5tPqg6mNhjhCGI3JBTtAV1YDOdoh1HS40cs81ER2qJ8JlrUeZtX/W4/yMUIgY9o+j8tzPyKK3/IikmXVq3+GTVgFcMfZVsEdLoRHvUiZq73Bod52faPSEUeUArRiKjbeeyzY7l43mntYXL6pc0b0w7MDClY/8gx1rR62a8TM2+2mmSqS5gg7HSeT4XKQKtfWZnJkzbc4YvKXDXTVLQhJUnbMW+4hK3xqY98x/bLZn8vKskKjCAvUSYI+NAJoAOGXnDfDG4uVhc95WrStwkY/PgeLSlFAaI
-X-Exchange-RoutingPolicyChecked:
-	E3+rTKeUgSNIJrgbNDeaW4JhOLV89qZmhQOKpXve4G1cQy3zS7yqGv0F6jndpNhAdTVZ9Sus/8dCxHXhtthvu8KVw+9n/usNobLHnjHDa5gTwmC3CXABa+WHW8XdfW2jf8mIp1bwqJiq3biD0CM8+wnX3N/roWUvwX/LTG2wo0VUFkpf0Mw6B/Ie9xTTd+nhzEbcXV01yiqjK6WrfSTGKmpQtVZnMr9Iay2BG7F/AFVSZup70OvT2h7NXxyhs7LmCb5bOTo2RuaPI9u7a6A/U4F+t1CwuxzPrDqcrT1X/XVED5JUiY7J/tuq/1pr4RVEWWs45nkXaTv+95JbGvV9kg==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 19:29:35.5393
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1e484035-99fc-4d5c-0076-08df5173c3b4
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DS4PEPF000001C3.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR10MB562419
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA3NyBTYWx0ZWRfX/7dH2bJAfJqD
- DFbH2OFdr+nK4pvc+riGTKmyFlgOFVPt6W/MCve/I17Z/4n4NfgrBTvjJxH0mRv1+FjcN188O7e
- OS2K9oGurOiIbrgDZmbexIlbifSW7Hs=
-X-Proofpoint-GUID: 0IPQgbcQDYVQIkoTImXE_kgenk9C9KoT
-X-Authority-Analysis: v=2.4 cv=OoTaWC/t c=1 sm=1 tr=0 ts=6b11c324 cx=c_pps
- a=1s4lD5itHyb3CJ4oxNoLhg==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=jwouBfj2j3NM8CExmVVE:22 a=fYtaCpb4xXGEEVd-Zk4A:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA3NyBTYWx0ZWRfX2107ru+5wAy5
- J3IzjZ7VDMTiLpIJaSipBN4Mu1e8AXry0s8g93DF1oszbLZLPMb4gfS6Tq9gwfu3h0z8GjiEm27
- s6RHosffuyg79ixn2ADtRGdzYNR/sQ4AWgJEPr3GMJywzcvJYfTDrV3OJXj8XHm1K0cO8eMT73V
- ZYsadNo+Kxe5tuE+RXS62E/vrExy7FSzJ/WnV3mSg2xgJV1d4XpYai4NrH3NUE8HpCNGWwArssk
- ByIHVQtEgZ4YrBEnxggWp1jur4renIZ/vGKhMg3+kCDKYY3yW0JH7roSrkE3xPQles7ExUL02xi
- t8/kdczwkeTSC1rEntWllDZvRdeVkccC4Kp7rxS3NoLOFOXk2IW9Bts2GUCJdKKNOspv2c129Ce
- eaniuNMchGIcJjhRewPNye507v/W+igle7TeLuRcpgGXj2TLO8DMdPAJdiiohs5m8lzk22o4ldF
- gNYIu0PjirgTqbKSMWg==
-X-Proofpoint-ORIG-GUID: 0IPQgbcQDYVQIkoTImXE_kgenk9C9KoT
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 malwarescore=0 bulkscore=0 clxscore=1011 spamscore=0
- lowpriorityscore=0 phishscore=0 suspectscore=0 priorityscore=1501
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030077
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-Hi Marek,
+Hi,
 
-After commit aa05faf815836 ("of: reserved_mem: allocate and map
-the reserved_mem array early"), the boot has been broken on TI K2G EVM
-boards on keystone_defconfig.
+On Tue, 01 Dec 2026 11:06:57 +0100, David Heidelberg wrote:
+> Introduce Samsung AMB630QY01 (Google Pixel 3 XL) panel.
+> 
+> Includes refactoring and improvements to the S6E3HA8 DDIC which is also
+> used by Samsung S9 (Korea version).
+> 
+> Patches 7 and 9 switch to the new compatibles, so they must not reach
+> the qcom tree before the driver patches land.
+> 
+> [...]
 
-1. On next-20261103 the board prints nothing after "Starting kernel ..."
-Same can be verified by fetching data from KernelCI dashboard.
+Thanks, Applied to https://gitlab.freedesktop.org/drm/misc/kernel.git (drm-misc-next)
 
-2. With earlycon enabled (the only change on top of next-20261103), the
-log ends here:
+[1/9] dt-bindings: display: panel: s6e3ha8: Adjust to reflect the DDIC and panel used
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/a16d739987d029d76025e1a57a06cf63ba1034ae
+[2/9] dt-bindings: display: panel: s6e3ha8: Add AMB630QY01 panel
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/081bedc7cf324211011ea3c77e2a1ce47c826c72
+[3/9] drm/panel: s6e3ha8: Introduce AMB577PX01 panel compatible
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/9b1b064eb3c7e1841e3a34bf59283a4c2177659b
+[4/9] drm/panel: s6e3ha8: Prepare for supporting multiple panels
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/f092969d56bac4c31b4ca5dcc8ee4d7dfb28a494
+[5/9] drm/panel: s6e3ha8: Correct the polarity logic within
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/b42a60aeb1391e3fe1008f190af35d8b6435c826
+[6/9] drm/panel: s6e3ha8: Assert reset GPIO in unprepare
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/d50fa31a7069000228bcfc6ee7e507b97cf8856c
+[7/9] drm/panel: s6e3ha8: Add Samsung AMB630QY01 (Google Pixel 3 XL) panel
+      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/3475fc73c9382a0bd3d54632a7969a3aa7ce5835
 
-```
-[    0.000000] Booting Linux on physical CPU 0x0
-[    0.000000] Linux version 7.4.0-rc1-next-20261103-00001-g1fac120bc25f 
-(arm-none-linux-gnueabihf-gcc (Arm GNU Toolchain 12.3.Rel1 (Build 
-arm-12.35)) 12.3.1 20230626, GNU ld (Arm GNU Toolchain 12.3.Rel1 (Build 
-arm-12.35)) 2.40.0.20230627) #1 SMP PREEMPT Thu Dec  3 23:21:13 IST 2026
-[    0.000000] CPU: ARMv7 Processor [412fc0f4] revision 4 (ARMv7), 
-cr=30c5387d
-[    0.000000] CPU: div instructions available: patching division code
-[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, PIPT instruction 
-cache
-[    0.000000] OF: fdt: Machine model: Texas Instruments K2G General 
-Purpose EVM
-[    0.000000] earlycon: ns16550a0 MMIO32:0x0000000002530c00 (options 
-'115200n8')
-[    0.000000] printk: legacy bootconsole [ns16550a0] enabled
-[    0.000000] Memory policy: Data cache writealloc
-[    0.000000] Switching physical address space to 0x800000000
-   <hang>
-```
-
-3. Reverting only commit aa05faf81583 on next-20261103 makes the board
-boot fine to userspace again:
-
-```
-[    0.000000] Booting Linux on physical CPU 0x0
-[    0.000000] Linux version 7.4.0-rc1-next-20261103-00001-gddae9990d91d 
-(arm-none-linux-gnueabihf-gcc (Arm GNU Toolchain 12.3.Rel1 (Build 
-arm-12.35)) 12.3.1 20230626, GNU ld (Arm GNU Toolchain 12.3.Rel1 (Build 
-arm-12.35)) 2.40.0.20230627) #1 SMP PREEMPT Thu Dec  3 12:04:37 IST 2026
-[    0.000000] CPU: ARMv7 Processor [412fc0f4] revision 4 (ARMv7), 
-cr=30c5387d
-[    0.000000] CPU: div instructions available: patching division code
-[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, PIPT instruction 
-cache
-[    0.000000] OF: fdt: Machine model: Texas Instruments K2G General 
-Purpose EVM
-[    0.000000] Memory policy: Data cache writealloc
-[    0.000000] Switching physical address space to 0x800000000
-[    0.000000] cma: Reserved 16 MiB at 0x0000000801800000
-[    0.000000] Reserved memory: created CMA memory pool at 
-0x000000081f800000, size 8 MiB
-[    0.000000] OF: reserved mem: initialized node 
-dsp-common-memory@81f800000, compatible id shared-dma-pool
-[    0.000000] OF: reserved mem: 0x000000081f800000..0x000000081fffffff 
-(8192 KiB) map reusable dsp-common-memory@81f800000
-[    0.000000] Zone ranges:
-[    0.000000]   DMA      em 0x0000000800000000-0x000000082fffffff]
-[    0.000000]   Normal   empty
-[    0.000000]   HighMem  em 0x0000000830000000-0x000000087fffffff]
-[    0.000000] Movable zone start for each node
-[    0.000000] Early memory node ranges
-[    0.000000]   node   0: em 0x0000000800000000-0x000000087fffffff]
-[    0.000000] Initmem setup node 0 em 
-0x0000000800000000-0x000000087fffffff]
-[    0.000000] percpu: Embedded 16 pages/cpu s34252 r8192 d23092 u65536
-
-<...>
-```
-
-4.The same holds on the latest tag next-20261202: reverting aa05faf81583
-together with the two follow ups that depend on it: e4c9df05d81a ("of:
-reserved_mem: Drop node_fixup, CMA can handle it internally again") and
-c025fbcb8c91 ("of: reserved_mem: mark the early_memremap() array helpers
-__init") also boots fine to userspace:
-
-```
-[    0.000000] Booting Linux on physical CPU 0x0
-[    0.000000] Linux version 7.4.0-rc5-next-20261202-00003-g15aab7f330d7 
-(arm-none-linux-gnueabihf-gcc (Arm GNU Toolchain 12.3.Rel1 (Build 
-arm-12.35)) 12.3.1 20230626, GNU ld (Arm GNU Toolchain 12.3.Rel1 (Build 
-arm-12.35)) 2.40.0.20230627) #1 SMP PREEMPT Thu Dec  3 20:47:32 IST 2026
-[    0.000000] CPU: ARMv7 Processor [412fc0f4] revision 4 (ARMv7), 
-cr=30c5387d
-[    0.000000] CPU: div instructions available: patching division code
-[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, PIPT instruction 
-cache
-[    0.000000] OF: fdt: Machine model: Texas Instruments K2G General 
-Purpose EVM
-[    0.000000] Memory policy: Data cache writealloc
-[    0.000000] Switching physical address space to 0x800000000
-[    0.000000] cma: Reserved 16 MiB at 0x0000000801800000
-[    0.000000] Reserved memory: created CMA memory pool at 
-0x000000081f800000, size 8 MiB
-[    0.000000] OF: reserved mem: initialized node 
-dsp-common-memory@81f800000, compatible id shared-dma-pool
-[    0.000000] OF: reserved mem: 0x000000081f800000..0x000000081fffffff 
-(8192 KiB) map reusable dsp-common-memory@81f800000
-[    0.000000] Zone ranges:
-[    0.000000]   DMA      em 0x0000000800000000-0x000000082fffffff]
-[    0.000000]   Normal   empty
-[    0.000000]   HighMem  em 0x0000000830000000-0x000000087fffffff]
-[    0.000000] Movable zone start for each node
-[    0.000000] Early memory node ranges
-[    0.000000]   node   0: em 0x0000000800000000-0x000000087fffffff]
-[    0.000000] Initmem setup node 0 em 
-0x0000000800000000-0x000000087fffffff]
-[    0.000000] percpu: Embedded 16 pages/cpu s34636 r8192 d22708 u65536
-<...>
-
-```
-
-Board: TI K2G EVM (has Cortex-A15)
-Defconfig: keystone_defconfig
-Toolchain: Arm GNU Toolchain 12.3.Rel1
-
-Do you possibly have any ideas as to what is breaking in the code? Happy
-to run any experiments or provide more info if you need any.
-
-#regzbot introduced: aa05faf815836
-
-Thanks,
-Beleswar
+-- 
+Neil
 
