@@ -1,58 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294859;
-	b=KBXoMnw3tm2bGHdC7AaiQF4aJXZaDIwvYq3VAW5ATaLgI3mMOT0nTslRkDuIUcnYK/FR
-	 t4kPsDGivDDmVo3s9NVpKzGGDZ3mFPesMXStbk4ARlBI9hh5TNRybo+80tXSc83Mo3hht
-	 rqKiTZTstq4z2fsb1n+ACORxlItvW/gvoK3OcrueGY2t/go5TO3bH94GeWod5FwuTiYTV
-	 glkCf7y4azEx42Sai74hMKQUEj/qx4j5GnZca8HkcOOv+1qJogc+oFCdaBjrIn1sNxgx0
-	 z18MzWEPOedSYs0SwbRfYVNnvzXpHYDpBvZ4J9HzbylsdspiWa0e4GY1lFHUzBs5p0Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294859;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5ocAGgR7haJy2sKBi8JnyfbGoaphIHG4IXDE2Ckk1dY=;
-	b=T3Z0EqWivDsNGc3L1XUUaTW6SAOJWaqd+0XbvLZjNxKlIBxNBD106H9KrxdfqAD7gKUF
-	 KU6K8LQejE3U3esrQkawelMe/xGkXHg5xbAhDfUCnUdjoiAfUascXsyB5sDl9D2Rh6XgO
-	 H3v39kPjrrR4hBZOdXyo2dhviuHfGdnIF9U/4IzftZavM9X7/CfLgIvlgqE273h6cV0xb
-	 nyrex0vE7O2Jdtp2mbQA6tDdF54OLhrJBtVHRxcCT5TBvaVoGf4cRogtSP642rsyTV4aB
-	 U77MDqh4XqQYN9sSStWt4TiNNOjHCpeOdjIt3W8hmVP1SnqfmBuLa++jXqnOb2BRgBg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lI/LK9Dg";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.125
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796294961;
+	b=XPR766QN+cV9NA0zdeFNyOEGtH0yia1QENt/AduqwYH+PjNFpVUmWKcxE5ShdvgtUeu5
+	 IuHwTXWF6UqXdaWE4sDMteyhi96I0w1eOiclTEU1j+PJn3ZPlY72jgaGAnObB0E9Sj4TB
+	 4ssjDUFmzLnbWgNpqta3NLzBpOjaKO/S1uGlxw+leICJUv4912mF5v+X6ImujBnrc/XH6
+	 9++qyj3hUqiFyWZhb7m3ETJZ0s22nuB8Jt+5665T4UUlKQvLi+gzWeZCUUjkArbHBb/Y9
+	 K6ZCiZcEOfnUZwz8d477MJRSGa2UpkeHeOukafTpZ/OaWRt4z6HCVm7y+bmFpmOGuGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294961;
+	h=DMARC-Filter:Received:Received:X-MS-Exchange-Authentication-Results:
+	 Received-SPF:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=SJ8EzGiU9TfdAv4RFPNDqB667GgL6IsfCpVFqQ4sKGo=;
+	b=ofIS4TbWCXZSxRsL/b2XD332p2wzwS0eIdt8Sm+GPAxEFaeP25C4+0VKofWYI4kLELCN
+	 nAH+LDBvawLxLlBsYaN4p/e3k6ft8A/XJriM/DFY/B4ci0lgfO6ylzKlA+suwR8HZ/5eH
+	 Gth5TNeTiQZl94XRXdZ0Zf1KyF5XvP6R+shu2TZMolZa+rH6Ghn0MGqq4PS+WSQNiBI2R
+	 CtddljLip016BsASCEOQUdMya+ljPT2n4i3eWCJtwsDkYQfm4mV9BIGlYgxuOI0PqgCRX
+	 AlV5ydR85974dfMoSdamiSa8m89jpa3dKgJQsWQ/10Rd3qxeiN3VKhunfcCAA3VCu2w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.125
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022125.outbound.protection.outlook.com [52.101.126.125])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7645F606A32C;
-	Thu,  3 Dec 2026 10:47:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lI/LK9Dg
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 752D91F00896;
-	Thu,  3 Dec 2026 10:47:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796294859;
-	bh=5ocAGgR7haJy2sKBi8JnyfbGoaphIHG4IXDE2Ckk1dY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lI/LK9DgymiIgrHUY71eajbZ+tv5TAtmlL6ti8c2rEq/IfzZ7q/aQY/3wxWZemkxC
-	 IjLk4bI5Oq9n88gd9jSHjxJlr0jNmFrU5iVCsqgn+NKfQDrMgdebRRXHo9BL9IkVy5
-	 dkTn7fRTlQUvRbM5ggNyMMfPeCmh0opozNXtn1L+Pc/2avB0uFLlCVSKDXL8jEN5k/
-	 NI/HD6WVWwtoSRwtJIgVVh9cTSbq+zrHiC/rf0vwC8i2v79vgQCNIp3EYQBwyCQSPX
-	 ZRQfhi0mfIFVM+JracZWuiq74dtrlK8znKQc09cUiUr6GFlxA1ZYmJNLl6gScEI8Us
-	 GX04e3jV0CN8Q==
-Date: Thu, 3 Dec 2026 11:47:36 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Christian Marangi <ansuelsmth@gmail.com>, 
-	devicetree@vger.kernel.org, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
-	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-pwm@vger.kernel.org, 
-	mfd@lists.linux.dev, Rajeev.kumar@airoha.com, upstream@airoha.com, 
-	Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
-Subject: Re: [PATCH 3/3] pwm: airoha: add support for AN7589
-Message-ID: <axE-SRESi4pZFykp@monoceros>
-References: <20261201194434.3132187-1-john@phrozen.org>
- <20261201194434.3132187-4-john@phrozen.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0286B606A32D;
+	Thu,  3 Dec 2026 10:49:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0286B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=k0EoBBvfzgo4CD6yjR+Rzl7xhsSv6fk3GB/X8gTn8i7BPZ5GZ1FDXrzzycxsbhKJIMwjQM0Oh7MU/nwheDKSzwCQzr4L5hpHugxMejSQIvwGNuQIjHvTXOZSUjkIHmNbmqRywR37uVt0ajOEDRFKsPE0LfVbLDIZIDftxm4bGk/Qf1zWf2PuV2k4l0ulpV635WSvPGylL+VrncwgBdjZ0CAck68vgJGrul6kqIhJOO80uH59oriygc18ZggSDkvQw9KKvqI5U1mTilyBYAL7O1sWDfqh3em6L6FT61eNGutXw98JkaCgVWFGt1xzyHtN7DnIRrRMuwEb0pl59dzuDg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=SJ8EzGiU9TfdAv4RFPNDqB667GgL6IsfCpVFqQ4sKGo=;
+ b=b/BtNabuwDHJC2d7Qt6yHJAHqkWdCxAC1fTtCm0630+Z820CJYlSx3oZu+7/yfiiw7y6QG6ks6XA7RALLCP0Do2IclPmKB4uwz5D+ERer+ykMd3ocB3gOTHK6zSZDIB9VesATZRoDynDO3j8AnN39H9r25gG48AQDZGnQG3Ll0yxyz07HRVD/AqFH0Vyfopm34SC5ybF3/h/ItcBA05lB8QHFXlKgwDrLsKR+rCRU+wOJgihlNzSAVWCw8arUKOR00N1MvDsoY/L9zyCtJmR892qS1VepERsFoHi6sPHT5FMCpMiLIIJViZ7qruL9MdvGcvx/A0VeDmJRayRVf36EA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 222.71.101.198) smtp.rcpttodomain=cixtech.com smtp.mailfrom=cixtech.com;
+ dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
+ not signed); arc=none (0)
+Received: from JH0PR01CA0051.apcprd01.prod.exchangelabs.com
+ (2603:1096:990:5d::17) by KUYPR06MB9015.apcprd06.prod.outlook.com
+ (2603:1096:d10:74::24) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Thu, 3 Dec 2026
+ 10:49:16 +0000
+Received: from SG2PEPF000B66CC.apcprd03.prod.outlook.com
+ (2603:1096:990:5d:cafe::6a) by JH0PR01CA0051.outlook.office365.com
+ (2603:1096:990:5d::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 10:49:16 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
+ header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
+Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
+ 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
+ client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
+Received: from smtprelay.cixcomputing.com (222.71.101.198) by
+ SG2PEPF000B66CC.mail.protection.outlook.com (10.167.240.25) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 10:49:16 +0000
+Received: from gary-System-Product-Name (unknown [172.16.66.27])
+	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id A01A9427EFDF;
+	Thu,  3 Dec 2026 18:49:15 +0800 (CST)
+From: Gary Yang <gary.yang@cixtech.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Fugang Duan <fugang.duan@cixtech.com>
+Cc: Gary Yang <gary.yang@cixtech.com>,
+	Luo Liu <Luo.Liu@cixtech.com>,
+	cix-kernel-upstream@cixtech.com,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v8 1/2] dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
+Date: Thu,  3 Dec 2026 18:49:14 +0800
+Message-ID: <20261203104915.231202-2-gary.yang@cixtech.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261203104915.231202-1-gary.yang@cixtech.com>
+References: <20261203104915.231202-1-gary.yang@cixtech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,313 +108,215 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="gsqawekepdgi3ae6"
-Content-Disposition: inline
-In-Reply-To: <20261201194434.3132187-4-john@phrozen.org>
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SG2PEPF000B66CC:EE_|KUYPR06MB9015:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: 96322cc9-0b12-47a7-f481-08df512b13b1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|36860700016|82310400026|1800799024|7416014|376014|6133799003|261009223027099003|18002099003|22082099003|3023799007|10067099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261021121427099003|261022075727099003|261022105027099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	odqaKwD1VHtNWm+xt9vdaBstztxN8UU2ajYsPUTZjnLP0a3Wn3hryB3G2YOedK6iAl6qhXQHyCuV6Veqp5R1tdIg3velIhi6Cq52tKgECKPRSNgeiHDCGktaKQaa9k/OASlsjQ4125aAb6OwYEOw0jpuK4EmfsUlblSuaW5lnZMVD7a186wqWfc+7SS6T8c0CQGOLLe7FpwHNel2etAf1/w+3+aVUSUkKGME2gau6K89ofNk0U6sK2l9t+SlAzo+q84y2OIJh7EesWJ1BOXW3W2BZicCn+diE7KvvS7xVvKVDMNCcWqxdWsB2qA9TSVJLf50A4OLYRO4sjNadCV4x21XOSarjKjZSixZ6lakrjgTW5jfykoFIqff7fEHtNTnyS7H9d5Ceso4PuZuB9qrHi4l0pYjcce90vNmDvaxqr5vU3IhConu7Go60NnE2ItDqU0TcAUvMzRsb3thCxUa/MmA3ADpq0HzJ7qUjhjokwfPz2Wpp6ax2RY5Fk69BMubKgwF9pzoXcXAO25ZJ0wBZY7i/TN34eJMGo81ast2bpMpiT2lWEF9x78hRcQ8bi5x/4KWmz3G8KD/AWfxRGjrrgtyEW7Pmbz9jAQz4hIFb59O/aaGy4TCie7LSZ40VYLb1iuXEdR4yQcqM3pM2VrFVw==
+X-Forefront-Antispam-Report:
+	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(82310400026)(1800799024)(7416014)(376014)(6133799003)(261009223027099003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022075727099003)(261022105027099003)(261028144727099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	Z3ZEpK++3TReB3y0qeT3ssTSlu62vwCAeEa/D0bweJvsrODJuCffgMzoiwgfifZ4TK5KExANAWdLKOd6Y/TcXceGF2p/j/CIz3llFVuPF+63xvEItj2xOWzbjOgx+iDYvZammB1Y3MsYrEBZ27hUC4cEpIdpByaYEP3FOP7cP55WA4x62DvPN4g+cqbzdaNjw8be/U528Q0jT8Zt/ij0ECxn/foSRG2zJ4MJqytFv6H2lSraWd5im+fC6mpY0FAw++wqFex0AfiLzo0IshR51njp0kSJn+EgTS1YRXf9QNolraiz0tmm6OQQyDGhpcHLQp7+6P0PcoMHv0gJELU1jK/c0zA+o0PsL9r+V07Lp1/7xYhdzkbrFZNSgdldU7aHkp6maR1iBaZzzHjI5DDuCA9DLx0m5raz5B6sMGEvxpcWzicgcxdIg2uANWH6M0oA
+X-OriginatorOrg: cixtech.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 10:49:16.3443
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 96322cc9-0b12-47a7-f481-08df512b13b1
+X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SG2PEPF000B66CC.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUYPR06MB9015
 
+Document the USB/DP combo PHY of the CIX Sky1 SoC. One PHY instance
+provides one SuperSpeedPlus USB lane and up to four DisplayPort lanes of
+a USB Type-C port; consumers select the part they need with a PHY type
+cell, using PHY_TYPE_USB3 or PHY_TYPE_DP.
 
---gsqawekepdgi3ae6
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 3/3] pwm: airoha: add support for AN7589
-MIME-Version: 1.0
+The PHY performs Type-C plug orientation switching and USB/DP lane
+muxing in hardware and is therefore described with the properties of
+the common USB switch binding. The plug orientation is switched through
+the S5 system controller, identified by the "cix,s5-syscon" phandle
+followed by the PHY instance index.
 
-Hello John,
+Reviewed-by: Fugang Duan <fugang.duan@cixtech.com>
+Signed-off-by: Gary Yang <gary.yang@cixtech.com>
 
-On Tue, Dec 01, 2026 at 08:44:34PM +0100, John Crispin wrote:
-> The AN7589 flash map has a 4 bit set-id per channel instead of 3, and
-> the channel enable moves out of the map word into a separate register
-> at 0xe0, one bit per channel.
->=20
-> Describe both layouts in match data. A SoC with an enable register uses
-> it in place of the enable bit of the map word. That register holds 32
-> channels, so the channel count moves into the match data as well: 32
-> for the AN7589, 33 for the EN7581 as before.
->=20
-> The AN7589 PWM controller has no device tree node of its own. The GPIO
-> system controller MFD driver registers it as a cell. Match the cell by
-> name and use the device tree node of the parent, which is the PWM
-> provider.
+---
+Changes in v8:
+- Rename the system controller property to cix,s5-syscon, after the S5
+  system controller it points to. The previous name read as if the PHY
+  node referenced a syscon of its own.
+- Drop the redundant type of the orientation-switch and mode-switch
+  properties, which the common USB switch binding already defines.
+---
+ .../bindings/phy/cix,sky1-usbdp-phy.yaml      | 148 ++++++++++++++++++
+ 1 file changed, 148 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
 
-Why do we have this difference? And why is the PWM's parent device the
-PWM provider?
+diff --git a/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml b/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+new file mode 100644
+index 000000000000..0dd518768f33
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+@@ -0,0 +1,148 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/cix,sky1-usbdp-phy.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: CIX Sky1 USB/DP Combo PHY
++
++maintainers:
++  - Gary Yang <gary.yang@cixtech.com>
++
++description:
++  The CIX Sky1 USB/DP combo PHY provides one SuperSpeedPlus USB lane and
++  up to four DisplayPort lanes for a USB Type-C port. Which of the two
++  functions is in use depends on the Type-C alt mode and on the plug
++  orientation.
++
++allOf:
++  - $ref: /schemas/usb/usb-switch.yaml#
++
++properties:
++  compatible:
++    const: cix,sky1-usbdp-phy
++
++  reg:
++    maxItems: 1
++
++  "#phy-cells":
++    description: |
++      Cell allows setting the type of the PHY. Possible values are:
++      - PHY_TYPE_USB3
++      - PHY_TYPE_DP
++    const: 1
++
++  clocks:
++    maxItems: 1
++    description: PHY APB clock.
++
++  resets:
++    items:
++      - description: PHY core reset
++      - description: PHY APB preset
++
++  reset-names:
++    items:
++      - const: core
++      - const: apb
++
++  orientation-switch:
++    description:
++      The PHY handles Type-C plug orientation switching.
++
++  mode-switch:
++    description:
++      The PHY handles multiplexing of the USB and DisplayPort lanes.
++
++  cix,s5-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle-array
++    items:
++      - items:
++          - description: phandle to the S5 system controller
++          - description: PHY instance index within the system controller
++    description:
++      Phandle to the S5 system controller, which holds the Type-C plug
++      orientation control register, followed by the PHY instance index.
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      "#address-cells":
++        const: 1
++
++      "#size-cells":
++        const: 0
++
++      port@0:
++        $ref: /schemas/graph.yaml#/properties/port
++        description:
++          Output endpoint of the PHY for USB, or for DisplayPort when
++          configured into 4-lane mode, which should point to the
++          SuperSpeed port of a USB Type-C connector.
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Incoming endpoint from the USB controller.
++      port@2:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Incoming endpoint from the DisplayPort controller.
++
++    additionalProperties: false
++
++required:
++  - compatible
++  - reg
++  - "#phy-cells"
++  - clocks
++  - resets
++  - reset-names
++  - cix,s5-syscon
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/cix,sky1.h>
++    #include <dt-bindings/reset/cix,sky1-s5-system-control.h>
++
++    phy@9030000 {
++        compatible = "cix,sky1-usbdp-phy";
++        reg = <0x09030000 0x40000>;
++        #phy-cells = <1>;
++        clocks = <&scmi_clk CLK_TREE_USB3C_DRD_PHY3_GATE>;
++        resets = <&s5_syscon SKY1_USB_DP_PHY0_RST_N>,
++                 <&s5_syscon SKY1_USB_DP_PHY0_PRST_N>;
++        reset-names = "core", "apb";
++        orientation-switch;
++        mode-switch;
++        cix,s5-syscon = <&s5_syscon 0>;
++
++        ports {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            port@0 {
++                reg = <0>;
++
++                endpoint {
++                    remote-endpoint = <&usb_c_connector>;
++                };
++            };
++
++            port@1 {
++                reg = <1>;
++
++                endpoint {
++                    remote-endpoint = <&usb3_controller>;
++                };
++            };
++
++            port@2 {
++                reg = <2>;
++
++                endpoint {
++                    remote-endpoint = <&dp_controller>;
++                };
++            };
++        };
++    };
+-- 
+2.50.1
 
-> Signed-off-by: John Crispin <john@phrozen.org>
-> ---
->  drivers/pwm/pwm-airoha.c | 116 +++++++++++++++++++++++++++++++++++----
->  1 file changed, 104 insertions(+), 12 deletions(-)
->=20
-> diff --git a/drivers/pwm/pwm-airoha.c b/drivers/pwm/pwm-airoha.c
-> index 0cf6b011520a..14f8948dc6ea 100644
-> --- a/drivers/pwm/pwm-airoha.c
-> +++ b/drivers/pwm/pwm-airoha.c
-> @@ -23,6 +23,7 @@
->  #include <linux/mfd/syscon.h>
->  #include <linux/module.h>
->  #include <linux/platform_device.h>
-> +#include <linux/property.h>
->  #include <linux/pwm.h>
->  #include <linux/regmap.h>
->  #include <linux/types.h>
-> @@ -53,6 +54,7 @@
->  #define AIROHA_PWM_REG_GPIO_FLASH_MAP_SHIFT(_n) (4 * (_n))
->  #define AIROHA_PWM_GPIO_FLASH_EN		BIT(3)
->  #define AIROHA_PWM_GPIO_FLASH_SET_ID		GENMASK(2, 0)
-> +#define AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE	GENMASK(3, 0)
-
-What is bit 3 for en7581? If it's reserved and reads as zero, you can
-set it to GENMASK(3, 0) unconditionally.
-
->  /* Register map is equal to GPIO flash map */
->  #define AIROHA_PWM_REG_SIPO_FLASH_MAP(_n)	(0x0054 + (4 * (_n)))
-> @@ -61,6 +63,8 @@
->  #define AIROHA_PWM_REG_CYCLE_CFG_SHIFT(_n)	(8 * (_n))
->  #define AIROHA_PWM_WAVE_GEN_CYCLE		GENMASK(7, 0)
-> =20
-> +#define AIROHA_PWM_REG_GPIO_FLASH_EN		0x00e0
-> +
->  /* GPIO/SIPO flash map handles 8 pins in one register */
->  #define AIROHA_PWM_PINS_PER_FLASH_MAP		8
->  /* Cycle(Period) registers handles 4 generators in one 32-bit register */
-> @@ -78,6 +82,14 @@
->  #define AIROHA_PWM_NUM_GPIO			16
->  #define AIROHA_PWM_NUM_SIPO			17
->  #define AIROHA_PWM_MAX_CHANNELS			(AIROHA_PWM_NUM_GPIO + AIROHA_PWM_NUM_=
-SIPO)
-> +#define AN7589_PWM_NUM_CHANNELS			BITS_PER_TYPE(u32)
-> +
-> +struct airoha_pwm_soc_data {
-> +	unsigned int npwm;
-> +	u32 flash_set_id_mask;
-> +	u32 flash_en_mask;
-> +	u32 flash_en_reg;
-> +};
-> =20
->  struct airoha_pwm_bucket {
->  	/* Concurrent access protected by PWM core */
-> @@ -88,6 +100,7 @@ struct airoha_pwm_bucket {
-> =20
->  struct airoha_pwm {
->  	struct regmap *regmap;
-> +	const struct airoha_pwm_soc_data *soc;
-> =20
->  	DECLARE_BITMAP(initialized, AIROHA_PWM_MAX_CHANNELS);
-> =20
-> @@ -417,9 +430,52 @@ static int airoha_pwm_sipo_init(struct airoha_pwm *p=
-c)
->  			       AIROHA_PWM_SERIAL_GPIO_FLASH_MODE);
->  }
-> =20
-> +static void airoha_pwm_flash_en_reg_get(struct airoha_pwm *pc,
-> +					unsigned int hwpwm, u32 shift,
-> +					u32 *addr, u32 *mask)
-> +{
-> +	const struct airoha_pwm_soc_data *soc =3D pc->soc;
-> +
-> +	if (!soc->flash_en_reg) {
-
-This register selection is quite complicated already. Is it possible to
-set .flash_en_reg and .flash_en_mask for all device variants and drop
-the condition check here or simplify otherwise?
-
-> +		*mask =3D soc->flash_en_mask << shift;
-> +		return;
-> +	}
-> +
-> +	*addr =3D soc->flash_en_reg;
-> +	*mask =3D BIT(hwpwm);
-> +}
-> +
-> +static int airoha_pwm_flash_enable(struct airoha_pwm *pc, unsigned int h=
-wpwm,
-> +				   u32 addr, u32 shift, bool enable)
-> +{
-> +	u32 mask;
-> +
-> +	airoha_pwm_flash_en_reg_get(pc, hwpwm, shift, &addr, &mask);
-> +
-> +	return regmap_update_bits(pc->regmap, addr, mask, enable ? mask : 0);
-> +}
-> +
-> +static int airoha_pwm_flash_enabled(struct airoha_pwm *pc, unsigned int =
-hwpwm,
-> +				    u32 addr, u32 shift, bool *enabled)
-> +{
-> +	u32 mask, val;
-> +	int ret;
-> +
-> +	airoha_pwm_flash_en_reg_get(pc, hwpwm, shift, &addr, &mask);
-> +
-> +	ret =3D regmap_read(pc->regmap, addr, &val);
-> +	if (ret)
-> +		return ret;
-> +
-> +	*enabled =3D !!(val & mask);
-> +
-> +	return 0;
-> +}
-> +
->  static int airoha_pwm_config_flash_map(struct airoha_pwm *pc,
->  				       unsigned int hwpwm, int index)
->  {
-> +	u32 set_id_mask =3D pc->soc->flash_set_id_mask;
->  	unsigned int addr;
->  	u32 shift;
->  	int ret;
-> @@ -432,17 +488,15 @@ static int airoha_pwm_config_flash_map(struct airoh=
-a_pwm *pc,
->  		 * If we need to disable the PWM, we just put low the
->  		 * GPIO. No need to setup buckets.
->  		 */
-> -		return regmap_clear_bits(pc->regmap, addr,
-> -					 AIROHA_PWM_GPIO_FLASH_EN << shift);
-> +		return airoha_pwm_flash_enable(pc, hwpwm, addr, shift, false);
->  	}
-> =20
-> -	ret =3D regmap_update_bits(pc->regmap, addr,
-> -				 AIROHA_PWM_GPIO_FLASH_SET_ID << shift,
-> -				 FIELD_PREP(AIROHA_PWM_GPIO_FLASH_SET_ID, index) << shift);
-> +	ret =3D regmap_update_bits(pc->regmap, addr, set_id_mask << shift,
-> +				 field_prep(set_id_mask, index) << shift);
->  	if (ret)
->  		return ret;
-> =20
-> -	return regmap_set_bits(pc->regmap, addr, AIROHA_PWM_GPIO_FLASH_EN << sh=
-ift);
-> +	return airoha_pwm_flash_enable(pc, hwpwm, addr, shift, true);
->  }
-> =20
->  static int airoha_pwm_config(struct airoha_pwm *pc, struct pwm_device *p=
-wm,
-> @@ -552,17 +606,20 @@ static int airoha_pwm_get_state(struct pwm_chip *ch=
-ip, struct pwm_device *pwm,
-> =20
->  	airoha_pwm_get_flash_map_addr_and_shift(hwpwm, &addr, &shift);
-> =20
-> -	ret =3D regmap_read(pc->regmap, addr, &val);
-> +	ret =3D airoha_pwm_flash_enabled(pc, hwpwm, addr, shift, &state->enable=
-d);
->  	if (ret)
->  		return ret;
-> =20
-> -	state->enabled =3D FIELD_GET(AIROHA_PWM_GPIO_FLASH_EN, val >> shift);
->  	if (!state->enabled)
->  		return 0;
-> =20
-> +	ret =3D regmap_read(pc->regmap, addr, &val);
-> +	if (ret)
-> +		return ret;
-> +
->  	state->polarity =3D PWM_POLARITY_NORMAL;
-> =20
-> -	bucket =3D FIELD_GET(AIROHA_PWM_GPIO_FLASH_SET_ID, val >> shift);
-> +	bucket =3D field_get(pc->soc->flash_set_id_mask, val >> shift);
->  	return airoha_pwm_get_bucket(pc, bucket, &state->period,
->  				     &state->duty_cycle);
->  }
-> @@ -574,17 +631,30 @@ static const struct pwm_ops airoha_pwm_ops =3D {
-> =20
->  static int airoha_pwm_probe(struct platform_device *pdev)
->  {
-> +	const struct airoha_pwm_soc_data *soc;
-> +	const struct platform_device_id *id;
->  	struct device *dev =3D &pdev->dev;
->  	struct airoha_pwm *pc;
->  	struct pwm_chip *chip;
->  	int ret;
-> =20
-> -	chip =3D devm_pwmchip_alloc(dev, AIROHA_PWM_MAX_CHANNELS, sizeof(*pc));
-> +	id =3D platform_get_device_id(pdev);
-> +	if (id) {
-> +		soc =3D (const struct airoha_pwm_soc_data *)id->driver_data;
-> +		device_set_of_node_from_dev(dev, dev->parent);
-> +	} else {
-> +		soc =3D device_get_match_data(dev);
-> +	}
-> +	if (!soc)
-> +		return -EINVAL;
-> +
-> +	chip =3D devm_pwmchip_alloc(dev, soc->npwm, sizeof(*pc));
->  	if (IS_ERR(chip))
->  		return PTR_ERR(chip);
-> =20
->  	chip->ops =3D &airoha_pwm_ops;
->  	pc =3D pwmchip_get_drvdata(chip);
-> +	pc->soc =3D soc;
-> =20
->  	pc->regmap =3D device_node_to_regmap(dev_of_node(dev->parent));
->  	if (IS_ERR(pc->regmap))
-> @@ -597,12 +667,33 @@ static int airoha_pwm_probe(struct platform_device =
-*pdev)
->  	return 0;
->  }
-> =20
-> +static const struct airoha_pwm_soc_data en7581_pwm_soc_data =3D {
-> +	.npwm =3D AIROHA_PWM_MAX_CHANNELS,
-
-EN7581_PWM_NUM_CHANNELS?
-
-> +	.flash_set_id_mask =3D AIROHA_PWM_GPIO_FLASH_SET_ID,
-> +	.flash_en_mask =3D AIROHA_PWM_GPIO_FLASH_EN,
-> +};
-> +
-> +static const struct airoha_pwm_soc_data an7589_pwm_soc_data =3D {
-> +	.npwm =3D AN7589_PWM_NUM_CHANNELS,
-> +	.flash_set_id_mask =3D AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE,
-> +	.flash_en_reg =3D AIROHA_PWM_REG_GPIO_FLASH_EN,
-> +};
-> +
->  static const struct of_device_id airoha_pwm_of_match[] =3D {
-> -	{ .compatible =3D "airoha,en7581-pwm" },
-> +	{ .compatible =3D "airoha,en7581-pwm", .data =3D &en7581_pwm_soc_data },
->  	{ /* sentinel */ }
->  };
->  MODULE_DEVICE_TABLE(of, airoha_pwm_of_match);
-> =20
-> +static const struct platform_device_id airoha_pwm_id_table[] =3D {
-> +	{
-> +		.name =3D "airoha-an7589-pwm",
-> +		.driver_data =3D (kernel_ulong_t)&an7589_pwm_soc_data,
-> +	},
-> +	{ /* sentinel */ }
-> +};
-> +MODULE_DEVICE_TABLE(platform, airoha_pwm_id_table);
-> +
->  static struct platform_driver airoha_pwm_driver =3D {
->  	.driver =3D {
->  		.name =3D "pwm-airoha",
-> @@ -610,6 +701,7 @@ static struct platform_driver airoha_pwm_driver =3D {
->  		.of_match_table =3D airoha_pwm_of_match,
->  	},
->  	.probe =3D airoha_pwm_probe,
-> +	.id_table =3D airoha_pwm_id_table,
-
-By introducing the id_table you make platform_match() stop match for
-devices with (strcmp(pdev->name, "pwm-airoha"). Did you check this
-doesn't matter? Please mention that change in the commit log.
-
->  };
->  module_platform_driver(airoha_pwm_driver);
-> =20
-
-Best regards
-Uwe
-
---gsqawekepdgi3ae6
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRSMYACgkQj4D7WH0S
-/k72dQf/TVVkdz+Ws6Pxqc0fVnmRWTs/zHCLWmhI3eM7gzuYLixd8qUZ/3WZ1cVd
-5MUslAhlWl2Og6A7gQSyVxoX7f8OcfDc9wM1/PvNZ9mj35zWL2K+ES0J6y6jWa87
-pUqQKiz7rb57n3C9GrylG7Oldn8F575PnyfkTwy037YttAnvhlXClJhaxiTof5bK
-TEtn/aHX20Uo2bF6yx8tVYDx2ALwuMQxN1DLlZj8Ddr7dbXHfq4gZv6q2LpMeRFy
-e7PX+fT1Tf4fxrRb60mmhNXxIglYkX/IzWq5r1kdh1Okbc84PN0vH4eweAtGZW+4
-p8ZRFdf0eVLwwTzk1I6bB18xLmOCsg==
-=nBho
------END PGP SIGNATURE-----
-
---gsqawekepdgi3ae6--
