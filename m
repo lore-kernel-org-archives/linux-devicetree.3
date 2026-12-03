@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796283133;
-	b=JM5YVNBkyg6aDh0a65duZce7QP+9SgfjX+OUO+lA6czgyRyUf72R4JyExDIIMsAY6IfA
-	 jUKBskyftuBXq3hOW0MftZl0N086LhRez8vphvLuHjwSDJvmAqK7eqwqOfDGXagdSjlfc
-	 f7QRHOlF4XIQq8oxI4WbaQwSOe/e1UWZgKW7B7fx6AakOE40Pp1zq4EQX4JNGakKkSAuJ
-	 NgGqz4nzkfobXBjzYGRnb9VTcyBzA/mgLXOvm+WwCUZs/+XZJhDElzNrAobvGzc+BPImJ
-	 KRlURdMfBXICNmDkY7OE4kYUx5LY3mLrYyFmxlJCvHfop2vramLSsMgV7KmlcDqmPsw==
+	t=1796283218;
+	b=WV15JWXfD9AiKhidmW8TZY26qK53rELDnlu5Pypbh1oeaibnvuUkklKjJHYrQff9nL4Q
+	 fcki9COidHM2U3d3jDtWjLEtLggs86xORy43F7IKP4crh+jrozvLT9lbPQD3VMHlDFD6D
+	 pGcJXYkTr02q1vC1rr9sufDZCVjwuH2Lve3VknBy512caZw+Cn4TAy0zTvCUWwXvzhx7K
+	 UQZlIjZitB9lP8m7PQkiEa4DYijgK3vR2BReQ3l9aS5osVbknNr8TH3gZt/23qGapHVO5
+	 mgpXB8X7XB++AE/2lWxnosxI+Q2qj/Vg1YUra1joBs/maBYTlnAicByzno9JoaMA1fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283218;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=duGklF1Y5d+gutVHJD19pzL6KrChw/8mNSFAI5e5nAQ=;
-	b=QI9wWI48FYtZrgLDj27nNvSS+A3BWsVnIVae2NOuiWD2LcTVYuubI6HGJ712VsFQ2+Xw
-	 32/wKp3hVybwMARxJz77KkussaIMpBwGghXH9cNrFMmDglWrQexFRDSAgqx1diXB/COxd
-	 +NyGX7OIJQNp/Hc6nI0phg8fTc05XwXSdCNZh/13qH3aixMCo8mfBRG/7s0NG30Ksfoel
-	 oO08f4MebLstgSzQsTEr6oVu5TTr745Xkyd4un9kWB3AUfi/evSt8VatlBGPADzPXq7bD
-	 eQCxphGJCiVI5fDTVMkcRw5qbn9o6hTYufDFsaDsVsDD1b8u0h8fZHjgTVqBj0zqnXw==
+	bh=zejWPTgdBrpPJr4O3ih6y16ThEWl1ZcIa3GREfX+Cyw=;
+	b=3RtANHKh9iyWj+2+ZimuNAPgKKdyUbPCFUXcpGBHwth1Yc4VmPufPcWrTa6mQN+m/ZWx
+	 NqWVFtY6ij5IO9X3w7x+3cq9a2cde9WM9K3adydxX87JDmnUGVAZawWytXdcykn3JQDya
+	 W0WWIqilvGSf/PCn8XhrN7dXvxJyrZnWFJRljlR27U/giXV8/L8pYvxgMJ2iJcX6ZLEC9
+	 u4dtHKmlXUC2hb8kY6zisaR5tzCRU+9EdY51jmILvJeGdjglI8hG//Qktmxw/jI2ycL8y
+	 yvmvD+TML9b6H2wG2PEQ2/XECNt/zSpUvrpJmLNvJfvrikrPFRlUhfz0tVFnXynZh4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1VqJSDl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLRjcw3U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B814606A336
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 07:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F08C606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 07:33:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1VqJSDl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76C821F00896;
-	Thu,  3 Dec 2026 07:32:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLRjcw3U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 399771F00893;
+	Thu,  3 Dec 2026 07:33:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796283132;
-	bh=duGklF1Y5d+gutVHJD19pzL6KrChw/8mNSFAI5e5nAQ=;
+	s=k20260515; t=1796283218;
+	bh=zejWPTgdBrpPJr4O3ih6y16ThEWl1ZcIa3GREfX+Cyw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z1VqJSDljTEmHNfUUPZ6biLJiqNtxk2J0gCgoRTkLGSzGgrkL605rk4CiRtmmGzDy
-	 139FENNuRnUn63kE/v81oSAGXDbde4Dob3fBYSs3x5iXIq/Nl3BP46OfL+Pu0T3z5F
-	 cz9sQ4ZuHSB4lbaPFl8qfWFI8qOjTJ286uZjJOKOHwZgzUdEO0KaNBC6gliIcSIIAk
-	 VYbYzWBX+RXGUaFlBAbx483XvQjAzTVp+L0njpxpnC7qNPVgQ86UXcxwCpKch3z4BU
-	 35fgS3TxwCugf54XCjbXYPWsyN7JZJUJhntnp9NwYRMyYYcbif5etE2cs/zvSgAEEX
-	 Z1Hqeo/+sW7Qg==
-Message-ID: <sashiko-outbox-247292@kernel.org>
+	b=OLRjcw3UH5QEdAlmYYRmNacZjrwM36aluCQAY0RiSraBQpFX0u7T1ruKJsSjj62YJ
+	 ho0IVDO7trVaXeGQfAvGvEABJi29XcLa4dnNj1bBQt4DFV8Drc5F0j65J5++7wBFY6
+	 gzadx1R6gkL5jpgJiMokW89UOE9pbkTxly42WioM9Pv3KrVR2SAhMrgomAV2eY9+hM
+	 n+8zOWjK50H3UsAuDPtJu2jbxhCoshR6FTY/cYWBbLOzyZniGAG2vsD9Jb9Ow7u/9u
+	 Gn+mJnsqJz1reNx5AhnguJNdWFdqI1YZv1qLluFPiBWts+FGNycSaJOALOEdNQQ0dZ
+	 3sWDRL8YIM3Zw==
+Message-ID: <sashiko-outbox-247293@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 06/17] wifi: cc33xx: Add acx.c, acx.h
+Subject: Re: [PATCH v6 10/17] wifi: cc33xx: Add rx.c, rx.h
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ramesh Ramalingam" <r-ramalingam@ti.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203070906.1294171-7-r-ramalingam@ti.com>
+In-Reply-To: <20261203070906.1294171-11-r-ramalingam@ti.com>
 References: <20261203070906.1294171-1-r-ramalingam@ti.com>
- <20261203070906.1294171-7-r-ramalingam@ti.com>
+ <20261203070906.1294171-11-r-ramalingam@ti.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 07:32:12 +0000
+Date: Thu, 03 Dec 2026 07:33:37 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,339 +60,349 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 13 potential
+Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [Medium] wifi: cc33xx: wrong HE PHY cap byte read in
-  cc33xx_acx_set_peer_cap()
-- [Medium] wifi: cc33xx: out-of-bounds read on zero tx_rate in
-  cc33xx_acx_get_tx_rate()
-- [Medium] wifi: cc33xx: missing le16_to_cpu() on tx_rate in
-  cc33xx_acx_get_tx_rate()
-- [Medium] wifi: cc33xx: FORTIFY_SOURCE write in
-  cc33xx_rx_filter_flatten_fields()
-- [Medium] wifi: cc33xx: truncated vendor IE entry in
-  cc33xx_acx_beacon_filter_table()
-- [Medium] wifi: cc33xx: firmware status ignored in
-  cc33xx_acx_set_ba_receiver_session()
-- [Medium] wifi: cc33xx: off-by-8 CMD_INTERROGATE bounds check in
-  __cc33xx_cmd_send()
-- [Medium] wifi: cc33xx: native-endian fields in firmware ACX response
-  structs
-- [Medium] wifi: cc33xx: concurrent init_completion() re-init races with
-  complete()
-- [Low] wifi: cc33xx: UB walk past bcn_filt_ie0 in
-  cc33xx_acx_beacon_filter_table()
-- [Low] wifi: cc33xx: error masked as -ENOMEM in cc33xx_acx_statistics()
-- [Low] wifi: cc33xx: split __free(kfree) NULL declarations in acx.c
-- [Low] wifi: cc33xx: unused cc33xx_acx_statistics() exceeds command
-  buffer size
+- [High] wifi: cc33xx: concurrent cc33xx_flush_deferred_work() races
+  with netstack_work
+- [High] wifi: cc33xx: desc->length underflow causes infinite loop or
+  OOB read in rx.c
+- [High] wifi: cc33xx: unchecked nab_rx_header->len causes OOB read in
+  cc33xx_rx()
+- [High] wifi: cc33xx: teardown ordering UAF in cc33xx_remove() and
+  cc33xx_turn_off()
+- [Medium] wifi: cc33xx: OOB read on split descriptor in
+  cc33xx_rx_handle_packet()
+- [Medium] wifi: cc33xx: missing skb->len checks in
+  cc33xx_rx_get_packet_data()
+- [Medium] wifi: cc33xx: partial_rx.skb leaked on firmware recovery and
+  driver removal
+- [Medium] wifi: cc33xx: cc33xx_rx_status() passes unsupported rate_idx
+  to mac80211
+- [Low] wifi: cc33xx: unratelimited dev_warn()/dev_err() in RX path
+  under cc->mutex
+- [Low] wifi: cc33xx: missing le16_to_cpu() on __le16 fields in rx.c
+  debug logs
+- [Low] wifi: cc33xx: double subtraction of pad_len in
+  cc33xx_rx_get_packet_data()
 --
 
-commit 5acddfafa58fc73efd39d8a631b1de2d03702bb8
+commit 0a5e47272fafbb9009679e3984d494d3dc15af9f
 Author: Michael Nemanov <michael.nemanov@ti.com>
 
-wifi: cc33xx: Add acx.c, acx.h
+wifi: cc33xx: Add rx.c, rx.h
 
-This commit adds the ACX firmware configuration and interrogation helpers
-along with their wire-format structures for the cc33xx wireless driver.
+This commit adds RX buffer parsing, descriptor handling, and RX filter
+helpers for the TI CC33xx wireless driver.
 
-> diff --git a/drivers/net/wireless/ti/cc33xx/acx.c b/drivers/net/wireless/=
-ti/cc33xx/acx.c
+> diff --git a/drivers/net/wireless/ti/cc33xx/rx.c b/drivers/net/wireless/t=
+i/cc33xx/rx.c
 > new file mode 100644
-> index 0000000000000..b9a56bd26358a
+> index 0000000000000..81e16749ed0be
 > --- /dev/null
-> +++ b/drivers/net/wireless/ti/cc33xx/acx.c
-> @@ -0,0 +1,767 @@
+> +++ b/drivers/net/wireless/ti/cc33xx/rx.c
+> @@ -0,0 +1,385 @@
 
 [ ... ]
 
-> +int cc33xx_acx_clear_statistics(struct cc33xx *cc)
-> +{
-> +	struct acx_header *acx __free(kfree) =3D NULL;
-> +	int ret =3D 0;
+> +	rate_idx =3D cc33xx_rate_to_idx(desc->rate, status->band);
+> +	if (rate_idx =3D=3D CONF_HW_RXTX_RATE_UNSUPPORTED)
+> +		dev_err(cc->dev,  "Invalid RX rate from HW: %d\n", desc->rate);
 > +
-> +	acx =3D kzalloc_obj(*acx);
-> +	if (!acx)
-> +		return -ENOMEM;
+> +	status->rate_idx =3D  rate_idx;
+
+[Severity: Medium]
+Can passing CONF_HW_RXTX_RATE_UNSUPPORTED (0xff) in status->rate_idx trigger
+warnings in mac80211?
+
+When firmware reports an unmapped rate (such as desc->rate =3D=3D 0 or a ra=
+te
+above CONF_HW_RATE_INDEX_MAX), cc33xx_rx_status() logs an error but still
+passes 0xff to ieee80211_rx_ni().  ieee80211_rx_list() treats an out-of-ran=
+ge
+rate_idx as a driver bug, emitting WARN/WARN_ON/WARN_ONCE splats before
+dropping the frame.  Should this clamp rate_idx to a valid fallback (such as
+0) or drop the frame instead?
+
+[ ... ]
+
+> +		if (unlikely(desc_err_code & CC33XX_RX_DESC_MIC_FAIL)) {
+> +			status->flag |=3D RX_FLAG_MMIC_ERROR;
+> +			dev_warn(cc->dev, "Michael MIC error. Desc: 0x%x\n",
+> +				 desc_err_code);
+> +		}
 
 [Severity: Low]
-This isn't a bug, but across all 23 allocating functions in this file the
-__free(kfree) pointer is declared as NULL at the top and assigned later
-(including before early returns such as in cc33xx_acx_beacon_filter_opt()).
-Initializing it in a single statement at the allocation site follows the
-cleanup API convention.
+Should this dev_warn(), along with the dev_err() for invalid RX rates above
+and the dev_warn() for CC33XX_RX_DESC_DECRYPT_FAIL in
+cc33xx_rx_get_packet_descriptor(), be ratelimited?
 
-> +	ret =3D cc33xx_cmd_configure(cc, ACX_CLEAR_STATISTICS, acx, sizeof(*acx=
-));
-
-[Severity: Medium]
-Can calling __cc33xx_cmd_send() from these ACX helpers race with a late
-command completion?
-
-Every ACX configure, interrogate, and debug helper calls into
-__cc33xx_cmd_send() (added in commit "wifi: cc33xx: Add cmd.c, cmd.h"),
-which calls init_completion(&cc->command_complete) on every command.  If a
-previous command timed out or was sent asynchronously, a late completion in
-parse_control_message() runs without cc->cmd_lock while the next command
-re-initializes the completion's wait.lock and task_list:
-
-CPU0                              CPU1
-__cc33xx_cmd_send()
-  wait_for_completion_timeout()
-  -> times out (-EIO)
-__cc33xx_cmd_send()
-  guard(mutex)(&cc->cmd_lock)
-                                  parse_control_message()
-                                    complete(&cc->command_complete)
-                                      raw_spin_lock(&x->wait.lock)
-  init_completion(&cc->command_complete)  <-- overwrites wait.lock/list
-
-The same pattern appears in cc33xx_cmd_remove_peer() with
-cc->peer_remove_complete, and neither completion is initialized during
-cc33xx_alloc_hw().  Initializing both once at allocation time and calling
-reinit_completion() before each wait would avoid re-initializing an in-use
-lock.
+All three run per received packet while cc->mutex is held in
+cc33xx_irq_work().  A nearby peer sending forged frames that fail decryption
+or Michael MIC verification can flood the kernel log and stall operations
+waiting on cc->mutex.
 
 [ ... ]
 
-> +static int cc33xx_acx_mem_map(struct cc33xx *cc,
-> +			      struct acx_header *memory_map, size_t len)
-> +{
-> +	int ret;
+> +	/* Descriptor was fully copied */
+> +	pkt_data_len =3D cc->partial_rx.original_bytes;
+> +	pkt_data_len -=3D	sizeof(struct cc33xx_rx_descriptor);
 > +
-> +	ret =3D cc33xx_cmd_interrogate(cc, MEM_MAP_INTR, memory_map,
-> +				     sizeof(struct acx_header), len);
+> +	if (unlikely(cc->partial_rx.desc.status & CC33XX_RX_DESC_DECRYPT_FAIL))=
+ {
+> +		dev_warn(cc->dev, "corrupted packet in RX: status: 0x%x len: %d\n",
+> +			 cc->partial_rx.desc.status & CC33XX_RX_DESC_STATUS_MASK,
+> +			pkt_data_len);
+> +
+> +		/* If frame can be fully dropped */
+> +		if (pkt_data_len <=3D *raw_buffer_len) {
+> +			*raw_buffer_len -=3D  pkt_data_len;
+> +			cc->partial_rx.status =3D CURR_RX_START;
+> +		} else {
+> +			cc->partial_rx.handled_bytes +=3D *raw_buffer_len;
+> +			cc->partial_rx.status =3D CURR_RX_DROP;
+> +			*raw_buffer_len =3D 0;
+> +		}
+> +		goto out;
+> +	}
+
+[Severity: High]
+Can a malformed descriptor with desc->length < sizeof(struct
+cc33xx_rx_descriptor) cause an infinite loop or an out-of-bounds read?
+
+Without a lower-bound check on original_bytes, subtracting 16 underflows u16
+pkt_data_len to 65520..65535.  On the normal path this requests a ~64 KB
+allocation under cc->mutex and absorbs subsequent RX traffic.
+
+On the drop path (decrypt failure or __dev_alloc_skb() failure),
+handled_bytes becomes greater than original_bytes, status becomes
+CURR_RX_DROP, and *raw_buffer_len is set to 0.  cc33xx_rx_handle_packet()
+then immediately calls cc33xx_rx_drop_packet_data(), where signed promotion
+makes (original_bytes - handled_bytes) negative:
+
+drivers/net/wireless/ti/cc33xx/rx.c:cc33xx_rx_drop_packet_data() {
+	if (*raw_buffer_len >=3D
+		(cc->partial_rx.original_bytes - cc->partial_rx.handled_bytes)) {
+		*raw_buffer_len -=3D cc->partial_rx.original_bytes -
+				cc->partial_rx.handled_bytes;
+		cc->partial_rx.handled_bytes =3D 0;
+		cc->partial_rx.status =3D CURR_RX_START;
+	}
+}
+
+That increases *raw_buffer_len instead of decreasing it.  Back in
+cc33xx_rx(), consumed_bytes becomes 0 (looping forever while holding
+cc->mutex) or underflows u16 if the descriptor was split across transfers,
+advancing pkt_offset ~65 KB past cc->aggr_buf.
+
+> +	skb =3D __dev_alloc_skb(pkt_data_len, GFP_KERNEL);
+
+[ ... ]
+
+> +	cc->partial_rx.skb =3D skb;
+> +	cc->partial_rx.status =3D CURR_RX_DATA;
 
 [Severity: Medium]
-Can this and the other ACX interrogate callers overflow their kzalloc_obj()
-buffers by up to 8 bytes?
+Does cc->partial_rx.skb leak if firmware recovery or device removal happens
+while a split RX frame is in CURR_RX_DATA?
 
-All interrogate helpers here pass sizeof(*buf) (which includes the 8-byte
-struct nab_header) as res_len, but __cc33xx_cmd_send() checks
-cc->result_length against res_len before copying into buf + sizeof(struct
-nab_header):
+cc->partial_rx.skb is never cleared to NULL after being queued to
+deferred_rx_queue, and neither cc33xx_turn_off() nor cc33xx_free_hw() frees
+an in-progress partial_rx.skb.  Adding an RX reset helper that frees and
+clears partial_rx.skb during teardown and recovery would prevent the leak.
 
-drivers/net/wireless/ti/cc33xx/cmd.c:__cc33xx_cmd_send() {
+[ ... ]
+
+> +	rx_align =3D cc->partial_rx.desc.header_alignment;
+> +	if (rx_align =3D=3D CC33XX_RX_BUF_PADDED)
+> +		skb_pull(cc->partial_rx.skb, RX_BUF_ALIGN);
+> +
+> +	extra_bytes =3D cc->partial_rx.desc.pad_len;
+> +	if (extra_bytes !=3D 0)
+> +		skb_trim(cc->partial_rx.skb,
+> +			 cc->partial_rx.skb->len - extra_bytes);
+> +
+> +	hdr =3D (struct ieee80211_hdr *)cc->partial_rx.skb->data;
+> +
+> +	if (ieee80211_is_beacon(hdr->frame_control))
+> +		beacon =3D 1;
+> +	if (ieee80211_is_probe_resp(hdr->frame_control))
+> +		is_probe_resp =3D 1;
+> +
+> +	cc33xx_rx_status(cc, &cc->partial_rx.desc,
+> +			 IEEE80211_SKB_RXCB(cc->partial_rx.skb),
+> +			 beacon, is_probe_resp);
+> +
+> +	seq_num =3D le16_get_bits(hdr->seq_ctrl, IEEE80211_SCTL_SEQ);
+
+[Severity: Medium]
+Can this read past skb->tail or underflow skb_trim() on short or malformed
+frames?
+
+skb_pull() and skb_trim() are called without checking that skb->len is at
+least RX_BUF_ALIGN or extra_bytes; if extra_bytes > skb->len, the unsigned
+subtraction wraps near UINT_MAX so skb_trim() leaves the frame untrimmed.
+
+In addition, hdr->frame_control and hdr->seq_ctrl (offset 22..23) are read
+unconditionally without checking skb->len.  Any frame shorter than 24 bytes,
+such as an 802.11 control frame, reads past skb->tail into uninitialized
+buffer memory or skb_shared_info.
+
+> +	cc33xx_debug(cc->dev, DEBUG_RX, "rx skb 0x%p: %d B %s seq %d link id %d=
+\n",
+> +		     cc->partial_rx.skb,
+> +		     cc->partial_rx.skb->len - cc->partial_rx.desc.pad_len,
+> +		     beacon ? "beacon" : "", seq_num, cc->partial_rx.desc.hlid);
+
+[Severity: Low]
+Does this debug log subtract cc->partial_rx.desc.pad_len twice?  skb_trim()
+already removed extra_bytes from cc->partial_rx.skb->len just above.
+
+> +	cc33xx_debug(cc->dev, DEBUG_RX, "rx frame. frame type 0x%x, frame lengt=
+h 0x%x, frame address %p\n",
+> +		     hdr->frame_control, cc->partial_rx.skb->len,
+> +		     cc->partial_rx.skb->data);
+
+[Severity: Low]
+Should hdr->frame_control here and desc->length in cc33xx_rx_handle_packet()
+be wrapped in le16_to_cpu()?  Both are __le16 fields passed directly to 0x%=
+x,
+which causes sparse warnings and byte-swapped output on big-endian hosts.
+
+> +	/* Adding frame to queue */
+> +	skb_queue_tail(&cc->deferred_rx_queue, cc->partial_rx.skb);
+> +	cc->rx_counter++;
+> +	cc->partial_rx.status =3D CURR_RX_START;
+> +
+> +	/* Make sure the deferred queues don't get too long */
+> +	defer_count =3D skb_queue_len(&cc->deferred_tx_queue);
+> +	defer_count +=3D skb_queue_len(&cc->deferred_rx_queue);
+> +	if (defer_count >=3D CC33XX_RX_QUEUE_MAX_LEN)
+> +		cc33xx_flush_deferred_work(cc);
+> +	else
+> +		queue_work(cc->freezable_netstack_wq, &cc->netstack_work);
+
+[Severity: High]
+Can calling cc33xx_flush_deferred_work() directly here race with
+cc33xx_netstack_work() and violate mac80211's RX serialization contract?
+
+CPU0 (freezable_wq)                  CPU1 (freezable_netstack_wq)
+cc33xx_irq_work()                    cc33xx_netstack_work()
+  guard(mutex)(&cc->mutex)             cc33xx_flush_deferred_work()
+  cc33xx_rx()                            ieee80211_rx_ni()
+    cc33xx_rx_get_packet_data()
+      if (defer_count >=3D 256)
+        cc33xx_flush_deferred_work()
+          ieee80211_rx_ni()  <-- concurrent mac80211 RX
+
+Under heavy traffic, both workers dequeue from deferred_rx_queue and
+deferred_tx_queue at the same time and call ieee80211_rx_ni() and
+ieee80211_tx_status_ni() concurrently for the same ieee80211_hw.  mac80211
+forbids concurrent calls to these functions; doing so races on unlocked
+fragment reassembly state in ieee80211_reassemble_add() (risking SKB list
+corruption or out-of-bounds cache indexing) and CCMP PN replay tracking in
+ieee80211_crypto_ccmp_decrypt().  Running the flush synchronously here also
+holds cc->mutex across network-stack delivery, stalling hardware I/O and
+mac80211 control ops.
+
+[Severity: High]
+Can this queue_work() path and cc33xx_turn_off() trigger a use-after-free on
+cc->hw during device removal?
+
+CPU0                                 CPU1
+cc33xx_remove()
+  cc33xx_unregister_hw()
+  cc33xx_turn_off()
+    cc33xx_flush_deferred_work()
+      ieee80211_rx_ni()  <-- hw already unregistered
+    cancel_work_sync(&netstack_work)
+                                     cc33xx_irq_work()
+                                       cc33xx_rx_get_packet_data()
+                                         queue_work(..., &netstack_work)
+    cancel_work_sync(&irq_deferred_work)
+  cc33xx_free_hw()
+    destroy_workqueue(freezable_netstack_wq)
+      cc33xx_netstack_work()
+        ieee80211_rx_ni()  <-- use-after-free
+
+In main.c, cc33xx_remove() calls cc33xx_unregister_hw() before
+cc33xx_turn_off(), so cc33xx_flush_deferred_work() feeds frames into an
+already-unregistered ieee80211_hw.  Inside cc33xx_turn_off(),
+cancel_work_sync(&cc->netstack_work) also runs before
+cancel_work_sync(&cc->irq_deferred_work), allowing an in-flight
+cc33xx_irq_work() to re-queue netstack_work after it was cancelled.  Stoppi=
+ng
+IRQs and cancelling irq_deferred_work before netstack_work, and shutting do=
+wn
+RX before ieee80211_unregister_hw(), would avoid both races.
+
+[ ... ]
+
+> +	if (cc->partial_rx.status =3D=3D CURR_RX_START) {
+> +		WARN_ON(*raw_buffer_len < 2);
+> +		desc =3D (struct cc33xx_rx_descriptor *)raw_buffer_ptr;
+> +		cc->partial_rx.original_bytes =3D le16_to_cpu(desc->length);
+> +		cc->partial_rx.handled_bytes =3D 0;
+> +		cc->partial_rx.status =3D CURR_RX_DESC;
+> +
+> +		cc33xx_debug(cc->dev, DEBUG_RX, "rx frame. desc length 0x%x, alignment=
+ 0x%x, padding 0x%x\n",
+> +			     desc->length, desc->header_alignment, desc->pad_len);
+> +	}
+
+[Severity: Medium]
+Can a split RX descriptor cause an out-of-bounds read and corrupt
+cc->partial_rx.original_bytes here?
+
+WARN_ON(*raw_buffer_len < 2) does not stop execution.  If a transfer bounda=
+ry
+leaves 1 byte, desc->length reads 1 byte past the valid RX buffer into
+partial_rx.original_bytes, and cc33xx_rx_get_packet_descriptor() never
+reloads original_bytes from cc->partial_rx.desc.length after reassembly
+completes, permanently desynchronizing the RX stream.
+
+Even for larger split descriptors (*raw_buffer_len < 16), the debug print
+reads desc->header_alignment and desc->pad_len (up to offset 14) past the
+valid buffer when DEBUG_RX is enabled.  Deferring both the length read and
+the debug print until cc33xx_rx_get_packet_descriptor() finishes copying all
+16 bytes would avoid reading incomplete descriptors.
+
+[ ... ]
+
+> +int cc33xx_rx(struct cc33xx *cc, u8 *rx_buf_ptr, u16 rx_buf_len)
+> +{
+> +	u16 local_rx_buffer_len =3D rx_buf_len;
+> +	u16 pkt_offset =3D 0;
+> +	u16 consumed_bytes;
+> +	u16 prev_rx_buf_len;
+> +
+> +	/* Split data into separate packets */
+> +	while (local_rx_buffer_len > 0) {
+
+[Severity: High]
+Can cc33xx_rx() read tens of kilobytes past cc->aggr_buf if
+nab_rx_header->len is smaller than 8 or larger than the read transfer?
+
+cc33xx_rx() trusts rx_buf_len directly, while its caller in main.c computes
+it without bounds checking:
+
+drivers/net/wireless/ti/cc33xx/main.c:cc33xx_irq_work() {
 	...
-	if (WARN_ON(cc->result_length > res_len)) {
-		dev_err(cc->dev, "Error, insufficient response buffer\n");
-		return -EINVAL;
-	}
-
-	switch (id) {
-	case CMD_INTERROGATE:
-	case CMD_DEBUG_READ:
-	case CMD_TEST_MODE:
-	case CMD_BM_READ_DEVICE_INFO:
-		memcpy(buf + sizeof(struct nab_header), cc->command_result,
-		       cc->result_length);
-		break;
+	nab_rx_header =3D (struct nab_rx_header *)cc->aggr_buf;
+	rx_buf_len =3D le16_to_cpu(nab_rx_header->len) - 8;
+	if (rx_buf_len !=3D 0) {
+		rx_buf_ptr =3D (u8 *)cc->aggr_buf + sizeof(struct nab_rx_header);
+		cc33xx_rx(cc, rx_buf_ptr, rx_buf_len);
 	...
 }
 
-If firmware returns a cc->result_length in (res_len - 8, res_len], the
-check passes and memcpy() writes past the end of the allocated struct.
-Checking res_len >=3D sizeof(struct nab_header) and cc->result_length <=3D
-res_len - sizeof(struct nab_header) for these commands would prevent the
-overflow.
-
-[ ... ]
-
-> +int cc33xx_acx_beacon_filter_table(struct cc33xx *cc, struct cc33xx_vif =
-*wlvif)
-> +{
-> +	struct acx_beacon_filter_ie_table *ie_table __free(kfree) =3D NULL;
-> +	struct conf_bcn_filt_rule *r =3D &cc->conf.host_conf.conn.bcn_filt_ie0;
-> +	struct conf_bcn_filt_rule *itr_end;
-> +	int idx =3D 0;
-> +	int ret;
-> +	bool vendor_spec =3D false;
-> +
-> +	if (WARN_ON(cc->conf.host_conf.conn.bcn_filt_ie_count > CONF_MAX_BCN_FI=
-LT_IE_COUNT))
-> +		return -EINVAL;
-> +
-> +	itr_end =3D r + cc->conf.host_conf.conn.bcn_filt_ie_count;
-
-[Severity: Low]
-Does advancing r past bcn_filt_ie0 invoke undefined behavior when
-bcn_filt_ie_count > 1?
-
-In struct conf_conn_settings, bcn_filt_ie0 through bcn_filt_ie31 are
-individual scalar struct members rather than an array, so pointer
-arithmetic across them risks -Warray-bounds warnings or subobject-bounds
-issues.  Replacing them with an array bcn_filt_ie[CONF_MAX_BCN_FILT_IE_COUN=
-T]
-would avoid walking past a scalar member.
-
-[ ... ]
-
-> +	while (r < itr_end) {
-> +		ie_table->table[idx++] =3D r->ie;
-> +		ie_table->table[idx++] =3D r->rule;
-> +
-> +		/* only one vendor specific ie allowed */
-> +		if (r->ie =3D=3D WLAN_EID_VENDOR_SPECIFIC && !vendor_spec) {
-> +			/* for vendor specific rules configure the
-> +			 * additional fields
-> +			 */
-> +			memcpy(&ie_table->table[idx], r->oui,
-> +			       CONF_BCN_IE_OUI_LEN);
-> +			idx +=3D CONF_BCN_IE_OUI_LEN;
-> +			ie_table->table[idx++] =3D r->type;
-> +			memcpy(&ie_table->table[idx], r->version,
-> +			       CONF_BCN_IE_VER_LEN);
-> +			idx +=3D CONF_BCN_IE_VER_LEN;
-> +			vendor_spec =3D true;
-> +		}
-> +
-> +		ie_table->num_ie++;
-> +		r++;
-> +	}
-
-[Severity: Medium]
-Does this write a truncated IE 221 entry when cc33xx-conf.bin contains more
-than one WLAN_EID_VENDOR_SPECIFIC rule?
-
-When vendor_spec is already true, r->ie and r->rule are still written and
-ie_table->num_ie is still incremented, but the mandatory 6-byte OUI, type,
-and version fields are omitted, causing firmware to misparse the following
-entries as vendor-specific data.  Duplicate vendor-specific rules should be
-skipped before writing to ie_table->table[] and incrementing num_ie.
-
-[ ... ]
-
-> +int cc33xx_acx_statistics(struct cc33xx *cc, void *stats)
-> +{
-> +	int ret;
-> +
-> +	ret =3D cc33xx_cmd_interrogate(cc, ACX_STATISTICS, stats,
-> +				     sizeof(struct acx_header),
-> +				     sizeof(struct cc33xx_acx_statistics));
-
-[Severity: Low]
-Can cc33xx_acx_statistics() ever succeed with the current command buffer
-size?
-
-struct cc33xx_acx_statistics is 1104 bytes, while read_control_message()
-and struct cc33xx::command_result are capped at CC33XX_CMD_MAX_SIZE (896
-bytes), so a full firmware response would be rejected with -EIO and a
-command timeout.  Since cc33xx_acx_statistics() has no callers in the
-series, should this dead code be removed or its buffer size fixed?
-
-> +	if (ret < 0) {
-> +		dev_warn(cc->dev, "acx statistics failed: %d\n", ret);
-> +		return -ENOMEM;
-> +	}
-
-[Severity: Low]
-Should this return ret instead of -ENOMEM?  cc33xx_acx_statistics() does
-not allocate memory, so returning -ENOMEM discards the actual error from
-cc33xx_cmd_interrogate().
-
-[ ... ]
-
-> +	ret =3D cc33xx_cmd_configure_failsafe(cc, BA_SESSION_RX_SETUP_CFG,
-> +					    acx, sizeof(*acx),
-> +					    BIT(CMD_STATUS_NO_RX_BA_SESSION));
-> +	if (ret < 0) {
-> +		dev_warn(cc->dev, "acx ba receiver session failed: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	/* sometimes we can't start the session */
-> +	if (ret =3D=3D CMD_STATUS_NO_RX_BA_SESSION) {
-> +		dev_warn(cc->dev, "no fw rx ba on tid %d\n", tid_index);
-> +		return -EBUSY;
-> +	}
-
-[Severity: Medium]
-Can the CMD_STATUS_NO_RX_BA_SESSION branch ever be reached?
-
-cc33xx_cmd_configure_failsafe() calls __cc33xx_cmd_send() with res_len =3D =
-0,
-which returns CMD_STATUS_SUCCESS unconditionally without inspecting the
-firmware command-complete status in cc->command_result.  As a result, when
-firmware rejects an RX BA session, cc33xx_acx_set_ba_receiver_session()
-returns 0 instead of -EBUSY and cc33xx_op_ampdu_action() records the
-session as active in host state.
-
-[ ... ]
-
-> +	if (acx->tx_rate >=3D CONF_HW_RATE_INDEX_MCS0)
-> +		sinfo->txrate.mcs =3D acx->tx_rate - CONF_HW_RATE_INDEX_MCS0;
-> +	else
-> +		sinfo->txrate.legacy =3D cc33xx_idx_to_rate_100kbps[acx->tx_rate - 1];
-
-[Severity: Medium]
-Can this read out of bounds before cc33xx_idx_to_rate_100kbps[] if firmware
-reports acx->tx_rate =3D=3D 0?
-
-When acx->tx_rate is 0 (for example before any frame has been transmitted
-or on a short response leaving the kzalloc zero value), acx->tx_rate - 1
-evaluates to -1 and reads 2 bytes before the array.
-
-[Severity: Medium]
-Is acx->tx_rate missing a le16_to_cpu() conversion here?
-
-struct acx_preamble_and_tx_rate declares u16 tx_rate instead of __le16, so
-on big-endian hosts a little-endian legacy rate index like 1 is read as
-0x0100, taking the MCS branch and reporting a bogus TX bitrate to
-userspace.
-
-[ ... ]
-
-> +		memcpy(&field->pattern, filter->fields[i].pattern, field->len);
-> +		buf +=3D sizeof(struct cc33xx_rx_filter_field) - sizeof(u8 *);
-> +		buf +=3D field->len;
-
-[Severity: Medium]
-Will this memcpy() trigger a CONFIG_FORTIFY_SOURCE field-spanning write
-warning whenever a WoWLAN pattern is longer than sizeof(u8 *)?
-
-In struct cc33xx_rx_filter_field, pattern is a u8 * pointer rather than a
-flexible array member, while WoWLAN advertises patterns up to 91 bytes.
-Using a packed wire struct with a u8 pattern[] flexible array member (or
-copying to buf + offsetof(struct cc33xx_rx_filter_field, pattern)) would
-avoid tripping fortify_memcpy_chk().
-
-[ ... ]
-
-> +	cap_info =3D he_cap->he_cap_elem.phy_cap_info;
-> +	acx->nominal_packet_padding =3D (cap_info[8] & NOMINAL_PACKET_PADDING);
-
-[Severity: Medium]
-Should this read cap_info[9] instead of cap_info[8]?
-
-In include/linux/ieee80211-he.h, bits [7:6] (0xc0) of phy_cap_info[8] are
-IEEE80211_HE_PHY_CAP8_DCM_MAX_RU_MASK, whereas Nominal Packet Padding is
-in phy_cap_info[9] (IEEE80211_HE_PHY_CAP9_NOMINAL_PKT_PADDING_MASK).  This
-programs the peer's DCM Max RU bits as the HE packet extension duration on
-every 802.11ax association.  It also leaves the value unshifted rather than
-shifting right by IEEE80211_HE_PHY_CAP9_NOMINAL_PKT_PADDING_POS (6), which
-is worth checking against the firmware ABI.
-
-> diff --git a/drivers/net/wireless/ti/cc33xx/acx.h b/drivers/net/wireless/=
-ti/cc33xx/acx.h
-> new file mode 100644
-> index 0000000000000..43b6c4b16c574
-> --- /dev/null
-> +++ b/drivers/net/wireless/ti/cc33xx/acx.h
-
-[ ... ]
-
-> +struct cc33xx_roaming_stats {
-> +	s32 rssi_level;
-> +} __packed;
-
-[Severity: Medium]
-Should rssi_level here be __le32 (and tx_rate in struct
-acx_preamble_and_tx_rate be __le16) to match the other packed firmware
-response structures?
-
-Declaring wire-format fields with native-endian types breaks sparse
-endianness checks and produces byte-swapped values on big-endian hosts.
+If a bus glitch or hung firmware returns nab_rx_header->len < 8 (for example
+0), u16 rx_buf_len underflows to 65528..65535, bypassing the rx_buf_len =3D=
+=3D 0
+recovery path and causing cc33xx_rx() to parse well past the 32 KB
+cc->aggr_buf allocation.  The caller should validate nab_rx_header->len >=
+=3D 8
+and bound rx_buf_len against the actual read length and cc->aggr_buf_size.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203070906.1294=
-171-1-r-ramalingam@ti.com?part=3D6
+171-1-r-ramalingam@ti.com?part=3D10
