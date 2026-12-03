@@ -1,45 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305274;
-	b=rI4NytsHVPkijrBUemLJg1kuRWTu1o6iIQbWZKIuQlZx0GqJUmyUElNENNR5iI3y2DgT
-	 fSxhncukm165j7+fuNTvxdPVKjDkx1HjR6GS8xzaeRvaNfN/n4YrrAAZ3KFzhmhIT9btq
-	 nrh6tuFUpRTQbMdL7eeJdA/q15YhHqBT1XLff7B69hXIvRrMi0vtsljSMMeve0QGOxrIz
-	 GNBMg43HZIJHccmOUfTVmVaTPU2QSzxTNI89oceSJhTxTmBa4tuvwnrN5FH0n1D1wJAms
-	 2KOjhCcM8LlyV4WTKeMjTIrELGuFs3URJDfyEAbjUOQhQgEtuHI1eVNRXDywEGBWfOw==
+	t=1796305278;
+	b=Gv3Mz/vCl72lghOaWmKTP5rJeZxZ/hTNmOf58E/X40KCauSP+lBiRckaeXnN/XB2V+ZE
+	 xK/jZ1gpIK39AbzT9lfEy/27D6lwaJKExiUiChVeMnPaWKbZGEo6zs9kbxOJDca8Au2o+
+	 8Z9LwYnPeviZa39iOrSbBGN48pAE/Jk9LsPKRqWTALB1MXVrtSIaUSJ4C9u8gCfnG18Na
+	 vH65vwRfhpezTLVNVROh8MIiq0HxDc+q5K6PvXUPqigosaHjN9djWLFViUgx2ZP/0FUJx
+	 gz1OtPkj9gFUKfMtc033G7ryU4racWSyBDzzRhVbL3Yb9w/Ma9c+ZeYKHJYB8TiKvqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305274;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=6V1iqq0X9kPkJ74HWZyUiRl0qR3DRlrD9vZJp/bHbbs=;
-	b=KJV1qJu0XF3OqSaOJiZn4gWsN5/IE/+Db+YuEviyc8JoambQ+Pc6WkgVFSDa95LZOeUX
-	 bygqVD6e5iU574mkZE3UfN1OEN+CTvIcfrCxtDOn2EnRFfd0F2+LQK8XpgJa/6rgejQis
-	 RivCRMNzvL5LOcZN7NNDzTnlfBwXk+SkIHchueiC662FxdLQeZFErVH0mx6oswTxGsc7Z
-	 xpu4Aj/W+v9RLopR4OZmcQ5M5Ppk76NuwM8m85jPMj75VKEVgclo/wwE/7mt/tTx+64OL
-	 GYpxLsHYjH4Xh1VfXIWhyJ2diTV3ERStVund6S7ZSpN92ZLqT+Sx7txfnvUhAT4sWHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305278;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=cMqVqyoTPOSjUBM/EJoBiZ/y1ZVv6iSONbzGBQjxlwM=;
+	b=vvUFLXC7J9Nut9YnxSKk0UZwJUMaUc7PiA0lHQrKDZLSCUyyGnIuLEN+qHNsZUrnU5dq
+	 f9Quap4Caw4rj3ZjuJIwaODM6TBUtKNsoYKN+pfVpjSAKOQsw8jIp5takjs5LxXbEzd31
+	 TAbKEilbsU8Wj9Or8d7DWZ7lPPLGy+zqbCTqXiaS9WQscOs+x6KHbzaTGwPlOFYM0mFtb
+	 DxWUCkICXsdX79ydwzoJyeY7iHNwaSBnTQ69ZruYbgRQ570qxpok8KOi4X0om3dH/EsXM
+	 oYDL5TICJ2+EcXK4PXJRn/haAESwgaEbzuljNebeA+HB68liQUaUsCXFygqsQLq0QaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UETYOoQt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A651D606A332;
-	Thu,  3 Dec 2026 13:41:14 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=boHuoqOG;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2436606A686;
+	Thu,  3 Dec 2026 13:41:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2436606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UETYOoQt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B9651F000C1;
-	Thu,  3 Dec 2026 13:41:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305274;
-	bh=6V1iqq0X9kPkJ74HWZyUiRl0qR3DRlrD9vZJp/bHbbs=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=UETYOoQt0Eu5NXwqtk3a/AXLnsuMIAR00LKo4jspPlTFhWO4blc/6nu3g1iX05ltr
-	 yqJMAtGMcjot95ZooWVQxuiK6zwp1oFBt/BE3P1UB4sFAI2xxSpYc8wioc1lrnM47P
-	 dN61czHZS6p3jBMmUT/h1HqA/m0dSWz8z07ty8/rhyCuXHpXegQW6iPN9LLuzMiViA
-	 B6MrfXmljiEGu6aOsb1NJXqiM1LlBtvmMnW4xvktcpUeRK+B7Hm2vV5DLsOePwnBzN
-	 J1m47H9j2dtq6uQPcHSoA1chZ9XkHq3IESaJA7pUb1mnr/YcyDzkyUNuID+aWxAvbZ
-	 U4P3Wk2G3sxTw==
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=boHuoqOG
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4A2171682;
+	Thu,  3 Dec 2026 05:41:14 -0800 (PST)
+Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 768243F7D8;
+	Thu,  3 Dec 2026 05:41:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796305277; bh=tz2Mx0w0DvwU0ZojoaADaemIuXVVwgWXtvX7gR2q9bA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=boHuoqOG3gy75abqNpTuMxhQpnGHoiLRZ+6t89LwlQ+zN/QBC3fcF2W0lhublKAfk
+	 yDvkcrLyMnnbn6pLabzd6P3hUrhnUmPS46jdFpmv440c1538udaatWjfZ5eT599yFm
+	 UhW70/xvI23LBNlpPuQj9S5OtpZz+VAWcEfCYif8=
+From: Ahmed Tiba <ahmed.tiba@arm.com>
+Date: Thu, 03 Dec 2026 13:40:13 +0000
+Subject: [PATCH v8 08/22] efi/cper: include architecture ACPI declarations
+ directly
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,37 +58,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] dt-bindings: interrupt-controller: qcom,pdc:
- Document Seca PDC
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yadu M G <yadu.mg@oss.qualcomm.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <c0abcd9333f66bc8a61126bf450f808e69354fb3.1796214124.git.yadu.mg@oss.qualcomm.com>
-References: <c0abcd9333f66bc8a61126bf450f808e69354fb3.1796214124.git.yadu.mg@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 14:41:10 +0100
-Message-Id: <179630527077.127483.6572019673222177957.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-8-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, 
+ Hanjun Guo <guohanjun@huawei.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, 
+ Saket Dumbre <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, 
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, 
+ Mahesh J Salgaonkar <mahesh@linux.ibm.com>, 
+ Oliver O'Halloran <oohall@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Ahmed Tiba <ahmed.tiba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-edac@vger.kernel.org, 
+ linux-doc@vger.kernel.org, pawel.chmielewski@intel.com, 
+ rdunlap@infradead.org, justin.he@arm.com, David.Hu2@arm.com, 
+ Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com, 
+ maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com, 
+ sashiko-bot@kernel.org
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=1069;
+ i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
+ bh=tz2Mx0w0DvwU0ZojoaADaemIuXVVwgWXtvX7gR2q9bA=;
+ b=ES5IrT0ZeF8BVpw/IT9dsrnzaB66D2aLz8en5WF/fqFW09kZt8S9IYZ8QUwG3XwFNThl8ny+W
+ KZQ9ZylCLzpAO7j2l8KeeJJ8VISLzwV85hGb4K5ym9XZ5br2pP+Pkhl
+X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
+ pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-On 2026-12-02 17:52 +0530, Yadu M G wrote:
-> Add qcom,seca-pdc compatible string for the Power Domain Controller
-> in Qualcomm Seca SoC.
-> 
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-> ---
-> Seca is a Qualcomm automotive SoC.
-> 
-> The Seca SoC device tree using this compatible will be posted
-> separately, once the bindings are in place.
->
+cper-x86.c calls arch_apei_report_x86_error(), whose declaration is
+provided by asm/acpi.h. The declaration is currently available only through
+an indirect include when ACPI is enabled, which breaks configurations that
+build the CPER decoder without ACPI.
 
-Same questions.
+Include asm/acpi.h directly so the dependency is explicit and the decoder
+also builds in ACPI-disabled configurations.
 
-Best regards,
-Krzysztof
+Reported-by: sashiko-bot@kernel.org
+Link: https://sashiko.dev/#/patchset/20260708-topics-ahmtib01-ras_ffh_arm_internal_review-v7-0-8b3a85216cef%40arm.com?part=7
+Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+---
+ drivers/firmware/efi/cper-x86.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/firmware/efi/cper-x86.c b/drivers/firmware/efi/cper-x86.c
+index 3949d7b5e808..aa9388284e65 100644
+--- a/drivers/firmware/efi/cper-x86.c
++++ b/drivers/firmware/efi/cper-x86.c
+@@ -3,6 +3,7 @@
+ 
+ #include <linux/cper.h>
+ #include <linux/acpi.h>
++#include <asm/acpi.h>
+ 
+ /*
+  * We don't need a "CPER_IA" prefix since these are all locally defined.
 
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+2.43.0
+
