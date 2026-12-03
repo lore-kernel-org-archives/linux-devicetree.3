@@ -1,68 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311029;
-	b=5h8FfjChqjthITiwZ184VW2KQdor+gAJWDWUKqlthl8o9QrBXQc+tu8vK7qVhF8eBujR
-	 T+0VphImp3sPsuvj9tjfR4wxiT3adAd2rYS04Ot0s9lrXmOgdWWQpZAFRHWsVOCt3K1dt
-	 h4+otVWQ0jXgY4WFyMUGhbzVjRyVYrXP6K1R+XA3qAl1dw99CUPlrwve0sY+bcz6Wn+b8
-	 5Iv2zLe6l8r0Ay6JjAI00cFF407lIq4JESrc6xYz3H9iqoY8bgWtF1MJ8SJo7TckNRMNV
-	 a1bdlME6MUNsmpZRY6lIq/E+fxm2n0kyWYvoStMPAphClK5Hq6vCpDwBaqPFtJIQ4tA==
+	t=1796311230;
+	b=1RDPYzSd5HD7SBL0AlzLprXhw8MmRWP1ULY8AhHLmb3t3oTiUuAVcgn/uM0x8LFpyYh8
+	 nb19tSL0UsrJKeHdf+6BM9XHRvbC/O6Q9cM6mvyXwwRbXFijCtibIs1maTOK3GKXyPGgS
+	 I73mKitpIXXZRdff458mZtavaq+BiXnFNdfTYQH8WGpDPmjmgXznrtnzVZ5TyJ+VvFQI5
+	 GQrgvJ2H5c+ThqBdH7QiMDjoTtL1lGNc6VMwG/tpD+JDSPLyNRrmBT9o0UxKe2XXAFHxG
+	 tTpYDYkKpNNw9VprP8N8kh07yhZQXWKUt/G1QVYL09WLOUMlYR+Can3XDsvTcm25e1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311029;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:From:Content-Language:
-	 Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Q/Gf32SXsFxCctBmA2mOP8Wuv1OXgZuTKQe0PV5QKpM=;
-	b=V81niY2UyHLnUb5hFLWZw5T+8dqout6Oew1G4tRGAxO/IozrvGM9yLLFabkAAW/4k+db
-	 3pm1iegQNo3AkIBOqM05pkRczF5bU1ATMeta+VFhrvIocMj3fwotOuGowu5RJj82VpyUg
-	 jq2E0qL8VXGPWSnseWuUb5VQX2ljxBpSjzvIy3RsJbkbD6Egx/Oaf+AWRAm/zhC+i5IJv
-	 yEP9paJTb/F8cnpQor9v2xJjfgSkN1Dr3UKDewaHEW9OGKbCc2M5Y8y6HgXHnDiEIaPLB
-	 lnAMz4Z+mttpw0Muclfw6PyezWEsIpb6iF6ji9EEhfdX8OEAyyzjS6x8My97fryLDLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311230;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
+	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-ADIRuleOP-NewSCL:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=wZPvhpSGF2si797vxhQHiY/Y+DyJQtRWuZS0KR3RbjI=;
+	b=0wWxabwNZEQ10uwusqHlOAsvS/uHOfiavD7kcCwrGDWu1vL4I8LQENkNecfuj0L/Kdul
+	 4DN8XNYBbF0HSkUDKJh8ePr8d6rY0Ilqwr+uc7TRT67HD9S9LxqZIt/UQFjiCHOhukk2g
+	 uWcxBap9WWCJ0T9MvfQR2CwwpDA/HdajR08whpwat85W6IAEOWC12IQAmtorGBpUjIA/a
+	 o4SIgOcKYN2LqgNPr/EDbY4XtqhhCNfcimV2N/KKv9yPQMmdWu0tGnEueXN3qbQ64zDfX
+	 fJlcElB/APPLr7gtnCu36gt+ZL+oncJ9G34S3QaF9IFJOoVS1xFSdkvhIVCOnKI9I/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxyt1Zjm;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=aiokyWJn;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=Nxkx3cbg;
+	arc=none smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A8D606A32C;
-	Thu,  3 Dec 2026 15:17:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06A8D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B98606A33D;
+	Thu,  3 Dec 2026 15:20:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91B98606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxyt1Zjm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796311029; x=1827847029;
-  h=message-id:date:mime-version:subject:to:references:from:
-   in-reply-to:content-transfer-encoding;
-  bh=Q/Gf32SXsFxCctBmA2mOP8Wuv1OXgZuTKQe0PV5QKpM=;
-  b=nxyt1ZjmAcjG2L22Lvt0OKGfoMB6jMSh6dVTlO9tXybrkN4B5C15jd/f
-   8yYsc6c9egqlftGNI6S/gGPDtOwTc+o/RZdpMuhDH4gZsx4VthcFImdbo
-   sjvZsuqGlflLMHVlMHv5gpUnb4ZkOxKVqXC0wadiI75p8hqVn95Fqe+zq
-   r4YNORWVNHGe0rMyq3c9vmCU+hVO3k5/Cmf2a1tJTk+9UMLYEeVpduhdl
-   k1JatK89IJFH51PFUoLNOiOI4piLwuViLuSK0cpOGrrHCIbci69QendLb
-   O/swE3XS8d9fKIXGJfI/WUbJ9uXOFQicPPrDPQ8PNHpYiiK1KyMGKWCqT
-   A==;
-X-CSE-ConnectionGUID: cZIX50RJQcCxn4tlShxngQ==
-X-CSE-MsgGUID: qL1HA7RpS9Szl81KLay2yA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5247149"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5247149"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:17:08 -0800
-X-CSE-ConnectionGUID: WMRHFitwSxi+dX8wY+r/rA==
-X-CSE-MsgGUID: ZhrzaT6uSj2XNfhrXqfbEQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="14035165"
-Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.108.39]) ([10.125.108.39])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:17:03 -0800
-Message-ID: <c106be31-44cc-43c6-a7fb-0941ca52f7f1@intel.com>
-Date: Thu, 3 Dec 2026 07:17:02 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=aiokyWJn;
+	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=Nxkx3cbg
+Received: from pps.filterd (m0167088.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3EtPN2010760;
+	Thu, 3 Dec 2026 10:20:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	DKIM; bh=wZPvhpSGF2si797vxhQHiY/Y+DyJQtRWuZS0KR3RbjI=; b=aiokyWJ
+	n6Oj9CzCP1UPdFN0Z7bITkU2sI/kteNZyTPMm3plpywRe2oTykH4Yf26TXxEGDtg
+	rKkJUgJBWLenDGwGy1cl6hhCJH0uRr5WWQRNSxd0g7idF27NeqsuxhRUfguTZSVj
+	ON5hoAeLsg37L8nGXmLHM5z//uZnnP0Sy3Df2x8etMvpb6fLdt2UHGCBLhbCOt5z
+	lNgO6OtvBAvRt1oNTNYnKYT0ppujKg0QDw0o74vOKO1BRFnYPBKzwvxfPKcoxbkB
+	2ZQyRba4sos+vUQHzEhvsH3KgKiNjZxBFsAyseQPxrgqUEr1W7JCWtl8uOzA8ffG
+	gApxA6z445UYJwA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=wZPvh
+	pSGF2si797vxhQHiY/Y+DyJQtRWuZS0KR3RbjI=; b=Nxkx3cbgUIwtYQzv4zhJc
+	kz+OOfBFQEeDePLRQEZ1zrL2DOtpT45GFFLwdlCIngdLAZHnuDp7ugtiUKueKhpz
+	HnqGHKxGX2vaJIdbATuiGvDLDB+z19BICW2nzioilAIcRjfWAsePbA/eqaGxKM9b
+	I9tccIo5LERbRsMx6L/kamaWEFdgut/VxLWvljYZnLMMxDQWchwPEHglr09UQ23M
+	7AgEfEG3WtgwAk/lNyDmN7pvGOam/F6nNJKWNzCJXbXOYdvHRqNP6zc25uOLByq/
+	Eb5zo+Uc/a3By6Ha5azCvzQ9MNamcFxlPjU53Zodd9lUED//B+HKYNDAsgC3IHWh
+	g==
+Received: from nwd2mta3.analog.com ([137.71.173.56])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jac7a985v-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 10:20:09 -0500 (EST)
+Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
+	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6B3FK8fh057950
+	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 3 Dec 2026 10:20:08 -0500
+Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by ASHBMBX9.ad.analog.com
+ (10.64.17.10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
+ 2026 10:20:08 -0500
+Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx8.ad.analog.com
+ (10.64.17.5) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Thu, 3 Dec 2026 10:20:07 -0500
+Received: from HYB-e1y2fvUQ3cx.ad.analog.com (HYB-e1y2fvUQ3cx.ad.analog.com [10.44.3.64])
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B3FJrOk030373;
+	Thu, 3 Dec 2026 10:20:02 -0500
+From: Janani Sunil <janani.sunil@analog.com>
+Date: Thu, 3 Dec 2026 16:19:41 +0100
+Subject: [PATCH 01/18] dt-bindings: iio: adc: ad4170-4: Restrict AD4170-4
+ only properties
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,93 +93,188 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
-To: Krzysztof Kozlowski <krzk@kernel.org>,
- Daniel Golle <daniel@makrotopia.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Kees Cook <kees+treewide@kernel.org>, John Crispin <john@phrozen.org>,
- Songjun Wu <songjun.wu@linux.intel.com>, Yi xin Zhu <yzhu@maxlinear.com>,
- Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
- linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>
-References: <cover.1796234065.git.daniel@makrotopia.org>
- <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
- <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
- <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-ID: <20261203-ad419x-release-v1-1-18578ab50524@analog.com>
+References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
+In-Reply-To: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
+To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
+        =?utf-8?q?Nuno_S=C3=A1?=
+	<nuno.sa@analog.com>,
+        Michael Hennerich <Michael.Hennerich@analog.com>,
+        Jonathan Cameron <jic23@kernel.org>,
+        David Lechner <dlechner@baylibre.com>,
+        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof
+ Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Ana-Maria
+ Cusco <ana-maria.cusco@analog.com>
+CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux@analog.com>,
+        <devicetree@vger.kernel.org>, Janani Sunil <jananisunil.dev@gmail.com>,
+        Janani Sunil <janani.sunil@analog.com>,
+        Jonathan Cameron <jic23@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796311193; l=4230;
+ i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
+ bh=RsE1/MkGCgpCo6a53IXsGiVjsak/hvI2CpbCiNHhj84=;
+ b=X0PKvFTuOef30LZkVV9m6IvlWKZbdtLThK+gQsQQN2+m8fo7nsNi5mw49gZ7xqvn4naQkzE10
+ XdUrDpaKaFPCgYWf3yCErsn+wlP0zZPdqNS1O/XN5GZITUG+Y4ns5Nu
+X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
+ pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
+X-ADIRuleOP-NewSCL: Rule Triggered
+X-Authority-Analysis: v=2.4 cv=EvJHPicA c=1 sm=1 tr=0 ts=6b1188a9 cx=c_pps
+ a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=0sLvza09kfJOxVLZPwjg:22 a=uXIjobp8t2wMuQ0fPvqm:22 a=gAnH3GRIAAAA:8
+ a=Qyih8GyCSG-s2pXpmdYA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX+7ibmTAqCYIS
+ OfriH67O7jsKzLjRxRk7KzlaXssy4Yqs6T+23GslpKW3yWiYsfCC0C/K0ZZZvNylG9pbByACBtk
+ 0p506RPA+LhZEoRyHanvAmTmuj/H03STz5Q92JvxaoZdh0Ad661dXdOA9VEtwPbVzlWC2yjispK
+ kXPPkhynPL8l4qDQmHMQlGacZk+xLjsKEYplTYbVw/yNUNPjcAfunydDxcARNvBGW4YJyODnN11
+ PKFBNwhJjI0xXYttyHoUwdHT6HI9or6wkJXR3Azf0+jQPWCG+e41iDW+vPyAk3TEaZZhf2pGzXc
+ h/PqTToNi6+qMrxkDMezb5hfdqCJiIneko4qV5g6lnrmljflBRdi/+W1T+DNnfv2o7/YPw33N5V
+ /n880YqfYMcOzhSWr/GyWRJ9iclbF3PzsherSg/0N1YS3hIJDUmVKTuspORepvwHLjgQvSBOQr4
+ bJl13GWH7b0nUsKANSQ==
+X-Proofpoint-ORIG-GUID: VQSuu79qJzSlPXEnSajbPMdnB7jpSxhM
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfXxrHz5/pV/iOm
+ YtY5xcMkz2SNvYjLSb8CrsllWNrblNGglpb6MpahdkfKCrLNNSrxd90vIETR58Zqpsc5un32iCN
+ fqMqIHjLfBWgTVBl29Qf8afyzJDLRlt8UMhcgbmpLcJ20GHx1JiQ
+X-Proofpoint-GUID: VQSuu79qJzSlPXEnSajbPMdnB7jpSxhM
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_04,2026-12-03_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 adultscore=0
+ lowpriorityscore=0 spamscore=0 priorityscore=1501 clxscore=1015
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030061
 
-On 12/3/26 07:06, Krzysztof Kozlowski wrote:
->> Do you mean the SoC being the one that funnels the code upstream? Or
->> does that imply a different location in the kernel tree?
-> The first, SoC tree handling the patches.
+The binding also covers AD4190-4 and AD4195-4, which lack the integrated
+DAC, the XTAL1/XTAL2 pins and the third and fourth excitation current
+sources of AD4170-4. Gate all three on the compatible so only AD4170-4
+can select them.
 
-I'm fine with that in principle.
+AD4190-4 and AD4195-4 also cannot AC excite a bridge through their GPIO
+outputs, their CHOP_ADC AC excitation codes being reserved. Require both
+excitation pins and both nonzero excitation currents for AC excited
+bridges on those devices, so that chopping of the IOUT0 and IOUT1
+excitation currents remains the only AC excitation mode.
 
->> I honestly don't have a strong feeling about it either way. Grepping
->> shows only one other existing .dts file in arch/x86 and it's from 2010,
->> so ancient history:
->>
->> 	arch/x86/platform/ce4100/falconfalls.dts
-> Thanks for pointing this - it should be moved to the same place, e.g.
-> arch/x86/boot/dts... or this code here should be moved to
-> arch/x86/platform/. The first option is however more common across
-> entire kernel.
+Fixes: 1b3cee41235b ("dt-bindings: iio: adc: Add AD4170-4")
+Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+---
+ .../devicetree/bindings/iio/adc/adi,ad4170-4.yaml  | 81 ++++++++++++++++++++--
+ 1 file changed, 75 insertions(+), 6 deletions(-)
 
-Are we asking Daniel to move it, and then basically follow the pattern
-that X86_INTEL_CE uses?
+diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
+index da93213d12d4..ef5ca2ed8210 100644
+--- a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
++++ b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
+@@ -134,17 +134,86 @@ properties:
+       maximum: 8
+ 
+ allOf:
+-  # Some devices don't have integrated DAC
++  # Only AD4170-4 has an integrated DAC. On the other devices, the DAC output is
++  # not routed to the multiplexer either, making mux input number 20 reserved.
+   - if:
+       properties:
+         compatible:
+-          contains:
+-            enum:
+-              - adi,ad4190-4
+-              - adi,ad4195-4
++          not:
++            contains:
++              const: adi,ad4170-4
+     then:
+       properties:
+         ldac-gpios: false
++      patternProperties:
++        "^channel@[0-9a-f]$":
++          properties:
++            diff-channels:
++              items:
++                anyOf:
++                  - maximum: 19
++                  - minimum: 21
++
++  # Only AD4170-4 can be clocked by an external crystal. The other devices
++  # have no XTAL1 and XTAL2 pins.
++  - if:
++      properties:
++        compatible:
++          not:
++            contains:
++              const: adi,ad4170-4
++    then:
++      properties:
++        clock-names:
++          const: ext-clk
++
++  # AD4170-4 has four excitation current sources. The other devices have two.
++  - if:
++      properties:
++        compatible:
++          not:
++            contains:
++              const: adi,ad4170-4
++    then:
++      patternProperties:
++        "^channel@[0-9a-f]$":
++          properties:
++            adi,excitation-pin-2: false
++            adi,excitation-pin-3: false
++            adi,excitation-current-2-microamp: false
++            adi,excitation-current-3-microamp: false
++
++  # Only AD4170-4 can AC excite a bridge with its GPIO outputs. On the other
++  # devices, an AC excited bridge needs chopped excitation currents on IOUT0
++  # and IOUT1, which must be nonzero. The driver also requires them to be equal.
++  - if:
++      properties:
++        compatible:
++          not:
++            contains:
++              const: adi,ad4170-4
++    then:
++      patternProperties:
++        "^channel@[0-9a-f]$":
++          if:
++            properties:
++              adi,sensor-type:
++                contains:
++                  const: weighscale
++            required:
++              - adi,sensor-type
++              - adi,excitation-ac
++          then:
++            required:
++              - adi,excitation-pin-0
++              - adi,excitation-pin-1
++              - adi,excitation-current-0-microamp
++              - adi,excitation-current-1-microamp
++            properties:
++              adi,excitation-current-0-microamp:
++                minimum: 1
++              adi,excitation-current-1-microamp:
++                minimum: 1
+ 
+   # Require to specify the interrupt pin when using interrupts
+   - if:
+@@ -198,7 +267,7 @@ patternProperties:
+           17: Internal temperature sensor
+           18: (AVDD-AVSS)/5
+           19: (IOVDD-DGND)/5
+-          20: DAC output
++          20: DAC output (AD4170-4 only)
+           21: ALDO
+           22: DLDO
+           23: AVSS
+
+-- 
+2.43.0
+
