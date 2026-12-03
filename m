@@ -1,45 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306312;
-	b=br0EYLPatTBB8QDlWMX7RJfEYcKfzx52dpQWU24T7rr/+XPrzgAWOw0PmvmvbQr4QeHT
-	 kRQU1scxQYjgdlPdspIOWKs4NKekz3zZXz9wnAGuvd7B+FG+QCbC38DIjlztb6o5Jql/8
-	 2QWvmu5hIYfHX32VodzKqQ61feQY50ZFuGYf5aif9li7uVjNC1JlhUN7Bbbt0Mb08v9cq
-	 zBn4yXDpdZ6aCUG1/ldHPV/KolToLZqSrjQsC30m+8zt9umK7n+BdfLLjSD1fwLTwggoN
-	 4YNSvanxT07z5z78egIyzslQZzaiMdrZbs7ox82CnHlZjh3CjiswRWrw27IHnnihKPQ==
+	t=1796306336;
+	b=ua+YX5xGJCU13ru0NzDCL/fwyA+arJKEIhWjyMDBzhzLueoVbxnXoI5bytyrYMWhqICL
+	 HD23TKejLBw2LX7VOsZfuRVMN8p7X6drOh3L2iljgt15RqG/5nPsveWvvcNfLFh+izdUG
+	 3uNHX4AO0bhSNKeaAgGWmtOOC/CENhCNtGgC1p2s2rkQckIvbY88CxAvi0xYXXK6dehXH
+	 PRQusEJbuLwfopXECj6B1rRGvtKhZSdXs6IwAV9VjqftmZmjz1Ip89UXkpPY0mGTUHh7b
+	 O4ccLn4qAnOLKqshC+4ZexYAEmMGsoio7a8pxF7JJCrUm0tA9XIvg99WQWY0IdYpurA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306312;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=ML4jMAvFOwjYtBifr8VoLG0AWlI26LRpDb/e/qDk1Fw=;
-	b=tzBh7K13/X4QZkcCqTEBi5Ohi8BlBHLCTs6vvkZzp/QOLukBPPJpGJ96zHiFlr+fvVMQ
-	 WVPhKTILmEfSVZy6P/6ODbthCzaOAoFDcyfbMenp/D6dhcDJ/pgHcmdk0TBDMCgtTnPPg
-	 R37cTlUwv3p5zsi6HB+O2qBdptTsc4/102t+bD1llEZdcrEMqkOBvEsOq/FiLPnFi3A6C
-	 NeonLsdGL651n6BbxZpeJu3NJ2YfBpqX4W0erjr4QCwCqO34Yvk2/+KDVrHKPLLEdDVyI
-	 n5AcwlC929r4Ujx8huO/utUjXS7Au18qOwgfNael4QP28VYfNlRexPDOEdT0S77bfJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306336;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=qOhbs9tAHq5ildNiJTC//Cn5+NohDu4IYupzqwA3A6k=;
+	b=FRhjK8WBLbS1VhMsEjkxzd3/Jp5F4NkUGoTEN4RYi6utmy1cfu7cPw0uBkfxFgnJH+By
+	 qDJgdUToae4YF4M1RdNOvrAFca9rUkXBXO/9CFkJq4mfPOYMSipQE5xT74BSW3u3XENK3
+	 9UMx/Pw+kBWu0lOZkhUCJQwkuWVu9iTeXMRX7PbiNMnEGi8lSKK/B3Ny2T+jfPPinNmOq
+	 qUEUgQz/BkGEMYv9iecqrzJKHCz6fkFBATyUi1WwHL4hGx+sGO7DfHjUT/izv0fpTeA4A
+	 L3l9vOScGqhX7m2ehnZbOsM2CHMr8u/wd4gm7ogWsnBp+QNt375dYBhR06oFXzlP0gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvqsujUs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1rV3dyV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3313606A322;
-	Thu,  3 Dec 2026 13:58:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72EFC606A322;
+	Thu,  3 Dec 2026 13:58:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvqsujUs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF94C1F000C1;
-	Thu,  3 Dec 2026 13:58:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1rV3dyV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D067D1F00893;
+	Thu,  3 Dec 2026 13:58:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796306311;
-	bh=ML4jMAvFOwjYtBifr8VoLG0AWlI26LRpDb/e/qDk1Fw=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=QvqsujUsmcYeeArgX1YncOZdPWuF6LiW68EMevLCwjTmHWHbSBJFPnkF2UHgPkAnq
-	 X6kw0AZw5K4wrMPCSBcpTzqUKza1i4r2eLcdAxYNaMPwdee12yDX4FDPjFuvwtxuOq
-	 xY86x3G1i1Tx7zIrGGJQ54VX+UyQxDQWNoqQV5DvhGde/EnHtAULjU9tiep/cKh+tc
-	 MUQhlo6s/kXpdjPTB+6yVc0sJkRyN2ta1ReNG5PvAdq5so0E/hn8rEVK+/swlpy1u1
-	 UzfLakOW+CZlvuRBD84M6Zv9CATXw3k/h+fg8Ob8rsTNPgGEcZV7V2oTT2oBwlNmHg
-	 EISdeYpa4WJag==
+	s=k20260515; t=1796306336;
+	bh=qOhbs9tAHq5ildNiJTC//Cn5+NohDu4IYupzqwA3A6k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=j1rV3dyVBP5IpMibb11X9SET713BzGGFHgupbvpHepJvnY8mk9gXWbS3011M4sHkj
+	 1Cu1m3jmly0ilSOb/aXanUtFSpppmOt/vr0J4oHQt2lfTrA2soImD7pPh+6Svw3kIj
+	 dSQbl20rCvtne3+9nHOqlyO+0GwqBlpfT5CgWq9rTxAycIf6yoZlGWus0zQ3e5zOis
+	 97qadm7qIQLuz0MeyUjpNffzda4MJZ8OzR8RQmawx4tNBAF4uQug4jvYy6wMEkyc37
+	 nyPqs4ISFNZMq7z6mJvPpDEKE5dTQAC8Fe/u1bm3y2pnPhekQum599glIwAXBnMDyq
+	 KZIHaNLGrR84w==
+Message-ID: <sashiko-outbox-247907@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 05/22] ACPI: APEI: GHES: apply read-acknowledge masks
+ directly
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ahmed Tiba" <ahmed.tiba@arm.com>
+Cc: linux-cxl@vger.kernel.org, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-5-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+ <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-5-157aac88560b@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 13:58:55 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -48,56 +60,54 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/2] dt-bindings: cache: qcom,llcc: document the LLCC
- on Seca
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261130-seca-llcc-v1-1-c44750b05f34@oss.qualcomm.com>
-References: <20261130-seca-llcc-v1-0-c44750b05f34@oss.qualcomm.com>
- <20261130-seca-llcc-v1-1-c44750b05f34@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 14:58:27 +0100
-Message-Id: <179630630797.127483.15554865989425074560.b4-reply@b4>
-X-Mailer: b4 0.17-dev
 
-On 2026-11-30 16:25 +0100, Bartosz Golaszewski wrote:
-> The LLCC on Qualcomm Seca has eight banks and the broadcast OR and AND
-> regions, the register layout already described for X1E80100. Add the
-> compatible to that list.
-> 
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/cache/qcom,llcc.yaml | 2 ++
->  1 file changed, 2 insertions(+)
-> 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ACPI: APEI: false apei_read()/apei_write() bit_offset claim
+  in commit log
+- [Low] ACPI: APEI: GHES: missing Fixes trailer for ghes_ack_error() fix
+--
 
-Please organize your patches per patchsets targetting the same
-subsystem. This is qcom-soc, so should not be sent separately from other
-qcom-soc patches.
+commit af58a14d28e306fe12ab5084c99fd989085fdb05
+Author: Ahmed Tiba <ahmed.tiba@arm.com>
 
+> ACPI: APEI: GHES: apply read-acknowledge masks directly
+>
+> apei_read() and apei_write() operate on the value described by the Generic
+> Address Structure and already account for its bit offset. Shifting the
+> GHESv2 Read Ack Preserve and Write masks by that offset a second time can
+> modify the wrong bits and fail to acknowledge an error source.
 
-> diff --git a/Documentation/devicetree/bindings/cache/qcom,llcc.yaml b/Documentation/devicetree/bindings/cache/qcom,llcc.yaml
-> index 3efe68b08d58a112cac2a1e7a669208b2dc98a44..eca0741a02b938806580b77c9db83d1097dd0201 100644
-> --- a/Documentation/devicetree/bindings/cache/qcom,llcc.yaml
-> +++ b/Documentation/devicetree/bindings/cache/qcom,llcc.yaml
-> @@ -40,6 +40,7 @@ properties:
->            - qcom,sc8280xp-llcc
->            - qcom,sdm670-llcc
->            - qcom,sdm845-llcc
-> +          - qcom,seca-llcc
+[Severity: Medium]
+Is this description of apei_read() and apei_write() accurate?
 
-Same confusion about naming, though.
+Neither function shifts by reg->bit_offset: apei_check_gar() only checks
+that bit_width + bit_offset fits within access_bit_width, and apei_read()
+and apei_write() perform raw unshifted reads and writes.  Callers that need
+bit_offset shifting do it themselves, as in __apei_exec_read_register().
 
-Best regards,
-Krzysztof
+Removing the shifts in ghes_ack_error() therefore ignores
+read_ack_register.bit_offset completely rather than removing a duplicate
+shift.  This misdocuments the apei_read()/apei_write() contract and hides
+that read_ack_register.bit_offset is no longer applied.
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Applying read_ack_preserve and read_ack_write directly matches ACPI
+full-register mask semantics (as in pcc_chan_reg_read_modify_write()), so
+the commit message could state that rationale instead.
+
+> Apply the firmware-provided masks directly to the value returned by
+> apei_read().
+>
+> Reported-by: sashiko-bot@kernel.org
+> Link: https://sashiko.dev/#/message/20260617141511.F13231F000E9%40smtp.ke=
+rnel.org
+> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+
+[Severity: Low]
+This looks like a bug fix for ghes_ack_error().  Should this include:
+
+  Fixes: 42aa56044662 ("acpi: apei: read ack upon ghes record consumption")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-topics-ahm=
+tib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com?part=3D5
