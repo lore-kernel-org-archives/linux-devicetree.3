@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300881;
-	b=nzw3zNNGmHVA42jS1bzwyfue3wPqI/0kKO48IFy6ACAFmKlvzeLScG+uvdDlsQ5ODDPP
-	 7IzAp2B5ikRh5TpjmIoiwobKYZtJ9YVyw3jitsZFM8LXtO49v/ZJjL24awevMpMtNHTPj
-	 jZuUZvslpOmylCkM/gTC2BC3ezox7fGXhuXbIKAP1pjm3CiF4H9RnfK/JxEjuXaDAjdrw
-	 31zNrnP6tzUi9SmV/szt0fdcSWDwgLCVlKOvF7uqwxNDmp3NnFt4frfuqjV2tFRjrvGl+
-	 pIkhTGmGdgO5ckhRfJkwSTvEryh9Jo73nVFry7d34e0xyY2Q9HNZeprMUkroPuCLmyA==
+	t=1796301348;
+	b=jywIRiKD2qB0S8RZ8crB/AGEk9zJugomgGcMXcPOC8GZ4fjNT4qfFmHgdGsK2eegDCio
+	 p3UIk7QXqlzEc1oYcy+aCseRe2T6oRAE5yzr9WtYmLSkMwwXIb0qIyTiPBAxSJrh77vMg
+	 ms7Q99PVyVbPSqpqBWeK7t74iJc7/Jux9yAJ1zwnoSlqth9hFAkCnB8m/SAIMzfjttKqR
+	 Z+skYv23gHjVcZ0o9OQJM3H5mfSZNgrcHXzoGzdQRIkNr1amIBl1YTcHlr4azjmxJrxNF
+	 TjaC6Td4YllIfpI3N6sXfjMi6YWgfu+S9ltl+MseMezbOBBl9vTY8JfZ964A7fP57wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300881;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=++lUyMFZhcHeUhIqKHyDNvzeCdAtxQQF4ZVVfTe5mB4=;
-	b=GcHN+jmGgEZh6O2040ZJCe+nNqFH679Jtg0vDu5St2/6Gi0oPnlgHubE3sjYIIzBCbBe
-	 vx3CkVkzPaEjwl3d4udf+pCp88IS/MDFCQgldlYSXLYQ3LFjQjFv6atxhlGpe84ryK2Xq
-	 3U1/DJfB+ALBDbSZEhdvzDnZEWmd5huiGLYfod+rXegJB0pR5EsMfhvORXYuX7aF5IJXJ
-	 f/YFw+Xaf6xN6IhwYUpqRWzxdYA7arUAM7KdbD82hajpfGH5E85jsvb8w9u9myeC2Cmlb
-	 MYpSSA27L8modqGKArqNcUpM4/Q8GUpDrtBCkKKUmykMtb3JAvs1GPlx3/VOQBd/u9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301348;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=uGTwJCBNimK+2iN1hCO/no1imIFwwtkHIpnXSf0M7Qc=;
+	b=2TJr/ZkUhQSea0MMU2cbE8cBqM+ntsWBfqVbJanGP22UXJPbUeeX9aT1k7ACAFQTQOAd
+	 N6NMNFqc5l5ntOWjd2QBxcraf7KTNyOGcaxgFDIx+3yQszKNKogWFdFthh+FrUj26NRPv
+	 PJ7z/vCyZHARQdnneo2TujqXYy4TUGwVryrS9nPCVb8V2Ji4Z76I1xrk09spbUYfnSKnQ
+	 AzOw3gkdBsHeLoDar5UXlZDzvgQu7DOWyxyRpKHzxnYJQTjrBC7UeA19Nw5iaHkgjoocH
+	 HKNJNIZqvOWeBBrFQ5n6RCO+AJ8726lwmza+FEF1yUWw4uM4aih6WbstUBtLVqMWjqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMI4uVwI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lIgvyMYE;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fwIAHH+r;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C55606A32D
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 12:28:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5917E606A32D
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 12:35:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5917E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMI4uVwI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B21FB1F00893;
-	Thu,  3 Dec 2026 12:28:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300880;
-	bh=++lUyMFZhcHeUhIqKHyDNvzeCdAtxQQF4ZVVfTe5mB4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TMI4uVwIxuuaVmelUOJ7TGNdHqope/R6Qv6DWTu5nJQoLtCDy9DRPLT3RR5w0FTtH
-	 +1fPgosOhtiuIyMCRdmioBR9gIzBLhA+Z1RvkwBUQ+o5xoyVGQXc+5OdCN75Dlyt5I
-	 sHqhfpq/Z5i37Js8x2Pa0tO6I6wnNYgtilCx8DNH0XLm75Ah+QyPVKa7WNXAhWWTxj
-	 SEA+NNi9uj+Y1WKGZweY6J7SF77y0by8dnUp6GjwsaaW1Ije5ueE/iIfXqp2OkZHBU
-	 nfvDCBdv5Q07lEsWrsAnCBgTQuyMXFpXrUgijvJCN3OKx51HddTOIJ+M9NhA30D73Z
-	 Hv/sTFSNJDVOA==
-Message-ID: <sashiko-outbox-247723@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/4] thermal/drivers/mediatek: Add efuse calibration
- support for mobile SoCs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ben Grisdale" <bengris32@protonmail.ch>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-mt6797-thermal-support-v1-1-19595fe11814@protonmail.ch>
-References: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
- <20261203-mt6797-thermal-support-v1-1-19595fe11814@protonmail.ch>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 12:28:00 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lIgvyMYE;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fwIAHH+r
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AGYYG192170
+	for <devicetree@vger.kernel.org>; Thu, 3 Dec 2026 12:35:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	uGTwJCBNimK+2iN1hCO/no1imIFwwtkHIpnXSf0M7Qc=; b=lIgvyMYEZGYEVJGe
+	LMx2bTDT6Yl2IVDc8GmOP+CPqD/Vxvh8oRFd+vxCCf2+p/54joiByPx3ZtuWt0YF
+	oKhmXiGkhKdAjR0JSFOnwbESpjV/k5Ij7/Llc7i041aBFqTuokdyzTmBIlz8JrBK
+	kBjLYO0xW9Dj47ZCUQ1wgF0q/TQswJJDXp5EISPA72mOkNkf2NlgiDLlVbYVpV9C
+	kwAPpu5kB0fpYDFI6BhMbLl9wKrQc7tnikJrLzys2uCkTtDGjQA0jnk0TcEoYKV8
+	BUX+b3YkcPif7MU/udMkZLaJkNUhtJJ5KmV6T0WAatIeMPtowCgzRiRZ9XRXsV87
+	kOatjA==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb6cnrku4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 12:35:47 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f14314e32eso34407195ad.1
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 04:35:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796301346; x=1796906146; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uGTwJCBNimK+2iN1hCO/no1imIFwwtkHIpnXSf0M7Qc=;
+        b=fwIAHH+rz1vtBuFLmvLlKfJVKarYPD8IrEOVrqgb/Sr2hnnPSiFAd7u2mXN/4Y+/ur
+         e+z3VXBQhOtXDddaVfVD1SQLmnoJfj4RkeWx+NwhAzS436OrEN4MzUnwWkYFkec8k2Av
+         WecspPUmxQSUX05b4/cLSBP1JxkJGft3X4c+Lb14wH4PCHCq8ZXEut65O+uxhccjuSv/
+         TfC3rTUcn/sr3AovrQJ4pk/pjRN0I9Np4C1MOjYEiz1KBSvtgfHUj3DFjgxaIybHrVVS
+         HDy3sIjDCnBEmsCzOVqRPCNnHK89ltygSfg/rzeJRH26dKofhuAuck3YgDM9V9VY0Pm+
+         qONw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796301346; x=1796906146;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uGTwJCBNimK+2iN1hCO/no1imIFwwtkHIpnXSf0M7Qc=;
+        b=AYnz21MEg4GU5cx5Kn7hkNtS5Is6GJp2JryY31HNvj/MGZZbUWciZwDvk4baxExVGj
+         rPU36QkPgDcMAqqbzt9CmR+gXlzYPww4aXwn+dUb3gctlrFOQUDyfIlNb91kgsW8ElTP
+         lT/gxcdmjmN1Akj3C8Kd8VloC3bVXeaoDgAAhxdJvEF2aXSChsRSpTJ6oTksuMO6zL6W
+         dAFfS8SGMWsb8TXTuLIC8VEBN9jV3VIj80tUGy8qjo55+qk9CC85E61XGpTRIQa91/e8
+         XJnuM9P4mQfQQkRCKxPuu8BOz1Z9OZ9NBL39kj5tyacp1XAo1lOhEv0UYyAtsT4qEVEj
+         FnQw==
+X-Forwarded-Encrypted: i=1; AL+hErEBEJaRtGtDTb4sqs4jx8lV2/qu1YtGF2C58Ri2zSFTfWRxOuVHNI5o93nbvigz5rzGyKnTDxpUAw35@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZYvYU9o2VcOBvyQEXbGuv8sc1/QXW3teBsjoiMbCCOm5vok4r
+	0ArQEIFPYf61Mnei210sTy6zDkVSAb8fscuw9Mi8U+c8HI+AbJptosgxgkfn1xwga1QqYCKgRTr
+	v7uffZD2eJk2PNkyCC/b4ipNkLkfzPieTAY0cCE5PXFOTuc27uS+TWMT6Uy9n5i2N
+X-Gm-Gg: AZFdTZfva4+cwDA26axqTr/kqPGZ4K8ThHkxtSE6MDiJSY5fzTljPrLEOTTVNPiv2zu
+	pgariYyG+6NLInuJ6wbrjMnjnerarWSvTnbXnELvm7k+I8NHEkkIE7HYuo57JJde8vdOoZ+ptD0
+	eU82whS4XU2JovzVg7aeKYkv+Mf/1dfOq9/oxdNWvETV7Kos3lB2I3ZVBhzP8nnu/17STE04OrG
+	UbG0HHBAD41n3A9wucBVh/qaCSdg+42VA4jpuD9hNLwCNnWN9rDsEE/uEgHcG4RIucJQItp0YtO
+	FiU3QU9canL4N35McsiIq9gTBEmTu9GZIjd9girxBhCQO3u5sDd5XIUW7mD8Q8dU/8zUD77L1LF
+	17zoo3SjnknnK0GFE4xNei7KgBwXs5zwhwgx2lf5Ul2t1GQGcPOOWyiZprrAOSvxx2y1DuAIozU
+	Y=
+X-Received: by 2002:a17:902:dac1:b0:2ef:f819:3aa1 with SMTP id d9443c01a7336-2f03f1f0a26mr488296705ad.56.1796301346008;
+        Thu, 03 Dec 2026 04:35:46 -0800 (PST)
+X-Received: by 2002:a17:902:dac1:b0:2ef:f819:3aa1 with SMTP id d9443c01a7336-2f03f1f0a26mr488296405ad.56.1796301345513;
+        Thu, 03 Dec 2026 04:35:45 -0800 (PST)
+Received: from [10.206.111.19] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f04a49cfffsm210992395ad.46.2026.12.03.04.35.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 04:35:44 -0800 (PST)
+Message-ID: <21a0c63f-991a-4fa7-9ca6-ac078b7efd95@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 18:05:38 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,161 +115,85 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] arm64: dts: qcom: Reserve hypervisor-owned memory on
+ Qualcomm Hawi and Maili
+To: Yijie Yang <yijie.yang@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+        Jingyi Wang <jingyi.wang@oss.qualcomm.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+        Tony Jose <tjose@qti.qualcomm.com>
+References: <20261202-b4-qcom-gunyah-hyp-reserved-memory-v1-0-c8c894a2ef68@oss.qualcomm.com>
+ <3eba4e2d-a005-45e4-b85e-3efc5da19efd@oss.qualcomm.com>
+Content-Language: en-US
+From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+In-Reply-To: <3eba4e2d-a005-45e4-b85e-3efc5da19efd@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: zmARrO35EQ7QpglGqtRsFqC_YhWDCQru
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1MCBTYWx0ZWRfX3Vh8TT3yHmnG
+ xtFyLTQL0okJLj+RWYMMz9ITlxg79hoUXkOlH/Lpv2Qs9vzOZUubEkXfAwSBaGgiZdy7yilvGEV
+ /PjewZ46Fwz1l9lPoG6PEnUAZjwmZWI=
+X-Authority-Analysis: v=2.4 cv=drBOmFg4 c=1 sm=1 tr=0 ts=6b116223 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=VwQbUJbxAAAA:8 a=hD80L64hAAAA:8 a=TB2GziMnbc-peSqWYvIA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1MCBTYWx0ZWRfX0l/gVAc9pE4l
+ 3Eu791lKYhb2ZvSM2zaxRMaGm31DoFxn0cSKHORWIc/TGqvu9PArbc09SF5aHdHcNSID6h1po4I
+ nzbTnIpoCpY7Z1OCr6V/CCFfhWaZwmmIJjzcuENaTFgtWekjm4tKHYUtQG2CUXqFuefzNHsj0U2
+ U59ate88ARx09QfDhTJ+tGeN49yUlXqn20K06NWKmsrEwoyw8Ip311ScYha7asCmLgWFP9dMAHK
+ mqcwiRmI2msKI8dBFlD2E/vLVwenbFHeQZ8QWkcsAYLrXaa7t2dY+fiU1hZPc8ISAiJyXuTCBbA
+ 68S58YzlRnp3XHAlopcBdCMEzuVPfUJ7aLq52EvCGt6n1Al71Ok7qS+Efsf1MWVanf5rVazN/Wb
+ So8BPjeKmBso+7HZL9AuzhsgQb2vsOnux2ju1ZtrTioh7sdHWfYQgNBwbPUkRIHCUa0kuPd+Jfo
+ ZxXBLlcajmZd9Hd04rQ==
+X-Proofpoint-GUID: zmARrO35EQ7QpglGqtRsFqC_YhWDCQru
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 adultscore=0 malwarescore=0 bulkscore=0 spamscore=0
+ suspectscore=0 clxscore=1015 priorityscore=1501 lowpriorityscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030050
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] thermal: mediatek: negative signed left shift in
-  raw_to_mcelsius_v1_5()
-- [Medium] thermal: mediatek: raw =3D=3D 0 returns 0 mC in
-  raw_to_mcelsius_v1_5()
-- [Low] thermal: mediatek: duplicated efuse logic in
-  mtk_thermal_extract_efuse_v1_5()
---
 
-commit c3dd11d0a97055e44df1e363ad510a84e28f5420
-Author: Ben Grisdale <bengris32@protonmail.ch>
 
-thermal/drivers/mediatek: Add efuse calibration support for mobile SoCs
+On 03-12-2026 07:53, Yijie Yang wrote:
+>> These faults are caused by the kernel inadvertently accessing
+>> hypervisor-owned memory that is not properly marked as reserved.
+>>
+>> Add the missing carveouts on both platforms.
+> 
+> I'd rather not add the hypervisor region (0x80000000–0x80dfffff) to the kernel DT. The firmware owns that region and already describes it. UEFI leaves it out of its memory map, so a kernel booted through UEFI (EFI stub / UKI) never uses it.
+> 
+> The crash only happens on the legacy ABL boot path, because ABL builds /memory from the RAM partition table and ignores UEFI's memory map. A copy in the DT would also need updating whenever the firmware layout changes.
+> 
+> The same crash pattern is discussed upstream here:
+> https://lore.kernel.org/linux-devicetree/29cfb3a7-81c2-4c52-913b-cf72e19ff0d8@samsung.com/
+> 
+> I suggest we boot the kernel through UEFI instead.
 
-This commit adds MTK_THERMAL_V1_5 support to the MediaTek AUXADC thermal
-driver for mobile SoCs, including efuse calibration extraction with
-ADC_OE and a corresponding raw-to-millicelsius conversion helper.
+Thanks for the explanation.
 
-Link: https://github.com/helio-x20/linux/blob/helio-x20/drivers/misc/mediat=
-ek/thermal/mt6797/src/mtk_tc.c#L326-L659 [1]
-Link: https://github.com/NotKit/kernel-4.4-alps/blob/master/drivers/misc/me=
-diatek/thermal/mt6757/src/mtk_tc.c#L257-L570 [2]
-Link: https://github.com/LineageOS/android_kernel_xiaomi_mt6768/blob/lineag=
-e-24.0/drivers/misc/mediatek/thermal/mt6768/src/mtk_tc.c#L280-L643 [3]
-Link: https://github.com/LineageOS/android_kernel_xiaomi_mt6768/blob/lineag=
-e-24.0/drivers/misc/mediatek/thermal/mt6873/src/mtk_tc.c#L212-L584 [4]
+I agree that we should not duplicate the hypervisor-owned region in the
+kernel DT if firmware already owns and describes it. I was hitting this
+only with the legacy ABL boot path, where /memory is built from the RAM
+partition table and the region still appears usable to Linux.
 
-> diff --git a/drivers/thermal/mediatek/auxadc_thermal.c b/drivers/thermal/=
-mediatek/auxadc_thermal.c
-> index 434f856c0f045..5b116cbb0af95 100644
-> --- a/drivers/thermal/mediatek/auxadc_thermal.c
-> +++ b/drivers/thermal/mediatek/auxadc_thermal.c
+I will use the UEFI boot path.
+-- 
+Regards,
+Nihal Kumar Gupta
 
-[ ... ]
-
-> @@ -724,6 +731,37 @@ static int raw_to_mcelsius_v1(struct mtk_thermal *mt=
-, int sensno, s32 raw)
->  	return mt->degc_cali * 500 - tmp;
->  }
-> =20
-> +static int raw_to_mcelsius_v1_5(struct mtk_thermal *mt, int sensno, s32 =
-raw)
-> +{
-> +	s32 format_1;
-> +	s32 format_2;
-> +	s32 g_oe;
-> +	s32 g_gain;
-> +	s32 g_x_roomt;
-> +	s32 tmp;
-> +
-> +	if (raw =3D=3D 0)
-> +		return 0;
-
-[Severity: Medium]
-Should raw =3D=3D 0 return THERMAL_TEMP_INVALID here instead of 0?
-
-Before the first AUXADC conversion completes after controller init, the
-TEMP_MSR register can read 0.  Since mtk_thermal_temp_is_valid() accepts
-[-20000, 150000], returning 0 passes validation and reports a bogus 0 C
-temperature instead of THERMAL_TEMP_INVALID.
-
-> +
-> +	raw &=3D 0xfff;
-> +	g_gain =3D 10000 + (((mt->adc_ge - 512) * 10000) >> 12);
-> +	g_oe =3D mt->adc_oe - 512;
-> +	format_1 =3D mt->vts[sensno] + 3350 - g_oe;
-> +	format_2 =3D (mt->degc_cali * 10) >> 1;
-> +	g_x_roomt =3D (((format_1 * 10000) >> 12) * 10000) / g_gain;
-> +
-> +	tmp =3D (((((raw - g_oe) * 10000) >> 12) * 10000) / g_gain) - g_x_roomt;
-> +	tmp =3D tmp * 15 / 18;
-> +
-> +	if (mt->o_slope_sign =3D=3D 0)
-> +		tmp =3D (tmp * 1000) / (mt->conf->cali_val + mt->o_slope * 10);
-> +	else
-> +		tmp =3D (tmp * 1000) / (mt->conf->cali_val - mt->o_slope * 10);
-> +
-> +	tmp =3D tmp - (tmp << 1);
-> +	return (format_2 + tmp) * 100;
-> +}
-
-[Severity: Medium]
-Can tmp << 1 left-shift a negative signed s32 here?
-
-Because raw decreases as temperature rises, tmp is negative on every
-reading above degc_cali / 2 (around 20 C with defaults).  Left-shifting a
-negative signed integer is C11 undefined behavior and triggers
-CONFIG_UBSAN_SHIFT splats (or a trap under CONFIG_UBSAN_TRAP).
-
-Returning (format_2 - tmp) * 100, as raw_to_mcelsius_v2() does, avoids
-the shift.
-
-[ ... ]
-
-> @@ -1034,6 +1073,50 @@ static int mtk_thermal_extract_efuse_v1(struct mtk=
-_thermal *mt, u32 *buf)
->  	return 0;
->  }
-> =20
-> +static int mtk_thermal_extract_efuse_v1_5(struct mtk_thermal *mt, u32 *b=
-uf)
-> +{
-> +	int i;
-> +
-> +	if (!(buf[0] & CALIB_BUF0_VALID_V1))
-> +		return -EINVAL;
-> +
-> +	mt->adc_ge =3D CALIB_BUF1_ADC_GE_V1(buf[1]);
-> +	mt->adc_oe =3D CALIB_BUF1_ADC_OE_V1_5(buf[1]);
-> +
-> +	for (i =3D 0; i < mt->conf->num_sensors; i++) {
-> +		switch (mt->conf->vts_index[i]) {
-> +		case VTS1:
-> +			mt->vts[VTS1] =3D CALIB_BUF0_VTS_TS1_V1(buf[0]);
-> +			break;
-> +		case VTS2:
-> +			mt->vts[VTS2] =3D CALIB_BUF0_VTS_TS2_V1(buf[0]);
-> +			break;
-> +		case VTS3:
-> +			mt->vts[VTS3] =3D CALIB_BUF1_VTS_TS3_V1(buf[1]);
-> +			break;
-> +		case VTS4:
-> +			mt->vts[VTS4] =3D CALIB_BUF2_VTS_TS4_V1(buf[2]);
-> +			break;
-> +		case VTS5:
-> +			mt->vts[VTS5] =3D CALIB_BUF2_VTS_TS5_V1(buf[2]);
-> +			break;
-> +		case VTSABB:
-> +			mt->vts[VTSABB] =3D
-> +				CALIB_BUF2_VTS_TSABB_V1(buf[2]);
-> +			break;
-> +		default:
-> +			break;
-> +		}
-> +	}
-> +
-> +	mt->degc_cali =3D CALIB_BUF0_DEGC_CALI_V1(buf[0]);
-> +	mt->o_slope_sign =3D CALIB_BUF0_O_SLOPE_SIGN_V1(buf[0]);
-> +	if (CALIB_BUF1_ID_V1(buf[1]))
-> +		mt->o_slope =3D CALIB_BUF0_O_SLOPE_V1(buf[0]);
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Could this share the common efuse decoding with
-mtk_thermal_extract_efuse_v1()?
-
-The validity check, adc_ge, degc_cali, and the VTS extraction loop are
-identical between V1 and V1_5, differing only in adc_oe and o_slope
-handling.  Sharing the common decoding or branching on mt->conf->version
-in mtk_thermal_extract_efuse_v1() would avoid maintaining two copies.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-mt6797-the=
-rmal-support-v1-0-19595fe11814@protonmail.ch?part=3D1
