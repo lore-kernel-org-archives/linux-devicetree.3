@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319229;
-	b=CVHeoUv6sxoCVdyZq8WrlfCpLYDra9Ycmu7iixtKEz/2aeXUqVbp5ZbtDsKATcT8jSPK
-	 KC/evoUAocDyJ3hqFYF9Kropd2f4jIbzOmWgwy9H0LOOsETwB+oOj3x6wWV6jZ5GIMU0V
-	 uZrXMoUVTofxQu4pLbFXh3f6BTdoCEcMaI5DTrX5iHFbzryWpafbYHW5BUpPW2RqU+2AA
-	 S5ANAmhaS3JdOYoLxHQZOlrN7CZXxf9eoBFXco8zsz2VjlprjQ4rBw+wCjJZy0f6qDxNf
-	 ux++jynTUfGxax/IHG77Lkw3r0fH7HswoFm1dlDqUjaGOlBPvFvUlIrlL63cCRF5uwg==
+	t=1796319695;
+	b=UYf+LnRGgdmcw/ASElusZRPKDEjShbRNfYTRaICE28+OfbBc3IQpnjeHNmLw+fhkYMBK
+	 feeV+3xsrjB1OB53tho687jOgHYV6Cvq7t/FiwTPOtZuTeel+JXa7CQ4+YO4G1xA6yGTh
+	 s9rtQISsj3Lv/deEvwxNmbolHTIvmAFa+advwTWc6yzZHzZBHyzgTkrsGk4qLts0EirRj
+	 97c0ilDkQb5fkgswdGKMh8b4lD5J1fpFk/k+XZbx4dUV1tXKvQndMUm/1p/0uwERHmtaI
+	 XJAXZulRozrps2xA9LV6ZWMWRFrf+9GUaww0SVjO4NnjvCuJXqnb/zoKsiYJPRppnfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319229;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=yr0+dAfBrAXY9xHeu/d5N/Ay+1nJUk3Hdi3ssROvC9c=;
-	b=337EZQcbIcEEJQq6IRElBt4EPrEwAcbjFi3/Ynb78SrHt407NKV+Q9n9QhPcuWkafzS1
-	 XkJEVQymaXt2/j8wIDPbWai1G89RG8iv0L6Z7LlhIeMAy27fje0wFYr6B2i3fzjaSJjsI
-	 oE283j9md2467aqo3XH/LJP7CS9nJAbbf0yKs4VzFUOhBWHnD6AOS+vWSG7QAAoKPdOWp
-	 rByBUAM67E/qycGEE4HhnubMcMtIF9KuqC/5qBjTHdFQHhoy5FDJBFWX987r7v+KAaHvs
-	 sB0UGV0itqkS3nev8KRyHIG7tj/0MFoD8avhLoHMED5QyWRw7xrNNjtZpsZnMRkUIGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319695;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=PAp30Pb/GGyiNavgzAsv+okewedKrvj8CTL694q69ik=;
+	b=E79ycvC9+j2i/F7E49Mn0pxmR9RpJMZSVPjg5x7ESS1mD2hfxheOIStRq1dr/xg4tCRU
+	 1T381Dmpcy9GaiumEseerKTShqMBdqezvxLYDIu89URC5gt1Kxyu2Hbk5MUC+Ip4N/Obr
+	 r08mrPEjt7guqrvkH1waOMdlxHMzY4lvr/BaS2dmG/8p1mODTDSahGg1suYn8kybaLO0c
+	 2shimJ6i1vfSdYfHyAfBcKtQgtCQtVu80kjHALB28W8SCUoVAV/rLmPw+eBqk9qnZ2APJ
+	 fiMCOzHLTp+CkdYJxK6JOWSHI8aoWO/oM+YOLQrIr3JSkZmOSx9NY7NrLyi3kqtG3vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=be0tPDI0;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cW+zTNqP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7B260A2617;
-	Thu,  3 Dec 2026 17:33:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF7B260A2617
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 260BE606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 17:41:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=be0tPDI0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796319228; x=1827855228;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=yr0+dAfBrAXY9xHeu/d5N/Ay+1nJUk3Hdi3ssROvC9c=;
-  b=be0tPDI0wRlckrZLbkxxOBZWIKjiife6gNnn96vw3qIwih1JHF54bIDn
-   ijnBxkMtN3H/wYli6BtnXD2q/Us9uQMiSDNMyfGd9AxCOlQ6v+K68ZyKs
-   Z/sYX2NtJ2jvOyHpXx6ammqTwXePHrEGxc3gq9+YEsWxpZmzhbCKOne5O
-   z+z0mPHp+nwwY7Rq/z5nOpDNtHSsZj7vbxL1+3hXzgtE+bjvnBdDi/bK1
-   dfET1Lwohq/K598Sp6FGL8uC7xgYrHkJ5pQ+hs/XHSOv5kdmWGR05atrG
-   70B1mEB9FXo9JUlZqFU7sRj5NS2ipKylJJLAQeXUQnBuZE6BnrrvFazQv
-   g==;
-X-CSE-ConnectionGUID: pJt06AvvQ7urHv0tPAXH2w==
-X-CSE-MsgGUID: 6PYCtyAoROetW1QXdYixJQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5335830"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5335830"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:33:48 -0800
-X-CSE-ConnectionGUID: nefg2j7mRi2Siv5aTOczwA==
-X-CSE-MsgGUID: bbZfLdtGSW+rjmGdVqOaDQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14144719"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:33:45 -0800
-Date: Thu, 3 Dec 2026 19:33:42 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux@analog.com,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Subject: Re: [PATCH v2 10/11] iio: adc: ad7793: drop burnout current support
-Message-ID: <axGn9jBhSObLqB5P@ashevche-desk.local>
-References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
- <20261202-iio-adi-legacy-platdata-v2-10-0fd64abe73f4@analog.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cW+zTNqP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88E271F00893;
+	Thu,  3 Dec 2026 17:41:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796319694;
+	bh=PAp30Pb/GGyiNavgzAsv+okewedKrvj8CTL694q69ik=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cW+zTNqP3BboBYAOSKEH7b8IGFbXbolu5Ua+KHd3VO5RoPciAG7gZ7BXxLtUftBoV
+	 7Cn+cAj27YRMenD9WViL3qz7LlmsKp6d2TmZIvNVbiRKc5IIaHVZQ/CGnP0dtcE8Rj
+	 5gDHCRdykUwqizkoAu4QvAUxXCh5++huIWCDVWgXQraP45aCP7y4yPT/TSuBuGbMBt
+	 c42ym9qXoxr4TVl7E9bgeYle0baOEc7lmd2BHR89P129a9FURX8msARROldRFfrqdB
+	 8aNj28Ix+CBLChxPbBjaEZBWvRY9iJMX7G5yg+HKBuuB1h3sadHItI4aUMrxFz9O1F
+	 wwXcn03zuJ7Cg==
+Message-ID: <sashiko-outbox-248282@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v13 07/15] net: ethernet: oa_tc6: Support for
+ hardware timestamp
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Selvamani Rajagopal" <Selvamani.Rajagopal@onsemi.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261202-s2500-mac-phy-support-v13-7-a2908fad2693@onsemi.com>
+References: <20261202-s2500-mac-phy-support-v13-0-a2908fad2693@onsemi.com>
+ <20261202-s2500-mac-phy-support-v13-7-a2908fad2693@onsemi.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 17:41:34 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,28 +60,148 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202-iio-adi-legacy-platdata-v2-10-0fd64abe73f4@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 02, 2026 at 05:05:42PM +0000, Nuno Sá wrote:
-> The burnout current sources are meant for diagnostics, to check that an
-> external transducer is still operational before taking measurements.
-> The datasheet asks for them to be turned off during normal operation,
-> so having them always enabled through the configuration is not a
-> sensible option.
-> 
-> Drop it ahead of the firmware support. The burnout currents can be
-> exposed through a proper interface later if there's interest.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] net: oa_tc6: unacknowledged TTSC bits wedge TX timestamping
+  and config
+- [Low] net: oa_tc6: unrestored INT_MASK0 on error in
+  oa_tc6_set_hwtstamp_settings()
+--
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+commit 078fad3eca6f074ed57b3296cfaf9ae956614687
+Author: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
--- 
-With Best Regards,
-Andy Shevchenko
+net: ethernet: oa_tc6: Support for hardware timestamp
 
+This commit adds hardware timestamping and PTP clock registration helpers to
+the OPEN Alliance TC6 10BASE-T1x MAC-PHY framework.
 
+> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c b/drivers/net/ethe=
+rnet/oa_tc6/oa_tc6_main.c
+> index 341d13c97f91f..3bb274d0f647d 100644
+> --- a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
+[ ... ]
+> @@ -49,6 +62,222 @@ static int oa_tc6_get_parity(u32 p)
+[ ... ]
+> +/* Pause new timestamp requests while an off request is pending. */
+> +static void oa_tc6_req_tx_hwtstamp(struct oa_tc6 *tc6, struct sk_buff *s=
+kb)
+> +{
+> +	u8 tsc;
+> +
+> +	lockdep_assert_held(&tc6->tx_skb_lock);
+> +
+> +	if (!skb || !(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP))
+> +		return;
+> +
+> +	if (tc6->ts_cfg.tx_type !=3D HWTSTAMP_TX_ON ||
+> +	    (tc6->ts_cfg_req &&
+> +	     tc6->ts_cfg_new.tx_type !=3D HWTSTAMP_TX_ON))
+> +		return;
+> +
+> +	tsc =3D tc6->ttsc_current_id;
+> +	if ((tc6->ttsc_pending | tc6->ttsc_held) &
+> +	    BIT(tsc - OA_TC6_TTSCA_REG_ID)) {
+> +		tc6->tx_hwtstamp_err++;
+> +		return;
+> +	}
+> +
+> +	tc6->ttsc_pending |=3D BIT(tsc - OA_TC6_TTSCA_REG_ID);
+> +	tc6->ttsc_current_id =3D oa_tc6_next_tsc(tsc);
+> +	oa_tc6_tsinfo_tx(skb)->tsc =3D tsc;
+> +	skb_shinfo(skb)->tx_flags |=3D SKBTX_IN_PROGRESS;
+> +}
+[ ... ]
+> +static void oa_tc6_cleanup_tx_tstamp_skbs(struct oa_tc6 *tc6, bool hold)
+> +{
+> +	struct sk_buff *skb, *tmp;
+> +
+> +	spin_lock_bh(&tc6->tx_skb_lock);
+> +	list_for_each_entry_safe(skb, tmp, &tc6->ttsc_skb_list, list) {
+> +		list_del(&skb->list);
+> +		dev_kfree_skb(skb);
+> +
+> +		/* The frame was transmitted, only its timestamp is lost. */
+> +		tc6->tx_hwtstamp_lost++;
+> +	}
+> +
+> +	/* A frame still being sent can also produce a capture after close. */
+> +	if (hold)
+> +		tc6->ttsc_held |=3D tc6->ttsc_pending;
+> +	tc6->ttsc_pending =3D 0;
+> +	spin_unlock_bh(&tc6->tx_skb_lock);
+> +}
+
+[Severity: Medium]
+Can an unacknowledged bit in tc6->ttsc_pending or tc6->ttsc_held permanently
+wedge TX timestamping and block disabling HWTSTAMP_TX_ON?
+
+The MAC-PHY asserts OA_TC6_STATUS0_TTSCAx only when a frame is transmitted
+onto the medium, whereas TX chunks are transferred over SPI into the MAC-PHY
+FIFO whenever TX credits are available.  When the interface is brought down,
+the vendor driver's ndo_stop disables the MAC transmitter and stops the PHY
+before NETDEV_DOWN runs oa_tc6_netdev_event() ->
+oa_tc6_cleanup_tx_tstamp_skbs(tc6, true), so any timestamped frame still
+buffered in the MAC-PHY FIFO (for example awaiting carrier or a PLCA transm=
+it
+opportunity) never produces a capture interrupt and its bit stays set in
+tc6->ttsc_held.
+
+Once a single capture bit is stuck, oa_tc6_req_tx_hwtstamp() returns early
+when tc6->ttsc_current_id reaches that register without advancing
+tc6->ttsc_current_id to try the other two registers, so every subsequent
+SKBTX_HW_TSTAMP packet is sent without a timestamp.  In addition,
+oa_tc6_hwtstamp_req_process() waits for !(tc6->ttsc_pending | tc6->ttsc_hel=
+d)
+before turning TX timestamping off, causing oa_tc6_hwtstamp_set() with
+HWTSTAMP_TX_OFF to fail with -ETIMEDOUT.
+
+Two related paths can also leave tc6->ttsc_held bits stuck:
+oa_tc6_netdev_event() leaves tc6->ongoing_tx_skb in flight when latching
+tc6->ttsc_pending into tc6->ttsc_held, and oa_tc6_cleanup_ongoing_tx_skb()
+only clears tc6->ttsc_pending if that partially sent multi-chunk skb is lat=
+er
+aborted; and oa_tc6_set_hwtstamp_settings() writes OA_TC6_REG_STATUS0 to
+clear pending TTSCA bits in hardware without clearing the corresponding bits
+in tc6->ttsc_held.
+
+> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c b/drivers/net/et=
+hernet/oa_tc6/oa_tc6_tstamp.c
+> new file mode 100644
+> index 0000000000000..1806aa81a2852
+> --- /dev/null
+> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c
+[ ... ]
+> @@ -0,0 +1,302 @@
+[ ... ]
+> +	ret =3D oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, irqm);
+> +	if (ret) {
+> +		dev_err(&tc6->spi->dev, "failed to write IRQM register\n");
+> +		return ret;
+> +	}
+> +
+> +	ret =3D oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0, cfg0);
+> +	if (ret) {
+> +		dev_err(&tc6->spi->dev, "failed to write CFG0 register\n");
+> +		return ret;
+> +	}
+> +	spin_lock_bh(&tc6->tx_skb_lock);
+> +	tc6->ts_cfg =3D *ts_cfg;
+> +	spin_unlock_bh(&tc6->tx_skb_lock);
+
+[Severity: Low]
+If writing OA_TC6_REG_CONFIG0 fails after OA_TC6_REG_INT_MASK0 has been
+updated, does this leave hardware interrupt masking out of sync with
+tc6->ts_cfg?
+
+When transitioning from HWTSTAMP_TX_ON to HWTSTAMP_TX_OFF, a failure on the
+OA_TC6_REG_CONFIG0 write leaves OA_TC6_INT_MASK0_TTSCA_MASK masked in
+hardware while tc6->ts_cfg.tx_type remains HWTSTAMP_TX_ON, so
+oa_tc6_req_tx_hwtstamp() and oa_tc6_queue_tx_tstamp_skb() continue claiming
+capture registers and queuing TX skbs whose capture interrupts are masked.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-s2500-mac-=
+phy-support-v13-0-a2908fad2693@onsemi.com?part=3D7
