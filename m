@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284106;
-	b=znOe9BeAnnF2zU90W8O7hnWBu6D2cDjDXO4eQ1soNk6zeR5YCDvEOmbIg1txUv/T29IZ
-	 v56EHcdE4ZLyh6pafanwZZikWxdpukSCDc8hfmZPWGnymqzCkW8Ux73xC7DoXnJ+H4W7Y
-	 v/Lyx1aeG+MMYEhz4jAZ6U+3WX+OgpxNKbR5YLpeVknR4rJTxm/HM5zXnNeN4UY7RKPfY
-	 VdsWNUAdzQiXxmzyiv2IvRzl++c4sp+saI21b7KKeJgh8ov92u9+z293FUFf2x6qQ8oSf
-	 uFDsghe9Hi0LBsiORby8wIhINTakt5l9wL9fEl3tSpHqfKXpBP9LIKLVrYQtftv9kJQ==
+	t=1796284261;
+	b=JaV9D325RVK9cAXN/uWinbwFBQq5XpxAw9yf9fHb+kwe+CiglJFCQqNP3wBbCUKXbsMP
+	 jPbBvEyQB9u9DV928QyRqNZZHmOFm4WphxFvVSib3lcsMc2bnKZVgrIDaBZoPV85W/u1g
+	 7XReYfhks5Z1SKy0QjetiEyB1FgNj5cb9YPrnfBMszvOlGKJP+/TayJpVjDfb0XwduTzn
+	 0IJcvnR2J9+udaEq3EkZxx2eFxqiBWiCtME9S0Z68hR+CPYA8v3PV94VVsIwIRZhdvDte
+	 INBEFGGXsrT50KE8+Ol2aS9T+0AUXzfrGqPR/m8smSoeiqZiztd9fvlvwlVp1m7uP1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284261;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=L0mjjl18aLB5RrHOZW3NG4uhcKcnp9cZBIAWg4IUtGE=;
-	b=vUUu8VPer2PkBPJeV+IVcpoOxMGISB45ZWkAt84PFCHDMKsPic5Ca+ZqCwROv5x4fWDB
-	 Vc3PcV0tSkLt8N0+5+93i5tHDVWC0jXsPP7KQeQDDb7hLGPezUybMNbRqMJj5IQFqoTPa
-	 2/mVbWVHCuqJ5Lmpx50hZAshtOA8tQ8mCtb194p6gWWfZS88uX2+qH1tNrWKysGdR149W
-	 ezsCvJo92H7uRVQ/DQ3JydmLiD77p4MRpuX1h42NnS25Z5FwZo70lEU7z1dWV/VLwKX/g
-	 q8hd31V+V3VhU9k3qBdJ5pkeJRq9QA+9sTM3K5x1p6IskmTdtZ9s/ktEpSFAxm1Ekxw==
+	bh=rasZ1yHD1Vc6hXjo/fiISY6YDCL7n3DWrtzK2EU0TfI=;
+	b=D3ScW86+4folzkhnIuc7+Fr6EDJ/x/bVheIPm90lXkpJL3+krbrDHoKaRHKvkqgM0JqX
+	 PpVe9CRTPamfvKpQRhO4DqllqD1GO4fQFpb7/RazYsA+ya3JO/fYhAaK1orWpYuDjR6qr
+	 DGbQq8QBdWBHuLcT9J2aV+RpNpu3RoS1MH8qvHNei1WPv/14TCfA7w2+l+qOVLSnAKXWX
+	 9zMJkpa4qan2PwXMdmElKnD4IHvmly7/I9+As4YLN2HDGomq0gMs+fa6dRebzne2hGEKG
+	 HnsIqH0hVYacS2tGpV1o3TEKsbaiQT7z7ojZ55gE/UmV9V8X9MN1NoSjbelM5+uSbiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcXGoZAL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKqhJZiI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3194F606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 07:48:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52DDB606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 07:51:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcXGoZAL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D33F41F00893;
-	Thu,  3 Dec 2026 07:48:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKqhJZiI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC20A1F000C1;
+	Thu,  3 Dec 2026 07:51:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796284106;
-	bh=L0mjjl18aLB5RrHOZW3NG4uhcKcnp9cZBIAWg4IUtGE=;
+	s=k20260515; t=1796284261;
+	bh=rasZ1yHD1Vc6hXjo/fiISY6YDCL7n3DWrtzK2EU0TfI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kcXGoZALMtexAvMuAAE3XYJa8OQS93m2KrNf1Pnl89bWlbG9Z8bzi0cUpWSxruJeG
-	 bkiGt6ZdXQ6H1iR896PiqWopidLG3ftqG4JV1b1DsBIcDj2i2O60Qf7LB5Go3hhfPn
-	 Atrn5TvJlE6pyadRG2v13eHFojaFBt/JeyiHVoqEFpHRQirDc6NhxpOi255kSk3tkF
-	 8OlMLRp8SJLTHTm23Wf8iuTrALYdimCJ1djH/BdmhGTmE7OCRF6WhRJoKJTZq6nrul
-	 XAsQp//sPxESVT+Z+fkPKV6wzMYhHCyvKJxV5xNDzXN2EW/Xf/47s5MlSlbH652uN8
-	 JNVZzAQL5tTWw==
-Message-ID: <sashiko-outbox-247323@kernel.org>
+	b=mKqhJZiIruf6sPkjv4TQCnTQN4xArguzPkvuSeVG74emgfYRMlBtDj3ngXGXzARgy
+	 I4z2uAECfCYZa06y6LlaKIIEQp4uSfyqP6ugjwcS5Es/fnCDotwFIccsiHGeB5wRIU
+	 uP7vdm6pfK+469bMjTUDiY58SzMSDv0p92i3OcR9ecITyJvfYEdj7MbBlQHUFoRt68
+	 xlrod2QQfwmRPV3uhhxGFsl78i3zEGX7V8xxwWzqNnR+Sutq6Jvo23wPhk4sPkdJm6
+	 CyJfj8vctiXCy0UI+Qqk++mAHyc49y9CyGgAPLChivyvbC3rvwttHxUnAG4DceKWsy
+	 s6Up5LDJe4vsg==
+Message-ID: <sashiko-outbox-247326@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 16/17] wifi: cc33xx: Add testmode.c, testmode.h
+Subject: Re: [PATCH v6 14/17] wifi: cc33xx: Add conf.h
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ramesh Ramalingam" <r-ramalingam@ti.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203070906.1294171-17-r-ramalingam@ti.com>
+In-Reply-To: <20261203070906.1294171-15-r-ramalingam@ti.com>
 References: <20261203070906.1294171-1-r-ramalingam@ti.com>
- <20261203070906.1294171-17-r-ramalingam@ti.com>
+ <20261203070906.1294171-15-r-ramalingam@ti.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 07:48:25 +0000
+Date: Thu, 03 Dec 2026 07:50:57 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,382 +60,283 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 14 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [High] wifi: cc33xx: OOB write by nab_header size in
-  __cc33xx_cmd_send()
-- [High] wifi: cc33xx: broken PLT state transitions in
-  cc33xx_plt_start()/stop()
-- [Medium] wifi: cc33xx: NLA_U32 IE ID read with nla_get_u8() in
-  testmode
-- [Medium] wifi: cc33xx: missing data length and alignment checks in
-  testmode
-- [Medium] wifi: cc33xx: in-place mutation of netlink SKB payload in
-  testmode
-- [Medium] wifi: cc33xx: missing state check and recovery sync in
-  testmode
-- [Medium] wifi: cc33xx: transceiver role leak on error in
-  cc33xx_plt_init()
-- [Medium] wifi: cc33xx: unsafe init_completion() re-init in
-  __cc33xx_cmd_send()
-- [Medium] wifi: cc33xx: cc33xx_tm_detect_fem() returns unpopulated
-  cc->fem_manuf
-- [Medium] wifi: cc33xx: PLT_FEM_DETECT re-entry leaks role and stops
-  active PLT
-- [Medium] wifi: cc33xx: PLT state race between cc33xx_tm_cmd() and
-  cc33xx_unregister_hw()
-- [Low] wifi: cc33xx: nla_parse_deprecated() and non-const policy in
-  testmode.c
-- [Low] wifi: cc33xx: testmode.h missing mac80211.h include or struct
-  declarations
-- [Low] wifi: cc33xx: split __free(kfree) declaration in
-  cc33xx_tm_cmd_interrogate()
+- [High] wifi: cc33xx: slab out-of-bounds read past cc->cmd_buf in
+  send_buffer()
+- [Medium] wifi: cc33xx: host-endian payload fields in little-endian
+  cc33xx_conf_file
+- [Medium] wifi: cc33xx: unrolled scalar fields in conf.h cause OOB
+  pointer arithmetic
+- [Medium] wifi: cc33xx: out-of-bounds read in cc33xx_acx_get_tx_rate()
+  when tx_rate is 0
+- [Medium] wifi: cc33xx: cc33xx_init_ieee80211() unconditionally
+  overwrites he_enable
+- [Medium] wifi: cc33xx: cc33xx_ini_bin_init() leaves all-zero conf on
+  fallback
+- [Low] wifi: cc33xx: conflicting CONF_PS_SCHEME and PS_SCHEME enum
+  values
+- [Low] wifi: cc33xx: unused CC33XX_CONF_VERSION check and dead defs in
+  conf.h
 --
 
-commit e8cb943041cb92e4309b9948db961256bccd677e
+commit 660c730a527a7e9f1d8ab53bd35ec0f25cac9f39
 Author: Michael Nemanov <michael.nemanov@ti.com>
 
-wifi: cc33xx: Add testmode.c, testmode.h
+wifi: cc33xx: Add conf.h
 
-This commit adds cfg80211 testmode support to the cc33xx driver, allowing
-userspace tools to send firmware test and debug commands, control PLT mode,
-and query the efuse MAC address.
+This commit adds conf.h defining the binary configuration file layout,
+hardware rate definitions, and firmware/driver control structures for the
+TI CC33xx wireless driver.
 
-> diff --git a/drivers/net/wireless/ti/cc33xx/testmode.c b/drivers/net/wire=
-less/ti/cc33xx/testmode.c
+> diff --git a/drivers/net/wireless/ti/cc33xx/conf.h b/drivers/net/wireless=
+/ti/cc33xx/conf.h
 > new file mode 100644
-> index 0000000000000..5d149f958b69d
+> index 0000000000000..a6aa2c0dc9630
 > --- /dev/null
-> +++ b/drivers/net/wireless/ti/cc33xx/testmode.c
+> +++ b/drivers/net/wireless/ti/cc33xx/conf.h
+> @@ -0,0 +1,1241 @@
 
 [ ... ]
 
-> +static int cc33xx_tm_cmd_test(struct cc33xx *cc, struct nlattr *tb[])
-> +{
-> +	int ret, len;
-> +	u16 buf_len;
-> +	struct sk_buff *skb;
-> +	void *buf;
-> +	u8 answer =3D 0;
+> +struct cc33xx_conf_header {
+> +	__le32 magic;
+> +	__le32 version;
+> +	__le32 checksum;
+> +} __packed;
 > +
-> +	if (!tb[CC33XX_TM_ATTR_DATA])
-> +		return -EINVAL;
-> +
-> +	buf =3D nla_data(tb[CC33XX_TM_ATTR_DATA]);
-> +	buf_len =3D nla_len(tb[CC33XX_TM_ATTR_DATA]);
+> +#define CC33XX_CONF_MAGIC	0x10e100ca
+> +#define CC33XX_CONF_VERSION	0x01070070
+> +#define CC33XX_CONF_MASK	0x0000ffff
 
 [Severity: Medium]
-Can passing buf directly into cc33xx_cmd_test() mutate a shared netlink
-sk_buff?
+What populates cc->conf when loading the configuration binary fails?
 
-netlink_unicast_kernel() clones incoming skbs for netlink taps via
-skb_clone() before invoking nl80211_testmode_do().  Both cc33xx_cmd_test()
-and cc33xx_cmd_debug() (called the same way from cc33xx_tm_cmd_configure())
-overwrite headers and response data in place inside buf, which races with
-and corrupts packets observed by nlmon.  Copying CC33XX_TM_ATTR_DATA into a
-driver-owned buffer before calling the command helpers would avoid this.
+In drivers/net/wireless/ti/cc33xx/main.c, cc33xx_ini_bin_init() logs
+"falling back to default config" and returns 0 when
+cc33xx_load_ini_bin_file() fails, leaving cc->conf all-zero.  Probe then
+downloads an all-zero struct cc33xx_conf_file to the firmware, and bringing
+up any VIF hits WARN_ON(tx_settings->ac_conf_count !=3D CONF_TX_MAX_AC_COUN=
+T)
+in cc33xx_init_vif_specific() and fails with -EINVAL.
 
-> +	if (tb[CC33XX_TM_ATTR_ANSWER])
-> +		answer =3D nla_get_u8(tb[CC33XX_TM_ATTR_ANSWER]);
-> +
-> +	if (buf_len > sizeof(struct cc33xx_command))
-> +		return -EMSGSIZE;
+In addition, cc33xx_load_ini_bin_file() never checks header.version against
+CC33XX_CONF_VERSION or validates header.checksum, so a mismatched or
+corrupted binary of the same size is silently accepted.
 
-[Severity: Medium]
-Should this also reject undersized or unaligned buf_len values?
-
-If userspace sends a payload shorter than sizeof(struct cc33xx_cmd_header)
-or not 4-byte aligned, __cc33xx_cmd_send() hits WARN_ON() and returns -EIO,
-which makes cc33xx_cmd_send_failsafe() queue recovery work and reset the
-chip instead of returning -EINVAL.  cc33xx_tm_cmd_configure() has the same
-missing minimum-length (sizeof(struct debug_header)) and 4-byte alignment
-checks.
-
-> +	if (unlikely(cc->state !=3D CC33XX_STATE_ON))
-> +		return -EINVAL;
-> +
-> +	ret =3D cc33xx_cmd_test(cc, buf, buf_len, answer);
+> +#define CC33X_CONF_SIZE	(sizeof(struct cc33xx_conf_file))
 
 [Severity: High]
-Can __cc33xx_cmd_send() write up to 8 bytes past the end of buf here?
+Can send_buffer() read past the end of cc->cmd_buf during INI download?
 
-__cc33xx_cmd_send() checks cc->result_length against res_len, then copies
-at offset sizeof(struct nab_header):
+CC33X_CONF_SIZE is 1353 bytes, which sizes cc->cmd_buf to
+CC33XX_INI_CMD_MAX_SIZE (1373 bytes) in
+drivers/net/wireless/ti/cc33xx/cc33xx.h.  During firmware init,
+cc33xx_download_ini_params_and_wait() calls
+cc33xx_set_max_buffer_size(cc, INI_MAX_BUFFER_SIZE), which adds the command
+header and u32 size a second time (1393 bytes), and send_buffer() then
+aligns the transfer length up to 256 bytes (1536 bytes):
 
-drivers/net/wireless/ti/cc33xx/cmd.c:__cc33xx_cmd_send() {
-	...
-	if (WARN_ON(cc->result_length > res_len)) {
-		dev_err(cc->dev, "Error, insufficient response buffer\n");
-		return -EINVAL;
-	}
-
-	switch (id) {
-	case CMD_INTERROGATE:
-	case CMD_DEBUG_READ:
-	case CMD_TEST_MODE:
-	case CMD_BM_READ_DEVICE_INFO:
-		memcpy(buf + sizeof(struct nab_header), cc->command_result,
-		       cc->result_length);
+drivers/net/wireless/ti/cc33xx/cmd.c:cc33xx_set_max_buffer_size() {
+	case INI_MAX_BUFFER_SIZE:
+		cc->max_cmd_size =3D CC33XX_INI_CMD_MAX_SIZE;
+		cc->max_cmd_size +=3D sizeof(struct cc33xx_cmd_ini_params_download);
+		cc->max_cmd_size +=3D sizeof(u32);
 		break;
-	...
 }
 
-When answer is non-zero, cc33xx_tm_cmd_test() passes res_len =3D buf_len for
-the netlink attribute buffer, and cc33xx_tm_cmd_interrogate() similarly
-passes res_len =3D sizeof(*cmd) for its kmalloc buffer.  If cc->result_leng=
-th
-is within 7 bytes of res_len (or res_len is smaller than
-sizeof(struct nab_header)), the memcpy() overruns buf by up to 8 bytes.
+drivers/net/wireless/ti/cc33xx/cmd.c:send_buffer() {
+	max_cmd_size_align =3D __ALIGN_MASK(cc->max_cmd_size,
+					  CC33XX_BUS_BLOCK_SIZE * 2 - 1);
 
-[Severity: Medium]
-Does calling init_completion(&cc->command_complete) inside
-__cc33xx_cmd_send() race with late command completion interrupts?
+	return cc33xx_raw_write(cc, cmd_box_addr, cc->cmd_buf,
+			    max_cmd_size_align, true);
+}
 
-cc->command_complete is never initialized once at allocation time and is
-instead re-initialized on every command send under cc->cmd_lock, while
-parse_control_message() calls complete(&cc->command_complete) without
-holding cc->cmd_lock:
-
-CPU0                              IRQ / kworker
-__cc33xx_cmd_send()
-  wait_for_completion_timeout()
-    /* times out, returns -EIO */
-__cc33xx_cmd_send() /* next cmd */
-  guard(mutex)(&cc->cmd_lock)
-  init_completion(&cc->command_complete)
-                                  parse_control_message()
-                                    complete(&cc->command_complete)
-                                      <-- races on waitqueue spinlock
-
-Re-initializing the waitqueue spinlock while a late IRQ completion uses it
-can corrupt the completion state.  Initializing cc->command_complete once in
-cc33xx_alloc_hw() and using reinit_completion() in __cc33xx_cmd_send()
-would prevent this.
+Passing 1536 bytes to sdio_writesb() reads 163 bytes past cc->cmd_buf and
+roughly 114 bytes past the end of struct cc33xx on every boot, triggering
+KASAN slab-out-of-bounds reports and transmitting adjacent heap memory over
+SDIO.  Even without the double header addition, aligning 1373 up to 256
+bytes still requires 1536 bytes, so CC33XX_CMD_BUFFER_SIZE should be
+aligned to CC33XX_BUS_BLOCK_SIZE * 2 as well.
 
 [ ... ]
 
-> +static int cc33xx_tm_cmd_interrogate(struct cc33xx *cc, struct nlattr *t=
-b[])
-> +{
-> +	int ret;
-> +	struct cc33xx_command *cmd __free(kfree) =3D NULL;
+> +enum {
+> +	CONF_HW_RATE_INDEX_1MBPS      =3D 1,
+> +	CONF_HW_RATE_INDEX_2MBPS      =3D 2,
+> +	CONF_HW_RATE_INDEX_5_5MBPS    =3D 3,
+> +	CONF_HW_RATE_INDEX_11MBPS     =3D 4,
+> +	CONF_HW_RATE_INDEX_6MBPS      =3D 5,
+> +	CONF_HW_RATE_INDEX_9MBPS      =3D 6,
+> +	CONF_HW_RATE_INDEX_12MBPS     =3D 7,
+> +	CONF_HW_RATE_INDEX_18MBPS     =3D 8,
+> +	CONF_HW_RATE_INDEX_24MBPS     =3D 9,
+> +	CONF_HW_RATE_INDEX_36MBPS     =3D 10,
+> +	CONF_HW_RATE_INDEX_48MBPS     =3D 11,
+> +	CONF_HW_RATE_INDEX_54MBPS     =3D 12,
+> +	CONF_HW_RATE_INDEX_MCS0       =3D 13,
+> +	CONF_HW_RATE_INDEX_MCS1       =3D 14,
+> +	CONF_HW_RATE_INDEX_MCS2       =3D 15,
+> +	CONF_HW_RATE_INDEX_MCS3       =3D 16,
+> +	CONF_HW_RATE_INDEX_MCS4       =3D 17,
+> +	CONF_HW_RATE_INDEX_MCS5       =3D 18,
+> +	CONF_HW_RATE_INDEX_MCS6       =3D 19,
+> +	CONF_HW_RATE_INDEX_MCS7       =3D 20,
+> +
+> +	CONF_HW_RATE_INDEX_MAX        =3D CONF_HW_RATE_INDEX_MCS7,
+> +};
+
+[Severity: Medium]
+Can cc33xx_acx_get_tx_rate() read out of bounds when firmware reports
+tx_rate 0?
+
+Because the hardware rate indices start at 1, a zero tx_rate from firmware
+falls into the else branch in drivers/net/wireless/ti/cc33xx/acx.c:
+
+drivers/net/wireless/ti/cc33xx/acx.c:cc33xx_acx_get_tx_rate() {
+	if (acx->tx_rate >=3D CONF_HW_RATE_INDEX_MCS0)
+		sinfo->txrate.mcs =3D acx->tx_rate - CONF_HW_RATE_INDEX_MCS0;
+	else
+		sinfo->txrate.legacy =3D cc33xx_idx_to_rate_100kbps[acx->tx_rate - 1];
+}
+
+With u16 acx->tx_rate =3D=3D 0, acx->tx_rate - 1 promotes to -1 and reads 2
+bytes before cc33xx_idx_to_rate_100kbps[] in .rodata, triggering KASAN or
+UBSAN global-out-of-bounds reports when NL80211_CMD_GET_STATION runs.
+Values above CONF_HW_RATE_INDEX_MAX (such as CONF_HW_RXTX_RATE_UNSUPPORTED)
+also pass the >=3D CONF_HW_RATE_INDEX_MCS0 check and report an invalid MCS.
+Validating that tx_rate is within [CONF_HW_RATE_INDEX_1MBPS,
+CONF_HW_RATE_INDEX_MAX] would prevent both.
+
+[ ... ]
+
+> +struct cc33xx_clk_cfg {
+> +	u32 n;
+> +	u32 m;
+> +	u32 p;
+> +	u32 q;
+> +	u8 swallow;
+> +};
 
 [Severity: Low]
-This isn't a bug, but per Cleanup API conventions, cmd can be defined and
-initialized directly at the kzalloc_obj(*cmd) call instead of being
-declared as NULL at the top of the function.
+Are struct cc33xx_clk_cfg, the CLOCK_CONFIG_* enum, and struct
+conf_channel_power_limit used anywhere in cc33xx?
 
-> +	struct sk_buff *skb;
-> +	u8 ie_id;
-> +
-> +	if (!tb[CC33XX_TM_ATTR_IE_ID])
-> +		return -EINVAL;
-> +
-> +	ie_id =3D nla_get_u8(tb[CC33XX_TM_ATTR_IE_ID]);
-
-[Severity: Medium]
-Should CC33XX_TM_ATTR_IE_ID be read with nla_get_u32() instead of
-nla_get_u8()?
-
-cc33xx_tm_policy declares CC33XX_TM_ATTR_IE_ID as NLA_U32, so nla_get_u8()
-reads the most-significant byte on big-endian hosts (dispatching ID 0 for
-all valid debug commands) and silently truncates 16-bit IDs above 255 even
-though cc33xx_cmd_debug_inter() takes a u16.  cc33xx_tm_cmd_configure() has
-the same issue.
+None of these definitions are referenced in the driver or embedded in
+struct cc33xx_conf_file.  CC33XX_CONF_VERSION and CC33XX_CONF_MASK are also
+unused because cc33xx_load_ini_bin_file() skips version checking (and logs
+__le32 header.magic without le32_to_cpu()).  Finally, CC33X_CONF_SIZE is
+missing an X compared to the other CC33XX_CONF_* macros, and several array
+sizes (507, 13, 3, 2) duplicate the adjacent REG_RULES_COUNT,
+ACX_RATE_MGMT_NUM_OF_RATES, CONF_BCN_IE_OUI_LEN, and CONF_BCN_IE_VER_LEN
+macros.
 
 [ ... ]
 
-> +static int cc33xx_tm_cmd_configure(struct cc33xx *cc, struct nlattr *tb[=
-])
-> +{
-
-[ ... ]
-
-> +	ret =3D cc33xx_cmd_debug(cc, ie_id, buf, buf_len);
-
-[Severity: Medium]
-Can cc33xx_tm_cmd_configure() and cc33xx_tm_cmd_set_plt_mode() issue
-firmware commands while the chip is powered off or mid-recovery?
-
-Unlike cc33xx_tm_cmd_test() and cc33xx_tm_cmd_interrogate(), neither
-cc33xx_tm_cmd_configure() nor cc33xx_plt_start() checks cc->state =3D=3D
-CC33XX_STATE_ON.  In addition, cc33xx_tm_cmd() runs under wiphy_lock only
-without cc->mutex or a CC33XX_FLAG_RECOVERY_IN_PROGRESS check, while
-cc33xx_recovery_work() drops wiphy_lock before power-off and firmware boot:
-
-CPU0                              CPU1
-cc33xx_recovery_work()
-  wiphy_unlock(cc->hw->wiphy)
-  cc33xx_turn_off(cc)
-                                  cc33xx_tm_cmd() /* holds wiphy_lock */
-                                    cc33xx_tm_cmd_configure()
-                                      cc33xx_cmd_debug() <-- I/O while OFF
-  msleep(500)
-  cc33xx_init_fw(cc)
-    cc->state =3D CC33XX_STATE_ON
-
-This can attempt SDIO command I/O against a powered-off or booting chip
-(stalling wiphy_lock until timeout and re-triggering recovery) and races on
-cc->state, cc->roles_map, and firmware download state.
-
-[ ... ]
-
-> +static int cc33xx_tm_detect_fem(struct cc33xx *cc)
-> +{
-> +	/* return FEM type */
-> +	int ret, len;
-> +	struct sk_buff *skb;
-> +
-> +	ret =3D cc33xx_plt_start(cc, PLT_FEM_DETECT);
-
-[Severity: Medium]
-What happens if PLT_FEM_DETECT is requested while PLT mode is already
-active?
-
-cc33xx_plt_start() only rejects re-entry when both the requested and
-current modes are PLT_ON.  Calling PLT_FEM_DETECT while already in PLT_ON
-runs cc33xx_plt_init() a second time, overwriting cc->plt_role_id and
-leaking the first firmware transceiver role and its cc->roles_map bit, and
-then out_stop unconditionally calls cc33xx_plt_stop() and tears down the
-active PLT session.
-
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	len =3D nla_total_size(sizeof(cc->fem_manuf));
-> +	skb =3D cfg80211_testmode_alloc_reply_skb(cc->hw->wiphy, len);
-> +	if (!skb) {
-> +		ret =3D -ENOMEM;
-> +		goto out_stop;
-> +	}
-> +
-> +	if (nla_put(skb, CC33XX_TM_ATTR_DATA, sizeof(cc->fem_manuf),
-> +		    &cc->fem_manuf)) {
-
-[Severity: Medium]
-Is cc->fem_manuf ever populated anywhere in the driver?
-
-Nothing in drivers/net/wireless/ti/cc33xx/ assigns cc->fem_manuf, so
-PLT_FEM_DETECT always returns 0 to userspace instead of an actual FEM
-manufacturer ID or -EOPNOTSUPP.
-
-[ ... ]
-
-> +static int cc33xx_tm_cmd_set_plt_mode(struct cc33xx *cc, struct nlattr *=
-tb[])
-> +{
-> +	u32 val;
-> +	int ret;
-> +
-> +	if (!tb[CC33XX_TM_ATTR_PLT_MODE])
-> +		return -EINVAL;
-> +
-> +	val =3D nla_get_u32(tb[CC33XX_TM_ATTR_PLT_MODE]);
-> +
-> +	switch (val) {
-> +	case PLT_OFF:
-> +		ret =3D cc33xx_plt_stop(cc);
-> +		break;
-> +	case PLT_ON:
-> +	case PLT_CHIP_AWAKE:
-> +		ret =3D cc33xx_plt_start(cc, val);
-> +		break;
-> +	case PLT_FEM_DETECT:
-> +		ret =3D cc33xx_tm_detect_fem(cc);
-> +		break;
-
-[Severity: High]
-Can switching to PLT_CHIP_AWAKE and then PLT_OFF disable an active role or
-permanently wedge the driver in PLT_CHIP_AWAKE?
-
-cc33xx_plt_start() skips cc33xx_plt_init() for PLT_CHIP_AWAKE, so no
-transceiver role is allocated, yet cc33xx_plt_stop() unconditionally calls
-cc33xx_cmd_role_stop_transceiver() and cc33xx_cmd_role_disable() before
-clearing cc->plt and cc->plt_mode.  Because cc->plt_role_id starts at 0,
-exiting PLT_CHIP_AWAKE either disables role 0 (which may belong to an
-active interface) or, after a prior PLT session leaves it at
-CC33XX_INVALID_ROLE_ID, hits WARN_ON() in cc33xx_cmd_role_disable() and
-returns early with cc->plt_mode permanently stuck at PLT_CHIP_AWAKE.
-
-cc33xx_plt_start() also never checks list_empty(&cc->wlvif_list), allowing
-PLT mode to start while normal interfaces are active.
-
-[Severity: Medium]
-Does cc33xx_plt_init() leak the transceiver role if cc33xx_cmd_plt_enable()
-fails?
-
-If cc33xx_cmd_plt_enable() returns an error, cc33xx_plt_init() returns
-without stopping or disabling cc->plt_role_id, and cc33xx_plt_start()
-leaves cc->plt false so cc33xx_plt_stop() never cleans it up.
-
-[Severity: Medium]
-Can cc33xx_tm_cmd_set_plt_mode() race with cc33xx_unregister_hw() on PLT
-state and corrupt struct cc33xx?
-
-cc33xx_unregister_hw() checks cc->plt and calls cc33xx_plt_stop() before
-ieee80211_unregister_hw() without holding wiphy_lock or cc->mutex, while
-cc33xx_tm_cmd() holds only wiphy_lock:
-
-CPU0                              CPU1
-cc33xx_unregister_hw()
-  if (cc->plt) /* unlocked */
-  cc33xx_plt_stop()
-    cc33xx_cmd_role_disable()
-      /* checks *role_id valid */
-                                  cc33xx_tm_cmd_set_plt_mode(PLT_OFF)
-                                    cc33xx_plt_stop()
-                                      cc33xx_cmd_role_disable()
-                                        __clear_bit(*role_id, ...)
-                                        *role_id =3D CC33XX_INVALID_ROLE_ID
-      __clear_bit(*role_id, ...)
-        <-- clears bit 255 past cc->roles_map
-
-Because CC33XX_INVALID_ROLE_ID is 0xff while cc->roles_map only holds 4
-bits, a racing double stop can clear bit 255 past cc->roles_map.  A
-concurrent PLT_ON can also start PLT during teardown, and cc33xx_plt_stop()
-resets cc->rx_counter without cc->mutex, racing with
-cc33xx_rx_handle_packet().
-
-[ ... ]
-
-> +int cc33xx_tm_cmd(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
-> +		  void *data, int len)
-> +{
-> +	struct cc33xx *cc =3D hw->priv;
-> +	struct nlattr *tb[TM_ATTR_MAX + 1];
-> +	u32 nla_cmd;
-> +	int err;
-> +
-> +	err =3D nla_parse_deprecated(tb, TM_ATTR_MAX, data, len,
-> +				   cc33xx_tm_policy, NULL);
+> +enum {
+> +	CONF_PS_SCHEME_LEGACY =3D 0,
+> +	CONF_PS_SCHEME_UPSD_TRIGGER =3D 1,
+> +	CONF_PS_SCHEME_LEGACY_PSPOLL =3D 2,
+> +	CONF_PS_SCHEME_SAPSD =3D 3,
+> +};
 
 [Severity: Low]
-Should this new netlink parser use strict nla_parse() instead of
-nla_parse_deprecated(), and can cc33xx_tm_policy be declared static const?
+Do these CONF_PS_SCHEME_* values conflict with the PS_SCHEME_* enum in
+drivers/net/wireless/ti/cc33xx/acx.h?
 
-> diff --git a/drivers/net/wireless/ti/cc33xx/testmode.h b/drivers/net/wire=
-less/ti/cc33xx/testmode.h
-> new file mode 100644
-> index 0000000000000..adb98c117b608
-> --- /dev/null
-> +++ b/drivers/net/wireless/ti/cc33xx/testmode.h
-> @@ -0,0 +1,12 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only
-> + *
-> + * Copyright (C) 2022-2026 Texas Instruments Incorporated - https://www.=
-ti.com/
-> + */
-> +
-> +#ifndef __TESTMODE_H__
-> +#define __TESTMODE_H__
-> +
-> +int cc33xx_tm_cmd(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
-> +		  void *data, int len);
+acx.h defines PS_SCHEME_MIXED_MODE =3D 2, PS_SCHEME_LEGACY_PSPOLL =3D 3, and
+PS_SCHEME_SAPSD =3D 4, whereas here 2 is LEGACY_PSPOLL and 3 is SAPSD.  Both
+enums are passed into cc33xx_tx_param_cfg() for the same firmware ps_scheme
+field; today cc33xx_op_conf_tx() only passes 0 and 1, which match, but
+using any higher value would silently misconfigure the firmware.  Removing
+the duplicate enum and using PS_SCHEME_* consistently would avoid that.
 
-[Severity: Low]
-Should testmode.h include net/mac80211.h or forward-declare struct
-ieee80211_hw and struct ieee80211_vif so the header is self-contained?
+[ ... ]
+
+> +	/*struct conf_tx_ac_category ac_conf[CONF_TX_MAX_AC_COUNT];*/
+> +	struct conf_tx_ac_category ac_conf0;
+> +	struct conf_tx_ac_category ac_conf1;
+> +	struct conf_tx_ac_category ac_conf2;
+> +	struct conf_tx_ac_category ac_conf3;
+
+[Severity: Medium]
+Can stepping pointers across unrolled scalar fields like ac_conf0..ac_conf3
+trigger undefined behavior and bounds-check failures?
+
+cc33xx_init_vif_specific() in drivers/net/wireless/ti/cc33xx/init.c starts
+at &tx_settings->ac_conf0 and increments conf_ac++ across
+ac_conf1..ac_conf3.  Similarly, struct conf_conn_settings unrolls
+bcn_filt_ie0..bcn_filt_ie31 (and struct conf_tx_settings unrolls
+tid_conf0..tid_conf7), and cc33xx_acx_beacon_filter_table() in acx.c walks
+r++ from &bcn_filt_ie0 up to r + bcn_filt_ie_count and passes r->oui and
+r->version to memcpy().
+
+Advancing a pointer past a single non-array member into neighboring fields
+is C undefined behavior and can trip UBSAN, FORTIFY_SOURCE subobject bounds
+checks, or -Warray-bounds.  Since all of these structs are __packed,
+declaring fixed-size arrays (ac_conf[CONF_TX_MAX_AC_COUNT],
+tid_conf[CONF_TX_MAX_TID_COUNT], and
+bcn_filt_ie[CONF_MAX_BCN_FILT_IE_COUNT]) keeps the identical wire layout.
+
+[ ... ]
+
+> +struct cc33xx_mac_conf {
+> +	u8 ps_scheme;
+> +	u8 he_enable;
+> +	u8 ap_max_num_stations;
+> +} __packed;
+
+[Severity: Medium]
+Does cc33xx_init_ieee80211() unconditionally undo clearing HE capabilities
+when he_enable is 0?
+
+In drivers/net/wireless/ti/cc33xx/main.c:
+
+drivers/net/wireless/ti/cc33xx/main.c:cc33xx_init_ieee80211() {
+	if (!cc->conf.mac.he_enable) {
+		cc->bands[NL80211_BAND_2GHZ].iftype_data =3D NULL;
+		cc->bands[NL80211_BAND_2GHZ].n_iftype_data =3D 0;
+
+		cc->bands[NL80211_BAND_5GHZ].iftype_data =3D NULL;
+		cc->bands[NL80211_BAND_5GHZ].n_iftype_data =3D 0;
+	}
+
+	ieee80211_set_sband_iftype_data(&cc->bands[NL80211_BAND_2GHZ], iftype_data=
+_2ghz);
+	ieee80211_set_sband_iftype_data(&cc->bands[NL80211_BAND_5GHZ], iftype_data=
+_5ghz);
+}
+
+The trailing ieee80211_set_sband_iftype_data() calls immediately overwrite
+iftype_data and n_iftype_data on both bands, so mac80211 still advertises
+HE support even when the OEM configuration disables it in firmware.
+Moving those calls into an else branch would fix this.
+
+[ ... ]
+
+> +struct cc33xx_conf_file {
+> +	struct cc33xx_conf_header header;
+> +	struct cc33xx_phy_conf phy;
+> +	struct cc33xx_mac_conf mac;
+> +	struct cc33xx_core_conf core;
+> +	struct cc33xx_host_conf host_conf;
+> +} __packed;
+
+[Severity: Medium]
+Should the multi-byte fields inside struct cc33xx_conf_file use __le16 and
+__le32 instead of host-endian u16 and u32?
+
+struct cc33xx_conf_header uses __le32, cc33xx_load_ini_bin_file() copies
+the little-endian binary directly into cc->conf via memcpy(), and
+cc33xx_download_ini_params_and_wait() sends cc->conf verbatim to firmware.
+Because Kconfig does not restrict CC33XX to little-endian systems, reading
+u16 and u32 fields directly on big-endian hosts produces byte-swapped
+values in callers such as cc33xx_scan_get_channels(),
+cc33xx_tx_param_cfg(), cc33xx_event_beacon_loss(), and
+cc33xx_init_vif_data(), and prevents sparse from flagging the missing
+le16_to_cpu() and le32_to_cpu() conversions.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203070906.1294=
-171-1-r-ramalingam@ti.com?part=3D16
+171-1-r-ramalingam@ti.com?part=3D14
