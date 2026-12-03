@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326039;
-	b=5Da8BNCS+sDGafPYoum2iVRyInLZFzsEzj6cTBLwn/Yqrk/npeSo97Jo8Sn42LY2gxOW
-	 xE9Mdu5irZbSrGgmB8aqQCOfspNLst68EzUabPu2X1Qj4FS0HnyaQMkZRwn3/s4rPdPLu
-	 IZw5TiQeQc1T7tn9HGK6z3i1DfV7cLul8l5JTtoRw+EQifvIEsO3IGkkRJ84xlJxtx1Z+
-	 tkhNW6ZQYv5RFwNNIx2e+gxt33CuoV+l26EEkhxcNzLVyuZJ8Hc7NdGe2lAFPRzseBEOv
-	 JoOys/Hvp/1cmGTemI0mPAQwAXTncjrIrJ8Gj/369qmMV3TJ1SCmh4WKnQ1YbC4UrNQ==
+	t=1796326090;
+	b=hjJgDKNDJdO9SCwuKtrGnhxgpNZO5LtkjqnTX+FqRO4vPAW1jcYyUPytHp7MPZ0Unbbp
+	 uKQVtT++8j0HorjlsuHfSz+6pLXcezghzdePumG1ttR3dkr50J9okN+YNi9Q+lRLrFz2r
+	 jHYpayguc243pskJL1fd3WhujfxoFTylVICHsvomXlHi/dnzPwpPPPp9OVX1TE+EyJYpM
+	 lVDmcE3mW0xh3w2cEat3eQ529wjfKzAi58o/yiGP55loHBwJVcrAWBsStKeqWdyurx5Uw
+	 LH+Wf7vA+5iJ76OOAAYhEc4b/3e/PMQNG5VsyMo1iBdcm2hiJIPzGuLdgxtmUrLWcsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326039;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dWRp38Phxnfc0HlA6P6k/oaRWPsVFIa0XhWkHSRGX6Y=;
-	b=1aPXPrqEqMmZO/ey7RscNn0id1DO2ChC9P/ar0bwytrX7orDVUjYT4pRt+eA7PFFxIMW
-	 dxT6udHNDZmmLvuabT3mzOlgf20v2aadPiI7/5vrW7gMaU/IR8pqA2lsDQqn4gDV/J+RM
-	 mRS22JhTZTz70fm4A9ZpSiP9/tSRpxekhZc66EdTSDL9uOaAK5nw+OA4IbmjdSAa5JXWD
-	 cqro1lEeGzUz4CE9CTGY/BdOVeBK0b7I9+rlmL9CPgFTBBHISehUB9t8k7ANTvQ0G6riL
-	 2d2vjot4NoGV6RfdyrwjAYumfUzVV7twvsJtQE5KG0jkgqe1C2i4d9xW9Htq86G/MTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326090;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=okuVsqVxHIjjf9bo36eTSbt6jd9feGs9QRg6tjtXrPQ=;
+	b=oAvc9VNWkef/b+ZlZHnUbWo/qc9h2dPuUct3rz131cg/f0JBMR8XSdEiNdBgFkOb0teD
+	 m3nSbGRKea/NIj9prQb2ZhQeb2vYitXF4ImRNOAdsYb8M+/bHCkCHwxCNvxhLl/Di0sV7
+	 ZeOLMws17tjnxHflzIG1lIoSLGz2fcczbC8OZ11z1KuooQ16lJaI6xnrDkz3OyMaxShSt
+	 ltiBijOpXo1PHNL6P43vrjquPJgDP+hKGWHTyVDUnWZPvcOpORFOt+6X7crlJxEHi6MKu
+	 x/OeEgsaTjbRbP7zl1L/tV+0sEdsHYdR8gP9e2leWMiXQ2TWYRyzlQlykRXi60Ps77Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yEdU6+hk;
-	arc=none smtp.remote-ip=209.85.167.170
-Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVLnXdiQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 922DB606A690
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 19:27:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 922DB606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C2C5606A32C
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 19:28:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yEdU6+hk
-Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-4b28d9537bcso138095b6e.0
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 11:27:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796326035; x=1796930835; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dWRp38Phxnfc0HlA6P6k/oaRWPsVFIa0XhWkHSRGX6Y=;
-        b=yEdU6+hky6cjQwsXuS23z6ugO2pC/TzfLetoIizSMoOeSimu5e3hmmYKNyZxXWZYaT
-         +kpDNpGM+ML1abIGa0joAa29eTscazqqaoEk/pBwWZqsb9/F1aCZrkikVJ0De47oGIiN
-         uQfoAlwJgpaGxA95C9qb7xJ4pvhyT75908dwK4H/Cf7QhBfUZq+KfHybmsupHu2JxO/6
-         n5M4aZBt82Dkk8ELExjCVTPkRZAkJTv2NTagL3OoGJ2fq/98VTBrdMoqbJpXZp6ngoS2
-         Tedz+KmKpl0myro+5Z3/Bh7VaDjhSwWlIWyM923rAR2iJROp/CeQ5lesfjfbjaSt80O6
-         88bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796326035; x=1796930835;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dWRp38Phxnfc0HlA6P6k/oaRWPsVFIa0XhWkHSRGX6Y=;
-        b=1MrFwjiCRjn+d5D8cYWzeQ3CzUmitOPMik4BzoTbyIPCacT+TdiFY1TeVHSfCa94ya
-         SfE6z1l8BQgjkqH8dpNFNIaINnjdIXdOJ/ZXogqWntBqt6q1dYdesHGISRFFP5B8KEN2
-         O8tmWfzsXuYXSvJvxSI0SAGMWLK0JwDEjpHwx5OK95kkpPzZ9bVi8y17UzfpyjpLFkkC
-         LqZDMWvtojvqtF5Kutw2UcA6xapwKkWRMYAsRBNYtK0gOQXp1UBC+Wu+i5sxHa0z/A+t
-         JrqTnICVr2ZYiqSQxb+2kLn0GqfUCyp4FPdum5vCtbie+TQ2kF2hrk2qsFcwn8qWuyq0
-         Us3w==
-X-Forwarded-Encrypted: i=1; AL+hErGs91H9Zer8Nh4bebO4KeNZZyWhOt9aGTxj+s/F27eh+nDMQOjOCHhB+aWLumd1jmv+gZu+1sbIarPC@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Nt3n6P8WNxoV/YVOAXcJTvjrYr/cbbaEyquefLyD1fXv77ye6
-	jV1zm6CMIQQXodRbFf+S3+CjwUWdLB79idScpxLB0YTN2vN+6A5T9fz6
-X-Gm-Gg: AZFdTZctH2Jw/p47AQs5aNvw10EPRt7CsNue6LsEZxeTwjg81lfgvjpIRekP0Fsu8to
-	0b4baOxC3qo6XDcXUZrCgFkPaPPX6b8x9Y59tQIBW08p5ZvHOfjGjL4fjjbUosK/IkHWw/5RV+J
-	VPQUlDcaL3v8Eoedorjz6NwvU7nJBvRvDPKtNgmjVFy0yET9QIPWBwp9ltDUKqJ9ZeqJQwKwvRx
-	UA5E4FpFOOsN4y+VFJl+uLUeJnG9QQzHWCcPXECxEzgrWN62Ytf6lL5JwKTR8sYAhAZtOs8O1pv
-	SGRCvqHA37wZTVYwZ8O99bZeSczvjddOkOqaEjSCOyoA2eE/WdO8r/jkacoqaGsfGlXv+YpH4SQ
-	BF9pzeeNc2Lk4cmQ12sNzTXCyJlfkBpekD9MNYuVTBwig/tdWS4MPV11Yexsr7QzwaCV4/injK7
-	K1P/mAQq/PMropA9JFyk6oeFUMTIbz52K9J4bxwqBHxWLWK9SDCBKcLqokeiA6gDvj/RdAuqjFS
-	QFKyrgfrDjVRQ4escCXUmPxBcGZkHyVJmLnq8IBNV0fQYyavHHO2XNSSV7pxJlCc8L+kP66LQtX
-	SFuJDGAFaEbAsbrT0YoZcUtyRA==
-X-Received: by 2002:a05:6808:f10:b0:571:76cb:b4d7 with SMTP id 5614622812f47-57f07e1794cmr2449521b6e.44.1796326035503;
-        Thu, 03 Dec 2026 11:27:15 -0800 (PST)
-Received: from jeffmr ([173.31.177.155])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a31928e6dsm33062828b6e.2.2026.12.03.11.27.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 11:27:14 -0800 (PST)
-From: Jeff Roach <jeff.roach0@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 2/2] arm64: dts: qcom: Add HP OmniBook X 16-cp1
-Date: Thu,  3 Dec 2026 13:25:50 -0600
-Message-ID: <20261203192550.1426401-3-jeff.roach0@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261203192550.1426401-1-jeff.roach0@gmail.com>
-References: <20261203192550.1426401-1-jeff.roach0@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVLnXdiQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 845E31F000C2;
+	Thu,  3 Dec 2026 19:28:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796326089;
+	bh=okuVsqVxHIjjf9bo36eTSbt6jd9feGs9QRg6tjtXrPQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oVLnXdiQ/dNYd/5xWrXaIFclkex9jrU9PHi3BbHzy3MA/QQJjrQTOsHMjt0NH11oS
+	 ik2/ZOwkhv/3Gg4YXbMNgvrZwyg4y04jsiMKX5eydxTd93cMtqbATdDBh9jerc/09l
+	 kA/BZk9AXI1R/c6wVYnBosYaBmaUFpNqIUv6NRDPuENmeQWoDST0m7CTTOjuSTcREu
+	 CxVwWs8/CpeYHdziWOp/xVchfMr58Nz1b0JZRxp2S5llzajCx13WD5e2vziK20yJOA
+	 U9nc4MiVUfVJep97SJtpnBhUBcfWhPVGdE596Ud+VpXYo0DsXiovUgABETKMBUW8c8
+	 q+Au2sDeUxRSQ==
+Message-ID: <sashiko-outbox-248503@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 4/4] remoteproc: amd_mbv_bram: Add RPMsg support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ben Levinsky" <ben.levinsky@amd.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203175731.661503-5-ben.levinsky@amd.com>
+References: <20261203175731.661503-1-ben.levinsky@amd.com>
+ <20261203175731.661503-5-ben.levinsky@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 19:28:09 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,685 +59,341 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add a device tree for the HP OmniBook X 16-cp1 laptop, based on the
-Qualcomm Mahua (Snapdragon X2 Elite, 12 cores) SoC.
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [High] remoteproc: amd_mbv_bram: active RX mailbox races with stop and
+  vdev teardown
+- [Medium] remoteproc: amd_mbv_bram: active TX mailbox polls and leaks
+  kicks after stop
+- [Medium] remoteproc: amd_mbv_bram: unmapped vdev0buffer added to
+  coredump segments
+- [Medium] remoteproc: amd_mbv_bram: leaked carveouts on
+  amd_bram_rproc_prepare() error
+- [Medium] remoteproc: amd_mbv_bram: data race on queued notify_msgs in
+  kick()
+- [Medium] remoteproc: amd_mbv_bram: amd_bram_rproc_kick() overflows
+  mailbox TX queue
+- [Low] remoteproc: amd_mbv_bram: depends on MAILBOX drops existing
+  configs
+- [Low] remoteproc: amd_mbv_bram: 256 unconditional devm_kzalloc() calls
+  in probe()
+- [Low] remoteproc: amd_mbv_bram: dev_err_probe() called outside probe
+  context
+--
 
-Supported and tested:
-- Keyboard, touchpad and touchscreen over I2C HID
-- Lid switch
-- NVMe SSD (PCIe 5)
-- Qualcomm QCC2072 Wi-Fi (PCIe 4, M.2 key E slot)
-- Two USB-C ports with orientation switching, USB PD and battery
-  reporting through pmic-glink
-- USB-A port (usb_2)
-- Webcam on the internal USB 2.0 host
-- eDP OLED panel with DP AUX backlight
-- DisplayPort alt mode on both USB-C ports
-- ADSP and CDSP remoteprocs
-- Two speakers (WSA8845) and two digital microphones
+commit 77f2bab5da4ee3427bc1be754e757411f2fd9e70
+Author: Ben Levinsky <ben.levinsky@amd.com>
 
-This device tree was written with the help of an AI coding assistant
-(Claude), starting from glymur-hp-elitebook-x-g2q.dts and the laptop's
-ACPI tables. I reviewed it and tested every feature listed above on the
-laptop.
+remoteproc: amd_mbv_bram: Add RPMsg support
 
-Signed-off-by: Jeff Roach <jeff.roach0@gmail.com>
----
- arch/arm64/boot/dts/qcom/Makefile             |   1 +
- .../boot/dts/qcom/mahua-hp-omnibook-x16.dts   | 629 ++++++++++++++++++
- 2 files changed, 630 insertions(+)
- create mode 100644 arch/arm64/boot/dts/qcom/mahua-hp-omnibook-x16.dts
+This commit adds optional RPMsg support to the AMD MicroBlaze/V BRAM
+remoteproc driver using the mailbox framework for virtqueue
+notifications and reserved memory regions for vrings and the buffer
+pool.
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 38baa0d88b..9ea2b6192b 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -87,6 +87,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= lemans-evk-ifp-mezzanine.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= lemans-sa8255p-ride.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= lemans-vicharak-axon-pro.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= mahua-crd.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= mahua-hp-omnibook-x16.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= mahua-qcb.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= maili-mtp.dtb
-diff --git a/arch/arm64/boot/dts/qcom/mahua-hp-omnibook-x16.dts b/arch/arm64/boot/dts/qcom/mahua-hp-omnibook-x16.dts
-new file mode 100644
-index 0000000000..57a9e7f278
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/mahua-hp-omnibook-x16.dts
-@@ -0,0 +1,629 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ * Copyright (c) 2026 Jeff Roach <jeff.roach0@gmail.com>
-+ */
-+/dts-v1/;
-+
-+#include "mahua.dtsi"
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/gpio-keys.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
-+
-+/ {
-+	model = "HP OmniBook X 16-cp1";
-+	compatible = "hp,omnibook-x16-cp1", "qcom,mahua";
-+	chassis-type = "laptop";
-+
-+	aliases {
-+		i2c0 = &i2c0;
-+		i2c4 = &i2c4;
-+		i2c8 = &i2c8;
-+		serial0 = &uart21;
-+		serial1 = &uart14;
-+	};
-+
-+	clocks {
-+		xo_board: xo-board {
-+			compatible = "fixed-clock";
-+			clock-frequency = <38400000>;
-+			#clock-cells = <0>;
-+		};
-+
-+		sleep_clk: sleep-clk {
-+			compatible = "fixed-clock";
-+			clock-frequency = <32000>;
-+			#clock-cells = <0>;
-+		};
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+
-+		pinctrl-0 = <&lid_default>;
-+		pinctrl-names = "default";
-+
-+		switch-lid {
-+			label = "lid";
-+			gpios = <&tlmm 92 GPIO_ACTIVE_LOW>;
-+			linux,input-type = <EV_SW>;
-+			linux,code = <SW_LID>;
-+			wakeup-source;
-+			wakeup-event-action = <EV_ACT_DEASSERTED>;
-+		};
-+	};
-+
-+	pmic-glink {
-+		compatible = "qcom,glymur-pmic-glink",
-+			     "qcom,pmic-glink";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		/* Left rear USB-C port */
-+		connector@0 {
-+			compatible = "usb-c-connector";
-+			reg = <0>;
-+			power-role = "dual";
-+			data-role = "dual";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					pmic_glink_hs_in: endpoint {
-+						remote-endpoint = <&usb_0_dwc3_hs>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					pmic_glink_ss_in: endpoint {
-+						remote-endpoint = <&usb_0_qmpphy_out>;
-+					};
-+				};
-+			};
-+		};
-+
-+		/* Left front USB-C port */
-+		connector@1 {
-+			compatible = "usb-c-connector";
-+			reg = <1>;
-+			power-role = "dual";
-+			data-role = "dual";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					pmic_glink_hs_in1: endpoint {
-+						remote-endpoint = <&usb_1_dwc3_hs>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					pmic_glink_ss_in1: endpoint {
-+						remote-endpoint = <&usb_1_qmpphy_out>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+
-+	sound {
-+		compatible = "qcom,glymur-sndcard";
-+		model = "HP-OmniBook-X16";
-+
-+		audio-routing = "SpkrLeft IN", "WSA WSA_SPK1 OUT",
-+				"SpkrRight IN", "WSA WSA_SPK2 OUT",
-+				"VA DMIC0", "vdd-micb",
-+				"VA DMIC1", "vdd-micb";
-+
-+		va-dai-link {
-+			link-name = "VA Capture";
-+
-+			codec {
-+				sound-dai = <&lpass_vamacro 0>;
-+			};
-+
-+			cpu {
-+				sound-dai = <&q6apmbedai VA_CODEC_DMA_TX_0>;
-+			};
-+
-+			platform {
-+				sound-dai = <&q6apm>;
-+			};
-+		};
-+
-+		wsa-dai-link {
-+			link-name = "WSA Playback";
-+
-+			codec {
-+				sound-dai = <&left_spkr>, <&right_spkr>,
-+					    <&swr0 0>, <&lpass_wsamacro 0>;
-+			};
-+
-+			cpu {
-+				sound-dai = <&q6apmbedai WSA_CODEC_DMA_RX_0>;
-+			};
-+
-+			platform {
-+				sound-dai = <&q6apm>;
-+			};
-+		};
-+	};
-+
-+	vreg_edp_3p3: regulator-edp-3p3 {
-+		compatible = "regulator-fixed";
-+
-+		regulator-name = "VREG_EDP_3P3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+
-+		gpio = <&tlmm 70 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+
-+		pinctrl-0 = <&edp_reg_en>;
-+		pinctrl-names = "default";
-+
-+		regulator-boot-on;
-+	};
-+
-+	vreg_wcn_3p3: regulator-wcn-3p3 {
-+		compatible = "regulator-fixed";
-+
-+		regulator-name = "VREG_WCN_3P3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+
-+		gpio = <&tlmm 94 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+
-+		pinctrl-0 = <&wcn_sw_en>;
-+		pinctrl-names = "default";
-+
-+		regulator-boot-on;
-+	};
-+
-+	/* Qualcomm QCC2072 Wi-Fi/Bluetooth module in an M.2 key E slot */
-+	wlan-connector {
-+		compatible = "pcie-m2-e-connector";
-+		vpcie3v3-supply = <&vreg_wcn_3p3>;
-+		vpcie1v8-supply = <&vreg_l15b0>;
-+
-+		w-disable1-gpios = <&tlmm 117 GPIO_ACTIVE_LOW>;
-+		w-disable2-gpios = <&tlmm 116 GPIO_ACTIVE_LOW>;
-+
-+		pinctrl-0 = <&wcn_wlan_bt_en>;
-+		pinctrl-names = "default";
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				m2_e_pcie_ep: endpoint@0 {
-+					reg = <0>;
-+					remote-endpoint = <&pcie4_port0_ep>;
-+				};
-+			};
-+
-+			port@3 {
-+				reg = <3>;
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				m2_e_uart_ep: endpoint@0 {
-+					reg = <0>;
-+					remote-endpoint = <&uart14_ep>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&i2c0 {
-+	clock-frequency = <400000>;
-+
-+	status = "okay";
-+
-+	keyboard@3a {
-+		compatible = "hid-over-i2c";
-+		reg = <0x3a>;
-+
-+		hid-descr-addr = <0x1>;
-+		interrupts-extended = <&tlmm 67 IRQ_TYPE_LEVEL_LOW>;
-+
-+		pinctrl-0 = <&kybd_default>;
-+		pinctrl-names = "default";
-+
-+		wakeup-source;
-+	};
-+};
-+
-+&i2c4 {
-+	clock-frequency = <400000>;
-+
-+	status = "okay";
-+
-+	touchpad@15 {
-+		compatible = "hid-over-i2c";
-+		reg = <0x15>;
-+
-+		hid-descr-addr = <0x1>;
-+		interrupts-extended = <&tlmm 3 IRQ_TYPE_LEVEL_LOW>;
-+
-+		pinctrl-0 = <&tpad_default>;
-+		pinctrl-names = "default";
-+
-+		wakeup-source;
-+	};
-+};
-+
-+&i2c8 {
-+	clock-frequency = <400000>;
-+
-+	status = "okay";
-+
-+	touchscreen@10 {
-+		compatible = "hid-over-i2c";
-+		reg = <0x10>;
-+
-+		hid-descr-addr = <0x1>;
-+		interrupts-extended = <&tlmm 51 IRQ_TYPE_LEVEL_LOW>;
-+
-+		post-power-on-delay-ms = <200>;
-+
-+		pinctrl-0 = <&ts0_default>;
-+		pinctrl-names = "default";
-+	};
-+};
-+
-+&lpass_vamacro {
-+	pinctrl-0 = <&dmic01_default>;
-+	pinctrl-names = "default";
-+
-+	qcom,dmic-sample-rate = <4800000>;
-+};
-+
-+&mdss {
-+	status = "okay";
-+};
-+
-+&mdss_dp0 {
-+	status = "okay";
-+};
-+
-+&mdss_dp0_out {
-+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-+};
-+
-+&mdss_dp1 {
-+	status = "okay";
-+};
-+
-+&mdss_dp1_out {
-+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-+};
-+
-+&mdss_dp3 {
-+	/delete-property/ #sound-dai-cells;
-+
-+	status = "okay";
-+
-+	aux-bus {
-+		panel {
-+			compatible = "samsung,atna33xc20";
-+			enable-gpios = <&tlmm 18 GPIO_ACTIVE_HIGH>;
-+			power-supply = <&vreg_edp_3p3>;
-+
-+			pinctrl-0 = <&edp_bl_en>;
-+			pinctrl-names = "default";
-+
-+			port {
-+				edp_panel_in: endpoint {
-+					remote-endpoint = <&mdss_dp3_out>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&mdss_dp3_out {
-+	data-lanes = <0 1 2 3>;
-+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-+
-+	remote-endpoint = <&edp_panel_in>;
-+};
-+
-+&mdss_dp3_phy {
-+	status = "okay";
-+};
-+
-+&pcie4 {
-+	pinctrl-0 = <&pcie4_default>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&pcie4_phy {
-+	status = "okay";
-+};
-+
-+&pcie4_port0 {
-+	reset-gpios = <&tlmm 146 GPIO_ACTIVE_LOW>;
-+	wake-gpios = <&tlmm 148 GPIO_ACTIVE_LOW>;
-+
-+	port {
-+		pcie4_port0_ep: endpoint {
-+			remote-endpoint = <&m2_e_pcie_ep>;
-+		};
-+	};
-+};
-+
-+&pcie5 {
-+	pinctrl-0 = <&pcie5_default>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&pcie5_phy {
-+	status = "okay";
-+};
-+
-+&pcie5_port0 {
-+	reset-gpios = <&tlmm 152 GPIO_ACTIVE_LOW>;
-+	wake-gpios = <&tlmm 154 GPIO_ACTIVE_LOW>;
-+
-+	status = "okay";
-+};
-+
-+&pmk8850_rtc {
-+	qcom,no-alarm;
-+};
-+
-+&remoteproc_adsp {
-+	firmware-name = "qcom/glymur/hp/omnibook-x16/qcadsp8480.mbn",
-+			"qcom/glymur/hp/omnibook-x16/adsp_dtbs.elf";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_cdsp {
-+	firmware-name = "qcom/glymur/hp/omnibook-x16/qccdsp8480.mbn",
-+			"qcom/glymur/hp/omnibook-x16/cdsp_dtbs.elf";
-+
-+	status = "okay";
-+};
-+
-+&swr0 {
-+	status = "okay";
-+
-+	/* WSA8845, left speaker */
-+	left_spkr: speaker@0,0 {
-+		compatible = "sdw20217020400";
-+		reg = <0 0>;
-+		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "SpkrLeft";
-+		vdd-1p8-supply = <&vreg_l15b0>;
-+		vdd-io-supply = <&vreg_l18b0>;
-+		qcom,port-mapping = <1 2 3 7 12 14>;
-+	};
-+
-+	/* WSA8845, right speaker */
-+	right_spkr: speaker@0,1 {
-+		compatible = "sdw20217020400";
-+		reg = <0 1>;
-+		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
-+		#sound-dai-cells = <0>;
-+		sound-name-prefix = "SpkrRight";
-+		vdd-1p8-supply = <&vreg_l15b0>;
-+		vdd-io-supply = <&vreg_l18b0>;
-+		qcom,port-mapping = <4 5 6 7 13 15>;
-+	};
-+};
-+
-+&tlmm {
-+	gpio-reserved-ranges = <4 4>, /* EC TZ Secure I3C */
-+			       <10 2>, /* OOB UART */
-+			       <44 4>, /* Security SPI (TPM) */
-+			       <65 1>; /* EC reset */
-+
-+	tpad_default: tpad-default-state {
-+		pins = "gpio3";
-+		function = "gpio";
-+		bias-disable;
-+	};
-+
-+	edp_bl_en: edp-bl-en-state {
-+		pins = "gpio18";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		bias-disable;
-+	};
-+
-+	ts0_default: ts0-default-state {
-+		pins = "gpio51";
-+		function = "gpio";
-+		bias-disable;
-+	};
-+
-+	kybd_default: kybd-default-state {
-+		pins = "gpio67";
-+		function = "gpio";
-+		bias-disable;
-+	};
-+
-+	edp_reg_en: edp-reg-en-state {
-+		pins = "gpio70";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		bias-disable;
-+	};
-+
-+	lid_default: lid-default-state {
-+		pins = "gpio92";
-+		function = "gpio";
-+		bias-disable;
-+	};
-+
-+	wcn_sw_en: wcn-sw-en-state {
-+		pins = "gpio94";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	wcn_wlan_bt_en: wcn-wlan-bt-en-state {
-+		pins = "gpio116", "gpio117";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	pcie4_default: pcie4-default-state {
-+		clkreq-n-pins {
-+			pins = "gpio147";
-+			function = "pcie4_clk_req_n";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+
-+		perst-n-pins {
-+			pins = "gpio146";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-disable;
-+		};
-+
-+		wake-n-pins {
-+			pins = "gpio148";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+	};
-+
-+	pcie5_default: pcie5-default-state {
-+		clkreq-n-pins {
-+			pins = "gpio153";
-+			function = "pcie5_clk_req_n";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+
-+		perst-n-pins {
-+			pins = "gpio152";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-disable;
-+		};
-+
-+		wake-n-pins {
-+			pins = "gpio154";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+	};
-+};
-+
-+&uart14 {
-+	status = "okay";
-+
-+	port {
-+		uart14_ep: endpoint {
-+			remote-endpoint = <&m2_e_uart_ep>;
-+		};
-+	};
-+};
-+
-+&usb_0 {
-+	status = "okay";
-+};
-+
-+&usb_0_dwc3_hs {
-+	remote-endpoint = <&pmic_glink_hs_in>;
-+};
-+
-+&usb_0_hsphy {
-+	phys = <&smb2370_j_e2_eusb2_repeater>;
-+
-+	status = "okay";
-+};
-+
-+&usb_0_qmpphy {
-+	status = "okay";
-+};
-+
-+&usb_0_qmpphy_out {
-+	remote-endpoint = <&pmic_glink_ss_in>;
-+};
-+
-+&usb_1 {
-+	status = "okay";
-+};
-+
-+&usb_1_dwc3_hs {
-+	remote-endpoint = <&pmic_glink_hs_in1>;
-+};
-+
-+&usb_1_hsphy {
-+	phys = <&smb2370_k_e2_eusb2_repeater>;
-+
-+	status = "okay";
-+};
-+
-+&usb_1_qmpphy {
-+	status = "okay";
-+};
-+
-+&usb_1_qmpphy_out {
-+	remote-endpoint = <&pmic_glink_ss_in1>;
-+};
-+
-+/* USB-A port on the right side */
-+&usb_2 {
-+	dr_mode = "host";
-+
-+	/delete-property/ usb-role-switch;
-+
-+	status = "okay";
-+};
-+
-+&usb_2_hsphy {
-+	status = "okay";
-+};
-+
-+&usb_2_qmpphy {
-+	status = "okay";
-+};
-+
-+/* Internal USB 2.0 host for the webcam */
-+&usb_hs {
-+	dr_mode = "host";
-+
-+	status = "okay";
-+};
-+
-+&usb_hs_phy {
-+	status = "okay";
-+};
--- 
-2.55.0
+> diff --git a/drivers/remoteproc/Kconfig b/drivers/remoteproc/Kconfig
+> index 70dec8c3fe4ec..2d3c51cbcbad8 100644
+> --- a/drivers/remoteproc/Kconfig
+> +++ b/drivers/remoteproc/Kconfig
+> @@ -26,10 +26,15 @@ config REMOTEPROC_CDEV
+>  config AMD_MBV_BRAM_REMOTEPROC
+>  	tristate "AMD MicroBlaze/V BRAM-based remoteproc support"
+>  	depends on OF && COMMON_CLK && (GPIOLIB || COMPILE_TEST)
+> +	depends on MAILBOX
 
+[Severity: Low]
+Will adding "depends on MAILBOX" silently drop AMD_MBV_BRAM_REMOTEPROC
+from existing configurations that do not enable MAILBOX?
+
+MAILBOX has no Kconfig dependencies, and the other mailbox-using
+remoteproc drivers in this file (such as IMX_REMOTEPROC and
+XLNX_R5_REMOTEPROC) use "select MAILBOX" instead.  Using "select
+MAILBOX" would preserve existing configs.
+
+> diff --git a/drivers/remoteproc/amd_mbv_bram_rproc.c b/drivers/remoteproc=
+/amd_mbv_bram_rproc.c
+> index e4a103cf84558..0b54a6cc3e62b 100644
+> --- a/drivers/remoteproc/amd_mbv_bram_rproc.c
+> +++ b/drivers/remoteproc/amd_mbv_bram_rproc.c
+
+[ ... ]
+
+> +static void amd_bram_rproc_kick(struct rproc *rproc, int vqid)
+> +{
+> +	struct amd_bram_rproc *priv =3D rproc->priv;
+> +	struct zynqmp_ipi_message *msg;
+> +	int ret;
+> +
+> +	if (!priv->tx_chan) {
+> +		dev_warn_ratelimited(priv->dev,
+> +				     "cannot kick vq%d: no TX mailbox\n", vqid);
+> +		return;
+> +	}
+> +
+> +	if (vqid < 0 || vqid >=3D ARRAY_SIZE(priv->notify_msgs)) {
+> +		dev_err_ratelimited(priv->dev, "invalid notify id %d\n", vqid);
+> +		return;
+> +	}
+> +
+> +	/*
+> +	 * The mailbox core queues message pointers. Keep each notification word
+> +	 * in persistent storage until the controller reports TX completion.
+> +	 */
+> +	msg =3D priv->notify_msgs[vqid];
+> +	msg->len =3D sizeof(u32);
+> +	memcpy(msg->data, &vqid, sizeof(u32));
+
+[Severity: Medium]
+Does writing msg->len and msg->data on every kick race with the mailbox
+controller reading a previously queued priv->notify_msgs[vqid]?
+
+Because tx_block is false, mbox_send_message() queues the pointer and
+returns immediately.  A back-to-back kick for the same vqid can rewrite
+msg->len and msg->data while txdone_hrtimer() -> msg_submit() ->
+amd_pl_mbox_send_data() is concurrently reading them, violating the
+mbox_send_message() lifetime contract and triggering KCSAN data races.
+
+Since both fields are constant for a given vqid, initializing
+priv->notify_msgs[i] once during probe makes the buffers immutable.
+
+> +	/* Order writes to WC vring mappings before notifying the remote. */
+> +	wmb();
+> +	ret =3D mbox_send_message(priv->tx_chan, msg);
+> +	if (ret < 0)
+> +		dev_err_ratelimited(priv->dev, "failed to kick vq%d: %d\n",
+> +				    vqid, ret);
+> +}
+
+[Severity: Medium]
+Can bursty RPMsg sends overflow the mailbox TX queue on priv->tx_chan?
+
+rpmsg_send_offchannel_raw() kicks svq on every message with up to 256 TX
+buffers, while amd-pl-mailbox polls TX completion every 1 ms until the
+remote drains the TX FIFO.  A burst of more than 20 sends within that
+1 ms window fills all MBOX_TX_QUEUE_LEN slots with duplicate svq kicks.
+
+Further kicks then fail with -ENOBUFS, emit un-ratelimited dev_err()
+messages from mbox_send_message(), and can drop rvq buffer-replenishment
+kicks from rpmsg_recv_done().  Coalescing pending TX kicks per vqid
+(for example with a pending bitmap drained from a tx_done callback)
+would prevent queue overflow and rvq starvation.
+
+[ ... ]
+
+> +static int amd_bram_rproc_get_reserved_mem(struct amd_bram_rproc *priv, =
+int i,
+> +					   const char **name,
+> +					   struct resource *res)
+> +{
+> +	struct device_node *np =3D priv->dev->of_node;
+> +	int ret;
+> +
+> +	ret =3D of_property_read_string_index(np, "memory-region-names", i, nam=
+e);
+> +	if (ret)
+> +		return dev_err_probe(priv->dev, ret,
+> +				     "failed to read memory-region name %d\n", i);
+> +
+> +	ret =3D of_reserved_mem_region_to_resource(np, i, res);
+> +	if (ret)
+> +		return dev_err_probe(priv->dev, ret,
+> +				     "failed to parse memory-region %d\n", i);
+> +
+> +	/* The remote uses the physical address as device address. */
+> +	if (res->end > U32_MAX)
+> +		return dev_err_probe(priv->dev, -EINVAL,
+> +				     "memory-region %d %pR is above 4 GiB\n",
+> +				     i, res);
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+Should these error paths use dev_err() instead of dev_err_probe()?
+
+amd_bram_rproc_get_reserved_mem() is only called from
+amd_bram_rproc_prepare() at boot time, not from probe, and the other
+error paths in amd_bram_rproc_prepare() use dev_err().
+
+[ ... ]
+
+> +static int amd_bram_rproc_add_reserved_mem(struct rproc *rproc)
+> +{
+> +	struct amd_bram_rproc *priv =3D rproc->priv;
+> +	struct rproc_mem_entry *mem;
+> +	int count;
+> +	int ret;
+> +	int i;
+> +
+> +	count =3D amd_bram_rproc_reserved_mem_count(priv);
+> +	if (count < 0)
+> +		return count;
+> +
+> +	for (i =3D 0; i < count; i++) {
+> +		struct resource res;
+> +		const char *name;
+> +
+> +		ret =3D amd_bram_rproc_get_reserved_mem(priv, i, &name, &res);
+> +		if (ret)
+> +			return ret;
+> +
+> +		if (!strcmp(name, "vdev0buffer"))
+> +			mem =3D rproc_of_resm_mem_entry_init(priv->dev, i,
+> +							   resource_size(&res),
+> +							   res.start, name);
+> +		else
+> +			mem =3D rproc_mem_entry_init(priv->dev, NULL,
+> +						   (dma_addr_t)res.start,
+> +						   resource_size(&res), res.start,
+> +						   rproc_mem_entry_ioremap_wc,
+> +						   rproc_mem_entry_iounmap,
+> +						   "%s", name);
+> +		if (!mem)
+> +			return -ENOMEM;
+> +
+> +		rproc_add_carveout(rproc, mem);
+> +		rproc_coredump_add_segment(rproc, res.start, resource_size(&res));
+> +		dev_dbg(priv->dev, "reserved memory carveout %pR\n", &res);
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Should vdev0buffer be excluded from rproc_coredump_add_segment()?
+
+rproc_of_resm_mem_entry_init() leaves mem->va NULL and the driver has no
+.da_to_va callback.  During a coredump, rproc_da_to_va() skips carveouts
+with !carveout->va, so rproc_copy_segment() logs an error and fills the
+vdev0buffer segment with 0xff.
+
+[ ... ]
+
+> @@ -68,6 +326,10 @@ static int amd_bram_rproc_prepare(struct rproc *rproc)
+>  		return ret;
+>  	}
+> =20
+> +	ret =3D amd_bram_rproc_check_reserved_mem(priv);
+> +	if (ret)
+> +		return ret;
+> +
+>  	mem =3D rproc_mem_entry_init(priv->dev, NULL, (dma_addr_t)res.start,
+>  				   resource_size(&res), da,
+>  				   rproc_mem_entry_ioremap_wc,
+> @@ -79,7 +341,7 @@ static int amd_bram_rproc_prepare(struct rproc *rproc)
+>  	rproc_add_carveout(rproc, mem);
+>  	rproc_coredump_add_segment(rproc, da, resource_size(&res));
+> =20
+> -	return 0;
+> +	return amd_bram_rproc_add_reserved_mem(rproc);
+>  }
+
+[Severity: Medium]
+Does amd_bram_rproc_prepare() leak previously added carveouts and
+coredump segments if amd_bram_rproc_add_reserved_mem() fails?
+
+When rproc_prepare_device() returns an error, rproc_fw_boot() skips
+rproc_resource_cleanup().  The already-registered entries then leak on
+unbind or get duplicated on a boot retry; calling
+rproc_resource_cleanup(rproc) on error would unwind them.
+
+Also, the -ENOMEM return value of rproc_coredump_add_segment() is
+unchecked here and in amd_bram_rproc_add_reserved_mem().
+
+[ ... ]
+
+> @@ -116,6 +378,9 @@ static int amd_bram_rproc_stop(struct rproc *rproc)
+>  		dev_err(priv->dev, "failed to assert reset: %d\n", ret);
+>  		return ret;
+>  	}
+> +	cancel_work_sync(&priv->rx_work);
+> +	bitmap_zero(priv->pending_notify_ids,
+> +		    ARRAY_SIZE(priv->notify_msgs));
+
+[Severity: High]
+Can an in-flight RX mailbox interrupt re-queue priv->rx_work after
+amd_bram_rproc_stop() and trigger a use-after-free during vdev teardown?
+
+priv->rx_chan stays active across stop, and asserting the reset GPIO
+does not flush words already in the PL mailbox RX FIFO or quiesce
+amd_pl_mbox_irq_thread().  Even amd_bram_rproc_release_mboxes() notes
+that freeing the RX channel is needed before cancel_work_sync().
+
+CPU0                                   CPU1
+__rproc_shutdown()
+  rproc_stop()
+    amd_bram_rproc_stop()
+      gpiod_set_value_cansleep(...)
+      cancel_work_sync(&priv->rx_work)
+      bitmap_zero(...)
+                                       amd_pl_mbox_irq_thread()
+                                         amd_bram_rproc_rx_callback()
+                                           set_bit(...)
+                                           schedule_work(&priv->rx_work)
+  rproc_resource_cleanup()
+    platform_device_unregister(...)
+      rproc_virtio_remove()
+        rproc_free_vring()
+          idr_remove(...)
+      devres frees rvdev
+                                       amd_bram_rproc_rx_work()
+                                         rproc_vq_interrupt()
+                                           idr_find(...)
+                                           READ_ONCE(rvring->vq)
+                                             <-- use-after-free
+
+rproc_virtio_remove() removes the notifyid from rproc->notifyids and
+devres frees rvdev without waiting for vq_srcu, while
+rproc_vq_interrupt() calls idr_find() and dereferences rvring->vq
+without rproc->lock or rcu_read_lock().
+
+In addition, the non-atomic bitmap_zero() races with set_bit() in
+amd_bram_rproc_rx_callback() and can leave stale notify bits for the
+next boot.
+
+> =20
+>  	/* Disable clock after asserting reset */
+>  	clk_disable_unprepare(priv->clk);
+
+[Severity: Medium]
+Does leaving priv->tx_chan open across amd_bram_rproc_stop() keep the
+mailbox TX poll timer firing every 1 ms while the remote is in reset?
+
+amd-pl-mailbox reports TX completion only once the remote drains the TX
+FIFO, and resets the FIFO only in amd_pl_mbox_shutdown().  If a kick is
+still unread when the remote stops or crashes, txdone_hrtimer() polls
+every 1 ms indefinitely and stale kicks carry over to the next boot.
+
+[ ... ]
+
+> @@ -178,6 +448,29 @@ static int amd_bram_rproc_probe(struct platform_devi=
+ce *pdev)
+>  		return dev_err_probe(dev, PTR_ERR(priv->reset),
+>  				     "failed to get reset gpio\n");
+> =20
+> +	priv->tx_client.dev =3D dev;
+> +	priv->tx_client.tx_block =3D false;
+> +	priv->tx_client.knows_txdone =3D false;
+> +	priv->rx_client.dev =3D dev;
+> +	priv->rx_client.rx_callback =3D amd_bram_rproc_rx_callback;
+> +	for (i =3D 0; i < ARRAY_SIZE(priv->notify_msgs); i++) {
+> +		priv->notify_msgs[i] =3D
+> +			devm_kzalloc(dev, struct_size(priv->notify_msgs[i],
+> +						      data, sizeof(u32)),
+> +				     GFP_KERNEL);
+> +		if (!priv->notify_msgs[i])
+> +			return -ENOMEM;
+> +	}
+
+[Severity: Low]
+Can these 256 notify_msgs entries be allocated as a single contiguous
+block only when the mboxes property is present?
+
+On arm64, struct devres aligns data[] to ARCH_DMA_MINALIGN (128 bytes),
+so 256 separate devm_kzalloc() calls consume 64 KiB of slab memory and
+256 devres nodes even when mailboxes are not configured.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203175731.6615=
+03-1-ben.levinsky@amd.com?part=3D4
