@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294839;
-	b=HB1VByTWTDm3+stAQRb29LhZ5Z+1CnaQ0vtDOOUq9zYHTjM+wNHmu0yF28yDwWLwwrGl
-	 2B6MmAhqoNi8QC0hDjti85GSJoPoSZcC6M5cY+lrebXDJ33HQ5xK9K/3yQOqKbS62Avmq
-	 fvCKAiTNq89mL0Bub3b3VpEHBfacmrRKLas0qT+TK31AQkA+PAjCIgbuKq4zjMNtNjQyE
-	 GK9jA3HYpfqXD7w2c+Ou07P6NH+G4RlgI50UmYo2I10BIGcuZDufxgZgiOtW4g2CeByYJ
-	 KAEHdhEnKQ25NvpL8VnHQPnC2EIJdfBZuoJ9sV+SyL8oXf+KyCocBXxY97VJaD36MBQ==
+	t=1796294859;
+	b=KBXoMnw3tm2bGHdC7AaiQF4aJXZaDIwvYq3VAW5ATaLgI3mMOT0nTslRkDuIUcnYK/FR
+	 t4kPsDGivDDmVo3s9NVpKzGGDZ3mFPesMXStbk4ARlBI9hh5TNRybo+80tXSc83Mo3hht
+	 rqKiTZTstq4z2fsb1n+ACORxlItvW/gvoK3OcrueGY2t/go5TO3bH94GeWod5FwuTiYTV
+	 glkCf7y4azEx42Sai74hMKQUEj/qx4j5GnZca8HkcOOv+1qJogc+oFCdaBjrIn1sNxgx0
+	 z18MzWEPOedSYs0SwbRfYVNnvzXpHYDpBvZ4J9HzbylsdspiWa0e4GY1lFHUzBs5p0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294839;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=s9JkNUobCKMVQD5nUR35ZUAK1qRf/1lBXPBnD5wb4e8=;
-	b=HhSKodwi1N6WFvp/N2qNNjIjxX31gE3fNMfn2aPcB9dD8E/XfWjRk+PGzJhJVdFTE7Iu
-	 ZtAZGndYege5Sd2lOcKKR/tOF3oQMQlz6kEM8jPVRiUnu7znS3RjgG8a2A3g/Fwz1QGju
-	 SrMb0Jp1wmVeCUM+RK+CvocXRr0kU62HwGK+un6SejbK4lc2XfJ5ViktiVyePFNdVyJwV
-	 dUI8XW5lUUXc1220L3OOJoPnzFLDVR5pL+x9pleahJy7mW5RsFYxkPD8ctf0SySoFVJBJ
-	 zI12v+IuInw7WdfZk64AihDcZiQW/nQx5/uCRTX0Ko3WMDQH7+j9csIjkOtwxUIR1SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294859;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5ocAGgR7haJy2sKBi8JnyfbGoaphIHG4IXDE2Ckk1dY=;
+	b=T3Z0EqWivDsNGc3L1XUUaTW6SAOJWaqd+0XbvLZjNxKlIBxNBD106H9KrxdfqAD7gKUF
+	 KU6K8LQejE3U3esrQkawelMe/xGkXHg5xbAhDfUCnUdjoiAfUascXsyB5sDl9D2Rh6XgO
+	 H3v39kPjrrR4hBZOdXyo2dhviuHfGdnIF9U/4IzftZavM9X7/CfLgIvlgqE273h6cV0xb
+	 nyrex0vE7O2Jdtp2mbQA6tDdF54OLhrJBtVHRxcCT5TBvaVoGf4cRogtSP642rsyTV4aB
+	 U77MDqh4XqQYN9sSStWt4TiNNOjHCpeOdjIt3W8hmVP1SnqfmBuLa++jXqnOb2BRgBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UY87+ABB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lI/LK9Dg";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEC7606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 10:47:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7645F606A32C;
+	Thu,  3 Dec 2026 10:47:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UY87+ABB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72DAE1F0089A;
-	Thu,  3 Dec 2026 10:47:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lI/LK9Dg
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 752D91F00896;
+	Thu,  3 Dec 2026 10:47:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796294838;
-	bh=s9JkNUobCKMVQD5nUR35ZUAK1qRf/1lBXPBnD5wb4e8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UY87+ABBMbR0SI6vBxslM75DhFJ1n7yXK4jRWTmMl3b6u77OFALaW8Ng/Cukir7iV
-	 vtfBuMkj9ZdfRSejSHJIl8LW00TmA7/GUzyDEvPilvLAhncFNZxcRuaaE2wpchu5pv
-	 4nMmS6yeXhWYeLZpPOivp58p/vfFaVl3jgxjPRWergKxoRJOvlKSfbzqiMOZ0xB5YL
-	 RQjC3IeWQNkYNHI9GcEpXnTNxwF6bjbJ2wYABr0+TQB5Us3hnss865We2evYP8806i
-	 PtPOYYOthUEADHWOnuW/fEaZfbRNMscDhnFpa98YZrFcU9v2vSn459l1wFHM3IGMIh
-	 5i5eNYKvqXfKQ==
-Message-ID: <sashiko-outbox-247607@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 04/10] dt-bindings: display/msm: qcom,sm8650-dpu: Add
- Qualcomm Nord Soc
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nabige Aala" <nabige.aala@oss.qualcomm.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261203-nord-drv-dt-v4-4-a899d23af07a@oss.qualcomm.com>
-References: <20261203-nord-drv-dt-v4-0-a899d23af07a@oss.qualcomm.com>
- <20261203-nord-drv-dt-v4-4-a899d23af07a@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 10:47:18 +0000
+	s=k20260515; t=1796294859;
+	bh=5ocAGgR7haJy2sKBi8JnyfbGoaphIHG4IXDE2Ckk1dY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lI/LK9DgymiIgrHUY71eajbZ+tv5TAtmlL6ti8c2rEq/IfzZ7q/aQY/3wxWZemkxC
+	 IjLk4bI5Oq9n88gd9jSHjxJlr0jNmFrU5iVCsqgn+NKfQDrMgdebRRXHo9BL9IkVy5
+	 dkTn7fRTlQUvRbM5ggNyMMfPeCmh0opozNXtn1L+Pc/2avB0uFLlCVSKDXL8jEN5k/
+	 NI/HD6WVWwtoSRwtJIgVVh9cTSbq+zrHiC/rf0vwC8i2v79vgQCNIp3EYQBwyCQSPX
+	 ZRQfhi0mfIFVM+JracZWuiq74dtrlK8znKQc09cUiUr6GFlxA1ZYmJNLl6gScEI8Us
+	 GX04e3jV0CN8Q==
+Date: Thu, 3 Dec 2026 11:47:36 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: John Crispin <john@phrozen.org>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Christian Marangi <ansuelsmth@gmail.com>, 
+	devicetree@vger.kernel.org, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
+	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-pwm@vger.kernel.org, 
+	mfd@lists.linux.dev, Rajeev.kumar@airoha.com, upstream@airoha.com, 
+	Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
+Subject: Re: [PATCH 3/3] pwm: airoha: add support for AN7589
+Message-ID: <axE-SRESi4pZFykp@monoceros>
+References: <20261201194434.3132187-1-john@phrozen.org>
+ <20261201194434.3132187-4-john@phrozen.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,63 +61,314 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="gsqawekepdgi3ae6"
+Content-Disposition: inline
+In-Reply-To: <20261201194434.3132187-4-john@phrozen.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: display/msm: qcom,nord-dpu ordered after Nord MDSS
-  reference
-- [Low] dt-bindings: display/msm: inaccurate SM8750 DPU delta in commit
-  message
---
 
-commit 25e4c011f550841e0c4008111b3692ae88d7299d
-Author: Nabige Aala <nabige.aala@oss.qualcomm.com>
+--gsqawekepdgi3ae6
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 3/3] pwm: airoha: add support for AN7589
+MIME-Version: 1.0
 
-dt-bindings: display/msm: qcom,sm8650-dpu: Add Qualcomm Nord Soc
+Hello John,
 
-This commit adds the qcom,nord-dpu compatible string to the SM8650 DPU
-devicetree binding schema.
+On Tue, Dec 01, 2026 at 08:44:34PM +0100, John Crispin wrote:
+> The AN7589 flash map has a 4 bit set-id per channel instead of 3, and
+> the channel enable moves out of the map word into a separate register
+> at 0xe0, one bit per channel.
+>=20
+> Describe both layouts in match data. A SoC with an enable register uses
+> it in place of the enable bit of the map word. That register holds 32
+> channels, so the channel count moves into the match data as well: 32
+> for the AN7589, 33 for the EN7581 as before.
+>=20
+> The AN7589 PWM controller has no device tree node of its own. The GPIO
+> system controller MFD driver registers it as a cell. Match the cell by
+> name and use the device tree node of the parent, which is the PWM
+> provider.
 
-> Add DPU (v12.1) for Qualcomm Nord SoC which has noticeable
-> differences against SM8750 (v12.0):
->  - Added DSPP blocks
->  - Added INTF6-INTF10 and removed INTF1,INTF2 and INF5
->  - Added one more DP
+Why do we have this difference? And why is the PWM's parent device the
+PWM provider?
 
-[Severity: Low]
-Is this list of differences against SM8750 accurate?
+> Signed-off-by: John Crispin <john@phrozen.org>
+> ---
+>  drivers/pwm/pwm-airoha.c | 116 +++++++++++++++++++++++++++++++++++----
+>  1 file changed, 104 insertions(+), 12 deletions(-)
+>=20
+> diff --git a/drivers/pwm/pwm-airoha.c b/drivers/pwm/pwm-airoha.c
+> index 0cf6b011520a..14f8948dc6ea 100644
+> --- a/drivers/pwm/pwm-airoha.c
+> +++ b/drivers/pwm/pwm-airoha.c
+> @@ -23,6 +23,7 @@
+>  #include <linux/mfd/syscon.h>
+>  #include <linux/module.h>
+>  #include <linux/platform_device.h>
+> +#include <linux/property.h>
+>  #include <linux/pwm.h>
+>  #include <linux/regmap.h>
+>  #include <linux/types.h>
+> @@ -53,6 +54,7 @@
+>  #define AIROHA_PWM_REG_GPIO_FLASH_MAP_SHIFT(_n) (4 * (_n))
+>  #define AIROHA_PWM_GPIO_FLASH_EN		BIT(3)
+>  #define AIROHA_PWM_GPIO_FLASH_SET_ID		GENMASK(2, 0)
+> +#define AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE	GENMASK(3, 0)
 
-sm8750_intf in drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h
-only defines INTF_0 through INTF_3, so INTF_5 (spelled INF5 here) was
-not present on SM8750, and Nord also adds INTF_4 (used for DP1 in
-qcom,nord-mdss.yaml) alongside INTF_6 through INTF_10.
+What is bit 3 for en7581? If it's reserved and reads as zero, you can
+set it to GENMASK(3, 0) unconditionally.
 
-Similarly, sm8750_dspp already defines four DSPP blocks (DSPP_0 through
-DSPP_3), so "Added DSPP blocks" is imprecise without noting that it
-adds additional DSPP blocks.
+>  /* Register map is equal to GPIO flash map */
+>  #define AIROHA_PWM_REG_SIPO_FLASH_MAP(_n)	(0x0054 + (4 * (_n)))
+> @@ -61,6 +63,8 @@
+>  #define AIROHA_PWM_REG_CYCLE_CFG_SHIFT(_n)	(8 * (_n))
+>  #define AIROHA_PWM_WAVE_GEN_CYCLE		GENMASK(7, 0)
+> =20
+> +#define AIROHA_PWM_REG_GPIO_FLASH_EN		0x00e0
+> +
+>  /* GPIO/SIPO flash map handles 8 pins in one register */
+>  #define AIROHA_PWM_PINS_PER_FLASH_MAP		8
+>  /* Cycle(Period) registers handles 4 generators in one 32-bit register */
+> @@ -78,6 +82,14 @@
+>  #define AIROHA_PWM_NUM_GPIO			16
+>  #define AIROHA_PWM_NUM_SIPO			17
+>  #define AIROHA_PWM_MAX_CHANNELS			(AIROHA_PWM_NUM_GPIO + AIROHA_PWM_NUM_=
+SIPO)
+> +#define AN7589_PWM_NUM_CHANNELS			BITS_PER_TYPE(u32)
+> +
+> +struct airoha_pwm_soc_data {
+> +	unsigned int npwm;
+> +	u32 flash_set_id_mask;
+> +	u32 flash_en_mask;
+> +	u32 flash_en_reg;
+> +};
+> =20
+>  struct airoha_pwm_bucket {
+>  	/* Concurrent access protected by PWM core */
+> @@ -88,6 +100,7 @@ struct airoha_pwm_bucket {
+> =20
+>  struct airoha_pwm {
+>  	struct regmap *regmap;
+> +	const struct airoha_pwm_soc_data *soc;
+> =20
+>  	DECLARE_BITMAP(initialized, AIROHA_PWM_MAX_CHANNELS);
+> =20
+> @@ -417,9 +430,52 @@ static int airoha_pwm_sipo_init(struct airoha_pwm *p=
+c)
+>  			       AIROHA_PWM_SERIAL_GPIO_FLASH_MODE);
+>  }
+> =20
+> +static void airoha_pwm_flash_en_reg_get(struct airoha_pwm *pc,
+> +					unsigned int hwpwm, u32 shift,
+> +					u32 *addr, u32 *mask)
+> +{
+> +	const struct airoha_pwm_soc_data *soc =3D pc->soc;
+> +
+> +	if (!soc->flash_en_reg) {
 
-> diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8650-dp=
-u.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8650-dpu.yaml
-> index aa0cf0ec5b93f..430fa02d18a70 100644
-> --- a/Documentation/devicetree/bindings/display/msm/qcom,sm8650-dpu.yaml
-> +++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8650-dpu.yaml
-> @@ -19,6 +19,7 @@ properties:
->            - qcom,glymur-dpu
->            - qcom,kaanapali-dpu
->            - qcom,milos-dpu
-> +          - qcom,nord-dpu
->            - qcom,sa8775p-dpu
->            - qcom,sm8650-dpu
->            - qcom,sm8750-dpu
+This register selection is quite complicated already. Is it possible to
+set .flash_en_reg and .flash_en_mask for all device variants and drop
+the condition check here or simplify otherwise?
 
-[Severity: Low]
-Should this commit be ordered before commit "dt-bindings: display/msm:
-Document Nord MDSS" to keep dt_binding_check passing across the series?
+> +		*mask =3D soc->flash_en_mask << shift;
+> +		return;
+> +	}
+> +
+> +	*addr =3D soc->flash_en_reg;
+> +	*mask =3D BIT(hwpwm);
+> +}
+> +
+> +static int airoha_pwm_flash_enable(struct airoha_pwm *pc, unsigned int h=
+wpwm,
+> +				   u32 addr, u32 shift, bool enable)
+> +{
+> +	u32 mask;
+> +
+> +	airoha_pwm_flash_en_reg_get(pc, hwpwm, shift, &addr, &mask);
+> +
+> +	return regmap_update_bits(pc->regmap, addr, mask, enable ? mask : 0);
+> +}
+> +
+> +static int airoha_pwm_flash_enabled(struct airoha_pwm *pc, unsigned int =
+hwpwm,
+> +				    u32 addr, u32 shift, bool *enabled)
+> +{
+> +	u32 mask, val;
+> +	int ret;
+> +
+> +	airoha_pwm_flash_en_reg_get(pc, hwpwm, shift, &addr, &mask);
+> +
+> +	ret =3D regmap_read(pc->regmap, addr, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	*enabled =3D !!(val & mask);
+> +
+> +	return 0;
+> +}
+> +
+>  static int airoha_pwm_config_flash_map(struct airoha_pwm *pc,
+>  				       unsigned int hwpwm, int index)
+>  {
+> +	u32 set_id_mask =3D pc->soc->flash_set_id_mask;
+>  	unsigned int addr;
+>  	u32 shift;
+>  	int ret;
+> @@ -432,17 +488,15 @@ static int airoha_pwm_config_flash_map(struct airoh=
+a_pwm *pc,
+>  		 * If we need to disable the PWM, we just put low the
+>  		 * GPIO. No need to setup buckets.
+>  		 */
+> -		return regmap_clear_bits(pc->regmap, addr,
+> -					 AIROHA_PWM_GPIO_FLASH_EN << shift);
+> +		return airoha_pwm_flash_enable(pc, hwpwm, addr, shift, false);
+>  	}
+> =20
+> -	ret =3D regmap_update_bits(pc->regmap, addr,
+> -				 AIROHA_PWM_GPIO_FLASH_SET_ID << shift,
+> -				 FIELD_PREP(AIROHA_PWM_GPIO_FLASH_SET_ID, index) << shift);
+> +	ret =3D regmap_update_bits(pc->regmap, addr, set_id_mask << shift,
+> +				 field_prep(set_id_mask, index) << shift);
+>  	if (ret)
+>  		return ret;
+> =20
+> -	return regmap_set_bits(pc->regmap, addr, AIROHA_PWM_GPIO_FLASH_EN << sh=
+ift);
+> +	return airoha_pwm_flash_enable(pc, hwpwm, addr, shift, true);
+>  }
+> =20
+>  static int airoha_pwm_config(struct airoha_pwm *pc, struct pwm_device *p=
+wm,
+> @@ -552,17 +606,20 @@ static int airoha_pwm_get_state(struct pwm_chip *ch=
+ip, struct pwm_device *pwm,
+> =20
+>  	airoha_pwm_get_flash_map_addr_and_shift(hwpwm, &addr, &shift);
+> =20
+> -	ret =3D regmap_read(pc->regmap, addr, &val);
+> +	ret =3D airoha_pwm_flash_enabled(pc, hwpwm, addr, shift, &state->enable=
+d);
+>  	if (ret)
+>  		return ret;
+> =20
+> -	state->enabled =3D FIELD_GET(AIROHA_PWM_GPIO_FLASH_EN, val >> shift);
+>  	if (!state->enabled)
+>  		return 0;
+> =20
+> +	ret =3D regmap_read(pc->regmap, addr, &val);
+> +	if (ret)
+> +		return ret;
+> +
+>  	state->polarity =3D PWM_POLARITY_NORMAL;
+> =20
+> -	bucket =3D FIELD_GET(AIROHA_PWM_GPIO_FLASH_SET_ID, val >> shift);
+> +	bucket =3D field_get(pc->soc->flash_set_id_mask, val >> shift);
+>  	return airoha_pwm_get_bucket(pc, bucket, &state->period,
+>  				     &state->duty_cycle);
+>  }
+> @@ -574,17 +631,30 @@ static const struct pwm_ops airoha_pwm_ops =3D {
+> =20
+>  static int airoha_pwm_probe(struct platform_device *pdev)
+>  {
+> +	const struct airoha_pwm_soc_data *soc;
+> +	const struct platform_device_id *id;
+>  	struct device *dev =3D &pdev->dev;
+>  	struct airoha_pwm *pc;
+>  	struct pwm_chip *chip;
+>  	int ret;
+> =20
+> -	chip =3D devm_pwmchip_alloc(dev, AIROHA_PWM_MAX_CHANNELS, sizeof(*pc));
+> +	id =3D platform_get_device_id(pdev);
+> +	if (id) {
+> +		soc =3D (const struct airoha_pwm_soc_data *)id->driver_data;
+> +		device_set_of_node_from_dev(dev, dev->parent);
+> +	} else {
+> +		soc =3D device_get_match_data(dev);
+> +	}
+> +	if (!soc)
+> +		return -EINVAL;
+> +
+> +	chip =3D devm_pwmchip_alloc(dev, soc->npwm, sizeof(*pc));
+>  	if (IS_ERR(chip))
+>  		return PTR_ERR(chip);
+> =20
+>  	chip->ops =3D &airoha_pwm_ops;
+>  	pc =3D pwmchip_get_drvdata(chip);
+> +	pc->soc =3D soc;
+> =20
+>  	pc->regmap =3D device_node_to_regmap(dev_of_node(dev->parent));
+>  	if (IS_ERR(pc->regmap))
+> @@ -597,12 +667,33 @@ static int airoha_pwm_probe(struct platform_device =
+*pdev)
+>  	return 0;
+>  }
+> =20
+> +static const struct airoha_pwm_soc_data en7581_pwm_soc_data =3D {
+> +	.npwm =3D AIROHA_PWM_MAX_CHANNELS,
 
-That earlier commit adds qcom,nord-mdss.yaml with an example node using
-compatible =3D "qcom,nord-dpu", which fails make dt_binding_check until
-this commit adds the compatible string to qcom,sm8650-dpu.yaml.
+EN7581_PWM_NUM_CHANNELS?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-nord-drv-d=
-t-v4-0-a899d23af07a@oss.qualcomm.com?part=3D4
+> +	.flash_set_id_mask =3D AIROHA_PWM_GPIO_FLASH_SET_ID,
+> +	.flash_en_mask =3D AIROHA_PWM_GPIO_FLASH_EN,
+> +};
+> +
+> +static const struct airoha_pwm_soc_data an7589_pwm_soc_data =3D {
+> +	.npwm =3D AN7589_PWM_NUM_CHANNELS,
+> +	.flash_set_id_mask =3D AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE,
+> +	.flash_en_reg =3D AIROHA_PWM_REG_GPIO_FLASH_EN,
+> +};
+> +
+>  static const struct of_device_id airoha_pwm_of_match[] =3D {
+> -	{ .compatible =3D "airoha,en7581-pwm" },
+> +	{ .compatible =3D "airoha,en7581-pwm", .data =3D &en7581_pwm_soc_data },
+>  	{ /* sentinel */ }
+>  };
+>  MODULE_DEVICE_TABLE(of, airoha_pwm_of_match);
+> =20
+> +static const struct platform_device_id airoha_pwm_id_table[] =3D {
+> +	{
+> +		.name =3D "airoha-an7589-pwm",
+> +		.driver_data =3D (kernel_ulong_t)&an7589_pwm_soc_data,
+> +	},
+> +	{ /* sentinel */ }
+> +};
+> +MODULE_DEVICE_TABLE(platform, airoha_pwm_id_table);
+> +
+>  static struct platform_driver airoha_pwm_driver =3D {
+>  	.driver =3D {
+>  		.name =3D "pwm-airoha",
+> @@ -610,6 +701,7 @@ static struct platform_driver airoha_pwm_driver =3D {
+>  		.of_match_table =3D airoha_pwm_of_match,
+>  	},
+>  	.probe =3D airoha_pwm_probe,
+> +	.id_table =3D airoha_pwm_id_table,
+
+By introducing the id_table you make platform_match() stop match for
+devices with (strcmp(pdev->name, "pwm-airoha"). Did you check this
+doesn't matter? Please mention that change in the commit log.
+
+>  };
+>  module_platform_driver(airoha_pwm_driver);
+> =20
+
+Best regards
+Uwe
+
+--gsqawekepdgi3ae6
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRSMYACgkQj4D7WH0S
+/k72dQf/TVVkdz+Ws6Pxqc0fVnmRWTs/zHCLWmhI3eM7gzuYLixd8qUZ/3WZ1cVd
+5MUslAhlWl2Og6A7gQSyVxoX7f8OcfDc9wM1/PvNZ9mj35zWL2K+ES0J6y6jWa87
+pUqQKiz7rb57n3C9GrylG7Oldn8F575PnyfkTwy037YttAnvhlXClJhaxiTof5bK
+TEtn/aHX20Uo2bF6yx8tVYDx2ALwuMQxN1DLlZj8Ddr7dbXHfq4gZv6q2LpMeRFy
+e7PX+fT1Tf4fxrRb60mmhNXxIglYkX/IzWq5r1kdh1Okbc84PN0vH4eweAtGZW+4
+p8ZRFdf0eVLwwTzk1I6bB18xLmOCsg==
+=nBho
+-----END PGP SIGNATURE-----
+
+--gsqawekepdgi3ae6--
