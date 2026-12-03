@@ -1,125 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314200;
-	b=2ynC87X824KQAcRzKc0KasqibkZjlWffcSsDpJN0PbhtbiFtrhXMXDZvMSgSzlAwDgWW
-	 hXepoW6NNMvmnLKGgcjL1I0LVruoR8Ykn24hSt+PcGR81StvqH9w0nRIr2x0horwYLsIS
-	 4AROh1hT5FlnDhP1kYqdzl6YYRKxxF+YOf4O87DkdrmI7eFulECHpfll9ydi1Cx86dA/Q
-	 C47iGX/SbsvI/SK7FcUjBncqhD77UlW+U9KmQ/890frY9vAHRgy6ChbDwrRFLc0Ip7ZWr
-	 V7MrOm6ElPoZpbop7lJY+IIwrxDs8OgnOh5bZC2TfOU3QhXsfglrS2qWurBW/d33jWg==
+	t=1796314281;
+	b=ttfQaBPCDBa+EnS2Go2y5Lcs0VeFVPOxkglpj+NmC4tXlmznsMnzhuZRFF9Zt3+ZSGjN
+	 kD/0AGIQ2UibeMyuUi4zQyEafC3PZiPxX5PJ2ZC2T3Ex0RGMDbYeQzaH6c3DwVrrtZqba
+	 2Sr2GvrCeW6TE9q4tbAxMPaRPmQOzvuMHGSNON49/UiptIVi46WrXvL71X8/76XvoKkNW
+	 CMmw0Hz3GqMF0k+dSnRoaAfJEFT3bwFuGNPtrEWPdGVkI0zt8Kn6oxVbOXLh1C9VQGpbn
+	 a/1792TFtCS9Af9F7iEzFTg61IXBQoPhGRRYId/VXq3lSXzA+Shrf/yELY9l1/jZYzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314200;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=i0sXxe041E7rJ1SdDgETS2rC0Z564nF254qnrydg7Zc=;
-	b=5rtS/x7uLJ0TnWf4sGiZ0lkP7rvL97KQZMbZ3TDIPxYNZrk3izD4Hu5TLyACwTF9dYGQ
-	 3xfdcBvEiWhA5rTBHlwzzVn0/mxA1EVMl/8MNd33c1LJqbcJ8kksqz+uk3kQFKlMvLUJw
-	 aYwQkTx/pQWcLjb4wD6jcgBooBYq+kPw+1U+GDkBuYD0O+v63eFHogzwzkYHUqOI6iXYm
-	 h4V8stRRorSpgibKFLI09RURLh9/tqAoMYJ9zS2qTFxy7UCjwb30MS7WfLihefeedo1Wz
-	 T5KH35DGextjAWuAXhJ/epQ02gH3J6bOgdpZ2LxAoakuX/8zGMzlfjMNffz2W7X+bLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314281;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:User-Agent:
+	 In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uaOh/37/2dZogWf2n/ToE7GHGfJ4Zlwi4bEF4HziW/w=;
+	b=b/VuNyV3nJBF9xdQBPFLMsyJlQzHaZ+GYrmvAyQGzP6ivemgtcx9o/PWQF9//dbA/RAp
+	 7AZvp+KszHa+qoPr5n6nngZVo4U6yMFE4OoeJewNdSv7BBjLJMFb60p6WqY9OoPB+ei1E
+	 /LBtkFk9bmEyzckwu5w6wertzWcV4E/w2c1PJIyI0j9mHDraLqSliPQPq+7aZik6CV73I
+	 hbZXaD89a7CTJjr1AEoHeBe6NSILwMwoYmO2NY96w2ilBmBdFO1RSu4cEbwAcY1/wNYAV
+	 +8gBzHFKQXhTaSq0J/T+JoshEAFmE0l8Cs+SYBMgzsv4ADx1bd7o1cmhHngVfqa/yQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=k0dQb0Fl;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Oh+FL1ja;
-	arc=none smtp.remote-ip=103.168.172.136
-Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=packett.cool;
+	spf=pass smtp.mailfrom=packett.cool;
+	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Ib8oSX8K;
+	arc=none smtp.remote-ip=95.215.58.207
+Received: from mta1.migadu.com (out-207.mta1.migadu.com [95.215.58.207])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11FD7606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:09:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11FD7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF3B606A333
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:11:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF3B606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=packett.cool
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=packett.cool
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=k0dQb0Fl;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Oh+FL1ja
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailflow.phl.internal (Postfix) with ESMTP id 47B2D1380211
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 11:09:54 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Thu, 03 Dec 2026 11:09:54 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796314194;
-	 x=1796317794; bh=i0sXxe041E7rJ1SdDgETS2rC0Z564nF254qnrydg7Zc=; b=
-	k0dQb0FleUdCbweGs+OquOqsx7s7l3WnmINqUIPct/y32Kb+Qr6Xqr6zRcAYOYSQ
-	evNpeYlNb76lpChZXQKoieGRbJTbTTiWFSDb7ilTkeIQP9hFb8bvnktF6PcB2BRx
-	BAOVjVzRhZEpBkOV5tvMijWMQEIybDaLd6ogo6ppcmFvzxm9f0Z1QabojolENIhG
-	ESBPJYXEocDr4dMla1tq7z9IvhySx5ELPol+4xJPMPBHuD6VaYPj80CqqIpBW/n5
-	u7rauFizjSUdcopVdfTAbjNhhgnuEZfVqAtyesNngjUzA/yB1hSqRJrNM/dvSfzG
-	tdSKuw0H4E7+eInaeXQB4w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796314194; x=
-	1796317794; bh=i0sXxe041E7rJ1SdDgETS2rC0Z564nF254qnrydg7Zc=; b=O
-	h+FL1jaKmZd74Fkqv5XH1RTRb8kyLXsWGffgPcR1k1B6/6km0inqxkHLCVKrYC1C
-	skhfMbmcKlGkadp8OzqXiZON3O/xwiViKKTE+UNE+1XnWC5ABamNZm2vhy7zlwsv
-	YTkysgjxvK/FJewW11nCab0+7u0vTAXOj8D3HC1URNtKLF9jSUvSenjbebmLCWIA
-	bw99YMKZ9nuSzLXw+kxf72ru+/yfwlkxqPESYgAbg/KW2hkyUbfqOWb9deI+swHN
-	VUcF97JqwsurHvnGT2cIplfw2i2dgYYYNhRRh4OQ4eEWbYNrx9LH/wyvohcS+YFn
-	W+ZnXVq4idjyyq/dijvsg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796314194; d=fastmail.com;
-	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:ABdwMqsaFtWQuVjvod+wKQc9gzK+I3mwW9sUWvvL0Sw+2hn
-	72TGccDzvBGYKfGJ0vgm+gR17aXstitdYvcC0KSDZ1042UwlpYWFNo85a2Rsb5jV
-	X0tjQ48yNihFyJeiUZ7nE4F++rKWfFYJIgzDeovSfM77Y4kOs07h2UtauLd6FTPY
-	ICfMOf/LIWrgqnpRuGYYjbH56cw/PIXXbxYVB1jWczzB9HgO/v27v00gdJ3yv2NE
-	BztkLR52z6oOyRC//KFgWabCTEBIxpc9bvpuzcwA9GburiFeHXbbL+p67Mp3rT++
-	m3Z2IFJeOiMWKyX65W0u1sXVkncBQ6yylvULlPg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:W46vTqHHacllxzoxrD8FT0kWdIr7ZuVKuwKR0Hd9g0s=:i0sXxe041E7rJ1SdDgETS2rC0Z564nF254qnrydg7Zc=;
-X-ME-Sender: <xms:UpQRazqFp_dPU8pkfziq8Isk2jV-IdPJvUAhllbOUHumEBG5XpOU6g>
-    <xme:UpQRa1BMhh9nm2OfW984m4Zare3_8KOMgYDx1Ic4sqE-B2pGWuGwnfZlnHTZ6C3Fj
-    qvFRNJueQf8M0DTGhcrHIw-CDC0zODOvGE2yxhbVN-sJBt8oemAXmL_>
-X-ME-Received: <xmr:UpQRa1xiTM0CF-PAEWnKfrnZrON1aQG7cSpC9ebfxCJkIsxiaRi25fpSuqY>
-X-ME-Proxy-Cause: dmFkZTEmbmnMCjPr4lNylsXAGR7VgTNw5LPstguKAF6NY4oJDGPAS2xohX8Wdqxy1fnPwL
-    IImbQg0yiDQGJJR6aPfsAp9U4gzKSNZinmJQ4JKWDWMso5IANwg6juYDb7lKLsxK8f872I
-    SXiqPwYMs1KfqZHxyqbjALewkI7yoLo6fzfdU2wehWgn5UbHaNzQy09iwiX8wC5/zk7Y2T
-    7Du1tcukrNpJLY/GTdoGfdNppzluFeHSwBppTlfHQ8p3D77+C3Om/kfMPOUFpAAmPbKFR5
-    a2wumR8r5Zv7xsUUFJM5Z06XZMi+p1oduYwIDFghCoWzydSvm9KnT/5CkkrXATumTaPzGZ
-    t9eHrJP7DvLyCr8dIXm9mUXkjvISSSCyWiz/l6YfjE30EPz9QmEf5DGpGnQYnZ7/WjPPG/
-    +U0LXNltuaq32ejW23JBY3EYjhAFZA2Eq2kncEK7x9p0ao5YlKQgmik+uEC65ArYgFqv4Q
-    i3wFvL8Q+IRkCgJ5F6WxyzMllmHcQr4Ted7P0y2+pjlSkNguWVMmXNROZ/Fg9oq1wS8f/g
-    +R2LmfBmQwSjQlEMFRwuezyU3XVZqCPzAokv6Omh3/7kZtT3srepgZCq97iI2KrM29K76e
-    6iefywhgl0yY4i936gLK/7OUInKsaFTTEYgJ4yW9tACumX2l4XG81D0gz/bQ
-X-ME-Proxy: <xmx:UpQRay1l-Gl13yhnvzwF9pGvTdlDAQLuYt0lqqA6Z8pW08CEnCFndw>
-    <xmx:UpQRa1zw1CMxmekrYqXfjLAAndu5DHuwFtP1MFz3_mI487iBoUfbQA>
-    <xmx:UpQRa5HTITYSFT05MUvyFKLnvzxztuffob6Lsxt9pn32kwg5BWD27A>
-    <xmx:UpQRa4a6dIqMLFc0aALBMnTB0cAVdO2VGzYbFX_k2L707EGX_A3RnA>
-    <xmx:UpQRa1Dd0kmI5_dilSmSQpZ0JqovTg8V3oL6fdJWvxxjouCoykf1XFXH>
-Feedback-ID: i7c6e4a98:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 11:09:50 -0500 (EST)
-From: Evan Zane <evan.zean@fastmail.com>
-To: sashiko-reviews@lists.linux.dev,
-	devicetree@vger.kernel.org
-Cc: robh@kernel.org,
-	conor+dt@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Evan Zane <evan.zean@fastmail.com>
-Subject: Re: [RFC PATCH v3 2/4] arm: novatek: Add NT9856x SoC support
-Date: Thu,  3 Dec 2026 16:09:42 +0000
-Message-ID: <20261203160921.276c1e52eadf.evan.zean@fastmail.com>
-X-Mailer: git-send-email 2.51.1
-In-Reply-To: <sashiko-outbox-248148@kernel.org>
-References: <cover.1796311961.git.evan.zean@fastmail.com> =?utf-8?q?=3Ced7f3?= =?utf-8?q?15745d79e3f223fb8a62c8babb0d2ba9e3d=2E1796311961=2Egit=2Eevan=2Ez?= =?utf-8?q?ean=40fastmail=2Ecom=3E?= <sashiko-outbox-248148@kernel.org>
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Ib8oSX8K
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=/Ci4qaFX2oEkARry1MHxSMt1NDozLAoajPJLWVsQkEY=;
+ c=simple/simple; d=packett.cool;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796314277; v=1; x=1796919077;
+ b=Ib8oSX8KXtkmo2xGx36ANK5I9UpzYAbEX5qiBXpzAEpjAYyCkff+ocq6Lr4L3sfeLVzLxHs6
+ varY5pPOQF396n1gmBayeu66PtnCwqMKjA4riVGWju0hcTCarW2+IagxdXWZGVUBBCOe4AMWvpf
+ UidkqSQ+Hn8WOqpQkDlk5W/W8pyCZ65YtDfYkGXXcaYgmp3PldgO4VJ1jY7Krydrxv9hnpXobbX
+ RO/kOg0o/vekurEtTN9oWUWnwCSBXv+1kk4IoLOibpbJqWwLNDLpIhAW501f0KkV2daO7/+1JrN
+ Xkh1LgGG3+HPNPs32UAQiFyUOqHAH0JMHxDFsDrkr0/HQ==
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5a72d8d72f7c0bba;
+	Thu, 03 Dec 2026 16:11:16 +0000
+X-Mizu-Trace-ID: 5a72d8d72f7c0bba
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 03 Dec 2026 13:11:05 -0300
+From: Val Packett <val@packett.cool>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+CC: =?ISO-8859-1?Q?Barnab=E1s_Cz=E9m=E1n?= <barnabas.czeman@mainlining.org>,
+ Michael McAllister <me@michaelmcallister.org>, Kees Cook <kees@kernel.org>,
+ Tony Luck <tony.luck@intel.com>,
+ "Guilherme G. Piccoli" <gpiccoli@igalia.com>, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, phone-devel@vger.kernel.org,
+ ~postmarketos/upstreaming@lists.sr.ht, linux-kernel@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_6/6=5D_arm64=3A_dts=3A_qcom=3A_sm6?=
+ =?US-ASCII?Q?115=3A_Add_Motorola_Moto_G9_Power_=28cebu=29?=
+User-Agent: Thunderbird for Android
+In-Reply-To: <e0be0b6c-6ac8-464e-9556-4505211b3f79@oss.qualcomm.com>
+References: <20261109221453.658316-1-val@packett.cool> <20261109221453.658316-7-val@packett.cool> <e0be0b6c-6ac8-464e-9556-4505211b3f79@oss.qualcomm.com>
+Message-ID: <3BD05BDF-5985-4A7F-A7B2-3EB1B5244BE0@packett.cool>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -129,24 +77,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> Should ARCH_NOVATEK and MACH_NT9856X be placed in arch/arm/Kconfig.platforms
-> instead of creating a new arch/arm/mach-novatek/ directory?
 
-The device tree in this series describes only the boot CPU, and the
-interrupt controller, timer and UART all use existing drivers. That's
-why mach-novatek currently contains only a Kconfig file.
 
-I chose a separate directory because I expect follow-up work to need
-some Novatek-specific code. For example, bringing up secondary CPUs on
-a multicore Novatek SoC may require a SoC-specific startup sequence.
-Trusted boot may also require early kernel setup if the firmware uses
-a Novatek-specific handoff to Linux.
+El 3 de diciembre de 2026 10:52:28=E2=80=AFa=2E=C2=A0m=2E ART, Konrad Dybc=
+io <konrad=2Edybcio@oss=2Equalcomm=2Ecom> escribi=C3=B3:
+>On 11/9/26 11:14 PM, Val Packett wrote:
+>> Add a device tree for the Moto G9 Power with the Tianma display panel
+>> based on the Novatek NT36525B DDIC=2E The panel driver will be added
+>> and enabled here in separate commits=2E
+>>=20
+>> Signed-off-by: Val Packett <val@packett=2Ecool>
+>> ---
+>[=2E=2E=2E]
+>
+>> +&i2c1 {
+>> +	/* awinic,aw99703 backlight @ 36 */
+>
+>I have no idea if that helps whatshowever but I see there's a
+>aw9970*6*=2Ec
+>
+>Konrad
 
-Would the ARM maintainers prefer to keep these options in
-arch/arm/Kconfig.platforms until the first patch that needs
-mach-novatek?
+No, but it works with the submitted but not landed yet series:
+
+<https://lore=2Ekernel=2Eorg/all/CACi=3DOv4qxW_HmgcjRJLg3SWGKd2S+3rcevjpp8=
+ELf6z7RBP3qw@mail=2Egmail=2Ecom/>
+
+Apparently there are *two* now, even:
+
+<https://lore=2Ekernel=2Eorg/all/20261202-bl-aw99703-upstr-v2-2-cc41570c04=
+04@kemnade=2Einfo/>
+
+Would be nice if any of these landed soon, I could send a v2 with backligh=
+t then=2E=2E
 
 Thanks,
-Evan
+~val
