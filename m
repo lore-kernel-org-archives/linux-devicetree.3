@@ -1,73 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314281;
-	b=ttfQaBPCDBa+EnS2Go2y5Lcs0VeFVPOxkglpj+NmC4tXlmznsMnzhuZRFF9Zt3+ZSGjN
-	 kD/0AGIQ2UibeMyuUi4zQyEafC3PZiPxX5PJ2ZC2T3Ex0RGMDbYeQzaH6c3DwVrrtZqba
-	 2Sr2GvrCeW6TE9q4tbAxMPaRPmQOzvuMHGSNON49/UiptIVi46WrXvL71X8/76XvoKkNW
-	 CMmw0Hz3GqMF0k+dSnRoaAfJEFT3bwFuGNPtrEWPdGVkI0zt8Kn6oxVbOXLh1C9VQGpbn
-	 a/1792TFtCS9Af9F7iEzFTg61IXBQoPhGRRYId/VXq3lSXzA+Shrf/yELY9l1/jZYzg==
+	t=1796314358;
+	b=a5XLblSPmU9E1lQ7lu21xlZSQ70sk0b2pqm4xri1LPJB9Oplq2ccW44iAOMNfGDIFDaw
+	 nqKq45mdcSxe8BNXzYXDiufWgbqWfJlEpT9P+269gjU4jMlibxm8A4wFgeToFFvJ/aCyb
+	 CW5WyCGPhjTFbH76apXuT+qUlyEtt1rFPW4tc20urOOqR56dG7xXrcIh1HyasHY2qhqmI
+	 lyJBGx0tXx0p18G3BLH5Olgbn0/rqfJA4tFaEekcwzVAue3SVIgd1cuL+hyxUYsKUebcN
+	 3ox15AQFmoM7lXNBE6V7WE6ozKqV1SQ+qOSqyGbKB8k2vFzgtbrEuJHye4ShXxywJKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314281;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:User-Agent:
-	 In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uaOh/37/2dZogWf2n/ToE7GHGfJ4Zlwi4bEF4HziW/w=;
-	b=b/VuNyV3nJBF9xdQBPFLMsyJlQzHaZ+GYrmvAyQGzP6ivemgtcx9o/PWQF9//dbA/RAp
-	 7AZvp+KszHa+qoPr5n6nngZVo4U6yMFE4OoeJewNdSv7BBjLJMFb60p6WqY9OoPB+ei1E
-	 /LBtkFk9bmEyzckwu5w6wertzWcV4E/w2c1PJIyI0j9mHDraLqSliPQPq+7aZik6CV73I
-	 hbZXaD89a7CTJjr1AEoHeBe6NSILwMwoYmO2NY96w2ilBmBdFO1RSu4cEbwAcY1/wNYAV
-	 +8gBzHFKQXhTaSq0J/T+JoshEAFmE0l8Cs+SYBMgzsv4ADx1bd7o1cmhHngVfqa/yQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314358;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=GMAPuWbEYvaPosxDJDypqNRykToFQH/m0G3c4kt0nTA=;
+	b=vTFEuHIIxem20cxeDpfSAZGkKg5mrAZk+9rJ2NlT1vCsg2QLXq1qsg7zCgY6CootztzH
+	 ITusk/lzh4Yf8a6AF0SV4teKQ4ZynXNzWaEpjkMpahoyVfmjRFnMgwKiQtzvQs+2Dp6cZ
+	 YZpFm2XPGMm2tSaEx6PNV2UR+LAsM4FJFQGAug46VJanwmY8fajj5X5DTKmyDMdJqlQ1Y
+	 jAo4xzJOgEPUn1JkVDqr2lCDvGL4AOOZcqJ6jRK5quTN3T9vU+jMceRRAHdkHXPPGgnFD
+	 aadbw4TcbSj3o6QEJ02eqcky7+mQDh3cf7jh0HaEhNBN+DIUjgt+/wUT14pJgOpbwsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=packett.cool;
-	spf=pass smtp.mailfrom=packett.cool;
-	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Ib8oSX8K;
-	arc=none smtp.remote-ip=95.215.58.207
-Received: from mta1.migadu.com (out-207.mta1.migadu.com [95.215.58.207])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xyur6hU7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF3B606A333
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:11:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF3B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=packett.cool
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=packett.cool
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BB11606A32C
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:12:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=Ib8oSX8K
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/Ci4qaFX2oEkARry1MHxSMt1NDozLAoajPJLWVsQkEY=;
- c=simple/simple; d=packett.cool;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796314277; v=1; x=1796919077;
- b=Ib8oSX8KXtkmo2xGx36ANK5I9UpzYAbEX5qiBXpzAEpjAYyCkff+ocq6Lr4L3sfeLVzLxHs6
- varY5pPOQF396n1gmBayeu66PtnCwqMKjA4riVGWju0hcTCarW2+IagxdXWZGVUBBCOe4AMWvpf
- UidkqSQ+Hn8WOqpQkDlk5W/W8pyCZ65YtDfYkGXXcaYgmp3PldgO4VJ1jY7Krydrxv9hnpXobbX
- RO/kOg0o/vekurEtTN9oWUWnwCSBXv+1kk4IoLOibpbJqWwLNDLpIhAW501f0KkV2daO7/+1JrN
- Xkh1LgGG3+HPNPs32UAQiFyUOqHAH0JMHxDFsDrkr0/HQ==
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5a72d8d72f7c0bba;
-	Thu, 03 Dec 2026 16:11:16 +0000
-X-Mizu-Trace-ID: 5a72d8d72f7c0bba
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 03 Dec 2026 13:11:05 -0300
-From: Val Packett <val@packett.cool>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-CC: =?ISO-8859-1?Q?Barnab=E1s_Cz=E9m=E1n?= <barnabas.czeman@mainlining.org>,
- Michael McAllister <me@michaelmcallister.org>, Kees Cook <kees@kernel.org>,
- Tony Luck <tony.luck@intel.com>,
- "Guilherme G. Piccoli" <gpiccoli@igalia.com>, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, phone-devel@vger.kernel.org,
- ~postmarketos/upstreaming@lists.sr.ht, linux-kernel@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_6/6=5D_arm64=3A_dts=3A_qcom=3A_sm6?=
- =?US-ASCII?Q?115=3A_Add_Motorola_Moto_G9_Power_=28cebu=29?=
-User-Agent: Thunderbird for Android
-In-Reply-To: <e0be0b6c-6ac8-464e-9556-4505211b3f79@oss.qualcomm.com>
-References: <20261109221453.658316-1-val@packett.cool> <20261109221453.658316-7-val@packett.cool> <e0be0b6c-6ac8-464e-9556-4505211b3f79@oss.qualcomm.com>
-Message-ID: <3BD05BDF-5985-4A7F-A7B2-3EB1B5244BE0@packett.cool>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xyur6hU7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C8481F0089F;
+	Thu,  3 Dec 2026 16:12:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796314357;
+	bh=GMAPuWbEYvaPosxDJDypqNRykToFQH/m0G3c4kt0nTA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Xyur6hU76WcUtxl0n/fg16MJfzDj6Vt2crMh7dQd6rLFKfegw2JlGS7q7zxAFbeEj
+	 +Dg77b5JaZAaLqvy2pCai1ov3Xh6ZLlZA2SYo8PbuGhr5Nu9X3N7HJf4haGT2Z0Pon
+	 EHUwaSdEbui1fUOEcQH31fw053toy8yVg1Bn54kVmmbk83Gfvbh5K5E+DPnwGmUwU2
+	 kOWwmsHYJcsxtTweiIg86TnuiaRzmE0hVytTOWmd36UJYdEggUeuVw6LUkED5kRW5M
+	 H3Ats/cMcAuv/KzEA1FkBFQUlHNMVyj6XWwqkyuIHDecp1SKxMPg3/SkUMUe5DDESI
+	 i/yrj88YIq2UA==
+Message-ID: <sashiko-outbox-248181@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: thermal: Add Apple T7000 die
+ temperature sensors
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jeroen Trappers" <jeroen.trappers@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203155600.3911447-2-jeroen.trappers@gmail.com>
+References: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
+ <20261203155600.3911447-2-jeroen.trappers@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 16:12:37 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,44 +60,87 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: thermal: merge of disjoint PMGR and TCC blocks
+  into one DT node
+- [Low] dt-bindings: thermal: unjustified minItems: 1 makes TCC page
+  optional
+--
 
+commit 98e2e31e2df770c267988433fedc4f9f8b671b26
+Author: Jeroen Trappers <jeroen.trappers@gmail.com>
 
-El 3 de diciembre de 2026 10:52:28=E2=80=AFa=2E=C2=A0m=2E ART, Konrad Dybc=
-io <konrad=2Edybcio@oss=2Equalcomm=2Ecom> escribi=C3=B3:
->On 11/9/26 11:14 PM, Val Packett wrote:
->> Add a device tree for the Moto G9 Power with the Tianma display panel
->> based on the Novatek NT36525B DDIC=2E The panel driver will be added
->> and enabled here in separate commits=2E
->>=20
->> Signed-off-by: Val Packett <val@packett=2Ecool>
->> ---
->[=2E=2E=2E]
->
->> +&i2c1 {
->> +	/* awinic,aw99703 backlight @ 36 */
->
->I have no idea if that helps whatshowever but I see there's a
->aw9970*6*=2Ec
->
->Konrad
+dt-bindings: thermal: Add Apple T7000 die temperature sensors
 
-No, but it works with the submitted but not landed yet series:
+This commit adds a Devicetree binding schema for the Apple T7000 (A8) die
+temperature sensors and a corresponding MAINTAINERS entry.
 
-<https://lore=2Ekernel=2Eorg/all/CACi=3DOv4qxW_HmgcjRJLg3SWGKd2S+3rcevjpp8=
-ELf6z7RBP3qw@mail=2Egmail=2Ecom/>
+> diff --git a/Documentation/devicetree/bindings/thermal/apple,t7000-therma=
+l.yaml b/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+> new file mode 100644
+> index 0000000000000..c5418ba9697b0
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+> @@ -0,0 +1,65 @@
 
-Apparently there are *two* now, even:
+[ ... ]
 
-<https://lore=2Ekernel=2Eorg/all/20261202-bl-aw99703-upstr-v2-2-cc41570c04=
-04@kemnade=2Einfo/>
+> +properties:
+> +  compatible:
+> +    const: apple,t7000-thermal
+> +
+> +  reg:
+> +    minItems: 1
+> +    items:
+> +      - description: power manager (SOC) sensor page
+> +      - description: CPU complex (TCC) sensor page
+> +
+> +  reg-names:
+> +    minItems: 1
+> +    items:
+> +      - const: soc
+> +      - const: tcc
 
-Would be nice if any of these landed soon, I could send a v2 with backligh=
-t then=2E=2E
+[Severity: Medium]
+Should the power manager and CPU complex sensor pages be modeled as two
+separate DT nodes instead of one composite thermal-sensor node?
 
-Thanks,
-~val
+In arch/arm64/boot/dts/apple/t7000.dtsi these are physically disjoint
+subsystems about 190 MiB apart: the power manager sits at 0x20e000000
+and the CPU complex at 0x202220000.  The two blocks have independent
+register layouts and no shared hardware state.
+
+Merging independent IP blocks into one node to keep Apple's flat 0..4
+numbering locks in a DT ABI that makes per-block resources (clocks,
+interrupts, power-domains) awkward to attach and does not scale cleanly
+to sibling SoCs with different CPU cluster counts.
+
+Each block can be its own thermal-sensor node with local sensor IDs and
+distinct compatibles for the different register layouts.
+
+> +
+> +  "#thermal-sensor-cells":
+> +    const: 1
+> +    description: |
+> +      The sensor ID, Apple's tempsensor index:
+> +        0 =3D power manager (SOC) sensor 0
+> +        1 =3D power manager (SOC) sensor 1
+> +        2 =3D CPU complex (TCC) sensor 0
+> +        3 =3D CPU complex (TCC) sensor 1
+> +        4 =3D CPU complex (TCC) sensor 2
+> +      IDs 2 to 4 need the "tcc" page.
+
+[Severity: Low]
+If both pages remain in a single apple,t7000-thermal node, should reg
+and reg-names drop minItems: 1?
+
+The binding matches only one fixed SoC compatible and documents sensors
+0..4 across both pages, without describing any hardware variant that
+lacks the tcc sensors.  Allowing the tcc entry to be omitted accepts
+nodes where documented sensor IDs 2..4 cannot work.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203155600.3911=
+447-1-jeroen.trappers@gmail.com?part=3D1
