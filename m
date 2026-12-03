@@ -1,62 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297004;
-	b=Ixxm1ePSLkW1p2EiZ3TiUGCoHkYeY+lqF74wkCto523tCZsfy0VK9C/pp0e2zu4ijDzk
-	 e0aJvw94OieP0ZnONfaq2fgErjGTiJ1j4Rv82KUuN4mqaELr3xMAVy2dryDnxL733K2L6
-	 Nz1+fiFACY0lmpHZuMpgM8o1fctclNfeJxoseXNKBwP/u3BPf9zY829u/OALvnN05Y1s1
-	 d8NmtRDemUYdU0//zWq0BUxQ2iK41rt5+jb77FhDMrFcGsxOI5PsZ31zfA395hHqG8OQW
-	 MoA/ceoSaczoxj9uSEE7e4yEIxgxpWdtZJoCDWKM4TiceDaOADdgASCn3ykkXUsRhxw==
+	t=1796297211;
+	b=fABPGt1DbSxpZrjhBI6RLGGFpjnano3kZy/pJ6O6gPN6IOa7L+TZWmOxruEvzFChEiau
+	 bm5nb/ZRzfP32wD5E6JXJM4ZoZCTGKG1tkeKZs8e4YZgVSzrTjg/unJi3X/txmhL+A1Ww
+	 QFME/otMHRl+wyhT/5OgqgL7epRjw2PCYgdgiXq4zVYSl+d4TLaer7+zqFBW18prrF509
+	 rdSynfTX0ktgn6oTIK+ztE0Tc3v45L/GypbJL5Hmt5WFge+l3M/kqYWSl5cWvqHhgyGMD
+	 K9LIDc0RAOkCFkRdMJwjNt5bApihhLMpEg+WZxSXOhaF3KwPuPFlJN/X2sGLaCtEVyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297004;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8GgjJRxMW+xpF60JgNPK2Q1xdbCKS4FNikG/NM5Dd/M=;
-	b=lqwo7gdTzMeO9UUHvvR4VBy0qw2cnZfbaUSwLMpxqwltaiJF54PG1kJTeT46qWh4w3ju
-	 p6jTYA7tx2s//gmaT9tAfsXEPmsYICrhvoTptIraHpLJzYdZu3TtlIiMfSOLnwtHgUNJZ
-	 eQuDb0W/72G8JVFTN45tYC9Ia3cgsVP05P/kUcKbsyyPR2xQmCtFYn3X9v5L3MWjOI821
-	 LTBi6PiJJE7EArGskYDj15D/mO9+GMzR8zHohW2O8wGaPcYYdcHgS17YQpKQarnSJIL5H
-	 xV0atYjjoUrFuswcx67IEE53awMJ7KBY2HrZnSxOpIZ1PJfwZkWN9TsNDqneya4PHbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297211;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=3XrMfro+DNuRGyamYF0gcD8b/DUmQDNOsD53KZeRw5k=;
+	b=dxYonyHwZbHEnB0aSHhmjFYZnL0ZSXc+zVp87lsZYyIBNri/p7+yjq+WT48a5UVsJaYl
+	 FV37UZkTg5GxN8Jrs3PAqc3mxW4bwm49hB6Rcmn6jlw7x6M05vJC0n0Db5QQi3J9haksv
+	 0GlFjnqgetM6uXBQKZCcDgO/Ra0Kv6OdK5ecmZgkoKPyETMT/nvkAEAnrEuWL781EhlyH
+	 Rpav18cwYCgTsqdJlp7lkOKB334gNjzD/nE26jw6eq73gWagE2jU5LN04cR0rQnaeA/py
+	 NqljGUpaQ/grPRQ8B9hcRlaQ5ZLaoXOdakfNidOVc0e7b6akmc/JDHn5BOkfz17uFwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3IKBLPk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="ehjq/OBV";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=uL4mqYyr;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="ehjq/OBV";
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=uL4mqYyr;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A088606A332;
-	Thu,  3 Dec 2026 11:23:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765C5606A322;
+	Thu,  3 Dec 2026 11:26:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 765C5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3IKBLPk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E34841F0089C;
-	Thu,  3 Dec 2026 11:23:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796297003;
-	bh=8GgjJRxMW+xpF60JgNPK2Q1xdbCKS4FNikG/NM5Dd/M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Y3IKBLPkZgl9FOC3muAjkfFzJeQ6xDHRE0C7d9v0PDj8Fjasp+cfbimdyPuCA9432
-	 xv6cBSZUEtjiI/lzoPwcn+/MkGdS6nBtupJvqK90B1HltGV9UYbFBKAG5WEzDU1IaW
-	 i+FEfPkxjyiZqoDVcQxjrYvdXX9TIfZDTPQqRamd+DO5t+MZSTedDi4P7eUmZp5W9O
-	 1N1+MLr3FaJrgxcsVUtk7HdfG4ADeMDqcdtC5adGN4r5HazQuXXgON14+VvMNabrVs
-	 4tHs38phErQyw4LSzt+1DYD0GId456fDXux2IdOi+5uDPonuo6D0H1r6DV23jOCcgs
-	 7FqmgIeEvwkuQ==
-Date: Thu, 3 Dec 2026 12:23:20 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Tapio Reijonen <tapio.reijonen@vaisala.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Markus Probst <markus.probst@posteo.de>, linux-serial@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Lukas Wunner <lukas@wunner.de>, 
-	Christoph Niedermaier <cniedermaier@dh-electronics.com>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
-	Lino Sanfilippo <l.sanfilippo@kunbus.com>, Hugo Villeneuve <hvilleneuve@dimonoff.com>
-Subject: Re: [PATCH 2/7] dt-bindings: serial: Add the line transceiver enable
- GPIO
-Message-ID: <20261203-arrogant-finicky-impala-c4ee7b@quoll>
-References: <20261111-serial-transceiver-supply-v1-0-40bad0f912f2@vaisala.com>
- <20261111-serial-transceiver-supply-v1-2-40bad0f912f2@vaisala.com>
- <20261123-transparent-coucal-of-persistence-8cfbdd@quoll>
- <9a659dc6-2ba0-4f97-86b4-ded8a48ac7e0@kernel.org>
- <f00b7050-ac43-4c50-b702-575d37c26d7e@vaisala.com>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ehjq/OBV;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=uL4mqYyr;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ehjq/OBV;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=uL4mqYyr
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 45C6B34514;
+	Thu,  3 Dec 2026 11:26:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796297208; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3XrMfro+DNuRGyamYF0gcD8b/DUmQDNOsD53KZeRw5k=;
+	b=ehjq/OBVqLq6pHz00MFsOcn0IStsor9Q2eiknVl6vXL3VFVONw5/fFBZ5b64fysXzuQnbd
+	+xYKmqudZ4GL1b1JKrvw2gFmltj4EmK24BtHt+P4kAizbGj/rtKLcQ7K+Z9+bRyMrTVxey
+	c4GUkCYumDZkAI+3vvKXefNPvtUnRXg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796297208;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3XrMfro+DNuRGyamYF0gcD8b/DUmQDNOsD53KZeRw5k=;
+	b=uL4mqYyr2dV7xQuN3CuhXTYQHFPV02LB55iRyRdYVZP5TTr3kUVwWv56Aahj8n3kk81MrZ
+	RdgKe3OX5GMZmhAQ==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b="ehjq/OBV";
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=uL4mqYyr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796297208; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3XrMfro+DNuRGyamYF0gcD8b/DUmQDNOsD53KZeRw5k=;
+	b=ehjq/OBVqLq6pHz00MFsOcn0IStsor9Q2eiknVl6vXL3VFVONw5/fFBZ5b64fysXzuQnbd
+	+xYKmqudZ4GL1b1JKrvw2gFmltj4EmK24BtHt+P4kAizbGj/rtKLcQ7K+Z9+bRyMrTVxey
+	c4GUkCYumDZkAI+3vvKXefNPvtUnRXg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796297208;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3XrMfro+DNuRGyamYF0gcD8b/DUmQDNOsD53KZeRw5k=;
+	b=uL4mqYyr2dV7xQuN3CuhXTYQHFPV02LB55iRyRdYVZP5TTr3kUVwWv56Aahj8n3kk81MrZ
+	RdgKe3OX5GMZmhAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9F37F1348F;
+	Thu,  3 Dec 2026 11:26:47 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id JJ1aGvdREWsNXQAAD6G6ig
+	(envelope-from <pvorel@suse.cz>); Thu, 03 Dec 2026 11:26:47 +0000
+From: Petr Vorel <pvorel@suse.cz>
+To: sreeshankar0910@gmail.com
+Cc: abelvesa@kernel.org,
+	amitk@kernel.org,
+	andersson@kernel.org,
+	bmasney+clk@redhat.com,
+	conor+dt@kernel.org,
+	daniel.lezcano@kernel.org,
+	devicetree@vger.kernel.org,
+	jbrunet+clk@baylibre.com,
+	konradybcio@kernel.org,
+	krzk+dt@kernel.org,
+	krzysztof.kozlowski@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux@gurudas.dev,
+	lukasz.luba@arm.com,
+	mani@kernel.org,
+	rafael@kernel.org,
+	robh@kernel.org,
+	robimarko@gmail.com,
+	rui.zhang@intel.com,
+	sboyd@kernel.org,
+	thara.gopinath@gmail.com,
+	viresh.kumar@linaro.org,
+	Petr Vorel <pvorel@suse.cz>
+Subject: Re: [PATCH v17 7/8] dt-bindings: cpufreq: qcom-hw: Document SM7250
+Date: Thu,  3 Dec 2026 12:26:45 +0100
+Message-ID: <20261203112645.233048-1-pvorel@suse.cz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201-sm7250-v17-7-1477c54422e1@gmail.com>
+References: <20261201-sm7250-v17-7-1477c54422e1@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,65 +140,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <f00b7050-ac43-4c50-b702-575d37c26d7e@vaisala.com>
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 45C6B34514
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-10.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[99.99%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[27];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FREEMAIL_CC(0.00)[kernel.org,redhat.com,vger.kernel.org,baylibre.com,oss.qualcomm.com,gurudas.dev,arm.com,gmail.com,intel.com,linaro.org,suse.cz];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:dkim,suse.cz:email];
+	TAGGED_RCPT(0.00)[clk,dt];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Spam-Score: -10.51
 
-On Tue, Nov 24, 2026 at 08:48:04AM +0200, Tapio Reijonen wrote:
-> 
-> 
-> On 11/23/26 10:08, Krzysztof Kozlowski wrote:
-> > On 23/11/2026 09:03, Krzysztof Kozlowski wrote:
-> >> On Wed, Nov 11, 2026 at 12:28:01PM +0000, Tapio Reijonen wrote:
-> >>> A UART's line transceiver (RS-232, RS-485, an isolated or a
-> >>> multiprotocol part) is a dumb device with no node of its own, yet on
-> >>> many boards it is the largest consumer behind the port and can be
-> >>> switched off, through a shutdown input of the part or a switch in its
-> >>> supply. Device trees have no way to say so, and the transceiver stays
-> >>> powered for as long as the system is up, whether or not the port is
-> >>> open.
-> >>
-> >> To me transceiver is part of the UART device node, so this should be
-> >> handled by device schema. Commit msg lacks actual hardware names
-> >> justifying the change.
-> > 
-> > Feel free to reference at least two devices/schematics etc showing they
-> > have separate transceiver pin for that...
-> Thanks for the review. Boards that are already in the tree:
-> 
-> - Toradex Iris carrier board (Colibri modules). The published V2.0
->   schematics show two MAX3243 RS-232 transceivers; FORCEOFF# of the
->   first (UART_A) is on module pin SODIMM 102 and FORCEOFF# of the
->   second (UART_B and UART_C) on SODIMM 104, each with a pull-up.
->   arch/arm/boot/dts/nxp/imx/imx6dl-colibri-iris.dts has the pin groups
->   uart1_forceoff and uart23_forceoff and two hogs that hold the lines
->   high. The comment there says that to turn the transceiver off the
->   hog has to be deleted and the GPIO handled in userspace.
->   vf-colibri-iris.dtsi, imx6ull-colibri-iris.dtsi and
->   imx7-colibri-iris.dtsi do the same.
-> 
-> - Toradex Ixora carrier board (Apalis modules). In the published
->   V1.2 schematics the transceiver for UART2 and UART3 is an
->   SN65C3243 (a MAX3243 from V1.3 on), with FORCEOFF# on the signal
->   UART2/3_RS232_FOFF#, module pin MXM3 180. That is the line
->   imx6q-apalis-ixora-v1.2.dts hogs high, with the same kind of
->   comment, and UART24-FORCEOFF in imx8-apalis-ixora-v1.2.dtsi.
-> 
-> - Sierra Wireless mangOH Green. In the DV4 schematic the RS-232
->   transceiver of the console port (U700) has FORCEON and FORCEOFF on
->   the signal RS232_Enable, which is output 15 of the SX1509 GPIO
->   expander in qcom-mdm9615-wp8548-mangoh-green.dts. The vendor's
->   developer guide lists it as "Enable/disable console port". The
->   devicetree only names that output in a comment and leaves it
->   unused, so the transceiver stays on through the board's pull-up.
-> 
+Acked-by: Petr Vorel <pvorel@suse.cz>
 
-Please capture pieces of above - device names and pins, not more than 2-3
-sentences - in the commit msg.
+Kind regards,
+Petr
 
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
+>      then:
+>        properties:
+> 
