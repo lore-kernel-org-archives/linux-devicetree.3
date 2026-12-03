@@ -1,92 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.80
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796265027;
-	b=xq7eigSODWe50YAxtBLVmgio0zzE0RpKBcolIe0lH7N8UpplaMqch9JUve7ZOlF811+r
-	 7MsrydH3yIOTeakYhaQnd3C2J0AXTdlE4aQF2GeZGrCxNxVAJFcErZO7S2jVIRf7I7jIT
-	 M63OJuvAdgYodbIQBlwk6iCtqOdhxbA73yj8N0XOmYyQhURXImlQOya5k1czVUQ1qhCvZ
-	 54iy7bmRlcLTjNKTEOUVuj1Tdc2qxoi/WSvuTCYWO6D3OvFhLHFGujHEXewV+OYd5OXYO
-	 0qC8DsBC+olNt9uV4Jc90zIh6p1pBTzDB9ZoyNXJcf3GgXstOKS55Ddnrx/Rn+0kTVw==
+	t=1796265158;
+	b=CGX+DzRZ78Mr9HJg69GjI5fkxS2l5UHoRPGgcBciXoOrunvvNx4B9ouQ487YALchFFqO
+	 yQmagN7Oey4l0pSQu8i2bEVregoYCvdp4Ebp3T4huq1tfI99ISBQE69QC4rHXExlefDgw
+	 Dp7MUFiONO9qUXncE21IzNyhnMgi/c07GPPiI0zKIosCaMKrcGCk2P30yisioh2woXnG2
+	 L9E7fQiCfoJsUfr+oBzTB12bjSUuqy9NCOUZqxxMqb14Wq45GEXrREu1J4mq12ueOKcF9
+	 KGfu/15xi0/y/6s3u1Z61piq4mTaj6KkIKnfBMY++9uhnG1QUNwzMEbGnQdBiUdwKKQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265027;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wviQAlrhIoHSDm+UA2VMYgqS+gXS6PXraqIkLjKbRxs=;
-	b=5JIUvzJvVgYZ7ijAmPJd4AXAhgcYkPrBfyBWCS6rbURKQiutYN71g9bim/YGgww1/vGZ
-	 3h4w/JNw5xvv+vIZjkRXqpLYG3yf2MwcZNgHGD5Bq/ZxGl90BmmlJW9zCwEWwyLxvT3TA
-	 +0XJrC1w5CRbQf2M6s1TWHbsV6YQKheverd3ZWnkUPWYaSPBE57zTSfIdsQqhvoKtG6Xp
-	 zRvyZBprmnG7a2DixJOGTsekL57Y1tw9gTUEWnQP+qDnEZipoj8j0BwxPJNaVYb5Vyj7z
-	 jwyE44uFBBGtSDquoAWZNpPnKq7chXVNI5xZRkPZB8M9+3CXXfuYIfo2nKyKftRvz7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265158;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=2Q1VHZ7iGCVfBiyLGGaDbPCPyj3KUKPNZ1mblHeWMxA=;
+	b=zyvcpxwxpaNOIUiliqDgls6G2C1ngqN2IQL/I8thPfzi4KqeldDR6M5efYwea/fmoiXE
+	 cwa0PCAhLo+0CrLa4/FbwA47w+9MOAQC5AhSy0LzEgb2vUBJNLiezXahOFDrBk712iKG4
+	 9Bv6+KLGFiDgD/yukGJMCa9sYqsGWPvh1uIbixQnGG7oEmesCbyHvnGzjyqZ1sguzCX5L
+	 FBX89rAsK71MG2Mg6Ad++LghDz7kfjBTdBtZVpRWXd+suON9HtxaRlvVd5pNpTyST/isf
+	 kvUk1gEd76OuaB8tCrXHyD1WGCpjDl3TVQtkBGRtMgRj8pcDy/lzbkgFEplF/uKK3eA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=nQA2h2OU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.80
-Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11022080.outbound.protection.outlook.com [40.107.75.80])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fOEktMeL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kJ+qBVoB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A15A606A32D;
-	Thu,  3 Dec 2026 02:30:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A15A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B2AA606A32C
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 02:32:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B2AA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=nQA2h2OU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=N6BrtyfgNhHwJE3uVgD9XW7aTZ6aKm5VuPOtgVmGMnS7LpR85zDgz7FXIeb6Tm8c18R1f1Y4E393QOr2/XjuvEYtdWgAo7WmrmNn8G9QD8XdTbG6aFwrAtaO4P/eD06C2+tOP1W/I6msKWrOK5MekoupxyRL94f8HYsaociP6R5sms/8ZFuqM9xLfMIpCVP8tMHwxBR3/rtrfZByyGv7yNYruraWHgf7gN1mD2zbE7p4qgmlJ/CEn3jbuS5Pot6eXfISfTOaGaikp8hTpblS0Y03mkNWl9Vu+vmPpjwf3rkbExAYxMS1P/h3S2fjLI0P6qj4BCD3rXDCeuMxt63bZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wviQAlrhIoHSDm+UA2VMYgqS+gXS6PXraqIkLjKbRxs=;
- b=JZhFUHyMKi2+qQqAhuEVtZGlwuBbTnkEyKjPI7XtWfH4zgFPZMp639SoLCnqSkygxRS6l1ZKXLs35QRbFiDEO5XYFS+qyQ9EOElkavTczroiPrM33D+LlK/jVc0gJxm6LC48NNbLAwemM9l2PwSVU354r/3xeVcJoG6JEGbEJiIyWb9OoqSrZzvA7VSqHbAE+CuyWkTo8MbvjLVhmEC5KEoW8F7g31zkA3fRkR+8bHyDgujbD/JqXY8sJwAhuqpCv0gXvPK/R322fewAZpeeaJNGPN9CXq9j54/g37Yok3h60CMCIH5DUNvt7GlMJ3YW/5HkYYRQkvAd5BADyvUG5Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wviQAlrhIoHSDm+UA2VMYgqS+gXS6PXraqIkLjKbRxs=;
- b=nQA2h2OUos8Ptv19Pa0nUE6i0eTmxor22wdDhKuzbmu8B2z0c96NY8/iIhT0YmxUPRMmBojWf9v4qcJ4RS7RMmvBxVy/+wHWO9aLDqh2JWozFWIneBNK2nx91lirUrk17BLHKJYKE+njIUps0j6k/CjOQieZcQQ2JWwoyV/Atllh3rrHGaDtDUFcSLyYFab8R4kFWHXa+t0t63GCvr7Id/JrJH1QHX8bUGZER0wiDOqPAYnK/i3w+urDjXZXZRuWH69x+j2qrOLl6EZs8QBfU1gWQb+ifRMdc7kupnJEas8wumXdH4izIaufnJpbp/iKGnhHQWz86psH5xqNWGBmKA==
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
- by JH0PR03MB7595.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 3 Dec 2026
- 02:30:23 +0000
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506%3]) with mapi id 15.21.0662.012; Thu, 3 Dec 2026
- 02:30:21 +0000
-Message-ID: <4ed58097-d557-46c1-a55c-6fcd4dcc1562@amlogic.com>
-Date: Thu, 3 Dec 2026 10:30:17 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC RFT v3 08/13] clk: meson: g12a: Model the PLL
- pre-divider as a divider clock
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- neil.armstrong@linaro.org
-References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
- <20261201-meson_refactor_n-v3-8-f85a4460fd80@amlogic.com>
- <sashiko-outbox-242950@kernel.org>
-From: Jian Hu <jian.hu@amlogic.com>
-In-Reply-To: <sashiko-outbox-242950@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SEWP216CA0017.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:2b6::14) To KL1PR03MB7149.apcprd03.prod.outlook.com
- (2603:1096:820:ca::7)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fOEktMeL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kJ+qBVoB
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B305tqb2577657
+	for <devicetree@vger.kernel.org>; Thu, 3 Dec 2026 02:32:37 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	2Q1VHZ7iGCVfBiyLGGaDbPCPyj3KUKPNZ1mblHeWMxA=; b=fOEktMeLp9mwSVOA
+	AeKdQD04oDq7IKNYNhYnP9TnQ64pGao4a5YqDT49qrJF/AT28fRK3Z7c7kWB8Pof
+	JNeiNPhMAI4zTwPrwJu8ROufgyFOnXRzkvpnOpQwBIcKroF0D3bzSsrS/KvRIawg
+	5xO+WHlg+U+pk7r5/Me9DE6IMb0Fkkz9X7io/aya27hDtlPOs2/JUdIWkhq1AFmY
+	raWIOuMd/dYvs7NsSVOG7Io2FYa4+/NgAfF3s+iQh9z+egZ3EtgjjaAgSJZCIhgp
+	YFCQDhjpT4xsRbtmUrr9nIa7MC64APM13TPpEFaKDagriC49th0GFZhuVcG+jKoG
+	t9KTkg==
+Received: from mail-yx1-f71.google.com (mail-yx1-f71.google.com [74.125.224.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj433etp-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 02:32:37 +0000 (GMT)
+Received: by mail-yx1-f71.google.com with SMTP id 956f58d0204a3-67c041acd09so19923876d50.3
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 18:32:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796265157; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jZgtZMqJNu/vJOOIPK7DAbowA1B6b0wjhGIqMY6YYnsGetYxakcY7m+edifw5/eEr+
+         W84IqZ6+KfeY10PDQejNewJKkSkFeKqE+rmFdpshhiuHcQD0yqFq7W1dn3+S0NQZ+iyD
+         dogdArJECcRQUVnA8EaWo2pVauiXTz7gcn8cyrBxlGejgKLx5PAwcw7MZnKC59nBHpgV
+         YTmMm8T1aNicL3C8b8DoPX2ZyN+YzoyeOOB97/NNv9e1jb3Aes3Jwn8y4sVhZGPuG/9y
+         htRqaV0465v7FDfMBwPBU55KtqnNUPxvCECtPFXRVEzjQWn+OK+B62vqgpkbi61vnboD
+         YegA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=2Q1VHZ7iGCVfBiyLGGaDbPCPyj3KUKPNZ1mblHeWMxA=;
+        fh=+Kn94FVzl6rE7mDhn4pFvEHlRshbQ57dQ5o19v04Oyg=;
+        b=V4bywv3SRgIK60sR9gf1ZU5JlR0ZwdcKvStEbe8/knAHuw+N79meEonar0UpwmAxZY
+         2CMQx64MfqjjwxKvwGhVbJfYpoOUKxUkow0INVZD7FkwcBXQiryhhnV8nIEXOW7h1peA
+         J9NWA7SjcyQpQ5GkKbDAHWwe1VD5bZKt1Q55YfiPsr4x28fXmKy2dLxPFJti3l1XnxjU
+         UpCEKwHITbB69YVWkznkPywBaoWMQz1StIs2n+O2kh+Jp5QJ8XtRa05XYNp8uW1RXBMZ
+         vjj3Ydw3+fbj+f76lAvSuZYcBkdrZFIhQK1lc0X69ZtcwFlJB0Zpuhqec5g1Yqk20SsK
+         Fy1Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796265157; x=1796869957; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2Q1VHZ7iGCVfBiyLGGaDbPCPyj3KUKPNZ1mblHeWMxA=;
+        b=kJ+qBVoB/0zRYTVDdKckdvH1DrEbO5uD9vMAN6y6Lo0zcd+OwFe0Nv5RUnzWD2b0C+
+         qCGdP59LAXs+QA7bgaAt2f63EAPYq4im0cHaKQneNOG0loE11qV2H1JwgMQTF/EfwszD
+         xmQ99qmyi68ZEAhjjeQ0W+SKf8I88EGXEsADIvaWLjdvpNN50Eb22M3Cn6/2xgxNRdn5
+         gzfPlhd6KFbCtTiIBVM1NAYBzLyLUugRweJj5Gy9ipmG9XCw99q5csY/EyA/YN+EJN8c
+         Qe9pjlZsWb3/2auEMiKwrBXmMZXeD/DzRq4STALv4ibv5wOQYaxOo4V6hvhklKwtxFtI
+         DzeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796265157; x=1796869957;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2Q1VHZ7iGCVfBiyLGGaDbPCPyj3KUKPNZ1mblHeWMxA=;
+        b=WWoTzB97F7pKUIiQBb59aT9VBsYhu/bcXDaSziSDYqNJ+mdQ+zbLoK1kpqcA6s9QzL
+         OSSPrVgxhjxzgQNkNc4nYk60ebLrmAhd24uRP7ewclhq4dwpxS+ZaBRNDiJaANzDD5dR
+         T3KevVvKIlcAD8OXla0A0cLBJtk31+6Row1BW5V6IfJKalY+10VlD3VwP8DftLh1LKRA
+         r9hZzJG9aOFWQDCs0o/mX7mu+YW5rKfTdGyyjyDw9Bu1oX3qmpxLP6VoZxilHri8pwTA
+         bblb1ntyyWLSwVcFRufSV+R6QmeHGu0dXfZ1D5lYU2ttn/adjxoMqyLZY8p51wRzaBp9
+         Ze/Q==
+X-Gm-Message-State: APuU4Z8uo426joe4lTumoFNL6AQpEOogVYFuAZN5tba/Pn37wAtxgVV6
+	kevQxe7gjuxqwqF2qGTiICsR6x1rC5CgJLE5ZYiLcCie0FI3KuvJmDsKjy25Dymz+5heZKlMUCx
+	IU7vNT/qB6dMxX/TfAk/uoRHG5BzsALw+A/ITSqNESgJIsn9OcmaWatkBX3AUEj8Du6YEKCsL1A
+	MoGLylVQqK/GX1zsIpRXUA2ZR9yMzKLxLNDhWog6Y=
+X-Gm-Gg: AZFdTZcbgtscANbxUFIN0U4toy22LQ/m4Wklm1kzpZ7a7D7jppvRAjaiSFDvSmfkiEy
+	+DxJaRsI6aVGnhbo6r4pr5V4ZMNWr8zyr9rAYV3SUey9mdNA0oZ0O5ubHl3U3KZT8uGBI8AERc4
+	N3OBc0hD+YjRQA7KX9txDsI3MM9is8pCaUOy5X3P1LepAKzjO4J1WVP8q7GQ==
+X-Received: by 2002:a05:690e:168e:b0:677:c761:6061 with SMTP id 956f58d0204a3-67df42b5aa0mr16220719d50.16.1796265156186;
+        Wed, 02 Dec 2026 18:32:36 -0800 (PST)
+X-Received: by 2002:a05:690e:168e:b0:677:c761:6061 with SMTP id
+ 956f58d0204a3-67df42b5aa0mr16220696d50.16.1796265155290; Wed, 02 Dec 2026
+ 18:32:35 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -96,214 +126,196 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|JH0PR03MB7595:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 71355764-3df5-41c2-b44e-a602c01fbc3d
-request-id: ee9020bd-106e-41c3-c1bf-08df50e56068
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|56012099006|261021123027099003|261102123227099003|261022105027099003|261026140227099003|10067099003|261026121527099003|261022113327099003|261021121427099003|261028144727099003|261009223027099003|22082099003|18002099003|4143699003|5023799004|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	DnncSpSbLW5CyvBPRMsAjCxCT1Dzi4Q8MFat0Ir9TqP7Oo8UQGpCi9BiQlZ303ZPS60e7YnVAE01yD/2i7HmAeInoRuTOw8xixv//oiLMq9KuEFCEGELCX6iK6Y7lPMxBixFFeQ74eQ/6Bwur7pu8rjeJe6a6eZS2ZWrNdZPm2LDUvwcvK942b5V7xtRonXs+wZDsNzJwcSUU/vKeZvd/heq8ZGTqWAOE/S4uPKZhVgbH/sKdhADw+uWAcbuiyXudIZarYTBc3tJXEfYcvp0vWlh5PYj1tdbs23myTLiPMqe6PUaojhtd7tGHE3wxm5lBKeE95NHmkIxRLfDCPPz9iP3dj4Rl1A1JW7IdsncyvYfmX1uQv7Xt7ZqCDAygxWXthQN4H79qFDySk0fUInDde8gjXoqFX7T+evVdWSX8cwktmsoNQW9w1F8l5uvPA9C8VBM7XvSEzjbZcgGOvThuwRjoiRAsDiaOwa6IkYuNjegPYCnLw2mIMyhaNAJH8Bc4VDQyGYRS7SYbkNl/1xN4JQ59u8QhfWSJJ5MEXFyIM/vkS5voixJ5latwPIi6waO8off/mDmis94Qa6YK6RyOdr6WDt/Ud4sxTK2VcgwEWo=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(56012099006)(261021123027099003)(261102123227099003)(261022105027099003)(261026140227099003)(10067099003)(261026121527099003)(261022113327099003)(261021121427099003)(261028144727099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cjNUdnRiU09XZHVob1hrU1FleVVsREZTb01vT1FjTWFiOWViWG0rSHdmUHJq?=
- =?utf-8?B?WThxeU5aSTNGNDRmYUVoOTlmdnNjNmZmMXpCekNoOWNjNmkxZmFlbUJ5eS9q?=
- =?utf-8?B?RnA0bG5tMWk5cldZTS82Mmt5THdCd0FyYkU3dk1oZG9PMHVqbVpWUUVKd29L?=
- =?utf-8?B?SDB2MytqRVYydTR2WTlEenRLK1NSN2dtanB5VHpiNk9naGMrWXJUM1lMK2ZE?=
- =?utf-8?B?dnFsay80T2t2UUlVdmRuUitTaGx4OS8rWGYvUmRiL2o4S25hOFFpSitFYThn?=
- =?utf-8?B?VWVwZ0F5QWhWdnMzS2R4NVl2NnZrK2tHUWhFZzl3NEV6UXhMWURhQksxVHpN?=
- =?utf-8?B?N04vaXdzVkMwVit4Zk1MZ2FOKzE1WU5saW5qTkhhaWJoN3RhTnA5UHZkREQ4?=
- =?utf-8?B?RUN1U016dFBaVXlvZTFSSCtWbWJjS0lTKzNna1lld0NyZ25zVENwNnZvMjU1?=
- =?utf-8?B?L2pUL2J4WnhQN0tiRlZTQkhCRXRZQmJyK1NERjVvSFl6T3lvb2xrM214MytD?=
- =?utf-8?B?YWpDWU8xWWVHbGhUR3Nsb2ZZY0hyZUtWNVhkNzAwWkZqMDR4VU9sQXJEL2xN?=
- =?utf-8?B?aTdoOER3cTU3VWtPNkp3MmpCTllsRU92S3VFUnAzVlRSZTZjVDZ2Qm00dXFG?=
- =?utf-8?B?blpEaGpQTHN2TXVrd0grV3MwZ1JtZ2lnRWc0RUp4aCttblFRYWs4dU1idEZl?=
- =?utf-8?B?dndHZnpPVGVrbVFqZEtjME83bmR1a2hiR0kwalJXNXZLdmVIQ0QyVXVabjB3?=
- =?utf-8?B?US9CTnZQQUwzQ0FyZENXR2RVYkdOU3hNUEw1THdSak1WL2JGZ1pQZkFISjBo?=
- =?utf-8?B?S3VCT1lMTE9VODZoenlrYk5BVGc4Syt2b2pDZEViT29aRlNvV0UrYkwyYjdp?=
- =?utf-8?B?ZTlITDJJbXE3bTBRMmNxVk9NUk43b0NyTjIzTFYyYUZqdVRzRHBOL0xieTFp?=
- =?utf-8?B?MjliSU5VRDFjeUtVSEliblpMRmFVSTc4bmxnYlZSdjVNWDNCUit5TUxJMk9x?=
- =?utf-8?B?a0FaZ1RuNEkxelNUc0xFNm5jRGl5TlFoSytmcDZVRkpjUFo4NXh3U1lDZG5D?=
- =?utf-8?B?YnpoN3ZZa3F0TnV2SkFlYzltYmNQazU1RnpQZm1lVlJiU20wc3B5WWNmdmlM?=
- =?utf-8?B?SnJjRkc0SVlYSGp2Mk0wSTAwNXVKdEh4VW9XUXlMaXZUdHBVM3JZZXQ5c0h1?=
- =?utf-8?B?amRtbTFhbDE1OTZPQzRPeFdHNWxXYWZlNkRxRldacVFhK0QyOWF3VzBpQkVk?=
- =?utf-8?B?bGlEYURDSzM2aTVURTFtVGVqa3NsMHhRUTE4bWZ2clR3WXAwejlKZytCT0Rx?=
- =?utf-8?B?MXphTzNaNHQzTytzWVJ2N1B1WldkSU1MdVBiNkc1blI3dHp2S1hKc2EybXBY?=
- =?utf-8?B?N3NrY3l6ZHFWVkZSVm9LSXNhM3A3cnFRUnFnMDRUSGE2L3FMVHJ6UWRkOSsr?=
- =?utf-8?B?ajgrMHFiZWtza0NnQUhGcGtCODk1TlY4UmlVcURobG9uanh6STBlbDNYRWRu?=
- =?utf-8?B?UEpweWVjWGg1Z0Jpb3pLVjVDemJyWlRMVHlaZ0djcDlDWmVteUNGOXFkK1Q4?=
- =?utf-8?B?SFJoVGt4cHdiUmtnaDJEWFl4cW9oc3dOb0ttSGNVeHJvdlNUR09CY3YyRmZU?=
- =?utf-8?B?eUhlSkdLL2lGaWticzNrN2pmZ2lFaExkTlpyYjZGUXhtRFFlb1VpQ1c0MjR2?=
- =?utf-8?B?RWc3UGJYNnErdU8wRjBFeTRRTmxFaDAwOU5oRXRjZ3JYMld1ZUgzRTZzRVMx?=
- =?utf-8?B?cFMzN2ZsTXZ6N3F2bVp3VHRVMzB5TW1rL2p1YlBlbVpoa1hhNUg2SW1PT1lC?=
- =?utf-8?B?a1MxUjloRmtDM0IycFo2YVVHS1AyTTFPRkN3d3ByV2VjdHNKZkxvNVdvYk9B?=
- =?utf-8?B?WGduSUtlcXJ5Vi9jOWtRS08wNGZkWURMZUhXbHM4NlJPQUhHMWdrbkMxMUlv?=
- =?utf-8?B?QTZqMVg3Q2JzZXdLQS81eVl5MklsWCthL0dxNFhkcjFGRVcyVk5QNkE0UlBu?=
- =?utf-8?B?dEF1ZEFSNEU5T3YzbUhReG1XTTUwNnd0ZHN6SnRzVytmQTFuODNRTWc1RTJq?=
- =?utf-8?B?YjVaamhGbGtPd21EemY1RjZYdktVSTE4c3BGci9KemM1QmYza3FaV1BCMGRa?=
- =?utf-8?B?Wi9oQ3lzeEZaVFk3MG9yV0hMZjdROUp2bnFjNjV5UVVNNFo1ZWd4RjBsVU1D?=
- =?utf-8?B?THY0eUNYeEw0Ty9jdXFkRnZNNjJYZGZuV0VURmV4cTFZNWtDUVFYK09tYk1r?=
- =?utf-8?B?N1BaMmlRbU1UYzV5Q3ZuQXAvcDg0VExrOGhSVGQ5YVh4bndIM3BpbVhjWEZV?=
- =?utf-8?B?UERUUDE3VXZQa3VSSTFxZ2VVR2NIZGR6bWNIMlgydEdZRDZCNGxrQT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ee9020bd-106e-41c3-c1bf-08df50e56068
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 02:30:20.7978
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: v5QW0cpQ1LKHoD0UtC1umApLM4K2tRz/y+Nf35kSsv1JrQdQRJ789xlbVVg9T01KGstYX7s6QN/SDmDyZgbmZQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR03MB7595
+References: <20261202-nvmem-byte-mask-for-split-macaddr-v4-0-039f1b0afeca@oss.qualcomm.com>
+ <20261202-nvmem-byte-mask-for-split-macaddr-v4-3-039f1b0afeca@oss.qualcomm.com>
+ <sashiko-outbox-245643@kernel.org>
+In-Reply-To: <sashiko-outbox-245643@kernel.org>
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 10:32:23 +0800
+X-Gm-Features: Aa3M54obO6JOe7aR7iBEKB8GisQKFIANdUBV9UpnGmapGDW9G33GG2kU_VJQ0VQ
+Message-ID: <CAPTcHHSgpTnSCXPs-ADcKvQ0mEJeN+WDvvPuEyXccDyPYQwJrw@mail.gmail.com>
+Subject: Re: [PATCH v4 3/3] arm64: dts: qcom: Add eFuse nvmem cells for
+ Ethernet MAC addresses
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAwOSBTYWx0ZWRfXyBpvN4O55JyB
+ Uo63kcy7W0rRTUdY7UQc3ZEF+ssT/GiTxsVbGtCBL8OWBPk+NoUrVtTa6YTE7CHe01bXYFE6ZQV
+ Wux8tx4dTzzL51tnighISrtiCSzRePoIi29BMxcKsMw4b1+0vAruyGSxWz7Fp+RioZOyUiMOd0U
+ 0/y0pqwxBykhmyt0lHlHKsEPcs8OFFzcw22fac/SGDxi5pAlOAA/EG7ZwrpfukAOqgXAezfhhFP
+ DBUaJryqeExhh4IDcDwjDDgQUxvjB2QOB7QCjlFIlDFeXxbf05iIRSYmcmqVVzg8G8eB9/oQSlO
+ HwvJWTZ6es7IBRXLSpla5CPhEqzVEnlHrkca+4Oy7hC3EaUEZaALBZSGJjfwy5+YylADSvmjWWX
+ BCd95jrQbQYIqXSDMaqGmMO9qmUuZZSibwMA2uizFxLn1EOBRpkr064dZ3kkAqYmxLTqm2UB0Dc
+ 0vexmlouXpchB8Rd0Cw==
+X-Authority-Analysis: v=2.4 cv=X7nHu2Te c=1 sm=1 tr=0 ts=6b10d4c5 cx=c_pps
+ a=ngMg22mHWrP7m7pwYf9JkA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=Um2Pa8k9VHT-vaBCBUpS:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=jNwqB-lXs22JqI-VDwwA:9 a=QEXdDO2ut3YA:10 a=yHXA93iunegOHmWoMUFd:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAwOSBTYWx0ZWRfX7i7vG3T9tzZw
+ /VQfNVp0NebVNdp+wZ6TTvrP4wJYEnt1db4/bKM2OrageEQM0t5cJEeEHBYHO+qasU5G1zpurui
+ FifQlrXmZbhOtKwRfGVWZrrlz4GB+2w=
+X-Proofpoint-GUID: 6edelS9Kk_iyQ7vEzdi4yDoRRfbZesEX
+X-Proofpoint-ORIG-GUID: 6edelS9Kk_iyQ7vEzdi4yDoRRfbZesEX
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_07,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 adultscore=0 bulkscore=0 clxscore=1015
+ priorityscore=1501 spamscore=0 malwarescore=0 lowpriorityscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030009
 
-
-On 12/1/2026 5:19 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] clk: meson: g12a: CLK_GET_RATE_NOCACHE on prediv clocks does
->    not update children
+On Wed, Dec 2, 2026 at 7:55=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] arm64: dts: qcom: nord: efuse@360d4320 maps 8-byte register
+>   slice as qfprom
+> - [Low] arm64: dts: qcom: unaligned 6-byte mac-addr0 cell logs dev_err()
+>   on boot
+> - [Low] arm64: dts: qcom: efuse@360d4320 placed out of unit-address
+>   order in soc@0
+> - [Low] arm64: dts: qcom: unnecessary #address-cells/#size-cells on
+>   efuse@360d4320
 > --
 >
-> commit 1cb730ae65d6d705f933c3659db77a276e9bbf91
-> Author: Jian Hu <jian.hu@amlogic.com>
+> commit 0e88df0ea7f12e01b6e2d01adae2774d3c1a1151
+> Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 >
-> clk: meson: g12a: Model the PLL pre-divider as a divider clock
+> arm64: dts: qcom: Add eFuse nvmem cells for Ethernet MAC addresses
 >
-> This commit replaces the embedded n pre-divider parameter on G12A/G12B/SM1
-> PLL DCO clocks with standalone clk_regmap divider clocks wired as parents of
-> each PLL DCO.
+> This commit adds a QFPROM eFuse node to nord.dtsi to expose the EMAC0 and
+> EMAC1 Ethernet MAC addresses stored in OEM_CONFIG8/9 as nvmem cells.
 >
->> diff --git a/drivers/clk/meson/g12a.c b/drivers/clk/meson/g12a.c
->> index beed610e4a825..09eb842e0b1aa 100644
->> --- a/drivers/clk/meson/g12a.c
->> +++ b/drivers/clk/meson/g12a.c
-> [ ... ]
->> @@ -609,6 +704,32 @@ static struct clk_regmap g12a_hifi_pll = {
->>        },
->>   };
->>
->> +static struct clk_regmap g12a_pcie_prediv = {
->> +     .data = &(struct clk_regmap_div_data){
->> +             .offset = HHI_PCIE_PLL_CNTL0,
->> +             .shift  = 10,
->> +             .width  = 5,
->> +             .table  = g12a_pll_prediv_div_table,
->> +             .flags  = CLK_DIVIDER_INVALID_ZERO,
->> +     },
->> +     .hw.init = &(struct clk_init_data){
->> +             .name = "pcie_prediv",
->> +             .ops = &clk_regmap_divider_ops,
->> +             .parent_data = &(const struct clk_parent_data) {
->> +                     .fw_name = "xtal",
->> +             },
->> +             .num_parents = 1,
->> +             /*
->> +              * The PCIe prediv register reads zero on power-on.
->> +              * CLK_DIVIDER_INVALID_ZERO makes the first rate return 0 Hz,
->> +              * which gets cached by CCF. The PCIe PLL enable callback
->> +              * later writes a valid non-zero divider value. Use
->> +              * CLK_GET_RATE_NOCACHE to avoid stale cached rate.
->> +              */
->> +             .flags  = CLK_GET_RATE_NOCACHE,
->> +     },
->> +};
-> [ ... ]
->> @@ -674,10 +790,11 @@ static struct clk_regmap g12a_pcie_pll_dco = {
->>        .hw.init = &(struct clk_init_data){
->>                .name = "pcie_pll_dco",
->>                .ops = &meson_clk_pcie_pll_ops,
->> -             .parent_data = &(const struct clk_parent_data) {
->> -                     .fw_name = "xtal",
->> +             .parent_hws = (const struct clk_hw *[]) {
->> +                     &g12a_pcie_prediv.hw
->>                },
->>                .num_parents = 1,
->> +             .flags = CLK_SET_RATE_PARENT,
->>        },
->>   };
->>
->> @@ -729,6 +846,33 @@ static struct clk_fixed_factor g12a_pcie_pll = {
->>        },
->>   };
->>
->> +static struct clk_regmap g12a_hdmi_prediv = {
->> +     .data = &(struct clk_regmap_div_data){
->> +             .offset = HHI_HDMI_PLL_CNTL0,
->> +             .shift  = 10,
->> +             .width  = 5,
->> +             /*
->> +              * The pre-divider register reads zero until the display driver
->> +              * programs the HDMI PLL, so a zero divisor is not a fault here:
->> +              * treat it as a bypass instead of warning at registration.
->> +              */
->> +             .flags  = CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO,
->> +     },
->> +     .hw.init = &(struct clk_init_data){
->> +             .name = "hdmi_prediv",
->> +             .ops = &clk_regmap_divider_ro_ops,
->> +             .parent_data = &(const struct clk_parent_data) {
->> +                     .fw_name = "xtal",
->> +             },
->> +             .num_parents = 1,
->> +             /*
->> +              * Display directly handle hdmi pll registers ATM, we need
->> +              * NOCACHE to keep our view of the clock as accurate as possible
->> +              */
->> +             .flags = CLK_GET_RATE_NOCACHE,
->> +     },
->> +};
+> > diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/q=
+com/nord.dtsi
+> > index fdbe290350ddd..cfe1f39648fbc 100644
+> > --- a/arch/arm64/boot/dts/qcom/nord.dtsi
+> > +++ b/arch/arm64/boot/dts/qcom/nord.dtsi
+> > @@ -1471,6 +1471,28 @@ rng: rng@10c3000 {
+> >                       reg =3D <0x0 0x010c3000 0x0 0x1000>;
+> >               };
+> >
+> > +             efuse: efuse@360d4320 {
+> > +                     compatible =3D "qcom,nord-qfprom", "qcom,qfprom";
+> > +                     reg =3D <0x0 0x360d4320 0x0 0x8>;
+>
 > [Severity: Medium]
-> Does setting CLK_GET_RATE_NOCACHE on g12a_pcie_prediv and g12a_hdmi_prediv
-> actually refresh their rates when clk_get_rate() is called on descendant
-> clocks such as CLKID_PCIE_PLL or CLKID_HDMI_PLL?
+> Should this node describe the QFPROM corrected region at its block base
+> address (0x360d4000) with the MAC address cells at offset 0x320, rather
+> than mapping only the 8-byte OEM_CONFIG8/9 register slice at 0x360d4320?
 >
-> In clk_core_get_rate_recalc(), CCF only invokes __clk_recalc_rates() if
-> CLK_GET_RATE_NOCACHE is set on the queried clock itself, and
-> __clk_recalc_rates() walks downward using core->parent->rate from the parent's
-> cache without walking upward to recalculate ancestors:
+The QFPROM corrected region on this platform is not exclusively owned
+by a single consumer. Other devices are ioremap'd within the
+0x360d4000=E2=80=930x360d8000 window (e.g. a device at 0x360d5000). Mapping
+reg =3D <0x0 0x360d4000 0x0 0x4000> causes the QFPROM ioremap to overlap
+those regions, and the efuse device probe fails =E2=80=94 this has been
+validated repeatedly in internal testing.
+The 8-byte mapping at 0x360d4320 is intentional: it covers exactly the
+OEM_CONFIG8/9 registers holding the MAC addresses, without conflicting
+with other devices. If additional fuse cells are needed from this
+platform in the future, they would be added as a separate node at
+their respective non-overlapping address.
+
+> In Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml, the reg
+> property represents the QFPROM corrected region as a whole, with
+> individual fuses defined as child cells at their register offsets.
+> Modeling an 8-byte fuse slice as its own qcom,nord-qfprom device prevents
+> adding other fuse cells from the same QFPROM block later without breaking
+> the Devicetree ABI or instantiating multiple qcom,qfprom devices for the
+> same hardware block.
 >
-> drivers/clk/clk.c:clk_core_get_rate_recalc() {
->          if (core && (core->flags & CLK_GET_RATE_NOCACHE))
->                  __clk_recalc_rates(core, false, 0);
+> > +                     #address-cells =3D <1>;
+> > +                     #size-cells =3D <1>;
 >
->          return clk_core_get_rate_nolock(core);
+> [Severity: Low]
+> Are #address-cells and #size-cells needed on efuse@360d4320 itself?
+>
+> Because the cells are placed inside the nvmem-layout child node (which
+> has no reg or ranges property and defines its own #address-cells and
+> #size-cells), building the DTB with W=3D1 triggers a dtc
+> avoid_unnecessary_addr_size warning on efuse@360d4320.
+>
+Agree. The #address-cells and #size-cells on efuse@360d4320 are only
+needed if that node has direct children with reg properties. In our
+DTS, the cells (mac-addr0@0, etc.) are children of the nvmem-layout
+node, not direct children of efuse. The nvmem-layout node itself has
+no reg, so efuse has no addressed children =E2=80=94 making
+#address-cells/#size-cells on it pointless.
+Will remove those two lines from efuse@360d4320:
+ efuse: efuse@360d4320 {
+     compatible =3D "qcom,nord-qfprom", "qcom,qfprom";
+     reg =3D <0x0 0x360d4320 0x0 0x8>;
+-    #address-cells =3D <1>;
+-    #size-cells =3D <1>;
+
+
+> > +
+> > +                     nvmem-layout {
+> > +                             compatible =3D "fixed-layout";
+> > +                             #address-cells =3D <1>;
+> > +                             #size-cells =3D <1>;
+> > +
+> > +                             mac_addr0: mac-addr0@0 {
+> > +                                     reg =3D <0x0 0x6>;
+> > +                             };
+>
+> [Severity: Low]
+> Does registering mac-addr0 log an unaligned raw_len error via dev_err() o=
+n
+> every boot?
+>
+> qfprom_probe() sets word_size =3D 4, and for a word-aligned cell offset
+> qfprom_fixup_dt_cell_info() leaves cell->nbits as 0:
+>
+> drivers/nvmem/qfprom.c:qfprom_fixup_dt_cell_info() {
+>         unsigned int byte_offset =3D cell->offset % sizeof(u32);
+>
+>         cell->bit_offset +=3D byte_offset * BITS_PER_BYTE;
+>         cell->offset -=3D byte_offset;
+>         if (byte_offset && !cell->nbits)
+>                 cell->nbits =3D cell->bytes * BITS_PER_BYTE;
 > }
 >
-> For PCIe, HHI_PCIE_PLL_CNTL0 reads 0 at boot, so g12a_pcie_prediv and its
-> descendants register with a cached rate of 0 Hz.  Because meson_clk_pcie_pll_ops
-> has no .set_rate callback and only writes g12a_pcie_pll_init_regs in .enable
-> (meson_clk_pcie_pll_enable()), and none of g12a_pcie_pll_dco..g12a_pcie_pll
-> carry CLK_GET_RATE_NOCACHE, CLKID_PCIE_PLL remains cached at 0 Hz even after
-> clk_prepare_enable().  At this commit (prior to commit "clk: meson: pll:
-> Remove the dedicated n parameter" adding parent rate negotiation to
-> meson_clk_pll_determine_rate()), clk_set_rate(CLKID_PCIE_PLL, 100000000) from
-> assigned-clock-rates on usb3_pcie_phy also fails with -EINVAL because
-> req->best_parent_rate is 0.
+> In nvmem_cell_info_to_nvmem_cell_entry_nodup(), cell->raw_len is only
+> rounded up to nvmem->word_size ahead of the alignment check when
+> cell->nbits or cell->byte_mask is non-zero.  Because mac-addr0 has neithe=
+r
+> bits nor byte-mask, cell->raw_len remains 6 and hits the !IS_ALIGNED()
+> dev_err() path ("cell mac-addr0 raw len 6 unaligned to nvmem word size
+> 4").
 >
-> Similarly, for HDMI, calling clk_get_rate() on g12a_hdmi_pll_dco or
-> g12a_hdmi_pll after the display driver directly updates HHI_HDMI_PLL_CNTL0
-> recalculates from g12a_hdmi_prediv's cached rate rather than re-reading the
-> pre-divider register.
+As Srini commented, this design will be rejected. It needs to be
+implemented as a custom layout driver.
+With the new design, the driver itself would handle the word-aligned
+read and byte compaction internally, bypassing this core path
+entirely.
+
+> > +
+> > +                             mac_addr1: mac-addr1@0,1 {
+> > +                                     reg =3D <0x0 0x6>;
+> > +                                     byte-mask =3D <0x5f>;
+> > +                             };
+> > +                     };
+> > +             };
+> > +
+> >               ufs_mem_hc: ufshc@1d44000 {
+> >                       compatible =3D "qcom,nord-ufshc",
+> >                                    "qcom,ufshc",
+>
+> [Severity: Low]
+> This isn't a bug, but efuse@360d4320 (0x360d4320) is placed between
+> rng@10c3000 (0x010c3000) and ufshc@1d44000 (0x01d44000).  To keep the
+> nodes under soc@0 sorted by unit address, it should be placed after
+> system-cache-controller@21800000.
+>
+will move it at proper order.
 
 
-The scenario you described indeed does not require 'CLK_GET_RATE_NOCACHE'.
+pw-bot: cr
 
-Only debugfs reads this prediv clock, and it walks clocks top-down.
-
-Without the `CLK_GET_RATE_NOCACHE` flag, the hdmi_prediv clock cached rate
-
-will become stale when registers are written directly by DRM.
-
-This leads to incorrect rate values when cat 
-/sys/kernel/debug/clk/clk_summary.
-
-
-The same applies to the g12a_pcie_prediv.
-
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com?part=8
+Best Regards,
+Hongmei Xu
