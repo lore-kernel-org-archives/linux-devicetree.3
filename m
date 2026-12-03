@@ -1,116 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309249;
-	b=KpzR4vfH0tz3hzY8noGk45BNPZMMsJEWGR23mNT3iUibCwJsveleIGOEZrm4pQbzPpkr
-	 dJce9iz118pmM1+jtOybzxlXQOwZolrxNGm6u178lrpFAc1T34XI4k9dDfvDSpL0w4eJM
-	 8tIS5HBKlSmOFwaTXh4qeVlhvTZstbVr+3ucbLmQKvEyukLfdnrQArEel8LhBsQwBHzTA
-	 rQOHpBdFp7svG64agRS1A5kN8+G/6rprrJ5fWkfQWeiVkWNM2i/2jc4lTGPdMzYGypez6
-	 +9aLPv91uWKPG8GN6F8mrIfUEXE+ZnnCloLhZz+xO+LjWPYbObLqz4+g/FhNwqNqt4w==
+	t=1796309313;
+	b=Zhd1oyn+6uWF85rQCVY7TidQEnrY5qAwj/uErwHXlyWRF1ToR/0rL6Kg+ZSw1ShP/NJe
+	 6azbiyjzqcnpJm1MhxLF+sUm9PI0PhqSR/FqdCaIHmleRhTqdodMSrc2ZyychnAlFH4LU
+	 iNXg1fTSfz/J+VBxMq6pKOhIF5CoBlQNHHGwuqia9Su3ECUs3PSHIkV05tFaw6mswkPj4
+	 W61adF6d3REouxkhpSKt9G27DPkxOwb0Ce2OT5g+WXS71Qng0rCjJNQry1cf+JsfOWS2z
+	 GCGXkDuKiKrbcTjkrVr+yyD7NiIlDuKv7HJjBMxQhRuN3ORf8CuuHE+BCxtVMUtqqtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309249;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=nERZNyOtd4TAgwOjupDuBPmOEVt7HHn4Y/rplsbC8/w=;
-	b=rx5ShP8O8eJYpiXFymS0Oc+c6dT2s12kLcd719fqWtkEgUBm4cUelBrUTv5IPlOnA0JY
-	 5JrXv4UyGDJMdZQNRTeM47TVVFnvo2mSAsfBwH9pwr4+ALKi80VXA03taZHn65mmx6OX3
-	 FXpoANKea5HvpTyzPEWmnM2TSX+uTaRVhaEWLxyS5IuEkoGQCppMBprk26DIDmBWVRa7u
-	 0aYuHW1byAow/MjN37QUgCRrM0P4ssVbSqvRnpX/6hAS19zczF177W81U5N66aicohW/Q
-	 BFtqg6/axP0qml6NY9iKYxwYUGd77MpsLW4lMndoGHg+4XYZtILBxoDjUvLHcaS2CCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309313;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:References:In-Reply-To;
+	bh=7B7vbgZVghxi3oFVwsDWtjhXXwZq9hN/hWW9Toc/z5M=;
+	b=lMKbcPRDUAb9XpO4NQC17yQQrXBYtOfOoghOGTiSgoATv3ZIKiFvgwaMj1pVXefdaRTE
+	 Gg5xlxkxovnXqNdM8mQO/GguzXDYYdF6aOgLM/hQVpudaGpastbF13eUoZO0vwzkgIdYb
+	 pHNjgnWe5QHgzkgE28U5rstTxRZWS34oc41nXgnd2PepZXzZ2mNhWppsbugAOwM2T5Cji
+	 pfBWN/4J1ZX2t/SA1VKUPsK05+GnlB9IAIJGlC/rdZxUalHuGwY9ZLs6W1jkZa50tK4Qy
+	 rvnjdNISbDW3pomUvGLWYEdqZI4FMROs8w3N3PY4CC20OqYlliuqcMDgNr6uylfixKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rtjJinOV;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b="VRUxvJ/g";
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B8A606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 14:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6B8A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0641606A32C;
+	Thu,  3 Dec 2026 14:48:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0641606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rtjJinOV
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so119467295e9.1
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 06:47:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796309247; x=1796914047; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nERZNyOtd4TAgwOjupDuBPmOEVt7HHn4Y/rplsbC8/w=;
-        b=rtjJinOVUm2M7PnH2pcSP67lXjDuDnMx03Hsp5g6I3nWek/2oz0VZzzeozGcKMOsBn
-         vHJ3qnuvFCmKMdAeJG83VGoQVquzLkykMPqArnGCmClV6frUxcwWIImuSAQkUMUZeJvJ
-         HB+mJ1B4pHZEnU0ZMMbSh7fKlQNEaMcVPaNa3BY0YzKBV3LSLdswNj00xTmRfuWkx2Vk
-         AluE7NIs0Q0eiYE7wDQi1Xp+rdHWW0l55M6jq0l87oaQFyEIKrayNqDx8kW7xPqxHwdz
-         GER4ugB51lGd68lFe3qwWBLJr4Nf0BOmJJqjfWbSh6T+oluyMkPXJku8ELCe0AnXthuv
-         Dl2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796309247; x=1796914047;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nERZNyOtd4TAgwOjupDuBPmOEVt7HHn4Y/rplsbC8/w=;
-        b=z7KkwQRG2QVkXBA//oOMF20FxqiZx8ysEnmQMxdmDf/SNIizkTNIcBxi8NHM4ZK3yA
-         2EDedPlgA+hNyek7YQq8Rp+i/uW6ML1h9l241xuRY4GbwatbtaDXgtZjB9zy2Y1Me1YS
-         vhCCTfEQ1fZIFVFLUo2PPLI6Vs7AbiRVFGCf7xjnJ+7CKsTj91oO9kACZ6hkpvEthEc5
-         ZeS1zZcVy0e4FZsypbxNKZwl2dXgrRJq5M7WjoEEOmnpoLmyauDPCLihViYahkqlBEbS
-         q4v8h3s2WgdP17seWHu5QvLMdRGPmI7Jo6nlVzKoFeM7e10exSpFmG585HjOaYmzGlt/
-         DOLQ==
-X-Forwarded-Encrypted: i=1; AL+hErGc17ako/UmRlPuhG+CqWnkg0vm03GIpdn5JOz7UqrhvQNWQC0lDembuY3yB2OzaDzMec43onl9DWUo@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lhkJFuQ05lXg58vMieGQqkLeV6u4PZjHutAbCnFo/BA9HnO53
-	fAQV68hlRl6oc8oXFOLivlumo4ggqkB8KE4LX8n4KBS44k0OrF/I+ZY=
-X-Gm-Gg: AZFdTZea08cGdUby2qNddsS7NjsvHwuR0uUQrnRUkA+QPWd8rP0mVAq3TIAovg/rmCW
-	CPW3lpfnIefU/VS3SYIQZUM+U5u3KgRvmADBQSkjIlDrOTRB/iJkWctJP5PWWVbrzXq1y+Mk4Rr
-	+s1pmXIub9UlbLM0hJDJhg/38eP1SrPLXuQh1pIQa14+cQSw6248saur1ziXDG8ES3ctHUFFvoq
-	ADCS5Pd2KuYEeUzWKjoqOKv2fJB8o4vcStp36s7X75s2G/V90SREl9Gj9sNYVT47wYDAykXoarb
-	aGYaKq3ZolC8Wenha/2ezm+xIx2gmi7pJURJbdvXekhA6EFT/WKg9EDPVPglV05ZQhauvFSp1U5
-	8wmG/zPbloQ9waav91Hd+bjqUOmkGfGphiTTtpTFngQWAuww7ZYJMlTz74wwOrMXNwrX6AvAlF5
-	jqoF3IvKrdm4ve4yo/sHk/rkSayGwMxjxutxOldfcjELqxieuHuCPLPldjprzlwpj1Vovnmuzju
-	yqRaWhRHyLOO66YR0kXOcp3noowecNMYHI+QPp58NHYS0RVNUVK8LPQv1Ikwvn81ay6LFSZXkT8
-	3hxP7fPDU/2IU0CMFbkRn7xVg+LaYek/wntFAwANL/Qf0pBnFSzLIOWOFfaj+2kLhtFYAKgu7gk
-	ViIpaRA==
-X-Received: by 2002:a05:600c:46cb:b0:4bb:e7b4:31e5 with SMTP id 5b1f17b1804b1-4bbe7b432cfmr5832695e9.9.1796309247173;
-        Thu, 03 Dec 2026 06:47:27 -0800 (PST)
-Received: from gm-5411.seco.it ([94.32.53.128])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe06edeb7sm122984675e9.11.2026.12.03.06.47.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 06:47:25 -0800 (PST)
-From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-To: chaoyi.chen@rock-chips.com
-Cc: Laurent.pinchart@ideasonboard.com,
-	airlied@gmail.com,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	gianfranco.mariotti94@gmail.com,
-	heiko@sntech.de,
-	hero.huang@rock-chips.com,
-	jernej.skrabec@gmail.com,
-	krzk+dt@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	luca.ceresoli@bootlin.com,
-	lumag@kernel.org,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	neil.armstrong@linaro.org,
-	rfoss@kernel.org,
-	robh@kernel.org,
-	simona@ffwll.ch,
-	tzimmermann@suse.de,
-	zhibin.huang@rock-chips.com
-Subject: Re: [PATCH 2/2] drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge driver
-Date: Thu,  3 Dec 2026 15:46:40 +0100
-Message-Id: <20261203144640.22758-1-gianfranco.mariotti94@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <438f9a5e-b962-44d4-9618-349c5933bc49@rock-chips.com>
-References: <20261203013324.30650-1-gianfranco.mariotti94@gmail.com> <20261203013324.30650-3-gianfranco.mariotti94@gmail.com> <438f9a5e-b962-44d4-9618-349c5933bc49@rock-chips.com>
+	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=VRUxvJ/g
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id 2F46988890;
+	Thu, 03 Dec 2026 15:48:24 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id y_0AawlAWmcZ; Thu,  3 Dec 2026 15:48:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1796309303; bh=5xg7EPjSZv2YZkk4kS7bSaBgMXAxlD5a/hRY2SpYC4c=;
+	h=Date:Cc:Subject:From:To:References:In-Reply-To;
+	b=VRUxvJ/gqQTmxHcsblrLQhPHFXYOh2W6Zws6aU04Rl1B+ryZ6+W/IOzkcl6GgqqbA
+	 xsU5PZBjQxAHlQXJ4JZn6s/2ia4uMXAmdY7RCrzxQr0qEtT5c5A5RjwtHVMS7x1ywQ
+	 UNN2hxZ0A1H21pyAc0eGKrmY2y9hzdGd6xB/Kw63IPncwoG8sqjPZMhsn9w3pEWpP+
+	 szLNUx6BvIEg7z55q/aYbHvTYyTryVkvpIqXIeL9LcguQGb9ekmkhHPUfZ7NmfWtu+
+	 wgFGvrUhgIXH3a8Z5LQi+FWmzUyX0vlo0+FfnitGzAhs0Y4Lf/E/kaJFNLZTNdcqtL
+	 /FxDGfQVOStrQ==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -119,123 +57,61 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Thu, 03 Dec 2026 20:18:09 +0530
+Message-Id: <DNB6HZHKN3UZ.2V8RILP5J8MIQ@disroot.org>
+Cc: <linux-pm@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>,
+ "Yassine Oudjana" <y.oudjana@protonmail.com>
+Subject: Re: [PATCH v2 2/3] power: supply: s2mu005-battery: make the alert
+ interrupt optional
+From: "Kaustabh Chakraborty" <kauschluss@disroot.org>
+To: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>, "Sebastian
+ Reichel" <sre@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Kaustabh Chakraborty" <kauschluss@disroot.org>
+References: <20261128-s2mu106-fg-v2-0-2c3142e05aaf@gmail.com>
+ <20261128-s2mu106-fg-v2-2-2c3142e05aaf@gmail.com>
+In-Reply-To: <20261128-s2mu106-fg-v2-2-2c3142e05aaf@gmail.com>
 
-Hi Chaoyi,
+On 2026-11-28 01:32 +03:00, Adil H=C3=BCsrev Tepe wrote:
+> The driver unconditionally requests the fuel-gauge alert interrupt and
+> fails to probe if the board does not wire it. Not all boards route the
+> alert line (for example the Samsung Galaxy XCover5), so only request the
+> interrupt when one is present; the gauge is otherwise polled on demand.
+>
+> Signed-off-by: Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com>
+> ---
+>  drivers/power/supply/s2mu005-battery.c | 12 +++++++-----
+>  1 file changed, 7 insertions(+), 5 deletions(-)
 
-Thanks for the review.
+Reviewed-by: Kaustabh Chakraborty <kauschluss@disroot.org>
 
-On Thu, Dec 03, 2026 at 04:17:52PM +0800, Chaoyi Chen wrote:
-> > +	regmap_write(rk628->regmap, CRU_GPLL_CON0, 0xffff701d);
-> > +	usleep_range(1000, 1500);
-> > +	regmap_write(rk628->regmap, CRU_MODE_CON00, 0xffff0004);
-> > +	usleep_range(1000, 1500);
-> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0080);
-> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0083);
-> > +	regmap_write(rk628->regmap, CRU_CPLL_CON0, 0xffff3063);
-> > +	usleep_range(1000, 1500);
-> > +	regmap_write(rk628->regmap, CRU_MODE_CON00, 0xffff0005);
-> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0003);
-> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff000b);
-> > +	regmap_write(rk628->regmap, CRU_GPLL_CON0, 0xffff1028);
-> > +	usleep_range(1000, 1500);
-> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff008b);
-> > +	regmap_write(rk628->regmap, CRU_CPLL_CON0, 0xffff1063);
-> > +	usleep_range(1000, 1500);
-> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff000b);
-> > +}
->
-> Add some comment for these config?
->
-> https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/misc/rk628/rk628_cru.c
+> diff --git a/drivers/power/supply/s2mu005-battery.c b/drivers/power/suppl=
+y/s2mu005-battery.c
+> index a76154e5a09..9798a62ffec 100644
+> --- a/drivers/power/supply/s2mu005-battery.c
+> +++ b/drivers/power/supply/s2mu005-battery.c
+> @@ -273,11 +273,13 @@ static int s2mu005_fg_i2c_probe(struct i2c_client *=
+client)
+>  		return dev_err_probe(dev, PTR_ERR(priv->psy),
+>  				     "failed to register power supply subsystem\n");
+> =20
+> -	ret =3D devm_request_threaded_irq(priv->dev, client->irq, NULL,
+> -					s2mu005_handle_irq, IRQF_ONESHOT,
+> -					psy_desc->name, priv);
+> -	if (ret)
+> -		return dev_err_probe(dev, ret, "failed to request IRQ\n");
+> +	if (client->irq > 0) {
+> +		ret =3D devm_request_threaded_irq(priv->dev, client->irq, NULL,
+> +						s2mu005_handle_irq, IRQF_ONESHOT,
+> +						psy_desc->name, priv);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret, "failed to request IRQ\n");
+> +	}
+> =20
+>  	return 0;
+>  }
 
-Will do in v2, thank you for the develop-6.12 pointer, I will document
-the glitch-free GPLL/CPLL/pclk_logic ramp sequence (and add the 1 ms
-settle delay after switching CPLL to normal mode).
-
-> > +	regmap_read_poll_timeout(rk628->regmap, CRU_CPLL_CON1, val,
-> > +				 val & PLL_LOCK, 200, 10000);
-> > +}
->
-> It would be better to check this return value and print a message if
-> it fails.
-
-Agreed, I will check the return value and log an error via dev_err() on
-timeout in v2.
-
-> > +static void rk628_post_process_csc(struct rk628 *rk628)
-> > +{
-> > +	/* BT.709 limited-range YCbCr -> full-range RGB (10-bit fixed point) */
-> > +	static const s16 y2r_bt709[3][3] = {
-> > +		{ 1196,    0, 1841 },
-> > +		{ 1196, -219, -547 },
-> > +		{ 1196, 2169,    0 },
-> > +	};
->
-> Isn't 13-bit used here?
->
-> https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/misc/rk628/rk628_post_process.c#L1556
-
-Fair point, the comment was referring to the 10 fractional bits (1.0 =
-1024), whereas the RK628F CSC coefficients themselves are 13-bit signed
-Q3.10 (CSC_13BIT_DEPTH / CSC_BT709L_13BIT). Re-checking
-rockchip_calc_post_csc() also caught a small rounding difference in the
-DC offset vector ({ -995, 308, -1159 }); I will update both the comment
-and y2r_bt709_dc[] in v2.
-
-> > +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 3, -1);
-> > +	if (ep) {
-> > +		of_node_put(ep);
-> > +		return dev_err_probe(dev, -EOPNOTSUPP,
-> > +				     "HDMI TX output on port@3 is not supported\n");
-> > +	}
->
-> Missing of_node_put(ep) here.
->
-> > +
-> > +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 4, -1);
-> > +	if (ep) {
-> > +		of_node_put(ep);
-> > +		return dev_err_probe(dev, -EOPNOTSUPP,
-> > +				     "parallel RGB/BT.1120 on port@4 is not supported\n");
-> > +	}
-> > +
->
-> Ditto.
->
-> > +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 1, -1);
-> > +	if (ep) {
-> > +		bool has_data_lanes = of_property_present(ep, "data-lanes");
-> > +
-> > +		of_node_put(ep);
-> > +		if (has_data_lanes)
-> > +			return dev_err_probe(dev, -EOPNOTSUPP,
-> > +					     "only LVDS output is supported on port@1\n");
-> > +	}
->
-> Ditto.
->
-> > +
-> > +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 2, -1);
-> > +	if (ep) {
-> > +		bool has_data_lanes = of_property_present(ep, "data-lanes");
-> > +
-> > +		of_node_put(ep);
-> > +		if (has_data_lanes)
-> > +			return dev_err_probe(dev, -EOPNOTSUPP,
-> > +					     "only LVDS output is supported on port@2\n");
-> > +	}
-> > +
->
-> Ditto.
-
-In those four blocks of_node_put(ep) was already called inside the
-if (ep) branch (so when execution continues past the brace, ep is either
-NULL or already released), unlike port@0 above which used if (!ep). To
-make this much cleaner and less error-prone to read, I will switch
-rk628_parse_dt() to scoped __free(device_node) cleanup in v2.
-
-Best regards,
-Gianfranco
