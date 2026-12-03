@@ -1,57 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262449;
-	b=hL+/jINmBdK3FswF7LiP6aknX7V2PCmvL/P+FLvT2pMEMMK511Erez8a83Cd8DWFOUhC
-	 VqYxdo0a0+lIdcI6E94jdEgZ+sEL5HzUrTKhtKOURWNGkk43yuvY/LNTYnnd3NQGAGn3c
-	 Q6J3y9ogPwtL4OuDGyumZTY+FJTubeyeF4UYf5nSJ7d5eAs2DQW8E836Se3RnazeUCd+f
-	 mNQxpmoreibNCcDIv2ZgfxCuiR+bhDPe30kmzlNvl2CAGKkRSQXHT6hddfyk3cDpiK5tZ
-	 +2l2GbDVIuGv3lRdSup3gSenNqM2FTCWK3aU/hclhWNpwgZI+HeLlTCfepHG/gTZLYw==
+	t=1796263018;
+	b=g715Kniv6D0vggmLNSIUfjCN+YKzxO773UGHkA34NSKb8o/O14UEhp4bA99yQJzMZmHb
+	 E/fAPXfPizfOw6Hgjzszs27uchYU71xsNxvfPD7U+3NVDjoXNT2vsTqqQoLfOYMK0a/NT
+	 dHVyLXY1t31ElA2rUeS9gq0L6k9HVE2t1Ztco9pArf7VErGEk/XeWGS9ahJGERaBE9Bx3
+	 vyllkHEyr5W0yH7XaKi/smrZs0kgXSrN3PJ1YheUgWgK/2/at8Fy4g3wdRDOCdQ4nyA0Y
+	 C7OoDMZDCbt1sW3iZgaY0/89Bd13ofHAXh9+J5gk3z+iOalJigyOKt2ea006hDn13Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262449;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2sp7d5e1A6M0oY8N+5M3NfGwC83vQyQ1mxQb3B56k98=;
-	b=1pK8DpC8YBzmSbbZYiD2XREbzC/Gi7sxXWHT+FFC13ghTEmcoNYCcCJ8YeRUD8M9AMeO
-	 nqphVc7wMAhTboW8MPDKU0C2qNcgfgm3LEKpX8e1U9hvS7F3DldKi2b6Jx8FRPR24xZy4
-	 1faPDv4FU1ZVOUDwiHSS6hoZLRKD8OT5D0NMgPYkeyUCuMhP1s9UUyVzEAbHvXZFRLs1Z
-	 ANJpE/uxUXaC9gZP1lOIwT1ClslXpDpZqo6N7XFpVE2YSJaG+8YoQCbOLKjKwg0w0Lgg3
-	 rPsGyajYFhMM0YM8ieT8Qg+PAxXQh0LWLHy2VMLWgY9l2++1XsK2gd5pzQsQiKdMQdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263018;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=67CmDDKDaHSn28PhT2q0mJzmUfhwmLDhCDmhlbEEgI4=;
+	b=3Eq1sk1/K+dyGhoRHDfFXFLZqvn93vG6aOagQxIjdqN0PtweiY0PBRT2XFpCUtuGYSwB
+	 m41V1pZf7kKpbZgAsxfG8bx3ZhsFOQuUNesFkIetbaj12yUSQRGOo2Gzu1DXEBmfrNShu
+	 DrvCGYdwj5O/DQAEhtpquNnM/5pbt9fDiWFGvQ6Y7b1MPKjQP9waMrjgtz5KogVgLCpCw
+	 /kTSZta3qEdm0/aYplagb20PitsEZAWz1EPQOi4fZ2A3xhpyfDiXbFJ1GXSZ/KgJq8WSx
+	 GjrKf/bVdKo/cwjZV3Tw7w+gS4NmUfREK27ERDLo/hPM7KAcdNoxupo4uJtkxfHYY8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKfdq9jo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjcSSLjk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5882E606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 01:47:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B5E7606A322;
+	Thu,  3 Dec 2026 01:56:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKfdq9jo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C930A1F00893;
-	Thu,  3 Dec 2026 01:47:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjcSSLjk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B2C51F00893;
+	Thu,  3 Dec 2026 01:56:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796262449;
-	bh=2sp7d5e1A6M0oY8N+5M3NfGwC83vQyQ1mxQb3B56k98=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DKfdq9joXzaCe4P2gIhE3WL5uZvAspLh5nJ5tBJDiY3F9+bpNQ4ZDWCuAJHfQDGvC
-	 IVCLleWTd2RQHhiOVhtBfXhGU2RzsvrRtcFqNzmLb0KcO6Uji6XsarLYLF0B/w7Tmz
-	 f8O8ZiuvJPJ8bEsglOmJzR0Ett+K7DdnQzDqGTt8oNLDeZr3xQ//sodBJF1KznMLZr
-	 NEoa3nVNxhpbUnollc20JI7CxaiFwPLghV8flDcSiPUwHKpjq6JVPhwKCJkHZ35Pow
-	 2WaiOep2PwYNC2ZKUPvpMoE8c2iVSqwhkkZ/uUMsf2vs81xw0YYC6jafr0/Vpekuhq
-	 Zhcq/SdEEPbvg==
-Message-ID: <sashiko-outbox-246905@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gianfranco Mariotti" <gianfranco.mariotti94@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203013324.30650-3-gianfranco.mariotti94@gmail.com>
-References: <20261203013324.30650-1-gianfranco.mariotti94@gmail.com>
- <20261203013324.30650-3-gianfranco.mariotti94@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 01:47:28 +0000
+	s=k20260515; t=1796263017;
+	bh=67CmDDKDaHSn28PhT2q0mJzmUfhwmLDhCDmhlbEEgI4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gjcSSLjk7theHIeReDnKARYkftY9glGjzVmB4dSrV52c5WU0fu1JHMNBlKeKrDBHi
+	 ayvZpJy3tC8GEzd/r9Ro+2dzuEX0uH0XnTfCK24V7LOVgo/Tmj8UfEV4ic95rHshMz
+	 FKHhMoIN0ICd+1nQNVU1fdgJ9SS3G1aEnNYR0YDTbINrTlPpsALTpmAPx0EFjyaUv4
+	 Ra5jHflta5GWAlDbb169rOX/QHFL2LXr4WQkKIOeaSG4aOXgoF9Sjk7aAsyvp8ZkNX
+	 6meeiOPqi5+lhRcDmOnoUS7hLu1iBNbnn6Rd1FmjXbyFWCHXHSrukU8IXb1T3JqGSx
+	 FWIb4uyigl9mw==
+From: Yixun Lan <dlan@kernel.org>
+To: Vlad Banea <montrealtango@gmail.com>
+Cc: Yixun Lan <dlan@kernel.org>,
+	troy.mitchell@linux.spacemit.com,
+	wangruikang@iscas.ac.cn,
+	guodong.xu@oss.qualcomm.com,
+	jyc0019@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] riscv: dts: spacemit: k1: give each PCIe port its own DMA window
+Date: Thu,  3 Dec 2026 01:56:48 +0000
+Message-ID: <179626257418.1486840.13614782804229175990.b4-ty@b4>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261113023158.2872492-1-montrealtango@gmail.com>
+References: <20261113023158.2872492-1-montrealtango@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,113 +72,34 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/bridge: missing CPLL normal-mode switch in
-  rk628_cru_set_cpll_rate()
-- [High] drm/bridge: unhalved dual-link LVDS rate_khz in
-  rk628_lvds_enable()
---
+On Thu, 12 Nov 2026 21:31:58 -0500, Vlad Banea wrote:
+> On K1 a PCIe master only sees DDR: bus addresses 0-2 GB map to CPU
+> 0-2 GB and bus 2-16 GB to CPU 4-18 GB. A root port does not forward
+> upstream an inbound access that falls inside its own memory window, so
+> dma-ranges must skip each port's own outbound window; the other ports'
+> windows reach memory.
+> 
+> The shared pcie-bus skips all three windows, bus 0x8000_0000-0xb7ff_ffff,
+> which leaves CPU addresses 0x1_0000_0000-0x1_37ff_ffff unreachable from
+> every port. Give each port its own bus that skips only its own window.
+> On boards with more than 2 GB of RAM, each port can then reach another
+> 512-640 MB without SWIOTLB bouncing.
+> 
+> [...]
 
-commit 34e8a3883e021abde91da05b1e8d453218e0f56a
-Author: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Applied to SpacemiT SoC tree at 'dt-for-next' branch, thanks!
 
-drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge driver
+[1/1] riscv: dts: spacemit: k1: Assign PCIe port its own DMA window
+      commit: 35ecd04bc97e15cdad049cfcdee43418e68fd280
 
-This commit adds an atomic DRM bridge driver for the Rockchip RK628D and
-RK628F video interface bridges supporting the HDMI RX to single- or
-dual-link LVDS TX pipeline.
+https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git
 
-> diff --git a/drivers/gpu/drm/bridge/rockchip-rk628.c b/drivers/gpu/drm/br=
-idge/rockchip-rk628.c
-> new file mode 100644
-> index 0000000000000..b4b84788a133f
-> --- /dev/null
-> +++ b/drivers/gpu/drm/bridge/rockchip-rk628.c
-[ ... ]
-> +static void rk628_cru_init(struct rk628 *rk628)
-> +{
-> +	unsigned int val =3D 0;
-> +	bool mcu_mode;
-> +
-> +	regmap_read(rk628->regmap, GRF_SYSTEM_STATUS0, &val);
-> +	mcu_mode =3D !(val & I2C_ONLY_FLAG);
-> +	if (mcu_mode || rk628->version >=3D RK628F_VERSION) {
-> +		regmap_write(rk628->regmap, CRU_MODE_CON00,
-> +			     RK628_HIWORD_UPDATE(1, 4, 4));
-> +		return;
-> +	}
-[ ... ]
-> +static unsigned long rk628_cru_get_pll_rate(struct rk628 *rk628, bool is=
-_gpll)
-> +{
-[ ... ]
-> +	regmap_read(rk628->regmap, CRU_MODE_CON00, &mode);
-> +	if (!(mode & mode_mask))
-> +		return parent_rate;
-[ ... ]
-> +static void rk628_cru_set_cpll_rate(struct rk628 *rk628, unsigned long r=
-ate)
-> +{
-[ ... ]
-> +	regmap_write(rk628->regmap, CRU_CPLL_CON0,
-> +		     PLL_BYPASS(0) | PLL_POSTDIV1(postdiv1) | PLL_FBDIV(fbdiv));
-> +	regmap_write(rk628->regmap, CRU_CPLL_CON1,
-> +		     PLL_DSMPD(dsmpd) | PLL_POSTDIV2(postdiv2) |
-> +		     PLL_REFDIV(refdiv));
-> +	regmap_write(rk628->regmap, CRU_CPLL_CON2, frac);
-> +	regmap_write(rk628->regmap, CRU_CPLL_CON1, PLL_PD(0));
-> +
-> +	regmap_read_poll_timeout(rk628->regmap, CRU_CPLL_CON1, val,
-> +				 val & PLL_LOCK, 200, 10000);
-> +}
+(With slightly ajdust the commit message)
 
-[Severity: High]
-Does rk628_cru_set_cpll_rate() need to set CLK_CPLL_MODE_MASK (bit 0) in
-CRU_MODE_CON00 to switch CPLL from slow mode to normal mode?
-
-On RK628F, rk628_cru_init() returns early after setting bit 4 in
-CRU_MODE_CON00 without setting CLK_CPLL_MODE_MASK.  When
-rk628_hdmirx_enable() calls rk628_cru_set_cpll_rate(), CPLL locks but its
-mode bit in CRU_MODE_CON00 remains 0, so CPLL stays in 24 MHz reference
-clock bypass and rk628_cru_get_pll_rate() returns 24 MHz instead of the
-configured CPLL rate when rk628_cru_set_frac_clk() programs the
-CRU_CLKSEL_CON13 and CRU_CLKSEL_CON14 fractional dividers.
-
-[ ... ]
-
-> +static void rk628_lvds_enable(struct rk628 *rk628,
-> +			      const struct drm_bridge_state *bridge_state)
-> +{
-> +	bool data_mirror =3D !!(bridge_state->output_bus_cfg.flags &
-> +			      DRM_BUS_FLAG_DATA_LSB_TO_MSB);
-> +	u32 rate_khz =3D rk628->dst_mode.clock * 7U;
-> +	enum rk628_lvds_format lvds_fmt;
-> +	u32 rate_div, mask, val, phy_mod;
-> +	unsigned int status =3D 0;
-> +	int ret;
-[ ... ]
-> +	if (rate_khz < 500000U)
-> +		rate_div =3D 4;
-> +	else if (rate_khz < 1000000U)
-> +		rate_div =3D 2;
-> +	else
-> +		rate_div =3D 1;
-> +
-> +	regmap_write(rk628->regmap, COMBTXPHY_CON5,
-> +		     SW_REF_DIV(0) | SW_PLL_FB_DIV(14) |
-> +		     SW_PLL_FRAC_DIV(0) | SW_RATE(rate_div / 2));
-
-[Severity: High]
-Should rate_khz be halved in dual-link LVDS mode?
-
-In dual-link LVDS mode, odd and even pixels are split across module A and
-module B so each link runs at dst_mode.clock / 2.  Computing rate_khz from
-the full dst_mode.clock doubles the per-link serial bit rate for modes at
-or above 71429 kHz (such as 1920x1080p60 at 148.5 MHz), selecting half the
-required rate_div in COMBTXPHY_CON5.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203013324.3065=
-0-1-gianfranco.mariotti94@gmail.com?part=3D2
+Best regards,
+-- 
+Yixun Lan <dlan@kernel.org>
