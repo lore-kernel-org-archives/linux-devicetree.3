@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287256;
-	b=QlTUE5rjhluRVrvWyZuE4xdwPiLEULPCu3GYgzy5kJiMNQ95fAQ5mi8sw64CPwB8Mf9i
-	 lIg0JIw1foo1HM3siedIAXhrX9bzTUDaf3/V00l0aKUcsgZPygwKyOdSmZUsz3Np/8f1k
-	 Jzu2lwohfyol+8Vq+Ln908Dae1kDyeQmjmWTst+lyel/pFCbPJpFatDdpVBNgX1lnBEDd
-	 nsTHMWUbvNH83SJxF8VAcxAyD6bDWxyvY8240mfYIg65+ytdcM4tYFJvyEy6dAehDzb/c
-	 by6xseHF7UgomugQqoDCBlJFYXZfbFdJ+gtb3so4kivXmq+qZ0iUynBPiMbP7LoW/1Q==
+	t=1796287257;
+	b=zlAyQ4otF7HA5IZkzYE5RcsOStvnDUWO+p96iW07MzeEtDhUMEWX/kvt8WqmFBc3By4q
+	 ysmbTarsgu2yClaEuzHH6uddcQq8FWKnhi9SgjIGmqlj+unyOEedxyct0hIIM3a2HAWjR
+	 QVr4J7MfHOL9Lu+TouQrx2aVs9b8kHYmb6LMIM7LebGpdNxjegrw/AG8JxyuTIRY8rYKp
+	 85nqE3Joxv8Br1x+JTwqFdX+XUOAmieNT5AH36QwuutWhUlkv7XtlyGyB2FdaP2p88x0G
+	 I3vTCm7IuIXIy3palY9MhASdBpHVsj4tdATnBQa2GUiLgss2LOYjkSNV1IqYTRFNGzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287257;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=IG8mQQAhd21SVNZ/vejc9TKiXya1YyTPv+lphK0m2lk=;
-	b=XzQYjRFiWDO1Zrjr4dYhYP96WzVqwZQiT3MNv9RLsXkv0fZaiXooaULBpducmIuaNiaj
-	 0p7x7sslLRZk1yMGGT39PBXMqpNpVu2UAjBy17glHVKGn8f7AUg1FVn07wmRmsJ53hgQ4
-	 G4GxyBBxGZJmJCORjD/8JI+PvLLZ7xdV7i/H9MXKGSyiEgUQievJ/NAuCJE7t14q56Vgx
-	 mCMlZHlOr/RfAR9Q9G0QtZHtpeDE2lB5uPlxLlSrIpe64Nd2n/Qjn6pt2ozoOmYMEswNV
-	 b0y9/4rJRs6WwkGMVnID5Z5Qx7m/dc3UWI2ntOrnQ1RqUcJLdtFG5XjzHwlFRl4CYUw==
+	bh=sIZ6zxSSyVr/A73KApqe8iNEee7s+R7OHjDuvtZ08jk=;
+	b=1O3nSnfo5ZOTjpy5DOUJ8IL3RLE7fnJjZ8rNlo8Q+0SHuULkg+O6RrN2pvFG94b/fquu
+	 41j3lM7xry9VQz9ORAghgF7H2sXgIlg5pAg6V45JckORj9mMHHHgIboh/8Df5TSjm2pZ4
+	 gqneW99VaUPqVLGaYY3/eVvl2/whQuljA3Nk8hSBsLr4bpk8DEglEECSvIXoauH+gGfcG
+	 jXhlLFJ6mUSmkAY8R4z+AoHMctRS7wm8VdCvjBDUS3RQShhSfrt0DRAOF+IiODvjDngsp
+	 OBSllmqmulcaI5XjswI2D1iVrpqptSXafAkDopX6EtJRXLGH9cmpUEKrrcxjuOczcFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZtPMg7J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3UYhi+0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B94CD606A330
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 08:40:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86CAC606A330
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 08:40:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZtPMg7J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8041F000C1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3UYhi+0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03CB21F000C1;
 	Thu,  3 Dec 2026 08:40:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796287256;
-	bh=IG8mQQAhd21SVNZ/vejc9TKiXya1YyTPv+lphK0m2lk=;
+	s=k20260515; t=1796287257;
+	bh=sIZ6zxSSyVr/A73KApqe8iNEee7s+R7OHjDuvtZ08jk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QZtPMg7JoaS/+WepWC9E+2mDqx1O8pByHMBNzdypyWyeXWITrrOw1jdXFERoZSaFl
-	 qmuKRJd8FwHM6/UlbesOoHQfyOsitOZ2+oGXOCkgvCBQ4hd+dRkI73ZoSr30Bw1PpP
-	 Vlx4IsZGFBABGX8uv/WYnHcLC2BlwoRUDEygtA/elassjbghsQNDxaHZPWAfJd3t7e
-	 eHhdlRYDvJNdfVy0mJoqx50MOUDnpo6yQ8irPUjHmkUhulJ9aQ6Qy1Y9Bqbto254pL
-	 X201XDEKuq4RFvAAgo8PltV1+KrU9egahCIpp+0IAwdYAHCf2omkzfFHrT34ZhG0Zl
-	 rn8ei3bbWJz+w==
-Message-ID: <sashiko-outbox-247372@kernel.org>
+	b=c3UYhi+0U3FLo3mlxIYFWfMk+t0zAeJ4XUsensFX6egUqocB6aqopttcymWacVnT5
+	 S+S3OxkFL6mTa2wz4ndX3YtJEG3I+9bOdo3m4UZaWpreDYvdHCgpJL2pQA9YJHb8ly
+	 2BcCLJVnNlf7OPaLrChITtWqQYib0CejY4RxZFztZnuwPgt5qzzFkXOy906okf62/H
+	 qwH0vBQGXCnVWlwT+48MdO8ITiopnb5HaP1gvbem+R+TZT29F+9NSkhmhLKW4LnzO8
+	 WOg9UOhf2tUQivgxVL03VSfy1Zxk6vyQJEgYN7N+511H3be7HHZtgZQSOMULlCU4f0
+	 YTuhnpvIy96uQ==
+Message-ID: <sashiko-outbox-247374@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v18 4/6] dt-bindings: net: dsa: add Motorcomm
- YT9224
+Subject: Re: [PATCH net-next v18 6/6] net: dsa: motorcomm: Add support for
+ Motorcomm YT922x
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kyle Switch" <kyle.switch@motor-comm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261202084022.3716891-5-kyle.switch@motor-comm.com>
+In-Reply-To: <20261202084022.3716891-7-kyle.switch@motor-comm.com>
 References: <20261202084022.3716891-1-kyle.switch@motor-comm.com>
- <20261202084022.3716891-5-kyle.switch@motor-comm.com>
+ <20261202084022.3716891-7-kyle.switch@motor-comm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 08:40:55 +0000
+Date: Thu, 03 Dec 2026 08:40:56 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,98 +63,95 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] dt-bindings: net: dsa: motorcomm,yt9224.yaml duplicates
-  motorcomm,yt921x.yaml
-- [Low] dt-bindings: net: dsa: missing reset-gpios and unused includes
-  in yt9224
+- [High] net: dsa: motorcomm: missing teardown op in
+  yt922x_dsa_switch_ops
+- [Medium] net: dsa: motorcomm: missing mbus_int cleanup in
+  yt922x_dsa_setup()
 --
 
-commit 827082185ba0054b4f8cd0011f638e983d5ab730
+commit f80302457342f670aeeea79ebb7ed0ba554f1c97
 Author: Kyle Switch <kyle.switch@motor-comm.com>
 
-dt-bindings: net: dsa: add Motorcomm YT9224
+net: dsa: motorcomm: Add support for Motorcomm YT922x
 
-This commit adds a new Device Tree binding schema for the Motorcomm YT9224
-Ethernet switch and adds the schema file to MAINTAINERS.
+This commit adds basic DSA switch, phylink MAC, and SerDes PCS support
+for the Motorcomm YT9224 Ethernet switch.
 
-> diff --git a/Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.y=
-aml b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml
-> new file mode 100644
-> index 0000000000000..01b61b47d3726
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml
-> @@ -0,0 +1,142 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/dsa/motorcomm,yt9224.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm=
+/chip.c
+> index 197dadb1046a4..2a684beac408e 100644
+> --- a/drivers/net/dsa/motorcomm/chip.c
+> +++ b/drivers/net/dsa/motorcomm/chip.c
+[ ... ]
+> @@ -2699,6 +2718,480 @@ static const struct dsa_switch_ops yt921x_dsa_swi=
+tch_ops =3D {
+[ ... ]
+> +static int yt922x_dsa_setup(struct dsa_switch *ds)
+> +{
+> +	struct yt921x_priv *priv =3D dsa_to_yt921x_priv(ds);
+> +	struct device *dev =3D yt921x_priv_to_device(priv);
+> +	struct device_node *np =3D dev->of_node;
+> +	struct device_node *child;
+> +	int res;
 > +
-> +title: Motorcomm YT9224 Ethernet switch
+> +	mutex_lock(&priv->reg_lock);
+> +	res =3D yt921x_chip_reset(priv);
+> +	mutex_unlock(&priv->reg_lock);
+> +	if (res)
+> +		return res;
 > +
-> +maintainers:
-> +  - Kyle Switch <kyle.switch@motor-comm.com>
+> +	/* Register the internal mdio bus. */
+> +	child =3D of_get_child_by_name(np, "mdio");
+> +	if (child) {
+> +		res =3D yt921x_mbus_int_init(priv, child);
+> +		of_node_put(child);
+> +		if (res)
+> +			return res;
+> +	}
 > +
-> +description: |
-> +  The Motorcomm YT9224 is a member of the YT922x Ethernet switch family,
-> +  with 4 internal GbE PHYs (Port 4-7) and 2 SerDes ports (Port 0 and 8).
-> +
-> +  Any port can be used as the CPU port.
-> +
-> +properties:
-> +  compatible:
-> +    const: motorcomm,yt9224
-> +
-> +  reg:
-> +    enum: [0x0, 0x1d]
+> +	mutex_lock(&priv->reg_lock);
+> +	res =3D yt922x_chip_setup(priv);
+> +	mutex_unlock(&priv->reg_lock);
+> +	if (res)
+> +		return res;
 
-[Severity: Low]
-Can motorcomm,yt9224 be added to an enum under compatible in
-motorcomm,yt921x.yaml instead of duplicating the binding?
+[Severity: Medium]
+Does this leak priv->mbus_int if yt922x_chip_setup() fails?
 
-Neither schema enforces port or PHY numbering rules beyond referencing
-dsa.yaml#/$defs/ethernet-ports and /schemas/net/mdio.yaml#, and
-motorcomm,yt921x.yaml already documents several switch variants with
-different port layouts that are handled by the same driver.
+yt921x_mbus_int_init() allocates and registers priv->mbus_int with
+non-devm mdiobus_alloc() and of_mdiobus_register().  Because
+dsa_switch_setup() does not call ds->ops->teardown when ds->ops->setup
+fails, returning directly here leaves the MDIO bus registered with
+mbus->priv pointing to priv after yt921x_mdio_probe() fails and devres
+frees priv.  Unlike yt921x_dsa_setup(), this error path does not call
+yt921x_mbus_int_cleanup(priv).
 
-> +  mdio:
-> +    $ref: /schemas/net/mdio.yaml#
-> +    unevaluatedProperties: false
-> +    description:
-> +      Internal MDIO bus for the internal GbE PHYs. PHY 4-7 are used for
-> +      Port 4-7 respectively.
 > +
-> +  mdio-external:
-> +    $ref: /schemas/net/mdio.yaml#
-> +    unevaluatedProperties: false
-> +    description:
-> +      External MDIO bus to access external components. External PHYs for
-> +      the SerDes ports (Port 0 and 8) are expected to be connected to the
-> +      external MDIO bus, but that is not a hard limitation from the chip.
+> +	/* switch sds pcs setup */
+> +	yt922x_pcs_setup(ds);
 > +
-> +required:
-> +  - compatible
-> +  - reg
+> +	return 0;
+> +}
 > +
-> +allOf:
-> +  - $ref: dsa.yaml#/$defs/ethernet-ports
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/gpio/gpio.h>
-> +    #include <dt-bindings/leds/common.h>
+> +static const struct dsa_switch_ops yt922x_dsa_switch_ops =3D {
+> +	/* port */
+> +	.get_tag_protocol =3D yt922x_dsa_get_tag_protocol,
+> +	.phylink_get_caps =3D yt922x_dsa_phylink_get_caps,
+> +	.port_setup  =3D yt922x_dsa_port_setup,
+> +	/* chip */
+> +	.setup   =3D yt922x_dsa_setup,
+> +};
 
-[Severity: Low]
-If this remains a separate schema, should properties include reset-gpios
-(as in motorcomm,yt921x.yaml)?  Because unevaluatedProperties is false,
-omitting reset-gpios causes dtbs_check to reject switch nodes that specify
-a hardware reset line for the MDIO bus core.
+[Severity: High]
+Should yt922x_dsa_switch_ops set .teardown to clean up priv->mbus_int?
 
-Also, dt-bindings/gpio/gpio.h and dt-bindings/leds/common.h are unused in
-the example below.
+Without .teardown, dsa_switch_teardown() never unregisters or frees
+priv->mbus_int when the switch is removed in yt921x_mdio_remove() or
+when dsa_register_switch() fails after setup.  On driver unbind,
+yt921x_mdio_remove() destroys priv->reg_lock and devres frees priv while
+priv->mbus_int remains live in the MDIO subsystem, causing a
+use-after-free in yt921x_mbus_int_read() and yt921x_mbus_int_write().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202084022.3716=
-891-1-kyle.switch@motor-comm.com?part=3D4
+891-1-kyle.switch@motor-comm.com?part=3D6
