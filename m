@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310625;
-	b=C1KI6uxBTNwzX1qbENDMlDKKvhdpB9rJnBz7/MVUVGYA889+z1S8H8JQyUKfKxVvkOBD
-	 AokYECFi3pjvGElpPEb2l1UY0JrrCoDftncza6KuVBW2RTDah4y6bpH2Hqjm9EVo0MsCK
-	 PSv33QEaI+8OSSPfS/0/rd+Umhg0JixE6LoXOTqYiPF5ouilMPBKnIOPvKwflmrQkiKzb
-	 84cTO5KOkEb3Kx2wtUMAEaRv4tqBzhNaCUQWviWNkIHVHoHxxIJYLWuFNaUkaoTNV3kbK
-	 shPcQYU/5hKhbXa4E0GPqq+RoKTktnZuIosNgBSL9ktElgtD0M+2uq+gA0TVWSESjEg==
+	t=1796310647;
+	b=dtc3rZdgQOTKtbLve7VTAVqtBxyKefUCBB1czNYfmTsE1UVjWrHbYEW+Xs0sCdF8fnhv
+	 vZtgVr2qrLntMNmM7ywf0cwX3tBZXMPzrKp8v3xdFiDX8e0fs+g7fTEKpv4gymAFhSxGp
+	 e6/8V3D0gju/mfNz8EzD+SBf7LyHU57ofr6u8zKR6pzAZFvGZmUq5lzzJ1dgPPHNQcYLA
+	 UQzX4x50UR7C7hLVuSfMb+JB+qDPL57OcRSufyj3Wy46SgaxYMq9GZabefUvF7V2SK5Ij
+	 r8HDqM1skialJLe6WQasGWUptF224WHlXtKfOwbtRKzfOgzi66yOg5UmR9VIym5hS4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310625;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=7f2hzo/dOBTufspJmPFdaPlSMDROy4acygZbmp25eMQ=;
-	b=VhoZ7FcbUZ+ijOiT1XbwtAX+TALzSElwOQiJiuPAwRXbfdTnQqko4V5wzcZcf6gNUsKM
-	 suGZjezhvWFQ3uIReFdw6qe3C5VtVYXTwXIpKAj92eDfV1VWx+EnE2QA43FAoQBYOWN6v
-	 E9YitUN/kbIGUnfO7+ywhPMVxLYE0UW9sqoVSNGG1W+v+ABe4CzKGTvEY3oxHAy54OAhi
-	 of11iYFTnRPz7Y+N3U4kdCSlYJHjmyX4v0c6RLDbIS6uiUSx54CTdG/gtne4Tww6xavvx
-	 s/ZqKVCw6wG073RBcopSmNYK1+xC3QYqP6FbAsOLaQo5N9yq90txwUbeR1HoAVs2HDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310647;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=O503OwQ1SNxn8x3Lq0cpYXv0pHl6+STv1+IfRq3VmJk=;
+	b=Q7oDLMqoNfwrqYGTQlhyQRwhbeXrQ0UwYKcKwuGbj9hsx2/VPjN+T6ws3A5nUOZ25hnF
+	 nTEMkFeB+80UKdAibqbnAlOGeJ+5PiSgHOCZId6278W1oO1IIsy7OuLWGS6CGPYGl9Ilm
+	 6saE4faGrnACBaYb/jjn+312+MIsG71FqvQ5kClhQkjoruVY/oudQP6wB0twAOMoc7dMl
+	 7ernRtUeZ5yFUtzojU3PxUoQhiyd6JLz3+L2LekZ5zQK1fu7tbiPsP11kRqIsch6BkG/l
+	 j0ybEtfmvpeql15dxFCfOK2t6ni5eHnnzAe6iiGddWZACkui6BH5f3jbrKuctLI0tLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OJ+THJIl;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfiW2a1P;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC18D606A32F;
-	Thu,  3 Dec 2026 15:10:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC18D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E245606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:10:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OJ+THJIl
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 98EE64E4186E;
-	Thu,  3 Dec 2026 15:10:23 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 65EDB604ED;
-	Thu,  3 Dec 2026 15:10:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8011611EA1873;
-	Thu, 03 Dec 2026 16:10:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796310622; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=7f2hzo/dOBTufspJmPFdaPlSMDROy4acygZbmp25eMQ=;
-	b=OJ+THJIlfHkWLEjxq5o9fbq4g7rkI3PpEYh/bYPoqWFA83ILAEmXjHar5bfcCcp5qYL6UR
-	NX6t2reDhSk8ArxAYbrfMG+oVmq4aiHq7z9Ct+t3IGHPTLBNHVlR7baqAlfyxumm3fLZ+y
-	spiEl6alJA6JjgDFGUr8KMiyoHYMbe21/CYNIfMj3jSjZU8rwyjfwpRnmRVKVsPw2U8G4V
-	FWYwB2i9xV/na48WDCWo+W9LZuQYpU+fhfljirzb1vFNDBO8w5aftsahcUS0mLYZAr3Jfl
-	h+Uu802f6OqwgoQR6cMkH8DDPNpulFK5BDl+1qILBlLkKVL7Xb1kGinXrcoypw==
-From: Gregory CLEMENT <gregory.clement@bootlin.com>
-Date: Thu, 03 Dec 2026 16:09:49 +0100
-Subject: [PATCH v6 5/5] MAINTAINERS: add EyeQ5 MSI controller entry
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfiW2a1P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 860AF1F0089B;
+	Thu,  3 Dec 2026 15:10:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310646;
+	bh=O503OwQ1SNxn8x3Lq0cpYXv0pHl6+STv1+IfRq3VmJk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LfiW2a1Pj7PB8Ff+IeuA0HLcOk70u2ZC2VYv7JlczW52PnbEUyfVj80wkf0WB0DDB
+	 rQ5iyNs5Nn2l+kxIFX/KxIXcT0Vhqbmkxa8Wg0BWJkOwyjelEtX+To9fIRRRCfxhOe
+	 JqAAONg8+QtTc+jb8PAcRa/RWZ2E5wjHIKw4oeVqv4kxwFiuCj90qYOWABRLgeqvy2
+	 OfKtlVDHdKSDAGF0bQIwzqhkWOeDBfmuYygChMf/TqfwnkC1wU4wiXZ2nVBBoJZMn1
+	 aRe0E884GQT0EQ2+ZAKqlKK/gZrpiiBbnv7MkD+Ik2LoFbvuYIrBe1g3Ps00gtOYui
+	 mqeKWg+6xBQEQ==
+Message-ID: <sashiko-outbox-248075@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: nord: Add ADSP1/2 SMMU
+ mappings to EL2 overlay
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anurag Pateriya" <anurag.pateriya@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-nord_soccp_el2_dt_change-v2-2-93a7dfcae3e0@oss.qualcomm.com>
+References: <20261203-nord_soccp_el2_dt_change-v2-0-93a7dfcae3e0@oss.qualcomm.com>
+ <20261203-nord_soccp_el2_dt_change-v2-2-93a7dfcae3e0@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 15:10:46 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,52 +60,86 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261203-eyeq5_msi-v6-5-8ffe74494bd2@bootlin.com>
-References: <20261203-eyeq5_msi-v6-0-8ffe74494bd2@bootlin.com>
-In-Reply-To: <20261203-eyeq5_msi-v6-0-8ffe74494bd2@bootlin.com>
-To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, Gregory CLEMENT <gregory.clement@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
 
-Add the EyeQ5 MSI controller binding document and driver.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] arm64: dts: qcom: undefined remoteproc_adsp1/2 labels break
+  fdtoverlay build
+- [High] arm64: dts: qcom: undefined remoteproc_soccp label breaks
+  fdtoverlay build
+- [High] arm64: dts: qcom: remoteproc_adsp iommus conflicts with
+  early_boot attach
+--
 
-Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
----
- MAINTAINERS | 2 ++
- 1 file changed, 2 insertions(+)
+commit d79dd601e4e5f01dda32b4f81a08cf8703569fda
+Author: Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065d..ca3a32790261d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -18769,12 +18769,14 @@ M:	Gregory CLEMENT <gregory.clement@bootlin.com>
- M:	Théo Lebrun <theo.lebrun@bootlin.com>
- L:	linux-mips@vger.kernel.org
- S:	Maintained
-+F:	Documentation/devicetree/bindings/interrupt-controller/mobileye,eyeq5-msi.yaml
- F:	Documentation/devicetree/bindings/mips/mobileye.yaml
- F:	Documentation/devicetree/bindings/soc/mobileye/
- F:	arch/mips/boot/dts/mobileye/
- F:	arch/mips/configs/eyeq*_defconfig
- F:	arch/mips/mobileye/board-epm5.its.S
- F:	drivers/clk/clk-eyeq.c
-+F:	drivers/irqchip/irq-eyeq5-msi.c
- F:	drivers/phy/phy-eyeq5-eth.c
- F:	drivers/pinctrl/pinctrl-eyeq5.c
- F:	drivers/reset/reset-eyeq.c
+arm64: dts: qcom: nord: Add ADSP1/2 SMMU mappings to EL2 overlay
 
--- 
-2.53.0
+This commit adds apps_smmu_0 iommus entries for remoteproc_adsp1 and
+remoteproc_adsp2 to the Nord EL2 device tree overlay.
 
+> ADSP1 and ADSP2 remoteproc nodes are now enabled on Nord boards. When
+> Linux boots at EL2 without the hypervisor, it owns the SMMU and has to
+> describe the firmware streams of these remote processors as well, just
+> like the ADSP, CDSPs and SoCCP already covered by the overlay.
+
+[Severity: High]
+Does the &remoteproc_soccp fragment added by commit "arm64: dts: qcom:
+nord: Add EL2 overlay for remoteproc SMMU mappings" also break the DTB
+build?
+
+No remoteproc_soccp node exists in nord.dtsi or any other Nord DTS file
+(nord.dtsi only defines SoCCP reserved-memory regions).  When fdtoverlay
+applies nord-embedded-el2.dtbo to nord-ride-embedded.dtb and
+nord-rrd.dtb, overlay_fixup_phandle() fails with -FDT_ERR_NOTFOUND.
+
+In addition, &remoteproc_soccp lists two iommus entries, which conflicts
+with Documentation/devicetree/bindings/remoteproc/qcom,pas-common.yaml
+(maxItems: 1) and will fail dtbs_check once the node is added unless the
+binding is updated.
+
+> diff --git a/arch/arm64/boot/dts/qcom/nord-embedded-el2.dtso b/arch/arm64=
+/boot/dts/qcom/nord-embedded-el2.dtso
+> index 50c5057f6683a..cd6a1531b2f2d 100644
+> --- a/arch/arm64/boot/dts/qcom/nord-embedded-el2.dtso
+> +++ b/arch/arm64/boot/dts/qcom/nord-embedded-el2.dtso
+> @@ -10,6 +10,14 @@ &remoteproc_adsp {
+>  	iommus =3D <&apps_smmu_0 0x09e0 0x0>;
+>  };
+
+[Severity: High]
+Will attaching an iommus entry to &remoteproc_adsp cause SMMU translation
+faults on boot?
+
+In nord.dtsi, remoteproc_adsp has compatible "qcom,nord-adsp-pas", which
+uses nord_adsp_resource in qcom_q6v5_pas.c with early_boot set.  Because
+qcom,nord-adsp-pas is not in qcom_smmu_client_of_match[],
+qcom_smmu_def_domain_type() does not assign IOMMU_DOMAIN_IDENTITY.
+
+qcom_pas_probe() then sets rproc->has_iommu =3D true and RPROC_DETACHED, so
+rproc_boot() -> rproc_attach() -> rproc_enable_iommu() attaches an empty
+paging domain to SID 0x09e0 without mapping carveouts.  That replaces the
+bootloader bypass while ADSP is running (as noted in x1-el2-pas.dtso).
+
+> =20
+> +&remoteproc_adsp1 {
+> +	iommus =3D <&apps_smmu_0 0x0a08 0x0>;
+> +};
+> +
+> +&remoteproc_adsp2 {
+> +	iommus =3D <&apps_smmu_0 0x0a30 0x0>;
+> +};
+
+[Severity: High]
+Are remoteproc_adsp1 and remoteproc_adsp2 defined in any base Nord DTS
+file?
+
+nord.dtsi only defines remoteproc_adsp and remoteproc_cdsp0..3, and
+neither new label exists anywhere in the tree.  When fdtoverlay applies
+nord-embedded-el2.dtbo to nord-ride-embedded.dtb and nord-rrd.dtb,
+overlay_fixup_phandle() returns -FDT_ERR_NOTFOUND and breaks make dtbs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-nord_soccp=
+_el2_dt_change-v2-0-93a7dfcae3e0@oss.qualcomm.com?part=3D2
