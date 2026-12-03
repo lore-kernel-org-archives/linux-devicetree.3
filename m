@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288257;
-	b=PYXGK5sn2fPtMuWOG2kEoXunoeKz2/1/2sFMprByrZhv6Ltv2d+MqEIxIuSxiF5lIRfN
-	 tHWg3If3GYIqLAAYQ8cEjuVSR5aIBB1RppWjmUvvG39GLH+8mEb449uqFCkb3zSmuDTFH
-	 uakGFh5zdmY++yz+6mPjraovsV1fbL7H34mxh2P1IgyUO2yMnX5Nqa4KtAix8EXl/36ta
-	 J2B7SOLnenGPoU77aMPSdTlzFipcowK4DB0WiQTCtf248AtQU4P58GZyWxi4Kbndr1m6d
-	 X5okTYuEJHRCIimYQrL6B+aNZCIu5zAVL0MRxx0e3EsJc0hiQt1mtNycUKPcAzJaVWg==
+	t=1796288472;
+	b=ZU4Y2x81u95eTCaw+av5KuDbiMkVWHquZ6Dh4pfZ+wxdT+i92jpbTrfsgZzcYeP3im+Z
+	 jkJKidVlvTRpWlnaqTHL1P1wh9oiyBkNtR86hFTShBborSiHLMQsRoz6wwwMlSjD2V5LW
+	 /c8c4AHvX3HZbU8TIx6/VCMEUf0bWCiFon3sZisHIcZPZYeRMiJx7EcA0rE3Z2M40Z4Sc
+	 UBjKrw/5IHTm1GzEl91IB/D3wgIy298OgI0kElRI7PlANQFUuImitlyNSW/PtpzMGZaPo
+	 O819UatqzduIpvsFmHq+R1NOAr8aLPk2QQgn4593vMHR/JbrXndBu1tNF+jvJfdNqdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288257;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=lnRqIKb2cGJ1EhqZhlQ9BRUbQAILy75HXibtEMKKbJM=;
-	b=zH91TXNEsC1gppnwObzaGbJtJqES8F9utB2l4AnGncOJRYj3PFMHWo6f5ZHUestN7rqc
-	 kVv/ttMj7Wbom5atqNuFrBlVSG7nsMPBMkRDShM2PER3bZqMlRonT3jUNkdinCP58mPvb
-	 oRYMwJ0mEwRBFR/IxsbsDiUSalwRpSTxVBoY7/HkoEnWGYKi3YEOD7RekyXDl9AK533VJ
-	 NYwkgb1//0J/VbpLhohGEf/M/UVLcQsIqTfVFsOPsUkWtmjsPlHp1xJrmCs+/KfTWfVzo
-	 d5y+brNEYTuCSNtQ+maSvshwfIrsXkQFVrN10YUnngaYEx4+TjWyztRt3bbq399SUrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288472;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=89OxOCT97vKeghI35H1Yh6XXJztcTXtMQ5F8F2XbnGU=;
+	b=PtZwg3Jv1sOs3ZPBcfTlDhoI749nO3lY5TClDC6DSgu8kl/2SLY3f3Qjd5Frs6b/Hgac
+	 ic/raQpoBj8Nsjji378ppQs5WsInV1r4Q70CMTAbugB0tQqxlDTVPRiBlFmswKOC0EXiS
+	 7UZa8k6RkGB3ZfK7tVWU0Ue2Cuv4IjwcWsrax0bZBKA4T1UM1f2MP/nwhYNfBbNiR6vfW
+	 oIzRma6kr++/lgSx+mh+6lQf69pavrZqJOqXbbJccvFlJRmaJDVYZlW5E3jrPZRIB+4AI
+	 3xm4uu8Y9aJGsUtL1rJOGklxdBkSDJyXfuV10D9uxTbSHZW1hLiXdzg6G58lHiECYaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGEuQB+O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQ3FaxYt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81350606A32C;
-	Thu,  3 Dec 2026 08:57:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BC2E606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 09:01:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGEuQB+O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDD7C1F0092C;
-	Thu,  3 Dec 2026 08:57:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQ3FaxYt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B46D11F000C1;
+	Thu,  3 Dec 2026 09:01:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796288257;
-	bh=lnRqIKb2cGJ1EhqZhlQ9BRUbQAILy75HXibtEMKKbJM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eGEuQB+OLUAS8AKJwzhCQuDIi3hzohGBZV3jWl5WZrRQDlAOSm/g1O72sQ5Bulpd/
-	 /ZdGhS3EoG1K4SJsua73tjrQWxevoGUgAWRhY7p4WNVp4enhP6yNZ2zN2N/7PgTC5d
-	 DjU97IVFtsZ1MASzSP8xxoMEnvQzTuVvxHLJI/xeWUco2slasuqlijZsGQwpIQX+Il
-	 9sfa+K7/VE+Nmeco/0GgdSou8u7wnVogMej4RQDljaY+JSo6LOydBMYwPNlkhnVoaL
-	 x9m/UwFoR+vaqfEX9eEGxqQu67thG/Um9AiurA6lRBLETiYjVXc5tyFkMJNPEqm98e
-	 e0lG8kaszh5VQ==
-Subject: Re: [PATCH net-next v18 6/6] net: dsa: motorcomm: Add support for
- Motorcomm YT922x
-From: netdev-bot+sashiko@kernel.org
-To: kyle.switch@motor-comm.com
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, mmyangfl@gmail.com,
- horms@kernel.org, linux@armlinux.org.uk, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, david.laight.linux@gmail.com, ming.xu@motor-comm.com,
- xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com,
- sijia.huang@gl-inet.com
-Date: Thu, 03 Dec 2026 08:57:35 +0000
-Message-ID: <179628825554.3146.4460534130612468127@kernel.org>
-In-Reply-To: <20261202084022.3716891-7-kyle.switch@motor-comm.com>
-References: <20261202084022.3716891-7-kyle.switch@motor-comm.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796288471;
+	bh=89OxOCT97vKeghI35H1Yh6XXJztcTXtMQ5F8F2XbnGU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cQ3FaxYtQ3ibLY4BLi5xqH4ykRR1SSbx7JvoD6W2U6vyx+dTBbcp6PUiJhfliHvPT
+	 9QEMU0ymhZYWpKobaLjFqjo/7JGInnkqaAEKD8u0oC8LoBxBoktZ9ikZjYoo7g0Arj
+	 6nw94OJ8foJu39igTvck02HLgmlE0Gr3Z+ghxx2iTDL2AUnOkvxPHtiY26xI9Oh2Vk
+	 c1ae8GCulYNnOdzqUCX75eB8/wbEqZbrdQ0N6CO5KHGGq1jwxh0cDXW85QiqVxxomg
+	 VjdGQ22JLVc59sAsmyCT/H6svi4n8nZILo6SRcilCKh2kpHncGLsmYCG//Aq3FfcQs
+	 XPrP9xmaEgAQw==
+Message-ID: <sashiko-outbox-247410@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] arm64: dts: freescale: Add PHYTEC phyFLEX-i.MX 93
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christoph Stoidner" <c.stoidner@phytec.de>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203083529.22273-2-c.stoidner@phytec.de>
+References: <20261203083529.22273-1-c.stoidner@phytec.de>
+ <20261203083529.22273-2-c.stoidner@phytec.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 09:01:11 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,366 +60,351 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 2 · Low: 5
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The YT922x internal MDIO bus is never unregistered, so its
-  callbacks keep using freed driver memory.
-- [Medium] yt922x_port_down() may switch off the integrated PHY on every
-  link-down, with nothing to switch it back on.
-- [Medium] In forced (out-of-band) mode on YT922x SerDes ports, the
-  resolved speed and duplex are never given to the PCS/SerDes.
-- [Low] The commit message understates the shared-code change in
-  yt921x_chip_detect().
-- [Low] yt922x_dsa_phylink_get_caps() sets MAC_2500FD on the internal PHY
-  ports (info->internal_mask = GENMASK(7,4), ports 4-7), with the…
-- [Low] The YT922x "common extended" register space cannot be reached
-  through the new helpers.
-- [Low] The YT922X_PORT_FORCE_OP write can be skipped on the second and
-  later link events.
-- [Low] yt922x_pcs_config() changes the SerDes line rate without any
-  reset or power cycle.
-
+Thank you for your contribution! Sashiko AI review found 14 potential
+issues to consider:
+- [Medium] arm64: dts: usbotg1 ports child node violates
+  chipidea,usb2-imx schema
+- [Medium] arm64: dts: usb-c-connector sets pd-disable without
+  typec-power-opmode
+- [Medium] arm64: dts: voltage-divider nodes use invalid
+  #io-channel-cells 0
+- [Medium] arm64: dts: gpio1 and gpio2 line-name overrides erase SOM
+  line names
+- [Medium] arm64: dts: phyflex-som gpio4 mislabels GPIO4_IO27 as USB1_OC
+- [Medium] arm64: dts: PWM controllers tpm3 and tpm4 disabled despite
+  commit claim
+- [Medium] arm64: dts: freescale: reg_vdd_vbus GPIO2_IO24 pinctrl
+  attached to usbotg1
+- [Low] arm64: dts: freescale: disallowed pwm aliases and dead
+  delete-property in SOM
+- [Low] arm64: dts: freescale: non-generic adc2@0 node name in Libra RDK
+  dts
+- [Low] arm64: dts: freescale: SOM dtsi depends on carrier ethphy1 and
+  ti-dp83867.h
+- [Low] arm64: dts: SPI ADC node uses non-generic name adc2@0 instead of
+  adc@0
+- [Low] arm64: dts: DP83867 PHY nodes use deprecated ti,fifo-depth
+  property
+- [Low] arm64: dts: pinctrl_flexspi inline signal comments are shifted
+  by one
+- [Low] arm64: dts: freescale: dummy regulator reg_vdd_vbus_dummy for
+  usbphynop1
 --
 
-net: dsa: motorcomm: Add support for Motorcomm YT922x
+commit 6a395eedb476037cab53801b3d961df2e38687d7
+Author: Christoph Stoidner <c.stoidner@phytec.de>
 
-This adds YT9224 support to the existing yt921x DSA driver. It adds a
-minimal set of dsa_switch_ops, a phylink_mac_ops set and a new PCS driver
-in pcs-922x.c. It also adds extended register MDIO helpers and an early
-return for YT9224 in yt921x_chip_detect().
+arm64: dts: freescale: Add PHYTEC phyFLEX-i.MX 93 support
 
-> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-> index 197dadb1046a4..2a684beac408e 100644
-> --- a/drivers/net/dsa/motorcomm/chip.c
-> +++ b/drivers/net/dsa/motorcomm/chip.c
+This commit adds initial devicetree support for the PHYTEC phyFLEX-i.MX 93
+SOM and the phyFLEX-i.MX 93 Libra RDK carrier board.
+
+> diff --git a/arch/arm64/boot/dts/freescale/imx93-phyflex-fpsc-g-som.dtsi =
+b/arch/arm64/boot/dts/freescale/imx93-phyflex-fpsc-g-som.dtsi
+> new file mode 100644
+> index 0000000000000..61e675aaebdd0
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/freescale/imx93-phyflex-fpsc-g-som.dtsi
 
 [ ... ]
 
-> @@ -2279,6 +2290,14 @@ static int yt921x_chip_detect(struct yt921x_priv *priv)
->  		return -ENODEV;
->  	}
->  
-> +	if (!yt921x_needs_extmode_check(major)) {
-> +		dev_info(dev,
-> +			 "Motorcomm %s ethernet switch, chipid: 0x%x\n",
-> +			 info->name, chipid);
-> +		priv->info = info;
-> +		return 0;
-> +	}
-> +
+> +	aliases {
+> +		/* FPSC alias definitions */
+> +		/delete-property/ ethernet0;
+> +		ethernet1 =3D &fec;
+> +		ethernet2 =3D &eqos;
+> +		/delete-property/ i2c0;
+> +		i2c1 =3D &lpi2c3;
+> +		i2c2 =3D &lpi2c1;
+> +		i2c3 =3D &lpi2c2;
+> +		pwm1 =3D &tpm3;
+> +		pwm2 =3D &tpm4;
+> +		/delete-property/ serial0;
+> +		serial1 =3D &lpuart6;
+> +		serial2 =3D &lpuart2;
+> +		serial3 =3D &lpuart1;
+> +		spi0 =3D &flexspi1;
+> +		spi1 =3D &lpspi6;
+> +		spi2 =3D &lpspi3;
+> +	};
 
 [Severity: Low]
-The commit message says:
+Should pwm1 and pwm2 be dropped from aliases?  Devicetree policy disallows
+custom aliases not consumed by subsystem code, and drivers/pwm has no
+of_alias_get_id() callers.
 
-    - Add an early return for YT9224 in yt921x_chip_detect(), skipping
-      the CHIP_MODE, EXTMODE.
-
-Does that cover everything this skips? The early return also skips the
-YT921X_SYS_CLK read, so priv->cycle_ns stays 0 on YT9224. Right now the
-only user is yt921x_chip_setup_tc(), and the YT922x path doesn't call it:
-
-    op_ns = 8 * priv->cycle_ns;
-
-The early return also drops the per-variant match for major 0x9004. The
-first table entry with that major is accepted, and the mode/extmode values
-(0, 0) in the YT9224 entry are never compared.
-
-Suppose another chip reports major 0x9004, for example a YT9228 if it
-shares that major. Would it be logged as "YT9224" and run with
-internal_mask GENMASK(7, 4) and serdes_mask BIT(8) | BIT(0)?
-
-Could the commit message describe this, or should detection keep some
-kind of variant check?
-
->  	res = yt921x_reg_read(priv, YT921X_CHIP_MODE, &mode);
->  	if (res)
->  		return res;
-> @@ -2699,6 +2718,480 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
->  	.setup			= yt921x_dsa_setup,
->  };
->  
-> +static int yt922x_port_down(struct yt921x_priv *priv, int port)
-> +{
-> +	u32 mask;
-> +	int res;
-> +
-> +	/* mac force down */
-> +	mask = YT922X_PORT_LINK | YT922X_PORT_RX_MAC_EN |
-> +	YT922X_PORT_TX_MAC_EN | YT922X_PORT_LINK_AN;
-> +	res = yt921x_reg_clear_bits(priv, YT922X_PORTn_CTRL(port), mask);
-> +	if (res)
-> +		return res;
-> +	/* Need force op to make soft configuration effective */
-> +	mask = YT922X_PORT_FORCE_OP;
-> +	res = yt921x_reg_set_bits(priv, YT922X_PORTn_CTRL(port), mask);
-
-[Severity: Low]
-Does this FORCE_OP write still reach the hardware after the first link
-event? yt921x_reg_set_bits() goes through yt921x_reg_update_bits(), which
-skips the write if the value doesn't change:
-
-	u = v;
-	u &= ~mask;
-	u |= val;
-	if (u == v)
-		return 0;
-
-The config write just before this doesn't include FORCE_OP in its mask.
-So once the bit is 1 it stays 1, and the later FORCE_OP writes in
-yt922x_port_down() and yt922x_port_up() do nothing.
-
-That is harmless if FORCE_OP is a level-sensitive "use software config"
-select. If it is a commit trigger that needs a new write, would speed,
-duplex and pause changes and the forced link-down stop taking effect from
-the second link event on?
-
-> +	if (res)
-> +		return res;
-> +
-> +	/* disable en_phy */
-> +	res = yt921x_reg_clear_bits(priv, YT922X_EN_PHY_VALUE, BIT(port));
-> +	if (res)
-> +		return res;
-> +	res = yt921x_reg_set_bits(priv, YT922X_EN_PHY_OVERWRITE, BIT(port));
-
-[Severity: Medium]
-Can the internal PHY still see a link partner after this runs? Every
-mac_link_down forces en_phy off for the port, with the override set.
-
-The only code that turns en_phy back on is yt922x_port_up(), called from
-mac_link_up. phylink only calls mac_link_up once the PHY or PCS has
-already reported link. Nothing in .setup, .port_setup, mac_config or
-pcs_enable restores it.
-
-If en_phy gates the integrated PHYs on ports 4-7 (power, isolate or
-reset), would a cable unplug or "ip link set dev lanX down" keep the port
-down for good, since mac_link_up can never run to turn it back on?
-
-Clearing the MAC TX/RX enables and forcing LINK=0 already quiesces the
-MAC on link-down. Is the en_phy override needed here?
-
-> +	if (res)
-> +		return res;
-> +
-> +	return 0;
-> +}
+Also, neither imx93.dtsi nor imx91_93_common.dtsi defines an aliases node,
+so the /delete-property/ directives for ethernet0, i2c0, and serial0 are
+no-ops and can be removed.
 
 [ ... ]
 
-> +	/*
-> +	 * Self-negotiation: the LINK/AN bits in ctrl are set based to inband.
-> +	 * Forced mode: set LINK, keep the AN bit at 0 and clear it via the mask
-> +	 */
-> +	if (pp->serdes && pp->inband)
-> +		ctrl |= (YT922X_PORT_FC_AN | YT922X_PORT_LINK_AN);
-> +	else
-> +		ctrl |= YT922X_PORT_LINK;
-> +
-> +	res = yt921x_reg_update_bits(priv, YT922X_PORTn_CTRL(port), mask, ctrl);
-
-[Severity: Medium]
-In forced (out-of-band) mode on the SerDes ports, where do the resolved
-speed and duplex get written to the SerDes/PCS? A few things look
-missing:
-
-- yt922x_port_up() only writes YT922X_PORTn_CTRL.
-- yt922x_phylink_pcs_ops has no .pcs_link_up.
-- yt922x_pcs_config() only toggles BMCR_ANENABLE and never sets any
-  speed bits.
-
-The YT921x path for the same family programs the SerDes side separately
-in yt921x_port_up():
-
-	if (pp->serdes) {
-		mask = YT921X_SERDES_SPEED_M;
-		ctrl = YT921X_SERDES_SPEED(ps);
-		mask |= YT921X_SERDES_DUPLEX_FULL;
-		...
-
-yt922x_dsa_phylink_get_caps() advertises 10 through 10000 on the SerDes
-ports with SGMII and USXGMII, so phylink can resolve rates below the
-lane's native rate. Examples are SGMII with an out-of-band PHY at 10/100,
-or a USXGMII fixed-link at 1G/2.5G/5G.
-
-In those cases, could the SerDes stay at its default rate, so the link
-reports up but no traffic gets through?
-
-> +	if (res)
-> +		return res;
-
-[ ... ]
-
-> +	if (info->internal_mask & BIT(port)) {
-> +		/* port 4 to port 7, internal utp */
-> +		__set_bit(PHY_INTERFACE_MODE_INTERNAL,
-> +			  config->supported_interfaces);
-> +		config->mac_capabilities |= MAC_2500FD;
-> +	}
-
-[Severity: Low]
-Is MAC_2500FD right for the internal PHY ports? The internal_mask comment
-in chip.h says "Ports with integral GbE PHYs". The YT9224 binding text
-also describes ports 4-7 as internal GbE PHYs.
-
-Either this capability or those descriptions look wrong for YT9224.
-
-[ ... ]
-
-> +static int yt922x_dsa_setup(struct dsa_switch *ds)
-> +{
-> +	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
-> +	struct device *dev = yt921x_priv_to_device(priv);
-> +	struct device_node *np = dev->of_node;
-> +	struct device_node *child;
-> +	int res;
-> +
-> +	mutex_lock(&priv->reg_lock);
-> +	res = yt921x_chip_reset(priv);
-> +	mutex_unlock(&priv->reg_lock);
-> +	if (res)
-> +		return res;
-> +
-> +	/* Register the internal mdio bus. */
-> +	child = of_get_child_by_name(np, "mdio");
-> +	if (child) {
-> +		res = yt921x_mbus_int_init(priv, child);
-> +		of_node_put(child);
-> +		if (res)
-> +			return res;
-> +	}
-> +
-> +	mutex_lock(&priv->reg_lock);
-> +	res = yt922x_chip_setup(priv);
-> +	mutex_unlock(&priv->reg_lock);
-> +	if (res)
-> +		return res;
-> +
-> +	/* switch sds pcs setup */
-> +	yt922x_pcs_setup(ds);
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct dsa_switch_ops yt922x_dsa_switch_ops = {
-> +	/* port */
-> +	.get_tag_protocol = yt922x_dsa_get_tag_protocol,
-> +	.phylink_get_caps = yt922x_dsa_phylink_get_caps,
-> +	.port_setup  = yt922x_dsa_port_setup,
-> +	/* chip */
-> +	.setup   = yt922x_dsa_setup,
+> +/* FPSC ENET2 */
+> +&eqos {
+> +	pinctrl-names =3D "default";
+> +	pinctrl-0 =3D <&pinctrl_eqos>;
+> +	phy-mode =3D "rgmii-id";
+> +	phy-handle =3D <&ethphy1>;
 > +};
 
-[Severity: High]
-What unregisters the internal MDIO bus that yt922x_dsa_setup() registers?
-yt921x_mbus_int_init() uses the non-devm of_mdiobus_register() and saves
-priv in mbus->priv.
+[Severity: Low]
+Can phy-handle =3D <&ethphy1> move to the carrier board DTS?  ethphy1 is on=
+ly
+defined in imx93-phyflex-libra-rdk.dts, and dtc resolves phandle references
+even in disabled nodes, so any other board DTS including this SOM dtsi
+without defining ethphy1 will fail to compile.
 
-yt922x_dsa_switch_ops has no .teardown, so yt921x_mbus_int_cleanup() is
-never called. The YT921x path does this in yt921x_dsa_teardown():
-
-	if (priv->mbus_int)
-		yt921x_mbus_int_cleanup(priv);
-
-On unbind or rmmod, yt921x_mdio_remove() calls dsa_unregister_switch()
-and then devres frees priv. The mii_bus and its PHY devices stay
-registered with mbus->priv pointing at freed memory. After rmmod,
-mbus->read and mbus->write also point into unloaded module text.
-
-A later MDIO access, for example mdio_bus_phy_suspend() during system
-suspend, would then run:
-
-yt921x_mbus_int_read()
-    priv->series->max_ports
-    mutex_lock(&priv->reg_lock)
-
-on the freed priv. Is this a use-after-free?
-
-The bus also leaks if yt922x_chip_setup() fails after the bus is
-registered, because dsa_switch_setup() doesn't call ops->teardown when
-ops->setup fails:
-
-	err = ds->ops->setup(ds);
-	if (err < 0)
-		goto unregister_notifier;
-
-It also leaks on a later failure in dsa_tree_setup().
-
-After that, would a rebind fail? of_mdiobus_register() would be called
-again with the same bus id, dev_name(dev), while the old bus still
-exists.
+Similarly, ethphy0 below uses DP83867_* macros without including
+dt-bindings/net/ti-dp83867.h in this file, so it only builds when the
+including board DTS pulls that header in first.
 
 [ ... ]
 
-> diff --git a/drivers/net/dsa/motorcomm/pcs-922x.c b/drivers/net/dsa/motorcomm/pcs-922x.c
+> +		ethphy0: ethernet-phy@0 {
+> +			compatible =3D "ethernet-phy-ieee802.3-c22";
+> +			reg =3D <0>;
+> +			interrupt-parent =3D <&gpio4>;
+> +			interrupts =3D <28 IRQ_TYPE_LEVEL_LOW>;
+> +			ti,clk-output-sel =3D <DP83867_CLK_O_SEL_OFF>;
+> +			ti,fifo-depth =3D <DP83867_PHYCR_FIFO_DEPTH_4_B_NIB>;
+> +			ti,rx-internal-delay =3D <DP83867_RGMIIDCTL_1_50_NS>;
+> +			ti,tx-internal-delay =3D <DP83867_RGMIIDCTL_1_75_NS>;
+> +		};
+
+[Severity: Low]
+Should ethphy0 (and ethphy1 in imx93-phyflex-libra-rdk.dts) use
+tx-fifo-depth and rx-fifo-depth instead of ti,fifo-depth?
+Documentation/devicetree/bindings/net/ti,dp83867.yaml marks ti,fifo-depth
+as deprecated, and the driver only applies it to tx_fifo_depth.
+
+[ ... ]
+
+> +/* FPSC GPIO */
+> +&gpio4 {
+> +	gpio-line-names =3D "", "RGMII2_nINT", "", "", "",
+> +			  "", "", "", "", "",
+> +			  "", "", "", "", "",
+> +			  "", "", "", "", "",
+> +			  "", "", "", "", "",
+> +			  "", "", "USB1_OC", "ENET2_nINT", "SD1_RST_B";
+> +};
+
+[Severity: Medium]
+Is "USB1_OC" on gpio4 line 27 a mistake?  GPIO4_IO27 is pad
+MX93_PAD_ENET2_RD3, which pinctrl_fec muxes as ENET1_RGMII_RD3, while
+pinctrl_usbc routes USB1_OC to GPIO3_IO27 (already named "USB1_nOC" on
+gpio3).  Userspace lookups for USB1_OC would therefore resolve to the wrong
+pin.
+
+[ ... ]
+
+> +/* FPSC PWM1 */
+> +&tpm3 {
+> +	pinctrl-0 =3D <&pinctrl_tpm3>;
+> +	pinctrl-names =3D "default";
+> +};
+> +
+> +/* FPSC PWM2 */
+> +&tpm4 {
+> +	pinctrl-0 =3D <&pinctrl_tpm4>;
+> +	pinctrl-names =3D "default";
+> +};
+
+[Severity: Medium]
+Should tpm3 and tpm4 be enabled in imx93-phyflex-libra-rdk.dts, or should
+PWM be removed from the commit message's supported features list?  Both
+nodes default to status =3D "disabled" in imx91_93_common.dtsi and neither
+file sets status =3D "okay", so no PWM controller probes on this board.
+
+[ ... ]
+
+> +	pinctrl_flexspi: flexspigrp {
+> +		fsl,pins =3D <
+> +			MX93_PAD_SD3_CLK__FLEXSPI1_A_SCLK		0x186   /* QSPI_CLK */
+> +			MX93_PAD_SD3_CMD__FLEXSPI1_A_SS0_B		0x38e   /* QSPI_DATA_0 */
+> +			MX93_PAD_SD3_DATA0__FLEXSPI1_A_DATA00		0x38e   /* QSPI_DATA_1 */
+> +			MX93_PAD_SD3_DATA1__FLEXSPI1_A_DATA01		0x38e   /* QSPI_DATA_2 */
+> +			MX93_PAD_SD3_DATA2__FLEXSPI1_A_DATA02		0x38e   /* QSPI_DATA_3 */
+> +			MX93_PAD_SD3_DATA3__FLEXSPI1_A_DATA03		0x38e   /* QSPI_DQS */
+> +		>;
+> +	};
+
+[Severity: Low]
+This isn't a bug, but the inline comments after QSPI_CLK are shifted by one
+entry: FLEXSPI1_A_SS0_B is commented QSPI_DATA_0, DATA00..DATA02 are
+commented QSPI_DATA_1..3, and DATA03 is commented QSPI_DQS.
+
+> diff --git a/arch/arm64/boot/dts/freescale/imx93-phyflex-libra-rdk.dts b/=
+arch/arm64/boot/dts/freescale/imx93-phyflex-libra-rdk.dts
 > new file mode 100644
-> index 0000000000000..11ef08b7f923d
+> index 0000000000000..4f59093b42d90
 > --- /dev/null
-> +++ b/drivers/net/dsa/motorcomm/pcs-922x.c
+> +++ b/arch/arm64/boot/dts/freescale/imx93-phyflex-libra-rdk.dts
 
 [ ... ]
 
-> +	switch (reg_type) {
-> +	case YT922X_PHY_REG_TYPE_COMMON_EXT:
-> +		return YT922X_COMMON_EXT_PHYADDR;
+> +	connector {
+> +		compatible =3D "usb-c-connector";
+> +		label =3D "USB-C";
+> +		data-role =3D "dual";
+> +		pd-disable;
+> +		self-powered;
+> +		vbus-supply =3D <&reg_vdd_vbus>;
+
+[Severity: Medium]
+Is typec-power-opmode missing here?
+Documentation/devicetree/bindings/connector/usb-connector.yaml requires
+typec-power-opmode whenever pd-disable is set, so this fails dtbs_check and
+leaves hd3ss3220_configure_power_opmode() without a configured Type-C
+current advertisement mode.
+
+[ ... ]
+
+> +	reg_vdd_vbus: regulator-vdd-vbus {
+> +		compatible =3D "regulator-fixed";
+> +		enable-active-high;
+> +		gpio =3D <&gpio2 24 GPIO_ACTIVE_HIGH>;
+> +		regulator-name =3D "VDD_VBUS_C";
+> +		regulator-min-microvolt =3D <5000000>;
+> +		regulator-max-microvolt =3D <5000000>;
+> +	};
+
+[Severity: Medium]
+Should reg_vdd_vbus have its own pinctrl-0 for GPIO2_IO24 instead of
+relying on usbotg1's pinctrl_usbc?
+
+imx_pmx_ops does not implement gpio_request_enable, so requesting the GPIO
+does not mux the pad.  Since regulator_fixed_voltage_driver probes at
+subsys_initcall ahead of usbotg1, GPIO2_IO24 is driven before its pad mux
+is applied, and stays unmuxed if usbotg1 is disabled or modular.
+
+> +
+> +	reg_vdd_vbus_dummy: regulator-vdd-vbus-dummy {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "VDD_VBUS_C_DUMMY";
+> +		regulator-min-microvolt =3D <5000000>;
+> +		regulator-max-microvolt =3D <5000000>;
+> +		regulator-always-on;
+> +	};
 
 [Severity: Low]
-Can the common extended space be reached at this address?
-YT922X_COMMON_EXT_PHYADDR is 9, which equals YT922X_PORT_NUM. Both new
-helpers in mdio_bus.c reject it:
+Can reg_vdd_vbus_dummy and the vbus-supply reference on usbphynop1 be
+dropped?  usb_phy_gen_create_phy() treats vbus-supply as optional and
+succeeds cleanly when it is omitted, so a synthetic dummy regulator in DT
+is unnecessary.
 
-yt921x_intif_ext_write() / yt921x_intif_ext_read()
-	if (port >= priv->series->max_ports)
-		return -ENODEV;
+> +
+> +	volt_sens_som_in: voltage-sense-som-in {
+> +		compatible =3D "voltage-divider";
+> +		#io-channel-cells =3D <0>;
+> +		io-channels =3D <&adc1 1>;
+> +		output-ohms =3D <100>;
+> +		full-ohms =3D <346>;
+> +	};
+> +
+> +	volt_sens_som_in_ext: voltage-sense-som-in-ext {
+> +		compatible =3D "voltage-divider";
+> +		#io-channel-cells =3D <0>;
+> +		io-channels =3D <&adc2 1>;
+> +		output-ohms =3D <280>;
+> +		full-ohms =3D <346>;
+> +	};
+> +
+> +	volt_sens_vdd_5v0: voltage-sense-vdd-5v0 {
+> +		compatible =3D "voltage-divider";
+> +		#io-channel-cells =3D <0>;
+> +		io-channels =3D <&adc1 3>;
+> +		output-ohms =3D <100>;
+> +		full-ohms =3D <346>;
+> +	};
+> +
+> +	volt_sens_vdd_5v0_ext: voltage-sense-vdd-5v0-ext {
+> +		compatible =3D "voltage-divider";
+> +		#io-channel-cells =3D <0>;
+> +		io-channels =3D <&adc2 3>;
+> +		output-ohms =3D <280>;
+> +		full-ohms =3D <346>;
+> +	};
 
-No caller passes YT922X_PHY_REG_TYPE_COMMON_EXT today. yt922x_pcs_config()
-uses SDS_COMMON_EXT, which maps to the port number. So nothing fails now,
-but the first user of the common space would always get -ENODEV.
-
-Should the bound check accept address 9, or should the COMMON_EXT case
-be dropped until something needs it?
-
-> +	default:
-> +		return port;
-> +	}
-> +}
+[Severity: Medium]
+Should #io-channel-cells be <1> on these four voltage-divider nodes?
+Documentation/devicetree/bindings/iio/afe/voltage-divider.yaml requires
+#io-channel-cells =3D <1>, so <0> fails dtbs_check.  The four consumer
+entries in iio-hwmon's io-channels would then pass channel 0 (for example,
+<&volt_sens_som_in 0>).
 
 [ ... ]
 
-> +	res = yt921x_intif_ext_read(priv, addr, YT922X_PORT_SDSn, &data);
-> +	if (res)
-> +		goto err;
-> +	data &= ~YT922X_SERDES_MODE_M;
-> +	data |= ctrl;
-> +	res = yt921x_intif_ext_write(priv, addr, YT922X_PORT_SDSn, data);
-> +	if (res)
-> +		goto err;
+> +&gpio1 {
+> +	gpio-line-names =3D "I2C2_SCL", "I2C2_SDA", "I2C3_SCL", "I2C3_SDA";
+> +};
+> +
+> +&gpio2 {
+> +	gpio-line-names =3D "SPI6_CS", "", "", "", "",
+> +			  "", "", "", "SPI3_CS", "",
+> +			  "", "", "", "", "CSI1_CTRL2",
+> +			  "FAN_FB", "", "", "", "",
+> +			  "", "", "nINT_EXP1", "nINT_EXP2", "USB1_PWR_EN";
+> +};
+
+[Severity: Medium]
+Do these gpio-line-names properties unintentionally erase the SOM-level
+line names?  Overriding a stringlist in the board DTS replaces the entire
+array from imx93-phyflex-fpsc-g-som.dtsi rather than merging it, dropping
+USB2_PWR_EN, USB2_nOC, and PMIC_IRQ_B from gpio1 and I2C3_SDA and I2C3_SCL
+from gpio2.
+
+[ ... ]
+
+> +	/* ADC */
+> +	adc2: adc2@0 {
+> +		compatible =3D "microchip,mcp3208";
+> +		reg =3D <0>;
 
 [Severity: Low]
-Does the SerDes need a reset or power cycle after the mode changes here?
-This write can move the lane between 1.25 Gbaud (SGMII, 1000BASE-X,
-100BASE-X), 3.125 Gbaud (2500BASE-X) and 10.3125 Gbaud (USXGMII). There
-is no BMCR_RESET, no BMCR_PDOWN toggle and no lane reset.
-
-yt922x_phylink_mac_select_pcs() returns the same &priv->ports[port].pcs
-for every SerDes interface. phylink_major_config() only calls pcs_disable
-and pcs_enable when the PCS pointer changes.
-
-So when the interface changes on a running port, for example an SFP
-module swap or a PHY that changes its host interface with speed, could
-the PLL/CDR stay set for the old rate until the port is cycled?
+Should adc2@0 use the generic node name adc@0 (keeping the adc2 label)?
+Devicetree convention and
+Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.yaml expect
+generic node names without an instance number.
 
 [ ... ]
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202084022.3716891-1-kyle.switch%40motor-comm.com
+> +&usbotg1 {
+> +	adp-disable;
+> +	disable-over-current;
+> +	dr_mode =3D "otg";
+> +	hnp-disable;
+> +	srp-disable;
+> +	usb-role-switch;
+> +	status =3D "okay";
+> +
+> +	ports {
+> +		#address-cells =3D <1>;
+> +		#size-cells =3D <0>;
+> +
+> +		port@0 {
+> +			reg =3D <0>;
+> +			usb3_hs_ep: endpoint {
+> +				remote-endpoint =3D <&hs_ep>;
+> +			};
+> +		};
+> +
+> +		port@1 {
+> +			reg =3D <1>;
+> +			usb3_role_switch: endpoint {
+> +				remote-endpoint =3D <&hd3ss3220_out_ep>;
+> +			};
+> +		};
+> +	};
+> +};
+
+[Severity: Medium]
+Does this ports child node fail dtbs_check against chipidea,usb2-imx.yaml?
+That schema sets unevaluatedProperties: false, and
+chipidea,usb2-common.yaml only allows a single port node for this USB
+2.0-only controller rather than a multi-port container.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203083529.2227=
+3-1-c.stoidner@phytec.de?part=3D2
