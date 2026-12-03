@@ -1,57 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315565;
-	b=jU7C7d5eunN4h3pvbJMU4tu30tfLVKd1WwojDhuTkgLrZuu5bE8DKcZ66BnNTn2NFd8Z
-	 NgQWWTbZxX+bb3IVggOmckL+2rOhym3rZkD3PgWX5h5XBiJNVraZAok7M4Zc9nldfd2R5
-	 KjleISpFrm/VFzSvWKr0zbZXzfLeURvl9evZCHEIPAjo2ql5cRb5ButMJd/RH82aR2IBy
-	 GkeGiSKWRvHOTZpkkpsMlwiq55NDm3qt42p+MUxIjWtMg/pMDrM0vDm4icSYhkVXyN+Bu
-	 wr05Orno/5xeT7MqLyxwCXrQNmauKIEGtIzfBuw+zzZJA83AZt0Lux35diVLa3MqSsQ==
+	t=1796315768;
+	b=Mbd0JYAXPGKKgN8cV/ZMcw2tnn3KI1d+9r7VUWxuYi1ll8pHoYvfkbrNxlXstAuKudi4
+	 vJc/UB+xn6VhaGf9qF06KM+FXlESth0xcpnsr7QWCybfs5yDHFjmH6PfocxBem/ma9FSn
+	 VEvo+3SDz53dz359aVIS5Ne5yGjIg7VvySm8Wc+xNHT82novGG2wm16BF2XqZCBs+be3j
+	 oZkTUfhjfIoTOMS66VZdVWhBBALk1p9omybOSQnMGA5yw4hc24QNZ6hUbYkelFdG8SMfx
+	 8yuABFvCSEPauRxajVZ+z2o+ocN0MI+ZU1Hs2B32s4mZrRhzsLWt4Pcci4SiceEuORw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315565;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=VONj38JFGiC6DlDYt6cMcOeeh1xzPgMAu9T/1c4739I=;
-	b=4jiNAV57DaWXqByiZjjqghvgrKdZYjpMw/Co2OJX0xAG2fdL0mMsVnQ95fW3e12mUA1v
-	 vKs9ZAP58n+CtVhwFWjeDnQk4hPRvY1F25aR4ndVLiYcuCz2aw/ftJFBxgEXVxTdCWDKL
-	 JDTPOxGWuxB0Sn5NrSKRqP5ITZl4zYZAUljBd/OvhioeLeNN+hFkR0mcVCmcmvOOsnFiS
-	 ifmN0UfbvHZTfKB4YbEGl98DApXRkbnl+KhrPuS3aHuw9Dslihg9bHecxXXzJB6/NINcO
-	 iphJTJKi3ZKEfXwpFRR+xw5h4TdviW+9pdPmn1s0dQNcvCYmnUxPeBVoYmJNKq2/Zlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315768;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=w1yEQ6c0xKxLFHx9WeUFhfwW+ceyRBSR7FYkVLuulfM=;
+	b=ElurSzwB4B+YM49IB4Qo/riV5nsSSXzYckMk2i5bdNFVAmP4ZyXvtm8tPMeaDoIzy8c/
+	 OZrG7TW7BMyuHGh7mJ/5u2PAl/Sz+RUsqmzuiHtNJmOqJs1pmDAzhDnVVDCqBCNwEP+vM
+	 AkU9mzq76ZpjUMSaXMVVeAPEYhHx+aKFr85S2LzeP9j9ODv8zwPeVAs5YQY/xTtvEEtgK
+	 Vs2hAEqzqv666TDl0hPK7tjKFxLZ1/9szqTXCr8q2oZRd8oGGK/yNlNmRbV0cMmP0KBGE
+	 6ckMImy5aNRuRhadeGS9DGV90MKdukdm12yNGjgs9MoNR4qiiyP6mlZ3rujgm9ZZj1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxSPUeHe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIysczoe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A8E606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:32:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2CF606A322;
+	Thu,  3 Dec 2026 16:36:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxSPUeHe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 517A81F000C1;
-	Thu,  3 Dec 2026 16:32:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIysczoe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 555CB1F00898;
+	Thu,  3 Dec 2026 16:36:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796315565;
-	bh=VONj38JFGiC6DlDYt6cMcOeeh1xzPgMAu9T/1c4739I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RxSPUeHe4oRd7xWcS40xFbxM7QoP4cpbS6QQTdNYNF2vjpaL/QxhvOvPzRMh+37B9
-	 YJ4vP5sYxHZtTuZDrRJ9V9Q7Bpy4U2NM2KPm00DENY/AelpYNx98HKsj51qS7+rS0K
-	 Lt7x5I8sY1Lk87oZnUOKfRUfrSWCRTrg9PFHSpU6XJHy/t/hqmhJMHmyCY0d85e8WT
-	 SZOpe2sEyQzzvs3sT9doXeFnPD8/AKm99T0tcSj1k6fvheAbogqOUewgLqOgmhmsgn
-	 zr6fEYOuQUE1U7MzElDJTLsJ+oD9LiQa5bTQFzQfrcKVp6v7uXPxgrXr9UffMUz3oY
-	 NC8+LlqM3oIIw==
-Message-ID: <sashiko-outbox-248199@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] thermal/drivers/apple: Add T7000 (A8) on-die
- temperature sensor driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jeroen Trappers" <jeroen.trappers@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203155600.3911447-3-jeroen.trappers@gmail.com>
-References: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
- <20261203155600.3911447-3-jeroen.trappers@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 16:32:42 +0000
+	s=k20260515; t=1796315768;
+	bh=w1yEQ6c0xKxLFHx9WeUFhfwW+ceyRBSR7FYkVLuulfM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aIysczoebIuoAHbj/Tr2B32wjpUeOezepbXfVTTfFtazfLYb6kgJFDuqAyews8biv
+	 6ZqtlL355a+zamSXduXKEhtXgiQRKZCe8ma+4OpcRJS1FYNtFuC4mYi4t6vzptHvp7
+	 bClexOsuqpi4nIoMjG9yq9Grpd7kzm9RRD1hj8XcrUmdM4Sl3nbVyi1XqGtGwUw6S3
+	 W5wB8ntZ4jpiqtf2zwRSUno+DWuOwQaT6s3ZV3iVli0JD01EE/dRkfxxcgJVuqOd8d
+	 lfCH1dMH46voBkkGy6jzYaHnjYtWu4c/Ywq6fugdCPc9hkrBRjOJ0/s5EUJxcQdzmR
+	 6RA1yryzDoXgA==
+Date: Thu, 3 Dec 2026 16:36:03 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+Cc: Conor Dooley <conor.dooley@microchip.com>,
+	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+	Matti Vaittinen <matti.vaittinen@linux.dev>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
+Message-ID: <20261203-nephew-sliceable-d4971671b194@spud>
+References: <cover.1796049052.git.mazziesaccount@gmail.com>
+ <003d2b6ccbf816cee396698808555a62cb3068bc.1796049052.git.mazziesaccount@gmail.com>
+ <20261202-stingy-hungry-8fe162c0d9d4@spud>
+ <5d4fa0ce-3804-438e-ae07-8418ad00256f@gmail.com>
+ <20261203-splotchy-factor-bbd31ec6fd3b@wendy>
+ <f67c5392-cae2-450d-bb00-0ad58cb88c01@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,142 +68,115 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="5kjOmb/FjSOvks5c"
+Content-Disposition: inline
+In-Reply-To: <f67c5392-cae2-450d-bb00-0ad58cb88c01@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] thermal: rate-limit bypass and accumulator starvation in
-  t7000_get_temp()
-- [Medium] thermal: unbounded stale temp masking and disabled restart in
-  t7000_sample()
-- [Medium] thermal: unused sensors started and stopped in
-  t7000_thermal_probe()
---
+--5kjOmb/FjSOvks5c
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit e51c3a5c5a92b6f8f1aba9692e7009a4e0f3f77d
-Author: Jeroen Trappers <jeroen.trappers@gmail.com>
+On Thu, Dec 03, 2026 at 02:10:12PM +0200, Matti Vaittinen wrote:
+> On 03/12/2026 10:35, Conor Dooley wrote:
+> > On Thu, Dec 03, 2026 at 08:54:56AM +0200, Matti Vaittinen wrote:
+> > > On 02/12/2026 20:05, Conor Dooley wrote:
+> > > > On Wed, Dec 02, 2026 at 03:38:53PM +0200, Matti Vaittinen wrote:
+> > > > > From: Matti Vaittinen <mazziesaccount@gmail.com>
+> > > > >=20
+> > > > > The ROHM BD7971[0-3] are very similar to the ROHM BD7970[0-3]. Ma=
+in
+> > > > > difference is the amount of bits in the DAC word, BD7970x having =
+8-bit
+> > > > > DAC and BD7971x having 10-bit DAC.
+> > > >=20
+> > > >   From the driver there's more differences than this, and that's wh=
+at
+> > > > justifies the devices not being comatible with one another.
+> > >=20
+> > > Thanks for the review (once again) Conor!
+> > >=20
+> > > I think the compatibility breaking changes are actually resulting fro=
+m the
+> > > DAC-word size change. The bd7970x (previous, 8-bit DAC IC family)
+> > > SPI-protocol had only 8 bits reserved for the DAC-word. The SPI comma=
+nd was
+> > > placed in the 4 bits directly after the 8 DAC bits. Hence, the 10-bit=
+ DAC
+> > > word we have on BD7971x family, required SPI protocol to be changed.
+> > > Furthermore, the size of the DAC-word needs any ways to be visible to=
+ the
+> > > users so they can use the full range. Hence, the DAC-word change from=
+ 8-bit
+> > > to 10-bit really broke the compatibility.
+> > >=20
+> > > But yes, from the driver side the changes look following: The SPI com=
+mand
+> > > was moved to the first 4 bits of the transfer, DAC word was increased=
+ to
+> > > 10-bits and it was also moved 2 bits left, while remaining last 2 bit=
+s are
+> > > now required to be zero.
+> > >=20
+> > > I can mention above to clarify things if you feel it is important, bu=
+t this
+> > > really was required (well, DAC word shifting and zeroing the last 2 b=
+its was
+> > > not) because the DAC size changed. Hence, from hardware description p=
+oint of
+> > > view, the DAC change was the big thing.
+> >=20
+> > I believe you that the lack of fallbacks is a requirement, don't worry
+> > about that. I think we've crossed wires though - the 8/10-bit thing is
+> > already explained and it wasn't that I was looking for a note on. It's
+> > the lack of compatibility between all of the new devices that you're
+> > adding in this patch I was talking about.
+> > I presume the answer is going to be channel count/capability related.
+>=20
+> Hmm.. After re-reading the patch, the patch itself has this information:
+>=20
+> ...
+>=20
+> > > > >    description: |
+> > > > > -  The ROHM BD7970[0,1,2,3] are 8-bit DACs. The BD79700 has 2 cha=
+nnels,
+> > > > > -  BD79701 3 channels, BD79702 4 channels and BD79703 has 6 chann=
+els.
+> > > > > -  Datasheets for BD79702 and BD79703 can be found from
+> > > > > -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_=
+converter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
+> > > > > -  and for the BD79700 and the BD79701 from
+> > > > > -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_=
+converter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
+> > > > > +  The ROHM BD7970[0-3] are 8-bit DACs and BD7971[0-3] are 10-bit=
+ DACs. The
+> > > > > +  BD797x0 has 2 channels, BD797x1 3 channels, BD797x2 4 channels=
+ and BD797x3
+> > > > > +  has 6 channels.
+> You would like this to be explicitly stated said in the commit message to=
+o?
 
-thermal/drivers/apple: Add T7000 (A8) on-die temperature sensor driver
+Yes, I would like it spelt out. Often channel differences don't produce
+incompatibility because it's taken care of by channel@### subnodes. In
+this patch, the diff doesn't cover the whole binding so I can't tell by
+looking at this that this is the incompatibility.
 
-This commit adds a thermal zone driver for the Apple T7000 (A8) on-die
-temperature sensors, reading accumulated samples from the boot-calibrated
-SoC and CPU complex register pages and exposing them through thermal zones
-and hwmon.
+Notes about the sources of incompatibility is one of my person crusades,
+because checking that wastes a lot of time on trivial patches, that
+could otherwise be entirely reviewed from my mailer without checking the
+other patches in the series mid-reply.
 
-> diff --git a/drivers/thermal/apple_t7000_thermal.c b/drivers/thermal/appl=
-e_t7000_thermal.c
-> new file mode 100644
-> index 0000000000000..7d80ddf6e2f56
-> --- /dev/null
-> +++ b/drivers/thermal/apple_t7000_thermal.c
+--5kjOmb/FjSOvks5c
+Content-Type: application/pgp-signature; name=signature.asc
 
-[ ... ]
+-----BEGIN PGP SIGNATURE-----
 
-> +static int t7000_sample(struct t7000_sensor *s)
-> +{
-> +	const struct t7000_sensor_desc *d =3D s->desc;
-> +	u32 ctl, bk, count;
-> +	int temp;
-> +
-> +	writel(T7000_CTL0_ACCUMULATE, s->base + d->ctl_clear);
-> +	ctl =3D readl(s->base + d->ctl_set);
-> +	bk =3D readl(s->base + d->bk);
-> +	count =3D readl(s->base + d->count);
-> +	writel(T7000_CTL0_ACCUMULATE, s->base + d->ctl_set);
-> +
-> +	if (!(ctl & T7000_CTL0_ENABLE) || !(bk & T7000_BK_VALID) || !count)
-> +		return -EAGAIN;
-> +
-> +	temp =3D DIV_ROUND_CLOSEST(sign_extend32(bk, d->sign_bit) * 1000, 64);
-> +	/* An impossible code is a glitch; iOS substitutes 30 C instead. */
-> +	if (temp < -40000 || temp > 150000)
-> +		return -EAGAIN;
-> +
-> +	s->temp =3D temp;
-> +	s->sampled =3D jiffies;
-> +	s->valid =3D true;
-> +	return 0;
-> +}
-> +
-> +static int t7000_get_temp(struct thermal_zone_device *tz, int *temp)
-> +{
-> +	struct t7000_sensor *s =3D thermal_zone_device_priv(tz);
-> +	int ret =3D 0;
-> +
-> +	if (!s->valid ||
-> +	    time_after_eq(jiffies, s->sampled + msecs_to_jiffies(T7000_MIN_INTE=
-RVAL_MS)))
-> +		ret =3D t7000_sample(s);
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxGaagAKCRB4tDGHoIJi
+0ornAP9wzN6bJ//7tzsQaes5r0YMq956AdgRbF2t7q2/0E7hTwD+MjJz7g8Z8deF
+FBcOZqlYpwZ8s4m1ncRPEb2Dr4AMSAU=
+=KQUU
+-----END PGP SIGNATURE-----
 
-[Severity: High]
-Can rapid reads bypass T7000_MIN_INTERVAL_MS and starve the accumulator?
-
-t7000_sample() always freezes and restarts T7000_CTL0_ACCUMULATE, but skips
-updating s->sampled on -EAGAIN.  An unprivileged user polling
-/sys/class/thermal/thermal_zone*/temp faster than ~2.5 ms can therefore
-keep resetting the accumulator with count =3D=3D 0.
-
-At probe, t7000_thermal_probe() starts accumulation without setting
-s->sampled, and !s->valid skips T7000_MIN_INTERVAL_MS, so rapid polling kee=
-ps
-s->valid false.  After any runtime -EAGAIN, s->sampled stays expired and
-t7000_get_temp() returns stale s->temp forever, blocking thermal trips.
-
-Updating s->sampled =3D jiffies whenever ctl_set is written (in probe and
-unconditionally in t7000_sample()) and enforcing T7000_MIN_INTERVAL_MS befo=
-re
-s->valid is set would prevent starvation.
-
-> +	/* No new sample (an interval without one, or a glitch): keep the last =
-one. */
-> +	if (ret =3D=3D -EAGAIN && s->valid)
-> +		ret =3D 0;
-> +	if (!ret)
-> +		*temp =3D s->temp;
-
-[Severity: Medium]
-Should a disabled or persistently failing sensor be masked behind stale
-s->temp forever?
-
-Once s->valid is true, t7000_get_temp() turns every -EAGAIN into 0 with no
-staleness limit or retry bound.  Since t7000_sample() only returns 0 or
--EAGAIN, thermal_core never sees a hard error to trigger
-thermal_zone_broken_disable(), leaving thermal trips on frozen data.
-
-t7000_sample() also writes ctl_set before checking T7000_CTL0_ENABLE,
-restarting accumulation on a disabled sensor.  Returning -ENODEV or -EIO
-without writing ctl_set when disabled, and expiring s->valid after bounded
-failures or age, would let thermal_core detect a broken sensor.
-
-[ ... ]
-
-> +		/* Start accumulating, as iOS does, before the zone's first read. */
-> +		writel(T7000_CTL0_ACCUMULATE, s->base + d->ctl_set);
-> +		ret =3D devm_add_action_or_reset(dev, t7000_sensor_stop, s);
-> +		if (ret)
-> +			return ret;
-> +
-> +		tz =3D devm_thermal_of_zone_register(dev, i, s, &t7000_thermal_ops);
-> +		if (IS_ERR(tz)) {
-> +			/* No zone uses this sensor: leave it alone. */
-> +			if (PTR_ERR(tz) =3D=3D -ENODEV) {
-> +				devm_release_action(dev, t7000_sensor_stop, s);
-> +				continue;
-> +			}
-
-[Severity: Medium]
-Does writing ctl_set before devm_thermal_of_zone_register() disturb sensors
-that no thermal zone uses?
-
-When a boot-enabled sensor has no thermal zone,
-devm_thermal_of_zone_register() returns -ENODEV and devm_release_action()
-runs t7000_sensor_stop().  That writes ctl_set then ctl_clear, clearing
-T7000_CTL0_ACCUMULATE even if firmware left it running.
-
-Registering t7000_sensor_stop() without pre-writing ctl_set, starting
-accumulation only after registration succeeds, and calling
-devm_remove_action() on -ENODEV would keep unbind order while leaving unused
-sensors untouched.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203155600.3911=
-447-1-jeroen.trappers@gmail.com?part=3D2
+--5kjOmb/FjSOvks5c--
