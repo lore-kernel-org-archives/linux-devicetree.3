@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325843;
-	b=raAB7YKt5yZjLBby34VfqOCEeaG7jPvT/9avXDGymomBRmzej0vmAy6jihkWgXcylLBo
-	 tiH8I0rnzh3QhRy+aNuyEs4ydKfMXLuObmGVjyd9I6/364sMJnHgfuGDs/ILLrL5PQ3GJ
-	 D6XCAQTUH6Qguj24nbpZ2oWXS+F3wQD+nZ4zemtnJAt6Yg+9IhYU0U1GCxY+RVtMtrPZk
-	 XYuAT4olBED7TfPCoZEsQUqk6JNmEAv79d3pZxHLvJjr9f8YUfJnf0nASDkfmIFwLHhdx
-	 TphtT58eG6VCYbkm/4oBpGhW77bSzQgq932ALPB26CAHP1BhKFDRblNRw27bzXAfAkQ==
+	t=1796326036;
+	b=lmAstnHr6G7k2b9MRgr3xwk2+Z6kCVLm747MCNZxkIp/7Kla6Iy8XSavY+9dcALY1M0O
+	 QKMHHnYqLCNoBjfon6bN/WB+TfdO2qMX4aMuFRC/uACLxP7fBS1JC+dwR1t59BRwXW/zA
+	 NcZwlSg3H9MQY9gjCllr1wSse7iXC9/31Js37aPIBuF68MgugKTEN/vyv/NS8WDWHGYZk
+	 fsx1jKb/jwgld8SEl8oJ+PB6ZBHAwsOgnY150q3jYuROoHBqGTLze+eIdImXrgfwvfkax
+	 CQKQzMjrEsfvZfZ+JNFzGenkInvhxdklVBo6N6Jii77lssXgkfuvKuhzdRZzo4dhLVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325843;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=vQ7WX+guH03QCbrWAlUItTktwpAiMIV8hyHhA10ucb8=;
-	b=iQQ6vPIh5MrB2r6DkKZkSaQA76i1hUxnSp71YWQ92/kzGAGwqQMIQIl/ARKWZincmdad
-	 ZoQXKihSVtUYK6EAP793Ap7Op6dZ4bFLsJRUuh8b/48H43QZzWbiXpmXyGh9Nh3pOaoEC
-	 CdEWNG1TazQhNUGmnb6PZ/KMdH+KTk4Dxzk8WAek/FoxT00npsaN+knBaaybV7OpVe+AE
-	 DhLJ9o3zW+Ol1bd2wpbyBIQGuh57WC0X4hh8pU2LDgDpRr8DoB6LFLsPXPyWP2ixzF4ls
-	 PzNJdIz8EGmtPQxx52RivzZS/pDUd7ddG7n794KBUaFGJx4DOSEm9WakJFnFv5SFI5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326036;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gKYUxN40FlHem07Lw9/4L8aHtziZdirArrgFBMED2dk=;
+	b=jAP5KXVjNfG47Sqx0x2nYnqBPhA29Yn8dxpsDgOLSOuXsM/ANO/JyOEyHxEUckyn7x/Z
+	 L+koAQ0VLyJM2Ouze9wbmb43LYwrIH6AX0sRYfsiX6EecVBJQg6PkxZeGLkiOpW9OfSGg
+	 ZImj4JFQvIev8DnpUoFYKuMVEZkwDSbeCS96uvbA+6b2O5gDz/2jdinu2ckMGm3PVhw/t
+	 1HyD6eGobRvUWFCDHHgUCOOJ2gua9ESH5zvlw84XxRtz0MioSoTjCBrObNi8460qTY72+
+	 CVZX8BwWSjF11L8MHbvIZThMNm3lAhj0zsg0z6GZl4yplptlb6aLufMLoxhsJFz1Lbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTwGhvos;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="sBSZZo/A";
+	arc=none smtp.remote-ip=209.85.167.177
+Received: from mail-oi1-f177.google.com (mail-oi1-f177.google.com [209.85.167.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7C7606A686;
-	Thu,  3 Dec 2026 19:24:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 203C2606A698
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 19:27:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 203C2606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTwGhvos
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFBBD1F000CE;
-	Thu,  3 Dec 2026 19:24:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325843;
-	bh=vQ7WX+guH03QCbrWAlUItTktwpAiMIV8hyHhA10ucb8=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=JTwGhvosmGwC0UpbvArFL7ZVyxpBK3AW78UZuEEYmxy0Bgkf4/EDcocbAu9cqeyTn
-	 5RzQwn4C1Is+r9bEQOjocjJMyzMSn0G81D/he0Xg9UjCD/UNY4DI+FBhE+9FC6V+Sd
-	 20DWVU8yrByrJwHHoTVCfJGgPpj/UL5CqwQWPQdyF23eLfIHj0mnzGUSVUXyOWrgSW
-	 BXGuXfodChYpw5b42XBcb7LRqFgcOm9nmzDCTTqQPQ1IR2T4I+ZPFh2PjW8GbuEeik
-	 fmYkXZPYF4lTPjZNoI7SILFVVDO0mRnx1iowVnC3I6HqrBlE9z+FLsj5KJGcTR/p8d
-	 TZklH4IzSV/5Q==
-From: Mark Brown <broonie@kernel.org>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Praveen Talari <praveen.talari@oss.qualcomm.com>, 
- Yadu M G <yadu.mg@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-spi@vger.kernel.org, 
- devicetree@vger.kernel.org
-In-Reply-To: <358f1284a656582ef0ea0e2b7bc07224372f9fdf.1795517702.git.yadu.mg@oss.qualcomm.com>
-References: <358f1284a656582ef0ea0e2b7bc07224372f9fdf.1795517702.git.yadu.mg@oss.qualcomm.com>
-Subject: Re: [PATCH] dt-bindings: spi: Add compatible for Qualcomm Seca SoC
-Message-Id: <179631744953.72655.17017551916965567923.b4-ty@b4>
-Date: Thu, 03 Dec 2026 17:04:09 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sBSZZo/A
+Received: by mail-oi1-f177.google.com with SMTP id 5614622812f47-4b28d7c729fso154995b6e.0
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 11:27:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796326033; x=1796930833; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gKYUxN40FlHem07Lw9/4L8aHtziZdirArrgFBMED2dk=;
+        b=sBSZZo/A2xGyVNklEA+fYke7U8g5Sxjw3F7HvEQj4tocHZeQlmW249tWfUxHnOL7kE
+         yFmno92fTUZ93CFJJihoyhuQm7WxqYaOhGRkZS+NibKGkBpJX2o0jHvp7/4RTn/eeG3D
+         w8DGdO4hc8jyV7ec8IKg+T1vHWtEX2eiP5rdlqRaky4Rl3Hm5npBosAQ6CY1o1Ng8xqM
+         bqZkK7n5+a4AwO4RCIlLiOgn9ns1NRax+CD7AsxxoYVJSoHBTAvzCyKhHpYsmNpKWAdH
+         XkoS3Fp1GiB8qKp8zJFKyT6AChMBIlQYUF/AQKpKaVzNRBWTXuWifhhRbsGok/UjgCms
+         v2gg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796326033; x=1796930833;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gKYUxN40FlHem07Lw9/4L8aHtziZdirArrgFBMED2dk=;
+        b=1tCqXcNq2AmAU1WPSDk3MC5beG7aCisSM/+nv+2zY4lWUt0p8LmE3HqAo57JfwK9C3
+         LfBKarFmEyV6f4fMjhIxzSCSxYwik4ehLH5peVQWs7SRvJ+NjQ2cI6XD+QCguwFxVPfP
+         07oYbOnhQbHKd2NqhGj6enUwMqkGgIAnEBBwu840ze8ckQeICsMbxWbVacG+7ybAeLuX
+         GFfMmJJwlHZjeGNCnu49HLuj/kJUMonJ4G83hAVoW2KqF/tN9ym9xUlkG7vprBhy2Rbk
+         BswNaJOF+GAYYusmJPcY/hQnzTkEuLlCoOWxAN3IHmuKt0h4jVLRf2/uwvL91dcItSwf
+         RvdQ==
+X-Forwarded-Encrypted: i=1; AL+hErHGq8bj6dEwpL0k9A/NZrX0AddnBJQe/E/FheI3J/Q203Pr2PHOyy3Go9l39EeZRggF3qZEiQd8ge/E@vger.kernel.org
+X-Gm-Message-State: APuU4Z8PGr+nd/hF9bDhbDL8Yvunyzw5IqbIv7Zob2UfZtwHYsh3zEQ7
+	8bqk8Jfc7/AIAVgLgXTlH2y7rusYNte0IaiEdBKwu+0PiVSTlGyvWuahC69dg4rV
+X-Gm-Gg: AZFdTZdrs4nAmZkagrmsJV4Zu4OesKX2AiZmRAjET8/SGbvY+FbT7wJrefvLTkbjCDk
+	9g0nIodPw5A+h1xBU/z+V+0Hs0p3s+6E9jrMZkt5u6wuUmBoqrpymCh27w3I8QY/v4KB7ZgOEX3
+	zthgNYC1Vf8LTsn00TBWXCnoUmebDFeO5EFajzlUrYAt2lj44EolEXmukPIwzQak7k92+LU1VTi
+	ZPRCbQYeD9vzLIlNOz8B+8M+ST2kAV15Aeell00xGgjxpQhG9l+yEtgpbTTtEUgQTulqOcJDFvB
+	8bxlxJ5qgx+ePkFl+YUOo/akg+gpzukxTmfYvG5ZJMqjrmlLQCmS2JGD1m/VBLirhWvETdNMo80
+	uB67z5V0gLlRiJO+IqxyJInIy7tu4vyV09hkNU0h1b+qeAmKKlgoGOggtLL62d/p9PNSMUqrAP9
+	i/UBcwXN2mjEMOs9aXbsEpJSUjNXKvrBJI55+qP26RH+Hk45Z7GdVtQbtZc7/6qiYZzNH1GLTpR
+	mzuVkV92ungnXCXpbeWc1sB3FplfB0eaKl5lOr4NGxvYdfQT51gzGsAViTbrcY83rp9lmeBJFSK
+	aI4KIkIzH8P0omgDqZUFoOhmsA==
+X-Received: by 2002:a05:6808:4f23:b0:4d6:9153:2965 with SMTP id 5614622812f47-57a0a50d421mr45850533b6e.54.1796326033155;
+        Thu, 03 Dec 2026 11:27:13 -0800 (PST)
+Received: from jeffmr ([173.31.177.155])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a31928e6dsm33062828b6e.2.2026.12.03.11.27.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 11:27:12 -0800 (PST)
+From: Jeff Roach <jeff.roach0@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v6 1/2] dt-bindings: arm: qcom: Add HP OmniBook X 16-cp1
+Date: Thu,  3 Dec 2026 13:25:49 -0600
+Message-ID: <20261203192550.1426401-2-jeff.roach0@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261203192550.1426401-1-jeff.roach0@gmail.com>
+References: <20261203192550.1426401-1-jeff.roach0@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,46 +103,29 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1118; i=broonie@kernel.org;
- h=from:subject:message-id; bh=ZTi98jJrfRHCtR5NrGXKcn5801bPjQJJxTQouh6mPNw=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFD54vvRWaInI76N32sq2ffy514zv8wfDDlDgHvgf1V
- 65NyDn6pKOUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQATyeBm+B/82XfdAR+NTkmt
- xQ1n637Xe4jssrpvt+4A47FNDw9PrvrK8Fe8dYFgbXOm3TP1i4IOIkeOCvqLiipmCXMnp2lYFxS
- t5AIA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
 
-On Tue, 24 Nov 2026 16:25:03 +0530, Yadu M G wrote:
-> dt-bindings: spi: Add compatible for Qualcomm Seca SoC
+Document the HP OmniBook X 16-cp1 laptop, based on the Qualcomm Mahua
+(Snapdragon X2 Elite, 12 cores) SoC.
 
-Applied to
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Jeff Roach <jeff.roach0@gmail.com>
+---
+ Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
-
-Thanks!
-
-[1/1] dt-bindings: spi: Add compatible for Qualcomm Seca SoC
-      https://git.kernel.org/broonie/spi/c/bd27156d0b85
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index badf99e92d..ca13205022 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -213,6 +213,7 @@ properties:
+ 
+       - items:
+           - enum:
++              - hp,omnibook-x16-cp1
+               - microsoft,surface-laptop-8-13p8
+               - qcom,mahua-crd
+               - qcom,mahua-qcb
+-- 
+2.55.0
 
