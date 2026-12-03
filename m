@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306442;
-	b=0zjEXHuNnu7vUlwu4M1bo+oHykWrZrl4VKHygLyxjLWpe6EB771MET21/FV1SM5U9gMB
-	 YK6ybKVz9/5Pbn75ia19Mwfrb3rmTqFhkf0ORwVybY6Ei78sQqLNgXyDvTdD5L0tpxQ+w
-	 Y1hajw04UR89mdZuS9IZcN96SU4b5WGIuUgfWa059YBZJF+UQQxCGchtviNwW73tHZsGF
-	 Iw2+emxiMxSiLPPHYx3xdkatCp5rP4SLWOOSPnFCo6y38SB8dyL9T4AwLj1LWxZZ48xpg
-	 hyeZMUD2/X4FiHF+oaqUuCvjCcz3Smxk7mduQAegKiomtLbqwXBBsr1HJpsw8BRqLaQ==
+	t=1796306483;
+	b=CiN3LMpECK5oRejqJ01k/JD4FB9GcnydK6O10vF0B8amNmJUGVtabL41wgtS4Q1yI5xk
+	 OI90MMf1TArzBojhxvgD2dvFp74zHCf2yMadpODIVxeKhEdVxA3UVq0bh8Fsp1tqhftz4
+	 Pt/Nv86pwpIdWILn/Fs4lDGxSSgf/YllskXhyOeZocf9dYpDQdOezuvUvUK0NQUW0ovi/
+	 M3E2k/9w09oSbzyL6PdCsoP7xSHQWE82TRFPiO9rNlvgD/ylkVQEdk6Tz0vdGMc6+X5Lp
+	 VSuCe/5KU/aw3cy9hYZRDJD2Dsgp/pfMwEsV+2EHqCUdxrgrtVW7ALFN+nh+jLVGzoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306442;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ONE+hm+WemsK85d3a8jelN9XHgM65C261viCTz6GYpw=;
-	b=e0+WgRLBIvediKvTLC9sB4AWilv5rJlwpxAHeBaf3NlFL/eLOXdTxWYqVsQ7dN4YSh/5
-	 1yjDlm25cKd4ZFPB3GNiFTxnozNC7xJbj0vdbclNTM0qQyRiIzun5CxjcKQrn5OUGKoMo
-	 ywqMgH88FVpv28WD0IGct97ryfXTNTu6gDZ3trl4B5mjJX9io1IOqPUAHWW9twXU2OQ1b
-	 YV/MYFl8xJelIGqQASRJSQjXD61iMrswA/UB3bxv8I9l4EZm6xY5H3QjX5Vx2T0Tb5qrI
-	 16055Cj6ea5MVvjthba47ysK2jkjAq5kiiQErwr3pkuifCRCB1rA42ACphOzcvJsRlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306483;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=aFu0UmYQXUJe2HFrol27ke31atGCVCSLivACaiSCf3w=;
+	b=qNSshqHaW3IsHnrL6Srwa9/xo7A09F8z/ut96h+W+Mtk1nh/F1JmK4IGjbHMLEF3iGPe
+	 LcApWbcyaCsbgE712gustgKiKHFC8/Sc1ddaef9Pj0cZNN0sHbzJ1UdsavWliyUBOzj/5
+	 WTDh9nd5pxgtf5lpmZodadl12ljQVxiw6vKbtpJ+MxMhw9a+60QWwWOOKT7DHt5v7NMUA
+	 7+oBEI+hB+ZuzXIBxe9oWEwB6HANA65fYm7IT8aiykdrZMrodWFhxMEVLWAFl+Srio9kX
+	 94jkr+03wU5TjrIAdhVB0dD4uPowDCZJzaXNix3gDjMnLzLKCfY6rr7DA1FGUpB8TYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGCCtmqx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ajC06Mby;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B98606A322;
-	Thu,  3 Dec 2026 14:00:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E1E3606A322;
+	Thu,  3 Dec 2026 14:01:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E1E3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGCCtmqx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C4BF1F00893;
-	Thu,  3 Dec 2026 14:00:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796306441;
-	bh=ONE+hm+WemsK85d3a8jelN9XHgM65C261viCTz6GYpw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KGCCtmqx3ooiyvcZTOyfn+5NWsMVDIJuvkXpz37J0g5NC/FxeBjpgNqQ4AUm/oLd5
-	 MvDjk7ZfQDBXL9Bga3XXgTL8NoKCvhRoikDpt9iEERoaxWmCKJJMoEv/7zXlt8+ePg
-	 ro6BRY/l4i1aTKBz9ChiCpvzFEV96PpHqatCfmA9tw8I8wZKoXST8FA+0OgFnyT1hl
-	 LJLAyCN+Jmuf1ki/V996tgLtSXwZCq+BJeLD+ZufzxRf2/ZO+Y35RJ/0kzCOQIxFPL
-	 KPMQyfmmcwLUnXrcGLRGzEfSe8yK2pa8nhF/4vJ9xggW2I1+XAvhhjBfHhrpP0DFoy
-	 OvlFJvFIbnuFw==
-Message-ID: <sashiko-outbox-247911@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 04/22] ACPI: APEI: GHES: drain deferred work before
- freeing a source
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ahmed Tiba" <ahmed.tiba@arm.com>
-Cc: linux-cxl@vger.kernel.org, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-4-157aac88560b@arm.com>
-References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
- <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-4-157aac88560b@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 14:00:40 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ajC06Mby
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796306480;
+	bh=DLaCEPihY7bZfgAHZNGK+0YZPT3/JEySQovA7wEuwmg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ajC06MbyRDBGCKHF1jErJVEG6xem7001j6EnHlp/JZTtyqEEPMadiati1dur2AXp0
+	 +KW5sDVQ7gbhX1UqsHDprG6KL94r3Gegrrw8HibCuyGs0o/RFtiY4afboZsid0VK55
+	 h0r3sxwK4vGzMxBynYapFPv/tuIuEs6ebhtlFDca5BvETeTTE3kllrtcT0zfacv774
+	 TGN09j9GqYCzmWpenYGVNcT7Tl17iusbZwWHiA4eo4bywDFz3PI/Mz4lSVJTSOugfm
+	 xkt6a/jsl9XNu0PFGTVDEQZzxKkHfGz+HYzcgnWxI76URA/mkF25MFFpbyIm2J0Jah
+	 K1ljBcPCzwWmg==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 0393217E0192;
+	Thu, 03 Dec 2026 15:01:19 +0100 (CET)
+Message-ID: <17e4b779-e447-4e99-b7a2-2f7ba63efa4d@collabora.com>
+Date: Thu, 3 Dec 2026 15:01:19 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,91 +60,30 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] pinctrl: mediatek: support PCIe on MT8196 pins
+ 169-171
+To: Arnaud Ferraris <arnaud.ferraris@collabora.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
+ <matthias.bgg@gmail.com>, Sean Wang <sean.wang@kernel.org>,
+ Linus Walleij <linusw@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-gpio@vger.kernel.org
+References: <20261203-mt8196-pcie-pinctrl-v1-0-3ad964dca8a3@collabora.com>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <20261203-mt8196-pcie-pinctrl-v1-0-3ad964dca8a3@collabora.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ACPI: APEI: irq_work_sync() in ghes_remove() leaves
-  concurrent UAF window
-- [Low] ACPI: APEI: missing Fixes trailer for commit 21480547c8b8 in
-  ghes_remove()
---
+On 12/3/26 14:05, Arnaud Ferraris wrote:
+> Pins 169 to 171 can be used for PCIe port 0 when selecting alternate
+> mode 6, support this configuration as used on the Genio Pro 5100 EVK.
+> 
+> Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
 
-commit 3ddf2ff751b2a3ebd22a2b95b293aa447a0715c3
-Author: Ahmed Tiba <ahmed.tiba@arm.com>
+Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 
-> ACPI: APEI: GHES: drain deferred work before freeing a source
->
-> Queued error status nodes retain a pointer to their struct ghes so that
-> ghes_proc_in_irq() can process the record later. Device removal stops new
-> notifications, but it can free that source while previously queued IRQ
-> work still holds the pointer.
->
-> Drain the global IRQ work after unregistering the notification source and
-> before releasing the GHES resources.
->
-> Reported-by: sashiko-bot@kernel.org
-> Link: https://sashiko.dev/#/message/20260617140908.9FEA81F000E9%40smtp.ke=
-rnel.org
-> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
-
-[Severity: Low]
-This looks like a bug fix for the deferred processing path introduced in
-21480547c8b8 ("ghes: add the needed hooks for EDAC error report").  Should
-this include:
-
-  Fixes: 21480547c8b8 ("ghes: add the needed hooks for EDAC error report")
-
-> diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-> index 03eee0b2500e9..dd3a698990e21 100644
-> --- a/drivers/acpi/apei/ghes.c
-> +++ b/drivers/acpi/apei/ghes.c
-> @@ -1926,6 +1926,7 @@ static void ghes_remove(struct platform_device *ghe=
-s_dev)
->  		break;
->  	}
-> =20
-> +	irq_work_sync(&ghes_proc_irq_work);
->  	ghes_fini(ghes);
-> =20
->  	mutex_lock(&ghes_devs_mutex);
-
-[Severity: Medium]
-Can irq_work_sync(&ghes_proc_irq_work) return while another CPU is still
-dereferencing struct ghes inside ghes_proc_in_irq()?
-
-irq_work_single() clears IRQ_WORK_PENDING before invoking work->func(work)
-and clears the single IRQ_WORK_BUSY bit afterward with atomic_cmpxchg().
-Because ghes_proc_irq_work is shared across all CPUs and NMI/SEA/SDEI
-sources, a second CPU can run it concurrently and clear IRQ_WORK_BUSY first.
-
-On !CONFIG_PREEMPT_RT kernels where arch_irq_work_has_interrupt() is true
-(x86 with APIC and arm64), irq_work_sync() only spins on IRQ_WORK_BUSY
-without an RCU grace period.  Because sdei_unregister_ghes() also skips
-synchronize_rcu(), ghes_remove() can free struct ghes during ghes_do_proc():
-
-CPU0                     CPU1                       CPU2
-                         irq_work_single()
-                           clear IRQ_WORK_PENDING
-                           ghes_proc_in_irq()
-                             pop ghes_A node
-                                                    irq_work_queue()
-                                                    irq_work_single()
-                                                      clear IRQ_WORK_PENDING
-                                                      ghes_proc_in_irq()
-                                                      clear IRQ_WORK_BUSY
-ghes_remove(ghes_A)
-  irq_work_sync()
-    /* BUSY =3D=3D 0 */
-  ghes_fini(ghes_A)
-  kfree(ghes_A)
-                             ghes_do_proc(ghes_A)
-                               <-- use-after-free
-
-Calling synchronize_rcu() after irq_work_sync(&ghes_proc_irq_work) would
-wait for any in-flight ghes_proc_in_irq() to complete, since irq_work runs
-with IRQs disabled on !CONFIG_PREEMPT_RT and in an RCU read-side critical
-section on CONFIG_PREEMPT_RT.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-topics-ahm=
-tib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com?part=3D4
