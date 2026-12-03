@@ -1,102 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316739;
-	b=Oq0huGMj7z9T8S/W//MOsNUebVAbhngbGOeq+1+LhiFb6LBkzvCczq9AohWG025RcnzP
-	 fuI1Z4t1SmJUP1VGb8b6BjqmiGrmLdtkNlpU8TK9rqz+sa16v2wZb9N2nTqFvMWdBU2sx
-	 /NwlfXE3YPXFcpFGGYcbESBlDgHNdyW3+b6H4VGXtK6f7yspa3aLlt699b+tWJF9m2N3c
-	 CR2sjufAr+10Azdabp8Ik6zvysfe+hAs3FLmJh7fxb0VMl3VwvRwfyiQdLXH3/LAiq9qZ
-	 t88qJ7QNQPqjBT3Xnh+gqZ8JaAeL3nRlF1q8j9W1FvHRvdRRXERIR62y651kW6WKYnw==
+	t=1796316776;
+	b=vFtGcPYYM5XML9GBxOxm30HSHPjt1VN7/ZKJVlLR9LXptl2b5vHM+bHYWS2cs4yBc6tT
+	 bJlWadAGMDMiT057X6nWXSyjF53N09c7UkgbIfm8/Up7hDs8NSCXT9QOhdBHz6LYAbik8
+	 0DizSmg8YbEyT7vW+N+MURF10KWQPvSwuf/7TLnlfO5BhcTaDVsngYRaqpmkXwx2dkmT8
+	 YeTYRTDjzC4gvGuZmcZM2hDW6Y++nFC+WRe2U6IoVFyR4qox9B4stAGQj7qOJJxmlRFh8
+	 4LTfiwgOJOwa7yoi6kW+nfc1IZMHpiCiltSz9J+kZtl7ZyX9TeXJbOT/+9ATRvIIZKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316739;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ORCAPboL+W6Tq6kZxpmygJ8zcotRXPG7HNdKml2rqPU=;
-	b=iCchwwg1olUSX0VHdO7hHOvFg8WRR6QpIbyuJ36Psn3+02wCt6PhdcZceaSsMVcRq3ar
-	 l/t2wBDu7hqpdvc+VrBftDn49snKdvPvCkVy6PzVz8x7D/+jLedXZ1KUx7AskxN8eFuta
-	 x4kngqQGZ9sFYo1B8ntUsl+zb9tfZG5xMYwnu401GwkDAYuhtdPDzP89VDQJvFxCwA74C
-	 JrZVaDYwOAnpedf4MBvjZviy59U2RyNLyRKqrlPWGcpZmGsjiJmHsXnSm2QxXrsYhNsi9
-	 4kQTaikn2qeqVAd1cNhJz8vDdmdOYyHRYTwm0vSXMOEzdKgIYeS8CW0E+wxQPX4cr0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316776;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=ts0o5TyrJBijVuX568WeL+buGjmtD1XnMr10IFlJzBA=;
+	b=AHaPmZXd2+krcgzH09qiQ+8LDWluDmrxvIVv8xH6gBaBzR6Mt/FHsmGa0h8TxoLAqocd
+	 Ye1AV7Z2LqTcIWoORzR8UT1a+J4GewNrkBDZSq4pu+sYDhoIeEavbDxwQiXIPXGJ49Oux
+	 scxP1Q+UTdARMQOKT6FgMqIm8UzawB3VG5QReUcfLfmH6zd5J68YvkO/yFt3dHZqSYCLD
+	 iH/HLXzjrKnMygnYJ/QZuPC8eQPNnVQvUk3TNyb3vNMi/cOYfazQB8uBnaauv+2rULmm7
+	 IVMfuL+x4k179xAzMDfw7IYx9k/mBx/xgl8Eufz3LFtkLVGZvIbjpLa8qAzpTixwicQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=teslabs.com;
-	spf=fail smtp.mailfrom=teslabs.com;
-	dkim=pass header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KGPff+hC;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=EnLSCWQS;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vXlonQ8g;
+	arc=none smtp.remote-ip=103.168.172.143
+Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 354D4606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:52:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 354D4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=teslabs.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=teslabs.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26A31606A32D
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:52:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26A31606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KGPff+hC
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so50886f8f.3
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 08:52:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=teslabs-com.20260707.gappssmtp.com; s=20260707; t=1796316736; x=1796921536; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ORCAPboL+W6Tq6kZxpmygJ8zcotRXPG7HNdKml2rqPU=;
-        b=KGPff+hCSsQbUHHcHVsm7qLUQ6MkSEevPFrXsJ1tKAkt5erEb5le+/Btxp7bLCeGOU
-         av9iWmjrtekSHevQ5mbuvc1xl9Hw4VriGrj8X3P943dqMyWtz9ajOrTjGwSDyQib6hW1
-         13/1EWcWpTDmD1J9MB+mLE7K5yrrnPn+Ue1tRRss9+N7pLXXpoTEkStFRLozy90RYZDE
-         3I8Tfvu7D+YElZblJLoFm32nPpnMolYcUcOrfqlFFoPm7Rx5anF6uy0QaVuu1fhZg7IX
-         D4N3kc0mq+C6Oa9wQemz/F1TXYT7c67vgVmILsKm3v2oE/GSI9bzmubfzTAS6O6KwNQh
-         1Utg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796316736; x=1796921536;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ORCAPboL+W6Tq6kZxpmygJ8zcotRXPG7HNdKml2rqPU=;
-        b=LN+vL4g1ncgShXNjajYqPruuwgI99N59ThAi5gLrcqkGr4z7qBO/Chs9TPVQhFVzhn
-         jKibb6KjLf8FC0Za30ZOpvZ3foSOszk1QuYe7meGv0sdawGHhhKqJPCGftUAjQPZLjmC
-         WLhiHwtxn8tK7Oth2Axgiz/VA42yYglW4Wd70PPjPo7eWGa3RKl0czbvdsTz3GNf+x1J
-         ZAQ+MpnzIrv1wCyxXBt4+tdNAsdOTFj9N00gTvKE38C2wHHK9zsiXarPgRz0pToZrR4d
-         z8PJSlSnVloQyjli4yaHF8ncDXYClmO59bS6ezhOFxV7n5HnxAkmM6Q2lpUWxX9/+4Xb
-         WkdQ==
-X-Forwarded-Encrypted: i=1; AL+hErEkt1hiQIZ+n6jnizvuKJp1mxl2Cx7Hm8EsXqdh1kPJelkauHkks2bFirH2pFWJPLbLKkJKKRskFqur@vger.kernel.org
-X-Gm-Message-State: APuU4Z90e55BjdgjIIYloE9tkINVi3ZCAiAr4/468ZbF71uxKJM3qTxm
-	HLii2TiEZkXLzGsXz1yBz37q+YRSQlhsdK9QFtM6wkoXPISMUC5QQT/Sv7mLt9xuRO8=
-X-Gm-Gg: AZFdTZfPhrXjbeIkS0y12yuqGUnMI3HkvxHgLxx/zmzGKxm1iFM/x345ANdmbYnEzpv
-	sCf/NfX3Cy3VrnQTBj2XNB6tNcdHxGc3wFCtFwjrGlzxUw6kHlNSTsTQN0kvizSNAZBFVhvvhC7
-	kNzriDGbl+EHg0J6dqrSHZU6ozjykG4EWqGkZGZOkN/P5ORVTqmzjhcZdxIRR3XKx/nVmkS+/f8
-	hajc8jhEEIEuQIPkhVYwq7dTalZBUPjlNaAQu740Q7mb130wdoHhrUQbiastD2C/IFwrHCHJag6
-	c8Ke36z7EPZ5aT4+oWtUBRZHZ5RENmUUBi0AGZm6PSKV1lGzjUAvc8uF7k9EL1bN40VLKUNe1CM
-	TsdtTjSKbQkXTe21/EI2kGgJ3Rcj3RCwxEq0qfQ+aNCQXVOcCwo59PAg0nFqO1Da04kZvFr7YTL
-	tJHvuKFSXqFUDin4P6aFM7p5XLn2uKfYonAPNT+vTCslwVBFq8RcgcPrPMeNN9XYukXGgWBzjd/
-	Yql4gFdvU/7rD1fHe/T0sPnK6nOucQH8GTroGYusCCl51qo8FVVkSdNb4rWyTa1hs/Xw1OxK3rK
-	KgEcClAzf+y37bOrQLmT1IhmpdHadWnN7zeqZXDvzGUSTWqS5b+0IRBdLqU5wOjyANBFwx7cN5a
-	M3XgXdL6OwvQ=
-X-Received: by 2002:adf:e006:0:10b0:4a6:8012:19a with SMTP id ffacd0b85a97d-4abb18cb896mr59923913f8f.22.1796316736592;
-        Thu, 03 Dec 2026 08:52:16 -0800 (PST)
-Received: from localhost.localdomain ([139.47.121.129])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17426825csm156826f8f.46.2026.12.03.08.52.15
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 08:52:16 -0800 (PST)
-From: Gerard Marull-Paretas <gerard@teslabs.com>
-To: jic23@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com
-Cc: fabrice.gasnier@foss.st.com,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2] dt-bindings: iio: adc: st,stm32-adc: add temperature sensor calibration cells
-Date: Thu,  3 Dec 2026 17:52:14 +0100
-Message-ID: <20261203165214.54424-1-gerard@teslabs.com>
-X-Mailer: git-send-email 2.45.2
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=EnLSCWQS;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vXlonQ8g
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 0B166138034C
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 11:52:54 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 11:52:55 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796316763;
+	 x=1796320363; bh=ts0o5TyrJBijVuX568WeL+buGjmtD1XnMr10IFlJzBA=; b=
+	EnLSCWQSwZAE+DO6Ws2UrM3FNbv40eFmjGLqf98tmxerfR5+HHQ4OKNHC4ve2uaG
+	oTzMBWMOQJunF9lSOIgcGdspOeoCPIR9kEuy5ku7gWiRU6voVACKMJiK0RRoqr4p
+	K6CeJgD2FmZYjdkuJ0J5cDZqThhT4CkjifJxRuvE9VajVPBhuIY3cyogoj4VetIP
+	hBzaHnKHu89ELnBiXfDJUDaw/FuFik1ahQfYkjB793KPyWDHvCiboq53KNNnsKDO
+	z/7JCeonUrgncD9gqsveYwRhyfsiy2FsIqVOsMHgT9wKYRBK5HseqWySY4UHbkai
+	8aCrnbXa59T2862XXqA32Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796316763; x=
+	1796320363; bh=ts0o5TyrJBijVuX568WeL+buGjmtD1XnMr10IFlJzBA=; b=v
+	XlonQ8gSAvVjFw1magjXlhswN4X0gJF6nQi9t0zuoz14XYYTzDYbaWBB2XQTkuFq
+	HdDdKN2G2HbXkdJ1cf5LaUR3/J9avUFMRHZUaI+Pe3aljmOhFxwls6LOYyNd9HSW
+	CbSchvZDZNHF04xbf/LUwbCwpwZZLzQ2C55d21jsc8jqkiIAzxCpZ9sDiGCY93x4
+	uZ84S8DBlOpV3Zw0FCF/vj3eV8vTu1dizDxb5c66Ke32a8lhASWUPv6n3s+FQmmQ
+	5/8qZvh0mhllnF7KJ6yW/CMy+tVlIfT981Z6lx3sedRp5kEPq7PuNOPgwWrEVA+7
+	TH4p4tIyuS3OvXnHAJXIQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796316763; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:G26Ds5yFv2dXZx6nV7jD7kns6kzj8C4/zHbTr+icz4j6Y4K
+	/Lf/irHcQNUSZnZ8YVO3OLhge+n1oBdMdMJD534gI1YVT/gU2PlG5bYgqaRZg2WR
+	e+JBo0KTP6nnDbWQyUBjpgqR6djo/ni9o6UsqI7MVEloCfo/OxJO97J9h0+cnEWe
+	BsVpkv2EVUpVfdS+B1JtF1nT+/ghKomg+ByFXSRF/sfeCH3/n0CjcdQ1zLlYYJlG
+	LT+XIJKK3OYJU6BuHbtkLvJ8ZS9zn2RL7R6cLTWPe0lncWb1ye7Kweue/XE9y2pD
+	j/IOyRI1Fk9plvaEEfYlxknYJiTm1KUFY9kGz2A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:AIMNFGTctraCDECSS/N/FwJgB8JBqEVAcrz+5ZUUUUg=:sBBx2j4w0SbHmBZy0VtPXp6HNcTySQszWqBvYubR6no=;
+X-ME-Sender: <xms:U54Razaq2QwYnlRMD5KjkinPcLHW_ZXfuRHpnD85cQGPmZIVlnwcxQ>
+    <xme:U54Ra9PQ8KCdKUbMvPmTaLle1gobQGUQIPtlYza3vJbF9TMjdZ2wuCCPb8BwfV3Dw
+    mq2x0gsQ9GFZhnMBjTuxvkrZX9zqDa2pTxW7rSvspG0cIiGZuKLIEy5>
+X-ME-Proxy-Cause: dmFkZTEH7NCzc8dxVj5aI1tEGlRTxCqv9NdeSr8OJDZABVtxTddkHCZHOMW0ZuZxMtHGFr
+    Oy+4Z9DmQLDNAGSq6oS4mG2kdEDvG40YYwtsrLlkfNL7glzZp50JrFKv+zEipwXzzBzwQX
+    o6rKqy1HfVfGuBr/xSo0PTi67Bve+uETa0LxoFQyX9A8QqHK5PW3ibRV94a9cd2CwXmAiA
+    eIXee+Inrnvrl9bElC7tD4QEeZBssU1mGAxhQa6plZYWIhiaq/9DRW06c12O9RhX+bqb73
+    5idn4nlA+CrsJzLm9qnLh2GRMD9nKq0v+lAxtEbDxn2Ur/VpfL/nA5ubZLk+P3FUjkO4TN
+    DXGPYJMNpRh+sz+EsqtcoWiXGoE2xTL5UY7CyK95H9dU5s49E3/5pbPG77e6m0tV5+6cCG
+    ipcjKzaMRLx1BRp44IIcHk9viO2gum5Rk1UyKZpmS75cTn/l7O/MbhvuPMuIY4quhxGUr8
+    p7ep3el3OHI1AZIM1XqO+ZX0/aUUcg9EeyjrR+f7y4FANf0PPKBF1xcXcOFqwFPJhy1WXs
+    efbvN0zRniyTbABjgvhmvvDn8B0fr89m/0MYSrdj7AtFnKt7YNHrNwq+l6Bl4+8b2suA7C
+    cdC+9nbPaPvxVppZSXdq22izNIK7xCRg6txTW8JXWq3aCiAp/1xuJWFBeRXQ
+X-ME-Proxy: <xmx:V54Ra7BlopKpSA9OWqY5ZAauZf5wMzD2FiUr7RMGk4LfiVF0KEDqTw>
+    <xmx:V54Rayu_5PEwFeg5Gu6hLjSc2Xuu_ccdIWZBTR-N5KG2x6lz58U7cA>
+    <xmx:V54Ra3DxhOxT5yxZc8RSmNfCpxBdS3MBhCn00GhaTNf0l4jBPOxF5w>
+    <xmx:V54Ra3LwEFWx2Kn9zo988Y8oz-1m3T6FUsYkjzdFk6Qql_6-kn8iMw>
+    <xmx:W54Ra3ribcRfMmDwKBC1RL9cacrNROS9wqKse6ApeNrTNp7BLZbLTfOE>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id A5172F8009C; Thu,  3 Dec 2026 11:52:35 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,65 +115,62 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AKN9Nm8pr6Uk
+Date: Thu, 03 Dec 2026 17:52:15 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
+ "Ulf Hansson" <ulfh@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ "Sudeep Holla" <sudeep.holla@kernel.org>,
+ "Laurent Pinchart" <laurent.pinchart+renesas@ideasonboard.com>,
+ "Vinod Koul" <vkoul@kernel.org>,
+ "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>,
+ "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Rafael J . Wysocki" <rafael@kernel.org>,
+ "Marek Vasut" <marek.vasut+renesas@mailbox.org>,
+ "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
+ "Kevin Hilman" <khilman@baylibre.com>,
+ "Philipp Zabel" <p.zabel@pengutronix.de>,
+ "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>,
+ =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>,
+ "Paul Elder" <paul.elder+renesas@ideasonboard.com>,
+ "Cristian Marussi" <cristian.marussi@arm.com>
+Message-Id: <49bf6352-311b-47ac-bdbe-18785a5e7c8e@app.fastmail.com>
+In-Reply-To: <aw_55_fD-XbwhzjA@ninjato>
+References: <cover.1796043912.git.geert+renesas@glider.be>
+ <c4947487-7e17-4ef5-a782-8772b2d090ec@app.fastmail.com>
+ <aw_55_fD-XbwhzjA@ninjato>
+Subject: Re: [PATCH v7 00/14] R-Car X5H Ironhide CPG/MDLC SCMI remapping support
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-The internal temperature sensor of the STM32H7, STM32MP13 and STM32MP15
-ADCs is calibrated in the factory at two temperatures, and its
-calibration data (TS_CAL1 and TS_CAL2) is stored in a read-only area,
-along with the internal voltage reference calibration (VREFINT_CAL).
+On Wed, Dec 2, 2026, at 11:58, Wolfram Sang wrote:
+>> > Dependencies and merge strategy:
+>> >   - A targets the renesas-clk tree,
+>> >   - C depends on B, so both target the pmdomain tree,
+>> >   - D depends on A, B, C, and out-of-tree SCMI quirks, so needs to be
+>> >     postponed.
+>> 
+>> Are you happy to take patches 6-13 through the pmdomain tree?
+>> Thanks a lot!
+>
+> Agreed, these patches are good-to-go from my side as well!
 
-Only the vrefint calibration can be passed to an ADC today. Allow the
-two temperature sensor calibration points to be passed as nvmem cells as
-well, so the ADC the temperature sensor is connected to can convert its
-readings.
+FTR, I have queued patches 1-5 in renesas-clk for v7.5 (with a few
+more r8a78000_cpg_-prefixes added where it made sense).
 
-No Linux driver reads these cells yet: on the STM32MP1, the dedicated
-digital temperature sensor is used for thermal protection instead, and
-the STM32H7 device trees are deprecated. The binding is also used to
-describe these SoCs outside Linux, though: PebbleOS describes the
-STM32H747 with it and reads the temperature sensor through the ADC
-using these cells.
+Gr{oetje,eeting}s,
 
-Signed-off-by: Gerard Marull-Paretas <gerard@teslabs.com>
----
-Changes in v2:
-- Drop the stm32h743.dtsi patch, the STM32H7 device trees being deprecated
-- Name the SoCs with the calibration rather than the ADC3 connection
-- Add background on the users of the cells
-- Link to v1: https://lore.kernel.org/r/20261124202220.23721-1-gerard@teslabs.com
+                                                Geert
 
- .../devicetree/bindings/iio/adc/st,stm32-adc.yaml      | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-diff --git a/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml b/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml
-index c4c4575d3fa9..9fe41b89982e 100644
---- a/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml
-+++ b/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml
-@@ -337,12 +337,22 @@ patternProperties:
-         deprecated: true
- 
-       nvmem-cells:
-+        minItems: 1
-         items:
-           - description: Phandle to the calibration vrefint data provided by otp
-+          - description:
-+              Temperature sensor calibration data at the first calibration
-+              temperature (TS_CAL1)
-+          - description:
-+              Temperature sensor calibration data at the second calibration
-+              temperature (TS_CAL2)
- 
-       nvmem-cell-names:
-+        minItems: 1
-         items:
-           - const: vrefint
-+          - const: ts-cal1
-+          - const: ts-cal2
- 
-     patternProperties:
-       "^channel@([0-9]|1[0-9])$":
-
-base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
--- 
-2.45.2
-
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
