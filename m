@@ -1,83 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315922;
-	b=vR2sexR+5gk/WlUThWqfFTdxhtXIZg+1tbmx5lRU7203FJgwJs60rTVLxXbufcFass7D
-	 6H6AsGRvJNEasLGcj0MPYjOhekqyNyK8ahDhG9kqPa7EAw5g55qnpwDL63YM1iMvrR2WV
-	 mc4QUl73G2Jezr5Z3iKxp28kI1EU/I2d8MnOoc2u3IskrKk6sBS21+Pky30WKQ6Byhi8/
-	 s0ajsUxFmxN1Prq+WyYSDHZCTBw8fNnKXXoQVR4QsfkHWDOxAd9N4POKZaJONWUVB/9s4
-	 P11rT2OdRTyl25/lP6tjE4lJG0gUrD1UWQAL2DFM+GWNYNpfxC9cNN3osqeJX/+3oFA==
+	t=1796316032;
+	b=ykM2gopABRWUmwxFjnHKghFMTMUyoqbcxj8ICcdvbaaAMdZ1l+jVSG599a6immgaNUwL
+	 8V1QY1LBUpn6u8cZ0C/FQnIAwn/8AIoRypK90kTC3cz8ygN0T+8HYNkDNZ5AW7egICvpq
+	 GdQh8FR8o3JUohUxNA+SwpP5/VTTEI6NyZsjdOtq8hu2kAvft7IMgb57CHzbH0IHKPIaD
+	 bhlsOFo6gxZQ0cklqWk2QHrtvPMgdi6Isoj9kowG8CJizE+tqaRWlUs7jm9tcn1IguP50
+	 WkLdE8Dw1DmMSij4iEWjlA64GAH7T/cAX+dMiiz52aaKyTMdPLDO91mPlQyiDu7nFow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315922;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=Z+icxkq3k+x/TQQ4RscSKW0gqaz+iQJjBjOE0b5UlrU=;
-	b=m5vw+PPURGWHuutnjcg813F+HivQFK76NRp4H153do2bf4wvpWJ+9xFQ3ozyJiMsXN4H
-	 hhaDTZEli41o8T+9317fL4L8KMnFeutFGSeASX/pfAhD4T9LFsioesyLMJZ5R2hPgP6HC
-	 MV3zefBNY+d5kuAzLUHP0QpT+SmpqoVLRlYrnlbD7oI9EIQyvV1YFzW4UPxVFISm3vGt6
-	 rBmFVVjepzxvctLqdCMgn9qViusyxLkNedz7/nm5v+URGrIgPhA4Xbgp14tCoZ+8JKS3L
-	 ojbkuW/p26W9QdtDtK3ryQVhYVq+7SUXKuzyNq329sSdom806TpG+qPSAZPt0M1BImw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316032;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=BZATLgZ3lNYM9ItHfSsuzEBxCoC38cJ6axP9/l21hkU=;
+	b=4tY0p3oq+fFXNL3isKj72QQTfUDl6Oo8Rh1b9QgZvbRGZBtKGHmTHPOi1G8E9KnOndLy
+	 8TfXVBDdviwvLZYtGDFX7XjOnG8iqLASpaKVGVuOX6Obpig27bMKYGyiONc9SmxD2qWDR
+	 FLWW398LdG1lLG7V9QW0BXZkSDLavInHQmJiSQeFwoaI5tkYtaXjVkAxu7Ir4ofDq2MUR
+	 ckeyPbI+Z76L9NHzl0fgwejbhIWUMPd7lqKl4+CQJTrQ7D981QvhMmfjFNWD4eHNb+B0k
+	 p9KU26EUfEDCZsE96+hf33iBn8RCTqjZvYU/febRLZZgQ2NLcVuJEGMNU694dCfZcJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b8JUxWgX;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=daylnOLu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCFB6606A322;
-	Thu,  3 Dec 2026 16:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCFB6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842E7606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:40:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b8JUxWgX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796315922; x=1827851922;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=Z+icxkq3k+x/TQQ4RscSKW0gqaz+iQJjBjOE0b5UlrU=;
-  b=b8JUxWgXevLpPmOzaIYHOFkg+le7Ao+tpYTo0AjY8yJWNQFZKw0upPTL
-   PPgh1gnkNIlIrxu6K057dvrx2NsfiOfDo7vgsnkr6naa2BlFBbiphU+Mw
-   L8sGO5giabST+Hp41PcVtSJCFsjvSC32U5a03ri5kdu4Uljl40IOB5LMR
-   dKiSeGpzqLIVX4mePTSUAwykHL71cIwo62O0tLkDaeQKO1k6/HaROjo0m
-   /KsFSeRA4bfki+xrGX2KNxDjhhUY6PLAwHzlDoRVv9hEZia9oOGZfFkci
-   pBNoWPcMBx0TlZ7cbGorAPgegnbiGZRJkC3eWvJRM5ta0qHkIxTLoCP5G
-   Q==;
-X-CSE-ConnectionGUID: 6KGeKYDdQ3+axtLyjYoDNg==
-X-CSE-MsgGUID: F7WTALT6QxSbWzmoblOc3Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5199301"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5199301"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:37:40 -0800
-X-CSE-ConnectionGUID: QHInxb8UTkyS/5QXR2eMSQ==
-X-CSE-MsgGUID: ymk5Ra6DQtmcaSJHVqE7Vw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="13926009"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:37:37 -0800
-Date: Thu, 3 Dec 2026 18:37:34 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux@analog.com,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Subject: Re: [PATCH v2 06/11] iio: adc: ad7793: use
- spi_get_device_match_data()
-Message-ID: <axGazhTj9v0QZTgo@ashevche-desk.local>
-References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
- <20261202-iio-adi-legacy-platdata-v2-6-0fd64abe73f4@analog.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=daylnOLu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 372FF1F0089B;
+	Thu,  3 Dec 2026 16:40:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796316032;
+	bh=BZATLgZ3lNYM9ItHfSsuzEBxCoC38cJ6axP9/l21hkU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=daylnOLuBXfSAJo03q0LQfn+u0V6isdDvB/vVVAB5waCrMLRHDm1MBdSoXrmmUu7l
+	 bOR4gNjE3YwGreVUY1i1X9LKl0fa1O5lk4QB7O3H18WDQtqJXgqYPioWeB8uMP+yzk
+	 sTj5n5vel7zJSlbFAwmYKgjGvA+Sh7Ew9IEmdx91AoTij8KQaHo4Ob/YlWdkFCAWg5
+	 H/pPtFz/iP/pE1SmVtot4CVE1TrP/HwB2RiewJXAax/aRIt4nxp16Q8K+oQ0CKKhE4
+	 UDTrpDFlPLDzYKig0BIBTFIoCknRW51qLvKkt5VxLWodUY6yrOdT729FF2aAtTemZZ
+	 LROY6D+TLsMAw==
+Message-ID: <sashiko-outbox-248209@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 08/18] iio: adc: ad4170-4: Fix output data rate on
+ AD4190-4 and AD4195-4
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Janani Sunil" <janani.sunil@analog.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-ad419x-release-v1-8-18578ab50524@analog.com>
+References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
+ <20261203-ad419x-release-v1-8-18578ab50524@analog.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 16:40:31 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -86,43 +60,67 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202-iio-adi-legacy-platdata-v2-6-0fd64abe73f4@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 02, 2026 at 05:05:38PM +0000, Nuno Sá wrote:
-> The chip info is looked up by indexing the chip info table with the
-> driver data of the matched SPI device id, assuming spi_get_device_id()
-> always finds a match. That is not guaranteed, e.g. when the device is
-> bound through driver_override.
-> 
-> Store the part name in struct ad7793_chip_info, point the SPI device id
-> table entries to the chip info and get it with
-> spi_get_device_match_data(). This also prepares for the upcoming
-> firmware support, as the same chip info can then be provided by an OF
-> match table.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] iio: adc: ad4170-4: regmap_write() to CLOCK_CTRL clears
+  CLOCKDIV bits
+--
 
-...
+commit 84752f37f843ed1d5b601d76f07823a7fc84e2bf
+Author: Janani Sunil <janani.sunil@analog.com>
 
-> -	st->chip_info =
-> -		&ad7793_chip_info_tbl[spi_get_device_id(spi)->driver_data];
-> +	st->chip_info = spi_get_device_match_data(spi);
-> +	if (!st->chip_info)
-> +		return -ENODEV;
+iio: adc: ad4170-4: Fix output data rate on AD4190-4 and AD4195-4
 
--ENODATA
+This commit adds a per-device clock_div to chip_info to divide the main
+clock on AD4190-4 and AD4195-4, and initializes each channel's FILTER_FS
+to its reset value instead of setting a fixed default sampling frequency.
 
-...
+> diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
+> index 575ac8d613014..0a5d29200ff2e 100644
+> --- a/drivers/iio/adc/ad4170-4.c
+> +++ b/drivers/iio/adc/ad4170-4.c
 
-With the above being addressed,
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+[ ... ]
 
--- 
-With Best Regards,
-Andy Shevchenko
+> @@ -2479,7 +2484,7 @@ static int ad4170_clock_select(struct iio_dev *indi=
+o_dev)
+> =20
+>  	if (!ext_clk) {
+>  		/* Use internal clock reference */
+> -		st->mclk_hz =3D AD4170_INT_CLOCK_16MHZ;
+> +		st->mclk_hz =3D AD4170_INT_CLOCK_16MHZ / st->chip->clock_div;
+>  		st->clock_ctrl |=3D FIELD_PREP(AD4170_CLOCK_CTRL_CLOCKSEL_MSK,
+>  					     AD4170_CLOCK_CTRL_CLOCKSEL_INT_OUT);
+> =20
+> @@ -2506,6 +2511,8 @@ static int ad4170_clock_select(struct iio_dev *indi=
+o_dev)
+>  				     st->mclk_hz);
+>  	}
+> =20
+> +	st->mclk_hz /=3D st->chip->clock_div;
+> +
+>  	return 0;
+>  }
 
+[Severity: Medium]
+Does writing st->clock_ctrl to AD4170_CLOCK_CTRL_REG clear the hardware
+CLOCKDIV default?
 
+st->clock_ctrl starts at zero and ad4170_clock_select() only populates
+AD4170_CLOCK_CTRL_CLOCKSEL_MSK.  ad4170_parse_firmware() then writes all
+16 bits via regmap_write(st->regmap, AD4170_CLOCK_CTRL_REG,
+st->clock_ctrl), zeroing bits 15:2 (as does ad4170_sel_clk()).
+
+If CLOCKDIV encodes divide-by-2 as a non-zero value on AD4190-4 and
+AD4195-4, clearing it defeats the divider that st->chip->clock_div
+assumes, leaving st->mclk_hz mismatched with the actual ADC clock and
+potentially clocking the ADC core above its rated frequency.
+
+Using regmap_update_bits() with AD4170_CLOCK_CTRL_CLOCKSEL_MSK (or
+programming CLOCKDIV in st->clock_ctrl) would keep the hardware divider
+in sync with st->chip->clock_div.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-ad419x-rel=
+ease-v1-0-18578ab50524@analog.com?part=3D8
