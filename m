@@ -1,111 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291376;
-	b=XE2jHiLPm2OAcA6xyXsZC2B1iZqNExVsdN8lAmKVRZvPaj8iu1bob1hDYJJwdBlvgfVx
-	 R2Q8YnUmPuidr3zLcRaDWVNupWDxsDK7UtSvo9WKFsYji0J+bx/xbuJLBW9Hct0xx8E7c
-	 YCbX3+hN61EnzHOmDT+rEk7WLT/iHD/zgLFoyxI+A9IliB7kfgWVtmZyuPmXVfjVWrNi0
-	 VT/VePoMG3tC3CWljXtCPX7VgWAKMRtQRGk37TRgFHuY5UCkJCowvfpErJ8TRNbBUsE9Z
-	 nLRO8D3pMbQaOFbz1Eyjm8je4HbosrCatGAtrwWhTk/PFiZcV0OM7K2Re0hDMgIDG3A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291376;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=yQthc2JFTgxojfnVSiPP5eVYZb0zkbh5M1chqpMV82E=;
-	b=QrOBR3Lf8R/ra/HQVNIp4xYQ9++WxOxJfxVfdhQAG6dBOcy/uENBMuiPo0BZTis/ytnO
-	 L1O8fsxdmXTpgmc8Gq6C5MXKdhEFrUHDh/lAFCz/wr1Lo4sdd1V4ZT9C7ms6PIb6YMZJA
-	 vZcI2UAl3nw8TsfhWclbe+L6RVrQi6ZwjFbUdNyEw8EgTJQjjhg1+Rv9aMIzpjd/4eYJ/
-	 b8ekpxJVqZtjEPjwf3k2dwoUEzUMU8CZGtgPW++GMebg4WhaPpCV/WcoFo/gYIwhIullw
-	 9gPQKPMiO+bJ5dqmvOGQEiTs3BksPIglQsq/vfuYS1aza8I+y2vKaCk7Fw2BNARS39A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OQ4kdbvS;
-	arc=none smtp.remote-ip=74.125.227.138
-Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796291559;
+	b=bAQWv2eDX0maQdeIJ8jYV/+CDQ8z6Y21co0IkY8t7PaX3hEWvlQ8SR7nK41FbIdM7sFM
+	 yBP/QgLRFR1PwsMGwgsYOkmZTKb68R4Kn8jizyuByZRp87jO+Xd9XI0SGaExSaow1sB7u
+	 XsTp7a0f5e0rGsWNoem9iDlgi/4YFQUXdKX4utnwXpEKpgO6zJjpVcbhs7kGQlAy0FSia
+	 fPfOi+BC8qKLFU3UFGkBF7rYUyc8GBUzOtUGkIdiBzHa36nVCbCCXCvX21YgQrrVpQMq0
+	 C2maJLDqT82Ejfg46oAxawtHX0HsBt7k5rjh03/QKTFPvKVkDGGK+vkbfsl4jmC6QfQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291559;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=kZT9RBUtgNcw5MbBACnD2Cl4lr8tfh6GYgkMcsC7DmI=;
+	b=YM53US3GarrWW4SMQSAzLo4LOZ89DfHZLICeE9Vp6DlcLPwBtvAIQo52BTTdfNlfhESB
+	 dSt/IqtAxjI+M80ggV809vvTbG7zKFH5MVzHgdG/xyVK5a16R4hhiMs8p4+CtEJ7/eVS/
+	 6cpBnczycXUC9roZsGhWdkBDo5VtyCzjFw3nh8paatyoLMDqwvGSSN8PSW7oWbI/cPfRg
+	 0+9eQl+hduG/SbHYYl/ptn3zEhdVvApAF1zUajfowLoSWRMlUprV3kWotRaU+wNZSkeP1
+	 0eov/MDgIJ895ZhY2OV1/sc3gdp6x+gxHh26TQBI7ZbhijQgVjuUyZcxJkWouPoHqOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PkXavs0U;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.53
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010053.outbound.protection.outlook.com [52.101.46.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCB1606A330
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 09:49:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FCB1606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDE2606A32C;
+	Thu,  3 Dec 2026 09:52:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFDE2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OQ4kdbvS
-Received: by mail-pj2-f10.google.com with SMTP id d9443c01a7336-2effa00323fso56318485ad.1
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 01:49:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796291374; x=1796896174; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yQthc2JFTgxojfnVSiPP5eVYZb0zkbh5M1chqpMV82E=;
-        b=OQ4kdbvSmdxW5v9vH82m9G0CnOZF205uG68Pd+eijbhMkdKkl8oo9CEm1/0UCGTD4Z
-         7aUcGb8GkbLg0UM+ne25Dmdr1Hbjw0NJd4yX4UZ59iFXOcLXeBNKSCk5t3ipibQCaQVP
-         LUMAhVrbq9eIR9ilcWK5Ml+lwbb3193tRX6edksD2cZ3/u85mJ/LSjHKMfM8d6TpZieE
-         lJLoDuHcy/uDl5JTZJ1PaHnCguNBrNSAeTu38F1KHiN/9bkhaP4bFius6Nfx/ssKdNIA
-         YdmtQbjxtgwqxbe0WBLtqI4mwi7yM9rby8vubxhxaxDTKfT0A/8wAQuroviXNnuagwEB
-         Z9iA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796291374; x=1796896174;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yQthc2JFTgxojfnVSiPP5eVYZb0zkbh5M1chqpMV82E=;
-        b=h3Uq0E5ve+icPRYl7/7MheI7lQZypDzcIXgqYHf46Oh3aHqIf3BQGzr385ztH4tXe7
-         S2Y2McPnjcYk+fcFMGtbTxjFVgHN6HsVeRZGZmLIl5kzg2W3zwAe1XOLAqUVfWqq1YzW
-         NDpwgTUYtWBQmy8+JxXG5ZlOaClJkaDvZO/loRjKPwiAo10ycTYECxOLS1hUuOA7X9fB
-         F+pjNI4iVIWM5y6V2RyDsSqkx8UJsTy3oFJFdNVUNT5+1w8tlB4nUIj06RfqQkJlJIKo
-         CEq2P7ajdKsAluy+AqA13qbSmTH440v964A1cnjNz30RyKfHt1KczDgrw1UJGIul063p
-         aSmA==
-X-Forwarded-Encrypted: i=1; AL+hErEeiB5pHzf08614UPs3Gto+JzwpISxqqBRbPOp6iCn3kyFtlRs69FIjvj8sntrYDfR3Xtz1bFAniMLQ@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ugPU0xJoau55URAdnf0olrmCoMuyLdP6HroAORjNPUzmTZ63b
-	YyLXZt8vCvHSmOQ+BPIm4nZe3kSK4FZP5QIjMS6hJz025KPrkxUMilxU
-X-Gm-Gg: AZFdTZdeF1o/EozRKy6kUj+R7IqDX/UTLNBqyoQ9MdgkoXsvhgHGTZEvcLP/LB81RUf
-	BSUXf8Bl/HyCBTxRvsEMPEP5h8/3JK7dp6AaPdIRCGBi2+tOddM5aCwIkqhoyQ0fHd0TwUrB/hF
-	p6Va6MCFNN31Cn/hVOSBfEcHHKlfhOJQbP/wiWkZV6YIk1XrL8wi0er+kk18zGbdEIZAaHyexlg
-	qMMS90bJb3rBm5ZGTN3CJqP8qu0rIxz0XXLF8X7HqvRLcQs132u9E6BhcVg1uvXcdddt0Oc7Ekf
-	oyJ4XCjy0OqVRBtN4lQ8Nn/0HyTDpCLlFvmLHMQKAtzitTf/buWaPvyKbQW8cZrDnCxAuFIUAHh
-	LUxjtWFIQvP6leYpLtZKIzbqBRJmGdJXXa3jvCrlhBSjymB/CKJX8YsWOUUEgTjf6HGn5982Hwu
-	5ZVB/PbjUdgk6RdItyKS/09H4QnXqjEGQjBGXqdrosI670vchcbXabzkI1bdmlP5yr+9TnLjaDK
-	PARPwk/dvHzowFV33ZoniDsayQKdK5h4Kgbj9lbuUlzE17V+VJ7L8OCSKLkzkhDeqWUqJBohTn/
-	vCmT8P39bzH6KS90K5KGaHdFRpSFFyMpPtxYw0TuPNHH9/4T
-X-Received: by 2002:a17:903:987:b0:2f1:7311:e4bc with SMTP id d9443c01a7336-2f17311e633mr58757725ad.18.1796291374219;
-        Thu, 03 Dec 2026 01:49:34 -0800 (PST)
-Received: from PC-Lenovo ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f15f6c27cfsm47337065ad.35.2026.12.03.01.49.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 01:49:33 -0800 (PST)
-Date: Thu, 3 Dec 2026 17:48:52 +0800
-From: Wandun Chen <chenwandun1@gmail.com>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
-	chenhuacai@kernel.org, kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au, 
-	npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com, 
-	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, 
-	hpa@zytor.com, robh@kernel.org, saravanak@kernel.org, akpm@linux-foundation.org, 
-	baoquan.he@linux.dev, rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org, 
-	ben@cressey.dev, leitao@debian.org, mpilaniy@redhat.com, yeoreum.yun@arm.com, 
-	coiby.xu@gmail.com, Yeking@red54.com, prudo@redhat.com, bradley.morgan@linux.dev, 
-	sourabhjain@linux.ibm.com, blum@kernel.org, hbathini@linux.ibm.com, qirui.001@bytedance.com, 
-	hui.wang@canonical.com, sohammetha01@gmail.com, guoren@kernel.org, gaohan@iscas.ac.cn, 
-	ionut.nechita@windriver.com, vishal.l.verma@intel.com, seanjc@google.com, ardb@kernel.org, 
-	arnd@arndb.de, tzimmermann@suse.de, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	mhklinux@outlook.com, piliu@redhat.com, shradhagupta@linux.microsoft.com, 
-	thuth@redhat.com, ebiggers@kernel.org, me@linux.beauty, mclapinski@google.com, 
-	graf@amazon.com, tangyouling@kylinos.cn, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	kexec@lists.infradead.org
-Subject: Re: [PATCH v9 02/11] kexec: Add helpers to load the elf core header,
- initrd and FDT
-Message-ID: <6qertvtuc6g7lx2f2r4pmvivbhw6m3orwlg5m6k3kr3kshzaqy@w33lihepgyhd>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-3-ruanjinjie@huawei.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PkXavs0U
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vShez8OJo7jE4+78WL/WLBhSGNnBthgFpAei+USxzzA6clzMUDaoamzynIvGQ6QmsDmJVXsL8TNV7uCrZX4OpxzUbsA/1eZ5mQUG42B5pUGauyQfpEiROTWhbfYb9rG4sIIxlLRebDFDCeVQBEFAWSmHD8mtdHUw7zzI5AywFPlcSDGtf1YbsmNJDfkOgXypORDxe69AG+fwuYNqxOCvT8EQ1iH7llqbdYhMy1A3TLYoJl5bspWQm90tR7YgHvrEDV/xoBrW/qGzh0NerMYFsOFG3n8bLgZFxwvpOX5EiSO1sRvHQdQ/XFhBedTKaTws723+dX0sihFw6OdHDlWHUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kZT9RBUtgNcw5MbBACnD2Cl4lr8tfh6GYgkMcsC7DmI=;
+ b=Vhu/pP92nAosUoxJofpSA5reM8dmFiBxEUhZ0qrTf89sPRUVW0/MLG3ft5/sgxJPQeQHOvCr6cL7xWR8VVVx6gFwuFTP+KXCeVtaoqYYbbILz575uX71Jjk+Zua0OgOb3MtotLvvBWs+TQyfZzY6g0o2Nwt5SoipxAo8O132en5HeZHOvoAmm/uIP/Iv0ar/2IUOJwPSub1BDn1Btb6vDu1zAXiLg7pzsodB2BDnkuhAjAzkAvj2MzNnP8sAnAInp2ti/2KVAexEmCNkVeabwXwtO/Z+u2qkqAYYCo09f9/B3yiU+za08qjRKFR2agKtflQXNpZ+LSWCRPFVzYp4xQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kZT9RBUtgNcw5MbBACnD2Cl4lr8tfh6GYgkMcsC7DmI=;
+ b=PkXavs0Uqfydtgp51yqbVHCRzerB2McSg4YWZSDS4qW8aoP+pn78OTqwz/EZ8lo19oAtP303myuVohopxyokS1p4dEQyQESZiv71s57C/M6LpNL/QUqIOXwE59WQexevE7pA+vFExPyKE/J8gLGxdZTLphPQ1w1ueL3W8KtsuesGq+LXd2nI0k+QbvvRpfTWsPZwkVWpYSqkDbzaKsrwZ+TJqsh6Xvf6vcMTDR4XI1f8LB9ONf/788ClbUrnpNS4U0jy9iY5LlkXtCP8fQfE7ALFKfH4filzy6zfw/kpM6nEn4JYERQ//afVYFUNWnIE9YtXSMtib22GSqhjTcZAmA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from PH8PR12MB7110.namprd12.prod.outlook.com (2603:10b6:510:22e::11)
+ by LV8PR12MB9406.namprd12.prod.outlook.com (2603:10b6:408:20b::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 09:52:33 +0000
+Received: from PH8PR12MB7110.namprd12.prod.outlook.com
+ ([fe80::736a:e1be:ec64:5740]) by PH8PR12MB7110.namprd12.prod.outlook.com
+ ([fe80::736a:e1be:ec64:5740%6]) with mapi id 15.21.0662.004; Thu, 3 Dec 2026
+ 09:52:33 +0000
+Message-ID: <303587c6-f2c1-4e38-882a-1299de64f92c@nvidia.com>
+Date: Thu, 3 Dec 2026 09:52:27 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/3] Add Tegra268 pinmux support
+To: Prateek Agarwal <praagarwal@nvidia.com>, Linus Walleij
+ <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Thierry Reding <thierry.reding@kernel.org>
+Cc: Prathamesh Shete <pshete@nvidia.com>, linux-gpio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-tegra@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261119065249.2425224-1-praagarwal@nvidia.com>
+From: Jon Hunter <jonathanh@nvidia.com>
+Content-Language: en-US
+In-Reply-To: <20261119065249.2425224-1-praagarwal@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0406.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:d0::11) To PH8PR12MB7110.namprd12.prod.outlook.com
+ (2603:10b6:510:22e::11)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,201 +102,114 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127100925.3019877-3-ruanjinjie@huawei.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH8PR12MB7110:EE_|LV8PR12MB9406:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5928f151-bd99-42b2-e7d3-08df51232725
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|10070799003|366016|376014|1800799024|11063799006|6133799003|22082099003|18002099003|261022105027099003|10067099003|56012099006|261026121527099003|261102123227099003|261021121427099003|261026140227099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	h1ZnFl57wCpk3GyU/PHSwQknd8gucWgMwecr13agGcrdadWP+RrY7/7zujANXsmtTPaOlo9SVsiUVwrccGXoqLfbkA4qGvQG3wAcRHKRo23LcbvN6eQbq/smkC+EJlGqcUFK1HsDR8sQSEj3QjorZK5dSC97tE8DxZgKtiI2Ywe9rPbN5XkMIiFSXu5CO5KD7ItBDmgji6T0UvyiLATsGhOamChhsnxa4iEL/QbZvhk22a/AXoMwZlE4Zv3b6k7ATKbaudYZU8P2MjZjItqFkRqXdByvQxr1blrTYP4pA3MoKexIf5SKJsYBTLy/IkUCexYSkNK22/J/TyUnGoQoUE4vBg4gWChkbUYBUmc6OBABFg6KVwXK7otuY2oqM8jfxquaKqZqlOChO8M3FvelQG4EogonPHkWjs0F2PZAEJ0HEUAbfoPZyIquDmRkhmjz0WvKTM3OZ1buOAB0ID1eSL36npC0GL+2A0cQP9D5nxSIkxSQaUhGQ7nkan4OsQQBxRULN21JQI8hspXtl41aVOtfHEwjGRHV73KQ2a/aggdKRe4VqZMubCSn6jscRg4MOZ3lKdx1JObW/i3t/Vb0UMOCK30njWzHqAucMxkzzA05h/Vsz+aWdowq4OExuIFazoLQ6b71Kf9el1fbsvSIA1Au7HMu/zw5mO2NsUXhEXM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH8PR12MB7110.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(366016)(376014)(1800799024)(11063799006)(6133799003)(22082099003)(18002099003)(261022105027099003)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261021121427099003)(261026140227099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZFR2ZHRjY1FoenFEaEJyeERMaTROMnVCK2ZiV05hOE5POFFjVm1MZjJxWXpy?=
+ =?utf-8?B?cTFXTWtYOGFMZVBtYzR0eCtGdnlCbTJIRmlOaWUxN0FJcllBWDZHeG1rZFBm?=
+ =?utf-8?B?dGFxZ1N3L2Mvd1lRWHhYcVJEVDk3V2lpT2s3MjNwRmpPMHdHcmtlKzNMZnRv?=
+ =?utf-8?B?SkJaaTJIREtaTU00NW9DWkpqRU9FV0sxZkdwRmdyeHo3S3l5RWl2Y0tUajhR?=
+ =?utf-8?B?ZlI2Z3dtZXJYNjNLbUVWb1hWVGdaZWNSVTRyWWw4c204bEJWSytuN2FYOU1q?=
+ =?utf-8?B?ZnZxZTk1LzdMZDkwVEM5YVBDZFBDVi9LVTFpMHJWKzQyWVVUUllOSzNZbXor?=
+ =?utf-8?B?d2V2QStsOE1NV1oyS2Z1K2RCMU42eXNIMkJZanRta290Z3hiN0k1b08vTis2?=
+ =?utf-8?B?NUU1U1FrZE1CbVFnNG9JMDZDakRRRGF0M1I0bXNYTEhuV3ZYd0xZS2J4R1dT?=
+ =?utf-8?B?cHVoT0hHbWhGUm5QdUR3M2FHZm13SmMvWEhEdmdyQ01hamRxNnVmR1NnN2U0?=
+ =?utf-8?B?QjV4NDZsU1pvUWFQczl0em9pVkZpTS9QMTdzQkdKb2pXRWVoOE1kdTRIcWQz?=
+ =?utf-8?B?emZmMm5peDhKYnBZbzdSVk80K3JGdWhTSnVxL3Z2WDE5bkZEQWdMWGhST0U4?=
+ =?utf-8?B?UkhPSlI4VkxzcGR5cGxCdFJmUW5UYnlLSW1YdXk3bnNZcFp0SnB6SDNRYTFO?=
+ =?utf-8?B?blo3cU5JRHRrRzg4bDViblMrUHJuQy9MdFYyb1lZRnhZeW1jWVp5NnQzTEVS?=
+ =?utf-8?B?UXlHY2d4OEg5cFdHNVZ3blhNYi9rZ0FkV0V2K2pKZmZaRlNoYnhYVEVVVlVF?=
+ =?utf-8?B?V1JEMGZlRGVzU3RPVHEwM0VxZ1ZRSlZuRm1WMTllb0I5a0lKOW9uMVVPRUJY?=
+ =?utf-8?B?TWFzdytMTWV0WThZN0ZoL3MyOThSQkFDV2U1eVNKKzY0clhhem5vcW1zSVJ2?=
+ =?utf-8?B?YzkzWHIxTldvYWVpOUJHZjdnbXN2VmF4ZFJtazNYd1J5dEFmZjhSVWNwZGVK?=
+ =?utf-8?B?clNJejNsem1TaVY0NHNIVGRVeU9acWFpRjVuSVNxSTBBaWgxWWE3M095eHda?=
+ =?utf-8?B?ZFA2QUdBcEJhdG5mdnprSDBjK0tZM2pScFluMHc4b0FNVFczcHdXaG12UkNO?=
+ =?utf-8?B?NjB0UitaUWZBQjhDN2o0dlZtbVNIZjgxaGpHZGxOUm9rVzVlQndTNS9KeHFi?=
+ =?utf-8?B?NDluYVgrbzA4SzdNeFdBdDExTWRQRzZ2WUNJWmdsU0h5WUhQNUpwbUJZRFly?=
+ =?utf-8?B?UVdKcU5SSDNtcG9DVnpMOU9kTEhRbEZjL2hERlVhYW5NWWp6ZVFvdkJCb05a?=
+ =?utf-8?B?bFUwR2JoQjBhNnlwaHg4VGVNVWs0cTZtUTFGNUNzUkVKOXBTTlBJY2FaME9i?=
+ =?utf-8?B?U1lCQlo4M1M3M2ZBTCs2Z0hDN1lVcXBpRExSdzUrZ01JTklSZXI1dERRNUE3?=
+ =?utf-8?B?Z2JtM1F6c1lKUWZveE9rZG5aOTNXSGdyTGhLbE9nbzFTazRUVEE3Wm9zcmRF?=
+ =?utf-8?B?RngxVzh2aW5rWjgyZ0hOVU91NHBESStMY1RVcUUvbWYvbExVUmRlcTJpUm9Z?=
+ =?utf-8?B?U1grRXJHdG9Ncmw1WmdwTi9scGpFTEhFbGlvWXd0QnYvYjUvK2UyWFRwY1N1?=
+ =?utf-8?B?NmdhMnZkeGpRZnBTK2dDdmhTeDdPYU56Z3hBN3dWdWFuOVFrbXZYalVSQ3B3?=
+ =?utf-8?B?UzlnOW1WTG5XRDQzem15M09Fb3VVbFkvazZtOSs4L1k3czlONDZWbldlTlhD?=
+ =?utf-8?B?V3lXTGxwTGEyMFdqcjNPU3B1V3Nhc2VzakQ1VDU0SGZUSUJ4SHZNVE9MTVpQ?=
+ =?utf-8?B?WUp0dUMxSWl0YW95UDJ3TjBibXlPdEtyWXloUjZoQTdBTkZtUGJ3eVdCR1lS?=
+ =?utf-8?B?emtwMk1GSU4xeGphT294OHFSbEZudGx0MmxtYnc5cm5SbmdXaEJYUmk4MXp1?=
+ =?utf-8?B?Y1pQVWQ5cGp4QjE3M0dmbDJ1b1dIakJnNERheGlMWWZmNmdrU2NZbFRVbzEr?=
+ =?utf-8?B?NFpWUyt0QmNTZ1pKZllKbjcwSS93OElWOXZTNFRpbnNCVExMK05yZVZHMlQ3?=
+ =?utf-8?B?SG80ekgxQnpuamJDZGR4eHdGNjVqcURtbklRMmlVVUQ4SFVOZGd1N3oxU2J1?=
+ =?utf-8?B?dHFCOC90ZEdPbkhFZ1RBSkNuWVNXTk5nQ0JVYUZXNnJBcjFvK0lFQ2gwbCsr?=
+ =?utf-8?B?bWVpRTQ4d2NlNWtHQWtMYmR2Rko0UXlpS1llUE5CZ0FGUmtndkZncUgySFF5?=
+ =?utf-8?B?OHFXaHRjN0xPWlBVSkxhOVVyL2xrR3hjblFqMFQ3UXpPZTJLWHJGSCtGeDdj?=
+ =?utf-8?B?KzNLZWR3eWVKQ2U5TDNPcXRuaC9qOE9lcnN0a2VUZTNtWGgwWW5ramZVc1NJ?=
+ =?utf-8?Q?BjSAmgNL5KIu7hzzA+ydEaTrnUri3O/SSKPkIX6UCRsoW?=
+X-MS-Exchange-AntiSpam-MessageData-1: P7DgnpEqsPSugA==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5928f151-bd99-42b2-e7d3-08df51232725
+X-MS-Exchange-CrossTenant-AuthSource: PH8PR12MB7110.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 09:52:33.3551
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: GA9Fo+SR+Nw8vHqkQJOE1advWynrJ+xkBMO7ygqBjtQaki9gWsmpM5zb8oR3TlPR7ZhkraY0wV+5kZgSfxsc+Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9406
 
-On Fri, Nov 27, 2026 at 06:09:16PM +0800, Jinjie Ruan wrote:
-> arm64, LoongArch and RISC-V load the kdump kernel's elf core header and
-> initrd by hand, and arm64 and RISC-V also build the device tree for the
-> kexec kernel and place it as a segment.  Add helpers for them so that
-> every architecture keeps its own placement policy, which the caller
-> puts into the kexec_buf:
-> 
-> - kexec_prepare_elf_core_header() builds the header once per image and
->   returns the number of memory ranges, which x86 needs to size its
->   crash hotplug reservation.
-> 
-> - kexec_add_elf_core_header() places the prepared header as a segment.
->   The caller provides the kexec_buf with its placement policy and the
->   size to reserve: x86 and powerpc put their crash hotplug reservation
->   there, the other architectures the header size.
-> 
-> - kexec_add_initrd() places the initrd from the image.
-> 
-> - of_kexec_add_fdt() builds the device tree for the kexec kernel, packs
->   it and places it.
-> 
-> Cc: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Baoquan He <baoquan.he@linux.dev>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Suggested-by: Mike Rapoport <rppt@kernel.org>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> ---
->  drivers/of/kexec.c    | 35 +++++++++++++++++++++++++
->  include/linux/kexec.h |  6 +++++
->  include/linux/of.h    |  4 +++
->  kernel/kexec_file.c   | 60 +++++++++++++++++++++++++++++++++++++++++++
->  4 files changed, 105 insertions(+)
-> 
-> diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
-> index bb4e0d9bfd38..a6f07c33fc40 100644
-> --- a/drivers/of/kexec.c
-> +++ b/drivers/of/kexec.c
-> @@ -533,3 +533,38 @@ void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
->  
->  	return fdt;
->  }
-> +
-> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
-> +		     unsigned long initrd_load_addr, const char *cmdline,
-> +		     void **fdt)
-> +{
-> +	void *new_fdt;
-> +	int ret;
-> +
-> +	new_fdt = of_kexec_alloc_and_setup_fdt(image, initrd_load_addr,
-> +					       image->initrd_buf_len,
-> +					       cmdline, 0);
-> +	if (!new_fdt) {
-> +		pr_err("Preparing for new dtb failed\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	fdt_pack(new_fdt);
-> +
-> +	kbuf->buffer = new_fdt;
-> +	kbuf->bufsz = kbuf->memsz = fdt_totalsize(new_fdt);
-> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
-> +
-> +	ret = kexec_add_buffer(kbuf);
-> +	if (ret) {
-> +		kvfree(new_fdt);
-> +		return ret;
-> +	}
-> +
-> +	*fdt = new_fdt;
-> +
-> +	kexec_dprintk("Loaded dtb at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
-> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
-> +
-> +	return 0;
-> +}
-> diff --git a/include/linux/kexec.h b/include/linux/kexec.h
-> index bac11e940e74..491046a90ffa 100644
-> --- a/include/linux/kexec.h
-> +++ b/include/linux/kexec.h
-> @@ -258,6 +258,12 @@ int kexec_kernel_verify_pe_sig(const char *kernel, unsigned long kernel_len);
->  
->  extern int kexec_add_buffer(struct kexec_buf *kbuf);
->  int kexec_locate_mem_hole(struct kexec_buf *kbuf);
-> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf);
-> +#ifdef CONFIG_CRASH_DUMP
-> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
-> +				  unsigned long *nr_ranges);
-> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf);
-> +#endif
->  
->  #ifndef arch_kexec_apply_relocations_add
->  /*
-> diff --git a/include/linux/of.h b/include/linux/of.h
-> index 44d83133a65a..5934097e7a21 100644
-> --- a/include/linux/of.h
-> +++ b/include/linux/of.h
-> @@ -480,10 +480,14 @@ int of_map_msi_id(const struct device_node *np, u32 id,
->  phys_addr_t of_dma_get_max_cpu_address(struct device_node *np);
->  
->  struct kimage;
-> +struct kexec_buf;
->  void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
->  				   unsigned long initrd_load_addr,
->  				   unsigned long initrd_len,
->  				   const char *cmdline, size_t extra_fdt_size);
-> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
-> +		     unsigned long initrd_load_addr, const char *cmdline,
-> +		     void **fdt);
->  #else /* CONFIG_OF */
->  
->  static inline void of_core_init(void)
-> diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
-> index 1f128c6e6fa3..66f389346c2b 100644
-> --- a/kernel/kexec_file.c
-> +++ b/kernel/kexec_file.c
-> @@ -109,6 +109,66 @@ static void kexec_free_elf_headers(struct kimage *image)
->  	image->elf_headers_sz = 0;
->  }
->  
-> +#ifdef CONFIG_CRASH_DUMP
-> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
-> +				  unsigned long *nr_ranges)
-> +{
-> +	int ret;
-> +
-> +	/*
-> +	 * The header does not depend on where the segments are placed, so
-> +	 * the loaders' placement retries can reuse the same build.
-> +	 */
-> +	if (image->elf_headers)
-> +		return 0;
 
-The header is now built only at the first attempt and reused afterwards,
-if new memory is hotplugged after that build, the reused header would miss
-the newly added memory and the resulting vmcore would not cover it, is that
-right?
-
-Thanks,
-Wandun
-> +
-> +	ret = crash_prepare_headers(need_kernel_map, &image->elf_headers,
-> +				    &image->elf_headers_sz, nr_ranges);
-> +	if (ret)
-> +		pr_err("Preparing elf core header failed\n");
-> +
-> +	return ret;
-> +}
-> +
-> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf)
-> +{
-> +	int ret;
-> +
-> +	kbuf->buffer = image->elf_headers;
-> +	kbuf->bufsz = image->elf_headers_sz;
-> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
-> +
-> +	ret = kexec_add_buffer(kbuf);
-> +	if (ret)
-> +		return ret;
-> +
-> +	image->elf_load_addr = kbuf->mem;
-> +
-> +	kexec_dprintk("Loaded elf core header at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
-> +		      image->elf_load_addr, kbuf->bufsz, kbuf->memsz);
-> +
-> +	return 0;
-> +}
-> +#endif /* CONFIG_CRASH_DUMP */
-> +
-> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf)
-> +{
-> +	int ret;
-> +
-> +	kbuf->buffer = image->initrd_buf;
-> +	kbuf->bufsz = kbuf->memsz = image->initrd_buf_len;
-> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
-> +
-> +	ret = kexec_add_buffer(kbuf);
-> +	if (ret)
-> +		return ret;
-> +
-> +	kexec_dprintk("Loaded initrd at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
-> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
-> +
-> +	return 0;
-> +}
-> +
->  /*
->   * Free up memory used by kernel, initrd, and command line. This is temporary
->   * memory allocation which is not needed any more after these buffers have
-> -- 
-> 2.34.1
+On 19/11/2026 06:52, Prateek Agarwal wrote:
+> This series adds pinctrl support for the three pin controllers (MAIN, UPHY
+> and AON) found on Tegra268. The pin, function and pin group data is
+> self-contained in the new driver.
 > 
+> Patch 1 adds the ARCH_TEGRA_268_SOC Kconfig symbol. This symbol gates the
+> Tegra268 specific support code, and PINCTRL_TEGRA268 in patch 3 uses it as
+> its default. It is kept as a separate patch because drivers/soc/tegra is
+> merged through the Tegra tree rather than the pinctrl tree.
+> 
+> Patch 2 documents the three compatible strings and describes the pins and
+> functions they provide. Patch 3 adds the driver and the PINCTRL_TEGRA268
+> Kconfig symbol.
+> 
+> Patches 2 and 3 build without patch 1. PINCTRL_TEGRA268 only references
+> ARCH_TEGRA_268_SOC in a "default m if" expression, and Kconfig treats an
+> unknown symbol in that position as false, so the driver simply defaults to
+> off if patch 1 is not present. Patches 2 and 3 can therefore be applied to
+> the pinctrl tree independently of patch 1, and no temporary build break
+> occurs if the trees are merged in either order.
+> 
+> There is no Tegra268 device tree in the tree yet. The device tree nodes for
+> these controllers will be posted together with the Tegra268 device tree
+> once that work is ready. If it is preferred that the bindings land
+> alongside their first consumer instead, patch 2 can be held back and
+> reposted with the device tree.
+
+...
+
+> Prathamesh Shete (3):
+>   soc/tegra: Add Tegra268 Kconfig symbol
+>   dt-bindings: pinctrl: Document Tegra268 pin controllers
+>   pinctrl: tegra: Add support for Tegra268
+
+For the series ...
+
+Reviewed-by: Jon Hunter <jonathanh@nvidia.com>
+
+Thanks!
+Jon
+
+-- 
+nvpublic
+
