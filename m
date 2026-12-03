@@ -1,70 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313386;
-	b=pn1UUkB7vn6FyfG9X18KhPIF+i2DJVn857zNuEGEPM/owS1oWgjlc3FC1PMPHw2gF/Z8
-	 Xy0Fp+EAzeEWUOGWhOlrgSqWi/R+FN3eNiZJLc9OT+aEk0lgJYC2iG8QsLNhdKAduGOhF
-	 tbtsrXkyIoQauWZNSEUDrDYVReMEHoUywg0+CvVLoJjYG18Af25Y+XUFGyKsA3lwpvMfy
-	 Z7FL5Wb63O4PhzScZEPfRYt/a5wGAcpo+PbGTXKTgtQNG9NXkgCXpqQS88t+w4etCynYY
-	 2uJ+FqiuWyWZczrSLzZa/lLDOKoSgqi79wq5fY4bqqeV/HuxsILYzS1b5RCSgIN6etw==
+	t=1796313453;
+	b=ploWRUjXTn2SiI6vzO9/87f51/KkDnSCnsX0NYc4cxGtnac6+YFeYjcl9bl9/y4tIFdf
+	 UQOMtTAXFzGW9ZjxYynAP7GJC5HSJpuN4xK/KO4aQYMVZQ+BUtZqfUb1gS05XHLWy0z/d
+	 9mb+qTwD1t5ktVfvRO5MmEMOl+YlTIej6A/OHTj8oapASdrvnMlVgsMzRRT+FIz+iCN5X
+	 +c7QNPdjBYdgU5V6FZ1tCK0KyDIgzy6xa/hdfajeWvtTOXT21RGFCU/7hyULGSGuDqfQU
+	 fuz7ri6Md2tGYGRjlNoW893XNlUSH+LFo1sDZovYQgWsiCcrWwgiTl1JOHpZ9KUr8/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313386;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=pPw6g/8h6arc5BoN3cJw8v+KXcb5/poNv1IGGwNvLNM=;
-	b=whNpwk6xktVSCHMYt0CdzIU02oAOrdlLaA3clW0X5uUQTjuM7MgtfjincvMIf4zZ+BYJ
-	 o4RsGxXMdaQ1JKDhQjgyEfBatd1g2q7eUBaXg2oQZWW1CNmnVM/oD//ydi9hEBx6PDtgy
-	 tCY4lzwEH+6v8mJQULojKldCbw5KGgmbP6niH/F0MmPQQT7zR7GIL0BjLY664OdV3MbFc
-	 M44nLX8R0D4yRJOfqN3PY72ph4yA25C/yDlFQyhXJ10yxTtLuPArLK77ea1ha7CIslu99
-	 6eVBZyVv2RD8T5lMQLHO+YWWdFC5D5OTEsgjCe6LhumrlQJmS6wBa7gKGsKAYVMuYYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313453;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fcHKEpQ8d/bE82uNf/B3T/xARUwqZyVhLdS8EbRnxJc=;
+	b=nNrKW0ZeQ9kDMQc0DwpbClLVDTbvDVJ81HxCmcVJ9axX12Zs1KRL/Uzd7qTd+SegGMPO
+	 ajsjvT7Ybw8dxPRz8ue2+TZe9tCwCEYfK4dWIH+TwK/sJeTa0EYhGPos2fqntqOGqq+Qz
+	 MsaBpYsfpAShsDaonCwQql/X88Ax5KCuKlr9VgAYx0Zxq4uNeGm+pQjoZ3MxcKos1z8Sh
+	 6um1Tu1Fj9QRlgSda6jgZdYRCXoD6wyuVOxtcrFBShHdxMankvkmx5Be16S53VuUXO6ak
+	 leZ8n97OOagsyYb+taj5yWmZyhAt0gzVSbBJFh7seRoZsyZ1WThyeccZmJJOtsVHmVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="tfLui/El";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZMvIkniB;
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C1F8606A32C
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:56:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C1F8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58108606A32C
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58108606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tfLui/El
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 8AFDF1A191C;
-	Thu,  3 Dec 2026 15:56:23 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 47164604C0;
-	Thu,  3 Dec 2026 15:56:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D699111EA1873;
-	Thu, 03 Dec 2026 16:56:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796313378; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=pPw6g/8h6arc5BoN3cJw8v+KXcb5/poNv1IGGwNvLNM=;
-	b=tfLui/Ell+LgHnJSsYzMfSkXI0yn2MQkdPq82PeCiCkydVvIa3H2fM2ptN7kvmkGMHg6o0
-	mvJH7M2rEAvtmDdoW1ZkLK2ux7XcUjI9vc5ZRBUArV1xBTbNaj3YYrOSjWq2OTX9WpTala
-	Daii/oc0TSQunJXVzTWxJPndbgMWh586nkOP0gsZFF2Dq28o1Iv5Gzit8zkgXiW8T0HxsR
-	H2ZWdtRwIJ5+sG4oUg9xQTgfoWTsWlRik+QVslIxV7MRK3G8TmeYDBtE3gHDEU7aXNB8mt
-	XTypfrKXv1RcyyUDtxDoDU6IlxNyYlCeTXDcjLWK4QBDsxM4FTZEX89gbZ45/w==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v2 18/22] phy: cadence-torrent: allow config on an
- already-configured DP link
-Date: Thu, 03 Dec 2026 16:56:15 +0100
-Message-ID: <DAkQasmQTcaIDEGTabrLdA@bootlin.com>
-In-Reply-To: <sashiko-outbox-246108@kernel.org>
-References:
- <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-18-0b493387347b@bootlin.com>
- <sashiko-outbox-246108@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZMvIkniB
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so19506209a12.0
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 07:57:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796313451; x=1796918251; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fcHKEpQ8d/bE82uNf/B3T/xARUwqZyVhLdS8EbRnxJc=;
+        b=ZMvIkniBBgA66fKdyQ9z4Nwl5BD5PnAmfaidAEO2kZetCVGCQQO8imKIByX4AhZAIF
+         KkKHuXi/QYy+Zvjbzgj2Adhed+9x9jdkIeQD4FAvvERQr8NtbOKR9a60UZBMYcUVVZM4
+         U7FzdRpSyCyI2WTgCaZhf0KWvHnPrb53AD/EL5yemeZwL7/zrwxGfiZVbfJo7NPQLvvs
+         YaBkj0dwpDwU2Ma6Thtahm6dBBsh/oyBwLMZ2e7+sDkE21FNdUx898s3+kENr9p5YJQ9
+         X8YZEqJm6AtQaU2HTUGHGSE6FV+eFY2XtrhZUjaLhrbZ71P/oMRrRDw9Qx0G+C/oW3iF
+         feKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796313451; x=1796918251;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fcHKEpQ8d/bE82uNf/B3T/xARUwqZyVhLdS8EbRnxJc=;
+        b=zA1uGUcONjdvDSPQ5EElKLBwUnndJgSE86WdAyAFdYNcXSK2RgwYDBtvlbw4qe+EPe
+         I0Z7JECwRH2GxHa9JvII2Y8rdNjYcMuoFBHoB6YChCishLdjLqoUHnwlU2+gRq4+cmVP
+         Fb8kJL2mmmG9a1MOcDf+spLM8HRdj3uSgIvhzUhya+XSXC0iQ8uV7Bgkb0mylExmTmsX
+         mqiWU/jrkqNcvaSVRGHk7MU4m6DuOVDWMTLM8zffCcB5H0UeqaG3Hx5hjSHDYaOpnYpo
+         OK279U0gFJaNRfMkmkOGfcghRH9Klwg9VqoVLiesRNJrALJ17TlmSHJhJl0r/3lo7WvK
+         y5Eg==
+X-Forwarded-Encrypted: i=1; AL+hErFbsiVixwgj61kQ68HGfD5wzHtMvJxCD3gME+SuJnLiSQGD4tJD/HMM7HTkCIUqRrh2SgYniLtVkkcJ@vger.kernel.org
+X-Gm-Message-State: APuU4Z8z4T8ImnDpgxBN+4OLPBE9au2wuN5zl61HH17Wp79mxEYI6kK5
+	YFuiH3xCbf7Lg14lwbRJ66QPtP674S9pn9IO2v6jLnKOXcr/GjY89VZB
+X-Gm-Gg: AZFdTZfQujmJHbIBIOPSMgTVGazzJFgBZoYCtugHO2upIsz3Sa1FyLsZsPziVh3a81e
+	5jXpnUsY/UTg7celJuANbgabrpS9qVZvgpHLGLijn9a9Hlk01xqUFrFTOSw2qITDu4DSky2r18L
+	D7SaRn0NNvcl+wFZNKKDYwTzFZF5w006xXp7JfPwUWmTIa+Mox0nxYbEh+8m4oSvemmzDJT5wCd
+	SArzpCld0eaPWa3aBRf0MjAmnb9SZNTfltdlnpZmhYf3zrY8l3u0Nx50y41mWrdDJL0FEzQ2Kqx
+	9YMwRpqzsTNoOM78TvbcNB3saoig/gwxaOPk5tAb7p3ULRn/95297PG7143CZs9t4AAcdsP0PQ/
+	8JnlsKl+zON0IWUCxRJ0NxkEwH1VHAL/RD7skJRW8oCaPAMYv3hPOwbWdbUEdMfMBxfUV1ldYRZ
+	j8CqrLJf5OY6HtvXyVpSHe4yekRi4XSnATfAY1KeCjInbIv5kANobPtDWca0BkIHITN/LVpd+KV
+	NK9m6w8wU39u25Z2nhdBM3+msAD3zs5lZiWXpEGWjNAqh59AdtKqOT3cwMtlJVKgFIQQW6/lKG0
+	xKtwsfvnF+94dfkfyE0xTasyzQiXBkCS1I1GYEV9aPzLyiPS/3tMOaH4lhVEPM//v90MSnMKJE3
+	I149Um7TA8G+JoVrsMbdmloxe3EAM8gISO5Lk3e0BDSRq
+X-Received: by 2002:a05:6402:274d:b0:6ba:92c3:ff04 with SMTP id 4fb4d7f45d1cf-6ba92c40932mr26037226a12.26.1796313450601;
+        Thu, 03 Dec 2026 07:57:30 -0800 (PST)
+Received: from thinkpad16.ts.appmire.be ([94.110.48.221])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc65ddf159sm1896383a12.10.2026.12.03.07.57.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 07:57:29 -0800 (PST)
+From: Jeroen Trappers <jeroen.trappers@gmail.com>
+To: rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	sven@kernel.org,
+	j@jannau.net,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	neal@gompa.dev,
+	towinchenmi@gmail.com,
+	konradybcio@kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] Apple T7000 (A8) die temperature sensors and thermal zones
+Date: Thu,  3 Dec 2026 16:55:57 +0100
+Message-ID: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,166 +110,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wednesday, December 2, 2026 at 4:31=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] phy: cadence-torrent: NULL pointer dereference in
->   tp_dp_find_used_lanes()
-> - [High] phy: cadence-torrent: uninitialized dp_pll and ref_clk in
->   tp_phy_configure()
-> - [Medium] phy: cadence-torrent: link->num_lanes set to 0 in
->   tp_dp_find_used_lanes()
-> --
->=20
-> commit 26b8eac666ec602cc77dee851e18adb2e17e76e7
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: allow config on an already-configured DP link
->=20
-> This commit removes the early return for already-configured PHYs in
-> tp_phy_configure() and reads the active DisplayPort lane count from the
-> PHY_RESET register during probe when the PHY is already configured.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 3b4d52ee7a531..0cbbedeefd87a 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > @@ -1310,6 +1310,27 @@ static int tp_dp_verify_config(const struct tp_l=
-ink *link,
-> >  	return 0;
-> >  }
-> > =20
-> > +static void tp_dp_find_used_lanes(const struct tp_data *tp_data, struc=
-t tp_link *link)
-> > +{
-> > +	u32 mlane =3D link->mlane;
-> > +	u32 used_lanes_mask;
-> > +	u32 all_lane_mask;
-> > +	u32 value;
-> > +
-> > +	all_lane_mask =3D ((1U << link->max_lanes) - 1) << mlane;
-> > +	value =3D tp_reg_dptx_read(tp_data, PHY_RESET);
-> > +
-> > +	/* only keep the lanes not in reset */
-> > +	used_lanes_mask =3D value & all_lane_mask;
-> > +
-> > +	/* only keep the lanes with Tx differential output not into electrica=
-l idle */
-> > +	used_lanes_mask &=3D (~(value >> PMA_TX_ELEC_IDLE_SHIFT)) & all_lane_=
-mask;
-> > +
-> > +	/* update the number of used lanes */
-> > +	used_lanes_mask >>=3D mlane;
-> > +	link->num_lanes =3D __ffs(~used_lanes_mask);
-> > +}
->=20
-> [Severity: Medium]
-> Can tp_dp_find_used_lanes() overwrite link->num_lanes with 0 when all
-> DisplayPort lanes are held in reset or electrical idle at probe time?
+The Apple A8 has had no thermal zones in Linux: unlike Apple Silicon
+Macs it has no SMC doing thermal management in firmware, and on iOS the
+kernel reads the die sensors itself. With nothing reading them, the
+only protection is the hardware failsafe (SoCHOT) at 120 C.
 
-Yes it could, and this should not be an issue, except for the bug described
-below.
+This adds a binding and a driver for the A8's five die temperature
+sensors (two in the power manager, three in the CPU complex), and
+thermal zones in t7000.dtsi on three of them that throttle the CPUs
+from 70 C, with 90 C hot and 100 C critical.
 
-> In a multi-link setup where the bootloader only configured the non-DP lin=
-k,
-> tp_is_already_configured() still returns true because the shared
-> PHY_PMA_CMN_CTRL1 bit 0 is set, while the DP lanes in PHY_RESET have
-> used_lanes_mask =3D=3D 0 and __ffs(~used_lanes_mask) =3D=3D 0.  If the sy=
-stem
-> suspends and resumes before DP link training updates link->num_lanes,
-> tp_resume_noirq() -> tp_configure_links() loops over 0 .. link->num_lanes=
- - 1
-> and skips programming the per-lane PMA TX/RX CDB registers for the DP lin=
-k.
+The register interface is the one iOS drives (AppleT700XTempSensor):
+only 32-bit accesses, a freeze / read / restart of each sensor's
+accumulator, no writes to calibration, alarm or SoCHOT registers, and
+the per-sensor offsets from the tempsensor0..4 nodes of the iPhone 6
+device tree. The driver is adapted from Berkay Kösebay's out-of-tree
+A9 (S8003) driver for the same block. The A8X (t7001) has the same
+block; a compatible for it can follow once it is tested there.
 
-In v3 it will not skip programming the per-lane PMA TX/RX CDB registers for
-the DP link since max_lanes will be used instead of num_lanes.
-So this part of the issue will be fixed.
-=20
-> > @@ -1433,9 +1454,6 @@ static int tp_phy_configure(struct phy *phy, unio=
-n phy_configure_opts *opts)
-> > =20
-> >  	guard(mutex)(&tp_data->lock);
-> > =20
-> > -	if (tp_data->already_configured)
-> > -		return 0;
-> > -
-> >  	if (link->phy_type !=3D TYPE_DP)
-> >  		return -EINVAL;
->=20
-> [Severity: High]
-> Will tp_phy_configure() fail with -ETIMEDOUT when opts->dp.set_rate is set
-> on an already-configured PHY because tp_data->dp_pll and
-> tp_data->ref_clk_rate were never initialized?
+Testing, on an iPhone 6 (N61), with this driver byte-identical on a
+7.3-rc1 based kernel (the iPhone 6 port this work comes from), whose
+t7000.dtsi has the same sensor node and whose n61 zones use the same
+sensors and trips (plus a GPU cooling map for a GPU driver that is not
+upstream); the v7.4-rc5 tree itself was not booted:
+ - the used sensors (IDs 0, 1, 4) accumulate about 400 samples a
+   second; the unused TCC0 / TCC1 are left untouched; unbinding the
+   driver stops the used ones again;
+ - 37 / 38 / 40 C (SOC0 / SOC1 / CPU complex) idle after boot;
+ - two busy cores take the CPU complex sensor past 70 C within 10 s;
+   the zone steps the CPUs to 1128 MHz and holds 67-74 C, while the
+   power manager sensors stay at 55-61 C.
+On v7.4-rc5: W=1 / W=12 builds (arm64, and x86_64 with COMPILE_TEST),
+checkpatch --strict, dt_binding_check and CHECK_DTBS for every t7000
+board are clean.
 
-In v3 set_rate will be disabled if ref_clks_initialized is false because
-already_configured was true. This is technically impossible to configure
-the DP rate if the reference clock frequency is unknown.
-In practice U-boot does not configure the torrent PHY for DisplayPort link
-so already_configured is false in this case.
-=20
-> When tp_data->already_configured is true, cdns_torrent_phy_probe() skips
-> both tp_ref_clks_init() and tp_configure_links() (which calls
-> cdns_torrent_dp_get_pll()), leaving tp_data->dp_pll and
-> tp_data->ref_clk_rate at 0.  When tp_phy_configure() calls
-> tp_dp_set_rate() -> tp_dp_configure_rate(), pll_mask is 0 after the lanes
-> have already been put into POWERSTATE_A3:
->=20
-> drivers/phy/cadence/phy-cadence-torrent.c:tp_dp_configure_rate() {
-> 	...
-> 	pll_mask =3D tp_data->dp_pll;
-> 	...
-> 	tp_reg_clear_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
-> 	...
-> 	ret =3D read_poll_timeout(tp_reg_read, val, (val & (pll_mask << 2)) !=3D=
- 0, 0,
-> 				POLL_TIMEOUT_US, false, reg_base, PHY_PMA_CMN_CTRL2);
-> 	...
-> }
->=20
-> Because (val & (pll_mask << 2)) !=3D 0 is always false, tp_dp_configure_r=
-ate()
-> times out and leaves the DisplayPort lanes powered down.  Later in the
-> series, commit "phy: cadence-torrent: rewrite Torrent PHY driver" replaces
-> dp_pll with 1U << link->std_idx, but tp_ref_clks_init() and
-> tp_init_plls_data() are still skipped when tp_data->already_configured is
-> true, leaving pll->ref_clk_khz at 0 in tp_write_pll_regs().
->=20
-> [ ... ]
->=20
-> > @@ -2750,6 +2778,8 @@ static int cdns_torrent_phy_probe(struct platform=
-_device *pdev)
-> >  		ret =3D tp_ref_clks_init(tp_data);
-> >  		if (ret)
-> >  			goto cleanup;
-> > +	} else {
-> > +		tp_init_already_configured_links_opts(tp_data);
-> >  	}
-> > =20
-> >  	ret =3D tp_dp_reg_base_init(pdev, tp_data);
->=20
-> [Severity: High]
-> Does calling tp_init_already_configured_links_opts() before
-> tp_dp_reg_base_init() cause a NULL pointer dereference on tp_data->base?
->=20
-> When tp_data->already_configured is true and a TYPE_DP link is present,
-> tp_init_already_configured_links_opts() -> tp_dp_find_used_lanes() ->
-> tp_reg_dptx_read() reads from tp_data->base + PHY_RESET, but tp_data->base
-> is only ioremapped in tp_dp_reg_base_init() immediately afterwards.
+Tool use (Documentation/process/generated-content.rst): the series was
+written with an LLM coding assistant over a longer working session. It
+drafted the driver (adapting the A9 driver to the A8 offsets and the
+iOS register sequence), the binding, the device tree nodes and the
+changelogs, and ran the on-device register checks, thermal tests and
+build and schema checks under my direction; a separate LLM review pass
+found issues that were fixed before posting. I have reviewed the
+series and can answer for it.
 
-Yes it does... It will be fixed in v3
+Jeroen Trappers (3):
+  dt-bindings: thermal: Add Apple T7000 die temperature sensors
+  thermal/drivers/apple: Add T7000 (A8) on-die temperature sensor driver
+  arm64: dts: apple: t7000: Add die temperature sensors and thermal
+    zones
+
+ .../bindings/thermal/apple,t7000-thermal.yaml |  65 +++++
+ MAINTAINERS                                   |   8 +
+ arch/arm64/boot/dts/apple/t7000.dtsi          | 119 +++++++++
+ drivers/thermal/Kconfig                       |  13 +
+ drivers/thermal/Makefile                      |   1 +
+ drivers/thermal/apple_t7000_thermal.c         | 239 ++++++++++++++++++
+ 6 files changed, 445 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+ create mode 100644 drivers/thermal/apple_t7000_thermal.c
 
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.47.3
 
