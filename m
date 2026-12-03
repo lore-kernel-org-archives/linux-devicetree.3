@@ -1,135 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305680;
-	b=UnVj/d3jKipjJFc00SQr4cS0oeZcN0NLXyfouwCh9sC0q+QJCv0Dvr3e9ceWjb+FBwTN
-	 V8twUTG+ldR4if9nKjMuukcqHHU9O63MckhDG2+iyoncIleqI8xIjyRK4NRwI4SRbV2x5
-	 13YYGIvX3LH093yBWp/pK8At01D38oYTD79TQLsdYT836+vcl8RnwrF0Zwlj1rCvNVhVG
-	 hXhqGd5b7iBOlYaUMEUVghhrH1tvj36tynfZI5DCemnNQBuwbLegYSo9c1Zw1E1M7+gkW
-	 TKipbZO+g0N30RCgjVY/WKzVAQrepFPsZ7uAJ1JrgPe8F0G08HYuodaiiHHD6MW2mSQ==
+	t=1796305865;
+	b=doKRNMYeBBmTYIjt6LHoWCQQWysc3H/6sVSvy5kHvcg8/P02hbdD9Djv/CTtICoNklhJ
+	 BZFI7yFZ/Ujz9AFU3uiaeyhOpq5tvCQMf3kCI3uUL/b+fmCoUSwAZ8toTo1icstBQmskN
+	 Vz7EYabC1lKZwI9bzWz0DN9ztBYrLSYXYfLIKEBFVprrGa6LSKaW3+G9WUTiVElbwYPWk
+	 JiHoFkHDNMPLEj2NMYt+rSfmQYvYk4QpbPVuZ586uc+JdwJ3fJZxwD1oCG1BzOzS+YuvJ
+	 kJ1Igt/G0NeRFbjx8Mbr/Ob/qf9tPg+VjARRunFVvJ+ne+eS6rLD2xYndQrshs1uvzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305680;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
-	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
-	 X-Spam-Score;
-	bh=leYbV5o1ElDFCGQFnzT3yyXHQP0ZPRa/lQ/OltpRJKk=;
-	b=uB40hU3eHu9ROaBCM1PLs4KmOD+GHktOcT6lPkL00sEycH1Hjj40G/an63vknl95gM96
-	 Bzq7gLrYZrB2XnnQEQCVVxCpTFBq5zBJBqY3j8skBSB1Y4DD7hEqjqob6TWWfHxCtoOGr
-	 wYb9hViql6yptsRIz9HxrHhi/cTltlTWcQ2yyQe1ptJmkDYSTZsgihfy3USho0wv12rg0
-	 87ghmmoONz6/sL9EPYOdqUwhn0rxR4rzOIwGIY7j6bzRk38w+0HvW9yUs8b1Ml0TWx5yt
-	 Nwwdp8LEzLyRx4gsNbzjWYgI1qONT0AWLlMGelx2K4NhJJWzeLWhHZm2/T+MvRkUMew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305865;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Nyn79/zCgoY3Hr2jAyJlOcyLKXKBN1q9llASoNd5E30=;
+	b=bJWkJkrxQ4mSBjR+3tlXdcRwg4ZmYMdbMOb3CgM+KJ7oTNSQDsHnmFSAQu4edlytlICq
+	 4CNr9ce9xb5cO70QJWMiRHcFKLoFzLl7Gmama+QNDBhMMkq/QKtGhsnFMNjslslqjkMrs
+	 2CgsQCoUzDyAqMYIi4+R+zizDgWT/7jCUfIXI8bHnYIZZ4E63zibHzko+xTxWmERfq91G
+	 pCUonuipDxNXAJe/67foPZmzChH4gie40yW7Uo5VQqhFyjjaeknWCYaz4702OE8rqWF30
+	 sP6UBW6NpeUTHk9a+X5+owjGBfJ5RT03NEficWDmSe9Zk9RHsI15qGHvAiN+J2btt2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ZU6eOUL0;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="JJnP/ELC";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ZU6eOUL0;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="JJnP/ELC";
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsyOCYle;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C820C606A32F;
-	Thu,  3 Dec 2026 13:47:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C820C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E43606A322;
+	Thu,  3 Dec 2026 13:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ZU6eOUL0;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JJnP/ELC;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ZU6eOUL0;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JJnP/ELC
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 8136C5CE30;
-	Thu,  3 Dec 2026 13:47:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796305677; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=leYbV5o1ElDFCGQFnzT3yyXHQP0ZPRa/lQ/OltpRJKk=;
-	b=ZU6eOUL0EoVHWHtaXWwQlc6MNYT9oPJzEtLSIZIfjazl306k8rOtdulenbKdSfoqmpC9CB
-	kEyo2l0m273r3mW9pZXAVhjlqxQ3t5wX4ZFlnFEp4L7wka0wSDq3c4TmLIVMZ51AM1IofF
-	I+Xnw3QpjqDoZCtWMc9PbL6FJk0Qaow=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796305677;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=leYbV5o1ElDFCGQFnzT3yyXHQP0ZPRa/lQ/OltpRJKk=;
-	b=JJnP/ELCDZ27569vaX8VEdo6QUuRaLJY5qevLTiE5odkE/lHDLM6Y8rsSX3YqPz33s35x1
-	OK+cneJMYWHtzkCg==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=ZU6eOUL0;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="JJnP/ELC"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796305677; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=leYbV5o1ElDFCGQFnzT3yyXHQP0ZPRa/lQ/OltpRJKk=;
-	b=ZU6eOUL0EoVHWHtaXWwQlc6MNYT9oPJzEtLSIZIfjazl306k8rOtdulenbKdSfoqmpC9CB
-	kEyo2l0m273r3mW9pZXAVhjlqxQ3t5wX4ZFlnFEp4L7wka0wSDq3c4TmLIVMZ51AM1IofF
-	I+Xnw3QpjqDoZCtWMc9PbL6FJk0Qaow=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796305677;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=leYbV5o1ElDFCGQFnzT3yyXHQP0ZPRa/lQ/OltpRJKk=;
-	b=JJnP/ELCDZ27569vaX8VEdo6QUuRaLJY5qevLTiE5odkE/lHDLM6Y8rsSX3YqPz33s35x1
-	OK+cneJMYWHtzkCg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id DA4AF1348F;
-	Thu,  3 Dec 2026 13:47:56 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 6lsUKQxzEWuncQAAD6G6ig
-	(envelope-from <pvorel@suse.cz>); Thu, 03 Dec 2026 13:47:56 +0000
-From: Petr Vorel <pvorel@suse.cz>
-To: sreeshankar0910@gmail.com
-Cc: abelvesa@kernel.org,
-	amitk@kernel.org,
-	andersson@kernel.org,
-	bmasney+clk@redhat.com,
-	conor+dt@kernel.org,
-	daniel.lezcano@kernel.org,
-	devicetree@vger.kernel.org,
-	jbrunet+clk@baylibre.com,
-	konradybcio@kernel.org,
-	krzk+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux@gurudas.dev,
-	lukasz.luba@arm.com,
-	mani@kernel.org,
-	rafael@kernel.org,
-	robh@kernel.org,
-	robimarko@gmail.com,
-	rui.zhang@intel.com,
-	sboyd@kernel.org,
-	thara.gopinath@gmail.com,
-	viresh.kumar@linaro.org,
-	Petr Vorel <pvorel@suse.cz>
-Subject: [PATCH v17 8/8] arm64: dts: qcom: Add SM7250 devicetree file
-Date: Thu,  3 Dec 2026 14:47:36 +0100
-Message-ID: <20261203134736.254791-1-pvorel@suse.cz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-sm7250-v17-8-1477c54422e1@gmail.com>
-References: <20261201-sm7250-v17-8-1477c54422e1@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsyOCYle
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87FA51F000C1;
+	Thu,  3 Dec 2026 13:51:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796305865;
+	bh=Nyn79/zCgoY3Hr2jAyJlOcyLKXKBN1q9llASoNd5E30=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XsyOCYledZa7KaiosF4XHiD8amn302mX1543T1VFsuYUmBEJqZzLbUckCM+rGyNMZ
+	 ZnDbPLQN4L4t28qpnH3rjnlKnyrihvlnXXz/dPQDLOvbgDgRNIZx1c05tD9ssE7uoG
+	 yG3P2ogF4Ds++Tzf1tZgrvrFUpKtriehLOt5KPqqMimKwgyWELMXljEIXgK51gRSfb
+	 jCL/C61vp65FXzVWqdVPC9jXBzF3LhY3K0C52r8mFlFrns0apnG6SOIp9DJyplTpIB
+	 F6UlLtqKh5ldbcERQtkF6iNNzcPZ+mxyY0T8f61Ot9RbvKidB1QfVHfNcGr+NpHNvK
+	 Lwx+KNMfh4ZZA==
+Message-ID: <sashiko-outbox-247889@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/3] dt-bindings: usb: mtu3: Add support for MT8189
+ SoC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Louis-Alexis Eyraud" <louisalexis.eyraud@collabora.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-mt8189-add-usb-support-v2-1-9021c5fe2acc@collabora.com>
+References: <20261203-mt8189-add-usb-support-v2-0-9021c5fe2acc@collabora.com>
+ <20261203-mt8189-add-usb-support-v2-1-9021c5fe2acc@collabora.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 13:51:04 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -138,106 +60,48 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 8136C5CE30
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-10.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[26];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_TO(0.00)[gmail.com];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FREEMAIL_CC(0.00)[kernel.org,redhat.com,vger.kernel.org,baylibre.com,gurudas.dev,arm.com,gmail.com,intel.com,linaro.org,suse.cz];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:dkim,suse.cz:email];
-	TAGGED_RCPT(0.00)[clk,dt];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Spam-Score: -10.51
 
-> ...
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/sm7250.dtsi
-> @@ -0,0 +1,803 @@
-> +// SPDX-License-Identifier: BSD-3-Clause
-> +/*
-nit: Maybe this would deserve:
- * Copyright (c) 2019, The Linux Foundation. All rights reserved.
-(in the end it's based on the downstream sources, right?)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: usb: mtu3: undocumented enum indentation fix in
+  MT8189 patch
+--
 
-+ * Copyright (c) 2026, Sreeshankar K <sreeshankar0910@gmail.com>
-+ */
-...
-+	soc: soc@0 {
-> +		compatible = "simple-bus";
-> +		#address-cells = <2>;
-> +		#size-cells = <2>;
-> +		ranges = <0 0 0 0 0x10 0>;
-> +		dma-ranges = <0 0 0 0 0x10 0>;
-> +
-> +		gcc: clock-controller@100000 {
-> +			compatible = "qcom,gcc-sm7250";
-> +			reg = <0x0 0x00100000 0x0 0x1f0000>;
-> +			clock-names = "bi_tcxo",
-> +				      "bi_tcxo_ao",
-> +				      "sleep_clk";
-> +			clocks = <&rpmhcc RPMH_CXO_CLK>,
-> +				 <&rpmhcc RPMH_CXO_CLK_A>,
-> +				 <&sleep_clk>;
-> +			power-domains = <&rpmhpd RPMHPD_CX>;
-> +			#clock-cells = <1>;
-> +			#reset-cells = <1>;
-> +			#power-domain-cells = <1>;
-> +		};
-> +
-> +		qupv3_id_1: geniqup@9c0000 {
-very nit: shouldn't this be qupv3_id_0 (most of the dtsi files start from zero)
+commit c4430ce401a02b2ad755caf496b0cfbe13445c8a
+Author: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
 
-> +			compatible = "qcom,geni-se-qup";
-> +			reg = <0x0 0x009c0000 0x0 0x6000>;
-> +			clock-names = "m-ahb", "s-ahb";
-> +			clocks = <&gcc GCC_QUPV3_WRAP_1_M_AHB_CLK>,
-> +				 <&gcc GCC_QUPV3_WRAP_1_S_AHB_CLK>;
-> +			#address-cells = <2>;
-> +			#size-cells = <2>;
-> +			ranges;
-> +
-> +			uart2: serial@988000 {
-> +				compatible = "qcom,geni-debug-uart";
-> +				reg = <0 0x00988000 0 0x4000>;
-> +				clock-names = "se";
-> +				clocks = <&gcc GCC_QUPV3_WRAP1_S2_CLK>;
-> +				interrupts = <GIC_SPI 355 IRQ_TYPE_LEVEL_HIGH>;
-> +				status = "disabled";
-> +			};
-> +		};
-> ...
+dt-bindings: usb: mtu3: Add support for MT8189 SoC
 
-Anyway, I got very similar dtsi generated by LLM, LGTM.
+This commit adds the mediatek,mt8189-mtu3 compatible string and wakeup
+control version 110 to the MediaTek MTU3 device tree binding.
 
-Reviewed-by: Petr Vorel <pvorel@suse.cz>
+> diff --git a/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml b/D=
+ocumentation/devicetree/bindings/usb/mediatek,mtu3.yaml
+> index bfcf13acede06..1153819cd8714 100644
+> --- a/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml
+> +++ b/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml
 
-Kind regards,
-Petr
+[ ... ]
+
+> @@ -206,7 +207,8 @@ properties:
+>              107 - used by mt8196, IP0, specific 1.07;
+>              108 - used by mt8196, IP1, specific 1.08;
+>              109 - used by mt8196, IP2, specific 1.09;
+> -            enum: [1, 2, 101, 102, 103, 105, 106, 107, 108, 109]
+> +            110 - used by mt8189, IP0, specific 1.10;
+> +          enum: [1, 2, 101, 102, 103, 105, 106, 107, 108, 109, 110]
+
+[Severity: Low]
+Should the enum indentation fix be split into its own commit or documented
+in the commit message?
+
+Unindenting enum moves it out of the description block scalar and restores
+dtschema validation for the third cell of mediatek,syscon-wakeup, which
+commit 0cde051e5465 ("dt-bindings: usb: mtu3: add support mt8196") broke
+by over-indenting it as description text.  If split out, it can carry:
+
+  Fixes: 0cde051e5465 ("dt-bindings: usb: mtu3: add support mt8196")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-mt8189-add=
+-usb-support-v2-0-9021c5fe2acc@collabora.com?part=3D1
