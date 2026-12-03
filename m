@@ -1,88 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294145;
-	b=RBXrRhs4qOtPVFEOTfXUgAkF0kk0yNJhJYsHBVUC71UiNC9ChKx91pdnlFPQFAcr6k7M
-	 cl7MfqhWKo9z5AzbbES0ePRAs4EQSECXL4djZ1y23k6bJHWAdZWxBR+4o7MJpVTmtYUQO
-	 QcgWQs+hiZJkW+BolTkAkJj1EPcOwa/jaWSJK2gcuRZ4A7sFn1Mrdf9HHePkG0VhByTeE
-	 fGTV4NOZvPYDphPIQR7FB5dD3Zi1FVO/vxWU3C0stamWm+3LR1akz4m36HLW9G6Kf/J0Y
-	 43tchsY8pmtS2XbooP5k1xek8L3v6o1gC8cto+btv3mef7qKLn3Nvi58+Tt5aN7fR4w==
+	t=1796294156;
+	b=JPHC2/qGmcZi+Y2iQTcTFuE4YzQfnNfd3dzKrBxbAuo5fSsC9cWksy0KkkhcAmnvJn/0
+	 g3QFRCLa9yh4TEkfwwY+APl3HfbjKv9lxDVgcfPjJ8iWSxUNbpo+fe2QEP6j4RNWaVslk
+	 WRGbRYVfgp+GOYiH5wrasR1AaLq1MyYZsLsUVIsnnyiz5KPjO5X17tMq/sV0llyAq78PI
+	 p83+LejMxO5MdImrHl1E53MXbJQGEVBGc2C6gd4qjCPL2HmNKWHMVhlSBPyRw4/CtzFR9
+	 UjI86yuFwxeU3qXFHp3NCHTTUsjAf37jE6IwhVucr7XtBVtm4+r3NlBowTlbgyHhn7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294145;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
-	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=gfIDk4zqt5/xD5Fhi3fDGFyNOtWLQnZjWWo+OWQKz8g=;
-	b=tzrDqf77IW8VhfMS/1CTryjKuoCjI/B8Sm9OyNFaaUKjeCYt5lAU96FSjCzBPJwFFzTG
-	 lLOHSlQCRiGerzjbpgk9yVXxi+sLBaeFY+cF80x1uSj69db4OURvzizelJWv/B7c0QGRo
-	 9xDstHQNlAgfaiGAd2N05wVZM8VeVPFcIYHvBw9dr6Y7kGCKtU8bzN92Vye8lLOidQeu7
-	 VMGX025lHwgNHNAQtYOk4JLmGyOdenZGsVjnF8nP9efLKz5FY4Jxnx8nXpIWQFNZ34zFU
-	 eEeRrsEc1/Hv/TZRNW2Nknr1XtfyfIlQoWmmlqhNyCHp9DecDwKlSHMcx9PGPflADuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294156;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=73k39MBz5GdI2fpFdMXwEzWeUo8Dzr0pBSwQQ7hSHag=;
+	b=2VsFFfXmFJnGGj+J4UNO/fV/tsfj/LRsIW1qIYBXgNlb0+WXrbn2vi5MUmCQ2sM0CrAu
+	 CjvzPUYlpzXjprArWJSr3w1DuQIpELxZ2OAohGoaXnOY5DKztXdZd3a242dOXRdBde5MQ
+	 C1lo+mh6bRpIm8x0TOACPHtD1ku6e5SfDIfjqL/scQPNPDUVWgYIIzSQ9agc1L4bdwq2h
+	 o46baL1BXKPcktPyUkDFZtHTV9flB114k2Ms7oemTKwLwAh/F/6/sVHNPV/CVU/wkWDr6
+	 n5d99q3aWCJHvPsrTxjr2lj0mJ15Nhvb1vYlk9YrCm+n/KDsDFT2dgZhR605bpPVvIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XZeiyFcP;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K+eS/LFD";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9539606A32C
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 10:35:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9539606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F474606A322;
+	Thu,  3 Dec 2026 10:35:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XZeiyFcP
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so109959255e9.3
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 02:35:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796294143; x=1796898943; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gfIDk4zqt5/xD5Fhi3fDGFyNOtWLQnZjWWo+OWQKz8g=;
-        b=XZeiyFcPwbdapTRP1MxYGe/oHPt8Y8EfrHgXRr1108nApKuKt2HoLMpNUPp5QOiErB
-         FpJDI4oYITPCvE7HBbgjxPp6lxq8CwPycbROryE+WhGnva8GoYi/vn7DEulGB+l621Th
-         SwN4k05FG2u7wzai65+fGVoypfy0/TSU1pKDbAvzz8ALBkxTgivJmUVpL9zuIryzA+ob
-         bbLkqUA5BTUyCVVVnWtq5HvISUMxrE8WxqjPO3d9Pwq8ENC5shyQ/zmHX8ZOgdfJc/49
-         7BzITRQtEfjsB+ttbqhcTJZxK6E8Y55H0J8IfPQJbR0Om+8cxU8GVx9j0qzzCvFZJLVF
-         tm7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294143; x=1796898943;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gfIDk4zqt5/xD5Fhi3fDGFyNOtWLQnZjWWo+OWQKz8g=;
-        b=TQ1JJbsWb0ak1bbWeyvR64SBxAEhiSOOrKFz5KYN7KEA0tdKaePvk6ccov36WUTycj
-         8TuicdAqZm2RRZ+Lsm11m3BdKzW+52gp2eino9Gr01Xi2RThkPK67AeUdQKDAYl3MbRd
-         MjmNYhkUwdKZkX2ZtSd7X/fCPvtwEsYYFmOCI+gaiodzeKbbNkQwEF5+xdB4uS8thZjy
-         AyyFKi6B4pbZozRB30E8QTkx8yH8bGt9FiblFiDrKtUWFrbAuQ4i88nNAEdCSZNquWKd
-         ByUDC97fM2RyF7OFeOfrKuzt3YDBCjg2A8x36MKeAq2eEInpM4DsWmD9mXcqk4Zn/PHz
-         rQ1Q==
-X-Gm-Message-State: APuU4Z/VDsIe+IIQYntgJgqpdYdnHBhWboZMXUHwzPo5/QV7L+YfbkWY
-	KY/S9JQQBIKYAnuRCrKSVMyPW79KMM7DV3RpU/DtKT3MY2uQRHppVMOo+sMn521s4ec=
-X-Gm-Gg: AZFdTZc5/+g7ruJWDRfqxnRuHFe7AvKdX07a9e4sGUomHn8mwJ9I7YM1JvVxirWPIfp
-	+faR0RiSUDQL3sqaym718nu6DkREmTLtPTnQPkwrquhTjFKBQFlYfRbnEJE5+OWHK8eZghUoshk
-	CYY++KI54I9Dy7Mjh0Cfw6ITo2vRok6/o8UiHLIicBZ0u7Dp0NGRl6VIsd2JH6EH2Ha/+3R5Ywa
-	zOLEen8smVLh4A0tMS7vuGSTpr3Kb1TjK6P9SoD3Sj9o3k+51hSNrtDN+p0KTD+NZSo6jbnW7MA
-	Enckg4Tvo2iwG7DLiPZnblF2V9B1gVmNs9tvpExOdCoj86QtaXONHmAYUVJyB7AKzSkVuTsgnm9
-	YlIxdcF5+OloIHZCmVi+9io/0NyyWVfrupU6Yo9BM84/6wLBdCNJ8iA25lyJ9albbLKGE+/TVbt
-	0V40PAZnGJoG7nrwW3ff96XaMO/SW195e6ija09k5bVoHl8mZQKkR6u7QXnADxLAJl5n4TG35QD
-	vMP8XqZ7OR1jsY3oRwbKAWttb8sl60Cv4bRtRcYj2est/sibQ0VmG/83iOcIdYRlyWRC+CIwN2w
-	OTP7y5Qwr+B99tEDWvhdkNN2RUbH204VuhsdNNvW+mijmV1s2xL0apnm5ZhhB6t2dDSuEf9xper
-	yqQ4W18I=
-X-Received: by 2002:a05:600c:37c9:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bb887fe7f7mr726321265e9.5.1796294143080;
-        Thu, 03 Dec 2026 02:35:43 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0030c6fsm70252125e9.2.2026.12.03.02.35.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:35:42 -0800 (PST)
-Message-ID: <13d4ebe3-6ccb-414d-8401-93411077b71a@linaro.org>
-Date: Thu, 3 Dec 2026 11:35:41 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+eS/LFD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26D0D1F000C1;
+	Thu,  3 Dec 2026 10:35:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796294155;
+	bh=73k39MBz5GdI2fpFdMXwEzWeUo8Dzr0pBSwQQ7hSHag=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=K+eS/LFDRNuKNqPhp4pX7EsED34gOlQtXTxbPVUrs2ECf4flY841LAc0GoEm529zG
+	 XdyiL6DJohfoGsHZq8z+lgjRgTG7mQ28YWvSklLFfkra9/AjXXYTSkuXEqSUKaazQc
+	 lJMsFMzbMUea0BIqjbqLW9FNCkARO4hvpVQbNTNjzfPhzkGOM/JQjjMJab+BYKerTz
+	 De+z7SP5ZJ8d+j8Qq4JBl4x74VDCLv5NP6o9huiCZe0/kmAGaoIHAhcp1kzBJl+OOe
+	 ugiw7XTjEYp1ouRJSVpRgimV1Z7w9OjTTxTauSCf22BoNf8Qrt7MSFDmCOfEkzW2k0
+	 raCS5PV/PvtVg==
+From: Chen-Yu Tsai <wens@kernel.org>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Ivan Pfarher <ipfarher@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261203-orangepi-zero-plus2-fixes-v2-0-286df6b782f4@gmail.com>
+References: <20261203-orangepi-zero-plus2-fixes-v2-0-286df6b782f4@gmail.com>
+Subject: Re: [PATCH v2 0/4] ARM: dts: allwinner: orangepi-zero-plus2: Fix
+ Bluetooth and USB gadget
+Message-Id: <179629415391.248055.3801816760177446069.b4-ty@kernel.org>
+Date: Thu, 03 Dec 2026 18:35:53 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,196 +62,33 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v3 3/5] drm/panel: lg-sw43408: split enable/disable from
- prepare/unprepare
-To: david@ixit.cz, Abel Vesa <abelvesa@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Casey Connolly <casey.connolly@linaro.org>,
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Maxime Ripard <mripard@kernel.org>, Rob Herring <robh@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Vinod Koul <vkoul@kernel.org>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- phone-devel@vger.kernel.org
-References: <20261125-fix-blueline-panel-v3-0-914b4a30b73e@ixit.cz>
- <20261125-fix-blueline-panel-v3-3-914b4a30b73e@ixit.cz>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261125-fix-blueline-panel-v3-3-914b4a30b73e@ixit.cz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.2
 
-On 11/25/26 14:08, David Heidelberg via B4 Relay wrote:
-> From: David Heidelberg <david@ixit.cz>
+On Thu, 03 Dec 2026 10:04:14 +0100, Ivan Pfarher wrote:
+> On the Orange Pi Zero Plus2, neither the Bluetooth part of the AP6212
+> module nor the micro USB port in peripheral mode work with the current
+> device trees. The board exists with an H3 and with an H5; it is the same
+> board, only the SoC differs. The H5 fixes from v1 have been applied
+> (bfa27cff7430, 4fb04f870eb6 in sunxi/dt-for-7.5). This series does the
+> same for the H3 version, moves the common parts to a shared dtsi and
+> then adds Bluetooth there:
 > 
-> Separate display blanking (enable/disable) from panel power sequencing
-> (prepare/unprepare), matching DRM panel conventions and other SDM845
-> AMOLED panel drivers:
-> 
-> - Move MIPI_DCS_SET_DISPLAY_OFF, MIPI_DCS_ENTER_SLEEP_MODE, and the
->    100 ms sleep into sw43408_disable(), leaving sw43408_unprepare() to
->    handle panel power-down.
-> - Move MIPI_DCS_SET_DISPLAY_ON and the 50 ms delay into sw43408_enable().
-> 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
-> ---
->   drivers/gpu/drm/panel/panel-lg-sw43408.c | 32 +++++++++++++++++++++++---------
->   1 file changed, 23 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/panel/panel-lg-sw43408.c b/drivers/gpu/drm/panel/panel-lg-sw43408.c
-> index 7f7d7b6b17f61..7123ad18744cf 100644
-> --- a/drivers/gpu/drm/panel/panel-lg-sw43408.c
-> +++ b/drivers/gpu/drm/panel/panel-lg-sw43408.c
-> @@ -38,33 +38,38 @@ struct sw43408_panel {
->   	struct drm_dsc_config dsc;
->   };
->   
->   static inline struct sw43408_panel *to_panel_info(struct drm_panel *panel)
->   {
->   	return container_of(panel, struct sw43408_panel, base);
->   }
->   
-> -static int sw43408_unprepare(struct drm_panel *panel)
-> +static int sw43408_disable(struct drm_panel *panel)
->   {
->   	struct sw43408_panel *sw43408 = to_panel_info(panel);
->   	struct mipi_dsi_multi_context ctx = { .dsi = sw43408->link };
-> -	int ret;
->   
->   	mipi_dsi_dcs_set_display_off_multi(&ctx);
->   
->   	mipi_dsi_dcs_enter_sleep_mode_multi(&ctx);
->   
->   	mipi_dsi_msleep(&ctx, 100);
->   
-> -	gpiod_set_value(sw43408->reset_gpio, 1);
-> +	return ctx.accum_err;
-> +}
-> +
-> +static int sw43408_unprepare(struct drm_panel *panel)
-> +{
-> +	struct sw43408_panel *sw43408 = to_panel_info(panel);
->   
-> -	ret = regulator_bulk_disable(ARRAY_SIZE(sw43408_supplies), sw43408->supplies);
-> +	gpiod_set_value(sw43408->reset_gpio, 1);
->   
-> -	return ret ? : ctx.accum_err;
-> +	return regulator_bulk_disable(ARRAY_SIZE(sw43408_supplies),
-> +				      sw43408->supplies);
->   }
->   
->   static int sw43408_program(struct drm_panel *panel)
->   {
->   	struct sw43408_panel *sw43408 = to_panel_info(panel);
->   	struct mipi_dsi_multi_context ctx = { .dsi = sw43408->link };
->   	struct drm_dsc_picture_parameter_set pps;
->   
-> @@ -97,20 +102,16 @@ static int sw43408_program(struct drm_panel *panel)
->   			       0x00, 0x00, 0x00, 0x19, 0x19, 0x19, 0x19, 0x19,
->   			       0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19,
->   			       0x16, 0x16);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0xcb, 0x80, 0x5c, 0x07, 0x03, 0x28);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0xc0, 0x02, 0x02, 0x0f);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0x55, 0x04, 0x61, 0xdb, 0x04, 0x70, 0xdb);
->   	mipi_dsi_dcs_write_seq_multi(&ctx, 0xb0, 0xca);
->   
-> -	mipi_dsi_dcs_set_display_on_multi(&ctx);
-> -
-> -	mipi_dsi_msleep(&ctx, 50);
-> -
->   	sw43408->link->mode_flags &= ~MIPI_DSI_MODE_LPM;
->   
->   	drm_dsc_pps_payload_pack(&pps, sw43408->link->dsc);
->   
->   	mipi_dsi_picture_parameter_set_multi(&ctx, &pps);
->   
->   	sw43408->link->mode_flags |= MIPI_DSI_MODE_LPM;
->   
-> @@ -119,16 +120,27 @@ static int sw43408_program(struct drm_panel *panel)
->   	 * PPS 1 if pps_identifier is 0
->   	 * PPS 2 if pps_identifier is 1
->   	 */
->   	mipi_dsi_compression_mode_ext_multi(&ctx, true,
->   					    MIPI_DSI_COMPRESSION_DSC, 1);
->   	return ctx.accum_err;
->   }
->   
-> +static int sw43408_enable(struct drm_panel *panel)
-> +{
-> +	struct sw43408_panel *sw43408 = to_panel_info(panel);
-> +	struct mipi_dsi_multi_context ctx = { .dsi = sw43408->link };
-> +
-> +	mipi_dsi_dcs_set_display_on_multi(&ctx);
-> +	mipi_dsi_msleep(&ctx, 50);
-> +
-> +	return ctx.accum_err;
-> +}
-> +
->   static void sw43408_reset(struct sw43408_panel *ctx)
->   {
->   	gpiod_set_value(ctx->reset_gpio, 0);
->   	usleep_range(9000, 10000);
->   	gpiod_set_value(ctx->reset_gpio, 1);
->   	usleep_range(1000, 2000);
->   	gpiod_set_value(ctx->reset_gpio, 0);
->   	usleep_range(9000, 10000);
-> @@ -217,18 +229,20 @@ static int sw43408_backlight_init(struct sw43408_panel *ctx)
->   	if (IS_ERR(ctx->base.backlight))
->   		return dev_err_probe(dev, PTR_ERR(ctx->base.backlight),
->   				     "Failed to create backlight\n");
->   
->   	return 0;
->   }
->   
->   static const struct drm_panel_funcs sw43408_funcs = {
-> +	.disable = sw43408_disable,
->   	.unprepare = sw43408_unprepare,
->   	.prepare = sw43408_prepare,
-> +	.enable = sw43408_enable,
->   	.get_modes = sw43408_get_modes,
->   };
->   
->   static const struct of_device_id sw43408_of_match[] = {
->   	{ .compatible = "lg,sw43408", }, /* legacy */
->   	{ .compatible = "lg,sw43408-lh546wf1-ed01", },
->   	{ /* sentinel */ }
->   };
-> 
+> [...]
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Applied to sunxi/dt-for-7.5 in sunxi, thanks!
 
-Thanks,
-Neil
+[1/4] ARM: dts: allwinner: orangepi-zero-plus2: Add LPO clock for AP6212
+      https://git.kernel.org/sunxi/linux/c/2fcc8d41d283
+[2/4] ARM: dts: allwinner: orangepi-zero-plus2: Fix USB peripheral mode
+      https://git.kernel.org/sunxi/linux/c/3150e2466136
+[3/4] ARM: dts: allwinner: orangepi-zero-plus2: Share common board parts
+      https://git.kernel.org/sunxi/linux/c/51234c979d75
+[4/4] ARM: dts: allwinner: orangepi-zero-plus2: Add AP6212 Bluetooth
+      https://git.kernel.org/sunxi/linux/c/c5a0d9156d5d
+
+Best regards,
+-- 
+Chen-Yu Tsai <wens@kernel.org>
+
