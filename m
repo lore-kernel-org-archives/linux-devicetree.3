@@ -1,101 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796322916;
-	b=ZEoYS35QUaSaniyiH7ceXQUt7jWQ3wbae1b4uaVQnfJN0n2XqNCjx0ybDGR4eVhonL9/
-	 UTrfcc1ShpgiIPf/oQ92KosNMqxrsobryh8YM1J6Q5eP7tuyMHIvZuo5gz9uQ58bFL0g9
-	 xfTF2WzhskaKcOlJGKIh4pwIfGKCMGT47KCgkUUOsyPss+36TdRmIpagnWc/Pov0AWKyC
-	 KkNFrrMo8P46nu1B07f39ZmeFge0mpjKun0hFgM3YsAtfIjxBsXO17Ncei2PU7PiOK0rA
-	 UhaCuAgrN+DWJll8UQOr3lUWuQEFJk+uOe3l0H2MCnnT6jiS0wP+7w31yXyfQz2ub/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322916;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796322986;
+	b=gGVjZ1vSxfGZFAl3QzgW5GcF2zKTr/WdsG70bV9gZgXLXb7+zs4ZkD/ywyU6PsnUH+JZ
+	 zVUv2XX0XJhb0YOS2/ZY/woVv/orIobbSaLQGnzgfd5KCiwQ0SF2hVoITSfr7ksm7KQod
+	 V/70lzbOhjPIxqO4mJouoMj0ApHxc3qYH4k4Fy+bAvj9Z4CXZJHHppMbU1i81mTu5/LM2
+	 KqeabsWqEJN+T4tVZE8e4lTclB9YExq6iJKtbOiR8E6qjhP1hAUjP9teRbYVZqCpzV3D2
+	 eDdMpGKiqC5dsqzdNi1p6Fm/I3DTAD7lKyqORBlofFKFB9PWWLJPdixWnzuGqmcb4rQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322986;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
-	b=jiP08YLcXYYtr9hQLvquEKbpIDpn7T/s8xArupCZt1XMFvKY42RR01VEHCzK3uibHkOF
-	 mPmg55uS0CUgqY7f15Lg5cDuNUjj3plMMx+ZbiXUi4AOrFMQugZD6mGxFP8a2qKAHUPBG
-	 2vx18XZVoCi6rUNChnX7RKtE4FBQZH5n3gLd20of4g/p9RmtoMzEUVg9DoFE7YSlKDSZb
-	 fdaoEhxpdtTPD8QzqLCySNfdjcwiGUGitftcJMs/nWBeaVffcY2jXzpjkx8VNSW1XLGkZ
-	 HRiGHOlmpoLLeEY5v2YVoEKsGn/tgS/leY/iSIDv3/7OCGkkYUl5nev3hJORg9Zte6g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pN81JaKc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=cfjAx3Twi/0tjDBAnQRpEOj1UpoJetk8TOdDfxHTHf0=;
+	b=PZR6bVDOGw7IMbQ9qSmetUtWoWdwmm6czLy0L2POLVd3mvjpwuh8KmKnhCKEqSfrBTXw
+	 dh0js6wTH+ppqi9NcTU9NsABrvNAp9WDnABCgIhvqIwY1o8o6K26GvEbVNGVXWvJkGeZ4
+	 iDU0RxHzSipqqv+FrtksMEpDpgmmGZjD3znK3ZqYQpmZK6PW5pwadL7wPTVSB/mrJJwr9
+	 v4R2HmYz6nwu+w5wceFhB9le+uQjYX8klPbqudrlt0sxNtNzR8Jpj7mJ4Crtl6wnZm4bH
+	 DxTmzttIbYdfbyg+JfaZn6IGk9lh9PelFVZADno3CMkFrEwSZO0zbMtgUwlGoOyQm1Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jcQNfE+8;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DAB1606A32F
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 18:35:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DAB1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 164BE606A333
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 18:36:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 164BE606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pN81JaKc
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c344258d79so1106028e87.0
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 10:35:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796322914; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NmAtFDZZ1XAtxs+PVTYwnZVYZpk0nsLUH9eWbSK+Zgfa67wJgEUvV9g1Vag1q45GCE
-         NZTkW5fbZtxXZwmlqfkunRRjoQVI22oujZ6nfUp31Mv+BERW2+ZIn1MSofTPCqlmbbOT
-         RBjvZcMgKi5guimS00Q4EvUdTH8fLMX1yH0TxtMVyMsCPmkGKS+KxE+CW5Xo7sP5HoXc
-         +KXZeceT/sBk21QCX6FnWf9pwuOqUYpjxruS8oljApLI5qH/zhfgvB6Dj+IvW3ypNRsL
-         rfUxr8DLbtNpC+GkGCd7a/VmjVEqzZlJYCjdJ2855WUd/GtJhh83kAyyZRY7ltoLzgp7
-         T3mg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
-        fh=91/MJ9CBMtwE1Fs/5Nxov6kkw7bW+W+Rwc9vs3J3NS4=;
-        b=DnavlDCW0cb/eYket9FaEswjTRjqDwcslVsTvxsjZz98TOzvWZol9N6aPBAJ4KgPCA
-         RiPkg8+OIi6olS7VZjWJ3WbxMey2N2d/LKTInWueY3jwO+5GUANIZWrbFcHzIRHQLQNj
-         tfBOUSB+dq822QR5pZaNP0DUiBv4sRdbCS2CCjlIAFmY+x9u9aow7Ajf0+RMQc7hERz+
-         Q86L7Frb5bGB67mNHU+3Z146r6topITr4VVW11mKfQyCEfvzWdn7/KHAcIog8wxRPcZr
-         eWXmCYGUuvAcIIdq3OEa/GSpmmTk7jpMhEdq/clncDdLz4dU8w5+RoZE7Ha96WrFHi0P
-         ChtQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jcQNfE+8
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so538225e9.3
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 10:36:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796322914; x=1796927714; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
-        b=pN81JaKcIuKXeAxe0jVxTJ8JAGaeFaN7DlQt+OYf8s1WmNUNQrjdTXjdpn+1LLy3OF
-         lNFucuSZHSVAZs/YkENg78EHOlF2xGjZ7V80BL/Z4aj/3UqKxYJ06uOEaX233B8aJSTj
-         EINElX7uhIDhIF+hd38Omt4593QrxO1CtFe9AR5qWtgbWB4RIvcW5v3vsxsvNOqxaQmg
-         0RFsDiRxwGxQhHH0AK3xQy2SrmNmz4TzBdrKw5kRAEAwDJg8DNnb+4jMv7YWFtHaSVZu
-         P1t7OJhSOL4Huvrc9wQH6pKz2lQ6f/IvFzY91FPmb9gy8EgWkXJlLHoBJz1SLiLSNOoW
-         fPHw==
+        d=baylibre.com; s=google; t=1796322984; x=1796927784; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cfjAx3Twi/0tjDBAnQRpEOj1UpoJetk8TOdDfxHTHf0=;
+        b=jcQNfE+85E98fSq8cER6Oh7Z7T1wJa6wqxQ5XeXVsjgpNc12GANW7Mb6pktnUpdIcc
+         ohsKrwO5wLUy4+3993jr+p/Qq6pe+8/Ghmukhpm9/TNOZ9gvvAcwr0uI7utyX65Jfwuj
+         J73KOjnCplgJ165Gq3QXCY2QxTNy5m+/foJL77aGykPhk9vELJ8vureo/B929NdH1Cfb
+         5Bzhuw7AIaeJgBfdZlD81LbfI2IKe2Qo6vBsk6JUsq/nHtMADw6IewuptJ+Ixlr5z2Jv
+         UpMUlDp/0/KSJtGde9Pvs7Ng0vEGDa3QC0kiSm8CfMonwSg8FdJ452ZlZueYiufNbRYG
+         BM4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796322914; x=1796927714;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796322984; x=1796927784;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
-        b=vIo8eVH5TLPqJZ+L3lQnkh0oFG/nR9RZIbVSUAe9GDGEz/w2O0vtcix4NDbv1tY+Mo
-         UFYKzpOoVkaUWHuOuMMYzdmRKEID5wcCcOQwPfpeqb4zKCM0y5k6ZZbdvVLZRB/O6U4W
-         CbiSsnGpcx3yT5sfiZ3ftXs9OKIBAEePjOzAV/GPjtQy4Y6DnzNwNfn/svTYjJkACe7a
-         rxe+FFwfARN5//k8Twi4DvPhLdRP8SDPirnTOWnNSjXASnnNJD+IKKEUPIpQW84N3W/K
-         UyZ0bYdboJ2NFTgbSVOIjK8v2cgczPo0iaT10VA+iwHduXouiJAEOl1llPeWNYW7aRGr
-         +PNw==
-X-Forwarded-Encrypted: i=1; AL+hErEFkzLQlpmjQq6dFdJCv9/XiWF91E8nn8Wk2QB6t111+zzuG0iY/S5rFNLFgAmksPySye66GZglF7/B@vger.kernel.org
-X-Gm-Message-State: APuU4Z8y+gVxyLiiC9989yYm1y1vdkZMeu1lOjOJpSI8kTOl64BZMbUu
-	r3YhVX4z0WSfuICcKAYrV2je7opF5mVyZoHP5sUcNIuOcTIaRQv+wc/+92AMwGNqEtKXS5d4MT/
-	c0magGPu2D7KZ3yY9vMiDSWivbGSE5yM=
-X-Gm-Gg: AZFdTZdzrlBFW1+qKyYbwnRpBxyF24FU5cvU8hXysLjx5UAHgjFX1kJu8PyA2VjASsZ
-	rcDioNmeEuwgTKKwpXpZKLFVESiL86vfxtER9/akFJ1K9Ot6ClCdBXa0QNQOmj3+eUvuNhSDw1s
-	4yOxdcP2oM+aPeo9Jnsoqi1oNXEeZev9wE7UQ8JSYa76wjmAcfhl6kHn50eaFD7XihOOke0K3py
-	spJUtdkh/3pGARvxqqbeRLj5gDq6CHPdiGBuoh3LSMfv9WMT2Qjs2dP36c970zbQUmUHSvqPuao
-	Beh56uYbzrqOIp4VJHi6bfM1ldb9A+jgqahvU2DwZfx5W/Tbm+wDc2hjkikSD8aHpKYezxDtP7z
-	4gRK0SASAD/ZULdSk5gPVdAxzfY2hA+XgAaGu2Xnynl7Yn+Fa41nZGkmGsA+fsesasU+KSRR9ti
-	i6slrCIRttw0ArznLVtS9Rc6/soA==
-X-Received: by 2002:a05:6512:3f04:b0:5c1:a96d:911e with SMTP id
- 2adb3069b0e04-5c37988e932mr784130e87.5.1796322914022; Thu, 03 Dec 2026
- 10:35:14 -0800 (PST)
+        bh=cfjAx3Twi/0tjDBAnQRpEOj1UpoJetk8TOdDfxHTHf0=;
+        b=vZ2Wo5tybU9juZXE/1AYoeuwMOYD+1UcNyccpGyroxe7KqmAThoVnumOibydB/cpj+
+         iIRM2tUrdfqywK4InZSbxTS4G/IAt/3iPg3UBkESdrH/Ev/673tLGiHoS2UTTu7i5m96
+         3Tb5X58ECUj0I7On5jqsjQChf7FMB63xRvbuLkAIw/uUPWUbIKgjDhtri3iZWdOljp+S
+         WsLPo/XZJOOn6JoiqoLFaw5+uDTdpmRF2AegJ4n76PFEUQeiSl6NItB09C3hrrB0v88u
+         mf46JZUxHRV/zg1lYexdNXs78xkE/Y475LWiGYnxhL8nFvtYrUgAgjKP75Zbd0WY+x+y
+         4+xg==
+X-Forwarded-Encrypted: i=1; AL+hErFLPSNhnkhBwtakzxy/TMGIWFw6QzG2jd5cBjba4HFsLxDi+lSl55mrIkjE/lG3yqLh+P07xxjlokWH@vger.kernel.org
+X-Gm-Message-State: APuU4Z/DlbaCSWPxDD/D5/0aIt4KnnY017K30Czy/1ibznaBeBlIhCvQ
+	R2XsqfrQJgJm6tRDz3VpivSN7UZ/3nVflDKLwByKSzQZS3u03SZn3Z8P88zK+8OnB58=
+X-Gm-Gg: AZFdTZc6evVjuC49xK/W4OJOSX/w6XMrtQ/2Sb6xLNDt9yy7uc40oijckNJ1vr6SLgg
+	yNDniqpj382vtlKUHCz6Tg8+od3o+t0hdZbNSHRHIam+gpNhRhQR1JO39I+MPEuaXaZxP0I/xO3
+	AtVN41EQhziEzs0uQqvyIBOljcPylnLC1qmAoXL8iewOyDno1apv6CjF17GgCZbwBVDQztePqVm
+	WZH/9K9JDkfOyDy+zIySfP/cP7aGOd6K7f14qbiNmmdM0s7o6mg6x4lwmQK9RL0u5ql4wlvDlKi
+	09GXvkvbJZKxLcobA4K0f8cQQ1lrwYhk+WXFxsKGZxSVxg1ZoGk71eMv998waOctEnIBaspUFfk
+	2bD8wnIT8TsHMpLb3QC9sBh2+HjD52Ggtywt3KLtsG7GAJmNyassH8bEYa9N12t6Q+CrBUUi2hC
+	kDoqqvZu1DsrY7vVZjVm4iqbYQbMc+LVD7eg21fYpxQlXO/i70I7lHkG60gxxKUaKhbKEvC9ACB
+	L1Fr9XEnBr4LF145eKReLmcA5v/E4jkf1J3MKoeBTN3GeUt9+JWeYAzsBASOlMzKZs1RgEZliLO
+	M+MvblCFXg/e0h0sBenLLRg5R09xZnCgY6C1rMw2AjQg9dEE
+X-Received: by 2002:a05:600c:4f0d:b0:4bb:5c97:f4b1 with SMTP id 5b1f17b1804b1-4bb8881941bmr951648215e9.24.1796322984547;
+        Thu, 03 Dec 2026 10:36:24 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00df154sm104178245e9.14.2026.12.03.10.36.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 10:36:24 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,31 +89,72 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119134041.16611-1-festevam@gmail.com> <20261121231726.71aa1aba@jic23-hlaptop>
- <CAOMZO5Dp6KYkd6=hsK366x_83ji9tdumq9k5tWXJGvW0EeRpDg@mail.gmail.com> <20261129005010.6379977d@jic23-hlaptop>
-In-Reply-To: <20261129005010.6379977d@jic23-hlaptop>
-From: Fabio Estevam <festevam@gmail.com>
-Date: Thu, 3 Dec 2026 15:35:00 -0300
-X-Gm-Features: Aa3M54qV4dbWWHugSoHGlnql49uy19Y8K8ix-0R2q97zouy9puTPj1fF76xlJ4A
-Message-ID: <CAOMZO5BZqPFPStRwC2TpnjKjoj1s-svhr0Uaxh7hh2RiEWGTJQ@mail.gmail.com>
-Subject: Re: [PATCH v5 1/4] dt-bindings: mfd: mxs-lradc: Fix interrupt order
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: lee@kernel.org, maz@kernel.org, andy@kernel.org, dmitry.torokhov@gmail.com, 
-	linux-input@vger.kernel.org, mfd@lists.linux.dev, linux-iio@vger.kernel.org, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, crofts@kernel.org, 
-	devicetree@vger.kernel.org, imx@lists.linux.dev, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 1/4] dt-bindings: toshiba: introduce
+ toshiba,tc9564-clock.yaml
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Alex Elder <elder@riscstar.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, sboyd@kernel.org, 
+ bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org, 
+ krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de, 
+ andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, 
+ arnd@arndb.de, gregkh@linuxfoundation.org, daniel@riscstar.com, 
+ mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com, 
+ fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com, 
+ marex@nabladev.com, changhuang.liang@starfivetech.com, 
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <2bb88b93-c4a7-40d4-8ea8-6b15b3875033@riscstar.com>
+References: <20261201160810.2422466-1-elder@riscstar.com>
+ <20261201160810.2422466-2-elder@riscstar.com>
+ <179630594987.3767986.13646328260055227206.b4-review@b4>
+ <9f9281b0-c3a0-4496-8a0c-2f2ab433e736@riscstar.com>
+ <179631451873.3767986.6611381674974548207.b4-reply@b4>
+ <2bb88b93-c4a7-40d4-8ea8-6b15b3875033@riscstar.com>
+Date: Thu, 03 Dec 2026 19:36:22 +0100
+Message-Id: <179632298296.3916230.15362587284010091131.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1156; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=ylRiWRrgmj4b2QWk89c6aA2Kae0kOy706/nZWeIAyuk=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmC25abJa1wPqCnfukIB9ObW7svLPILWrvn6+S2d09m7
+ S01/6rxs6OUhUGMi0FWTJGlhrta/J2k1pdZ03Vuw8xhZQIZwsDFKQATCZnEyLBQZM5G6ykOr7sa
+ LzAuYvhlxSUztUa43Vij9kD/U+HESYEM/x1qpgeVnvn53d7pb9bksqBFbOIGv/4vOvJY6R1rGcv
+ 5LEYA
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-Hi Jonathan,
+On 2026-12-03 10:29 -0600, Alex Elder wrote:
+> On 12/3/26 10:15 AM, Jerome Brunet wrote:
+> >> In response to patch 3 in that series, you asked:
+> >>
+> >>     Could you explain why clock PCIe and I2C that where critical
+> >>     in the previous version have been left out ? they are not critical
+> >>     anymore ?
+> > That question was about clocks. I honestly have no idea what a critical
+> > reset might be. I can only tell that providing an ID just to error out
+> > on it is odd.
+> > 
+> >> I explained (as I did above) that I omitted unused clocks, but agreed
+> >> to add these back again based on your comment.
+> >>
+> > The ID I commented on above is not a clock
+> 
+> OK.  So certainly on the resets, I will simply not
+> define the PCIE and I2C reset IDs, which means they
+> cannot ever get asserted.
+> 
+> On the clocks, I think I'd like to omit their definition
+> as well, rather than mark them CLK_IS_CRITICAL.  But
+> you suggested indicating they were critical might be
+> better.
+> 
+> Either way is fine with me, but omitting them ends up
+> being simpler.  Which do you prefer?
+> 
 
-On Sat, Nov 28, 2026 at 9:50=E2=80=AFPM Jonathan Cameron <jic23@kernel.org>=
- wrote:
+Declare them critical
 
-> I'm assuming there will be a v6 given other feedback.
+-- 
+Jerome
 
-I sent v6 with only the two mfd patches (3/4 and 4/4 on v5).
-
-Patch 3/4 failed to apply against the latest codebase, so I rebased it
-against linux-next, and now it applies successfully.
