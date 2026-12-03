@@ -1,103 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317022;
-	b=OHQze1O4tfnZiGorwyrbek6ogDtshAD0AsafqmRzMjQvKjHQHj05/pDRX4/7Yu+ig28+
-	 +9xHyWLxPbzsRdpCPHKBtwf7EJx82kXuou/9zMjDDet/8ZjAyOl6JNUttcMk1yDVjhf94
-	 3tBeghZJ4AqCAMzTFF6c3ox92LJFCNYJ/eifHmp9dVfUmtw+4WfdyPTIwCbCbpDMP0iZO
-	 6LEOkaZW0ZyqiRvMuuH+HlCUBVq6ssNg+vDnqSU/M/DvfWfv+jJxRoTp2rP0w9AmRbmn2
-	 Tf9SCyy0VWL3KxlRyaGZ+TLWdxPFt43oDYpAZ5BkMENOMZp3dBkN3/itwD3SdPKxfJA==
+	t=1796317389;
+	b=OyiUA4SfLbF19cKROTXAG2VNxcgxUzbODqSnvf8f26RCfi1x9tfePkkuuqu4MPo1WA1L
+	 8vyxUxaeJa1kxul/rVJ9JHxnJ733Za29ogXWv5UB6pG136xf9xO3S7kAeUibfRu//AU1U
+	 70ECb86Myy3wft+ZdeHg1VSeQlLgp3t9xa39m1HPYuzhe0PJtWgYxIV4mF1K5aNxgbwhJ
+	 rYP10bNCfQxzjpDjDFP6QsPLKcRE9zVZWpsATAoyGNiZ3BX/ZK7ltnN9KfjXmkzIC3EwO
+	 z44ZjkD2R9s6jQasBMVCfBucD2R+VxKzlId8e6c0ptjO4dhtUUT0csTa/Y2QUrh6fug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317022;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GnZSqwlaadL4PUZcokgyQtKhCiqmTb5kZKgMwBNaw/w=;
-	b=JCENcoB5QSnts79lGmMZBp8Ty/tqdOQH0GwT0Tv4VINeBISKjC2aU6Ky3+36NERlczLi
-	 qWkLbGiGrrp6Y4dRcNz5U3dePyV1wCF7jkGsUKN77TYKOv5bpQ5APyQTUBiHomhHyczG5
-	 WGoJA/mYNEkcnN78lPJLUli852q/u9kLRWosgjHt520JNbEJjmN2Dwk40zWnQ1IOSEjBJ
-	 HSUyAD0tgEgszR29rtCGS13TY4e+0wYt19TeM6utGNfQZr8ct7hubMQnZJ62LTq6B0+8i
-	 CIazJyNlgtgMGVopQY1mZIQSYTNyj00qqx1gPLA/wdbPIFlaJ0L32OlnOppeJSN+2Bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317389;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=J++C2tq06KRC9PkZ6cKNnEKejrS+QnPeyDR2noyxiGk=;
+	b=a21N+93Oe7Pi2fbkOHRogpYOjcIMYfzQKafhln5WpjGbLZeLlqyI35MmXt1KNhLIoPR9
+	 MbAFh1ZYDQK0kU1/oF5UZCV5OQjb/zl3Co490yvNr+x0cBxK0A0rkiCmNDf5toe5q491t
+	 vV3tLJcNE0yWJQCm82ZrR9lBXWdRSpNAV6aCENAD2fakLEY8d4371rVnR9JJfdmeYSNd6
+	 Pd2kqiu+Uh0Mux3HW/oZMOnmfs76x28RUwYC8H6v6GxzwZ7Iz6YRYMpzfRTu94QT3krZf
+	 2Vl0GMf/DkUNpKZXnClpBDb/sx4QA3PmPcPKuGUFR5R7+E1LT3pHvxBmze24hmwTvPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=teslabs.com;
-	spf=fail smtp.mailfrom=teslabs.com;
-	dkim=pass header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BMljSb1m;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YvkPvHFF;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BC2B606A693
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:57:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BC2B606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=teslabs.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=teslabs.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5056606A32C;
+	Thu,  3 Dec 2026 17:03:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5056606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BMljSb1m
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so151480705e9.2
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 08:57:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YvkPvHFF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=teslabs-com.20260707.gappssmtp.com; s=20260707; t=1796317019; x=1796921819; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GnZSqwlaadL4PUZcokgyQtKhCiqmTb5kZKgMwBNaw/w=;
-        b=BMljSb1mGmY9m8bl17iloTW0J+x5TgPR4kG4JTJU9Prgb40eQ+DOFTkvGiwyPrgjgT
-         5xUqXBSAS8ulcYIDbXnx30RcVVbj4AuJcrQSSJlit1lby5eoaAoD1ZMlARO1hcrUlIId
-         5MoH3bPMo1slc6FsS19QxoYyFDCOir6fjmU10Jxa/QrgEioeXnXbh10LzOf17+1mNvYn
-         AtaPOc/KEi6GSkSV7N3ZRCmzRDVbIH9Kxa6iHUFh9jaidEOPH1tie/Y7ltnrpkZfmPph
-         UXTXzJ6GRTOhdJZcar8zcCx1VWbLBJEK0Z1s6BGWsgfbLIN+3hLIww1JirwRP2YLZycf
-         EIUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796317019; x=1796921819;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GnZSqwlaadL4PUZcokgyQtKhCiqmTb5kZKgMwBNaw/w=;
-        b=eHpHisfKqzD1iTyk/B1zaueisr9R5F2lKMN2IbUMUH8gPHHme4EQzLpJG5FI3X+YuP
-         2q6IoLxmfQPO5Dm+vnJMWNqolqpgE1P3ZJScIXZfIWtYxcUNMTRRCaHXddKPsqQCYpOD
-         R1ogshqtcC+W4nXbCykZeV2YBbXCas0jluauHAXWvXwbP5Wr+X8fPcJZYQd/EfokZvYM
-         APQ04BFUn71NLjz/ChVIWUdWjnPlQxSxIRoo1f+eH2eakryUJCWcnMXZGtpXk0Vc28Cd
-         y4BDQv0Y5spBLBx4b8Tu5HexYas5sjHHW+I/IYfOGvin3Mg8JcMoX8O2RpnVit1Trf/D
-         vzkw==
-X-Forwarded-Encrypted: i=1; AL+hErE5/1foavKel94wibQ/Q7Xu5S4Fnapzin8S8aoCP7tkhlZufblHCucyFG1XkW8IIWAjjSXnAl8AVhdK@vger.kernel.org
-X-Gm-Message-State: APuU4Z80+cbpU6u25uEmPDpxfSyORvw/qtk+W1u7+A4gQYgs7P8KSS6b
-	wBIVPNZ6UFdGVICDn539x+w0jgUqI4Kn52s8vRe3PF0cPMap8lUysPyL9UFgDdihlWE=
-X-Gm-Gg: AZFdTZfONePKepoDSwr5YhufU6OQXhryHTkWqhl+ZuidvakhlySFc2in/GHMLWDQpeX
-	RZ8y54W/Ly1/d/lwiHgIC0wYMqX1MVDY2TDoYYiUUGaskzgONmb8ZW8INWxxa7tEUhDUrYV6z5b
-	5FO4dWEvi2Fj1Y7I8zlGHHU8S4Wx3xXuYtuokOkI0sWccHThakECP0wVx/YsvI/ZdKqH3Ck6QTb
-	5aQeaU77WHQpmWWbrSFPXpEGcpYzx0ZQYqOno+L0FMvfrp9aS3YjAmQQu+RLpZrgDNGdjxJhVN+
-	6iAUqLB8fnRq8Eqp74ibYqbz6rsohXd7ogXxCQ04lvQhljXNuv5gcoWOk7ooK4eC4dXK4/8v2Ce
-	8e8Z9VDZj8ZYgrBsuDWTjMAir9XhxU1oj3a7pnbw7MLlc/GGf+QnnPvKnnzlywW97P5XRbrXZ6e
-	9Z75hBmAJ5TcNBqToi0xyvMcJrEHY+4M0vzeEuZ6H4+q+Fs82d3vP9RT/4WNLFckwNMqivcu/7C
-	LqQsWosoGWhjcBObUlA8XVnxodXkYqrNbN+Ft08FGpNqEUPD2foVJBcZjhdjNG/XqVBQ+/ShZXN
-	1T9WDN1VG11AX4aXQqTGHww62xcZg4oZ9sv0qmZTWrLyLfPwv/b8zBmyrwtc2gPytRuuB2v7zOF
-	xRdz/eZjjjAuDN3XhvC9IiUCFcUDvSfHi
-X-Received: by 2002:a05:600c:c173:b0:4a1:813f:2a60 with SMTP id 5b1f17b1804b1-4bb88800134mr857006785e9.11.1796317019556;
-        Thu, 03 Dec 2026 08:56:59 -0800 (PST)
-Received: from localhost.localdomain ([139.47.121.129])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbdff50723sm135425405e9.0.2026.12.03.08.56.58
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 08:56:59 -0800 (PST)
-From: Gerard Marull-Paretas <gerard@teslabs.com>
-To: jic23@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	Frank.li@nxp.com,
-	andriy.shevchenko@intel.com,
-	linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 3/4] iio: magnetometer: mmc5633: Enable the VDD supply
-Date: Thu,  3 Dec 2026 17:56:53 +0100
-Message-ID: <20261203165654.54866-4-gerard@teslabs.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20261203165654.54866-1-gerard@teslabs.com>
-References: <20261203165654.54866-1-gerard@teslabs.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796317389; x=1827853389;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=J++C2tq06KRC9PkZ6cKNnEKejrS+QnPeyDR2noyxiGk=;
+  b=YvkPvHFFJia8l+lFcp2azM7DoDsbGU6W7aHJXCjHFrN8UWkNrDZQMo14
+   sqxnSPEZ1CaEo8urLKKZI4uvtTRgknDqwNikmUzpRaOOvgsoyDRQIeZTG
+   sB5I2YM8tg2E5RpVX7+WcGMDMHLGUniTrWHGS9pF2t9DHlxDum7vjWLl7
+   UeUwOfXg7qNh4yZBh/Ww8AtS3QPkuRQy2zUxE4obCMZo3wGztcXsEQVVk
+   2nVk3edyiJdY3h70sZgn1HbqeeJpVaCCnLbWkeFDCVU1CRxjGXj/aprdC
+   N1cPnNF2G2nLFEoEHH+kqXsKlcVuBMIGodaPuQytgQX89Pat4DGPf0N2p
+   g==;
+X-CSE-ConnectionGUID: TnrCj+rBSVCK/6J5vBTdDA==
+X-CSE-MsgGUID: f8yLAo3dTXCIdX0Y1ZYl0Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5166643"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="5166643"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:03:04 -0800
+X-CSE-ConnectionGUID: el7WzrcORQaGfrgOa+oxzg==
+X-CSE-MsgGUID: SR5KeNaoQ/q3NeCn7G2nHg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="13931182"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:03:01 -0800
+Date: Thu, 3 Dec 2026 19:02:58 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux@analog.com,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Subject: Re: [PATCH v2 08/11] iio: adc: ad7793: move platform data
+ definitions into the driver
+Message-ID: <axGgwof4fQ7XWx4x@ashevche-desk.local>
+References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
+ <20261202-iio-adi-legacy-platdata-v2-8-0fd64abe73f4@analog.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,56 +87,26 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202-iio-adi-legacy-platdata-v2-8-0fd64abe73f4@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Boards may switch the supply of the sensor, so get and enable it before
-initialising the chip, and wait the 5 ms both parts need after VDD is
-valid before they can be operated.
+On Wed, Dec 02, 2026 at 05:05:40PM +0000, Nuno Sá wrote:
+> There are no in-tree users of struct ad7793_platform_data and the
+> driver is about to get its configuration from firmware properties.
+> Move the enums and the structure from the platform data header into
+> the driver, where they are still useful to describe the configuration,
+> and drop the header.
+> 
+> No functional change.
 
-Signed-off-by: Gerard Marull-Paretas <gerard@teslabs.com>
----
- drivers/iio/magnetometer/mmc5633.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 
-diff --git a/drivers/iio/magnetometer/mmc5633.c b/drivers/iio/magnetometer/mmc5633.c
-index 8142ba741ddc..08bebc8eb5f6 100644
---- a/drivers/iio/magnetometer/mmc5633.c
-+++ b/drivers/iio/magnetometer/mmc5633.c
-@@ -27,6 +27,7 @@
- #include <linux/mutex.h>
- #include <linux/pm.h>
- #include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
- #include <linux/time.h>
- #include <linux/types.h>
- #include <linux/unaligned.h>
-@@ -70,6 +71,13 @@
-  * - MMC5633NJL datasheet (Rev. A, page 23)
-  */
- #define MMC5633_WAIT_SET_RESET_US	(1 * USEC_PER_MSEC)
-+/*
-+ * tOp, time to operate the device after VDD is valid, per
-+ * Operating Timing Diagram section in
-+ * - MMC5603NJ datasheet (Rev. B, page 15)
-+ * - MMC5633NJL datasheet (Rev. A, page 23)
-+ */
-+#define MMC5633_POWER_ON_US		(5 * USEC_PER_MSEC)
- 
- #define MMC5633_HDR_CTRL0_MEAS_M	0x01
- #define MMC5633_HDR_CTRL0_MEAS_T	0x03
-@@ -474,6 +482,12 @@ static int mmc5633_common_probe(struct regmap *regmap, char *name,
- 	if (ret)
- 		return ret;
- 
-+	ret = devm_regulator_get_enable(dev, "vdd");
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to enable VDD regulator\n");
-+
-+	fsleep(MMC5633_POWER_ON_US);
-+
- 	indio_dev->info = &mmc5633_info;
- 	indio_dev->name = name;
- 	indio_dev->channels = mmc5633_channels;
 -- 
-2.45.2
+With Best Regards,
+Andy Shevchenko
+
 
