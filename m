@@ -1,87 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289835;
-	b=egkUA0fupKsF+h2WBOmRb4pHdxTVRAqzdvVOU1Dp5GAPOVq4NonCsDAZPsaqOoAMFcA6
-	 advsVHEZxs5/9CNQ0bABRuzECU2/ufdcmdovwNSzu1Fq7MWt9jSROtGgT5ofVlPOmc1X0
-	 naBh7Salpas8wD0YhVIbZba16417kRfguTcBN13vVBynjln4q2Jb3hlVfvV90wH5ZNQSH
-	 TWqvBwi+XnROOaqgg8QYLfTnfaBVeAxylwD4OAxChBN9ztBlN9WZZNxsfAaCcpei34hTe
-	 Kr8w1K8m/BM2spmeQ3aDTzg8T0S2UN7ExnpaC7/FhZdU2k2Pkv317AMgRncyaSEkMhA==
+	t=1796289879;
+	b=Ez5IDkRfVdn2spM0o1/kYWJcKNtXLlrz/3sTDCOne+WrhmFw/yVa1vmvGuLvdoMx5Zzm
+	 iaif4JSRgYKjKJXFlCOuWYl05IVUipVMmbS6ZTnUVZsDHxjyvAy2CKY9hAlEGD9+bkNVV
+	 4Xq2+JLBh2BN9J6pse/DrsPMStlWjT6wjKDH6l5KSk3wSKUuuyx6GQrRWuqosmZ+I4Mzn
+	 CFUclvLJ4K1f5zJABUmU6LmeGT0ygkqRqP+QlCUqtHPHF+YHhxbMJwsDBIXR561IshvEF
+	 iwmKBHlJA8AT4Ki2x0Zka1UmuPzRVuhijsV8/OapzVuEfi+IHu9u0sbzokqFvRuAWIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289879;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qp7KrShtxiN+IuqaMIqAX0lwYJArqIRhQolGDluYQoY=;
-	b=COPYUug69byS6tMQMyu6kUNPAVL1vSjsLDcr7YqcrSz2lagIn6AZmG17oQAGdNgMgw4s
-	 iz05HZPCV0YKrHFFwgpnJGRZ1o1steKVTDvKzaTUZt1LQj3o4HFgoeHNwYWA01jFSu2mk
-	 +KbEwWpheeMXj8mPgAcNd79Q2cWo7l15l/3Ubhh7PwF+vWLXj5O4jZpK2i1/2fA9kD7VT
-	 Dz4S4TF6VbMALuvNq5CeQIWGnGtG+DWBqDOqwkEvQBSXwb1ZG5Ionq6YCBT49xMxUfzRm
-	 PDeqWBjVykPCACkKDzNPQrGNdEC6dYkmg+Au+KdHHpkNdrA4naofrLtYBdWcoGFqy3w==
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=D6WxORlu+CGIdOB2+C2VL4q9pSXBkmiLLiC/rnM+rvM=;
+	b=Fm/86mp4BR8zKBbpKz2MAhur7GZEAtL8IaSQcmlRaASUyuIUnBAgoLcCV0ZaHoqmm0IO
+	 y4qoNPMknn0x8sRTDVKf+kP6r2uZBuqQC1YihNCvxGah1lxfV2oJpOgq4gTjF/leQbmWg
+	 vcYB/NmUwvp+erSctuyq3JFcMIjzDbIn7DfqlgO3tk2PjfcfrQcWcanagti8MilFkHN0i
+	 24xwihenP6WWk7D3bjrKXQH9YElhPnqpQ8gpvdNHaPZysa12eAPql10VlEUVj2JbLIW2n
+	 pgbW14zME4VtlHGIbMVdR4kmPtEAZITuEOhSiFOgpIS0YknwrQqHz8IWp88t7hsKaKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rE2TAerr;
-	arc=none smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=dGkSorXP;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BCBC606A32F
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 09:23:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BCBC606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE1C606A32D
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 09:24:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE1C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rE2TAerr
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c0ace36e8eso1230081e87.0
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 01:23:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=dGkSorXP
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5188e17487so1301921066b.2
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 01:24:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796289833; x=1796894633; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qp7KrShtxiN+IuqaMIqAX0lwYJArqIRhQolGDluYQoY=;
-        b=rE2TAerrnCu3Qwiqs5UDSRYRBfgPNo5cJVTLWl9me5ZvSARpBUQUFn1evYi38ogkWQ
-         vXCvgYJNFpimCB86PIASN2YHmzgXer0EiBrkTyYky6rfu5owMHyG46C6+pvjbr2pqmME
-         Q/W7WIYHS599Q5A6zvpj8nrq8i0pH5xm2RLzFkRDuoHe+t/wdYr6+w/VdKwvay/c5DZK
-         yIdIRFj1/2fj9Be+Mjs+GS5bKXbx1kVgcgvjyFqnFRTiSYIcMGjdBDJD9iF3aQ+O78B7
-         HYpNFY01xmOGlNxGViTdUtQ/uPoXYfBLWOVq8hW54nLNco+0OYTrmH8KdHuvdoo+xl49
-         4tVA==
+        d=baylibre.com; s=google; t=1796289876; x=1796894676; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D6WxORlu+CGIdOB2+C2VL4q9pSXBkmiLLiC/rnM+rvM=;
+        b=dGkSorXPDNHzitzd/39xHg2Uhdi21nd4HfPPlFXDk/I4ZyNk6G1z73rugK+WUjQt3D
+         ikRc5WzCRoeYfHrYYvmtD0uUh9Mo7kE7WxbowvLWbudeyXS8ivl3yFmAQAaxBDhmvmLt
+         XUQk/hxAH2r93o1uQ81FZAkwwX77xxLQ6ilOkyxzNylWWD+CGZygmqarSbvuv5+g5PL1
+         I9lvZ3tPyLSwKr9rdkPgVBMGte9sdRKu/6YAMvPivjm/9FaSl4/Nd7RMdGEGPKl/JP3D
+         VJXc+PwgpunEjhxG8mM7PPYuKx/6zMAoRJHYD3cIPDDc4gSPHEGlPKd6n72Tsq2xRXIM
+         FtKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796289833; x=1796894633;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1796289876; x=1796894676;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qp7KrShtxiN+IuqaMIqAX0lwYJArqIRhQolGDluYQoY=;
-        b=iu//LpfmMYBdNFjSJJlmvTGNx8XfEfIzjvHA6k9R687f4JRIzagWB/QlucKbRGv9C/
-         mYOZaOItl4LPF7t9WBT08jgh/cfJhPAjzTl0W4fOpa/GKv4lrZatZHb1ywK81vvL/K2c
-         anqnTs9U12LMLz/ktuBDBBeUTsvwz+3itvLL4/gE3Z0vyqD0WZeEUKhp6umKoRp2QF3H
-         VqXNpdG5KLb5jRk4klCm+KHL1/OM4WKqGP7hG4JITVbsh+Dxeqi+R6yg4dWzv++pfxaB
-         xxhnE9SeLRo+VF6XGs3J5e2abw8U5XD3Jdl/ThXqYS0aUgx78W8WbOkC16ToHeYO8gpz
-         K4BQ==
-X-Forwarded-Encrypted: i=1; AL+hErELyxmFbzsP29xCkZ9Qa5+DANes+28YtCv6+pkCQVDQtg5FbL52/GKooj/EP++1PbsRZoMvKfX68vCg@vger.kernel.org
-X-Gm-Message-State: APuU4Z957pUjki2mn9IgMi4XXdTsBlkoRC0Zus/WwTIE6WxArpiXCSMV
-	tJ7XA3XF2ZXPtIbhfy+l3ti8EE3s20ACNhJ1900xcX6Z3/TkAA0nqg+QS52XZgiV1YE=
-X-Gm-Gg: AZFdTZdTP3swmhTEpyjrhbDtnWJOe9x9kKcJpYqwO+RcKc8dgRXTbHDHCGg1TiRJ47Z
-	v0u+xkPc66RtqEip5moLQlo4BHdUXJn83CXSp+f5aq2P33mcWXg3cqKFJ5x12YPAMVhCbDEWYGQ
-	yuATdraRKAibHAi3qmM1LxM6KYT0k6WYK5I+oCVe7sGX7iEjbPehWfasFWMpJG6ITzK/LnndfAf
-	5bRZ8tMUAjK4G5SJMM88/9enw80RegwUmB/R9VW/A4rykZu4a/bE5ddLhSx0l6FkWSTMjg6k0hA
-	6wRDfmPaoJs9iC/wuHW/5iWciVPsLvQw2SkLv4fWIEH/OMF0Em915HHdmIlqpZfE2pbRA2hHjzt
-	roibMOHa0ZWD3Sl7Ld3WSvsweVT58CoWblJrpwcEz1CjbqFcYKWQjRaTP9QuB2t4A6kCNemHtDf
-	/XfCtpDluF2ZOGhnhB5N6kKO38bro8jcsupcrIMkjlrwfvizUAC5m2ug/xNHU/GIJSwFgyyTj3I
-	3WELlk4EOVuethTcpwuaqpKOUAdOZ45dMx9GR06ILb8Ap9N4JU7IRCbCpdkkZv198K8GAeL3PXK
-	EgtqYbgGw3D+iehr7g+ugoi0RdGt0lm96tO2GKrcmOkCt2Rzg3/eXJnk+pduVVWpagIIYzjMsxi
-	G5h9x7MdSA0JF0PnovCX5V5RAVBu8
-X-Received: by 2002:ac2:51cf:0:b0:5c1:57ce:d4b4 with SMTP id 2adb3069b0e04-5c37afa9cd9mr456462e87.2.1796289832969;
-        Thu, 03 Dec 2026 01:23:52 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd079047sm10302679e87.76.2026.12.03.01.23.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 01:23:52 -0800 (PST)
-Message-ID: <a17130c5-4ee8-4b0b-9d21-ac1bb6ee220e@linaro.org>
-Date: Thu, 3 Dec 2026 11:23:51 +0200
+        bh=D6WxORlu+CGIdOB2+C2VL4q9pSXBkmiLLiC/rnM+rvM=;
+        b=JpQWDDcHARtj6kEFVOC9MpNO7OaQPh5FaGmSaCRP9FsIuqlC228lyimWv0bA1g0Gcg
+         2MkAkD/d5lfMpHX3UfrVF6ODPlK6bYIGHKCZQNNMJv6Yc4BRzoe1khhrrvFDOPaxtMKH
+         5JIhckLDQnmDa7SydslbdyYoRWStDFB9i+UE/11/EHAB3BcVPow6PBlzY0D7ONNlYq4y
+         pQipmlXKuLWHzudvlb9OqwYlNdelEW1/NqUvu9XKg6ty8e380z87Sx/9OVqECQWPwOCX
+         xEmRcW6Cn+1TP4rdgwCcgNS7jzwdSoiQ3aKrGe8h1A19LqbVEyTrZntW9Lf/P0rWuy/Y
+         VSjg==
+X-Forwarded-Encrypted: i=1; AL+hErGXcK9UEPV0vT0qLSvp/NocNLbRw95cNp1hKlw/9LpExtEO7gNpjYaHdrjZzGipe76LKgANG9wAAHcg@vger.kernel.org
+X-Gm-Message-State: APuU4Z9U/8ixY9VvSvFE09LKh3laVj/Gz+zjqZyH/JaMkrrG4i3b9fVU
+	mWBF4K+MBYYcq+5arQbT5099w9dR3ofwYodtup3pVu3u5Cm26IBLV1c+etOe6GTb8j4=
+X-Gm-Gg: AZFdTZdax9OWpoI8UQ1HKrtfc/Qkp7lvH9YXXbm4KfG9setEPAO5YaYjaxE6K66FGcM
+	TBivcIK+OQ71eZT9+3wNcTeJMcPw8rIPL3BdOK7YFfGKqRzf7mIQm1ivkw/Tjmvhz4EjvF4X8xN
+	cLr1brRxJ5pEW4oLSAg7KWqpWQsZvZX7IPTv8GlxDE9LdKctjmwnbXjFwggKo63+2AR72zUGfKx
+	df/WwYbtGay5XePYS4cO10Eq6EotZioxG1VVZFNIPJ2CwBRxw96eUOiu/MaYBiHcPttWNR5Om2I
+	ZVX0KaZHLqtzqZXHVPDQqopfk789ittpqlT23RgMXIdm30EnVsME8p3rzEHS2iwhxKl1UZfLnaj
+	RSsjtgyJVjUaoaW+Cmt7G9l9ijqk33Km2xwcDK4tz+DDFNIAziUO69qXlZriYTlMHyD/qNRBnpY
+	hEKBGwdh9HrOXCIR53U1ie2RiLhSofoYKYghkaXr3VVhnslzOEnrUK822xVgMwmumfGfYozWmw8
+	1rlM+RZ4ydcEH3G7pllONGhz6XxT5NwYoodH1yHrnQ7ffNjxngQlG+8Yf980pIad1ECcO+vOKLi
+	Yfkr8cYULfX+9RnWX4onnguXl1szylLVyNMgKdi98P83QaSX
+X-Received: by 2002:a17:907:d8f:b0:c52:4f3a:bb15 with SMTP id a640c23a62f3a-c524f3abf8emr60257366b.19.1796289876676;
+        Thu, 03 Dec 2026 01:24:36 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5248eebe17sm53033666b.74.2026.12.03.01.24.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:24:36 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Michael Turquette <mturquette@baylibre.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Jiebing Chen <jiebing.chen@amlogic.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
+ jian.xu@amlogic.com, shuai.li@amlogic.com, zhe.wang@amlogic.com, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+In-Reply-To: <20261201-audio_drvier-v9-0-cab2614f3807@amlogic.com>
+References: <20261201-audio_drvier-v9-0-cab2614f3807@amlogic.com>
+Subject: Re: [PATCH v9 0/2] Add Amlogic S4 audio clock controller support.
+Message-Id: <179628987325.3767986.4052177753363299532.b4-ty@b4>
+Date: Thu, 03 Dec 2026 10:24:33 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,54 +108,26 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/8] dt-bindings: media: Add qcom,sm8150-camss
-To: gauravsuman007@gmail.com, Andrew Gigena <mail@andrewgigena.dev>
-Cc: Bryan O'Donoghue <bod@kernel.org>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
- linux-media@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261109-sm8150-camera-v1-0-3d2e7b407516@gmail.com>
- <20261109-sm8150-camera-v1-1-3d2e7b407516@gmail.com>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261109-sm8150-camera-v1-1-3d2e7b407516@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=303; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=AKNfx16hXc5eXnomkHvLi7OtoqRNCeu7/aeXLmGLoLQ=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCpsGZVaqTLnDvffFgvT2ralUhB8PCu0+vOZnE3t/WO
+ S3/j9H9jlIWBjEuBlkxRZYa7mrxd5JaX2ZN17kNM4eVCWQIAxenAEwk243hf4lHdfFdU38Nk9yn
+ 1zoKNws93sIhWKpucyo0Ja34X0WNNCPD5t9/T3AZfHzClbf1nrAZ97kDV3yqxYyvL9F3exAlXXG
+ SHQA=
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-Hello Gaurav.
+Applied to clk/linux.git (clk-amlogic), thanks!
 
-On 11/10/26 00:38, Gaurav Suman via B4 Relay wrote:
-> From: Gaurav Suman <gauravsuman007@gmail.com>
-> 
-> Add bindings for the camera subsystem on the Qualcomm SM8150
-> (Titan 175): four CSIPHYs, two CSIDs and two VFEs, plus two lite
-> CSID/VFE pairs. Like the SDM670 binding, only the CAMSS core blocks
-> are described.
-> 
-> SM8150's camera clock controller has no SOC_AHB branch clock; the
-> slow AHB clock source is listed instead, as the downstream driver
-> does.
-> 
-> This was written and tested with the help of an AI coding assistant
-> (Claude Opus 5.5, Anthropic); I reviewed the change and the results.
-> 
-> Signed-off-by: Gaurav Suman <gauravsuman007@gmail.com>
+[1/2] clk: meson: axg_audio: add S4 support
+      https://git.kernel.org/clk/linux/c/3b9e50f9b381
+[2/2] dt-bindings: clock: meson: Add audio power domain for S4 soc
+      https://git.kernel.org/clk/linux/c/1012408f2833
 
-Thank you for your time and efforts, apparently this series competes
-with the SM8150 CAMSS support done by Andrew:
+Best regards,
+--
+Jerome
 
-https://lore.kernel.org/linux-media/20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev/
-
-In many aspects the latter works seems to be cleaner than this one,
-perphaps you would like to combine your efforts to bring the CAMSS up
-on the SM8150 platform and boards, participate in patch reviews and
-so on.
-
--- 
-Best wishes,
-Vladimir
