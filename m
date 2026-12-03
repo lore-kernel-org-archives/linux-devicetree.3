@@ -1,83 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321800;
-	b=lS6jvdO9ubbzv5d/WCmRxfCvKTVqJKWERWDSYzGoWr8woLYq+zERkTBcyeCL0PDQgO3g
-	 /I0qSjinQphfjUDx/Dw019CKf6iBLpp8ME13acw83uIH4tpyW18l/GPqMctXVslko3lTw
-	 uK4KroYsA/CL1vai5BWFE+6uph9KHXg14NbudpIC5N4DkfmenI4CBLTYhNTVPaNurqza0
-	 MNFqq2lAo2TD6fhnc+h2DF5CAervka6mQfPNZsEBzkoeRE6ZJ1jNBzSDUxRPEBrCZzavF
-	 DJ4KjF8GQGktmDS4Ll8H0MvJcN40fxVMZDxhG0E+dcBhc4fqjxX9mD0AtpBLbZtMkDw==
+	t=1796321948;
+	b=PA447+XDH/4XD0ON+QsKTN5bbZiH0rCQ5M9APfgKEItwH/YNCbXTvDMKCEWd5gzsgZ0i
+	 XzF1kXovaWLngvGuceob9Fw5n6LzTczbPWv908ivP6L/EPCKSd4VIDcE/3GakhgThJnjK
+	 87FLpJulCc5e0Buh3H/ykJx/YCh5AX8ZGwxX0LYaNxbtfKYsgqOak03/1TNEOYSZFE3e0
+	 iGkglahHMwvq9z3XbtUrHsWG/MTEwemi+nqMAzCMgDho7qDVfZMmpv9U+YHEZqF7432hb
+	 8s72ES6wfdLstQXx8uu8UC1pfIhLA3iMBgoupSbGiGAA5zfxP+aJ7fXk6ar0CrvCReA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321800;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=fV+XVoirL07+M3xnmBiJNNvUzx+SEVFtylwPmHhPOcA=;
-	b=owcmzE1RdaMTvf71DUzwXkOz0uy+yccXzeoT9OnLNbh+qWEo22EJFOHhh7jg/Yy9kBW5
-	 Nc8LEbsgnYkhcBvuTRGsv6r91Q4MW6n/3y5QwwvPiiYY2kKoL37ftAifd4QNYbTIekVuN
-	 Gt3ilW6r1oTdTRGY2pjtqrrGF8hQa+SG4vvbf/zh4V230+aSsD/Il97dhEgSGmi18aScZ
-	 D7f9Hec9NtDfuVIwt0UsxyaugBx62ic8zxYy9vhkwPvP+oxfRxmrCNTjx048ZrjWdQcR3
-	 aWy8i4OPSd7+/jotdl8ZKupYmdCQt1x+BzaVY9cdLmhuz7BMzGmKbjbtLdiXC7tpIlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321948;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=/rJUsBuwuwftH4vqg6E04sM03cNiNENIt1BfeDLYrSo=;
+	b=va5hRwUiy0XHlDw+CGR12/NicHima8O0i3OUzoyX3/BMbQuKHrR7JGzT52+DX69hMNBB
+	 LGEA9iQEKniz8K9xfH5I+FsQ8XpiHtE8IRzT9ETeenxU7dVyKrxI8DqznQpxdgAD5PVeD
+	 IH7XnagLl7E4UQj+E/tmRHcd16E5nWvpbzp7F9RvDWEKwCYldplfr9EvsdZ/XiSaNwxPF
+	 pgFPWz3XarFLtQsynmFyOwTyWLdp7Sd+Fo4H4mf78gaMJTtCSwYaYLq9JPDybgiiFxYHd
+	 CUH82HA7qE0cqpPTlWjN3fb/EU3LWbgXT+OwyS5eTJ97OmNQ4pSBVYTvbilAeOgYtBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=bezArgNO;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqrEbaDu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20291606A332
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 18:16:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20291606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E566E606A32F;
+	Thu,  3 Dec 2026 18:19:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=bezArgNO
-Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
-	by cmsmtp with ESMTPS
-	id Ypx4x3fsiyb4YZBMFxJumU; Thu, 03 Dec 2026 18:16:39 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id ZBMExvAoBhDA5ZBMEx2gxJ; Thu, 03 Dec 2026 18:16:39 +0000
-X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b11b207
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
- a=BxgfbMJPAAAA:8 a=XwKJzJyuix3x-qzYtNoA:9 a=CjuIK1q_8ugA:10
- a=-j4ASRGczZqhCHD74e4j:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=fV+XVoirL07+M3xnmBiJNNvUzx+SEVFtylwPmHhPOcA=; b=bezArgNOPQ2Hy1RAwMePDjbS4w
-	vHnnLzijmqzcp9fiQcQvJqj0qHpdGLY5MwxudzNP580Qm+dmu1xULg3M2/QMXgq/KLOwKRWq3roio
-	fN5lQXzJQg4fvmi+tfnEl/JlgVHH0ILn0KmgAOBKaKv2MGYOyJSHiiOeTLbTcR6NwwUtjXTYh98do
-	ayby18ShnVsgeWrdmUwZaYwoYqOk/u7HmtvbE33/Jqz5/TDax+AFE10dpvLq0WZBFy63rCQJwlZXh
-	H0eGro1Uzk5JNEdQP/BBpsE62cPIgnsMBPLGXKuyDFJd+Vx9eRX4KfYQaP+y/vaMclWhHePvfoxuu
-	cFhqHHtg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:32794 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xZBME-00000000B9s-17qy;
-	Thu, 03 Dec 2026 23:46:38 +0530
-Date: Thu, 3 Dec 2026 10:16:37 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: hsyemail2@gmail.com
-Cc: Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hwmon@vger.kernel.org,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sheng-Yuan Huang <syhuang3@nuvoton.com>
-Subject: Re: [PATCH v1 0/2] hwmon: (tmp401) Add support for Nuvoton NCT7719W
-Message-ID: <52b39a88-3172-4c32-9f18-c8950faef801@roeck-us.net>
-References: <20261203084635.5694-1-syhuang3@nuvoton.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqrEbaDu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 727591F00924;
+	Thu,  3 Dec 2026 18:19:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796321947;
+	bh=/rJUsBuwuwftH4vqg6E04sM03cNiNENIt1BfeDLYrSo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iqrEbaDuySgfMBL//wpDXqrbAv2AJjGRoYARVIMDifh/7lMKqVwfyy/PSkMhX9mtz
+	 f7oBujYOQv0y2rhspmSu7jtvnz1+g0rmq2usS1uqcCtAAFW27tuHayjdpJEZmOCSGw
+	 X4whdM2c9IY7vGfBIRrUbM3a85Dvo+9wOUMLuCVr0N9Dd0MTBXwlVbUhs0Q1gUv73b
+	 lJ298wRN4y3o45qzLqFo88fodtWpkuI7/qEs6v4GjvoLgMT2/lP94bmS6cgfOx/Ltl
+	 J22eEZJAbXWuFnaHxX2g9l8BL+66T8JWRzTAk6p7XgzDLfOZ/oLV3Cf+huuF/Sv0FS
+	 kh16xBe/q3tPg==
+Message-ID: <sashiko-outbox-248366@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 1/5] dt-bindings: arm: stm32: Add clock inputs to
+ STM32MP2 SYSCFG
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gabriel Fernandez" <gabriel.fernandez@foss.st.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-ups_mp25_clk_syscfg-v6-1-76d65d1b811d@foss.st.com>
+References: <20261203-ups_mp25_clk_syscfg-v6-0-76d65d1b811d@foss.st.com>
+ <20261203-ups_mp25_clk_syscfg-v6-1-76d65d1b811d@foss.st.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 18:19:07 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -86,56 +60,69 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203084635.5694-1-syhuang3@nuvoton.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xZBME-00000000B9s-17qy
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:32794
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 6
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfDcojwvD7mdVi9qt1c7WpQ7slbjAGkivBlqPlqVCntr0sFiXmlkATUBTAn3EJpYjVGeh+c8XKrG1aWDqepP6+P0WBeYD7N8Fs20mTVreVWEvLnfZCs+v
- NWCOq9wrFff8FbqLQy2MPSe0adZ1uPGtoYLJAc9MzQERDTnoaaBCpbzQSrgFYFB0iELnyY4GyjtBBI68sxAHVZUD4xSXp6qWBfq8DBvkh8Db0iNliWZ806js
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: arm: stm32: syscon hijacks CK_KER_LTDC as SYSCFG
+  register clock
+--
 
-On Thu, Dec 03, 2026 at 04:46:33PM +0800, hsyemail2@gmail.com wrote:
-> From: Sheng-Yuan Huang <syhuang3@nuvoton.com>
-> 
-> Add support for the Nuvoton NCT7719W, a temperature sensor with one
-> local and two remote channels.
-> 
-> The first patch updates the Device Tree binding. The second adds
-> driver support and updates the hwmon documentation.
-> 
-> Sheng-Yuan Huang (2):
->   dt-bindings: hwmon: tmp401: Add Nuvoton NCT7719W
->   hwmon: (tmp401) Add support for Nuvoton NCT7719W
-> 
->  .../devicetree/bindings/hwmon/ti,tmp401.yaml  |  27 ++-
->  Documentation/hwmon/tmp401.rst                |  14 ++
->  drivers/hwmon/tmp401.c                        | 213 ++++++++++++++++--
->  3 files changed, 227 insertions(+), 27 deletions(-)
-> 
+commit ecf1ac1c1204c5b9b0e91c51ad320f4722c22c75
+Author: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
 
-These changes look quite invasive. I'll need to determine if it even makes sense
-to add support for this chip to the tmp401 driver, if it would be better to add
-it to another driver, or if it should be a separate driver. Would it be possible
-to send me a datasheet ?
+dt-bindings: arm: stm32: Add clock inputs to STM32MP2 SYSCFG
 
-Thanks,
-Guenter
+This commit adds the st,stm32mp235-syscfg and st,stm32mp255-syscfg
+compatibles and documents the three display mux input clocks on the
+STM32MP2 SYSCFG syscon node.
+
+> diff --git a/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.=
+yaml b/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml
+> index a559f8b03b842..2a3c0ce903914 100644
+> --- a/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml
+> +++ b/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml
+
+[ ... ]
+
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - st,stm32mp235-syscfg
+> +              - st,stm32mp255-syscfg
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: LTDC kernel clock
+> +            - description: LVDS PHY pixel clock
+> +            - description: DSI PHY byte lane clock
+
+[Severity: Medium]
+Does putting the LTDC kernel clock at clocks index 0 on a syscon node
+cause drivers/mfd/syscon.c to hijack it as the SYSCFG register clock?
+
+When any consumer looks up the SYSCFG regmap, of_syscon_register() calls
+of_clk_get(np, 0) and passes ck_ker_ltdc to regmap_mmio_attach_clk(),
+which permanently keeps it prepared for the lifetime of the regmap.
+
+Because ck_ker_ltdc is parented by the non-atomic OP-TEE SCMI clock
+FLEXGEN_27, scmi_clk_ops_alloc() maps clock enable to ops->prepare.
+That leaves FLEXGEN_27 enabled in OP-TEE for the entire system uptime,
+even on headless boards or while the display is off.
+
+Every unrelated SYSCFG register read or write also calls clk_enable() and
+clk_disable() in regmap_mmio_read() and regmap_mmio_write(), repeatedly
+toggling the LTDC hardware gate (GATE_LTDC).
+
+Ordering clocks around of_syscon_register() also bakes a Linux syscon.c
+quirk into the DT ABI, and ck_ker_ltdc is guarded by SEC_RIFSC(80) in
+clk-stm32mp25.c rather than always being provided by RCC.
+
+Could the display clock mux instead be placed in a dedicated subnode, or
+otherwise avoid generic syscon clock attachment on SYSCFG?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-ups_mp25_c=
+lk_syscfg-v6-0-76d65d1b811d@foss.st.com?part=3D1
