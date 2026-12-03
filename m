@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314825;
-	b=3qaYDIhK3NQUjPcDchAJbFqvc+g1sq8RJmUa8NnRC5cmJhZwS1NSonNmJOUZOnwFr68i
-	 OdOatM4nvl+l3LvCH42y3Wj7W2mCy/c6qH0Wo+k1X+cSsi+wwG/LzA7NoDG9uupPeoYJ3
-	 STdvlm9syDyjSmMtKe3SV9ZVMF8j7oovEeaLlA/wNXQ/iMBTjjRa6eFZxnhrkPHe3v1m/
-	 6ZWb2oISEsX6r6G7hF//lYlEPiLvHqB2yXV6J/2pgiSYgUYzVJHdZCserNEu7cbz+XQxb
-	 Aghu276Lc/fu0gJrtpDaSmT8gH+mZFMFudW+91i9zANOjQUKjSCxzfawdG7c8ri5x7A==
+	t=1796314904;
+	b=4uFRIhMmh4R/uvyagfVSnhTDKlg7tJgoCEQFeWT+waSDbW1rSPpctFfzh2vr18VvbGeF
+	 R8EMmPILphT4x2M4LHA29lHLX0Rll9xI5Xh1FFiZQqKePtEvQbTkBdPikNmyn3Ae7vyaN
+	 pBBm2sHkJxPB78nhKDato9qXWecNJWe8mgACRyVk0DUguiNIooKylsV6+Oe/XyFJdBovQ
+	 Ubn9fkhwflj79KBlp7aet1CvTvlp09Lg3iY9q4t5MRqEkDnD+1XJzk+usdJvEWnyxaaFG
+	 asT83WWPFhA/IwTvigWRUNWcBRC3ugy4X0EmwmUzOrFQto/xjxgBxtpSfuu5js9QV4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314904;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ER32a0GjtapdNEBVhK0jqBeE92tcnk4R1Egw6SPKqlk=;
-	b=MP5fYQBN6upy6gyCLcM+yAJ+QlP32Xjk3YHCfsVMZ68+n06gglKRAZZ7FyQ4xvY3eqfC
-	 TVPBxgIPvoNjZ0Qzcz+fZolOZMxwZ4PFOrcw2+DDHRvrmRGKGBEPudeVLC6wqqOMAFOb7
-	 z7g9D8LXjhFdPxuSvW+73B8bzK2+99UEDnU96o3B6CzO9pXXS0pWqPhlNySfEDB1p+s9c
-	 lXGCkuON/uiiDRGOocZTvCsTyxat+qfQ98KBEc4YK1CdpPCmA02Kwyk/NOvicr7f5v8Y3
-	 ++aR6i9g4Yt6DsX927CKV7yob9/opvEc6d19+cgRn4kHCQt0y3Y8zkKpAb3JGciqcEA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4e/mclKrMbvaq0iW74iZmyosT6/9r5cfum32E26eZ3I=;
+	b=lsfmQMgu8D3A5z2txSanvc0b16kiz/WILNPWE5iUUjb+UgL7eCx355GLPw9Kcn2dyp/x
+	 KbiwkLnXvLXEvsUNGxcWBbM/MqB5OAEe88ju675gqmlMGYI49yAouCuJ6ft9WHGTEka27
+	 yqpAKV3d5OPlh2PYwkbP7dFYcHHhL844Ecfs4iwWNmKP4788gxsDnGQszeAP+Mva5/W+B
+	 A6DM+gxKOPgj29visg5YbWWJuK04y5ZTw8dIo8OZMYBhriV5ayGMO16pWItOm3ieDW1j9
+	 VEW3R3x10toL9MSoWFXD54e3MkbL5wT6jif0ruKJGLw5vtwtt7CLJYH1An7qW3pqI3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJkbBAZl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d94Lvzxy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B13606A322;
-	Thu,  3 Dec 2026 16:20:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9330606A322;
+	Thu,  3 Dec 2026 16:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJkbBAZl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ECA71F00893;
-	Thu,  3 Dec 2026 16:20:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d94Lvzxy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46B9B1F000C1;
+	Thu,  3 Dec 2026 16:21:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314825;
-	bh=ER32a0GjtapdNEBVhK0jqBeE92tcnk4R1Egw6SPKqlk=;
+	s=k20260515; t=1796314904;
+	bh=4e/mclKrMbvaq0iW74iZmyosT6/9r5cfum32E26eZ3I=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lJkbBAZlMS0Q3q8yWIuH1SsVsCFj/XQkmPD6QWI0SWzFLSdgnawUoysJ/pigtgOsw
-	 x/NrYFmYlgzTRqBKUFiZYdwnXL9UbMiNqSxvxlHQfMJT4WcsiwlAsH039zwuzocDvs
-	 iUTX9rzmOqtHzqwjNgfrxsx52+cymX7NnrQUB1at3eRw3/MR4dAMLcgt74QNhJpgjh
-	 Xexx5f667s3+AgqLT/+0wytkAX0XRciQCwAKMec9oWK7mVV+RLCdiYsXwTx3kzffM8
-	 zw7OIkSCrCcCGFqx3ngekFXIdDuHhiHVIfztR9LZW6jdx8mfg5OoE639RM5OW8GWoA
-	 GMY5MMd5P0Edg==
-Date: Thu, 3 Dec 2026 16:20:21 +0000
-From: Lee Jones <lee@kernel.org>
-To: Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org,
-	mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v6 4/5] mfd: max8907: Convert to use device managed
- poweroff handler
-Message-ID: <20261203162021.GM98551@kernel.org>
-References: <20261123150224.199601-1-clamor95@gmail.com>
- <20261123150224.199601-5-clamor95@gmail.com>
- <sashiko-outbox-229503@kernel.org>
- <20261202164246.GN43081@kernel.org>
- <CAPVz0n0xfz56ok_5qZFCa8MSK=zf89_ZiPFZWh7m3Z78CJeL6Q@mail.gmail.com>
- <20261202201427.GG98551@kernel.org>
- <CAPVz0n3wKOYJXT08LxTtr-8+hXEzwZJss_NPUie5m279+95_Rg@mail.gmail.com>
+	b=d94LvzxydwuPh9IOe8Flyq09MLah+Fd/UfZt3xEK+FQ++R/BmWHqkInncta0r/bGj
+	 R3T2SkFulxvBAT09g6cLNwNT1mwmHaTseFVP2rjYAQgtxX2GS21IgRvB7LpwPt1USH
+	 m0p3R3FSZhRAjp4D/WO12aYaIBTQsu8PasLzg83yAZQAnN33hFWFEizMRC4fCQ6hwg
+	 AdztcBeCoOMb4ExJ6DiUR1Vx1wBND/giEkqbBJ+7d9eN/Hx0TRmaOCa9uC9XgaYEM5
+	 ncnV6XLWcwQsvX0jre2g3w0n21hstmJd+wITPqWf6rp/IXTx/m5BCQo9Jrx1EAfmvZ
+	 NQvzk4RMcqC7Q==
+Date: Thu, 3 Dec 2026 10:21:38 -0600
+From: Rob Herring <robh@kernel.org>
+To: Gary Yang <gary.yang@cixtech.com>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Fugang Duan <fugang.duan@cixtech.com>,
+	Luo Liu <Luo.Liu@cixtech.com>, cix-kernel-upstream@cixtech.com,
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 1/2] dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
+Message-ID: <20261203162138.GA3065975-robh@kernel.org>
+References: <20261203104915.231202-1-gary.yang@cixtech.com>
+ <20261203104915.231202-2-gary.yang@cixtech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,107 +64,200 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPVz0n3wKOYJXT08LxTtr-8+hXEzwZJss_NPUie5m279+95_Rg@mail.gmail.com>
+In-Reply-To: <20261203104915.231202-2-gary.yang@cixtech.com>
 
-On Thu, 03 Dec 2026, Svyatoslav Ryhel wrote:
-
-> ср, 2 груд. 2026 р. о 22:14 Lee Jones <lee@kernel.org> пише:
-> >
-> > On Wed, 02 Dec 2026, Svyatoslav Ryhel wrote:
-> >
-> > > ср, 2 груд. 2026 р. о 18:42 Lee Jones <lee@kernel.org> пише:
-> > > >
-> > > > On Mon, 23 Nov 2026, sashiko-bot@kernel.org wrote:
-> > > >
-> > > > > Thank you for your contribution! Sashiko AI review found 1 potential
-> > > > > issue to consider:
-> > > > > - [Medium] mfd: max8907: max8907_i2c_probe() drops
-> > > > >   maxim,system-power-controller check
-> > > > > --
-> > > > >
-> > > > > commit b8bc64d186feb8ec318721e193d4a0bf70c6eebf
-> > > > > Author: Svyatoslav Ryhel <clamor95@gmail.com>
-> > > > >
-> > > > > mfd: max8907: Convert to use device managed poweroff handler
-> > > > >
-> > > > > This commit replaces devm_register_sys_off_handler() with
-> > > > > devm_register_power_off_handler() and switches the DT check from
-> > > > > maxim,system-power-controller to of_device_is_system_power_controller().
-> > > > >
-> > > > > > diff --git a/drivers/mfd/max8907.c b/drivers/mfd/max8907.c
-> > > > > > index f1cabb666d8ed..5d17971a8e9ab 100644
-> > > > > > --- a/drivers/mfd/max8907.c
-> > > > > > +++ b/drivers/mfd/max8907.c
-> > > > > > @@ -189,8 +189,6 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
-> > > > > >     struct device *dev = &i2c->dev;
-> > > > > >     struct max8907 *max8907;
-> > > > > >     int ret;
-> > > > > > -   bool pm_off = of_property_read_bool(dev->of_node,
-> > > > > > -                                   "maxim,system-power-controller");
-> > > > > >
-> > > > > >     max8907 = devm_kzalloc_obj(dev, struct max8907);
-> > > > > >     if (!max8907)
-> > > > > > @@ -241,12 +239,10 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
-> > > > > >     if (ret)
-> > > > > >             return dev_err_probe(dev, ret, "Failed to add MFD devices\n");
-> > > > > >
-> > > > > > -   if (pm_off) {
-> > > > > > -           ret = devm_register_sys_off_handler(dev, SYS_OFF_MODE_POWER_OFF,
-> > > > > > -                                               SYS_OFF_PRIO_DEFAULT,
-> > > > > > -                                               max8907_power_off, max8907);
-> > > > > > +   if (of_device_is_system_power_controller(dev->of_node)) {
-> > > > > > +           ret = devm_register_power_off_handler(dev, max8907_power_off, max8907);
-> > > > > >             if (ret)
-> > > > > > -                   return dev_err_probe(dev, ret, "failed to register sys-off handler\n");
-> > > > > > +                   return dev_err_probe(dev, ret, "failed to register power-off handler\n");
-> > > > > >     }
-> > > > > >
-> > > > > >     return 0;
-> > > > >
-> > > > > [Severity: Medium]
-> > > > > Should max8907_i2c_probe() continue checking the legacy
-> > > > > maxim,system-power-controller property as a fallback alongside
-> > > > > of_device_is_system_power_controller()?
-> > > > >
-> > > > > of_device_is_system_power_controller() only checks the standard
-> > > > > system-power-controller property.  In commit "regulator: dt-bindings:
-> > > > > maxim,max8907: Convert to DT schema" earlier in this series,
-> > > > > Documentation/devicetree/bindings/regulator/maxim,max8907.yaml keeps
-> > > > > maxim,system-power-controller as a deprecated property rather than
-> > > > > removing it, and commit "mfd: max8907: Remove platform_data based probing"
-> > > > > notes that external DTBs may exist.  On a board booting with an existing
-> > > > > DTB that uses maxim,system-power-controller, max8907_i2c_probe() will now
-> > > > > skip registering the power-off handler, leaving the system unable to power
-> > > > > off via the PMIC.
-> > > >
-> > > > Do I assume that your silence means that you do not agree?
-> > > >
-> > > > I usually like submitters to at least acknowledge the warning.
-> > > >
-> > >
-> > > Literally in the commit message:
-> > >
-> > > "There are no in-kernel users of maxim,system-power-controller property and
-> > > all new users will use generic system-power-controller so check for the
-> > > legacy property can be removed."
-> >
-> > Interesting that Sashiko didn't pick that up.
-> >
+On Thu, Dec 03, 2026 at 06:49:14PM +0800, Gary Yang wrote:
+> Document the USB/DP combo PHY of the CIX Sky1 SoC. One PHY instance
+> provides one SuperSpeedPlus USB lane and up to four DisplayPort lanes of
+> a USB Type-C port; consumers select the part they need with a PHY type
+> cell, using PHY_TYPE_USB3 or PHY_TYPE_DP.
 > 
-> "Based on manual sampling of Linux kernel reviews, the false-positive
-> rate is under 20% (mostly gray-area concerns). As with any LLM-based
-> tool, Sashiko's output is probabilistic and may vary across runs on
-> the same input."
+> The PHY performs Type-C plug orientation switching and USB/DP lane
+> muxing in hardware and is therefore described with the properties of
+> the common USB switch binding. The plug orientation is switched through
+> the S5 system controller, identified by the "cix,s5-syscon" phandle
+> followed by the PHY instance index.
 > 
-> Even being quite useful, everyone using Sashiko still should take its
-> reviews with a grain of dubiety.
+> Reviewed-by: Fugang Duan <fugang.duan@cixtech.com>
+> Signed-off-by: Gary Yang <gary.yang@cixtech.com>
+> 
+> ---
+> Changes in v8:
+> - Rename the system controller property to cix,s5-syscon, after the S5
+>   system controller it points to. The previous name read as if the PHY
+>   node referenced a syscon of its own.
+> - Drop the redundant type of the orientation-switch and mode-switch
+>   properties, which the common USB switch binding already defines.
+> ---
+>  .../bindings/phy/cix,sky1-usbdp-phy.yaml      | 148 ++++++++++++++++++
+>  1 file changed, 148 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml b/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+> new file mode 100644
+> index 000000000000..0dd518768f33
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+> @@ -0,0 +1,148 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/phy/cix,sky1-usbdp-phy.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: CIX Sky1 USB/DP Combo PHY
+> +
+> +maintainers:
+> +  - Gary Yang <gary.yang@cixtech.com>
+> +
+> +description:
+> +  The CIX Sky1 USB/DP combo PHY provides one SuperSpeedPlus USB lane and
+> +  up to four DisplayPort lanes for a USB Type-C port. Which of the two
+> +  functions is in use depends on the Type-C alt mode and on the plug
+> +  orientation.
+> +
+> +allOf:
+> +  - $ref: /schemas/usb/usb-switch.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: cix,sky1-usbdp-phy
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  "#phy-cells":
+> +    description: |
+> +      Cell allows setting the type of the PHY. Possible values are:
+> +      - PHY_TYPE_USB3
+> +      - PHY_TYPE_DP
+> +    const: 1
+> +
+> +  clocks:
+> +    maxItems: 1
+> +    description: PHY APB clock.
 
-Agree.  However, with the torrent of new patches coming through for
-maintainers to wade through, defending patches must remain with the
-contributor.
+Please answer sashiko.
 
--- 
-Lee Jones
+> +
+> +  resets:
+> +    items:
+> +      - description: PHY core reset
+> +      - description: PHY APB preset
+> +
+> +  reset-names:
+> +    items:
+> +      - const: core
+> +      - const: apb
+> +
+> +  orientation-switch:
+> +    description:
+> +      The PHY handles Type-C plug orientation switching.
+> +
+> +  mode-switch:
+> +    description:
+> +      The PHY handles multiplexing of the USB and DisplayPort lanes.
+> +
+> +  cix,s5-syscon:
+> +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> +    items:
+> +      - items:
+> +          - description: phandle to the S5 system controller
+> +          - description: PHY instance index within the system controller
+> +    description:
+> +      Phandle to the S5 system controller, which holds the Type-C plug
+> +      orientation control register, followed by the PHY instance index.
+> +
+> +  ports:
+> +    $ref: /schemas/graph.yaml#/properties/ports
+> +
+> +    properties:
+> +      "#address-cells":
+> +        const: 1
+> +
+> +      "#size-cells":
+> +        const: 0
+> +
+> +      port@0:
+> +        $ref: /schemas/graph.yaml#/properties/port
+> +        description:
+> +          Output endpoint of the PHY for USB, or for DisplayPort when
+> +          configured into 4-lane mode, which should point to the
+> +          SuperSpeed port of a USB Type-C connector.
+
+blank line
+
+> +      port@1:
+> +        $ref: /schemas/graph.yaml#/properties/port
+> +        description: Incoming endpoint from the USB controller.
+
+blank line
+
+> +      port@2:
+> +        $ref: /schemas/graph.yaml#/properties/port
+> +        description: Incoming endpoint from the DisplayPort controller.
+> +
+> +    additionalProperties: false
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - "#phy-cells"
+> +  - clocks
+> +  - resets
+> +  - reset-names
+> +  - cix,s5-syscon
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/cix,sky1.h>
+> +    #include <dt-bindings/reset/cix,sky1-s5-system-control.h>
+> +
+> +    phy@9030000 {
+> +        compatible = "cix,sky1-usbdp-phy";
+> +        reg = <0x09030000 0x40000>;
+> +        #phy-cells = <1>;
+> +        clocks = <&scmi_clk CLK_TREE_USB3C_DRD_PHY3_GATE>;
+> +        resets = <&s5_syscon SKY1_USB_DP_PHY0_RST_N>,
+> +                 <&s5_syscon SKY1_USB_DP_PHY0_PRST_N>;
+> +        reset-names = "core", "apb";
+> +        orientation-switch;
+> +        mode-switch;
+> +        cix,s5-syscon = <&s5_syscon 0>;
+> +
+> +        ports {
+> +            #address-cells = <1>;
+> +            #size-cells = <0>;
+> +
+> +            port@0 {
+> +                reg = <0>;
+> +
+> +                endpoint {
+> +                    remote-endpoint = <&usb_c_connector>;
+> +                };
+> +            };
+> +
+> +            port@1 {
+> +                reg = <1>;
+> +
+> +                endpoint {
+> +                    remote-endpoint = <&usb3_controller>;
+> +                };
+> +            };
+> +
+> +            port@2 {
+> +                reg = <2>;
+> +
+> +                endpoint {
+> +                    remote-endpoint = <&dp_controller>;
+> +                };
+> +            };
+> +        };
+> +    };
+> -- 
+> 2.50.1
+> 
