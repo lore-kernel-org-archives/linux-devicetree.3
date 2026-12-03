@@ -1,78 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.107
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796283035;
-	b=jT1rfJtOwUBKYomXuHOWsrbiAgEpbzf+o7omY3nimH6EmP9vd90mcmXygg90fAbgEKO2
-	 6D4Yvs+wNiNjADr6LFHik5GlNrZIgdLRJkjb6Ij5jxlwMxcq/RZjnUt+DbogLzNenjur6
-	 kwjC+lHPHLZDKz5R4QZNgFuQ9eq7efS5jMfe5hMPZP+j/A5UBTEQEGf9RZP4vOpcZ7SHd
-	 pom2Pb4SSmcFZG/c6i6mT+XQ3IqNHgZUlJ8E1aOo2DlagxhZ2su+jEZ3t5Dkp5jEcpbP1
-	 TrkbbF0HdZN32mOnacLksXQe93nYB0T15F87EaBXy3TCtr8HxZzR+2oJQa4pCGGapWA==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796283054;
+	b=BoTIYYP+udvtvpeTpRaLIQ8QHQ4b253BOIL3xdEHI/gXaHcuAz3xVpbhbQDFnEmkT8A5
+	 ikaKpOufpuvPFuduCmWGb7OQnAFK3/bngTjksUj5qmRtMno8YcOJa6yEig0t5aj0v9caZ
+	 cMrfz6KeTtpvFhmqhqQQX7Ry8rNNkPQYGLR9wNLX2rk7/6iDNETt+S9HQrhQI3qSp0ppG
+	 GM1P41MpphVc7B4MEBDM9ue3WIVwCK0IfktniqpnMV6CuQo8zr1aIKs3EVAj/EZlT8OKG
+	 aeWEcDYAKFFU6y4z5P/w5sprRZ6w+WoViDdQR8gO+hipxyHbgjRPwd/14JAFE/NQRTQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283035;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-ZohoMailClient;
-	bh=Z7QrScldwrJQSKdZ3st/wJQE+3VQbNlL1fUDwbRoxSs=;
-	b=ETTsCOahI2P0eygS64CKXrfFdM3PgIB1FgbkWtvpF+bqiehVSvVe4+HH5b0MMvrqbQqw
-	 0kXRrzFuJC7CiTx8KxmiMuH4AheJRmSc7nAjxPoxp5z5IPwxU2S+u758xYIh2CnLWzriU
-	 32khDAWeoT+yj7eWdxV3HcKn1Qmh7dOCoIGbSa4Wzxedh5027x6pEmEvj9xd/cCnBVdqA
-	 fK3eIaeNh3WJ9Xs/GPjR4uHn4TbVDBAOyvzFi8mB5nnWZZP0VbZaJ34a7eFXk6daczJ18
-	 zoB75KmFgBKhlt4ICuUYXcnLACGebBZWckN9CDf2ufK+E2TLdKK4ZDmrcStlmLprEkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283054;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
+	b=4R5pGymKF0zOImJH6A/AMQJWa41PFyfe++pJ8IH5p/7Ts5Tsk2Sw5Nr4oVyg8jt4j7Bn
+	 eUpC8IH56jhguvJVbp7ofaL7okGs3uPc2IHT/LIM0GUSpbNTYdNNQSASBhs7oXcskXC/x
+	 JLxCWbMNEUfF5zyiNNpcqFRmNDM/LAxlHXMoLxOhXgCJjxjVmIj1Gh1YrLkTnLkfZAeMr
+	 0z4RQtd+Q4ud6X2eFkczLwW7G3kU0NnJKPtfAae8YuUeSBwWJOcvaOyTnSb0VXrUYlDoq
+	 mfQ9ms9M/8No2HhAK0YGhpAGq3ewCFbn8YaZZYYRWBDpdAfvFxJ9x6UtQc+nlrwr42g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icenowy.me;
-	spf=pass smtp.mailfrom=icenowy.me;
-	dkim=pass header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=ZRmICv8p;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.107
-Received: from sender6-pp-e107.zoho.com (sender6-pp-e107.zoho.com [165.173.180.107])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDZ2GqSD;
+	arc=fail smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3261D606A332;
-	Thu,  3 Dec 2026 07:30:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3261D606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=icenowy.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icenowy.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5551660A2605
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 07:30:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5551660A2605
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=ZRmICv8p
-ARC-Seal: i=1; a=rsa-sha256; t=1796283014; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=BMlLPb5VdhfPOpuYGPKev55qsm2c0zKSGzb1/haxmnJZEvU4edJJlsUOoRRaUDvgauHLU/zU+fTa6cHMU7bxm75JOK/fGrbaOeA9b8PGSxMSs6ahZi/x1FT264hv75JkRvTSegVMltIRnX+JhHFHwFyyi6xBYO4aPGAInfA2Oh4=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796283014; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Z7QrScldwrJQSKdZ3st/wJQE+3VQbNlL1fUDwbRoxSs=; 
-	b=WQWJqtL7VzdTQtZe+uvw2Ki1rhymIKyHPsdS/Jpg7Dgjv5wuWp3cxllf6FILPvEIZZRPj/vRxarPBDS95iUXizE/XZ+76HEvJVBRAOUk3907+Jx2Ab7EQNHtDVMsNAC5SeFxq+Kif/8dC8V6RZrIrmb8lSFpMRw1hxpw4pq4vow=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=icenowy.me;
-	spf=pass  smtp.mailfrom=uwu@icenowy.me;
-	dmarc=pass header.from=<uwu@icenowy.me>
-DKIM-Signature: a=rsa-sha256; b=ZRmICv8pVd8JNxejiNn+zxjqPl+C2p1eSrbvy2iNXe7yhBYFjFWaaAlQacqsksWeNSlp2CamcFRuJVeXn7AjOlycFLB/3nHV+q19zo9G6AW/5ceIZRz7k3TGpte779nbFLwes2FaOod2URNrayULUBuODabvxKN4KESHIerTD1yF0qk+O4Kkatn0WQ66b0zqbZXA+4Dla1BjPcZHys3+0oRP0uwEljL3/r4u1QSoBzamVdpMT+d9hqzx6BOXGhVnq8F7llYwGk10tuDJAX3usKZaUGK03khrDJLzn9A4LHW7N5Oc9RifIwKm9Tf5H0lDZhA/Bbn8oNrIXNIdIwdYTg==; c=relaxed/relaxed; s=zmail2; d=icenowy.me; v=1; bh=Z7QrScldwrJQSKdZ3st/wJQE+3VQbNlL1fUDwbRoxSs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796283011435865.8657013774646;
-	Wed, 2 Dec 2026 23:30:11 -0800 (PST)
-Message-ID: <bbfb1cf8aa3b75d48961ecd62f48b7179b0c4b0e.camel@icenowy.me>
-Subject: Re: [PATCH v2 1/3] dt-bindings: display: panel: ilitek, ili9488:
- make the port optional
-From: Icenowy Zheng <uwu@icenowy.me>
-To: Romain TISSERAND <romain.tisserand@gmail.com>, Krzysztof Kozlowski
-	 <krzk@kernel.org>
-Cc: Igor Reznichenko <igor@reznichenko.net>, Neil Armstrong	
- <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann	 <tzimmermann@suse.de>, David
- Airlie <airlied@gmail.com>, Simona Vetter	 <simona@ffwll.ch>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, 	dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, 	linux-kernel@vger.kernel.org,
- sashiko-reviews@lists.linux.dev
-Date: Thu, 03 Dec 2026 15:29:57 +0800
-In-Reply-To: <20261202212408.3031755-1-romain.tisserand@gmail.com>
-References: <20261109160706.2272332-1-romain.tisserand@gmail.com>
-	 <20261109160706.2272332-2-romain.tisserand@gmail.com>
-	 <20261110-comical-adder-from-saturn-8c8fbb@quoll>
-	 <68b5a51d767248a71c050110d5faf6c50c964d50.camel@icenowy.me>
-	 <5398114b-538c-4e7a-9b36-35029f301630@kernel.org>
-	 <20261202212408.3031755-1-romain.tisserand@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDZ2GqSD
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5118deebcfso2108262966b.1
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 23:30:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796283053; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KMnnv4DP35+9Bab0LM07qnyl0eoclUGPVmBmTIqgCErU4Q4Syx/bBonP2Un54QVifs
+         TBij+PNfSEU6+TM9RplFkToFDusMUoeylSK8ZIWKpwWK4hO02W9/xb3smeg/tSYJtcr9
+         /7D1IuoHLJ3USXgLSszTK7t05BgsygmzQCbISlslhqH1neve2LHpMac80y9dAgupTWJn
+         D+mqyN3U2Zn4r6/vlOhR5Ptl+wbi5inVy76sQfZbr9FJkJ3mPx4xaE/YAv4G6sMNekmN
+         glkoHshs0VmjRa8TDlQQCZJPPtDAjEzeESo7laKKqspAce7jTWjjrDCj9mPGqay6rdHA
+         Mdmg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
+        fh=LAUiNIDP0BeAGclrS1lP9c/D+UYm54Pa53Dm4rH5x+0=;
+        b=LQnOP/cP+ZXGrTmGfpujSPU49Dmdne+EpbJHL9F9PtDbYSWjUHCxsHMNlKU4agZ6Qm
+         5Ur57M4HO2dctWEN+jxAfxqYzn3uO1KPspwSPkimOaSSqJS1J9/9eM9mBVk5d29ESEbw
+         Z6VsGRR7M+f8rowrVASxzgmIdCeZDn5aaSxG2isIZVv+kyWfXQAjG68ucx+VYrFEkPEH
+         jCerw+SMzZWsbmsfISaznuT9CVRKNf9uh2stbRY3ZTVifF/ZN3MDJRr9ocF1Y0w5ItWB
+         ZW7l/DXG7m2exAiIjql4ijc3ZwcpKw6Cw1vZ9tRpYbrAsCOx16hrHC1ifCunW6ygOEvi
+         Ys9A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796283053; x=1796887853; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
+        b=hDZ2GqSDxfwJW5QRM5Tb2vcF0B01gTQMGLefmqa8LW5pC3c4sNmANJ5zWnFz/EMngu
+         5ZaILuvLLXi6on1m3F+Rj2r2GBG6F8mpoaGynLv0PxuWtejdGOC5X1Ucf0SDE5y/J7xu
+         Xfi0hWyGNBjj/uBXq1ZOKB40w3pmOMvlwhVHqjCULyEO1LKcejDv1i1+n+TbiAaeMrm8
+         ybg6l8twQ79nl7d5jHyhG7anDRNMBGPiQgUvBt/fVzSZ2CftIoQgJoFHb7GtSb5+Fxf6
+         MLIRTtOUC//YoixIfWV0M/ivNHA/Xf+var31e29qZRNe4q8fUv23m6SkMMFZPbaS6EXL
+         uDAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796283053; x=1796887853;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
+        b=JxEHBJpbh+ToPjZH/pO3mi7P0EI1sS3ObT8FObjCvjf6KoOdgvcuZ/aIh+MOWrtQYb
+         XqBX3qD6VMKFDY04ErP4zSVXUiqmT4UHPygfsiV3FIJS0OJvIW4DOUaCYJz50QV7kue8
+         pTu5/F269FjvQZhsdruwDBXYUc+SGNroFv/zWsYidYFAuWph15Zxl8ahof6CqZjVUuDI
+         kEutPOan6yyWaEMguS0uDfhmKr2z/OiqxyUDq+MOEmmhqRHZF+2HYG25h0B/dNWNj2d2
+         nFst9dS2S1AKOxoZnDRoD2UvxoAq2wr4OQqHN0TtfhIPQOfa9sFf08JAm9/mt/l7t5nP
+         4PWQ==
+X-Forwarded-Encrypted: i=1; AL+hErEnFVh3hMmCn1g1FFcqXMmWtU5iG/qcpibGY8xOrb7QDhl8pUQNCBX/Hgzyx30TSag0Ytk7qpfsmWkP@vger.kernel.org
+X-Gm-Message-State: APuU4Z/esQc0AGCBLKxrCDYM6YM1Mhslw7LZS80UUhkSuah3EuHoji3N
+	LOYKeJhkAId5XkebmkpAi7FL5natWQvHQJBhmF+fWF7r0zmtAQCpOGTdGI06YZCF30c7gRJVmcZ
+	q/AwU9TSq8VUIBybGq+OkNkLJjYD9F+Q=
+X-Gm-Gg: AZFdTZewwt74TmDZGvlChay7jxrIIw/1TMb8UG4+W+gV5kSuQCyVcUDamLWe6uOm/Fm
+	BRCMUmw3a5afdB4mM5JSJMuug1JzwsWHo6w9o0LSM8EHZ/xDvlUOfGjLGTbFOKhfsGGywUz1LAO
+	o/u6W/nu8RxGOQ0lkdzIYxzdlhP/TejjWRjFy4ju+WBQiBc5vTyUdsw+rYNwmoRRv1OGyX91evn
+	IXvzgsaHkXLWvlJNynPCZJyw76+EJVf1413CQ5Ic1a7JHsdkfJABWLgLgEvtB/u2GPAcQjzgkMy
+	vA8bK+yQqgdLSOVdiKs0OHG1ldRhWqrRz83kszQH+mv/pMXncR3V3jakx7eLc1ThdjMcr+TFXGz
+	MmGHT9Qg+8w2OqB2tyxK9mgV5HpTOUIj73QVZqg==
+X-Received: by 2002:a17:907:1b0c:b0:c51:e6ed:9e0c with SMTP id
+ a640c23a62f3a-c51e6ed9f6emr1435486666b.12.1796283052603; Wed, 02 Dec 2026
+ 23:30:52 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,43 +104,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ZohoMailClient: External
+References: <20261202144329.3167956-1-a.shimko.dev@gmail.com>
+ <20261202144329.3167956-3-a.shimko.dev@gmail.com> <6bead654-3177-4326-909b-c7b52fa4a4ee@lunn.ch>
+In-Reply-To: <6bead654-3177-4326-909b-c7b52fa4a4ee@lunn.ch>
+From: Artem Shimko <a.shimko.dev@gmail.com>
+Date: Thu, 3 Dec 2026 10:30:40 +0300
+X-Gm-Features: Aa3M54orhhWg4qLKwoH2VQPwEAYExSF3hC4NvRp8vtZn8eDonszx2DlDJT34Do4
+Message-ID: <CAOPX744wYc7JLrjcePWWpAyU_Uzbd37hsxBfjwAmUYRwu1nWow@mail.gmail.com>
+Subject: Re: [PATCH net-next v8 2/3] dt-bindings: net: dptel,dap8211r: add LED nodes
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net, 
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, 
+	krzk+dt@kernel.org, conor+dt@kernel.org, maxime.chevallier@bootlin.com, 
+	pavel@ucw.cz, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-leds@vger.kernel.org, netdev@vger.kernel.org, andrew+netdev@lunn.ch
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-=E5=9C=A8 2026-12-02=E4=B8=89=E7=9A=84 22:23 +0100=EF=BC=8CRomain TISSERAND=
-=E5=86=99=E9=81=93=EF=BC=9A
-> On 11/11/2026 11:28, Krzysztof Kozlowski wrote:
-> > Yes, the same for Qualcomm. So I actually wonder who needs the change h=
-ere.
->=20
-> Sorry for the late answer. The Allwinner sun6i-a31-mipi-dsi host needs
-> it, and the PocketGo S30 of patch 3 uses that host (A33). Its binding
-> has only the input port, no output port for a panel endpoint, and the
-> driver finds the panel from the DSI child node with
-> of_drm_find_panel(device->dev.of_node), as Icenowy described. Panels on
-> this host are described that way upstream today, e.g. the PinePhone
-> one in sun50i-a64-pinephone.dtsi, without a port.
+Hi Andrew,
 
-Personally I would consider the panel without port practice legacy, see
-[1].
+On Thu, Dec 3, 2026 at 2:45=E2=80=AFAM Andrew Lunn <andrew@lunn.ch> wrote:
+>
+> On Wed, Dec 02, 2026 at 05:43:25PM +0300, Artem Shimko wrote:
+> > Document the optional "leds" node supported by the DAP8211R PHY.
+> >
+> > The PHY exposes three configurable LED outputs, each of which can be
+> > assigned a color, a function and a default trigger.
+>
+> It this needed?
+>
+> >    - $ref: ethernet-phy.yaml#
+>
+> contains:
+>
+>   leds:
+>     type: object
+>
+>     properties:
+>       '#address-cells':
+>         const: 1
+>
+>       '#size-cells':
+>         const: 0
+>
+>     patternProperties:
+>       '^led@[a-f0-9]+$':
+>         $ref: /schemas/leds/common.yaml#
+>
+>         properties:
+>           reg:
+>             maxItems: 1
+>             description:
+>               This defines the LED index in the PHY or the MAC. It's real=
+ly
+>               driver dependent and required for ports that define multipl=
+e
+>               LED for the same port.
+>
+>         required:
+>           - reg
+>
+>         unevaluatedProperties: false
+>
+>     additionalProperties: false
+>
+> It seems like you are just duplicating this.
 
-Maybe it'd be better to allow ports at sun6i-mipi-dsi binding and add them
-to allwinner DTs.
+I was initially doubtful about the necessity of this commit,
+since neither maxlinear,gpy2xx nor other PHYs (realtek,rtl82xx,
+motorcomm,yt8xxx and etc) have LED descriptions in the yaml bindings.
 
-Thanks,
-Icenowy
+Yes, let's drop the dt-bindings patch, as ethernet-phy.yaml already covers =
+it,
+and the number of LEDs is verified within the driver itself.
 
-[1]
-http://patch.msgid.link/dki5db5xizrwwijmjbnbx7irg6if24l7punctr2wx35j4toi5c@=
-4rip7azwzt2k
-
->=20
-> The S30 board devicetree is not posted yet; it will follow with the
-> panel as a child of the DSI host in the same way. With the port
-> required, it could not pass dtbs_check, as there is nothing on this
-> host for the port to point at.
->=20
-> The Rockchip and Qualcomm hosts keep linking their panel through the
-> graph; panel-common still allows the port for them.
->=20
-> Thanks,
-> Romain
+Thank you for your review =3D)
+--
+Best regards,
+artem
