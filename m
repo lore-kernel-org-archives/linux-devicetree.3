@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302057;
-	b=QjuGDUewI4r80lmTz/6SZNlYC036kUakkMlB8KmF4PvJ9AbNEqW1Kggf9Obu8Otm/5YD
-	 ANW4R+IPbwC/LKwDmwN1p358fQ2uH9iQVmnFst+21jr6kcmhe7uYa1ifhpecS2D1MCAJY
-	 QPee2/yY2K1A4tn8RslPNMFzPRwRir9Vq2dZg9WLBJvOnp585dxvVGSESprVGFgSO7mTr
-	 LlQRJ6y4FFcLG/IpmNj8uzIHCSJAEU1Tt7T8P+yJh5yxraU0h/Z/wYmeMfcPwR+ZyesVs
-	 DXRv0yxmnTE8u3IasYg8Xj5dTGDXc88yNQecJfAbM2Hic8nMrvnp56WBjgFy3NKhLtg==
+	t=1796302058;
+	b=Fpo01ZPTNessKhavrm7op3H1vHV5jsl8i4SyVU3r8jLg/4rojYXpJzyPKZfeOyjIz8o0
+	 Omda7Hqgq9d+bRkdUm/xXbuwjBFfiv7PZOx9o3EvEUFFnxdjOOkarn9Dwk4NOqc6ndA6Z
+	 MQUn/VIhQVfNy2KcODqRJjTMCKh//GMUuhidapeXMiPywc3yuYoCJsH+7rzRQOhMAgPBU
+	 EO1TX3TJhWICBMsZv9k9n2sd6h4nzhAMMo966e7uVQLPSPf5XcOQC+iZbym9/GMt50FZG
+	 glqkVK1Ck324Gs7HCiS2wqjeRldAL3kk3HLJcLGUxR88Ql02eH1TcHkmTBJ3DLcfhrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302058;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yfsirtqDTEcbptkfdZsJgJD6NOsWRAJkVacJQOQBKSY=;
-	b=q5XbZc04jdQNybc7SKN/PtttarDu/ANP9+16pvTE7j9MRi3RHMmyMO4euQhd4kCANw5u
-	 3DTyqs3CsEuqLY6GEc9pombBCchDOqjAB5B0nQhzGzK4BijJyZ9iYq2xPxbbVUwd4GEii
-	 KHxpJ4y/FxnJql7+AfthGh/FWnNerbnk0Bvf2jHvvdgNI0F/VdZV1uS8RL3I9TpbKhCV0
-	 foB4ghMv1alm78wUuPhHTzUzba6+7ejdokLgKUqX4YWrqXbW6Bk5evCYc5szsY+BUQ7fc
-	 uzHmGdbIZnd4pgx8Jji46OA1TtDG7jzxgdRSmIAUsSNUTznQAAhg/UV+5swk6EiLZbg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Zbevf8ZRdsPN36teUs9N6lUaf1Ik6GkcKqNcJ7nldkQ=;
+	b=tWelpNHmfs23WRo2rns6I5uSAO6Uz9nLexsH17JfHliafCCCY4FifYvotCaFOBpQ1dEI
+	 kfzNd3Tq71WYLxiQPxmhCgX9BgMnlx1VyGFawZBYNmRLKla7PD0kBgTfFNxMaPaX/+s7g
+	 3CqJJ4QIP/BPuU+dwcW1BMxEwuUwLD6zyMLjQIL/sy+XpArzOBg4mMy2JbNni6zg77Cno
+	 y5iuErX/yfYF3mrpBF/L6ivEXW6TkHU1/+7Qe5A13gcxmkqFBGop62RcgC0XCO07wJQ4f
+	 HCSS/Hniw7NC8cbiJI5jPfKiswtl4H79KPqxd+hqinrzsCjOp4UpGYlyuccnGF/gIrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ylG8DQKH;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QbHilXLO;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 511AF606A32C
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 12:47:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 511AF606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E876606A33E
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 12:47:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E876606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ylG8DQKH
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so85041025e9.1
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 04:47:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QbHilXLO
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so11819807f8f.1
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 04:47:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796302056; x=1796906856; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yfsirtqDTEcbptkfdZsJgJD6NOsWRAJkVacJQOQBKSY=;
-        b=ylG8DQKHX+NLHy/SjyAZ8/ROREcI5gJfFC9/0du94ieb4LUAfQKqTROFoF59Lr/HxE
-         wc9E5wsB94kbMuUSNtU+UoEa2NfgQvx2qdmo8og3VNRVmNRewm8XAJI9M6np/bXSeY89
-         ENwbfJA+Pv6z20fE0iLqAJjvzbti2uEUxXwylepR7wP7Vfmi3TgbNWmLabw5WHa8/wLI
-         EumT8DUGv+kgyKNr3odruYrazjeydSYp4rPuwohKHuPVX1gcyPykF8A1I3/JcW9opNSF
-         aHPEc5LkE0+j4TbaARaL7OPTM9OeTdIwwZXNelFOReMYSm4boaKZubNMLntSIWdj4Hr3
-         PujA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796302056; x=1796906856;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796302057; x=1796906857; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yfsirtqDTEcbptkfdZsJgJD6NOsWRAJkVacJQOQBKSY=;
-        b=mWG1+ThnpdKfq5s7zsHY0uyoMk5YYLRIh++ULHnIcE650oOJsYRe1eZ5hfFHmzd/84
-         QATIyqkmMHeELU05cA3AvlAwJSKMIP0l9GNJTXzJqKK8c+1BBNaK44VjA37W4iOYJ9Zp
-         Sv/1gpcrD0ZqPRfSAvO9cptdpuANs8Xya8siQlvoQ3FLAGzEjtoHDakSFrGXbvE7C4Ak
-         Txm1vLApN7top/3aiJm6icxMdiMNdF+TuGooZGB/a3SxpqPvK/BIBIPkTFCV0B/Y51uQ
-         AjJgwvNsYhexvz40oHKW3Z2+OegHWB2RLPNuPgEeECIO3rzn7mCJwu37Dh3LAZ+1zltO
-         YHkw==
-X-Forwarded-Encrypted: i=1; AL+hErGo3X0HzYfkiuA9XQVaAkfGobKsPKmIxp5gDCfVNnERSYaW2Gd4+iakgiYUqCksIm2cyMnpKOHynRFK@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lpGGfxaHFZ/iS/MnGC6ldnctvKkod+9DZa7dC8AY4LLxt238c
-	lTqleSMsBKOC3m2XaPw7TlEdaC9B6W/SKwvKBI/D+gLiTpJnEdti6Z9I
-X-Gm-Gg: AZFdTZfIak2vcywejzkzgQ++yE7OqBWvLRhgkxQDAFKS4eEnTBSUscQtG296cy3X746
-	xvXvY2Kz1JwZWTLQabpK04lmIWFAPG3AFP80iMEDd9/rdb0GBUZqBpqnUSapwsdRNlmU5mQ1KJa
-	ZwEc943dqxZL7IMOudCsly82mYhbnR581I1yhOEYz8slc40a5DAImYSuyUuukZPCcSODdxAgD+m
-	aexSBi2CKLmMOijN8wiiTnTs/35DmUFvOiEHEe5ZzeTMltNUGssQjmSASJMeWLPPpRIRhqEWJOU
-	dmxWy5fI6OpOKH0cSsGpZ8UGMtkuY0xH8yt1BvVMUnJHFIKnSPMUSg//QgCCiFexzUqGToxRDwH
-	zisgkmbEEh2G3cWZ0XIx7w67nugYOXcpYOWPv4C0GO9IGpodiOfs/2523kzwYX4sOHeYWtgkueR
-	ObY45ojDYwF7jCH/RxPSm1mVTQQMrIQbDbvxXWe2qTaZjibsIhNfCwmp1g63FAtYicad/Ueo/Jn
-	ChFw7Xt0pBDdKsuYw65gjeyJq/yWQwaJgY1tOg+F3HIIt8E5nwpgsw0XWTUoRHzb6H6gTVZn6aM
-	A95uNVyrdcPfZZ7YiY+jfGdns2JFMjurhYw=
-X-Received: by 2002:a05:600c:a08b:b0:4bb:6651:9eda with SMTP id 5b1f17b1804b1-4bb88922ca4mr798907885e9.14.1796302055607;
-        Thu, 03 Dec 2026 04:47:35 -0800 (PST)
+        bh=Zbevf8ZRdsPN36teUs9N6lUaf1Ik6GkcKqNcJ7nldkQ=;
+        b=QbHilXLONQLjiuIJtGMvUGoYM8JIfj8qRYd+RenAxJpgbHyq167aP8oGbFy6msZ/6d
+         NJOZK7rbuxYzptoDCYhDkD7eLYFH9yUFaUwMVzJxzBouRA3fADEM2hu5XpmXa6nDnRL4
+         4DtWmEWegKA7Ktsp8G/zv3kwdaKSWpwC/4YZJgfrckwEwxceQgq/ZLxBo5555aEJIjYC
+         lxD3xiC9Vs8r21J6dxyFen7s6A9Z4nYQqE8ovpkNPIIFuW8hlm2SHzEuGlVsnLHFTQMo
+         BxT4H9n+J4n80J4yCOmC63x294VGhnURipyZmVOiqcSOMP/+qb88aYxF9+22hFCRRZ/E
+         Pbvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796302057; x=1796906857;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Zbevf8ZRdsPN36teUs9N6lUaf1Ik6GkcKqNcJ7nldkQ=;
+        b=Mt46429ltFPbVTVkQZXhAPG+ikf/m0cAVPFIw1THeIbIceuNLC2wm+XLK2gHB4XBSy
+         TcwXh4tByg/SVgedseoz5oGr9yar0B6NIeqEfi/kqtk5L5lBvEfwfsJamJ4glL+ssKyF
+         /cScwvA17CtFa4UOp/hawaYvW73/QkqSonVoGC4K5MfdlL7Xz05E9IB7rBwCfapuLS51
+         AynpHUM5cKviY897OHvypTusc7FwKO8xYSBLaEtpM2bc/4lMeVe/rEcrM9pBtTx1/zTA
+         bg/XwsP7PjbCrXA4Q7T6NPPirwqOXtACI3BsmJ0/Ub4xnsfdWr0yupOVu+HQF76wkvAU
+         1pQw==
+X-Forwarded-Encrypted: i=1; AL+hErEkpy7V7s2+gwdmCEPtiKHxJ9hZlLqqH5wqLMj+AvmEuhdzxrFHIGH/JTK7SLjmoLvWaHA8JR6Vm3sz@vger.kernel.org
+X-Gm-Message-State: APuU4Z9cBBfnHgFdx9XGDLhSAwqEt8BYweQA1lAfhrQoMIOoDSbYzzIM
+	3PK9Nzj043Px3DM2u/E/RMhcktrDls0y2QVPSeca+bOqVEsf7UWc7muh
+X-Gm-Gg: AZFdTZf8HNRpDDcWl5jK6jqZpeHEYE0L43fIi2IovQ7mMFopYPAtkhRAprSbHYsXgSN
+	lgcX+8nim2CdK2bShOZjD2B6b3rYMvEta63mm9VFUwPnaG6fRfa2hBCZZ5Q3YLrCVeEL6ssm1yv
+	3p9WzgHaqNNJ5RMfieB0CmGNAHEw2jZhP4FurI+6EfwzLE/LjzErbhqJce9joFgZmcJhWyM/2Ng
+	QyEXsvFt/CV81fFJMnKFZuIXioksQ9oVq1M392MGKxseeetE6Sl2jvRHwTNI07SUv+jCf+AVkYh
+	9AgF2yrLnwa9LZTNehTKHcobhgFnhAhoq/nvSp9OMyLAbC947Lo8+PujlwQppzmlDpEyyUeJfc+
+	ElA38V4qau3ojn5cOZK5QyH9E6ieNEQ4WP6Tv6DLWwMGO5H8Lj/mUSh4Zxy58PVlhCnuavy01HH
+	BBNUHP6JiJdHEhEh44h322osItTApr+AxCEkJGsnebQ+MVo+Ztkn4kW9CQZPZ8pvbfkfcUsV/SV
+	3BtKf/JfT91CjmkK+EPIyWcX/HDK+Y4CPEfRQe46woyHxPiPfW0jmP90OwnHoz6Iz+iSxKRd/2Z
+	nY1xnUIjW4Rd8LGxmCsVqjMDrIulbbJdfG38
+X-Received: by 2002:a5d:6f0b:0:b0:4cf:fa10:2d31 with SMTP id ffacd0b85a97d-4cffa103183mr2668720f8f.25.1796302056597;
+        Thu, 03 Dec 2026 04:47:36 -0800 (PST)
 Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm85126256f8f.2.2026.12.03.04.47.34
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm85126256f8f.2.2026.12.03.04.47.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 04:47:34 -0800 (PST)
+        Thu, 03 Dec 2026 04:47:36 -0800 (PST)
 From: Mehmet Fide <mehmet.fide@gmail.com>
 To: Mark Brown <broonie@kernel.org>,
 	Liam Girdwood <lgirdwood@gmail.com>
@@ -96,10 +97,12 @@ Cc: Rob Herring <robh@kernel.org>,
 	asahi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	mehmet.fide@screeningeagle.com
-Subject: [PATCH 0/7] ASoC: nau8810: add MCLK support
-Date: Thu,  3 Dec 2026 13:47:26 +0100
-Message-ID: <20261203124733.2101884-1-mehmet.fide@gmail.com>
+Subject: [PATCH 1/7] ASoC: dt-bindings: nau8810: Add MCLK clock
+Date: Thu,  3 Dec 2026 13:47:27 +0100
+Message-ID: <20261203124733.2101884-2-mehmet.fide@gmail.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261203124733.2101884-1-mehmet.fide@gmail.com>
+References: <20261203124733.2101884-1-mehmet.fide@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -113,42 +116,87 @@ Content-Transfer-Encoding: 8bit
 
 From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-The NAU8810 needs an internal master clock of 256 * fs, which the driver
-can only divide from MCLK. With 25 MHz from the AM62 AUDIO_EXT_REFCLK1,
-48 kHz and 44.1 kHz both play at 48.8 kHz.
+Add the master clock input. trivial-codec.yaml has no clocks, so move
+the nau8810, nau8812 and nau8814 compatibles into a schema of their own.
 
-This series lets the driver take MCLK and make the system clock with
-its PLL, along the lines of the nau8822 changes, with two differences.
-PLL_EN stays with the PLL supply widget, so the problem fixed for
-nau8822 by commit 390cdd61a947 ("ASoC: nau8822: reprogram PLL after it
-has been disabled") cannot occur. And the PLL is not switched off while
-it is programmed, as in commit aeca8a329502 ("ASoC: nau8822: Add
-operation for internal PLL off and on"): the NAU8810 datasheet does not
-ask for it.
-
-Tested on a Verdin AM62 with simple-audio-card and mclk-fs = <256>, on
-6.12.120 with the series backported, also with lockdep: playback from
-8 to 48 kHz and capture at 8, 44.1 and 48 kHz run within 0.2 % of the
-rate, and a board without mclk-fs keeps the old behaviour.
-
-Mehmet Fide (7):
-  ASoC: dt-bindings: nau8810: Add MCLK clock
-  ASoC: nau8810: move nau8810_set_sysclk()
-  ASoC: nau8810: set NAU8810_REFIMP_80K only once
-  ASoC: nau8810: Lower debug print priority
-  ASoC: nau8810: Do not configure the PLL if freq_out is zero
-  ASoC: nau8810: Don't reconfigure PLL to the same values
-  ASoC: nau8810: add MCLK support
-
- .../bindings/sound/nuvoton,nau8810.yaml       | 51 +++++++++++
- .../bindings/sound/trivial-codec.yaml         |  3 -
- sound/soc/codecs/nau8810.c                    | 87 +++++++++++++++----
- sound/soc/codecs/nau8810.h                    |  3 +
- 4 files changed, 126 insertions(+), 18 deletions(-)
+Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+---
+ .../bindings/sound/nuvoton,nau8810.yaml       | 51 +++++++++++++++++++
+ .../bindings/sound/trivial-codec.yaml         |  3 --
+ 2 files changed, 51 insertions(+), 3 deletions(-)
  create mode 100644 Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml
 
-
-base-commit: b5b604242c1cc418d202d29d73fe8ec2db833a03
+diff --git a/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml b/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml
+new file mode 100644
+index 000000000000..285dc08ab289
+--- /dev/null
++++ b/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml
+@@ -0,0 +1,51 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/nuvoton,nau8810.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: NAU8810/NAU8812/NAU8814 audio CODEC
++
++maintainers:
++  - David Lin <CTLIN0@nuvoton.com>
++
++allOf:
++  - $ref: dai-common.yaml#
++
++properties:
++  compatible:
++    enum:
++      - nuvoton,nau8810
++      - nuvoton,nau8812
++      - nuvoton,nau8814
++
++  reg:
++    maxItems: 1
++
++  '#sound-dai-cells':
++    const: 0
++
++  clocks:
++    maxItems: 1
++
++  clock-names:
++    const: mclk
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        codec@1a {
++            #sound-dai-cells = <0>;
++            compatible = "nuvoton,nau8810";
++            reg = <0x1a>;
++        };
++    };
+diff --git a/Documentation/devicetree/bindings/sound/trivial-codec.yaml b/Documentation/devicetree/bindings/sound/trivial-codec.yaml
+index 9a35dfb17349..9fd2802bf391 100644
+--- a/Documentation/devicetree/bindings/sound/trivial-codec.yaml
++++ b/Documentation/devicetree/bindings/sound/trivial-codec.yaml
+@@ -27,9 +27,6 @@ properties:
+       - dlg,da9055-codec
+       # Nuvoton Technology Corporation NAU85L40 Audio CODEC
+       - nuvoton,nau8540
+-      - nuvoton,nau8810
+-      - nuvoton,nau8812
+-      - nuvoton,nau8814
+       # NXP TFA9879 class-D audio amplifier
+       - nxp,tfa9879
+       - nxp,uda1342
 -- 
 2.56.0
 
