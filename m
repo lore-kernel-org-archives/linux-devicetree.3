@@ -1,57 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327676;
-	b=QfqJSjt3UnR/n0pE+M8FFQMuR4REZtR9k+0n3AVZX7xdRSVmjLtVUf0hsDowsxwh9FDa
-	 PSsEl8WkAZAG44yyOh+Iuazpm07keD8InLWttf1BVJCiHH0em3x9uWELUdK4i6rs8KE9I
-	 pYIOMEJajZUD/iZqrfqHt0MD18H7x32sS5/ArRR2h4fuq0kFQxCft6bOuHtUglouHyyN8
-	 PHMPo9O4O2jPPBCuH9p1JD4I/5mNUHEbvJWOHQbPibAIhQz9l2PEZJ4wI8qZf7vsl7vTo
-	 14oC/2wKev+Jc2nUMQf3YQWzVvCOWOpPHYbv95L+EgGVvU/odUaJFSHdcI3WakESg3A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327676;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=lTqcWCXHCXtw6PaHY7ckWEXT3XBdS5V7fFn/GAJW4hw=;
-	b=eUl3yYJ5XXLi5rdZQXfwKhCPCUegDg7dNyxzN8Ov2dLUPMRQZT8Vs3zJnEDjHAmQ8ynR
-	 IXG8/MYonjqmG8Gy0itFfc3g46CebzJ97MEAryrtY9Ja442Fuwb9p4mKx7aDaqVJjXp2o
-	 izV5lR9EoaUrQLdEY0Ix7hDumDzY4skHcvtOqJEkcaccKKRh8H0ZZW6hLZrGGzweyNak5
-	 oISff3H+kq6oq0XcYERvyVsk55QSBV64Rv6k+HBeOJ3xo2WB7pn6n69Ik25bo/bNdVO+v
-	 Dnvv34FtA8wtq3aBvJ9ZDLknQCJV4NqzksJ363EiB1phachhZDnbkbDXv6atPj1Jwcg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGSePRdI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796328339;
+	b=a4v22KqkGM83T+Sh2EBoSX+a7bulzhAAHin3jNV2TZToa80swRsAGNz29qySh/6KtOBs
+	 NxQ26R/iFtHswBfDNmc/ZfQ82vYzazCrts2uKTUREr+VhtFioqUxP29sOzqziu2MsyzKv
+	 w0XlmIoc+HJMRsEOlium5KAqAdaL+9AXIJR5oK2AbaCkd+AUuf7prOmIKgkHGhaLFFOCz
+	 3/hjoDvojN49qp7SXpblKBMs99Bf7cU8y6iFHc46vnffJRNyRDZEOyNooxqjFyMi3g8pk
+	 vgXAoq2nNkEuKjfri7VziYu3JwfN7YkzJVyll5rXqyTyS8/2OVnrnk7R+zxGJq9Xe5g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328339;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DBbA5M6CmfQTJZNsk2bxVtc7dlfWpq2OJgVYSNTJmO0=;
+	b=gcdAHqBosJCDXkOn6m5D0xwyLyK1h/IiF2cj72zVRmtZzVIacfWyeskiuGmC1c4AZS0Q
+	 WiPNR/GoCMxncGvIijXD2oaoZSU9a5nze661HSHg/6d/MghV+Djbvr5OJR5B45DK5HGS7
+	 bvRvb0uNS/hGthq93/Xw46/B4YWGPrPghHkB5Ivdpr3BKYlUe/dDOKg84rL1Hcw3ub7Mp
+	 VDvlysm/NUphyHjkhFI8iicJJnBQR83Q9uh+hdZb0sbcH6UQwXzUT/n2S5+HFpzPvOgs/
+	 TUAW7z/U9JiMaezy6hzX4+HBHjW/gxliCjYVd0PHZVvjvOVukWqPiZurB/JrOLgDeMw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VflkeSTn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.13
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011013.outbound.protection.outlook.com [52.101.70.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B58E606A32F
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 19:54:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FEB606A322;
+	Thu,  3 Dec 2026 20:05:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97FEB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGSePRdI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B581C1F0092B;
-	Thu,  3 Dec 2026 19:54:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796327675;
-	bh=lTqcWCXHCXtw6PaHY7ckWEXT3XBdS5V7fFn/GAJW4hw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IGSePRdIC93rsnZszv9y1E2BWNhXy7tJNrWTDoRFCQijkRRZHUtjiY4e5LfkNZwHG
-	 aFqgdsRVWGQDitXwIvf+2tnauZX6Z6E5b/CkaqBPT3Xf3X7LPtPRg+P3MGAh7umW9f
-	 xI+dkk/S5vgrQQ7vz9hjcecEmJx8C/xRzhWrQCsWfzT6khuH6PhoyMyQROBbLm5CTR
-	 zOK5Y/SZOyXgHNzhPjhmHQFTgjCGB0El9lN4UhbMq0yCGV580mIg+gXkgM3UFmwUn5
-	 2DTLrm20XLnyubIA8lMhBAdgDmT/DiW2SyGi5k3P6f45tsBQXer5lC93ioFOx2mLXB
-	 ncznyjII3qxXg==
-Message-ID: <sashiko-outbox-248572@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 7/7] arm64: dts: st: add power domains for STM32MP21
- family
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Patrick Delaunay" <patrick.delaunay@foss.st.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203181556.v3.7.Ibc243544a13186cabedd574e63a3a1f881f9fcad@changeid>
-References: <20261203171721.1525015-1-patrick.delaunay@foss.st.com>
- <20261203181556.v3.7.Ibc243544a13186cabedd574e63a3a1f881f9fcad@changeid>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:54:35 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VflkeSTn
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sr44PmdILQZPmw+EWiqorDCgiFnDX7p2mJ5/cucT3puQoriqNT6LSh/1oBrCc+JJx3vjZVZ83VGLzvdqSLmZGhXnLsIq6wf+q7gRH8P79dTBMT/DkwIKV0J7QUqSORVjFV9gZLK44CcR0KsmdKkXt2K/r6vXKV111Tlr/ZsYgq32DcjvH8XB68Bro6U0lRGBoLt9WUDL+BVL9pUA11w8g1uGB68o6AsDA7FDWKMspjqfMsGYnU0R55trQcmsjrmqtpTwahsSPu1qfS8c8XzpYgvbtnndIP4x+dUknDCiED/RgttRmZqCX9KyAhgnxZYD8eUdXueE+dkOFucbgU7X6w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DBbA5M6CmfQTJZNsk2bxVtc7dlfWpq2OJgVYSNTJmO0=;
+ b=qO6rAmH3p+HMGdkutJMi01ujgAD1miiUHlH6MFnpF4F0kAQ839KmvlFCiES3o26n32WtEOoFRBdz76bXIw/8Hp8QZez9dU1p9PpTh70Fy8aPsTkOL/D/rYKVxsjWnLxGaV9f7g9TLb9KG4FNVekhNQfzD8ruwFlT6b/QnlJDIqjIFDKkZRzhx2ur+WR1vWm/qjXTmQ2WXM5/9ZiMtcP4ruLUhmOOZddBrfN18c7BRVxVz7SA4gbEc3LFAy2ReO/HyUNRg2BEC0l320P6tfd/dB5R1QTCIjRpdfma3x/PfKpHv00dfMyHnCdsnup/97/UH2vI/gvhXktnntd2RX23bQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DBbA5M6CmfQTJZNsk2bxVtc7dlfWpq2OJgVYSNTJmO0=;
+ b=VflkeSTnHCRI6WtjF0TD5evqI/1TkahnlglEvHR5vGZC6tmjKq0t40Vcg06QKs6W4yPVT3Wr/4uFoDqCLpFBadiQU7WI3ftG1HtL3ObFKbqRpxxZtL9DSRnrRO0pNuj06oNR0ndhq69kDX27dyEVBbX2avSpqhJCbaOST1ckOpLfXxKqcBbYqJIdGdYhtju1k19aF2k6tATpYAgcFXt8mAZhT8u3hdHMplt2yIsOTzlmuSt5hX6nyWKapMS5gKykOWnBfbOw+4hcC3ePsgDYlCwT4d3BXrm5ZyvWT6mGfUaA7iRksNbOKWScDK8/xyeBnmE4YITSVX4SnNmGoBqCZw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA1PR04MB10528.eurprd04.prod.outlook.com (2603:10a6:102:445::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 20:05:35 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 20:05:35 +0000
+From: Frank.Li@oss.nxp.com
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Yannic Moog <y.moog@phytec.de>,
+	Benjamin Hahn <B.Hahn@phytec.de>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	upstream@lists.phytec.de,
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v4 0/6] arm64: dts: update imx95 Libra for the newest hardware version
+Date: Thu,  3 Dec 2026 15:05:29 -0500
+Message-ID: <179632832159.1022101.10442691774109153302.b4-ty@b4>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261203-wip-bhahn-imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de>
+References: <20261203-wip-bhahn-imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: CPCP307CA0012.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::13)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,92 +107,103 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB10528:EE_
+X-MS-Office365-Filtering-Correlation-Id: 82157e69-be8a-4778-006e-08df5178cb0e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|56012099006|261026140227099003|261022105027099003|261028144727099003|10067099003|261009223027099003|22082099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	n6GGolQWsF9ncr1ooA7mpdlRythaX7CHWwpojd0ZUGIcmJYva97Ulyf1W+tr6V/nZUbpfa2tfkzHiWvUL6QBmZawgB2lguGxtwzxn4ujDMP48avLiwcXC210TTm+6Ggv5lAhnqV18ONI8Lqt1vbxJrDWZZiGP78vtCUqUrgTRC/QsbMHKMXWLXvMZbItRg+yysAzUrVhnIxzy09UPA8lQBgsqMRq55bMVAco4dwp5eJ3/E6bcXh7sazVWHDWeC2JHdyaU5ESxIwDKl7l+phNYqgbRdFVjYId0i1kZwa5hoJRp09LPDvtRR4xxHecfPqj1YUGcuUvUfrZZuy8opnSLdWTXkPwioiETXXoX3eZA7RviE3KA3Soz8ML/Vet3qIDXDiUUFHPhaECh05ncF4JDUIwwpfvBR50lbdu0FVnCHzKglEtni1cY2/rR5HUry7FEZTcIrYjNXUCDLQkI/IxReD0BISsN4Sf3SnOvzK0VCnwInj+5rjldJaeeEKQ+Ab0PoHR2fUFdZPG1Y1b0PoqA5uJVW2zIRI7Z/cWoQuxC4XUc+U/Zvz9O2ZO+nF4PI3CEZGrvmgdpXnnWXAk9GFXoLU5jkM9x3CSldTufSqXN2WXpy+ZPEp4RvhJD+Yk+kgrC0+Zfkq2XVp3/Dw7F16ZDpsQpgtM376G2SBAa6kYYNo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(56012099006)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003)(261009223027099003)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WTkyeHl0Mk9iOFh2a0UrK09CRExlQ0FJQjBCZzVIZHp1enorTGRiYmwvRndI?=
+ =?utf-8?B?NTZ5UXdPTkZkNFVIbUhqUy9IUXJCUkdGOWNhWVpRUHFwMklmS0UyVzBnZVh0?=
+ =?utf-8?B?Q0d1djM5V2RHcnFDc1l3N1hwWXBJT2lTT0wwcGZsWlRpUnNyOTRrSDhLSnZB?=
+ =?utf-8?B?TjJtMWd2cXE0SXg1Rlp4elE0Wko3cVhHUEp1dXpMMTIwSWk2UVdXeW54bHZY?=
+ =?utf-8?B?ZEJTd2V0Z1BEYTRJeHJ3UXBGdlBrT2ZEaXlnQUVVczQ2YnlRSklXUlRIcC8y?=
+ =?utf-8?B?Z2ZucTUvcGRmczEyMm50UkdySkkyV0RQV3ZvTTRzSC9Va3JpQlpJaE5qL1gr?=
+ =?utf-8?B?MlVWMUxPN3greUw2RE16QkhCVnA3M1FlOVZFTGpxU1hJa0JOaWlYRDhsV25S?=
+ =?utf-8?B?c3E3M01EcTg0RUJ1QUliSHVTbUt1T2RKbUNFK2tkQXd0QmJMN3Z2WUN1YWo4?=
+ =?utf-8?B?MTRDcEV0dzg4RnIvSGlxNFZ6UlRXcUh4eXpYbmJZVndBd2pNNVYxTEFRK2J2?=
+ =?utf-8?B?elRRdG5FSUVHR2ZlL01YYTFtK0lkUkZGeVFJOXpFWklxZktrYlJLUXo4aFVj?=
+ =?utf-8?B?bEtVdENMa1ZBdjRyN0RRSGM5ZzJaOWxCdjErSjdNV2l3c1pLWlNkVW1rdUx4?=
+ =?utf-8?B?TGNpVnRJbjhMN3pad0s0ZjZMV0ZBaU9GTHVKR2x4SWdtRHg1eTM0eUthVDMx?=
+ =?utf-8?B?MlU5bThubktJWkhQNThoWjg2YUE1ejlNSVNiVEY2cEZuOFhBb29ycmVpc3VO?=
+ =?utf-8?B?L21qeW5JNFhIck9TVVhVMFRZRTBhWXhCMkxlSmZ3djBiYzFSTnZJOThTTVpY?=
+ =?utf-8?B?OGV6VXBrWjZkVkdTam1Fb0IvMnllVm9VY1puS3VzRFAyS3Y3SUhzQ1pTMHEr?=
+ =?utf-8?B?cHF2KzJqOFYxQkxFaHc5b1IyL2lNTm9JUUU5Q2oxWVpZTlhMSmRRUWxnUEUx?=
+ =?utf-8?B?T0JRb2Z4clBxT1J4enA5eUdwYWtTbWN0aFhmakdockN1Yk5aZFhQaTV3Ykow?=
+ =?utf-8?B?eDRQWW9Xb2hGdm5ESjdJYWE4SlZNR1hHb2xROWE2RTI2WHJjb1NpRjlOQlV3?=
+ =?utf-8?B?b25GM2hmUFVLN0lybnNUY2Vkd09SZTE1RXZLQ2JjQkw5bXd5YUZRUHo2OXFL?=
+ =?utf-8?B?Mkg5UkZaL05Ec0Z4UjlrRDRMbkY2SVZjcENzR3JVd1FwTDJiUXZzbXN2U1hO?=
+ =?utf-8?B?S0dSTHAyMVFObGRMUk51bGtqRytwbWxTbVN1TThzN1FPczZiL2FHaDBaakNz?=
+ =?utf-8?B?cE5rQjErT3l5Yk1KZUUvTTZzajF0VERVMFp1RU8zVnZkZjJvU054bmQrZ3ZR?=
+ =?utf-8?B?NnNHWlh1a3d6OFRKMTd1S1N0dGpRRlBWVTFCbTlFd25OdG1vOHpIekRXMlpO?=
+ =?utf-8?B?K2dVTWpucWZkNklsekFReFVkZmxNQWpvK0dseC95RDBKTlpxVGRiOG9zY3p2?=
+ =?utf-8?B?Z0ZIUVhrNk1IV0RZWXhhZFZHZDc4Z1lXTTBNUTloTm55VGNXL1F0RTFoc1lo?=
+ =?utf-8?B?ZjNmMmdPbUJld0VzRENZOEx6ZXdSOUtlc3R3dk1adFNJQkQwSG50a3VDeS8w?=
+ =?utf-8?B?TkZrMGdVS2QxRlJhUzZGb1ZMQjdlanJXZHpsNnVBVXRaZTRWeENOY0VBNVR6?=
+ =?utf-8?B?dzY4cVA4VzMvZ2NRTDBQYnFYc3c1MDNVTmtQZHlLaTdPVnVXQmU1STFFSitx?=
+ =?utf-8?B?SU1FK2NZNWtQMVN5czVxaWRERFhiampJcVMvOGlQQ2w4ckxFeWVBYjJmYnE1?=
+ =?utf-8?B?SlRaS1QyZTk2eDZ2VGNuTGlCc25pWENzTTdPWmFPT1pxQ28vVlVHL3FjVlA5?=
+ =?utf-8?B?ak1FMWRNUFlJYlBCTEJBbTlER3ZFQ1NuSUU2cWNXRHJrTnp6SzlMcEQzbFRv?=
+ =?utf-8?B?dFU1dGhsSGZrNmVPV3lTRGx2UU1BZW5aRXlBaTR6YzBjR09NRWtEcHkzQ3Z3?=
+ =?utf-8?B?M0FnUGNlZU9CTnZ3clNIV1dMN0g5c2EwSHBrVXhZLzZRaDVOQjBEWlIvMldk?=
+ =?utf-8?B?dWVZbFpONGIyZ2Z4V2FBcmlCc0t3LzVvS2g1eVYwTkNrN3M5ZmFGenV6NlZx?=
+ =?utf-8?B?elR5WGxUSit6cWU3TjFpTVhqTDIzQ1hxM2xJN2QvcjhCMG9lNEd1NG9hUzFI?=
+ =?utf-8?B?MEloWmJLckp6Um9SK0NJK24xZFU1Yy95anIxVndTZUtPL0djbm56WWFmNjMw?=
+ =?utf-8?B?YXZ1cERZb0tTWEZRaTEzTmtUa05OQ25nSjV3TUdEcDZVZk9lK0h2VXNub1NM?=
+ =?utf-8?B?c0xLNVE0c1VhYmFBOWlLZWR4SithS0NKZmpoVCszYXFnM1VsNDN2QWVBT1JI?=
+ =?utf-8?B?VGZ2VFkzSjA5M29sTlQwS1gxYnhvUGZHNUhyZEZCeEZUY3lsNDMyZ3RzUnBk?=
+ =?utf-8?Q?ntMF7iqF8qsWbWOAzRMmReT+aj7bnOGmBRk+b?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 82157e69-be8a-4778-006e-08df5178cb0e
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 20:05:35.5390
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4qYrryrKJ7ByA/RHJDhztROQAtpnDKldkgI4jv4KzRv3W1EWb1OHpjk7RnpxSYFMB9pGHRAoVsaOBLYWilYf8K4fI5El+wBPd8AJmrZtTosUTyAjDOinpId5AGDqejnn
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10528
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: st: unguarded usart2 dependency on d1_pd and PSCI
-  cluster_pd
-- [Medium] pmdomain: st: leak OF node ref in stm32mp_pm_domain_probe()
---
+From: Frank Li <Frank.Li@nxp.com>
 
-commit 63312350be1210656670a702d73004820c600569
-Author: Patrick Delaunay <patrick.delaunay@foss.st.com>
 
-arm64: dts: st: add power domains for STM32MP21 family
+On Thu, 03 Dec 2026 18:51:19 +0100, Benjamin Hahn wrote:
+> The Libra RDK and i.MX95 FPSC SoM have been updated with new hardware
+> revisions 1618.2 and 1620.3. With these new hardware revisions they also
+> got renamed slightly, as they have been integrated in the phyFLEX
+> series. The baseboard is now named phyFLEX Libra RDK and the SoM is now
+> named phyFLEX-i.MX 95 FPSC Gamma. Add the new devicetrees and bindings
+> and remove the old versions. The old versions of the baseboard (1618.0)
+> and SoM (1620.1) were only ALPHA hardware and are not longer supported
+> or manufactured, as they were based on the i.MX95 silicon revision A1,
+> which is no longer available.
+> 
+> [...]
 
-This commit adds PSCI CPU, cluster, and retention power domains along with
-the CPU idle state and D1 power domain for STM32MP21, and assigns usart2
-to the D1 domain.
+Applied, thanks!
 
-> diff --git a/arch/arm64/boot/dts/st/stm32mp211.dtsi b/arch/arm64/boot/dts=
-/st/stm32mp211.dtsi
-> index 4bfd58b26b51b..4da0ac7771b56 100644
-> --- a/arch/arm64/boot/dts/st/stm32mp211.dtsi
-> +++ b/arch/arm64/boot/dts/st/stm32mp211.dtsi
+[1/6] dt-bindings: arm: fsl: Add phyFLEX-i.MX 95 Libra RDK
+      commit: 0d0ba4714d2c086c129414660762b1b38b6bd64f
+[2/6] arm64: dts: imx95-phyflex-libra-rdk: Add phyFLEX-i.MX 95 Libra RDK
+      commit: def8b389c303623689d42d80d7f9d650bfd7f663
+[3/6] arm64: dts: imx95-phyflex-fpsc-g-som: Add temp sensor overlay
+      commit: d5315f1922c44a256becfa7046c1c1c723b3801c
+[4/6] arm64: dts: imx95-phyflex-libra-rdk: Add M.2 Key-E 88w8987-bt overlay
+      commit: 8789091fb6e7174a2042d7fb37d4e6b41e91a995
+[5/6] arm64: dts: imx95-libra-rdk-fpsc: remove devicetree for old Libra
+      commit: e271874572105e88a9855bd3e5dca7d0bec67bfb
+[6/6] dt-bindings: arm: fsl: remove outdated PHYTEC i.MX95 FPSC
+      commit: ee632742ae09863a6c0f2d6b12c3d20fd93fa255
 
-[ ... ]
-
-> @@ -70,9 +85,30 @@ scmi_reset: protocol@16 {
->  		};
->  	};
-> =20
-> +	d1_pd: power-controller {
-> +		compatible =3D "st,stm32mp-pm-domain";
-> +		#power-domain-cells =3D <0>;
-> +		power-domains =3D <&cluster_pd>;
-> +	};
-
-[Severity: Medium]
-Does binding d1_pd to st,stm32mp-pm-domain leak a device_node reference on
-cluster_pd?
-
-In commit "pmdomain: st: add STM32MP power domain", stm32mp_pm_domain_probe=
-()
-acquires a reference on link->domain.np via of_parse_phandle_with_args(),
-and neither of_genpd_add_subdomain() nor of_genpd_remove_subdomain() drops
-it.
-
-Every error return after that call (including -EPROBE_DEFER from
-of_genpd_add_subdomain()) and stm32mp_pm_domain_genpd_remove_subdomain() on
-removal leave the reference leaked.
-
-Registering a devm action to call of_node_put(link->domain.np) right after
-of_parse_phandle_with_args() would cover both paths.
-
-[ ... ]
-
-> @@ -108,6 +144,7 @@ usart2: serial@400e0000 {
->  				interrupts =3D <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
->  				clocks =3D <&ck_flexgen_08>;
->  				access-controllers =3D <&rifsc 32>;
-> +				power-domains =3D <&d1_pd>;
->  				status =3D "disabled";
->  			};
->  		};
-
-[Severity: High]
-Can assigning usart2 to d1_pd break the serial console on valid kernel
-configurations or older kernels?
-
-d1_pd depends on cluster_pd, whose provider (cpuidle-psci-domain.c) is only
-built when CONFIG_ARM_PSCI_CPUIDLE_DOMAIN is enabled, while
-CONFIG_STM32MP_PM_DOMAIN defaults to y on ARCH_STM32 and selects
-PM_GENERIC_DOMAINS_OF without requiring CPU_IDLE or ARM_PSCI_CPUIDLE.
-
-With CONFIG_PM=3Dy and CONFIG_CPU_IDLE=3Dn or CONFIG_ARM_PSCI_CPUIDLE=3Dn,
-platform_probe() -> dev_pm_domain_attach() cannot resolve cluster_pd, so
-d1_pd never registers.  usart2 (stdout-path in stm32mp215f-dk.dts) then
-fails to probe with -ENODEV or -ETIMEDOUT once deferred probing ends.
-
-The same permanent usart2 probe failure happens when
-CONFIG_STM32MP_PM_DOMAIN=3Dn with PM_GENERIC_DOMAINS_OF=3Dy, or when booting
-this DTB on an older kernel without the st,stm32mp-pm-domain driver.
-
-Setting CONFIG_STM32MP_PM_DOMAIN=3Dm with built-in CONFIG_SERIAL_STM32_CONS=
-OLE=3Dy
-also defers console probing until userspace loads the module, or fails
-permanently after driver_deferred_probe_timeout.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203171721.1525=
-015-1-patrick.delaunay@foss.st.com?part=3D7
+Best regards,
+-- 
+Frank Li <Frank.Li@nxp.com>
