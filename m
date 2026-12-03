@@ -1,65 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267049;
-	b=puZwI1Sj1Gk7EWeRlxFy+Pw+EvyMYOvwJi57VaInfxpvSwcj7yC0W6jYrAiT68gUdCw0
-	 nApiNRFQA2c3rtww1BJ+yDmBuTaGz+zCoQqlbqLcj2XmWe2mCK4vZivTj39CjMudvqqcH
-	 2+ABu0BsJkWaCt3SH2DwhQidMduKFDcN1aNkwsQJBaZ+VKqv4LSixq5Szs6eP4PODqSwg
-	 ZrX+eJfnmJ3snrtMIBFXN3di3+1ZIGvq0G2jZkcCSDrBjeDrigARRnuNs+2bJjXED6q8V
-	 IwBtWf5+YaBSkOHr4DcmuGyZLhjSX02qlEp893eSth34EjsjeSRfoIcCvwf0osaWEZA==
+	t=1796267051;
+	b=KFYYtqXNdqhLodlL/+b/3fYxQvBwQraA+6EAKQR3BWjn0lHQ6zAmHpsUYfQEtflyPeQQ
+	 TKJNxpBabsVMILFDAGGiK2pi4Dc7x2Ap/TkMPmfZcNyTAt/G/amHiSl7SIwfXhvsVh4c/
+	 WU/nI6toVRZYmFCWftSzG9Ei1Ep2UBZ+gtfp9K4LnkEqjectOSinuswHVTutjJnCN+27f
+	 iTGJ0gHTGQpi7EQ8mnNWwjXUHOFtXtWRzWnrGFQ+DTMjr2drOD3TzJpPZfPSdcaE1gOBt
+	 T15H336eYSByLKxDz1r87HpKt4RgDTd1aH1xSlkZnqgkrAddkpGXU5TW6L81jWLMeXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267051;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=1x9eb3CJoR45/PlOhbpgRoSXHLqY7Zpu5B8nCdbunCk=;
-	b=H+Sv3n98U3SRPtAQQxJQrjXFCVH4aWYkLOldJXVcpEDzR3bO7Jcqzvvu1E5sjIaBN4a9
-	 2zorghQ8G1CW1Y7ksXMc3tea9tNi59gl6FtEadW9pDly1ji1RUG5t/vMFX5cHTtC+BbIx
-	 pr1gPxTQ5lrc+j3/dj2wxFyj9unWeC33huKYbDO9gyftHb3ztjLQA0Y1mIy8rOz03PcJ9
-	 UTSCuTtObqjhEGK3dQy/vXcyjfZjbVrZoqg0CGxPb9VVDOhF2pLyIpjtkFT5gUfuYZp+k
-	 rpRSTDz2nVTbPs5QiVRFu/+8TtLhCCZLrMGfOo7C8lpw80rt2GMm6wCD7kci8Mmxw2Q==
+	bh=NpZ5Y1OqrMjQAHuxBdggno7zFr99Dlg9I4gv/UU3XA8=;
+	b=DpNwak+DSufspCq2NUGxMAAr7Y/kQilTpIvOcs/tbqnjwxRw8ANzc4bzZpG1VQkIzMxI
+	 Z5mjSku+japu4UQdYI3xKkO+hAowRnucT1CXLPFkZEvvvUorgifayLossWZVVfK8na6wD
+	 M+c9O9n6YD8NmPrADeHLtF+L41UKMQPn9XehlLdH7NXKx2SwDoDAz2TqB+3gXdJamObQv
+	 B+DjUBxm22ozwSnDUI6E50YjjS9rsi+oefAA5YgGVR2NbiZzcVNb6dBOLHDGVuqZViBQo
+	 4ruX3unBcM3vYKYj/Xke8YV3Ovi9N7x80j3thFU70hQdkav6Sp32yTkGHxe9DgPfirA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8f5YjXY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UeI24fio;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F02C606A695;
-	Thu,  3 Dec 2026 03:04:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9415D606A322;
+	Thu,  3 Dec 2026 03:04:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8f5YjXY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9554C1F0092B;
-	Thu,  3 Dec 2026 03:04:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UeI24fio
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B807B1F00A1B;
+	Thu,  3 Dec 2026 03:04:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267049;
-	bh=1x9eb3CJoR45/PlOhbpgRoSXHLqY7Zpu5B8nCdbunCk=;
+	s=k20260515; t=1796267051;
+	bh=NpZ5Y1OqrMjQAHuxBdggno7zFr99Dlg9I4gv/UU3XA8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S8f5YjXY+evEWtQmRDl86gGG4uRUSnsPyNbYI4H/joN3UCsJJlSk/wYvvDLLQhLzO
-	 3y71eGJZwCkaGAlcklvXQrZDBfidtB5GurKAULouUXn2ty69rvIOtfGh2lJBGYKEnC
-	 1A+2/drFlI7xpLE0zTrlpwAE+n+VwvNf9f33wsAk9sQrB94/nf0VIgxlGmTkTwJ0Dv
-	 3pAcZ50uteVMMDYmunCcnrPqi9oBdKgrCj2NaaXgbLOe7J8J5ibRZzJTsDNX8oMkv7
-	 LefcGKpVtPpBFbjMEyjZOFAV68m6XJL/LEHfwmmpdyhfhMvhHyDJhcub43orD9Dr+Z
-	 M3CLe3EdfAS+Q==
+	b=UeI24fioKNh6bvHYA3GbY9zXkVaGZoyWox7csIXjquiaUkCTbC3HL3IGpORRkZ6uz
+	 lp0zGUrGbFVRT9UqdjGoQ34XJAiXutOb8ckiOL998lt1QI+GoI9TBUhYWD4Bq3kdm3
+	 ZbD5Ie5UE5sIcYdBKp4CwhufGwpKZxYO5mSjzyKVQbkj4dZ9fU3x0+Y6QioHyQNXE2
+	 UbQM2L0QRMwgMhmRILD6GZ6t2o+Yp9wdx8YeVfXIHBuk3UmrmZqWyePC7I6mkoI9jr
+	 wWvlfVl6b90qdhRvVnb/jaxob2y41HIlVqQkvCRNX4jYFG8kMvpaA5cHyBgEpfZQj/
+	 DJF/2yZ87kSvg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Souradeep Chowdhury <quic_schowdhu@quicinc.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
+To: Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
+	Vinod Koul <vkoul@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Elson Serrao <elson.serrao@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v3 0/3] arm64: dts: qcom: QCM2290: add the Embedded USB Debugger
-Date: Wed,  2 Dec 2026 21:03:39 -0600
-Message-ID: <179626702999.392760.18161245480404818587.b4-ty@b4>
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH 0/3] SC8280XP USB4 clock fixups
+Date: Wed,  2 Dec 2026 21:03:40 -0600
+Message-ID: <179626703001.392760.15117737249964702162.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261124-qcm2290-eud-dts-v3-0-b3e5af3701e7@oss.qualcomm.com>
-References: <20261124-qcm2290-eud-dts-v3-0-b3e5af3701e7@oss.qualcomm.com>
+In-Reply-To: <20261124-topic-8280_usb4_clks-v1-0-be083a711eb4@oss.qualcomm.com>
+References: <20261124-topic-8280_usb4_clks-v1-0-be083a711eb4@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,23 +72,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 24 Nov 2026 18:48:50 +0100, Igor Opaniuk wrote:
-> Describe the Embedded USB Debugger of the QCM2290 and enable it on the
-> Arduino UNO Q.
+On Tue, 24 Nov 2026 14:30:15 +0100, Konrad Dybcio wrote:
+> This is an echo of the Glymur series [1] for SC8280XP, as it has the
+> same issues. Not validated on hw, but matches the docs.
 > 
-> These are patches 2/5, 4/5 and 5/5 of the v2 EUD series: the binding
-> (the "qcom,qcm2290-eud" compatible and the "qcom,tcsr-reg" property) and
-> the DTS, split from the USB driver patches as Krzysztof asked. The
-> driver change that writes the register named by "qcom,tcsr-reg" is in
-> the series "usb: misc: qcom_eud: add the QCM2290 Embedded USB
-> Debugger", v3 [1].
-> 
-> [...]
+> https://lore.kernel.org/linux-arm-msm/20261123-topic-usb4_clks-v1-0-531ab5635c03@oss.qualcomm.com/
 
 Applied, thanks!
 
-[1/3] dt-bindings: soc: qcom: eud: add the QCM2290 EUD
-      commit: b990e0cc9a29dae523d903199ffb09d6bbbde409
+[1/3] dt-bindings: clock: qcom,gcc-sc8280xp: Add USB4 MISC resets
+      commit: fe7ca82c6375188fed6f5b550a834fd903795d99
+[2/3] clk: qcom: gcc-sc8280xp: Describe USB4 MISC resets
+      commit: 7b628f14adffd757dd3a778bfbacc0c453f77977
+[3/3] clk: qcom: gcc-sc8280xp: Keep USB4 uC memory powered
+      commit: 4e6c474528c2b417468d7d07039c3ea89a28e403
 
 Best regards,
 -- 
