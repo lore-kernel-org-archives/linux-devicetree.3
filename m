@@ -1,83 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317425;
-	b=e3a+xC+qqQLfN2YtVrYSlnNu88ynuekRV6sHEWSc9Yk50JKD8ENKNMuE5KjsN9aQPn5T
-	 meBsi+UeFgTmfb3VztqoZAJtsYHT0FNm4+bDKl14vhTnvPNFFGtd8hx0GAsr2EGgUWZxx
-	 EEr9GVy397dr7J/q8pLp7tvsxF32//wZlDRwHZzQ6siH3dohzLw2bPWClCDvVu+0XHFXX
-	 aSNOFIWopUqn/st9mHl4O+muYgvk1xjRhSAXk8k/cuKnw+vl315mwt2yZZgVX2LIh36WC
-	 up1R6DnlBUMjhPLitPSXji+VegngAqEVobqw8+dbM13p1xt1H45/SGoBgGdZu1LjjJA==
+	t=1796317507;
+	b=N/9OtPQnlQvaiBY94l3MRqb7rRBP2bDwB/Qxbf1h1LUaywsizfV4yuMAG25K/M3aHU5x
+	 JHDiKNw99OB/IRUe6TLeU6vsiVMzgWAaW9/3cWRC0oApoVZUNEGcezgRuJpxhNOIJRarw
+	 Kgkt7WnKjfHNih+JNrpkjgPKK04DMUBe7In/XHksXCrp3KgSd+jCJ4Xa6x7cBvcCevyTX
+	 cn+8qIPOTyJnFhZ6n3jKTt3xBgr+zLd5OzTZEXwN1ZZqob+en9gnWxU+gL6vUQFi23eCF
+	 zpNqkgYXbHVj74EMUfwI8gH5y5RuecbvkdcP1JaqKGOAunZesBMZndPgpFMEEpDP2dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317425;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=LvKkXk+ZkIv8yxb33iFxwaSrSA4OM/Hz/cYnt1amn0I=;
-	b=c0h/ICMbJ1+vk35FlOzI18TAVJl4wfscSlMRRAxwqPAUgq1/ncmPpzIEf+il/kcPTj2I
-	 JEVfqOd2+n8fUOdlyu8AnKzsTzZAxwWyru/GGIVGbwyrVc81wMOHUlJUC75chM8wm5NtY
-	 u5vkFWHWXVP2ngCG7pNZ5H+eK8vADM3HnGoMqLvTS876KBvR/mkJjAdaazUuxVzVXrMjT
-	 BhrvRo8ziaULqI3WtBTr/7O1hXsJhCe2T+fgnqyjuoQhVIPEIKwxMGsZ4obPmZd1TCcnf
-	 U8pNVNBexXbzxJquIJ432+fFOGF8ADbzejNamQgo7wlNXfZtedJeR/tAs+hBrKAAU8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317507;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
+	bh=Goj5V9EaYWSaVppV0EGDlHja4StUBieZ2LJ/TgpmNPU=;
+	b=UuFecURbSmxNwPGL1qd/D2WqpqVNvNqFhWqYnStZAeNuAWyl0ssIA1TxpNRdKmep63Lx
+	 I+LK3b3CcDUReFU2zmJxYE/SZwMK1l5sqnuS4sH4uwzokVKQuYRN2SI4Lwqa2DmGfUHrR
+	 vF2RCwlKoZFRD1xAz0EIe31i6egymbuCHANCcKlsXGqkfvCH6L7toakXG3HAfeyCoqHRu
+	 u6IN0gPu5jC2wqsIRaDksbLrgFtDF3aG+5QXXLfqTTi8DOf8oC8td5kPQ/TQqM0xDYzka
+	 xjqVVtYXHi562sLse0WeENxT1C8w3+pnpcs/Tj9k6EhQlXVpTrAy8pBzETBAyjID3EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hlbLmXG4;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FwBJNeoz;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB9A606A681;
-	Thu,  3 Dec 2026 17:03:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDB9A606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F194B606A32C
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 17:05:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F194B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hlbLmXG4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796317425; x=1827853425;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=LvKkXk+ZkIv8yxb33iFxwaSrSA4OM/Hz/cYnt1amn0I=;
-  b=hlbLmXG4Of5slVIQBkV9Wu2w+/kAYfbAzMSYY4HkH9C2QNyY+/teMYFf
-   bgzub3D98vrfI9X6QVv4fL9QH34Bjrce/xSHAXqab2TzvEBm0zIE7Lu15
-   AtevTRWVhN0ytS2QtdmiWwaQgRQUGSXJg6IFtEsCA5VxHkkWPAxd5eleQ
-   NIbOsnjJmhUJ+eJmm2HJVG7qomHTCYIk+EwD0GcyoMbeywEISBZaWw/5m
-   Wz3uhpXGTT/9JQkeNWSiiDEhFmxcslSdrOK41x00KTfXClS21GhEWr48/
-   YJC2GXCBEgMjsJ7MREkWh7D6hIIO0dLXeozyJxr9sgCK98OM7uzlq6R8F
-   w==;
-X-CSE-ConnectionGUID: I0jZbXZeR9ayKqoTufWpww==
-X-CSE-MsgGUID: BJLbR/WcSji0s9HmKFFQuQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5166795"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5166795"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:03:43 -0800
-X-CSE-ConnectionGUID: +K/GWWsASoyXTtONsmt7ig==
-X-CSE-MsgGUID: yxfJF36aTa6hr1VI/BmhUQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="13893443"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:03:41 -0800
-Date: Thu, 3 Dec 2026 19:03:37 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux@analog.com,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Subject: Re: [PATCH v2 07/11] iio: adc: ad7793: enable the AVDD and DVDD
- supplies
-Message-ID: <axGg6dpyLbnsvyLP@ashevche-desk.local>
-References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
- <20261202-iio-adi-legacy-platdata-v2-7-0fd64abe73f4@analog.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FwBJNeoz
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id E3F8DC0133F;
+	Thu,  3 Dec 2026 17:05:14 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5D8C4604C0;
+	Thu,  3 Dec 2026 17:05:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6BA7C11EA18F5;
+	Thu, 03 Dec 2026 18:05:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796317502; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Goj5V9EaYWSaVppV0EGDlHja4StUBieZ2LJ/TgpmNPU=;
+	b=FwBJNeozl2QfGiicw+uzWUGgjN0ug/pIZOjkPOgk7y8gLw5/3OEzG8KwTeaPSdF0PTL3PR
+	7736c4szOY+nwqRhX3qFrtrM0BuNJ6iqf7o6pLjwonsYAQQe/5zOSJXSsxopD/KWupd+/9
+	bU8+OnQ2dXNrnIEqpqr9ZaaFLAfBODtHu3BkOjfUt//3dhrEf7MjJu5dwfWHzxeJMKvAhi
+	bNruW5niZGLss6Ibhm6CYOW7u6cQDRHvSWCVZ+wdThfmMejaUpXAqGyTvxeJdu9NDhZPOJ
+	AfwFCsvEY1n6WyF8Sge2pCfNnGokNT6K+ttNUhPRggo5tKAHOHID8nLhpn5Lig==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+Subject:
+ Re: [PATCH v2 20/22] phy: cadence-torrent: rework suspend/resume to restore
+ link config
+Date: Thu, 03 Dec 2026 18:04:59 +0100
+Message-ID: <LOe-Ji7lQYOB1SJj4z1VMQ@bootlin.com>
+In-Reply-To: <sashiko-outbox-246111@kernel.org>
+References:
+ <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+ <20261202-phy-cadence-torrent-ng-v2-20-0b493387347b@bootlin.com>
+ <sashiko-outbox-246111@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,22 +74,196 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202-iio-adi-legacy-platdata-v2-7-0fd64abe73f4@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, Dec 02, 2026 at 05:05:39PM +0000, Nuno Sá wrote:
-> The driver never enables the AVDD and DVDD supplies, so the device only
-> works if something else keeps them on. Get and enable both of them at
-> probe.
+On Wednesday, December 2, 2026 at 4:34=E2=80=AFPM, sashiko-bot@kernel.org w=
+rote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] phy: cadence-torrent: uninitialized rst_asserted breaks
+>   resume reset state
+> - [Medium] phy: cadence-torrent: incomplete reset and link restoration
+>   in tp_resume_noirq()
+> --
+>=20
+> commit a2bcc09aba1dcb8fcf52a6ca3d4a6b96ba68afa6
+> Author: Benjamin Robin <benjamin.robin@bootlin.com>
+>=20
+> phy: cadence-torrent: rework suspend/resume to restore link config
+>=20
+> This commit reworks suspend and resume to track per-link reset state, keep
+> reference clocks enabled across suspend when links remain powered on, and
+> re-program the PHY on resume when its configuration was lost.
+>=20
+> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
+dence/phy-cadence-torrent.c
+> > index 02e3c91316d56..7c4c20b005a95 100644
+> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+> > @@ -348,6 +348,7 @@ struct tp_link {
+> >  	u8 num_lanes;
+> >  	u8 max_lanes;
+> >  	u16 bit_rate; /* in Mb/s */
+> > +	bool rst_asserted;
+> >  	enum cdns_torrent_ssc_mode ssc_mode;
+> >  };
+>=20
+> [Severity: Medium]
+> Should link->rst_asserted be initialized when each link is set up at probe
+> time?
+>=20
+> cdns_torrent_phy_probe() zero-allocates tp_data via devm_kzalloc_obj(), so
+> link->rst_asserted starts as false for all links even though unpowered
+> links remain in reset until tp_phy_on() is called.  In a multi-link setup
+> where one link is powered on (nb_phy_on > 0) and another link has never
+> been powered on, a state-losing suspend and resume takes the
+> restore_resets path in tp_resume_noirq() and sees !link->rst_asserted on
+> the never-powered link, deasserting link->lnk_rst on an unpowered link.
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+In v3 when already_configured is false, all reset lines are asserted before
+configuring the torrent PHY. So it should initialize this variable in this
+case.
 
--- 
-With Best Regards,
-Andy Shevchenko
+When already_configured is true, we should assume that the reset lines
+are deasserted. So the default value should be OK.
+
+> Also, if link->rst_asserted is initialized to true at probe time when
+> !tp_data->already_configured, note that the tp_data->already_configured
+> early return in tp_phy_on() increments nb_phy_on without calling
+> tp_control_link_reset(link, false), so rst_asserted needs to reflect
+> whether the link was already out of reset.
+
+In v3 the reset lines are deasserted unconditionally in tp_phy_on(),
+so even if already_configured is true.
+
+>=20
+> [ ... ]
+>=20
+> > @@ -2994,51 +3010,80 @@ static int tp_refclk_driver_resume(struct tp_da=
+ta *tp_data)
+> > =20
+> >  static int tp_suspend_noirq(struct device *dev)
+> >  {
+> > +	int ret =3D 0;
+> >  	struct tp_data *tp_data =3D dev_get_drvdata(dev);
+> > -	int i;
+> > =20
+> >  	tp_refclk_driver_suspend(tp_data);
+> > =20
+> > -	reset_control_assert(tp_data->phy_rst);
+> > -	reset_control_assert(tp_data->apb_rst);
+> > -	for (i =3D 0; i < tp_data->nb_links; i++)
+> > -		reset_control_assert(tp_data->links[i].lnk_rst);
+> > -
+> >  	tp_data->already_configured =3D false;
+> > -	tp_ref_clks_uninit(tp_data);
+> > +	if (!tp_data->nb_phy_on) {
+> > +		tp_ref_clks_uninit(tp_data);
+> > +		ret =3D reset_control_assert(tp_data->apb_rst);
+> > +	}
+> > =20
+> > -	return 0;
+> > +	return ret;
+> >  }
+> > =20
+> >  static int tp_resume_noirq(struct device *dev)
+> >  {
+> > +	int ret;
+> > +	bool config_needed =3D false;
+> > +	bool restore_resets =3D false;
+> >  	struct tp_data *tp_data =3D dev_get_drvdata(dev);
+> > -	int node =3D tp_data->nb_links;
+> > -	int ret, i;
+> > =20
+> > -	ret =3D tp_refclk_driver_resume(tp_data);
+> > +	/* Enable APB unconditionally */
+> > +	ret =3D reset_control_deassert(tp_data->apb_rst);
+> >  	if (ret)
+> >  		return ret;
+> > =20
+> > +	ret =3D tp_refclk_driver_resume(tp_data);
+> > +	if (ret)
+> > +		goto failed;
+> > +
+> >  	ret =3D tp_ref_clks_init(tp_data);
+> >  	if (ret)
+> > -		return ret;
+> > +		goto failed;
+> > =20
+> > -	/* Enable APB */
+> > -	reset_control_deassert(tp_data->apb_rst);
+> > +	/* Check if we have lost the configuration */
+> > +	if (!tp_data->nb_phy_on) {
+> > +		/* All the links are in reset, and the torrent PHY is in reset */
+> > +		config_needed =3D true;
+> > =20
+> > -	ret =3D tp_configure_links(tp_data);
+> > -	if (ret)
+> > -		goto put_lnk_rst;
+> > +	} else if (!tp_is_already_configured(tp_data)) {
+> > +		/* First put all the links in reset, and the PHY in reset */
+> > +		for (u8 i =3D 0; i < tp_data->nb_links; ++i)
+> > +			reset_control_assert(tp_data->links[i].lnk_rst);
+> > +
+> > +		reset_control_assert(tp_data->phy_rst);
+> > +		config_needed =3D true;
+> > +		restore_resets =3D true;
+> > +	}
+> > +
+> > +	if (config_needed) {
+> > +		ret =3D tp_configure_links(tp_data);
+> > +		if (ret)
+> > +			goto failed;
+> > +	}
+> > +
+> > +	if (restore_resets) {
+> > +		/* Restore resets in previous state */
+> > +		reset_control_deassert(tp_data->phy_rst);
+> > +
+> > +		for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
+> > +			struct tp_link *link =3D &tp_data->links[i];
+> > +
+> > +			if (!link->rst_asserted)
+> > +				reset_control_deassert(link->lnk_rst);
+> > +		}
+> > +	}
+>=20
+> [Severity: Medium]
+> Does the restore_resets path in tp_resume_noirq() leave active links
+> uninitialized after deasserting phy_rst and lnk_rst?
+>=20
+> When nb_phy_on > 0 and the PHY lost its configuration during suspend,
+> restore_resets only deasserts phy_rst and link->lnk_rst.  Unlike
+> tp_phy_init() and tp_phy_on(), it does not wait for PHY_PMA_CMN_CTRL1[0]
+> (CMN ready), re-run tp_dp_phy_init() and tp_dp_run() for active TYPE_DP
+> links, or poll PHY_PCS_ISO_LINK_CTRL for active TYPE_PCIE and TYPE_USB
+> links, leaving consumers that keep the PHY powered across suspend (such as
+> cdns-mhdp8546) with an unstarted link.
+
+This might be an issue. In v3, for each link that has a power count and
+which is not in reset, will wait for the link to be "started".
+=20
+> In addition, when the PHY was pre-configured by the bootloader at probe
+> time (tp_data->already_configured =3D=3D true) and nb_phy_on =3D=3D 0 at =
+suspend,
+> tp_suspend_noirq() clears already_configured without asserting phy_rst or
+> lnk_rst.  On resume, the !tp_data->nb_phy_on branch assumes all links and
+> the PHY are already in reset and runs tp_configure_links() while the
+> resets are still deasserted.
+
+This might be an issue. This will be addressed in v3. The resume logic
+will be reworked to reconfigure the registers when the torrent PHY was
+in reset, or if all PHY are OFF, or if the configuration was lost.
+Before writing the register config, the reset will be asserted, then
+the reset state will be restored.
+
+
+=2D-=20
+Benjamin Robin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
 
 
