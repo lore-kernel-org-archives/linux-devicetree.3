@@ -1,63 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269758;
-	b=bCPtrArW35RlG/Wtnt7q1gZzFey4x9+C4JnTn655cQeGZhzW9vKZMnI8mfg4p26++sKu
-	 zH18wCu0Q9mPdz/MP3KPhlZKsiY28mUt5ziNA8XRfYvfgyl/OUTtea3068q3yEcKyanjw
-	 M1rccA6Ou3glu0sCGkBJyx3aY5o4HY/4H6IJHAWpl274WjEYxdK8Th0oovLNWmnW3JyZA
-	 hSkHGUV8J6GW/PEYgIiglXUinJv6qHfVOUZc7QtbHieB5+nliybZjskAYrMOFDgE8054L
-	 keeb99QU7HJCLmYPKJnTlYVaJyDFFi7JHEe1KJZCWsDOy/aFRQSdPRHiRk9AejBHGEw==
+	t=1796269759;
+	b=ouAXBZJNyEhcXTaPFlzzk9qTH/G4a7k7LxGIRLzvPS4Ogg+K5yR+noddbORpEQLBdkDa
+	 CCp9R0P38GaJXdpn8BSLUnWdOqMOUarITu2M6e9OkU9kPfExXIzL/ov/RAkVZ6rcp1uOr
+	 Kn832HOANVRMxt3Ap2nCOk67HVByFrgYBWRntc1Z1OjEmOHSv9h8gTX6ybGrIgG0/Tksv
+	 KSqP2gW/c6NAbul+GqM+qJf3XIc8ukIz8APY9/xsmHTv/AEkwMeMXFfiI4hYpZ/BKBmUj
+	 WmaPZwv7O2nMIxXNSG73LrqX96hKEYJEkNY6xrY6gYetmBvCcNb/a7eiS+zbSlF7qog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269759;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=lFEgtlQ/g5QpqxYmBeyFgsjfqHYK6hRzrU8WckJsLQQ=;
-	b=2u5JeiGJljK3JS/rRb1+Wndn8T6+mEzYa3Pi862RYjdlizOwRL7+1AoOC80ffwHAgTdn
-	 mVAXPUUs4en+pLjoOf85TV17LGPxuFF+DfvsQwG55Wv07TqGBSoXXFnEI5lqvw+fjDean
-	 ogB9oRn139WqCn1fSnQB5rqmXE4uWRAYgDETQXE8iHfAimyFWgQqTMJeEJ6kWa0tY/nKf
-	 9Piy3GLxIpr8QLu3ch1YQq5aPnGD5AfBtQg/c6BeQWPbidtHkdhxPlkcinqzSPGmqUymJ
-	 /60PkYheI+8le+u6DZQxCvsqjNMrC1s/yQFllkE1Yrrlxc3/wu1dG7302ig2cIBXM1Q==
+	bh=ON7Aw0JT1XaOu54+iCXXwNjAt8aa4OxwTZcWWGZ0ZaA=;
+	b=K8pSsbDCsWLQI4/i+u5EYfWPtv5uYUFCy6/LTioopo1I6kfgTCvf3q08OCuvCVVffvn1
+	 JtNbaJoDDDVvh5PbK3ofwli5nnVrWjKBdlLoy6ytX5yDXJ4ALK4rKOuya2aMvhocn/0lG
+	 A1jk+uCJlCudoQycD9jNedjWeytgqq/625zAuTPLlGx+JxTvZKxbrG46Omlf2ee9zmfKa
+	 gnnfrDVDRtBr1fxTZAR3Qx1R86Wr0vbUgMcp6GP1ET1OCSTMH4PBao0MvygCtPRYIs//j
+	 3dfKjCeZuvElMv5OEYygGjFnszkz+oPr+intkVb7a0jO3ihZIF2LdxSqKzQmHSR7n2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmbV34e1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPLMFCIf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 248B660A2620;
-	Thu,  3 Dec 2026 03:49:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 769D9606A687;
+	Thu,  3 Dec 2026 03:49:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmbV34e1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB8321F00924;
-	Thu,  3 Dec 2026 03:49:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPLMFCIf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06EF31F00919;
+	Thu,  3 Dec 2026 03:49:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269757;
-	bh=lFEgtlQ/g5QpqxYmBeyFgsjfqHYK6hRzrU8WckJsLQQ=;
+	s=k20260515; t=1796269759;
+	bh=ON7Aw0JT1XaOu54+iCXXwNjAt8aa4OxwTZcWWGZ0ZaA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GmbV34e1UiI3iCGBLtpZUyfJT+fZU7ZhLaYx4sA4gLWnLSvj9eydtk2Z8M8SXPW0w
-	 W3WDbSGLShFdgtD4JjHSOz/jbtWAy1cZYVUFk/vbdctpNfPZ25qWiRY0MokkbZjSJk
-	 FbA1XK6CU6gObnUtm5FcTL8OF8EAX2CWzmQ86qxPPux7f2KE55nJz4TXCrpwcBsq3m
-	 C1p8Ew4vQjtPnQtBaoKdnDcWhY4nZkifUeqjcY+1vZ39s81Fgopw+v9Jli/w33vWEu
-	 WDa5wjFhdfC+iATzgMpE/WymssUMxxinuu9txWMILFAuv4LsUDLuZuJf7XZdX92RTM
-	 ILncmf+MFHXTQ==
+	b=DPLMFCIfe0RsOreSBKuNVscavw1bym5rX0wcE1x640ziwWcFrmHDVQYMhhL267iae
+	 8bVvJYqDwLwE0Kxygm8jYoQfZ+ITwFeJi+tfxqSrAnVuqUYKWtdMCAwxjv176PaKYy
+	 ZBuLYa0bFvaYnZjiWC854dXMOdfsJAFhvAoAUEaikTbM71VXFjevTiOzpSTxeGH1lf
+	 EWC9VwUElZySpXevtqMUh5/s9MgKJhnV0tubdejtb2dyLXUx6Z3fRAtCAvHNPaXmOY
+	 056DFJlTy5K9NxxPw3+z30oqE4ttx0MJJOKuYcmVqx1uPXlGAKOUg4Lok3X5x8yroI
+	 qO2ubtlu1XUtw==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
-Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-	Bharath Kumar <bkumar@qti.qualcomm.com>,
-	Chenna Kesava Raju <chennak@qti.qualcomm.com>,
+	Raviteja Laggyshetty <raviteja.laggyshetty@oss.qualcomm.com>,
+	Imran Shaik <imran.shaik@oss.qualcomm.com>,
+	Xueyao An <xueyao.an@oss.qualcomm.com>,
+	Sneh Mankad <sneh.mankad@oss.qualcomm.com>,
+	Monish Chunara <quic_mchunara@quicinc.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+Cc: Komal Bajaj <komal.bajaj@oss.qualcomm.com>,
+	Rakesh Kota <rakesh.kota@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Kumar Patro <bibek.patro@oss.qualcomm.com>,
 	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: maili: Add memory-region for audio PD
-Date: Wed,  2 Dec 2026 21:48:45 -0600
-Message-ID: <179626972558.564856.1444608531783241850.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] arm64: dts: qcom: Mark RPM message RAM as no-memory-wc
+Date: Wed,  2 Dec 2026 21:48:46 -0600
+Message-ID: <179626972553.564856.12483502755112208181.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261123-maili-audio-v1-1-7dc0152eb70f@oss.qualcomm.com>
-References: <20261123-maili-audio-v1-1-7dc0152eb70f@oss.qualcomm.com>
+In-Reply-To: <20261123-rpm-memory-non-wc-v2-0-3e868b4bfa48@oss.qualcomm.com>
+References: <20261123-rpm-memory-non-wc-v2-0-3e868b4bfa48@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,15 +79,26 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 23 Nov 2026 11:13:36 +0530, Vinayak Katoch wrote:
-> Reserve memory region for audio PD dynamic loading and remote heap
-> requirements. Add the required VMID list for memory ownership
-> transfers.
+On Mon, 23 Nov 2026 11:48:55 +0530, Vishnu Santhosh wrote:
+> The RPM message RAM is shared with other subsystems, and parts of it
+> are not accessible to the APSS. On SoCs where it is described with the
+> "mmio-sram" compatible, the SRAM driver maps it as write-combined
+> (Normal Non-cacheable) memory. This allows speculative reads into the
+> protected parts, which results in XPU violations when Linux runs at
+> EL2 (KVM with VHE), where there is no stage-2 translation. When Linux
+> runs at EL1 under Gunyah, Gunyah maps the region as Device memory at
+> stage-2, and the stricter stage-2 memory type hides the issue.
+> 
+> [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: maili: Add memory-region for audio PD
-      commit: a9b65712c9edbe3afaecd1cc5dd551fe531298e3
+[1/3] arm64: dts: qcom: shikra: Mark RPM message RAM as no-memory-wc
+      commit: cfd161cc44d24591c96d4c81933c9fa81dbc32fe
+[2/3] arm64: dts: qcom: agatti: Mark RPM message RAM as no-memory-wc
+      commit: 9c3a8192cfc74fe4e7534501364ed9f3d68adc59
+[3/3] arm64: dts: qcom: sm6375: Mark RPM message RAM as no-memory-wc
+      commit: 9fbbc736d3e9c7bcb930b0b0546c7af367f11fe3
 
 Best regards,
 -- 
