@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315490;
-	b=F5CU+1A/kMg8Aa9R3XbHkUArHSgKVAVafktCLcDc29MAcBKZCdLi6OveR6fLnB+VPQ2U
-	 a5iwlg4ZyILODDU5+ehHrBUzR4zdqTgzprszNbchTFGTz0z9d7BAxFQ5e7zi3ObtjaV8x
-	 0dEJ/xg3eYjIB2Lyso6l3yBYfX32KUDHo848SqyPlAQdhSK+4xSSODtlRfWijw+C1uz6R
-	 4TCMF2K6nO26ujt0ZgfnpNmgB9Pg70jnlOXGXbpEu9KDVzqyYYlcUuPDy4K+n6cx1wq7s
-	 o+ifeU4JLUyUt3BffHgHSFJrmOR1l5uC8xmzafcC86NipMIxJ1HsehKEHuI2IQw9lBw==
+	t=1796315497;
+	b=UmlVGLtDDZj8VeFpNoq2Z9YLjLthiRaqGLSpCcoKWyjHk2YkqFWoKAqeruP4LcGrbDdl
+	 fuwfADrPdLyaQ6YmEKjK3DLEC7Otzz0LRp2xyZjBqfwNxP16lF/L8X0jyEpzX0IecpjZo
+	 PzgVFUgSBETxnVk/ajueYvq4wSgbPwbo9vU9H7K/2hhP4PTEV27Nw9SOFynGJMdvGJdBi
+	 M3O4LArVZY+vIRVYuoULJ+J7d/tLR+lBoKs3lhnuajbUB3laf7EcShdItbQtaD23JOgj8
+	 T2S3b7bwUxL3DHWuC4z/2jSFOpV52SYIM1FxlbVsES02KceXL0S/poM8r/+VT0/NB0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315497;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Nul43YBH2MW9SCbUlphv3mSZhDDsYVujI+qtSWCqRoU=;
-	b=FYYQLVkN3OqdjDn9nuSJIaeP1vWkGZWrbTWuoC3ZShdc14KPMd5fpU0Hug+NdYcx6LWd
-	 pcRo7clujqvODwzJwo33YZEm/Pmd21glrEyhZkQWpv52Xm/MwI1x4KIDgxq2hW/0pqtDU
-	 DdNVBlUhG8FgXaIJsmGNURgLHJB6slPpCf/HYMH1BD3Lw6G21xVYJLk2f6xXLhr2QBfq0
-	 hC1fiRiDxnQnwNO3PQxG6gZLN5bzMD+2dl7oKxtglejn6lUI3QKxjBdLGO8pu5qMljxMf
-	 n7oMKdu3F9JQos5Py+He4A7R0xvFnmiTFWA+nJMp1vZ2nCqjPD/8Xtiy9sU30U1nFAQ==
+	bh=nVGEtts3/6XppvxrsbqUONXr7797wSiZAxmd6PjJW04=;
+	b=jDJWcgT+RlIBdDVhv5x61+2kDQzf9PBVpxlH7ts16KmuTm1r9m3jqrzbRWSihYYG+EQs
+	 lVgKx/wBu7dS/e3jCC3ZUBlCmxxav0O9nK0Hq1kZTRuvWMmVfMiXmjMl4rJrUcBBPTFIH
+	 f63lpsLjZZln+3m1XoNe1Pu9/GKT+5IwSyM6uarU4RL9rTv0QPFjZ9MeLqyun2NDX4yuv
+	 ODbF1IZByWJKjuHJu0+w8zovv432Qh5LaQlwy3gWR56TYlSLl8gcJSbDQryPN5UtehHv8
+	 GdxIm6FJgK50zKjYX5m9lRqccJ1zRWA5bEhxbQdHQbfEwSLpuOhCN2hhNM4Lpv118Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EY7kFXlN;
-	arc=none smtp.remote-ip=209.85.221.176
-Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com [209.85.221.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xLtOkMq/";
+	arc=none smtp.remote-ip=209.85.217.45
+Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 243C7606A32C
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:31:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 243C7606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD2D4606A33E
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:31:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD2D4606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EY7kFXlN
-Received: by mail-vk1-f176.google.com with SMTP id 71dfb90a1353d-5ecda93627eso4707723e0c.1
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 08:31:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xLtOkMq/
+Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7d2db1b9bf2so21428137.2
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 08:31:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796315489; x=1796920289; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796315495; x=1796920295; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Nul43YBH2MW9SCbUlphv3mSZhDDsYVujI+qtSWCqRoU=;
-        b=EY7kFXlNt3HYA0jFBhtwXaK2yMoiYegiKO4aDCkI353xDAzxmaj6cDrLdofAbg1dj1
-         PdstJS6sr0u2betGEbDx01ejFUO0Q9JHWXxYp9WkXlY8+mWZ19Vzi1FRvv0oDz+55P5c
-         6oFKZhNvBqHKXi1a+sSHDRx67KV+JlCMhuTezJisXGDJVQSO/o6fbvfx8gVe4RNYzlaD
-         eBOndvSrtZDfg1YgGPNlBCJ3l4VzyVBWHOPuBnvG7I4xOT5urv/E4x11D5y8r4qLD098
-         5FrDac8yEKtaHakI06MpsizARMkjA/eZc763OsA4kQIiyGuzA9SL4uLaVVXOa51p+9+E
-         lXbQ==
+        bh=nVGEtts3/6XppvxrsbqUONXr7797wSiZAxmd6PjJW04=;
+        b=xLtOkMq/FcW++s8ErPJc65+q1Hp949blPUxHAEKlcfCtRqSmNUCKU0h3YTdg16+X0D
+         SFo9s7nn7LJlYLtRKGCZT3guAqIqjus/Xz8N8DjtIGPUj2Sdyqkw+OgJPRTLgK3l4aIr
+         RC+EBXqov9Te67eCaGyUA74/7BT3YZD0IVLnEKTWB7WDC62ri6v0NW7AJfOlhW2/vnfY
+         /cHgAbcXJybAOuTIu9LvrS5R2KU6PgTLZOJinZ8tIrzhPyEBopdYtPk+lzeoINdI3fyd
+         FyHxTQaBDG97zX8aNj+V/9e5S0jZMOL+jtros2n32a0xuXbaATCUEhZGzIqxsYUyQbA+
+         2Xbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796315489; x=1796920289;
+        d=1e100.net; s=20260707; t=1796315495; x=1796920295;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Nul43YBH2MW9SCbUlphv3mSZhDDsYVujI+qtSWCqRoU=;
-        b=oTJVmzSHgiI6Q5AH7PqWQ1CN8ZnTf9tnZc1hT4myPOdog60AOWT3QEbmd7WLDT29p6
-         IuRDquu6KkMtqlR4G48cQb4ZOJ/YaHypjlLBxQH1LumoZjUHVPbYKtik1xaphrhslQK7
-         UT6bChZnZeO3uWJ8uP2VcxPpSgYAMWE6wMPebo+En+xO3Tj46N1wsJSc/Vp79LtdW7Fz
-         /3nIKh+fYY1Ln+MFeAl22QB1gW8aqyDOX7HY5llM3MNnUfbIw4aMxEavCTSPYAUJVCc/
-         3IgUj4N+ikxTi/LBrImmV1H/L0N+fB08LeV8EoMjR2MtD++6HxCvtNXqLIa6vZvjNqn8
-         pezg==
-X-Forwarded-Encrypted: i=1; AL+hErEDAdMXHbSjjft940/jqYWO4VqpRySZVxBot6Dkv75Nk87UJyA3nWL9+ybllw0qizZlShE8yr3GSzzS@vger.kernel.org
-X-Gm-Message-State: APuU4Z+pF8GZajQyw5b2uCxhvpz4OhOgSS5RJM0o1YvVusWUkYs44ugC
-	tY6sVTzP05x9odgKB4WiXChgyN9pa72INg5fIZw1kI9UGOI1hEbOBPmA
-X-Gm-Gg: AZFdTZf6zoh60K7Wb2sSTihtPrntViz05CT2T95eQ500Pz8H5EL7L44bnb4InE/PihC
-	Vuzer4X/EAxnIB8wDs9BqoOBhqjYSnMVtfvJx/4QCY3clivDrBwAnqbmIjekMOhUYeITbUQPYAp
-	gMGIaAzyqu9D5N78ZkrBGV/OZEjE3C7dMKVRHXmjpArYm8b3s+pPAPc7lNQltZTq1gs+anQI4su
-	1TEHPCvndz3YBs29QO9j5YdD5mQyXZQyiQjz84CD/oCYdYNd0b0vXhu7IBJRZ+0dYs7r6kMjP8D
-	i9SzZau5QhYRnsIJPQVqWIaHP5C78ivQsxapKV2oEEghZeBmjFMWvcfaj1330GY7opSlpSh93uZ
-	GdLj6zUQQg5GDWEj4IKtAR0Dnd27I0N7cYjtST1siw6cVlOEfgNr1P6ZJbsq9qD01bcVfzvRv6H
-	IXYe5vC+RB1/T03df3Zvj8RZAvp6u4M55Z6UONLXB6ocrdfVgyY6Zr5SuXP3zS32xaBu9yyF/nH
-	lTOq05jsChwVoy7jnKrFfWExhFuBhsjowbytHPryLLbPA4xULJ5xEXhoMmweOISxKYcy5Z/mD+O
-	qE25km743wTLVOQoUgJePS1JMT18RVM6NclmchhfOPCe9NCsbJ50tGPBGdNa8ObmhQkwbRCZa9C
-	21QEI
-X-Received: by 2002:a05:6122:1352:b0:5ea:d1c4:7cbe with SMTP id 71dfb90a1353d-5ee8af79c4emr27448540e0c.23.1796315488724;
-        Thu, 03 Dec 2026 08:31:28 -0800 (PST)
+        bh=nVGEtts3/6XppvxrsbqUONXr7797wSiZAxmd6PjJW04=;
+        b=WWXnE06ynxs0zD1Dt103oUgmKSWH6kDqBTTG1RVuMu507hRaTICtalmi+/p1CgIyeG
+         uBPTzXvEphomJ09guD6c9zWQMYbjSSu6eIvn7Hjolz9ZWlKu1+9xQRWFnES0U9tEapcd
+         e/q5xLRCJBMUO7ZAjbBjLpu2w1oQon51rho/FCso1g+7LRDDglui1Wlfr5x3pFtg8WIJ
+         9EoCkbP9glgvphsQ9LVpJ8tQ5IHd1bfI2crREPnTrh3DIEwL6ZkGw372Lc6HKLh4u/2o
+         nIbXVzF6Wl7O/TqWpjLPTsSLRJPmuBL2Eg+cQn5lIHth1RSVv7C5DbOfZEzTSCrxqabT
+         nlag==
+X-Forwarded-Encrypted: i=1; AL+hErGaKXH9jh0tNfQePrEh2Sqr3vUef/wNnyGIro+DQ6gsQN2a/4KC/VVYn4toPJOBr0pwr8voLHHlwOGI@vger.kernel.org
+X-Gm-Message-State: APuU4Z8b3pqPmk3CY27DPt+UXP4+2Q78Spwid+PhD4apQQf67bwU6cBJ
+	jV0AIPVbKII5ErMIK6Q+RJP0xXHmj318Bl/UabVBQQrRaA9VwBvWAaBV
+X-Gm-Gg: AZFdTZc0Fo3CrkXczsR4+3O2Zfpuf9R0s6TyRqMs+I5QWr/m/tmdtqik+D3QJgTrdbw
+	RC9eu/hrrhv4c0p6nh2KsJzoCCUjUaiSQgXK6gbww/bhr1BTD2X4SMD3G0ScHL/JyD6no8zzsj+
+	uDfVXHe7tL3AzOXh8XpC97IFAMlTLLM5ut/6694fd09/PycPS7A0+ptO54n1Zx3e0C0+OtPTzdy
+	RTThk6bCoJs05b7tRNw5Zj3VyyWinRYZ7hus9QjhgLtcanidcB2l01m0Az5HOlXj6F808s9Mn4g
+	j8eXiflVFX8PfiBnuRbGgiRXojS6QyrOcmexeeevgKsKBUEcFn4ByAiJKptYgMRrX/byw1+uJy6
+	hsozN9DBeVoVQPEXH5/OCSGN22vliJTGtsZvvvgcgLH1BW0bfrWjqlwW+Q0243b2IbcD28U8GDG
+	4vqKdEmn15ErIh7lPy5ajEbBBE+6IbMddjWZHS2+ZPIIjUbG755XFP+X+1zbKALfarBdGOEY9lI
+	1gyhsNSlH4Yg0t93jspH0mDVAt44H8MuPaIIgXN7+tT8HLODJPmJgklogtsTnFVp+g12RgdWbp4
+	yL51TLtKaE54MT5gw2wJseKHSfXV3CDp0OlTeEt+7j0q1ASOB+zgaOftcb1X1/JyW1b0vhJCnep
+	rl3F8
+X-Received: by 2002:a05:6102:6889:b0:7c1:6de4:9f67 with SMTP id ada2fe7eead31-7d72b36b937mr32660465137.2.1796315494764;
+        Thu, 03 Dec 2026 08:31:34 -0800 (PST)
 Received: from AMD.home.internal (dhcp-9-244-10-60.gobrightspeed.net. [9.244.10.60])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b635d0fsm42130061e0c.15.2026.12.03.08.31.26
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d8dc6cfc97sm24312088137.5.2026.12.03.08.31.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:31:28 -0800 (PST)
+        Thu, 03 Dec 2026 08:31:34 -0800 (PST)
 From: Enzo Adriano <enzo.adriano.code@gmail.com>
 To: andre.przywara@arm.com,
 	robh@kernel.org,
@@ -87,8 +87,7 @@ To: andre.przywara@arm.com,
 	wens@kernel.org,
 	jernej.skrabec@gmail.com,
 	samuel@sholland.org
-Cc: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
+Cc: Maxime Ripard <mripard@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
@@ -96,6 +95,7 @@ Cc: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
 	Junhui Liu <junhui.liu@pigmoral.tech>,
 	Jerome Brunet <jbrunet@baylibre.com>,
 	Pablo Mazzini <pmazzini@gmail.com>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
 	Alexander Sverdlin <alex@sverdlin.org>,
 	Jun Yan <jerrysteve1101@gmail.com>,
 	Lukas Schmid <lukas.schmid@netcube.li>,
@@ -103,9 +103,9 @@ Cc: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
 	Norman Herms <dockseed@proton.me>,
 	Daniel Golle <daniel@makrotopia.org>,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v7 4/5] arm64: dts: allwinner: add Radxa Cubie A7Z board
-Date: Thu,  3 Dec 2026 11:31:25 -0500
-Message-ID: <20261203-a733-cubie-a7s-dt-v7-4@gmail.com>
+Subject: [PATCH v7 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
+Date: Thu,  3 Dec 2026 11:31:31 -0500
+Message-ID: <20261203-a733-cubie-a7s-dt-v7-5@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
 References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
@@ -120,52 +120,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+From: Andre Przywara <andre.przywara@arm.com>
 
-Add the device tree for the Radxa Cubie A7Z, an Allwinner A733
-board with LPDDR4, a microSD slot and a 40-pin header.
+The Radxa Cubie A7A is a single board computer using the Allwinner A733
+SoC. It features:
+  - Allwinner A733 SoC (6*Arm Cortex-A55 + 2*Arm Cortex-A76)
+  - Imagination BXM-4-64 MC1 GPU and 3 TOPS NPU
+  - 2-16 GiB LPDDR5 DRAM
+  - AXP318W PMIC
+  - eMMC and UFS socket
+  - single lane PCIe 3.0 via FPC connector
+  - microSD card slot
+  - bootable SPI NOR flash
+  - HDMI 2.0 and MIPI-DSI connector
+  - MIPI-CSI camera connector
+  - GBit Ethernet socket, with optional POE support
+  - unknown Bluetooth and WiFi
+  - USB-C 2.0 OTG port (also primary power supply)
+  - USB-A 3.1 host port
+  - 3* USB-A 2.0 host ports (via hub)
+  - 40 pin GPIO connector
 
-Enable the UART0 console, AXP318W PMIC on R-I2C0, MMC0, RTC and
-green user LED, and describe the board regulators and pin bank supplies.
+Add initial support for the peripherals we have DT bindings for so far,
+including UART, PMIC, SD card, some EEPROM and an external RTC chip.
+The PMIC rails assignment has been determined by the schematic.
 
-The device tree is based on Enzo Adriano's Cubie A7S board description
-and has been tested on A7Z v1.11 hardware.
-
-Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-[enzo: use regulator-ps-output to satisfy the DT schema unit-suffix check,
- rename CLDO1 to vcc18-lpddr as Vinicius checked on the schematic, empty
- the unused BLDO4 node, drop always-on from SWOUT2 and the fixed
- regulators, use interrupts-extended and drop unused labels]
+Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+[enzo: use BLDO1 for vcc-pk as Jerome found, constrain ELDO1 to
+ 0.87-1.12 V as agreed for LPDDR5 VDD2L, rename the 32 kHz clock node,
+ drop cap-sdio-irq and always-on from SWOUT2 and the fixed regulators,
+ use interrupts-extended and a level-low RTC interrupt, sort nodes and
+ drop unused labels]
 Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
 ---
 Changes in v7:
-- Rename CLDO1 to vcc18-lpddr, as Vinicius checked on the schematic.
-- Leave the unused BLDO4 node empty.
-- Drop regulator-always-on from the fixed regulators and SWOUT2, add
-  the PF6 comment, use interrupts-extended and drop unused labels.
+- Use BLDO1 for vcc-pk-supply and constrain ELDO1 to 0.87-1.12 V.
+- Rename the 32 kHz clock to clock-osc32k, drop cap-sdio-irq and use a
+  level-low RTC interrupt.
+- Drop regulator-always-on from the fixed regulators and SWOUT2, use
+  interrupts-extended and C comments, sort the nodes and drop unused
+  labels.
 
  arch/arm64/boot/dts/allwinner/Makefile        |   1 +
- .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 340 ++++++++++++++++++
- 2 files changed, 341 insertions(+)
- create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+ .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 378 ++++++++++++++++++
+ 2 files changed, 379 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
 
 diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
-index 9d1e740ff19e..62fab1d727d0 100644
+index 62fab1d727d0..cdeb966031ee 100644
 --- a/arch/arm64/boot/dts/allwinner/Makefile
 +++ b/arch/arm64/boot/dts/allwinner/Makefile
-@@ -70,3 +70,4 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
+@@ -69,5 +69,6 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a527-cubie-a5e.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
  dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-avaota-a1.dtb
  dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-orangepi-4a.dtb
++dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7a.dtb
  dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7s.dtb
-+dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7z.dtb
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+ dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7z.dtb
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
 new file mode 100644
-index 000000000000..7db69cb83ddc
+index 000000000000..e1e1db00bada
 --- /dev/null
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -0,0 +1,340 @@
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+@@ -0,0 +1,378 @@
 +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
-+// Copyright (C) 2026 Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
++/*
++ * Copyright (c) 2026 Arm Ltd.
++ */
++
 +/dts-v1/;
 +
 +#include "sun60i-a733.dtsi"
@@ -174,8 +196,8 @@ index 000000000000..7db69cb83ddc
 +#include <dt-bindings/leds/common.h>
 +
 +/ {
-+	model = "Radxa Cubie A7Z";
-+	compatible = "radxa,cubie-a7z", "allwinner,sun60i-a733";
++	model = "Radxa Cubie A7A";
++	compatible = "radxa,cubie-a7a", "allwinner,sun60i-a733";
 +
 +	aliases {
 +		serial0 = &uart0;
@@ -194,40 +216,39 @@ index 000000000000..7db69cb83ddc
 +	leds {
 +		compatible = "gpio-leds";
 +
-+		led-0 {
-+			function = LED_FUNCTION_HEARTBEAT;
++		power-led {
++			function = LED_FUNCTION_POWER;
 +			color = <LED_COLOR_ID_GREEN>;
-+			gpios = <&r_pio 1 2 GPIO_ACTIVE_HIGH>; /* PM2 */
-+			linux,default-trigger = "heartbeat";
++			/*
++			 * The LED is connected between VCC and GND, so it
++			 * turns on as soon as the board gets power. But a
++			 * transistor allows to pull down the anode to GND,
++			 * so the LED can be turned off.
++			 */
++			gpios = <&pio 9 26 GPIO_ACTIVE_LOW>; /* PJ26 */
++			default-state = "on";
++		};
++
++		status-led {
++			function = LED_FUNCTION_STATUS;
++			color = <LED_COLOR_ID_BLUE>;
++			gpios = <&pio 9 27 GPIO_ACTIVE_HIGH>; /* PJ27 */
 +		};
 +	};
 +
-+	/*
-+	 * Discrete SY8089 step-down regulator, present on v1.11; v1.10
-+	 * feeds BLDOIN from SWOUT2 and CLDOIN from PS instead. The schematic
-+	 * names this rail LDO2V5-INPUT, but it is set to 2.4 V.
-+	 */
-+	reg_ldo_input: regulator-ldo2v5-input {
++	/* discrete SY8089A DC/DC step-down regulator */
++	reg_vcc2v4: regulator-2v4 {
 +		compatible = "regulator-fixed";
-+		regulator-name = "ldo2v5-input";
++		regulator-name = "ldo-input";
 +		regulator-min-microvolt = <2400000>;
 +		regulator-max-microvolt = <2400000>;
-+		vin-supply = <&reg_ps>;
++		vin-supply = <&reg_vcc5v>;
 +	};
 +
-+	/* PMIC PS output, fed from the DCIN pins. 5 V is nominal. */
-+	reg_ps: regulator-ps-output {
++	/* board wide 5V supply from the USB-C connector */
++	reg_vcc5v: regulator-5v {
 +		compatible = "regulator-fixed";
-+		regulator-name = "ps";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&reg_vcc5v0>;
-+	};
-+
-+	/* Board wide 5 V supply from the USB-C connector. */
-+	reg_vcc5v0: regulator-vcc5v0 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc5v0-sys";
++		regulator-name = "vcc-5v";
 +		regulator-min-microvolt = <5000000>;
 +		regulator-max-microvolt = <5000000>;
 +	};
@@ -269,28 +290,38 @@ index 000000000000..7db69cb83ddc
 +	clock-frequency = <26000000>;
 +};
 +
++&i2c0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&i2c0_pg_pins>;
++	status = "okay";
++
++	eeprom@50 {
++		compatible = "belling,bl24c16f", "atmel,24c16";
++		reg = <0x50>;
++		pagesize = <16>;
++		vcc-supply = <&reg_aldo1>;
++		wp-gpios = <&pio 2 7 GPIO_ACTIVE_LOW>; /* PC7 */
++	};
++};
++
 +&mmc0 {
 +	bus-width = <4>;
-+	cap-mmc-highspeed;
 +	cap-sd-highspeed;
-+	/* v1.11 has an external 10k pull-up on PF6, v1.10 does not. */
-+	cd-gpios = <&pio 5 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; /* PF6 */
++	cap-mmc-highspeed;
++	cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>;   /* PF6 */
 +	disable-wp;
 +	vmmc-supply = <&reg_swout2>;
 +	status = "okay";
 +};
 +
 +&pio {
-+	/* VCC-IO */
-+	vcc-pb-supply = <&reg_swout2>;
++	vcc-pb-supply = <&reg_swout2>;	/* via VCC-IO */
 +	vcc-pc-supply = <&reg_cldo5>;
 +	vcc-pd-supply = <&reg_swout1>;
 +	vcc-pe-supply = <&reg_bldo1>;
-+	/* VCC-IO */
-+	vcc-pf-supply = <&reg_swout2>;
-+	vcc-pg-supply = <&reg_bldo5>;
-+	/* VCC-IO */
-+	vcc-ph-supply = <&reg_swout2>;
++	vcc-pf-supply = <&reg_swout2>;	/* via VCC-IO */
++	vcc-pg-supply = <&reg_aldo1>;
++	vcc-ph-supply = <&reg_swout2>;	/* via VCC-IO */
 +	vcc-pj-supply = <&reg_swout1>;
 +	vcc-pk-supply = <&reg_bldo1>;
 +};
@@ -306,26 +337,31 @@ index 000000000000..7db69cb83ddc
 +		interrupts-extended = <&nmi_intc 0 IRQ_TYPE_LEVEL_LOW>;
 +		interrupt-controller;
 +		#interrupt-cells = <1>;
-+		aldo156in-supply = <&reg_ps>;
++		aldo156in-supply = <&reg_vcc5v>;
 +		aldo234in-supply = <&reg_aldo1>;
-+		/* v1.10: BLDOIN from SWOUT2 and CLDOIN from PS */
-+		bldoin-supply = <&reg_ldo_input>;
-+		cldoin-supply = <&reg_ldo_input>;
-+		dldoin-supply = <&reg_ps>;
++		bldoin-supply = <&reg_vcc2v4>;
++		cldoin-supply = <&reg_vcc2v4>;
++		dldoin-supply = <&reg_vcc5v>;
 +		eldoin-supply = <&reg_dcdc9>;
-+		ips-supply = <&reg_ps>;
-+		vin19-supply = <&reg_ps>;
-+		vin23-supply = <&reg_ps>;
-+		vin45-supply = <&reg_ps>;
-+		vin678-supply = <&reg_ps>;
++		ips-supply = <&reg_vcc5v>;
++		vin19-supply = <&reg_vcc5v>;
++		vin23-supply = <&reg_vcc5v>;
++		vin45-supply = <&reg_vcc5v>;
++		vin678-supply = <&reg_vcc5v>;
 +
 +		regulators {
 +			reg_aldo1: aldo1 {
-+				/* Port L powers the PMIC's own I2C bus. */
++				/* PortL (this PMIC) and USB 3.3V supply #1 */
 +				regulator-name = "vcc-pl-usb";
 +				regulator-min-microvolt = <3300000>;
 +				regulator-max-microvolt = <3300000>;
 +				regulator-always-on;
++			};
++
++			aldo5 {
++				regulator-name = "vcc-ac101-codec";
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
 +			};
 +
 +			reg_bldo1: bldo1 {
@@ -335,22 +371,18 @@ index 000000000000..7db69cb83ddc
 +			};
 +
 +			bldo2 {
-+				regulator-name = "vcc-lvds0";
++				regulator-name = "vcc-lvds-lcd";
 +				regulator-min-microvolt = <1800000>;
 +				regulator-max-microvolt = <1800000>;
 +			};
 +
 +			bldo4 {
-+			};
-+
-+			reg_bldo5: bldo5 {
-+				regulator-name = "vcc-pg";
++				regulator-name = "vcc18-codec";
 +				regulator-min-microvolt = <1800000>;
 +				regulator-max-microvolt = <1800000>;
 +			};
 +
 +			cldo1 {
-+				/* LPDDR4 VDD1. */
 +				regulator-name = "vcc18-lpddr";
 +				regulator-min-microvolt = <1800000>;
 +				regulator-max-microvolt = <1800000>;
@@ -364,8 +396,7 @@ index 000000000000..7db69cb83ddc
 +			};
 +
 +			cldo3 {
-+				/* DRAM PLL and PHY 1.8 V. */
-+				regulator-name = "vcc-pll-dram";
++				regulator-name = "vcc-pll-dram-avcc";
 +				regulator-min-microvolt = <1800000>;
 +				regulator-max-microvolt = <1800000>;
 +				regulator-always-on;
@@ -378,23 +409,21 @@ index 000000000000..7db69cb83ddc
 +			};
 +
 +			dcdc1 {
-+				/* Board 3.3 V loads and the SWOUT1/2 input. */
-+				regulator-name = "vcc-3v3";
++				/* VCC3V3 on GPIO connector and power LED */
++				regulator-name = "vcc-wifi-hub-pci-gpio-led";
 +				regulator-min-microvolt = <3300000>;
 +				regulator-max-microvolt = <3300000>;
 +				regulator-always-on;
 +			};
 +
 +			dcdc2 {
-+				/* System and DRAM core supply. */
-+				regulator-name = "vdd-sys";
++				regulator-name = "vdd-sys-dram-ve-combo";
 +				regulator-min-microvolt = <800000>;
 +				regulator-max-microvolt = <800000>;
 +				regulator-always-on;
 +			};
 +
 +			reg_dcdc3: dcdc3 {
-+				/* Powers the running Cortex-A76 CPUs. */
 +				regulator-name = "vdd-cpub";
 +				regulator-min-microvolt = <800000>;
 +				regulator-max-microvolt = <1050000>;
@@ -408,7 +437,6 @@ index 000000000000..7db69cb83ddc
 +			};
 +
 +			reg_dcdc5: dcdc5 {
-+				/* Powers the running Cortex-A55 CPUs. */
 +				regulator-name = "vdd-cpul";
 +				regulator-min-microvolt = <800000>;
 +				regulator-max-microvolt = <1050000>;
@@ -416,17 +444,17 @@ index 000000000000..7db69cb83ddc
 +			};
 +
 +			dcdc6 {
-+				/* DRAM PHY supply. */
-+				regulator-name = "vcc-draml";
-+				regulator-min-microvolt = <800000>;
-+				regulator-max-microvolt = <800000>;
++				/* Voltage set by DRAM init routine */
++				regulator-name = "vcc-draml-vddq";
++				regulator-min-microvolt = <500000>;
++				regulator-max-microvolt = <600000>;
 +				regulator-always-on;
 +			};
 +
 +			dcdc7 {
-+				/* DRAM VDD2 and VDDQ. */
++				/* Voltage set by DRAM init routine */
 +				regulator-name = "vcc-dram";
-+				regulator-min-microvolt = <1100000>;
++				regulator-min-microvolt = <1050000>;
 +				regulator-max-microvolt = <1100000>;
 +				regulator-always-on;
 +			};
@@ -438,14 +466,16 @@ index 000000000000..7db69cb83ddc
 +			};
 +
 +			reg_dcdc9: dcdc9 {
-+				/* ELDOIN input, needs at least 1.2 V; firmware leaves 1.24 V. */
 +				regulator-name = "eldo-input";
++				/*
++				 * The schematic says 1.25V, but the
++				 * granularity of DCDC9 is 20mV in this range.
++				 */
 +				regulator-min-microvolt = <1240000>;
-+				regulator-max-microvolt = <1240000>;
++				regulator-max-microvolt = <1260000>;
 +			};
 +
 +			dldo1 {
-+				/* SoC eFuse supply, no consumer is modelled yet. */
 +				regulator-name = "vcc-efuse";
 +				regulator-min-microvolt = <1800000>;
 +				regulator-max-microvolt = <1800000>;
@@ -458,9 +488,15 @@ index 000000000000..7db69cb83ddc
 +				regulator-max-microvolt = <2500000>;
 +			};
 +
++			eldo1 {
++				regulator-name = "vcc09-lpddr5";
++				regulator-min-microvolt = <870000>;
++				regulator-max-microvolt = <1120000>;
++				regulator-always-on;
++			};
++
 +			eldo6 {
-+				/* Standby CPU and USB supply. */
-+				regulator-name = "vdd-cpus";
++				regulator-name = "vdd-cpus-usb";
 +				regulator-min-microvolt = <800000>;
 +				regulator-max-microvolt = <800000>;
 +				regulator-always-on;
@@ -474,21 +510,42 @@ index 000000000000..7db69cb83ddc
 +			};
 +
 +			reg_swout1: swout1 {
-+				regulator-name = "vcc-pd-pj";
++				regulator-name = "vcc-pd-pj-lcd-ephy";
 +			};
 +
 +			reg_swout2: swout2 {
-+				/* VCC-IO to the GPIO headers and microSD. */
-+				regulator-name = "vcc-io-ph-usb";
++				/* SoC VCC-IO and USB 3.3V supply #2 */
++				regulator-name = "vcc-io-sd-emmc-ph-usb";
 +			};
 +		};
 +	};
 +};
 +
++&r_i2c1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&r_i2c1_pl_pins>;
++	status = "okay";
++
++	rtc@51 {
++		compatible = "haoyu,hym8563";
++		reg = <0x51>;
++		#clock-cells = <0>;
++		interrupts-extended = <&r_pio 0 3 IRQ_TYPE_LEVEL_LOW>; /* PL3 */
++	};
++};
++
++&r_i2c1_pl_pins {
++	/*
++	 * The schematic shows external pull-up resistors, but still the
++	 * internal pull-ups are required somehow.
++	 */
++	bias-pull-up;
++};
++
 +&r_pio {
 +	/*
-+	 * PL powers the PMIC bus itself, so firmware must keep ALDO1 enabled:
-+	 * vcc-pl-supply = <&reg_aldo1>;
++	 * Specifying the supply would create a circular dependency.
++	 *      vcc-pl-supply = <&reg_aldo1>;
 +	 */
 +	vcc-pm-supply = <&reg_aldo1>;
 +};
