@@ -1,84 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326743;
-	b=4PAXPKdAz2eq6GmsDz6L2uZ9aCc55j/dmVXmCWCOw9dy5vxc6X/VwCNj5Ny3PuZMvVS0
-	 zxMEorKONQb7IX5+zkwjmXxFnIGc+aEhOs+O68FywNR+2z4hD0rVGErIKSlGij1vp49Ci
-	 +NPew2KnHQeUN1/IYFieMXtt5cNhVYwtPHYs9qBXY/uK2xib7NITyYkjwWu4t18NUuXlc
-	 M8wHq1CwdQFoacOT96xzzhc0W4HddYGNlq6RDSsaJEaMrXWkmC9wmHKmTZgbKot8Vjc+D
-	 mPTCwbMJLjwt7on+/Gb0EiX0SbIaKk878aDoQq19FEvk1NXPvI+qGnBbmhqXJsHKmvw==
+	t=1796326787;
+	b=p3gw0H2fpb1wblTc8BBFUV2j2rQRR6yxkfOgkvr2DJ/HRlJVGpnO2HwnPFMq9dSwu5NF
+	 /ZR/dwqd3iNztfqxVFfwDMN0wTyeQrBLif72X2x7vkp8RlcPvj+P36wc3GXk8Pf13SCum
+	 I/Hzj6WDAZiMGuhUv7VZTMriCi1w0WMu9fl9DG4L0c/apKum0cOV21ml8Qw3BYCn79iqS
+	 S7qAA74A6ocA4wV7MxufBgMke+AX38z/cHt8gxoGm86TUYcrGHZ7n25lIwBCHA1PYjb2s
+	 Qu2WMBA/2usGGPth91vVyCTpdrfTVlgHCbe6Z9DYVyL8qGD8yjqKlJNV30pbWcuJFzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326743;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=fVgxp67Oxn2zON+yZYfyGCOx2CHAmbRX0EOhXZyMAzA=;
-	b=QnzEQlCvnTwXaKwc7IWyT6NjZ3V9Ee+zQO1sb43ddNcbh5vA5NZWBYABa9YVp0nZL4b6
-	 Lbzv3ik4giXk1J28Mn5jAE9SFjqqk1VobgNrDZDVfePBzqz9Cx/YrpNMuOHVEED0maIYU
-	 jqvNPVXbC/Y8gvUxqf4nSlqWObH/iJuA8sxJlu3vqxb6srbAya4r4VqTMr57NkXozOD1i
-	 59luT6UDxxtdE3yyDsXVlZ5HCeUNAdcjlrKaiwl4UmoQVcrPwnUb93VWoj8HjOQQjvCoY
-	 QK6T8gfZgn44bhQ9fkD1Cn75RtHdiZgx7bay6UlJZiSlqpYAfi6QyGegxhHLc85EAOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326787;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=hozqNWCo6idE3OKp5TA/Pz0Q2DCeehL0G6ZWnn1NTDc=;
+	b=XU1/uRHy135bNVInv28+yf+ANegAqttMawCGThwkREjRWuVQT90VcuwCe6sHFUTOSq7H
+	 3X7cRGiRsqnDifkyBryIw3QH2Br4vyzz/iRFfMl/va8JJzEEmmlfQXHardvusnfyYPPQa
+	 7NmHWScLMAhrZWVM47SoN3e/ooBBiWsMIFNrEiSlCVMVb1wKX1oqp8gTGZ6VOxjve8ipa
+	 Onjp/B9QCsCGoBbA5YbjRVOygSZJhhwjF3imgFuf+0AMN/gS1kAKUvbLLmrtgiG3ThTwL
+	 Codd4b4gFJ0uPAu/qhtxEcV4YldVnj1rfvifXZyUkJFia+PxnnqzzlvYVgcuYZB48cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lineageos.org;
-	spf=pass smtp.mailfrom=fe-bounces.lineageos.org;
-	dkim=pass header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=pkwUvH2V;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=USsGN0W2;
-	arc=none smtp.remote-ip=121.127.44.73
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R0V4HX8G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FBC60A3826
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 19:39:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67FBC60A3826
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lineageos.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.lineageos.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A43C60A3808
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 19:39:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=pkwUvH2V;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=USsGN0W2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lineageos.org;
- h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
- To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-2eefaa527c;
- t=1796326735; bh=fVgxp67Oxn2zON+yZYfyGCOx2CHAmbRX0EOhXZyMAzA=;
- b=pkwUvH2Vsm+UM70f/yvqxmbfhSjCfSdZU4jWZal+JMRGjENattXCTNsEn92q16ym426V2NrMD
- JgYWwuKKkMDUwFKYBETqtFAfCczQPT3SWXlYHTAq+JNSJoW7q+L65eSaa51M0ajl0HQQxodn6EQ
- 9B7KQInJKNjQbipYqxwXD2c=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
- To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
- t=1796326735; bh=fVgxp67Oxn2zON+yZYfyGCOx2CHAmbRX0EOhXZyMAzA=;
- b=USsGN0W2YkUK1xMPbn7obW0UnD7phir8ptgrZnmVrLfX8KMoEOz3r5JMsL7QUg6NerQvZk1Fa
- UjQmgOvXDzoXNc3+3cKsfsR931A21A5DRNt5flqhXkXvsdYH60DvWNsWaeKKYIpPVmmXiRuLGVG
- E2azrt5X1sFDKwgHdR0FHOc=
-CFBL-Feedback-ID: 6b11c54eee74d5a95bc02f23:f5f62bd6a9ee61428cc923cce34b9956
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b11c54eee74d5a95bc02f23
-X-Forward-Email-Sender: rfc822; tturner@lineageos.org,
- smtp.forwardemail.net, 121.127.44.73
-X-Forward-Email-Version: 2.19.47
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Thomas Turner <tturner@lineageos.org>
-To: semen.protsenko@linaro.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	peter.griffin@linaro.org
-Cc: alim.akhtar@samsung.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	tturner@lineageos.org,
-	alexey.klimov@linaro.org,
-	phone-devel@vger.kernel.org
-Subject: [PATCH] arm64: dts: exynos850-a217f: Move ramoops past the debug snapshot header
-Date: Thu,  3 Dec 2026 19:38:48 +0000
-Message-ID: <20261203193848.2516002-1-tturner@lineageos.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R0V4HX8G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3F0C1F000C2;
+	Thu,  3 Dec 2026 19:39:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796326786;
+	bh=hozqNWCo6idE3OKp5TA/Pz0Q2DCeehL0G6ZWnn1NTDc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=R0V4HX8GwhzAbRAyL2eslRbiW7agVe4wymyY9fQlMOpVWlOfDiweCyuk+yOcll0Wl
+	 TpaVarjBAOliG4phXpu6+p2cNwYiAjB0cfwZ2bpZIhZa5TWoBj5HTZ+sy0mJMUJw10
+	 DjzF1TaaaAfiAb75Avw3EMrQzwkGfBcADGNNzSpoPkybFkXloN6ijj/lod6vEBrLoa
+	 6y5YpJ6JdnQRG+O9cmcpysKx7/xINb4I5gSfFv6IeSFsts5hOoFjbLcrLNDqbTRePX
+	 gY02mQV4hCHOPnNWzSXQ0+bKV+DiLmn0+Bqyorr2DWcWd9ePq9N7JeShjLsXAdU83R
+	 rzRY/ot6A/a7Q==
+Message-ID: <sashiko-outbox-248530@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 2/2] arm64: dts: qcom: Add HP OmniBook X 16-cp1
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jeff Roach" <jeff.roach0@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203192550.1426401-3-jeff.roach0@gmail.com>
+References: <20261203192550.1426401-1-jeff.roach0@gmail.com>
+ <20261203192550.1426401-3-jeff.roach0@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 19:39:46 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,39 +59,100 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The ramoops region at 0xf0000000 was coming back empty after a reset,
-as S-Boot keeps its debug snapshot header there and reinitialises that
-memory on every boot.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: qcom: usb_2_qmpphy keeps Type-C switches on fixed
+  USB-A port
+- [Medium] arm64: dts: qcom: mdss_dp3 omits edp0_hot HPD pinctrl
+  configuration
+--
 
-The vendor kernel places its kernel log area right after the header, at
-0xf0010000, and that range is preserved across resets, so move the
-ramoops region there.
+commit 60ec9c8ab01bda19760cc99d7cb96cd8f28a5acc
+Author: Jeff Roach <jeff.roach0@gmail.com>
 
-Fixes: 3836879a69ff ("arm64: dts: exynos: Add initial support for Samsung Galaxy A21s (SM-A217F)")
-Signed-off-by: Thomas Turner <tturner@lineageos.org>
----
- arch/arm64/boot/dts/exynos/exynos850-a217f.dts | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+arm64: dts: qcom: Add HP OmniBook X 16-cp1
 
-diff --git a/arch/arm64/boot/dts/exynos/exynos850-a217f.dts b/arch/arm64/boot/dts/exynos/exynos850-a217f.dts
-index b5b66c015e1e..774995e66034 100644
---- a/arch/arm64/boot/dts/exynos/exynos850-a217f.dts
-+++ b/arch/arm64/boot/dts/exynos/exynos850-a217f.dts
-@@ -86,9 +86,9 @@ reserved-memory {
- 		#address-cells = <2>;
- 		#size-cells = <1>;
- 
--		ramoops@f0000000 {
-+		ramoops@f0010000 {
- 			compatible = "ramoops";
--			reg = <0x0 0xf0000000 0x200000>;
-+			reg = <0x0 0xf0010000 0x200000>;
- 			record-size = <0x20000>;
- 			console-size = <0x20000>;
- 			ftrace-size = <0x100000>;
--- 
-2.47.3
+This commit adds the device tree for the HP OmniBook X 16-cp1 laptop
+based on the Qualcomm Mahua SoC and adds it to the qcom DTS Makefile.
 
+> diff --git a/arch/arm64/boot/dts/qcom/mahua-hp-omnibook-x16.dts b/arch/ar=
+m64/boot/dts/qcom/mahua-hp-omnibook-x16.dts
+> new file mode 100644
+> index 0000000000000..57a9e7f278b7f
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/mahua-hp-omnibook-x16.dts
+
+[ ... ]
+
+> +&mdss_dp3 {
+> +	/delete-property/ #sound-dai-cells;
+> +
+> +	status =3D "okay";
+> +
+> +	aux-bus {
+> +		panel {
+> +			compatible =3D "samsung,atna33xc20";
+> +			enable-gpios =3D <&tlmm 18 GPIO_ACTIVE_HIGH>;
+> +			power-supply =3D <&vreg_edp_3p3>;
+> +
+> +			pinctrl-0 =3D <&edp_bl_en>;
+> +			pinctrl-names =3D "default";
+> +
+> +			port {
+> +				edp_panel_in: endpoint {
+> +					remote-endpoint =3D <&mdss_dp3_out>;
+> +				};
+> +			};
+> +		};
+> +	};
+> +};
+
+[Severity: Medium]
+Does &mdss_dp3 need pinctrl configuration for the edp0_hot HPD pin on
+gpio119?
+
+Neither glymur.dtsi nor mahua.dtsi sets a default pinctrl state for
+mdss_dp3, and the panel node has neither no-hpd nor hpd-gpios.  If
+firmware does not leave gpio119 muxed to edp0_hot, atana33xc20_resume()
+times out in wait_hpd_asserted() and aborts panel power-on.
+
+Adding an edp0_hot pinctrl state for gpio119 and referencing it in
+pinctrl-0 here would avoid relying on firmware pinmux state.
+
+[ ... ]
+
+> +/* USB-A port on the right side */
+> +&usb_2 {
+> +	dr_mode =3D "host";
+> +
+> +	/delete-property/ usb-role-switch;
+> +
+> +	status =3D "okay";
+> +};
+> +
+> +&usb_2_hsphy {
+> +	status =3D "okay";
+> +};
+> +
+> +&usb_2_qmpphy {
+> +	status =3D "okay";
+> +};
+
+[Severity: Medium]
+Should &usb_2_qmpphy delete the Type-C mode-switch and
+orientation-switch properties inherited from glymur.dtsi?
+
+Because usb_2 is a fixed host-only USB-A port and those properties
+remain present, qmp_combo_probe() registers unused Type-C switch and
+mux devices and skips the static data-lanes path that selects
+QMPPHY_MODE_USB3_ONLY.
+
+As a result, qmp_combo_com_init() leaves the PHY in QMPPHY_MODE_USB3DP,
+enabling DP_MODE and releasing reset on the unused DP PHY PCS block.
+Deleting mode-switch, orientation-switch, and port@0/endpoint, then
+adding static data-lanes under port@0/endpoint@1, would fix this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203192550.1426=
+401-1-jeff.roach0@gmail.com?part=3D2
