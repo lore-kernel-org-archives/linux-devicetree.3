@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319695;
-	b=UYf+LnRGgdmcw/ASElusZRPKDEjShbRNfYTRaICE28+OfbBc3IQpnjeHNmLw+fhkYMBK
-	 feeV+3xsrjB1OB53tho687jOgHYV6Cvq7t/FiwTPOtZuTeel+JXa7CQ4+YO4G1xA6yGTh
-	 s9rtQISsj3Lv/deEvwxNmbolHTIvmAFa+advwTWc6yzZHzZBHyzgTkrsGk4qLts0EirRj
-	 97c0ilDkQb5fkgswdGKMh8b4lD5J1fpFk/k+XZbx4dUV1tXKvQndMUm/1p/0uwERHmtaI
-	 XJAXZulRozrps2xA9LV6ZWMWRFrf+9GUaww0SVjO4NnjvCuJXqnb/zoKsiYJPRppnfQ==
+	t=1796319920;
+	b=4pEUYcQQEL4d/oTO3DrtNRKIYvQio7kEC0AIlPrm4end1yw4eKJEclTr0Nwe/cmH6Hwh
+	 CY9y8RKtUJLSg3UWLBqPbo2Eq6KpssUvrxh4ygoqR/+hCaZ6LIh0EXO0lY+c8koNCbwJ0
+	 0KDako/kPvzyBiARlbjcedODz/HFCWxFLvWCee5QZ3euAiz6WNRgxUYM1WOeWVNLlSKdc
+	 wajtjMZSS7+yF2LVt5PelyrvHkONMNGKET5g2uz0wUzKCgWYk+UYVcLNXBFg4hyIlDXMm
+	 ZrqJxkyrB3JODBc3hVAPvLYZIK27kICXH4vJBCJW3iIYDMufBMz8sqdOc8mwPU7o/bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319920;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=PAp30Pb/GGyiNavgzAsv+okewedKrvj8CTL694q69ik=;
-	b=E79ycvC9+j2i/F7E49Mn0pxmR9RpJMZSVPjg5x7ESS1mD2hfxheOIStRq1dr/xg4tCRU
-	 1T381Dmpcy9GaiumEseerKTShqMBdqezvxLYDIu89URC5gt1Kxyu2Hbk5MUC+Ip4N/Obr
-	 r08mrPEjt7guqrvkH1waOMdlxHMzY4lvr/BaS2dmG/8p1mODTDSahGg1suYn8kybaLO0c
-	 2shimJ6i1vfSdYfHyAfBcKtQgtCQtVu80kjHALB28W8SCUoVAV/rLmPw+eBqk9qnZ2APJ
-	 fiMCOzHLTp+CkdYJxK6JOWSHI8aoWO/oM+YOLQrIr3JSkZmOSx9NY7NrLyi3kqtG3vg==
+	bh=c7Sv98pzgzcLBuITX/lSGUOOzOGgwMyVpJGpBPSHkhk=;
+	b=LKdOAOQWxNTUWSdYac73lDsb+wdbUYB1cK88VBgGcX436ZiKG8aiX08vIScwm1l+Pdun
+	 pch8XA4buLgLhQReyzzKoAuwWprqrjzK2Jq/m5REhrH0mW4IXnd+h2SuyJNrZ28dfd3uX
+	 1ZR4w9FtXs+0KurGx2+BVkyx6mFR07Uv8qrAdh4UVyivnrW0PiuL4vj1UVEL+AQYqZgdL
+	 ay6Tgav/dZjm9gmEl+A6K4VgHqom96HHRa1WWLWKXFK40ZE9ZqM5ZAQab94INcQqZGvkK
+	 fkz5DMdN/SsFVLblND0o2ZjIa8+OT7dq6XXExB/zKUN+OBrzY/jrXXrySfZSi1HZUSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cW+zTNqP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HA84xrHt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 260BE606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 17:41:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6054606A32C;
+	Thu,  3 Dec 2026 17:45:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cW+zTNqP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88E271F00893;
-	Thu,  3 Dec 2026 17:41:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HA84xrHt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C53B1F000C1;
+	Thu,  3 Dec 2026 17:45:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796319694;
-	bh=PAp30Pb/GGyiNavgzAsv+okewedKrvj8CTL694q69ik=;
+	s=k20260515; t=1796319920;
+	bh=c7Sv98pzgzcLBuITX/lSGUOOzOGgwMyVpJGpBPSHkhk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cW+zTNqP3BboBYAOSKEH7b8IGFbXbolu5Ua+KHd3VO5RoPciAG7gZ7BXxLtUftBoV
-	 7Cn+cAj27YRMenD9WViL3qz7LlmsKp6d2TmZIvNVbiRKc5IIaHVZQ/CGnP0dtcE8Rj
-	 5gDHCRdykUwqizkoAu4QvAUxXCh5++huIWCDVWgXQraP45aCP7y4yPT/TSuBuGbMBt
-	 c42ym9qXoxr4TVl7E9bgeYle0baOEc7lmd2BHR89P129a9FURX8msARROldRFfrqdB
-	 8aNj28Ix+CBLChxPbBjaEZBWvRY9iJMX7G5yg+HKBuuB1h3sadHItI4aUMrxFz9O1F
-	 wwXcn03zuJ7Cg==
-Message-ID: <sashiko-outbox-248282@kernel.org>
+	b=HA84xrHtuaIvaLoJCOgEv2iv5TOrkCySwmv2X3aAXxoC6lFwLT1Rn2akBdMjr4S/e
+	 8VWvEb70dQ2sEXPkJ5j5C9A/btpsJVhOeLwau6eJTFQJul7eJRjIoQinEnMxRGGUbG
+	 Z9IVAD7XeQCmuIb10+3v3qDDGRMubNma+jys2vZY9RBp4M/76IGuWjvZ1nndQp281F
+	 r1KZqscXZF2AQXks2tD+4AIwk/UM5aG8t9SCEfJWMiKF0HnFngqOuqrNo4sexcfBEl
+	 sc/vMQ9m1yzPXPKltyCur0Cj1Vu3O6y/s8nBQBzJe+yNez8TtUdQ83h+cAiCJvFQe4
+	 6cXHKBht9yIBg==
+Message-ID: <sashiko-outbox-248299@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v13 07/15] net: ethernet: oa_tc6: Support for
- hardware timestamp
+Subject: Re: [PATCH v7 3/5] arm64: dts: allwinner: add Radxa Cubie A7S board
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Selvamani Rajagopal" <Selvamani.Rajagopal@onsemi.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261202-s2500-mac-phy-support-v13-7-a2908fad2693@onsemi.com>
-References: <20261202-s2500-mac-phy-support-v13-0-a2908fad2693@onsemi.com>
- <20261202-s2500-mac-phy-support-v13-7-a2908fad2693@onsemi.com>
+To: "Enzo Adriano" <enzo.adriano.code@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-a733-cubie-a7s-dt-v7-3@gmail.com>
+References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
+ <20261203-a733-cubie-a7s-dt-v7-3@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 17:41:34 +0000
+Date: Thu, 03 Dec 2026 17:45:19 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,147 +60,141 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] net: oa_tc6: unacknowledged TTSC bits wedge TX timestamping
-  and config
-- [Low] net: oa_tc6: unrestored INT_MASK0 on error in
-  oa_tc6_set_hwtstamp_settings()
+- [High] arm64: dts: allwinner: pio missing 11th IRQ breaks dtbs_check
+  and PF6 CD IRQ
+- [High] arm64: dts: allwinner: unbound axp318w PMIC breaks dtbs_check
+  and defers boot
+- [High] arm64: dts: allwinner: pio bank supplies program inverted A733
+  IO bias mode
+- [Low] arm64: dts: allwinner: undocumented sun60i-a733-uart compatible
+  in dtsi
 --
 
-commit 078fad3eca6f074ed57b3296cfaf9ae956614687
-Author: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
+commit c275314e0fa3c3cd640e6f0145400e425f3d8d31
+Author: Enzo Adriano <enzo.adriano.code@gmail.com>
 
-net: ethernet: oa_tc6: Support for hardware timestamp
+arm64: dts: allwinner: add Radxa Cubie A7S board
 
-This commit adds hardware timestamping and PTP clock registration helpers to
-the OPEN Alliance TC6 10BASE-T1x MAC-PHY framework.
+This commit adds the initial Devicetree for the Radxa Cubie A7S board
+using the Allwinner A733 SoC, enabling the serial console, AXP318W PMIC,
+microSD slot, EEPROM, and status LEDs, and adds it to the build.
 
-> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c b/drivers/net/ethe=
-rnet/oa_tc6/oa_tc6_main.c
-> index 341d13c97f91f..3bb274d0f647d 100644
-> --- a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-[ ... ]
-> @@ -49,6 +62,222 @@ static int oa_tc6_get_parity(u32 p)
-[ ... ]
-> +/* Pause new timestamp requests while an off request is pending. */
-> +static void oa_tc6_req_tx_hwtstamp(struct oa_tc6 *tc6, struct sk_buff *s=
-kb)
-> +{
-> +	u8 tsc;
-> +
-> +	lockdep_assert_held(&tc6->tx_skb_lock);
-> +
-> +	if (!skb || !(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP))
-> +		return;
-> +
-> +	if (tc6->ts_cfg.tx_type !=3D HWTSTAMP_TX_ON ||
-> +	    (tc6->ts_cfg_req &&
-> +	     tc6->ts_cfg_new.tx_type !=3D HWTSTAMP_TX_ON))
-> +		return;
-> +
-> +	tsc =3D tc6->ttsc_current_id;
-> +	if ((tc6->ttsc_pending | tc6->ttsc_held) &
-> +	    BIT(tsc - OA_TC6_TTSCA_REG_ID)) {
-> +		tc6->tx_hwtstamp_err++;
-> +		return;
-> +	}
-> +
-> +	tc6->ttsc_pending |=3D BIT(tsc - OA_TC6_TTSCA_REG_ID);
-> +	tc6->ttsc_current_id =3D oa_tc6_next_tsc(tsc);
-> +	oa_tc6_tsinfo_tx(skb)->tsc =3D tsc;
-> +	skb_shinfo(skb)->tx_flags |=3D SKBTX_IN_PROGRESS;
-> +}
-[ ... ]
-> +static void oa_tc6_cleanup_tx_tstamp_skbs(struct oa_tc6 *tc6, bool hold)
-> +{
-> +	struct sk_buff *skb, *tmp;
-> +
-> +	spin_lock_bh(&tc6->tx_skb_lock);
-> +	list_for_each_entry_safe(skb, tmp, &tc6->ttsc_skb_list, list) {
-> +		list_del(&skb->list);
-> +		dev_kfree_skb(skb);
-> +
-> +		/* The frame was transmitted, only its timestamp is lost. */
-> +		tc6->tx_hwtstamp_lost++;
-> +	}
-> +
-> +	/* A frame still being sent can also produce a capture after close. */
-> +	if (hold)
-> +		tc6->ttsc_held |=3D tc6->ttsc_pending;
-> +	tc6->ttsc_pending =3D 0;
-> +	spin_unlock_bh(&tc6->tx_skb_lock);
-> +}
+Link: https://dl.radxa.com/cubie/a7s/hw/radxa_cubie_a7s_schematic_v1.10.pdf
+Link: https://github.com/radxa/allwinner-device/blob/6d911d1582dcccdb5a4c38=
+be8d3c1ee851019795/configs/cubie_a7s/linux-5.15/board.dts#L372-L384
 
-[Severity: Medium]
-Can an unacknowledged bit in tc6->ttsc_pending or tc6->ttsc_held permanently
-wedge TX timestamping and block disabling HWTSTAMP_TX_ON?
-
-The MAC-PHY asserts OA_TC6_STATUS0_TTSCAx only when a frame is transmitted
-onto the medium, whereas TX chunks are transferred over SPI into the MAC-PHY
-FIFO whenever TX credits are available.  When the interface is brought down,
-the vendor driver's ndo_stop disables the MAC transmitter and stops the PHY
-before NETDEV_DOWN runs oa_tc6_netdev_event() ->
-oa_tc6_cleanup_tx_tstamp_skbs(tc6, true), so any timestamped frame still
-buffered in the MAC-PHY FIFO (for example awaiting carrier or a PLCA transm=
-it
-opportunity) never produces a capture interrupt and its bit stays set in
-tc6->ttsc_held.
-
-Once a single capture bit is stuck, oa_tc6_req_tx_hwtstamp() returns early
-when tc6->ttsc_current_id reaches that register without advancing
-tc6->ttsc_current_id to try the other two registers, so every subsequent
-SKBTX_HW_TSTAMP packet is sent without a timestamp.  In addition,
-oa_tc6_hwtstamp_req_process() waits for !(tc6->ttsc_pending | tc6->ttsc_hel=
-d)
-before turning TX timestamping off, causing oa_tc6_hwtstamp_set() with
-HWTSTAMP_TX_OFF to fail with -ETIMEDOUT.
-
-Two related paths can also leave tc6->ttsc_held bits stuck:
-oa_tc6_netdev_event() leaves tc6->ongoing_tx_skb in flight when latching
-tc6->ttsc_pending into tc6->ttsc_held, and oa_tc6_cleanup_ongoing_tx_skb()
-only clears tc6->ttsc_pending if that partially sent multi-chunk skb is lat=
-er
-aborted; and oa_tc6_set_hwtstamp_settings() writes OA_TC6_REG_STATUS0 to
-clear pending TTSCA bits in hardware without clearing the corresponding bits
-in tc6->ttsc_held.
-
-> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c b/drivers/net/et=
-hernet/oa_tc6/oa_tc6_tstamp.c
+> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts b/ar=
+ch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
 > new file mode 100644
-> index 0000000000000..1806aa81a2852
+> index 0000000000000..9f71006170382
 > --- /dev/null
-> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c
+> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
+
 [ ... ]
-> @@ -0,0 +1,302 @@
-[ ... ]
-> +	ret =3D oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, irqm);
-> +	if (ret) {
-> +		dev_err(&tc6->spi->dev, "failed to write IRQM register\n");
-> +		return ret;
-> +	}
+
+> +&mmc0 {
+> +	bus-width =3D <4>;
+> +	cap-mmc-highspeed;
+> +	cap-sd-highspeed;
+> +	cd-gpios =3D <&pio 5 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>; /* PF6 */
+> +	disable-wp;
+> +	vmmc-supply =3D <&reg_swout2>;
+> +	status =3D "okay";
+> +};
+
+[Severity: High]
+Does PF6 card-detect break at runtime, and does make dtbs_check fail,
+because pio in sun60i-a733.dtsi lists only 10 interrupts?
+
+Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml
+requires 11 interrupts for allwinner,sun60i-a733-pinctrl, matching commit
+11f25ac56372 ("dt-bindings: pinctrl: sun55i-a523: increase IRQ banks
+number"), which reserves slot 0 for unimplemented Port A.
+
+Without that first entry, sunxi_pinctrl_init_with_flags() loads PF's
+GIC_SPI 77 into pctl->irq[4] instead of pctl->irq[5].  When PF6 asserts
+GIC_SPI 77, sunxi_pinctrl_irq_handler() matches bank 4 and reads PE's
+status register instead of PF's, leaving PF's level-triggered interrupt
+unacknowledged and never dispatching the card-detect IRQ to mmc0.
+
 > +
-> +	ret =3D oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0, cfg0);
-> +	if (ret) {
-> +		dev_err(&tc6->spi->dev, "failed to write CFG0 register\n");
-> +		return ret;
-> +	}
-> +	spin_lock_bh(&tc6->tx_skb_lock);
-> +	tc6->ts_cfg =3D *ts_cfg;
-> +	spin_unlock_bh(&tc6->tx_skb_lock);
+> +&pio {
+> +	vcc-pb-supply =3D <&reg_swout2>;	/* via VCC-IO */
+> +	vcc-pc-supply =3D <&reg_cldo5>;
+> +	vcc-pd-supply =3D <&reg_swout1>;
+> +	vcc-pe-supply =3D <&reg_bldo1>;
+> +	/* PF uses VCC-IO at 3.3 V, with CLDO5 as the 1.8 V input. */
+> +	vcc-pf-supply =3D <&reg_swout2>;
+> +	vcc-pg-supply =3D <&reg_aldo1>;
+> +	vcc-ph-supply =3D <&reg_swout2>;
+> +	vcc-pj-supply =3D <&reg_swout1>;
+> +	vcc-pk-supply =3D <&reg_bldo1>;
+> +};
+
+[Severity: High]
+Will wiring vcc-pb-supply through vcc-pk-supply program inverted I/O
+voltage modes on the A733 pin banks?
+
+a733_pinctrl_data in drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c still
+uses BIAS_VOLTAGE_PIO_POW_MODE_SEL rather than
+BIAS_VOLTAGE_PIO_POW_MODE_CTL_INV, as updated for A523 in commit
+ef56085dfd1d ("pinctrl: sunxi: A523: fix voltage withstand encoding").
+
+Once these bank supplies resolve, sunxi_pinctrl_set_io_bias_cfg() writes
+non-inverted bits to PIO_NCAT3_POW_MOD_SEL_REG and skips
+PIO_POW_MOD_CTL_OFS, setting 1.8 V mode on 3.3 V banks and 3.3 V mode on
+1.8 V banks.
+
+> +
+> +&r_i2c0 {
+> +	pinctrl-names =3D "default";
+> +	pinctrl-0 =3D <&r_i2c0_pl_pins>;
+> +	status =3D "okay";
+> +
+> +	pmic@36 {
+> +		compatible =3D "x-powers,axp318w";
+> +		reg =3D <0x36>;
+> +		interrupts-extended =3D <&nmi_intc 0 IRQ_TYPE_LEVEL_LOW>;
+> +		interrupt-controller;
+> +		#interrupt-cells =3D <1>;
+> +		aldo156in-supply =3D <&reg_ps>;
+> +		aldo234in-supply =3D <&reg_aldo1>;
+
+[Severity: High]
+As reported by Chen-Yu Tsai on v5 [1], is x-powers,axp318w still missing
+both its Devicetree binding and driver in this tree?
+
+Documentation/devicetree/bindings/mfd/x-powers,axp152.yaml does not
+document x-powers,axp318w, its grouped supply properties, or the
+dcdc9/swout1/swout2 regulator subnodes, so make dtbs_check fails.
+
+At runtime, no driver matches x-powers,axp318w, so none of its regulators
+register.  of_regulator_dev_lookup() then returns -EPROBE_DEFER for every
+consumer referencing these phandles, permanently deferring uart0, mmc0,
+i2c0, eeprom@50, and gpio-leds.
+
+[ ... ]
+
+> +&uart0 {
+> +	pinctrl-names =3D "default";
+> +	pinctrl-0 =3D <&uart0_pb_pins>;
+> +	status =3D "okay";
+> +};
 
 [Severity: Low]
-If writing OA_TC6_REG_CONFIG0 fails after OA_TC6_REG_INT_MASK0 has been
-updated, does this leave hardware interrupt masking out of sync with
-tc6->ts_cfg?
+Does enabling uart0 and building sun60i-a733-cubie-a7s.dtb fail make
+dtbs_check because allwinner,sun60i-a733-uart is undocumented?
 
-When transitioning from HWTSTAMP_TX_ON to HWTSTAMP_TX_OFF, a failure on the
-OA_TC6_REG_CONFIG0 write leaves OA_TC6_INT_MASK0_TTSCA_MASK masked in
-hardware while tc6->ts_cfg.tx_type remains HWTSTAMP_TX_ON, so
-oa_tc6_req_tx_hwtstamp() and oa_tc6_queue_tx_tstamp_skb() continue claiming
-capture registers and queuing TX skbs whose capture interrupts are masked.
+sun60i-a733.dtsi uses compatible =3D "allwinner,sun60i-a733-uart",
+"snps,dw-apb-uart" on the UART nodes, but
+Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml does not
+list allwinner,sun60i-a733-uart.
+
+[1] https://lore.kernel.org/r/CAGb2v64p4GvDMDKzDLfedDQCexD+=3Dgu3+YxMAt=3DA=
+Rj4bZxR_eA@mail.gmail.com
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-s2500-mac-=
-phy-support-v13-0-a2908fad2693@onsemi.com?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-a733-cubie=
+-a7s-dt-v7-0@gmail.com?part=3D3
