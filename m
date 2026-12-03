@@ -1,57 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306059;
-	b=Ud1G0UDas0ETas5yG5zmz8G2BLi4E8uSUs+q45uDvky1FqTu0MkpNmogg7/q3Qt7je8Q
-	 BN4EJplvNHhqgKhNcfDkKDzXHS2HLHxOwsrQwdUhbzhyAW+yxB1NwWJPKffp762GUFCWT
-	 STr7SjBL4NtvxAIS9uOd0ieRdILgw2/CHN7RpZxzXJ1KPZGAInG6DezBw3nOTl+j5xxCY
-	 uV+s5c9AF4D2TWywIJnv0FoQ6Brw8HmJ8rWAU/HYsDNskHzV9BpPRPAXttwG6EUZVFhU+
-	 kSOOBYA/ISkU08LgC5owx9JaTdjcIKmOkQni2u+gUPbUb8lK+jY3eYqxS5c403i5fuQ==
+	t=1796306058;
+	b=J670yRltKMEY7l23VThZBEYtbynuHbWPQS5yyLdA7vrJUFOa2BuowToy1un2xE+vwRGw
+	 jFKqb3JoOwqr8uuPAOvAu5rJm15xleyFgZOF4AGG2H1ezSoLHaXGqwVI0cZZ26RJIW0py
+	 Y+5RwdRY9hRTTWrs50ybZ7HcvxhtPAq2iyMev+fmbmZDVjJy17sS/iYJkFSqAY4l/2Toh
+	 6D4G3ao/5yG/xblDZSdGkk/lDn85lHy9GKgnDAZZt7GqcE56sUN6UCKOK6nCQxS7ml+cd
+	 5Qwq+iEFhd/0RY5/mpGPJ5EWQQ2z5/ILO44lkVVLP6DKvMHRAjsOaKCkKc4IY7JURCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306059;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3XYjG0PXsrqc0E1/X+2KhS8YeAHyMxbtSH2rFjNdhwM=;
-	b=wAIlql/Z9Lgru1Y3wwayBDdbX6lRV2rzCQtre6XjgWbOxWm5G84qrclc08G9BqsKJQ1M
-	 LOcN3QW4RQaEakyPsdzc7fbLHDKRBpXgaLA0xx8F4t78CB+jqPiBkuhzic0HUnrRwTN9K
-	 dwjbkFwqqC9mID3z205SRxGLuWMVxEyMKRcPwCRYxx6esmKzt9D0G9DiT01jde1nBPgfn
-	 8EP9lNanMiUFXMF81fC5aUosAe4IFj9nBwG6CBpa09WUCTZVluqJbO+4HzFAtKlIzzVSw
-	 oduAQm6G7Y0OKXzh2OoLL1Z3p/DIdxZxLZVh7G9K02lC0VpxerFJg1HbXsJ0y6/XP/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306058;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=beN4xUKkKuLabDOdfCcTMFm8oH9zzdobksA0sJbHy0E=;
+	b=kPi6GupAw1jmmd2Azl/tg5/27GO1O9d4ZQj9KReT3gR3DH2F4BWIAW/CbOkpy2EM3YNL
+	 bHwyL6DwhcEN63feNppwgTMMq/p/JrCWZzBZQj5NvbklCje0S8RpwcwzSuQtnLZE3X0RC
+	 5cx6jbofZsBGSVjcTNNrP6fNXha50vsOksYs+J0p2DeubiZQjqihrjgqam9pw8UJ2r8cA
+	 gxEWFn+O7m4i2vzziiJCROjJx9XkcKDK6jGgQZ1HgPscR5Km7aUWoJZqfOk6h2ZEppPaH
+	 +f4IoCQcSZy4lJ/CoNU0KxFV9Up21mu1uT5+1N2STS3l9vuX60v8RYaxcux413ToavQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TlnYsW7+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OX1DurYU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 654A1606A333;
-	Thu,  3 Dec 2026 13:54:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TlnYsW7+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 024C61F00893;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71DB606A322;
 	Thu,  3 Dec 2026 13:54:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OX1DurYU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A4101F000C1;
+	Thu,  3 Dec 2026 13:54:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796306059;
-	bh=3XYjG0PXsrqc0E1/X+2KhS8YeAHyMxbtSH2rFjNdhwM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TlnYsW7+J4pUiYSBrbP3/CkKznO7WV34+xgVEA/wzNIXVKWm3DYqRLUts9FNeVxWR
-	 KY5jg/iJwNfiB4ZI501ccEXRCfmt6QjV9JAPB9A7bJCmE0lVGmCi1XbKB9YnIxOpYV
-	 FU0DgTyNCV7rr3dmk7V/pm7xx/c+IwYxj3t414PDGkhoMwfe63mgQKxuaY73fRF0Zg
-	 clk1S1WoFZHWQ5lu0/MJcPrdIgjoeGx5jiZDOYDtVCH/yKMzYdGSbycv57wyjZFGmt
-	 01qCplssWfRYoMU1dJqDomai1ekWQ2rVql0mTRltnWczrhjCmpgMUU2SfnYqRpy9Tf
-	 POS3Klcz/afjQ==
-Message-ID: <sashiko-outbox-247901@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 11/22] ACPI: APEI: GHES: reset FRU metadata for each
- CPER section
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ahmed Tiba" <ahmed.tiba@arm.com>
-Cc: linux-cxl@vger.kernel.org, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-11-157aac88560b@arm.com>
-References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
- <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-11-157aac88560b@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 13:54:18 +0000
+	s=k20260515; t=1796306058;
+	bh=beN4xUKkKuLabDOdfCcTMFm8oH9zzdobksA0sJbHy0E=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=OX1DurYUHmuRwsj5Whv/ygpLc402Nxx51OCIZoDrvjGb1VNOAomK83iRnDE/su2sm
+	 Pv0oKlO14t1ZRB8+HJwUThtljqy6tfi4myrs0i5Fm90huK7iTCef+SRGjy6n78y7NC
+	 E3nHuuDw/xA2hXL4rDtzy719C+lPc9tOf+56EB9/FnnrxvTXubsZO6eSIU3e29L75O
+	 U3btFIvw4JhwzB4YY7Rc2iUAtL9Wn9HnHh1x6eSJ+8yWAQDypMDWkqn7ZObFf6s0yX
+	 uRQ9qYn1yd/qS41/guTo+ZQbUb2glzWW33R8ZgmqX7x/Jbe4z7I25zt0kSVVhUhfcd
+	 opbABq2E94Adw==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,46 +48,40 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 1/6] dt-bindings: arm: qcom-soc: add Seca to
+ Qualcomm SoC names
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Yadu M G <yadu.mg@oss.qualcomm.com>, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261202-seca-base-dts-v2-1-43d1951f68e7@oss.qualcomm.com>
+References: <20261202-seca-base-dts-v2-0-43d1951f68e7@oss.qualcomm.com>
+ <20261202-seca-base-dts-v2-1-43d1951f68e7@oss.qualcomm.com>
+Date: Thu, 03 Dec 2026 14:54:08 +0100
+Message-Id: <179630604846.127483.2489728716260601463.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ACPI: APEI: redundant fru_id and fru_text init in ghes_do_proc()
---
+On 2026-12-02 16:27 +0100, Bartosz Golaszewski wrote:
+> From: Yadu M G <yadu.mg@oss.qualcomm.com>
+> 
+> Add the Qualcomm Seca SoC to the codename patterns, so that qcom,seca-*
+> compatibles are checked against the SoC naming convention.
+> 
+> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-commit 0d739dca5227548b4f00f1c242222832499b47e9
-Author: Ahmed Tiba <ahmed.tiba@arm.com>
+So this should explain what is secaau visible in some other patches...
+but it does not.
 
-ACPI: APEI: GHES: reset FRU metadata for each CPER section
+Best regards,
+Krzysztof
 
-This commit resets fru_id and fru_text at the start of each CPER section
-iteration in ghes_do_proc() so sections without FRU validation bits do not
-inherit metadata from earlier sections.
-
-Link: https://sashiko.dev/#/message/20260708144441.6E1181F000E9%40smtp.kern=
-el.org
-
-> diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-> index 94f539f5d676f..84a8b7ee911f4 100644
-> --- a/drivers/acpi/apei/ghes.c
-> +++ b/drivers/acpi/apei/ghes.c
-> @@ -998,6 +998,9 @@ static void ghes_do_proc(struct ghes *ghes,
->  	apei_estatus_for_each_section(estatus, gdata) {
->  		sec_type =3D (guid_t *)gdata->section_type;
->  		sec_sev =3D ghes_severity(gdata->error_severity);
-> +		fru_id =3D &guid_null;
-> +		fru_text =3D "";
-
-[Severity: Low]
-Can the function-scope declarations of fru_id and fru_text in ghes_do_proc()
-be moved into the loop body (or into the final else branch where
-log_non_standard_event() consumes them)?
-
-With these unconditional resets at the start of every iteration, the outer
-initializers (fru_id =3D &guid_null and fru_text =3D "") are now dead and
-redundant, since neither variable is read before the loop or after it.
-Moving the declarations into the loop also structurally prevents FRU
-metadata from leaking across sections.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-topics-ahm=
-tib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com?part=3D11
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
