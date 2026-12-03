@@ -1,58 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269740;
-	b=jChiIdhGWXQBdVbJipPPW3OHMetm/+5z8/VvDR0CV8F8Cp9k6ZtuJEFDhbFa7Mp0z660
-	 6CGayGACiacYzKK3EnWUOipFxJkFvpyphvjeASe/eFyowDPJsSoLMzmXzClt1fiOsY8UC
-	 Ito2zHAVXGHwoFydpHB0ruYwJ1PoS/BAPiTmZJVF5g7Ao8KfnsL0fBi0kyjAuGhz3TcPU
-	 qmL7u+FmoeB263MEd8HPwcMI6Vi/SvP+ahhTVgo0tlScaS5eumuRD+uZb/SSUSC06ajrn
-	 cKeugCtL6dD47CKDIRwDqI1Cfb0SjMLB31PiLk6JTx2BQxZRuIrJvObPHw+lD6UXbFQ==
+	t=1796269744;
+	b=QFwmrcTj1NiqM9W6nz3f/jEQl55ujnU4GQS81f2cJgE++SVVx2XzF5d/YsD8oWEp2W/5
+	 XRBmmJ4SPTBEabnospIcMt232rz+mIcevLUOxOZ5JFRd3EDRGBcAEZwA4VvBwObNucEal
+	 CpxvbS29ZdPno3bzXOeTt5ToSnOx59NH95nC4sw8mmTxg+9gU2v5d7Li09w0fLF37WCxd
+	 usFR7zFbrd7Cj2umNMvuLTHtBl1a2TTu2kiOhpnOeQJvg7U9rrCT8BuE/ibKEubRnawPV
+	 aZVehhgBVyMpDswwUsjIITKhJsTwyFa+Lc/lpLMPdL/t0e6US8VT4WhbNs2y3EtzjAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269744;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ghP8k2DBkYFth0mNNrCvqGnmu5/ZkPmw1BycCW3Qnx8=;
-	b=4IwkPZrjH2IN8S+bQ0IemOVgBWUFEVnu3yxXWaqc9GJCU5a3SH527BLqY3uV8UMwK8A7
-	 UlAtsqn/q/G0CKvsXmDxmFoMXCCcc+aXos1CYRgzWD2uLKiGwtHGz/pxR4rXXpeSzyE9x
-	 e1vCQGuiwYoFG4USDQHU7pyLbeZsWY4+o9bDNS7oa/crXh8mzpD7tJ2UkV4BFo0ukX3g2
-	 FVxcit4uYhG90C4j7AFC15vnetDX8E7au928rhpLTzONCU+OCUotQB5ly0byA7iea6o1x
-	 HNllIJDmzkcHtK/Lw7X79x1AClEUs7MpTEyvKs5PG7vricnUtv+WMEBF8tp8R4VWqSw==
+	bh=1OGEHzRJjTUlJ5I2GOqhYVcVE9XvCIfL/CX5NdhB43E=;
+	b=nyyhC7OsAqYUiyoRF3AFzaO5sD/l51q870cmixoy1gp/PPoATYw8y+EfHAPmeqFVtlWj
+	 YlJuE7jhtiziYFdldhOXWTRV1suHhVHRj5jv1YjtSEO+ltg4V+yfxjdahN5Pp7BD5EgRt
+	 Akj+AT9pZ3m1pwMvgjlblcsig3B31JR4L0HJZmtT/uQZxrJBvAh3cT3xvNfrFrbnwXjnV
+	 V5Je2tzMYWmnsx6yzS4DByreTSxhHM4ZmT05gmvRjOLMLI1FMS+1Y6sUfWiWzmgaone9S
+	 U4LiD3eMqvsiBVlV77VhjsVN7uyv+DQXX1z+HG/YHSmIy4/G7kQDSXbC8ZUCj4pWJnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghS67Ma4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2Eem9Wm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54C4606A32F;
-	Thu,  3 Dec 2026 03:49:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E51D5606A68F;
+	Thu,  3 Dec 2026 03:49:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghS67Ma4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99F501F00924;
-	Thu,  3 Dec 2026 03:48:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2Eem9Wm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94B1E1F00924;
+	Thu,  3 Dec 2026 03:49:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269740;
-	bh=ghP8k2DBkYFth0mNNrCvqGnmu5/ZkPmw1BycCW3Qnx8=;
+	s=k20260515; t=1796269743;
+	bh=1OGEHzRJjTUlJ5I2GOqhYVcVE9XvCIfL/CX5NdhB43E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ghS67Ma4I0J7YYMNXVwzNiyqrCHgPUC09w56DeYN+DGqHwtFpD4D6w1sghwyo67yx
-	 1YSflREAtSpoQOiEzaznzyDtwl1fmVrXBYYIs6QxTYrkj96qShtvIrcrSos4BJIIsk
-	 4rsInAEjl5/2sYFPcsRtDmXhp33b8EvTLrg8TSm9KAmC8oylM6IjuM7tfqOM2PP6BN
-	 rKlLYQ04XUMf82E47ZDaN7B2ILkg+tiPK/LjjLH2H/SVz0iiVgQhVvfFoUEXK65eCj
-	 fdKPEDjG1FjtWE7Pejy0A+tAecy3zF4oj711zjGPR8j6DhFhDjQzKnED8OeteDK58j
-	 6YKUjYVfTX4Ng==
+	b=U2Eem9WmMj1jCuTETGz8kqASfENG+eAK8+nDRmmDNxVlWrLZgnXe7OUmhZAIH0xH0
+	 rO4b5c8k+pqWxxhMJTuC5gwDZxTT5mv3Wg6MlewglicEshQ00STxv1F6mTvO27Zgtk
+	 sCaET3IEWtwZZqNQqD/SpiIpNsOgtwCdAfk4ae/jO1ic+/CykcwkuPKvqDvv9lW/wh
+	 mlDYS8b4TPTze3Svl5KOSGY6vhhNSBWBssmYXVSwzomcMVqtHSESyXHOyuGSPSh05o
+	 wsk8ZAtaCi63rvEY56ogFc3N7ryKgvRIytvXrcgrgpGivjDMJ/sHfV82vJJ/6x5djO
+	 rFK05A/NA6h8A==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+To: Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Taniya Das <taniya.das@oss.qualcomm.com>,
+	Stanislav Aleksandrov <lightofmysoul@gmail.com>
+Cc: Qiang Yu <qiang.yu@oss.qualcomm.com>,
 	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2] arm64: dts: qcom: x1e78100-lenovo-thinkpad-t14s: Fix touchscreen power on
-Date: Wed,  2 Dec 2026 21:48:28 -0600
-Message-ID: <179626972569.564856.9778844929942854725.b4-ty@b4>
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: [PATCH v2 0/5] Add RPMh and global clock controller support for Qualcomm Halliday (SXR2250P)
+Date: Wed,  2 Dec 2026 21:48:32 -0600
+Message-ID: <179626972580.564856.7802941155052286252.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261118162343.16197-1-johannes.goede@oss.qualcomm.com>
-References: <20261118162343.16197-1-johannes.goede@oss.qualcomm.com>
+In-Reply-To: <20261116-halliday-clk-v2-0-28208928da36@gmail.com>
+References: <20261116-halliday-clk-v2-0-28208928da36@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,22 +77,29 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 18 Nov 2026 17:23:43 +0100, Hans de Goede wrote:
-> When the i2c-hid driver is builtin the touchscreen on the ThinkPad T14s
-> fails to probe at boot. When the driver is builtin the touchscreen gets
-> probed immediately after being taken out of reset. At this point
-> the touchscreen is not ready to talk on the I2C bus yet, causing
-> the probe to fail.
+On Mon, 16 Nov 2026 21:24:18 +0000, Stanislav Aleksandrov wrote:
+> Add the RPMh clocks and the Global Clock Controller of the Qualcomm
+> Halliday SoC.
 > 
-> The touchscreen on this laptop needs a delay of 200ms (taken from ACPI
-> power-sequences) before it will accept I2C transfers.
+> The GCC has the clkref_en gates on the outputs of the QREF block, whose
+> supplies are shared with the UFS PHY. Patch 4 lets drivers built on
+> qcom_cc_desc register clk_ref clocks next to their other clocks, so
+> that the GCC can vote for those supplies.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: x1e78100-lenovo-thinkpad-t14s: Fix touchscreen power on
-      commit: 89367cea4a34eccee6dc99b4a9ac73b5614ddb3e
+[1/5] dt-bindings: clock: qcom: document the Halliday RPMh Clock Controller
+      commit: 46653387085fd0278ca5db65a56dbebcba27ef49
+[2/5] clk: qcom: rpmh: Add support for RPMh clocks on Halliday
+      commit: 98032aa6f852e180e15c25d6524836e21293b649
+[3/5] dt-bindings: clock: qcom: document the Halliday Global Clock Controller
+      commit: a22bd550656a48914e7099dd3884233803a821be
+[4/5] clk: qcom: common: Register clk_ref clocks from qcom_cc_desc
+      commit: bd5d4cb7ebeeddd37254ae5754c34b59283b1ede
+[5/5] clk: qcom: Add support for Global clock controller on Halliday
+      commit: 5a1d8fd8370a1d2609e3721ce3a16472b40754f5
 
 Best regards,
 -- 
