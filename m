@@ -1,57 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310787;
-	b=LdO7yqRJVMcj72UEXNeVWSvgrldBfK7L6PgUuLB7bowcYQL80XxuncAXxF/EJ8wriGB8
-	 qbhH+44C7azxd4Rcpp643gMz3gWM8aDr8td9QMd7EICikVWu1lCsnb+opSJ3Tly91V6JA
-	 vZUJiwQaWvzDPD4y18nAOrxZzIcYSniqbxIMhGZR+FnbQv7fZFyX3rvEksKOmj38QgmAU
-	 xLZTZl/wavh4+PW7oDKrrQ+KA5jjEYSYjDLklfKGPUhSURWr9fP1BA0rfUOZ08JHRv8Ie
-	 ZNH/ZTiBddo0oMzCkuWH0Ag5VQPSoqwIJV3ZH/kZF3S+U7axWxMAzffQYsmfUR77FVA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310787;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=9Fh8qTxvcmVJxcG+HLAvDtimbg6Ddn3r0RKROGnL6ng=;
-	b=2CXhixZ1ZXNrj3Y+Flnw8pHUi52CgfgdinPAqZxRbK/62Wh0FvEybc8NQVvHt4uLO9uc
-	 1bOpZdeVTRoWGHpV2Sv1lk4YTnOaFYZmPAnKYtldqyhm2+CE3bsxZ5+xloFBZjQR2xcYY
-	 FHYJaSciW4fXFEiGLDXGbmc+/zDOieARa8IJPVX6ft929A+rfXqq6lHj9ACV/s4PHFMqi
-	 r6FlLgJSBVnG/HWnps42IhyE/3TOw7PRnFmnL4q9rcJ4zk8DVYONjYumgTMNIf7A1NAuc
-	 /W4ahfx/gNx3XIZXgkKxMFu69LsxTBM4GclpgbqDdAflKrkc9ypmxK/220p9ED16V3Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/hn04cI";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796310782;
+	b=sF5uled6BBimM/HQEootPBMBeKBYAAH2WzpiJp0EtNKWaxHmyc0CyL20Ovl+7GFb9ch0
+	 IBWXyC4p7S7vNYAEPAebdRFhClMzDluSA910S1QR7JXode1ad27di1JL4Tt8AiDwiRMBF
+	 m997rYCjzSu71QhDpb7a3eK4kNcCZ36xp+EKrjAqdRFbE9aLbbDUroEH3zUkF+WZCPZnB
+	 cOpkkIcXEjJd1kpnsqsnWNNNN/ZMcecX2mtKt+W/0HsTPLf80bVwYY0kV/1e+gpvpYVZO
+	 SumZS3cU2LobAhfkZCD/bkrOLti9zK8Ca1pASqvTOZ7zt/Po6WrEIfY97B1P/YEYimg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310782;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=HgRL/vMhOivarHpPIEl4njU3J0hMqPSLpl5yZ3aJb/k=;
+	b=1xg44BlDnLg737ZLB51a1+CA0jkSV/8wVswAp84Xnqy7lIHf2HAIZTE1gUBS/zgR4Muz
+	 ytraWsAAzHMonfhLFRYo5N2N0/qEJ/MYVs/6Xtj1Cj2IMu0W7L/c46mhcNNiQ9PGJzr61
+	 UZLDXP6M/dKG1wdPS8/myrFvUQJEn9OGLgy2PX+uIaJDAomOXRoaskPmQdlatGlmd1ePD
+	 znCC+/NUH2xb0Rz7gm+/VhrRFB4+AXyupI5eNk3wmEo3LATOqZ7oLZsjauQcZphir0pWw
+	 /GVHqtj3Ncrr04+WzK7Mky63lTwzoI/pdMMtCpOV2AUTDqKx+KNLSfSfD5J6VW0Bw8w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=XskFlzfL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4A3606A682
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:13:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6139C606A680;
+	Thu,  3 Dec 2026 15:13:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6139C606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/hn04cI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EAAD1F0089C;
-	Thu,  3 Dec 2026 15:13:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310786;
-	bh=9Fh8qTxvcmVJxcG+HLAvDtimbg6Ddn3r0RKROGnL6ng=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O/hn04cIxJEIzKZT4EQklgZRtVQlOCugm6c7fmUrhbsfseMZL8wcitANNfbfGAF52
-	 muA0lHhl5qIpTM8SQW482EkEk/EyJYErfdG3rUpsa3ehGEzi5F12N/1bJtrPUw4eQb
-	 EFYkaTyKecpPtUsoiQZNiwYTmsAuht6bNmCvumaKOWN4ZrV/XjEiYaed9ydPAYlYye
-	 sXWUD+Uj/fUyd13S+JwpgfTZsZvos1LWetxjH1/TVxh2ZGH+krjTLFxST6zLrQGDMX
-	 yLmaEbheBV8VhnpdnP1eqaCpZEDCqaaNiWmBtKW4KU/hX+f5WOlu106CwW8AH3hvnT
-	 L18KKFOVGtm2g==
-Message-ID: <sashiko-outbox-248083@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: kaanapali: Set the peripheral ID
- of the DCC TPDM
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joonhoe Kim" <26rote@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203145953.1889-3-26rote@gmail.com>
-References: <20261203145953.1889-1-26rote@gmail.com>
- <20261203145953.1889-3-26rote@gmail.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=XskFlzfL
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9F8EF205AF7;
+	Thu, 03 Dec 2026 16:12:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796310776;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HgRL/vMhOivarHpPIEl4njU3J0hMqPSLpl5yZ3aJb/k=;
+	b=XskFlzfLzN2urknHvh+pTtvQBOrlJm8cUOGuWqtS+O7yiGI9J734IQSyzF1B6ORkZjwRjI
+	KzbG7sA94m9JdSKERGRU4iwrzArw0t/EFChs8g/pNTVxQ+9t2hRk3QkAist/S8oFHy499f
+	Z+5Kp53Lyw6SEmNA7zzJt3K6sj1yQ8jW3F3XBRgrZa96JteiPYfij2grLiyMtVa8oucv5J
+	OxIv0jnWdcZXNihSPapO3E6+JJps2Ok626DKn2XMbwteM9+kbPNE3B1K8QfsOFCeT1H84T
+	13kcZQaG7X/H6t6lM5Kzv12X9Ki2K4TwH9h4NvrCUGQ35293Ob6uz1dHxZ793A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796310776;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HgRL/vMhOivarHpPIEl4njU3J0hMqPSLpl5yZ3aJb/k=;
+	b=I+z4Fmri2hIvzZgpof8jcGtgmYEHdjXCf0a80HkNADOrhuAgkwEzbSXpKEsd/HQepmlpPH
+	oNgKEwFWu63mbP2I5F2A0xi3LNjUr1ei4Rnr7T9j7HvSLeKBYi5c4P2pt3/h9C6NoljXdr
+	4jG9lg8co6ILlu1Ur04rakpFtVfAsZ2LDpMURf6aqQGAwXROEyW/SSjxa34cj8Cbqj9FUe
+	3+aOYPz0CA+lToVaKfHKE+BSbKLpV7gR6bw4Jyr26Xgio+POq5agYdplm0nUcnMiZ3b7Vo
+	hMCs9rpQGnU/RMrssRCT/NkVZyRmxZZTxOi8mLkS9zvFNMEJ4tZ4ZFycMqmTqA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796310776; a=rsa-sha256;
+	cv=none;
+	b=Lp4fcKvAkfnUsTmzx+3K8wVCDDwuNrD15LBD7yxv0///Q5/zOJNcbzgLNCwjzpWrZ5I/+H
+	TGOCJY78lfnTmF/PHuDoZEjAfCUwXa9kknESpnsZ+cTFPoazryoOlJe9uyvRmOtpcNZ4pf
+	94Us7iluJK9IyJ6WQ69/uwcql6LkOyu6buFmTx22hiH2QGDUq2CWndU16Om5HZHTvCNj9S
+	8iU7g1RTMHxbY53+uw+wtxlgYayOea/25K/wsRBQwz4XniuBwzEbR8ZxUTUQwAPMHW2r8M
+	c0862vr/bmVxebwi4qe40JS0wCJxid5Ht59aJfe1NMPS3gxAxGxLiQUKbVw9uQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+Message-ID: <1bee7e96f479523462498c698d9341f1f006f246.camel@pengutronix.de>
+Subject: Re: [PATCH v3 07/13] reset: add Synaptics SL2610 reset controller
+ support
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Jisheng Zhang <jszhang@kernel.org>, Rob Herring <robh@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Catalin Marinas	 <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland	 <mark.rutland@arm.com>, Sebastian Hesselbarth
+ <sebastian.hesselbarth@gmail.com>,  Stephen Boyd <sboyd@kernel.org>, Brian
+ Masney <bmasney+clk@redhat.com>, Jerome Brunet	 <jbrunet+clk@baylibre.com>,
+ Linus Walleij <linusw@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Date: Thu, 03 Dec 2026 16:12:56 +0100
+In-Reply-To: <20261130170352.12853-8-jszhang@kernel.org>
+References: <20261130170352.12853-1-jszhang@kernel.org>
+	 <20261130170352.12853-8-jszhang@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 15:13:06 +0000
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,53 +100,39 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: qcom: false periphid on kaanapali DCC TPDM
-  instead of status
---
+On Di, 2026-12-01 at 01:03 +0800, Jisheng Zhang wrote:
+> Support the SoC and MCU reset controls exposed by the SL2610 system
+> controllers. Match the MFD-created platform devices, use the parent
+> syscon regmap and register each reset provider against the parent DT node=
+.
+>=20
+> Handle both pulse resets and sticky resets with assert/deassert controls.
+>=20
+> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+> ---
+>  drivers/reset/Kconfig        |  13 ++
+>  drivers/reset/Makefile       |   1 +
+>  drivers/reset/reset-sl2610.c | 224 +++++++++++++++++++++++++++++++++++
+>  3 files changed, 238 insertions(+)
+>  create mode 100644 drivers/reset/reset-sl2610.c
+>=20
+> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+> index eda9c698a95f..981d3ec29595 100644
+> --- a/drivers/reset/Kconfig
+> +++ b/drivers/reset/Kconfig
+> @@ -358,6 +358,19 @@ config RESET_SUNXI
+>  	help
+>  	  This enables the reset driver for Allwinner SoCs.
+> =20
+> +config RESET_SL2610
+> +	tristate "Synaptics SL2610 Reset Driver"
+> +	depends on ARCH_BERLIN || COMPILE_TEST
+> +	depends on OF && HAS_IOMEM
+> +	depends on MFD_SL2610_SYSCON
 
-commit c90eec4913452e0ca019a7af233f8e46ca823786
-Author: Joonhoe Kim <26rote@gmail.com>
+Why does this depend on MFD_SL2610_SYSCON?
 
-arm64: dts: qcom: kaanapali: Set the peripheral ID of the DCC TPDM
-
-This commit adds arm,primecell-periphid =3D <0x000f0e00> to the DCC TPDM
-node in kaanapali.dtsi to avoid reading its CoreSight ID registers on
-boot.
-
-Link: https://github.com/joonhoekim/tb323fu-linux/issues/9
-
-> diff --git a/arch/arm64/boot/dts/qcom/kaanapali.dtsi b/arch/arm64/boot/dt=
-s/qcom/kaanapali.dtsi
-> index 132577d540bfb..ab87d6b7ad295 100644
-> --- a/arch/arm64/boot/dts/qcom/kaanapali.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
-> @@ -4761,6 +4761,7 @@ stm_out: endpoint {
->  		tpdm@10003000 {
->  			compatible =3D "qcom,coresight-tpdm", "arm,primecell";
->  			reg =3D <0x0 0x10003000 0x0 0x1000>;
-> +			arm,primecell-periphid =3D <0x000f0e00>;
-
-[Severity: Medium]
-Should this node use status =3D "disabled" (or status =3D "fail") instead of
-a non-matching arm,primecell-periphid?
-
-Hardcoding 0x000f0e00 in kaanapali.dtsi misdescribes the hardware and
-breaks coresight-tpdm binding on boards where 0x10003000 is accessible.
-Commit c8ea5f41b421 ("Coresight: Narrow down the matching range of tpdm")
-specifically excluded 0x000f0e00 to avoid colliding with other components.
-
-Because tpdm@10003000 stays available, of_amba_device_create() still
-registers an active AMBA device and reserves its MMIO region.  Binding
-coresight-tpdm via driver_override bypasses the ID check in amba_match(),
-so tpdm_datasets_setup() reads CORESIGHT_PERIPHIDR0 and hangs the bus.
-
-Using status =3D "disabled" (or status =3D "fail", as in shikra.dtsi and
-hamoa.dtsi) makes of_amba_device_create() skip device creation cleanly
-and lets working boards re-enable it with status =3D "okay".
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203145953.1889=
--1-26rote@gmail.com?part=3D2
+regards
+Philipp
