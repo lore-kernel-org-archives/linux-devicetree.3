@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310451;
-	b=ZXi+aCO1Y7uzsejXEACeCXOwUxW/bAzQ4Y729H8ESkS38OYJRfHWGX5yX0YLXmJT4iJw
-	 w49PFjOyn+KhEydwtS6HUls0to+7NFZ8KWoaHB/4sOVD5CGurzFUykBWjELXi5J8CwZiP
-	 LITDIOwg54REWwINHYzige8getWmnAShVeOkFHRyji2NQHmQMxaxjkOu5VKVZqgGezPnC
-	 ALxIy1LtFArzr1ngdCZj/f4O9RNAzHh3j8kAPP7a3b6dECBWGo0kGnVYN1goWmHISAoZW
-	 fshh3+c1qgjS1UzKKI4Z8fVubAXZ6pH+PK6pqFzeVKISihKuJdWCgiopFeuIgDBC2Rw==
+	t=1796310464;
+	b=bsBhAcaEALAPrEgtHRCfnroapKbbRfX6zbZIBSZKr58oWWS6TO4V/5LGNqQyg3C5kM4u
+	 XfU/zwiFEpmsd8vPMrKOZHCNW7SOox4Gj0kG+1mn7yQW+3JL6JAYfuWVEMKce5hBhmS1S
+	 3RILOH3y8L3AG90MZODVCcGgUggBRVBnXgm1PbupFS82O1jlc4b6zMc5cFiUWIEU4LRcG
+	 nbyN72L6UsU1Z7ohITuP5ig2m8VQnAugZSfVDLUCTc5lALxTzGzxhXBfeeqXH2+A/8Vq2
+	 xpB7lGlvLGEONMmBN1wMID6v8ZPIwa7oBiBnRVwNhEbEgNFKyjNgtECMhIe3X+HJbZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310451;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
-	 Content-Type:X-Sendblock-Type:CMS-TYPE:X-CPGSPASS:cpgsPolicy:
-	 X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=cDPP3PyTwz6fyREpKQRjF+rHeg11nXwZhKRP5VQBbiM=;
-	b=la+hYDp/3uKyW9Jvh/0ZszqfDWUz4RHdB/6kWZufvo1mMxGfDZdXPaBl2Vnkv4XMrxHh
-	 AYsjHr+isviZzZh+ttIaELfxKhXKM8YfwGB1aasjIksEOeU6lLnEkqI29D2wOdfvn+Urt
-	 kv03EzazkUpUHfjmGog63auJ7/66OcVCwzGrWYw40PHdoUjMmG/SzVbUbc1IlJw7nfGYC
-	 ZSW9SQO359RzppTEBW5o9d7YRxh15n86Z1cO6JhTPo8lOlyAUzp6P6ZPC7R8cBaJJaHki
-	 om6BkBc5laLgWY7sCR9G+zB/b5yFVnwR//e74XKBlDEb5NjxvXH+KUW22/JhctGLoNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310464;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=0ckfdLHxO5owShbqLsi6WR08NxZTn+jszu6A52oIixo=;
+	b=XH+QRfqH5hg+h/vY9JXC7mHwse2oWhF1WUclJEM95JEAHF3fzx4yqOwE94R1EqaqRac2
+	 5Cd8TIIpDJ9BHOOIWz5PYqYOVnwGgQe/sn//RtxVQjBKN2gdSfC+RoLzCeTbsVcPavbeN
+	 vgvSlU8DIDjQ3TUbFQItJzqnpfbrteu2cXi9uOM1kUcMuSQg4Gq0rysUtCBI2XkZ8uMtF
+	 ohCeNwzYeZN+L3SccZ2mhYNJJHZbVngNAItSqhjqfNRJCkHPibLWQKvw94SIRDLUCY6gv
+	 jJK/o/U1dqH72UnrbuYXhAehJ5jC2tYjKCVlzKgxBnj217sJfPbnK69+J9End4bnPrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="Lj/kChs6";
-	arc=none smtp.remote-ip=203.254.224.33
-Received: from mailout3.samsung.com (mailout3.samsung.com [203.254.224.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2fA6PMc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F89606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:07:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70F89606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70786606A32C;
+	Thu,  3 Dec 2026 15:07:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Lj/kChs6
-Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
-	by mailout3.samsung.com (KnoxPortal) with ESMTP id 20261203150727epoutp03ab649fc586087926485ffff7ebb482ec~txtWwgmco1628716287epoutp03s
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:07:27 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout3.samsung.com 20261203150727epoutp03ab649fc586087926485ffff7ebb482ec~txtWwgmco1628716287epoutp03s
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796310447;
-	bh=cDPP3PyTwz6fyREpKQRjF+rHeg11nXwZhKRP5VQBbiM=;
-	h=From:To:Cc:Subject:Date:References:From;
-	b=Lj/kChs6fBJMrnG6O8rU9LpGgMC33X2wZsYIEQWQc9YTdDv0cCp9tXWfVDaMeY3yY
-	 BE2rDnKLTF2d/TMlNepyfB80mpMt4hi8BdSSlebqPt0ZAFIfCFUK6NYFSV4t7hV8po
-	 mXomUfhbqkzgEyVhZSgOSELSihgi49e/lv3HtAdc=
-Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
-	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
-	20261203150726epcas5p15a8f76ade35a645b76d7c293cd7db583~txtV6vQ-12533725337epcas5p1j;
-	Thu,  3 Dec 2026 15:07:26 +0000 (GMT)
-Received: from epcas5p1.samsung.com (unknown [182.195.38.86]) by
-	epsnrtp04.localdomain (Postfix) with ESMTP id 4jgHzd5Rdxz6B9m7; Thu,  3 Dec
-	2026 15:07:25 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261203145310epcas5p19b1f51b9777ac211d368dff8022d0497~txg43TY7u0535305353epcas5p10;
-	Thu,  3 Dec 2026 14:53:10 +0000 (GMT)
-Received: from bose.samsungds.net (unknown [107.108.83.9]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261203145308epsmtip108b8a9af71a671c2f906ddd0ab77116b~txg2fb4a43144431444epsmtip1e;
-	Thu,  3 Dec 2026 14:53:08 +0000 (GMT)
-From: Raghav Sharma <raghav.s@samsung.com>
-To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
-	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
-	conor+dt@kernel.org, raghav.s@samsung.com
-Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
-	pokala.reddy@samsung.com
-Subject: [PATCH v4 00/14] Add clock support for Exynos8855 SoC
-Date: Thu,  3 Dec 2026 20:40:32 +0530
-Message-Id: <20261203151046.1562399-1-raghav.s@samsung.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2fA6PMc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F2EC1F00899;
+	Thu,  3 Dec 2026 15:07:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310464;
+	bh=0ckfdLHxO5owShbqLsi6WR08NxZTn+jszu6A52oIixo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=P2fA6PMcseGXbSPk8M1o3IH03q1Wxcl4qCFcx0JFdbeQqj3+WOJ5FCHh/PzcIrBAp
+	 vOGuMWkTp+4wt2Whkkcu9HrVREwlGW04nlTi1bQcTQ2uLWMVEWOahRJp9C5ZlELLWl
+	 us3jMoa5XBsypv7TyM4U2s3NuVojEVd7I4pVQilnM1A+AcXPixyPVc9rSmnAJaRD5f
+	 VIYL1bb4LBEx8NB6mhKZyN20jGK/E017R8HZpm6pYx42Iyu69ODBvB2+xXQGB8wzUb
+	 vLwmawrTrCQJsA0/QmEhV71dsgV3yNDGhjMWp5UmLddTlcIDNM17cDwJfcY1m65lQB
+	 E4x5LdSwZ6pfA==
+Date: Thu, 3 Dec 2026 15:07:39 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Martin Kepplinger-Novakovic <martin.kepplinger-novakovic@ginzinger.com>
+Cc: lgirdwood@gmail.com, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, yibin.gong@nxp.com,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: regulator: pca9450: add warm reset for
+ i2c-reset pin
+Message-ID: <91735bf9-bc85-43c2-bec7-c7e5c8b5da2a@sirena.org.uk>
+References: <20261203145051.489939-1-martin.kepplinger-novakovic@ginzinger.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,87 +60,41 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261203145310epcas5p19b1f51b9777ac211d368dff8022d0497
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-X-CPGSPASS: Y
-cpgsPolicy: CPGSC10-543,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261203145310epcas5p19b1f51b9777ac211d368dff8022d0497
-References: <CGME20261203145310epcas5p19b1f51b9777ac211d368dff8022d0497@epcas5p1.samsung.com>
-
-This patch series adds clock support for below blocks
-found in Exynos8855 SoC
-TOP & PERIC
-PERIS
-HSI
-USB
-There are many other blocks, for which the support will be
-added in a forthcoming patch series.
-Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
----
-Changes in V4:
-- Addressed Peter Griffin comments about adding QCH clocks etc
-- splited CMU_PERIC to a seperate patch
-- collected Reviewed-by tags
-- no change in dt-binding, only .h in include/dt-binding is
-  updated with new clock defination, so kept all earlier Rb tags
-Chanegs in v3:
- - Addressed Sashiko review comments
- - Collected Reviewed-by tags
- - In patch#2, added samsung,sysreg property to the binding,
-   somehow this was not cought by dt_binding_check
-   Have kept reviewed-by of Krzysztof on this patch  
-Changes in v2:
-- Removed name duplicates login, as pointed by Krzysztof Kozlowski
--Corrected the sequence of binding, driver and DT entries
-- Removed <linux/mod_devicetable.h>, as pointed by Uwe
-- Added all the TOP clocks in single patch
-- Organised the patches in the order: dt-bindings → clk-driver → dtsi
-- Added Automatic Clock Gating, as suggested by Peter Griffin
--Since we are adding ACG, we need to add SYSREG, hence, added that
-- Followed the name mangling strategy as mentioned in clk-gs101
-
-Link to v3: https://lore.kernel.org/all/20261113110612.3265841-1-raghav.s@samsung.com/
-Link to v2: https://lore.kernel.org/all/20261009120137.2801911-1-raghav.s@samsung.com/
-Link to v1: https://lore.kernel.org/all/20260728121111.2077860-1-raghav.s@samsung.com/
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="4sSq7KIX4OrQNbIk"
+Content-Disposition: inline
+In-Reply-To: <20261203145051.489939-1-martin.kepplinger-novakovic@ginzinger.com>
+X-Cookie: Great minds run in great circles.
 
 
-Alim Akhtar (2):
-  clk: samsung: clk-pll: Add support for pll_4313
-  clk: samsung: exynos8855: add block peric clock
+--4sSq7KIX4OrQNbIk
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Raghav Sharma (12):
-  dt-bindings: clock: exynos8855: add top & peric clock definitions
-  dt-bindings: clock: exynos8855: add peris clock definitions
-  dt-bindings: clock: exynos8855: add hsi clock definitions
-  dt-bindings: clock: exynos8855: add usb clock definitions
-  clk: samsung: exynos8855: add block top clock support
-  clk: samsung: exynos8855: add block peris clock support
-  clk: samsung: exynos8855: add block hsi clock support
-  clk: samsung: exynos8855: add block usb clock support
-  arm64: dts: exynos8855: add cmu_top & cmu_peric clock DT nodes
-  arm64: dts: exynos8855: add cmu_peris clock DT nodes
-  arm64: dts: exynos8855: add cmu_hsi clock DT nodes
-  arm64: dts: exynos8855: add cmu_usb clock DT nodes
+On Thu, Dec 03, 2026 at 03:50:50PM +0100, Martin Kepplinger-Novakovic wrote:
+> When resetting via i2c-reset pin, the pca9450 does a cold reset by default
+> (Power recycle all regulators except LDO1, LDO2 and CLK_32K_OUT). Add
+> support for doing Warm Reset (Toggle POR_B for 20 ms) instead if needed.
 
- .../clock/samsung,exynos8855-clock.yaml       |  196 ++
- arch/arm64/boot/dts/exynos/exynos8855.dtsi    |   95 +
- drivers/clk/samsung/Makefile                  |    1 +
- drivers/clk/samsung/clk-exynos8855.c          | 2752 +++++++++++++++++
- drivers/clk/samsung/clk-pll.c                 |   11 +-
- drivers/clk/samsung/clk-pll.h                 |    1 +
- .../dt-bindings/clock/samsung,exynos8855.h    |  396 +++
- 7 files changed, 3451 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
- create mode 100644 drivers/clk/samsung/clk-exynos8855.c
- create mode 100644 include/dt-bindings/clock/samsung,exynos8855.h
+Please submit patches using subject lines reflecting the style for the
+subsystem, this makes it easier for people to identify relevant patches.
+Look at what existing commits in the area you're changing are doing and
+make sure your subject lines visually resemble what they're doing.
+There's no need to resubmit to fix this alone.
 
+--4sSq7KIX4OrQNbIk
+Content-Type: application/pgp-signature; name="signature.asc"
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
--- 
-2.34.1
+-----BEGIN PGP SIGNATURE-----
 
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsRhboACgkQJNaLcl1U
+h9Bxewf/aJHs32J+gBiiscPpQ5vzAUGUmfTYo2oueZUweNpA2bmBNUpEd09H67xp
+m5LbRYI1Ypf8q2htjX6cLN69sDE6aLkcGj6w/4sbLhUpGeEjFDzB58ClzNLBfz7P
+81RPsFYiFkdE0WbJG0qSwew3/seKCHc2N3xJYBstz4fwuKBHYOc3oVY1m8SC2Pp/
+jgA6qrDezHMwN7X/80G2kdRwrg38KapazbD03fsd0fU4ZyyzKbMg0o2j71RT7D/2
+WKqD+O+oQAsAMAJRH9cvm1+yy4MyaV/xUub6ZWHQdWVhjlESmyGyGHj+v4JAObQK
+tEiNj0w6U3NZsdup9G0R2AxE5ORJVA==
+=edBy
+-----END PGP SIGNATURE-----
+
+--4sSq7KIX4OrQNbIk--
