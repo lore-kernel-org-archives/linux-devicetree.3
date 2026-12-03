@@ -1,48 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291892;
-	b=s8p6S7w3qYcoEovvpFQtb2NqdrVnZK19RZSuf+J7mu0l64/IxLo/jcbxQp2ayY+XAqsT
-	 ts2R0V+Um2nsYwdATilrR9Sw5eXBWB0uOiAkMfotmT1pJruYLKsZqTg0eQotUWwqjcCfS
-	 KzMKb9ioXphfpf+1H7F+y0xP+A4qJSS8/IaxrmwG1/zh2X6jDFIHHNakYIzxJfsw+BxTD
-	 0Ts7PyvVMXhRkBikvtdgnQ2mFphB//eOAmuXhQ9nhtauXvE9TWcQ1YX46gEqTJx8n/i9v
-	 UWFTvP/lBM1xVZlEcItZ/uUg71XjUpP9gsWmamVnBGHymm63wpb89FijcYNJpd/8jtw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291892;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=OGprOK5ZHEsLgQPLtpulcBLUNfsLJEzNKNLChL2Yw44=;
-	b=tQqAfxHIHH5u1LSrmAn1cpCIS0w4JsmLR8mIf7BRfU6KLueyTcorDOmUsTFNMMEQYVfl
-	 ui87mJ5j3BVWRaqJk3C5sK3xQm+9v3NkYouIOxOA73M83E5WdFKbKZPqq56PXBwn88sBu
-	 qxSy0nX4nyHHm0hQfE61gWI4OLWXB0HE5t7mcNt3U2z5sq8UaBh+jEc/R3LvxkCaNwPwI
-	 qNcvlFgm6QMK2NaDPNeHdB1MQTrkUbLyXE9SnSyHd3riR/U617f48trZC1j3nrkKlL8Cu
-	 7BU1/o2afmnPRlmZuIAmXKT8OH/oZnbqargn4owsgDo/AxYhCzcQZwekAWwdISTqT8A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hn8SVLVJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.24
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796292088;
+	b=ROjh02kKrJSPM/ZA1SEAL+SqWZWC5ih9NQ1cFJSxWYm3kxU4yd/bZSHqylOiLQ+6QTHN
+	 SUSt4iA9zhFaV5z406DcRDE4h+1ou/KPVWD0wCqTD29cjjqG2RhXCYbrjX5jRNyC+0JJS
+	 Dc59ewuI+B8i6KYHk4/YdQrK3AVUbPp9kipHvbvGBN53+dUJSNMCF31/qZqvPzcXSZEBu
+	 ljRs2m0wMXsxC04cIuVSN3v7qcS3FnAMQyUKyUPFRIfjcKs5064DQHDYayBrG0kE3zsa3
+	 oiy3qOJV+566pdUIueB0KpQ0TbXtvRSrZjzeDUZSjDJ6eV9+feV7c1b2Vkn7C6Tcc0Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292088;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=i/9Bx40DgXACW6VkvtuQDPhLcUIbMq0sHOAD34XQyL8=;
+	b=PtexwK51Y2NSODjqNDwdjbvC8PeycCshwtn2rpfytVJjyKZmlSZ0YDPafl4w7yfXSI+i
+	 pVwnmL2sjQz6bCMeGcVcyWgt1r5ZFtZ5Kou5abeAv2nkHb523GQPOG+2bA0GS3tMDaMNL
+	 vZZLJ8u5F05FRKrZG+qzamtMfbjAtpsaDtpq1KxVwPh4TAfRKxN+EFHxt76TQt723qr+i
+	 ssYO1QBaiEIwYwWpF0uw0AXU2nnEniPJu4Q4xEXErgmHra3IHt51Ie9cfnWBMITYr7kRr
+	 z8QOaRLiMxXniR1XySD4pnMB/5lJwArBGccHhzSsEkCGGZgV0Zvf0yPSobwcIu4h7xw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=YIJRe4fj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.24
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011024.outbound.protection.outlook.com [52.101.70.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2EBF606A336;
-	Thu,  3 Dec 2026 09:58:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE6B606A322;
+	Thu,  3 Dec 2026 10:01:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EE6B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hn8SVLVJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097291F008A0;
-	Thu,  3 Dec 2026 09:58:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291892;
-	bh=OGprOK5ZHEsLgQPLtpulcBLUNfsLJEzNKNLChL2Yw44=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Hn8SVLVJvz07K+b1gL6vUjHpgznI1ZyFjcQLpCe4ZslAZA9Z1JCbnVkhdkRrPON9q
-	 9l8eRx1A0NaiHp7G2KBYhfbIyiSaWjtfDtVWIHbONfP6C55YjG074VLjxp6ew2rkdU
-	 UldukDCsCHFBAqqEtx8G6UndbTUAZ9xgdm4WJfZRWxDAWxK+23qG/Q2G8UPRnerU1A
-	 40Qfys6uslvOT4F1G9YiOww1c3GcjnkFoCGS9HCaopsSfDya3RwyqlW1S/s5SeBX0f
-	 oPqH8mmo1KC1ao6zpSHgLjhe6LjA9ops/Dv28KKo3Ek7WbcjUFQm+aVyx916BjssjC
-	 TLiaxYyjKx+xA==
-From: Drew Fustini <fustini@kernel.org>
-Date: Thu, 03 Dec 2026 01:57:02 -0800
-Subject: [PATCH v13 1/5] riscv_cbqri: Add capacity controller core
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=YIJRe4fj
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=C6/CBv54VReUmL8mD+gLqSd3OuSy62LwexiE1xaOa53IrpP2xFSW8PJKteurjR+/fGWZjU4qFUdMYLeBEZ5xT6SHZmIUTD8KnqO5yNBcrPs1XqanbZq4+nNYCxMbevvXe40ZbAiopVdAjxdJ4biyVX6/MILi1CWiRogSHKtQtTEyVpCSESRPb7254MswtHTZnTceAu7h0RRNKBdw/W/pN2k+E3kDPD6j74p1t4nzSHRuYLmqbrCXWOHXIJL9jCqUbxLQ4vr4CHLU8CH2Fft/kvJFoveEKnQXz9iXIh1sg0vBgZq0uY2xpVSlkAp+fR3h3AyLvZ8IuMcgK2/Xw8JGTg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=i/9Bx40DgXACW6VkvtuQDPhLcUIbMq0sHOAD34XQyL8=;
+ b=Uq6HBHwm0RQPxWmiaZbu/0sTF2Xv8liXVsr5UH+Bpx0nwN5P3yr/ZBnBZdQVeXxSt+vVYvbE9m9zjyYJHakKHCAD6olhHXW/7LV1ph9VUyKM2syiAG5m1jINjuDWEyXEi1H6TNLHAypQfXqM5WcrMYtwoBW/dHW7/CdgKXbIXCGfOM8T16e1qDrBGiczMeYeGm9REVS2SYsYpQqraBgoW98Mum9Abe9r6CSkWZr9VOpIuDuT0VnSiBEfEtBNpvg02L8RpssyiQxPIuwqJlKI2jUbrKonkPQK7vMHM8LJ5JjzwfJbbbARuEwtTT6ZTrDjp5NT1Dq8tvaEDTTwl6aNPQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=i/9Bx40DgXACW6VkvtuQDPhLcUIbMq0sHOAD34XQyL8=;
+ b=YIJRe4fjUFqgl4rMXhOymKbmTB9TR+Gio74acONFyy32dw/IvGiIQrWNv9FISOmM5jHjpRihxvQN0EktWGuW21hHLOR6rzlvL4wRUADKEaS9FAxgvFGiH7UYPNXtYdPcQ2gPqY7ri588F/HzDV219W9YAppb7yHf3057z0jzCd6pfMsHxaksQ0SFDImOkA9+9jv6SzUlTzYJ2sC7ZHk6X7TYOiqJzbyfsveGKSvnyY12VAfHA92x2vknvj36V3pBFVXo5ijWvu18T8DRloZJeq4jDL1v9yBdfN3I2E1g1vZnSC4ZdjUNOoRjrflzw+5uG5kv41nJarCl9buMAppSVw==
+Received: from DU7PR01CA0023.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:50f::20) by PAVPR10MB7235.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:102:31a::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.4; Thu, 3 Dec 2026
+ 10:01:20 +0000
+Received: from MAD0EPF000008B3.eurprd04.prod.outlook.com
+ (2603:10a6:10:50f:cafe::26) by DU7PR01CA0023.outlook.office365.com
+ (2603:10a6:10:50f::20) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 10:01:20 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ MAD0EPF000008B3.mail.protection.outlook.com (10.167.241.135) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.3 via Frontend Transport; Thu, 3 Dec 2026 10:01:20 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
+ 2026 11:02:39 +0100
+Received: from [10.48.87.222] (10.48.87.222) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
+ 2026 11:01:18 +0100
+Message-ID: <1f8c776b-1aa5-4e47-a234-d012dc1e9641@foss.st.com>
+Date: Thu, 3 Dec 2026 11:01:18 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,844 +104,130 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-dfustini-atl-sc-cbqri-dt-v13-1-eaa688b1624c@kernel.org>
-References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
-In-Reply-To: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
-To: Adrien Ricciardi <aricciardi@baylibre.com>, 
- Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>, 
- Atish Patra <atish.patra@linux.dev>, Babu Moger <babu.moger@amd.com>, 
- Ben Horgan <ben.horgan@arm.com>, Borislav Petkov <bp@alien8.de>, 
- Chen Pei <cp0613@linux.alibaba.com>, 
- Conor Dooley <conor.dooley@microchip.com>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Dave Hansen <dave.hansen@linux.intel.com>, 
- Dave Martin <Dave.Martin@arm.com>, Fenghua Yu <fenghuay@nvidia.com>, 
- Gong Shuai <gong.shuai@sanechips.com.cn>, Gong Shuai <gsh517@gmail.com>, 
- guo.wenjia23@zte.com.cn, James Morse <james.morse@arm.com>, 
- =?utf-8?q?Kornel_Dul=C4=99ba?= <mindal@semihalf.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, liu.qingtao2@zte.com.cn, 
- Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
- Peter Newman <peternewman@google.com>, 
- =?utf-8?q?Radim_Kr=C4=8Dm=C3=A1=C5=99?= <radim.krcmar@oss.qualcomm.com>, 
- Reinette Chatre <reinette.chatre@intel.com>, Rob Herring <robh@kernel.org>, 
- Samuel Holland <samuel.holland@sifive.com>, 
- Sunil V L <sunilvl@oss.qualcomm.com>, Tony Luck <tony.luck@intel.com>, 
- Weiwei Li <liwei1518@gmail.com>, yunhui cui <cuiyunhui@bytedance.com>, 
- Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>, 
- Drew Fustini <fustini@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, 
- Jonathan Cameron <jic23@kernel.org>, 
- Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>, 
- Zeng Heng <zengheng@picoheart.com>, linux-kernel@vger.kernel.org, 
- linux-riscv@lists.infradead.org, x86@kernel.org, devicetree@vger.kernel.org, 
- linux-doc@vger.kernel.org
-X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=26504; i=fustini@kernel.org;
- h=from:subject:message-id; bh=krcGrBrn2x3luiGv7pX+2cHTt2ZFxCLNF/dRT9rEHhM=;
- b=owGbwMvMwCV2+43O4ZsaG3kYT6slMWQL2hpd3XP0/oeC2RWfpv2pSWn4cVw2QXDiQs5geYYKt
- cuGT79/7ChlYRDjYpAVU2TZ9CHvwhKv0K8L5r/YBjOHlQlkCAMXpwBMZNknRoZ2deVj1jt/H7R5
- Zml36Lbm0dd2GUsmKFQeXf+vakFR2aGrDP+95bj329rOq5p19fvN5dt7d93I0uwM5CrQ+rz8tEh
- D5hk+AA==
-X-Developer-Key: i=fustini@kernel.org; a=openpgp;
- fpr=1B6F948213EA489734F3997035D5CD577C1E6010
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 3/5] soc: st: stm32mp2-syscfg: register the clock
+ device
+To: Gabriel Fernandez <gabriel.fernandez@foss.st.com>, Stephen Boyd
+	<sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
+	<jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>, Christophe Roullier
+	<christophe.roullier@foss.st.com>
+CC: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	<linux-clk@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+References: <20261201-ups_mp25_clk_syscfg-v5-0-aaf559bf6c15@foss.st.com>
+ <20261201-ups_mp25_clk_syscfg-v5-3-aaf559bf6c15@foss.st.com>
+Content-Language: en-US
+From: Amelie Delaunay <amelie.delaunay@foss.st.com>
+In-Reply-To: <20261201-ups_mp25_clk_syscfg-v5-3-aaf559bf6c15@foss.st.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MAD0EPF000008B3:EE_|PAVPR10MB7235:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0d2257f4-e06c-46b4-893c-08df5124613f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|7416014|921020|56012099006|261102123227099003|261022105027099003|261028144727099003|261021123027099003|261022075727099003|261026140227099003|261021121427099003|10067099003|261009223027099003|22082099003|18002099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	3mTcYSQgqLl+sCyc+6p58eBghuVbMt0r6E9H6IPgVeR2bkmxoBccc9kK1DIVl1zwzePEdwTnh1+IpnX6EungFhp/m/kc8J3qG7kGUrGhcC3IqLTVlldk7qauMYlcKjyf6sYDwiN8nCMJbCkzERNAPsvfuZip2zYcNHFysF2m2uWCVGGhRwQPXQETLvvRffUy/PQmlftOP5uftITAF3YOjBL5RiWr/9urRo8kVMtrXNFFSC0AtPvI9Zk3C7tl6Go/+PzjuGVyQaWgfwiQRgNaPOocQxI4m/6QBHGdha6rXPZhgdBZ1kE7gQEjMZBWfwN9iQwkPTppQ7+uRDw8gESf5+LRbm+d0uh9ircGP4IoKX/HZhUOPSgeegtsfg+xEKrM3LoAzw9ZyMQLYLk+d0isjGfmTNLGIC41JLFpvWSUshCoL/gB/hMXGu98ONPpHse8OjP0g1OIfVJkvqbFb8NU8Mnic70tw/5CgSUHmP1UBdV4juD6htK2E8UaawsXNGq1KrLnWbrjU5LFBGocmjszQR7ChOkjrUjQakhpewXGk4680Dax8LcZ4uM1M27CwvQBgpjW96SnigA94HDBTMONS00lZTXsE6AOsBzwbn2hgF/t+2Jq/5woMZm/Gv0QfbHIaZ1lRKKAbpw2bna+6FFs95WS9zF8FnX+MbnW08wUQrUD7bb3IgvvGGz+cwBpZoN2Sv7abq0myf2A/Wp0ZjR3sj9PL5cT79K0Mml/Py/ZlSZkIe8UB8ss11lVe9B94Tkd
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(7416014)(921020)(56012099006)(261102123227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261022075727099003)(261026140227099003)(261021121427099003)(10067099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	o6ZpKSjmDVfTS7/Y0hBIz+Kdi3Cx7otLoDFIeKLe3gpHNTBw0Z6vRCN1ZEPnbe7t8zm1m1ib1X7UmcvoMs1igrEUZbHg5+/PBXyHackabkxKPMpDnys5KchDsapQ3UfLaz8DP7S7y1j+iStWzQiaSJfcBEGnG6UOPT+eIAOyQgyWPgEgpBcxtIp+7eQhXA/s8j40V6xzF86SYYO7bBukK+uSLYUuEozXwL/t0u+5+60442XC8yWy304ffBZhZeMJnQS/wzzSeYfYxY8ybrAilEiJIM5l8Umb9VRlm4/4s1d1GZzI8VGwIgy8o/x4CLTnUsVU2d++JSx1K8AaQbd9xGkggMf4mrXN72eDsQa8VU8pOO8VMQjQwf6cSUr/C8xBggvOM9n1nlFH5pNVO6zVyNJ/SqkwqbSAXZYQcA0gTZ2dK6ojIT60XpRnLS9m9HAC
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 10:01:20.0921
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0d2257f4-e06c-46b4-893c-08df5124613f
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MAD0EPF000008B3.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR10MB7235
 
-Add the core for RISC-V CBQRI capacity controllers: the register
-layout, the capability probe, and the allocation operations that
-program a capacity block mask for an RCID and read it back.
+On 12/1/26 09:33, Gabriel Fernandez wrote:
+> From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+> 
+> The STM32MP23x and STM32MP25x SYSCFG provides the LTDC pixel clock mux,
+> whose driver is an auxiliary driver since the SYSCFG node is bound to
+> this driver.
+> 
+> Create the auxiliary device for the clock driver.
+> 
+> Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+> [gabriel.fernandez@foss.st.com: create the device on STM32MP23x too]
+> Signed-off-by: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
+> ---
+>   drivers/soc/st/Kconfig           |  1 +
+>   drivers/soc/st/stm32mp2-syscfg.c | 19 ++++++++++++++++++-
+>   2 files changed, 19 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/soc/st/Kconfig b/drivers/soc/st/Kconfig
+> index 2a9d6a77be45..62bbe8c63238 100644
+> --- a/drivers/soc/st/Kconfig
+> +++ b/drivers/soc/st/Kconfig
+> @@ -5,6 +5,7 @@ config SOC_STM32MP2
+>   	tristate "STM32MP2 SoC family support"
+>   	depends on ARCH_STM32 || COMPILE_TEST
+>   	default ARCH_STM32 && ARM64
+> +	select AUXILIARY_BUS
+>   	select SOC_BUS
+>   	help
+>   	  If you say yes here, you get support for the ST STM32MP2 family
+> diff --git a/drivers/soc/st/stm32mp2-syscfg.c b/drivers/soc/st/stm32mp2-syscfg.c
+> index 770321a4a6f7..f77f41e38d97 100644
+> --- a/drivers/soc/st/stm32mp2-syscfg.c
+> +++ b/drivers/soc/st/stm32mp2-syscfg.c
+> @@ -3,13 +3,30 @@
+>    * Copyright 2026 Marek Vasut
+>    */
+>   
+> +#include <linux/auxiliary_bus.h>
+>   #include <linux/module.h>
+> +#include <linux/of.h>
+>   #include <linux/of_platform.h>
+>   #include <linux/platform_device.h>
+>   
+>   static int stm32mp2_syscfg_probe(struct platform_device *pdev)
+>   {
+> -	return devm_of_platform_populate(&pdev->dev);
+> +	struct device *dev = &pdev->dev;
+> +	int ret;
+> +
+> +	ret = devm_of_platform_populate(dev);
+> +	if (ret)
+> +		return ret;
 
-A discovery layer maps the register block and describes the controller
-in a cbqri_controller_info descriptor. riscv_cbqri_register_cc() probes
-the controller from that descriptor and adds it to the controller list,
-which stays private to the core. The core owns the controller state
-after registration, so nothing in it depends on how the controller was
-discovered. The caller keeps the register mapping alive.
+Minor improvement, return dev_err_probe() here?
+Anyway, since the existing driver already returns the error without 
+logging it,
 
-Tested-by: Zeng Heng <zengheng@picoheart.com>
-Reviewed-by: Zeng Heng <zengheng@picoheart.com>
-Co-developed-by: Adrien Ricciardi <aricciardi@baylibre.com>
-Signed-off-by: Adrien Ricciardi <aricciardi@baylibre.com>
-Signed-off-by: Drew Fustini <fustini@kernel.org>
----
- MAINTAINERS                      |   3 +
- drivers/resctrl/Kconfig          |   9 +
- drivers/resctrl/Makefile         |   3 +
- drivers/resctrl/cbqri_devices.c  | 538 +++++++++++++++++++++++++++++++++++++++
- drivers/resctrl/cbqri_internal.h | 115 +++++++++
- include/linux/riscv_cbqri.h      |  55 ++++
- 6 files changed, 723 insertions(+)
+Reviewed-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065..6b3060bdfa89 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -24139,6 +24139,9 @@ L:	linux-riscv@lists.infradead.org
- S:	Supported
- F:	arch/riscv/include/asm/qos.h
- F:	arch/riscv/kernel/qos.c
-+F:	drivers/resctrl/cbqri_devices.c
-+F:	drivers/resctrl/cbqri_internal.h
-+F:	include/linux/riscv_cbqri.h
- 
- RISC-V RPMI AND MPXY DRIVERS
- M:	Rahul Pathak <rahul@summations.net>
-diff --git a/drivers/resctrl/Kconfig b/drivers/resctrl/Kconfig
-index f5ff9b1f6c48..c0c252e6f5e7 100644
---- a/drivers/resctrl/Kconfig
-+++ b/drivers/resctrl/Kconfig
-@@ -31,3 +31,12 @@ config ARM64_MPAM_RESCTRL_FS
- 	default y if ARM64_MPAM_DRIVER && RESCTRL_FS
- 	select RESCTRL_RMID_DEPENDS_ON_CLOSID
- 	select RESCTRL_ASSIGN_FIXED
-+
-+menuconfig RISCV_CBQRI
-+	bool "RISC-V CBQRI support"
-+	depends on RISCV && RISCV_ISA_SSQOSID
-+	help
-+	  Capacity and Bandwidth QoS Register Interface (CBQRI) support for
-+	  RISC-V cache QoS resources. CBQRI exposes cache capacity
-+	  allocation through the resctrl filesystem at /sys/fs/resctrl when
-+	  RESCTRL_FS is also enabled.
-diff --git a/drivers/resctrl/Makefile b/drivers/resctrl/Makefile
-index 097c036724e9..e86a873208ad 100644
---- a/drivers/resctrl/Makefile
-+++ b/drivers/resctrl/Makefile
-@@ -3,3 +3,6 @@ mpam-y						+= mpam_devices.o mpam_fb.o
- mpam-$(CONFIG_ARM64_MPAM_RESCTRL_FS)		+= mpam_resctrl.o
- 
- ccflags-$(CONFIG_ARM64_MPAM_DRIVER_DEBUG)	+= -DDEBUG
-+
-+obj-$(CONFIG_RISCV_CBQRI)			+= cbqri.o
-+cbqri-y						+= cbqri_devices.o
-diff --git a/drivers/resctrl/cbqri_devices.c b/drivers/resctrl/cbqri_devices.c
-new file mode 100644
-index 000000000000..d6c2e08a5546
---- /dev/null
-+++ b/drivers/resctrl/cbqri_devices.c
-@@ -0,0 +1,538 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#define pr_fmt(fmt) "%s:%s: " fmt, KBUILD_MODNAME, __func__
-+
-+#include <linux/bitfield.h>
-+#include <linux/cleanup.h>
-+#include <linux/err.h>
-+#include <linux/io-64-nonatomic-lo-hi.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/list.h>
-+#include <linux/mutex.h>
-+#include <linux/printk.h>
-+#include <linux/riscv_cbqri.h>
-+#include <linux/slab.h>
-+#include <linux/types.h>
-+
-+#include <asm/csr.h>
-+
-+#include "cbqri_internal.h"
-+
-+static LIST_HEAD(cbqri_controllers);
-+
-+/*
-+ * Serializes cbqri_controllers mutations against a concurrent insert under
-+ * asynchronous driver probing, and against the boot-time copy that
-+ * cbqri_get_controllers() hands to cbqri_resctrl.c. That code keeps its
-+ * own array of the controllers it picked, so its cpuhp paths never walk
-+ * this list.
-+ */
-+static DEFINE_MUTEX(cbqri_controllers_lock);
-+
-+/**
-+ * cbqri_get_controllers() - return the registered controllers
-+ * @nr: receives the number of controllers
-+ *
-+ * Controllers are never unregistered, so the pointers stay valid after the
-+ * lock drops.
-+ *
-+ * Return: a kcalloc'd array that the caller frees, or NULL on allocation
-+ * failure.
-+ */
-+struct cbqri_controller **cbqri_get_controllers(int *nr)
-+{
-+	struct cbqri_controller **arr, *ctrl;
-+	unsigned int n = 0;
-+
-+	guard(mutex)(&cbqri_controllers_lock);
-+
-+	list_for_each_entry(ctrl, &cbqri_controllers, list)
-+		n++;
-+
-+	arr = kcalloc(n, sizeof(*arr), GFP_KERNEL);
-+	if (!arr)
-+		return NULL;
-+
-+	n = 0;
-+	list_for_each_entry(ctrl, &cbqri_controllers, list)
-+		arr[n++] = ctrl;
-+
-+	*nr = n;
-+	return arr;
-+}
-+
-+/*
-+ * CBQRI registers are 64-bit, but the spec only guarantees single-copy
-+ * atomicity for naturally aligned 4-byte accesses. Read the two halves and
-+ * reconstruct, so the driver does not rely on native 64-bit MMIO.
-+ *
-+ * The halves are not sampled atomically, but a tear is harmless. The fields
-+ * that change while an operation runs, BUSY (bit 39) and STATUS (bits
-+ * 38:32), are in the high half and read by the single high readl(). The low
-+ * half (OP/AT/RCID) is software-written and constant for the operation.
-+ */
-+static u64 cbqri_readq(void __iomem *addr)
-+{
-+	return lo_hi_readq(addr);
-+}
-+
-+/* Set capacity block mask (cc_block_mask) */
-+static void cbqri_set_cbm(struct cbqri_controller *ctrl, u64 cbm)
-+{
-+	/*
-+	 * cbqri_probe_cc() rejects ncblks > 32, so the mask fits the low word.
-+	 * The cc_block_mask bits above NCBLKS are read-only zero, so the upper
-+	 * word needs no write.
-+	 */
-+	writel(lower_32_bits(cbm), ctrl->base + CBQRI_CC_BLOCK_MASK_OFF);
-+}
-+
-+/*
-+ * Clear cc_cunits so a CONFIG_LIMIT on a CUNITS-capable controller imposes no
-+ * capacity-unit limit. resctrl models only the block mask. On controllers
-+ * with cc_capabilities.CUNITS == 0 the register is read-only zero, so there is
-+ * nothing to do.
-+ */
-+static void cbqri_clear_cunits(struct cbqri_controller *ctrl)
-+{
-+	if (ctrl->cc.cunits)
-+		lo_hi_writeq(0, ctrl->base + CBQRI_CC_CUNITS_OFF);
-+}
-+
-+static int cbqri_wait_busy_flag(struct cbqri_controller *ctrl, int reg_offset,
-+				u64 *regp)
-+{
-+	u64 reg;
-+	int ret;
-+
-+	ret = read_poll_timeout(cbqri_readq, reg,
-+				!FIELD_GET(CBQRI_CONTROL_REGISTERS_BUSY_MASK, reg),
-+				10, 1000, false, ctrl->base + reg_offset);
-+	if (ret)
-+		return ret;
-+	if (regp)
-+		*regp = reg;
-+	return 0;
-+}
-+
-+/*
-+ * Perform a capacity allocation control operation on a capacity controller.
-+ * cbm is staged in cc_block_mask and cc_cunits is cleared only after BUSY
-+ * reads 0, since writes to those registers are UNSPECIFIED while an
-+ * operation is in flight. READ_LIMIT overwrites both on success, so
-+ * staging 0 before a read makes a silent firmware no-op visible.
-+ * Caller must hold ctrl->lock.
-+ */
-+static int cbqri_cc_alloc_op(struct cbqri_controller *ctrl, int operation,
-+			     int rcid, u32 at, u64 cbm)
-+{
-+	int reg_offset = CBQRI_CC_ALLOC_CTL_OFF;
-+	int status;
-+	u64 reg;
-+
-+	lockdep_assert_held(&ctrl->lock);
-+
-+	if (cbqri_wait_busy_flag(ctrl, reg_offset, &reg) < 0) {
-+		pr_err_ratelimited("BUSY timeout before starting operation\n");
-+		return -EIO;
-+	}
-+
-+	cbqri_set_cbm(ctrl, cbm);
-+	cbqri_clear_cunits(ctrl);
-+
-+	FIELD_MODIFY(CBQRI_CONTROL_REGISTERS_OP_MASK, &reg, operation);
-+	FIELD_MODIFY(CBQRI_CONTROL_REGISTERS_RCID_MASK, &reg, rcid);
-+
-+	/*
-+	 * CBQRI Access Type (AT): 0=Data, 1=Code. Program AT on controllers
-+	 * that report supports_alloc_at_code. On controllers that don't,
-+	 * AT is reserved-zero and the op acts on both halves.
-+	 */
-+	reg &= ~CBQRI_CONTROL_REGISTERS_AT_MASK;
-+	if (ctrl->cc.supports_alloc_at_code)
-+		reg |= FIELD_PREP(CBQRI_CONTROL_REGISTERS_AT_MASK, at);
-+
-+	writel(lower_32_bits(reg), ctrl->base + reg_offset);
-+
-+	if (cbqri_wait_busy_flag(ctrl, reg_offset, &reg) < 0) {
-+		pr_err_ratelimited("BUSY timeout during operation\n");
-+		return -EIO;
-+	}
-+
-+	status = FIELD_GET(CBQRI_CONTROL_REGISTERS_STATUS_MASK, reg);
-+	if (status != CBQRI_CC_ALLOC_CTL_STATUS_SUCCESS) {
-+		pr_err_ratelimited("operation %d failed: status=%d\n", operation, status);
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * Apply a capacity block mask and verify via CONFIG_LIMIT + READ_LIMIT.
-+ *
-+ * AT-capable controllers with CDP off need a second CONFIG_LIMIT on the
-+ * other AT half (AT is 0=Data or 1=Code, there is no "both halves"
-+ * value). With CDP on, resctrl writes each half separately, so a single
-+ * CONFIG_LIMIT per call is correct.
-+ */
-+int cbqri_apply_cache_config(struct cbqri_controller *ctrl, u32 closid,
-+			     const struct cbqri_cc_config *cfg)
-+{
-+	bool need_at_mirror;
-+	u64 saved_cbm = 0;
-+	int err = 0;
-+	u64 reg;
-+
-+	guard(mutex)(&ctrl->lock);
-+
-+	need_at_mirror = ctrl->cc.supports_alloc_at_code && !cfg->cdp_enabled;
-+
-+	/*
-+	 * Capture the cfg->at half CBM before any write so a partial
-+	 * AT-mirror failure can revert and keep the two halves consistent.
-+	 */
-+	if (need_at_mirror) {
-+		err = cbqri_cc_alloc_op(ctrl, CBQRI_CC_ALLOC_CTL_OP_READ_LIMIT,
-+					closid, cfg->at, 0);
-+		if (err < 0)
-+			return err;
-+		saved_cbm = cbqri_readq(ctrl->base + CBQRI_CC_BLOCK_MASK_OFF);
-+	}
-+
-+	/* Capacity config limit operation for the AT half implied by cfg->at */
-+	err = cbqri_cc_alloc_op(ctrl, CBQRI_CC_ALLOC_CTL_OP_CONFIG_LIMIT,
-+				closid, cfg->at, cfg->cbm);
-+	if (err < 0)
-+		return err;
-+
-+	/*
-+	 * CDP-off mirror: on AT-capable controllers, also program the
-+	 * other AT half with the same mask so the two halves stay in sync.
-+	 */
-+	if (need_at_mirror) {
-+		u32 other = (cfg->at == CBQRI_CONTROL_REGISTERS_AT_CODE) ?
-+			    CBQRI_CONTROL_REGISTERS_AT_DATA :
-+			    CBQRI_CONTROL_REGISTERS_AT_CODE;
-+
-+		err = cbqri_cc_alloc_op(ctrl,
-+					CBQRI_CC_ALLOC_CTL_OP_CONFIG_LIMIT,
-+					closid, other, cfg->cbm);
-+		if (err < 0) {
-+			int rerr;
-+
-+			/*
-+			 * Best-effort revert of the cfg->at half so the two
-+			 * halves stay in sync. A schemata read sees only one
-+			 * half, so silent divergence would otherwise report
-+			 * the new value as if the write had succeeded.
-+			 */
-+			rerr = cbqri_cc_alloc_op(ctrl,
-+						 CBQRI_CC_ALLOC_CTL_OP_CONFIG_LIMIT,
-+						 closid, cfg->at, saved_cbm);
-+			if (rerr < 0)
-+				pr_err_ratelimited("AT-mirror revert failed (err=%d), AT halves diverged\n",
-+						   rerr);
-+			return err;
-+		}
-+	}
-+
-+	/* Read the limit back to verify the block mask landed */
-+	err = cbqri_cc_alloc_op(ctrl, CBQRI_CC_ALLOC_CTL_OP_READ_LIMIT,
-+				closid, cfg->at, 0);
-+	if (err < 0)
-+		return err;
-+
-+	/*
-+	 * Read the capacity block mask and narrow to u32 to match resctrl's CBM
-+	 * width. cbqri_probe_cc() rejects ncblks > 32 so the upper bits are
-+	 * reserved zero.
-+	 */
-+	reg = cbqri_readq(ctrl->base + CBQRI_CC_BLOCK_MASK_OFF);
-+	if (lower_32_bits(reg) != cfg->cbm) {
-+		pr_err_ratelimited("CBM verify mismatch (reg=%llx != cbm=%llx)\n",
-+				   reg, cfg->cbm);
-+		err = -EIO;
-+	}
-+
-+	return err;
-+}
-+
-+/* Read the configured CBM for closid on the AT half via READ_LIMIT. */
-+int cbqri_read_cache_config(struct cbqri_controller *ctrl, u32 closid,
-+			    u32 at, u32 *cbm_out)
-+{
-+	int err;
-+
-+	guard(mutex)(&ctrl->lock);
-+
-+	err = cbqri_cc_alloc_op(ctrl, CBQRI_CC_ALLOC_CTL_OP_READ_LIMIT, closid, at, 0);
-+	if (err)
-+		return err;
-+
-+	/*
-+	 * resctrl exposes the CBM as a u32 and cbqri_probe_cc() rejects
-+	 * ncblks > 32, so the mask fits the low 32-bit word of the
-+	 * cc_block_mask register.
-+	 */
-+	*cbm_out = readl(ctrl->base + CBQRI_CC_BLOCK_MASK_OFF);
-+
-+	return 0;
-+}
-+
-+static int cbqri_probe_feature(struct cbqri_controller *ctrl, int reg_offset,
-+			       int operation, int *status, bool *access_type_supported)
-+{
-+	const u64 active_mask = CBQRI_CONTROL_REGISTERS_OP_MASK |
-+				CBQRI_CONTROL_REGISTERS_AT_MASK |
-+				CBQRI_CONTROL_REGISTERS_RCID_MASK;
-+	u64 reg, saved_reg;
-+	int at, at_status;
-+
-+	/*
-+	 * Default the output to false so the status==0 (feature not
-+	 * implemented) path returns a deterministic value to the caller
-+	 * rather than leaving an uninitialized bool.
-+	 */
-+	*access_type_supported = false;
-+
-+	/*
-+	 * Wait for any operation still in progress to finish. Keep the
-+	 * register value read after that to preserve the WPRI fields.
-+	 */
-+	if (cbqri_wait_busy_flag(ctrl, reg_offset, &saved_reg) < 0) {
-+		pr_err("BUSY timeout before probe operation\n");
-+		return -EIO;
-+	}
-+
-+	/*
-+	 * Execute the requested operation with all active fields
-+	 * (OP/AT/RCID) zeroed except OP itself. The other bits of the
-+	 * low half are WPRI and get carried over from saved_reg.
-+	 */
-+	reg = (saved_reg & ~active_mask) |
-+	      FIELD_PREP(CBQRI_CONTROL_REGISTERS_OP_MASK, operation);
-+	writel(lower_32_bits(reg), ctrl->base + reg_offset);
-+	if (cbqri_wait_busy_flag(ctrl, reg_offset, &reg) < 0) {
-+		pr_err_ratelimited("BUSY timeout during operation\n");
-+		return -EIO;
-+	}
-+
-+	/* Get the operation status */
-+	*status = FIELD_GET(CBQRI_CONTROL_REGISTERS_STATUS_MASK, reg);
-+
-+	/*
-+	 * Check for AT support if the register is implemented
-+	 * (if not, the status value will remain 0)
-+	 */
-+	if (*status != 0) {
-+		/*
-+		 * Re-issue the operation with AT=CODE. A controller that
-+		 * supports AT=CODE completes the operation and keeps the
-+		 * value in the AT field.
-+		 */
-+		reg = (saved_reg & ~active_mask) |
-+		      FIELD_PREP(CBQRI_CONTROL_REGISTERS_OP_MASK, operation) |
-+		      FIELD_PREP(CBQRI_CONTROL_REGISTERS_AT_MASK,
-+				 CBQRI_CONTROL_REGISTERS_AT_CODE);
-+		writel(lower_32_bits(reg), ctrl->base + reg_offset);
-+		if (cbqri_wait_busy_flag(ctrl, reg_offset, &reg) < 0) {
-+			pr_err("BUSY timeout setting AT field\n");
-+			return -EIO;
-+		}
-+
-+		/*
-+		 * A controller without AT=CODE support either reads the
-+		 * AT field back as zero or fails the operation.
-+		 */
-+		at = FIELD_GET(CBQRI_CONTROL_REGISTERS_AT_MASK, reg);
-+		at_status = FIELD_GET(CBQRI_CONTROL_REGISTERS_STATUS_MASK, reg);
-+		if (at == CBQRI_CONTROL_REGISTERS_AT_CODE &&
-+		    at_status == CBQRI_CC_ALLOC_CTL_STATUS_SUCCESS)
-+			*access_type_supported = true;
-+	}
-+
-+	return 0;
-+}
-+
-+static int cbqri_probe_cc(struct cbqri_controller *ctrl)
-+{
-+	int err, status;
-+	int ver_major, ver_minor;
-+	u64 reg;
-+
-+	reg = cbqri_readq(ctrl->base + CBQRI_CC_CAPABILITIES_OFF);
-+	if (reg == 0) {
-+		pr_warn("CC at %pa: cc_capabilities reads 0, skipping\n",
-+			&ctrl->addr);
-+		return -ENODEV;
-+	}
-+
-+	ver_minor = FIELD_GET(CBQRI_CC_CAPABILITIES_VER_MINOR_MASK, reg);
-+	ver_major = FIELD_GET(CBQRI_CC_CAPABILITIES_VER_MAJOR_MASK, reg);
-+	ctrl->cc.ncblks = FIELD_GET(CBQRI_CC_CAPABILITIES_NCBLKS_MASK, reg);
-+
-+	pr_debug("version=%d.%d ncblks=%d cache_level=%u\n",
-+		 ver_major, ver_minor,
-+		 ctrl->cc.ncblks, ctrl->cache.cache_level);
-+
-+	/*
-+	 * The driver programs the v1.0 register layout. A 1.x revision is
-+	 * expected to stay compatible with v1.0. A later major version may
-+	 * not be. 0.x is accepted only for a controller that is known to
-+	 * implement the v1.0 register layout.
-+	 */
-+	if (ver_major > 1 ||
-+	    (ver_major == 0 && !(ctrl->quirks & CBQRI_QUIRK_VER_0_X))) {
-+		pr_warn("CC at %pa reports CBQRI version %d.%d, skipping\n",
-+			&ctrl->addr, ver_major, ver_minor);
-+		return -ENODEV;
-+	}
-+
-+	/*
-+	 * NCBLKS == 0 would divide-by-zero in rdtgroup_cbm_to_size(), which
-+	 * divides the cache size by cbm_len.
-+	 */
-+	if (!ctrl->cc.ncblks) {
-+		pr_warn("CC at %pa has 0 capacity blocks, skipping\n",
-+			&ctrl->addr);
-+		return -ENODEV;
-+	}
-+
-+	/*
-+	 * resctrl represents the capacity bitmask (CBM) as a u32, so a
-+	 * controller with more than 32 capacity blocks cannot be expressed
-+	 * through the schemata interface. Skip it rather than truncate.
-+	 */
-+	if (ctrl->cc.ncblks > 32) {
-+		pr_warn("CC at %pa has ncblks=%u > 32 (resctrl CBM is u32), skipping\n",
-+			&ctrl->addr, ctrl->cc.ncblks);
-+		return -ENODEV;
-+	}
-+
-+	/*
-+	 * On a CUNITS-capable controller, CONFIG_LIMIT also consumes cc_cunits,
-+	 * whose reset value is unspecified. The driver clears it to 0 (no limit)
-+	 * on every CONFIG_LIMIT, so cc_cunits at 0x28 must be within the mapping.
-+	 */
-+	ctrl->cc.cunits = FIELD_GET(CBQRI_CC_CAPABILITIES_CUNITS_MASK, reg);
-+	if (ctrl->cc.cunits && ctrl->size < CBQRI_CC_CUNITS_OFF + 8) {
-+		pr_warn("CC at %pa supports CUNITS but maps only %pa, skipping\n",
-+			&ctrl->addr, &ctrl->size);
-+		return -ENODEV;
-+	}
-+
-+	/* Probe allocation features */
-+	err = cbqri_probe_feature(ctrl, CBQRI_CC_ALLOC_CTL_OFF,
-+				  CBQRI_CC_ALLOC_CTL_OP_READ_LIMIT,
-+				  &status, &ctrl->cc.supports_alloc_at_code);
-+	if (err)
-+		return err;
-+
-+	if (status == CBQRI_CC_ALLOC_CTL_STATUS_SUCCESS)
-+		ctrl->alloc_capable = true;
-+
-+	return 0;
-+}
-+
-+static int cbqri_probe_controller(struct cbqri_controller *ctrl)
-+{
-+	pr_debug("controller info: type=%d addr=%pa size=%pa max-rcid=%u\n",
-+		 ctrl->type, &ctrl->addr, &ctrl->size, ctrl->rcid_count);
-+
-+	if (!ctrl->addr) {
-+		pr_warn("controller has invalid addr=0x0, skipping\n");
-+		return -EINVAL;
-+	}
-+
-+	if (ctrl->size < CBQRI_CTRL_MIN_REG_SPAN) {
-+		pr_warn("controller at %pa: size %pa < minimum 0x%x, skipping\n",
-+			&ctrl->addr, &ctrl->size, CBQRI_CTRL_MIN_REG_SPAN);
-+		return -EINVAL;
-+	}
-+
-+	switch (ctrl->type) {
-+	case CBQRI_CONTROLLER_TYPE_CAPACITY:
-+		return cbqri_probe_cc(ctrl);
-+	default:
-+		pr_err("unknown controller type %d\n", ctrl->type);
-+		return -ENODEV;
-+	}
-+}
-+
-+/**
-+ * riscv_cbqri_register_cc() - register a capacity controller
-+ * @info: registration descriptor. info->type must be CAPACITY. The resctrl
-+ *        glue maps info->cache_level to the L2/L3 resource and uses
-+ *        info->cache_id as the domain id.
-+ *
-+ * The caller resolves the cache level and id from its firmware description.
-+ * Domain membership is resolved per CPU at hotplug, so no cpu mask is stored.
-+ *
-+ * Return: 0 on success or a negative errno on failure.
-+ */
-+int riscv_cbqri_register_cc(const struct cbqri_controller_info *info)
-+{
-+	int err;
-+
-+	if (!info->addr) {
-+		pr_warn("skipping controller with invalid addr=0x0\n");
-+		return -EINVAL;
-+	}
-+
-+	if (info->type != CBQRI_CONTROLLER_TYPE_CAPACITY) {
-+		pr_warn("register_cc called with non-capacity type %u\n",
-+			info->type);
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * SRMCFG encodes RCID in 12 bits. Reject an out-of-range count rather
-+	 * than let FIELD_PREP(SRMCFG_RCID_MASK, closid) truncate it silently.
-+	 */
-+	if (info->rcid_count > FIELD_MAX(SRMCFG_RCID_MASK) + 1) {
-+		pr_warn("CC at %pa has RCID count %u beyond the 12-bit SRMCFG field, skipping\n",
-+			&info->addr, info->rcid_count);
-+		return -EINVAL;
-+	}
-+
-+	struct cbqri_controller *ctrl __free(kfree) =
-+		kzalloc(sizeof(*ctrl), GFP_KERNEL);
-+	if (!ctrl)
-+		return -ENOMEM;
-+
-+	mutex_init(&ctrl->lock);
-+
-+	ctrl->base = info->base;
-+	ctrl->addr = info->addr;
-+	ctrl->size = info->size;
-+	ctrl->type = info->type;
-+	ctrl->rcid_count = info->rcid_count;
-+	ctrl->quirks = info->quirks;
-+	ctrl->cache.cache_id = info->cache_id;
-+	ctrl->cache.cache_level = info->cache_level;
-+
-+	err = cbqri_probe_controller(ctrl);
-+	if (err)
-+		return err;
-+
-+	/*
-+	 * alloc_capable comes from the probe above and rcid_count from the
-+	 * discovery layer. Two RCIDs are the minimum for a useful system.
-+	 * resctrl reserves RCID 0 for the default group, so one RCID has
-+	 * nothing to allocate between, and CDP would halve it to zero.
-+	 * Reject fewer than two.
-+	 */
-+	if (ctrl->alloc_capable && ctrl->rcid_count < 2) {
-+		pr_warn("CC at %pa is alloc-capable but has fewer than 2 RCIDs, skipping\n",
-+			&ctrl->addr);
-+		return -EINVAL;
-+	}
-+
-+	guard(mutex)(&cbqri_controllers_lock);
-+
-+	list_add_tail(&no_free_ptr(ctrl)->list, &cbqri_controllers);
-+
-+	return 0;
-+}
-diff --git a/drivers/resctrl/cbqri_internal.h b/drivers/resctrl/cbqri_internal.h
-new file mode 100644
-index 000000000000..67a0098b055c
---- /dev/null
-+++ b/drivers/resctrl/cbqri_internal.h
-@@ -0,0 +1,115 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef _DRIVERS_RESCTRL_CBQRI_INTERNAL_H
-+#define _DRIVERS_RESCTRL_CBQRI_INTERNAL_H
-+
-+#include <linux/bitfield.h>
-+#include <linux/list.h>
-+#include <linux/mutex.h>
-+#include <linux/riscv_cbqri.h>
-+#include <linux/types.h>
-+
-+/* Capacity Controller (CC) MMIO register offsets. */
-+#define CBQRI_CC_CAPABILITIES_OFF 0
-+#define CBQRI_CC_ALLOC_CTL_OFF   24
-+#define CBQRI_CC_BLOCK_MASK_OFF  32
-+
-+/*
-+ * The block-mask width BMW is the smallest multiple of 64 bits that holds
-+ * NCBLKS, so cc_cunits sits at 32 + BMW/8 bytes. This constant is valid
-+ * only while NCBLKS <= 64. cbqri_probe_cc() rejects ncblks > 32 before it
-+ * reads cc_capabilities.CUNITS, forcing BMW to 64 bits, one 8-byte block
-+ * mask, and cc_cunits at 0x28. Raising that cap above 64 would require
-+ * computing 32 + roundup(ncblks, 64) / 8 instead of a constant.
-+ */
-+#define CBQRI_CC_CUNITS_OFF      40
-+
-+/*
-+ * Highest base register offset (cc_block_mask at 0x20) plus its 8-byte width.
-+ * cbqri_probe_controller() rejects smaller mappings. cc_cunits at 0x28 is
-+ * optional and only required when cc_capabilities.CUNITS is set, which
-+ * cbqri_probe_cc() checks against the mapping size separately.
-+ */
-+#define CBQRI_CTRL_MIN_REG_SPAN  0x28u
-+
-+#define CBQRI_CC_CAPABILITIES_VER_MINOR_MASK  GENMASK_ULL(3, 0)
-+#define CBQRI_CC_CAPABILITIES_VER_MAJOR_MASK  GENMASK_ULL(7, 4)
-+#define CBQRI_CC_CAPABILITIES_NCBLKS_MASK     GENMASK_ULL(23, 8)
-+#define CBQRI_CC_CAPABILITIES_CUNITS_MASK     BIT_ULL(25)
-+
-+/*
-+ * CC control registers are 64-bit, but the CBQRI spec only guarantees
-+ * single-copy atomicity for naturally aligned 4-byte accesses. They are read
-+ * as two 32-bit halves (cbqri_readq) reconstructed into a u64 for field
-+ * extraction, and written via the low 32-bit half, so the driver does not
-+ * depend on native 64-bit MMIO. Keep every field mask GENMASK_ULL so
-+ * FIELD_MODIFY() or ~mask on the reconstructed u64 never zero-extends a
-+ * 32-bit mask and clobbers STATUS/BUSY/WPRI in bits 63:32.
-+ */
-+#define CBQRI_CONTROL_REGISTERS_OP_MASK      GENMASK_ULL(4, 0)
-+#define CBQRI_CONTROL_REGISTERS_AT_MASK      GENMASK_ULL(7, 5)
-+/* CBQRI Access Type (AT) selects the data or code half, used for CDP */
-+#define CBQRI_CONTROL_REGISTERS_AT_DATA      0
-+#define CBQRI_CONTROL_REGISTERS_AT_CODE      1
-+#define CBQRI_CONTROL_REGISTERS_RCID_MASK    GENMASK_ULL(19, 8)
-+#define CBQRI_CONTROL_REGISTERS_STATUS_MASK  GENMASK_ULL(38, 32)
-+#define CBQRI_CONTROL_REGISTERS_BUSY_MASK    GENMASK_ULL(39, 39)
-+
-+#define CBQRI_CC_ALLOC_CTL_OP_CONFIG_LIMIT 1
-+#define CBQRI_CC_ALLOC_CTL_OP_READ_LIMIT   2
-+#define CBQRI_CC_ALLOC_CTL_STATUS_SUCCESS  1
-+
-+/* Capacity Controller hardware capabilities */
-+struct riscv_cbqri_capacity_caps {
-+	u16 ncblks;
-+	bool supports_alloc_at_code;
-+	/* cc_capabilities.CUNITS: controller enforces a capacity-unit limit */
-+	bool cunits;
-+};
-+
-+/**
-+ * struct cbqri_cc_config - desired capacity allocation state for one rcid
-+ * @cbm:         capacity block mask
-+ * @at:          AT half the @cbm applies to (CBQRI_CONTROL_REGISTERS_AT_DATA
-+ *               or CBQRI_CONTROL_REGISTERS_AT_CODE)
-+ * @cdp_enabled: when false and the controller supports AT, mirror @cbm
-+ *               into the other AT half so both stay in sync
-+ */
-+struct cbqri_cc_config {
-+	u64  cbm;
-+	u32  at;
-+	bool cdp_enabled;
-+};
-+
-+struct cbqri_controller {
-+	void __iomem *base;
-+	/* Serializes the multi-register operations on this controller. */
-+	struct mutex lock;
-+
-+	struct riscv_cbqri_capacity_caps cc;
-+
-+	bool alloc_capable;
-+
-+	phys_addr_t addr;
-+	phys_addr_t size;
-+	enum cbqri_controller_type type;
-+	u32 rcid_count;
-+	u32 quirks;
-+
-+	struct list_head list;
-+
-+	struct cache_controller {
-+		u32 cache_level;
-+		/* Cache id used as the resctrl domain id */
-+		u32 cache_id;
-+	} cache;
-+};
-+
-+struct cbqri_controller **cbqri_get_controllers(int *nr);
-+
-+int cbqri_apply_cache_config(struct cbqri_controller *ctrl, u32 closid,
-+			     const struct cbqri_cc_config *cfg);
-+
-+int cbqri_read_cache_config(struct cbqri_controller *ctrl, u32 closid,
-+			    u32 at, u32 *cbm_out);
-+
-+#endif /* _DRIVERS_RESCTRL_CBQRI_INTERNAL_H */
-diff --git a/include/linux/riscv_cbqri.h b/include/linux/riscv_cbqri.h
-new file mode 100644
-index 000000000000..750de66e9f52
---- /dev/null
-+++ b/include/linux/riscv_cbqri.h
-@@ -0,0 +1,55 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Public registration API for the RISC-V Capacity and Bandwidth QoS
-+ * Register Interface (CBQRI) core. Discovery layers call
-+ * riscv_cbqri_register_cc() to hand a capacity controller descriptor to
-+ * the core, which owns all subsequent state.
-+ */
-+#ifndef _LINUX_RISCV_CBQRI_H
-+#define _LINUX_RISCV_CBQRI_H
-+
-+#include <linux/bits.h>
-+#include <linux/errno.h>
-+#include <linux/types.h>
-+
-+enum cbqri_controller_type {
-+	CBQRI_CONTROLLER_TYPE_CAPACITY,
-+};
-+
-+/* The controller reports version 0.x and implements the v1.0 register layout */
-+#define CBQRI_QUIRK_VER_0_X	BIT(0)
-+
-+/**
-+ * struct cbqri_controller_info - registration descriptor
-+ * @addr:        MMIO base address of the controller's register interface
-+ * @size:        size of the MMIO region
-+ * @base:        mapped register block, which the caller keeps mapped for
-+ *               the life of the system
-+ * @type:        controller type (capacity)
-+ * @rcid_count:  number of supported RCIDs
-+ * @cache_id:    cache id used as the resctrl domain id
-+ * @cache_level: cache level (2 or 3) the controller backs
-+ * @quirks:      CBQRI_QUIRK_* flags
-+ */
-+struct cbqri_controller_info {
-+	phys_addr_t			addr;
-+	phys_addr_t			size;
-+	void __iomem			*base;
-+	enum cbqri_controller_type	type;
-+	u32				rcid_count;
-+	u32				cache_id;
-+	u32				cache_level;
-+	u32				quirks;
-+};
-+
-+#if IS_ENABLED(CONFIG_RISCV_CBQRI)
-+int riscv_cbqri_register_cc(const struct cbqri_controller_info *info);
-+#else
-+static inline int
-+riscv_cbqri_register_cc(const struct cbqri_controller_info *info)
-+{
-+	return -ENODEV;
-+}
-+#endif
-+
-+#endif /* _LINUX_RISCV_CBQRI_H */
+Thanks,
+Amélie
 
--- 
-2.43.0
+> +
+> +	/* The LTDC pixel clock mux needs the SYSCFG clock inputs */
+> +	if (!of_property_present(dev->of_node, "clocks"))
+> +		return 0;
+> +
+> +	if (!devm_auxiliary_device_create(dev, "clk", NULL))
+> +		return dev_err_probe(dev, -ENODEV,
+> +				     "failed to register the clock device\n");
+> +
+> +	return 0;
+>   }
+>   
+>   static const struct of_device_id stm32mp2_syscfg_ids[] = {
+> 
 
