@@ -1,76 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294371;
-	b=O9LDoRApfEpIlS02jrNAXZ3kYHEHJ3gqK9EATzOiv6+4oJFIH7G8XDhKiK+mM45lP/8e
-	 ohNzSOnxf2CF8XV0f0+kMQHFdWt3K+kRrBJRz8vV6nVIoRo1l5xwAiokysdiWIAkJV+nh
-	 i9OyfHmY7TFXBAnhOsC2RW/KfFXVKzkdp5xszagech/b/l3gCjGOAnsihBDLHn36fFzNM
-	 GzaKOMYTU4C2cPk7w1IFVGPHrZBtnCgTiWxA+MNw0S2X8ZkGRYrpKc538BPJVjqVIHllb
-	 HyqgSo5OsnZtENeKbh01iCdcPzRrJcFQcQUn39fuZ40xMY2MdhZmJASi8VMnDuWL0Dw==
+	t=1796294374;
+	b=M6i0pyBH0YbBtbwMEUSJJLHQ/3vHseo4m0w9e1gCGDQZx0UkN4a+FAjSYwGRdasS4uaX
+	 qeM49gptg8RC/xnEJ8k45NIaUo7q9KVXPi1cFlBrVYjjhSnB2eNxMZRIAHYCjrSEUqFgX
+	 Jhua9QC/GsH87J1DDAVvj3GjRB728QwEYpfAjWpuHnk3ZCm8iMzBQKK5Q52gxZBhVjYaM
+	 0Jr58x5akpyvXHH7TNW2cX0cQKMsuGIItjzNB1GlEzVT45hDYQLBfp8KkmIACtk1Y5R2m
+	 wVeUW4071oiEBXHR7HwMOUee0A1QnANq6exhSdplbe0wUQDlngMcYzb8QMGjDvW8sxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294371;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=VMY+LLqyQ6PPXjxpkEyeG0vWXFfasZK7ljNeMqRq1t8=;
-	b=0iviBFv293UX0DY4GUuo/0aCUhqiVpVmp8VmNJ7tqvheMd0Xij1tch7MwdpXc058r4nO
-	 i6a2PmIGDfC5pIL05k8+UZZtuvRJPp4Pn9LFl9BeDLlrePiduJyz+Y2lr8L74f0LxTfRC
-	 56EycSuhb/HAiwwnzGL4x3z4S0DCuhCa86f9y7ETZi5A2fmRz0ZyMKWoL2IbtxLplzudA
-	 Uek5rXM/lTtZPQhskHRd6eWD2pB1tYjj6eP77JtPA9If6ddfVyKmJ3uUTa67hUf4CHpul
-	 BCuwHAepwgoEpw9ock/CBBAQTo7IB02baRyXB6FdCIRXlpaAufMy32+u2+6fFExbvuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294374;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rL8i6f9DVZ4DOqTx7LGohGWOjHb8gB3K7zSvbcVRknA=;
+	b=bPtvjxFoOLpg54G+6xsVfK0uMCE7RWwsZlSCKOoLi8wQDNPDE0uosze3hXTm7rRqOIB0
+	 3fVbHMJmp1SLGEKEqYlHLBZhy3/NhgGN0fwuPDm6BsdkLm+CfJlKCGnUA6FI++W04Fy/f
+	 gUdWtHaPc4xD9+UsIbpAwkJHmehA7kcz5/6UFyQmyIhZvkSXiO7zO6cuPUL3w+lJPf4wy
+	 8tX9SBGZGNxVuUeeH+DZzAt7/85s87xoXndgZdjTO/f93EdLPgjyml0XbjnGBBWTkXX3h
+	 +objkGe7CGcyIFx54QP+kfCcBxVPt++ZFCDxCWDulLikkGUmopBtwDT0n8oJ8qL46eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.179
-Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UPdCmt8q;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CDC606A336
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 10:39:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47CDC606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5eabf243d05so5265047e0c.2
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 02:39:31 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49820606A339
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 10:39:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49820606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UPdCmt8q
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso171020895e9.1
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 02:39:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796294372; x=1796899172; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rL8i6f9DVZ4DOqTx7LGohGWOjHb8gB3K7zSvbcVRknA=;
+        b=UPdCmt8qWTlXQxga3nL946HenpdpJCnMFhxOfDrG57FygItaEMHh+YWoJRp2n5c+NC
+         pEl3ZpPBpCoec3wBBkF3cVxrmD4YYX9WMeOm8TwAxRszJnN+S4cFgSLVKPh2dsjNasVm
+         zjL624ea6/LuoUB/Po12kZgmoFXpzZN4vDUP9KQa4gteC41hV6HY4si4bha7GsMT5M8s
+         5lu5F2/hW2jfAo8D9f5aRJMNYMDt+XNxcviVwDlJNpTg7+V3rW1QRlXJIGrapjVZn6Gp
+         EfhEGJ2BW9we1jTFvlN3CiQMIEJnuzLbVTGbEtpzJNxzys3ZFiQlycCg/z9grX0FHtyS
+         u9zw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294370; x=1796899170;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=VMY+LLqyQ6PPXjxpkEyeG0vWXFfasZK7ljNeMqRq1t8=;
-        b=pmWFdIiYVZNuUybl7AO7jJuIXCySm+n7Pt+0xFDl97xY2cJonFpE8RvUqjZwDKo0pu
-         Wa5peWMkq4g2gpaoytm/heTjCDOMbuN0M/MzcZUBhNmFoNPmHB++nugjW2ljLfihGZeO
-         3JKNE0iEJlpIiMQ6PXgzSWot3/M0hBBkUXAUo7cOJEDqtjc710SHY3F8r24zldXlv12u
-         aDPq1p5i5qXOEJqZlJ3hSDGuR+aMt3PRqGwsPqiSFqMziFFtRyJqX9bdhquXsqoU0xTz
-         rdf9TttoGEZoMJHPrtYuxiV23hM2M29HweOtI3o44l5jQ47S/khkZrKsqyN6MySji6JH
-         2Mag==
-X-Forwarded-Encrypted: i=1; AL+hErHVSz4Y0vZdofwlgNzqLP99LTuPXKy8VK+3MufzsJ6RCA4cR81uUpAiD0GVAmcRZeFaTqXZjNdXiCkf@vger.kernel.org
-X-Gm-Message-State: APuU4Z+gWubRpSGFjXjBd1lppi5M7seBnBYBDxHdrXyeTn5W8ojbPYov
-	uOCaTQoRIOjB9zK3ZF/hL+MqU+l1PTm9lNIG33Z3ZwhtL4q0+pxJgg5nBGhqXVIV
-X-Gm-Gg: AZFdTZd+ekDipBoJSD61bKsU/PRP4f/7Nb8Fb13RuFhMy+vpTYkXZCuSkl08PY6c38o
-	WGesIM7GaQ6JChON06x0TogX0sEYZqTPHSuiGqPyugdqqOTu+uIdosw8xPKuUA///Dq134rdHfK
-	Tsjc1RFaL74RjIZmyCgYv0oRCflK++V2/A1q4RRLD2V+8ZUbS7ug+XghAlLmJVDtaO6jN1Nk9wF
-	oAvnRgDzienRPsQNHir7xRmsSSb10kyvsm2mtPMosNy88R+oGT0K5eo+4Kz0L375+N5FXOPrT+9
-	5hI48Ch6/1Ivza973OqTOpaVYB7AxJrt/l1+NxV1+l+HPjNkz+oYRK+XhtCWoYEx8ULPS+Mx8NK
-	FpRy8jCu+KBlVAUO28MPKGKUBweoox7uSYrGiTJ3Re7yruJiLdxyw9XAJ8P+O4jjEfjmE128OaS
-	W6sSYiSldXcEcCXs0mZirpGCEZRteXg5HrIol//Cw8q9S7ATpJ4Ew+o3syYVoPB1HhWMr/iumSh
-	CH6oJ8LLrgm0s7NMCFH3JWhNCQwQ0zkZRBsDpEMiAAn7nXXE2hhL8/y17cgQ5IS15UsXjkHnc17
-	5+mblFmwpAJe/+kwJVxscaCFACuQ7y+o+wUjtDcrlDGJCL2hfhOU4tRqz6jgEZRq6g==
-X-Received: by 2002:a05:6122:4307:b0:5e7:e3f9:1322 with SMTP id 71dfb90a1353d-5ee8aedd40dmr28695843e0c.9.1796294370215;
-        Thu, 03 Dec 2026 02:39:30 -0800 (PST)
-Received: from mail-vs1-f43.google.com (mail-vs1-f43.google.com. [209.85.217.43])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b42f564sm42198075e0c.2.2026.12.03.02.39.29
-        for <devicetree@vger.kernel.org>
+        d=1e100.net; s=20260707; t=1796294372; x=1796899172;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rL8i6f9DVZ4DOqTx7LGohGWOjHb8gB3K7zSvbcVRknA=;
+        b=uunon2puDhVNoZevuPfSsu/ioU/vn4//N0FNBHWn5NSMKfAflZsfGYlGIv5AYzpJb7
+         XN/8uEsmHfJH77ZK3GIuqZQmintqUGsJu16sfW2jp7MqOl7VlGeZEcavh33FKdogzp3U
+         6Fnujmd9i8uiiA1es4ZV2PJlasu9lLpzyQ1eJ1CCtCmT+Dx6EXvlW4RPqiYHyTlKdFNO
+         lCvgV5jtzd3X+wNlBP8UpSobZxuNxJrAmnk/m4SY/H2GrtgC36V8RuFRKBIV74UO+TmK
+         Zm37so3qakc5nrYB+azjHwtbKr+JWCWCgdsKPN9QcJvwl79KMZjAm3MKlMskg7Vf2yrq
+         jmCg==
+X-Forwarded-Encrypted: i=1; AL+hErF3XYJCpGmV0Yb6n1RU/VSJuzdojlaZq1J3WzYlZ2+PwfiERNzjqjeFBZOoD2S2JoSvR9CEw9D91Ywt@vger.kernel.org
+X-Gm-Message-State: APuU4Z96BaKlfMCrhp4UcNP7rmSsCJRrADrTRDUzBoDRIiteq+oQXMxI
+	O3qSf+UAjt3hBuAAd4Tsufl7qq6eD61AzliE3CptcGstrmIOQ92W6iDVl5goKGs2kYM=
+X-Gm-Gg: AZFdTZc2H75WQSvggD+OUlMqDPEPNw+fVBGfA9viKGaKqjIFY54ZVS8ViZF5L2Jw4LY
+	fjE0z4zTYtRRCg6yRrEnxxZH9b7quif/rJ+GZ3Ju23I3h9brZaYmJpDwDHTBiT2bJEQwv0kliR7
+	kuCC4svw8L632yxhjdmdir6nIOEvbW2YYT2WvmaSn3aLXYuGxU0lX8tIminAu+omMr/O7uqE/g3
+	n+4hE8flC4yr3sS9LAiLSqyPh0lgLyamOhHTCZrWZQkB9NlsBHk73MgaRIf7fq/qE/hgyCrPw04
+	J5dWaG4WmtFmmCik03RfeJ/YXrWiTqHSlYogeKRqS/s3DGiqxBpgEWPYCjm0r57mIp6SPa+gVzA
+	zbPR/wa8UTwRHv6mB0HSD4l/F69t7gU/9+I7PpUGECi2dut5vN0zLzodbmMMGcZ9wKGxGKul0/V
+	/fgeBfAt2eVU1L8kGBG7Shv3Pa2NjBetbNBE0TVjlsR2ItF6MlrpZjWljdPDEwXbe/xaM5hKKhK
+	ltJQ3Pf4O3jCYJwQ44UUxYrj3sqlJvl8Uu7jIZ5mx5oKk5xXMSCh1OPsz5rKVDapkLg+QKHNnoq
+	QETnPV/rPW6qyTlZlVhM48dvwS1qBAPQn4nxQnDl25Vjd5uuw+sVTW1jq0/2dC/rLo0eDO6UUHY
+	i/yCf7xZb
+X-Received: by 2002:a05:600c:5246:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bb887fe892mr892634395e9.7.1796294371548;
+        Thu, 03 Dec 2026 02:39:31 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0066657sm52104925e9.11.2026.12.03.02.39.30
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:39:29 -0800 (PST)
-Received: by mail-vs1-f43.google.com with SMTP id ada2fe7eead31-7cc603a168fso5407472137.3
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 02:39:29 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH5XAwRs2csEgew7wobSU8lifCouuaAavtmubgW55dHVKgoY0qYPiwjpDB8ZedSOEu6YGNQYSKoUtPM@vger.kernel.org
-X-Received: by 2002:a05:6102:3f13:b0:7c3:9b8d:5124 with SMTP id
- ada2fe7eead31-7d73957a19amr26778665137.18.1796294369130; Thu, 03 Dec 2026
- 02:39:29 -0800 (PST)
+        Thu, 03 Dec 2026 02:39:31 -0800 (PST)
+Message-ID: <87f9f71a-97f5-4d3d-8e90-c1ac8f579a74@linaro.org>
+Date: Thu, 3 Dec 2026 11:39:29 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,78 +93,100 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261001094041.135697-1-biju.das.jz@bp.renesas.com> <20261001094041.135697-9-biju.das.jz@bp.renesas.com>
-In-Reply-To: <20261001094041.135697-9-biju.das.jz@bp.renesas.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Thu, 3 Dec 2026 11:39:17 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdXbUasAYj7PBNNsnuKU81_XfhJQ=fnDE5VNdqODt3CBiw@mail.gmail.com>
-X-Gm-Features: Aa3M54px8narUjQimABh0s25og4Nhl4c0Qa3U7WcJ8Snomu3AI-zkC8VSc_MjNM
-Message-ID: <CAMuHMdXbUasAYj7PBNNsnuKU81_XfhJQ=fnDE5VNdqODt3CBiw@mail.gmail.com>
-Subject: Re: [PATCH v5 8/9] arm64: dts: renesas: Add DSI overlay for RZ/G3L
- SMARC EVK with ADV7535
-To: Biju <biju.das.au@gmail.com>
-Cc: Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Biju Das <biju.das.jz@bp.renesas.com>, linux-renesas-soc@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Prabhakar Mahadev Lad <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v2 12/20] drm/panel: td043mtea1: Attach DT backlight
+To: "H. Nikolaus Schaller" <hns@goldelico.com>,
+ Linus Walleij <linus.walleij@linaro.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
+ Pavel Machek <pavel@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Mark Brown <broonie@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+ Russell King <linux@armlinux.org.uk>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ Helge Deller <deller@gmx.de>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>, Peter Ujfalusi <peter.ujfalusi@gmail.com>,
+ Jarkko Nikula <jarkko.nikula@bitmer.com>
+Cc: Jessica Zhang <jessica.zhang@oss.qualcomm.com>,
+ linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, linux-sound@vger.kernel.org,
+ linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-pwm@vger.kernel.org, linux-fbdev@vger.kernel.org,
+ letux-kernel@openphoenux.org, kernel@pyra-handheld.com
+References: <cover.1795505160.git.hns@goldelico.com>
+ <163581590b662ebc7a12ccac3cc191b9a3ed4240.1795505160.git.hns@goldelico.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <163581590b662ebc7a12ccac3cc191b9a3ed4240.1795505160.git.hns@goldelico.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Biju,
-
-On Thu, 1 Oct 2026 at 11:40, Biju <biju.das.au@gmail.com> wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
->
-> Add a Device Tree overlay (r9a08g046l48-smarc-dsi-adv7535.dtso) for the
-> RZ/G3L (R9A08G046) SMARC EVK board to support DSI-to-HDMI output via the
-> Analog Devices ADV7535 HDMI transmitter.
->
-> The overlay enables the DSI controller with a 4-lane data path, the
-> display unit (DU/LCDC), HDMI audio and configures the ADV7535 on I2C2.
->
-> Update the Makefile to build the overlay as both a standalone .dtbo and
-> a composite .dtb (base DTB + overlay).
->
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+On 11/24/26 08:25, H. Nikolaus Schaller wrote:
+> Connect the TPO TD043MTEA1 DRM panel to its backlight described in
+> Device Tree by calling drm_panel_of_backlight() during probe. Without
+> this association, the panel does not control the DT backlight.
+> 
+> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
 > ---
-> v4->v5:
->  * No change.
-> v3->v4:
->  * Updated commit description.
->  * Updated license header.
->  * Added HDMI audio support.
-
-Thanks for the update!
-
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc-dsi-adv7535.dtso
-> @@ -0,0 +1,138 @@
-
-> +&ssi2 {
-> +       clocks = <&cpg CPG_MOD R9A08G046_SSI2_PCLK2>,
-> +                <&cpg CPG_MOD R9A08G046_SSI2_PCLK_SFR>,
-> +                <&versa3 2>, <&versa3 3>;
-> +       pinctrl-0 = <&ssi2_pins>;
-
-I think this also needs <&audio_clk_pins>?
-However, with the default configuration (SW_SD2_EN == 0) these pins
-are already configured by ssi0, so adding it here too would lead to
-a conflict.  So I guess it's fine for now.
-
-> +       pinctrl-names = "default";
+> 
+> Notes:
+>      Changes against V1:
+>      - Explain the DT backlight lookup performed by drm_panel_of_backlight().
+>        Commit-message review assisted by ChatGPT; code unchanged.
+> 
+>   drivers/gpu/drm/panel/panel-tpo-td043mtea1.c | 4 ++++
+>   1 file changed, 4 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c b/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c
+> index b18af526b54c5..cb2fa393591c8 100644
+> --- a/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c
+> +++ b/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c
+> @@ -450,6 +450,10 @@ static int td043mtea1_probe(struct spi_device *spi)
+>   		return ret;
+>   	}
+>   
+> +	ret = drm_panel_of_backlight(&lcd->panel);
+> +	if (ret)
+> +		return ret;
 > +
-> +       status = "okay";
+>   	ret = sysfs_create_group(&spi->dev.kobj, &td043mtea1_attr_group);
+>   	if (ret < 0) {
+>   		dev_err(&spi->dev, "failed to create sysfs files\n");
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-i.e. will queue in renesas-devel for v7.5.
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-Gr{oetje,eeting}s,
-
-                        Geert
-
--- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+Thanks,
+Neil
