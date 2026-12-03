@@ -1,64 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269745;
-	b=mzjeeGJzvwx3kGp6Fua+McLPQT70mJ4vSmCKHoI00yjI3YtLJKAnpQOG3jxG5W8C0T9j
-	 xY19b9b6PLblChdh3aTZfbkRTWbVr+LcWZNZdStyaxeBXk+uWaex+dfJYBPbaAuQxk/PG
-	 1DbJ5tq8LS+K5/CDmaNJtYSIfhBNxKlx15nIUavcQ+6nY7UN9kZ+RAYLmcv+mkkSbQH7X
-	 WpMmTkkd9/QtBME9CFWVMoDkqTtbAMi47qIQOdDJepgG7GFWMlHQC+PPSWWxHu3YYU49b
-	 uHfhPAFt68xg2TBQtWUBXqlS5BDkJ5PWT7hvSQRzJnJG6a+It0Gjh5EjB4fydq2HSDw==
+	t=1796269748;
+	b=vekygGkWAvo37/iOWyTxus+wTy01bgcJOR/+lexFgXZfbH9Qj+L/9u4acnpo8cudDibE
+	 2ECn127vzE7q+Ne623vRPKhuLqXswI48GkkZx3oS/331Chi5LzQ86qFNFc1qfIFP+hM1z
+	 UJZSu2tTEdxUOmtrQUBUs3D9yhuS+eMKQ9at6yevOv0beAYRz7VBndxpNgirXqkdZ3VbF
+	 cT4gVjDLgTxk16ltp7oBLGh6uvjc8lHe1NicbGbN2PcxVj6985V1rBhY/7CDFzdiehJqf
+	 qUv92BsndB82ui9ga/ux1tcymtT7nBzFcRi+5iir7Vwdmc67K3Zm30q8LP5DczAKoBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269745;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269748;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=6zsTjnenH+6zk+w1I200qpkC3MLwcm48Jjfh+a0969w=;
-	b=YJ7lDd4NS4EvwFtgs+9FCzWJ9c6CR4oQSzRXGn3CZ5o4x30a/70IfEEO5DoP/FH/AlMa
-	 Vl4Gs8mgYPlP+Ba11AGWCxheAnIPNBsAKzR5RWxVwcR4q+fR5ee5t+Ks+czFfzSKmnATt
-	 k88dd6mD3WcT5Y/ZBxCNGO7ZVjxlM8WvqW/epRLI80/YZZ1ilnMMWxiMoQNmbxv1pOEfv
-	 vQyuZxDPHdVtjSGMnW04klsMaNUYsivY+CuQ8FNuz+ymtFa1dI32F0JBUy9GMOm/qeVdZ
-	 uyON8iK0MGblEC7rN88y2xUUcdZBoq7a8tLyYJqXa+2vURNrXXwggHv6J1FbNnhYs9Q==
+	bh=Ru70qgn+1RvKYAgZHHneQ82dADZGxE1Gqb7ndbaAMSM=;
+	b=wsTxz2YZazoRyJ+OZcs8qEtnDbbedtwFz454JMbQ9/7/N5X9GaewhglXNSD3BaNhWVib
+	 5Ev1zz8LqLm5ul9zl3UyiLctJJ0GuwUDIirEDc5Z8a8i750QvJsGXo0cXn6bo3CYbSgnC
+	 m2esEcqnPXR/QQcdzYSdgOtT8MPZD4R2SB9XJs6uTT0gzAfqIQhDy50oHU3s0OczOdG0o
+	 PjwbTXF6UOqGqbWtPD3K2mdUYt4vfq4ncOqGNSGH2lnfHVDoDRo5pUKXGQYLeivGDdQ/M
+	 Dxqn/BEdgB5em/LbGA/Pf5ytAP7XNT/78hPg7DTG4axDzr87YXN0hTVKRZ8AL1KLm0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MTYNcj/i";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnuFm66V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF266606A687;
-	Thu,  3 Dec 2026 03:49:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFC9A606A336;
+	Thu,  3 Dec 2026 03:49:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MTYNcj/i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6BB41F00896;
-	Thu,  3 Dec 2026 03:49:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnuFm66V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2F131F008A0;
+	Thu,  3 Dec 2026 03:49:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269745;
-	bh=6zsTjnenH+6zk+w1I200qpkC3MLwcm48Jjfh+a0969w=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=MTYNcj/ioj4vAOcdLzu1HJaDsorm1PfFN82sMEDgDaL+6h/fB7/0SVR9VdNNfKoas
-	 IzYEPvizEpstjBDIeeul9dEc5vu9pW2J5X8v7T4WRGZt9geN9rXxGIg2mapTRuuLXP
-	 7HjOGTEWjloWnzcOI063GPZxWOniQelpnPavD/wZfGuIaqokmJ2q14O6uL7uTt5HdG
-	 46Cn9CfH/qUezw9XKRm297APZEBwWIPhfaKAGXYkWeYk5oIDqwJaUfQ6y9C8/oRnyQ
-	 +3Gbxzvx+Z2TQJN6Ep7J2/piKv5W/aAMYZ9lHlDLm3h4KdzIwzXvspKO5Jg1mRStbx
-	 MdP6Aea4DZqBQ==
+	s=k20260515; t=1796269747;
+	bh=Ru70qgn+1RvKYAgZHHneQ82dADZGxE1Gqb7ndbaAMSM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EnuFm66VgO3EytyJMrqhvWT4lWzuHRn0jB0zXC7P0LuqW0Zcy5oCkP77P/U5h68yW
+	 U6iB/YvBql1vs2/EnrxXyQcOOwEtybchD0ycMTACe3JiKg8eN1RpxboXKeGe/JCLC6
+	 gYWO/LHuU9G7iyN4gSWBi1rCvhdVGHTNNUGRRwhQ2odA89eNrjwhUa/NW1alMRMrqp
+	 kjh3DqJjQ/vh/ovlNa34ZWJgMNV77qz1WekFTwzXylsO2W0p59kobawZhwvqk6MVjV
+	 PY+2IJ2Py+Er+FpUOnrObzpzA8vwCMfixfBnd4xL53IgFJqCzahpIEclPq30ZUtFQQ
+	 Hoek/1uf5gGdA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Mathieu Poirier <mathieu.poirier@linaro.org>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Andy Gross <agross@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org,
+	Nabige Aala <nabige.aala@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	Richard Acayan <mailingradian@gmail.com>
-Subject: Re: (subset) [PATCH v3 0/9] ADSP for SDM670 and sound on Google Pixel 3a
-Date: Wed,  2 Dec 2026 21:48:34 -0600
-Message-ID: <179626972528.564856.17295088640908413753.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: mahua-crd: Enable DisplayPort
+Date: Wed,  2 Dec 2026 21:48:36 -0600
+Message-ID: <179626972595.564856.2273967404711774065.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261107022453.159341-1-mailingradian@gmail.com>
-References: <20261107022453.159341-1-mailingradian@gmail.com>
+In-Reply-To: <20261109-mahua-dp-v1-1-c1fdfb8eedb5@oss.qualcomm.com>
+References: <20261109-mahua-dp-v1-1-c1fdfb8eedb5@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,35 +69,16 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 06 Nov 2026 21:24:44 -0500, Richard Acayan wrote:
-> This series adds a user for the SDM660 sound support code [1]. It also
-> adds the ADSP remoteproc for SDM670.
-> 
-> [1] https://lore.kernel.org/r/20260730174353.108023-1-mailingradian@gmail.com
-> 
-> Changes since v2 (https://lore.kernel.org/r/20261003175659.23536-1-mailingradian@gmail.com):
-> - stop using fallback compatible and add lcx power domain (3-5/9)
-> - move lpass codec bclk from sdm670-google-common.dtsi to sdm670.dtsi
->   (5/9, 9/9)
-> - reformat q6dsp dts (5/9)
-> - set flags for codec interrupts (7/9)
-> - move "qcom,..." properties to board dtsi (7/9, 9/9)
-> - add review tags (6/9)
-> 
-> [...]
+On Mon, 09 Nov 2026 21:20:00 +0530, Nabige Aala wrote:
+> Mahua CRD uses the same DisplayPort configuration as Glymur CRD.
+> Enable the two DisplayPort controllers associated with the
+> Type-C ports and define the supported link frequencies for
+> their outputs.
 
 Applied, thanks!
 
-[5/9] arm64: dts: qcom: sdm670: add adsp
-      commit: 2334f8419168336614b03c2279639614e5e94fb1
-[6/9] arm64: dts: qcom: sdm670-google: enable adsp
-      commit: 25e3e24ae3b02e1543981474a3387a987bdd0687
-[7/9] arm64: dts: qcom: pm660l: add analog audio codec
-      commit: ea7d19685166c74b08e1a990ad63f1c2eb18eef8
-[8/9] arm64: dts: qcom: sdm670: add digital audio codec
-      commit: f1c870040c17eaf67b34243c1b4863feee02bb60
-[9/9] arm64: dts: qcom: sdm670-google: add sound card
-      commit: 32cc7f38df582e528796de641753e001be75d880
+[1/1] arm64: dts: qcom: mahua-crd: Enable DisplayPort
+      commit: a1f14615c352cc3bc7ada4ecf49d91c9538a443e
 
 Best regards,
 -- 
