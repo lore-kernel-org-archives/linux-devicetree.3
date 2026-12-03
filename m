@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323764;
-	b=D7dlROa/n50S/2L8Kx6tWaLeyl5EeAfN1BeShaeqQTbFr+kZ7SLliQ1JRdfV9pmxA9aL
-	 NWXVLWBd3kzl7oLD6GNMvmECpSZ34WYGbCgQoSAmf+bsStEVQOX+yQmo3tIq5i0UUiKcy
-	 t41J+oiUuM9MACsTpuBni3zNHQeSxV5Fr78PrCU466edZV/uorz17rtEHkEx5HJbUvjiS
-	 5Q54fv6RWUsLyamYeWpCDloHGgL7+n/hz15TAb07b5zhYKoe/J66gV0RcEF2p4TIdaVzg
-	 b0YzhEpQ4Nuy7UuSncsM3FVg+hhjjmHrisyKjQz4dOY01pNISA8abmPFsIYgcVHgkQQ==
+	t=1796323811;
+	b=PoCJVezLYJzawITU5vVFPNfxYqPBkV51Uo1SR+qw2VG7g5Aoqy8AAlzOJx6h0/k5I5td
+	 7DOVoWRDZihoGNWryvUS8X8h9VD79uJ2K33zJ9bkpcMMl9FNqaggP/J70r9UWw25OoEOS
+	 Zx1a+/GRqR+b9f//J0Tg8agbTA8lgF4gqGA7MFY+kDMT3cwTlkbuxxdb1N4tMyFDh0tBA
+	 bFRVPHtg7Is3LhmT6Wa20BrzV1PRlTMRfYPTDRt1ajJTr4inY2YFUS8KX2a6Z4MAeC1pt
+	 Pnc6IoLixnfVpi/RPBGmfC3CMRSkmNfG9p9HrJn6jEf/ryamSjMlbSiGDxwHrWWbHWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323764;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=7BtfB6sFaMgPDESeaMQ6+JfGFqj0Gu4ta+XnyCY2bfo=;
-	b=tM7j+nfGgqSe8Y9i0rLgvcekdCoMUoAiDmKTMYutLSWAag28MWrlKnBCnplvRD+3ARV8
-	 LP18ScuCvQx2jikZgP6C6rSdTysKDdlIVy7ovOdGkr+npIWl0tyPR12Ato+NPMv+X78St
-	 sXnCLUqVs1lawGo8aAHE5q9CLmincF1Q54cY1v14a/vX4TRXrf8TjmPZSCC+y5OK4km/9
-	 X4TiBf2NNEiPvNZCS3ScszNrkO0Wb0L0AO1x7Pi03AM2p2a94KTDXTo2NyfvAYhZRik0U
-	 1l7s3OylgwQcFACVM77ctp9FQz4uSLJ/2zs0fxxIza9PQkrHNOi5uT8r8+eNQmLlFxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323811;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=1VG6bDw953lcs7F2DMqbcJL5Sw5kjOOYQ2UV1Y8p5qE=;
+	b=ijspoYreIDgffl8xW4l6hppiso3kDW0oNH9i0N3evH0trRs3paVCg1B2s7h1Jmjjsspk
+	 fr9n00ckSAEcJkZ9n4z9pVg0uD7YNMFprYgLRbkW9vRbqZwaJL6Q6jmBK2Lwk3uAzVow7
+	 ZWn5JssmiWjkcXU5qWe/ZTdw6qpkuVsQHb+W5bzLaTy/b26rxQIPUnVseYJF31JyihjXC
+	 Z5Uno+N3t0hZn2E0kaGo3NWBS4eq8qifBMD+p00v5KNqKIhbD75q/kxnu2ISyS3ACfh8k
+	 1NpLPqmjfQvZqcUB8dFGC/51wDNFGGtAI7yiMk+O3HFCDhTgVNJjWrC7xv1OK/IxDKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="bpz/t6ZU";
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsQWTZ7p;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC7A606A32D
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 18:49:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCC7A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D21D606A322;
+	Thu,  3 Dec 2026 18:50:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bpz/t6ZU
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso210717f8f.0
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 10:49:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796323762; x=1796928562; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7BtfB6sFaMgPDESeaMQ6+JfGFqj0Gu4ta+XnyCY2bfo=;
-        b=bpz/t6ZUOnOlk3ptdO6XPuSWtqjN/XFIY4wswMq3YvVvBPN1yDbxIB3j0IFtNOZic3
-         ChQF6N0tDXHfOs3r4ncU9HD6oYJdjzOOz+nqWvWCYaV7QYxBFy4WnkEsfoYFYbeiNmoY
-         iOxMvG035C/NU4NZUP6pcV/7Q/XblDj9cgKkTmQRUuLDHc5PAp8NNSYo8Gf/VVng4NET
-         CZ513qlt3J9lbI9kBqpMOfxfQOZkToMs48P5zxW1/OAgJ7TFMxXZt6l/6dPBx9T8WjTH
-         vOQn5frJAuM9XSyDQRPrE47rc/ERgh7pI4ftB377vGAcR7c1R5qIztnScfgSn3RvT+Bz
-         aOUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796323762; x=1796928562;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7BtfB6sFaMgPDESeaMQ6+JfGFqj0Gu4ta+XnyCY2bfo=;
-        b=MUVq4CEM7OlLkXDsDBEZ2r73j+eO/aT/iU0S+8SSz3ZUEL+yHmwxz6pmHTJjQ15UI/
-         w/G8kzxys3FYO0F1azD28a6ouAwFfaA6XN0Mppah01mCUCshKLAJVc13eu0YkzXmYO6p
-         +1jOYFxHwdx1ciJILk6qlJIFbot9XzNRYRF4OiOFbQZPFmysGCvMtMMPtW52ysMEHvpT
-         mMArjRnklAQlUTbYJied8TOo65kNmdOQ3HK/DUOvETu91Lcoe8gfDa2ha6xELU+qg+aA
-         dpcyxVHXHCa69Wx3kBely89az/5jdjrv+koM2Ey6sVLr02FlUGhFzCuRdl0SRa86Nk0r
-         2ngQ==
-X-Forwarded-Encrypted: i=1; AL+hErHM2stXQyzfR+eCEAR2urXzHRChqYkI/egtfjXoQbAbKpljd2ayH1udYJV6o90zgeeZTy98Cc+I5jgM@vger.kernel.org
-X-Gm-Message-State: APuU4Z/3iMME9s9nYTgg45OqL1m9irRXgw5Xrz7XzY13i2/IeasREHYk
-	NoiA+6RqGBxohSjSToth4WnkaF5WhJ4evJOufbDY5eytANxyVGq8qX33FUak1cV3Kfc=
-X-Gm-Gg: AZFdTZda/0aSkyCn6+z7u7g/nJ82a5vfm24pbzHZnnP9Wqvmja+VzwGkx4wenWFmkQ9
-	hGXe6E0DZxVeafGsSiX9KjcxlKeFXkrBFlee4UXoaeI+uwGPxJVQsudVyUpLXGMY3ejSgCeEvxh
-	1tuvYYb8F4nc60aUlsgvoHAPlPphIxnWS5P/hREU+S6ydxzfmuNYMybQ4HD5clO7gQoWE7FzcUo
-	RnNyEA9rakTkeHFaFeOibnH+wEliQuyKv5pCsrhYw0Luj763g8CQGVIyrDVhSFzwwycwoGV+KZI
-	w9b9/tlAsnRa/ERZ7A4jjnyaoeK1/2HyUMfJ0Pl+oSCZezb1L+Tii/v4ARUf2Lht2jArmCzv03U
-	8NzK3H4cm4nbHkZ+/HssamKniWu3cPOETKNFidKI8CKSkQ8m3JSLC+Hfvojehusv5KgDaSlpKeU
-	BDk/i3N0OO1hMFXnZKUU+5OO9Em2tzTDrFU2ZyR1wrsVgjGZYmb/AxrH+8laSL8bsBRD1DWjIbB
-	H/nfT6H9i1/WKpIl2wGQP7LG4dkdkolNTFNJFPVb+tWs+vKMiPgbSBrq29DYAp0QsVQWpNZa9Rf
-	9O7EpAdg0TvohkM6KGk40FAjAiWbJgpberExr7orJeMf+ireQ2qeo6zFBfb3HU433Tnj0GGQlp3
-	xc2955+Zb
-X-Received: by 2002:a05:6000:45c7:b0:49d:7da6:7d4a with SMTP id ffacd0b85a97d-4abb3956500mr56552185f8f.34.1796323761998;
-        Thu, 03 Dec 2026 10:49:21 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08a6fsm800452f8f.56.2026.12.03.10.49.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 10:49:21 -0800 (PST)
-Message-ID: <6ffb6ebb-dd57-4ff1-bb02-f4ac2ea08878@linaro.org>
-Date: Thu, 3 Dec 2026 19:49:19 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsQWTZ7p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13FFD1F000C1;
+	Thu,  3 Dec 2026 18:50:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796323811;
+	bh=1VG6bDw953lcs7F2DMqbcJL5Sw5kjOOYQ2UV1Y8p5qE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MsQWTZ7p1KcJgp72o1ZPTr0Sffek7qmiq+9lRAzmRl6VvYq6S/4lRoJ256AvUblW4
+	 +Cw+mP0OJUTT58P/Eax0OYiSR7N4Yv/PVC0x9sEFdEQlurE2Io4M86cKwVGfSPawcR
+	 xuVVa6pxhEca+z5UCUsVEE8UhFYV0a1Jw2QJnOBzGQhSiE25jMJ4uACL71cdHmE6kF
+	 hxocZbf6jNeh3lHx1nUEurieiBP/piPV5S1fksUq/B/kdtNGTTfZ76BYgVQ2iuleZE
+	 rFVtoiuY+Lp2xhAFWfCb2yXJ9RRpXh9ew2LrvShLMIuehVb+Q+a3IyQZ+zwuRzGeLy
+	 jFIANiaaAfa1g==
+Message-ID: <sashiko-outbox-248426@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 2/5] clk: stm32: Add STM32MP25 SYSCFG clock driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gabriel Fernandez" <gabriel.fernandez@foss.st.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-ups_mp25_clk_syscfg-v6-2-76d65d1b811d@foss.st.com>
+References: <20261203-ups_mp25_clk_syscfg-v6-0-76d65d1b811d@foss.st.com>
+ <20261203-ups_mp25_clk_syscfg-v6-2-76d65d1b811d@foss.st.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 18:50:10 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,94 +59,92 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v6 02/13] dt-bindings: soc: amlogic: meson-gx-hhi-sysctrl:
- Add #phy-cells
-To: Krzysztof Kozlowski <krzk@kernel.org>,
- Ronald Claveau <linux-kernel-dev@aliel.fr>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
- dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
-References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
- <20261201-meson-drm-create-hdmitx-phy-v6-2-5ccdf57a6cf5@aliel.fr>
- <20261202-nostalgic-cherry-caiman-e0b82e@quoll>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261202-nostalgic-cherry-caiman-e0b82e@quoll>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 12/2/26 15:25, Krzysztof Kozlowski wrote:
-> On Tue, Dec 01, 2026 at 09:12:50PM +0100, Ronald Claveau wrote:
->> The HDMI TX PHY found on GXBB, GXL, GXM and G12A SoCs is controlled
->> through registers of the HHI system controller and has no resources of
->> its own. Instead of describing it as a child node, let the HHI system
->> controller act as the PHY provider, so that the HDMI TX controller can
->> reference it with "phys = <&sysctrl>". The PHY itself is instantiated
->> by the meson-gx-hhi-sysctrl driver as an auxiliary device.
->>
->> Add the "#phy-cells" property (const 0) and forbid it for the other
->> system controller variants. Add it to the example.
->>
->> The HDMI TX PHY registers differ between SoC families, so the driver
->> needs to know which family it is running on. Add SoC-specific
->> compatibles (amlogic,meson-gxbb-hhi-sysctrl, amlogic,meson-gxl-hhi-sysctrl,
->> amlogic,meson-g12a-hhi-sysctrl) to select the PHY variant.
->>
->> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
->> ---
->>   .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml       | 17 +++++++++++++++++
->>   1 file changed, 17 insertions(+)
-> 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] clk: stm32: missing suspend/resume restore of
+  SYSCFG_DISPLAYCLKCR mux
+- [Low] clk: stm32: COMMON_CLK_STM32MP25_SYSCFG selects MFD_SYSCON
+  without HAS_IOMEM
+--
 
-I disagree, this is messed-up, you can have the top HHI exposing the HDMI
-phy and have a subnode for the DSI PHY, and there's a CSI PHY which is also
-present in this pile of registers.
+commit b998b05003228e1283da98abd68d8d8cfb63685e
+Author: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
 
-So either we move to `#phy-cells = <1>` and a single driver can register all the
-PHYs and we also register the DSI phy to the subnode and mark it as deprecated,
-or we add the HDMI phy as subnode like the DSI phy.
+clk: stm32: Add STM32MP25 SYSCFG clock driver
 
-Neil
+This commit adds an auxiliary clock driver for the STM32MP25 SYSCFG
+DISPLAYCLKCR mux, which selects the LTDC pixel clock source among the
+DSI, LVDS, and LTDC kernel clocks.
 
-> 
-> Best regards,
-> Krzysztof
+> diff --git a/drivers/clk/stm32/Kconfig b/drivers/clk/stm32/Kconfig
+> index 5dbd75cde6575..18289816f030a 100644
+> --- a/drivers/clk/stm32/Kconfig
+> +++ b/drivers/clk/stm32/Kconfig
+> @@ -39,5 +39,18 @@ config COMMON_CLK_STM32MP257
+>  	help
+>  	  Support for stm32mp25x SoC family clocks.
+> =20
+> +config COMMON_CLK_STM32MP25_SYSCFG
+> +	tristate "Clock driver for stm32mp25x SYSCFG clocks"
+> +	depends on COMMON_CLK_STM32MP257
+> +	depends on SOC_STM32MP2 || COMPILE_TEST
+> +	select AUXILIARY_BUS
+> +	select MFD_SYSCON
+> +	default COMMON_CLK_STM32MP257
 
+[Severity: Low]
+Can selecting MFD_SYSCON here produce unmet dependency warnings and build
+failures under COMPILE_TEST?
+
+MFD_SYSCON depends on HAS_IOMEM, which neither COMMON_CLK_STM32MP25_SYSCFG
+nor its dependencies require.  With COMPILE_TEST=3Dy on a !HAS_IOMEM
+architecture such as ARCH=3Dum, selecting MFD_SYSCON builds
+drivers/mfd/syscon.c and fails to link on of_iomap() and iounmap().
+
+Adding "depends on HAS_IOMEM" would prevent this.
+
+> diff --git a/drivers/clk/stm32/clk-stm32mp25-syscfg.c b/drivers/clk/stm32=
+/clk-stm32mp25-syscfg.c
+> new file mode 100644
+> index 0000000000000..c7e840fb2d951
+> --- /dev/null
+> +++ b/drivers/clk/stm32/clk-stm32mp25-syscfg.c
+> @@ -0,0 +1,127 @@
+
+[ ... ]
+
+> +static const struct clk_ops stm32mp25_syscfg_mux_ops =3D {
+> +	.get_parent =3D stm32mp25_syscfg_mux_get_parent,
+> +	.set_parent =3D stm32mp25_syscfg_mux_set_parent,
+> +	.determine_rate =3D clk_hw_determine_rate_no_reparent,
+> +};
+
+[ ... ]
+
+> +static struct auxiliary_driver stm32mp25_syscfg_clk_driver =3D {
+> +	.probe =3D stm32mp25_syscfg_clk_probe,
+> +	.id_table =3D stm32mp25_syscfg_clk_ids,
+> +};
+
+[Severity: Medium]
+Does SYSCFG_DISPLAYCLKCR need to be saved and restored across system
+suspend/resume?
+
+Other STM32MP25 drivers sharing the same st,stm32mp25-syscfg syscon, such
+as stm32_omm_resume() and stm32_dwmac_resume(), explicitly reprogram their
+SYSCFG registers on resume because they are lost in low-power suspend
+states like Standby.
+
+Without PM sleep callbacks on stm32mp25_syscfg_clk_driver (or
+save_context/restore_context in stm32mp25_syscfg_mux_ops), Standby leaves
+SYSCFG_DISPLAYCLKCR at its LVDS reset value while the clock framework
+still caches the previous parent.
+
+Because ltdc_resume() only calls clk_prepare_enable() and
+clk_core_set_parent_nolock() skips reprogramming when the cached parent
+matches, LTDC RGB (DPI) or DSI display output fails after resume.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-ups_mp25_c=
+lk_syscfg-v6-0-76d65d1b811d@foss.st.com?part=3D2
