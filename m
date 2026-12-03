@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.59
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325193;
-	b=W38WfEoYjN94DfQt4Y/p5f3RodVDZT5Dcvho7v/qJHDz9k67IY37t9JD2JJJgBNG229+
-	 pOoeSQ9SpKqnjFgDi4KNBhg42TRx2esHMU0Dcdv2VzXfy8bQpueBlJwEZzK8pI6GsbS9c
-	 L7loHifoC5aKITft2XkQNZ5iNwKgzf4s/PMjFwfyTWdGTC/j4hvvYtAHL4OyPZKOG95yY
-	 kr80YDqzGgi3lLkqH7pONhwcFZDZbjn2ovf6bj0/9bTuPEzhLv9sIirzOIKuvmInHw2px
-	 9otVBP9vl4anJDPXtD9BnjCewJMYJ/cjdjSJCmRn3YFaTbhlONTZTm9LxY7XLRqP1zg==
+	t=1796325279;
+	b=xw46dyk/t8dZCQEVZmDF1e+bCX0zRBgvxis52EHm5HtwrjM6zlXCoYi8eYYVkMqcJVAS
+	 Vm37zmEv8iUOp1folu26hmeeXbq0tavOpcxNeA+KI0a7XvFRbLXxEm+ZGlcboF5EPkcVI
+	 MT1bLs0CWImqSdkQ/07Dw1ZwpG2AKbI3Ye7VvnZ0Orr6yDlSug7MDUEJwijzCpc7Jf6R0
+	 GZgMbtlfhANP4nzQJ3lgMIvIjoJLOFwu48mNb0dKRgYQ2V6CySmPec4T4K0R9/8NiK/Gs
+	 NnUD5OWy9hxb2vgnCx2jFNad6cZh3XK/6ISpXn/sHjhVJmxpH4nrTNFYPRyO+n4HcmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325193;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325279;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=42wTZ5fraF+lQQJX0i1wVd2x0DneMBQXw8tnuSci45I=;
-	b=0VRbvechAHE5ZGPZ8WUy62Xh2iEp8BtuN7et5UWVVYGU7uToOr2WmKxK4cj6oUb2Q5t1
-	 Oy2xH2l2NmNafAfOCD3Pc7gRDhnN0ewT2j79hrfzwiMZW77TnrtsYMyY17uuP0//wJO8H
-	 YE6c5/SaUADZkYWtXlYRDp7Jt344oomQSjzv31MOilGZkkHM05KqQ2KmmI7nxkWWwOCQL
-	 9xEfn0A1/rr9KgjAvWrLnj1w8DtRTlHwXAwnc4tX4FhP0B7VGLJR66d+9db55jz3vH+hl
-	 qq2+pOhBgZm7jelQ9H08ppnjmxj/okHEvsfVkSuzUjqqSQW+3zzaUoeeffyKX99U7Mg==
+	bh=Lnd7QN9Zj3RDSO6mbT+egxzU8QOdkAeG65Ic2mFO40Q=;
+	b=IFVlSHO+d5/Ujs6wQUompL3yrbfE4syHWayvfYRsCn6EG8Hp36RkwboBIoXlxMoVfeQY
+	 izRUsX20YP3sWAHxSSkJyVaP+/hwJXRGE8dQeLEXujqHC2FgfcDpARpfSsdPyc9AqOPbd
+	 QKCS+VWVMnUqFO456UC3J9hr3f+4EFDiWu0MFSyU+0tO1z6KuGJaN+upqTZJizmymTIpi
+	 jL4YZhpujgviUdWa5IvhGnTkkVfUYRT6aYcS8dafMW4qkuymUmPN9scKeeSXY2nSG7jiH
+	 14jyJAVQWifsb5Cpy3zYxHayCwLyQSGeXAQX+v+rq4lWYJoLdNiLu8ObxqBFeoO8k/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nura.eco;
 	spf=pass smtp.mailfrom=nura.eco;
-	dkim=pass header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=l8yfO9us;
-	arc=none smtp.remote-ip=95.215.58.83
-Received: from mta1.migadu.com (out-83.mta1.migadu.com [95.215.58.83])
+	dkim=pass header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=2ttw2bYk;
+	arc=none smtp.remote-ip=91.218.175.59
+Received: from mta0.migadu.com (out-59.mta0.migadu.com [91.218.175.59])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC88606A32D
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 19:13:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFC88606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A90606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 19:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A90606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nura.eco
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nura.eco
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=l8yfO9us
+	dkim=pass (2048-bit key, unprotected) header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=2ttw2bYk
 X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/u95vgmYtqJAsWw49KWpMYHFY0dRLZ8JoyvtZjA3zIE=;
+DKIM-Signature: a=rsa-sha256; bh=Tzj2xtrnv28lfalKR5Hx4OCow1sObGbZO4/IXDJxyic=;
  c=simple/simple; d=nura.eco;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796325191; v=1; x=1796929991;
- b=l8yfO9usXgwkeUIyYt0/TkgvPAVzwSAAErwCp5Fg2cT+zu9wvzNNQwuxUq0frlKob5SIWept
- fj45ZWZhXc3yS9w7kQQJ3GCnaJxog9fUdv7i5d78GyjwigfsZZ8yIt/dxrPDWIFoq3OzaDrvBv+
- VvAkluo7YGqEpFAyAq2uUv8TrR7igsppV8WQIguOeP9dmtcjILQIbxNtt1mho61iibPXh+wIUHV
- wd3WtpEdhDLsFfJwD75mNIvjGXEkAOyXjR3lyxYe/oq6t8Xf4bUlLo2B7G35dQKDTCpkj/S5Xiz
- sskG4UG1Mn60HIjwUnvrlESdoA/DQx2UMjqGKAgDQnV7w==
+ t=1796325277; v=1; x=1796930077;
+ b=2ttw2bYkiXoab2+Geuv9CZ/GVfdMRQODasrr5mtQpQqLqBT5WZ4RzCU7al7wvOrJWfW7OhVa
+ T9tFOZPAFju5ZMilJJy9uqBZbUjrPUstAQhCp8yeMPGI5wBVeFIZHxdTG0XY4+Wn5/jItAaInhS
+ 4SdgYiJ/IYkuZD/pMvx8hVirMMdFKMCvNLSdo7+RAG4uT+lkkzM821EBbLs3Wr08a2bu7BePjYF
+ dzA8ljzkuF1EkavgMWlD07lh8ZQlGTBvg7ZvwI2w1wENzMpixFLVShXG5uACx857I6aa+CWS7Qu
+ Gz8HI0Fasbmhhv8YPx4iDTQ3PzcWkWlkWM4WEHhBssskA==
 X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9e1f8da651f0c695;
-	Thu, 03 Dec 2026 19:13:10 +0000
-X-Mizu-Trace-ID: 9e1f8da651f0c695
+Received: by smtp.migadu.com with ESMTPS id 94b73e415c8ae733;
+	Thu, 03 Dec 2026 19:14:36 +0000
+X-Mizu-Trace-ID: 94b73e415c8ae733
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <63257343-2b13-4c16-8dbb-eb9850ada94f@nura.eco>
-Date: Thu, 3 Dec 2026 12:13:07 -0700
+Message-ID: <5be5999b-5410-4713-a16e-d507a43d0297@nura.eco>
+Date: Thu, 3 Dec 2026 12:14:33 -0700
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,15 +80,15 @@ In-Reply-To: <179622740097.84330.8400831410006108725@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
+
 On 12/2/26 9:50 AM, Lee Jones wrote:
+> Why is this being written unconditionally when 'chip->enabled' is false?
+> Since aw2013_probe() just reset the chip and leaves it disabled, won't
+> the first aw2013_chip_enable() call (for instance when a default trigger
+> activates during devm_led_classdev_register_ext()) reset the chip again
+> and overwrite this register via aw2013_chip_init() anyway?
 
-> I very much dislike abstraction for the sake of it.
->
-> Just use regmap_update_bits() directly from the call-site.
-
-Sure, can do. An earlier rev of this that wasn't submitted was slightly more complex than the single call.
-Now that I've reduced it I can eliminate it entirely if you prefer.
-
+I'll put the if-statement back in the next rev, and make sure all is good. Thanks.
 -- 
 Hal: They're going for the kernel!
 Margo: Colonel Who?
