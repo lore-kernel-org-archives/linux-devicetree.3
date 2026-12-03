@@ -1,74 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280293;
-	b=j9LAcTDmaMLtWJsf+5idBDMlWR++87QNQ4eKSWY4AqWHu90vJXSGc+HhNEi3QqJa7pMs
-	 M09erMSvF6ZLw88kdGWfdDYm+AZAeJt5BAUdtvDSMA1pHPU0/QPOMctmr/gDcbHLHjrcm
-	 6/M0sgI8PEcKd1EiSC5VilmM/hCdktW5rNSwePJK5LbncdevTfX1zJGvM/iZPSexWapQ1
-	 Y67xnq1Q+1CndMNOoqtir0MZn0QeyJOPrKd+udsrxY5eOtb/e6QJnGCa9spapY5FYXV5k
-	 ZWRhr1r7anDyFfqBkQ4q7aoerKyU1JKXAPvi8Fe4kZzFjQeR+AQ8jZSk2eu6Vb+Kk8g==
+	t=1796280904;
+	b=yB7JXn+ivgrtNE0ASWtSo1MEAlX1KgLUMHeuUAAZV2SqBMkcdkz4IKUvVln/XEQmelVK
+	 8hwEQxkFLPLEgqGgQ3GK2Hwi+/ZhHkqMOI40kpkH1wfCOaxiHfmT2SlEQ6Svri/UvndIq
+	 ovZ4dcCrhpseJuaFsy3q9HMzfqfYjSGMHYaLtRgJyNUaO+z9a0ZM1kfh3cAJZ7VmM17Lw
+	 vMuIyGrmfWMQJ3c37BPx8J/9rA6P28zQxawXxJmytM30zkayUI61im1Opi3iiMXyet8kV
+	 urdqb95/tBqrVS/u9/GVoWG9yw1uRlI6tXS0i/w7pblMEBqv2wVZjwbICXn9Ie+INVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280293;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Z6zoNs17BNvXLu7RfqNi5c032NfZ3rNar+K2ZAJQeis=;
-	b=hiMUaQDAW0UbD/2pcsc5ZudYGRQaoaGFNcW+JDGav8UkUZcztbq7lMYqdUGh1M6843bQ
-	 ejNbMzKkTgDFqopIf1LupIziXlf44QUPAJuLXxlZqJZTgz8lgU52usKu5YNzDIpxyt0AR
-	 dkAJRIzk/gA7wMlCERdix0xqoYCpv2+QdhMC2LIt5LD/Ix1FSKn3MMkOyJVHXaqJ9AdJO
-	 qggJ+u1T2bM3gWcgxtqxqEoXqouTBb+RbRDnAqwuN48GsVHQZEYq2MFPa0Wa1KYKhwtje
-	 dLIYb9ccCVvZGAZrSBnI01KDqYUxKYb4lE/9Q/ygTUUWy3YhUU5RGZelSu8Yd+ooS3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280904;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LSa3ZPalZUNTDD4TocONtp9bgK0w3CuqBWjTn7cBiD4=;
+	b=EDYsI3ghJGs5J5ntLMeabdbuuthDBDNSjwADhn9ZAe7u0K8E8oMp2bqrulA456ipWvgG
+	 c3ALuEwq4bYaHsNkPAr8oWOVWcNYoPz0oJcHoVVcXfjB7x5pdxtv+dV16JfmUR5w+bc7w
+	 0/Is23XOFdHSztfGNN5K/2U32ShY3RgGdairgddhlX9xRLlaKELI23acRPKCTkfE1O4qX
+	 /NauXodFyn5GuI+rpVRukhdFMSbC+B/cHgY3v5NgSfGf1nZ4JmrBb6JwEil2F+wibY+zz
+	 S6QHxSyNK1mtg463BtPeR0/Rr2zP7apedyAGg1OJ7d8OkQA8kfDZALpWPxhHRERvniw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=PsnTUEc4;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="B/yZv3x6";
+	arc=none smtp.remote-ip=209.85.167.51
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE0E606A32C;
-	Thu,  3 Dec 2026 06:44:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EE0E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B02DC606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 06:55:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B02DC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=PsnTUEc4
-Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 30A848FD;
-	Thu,  3 Dec 2026 07:42:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796280123;
-	bh=mjv5C1j7gGP+eFSkatwypYdEyCqUsIOwWUTF8gSsRd8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=PsnTUEc4foM2qbqIrx7UPWmqH2QrooorDmmvvxJZkphUMaBoVLAze/QrzHqUy1RY+
-	 0/iY/FwHBGb+2Z6FgopgOA2wfCHeQpof4Kg/H0CFkP9TBuQWd0TPAv66+MxDjCHtaB
-	 L6f66/XkzL2nFddbgBmRmp+PiDX+E5Snovim86gw=
-Date: Thu, 3 Dec 2026 15:44:39 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
-	Paul Elder <paul.elder+renesas@ideasonboard.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>,
-	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-media@vger.kernel.org
-Subject: Re: [PATCH DNI v4 13/13] media: rcar-fcp: Check device revision at
- probe time
-Message-ID: <20261203064439.GA535199@killaraus.ideasonboard.com>
-References: <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
- <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-13-1b2072e8c37e@ideasonboard.com>
- <CAMuHMdVh2RiRhBHmuYupK5H81njgaqNCuFWVUiHjTN17+8a+dQ@mail.gmail.com>
- <20261202025919.GD372687@killaraus.ideasonboard.com>
- <20261202165559.GJ3157946@ragnatech.se>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B/yZv3x6
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c3683680edso2130538e87.1
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 22:55:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796280901; x=1796885701; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LSa3ZPalZUNTDD4TocONtp9bgK0w3CuqBWjTn7cBiD4=;
+        b=B/yZv3x6txkwv+qVcp15ObTy8SppoG6RpTXs1lqZkR7qm7P+XivPRvd+Jt+B4f961d
+         4ViwhBzGB28BsWCJSiabyI6MR27GKrN7JHWtbDcHIefj6mD2xiBDVTwrf1/NPprhQb9p
+         Vy5p0PWt21+GicHPGFYVGP3SBoirAdIb4XuLyr/jVzrCuJ4RNu5E2V2SDAICRvteWBXk
+         Ee48kAO0yW29MlP4efsilA7wFNhyFUTpIBHwHBrQsfk6o+5bxiX4M//pZuzlFub9TTrr
+         l5gYAxBWCA+gPO8+wstyUu1WF1Xr86qpVT+kUZsdLvV+dS59UFg0jOl0uK/2cmBH34Lz
+         51Lw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796280901; x=1796885701;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LSa3ZPalZUNTDD4TocONtp9bgK0w3CuqBWjTn7cBiD4=;
+        b=j8z2S11iBFF2QI/5TKmTBozaJEF2elbA/lwMBSCI2An0rCD4YMd5UOsjBBs4acPU5O
+         qxOZbM/2jxmcK04PD3qEN+werxD+7JBbCtcUOX8w9MUozw4Y5/2lAWmvYb3tQmDpcv19
+         ctMMyHFLrka9TpbCLWlyDg+lSHT2HDOKJBfNpW7+w1tRDs5KEwm3Np0hoNVyWyfQL9PL
+         QbeWfypuF03o1LdbAoGzC/wv4RxKbRmwB4n6D/YfnZw0Ky5QtD1FqLV4868M/gAPwhFf
+         HquQWlIQtMlMCh+AIdfmihJIkFR9Xcmr7530QMA+yuAy9cPTmdbJPCwe6x+ksskgqpPe
+         4Gjg==
+X-Forwarded-Encrypted: i=1; AL+hErHxJBL6Tsa5SSgB+NqG5JxMyzMeIzGePAEzm4TNTwKLiHoIjPeeYCLvUgty+VsOYRm+7kOQGkprHSKV@vger.kernel.org
+X-Gm-Message-State: APuU4Z9x/I5ScdcvnMgijAMhI9CZFGxXJjyka+SMWvdq48dOKIe172Iz
+	gouhw7551ruAUmPhmGV40CxjC+jXL2ztFzUY/+jxxGiEkJtOYh8ApteJ
+X-Gm-Gg: AZFdTZcXJBAk3lcyUjSn4cBaVU4k+iDy0KTVksPUqLVhg1fapl9A/Yp2wtxoLgMhdbC
+	IjdPJoGky/fuJxu0aqog4INWuDA15YWRtZprtBP95zzOlfr75Y01FbKMtjlKF/AS0q0cev5uBwF
+	l1uDDAQgs3LcMOLyuppxvakCaKJmww4E3NgqXPBKqe2w+WDNk3XoL7IoDVT0zkBaq4zaLC0uUf+
+	89KKtAT9T7ESvb7eH0Hb2XZSjUuru/JRiKaLFHsf1JfSvG3CEznKH67wFkhE4sD+VReh3bSiQtX
+	UnMMsKOk/nn7YyZ2aTf3LEn90yKN8+kWhlOJ7NWriHtGfIeYXMqVpbT0ar6HZTwmhA39H4Hvxpv
+	sfEof1eqc8bPc6B8gigHtNuCwOvSvPwaHlZmA6Y87O2Vo3sqtPF2cU85srDm4VuuH2IA/UlAMTZ
+	b4Fx555+gcAxwJW9ei1ebGoQ5qsHc9xahR/Qzrwes0CaYh23ipzMOABjYDRzFOf7xrkkPVbFZSd
+	zP0Spo9MyLfDGHaT5dfAJrgHBw3c+sNC8R8LC+hSbuLy0qVAECCGxBk9xPTVpA2MWVyNVbSaJmh
+	4Q3Cs8vWn0XUfNLMTYbsCyAf67Ge0Docn3ZLgYXp86o3qcYaw2IJpN0+ovkLDG3c8MuHww26bpi
+	8eRTazLWt
+X-Received: by 2002:a05:6512:114d:b0:5bf:d653:ff30 with SMTP id 2adb3069b0e04-5c1bc6f6ca8mr13957104e87.7.1796280900636;
+        Wed, 02 Dec 2026 22:55:00 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c335ff46f4sm5135912e87.19.2026.12.02.22.54.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 22:54:58 -0800 (PST)
+Message-ID: <5d4fa0ce-3804-438e-ae07-8418ad00256f@gmail.com>
+Date: Thu, 3 Dec 2026 08:54:56 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -78,99 +93,163 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202165559.GJ3157946@ragnatech.se>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
+To: Conor Dooley <conor@kernel.org>
+Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+ Matti Vaittinen <matti.vaittinen@linux.dev>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <cover.1796049052.git.mazziesaccount@gmail.com>
+ <003d2b6ccbf816cee396698808555a62cb3068bc.1796049052.git.mazziesaccount@gmail.com>
+ <20261202-stingy-hungry-8fe162c0d9d4@spud>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <20261202-stingy-hungry-8fe162c0d9d4@spud>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 05:55:59PM +0100, Niklas Söderlund wrote:
-> On 2026-12-02 11:59:19 +0900, Laurent Pinchart wrote:
-> > CC'ing Niklas.
-> > 
-> > On Mon, Nov 09, 2026 at 03:10:41PM +0100, Geert Uytterhoeven wrote:
-> > > On Mon, 9 Nov 2026 at 14:36, Paul Elder wrote:
-> > > > From: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-> > > >
-> > > > Verify that the device revision register reports a valid value,
-> > > > otherwise reject the device.
-> > > >
-> > > > Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-> > > > Signed-off-by: Paul Elder <paul.elder+renesas@ideasonboard.com>
-> > > 
-> > > Thanks for the update!
-> > > 
-> > > > ---
-> > > > Changes since v2:
-> > > 
-> > > You missed the changes since v3...
-> > > 
-> > > > --- a/drivers/media/platform/renesas/rcar-fcp.c
-> > > > +++ b/drivers/media/platform/renesas/rcar-fcp.c
-> > > > @@ -14,28 +14,80 @@
-> > > 
-> > > >
-> > > > -#define RCAR_FCP_REG_RST               0x0010
-> > > > -#define RCAR_FCP_REG_RST_SOFTRST       BIT(0)
-> > > > -#define RCAR_FCP_REG_STA               0x0018
-> > > > -#define RCAR_FCP_REG_STA_ACT           BIT(0)
-> > > > +#define RCAR_FCP_REG_VCR                       0x0000
-> > > > +#define RCAR_FCP_REG_VCR_CATEGORY              (1 << 8)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_H3_ES1       (1 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_M3W          (2 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V3M          (3 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_H3           (4 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_D3           (5 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_M3N          (6 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V3H          (7 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_E3           (8 << 0)
-> > > 
-> > > For R-Car V3U, the revision number is 9 (according to the documentation,
-> > > I haven't boot-verified this), which is missing.
-> > 
-> > Niklas, do you still have a Falkon board ? Would you be able to read the
-> > value of the RCAR_FCP_REG_VCR register ?
+On 02/12/2026 20:05, Conor Dooley wrote:
+> On Wed, Dec 02, 2026 at 03:38:53PM +0200, Matti Vaittinen wrote:
+>> From: Matti Vaittinen <mazziesaccount@gmail.com>
+>>
+>> The ROHM BD7971[0-3] are very similar to the ROHM BD7970[0-3]. Main
+>> difference is the amount of bits in the DAC word, BD7970x having 8-bit
+>> DAC and BD7971x having 10-bit DAC.
 > 
-> I added a print,
-> 
-> diff --git a/drivers/media/platform/renesas/rcar-fcp.c b/drivers/media/platform/renesas/rcar-fcp.c
-> index 93584fdc19cf..132fbc4e0bdf 100644
-> --- a/drivers/media/platform/renesas/rcar-fcp.c
-> +++ b/drivers/media/platform/renesas/rcar-fcp.c
-> @@ -235,6 +235,8 @@ static int rcar_fcp_setup(struct rcar_fcp_device *fcp)
->         /* Check the device version register. */
->         version = rcar_fcp_read(fcp, RCAR_FCP_REG_VCR);
-> 
-> +       pr_err("version: 0x%08x\n", version);
-> +
->         for (i = 0; i < ARRAY_SIZE(versions); ++i) {
->                 if (versions[i].version == version)
->                         break;
-> 
-> And got this,
-> 
-> [    3.010125] version: 0x00000109
-> [    3.040161] version: 0x00000109
-> [    3.057781] version: 0x00000109
-> [    3.075450] version: 0x00000109
-> [    3.093067] version: 0x00000109
-> [    3.110683] version: 0x00000109
-> 
-> So 9 seems to be correct?
+>  From the driver there's more differences than this, and that's what
+> justifies the devices not being comatible with one another.
 
-Thank you very much.
+Thanks for the review (once again) Conor!
 
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V4H          (10 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V4M          (11 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_X5H_V1       (12 << 0)
-> > > 
-> > > "git grep -l renesas,fcp -- arch/arm64/boot/dts/renesas/*dtsi"
-> > > shows a few more SoCs having FCP blocks.
-> > > 
-> > > Interestingly, the documentation for all of the recent RZ parts (G2UL,
-> > > G2L, V2L, G3L, G3E, V2N, V2H, T2H, N2H) claims they use 9, just like
-> > > R-Car V3U.
+I think the compatibility breaking changes are actually resulting from 
+the DAC-word size change. The bd7970x (previous, 8-bit DAC IC family) 
+SPI-protocol had only 8 bits reserved for the DAC-word. The SPI command 
+was placed in the 4 bits directly after the 8 DAC bits. Hence, the 
+10-bit DAC word we have on BD7971x family, required SPI protocol to be 
+changed. Furthermore, the size of the DAC-word needs any ways to be 
+visible to the users so they can use the full range. Hence, the DAC-word 
+change from 8-bit to 10-bit really broke the compatibility.
+
+But yes, from the driver side the changes look following: The SPI 
+command was moved to the first 4 bits of the transfer, DAC word was 
+increased to 10-bits and it was also moved 2 bits left, while remaining 
+last 2 bits are now required to be zero.
+
+I can mention above to clarify things if you feel it is important, but 
+this really was required (well, DAC word shifting and zeroing the last 2 
+bits was not) because the DAC size changed. Hence, from hardware 
+description point of view, the DAC change was the big thing.
+
+> Please note
+> that here.
+> With an explanation,
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
+> 
+> pw-bot: changes-requested
+> 
+> Thanks,
+> Conor.
+>>
+>> Support BD7971x by adding compatibles:
+>>   - rohm,bd79710
+>>   - rohm,bd79711
+>>   - rohm,bd79712
+>>   - rohm,bd79713
+>>
+>> Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
+>> ---
+>>   .../bindings/iio/dac/rohm,bd79703.yaml        | 34 +++++++++++++------
+>>   1 file changed, 23 insertions(+), 11 deletions(-)
+>>
+>> diff --git a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
+>> index 1ec44e62f50b..4a37c7c39789 100644
+>> --- a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
+>> +++ b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
+>> @@ -5,18 +5,24 @@
+>>   $id: http://devicetree.org/schemas/iio/dac/rohm,bd79703.yaml#
+>>   $schema: http://devicetree.org/meta-schemas/core.yaml#
+>>   
+>> -title: ROHM BD79700, BD79701, BD79702 and BD79703 DACs
+>> +title: ROHM BD7970x, and BD7971x DACs
+>>   
+>>   maintainers:
+>>     - Matti Vaittinen <mazziesaccount@gmail.com>
+>>   
+>>   description: |
+>> -  The ROHM BD7970[0,1,2,3] are 8-bit DACs. The BD79700 has 2 channels,
+>> -  BD79701 3 channels, BD79702 4 channels and BD79703 has 6 channels.
+>> -  Datasheets for BD79702 and BD79703 can be found from
+>> -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
+>> -  and for the BD79700 and the BD79701 from
+>> -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
+>> +  The ROHM BD7970[0-3] are 8-bit DACs and BD7971[0-3] are 10-bit DACs. The
+>> +  BD797x0 has 2 channels, BD797x1 3 channels, BD797x2 4 channels and BD797x3
+>> +  has 6 channels.
+>> +  Datasheets:
+>> +   - BD79702 and BD79703
+>> +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
+>> +   - BD79700 and BD79701
+>> +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
+>> +   - BD79710 and BD79711
+>> +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd7971xfvm-lb-e.pdf
+>> +   - BD79712 and BD79713
+>> +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd7971xfv-lb-e.pdf
+>>   
+>>   properties:
+>>     compatible:
+>> @@ -25,6 +31,10 @@ properties:
+>>         - rohm,bd79701
+>>         - rohm,bd79702
+>>         - rohm,bd79703
+>> +      - rohm,bd79710
+>> +      - rohm,bd79711
+>> +      - rohm,bd79712
+>> +      - rohm,bd79713
+>>   
+>>     reg:
+>>       maxItems: 1
+>> @@ -35,14 +45,14 @@ properties:
+>>     vfs-supply:
+>>       description:
+>>         The regulator to use as a full scale voltage for outputs AO1 and AO2
+>> -      on BD79702, and for AO1, AO2, and AO3 on the BD79703. The voltage
+>> -      should be between 2.7V .. VCC. Not present on BD79700 and BD79701.
+>> +      on BD797x2, and for AO1, AO2, and AO3 on the BD797x3. The voltage
+>> +      should be between 2.7V .. VCC. Not present on BD797x0 and BD797x1.
+>>   
+>>     vcc-supply:
+>>       description:
+>>         The regulator supplying the operating voltage. Should be between
+>> -      2.7V ... 5.5V. Is used also as a Vfs for all outputs on BD79700 and
+>> -      BD79701, for AO3 and AO4 on BD79702, and AO4, AO5, and AO6 on BD79703.
+>> +      2.7V ... 5.5V. Is used also as a Vfs for all outputs on BD797x0 and
+>> +      BD797x1, for AO3 and AO4 on BD797x2, and AO4, AO5, and AO6 on BD797x3.
+>>   
+>>   required:
+>>     - compatible
+>> @@ -57,6 +67,8 @@ if:
+>>           enum:
+>>             - rohm,bd79702
+>>             - rohm,bd79703
+>> +          - rohm,bd79712
+>> +          - rohm,bd79713
+>>   then:
+>>     required:
+>>       - vfs-supply
+>> -- 
+>> 2.56.1
+>>
+> 
+
 
 -- 
-Regards,
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
 
-Laurent Pinchart
+~~ When things go utterly wrong vim users can always type :help! ~~
