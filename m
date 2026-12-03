@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311695;
-	b=GAaVEi+Ue7wICqNYWdsx6Uq4iMZfYV/mGKrXnMXIc2I5WFtzLxVMz+GnXPhlcBgOlQ5k
-	 EhVjLp8qcd4LUdkzJkvDHSKl8aub34fvCkZDraEev+f1rNhZbPkwz6DqAm9EGP17qLTc4
-	 whenbhBifjS1xJGRdxmHfxjRVY+hRZGjloVymf6BCEW+Aa+U2Gmlj5IzIxeORomw6EAMF
-	 l8rv3kwErdFPTfOlJNwqPE5nGx10l/wNM8FWt177ydJx0EFbc4GrA2/YN/l9qfxxL+IXh
-	 +5jW4jjjboHeUgkZK9+HAXK9yAxG3/Y+WGTUOmvNWLTnVBYoDDkxrw+OyzfZ6Zzsp+Q==
+	t=1796311843;
+	b=FQzOGuPUWJ09VrpPcdSq27s5U43lGdYusjw/riG0EhghnKrqx2VDd2chWE9oAEyvAcrr
+	 oVj9Nf/RN1pUTVK+aGOgJMzZnw4rXq8xeJlS+QRcvWKgKFBGb6dy0vHEnqXMHiT0QYslj
+	 joxyc28PHMwCWqMozAzII5Nvq1ZvU0zjLb9kS+8Ro4Kn0IEAi7AMYpE6g1kdEqMn0Ai+M
+	 z06690p2rVC5DeeVvkteX+2gtkJ2XNGze0eVs4Vdr9dBRFPqpxzHg8InFNqPhpZABr7zO
+	 nB6GrnivQ0iticz9IG6bIifxhfh03pu8NXIahsMJSxP8fcArK678QeIM55YEtcnocfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311695;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Uyu7nzYJ63Z2PMRoQtoQ8CWeycUMyqs/aMFQiPW92Io=;
-	b=qHa3UTAwuVsJ2wwy5tZhW5xM6njpDqg0S07sXFaA2fe7vKaKWYxfMRfIGta3jU0X7FX2
-	 2ga/ZyxDhgHR82uh1EXvJJCAg0I8v+EfLnmfKsBpb+K8YwEtEmDjCPUfcFjzmoxvLSuiq
-	 jAoEXm3SSMyeJNaNc5UVkEA8tbyzSOT+wcE8TIE4r+siIHbji6JVtlmYQuuOX7QI2G8mb
-	 52Aalm91nik0tSgXkPlVgV8v3Us0iE3fmgmJ0+gpuKr1khR8el7SMHazuKtDJgjY8w2Aa
-	 utDTXKGxidx1hYxzRbnTaMDd20TM5aSU4hc+scXyLVxcAnlwal47n26rUQQP9suMpVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311843;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5wLPqBpo+jMPk4TlMkYbqwDSCz1LhOzpwgFaWrW0FUs=;
+	b=FfUB+fviLAH8i4xonJRA1zhFtx7GPN6JWlTBONsQAI76sA2RKsotDZy9tmj/3a09EeFm
+	 uyi6dTjcWhZi/sQItfzw70t6ymn4jWLxZPUiieMd+c7geklKjyhOemdDeXKL3hphsneMl
+	 9KmXwAO70RRMnNuJpg9kDCKtsLY1Wv8bm1GHsKTmkcxx8gWnw8s8l4IaNG0HYUbbA/b4c
+	 nBKqjb9KPr75D1KDTSFTLAladzcFlU/EwSAX0DWARbZYXJMC69dSNr0J79cKiLgGyBP+B
+	 iHm1nXzU/VUZC1xnmeHvT0RQ2Xw2nXgo/XVdzEIfwaXDKCr4GacTbi386VRRis1HSEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=io4Bl6BE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH8k5dPN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF93606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:28:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C88DB606A32C
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:30:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=io4Bl6BE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C00421F000C1;
-	Thu,  3 Dec 2026 15:28:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH8k5dPN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66E241F00932
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:30:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311694;
-	bh=Uyu7nzYJ63Z2PMRoQtoQ8CWeycUMyqs/aMFQiPW92Io=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=io4Bl6BEp6QFRcJRZad620MVHq8S2JBvcPfzsp6N8x3ZGPb3Kp6PYrWJXZuaP9Ebz
-	 mSSpRPNWMD6ux1TiC6kfB8fsJt80JyOT3cewHpdEGhRIE2wvOKpXXSoksp3jHatzwp
-	 JiMr+eysYjcYFBfzFHQE5Svvt0ANjso8HhYlEsN5T4nYjV51bOlXUfeSCLGM8Qgfuz
-	 1KIfI1coJiU3x2e73SnPjlZrDvOV4miZL9uaBrnTmOMhE13tpV8Xp3jnKdboUlIeiT
-	 0TFSceocTTSyXKqLHQN4Ioeb9pJuGxkGy/jsVah+OL4pZsuopCt5uFveuXWmsdeJGq
-	 EpRdXqh6Ltnlw==
-Message-ID: <sashiko-outbox-248107@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 4/5] MIPS: dts: eyeq5: add MSI controllers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gregory CLEMENT" <gregory.clement@bootlin.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-eyeq5_msi-v6-4-8ffe74494bd2@bootlin.com>
-References: <20261203-eyeq5_msi-v6-0-8ffe74494bd2@bootlin.com>
- <20261203-eyeq5_msi-v6-4-8ffe74494bd2@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 15:28:14 +0000
+	s=k20260515; t=1796311843;
+	bh=5wLPqBpo+jMPk4TlMkYbqwDSCz1LhOzpwgFaWrW0FUs=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=AH8k5dPNnSpS7MQd6odhq7YGuefG7RyIGU22A5spy/Tb/ZbjBAq2QwETZSURXi/53
+	 c8ZA9KnD+3T8VuDjAMCkjAykrl93+E29q2x3r3G4zGDhBPM1QJlfnG0MGm4O/U6BuM
+	 LfMb24WMx3Z7n3VtzV61ZPtDkdAd4bpwrJ/wjoh+DGC2sE3y6OrVtteYsyV6kmqlWQ
+	 ivbz7mY5S00jg1T7DCdS6k6PLChtvoV6TvsZhIIWP3qsAawLARqmh3jmXuPvVhriPX
+	 x6iMunzVbWKG7fne6qX44rj4mJtoLLeh+atOvSciumwDvF8xrlGOSHpzUMblK+oN0O
+	 rJ+61ZETCFWgA==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5bfbc67991cso9760785e87.0
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 07:30:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFTbo+lN7id7axV+hf95b8tPVQOJGLmK2HWyXyFXUTuiE3KwHbLyhl8s2+aBIU5Qb6W0NLV8bKL5GLn@vger.kernel.org
+X-Gm-Message-State: APuU4Z+/oHi1+eJU3ycu2us76HY7yE9PCHVqi8q12tjeIoU9Pm95Rroc
+	9Tm/3ClaxwPXBTsWpt/oSTR1zz6cNpBOYKvmcreaSboC/GllZzj8bxUal0Yx7jXYqXICPD+7ytI
+	5gUqC0IZxWLe3IeWa78/cPI3xLMx6uEk=
+X-Received: by 2002:a05:6512:1193:b0:5c3:36ad:3736 with SMTP id
+ 2adb3069b0e04-5c336ad3898mr6841353e87.52.1796311841719; Thu, 03 Dec 2026
+ 07:30:41 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,80 +58,301 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-5@gmail.com>
+In-Reply-To: <20261126-a733-cubie-a7s-dt-v6-5@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Fri, 4 Dec 2026 00:30:29 +0900
+X-Gmail-Original-Message-ID: <CAGb2v667t-rGNaJJP5vS=EPryjOQ08nJ+XWpu3jjsODv+p26Eg@mail.gmail.com>
+X-Gm-Features: Aa3M54oVRlwY8SyZCOTw09kMWg_rieTpTidwL5GurZG3u1uZDV8gaJvaiXqazwg
+Message-ID: <CAGb2v667t-rGNaJJP5vS=EPryjOQ08nJ+XWpu3jjsODv+p26Eg@mail.gmail.com>
+Subject: Re: [PATCH v6 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
+To: Enzo Adriano <enzo.adriano.code@gmail.com>
+Cc: andre.przywara@arm.com, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
+	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, 
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, 
+	Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, 
+	Cristian Filipescu <filipescu.cristian@gmail.com>, Norman Herms <dockseed@proton.me>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] irqchip/eyeq5-msi: missing irq_pre_redirect causes GIC
-  interrupt storm
---
-
-commit c2600b2477722b6bc60b82e5cabce2f821979819
-Author: Gregory CLEMENT <gregory.clement@bootlin.com>
-
-MIPS: dts: eyeq5: add MSI controllers
-
-This commit adds the msi0 and msi1 MSI controller nodes to eyeq5.dtsi, wired
-to level-triggered GIC shared interrupts and reserved memory doorbell windo=
-ws.
-
-> diff --git a/arch/mips/boot/dts/mobileye/eyeq5.dtsi b/arch/mips/boot/dts/=
-mobileye/eyeq5.dtsi
-> index cec5ad8752285..ab63a90ed3e92 100644
-> --- a/arch/mips/boot/dts/mobileye/eyeq5.dtsi
-> +++ b/arch/mips/boot/dts/mobileye/eyeq5.dtsi
-> @@ -309,6 +309,28 @@ gpio1: gpio@1500000 {
->  			resets =3D <&olb 0 26>;
->  		};
-> =20
-> +		msi0: msi-controller@5840000 {
-> +			compatible =3D "mobileye,eyeq5-msi";
-> +			reg =3D <0x0 0x05840000 0x0 0x10>,
-> +			      <0x0 0x05840040 0x0 0x20>;
-> +			interrupt-parent =3D <&gic>;
-> +			msi-controller;
-> +			#msi-cells =3D <0>;
-> +			interrupts =3D <GIC_SHARED 7 IRQ_TYPE_LEVEL_HIGH>;
-> +			memory-region =3D <&pci0_msi_reserved>;
-> +		};
+On Fri, Nov 27, 2026 at 5:36=E2=80=AFAM Enzo Adriano
+<enzo.adriano.code@gmail.com> wrote:
+>
+> From: Andre Przywara <andre.przywara@arm.com>
+>
+> The Radxa Cubie A7A is a single board computer using the Allwinner A733
+> SoC. It features:
+>   - Allwinner A733 SoC (6*Arm Cortex-A55 + 2*Arm Cortex-A76)
+>   - Imagination BXM-4-64 MC1 GPU and 3 TOPS NPU
+>   - 2-16 GiB LPDDR5 DRAM
+>   - AXP318W PMIC
+>   - eMMC and UFS socket
+>   - single lane PCIe 3.0 via FPC connector
+>   - microSD card slot
+>   - bootable SPI NOR flash
+>   - HDMI 2.0 and MIPI-DSI connector
+>   - MIPI-CSI camera connector
+>   - GBit Ethernet socket, with optional POE support
+>   - unknown Bluetooth and WiFi
+>   - USB-C 2.0 OTG port (also primary power supply)
+>   - USB-A 3.1 host port
+>   - 3* USB-A 2.0 host ports (via hub)
+>   - 40 pin GPIO connector
+>
+> Add initial support for the peripherals we have DT bindings for so far,
+> including UART, PMIC, SD card, some EEPROM and an external RTC chip.
+> The PMIC rails assignment has been determined by the schematic.
+>
+> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
+> ---
+> Changes since the DT series v5:
+> - Add Andre's posted Cubie A7A board patch. It now gets its R-I2C1
+>   pin group from the common DTSI. The board DTS is identical to the
+>   posted version. The Makefile context includes the A7Z entry.
+>
+> Link: https://lore.kernel.org/r/20261126172253.1097838-3-andre.przywara@a=
+rm.com
+>
+>  arch/arm64/boot/dts/allwinner/Makefile        |   1 +
+>  .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 385 ++++++++++++++++++
+>  2 files changed, 386 insertions(+)
+>  create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.d=
+ts
+>
+> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
+/allwinner/Makefile
+> index 62fab1d727d0..cdeb966031ee 100644
+> --- a/arch/arm64/boot/dts/allwinner/Makefile
+> +++ b/arch/arm64/boot/dts/allwinner/Makefile
+> @@ -69,5 +69,6 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-a527-cubie-a5e.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-h728-x96qpro+.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-avaota-a1.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-orangepi-4a.dtb
+> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7a.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7s.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7z.dtb
+> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/ar=
+ch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+> new file mode 100644
+> index 000000000000..9017cadf6c6a
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+> @@ -0,0 +1,385 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+> +/*
+> + * Copyright (c) 2026 Arm Ltd.
+> + */
 > +
-> +		msi1: msi-controller@5840010 {
-> +			compatible =3D "mobileye,eyeq5-msi";
-> +			reg =3D <0x0 0x05840010 0x0 0x10>,
-> +			      <0x0 0x05840060 0x0 0x20>;
-> +			interrupt-parent =3D <&gic>;
-> +			msi-controller;
-> +			#msi-cells =3D <0>;
-> +			interrupts =3D <GIC_SHARED 48 IRQ_TYPE_LEVEL_HIGH>;
+> +/dts-v1/;
+> +
+> +#include "sun60i-a733.dtsi"
+> +
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/leds/common.h>
+> +
+> +/ {
+> +       model =3D "Radxa Cubie A7A";
+> +       compatible =3D "radxa,cubie-a7a", "allwinner,sun60i-a733";
+> +
+> +       aliases {
+> +               serial0 =3D &uart0;
+> +       };
+> +
+> +       chosen {
+> +               stdout-path =3D "serial0:115200n8";
+> +       };
+> +
+> +       leds {
+> +               compatible =3D "gpio-leds";
+> +
+> +               power-led {
+> +                       function =3D LED_FUNCTION_POWER;
+> +                       color =3D <LED_COLOR_ID_GREEN>;
+> +                       /*
+> +                        * The LED is connected between VCC and GND, so i=
+t
+> +                        * turns on as soon as the board gets power. But =
+a
+> +                        * transistor allows to pull down the anode to GN=
+D,
+> +                        * so the LED can be turned off.
+> +                        */
+> +                       gpios =3D <&pio 9 26 GPIO_ACTIVE_LOW>; /* PJ26 */
+> +                       default-state =3D "on";
+> +               };
+> +
+> +               status-led {
+> +                       function =3D LED_FUNCTION_STATUS;
+> +                       color =3D <LED_COLOR_ID_BLUE>;
+> +                       gpios =3D <&pio 9 27 GPIO_ACTIVE_HIGH>; /* PJ27 *=
+/
+> +               };
+> +       };
+> +
+> +       osc32k: osc32k-clk {
 
-[Severity: High]
-Can wiring msi0 and msi1 to level-triggered GIC interrupts cause an interru=
-pt
-storm on SMP when an MSI vector is redirected to another CPU?
+Name needs to be changed to match the current expected pattern, and
+then the node moved accordingly.
 
-In commit "irqchip: irq-eyeq5-msi: add EyeQ5 PCIe MSI controller driver",
-eyeq_msi_irq_chip sets irq_chip_redirect_set_affinity and the parent ops use
-msi_lib_init_dev_msi_info directly.  Neither sets irq_pre_redirect, leaving
-hardware ack in eyeq_msi_ack_irq().
+> +               compatible =3D "fixed-clock";
+> +               #clock-cells =3D <0>;
+> +               clock-frequency =3D <32768>;
+> +       };
+> +
+> +       /* discrete SY8089A DC/DC step-down regulator */
+> +       reg_vcc2v4: regulator-2v4 {
+> +               compatible =3D "regulator-fixed";
+> +               regulator-name =3D "ldo-input";
+> +               regulator-min-microvolt =3D <2400000>;
+> +               regulator-max-microvolt =3D <2400000>;
+> +               regulator-always-on;
 
-When an MSI vector targets a CPU other than the parent GIC CPU,
-eyeq_msi_isr() calls generic_handle_demux_domain_irq() ->
-demux_redirect_remote().  With irq_pre_redirect unset, demux_redirect_remot=
-e()
-queues desc->redirect.work on the target CPU without clearing GCSR_IRQSTATU=
-S.
+regulator-always-on on an uncontrollable fixed regulator can be dropped.
 
-With GCSR_IRQSTATUS still pending, eyeq_msi_isr() spins through all
-EYEQ_MSI_MAX_DRAIN iterations and the level-triggered GIC line re-fires unt=
-il
-the target CPU runs irq_redirect_work() -> eyeq_msi_ack_irq().  If
-desc->action is NULL, the work is dropped and the GIC line stays asserted.
+> +               vin-supply =3D <&reg_vcc5v>;
+> +       };
+> +
+> +       /* board wide 5V supply from the USB-C connector */
+> +       reg_vcc5v: regulator-5v {
+> +               compatible =3D "regulator-fixed";
+> +               regulator-name =3D "vcc-5v";
+> +               regulator-min-microvolt =3D <5000000>;
+> +               regulator-max-microvolt =3D <5000000>;
+> +               regulator-always-on;
 
-Implementing irq_pre_redirect on eyeq_msi_irq_chip to ack GCSR_IRQSTATUS,
-setting info->chip->irq_pre_redirect =3D irq_chip_pre_redirect_parent in a
-custom init_dev_msi_info callback, and using a no-op irq_ack under CONFIG_S=
-MP
-(as in dw_pcie_init_dev_msi_info()) would avoid this.
+Same here.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-eyeq5_msi-=
-v6-0-8ffe74494bd2@bootlin.com?part=3D4
+[...]
+
+> +&mmc0 {
+> +       bus-width =3D <4>;
+> +       cap-sd-highspeed;
+> +       cap-mmc-highspeed;
+> +       cap-sdio-irq;
+
+No SDIO.
+
+> +       cd-gpios =3D <&pio 5 6 GPIO_ACTIVE_LOW>;   /* PF6 */
+> +       disable-wp;
+> +       vmmc-supply =3D <&reg_swout2>;
+> +       status =3D "okay";
+> +};
+> +
+> +&hosc {
+> +       clock-frequency =3D <26000000>;
+> +};
+
+References by label should be ordered by the label name. So this goes above
+&i2c0.
+
+> +
+> +&pio {
+> +       vcc-pb-supply =3D <&reg_swout2>;  // via VCC-IO
+
+Use C style (/* ... */) comments.
+
+> +       vcc-pc-supply =3D <&reg_cldo5>;
+> +       vcc-pd-supply =3D <&reg_swout1>;
+> +       vcc-pe-supply =3D <&reg_bldo1>;
+> +       vcc-pf-supply =3D <&reg_swout2>;  // via VCC-IO
+
+Same here.
+
+> +       vcc-pg-supply =3D <&reg_aldo1>;
+> +       vcc-ph-supply =3D <&reg_swout2>;  // via VCC-IO
+
+And here.
+
+> +       vcc-pj-supply =3D <&reg_swout1>;
+> +       vcc-pk-supply =3D <&reg_aldo1>;
+> +};
+> +
+> +&r_i2c0 {
+> +       pinctrl-names =3D "default";
+> +       pinctrl-0 =3D <&r_i2c0_pl_pins>;
+> +       status =3D "okay";
+> +
+> +       axp318w: pmic@36 {
+> +               compatible =3D "x-powers,axp318w";
+> +               reg =3D <0x36>;
+
+> +               interrupt-parent =3D <&nmi_intc>;
+> +               interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
+
+Use interrupts-extended.
+
+> +               interrupt-controller;
+> +               #interrupt-cells =3D <1>;
+> +
+
+Drop the empty line.
+
+> +               aldo156in-supply =3D <&reg_vcc5v>;
+> +               aldo234in-supply =3D <&reg_aldo1>;
+> +               bldoin-supply =3D <&reg_vcc2v4>;
+> +               cldoin-supply =3D <&reg_vcc2v4>;
+> +               dldoin-supply =3D <&reg_vcc5v>;
+> +               eldoin-supply =3D <&reg_dcdc9>;
+> +               ips-supply =3D <&reg_vcc5v>;
+> +               vin19-supply =3D <&reg_vcc5v>;
+> +               vin23-supply =3D <&reg_vcc5v>;
+> +               vin45-supply =3D <&reg_vcc5v>;
+> +               vin678-supply =3D <&reg_vcc5v>;
+> +
+> +               regulators {
+> +                       reg_dcdc1: dcdc1 {
+> +                               /* VCC3V3 on GPIO connector and power LED=
+ */
+> +                               regulator-name =3D "vcc-wifi-hub-pci-gpio=
+-led";
+> +                               regulator-min-microvolt =3D <3300000>;
+> +                               regulator-max-microvolt =3D <3300000>;
+> +                               regulator-always-on;
+> +                       };
+> +
+> +                       reg_dcdc2: dcdc2 {
+> +                               regulator-name =3D "vdd-sys-dram-ve-combo=
+";
+> +                               regulator-min-microvolt =3D <800000>;
+> +                               regulator-max-microvolt =3D <800000>;
+> +                               regulator-always-on;
+> +                       };
+
+Child nodes should be in alphabetical order when there are no addresses
+involved. I know we didn't do this in the past, but the coding style
+says so. So please fix the order of all the regulator nodes.
+
+[...]
+
+> +                       reg_swout2: swout2 {
+> +                               /* SoC VCC-IO and USB 3.3V supply #2 */
+> +                               regulator-name =3D "vcc-io-sd-emmc-ph-usb=
+";
+
+[...]
+
+> +&r_i2c1 {
+> +       pinctrl-names =3D "default";
+> +       pinctrl-0 =3D <&r_i2c1_pl_pins>;
+> +       status =3D "okay";
+> +
+> +       rtc@51 {
+> +               compatible =3D "haoyu,hym8563";
+> +               reg =3D <0x51>;
+> +               #clock-cells =3D <0>;
+> +               interrupt-parent =3D <&r_pio>;
+> +               interrupts =3D <0 3 IRQ_TYPE_EDGE_FALLING>;       /* PL3 =
+*/
+
+Should be IRQ_TYPE_LEVEL_LOW. And please switch to interrupts-extended.
+
+
+Thanks
+ChenYu
