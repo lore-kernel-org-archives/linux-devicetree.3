@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313453;
-	b=ploWRUjXTn2SiI6vzO9/87f51/KkDnSCnsX0NYc4cxGtnac6+YFeYjcl9bl9/y4tIFdf
-	 UQOMtTAXFzGW9ZjxYynAP7GJC5HSJpuN4xK/KO4aQYMVZQ+BUtZqfUb1gS05XHLWy0z/d
-	 9mb+qTwD1t5ktVfvRO5MmEMOl+YlTIej6A/OHTj8oapASdrvnMlVgsMzRRT+FIz+iCN5X
-	 +c7QNPdjBYdgU5V6FZ1tCK0KyDIgzy6xa/hdfajeWvtTOXT21RGFCU/7hyULGSGuDqfQU
-	 fuz7ri6Md2tGYGRjlNoW893XNlUSH+LFo1sDZovYQgWsiCcrWwgiTl1JOHpZ9KUr8/g==
+	t=1796313454;
+	b=qMpxtyN5DTMS/XT8KFclAJjo1xKKARmpzu0uOw7sYEHKyhC+WkVLLqYPTgDY8XfVSx+0
+	 FyrJ7tZFTprxBh6vtjNkO8qGaS9kMqQS5ETXv5CpzaN52GTn8GvpdOJTjFdyTh8E45n/U
+	 gf1tsL0I61YJPlZFOARpOqApAhT6rxDjx9vYwE2IPxU6hCAXKSmr55s5vsZ1TFGFj9v62
+	 3ZPls30AtPmjqhixaIqwBMksgiE9KbCZ86dBW0eba94nif4iw6xbWSZXgCqZEizw6kfDV
+	 9dXpgrLKNTroOKkOdj8cdCgWEULnQaJ5DX8yLeG5xMdMArUiWx4lmVcnG549eMpfXdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313454;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fcHKEpQ8d/bE82uNf/B3T/xARUwqZyVhLdS8EbRnxJc=;
-	b=nNrKW0ZeQ9kDMQc0DwpbClLVDTbvDVJ81HxCmcVJ9axX12Zs1KRL/Uzd7qTd+SegGMPO
-	 ajsjvT7Ybw8dxPRz8ue2+TZe9tCwCEYfK4dWIH+TwK/sJeTa0EYhGPos2fqntqOGqq+Qz
-	 MsaBpYsfpAShsDaonCwQql/X88Ax5KCuKlr9VgAYx0Zxq4uNeGm+pQjoZ3MxcKos1z8Sh
-	 6um1Tu1Fj9QRlgSda6jgZdYRCXoD6wyuVOxtcrFBShHdxMankvkmx5Be16S53VuUXO6ak
-	 leZ8n97OOagsyYb+taj5yWmZyhAt0gzVSbBJFh7seRoZsyZ1WThyeccZmJJOtsVHmVA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bq2g9v/f7ZfCZIE+WRUM7Jeo+NW9QM3QQWul+TDVaBw=;
+	b=CmPXx4wQo8gVz1cHtvdvQ/E7rLiEKvbGeMGi9STAL4gt0qaH26LaGkalX0sLr95TMzbV
+	 uNKhPkRtd+GeJfvfnCYbS00iFVDl7or00qTTS/zMHIG4OJgLah5iUkVRv1tw8IW7TgR5n
+	 6+QwV5MBp9fsGVDzuF7LzfoPdhqUoVe8Ar8zkcYm/CqICnyhZAhW7++L/ukkyJvrfqvIa
+	 UuQE9zIIjbfityp1VkCh2opixyRkLC+1RH/dCHT1F9CqJSVAv+Q1j/JRRX427UsDtHTh6
+	 olNysjRXAmvYFpRGjuHLFw6lwC6xVLqkiECrFLEm6FR5QqPRbse67oHzFzch/jQsmRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZMvIkniB;
-	arc=none smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivapmG53;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58108606A32C
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:57:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58108606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D57BC606A681
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:57:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D57BC606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZMvIkniB
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so19506209a12.0
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 07:57:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivapmG53
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b894d9a075so16000627a12.2
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 07:57:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796313451; x=1796918251; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fcHKEpQ8d/bE82uNf/B3T/xARUwqZyVhLdS8EbRnxJc=;
-        b=ZMvIkniBBgA66fKdyQ9z4Nwl5BD5PnAmfaidAEO2kZetCVGCQQO8imKIByX4AhZAIF
-         KkKHuXi/QYy+Zvjbzgj2Adhed+9x9jdkIeQD4FAvvERQr8NtbOKR9a60UZBMYcUVVZM4
-         U7FzdRpSyCyI2WTgCaZhf0KWvHnPrb53AD/EL5yemeZwL7/zrwxGfiZVbfJo7NPQLvvs
-         YaBkj0dwpDwU2Ma6Thtahm6dBBsh/oyBwLMZ2e7+sDkE21FNdUx898s3+kENr9p5YJQ9
-         X8YZEqJm6AtQaU2HTUGHGSE6FV+eFY2XtrhZUjaLhrbZ71P/oMRrRDw9Qx0G+C/oW3iF
-         feKA==
+        d=gmail.com; s=20260707; t=1796313452; x=1796918252; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bq2g9v/f7ZfCZIE+WRUM7Jeo+NW9QM3QQWul+TDVaBw=;
+        b=ivapmG53aw5qmV24qNOKQ134frgq5yShrZ2RjyLwmt/S6guZ7bDShwoorOOl6HZ6wo
+         md+qfVO/ekIlqqoxn9Gnadt+H1eQZtS/DN9Mjg8/ekvwmYMnk53+aFgewGVJTSI6tjTY
+         X7Z4qkjbaeUCFbZxz5uKy+h9iD7H7+2oyBRNufQeWsyHgPsVCikasohxuDKFhAxVd54G
+         OphxvdjsTU0KlIdgEHOIeCN34370F9JoQkjgLhDnvKIEpxCzry64HjnKJRjoCz6tbvqk
+         qmGsII9lcXfxMdrkpwOmtI3ZHbuRuKU6NHxm58mVucvo8Ztt7wZF9ERRCaEnjUaWgPU3
+         5MQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796313451; x=1796918251;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fcHKEpQ8d/bE82uNf/B3T/xARUwqZyVhLdS8EbRnxJc=;
-        b=zA1uGUcONjdvDSPQ5EElKLBwUnndJgSE86WdAyAFdYNcXSK2RgwYDBtvlbw4qe+EPe
-         I0Z7JECwRH2GxHa9JvII2Y8rdNjYcMuoFBHoB6YChCishLdjLqoUHnwlU2+gRq4+cmVP
-         Fb8kJL2mmmG9a1MOcDf+spLM8HRdj3uSgIvhzUhya+XSXC0iQ8uV7Bgkb0mylExmTmsX
-         mqiWU/jrkqNcvaSVRGHk7MU4m6DuOVDWMTLM8zffCcB5H0UeqaG3Hx5hjSHDYaOpnYpo
-         OK279U0gFJaNRfMkmkOGfcghRH9Klwg9VqoVLiesRNJrALJ17TlmSHJhJl0r/3lo7WvK
-         y5Eg==
-X-Forwarded-Encrypted: i=1; AL+hErFbsiVixwgj61kQ68HGfD5wzHtMvJxCD3gME+SuJnLiSQGD4tJD/HMM7HTkCIUqRrh2SgYniLtVkkcJ@vger.kernel.org
-X-Gm-Message-State: APuU4Z8z4T8ImnDpgxBN+4OLPBE9au2wuN5zl61HH17Wp79mxEYI6kK5
-	YFuiH3xCbf7Lg14lwbRJ66QPtP674S9pn9IO2v6jLnKOXcr/GjY89VZB
-X-Gm-Gg: AZFdTZfQujmJHbIBIOPSMgTVGazzJFgBZoYCtugHO2upIsz3Sa1FyLsZsPziVh3a81e
-	5jXpnUsY/UTg7celJuANbgabrpS9qVZvgpHLGLijn9a9Hlk01xqUFrFTOSw2qITDu4DSky2r18L
-	D7SaRn0NNvcl+wFZNKKDYwTzFZF5w006xXp7JfPwUWmTIa+Mox0nxYbEh+8m4oSvemmzDJT5wCd
-	SArzpCld0eaPWa3aBRf0MjAmnb9SZNTfltdlnpZmhYf3zrY8l3u0Nx50y41mWrdDJL0FEzQ2Kqx
-	9YMwRpqzsTNoOM78TvbcNB3saoig/gwxaOPk5tAb7p3ULRn/95297PG7143CZs9t4AAcdsP0PQ/
-	8JnlsKl+zON0IWUCxRJ0NxkEwH1VHAL/RD7skJRW8oCaPAMYv3hPOwbWdbUEdMfMBxfUV1ldYRZ
-	j8CqrLJf5OY6HtvXyVpSHe4yekRi4XSnATfAY1KeCjInbIv5kANobPtDWca0BkIHITN/LVpd+KV
-	NK9m6w8wU39u25Z2nhdBM3+msAD3zs5lZiWXpEGWjNAqh59AdtKqOT3cwMtlJVKgFIQQW6/lKG0
-	xKtwsfvnF+94dfkfyE0xTasyzQiXBkCS1I1GYEV9aPzLyiPS/3tMOaH4lhVEPM//v90MSnMKJE3
-	I149Um7TA8G+JoVrsMbdmloxe3EAM8gISO5Lk3e0BDSRq
-X-Received: by 2002:a05:6402:274d:b0:6ba:92c3:ff04 with SMTP id 4fb4d7f45d1cf-6ba92c40932mr26037226a12.26.1796313450601;
-        Thu, 03 Dec 2026 07:57:30 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796313452; x=1796918252;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bq2g9v/f7ZfCZIE+WRUM7Jeo+NW9QM3QQWul+TDVaBw=;
+        b=eHo7n9Xa5DYCXWgAEEFIiPyI/fZDOwVpFYNVyd9hH5pOvejw9qdqFpVDN94l5+f/3C
+         d/Zl92hoCRwLUbiIzdJ3p0c1T/bRXuWsTUTcgo1Cux09QQK/yAM9HGr6HCMebfDUpJrc
+         NeglkIn66Cd3Q7C7lJiZ+8AjDy87kzYSTBaWyaOqTcc/ZufDmcAggomtDLVI3FKZ3jDt
+         C7gKVpMH0AGaRp5roQsSAbUxFloxMrYqbFetx9H39g8MlBy4AMZ99wuySFMvAN9fW4OM
+         lzsNsmOsVpL66UcAoEKo3Bnj8I4zF20za5h1xPMoubEDm7+IPOLHmOtAws+jEaVTONzA
+         EhHg==
+X-Forwarded-Encrypted: i=1; AL+hErGbxa+e6kIrls3HJCZ9lza3Xf1P83OkNJg6Q5i1cff7YAnY4nKXYM2TTLfMadxp1d8CNhRNNQpmwq5C@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ehcLr9+2W8zGuLjo/qLdEXp0xMxGGnQmH582UhD7RZee3LnfJ
+	Jr6bt8B85AqESqlt7WHYaBo04ba3vt0NfBKdZ3rFP3KeFIcXgAg0wxkx
+X-Gm-Gg: AZFdTZc3hPZqZaDabJzpyVijKwYAmga6QamB3MTCQuGW5IgoMNRs65mpcl3OygH8qkY
+	iRUICZP2JIFPq2it6OuRhEgK302Zsm9USTfKPNpa2YhM5pVEyCV0T9JoM/zgvaLjqZ1TLjz8iTj
+	15B21XsiSpRSw1fLIcXJqCXaWIsDJrUSTECPUHuaWhsQ68M1T0jmElmb/Tpt8K81fT5EHWqMx8N
+	eQ8OAPEcrk1lXJ8v79N5Xpta+yKE4r3SW1z4PX6TUUqX5OXIl1d8NUScA+e+X5qXtpYsMEnJ/JE
+	j228UYdigOKqPBJckR9TdG24O4cZG31xOaXiprqc2LRg3PhiEdHYqyNxDyruin/DuNlx0R3NYrd
+	g+MvkYk0UJy1hq7SYUVasl524YOT/+p+sCOOphtRczoFzWkacYth/iw22zteDLmYNyxHgA+LTGS
+	TmvzXlwr6w2ZZETyMP87ll+rpcY78UAa9vbqumrGYfreTS1aP6ikrZeB5z2OOFv2lG2s89DS4fN
+	TupXj55xFZ6HoqJzxiX0qm99rDE97kivl6VcspabXLW6llv8WsIFRTt6qoSdmsLsOzqsQRk21Uw
+	Ki7zk2PfZzWkQjCRCnJ4iOkGLBky2yDcf96Q/q2QcWd0nQQ7Yd7hUap1HrmO95UemOn/eOwV52R
+	oYGThypb5Uy2fk3nNabN6bRmzhCIElW27wb+VfQcYzG7+
+X-Received: by 2002:a05:6402:1e90:b0:6b6:8ed8:765a with SMTP id 4fb4d7f45d1cf-6ba37eb79cdmr30419889a12.38.1796313451916;
+        Thu, 03 Dec 2026 07:57:31 -0800 (PST)
 Received: from thinkpad16.ts.appmire.be ([94.110.48.221])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc65ddf159sm1896383a12.10.2026.12.03.07.57.27
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc65ddf159sm1896383a12.10.2026.12.03.07.57.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:57:29 -0800 (PST)
+        Thu, 03 Dec 2026 07:57:31 -0800 (PST)
 From: Jeroen Trappers <jeroen.trappers@gmail.com>
 To: rafael@kernel.org,
 	daniel.lezcano@kernel.org,
@@ -97,10 +97,12 @@ Cc: rui.zhang@intel.com,
 	linux-pm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] Apple T7000 (A8) die temperature sensors and thermal zones
-Date: Thu,  3 Dec 2026 16:55:57 +0100
-Message-ID: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
+Subject: [PATCH 1/3] dt-bindings: thermal: Add Apple T7000 die temperature sensors
+Date: Thu,  3 Dec 2026 16:55:58 +0100
+Message-ID: <20261203155600.3911447-2-jeroen.trappers@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
+References: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -110,70 +112,112 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Apple A8 has had no thermal zones in Linux: unlike Apple Silicon
-Macs it has no SMC doing thermal management in firmware, and on iOS the
-kernel reads the die sensors itself. With nothing reading them, the
-only protection is the hardware failsafe (SoCHOT) at 120 C.
+The Apple A8 (T7000) has five die temperature sensors, the tempsensor0..4
+nodes of Apple's device tree: two in the power manager, sharing one
+register page, and three in the CPU complex (TCC), sharing a second
+page. Describe them as one thermal sensor whose cell is Apple's
+tempsensor index; the TCC page is optional.
 
-This adds a binding and a driver for the A8's five die temperature
-sensors (two in the power manager, three in the CPU complex), and
-thermal zones in t7000.dtsi on three of them that throttle the CPUs
-from 70 C, with 90 C hot and 100 C critical.
+The binding was drafted with an LLM coding assistant and reviewed by me.
 
-The register interface is the one iOS drives (AppleT700XTempSensor):
-only 32-bit accesses, a freeze / read / restart of each sensor's
-accumulator, no writes to calibration, alarm or SoCHOT registers, and
-the per-sensor offsets from the tempsensor0..4 nodes of the iPhone 6
-device tree. The driver is adapted from Berkay Kösebay's out-of-tree
-A9 (S8003) driver for the same block. The A8X (t7001) has the same
-block; a compatible for it can follow once it is tested there.
-
-Testing, on an iPhone 6 (N61), with this driver byte-identical on a
-7.3-rc1 based kernel (the iPhone 6 port this work comes from), whose
-t7000.dtsi has the same sensor node and whose n61 zones use the same
-sensors and trips (plus a GPU cooling map for a GPU driver that is not
-upstream); the v7.4-rc5 tree itself was not booted:
- - the used sensors (IDs 0, 1, 4) accumulate about 400 samples a
-   second; the unused TCC0 / TCC1 are left untouched; unbinding the
-   driver stops the used ones again;
- - 37 / 38 / 40 C (SOC0 / SOC1 / CPU complex) idle after boot;
- - two busy cores take the CPU complex sensor past 70 C within 10 s;
-   the zone steps the CPUs to 1128 MHz and holds 67-74 C, while the
-   power manager sensors stay at 55-61 C.
-On v7.4-rc5: W=1 / W=12 builds (arm64, and x86_64 with COMPILE_TEST),
-checkpatch --strict, dt_binding_check and CHECK_DTBS for every t7000
-board are clean.
-
-Tool use (Documentation/process/generated-content.rst): the series was
-written with an LLM coding assistant over a longer working session. It
-drafted the driver (adapting the A9 driver to the A8 offsets and the
-iOS register sequence), the binding, the device tree nodes and the
-changelogs, and ran the on-device register checks, thermal tests and
-build and schema checks under my direction; a separate LLM review pass
-found issues that were fixed before posting. I have reviewed the
-series and can answer for it.
-
-Jeroen Trappers (3):
-  dt-bindings: thermal: Add Apple T7000 die temperature sensors
-  thermal/drivers/apple: Add T7000 (A8) on-die temperature sensor driver
-  arm64: dts: apple: t7000: Add die temperature sensors and thermal
-    zones
-
- .../bindings/thermal/apple,t7000-thermal.yaml |  65 +++++
- MAINTAINERS                                   |   8 +
- arch/arm64/boot/dts/apple/t7000.dtsi          | 119 +++++++++
- drivers/thermal/Kconfig                       |  13 +
- drivers/thermal/Makefile                      |   1 +
- drivers/thermal/apple_t7000_thermal.c         | 239 ++++++++++++++++++
- 6 files changed, 445 insertions(+)
+Signed-off-by: Jeroen Trappers <jeroen.trappers@gmail.com>
+---
+ .../bindings/thermal/apple,t7000-thermal.yaml | 65 +++++++++++++++++++
+ MAINTAINERS                                   |  7 ++
+ 2 files changed, 72 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
- create mode 100644 drivers/thermal/apple_t7000_thermal.c
 
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml b/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+new file mode 100644
+index 000000000000..c5418ba9697b
+--- /dev/null
++++ b/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+@@ -0,0 +1,65 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/thermal/apple,t7000-thermal.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Apple T7000 (A8) die temperature sensors
++
++maintainers:
++  - Jeroen Trappers <jeroen.trappers@gmail.com>
++
++description:
++  The Apple A8 (T7000) has five die temperature sensors, the tempsensor0..4
++  nodes of Apple's device tree. Two are in the power manager and share one
++  register page; three are in the CPU complex (TCC) and share a second page.
++  Each sensor accumulates samples between a start and a freeze of its
++  control register; the result is a signed fixed-point temperature in
++  degrees Celsius, converted with the calibration the boot chain programs.
++
++$ref: thermal-sensor.yaml#
++
++properties:
++  compatible:
++    const: apple,t7000-thermal
++
++  reg:
++    minItems: 1
++    items:
++      - description: power manager (SOC) sensor page
++      - description: CPU complex (TCC) sensor page
++
++  reg-names:
++    minItems: 1
++    items:
++      - const: soc
++      - const: tcc
++
++  "#thermal-sensor-cells":
++    const: 1
++    description: |
++      The sensor ID, Apple's tempsensor index:
++        0 = power manager (SOC) sensor 0
++        1 = power manager (SOC) sensor 1
++        2 = CPU complex (TCC) sensor 0
++        3 = CPU complex (TCC) sensor 1
++        4 = CPU complex (TCC) sensor 2
++      IDs 2 to 4 need the "tcc" page.
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - "#thermal-sensor-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    thermal-sensor@e02b000 {
++        compatible = "apple,t7000-thermal";
++        reg = <0x0e02b000 0x1000>,
++              <0x02230000 0x1000>;
++        reg-names = "soc", "tcc";
++        #thermal-sensor-cells = <1>;
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c49..667f9f37b824 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2140,6 +2140,13 @@ L:	linux-hwmon@vger.kernel.org
+ S:	Odd fixes
+ F:	drivers/hwmon/applesmc.c
+ 
++APPLE T7000 THERMAL DRIVER
++M:	Jeroen Trappers <jeroen.trappers@gmail.com>
++L:	asahi@lists.linux.dev
++L:	linux-pm@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
++
+ APPLETALK NETWORK LAYER
+ L:	netdev@vger.kernel.org
+ S:	Obsolete
 -- 
 2.47.3
 
