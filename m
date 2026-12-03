@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796283218;
-	b=WV15JWXfD9AiKhidmW8TZY26qK53rELDnlu5Pypbh1oeaibnvuUkklKjJHYrQff9nL4Q
-	 fcki9COidHM2U3d3jDtWjLEtLggs86xORy43F7IKP4crh+jrozvLT9lbPQD3VMHlDFD6D
-	 pGcJXYkTr02q1vC1rr9sufDZCVjwuH2Lve3VknBy512caZw+Cn4TAy0zTvCUWwXvzhx7K
-	 UQZlIjZitB9lP8m7PQkiEa4DYijgK3vR2BReQ3l9aS5osVbknNr8TH3gZt/23qGapHVO5
-	 mgpXB8X7XB++AE/2lWxnosxI+Q2qj/Vg1YUra1joBs/maBYTlnAicByzno9JoaMA1fQ==
+	t=1796283229;
+	b=3Yb/ia84D9TQHOqH/dAMC/C7NKr6EAP7ho7SNIa+ihop3CbSYR47RBzLpA8DuPp2FZ5c
+	 5z5CDjSa3YHqEkYit7wWeUtTAr4wzOPjYBT9S7e/61RBf5FAhRq0GPHBUG6S67QXQeSv0
+	 WMoys6Z505OwhX4wApX8wtRtGPVoF2KaIVFGcYC/uvftJKhTVsAJlcBC8mCDCliLGzbPb
+	 p6uGGpgNh56ucxkPVSa3o3OYcrvQPTn8cklCfdqKrhencuuSNK0ZKuJJeRkYt/d3ddr8M
+	 tiXdi+PmZ4QyuRW3TxJNdVkNP/FjiRCVvfR0rWVwv+2mNsDVVBvy752gohTK/eVd2dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283229;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zejWPTgdBrpPJr4O3ih6y16ThEWl1ZcIa3GREfX+Cyw=;
-	b=3RtANHKh9iyWj+2+ZimuNAPgKKdyUbPCFUXcpGBHwth1Yc4VmPufPcWrTa6mQN+m/ZWx
-	 NqWVFtY6ij5IO9X3w7x+3cq9a2cde9WM9K3adydxX87JDmnUGVAZawWytXdcykn3JQDya
-	 W0WWIqilvGSf/PCn8XhrN7dXvxJyrZnWFJRljlR27U/giXV8/L8pYvxgMJ2iJcX6ZLEC9
-	 u4dtHKmlXUC2hb8kY6zisaR5tzCRU+9EdY51jmILvJeGdjglI8hG//Qktmxw/jI2ycL8y
-	 yvmvD+TML9b6H2wG2PEQ2/XECNt/zSpUvrpJmLNvJfvrikrPFRlUhfz0tVFnXynZh4Q==
+	bh=zdBxTBbPTxwuc0KS3peEe+nSUVSzu3exC5TSIHkxmlw=;
+	b=JfNg0AyRV7DUpkoOo9qh2A1b3JpFVU7cp7L8jSmZI4KoUxfxo5qhO9egvsG5JBdFkWd6
+	 dhoNQeek+ldCFfTIxSZ/JA5eKop0TS4gTsaXvOtdXg4puASII+moZ13VsZLg/KYTejMdN
+	 Gh32OG5yKb0g2azxv9OKLJ2bvZQY+N+QZ5yoom210fkN9HytLjiIlwhlGeD38d736kqPN
+	 b8qJvd5Xu+WsmzAEF6DHtIaKfjW6rXq8YcWz1s6nblxwYm6yAdN1o25oLMrNjQcs4AOWc
+	 cJdg3t1TLUuJiLGT829fM2aL+nP9rflOhXMv88iIc4vdQBXPo1flsvnsC6FFriFL+vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLRjcw3U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhETJWyR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F08C606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 07:33:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79BD4606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 07:33:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLRjcw3U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 399771F00893;
-	Thu,  3 Dec 2026 07:33:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhETJWyR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5AF41F000C1;
+	Thu,  3 Dec 2026 07:33:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796283218;
-	bh=zejWPTgdBrpPJr4O3ih6y16ThEWl1ZcIa3GREfX+Cyw=;
+	s=k20260515; t=1796283229;
+	bh=zdBxTBbPTxwuc0KS3peEe+nSUVSzu3exC5TSIHkxmlw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OLRjcw3UH5QEdAlmYYRmNacZjrwM36aluCQAY0RiSraBQpFX0u7T1ruKJsSjj62YJ
-	 ho0IVDO7trVaXeGQfAvGvEABJi29XcLa4dnNj1bBQt4DFV8Drc5F0j65J5++7wBFY6
-	 gzadx1R6gkL5jpgJiMokW89UOE9pbkTxly42WioM9Pv3KrVR2SAhMrgomAV2eY9+hM
-	 n+8zOWjK50H3UsAuDPtJu2jbxhCoshR6FTY/cYWBbLOzyZniGAG2vsD9Jb9Ow7u/9u
-	 Gn+mJnsqJz1reNx5AhnguJNdWFdqI1YZv1qLluFPiBWts+FGNycSaJOALOEdNQQ0dZ
-	 3sWDRL8YIM3Zw==
-Message-ID: <sashiko-outbox-247293@kernel.org>
+	b=OhETJWyRgdAuFTVuTryMarc1xrq2cI41ks82vTwJI3iCWIgoe1Uql9BuDsj5QDtt0
+	 jRcniRT8VQ0g/UkkoebIuXKur+AQZsyyd3Va6O5ojzmL4q6+lAElG7pOOpl8R9MqJg
+	 C88veBND1W1FjAUwXXk4PhheBnYk0tSCdy2MislHxp/11O5AWli5BcipoUeHTqCfDo
+	 m97qmPrcVN2xvl9JJVIl396aSLBB/xFLE0DMHFnMGRj8DpTVrN+dvLONbXBxHMNW9+
+	 Fe+POJdnu4n5iHnrpEkeNpU8Yg9YAoYNFdrO5xALesgf1U/5vYlgiyKHvxiQiwtmQO
+	 i7id5Q0eW81aw==
+Message-ID: <sashiko-outbox-247294@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 10/17] wifi: cc33xx: Add rx.c, rx.h
+Subject: Re: [PATCH v6 04/17] wifi: cc33xx: Add sdio.c, io.c, io.h
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ramesh Ramalingam" <r-ramalingam@ti.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203070906.1294171-11-r-ramalingam@ti.com>
+In-Reply-To: <20261203070906.1294171-5-r-ramalingam@ti.com>
 References: <20261203070906.1294171-1-r-ramalingam@ti.com>
- <20261203070906.1294171-11-r-ramalingam@ti.com>
+ <20261203070906.1294171-5-r-ramalingam@ti.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 07:33:37 +0000
+Date: Thu, 03 Dec 2026 07:33:48 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,349 +60,447 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 11 potential
+Thank you for your contribution! Sashiko AI review found 17 potential
 issues to consider:
-- [High] wifi: cc33xx: concurrent cc33xx_flush_deferred_work() races
-  with netstack_work
-- [High] wifi: cc33xx: desc->length underflow causes infinite loop or
-  OOB read in rx.c
-- [High] wifi: cc33xx: unchecked nab_rx_header->len causes OOB read in
-  cc33xx_rx()
-- [High] wifi: cc33xx: teardown ordering UAF in cc33xx_remove() and
-  cc33xx_turn_off()
-- [Medium] wifi: cc33xx: OOB read on split descriptor in
-  cc33xx_rx_handle_packet()
-- [Medium] wifi: cc33xx: missing skb->len checks in
-  cc33xx_rx_get_packet_data()
-- [Medium] wifi: cc33xx: partial_rx.skb leaked on firmware recovery and
-  driver removal
-- [Medium] wifi: cc33xx: cc33xx_rx_status() passes unsupported rate_idx
-  to mac80211
-- [Low] wifi: cc33xx: unratelimited dev_warn()/dev_err() in RX path
-  under cc->mutex
-- [Low] wifi: cc33xx: missing le16_to_cpu() on __le16 fields in rx.c
-  debug logs
-- [Low] wifi: cc33xx: double subtraction of pad_len in
-  cc33xx_rx_get_packet_data()
+- [High] wifi: cc33xx: uninitialized struct resource in
+  sdio_cc33xx_probe()
+- [High] wifi: cc33xx: use-after-free before IRQ teardown in
+  sdio_cc33xx_remove()
+- [High] wifi: cc33xx: deadlock and sleep-in-atomic in
+  cc33xx_sdio_disable_irq()
+- [Medium] wifi: cc33xx: use-after-free before free_irq() in
+  sdio_cc33xx_probe()
+- [Medium] wifi: cc33xx: runtime PM ref leak in cc33xx_sdio_power_on()
+  on error
+- [Medium] wifi: cc33xx: unbalanced pm_runtime_put_noidle() on probe
+  failure
+- [Medium] wifi: cc33xx: missing disable_irq_wake() on
+  sdio_cc33xx_probe() error
+- [Medium] wifi: cc33xx: cc33xx_suspend() returns -EINVAL when core
+  driver unbound
+- [Medium] wifi: cc33xx: cc33xx_probe_of() loses -EPROBE_DEFER from DT
+  IRQ parse
+- [Medium] wifi: cc33xx: unchecked sdio_f0_readb() in
+  cc33xx_enable_async_interrupt()
+- [Medium] wifi: cc33xx: ignored sdio_claim_irq() error in
+  cc33xx_sdio_enable_irq()
+- [Medium] wifi: cc33xx: cc33xx_sdio_set_block_size() ignores block-size
+  error
+- [Low] wifi: cc33xx: unprefixed global lock helpers and void* IRQ
+  handler
+- [Low] wifi: cc33xx: prohibited linux/gpio.h include and missing
+  headers in sdio.c
+- [Low] wifi: cc33xx: unused include of deprecated linux/gpio.h in
+  sdio.c
+- [Low] wifi: cc33xx: local SDIO IDs and early quirk mutation in
+  sdio_cc33xx_probe()
+- [Low] wifi: cc33xx: IRQ_NOAUTOEN flag leaked in sdio_cc33xx_probe()
 --
 
-commit 0a5e47272fafbb9009679e3984d494d3dc15af9f
+commit a2cbcc4a1c662264be0a93163a1e9980d328c46f
 Author: Michael Nemanov <michael.nemanov@ti.com>
 
-wifi: cc33xx: Add rx.c, rx.h
+wifi: cc33xx: Add sdio.c, io.c, io.h
 
-This commit adds RX buffer parsing, descriptor handling, and RX filter
-helpers for the TI CC33xx wireless driver.
+This commit adds the SDIO transport driver and abstract I/O wrapper layer
+for TI CC33xx wireless devices, supporting both out-of-band GPIO and
+in-band SDIO interrupts.
 
-> diff --git a/drivers/net/wireless/ti/cc33xx/rx.c b/drivers/net/wireless/t=
-i/cc33xx/rx.c
+> diff --git a/drivers/net/wireless/ti/cc33xx/io.h b/drivers/net/wireless/t=
+i/cc33xx/io.h
 > new file mode 100644
-> index 0000000000000..81e16749ed0be
+> index 0000000000000..35f6d4b483a6b
 > --- /dev/null
-> +++ b/drivers/net/wireless/ti/cc33xx/rx.c
-> @@ -0,0 +1,385 @@
+> +++ b/drivers/net/wireless/ti/cc33xx/io.h
 
 [ ... ]
 
-> +	rate_idx =3D cc33xx_rate_to_idx(desc->rate, status->band);
-> +	if (rate_idx =3D=3D CONF_HW_RXTX_RATE_UNSUPPORTED)
-> +		dev_err(cc->dev,  "Invalid RX rate from HW: %d\n", desc->rate);
-> +
-> +	status->rate_idx =3D  rate_idx;
-
-[Severity: Medium]
-Can passing CONF_HW_RXTX_RATE_UNSUPPORTED (0xff) in status->rate_idx trigger
-warnings in mac80211?
-
-When firmware reports an unmapped rate (such as desc->rate =3D=3D 0 or a ra=
-te
-above CONF_HW_RATE_INDEX_MAX), cc33xx_rx_status() logs an error but still
-passes 0xff to ieee80211_rx_ni().  ieee80211_rx_list() treats an out-of-ran=
-ge
-rate_idx as a driver bug, emitting WARN/WARN_ON/WARN_ONCE splats before
-dropping the frame.  Should this clamp rate_idx to a valid fallback (such as
-0) or drop the frame instead?
-
-[ ... ]
-
-> +		if (unlikely(desc_err_code & CC33XX_RX_DESC_MIC_FAIL)) {
-> +			status->flag |=3D RX_FLAG_MMIC_ERROR;
-> +			dev_warn(cc->dev, "Michael MIC error. Desc: 0x%x\n",
-> +				 desc_err_code);
-> +		}
+> +void claim_core_status_lock(struct cc33xx *cc);
+> +void release_core_status_lock(struct cc33xx *cc);
 
 [Severity: Low]
-Should this dev_warn(), along with the dev_err() for invalid RX rates above
-and the dev_warn() for CC33XX_RX_DESC_DECRYPT_FAIL in
-cc33xx_rx_get_packet_descriptor(), be ratelimited?
+Should claim_core_status_lock() and release_core_status_lock() carry the
+cc33xx_ prefix used by the other helpers in io.h to avoid putting generic
+names into the global symbol namespace when built into vmlinux?
 
-All three run per received packet while cc->mutex is held in
-cc33xx_irq_work().  A nearby peer sending forged frames that fail decryption
-or Michael MIC verification can flood the kernel log and stall operations
-waiting on cc->mutex.
+Similarly, cc33xx_set_irq_handler() in sdio.c takes an untyped void *
+handler and assigns it to pdev_data->irq_handler, bypassing compile-time
+prototype checking instead of taking a typed function pointer.
 
-[ ... ]
-
-> +	/* Descriptor was fully copied */
-> +	pkt_data_len =3D cc->partial_rx.original_bytes;
-> +	pkt_data_len -=3D	sizeof(struct cc33xx_rx_descriptor);
-> +
-> +	if (unlikely(cc->partial_rx.desc.status & CC33XX_RX_DESC_DECRYPT_FAIL))=
- {
-> +		dev_warn(cc->dev, "corrupted packet in RX: status: 0x%x len: %d\n",
-> +			 cc->partial_rx.desc.status & CC33XX_RX_DESC_STATUS_MASK,
-> +			pkt_data_len);
-> +
-> +		/* If frame can be fully dropped */
-> +		if (pkt_data_len <=3D *raw_buffer_len) {
-> +			*raw_buffer_len -=3D  pkt_data_len;
-> +			cc->partial_rx.status =3D CURR_RX_START;
-> +		} else {
-> +			cc->partial_rx.handled_bytes +=3D *raw_buffer_len;
-> +			cc->partial_rx.status =3D CURR_RX_DROP;
-> +			*raw_buffer_len =3D 0;
-> +		}
-> +		goto out;
-> +	}
-
-[Severity: High]
-Can a malformed descriptor with desc->length < sizeof(struct
-cc33xx_rx_descriptor) cause an infinite loop or an out-of-bounds read?
-
-Without a lower-bound check on original_bytes, subtracting 16 underflows u16
-pkt_data_len to 65520..65535.  On the normal path this requests a ~64 KB
-allocation under cc->mutex and absorbs subsequent RX traffic.
-
-On the drop path (decrypt failure or __dev_alloc_skb() failure),
-handled_bytes becomes greater than original_bytes, status becomes
-CURR_RX_DROP, and *raw_buffer_len is set to 0.  cc33xx_rx_handle_packet()
-then immediately calls cc33xx_rx_drop_packet_data(), where signed promotion
-makes (original_bytes - handled_bytes) negative:
-
-drivers/net/wireless/ti/cc33xx/rx.c:cc33xx_rx_drop_packet_data() {
-	if (*raw_buffer_len >=3D
-		(cc->partial_rx.original_bytes - cc->partial_rx.handled_bytes)) {
-		*raw_buffer_len -=3D cc->partial_rx.original_bytes -
-				cc->partial_rx.handled_bytes;
-		cc->partial_rx.handled_bytes =3D 0;
-		cc->partial_rx.status =3D CURR_RX_START;
-	}
-}
-
-That increases *raw_buffer_len instead of decreasing it.  Back in
-cc33xx_rx(), consumed_bytes becomes 0 (looping forever while holding
-cc->mutex) or underflows u16 if the descriptor was split across transfers,
-advancing pkt_offset ~65 KB past cc->aggr_buf.
-
-> +	skb =3D __dev_alloc_skb(pkt_data_len, GFP_KERNEL);
+> diff --git a/drivers/net/wireless/ti/cc33xx/sdio.c b/drivers/net/wireless=
+/ti/cc33xx/sdio.c
+> new file mode 100644
+> index 0000000000000..5edbe1ebc7a80
+> --- /dev/null
+> +++ b/drivers/net/wireless/ti/cc33xx/sdio.c
+> @@ -0,0 +1,515 @@
 
 [ ... ]
 
-> +	cc->partial_rx.skb =3D skb;
-> +	cc->partial_rx.status =3D CURR_RX_DATA;
-
-[Severity: Medium]
-Does cc->partial_rx.skb leak if firmware recovery or device removal happens
-while a split RX frame is in CURR_RX_DATA?
-
-cc->partial_rx.skb is never cleared to NULL after being queued to
-deferred_rx_queue, and neither cc33xx_turn_off() nor cc33xx_free_hw() frees
-an in-progress partial_rx.skb.  Adding an RX reset helper that frees and
-clears partial_rx.skb during teardown and recovery would prevent the leak.
-
-[ ... ]
-
-> +	rx_align =3D cc->partial_rx.desc.header_alignment;
-> +	if (rx_align =3D=3D CC33XX_RX_BUF_PADDED)
-> +		skb_pull(cc->partial_rx.skb, RX_BUF_ALIGN);
-> +
-> +	extra_bytes =3D cc->partial_rx.desc.pad_len;
-> +	if (extra_bytes !=3D 0)
-> +		skb_trim(cc->partial_rx.skb,
-> +			 cc->partial_rx.skb->len - extra_bytes);
-> +
-> +	hdr =3D (struct ieee80211_hdr *)cc->partial_rx.skb->data;
-> +
-> +	if (ieee80211_is_beacon(hdr->frame_control))
-> +		beacon =3D 1;
-> +	if (ieee80211_is_probe_resp(hdr->frame_control))
-> +		is_probe_resp =3D 1;
-> +
-> +	cc33xx_rx_status(cc, &cc->partial_rx.desc,
-> +			 IEEE80211_SKB_RXCB(cc->partial_rx.skb),
-> +			 beacon, is_probe_resp);
-> +
-> +	seq_num =3D le16_get_bits(hdr->seq_ctrl, IEEE80211_SCTL_SEQ);
-
-[Severity: Medium]
-Can this read past skb->tail or underflow skb_trim() on short or malformed
-frames?
-
-skb_pull() and skb_trim() are called without checking that skb->len is at
-least RX_BUF_ALIGN or extra_bytes; if extra_bytes > skb->len, the unsigned
-subtraction wraps near UINT_MAX so skb_trim() leaves the frame untrimmed.
-
-In addition, hdr->frame_control and hdr->seq_ctrl (offset 22..23) are read
-unconditionally without checking skb->len.  Any frame shorter than 24 bytes,
-such as an 802.11 control frame, reads past skb->tail into uninitialized
-buffer memory or skb_shared_info.
-
-> +	cc33xx_debug(cc->dev, DEBUG_RX, "rx skb 0x%p: %d B %s seq %d link id %d=
-\n",
-> +		     cc->partial_rx.skb,
-> +		     cc->partial_rx.skb->len - cc->partial_rx.desc.pad_len,
-> +		     beacon ? "beacon" : "", seq_num, cc->partial_rx.desc.hlid);
+> +#include <linux/gpio.h>
 
 [Severity: Low]
-Does this debug log subtract cc->partial_rx.desc.pad_len twice?  skb_trim()
-already removed extra_bytes from cc->partial_rx.skb->len just above.
+This file does not call any GPIO APIs, and include/linux/gpio.h is
+deprecated with a notice that it must not be included by new code.  Can
+this include be dropped?
 
-> +	cc33xx_debug(cc->dev, DEBUG_RX, "rx frame. frame type 0x%x, frame lengt=
-h 0x%x, frame address %p\n",
-> +		     hdr->frame_control, cc->partial_rx.skb->len,
-> +		     cc->partial_rx.skb->data);
+> +#include <linux/pm_runtime.h>
+> +#include <linux/of_irq.h>
+> +
+> +#include "cc33xx.h"
+> +#include "io.h"
 
 [Severity: Low]
-Should hdr->frame_control here and desc->length in cc33xx_rx_handle_packet()
-be wrapped in le16_to_cpu()?  Both are __le16 fields passed directly to 0x%=
-x,
-which causes sparse warnings and byte-swapped output on big-endian hosts.
+In addition to the prohibited linux/gpio.h include, sdio.c includes io.h
+without using any declaration from it, while relying on transitive includes
+for linux/module.h, linux/mmc/card.h, linux/interrupt.h, linux/irq.h, and
+linux/of.h.  Adding direct includes for the APIs used here will keep this
+file resilient to header cleanups.
 
-> +	/* Adding frame to queue */
-> +	skb_queue_tail(&cc->deferred_rx_queue, cc->partial_rx.skb);
-> +	cc->rx_counter++;
-> +	cc->partial_rx.status =3D CURR_RX_START;
 > +
-> +	/* Make sure the deferred queues don't get too long */
-> +	defer_count =3D skb_queue_len(&cc->deferred_tx_queue);
-> +	defer_count +=3D skb_queue_len(&cc->deferred_rx_queue);
-> +	if (defer_count >=3D CC33XX_RX_QUEUE_MAX_LEN)
-> +		cc33xx_flush_deferred_work(cc);
-> +	else
-> +		queue_work(cc->freezable_netstack_wq, &cc->netstack_work);
+> +#ifndef SDIO_VENDOR_ID_TI
+> +#define SDIO_VENDOR_ID_TI		0x0097
+> +#endif
+> +
+> +#define SDIO_DEVICE_ID_CC33XX_NO_EFUSE	0x4076
+> +#define SDIO_DEVICE_ID_TI_CC33XX	0x4077
 
-[Severity: High]
-Can calling cc33xx_flush_deferred_work() directly here race with
-cc33xx_netstack_work() and violate mac80211's RX serialization contract?
+[Severity: Low]
+Should these IDs use linux/mmc/sdio_ids.h instead of local definitions?
+sdio_ids.h already defines SDIO_VENDOR_ID_TI and 0x4076 as
+SDIO_DEVICE_ID_TI_WL1271, so exporting 0x0097:0x4076 in cc33xx_devices[]
+collides with wlcore_sdio's modalias and causes both modules to autoload on
+0x0097:0x4076 hardware.
 
-CPU0 (freezable_wq)                  CPU1 (freezable_netstack_wq)
-cc33xx_irq_work()                    cc33xx_netstack_work()
-  guard(mutex)(&cc->mutex)             cc33xx_flush_deferred_work()
-  cc33xx_rx()                            ieee80211_rx_ni()
-    cc33xx_rx_get_packet_data()
-      if (defer_count >=3D 256)
-        cc33xx_flush_deferred_work()
-          ieee80211_rx_ni()  <-- concurrent mac80211 RX
-
-Under heavy traffic, both workers dequeue from deferred_rx_queue and
-deferred_tx_queue at the same time and call ieee80211_rx_ni() and
-ieee80211_tx_status_ni() concurrently for the same ieee80211_hw.  mac80211
-forbids concurrent calls to these functions; doing so races on unlocked
-fragment reassembly state in ieee80211_reassemble_add() (risking SKB list
-corruption or out-of-bounds cache indexing) and CCMP PN replay tracking in
-ieee80211_crypto_ccmp_decrypt().  Running the flush synchronously here also
-holds cc->mutex across network-stack delivery, stalling hardware I/O and
-mac80211 control ops.
-
-[Severity: High]
-Can this queue_work() path and cc33xx_turn_off() trigger a use-after-free on
-cc->hw during device removal?
-
-CPU0                                 CPU1
-cc33xx_remove()
-  cc33xx_unregister_hw()
-  cc33xx_turn_off()
-    cc33xx_flush_deferred_work()
-      ieee80211_rx_ni()  <-- hw already unregistered
-    cancel_work_sync(&netstack_work)
-                                     cc33xx_irq_work()
-                                       cc33xx_rx_get_packet_data()
-                                         queue_work(..., &netstack_work)
-    cancel_work_sync(&irq_deferred_work)
-  cc33xx_free_hw()
-    destroy_workqueue(freezable_netstack_wq)
-      cc33xx_netstack_work()
-        ieee80211_rx_ni()  <-- use-after-free
-
-In main.c, cc33xx_remove() calls cc33xx_unregister_hw() before
-cc33xx_turn_off(), so cc33xx_flush_deferred_work() feeds frames into an
-already-unregistered ieee80211_hw.  Inside cc33xx_turn_off(),
-cancel_work_sync(&cc->netstack_work) also runs before
-cancel_work_sync(&cc->irq_deferred_work), allowing an in-flight
-cc33xx_irq_work() to re-queue netstack_work after it was cancelled.  Stoppi=
-ng
-IRQs and cancelling irq_deferred_work before netstack_work, and shutting do=
-wn
-RX before ieee80211_unregister_hw(), would avoid both races.
+In addition, sdio_cc33xx_probe() sets MMC_QUIRK_LENIENT_FN0 and
+MMC_QUIRK_BLKSZ_FOR_BYTE_MODE on the shared func->card->quirks before
+cc33xx_probe_of() confirms the device matches ti,cc3300, mutating card
+state even when rejecting a non-CC33xx card with -ENODEV.
 
 [ ... ]
 
-> +	if (cc->partial_rx.status =3D=3D CURR_RX_START) {
-> +		WARN_ON(*raw_buffer_len < 2);
-> +		desc =3D (struct cc33xx_rx_descriptor *)raw_buffer_ptr;
-> +		cc->partial_rx.original_bytes =3D le16_to_cpu(desc->length);
-> +		cc->partial_rx.handled_bytes =3D 0;
-> +		cc->partial_rx.status =3D CURR_RX_DESC;
-> +
-> +		cc33xx_debug(cc->dev, DEBUG_RX, "rx frame. desc length 0x%x, alignment=
- 0x%x, padding 0x%x\n",
-> +			     desc->length, desc->header_alignment, desc->pad_len);
-> +	}
-
-[Severity: Medium]
-Can a split RX descriptor cause an out-of-bounds read and corrupt
-cc->partial_rx.original_bytes here?
-
-WARN_ON(*raw_buffer_len < 2) does not stop execution.  If a transfer bounda=
-ry
-leaves 1 byte, desc->length reads 1 byte past the valid RX buffer into
-partial_rx.original_bytes, and cc33xx_rx_get_packet_descriptor() never
-reloads original_bytes from cc->partial_rx.desc.length after reassembly
-completes, permanently desynchronizing the RX stream.
-
-Even for larger split descriptors (*raw_buffer_len < 16), the debug print
-reads desc->header_alignment and desc->pad_len (up to offset 14) past the
-valid buffer when DEBUG_RX is enabled.  Deferring both the length read and
-the debug print until cc33xx_rx_get_packet_descriptor() finishes copying all
-16 bytes would avoid reading incomplete descriptors.
-
-[ ... ]
-
-> +int cc33xx_rx(struct cc33xx *cc, u8 *rx_buf_ptr, u16 rx_buf_len)
+> +static void cc33xx_sdio_set_block_size(struct device *child,
+> +				       unsigned int blksz)
 > +{
-> +	u16 local_rx_buffer_len =3D rx_buf_len;
-> +	u16 pkt_offset =3D 0;
-> +	u16 consumed_bytes;
-> +	u16 prev_rx_buf_len;
+> +	struct cc33xx_sdio_glue *glue =3D dev_get_drvdata(child->parent);
+> +	struct sdio_func *func =3D dev_to_sdio_func(glue->dev);
 > +
-> +	/* Split data into separate packets */
-> +	while (local_rx_buffer_len > 0) {
+> +	sdio_claim_host(func);
+> +	sdio_set_block_size(func, blksz);
+> +	sdio_release_host(func);
+> +}
+
+[Severity: Medium]
+Why is the return value of sdio_set_block_size() discarded here?
+
+When sdio_set_block_size() fails (for example with -EINVAL or an FBR write
+error), func->cur_blksize is left unchanged, yet cc33xx_set_block_size() in
+io.c unconditionally returns true.  cc33xx_chip_wakeup() relies on a false
+return to clear CC33XX_QUIRK_TX_BLOCKSIZE_ALIGN, so subsequent transfers
+would use a mismatched block size.
+
+[ ... ]
+
+> +static int cc33xx_sdio_power_on(struct cc33xx_sdio_glue *glue)
+> +{
+> +	int ret;
+> +	struct sdio_func *func =3D dev_to_sdio_func(glue->dev);
+> +	struct mmc_card *card =3D func->card;
+> +
+> +	ret =3D pm_runtime_get_sync(&card->dev);
+> +	if (ret < 0) {
+> +		pm_runtime_put_noidle(&card->dev);
+> +		dev_err(glue->dev, "%s: failed to get_sync(%d)\n",
+> +			__func__, ret);
+> +
+> +		return ret;
+> +	}
+> +
+> +	sdio_claim_host(func);
+> +	ret =3D sdio_enable_func(func);
+> +	sdio_release_host(func);
+> +
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Does this leak a runtime PM reference on card->dev when sdio_enable_func()
+fails?
+
+If sdio_enable_func() returns an error, cc33xx_power_on() leaves
+CC33XX_FLAG_GPIO_POWER clear, so cc33xx_power_off() will not call
+cc33xx_sdio_power_off() to drop the reference taken by
+pm_runtime_get_sync().  Calling pm_runtime_put(&card->dev) on error (and
+using pm_runtime_resume_and_get()) would keep the count balanced.
+
+[ ... ]
+
+> +static void cc33xx_enable_async_interrupt(struct sdio_func *func)
+> +{
+> +	u8 reg_val;
+> +	const int CCCR_REG_16_ADDR =3D 0x16;
+> +	const int ENABLE_ASYNC_IRQ_BIT =3D BIT(1);
+> +
+> +	reg_val =3D sdio_f0_readb(func, CCCR_REG_16_ADDR, NULL);
+> +	reg_val |=3D ENABLE_ASYNC_IRQ_BIT;
+> +	sdio_f0_writeb(func, reg_val, CCCR_REG_16_ADDR, NULL);
+> +}
+
+[Severity: Medium]
+Can ignoring the error from sdio_f0_readb() corrupt CCCR register 0x16?
+
+sdio_f0_readb() returns 0xFF on a transfer error, so without checking
+err_ret a transient CMD52 read failure causes sdio_f0_writeb() to write
+0xFF back to SDIO_CCCR_INTERRUPT_EXT and clobber reserved bits.  This also
+sets EAI without checking SDIO_INTERRUPT_EXT_SAI or updating
+func->card->cccr.enable_async_irq, and duplicates SDIO_CCCR_INTERRUPT_EXT
+and SDIO_INTERRUPT_EXT_EAI from linux/mmc/sdio.h.
+
+> +
+> +static void cc33xx_sdio_enable_irq(struct device *child)
+> +{
+> +	struct cc33xx_sdio_glue *glue =3D dev_get_drvdata(child->parent);
+> +	struct sdio_func *func =3D dev_to_sdio_func(glue->dev);
+> +
+> +	sdio_claim_host(func);
+> +	cc33xx_enable_async_interrupt(func);
+> +	sdio_claim_irq(func, inband_irq_handler);
+> +	sdio_release_host(func);
+> +}
+
+[Severity: Medium]
+Does discarding the return value of sdio_claim_irq() hide in-band IRQ
+registration failures?
+
+If sdio_claim_irq() fails (for example with -EBUSY or an SDIO I/O error),
+func->irq_handler stays NULL and the driver silently receives no in-band
+interrupts until later boot or command timeouts.
+
+> +
+> +static void cc33xx_sdio_disable_irq(struct device *child)
+> +{
+> +	struct cc33xx_sdio_glue *glue =3D dev_get_drvdata(child->parent);
+> +	struct sdio_func *func =3D dev_to_sdio_func(glue->dev);
+> +
+> +	sdio_claim_host(func);
+> +	sdio_release_irq(func);
+> +	sdio_release_host(func);
+> +}
 
 [Severity: High]
-Can cc33xx_rx() read tens of kilobytes past cc->aggr_buf if
-nab_rx_header->len is smaller than 8 or larger than the read transfer?
+Can cc33xx_sdio_disable_irq() sleep in atomic context and self-deadlock
+when invoked through cc33xx_disable_interrupts_nosync()?
 
-cc33xx_rx() trusts rx_buf_len directly, while its caller in main.c computes
-it without bounds checking:
+Unlike disable_irq_nosync() in the GPIO IRQ path, cc33xx_sdio_disable_irq()
+calls sleeping sdio_claim_host() and sdio_release_irq(), which calls
+kthread_stop(host->sdio_irq_thread).  When an in-band SDIO IRQ arrives
+while CC33XX_FLAG_SUSPENDED is set, the IRQ thread calls back into
+cc33xx_sdio_disable_irq() under cc->cc_lock:
 
-drivers/net/wireless/ti/cc33xx/main.c:cc33xx_irq_work() {
-	...
-	nab_rx_header =3D (struct nab_rx_header *)cc->aggr_buf;
-	rx_buf_len =3D le16_to_cpu(nab_rx_header->len) - 8;
-	if (rx_buf_len !=3D 0) {
-		rx_buf_ptr =3D (u8 *)cc->aggr_buf + sizeof(struct nab_rx_header);
-		cc33xx_rx(cc, rx_buf_ptr, rx_buf_len);
-	...
-}
+sdio_irq_thread
+  inband_irq_handler()
+    ... -> cc33xx_irq()
+      spin_lock_irqsave(&cc->cc_lock)
+      cc33xx_disable_interrupts_nosync()
+        cc33xx_sdio_disable_irq()
+          sdio_claim_host()            <-- sleep in atomic context
+          sdio_release_irq()
+            kthread_stop(current)      <-- self-deadlock
 
-If a bus glitch or hung firmware returns nab_rx_header->len < 8 (for example
-0), u16 rx_buf_len underflows to 65528..65535, bypassing the rx_buf_len =3D=
-=3D 0
-recovery path and causing cc33xx_rx() to parse well past the 32 KB
-cc->aggr_buf allocation.  The caller should validate nab_rx_header->len >=
-=3D 8
-and bound rx_buf_len against the actual read length and cc->aggr_buf_size.
+In addition, sdio_claim_irq() and sdio_release_irq() do not provide the
+nested disable-depth semantics of enable_irq() and disable_irq_nosync().
+
+[ ... ]
+
+> +static int cc33xx_probe_of(struct device *dev, int *irq, int *wakeirq,
+> +			   struct cc33xx_platdev_data *pdev_data)
+> +{
+> +	struct device_node *np =3D dev->of_node;
+> +	const struct of_device_id *of_id;
+> +
+> +	of_id =3D of_match_node(cc33xx_sdio_of_match_table, np);
+> +	if (!of_id)
+> +		return -ENODEV;
+> +
+> +	pdev_data->family =3D of_id->data;
+> +
+> +	*irq =3D irq_of_parse_and_map(np, 0);
+> +
+> +	*wakeirq =3D irq_of_parse_and_map(np, 1);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Does irq_of_parse_and_map() lose -EPROBE_DEFER when the GPIO interrupt
+controller has not probed yet?
+
+irq_of_parse_and_map() returns 0 both when the interrupts property is
+omitted and when the IRQ domain is not yet registered, so
+sdio_cc33xx_probe() silently falls back to sdio_ops_inband_irq instead of
+deferring probe.  Using of_irq_get() distinguishes -EPROBE_DEFER from an
+absent interrupts property.
+
+[ ... ]
+
+> +	/* Tell PM core that we don't need the card to be powered now */
+> +	pm_runtime_put_noidle(&func->dev);
+> +
+> +	glue->core =3D platform_device_alloc("cc33xx", PLATFORM_DEVID_AUTO);
+> +	if (!glue->core) {
+> +		dev_err(glue->dev, "can't allocate platform_device\n");
+> +		return -ENOMEM;
+> +	}
+
+[Severity: Medium]
+Is pm_runtime_put_noidle(&func->dev) unbalanced on probe failure?
+
+sdio_bus_probe() already calls pm_runtime_put_noidle(&func->dev) when
+drv->probe() returns an error, and neither the -ENOMEM return above nor
+out_dev_put restores the reference with pm_runtime_get_noresume(&func->dev).
+Any failure after this point results in a double put on func->dev.
+
+[ ... ]
+
+> +		irq_set_status_flags(gpio_irq, IRQ_NOAUTOEN);
+> +
+> +		if (irq_flags & (IRQF_TRIGGER_HIGH | IRQF_TRIGGER_LOW))
+> +			irq_flags |=3D IRQF_ONESHOT;
+> +
+> +		ret =3D request_threaded_irq(gpio_irq, gpio_irq_hard_handler,
+> +					   gpio_irq_thread_handler,
+> +					   irq_flags, glue->core->name, func);
+
+[Severity: Low]
+Does calling irq_set_status_flags(gpio_irq, IRQ_NOAUTOEN) leak the
+IRQ_NOAUTOEN flag on the persistent irq_desc?
+
+Neither probe error unwind nor sdio_cc33xx_remove() clears IRQ_NOAUTOEN, so
+a later consumer of that GPIO IRQ without IRQF_NO_AUTOEN would find its
+interrupt left disabled.  Passing IRQF_NO_AUTOEN in irq_flags to
+request_threaded_irq() avoids mutating desc->status_use_accessors before
+acquiring the IRQ.
+
+[ ... ]
+
+> +		if ((mmcflags & MMC_PM_KEEP_POWER) &&
+> +		    (enable_irq_wake(gpio_irq) =3D=3D 0))
+> +			pdev_data->pwr_in_suspend =3D true;
+
+[Severity: Medium]
+Does the out_dev_put error path leak the IRQ wake reference enabled here?
+
+free_irq() does not decrement desc->wake_depth, so if a subsequent step
+such as platform_device_add() fails, out_dev_put needs to call
+disable_irq_wake(pdev_data->gpio_irq_num) when pdev_data->pwr_in_suspend is
+true.
+
+[ ... ]
+
+> +	if (wakeirq > 0) {
+> +		res[0].start =3D wakeirq;
+> +		res[0].flags =3D IORESOURCE_IRQ |
+> +			irqd_get_trigger_type(irq_get_irq_data(wakeirq));
+> +		res[0].name =3D "wakeirq";
+> +
+> +		ret =3D platform_device_add_resources(glue->core, res, 1);
+
+[Severity: High]
+Can uninitialized fields in res[0] crash platform_device_add()?
+
+res[1] is declared on the stack without initialization and only start,
+flags, and name are written, leaving end, parent, sibling, child, and desc
+holding stack garbage.  platform_device_add() copies res[0] and passes any
+non-NULL r->parent directly to insert_resource(), dereferencing stack
+garbage during probe whenever wakeirq is configured.  Initializing res[0]
+with DEFINE_RES_IRQ_NAMED(wakeirq, "wakeirq") (or zero-initializing res and
+setting res[0].end =3D wakeirq) fixes this.
+
+[ ... ]
+
+> +out_dev_put:
+> +	platform_device_put(glue->core);
+> +
+> +	if (pdev_data->gpio_irq_num)
+> +		free_irq(pdev_data->gpio_irq_num, func);
+> +
+> +	return ret;
+
+[Severity: Medium]
+Can freeing glue->core before free_irq() cause a use-after-free of
+action->name?
+
+request_threaded_irq() stores glue->core->name directly in action->name
+without copying it, so platform_device_put(glue->core) frees that string
+while the irqaction is still visible to /proc/interrupts readers.  Calling
+free_irq() before platform_device_put(glue->core) closes that window.
+
+> +static void sdio_cc33xx_remove(struct sdio_func *func)
+> +{
+> +	struct cc33xx_sdio_glue *glue =3D sdio_get_drvdata(func);
+> +	struct platform_device *pdev =3D glue->core;
+> +	struct cc33xx_platdev_data *pdev_data =3D dev_get_platdata(&pdev->dev);
+> +
+> +	int gpio_irq_num =3D pdev_data->gpio_irq_num;
+> +	bool pwr_in_suspend =3D pdev_data->pwr_in_suspend;
+> +
+> +	/* Undo decrement done above in sdio_cc33xx_probe */
+> +	pm_runtime_get_noresume(&func->dev);
+> +
+> +	/* Do not use pdev_data after this point */
+> +	platform_device_unregister(glue->core);
+> +
+> +	if (gpio_irq_num) {
+> +		free_irq(gpio_irq_num, func);
+> +		if (pwr_in_suspend)
+> +			disable_irq_wake(gpio_irq_num);
+> +	} else {
+> +		sdio_claim_host(func);
+> +		sdio_release_irq(func);
+> +		sdio_release_host(func);
+> +	}
+> +}
+
+[Severity: High]
+Can an in-flight IRQ handler dereference freed glue->core and pdev_data
+between platform_device_unregister() and free_irq() / sdio_release_irq()?
+
+platform_device_unregister() drops the final reference and frees
+glue->core, glue->core->name, and pdev_data before free_irq() or
+sdio_release_irq() synchronizes and removes the IRQ handlers:
+
+CPU0                                  CPU1
+sdio_cc33xx_remove()
+  platform_device_unregister(...)
+    platform_device_release()
+      kfree(pdev_data)
+      kfree(glue->core)
+                                      gpio_irq_thread_handler()
+                                        dev_get_platdata(&pdev->dev)
+                                        pdev_data->irq_handler(pdev)
+                                          <-- use-after-free
+  free_irq(gpio_irq_num, func)
+
+The same window also leaves action->name pointing to freed glue->core->name
+for /proc/interrupts readers.  Calling platform_device_del(glue->core),
+then tearing down the IRQ, and finally calling
+platform_device_put(glue->core) avoids both use-after-free paths.
+
+[ ... ]
+
+> +	if (!cc) {
+> +		dev_err(dev, "no cc33xx module was probed\n");
+> +		return -EINVAL;
+> +	}
+
+[Severity: Medium]
+Should cc33xx_suspend() return 0 rather than -EINVAL when the child cc33xx
+platform driver is not bound?
+
+Returning -EINVAL aborts system-wide suspend whenever the separate cc33xx
+module is not loaded or was unbound, even though the card can safely be
+powered down (wlcore/sdio.c returns 0 in this case).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203070906.1294=
-171-1-r-ramalingam@ti.com?part=3D10
+171-1-r-ramalingam@ti.com?part=3D4
