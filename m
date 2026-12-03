@@ -1,79 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796299420;
-	b=Lt/kk3/xWrawBJlbhJIkoXdg+irn7MGKp+iuGrp+zRamKlE9My5pJRad12vFMJeBLkL9
-	 WIQBehkrU7qJIl9BU33xCZqXrYL6l4DELkK1XCFPoNTz7w513t0cCBAluUNYtyQnaOuA4
-	 KgYGed65Z1RjkiAkZ+gID2SHiGuddh/AIEFjDr+DMszolz93kHtQEq8klO8LaYfGEKxxD
-	 82qiDjaTnkWd7To15q/+3jkk703FHWsNaMCSA+eE76Rt2djwqcingT5SMwvUpq7fNW/DD
-	 59eGQdDYf4Zjd5Gdh8ErkvV7oesF90S9pE0SM+NlOiv8ujOmrgYpGRWkhBRiro3jK2g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299420;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dPnrP4cA8jF96U5xcdde6gUx+cQPS7i9ZmbVyc8uvtM=;
-	b=wKyx4Ke/PpUgCP1XseEUFawAUuLxS01AXl4H90KsvGRFHiVTM0AMWa+s6C3tnJ53nJff
-	 f2QRxagZH6eidhi8BewKF4pp250hn0LEYNUZ+PTFBKINp6Ry7yT0FVZNBGF0vKAM0A5yG
-	 CfSsHk635lC0d8UScK5yK+FgoOyU5EZfjTrvnQFFEKNhIksnuw2NDJHuWa91ZCyRrRfGM
-	 sXpRtOTac1r0WGV3FKGwf/1DK34p0KL9hopdNvyUxtxsy8q4EoeSdnNfWbM+LdqnH8S5s
-	 QvzbuIjBzRJLFVJOphF3sE2tC1AUtxMnIgQ6NMbEdk2pT5CCrj2s4hd8Bzl4qWiuQpw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fL+zFkyc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBE0606A333;
-	Thu,  3 Dec 2026 12:03:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fL+zFkyc
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796299419;
-	b=cXqmoo2aKQ90fQuZSKIF1K11gs7wr2DVgQbl1RuLSj6XvdHdOL9g3wCrLoppEZf/B9uJ
-	 kFobgYW4rwnbpID3Lkl42QmxvTXnfJgN6/vl7vLC3oM2K9lwcnXXVXde8jpF52TOHODxn
-	 nuYNwnwYN5VMVlrhi0FPn+BKwxAmZKYwu/XojvoM7ZGbVeLrQUrJ9Pp+kfzdHUUTavpcJ
-	 RkAUM2iBP/wPaiEkEch9jlYWhZYKrsLoupL9Pgqsc9C3Ae+P2tbwx4EdJcaL10enMT/wu
-	 YgPWdN7lIYBoBD5pPuyUNPZJW6RTKfrJqJGzv85ZLdYX2qnT02CfWVDaMDegqQT+rsQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796299419;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dPnrP4cA8jF96U5xcdde6gUx+cQPS7i9ZmbVyc8uvtM=;
-	b=IfxwTQLBsEG72W3cSME4X3ek9Akz9xdSqm/cmXGN/2RSWZfrFj4E+bTIRJjiIvOjFF9q
-	 Cmy4GTTYL3tTW8uCBNytIZZz3YojwAlFuhu5+bXVtFKuVt/eCLcf/kjf33HGg0mB/HCtQ
-	 hhoYEQlpavPdyqhTxVklPOYF5zcyKdpCKGyWQMIaDUfHz6on0a8qkC3fT8y4pakmzLE0t
-	 SLwQQxtjNDg/QAAUvhLaiTk+v+7mHezd4Bw2o5V/kh7P36WW4tGrwvJpb4QswvPgeCl/d
-	 pctjI+6Ok8VSWEBOYiGY9E6Piv51K9t88E7kqI6hrbSPred8CsTnCbnudghcrb+D34A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796299657;
+	b=xwP15bATeJYbRvgMPNnfcOrL8KzAxXZBaZW8hhGQALeTtItwno6ZgzOJ3IG7pRB+Xa/D
+	 qAa/Uf5gq8HTe6TJGp87wWcL1w2xkUFZsbbhqN90h8goIMwYJHl+Ihcmxky3HQVSlLSmm
+	 xlC3rhVEvh+7pTynsj6Xzy0s1cfeLTIrpG49lzUDjH9HEQA4+annuwk9ep2yiNdCeuE7i
+	 2uqk3VrDTghskMkGKX+nuY0fkdxlHKb04pJv6zyotUp9WxAZKcf2z+r58e4aDDmV5PDNV
+	 PPWhufTWuyBTQJs0PhydozSIHdYJObXQNOJ8AOy1qxFIRJCh8FZ/9Xlivc4YoFiLu3Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299657;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Lg4NiCX96LuJcuWlm+E/MTfgjkITSFPl/CFP+c+M4UI=;
+	b=1AslwIPbpTRVcA3dbFQV0242K/Qz4rQ5pcxcVc3wjTMyWPrGVw3MqPLWhDsqdxY5Q0qT
+	 cyR0IPiNAgbjQhOlv1GYRjkLQ60LIZUZr8eOzqAt/hzjsoavTxIsg4VvXFjDpy0HV2CUr
+	 w3AEUfUviIpUEd3p8omZ/Rq1JFnZSE0MHslJKYBUD5GP4YPSpPf2J/Ojp+dIkuNlRPIdm
+	 1SiTdlHsi77iyh2l76Is2XAdSNt0Pf0FdMw7XCAfzf4FcRorpb0eBrhBSkmcSnQokn2Yf
+	 P7agQP/biKma7OEVpbQw4DCex+4md/L0+6tWuIM61mH7N3BNRgAZwT40xC5CQgaZvoA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MGjAx7+L;
+	arc=none smtp.remote-ip=74.125.227.130
+Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C62791F00898;
-	Thu,  3 Dec 2026 12:03:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299419;
-	bh=dPnrP4cA8jF96U5xcdde6gUx+cQPS7i9ZmbVyc8uvtM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fL+zFkycVG78PaCYEy1DWMqmAyPsEcTDoPmqP4AT7CJP4MKqbfFP0lk5lU9H+hgOp
-	 W2fjRzjXdsg67ZWILgc4tpTiTfW98ikWNncYPsctTrARYfblOwAen6OpENiOO18jx2
-	 +QQlRQzwJKDYQczgPY0ERWeMobNL4FtsraYwAKopjnATxYBRTWN86WjsfC2TjiWSrQ
-	 W7ZKeXEgXSLw4qtf1M1RSpqzE19tu7FL9VZyPbALx+t6eNHSCxL51UKTTbTxT9UaoT
-	 ex7QaJIRiJfdmNKyLCmVddK27yoCXwLUYHBGyYDFghAagGrYFoRD/IC5YimYG6ZZVk
-	 bmQNKEDi6Dy8A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 538454F960;
-	Thu,  3 Dec 2026 12:03:38 +0000 (UTC)
-From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
-Date: Thu, 03 Dec 2026 12:03:25 +0000
-Subject: [PATCH 2/4] thermal/drivers/mediatek: Add support for setting
- sampling mode per SoC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9ACA606A335
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 12:07:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9ACA606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MGjAx7+L
+Received: by mail-pj2-f2.google.com with SMTP id d9443c01a7336-2efc8c9ba9fso47932655ad.0
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 04:07:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796299655; x=1796904455; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Lg4NiCX96LuJcuWlm+E/MTfgjkITSFPl/CFP+c+M4UI=;
+        b=MGjAx7+LqW3IFa8VH0wSL2cNAczNgVZfEinNSk93JHU1wg0VwJamKwYuctMTz36P85
+         I96ZzwJhSVDuN8cZ6LrEN+HXhVRU9Q8EUWGuUO583p2CtcIoZehzEfd4ia8/9j1iGEgf
+         I1/z73gpmwadelHXTMf8nIvS4sofvduGM+VDxoTFpsLZ4XZDQlWfkLm3FRuKAR3utXT8
+         BK1mxNlI1gzyDCcUmvyjL0zI6feXrIUGCYlk+wXmlks3WZIMk7u1DQ3sPPZiiE0Le81e
+         RQk38mJcr6u6AdfZtrgwofSnJUY57lRDn/B2bT+e9G/hKWcBtglCjbMaoEe75CxffH6s
+         ctbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796299655; x=1796904455;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lg4NiCX96LuJcuWlm+E/MTfgjkITSFPl/CFP+c+M4UI=;
+        b=ApU8dIAnx8oYIaRm+ePckZvq+upcH//QG0sP/eJmYSPEfXDnFm3/iFV6RlYilRJrm4
+         EQckm0niX8zWG7GLRMSmKIkW17fQChPILZYwL3aGYVKhTtoEStbizbKSTZ3EOSIEePON
+         je0nrr4IyjZwZ0XwOCqkl0Dnhxmq/ixHIlbzyx4Qkl9FEMllGoZfoFBsayfW9iGOEMj/
+         o60YCE8E+Uo2Zhgfwxgze9D+oMhu7EUyFFmJU5EFkSqUoiKbYBb1ihcIk3afr85UfV68
+         54uTD6VcngSaIoxCzOu0KkL4aIKPgPt4Rah5UiGZ5xa85FlG2TYnoLcINO2Tx0CUmYt4
+         xuzQ==
+X-Forwarded-Encrypted: i=1; AL+hErHa1Qpb0kh8+DFtTyXjp4LgKuyiLT/aPE7Fo84b6R0AIn4ZlKVqQ9h125EsmZXCILiE+hyjhCbPm+hL@vger.kernel.org
+X-Gm-Message-State: APuU4Z/cqjGmD65/t2niECQkPC311swPT1plnmPoGxX1F+lGKeRYjIsN
+	GwX+Aq2INUTieba4TWzHADk0QiPbyo9yTrUZjgF4JNrbd274fikuEkmB
+X-Gm-Gg: AZFdTZce7jkuoobFuu4T69frhuUX4zg5HzpvpXCg1kw44GGyASZlXlHJiwByFFlQUGl
+	17DyUKspnBd9EqvSVEFvWk5Adsf7LHfuBOdUsaqIfICWKjBAffH2GSk85FqIHcUeL9MqF0Jf+rF
+	Z0HBk4Pa6yOiMV0gYwQuZrs/eBvAI9GWq2GujkyEVN9zUhgPmNa3eHCULLDq0hBdQ4PsecKzc+t
+	wJJfstDM3f/Phcmw0kuDkp8WCY/V8sKYtJhtmmaxbv/b18g3TSMS0QH9TI81X0l8zjaUASIe6uQ
+	CGsGCwpI6/mbepuLlkLu3Zl/FwOaejBwIuGENKg77bF9CWiALwPRcdaUCsfAzJ+ey3A4ZWyvV8c
+	LGhgXkLwGrHgRkABuBFGvjy5LwETFLb6r1+tD6WMtcSbGB5k4q1vTZNuo8jYZWSLuXQOtp/grEd
+	ifC+XITv8YAzWGVyIPAfw9sTzOmmEAEhR7PyinSVBm+9D+1+edYb9+sfIH06zPOwajCt77HFdne
+	pJOCFiDQFzP3SOSyrbFgLTBB8RZPDQjyrfLPmUgOILEYjPiOr7/6B5d3Id7VAhTkXtYY9NXg89X
+	iOlLK9CKrVlAg2v8LwqUDL1vivQUI2XExpg=
+X-Received: by 2002:a17:902:f70f:b0:2df:90d4:7758 with SMTP id d9443c01a7336-2f03f118282mr386212085ad.23.1796299655195;
+        Thu, 03 Dec 2026 04:07:35 -0800 (PST)
+Received: from [10.125.112.22] ([122.11.210.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f14c8a7281sm70278855ad.61.2026.12.03.04.07.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 04:07:34 -0800 (PST)
+Message-ID: <daf856ba-9a50-4979-b4a4-449b767dde14@gmail.com>
+Date: Thu, 3 Dec 2026 20:07:10 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,95 +92,274 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-mt6797-thermal-support-v1-2-19595fe11814@protonmail.ch>
-References: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
-In-Reply-To: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Roman Vivchar <rva333@protonmail.com>, linux-pm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
- Ben Grisdale <bengris32@protonmail.ch>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796299417; l=2237;
- i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
- bh=V6qMkkGwyJTddCOOCVLhAeWx0xYdM601Ojri7sZysFQ=;
- b=p17DSZo66cW8DG3JuiZAmsUPFJKyC4LruZQKmwfxnslILwOCcMEWmDaWh9S6Y2ghT5ie09KBq
- PVBvBOUemRyCeQIDkKlRIVkP7HGP3IO4y5UukleBkEoJjQzanELyytn
-X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
- pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
-X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
- auth_id=1233
-X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
-Reply-To: bengris32@protonmail.ch
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 02/11] kexec: Add helpers to load the elf core header,
+ initrd and FDT
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+ chenhuacai@kernel.org, kernel@xen0n.name, maddy@linux.ibm.com,
+ mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
+ ritesh.list@gmail.com, sshegde@linux.ibm.com, pjw@kernel.org,
+ palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, tglx@kernel.org,
+ mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com,
+ robh@kernel.org, saravanak@kernel.org, akpm@linux-foundation.org,
+ baoquan.he@linux.dev, rppt@kernel.org, pasha.tatashin@soleen.com,
+ pratyush@kernel.org, ben@cressey.dev, leitao@debian.org,
+ mpilaniy@redhat.com, yeoreum.yun@arm.com, coiby.xu@gmail.com,
+ Yeking@red54.com, prudo@redhat.com, bradley.morgan@linux.dev,
+ sourabhjain@linux.ibm.com, blum@kernel.org, hbathini@linux.ibm.com,
+ qirui.001@bytedance.com, hui.wang@canonical.com, sohammetha01@gmail.com,
+ guoren@kernel.org, gaohan@iscas.ac.cn, ionut.nechita@windriver.com,
+ vishal.l.verma@intel.com, seanjc@google.com, ardb@kernel.org, arnd@arndb.de,
+ tzimmermann@suse.de, kas@kernel.org, rick.p.edgecombe@intel.com,
+ mhklinux@outlook.com, piliu@redhat.com, shradhagupta@linux.microsoft.com,
+ thuth@redhat.com, ebiggers@kernel.org, me@linux.beauty,
+ mclapinski@google.com, graf@amazon.com, tangyouling@kylinos.cn,
+ x86@kernel.org, linux-arm-kernel@lists.infradead.org,
+ loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
+ linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, kexec@lists.infradead.org
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-3-ruanjinjie@huawei.com>
+ <6qertvtuc6g7lx2f2r4pmvivbhw6m3orwlg5m6k3kr3kshzaqy@w33lihepgyhd>
+ <0f6c7c68-ef84-4e7f-90f7-e267d8d34756@huawei.com>
+Content-Language: en-US
+From: Wandun <chenwandun1@gmail.com>
+In-Reply-To: <0f6c7c68-ef84-4e7f-90f7-e267d8d34756@huawei.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Ben Grisdale <bengris32@protonmail.ch>
 
-The auxadc thermal controllers on MediaTek SoCs support hardware
-sampling, controlled via the TEMP_MSRCTL0 register.
 
-The sensors on some SoCs may suffer from a certain amount of
-jitter between readings. To mitigate this, especially on mobile
-SoCs, MediaTek usually enables this sampling functionality [1].
+On 12/3/26 19:12, Jinjie Ruan wrote:
+> 
+> Hi Wandun,
+> 
+> 在 2026/12/3 17:48, Wandun Chen 写道:
+>> On Fri, Nov 27, 2026 at 06:09:16PM +0800, Jinjie Ruan wrote:
+>>> arm64, LoongArch and RISC-V load the kdump kernel's elf core header and
+>>> initrd by hand, and arm64 and RISC-V also build the device tree for the
+>>> kexec kernel and place it as a segment.  Add helpers for them so that
+>>> every architecture keeps its own placement policy, which the caller
+>>> puts into the kexec_buf:
+>>>
+>>> - kexec_prepare_elf_core_header() builds the header once per image and
+>>>   returns the number of memory ranges, which x86 needs to size its
+>>>   crash hotplug reservation.
+>>>
+>>> - kexec_add_elf_core_header() places the prepared header as a segment.
+>>>   The caller provides the kexec_buf with its placement policy and the
+>>>   size to reserve: x86 and powerpc put their crash hotplug reservation
+>>>   there, the other architectures the header size.
+>>>
+>>> - kexec_add_initrd() places the initrd from the image.
+>>>
+>>> - of_kexec_add_fdt() builds the device tree for the kexec kernel, packs
+>>>   it and places it.
+>>>
+>>> Cc: Andrew Morton <akpm@linux-foundation.org>
+>>> Cc: Baoquan He <baoquan.he@linux.dev>
+>>> Cc: Mike Rapoport <rppt@kernel.org>
+>>> Suggested-by: Mike Rapoport <rppt@kernel.org>
+>>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+>>> ---
+>>>  drivers/of/kexec.c    | 35 +++++++++++++++++++++++++
+>>>  include/linux/kexec.h |  6 +++++
+>>>  include/linux/of.h    |  4 +++
+>>>  kernel/kexec_file.c   | 60 +++++++++++++++++++++++++++++++++++++++++++
+>>>  4 files changed, 105 insertions(+)
+>>>
+>>> diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
+>>> index bb4e0d9bfd38..a6f07c33fc40 100644
+>>> --- a/drivers/of/kexec.c
+>>> +++ b/drivers/of/kexec.c
+>>> @@ -533,3 +533,38 @@ void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
+>>>  
+>>>  	return fdt;
+>>>  }
+>>> +
+>>> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
+>>> +		     unsigned long initrd_load_addr, const char *cmdline,
+>>> +		     void **fdt)
+>>> +{
+>>> +	void *new_fdt;
+>>> +	int ret;
+>>> +
+>>> +	new_fdt = of_kexec_alloc_and_setup_fdt(image, initrd_load_addr,
+>>> +					       image->initrd_buf_len,
+>>> +					       cmdline, 0);
+>>> +	if (!new_fdt) {
+>>> +		pr_err("Preparing for new dtb failed\n");
+>>> +		return -EINVAL;
+>>> +	}
+>>> +
+>>> +	fdt_pack(new_fdt);
+>>> +
+>>> +	kbuf->buffer = new_fdt;
+>>> +	kbuf->bufsz = kbuf->memsz = fdt_totalsize(new_fdt);
+>>> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
+>>> +
+>>> +	ret = kexec_add_buffer(kbuf);
+>>> +	if (ret) {
+>>> +		kvfree(new_fdt);
+>>> +		return ret;
+>>> +	}
+>>> +
+>>> +	*fdt = new_fdt;
+>>> +
+>>> +	kexec_dprintk("Loaded dtb at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+>>> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
+>>> +
+>>> +	return 0;
+>>> +}
+>>> diff --git a/include/linux/kexec.h b/include/linux/kexec.h
+>>> index bac11e940e74..491046a90ffa 100644
+>>> --- a/include/linux/kexec.h
+>>> +++ b/include/linux/kexec.h
+>>> @@ -258,6 +258,12 @@ int kexec_kernel_verify_pe_sig(const char *kernel, unsigned long kernel_len);
+>>>  
+>>>  extern int kexec_add_buffer(struct kexec_buf *kbuf);
+>>>  int kexec_locate_mem_hole(struct kexec_buf *kbuf);
+>>> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf);
+>>> +#ifdef CONFIG_CRASH_DUMP
+>>> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
+>>> +				  unsigned long *nr_ranges);
+>>> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf);
+>>> +#endif
+>>>  
+>>>  #ifndef arch_kexec_apply_relocations_add
+>>>  /*
+>>> diff --git a/include/linux/of.h b/include/linux/of.h
+>>> index 44d83133a65a..5934097e7a21 100644
+>>> --- a/include/linux/of.h
+>>> +++ b/include/linux/of.h
+>>> @@ -480,10 +480,14 @@ int of_map_msi_id(const struct device_node *np, u32 id,
+>>>  phys_addr_t of_dma_get_max_cpu_address(struct device_node *np);
+>>>  
+>>>  struct kimage;
+>>> +struct kexec_buf;
+>>>  void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
+>>>  				   unsigned long initrd_load_addr,
+>>>  				   unsigned long initrd_len,
+>>>  				   const char *cmdline, size_t extra_fdt_size);
+>>> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
+>>> +		     unsigned long initrd_load_addr, const char *cmdline,
+>>> +		     void **fdt);
+>>>  #else /* CONFIG_OF */
+>>>  
+>>>  static inline void of_core_init(void)
+>>> diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
+>>> index 1f128c6e6fa3..66f389346c2b 100644
+>>> --- a/kernel/kexec_file.c
+>>> +++ b/kernel/kexec_file.c
+>>> @@ -109,6 +109,66 @@ static void kexec_free_elf_headers(struct kimage *image)
+>>>  	image->elf_headers_sz = 0;
+>>>  }
+>>>  
+>>> +#ifdef CONFIG_CRASH_DUMP
+>>> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
+>>> +				  unsigned long *nr_ranges)
+>>> +{
+>>> +	int ret;
+>>> +
+>>> +	/*
+>>> +	 * The header does not depend on where the segments are placed, so
+>>> +	 * the loaders' placement retries can reuse the same build.
+>>> +	 */
+>>> +	if (image->elf_headers)
+>>> +		return 0;
+>>
+>> The header is now built only at the first attempt and reused afterwards,
+>> if new memory is hotplugged after that build, the reused header would miss
+>> the newly added memory and the resulting vmcore would not cover it, is that
+>> right?
+> 
+> The header is built once per image when calling kexec_file_load(). The
+> arm64/LoongArch retries only try another segment placement,
+> they never change the memory map, so rebuilding the header on every
+> retry repeats the same work.
+> 
+> A hotplug that happens after the image is loaded is a separate path.
+> On x86, RISC-V and Powerpc, crash_handle_hotplug_event() will update
+> the elfcorehdr in place using crash_prepare_headers() directly, so the
+> vmcore still covers the new memory.
+> 
+> On arm64 and LoongArch that support does not exist yet and the header
+> has always been a load-time snapshot; this change does not alter that.
 
-Add a new member msr_sample to the compatible data for configuring
-this on a per-SoC basis. No functional change intended for existing
-SoCs as the default remains 0.
+Consider the case where load_other_segments() runs more than once: if
+the first attempt fails, the elf header has already been built and
+stored in image->elf_headers. If a memory hotplug happens at that point,
+the next retry still reuses the old header. Before this patch, each retry
+freed the previously built header and rebuilt it from scratch, so a later
+retry would have picked up the new memory map. So there is a small behavior
+change here, is that right?
 
-Link: https://github.com/helio-x20/linux/blob/helio-x20/drivers/misc/mediatek/thermal/mt6797/src/mtk_tc.c#L898 [1]
-Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
----
- drivers/thermal/mediatek/auxadc_thermal.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/thermal/mediatek/auxadc_thermal.c b/drivers/thermal/mediatek/auxadc_thermal.c
-index 5b116cbb0af9..319ab741e325 100644
---- a/drivers/thermal/mediatek/auxadc_thermal.c
-+++ b/drivers/thermal/mediatek/auxadc_thermal.c
-@@ -84,6 +84,14 @@
- 
- #define TEMP_AHBPOLL_ADC_POLL_INTERVAL(x)	(x)
- 
-+#define TEMP_MSRCTL0_SAMPLE(x)		((x) | ((x) << 3) | ((x) << 6) | ((x) << 9))
-+#define TEMP_MSRCTL0_1_SAMPLE		0
-+#define TEMP_MSRCTL0_2_SAMPLES		1
-+#define TEMP_MSRCTL0_2_OF_4_SAMPLES	2
-+#define TEMP_MSRCTL0_4_OF_6_SAMPLES	3
-+#define TEMP_MSRCTL0_8_OF_10_SAMPLES	4
-+#define TEMP_MSRCTL0_16_OF_18_SAMPLES	5
-+
- #define TEMP_ADCWRITECTRL_ADC_PNP_WRITE		BIT(0)
- #define TEMP_ADCWRITECTRL_ADC_MUX_WRITE		BIT(1)
- 
-@@ -332,6 +340,7 @@ struct mtk_thermal_data {
- 	u32 apmixed_buffer_ctl_reg;
- 	u32 apmixed_buffer_ctl_mask;
- 	u32 apmixed_buffer_ctl_set;
-+	u32 msr_sample;
- };
- 
- struct mtk_thermal {
-@@ -939,8 +948,9 @@ static void mtk_thermal_init_bank(struct mtk_thermal *mt, int num,
- 	writel(TEMP_AHBPOLL_ADC_POLL_INTERVAL(768),
- 	       controller_base + TEMP_AHBPOLL);
- 
--	/* temperature sampling control, 1 sample */
--	writel(0x0, controller_base + TEMP_MSRCTL0);
-+	/* temperature sampling control */
-+	writel(TEMP_MSRCTL0_SAMPLE(conf->msr_sample),
-+	       controller_base + TEMP_MSRCTL0);
- 
- 	/* exceed this polling time, IRQ would be inserted */
- 	writel(0xffffffff, controller_base + TEMP_AHBTO);
+Thanks,
+Wandun
 
--- 
-2.56.0
-
+> 
+> Best regards,
+> Jinjie
+> 
+>>
+>> Thanks,
+>> Wandun
+>>> +
+>>> +	ret = crash_prepare_headers(need_kernel_map, &image->elf_headers,
+>>> +				    &image->elf_headers_sz, nr_ranges);
+>>> +	if (ret)
+>>> +		pr_err("Preparing elf core header failed\n");
+>>> +
+>>> +	return ret;
+>>> +}
+>>> +
+>>> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf)
+>>> +{
+>>> +	int ret;
+>>> +
+>>> +	kbuf->buffer = image->elf_headers;
+>>> +	kbuf->bufsz = image->elf_headers_sz;
+>>> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
+>>> +
+>>> +	ret = kexec_add_buffer(kbuf);
+>>> +	if (ret)
+>>> +		return ret;
+>>> +
+>>> +	image->elf_load_addr = kbuf->mem;
+>>> +
+>>> +	kexec_dprintk("Loaded elf core header at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+>>> +		      image->elf_load_addr, kbuf->bufsz, kbuf->memsz);
+>>> +
+>>> +	return 0;
+>>> +}
+>>> +#endif /* CONFIG_CRASH_DUMP */
+>>> +
+>>> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf)
+>>> +{
+>>> +	int ret;
+>>> +
+>>> +	kbuf->buffer = image->initrd_buf;
+>>> +	kbuf->bufsz = kbuf->memsz = image->initrd_buf_len;
+>>> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
+>>> +
+>>> +	ret = kexec_add_buffer(kbuf);
+>>> +	if (ret)
+>>> +		return ret;
+>>> +
+>>> +	kexec_dprintk("Loaded initrd at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+>>> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
+>>> +
+>>> +	return 0;
+>>> +}
+>>> +
+>>>  /*
+>>>   * Free up memory used by kernel, initrd, and command line. This is temporary
+>>>   * memory allocation which is not needed any more after these buffers have
+>>> -- 
+>>> 2.34.1
+>>>
+>>
+> 
 
