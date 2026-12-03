@@ -1,52 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305271;
-	b=FRDNdWjZOWCqGiDKuPdBytX8RlU/NAopFRcjGYkX4+gu0B3wPV6sY2JRee37EBjay7Ir
-	 gisD1KxpCbUG6RP0wnLd11/u/j9BrBS/ryIAsECuAyJajt+I48HvwrcSvrjUkmb93enTs
-	 PVxLQVOzx8cWN8rs2Pldztyl2PodlRJYRS6j5jwh7f14OzltU4VBnA8Zb/8yv9sJKuoYW
-	 Tx6pzTfUNHWgC7kDCVil/rs/6ecENBCgxOWIUTaTr6EUlptPej7yDfzeyxJBzXRy7wsVA
-	 FNQ/PyPqmU1Tsug/pCknkfu6B4PiZu+wN59t4YGBImysKFuu3DPbdQAhqC/Gh34/3/A==
+	t=1796305275;
+	b=5mfNYwZdYqcwgbbtXElxgZiBmuFaE/CbzdqzOPd78vA7mpqS1bQUI/Zj8bxSg8ayNa4K
+	 Fkq9zkTL62cridUvylmxGUkbjoz+bAs3vJB+ixovfWmVFlAZ1uiKozJ7YKt7oGH1DAVGz
+	 j3bMb8pTQ51uMcKC1s/bRFSLy+tOAdzYZdwRrg+c4vaVZvTYqx2m5D8p7ZK/C6hiVqVZ5
+	 K+i4g6rMVoaW2Lcq/7YbURZH6G2rXnlZuwE+zgC95W7gTwubMDXEZFtnivFv4NK+8ydKp
+	 OuTBxEuFs8I2flqG6AAPk1JqJ2DB6nBcibMwabBVwY4hu83x+FTAWyYs6J4RhXyBN2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305271;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=Z2SpmBWLPFryTEsh3C4KYWnS9hLW6KI7mx9Am1yE86M=;
-	b=PLPADjWX0o/mwuu5pM0s0KuwNdwG6/3RRTX/UGEW0nqWopsTIeNCm9ab4RWQ/bruZVEM
-	 sf9QNKadecOv53skCHEp0DC4STu7sAqa+yoVUcymZkOyS1/QNqMuHAhwhsIq/fkte99bL
-	 KtsMxERbb6+1nUMs9INYYS4xzHH/6gCwTA8kZlwwDQ31OzSCvfRHibjxbf29KYcCoXoHL
-	 3vlmRDIGGP6Zk9BDaufVQtp8oSX0uS21OUqvlLMPGQmXhBw9yGon7gVvTzQo/PbKK1p0B
-	 A+nrQ6ONjdBU1gO6RfA114I2y1fArpDvzRpzHWzVtCcD0q00ZL/b2nGHhR3X9CLevcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305275;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=Ww/arpfZ27mVXeacLB2qR69V5X7hhw7l76wP7eEo5Ek=;
+	b=oPmuioo7Z9uAuzRL0uvAYyZshzyVH29TmRuxw/l4oyN8dx9jjTbibOF/iHb2vE6bItZz
+	 J8HcLtPMCScuEfmjdXaIr3q9cF0YushRRtTshOEvbYn3aUVnE6CG8C3SUeupuyzzvNtrt
+	 EtLJ8LjSAviZSHEGVdv6ccqbQ8Ec/48Ec2X2sTpTrssYmwvZPFhVl7q4o+mmrii4Q1ur/
+	 +Kuy7uSPQE8svWJ/7xWFSH0Ucw3//KiyOGztAAP+v7YedgLKvcVPk54F4C/XpUZ9cn2ad
+	 52990oN1OGBibAb/p2taFeuFfBre8GtZXzK/qiBV7Uzo6rU9KYGX+oRbR0JRon+RCNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jofXphnw;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 873EE606A681;
-	Thu,  3 Dec 2026 13:41:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 873EE606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RwE6vjKY;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABEE606A686
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 13:41:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ABEE606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jofXphnw
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 49BE5152B;
-	Thu,  3 Dec 2026 05:41:07 -0800 (PST)
-Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 846ED3F7D8;
-	Thu,  3 Dec 2026 05:41:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796305270; bh=nPqxEA4YyBTdfkTZ9YzN8B+TH9lIpks1JaQVE/HLm04=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=jofXphnw5NRJp/aqnYOilIkvDr4DDTe7vLUt1Nq1+eSW07g2mO/pegSnBTWIho1YK
-	 tY1dnpxpr2m7pmzFFduqDeZmLJKiIU27qeiz7NUNqHP7WSYQ/VtezNO0GuS1Rf6jGW
-	 PzxIdLEd5uFICgCOJfpwwkT70gFMo+nbTIhzorD8=
-From: Ahmed Tiba <ahmed.tiba@arm.com>
-Date: Thu, 03 Dec 2026 13:40:12 +0000
-Subject: [PATCH v8 07/22] ACPI: APEI: GHES: free an estatus cache entry
- when no slot is found
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RwE6vjKY
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f01f296937so108790025ad.3
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 05:41:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796305274; x=1796910074; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ww/arpfZ27mVXeacLB2qR69V5X7hhw7l76wP7eEo5Ek=;
+        b=RwE6vjKY0NutDES4AyoOrLzr6rmXz3bVvUHh1qxj+JSQQRBEBe5I1tSoSS8jaHClG1
+         HLcIgmOwxK4ryPG6t2fBuCv23+Kxed8TZl4VMbR4RtGHLmAdXvkoR27+/6R1ykB0MjFB
+         WLUpY6OJFQpq7DCDr5e71+oU2VJrWBwhMqTAJIsOcOJRLaGWo8YBOnS/+7j9zIc8xRyu
+         AYwRPQUj2cQRrbhCT0UlUBpAn7pI67svFSONLX5KRsRg7rYtxFmfzgKeYqUcYBxQz+Xf
+         o56PwKLk35uoudFxhMSSOyRsTDfohvObYrE6b7Zz8gWObIGdVgLBDPwERq+7U6aTnCqz
+         RtfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796305274; x=1796910074;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Ww/arpfZ27mVXeacLB2qR69V5X7hhw7l76wP7eEo5Ek=;
+        b=fZYBQVx1oYW/KH02xYal+87/NiMgxzg0quN6WG/L83lceUB1+BbqWpGvD0r8Oi1uEx
+         /raOPO8gHbEfL15hNHBFqFt2QdIeQJ2jb5aWCXZB2tPr6OPfYgiTyyHDqG/8jCoPoUAe
+         NTLeKfpYEq8R7swj0rBSp8yqWk+AEV7UVovKH3Ii2OeSVQfUYggizeiR95vC7E1J+XpI
+         dS+H3C41TjyRznddH1VxVFdG3roz6ZKejeOukZiuts1y7JSLaOc/ReG2vsQc4Vz0TFs1
+         pGZKhH7BwwI2qfQBoUfbgGi7wRSVsP9CtO59toiFuYYLJVRkXCvEdUyMNlwvfbeekycx
+         ZKuA==
+X-Forwarded-Encrypted: i=1; AL+hErF7OcQO4vhRpqOgO4UrXh/sbYVWdK4tnmTjDQhopDMUfzLu5Ufq/qNTDqqyu/OAzVeBsTc/+pWvsZB5@vger.kernel.org
+X-Gm-Message-State: APuU4Z9fKGmsYLkzu+dhxj5gwP8ZhHNx0fT27ZdSRMlV0nSbed3LOqRh
+	DJPWYqnTvfl6ahJ3tZ0b5FLYcFjsm/I/w3vY9YtW0xymnsBK4Ufb+lDccbwC+7qo
+X-Gm-Gg: AZFdTZdNSnRSptW4aliTTRrrd/nTc4u62UQg6U7RldHgsT2iwuaDbofHL/N+ASalspS
+	1AVaCtUGOe5fVfWhuaqr/3uQh5T3DTwjczDBU8+JgC8bTwf7WPb3QmOjW7C6RKu/N2xKE/eqvnA
+	d7ojxiNDDqHIf2XjKu5kPG7ey3fQuwWos3J16mQ0BkXQ8pyTIi6nO49GmhvWgDCN41YDyTiqmLd
+	HFMhEXgQfW2G5XDtCOtSqGJ2WlEGQUQODkmXjVe5jO762STJ1iLFwVu+W/UIZ6lnapW2m3ljH8l
+	4GKyYBPj/wuuCraGmod268T65b+rok8PAdihhnFn78en6Ai5dk2NGLZ6jXqnz2EClANoON7JfMn
+	3HClesoWT7diBqxhv5jeZTzHwozFx19tWnvJRATOgvVmxobX1+ENJDl6hYj0JY/hxBlnUBmQNfC
+	bs51LtpiF2dGa+xlHMkTX+iOr6hfrM6mDXaG/mVqBsn339WR8IuU7beCd1YCpsauAxzfDJCiGCX
+	eXND2kY4Q4nsQWWC0pQMMIma3pLLJukP9vNxq+eYcKa0EmjaaP2rVtla2SEbHvZ1cMit75IpAmQ
+	GvtupZhzVL7CN2GneV5w+6mEcBM=
+X-Received: by 2002:a17:903:a8b:b0:2f0:42b6:eba8 with SMTP id d9443c01a7336-2f042b6ef73mr461364445ad.27.1796305274400;
+        Thu, 03 Dec 2026 05:41:14 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f070a12491sm196613345ad.8.2026.12.03.05.41.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 05:41:14 -0800 (PST)
+Date: Thu, 3 Dec 2026 21:41:07 +0800
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Jerome Brunet <jbrunet@baylibre.com>, Icenowy Zheng <uwu@icenowy.me>
+Cc: Rob Herring <robh@kernel.org>, Han Gao <gaohan@iscas.ac.cn>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>, 
+	Inochi Amaoto <inochiama@gmail.com>, Yao Zi <me@ziyao.cc>, Chen Wang <unicorn_wang@outlook.com>, 
+	Han Gao <rabenda.cn@gmail.com>, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+	sophgo@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] clk: sophgo: sg2042: Keep gates used by firmware
+ enabled
+Message-ID: <axFuDVOBT1fQRtDv@inochi.infowork>
+References: <20261122-b4-sg2042-efi-rtc-v2-0-6d087e03e4e8@iscas.ac.cn>
+ <179579169278.2788166.8963233310700352675.b4-review@b4>
+ <20261202145034.GA768275-robh@kernel.org>
+ <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
+ <179624000421.3767986.8173736547788472972.b4-reply@b4>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -56,76 +107,97 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-7-157aac88560b@arm.com>
-References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, 
- Hanjun Guo <guohanjun@huawei.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, 
- Saket Dumbre <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, 
- Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, 
- Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, 
- Mahesh J Salgaonkar <mahesh@linux.ibm.com>, 
- Oliver O'Halloran <oohall@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>, 
- Ahmed Tiba <ahmed.tiba@arm.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
- acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org, 
- linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-edac@vger.kernel.org, 
- linux-doc@vger.kernel.org, pawel.chmielewski@intel.com, 
- rdunlap@infradead.org, justin.he@arm.com, David.Hu2@arm.com, 
- Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com, 
- maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com, 
- sashiko-bot@kernel.org
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=1148;
- i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
- bh=nPqxEA4YyBTdfkTZ9YzN8B+TH9lIpks1JaQVE/HLm04=;
- b=kMovu2eQ2C4RJD5nXm62zb1euKaKn5RNlV0GE6DPdPsjt1C4iIEk5uaRld1QoG2nllJprIdl+
- YIAZRS/MBdkAib4xHEh+yGvRpD2dsy3xlzSWqQjKoYH2H0t7nYjzIN9
-X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
- pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179624000421.3767986.8173736547788472972.b4-reply@b4>
 
-ghes_estatus_cache_add() allocates a new cache entry before looking for a
-slot. If every populated slot has a zero average period, the selection loop
-can leave slot at -1. The unpublished entry and its allocation counter are
-then leaked.
+On Wed, Dec 02, 2026 at 08:33:24PM +0100, Jerome Brunet wrote:
+> On 2026-12-03 00:29 +0800, Icenowy Zheng wrote:
+> > 在 2026-12-02三的 08:50 -0600，Rob Herring写道：
+> > > On Fri, Nov 27, 2026 at 04:01:32PM +0100, Jerome Brunet wrote:
+> > > > > On Milk-V Pioneer, firmware uses I2C0 for the EFI RTC and the serial
+> > > > > flash for its own image and EFI variables. Both sit behind clock gates
+> > > > > shared with devices Linux drives, so runtime PM on the Linux side can
+> > > > > turn them off under the firmware, and GetTime() returns EFI_NOT_READY.
+> > > > > 
+> > > > > Let firmware list such gates in protected-clocks on the clkgen node,
+> > > > > and keep them enabled.
+> > > > > 
+> > > > > qcom, the only current user of protected-clocks, does not register such
+> > > > > clocks at all. That would break the I2C controllers Linux uses, as the
+> > > > > DesignWare driver needs the clock rate, so here they stay registered and
+> > > > > are only kept on. I'm not sure this fits the intended use; suggestions
+> > > > > welcome.
+> > > > > 
+> > > > > Tested on Milk-V Pioneer.
+> > > > > 
+> > > > > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> > > > > ---
+> > > > > Changes in v2:
+> > > > > - Drop the EFI MMIO patch, Ard is taking it through the EFI tree
+> > > > > - Use protected-clocks instead of scanning reserved nodes under /soc
+> > > > >   (Krzysztof)
+> > > > 
+> > > > Hey Krzysztof,
+> > > > 
+> > > > Using protected-clocks in the way proposed in this series would give it a different
+> > > > behavior/meaning compared to what introduced it in Qcom:
+> > > > 
+> > > > - Qualcomm skips registering listed clocks. A consumer requesting a listed ID gets NULL.
+> > > > - SG2042 still registers listed gates and marks them CLK_IS_CRITICAL.
+> > > >   A consumer gets a valid clock handle, can read its rate, but releasing its enable
+> > > >   reference won’t turn off the hardware gate.
+> > > > 
+> > > > Having different meaning for the same property is not ideal, is it ?
+> > > > Eventually that might be something we could fold into the framework, but that can only
+> > > > happen if the meaning is consistent.
+> > 
+> > Well in fact the purpose isn't the same on QCOM and SG2042 here:
+> > 
+> > - On Qualcomm platforms, all resources specified as "protected" in DT is
+> > really protected by the TEE. If Linux even dare to touch these resources,
+> > the TEE will consider this as tamper of TEE security and hang the system,
+> > so these resources should never be touched by Linux.
+> > - On SG2042, there's no security enforcement on these resources, and Linux
+> > has the permission to access them. However this will render some part of
+> > the EFI runtime service unavailable, so for the sake of EFI runtime service
+> > availability these resources need to be kept on by Linux.
+> > 
+> > These two behaviors are not possible to be unified, although the latter
+> > isn't restricted to SG2042 and is common on EFI-booted embedded systems.
+> > 
+> > Maybe a new name (instead of protected-*) could be chosen for the latter
+> > behavior. Considering it would behaves like the `assigned-clock*` family
+> > when in the clock framework, maybe something like `assigned-clock-on = <0>
+> > /* doing nothing */, <1> /* keep the corresponding assigned-clocks entry on
+> > */;` ?
+> 
+> 
+> For sure, It'd prefer if a property had single meaning regardless of the SoC so
+> not protected-clocks please.
+> 
+> I thought this reminded me of something and we have been down that road before:
+> https://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git/tree/drivers/clk/clk.c?h=clk-next#n5600
+> 
+> So apparently there was good reason not to do this 10y ago but I don't have
+> the history on it. I'll try to dig.
+> 
+> -- 
+> Jerome
+> 
 
-Return the entry to ghes_estatus_pool and balance the allocation counter
-when no slot is selected.
+Hi Jerome,
 
-Reported-by: sashiko-bot@kernel.org
-Link: https://sashiko.dev/#/message/20260617141000.8392A1F000E9%40smtp.kernel.org
-Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
----
- drivers/acpi/apei/ghes.c | 4 ++++
- 1 file changed, 4 insertions(+)
+A new name could be a better option. My understanding is that the
+protected-clocks is more like requirement from the firmware, so the
+kernel must ignore it, whether it will hang the system or not.
 
-diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index d4ddf3c79216..b38806d205ab 100644
---- a/drivers/acpi/apei/ghes.c
-+++ b/drivers/acpi/apei/ghes.c
-@@ -1233,6 +1233,10 @@ ghes_estatus_cache_add(struct acpi_hest_generic *generic,
- 		if (victim)
- 			call_rcu(&unrcu_pointer(victim)->rcu,
- 				 ghes_estatus_cache_rcu_free);
-+	} else {
-+		gen_pool_free(ghes_estatus_pool, (unsigned long)new_cache,
-+			      GHES_ESTATUS_CACHE_LEN(new_cache->estatus_len));
-+		atomic_dec(&ghes_estatus_cache_alloced);
- 	}
- }
- 
+The usage on SG2042 is more like a negotiation between the firmware
+and kernel. The clock can be referenced by the kernel, but it is 
+still controlled by the firmware. Maybe we also need a new clock
+flag to mark it. Mark it critial does not tell the kernel that it
+is controlled by others like firmware.
 
--- 
-2.43.0
-
+Regards,
+Inochi
