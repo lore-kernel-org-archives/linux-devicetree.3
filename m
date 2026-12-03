@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288932;
-	b=YkHbQ7vGux0dXVeAQ0397SBnVs/MeoJf3piBSwIuVsapqnf6tF2PeBVP0NiX5Ia9pqot
-	 Cr+qt+hEFLkWmODahv9kmwP/gvD1qpOH9TGTqQZ5wJQdySsMXH4KeyMMgB5wcy3t13O+2
-	 aejchfNxpSZS3O5bQoH+4cVelUed5h4HFM3jsF8/pMZhv6d7Akj2tzZ61i3yYyj+AOxLb
-	 QR6I+E/AO0DCEnjD5OFUAPtc/tRQpJ2lX44u48LqDnf1zFTI47SUeqbzeeo8b9OsUclOD
-	 DtVEkv3L7aYM+FHIPJ4WpaKhX7DNorUiptnnErXAnzJKl9Yn7d9XCrXGVL+4d2M56EQ==
+	t=1796289012;
+	b=l0X8cZJWKaY+wJIJi99UMOXsLC+kvYtO1VVHgCSxsxVCs6aKP418sac6I73YQmSmXqPO
+	 dGm2FV9rXpYFNrL1lDP/Wf5kVr1A4728TQfij3lOuPKG25+LIUv6YhY5qArUBoeHvDSwB
+	 3n7skSTJLX1gIdparpaoZPfTTBLzJx/L8rTrXmP9nMvnZMx/EBD60pskQEErU5zVP96PX
+	 aBxR/nQcwJhlfS0PIxTspH0l0sNnUz627y64OZMdMH/V9AOj9cSWKIEf4vRZmnm9x585U
+	 WvAmhiYhXfHGMpR4X9sM9dD7vAInLaYpwDWw2dFDU54icXAPjgHBx8hJ63acyDNX0Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289012;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=7e/kY1gljUNyutj6Myn0Q4hqiTZT/L379d7U9hqn3uE=;
-	b=GLP+pavPIA1hyt0YjjRT84hTcmNjrZgKRIwDtWlAlwH1uzLaz8ilTMmCp07lWQo3QSKE
-	 4/SIZEHiDLWSXguCsqhuX1V+oC9bcx2oRMYUmQf1aEEzOSb5phsl+XZrhR5HxVt7wIfai
-	 QGDxrNGYdpO2kcHpaIpPcSbW/L9MMBq5d+V2PwoK9v6C4vT1p5Bm8d3S2gm6QcL4+vfmU
-	 GnJ1ff+LQL7IZ2hazfhrvn1slwqNIH+i1tC424TWZYcDH/YHnkokGbtePtSs7klI7o3YV
-	 5Hu56PvixTMSrgDQyu7lNY9DiXQwaZ90l/64zczx69odxjLCUb1i7mie7KDB3/E0xhA==
+	bh=aovDMa7dhMwielgin3rR483pHsVIKvTrxsb886SXr5Q=;
+	b=elDGXIYWd07TlxwZ4In9SAS6ka+km0GkC6gwr+f3+DHnCDbYPQMHIejAjH2mjRQCrLVd
+	 z9kq65F4cPRxAgc8AH6l+L4GwF93r/GFKf8pdGA8U0tcjDK6syR8rYlQ4x6MSm6tetHKW
+	 oJCwbQURe0FX76FIKgXHcZlkKpw2G5AskG61ZTr/XkxG/AiQ31My2gi5mPL2sKY6JJW7f
+	 2vizgMCKbTrJTxB82K10PLAGOVmXU7M0PayYP6T3vp5KzKUl83uH+LV8I1Gof+5QbDk71
+	 qrERCwTUKoYcjknYnt+xkreXsBAhvCTq0RT1pnPIxf/v7HpelCr5urvcMGYXOILnmOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VJFdOQHA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnu10V5r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE05606A32C;
-	Thu,  3 Dec 2026 09:08:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 411AF606A322;
+	Thu,  3 Dec 2026 09:10:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VJFdOQHA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2236A1F000C1;
-	Thu,  3 Dec 2026 09:08:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnu10V5r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 845B91F000C1;
+	Thu,  3 Dec 2026 09:10:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796288932;
-	bh=7e/kY1gljUNyutj6Myn0Q4hqiTZT/L379d7U9hqn3uE=;
+	s=k20260515; t=1796289011;
+	bh=aovDMa7dhMwielgin3rR483pHsVIKvTrxsb886SXr5Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VJFdOQHAqJvz+wTcUqOO7jGfDOnP56mMAtJ1+Rtv2XcC8YIA3WNgT4cQdmdbN3Rrf
-	 1O8k69/KqtiuosJgeSIVL5rvwONhHRx+8gyYUePdkarDHUyGANOddd96/KtUP273o5
-	 Sd+Zf7fdyjhSJfsCbBTtbV2/3dIlEqihQz/gfcutuX97koXBA19Pk/WGcjS4t9YreN
-	 LbfEdzlNmR2uyU4sOqhzkJ6zoMnmRVs//P+B+5i+BOm3aGnfiXRsNw5vG3G83uSok/
-	 ycow7PcsJ3l7WUh9VPOLuQC+1r8PczMXQ4aKcmQkPt04B8I8iyu/Wej4O2GBaFWfcM
-	 xtJYTidW+S2hQ==
-Message-ID: <sashiko-outbox-247426@kernel.org>
+	b=lnu10V5rAhrehE1wCbKJIuSDeaey6sAOM9JsB/2ZBOOI4Lsq3K+GSjK60+Tcl9wSM
+	 a/zSSIRijr3kOZYra6+YcZNDerYfHpXwK3lkO92vMmCrXYzzqaAl/ig9LfR8iu5icg
+	 n9Rs5ymtCRCu88dVAao+yu2Y6o7O/X7tWaDskuKsGdtqtPifOIiVE7S55rL8G4/FL0
+	 ZSSsgryY8AvArTs3Ek5DHHwkGv77v/u1n7qCInYe0qwrJtbfMp9bAAoiyG9AvyVyOy
+	 aiKyCkhIzM0fRnjCbAXSfI7VeYLJ1hwVcDN+UGtJBKTTghyj4k1x6w4aKKupgpaH/8
+	 +Yl9xD4CCCg1A==
+Message-ID: <sashiko-outbox-247431@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 2/2] hwmon: (tmp401) Add support for Nuvoton NCT7719W
+Subject: Re: [PATCH v3 5/5] ASoC: pcm179x: Add support for pcm1975
 Reply-To: sashiko-reviews@lists.linux.dev
-To: hsyemail2@gmail.com
-Cc: devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203084635.5694-3-syhuang3@nuvoton.com>
-References: <20261203084635.5694-1-syhuang3@nuvoton.com>
- <20261203084635.5694-3-syhuang3@nuvoton.com>
+To: =?utf-8?b?Um9tYW4gU21yxb4=?= <roman@amarulasolutions.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-work-v3-5-e8a96f1c44e8@amarulasolutions.com>
+References: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
+ <20261203-work-v3-5-e8a96f1c44e8@amarulasolutions.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 09:08:51 +0000
+Date: Thu, 03 Dec 2026 09:10:11 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,183 +60,92 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] hwmon: (tmp401) unguarded split byte reads in
-  tmp401_reg_read() for NCT7719W
-- [Medium] hwmon: (tmp401) tmp401_detect() skips register checks for
-  NCT7719W
-- [Low] hwmon: (tmp401) missing NCT7719W entry in SENSORS_TMP401 Kconfig
-  help text
-- [Low] hwmon: (tmp401) nct7719w_set_convrate() floors update_interval
-  values
-- [Low] hwmon: (tmp401) missing .data in tmp4xx_of_match for
-  nuvoton,nct7719w
-- [Low] hwmon: (tmp401) tmp401_detect() truncates s32 SMBus errors into
-  u8 reg
+- [Medium] ASoC: pcm179x: device_get_match_data() ignores SPI/I2C ID
+  tables for PCM1795
+- [Medium] ASoC: pcm179x: advertises S16 formats unsupported by PCM1795
+  I2S and LEFT_J
+- [Low] ASoC: pcm179x: commit subject misspells pcm1795 as pcm1975
 --
 
-commit f864dd6c74364eb055ac2dd4bb06ee2eab5a2c95
-Author: Sheng-Yuan Huang <syhuang3@nuvoton.com>
+commit 286abf7a34191f88264a3710eaa536e931b8370f
+Author: Roman Smr=C5=BE <roman@amarulasolutions.com>
 
-hwmon: (tmp401) Add support for Nuvoton NCT7719W
+ASoC: pcm179x: Add support for pcm1975
 
-This commit adds support for the Nuvoton NCT7719W temperature sensor to
-the tmp401 driver and its documentation, using separate SMBus byte
-accesses for remote temperatures and limits and signed temperature
-conversion.
+This commit adds support for the TI PCM1795 DAC to the pcm179x ASoC codec
+driver, introducing per-model register 18 FMT[2:0] lookup tables and
+resolving the codec model via device_get_match_data().
 
-> diff --git a/Documentation/hwmon/tmp401.rst b/Documentation/hwmon/tmp401.=
-rst
-> index 3aacf3d3bdf33..35ca055be7cf8 100644
-> --- a/Documentation/hwmon/tmp401.rst
-> +++ b/Documentation/hwmon/tmp401.rst
-> @@ -3,6 +3,12 @@ Kernel driver tmp401
-> =20
->  Supported chips:
-> =20
-> +  * Nuvoton NCT7719W
-> +
-> +    Prefix: 'nct7719w'
-> +
-> +    Addresses scanned: I2C 0x4d
-> +
+> ASoC: pcm179x: Add support for pcm1975
 
 [Severity: Low]
-Should SENSORS_TMP401 in drivers/hwmon/Kconfig also be updated to list the
-Nuvoton NCT7719W?  Documentation/hwmon/submitting-patches.rst asks that
-Kconfig stay in sync with the driver documentation when adding a new chip.
+This isn't a bug, but "pcm1975" in the subject is a typo for "pcm1795".
 
 [ ... ]
 
-> diff --git a/drivers/hwmon/tmp401.c b/drivers/hwmon/tmp401.c
-> index 83aafe4bd3e72..745494acae0f2 100644
-> --- a/drivers/hwmon/tmp401.c
-> +++ b/drivers/hwmon/tmp401.c
+> diff --git a/sound/soc/codecs/pcm179x.c b/sound/soc/codecs/pcm179x.c
+> index 559ecaa32f59b..8b21a141f6657 100644
+> --- a/sound/soc/codecs/pcm179x.c
+> +++ b/sound/soc/codecs/pcm179x.c
 
 [ ... ]
 
-> @@ -143,6 +147,55 @@ static int tmp401_reg_read(void *context, unsigned i=
-nt reg, unsigned int *val)
->  	struct tmp401_data *data =3D context;
->  	struct i2c_client *client =3D data->client;
->  	int regval;
-> +	int low_reg;
-> +	int low_val;
-> +
-> +	/* NCT7719W remote values and limits require separate byte accesses. */
-> +	if (data->kind =3D=3D nct7719w) {
-
-[ ... ]
-
-> +		if (low_reg) {
-> +			regval =3D i2c_smbus_read_byte_data(client, reg);
-> +			if (regval < 0)
-> +				return regval;
-> +			low_val =3D i2c_smbus_read_byte_data(client, low_reg);
-> +			if (low_val < 0)
-> +				return low_val;
-> +			*val =3D (regval << 8) | (low_val & GENMASK(7, 5));
-> +			return 0;
-> +		}
-> +	}
-
-[Severity: Medium]
-Can reading the remote temperature high and low bytes (0x01/0x10 and
-0x23/0x24) in two separate SMBus byte transactions return a torn value if
-an ADC conversion completes between them?
-
-If the NCT7719W does not latch the low byte on a high-byte read, an
-integer rollover between the two reads can skew readings by up to 0.875 C
-for sysfs and thermal zone consumers.  Re-reading the high byte (and low
-byte if it changed), as lm90_read16() does, avoids tearing either way.
-
-[ ... ]
-
-> @@ -409,6 +540,19 @@ static int tmp401_chip_read(struct device *dev, u32 =
-attr, int channel, long *val
->  	return 0;
->  }
-> =20
-> +static int nct7719w_set_convrate(struct regmap *regmap, long val)
-> +{
-> +	int rate;
-> +	int interval;
-> +
-> +	val =3D clamp_val(val, 63, 16000);
-> +	interval =3D 16000;
-> +	for (rate =3D 0; rate < 8 && val < interval; rate++)
-> +		interval /=3D 2;
-> +
-> +	return regmap_write(regmap, TMP401_CONVERSION_RATE, rate);
-> +}
-
-[Severity: Low]
-Does nct7719w_set_convrate() floor non-exact update_interval values
-instead of rounding to the nearest supported rate?
-
-Comparing val < interval rather than the midpoint means writing 15999 ms
-selects 8000 ms (or 124 ms selects 63 ms), doubling the sampling rate
-compared to tmp401_set_convrate() right below it.
-
-[ ... ]
-
-> @@ -605,6 +755,15 @@ static int tmp401_detect(struct i2c_client *client,
-> =20
->  	/* Detect and identify the chip */
->  	reg =3D i2c_smbus_read_byte_data(client, TMP401_MANUFACTURER_ID_REG);
-> +	if (reg =3D=3D NCT7719W_MANUFACTURER_ID) {
-> +		if (client->addr !=3D 0x4d)
-> +			return -ENODEV;
-> +		reg =3D i2c_smbus_read_byte_data(client, TMP401_DEVICE_ID_REG);
-> +		if ((reg & NCT7719W_DEVICE_ID_MASK) !=3D NCT7719W_DEVICE_ID)
-> +			return -ENODEV;
-
-[Severity: Low]
-Can truncating the signed return value of i2c_smbus_read_byte_data() into
-u8 reg cause a false positive on an SMBus error?
-
-On PA-RISC, -ETIMEDOUT (-238) truncates to 0x12, so a timeout reading
-TMP401_DEVICE_ID_REG matches NCT7719W_DEVICE_ID and probes nct7719w.  The
-same u8 reg lets -ERESTARTSYS (0x00) bypass the TI checks below; making
-reg an int and checking reg < 0 fixes both paths.
-
-> +		strscpy(info->type, "nct7719w", I2C_NAME_SIZE);
-> +		return 0;
-> +	}
-
-[Severity: Medium]
-Is matching only 12 ID bits at address 0x4d enough to detect the NCT7719W
-reliably without checking any other registers?
-
-Unlike the TI path below (and lm90_detect_nuvoton()), this skips checking
-TMP401_CONVERSION_RATE (0..8), reserved TMP401_CONFIG bits, or unused LSB
-and hysteresis bits.  A false positive on an I2C_CLASS_HWMON bus causes
-tmp401_init_client() to write to an unrelated chip at 0x4d.
-
-[ ... ]
-
-> @@ -741,6 +903,7 @@ static const struct of_device_id __maybe_unused tmp4x=
-x_of_match[] =3D {
->  	{ .compatible =3D "ti,tmp431", },
->  	{ .compatible =3D "ti,tmp432", },
->  	{ .compatible =3D "ti,tmp435", },
-> +	{ .compatible =3D "nuvoton,nct7719w", },
->  	{ },
+> @@ -191,7 +227,7 @@ static struct snd_soc_dai_driver pcm179x_dai =3D {
+>  		.rates =3D SNDRV_PCM_RATE_CONTINUOUS,
+>  		.rate_min =3D 10000,
+>  		.rate_max =3D 200000,
+> -		.formats =3D PCM1792A_FORMATS, },
+> +		.formats =3D PCM179X_FORMATS, },
+>  	.ops =3D &pcm179x_dai_ops,
 >  };
 
-[Severity: Low]
-Should this entry set .data =3D (void *)nct7719w instead of relying on the
-i2c_match_id() fallback?
+[Severity: Medium]
+As reported by Mark Brown on v2 [1], does pcm179x_dai still advertise
+16-bit formats that PCM1795 does not support in I2S or LEFT_J mode?
 
-With .data omitted, i2c_get_match_data() falls back to case-sensitive
-matching on client->name from index 0 of the compatible list.  If a DT or
-ACPI PRP0001 table puts a more specific compatible first with
-nuvoton,nct7719w as a fallback, i2c_match_id() returns NULL.
+PCM179X_FORMATS includes SNDRV_PCM_FMTBIT_S16_LE (expanded to S16_BE by
+.endianness =3D 1), whereas pcm1795_fmt[] only accepts 16-bit samples in
+RIGHT_J mode.  On a PCM1795 wired in I2S mode, userspace sees 16-bit as
+natively supported, skips software conversion, and fails in
+pcm179x_hw_params() with -EINVAL.
 
-tmp401_probe() then silently sets data->kind to tmp401, issuing
-unsupported SMBus word accesses and misdecoding temperatures.
+Constraining the advertised formats based on the model and configured DAI
+format (preserving big-endian variants) would let userspace negotiate a
+supported format.
+
+> @@ -226,6 +262,8 @@ int pcm179x_common_init(struct device *dev, struct re=
+gmap *regmap)
+>  	if (!pcm179x)
+>  		return -ENOMEM;
+> =20
+> +	pcm179x->codec_model =3D
+> +		(enum pcm179x_type)(uintptr_t)device_get_match_data(dev);
+>  	pcm179x->regmap =3D regmap;
+>  	dev_set_drvdata(dev, pcm179x);
+
+[Severity: Medium]
+As reported by Mark Brown on v2 [1], does device_get_match_data() ignore
+the SPI and I2C ID tables when probing without an OF node?
+
+device_get_match_data() only queries fwnode match data, so instantiating
+a PCM1795 via spi_board_info or I2C sysfs new_device returns NULL and
+silently misidentifies the codec as PCM1792A.  pcm179x_hw_params() then
+writes the wrong register 18 FMT[2:0] encodings (such as 5 instead of 4
+for 32-bit I2S), breaking playback.  The PCM1795 and PCM1796 values added
+to pcm179x_spi_ids[] are never read, and pcm179x_i2c_ids[] lacks
+per-model entries so a pcm1795 I2C device cannot bind when CONFIG_OF is
+disabled.
+
+Resolving the model in pcm179x_spi_probe() and pcm179x_i2c_probe() via
+spi_get_device_match_data() and i2c_get_match_data() (with per-model
+entries in pcm179x_i2c_ids[]) and passing it to pcm179x_common_init()
+would cover both OF and ID-table probes.
+
+[1] https://lore.kernel.org/r/179304174310.199157.17471232393944903445.b4-r=
+eview@b4
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203084635.5694=
--1-syhuang3@nuvoton.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-work-v3-0-=
+e8a96f1c44e8@amarulasolutions.com?part=3D5
