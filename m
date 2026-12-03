@@ -1,82 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309915;
-	b=B2znYwBSo6dMF+ptDOUBqC9NjXxn2dkbkCI/28QhJpbCY4M06CsFv+W0Wo5JTnBRDrXE
-	 3XNrVNvnsPW0dJpkdYxNi5gfXfxcbdlkTGyOumT0M90lhyUOnkpjj+dH93N2kWQKKRXpu
-	 wy6TE3VmXLJUQlcacCYkZa9biKJlMqqWQqv8kRmTB0dDSFOPKZD1X9MSfYYyPf6MVhDon
-	 HCRh+KZ4fXdTiHp0//h2/PEV9hagknIJc8xF6SWwyWcRpMMjz4wdGYCNwRGb/q/kIoF7Z
-	 5FmsakoubTT4acPTe63vV/KLs8SvDah+4DmVumO83qrRiewzHpXdH8GGkwrcLApeCZQ==
+	t=1796310002;
+	b=VouR8MI2B/8X9dEtwesxFtIMorNm/XKZltk5USZEC20RIMTWmb+7psxc+D1gpppUcdCX
+	 iqBUtllNnWubMT2fbrkCs6GSi5dY04htztWlXLprTRUv18xk+FzZq0v6GdH7L+QbFdUE/
+	 bPiarjoi8x1T+CLarbelN7fuz30ssigqWwcBfm2N+Q7UQ/wxSKzu3611fveE0UctFbSO8
+	 3Gx814Ag7wcYljE4YRc306FiOf4Of7U/ppwZMP02a53MBf4fkr6xxPcrZb9s0Yi4KKFuF
+	 qM1cIeHRsvDx+GPyK673aNf0ha6q76tqgy9BpzcCpKNh6I3vy6BtsqUgWOIm2k4wP2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309915;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FXtWgb3e35/SLLgckQwz9HTipW3RqGXCZIAfa3R9IUo=;
-	b=WJVm5FAGW+Pq1PGJj1lAJEMrIFuddxZAnEFvMaq3BE9nZAsHz0ddscStc5DlNHCH5DPW
-	 X+1XeQtKfrS2sOBPGwezy4Mmw53TE8O+oWBrynjkevCftfbItFfNSqaIMYSVJV3YwskVS
-	 hghB5k4TzAn6ey6sxdx5mMXfCzjMemqJ8TJ+WyEbYPZPU4X83zy6J5nyOGryQFAI3ojjy
-	 vTviqVvsS2JHDLuxfD9nxsYG2kC1eZ/dVe6fY4+mD9ililT0onPFvFrTKRbJkqJvBWYnV
-	 u36xs6rUucN/ENcmVVMlgPQYIIF0XoBU6wUsB+1r331SCn+16wQK1gUi7JXwHj+aFLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310002;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KHqdont1seoczR4Qixhc0RDzUKSx7NwJCu5TipI6VhA=;
+	b=kE2O8KxEZ8bEA18BeaDrkhKjMyFluns5QZ6qXATWGLjTyrFL1RMwScOgpVVLD1fTlO40
+	 29svO5wT3zSeZLAJ8wWNWFmkq1na+vw44R4j3ChBTwlR79Rycx93FuyB2gJCI67mVrUve
+	 FFpfovEBxmefhR9X2Mk1PL0FJk/415cczwSOSk5PQKbpL9CeHiw2wlEFlhM9NwLQ3GCy3
+	 pZeeE7D50HqjfrmTmXBkLSTQMAo+sF5YsahH6qj2pBtGOyWPQJA5YfDf9BXJ3Bx74YFAY
+	 uGCDTOoc4WtUWC0CwKT9WOrTFDoaNAQCEKi4l5pyRPCxBm0DiLIBLi3Iv56KOE2OsjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0sd1Nvw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="m675/wXq";
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74C0E606A32C;
-	Thu,  3 Dec 2026 14:58:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74CB2606B38B
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:00:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74CB2606B38B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0sd1Nvw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F1871F00924;
-	Thu,  3 Dec 2026 14:58:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796309914;
-	bh=FXtWgb3e35/SLLgckQwz9HTipW3RqGXCZIAfa3R9IUo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=D0sd1Nvwh0XsKztdjBItdwA8SXhmQuJ14U2hfuUECuY69bNzB7cDbxFvROMVCy+Yu
-	 KKqYZGde0zj1zgT0K6AIa5zh0i7hRge1jvSOjbO/a+ywZJE7QPrRek+RGSLCsIz2si
-	 Aw+gVG8crZ2R7d/E7Ydy7rniuhl7TqyHyUX2cLYz4pIQx8Y5ypIHkcM5KjOg6Y+R81
-	 RrbmZ5qSE8V9/+eaRoMtVvHVLIM8x5RaFEwk/OUJDutou8CcTScYM7cx70sfn4dpeo
-	 SZmdupZ04mv63xzcbKE9yTP+skiiq04J6ZXQD+BvLqoxWrlbXTJQr/kfay4j8EBgzx
-	 9IsKipZxqlkaw==
-Date: Thu, 3 Dec 2026 08:58:32 -0600
-From: Rob Herring <robh@kernel.org>
-To: Drew Fustini <fustini@kernel.org>
-Cc: Adrien Ricciardi <aricciardi@baylibre.com>,
-	Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
-	Atish Patra <atish.patra@linux.dev>,
-	Babu Moger <babu.moger@amd.com>, Ben Horgan <ben.horgan@arm.com>,
-	Borislav Petkov <bp@alien8.de>, Chen Pei <cp0613@linux.alibaba.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Dave Martin <Dave.Martin@arm.com>, Fenghua Yu <fenghuay@nvidia.com>,
-	Gong Shuai <gong.shuai@sanechips.com.cn>,
-	Gong Shuai <gsh517@gmail.com>, guo.wenjia23@zte.com.cn,
-	James Morse <james.morse@arm.com>,
-	Kornel =?utf-8?Q?Dul=C4=99ba?= <mindal@semihalf.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, liu.qingtao2@zte.com.cn,
-	Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
-	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
-	Peter Newman <peternewman@google.com>,
-	Radim =?utf-8?B?S3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
-	Reinette Chatre <reinette.chatre@intel.com>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Sunil V L <sunilvl@oss.qualcomm.com>,
-	Tony Luck <tony.luck@intel.com>, Weiwei Li <liwei1518@gmail.com>,
-	yunhui cui <cuiyunhui@bytedance.com>,
-	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
-	Zeng Heng <zengheng@picoheart.com>, linux-kernel@vger.kernel.org,
-	linux-riscv@lists.infradead.org, x86@kernel.org,
-	devicetree@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH v13 4/5] dt-bindings: riscv: Add binding for CBQRI
- controllers
-Message-ID: <20261203145832.GA2762559-robh@kernel.org>
-References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
- <20261203-dfustini-atl-sc-cbqri-dt-v13-4-eaa688b1624c@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m675/wXq
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cdeaf4ea5e0so499305a12.1
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 07:00:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796310001; x=1796914801; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KHqdont1seoczR4Qixhc0RDzUKSx7NwJCu5TipI6VhA=;
+        b=m675/wXq8DDb1k32NxPJ7oU4faziAzKwb+mun8gfwlH10f0T9ipzPQN+opBJmvXHtT
+         6d6213bsS1ZqcAFOZSW35Kw0MKQH13oYu9WsnnTD8DyMqFcMYIdm6iiTkIG65r+CYfdb
+         IaFIcBM+0aAz1V0zZYMS1wzIUGJCG/4Jcopczv7UtmlYZwGh6D4EptGtN1ENETGGdiqD
+         vEhRpvb86FLiNFYlhNLm1eLyRgGn2C2O3lVUSoV23OgrSGRUsXVVlMz2bAgwjIONy1a6
+         4m9D+1lvctdaVBodsB3NylV9YwN04NxKnN3PH2EnBSQfDcu7BW7m1BBjJhAw2htMtZ9P
+         4VMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796310001; x=1796914801;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KHqdont1seoczR4Qixhc0RDzUKSx7NwJCu5TipI6VhA=;
+        b=Wa0gjdhLDL848cd9DbKWivmA38Egp4uT+GMyphsXWu3NGg0PHflCT8Cnv4HV7uPD7d
+         LndQ0VDvYfoO5DXCmMtbsJXSVzGcOGZudU9Ngqbnfw61B3ETA1EyVTxip9CCI3LwI3Tn
+         ZuBkhov/3P3+VbzJKEhVwUKoZdRbIh2dXgimy6+oG4UiAjnOKWv//JfCd43RbodyKhDs
+         NuTkiph1YQEhCyUvK63Hmy6EYrteCgrUVlxa9LGtP+nVuJGm/q+rCdC4zSfnYHJ9Ob1a
+         LDUj1cK4fUg5Dao06vcxdJP4svJ8LfhlCUfVCIorVmEMBDcjdRNje+zvtFtjU4DSFv5W
+         StGA==
+X-Forwarded-Encrypted: i=1; AL+hErG7zPOgRj9BN+xK/nBhSg2CkFo4qGkJbU99NBUAaG8G70c3dbZxovMSAhF/tGro8A35EKFH41T7s6aS@vger.kernel.org
+X-Gm-Message-State: APuU4Z8weqsTXlP7CmQ2eyKAlzRghEC9GA36s4fGEcEbLA72/nMiXnKA
+	8h51QwJ8GPJBXzQYECkRnnQLB3Ts5jF5UH2rjzlMgpo1MPaoc7dS+7av
+X-Gm-Gg: AZFdTZccMVdQuCKw3B83YvuxrjE7gAtrqFuLircAJMsN8A17wmdOOBwjmKN2JobZ5eX
+	gi1Uk/Ocx4534FvocvemcGM8tJ4oxcKG5NT5vcGbkYR21aHeUdz/MuBoeqBBEIAyAltOoLmLyFX
+	cihlxvSJqAjkSyRULHx4Nx4owQs0LPyzG0Su1xdjnne9BZUEOHgEvROx4n+X8K50zVh2cvGsEEJ
+	GhhJhXCDKYX5WTDbuHrYxPiNVjB+zgM4tHy6YK4bkIHZF2SopdDsRbPNjN4rDaU5W/Km8XFcZlf
+	3Z8YSWtXeS9K1EQZ2rQUPjEn9xS1N2oT7NOjCh2Suw9o4bgn97Hq4zt7/DfC+gI6HUBwbALwJrG
+	4+JAqMUwAxCe+sOe53DGK9kp7Zcce2qzCSIR0pgcfpF0VtIuf7zewMVbPaQlitriWUAZjZd7clr
+	nRuowK1F0f+GXI8lzBZ9wEQI4dbD9dfgOkGr2VeSdFbAVtnx+jciqbN/scqjRUqYjc4S9GPLX8P
+	p0yokHk5zMHMEwygPJAIC1wpMvo/7rTx7stXn8TKO7NHAfv2yP3qWyPSG9FzVEDTRX94hk5f0F6
+	z/aOzqUYvC05gN4ogtVQEKfsbKPQ4ABCBkGqT6D3G8nWNsFvvRjnae22YQ==
+X-Received: by 2002:a17:90b:2e8d:b0:3ac:b6eb:e0de with SMTP id 98e67ed59e1d1-3b5cb5f62d4mr1409743a91.4.1796310000643;
+        Thu, 03 Dec 2026 07:00:00 -0800 (PST)
+Received: from DESKTOP-NM9EKIA ([2001:e60:9548:cb42:810d:3937:188:4f69])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10dadsm4713721a91.5.2026.12.03.06.59.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 07:00:00 -0800 (PST)
+From: Joonhoe Kim <26rote@gmail.com>
+To: suzuki.poulose@arm.com,
+	mike.leach@arm.com,
+	james.clark@linaro.org,
+	andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	leo.yan@arm.com,
+	jinlong.mao@oss.qualcomm.com,
+	tao.zhang@oss.qualcomm.com,
+	jie.gan@oss.qualcomm.com,
+	jingyi.wang@oss.qualcomm.com,
+	abelvesa@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] Set the peripheral ID of the Kaanapali DCC TPDM
+Date: Thu,  3 Dec 2026 23:59:51 +0900
+Message-ID: <20261203145953.1889-1-26rote@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.5
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -86,131 +110,42 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-dfustini-atl-sc-cbqri-dt-v13-4-eaa688b1624c@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 01:57:05AM -0800, Drew Fustini wrote:
-> Document the device tree binding for RISC-V CBQRI capacity and bandwidth
-> controllers. Each controller is named by a device-specific compatible
-> followed by the generic compatible. The binding also describes the
-> common riscv,cbqri-rcid and riscv,cbqri-mcid properties, and the
-> riscv,cbqri-cache phandle, required for capacity controllers, that
-> links a capacity controller to the cache whose capacity it allocates.
-> 
-> Reviewed-by: Conor Dooley <conor.dooley@microchip.com>
-> Reviewed-by: Zeng Heng <zengheng@picoheart.com>
-> Co-developed-by: Adrien Ricciardi <aricciardi@baylibre.com>
-> Signed-off-by: Adrien Ricciardi <aricciardi@baylibre.com>
-> Signed-off-by: Drew Fustini <fustini@kernel.org>
-> ---
->  .../devicetree/bindings/riscv/riscv,cbqri.yaml     | 98 ++++++++++++++++++++++
->  MAINTAINERS                                        |  1 +
->  2 files changed, 99 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
-> new file mode 100644
-> index 000000000000..160b0bc797b1
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
-> @@ -0,0 +1,98 @@
-> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/riscv/riscv,cbqri.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: RISC-V Capacity and Bandwidth QoS Register Interface (CBQRI) controller
-> +
-> +description: |
-> +  The RISC-V CBQRI specification defines capacity-controller and
-> +  bandwidth-controller register blocks that allocate cache capacity and memory
-> +  bandwidth to resource-control IDs (RCIDs) and monitor usage per
-> +  monitoring-counter ID (MCID):
-> +  https://github.com/riscv-non-isa/riscv-cbqri/blob/main/riscv-cbqri.pdf
-> +
-> +  Allocation and monitoring share one register block, and a controller may
-> +  implement either or both. A driver discovers which at runtime from the
-> +  capabilities register, so the compatible names only the controller type. It
-> +  does not distinguish allocation-only, monitoring-only or combined
-> +  controllers, and no property declares monitoring support.
-> +
-> +maintainers:
-> +  - Drew Fustini <fustini@kernel.org>
-> +
-> +properties:
-> +  compatible:
-> +    oneOf:
-> +      - items:
-> +          - enum:
-> +              - tenstorrent,ascalon-shared-cache-controller
-> +          - const: riscv,cbqri-capacity-controller
-> +      - items:
-> +          - not: {}
-> +            description: Needs a vendor-specific compatible
-> +          - const: riscv,cbqri-bandwidth-controller
-> +
-> +  reg:
-> +    maxItems: 1
-> +    description:
-> +      The CBQRI controller register block.
-> +
-> +  riscv,cbqri-rcid:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    description:
-> +      The maximum number of RCIDs the controller supports. RCIDs are the
-> +      resource-control IDs that allocation operations target.
-> +
-> +  riscv,cbqri-mcid:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    description:
-> +      The maximum number of MCIDs the controller supports. MCIDs are the
-> +      monitoring-counter IDs that usage-monitoring operations target. Present
-> +      on controllers that implement monitoring.
-> +
-> +  riscv,cbqri-cache:
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description:
-> +      Phandle to the cache node whose capacity this controller allocates.
-> +      Applies to capacity controllers that back a CPU cache. The cache level
-> +      and the harts sharing it are taken from that node's cache topology.
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: riscv,cbqri-capacity-controller
-> +    then:
-> +      required:
-> +        - riscv,cbqri-rcid
-> +        - riscv,cbqri-cache
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    l2_cache: l2-cache {
-> +        compatible = "cache";
-> +        cache-level = <2>;
-> +        cache-unified;
-> +        cache-size = <0xc00000>;
-> +        cache-sets = <8192>;
-> +        cache-block-size = <64>;
-> +    };
-> +
-> +    qos-controller@a21a00c0 {
-> +        compatible = "tenstorrent,ascalon-shared-cache-controller",
-> +                     "riscv,cbqri-capacity-controller";
-> +        reg = <0xa21a00c0 0xf40>;
-> +        riscv,cbqri-rcid = <16>;
-> +        riscv,cbqri-cache = <&l2_cache>;
+On the Lenovo Y700 Gen 5 (TB323FU, Kaanapali) with recent vendor
+firmware, the kernel hangs early in boot when the AMBA bus reads the
+CoreSight ID registers of the DCC TPDM at 0x10003000. The vendor
+devicetree sets arm,primecell-periphid on this node; patch 2 does the
+same, and patch 1 allows the property in the TPDM binding.
 
-Is there any reason why this node can't be the L2 cache? Is this really 
-a separate block?
+Patch 1 can go through the CoreSight tree and patch 2 through the
+Qualcomm tree; patch 2 needs patch 1 for dtbs_check. The series is
+based on next-20261202, since the TPDM node was added by f73959d86c15
+and is not in a release yet.
 
-Rob
+With the vendor value the upstream TPDM driver no longer binds to this
+TPDM. If you would prefer 0x001f0e00, or disabling the node instead, I
+can ask the users with that firmware to test it.
+
+The board devicetree for this tablet is not upstream yet. The change
+goes into kaanapali.dtsi because the vendor sets the property in its
+SoC devicetree, for all boards.
+
+On this tablet with firmware 18.0.12.104, where the read works, the
+board boots with this change and the TPDM reports the fixed ID. Users
+with firmware 18.0.12.187 (global) and ZUXOS 2.0.12.043 (China)
+reported that the same change fixes the boot.
+
+Joonhoe Kim (2):
+  dt-bindings: arm: qcom,coresight-tpdm: Allow arm,primecell-periphid
+  arm64: dts: qcom: kaanapali: Set the peripheral ID of the DCC TPDM
+
+ .../devicetree/bindings/arm/qcom,coresight-tpdm.yaml          | 4 ++++
+ arch/arm64/boot/dts/qcom/kaanapali.dtsi                       | 1 +
+ 2 files changed, 5 insertions(+)
+
+
+base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+-- 
+2.53.0
+
