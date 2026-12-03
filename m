@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267042;
-	b=NlRoTRhcQPcM+7ncldTEUBRJ4L/pFg1TtOqWU2DQdKFRQua/lDZX4g/DR/HtCR6kzZY3
-	 LzHV5R8sElfOPNKadiiIR5WTh3AqAXTdfkCxC/VRljWW3WOLZn2kADwgKw+TJmBp54FAz
-	 LAQz4bsOG8Ev/WgZI6nYBd25vax+WXOQagkMsLozvljI4fPFR9hqTRcNEoLO76CPayBuH
-	 ITsksiH08dZO+eKB1uZPIOJlo3f1SkOsz4YkXv1guVixeeAn6cwSEY1WTK9eZbhtFy9HD
-	 jiv0EFW0vVC6QUfs4+fLs7VdXAyFbqMTiOr9nXWFOUIcFOgpXzkhV02RUmiosIwtdMQ==
+	t=1796267044;
+	b=SxQUCQmFx5ikBFvsuN64cWs9edGkXefcyELDIb4Ne4ZvpTRdxZ59Udn5QSFRvqzJVp+N
+	 afqjwNDb9pNouOF6WXjdEHpGhuYK4qoZpfDG5zI0NG6siYjNt6dzK3WrL0KV7Q+qDqB1n
+	 TUUctBuifN79STNIWR9vj8Aycqchq2zLtMq8Ab6ltT6doU6Z/TTWU+PNMiH272aZwuLVB
+	 K1O1g+K9mmY59OPSctmXrt6rBdNsbH1xRuXNWH0O5DA9jwZms5wgXCMDD0Zjkz08xyURO
+	 gDcvWIwqZQypDTCaoa/GNdNLAQYI+vE0jGyEUNkEvU3Jl7wyAs/JvEBlboO7ohrnvTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267044;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=X3lbVHu61eg5JujF3Mcym0p52EH+uvOwsWTj7ghk1K4=;
-	b=QTePyQgqOwhtJSJuiHu48etzoeB0W+qN0DZN3oZ1Gzsvi5+5i0Swkf2AN8zjYcNMLxIf
-	 krFE3htoJA5r0Q7ot76XmTeZKyyhqaCcut5+hNIDT/8AIwqiOfZuVzpQysn1FxJAtY4gs
-	 bvyEUbPJ0JO9B4txUKGnodoOTSz0zoxXLY7Ix3wSVM3k2k5OtGfnGd4UgP5WxwEzYG/k4
-	 BG/Gp+mLVSNNaeidViDNLN2X1B4cQg0pqRP5kDTjdmgGE8vQDAnVv5Gcb/Ydn/CvGPq/x
-	 8rGwJQ4ZRWhrMvbWmFVxSW+j3upB/r2WypDdyTupYWlinFhNsjbzQEV5L2kpf7cOFFw==
+	bh=LU1WMZlKe372QPC4+5vgrrbzQqoP+UoYf4dBE83rUTo=;
+	b=l1R53bV112+LUODoYiQ+AlhGIKIynUmlaa1f0tEhgv6iHRTBuRoQIEW0und2aLqkUwTh
+	 x0YM+M5e1xI+SmFfJ4z5bfxJESaQywfqfUh2mEO3cJpUWrL0MehNU/0zcLCmVPLX+rojq
+	 CoG4684B8+UrzoyCkS3q5sqosNGQLRbH9Dakt0OHzMVOCf2UBLVeUOJGx6jC7qAEg3poO
+	 UJW267WKssfzgAlya6BnQVH8Q3ygSZCnXvvzBvNs+Vr45Ek9O1QsE17WJ+jJZhNLD5lS4
+	 ZEhJtCIlJFc/5WZ32zLrYy+EXId8l2eSyUbxMNSWSDh/Pi/bFpcuUqNhZSf5tSQGWKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYVgeM9D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCe8fpPs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59EDE606A69B;
-	Thu,  3 Dec 2026 03:04:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F02B606A6AD;
+	Thu,  3 Dec 2026 03:04:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYVgeM9D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80911F0089C;
-	Thu,  3 Dec 2026 03:03:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCe8fpPs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67AA01F00899;
+	Thu,  3 Dec 2026 03:04:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267041;
-	bh=X3lbVHu61eg5JujF3Mcym0p52EH+uvOwsWTj7ghk1K4=;
+	s=k20260515; t=1796267044;
+	bh=LU1WMZlKe372QPC4+5vgrrbzQqoP+UoYf4dBE83rUTo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YYVgeM9DZ4LVSYNE9PDEocZOB7wTpBvjD3ee5tTHnoQO0Vre05czaU5JUjpEQDFRC
-	 BpTEHJlW9slH+A8xOGjJAH5z8dUvSVVXCPHhrKKIW6QhbbPw81WNQobg1ttuOCUsZ9
-	 Rv0LPgVrrtZ3si2THA9DObjc/h0tZkr8Ehwb4oHOvEGyr1qQe951NADaNITqcArIAC
-	 Hfvnbm1jwT/sOIviFS+ko6Go0etr+KDGkNoxLX/7sBDIZtBi97NtKd41AH7Bhi6mDI
-	 cEdUlOVYZtmKV9sSTm60JQYEtQiWjwpEGb75jdrHlDihqojB1ZKzNmWHmB1Ao4ch1c
-	 XaPCaTGLdPUAw==
+	b=BCe8fpPsW1eL892Mc5bl3mW9lXVOhtg7tJTPt2MM6+XnjcohKb0L8aHv4qwjAzZaI
+	 zyxRNpqe00x4tq0Q2iYnUAjThw2fGid9VMkf6wIYv4A0+fsObBnGTmHZ44+hP4ISl7
+	 +kk5Wqs9j4ST3LDqyby0GDHN6uqPAsFhHfRKYCM1dgBLxHDxXBgp3kvMjCGVo5jBKM
+	 2+1kpL0uMvTlz6DD5MBDkmkl5gnMRQsXiyPuVb0/4ORX05nwXmB1J0i+K9VYZFeVIc
+	 TiwuvuJX2SrhJ6UcwTfUJ3Xv827tWZX354JQVlRWpsWAKs+KgFubz5T/rux5srcSIe
+	 uai88bzkg4Hdw==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	David Heidelberg <david@ixit.cz>
-Cc: Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Petr Hodina <petr.hodina@protonmail.com>,
-	Richard Acayan <mailingradian@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
+	=?UTF-8?q?S=C3=A9rgio=20Ferreira?= <ferreira@se-rg.io>
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH v11 0/2] Add initial dual front camera and rear flash support for Pixel 3 / 3 XL
-Date: Wed,  2 Dec 2026 21:03:36 -0600
-Message-ID: <179626703015.392760.8154667599231760421.b4-ty@b4>
+	Georg Gottleuber <ggo@tuxedocomputers.com>,
+	Ettore Chimenti <ek5.chimenti@gmail.com>,
+	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: Re: [PATCH v2] arm64: dts: qcom: x1e80100-medion-sprchrgd-14-s1: Add PWM backlight
+Date: Wed,  2 Dec 2026 21:03:37 -0600
+Message-ID: <179626702976.392760.14528641822269100095.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261123-pixel3-camera-v11-0-d00195d180dc@ixit.cz>
-References: <20261123-pixel3-camera-v11-0-d00195d180dc@ixit.cz>
+In-Reply-To: <20261025-medion-sprchrgd-14-backlight-v2-1-bf2979485ec2@se-rg.io>
+References: <20261025-medion-sprchrgd-14-backlight-v2-1-bf2979485ec2@se-rg.io>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,18 +73,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 23 Nov 2026 14:28:09 +0100, David Heidelberg wrote:
-> Describe the dual front-facing IMX355 sensors (standard and wide)
-> and enable the PMI8998 flash LED with hardware-accurate limits.
+On Sun, 25 Oct 2026 08:51:26 +0100, Sérgio Ferreira wrote:
+> The eDP panel (CSOT MNE007ZA3-2, IPS LCD) cannot have its brightness
+> set over eDP AUX. With no backlight phandle on the panel, panel-edp
+> falls back to the DP AUX backlight, which registers dp_aux_backlight
+> with a maximum brightness of 0, so brightness control has no effect.
 > 
-> This brings up the basic camera topology and flash support in DT.
+> Brightness is driven by PWM instead. UEFI leaves PM8550 LPG channel 3
+> running and the PWM output configured on PM8550 GPIO 8, and drives
+> PMC8380_3 GPIO 4 high as the backlight enable:
+> 
+> [...]
 
 Applied, thanks!
 
-[1/2] arm64: dts: qcom: sdm845-google: Add dual front IMX355 cameras
-      commit: 6fc94653297180fd16e1950007b77f01e7669063
-[2/2] arm64: dts: qcom: sdm845-google: Enable PMI8998 camera flash LEDs
-      commit: 8137059c4c71e8ec358cca8cb764c025784776e0
+[1/1] arm64: dts: qcom: x1e80100-medion-sprchrgd-14-s1: Add PWM backlight
+      commit: d23b4f82786d51406a99baf8b3fdd010ea5a628e
 
 Best regards,
 -- 
