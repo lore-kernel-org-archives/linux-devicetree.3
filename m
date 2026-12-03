@@ -1,113 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328600;
-	b=YK6PW+kXK8aLO415DbbiBa+kOmiAgOjXP9yCkz3/gmLfc6/3DZYdX6QlSFq3aoUI2TmY
-	 ZxsTeT21JdohsPBkpZL2KW7JJAtQvbRROjaJvNVoLkPq6fZqkbPH9qC672xsBdISxHsIL
-	 Vocs9SgIVeKlpdRKlKwhBDKa55HFIgsuYf9AhdHEUhv65qTJQQzWx9fuanjQfk39hjOKy
-	 Lt6GJ/liCLlEE1YoZOkQuzhXOlh2YZvmXQJ+SlS2cwy1qOPH04fUCfrPIvZ8A+lByEpDR
-	 JZNz0UYPVryt/GOFD1UhOdrFyhrL0PHh0MEGi58I3HNh/z66NHSHL0JozClS7sMCGpg==
+	t=1796328675;
+	b=mK8MoHLpgbVYCPQM/SaJ4LaCXUc6Hdq/+pK9WnqjYVTyBDbGzmDR84nRnhHKsnLpK8Ba
+	 9y5/Ef3p0TiJQN+/h8s5+ruQEiRW3yl3GI/x/CmTJUESRTxeAVT1fmWJA+braBP9HrYEG
+	 /+11cTIT7aLZcoMA/hX9OmE/XK2v0h+iTFeM/KXXWZIdSkc+iqJNOUCHfpEjqdYqoEzcn
+	 Z/xe1WJWkFhPcvBHvi+lUNO+K0mlUEERaaGgvkZXB8soH6ff5DZJ7wZgbID+X+DDwtT3X
+	 +084XIo15Ri0QOXG9TDhyQe/UfNLt7bTQ7Lsp13eZtAA+LCIpIX4mlvK8ySW/vuGzkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328600;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wG0eZqQEr/nBmAHo5g0y3dMs4K78fu8/M7/447Q1aZc=;
-	b=fgCxJlHXHBfC0PqQydRQYP+Zc/mCBHT/bUzReRrotm5mgFnWZ6lHDBDfBRdNs4pz38yt
-	 RinVpNYycDP+v7hnRHql0jW8WKq5/oZXLuKP9zYyGDRs+7sWR87ruvv+LPQC6HKWYxcD5
-	 V8ZDfRSBsAYvOiU3iWizaZQtTC+swY9YI+tgSpRoWT3Wq3hrTaq6F4bUS/ScNJytggc2I
-	 XuGkHgHQNI5ud+AzdTSCZq63sHCwarttYz47Eg9AVJhCSmlB2VZR3FYQNn6w4kDXBbDcL
-	 AmViMuKp7dIK7HpiJxU6tyW12i9G3L23Lsf8cn/KkguuE6oEFo0LK/sDoFPAn7mz+rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328675;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=EaJSsIf/ySfr8MEEbgxsX623zDw/lR7zgrPhs76oeW0=;
+	b=00lqrO33p1zB66EZAmGGo6XgAzrVnzjMSDPHRcU18EzQEK+WS0Kg4zipcRLT0WyBa1PX
+	 JsASvs4wJEc5meyZBc7VIMWp8xG/NmVBumpHixKeaU7kI3sVjdS8SQ0sivTLkUsK1JkCc
+	 hzJctvXw0ai4fWaL4dYphhzXRo+2aq+igqmsXIP7RnpeOhhM5cNNIc+6C8cysMNpXKao+
+	 hroyFS3nyPV4Ca6wGxYkLG8CFNFWb3FfI3Y7RK+Rs2iL+S+PN25KJBuCHNU/4IQ9EiOZX
+	 /Nh/Cua20aRFDDLYw7jh5dmuMKXU9ccCt04oNh8dL7lymUwid4sxu8F7i2413fh6m8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=BagrEJhW;
-	arc=none smtp.remote-ip=209.85.160.47
-Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNXtaBST;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CBC60A2617
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 20:09:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95CBC60A2617
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8389C606A322;
+	Thu,  3 Dec 2026 20:11:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=BagrEJhW
-Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-4b8587b395aso147381fac.3
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 12:09:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796328598; x=1796933398; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wG0eZqQEr/nBmAHo5g0y3dMs4K78fu8/M7/447Q1aZc=;
-        b=BagrEJhWN3Cu1x3kuN2gqf1egJN5xLXhumBEzsZ+ORFNWNqy8SRI/7uaS87W1G2yls
-         IWiS2HGREUfGkHvGO2MDsdQhyi3aBgqwFuIKo6t6/UpwZULRvMaIN81BtlIbhZhIfHc8
-         VunST4LjtSL8CnCQTG9DkN27QuOPvjv7l/xCfgfszN507X1fDu9HDDrEAT4qX/UZfaV+
-         tCGON+CcmWBCGmzAcLKLTtfFREi7jWVa5TAnHo/UmjNQD0XoORmZDIZIo4WETuzsnXWy
-         /WrqGW2Np30NkxRsqKRatta2LNpDb8HKfXVMKSontu5tI4NrII54frKDlisjadu80cNI
-         MrKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796328598; x=1796933398;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wG0eZqQEr/nBmAHo5g0y3dMs4K78fu8/M7/447Q1aZc=;
-        b=xFtdEszPEzDyu099NN21JIg3uUwWEKcfhV7ZVexIrNH+ml5AsXAm/Dq7MsZLuu8bV9
-         tql4mMVRbp8nPlmUh51zfnqMvBvCCVEDYq0yBjsZtj8CP0LOhXjALwtZsoqk0Xp4lgq9
-         7LUf+HjirsOdThvvsJGXOGRs6Esun+R6f4h0CK1rUyJOZ4AoEohfvGvM0w4X2VwMTe2u
-         TosKcK9BqRQZA4LcSowxviw4UdaTc7ndum6eKk15y3rHQSupXrs/t/7hYK6ZlOl76PKk
-         INwPx86PO1xQPD2SF52MnQW8Hzp7YFDRt+L+XRW+s/BbK/Nmyc0L2aRSqLyhVgg1RQlZ
-         vSbg==
-X-Forwarded-Encrypted: i=1; AL+hErGk+MUc4U9VJ6Qo/pTYctZACH19GOZ1AG6mPuUd45seI2fyz4nZhCfeacPS0ef4zXYDi9D4p+hwi1yQ@vger.kernel.org
-X-Gm-Message-State: APuU4Z+hCZk01aAb1sleBL+Ge1S9Q/evsCHWWPgxd5XBUAidgYGcXQW7
-	ZeWHjSQmoQnlL7eDNYEA8IocZBr1Mfa+8iOmfULH/NMRXOXiq3lp2D0UKVX15/7iiMg=
-X-Gm-Gg: AZFdTZdsJEQrrnH28F6kIRQ1Y/8LfOV3blhvN47skOdRNtXX0VAdE/tVTPC/re9Cyvp
-	SiII0hvPfoouRkIJNRP+NqLDeIgyDuuZQniPVanhIBfyexaOVnMMLJAccfffbknK0O9olh7BTFR
-	/DOfFHdXBXh1mTmaJ4US2ymU9Bx7FgybymRW2kGD35hyZZQppda7sncaoB4No6Bz1x5BeOmw7Q8
-	R5sUZiwwfMt7RbeXdCMFGlHlvIn4t65OBZu83QQa7A+g18IgFHMt5Ju1UuHw9ckqJiCe2GZm+0V
-	DhFw2ZwKUHo8KcG8yXrRRvxoBfsmTcin8hUvz6ivq72SVedIqx2XsGDFQWg0P+cclWl0ytRllAF
-	F1TdRQggRvyW3ck6SHefxuPL1edpfYWTGJZRwDnuCS6XSKWfjeR+Our9kATfuBnqfG6IfTfO7CL
-	0YYkgHGU5BTnWN2+elCr+vB/duaIZLlKKZlHR60nOaExqZmauhGSPfaxh1vffC23XgcMBqFaYnr
-	YwkKJ+i7DUv7uBkU4jAUH8OCmeMMEXf8N8jsImf7n39hE+UCWKay1FyYRmdKUhvf+dUJ4Sb026D
-	98tk4kt2WcRpyDApn4S4zbWvLkyPEJV8keKj
-X-Received: by 2002:a05:687c:41db:10b0:4cd:bcc8:97af with SMTP id 586e51a60fabf-4cdbcc8981emr17696269fac.7.1796328598624;
-        Thu, 03 Dec 2026 12:09:58 -0800 (PST)
-Received: from zippy.localdomain ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bd3008160dsm42590227fac.16.2026.12.03.12.09.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 12:09:58 -0800 (PST)
-From: Alex Elder <elder@riscstar.com>
-To: sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	p.zabel@pengutronix.de,
-	andersson@kernel.org,
-	konradybcio@kernel.org,
-	abelvesa@kernel.org,
-	arnd@arndb.de,
-	gregkh@linuxfoundation.org
-Cc: daniel@riscstar.com,
-	mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com,
-	fabrice.gasnier@foss.st.com,
-	alexandre.torgue@foss.st.com,
-	marex@nabladev.com,
-	changhuang.liang@starfivetech.com,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 4/4] arm64: dts: qcom: qcs6490-rb3gen2: add TC9564 clock node
-Date: Thu,  3 Dec 2026 14:09:47 -0600
-Message-ID: <20261203200948.1595470-5-elder@riscstar.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203200948.1595470-1-elder@riscstar.com>
-References: <20261203200948.1595470-1-elder@riscstar.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNXtaBST
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC0D31F00936;
+	Thu,  3 Dec 2026 20:11:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796328674;
+	bh=EaJSsIf/ySfr8MEEbgxsX623zDw/lR7zgrPhs76oeW0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=NNXtaBSTbKHc4P4fadA7OsCFFiPhyBtj8Buu2Qgz7PKy7ZjGreztQpU3LEHzpjX0+
+	 PXO6NdydYlFAqED2zc6d9w2RBBHcSXZfLiLsxEeFJdER2s04z/bfUR6OWLi7CQBe4s
+	 lsWZ4DqBFgrNdFYD2HGtfGGqukNfZNuaiD3rS9h1qbKUVX/xxOVVQBpwoqI9XoTykb
+	 QnpR9Wa50uyZA95qVfHfkJp4Y+/ZpO14UkweNffO2/8/YXyCpInmFR+sHhyhr8COKJ
+	 XzVV+MnPwmFTi03USJ2V6KozCFOMK8hTxhHsmfJiUKMt6Tc+z6skePHRkaLNMFHj3q
+	 8B6ka2blqwhmw==
+From: Mark Brown <broonie@kernel.org>
+To: David Rhodes <david.rhodes@cirrus.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Ricardo Rivera-Matos <rriveram@opensource.cirrus.com>
+Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261118-bpe-dt-cleanup-v1-1-a242f0cd0e8f@opensource.cirrus.com>
+References: <20261118-bpe-dt-cleanup-v1-1-a242f0cd0e8f@opensource.cirrus.com>
+Subject: Re: [PATCH] ASoC: dt-bindings: cs35l45: Tidy up BPE changes
+Message-Id: <179631039909.72655.1943496483260559529.b4-ty@b4>
+Date: Thu, 03 Dec 2026 15:06:39 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -117,53 +63,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1120; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=VLlbRc9RqeA9cp+a+bFsAVzmVoqCTe4McHdfntlTWL4=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFz9yxrX593vn3ullCHlvUgh8t9Gl0EDXPatl88rQia
+ 6hf4OG4jlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzkkigjw+wQzj0ZUc1Zodff
+ zD2xc8V7plJ7uQns5o67Ra5q/dko/JLhf0X/CqYZbQ0GZtaz/2042utsdfeyaHSZj8RhO+VOv69
+ xbAA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Add a node for the clock and reset controller found within the
-Toshiba TC9564 SoC.  Also add a node representing the fixed
-rate 25 MHz crystal that supplies the chip.
+On Wed, 18 Nov 2026 10:31:23 -0600, Ricardo Rivera-Matos wrote:
+> ASoC: dt-bindings: cs35l45: Tidy up BPE changes
 
-Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Co-developed-by: Daniel Thompson <daniel@riscstar.com>
-Signed-off-by: Daniel Thompson <daniel@riscstar.com>
-Signed-off-by: Alex Elder <elder@riscstar.com>
----
- arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Applied to
 
-diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-index 682bcbc0b466b..87035745b6720 100644
---- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-@@ -49,6 +49,13 @@ mcp2518fd_osc: can-clk {
- 			clock-frequency = <40000000>;
- 			#clock-cells = <0>;
- 		};
-+
-+		tc9564_xo_board: clock-25000000 {
-+			compatible = "fixed-clock";
-+			#clock-cells = <0>;
-+			clock-frequency = <25000000>;
-+			clock-output-names = "tc9564_xo_board";
-+		};
- 	};
- 
- 	dp-connector {
-@@ -969,6 +976,14 @@ pci-ep-bus@4 {
- 					#size-cells = <1>;
- 					/* Map 0x0-0x1fffff to BAR 4 */
- 					ranges = <0x0  0x4 0x0 0x0  0x200000>;
-+
-+					clock-controller@1004 {
-+						compatible = "toshiba,tc9564-clock";
-+						reg = <0x1004 0x10>;
-+						clocks = <&tc9564_xo_board>;
-+						#clock-cells = <1>;
-+						#reset-cells = <1>;
-+					};
- 				};
- 			};
- 
--- 
-2.53.0
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+
+Thanks!
+
+[1/1] ASoC: dt-bindings: cs35l45: Tidy up BPE changes
+      https://git.kernel.org/broonie/sound/c/4eff51876525
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
