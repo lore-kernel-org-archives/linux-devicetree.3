@@ -1,55 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285527;
-	b=DAsodhUXi4eLxo4CftAG3Z35CAdUw9BSxnja227V40P5Fl0/y5PPaYUoU+TkxkZCNKpU
-	 pTpHpbMD9E067uw/4eu+/Qa36covu8QceSaJOt9uBVThbU0tIcJS44GEuguCvILU/iVLO
-	 mdBHGizT7qpBBCi+XLiqJ2zuX/JIPQKigToyXLhFj27hkCNVTdBZ1WwZI1sVZ3350Zsk3
-	 O5eCSqSCgfHr6V5Q6rg5hQdNzL7rCs0+aTtNYEz15FyHnp1MyGo+Ze5xd70ZE5vNXTOOJ
-	 vZu/5I8hJ+JUltW2av2A7hB+ULFzSWSoI4WZECkkBqx3ZFTHjEBrOh7AiDPcfJqPXwg==
+	t=1796285821;
+	b=El3xLTlthV3x3UfGgipswq01EaZh1p/kNo24lbV9/B1V/6KdXwyPvqVH5KzKVMIvRlaT
+	 /z082CD7MAHF7NRlOyPJok2GaIkSC2dS10k1mIzuSq1f5KFI5L+coDNP14anXPZztpz/V
+	 GzdaxpV4Jmci3O3gS4NhK3GIJ6o9SmMM+Ps1wF88bP1KtOEeIj/3NYYQTA8B6grg2qk9j
+	 uK9xihXRGIaF6qmoH/CvTNahpMwwiF6Auc5R9/90+lPV0Hjyjw7kN9pLtx+YeTc2kkG53
+	 uEYDUBYcR8e7Qm36UezJRUUkKGDVr2EmUWJNb4TqkXFn9wYJjE44nt0O483woOcy5uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285527;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=MejG8IlGFBqV548pRRO9i/ObdmEGXA6og/Eey/Pv+3A=;
-	b=tjWSc8ZoLNThq2g4PVB4jDu+uEUUA/6kqKMi6njR8K/XCnCRP3rI6/mzsgz4DAVwdNzB
-	 nv/DbnPaJnTTUTZhEoMS5iHGhUINlcO0DvwpMy1t0xxRQFYgTuM0t3rPk0PTa5M4Ho8Ou
-	 7vIWWLhBC7bNUiLsOaNxdWlW5Bo0RAwAwxRy03BLvajB/7s69rHiEOOl82ILCw7dzp017
-	 +N3Jht4oop21nwKI5l+cQtOWyqc0ltHxqlg2KcJ8u1Yfv138x26qprLc8RvOSlsS8I4Bc
-	 H79jhWXw7/EzdYXFX7Phq2+7CRXRV0FjgEik/7o5Ax7x4/jLevPDRxAcifzMn+hKGHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285821;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=0FLFHNZ4NxXHWJQBdP/8KYix5RlAaZgZw/AuddTssG8=;
+	b=iTlVCV5cXnHvruB3prfpXo6Ik3SicyRZgzhc6ZOi2A5KFa1e9K5CKeptRjlSnbg1Cw10
+	 l8hyCWQ0xZL+aB0mGyS9/exYdv0rTzYpHhwJJPx4jyMo6DNgUMQZP/SD1w7lGt1FJD4fy
+	 EV3QbO7u1JfsVFNxdLAFGO0g8AuKl/J9qol2h2bEqWuEW2S5eq3arvU7HYAAkzbVEsbuo
+	 VLMBV1LhReEtEaGrNZzT+jR8YFvJyodI90bF424j16DKIgkLfYwCtxbsx+UoSf79XtEe7
+	 UTGXhs4oMyGoVWjGkVvsENUNmiXswPBRtfbiFeM9QRmhLOyowxBkzE4rwP5PbZtTyaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzCzH1f5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=A+p2Xgdd;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=D8fWCrol;
+	arc=none smtp.remote-ip=103.168.172.139
+Received: from flow-a4-smtp.messagingengine.com (flow-a4-smtp.messagingengine.com [103.168.172.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C53606A32D
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 08:12:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5602606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 08:17:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5602606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzCzH1f5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF0061F00899
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 08:12:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796285526;
-	bh=MejG8IlGFBqV548pRRO9i/ObdmEGXA6og/Eey/Pv+3A=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=WzCzH1f5YtLkfFgUzzPrd44+o7k0PTvvy/aQRnbFoAk0R/y9XWo263hXp4f6p5c7W
-	 mU2aGhpe4fmRR5UF979Fc+6qhCdFBCvi5LazDMcCv9bBK0OqIfs1kPeyxvYQ74WHkL
-	 2ch3+/rhySXI3UotICMxrI4GGGhTLCHQRnCaO18C0O/28bPdtb3xs1r/CuVfX/KjAN
-	 C0Yy8sPtnmd93yW58uGWabB4iPOl6/yv4v4ygYniVM2SE0J2vFKhFq6q//lERfEodu
-	 ycz413edcSHSA7OxFawVrXc6T/Yorg43NxEKxmwGvXdM5OdK/fdOG7LjlvWD6XFtrJ
-	 FHAEOflxH0/TQ==
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3ae417eb235so121032411fa.3
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 00:12:06 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEIAjXv/cxNJykpRLMgO1iECQLzLMQM4W2Zl32eMl5vzUIVdjr+x3SW95kt9tB13MgLkfwcCRfJsW0B@vger.kernel.org
-X-Gm-Message-State: APuU4Z/jyg5b5O4GZMbP74M+GIgkH6JaE0FQ/393g4BVYttfx/QRxI48
-	AUvskjGNpjRTqYZyxeaejcAO8HfY3g7+yWLiTzohZc0DsfqVHFKgzh9oZV97GnI7hj3Y2ZygoEA
-	39ip67p7iMQ955x+zbmqWRP2HrkjFQjI=
-X-Received: by 2002:a05:651c:43da:20b0:3af:9509:b62b with SMTP id
- 38308e7fff4ca-3af9509b65fmr61511791fa.20.1796285525599; Thu, 03 Dec 2026
- 00:12:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=A+p2Xgdd;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=D8fWCrol
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 9AA6913803EF
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 03:16:59 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 03:16:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796285816;
+	 x=1796289416; bh=0FLFHNZ4NxXHWJQBdP/8KYix5RlAaZgZw/AuddTssG8=; b=
+	A+p2XgddYuckE75qBOFmKmzlWDkMoR7WC1yypf+QE/18N5XtH2mhMkmeifATIR/h
+	kyTNQDfAuc6JH4LfsuKYPM5yjE8Q4SxnQZW1eKDu2G7AJHxApThNNk/vYFAqelrW
+	vsrZ7iHw6bDh8CudzRtbkU+gKf11v9i2apKRYDCnHSjDPhxRBUtzjZFLatiHqPcz
+	dUt5fb7pwTOFWCoYowKFL7daXoImVHbOx+YXx+zNBgG9C3Trgwa048aD1hT/e9V1
+	EKbpkzVjw4yTPIdXX5i2NOiSYcdQzvbKK8OP6H4B7h4L/gHnb+jzRN7zpQyWgoWr
+	+/ntF/N8J6UvdIo267cvdw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796285816; x=
+	1796289416; bh=0FLFHNZ4NxXHWJQBdP/8KYix5RlAaZgZw/AuddTssG8=; b=D
+	8fWCrolOQEJEXC1IU/N4GuaDTqyGkswAiW27uXHgHgfGD/o25vVAMPFu57Djbxew
+	a92GDcK6NrJovnY7nj7SPd7XFZlDWoiup5LjqGzqce2B0MFCWdFfYsjrzvIvNK4w
+	jU74PDb5TIxl8V/TjDC/hkiScpp5kcmJqQlv0stR8N3zO/HQ0emq8l3FOGKUfwc7
+	G4VV9ws5VGKMpQeRp3KiVgc7sqSOB10iTmtQom4QCVyQP63dgUOIFLveNmt8UL0J
+	oRF56HJBcZzeKyFdYpIHpFmpPYvBmVtN8/0UzpPFZS2VD5d28zTqbZIuBShwH0Xn
+	88McNba8FP6pkhz0nMnCg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796285816; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:C2q4bcZ/LzxDuQDnF13vTc6x5QFb1xuDyUrV/85hHoSCgJ2
+	pudaicIGNYK1Vldx41qpjtqkq/pn/DOuYzSkVM1CFY4tAcifnARzTdbaK1U+mdjO
+	afoZjLV4z6BF6sQz1yLrBHq2lTRzGrCPov0w3ssWrrtSDQ1yDj25kmfOTWKe9GGs
+	qoNCcQdLk+hgxbbhDWyzzZUUdU8wUtMGnZMdUvJzTaiMocuatFrTF92noORHAVdZ
+	oaYG/wUZ65jRmgrA/qV4mphVd034mOdWRO1wk7F1jdg4GuhYWgkci8zwpcUrlnXO
+	Bot3g/EuLnkTNBKWPyqhkP2VI2EnjmLpZmwd3QQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ZfIy4ur9i+VzXaNMkiDZixPt43h2C1nEmaK0F9AD3d0=:jNfSFyqhV6v9i0m5i5REX0PDN7gJ9GqtxjEwv51gXes=;
+X-ME-Sender: <xms:dCURazLXI8m3Se5hTrUqyOKYNlx4N3qH45fr0ZCSu4GSwgeklTbqEw>
+    <xme:dCURax9gQHEg9gDZh4sDIaTn7UAGyTrMM6-R3eiRSiQaFlnO9o_dF1RFUEdgk6m3w
+    5KUNIXP08WMSvMNmcKu9yE58lGHfJaz6bzKCwp_xzb9ExWMxXWi9Io>
+X-ME-Proxy-Cause: dmFkZTFvUSNZbWxkdmhjHeBCwQ1o8Sfu0rMMJkQK3jjN5rGlWgEgWN9U6GEeTKEr7aUsuV
+    BgFctBeI7qQlddb7uURMZH2eQy1gaMFnW/PZgyKE22VIPcYrjtvz6NjOfQBiVyX1ZI6C8Q
+    PZfL1PPGfOo/jyNXvY5GS+aAb9wX9GVpZtbQas/oPoRcfQLKa8Oz1zK0f3YDryMU26UVhD
+    77ZmNfmRhN/2Imn5XNXNvCfX54kY47wFOiXghIu68i1r1odPOcTlWdJf6m0/qVtfCdjUFm
+    HcUu+K9wXsk5rgKBxrbSHrAqLd1p3OqqAcyRxTdgrDDvlNcgwmiP6v8BBNvUATNmmb3wuD
+    ztuJA2frDeAzJQbT9InMykS2Lv61p2SYNQ9YjdWDJMsNcqK7+CehajxBxgTEsqaEhxO5Q6
+    IB+fr1djDqk+xT+0AEHmVcGPVRfknJrXcWa+dPj3fYCOk0mueZSiFTA/4QZjkdvP7C/fP5
+    TsA60FmxxTTkvCCNm1ckuOSvhCznHDmggWLV/UKfdb5Ws2cWEj/wdkXYzxznLdnzWGlODe
+    ilM4tJ5cutmlHMgnhd0OqzZirC/pq9LsRLfuj5Oc7b3R2gwssVt22heD4Sl6IZ3R4uVce7
+    eTIRpnwi0CikwvpP81gI2dhaW7AiD1/L3/CmIBN6sNyTcq3ofFoNvvkFZzNw
+X-ME-Proxy: <xmx:diURa-p8aeThfbro9P4CNpylPjfU5NGdYsiMQvqoHEm16aj0R84cvg>
+    <xmx:diURa_tsUUv5yFM7ZrDbQUCAs0tOWox7lZjNn0xseV3HF1eh5ymWSQ>
+    <xmx:diURa93AFreczpANeb4F_bjwcV7WpwSeUCQTLZX7ZWgLzdc9sen96Q>
+    <xmx:diURa6EjtbBrpCLub9Uhl82gTFf0eIjHTwGgdotIAzipKeO7cLOudA>
+    <xmx:dyURa_gmTnz7MfiHQxEx4_IjWxt76_swHmPdYoEarij9KsUZ0DDupBuY>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id B682BF8009C; Thu,  3 Dec 2026 03:16:52 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,82 +115,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125060741.14033-1-zhiqizhangg@gmail.com>
-In-Reply-To: <20261125060741.14033-1-zhiqizhangg@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 3 Dec 2026 09:11:52 +0100
-X-Gmail-Original-Message-ID: <CAD++jLm6Gf9kvO8PiW+LwURv=3EUiMYE6oJFwz1S-q3Ywoz9ng@mail.gmail.com>
-X-Gm-Features: Aa3M54qvtVbBjQ1uMZHrzU4TvEiLwhi59HpaLJvHg6mz_5XcKOZH63F45DSBO3Y
-Message-ID: <CAD++jLm6Gf9kvO8PiW+LwURv=3EUiMYE6oJFwz1S-q3Ywoz9ng@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: starfive: jh7100: Reject malformed pin properties
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>, 
-	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>
-Cc: Emil Renner Berthing <kernel@esmil.dk>, Hal Feng <hal.feng@starfivetech.com>, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: A2Yc4009rlaZ
+Date: Thu, 03 Dec 2026 09:16:32 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Biju Das" <biju.das.au@gmail.com>
+Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>
+Message-Id: <05a2aae8-36a8-4632-9133-fa60ad5d6b1a@app.fastmail.com>
+In-Reply-To: <20261129-usb_rzg3l-v10-4-35311c80e9b2@bp.renesas.com>
+References: <20261129-usb_rzg3l-v10-0-35311c80e9b2@bp.renesas.com>
+ <20261129-usb_rzg3l-v10-4-35311c80e9b2@bp.renesas.com>
+Subject: Re: [PATCH v10 4/4] arm64: dts: renesas: r9a08g046l48-smarc: Enable USB2.0
+ support
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 25, 2026 at 7:07=E2=80=AFAM Zhiqi Zhang <zhiqizhangg@gmail.com>=
- wrote:
-
-> The JH7100 binding allows each pin group to specify either "pinmux" or
-> "pins", but not both. starfive_dt_node_to_map() uses
-> of_property_count_u32_elems() to decide which property is present, so a
-> negative parser error is handled the same way as an absent property.
+On Sun, Nov 29, 2026, at 12:02, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
 >
-> A group that contains a malformed "pinmux" property and a valid "pins"
-> property is therefore accepted as a "pins" group. Similarly, a malformed
-> "pins" property can be ignored when a valid "pinmux" property is present.
-> Both cases silently accept a device tree node that the binding rejects.
+> Enable USB2.0 Host/Function on the RZ/G3L SMARC EVK board.
 >
-> Check property presence separately from array length. Reject groups that
-> specify both or neither property, and require the selected property's u32
-> array to contain at least one element before sizing and filling the maps.
+> Drop the explicit "disabled" overrides for the OHCI, EHCI and HSUSB
+> nodes, as they are disabled by default in the SoC DTSI. Enable the USB
+> PHY controller and both USB2 PHYs.
 >
-> I found this issue. OpenAI Codex helped draft the fix, and I reviewed the
-> result.
+> Port 1 has no OTG pins.
 >
-> Fixes: ec648f6b7686 ("pinctrl: starfive: Add pinctrl driver for StarFive =
-SoCs")
-> Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 
-What I want to know is if such a malformed pinmux property and pins
-present condition passes the device tree schema validation for this
-driver?
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+i.e. will queue in renesas-devel for v7.5.
 
-I guess we should check for this kind of stuff to some extent but it can
-become overzealous and bloat the kernel with runtime checks of
-device trees that wouldn't pass validation in the first place, and the
-boot chain should protect against attackers inserting invalid device
-trees so it's not really an attack vector.
+Gr{oetje,eeting}s,
 
-> -               if (npinmux > 0)
-> +               if (has_pinmux) {
-> +                       npins =3D of_property_count_u32_elems(child, "pin=
-mux");
-> +                       if (npins < 1)
-> +                               return npins ?: -EINVAL;
-> +
->                         nmaps +=3D 2;
-> -               else
-> +               } else {
-> +                       npins =3D of_property_count_u32_elems(child, "pin=
-s");
-> +                       if (npins < 1)
-> +                               return npins ?: -EINVAL;
-> +
-(...)
-> +               } else {
-> +                       npins =3D of_property_count_u32_elems(child, "pin=
-s");
-> +                       if (npins < 1) {
-> +                               ret =3D npins ?: -EINVAL;
-> +                               goto free_map;
-> +                       }
+                                                Geert
 
-Three copies of very similar code?
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-Create a static helper function to check the property count.
-
-Yours,
-Linus Walleij
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
