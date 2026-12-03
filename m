@@ -1,55 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284461;
-	b=HUNGhj0qAlJ1k+K3jnpL3FvUbpfNGVUj2qnWuVV+WUfYm8H37sEBMZhd+3oQl3dU9xYH
-	 NnHnzcgf8NcgGCSEnVmAS7Plg/Vpmcwz//LvvUl8Wk5nLj6u0sRaB38FwYZIZFxaWeVmr
-	 6omTj81CG3OB+O2lbUeqDp+W3vo1SmCnbQ1X8ax3+VCDv2Rny1p6w/SiH0NE+auILlKsx
-	 I5ZN+b+FhEW8wYKxjsgh1hGpFg9SD0iaZk78K2M5vMn7vQCaS9Kb+oBwh6QCrQOMVGyqL
-	 cBwJPoDIeGsPWwKz33PfIm/AjV/0u/b/gs+uYXRH3+nx1KDiRe9KpvBZooML+pLq2lw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284461;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vwgX/90pP4p1TuP2IOdPupO8Rtzp2BYVyfX4iAmMHgc=;
-	b=eXWNXUjEMfmvg94vDDw0lvLAQrDRnroikvcHxB88Qf0dsjmMCC5hESuvewTIJFFdVcec
-	 5d52cu4qEIUEzASlB5Eh8e2qob/Zyz76HWN416LZEFfaeBTeXtGaYqpNQsFA83C6Yv5Bm
-	 3v5nc2h1LowhYQv1MSkO483c4aldV6fEW2EaTotvTQ0+7voZVjuqf08yO0f7GBbBDNtya
-	 3DhxmJkEFWKdND0Mn6q7qQ1GA3UURWxj+GMbH5zAiUN5FwlPU7hn9yrGsmSJFzZgPMqD0
-	 GZLgeqIhHLMROFOgoM2XRXUTIlNDtjpfyRh7xUQ3gMOGsKwH2LDL4s7Zv9LdmwUt/TA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRI1fhfL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.93
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796284704;
+	b=h4nnbSsDydhW3XvB2MFM/ifnnODBC6xCiMClW2k1U0oQEcSS6VzDAVbQIrzOJ/ohsJAt
+	 2tkK49BeLWkxTcWLfUTyVT4OEi3kDEKK55YPn9xFxQSl9X+efK6Qy45YI8tnaACKyGtoq
+	 FkhnFlHVkO9668IZFblINAZ9EYDzcEgfPE6mDVM5BGYfAeIPJrPur5qsTtmNOhkBiYVSU
+	 holaLsfvj6R3Y2UoobXLTPIbEkQe8a1/vl1vwlEFyZDe7xkTjgf5nIhnzVbQ0+a9ZzwQ6
+	 EBJMVE8ttssTMQAjDPlu0V/eatz3BgbIQ+lPILcdkrEBF+NKRjY6mqYBacsceqOyBXQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284704;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=YUuCnJc60QVtWm+y8+Sc36Fc0XW6tlxae49G/vMk8UE=;
+	b=ymlighiSqw+m9NQ9Q6i3V+vE3k3jluwfkVsTHhoTIiPkEu5XfpkLN7Ub77+FXsA5BeTQ
+	 kg8TAU4DykxcqWzH5bwuDDax8xhm8JWpMOex6lZtI92/LhAH9oQRFceoHnFd16lli0GRA
+	 zNu9s6aI278eiaWf8o6rGvf3LBtprPEIk55ZKDv+w1FcJGSpUd5OgVZDfuq/lzZ349VEP
+	 +wumRe3tkndMp7ZiDZqCJqkNzRHki7XtEIqC4zxr9YYxXreSORE5I00ZI0S0ooTNXEE1A
+	 f2bHk5ea4TqOpYvoWN5fqd/GWo9Ldd0jWVRRyUd//3yr1VjznsP/g8GggxnZ7JuPIlw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=wN7nnrOE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.93
+Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023093.outbound.protection.outlook.com [40.107.44.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5618606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 07:54:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC25B606A683;
+	Thu,  3 Dec 2026 07:58:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC25B606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRI1fhfL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77B8C1F008A0
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 07:54:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796284461;
-	bh=vwgX/90pP4p1TuP2IOdPupO8Rtzp2BYVyfX4iAmMHgc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YRI1fhfL+1wKS7vQc/PiwdQtBHvtxjm7dIjj8xHqUQCljWnWUoFlAPLGzWMUbW75R
-	 Sg8gFUP/aBmRf/2zJC32Dnvo/HSBRcHg9D8v39c+RHLJ2lMB036xfwkDsB8Qc3vkkC
-	 WEyT1OteaNyIXV4pooI9dnxwJ6f3A2Hdyli6uGU/xMK4NVXEtLa02Vwz5aDAdQiXfY
-	 fDq7UXzAADzCfKsJJ6L+5hc3Wu+cV0iZ0eFlms5UAghyHaLIoOgoRRZeS+sMAPwqiY
-	 gc1YzfolSp49il5TxQ7zJX+9wl6DFMgz8lqbZtjt/x+8GkKt5AjLZSx2otbqv7nZDy
-	 UTGUZBmrUoXcw==
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3ae81ae52ffso107959761fa.2
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 23:54:21 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGCoqKKKQxdy1H/DYYYARH4meirxLDwRymv08Y9P9hrynKsM5ckKcrVLtI2TnWnwRKZGli/dCEWzmPn@vger.kernel.org
-X-Gm-Message-State: APuU4Z91yhb8l+H0eCO5E+TqWi+pliL1qULYQ6EejjOUaVzItUdDxEfI
-	9YWs+Ag0sNgnari1A567WlVzxegMXdYwmPn2e1L/n/0j3jsrwDcRUqFigujJMGJZeffKyanErxq
-	wRb/iteCJQ668iPWpT/2khpfLIKlgYrI=
-X-Received: by 2002:a05:6512:3d0b:b0:5c1:5bc8:ddb9 with SMTP id
- 2adb3069b0e04-5c1bc8215b4mr11914199e87.33.1796284460137; Wed, 02 Dec 2026
- 23:54:20 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=wN7nnrOE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Dpg+jP+NWvI5iL13WJUbiNxlBiejwCSqhstHJU1slmOl0Gjjmoto+5wkp7Qeh8SI1pY46AYvfc1lcYxwmvvlMXcQACXOvbxcWklxgoveZNRIty5Z3Yb2sauJJcuXMgVlSOqE41keQZbLoXL3gjGi/0Oo2fdwhReWe4V6ZUThXTE8yoXBbrd+iX6mjF9I2TWxJ/V8m8Ukqtb54d3vbVw6lXw8b4D/acYk6ex25m+KWzzWGo2ovrSLSaDo9LCjw6vbT39zwiz5A/iOx9cHeAHbI9XxWsqtWfO6EcbTNnbOYbBrXOrM9LPNs1X0ZoavdbXanb4gaw58BUFu//o55gST5A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=YUuCnJc60QVtWm+y8+Sc36Fc0XW6tlxae49G/vMk8UE=;
+ b=dMwVrtz8UMbtFkxtctPUctXQyW00KKOwsOxXNjF1O6eR7nBgXRdxdfbo+CmhbibOUcnWog91kPSK7mS81vGHzKlXCmm5SpWXqZnn/2YJIBMraY3pvn4E4ITpA0BYTJ/W8GiAu8bOqRCgJYjSH4toDCZvbrX21zKr7cv1m1M3njhJCsRK/llZS0D5i8fHhpF4Fx2VKrtPwggKyKtBaUZWpSe05gcCigQfYkWemqqtcxyscNqvp8ZGmaY3oneUd0vTXUEu0oTIflecOpqy8IrEM60NQYirF9hTVbL+RroT7kUAa/SY5TO8LQsR//fhN6GjeQ8jxtaO+p0GhK17Fbq5ZA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=YUuCnJc60QVtWm+y8+Sc36Fc0XW6tlxae49G/vMk8UE=;
+ b=wN7nnrOE2mnrKlYwF/GVPbi+jaCs02tBCj553zCDlJngiL0cALhnBZHE5Qq/MCcp6melDe05RxblCwQtWgty+X6TL9B6qqq0N1m3JyceHluidgUY+L8SEpypz1MyiSPwTRg1hOofFNE3f34fq/KOdL87vcFuDfgpuoAazyfogN+AblCwk40X4tOyXTi/S1kqdxGMqwmDH2dNCGwGYDvTyPP/T3sYsYqB6r+/GBxm/awaSpIjVYQnMhYAVYHsox+khW7T/IdipVEvLCT4cnMa9K4ljtnr8K4YnuA7+pMpcOynfW4fV8o/zw6vf7KEB6+xMfxoqDKTKKCMWyNjFDoZfA==
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
+ by SEZPR03MB8183.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 3 Dec 2026
+ 07:58:18 +0000
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506%3]) with mapi id 15.21.0662.012; Thu, 3 Dec 2026
+ 07:58:18 +0000
+Message-ID: <64c28a7f-9efd-488c-b78c-4f44b90a5d0b@amlogic.com>
+Date: Thu, 3 Dec 2026 15:58:16 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC RFT v3 01/13] clk: divider: Add
+ CLK_DIVIDER_INVALID_ZERO flag
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org,
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
+ neil.armstrong@linaro.org
+References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-1-f85a4460fd80@amlogic.com>
+ <sashiko-outbox-242919@kernel.org>
+From: Jian Hu <jian.hu@amlogic.com>
+In-Reply-To: <sashiko-outbox-242919@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SI2PR02CA0050.apcprd02.prod.outlook.com
+ (2603:1096:4:196::11) To KL1PR03MB7149.apcprd03.prod.outlook.com
+ (2603:1096:820:ca::7)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,60 +96,167 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123-sf19a2890-pinctrl-v2-0-a10af32bc844@telaak.dev>
-In-Reply-To: <20261123-sf19a2890-pinctrl-v2-0-a10af32bc844@telaak.dev>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 3 Dec 2026 08:54:07 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkRXJT9-mvk=h=LS3asQ5sjWLvLfqOjVqkWOLkkmT+7Gg@mail.gmail.com>
-X-Gm-Features: Aa3M54pxiC1rXPG_PYkiSHn1aVSAl1e3iGkU83mAE-IpSD1VEopjRSMgCElCUx0
-Message-ID: <CAD++jLkRXJT9-mvk=h=LS3asQ5sjWLvLfqOjVqkWOLkkmT+7Gg@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] pinctrl: Add the Siflower SF19A2890 pin controller
-To: joseph@telaak.dev
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Chuanhong Guo <gch981213@gmail.com>, =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	linux-mips@vger.kernel.org, linux-gpio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|SEZPR03MB8183:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 6002f0ae-a92f-4216-85cc-0013b1ad6859
+request-id: 48184e42-5afe-4bd4-b38c-08df51133127
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|366016|11063799006|4143699003|261009221227099003|261009223027099003|18002099003|22082099003|261013131602099003|10067099003|261028144727099003|261026140227099003|56012099006|261026121527099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	cgsfx/2twYCXmZsqH46rNAAIBhR2sQSJJZ3y3bETTEaby+AHjKNU+gjn3HmbpIfGiuO+n53Q5sEt3Be/1ZEQqMa+R6vyyoCN0vDdecZhIJOy9nWKBvi0YVhbcISBiJnom2kODlEm1w/bMMFfp/dRyF/3bi7RAWuYbRwkKe8CPqjqGB944p6h7S/iY2lakBK6stO8iT3M/5sescrXCStAjRqr5AxdCtTS6ZnOjEVVfqAp7omJGPkQSNWUAtRbXLd9qN4iHkSW/ibHULstn0E7eA1TGGp20o10j+6b8XS7nfS/WO1S7Kz3xc758rEA8Oe9nJLXt3rjQxt1YS4POAoyrcLNiLx6MXNPMQd+ILuvsJU4QRgc5Y7Btn4PD8wir8kg8cOkUOjzgNDYoNyXf2orkogga1b1ZpohwM0+S+ox6HEMqsqP0xboOrQe0WKHMcwm7doBPRSn7tacfM/ojygsDWlbJkzuMWOTOdHvgM+zmFPIZZngSYC2pSKkgUdVfNcw3jjM7wPTn4lqkw4knBmmmdr5DBysCZB3ErFLhpaTtIvGGLXTlYL/doSja5FNugRZ5t1L5xbm/cYBfZSel5JiukW0cy7QWZYq1c2Z8nPzcDc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(11063799006)(4143699003)(261009221227099003)(261009223027099003)(18002099003)(22082099003)(261013131602099003)(10067099003)(261028144727099003)(261026140227099003)(56012099006)(261026121527099003)(261022105027099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OGxXTG1MR09ORFhtSitzS0VHT2hpK3dZaDJCYVNXOVoxUURKVVRURjVlR0p3?=
+ =?utf-8?B?cU96enhWTUlmVSt2K0ljK2Z1ejJ3R2tHOG1Qclc4a1A5MFhVUWJXbXNzdlln?=
+ =?utf-8?B?d2pDaWkreHVDakZBajNhdG1vQitMT0taM3RBUndmTXBlLy9raW52Wlk2cXJw?=
+ =?utf-8?B?cXFtUHVtQjJvNTYxOE8zellvblRYUFNUQnB0alYwSWtYdWJvUXdUQTBFY3ow?=
+ =?utf-8?B?U2hrMS90dVFoZnhOd3lQQ0ltcHZOaHUwd2ozanFWNkVNTnpKeTJ0N2Vxb0di?=
+ =?utf-8?B?dTNEMEUvcnNNYTFMOWdvRC9MWWJnMHUxQ1Z3aVlWakRtT0JvZUlXZ2Rla2xI?=
+ =?utf-8?B?bk5ieCtkMXZoT3ZVa3YwMjJSNUhMemduYVd1Z0p3SERvaytmSHFSRmJzOUxn?=
+ =?utf-8?B?eTIyd2U5aERQVU5WcFQ4Z1pEYVE3bEdzN25MY1liNFFzMXRlQjJtVllaTmp6?=
+ =?utf-8?B?WjAwSnBWWmNPVm1tamROdlhBUVUxL0Izc3YxUm5tRmZkcmFCVWRJMHBnNWZ1?=
+ =?utf-8?B?anJzdXFKT1dGdllhMjdGeHNaZjdIMnJzN2NLZndsdTR6T0ptVE9wVkE4U3R5?=
+ =?utf-8?B?UzVoZ1dXcnc2bitVYTRWTkJkMUhYMWtPUnk4YllIZU8xcTZCZjI5eldRR3Zh?=
+ =?utf-8?B?M3dtK2JxdkZvN3RodmpQWlE2WmF6OFpqRXdKVGNFOUp4U0h2RG1WMkRBcmRJ?=
+ =?utf-8?B?UWt3M21OQnlPTUNYN0lNam9sck9jVWRUczRkckNRZnA4Qjdydk1CYmVnRmZT?=
+ =?utf-8?B?QTVHM0c0eFl0NWVqY0FxNGVDWjdlcDhTWkowcUxSbVdDZjZjWjJZVU5HNk5V?=
+ =?utf-8?B?cVpSL0JJNnR0OHRzVlFUYkZXajZuQllkd3dsYnh4NXlKUVhGVm9uMmVlaWZq?=
+ =?utf-8?B?QzR6RHlubTNXV2N1enQxUFQ5elI1R0psU3k1cXdQNSszTDlPQVB4VEZoQkkw?=
+ =?utf-8?B?VDRpVklXczVadTRZUkZ6aTNzZ041TVc5aUhkVG9CU3hrcVR6bHNWVTZBVFpr?=
+ =?utf-8?B?K2Z2OTdyK1A1L2VyeHhhTjhwOUpENVNObnR5RUZXeFBKMkFLS0Znazl4ZXdG?=
+ =?utf-8?B?cmQ1Lyt3ekh4dWdCQXAySFZBSmU1dUFUSFFaOTQ4UGtZZlF2bXlVb1hRR1Mx?=
+ =?utf-8?B?azNSbFltVVdFdFhNYmJUelZlUnFNVS8yY3MraTJkeXhhbWJnazBHQnp4MHE3?=
+ =?utf-8?B?Z0kraVNGak4xbWQxZ2xLQjBvOHZLYUlMbzltcXcyTlg2TWc0QU90R2syeGhU?=
+ =?utf-8?B?K3BSZDhnZFdmVGwzczNKNmp0R1dtZUU3cDNYb0R2QVdzMkZVbk8xY0YrY2dM?=
+ =?utf-8?B?MXo3UHF5K09lS0lRTUJXM2RzUi9YeU5sQUg5UkVqQldiUlM0VzNDT1NRbTZR?=
+ =?utf-8?B?cGhuQTVpYmN2RTZtcUdSYnJCSG5MT3ZtbE43bmFiRXJqeS9FQU1BNFo5OWsr?=
+ =?utf-8?B?dWc2eFVVUzVhL0IzcXRaOUdKRXVuWnlESnZQd293dVpCaVJPdmtPTEovWXd0?=
+ =?utf-8?B?bi9mTktRbmJJZEZXR3l3VTBVZFYvRi85N2l6UVF3U1NwaS96U25xNytETExD?=
+ =?utf-8?B?TThkUVpCVzJJZFVnUlpQM3JFdUM1YXpFOHA3T1d0cWNUOVFWNndWTFFaSTEv?=
+ =?utf-8?B?amsvSVl5S2hDSUdVNHVVNVBybnMrM2c0ZVpBcktYSGRmczlCeWtDSElPbTJa?=
+ =?utf-8?B?SCtLNmloWFA4OCt4bWw2eDM4aVB1S0ZpSktIamJMNUkyNnRYMTdPTVZ0SWlu?=
+ =?utf-8?B?RWk5cmRySXZhQ0s5S3JMQ2ZUUU9iWHNNT0JQQ1pleWw5aThVUXU1ckp1NEtH?=
+ =?utf-8?B?ZDMrTGhqdDVUdEM4RDYrRGZJVTArQ1ZmTkFiTDYzbU5DQW5rR3ZhTGNMcDgr?=
+ =?utf-8?B?V1BlYzVKWXdrVTdOVFM2ZENlSjJQdUc3dUJpY3djU08yWStZY3JsS2R2NFJq?=
+ =?utf-8?B?QXg0YkJ3OUU2cURsT2hGRi8vVE91WG8rckJpdDBsc3oxanVUTVpHakxvT2dj?=
+ =?utf-8?B?M1ZHZTQydXJBcHlHV2RrTU5BNEFOQW4xaTRnOWtId29wV2ZrV1VJNTlLUk0y?=
+ =?utf-8?B?Y25GSEM3Y1lpZ0VNS3hCRnh6STcvSVBzaEdrWUpBM0oyVzhCU2wvd05YOG9F?=
+ =?utf-8?B?dVlUSnhmeTd5RUlLeElTbnJCM3RKNnlFU0VucGZTWDFqMnczVG5MZFMyUEVX?=
+ =?utf-8?B?anZyM0dIWTI2VVh2TGZvUytwdFdHOWlpazUrL2N4L1JVWFpaNHk3aUorSFJT?=
+ =?utf-8?B?MU1uUU1JQVB3czBEMW9kZFVsYWNyQkFlRkZrVDdrb3g2R2ZIS0ZHYUVrVExL?=
+ =?utf-8?B?Y05lRHBzUlVHMnBuN1hENEdLdnJZQUhUNGlwd0l4ZmlmUHlUZjZ1dz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 48184e42-5afe-4bd4-b38c-08df51133127
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:58:18.2121
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: AK5WkF4vYQVFZlvwS2or1M66tsbRurWN3KCS0NjC8oLcw0ojmFrqUBgX7J/Odwk5wzHGMUaiBgfxycau4+ILLA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR03MB8183
 
-On Tue, Nov 24, 2026 at 5:42=E2=80=AFAM Joseph Telaak via B4 Relay
-<devnull+joseph.telaak.dev@kernel.org> wrote:
 
-> This series adds a binding and a driver for the pin controller of the
-> Siflower SF19A2890, a MIPS SoC for home routers. Each of its 49 pins has
-> a register pair of its own: one for bias, input enable, Schmitt trigger
-> and drive strength, one for the mux.
+On 12/1/2026 5:10 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] clk: divider: divider_ro_determine_rate() ignores
+>    CLK_DIVIDER_ALLOW_ZERO
+> --
 >
-> The driver is based on Chuanhong Guo's OpenWrt driver, which exposed the
-> four mux modes as functions "func0" to "func3". Here the functions are
-> named after the peripheral they connect, and each lists the pins it can
-> use with the mode that selects it there. The tables cover the functions
-> that the vendor firmware and the OpenWrt port use; the other modes are
-> not documented.
+> commit 4e759b85217f16d179883cd2a607d512a8a7c0a5
+> Author: Jian Hu <jian.hu@amlogic.com>
 >
-> checkpatch warns about -ENOTSUPP twice. That is what pinconf expects
-> from pin_config_get() and pin_config_set() for a parameter the hardware
-> lacks.
+> clk: divider: Add CLK_DIVIDER_INVALID_ZERO flag
 >
-> The SoC support itself (MACH_SIFLOWER_MIPS) goes through the MIPS tree;
-> until then the driver builds with COMPILE_TEST.
+> This commit adds the CLK_DIVIDER_INVALID_ZERO flag so divider_recalc_rate()
+> returns 0 instead of parent_rate when the decoded divisor is zero, and
+> makes divider_ro_determine_rate() return -EINVAL on a zero divisor.
 >
-> Tested on a GL.iNet GL-SFT1200: pinmux-pins gives every pin its owner:
-> SPI, UART0, I2C0, RGMII and MDIO, and the GPIOs for the switch reset, the
-> mode switch, the SPI chip select and the reset button. The console, the
-> SPI NAND, the ET6326 on I2C and Ethernet work with the mux this driver
-> sets. For all 49 pins, the bias, input enable, Schmitt trigger and drive
-> strength in debugfs pinconf-pins match the pin configuration registers
-> read with devmem; this board uses 6 and 27 mA, the two ends of the drive
-> strength field.
+>> diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
+>> index f68216c65d3df..74ae203e5ff8a 100644
+>> --- a/drivers/clk/clk-divider.c
+>> +++ b/drivers/clk/clk-divider.c
+>> @@ -143,6 +143,9 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, unsigned long parent_rate,
+>>
+>>        div = _get_div(table, val, flags, width);
+>>        if (!div) {
+>> +             if (flags & CLK_DIVIDER_INVALID_ZERO)
+>> +                     return 0;
+>> +
+>>                WARN(!(flags & CLK_DIVIDER_ALLOW_ZERO),
+>>                        "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
+>>                        clk_hw_get_name(hw));
+>> @@ -380,6 +383,8 @@ int divider_ro_determine_rate(struct clk_hw *hw, struct clk_rate_request *req,
+>>        int div;
+>>
+>>        div = _get_div(table, val, flags, width);
+>> +     if (!div)
+>> +             return -EINVAL;
+> [Severity: Medium]
+> Does returning -EINVAL here unconditionally break read-only dividers where
+> a zero divisor is a valid divide-by-one bypass (such as those using
+> CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO, like DEFINE_SG2044_DIV_RO
+> in drivers/clk/sophgo/clk-sg2044.c)?
+>
+> When CLK_DIVIDER_INVALID_ZERO is not set, divider_recalc_rate() treats
+> !div as a pass-through and returns parent_rate, whereas
+> divider_ro_determine_rate() now rejects it with -EINVAL instead of treating
+> div as 1.  This breaks clk_round_rate(), clk_set_rate() and parent rate
+> propagation across read-only bypass dividers when the register reads 0.
 
-The driver looks good and compact, the bindings are standard compliant,
-Sashiko is just saying nonsense I don't care about.
 
-Patch applied so it gets some rotation in linux-next, if there is some prob=
-lem
-with it we can always pull it out.
+You are right. 'CLK_DIVIDER_ALLOW_ZERO' is not taken into account here.
 
-Yours,
-Linus Walleij
+I will update the change like this:
+
+376 int divider_ro_determine_rate(struct clk_hw *hw, struct 
+clk_rate_request *req,
+377                               const struct clk_div_table *table, u8 
+width,
+378                               unsigned long flags, unsigned int val)
+379 {
+380         int div;
+381
+382         div = _get_div(table, val, flags, width);
+383         if (!div) {
+384                 if (flags & CLK_DIVIDER_INVALID_ZERO)
+385                         return -EINVAL;
+386
+387                 /* Same as divider_recalc_rate(): a zero divisor is 
+a bypass */
+388                 WARN(!(flags & CLK_DIVIDER_ALLOW_ZERO),
+389                         "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO 
+not set\n",
+390                         clk_hw_get_name(hw));
+391                 div = 1;
+392         }
+
+Lines 387–391 will be addressed in a separate patch to fix a 
+pre-existing division-by-zero issue.
+
+Line 384-385 will be add in the 01/13 patch.
+
+
+With these modifications, the logic for `recalc_rate` and 
+`ro_determine_rate` is as follows:
+
+                                              recalc                     
+         ro_determine
+
+INVALID_ZERO                     return 0                return -EINVAL
+
+ALLOW_ZERO                       return parent_rate         div = 1, 
+Continue calculation
+
+None                                    WARN + return parent_rate        
+WARN + div = 1, Continue calculation
+
+
+> --
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com?part=1
