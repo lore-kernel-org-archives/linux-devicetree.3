@@ -1,85 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311880;
-	b=gB4q6U+ssCdNFFyTzleWJ2wMzRBglzkCnc4qtPbPaFXIQ4v0IXAq2PgpduEgTKxyeUBk
-	 iqwROJfmbxZ4Vb38EDen8YzViCUfKy3Z7EXbeUCDlWXGNSjT5oltCGt1UQkDJr6CkN1p3
-	 B5RLnpBk6QJkMIAUZeLmkMVWgCXN+u6ia48i6ZXWiPJ//S34zvNyHyUyIm48z/Q4fqPZP
-	 BluX6N3U3vUz8U40aYkro+shdftHvXsEX7Jiom7v5qDfhN2RoP10GwMTYQTKjgWrh5pCe
-	 RIHS2DTjthnhDtz6sbyc88mCrmTH/s9sBI2Lf0fRshf+gBekb2QOHnvzEGDQqbWVwBQ==
+	t=1796312017;
+	b=q53Ml/nHJqXhkWsLvS6GewuymcD/Q5tYby0P5WZ2ibVrDzwfMTgbK/yRGe9QDCdVYdjb
+	 KwrTsQCXmnf6+0tUSG4E9SBcA+4q9ApFe5m9s3OYSyQ8pMcSC/MKrV2YfYhz8OdraCG/j
+	 SOTXB5Hl49GNkqdZvD5q9HKLYTPKzujps3t8ALeDFaxl26bAY/2jXv0NHe6CZ0LWrs33P
+	 FJ9vQudESRaWdODww9SJgWw+grgVMTxzk3/Y6+HZTgoyHvd8Nd+ooY0JWf+9OCgZxhtt5
+	 hg87+PScJu4JKoJXkgD53L/uTatzt75iWjZ7Xfi5QIl7QYoNpeBrIweDN3SeeyvfRAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311880;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=pAZjrA7vaDdz4nx9smaFEHsoU1cheUAeYFstoC9Ea3g=;
-	b=aroOnTydwSdPSnCUVU3f/A6r/pt5I6utPDIMlOWP5i5jFV4CUWkdyVzVsMYjpmcq1Xzc
-	 NA5g7ZoROohGaD3CrIu1VOXI22b1kD9iuejbUvS8YvfczVxb/M0ovDgp0QDPUbePqJ6tu
-	 /LCqgYA7L817qZjvz1ZorPmBlNQLmQH6FNT3wF1LNVOVNn4azKbxYdyDRkJ8cTzfDx7yP
-	 lBmqWMjFem+BgRUtNZtGN7evJdSBLrKRfgH1q3p0f3uFYmW0Y+jqpbEIBL4MxyQx/R7Vr
-	 uca3F6qRoR5O6KxqlG7+JrgUKPbj444rwWMzRJ3WFdNn8aujU1cmc1y74/5jddUuJTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312017;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=TgpHwJKUgFp2glm4WJHUD/RZGYzNrGXkwIBlRmjxCkk=;
+	b=zmxQfwvnhNapz0O28Wlb/zQ7TDBuTHrYjffJHos57O58i4pY2hA0WNOj6pEpPcgNa23N
+	 6uT8uk9gr7VTc38rfKOB3aXcI4AAvYSZAS/HpwEaA8SqQmhEcRfkkcibkqrpJbPTcBPra
+	 PR3WOSAxsoiLiODpbl5OgbMsQFJ57GaM7uXhVU+hArVr0tn4JXtygdKV66Z7rMDG2jqsU
+	 YG5YF39TbydIWkAZrK/CzK3CUscys2zJrOi+8Ke2BV7JIggMZldc+UrOQYTS4+r26AZ8U
+	 Yjq8QeTVP0kEzLeND8uO2yIcxoz3jZ8h/v6C3mBg0JQ7EMfij/O0NEoZDfgBL7vcvqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BeDix+Jg;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buIshIh+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E93460A2617
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:31:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E93460A2617
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19BA7606A32D
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:33:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BeDix+Jg
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so120007115e9.1
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 07:31:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796311879; x=1796916679; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=pAZjrA7vaDdz4nx9smaFEHsoU1cheUAeYFstoC9Ea3g=;
-        b=BeDix+JgKjJETgkngM7JoyWHuD20Q9xvtXtGlRdraihqWDHdQqDMnXgABPs+JL99Yx
-         YG6juXE2wlzzgUcTtG7HW1DYtOmB2GhKNToivfu0RmfD5PNBCgRh4Lk0vPacm5F6yN6u
-         /ra0QfJNwTWjkIM/+TOgvb3c803DdVurqVbaJTTYFgAudH54k/MHbiXuQAKMvK5LKD+R
-         zBtLaUFAeo0j96jdcSyptOaBvODRSPGsixiySeJgymiXMwpUaqSkI/81Nv+3bC9d9DA/
-         i3UI62XvhMtZiKhXTyzifZpUHMRMknAq7I02Qwq3M/5ZhkH66yDuXrrLrPdt5V7Sagys
-         J/dw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796311879; x=1796916679;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pAZjrA7vaDdz4nx9smaFEHsoU1cheUAeYFstoC9Ea3g=;
-        b=cMS1V862+iWfl58RKKiLgWXiu8d2WwbPqvrv+arGDoXjYoCO7Mf1/PIqthS4s8ydMr
-         SCtWcG4gU6rfZaLQ2VtoKL8nhdDfsI2tQeSAAN06hTgXsoLT00TFmyu82Tbi2Fv869yN
-         tJKthWu387SeqZnyh576os/6If+qPhpZ/3r1gZXw3ZomckoKfyzhXrAyC/eCgtzCUoA7
-         CGoIqVfwgOp3w5sF7BUw1eZnpoEY5B0AraMzCd6LAoOXPYYX2ZZafh2jbm6TYJOv164x
-         xAtSZDikQlh9Lnazco2qjysn/+nMBRhAbHaq0tNTQsg2KgHOU26o2Ou+vuFFb2OteCdm
-         9f1Q==
-X-Forwarded-Encrypted: i=1; AL+hErEKnH5kgjBPGB0mUjMiYTzi0Z1zLcXtvSCpmEqqYoMjnYS5kUmRZWmtcJsV0339su6ACPZpRT3wWdMS@vger.kernel.org
-X-Gm-Message-State: APuU4Z/C0mcQazUYbSWOmGvrKfUVMSfek1aFGUkm7qG6wIl70cB5em32
-	J1Su8HO6fA4fKPyM2Y0M0eGsxyU1Ins3nBVIpfqN4stVUgIDRpJm8xaqj90c/WcHy3s=
-X-Gm-Gg: AZFdTZfGL2kpNK2KrGmgVkxbR5PxoS/a2zXn1RYQvTzQrnIYWfRtYAVP3pcHOdNQYwL
-	c8e4Pg4GvEyRvJSJ2fy7EIm8U5PjizfNZrbuevN8GrIr+Iri22C19FJvy5x3BA3Or934EruTZF1
-	BuFv0TzVmW6FSla/jVVOy8z5CkpFGbU4o3fkSqkf3KwMJ2ti2hoBeBwi4CYBxc/VCo09MMWE6qd
-	jL47QmhwozY1hresv1lwXCSZimEG8Y/ooD7xVjZctbnMevYJptB5LKy8/jR9PB68OmD5QlAmWLx
-	mFakWrEHxspfJ4KDGVjb6PCe2mP6g8PD7g0mNz8fu1oRPFkTPpNe7/trmyZv+sm3+O+nB0jqrXl
-	96Dkdz6RtdITZ5i1UCy7MzQph2GtQZPQiroUm8BJdgpXc07laIzJPIW49e3WeWiti7CDUGPOgXW
-	diEkJyQauElFv2qZUVkjeKnhjo3e2jwRQLheQNxKnmcoP18LLbk9zXyX7wosVBgsXEZPL+IS3jM
-	ybTXRJpNcdiTdbp9oUYGVdetqaq3D+QQQt4Gk8el3e369NQXrE21OcKFICVRBddAlTkmXFPane5
-	tVJs7R1b+k3gGyLaDEOAHey1Rfz+SJM4qIbhwpuonyvriEnp
-X-Received: by 2002:a05:600c:a085:b0:4bb:7bee:5496 with SMTP id 5b1f17b1804b1-4bb8880f04dmr907379125e9.13.1796311878747;
-        Thu, 03 Dec 2026 07:31:18 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe005fa80sm80284245e9.8.2026.12.03.07.31.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:31:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buIshIh+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8B591F00896;
+	Thu,  3 Dec 2026 15:33:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796312017;
+	bh=TgpHwJKUgFp2glm4WJHUD/RZGYzNrGXkwIBlRmjxCkk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=buIshIh+Ivg2ZBKnZA1Y/mJx00LBTIDzCxcYF2as6/tenC49PRorgJPekA5eWnUsX
+	 IEbGJssNj3nrjw2slNs1c+2sqFQ8ucdJ6d7mZtyFRoGpRfJvMr0pVPQM21uXjZFCV/
+	 QS8VU0u4aX3RKTvX/siPmVvpL0tapM9HU29n8Ut3cQFUUHZojDZbmBQNH0poBza4hp
+	 j1CFlmhulNA70dRY+KNCPthY2yjZdko5HzelwlLb6qWoGPCGh1g9asfOI+Kznw5kK8
+	 0gIG3nasBY4lrFqcvrSAB1TvB8M3zcF6Bp31gAhr78TvY2QE74blS0l9lgGlbJu3Fa
+	 BQpGyfK5VrE4g==
+Message-ID: <sashiko-outbox-248118@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 3/5] MIPS: eyeq: select the EyeQ5 MSI controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gregory CLEMENT" <gregory.clement@bootlin.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-eyeq5_msi-v6-3-8ffe74494bd2@bootlin.com>
+References: <20261203-eyeq5_msi-v6-0-8ffe74494bd2@bootlin.com>
+ <20261203-eyeq5_msi-v6-3-8ffe74494bd2@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 15:33:36 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -88,276 +59,77 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH RFC RFT v3 13/13] clk: meson: pll: Remove the dedicated
- n parameter
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Jian Hu <jian.hu@amlogic.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>, 
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- devicetree@vger.kernel.org
-In-Reply-To: <20261201-meson_refactor_n-v3-13-f85a4460fd80@amlogic.com>
-References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
- <20261201-meson_refactor_n-v3-13-f85a4460fd80@amlogic.com>
-Date: Thu, 03 Dec 2026 16:31:04 +0100
-Message-Id: <179631186464.3767986.17231959955084064873.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8234; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=PWjFAtlKst5yjIqPkm7vxP/ShrQqNEFXa9TR42dUS1E=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmC3Va73v1mbzmzfP/12XPPrzAuqNfddL9xvzpnt9bdn
- q/3l/3v6yhlYRDjYpAVU2Sp4a4Wfyep9WXWdJ3bMHNYmUCGMHBxCsBEzq5lZNjC1lbId+ZDeHtt
- el33U/30Mqs/iyJuKTemmd0Nje5ZOoGRYaM92zX/HZs26H3e41yaz9V9onK+/ddVpY8YD8hJlrb
- 84gAA
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-> The Meson PLL framework models the PLL pre-divider (N) using a dedicated
-> field in struct meson_clk_pll_data. Since the common clock framework
-> already provides a generic divider implementation, there is no need to
-> keep PLL-specific support for it.
-> 
-> Remove the dedicated n parameter from the framework and simplify the PLL
-> rate calculation accordingly.
-> 
-> The parent rate is now negotiated on every rate request: the middle of the
-> multiplier range is tried first, then the boundary the computed multiplier
-> overflowed, and the request is rejected if the multiplier still does not fit.
-> 
-> The PLL tables are arrays of struct pll_params_table entries, which only
-> carry a multiplier now that the pre-divider is gone. Replace them with
-> 0-terminated arrays of unsigned int.
-> 
-> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
-> ---
->  drivers/clk/meson/axg.c     |  10 +-
->  drivers/clk/meson/clk-pll.c | 241 +++++++++++++++++++++++++-------------------
->  drivers/clk/meson/clk-pll.h |  14 +--
->  drivers/clk/meson/g12a.c    |   7 +-
->  drivers/clk/meson/meson8b.c |  58 ++---------
->  5 files changed, 150 insertions(+), 180 deletions(-)
->
-> diff --git a/drivers/clk/meson/axg.c b/drivers/clk/meson/axg.c
-> index 8c5a2640324c..55c0f4ffb075 100644
-> --- a/drivers/clk/meson/axg.c
-> +++ b/drivers/clk/meson/axg.c
-> @@ -838,13 +838,7 @@ static struct clk_regmap axg_pcie_prediv = {
->  	},
->  };
->  
-> -static const struct pll_params_table axg_pcie_pll_params_table[] = {
-> -	{
-> -		.m = 200,
-> -		.n = 3,
-> -	},
-> -	{ /* sentinel */ },
-> -};
-> +static const unsigned int axg_pcie_pll_mult_table[] = { 200, 0 };
->  
->  static const struct reg_sequence axg_pcie_pll_init_regs[] = {
->  	{ .reg = HHI_PCIE_PLL_CNTL1,	.def = 0x0084a2aa },
-> @@ -883,7 +877,7 @@ static struct clk_regmap axg_pcie_pll_dco = {
->  			.shift   = 29,
->  			.width   = 1,
->  		},
-> -		.table = axg_pcie_pll_params_table,
-> +		.table = axg_pcie_pll_mult_table,
->  		.init_regs = axg_pcie_pll_init_regs,
->  		.init_count = ARRAY_SIZE(axg_pcie_pll_init_regs),
->  	},
-> diff --git a/drivers/clk/meson/clk-pll.c b/drivers/clk/meson/clk-pll.c
-> index 29b5222983df..cbe1da6fe636 100644
-> --- a/drivers/clk/meson/clk-pll.c
-> +++ b/drivers/clk/meson/clk-pll.c
-> @@ -14,7 +14,7 @@
->   *        +--------------------------------+
->   *        |                                |
->   *        |             +--+               |
-> - *  in >>-----[ /N ]--->|  |      +-----+  |
-> + *  in >>-------------->|  |      +-----+  |
->   *        |             |  |------| DCO |---->> out
->   *        |  +--------->|  |      +--v--+  |
->   *        |  |          +--+         |     |
-> @@ -23,7 +23,7 @@
->   *        |                                |
->   *        +--------------------------------+
->   *
-> - * out = in * (m + frac / frac_max) / n
-> + * out = in * (m + frac / frac_max)
->   */
->  
->  #include <linux/clk-provider.h>
-> @@ -31,6 +31,7 @@
->  #include <linux/err.h>
->  #include <linux/io.h>
->  #include <linux/math64.h>
-> +#include <linux/minmax.h>
->  #include <linux/module.h>
->  
->  #include "clk-regmap.h"
-> @@ -52,8 +53,7 @@ static int __pll_round_closest_mult(struct meson_clk_pll_data *pll)
->  }
->  
->  static unsigned long __pll_params_to_rate(unsigned long parent_rate,
-> -					  unsigned int m, unsigned int n,
-> -					  unsigned int frac,
-> +					  unsigned int m, unsigned int frac,
->  					  struct meson_clk_pll_data *pll)
->  {
->  	u64 rate = (u64)parent_rate * m;
-> @@ -66,7 +66,7 @@ static unsigned long __pll_params_to_rate(unsigned long parent_rate,
->  		rate += DIV_ROUND_UP_ULL(frac_rate, frac_max);
->  	}
->  
-> -	return DIV_ROUND_UP_ULL(rate, n);
-> +	return rate;
->  }
->  
->  static unsigned long meson_clk_pll_recalc_rate(struct clk_hw *hw,
-> @@ -74,19 +74,7 @@ static unsigned long meson_clk_pll_recalc_rate(struct clk_hw *hw,
->  {
->  	struct clk_regmap *clk = to_clk_regmap(hw);
->  	struct meson_clk_pll_data *pll = meson_clk_pll_data(clk);
-> -	unsigned int m, n, frac;
-> -
-> -	n = MESON_PARM_APPLICABLE(&pll->n) ?
-> -		meson_parm_read(clk->map, &pll->n) :
-> -		1;
-> -
-> -	/*
-> -	 * On some HW, N is set to zero on init. This value is invalid as
-> -	 * it would result in a division by zero. The rate can't be
-> -	 * calculated in this case
-> -	 */
-> -	if (n == 0)
-> -		return 0;
-> +	unsigned int m, frac;
->  
->  	m = meson_parm_read(clk->map, &pll->m);
->  
-> @@ -94,21 +82,20 @@ static unsigned long meson_clk_pll_recalc_rate(struct clk_hw *hw,
->  		meson_parm_read(clk->map, &pll->frac) :
->  		0;
->  
-> -	return __pll_params_to_rate(parent_rate, m, n, frac, pll);
-> +	return __pll_params_to_rate(parent_rate, m, frac, pll);
->  }
->  
->  static unsigned int __pll_params_with_frac(unsigned long rate,
->  					   unsigned long parent_rate,
->  					   unsigned int m,
-> -					   unsigned int n,
->  					   struct meson_clk_pll_data *pll)
->  {
->  	unsigned int frac_max = pll->frac_max ? pll->frac_max :
->  						(1 << pll->frac.width);
-> -	u64 val = (u64)rate * n;
-> +	u64 val = (u64)rate;
->  
->  	/* Bail out if we are already over the requested rate */
-> -	if (rate < parent_rate * m / n)
-> +	if (rate < parent_rate * m)
->  		return 0;
->  
->  	if (pll->flags & CLK_MESON_PLL_ROUND_CLOSEST)
-> @@ -139,58 +126,77 @@ static bool meson_clk_pll_is_better(unsigned long rate,
->  	return false;
->  }
->  
-> -static int meson_clk_get_pll_table_index(unsigned int index,
-> -					 unsigned int *m,
-> -					 unsigned int *n,
-> -					 struct meson_clk_pll_data *pll)
-> +static unsigned int meson_clk_pll_min_mult(struct meson_clk_pll_data *pll)
->  {
-> -	if (!pll->table[index].n)
-> -		return -EINVAL;
-> +	unsigned int i, min_mult = UINT_MAX;
->  
-> -	*m = pll->table[index].m;
-> -	*n = pll->table[index].n;
-> +	if (pll->range)
-> +		return pll->range->min;
->  
-> -	return 0;
-> +	for (i = 0; pll->table && pll->table[i]; i++)
-> +		min_mult = min(min_mult, pll->table[i]);
-> +
-> +	return min_mult == UINT_MAX ? 0 : min_mult;
->  }
->  
-> -static unsigned int meson_clk_get_pll_range_m(unsigned long rate,
-> -					      unsigned long parent_rate,
-> -					      unsigned int n,
-> -					      struct meson_clk_pll_data *pll)
-> +static unsigned int meson_clk_pll_max_mult(struct meson_clk_pll_data *pll)
->  {
-> -	u64 val = (u64)rate * n;
-> +	unsigned int i, max_mult = 0;
-> +
-> +	if (pll->range)
-> +		return pll->range->max;
-> +
-> +	for (i = 0; pll->table && pll->table[i]; i++)
-> +		max_mult = max(max_mult, pll->table[i]);
-> +
-> +	return max_mult;
-> +}
->  
-> +static unsigned int meson_clk_pll_rate_to_mult(unsigned long rate,
-> +					       unsigned long parent_rate,
-> +					       struct meson_clk_pll_data *pll)
-> +{
->  	if (__pll_round_closest_mult(pll))
-> -		return DIV_ROUND_CLOSEST_ULL(val, parent_rate);
-> +		return DIV_ROUND_CLOSEST_ULL(rate, parent_rate);
->  
-> -	return div_u64(val,  parent_rate);
-> +	return div_u64(rate, parent_rate);
->  }
->  
-> -static int meson_clk_get_pll_range_index(unsigned long rate,
-> -					 unsigned long parent_rate,
-> -					 unsigned int index,
-> +/* m_hint must be non-zero */
-> +static int meson_clk_get_pll_parent_rate(struct clk_rate_request *req,
-> +					 unsigned int m_hint,
-> +					 unsigned long *parent_rate,
->  					 unsigned int *m,
-> -					 unsigned int *n,
->  					 struct meson_clk_pll_data *pll)
->  {
-> -	*n = index + 1;
-> +	unsigned long pr;
->  
-> -	/* Check the predivider range */
-> -	if (*n >= (MESON_PARM_APPLICABLE(&pll->n) ? 1 << pll->n.width : 2))
-> +	pr = clk_hw_round_rate(req->best_parent_hw,
-> +			       DIV_ROUND_UP_ULL(req->rate, m_hint));
-> +	if (!pr)
->  		return -EINVAL;
->  
-> -	if (*n == 1) {
-> -		/* Get the boundaries out the way */
-> -		if (rate <= pll->range->min * parent_rate) {
-> -			*m = pll->range->min;
-> -			return -ENODATA;
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] irqchip/eyeq5-msi: missing irq_pre_redirect causes SMP IRQ
+  storm and livelock
+--
 
-The correct error would be EINVAL and what you are doing is incorrect
+commit 9fe61b747dd4fd35959e5a168f4786412aa69225
+Author: Gregory CLEMENT <gregory.clement@bootlin.com>
 
-CCF determine rate is a best effort operation so you don't error out
-on this. Simply compute the multiplication resquested and round it
-to the best the PLL can acheive according the tables, values, frac
-and boundary.
+MIPS: eyeq: select the EyeQ5 MSI controller
 
--- 
-Jerome
+This commit selects EYEQ5_MSI under config EYEQ in arch/mips/Kconfig so
+the EyeQ5 MSI controller driver is enabled by default on EyeQ platforms.
 
+> diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
+> index ed17c9b1624ca..19dbf24684b23 100644
+> --- a/arch/mips/Kconfig
+> +++ b/arch/mips/Kconfig
+> @@ -632,6 +632,7 @@ config EYEQ
+>  	select CPU_MIPSR2_IRQ_VI
+>  	select CSRC_R4K
+>  	select DMA_NONCOHERENT
+> +	select EYEQ5_MSI
+>  	select HAVE_PCI
+>  	select IRQ_MIPS_CPU
+>  	select MIPS_AUTO_PFN_OFFSET
+
+[Severity: High]
+Can enabling EYEQ5_MSI on SMP EyeQ platforms cause a parent IRQ storm,
+duplicate MSI deliveries, and a livelock when an MSI is routed to a
+remote CPU?
+
+In drivers/irqchip/irq-eyeq5-msi.c, eyeq_msi_irq_chip uses
+irq_chip_redirect_set_affinity under CONFIG_SMP and acks GCSR_IRQSTATUS
+only in irq_ack.  Neither eyeq_msi_irq_chip nor its child MSI chips
+implement irq_pre_redirect.
+
+When an MSI targets a remote CPU, demux_redirect_remote() queues irq_work
+and returns true without calling eyeq_msi_ack_irq().  GCSR_IRQSTATUS
+stays latched, so eyeq_msi_isr() spins through its drain loop and keeps
+re-entering the level-triggered parent GIC IRQ until the remote CPU runs.
+
+This also allows a duplicate MSI if the spinning parent ISR runs after
+irq_work_single() clears IRQ_WORK_PENDING:
+
+CPU0 (parent GIC IRQ)               CPU1 (target CPU)
+eyeq_msi_isr()
+  generic_handle_demux_domain_irq()
+    demux_redirect_remote()
+      irq_work_queue_on(..., CPU1)
+  /* GCSR_IRQSTATUS still set */
+  /* re-enters parent GIC IRQ */
+                                    irq_work_single()
+                                      clear IRQ_WORK_PENDING
+eyeq_msi_isr()
+  demux_redirect_remote()
+    irq_work_queue_on(..., CPU1)  <-- duplicate MSI queued
+                                      irq_redirect_work()
+                                        eyeq_msi_ack_irq()
+
+If an interrupt arrives for a remotely-affined vector while desc->action
+is NULL (racing with __free_irq()), demux_redirect_remote() skips
+irq_work_queue_on() without acking GCSR_IRQSTATUS, leaving the parent
+GIC line permanently asserted.
+
+Moving the GCSR_IRQSTATUS ack into irq_pre_redirect under CONFIG_SMP
+(making irq_ack a no-op) and setting irq_chip_pre_redirect_parent in
+init_dev_msi_info(), as drivers/irqchip/irq-al-fic.c does, would avoid
+this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-eyeq5_msi-=
+v6-0-8ffe74494bd2@bootlin.com?part=3D3
