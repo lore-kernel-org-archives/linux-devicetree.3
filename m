@@ -1,70 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310707;
-	b=gxB5/eIugNqexW7YgzU7v8swopBZdrlVZdI+GaWMLlV2MN6ulZvJrviSyP2miixz5PZF
-	 VJNZ1b+G5WTRGLasLeSNe6bMze5ZiwtTnlitC67ug2VWD+CppV2DdCTrgmxcWbLFXzncD
-	 kf3HSFQV299EVFjINppGGVorW6lkrvgoUvex6AhbbjR3+cUS+Tm95PwQ2IL7RXd3WH4b5
-	 JYZQRniT5VCiuA6XDm0ixkWGUpcwzrZRTg4VSh1NLVCgTV+m5Lj3eLHkmlyYqWKgeevoU
-	 3dB8yMN84w1/B/N0R8p54iVNSj+okhtOBs18NqwY4gD+9+JQdzcMahu1CHcdd0+fRHA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310707;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=tn0+7eax+tLt45/53c8f/61NKOWn+n+aRA8e9bLnfaU=;
-	b=VfvaATWIx67X9QY5N3LBrxdsTFjGk9daEUKn6Z1LPa4buB2Nd6D2xs5ybJWjS36T3CCc
-	 7GtcOrS2ntGt8GPD1iLNiKeg5xVdy7qIpJN5ttJNKNxPXpNehq7oUTEz2LK5ehSx2WOTP
-	 x4SlsD2Z8DmoeF7eqEzFHbyj35uTFFzF5bNjpaUj7x7a4KDNsZtWtuMSMXd94/nfPAbyB
-	 Q3Fk8nDJn7yP7ZlGGTPuZRxWSQdR0H2+Pf8MEKMAOhjTLUv/3K0QwJubZ9AdmcaiuG5b4
-	 wxwAMd6Ba64/QiOm36BYrXlWHmVoHNB4RR176c0HF5vWL1tRmIDPCLE+1dKN3noyzhA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PjUGi1gp;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.23
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796310720;
+	b=yMN4VXAvOIGWZ8Hz+6X90X7gJ/0Gu2d0ABHnGE2ZSjX/yBCOkik0UqlaTTujcCUJ62yy
+	 MPYIaVUInV9t3QMXNnZySmRb/uroviD3ErFbVtNqo3jLw2ephzWIe3DSHktqlRh38yIYz
+	 SIOMWVIw7mSja56siNb7+COLBif52CxVwMvGFASvBVYaW3DrlXvuPK9ylD117B3F76ujf
+	 l4yXZJaiWOwO0u/HalcxqiU6+3S9xhylkATzTkuFKgdH2ekoyjdhrtLx8iYNFSPE/QDQN
+	 ms0CF3VBTllXQBjoFvfZlgVDLKT2TapFjzYRZhtpt/WCn6HFrYP2iFcrH9WjNONRV5A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310720;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=RtkMW5PSaoVAVYR2GZjQmbkx7XW2FqLMXBqxcxKN9+g=;
+	b=cbXTwr6KfO+oXmN7jiM3Hwy3p6SUrM0RIptz4zR4tFLbhpkSmmj3t8Ho1sYzk9T3p9UG
+	 L76EarZZ3oubo1/6/23WbhehID7O5RcFRVt3XB2TjT4Thv8ImWszL1zJY4yqEhBmVHIXX
+	 OHdUQMsi3qrV8I/B2Svd6EJwkSSyNbw0PSp//fr91hu1St4wVD/Cbs3Jc2F+ooaOujVeC
+	 j93LxaMadMkb/2ibLIgHtqzkwYRIorpUY5/Ffo4t2PrpLKWWtAs3/w09VY7+zQl0CJEJH
+	 fgABpG02c0KAJnN/fsutC+3DA5dOAtpwf0vEx0gJld+W3AN+vWOUN3vkyAAW3LFqL3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=gXKKI1Mr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.23
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012023.outbound.protection.outlook.com [52.101.66.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B00FD606A332
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:11:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B00FD606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270A3606A337;
+	Thu,  3 Dec 2026 15:11:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 270A3606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PjUGi1gp
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 7FD98C0133F;
-	Thu,  3 Dec 2026 15:11:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0E292604ED;
-	Thu,  3 Dec 2026 15:11:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A078A11EA1896;
-	Thu, 03 Dec 2026 16:11:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796310700; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=tn0+7eax+tLt45/53c8f/61NKOWn+n+aRA8e9bLnfaU=;
-	b=PjUGi1gp5q7ooubSfIhPrZOMtM69OtA5TyXClXPAy5RyGGbUfBnDEpyXDnhoN59ElQvM7f
-	a//ZBJJfnIXTtV0YtThTx7JMiDeDgjeqtTRw8eMnqdaeIhjAdxx5UMH9xsg49ZtURbS4b1
-	TU0uSj7bv8YeQ/044TCFu2271EqKfsRofwdDuBy+uXyawkP1Pdy8WulOyByHtMT5XaPnLo
-	y81OGTZW3PtaQhJ2tCdgPd3Vl907yo8rETzFmFOZNLk1RKLGTaIkGq/khXN33XsrrH5zkH
-	G+DVTL5nM2p1tVhBi4P7vxbqNqgSrLgc7F3v3ycz37NEmMRDDeFdgnruBdjMKQ==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v2 11/22] phy: cadence-torrent: use link lane count and mlane for
- DP config
-Date: Thu, 03 Dec 2026 16:11:36 +0100
-Message-ID: <PTwJarHJTDS34BTIASEK5Q@bootlin.com>
-In-Reply-To: <sashiko-outbox-246100@kernel.org>
-References:
- <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-11-0b493387347b@bootlin.com>
- <sashiko-outbox-246100@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=gXKKI1Mr
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wbHCKHctD8xd2og31LRFb0J+os3YQq7yN/ZLtmxRb1IK7xv24e5jG9SIGvA+MBw/X8mUHTOyNXcDEPot1X2qfAaNT8sc3CYjVniGCrXdTWV2AwglkV14S4RdwbN/DJdLuy9qnGMxyZMQSUx6dNqqgFJlERmRoe26H3gcnwhuWqz6/iPXDY1MVe9ri+u//PvBdoRGx3ljydAxqyYBSzghGWMRumMvUnEsPc4m6BmPf3xuklDxe5UjZJYoCL8mzJBBl+mMmpfb6Jx8NOHQa8/VWi4sCuUDFux3RQIjeeTePO/suEigqaGp5/Y5HQIGOefpumwbAsBfLV1aE+0Ocuky7g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RtkMW5PSaoVAVYR2GZjQmbkx7XW2FqLMXBqxcxKN9+g=;
+ b=g6WAmLnkaQ4NrPcBLlM/c37reNP7aJ1zdMo4I+34M2sq3fSCBZQJJPdeAkxXzr+c8mfa4RLqt9tze4dgxtSpxgNr3frjjfUfbNQJ7d7+psBnOlL1ugFCun6KhHBFIqDdFhn3DhKiWv+KXYYmLL3+/FGi1n5lcKcHwSq06gr4TlP45UcPz7s+6jv/lgsYR7WN1WPBSLm1QBGsYgNwVZc9xGNWxiu559KQzMWX8s2EP53QO7Cr2vOwbtf0xtTERTl1ZYFQZb+9jGuf2wfUllzLE3cvwBoygYNib59I6W9FrgFX/k1OYwEqn0ZKP1i0bzOvOzC5XA/z6nk+w1bBlfJlMQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=oss.qualcomm.com smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RtkMW5PSaoVAVYR2GZjQmbkx7XW2FqLMXBqxcxKN9+g=;
+ b=gXKKI1Mr/FFS3XmVQnngMUN6Yru4ER/RCi68GQ77dj3bTD0XHumZc+tLCAmVBZvc12+/ySpsaonrNNeLDi+0sP2325hkjz3jqyiHq0WxK7iU/NMBaZ98KtY+NwJatXG6vTF17OKCv9a49qtumcV8gut+yEJH3ejxXnkqT7BopNULDyz2Nsb2B2IrVB5vfXrE+JgRe+A7nxowUVHcRlFQH13+IjZsWzzIXytHjxB/46AGxvHrS1M0gCYkWp3XpwAMyYiaxuBoYfCOVmxYVnXvba+XFcwn1B4VjTg/FRLgkHKcOMjFg8wq6wqC684IacoRbbVN5cgMSy/uk7q8rZzx1g==
+Received: from DUZP250CA0020.EURP250.PROD.OUTLOOK.COM (2603:10a6:10:5ba::39)
+ by GVXPR10MB208125.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:3a3::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Thu, 3 Dec 2026
+ 15:11:54 +0000
+Received: from MA3PEPF00000409.eurprd04.prod.outlook.com
+ (2603:10a6:10:5ba:cafe::57) by DUZP250CA0020.outlook.office365.com
+ (2603:10a6:10:5ba::39) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 15:11:53 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ MA3PEPF00000409.mail.protection.outlook.com (10.167.241.154) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.3 via Frontend Transport; Thu, 3 Dec 2026 15:11:50 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
+ 2026 16:12:30 +0100
+Received: from [10.48.86.79] (10.48.86.79) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
+ 2026 16:11:09 +0100
+Message-ID: <47eacdef-64e0-4b8a-bb88-fc1a3f07ab81@foss.st.com>
+Date: Thu, 3 Dec 2026 16:11:08 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,109 +104,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: st: Correct white-space style in
+ stm32mp2xxx-dhcos
+To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Christoph Niedermaier
+	<cniedermaier@dh-electronics.com>, Marek Vasut <marex@nabladev.com>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, <devicetree@vger.kernel.org>,
+	<kernel@dh-electronics.com>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+References: <20261113185402.183367-2-krzysztof.kozlowski@oss.qualcomm.com>
+Content-Language: en-US
+From: Alexandre TORGUE <alexandre.torgue@foss.st.com>
+In-Reply-To: <20261113185402.183367-2-krzysztof.kozlowski@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MA3PEPF00000409:EE_|GVXPR10MB208125:EE_
+X-MS-Office365-Filtering-Correlation-Id: 746ca28a-d199-43e6-9ea4-08df514fc228
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|7416014|82310400026|376014|22082099003|18002099003|921020|10067099003|56012099006|261021123027099003|261021121427099003|261102123227099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	j2f9oCRBQH7TwJC9gnZGgbTjC8/cA1yQCSFko2E4MudlDdrUThGKYwxhrvhs8WSwKA94pUev15Ii5xagR/zRXiY8A/0kVYm8gk9slzRL5suag0eLT+Jm0mX+x5ay1REBBih1TgYyXKWYcR0FXy+/WZ4VNOsIBu9NDvO6GlvZGrSuv0W4bMNw1EmGVvoRdq+NQM95Byajmfx4FHBi4t3jhgNuw5a8kKBNn2dX90WrVJ5K4GuRGQW66TCvGPdjb239A8s4HnHMle86Lw256HpzfWUe4PaNv2FbojhTQgVvpuXvxoCsPRLbxFcMvgH9IPso+Nz+WsNpvakvJl3hXWFn2agoyH3j/hjOvh4woD2RsXYhNb6HKH/9iYaz1AJpGspqRpbIm+HsvAfnsvopmIxvVKkB562JPX1TdVywLMm7f7LEinCZ2XUok7B99pOh4+bNJfvzsDFtMj/uuY0mX8WTw6JNNjHT9HUZFT+Uuin6K1yTjv4Z+D7jFGyNeq4wvwZkEa9Ot8yC9mFiY/IzvwaUSgycmuXqpXCKJCAAdwsTc77cIHuSGFn3hCf3WMBEuJyJyM6X5wOVcBDSlUF1c+CP19+jn/tN4vW2XpcrNPKyG7YRVS1JLkv3StlmoM3WwpdMtBuOPUMGE2C7fI5TXxwM+Z8Dtj8sQTS9M7kiobypY9Ffmi58AFTvLws5h4SrEDGYDHQxzXao/OkZSUKTphvS1SQ40pcPPIAim/b2SZ6VNBIKyfLoCHWudEzesNiSg/y6
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(7416014)(82310400026)(376014)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	eXV/nmnsv9jQSQ06Zs6GYpglOb2Ue59ia0fKxx+1KHZx/hnh3mYQhexkBEMy9FxrZKdlKcdkLj9mSwFPFXgwSyTAsAP+0IkV1lq8LWsBo5DTHXWYLxT63B9TE6TLd2qchfIijqZSYy2xG9/nak+wixVw8pqRYtJxEznLqpTiV/sidjURsl5yrFrHESTXaAjvCuSH86rXQMX67LB0Lmn+6Cv2L/UYeID79csFTAmz27mio/+yA9zBl4v7uv1fW9LZM8I7IdbNhKsKnjupk6vVUGeKuzjgZEbtpxU+yG3sx1DS07Z4xfMmiGaEEe0D4n0/qgVu8w5lzODobxnLgL9gSF1rqdaUA1+PkiIB+Sw7sKFNiq5v5SDgAlaort9XlmKAo1fkYCrm2NSkjooi5YPjZEulc5Uriwjo4QukTxGDw1ELJQhSkHwGW9lDAbIhYctW
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 15:11:50.8337
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 746ca28a-d199-43e6-9ea4-08df514fc228
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MA3PEPF00000409.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR10MB208125
 
-On Wednesday, December 2, 2026 at 4:28=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] phy: cadence-torrent: per-lane CDB init uses num_lanes
->   instead of max_lanes
-> --
->=20
-> commit a7bb6d81b805f076baf2e912724f7f59b580f8d8
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: use link lane count and mlane for DP config
->=20
-> This commit splits the link lane count into max_lanes and num_lanes in
-> struct tp_link so DisplayPort reconfiguration uses the active lane count
-> when set_lanes is not set, and shifts per-lane register masks by
-> link->mlane.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 28627bd234458..6e48c315e6b1a 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> [ ... ]
-> > @@ -1190,7 +1209,7 @@ static int tp_dp_configure_rate(struct tp_data *t=
-p_data, struct tp_link *link,
-> >  		/* PMA common configuration 100MHz */
-> >  		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, dp->link_rate, dp->s=
-sc);
-> > =20
-> > -	cdns_torrent_dp_pma_cmn_rate(tp_data, link, dp->link_rate, dp->lanes);
-> > +	cdns_torrent_dp_pma_cmn_rate(tp_data, link, dp->link_rate, link->num_=
-lanes);
-> > =20
-> >  	/* Enable the associated PLL (cmn_pll0_en or cmn_pll1_en) */
-> >  	tp_reg_set_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
-> [ ... ]
-> > @@ -1286,58 +1295,53 @@ static void cdns_torrent_dp_set_a0_pll(struct t=
-p_data *tp_data,
-> [ ... ]
-> > +	/* release master lane reset */
-> > +	value |=3D 1 << mlane;
-> >  	tp_reg_dptx_write(tp_data, PHY_RESET, value);
-> > =20
-> > +	/* update the number of used lanes */
-> > +	link->num_lanes =3D num_lanes;
-> > +
-> >  	/* Wait, until PHY gets ready after releasing PHY reset signal. */
-> >  	ret =3D tp_dptx_wait_pma_cmn_ready(tp_data);
->=20
-> [Severity: Medium]
-> Does updating link->num_lanes to the active DisplayPort lane count leave
-> upper physical lanes unconfigured when the lane count is later increased?
+Hi Krzysztof
 
-This indeed could be an issue. A lot of registers should be programmed by
-using the max_lanes instead of num_lanes. This will be fixed in v3.
-=20
-> After tp_dp_set_lanes() reduces link->num_lanes below link->max_lanes (for
-> example from 4 lanes to 1 or 2), cdns_torrent_phy_configure_multilink()
-> (called on system resume by tp_resume_noirq() after reset assertion) and
-> tp_phy_init() still loop up to link->num_lanes instead of link->max_lanes
-> when programming per-lane CDB tables (xcvr_diag_vals, tx_ln_vals,
-> rx_ln_vals):
->=20
-> drivers/phy/cadence/phy-cadence-torrent.c:cdns_torrent_phy_configure_mult=
-ilink() {
->     ...
-> 			mlane =3D tp_data->links[node].mlane;
-> 			ssc =3D tp_data->links[node].ssc_mode;
-> 			num_lanes =3D tp_data->links[node].num_lanes;
->     ...
-> 			if (xcvr_diag_vals) {
-> 				reg_pairs =3D xcvr_diag_vals->reg_pairs;
-> 				num_regs =3D xcvr_diag_vals->num_regs;
-> 				for (i =3D 0; i < num_lanes; i++) {
->     ...
-> }
->=20
-> If the system suspends and resumes while fewer than max_lanes are active
-> and a later phy_configure() increases dp->lanes back to 4,
-> tp_dp_set_lanes() releases the upper lanes from reset without their
-> per-lane CDB registers initialized (which also remains the case in
-> tp_configure_links() after commit "phy: cadence-torrent: rewrite Torrent
-> PHY driver").
->=20
-> Similarly, tp_dp_configure_rate() passes link->num_lanes to
-> cdns_torrent_dp_pma_cmn_rate(), which only writes XCVR_DIAG_HSCLK_DIV for
-> 0 .. link->num_lanes - 1; if a rate change happens at 1 or 2 lanes and a
-> subsequent phy_configure() increases the lane count via set_lanes without
-> set_rate, the newly enabled lanes keep stale XCVR_DIAG_HSCLK_DIV values
-> (though commit "phy: cadence-torrent: rewrite Torrent PHY driver" later
-> updates the XCVR_DIAG_HSCLK_DIV write to use link->max_lanes).
+On 11/13/26 19:54, Krzysztof Kozlowski wrote:
+> Correct minor style issue around white-space - missing space.
+> 
+> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> ---
+>   arch/arm64/boot/dts/st/stm32mp2xxx-dhcos-som.dtsi | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm64/boot/dts/st/stm32mp2xxx-dhcos-som.dtsi b/arch/arm64/boot/dts/st/stm32mp2xxx-dhcos-som.dtsi
+> index bcf63e2ea989..5453389c3ef0 100644
+> --- a/arch/arm64/boot/dts/st/stm32mp2xxx-dhcos-som.dtsi
+> +++ b/arch/arm64/boot/dts/st/stm32mp2xxx-dhcos-som.dtsi
+> @@ -97,7 +97,7 @@ cm0_cube_data: cm0-cube-data@200C4000 {
+>   			no-map;
+>   		};
+>   
+> -		ipc_shmem_2: ipc-shmem-2@200C6000{
+> +		ipc_shmem_2: ipc-shmem-2@200C6000 {
+>   			compatible = "shared-dma-pool";
+>   			reg = <0x0 0x200C6000 0x0 0x2000>;
+>   			no-map;
 
 
+Applied on stm32-next.
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Thanks.
 
-
-
+Alex
