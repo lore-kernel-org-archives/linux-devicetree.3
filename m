@@ -1,59 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303148;
-	b=FNu65NMrJQ5/Ea04c1zIV8oV35JpGdNFcTqP7SJA1PnzTGFBOk4Qtd6vcPrxw02U3gYN
-	 bcLxUxLoyB+afTUw4h22GEHSbjlWJanNIaAxsNbqLDLphB8ofx1XZn51svJvRTw6EfsK9
-	 sAip9XcErz3pzWGbr8XZQl2VpW5a9xpe3CbUQ7yljI/LTWWc7O90BBxyYg8QFJQWfqN6g
-	 +2/RYcugRZ73PgEmoZpSI4sR+FBoQIYKUStELTt8SZ4Kw4cPu2zKNw+SXK6/uXRI3YzEk
-	 in3F3q9jF1RCf8OLlemjYN8thY7sgIXsE3gWXf4rnE4vt4pErRDJZCkQZAE3PwmEBow==
+	t=1796303168;
+	b=xwEGZGZBnBQPaZ63jX9/kQ/NE5UpbgqzgqRWGOOUIuEE5h5tdy8X/X5BHODKjXa1WVAj
+	 a0txqhGGMzMubKsMlWNQp6kNdl+o7fDnHD7vTJ7LMOKxFZh2w/wqY4b9+BwylSPIwDGHJ
+	 pZG9HzjnkTFHcXkZxznIbp8agwtnMrY5v/LHWyLvSQtSmx68iupC37fvujuvf9zdhyRwq
+	 TOb1GIU1S2B8cTaxVK2ZqfVbn4FT3i1MH0f9ZUyUPCfXCeFV1rQfLm++0lKf/ulEMRolg
+	 CFLjuwFCdsvCw7JbqTvwCui7RJyzwXwAl0fneWBLJpmuDE7QO9XeaP71RFxpdaB9kxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303148;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=IacrpnM34iS3psBvpgWPo4+li+vhmAaOuOhvof7fEA4=;
-	b=nET36NibktvAPLdb17G1VZByOA/iUS4D6pCwV0gZuZV2b0D7xYxN/I3q5Jm7Zuiy+gl9
-	 46cXnhHfJ9OldxZh3lXgMe7IO+ah3JSw871pq/mteCAl5NA7oQd49GtxIHBb/+iJRCsvy
-	 ahGguRmw1WXOUbIS5ULG3qJ11YywwJUw41WwqS5vY555aECyvwpqEPzuzXfROHbVTU4q9
-	 PNa1ElGNV9iKYHyoQBQ9NuUupCgVJZWeL/erG6rL3i75jAtpdfe9C5nEh9UQyzlVk0uEh
-	 LLG/++DJb42gjz0YjekC2KB9LhNhpV61cih24EfzT+0ctkZXkUAuBE4wHksfzscaPHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303168;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=21n1zW0l9TrBosGjjeVK88VP6su7rcleE4wRXWOBZ3A=;
+	b=pUj7MoYLtV3+5z99GphWIsG3Z3QkfnU+WesrNgPc5GVblOeUEmIkEjl/XeGxz+afNNYl
+	 OIp2XvDRM0naNIGNF72rqyFWMLrSbO/cIYxox6/rZ0jdRNBCGedzzQ0AXdUQ+4py0RIr/
+	 EaAsGlvYicZJPpHUMEUwkU6WSpC23ubRzfXJWwiSjPdBU15xUBtPMljoeA+kupSmfJUv2
+	 SuE/C+yNjHbFsnfyA22t8I+BUWDs18daSl5kSUOo8w5QAZwBkwFq0uP9I5397z8nRpIXi
+	 wiHB20Pu19kHn7gBq1eW6PmDpIramyap/Ngy8N5YXb0CgLzJCgNCzrNIh0ajvejxZMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Q7Uq58rY;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fECIRlq0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 498F8606A333;
-	Thu,  3 Dec 2026 13:05:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 498F8606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A57606A32C
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 13:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Q7Uq58rY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796303146;
-	bh=f9PpVR01I04I+Gpg4lV9qQGrZkY/nZiDF/V1WcsSbq0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Q7Uq58rY3BZBzDwrJ0FSOnIwW68qKsSKJpEcCcnx+1sEgwdpGP0u0WzCuy8yLU/cs
-	 roAzGVb901D+4CXZz4p+fUkhd2apPGGkspX+ZdIntPH9zFPAJD/vWR3eDZUKkmU4zu
-	 uqJopktQovk9vHX73x2RBY41mDTimy7BKyweePST7nycXO5pFts1orYMo0pdYgWVzm
-	 ZKnMmzsNNBkecBKI1K+6ij9oNBgXcgNGO4V3Wg4H0S4TBvT9xjZmsSWnqrbiwQhYWV
-	 m0loJJ0F0e3cNWYrDa4u5hTX4LzR6xOcibsUUi3JdKNhaoTbTE3i9wm16EjoKPvOKw
-	 382xQhDyvOmkg==
-Received: from johnny.home (unknown [100.64.1.83])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: aferraris)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C911017E0311;
-	Thu, 03 Dec 2026 14:05:45 +0100 (CET)
-From: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-Date: Thu, 03 Dec 2026 14:05:38 +0100
-Subject: [PATCH 2/2] pinctrl: mediatek: mt8196: support PCIe functions for
- pins 169-171
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fECIRlq0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DD741F000C1;
+	Thu,  3 Dec 2026 13:06:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796303167;
+	bh=21n1zW0l9TrBosGjjeVK88VP6su7rcleE4wRXWOBZ3A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fECIRlq0qrpXWYPp+It6+REfgyUbXFtdFwxG0VJI3zKuQdwscFa++BbfSSVabBJWv
+	 RfaN2OaiQBQq7+FzpLnmgwk8R79gVhjek6djWy42VmNm2ybtLTFxpTLMLoQVTU2osr
+	 ZBi1K+TRquVsFJJQWaw7vHeuk4nNYyQH58/vyNihlMYbA4bLMqm+k9/SBuRFqd8Df+
+	 XBz/vZl751sOB1NaUtVo9fWOd5fbs2Xp6b7eudKgJSKhbCyIAQrfwQZj69ZBRu+wvz
+	 nVRKktI1/sYHaUnzipcB3iJeRgXH+KqGkHfp9bVvIuzGqHVcn/jROV1pPxvKPruKkr
+	 /RQmJPpkaaJHQ==
+Message-ID: <sashiko-outbox-247822@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] nvmem: rockchip-otp: Add support for RV1106
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Weihong Guan" <weihong.guan@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203122416.682071-3-weihong.guan@gmail.com>
+References: <20261203122416.682071-1-weihong.guan@gmail.com>
+ <20261203122416.682071-3-weihong.guan@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 13:06:07 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,75 +59,50 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-mt8196-pcie-pinctrl-v1-2-3ad964dca8a3@collabora.com>
-References: <20261203-mt8196-pcie-pinctrl-v1-0-3ad964dca8a3@collabora.com>
-In-Reply-To: <20261203-mt8196-pcie-pinctrl-v1-0-3ad964dca8a3@collabora.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Sean Wang <sean.wang@kernel.org>, Linus Walleij <linusw@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-gpio@vger.kernel.org, Arnaud Ferraris <arnaud.ferraris@collabora.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1313;
- i=arnaud.ferraris@collabora.com; h=from:subject:message-id;
- bh=f9PpVR01I04I+Gpg4lV9qQGrZkY/nZiDF/V1WcsSbq0=;
- b=owEBbQKS/ZANAwAIAdPrtZZruZGWAcsmYgBrEWknlnvfxcaYZc3WFyBxtLtnammgtOOWzBs7A
- XocNxKtv0GJAjMEAAEIAB0WIQR5bbOT3D/0AiK26iLT67WWa7mRlgUCaxFpJwAKCRDT67WWa7mR
- lg0cD/9KsdPpWKImRegm1+R4GYI79lA/ztG/UrlSP88eWkALsqzb95PlwRmH1eJo2z1GLpHg8gZ
- NxyTCrtNCM1Fl0O2m/dqooSuLk3zRXDqMJ0QB8yDpGmduOGMAXb7LP+2pG/jSh5rgOgFyU8bKKj
- yxDPcTe3lotcURjhXNy4rZT1snOqoOUku8nzYFqh20qto8wimPnIqtr5V2XGMH1IiSaTKBRGXll
- iM5C5JUdfOnDnZ/cebQlMuvaKB2CX/OD7ZPHbj2sIuvOHfKGnrWkQrE6sn5Rr7kJrgCZE8W54fc
- hNnQA+MhekbSTgAMxzS1uCNK71Kpd3/8tICxmN4jUvLuEAVOKLFH0n9HjFwnsRoIKfkgdNG94x9
- qEJFjuxhX7bZz7l1KdlsdTMOHs8c5swgXWti2eKsjzuYecq2cOg9V5Qc62te9ki2CzneuJSUlK3
- gc4do4KZlc3Djo6KUeqB00I4U2dIU8gs+zk3F1dqmSen+Lz/F56Wa7nv4y9mfbQPs1DRkFWMFwF
- xX+wADHZK77wgOy1Aj4xEgF/V620K7dSA3GGV67V7fXV/DIRR45FnULJ+85MfGuqDPxGGkfegXr
- iO973WkMVVNKYyBsbvEkSzYnu5V5dy1dGWvOmqqQ+rpwEfiFBV658v1uhqZWI2ThK6/9doa4ERC
- Zzn6hL1RZEvZeQg==
-X-Developer-Key: i=arnaud.ferraris@collabora.com; a=openpgp;
- fpr=796DB393DC3FF40222B6EA22D3EBB5966BB99196
 
-GPIOs 169 to 171 can also be used for PCI-Express using function 6.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] nvmem: rockchip-otp: rv1106_otp_clocks requires nonexistent
+  phy clock
+--
 
-Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
----
- drivers/pinctrl/mediatek/pinctrl-mtk-mt8196.h | 3 +++
- 1 file changed, 3 insertions(+)
+commit ede968e4fdcf1ce13352f1f4f84a15321202e696
+Author: Weihong Guan <weihong.guan@gmail.com>
 
-diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-mt8196.h b/drivers/pinctrl/mediatek/pinctrl-mtk-mt8196.h
-index c2a7e239a234d..58d7c95d67399 100644
---- a/drivers/pinctrl/mediatek/pinctrl-mtk-mt8196.h
-+++ b/drivers/pinctrl/mediatek/pinctrl-mtk-mt8196.h
-@@ -1740,6 +1740,7 @@ static const struct mtk_pin_desc mtk_pins_mt8196[] = {
- 		MTK_FUNCTION(0, "GPIO169"),
- 		MTK_FUNCTION(1, "SCP_SPI2_CS"),
- 		MTK_FUNCTION(2, "SPI2_B_CSB"),
-+		MTK_FUNCTION(6, "PCIE_WAKEN"),
- 		MTK_FUNCTION(7, "DBG_MON_A27")
- 	),
- 	MTK_PIN(
-@@ -1750,6 +1751,7 @@ static const struct mtk_pin_desc mtk_pins_mt8196[] = {
- 		MTK_FUNCTION(1, "SCP_SPI2_MO"),
- 		MTK_FUNCTION(2, "SPI2_B_MO"),
- 		MTK_FUNCTION(4, "SCP_SDA2"),
-+		MTK_FUNCTION(6, "PCIE_CLKREQN"),
- 		MTK_FUNCTION(7, "DBG_MON_A28")
- 	),
- 	MTK_PIN(
-@@ -1759,6 +1761,7 @@ static const struct mtk_pin_desc mtk_pins_mt8196[] = {
- 		MTK_FUNCTION(0, "GPIO171"),
- 		MTK_FUNCTION(1, "SCP_SPI2_MI"),
- 		MTK_FUNCTION(2, "SPI2_B_MI"),
-+		MTK_FUNCTION(6, "PCIE_PERSTN"),
- 		MTK_FUNCTION(7, "DBG_MON_A29")
- 	),
- 	MTK_PIN(
+nvmem: rockchip-otp: Add support for RV1106
 
--- 
-2.53.0
+This commit adds Rockchip RV1106/RV1103 support to the Rockchip OTP
+driver, reusing rk3568_otp_read() with a 0x80-byte size and six clocks.
 
+> diff --git a/drivers/nvmem/rockchip-otp.c b/drivers/nvmem/rockchip-otp.c
+> index 7eb834516ab4b..43712b6f0194d 100644
+> --- a/drivers/nvmem/rockchip-otp.c
+> +++ b/drivers/nvmem/rockchip-otp.c
+> @@ -387,6 +387,18 @@ static const struct rockchip_data rk3588_data =3D {
+>  	.reg_read =3D rk3588_otp_read,
+>  };
+> =20
+> +static const char * const rv1106_otp_clocks[] =3D {
+> +	"otp", "apb_pclk", "phy", "sbpi", "arb", "pmc",
+> +};
+
+[Severity: Medium]
+Should rv1106_otp_clocks require a phy clock?
+
+The RV1106 CRU in include/dt-bindings/clock/rockchip,rv1106-cru.h and
+drivers/clk/rockchip/clk-rv1106.c has no OTP PHY clock; the sixth
+non-secure OTP clock is PCLK_OTP_MASK.
+
+Because rockchip_otp_probe() fetches every entry with
+devm_clk_bulk_get(), requiring phy either fails probe with -ENOENT when
+a DT node lists only the real CRU clocks or locks the DT ABI into
+mislabeling PCLK_OTP_MASK as phy.
+
+On RK3528, which has the same CRU OTP clocks, commit a255f352b0e0
+("nvmem: rockchip-otp: Add support for RK3528") omitted phy.  Both
+rv1106_otp_clocks and commit "dt-bindings: nvmem: rockchip,otp: Add
+RV1106" should either drop phy or name PCLK_OTP_MASK (e.g., mask).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203122416.6820=
+71-1-weihong.guan@gmail.com?part=3D2
