@@ -1,57 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293623;
-	b=zn58kCAZhYvRIJbUvshaCWenNuVjo7yU8jCeHimwmjHVtfPVH+oIfU5GnZeanz7M3HnF
-	 jNDpTYRA+Ay2SfolVmyy8VSD5LEKKxcnRamQa8rSwRxnt4FuVSB7cZVzwQ/4e2qN929/B
-	 vTWaoMGpvDWhUbbUos1sfBJETjHJJ0dtaWBoNUSlmP8YWXI+DDOcejW1w6olQUKlIilnZ
-	 Ffh4p204prWqHLESh0QhKpv3JIajW4C47v2OKuH/H/C4n1RdtzdLG+Igt2dhWdE/UpOCr
-	 /Rb6QzWiN6j1ePbJCR25DFHU8oQsaQQqG8jl9JNtNc73R9JQpui6DLRacRKYniki5ZA==
+	t=1796293701;
+	b=V6olHiKCfy744RLvp8MdbVUL7309vwzJCkA+Qy6zDzF0I8e68k8Ut1TRz7JqC1qGwKmk
+	 s0E4IN/l3DpSzEFax2E9YeTnC/N2arHEOqoqqReXmrYoFU9Qydxt2Kld7R6mxHXSQgwWJ
+	 lt1eipqzePI9/P1UADVP1/yJ1MY0oo5mIOq2ysKsuagQdFseit0xjMaFWzqpQ68MHbntO
+	 Qdm79fv5HWxDEo49vUWcIm8PHRBqkIQFN4SqgoW/a38gl27DWENzny71MSGpfjbKKAx5F
+	 Gq1dxrdyVtiHDN1kEzRPGjXOM13oRfoUEycPSYgodc0L1zjc9xZbKJQ/QCxwLGXlzZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293623;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sHJDGXIkURsuTR9/PNgrQM85+UJUXdsxTI7m6GeinPA=;
-	b=b2Opz0eQY4S5uzA1JfsgciRTwyrex3ammy22A6cVGhLuxgbRG6E1Qt2Uk72W4rXzkse1
-	 4qza6EeHtg6ZbzzCFvy3MJSeV0tyPoQDtLZuuUAdvdJNXX9SvbjeI6JlaB8jjnCbk5nKh
-	 lf4RlCEcQQ7RmAb4XMaokQDa3YtdWmp+YrnsS97dunKRIzTgbgMYFVdwtyEPQB2ISLuV4
-	 lmc+I1twZ+gBi8nsRxRVgkHN0YYv64XHtz2mzbWA2SU6um+FOLihE/Ezru2Cro46hWd4D
-	 OSprSSNnQV0G+BEDUNblnI6GzLYxLWCErylgBGQZWhUgw7/jsxzrd6YeoYjxfYqdrSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293701;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=baPHAUVn105IsuTimJ1w9BpmOZR7M38wctrS7SDWUmY=;
+	b=Y1P6LR8M1rzfZU2WoVkO383XhIGrewSyIDnKL9DXnqAb6E2x1nOANqbaQ5r7Pgm5jNFF
+	 C4XWzBxZY+loJt+aH/dYFhB/PiHD1XYIceOJAreufbkj66FDHo1mhThnKmkgIGN6i+iM2
+	 I8Wayn9C3lp3GWzUYIXTXWKNG2sKfo7z7pQfBQPOZvgrrb5mUlIpBph/vkaIjOvrvFBzW
+	 ECDOThA3N1M398WqKpYfnLZ35yFVsFIvsOUWceybpi2GOAKADmmBu7CN+aMV5AjAPuea2
+	 AwWCqUK0xePQMi/pInG3dm8IYEVvkP3T1g+RHcC8IIpKnSLlB6RI2OBBDQxxYAsASuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oprs5KM1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VV56OlWJ;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26AEC606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 10:27:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7622F606A32F
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 10:28:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7622F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oprs5KM1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C64F51F00898;
-	Thu,  3 Dec 2026 10:27:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796293623;
-	bh=sHJDGXIkURsuTR9/PNgrQM85+UJUXdsxTI7m6GeinPA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oprs5KM1HexYQwczlrOmmoyGRMoHmeS1Exxd2ZRrjdmhFWdM31260gNvmVUsMoCIg
-	 lVMjfJqoXH8Z0m2UqFSHLjS+YdtcIioSctPPUVsz9DpLI5rK9+XJ22/36n5aezJSyZ
-	 4PiHiv719mMOU3Ym+blXj12fMwasHvW++lXf8vvcj1YEQ7fwHA8UT26uGZUhSQoeo/
-	 md8vGFE4ettODpbqsEhLRl6pwTsfnWD1ySFgRSvO7KaaXZIY3g2G9MN8sXQKf6Iujs
-	 iwkffdxNwWI9kvjamctvQM7i9+8xqYmW7ZiChaBgTSFerufMA6BmWMIIrv5n4zQiQm
-	 uhwDuxiyfcxYg==
-Message-ID: <sashiko-outbox-247572@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 2/5] riscv_cbqri: resctrl: Add cache allocation via
- capacity block mask
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Drew Fustini" <fustini@kernel.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-dfustini-atl-sc-cbqri-dt-v13-2-eaa688b1624c@kernel.org>
-References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
- <20261203-dfustini-atl-sc-cbqri-dt-v13-2-eaa688b1624c@kernel.org>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VV56OlWJ
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo532112f8f.0
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 02:28:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796293700; x=1796898500; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=baPHAUVn105IsuTimJ1w9BpmOZR7M38wctrS7SDWUmY=;
+        b=VV56OlWJpkTDetRL3dvPmM/CPQzEuV4Inh1pLSVJN7I0AvbZJPwYaFtLJd5+qtuP/o
+         R3N0qt6IGjS6JN9JujIXyw0wcxMpLVf52wsVk357AjJMCPA2Dc6ZBGL+4bpUQ9snkIKo
+         BYjSjRDV4xvGtTjQAmSD1qTwSXBafAWDGzjRicbiccGSIDVQemiALGau7fn3qmTNeVBz
+         aiWw5cxE0rs55U/jM4ek6HvIzlc8EMr02YJHr94UP50EjWRslzKM6ullfjdHvjyFSoGj
+         kMgiryB9ozG4wacNRpvnfN2eWJqz8LjbRtA4IHZthh3I+LVcKNtRdoQz0hl2xTYfFyVN
+         TkqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796293700; x=1796898500;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=baPHAUVn105IsuTimJ1w9BpmOZR7M38wctrS7SDWUmY=;
+        b=Y4b+xMgzkz37yufABMkM6nOtN8aQ1FJwed+192sae1MPn4aakqs27dGmNxhffWPCjt
+         ElT8GW8HWzArtP14ADWlcz/+otBilrQfddjmw9m/xyQC1t/REgTOEtvI6qTECYi4gknO
+         Lt984u6aLEtRoZrOEygrhSNmJWaDfD0T3an8ImtD3pNx1i9d/vHQ/1utcsXjiuknEKEC
+         Z5YUGAV3qUGUXniTwYraRKPSA65Dps3myQVw1iJ4hD0BmIXil8b//d2dGE/79CdBolVu
+         ZdavQULSYr6FMmm6cZ6WE4jNfnUUjKw+ezCHBfBF91GE81azsKMWtjevjmyQujUGOuHq
+         tnmw==
+X-Forwarded-Encrypted: i=1; AL+hErEnQ9tzxMmtUGuyyHQLJnOUrqePB5CUHQmbebEGrOoWGv94GsnR93EKAen6slH6/rc802k3a1T9Ngk5@vger.kernel.org
+X-Gm-Message-State: APuU4Z+vCoPgdG6JY5GW6yfyerfVka6CkIiBD8Qado5j6EhvAZB47wcu
+	HOLkLBAbildeLAdWskxdkFxc6nF+FhSw2aCjOemh5GMULN+tSS2y91KIZort/o+uX+M=
+X-Gm-Gg: AZFdTZc7/+CJmLUFqzhA5E+WzpHbUmEzeCGqzehGnLfbQJXwRRSt8Gz+o6UxXi9oKXQ
+	s8jNa2L9kHXB0BdNNM3I9LjKCJhTeXQF409wnOLcDPIhLJNGQ69tZqbam7md+6TOkobtyyodsqp
+	SVVqfc6KhyfLJoSFFYaxdHFRYQ3ZHbrS7oq2y7eZO0vElLkh87AZl/KEQSAAqcvMLB/kE7kzPnz
+	iZGANOJZ+KG7KSDN67XnXyu1JHTTjsHPipNo4YmdEy6lC6mzE0g/bdkpO45jweMhUKKF12KWiVc
+	Q/6IJpyUuc8/esB9cbBWaDKQgAiIqeP8yi6xgqLumo/mZVCnLRQItzoAOl5Ix+KsOXydCjv84tH
+	mAR3+9C5h8IRGn3AcfLBKizfFRPBvJZGGiRC0mtErREqK/ldhAgIY727M1KSkfgGMzSMOLinmko
+	eaVOSn78vRG71w0gsJXnne7o2/n6MeSNjSIpZSg2gYsbniru1U4KUf+6F4Ar7Tl/BjSe1kZfZGH
+	8J+qRAkVsacfX9UdLktYUMT57lVavlmDSkzPmWDOg+RELJKSBpqk7LuHG/3fLbKFXdpIS4hSMXm
+	s1aUAHx/Ib2MKFJTA29oDFba/8iGYSceYQ==
+X-Received: by 2002:a5d:64c9:0:b0:4cf:f441:d72d with SMTP id ffacd0b85a97d-4cff441d8d3mr2272349f8f.9.1796293699937;
+        Thu, 03 Dec 2026 02:28:19 -0800 (PST)
+Received: from draszik.lan ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cea296f852sm5237882f8f.59.2026.12.03.02.28.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 02:28:19 -0800 (PST)
+Message-ID: <9b9d07921a05c8520fc53552f7c59ed6f7d8c2ac.camel@linaro.org>
+Subject: Re: [PATCH v2 2/7] Input: s6sy761 - split into core and I2C modules
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: Lukas Timmermann <lukas@timmermann.space>, Lukas Timmermann
+	 <foss@timmermann.space>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+  Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Peter Griffin	 <peter.griffin@linaro.org>, Tudor Ambarus
+ <tudor.ambarus@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
+ linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, Dmitry Torokhov
+ <dmitry.torokhov@gmail.com>
+Date: Thu, 03 Dec 2026 10:28:38 +0000
+In-Reply-To: <65f2dbe8-b582-4e84-bced-7fe02bb56938@timmermann.space>
+References: 
+	<20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
+	 <20261128-lat3st-google-raven-touch-upstream-v2-2-1be5c1029087@timmermann.space>
+	 <awz3XATT4k0l4T0Z@google.com>
+	 <ff91db46fb6a98d3f600f1e7553d544416318554.camel@linaro.org>
+	 <65f2dbe8-b582-4e84-bced-7fe02bb56938@timmermann.space>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 10:27:02 +0000
+User-Agent: Evolution 3.56.2-9+build1 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,165 +111,42 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] riscv_cbqri: data race on cpu_srmcfg_default in
-  __switch_to_srmcfg()
-- [Medium] riscv_cbqri: uncached MMIO polling in
-  resctrl_arch_get_config()
-- [Low] riscv_cbqri: include asm/cpufeature.h instead of empty
-  linux/cpufeature.h
---
+Hi Lukas,
 
-commit 21e413228d8cd3e68495d3d480940fdf4b9ecd1e
-Author: Drew Fustini <fustini@kernel.org>
+On Wed, 2026-12-02 at 19:15 +0100, Lukas Timmermann wrote:
+> At first, I tried to do this patch with regmap as I thought it would be=
+=20
+> cleaner. But the touchscreen isn't really register based but works on=20
+> single commands. As far as I understood it, regmap has features like=20
+> caching, bitwise operations and handles IRQs in conjunction with=20
+> registers.
 
-riscv_cbqri: resctrl: Add cache allocation via capacity block mask
+REGCACHE_NONE is the default, and custom framed SPI protocols already use
+devm_regmap_init() with custom  .read/.write callbacks, e.g.
+drivers/input/touchscreen/goodix_berlin_spi.c paired with
+devm_regmap_init_i2c() in drivers/input/touchscreen/goodix_berlin_i2c.c
 
-This commit wires RISC-V CBQRI capacity controllers into resctrl as L2
-and L3 cache allocation resources and creates control domains via CPU
-hotplug callbacks.
+> So on second thought I kept the transport code and just did=20
+> the split.
+>=20
+> But I have to say I'm still learning when it comes to kernel=20
+> development, so any advice is always welcome. :-)
 
-> diff --git a/drivers/resctrl/cbqri_resctrl.c b/drivers/resctrl/cbqri_resc=
-trl.c
-> new file mode 100644
-> index 0000000000000..997dcb0a85766
-> --- /dev/null
-> +++ b/drivers/resctrl/cbqri_resctrl.c
-> @@ -0,0 +1,873 @@
+Regmap is great, as you get tracing and locking and debugfs for free
+and it's a nice abstraction and you should be able to get rid of the
+manual I2C transfer code in this driver.
 
-[ ... ]
+It looks doable - you could do something like regmap + a separate
+cmd(dev, u8) callback (like drivers/input/touchscreen/tsc200[45].c) to
+allow for the 0-byte payloads (SENSE_ON|OFF) and custom SPI .read/.write
+for the framing (like drivers/input/touchscreen/goodix_berlin_spi.c)
 
-> +#include <linux/cpu.h>
-> +#include <linux/cpufeature.h>
-> +#include <linux/cpuhotplug.h>
+That would reuse devm_regmap_init_i2c() and regmap locking/tracing for all
+data transfers (except the 0-byte payload).
 
-[Severity: Low]
-Should this include asm/cpufeature.h instead of linux/cpufeature.h?
 
-Everything in include/linux/cpufeature.h is guarded by
-CONFIG_GENERIC_CPU_AUTOPROBE, which RISC-V does not select, so this
-include expands to nothing.  cbqri_arch_late_init() currently sees
-riscv_isa_extension_available() only through an accidental transitive
-include via asm/cmpxchg.h, which could break if those headers change.
 
-[ ... ]
-
-> +void resctrl_arch_set_cpu_default_closid_rmid(int cpu, u32 closid, u32 r=
-mid)
-> +{
-> +	u32 srmcfg =3D FIELD_PREP(SRMCFG_RCID_MASK, closid) |
-> +		     FIELD_PREP(SRMCFG_MCID_MASK, rmid);
-> +
-> +	WRITE_ONCE(per_cpu(cpu_srmcfg_default, cpu), srmcfg);
-> +}
-
-[Severity: Medium]
-Can this WRITE_ONCE() to cpu_srmcfg_default race with the plain read in
-__switch_to_srmcfg()?
-
-When a resctrl group is removed, rdtgroup_rmdir_ctrl() calls
-resctrl_arch_set_cpu_default_closid_rmid() remotely for each CPU in
-rdtgrp->cpu_mask before sending the synchronizing IPI:
-
-CPU0                                CPU1
-rdtgroup_rmdir_ctrl()
-  resctrl_arch_set_cpu_default_closid_rmid(1, ...)
-    WRITE_ONCE(cpu_srmcfg_default)
-                                    switch_to()
-                                      __switch_to_srmcfg()
-                                        __this_cpu_read(cpu_srmcfg_default)
-                                          <-- data race
-
-On RISC-V, __this_cpu_read() expands via raw_cpu_generic_read() to a plain
-dereference without READ_ONCE().  Beyond triggering KCSAN, the compiler may
-reload default_srmcfg between updating cpu_srmcfg and writing CSR_SRMCFG,
-leaving the cached CSR value out of sync with hardware.
-
-Reading cpu_srmcfg_default with READ_ONCE(*this_cpu_ptr(&cpu_srmcfg_default=
-))
-in __switch_to_srmcfg() would pair properly with this WRITE_ONCE().
-
-[ ... ]
-
-> +int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
-> +{
-> +	struct resctrl_staged_config *cfg;
-> +	enum resctrl_conf_type t;
-> +	struct rdt_ctrl_domain *d;
-> +	int err =3D 0;
-> +
-> +	/* Walking r->ctrl_domains, ensure it can't race with cpuhp */
-> +	lockdep_assert_cpus_held();
-> +
-> +	list_for_each_entry(d, &r->ctrl_domains, hdr.list) {
-> +		for (t =3D 0; t < CDP_NUM_TYPES; t++) {
-> +			cfg =3D &d->staged_config[t];
-> +			if (!cfg->have_new_ctrl)
-> +				continue;
-> +			err =3D resctrl_arch_update_one(r, d, closid, t, cfg->new_ctrl);
-> +			if (err)
-> +				return err;
-> +		}
-> +	}
-> +	return err;
-> +}
-> +
-> +u32 resctrl_arch_get_config(struct rdt_resource *r, struct rdt_ctrl_doma=
-in *d,
-> +			    u32 closid, enum resctrl_conf_type type)
-> +{
-> +	struct cbqri_resctrl_dom *hw_dom;
-> +	struct cbqri_controller *ctrl;
-> +	u32 at;
-> +	u32 val;
-> +	int err;
-> +
-> +	hw_dom =3D container_of(d, struct cbqri_resctrl_dom, resctrl_ctrl_dom);
-> +	ctrl =3D hw_dom->hw_ctrl;
-> +	val =3D resctrl_get_default_ctrl(r);
-> +
-> +	if (!r->alloc_capable)
-> +		return val;
-> +
-> +	switch (r->rid) {
-> +	case RDT_RESOURCE_L2:
-> +	case RDT_RESOURCE_L3:
-> +		at =3D (type =3D=3D CDP_CODE) ? CBQRI_CONTROL_REGISTERS_AT_CODE :
-> +					  CBQRI_CONTROL_REGISTERS_AT_DATA;
-> +		err =3D cbqri_read_cache_config(ctrl, closid, at, &val);
-> +		if (err < 0)
-> +			val =3D resctrl_get_default_ctrl(r);
-> +		break;
-> +	default:
-> +		break;
-> +	}
-> +
-> +	return val;
-> +}
-
-[Severity: Medium]
-Will calling cbqri_read_cache_config() on every resctrl_arch_get_config()
-cause severe latency spikes under cpus_read_lock() and rdtgroup_mutex?
-
-Every schemata write holds cpus_read_lock() and rdtgroup_mutex while
-parse_cbm() calls rdtgroup_cbm_overlaps() twice per domain.  Inside
-__rdtgroup_cbm_overlaps(), resctrl_arch_get_config() is called for every
-CLOSID up to closids_supported() (up to 4096 RCIDs) before checking whether
-the CLOSID is allocated.
-
-Because each call runs a mutex-serialized synchronous MMIO READ_LIMIT
-command with busy polling instead of an O(1) memory lookup, a single
-schemata write can issue thousands of MMIO round-trips and stall CPU
-hotplug and concurrent resctrl operations.  Without a per-domain shadow
-cache, resctrl_arch_update_domains() also unconditionally reprograms
-hardware even when cfg->new_ctrl is unchanged.
-
-Caching the configured CBM per domain and RCID in cbqri_resctrl_dom would
-make resctrl_arch_get_config() an in-memory lookup and let
-resctrl_arch_update_domains() skip unchanged domains.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-dfustini-a=
-tl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org?part=3D2
+Cheers,
+Andre'
