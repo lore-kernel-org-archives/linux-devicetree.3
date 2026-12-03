@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306992;
-	b=hPHNZmgcBkHB1e5PlP9yHfe1Lr7p/Uq35P8qopeLz7XPD+UWU4Mu1rtDZTlEG7Q+gwma
-	 k9Gc+IzzalT/TWUc0ZAA+jLwLTdwHX+em26fUOMJzbOKNcHp1FD49D29EIrovEC7QJG28
-	 L2/Vm7II13t+7UKAlwtII8TLiA0811qoTtw6raDWyRACbswHPeVKFVQknhhctyDI2ZX6S
-	 jtBjXCe+zRlUyCUFjq7DcrK8GBb2PWY+Q3jjW0SmIJHFg4/f1ItP6l5gb+3Ii2yXsFVMx
-	 3lff4psgqU9h5RFxGGQT2ID/y50kUUbug4xVBOhHNi+Sib9wkrj/dgPY8f7qhRlSSEA==
+	t=1796307069;
+	b=H4qoruMFeP9urGx4BuaYxdrWbJNVbePDrDPDjtWzblmr3nl+I1/Mqx7POqGsW/YpBiim
+	 sku02C6OSjnmhUHyn6LvQCWDIkoUYw6bCdPPNyeza/YX4jzOEcNRiMxZc3JzQ8l6f/RKz
+	 3H9YgqfedrzTGgNT+ZW8VeUhS3j0H8pxq1xmsqopiTkqseMkhq8cXj7ewn5MDwhIvcA6W
+	 FvugjuV4NcpTy84c8RpALICxpHqnNaUq+RAHPrGR8TqBlnUxFVLOQ9H8RpdCyBD8Zza14
+	 D/mU06YvUpQ0iBddNwezBNA0h1PhVPPty6qxyFqqPaUmHjP1foeEjXP2pVr5eIqWbcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307069;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=OwQJsxDKeVpGP87t5wLYd+HK/hwyh2uc76AECyd9F54=;
-	b=mBAZ9VrGwvgS+EIIeSi5cEcA4R3hx8WztIiHrCspzJdugDvWWXdWEDzQsc8cexfp/s+z
-	 lkS3DLSTyQshZTZyJ21s08FQdb2gQJsZ9RsbZO3p1CSXUxH/qfgIdA7spcXyLw9uHd1F8
-	 yuFY6evU24m0c3gUFnDp2mdpudpUhejl+SjfCC8inpeOEaJYAVn69vK1EfUz17MikS+fm
-	 G7ftl6dlHTBk4GnfPv7I1s7+PQ6qCnFBKSa4MDu4GG0PNQcNURS851GjYnQ2w1jSo2y9B
-	 ZFQsmaO0SSCSJm4TQTohD8Mj8y9/yDMfnQUDS6QJue/HdLhwoBSr5j276Ut/CaalAxw==
+	bh=sze9lnZS4BoUOzV4+w+6P5g+4xPqm5PKURTsgXa5tCo=;
+	b=LFZiyRVgPVIpTiE9KfKq853g3AQX9k49mApfqPWDlLxVR5vF3bNjj/nkzCwKhmk3IeAp
+	 P5YSl5L+ET9dOIGSUrzgbixCiY/jWUVABKBPXjDIWyDhEsYU+jQ/SC0JBSc+2QAaWk2UK
+	 SNL/rasG25jLHdavKIvTFWM1nrT6ECJspbfmufeZ3aJfgP1FW0hcaNFmXbBNmkLLIeGTV
+	 DRBgy72FpGHm5TrgEEJNMUR+C3MxnIdJGZK2BmY4BESe7LV3fjDMH65CvecJOJjsnhtfG
+	 zU3z8xTDOwMTinB0yUiTZaqmyw/UTqcA9sD9YNVkid8XdZOslb/dgYhnZlz6QcSMsYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSCKnFux;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QroJkzEH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93624606A32C;
-	Thu,  3 Dec 2026 14:09:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2EA8606A68D
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 14:11:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSCKnFux
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEF901F00893;
-	Thu,  3 Dec 2026 14:09:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QroJkzEH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61A651F00926;
+	Thu,  3 Dec 2026 14:11:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796306992;
-	bh=OwQJsxDKeVpGP87t5wLYd+HK/hwyh2uc76AECyd9F54=;
+	s=k20260515; t=1796307068;
+	bh=sze9lnZS4BoUOzV4+w+6P5g+4xPqm5PKURTsgXa5tCo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GSCKnFuxdPPgUeGq5cBDW3ig+k1det/BcsT93e9VLbZ1AIgznUInDzHIo+TDEDEhT
-	 Pva2GTQYnngTeu37jm9gVwoZ/pDvIhws+h/ZVrTwq3jmTkUnwpvxIgnIcrLLlBeIEB
-	 SKGgR+UQ9ekka59pCyG6jiKmxJoXH1J09kQAGqvur+JVnhRAdZAodPnVOS06BjrxTs
-	 9w7C9fVBSBOuhy/RHyW8N2s642x2VVjDypRTeNpea68px6L2v0VtLrxfdd5vxs+G3C
-	 2ls+7Fgrmw15B9dB0WUAex5aPv0yjg7MvfAmKP3bVZtl7/lA9iRil4KtfK3fm2qLDJ
-	 emRe8gF6C/4nw==
-Message-ID: <sashiko-outbox-247917@kernel.org>
+	b=QroJkzEHsM5ZesuT1LR7F/SOQsxrleu9MBk+BxlufLV8/3DVwNQ562qcsziefV+jV
+	 I9GHQ3sK3r+ww6uE1ITnUPLcLKd+lq7WHAB04yaeUuAil5ySloVMvTFRykApvMJdA3
+	 QDuIXI6YIwAyYBAgAm7Vv6JgDlkUs1pucK6RLcdpoRgnyB/ftAWHQY0k6zfwhoHapv
+	 kTXoKzDjiYf3zh9eQoo7x1Q/Ubj52HhofuE0/0LnsxavkoBTweUAoGWnsxtERWM47w
+	 13UaafeKfSbMfaq649LPHB+SkYUASQNgJj6Oq4sd1sI1GyhZkyjhQuiELXJzzL2KBu
+	 pwCW32XGbmD0A==
+Message-ID: <sashiko-outbox-247929@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 18/22] ACPI: APEI: GHES: move CXL CPER helpers
+Subject: Re: [PATCH net-next 6/8] net: pse-pd: tps23881: Factor out power
+ policy configuration
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ahmed Tiba" <ahmed.tiba@arm.com>
-Cc: linux-cxl@vger.kernel.org, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-18-157aac88560b@arm.com>
-References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
- <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-18-157aac88560b@arm.com>
+To: =?utf-8?b?S29yeSBNYWluY2VudCAoQWRkU2VjdXJlKQ==?= <kory.maincent@bootlin.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261202-feat_tps23861-v1-6-7d8320369817@bootlin.com>
+References: <20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com>
+ <20261202-feat_tps23861-v1-6-7d8320369817@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 14:09:51 +0000
+Date: Thu, 03 Dec 2026 14:11:08 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,65 +61,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ACPI: APEI: unguarded CXL CPER prototypes in ghes_cper.h clash
-  with stubs
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [High] net: pse-pd: tps23881: 16-bit foldback value truncated in
+  tps23881_pi_enable_manual_pol() [1]
 --
 
-commit 7f26db16ae349390400f7c6a5b9688f77039a001
-Author: Ahmed Tiba <ahmed.tiba@arm.com>
+commit a24d988872c37423e41bab88b1a60b38aaeef9aa
+Author: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
 
-ACPI: APEI: GHES: move CXL CPER helpers
+net: pse-pd: tps23881: Factor out power policy configuration
 
-This commit moves the CXL CPER protocol error and event helpers from
-ghes.c into ghes_cper.c and adds their prototypes to
-include/acpi/ghes_cper.h.
+This commit factors out the sequence that enables manual power policy and
+configures the power policy limit into a new tps23881_pi_conf_pw_pol_limit()
+helper.
 
-> diff --git a/include/acpi/ghes_cper.h b/include/acpi/ghes_cper.h
-> index 38f8e0782b9eb..5821eca46d63d 100644
-> --- a/include/acpi/ghes_cper.h
-> +++ b/include/acpi/ghes_cper.h
-> @@ -20,6 +20,7 @@
+> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
+> index 04ee7f8f3e18a..a7ff69e2561b4 100644
+> --- a/drivers/net/pse-pd/tps23881.c
+> +++ b/drivers/net/pse-pd/tps23881.c
+> @@ -215,6 +215,23 @@ static int tps23881_pi_enable(struct pse_controller_=
+dev *pcdev, int id)
+>  	return 0;
+>  }
 > =20
->  #include <acpi/ghes.h>
->  #include <asm/fixmap.h>
-> +#include <cxl/event.h>
-> =20
->  #define GHES_PFX	"GHES: "
-> =20
-> @@ -106,5 +107,15 @@ void ghes_estatus_cache_add(struct acpi_hest_generic=
- *generic,
->  			    struct acpi_hest_generic_status *estatus);
->  void ghes_defer_non_standard_event(struct acpi_hest_generic_data *gdata,
->  				   int sev);
-> +void cxl_cper_post_prot_err(struct cxl_cper_sec_prot_err *prot_err,
-> +			    int severity, u32 len);
-> +void cxl_cper_register_prot_err_work(struct work_struct *work);
-> +void cxl_cper_unregister_prot_err_work(void);
-> +int cxl_cper_prot_err_kfifo_get(struct cxl_cper_prot_err_work_data *wd);
-> +void cxl_cper_post_event(enum cxl_event_type event_type,
-> +			 struct cxl_cper_event_rec *rec, u32 len);
-> +int cxl_cper_register_work(struct work_struct *work);
-> +void cxl_cper_unregister_work(struct work_struct *work);
-> +int cxl_cper_kfifo_get(struct cxl_cper_work_data *wd);
-> =20
->  #endif /* ACPI_APEI_GHES_CPER_H */
+> +static int tps23881_pi_conf_pw_pol_limit(struct tps23881_priv *priv, int=
+ id)
+> +{
+> +	int ret;
+> +
+> +	/* No power policy */
+> +	if (priv->port[id].pw_pol < 0)
+> +		return 0;
+> +
+> +	ret =3D tps23881_pi_enable_manual_pol(priv, id);
 
-[Severity: Low]
-Do the six cxl_cper_*_work() and cxl_cper_*_kfifo_get() prototypes
-conflict with the static inline stubs in include/cxl/event.h?
+[Severity: High]
+This problem wasn't introduced by this patch, but does
+tps23881_pi_enable_manual_pol() truncate the 16-bit TPS23881_REG_FOLDBACK
+value [1] on channels 4 through 7?
 
-include/cxl/event.h already declares these six functions when
-CONFIG_ACPI_APEI_GHES is enabled (or CONFIG_GHES_CPER_HELPERS after
-commit "ACPI: APEI: introduce GHES CPER helper configuration") and
-defines static inline stubs otherwise.
+drivers/net/pse-pd/tps23881.c:tps23881_pi_enable_manual_pol() {
+	ret =3D i2c_smbus_read_byte_data(client, TPS23881_REG_FOLDBACK);
+	if (ret < 0)
+		return ret;
+    ...
+	chan =3D priv->port[id].chan[0];
+	val =3D tps23881_set_val(ret, chan, 0, BIT(chan % 4), BIT(chan % 4));
+	return i2c_smbus_write_byte_data(client, TPS23881_REG_FOLDBACK, val);
+}
 
-When that option is disabled, including include/acpi/ghes_cper.h pulls
-in those stubs and redeclares them without static, failing the build.
-When enabled, they are redundant and can be dropped, keeping only
-cxl_cper_post_prot_err() and cxl_cper_post_event().
+The driver enables 16-bit register access (TPS23881_REG_NBITACC), so
+tps23881_set_val() shifts the bit for channels 4 through 7 into bits 8..15
+of val.  Using i2c_smbus_read_byte_data() and i2c_smbus_write_byte_data()
+instead of the word accessors drops the upper byte, leaving the manual
+power policy disabled on ports mapped to channels 4 through 7.
+
+[1] https://sashiko.dev/#/bug/linux-200958a2-c64a-48bf-b1f6-1584a6f2b35d
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-topics-ahm=
-tib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com?part=3D18
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-feat_tps23=
+861-v1-0-7d8320369817@bootlin.com?part=3D6
