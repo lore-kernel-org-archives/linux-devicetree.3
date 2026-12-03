@@ -1,71 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269754;
-	b=Mf1mdoTlsE9uHcYbSoF5oia5SYgYw++vqRxOG/u/cuEZoCbmQouSg84/vqhPgAtZs3nb
-	 tjNucAVMMAQZTiXN1/XGvdCCFlfFcsuKVTQqMrL+hwNeCldjg8PapKll0buEe/BKg2fIr
-	 1rPlWOSiYO4DEaqB4FcX+FDKBTNj2xjFxitfWlsX+uwt3jgWS2YsQgcI6teBJpRv+pkzx
-	 Fha4kDDXynBp5fwdCyXYEOQAhbD7I/ohL1lok0sz++kus86Y1yNfE3xwARMczW0o2OeFS
-	 LDSK6Kvugkb1+IYGwzKkwK0O3KISNvUaCUzSOO+ZwvHujkoKHONZZYV8RGyeK3g+DhQ==
+	t=1796269758;
+	b=bCPtrArW35RlG/Wtnt7q1gZzFey4x9+C4JnTn655cQeGZhzW9vKZMnI8mfg4p26++sKu
+	 zH18wCu0Q9mPdz/MP3KPhlZKsiY28mUt5ziNA8XRfYvfgyl/OUTtea3068q3yEcKyanjw
+	 M1rccA6Ou3glu0sCGkBJyx3aY5o4HY/4H6IJHAWpl274WjEYxdK8Th0oovLNWmnW3JyZA
+	 hSkHGUV8J6GW/PEYgIiglXUinJv6qHfVOUZc7QtbHieB5+nliybZjskAYrMOFDgE8054L
+	 keeb99QU7HJCLmYPKJnTlYVaJyDFFi7JHEe1KJZCWsDOy/aFRQSdPRHiRk9AejBHGEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269754;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269758;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=SyFXC6zIw5m0uc1udZyGZvD/bTdQosG9poNQRcfByAg=;
-	b=b9vxLGGDxB3qryG71rqaX3vnRyd4l/ZTLZE8EuOMwfjqj/M59Uxnb3cU37G35fBYJBJW
-	 m0Offl4gxv3qnbuss+s5d2749TUzEuzELGwrEEfZwdQ9YH4ztTGE/ADNsNviSgjA9ZKbq
-	 gWEkDdcJgMENUlXr2Md3yZNGYEYKR56132J44qeXvDa+RwOJ/PpAOmIk5hJZvBqJ82+xL
-	 DCPVWNf5+TFlcgpVdU9zrQNIYHOssebTjE3eif+apZqBJSScheBjTvlF+L/BFLcnC1WwV
-	 hNufBGEPzJL/BYzFSDeBroGnCNaVgC4ATdL+pMoesG6/JGKmE7BqpxvIVJ0KyAfn3CQ==
+	bh=lFEgtlQ/g5QpqxYmBeyFgsjfqHYK6hRzrU8WckJsLQQ=;
+	b=2u5JeiGJljK3JS/rRb1+Wndn8T6+mEzYa3Pi862RYjdlizOwRL7+1AoOC80ffwHAgTdn
+	 mVAXPUUs4en+pLjoOf85TV17LGPxuFF+DfvsQwG55Wv07TqGBSoXXFnEI5lqvw+fjDean
+	 ogB9oRn139WqCn1fSnQB5rqmXE4uWRAYgDETQXE8iHfAimyFWgQqTMJeEJ6kWa0tY/nKf
+	 9Piy3GLxIpr8QLu3ch1YQq5aPnGD5AfBtQg/c6BeQWPbidtHkdhxPlkcinqzSPGmqUymJ
+	 /60PkYheI+8le+u6DZQxCvsqjNMrC1s/yQFllkE1Yrrlxc3/wu1dG7302ig2cIBXM1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nzlema1Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmbV34e1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB3D606A6AD;
-	Thu,  3 Dec 2026 03:49:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 248B660A2620;
+	Thu,  3 Dec 2026 03:49:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nzlema1Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEE5E1F00923;
-	Thu,  3 Dec 2026 03:49:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmbV34e1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB8321F00924;
+	Thu,  3 Dec 2026 03:49:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269754;
-	bh=SyFXC6zIw5m0uc1udZyGZvD/bTdQosG9poNQRcfByAg=;
+	s=k20260515; t=1796269757;
+	bh=lFEgtlQ/g5QpqxYmBeyFgsjfqHYK6hRzrU8WckJsLQQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Nzlema1Z4CD71u60gVFebopIer3lNL2Mi/QlSBXR42uAtnBsQwaZS+94xE8iZAUVc
-	 AT/enqJkEnQUtL0aTLhnHSN0TagsfJD9mRGVeas18AvMtmuP/n4+aJWG687/1cSFAO
-	 lDLKiKxFkF/hFGCIO3Uj+YPm0JmMOY3Z2EJYW+4ZKI91kkLmaYKnzsEKgLQgUo7kkP
-	 bt07QnCgNxddp4rZpNkiq8WpVAdK70SbTAu/7XcrtEpBZyB4uBzuAuQYVsfdn21n/L
-	 i10n6ZECXuVXMMM4/4f/BwEeFoDce5FSW/RQfthRJDgwgG3glZElQKRL0Dvk6ZWWfK
-	 ZnQMPBltdRQVg==
+	b=GmbV34e1UiI3iCGBLtpZUyfJT+fZU7ZhLaYx4sA4gLWnLSvj9eydtk2Z8M8SXPW0w
+	 W3WDbSGLShFdgtD4JjHSOz/jbtWAy1cZYVUFk/vbdctpNfPZ25qWiRY0MokkbZjSJk
+	 FbA1XK6CU6gObnUtm5FcTL8OF8EAX2CWzmQ86qxPPux7f2KE55nJz4TXCrpwcBsq3m
+	 C1p8Ew4vQjtPnQtBaoKdnDcWhY4nZkifUeqjcY+1vZ39s81Fgopw+v9Jli/w33vWEu
+	 WDa5wjFhdfC+iATzgMpE/WymssUMxxinuu9txWMILFAuv4LsUDLuZuJf7XZdX92RTM
+	 ILncmf+MFHXTQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-	Imran Shaik <imran.shaik@oss.qualcomm.com>,
-	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+	Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+	Bharath Kumar <bkumar@qti.qualcomm.com>,
+	Chenna Kesava Raju <chennak@qti.qualcomm.com>,
 	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v3 0/2] clk: qcom: Add I2C and TSC clock support for Nord
-Date: Wed,  2 Dec 2026 21:48:42 -0600
-Message-ID: <179626972565.564856.8177977818665721841.b4-ty@b4>
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: maili: Add memory-region for audio PD
+Date: Wed,  2 Dec 2026 21:48:45 -0600
+Message-ID: <179626972558.564856.1444608531783241850.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261120-gcc_i2c_tsc_support-v3-0-e631872e670b@oss.qualcomm.com>
-References: <20261120-gcc_i2c_tsc_support-v3-0-e631872e670b@oss.qualcomm.com>
+In-Reply-To: <20261123-maili-audio-v1-1-7dc0152eb70f@oss.qualcomm.com>
+References: <20261123-maili-audio-v1-1-7dc0152eb70f@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -79,22 +71,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 20 Nov 2026 16:14:19 +0530, Taniya Das wrote:
-> The Nord SE GCC provides clocks and reset controls for its I2C slave and
-> TSC subsystem. The clock IDs for those resources are not currently
-> exported, preventing device-tree consumers from referencing them.
-> 
-> Add the binding IDs, then describe the I2C slave and TSC clocks, resets,
-> and TSC parent PLL in the Nord SE GCC driver.
-> 
-> [...]
+On Mon, 23 Nov 2026 11:13:36 +0530, Vinayak Katoch wrote:
+> Reserve memory region for audio PD dynamic loading and remote heap
+> requirements. Add the required VMID list for memory ownership
+> transfers.
 
 Applied, thanks!
 
-[1/2] dt-bindings: clock: qcom: Add I2C and TSC clocks for Nord
-      commit: acd27296c4322a6c8fd5ed60fefbb776d787ef88
-[2/2] clk: qcom: segcc-nord: Add I2C and TSC clock support
-      commit: 2c2061b3ca5e0e9551b40fceb95307e45a256199
+[1/1] arm64: dts: qcom: maili: Add memory-region for audio PD
+      commit: a9b65712c9edbe3afaecd1cc5dd551fe531298e3
 
 Best regards,
 -- 
