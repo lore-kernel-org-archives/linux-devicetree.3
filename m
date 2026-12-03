@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317020;
-	b=W10g7T+GUASdn3Jmi4TwbZ19P2oAjfoJeVm1iPXwPwVt16BfKaImFUKo6Qx3MDY7PaGt
-	 Mn9BqcbGbEeL8gusnpqL+MGTEW3lW5OunCqlvWN8wKFDifbbOQaeSbA4LwbQ+iCcqVGxq
-	 uA5uYxCq9OpInG2sq98VxH4IMLOmxg01ky1yY9pAzLcp00/VS/Hao9k+2STeugKHrtwsC
-	 Gh2+sulvrGViL5xagNGIn/A0ZVCsmn8fDgsAdcJ8cats0IHRhLGMf+po0HibhJP8POf1M
-	 r01cVgozg323WlzEUBVgUfDzuXw3CmeqExfZY2amDcondFAq0ZSLrmrBaN1kMopKfMg==
+	t=1796317022;
+	b=yNBTFTuOiE+nlgh8eZufZNiflbHE3ZwWPuaieoclQqA6YrA87UoBqzsPUBetLc3VW5yp
+	 i3ap1NK4cNKkw6C3nbFmGCW1PUt2tGPz9Vuqw5Yf6C3YW+rhOttD+fYdqOe/nyJ9AOQ1y
+	 w6AG6WpS5nB8af0cBZStqVW/2tPfttB+y5xYhtJU+s4yrObtucLP6QTSFf9/QF2f4otOJ
+	 AELNfP3SoCMOX9jv9mD99DCRLuWwfwalvRbdIyDvmUK4VPCzOhuxTD3J3BCFWn3vQyN14
+	 syERoQhFxNUGn5O34f8RJGwiQ4kruAqxh1QmuPPk2/4uE/7CMQPaAJQ0fHHhb+G1HAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317022;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oaLF5qIGw2nyY3NabfPF5nK44+ZydS+4SbcKbcg9WWs=;
-	b=wN3HBTCvlTQAESiGQynXmY/Zo5q1oZ12b0MzxrsdiVvsnHNG+e+sYlvMOr+uElpQt1W2
-	 VdgErjMyiO5ocCK+p7PIkNNhiZ7VD6xgv6lEQkXh/jYE8stYy3I2Hn2BXelNa1mvBr6tA
-	 Favdev1LsJCk9ySnVFr6yQvo8Vv8eVOIjvX2FSmZNrNAJ6eaF8Z1D2xsmekol96nOk3q8
-	 oPFlLFkGJT+vHMA86QSc08n5sseji8ljTuGSYKGpv61UA1NxouHvcgvoYEVHLalcguZrH
-	 OyI2qbFD7YdHtRfFqPqcA6USNnUUT4ZZ+Eok5Rg6hby9gHP2rFlORBPBDU0J/Sk2INg==
+	bh=Rixv3Y5x6DEIItJ2NkL8kKJrTv4zraD+ZduXZ4/lWho=;
+	b=EyQfJip4ZZa27/KXsUjIb9wE0Wxjx/rMCeOgkcthok7sIZjAxQ7ovZ/xr9xTv4FsEk6L
+	 xcPTabbr8fvaUVmPgjh8SZkjJFJ2Ey6yvV331dF1++1a9PLBIVt9nIAmz3hXO1JxgFrtf
+	 29C12LFpRgnPISP9PMcC04Uj6C63adfHxDBM5MLSNmNIAdzFfkYS26b6Djbn/SRewqpSp
+	 Z8HsNWte55snFk7BvLPmSDAt2iCU64W3KIU2oMdS6xK0wjwFjbwkCBL5kaF91k7yZrZZE
+	 k2isFDd8zIMSFHSg6FmcCavJXkI3rh6mbWDGoW4aNpQN0p56dMqRtjdgCGnjzvP1u6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=teslabs.com;
 	spf=fail smtp.mailfrom=teslabs.com;
-	dkim=pass header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Qbb6246J;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qjYoqBaz;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 116C4606A687
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:56:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 116C4606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06659606A683
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:57:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06659606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=teslabs.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=teslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Qbb6246J
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso95846f8f.0
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 08:56:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qjYoqBaz
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso45504f8f.3
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 08:57:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=teslabs-com.20260707.gappssmtp.com; s=20260707; t=1796317018; x=1796921818; darn=vger.kernel.org;
+        d=teslabs-com.20260707.gappssmtp.com; s=20260707; t=1796317020; x=1796921820; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oaLF5qIGw2nyY3NabfPF5nK44+ZydS+4SbcKbcg9WWs=;
-        b=Qbb6246JikI7pDW7ydDu6oFRRk5zBuxeoK0S0xOGyXocjZGprkF1Cv5O3EnZABdnNh
-         ZOsHq5E2WBV96PJ1jGPoDo9hZwc0DoSs/pK84GPS/vaTFKtJi0JGT05V10czpherSzYK
-         uALrzWSFPRR0GWloe0b3Qexo56s5AWAaIOTO+qepDCo/nvfgpBgWFVIQNedXVuv/zrVo
-         7sb50jmH+iQ0ICTIuxOH0vfhbNJ/a9ImhG+wtCu43//kpBCqa2h7wHkI4m+OTgAYvggq
-         MpSW04+opd64PueFBbjbUOIyJQoHWCn7j2s5LYf1gsOK/f5sfrIAuNYM6bIrScxOnN2m
-         wQlA==
+        bh=Rixv3Y5x6DEIItJ2NkL8kKJrTv4zraD+ZduXZ4/lWho=;
+        b=qjYoqBazVr/2rpJw6+GeBsV7Ytd2Ir/QSam0trRhWX7Lmqw4TjUX1adCaZuFBkbhkY
+         jTJm1Lx4OhzviZifLknOL3pHtxm26OoAEjyTHmQSpMFm3mGRjbxAHK+jJYjkvUuLIsOP
+         FWSagUwms6mDdri8iEcUShY5k0PwCt6Myv2f1aF/x6xq6Uj5AdZOlDDRTDVMQ2E2HsyF
+         Ewi8BLeTqj3zitad0dcnCWJN4vo8N3BnjFpRIqOGgysP0xp2IxVHxfh75f5ZDqhpWQBr
+         K0bhSRfZpVMq2Z9bSyKYI/CydKrzVLdqKcRlbOB5ITbtm4fRmzQGkRYnCZ2Y0N5MP5o8
+         EDyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796317018; x=1796921818;
+        d=1e100.net; s=20260707; t=1796317020; x=1796921820;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oaLF5qIGw2nyY3NabfPF5nK44+ZydS+4SbcKbcg9WWs=;
-        b=CtmKtKrSlAKOaQUlWrDEGvfjel9/mOty+nSDfXRC1Eo5wPPVA7PwKVhmhbKL6aI4jI
-         fevYvI2bjwEskhZkLvWJSTSslm8A2p6nRKHWU+69Cn5oPzNo2ABBXnNRhRTN3p9PwgVR
-         Lm37gV0aJnwiYK/HNCw2Oe4cw0xcBtbtCTIxLN+iTFM5liBvQV22S8RvaBjO6Hz5jJ0L
-         gjzeuN17Fn7hdvKsywl6GCsYnQfpLorDHCYT1FlUV7CXGbc+ZLkxxah7XEkXDau0P1TH
-         jnKh0c6je/GKNaDuZgUdy1Pu8fANDfWBDynh8fq3f6fsrGqo74nACNlyKF/48n2u0DXc
-         f81A==
-X-Forwarded-Encrypted: i=1; AL+hErG8xh/6uwVzSqZssFEjWH9FP8Q1ioB1sDQAoHrOao3BVbYkc03bv0WQahfW1Qc+jMIM2b22JmrVJXt+@vger.kernel.org
-X-Gm-Message-State: APuU4Z9i9NUtWp+Hy8yPF8IxfaLhUiidV08ToHd6mH/IJndlGByiWtH5
-	/2DfHBe8SfUnC36RJHPiTcTEqQyeTstv+gD8RxTvyfjFylIFgwk1WRpdRAVaYaY8TIc=
-X-Gm-Gg: AZFdTZf3K6b9gmZS3zAVoe4kaxr3g83ylHSvXOFOfJlb5v+GL7r4w1Qj7JfqMLyZGU/
-	UmJKy1MxHRr0VW1iAHVEsGjudH4nfo4cOd38iOmFbW3D2iFQlEb9kkQn3TH9bBl4pWh/tcS9jZx
-	2BKzEG/3oF8SLVK0ckXkWAaQcHOdqT/KnMeyBir+VqsCAYj7dbiI8rMEil1qGYtZ9+rLZp2XP5+
-	qHgE9JxOkYUf5vJBl65wLWW3xOrdxei6egCoEldBbQt5H3D/L7yyVQURu7dMBMvcbSD80HyNilW
-	z8hcp7P/p6VwJE0Sp4qvDafKfT/45CDUFw3qHXCg0jMRKTr3mkLH7kaD3yR42IiwbOLAfYsEZVm
-	BWoJvbQluQ1C2+HQU2Oz45rRjXAo83RhTJavga1qbGky9tvjhp8VTqHpSn2nFqy6gbD6s6LKsYG
-	DsOq+o30R2//ynNtRqYYCPVzwqo6yUbM2lLsk9vd0lds0DCCsh0BqfcP4mUcocN1YHt6Nq//lGy
-	e6Pzuom+HgRQzU65YQr+GI8LVB+bqOlUGnekF2HCt8cjPugB0yTPbl8l7PYNDkmLEcop22mwEx6
-	97TjyDzCgMdV2sGTWbl1st/JJiMfwcBxOtImp6rs/MD1Zr/rNdovJ1O++O0DHdrrDZuBEGmUZG0
-	a45k/7CTrjjx731dyuHe6b1epRFjxtW6O
-X-Received: by 2002:a05:600c:5306:b0:4a2:5ca:767f with SMTP id 5b1f17b1804b1-4bb887c9af4mr801549625e9.4.1796317018597;
-        Thu, 03 Dec 2026 08:56:58 -0800 (PST)
+        bh=Rixv3Y5x6DEIItJ2NkL8kKJrTv4zraD+ZduXZ4/lWho=;
+        b=Q9qU9WTb7KeGcYmbpDDv6gqTk2iAWMMXVS8kWCoICL30JC3rw5Xoiq/YuanMS3Azlt
+         Mrk8DELcGoKuexm3Bzej3E/lpDBNixUjxECXNwTysWH5w6x2ayQdOm6RCp+mYunNwCPm
+         UT7DgnSBjkCI4FJL8IRU9XYI4Kqy3yD9FijwWmbOkhKYaBOZZw7T2APosjCjbu7ihbXn
+         l/CEus+6hs8b+ZCoFP3WG7OOm0WTFfQibywugnc7LjQeoH8Tut0UQAl/9XnwqFURpElp
+         t+eVFumwki7WVl175VsxSq2EKCwzvsVaL2MpcQdylieO5ga5sIciFS4GC/d3KhE0z+o4
+         3SDQ==
+X-Forwarded-Encrypted: i=1; AL+hErFz8yCvu219s2AyHjPYHCBdM4BDEziBWhJX8tN5MGsiM7/YjqpSvfSW/iiljuxLST1c/d1IJXXG5F4V@vger.kernel.org
+X-Gm-Message-State: APuU4Z/dPnNtRVxV/UUv2M8QfL05J2iN1QQi0kjtLbeQnfphWW303q3k
+	GmBDT18GgcVMZe+uiYDi3d4xYCiCUPnjfE73iQVa3+kN8OiXoikob9u+uDVMfWvEw7w=
+X-Gm-Gg: AZFdTZfzjE47pSiy1SUF5QsIeFcKHqtVHCds2GbVEr8rdKp3EXt+qf89YpdM47eRdfL
+	fFFcjuqhVdOgLZjeTe2AtDYMtETUxv7DMKTn6GYXxNomQQxNoP0QtkvqrhuS4k3KgiYF4SeZbi3
+	BZwfsB+urHsfjZgx6qbd/4g4AG89DPLaDhgqbb7FtO2/6kMUXHIv32AqurT4lDzO0yBO3FdkfOV
+	fnC9AIRmW0Epe2yDEbAop50l5pP9WsQ45UKN85yi6Vueh9cv6FAhF3UqkwzyLwt3iGTCVI4cvHA
+	Vh0Otrb+hcat+wyIjHXm5vcq+ND89OUtkIIm19pHgE9vbMfsDKHQ6zYTW5+ktvtgKJShqQu+RgO
+	ysPmES3f3SwxZjBxxkHhIZtd51yVTNfIs9lHrJQCHqCh5Xsvv12BuO1vQj8jaZWJq7HDc4EqP12
+	MOd2hBNu/KBIizdflkJwphJ2cEJE9zTysAklhSmPsuGSP2pp3D8EVkwMDNHNIwCPVOGvFCNAjey
+	3HSISIb9lV/Ag2D4zxEt2XH+wSrJXsSQDnPaUscaxk3wGCpnf4IJ4GGObUuMNG43pPjWGA9QlRi
+	GvCZFjkmiBWDhPxi5FdH2RY99GKwikwVs3+PkdtNbIUyl3Z8RjEejYUI7qcBxdjtBSgMbB3PUNy
+	84jtp8VIs1Rg=
+X-Received: by 2002:a05:600c:1993:b0:4bb:8711:fcb9 with SMTP id 5b1f17b1804b1-4bb88941bcemr833612665e9.33.1796317020559;
+        Thu, 03 Dec 2026 08:57:00 -0800 (PST)
 Received: from localhost.localdomain ([139.47.121.129])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbdff50723sm135425405e9.0.2026.12.03.08.56.57
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbdff50723sm135425405e9.0.2026.12.03.08.56.59
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 08:56:58 -0800 (PST)
+        Thu, 03 Dec 2026 08:57:00 -0800 (PST)
 From: Gerard Marull-Paretas <gerard@teslabs.com>
 To: jic23@kernel.org,
 	robh@kernel.org,
@@ -92,9 +92,9 @@ Cc: dlechner@baylibre.com,
 	linux-iio@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 2/4] iio: magnetometer: mmc5633: Reference the datasheet for the SET/RESET wait
-Date: Thu,  3 Dec 2026 17:56:52 +0100
-Message-ID: <20261203165654.54866-3-gerard@teslabs.com>
+Subject: [PATCH v6 4/4] iio: magnetometer: mmc5633: Add mount matrix support
+Date: Thu,  3 Dec 2026 17:56:54 +0100
+Message-ID: <20261203165654.54866-5-gerard@teslabs.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261203165654.54866-1-gerard@teslabs.com>
 References: <20261203165654.54866-1-gerard@teslabs.com>
@@ -109,45 +109,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The 1 ms wait after a SET or RESET is tSR in the Operating Timing Diagram
-section of both datasheets. Describe it where it is defined, with the
-revision and page of each datasheet, in place of the comment at its use
-that pointed at the datasheet without either.
+Read the mount matrix from the firmware and expose it, so that user
+space can account for how the sensor is oriented on the board.
 
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Signed-off-by: Gerard Marull-Paretas <gerard@teslabs.com>
 ---
- drivers/iio/magnetometer/mmc5633.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/iio/magnetometer/mmc5633.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/drivers/iio/magnetometer/mmc5633.c b/drivers/iio/magnetometer/mmc5633.c
-index b651f01e1b5d..8142ba741ddc 100644
+index 08bebc8eb5f6..26c99db1a13a 100644
 --- a/drivers/iio/magnetometer/mmc5633.c
 +++ b/drivers/iio/magnetometer/mmc5633.c
-@@ -63,6 +63,12 @@
+@@ -95,6 +95,7 @@ struct mmc5633_data {
+ 	struct regmap *regmap;
+ 	struct i3c_device *i3cdev;
+ 	struct mutex mutex; /* protect to finish one whole measurement */
++	struct iio_mount_matrix orientation;
+ };
  
- #define MMC5633_CTRL1_BW_MASK		GENMASK(1, 0)
+ static int mmc5633_samp_freq[][2] = {
+@@ -104,6 +105,20 @@ static int mmc5633_samp_freq[][2] = {
+ 	{ 6, 600000 },
+ };
  
-+/*
-+ * tSR, minimum time between SET or RESET and other operations, per
-+ * Operating Timing Diagram section in
-+ * - MMC5603NJ datasheet (Rev. B, page 15)
-+ * - MMC5633NJL datasheet (Rev. A, page 23)
-+ */
- #define MMC5633_WAIT_SET_RESET_US	(1 * USEC_PER_MSEC)
++static const struct iio_mount_matrix *
++mmc5633_get_mount_matrix(const struct iio_dev *indio_dev,
++			 const struct iio_chan_spec *chan)
++{
++	struct mmc5633_data *data = iio_priv(indio_dev);
++
++	return &data->orientation;
++}
++
++static const struct iio_chan_spec_ext_info mmc5633_ext_info[] = {
++	IIO_MOUNT_MATRIX(IIO_SHARED_BY_DIR, mmc5633_get_mount_matrix),
++	{ }
++};
++
+ #define MMC5633_CHANNEL(_axis) { \
+ 	.type = IIO_MAGN, \
+ 	.modified = 1, \
+@@ -112,6 +127,7 @@ static int mmc5633_samp_freq[][2] = {
+ 	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW), \
+ 	.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SAMP_FREQ) | \
+ 				    BIT(IIO_CHAN_INFO_SCALE), \
++	.ext_info = mmc5633_ext_info, \
+ }
  
- #define MMC5633_HDR_CTRL0_MEAS_M	0x01
-@@ -144,10 +150,6 @@ static int mmc5633_init(struct mmc5633_data *data)
+ static const struct iio_chan_spec mmc5633_channels[] = {
+@@ -482,6 +498,10 @@ static int mmc5633_common_probe(struct regmap *regmap, char *name,
  	if (ret)
  		return ret;
  
--	/*
--	 * Minimum time interval between SET or RESET to other operations is
--	 * 1ms according to Operating Timing Diagram in datasheet.
--	 */
- 	fsleep(MMC5633_WAIT_SET_RESET_US);
- 
- 	ret = regmap_write(data->regmap, MMC5633_REG_CTRL0, MMC5633_CTRL0_RESET);
++	ret = iio_read_mount_matrix(dev, &data->orientation);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to read mount matrix\n");
++
+ 	ret = devm_regulator_get_enable(dev, "vdd");
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to enable VDD regulator\n");
 -- 
 2.45.2
 
