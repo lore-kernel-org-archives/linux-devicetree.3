@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328675;
-	b=mK8MoHLpgbVYCPQM/SaJ4LaCXUc6Hdq/+pK9WnqjYVTyBDbGzmDR84nRnhHKsnLpK8Ba
-	 9y5/Ef3p0TiJQN+/h8s5+ruQEiRW3yl3GI/x/CmTJUESRTxeAVT1fmWJA+braBP9HrYEG
-	 /+11cTIT7aLZcoMA/hX9OmE/XK2v0h+iTFeM/KXXWZIdSkc+iqJNOUCHfpEjqdYqoEzcn
-	 Z/xe1WJWkFhPcvBHvi+lUNO+K0mlUEERaaGgvkZXB8soH6ff5DZJ7wZgbID+X+DDwtT3X
-	 +084XIo15Ri0QOXG9TDhyQe/UfNLt7bTQ7Lsp13eZtAA+LCIpIX4mlvK8ySW/vuGzkA==
+	t=1796329099;
+	b=HaSYPEDjjTfGURgqyGCwI1QWhS16aXRH5DBFRQCVxqygCJuScFeRXf0nOS23jidwhsGi
+	 Bcalj/uEhzn/alvkaePscqTSsdHbZozi4DdNHYtob0qAQAuDM9I1uV0MteG7B2tKgGsbL
+	 hw47GBO6UZa8H5ObDyhaTG1ejSecMt13UNxK8lj/NAoXVQ29KpWIPzH7ntnhbLzbJ4fHU
+	 3B+fnSKrM4QDsz+zkHSM6dKOJvOxs31urqfPSzxLPxhbrunlmXyEEF3Px85cKLCIe1WOZ
+	 DwfAswp6PMhxAT3ZhPPN51niCm+YrbLr5qLBGWjb2m/o7rtMpPUzP+9Bv9Y3yHsuWIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328675;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=EaJSsIf/ySfr8MEEbgxsX623zDw/lR7zgrPhs76oeW0=;
-	b=00lqrO33p1zB66EZAmGGo6XgAzrVnzjMSDPHRcU18EzQEK+WS0Kg4zipcRLT0WyBa1PX
-	 JsASvs4wJEc5meyZBc7VIMWp8xG/NmVBumpHixKeaU7kI3sVjdS8SQ0sivTLkUsK1JkCc
-	 hzJctvXw0ai4fWaL4dYphhzXRo+2aq+igqmsXIP7RnpeOhhM5cNNIc+6C8cysMNpXKao+
-	 hroyFS3nyPV4Ca6wGxYkLG8CFNFWb3FfI3Y7RK+Rs2iL+S+PN25KJBuCHNU/4IQ9EiOZX
-	 /Nh/Cua20aRFDDLYw7jh5dmuMKXU9ccCt04oNh8dL7lymUwid4sxu8F7i2413fh6m8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329099;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ApSxbJ3Y1yueRbn1zIDLhbZFiuHBz/aQJKoZJ+F8vkI=;
+	b=WuV2pCfZpe5/ir2ox4+hyv1hbhhG6V9CqCodKE8a90IhZohXjX+JUMr1ZRqHcNrQjD9j
+	 nE2I7iBzerQEbO2Zm1oANMiv3nKCgdokeEgQSd0AB/P17jY3UFNJsnToOiKnTnvFB5KF1
+	 xfmKS5//FUgxqpGRwHdHGQa8jMe3Hx59Y1qHsYMS+jJckJ3OqrLmDMvN79I5SDTseYQr8
+	 4Sf3cm+VZrNcAVqb3zPvSsN2fe8lIELhl/5H/m/a1r1umek18AdxgjraZef+5WxXaxUSF
+	 WjgezgT4JYL1JuX2/cNzAo+kigXCYwxTZBTvbRglcUC5wMq2IvtuZFjUvQ/1AsXL3jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNXtaBST;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K2NyDdYx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8389C606A322;
-	Thu,  3 Dec 2026 20:11:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A471606A334;
+	Thu,  3 Dec 2026 20:18:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNXtaBST
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC0D31F00936;
-	Thu,  3 Dec 2026 20:11:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K2NyDdYx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B5D1F000CE;
+	Thu,  3 Dec 2026 20:18:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328674;
-	bh=EaJSsIf/ySfr8MEEbgxsX623zDw/lR7zgrPhs76oeW0=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=NNXtaBSTbKHc4P4fadA7OsCFFiPhyBtj8Buu2Qgz7PKy7ZjGreztQpU3LEHzpjX0+
-	 PXO6NdydYlFAqED2zc6d9w2RBBHcSXZfLiLsxEeFJdER2s04z/bfUR6OWLi7CQBe4s
-	 lsWZ4DqBFgrNdFYD2HGtfGGqukNfZNuaiD3rS9h1qbKUVX/xxOVVQBpwoqI9XoTykb
-	 QnpR9Wa50uyZA95qVfHfkJp4Y+/ZpO14UkweNffO2/8/YXyCpInmFR+sHhyhr8COKJ
-	 XzVV+MnPwmFTi03USJ2V6KozCFOMK8hTxhHsmfJiUKMt6Tc+z6skePHRkaLNMFHj3q
-	 8B6ka2blqwhmw==
-From: Mark Brown <broonie@kernel.org>
-To: David Rhodes <david.rhodes@cirrus.com>, 
- Richard Fitzgerald <rf@opensource.cirrus.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Ricardo Rivera-Matos <rriveram@opensource.cirrus.com>
-Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261118-bpe-dt-cleanup-v1-1-a242f0cd0e8f@opensource.cirrus.com>
-References: <20261118-bpe-dt-cleanup-v1-1-a242f0cd0e8f@opensource.cirrus.com>
-Subject: Re: [PATCH] ASoC: dt-bindings: cs35l45: Tidy up BPE changes
-Message-Id: <179631039909.72655.1943496483260559529.b4-ty@b4>
-Date: Thu, 03 Dec 2026 15:06:39 +0000
+	s=k20260515; t=1796329098;
+	bh=ApSxbJ3Y1yueRbn1zIDLhbZFiuHBz/aQJKoZJ+F8vkI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=K2NyDdYx9S+iO4j6Fg9NJ7R81gCn+rKXqmKgAMlm5pH8TlauwBESZx95qnoKwCjmW
+	 6jJhIEHSV9/MacMWCBfWYbvIwbUfqn03UJlPeU65OaehuJG2c3ouu5KBabZAY53LbK
+	 3kAFjseG0VTEVCuNpWjj17B9jEYDNtPX+uAaFeRqgp/LiD4FUzrwBkpCqx+zvAwE2k
+	 qQ9GCWCqFKNsYK/KCGR0VlcazqyT6Saoh3ibQ9DgvpogIU+MnzokqflPgdrONi+/ut
+	 AafwZ6Tgw9ftddcrboz0Nm2pnViERCD2QNxoA/yBlr+fTs8e2C24F/jq8NTY5PhbVF
+	 MZowQHcKk7fdA==
+Message-ID: <sashiko-outbox-248615@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/4] dt-bindings: toshiba: introduce
+ toshiba,tc9564-clock.yaml
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alex Elder" <elder@riscstar.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203200948.1595470-2-elder@riscstar.com>
+References: <20261203200948.1595470-1-elder@riscstar.com>
+ <20261203200948.1595470-2-elder@riscstar.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 20:18:18 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,47 +60,45 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1120; i=broonie@kernel.org;
- h=from:subject:message-id; bh=VLlbRc9RqeA9cp+a+bFsAVzmVoqCTe4McHdfntlTWL4=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFz9yxrX593vn3ullCHlvUgh8t9Gl0EDXPatl88rQia
- 6hf4OG4jlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzkkigjw+wQzj0ZUc1Zodff
- zD2xc8V7plJ7uQns5o67Ra5q/dko/JLhf0X/CqYZbQ0GZtaz/2042utsdfeyaHSZj8RhO+VOv69
- xbAA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 18 Nov 2026 10:31:23 -0600, Ricardo Rivera-Matos wrote:
-> ASoC: dt-bindings: cs35l45: Tidy up BPE changes
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: clock: stale critical clock claim in
+  toshiba,tc9564-clock.yaml
+--
 
-Applied to
+commit 4d0e4fae8599dbb4b32f9fb34cb179cf3508509a
+Author: Alex Elder <elder@kernel.org>
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+dt-bindings: toshiba: introduce toshiba,tc9564-clock.yaml
 
-Thanks!
+This commit adds the Device Tree binding schema, clock and reset ID
+headers, and MAINTAINERS entries for the Toshiba TC9564 clock and reset
+controller.
 
-[1/1] ASoC: dt-bindings: cs35l45: Tidy up BPE changes
-      https://git.kernel.org/broonie/sound/c/4eff51876525
+> diff --git a/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock=
+.yaml b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+> new file mode 100644
+> index 0000000000000..2217eaea05e21
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+[ ... ]
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+> +  The clock controller exposes a set of simple gated clocks, which are
+> +  controlled by two registers.  Each is derived from one of the internal
+> +  fixed-rate clocks.  A total of 21 gated clocks are implemented within
+> +  the chip, but support for enabling and disabling only a subset of them
+> +  is provided at this time.  Two clocks (I2C and PCIE) are marked critic=
+al
+> +  to make it clear that they should never be disabled.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+[Severity: Low]
+Should this last sentence about the I2C and PCIE clocks be removed or
+reworded?  After the v5 update, neither this schema nor
+include/dt-bindings/clock/toshiba,tc9564.h marks TC9564_CLK_I2C or
+TC9564_CLK_PCIE that way anymore, leaving the description stale.
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203200948.1595=
+470-1-elder@riscstar.com?part=3D1
