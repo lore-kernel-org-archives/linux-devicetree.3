@@ -1,98 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796291559;
-	b=bAQWv2eDX0maQdeIJ8jYV/+CDQ8z6Y21co0IkY8t7PaX3hEWvlQ8SR7nK41FbIdM7sFM
-	 yBP/QgLRFR1PwsMGwgsYOkmZTKb68R4Kn8jizyuByZRp87jO+Xd9XI0SGaExSaow1sB7u
-	 XsTp7a0f5e0rGsWNoem9iDlgi/4YFQUXdKX4utnwXpEKpgO6zJjpVcbhs7kGQlAy0FSia
-	 fPfOi+BC8qKLFU3UFGkBF7rYUyc8GBUzOtUGkIdiBzHa36nVCbCCXCvX21YgQrrVpQMq0
-	 C2maJLDqT82Ejfg46oAxawtHX0HsBt7k5rjh03/QKTFPvKVkDGGK+vkbfsl4jmC6QfQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291559;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kZT9RBUtgNcw5MbBACnD2Cl4lr8tfh6GYgkMcsC7DmI=;
-	b=YM53US3GarrWW4SMQSAzLo4LOZ89DfHZLICeE9Vp6DlcLPwBtvAIQo52BTTdfNlfhESB
-	 dSt/IqtAxjI+M80ggV809vvTbG7zKFH5MVzHgdG/xyVK5a16R4hhiMs8p4+CtEJ7/eVS/
-	 6cpBnczycXUC9roZsGhWdkBDo5VtyCzjFw3nh8paatyoLMDqwvGSSN8PSW7oWbI/cPfRg
-	 0+9eQl+hduG/SbHYYl/ptn3zEhdVvApAF1zUajfowLoSWRMlUprV3kWotRaU+wNZSkeP1
-	 0eov/MDgIJ895ZhY2OV1/sc3gdp6x+gxHh26TQBI7ZbhijQgVjuUyZcxJkWouPoHqOQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PkXavs0U;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.53
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010053.outbound.protection.outlook.com [52.101.46.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796291892;
+	b=y+DCBF5bXsIBX1lk124hwzjCRWr/lPWSMmN7gFqS2O6kU45aSqKgAuI80osSRSfN7Ty4
+	 PTBxr4/7vygUJsmdQZL7u1WEqsQnmOLOdl39cxVZvIbIhG7xzHK2W9w/kw4K13freABOT
+	 C101jBJn5DaDP7cxW/QKndXTsUfpI44qmQQWeKTO2EN9wG+5qWMDscYvv0p+xOktUvidt
+	 A5ZuoAtMUskfc8aqkBYJyswPkAc0XGAeHKRMRoi/Sv2lnmVpfe39/ly42TbB2LZAA/+WK
+	 MRvK2bY7OplCEJdMD4vsbl5mWrSS0s8PVrIwdgc5XVp5K+CWVFmHjozY2tvWd29TZ4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291892;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=4Hgk0xVJf/ZSVk9IlQPzjfXFpGbnCzbkD9iW7g4VZrk=;
+	b=XbI7Z0YxRoV5BsBSAGM6684Heo2zNWqd3B7FEjssIuDQtHckCK8rGi7F5CKUBOI7cujO
+	 TLODePxEbiqZ2gHvP6fEBzPcrcdoGrai8025Nsnu0rAFNu9lY50bvVNIWiIYnHTzO3w6e
+	 j8AlS/jFd5387K/T61zNL+e4MjG4ZCxMppphHTX99+ghvOfFI5YlCfMntxOi2T/io1MRp
+	 KTHbv+Ul5QHoxAs33DNi7mCBnIK+9wyJYl5YZaCax7lu98AkdGHHwbj5z7ssafsqPCRqk
+	 KCaAOQevRH0hMDkreuex0U64jCLZnThj8HoaCJj2f9NMxVdP/dGUlZGSdnuYHsvBqfw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXgsjmp3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDE2606A32C;
-	Thu,  3 Dec 2026 09:52:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFDE2606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49FB4606A32C;
+	Thu,  3 Dec 2026 09:58:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PkXavs0U
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vShez8OJo7jE4+78WL/WLBhSGNnBthgFpAei+USxzzA6clzMUDaoamzynIvGQ6QmsDmJVXsL8TNV7uCrZX4OpxzUbsA/1eZ5mQUG42B5pUGauyQfpEiROTWhbfYb9rG4sIIxlLRebDFDCeVQBEFAWSmHD8mtdHUw7zzI5AywFPlcSDGtf1YbsmNJDfkOgXypORDxe69AG+fwuYNqxOCvT8EQ1iH7llqbdYhMy1A3TLYoJl5bspWQm90tR7YgHvrEDV/xoBrW/qGzh0NerMYFsOFG3n8bLgZFxwvpOX5EiSO1sRvHQdQ/XFhBedTKaTws723+dX0sihFw6OdHDlWHUA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kZT9RBUtgNcw5MbBACnD2Cl4lr8tfh6GYgkMcsC7DmI=;
- b=Vhu/pP92nAosUoxJofpSA5reM8dmFiBxEUhZ0qrTf89sPRUVW0/MLG3ft5/sgxJPQeQHOvCr6cL7xWR8VVVx6gFwuFTP+KXCeVtaoqYYbbILz575uX71Jjk+Zua0OgOb3MtotLvvBWs+TQyfZzY6g0o2Nwt5SoipxAo8O132en5HeZHOvoAmm/uIP/Iv0ar/2IUOJwPSub1BDn1Btb6vDu1zAXiLg7pzsodB2BDnkuhAjAzkAvj2MzNnP8sAnAInp2ti/2KVAexEmCNkVeabwXwtO/Z+u2qkqAYYCo09f9/B3yiU+za08qjRKFR2agKtflQXNpZ+LSWCRPFVzYp4xQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kZT9RBUtgNcw5MbBACnD2Cl4lr8tfh6GYgkMcsC7DmI=;
- b=PkXavs0Uqfydtgp51yqbVHCRzerB2McSg4YWZSDS4qW8aoP+pn78OTqwz/EZ8lo19oAtP303myuVohopxyokS1p4dEQyQESZiv71s57C/M6LpNL/QUqIOXwE59WQexevE7pA+vFExPyKE/J8gLGxdZTLphPQ1w1ueL3W8KtsuesGq+LXd2nI0k+QbvvRpfTWsPZwkVWpYSqkDbzaKsrwZ+TJqsh6Xvf6vcMTDR4XI1f8LB9ONf/788ClbUrnpNS4U0jy9iY5LlkXtCP8fQfE7ALFKfH4filzy6zfw/kpM6nEn4JYERQ//afVYFUNWnIE9YtXSMtib22GSqhjTcZAmA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH8PR12MB7110.namprd12.prod.outlook.com (2603:10b6:510:22e::11)
- by LV8PR12MB9406.namprd12.prod.outlook.com (2603:10b6:408:20b::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 09:52:33 +0000
-Received: from PH8PR12MB7110.namprd12.prod.outlook.com
- ([fe80::736a:e1be:ec64:5740]) by PH8PR12MB7110.namprd12.prod.outlook.com
- ([fe80::736a:e1be:ec64:5740%6]) with mapi id 15.21.0662.004; Thu, 3 Dec 2026
- 09:52:33 +0000
-Message-ID: <303587c6-f2c1-4e38-882a-1299de64f92c@nvidia.com>
-Date: Thu, 3 Dec 2026 09:52:27 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/3] Add Tegra268 pinmux support
-To: Prateek Agarwal <praagarwal@nvidia.com>, Linus Walleij
- <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Thierry Reding <thierry.reding@kernel.org>
-Cc: Prathamesh Shete <pshete@nvidia.com>, linux-gpio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-tegra@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261119065249.2425224-1-praagarwal@nvidia.com>
-From: Jon Hunter <jonathanh@nvidia.com>
-Content-Language: en-US
-In-Reply-To: <20261119065249.2425224-1-praagarwal@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0406.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:d0::11) To PH8PR12MB7110.namprd12.prod.outlook.com
- (2603:10b6:510:22e::11)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXgsjmp3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 370911F000C1;
+	Thu,  3 Dec 2026 09:58:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796291891;
+	bh=4Hgk0xVJf/ZSVk9IlQPzjfXFpGbnCzbkD9iW7g4VZrk=;
+	h=From:Subject:Date:To:Cc;
+	b=cXgsjmp3rSIjow148xqoTYTY1NGdex8h+FWjw6/Iy+NZG1WLLZ9NFvknRLG6UrNSu
+	 0T+OWa1xBF2r/qycBAlhBmA09YyELsyatgcWfuXorDmDN0zRr+OZsjvnXDWoWYqZqj
+	 evKFteOLgsk8CMt80ZJgRTqP+nRFEyLtvd78eczsrCAWtKuMQTKueaiPW+XJfay327
+	 NCwRfHjdao8u95haL1KgtU86LM10rilVzq3CNDrM9124QueQ0kxMLHd1jvJ7iJ5Pl4
+	 ttWUmm6UqxUhYq4drZNbvWnCo9fkDlDYAh9Tj4tFkn6Zolrj1hxR7RKabuxM3//6xB
+	 n6jpSKKvpf6jQ==
+From: Drew Fustini <fustini@kernel.org>
+Subject: [PATCH v13 0/5] riscv: Add initial CBQRI resctrl support
+Date: Thu, 03 Dec 2026 01:57:01 -0800
+Message-Id: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,114 +53,498 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH8PR12MB7110:EE_|LV8PR12MB9406:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5928f151-bd99-42b2-e7d3-08df51232725
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|10070799003|366016|376014|1800799024|11063799006|6133799003|22082099003|18002099003|261022105027099003|10067099003|56012099006|261026121527099003|261102123227099003|261021121427099003|261026140227099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	h1ZnFl57wCpk3GyU/PHSwQknd8gucWgMwecr13agGcrdadWP+RrY7/7zujANXsmtTPaOlo9SVsiUVwrccGXoqLfbkA4qGvQG3wAcRHKRo23LcbvN6eQbq/smkC+EJlGqcUFK1HsDR8sQSEj3QjorZK5dSC97tE8DxZgKtiI2Ywe9rPbN5XkMIiFSXu5CO5KD7ItBDmgji6T0UvyiLATsGhOamChhsnxa4iEL/QbZvhk22a/AXoMwZlE4Zv3b6k7ATKbaudYZU8P2MjZjItqFkRqXdByvQxr1blrTYP4pA3MoKexIf5SKJsYBTLy/IkUCexYSkNK22/J/TyUnGoQoUE4vBg4gWChkbUYBUmc6OBABFg6KVwXK7otuY2oqM8jfxquaKqZqlOChO8M3FvelQG4EogonPHkWjs0F2PZAEJ0HEUAbfoPZyIquDmRkhmjz0WvKTM3OZ1buOAB0ID1eSL36npC0GL+2A0cQP9D5nxSIkxSQaUhGQ7nkan4OsQQBxRULN21JQI8hspXtl41aVOtfHEwjGRHV73KQ2a/aggdKRe4VqZMubCSn6jscRg4MOZ3lKdx1JObW/i3t/Vb0UMOCK30njWzHqAucMxkzzA05h/Vsz+aWdowq4OExuIFazoLQ6b71Kf9el1fbsvSIA1Au7HMu/zw5mO2NsUXhEXM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH8PR12MB7110.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(366016)(376014)(1800799024)(11063799006)(6133799003)(22082099003)(18002099003)(261022105027099003)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261021121427099003)(261026140227099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZFR2ZHRjY1FoenFEaEJyeERMaTROMnVCK2ZiV05hOE5POFFjVm1MZjJxWXpy?=
- =?utf-8?B?cTFXTWtYOGFMZVBtYzR0eCtGdnlCbTJIRmlOaWUxN0FJcllBWDZHeG1rZFBm?=
- =?utf-8?B?dGFxZ1N3L2Mvd1lRWHhYcVJEVDk3V2lpT2s3MjNwRmpPMHdHcmtlKzNMZnRv?=
- =?utf-8?B?SkJaaTJIREtaTU00NW9DWkpqRU9FV0sxZkdwRmdyeHo3S3l5RWl2Y0tUajhR?=
- =?utf-8?B?ZlI2Z3dtZXJYNjNLbUVWb1hWVGdaZWNSVTRyWWw4c204bEJWSytuN2FYOU1q?=
- =?utf-8?B?ZnZxZTk1LzdMZDkwVEM5YVBDZFBDVi9LVTFpMHJWKzQyWVVUUllOSzNZbXor?=
- =?utf-8?B?d2V2QStsOE1NV1oyS2Z1K2RCMU42eXNIMkJZanRta290Z3hiN0k1b08vTis2?=
- =?utf-8?B?NUU1U1FrZE1CbVFnNG9JMDZDakRRRGF0M1I0bXNYTEhuV3ZYd0xZS2J4R1dT?=
- =?utf-8?B?cHVoT0hHbWhGUm5QdUR3M2FHZm13SmMvWEhEdmdyQ01hamRxNnVmR1NnN2U0?=
- =?utf-8?B?QjV4NDZsU1pvUWFQczl0em9pVkZpTS9QMTdzQkdKb2pXRWVoOE1kdTRIcWQz?=
- =?utf-8?B?emZmMm5peDhKYnBZbzdSVk80K3JGdWhTSnVxL3Z2WDE5bkZEQWdMWGhST0U4?=
- =?utf-8?B?UkhPSlI4VkxzcGR5cGxCdFJmUW5UYnlLSW1YdXk3bnNZcFp0SnB6SDNRYTFO?=
- =?utf-8?B?blo3cU5JRHRrRzg4bDViblMrUHJuQy9MdFYyb1lZRnhZeW1jWVp5NnQzTEVS?=
- =?utf-8?B?UXlHY2d4OEg5cFdHNVZ3blhNYi9rZ0FkV0V2K2pKZmZaRlNoYnhYVEVVVlVF?=
- =?utf-8?B?V1JEMGZlRGVzU3RPVHEwM0VxZ1ZRSlZuRm1WMTllb0I5a0lKOW9uMVVPRUJY?=
- =?utf-8?B?TWFzdytMTWV0WThZN0ZoL3MyOThSQkFDV2U1eVNKKzY0clhhem5vcW1zSVJ2?=
- =?utf-8?B?YzkzWHIxTldvYWVpOUJHZjdnbXN2VmF4ZFJtazNYd1J5dEFmZjhSVWNwZGVK?=
- =?utf-8?B?clNJejNsem1TaVY0NHNIVGRVeU9acWFpRjVuSVNxSTBBaWgxWWE3M095eHda?=
- =?utf-8?B?ZFA2QUdBcEJhdG5mdnprSDBjK0tZM2pScFluMHc4b0FNVFczcHdXaG12UkNO?=
- =?utf-8?B?NjB0UitaUWZBQjhDN2o0dlZtbVNIZjgxaGpHZGxOUm9rVzVlQndTNS9KeHFi?=
- =?utf-8?B?NDluYVgrbzA4SzdNeFdBdDExTWRQRzZ2WUNJWmdsU0h5WUhQNUpwbUJZRFly?=
- =?utf-8?B?UVdKcU5SSDNtcG9DVnpMOU9kTEhRbEZjL2hERlVhYW5NWWp6ZVFvdkJCb05a?=
- =?utf-8?B?bFUwR2JoQjBhNnlwaHg4VGVNVWs0cTZtUTFGNUNzUkVKOXBTTlBJY2FaME9i?=
- =?utf-8?B?U1lCQlo4M1M3M2ZBTCs2Z0hDN1lVcXBpRExSdzUrZ01JTklSZXI1dERRNUE3?=
- =?utf-8?B?Z2JtM1F6c1lKUWZveE9rZG5aOTNXSGdyTGhLbE9nbzFTazRUVEE3Wm9zcmRF?=
- =?utf-8?B?RngxVzh2aW5rWjgyZ0hOVU91NHBESStMY1RVcUUvbWYvbExVUmRlcTJpUm9Z?=
- =?utf-8?B?U1grRXJHdG9Ncmw1WmdwTi9scGpFTEhFbGlvWXd0QnYvYjUvK2UyWFRwY1N1?=
- =?utf-8?B?NmdhMnZkeGpRZnBTK2dDdmhTeDdPYU56Z3hBN3dWdWFuOVFrbXZYalVSQ3B3?=
- =?utf-8?B?UzlnOW1WTG5XRDQzem15M09Fb3VVbFkvazZtOSs4L1k3czlONDZWbldlTlhD?=
- =?utf-8?B?V3lXTGxwTGEyMFdqcjNPU3B1V3Nhc2VzakQ1VDU0SGZUSUJ4SHZNVE9MTVpQ?=
- =?utf-8?B?WUp0dUMxSWl0YW95UDJ3TjBibXlPdEtyWXloUjZoQTdBTkZtUGJ3eVdCR1lS?=
- =?utf-8?B?emtwMk1GSU4xeGphT294OHFSbEZudGx0MmxtYnc5cm5SbmdXaEJYUmk4MXp1?=
- =?utf-8?B?Y1pQVWQ5cGp4QjE3M0dmbDJ1b1dIakJnNERheGlMWWZmNmdrU2NZbFRVbzEr?=
- =?utf-8?B?NFpWUyt0QmNTZ1pKZllKbjcwSS93OElWOXZTNFRpbnNCVExMK05yZVZHMlQ3?=
- =?utf-8?B?SG80ekgxQnpuamJDZGR4eHdGNjVqcURtbklRMmlVVUQ4SFVOZGd1N3oxU2J1?=
- =?utf-8?B?dHFCOC90ZEdPbkhFZ1RBSkNuWVNXTk5nQ0JVYUZXNnJBcjFvK0lFQ2gwbCsr?=
- =?utf-8?B?bWVpRTQ4d2NlNWtHQWtMYmR2Rko0UXlpS1llUE5CZ0FGUmtndkZncUgySFF5?=
- =?utf-8?B?OHFXaHRjN0xPWlBVSkxhOVVyL2xrR3hjblFqMFQ3UXpPZTJLWHJGSCtGeDdj?=
- =?utf-8?B?KzNLZWR3eWVKQ2U5TDNPcXRuaC9qOE9lcnN0a2VUZTNtWGgwWW5ramZVc1NJ?=
- =?utf-8?Q?BjSAmgNL5KIu7hzzA+ydEaTrnUri3O/SSKPkIX6UCRsoW?=
-X-MS-Exchange-AntiSpam-MessageData-1: P7DgnpEqsPSugA==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5928f151-bd99-42b2-e7d3-08df51232725
-X-MS-Exchange-CrossTenant-AuthSource: PH8PR12MB7110.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 09:52:33.3551
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: GA9Fo+SR+Nw8vHqkQJOE1advWynrJ+xkBMO7ygqBjtQaki9gWsmpM5zb8oR3TlPR7ZhkraY0wV+5kZgSfxsc+Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9406
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAO08EWsC/33TzU7EIBAH8FcxPYuZGSgfnnwP44HCsKJmV9vuR
+ rPZd5eu0a1BOdJMfwPDn2M38Zh56m6vjt3Ihzzl3bYsUF5fdeHRbzcsciwfOgLSoBFETPtpzts
+ s/PwipiDC8DZmEWehEIJlMogxduX315FTfj/b9w9f62k/PHGYF2+peMzTvBs/zs0PuNR9t3H/t
+ zmgAMHGeWNIJj/A3TOPW3652Y2bbulzoJVEqiFRkShZUC5FBzRUklxLtiHJIgUXUCpKLEOqJHW
+ RDOiGpM6n60MpBYxaVVK/krB1ur5IA3g27IKTxJWkVxK1Jq6LZALRAH1UGus5mYvkABuSWebky
+ ck+2l4TVZJdSWgakl325LRiG41MbCvJ/UgIIBuSK1JPKdqBnY1/3B3ChUJojbw8DxCopfalpZe
+ hzibi2mpFCpecS+lxSBASYKgtWlnNKOCSdM0JkyZTLjv+sk6n0yczsUtSCAQAAA==
+X-Change-ID: 20260610-dfustini-atl-sc-cbqri-dt-410c8e2711dd
+To: Adrien Ricciardi <aricciardi@baylibre.com>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Atish Patra <atish.patra@linux.dev>, Babu Moger <babu.moger@amd.com>, 
+ Ben Horgan <ben.horgan@arm.com>, Borislav Petkov <bp@alien8.de>, 
+ Chen Pei <cp0613@linux.alibaba.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, 
+ Dave Martin <Dave.Martin@arm.com>, Fenghua Yu <fenghuay@nvidia.com>, 
+ Gong Shuai <gong.shuai@sanechips.com.cn>, Gong Shuai <gsh517@gmail.com>, 
+ guo.wenjia23@zte.com.cn, James Morse <james.morse@arm.com>, 
+ =?utf-8?q?Kornel_Dul=C4=99ba?= <mindal@semihalf.com>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, liu.qingtao2@zte.com.cn, 
+ Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
+ Peter Newman <peternewman@google.com>, 
+ =?utf-8?q?Radim_Kr=C4=8Dm=C3=A1=C5=99?= <radim.krcmar@oss.qualcomm.com>, 
+ Reinette Chatre <reinette.chatre@intel.com>, Rob Herring <robh@kernel.org>, 
+ Samuel Holland <samuel.holland@sifive.com>, 
+ Sunil V L <sunilvl@oss.qualcomm.com>, Tony Luck <tony.luck@intel.com>, 
+ Weiwei Li <liwei1518@gmail.com>, yunhui cui <cuiyunhui@bytedance.com>, 
+ Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>, 
+ Drew Fustini <fustini@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, 
+ Jonathan Cameron <jic23@kernel.org>, 
+ Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>, 
+ Zeng Heng <zengheng@picoheart.com>, linux-kernel@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, x86@kernel.org, devicetree@vger.kernel.org, 
+ linux-doc@vger.kernel.org
+X-Mailer: b4 0.16-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=18683; i=fustini@kernel.org;
+ h=from:subject:message-id; bh=W0G2Isv8+eUh6+27b1H+/D9dcka8kxyhDiTV6iCC/P4=;
+ b=owGbwMvMwCV2+43O4ZsaG3kYT6slMWQL2hqd+X3soX6A74npDCGc3j4c19y3Vn/fGWzWyzB/Y
+ tr9LUdmd5SyMIhxMciKKbJs+pB3YYlX6NcF819sg5nDygQyhIGLUwAm8mYKI8O+V2uer3Ncdan6
+ obef7rHv7ywvB6Swf/M0bZ65xfF0Wtxlhn9mU84l9M93trOuluhymHmj8iKTVmLsh6uxk978tay
+ OPckAAA==
+X-Developer-Key: i=fustini@kernel.org; a=openpgp;
+ fpr=1B6F948213EA489734F3997035D5CD577C1E6010
 
+This series adds initial RISC-V QoS support through the CBQRI
+controller interface [1] integrated with resctrl [2], plus a DT-based
+platform driver for cache controllers. It builds on the Ssqosid
+extension [3] (srmcfg CSR) support that landed in the v7.3 merge
+window. It has been tested on both the Tenstorrent Ascalon Shared Cache
+controller and a QEMU implementation [4].
 
-On 19/11/2026 06:52, Prateek Agarwal wrote:
-> This series adds pinctrl support for the three pin controllers (MAIN, UPHY
-> and AON) found on Tegra268. The pin, function and pin group data is
-> self-contained in the new driver.
-> 
-> Patch 1 adds the ARCH_TEGRA_268_SOC Kconfig symbol. This symbol gates the
-> Tegra268 specific support code, and PINCTRL_TEGRA268 in patch 3 uses it as
-> its default. It is kept as a separate patch because drivers/soc/tegra is
-> merged through the Tegra tree rather than the pinctrl tree.
-> 
-> Patch 2 documents the three compatible strings and describes the pins and
-> functions they provide. Patch 3 adds the driver and the PINCTRL_TEGRA268
-> Kconfig symbol.
-> 
-> Patches 2 and 3 build without patch 1. PINCTRL_TEGRA268 only references
-> ARCH_TEGRA_268_SOC in a "default m if" expression, and Kconfig treats an
-> unknown symbol in that position as false, so the driver simply defaults to
-> off if patch 1 is not present. Patches 2 and 3 can therefore be applied to
-> the pinctrl tree independently of patch 1, and no temporary build break
-> occurs if the trees are merged in either order.
-> 
-> There is no Tegra268 device tree in the tree yet. The device tree nodes for
-> these controllers will be posted together with the Tegra268 device tree
-> once that work is ready. If it is preferred that the bindings land
-> alongside their first consumer instead, patch 2 can be held back and
-> reposted with the device tree.
+  qemu-system-riscv64 -M virt,aia=aplic-imsic -nographic -m 1G -smp 8 \
+      -kernel arch/riscv/boot/Image \
+      -append "root=/dev/vda ro console=ttyS0 rootwait" \
+      -drive if=none,file=rootfs.ext2,format=raw,id=hd0 \
+      -device virtio-blk-device,drive=hd0 \
+      -device riscv.cbqri.capacity,max_mcids=256,max_rcids=64,ncblks=16,mmio_base=0x04820000
 
-...
+Cache allocation can be exercised on the booted system. Mount resctrl
+and read the default schemata. The L2 controller has 16 capacity
+blocks, so the default capacity bitmask (CBM) is 0xffff:
 
-> Prathamesh Shete (3):
->   soc/tegra: Add Tegra268 Kconfig symbol
->   dt-bindings: pinctrl: Document Tegra268 pin controllers
->   pinctrl: tegra: Add support for Tegra268
+  # mount -t resctrl resctrl /sys/fs/resctrl
+  # cat /sys/fs/resctrl/schemata
+  L2:0=ffff
 
-For the series ...
+Write a narrower CBM to a new control group and read it back to confirm
+the L2 controller applied it:
 
-Reviewed-by: Jon Hunter <jonathanh@nvidia.com>
+  # mkdir /sys/fs/resctrl/group0
+  # echo "L2:0=ff" > /sys/fs/resctrl/group0/schemata
+  # cat /sys/fs/resctrl/group0/schemata
+  L2:0=ff
 
-Thanks!
-Jon
+Note that this series only implements support for resctrl L2 and L3
+cache resources using CBQRI capacity allocation control. cc_block_mask
+maps onto resctrl's existing cbm schema. However, cc_cunits is not
+supported as there is no existing equivalent for capacity units in the
+resctrl schemata.
 
--- 
-nvpublic
+I previously iterated on an RFC series [5] that implemented all of
+CBQRI, including capacity monitoring, bandwidth allocation and
+monitoring. The bandwidth controls for CBQRI do not fit well into
+resctrl's existing throttle-based MB schemata. I believe that the path
+forward is Reinette's generic schema description proof of concept [6].
+My plan is to rebase the full support of CBQRI onto the generic schema
+once it is ready.
+
+Tony Luck's AET series [7] replaces resctrl_arch_alloc_capable() and
+resctrl_arch_mon_capable() with generic helpers that walk the resources.
+This series keeps the two hooks because resctrl on v7.4-rc1 still
+calls them, and answers the alloc hook from rdt_resource::alloc_capable
+so whichever series lands second only has to delete them. If the AET
+series lands first, the CBQRI glue will also need the three arch hooks
+it adds, resctrl_arch_system_max_rmid_idx(),
+resctrl_arch_get_num_rmid_idx() and resctrl_arch_unmount().
+
+[1] https://github.com/riscv-non-isa/riscv-cbqri/releases/tag/v1.0
+[2] https://docs.kernel.org/filesystems/resctrl.html
+[3] https://github.com/riscv/riscv-ssqosid/releases/tag/v1.0
+[4] https://github.com/tt-fustini/qemu/tree/riscv-cbqri-cache
+[5] https://lore.kernel.org/linux-riscv/20260601-ssqosid-cbqri-rqsc-v7-0-v6-0-baf00f50028a@kernel.org/
+[6] https://lore.kernel.org/all/d258a32f-12d5-464d-abe9-4720fb3e44b3@intel.com/
+[7] https://lore.kernel.org/lkml/20261019205031.16977-1-tony.luck@intel.com/
+
+Changes in v13:
+---------------
+- Skip a cache that has more than one capacity controller instead of
+  using only the first one. (Yunhui)
+
+- Accept version 0.x only for a controller with CBQRI_QUIRK_VER_0_X,
+  which the Ascalon Shared Cache compatible sets. (Radim)
+
+- Declare the cache node with __free(device_node) instead of
+  of_node_put() on exit paths. (Jonathan)
+
+- Return early in cbqri_read_cache_config(), use no_free_ptr() and
+  reorder the kernel-doc fields. (Jonathan)
+
+- Switch to dev_err_probe() and assign all of cbqri_controller_info in
+  one statement. (Jonathan)
+
+- Move the cache lookup out of cbqri_capacity_probe() into
+  cbqri_capacity_of_cache() to avoid unnecessary churn in the ACPI RQSC
+  series. (Jonathan)
+
+- Sashiko review of v12:
+  https://sashiko.dev/#/patchset/20261114-dfustini-atl-sc-cbqri-dt-v12-0-6ef1f627072d@kernel.org
+
+- Link to v12:
+  https://patch.msgid.link/20261114-dfustini-atl-sc-cbqri-dt-v12-0-6ef1f627072d@kernel.org
+
+Changes in v12:
+---------------
+- Drop the write that restored cc_alloc_ctl at the end of the AT probe,
+  since it issued the reserved OP encoding 0. (Radim)
+
+- Report AT support only when the AT field reads back as code and the
+  operation status is success, since a controller may keep an
+  unsupported AT value and report an error. (Radim)
+
+- Accept a capacity controller that reports any 1.x version, since a
+  minor revision is expected to stay compatible with v1.0. (Radim)
+
+- Clear cc_cunits with lo_hi_writeq() and take the controller lock with
+  guard(mutex). (Radim)
+
+- Drop the unused first read of the control register in
+  cbqri_probe_feature(), since cbqri_wait_busy_flag() reads it again.
+  (local Sashiko)
+
+- Drop the unused pr_fmt definition and printk.h include from the
+  platform driver, since it only logs with dev_err() and dev_info().
+  (local Sashiko)
+
+- Sashiko review of v11:
+  https://sashiko.dev/#/patchset/20261108-dfustini-atl-sc-cbqri-dt-v11-0-33a1bf0cf01c@kernel.org
+
+- Link to v11:
+  https://patch.msgid.link/20261108-dfustini-atl-sc-cbqri-dt-v11-0-33a1bf0cf01c@kernel.org
+
+Changes in v11:
+---------------
+- Allow non-contiguous capacity bitmasks, since cc_block_mask is one bit
+  per capacity block with no contiguity requirement. (Zeng Heng)
+
+- Reject a capacity controller with fewer than two RCIDs, since one RCID
+  has nothing to allocate between and CDP would halve it to zero.
+  (Sashiko)
+
+- Reset a CPU's default RCID and MCID when it goes offline, since
+  resctrl drops the CPU from its group and puts it back in the default
+  group when it comes online. (Sashiko)
+
+- Reject a capacity controller whose cache-level is not 2 or 3, so a
+  malformed device tree is reported instead of registering a
+  controller that resctrl never uses. (local Sashiko)
+
+- Return the controller array from cbqri_get_controllers() so the
+  resctrl glue initializes its __free() pointer at the declaration.
+  (local Sashiko)
+
+- Initialize the domain list heads of every resource at setup,
+  picked or not. (local Sashiko)
+
+- Read the split 64-bit registers with lo_hi_readq(). (local Sashiko)
+
+- Fix the example cache geometry in the binding. (local Sashiko)
+
+- Drop the MAINTAINERS patch, which was applied to tip x86/urgent.
+
+- Sashiko review of v10:
+  https://sashiko.dev/#/patchset/20261104-dfustini-atl-sc-cbqri-dt-v10-0-1636a003a3c0@kernel.org
+
+- Link to v10:
+  https://patch.msgid.link/20261104-dfustini-atl-sc-cbqri-dt-v10-0-1636a003a3c0@kernel.org
+
+Changes in v10:
+---------------
+- Drop the claim that resctrl calls resctrl_arch_mon_ctx_alloc() without
+  checking for monitoring. (Reinette)
+
+- Have resctrl_arch_reset_all_ctrls() reuse cbqri_init_domain_ctrlval()
+  instead of open coding it. (Reinette)
+
+- Reword the comment in cbqri_init_domain_ctrlval() that spoke of
+  staged slots, which belong to resctrl. (Reinette)
+
+- Leave a CPU out of a cache level when its domain cannot be created
+  instead of failing the CPU online. (Reinette)
+
+- Add me as a reviewer for resctrl in MAINTAINERS. (Reinette)
+
+- Fix the binding to require a vendor-specific compatible for bandwidth
+  controllers. (Conor)
+
+- Reject a capacity controller that reports a cc_capabilities version
+  above 1.0. (Radim)
+
+- Change register mapping to devm_platform_get_and_ioremap_resource()
+  and add the base to cbqri_controller_info. (Sunil)
+
+- Rename riscv_cbqri_register_cc_dt() to riscv_cbqri_register_cc() and
+  add cache_level to cbqri_controller_info. (Sunil)
+
+- Use __free() for cbqri_controller and move the rcid_count check
+  before the allocation in riscv_cbqri_register_cc(). (Sunil)
+
+- Make the controller list and its lock static in cbqri_devices.c and
+  add cbqri_get_controllers() for cbqri_resctrl_pick_caches(). (Sunil)
+
+- Rebase onto v7.4-rc1, which resulted in:
+  - Add resctrl_arch_preconvert_bw(), which resctrl now requires.
+  - Remove Assisted-by: LLM. I used Claude to review and improve the
+    code in this series, but checkpatch no longer allows the tag.
+
+- Sashiko review of v9:
+  https://sashiko.dev/#/patchset/20261003-dfustini-atl-sc-cbqri-dt-v9-0-52fd8be98dcf@kernel.org
+
+- Link to v9:
+  https://patch.msgid.link/20261003-dfustini-atl-sc-cbqri-dt-v9-0-52fd8be98dcf@kernel.org
+
+Changes in v9:
+--------------
+- Key the binding's required-properties block on
+  riscv,cbqri-capacity-controller instead of the Tenstorrent compatible,
+  so a capacity controller from any vendor listed in the enum must carry
+  riscv,cbqri-rcid and riscv,cbqri-cache.
+
+- Drop exposed_alloc_capable. resctrl_arch_alloc_capable() walks
+  rdt_resource::alloc_capable and cbqri_resctrl_teardown() clears it,
+  the same answer as the generic resctrl_alloc_capable() in Tony Luck's
+  AET series, so removing the RISC-V hooks on top of it is a pure
+  delete. (Reinette)
+
+- Comment on resctrl_arch_get_num_closid() explaining why the CDP
+  halving in fs/resctrl is not needed for CBQRI but harmless. (yunhui)
+
+- Keep every capacity controller accepted for a cache level and have
+  the cpuhp online path look the CPU's cache id up in that set instead
+  of walking cbqri_controllers again. A controller registered after
+  resctrl is set up is ignored, and a CPU whose cache has no controller
+  in the set is left out of that level with a one-time warning. This
+  replaces the attach-time capability check mentioned in the v8 Sashiko
+  reply. (Reinette)
+
+- Read the RCID count from the resource in both the per-domain init
+  and the reset-all path. (Reinette)
+
+- Call resctrl_init() after cpuhp_setup_state(), as x86 does. A failure
+  there unwinds with cpuhp_remove_state(), so resctrl_exit() is no
+  longer called. (Reinette)
+
+- Pass the list position found by cbqri_find_ctrl_domain() to
+  cbqri_create_ctrl_domain() instead of searching the domain list a
+  second time. (Reinette)
+
+- Sort the riscv_cbqri.h include alphabetically. (Reinette)
+
+- Reject a second controller for the same cache level and cache id at
+  registration with -EEXIST, since the resctrl glue keys its domains on
+  the cache id.
+
+- Warn when cc_capabilities reads zero instead of skipping the
+  controller silently.
+
+- Sashiko review of v8:
+  https://sashiko.dev/#/patchset/20260917-dfustini-atl-sc-cbqri-dt-v8-0-7964e8d73fe8@kernel.org
+
+- Link to v8:
+  https://patch.msgid.link/20260917-dfustini-atl-sc-cbqri-dt-v8-0-7964e8d73fe8@kernel.org
+
+Changes in v8:
+--------------
+- Write cc_block_mask and cc_cunits only after the BUSY bit in
+  cc_alloc_ctl reads 0. A controller that timed out on a previous
+  operation and then recovered could otherwise apply the previous mask
+  to the new RCID.
+
+- Reword the cache allocation patch to say that controllers at one
+  cache level must report the same number of capacity blocks, since
+  resctrl exposes a single capacity mask per resource. No code change.
+
+- Sashiko review of v7:
+  https://sashiko.dev/#/patchset/20260901-dfustini-atl-sc-cbqri-dt-v7-0-ca2935d85622@kernel.org
+
+- Link to v7:
+  https://patch.msgid.link/20260901-dfustini-atl-sc-cbqri-dt-v7-0-ca2935d85622@kernel.org
+
+Changes in v7:
+--------------
+- Drop the three Ssqosid patches (dt-bindings description, extension
+  detection, and srmcfg CSR support). They are in mainline as of the
+  v7.3 merge window, so this revision is just the CBQRI driver, the
+  resctrl glue, and the CBQRI binding.
+
+- Rebase from next-20260713 onto v7.3-rc1. The five remaining patches
+  are otherwise unchanged from v6.
+
+- Sashiko review of v6:
+  https://sashiko.dev/#/patchset/20260729-dfustini-atl-sc-cbqri-dt-v6-0-7c22b05d461b@kernel.org
+
+- Link to v6:
+  https://patch.msgid.link/20260729-dfustini-atl-sc-cbqri-dt-v6-0-7c22b05d461b@kernel.org
+
+Changes in v6:
+--------------
+- Introduce the RISCV_CBQRI Kconfig if/endif block in the patch that
+  adds the RISCV_CBQRI_CAPACITY option it guards, rather than as an
+  empty block in an earlier patch.
+
+- Note in cbqri_probe_cc() that the 32 capacity block limit comes from
+  resctrl representing the CBM as a u32.
+
+- Sashiko review of v5:
+  https://sashiko.dev/#/message/20260714-dfustini-atl-sc-cbqri-dt-v5-0-b0ae7e9c932e@kernel.org
+
+- Link to v5:
+  https://patch.msgid.link/20260714-dfustini-atl-sc-cbqri-dt-v5-0-b0ae7e9c932e@kernel.org
+
+Changes in v5:
+--------------
+- Resolve control domain membership from each CPU's cache id in
+  cacheinfo at hotplug, instead of a CPU mask captured at probe.
+
+- Add and remove control domains on the ctrl_domains RCU list
+  following the documented traversal rules.
+
+- Restructure cbqri_resctrl_pick_caches() to select one controller per
+  cache level, which removes the separate dropped[] array and the
+  overloaded NULL controller pointer.
+
+- Initialize the control domain's resource id.
+
+- Drop the inaccurate comment above the stubbed resctrl_arch_*()
+  operations.
+
+- Sashiko review of v4:
+  https://sashiko.dev/#/patchset/20260706-dfustini-atl-sc-cbqri-dt-v4-0-e75c20201d64@kernel.org
+
+- Link to v4:
+  https://patch.msgid.link/20260706-dfustini-atl-sc-cbqri-dt-v4-0-e75c20201d64@kernel.org
+
+Changes in v4:
+--------------
+- Register the srmcfg PM notifier even if cpuhp_setup_state() fails in
+  riscv_srmcfg_init(). The early return on failure had skipped it,
+  dropping the srmcfg restore across suspend and resume.
+
+- Make RISCV_CBQRI a user-selectable option that depends on
+  RISCV_ISA_SSQOSID, instead of being selected unconditionally.
+
+- Bound the per-domain control value init by the domain's own
+  controller's RCID count rather than the resource wide count.
+
+- Drop only the affected cache level when capacity controllers at the
+  same level report mismatched capabilities, rather than aborting the
+  whole resctrl setup.
+
+- Use guard(mutex) instead of lock/unlock for cbqri_controllers_lock.
+
+- Read the CBQRI control registers into low and high halves so the
+  access order is explicit and comment on torn reads.
+
+- Clarify in cbqri_resctrl_pick_caches() that the first matching leaf is
+  correct for a unified shared cache.
+
+- Link to v3:
+  https://patch.msgid.link/20260628-dfustini-atl-sc-cbqri-dt-v3-0-c9c1342fe3cf@kernel.org
+
+- Sashiko review of v3:
+  https://sashiko.dev/#/patchset/20260628-dfustini-atl-sc-cbqri-dt-v3-0-c9c1342fe3cf@kernel.org
+
+Changes in v3:
+--------------
+- riscv,cbqri.yaml:
+  - Require a device-specific compatible so a bare generic compatible
+    is no longer valid on its own.
+  - Rename node name from cache-controller@ to qos-controller@
+  - Rename compatible from tenstorrent,ascalon-sc-cbqri to
+    tenstorrent,ascalon-shared-cache-controller
+
+- Take cbqri_controllers_lock in cbqri_attach_cpu_to_all_ctrls() so a
+  controller probed after boot can't corrupt the cbqri_controllers list.
+
+- Revise comment above riscv_srmcfg_reset_cache() to clarify that the
+  teardown callback is not relied on. The cpuhp startup callback re-arms
+  the per-cpu sentinel, which forces the csr write on a re-onlined CPU.
+
+- Drop the memory fences around the srmcfg CSR write on context switch.
+  Ssqosid does not require the ordering. The brief tagging inaccuracy at
+  the switch boundary is acceptable for QoS.
+
+- Access the CBQRI controller registers with 32-bit reads and writes.
+  The spec only guarantees single-copy atomicity for 4-byte accesses.
+  This also removes the dependency on native 64-bit MMIO.
+
+- Program cc_cunits to 0 before a config limit operation on controllers
+  that support capacity units, so a stale unit limit does not constrain
+  block-mask allocation.
+
+- Link to v2:
+  https://patch.msgid.link/20260624-dfustini-atl-sc-cbqri-dt-v2-0-2f8049fd902b@kernel.org
+
+- Sashiko review of v2:
+  https://sashiko.dev/#/patchset/20260624-dfustini-atl-sc-cbqri-dt-v2-0-2f8049fd902b@kernel.org
+
+Changes in v2:
+--------------
+The changes in this revision address the Sashiko review of v1.
+
+- Restore the srmcfg CSR for the current task on CPU_PM_EXIT and
+  CPU_PM_ENTER_FAILED, so it is not left configured incorrectly until
+  the next context switch.
+
+- Serialize the cbqri_controllers list insert and the boot time walk
+  with a mutex, so an asynchronous driver probe cannot corrupt the list.
+
+- Skip a controller at an unsupported cache level instead of aborting
+  resctrl setup, so valid L2 and L3 controllers still register.
+
+- RISCV_ISA_SSQOSID selects ARCH_HAS_CPU_RESCTRL and RISCV_CBQRI
+  together, so no intermediate commit enables RESCTRL_FS without the
+  CBQRI resctrl glue.
+
+- Rename the RISCV_CBQRI_DRIVER to RISCV_CBQRI, since it builds the
+  CBQRI core ops and resctrl integration rather than a driver.
+
+- Drop the RISCV_CBQRI_DRIVER_DEBUG Kconfig option and rely on dynamic
+  debug to control the pr_debug() output.
+
+- Note: Sashiko flagged the lack of suspend/resume state restore. I will
+  not fix that as register state is only lost when the power domain is
+  gated, which offlines the harts sharing the cache. resctrl reprograms
+  the default capacity mask through the normal control domain online
+  path on resume.
+
+- Link to v1:
+  https://lore.kernel.org/all/20260619-dfustini-atl-sc-cbqri-dt-v1-0-e79a7723fab0@kernel.org/
+
+- Sashiko review of v1:
+  https://sashiko.dev/#/patchset/20260619-dfustini-atl-sc-cbqri-dt-v1-0-e79a7723fab0@kernel.org
+
+---
+Drew Fustini (5):
+      riscv_cbqri: Add capacity controller core
+      riscv_cbqri: resctrl: Add cache allocation via capacity block mask
+      riscv_cbqri: Make RESCTRL_FS available on RISC-V
+      dt-bindings: riscv: Add binding for CBQRI controllers
+      riscv_cbqri: Add CBQRI capacity allocation platform driver
+
+ .../devicetree/bindings/riscv/riscv,cbqri.yaml     |  98 +++
+ MAINTAINERS                                        |   7 +
+ arch/riscv/include/asm/resctrl.h                   | 149 ++++
+ drivers/resctrl/Kconfig                            |  30 +
+ drivers/resctrl/Makefile                           |   5 +
+ drivers/resctrl/cbqri_capacity.c                   | 148 ++++
+ drivers/resctrl/cbqri_devices.c                    | 538 +++++++++++++
+ drivers/resctrl/cbqri_internal.h                   | 115 +++
+ drivers/resctrl/cbqri_resctrl.c                    | 873 +++++++++++++++++++++
+ include/linux/riscv_cbqri.h                        |  55 ++
+ 10 files changed, 2018 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20260610-dfustini-atl-sc-cbqri-dt-410c8e2711dd
+
+Best regards,
+--  
+Drew Fustini (Tenstorrent) <fustini@kernel.org>
 
