@@ -1,55 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303604;
-	b=oSri1h5Rrvs1J4iHPD/vIptrueDB5Yci9VzNlTSpq20GbZJTH4vWU+qGEKIN+kORUz1i
-	 JyLU6XFOHZPMBc3C5NMSit/gES9hh1PKDDmgY4+be2gLonY8AbWE6wz/Y4Br7hjqR6rQk
-	 2Oxb/6q3+sRHyQnyy1qFw8ijG+BocdWPImTCqcO7n9HDUE1610SM6vW9Fhdifd1zTOK0i
-	 fEUN47zzSjLFDS8wIz13aS21NehtUsHWPLmmET1vLDbih+pkStBY3spHRUxgSIRNYLzV/
-	 n3PWfEA8cckbhDmpm2AAOkNOVDf78tW0/XtqM6EIx5lw2rkL9KUrq58+XK1LUDLQalQ==
+	t=1796303773;
+	b=cS4Zi9hSY68znLu/UDaFKfn51/FspAJIuSFRV2JbCVyWtAWfj1T8gNIsS8d13B0rruZf
+	 7STiuxuUSzdZldhKapQJT/09DhBAGCiJFgCEtUB/6r0RHDx8c/QJfaP0mnLd9SO0ZDd9u
+	 v2EKqbGVa5RNBCUhMAver4LgJ4f74vfduYMo1vsJoiFuaop/H7SL0Y0RVRA5l0zEUlfQM
+	 opprSBy7Ue9ppa4S8d6DP7Dw3k4qqsK/mIth/MgZyv7/2FNJZoStOL9tXInCOJ16p37yU
+	 /1+S51ddYW5fsjkZ8jUYb0Ug9KIZlvhj1z+GrFjkJV2wDwNv+EyEIwU1cXL25KzNRCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303604;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=pepnTgWTrcSL9pGXO9t8W30bn631v1r+d5nojZLbnS4=;
-	b=l/6vpu1MqUvZp/P64J6gb1F+dp3UFRGsnBTNA9mcM5O8z++fBAjcmpN7ay3CyRtL+BPw
-	 CDExC6f+n6Usp96fBsYD/FJ4Lqj31lVZjYK5z5KtjoqURXCeGNvCoYwM0GxeTI3xqF9vW
-	 e4q80q+hKpA9GpaB7xtWKHrH0pvZRHmcrVJSbAqB2PRNR2/5ZCLBSq1qICfPCQrybxx5R
-	 Ddz/P5M+ChoBatUKQiUup+T7vJKwL8cRCFksUwQKppB8RNYOqRDv8MLHzTQci+kzKZGG2
-	 P4LI0yAXFNSwtapVm0IZO6BlxWxbjWiVeuDLNQTq3Q6niMDx3AQGYumRsf3rT58wKHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303773;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=LjsI+Nls3mRptG8hNcFXqaIssEN2hCiPCTNyBp5teIc=;
+	b=mI9vGcV0R+juiZCDAPW8N9dQgDXz7YtXBO+5fwfFOBISPYcUrwZPTzRyPiItxFlwYh5v
+	 0pw3Hb0QAiXKwebvkWOV8R/v3xoYemzS2ZqCNk7IAeqG3XmkBIba9OgwKlJyHOs/s3kJc
+	 Xnb5XbZoBuM7C7BZ4u2y4klS3tNmC+zqOnL7k4GivJqBHwuODMGPLuQiw/W4Na47hZerT
+	 4wVlL8HlX+xnqxaWeIsKDHEY8VV1HJlqAVk9mp0Gm+JXmxkMvyD3ZIplLAb552maJXJR3
+	 enQN7/la+OI1TsTxh1VQzq1VuCLll4GvqpQ0xoS838mGBJLPPGOFlEZnCRZQSGwNqmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Frze4XER;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Jh2NNrxP;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WW1s6dIF;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64538606A336
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 13:13:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B206606A32C
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 13:16:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B206606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Frze4XER
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD0411F000C1;
-	Thu,  3 Dec 2026 13:13:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796303604;
-	bh=pepnTgWTrcSL9pGXO9t8W30bn631v1r+d5nojZLbnS4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Frze4XEReE/k6IShXV8vvlbYwxKQThKHw7uLL7gqigC3qvqnmR7FIo51UpgDmCdez
-	 5UFSKG90tXEV3E4nQy1xc3/Y58fIyxUcfcM+/NWyDTV8JO4GKlBfoDmf1Bo6l8b/+W
-	 DjRpt06gzItN/snjTC7n6ubE8Bt1zbSomCRouoKLsx6Z8vk/rVTtfBrXi1MFxaIyYy
-	 omIn2SL5qJfR0mn9cA0fNoBAFp1tSt1JAJajpPUStrmzV0ebwzzB06X8Q1jWNnPUgD
-	 wlXdlQ9LzyNiwNMhRZ22et9Exkumrbzn08ZR/boLLnd0m6xSsLpE9u9l4C7mA2jOew
-	 bbPEP3if9KpRQ==
-Message-ID: <sashiko-outbox-247833@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6] riscv: dts: spacemit: k3: Add UFS support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yixun Lan" <dlan@kernel.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-08-k3-ufs-add-dts-v6-1-8e0fe7290c6c@kernel.org>
-References: <20261203-08-k3-ufs-add-dts-v6-1-8e0fe7290c6c@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 13:13:23 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Jh2NNrxP;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WW1s6dIF
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3DG9FZ2089650
+	for <devicetree@vger.kernel.org>; Thu, 3 Dec 2026 13:16:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	LjsI+Nls3mRptG8hNcFXqaIssEN2hCiPCTNyBp5teIc=; b=Jh2NNrxP0pEhHcK0
+	JYyJ9Huwt0cXtBTB7B0ef4vrm3YIz2rnDBNDYTmzX24vO0pv9SAVjzUKKxgf2c6q
+	jPtuzxwRTv7xFLEnyFwkbFxSvC8hmYpwjuqQBskLIwgq1lnGGG1T8HCYNlbtA8Xb
+	11BjDDTPrOuj7n1nIaPPYWkfBPeUBQgv4Zx3r4+e/h5fuj68Aj4gZe9ek3R0L6nW
+	XMvPSS0ZN9ZVbURoRCFYjqMdIAA6sQ8uqQEDsy07tG+F9+qkPY3dKNbKxaMMoSPb
+	ULGLnB/27ZrI2K3Jxds73i0+vKStnTOeqQ6qAu5cb/qUsJIwTmd5mWy05Bs5TfN2
+	dO1Tiw==
+Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb6durr0v-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 13:16:11 +0000 (GMT)
+Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7d659d9d106so593709137.2
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 05:16:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796303771; x=1796908571; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LjsI+Nls3mRptG8hNcFXqaIssEN2hCiPCTNyBp5teIc=;
+        b=WW1s6dIFI9iJkgCo6D/XNTYvogwZEO9S4R/Dl/sWWJiop7dAdrEF/BVxNFi/MElE5N
+         BLhz+QnKX0r83bituSDH2s8ZgccCsgKsAY3t0BQXDFRzGZ/vUoYppAJFnHqeRo6DZ4Tu
+         c4YdpVAE1tVY9qhBD6bD5uaftVpfRDQKLrQO+v0qqSsEHb8VDqqTt9I1140kwBvEbweB
+         xKB5FBxbn90kA3Glwo1Wev9naiGQbAqKsWlEcaoZpIXYtRiM0mWgRFUYXRQuAKIIcy13
+         6G/mp59j4eq81eM7Qh6c2EjE/oVMZZI0fwy5XCy9xcno+9jiHsJZVgV6fSq2b1vFK9zN
+         sdqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796303771; x=1796908571;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LjsI+Nls3mRptG8hNcFXqaIssEN2hCiPCTNyBp5teIc=;
+        b=0FmagsOPw3pIsluXz41lj8uT3MhJo6VPBGm6T7A1OJ3QDJq3vD2hhjRLdCk27MVeR1
+         k0JuqVksxihGB+3hT6jbhoqVzIiT1ClljctiGOqHEOeEk5ChCe4goo26oI/3Ni2zVi0a
+         EsyIpC+VovfMlZqLfotbbAv7ARb9qjbGCUAY5p3bsvx3n1E3lUIAhgDJyxHSoi9GauGh
+         IArsn7e5R5IeNJ7XNjl6nhYigLKDaoH0DZMeD+jKEZoz+TGNr/iutRqq38UsNSulkfPx
+         IP69hXV4z5QW/6BGrWXfHQXUG0GveV4TrStgc7f7lhrkMGomgUazF1cGZ5awEq77SM2M
+         UCMQ==
+X-Forwarded-Encrypted: i=1; AL+hErGAifcd6BQhVoSoTg1WUbBM73myNAS1Vnd5XDVHmuOJtcuPICKJIl+9KfIp6h0aEGUJ3RPsyGc/cSo0@vger.kernel.org
+X-Gm-Message-State: APuU4Z+/wV2+MpXr1aLliZu49szI4C2iNOrpqD52pSU65rU/gjQTmvHD
+	7+f83EW2i/7ECTd70sj2oXOLufpBvlEDDaSKhLvudHvhLy6Na/XDs9ecVU/0cmWdQRKJ1TelcQI
+	vGHOddmlD7XQ+8rydEe4Emhpf/jA3HF9LHKJ02IYFwORxTrAlzjCYLiUp4m/tJeSc
+X-Gm-Gg: AZFdTZcAfbYlS3ztlh1hXakFiMIpWbuJwbkw5gLQWPfgcXn7kNRQkzKvnGOQGAheNov
+	l2MzEC25xp5AkebLsIvVk/R+ICnU6nKXqrx8RWCKVDBW4tg37+pt+DW7MfPsK0dEWE2M8lUpnxp
+	SqqW4ApcciLXm6q6N237cimgTVQUOpCVpXJzlRZlO7L3TGl+IKcaWRliuvuU99CcfVkinhIKlE8
+	+5Pw8I8XiYa57zncyoWE4U6QneVRnZU81z8VB3HId0Sr6bpnMQZud7qI/Vao8xRd2FYnpW496g4
+	FvJC05UkshLwtiDy2RF/GDdYoksXApIWnzM5kv+aHMzLh/LcTpmf+VZDqnVuzixRr4adqKzonbE
+	X4TexC6N/WwHoVR/QQMKvXQNnqFF/Qyn9tOObM/elw9Z68l09AD+HSDXW3VhhfBsoCP/5cQ==
+X-Received: by 2002:a05:6122:5312:b0:5ec:b145:889a with SMTP id 71dfb90a1353d-5f00faf29eamr1157830e0c.3.1796303771320;
+        Thu, 03 Dec 2026 05:16:11 -0800 (PST)
+X-Received: by 2002:a05:6122:5312:b0:5ec:b145:889a with SMTP id 71dfb90a1353d-5f00faf29eamr1157775e0c.3.1796303770816;
+        Thu, 03 Dec 2026 05:16:10 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfeda1sm1532982466b.6.2026.12.03.05.16.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 05:16:10 -0800 (PST)
+Message-ID: <a25c4165-30a7-4d47-b366-de34515eacef@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 14:16:07 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,41 +114,113 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/3] remoteproc: qcom_q6v5_mss: Publish socinfo for
+ Pixel modems
+To: david@ixit.cz, Bjorn Andersson <andersson@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Miro Mraz <mraz.miro@seznam.cz>
+Cc: Richard Acayan <mailingradian@gmail.com>, linux-arm-msm@vger.kernel.org,
+        linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org
+References: <20261116-modemsmem-v3-0-24ebc7ed6eb9@ixit.cz>
+ <20261116-modemsmem-v3-2-24ebc7ed6eb9@ixit.cz>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261116-modemsmem-v3-2-24ebc7ed6eb9@ixit.cz>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: 5KpINz_PjZtTsoOybA6m6ehVbqdUCy-V
+X-Proofpoint-ORIG-GUID: 5KpINz_PjZtTsoOybA6m6ehVbqdUCy-V
+X-Authority-Analysis: v=2.4 cv=ZsJ4uN7G c=1 sm=1 tr=0 ts=6b116b9b cx=c_pps
+ a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=g9o63O9Tno6azJZ3u-EA:9 a=QEXdDO2ut3YA:10 a=crWF4MFLhNY0qMRaF8an:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1MiBTYWx0ZWRfX/MyhzmbHS0wn
+ QFhWfmQa9gZ614pc+i/gaMJesRJw6Njs1vy2YlYBU3wDN0VgWYN+mDahYpcUU8CVU2syg28hMFq
+ wWFLOraL3SEfjeTvTb+gq6PKEotSb+mLop6cxiDLRxF6oJoLqze5vlrkC17jzJ6OkNuxWrYA82m
+ dwVjisM9NB5QmFDELYEKn+CixDV315qafMxkjOlmZqjgrdZpLAZkXK43AH82cWKWd1LTg65r65i
+ yHyXI9Ppb3iLrdzWSqn9PmZuFiPankSEeQvFoBuE5jJrEsJZBZPYiDnSidEidJl4SmUkCoTbJGh
+ +pKys9G2gNFXd+bXnfuQEnxeEOMXASi4eUMw281+T8tTI3Acu9oyESY4YB/18jMe9i5g1VFc8kX
+ 429QegEIy1Jc9UwvPWk3oOgBdj0wgZTJGNpgnNdsRT8IwD2cQUTQvTTwZsM7bgajNDlbMo+n8zd
+ RQfz/m4WBYcdVyB9TdQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1MiBTYWx0ZWRfX/N7K3xuY7ljy
+ DvbjJMaig1rJbf6PiO8HQG0oKS/I3DzRUf+DzmfQzl8VPiy6NILnwr9KxQzJutRDrzLXJ8P+FDM
+ dpCk1tzje2dlzMUVgmFT748X4gnGqN0=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-03_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ suspectscore=0 spamscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030052
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] riscv: dts: spacemit: k3: undocumented spacemit,k3-ufshc
-  compatible
---
+On 11/16/26 4:50 PM, David Heidelberg via B4 Relay wrote:
+> From: David Heidelberg <david@ixit.cz>
+> 
+> The modem firmware on Google Pixel boards (Pixel 3 through Pixel 5a)
+> reads the SoC platform type, subtype and revision from the first
+> vendor-reserved SMEM item (item 134) when it boots, and refuses to
+> come up unless the application processor has filled it in.
 
-commit 38aaab3723e979a8de6c93b94c351be74b2f23d2
-Author: Yixun Lan <dlan@kernel.org>
+[...]
 
-riscv: dts: spacemit: k3: Add UFS support
 
-This commit adds the UFS host controller node for the SpacemiT K3 SoC and
-enables it on the Pico-ITX and CoM260-IFX boards.
+> +static int q6v5_socinfo_publish(struct q6v5 *qproc)
+> +{
+> +	struct modem_smem_info *info;
+> +	struct socinfo *socinfo;
+> +	u32 plat_ver;
+> +	int ret;
+> +
+> +	socinfo = qcom_smem_get(QCOM_SMEM_HOST_ANY, SMEM_HW_SW_BUILD_ID, NULL);
+> +	if (IS_ERR(socinfo))
+> +		return dev_err_probe(qproc->dev, PTR_ERR(socinfo),
+> +				     "could not get socinfo\n");
 
-> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/s=
-pacemit/k3.dtsi
-> index e89d2cc5ca8cc..a2c1cf69eeee0 100644
-> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-> @@ -570,6 +570,28 @@ usb2_phy: phy@c0a20000 {
->  			status =3D "disabled";
->  		};
-> =20
-> +		ufshc: ufshc@c0e00000 {
-> +			compatible =3D "spacemit,k3-ufshc";
+Sashiko explains why dev_err_probe is a bad choice here
 
-[Severity: Low]
-Is there a Devicetree binding schema for "spacemit,k3-ufshc" yet?
+> +
+> +	/* hw_plat_subtype was added in socinfo format 0.6 */
+> +	if (le32_to_cpu(socinfo->fmt) < SOCINFO_VERSION(0, 6))
+> +		return dev_err_probe(qproc->dev, -EOPNOTSUPP,
+> +				     "socinfo format too old\n");
+> +
+> +	/* -EEXIST: the item survived an earlier boot */
+> +	ret = qcom_smem_alloc(QCOM_SMEM_HOST_ANY, SMEM_ID_VENDOR0, sizeof(*info));
+> +	if (ret && ret != -EEXIST)
+> +		return dev_err_probe(qproc->dev, ret,
+> +				     "could not allocate modem smem\n");
+> +
+> +	info = qcom_smem_get(QCOM_SMEM_HOST_ANY, SMEM_ID_VENDOR0, NULL);
+> +	if (IS_ERR(info))
+> +		return dev_err_probe(qproc->dev, PTR_ERR(info),
+> +				     "could not get modem smem\n");
 
-No schema under Documentation/devicetree/bindings/ defines this compatible
-string, so make dtbs_check fails on the K3 DTBs and merging the node ahead
-of the finalized binding risks DT ABI churn.  This should wait until the
-binding is accepted and merged (or be submitted with it as a prerequisite).
+We really need a size-check here.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-08-k3-ufs-=
-add-dts-v6-1-8e0fe7290c6c@kernel.org?part=3D1
+> +
+> +	plat_ver = le32_to_cpu(socinfo->plat_ver);
+> +
+> +	/* modem_flag, efs_magic and ftm_magic are left zero */
+> +	*info = (struct modem_smem_info) {
+> +		.version   = cpu_to_le32(MODEM_SMEM_VERSION),
+> +		.major_id  = cpu_to_le32(PLAT_VER_TO_MAJOR_ID(plat_ver)),
+> +		.minor_id  = cpu_to_le32(PLAT_VER_TO_MINOR_ID(plat_ver)),
+> +		.subtype   = socinfo->hw_plat_subtype,
+> +		.platform  = socinfo->hw_plat,
+> +	};
+
+Aligning the assignment operators is 'eeh'
+
+Konrad
