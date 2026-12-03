@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327390;
-	b=NePK2k0kpIlGGPdXGUN374mSBO0mDuC7Ms5vijE3mCznacFZQv7LcguK9HBTPQGFsED5
-	 7F686wED0OjNknMY3bd82NsFT84mRMpWOZ5EbGMqSxTsqdqlG8gySvYvCV9I8h2Xb18CT
-	 O/HiPSkmjo01x6YHWrnX9gxqz6N1oDDjGAC5+MJszGuZtXUFGpGJXyOXjOy3tLQjvd88n
-	 38argUcZzwI7Kw7jwv+z6c9igwhaOuQTH/bOWzshysTTAEyRAdQiXyAD70aUiZ+gL42ej
-	 auQMlxlu0ArAltvuT+hSLnJB3aZD/xD6yZU2jMDwCgdtHxOl6Ng/9cr3IiKxLYUOKtQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327390;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=m8xRYDudC/J3eyax+MlELt5bdD8SkiU43js18wT8u1o=;
-	b=KOIzgYOIjcNVqUD7xl9t9WET/E0uctlpF0xLiTNUs3YcOlIuBx+4mFwJpKehJHqpDM5h
-	 msbLqrEfu0MQtSbDz2+TQwGl7NiAu4Jsb+nn2NWW3jAqHUMWa8groizsD71X+pWPCW6bO
-	 x+iZ4cOQ7fLJyabukPReFxs7F+LefRaZunrlK2Nlri/l0YOffSsHAAAAKNd509FFW26no
-	 q3FTEqozvVxNZI1JztqXRguzGgN7ERj2iD2WaC4R1ZnZcwA/PIMxDCfrwcTDaQ18Fevjv
-	 ErUw1B1P82iHrQimWIg6SQC4f+J2+SvKEoCt2j4BQ58kLhzJ5dtZnvE39NMeV3nhzDw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEct18XX;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796327602;
+	b=IkJ1yHXKB73KBZ8N+tnOPCxVHw4yri/GSZzByyCG9cE4wVdWNoKHOdHXgHBp+vRsk//w
+	 EU1equqLJ1EKfRDWgw2aYNfB74kDDnuFxAW0zloPnvXTck7iLX/gNrK84vfaI7kHKXv2v
+	 eIU2Q/Hyk2N6M7eWnc2WIZNagovAxuQV86B1NDXMfVAM6cedZ9oA1VmZMtJ3l4BPgkBLo
+	 H2ffdKqUaUC5hgmJ6Em656BGoPCsqq3/INmKNUmSjgGR1vb+Kw2M4pWZVTn7KVqtAQ/iz
+	 A3xU+6YBRT+lHYteBuNgAmfGm+EdGOVT9e9c74JBzxIhlC7LyDokUfATZvCgPK61WQw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327602;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=okd7b1KuEDst0DuNMbQNUviZzEY1rZRqZh++Dq8Ld1Q=;
+	b=suRrShzl1g/jeNg3oO+MbEy07Iw5cxTLF8D1+Hk3Cl9Wu0y5iCmAyS7FUhsrD21Gvitr
+	 /jhI6aufTJg4Mii9ZckvI/BfBAbwfy1dNVzgZhaGnu4f09edMhvTLLRyANnxnzm5n1FNW
+	 0sl/lMtSvPLRfsIBCYCYbTkNOBTTNp9kQSVwA0J2IqiO23WdSWjt9+SXPACb54Vr+2yoc
+	 eiRgTgbwznmHBs7EypEhuk9MAlbYJgTT2ASWfx1rS7a/rpUccfzRATVIbCAumBG4K2kHX
+	 pPApmX3AXzI8jFfG7Q25CynWYcHzxwk5KEPZDS86fF+okDuoAYKSfCHSOz65QQHC+DQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M3GqyB/4";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20606606A322;
-	Thu,  3 Dec 2026 19:49:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AFB9606A33B;
+	Thu,  3 Dec 2026 19:53:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEct18XX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA5091F0092B;
-	Thu,  3 Dec 2026 19:49:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3GqyB/4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796327601;
+	b=QLlJ0uZTP413Lr+w6u/sA3jBnZVqmShANrBZkIWBQNEdHLv25UkbexecZfuENHATeCg0
+	 GyMkwvcsJiZCaIrmGiBuqbuo2hDSxshFrEWjCJr/v6dcMSTCrokfDunBOWHbohAUTT4Rn
+	 8l9wF134Wxj4eCNp+kXMcW4aVRd4tQghgDCCMHPlrbk8B0Qg2CJ8HnZw6uAA/q1YIrdvW
+	 KQbRDVeaUQUkW6+K6c6b5EKmGU+UCfLt6cyF8noThMGjSPsxLIIZdZokY0WEqpUXaDD8z
+	 iBEsDl1uvy2JXmf9Rb49fvUZbJg99uorLt6nQwlM7FMtCzqVLf8qaszszbqb+ygIvEg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796327601;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=okd7b1KuEDst0DuNMbQNUviZzEY1rZRqZh++Dq8Ld1Q=;
+	b=VJHWh2z/wOvzmd06zX+kReMiCGKy48aSt3toOgOy2TD587rHJUSSs/PhGpC6XzmHtZr3
+	 zJXL/tTYOJqn9e9drzt4p3qpcS9M/BBmBmhQluZA8XDQ8S+IwTaj3XTK0e0ky5NeVzG//
+	 Ui6IvKMDYa4OOXa7oCE/dHgSinDcTwJfDIc3Uiva5grxGG/FPP6hYFFqrUnujMJkt2nRi
+	 677z/GdAS78wVsEz4bVMplP6tBzCOphbVWT2z50fR1K5pQXqYwf5Ys6ybNLeTL3iXCFiG
+	 fXgYH4l5PvbsnHZLqriNLwavliVZL14SVK6C5lc9g4NTGPpZUQk2BfZoOooyLA2DXbg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A136C1F0092B;
+	Thu,  3 Dec 2026 19:53:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796327389;
-	bh=m8xRYDudC/J3eyax+MlELt5bdD8SkiU43js18wT8u1o=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=eEct18XXqbNfDI98wb1xpj4eSyAwLC3zujzNLsOz2741xP2LguHDSidhmEmHBk16M
-	 EqzNyqBqBp5FjGZKUsM6GyLUyoaMW1EA9RXIhN8MMQutb8yQRlN3uO7wJHLIjO8hm8
-	 ZYKOY2CAA+vZDlFq+R+ZxVwqHnikR2FoyJR4suO7TiXUU1Og3lsENeeb1uzLk2mA1i
-	 hOclkIn8wZ6Ke35L/BlMuNBVV5fiQBnxWSXidDITgoVmfOseYZvv5NVOud5awFLNwx
-	 UoV42VmOk5JY28b637aaDFFOZp/VkcIb30/jl0Aw9imSdz5rLxYoFXhhVwLdtU/jsS
-	 fBc19jw3qVGmg==
-Message-ID: <0bbfa514-47d5-48ac-924f-1aa78bef815b@kernel.org>
-Date: Thu, 3 Dec 2026 21:49:43 +0200
+	s=k20260515; t=1796327601;
+	bh=okd7b1KuEDst0DuNMbQNUviZzEY1rZRqZh++Dq8Ld1Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=M3GqyB/4V4w7u7ZRxUnN0i0gJeYJQZmR2GnBnijpWVRk4817PJnrzWjagyNCmXBEc
+	 qfis9NAL/6ljfMDVrcJkjJYwZYWBUrfFgBA6R9BdyRPe5Sq/5XFdSxb2GsErLKtCCA
+	 nw1VE9k95wCFkmXnwaogenZWSQxQEosNdPy4Cl55n3deyVzTx6czFndy3Q5l6tL+AE
+	 WNFCdscAxmm1CqQduSk3TsNESXZDfr2ZWsIMFY14WkoSzLTn43Btlmmk1KUPuCllMk
+	 dWVSKWrIalxndnJTvHW3+AjXL7FnTf4GzRYXsjyNIuLDSv3RqMCh4sb84Zlh5FyTzw
+	 LxgF3FEfPdSCQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 299C54FACC;
+	Thu,  3 Dec 2026 19:53:20 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Thu, 03 Dec 2026 20:53:16 +0100
+Subject: [PATCH v4 1/3] dt-bindings: remoteproc: qcom,msm8996-mss-pil:
+ Document google,require-socinfo
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,117 +83,95 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 03/10] drm/panel: novatek-nt36672e: Fix the reset GPIO
- polarity
-From: Vladimir Zapolskiy <vz@kernel.org>
-To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Ritesh Kumar <quic_riteshk@quicinc.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, Conor Dooley <conor+dt@kernel.org>,
- devicetree@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org,
- linux-gpio@vger.kernel.org
-References: <20261126134508.320700-1-vz@kernel.org>
- <20261126134508.320700-4-vz@kernel.org>
-In-Reply-To: <20261126134508.320700-4-vz@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-modemsmem-v4-1-49279fa61909@ixit.cz>
+References: <20261203-modemsmem-v4-0-49279fa61909@ixit.cz>
+In-Reply-To: <20261203-modemsmem-v4-0-49279fa61909@ixit.cz>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Sibi Sankar <sibi.sankar@oss.qualcomm.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Miro Mraz <mraz.miro@seznam.cz>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Richard Acayan <mailingradian@gmail.com>, linux-arm-msm@vger.kernel.org, 
+ linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
+ David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2196; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=Gd+wxZvE1Gh6I3FQ3Pt+X8/t0pHNjk57uj+ERPriJRs=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrEcitjI6c/wziR/W/1Qrc51VP1p5QJ/xsG+zOI
+ lD7xJgcM56JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxHIrQAKCRBgAj/E00kg
+ cmbhD/9wMZ7ttyrZTLvRd2Anhsk7QxJsE/NKQIZnijbtRIEFqyzXff2G/95Hcvuqbl3dnOVNZSC
+ BGzzKQzOywdt4lFrBB0uAFJ/jaigRypJsyKF91ZkSJ+g0YpIPON3vMCnnMbtwjs8ClBn9QMO1td
+ MEvnMztFpNm6rHGsrtPAhfHPU+Q0jDApOMqI2y12JlwNOOG+pDWU/DGcU99tA5E51YLupJq3ot3
+ 5wCLrPsAe+iyXX9KDu3/7yfCrCUlSTcrEdEr0vcRmNpm11q+URNxbgsA7GsJ8lqkruxrfgKOLAn
+ 64FwpRe05bEBJqqhaZauEhbVqih7dydn5Tu6YFsILEZgFXrO2rPHm+IggfBXs2i77WRQXz3jrqg
+ cL9UBZ+V2hy+GQtNmCRH0nnj+kSK7jmbEiSEKI1shb+dSCC0O5aGJ4YMs4pyDpGpw+29fgypD09
+ NpD5HPk2EevgSa5dZr/mP+zQDjAB1FYcGw2f2SkyndmGQgJiiw1Q41PojEyF3YfNAiXTi+NXPTf
+ m8xa8cYSGvS8CUNC8102pQVoEwcGuv4EBc8cXPCormEwl07CBZe/jwpsdhYJjHgWDndqYRwPRm/
+ LuErjMKTISkCUSFNeYjKrk6uPbC5RQJ+/dlBjm6XAEWR29EwEBMejeAdXUVudNRL+5dHWv2Ecqu
+ issVmk+7LS5a0xQ==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
 Content-Transfer-Encoding: 7bit
 
-Linus, Bartosz,
+From: David Heidelberg <david@ixit.cz>
 
-On 11/26/26 15:45, Vladimir Zapolskiy wrote:
-> The RESET_N pin of NT36672E panels is an active low signal, however
-> the driver drives the reset GPIO with inverted logical values, thus
-> the reset GPIO has to be described as active high in device trees,
-> which contradicts the panel hardware as well as the panel-common.yaml
-> convention.
-> 
-> Fix the driver to assert the reset GPIO to put the panel into reset,
-> and to deassert it to release the panel from reset along with adding
-> a gpiolib-of quirk, which enforces the active low polarity of the
-> NT36672E panel reset GPIO. With the quirk the reset signal levels
-> remain unchanged for dtbs, which describe the reset GPIO as active
-> high, and device trees, which describe it as active low, start to work.
-> 
-> To: Linus Walleij <linusw@kernel.org>
-> To: Bartosz Golaszewski <brgl@kernel.org>
-> Cc: linux-gpio@vger.kernel.org
-> Signed-off-by: Vladimir Zapolskiy <vz@kernel.org>
+The modem firmware on Google Pixel boards (Pixel 3 through Pixel 5a)
+expects the application processor to publish the SoC platform type,
+subtype and revision in the first vendor-reserved SMEM item before the
+modem is started. Represent that requirement as a boolean property on
+the MSS remoteproc node so the MSS driver can publish the data before
+booting the modem, instead of carrying a separate node and driver for
+it.
 
-can you please ack or better take this change to Linux GPIO tree?
+This patch was written with assistance from a large language model.
 
-Thank you in advance.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+ .../devicetree/bindings/remoteproc/qcom,msm8996-mss-pil.yaml     | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-> ---
->   drivers/gpio/gpiolib-of.c                      | 9 +++++++++
->   drivers/gpu/drm/panel/panel-novatek-nt36672e.c | 8 ++++----
->   2 files changed, 13 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/gpio/gpiolib-of.c b/drivers/gpio/gpiolib-of.c
-> index 8bc4562608e1..2e14173196e9 100644
-> --- a/drivers/gpio/gpiolib-of.c
-> +++ b/drivers/gpio/gpiolib-of.c
-> @@ -248,6 +248,15 @@ static void of_gpio_try_fixup_polarity(const struct device_node *np,
->   		 * compatible.
->   		 */
->   		{ "sdw10217201000",	"powerdown-gpios", false },
-> +#endif
-> +#if IS_ENABLED(CONFIG_DRM_PANEL_NOVATEK_NT36672E)
-> +		/*
-> +		 * The RESET_N pin of Novatek NT36672E panels is an active low
-> +		 * signal, however the panel driver and the device trees used
-> +		 * the inverted polarity and described the reset GPIO as
-> +		 * active high.
-> +		 */
-> +		{ "novatek,nt36672e",	"reset-gpios",	false },
->   #endif
->   	};
->   	unsigned int i;
-> diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36672e.c b/drivers/gpu/drm/panel/panel-novatek-nt36672e.c
-> index 85902338f10d..364e0855280f 100644
-> --- a/drivers/gpu/drm/panel/panel-novatek-nt36672e.c
-> +++ b/drivers/gpu/drm/panel/panel-novatek-nt36672e.c
-> @@ -372,12 +372,12 @@ static int nt36672e_power_on(struct nt36672e_panel *ctx)
->   	 * Reset sequence of nt36672e panel requires the panel to be out of reset
->   	 * for 10ms, followed by being held in reset for 10ms and then out again.
->   	 */
-> -	gpiod_set_value(ctx->reset_gpio, 1);
-> -	usleep_range(10000, 20000);
->   	gpiod_set_value(ctx->reset_gpio, 0);
->   	usleep_range(10000, 20000);
->   	gpiod_set_value(ctx->reset_gpio, 1);
->   	usleep_range(10000, 20000);
-> +	gpiod_set_value(ctx->reset_gpio, 0);
-> +	usleep_range(10000, 20000);
->   
->   	return 0;
->   }
-> @@ -387,7 +387,7 @@ static int nt36672e_power_off(struct nt36672e_panel *ctx)
->   	struct mipi_dsi_device *dsi = ctx->dsi;
->   	int ret = 0;
->   
-> -	gpiod_set_value(ctx->reset_gpio, 0);
-> +	gpiod_set_value(ctx->reset_gpio, 1);
->   
->   	ret = regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
->   	if (ret)
-> @@ -544,7 +544,7 @@ static int nt36672e_panel_probe(struct mipi_dsi_device *dsi)
->   	if (ret < 0)
->   		return ret;
->   
-> -	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
-> +	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
->   	if (IS_ERR(ctx->reset_gpio))
->   		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio), "Failed to get reset-gpios\n");
->   
+diff --git a/Documentation/devicetree/bindings/remoteproc/qcom,msm8996-mss-pil.yaml b/Documentation/devicetree/bindings/remoteproc/qcom,msm8996-mss-pil.yaml
+index 4a1b439f985e3..ecc6782a92245 100644
+--- a/Documentation/devicetree/bindings/remoteproc/qcom,msm8996-mss-pil.yaml
++++ b/Documentation/devicetree/bindings/remoteproc/qcom,msm8996-mss-pil.yaml
+@@ -91,16 +91,25 @@ properties:
+       - const: mss_restart
+       - const: pdc_reset # only valid for qcom,sdm845-mss-pil
+     minItems: 1
+ 
+   qcom,qmp:
+     $ref: /schemas/types.yaml#/definitions/phandle
+     description: Reference to the AOSS side-channel message RAM.
+ 
++  google,require-socinfo:
++    type: boolean
++    description:
++      The modem firmware on Google Pixel boards (Pixel 3 through Pixel 5a)
++      expects the application processor to publish the SoC platform type,
++      subtype and revision in the first vendor-reserved SMEM item (item 134)
++      before the modem is started. When present, the MSS driver fills that
++      item from the socinfo SMEM data before booting the modem.
++
+   qcom,smem-states:
+     $ref: /schemas/types.yaml#/definitions/phandle-array
+     description: States used by the AP to signal the Hexagon core
+     items:
+       - description: Stop modem
+         items:
+           - description: Phandle to the Shared Memory Point 2 Point or Shared
+               Memory Manager device handling the communication with a remote
 
 -- 
-Best wishes,
-Vladimir
+2.55.0
+
+
