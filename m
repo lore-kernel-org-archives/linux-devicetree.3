@@ -1,114 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315497;
-	b=UmlVGLtDDZj8VeFpNoq2Z9YLjLthiRaqGLSpCcoKWyjHk2YkqFWoKAqeruP4LcGrbDdl
-	 fuwfADrPdLyaQ6YmEKjK3DLEC7Otzz0LRp2xyZjBqfwNxP16lF/L8X0jyEpzX0IecpjZo
-	 PzgVFUgSBETxnVk/ajueYvq4wSgbPwbo9vU9H7K/2hhP4PTEV27Nw9SOFynGJMdvGJdBi
-	 M3O4LArVZY+vIRVYuoULJ+J7d/tLR+lBoKs3lhnuajbUB3laf7EcShdItbQtaD23JOgj8
-	 T2S3b7bwUxL3DHWuC4z/2jSFOpV52SYIM1FxlbVsES02KceXL0S/poM8r/+VT0/NB0w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315497;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nVGEtts3/6XppvxrsbqUONXr7797wSiZAxmd6PjJW04=;
-	b=jDJWcgT+RlIBdDVhv5x61+2kDQzf9PBVpxlH7ts16KmuTm1r9m3jqrzbRWSihYYG+EQs
-	 lVgKx/wBu7dS/e3jCC3ZUBlCmxxav0O9nK0Hq1kZTRuvWMmVfMiXmjMl4rJrUcBBPTFIH
-	 f63lpsLjZZln+3m1XoNe1Pu9/GKT+5IwSyM6uarU4RL9rTv0QPFjZ9MeLqyun2NDX4yuv
-	 ODbF1IZByWJKjuHJu0+w8zovv432Qh5LaQlwy3gWR56TYlSLl8gcJSbDQryPN5UtehHv8
-	 GdxIm6FJgK50zKjYX5m9lRqccJ1zRWA5bEhxbQdHQbfEwSLpuOhCN2hhNM4Lpv118Gg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xLtOkMq/";
-	arc=none smtp.remote-ip=209.85.217.45
-Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796315518;
+	b=ssJUoiQQgIRs1P5dZhfTaQMCZ2nSOVau4P+/3AmT98cEDMeh7/tubin0lG0XVrT+2zPL
+	 QOHh935XbM2mZM4dlNnzOtU/Llen+9GqPLtO/HA/50VM9TfwfwodEKDJgNVvAZWpfBHj1
+	 R8Vh0gxHw2k8pd7FhJj/8ylQChdVkbdGWdPTd0D5UkH85gmH8K75FDoiAp0UvyfagezOi
+	 ynIIIQ6qD+hR/b8WhC7P4fPsjeXqVEml8N4kVjxt4FauSq0CMDNS0PStIR0eBYOIQD3gF
+	 r18qwTq7e+++gqddRaRDaQG0Sr/qE5dJfG5h8wSZLmBZ3LuXVxfTnjrjBEc7LvJoyCg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315518;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=fzsq370Ztd9RSwRt53ObOPkM/vyXyicMuqV7oFX/FGg=;
+	b=kdTFslYJhsVZ82hyq2fFvN3MvNR2LmcAmBYtTRkPrMyUkPQB609CcKsd8JyZ6jtF5QCd
+	 X8IPE2gzBjAcAq78lgiL0rDJPfTtMvN3O0j4VMjB4prPdrTU19J0tQO+fi5NvEBzkZrYb
+	 BzBZ1Sjc0Mp5a/nYcXsMTHNPGiwAo8azzb0GmmMHypg0XAmnbWBBRqadud0wP9aasev/P
+	 YOzCdjr5R+IKZnFEqglx/mAhVvK2TpiNYh+ZJhTJmu6csAt6flkpvGnC11fw8879JEW8F
+	 WbcC2LCzMejVKG73x0cnHgMQCThKGsjrhLtNWwNArpxnuRQRb/vy6RwyvK6yzahVagQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=bqOS5frm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.11
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013011.outbound.protection.outlook.com [40.107.159.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD2D4606A33E
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD2D4606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE7AA606A337;
+	Thu,  3 Dec 2026 16:31:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE7AA606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xLtOkMq/
-Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7d2db1b9bf2so21428137.2
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 08:31:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796315495; x=1796920295; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nVGEtts3/6XppvxrsbqUONXr7797wSiZAxmd6PjJW04=;
-        b=xLtOkMq/FcW++s8ErPJc65+q1Hp949blPUxHAEKlcfCtRqSmNUCKU0h3YTdg16+X0D
-         SFo9s7nn7LJlYLtRKGCZT3guAqIqjus/Xz8N8DjtIGPUj2Sdyqkw+OgJPRTLgK3l4aIr
-         RC+EBXqov9Te67eCaGyUA74/7BT3YZD0IVLnEKTWB7WDC62ri6v0NW7AJfOlhW2/vnfY
-         /cHgAbcXJybAOuTIu9LvrS5R2KU6PgTLZOJinZ8tIrzhPyEBopdYtPk+lzeoINdI3fyd
-         FyHxTQaBDG97zX8aNj+V/9e5S0jZMOL+jtros2n32a0xuXbaATCUEhZGzIqxsYUyQbA+
-         2Xbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796315495; x=1796920295;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nVGEtts3/6XppvxrsbqUONXr7797wSiZAxmd6PjJW04=;
-        b=WWXnE06ynxs0zD1Dt103oUgmKSWH6kDqBTTG1RVuMu507hRaTICtalmi+/p1CgIyeG
-         uBPTzXvEphomJ09guD6c9zWQMYbjSSu6eIvn7Hjolz9ZWlKu1+9xQRWFnES0U9tEapcd
-         e/q5xLRCJBMUO7ZAjbBjLpu2w1oQon51rho/FCso1g+7LRDDglui1Wlfr5x3pFtg8WIJ
-         9EoCkbP9glgvphsQ9LVpJ8tQ5IHd1bfI2crREPnTrh3DIEwL6ZkGw372Lc6HKLh4u/2o
-         nIbXVzF6Wl7O/TqWpjLPTsSLRJPmuBL2Eg+cQn5lIHth1RSVv7C5DbOfZEzTSCrxqabT
-         nlag==
-X-Forwarded-Encrypted: i=1; AL+hErGaKXH9jh0tNfQePrEh2Sqr3vUef/wNnyGIro+DQ6gsQN2a/4KC/VVYn4toPJOBr0pwr8voLHHlwOGI@vger.kernel.org
-X-Gm-Message-State: APuU4Z8b3pqPmk3CY27DPt+UXP4+2Q78Spwid+PhD4apQQf67bwU6cBJ
-	jV0AIPVbKII5ErMIK6Q+RJP0xXHmj318Bl/UabVBQQrRaA9VwBvWAaBV
-X-Gm-Gg: AZFdTZc0Fo3CrkXczsR4+3O2Zfpuf9R0s6TyRqMs+I5QWr/m/tmdtqik+D3QJgTrdbw
-	RC9eu/hrrhv4c0p6nh2KsJzoCCUjUaiSQgXK6gbww/bhr1BTD2X4SMD3G0ScHL/JyD6no8zzsj+
-	uDfVXHe7tL3AzOXh8XpC97IFAMlTLLM5ut/6694fd09/PycPS7A0+ptO54n1Zx3e0C0+OtPTzdy
-	RTThk6bCoJs05b7tRNw5Zj3VyyWinRYZ7hus9QjhgLtcanidcB2l01m0Az5HOlXj6F808s9Mn4g
-	j8eXiflVFX8PfiBnuRbGgiRXojS6QyrOcmexeeevgKsKBUEcFn4ByAiJKptYgMRrX/byw1+uJy6
-	hsozN9DBeVoVQPEXH5/OCSGN22vliJTGtsZvvvgcgLH1BW0bfrWjqlwW+Q0243b2IbcD28U8GDG
-	4vqKdEmn15ErIh7lPy5ajEbBBE+6IbMddjWZHS2+ZPIIjUbG755XFP+X+1zbKALfarBdGOEY9lI
-	1gyhsNSlH4Yg0t93jspH0mDVAt44H8MuPaIIgXN7+tT8HLODJPmJgklogtsTnFVp+g12RgdWbp4
-	yL51TLtKaE54MT5gw2wJseKHSfXV3CDp0OlTeEt+7j0q1ASOB+zgaOftcb1X1/JyW1b0vhJCnep
-	rl3F8
-X-Received: by 2002:a05:6102:6889:b0:7c1:6de4:9f67 with SMTP id ada2fe7eead31-7d72b36b937mr32660465137.2.1796315494764;
-        Thu, 03 Dec 2026 08:31:34 -0800 (PST)
-Received: from AMD.home.internal (dhcp-9-244-10-60.gobrightspeed.net. [9.244.10.60])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d8dc6cfc97sm24312088137.5.2026.12.03.08.31.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:31:34 -0800 (PST)
-From: Enzo Adriano <enzo.adriano.code@gmail.com>
-To: andre.przywara@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org
-Cc: Maxime Ripard <mripard@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Junhui Liu <junhui.liu@pigmoral.tech>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Pablo Mazzini <pmazzini@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	Alexander Sverdlin <alex@sverdlin.org>,
-	Jun Yan <jerrysteve1101@gmail.com>,
-	Lukas Schmid <lukas.schmid@netcube.li>,
-	Cristian Filipescu <filipescu.cristian@gmail.com>,
-	Norman Herms <dockseed@proton.me>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v7 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
-Date: Thu,  3 Dec 2026 11:31:31 -0500
-Message-ID: <20261203-a733-cubie-a7s-dt-v7-5@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
-References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=bqOS5frm
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=EAdP5rRMfpn1+xD+A8bCcKRr7uwctgCFKppvnTUS3FIxsiUJlypDnji3r9ah/aUEFiP9bMiRwmLaT7xLk6EG0e6UAw/GrOMNsb9y7pZV+rsFRsNBUz4mlXFz1Yf+fer8Kb6CLjsex+T7bO1Ry0EfkNjeoULaG/vxV3kt4oRrwZInAnMNs3Mtv2iISKW5F+yxXu/RA0gDlZeqeRY5Z9PuxcLbI7mSHtYGCYsBwbCg905yY4teLqZUgTgsop3ofEKO3y4G1qydUlJcCmfZrosvMnt+2MYf2olN1MtWytFw7fBb7ORnYJ9kRWIUeltwRroEPLdGBcG2/SFuB5L1jngdfg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fzsq370Ztd9RSwRt53ObOPkM/vyXyicMuqV7oFX/FGg=;
+ b=Irgn1XflRPdbV5pekggohZCbk9zSg0G3MB4KTNTdb9kfaS1igqXr0ub8rAug1tVHaTkyOFMAaFNJF6BwA+GEeFqPNfKHOR2Mee4bWdKFP2X5Nba/+avKbjBTbQQf1s7vNHs396ZaT2yRkVb62d/IWa/CTpI5ev+rw2cFjttdXduVLl7Na8UzUT1bsft9UJN9ivh83n81lrNS+rmZJvylV4pDjs3hv3Lb3aDYwsmF2VYJjCUU9pXkykLGXJcJY1/jHNETgtjfKwyhzX9dJx9U1Lg4KnDeiVBzGtER2PyL11hFjeL172QEejs3ny2ScM2Vmx8zzQd3Ff7UVPwjvt2O0Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=fzsq370Ztd9RSwRt53ObOPkM/vyXyicMuqV7oFX/FGg=;
+ b=bqOS5frmFPd/LwmdkSTf3b5sIml2QLx7c3K6GsdJaLGI3H1KzPnUcz1JFSSYVGSmoCq6h0SDVeluab7jqNYGX+qPLOaHGXT3Bg2bkXIUjrwUOwzOjgRHBDl7QxINktynyHdfGbFKbzdVdUIEfOivCZFm2c4SvaG6vYl/Y65dD+sLhQE3ReSLE7j+KUD7ikjeDMPUGfHopx++OPy0zpCwKFHJnRQdQmOOtMDX3cDjos1wrecYd0sdlmi2IE7FLBl7OX9W3E/FNcA/fdYhHE0tqbqsUrUNBHYQj0Zu70VSwVhGBDD+WEtpX/a0XALBcygPQq4qOn8KvxX0wJoU//a1Gg==
+Received: from AS9PR05CA0010.eurprd05.prod.outlook.com (2603:10a6:20b:488::15)
+ by DB8PR10MB3132.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:fa::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Thu, 3 Dec 2026
+ 16:31:54 +0000
+Received: from AMS1EPF0000009C.eurprd02.prod.outlook.com
+ (2603:10a6:20b:488:cafe::8c) by AS9PR05CA0010.outlook.office365.com
+ (2603:10a6:20b:488::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 16:31:53 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ AMS1EPF0000009C.mail.protection.outlook.com (10.167.242.73) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 16:31:53 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
+ 2026 17:33:13 +0100
+Received: from [10.48.86.79] (10.48.86.79) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
+ 2026 17:31:52 +0100
+Message-ID: <7d34d95b-7714-42ee-b61f-8eaf34b73946@foss.st.com>
+Date: Thu, 3 Dec 2026 17:31:51 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -118,449 +104,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] arm64: dts: st: add gpio-delay for imx335 sensor
+ control on stm32mp2x
+To: Alain Volmat <alain.volmat@foss.st.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>
+CC: <devicetree@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+References: <20261116-stm32mp-imx335-fix-v1-0-01f538260f00@foss.st.com>
+Content-Language: en-US
+From: Alexandre TORGUE <alexandre.torgue@foss.st.com>
+In-Reply-To: <20261116-stm32mp-imx335-fix-v1-0-01f538260f00@foss.st.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMS1EPF0000009C:EE_|DB8PR10MB3132:EE_
+X-MS-Office365-Filtering-Correlation-Id: 266d4bd1-ac8a-4ff6-0f0e-08df515af0b6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|82310400026|376014|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021123027099003|261028144727099003|261026140227099003|261022105027099003|261021121427099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	vXwHJ1FMb0PdbNyZgmLsJeYJaRjsluuVcb/1vRZ2Xa0e6yEChUi15NGOilL7EqHJNW1VbuTRaVUjL5rh20lciZ5sdlPo78lbu3NZadGamPJevC1nIXaftEC6vLEn/6S5643gBica8NrQ2NIOVdROHeOM7sRcU9TKrMKq2bIoXjyn/jVnw+IGfOUGviZlP0Ri+FN9CSk1qyIQsiEkUEhqa3Ke/t7TYZBcauMalK2nHtD99XgHKjvTrv7WoGICPSTvVqaN6rqawBjorfUKc+EHlVPvZohygbfNMqrkNJ9dIhuF7DrGwmr3noSmoD8KC5svtE/2gFQ1Mm4DoG2xWnhR92+ZPGARfp6B93Pbx5ofSZGgXfVv59vJpH9PdzAxVgZGOYIUlxqjYy30lQpI17D0foHUKD555H6HdXGRsEXIyPuvTjK3X6zWjXqnD7uMal1/pmpzydSF/tux+81bPBWVjYO/gZz/vDbXhNfloQx5y7ZMI3/D2F65BViE7Yjy/jm6Tx/6bDwZF8iYKrl7SEI+mIElh/+RwhE+u/FGOAB6nE/fXhctGoR8bsb9/Ak4G2q3MOMxjJb+RCOpv4x8Iy6wjVDsJN+GmX6sn20laOrUnXHvdVleKXnTh0tjuRw9f01S8GMnAEejBEJbJ/H8WawiRPUnRSTaT2op30Qrfq68tWB0jVu0T5er0XIXYI+E6LVC7TJEY2gMy8fXs/ss2YEauw==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(82310400026)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261028144727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	Od4CgoIt/0vBfx98EggAEaMBqa9UYRmHT1MOw8C8/ITaXHBBiR87ei5sCxx3+0Qdfur3AG6bUm6F4IWStnJJNxZlpKvYmEpkVtwnjH1BObsBPnStH55Qx+OWeUa8njBsKjUywbTZKxIdDjsHAfC7+UYAB8B1E/wm+IbnCV6fpvS5j07P7MKdThQEF6/sioAAdy3jCVZOKeklaloBc9dnX6bnKbcYAekNvPkLGYgn6dFUr1+JVXMlH6FNGtgfBrbJdg6q0I6bNF3AUoovgKpp/ER58jYWwFb1FAz7//ntRQgqtXeGrNFQa3QaSXKzjPR2Q+5EsUj10EmxYI6quIsq1Z/zffTHfBgzk3J7jQhYYPQz1P1GOIs8Yb0XQ52pGFhcCcfQ/47izR8fRl4eytYa/sf2jWBc4L/Km644tVAvgfuFBMR7NXh/lfsmW1+oApBc
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 16:31:53.6389
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 266d4bd1-ac8a-4ff6-0f0e-08df515af0b6
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	AMS1EPF0000009C.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR10MB3132
 
-From: Andre Przywara <andre.przywara@arm.com>
+Salut Alain
 
-The Radxa Cubie A7A is a single board computer using the Allwinner A733
-SoC. It features:
-  - Allwinner A733 SoC (6*Arm Cortex-A55 + 2*Arm Cortex-A76)
-  - Imagination BXM-4-64 MC1 GPU and 3 TOPS NPU
-  - 2-16 GiB LPDDR5 DRAM
-  - AXP318W PMIC
-  - eMMC and UFS socket
-  - single lane PCIe 3.0 via FPC connector
-  - microSD card slot
-  - bootable SPI NOR flash
-  - HDMI 2.0 and MIPI-DSI connector
-  - MIPI-CSI camera connector
-  - GBit Ethernet socket, with optional POE support
-  - unknown Bluetooth and WiFi
-  - USB-C 2.0 OTG port (also primary power supply)
-  - USB-A 3.1 host port
-  - 3* USB-A 2.0 host ports (via hub)
-  - 40 pin GPIO connector
+On 11/16/26 11:31, Alain Volmat wrote:
+> The IMX335 sensor used on stm32mp2x boards has its reset line connected
+> to an RC, leading to the need for an additional delay when controlling
+> the sensor.
+> Add a gpio-delay node for this reset line in order to cop with that.
+> 
+> Signed-off-by: Alain Volmat <alain.volmat@foss.st.com>
+> ---
+> Alain Volmat (3):
+>        arm64: dts: st: add delay on imx335 reset gpio on stm32mp257f-dk
+>        arm64: dts: st: add delay on imx335 reset gpio on stm32mp257f-ev1
+>        arm64: dts: st: add delay on imx335 reset gpio on stm32mp235f-dk
+> 
+>   arch/arm64/boot/dts/st/stm32mp235f-dk.dts  | 9 ++++++++-
+>   arch/arm64/boot/dts/st/stm32mp257f-dk.dts  | 9 ++++++++-
+>   arch/arm64/boot/dts/st/stm32mp257f-ev1.dts | 9 ++++++++-
+>   3 files changed, 24 insertions(+), 3 deletions(-)
+> ---
+> base-commit: 3cebbcae3ae383e63f62cd033a2b14a9140e0eb9
+> change-id: 20261112-stm32mp-imx335-fix-e3ec6c41486d
+> 
+> Best regards,
+> --
+> Alain Volmat <alain.volmat@foss.st.com>
+> 
 
-Add initial support for the peripherals we have DT bindings for so far,
-including UART, PMIC, SD card, some EEPROM and an external RTC chip.
-The PMIC rails assignment has been determined by the schematic.
+Applied on stm32-next.
 
-Signed-off-by: Andre Przywara <andre.przywara@arm.com>
-[enzo: use BLDO1 for vcc-pk as Jerome found, constrain ELDO1 to
- 0.87-1.12 V as agreed for LPDDR5 VDD2L, rename the 32 kHz clock node,
- drop cap-sdio-irq and always-on from SWOUT2 and the fixed regulators,
- use interrupts-extended and a level-low RTC interrupt, sort nodes and
- drop unused labels]
-Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
----
-Changes in v7:
-- Use BLDO1 for vcc-pk-supply and constrain ELDO1 to 0.87-1.12 V.
-- Rename the 32 kHz clock to clock-osc32k, drop cap-sdio-irq and use a
-  level-low RTC interrupt.
-- Drop regulator-always-on from the fixed regulators and SWOUT2, use
-  interrupts-extended and C comments, sort the nodes and drop unused
-  labels.
-
- arch/arm64/boot/dts/allwinner/Makefile        |   1 +
- .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 378 ++++++++++++++++++
- 2 files changed, 379 insertions(+)
- create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-
-diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
-index 62fab1d727d0..cdeb966031ee 100644
---- a/arch/arm64/boot/dts/allwinner/Makefile
-+++ b/arch/arm64/boot/dts/allwinner/Makefile
-@@ -69,5 +69,6 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a527-cubie-a5e.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-avaota-a1.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-orangepi-4a.dtb
-+dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7a.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7s.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7z.dtb
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-new file mode 100644
-index 000000000000..e1e1db00bada
---- /dev/null
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-@@ -0,0 +1,378 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
-+/*
-+ * Copyright (c) 2026 Arm Ltd.
-+ */
-+
-+/dts-v1/;
-+
-+#include "sun60i-a733.dtsi"
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/leds/common.h>
-+
-+/ {
-+	model = "Radxa Cubie A7A";
-+	compatible = "radxa,cubie-a7a", "allwinner,sun60i-a733";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	osc32k: clock-osc32k {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <32768>;
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		power-led {
-+			function = LED_FUNCTION_POWER;
-+			color = <LED_COLOR_ID_GREEN>;
-+			/*
-+			 * The LED is connected between VCC and GND, so it
-+			 * turns on as soon as the board gets power. But a
-+			 * transistor allows to pull down the anode to GND,
-+			 * so the LED can be turned off.
-+			 */
-+			gpios = <&pio 9 26 GPIO_ACTIVE_LOW>; /* PJ26 */
-+			default-state = "on";
-+		};
-+
-+		status-led {
-+			function = LED_FUNCTION_STATUS;
-+			color = <LED_COLOR_ID_BLUE>;
-+			gpios = <&pio 9 27 GPIO_ACTIVE_HIGH>; /* PJ27 */
-+		};
-+	};
-+
-+	/* discrete SY8089A DC/DC step-down regulator */
-+	reg_vcc2v4: regulator-2v4 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "ldo-input";
-+		regulator-min-microvolt = <2400000>;
-+		regulator-max-microvolt = <2400000>;
-+		vin-supply = <&reg_vcc5v>;
-+	};
-+
-+	/* board wide 5V supply from the USB-C connector */
-+	reg_vcc5v: regulator-5v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc-5v";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+	};
-+};
-+
-+&cpu0 {
-+	cpu-supply = <&reg_dcdc5>;
-+};
-+
-+&cpu1 {
-+	cpu-supply = <&reg_dcdc5>;
-+};
-+
-+&cpu2 {
-+	cpu-supply = <&reg_dcdc5>;
-+};
-+
-+&cpu3 {
-+	cpu-supply = <&reg_dcdc5>;
-+};
-+
-+&cpu4 {
-+	cpu-supply = <&reg_dcdc5>;
-+};
-+
-+&cpu5 {
-+	cpu-supply = <&reg_dcdc5>;
-+};
-+
-+&cpu6 {
-+	cpu-supply = <&reg_dcdc3>;
-+};
-+
-+&cpu7 {
-+	cpu-supply = <&reg_dcdc3>;
-+};
-+
-+&hosc {
-+	clock-frequency = <26000000>;
-+};
-+
-+&i2c0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&i2c0_pg_pins>;
-+	status = "okay";
-+
-+	eeprom@50 {
-+		compatible = "belling,bl24c16f", "atmel,24c16";
-+		reg = <0x50>;
-+		pagesize = <16>;
-+		vcc-supply = <&reg_aldo1>;
-+		wp-gpios = <&pio 2 7 GPIO_ACTIVE_LOW>; /* PC7 */
-+	};
-+};
-+
-+&mmc0 {
-+	bus-width = <4>;
-+	cap-sd-highspeed;
-+	cap-mmc-highspeed;
-+	cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>;   /* PF6 */
-+	disable-wp;
-+	vmmc-supply = <&reg_swout2>;
-+	status = "okay";
-+};
-+
-+&pio {
-+	vcc-pb-supply = <&reg_swout2>;	/* via VCC-IO */
-+	vcc-pc-supply = <&reg_cldo5>;
-+	vcc-pd-supply = <&reg_swout1>;
-+	vcc-pe-supply = <&reg_bldo1>;
-+	vcc-pf-supply = <&reg_swout2>;	/* via VCC-IO */
-+	vcc-pg-supply = <&reg_aldo1>;
-+	vcc-ph-supply = <&reg_swout2>;	/* via VCC-IO */
-+	vcc-pj-supply = <&reg_swout1>;
-+	vcc-pk-supply = <&reg_bldo1>;
-+};
-+
-+&r_i2c0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&r_i2c0_pl_pins>;
-+	status = "okay";
-+
-+	pmic@36 {
-+		compatible = "x-powers,axp318w";
-+		reg = <0x36>;
-+		interrupts-extended = <&nmi_intc 0 IRQ_TYPE_LEVEL_LOW>;
-+		interrupt-controller;
-+		#interrupt-cells = <1>;
-+		aldo156in-supply = <&reg_vcc5v>;
-+		aldo234in-supply = <&reg_aldo1>;
-+		bldoin-supply = <&reg_vcc2v4>;
-+		cldoin-supply = <&reg_vcc2v4>;
-+		dldoin-supply = <&reg_vcc5v>;
-+		eldoin-supply = <&reg_dcdc9>;
-+		ips-supply = <&reg_vcc5v>;
-+		vin19-supply = <&reg_vcc5v>;
-+		vin23-supply = <&reg_vcc5v>;
-+		vin45-supply = <&reg_vcc5v>;
-+		vin678-supply = <&reg_vcc5v>;
-+
-+		regulators {
-+			reg_aldo1: aldo1 {
-+				/* PortL (this PMIC) and USB 3.3V supply #1 */
-+				regulator-name = "vcc-pl-usb";
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-always-on;
-+			};
-+
-+			aldo5 {
-+				regulator-name = "vcc-ac101-codec";
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+			};
-+
-+			reg_bldo1: bldo1 {
-+				regulator-name = "vcc-pe-pk-mcsi";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+			};
-+
-+			bldo2 {
-+				regulator-name = "vcc-lvds-lcd";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+			};
-+
-+			bldo4 {
-+				regulator-name = "vcc18-codec";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+			};
-+
-+			cldo1 {
-+				regulator-name = "vcc18-lpddr";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-always-on;
-+			};
-+
-+			cldo2 {
-+				regulator-name = "vcc18-hdmi";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+			};
-+
-+			cldo3 {
-+				regulator-name = "vcc-pll-dram-avcc";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-always-on;
-+			};
-+
-+			reg_cldo5: cldo5 {
-+				regulator-name = "vcc-pc-combo";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+			};
-+
-+			dcdc1 {
-+				/* VCC3V3 on GPIO connector and power LED */
-+				regulator-name = "vcc-wifi-hub-pci-gpio-led";
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-always-on;
-+			};
-+
-+			dcdc2 {
-+				regulator-name = "vdd-sys-dram-ve-combo";
-+				regulator-min-microvolt = <800000>;
-+				regulator-max-microvolt = <800000>;
-+				regulator-always-on;
-+			};
-+
-+			reg_dcdc3: dcdc3 {
-+				regulator-name = "vdd-cpub";
-+				regulator-min-microvolt = <800000>;
-+				regulator-max-microvolt = <1050000>;
-+				regulator-always-on;
-+			};
-+
-+			dcdc4 {
-+				regulator-name = "vdd-gpu";
-+				regulator-min-microvolt = <800000>;
-+				regulator-max-microvolt = <960000>;
-+			};
-+
-+			reg_dcdc5: dcdc5 {
-+				regulator-name = "vdd-cpul";
-+				regulator-min-microvolt = <800000>;
-+				regulator-max-microvolt = <1050000>;
-+				regulator-always-on;
-+			};
-+
-+			dcdc6 {
-+				/* Voltage set by DRAM init routine */
-+				regulator-name = "vcc-draml-vddq";
-+				regulator-min-microvolt = <500000>;
-+				regulator-max-microvolt = <600000>;
-+				regulator-always-on;
-+			};
-+
-+			dcdc7 {
-+				/* Voltage set by DRAM init routine */
-+				regulator-name = "vcc-dram";
-+				regulator-min-microvolt = <1050000>;
-+				regulator-max-microvolt = <1100000>;
-+				regulator-always-on;
-+			};
-+
-+			dcdc8 {
-+				regulator-name = "vcc-ufs-io";
-+				regulator-min-microvolt = <1200000>;
-+				regulator-max-microvolt = <1200000>;
-+			};
-+
-+			reg_dcdc9: dcdc9 {
-+				regulator-name = "eldo-input";
-+				/*
-+				 * The schematic says 1.25V, but the
-+				 * granularity of DCDC9 is 20mV in this range.
-+				 */
-+				regulator-min-microvolt = <1240000>;
-+				regulator-max-microvolt = <1260000>;
-+			};
-+
-+			dldo1 {
-+				regulator-name = "vcc-efuse";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-always-on;
-+			};
-+
-+			dldo6 {
-+				regulator-name = "vcc-ufs";
-+				regulator-min-microvolt = <2500000>;
-+				regulator-max-microvolt = <2500000>;
-+			};
-+
-+			eldo1 {
-+				regulator-name = "vcc09-lpddr5";
-+				regulator-min-microvolt = <870000>;
-+				regulator-max-microvolt = <1120000>;
-+				regulator-always-on;
-+			};
-+
-+			eldo6 {
-+				regulator-name = "vdd-cpus-usb";
-+				regulator-min-microvolt = <800000>;
-+				regulator-max-microvolt = <800000>;
-+				regulator-always-on;
-+			};
-+
-+			rtc-ldo {
-+				regulator-name = "vcc-rtc";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-always-on;
-+			};
-+
-+			reg_swout1: swout1 {
-+				regulator-name = "vcc-pd-pj-lcd-ephy";
-+			};
-+
-+			reg_swout2: swout2 {
-+				/* SoC VCC-IO and USB 3.3V supply #2 */
-+				regulator-name = "vcc-io-sd-emmc-ph-usb";
-+			};
-+		};
-+	};
-+};
-+
-+&r_i2c1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&r_i2c1_pl_pins>;
-+	status = "okay";
-+
-+	rtc@51 {
-+		compatible = "haoyu,hym8563";
-+		reg = <0x51>;
-+		#clock-cells = <0>;
-+		interrupts-extended = <&r_pio 0 3 IRQ_TYPE_LEVEL_LOW>; /* PL3 */
-+	};
-+};
-+
-+&r_i2c1_pl_pins {
-+	/*
-+	 * The schematic shows external pull-up resistors, but still the
-+	 * internal pull-ups are required somehow.
-+	 */
-+	bias-pull-up;
-+};
-+
-+&r_pio {
-+	/*
-+	 * Specifying the supply would create a circular dependency.
-+	 *      vcc-pl-supply = <&reg_aldo1>;
-+	 */
-+	vcc-pm-supply = <&reg_aldo1>;
-+};
-+
-+&rtc {
-+	clocks = <&r_ccu CLK_BUS_R_RTC>, <&hosc>, <&r_ccu CLK_R_AHB>,
-+		 <&osc32k>;
-+	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
-+};
-+
-+&uart0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart0_pb_pins>;
-+	status = "okay";
-+};
--- 
-2.53.0
-
+Regards
+Alex
