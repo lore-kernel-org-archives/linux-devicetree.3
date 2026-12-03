@@ -1,57 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317410;
-	b=PFch1ATXCwmXm0cxSeos+BgTRVjDt78muqChjSkc1kPBAJ1LQUXNFIHNm9g8VT9nnMI0
-	 4tB4VTxjbeMjoAU0C+kJ+YS+1TiWTQ6DX4u/rsQgT7mqPqbOTZ1nOGO0+T1wYTEHGp0PU
-	 bXSPNOD7WWv1dVmcPndoFs6EFCD6qU7mw0dNL+AYmzMEP3Ht/9o7TUA4s0P0xY4nbjrfv
-	 NYo88hhhgwqNSoTk1R7u36uJyLW6caXyqUFuFn22Nza8BKf2rhB1mwlyywWPHx0TIf7PN
-	 YLKD5ypzcia/7H0WVaWGNrw7V0GBvuh3sjPsDfjWIm6m3k9tU+Oi2bcbBF9GwchiLfw==
+	t=1796317425;
+	b=e3a+xC+qqQLfN2YtVrYSlnNu88ynuekRV6sHEWSc9Yk50JKD8ENKNMuE5KjsN9aQPn5T
+	 meBsi+UeFgTmfb3VztqoZAJtsYHT0FNm4+bDKl14vhTnvPNFFGtd8hx0GAsr2EGgUWZxx
+	 EEr9GVy397dr7J/q8pLp7tvsxF32//wZlDRwHZzQ6siH3dohzLw2bPWClCDvVu+0XHFXX
+	 aSNOFIWopUqn/st9mHl4O+muYgvk1xjRhSAXk8k/cuKnw+vl315mwt2yZZgVX2LIh36WC
+	 up1R6DnlBUMjhPLitPSXji+VegngAqEVobqw8+dbM13p1xt1H45/SGoBgGdZu1LjjJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317410;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=eduZAHsrPkTYtuE3AtMDj3f6pis7hrCBG7tWP8j9pOM=;
-	b=2sUxd5X6lFGRNjWi9xYMLeb/8+J2PFHrMfx0+5Zg3t2FLJ6NjAVUTXRRlo14576dl1P2
-	 PSlnf7y+HAr0mmplT2uHFPmsN5UKpr0PXZ1kl7NwQOU2/r2xKUfslgwB6Rku3tspH52QR
-	 lXRX774j5uWcrQpfVr1SdBjAJ8MfI4HaB4Cm8agQFLdg+tdkW7LYFRfd9JbVtxPH/spVC
-	 qMc9cTPlTWv0dWCeL+kqlXLy5JNFZoINEhM5IqhgU71YuxzQl8NjYn6/Cg7+5bJH3BU9X
-	 Qo24dXTwJTRO39oUA7aeVKd5382Az3HFT7ht/FKyDEw3BhSM6UvAtenpNnchDWEJ6tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317425;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=LvKkXk+ZkIv8yxb33iFxwaSrSA4OM/Hz/cYnt1amn0I=;
+	b=c0h/ICMbJ1+vk35FlOzI18TAVJl4wfscSlMRRAxwqPAUgq1/ncmPpzIEf+il/kcPTj2I
+	 JEVfqOd2+n8fUOdlyu8AnKzsTzZAxwWyru/GGIVGbwyrVc81wMOHUlJUC75chM8wm5NtY
+	 u5vkFWHWXVP2ngCG7pNZ5H+eK8vADM3HnGoMqLvTS876KBvR/mkJjAdaazUuxVzVXrMjT
+	 BhrvRo8ziaULqI3WtBTr/7O1hXsJhCe2T+fgnqyjuoQhVIPEIKwxMGsZ4obPmZd1TCcnf
+	 U8pNVNBexXbzxJquIJ432+fFOGF8ADbzejNamQgo7wlNXfZtedJeR/tAs+hBrKAAU8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlonY9Qr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hlbLmXG4;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C16606A333
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 17:03:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB9A606A681;
+	Thu,  3 Dec 2026 17:03:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDB9A606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlonY9Qr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EAE41F00939;
-	Thu,  3 Dec 2026 17:03:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796317409;
-	bh=eduZAHsrPkTYtuE3AtMDj3f6pis7hrCBG7tWP8j9pOM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PlonY9QrqPAEAwHhXXgfSAgwPd8so2CV6TpHDwba3VKI//JJCuJ3KhccCd9Mdl56V
-	 8dpwZNIMHh65MdB12uG9SerNqtlqfe5a1PtHdUVewerWL7pNSBVoENaunvkR7gmWYr
-	 PAIAAQHk1iK1jCkTw6gK/qsyVEA/2I8taMT2wfoX2rcSCEBL/3UI7hW/1qonTGEWhv
-	 AZbQov3B+uilz9SAKBsR9ScSNUujhpsLN6jAfAIeSUi/ldx8h5OEjsBuA7D+YNHA+Y
-	 KVxK+wxYFLFPNd6AymZzz2U1TOokJ+t0PK46T4uRDfH+D71e5lKDMZM8/+jT9Cpk8R
-	 GCmnkMdC5piPQ==
-Message-ID: <sashiko-outbox-248233@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 11/18] iio: adc: ad4170-4: Fix sinc5 filter FILTER_FS
- range on AD4190-4 and AD4195-4
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Janani Sunil" <janani.sunil@analog.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-ad419x-release-v1-11-18578ab50524@analog.com>
-References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
- <20261203-ad419x-release-v1-11-18578ab50524@analog.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 17:03:29 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hlbLmXG4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796317425; x=1827853425;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=LvKkXk+ZkIv8yxb33iFxwaSrSA4OM/Hz/cYnt1amn0I=;
+  b=hlbLmXG4Of5slVIQBkV9Wu2w+/kAYfbAzMSYY4HkH9C2QNyY+/teMYFf
+   bgzub3D98vrfI9X6QVv4fL9QH34Bjrce/xSHAXqab2TzvEBm0zIE7Lu15
+   AtevTRWVhN0ytS2QtdmiWwaQgRQUGSXJg6IFtEsCA5VxHkkWPAxd5eleQ
+   NIbOsnjJmhUJ+eJmm2HJVG7qomHTCYIk+EwD0GcyoMbeywEISBZaWw/5m
+   Wz3uhpXGTT/9JQkeNWSiiDEhFmxcslSdrOK41x00KTfXClS21GhEWr48/
+   YJC2GXCBEgMjsJ7MREkWh7D6hIIO0dLXeozyJxr9sgCK98OM7uzlq6R8F
+   w==;
+X-CSE-ConnectionGUID: I0jZbXZeR9ayKqoTufWpww==
+X-CSE-MsgGUID: BJLbR/WcSji0s9HmKFFQuQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5166795"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="5166795"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:03:43 -0800
+X-CSE-ConnectionGUID: +K/GWWsASoyXTtONsmt7ig==
+X-CSE-MsgGUID: yxfJF36aTa6hr1VI/BmhUQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="13893443"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:03:41 -0800
+Date: Thu, 3 Dec 2026 19:03:37 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux@analog.com,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Subject: Re: [PATCH v2 07/11] iio: adc: ad7793: enable the AVDD and DVDD
+ supplies
+Message-ID: <axGg6dpyLbnsvyLP@ashevche-desk.local>
+References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
+ <20261202-iio-adi-legacy-platdata-v2-7-0fd64abe73f4@analog.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,35 +86,23 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202-iio-adi-legacy-platdata-v2-7-0fd64abe73f4@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] iio: adc: ad4170-4: commit message misstates pre-patch sinc5
-  clamp lower bound
---
+On Wed, Dec 02, 2026 at 05:05:39PM +0000, Nuno Sá wrote:
+> The driver never enables the AVDD and DVDD supplies, so the device only
+> works if something else keeps them on. Get and enable both of them at
+> probe.
 
-commit 7f67ff2acd8dd94156add9685cf1c1fe794da48d
-Author: Janani Sunil <janani.sunil@analog.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 
-iio: adc: ad4170-4: Fix sinc5 filter FILTER_FS range on AD4190-4 and AD4195=
--4
+-- 
+With Best Regards,
+Andy Shevchenko
 
-This commit adds a separate sinc5 FILTER_FS table starting at 4 for the
-AD4190-4 and AD4195-4 in ad4170_chip_info and updates the sinc5 sample
-rate calculations and clamp lower bound to use it.
 
-> The same table supplies the lower bound filter_fs is clamped to when the
-> sinc5 filter is selected, so the clamp does not lift a FILTER_FS of 1 or
-> 2 to a value the part accepts.
-
-[Severity: Low]
-Is this paragraph accurate about the pre-patch code?
-
-Before this commit, ad4170_set_filter_type() clamped setup->filter_fs
-against the hardcoded AD4170_SINC5_MIN_FS macro (1) rather than the
-table.  The next paragraph notes that this patch moves the clamp lower
-bound to the table, which contradicts the sentence above.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-ad419x-rel=
-ease-v1-0-18578ab50524@analog.com?part=3D11
