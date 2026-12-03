@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280192;
-	b=sEp8DEzed1fDt6YkO3TQ4kosUPbwmSNbL79l1O+1W+hkhxLnjRtvvv0CbsoU4criAdyw
-	 K7Uq9N0wUUwbQMV/wsfydGRHtnKu0VDwqLymNRIIeloOzHRw5N2Oo03j5E3QQrBmNQwZ1
-	 +cVWg9jzHdyaYPUhYIezci8ZHvCPD56tq+YPv6hLJKV7fIBjn4ZX0UIfpxSr26lHaAMhG
-	 BHwizGmxtvYxJUC+GUMiw89KxklMvKV8j8Tazi2v248f0UqxG4tkatLW5h2I+CxNgbEOh
-	 cDXUPWNtpD45k+cpv/p4lNJDmOHiXkANF2q1ynItHiwLZApAzXMcYoLv+3mFbIzeoJw==
+	t=1796280213;
+	b=VpFArmtDiy/raa8IAIvnO9p1TaUAYEIpL1xckrZ0j21ZniqSDFOm4vwBOBx8k5qz1kZv
+	 YahdkjeUZv3pfAm0OeKz1cTt+sVNxWXmu5dNglrf8DhyKKZOkODPjishp0pePnIauOuhK
+	 d3XJvhe0RBpg4wGHH2a5du342GGdrUX3sIY3m2srYMbWG57Sx+mzXbviWUZ/xzdks1syA
+	 2EYgTy4FevLmTFKomG+F7N5AobkZ4U0o78U45VAM8kbyyjVSJ/SEf6c9Epq6yOjsS/+Z7
+	 ro78iwqex4F66OHg883Bl0oLpTxzP4TTi/MaFfbjVO+VR4D71FhrJ4UUsSUU3XwifyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280213;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=WcyvY8i84RvC0BlBXR9ramZRiuW4gBtZSMaQrV6OvJQ=;
-	b=l0PWuEStN51LVT5y4h0zKo9So0Rs7j6qLytYiXcCd1WiyJw9SoBeRC1BHAoJ0sKldFsJ
-	 3kU5TBX9evcCm40FMPxFCqgGilz49c3R8b+5jNkR1C82eHcZ1I+Ql+7rSM+JkA4nxU+jT
-	 z46rkznL7SdK+CWk6XFZGfjzdAY/GRH1yIZQTBsVqLj7K1Idpp7aLJAq01UgRPc6akspU
-	 Kx6072u1JPUgL1l64BuwsdgH8JvMSgIEYwBXtb9kZFQ6NHre2YXPKeWnxMbjhG1YQMvS1
-	 +BYybnO5lo6HKXvgMWgThujXBwH78JsDD9Ouj1T92drCXnTOjWtvVk9Da044HRxWE9g==
+	bh=bYjyahjlfc5V9GevO6T0EpFbvXNu+/q0Ixy8pp/Wun0=;
+	b=zud6Utd0qegju2ZM0ye8rxzRxzje4CYcWzCUomdYQTCSGAnzx20yUcSysNdbchO4dVGe
+	 OPTJ9j/3QOr8K0otBe2rTSvnI9BWBI2bYfbVCysuYznhEaVKQN+Vskudsrw4wENkgRVqF
+	 CcW/soMyFJNWMN9Zyub9FksUUwTyhexojiSZjNypF7l0nQqXZ7pLWQorHg67/lZcyZfyf
+	 IHWD0EeTwJ/JI/lmzLOq5A742ZeMxSGOZdJeY4INLHXCfIv00la7G8H3WwshW3CkrE3V8
+	 EM1eTscUQPqYabrW5FStv6gPptz318/VhpSb2lWLd/LTUiJJ0MujN7mD4Vyrzb8WqNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+camNGn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JH+Ywz0K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92849606A33C
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 06:43:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A08C0606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 06:43:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+camNGn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 159ED1F00896;
-	Thu,  3 Dec 2026 06:43:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JH+Ywz0K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B93781F000C1;
+	Thu,  3 Dec 2026 06:43:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796280192;
-	bh=WcyvY8i84RvC0BlBXR9ramZRiuW4gBtZSMaQrV6OvJQ=;
+	s=k20260515; t=1796280213;
+	bh=bYjyahjlfc5V9GevO6T0EpFbvXNu+/q0Ixy8pp/Wun0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=X+camNGnpSFz0SXasApI/b+AoqKPYe8tMeKEnAKCfq7k3jVPqpmgAPqqTTlckWcOP
-	 4RcUnXqagsTSuEgZ2e5WfNjrVQeunIfl976ZhHptG6EU+aQtfUIKg0tuQRf9hy12pt
-	 qKgfANA/96mge+vf5jn3sfe/KBga7xTRPX32fc9WkMa4eOrP7artJXZVJC46+pC9fx
-	 oGNHE86YjmitHUh9zYLgdDotAqLskSVVgDRjO+BvVDiBFK2cgjSGN8XxeyCIoXGQYR
-	 L2xZq85gdTKn+tBdHD/eC6GvNMQ8q/yaACheE0x5HSUV5z0D8yzkbkFsRQvrR6X/eg
-	 VXm6rUG/Es8OA==
-Message-ID: <sashiko-outbox-247244@kernel.org>
+	b=JH+Ywz0KwdaqOyR0bvcbbcSrkoe/BPOFG7zd0hEfhE3XKMH4GdHkcdyPBogqHjk4+
+	 1w8gR7c968BRnFXluIIYPinOFBegxIzHHOc3SWrev0Vt6s5YDaN76W+ACbRRqBszbS
+	 RJavZ+AGqcryWOTwgZCnnT/Zj5HULs+doGMr+efsqm6X/pP6sk55VdLmXFEeaO6xuD
+	 XgU2foaZM3GtleT8zOdwOKDt1uShitOpJrDj4JO9ECiZzEodb6+9kWlp4kfgYyquxy
+	 jKLdSTuzWTAIdbhgZp2iKF0qXPrDsNELQy7C7YE2ak8Y+2yXqHyCWbp95LWWrQo282
+	 4LHkXQsgyzaMw==
+Message-ID: <sashiko-outbox-247245@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] arm64: dts: qcom: ipq9650: add reset to SDHC
+Subject: Re: [PATCH 1/4] arm64: dts: qcom: ipq5332: add reset to SDHC
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kathiravan Thirumoorthy" <kathiravan.thirumoorthy@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-ipq_sdhc_reset-v1-4-eaf221188ac8@oss.qualcomm.com>
+In-Reply-To: <20261203-ipq_sdhc_reset-v1-1-eaf221188ac8@oss.qualcomm.com>
 References: <20261203-ipq_sdhc_reset-v1-0-eaf221188ac8@oss.qualcomm.com>
- <20261203-ipq_sdhc_reset-v1-4-eaf221188ac8@oss.qualcomm.com>
+ <20261203-ipq_sdhc_reset-v1-1-eaf221188ac8@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 06:43:11 +0000
+Date: Thu, 03 Dec 2026 06:43:32 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,14 +62,14 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] arm64: dts: qcom: missing Fixes trailer for IPQ9650 SDHC reset
+- [Low] arm64: dts: qcom: missing Fixes trailer for IPQ5332 SDHC reset
   fix
 --
 
-commit caff921ec8727b73a635d64eca3291a921120f9f
+commit 398b29ae5ef0956c9476baf29188ee36066d45ff
 Author: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
 
-> arm64: dts: qcom: ipq9650: add reset to SDHC
+> arm64: dts: qcom: ipq5332: add reset to SDHC
 >
 > Add the reset to the SDHCI controller node, so the controller can be
 > reset to avoid timeout issues caused by the configuration left behind
@@ -79,12 +79,12 @@ Author: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
 omm.com>
 
 [Severity: Low]
-This looks like a bug fix for SDHC timeout issues on IPQ9650, where the
-sdhc node was added without the GCC_SDCC_BCR reset.  Should this include:
+This fixes SDHCI timeout issues on IPQ5332, and adding a Fixes tag allows
+stable trees to pick it up.  Should this include:
 
-  Fixes: 8cef25a0044d ("arm64: dts: qcom: add IPQ9650 SoC and rdp488 board =
+  Fixes: 0360f0ea8c0f ("arm64: dts: qcom: add IPQ5332 SoC and MI01.2 board =
 support")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-ipq_sdhc_r=
-eset-v1-0-eaf221188ac8@oss.qualcomm.com?part=3D4
+eset-v1-0-eaf221188ac8@oss.qualcomm.com?part=3D1
