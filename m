@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796327601;
-	b=McT09Z13J14sNFO9iGI5hLS2uUpz9rLI0c/uKrdRlAZX8oP+dHcJ81E3PoX8JnNZDTkT
-	 6BPJKfaXrlKCVePqJPykHt4oThZAbNG7f/OUPvR3hQLInaVcfCdAVjdoRudzr6TYZ5RAq
-	 x95gUw3ZIgTna5C699+i8Z38zlJoipp2ZLlJZBCPl6353oCR5rI64V1vx7gwY1anE6aM/
-	 N2j6fNAexBKhTHKJLsGyIdFoMJ+S8M1Ncascg4GEAQ1vB2iMBTaVAwPp9YL0WdHGX9kUg
-	 qwaIa8tJZ/nVjFGn2KpZEIRFEmn4wrFaZ6uBnfQxRCgah7s0WrRQPF5TGjG2UhCaNWQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327601;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qzuc8VCPZGw+x4eGlDF7SChoN2c1uTWh1Kq4iiWW5Ho=;
-	b=t8S4P8fBJnUA62nI6UN712AlkKoe6mYQjMYuHM0Tfbyermtm0oVPZd6GmUgazwGniNu8
-	 o+DsVvbh2gZwJ08QCTuJgFEWs2m23Sa5rc6Jlz8jfXRZEv+QgnyzPHMcfjc88GMVhLzbe
-	 5pZ3vJVCyU8muVOew5y/aVzuiRE8oxb27l2AUkhVX2LuyX2HDzSkTQQz1TmJ3KvFTXyP3
-	 hCh3xo0d33yr6BomvL8mrAMkKWEz+w5JvHjskiMDBGq8kUCy217Uu0kpudYMGm1QJ9iIs
-	 jRCa1MSpneW0WiDMShGRmgJhXnVxLSbuMxXd1ZCWjsk+q7JplAvLrNXZi3+hJeH0rVg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QO3jHq2X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796327676;
+	b=QfqJSjt3UnR/n0pE+M8FFQMuR4REZtR9k+0n3AVZX7xdRSVmjLtVUf0hsDowsxwh9FDa
+	 PSsEl8WkAZAG44yyOh+Iuazpm07keD8InLWttf1BVJCiHH0em3x9uWELUdK4i6rs8KE9I
+	 pYIOMEJajZUD/iZqrfqHt0MD18H7x32sS5/ArRR2h4fuq0kFQxCft6bOuHtUglouHyyN8
+	 PHMPo9O4O2jPPBCuH9p1JD4I/5mNUHEbvJWOHQbPibAIhQz9l2PEZJ4wI8qZf7vsl7vTo
+	 14oC/2wKev+Jc2nUMQf3YQWzVvCOWOpPHYbv95L+EgGVvU/odUaJFSHdcI3WakESg3A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327676;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=lTqcWCXHCXtw6PaHY7ckWEXT3XBdS5V7fFn/GAJW4hw=;
+	b=eUl3yYJ5XXLi5rdZQXfwKhCPCUegDg7dNyxzN8Ov2dLUPMRQZT8Vs3zJnEDjHAmQ8ynR
+	 IXG8/MYonjqmG8Gy0itFfc3g46CebzJ97MEAryrtY9Ja442Fuwb9p4mKx7aDaqVJjXp2o
+	 izV5lR9EoaUrQLdEY0Ix7hDumDzY4skHcvtOqJEkcaccKKRh8H0ZZW6hLZrGGzweyNak5
+	 oISff3H+kq6oq0XcYERvyVsk55QSBV64Rv6k+HBeOJ3xo2WB7pn6n69Ik25bo/bNdVO+v
+	 Dnvv34FtA8wtq3aBvJ9ZDLknQCJV4NqzksJ363EiB1phachhZDnbkbDXv6atPj1Jwcg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGSePRdI;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA95606A32C;
-	Thu,  3 Dec 2026 19:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B58E606A32F
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 19:54:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QO3jHq2X
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796327601;
-	b=tYnSwkOUh9ZG13qnRCkLrQgcAuPQme+c6lDbD9TqgR9vHSz842NyFjVtdx0hVhaAlfjO
-	 7QBQZGidRQERvxqqtNBhxUNO8GAzkgvtAxTKEfxBjawMFT8b3CrZoX3FrGMZnASHmok4I
-	 JGohak+5dxUCqcjA6I0HFFIv+16Xsdh8PrbV6geAnPmQdOvTxnLJg6di5pBlycWqoUMmg
-	 k0TqsNP7ROzdgUmrGGwNUqcY8axNgqmNd9K+sEGXjvUyjtA3rxaU7BEs0lkg4fw+f/KLH
-	 GX43oughD+AE0PZHgJuMHEhlJVKGqbTIJ3bTABiAPuuPqyr5n7/T9aN64a+odzCGobw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796327601;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qzuc8VCPZGw+x4eGlDF7SChoN2c1uTWh1Kq4iiWW5Ho=;
-	b=Q4pvWifPiJktexnyVbAiUYlqH/WLqKlhjVEVpsSdZuuQecU0DGTwiGbWmpAmQhJQ+0j4
-	 bHAVM79aVdULaXfSB8zdsf3mG2uFUlUw3xWRyoaJtBTaqugm+zieOlMb5uTGBM5QkHEAP
-	 eHDrlBUv6UrGnbkocTAQ3uFzA0gd72gg49BORa9QPpOxpeAeOBKnXjjA/o8u7piYRkCGe
-	 K6p0ANugRqQelFhP4YwEHAwI5Xphe3qFPSNb0ni2zSdlmcOdYSpjMICSjnsTYR1ftYU6E
-	 rRlZM/VvDgAtveENPXirT1pDJdzd31UB8J6ConDA+zRbEHNvGfeCRsYg0Sm98UTAV3Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C84ED1F00931;
-	Thu,  3 Dec 2026 19:53:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGSePRdI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B581C1F0092B;
+	Thu,  3 Dec 2026 19:54:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796327601;
-	bh=qzuc8VCPZGw+x4eGlDF7SChoN2c1uTWh1Kq4iiWW5Ho=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QO3jHq2Xj2V+GtnDzniojeakpo7o3JvW7IXJUd77+tgpkchkd4f47BjJaPdmTRP2l
-	 cCvJAFRd7tNtdLhNXku7vrXa4uGjMcXz9acxxmPJ2TiQzaNVcKLP2G5bY8bxbnDk5L
-	 wZ4aWk7nX8OdWtkL+scjDjCN11xT6oJaQAEsLakw01j1YrGuSHn7RemSFZxgMa0p5T
-	 0sH5GDQM+mxVGH4BmF29HsAWY55pj6L3coBAUjN+ZfBNK04XlVbQkrRQwJ72FaRLcf
-	 EihW+7myipA5vno/F6iTjOtrXRZAjxMyMzYhpSLqhtTKrbppHwbpzJrx7PI2wOF5oa
-	 hHYtX25OxHCag==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 50A444FAD9;
-	Thu,  3 Dec 2026 19:53:20 +0000 (UTC)
-From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Thu, 03 Dec 2026 20:53:17 +0100
-Subject: [PATCH v4 2/3] remoteproc: qcom_q6v5_mss: Publish socinfo for
- Pixel modems
+	s=k20260515; t=1796327675;
+	bh=lTqcWCXHCXtw6PaHY7ckWEXT3XBdS5V7fFn/GAJW4hw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IGSePRdIC93rsnZszv9y1E2BWNhXy7tJNrWTDoRFCQijkRRZHUtjiY4e5LfkNZwHG
+	 aFqgdsRVWGQDitXwIvf+2tnauZX6Z6E5b/CkaqBPT3Xf3X7LPtPRg+P3MGAh7umW9f
+	 xI+dkk/S5vgrQQ7vz9hjcecEmJx8C/xRzhWrQCsWfzT6khuH6PhoyMyQROBbLm5CTR
+	 zOK5Y/SZOyXgHNzhPjhmHQFTgjCGB0El9lN4UhbMq0yCGV580mIg+gXkgM3UFmwUn5
+	 2DTLrm20XLnyubIA8lMhBAdgDmT/DiW2SyGi5k3P6f45tsBQXer5lC93ioFOx2mLXB
+	 ncznyjII3qxXg==
+Message-ID: <sashiko-outbox-248572@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 7/7] arm64: dts: st: add power domains for STM32MP21
+ family
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Patrick Delaunay" <patrick.delaunay@foss.st.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203181556.v3.7.Ibc243544a13186cabedd574e63a3a1f881f9fcad@changeid>
+References: <20261203171721.1525015-1-patrick.delaunay@foss.st.com>
+ <20261203181556.v3.7.Ibc243544a13186cabedd574e63a3a1f881f9fcad@changeid>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 19:54:35 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,257 +60,92 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-modemsmem-v4-2-49279fa61909@ixit.cz>
-References: <20261203-modemsmem-v4-0-49279fa61909@ixit.cz>
-In-Reply-To: <20261203-modemsmem-v4-0-49279fa61909@ixit.cz>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Sibi Sankar <sibi.sankar@oss.qualcomm.com>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Miro Mraz <mraz.miro@seznam.cz>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Richard Acayan <mailingradian@gmail.com>, linux-arm-msm@vger.kernel.org, 
- linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
- David Heidelberg <david@ixit.cz>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6183; i=david@ixit.cz;
- h=from:subject:message-id;
- bh=wQ97xiFBHYWi0GNVN0SW/vDJbb+Qxz6SVIDAIoAHrY0=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrEcitzapaSIzPuG13dUJRW0jnXMbd1HTQFVTQA
- cMbGIfTbNSJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxHIrQAKCRBgAj/E00kg
- cl/tD/4+SJfwmC8Ewsu7AxNt7pWnShK3taTQnDxoSn1WtE1whP6GCZZ13hDJdjejjo/QryrQS6U
- fDWPfQbitNdTcEBKQEZ4aATM3y30wLKq7qGYn4tlL3qNwrq2L7NkpWq9GfXXPXZzqiG0bML8bVi
- u2kgMM8Gh47l22mq2pr4VTpHIlhrsZloC9p8LthEEMF1zHWBVy+rDn/YI7graOZ196ZZyJZm+e5
- aFkbgX1ih/wGkYxfVWmYME7pHE5ty32lmF6KAZJ1Acdfx90vwoICDHEWdGgNQ/Wm+Y31z+H3g/F
- wem8E8+3uZFO1mv1Cymzy2xM2s4Vjmph19sjrbuVMG6a6FUmT7jAsPJzGMrdd2tY4sfalH4ub/2
- 5mGsX8s8jDoVnEL7IUjurpgpd79yFH8W0r81yoYoD5l+2ojEuyvKI4ffiLrwt33mJ5vOGAk78xJ
- enF0sKEV+zJotEcfXVvMBXO05KSUl9BitHR2sjx2mR6v26bElGC2zeUcKtlYDc7aagitdXGCL9F
- +FTFG1+ykNL+hsZey0k/g07gU/JNRh6oWlZbtSLBVDRmMobM8q/1QLmDlpbY6Xjze8cIAU28qfX
- C6pkJ3sYFGHzHW1sLwnEru9ihkVoY97+c+v5KhTZqwQEsGb4oUXxi1x0uOMeBOtJiOm5oVvaUIv
- KngeCLWDSSVB88g==
-X-Developer-Key: i=david@ixit.cz; a=openpgp;
- fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
-X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
-X-Original-From: David Heidelberg <david@ixit.cz>
-Reply-To: david@ixit.cz
-Content-Transfer-Encoding: 7bit
 
-From: David Heidelberg <david@ixit.cz>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] arm64: dts: st: unguarded usart2 dependency on d1_pd and PSCI
+  cluster_pd
+- [Medium] pmdomain: st: leak OF node ref in stm32mp_pm_domain_probe()
+--
 
-The modem firmware on Google Pixel boards (Pixel 3 through Pixel 5a)
-reads the SoC platform type, subtype and revision from the first
-vendor-reserved SMEM item (item 134) when it boots, and refuses to
-come up unless the application processor has filled it in.
+commit 63312350be1210656670a702d73004820c600569
+Author: Patrick Delaunay <patrick.delaunay@foss.st.com>
 
-When the "google,require-socinfo" property is present on the MSS
-remoteproc node, copy the relevant socinfo fields into that item from
-the socinfo SMEM data before starting the modem. The SMEM item id and
-layout are a contract between Google's downstream kernel and the modem
-firmware rather than hardware, so they are hard-coded in the driver.
+arm64: dts: st: add power domains for STM32MP21 family
 
-The item is written in full: modem_flag, efs_magic and ftm_magic are
-left zero. Downstream fills modem_flag from a bootloader-provided
-/chosen/cdt/cdb2 property that is not always present, and the two magic
-values only matter for factory test mode.
+This commit adds PSCI CPU, cluster, and retention power domains along with
+the CPU idle state and D1 power domain for STM32MP21, and assigns usart2
+to the D1 domain.
 
-Based on work of: Richard Acayan.
-Adapted from the original form using both human & LLM work.
+> diff --git a/arch/arm64/boot/dts/st/stm32mp211.dtsi b/arch/arm64/boot/dts=
+/st/stm32mp211.dtsi
+> index 4bfd58b26b51b..4da0ac7771b56 100644
+> --- a/arch/arm64/boot/dts/st/stm32mp211.dtsi
+> +++ b/arch/arm64/boot/dts/st/stm32mp211.dtsi
 
-Suggested-by: Bjorn Andersson <andersson@kernel.org>
-Signed-off-by: David Heidelberg <david@ixit.cz>
----
- drivers/remoteproc/qcom_q6v5_mss.c | 93 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 93 insertions(+)
+[ ... ]
 
-diff --git a/drivers/remoteproc/qcom_q6v5_mss.c b/drivers/remoteproc/qcom_q6v5_mss.c
-index dd052a62b8583..cebce10e9a12c 100644
---- a/drivers/remoteproc/qcom_q6v5_mss.c
-+++ b/drivers/remoteproc/qcom_q6v5_mss.c
-@@ -23,27 +23,36 @@
- #include <linux/pm_runtime.h>
- #include <linux/regmap.h>
- #include <linux/regulator/consumer.h>
- #include <linux/remoteproc.h>
- #include <linux/reset.h>
- #include <linux/soc/qcom/mdt_loader.h>
- #include <linux/iopoll.h>
- #include <linux/slab.h>
-+#include <linux/soc/qcom/smem.h>
-+#include <linux/soc/qcom/socinfo.h>
-+#include <linux/stddef.h>
- 
- #include "remoteproc_internal.h"
- #include "qcom_common.h"
- #include "qcom_pil_info.h"
- #include "qcom_q6v5.h"
- 
- #include <linux/firmware/qcom/qcom_pas.h>
- #include <linux/firmware/qcom/qcom_scm.h>
- 
- #define MPSS_CRASH_REASON_SMEM		421
- 
-+/*
-+ * First vendor-reserved SMEM item; Google's modem firmware reads the SoC
-+ * platform information from it when the modem boots.
-+ */
-+#define SMEM_ID_VENDOR0			134
-+
- #define MBA_LOG_SIZE			SZ_4K
- 
- #define MPSS_PAS_ID			5
- 
- /* RMB Status Register Values */
- #define RMB_PBL_SUCCESS			0x1
- 
- #define RMB_MBA_XPU_UNLOCKED		0x1
-@@ -247,16 +256,17 @@ struct q6v5 {
- 	bool need_pas_mem_setup;
- 	bool has_alt_reset;
- 	bool has_mba_logs;
- 	bool has_spare_reg;
- 	bool has_qaccept_regs;
- 	bool has_ext_bhs_reg;
- 	bool has_ext_cntl_regs;
- 	bool has_vq6;
-+	bool need_socinfo;
- 	u64 mpss_perm;
- 	u64 mba_perm;
- 	const char *hexagon_mdt_image;
- 	int version;
- };
- 
- enum {
- 	MSS_MDM9607,
-@@ -1668,22 +1678,103 @@ static void qcom_q6v5_dump_segment(struct rproc *rproc,
- 						false, true,
- 						qproc->mpss_phys,
- 						qproc->mpss_size);
- 			q6v5_mba_reclaim(qproc);
- 		}
- 	}
- }
- 
-+/* Layout of the vendor-defined SMEM item read by the Pixel modem firmware */
-+struct modem_smem_info {
-+	__le32 version;
-+	__le32 modem_flag;
-+	__le32 major_id;
-+	__le32 minor_id;
-+	__le32 subtype;
-+	__le32 platform;
-+	__le32 efs_magic;
-+	__le32 ftm_magic;
-+};
-+
-+#define MODEM_SMEM_VERSION	0
-+#define PLAT_VER_TO_MAJOR_ID(v)	(((v) >> 16) & 0xff)
-+#define PLAT_VER_TO_MINOR_ID(v)	((v) & 0xff)
-+
-+static int q6v5_socinfo_publish(struct q6v5 *qproc)
-+{
-+	struct modem_smem_info *info;
-+	struct socinfo *socinfo;
-+	size_t size;
-+	u32 plat_ver;
-+	int ret;
-+
-+	socinfo = qcom_smem_get(QCOM_SMEM_HOST_ANY, SMEM_HW_SW_BUILD_ID, &size);
-+	if (IS_ERR(socinfo)) {
-+		dev_err(qproc->dev, "could not get socinfo: %pe\n", socinfo);
-+		return PTR_ERR(socinfo);
-+	}
-+
-+	if (size < offsetofend(struct socinfo, hw_plat_subtype)) {
-+		dev_err(qproc->dev, "socinfo item too small: %zu\n", size);
-+		return -EINVAL;
-+	}
-+
-+	/* hw_plat_subtype was added in socinfo format 0.6 */
-+	if (le32_to_cpu(socinfo->fmt) < SOCINFO_VERSION(0, 6)) {
-+		dev_err(qproc->dev, "socinfo format too old\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	/* -EEXIST: the item survived an earlier boot */
-+	ret = qcom_smem_alloc(QCOM_SMEM_HOST_ANY, SMEM_ID_VENDOR0,
-+			      sizeof(*info));
-+	if (ret && ret != -EEXIST) {
-+		dev_err(qproc->dev, "could not allocate modem smem: %d\n", ret);
-+		return ret;
-+	}
-+
-+	info = qcom_smem_get(QCOM_SMEM_HOST_ANY, SMEM_ID_VENDOR0, &size);
-+	if (IS_ERR(info)) {
-+		dev_err(qproc->dev, "could not get modem smem: %pe\n", info);
-+		return PTR_ERR(info);
-+	}
-+
-+	if (size != sizeof(*info)) {
-+		dev_err(qproc->dev, "modem smem has size %zu, expected %zu\n",
-+			size, sizeof(*info));
-+		return -EINVAL;
-+	}
-+
-+	plat_ver = le32_to_cpu(socinfo->plat_ver);
-+
-+	/* modem_flag, efs_magic and ftm_magic are left zero */
-+	*info = (struct modem_smem_info) {
-+		.version = cpu_to_le32(MODEM_SMEM_VERSION),
-+		.major_id = cpu_to_le32(PLAT_VER_TO_MAJOR_ID(plat_ver)),
-+		.minor_id = cpu_to_le32(PLAT_VER_TO_MINOR_ID(plat_ver)),
-+		.subtype = socinfo->hw_plat_subtype,
-+		.platform = socinfo->hw_plat,
-+	};
-+
-+	return 0;
-+}
-+
- static int q6v5_start(struct rproc *rproc)
- {
- 	struct q6v5 *qproc = rproc->priv;
- 	int xfermemop_ret;
- 	int ret;
- 
-+	if (qproc->need_socinfo) {
-+		ret = q6v5_socinfo_publish(qproc);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	ret = q6v5_mba_load(qproc);
- 	if (ret)
- 		return ret;
- 
- 	dev_info(qproc->dev, "MBA booted with%s debug policy, loading mpss\n",
- 		 qproc->dp_size ? "" : "out");
- 
- 	ret = q6v5_mpss_load(qproc);
-@@ -2127,16 +2218,18 @@ static int q6v5_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, qproc);
- 
- 	qproc->has_qaccept_regs = desc->has_qaccept_regs;
- 	qproc->has_ext_bhs_reg = desc->has_ext_bhs_reg;
- 	qproc->has_ext_cntl_regs = desc->has_ext_cntl_regs;
- 	qproc->has_vq6 = desc->has_vq6;
- 	qproc->has_spare_reg = desc->has_spare_reg;
-+	qproc->need_socinfo =
-+		of_property_read_bool(pdev->dev.of_node, "google,require-socinfo");
- 	ret = q6v5_init_mem(qproc, pdev);
- 	if (ret)
- 		return ret;
- 
- 	ret = q6v5_alloc_memory_region(qproc);
- 	if (ret)
- 		return ret;
- 
+> @@ -70,9 +85,30 @@ scmi_reset: protocol@16 {
+>  		};
+>  	};
+> =20
+> +	d1_pd: power-controller {
+> +		compatible =3D "st,stm32mp-pm-domain";
+> +		#power-domain-cells =3D <0>;
+> +		power-domains =3D <&cluster_pd>;
+> +	};
 
--- 
-2.55.0
+[Severity: Medium]
+Does binding d1_pd to st,stm32mp-pm-domain leak a device_node reference on
+cluster_pd?
 
+In commit "pmdomain: st: add STM32MP power domain", stm32mp_pm_domain_probe=
+()
+acquires a reference on link->domain.np via of_parse_phandle_with_args(),
+and neither of_genpd_add_subdomain() nor of_genpd_remove_subdomain() drops
+it.
 
+Every error return after that call (including -EPROBE_DEFER from
+of_genpd_add_subdomain()) and stm32mp_pm_domain_genpd_remove_subdomain() on
+removal leave the reference leaked.
+
+Registering a devm action to call of_node_put(link->domain.np) right after
+of_parse_phandle_with_args() would cover both paths.
+
+[ ... ]
+
+> @@ -108,6 +144,7 @@ usart2: serial@400e0000 {
+>  				interrupts =3D <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
+>  				clocks =3D <&ck_flexgen_08>;
+>  				access-controllers =3D <&rifsc 32>;
+> +				power-domains =3D <&d1_pd>;
+>  				status =3D "disabled";
+>  			};
+>  		};
+
+[Severity: High]
+Can assigning usart2 to d1_pd break the serial console on valid kernel
+configurations or older kernels?
+
+d1_pd depends on cluster_pd, whose provider (cpuidle-psci-domain.c) is only
+built when CONFIG_ARM_PSCI_CPUIDLE_DOMAIN is enabled, while
+CONFIG_STM32MP_PM_DOMAIN defaults to y on ARCH_STM32 and selects
+PM_GENERIC_DOMAINS_OF without requiring CPU_IDLE or ARM_PSCI_CPUIDLE.
+
+With CONFIG_PM=3Dy and CONFIG_CPU_IDLE=3Dn or CONFIG_ARM_PSCI_CPUIDLE=3Dn,
+platform_probe() -> dev_pm_domain_attach() cannot resolve cluster_pd, so
+d1_pd never registers.  usart2 (stdout-path in stm32mp215f-dk.dts) then
+fails to probe with -ENODEV or -ETIMEDOUT once deferred probing ends.
+
+The same permanent usart2 probe failure happens when
+CONFIG_STM32MP_PM_DOMAIN=3Dn with PM_GENERIC_DOMAINS_OF=3Dy, or when booting
+this DTB on an older kernel without the st,stm32mp-pm-domain driver.
+
+Setting CONFIG_STM32MP_PM_DOMAIN=3Dm with built-in CONFIG_SERIAL_STM32_CONS=
+OLE=3Dy
+also defers console probing until userspace loads the module, or fails
+permanently after driver_deferred_probe_timeout.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203171721.1525=
+015-1-patrick.delaunay@foss.st.com?part=3D7
