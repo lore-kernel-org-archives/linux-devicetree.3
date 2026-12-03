@@ -1,47 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309173;
-	b=dsStYhLEKY3/c+G4wDXUlZx9v/gncs6L2LuO/Kxu8AYZTKHQ1onjF2gXpPRucjzn4kES
-	 0TbwZ9GQfyrB/TbxZK6d1VeYkShIRdOgQfx9gZ2lcceFfkjXteCVSyF9TQDzxp7/AMT4T
-	 K9+3H4GRWphUAGIC2GEMRPdWaV51YbAzLH7WzwG6eteNFS26J6Em/ZjuSEMdCwrYNhowb
-	 ILVex/2/44gGOv5tatJaSRtFObKheK5d4X2XiEoCvcwegqygoXEwPzec6lWgZqzmUJ4C1
-	 JYixCA52gZIfF2aZ1CXxxodjSkhooYAy9Ub+qBYp6pTrqh3FhEgVvPIbVKFfRMMVarA==
+	t=1796309249;
+	b=KpzR4vfH0tz3hzY8noGk45BNPZMMsJEWGR23mNT3iUibCwJsveleIGOEZrm4pQbzPpkr
+	 dJce9iz118pmM1+jtOybzxlXQOwZolrxNGm6u178lrpFAc1T34XI4k9dDfvDSpL0w4eJM
+	 8tIS5HBKlSmOFwaTXh4qeVlhvTZstbVr+3ucbLmQKvEyukLfdnrQArEel8LhBsQwBHzTA
+	 rQOHpBdFp7svG64agRS1A5kN8+G/6rprrJ5fWkfQWeiVkWNM2i/2jc4lTGPdMzYGypez6
+	 +9aLPv91uWKPG8GN6F8mrIfUEXE+ZnnCloLhZz+xO+LjWPYbObLqz4+g/FhNwqNqt4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309173;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3s4oEtcOM0dq5cxRRtUO+mGdmDx7ZZQDNCim+SIa9GM=;
-	b=PrRUpJESPqapyfY7vDKx4bHgNSOobKZvxDOIFhzpyAGeyXDgM1cuL2tyLhx6xEa+2kno
-	 31whI/K8kXMM4Ij7YX04SVDB0bHl5ZVi5snb65UVikFsvadkrb/XN0HP6kFB+ftz/7td0
-	 YXx6MMqc5CsPlPvP705FYj9FrfwEPRokGHeUxecx2mg3dwni3rjFIB9JTwucWiBr7YTBp
-	 hdmiszRkTjXVmgxKzzRWZeuw7xORnWzITSDTP4e9A82OJ/1cWbn+nzen7d6YlsxYnIfXA
-	 FywNaBF9jRBu9N1czNEU3qLCxM70fMQxex0d6PZcV0z/wouRaula+rwVw5NojpzMASQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309249;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=nERZNyOtd4TAgwOjupDuBPmOEVt7HHn4Y/rplsbC8/w=;
+	b=rx5ShP8O8eJYpiXFymS0Oc+c6dT2s12kLcd719fqWtkEgUBm4cUelBrUTv5IPlOnA0JY
+	 5JrXv4UyGDJMdZQNRTeM47TVVFnvo2mSAsfBwH9pwr4+ALKi80VXA03taZHn65mmx6OX3
+	 FXpoANKea5HvpTyzPEWmnM2TSX+uTaRVhaEWLxyS5IuEkoGQCppMBprk26DIDmBWVRa7u
+	 0aYuHW1byAow/MjN37QUgCRrM0P4ssVbSqvRnpX/6hAS19zczF177W81U5N66aicohW/Q
+	 BFtqg6/axP0qml6NY9iKYxwYUGd77MpsLW4lMndoGHg+4XYZtILBxoDjUvLHcaS2CCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LE54XXUw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rtjJinOV;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F14CA606A322;
-	Thu,  3 Dec 2026 14:46:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B8A606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 14:47:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6B8A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LE54XXUw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72FF41F00893;
-	Thu,  3 Dec 2026 14:46:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796309172;
-	bh=3s4oEtcOM0dq5cxRRtUO+mGdmDx7ZZQDNCim+SIa9GM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=LE54XXUwbg5t5ETFcsn+tCd4CgVtgoooSAZ5VhPgIc+Z1Wg8wY2gKRJ2uUw8chBFG
-	 j/Ur4IoudWepw6/d4OinKWulZztzjKuwRUJAhP3YMpbEdBLxYViwbqvrjqBRyMcCG1
-	 FD8c/I1FKcy6nCNZXTgqp63Pe2lHYR5xBgLLLeM6r47qJEukbtxn/r+Z9T7nab0qdn
-	 EqxaZQLlMkKdBTJHP3iJ4dwkCkBH0TcGdici3Q72xLaTJCoEfpm2o6fqmcuvl18LYJ
-	 5+Bno/vOZ1XnUcqE4+LGShtt1tNBcR3OjuZDQpJqgRGdLq7fZKypx3+CRtcFJ7n1Qt
-	 //STcr4uis0tw==
-Message-ID: <5caf9ebd-e59b-430f-b383-01e3f1bc08dd@kernel.org>
-Date: Thu, 3 Dec 2026 15:46:05 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rtjJinOV
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so119467295e9.1
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 06:47:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796309247; x=1796914047; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nERZNyOtd4TAgwOjupDuBPmOEVt7HHn4Y/rplsbC8/w=;
+        b=rtjJinOVUm2M7PnH2pcSP67lXjDuDnMx03Hsp5g6I3nWek/2oz0VZzzeozGcKMOsBn
+         vHJ3qnuvFCmKMdAeJG83VGoQVquzLkykMPqArnGCmClV6frUxcwWIImuSAQkUMUZeJvJ
+         HB+mJ1B4pHZEnU0ZMMbSh7fKlQNEaMcVPaNa3BY0YzKBV3LSLdswNj00xTmRfuWkx2Vk
+         AluE7NIs0Q0eiYE7wDQi1Xp+rdHWW0l55M6jq0l87oaQFyEIKrayNqDx8kW7xPqxHwdz
+         GER4ugB51lGd68lFe3qwWBLJr4Nf0BOmJJqjfWbSh6T+oluyMkPXJku8ELCe0AnXthuv
+         Dl2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796309247; x=1796914047;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nERZNyOtd4TAgwOjupDuBPmOEVt7HHn4Y/rplsbC8/w=;
+        b=z7KkwQRG2QVkXBA//oOMF20FxqiZx8ysEnmQMxdmDf/SNIizkTNIcBxi8NHM4ZK3yA
+         2EDedPlgA+hNyek7YQq8Rp+i/uW6ML1h9l241xuRY4GbwatbtaDXgtZjB9zy2Y1Me1YS
+         vhCCTfEQ1fZIFVFLUo2PPLI6Vs7AbiRVFGCf7xjnJ+7CKsTj91oO9kACZ6hkpvEthEc5
+         ZeS1zZcVy0e4FZsypbxNKZwl2dXgrRJq5M7WjoEEOmnpoLmyauDPCLihViYahkqlBEbS
+         q4v8h3s2WgdP17seWHu5QvLMdRGPmI7Jo6nlVzKoFeM7e10exSpFmG585HjOaYmzGlt/
+         DOLQ==
+X-Forwarded-Encrypted: i=1; AL+hErGc17ako/UmRlPuhG+CqWnkg0vm03GIpdn5JOz7UqrhvQNWQC0lDembuY3yB2OzaDzMec43onl9DWUo@vger.kernel.org
+X-Gm-Message-State: APuU4Z+lhkJFuQ05lXg58vMieGQqkLeV6u4PZjHutAbCnFo/BA9HnO53
+	fAQV68hlRl6oc8oXFOLivlumo4ggqkB8KE4LX8n4KBS44k0OrF/I+ZY=
+X-Gm-Gg: AZFdTZea08cGdUby2qNddsS7NjsvHwuR0uUQrnRUkA+QPWd8rP0mVAq3TIAovg/rmCW
+	CPW3lpfnIefU/VS3SYIQZUM+U5u3KgRvmADBQSkjIlDrOTRB/iJkWctJP5PWWVbrzXq1y+Mk4Rr
+	+s1pmXIub9UlbLM0hJDJhg/38eP1SrPLXuQh1pIQa14+cQSw6248saur1ziXDG8ES3ctHUFFvoq
+	ADCS5Pd2KuYEeUzWKjoqOKv2fJB8o4vcStp36s7X75s2G/V90SREl9Gj9sNYVT47wYDAykXoarb
+	aGYaKq3ZolC8Wenha/2ezm+xIx2gmi7pJURJbdvXekhA6EFT/WKg9EDPVPglV05ZQhauvFSp1U5
+	8wmG/zPbloQ9waav91Hd+bjqUOmkGfGphiTTtpTFngQWAuww7ZYJMlTz74wwOrMXNwrX6AvAlF5
+	jqoF3IvKrdm4ve4yo/sHk/rkSayGwMxjxutxOldfcjELqxieuHuCPLPldjprzlwpj1Vovnmuzju
+	yqRaWhRHyLOO66YR0kXOcp3noowecNMYHI+QPp58NHYS0RVNUVK8LPQv1Ikwvn81ay6LFSZXkT8
+	3hxP7fPDU/2IU0CMFbkRn7xVg+LaYek/wntFAwANL/Qf0pBnFSzLIOWOFfaj+2kLhtFYAKgu7gk
+	ViIpaRA==
+X-Received: by 2002:a05:600c:46cb:b0:4bb:e7b4:31e5 with SMTP id 5b1f17b1804b1-4bbe7b432cfmr5832695e9.9.1796309247173;
+        Thu, 03 Dec 2026 06:47:27 -0800 (PST)
+Received: from gm-5411.seco.it ([94.32.53.128])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe06edeb7sm122984675e9.11.2026.12.03.06.47.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 06:47:25 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: chaoyi.chen@rock-chips.com
+Cc: Laurent.pinchart@ideasonboard.com,
+	airlied@gmail.com,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	gianfranco.mariotti94@gmail.com,
+	heiko@sntech.de,
+	hero.huang@rock-chips.com,
+	jernej.skrabec@gmail.com,
+	krzk+dt@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	luca.ceresoli@bootlin.com,
+	lumag@kernel.org,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	neil.armstrong@linaro.org,
+	rfoss@kernel.org,
+	robh@kernel.org,
+	simona@ffwll.ch,
+	tzimmermann@suse.de,
+	zhibin.huang@rock-chips.com
+Subject: Re: [PATCH 2/2] drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge driver
+Date: Thu,  3 Dec 2026 15:46:40 +0100
+Message-Id: <20261203144640.22758-1-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <438f9a5e-b962-44d4-9618-349c5933bc49@rock-chips.com>
+References: <20261203013324.30650-1-gianfranco.mariotti94@gmail.com> <20261203013324.30650-3-gianfranco.mariotti94@gmail.com> <438f9a5e-b962-44d4-9618-349c5933bc49@rock-chips.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,75 +120,122 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: qcom: Add Seca TLMM
-To: Yadu M G <yadu.mg@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>, Bartosz Golaszewski
- <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-References: <cover.1796221003.git.yadu.mg@oss.qualcomm.com>
- <c4cf2f1fa386fb5ad4d58ecd87882579b336ecff.1796221003.git.yadu.mg@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <c4cf2f1fa386fb5ad4d58ecd87882579b336ecff.1796221003.git.yadu.mg@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 02/12/2026 15:16, Yadu M G wrote:
-> Add device tree bindings for TLMM pin controller found in Qualcomm
-> Seca SoC.
-> 
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-> ---
+Hi Chaoyi,
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Thanks for the review.
+
+On Thu, Dec 03, 2026 at 04:17:52PM +0800, Chaoyi Chen wrote:
+> > +	regmap_write(rk628->regmap, CRU_GPLL_CON0, 0xffff701d);
+> > +	usleep_range(1000, 1500);
+> > +	regmap_write(rk628->regmap, CRU_MODE_CON00, 0xffff0004);
+> > +	usleep_range(1000, 1500);
+> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0080);
+> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0083);
+> > +	regmap_write(rk628->regmap, CRU_CPLL_CON0, 0xffff3063);
+> > +	usleep_range(1000, 1500);
+> > +	regmap_write(rk628->regmap, CRU_MODE_CON00, 0xffff0005);
+> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0003);
+> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff000b);
+> > +	regmap_write(rk628->regmap, CRU_GPLL_CON0, 0xffff1028);
+> > +	usleep_range(1000, 1500);
+> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff008b);
+> > +	regmap_write(rk628->regmap, CRU_CPLL_CON0, 0xffff1063);
+> > +	usleep_range(1000, 1500);
+> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff000b);
+> > +}
+>
+> Add some comment for these config?
+>
+> https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/misc/rk628/rk628_cru.c
+
+Will do in v2, thank you for the develop-6.12 pointer, I will document
+the glitch-free GPLL/CPLL/pclk_logic ramp sequence (and add the 1 ms
+settle delay after switching CPLL to normal mode).
+
+> > +	regmap_read_poll_timeout(rk628->regmap, CRU_CPLL_CON1, val,
+> > +				 val & PLL_LOCK, 200, 10000);
+> > +}
+>
+> It would be better to check this return value and print a message if
+> it fails.
+
+Agreed, I will check the return value and log an error via dev_err() on
+timeout in v2.
+
+> > +static void rk628_post_process_csc(struct rk628 *rk628)
+> > +{
+> > +	/* BT.709 limited-range YCbCr -> full-range RGB (10-bit fixed point) */
+> > +	static const s16 y2r_bt709[3][3] = {
+> > +		{ 1196,    0, 1841 },
+> > +		{ 1196, -219, -547 },
+> > +		{ 1196, 2169,    0 },
+> > +	};
+>
+> Isn't 13-bit used here?
+>
+> https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/misc/rk628/rk628_post_process.c#L1556
+
+Fair point, the comment was referring to the 10 fractional bits (1.0 =
+1024), whereas the RK628F CSC coefficients themselves are 13-bit signed
+Q3.10 (CSC_13BIT_DEPTH / CSC_BT709L_13BIT). Re-checking
+rockchip_calc_post_csc() also caught a small rounding difference in the
+DC offset vector ({ -995, 308, -1159 }); I will update both the comment
+and y2r_bt709_dc[] in v2.
+
+> > +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 3, -1);
+> > +	if (ep) {
+> > +		of_node_put(ep);
+> > +		return dev_err_probe(dev, -EOPNOTSUPP,
+> > +				     "HDMI TX output on port@3 is not supported\n");
+> > +	}
+>
+> Missing of_node_put(ep) here.
+>
+> > +
+> > +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 4, -1);
+> > +	if (ep) {
+> > +		of_node_put(ep);
+> > +		return dev_err_probe(dev, -EOPNOTSUPP,
+> > +				     "parallel RGB/BT.1120 on port@4 is not supported\n");
+> > +	}
+> > +
+>
+> Ditto.
+>
+> > +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 1, -1);
+> > +	if (ep) {
+> > +		bool has_data_lanes = of_property_present(ep, "data-lanes");
+> > +
+> > +		of_node_put(ep);
+> > +		if (has_data_lanes)
+> > +			return dev_err_probe(dev, -EOPNOTSUPP,
+> > +					     "only LVDS output is supported on port@1\n");
+> > +	}
+>
+> Ditto.
+>
+> > +
+> > +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 2, -1);
+> > +	if (ep) {
+> > +		bool has_data_lanes = of_property_present(ep, "data-lanes");
+> > +
+> > +		of_node_put(ep);
+> > +		if (has_data_lanes)
+> > +			return dev_err_probe(dev, -EOPNOTSUPP,
+> > +					     "only LVDS output is supported on port@2\n");
+> > +	}
+> > +
+>
+> Ditto.
+
+In those four blocks of_node_put(ep) was already called inside the
+if (ep) branch (so when execution continues past the brace, ep is either
+NULL or already released), unlike port@0 above which used if (!ep). To
+make this much cleaner and less error-prone to read, I will switch
+rk628_parse_dt() to scoped __free(device_node) cleanup in v2.
 
 Best regards,
-Krzysztof
+Gianfranco
