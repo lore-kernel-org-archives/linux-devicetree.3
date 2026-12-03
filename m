@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355347;
-	b=gYT8MFqQ7AicmivfWfBS1xCKGHTaI1ZFip0LcgV4N+V4jc3WvwKBNbTpbNQJddLttUD2
-	 Wd/dEQnnpM/4fU/Xq5gdyeKtsdGMpXDJdQaJFHiciqjhlM4v6wukd99RlqZmNU6DQQh1/
-	 1vy4O44QoRtnuGaWUyM3EDv1cK/lynOhK+ENXBOTjLKJmoJ84fbasBBW+NpFGNI4G1isk
-	 0iDOMKJ+p4UgbeWbZw33dPfy5mfF0Q8hs/Jyp0ngTJHq6j82WWvnJmG+B1eWSBELt65eP
-	 KrcD2vILcxEpB5/xJNXT68XYJUp0bA2HhxqTZVPeJM464bPFXu7oIw80wRCuZyrftuA==
+	t=1796355400;
+	b=dE0DnOHpWm1OHYjgIkLvRpXe72SoWgl53HkerN/kEsW4+ChSxlkzorkCBfB+z51b4AVw
+	 wu2/2dV+kXp/LT2hrY5BQv7iMKU0qSqJdY0VOIoZecLgTcFHnkVMhEWuAcdlU7YnhK7ih
+	 NyVcAEijXYCrc+cGFEr09z0SmOKHf8DkEvIXHsCYp4Oe0jip1m9mZdqGIocrANOKcSMjY
+	 W70kH/mQjSYQVGImslF0K7x5ljiBGrYaWFT+VR9SEBIebW41op12Tf2UA7TFoVGFhxnP9
+	 d7BW/t1tyXSYlO5YDkMA+wgvOqtOpDjFqkM0SP50iOqLlxcCryvleOCfyoX+ugg/NHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355347;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:References:
-	 In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=7btlTHEvxSIaINcedsse8aYuOpMelHg1vm3/6BK6Q/4=;
-	b=K3dLA0n75FDGFu4d9yX4hd5N3lH8ZFKhKbEvklu5vgdZYKiCwneTAU1NSLZOkraBxMEq
-	 KsAy2YKgbaHj9TlZw49SvRBq9FeQmvDqkLcptwOfquqcBEi0ub9yZHMvQ+rw0ISbB7FRS
-	 jM7QidmSHCj0q/nQvfHer8M/I8ThKhlbLrssX/BQVUq1d3kpKrS76j243P4Fz4SPyIUyf
-	 v/enAFudPKPSm8VjeEvLEJZTfoDF+dJxsVcSaIm+ekixXSHbS/X22jVsrzoOi4/z3Eowh
-	 RwL4Rc3vo7OdQDMuzFf8wvmxY9lMorb9cvmNImDX3UCzdIEATTjMp8tpfxj6VfIoeJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355400;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dra5CaSH66qFR/6IcA+kXUbmrpWu5kYKbeHlu+RR2m0=;
+	b=YQyISQwXUvVWi/Xa6sGRo/v3nbfkHVejkvqQwUDC+KEoCV8rRZRyhVylKdCvmxbrQBnx
+	 0SuQZWhWFXQfJvQozIU8RpJO2F5LMlWVFtAkGGWe9kCF+dAtuzcQJE6EpdicqiIvsqBb2
+	 /UsBWu0/CRSpadDiW++50cuCXH8M0Ov2Pqg9D77HoVR4CuN0Y2646u1zK0Fs2gn90sVBh
+	 tKzhPsBE0UFQM8TysgmJYxvSBviACAKSO3sxEsIS6y502XeVXAjxMioqs8s40Em3HG3si
+	 8kye2oedNxpslyoR1A4gUJTmwSln8gF/e0/0D/iC78mize/l5T2IlOxZHW6akliAGzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=oc60WW3Z;
-	arc=none smtp.remote-ip=18.194.254.142
-Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KhLwBHeT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8426606A322;
-	Fri,  4 Dec 2026 03:35:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8426606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC670606A32D;
+	Fri,  4 Dec 2026 03:36:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=oc60WW3Z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796355294;
-	bh=7btlTHEvxSIaINcedsse8aYuOpMelHg1vm3/6BK6Q/4=;
-	h=Mime-Version:Date:Message-Id:To:Subject:From;
-	b=oc60WW3ZxTU77ckZBbDuA2NVEJcUiTv2p2u89aeaRzLyXktH1T8QMuPCuuWY9+Tkr
-	 90RuKUELl1Fj03qtPf5fM4cAitELVodON1TEG9frqPTCY6LILvQRYmd/OTRJ2YcJvW
-	 r91iDCNgGglAclJUhh/KlbOUrsCPnJXp1lj0qI9U=
-X-QQ-mid: zesmtpsz8t1796355287tc1c5fcd9
-X-QQ-Originating-IP: sZrMZKAyMyC6p06yo4b2IFDAAwDVXuSWWiV43etwP/U=
-Received: from = ( [183.48.244.222])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 04 Dec 2026 11:34:45 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 2147504190371659535
-EX-QQ-RecipientCnt: 20
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KhLwBHeT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68411F000C2;
+	Fri,  4 Dec 2026 03:36:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796355400;
+	bh=dra5CaSH66qFR/6IcA+kXUbmrpWu5kYKbeHlu+RR2m0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KhLwBHeT5B7guLoBUuHc5RNVAiQT1tUoixARdt+aqU5x3CPUJy0i8SX9K1D9OAdsN
+	 K0/8w/2puQ+ajJmsME7bx6ldZuZatJjCa+BHQiuqepJZFpLJLuTT1tSW08N6U9zMDH
+	 yC2aeV1W9hxCuw+WaaDkHEV0A+3SlhZufJZRSjJE=
+Date: Thu, 3 Dec 2026 22:36:00 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Amber Kao <ite_pd@ite.com.tw>
+Cc: Amber Kao <amber.kao@ite.com.tw>, Jeson Yang <jeson.yang@ite.com.tw>,
+	Yaode Fang <Yaode.Fang@ite.com.tw>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: usb: ite,it8851: Add IT527x and
+ IT885x series support
+Message-ID: <2026120343-despair-undercut-6eaf@gregkh>
+References: <20260924-ucsi-itepd-it527x-v3-0-a7392aa087f5@ite.com.tw>
+ <20260924-ucsi-itepd-it527x-v3-1-a7392aa087f5@ite.com.tw>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,98 +59,96 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Fri, 04 Dec 2026 03:34:44 +0000
-Message-Id: <DNBMSX1298IG.189SASQWTB5M0@linux.spacemit.com>
-To: "Krzysztof Kozlowski" <krzk@kernel.org>, "Troy Mitchell"
- <troy.mitchell@linux.spacemit.com>
-Cc: "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Thomas Gleixner"
- <tglx@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
- <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Yixun Lan"
- <dlan@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>, "Paul
- Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert
- Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
- <linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-riscv@lists.infradead.org>, <spacemit@lists.linux.dev>,
- =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, "Iker
- Pedrosa" <ikerpedrosam@gmail.com>, "Anand Moon" <linux.amoon@gmail.com>
-Subject: Re: [PATCH v4 1/5] dt-bindings: timer: Add SpacemiT K1 timer
-From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
-X-Mailer: aerc 0.21.0-reader-ipc6
-References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com> <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com> <54842438-6569-4144-a63a-ba6ee04d3dfd@kernel.org> <DNA0STECN4Y5.333G3CELZSPL2@linux.spacemit.com> <ff361636-cb9f-44ad-801b-ee129cf4bba1@kernel.org>
-In-Reply-To: <ff361636-cb9f-44ad-801b-ee129cf4bba1@kernel.org>
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: MMnP0fEUKo/hGfH3U42gIzlower6mBUXvlRrY2ayz66F+GS3H0ruhsKM
-	OMOE+iQSUpgtHdQwpHt8znGUyDvN3ihR16XFCtTvvL+KDoGUkqrCrmfkx5Nu8XiUslt2RWK
-	iUVuTW+QaCMpAt/LBjHHBhbkAedDVEtXvWxSM1AUinHIlW0sN+QEm8trzRGptkO82FE5I3G
-	gll7mN62tHcGCrst3rHC/QEner9p1Ke4nzx4yfBj1rgw4lSxYnZo2BRG5t2dPWa3XJOaaCV
-	NbgaTuZ2ZmoTL5Zz1ZcP+m96KFsCyNT1LBnI5DuLSIyYiIOH0wboLBcZzBRjFQeBMQybptV
-	pX3PtAtXN4+lpopfPM7xz0GJv6FRCTd2sVzST/SXoKULalp7hLe07EPrGCuHxQv9nPA4ele
-	MEweFHnYl3dcNKRMWc9ZKWoTAhpCyn8qVebySWLny7Bh5KlGe8QrxjBeE93eVAp2DJAk8hg
-	EIoEIYWlVB0L+1ogMsYHN+sEbLhTtODQSnEKm5Ow7NI9RE39WCq8x5OpP91+TpvJ3Moqmkl
-	QN2C3MjOQqjsq32xG0yxuFv0E3a4f2/anFOKG6yhmTzfuWeouM9SHysBDMZmxBGgvQJOAoz
-	0HdFq3pHrAjP+iARQmIhASNExyQs3046ZaPJ+8PXINgUr9yRII2agv0ZBSlnV17OApebI8A
-	yytUyfopIN40r6FcGHcm2J6IJRiJeXLap+5P1btNjRr8qFRdNOBnNnl+V770hj+qKHgO5m3
-	eXjoR/eB9jrNqXoChphsONPjbrgE2S24tigFUjNvG0A3UQT5lTNgaAA6Q6Lv2qhgklxJwtR
-	M6bHb91wnMrAEp01XaInhWgyWaC0Bam0ICmd5fqmPKjoAFwhlrt8vHMOBtmXHpRGiJmuAeR
-	QCPqPQHsinTrpt3i4RIf/tFLt1avkS6UUQ30xcbfLNT0jK1OihltqxjX7jhzkzSCtpWviLf
-	ZEyxcOIx22kD5npYZF87esVj4PfnW3KRkA0zXqVoaPp4tzV0QE+iwx5BEIwaFMtaCy7UXW+
-	Vyw57GtQ0hZYgLVgeZ/zWLu82zW6GpxN9JHM3oxnMwewNrkbVYKna7aIS/5vW4+g6Anu79h
-	DEDomPvx9EH
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260924-ucsi-itepd-it527x-v3-1-a7392aa087f5@ite.com.tw>
 
---35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+On Thu, Sep 24, 2026 at 05:56:36PM +0800, Amber Kao wrote:
+> Add compatible strings for the ITE IT527x series and for the IT8855,
+> IT8856 and IT8857. All parts run the same UCSI firmware codebase as the
+> IT8851 and are software compatible with it, so they are described as
+> fallbacks to "ite,it8851".
+> 
+> The IT8853, IT8856, IT8857, IT5272 and IT5274 drive two Type-C
+> connectors, the other variants drive one.
+> 
+> Signed-off-by: Amber Kao <ite_pd@ite.com.tw>
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
+> ---
+>  .../devicetree/bindings/usb/ite,it8851.yaml        | 34 +++++++++++++++++-----
+>  1 file changed, 27 insertions(+), 7 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/usb/ite,it8851.yaml b/Documentation/devicetree/bindings/usb/ite,it8851.yaml
+> index defd431aba97..fccdc1504a5b 100644
+> --- a/Documentation/devicetree/bindings/usb/ite,it8851.yaml
+> +++ b/Documentation/devicetree/bindings/usb/ite,it8851.yaml
+> @@ -4,22 +4,37 @@
+>  $id: http://devicetree.org/schemas/usb/ite,it8851.yaml#
+>  $schema: http://devicetree.org/meta-schemas/core.yaml#
+>  
+> -title: ITE IT8851/IT8853 USB Type-C Power Delivery Controller
+> +title: ITE USB Type-C Power Delivery Controllers
+>  
+>  maintainers:
+>    - Jeson Yang <jeson.yang@ite.com.tw>
+>    - Amber Kao <amber.kao@ite.com.tw>
+> -description:
+> -  The ITE IT8851 is an I2C-based USB Type-C Power Delivery (PD) controller
+> -  supporting one Type-C port.
+> -  The IT8853 is the two-port variant sharing the same programming interface.
+> +
+> +description: |
+> +  ITE IT885x and IT527x I2C-based USB Type-C Power Delivery controllers.
+> +  The later parts are software compatible with the IT8851 and use it as a
+> +  fallback.
+> +
+> +  The IT885x family covers the IT8851, IT8853, IT8855, IT8856 and IT8857.
+> +  The IT527x family covers the IT5271, IT5272, IT5273 and IT5274.
+> +
+> +  The IT8853, IT8856, IT8857, IT5272 and IT5274 drive two Type-C
+> +  connectors, the other variants drive one.
+>  
+>  properties:
+>    compatible:
+>      oneOf:
+>        - const: ite,it8851
+>        - items:
+> -          - const: ite,it8853
+> +          - enum:
+> +              - ite,it5271
+> +              - ite,it5272
+> +              - ite,it5273
+> +              - ite,it5274
+> +              - ite,it8853
+> +              - ite,it8855
+> +              - ite,it8856
+> +              - ite,it8857
+>            - const: ite,it8851
+>  
+>    reg:
+> @@ -63,7 +78,12 @@ allOf:
+>          properties:
+>            compatible:
+>              contains:
+> -              const: ite,it8853
+> +              enum:
+> +                - ite,it5272
+> +                - ite,it5274
+> +                - ite,it8853
+> +                - ite,it8856
+> +                - ite,it8857
+>      then:
+>        properties:
+>          connector@1: false
+> 
+> -- 
+> 2.53.0
+> 
+> 
 
-Hi Krzysztof,
+No longer applies to my usb-testing branch.  Can you rebase and resend?
 
-On Wed Dec 2, 2026 at 10:48 AM GMT, Krzysztof Kozlowski wrote:
-> On 02/12/2026 07:07, Troy Mitchell wrote:
->> On Tue, 1 Dec 2026 10:50:16 +0100, Krzysztof Kozlowski wrote:
->>> On 01/12/2026 07:01, Troy Mitchell wrote:
->>>> Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI=
--F3
->>>> Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
->>>> Reviewed-by: Anand Moon <linux.amoon@gmail.com>
->>>> Tested-by: Anand Moon <linux.amoon@gmail.com>
->>>
->>> Drop Tested-by tags, not applicable.
->>>
->>> Please do not add them blindly, when they make no sense.
->>=20
->> Sorry, will do. I'll drop them from the binding, the K3 DTS and the
->> MAINTAINERS patches, and keep them only on the driver and the K1 DTS,
->> which is what was tested on the BPI-F3.
->
-> For the DTS they should stay - the are valid. Only the bindings and
-> maintainers file are non-testable on hardware.
+thanks,
 
-Both Tested-by tags are from testing on the BPI-F3, which is a K1 board.
-Since the K3 DTS patch only gets compiled into the K3 DTBs, that code
-was never actually executed on hardware, so I'll drop the tags from
-the K3 patch as well.
-
-
---=20
-Troy Mitchell
-
-
---35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaxI01CEcdHJveS5taXRj
-aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC/+twD/RmRBoW4fSG+1
-/GScJnQNXsbTRNqLrO8orm9Mia3V/04A/iDlC1JHZ4BJ96UokGCzfIwIc4plmCRP
-QEt4QcdVq1AJ
-=lwhP
------END PGP SIGNATURE-----
-
---35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b--
+greg k-h
