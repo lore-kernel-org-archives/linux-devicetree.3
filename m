@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796329688;
-	b=U9PtjxdpqLi1DOvaadjPJUl5ZkHizMJNdQhgn03Xys5oMGgmWscpbMOW63w+X5glh0pe
-	 FXwr52bvPpVwYntrs9TsI2oMsh4lhAerl7f2cAIj9n6qD2nVoOIS9UJPO/2cZsJan6u8+
-	 PKRfmygRLIyiucPOhkDzKU4ZZld4m7C+0f1X+D0ln7MaEhT89Qf6L03mfZOKDOG47GEys
-	 x3WIT7n3G+arewOUXUgh8ETxE3BAyu9jHxsQX/CzGdMmvI+FKych5oVXw+10/A9O2Mdkg
-	 G/XqD757JDP+/xOSg/CyyPIPnpRWSPmhCex4YuyS00x7mdbVYxQGAxRNzxLDVN9tr4A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796329688;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=QIyBP4VhOWPJOsPik3XqDIiz4emAWpz12WeqBw+AG4Q=;
-	b=oq24NqPvSn9swEPKGGbhmkKL2Ek96XLNqyLgaQdYohmoAiVpaAEdG6ATF+5LgZftUEwc
-	 wOmPkc8T78idfSPtvvsnISqiHnn9EccDyOIPZXivQ121gcWszZsePP45pnYyQE43gga4H
-	 o/JKNX0GGfyEDuUdWAKR2nBQZt6DUod6bbhNi8ejyzEBXDOI3u/HtcZ3wyWpngNxr9rGN
-	 TOwShVNwsHtxx5/1MJRME5z7T1Mj1DvLWLC/dP1nZ1N/hNNhObp3ZzzlIEgw/J6Yof0Ed
-	 4LVu2TF1P3Ej9D0cFDIqOptt6u+DAENlIj4b1190sIiJF/Wb8Uio7TWivbOkO3SiJIw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAtF75ZG;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796331063;
+	b=jBKSDXX5vIaISftqyf+AkGJb/H3xlGZcfds1EUHLmHj/fJVPDBjDaxMlH4N/IFJy4yg0
+	 toeR01H28zwmnpyYqQofyxgeIL38rE4p1aDRxuGLANMOrchir2blDer2fchAXYW1FQ6ji
+	 2nbM+GuA2oKmhbFrbjRKpP2mA5BA1o+Qo3/u1FdOiW/2Guawj7xYT8F78CkPeQ81CS8L9
+	 2SzdKXj6dblpRJHugzNbeYiTIA/guFERRYksL3/JnWzmuqHvadDm7SVTRKyV6OtzcSlpf
+	 suGrbwsvTvSn6W2wE1eieoW11bAVXW+XDqw1N6YzaB+VKBUzxzNf/Zikx4xI3AhY/lA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331063;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=K64VLTQraQbcuewybqVctGUR6RgJmWv18NxVi6lA/L0=;
+	b=pC1nAKSTJbGcKwdNCuYCImzaU3kzEkq19qFmuGG/sjbcFehkrOsbWYLcoiqqSsq0zQ6u
+	 Rk1lMkFz9GzcYSO96lUV2LLqLgZvz9em+/daNkDGcy+wSwZX5PSZe/j3bcrZr+9BXMXOm
+	 0V1QKEx2tvvBGb/mhiw2Y/dKCdDeB8kC4CJ4zwKvJVZ/t4ESv63RZFxyAP91XpfUcLy59
+	 /Z9LGGhEX0BiiEIRmR7SV/JyVnkVxYSeR/ic7o+WKvTzbagDEVhTUsqxmy0aFp/M9CpL0
+	 ZDGzXxrt3D6Bj3fg03GfXCDPPozRIuzoPykYiKwOBfE+vd0l9FTfs2KnpYWGHGUzGuA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rps+MKda;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A3E606A322;
-	Thu,  3 Dec 2026 20:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A2F606A322;
+	Thu,  3 Dec 2026 20:51:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAtF75ZG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9734B1F000CE;
-	Thu,  3 Dec 2026 20:28:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rps+MKda
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796331063;
+	b=oQkHMAWG97DTMMdkB6qUK/0zOuEfnLFLSoFIzKcz+SIUZY/3PjvOEhbZKgbq/PvFtMye
+	 tOBDUPpScvPq9yj1KaNT6j0cqFmuakGgLPEiyaJMYHeVE+F1YNEUv4hd3EwbjyVQn7GeZ
+	 lqk49dapdvQ2o9JbFi1pUoGDOsjBYotTsY2rKP2oKFtftZvVp+DWRkXDL+iUQguKNUaN8
+	 Rmqp4MR8CiQe0H+/eUOdcwstXX8zf8loF4SeBr5FiqLbvv0188Mb1fAG1jKhD0QcEU701
+	 70NcsMB8QtFBNLJSRbs9REtWbOHXOTm+EFOewegjm3QTDytRDYMg6FVQHdke3iFtVAg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796331063;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=K64VLTQraQbcuewybqVctGUR6RgJmWv18NxVi6lA/L0=;
+	b=ny1wZARj8QIipSOT432o3+IbKbRm3rSybXpUDwuSRZce8YgYDZh8+uF5waK3dD5ULaYm
+	 W6r+p9wzru2u6C7TD0ow2TeLUPNhKyIOcGFkkdH0Fv84ChcdjYBHdQoFjpDiSDnYsAOfi
+	 Whi6TL5yivmsJwuhOHp+v3OCzml2qnlm53h/PvhCrnlPmg0f4nHdl5TXv+HscdZwROhsF
+	 JNWhOVwIpCIo5JCQJ1JU2aQZo9M/lmKzFOyrGZg5ZFeP4M+AK5HBVHckTvvPCHAOTnMEE
+	 5Hebwh4kSmRos1kaeUhssaUoifAUS0+84/qF0i1tIWI2fg8GM3NldkA6cn4Mhp5AY8g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C62CF1F000CE;
+	Thu,  3 Dec 2026 20:51:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796329687;
-	bh=QIyBP4VhOWPJOsPik3XqDIiz4emAWpz12WeqBw+AG4Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cAtF75ZGUUezLWwdIwttRc8dk3i8RFXqCLlwaewfVGOvjo5/w+e97EHWgOdp/Z92F
-	 ++a9oVMcUMv3AvMY0cl/tITp9va21gOZcGMmkEeTAIrTsTQLHVIP0KNJXyv6LQvBjl
-	 z4F2zqMSOQHAAFekTyUwRui9idRgrVP9KisnUiujTfRmizxLNM8xfQZAWEmv7ivtjh
-	 KawqauggMwm+6gIyUdl2E9e7aGlC+r0AhF8dtYZ4nTGw+hq4poyZWC0WtJEe04F1ZO
-	 45wF22KmwIbc+QWbDkjjpf6nzeqneXI32VmCmP7mA4sC6V/ycFFJ+Eh6JLezS+0uE6
-	 16FG6XZHdPB+Q==
-Message-ID: <sashiko-outbox-248633@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 4/4] arm64: dts: qcom: qcs6490-rb3gen2: add TC9564
- clock node
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alex Elder" <elder@riscstar.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203200948.1595470-5-elder@riscstar.com>
-References: <20261203200948.1595470-1-elder@riscstar.com>
- <20261203200948.1595470-5-elder@riscstar.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 20:28:07 +0000
+	s=k20260515; t=1796331063;
+	bh=K64VLTQraQbcuewybqVctGUR6RgJmWv18NxVi6lA/L0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Rps+MKda8FXy37INMsN2uYluPHZM2VZ8LjE2YWHesEJghWdi9Tz6fGHFnV05ozQdX
+	 mNqH0g5DOEgm19ExFARbvX8LlFBXSgoKKVfs4dldSmnCSsFtmcHOmjF2LgMrn4Hzac
+	 vL5Vv/mw09p9OwvpYFnUSrdJ4pRe9qhfesSCeMkCgX+rBvGHaw8wNim/BA94JpP7mK
+	 3vwIti4cmUS140v/nXZKUP9kS0ibFVNgRKSXS4avyZqqMLmOjfo7BDk9MFS5MvOMn0
+	 b0CrBlWHSg6+LYCQMkyHowUmTRci+dAYHXD3Heeh38sTexu9Q30Bp2SyTrv8X/p1OP
+	 zuuqv2eHIA3rA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 553164FAFA;
+	Thu,  3 Dec 2026 20:51:02 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Subject: [PATCH 0/4] Fix the USB hub description on Kobol Helios64
+Date: Thu, 03 Dec 2026 20:50:58 +0000
+Message-Id: <20261203-h64-usb-fault-leds-v1-0-8d2ff6b6c742@iav.lv>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,90 +82,64 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADLWEWsC/x3MSwqAMAwA0atI1gba+kG9irioNtpAUWlUBPHuF
+ pdvMfOAUGQS6LIHIl0svK0JOs9g8nZdCNklg1Gm1kYV6OsSTxlxtmc4MJATpMqN1BSubSsLKdw
+ jzXz/03543w8J5I7uZAAAAA==
+To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Anand Moon <linux.amoon@gmail.com>
+Cc: Dennis Gilmore <dgilmore@redhat.com>, devicetree@vger.kernel.org, 
+ linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1305; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=AsYo/g3/4l8CHMmMXvPybZwgXT8oKTv3TKA7j6xgh4c=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNmC14yvTEvSkLgUfnDp0bhYCYFVWk05akG39rIYXxO/t
+ rlw2p6nHaUsDGJcDLJiiiwTDmncylhy9a+/h/kDmDmsTCBDGLg4BWAi6/YxMlx0nSISZhO40vjf
+ gQUJoQl3ulat8swS+Sgpp1GprrBpMgPDH94yoTrDCVvdwleXPI/P2Xj+QU9pRO+a/wHSS36sfOG
+ cwAQA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] arm64: dts: qcom: BAR4 translation fails for TC9564
-  clock-controller@1004
-- [Medium] clk: toshiba: devm_reset_register() frees aux_data before
-  auxdev destroy
-- [Medium] clk: toshiba: devm_reset_register() leaks aux_data on
-  ida_alloc() failure
---
+The Helios64 board file gives the USB 2.0 half of the VL815 hub the ID
+of its SuperSpeed half, describes the RTL8156 adapter under the USB 2.0
+half only, and describes the USB-A connectors as child nodes, which the
+USB core has taken for hard-wired devices since v6.9.
 
-commit 179c9f9b50bcdb23af6216cf3aeac69795b3017e
-Author: Alex Elder <elder@kernel.org>
+Patches 1 and 2 extend the vl817 binding; patch 3 needs them only for
+dtbs_check. VL815 gets no onboard_usb_dev entry: the board has no reset
+GPIO and keeps the hub supply on. Patch 4 is independent.
 
-arm64: dts: qcom: qcs6490-rb3gen2: add TC9564 clock node
+Tested on Helios64 with v7.4-rc5: both hubs and the adapter get their
+nodes, ports 1-3 of both hubs report hotplug, port 4 hard-wired, and the
+fault LED blinks on panic.
 
-This commit adds a fixed 25 MHz crystal clock node and a TC9564 clock and
-reset controller node under pci-ep-bus@4 in the QCS6490 RB3Gen2 device tree.
+---
+Igor Velkov (4):
+      dt-bindings: usb: vialab,vl817: Use usb-hub.yaml
+      dt-bindings: usb: vialab,vl817: Add VL815
+      arm64: dts: rockchip: Fix the USB hub description on Kobol Helios64
+      arm64: dts: rockchip: Make the fault LED the panic indicator on Kobol Helios64
 
-> diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts b/arch/arm64/bo=
-ot/dts/qcom/qcs6490-rb3gen2.dts
-> index 682bcbc0b466b..87035745b6720 100644
-> --- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-> +++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
+ .../devicetree/bindings/usb/vialab,vl817.yaml      |  25 ++-
+ .../boot/dts/rockchip/rk3399-kobol-helios64.dts    | 172 +++++++++++++++++++--
+ 2 files changed, 179 insertions(+), 18 deletions(-)
+---
+base-commit: 3e016cc87fb9ff7b4174f9338cbd31314428c1a7
+change-id: 20261203-h64-usb-fault-leds-e5dbe83d995a
 
-[ ... ]
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
 
-> @@ -969,6 +976,14 @@ pci-ep-bus@4 {
->  					#size-cells =3D <1>;
->  					/* Map 0x0-0x1fffff to BAR 4 */
->  					ranges =3D <0x0  0x4 0x0 0x0  0x200000>;
-> +
-> +					clock-controller@1004 {
-> +						compatible =3D "toshiba,tc9564-clock";
-> +						reg =3D <0x1004 0x10>;
-> +						clocks =3D <&tc9564_xo_board>;
-> +						#clock-cells =3D <1>;
-> +						#reset-cells =3D <1>;
-> +					};
 
-[Severity: High]
-Can address translation for clock-controller@1004 succeed with dev@0,0's
-static placeholder ranges?
-
-During PCI enumeration, pci_setup_device() -> pci_set_of_node() binds the
-static dev@0,0 node to the PCI device.  Because pci_device_to_OF_node() is
-then already non-NULL, the final fixup of_pci_make_dev_node() returns early
-without updating dev@0,0's ranges property.
-
-When tc9564_function_probe() populates the bus, of_address_to_resource()
-translates reg =3D <0x1004 0x10> via the stale BAR 4 range to 0x85004, outs=
-ide
-pcie1's 0x40300000 MEM window in kodiak.dtsi.  of_device_alloc() then hits
-WARN_ON(rc) and tc9564_clk_probe() fails with -EINVAL.
-
-[Severity: Medium]
-In the bound clock driver from commit "clk: toshiba: introduce a TC9564
-clock driver", does devm_reset_register() in drivers/clk/clk-tc9564.c free
-aux_data and the IDA ID while the auxiliary device is still registered?
-
-__devm_auxiliary_device_create() registers auxiliary_device_destroy() as a
-devres action before returning.  Registering reset_adev_free() afterwards
-means LIFO teardown frees aux_data and calls ida_free() before
-auxiliary_device_destroy() removes the device:
-
-CPU0                                CPU1
-devres_release_all()
-  reset_adev_free()
-    ida_free(&reset_ids, adev->id)
-    kfree(aux_data)
-                                    tc9564_reset_probe()
-                                      aux_data =3D dev_get_platdata(dev)
-                                      aux_data->regs  <-- use-after-free
-  auxiliary_device_destroy()
-
-Registering cleanup for aux_data and the IDA ID before creating the
-auxiliary device avoids both the use-after-free and early ID reuse.
-
-[Severity: Medium]
-Also in drivers/clk/clk-tc9564.c:devm_reset_register(), does the ida_alloc()
-error path leak aux_data?  aux_data is allocated with kzalloc_obj() right
-before ida_alloc(), but an allocation failure returns dev_err_probe()
-without calling kfree(aux_data).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203200948.1595=
-470-1-elder@riscstar.com?part=3D4
