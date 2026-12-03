@@ -1,86 +1,102 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316569;
-	b=aNARXqRYreDgLKzWxsaI+VBB7iqfe33BdX+9tLFpnePSI2n5z2LHZnT7JI3SQTPEr/E5
-	 CRuIjsgoyn17P4gH0/Y9Yq7Cdgg79fbY3V8OJCaQwV4ppFZYmjwsncpsFDfKGELTxKZtq
-	 zftcZtmAtHgV/0uqfwZstAWLaC1D0Yn9Owo9g13gBNk0qZVsLhfJRos0ol7ph2uTdN6XU
-	 XbyH8IrRB7q77FDcHfd01dXIF5N83YEUQFCVtael9qcH7fREQPZ9yWlrVDt3U/mCy6b0X
-	 tYVWEUlj8lIsXKNID04FjdzGNyRjVgRbB7hBWuS9dMTb/ylWZifL5Sfi9T0fNnoJaKQ==
+	t=1796316739;
+	b=Oq0huGMj7z9T8S/W//MOsNUebVAbhngbGOeq+1+LhiFb6LBkzvCczq9AohWG025RcnzP
+	 fuI1Z4t1SmJUP1VGb8b6BjqmiGrmLdtkNlpU8TK9rqz+sa16v2wZb9N2nTqFvMWdBU2sx
+	 /NwlfXE3YPXFcpFGGYcbESBlDgHNdyW3+b6H4VGXtK6f7yspa3aLlt699b+tWJF9m2N3c
+	 CR2sjufAr+10Azdabp8Ik6zvysfe+hAs3FLmJh7fxb0VMl3VwvRwfyiQdLXH3/LAiq9qZ
+	 t88qJ7QNQPqjBT3Xnh+gqZ8JaAeL3nRlF1q8j9W1FvHRvdRRXERIR62y651kW6WKYnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316739;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vxnwi7gDzc73ztUYEfLH2Bmew426fxxzPeP8NPt9QO0=;
-	b=OlMGDYqJr6waF5q/AUCQnKqmbh33AoMdrAnBQ5bjvRFriRl9wkIvqoIvHVkIkJZV4rwC
-	 QZKBVxG/nvT9JBV5XAANoJ+SUmB0FBZfZK1EI/KHRM8fL3qg9Sy3vjtJgB0CnLqFweF7y
-	 obimQGFINoXOodtLksjxla5a5YloTG+NNmeApld5XbdHQOOcuZPBfQ4iOotUpkDRrIzda
-	 oghdcidoMPU02PsWftspMfxJQpqC5U+rfcHiMMWage79MNh7rp2jiqRaDVyTIhYTl3NGi
-	 nJQOrCiHBXrmH83LlFF122HRp8SePv4zWxhpWSBjgnoUblVHdquReeTlG5Lr+D7P7ZA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ORCAPboL+W6Tq6kZxpmygJ8zcotRXPG7HNdKml2rqPU=;
+	b=iCchwwg1olUSX0VHdO7hHOvFg8WRR6QpIbyuJ36Psn3+02wCt6PhdcZceaSsMVcRq3ar
+	 l/t2wBDu7hqpdvc+VrBftDn49snKdvPvCkVy6PzVz8x7D/+jLedXZ1KUx7AskxN8eFuta
+	 x4kngqQGZ9sFYo1B8ntUsl+zb9tfZG5xMYwnu401GwkDAYuhtdPDzP89VDQJvFxCwA74C
+	 JrZVaDYwOAnpedf4MBvjZviy59U2RyNLyRKqrlPWGcpZmGsjiJmHsXnSm2QxXrsYhNsi9
+	 4kQTaikn2qeqVAd1cNhJz8vDdmdOYyHRYTwm0vSXMOEzdKgIYeS8CW0E+wxQPX4cr0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ILWSQgv9;
+	dmarc=none header.from=teslabs.com;
+	spf=fail smtp.mailfrom=teslabs.com;
+	dkim=pass header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KGPff+hC;
 	arc=none smtp.remote-ip=209.85.221.52
 Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205E3606A32C
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:49:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 205E3606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 354D4606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:52:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 354D4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=teslabs.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=teslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ILWSQgv9
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-491846221ffso43957f8f.3
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 08:49:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=teslabs-com.20260707.gappssmtp.com header.i=@teslabs-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KGPff+hC
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so50886f8f.3
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 08:52:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796316567; x=1796921367; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vxnwi7gDzc73ztUYEfLH2Bmew426fxxzPeP8NPt9QO0=;
-        b=ILWSQgv9W9At1CfVyB8p4UsiSqCHWbxn77UUYQZttYr6UcggakgsTJQbCVZGVTRLNe
-         Hbum4wJYcSC2WWjy8c8Iv8c0ye2puCNckpxlq4t2lLvX8n6eQ+bSSKr8VV0DIheV7AYm
-         StbfTlgzdS6w3I2PSlNzmEB8c24NZLk3XLpT5AFkdsTL/Dx0PwSUNjvNtpc8UvLGdBSe
-         JJpdg2C2QcfaGW8DWoC4V2GHHp7n3rFlMZhJcah4C+QIPtGEOQBGE2Ir9kV+inAanuXv
-         1HHx/ayAwhRMQn0hPFowutXPVhOlUXw8KKJDQH7DHgUdPk4AtfmGHjcSdsQLiqFR/YLG
-         3WRA==
+        d=teslabs-com.20260707.gappssmtp.com; s=20260707; t=1796316736; x=1796921536; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ORCAPboL+W6Tq6kZxpmygJ8zcotRXPG7HNdKml2rqPU=;
+        b=KGPff+hCSsQbUHHcHVsm7qLUQ6MkSEevPFrXsJ1tKAkt5erEb5le+/Btxp7bLCeGOU
+         av9iWmjrtekSHevQ5mbuvc1xl9Hw4VriGrj8X3P943dqMyWtz9ajOrTjGwSDyQib6hW1
+         13/1EWcWpTDmD1J9MB+mLE7K5yrrnPn+Ue1tRRss9+N7pLXXpoTEkStFRLozy90RYZDE
+         3I8Tfvu7D+YElZblJLoFm32nPpnMolYcUcOrfqlFFoPm7Rx5anF6uy0QaVuu1fhZg7IX
+         D4N3kc0mq+C6Oa9wQemz/F1TXYT7c67vgVmILsKm3v2oE/GSI9bzmubfzTAS6O6KwNQh
+         1Utg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796316567; x=1796921367;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796316736; x=1796921536;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vxnwi7gDzc73ztUYEfLH2Bmew426fxxzPeP8NPt9QO0=;
-        b=AFllACsYwKvADQqtjeqb0Xip6wrRzLfr02iiPupsgm1IJiOfgkQ7oHkF+hqMPicud7
-         SBVAzRSbt2xdlCh1uU2cSAmfBh9mrjnw8rVQ4qLQRrq+EiQkthgRW/6XgiZ4HtR5rLKG
-         x7Et7mnMRUDw7HrsSOGpVSw4FTUdkg8rjHwVPiZqKQJQWRmi+AihXJbs4wzxElP/gVd3
-         Hdv/ciJ6AooPUZlpyrg+m9MfhuAIdHdc9mT7VQW+4scjwYi9anpxMOUgJYoNDIitofQx
-         nAT46gb9JbYLZGNIXsJO3xRl5zkfzTSRJQkPRadPveRXbDmJ3mCROm1HIV4E4+ZdSXYB
-         pYcQ==
-X-Forwarded-Encrypted: i=1; AL+hErH2K3za6jA9DRM2pZqe95Vmho3Q63vUm3CPHxDSLhbqtG8d1lcaTAWs2jBZN8xcz4cG9gXrw9EBO2i7@vger.kernel.org
-X-Gm-Message-State: APuU4Z8OMUYek0dtQFImYNQH+PPVpCwxzaTZjg4c9dY4zadycYi93Y/j
-	riuCJ05KLGW3f0d+dawFsC/ClB6y7Dw/zW+0LNyxB0kFlwsi2GDkQFqiodGKVtpzEUE=
-X-Gm-Gg: AZFdTZdhjfhcpj3tMQ6DlaYE3iRONHggD0pIFySH5+H7eDKaSZKt11FFqYCSJDsrMWe
-	4NH65CsQZWtxFA3OqZD5IzgJ+aKTv2KI9GFge8krSDvP4Qw0m3bO7XTJOuM6YZpctDeuLZp/W6D
-	cKvkzyqJk5cB4PZsIMMftgKbMX9y/abx4iWOEbXaVBHIUUTBVnF2TXW5BxkVb66QAm9z6Fu7FEP
-	/aLjnpmrlInTcPIZf0Bp0r2dtdpMbGuEOPDZSfmXVrcflNAbk4FtVmA9Rtj84nKzav3RcHBfjew
-	UFLWNBoUEloQlOV09EjhK9JpCTqfsCI4U9f4EVsSu0NuzdHniGP7fmxu0HPID9UE6zahfH6tStI
-	+4t3KUSIXj6WfXcziB3/Q9Ho0NYYFtIMHL600q+56da1SATPgAcA4w/h3hRCIn67F6wnQbG772U
-	h3tTpRoDv8P88Ro4TM1gcNQrxvd8uf8tsbK/Tz9B6NV9Cyl01wRqlciX0w89Swa05ay7EqZ4H5I
-	buMg8qVI/MP0QYmfUc0+r49pGkVFBwkcUcsIHHaVGr5caP8ltsN7GbNkTsRPYmX1U+WuoM17+V4
-	rUM6l5LJ3VaZYnnp6K2D5XAfFH/RX+euMLKHynvY
-X-Received: by 2002:a5d:5f08:0:b0:4ab:f5b0:a7f9 with SMTP id ffacd0b85a97d-4abf5b0a8fcmr77712220f8f.4.1796316567557;
-        Thu, 03 Dec 2026 08:49:27 -0800 (PST)
-Received: from [192.168.0.167] ([109.76.79.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174452809sm152956f8f.53.2026.12.03.08.49.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 08:49:26 -0800 (PST)
-Message-ID: <05a5ab30-ea60-4bcc-a8db-0a2b2b380a96@linaro.org>
-Date: Thu, 3 Dec 2026 16:49:25 +0000
+        bh=ORCAPboL+W6Tq6kZxpmygJ8zcotRXPG7HNdKml2rqPU=;
+        b=LN+vL4g1ncgShXNjajYqPruuwgI99N59ThAi5gLrcqkGr4z7qBO/Chs9TPVQhFVzhn
+         jKibb6KjLf8FC0Za30ZOpvZ3foSOszk1QuYe7meGv0sdawGHhhKqJPCGftUAjQPZLjmC
+         WLhiHwtxn8tK7Oth2Axgiz/VA42yYglW4Wd70PPjPo7eWGa3RKl0czbvdsTz3GNf+x1J
+         ZAQ+MpnzIrv1wCyxXBt4+tdNAsdOTFj9N00gTvKE38C2wHHK9zsiXarPgRz0pToZrR4d
+         z8PJSlSnVloQyjli4yaHF8ncDXYClmO59bS6ezhOFxV7n5HnxAkmM6Q2lpUWxX9/+4Xb
+         WkdQ==
+X-Forwarded-Encrypted: i=1; AL+hErEkt1hiQIZ+n6jnizvuKJp1mxl2Cx7Hm8EsXqdh1kPJelkauHkks2bFirH2pFWJPLbLKkJKKRskFqur@vger.kernel.org
+X-Gm-Message-State: APuU4Z90e55BjdgjIIYloE9tkINVi3ZCAiAr4/468ZbF71uxKJM3qTxm
+	HLii2TiEZkXLzGsXz1yBz37q+YRSQlhsdK9QFtM6wkoXPISMUC5QQT/Sv7mLt9xuRO8=
+X-Gm-Gg: AZFdTZfPhrXjbeIkS0y12yuqGUnMI3HkvxHgLxx/zmzGKxm1iFM/x345ANdmbYnEzpv
+	sCf/NfX3Cy3VrnQTBj2XNB6tNcdHxGc3wFCtFwjrGlzxUw6kHlNSTsTQN0kvizSNAZBFVhvvhC7
+	kNzriDGbl+EHg0J6dqrSHZU6ozjykG4EWqGkZGZOkN/P5ORVTqmzjhcZdxIRR3XKx/nVmkS+/f8
+	hajc8jhEEIEuQIPkhVYwq7dTalZBUPjlNaAQu740Q7mb130wdoHhrUQbiastD2C/IFwrHCHJag6
+	c8Ke36z7EPZ5aT4+oWtUBRZHZ5RENmUUBi0AGZm6PSKV1lGzjUAvc8uF7k9EL1bN40VLKUNe1CM
+	TsdtTjSKbQkXTe21/EI2kGgJ3Rcj3RCwxEq0qfQ+aNCQXVOcCwo59PAg0nFqO1Da04kZvFr7YTL
+	tJHvuKFSXqFUDin4P6aFM7p5XLn2uKfYonAPNT+vTCslwVBFq8RcgcPrPMeNN9XYukXGgWBzjd/
+	Yql4gFdvU/7rD1fHe/T0sPnK6nOucQH8GTroGYusCCl51qo8FVVkSdNb4rWyTa1hs/Xw1OxK3rK
+	KgEcClAzf+y37bOrQLmT1IhmpdHadWnN7zeqZXDvzGUSTWqS5b+0IRBdLqU5wOjyANBFwx7cN5a
+	M3XgXdL6OwvQ=
+X-Received: by 2002:adf:e006:0:10b0:4a6:8012:19a with SMTP id ffacd0b85a97d-4abb18cb896mr59923913f8f.22.1796316736592;
+        Thu, 03 Dec 2026 08:52:16 -0800 (PST)
+Received: from localhost.localdomain ([139.47.121.129])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17426825csm156826f8f.46.2026.12.03.08.52.15
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 08:52:16 -0800 (PST)
+From: Gerard Marull-Paretas <gerard@teslabs.com>
+To: jic23@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com
+Cc: fabrice.gasnier@foss.st.com,
+	dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v2] dt-bindings: iio: adc: st,stm32-adc: add temperature sensor calibration cells
+Date: Thu,  3 Dec 2026 17:52:14 +0100
+Message-ID: <20261203165214.54424-1-gerard@teslabs.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,38 +106,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/2] media: qcom: camss: Add Glymur-specific resources
-To: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
- Bryan O'Donoghue <bod@kernel.org>,
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Suresh Vankadara <svankada@qti.qualcomm.com>,
- Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
- Jesse Casco <jesse.casco@gmail.com>
-References: <20261203-glymur_camss-v5-0-960a6030ca6b@oss.qualcomm.com>
- <20261203-glymur_camss-v5-2-960a6030ca6b@oss.qualcomm.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261203-glymur_camss-v5-2-960a6030ca6b@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 03/12/2026 16:21, Nihal Kumar Gupta wrote:
-> Glymur has three CSIPHY instances while X1E80100 has four. Reusing the
-> X1E80100 CSIPHY resources also exposes CSIPHY2, which is not present on
-> Glymur.
-> 
-> Add Glymur-specific CSIPHY resources for the three available PHYs while
-> continuing to reuse the common X1E80100 CAMSS resources.
-> 
-> Fixes: 09d6c30d3fae ("media: qcom: camss: Add Glymur compatible")
-> Tested-by: Jesse Casco <jesse.casco@gmail.com> # Asus Zenbook A16
-> Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-> Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-> Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+The internal temperature sensor of the STM32H7, STM32MP13 and STM32MP15
+ADCs is calibrated in the factory at two temperatures, and its
+calibration data (TS_CAL1 and TS_CAL2) is stored in a read-only area,
+along with the internal voltage reference calibration (VREFINT_CAL).
+
+Only the vrefint calibration can be passed to an ADC today. Allow the
+two temperature sensor calibration points to be passed as nvmem cells as
+well, so the ADC the temperature sensor is connected to can convert its
+readings.
+
+No Linux driver reads these cells yet: on the STM32MP1, the dedicated
+digital temperature sensor is used for thermal protection instead, and
+the STM32H7 device trees are deprecated. The binding is also used to
+describe these SoCs outside Linux, though: PebbleOS describes the
+STM32H747 with it and reads the temperature sensor through the ADC
+using these cells.
+
+Signed-off-by: Gerard Marull-Paretas <gerard@teslabs.com>
+---
+Changes in v2:
+- Drop the stm32h743.dtsi patch, the STM32H7 device trees being deprecated
+- Name the SoCs with the calibration rather than the ADC3 connection
+- Add background on the users of the cells
+- Link to v1: https://lore.kernel.org/r/20261124202220.23721-1-gerard@teslabs.com
+
+ .../devicetree/bindings/iio/adc/st,stm32-adc.yaml      | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml b/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml
+index c4c4575d3fa9..9fe41b89982e 100644
+--- a/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml
++++ b/Documentation/devicetree/bindings/iio/adc/st,stm32-adc.yaml
+@@ -337,12 +337,22 @@ patternProperties:
+         deprecated: true
+ 
+       nvmem-cells:
++        minItems: 1
+         items:
+           - description: Phandle to the calibration vrefint data provided by otp
++          - description:
++              Temperature sensor calibration data at the first calibration
++              temperature (TS_CAL1)
++          - description:
++              Temperature sensor calibration data at the second calibration
++              temperature (TS_CAL2)
+ 
+       nvmem-cell-names:
++        minItems: 1
+         items:
+           - const: vrefint
++          - const: ts-cal1
++          - const: ts-cal2
+ 
+     patternProperties:
+       "^channel@([0-9]|1[0-9])$":
+
+base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+-- 
+2.45.2
+
