@@ -1,47 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310395;
-	b=SSm+K8WUEOfPszSCZzWOv7hMNVGPCP3mDNN+vWvlaNvX3XJg/j1evmCFJgImSMOU4BfH
-	 kKCY/AMZ42FMBWfI0bB7sqRvBXQWzM6RjO4yBN3T+tC13m43jcNTkoYcs/0g/0dVDlNvS
-	 v5/n90Do1N9BnxldDVERN8WFe/YWQD318Ym7aKuh4ITBvpiV8yUa7+g046ni+7M4ftSv9
-	 6QKypXTFB85KL79dmnClfXi5GS0QWMKvV62X/V/JBqaOgvTNLg1PXBRm0nrFFghpyYHx2
-	 cqhHMjCA3Zq3/yridTAGHHKlm5XgPFSAsGg/dQE588GBGva1BKqWhnhJLkYwxgGnhtA==
+	t=1796310424;
+	b=JTStmq5DCGmaC51t3BypPCaGyfnM7izXzkHAM3u7UJPR1DpVzR/FozRXqH8sg799s9xk
+	 xpGU4e0BFuElMSvtAGaQx+lQvSTMWVK6qPp/S6lDp1iXIep2hOlf33OCN/b1JoohmFwhR
+	 AIMvjJOcCbNWgSarclETMBys96sxWWmpY/uH5A/XdQCvvVFSJlPDpS19uECPkM4jbis9o
+	 lFJOhz9+ZOWRj9MzZfZCYiAnZnXgRgYwl8GrFuvjkkF5Uf26hLXpGuH/NkJGlCIxfjhOu
+	 Kz5+ct0lsfAG53SGITXjvfhtKIDMpmWXbwUzSljP3yY46tKSvof6pL/2sp5kqpIMw1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310395;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=40ZFJ32QuriO9iLZWkFNXQI5yMmv7PHe32VxJ+UgEjc=;
-	b=v9Ck2TOtCaGO/JaqPlGSuDaZMG+inbjd1kXDB4CBj7Oz2+lvHaQtPMV1XWLn7Q5+5fgl
-	 +Zw00CYIr5p82Y7cBDmTgo8f69bnRrKS3/U19sg+EDRb9noGTK9awPLmdQ0q/KnLOnkVD
-	 fvtTvaxyjY/WFWQnFUxYyzyrbldE9L1sYZJSSE8v5ee3tg6LVhRB1iaCrLG7YqP1ZTIx0
-	 Tnp/fXYPXkeqm19clVHX2E0O93upyhASNUUsyUDpF6E/rKi/J8s7wP2rRoKdrAGf0BuHa
-	 sraux/KskOnMbT0Q86kVEK2WJzfPfYTO5ys+FTze6tzg6m4GBSI4bdE7wdDOsPDFcwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310424;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ns3CsV3My4OflnJo8Kh5YFSFuVxZg2U7qi+WYBKNN6o=;
+	b=F4313Du9YttArxyNcfOv4NneKQn/RwArN5niRvZb5RqkaRNI8eKm4IKmiVkuYLBXgxi1
+	 eMIPtyTX5t9/Hzm1XKzGOFJH4RgGZATmSbnXbgX/9w7fC4/IAj+MHHfpDc8BpIj95ceOj
+	 121ZKX7Ilcycv2A/ur4IShv57cc6zbVfvLHRH5DFEY04NkwjBA7Tni75WgA8dqdr/YnVG
+	 cXes5w/8vcA6Ow0VgXDKYnZSq0X9r3SLqHq2sXNv36VZ0HWk9w7sLFfM7QcsAdu7txIKu
+	 OJ+HU3u2x0JlXxilq30YTabGGE2YtruzVAplatefWglNS+mzAcnCBRmS3Wf84IPOmfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z04R78Zg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSZy8iPP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6EB9606A32C;
-	Thu,  3 Dec 2026 15:06:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 502C2606A322;
+	Thu,  3 Dec 2026 15:07:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z04R78Zg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F168F1F000C1;
-	Thu,  3 Dec 2026 15:06:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSZy8iPP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0751F000C1;
+	Thu,  3 Dec 2026 15:07:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310395;
-	bh=40ZFJ32QuriO9iLZWkFNXQI5yMmv7PHe32VxJ+UgEjc=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=Z04R78Zg0HVYbnbITGVgOudnlO+2zJPmtMN3dlmTRDzfBnYsdRZGxE45t+ZPFMIOo
-	 fa/nR/r8IWr/1LUZaeUTR06Z686WU9q6N4f3z3jkbB+bEkT9xHkSLRyyT/kkgzPUrN
-	 bitPxLtE99F1IHHD/Kv3OPslvuABL6fDKS5QYGbQBTVQuAioxFOPP0cCSm7CBhySnu
-	 sEVQbqNKUkAJ87cpdJRSXdhO1BSeNQDQh2hcusNqhlu21AmV9zU4bzY/SFtPwvWuZs
-	 FWlqJC6+dj+dqefVnKhEW2tmT9aJcUlfqnr6Jh+tcMjeHlOXhEacLg+YlHcFPaxOeE
-	 oYqBCFln5M9iw==
-Message-ID: <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
-Date: Thu, 3 Dec 2026 16:06:22 +0100
+	s=k20260515; t=1796310424;
+	bh=ns3CsV3My4OflnJo8Kh5YFSFuVxZg2U7qi+WYBKNN6o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hSZy8iPPqbhIfNXolQVgZEPFX/A/9RWZ14sO3xx5AYw8QrMljwZZOvJ32a4sNz8pl
+	 CWGiAQnp38gPB3zB285IZPWRypU+mBGntvsI2V5HTzonwqktbebA6l0qmj4I4A9oyY
+	 1TGppCK27Zjjxu+dMfHlw+ge/YVc87CQyNwgpbwwpjwlv9KkRESblen7RolqAQsT+H
+	 4sbIG0vHMZi8Hq3BJal6F3ZWEtWR3aaUXmye3wd7d3YZx8O58/wLmhPCQ3q8M1ZE4E
+	 aYw2nZHJFoKj3iwvXLnQkjal8lP2UU5DjT52QXqFBw4Uzr/nrcKPBHu6gAEiqfgCqf
+	 pGCo3crQB21sg==
+Date: Thu, 3 Dec 2026 16:06:58 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Marek Vasut <marek.vasut@mailbox.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Koichiro Den <den@valinux.co.jp>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH] PCI: rcar-gen4: Set SRIS mode in
+ rcar_gen4_pcie_common_init()
+Message-ID: <axGFkpOWUik3ahLm@ryzen>
+References: <20261129154135.277882-1-marek.vasut+renesas@mailbox.org>
+ <aw3a7iOx369PG8Ge@ryzen>
+ <e96af57d-1c17-4530-9f75-2ef69e441f49@mailbox.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,106 +71,28 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
-To: Dave Hansen <dave.hansen@intel.com>, Daniel Golle
- <daniel@makrotopia.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Kees Cook <kees+treewide@kernel.org>, John Crispin <john@phrozen.org>,
- Songjun Wu <songjun.wu@linux.intel.com>, Yi xin Zhu <yzhu@maxlinear.com>,
- Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
- linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>
-References: <cover.1796234065.git.daniel@makrotopia.org>
- <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
- <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e96af57d-1c17-4530-9f75-2ef69e441f49@mailbox.org>
 
-On 03/12/2026 16:02, Dave Hansen wrote:
-> On 12/3/26 06:39, Krzysztof Kozlowski wrote:
->> On 02/12/2026 21:55, Daniel Golle wrote:
->>> The MaxLinear (formerly Intel) Lightning Mountain SoCs, such as the
->>> URX641, are network processors built around Atom Airmont cores. They
->>> have no ACPI and no BIOS or UEFI: a U-Boot based boot loader passes a
->>> device tree to the kernel. Drivers for several of their peripherals
->>> have been in the tree for years (clk-lgm, reset-intel-gw, the Lantiq
->>> ASC UART, pinctrl-equilibrium, ...), while the tree has no device tree
->>> for any board using them.
->>
->> That's a DTS platform, so I propose it should be handled just like other
->> DTS platforms - via SoC tree. But regardless of that decision, DT
->> bindings rules are applicable, including clean dtbs_check.
+On Wed, Dec 02, 2026 at 09:15:34PM +0100, Marek Vasut wrote:
+> On 11/30/26 9:22 PM, Niklas Cassel wrote:
+
+(snip)
+
+> > So rather than adding more per-SoC hardcoding, I would much prefer if
+> > we could finally agree on a generic DT property for this. At least
+> > Tegra, Qcom, Rockchip and S32G would benefit from such a property as
+> > well.
 > 
-> Do you mean the SoC being the one that funnels the code upstream? Or
-> does that imply a different location in the kernel tree?
+> I agree with this as well. I think "[RFC PATCH v2 0/3] PCI: Describe the
+> reference clock architecture of a Link" is the proposal ?
 
-The first, SoC tree handling the patches.
+Yes.
 
-> 
-> I honestly don't have a strong feeling about it either way. Grepping
-> shows only one other existing .dts file in arch/x86 and it's from 2010,
-> so ancient history:
-> 
-> 	arch/x86/platform/ce4100/falconfalls.dts
+I can send a RFC v3 or a non-RFC version, but I would like some feedback
+from DT maintainers first.
 
-Thanks for pointing this - it should be moved to the same place, e.g.
-arch/x86/boot/dts... or this code here should be moved to
-arch/x86/platform/. The first option is however more common across
-entire kernel.
 
-Best regards,
-Krzysztof
+Kind regards,
+Niklas
