@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796304452;
-	b=IjSjR01/i/5L/4/uvfV5+wvNJ+Lzbbzpr0X1HGQCrdGnt0nRKY6KvTsvAdA/3r/mRUhu
-	 lkORCQvw+MLTyn5GhE0aFs5QJHFp08GgnzOkf1KaNJLtOfTlzRawcq/R5M4uNqvcz3wbo
-	 mkBTer9UAp10DMWPHVpVtxbppABuof8jxcMygIHqCdf4gxzVTfDIGnfQy9vAk6jqaNNH4
-	 WhrskOOvFSyg3OqoMt3riwv1s0/f7zP8TR3rWjTcOdMG/P39JxaWnYoVUor7SblcXEC9X
-	 GSba3BHBzMFVQ91jtonRJjIZI7Sq4duQt6O88g/Zub6VKiqA9Sgnk1JUw5P6P6qz0HA==
+	t=1796304556;
+	b=NLO8SxRELkDzYvt1/alxEUdBbL6P0IJ35ULbY7pFQ9eydX1WgSxc/aSYuOeFZCauF+8u
+	 RA6d4tQL7leNxQjKVISDJQRoFGrV7KvoEWwsngc53TwVdRBqPTUcEvwZigYCSqH+jNctm
+	 DrZGd/mwt9XdfSDkEZpgIzAkd1BIiCYlO8dvaDrW6884vy3Ntz62Rqth6PBu41B0EoBFW
+	 wWNTXcOOfALAeKPRaCcaD7zNLqTH5KNoUSMxulRkqWMS7MXjYJFjpuQ27JbO2n/BwL7zS
+	 D20rgHm1jiWgMfytZ9Cz7hp+qkd20Se+/12k9zeWxHiIQfLxbo5HrKSnRRYKUWF6l0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796304452;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RKV3QJpLr37TlPvoIP8yWXJlmrM5xdmBATQX3PC/Kt0=;
-	b=UKpiQVWx6q4ocNMInLq4FrIFgPz31WLFv9BJhK9M/sDcIYp33YPDCZZIpzZrcB1phj3K
-	 1DbjUWM5Aw+yXt5Eh1CWNlLLq8TagP1kcwM3cJfLOBhCeaXYM9GeVqEzK3yJYA8mW+bxA
-	 v3/6Q88CTSuoJ2M/K1PYZVdSGMunG5uc7sM/5Ipzae8k8mX+dPO6S2yLM72KbQKFAzMgv
-	 v+Hk96WS4fhJD6DNE8jIqTwr6g0Gp80ab1Z7wcMULUnBs1OBfHcHE+JjG5xa8KDh1qnba
-	 sdEtyLyUAUAJNMSzBp3Tyv5NYnZBth5qDCpo/m1zgfVRQ4To/HCPezLhQFI/L3fNbSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304556;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=fcMSNJQuqcELuK8hZvigyH/TihrJ5YI1GqKXftZi3kg=;
+	b=BHRB/2SK/DsRGLuDp/bZdkm6b6XyWMwgDjVXVdmcrWPnazLCvEnk0Ba9LGZAIvEuftT8
+	 HDU0TKphEU2LnCiyFNCw+0rZoEkhdIMo+6pHtst7dJZRmPVy6ASkJhbd5ZvGdSqdZXHVc
+	 Ojo6aWKWOL9Sdd+bb0G77SehqK24Q2ArWQnyL2kIlZuvRmT+LJOfQaSuX5IQ9PfD+QGl6
+	 ed2XKCH4tOCP5grsD3iY1jqwB7L3bfri8kmpAeSttvg2WjJi5MkhwAsi/AGfCt5QgE+Z/
+	 S7quDO26pbOzyrW3SZgeNEvZLVGvcmPUQmSlB1xurdBHxQoWJ55XuDc+saxMo3PDMWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KK8Aa7F5;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cX8JcVQB;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=dg0MwuPa;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 964C6606A33E;
-	Thu,  3 Dec 2026 13:27:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 964C6606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BBE606A32C
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 13:29:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80BBE606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KK8Aa7F5;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cX8JcVQB
-Date: Thu, 3 Dec 2026 14:27:27 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796304449;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=RKV3QJpLr37TlPvoIP8yWXJlmrM5xdmBATQX3PC/Kt0=;
-	b=KK8Aa7F5RYC1a0x4a+ftYwbH0XVowPsH2si0gOktzVqXk4i2TSco7JVJbEVl0rPZ3TRjGw
-	1BJN+YBWNIrrAmMieIzQbF60tsya11HS904FafRoQzLVxC1BHBS7QmOW7W2OY19B+e3nHx
-	gk4QKR86AnbwcZM/ssZBofuoBr+2BtUYP7PWYEj8g/hAJgCBWSHP6mRLkY+kIk5uuHPSyG
-	sdIvidjJCZixURNcrLv99O5XcJyrYPQCxX5PGFvpB7BQ4Drc9AjNhRMyLmDPs3gjBgvtMT
-	k6vaivzXzQeQpT+CZ/CoMd2uzo5ShfSWr2OMASLSKbhY48arwDc5WWeTolGOGg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796304449;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=RKV3QJpLr37TlPvoIP8yWXJlmrM5xdmBATQX3PC/Kt0=;
-	b=cX8JcVQBd6HO3rL0P6+AKhfaKnW/MU5iwSPNhG/dWBv3Wa02KUtORry466eOv6OTckJIFM
-	JeTlUnW2st9IlkAQ==
-From: Benedikt Spranger <b.spranger@linutronix.de>
-To: Rob Herring <robh@kernel.org>
-Cc: Vasilij Strassheim <v.strassheim@linutronix.de>, Krzysztof Kozlowski
- <krzk@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean
- <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
- <horms@kernel.org>, Russell King <linux@armlinux.org.uk>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Eric
- Dumazet <edumazet@kernel.org>, Lee Jones <lee@kernel.org>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, mfd@lists.linux.dev, Martin Kaistra
- <martin.kaistra@linutronix.de>
-Subject: Re: [PATCH net-next v5 4/9] dt-bindings: mfd: Add SoC-e SWIP parent
-Message-ID: <20261203142727.00b19361@mitra>
-In-Reply-To: <20261202183543.GA4076212-robh@kernel.org>
-References: <20261120-devel-vstrassheim-soce-dsa-ml-v5-0-5de9225715e6@linutronix.de>
-	<20261120-devel-vstrassheim-soce-dsa-ml-v5-4-5de9225715e6@linutronix.de>
-	<20261121-lurking-bulky-crab-b9619f@quoll>
-	<4d56bd92d27429c3ac2cbcefac74c0327b3b3af8.camel@linutronix.de>
-	<20261201224803.GA3882869-robh@kernel.org>
-	<20261202112644.483fd845@mitra>
-	<20261202183543.GA4076212-robh@kernel.org>
-Organization: Linutronix GmbH
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=dg0MwuPa
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so9115255f8f.2
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 05:29:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796304554; x=1796909354; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=fcMSNJQuqcELuK8hZvigyH/TihrJ5YI1GqKXftZi3kg=;
+        b=dg0MwuPajGrWXS/9cMN7Xa189B3rnlYYWl4Kt6kDK3q3hUKmESGnWx+OwH3E0K9m+G
+         CFAQQ1g7aeuatSmvoOPAblMjz0hhc+voN5drcasybsmw1ZXfjPOuDzhKhu6GpXJhZ7vG
+         fH0KhQ8iyKsnqvOUx8H9BROnfsIRs3GhgFyK49Xp20DqK6sNg3RwA7AONNsVrKFcgRaS
+         mwY2v8Wk8T86PKQFL8vSmrPZVkEGkvP7JqgzUSsjsmS0Gq3rHGPLhbZyKV5yaXl/CFdz
+         /3+b6VIjA8la8QO5LWgp7xyi5BUx0oRRhsqM1/jpVgxDn978VOY1UGdK78U/Fs2CelGT
+         pFhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796304554; x=1796909354;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fcMSNJQuqcELuK8hZvigyH/TihrJ5YI1GqKXftZi3kg=;
+        b=kDdc6IeNmkesX5S/jdITZVh0gPKnBkX3IKkepGqna8Y8FbkheRT57A9HiUqDA9dADv
+         pTRFhaDkXFoK7B3ayj1J3gPMRQZBNqX1NeUisg7PLFm0hqNs1f9SvRMmd65xJUxieCMy
+         dve39EZrlu54C7IqXM0iS3mLZiPFKx7U/4jT4gpq+33KHh7LBTOOSfu6kzUMXgx6i4jH
+         m0JPz2UhaitSu5M1q66F3PQBIPrlzWnOQ7V929fxKk78VRBRQJzCacl+AYeQUrsE9I2e
+         8llvszRLwXL3JOPerT0OM8bvVCLQt+ktVP4AlJHpyGtF1h4SIVMwP0cVKfuQWke1Cswc
+         /2Ig==
+X-Forwarded-Encrypted: i=1; AL+hErEUXE9l+GDcuR8Ge89HgVlngELsAmREGKGKdcVgCrcj5LK4DI0/DwVYEgcDe2W3lDMOhs+SEuckmvan@vger.kernel.org
+X-Gm-Message-State: APuU4Z+umporHSUm21v0VGhGsDXLFuPWxcZHy8txR9GgjF+447Tfi6+l
+	DsgAtUNiuOXBD0B4GyQjomV90OzFUKXpPuiBrLuLlG9DHDNLY3iyTg4e62ZrU0Gyv4VkBlYh0Ne
+	xoKDQ
+X-Gm-Gg: AZFdTZf4pXQ7JVCETOId5JHD//X23H/kVz29ZgO2+CpUKjK0AWZcPCQPFNbVVTA2ZKx
+	0SZQZYou2UxPc5QmWIdtT4c7DlMjjBlaNhYkMbaTr4eTDovyPWtTka1/Xu86M8sev/ZLpKT5ZLu
+	T3aDc775x9ScnufygDri5+gMlWJIBaVDWHy5vSCSygPfByM8UrSk8jKdLRaYWdJE5FZ9/pJMlPH
+	A18EDjMJSNu/bqJ3I2r/wo8FnvNn/SyiRALxXEiL136YSn9Djhm9vQJ/KkZq21OhGodplV9XZOO
+	UO7fgff8UvRSVnBIPDG2eB51iRky1nEgzMxH1SeXHyD89aHImDEG+clIbfEV3isgRQaesBbeq5I
+	Mn7/RzQIsM5KT0k0ZQAIi6NaopzlhYu+5l0EroDWqEbA4l2QxT8l1NeJDFddfOYW03qYRuqQ69r
+	cCOVi9jRdtmyoD5N99o2YyWZ+BnlPJVNZrTkSng++u0ozyP494qlE8KhJ/FAq19wPjSdXu6HCQQ
+	mLJsimSpyKwewo3cJMa2z3vephXQpHV6KrrhJL63jfllG66il+aKw+Zr2i/wmhFnCwQDmx3/bSg
+	gtrrFi2SVOYqqf75mwdJXVXRnPaa60t9qQRoz2jtBkXNaNha
+X-Received: by 2002:a05:6000:2003:b0:4c7:d3ec:39a2 with SMTP id ffacd0b85a97d-4c7d3ec3d4dmr21543481f8f.7.1796304553834;
+        Thu, 03 Dec 2026 05:29:13 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ceabeb4c7esm6368635f8f.18.2026.12.03.05.29.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 05:29:13 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,89 +90,182 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 2/4] clk: toshiba: introduce a TC9564 clock driver
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Alex Elder <elder@riscstar.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
+ Jerome Brunet <jbrunet@baylibre.com>
+In-Reply-To: <872327a9-1c37-4af0-aab7-2e6707c5766f@riscstar.com>
+References: <20261201160810.2422466-1-elder@riscstar.com>
+ <20261201160810.2422466-3-elder@riscstar.com>
+ <sashiko-outbox-243673@kernel.org>
+ <872327a9-1c37-4af0-aab7-2e6707c5766f@riscstar.com>
+Date: Thu, 03 Dec 2026 14:29:11 +0100
+Message-Id: <179630455194.3767986.11607648073194181268.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6440; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=c/Aji0G5kmpbfPvcYemDsBumQrjY1D81mN/IPYFjVL8=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCeSv0O79kbWqrv3flyR6bF0FaQjdPJ8zbqvyDRY619
+ G7trx2tHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZhI/0NGhuWFn66J3zWYL9yY
+ +rPI9PyXUivblp+JCwJSmGvefVQ5upPhJ6PB/duXzj8W8b//Re/dwyt/WF/VHWqes1Nl7p49Gbu
+ 53zIDAA==
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-On Wed, 2 Dec 2026 12:35:43 -0600
-Rob Herring <robh@kernel.org> wrote:
-
-> On Wed, Dec 02, 2026 at 11:26:44AM +0100, Benedikt Spranger wrote:
-> > On Tue, 1 Dec 2026 16:48:03 -0600
-> > Rob Herring <robh@kernel.org> wrote:
-> > Our goal is to handle the different IPs inside the FPGA by there
-> > own to be able to share as many driver code as we can.
-> > 
-> > > So again, "soce,swip" and "soce,swip-switch-00-04-0c-10" nodes
-> > > should be merged. For mdio mux, either it can be a child of the
-> > > switch or not in DT at all and instantiated from the switch
-> > > driver.
-> > OK. We can do that. And the I2C controller, the interrupt controler
-> > or the future 507th incarnation of the D-CAN IP, which someone
-> > compiled in?
-> > 
-> > To enlighten this:
-> > The board we are working with is a PLC. This PLC has an extension
-> > bus. There are modules available for this extension bus, like analog
-> > IO, digital IO, power measurement, PWM, and also some communication
-> > modules. This bus is capable of transporting a CAN signal, so why
-> > not add some glue logic and a transceiver in the module? The heavy
-> > stuff can be done by putting a D-CAN IP in the FPGA behind the
-> > existing addressdecoder. Should that D-CAN IP be part of the switch?
+On 2026-12-01 12:22:47-06:00, Alex Elder wrote:
+> On 12/1/26 10:21 AM, sashiko-bot@kernel.org wrote:
 > 
-> No, those are clearly separate components from what you describe.
-> MDIO is very often just part of some larger block and your register
-> layout makes it seem that way here. So only knowing about switch and
-> mdio IP steers us in one direction.
-Vasilij mentioned the different IPs and I thought it was clear enough.
-That's our fault...
-
-> Plus, the MFD says it is for the 'ethernet switch core' which in no
-> way sounds like it is just some generic infrastructure in your FPGA.
-Here the things start to become *REALLY* messy:
-
-The Switch IP itself is a shell. It contains different IPs:
-The switch itself, an interrupt controller, the MDIO controller, the
-MDIO mux, an I2C controller, and so on.
-Some of these IP blocks need a runtime license to be enabled. The
-license management is dealt in hardware, so no interaction is needed by
-the linux driver. But to handle these IPs by a driver, we need to
-enable/disable parts of the device tree at runtime. MFD cells are handy
-here.
-
-And there are variants. What makes it hard to handle is, that these
-variants share same IPs on different addresses or even worse use the
-same registers with different layout. Vasilij is working on that
-(regmap). And there are PCIe cards with this switch...
-
-> > Hopefully this example makes clear that we can look at our FPGA
-> > like a breadboard. The base part (MFD) simply contains an
-> > addressdecoder and some configuration space to detect what is on
-> > our breadboard. The "chips" on our breadboard are the different
-> > IPs, which can be individually used in that bitstream.
-> > 
-> > Therefore: different "chip" (IP) -> different MFD cell
+> > Thank you for your contribution! Sashiko AI review found 5 potential
+> > issues to consider:
+> > - [Medium] clk: tc9564: conflicting OF clock providers registered on
+> >    same DT node
+> > - [Medium] clk: tc9564: premature kfree() of reset_aux outside
+> >    reset_dev_release()
+> > - [Medium] clk: tc9564: missing select AUXILIARY_BUS in Kconfig for
+> >    COMMON_CLK_TC9564
+> > - [Low] clk: tc9564: hardcoded adev->id in devm_reset_setup() breaks
+> >    multi-instance
+> > - [Low] clk: tc9564: unused lock field, write-only gate_data, and reset
+> >    header
+> > --
 > 
-> Does instantiating the child devices depend on this config space?
-Yes. In the config space (a RO register space) are information stored
-about what IPs are available and unsable. BUT thre are also
-informations whitch are needed by the individual drivers.
+> Summary of what's explained further below is that all of
+> these are legitimate issues that I will address in the
+> next version of the series.  The first one will take a
+> little more work to resolve.
+> 
+> 					-Alex
+> 
+> > commit 36b5909afe8d085c12caff8d18e2b1828c4c5a70
+> > Author: Alex Elder <elder@kernel.org>
+> > 
+> > clk: toshiba: introduce a TC9564 clock driver
+> > 
+> > This commit adds a platform driver for the Toshiba TC9564 SoC clock
+> > controller and registers an auxiliary device for the SoC reset controller.
+> > 
+> > 
+> > [Severity: Medium]
+> > Should COMMON_CLK_TC9564 select AUXILIARY_BUS?  devm_reset_setup() calls
+> > auxiliary_device_init() and auxiliary_device_add(), which are only built
+> > when CONFIG_AUXILIARY_BUS is enabled, so linking fails with undefined
+> > references when no other enabled driver selects AUXILIARY_BUS.
+> 
+> This is correct.  COMMON_CLK_TC9564 needs to select AUXILIARY_BUS
+> for exactly this reason.
+> 
+> I ran COMPILE_TEST builds on a bunch of architectures, but never
+> saw this problem.  It looks like this already gets enabled on all
+> the architectures that allow this to build (arm64, arm, riscv,
+> loongarch, arc, mips).
+> 
+> Anyway, I will add this select statement for version 5.
+> 
+> >> diff --git a/drivers/clk/clk-tc9564.c b/drivers/clk/clk-tc9564.c
+> > [ ... ]
+> > [ ... ]
+> > 
+> > [Severity: Low]
+> > This isn't a bug, but <linux/reset-controller.h> and clock->lock appear to
+> > be unused leftovers from splitting out the reset driver, and
+> > clock->gate_data is only written in gate_clock_setup() and never read.
+> 
+> Yes the lock and reset-controller include were detritus that
+> should have been removed when the reset driver was separated
+> into its own file.  I'll fix this.
+> 
+> It's also true that there's no need to store the gate_data
+> pointer.  It gets cleaned up by devm_of_clk_release_provider()
+> and we don't need it once the provider is added.  I will drop
+> this field from this structure.
+> 
+> > [ ... ]
+> > 
+> > [ ... ]
+> > [ ... ]
+> > 
+> > [Severity: Medium]
+> > Should only gate_clock_setup() call devm_of_clk_add_hw_provider()?
+> > 
+> > Calling devm_of_clk_add_hw_provider() in pll_setup(), fixed_clock_setup(),
+> > and gate_clock_setup() registers three OF clock providers on the same
+> > dev->of_node.  Because the PLL and fixed-factor clocks are wired as
+> > internal parents via clk_hw pointers and the DT binding only exports the
+> > gate clocks, the extra providers mark the DT node initialized and run
+> > of_clk_set_defaults() before the gate clocks exist.  Also, in
+> > of_clk_get_hw_from_clkspec(), any out-of-range clock index falls through
+> > gate_data and fixed_data to of_clk_hw_simple_get(), returning pll_hw
+> > instead of -EINVAL.
+> 
+> OK this was something I obviously didn't understand.  I followed
+> the suggestion of setting up multiple hardware providers on the
+> same device, and now Jerome's "That would means have a 2 cells
+> controller" makes a little more sense to me.
+> 
+> I'm going to have to look further into this and reconsider how
+> to implement these different types of clocks.
 
-> Or the child drivers will access the config space?
-As described above: Both need access. 
+You've registered 3 providers here on a single node but all you
+can do in dt is <&clk N> and this will basically return a clock from the
+first provider that does not error out.
 
-> I'm guessing it is the former because your driver only reads a
-> version register. So can't the switch, mdio, d-can, etc. parent just
-> be a simple-bus? (Lee is asking basically the same question.) Are
-> there resources for the FPGA that need to potentially be managed?
-> Clocks, regulators, etc.
-For now: yes. But we have to handle the variants and runtime license
-stuff. With that in mind I am not shure.
+Even 2 cells is way too complex for the job as I previously pointed out.
+1 cell is more that enough. If you don't want the provider to expose
+all the clocks, you are free do to so (though this is type
+of filtering is rarely correct in the long run)
 
-> Is what's in the config space itself fixed or discoverable? It's not 
-> clear what the actual config space is given it all just overlaps with 
-> the switch. How would you handle config space changing?
-For now we are not talking about runtime reload or reconfiguration of
-the FPGA. Therfore the config space is fixed during runtime.
+> 
+> >> +
+> > 
+> > [Severity: Low]
+> > Will hardcoding adev->id = 0 fail when a system has more than one TC9564
+> > instance?  A second instance registers the same
+> > "clk_tc9564.tc9564-reset.0" name on the auxiliary bus and fails in
+> > auxiliary_device_add() with -EEXIST.
+> 
+> I mistakenly thought that this would be unique, because
+> each TC9564 instance would have a distinct clock device.
+> 
+> I'll add an IDA to assign a unique ID value for each
+> created reset device.
+> 
+> > [Severity: Medium]
+> > Can freeing reset_aux right after auxiliary_device_uninit(adev) in
+> > devm_reset_setup() and reset_adev_remove() cause a use-after-free on
+> > adev->dev?
+> > 
+> > Once auxiliary_device_init() succeeds, adev->dev is a reference-counted
+> > device whose memory must be freed in its release callback.  If another
+> > reference to adev->dev is still held when auxiliary_device_uninit() calls
+> > put_device() (or when CONFIG_DEBUG_KOBJECT_RELEASE delays release),
+> > kfree() frees reset_aux before reset_dev_release() runs.  Moving
+> > kfree(adev_to_reset_aux(to_auxiliary_dev(dev))) into reset_dev_release()
+> > and dropping the kfree() calls after auxiliary_device_uninit() avoids this.
+> 
+> The adev pointer refers to a part of the reset_aux structure
+> (which also contains data not touched after the auxiliary driver
+> probes).  The lifetime of the reset_aux structure is therefore
+> the same as the lifetime of the auxiliary device.
+> 
+> The auxiliary device structure won't be touched again once
+> its release callback has been called, so the device lifetime
+> ends after that.  That means the reset_aux lifetime should
+> end at that point as well.
+> 
+> The comments above auxiliary_device_init() explain that
+> memory cleanup is expected to be handled in the release
+> callback.
+> 
+> So this is a correct observation, and the fix will be:
+> - Do not call kfree(reset_aux) here.
+> - Do not call that kfree() in reset_adev_remove()
+> - Instead have reset_dev_release() call that kfree().
 
-Regards
-    Bene
+IDA or not, please use the helpers provided by the aux bus.
+
+-- 
+Jerome
+
