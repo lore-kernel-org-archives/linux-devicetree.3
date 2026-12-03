@@ -1,83 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317389;
-	b=OyiUA4SfLbF19cKROTXAG2VNxcgxUzbODqSnvf8f26RCfi1x9tfePkkuuqu4MPo1WA1L
-	 8vyxUxaeJa1kxul/rVJ9JHxnJ733Za29ogXWv5UB6pG136xf9xO3S7kAeUibfRu//AU1U
-	 70ECb86Myy3wft+ZdeHg1VSeQlLgp3t9xa39m1HPYuzhe0PJtWgYxIV4mF1K5aNxgbwhJ
-	 rYP10bNCfQxzjpDjDFP6QsPLKcRE9zVZWpsATAoyGNiZ3BX/ZK7ltnN9KfjXmkzIC3EwO
-	 z44ZjkD2R9s6jQasBMVCfBucD2R+VxKzlId8e6c0ptjO4dhtUUT0csTa/Y2QUrh6fug==
+	t=1796317410;
+	b=PFch1ATXCwmXm0cxSeos+BgTRVjDt78muqChjSkc1kPBAJ1LQUXNFIHNm9g8VT9nnMI0
+	 4tB4VTxjbeMjoAU0C+kJ+YS+1TiWTQ6DX4u/rsQgT7mqPqbOTZ1nOGO0+T1wYTEHGp0PU
+	 bXSPNOD7WWv1dVmcPndoFs6EFCD6qU7mw0dNL+AYmzMEP3Ht/9o7TUA4s0P0xY4nbjrfv
+	 NYo88hhhgwqNSoTk1R7u36uJyLW6caXyqUFuFn22Nza8BKf2rhB1mwlyywWPHx0TIf7PN
+	 YLKD5ypzcia/7H0WVaWGNrw7V0GBvuh3sjPsDfjWIm6m3k9tU+Oi2bcbBF9GwchiLfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317389;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=J++C2tq06KRC9PkZ6cKNnEKejrS+QnPeyDR2noyxiGk=;
-	b=a21N+93Oe7Pi2fbkOHRogpYOjcIMYfzQKafhln5WpjGbLZeLlqyI35MmXt1KNhLIoPR9
-	 MbAFh1ZYDQK0kU1/oF5UZCV5OQjb/zl3Co490yvNr+x0cBxK0A0rkiCmNDf5toe5q491t
-	 vV3tLJcNE0yWJQCm82ZrR9lBXWdRSpNAV6aCENAD2fakLEY8d4371rVnR9JJfdmeYSNd6
-	 Pd2kqiu+Uh0Mux3HW/oZMOnmfs76x28RUwYC8H6v6GxzwZ7Iz6YRYMpzfRTu94QT3krZf
-	 2Vl0GMf/DkUNpKZXnClpBDb/sx4QA3PmPcPKuGUFR5R7+E1LT3pHvxBmze24hmwTvPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317410;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=eduZAHsrPkTYtuE3AtMDj3f6pis7hrCBG7tWP8j9pOM=;
+	b=2sUxd5X6lFGRNjWi9xYMLeb/8+J2PFHrMfx0+5Zg3t2FLJ6NjAVUTXRRlo14576dl1P2
+	 PSlnf7y+HAr0mmplT2uHFPmsN5UKpr0PXZ1kl7NwQOU2/r2xKUfslgwB6Rku3tspH52QR
+	 lXRX774j5uWcrQpfVr1SdBjAJ8MfI4HaB4Cm8agQFLdg+tdkW7LYFRfd9JbVtxPH/spVC
+	 qMc9cTPlTWv0dWCeL+kqlXLy5JNFZoINEhM5IqhgU71YuxzQl8NjYn6/Cg7+5bJH3BU9X
+	 Qo24dXTwJTRO39oUA7aeVKd5382Az3HFT7ht/FKyDEw3BhSM6UvAtenpNnchDWEJ6tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YvkPvHFF;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlonY9Qr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5056606A32C;
-	Thu,  3 Dec 2026 17:03:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5056606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C16606A333
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 17:03:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YvkPvHFF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796317389; x=1827853389;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=J++C2tq06KRC9PkZ6cKNnEKejrS+QnPeyDR2noyxiGk=;
-  b=YvkPvHFFJia8l+lFcp2azM7DoDsbGU6W7aHJXCjHFrN8UWkNrDZQMo14
-   sqxnSPEZ1CaEo8urLKKZI4uvtTRgknDqwNikmUzpRaOOvgsoyDRQIeZTG
-   sB5I2YM8tg2E5RpVX7+WcGMDMHLGUniTrWHGS9pF2t9DHlxDum7vjWLl7
-   UeUwOfXg7qNh4yZBh/Ww8AtS3QPkuRQy2zUxE4obCMZo3wGztcXsEQVVk
-   2nVk3edyiJdY3h70sZgn1HbqeeJpVaCCnLbWkeFDCVU1CRxjGXj/aprdC
-   N1cPnNF2G2nLFEoEHH+kqXsKlcVuBMIGodaPuQytgQX89Pat4DGPf0N2p
-   g==;
-X-CSE-ConnectionGUID: TnrCj+rBSVCK/6J5vBTdDA==
-X-CSE-MsgGUID: f8yLAo3dTXCIdX0Y1ZYl0Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5166643"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5166643"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:03:04 -0800
-X-CSE-ConnectionGUID: el7WzrcORQaGfrgOa+oxzg==
-X-CSE-MsgGUID: SR5KeNaoQ/q3NeCn7G2nHg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="13931182"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:03:01 -0800
-Date: Thu, 3 Dec 2026 19:02:58 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux@analog.com,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Subject: Re: [PATCH v2 08/11] iio: adc: ad7793: move platform data
- definitions into the driver
-Message-ID: <axGgwof4fQ7XWx4x@ashevche-desk.local>
-References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
- <20261202-iio-adi-legacy-platdata-v2-8-0fd64abe73f4@analog.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlonY9Qr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EAE41F00939;
+	Thu,  3 Dec 2026 17:03:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796317409;
+	bh=eduZAHsrPkTYtuE3AtMDj3f6pis7hrCBG7tWP8j9pOM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PlonY9QrqPAEAwHhXXgfSAgwPd8so2CV6TpHDwba3VKI//JJCuJ3KhccCd9Mdl56V
+	 8dpwZNIMHh65MdB12uG9SerNqtlqfe5a1PtHdUVewerWL7pNSBVoENaunvkR7gmWYr
+	 PAIAAQHk1iK1jCkTw6gK/qsyVEA/2I8taMT2wfoX2rcSCEBL/3UI7hW/1qonTGEWhv
+	 AZbQov3B+uilz9SAKBsR9ScSNUujhpsLN6jAfAIeSUi/ldx8h5OEjsBuA7D+YNHA+Y
+	 KVxK+wxYFLFPNd6AymZzz2U1TOokJ+t0PK46T4uRDfH+D71e5lKDMZM8/+jT9Cpk8R
+	 GCmnkMdC5piPQ==
+Message-ID: <sashiko-outbox-248233@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 11/18] iio: adc: ad4170-4: Fix sinc5 filter FILTER_FS
+ range on AD4190-4 and AD4195-4
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Janani Sunil" <janani.sunil@analog.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-ad419x-release-v1-11-18578ab50524@analog.com>
+References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
+ <20261203-ad419x-release-v1-11-18578ab50524@analog.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 17:03:29 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -86,27 +60,35 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202-iio-adi-legacy-platdata-v2-8-0fd64abe73f4@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 02, 2026 at 05:05:40PM +0000, Nuno Sá wrote:
-> There are no in-tree users of struct ad7793_platform_data and the
-> driver is about to get its configuration from firmware properties.
-> Move the enums and the structure from the platform data header into
-> the driver, where they are still useful to describe the configuration,
-> and drop the header.
-> 
-> No functional change.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] iio: adc: ad4170-4: commit message misstates pre-patch sinc5
+  clamp lower bound
+--
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+commit 7f67ff2acd8dd94156add9685cf1c1fe794da48d
+Author: Janani Sunil <janani.sunil@analog.com>
 
--- 
-With Best Regards,
-Andy Shevchenko
+iio: adc: ad4170-4: Fix sinc5 filter FILTER_FS range on AD4190-4 and AD4195=
+-4
 
+This commit adds a separate sinc5 FILTER_FS table starting at 4 for the
+AD4190-4 and AD4195-4 in ad4170_chip_info and updates the sinc5 sample
+rate calculations and clamp lower bound to use it.
 
+> The same table supplies the lower bound filter_fs is clamped to when the
+> sinc5 filter is selected, so the clamp does not lift a FILTER_FS of 1 or
+> 2 to a value the part accepts.
+
+[Severity: Low]
+Is this paragraph accurate about the pre-patch code?
+
+Before this commit, ad4170_set_filter_type() clamped setup->filter_fs
+against the hardcoded AD4170_SINC5_MIN_FS macro (1) rather than the
+table.  The next paragraph notes that this patch moves the clamp lower
+bound to the table, which contradicts the sentence above.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-ad419x-rel=
+ease-v1-0-18578ab50524@analog.com?part=3D11
