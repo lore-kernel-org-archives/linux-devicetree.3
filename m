@@ -1,86 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322873;
-	b=yCqnpCLjp+0TSbKiDqj/b3ik3ltpCDgnbJ0ttMjw/mJ7yXw1BjkEixwi8rKTGj6J04pF
-	 IUlZQmAJ50hbTa4TmKV1UfhWBr00HGthWlZKE2cGRvmUm9KZWoqNdDHX4S3VDGY5dnEqi
-	 yoMoJs7tagG2nhRwScYLWIh/5+4yfL2PyMudjRaha7BIYUqTg8DlcwI7MORFYBlgXWd7j
-	 bX1Rxy8j7URLL85WxyqO0umhmhl56rSarndzt+6tAxc1NiHW4Rqfy0vcCDAQqW2Ptx1Gj
-	 4c2xyirSPREXAu4kUZSM68mJmPNDGT4c3Np2CxwQKrqIOTZneEehVSVmRQfzHFiWkwA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322873;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796322916;
+	b=ZEoYS35QUaSaniyiH7ceXQUt7jWQ3wbae1b4uaVQnfJN0n2XqNCjx0ybDGR4eVhonL9/
+	 UTrfcc1ShpgiIPf/oQ92KosNMqxrsobryh8YM1J6Q5eP7tuyMHIvZuo5gz9uQ58bFL0g9
+	 xfTF2WzhskaKcOlJGKIh4pwIfGKCMGT47KCgkUUOsyPss+36TdRmIpagnWc/Pov0AWKyC
+	 KkNFrrMo8P46nu1B07f39ZmeFge0mpjKun0hFgM3YsAtfIjxBsXO17Ncei2PU7PiOK0rA
+	 UhaCuAgrN+DWJll8UQOr3lUWuQEFJk+uOe3l0H2MCnnT6jiS0wP+7w31yXyfQz2ub/A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322916;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=fULCfKdJwFK/11IcLdai5QSHR2Yi2ubudg23GmACCB4=;
-	b=Xlkh1/0B+Gn/1VnxV1xg/gogonptleTUpmDKajqei2R9T2R0wB1QZAMDqeQC/6iKn6Q2
-	 97iSThCGSH+oObclLVrSppF0vizWsPOrpQrWYdKIbBIv6R/2RT6hqudKuVxlE5oaSIs3w
-	 bvf7zKjwKcUJThRJt/YB8JhA46PLX7Fcn/FbYCm0jTj4mlmcFdKsLWkS1DXQg0xBhNwhm
-	 QIw05DzMEuDMoIKgWbO79DzezCPnnnxCfWK1P8RyU9tPJSQAsBcm8PMQeRkDZXCbBTdVZ
-	 x3lWakyxc6W229tOWTE7jPqiiYWVXucyzunnSMZwTPK5BLnnbzqK5Wf299hcj3N5yDw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=YmZwHQKD;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
+	b=jiP08YLcXYYtr9hQLvquEKbpIDpn7T/s8xArupCZt1XMFvKY42RR01VEHCzK3uibHkOF
+	 mPmg55uS0CUgqY7f15Lg5cDuNUjj3plMMx+ZbiXUi4AOrFMQugZD6mGxFP8a2qKAHUPBG
+	 2vx18XZVoCi6rUNChnX7RKtE4FBQZH5n3gLd20of4g/p9RmtoMzEUVg9DoFE7YSlKDSZb
+	 fdaoEhxpdtTPD8QzqLCySNfdjcwiGUGitftcJMs/nWBeaVffcY2jXzpjkx8VNSW1XLGkZ
+	 HRiGHOlmpoLLeEY5v2YVoEKsGn/tgS/leY/iSIDv3/7OCGkkYUl5nev3hJORg9Zte6g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pN81JaKc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
+Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE704606A32C
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 18:34:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE704606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DAB1606A32F
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 18:35:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DAB1606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=YmZwHQKD
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso104774f8f.1
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 10:34:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pN81JaKc
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c344258d79so1106028e87.0
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 10:35:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796322914; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NmAtFDZZ1XAtxs+PVTYwnZVYZpk0nsLUH9eWbSK+Zgfa67wJgEUvV9g1Vag1q45GCE
+         NZTkW5fbZtxXZwmlqfkunRRjoQVI22oujZ6nfUp31Mv+BERW2+ZIn1MSofTPCqlmbbOT
+         RBjvZcMgKi5guimS00Q4EvUdTH8fLMX1yH0TxtMVyMsCPmkGKS+KxE+CW5Xo7sP5HoXc
+         +KXZeceT/sBk21QCX6FnWf9pwuOqUYpjxruS8oljApLI5qH/zhfgvB6Dj+IvW3ypNRsL
+         rfUxr8DLbtNpC+GkGCd7a/VmjVEqzZlJYCjdJ2855WUd/GtJhh83kAyyZRY7ltoLzgp7
+         T3mg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
+        fh=91/MJ9CBMtwE1Fs/5Nxov6kkw7bW+W+Rwc9vs3J3NS4=;
+        b=DnavlDCW0cb/eYket9FaEswjTRjqDwcslVsTvxsjZz98TOzvWZol9N6aPBAJ4KgPCA
+         RiPkg8+OIi6olS7VZjWJ3WbxMey2N2d/LKTInWueY3jwO+5GUANIZWrbFcHzIRHQLQNj
+         tfBOUSB+dq822QR5pZaNP0DUiBv4sRdbCS2CCjlIAFmY+x9u9aow7Ajf0+RMQc7hERz+
+         Q86L7Frb5bGB67mNHU+3Z146r6topITr4VVW11mKfQyCEfvzWdn7/KHAcIog8wxRPcZr
+         eWXmCYGUuvAcIIdq3OEa/GSpmmTk7jpMhEdq/clncDdLz4dU8w5+RoZE7Ha96WrFHi0P
+         ChtQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796322871; x=1796927671; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=fULCfKdJwFK/11IcLdai5QSHR2Yi2ubudg23GmACCB4=;
-        b=YmZwHQKDEF5S5jG8Yq66sctF1XYtPgdRoFg5rldTQrYpC6OPXAddnIAAsvEkOs9K/L
-         X+JBH6zS0jgdTGQ2LR7NCoV04CQbDuTTaP+asrhryq7bbESCerR+1+ZDRPpQO/4EyYBq
-         CE46HDqFiF+IjJTdYIxxa5rgnv/81STPv8zHBs2cy9bzxNekk1fUQmDqVPtrnsFnGbvi
-         5fChx4YIYtxRpZ8VKAQLnFoEj6BlRiL5I82vLS/CMAE9wGJpHbZ4JoJMUkCd8/snk/Uz
-         dduL1JuyfSP5JtJglr4lawHj5KgIHBZI9b5PumFCzR122Na88BYm1I7s+aYLfggC1fV6
-         02hw==
+        d=gmail.com; s=20260707; t=1796322914; x=1796927714; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
+        b=pN81JaKcIuKXeAxe0jVxTJ8JAGaeFaN7DlQt+OYf8s1WmNUNQrjdTXjdpn+1LLy3OF
+         lNFucuSZHSVAZs/YkENg78EHOlF2xGjZ7V80BL/Z4aj/3UqKxYJ06uOEaX233B8aJSTj
+         EINElX7uhIDhIF+hd38Omt4593QrxO1CtFe9AR5qWtgbWB4RIvcW5v3vsxsvNOqxaQmg
+         0RFsDiRxwGxQhHH0AK3xQy2SrmNmz4TzBdrKw5kRAEAwDJg8DNnb+4jMv7YWFtHaSVZu
+         P1t7OJhSOL4Huvrc9wQH6pKz2lQ6f/IvFzY91FPmb9gy8EgWkXJlLHoBJz1SLiLSNOoW
+         fPHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796322871; x=1796927671;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796322914; x=1796927714;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fULCfKdJwFK/11IcLdai5QSHR2Yi2ubudg23GmACCB4=;
-        b=uUs+MvsaKsbJEmpNt3opiwLIuww/pR4gTCIH6DPWqu1+0Zo7D8wwsNvSAMhJHe/jGO
-         /uw0dHIqjBSkNnT/eTKULFlIcGuVm1zUjl27ZRQuksEQcvbdlf9CEW8wX0PaOQo42FWt
-         NckWvkX+Q84c6ch9+R8kNJrY2UUXV3sOT++AWZxc7F826zqWF2wb5veB/5JApBTXJXD9
-         biQ02KYE21aKQoPAaVDMcgy+PQuppCodJCSpGBBMJONjlLx/Cr/Z4W4MbdThN4xA8aox
-         qBdtGXEcVPrX6ZbXaeSC7BCIi2drKNHO/fPS0MjxP95kaUqVcUoSAujCRQ2H98IKqKdV
-         eUgA==
-X-Forwarded-Encrypted: i=1; AL+hErEiXH1/eeP+wNvkO20N8VHI8/jvgjfQTxCHsF0g0H+8UPS6oKO/qh9IOil94+pB0F8FCvOK2iocI4aO@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WUvUMzZmB18xLt4WO77IwWEGYlsxzMk/huOwpLwR5EBWw+2hU
-	qobewUe85R9LOHnLw3yPk6qPI688aHmBxhJcVFSYhPUfgWBqmAA3+Sb4bTrQLxZq2VwPIOURQeP
-	cTw3T
-X-Gm-Gg: AZFdTZfMFq1nP6ooFVxt45Rual9BsgTAUwLlFIk8s0K8B/nTTF0vf0LU0dm8ioXuqgC
-	dQajkXJXjOLyVZOLRMxZ/qMhXOtE5hqRsW5NpTI2mViLnszvxvmbG+rjlDSd5IjCp/r2EkfVLXx
-	NSiUi7ro8sfC+eYKzbN9uCr/y8nqdLbO7TX0oIPF8f3aQKmt6kd7/fD99QzKue3P26eHqectbPl
-	uiNEi9JaRTDiOMtMirZu7yAeTtVCk2rvo92Qrsj5k/M7az8F5mFid3JdDXs+O6wM+iUGRW8hJG4
-	H2F3WIt/Xrs6bk+VfBNk07IXdmZBLpSgkhqLS8P5ky5CkTQDrsWAr+Z731YjqwBvtIFquaztN3N
-	MeH4aEAF3wQ/yQdg6rKYv46eM0L0yxkRo8NN5OG/shty1zedU1Y+hgPrTOfp2XAGsUH6q+26eHp
-	ra1uqSAiGA3w2z5uvPWJpqJY8ipKySYNhg2BQLdQuSqXwnOZoF5NBWc1uhJukQoO6wzNGs25GxX
-	9UlOFyk6aY3hLGFVMKtvF7HMjp4jJ8QU+pfuOLyZiGLT9+hi9TbAbj456J+4sTqmO/yTDIhFQxc
-	pMkt1uTQlZWCG3+8oiyyWpq7kDSms5C9xe8rD61lBol6IBrt
-X-Received: by 2002:a05:600c:3b10:b0:4bb:db77:2a61 with SMTP id 5b1f17b1804b1-4bbdb7730b9mr103454145e9.22.1796322871383;
-        Thu, 03 Dec 2026 10:34:31 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f3635csm676999f8f.26.2026.12.03.10.34.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:34:30 -0800 (PST)
+        bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
+        b=vIo8eVH5TLPqJZ+L3lQnkh0oFG/nR9RZIbVSUAe9GDGEz/w2O0vtcix4NDbv1tY+Mo
+         UFYKzpOoVkaUWHuOuMMYzdmRKEID5wcCcOQwPfpeqb4zKCM0y5k6ZZbdvVLZRB/O6U4W
+         CbiSsnGpcx3yT5sfiZ3ftXs9OKIBAEePjOzAV/GPjtQy4Y6DnzNwNfn/svTYjJkACe7a
+         rxe+FFwfARN5//k8Twi4DvPhLdRP8SDPirnTOWnNSjXASnnNJD+IKKEUPIpQW84N3W/K
+         UyZ0bYdboJ2NFTgbSVOIjK8v2cgczPo0iaT10VA+iwHduXouiJAEOl1llPeWNYW7aRGr
+         +PNw==
+X-Forwarded-Encrypted: i=1; AL+hErEFkzLQlpmjQq6dFdJCv9/XiWF91E8nn8Wk2QB6t111+zzuG0iY/S5rFNLFgAmksPySye66GZglF7/B@vger.kernel.org
+X-Gm-Message-State: APuU4Z8y+gVxyLiiC9989yYm1y1vdkZMeu1lOjOJpSI8kTOl64BZMbUu
+	r3YhVX4z0WSfuICcKAYrV2je7opF5mVyZoHP5sUcNIuOcTIaRQv+wc/+92AMwGNqEtKXS5d4MT/
+	c0magGPu2D7KZ3yY9vMiDSWivbGSE5yM=
+X-Gm-Gg: AZFdTZdzrlBFW1+qKyYbwnRpBxyF24FU5cvU8hXysLjx5UAHgjFX1kJu8PyA2VjASsZ
+	rcDioNmeEuwgTKKwpXpZKLFVESiL86vfxtER9/akFJ1K9Ot6ClCdBXa0QNQOmj3+eUvuNhSDw1s
+	4yOxdcP2oM+aPeo9Jnsoqi1oNXEeZev9wE7UQ8JSYa76wjmAcfhl6kHn50eaFD7XihOOke0K3py
+	spJUtdkh/3pGARvxqqbeRLj5gDq6CHPdiGBuoh3LSMfv9WMT2Qjs2dP36c970zbQUmUHSvqPuao
+	Beh56uYbzrqOIp4VJHi6bfM1ldb9A+jgqahvU2DwZfx5W/Tbm+wDc2hjkikSD8aHpKYezxDtP7z
+	4gRK0SASAD/ZULdSk5gPVdAxzfY2hA+XgAaGu2Xnynl7Yn+Fa41nZGkmGsA+fsesasU+KSRR9ti
+	i6slrCIRttw0ArznLVtS9Rc6/soA==
+X-Received: by 2002:a05:6512:3f04:b0:5c1:a96d:911e with SMTP id
+ 2adb3069b0e04-5c37988e932mr784130e87.5.1796322914022; Thu, 03 Dec 2026
+ 10:35:14 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,114 +105,31 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v2 0/2] clk: sophgo: sg2042: Keep gates used by
- firmware enabled
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Yao Zi <me@ziyao.cc>
-Cc: Icenowy Zheng <uwu@icenowy.me>, Rob Herring <robh@kernel.org>, 
- Jerome Brunet <jbrunet@baylibre.com>, Han Gao <gaohan@iscas.ac.cn>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>, 
- Inochi Amaoto <inochiama@gmail.com>, Chen Wang <unicorn_wang@outlook.com>, 
- Han Gao <rabenda.cn@gmail.com>, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, sophgo@lists.linux.dev, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <axGvtPcYNBXVHOtK@pie>
-References: <20261122-b4-sg2042-efi-rtc-v2-0-6d087e03e4e8@iscas.ac.cn>
- <179579169278.2788166.8963233310700352675.b4-review@b4>
- <20261202145034.GA768275-robh@kernel.org>
- <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
- <axGvtPcYNBXVHOtK@pie>
-Date: Thu, 03 Dec 2026 19:34:29 +0100
-Message-Id: <179632286978.3916230.15353016991874586858.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3947; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=4PqDGtDyz51Q52Em1hmSQGOoHnT77iE21pD/L00Pbbo=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmC20zz4iaz/+tcaOvSFR3fedtKe2tpk1Vs9Izkqdz7f
- j8SND/RUcrCIMbFICumyFLDXS3+TlLry6zpOrdh5rAygQxh4OIUgIk8mcrwP7jg/dWbCZeiHbV/
- u/ct31bX/OYop2T22Z9vmPx8cwy+MzEyXBfUt4zczXaQJXaBtvzOR0VHKj1/Z9dOdHP/v4qnP+0
- yMwA=
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+References: <20261119134041.16611-1-festevam@gmail.com> <20261121231726.71aa1aba@jic23-hlaptop>
+ <CAOMZO5Dp6KYkd6=hsK366x_83ji9tdumq9k5tWXJGvW0EeRpDg@mail.gmail.com> <20261129005010.6379977d@jic23-hlaptop>
+In-Reply-To: <20261129005010.6379977d@jic23-hlaptop>
+From: Fabio Estevam <festevam@gmail.com>
+Date: Thu, 3 Dec 2026 15:35:00 -0300
+X-Gm-Features: Aa3M54qV4dbWWHugSoHGlnql49uy19Y8K8ix-0R2q97zouy9puTPj1fF76xlJ4A
+Message-ID: <CAOMZO5BZqPFPStRwC2TpnjKjoj1s-svhr0Uaxh7hh2RiEWGTJQ@mail.gmail.com>
+Subject: Re: [PATCH v5 1/4] dt-bindings: mfd: mxs-lradc: Fix interrupt order
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: lee@kernel.org, maz@kernel.org, andy@kernel.org, dmitry.torokhov@gmail.com, 
+	linux-input@vger.kernel.org, mfd@lists.linux.dev, linux-iio@vger.kernel.org, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, crofts@kernel.org, 
+	devicetree@vger.kernel.org, imx@lists.linux.dev, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-12-03 18:06 +0000, Yao Zi wrote:
-> On Thu, Dec 03, 2026 at 12:29:33AM +0800, Icenowy Zheng wrote:
-> > 在 2026-12-02三的 08:50 -0600，Rob Herring写道：
-> > > On Fri, Nov 27, 2026 at 04:01:32PM +0100, Jerome Brunet wrote:
-> > > > > On Milk-V Pioneer, firmware uses I2C0 for the EFI RTC and the serial
-> > > > > flash for its own image and EFI variables. Both sit behind clock gates
-> > > > > shared with devices Linux drives, so runtime PM on the Linux side can
-> > > > > turn them off under the firmware, and GetTime() returns EFI_NOT_READY.
-> > > > > 
-> > > > > Let firmware list such gates in protected-clocks on the clkgen node,
-> > > > > and keep them enabled.
-> > > > > 
-> > > > > qcom, the only current user of protected-clocks, does not register such
-> > > > > clocks at all. That would break the I2C controllers Linux uses, as the
-> > > > > DesignWare driver needs the clock rate, so here they stay registered and
-> > > > > are only kept on. I'm not sure this fits the intended use; suggestions
-> > > > > welcome.
-> > > > > 
-> > > > > Tested on Milk-V Pioneer.
-> > > > > 
-> > > > > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> > > > > ---
-> > > > > Changes in v2:
-> > > > > - Drop the EFI MMIO patch, Ard is taking it through the EFI tree
-> > > > > - Use protected-clocks instead of scanning reserved nodes under /soc
-> > > > >   (Krzysztof)
-> > > > 
-> > > > Hey Krzysztof,
-> > > > 
-> > > > Using protected-clocks in the way proposed in this series would give it a different
-> > > > behavior/meaning compared to what introduced it in Qcom:
-> > > > 
-> > > > - Qualcomm skips registering listed clocks. A consumer requesting a listed ID gets NULL.
-> > > > - SG2042 still registers listed gates and marks them CLK_IS_CRITICAL.
-> > > >   A consumer gets a valid clock handle, can read its rate, but releasing its enable
-> > > >   reference won’t turn off the hardware gate.
-> > > > 
-> > > > Having different meaning for the same property is not ideal, is it ?
-> > > > Eventually that might be something we could fold into the framework, but that can only
-> > > > happen if the meaning is consistent.
-> > 
-> > Well in fact the purpose isn't the same on QCOM and SG2042 here:
-> > 
-> > - On Qualcomm platforms, all resources specified as "protected" in DT is
-> > really protected by the TEE. If Linux even dare to touch these resources,
-> > the TEE will consider this as tamper of TEE security and hang the system,
-> > so these resources should never be touched by Linux.
-> > - On SG2042, there's no security enforcement on these resources, and Linux
-> > has the permission to access them. However this will render some part of
-> > the EFI runtime service unavailable, so for the sake of EFI runtime service
-> > availability these resources need to be kept on by Linux.
-> > 
-> > These two behaviors are not possible to be unified, although the latter
-> > isn't restricted to SG2042 and is common on EFI-booted embedded systems.
-> > 
-> > Maybe a new name (instead of protected-*) could be chosen for the latter
-> > behavior. Considering it would behaves like the `assigned-clock*` family
-> > when in the clock framework, maybe something like `assigned-clock-on = <0>
-> > /* doing nothing */, <1> /* keep the corresponding assigned-clocks entry on
-> > */;` ?
-> 
-> If we are introducing a property to protect clocks used by firmware,
-> it should probably protect all its states from changing, e.g., rate.
-> 
-> The firmware might expect a specific rate for the clock, and if its rate
-> is changed by requests to sibling clocks sharing the same parent, the
-> firmware wouldn't be able to restore the expected state without racing
-> with the kernel.
-> 
-> assigned-clock-rates/parents aren't a solution here, since they're only
-> initial settings and not exclusive.
+Hi Jonathan,
 
-Maybe something on the same model as gpio-hog ? the use-case looks very similar.
+On Sat, Nov 28, 2026 at 9:50=E2=80=AFPM Jonathan Cameron <jic23@kernel.org>=
+ wrote:
 
--- 
-Jerome
+> I'm assuming there will be a v6 given other feedback.
 
+I sent v6 with only the two mfd patches (3/4 and 4/4 on v5).
+
+Patch 3/4 failed to apply against the latest codebase, so I rebased it
+against linux-next, and now it applies successfully.
