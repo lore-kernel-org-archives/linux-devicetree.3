@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796258354;
-	b=mPIrm6jrnX6ImBS7vLoZuAEXhzNE+C4YtMAh3TI2SSmrYDFk2p6lLgxzd0TeDhvEIBy/
-	 lU5I6sTjEJAWfQGV2ADxTUnmTWAoUpSb6/Pgve2MN7ac/p3gX7dgJ3xo3MlBKq8rYT6VK
-	 aq6k0TJiZJN+ve3NJRozNxFPJqk+qxAeZGnkQDIyCFb/9ff7+JON/7ypXw0ftTwLjUrCX
-	 pvjQqPpFixTEYoAVYX2IicNu3XbLI1HduY7n0GraiCvoZ6eDziMFaHyDiqDNmz8qCae87
-	 mN+73q3WA52V7trO9aBXyy3263hBvZeu4YhB+0220euSK5IyM+Fydo8RGECXcvV96lw==
+	t=1796258356;
+	b=XG/g0dNdJ9LuHlsn5B7Pjoc03TP7SM2N08e+lY3F1r7z0EiDm+8FOlCbakE+rxFq56kR
+	 QhqCPInrJnxWl1m41OzXfMZI/hdLe8bxIT8VJg3m4v7V7El3PqVLGezg/GMWfD9Tjg7E2
+	 gjOESulnXjrd/QZqa2UjS2FHozGgDboK0b9l3AnRiuWrQtMc7oHxUZdxh5ua1JCYtQ38R
+	 VpLlgDRAq5c62aP+a+K5DoN2lKGnPYOzRSGlhav/Y6EreWgbfROYmg5QDI6Ka2T4MlEmK
+	 3rzqCpZTeCrAYNx0axHmas99ZbV9CNGoH4Gnhjyj0NktUeYnCuY4mAWz0CUm0kLB6Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258356;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=7HqO6Xo4KDx1c7X9FIjna/dfPZ227CmjJptWjUywgYQ=;
-	b=NmpfRvZ7825G1I7KROnGoWptdMYl4O9Ta1DtEbfYBRo/uGX0yV7PpFRyK6FsUbij6bQp
-	 jvAaRLC19AVvALjhn0AtemFlffkuMxsMV6HbVJWYN7MuKhI8TO2csgxTrsdsTNOuZwM3y
-	 rwDJz5BQ2K6QepKZcZzYbIBo56qkP+2c8E964egHeUci+QS12+AJpLWxgOSWqquXV9zO0
-	 AiGmj4vWReiAbIlIQUcWDcr9LwQkfyV4C6CbtMUquBdg4lVyQUNiXElw64GVTaFlUssUz
-	 TTxmU7p/rREwa1epO5L/QQg9NrwKvCYDc7HqL13G+c/8T6eJ+VBYTCkNcbrM8C7HHlQ==
+	bh=rVl2eFBBKXlG+biAvCupjReIu/+CSXI3wQJPb2gMmtc=;
+	b=WjQYANN/AyitchHum3TfnckGV9gT0kBOaTiyTo1JAb4DcmuYCsEXWTm9nh5nGiqBFeuF
+	 IzgdPC7JVUlBUqj0flIkfqZu7Ba6PWFaRvXl8Kza7c22CGmy9iS1SxrgjrvyGPQW8F2KM
+	 Up3qofp46U/DkopshUMUiB8LdAMHyjcfTROX2QPmtQq1xSVqQNvj6WYax8JKtuAhX3I16
+	 l5EH0U4g6ZlYG3HByiYNZ/GSNKOYmbDeL1z0HORmMXEozI2HWBokPaS3qHsjgzdH5I185
+	 EHDyRbeI4yqXbAqsIChGlI+4JEKmuZgHWja7D8X3pC1sbW9x241tstPMbxSLWKoqeMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBiKFJd0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xep24EKp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8557E606A68F;
-	Thu,  3 Dec 2026 00:39:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D449606A335;
+	Thu,  3 Dec 2026 00:39:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBiKFJd0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F5071F00893;
-	Thu,  3 Dec 2026 00:39:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xep24EKp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA6BD1F0089B;
+	Thu,  3 Dec 2026 00:39:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796258354;
-	bh=7HqO6Xo4KDx1c7X9FIjna/dfPZ227CmjJptWjUywgYQ=;
+	s=k20260515; t=1796258355;
+	bh=rVl2eFBBKXlG+biAvCupjReIu/+CSXI3wQJPb2gMmtc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hBiKFJd0Ttm5hXq8B30piLlHWzYbaAByZK11pkYsdGm2Pqr2Qu75GQBE6y5VngEUJ
-	 ko8DBgUjO5eYAvh5nmS4ojEdIZPUW/VW/giEO14GoGRTUbLxZDo+gkmkH4cTtkV8Yx
-	 4hmZRc7oiU/tyeCXU37H7Mw4Znjvw2D73Xf7Xq45gNqPfeiuAAA0zQsjpAxwuWuyCT
-	 637s7X++HkZSRT3uPKLD/eUq/MPOhSiMs79jZwtFx2E6GVi9YKPHgY+HOgzMwpiATU
-	 GCDTXfHe1xz97eV3LNMl6U4HuNUjdw5ZreLBH+w4Lq9EfLi3zf8/xol+BLocxN/e6W
-	 u7cYlOUYyIoEg==
-Subject: Re: [PATCH net-next v17 09/13] dpll: sit9531x: add support to get and
- set frequency on pins
+	b=Xep24EKpxkCcKPLP6gfZ7UP0PuNzX8paR5d0FUO0TF14tYuY8T+BkrIjqWA18/b6D
+	 PCVPk9NsLUeaxtXMN99N5tqdlaN5pGRRxficjY/sywNCut5PY8QKs/C3IxScDnoevS
+	 n4Bed4N5wOUp0HkO2ILlA7P5GJTcUFHV3rvauExiQP0GET8ISPqY1tNqvfNhXlX1UQ
+	 miNmhG6A0QnGTeYfAr0RszmXsx7T+02hxWVNc0M+W1weeWeMQ44/b5CXR38IGc1v1t
+	 dV59wm7OQIpbrIFdc7jWqmMOGrca/kyznitgyUTnGEKE8F+sZVacBe21/4UYO3LPlp
+	 +pqXx6NA8cjgg==
+Subject: Re: [PATCH net-next v17 12/13] dpll: sit9531x: add support to get
+ phase offset on the connected input
 From: netdev-bot+sashiko@kernel.org
 To: arouhi@sitime.com
 Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
@@ -50,11 +50,11 @@ Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
  prabhakar.mahadev-lad.rj@bp.renesas.com, cjubran@nvidia.com,
  Oleg.Zadorozhnyi@devoxsoftware.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 00:39:12 +0000
-Message-ID: <179625835286.3146.13064702356278777587@kernel.org>
-In-Reply-To: <20261201235202.97645-10-arouhi@sitime.com>
-References: <20261201235202.97645-10-arouhi@sitime.com>
-X-sashiko-severity: Medium
+Date: Thu, 03 Dec 2026 00:39:14 +0000
+Message-ID: <179625835436.3146.622350637250967370@kernel.org>
+In-Reply-To: <20261201235202.97645-13-arouhi@sitime.com>
+References: <20261201235202.97645-13-arouhi@sitime.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
@@ -67,293 +67,162 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 4
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] A torn output divider (part old bytes, part new) gets
-  committed to the active NVM bank.
-- [Low] For every output, sit9531x_pin_props_get() in
-  drivers/dpll/sit9531x/prop.c (lines 319-330) advertises…
-- [Low] sit9531x_dpll_output_pin_frequency_get()
-  (drivers/dpll/sit9531x/dpll.c:630) calls sit9531x_output_freq_get() on…
-- [Low] When an output's divider chain does not resolve (-ENODATA from
-  sit9531x_output_freq_get()), sit9531x_dpll_output_pin_frequency_get()…
-- [Low] The comment on sit9531x_dpll_input_pin_frequency_get()
-  (drivers/dpll/sit9531x/dpll.c:308) reads "Report the first supported-…
+- [Low] The kernel-doc for struct sit9531x_chan in
+  drivers/dpll/sit9531x/core.h has the two saved debug-tap fields…
+- [Low] The commit message says the probe failure path "now runs the same
+  retries as removal", but only the DPLL-registration failure path…
 
 --
 
-dpll: sit9531x: add support to get and set frequency on pins
+dpll: sit9531x: add support to get phase offset on the connected input
 
-This adds frequency_get for input and XO pins, taken from the firmware
-description. It also adds frequency_get and frequency_set for output pins,
-computed as Fvco / DIVO and programmed by writing a new DIVO inside the
-PRG_CMD state. A phase flush follows each write, and the poll and removal
-paths retry a failed bank update.
+This commit adds phase_offset_get to the sit9531x input pin ops. The
+phase difference is read from the on-chip TDC through the PLL page debug
+window, and the debug tap selection is saved and restored around each
+sample. Tap restores that fail are retried by the poll, on removal and on
+the probe failure path, which now shares sit9531x_dev_pending_retry() with
+removal.
 
 > diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
-> index 6e06e99e5ff82..bce58b3371130 100644
+> index 96d317c9bf370..1f4ed3365ffe1 100644
 > --- a/drivers/dpll/sit9531x/core.c
 > +++ b/drivers/dpll/sit9531x/core.c
-> @@ -463,6 +463,153 @@ static int sit9531x_output_forced_hiz(struct sit9531x_dev *sitdev,
 
 [ ... ]
 
-> +/* Update the NVM bank and leave PRG_CMD */
-> +static int sit9531x_prg_commit(struct sit9531x_dev *sitdev)
-> +{
-> +	int rc, rc2;
+> @@ -3990,6 +4172,61 @@ static void sit9531x_dev_stop(struct sit9531x_dev *sitdev)
+>  			 (sitdev->flush_armed & BIT(i)) ? "parked" : "armed");
+>  	}
+>  	mutex_unlock(&sitdev->multiop_lock);
 > +
-> +	rc = sit9531x_write_u8(sitdev, SIT9531X_REG_PRG_DIR_GEN,
-> +			       SIT9531X_UPDATE_NVM_BANK);
-> +	sitdev->bank_pending = !!rc;
-> +	rc2 = sit9531x_prg_relock(sitdev);
-> +
-> +	return rc ? rc : rc2;
+> +	sit9531x_tap_pending_retry(sitdev);
 > +}
+> +
+> +static int sit9531x_dev_start(struct sit9531x_dev *sitdev)
+> +{
+> +	struct sit9531x_dpll *sitdpll;
+> +	int rc;
+> +
+> +	rc = sit9531x_dev_state_fetch(sitdev);
+> +	if (rc)
+> +		return rc;
+
+[Severity: Low]
+The commit message says:
+
+    a restore that fails is retried by the poll, at removal and on the
+    probe failure path, which now runs the same retries as removal.
+
+Does that hold when sit9531x_dev_state_fetch() fails? This early return
+skips sit9531x_dev_pending_retry(). Only the err_unregister path below
+calls it.
+
+The state fetch can leave a PLL debug key unlocked through this call
+chain:
+
+sit9531x_dev_start()
+  sit9531x_dev_state_fetch()
+    sit9531x_chan_state_fetch()
+      sit9531x_chan_lock_fetch()
+        sit9531x_chan_routed_ref_read()
+
+If the relock write in sit9531x_chan_routed_ref_read() still fails after
+SIT9531X_CLOSE_TRIES attempts, it sets key_pending and returns the error:
+
+relock:
+	lock_rc = sit9531x_write_pll_close(sitdev, pll_idx,
+					   SIT9531X_PLL_REG_DEBUG,
+					   SIT9531X_PLL_DEBUG_LOCK);
+	sitdev->chan[pll_idx].key_pending = !!lock_rc;
+
+	return rc ? rc : lock_rc;
+
+That error ends the probe. sit9531x_devm_dpll_init() then jumps to
+err_destroy_worker, and that path has no retry of its own:
+
+	rc = sit9531x_dev_start(sitdev);
+	if (rc) {
+		rc = dev_err_probe(sitdev->dev, rc, "Failed to start device\n");
+		goto err_destroy_worker;
+	}
+
+So neither sit9531x_tap_pending_retry() nor sit9531x_debug_back_retry()
+runs. The debug key is left unlocked on the part, and the "PLL%c left with
+its debug taps moved or window open" warning is never printed.
+
+The tap restore part of the claim looks fine, because tap_pending can only
+be set after registration. Should this path also call
+sit9531x_dev_pending_retry(), or sit9531x_tap_pending_retry() at least?
+Alternatively, could the commit message be narrowed to the registration
+failure path?
+
+> +
+> +	mutex_lock(&sitdev->multiop_lock);
+> +	sit9531x_eeprom_state_report(sitdev);
+> +	sit9531x_pll_states_report(sitdev);
+> +	mutex_unlock(&sitdev->multiop_lock);
 
 [ ... ]
 
-> @@ -1199,6 +1346,525 @@ int sit9531x_input_prio_add(struct sit9531x_dev *sitdev, u8 pll_idx,
-
-[ ... ]
-
-> +rollback:
-> +	/* The byte whose write failed may have reached the part */
-> +	*back = true;
-> +	for (j = 0; j <= written && j < 5; j++) {
-> +		rb_rc = sit9531x_write_u8(sitdev,
-> +					  SIT9531X_REG(page, base_reg - j),
-> +					  old_bytes[j]);
-> +		if (rb_rc) {
-> +			*back = false;
-> +			dev_err(sitdev->dev,
-> +				"out%u: DIVO rollback failed (%d), the divider is part old and part new\n",
-> +				out_idx, rb_rc);
-> +			if (!rc)
-> +				rc = rb_rc;
-> +		}
-> +	}
+> +err_unregister:
+> +	list_for_each_entry_continue_reverse(sitdpll, &sitdev->dplls, list)
+> +		sit9531x_dpll_unregister(sitdpll);
+> +
+> +	sit9531x_dev_pending_retry(sitdev);
 > +
 > +	return rc;
 > +}
 
 [ ... ]
 
-> +int sit9531x_output_freq_set(struct sit9531x_dev *sitdev, u8 out_idx,
-> +			     u8 pll_idx, u64 frequency)
-> +{
-
-[ ... ]
-
-> +	rc = sit9531x_prg_enter(sitdev);
-> +	if (rc)
-> +		return rc;
-> +
-> +	rc = sit9531x_output_divo_write(sitdev, out_idx, divo, &back);
-> +	/* NVM update and loop lock */
-> +	ret = sit9531x_prg_commit(sitdev);
-
-[Severity: Medium]
-Can this commit a torn DIVO to the running configuration?
-
-The rollback in sit9531x_output_divo_write() can fail partway. When it
-does, it logs "the divider is part old and part new" and leaves back set
-to false. sit9531x_output_freq_set() never looks at back, and
-sit9531x_prg_commit() always issues SIT9531X_UPDATE_NVM_BANK. The mixed
-divider is then loaded.
-
-If the bank write fails as well, bank_pending is set. Then
-sit9531x_dev_chan_states_update() and sit9531x_dev_stop() reissue the bank
-update through sit9531x_prg_retry() as soon as the bus answers. Neither
-rewrites the old or intended divider first.
-
-For example, take an old DIVO of 0x31 and a new DIVO with a low byte of
-0x00. Byte 0 is written, the byte 1 write fails, and the byte 0 rollback
-fails. The registers now hold DIVO = 0, and that is what gets committed. A
-small torn divider could also push an LVCMOS output past the 250 MHz limit
-that sit9531x_dpll_output_pin_frequency_set() enforces.
-
-Later in the series, "dpll: sit9531x: model the inter-PLL sync line as a
-pair of pins" consumes back as landed = !back:
-
-    ret = landed ? sit9531x_prg_commit(sitdev) : sit9531x_prg_relock(sitdev);
-
-A failed rollback still gives back == false and so landed == true. The
-torn value is still committed, and there is no pending flag to retry the
-rollback.
-
-Should a failed rollback skip the bank update and record something the
-poll can use to rewrite a consistent divider?
-
-> +	if (ret && !rc)
-> +		rc = ret;
-> +	if (rc)
-> +		return rc;
-
-[ ... ]
-
-> diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c
-> index 3a31d0707127a..25bee483bb5a7 100644
-> --- a/drivers/dpll/sit9531x/dpll.c
-> +++ b/drivers/dpll/sit9531x/dpll.c
-> @@ -305,6 +305,24 @@ sit9531x_dpll_input_pin_direction_get(const struct dpll_pin *pin,
->  	return 0;
->  }
->  
-> +/* Report the first supported-frequencies-hz entry */
-> +static int
-> +sit9531x_dpll_input_pin_frequency_get(const struct dpll_pin *pin,
-> +				      void *pin_priv,
-> +				      const struct dpll_device *dpll,
-> +				      void *dpll_priv, u64 *frequency,
-> +				      struct netlink_ext_ack *extack)
-> +{
-> +	struct sit9531x_dpll_pin *dpin = pin_priv;
-> +	struct sit9531x_dpll *sitdpll = dpll_priv;
-> +	const struct sit9531x_ref *ref;
-> +
-> +	ref = sit9531x_ref_state_get(sitdpll->dev, dpin->id);
-> +	*frequency = ref->freq;
-> +
-> +	return 0;
-> +}
+> diff --git a/drivers/dpll/sit9531x/core.h b/drivers/dpll/sit9531x/core.h
+> index 562c63ee117d3..933789c1aa1c5 100644
+> --- a/drivers/dpll/sit9531x/core.h
+> +++ b/drivers/dpll/sit9531x/core.h
+> @@ -206,6 +206,9 @@ struct sit9531x_out {
+>   *   stays in forced holdover
+>   * @table_back: table reported and to be rewritten while @table_pending
+>   * @key_pending: debug key of the PLL page not locked again
+> + * @tap_pending: debug taps not restored after a phase-offset read
+> + * @tap_write_code: tap selection to restore while @tap_pending
+> + * @tap_read_code: readback selection to restore while @tap_pending
 
 [Severity: Low]
-This isn't a bug, but the comment does not cover every user of this
-callback. It is also installed in sit9531x_dpll_xo_pin_ops and
-sit9531x_dpll_xo_pin_manual_ops. For the XO, sit9531x_pin_props_get()
-takes curr_freq from sitdev->xtal_freq and skips the firmware properties,
-so the value is not a supported-frequencies-hz entry.
+This isn't a bug, but are these two descriptions swapped?
 
-The XO ops also have no norate variant. If xtal_freq were 0, the XO would
-report 0 Hz, while other inputs with no rate leave the attribute out.
+The comment this patch adds in regs.h says "Dig_Sys_ReadCode selects the
+tap, Dig_Sys_WriteCode its modifiers".
 
-[ ... ]
+The code agrees with regs.h. sit9531x_phase_offset_read() selects the TDC
+tap by writing to SIT9531X_PLL_REG_DBG_READ_CODE. In
+SIT9531X_PLL_REG_DBG_WRITE_CODE it only sets the low-frequency clock
+modifier bit:
 
-> @@ -567,8 +609,84 @@ sit9531x_dpll_output_pin_direction_get(const struct dpll_pin *pin,
+	rc = sit9531x_write_pll_u8(sitdev, pll_idx,
+				   SIT9531X_PLL_REG_DBG_READ_CODE,
+				   SIT9531X_DBG_READ_CODE_TDC);
 
-[ ... ]
+sit9531x_tap_restore() then writes tap_read_code back to READ_CODE and
+tap_write_code back to WRITE_CODE:
 
-> +static int
-> +sit9531x_dpll_output_pin_frequency_get(const struct dpll_pin *pin,
-> +				       void *pin_priv,
-> +				       const struct dpll_device *dpll,
-> +				       void *dpll_priv, u64 *frequency,
-> +				       struct netlink_ext_ack *extack)
-> +{
-> +	struct sit9531x_dpll_pin *dpin = pin_priv;
-> +	struct sit9531x_dpll *sitdpll = dpll_priv;
-> +	struct sit9531x_dev *sitdev = sitdpll->dev;
-> +	int rc;
-> +
-> +	mutex_lock(&sitdev->multiop_lock);
-> +	rc = sit9531x_output_freq_get(sitdev, dpin->id, frequency);
+	rc = sit9531x_write_pll_close(sitdev, pll_idx,
+				      SIT9531X_PLL_REG_DBG_READ_CODE,
+				      chan->tap_read_code);
 
-[Severity: Low]
-Is a live hardware read intended on every get and dump here?
+So tap_read_code holds the tap selection and tap_write_code holds the
+modifiers.
 
-sit9531x_output_freq_get() reads the following through sit9531x_get_fvco():
-
-  - the DIVN integer byte
-  - 4 numerator bytes
-  - 4 denominator bytes
-  - the XO doubler register
-
-It then reads 5 DIVO bytes through sit9531x_output_divo_read(). That is
-about 15 paged I2C reads per output pin, plus page selects. They all run
-under multiop_lock and the core's dpll_lock. With up to 12 outputs, one
-pin dump becomes a few hundred I2C transfers.
-
-The earlier commit "dpll: sit9531x: register DPLL devices and pins"
-describes the poll as filling "a cache the callbacks answer from, so a
-netlink call does not become a burst of I2C transfers".
-
-This patch keeps sitdev->out[].freq up to date but only uses it as was in
-the set path. Could the get answer from the cached value? If not, could
-the commit message mention the departure?
-
-> +	if (rc == -ENODATA)
-> +		*frequency = 0;
-> +	mutex_unlock(&sitdev->multiop_lock);
-> +
-> +	return rc == -ENODATA ? 0 : rc;
-> +}
-
-[Severity: Low]
-When the divider chain does not resolve, this emits DPLL_A_PIN_FREQUENCY
-= 0. That is below the 1 Hz minimum that sit9531x_pin_props_get()
-advertises for the pin, and userspace cannot tell it from a real reading.
-For inputs with no rate, the same patch adds
-sit9531x_dpll_input_pin_norate_ops and
-sit9531x_dpll_input_pin_norate_manual_ops so the attribute is left out
-instead.
-
-Both approaches work around dpll_msg_add_pin_freq() in dpll_netlink.c,
-which fails the whole pin dump on any error:
-
-	ret = ops->frequency_get(pin, dpll_pin_on_dpll_priv(dpll, pin), dpll,
-				 dpll_priv(dpll), &freq, extack);
-	if (ret)
-		return ret;
-
-The phase_adjust, phase_offset and ffo helpers already treat -ENODATA as
-an absent attribute. The first patch of this series, "dpll: omit pin phase
-attributes the driver has no value for", added that handling because "a
-zero cannot be told from a measurement". The same reasoning applies here.
-
-Would it be better to give dpll_msg_add_pin_freq() the same -ENODATA
-handling and return -ENODATA from here? That would avoid making 0 Hz part
-of the uAPI, and it would also remove the need for the separate norate
-input ops.
-
-> +
-> +static int
-> +sit9531x_dpll_output_pin_frequency_set(const struct dpll_pin *pin,
+>   * @prio_srcs: cached priority table, a source code per slot
+>   * @prio_last: first slot of each source plus one, 0 if absent
+>   * @prio_mask: bit per canonical source in the priority table read back
 
 [ ... ]
-
-> +	mutex_lock(&sitdev->multiop_lock);
-> +	/* The advertised range is the same for every output mode */
-> +	if (sitdev->out[dpin->id].cmos &&
-> +	    frequency > SIT9531X_OUT_FREQ_CMOS_MAX_HZ) {
-> +		mutex_unlock(&sitdev->multiop_lock);
-> +		NL_SET_ERR_MSG(extack,
-> +			       "Frequency above the 250 MHz limit of an LVCMOS output");
-> +		return -EINVAL;
-> +	}
-
-[Severity: Low]
-Should the supported set advertised for an LVCMOS output stop at 250 MHz?
-
-sit9531x_pin_props_get() advertises the same rates for every output: 1 Hz
-to 800 MHz, plus 61.44 MHz times {15, 20, 24, 30, 32, 40, 48}, up to about
-2.949 GHz. It does not check sitdev->out[index].cmos. That flag is already
-known at probe, because sit9531x_output_mode_fetch() runs in
-sit9531x_dev_state_fetch() before the pins are registered.
-
-dpll_pin_freq_set() in the core checks the request only against
-freq_supported. When the driver then fails, the core overwrites the
-message set here:
-
-	NL_SET_ERR_MSG_FMT(extack,
-			   "frequency set failed for dpll_id:%u",
-			   dpll->id);
-
-So a user who picks an advertised rate above 250 MHz on a CMOS output gets
--EINVAL with only the generic message.
-
-The continuous 1 Hz to 800 MHz range has a milder form of the same gap.
-sit9531x_output_divo_calc() accepts only exact Fvco/N values, and it
-reports the reason only through dev_dbg().
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201235202.97645-1-arouhi%40sitime.com
