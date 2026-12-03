@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310464;
-	b=bsBhAcaEALAPrEgtHRCfnroapKbbRfX6zbZIBSZKr58oWWS6TO4V/5LGNqQyg3C5kM4u
-	 XfU/zwiFEpmsd8vPMrKOZHCNW7SOox4Gj0kG+1mn7yQW+3JL6JAYfuWVEMKce5hBhmS1S
-	 3RILOH3y8L3AG90MZODVCcGgUggBRVBnXgm1PbupFS82O1jlc4b6zMc5cFiUWIEU4LRcG
-	 nbyN72L6UsU1Z7ohITuP5ig2m8VQnAugZSfVDLUCTc5lALxTzGzxhXBfeeqXH2+A/8Vq2
-	 xpB7lGlvLGEONMmBN1wMID6v8ZPIwa7oBiBnRVwNhEbEgNFKyjNgtECMhIe3X+HJbZQ==
+	t=1796310511;
+	b=h3t0GbEr/K6bF+ghsNTXLWrfCClDhz94Hesgcr4CDRRlyPmUmlo96mdt5gTSrdI214sq
+	 MyQoB2d7RRoxNSGtsSwdG3UaTNU67DaaXTTntgvgwQgxWR8OX5pIO48yasDXtAsw+nD2p
+	 +EvM+FN6217KuOJd24+NjtvpXw9ZQrm3X6q0tQEI92IAwys4AqUv3XqmHVh8B9NoM7QLb
+	 QisBcG7HchM8/4WyPN5fUNwsFuChqqLJ38SDchXi9I4ZolOu9G6yfz5u4V5eKhbNPvjDp
+	 EK9hcZfM4qCx0PljFIDUAmOvmemSGqmWbOCaiafTQ06E9tlYNZ3jjMwjiphYdkotlxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310464;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=0ckfdLHxO5owShbqLsi6WR08NxZTn+jszu6A52oIixo=;
-	b=XH+QRfqH5hg+h/vY9JXC7mHwse2oWhF1WUclJEM95JEAHF3fzx4yqOwE94R1EqaqRac2
-	 5Cd8TIIpDJ9BHOOIWz5PYqYOVnwGgQe/sn//RtxVQjBKN2gdSfC+RoLzCeTbsVcPavbeN
-	 vgvSlU8DIDjQ3TUbFQItJzqnpfbrteu2cXi9uOM1kUcMuSQg4Gq0rysUtCBI2XkZ8uMtF
-	 ohCeNwzYeZN+L3SccZ2mhYNJJHZbVngNAItSqhjqfNRJCkHPibLWQKvw94SIRDLUCY6gv
-	 jJK/o/U1dqH72UnrbuYXhAehJ5jC2tYjKCVlzKgxBnj217sJfPbnK69+J9End4bnPrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310511;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=L49LeoEYlvhUlwnJfaloFmwuKI0q1t+iUFxl9u9ayqE=;
+	b=qzCcbdkELYn5JaTWvBY/P4lBNwue8O7hsPgD3tcejg/WR1l/y47NBOKw0+7/8Ha9n305
+	 jzyHTQln5Q7ULuyRpYO1icoYOVQde4EzJG03HyIqE1Ofsc6fEOl4kPtw/7fCZaS7CcYes
+	 zBz/qWKbtoWVQTTYbfZ1enniwSaVaZy4ZXV4xuPqPSej55pCyrwxwkK1eBs2BC6S5SjF5
+	 HVH2L166DRxbn1cpl+WPsLudgy3ykzqvlm4N6RssFM6r3U2YDmfFxyzPH7BEiyGG6cOdt
+	 VjBowTp5RT+FWzYDzYQV8ltLd2lb8/j1wtyZF0tAIluBD2k6ngMYfc3rIZyK9gCZSiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2fA6PMc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="E0Oc/Bjm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70786606A32C;
-	Thu,  3 Dec 2026 15:07:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C641606A336
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:08:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2fA6PMc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F2EC1F00899;
-	Thu,  3 Dec 2026 15:07:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E0Oc/Bjm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE6D11F00896;
+	Thu,  3 Dec 2026 15:08:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310464;
-	bh=0ckfdLHxO5owShbqLsi6WR08NxZTn+jszu6A52oIixo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=P2fA6PMcseGXbSPk8M1o3IH03q1Wxcl4qCFcx0JFdbeQqj3+WOJ5FCHh/PzcIrBAp
-	 vOGuMWkTp+4wt2Whkkcu9HrVREwlGW04nlTi1bQcTQ2uLWMVEWOahRJp9C5ZlELLWl
-	 us3jMoa5XBsypv7TyM4U2s3NuVojEVd7I4pVQilnM1A+AcXPixyPVc9rSmnAJaRD5f
-	 VIYL1bb4LBEx8NB6mhKZyN20jGK/E017R8HZpm6pYx42Iyu69ODBvB2+xXQGB8wzUb
-	 vLwmawrTrCQJsA0/QmEhV71dsgV3yNDGhjMWp5UmLddTlcIDNM17cDwJfcY1m65lQB
-	 E4x5LdSwZ6pfA==
-Date: Thu, 3 Dec 2026 15:07:39 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Martin Kepplinger-Novakovic <martin.kepplinger-novakovic@ginzinger.com>
-Cc: lgirdwood@gmail.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, yibin.gong@nxp.com,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: regulator: pca9450: add warm reset for
- i2c-reset pin
-Message-ID: <91735bf9-bc85-43c2-bec7-c7e5c8b5da2a@sirena.org.uk>
-References: <20261203145051.489939-1-martin.kepplinger-novakovic@ginzinger.com>
+	s=k20260515; t=1796310510;
+	bh=L49LeoEYlvhUlwnJfaloFmwuKI0q1t+iUFxl9u9ayqE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E0Oc/BjmLeeZ58gD8RnEBJGnXWdOg8ZBNyA+cqkN2Sqfqyo48ePsVR9lpYpPOEeNl
+	 JOTVMuACXZ/IIliqKQuBtbSRlLRpNr2XJWk6aEpMGvEgceSZpscb5ZIQj4tIwPgAfK
+	 IHg5M2PIeGJeVma2SzRm3892+czEwRBgBrZmlN50o0Ud3GVX82H8eeZX9HTMkKekx4
+	 cqRqiLhlD7Mf7lV1a9/3m9tgTQhAAk99PMsbVuYvNE8kNiDUYUPhwVUlZY4cfTOd4L
+	 3E4XDXr+ld5YXfxdIZmXbSU8Waruzv3u3cImeKcQcX+zV49ing3EH66DpVOOwlwegP
+	 /AscAjzmQ7p9w==
+Message-ID: <sashiko-outbox-248072@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] arm64: dts: qcom: nord: Add EL2 overlay for
+ remoteproc SMMU mappings
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anurag Pateriya" <anurag.pateriya@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-nord_soccp_el2_dt_change-v2-1-93a7dfcae3e0@oss.qualcomm.com>
+References: <20261203-nord_soccp_el2_dt_change-v2-0-93a7dfcae3e0@oss.qualcomm.com>
+ <20261203-nord_soccp_el2_dt_change-v2-1-93a7dfcae3e0@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 15:08:30 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,42 +60,85 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4sSq7KIX4OrQNbIk"
-Content-Disposition: inline
-In-Reply-To: <20261203145051.489939-1-martin.kepplinger-novakovic@ginzinger.com>
-X-Cookie: Great minds run in great circles.
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] arm64: dts: qcom: unresolved remoteproc_soccp target in
+  nord-embedded-el2.dtso
+- [High] arm64: dts: qcom: remoteproc_adsp iommus conflicts with
+  early_boot attach
+- [Medium] arm64: dts: qcom: remoteproc_soccp iommus exceeds PAS binding
+  maxItems
+--
 
---4sSq7KIX4OrQNbIk
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+commit 0cdd370e021f3eaaff243295f942b9061ce216ca
+Author: Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>
 
-On Thu, Dec 03, 2026 at 03:50:50PM +0100, Martin Kepplinger-Novakovic wrote:
-> When resetting via i2c-reset pin, the pca9450 does a cold reset by default
-> (Power recycle all regulators except LDO1, LDO2 and CLK_32K_OUT). Add
-> support for doing Warm Reset (Toggle POR_B for 20 ms) instead if needed.
+arm64: dts: qcom: nord: Add EL2 overlay for remoteproc SMMU mappings
 
-Please submit patches using subject lines reflecting the style for the
-subsystem, this makes it easier for people to identify relevant patches.
-Look at what existing commits in the area you're changing are doing and
-make sure your subject lines visually resemble what they're doing.
-There's no need to resubmit to fix this alone.
+This commit adds the nord-embedded-el2.dtso overlay describing IOMMU
+mappings for Nord remoteprocs and wires it up in the Makefile to build
+nord-ride-embedded-el2.dtb and nord-rrd-el2.dtb.
 
---4sSq7KIX4OrQNbIk
-Content-Type: application/pgp-signature; name="signature.asc"
+> diff --git a/arch/arm64/boot/dts/qcom/nord-embedded-el2.dtso b/arch/arm64=
+/boot/dts/qcom/nord-embedded-el2.dtso
+> new file mode 100644
+> index 0000000000000..50c5057f6683a
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/nord-embedded-el2.dtso
+> @@ -0,0 +1,32 @@
 
------BEGIN PGP SIGNATURE-----
+[ ... ]
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsRhboACgkQJNaLcl1U
-h9Bxewf/aJHs32J+gBiiscPpQ5vzAUGUmfTYo2oueZUweNpA2bmBNUpEd09H67xp
-m5LbRYI1Ypf8q2htjX6cLN69sDE6aLkcGj6w/4sbLhUpGeEjFDzB58ClzNLBfz7P
-81RPsFYiFkdE0WbJG0qSwew3/seKCHc2N3xJYBstz4fwuKBHYOc3oVY1m8SC2Pp/
-jgA6qrDezHMwN7X/80G2kdRwrg38KapazbD03fsd0fU4ZyyzKbMg0o2j71RT7D/2
-WKqD+O+oQAsAMAJRH9cvm1+yy4MyaV/xUub6ZWHQdWVhjlESmyGyGHj+v4JAObQK
-tEiNj0w6U3NZsdup9G0R2AxE5ORJVA==
-=edBy
------END PGP SIGNATURE-----
+> +&remoteproc_adsp {
+> +	iommus =3D <&apps_smmu_0 0x09e0 0x0>;
+> +};
 
---4sSq7KIX4OrQNbIk--
+[Severity: High]
+Does adding iommus to remoteproc_adsp break ADSP bringup on EL2?
+
+nord_adsp_resource in drivers/remoteproc/qcom_q6v5_pas.c sets both
+auto_boot and early_boot.  If the bootloader pre-booted ADSP,
+qcom,nord-adsp-pas is absent from qcom_smmu_client_of_match[], so the
+IOMMU core attaches a translated domain before qcom_pas_probe() runs.
+
+Even with passthrough default domains, qcom_pas_probe() sets
+RPROC_DETACHED, so rproc_attach() -> rproc_enable_iommu() attaches an
+empty paging domain while qcom_pas_attach() maps no carveouts, causing
+SMMU translation faults (and unbalanced unmaps in qcom_pas_stop()).
+
+If the bootloader did not pre-boot ADSP, qcom_pas_probe() still sets
+RPROC_DETACHED, qcom_pas_attach() returns -EINVAL on !ready_state, and
+rproc_boot() exits without falling back to rproc_fw_boot(), leaving
+ADSP offline.
+
+[ ... ]
+
+> +&remoteproc_soccp {
+> +	iommus =3D <&apps_smmu_0 0x1960 0x5>,
+> +		 <&apps_smmu_0 0x1966 0x0>;
+> +};
+
+[Severity: High]
+Does &remoteproc_soccp break dtbs builds with fdtoverlay?
+
+No remoteproc_soccp label exists in any Nord device tree file, so
+fdtoverlay fails in overlay_fixup_phandle() with -FDT_ERR_NOTFOUND when
+building nord-ride-embedded-el2.dtb and nord-rrd-el2.dtb with
+CONFIG_ARCH_QCOM=3Dy.
+
+[Severity: Medium]
+Do the two iommus entries on remoteproc_soccp violate the PAS binding?
+
+Documentation/devicetree/bindings/remoteproc/qcom,pas-common.yaml
+restricts iommus to maxItems: 1, and qcom,nord-pas.yaml has neither a
+Nord SoCCP compatible nor an iommus override, which will fail
+dtbs_check.
+
+In addition, drivers/remoteproc/qcom_q6v5_pas.c has no Nord SoCCP entry
+in qcom_pas_of_match[], and qcom_pas_map_carveout() maps carveouts
+without IOMMU_PRIV.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-nord_soccp=
+_el2_dt_change-v2-0-93a7dfcae3e0@oss.qualcomm.com?part=3D1
