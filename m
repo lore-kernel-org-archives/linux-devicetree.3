@@ -1,74 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796278434;
-	b=DBUdqW0Bw/IT1rnmWabC+7t+nG7JEjX6iEe5ZG1+PP0Nf1HsG3dQ82+IfyTYFX3BwWP6
-	 e8XiCzxtuTxEju0t0k8S/bgIWAtVBAvdBuD2bKmZlTx3X2NR/I0p3Sa9bJNrU2N8KYDt9
-	 1S1Si7ZSOGeP419mnt1/u2n7kyit1Gva6WNfJm3B78lpmDOlcAKfvn91m+AGimKhsJkh1
-	 lQLbHQBNRjBAnW9l07V8d0RGn6W7Y42vCaDiSXB6j86ELqM3FBYJLAfglvpJt3APedy7/
-	 KsWFxvnanNtYjjmYAv6DITHG7VR0MjSD8vuOyYlE2i1ByEaB7hsKFBECA5fEy46DHNA==
+	t=1796278439;
+	b=MAGDxmXXd6bDz7xUSDhkCqSbkRoOjWj8dLbexntNjz6AD1/habvDGFeqh+0UxQh8vDQh
+	 FGID/Yh8JSxm6lMBHe7NwdoROTkvrRckRuUUbJAWlgFNQYUVgf/G82+7gwerbLVbVsWkJ
+	 YvJ+SSsEQ70nyc9W53AX7Klffew7Qt0m2lbPHYpE+CJHB2ceUFm4/rFcvsjiLDfVD/p8Z
+	 whiyC35IxFJQ52Ea8O6cmAwzsSpwqN6Qm4+PIoDs6tJPN+m4vsypi5sVfqPXDhXEj9Wx7
+	 FJQuCwmQ6sKO+PFwGWGaFqiouknOaATeCJ4kuiL+pSOO7oXX/20y/6nZzeJOdV/0vdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796278434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278439;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=YWcuFiR88YIL3UETEsNeoK3Nnis9tesz1BB0oaOfK6c=;
-	b=cm7uB6+buiJhHLO2OZ25JGgExSkU4xE0qDmHI9MQFPNzIF0J7sNxKAEf3OSELFzmTPFx
-	 Q4dMsGcWbYp7jr9XIb8IZUTtrvhmmiFEhVmCNG28MEX+VlQ5IQI44mR5V1i70PdBO+1Ee
-	 0WpvvedA0BDm7r7HRrtJK6GbqtvHjFwSXIqXzPlSMnf2h2qqY1rKCGKVY8wOtEfk33xTo
-	 dSUEY6p3r6TJflbJqkPbBpoEGM30joOB5bYUn8r0cSiEKhvUfCghZS97UcUNBpNPAOI85
-	 AUjfnuFkpZFjzbzK0JU/peN6GcM90eadSPXeGqtSkUbI3aVP55vFJrHRtnNwFO1hWxg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=fvdTz3MyFg/Ftt/i49alKqetlPP8YLRxx5BcRUo0sBw=;
+	b=OSAgz8wnCLOtQ7C7ghX2EsWdfSlx1EI6O9IqxE9FB99GZLpbMZm2uKHJvC94RTqDEkx/
+	 EvgNN9d8h48XE/wL50+LSag3dZCcJahxBS7P88PZ88n9djlyxT1wm9rVqTUEuMMNFc87c
+	 mYRr11MigCVOB4/mMhp5thGaOxroYPm73iIqnh/da76w9IEs0WBhSQMjAnUF99PoB+5tY
+	 pWb0pLrh0Ae/K7VVrRqoN0ZYHyrBMco+hmZ1ZwIWka253NaHLwTrVYuiAYjRZi68pbXxn
+	 gFMOKzp1QugZHyAypGK4Yisv+Fvrn112Cf13ftbtzvcFDu0wEUFjtjnZJeD1WJZPh4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=telaak.dev;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9FAB606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 06:13:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9FAB606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7193606A6AE
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 06:13:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7193606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-537548b811aso111254691cf.3
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 22:13:53 -0800 (PST)
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-94999a08973so1266735585a.0
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 22:13:58 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796278433; x=1796883233;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YWcuFiR88YIL3UETEsNeoK3Nnis9tesz1BB0oaOfK6c=;
-        b=VkiHI9UqhYyw6xYxQe1962zCEN0B7jFxMA/nnoxQlUzcgkKIGLkZ1yHwYpVPUAja7b
-         +d/cGraYX9A3pcsX+BlhCWAVPZ0mKMWvcDAsuDc1Jbbf+2lGmxzl0jxcITz/IQrWYDcX
-         Q3UMmjm6UsInjCymzRhRCufLGhIV/FJ3jEAcZFACNJBEruULrCjrD8QpkiZ1M/2bzc8Z
-         ZQJE/dmf+5+n7PgOQ+yOhRQAe8ySg4cjB/1ROCffs1+zE4kpOLA4gQymvndwBbWx3eMH
-         0aJqw3dV/QgROxV/EpBbWwoxE7AkxWwatIaKqDaC4bMAbebz2gJRI1L+GKCLqJcb0+0c
-         3tZw==
-X-Forwarded-Encrypted: i=1; AL+hErGkvdgM1jKpyQ4ge/s6Rz5y7zM9nXxNXYcb9En6xtkt+K3pi944gh6rS0LF2q2poDRioTou8mYMb8rs@vger.kernel.org
-X-Gm-Message-State: APuU4Z8d4uNbydkUl+nDUgvEo5h1TQcxHdmlh5O7qh7E97/NapqAcCC7
-	JO0RXa2EkiE217VuKbVs+3jcaFHvYeDj4aCKfa1ikzZiiqce2MerjukY
-X-Gm-Gg: AZFdTZd3usoRQxH2CDFhGeeJn266uas3/ubYnII+qIjxy9UBzAtNl6VB1bsnN0A6S7e
-	guVXE7XnR886Zi7qvXyVnpfIDbYSSqZn3jZ4lt00WKu8olXAB2ypnYv5KGvPFDy78y6G5Iobojs
-	j+3bE+Ffc7aOsmC+tviSfRXCR5e+XKwELkdO5caXtqgXtw5S7jInWEBOwyjy+PY0G0LofPhaXh2
-	cSCXqE1kfbBcc1FHANalCMPZygK6AicrvPsHbBc6PqjHU+8EYg3dmfCBvZwPQtnZcT45uCWZdgp
-	IQjON06wL449rKiA/E7Ok0VNjs4syhxCKEBMus0Xidc94c3Y2R7lH38FPwbt1qS+N5wWKiU8qta
-	aZgUdae8jzDEu2tViyAiXslV5mS1Hkd/2nfIpy2Fqtl8LgzzaTNhJyeu6SOhTpb0ACXJuubSHXu
-	2oX+gsM/irRRDLaSBmS2K90/rytQgDKwk1vPhdl8/JLdb5wkrHTM7gcUeTT0g0KPhuiWN3b47qp
-	wAQzgEhFV2BhuAmByjjCRY0bKs/gx7m+crRawIUUU6fJFbapLz03N4laGPlN9jcncVrnhzEOEre
-	k+Xh50wJE8/aA+YBwljpUxp2H8kF+95atJkYwfWlutXior0NbKyERULMNt8PCTL8ZbZbN+gBhSp
-	X3XgS02QeXLAQdLfYEnwdDf8KFDFul5RRzHFugDsQx8CXUScE0khXgm1b4FQlwo4O2hVZMXiB6t
-	DE1RS2bIbavVloTCUNwS3p+dHU
-X-Received: by 2002:a05:622a:428d:b0:55c:54f1:a9fa with SMTP id d75a77b69052e-55d769e7ea5mr806455461cf.30.1796278432658;
-        Wed, 02 Dec 2026 22:13:52 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796278438; x=1796883238;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fvdTz3MyFg/Ftt/i49alKqetlPP8YLRxx5BcRUo0sBw=;
+        b=lbhCdCJmLEKJ643wWZZari3PXLy1ZH0Jmu73mSvQbInwIN6DeH9ssPeJRU+42bVe1B
+         SMJxkXj1UptqWoxyOWkxBWbAwlBNPr4Eih4XT39D8AetsC94jr6/wzMN+HwcRRXF+HUJ
+         RZjgGBR8VX6ow/4SegWAeagcfl8SLONy5EzIWsiWukrZYSgbEagcP92VX0Wre8Wq7GgW
+         IXsBQo3RvhDsFYgh6LU2aVmjh5zlfZdhXvvsNJcQ99O5uuprxilFlHJ8fVCUs9ICEbBd
+         C0kZ01NZUsSQRSmd4hsTr7EhRHj3OPdYfGnfuS7XvcKdBwFPcWGtONET/Uoq82pSrhBD
+         LX0Q==
+X-Forwarded-Encrypted: i=1; AL+hErHdvmTDt8Wn15UnOwLi6i4LuM6RMmxWnr0DqKb5kZEKrAhOGqos69wjK3gCqREzVVNr6p8W2h4jDo94@vger.kernel.org
+X-Gm-Message-State: APuU4Z8BTpCKpcZotry8S7cRsCD1q7iB6mTGUIQFTqjlg2tkuyFvTiNX
+	EZB67E1/TsI9GAg1CDaN5pQ3J6JZemXkab+bAHKSnSxUX78hlXP4oBZU
+X-Gm-Gg: AZFdTZfno3lUXpdpC1cgVbRxO2oDmcRcTa2Fa2YYb9gTqZwu/9ejB7zDT+fJwwGjdlQ
+	hZjnWF1kfg44MVMyhGTXgEG9y6aKaGTsWnnmMvABFimcoETKLu+3y/pcIFkVC1DGVBWMyroS/ah
+	Ltr3GAMbfyVajGokSJiASDFwIx7GYPCB6oea9Kif2A2v2LXJL4WeLXs62XvLjJRu0KO6G2R8Ou+
+	SwSyp5rLjLcWqDCUv11Bzc1gLSGcabsY/f8+3/ycK43mA95qyGZ6r75KkyH++Ai3ruM8s5Q8oU+
+	/o7ty0gxpEVNjDX/Dy7sxJ0rRJmTaITpJkmVadmVvQFam10+dnUG2Sq4aIuJjG+GihHM1F6kbSZ
+	vii/ucBVO9n1wgJbWLvRIZMfoxX/AFsJRKRKmixzkOqFXC/ffp3mhngAAKbHcYGMB2t3YzfeIEe
+	cdkPdbiUC/VeeVOsTo7hhwhu3LHCyJcQdveAOfGpwrXQsqpHwUBbs1fVbnuLPR+T5kFOcczW+g8
+	rpMij6wH9TN6nzzSAaFmLBg8lPLyUYvnFuyqH7YbTLqrBPH8RS3wmBbJXdkGTXOQAnUHnHMun+e
+	P6LGdojA8m/kA5YdhY3T08zmxZtymiftACgNHYYdq9oLNujCVpXZ79R+5cR7TERGrTN22VokNom
+	1Uh47GsmwrUqkf7vtiZmSsQbWawyNUtVvN0maLZieWDzn8szRiDXcZpsl7u/hCaT4H7AJk1QSEh
+	Xr346PqErHYs0X7l2X30KfacIA
+X-Received: by 2002:a05:620a:4606:b0:93f:22af:cce7 with SMTP id af79cd13be357-949ba7cbc42mr8041798685a.12.1796278437957;
+        Wed, 02 Dec 2026 22:13:57 -0800 (PST)
 Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca98d9d6sm3077137885a.18.2026.12.02.22.13.51
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca98d9d6sm3077137885a.18.2026.12.02.22.13.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:13:52 -0800 (PST)
+        Wed, 02 Dec 2026 22:13:57 -0800 (PST)
 From: Joseph Telaak <joseph@telaak.dev>
-Subject: [PATCH iwl-next v2 0/4] e1000: phylink for the Intel CE4100 GbE
-Date: Thu, 03 Dec 2026 01:13:46 -0500
-Message-Id: <20261203-e1000-phylink-v2-0-0a8f80515363@telaak.dev>
+Date: Thu, 03 Dec 2026 01:13:50 -0500
+Subject: [PATCH iwl-next v2 4/4] e1000: disable EEE on a CE4100 PHY under
+ phylink
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,11 +81,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/12NwQ6CMBBEf4Xs2ZpuExvx5H8YDqUsskIKaWuFE
- P5dqDePk5k3b4VAninArVjBU+LAo9uDOhVgO+OeJLjZMyipNCJqQSilFFO3DOx6UTYXa215rU1
- bws5Mnlqe898D+DMIR3OE6teEd/0iG4+7Y9txiKNfsjphJrJFSfyzJBRSKCTdor2iNvIeaTCmP
- zeUoNq27QtfIiSlxwAAAA==
-X-Change-ID: 20261116-e1000-phylink-9d5ccc98baf9
+Message-Id: <20261203-e1000-phylink-v2-4-0a8f80515363@telaak.dev>
+References: <20261203-e1000-phylink-v2-0-0a8f80515363@telaak.dev>
+In-Reply-To: <20261203-e1000-phylink-v2-0-0a8f80515363@telaak.dev>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
  Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
  Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -97,68 +96,54 @@ Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
  Joseph Telaak <joseph@telaak.dev>
 X-Mailer: b4 0.16.0
 
-The GbE of the Intel CE4100 family (PCI 8086:2e6e) has an RGMII
-interface, which can also run as RMII, and its own MDIO controller.
-e1000 only handles a PHY it drives itself, so a MAC wired straight to a
-switch port fails to probe, and a PHY on the bus never gets its own
-driver.
+The MAC has no LPI support. phylink only disables EEE in a PHY when the
+MAC implements the LPI operations, so the PHY keeps its default EEE
+advertisement. With EEE negotiated, an RTL8211E blinks its link LED about
+once a second while the link idles, and a link LED offloaded to the PHY
+no longer shows the link state.
 
-This series lets the device tree describe the link. Patch 1 documents
-the node, patch 2 hands a fixed link to phylink, patch 3 registers the
-MAC's MDIO bus and attaches a PHY through phylink, and patch 4 disables
-EEE, which the MAC cannot do. Without these properties nothing changes
-at run time; E1000 now selects PHYLINK.
+Implement the LPI operations with no LPI capabilities, so that phylink
+disables EEE in the PHY. With them, phylink also tells the PHY when it
+attaches to keep its receive clock running in LPI, as
+eee_rx_clk_stop_enable stays false.
 
-Tested on two CE5300 boards, on a backport to 7.3: one with an RTL8211E
-(1G and 100M, MTU changes, ifdown/ifup, VLAN filter and offload changes,
-pause, autoneg restart, PHY LEDs offloaded to the netdev trigger), and
-one wired to a BCM53125 switch with a fixed link (1G through the switch,
-STP). v2 ran again on both with lockdep and CONFIG_DEBUG_ATOMIC_SLEEP,
-without warnings, including MTU changes while the PHY was read over MDIO
-or renegotiated the link and, on the switch board, an mdio node next to
-the fixed link. Suspend/resume and PCI error recovery were not tested;
-with Wake-on-LAN enabled only by the EEPROM default, phylink does not
-keep the link up across suspend.
-
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
-Changes in v2:
-- 1/4: phy-handle and mdio no longer depend on each other, and phy-mode
-  also lists rmii, which the MAC has. The driver still refuses rmii with
-  a phy-handle or a fixed-link, and an mdio node without either. The
-  fixed-link example says the switch adds the RGMII delays (Andrew).
-- 2/4: dropped the bool in struct e1000_hw that duplicated the phylink
-  pointer (Maxime). phylink is destroyed after the PHY reset in remove()
-  and the probe error path. The phy-mode error no longer names phylink
-  (Maxime). Probe drops the carrier before registering the netdev.
-  e1000_down() clears TCTL_EN under phylink_lock, and a link-up during
-  a reset no longer enables TX again (Sashiko).
-- 3/4: the MDIO bus is registered for an mdio node with a fixed-link
-  too, and the phy-handle can point to any bus (Maxime, Andrew). An mdio
-  node with neither is refused, since e1000's own PHY code would drive
-  the bus too. phylink is set up before the bus.
-- Link to v1: https://patch.msgid.link/20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev
+ drivers/net/ethernet/intel/e1000/e1000_main.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
----
-Joseph Telaak (4):
-      dt-bindings: net: add the Intel CE4100 GbE
-      e1000: use phylink for a CE4100 fixed link
-      e1000: attach a CE4100 PHY through phylink
-      e1000: disable EEE on a CE4100 PHY under phylink
+diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/ethernet/intel/e1000/e1000_main.c
+index 1ac21f2c18b8..a8ca9bb95a8e 100644
+--- a/drivers/net/ethernet/intel/e1000/e1000_main.c
++++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
+@@ -1076,10 +1076,26 @@ static void e1000_mac_link_up(struct phylink_config *config,
+ 	mutex_unlock(&adapter->phylink_lock);
+ }
+ 
++/* The MAC has no LPI. LPI operations with no LPI capabilities tell
++ * phylink so, and it disables EEE in the PHY.
++ */
++static void e1000_mac_disable_tx_lpi(struct phylink_config *config)
++{
++}
++
++static int e1000_mac_enable_tx_lpi(struct phylink_config *config, u32 timer,
++				   bool tx_clk_stop)
++{
++	/* Never called: no LPI capabilities */
++	return 0;
++}
++
+ static const struct phylink_mac_ops e1000_phylink_mac_ops = {
+ 	.mac_config = e1000_mac_config,
+ 	.mac_link_down = e1000_mac_link_down,
+ 	.mac_link_up = e1000_mac_link_up,
++	.mac_disable_tx_lpi = e1000_mac_disable_tx_lpi,
++	.mac_enable_tx_lpi = e1000_mac_enable_tx_lpi,
+ };
+ 
+ /**
 
- .../devicetree/bindings/net/intel,ce4100-gbe.yaml  |  92 ++++++
- MAINTAINERS                                        |   1 +
- drivers/net/ethernet/intel/Kconfig                 |   1 +
- drivers/net/ethernet/intel/e1000/e1000.h           |  17 +
- drivers/net/ethernet/intel/e1000/e1000_ethtool.c   |  36 +++
- drivers/net/ethernet/intel/e1000/e1000_hw.c        | 135 +++++++-
- drivers/net/ethernet/intel/e1000/e1000_hw.h        |   6 +
- drivers/net/ethernet/intel/e1000/e1000_main.c      | 352 ++++++++++++++++++++-
- 8 files changed, 624 insertions(+), 16 deletions(-)
----
-base-commit: 784a6d32afd726628b70dea1da74c9a7b37fbf82
-change-id: 20261116-e1000-phylink-9d5ccc98baf9
-
-Best regards,
---  
-Joseph Telaak <joseph@telaak.dev>
+-- 
+Git-155)
 
