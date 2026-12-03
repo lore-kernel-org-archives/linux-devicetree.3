@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296347;
-	b=fV1Eipr0fyJuFbPLS4J/VzHse5rML4aBPGBbCxP83QeqmrzywgoeovU0ljOQfzRT6BIc
-	 GVsikOdgtfmfF0agLvxaRcW61HxTX6KOiKaOmgS757cHZIZGkXxhhZoJ9XgQwo3XPcTlz
-	 lC/8SXTYfMFLFl4MWG1EBbCsMkDfPegSoG6TifKMyIaIAMNFEfd20bzAdSDsSUU4SIcA0
-	 U1yMImMmzCdGksLF6I+pjIWMb4ANzMZns0XgkKEIatfSVjdtKuFHqeCL748hrucFjS3of
-	 OJAkO1+hIJ0XfPYNnDU97yjbEs/IqVPWxWYoPeKJo4HcIKVBfLr5IU6KRyzI6BVMX9g==
+	t=1796296370;
+	b=TzgApfoFoHKvBxe0KYfKyI1X7n2ioEWIvOnOop/zulaWWsToIv54GOqHKbwUgXUCawG6
+	 4xuncO4Tq/Fi0A4JLDD7QRbWarV95OvPpq0TCJ1b52iCNd1Jw7od5ij9Md/LgbRKzI3hA
+	 YkzkDv5sBbBYjZCU5QPHuOns4tFx1nH+JiXgbxMEXa0EOsbdpkNZifO66kneQMFJfN+dL
+	 d52aLClD+nyVUtxw/MbcN8x1FKfJv6qy18aY9Zy+yajXQyfAChAbAHU5mJ7aA8TzofWGH
+	 ozzgNuu2FLfIW4GUtUBmSkb2EaXiI6XhWDZ3aJu3uKiYovAWrQursWUOEMnwCsaWR4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296347;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=7s6fectsMyw3RtoD0Q098QwqOFLcfbY8b4UkoIosGMk=;
-	b=CFu5RfUt2UEUrgC615KBJRXmzMZ+s7Luuy9RkmW/6MhgX08Lh7ek8DAQTWF+R6gB3YBA
-	 HsM19WFMXwQgwLGUuSl0TmFasLg6+rmfPVmZ13EjdP1Ejk3W0+ZU7YGlfQdradFQ7iC99
-	 Qv43NE2FZiL+q6JnxUjwZ6/dmdjtN3bgroMORkdFnUt2CKsttuxgn0eGeYE68SRLP34U2
-	 CSIflYAwolhaDgYww9/rsvFlDprZYACgIke7fDuaTydFFZfc2juhriMW7HfrYfbBe0MCn
-	 YXmSWZo3Teyu9xYTvJojKxwQaKwAnbpdJGe0WAAUllQ6HSC3dzoan8Sit5WngCBLTTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296370;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=lyEx3TLpWYOmNpSppAlzN5BziGk+7lfIVU0w+EFWPjE=;
+	b=eZht9IOi0IJ/BdTxRVug0y6Fwy1P+YPEkMRPr5buz13VMwdh014lK6FD9Jwshe0Rwudj
+	 y4OaH1nOf/OhU1gJyN9n2DndbI/R4TFuyP3VKA/R+a0a9f0igwFPbDme9RF9u4OQ6hGyU
+	 tsLQppUwcIwjLIAxwLxZZC25au4fB922qcHL37x6GXUg3q7WuWnczjjLs13N8QEa0FfLp
+	 GIj5TczUlEyVl5wqt6ftGdK8oMKOuEanx7umH5knom8Xw/Y/DGi/T6XPBBBfgcdyJlT+g
+	 DxYb/WStIM9E76HKGLwNfylodFWqNX1HvkKZ2ZMKIQAy2BrIvfJGzzjJyyhlTH+kcnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdDz5bL4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=HE7QheJO;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F14606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 11:12:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6018D606A32C;
+	Thu,  3 Dec 2026 11:12:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6018D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdDz5bL4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F0F11F000C1;
-	Thu,  3 Dec 2026 11:12:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796296346;
-	bh=7s6fectsMyw3RtoD0Q098QwqOFLcfbY8b4UkoIosGMk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IdDz5bL4fAJPzncev/ta7qlf02qvkw2rWjUhC6lmB4itfUCLe3ZFkVYzydMEgmPoJ
-	 AxE1MXFSWDxJerX7hA98tdV8PBEWfig+4oIcLXRMOsC6uMkON+pgNvwVVJKBghE1Wx
-	 SRNuJR1/NNBvmxjaQ+G2WUfMa2blSR6Hf9v6UP7qvMnoWkTJdtdhEMPAEc/ucUb5Bj
-	 8bRWqZr627BUMzzDH+PLp2kFDpeQOvV73gcFZy7uWCWKZj0qjEpvFA+FiJQcV6hu9P
-	 Z05rYb4zpjxNJd0T9nKjVAbBNlWjX0ydKTFrLgilqqOdW1gVRoKfAL0Nd5bOvVSQRE
-	 rqYtQoXCf6rzA==
-Message-ID: <sashiko-outbox-247654@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 2/2] phy: cix: add Sky1 USB/DP combo PHY driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gary Yang" <gary.yang@cixtech.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261203104915.231202-3-gary.yang@cixtech.com>
-References: <20261203104915.231202-1-gary.yang@cixtech.com>
- <20261203104915.231202-3-gary.yang@cixtech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 11:12:26 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=HE7QheJO
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=lyEx3TLpWYOmNpSppAlzN5BziGk+7lfIVU0w+EFWPjE=;
+	b=HE7QheJOUfQqFFrqnvYarzOxY7Wy9h/cxpVby7VNUnST1qbESKAPud+7Tdkdl4jmSqaFRQVpL
+	1gBcR6yIGydjAspP4lxcb23hzNMS6yK766Pqh7VXw67CX9NozswoB7tLRhwLC/cAqxiwwOj0fxF
+	3W8dR3hyji6t3ZLmB2g1RHg=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jgBmH5c7MzLlYL;
+	Thu,  3 Dec 2026 19:12:15 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id A2F3940563;
+	Thu,  3 Dec 2026 19:12:44 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
+ 2026 19:12:42 +0800
+Message-ID: <0f6c7c68-ef84-4e7f-90f7-e267d8d34756@huawei.com>
+Date: Thu, 3 Dec 2026 19:12:41 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,168 +61,260 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 02/11] kexec: Add helpers to load the elf core header,
+ initrd and FDT
+To: Wandun Chen <chenwandun1@gmail.com>
+CC: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
+	<chenhuacai@kernel.org>, <kernel@xen0n.name>, <maddy@linux.ibm.com>,
+	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
+	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <pjw@kernel.org>,
+	<palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, <alex@ghiti.fr>,
+	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
+	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <robh@kernel.org>,
+	<saravanak@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
+	<rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
+	<ben@cressey.dev>, <leitao@debian.org>, <mpilaniy@redhat.com>,
+	<yeoreum.yun@arm.com>, <coiby.xu@gmail.com>, <Yeking@red54.com>,
+	<prudo@redhat.com>, <bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>,
+	<blum@kernel.org>, <hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
+	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
+	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
+	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
+	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
+	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
+	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
+	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
+	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
+	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<kexec@lists.infradead.org>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-3-ruanjinjie@huawei.com>
+ <6qertvtuc6g7lx2f2r4pmvivbhw6m3orwlg5m6k3kr3kshzaqy@w33lihepgyhd>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <6qertvtuc6g7lx2f2r4pmvivbhw6m3orwlg5m6k3kr3kshzaqy@w33lihepgyhd>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] phy: cix: udphy_dp_phy_set_rate() ignores dp->ssc leaving SSC
-  always enabled
-- [Medium] phy: cix: premature PHY provider registration in
-  cix_udphy_probe()
-- [Medium] phy: cix: udphy_dp_phy_set_rate() under-waits PLL1 lock and
-  PMA ready
---
 
-commit 29c5fede3844afcbadc8c1146b5c8f3d0bf0f9e2
-Author: Gary Yang <gary.yang@cixtech.com>
+Hi Wandun,
 
-phy: cix: add Sky1 USB/DP combo PHY driver
+在 2026/12/3 17:48, Wandun Chen 写道:
+> On Fri, Nov 27, 2026 at 06:09:16PM +0800, Jinjie Ruan wrote:
+>> arm64, LoongArch and RISC-V load the kdump kernel's elf core header and
+>> initrd by hand, and arm64 and RISC-V also build the device tree for the
+>> kexec kernel and place it as a segment.  Add helpers for them so that
+>> every architecture keeps its own placement policy, which the caller
+>> puts into the kexec_buf:
+>>
+>> - kexec_prepare_elf_core_header() builds the header once per image and
+>>   returns the number of memory ranges, which x86 needs to size its
+>>   crash hotplug reservation.
+>>
+>> - kexec_add_elf_core_header() places the prepared header as a segment.
+>>   The caller provides the kexec_buf with its placement policy and the
+>>   size to reserve: x86 and powerpc put their crash hotplug reservation
+>>   there, the other architectures the header size.
+>>
+>> - kexec_add_initrd() places the initrd from the image.
+>>
+>> - of_kexec_add_fdt() builds the device tree for the kexec kernel, packs
+>>   it and places it.
+>>
+>> Cc: Andrew Morton <akpm@linux-foundation.org>
+>> Cc: Baoquan He <baoquan.he@linux.dev>
+>> Cc: Mike Rapoport <rppt@kernel.org>
+>> Suggested-by: Mike Rapoport <rppt@kernel.org>
+>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+>> ---
+>>  drivers/of/kexec.c    | 35 +++++++++++++++++++++++++
+>>  include/linux/kexec.h |  6 +++++
+>>  include/linux/of.h    |  4 +++
+>>  kernel/kexec_file.c   | 60 +++++++++++++++++++++++++++++++++++++++++++
+>>  4 files changed, 105 insertions(+)
+>>
+>> diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
+>> index bb4e0d9bfd38..a6f07c33fc40 100644
+>> --- a/drivers/of/kexec.c
+>> +++ b/drivers/of/kexec.c
+>> @@ -533,3 +533,38 @@ void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
+>>  
+>>  	return fdt;
+>>  }
+>> +
+>> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
+>> +		     unsigned long initrd_load_addr, const char *cmdline,
+>> +		     void **fdt)
+>> +{
+>> +	void *new_fdt;
+>> +	int ret;
+>> +
+>> +	new_fdt = of_kexec_alloc_and_setup_fdt(image, initrd_load_addr,
+>> +					       image->initrd_buf_len,
+>> +					       cmdline, 0);
+>> +	if (!new_fdt) {
+>> +		pr_err("Preparing for new dtb failed\n");
+>> +		return -EINVAL;
+>> +	}
+>> +
+>> +	fdt_pack(new_fdt);
+>> +
+>> +	kbuf->buffer = new_fdt;
+>> +	kbuf->bufsz = kbuf->memsz = fdt_totalsize(new_fdt);
+>> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
+>> +
+>> +	ret = kexec_add_buffer(kbuf);
+>> +	if (ret) {
+>> +		kvfree(new_fdt);
+>> +		return ret;
+>> +	}
+>> +
+>> +	*fdt = new_fdt;
+>> +
+>> +	kexec_dprintk("Loaded dtb at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+>> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
+>> +
+>> +	return 0;
+>> +}
+>> diff --git a/include/linux/kexec.h b/include/linux/kexec.h
+>> index bac11e940e74..491046a90ffa 100644
+>> --- a/include/linux/kexec.h
+>> +++ b/include/linux/kexec.h
+>> @@ -258,6 +258,12 @@ int kexec_kernel_verify_pe_sig(const char *kernel, unsigned long kernel_len);
+>>  
+>>  extern int kexec_add_buffer(struct kexec_buf *kbuf);
+>>  int kexec_locate_mem_hole(struct kexec_buf *kbuf);
+>> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf);
+>> +#ifdef CONFIG_CRASH_DUMP
+>> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
+>> +				  unsigned long *nr_ranges);
+>> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf);
+>> +#endif
+>>  
+>>  #ifndef arch_kexec_apply_relocations_add
+>>  /*
+>> diff --git a/include/linux/of.h b/include/linux/of.h
+>> index 44d83133a65a..5934097e7a21 100644
+>> --- a/include/linux/of.h
+>> +++ b/include/linux/of.h
+>> @@ -480,10 +480,14 @@ int of_map_msi_id(const struct device_node *np, u32 id,
+>>  phys_addr_t of_dma_get_max_cpu_address(struct device_node *np);
+>>  
+>>  struct kimage;
+>> +struct kexec_buf;
+>>  void *of_kexec_alloc_and_setup_fdt(const struct kimage *image,
+>>  				   unsigned long initrd_load_addr,
+>>  				   unsigned long initrd_len,
+>>  				   const char *cmdline, size_t extra_fdt_size);
+>> +int of_kexec_add_fdt(struct kimage *image, struct kexec_buf *kbuf,
+>> +		     unsigned long initrd_load_addr, const char *cmdline,
+>> +		     void **fdt);
+>>  #else /* CONFIG_OF */
+>>  
+>>  static inline void of_core_init(void)
+>> diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
+>> index 1f128c6e6fa3..66f389346c2b 100644
+>> --- a/kernel/kexec_file.c
+>> +++ b/kernel/kexec_file.c
+>> @@ -109,6 +109,66 @@ static void kexec_free_elf_headers(struct kimage *image)
+>>  	image->elf_headers_sz = 0;
+>>  }
+>>  
+>> +#ifdef CONFIG_CRASH_DUMP
+>> +int kexec_prepare_elf_core_header(struct kimage *image, bool need_kernel_map,
+>> +				  unsigned long *nr_ranges)
+>> +{
+>> +	int ret;
+>> +
+>> +	/*
+>> +	 * The header does not depend on where the segments are placed, so
+>> +	 * the loaders' placement retries can reuse the same build.
+>> +	 */
+>> +	if (image->elf_headers)
+>> +		return 0;
+> 
+> The header is now built only at the first attempt and reused afterwards,
+> if new memory is hotplugged after that build, the reused header would miss
+> the newly added memory and the resulting vmcore would not cover it, is that
+> right?
 
-This commit adds a driver for the CIX Sky1 USB/DP combo PHY, exposing
-separate USB3 and DisplayPort PHYs and registering a Type-C orientation
-switch and mode mux.
+The header is built once per image when calling kexec_file_load(). The
+arm64/LoongArch retries only try another segment placement,
+they never change the memory map, so rebuilding the header on every
+retry repeats the same work.
 
-> diff --git a/drivers/phy/cix/phy-cix-usbdp.c b/drivers/phy/cix/phy-cix-us=
-bdp.c
-> new file mode 100644
-> index 0000000000000..6d655cc0ac076
-> --- /dev/null
-> +++ b/drivers/phy/cix/phy-cix-usbdp.c
+A hotplug that happens after the image is loaded is a separate path.
+On x86, RISC-V and Powerpc, crash_handle_hotplug_event() will update
+the elfcorehdr in place using crash_prepare_headers() directly, so the
+vmcore still covers the new memory.
 
-[ ... ]
+On arm64 and LoongArch that support does not exist yet and the header
+has always been a load-time snapshot; this change does not alter that.
 
-> +static int udphy_dp_phy_set_rate(struct cix_udphy *udphy,
-> +				 struct phy_configure_opts_dp *dp)
-> +{
+Best regards,
+Jinjie
 
-[ ... ]
+> 
+> Thanks,
+> Wandun
+>> +
+>> +	ret = crash_prepare_headers(need_kernel_map, &image->elf_headers,
+>> +				    &image->elf_headers_sz, nr_ranges);
+>> +	if (ret)
+>> +		pr_err("Preparing elf core header failed\n");
+>> +
+>> +	return ret;
+>> +}
+>> +
+>> +int kexec_add_elf_core_header(struct kimage *image, struct kexec_buf *kbuf)
+>> +{
+>> +	int ret;
+>> +
+>> +	kbuf->buffer = image->elf_headers;
+>> +	kbuf->bufsz = image->elf_headers_sz;
+>> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
+>> +
+>> +	ret = kexec_add_buffer(kbuf);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	image->elf_load_addr = kbuf->mem;
+>> +
+>> +	kexec_dprintk("Loaded elf core header at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+>> +		      image->elf_load_addr, kbuf->bufsz, kbuf->memsz);
+>> +
+>> +	return 0;
+>> +}
+>> +#endif /* CONFIG_CRASH_DUMP */
+>> +
+>> +int kexec_add_initrd(struct kimage *image, struct kexec_buf *kbuf)
+>> +{
+>> +	int ret;
+>> +
+>> +	kbuf->buffer = image->initrd_buf;
+>> +	kbuf->bufsz = kbuf->memsz = image->initrd_buf_len;
+>> +	kbuf->mem = KEXEC_BUF_MEM_UNKNOWN;
+>> +
+>> +	ret = kexec_add_buffer(kbuf);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	kexec_dprintk("Loaded initrd at 0x%lx bufsz=0x%lx memsz=0x%lx\n",
+>> +		      kbuf->mem, kbuf->bufsz, kbuf->memsz);
+>> +
+>> +	return 0;
+>> +}
+>> +
+>>  /*
+>>   * Free up memory used by kernel, initrd, and command line. This is temporary
+>>   * memory allocation which is not needed any more after these buffers have
+>> -- 
+>> 2.34.1
+>>
+> 
 
-> +	udphy_update_bits(udphy, PHY_PMA_PLL_CTRL, BIT(1), 0x0);
-> +	usleep_range(10, 20);
-> +
-> +	udphy_write_table(udphy, conf->seq, conf->num_seq);
-> +
-> +	/*
-> +	 * Program the divider of every lane assigned to DisplayPort, not just
-> +	 * the lanes of the previous configuration: the caller may raise the
-> +	 * lane count in a separate phy_configure() call, without repeating the
-> +	 * rate update.
-> +	 */
-> +	for (i =3D 0; i < udphy_dplane_get(udphy); i++) {
-> +		u32 lane =3D udphy_dp_lane_to_pma(udphy, i);
-> +		u32 reg =3D XCVR_DIAG_HSCLK_DIV_LANE0 + lane * PHY_LANE_STRIDE;
-> +
-> +		writel(conf->hsclk_div, udphy->base + reg * 4);
-> +	}
-> +
-> +	writel(conf->pll_intdiv, udphy->base + CMN_PLL1_INTDIV_M0 * 4);
-> +	writel(conf->pll_fracdivl, udphy->base + CMN_PLL1_FRACDIVL_M0 * 4);
-> +	writel(conf->pll_high_thr, udphy->base + CMN_PLL1_HIGH_THR_M0 * 4);
-> +	writel(conf->clk_sel, udphy->base + CMN_PDIAG_PLL1_CLK_SEL_M0 * 4);
-
-[Severity: Medium]
-Should udphy_dp_phy_set_rate() also program CMN_PLL1_SS_CTRL1_M0 according
-to dp->ssc?
-
-All three mode tables unconditionally write 0x0001 to
-CMN_PLL1_SS_CTRL1_M0, so SSC stays enabled on PLL1 even when a
-DisplayPort sink does not support downspread (dp->ssc =3D=3D 0).
-
-struct phy_configure_opts_dp expects set_rate to apply both link_rate
-and ssc, and driving SSC on a non-SSC sink can break link training.  The
-sibling driver in drivers/phy/cix/phy-cix-dp.c toggles the same offset
-(0x00d8) between 0x0001 and 0x0000 in cix_dp_phy_set_ssc().
-
-> +
-> +	udphy_update_bits(udphy, PHY_PMA_PLL_CTRL, BIT(1), BIT(1));
-> +	usleep_range(10, 20);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Is usleep_range(10, 20) long enough here, instead of polling the PMA
-status registers for PLL1 disable and lock?
-
-At the 24 MHz reference clock implied by link_cfg[], the PLL1 startup,
-VCO calibration, and lock timers programmed in the mode tables sum to at
-least 61 us for a single calibration iteration.  Reprogramming PLL1 before
-it disables or returning before it locks can break DP link training.
-
-Similarly, after a deferred sky1_udphy_reinit() in
-udphy_dp_phy_configure(), udphy_dp_phy_set_rate() runs right after
-deasserting udphy->reset without waiting for PMA common readiness.
-
-Both drivers/phy/cix/phy-cix-dp.c (cix_dp_pll_raw_ctrl_ack()) and
-drivers/phy/cadence/phy-cadence-torrent.c poll PHY_PMA_CMN_CTRL2 (0xe001)
-for PLL disable/ready and wait for PMA common readiness after reset.
-
-[ ... ]
-
-> +	phy_provider =3D devm_of_phy_provider_register(dev, cix_udphy_phy_xlate=
-);
-> +	if (IS_ERR(phy_provider))
-> +		return dev_err_probe(dev, PTR_ERR(phy_provider),
-> +				     "failed to register PHY provider\n");
-> +
-> +	/*
-> +	 * Register with the Type-C class only once the PHYs and the provider
-> +	 * are in place, so that the switch and mux callbacks cannot run before
-> +	 * the driver is fully set up.
-> +	 */
-> +	if (device_property_present(dev, "orientation-switch")) {
-> +		ret =3D udphy_setup_orien_switch(udphy);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret =3D devm_add_action_or_reset(dev,
-> +					       udphy_orien_switch_unregister,
-> +					       udphy);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	if (device_property_present(dev, "mode-switch")) {
-> +		ret =3D udphy_setup_typec_mux(udphy);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret =3D devm_add_action_or_reset(dev, udphy_typec_mux_unregister,
-> +					       udphy);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-Can registering the PHY provider before the Type-C orientation switch and
-mux cause a use-after-free if one of those registrations fails?
-
-Because the OF graph ports between this PHY and its USB3/DP consumers
-form a cycle with the phys links, fw_devlink relaxes them and a consumer
-can probe as soon as devm_of_phy_provider_register() publishes the
-provider:
-
-CPU0                                CPU1
-cix_udphy_probe()
-  devm_of_phy_provider_register()
-                                    consumer probe
-                                      phy_get() -> u3_phy
-                                      phy_init(u3_phy)
-  udphy_setup_typec_mux() fails
-  devres_release_all()
-    phy_destroy(u3_phy)
-    devm_kfree(udphy)
-                                      phy_exit(u3_phy)
-                                        cix_u3phy_exit()
-                                          &udphy->mutex  <-- use-after-free
-
-phy_destroy() calls device_unregister() without revoking active consumer
-references, so devres frees struct cix_udphy (and puts apb_clk while
-still enabled) while the consumer still holds u3_phy.
-
-Moving devm_of_phy_provider_register() to the end of cix_udphy_probe(),
-after the Type-C switch and mux registrations, closes this window since
-their callbacks only need u3_phy and dp_phy from devm_phy_create().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203104915.2312=
-02-1-gary.yang@cixtech.com?part=3D2
