@@ -1,99 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263666;
-	b=ZVkhDfyyWxj2yK8H3GlVNsu8wFCymcXcobDZrvOa3PE6h9T70IlWc12E2oKJ1WaC0axn
-	 q4Ye/Qp+M11xQ4mhZHiU3uis6MQn8ik6oOcf6EE1idYWwu2nZ3+t9SQ6FvIiYF69qAoFT
-	 e4fJG6PeSpEBHI1lLqfFuwJBs4izzo+RLqoAMPBACA8SVdgMIKF5bdaHSD7xh7mOykth1
-	 lNegQvaUfAPAaNJZ+JrH6mPBPsNg7KX0z7qhguQWjQ/Nw6VviCSKPUOYbb7LrCLlkoKqu
-	 X4qJXiPBuHPIPKcYS3gOwMgQbofrQ9EvwHN0P9SJssxO3xrRy/yFRd/4iY/OMEmwjhw==
+	t=1796263706;
+	b=nvOW1JV6xfEdMsfW+yLFGkKtaSmJzL7Bp3kNQf1dS4Dbv8GbG9k4KIHt3basdm1DpYkz
+	 SCj0nOpoW0P1ylnCsAdJUkuUbVxYG9EqOq/9ZgWb8UWpsgY+RE8SbsTqv9wBhtsiWIR16
+	 qfWlHRfNyoawUG9KDiZzrbrUtZ6JbTxSbCqrGc5NEf1MTarfJVe9BdqA2WgPhdbokhIoh
+	 hteV4N6oJ5N35bvVp0JqPebEo3Bd6qyuFd7tO46/wHOeC+Z/huq46oqQ3YyLjopLpQ6UA
+	 jvnx9VUlng85IcauwZYFhvAI04lQNrdMP81gP3hp/FQINREzISL0nMXyRqnFkrCFsKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263666;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ARBJp4ErneWvzMUB/ML3e2eK+pFcYRZESo8b8DSm1/k=;
-	b=DD737s9MabLZmG+39RbG/mR0yM2WmYRgxyosSaZRyIf9SXdEaT0wn6jLAzzcX7VqaSFe
-	 HZDzos7xCC7639ro70cdm91kR13Wux2FEEEmYaEYq4Wnlx9H1RoQCyFBZp6aG38gnEZRD
-	 ke7GcWrcBN6sBNIB7t+IS7TUp2fA8FdcyAnGRlzjk9/ZEgtOvlhZvRehvJqdrQHzHGjac
-	 9E5DvO0GMVR55mpAiMzxxmV2oD+HaXTBA3DemM2L7khVqBBXcdxPvWbGwvaONGFa/S7uw
-	 OQM26diqydI3oCJG3jFD1sXZiANyI49RFRPyQ5LjNM1OQWIaHSmH3PbVoJTpLhlXLdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263706;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
+	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
+	 In-Reply-To:X-QQ-mid;
+	bh=l0iB4f2ZudrlLUO4GtFN9AhmSt/bmBlP63My24t+IP4=;
+	b=xLelRBmh9XTcSUn2OwT63gZn5VZVkddCqng+ugLiGpAPmmK135eu+pVYN1YLCWuuYaQN
+	 DovePA8w21ZVZEHV5IdVFiC0SKtMu2dgq6A6nwfiMD8D8dVL3PdIyQm1FOaDDNu5nFkJB
+	 AUZxEduem91AzakRW/raNH4BW9PtY2tjFEpQmLbEOfSnBMSwShEiuDEUEoEZsP5kw6n3t
+	 qZalygRGi9Zzq0MLujSPJC7mdYZkF5+TFc+NN4sosXj6Yc1tXjB2VrNHx7OFwabug0/x3
+	 wT/CTHNUo4OE60hgBIZ8Fqh30SQsXzwwpzNANatSteFUv+DyYP+IIPIDNsrCoEfcyKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hukFzmRP;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jKdNF+wx;
+	arc=none smtp.remote-ip=162.62.58.216
+Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B9F606A32F
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 02:07:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03B9F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF40606A322;
+	Thu,  3 Dec 2026 02:08:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF40606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hukFzmRP
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso19587635e9.2
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 18:07:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796263664; x=1796868464; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ARBJp4ErneWvzMUB/ML3e2eK+pFcYRZESo8b8DSm1/k=;
-        b=hukFzmRP8+uZPNvYVf63IFKjYYgaajFDo24a8Texaezy5pybVSH2xML05DPTqfVNqv
-         jbcuWD8dpjN9EPeKbjY7g2j0lIswRs17rmf7Y0qhbi5ht0/5d6laUqQmArMPih3KFnYi
-         onKOdN1CwFGJWnRyRG0TCOafPdwL+0bvtz875wWs9Pj1/o22kZhOg5SUrs3G9T6KqjW9
-         IPHz18OiV2osQ68k867wOFwbO2ytLV0gek9mvxEcgF2qBzBTbFBGNseMXWtBhG5bcsIv
-         jgUg37hA5OeZPPCCwkffXYQyDngk7/MLYuDUHDfvxA/V3n1r+nifMjZl9clK7rAhdp9b
-         WByA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796263664; x=1796868464;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ARBJp4ErneWvzMUB/ML3e2eK+pFcYRZESo8b8DSm1/k=;
-        b=kxYJgkosVg0W80meLTMSFgTARtLDvV/nTTIfj7jhUjUPc5bNMfEpOV78wEJvrwU/nj
-         /I6Ti8ap5ir2ilVihRiysE1d/MSGF/EvG+YFhFyk0TugiL1SyaTLf2wyoayGf03e0Mll
-         Cm3HiYm84rNfMJeX23708J8WU2pk0mHVs8wdwIfZpZJ/FWRP5g1DIDOfASz+n5fEKdNL
-         MP9/MOa4LuJ/jhW1U3ihVll1fd1Q+e3rqcNjTxNEuvHyL6a+WBzkH8O3TSCGTMYUBkaV
-         uS5YcUzNU2d1zVe12dq/18W8QQZ90nlWDsG2azSL4fj0pwwyj1FlHe2RgrYOQPSVNVaB
-         Im6Q==
-X-Forwarded-Encrypted: i=1; AL+hErHANGidgDU5qk4JGu+V0QHIgmpveMzf3uLJKBkqMeNlVhTS/a1fppNnqSk1/hhke5nnc8f1Qonb2avb@vger.kernel.org
-X-Gm-Message-State: APuU4Z9h0KYYenesKPzYkxnTDvoaU7QCv/TwbFl7vtrSXuvwj4DwzCGi
-	mi2S7dFHx+JsL3gCo8BKkUAXk3mjtKb1oMBbktPEEzZ93IlTNBXUTxI=
-X-Gm-Gg: AZFdTZeesJZFDJcmd0dTJseiQwWjmZaHSbeqDqU6bau3n2ZmrMn/3d7bPHRAFQvdwSk
-	hUDz0uhn9G/FSqPFtYZXbXLvvarOLgITyL6LeaJGDiqUXTbbxhJW8QgD48Xzq6y7yIcLgmsSJcS
-	RIoKG+2dmSi9+YsZ6EU01vGKP0eXol112h8VOCWQyJ+4Yu/UtLOsGKZg5azvZL53+MjbfmejOyL
-	LpW/rASFcmHEkkpJO0XrejQTK2PsLEYDwBKy4X1+6rdysMLC5XBD5pqgj26hrJceLvUpM2dXh8s
-	PWY94Ns6vAbxnxIbClK47WjSftkftxYHV12gehTK6BUBNw0taFpcRgM2OjE3NvDhw9YspGOan9s
-	eA3kRu5mBFASaWdY274mRSOHZ9LEhMrPVcytSgi7Krm7dSG6JqSW6ea2DyhjVBuf8QXFu/m/D2D
-	91+r5JiysLp0ke37eB5maXr8x5X7tY66tLRxKzZsnnFxl66kdtqepYoI6n6qd3X0NcPndfAsstz
-	ohjid0feAxIIOSLJu59g8v6NPDWBpZu2848YSrwJ8l+N3yEoKHERLtxPD0hH1RfOWDW7+z6v3qx
-	wjnoY5hwpD4kAuWCLuuxw5xxhxXexb8i7r/PrFvu/WWhWTwXTZSBswrX456wfsELdbsCNXwQ8/J
-	Ni2NgiSTSCiBYvKI=
-X-Received: by 2002:a05:600c:a085:b0:4bb:7bee:5496 with SMTP id 5b1f17b1804b1-4bb8880f04dmr868937715e9.13.1796263664374;
-        Wed, 02 Dec 2026 18:07:44 -0800 (PST)
-Received: from localhost.localdomain ([193.207.177.62])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00df154sm34051245e9.14.2026.12.02.18.07.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 18:07:44 -0800 (PST)
-From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-To: sashiko-bot@kernel.org
-Cc: conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	gianfranco.mariotti94@gmail.com,
-	robh@kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH 2/2] drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge driver
-Date: Thu,  3 Dec 2026 03:07:39 +0100
-Message-Id: <20261203020739.34050-1-gianfranco.mariotti94@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <sashiko-outbox-246905@kernel.org>
-References: <20261203013324.30650-1-gianfranco.mariotti94@gmail.com> <20261203013324.30650-3-gianfranco.mariotti94@gmail.com> <sashiko-outbox-246905@kernel.org>
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jKdNF+wx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796263700; bh=l0iB4f2ZudrlLUO4GtFN9AhmSt/bmBlP63My24t+IP4=;
+	h=From:To:Cc:Subject:Date:References:In-Reply-To;
+	b=jKdNF+wxmsrUF/9CSA3hB61WO2/4dgO3seEAgdN1KeyYnZiHn4XU1wFQ0Z0USu8ZJ
+	 h9QN+zuhDI7VrC2jtpyIJu48/eUCyBQUM06MW0whOFTTEFpVhlO5AASbsFYt7BW/1o
+	 PflzwaDY0iYrr1A6gHF8cXN3mkQyown4DDfUhOYI=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-XMAILINFO: Mu+Hfrw4jSMCskG3LciT+tEvOqKSFt3hMD/53FsOydrYS1mobHmaQB82SedfTZ
+	 xeDI65aODkvZcRHa/enT1Zhin2gSuH5h+7siTsIUyS5NdINkp9XaaBpYkXbNjIxxiFmJ5MPPrHJqI
+	 RE6OhkeedvDH5lMIr/0ZG9ojCm/IksqKshZYtjFmuN/E1j6BhAbeM+SdBn7ATWdBr7DG/MskaFQLA
+	 THOBeAuVu59JFpH/V4hrI41E3SybTL2iG8SD3VSodmRTE7XJCiyirrg6V3rwWs++TFFQhTMm8vcOM
+	 gkEm3Ir2P11M8xN1I+SegM8Swa2EKbFuKysv6MnSSi7a1kmCLP7+PJKobiWZ0zjqGjES6QWIOZ1LF
+	 nS1NldTi4Tq1QtDkjZYNrelIQgFz9cC8VZ6fMsgdRL9mhx8xxy0K+V8tyfuNPBWhmc/QW29/778Z/
+	 dlUYHQDyM0EHmQS6Em7rIO6/qFjv7xatwgTD+hMX/JDxa2UgQR9i20mncJhQ19Ghn9CENsOpZbgVs
+	 lnmuGqPcRYnItxCK6fya+/LameZv6gQ36qdyZkjUabUxb/nHRuGpmhvIW0zYjyPR/WM1MgDJQNB5v
+	 5XcKtEC5s7zmPFhDFqLAWhzcoPtRVqjBdcf1kB7mKMoXRtrd5B6kXPUAY8iofju5pOK/3E+/Qa2wF
+	 DtKEFJuVLp9lZe9OPcg1ky29hGrhUu+/rGjPfCOoSa5SYoWIQpLd+KqUeLNWLDAmDPE0QU/xpPFZ6
+	 cGcITghJWbREesctz+81hMBSjZEBfh+YJtLFoSEh0ypC0JLHIF7IRyXHiyPmX9idKuZILzy2KxtjW
+	 weZXKDZrPABLwWwYsxD3IBcTbJzPjM45Tbje60Eshzy21J5CtvdB/Dylp8J9yRmEosBnVVZfHMdBT
+	 OSTeElpRcAENTVOoqnexQoAFOud54zPcO4er1ytqyhrmGyETj1Mfp5rLpBcJ/68nG9N3+Bf8o8O23
+	 /hjJCZWu/1gSBalbtNPkzt0igWrl/p/TBGU/tDHlUgSbKuePvCgbbDODgDNdunSDF0nIsG7HyGrO2
+	 p7fUluWsUGlMXeGk1ixYuR+oxzXQAokcCfY5EnudJ4wydzXEVd9NQyzF7pFL2nxo8c+fER3mQJlPG
+	 Eyo=
+From: "=?utf-8?B?Q3VuaGFvIEx1?=" <1579567540@qq.com>
+To: "=?utf-8?B?Um9iIEhlcnJpbmc=?=" <robh@kernel.org>, "=?utf-8?B?TGludXMgV2FsbGVpag==?=" <linusw@kernel.org>
+Cc: "=?utf-8?B?U3RlcGhlbiBCb3lk?=" <sboyd@kernel.org>, "=?utf-8?B?QnJpYW4gTWFzbmV5?=" <bmasney+clk@redhat.com>, "=?utf-8?B?SmVyb21lIEJydW5ldA==?=" <jbrunet+clk@baylibre.com>, "=?utf-8?B?S3J6eXN6dG9mIEtvemxvd3NraQ==?=" <krzk+dt@kernel.org>, "=?utf-8?B?Q29ub3IgRG9vbGV5?=" <conor+dt@kernel.org>, "=?utf-8?B?SGVpa28gU3R1ZWJuZXI=?=" <heiko@sntech.de>, "=?utf-8?B?UGhpbGlwcCBaYWJlbA==?=" <p.zabel@pengutronix.de>, "=?utf-8?B?RWxhaW5lIFpoYW5n?=" <zhangqing@rock-chips.com>, "=?utf-8?B?TGVlIEpvbmVz?=" <lee@kernel.org>, "=?utf-8?B?QmFydG9zeiBHb2xhc3pld3NraQ==?=" <brgl@kernel.org>, "=?utf-8?B?UmljaGFyZCBDb2NocmFu?=" <richardcochran@gmail.com>, "=?utf-8?B?VWxmIEhhbnNzb24=?=" <ulfh@kernel.org>, "=?utf-8?B?QW5kaSBTaHl0aQ==?=" <andi.shyti@kernel.org>, 
+	"=?utf-8?B?R3JlZyBLcm9haC1IYXJ0bWFu?=" <gregkh@linuxfoundation.org>, "=?utf-8?B?SmlyaSBTbGFieQ==?=" <jirislaby@kernel.org>, "=?utf-8?B?SmlzaGVuZyBaaGFuZw==?=" <jszhang@kernel.org>, "=?utf-8?B?QW5kcmV3IEx1bm4=?=" <andrew+netdev@lunn.ch>, "=?utf-8?B?RGF2aWQgUy4gTWlsbGVy?=" <davem@davemloft.net>, "=?utf-8?B?RXJpYyBEdW1hemV0?=" <edumazet@kernel.org>, "=?utf-8?B?SmFrdWIgS2ljaW5za2k=?=" <kuba@kernel.org>, "=?utf-8?B?UGFvbG8gQWJlbmk=?=" <pabeni@redhat.com>, "=?utf-8?B?RGF2aWQgV3U=?=" <david.wu@rock-chips.com>, "=?utf-8?B?UmFmYWVsIEouIFd5c29ja2k=?=" <rafael@kernel.org>, "=?utf-8?B?RGFuaWVsIExlemNhbm8=?=" <daniel.lezcano@kernel.org>, "=?utf-8?B?WmhhbmcgUnVp?=" <rui.zhang@intel.com>, "=?utf-8?B?THVrYXN6IEx1YmE=?=" <lukasz.luba@arm.com>, 
+	"=?utf-8?B?TWF4aW1lIENoZXZhbGxpZXI=?=" <maxime.chevallier@bootlin.com>, "=?utf-8?B?TWF4aW1lIENvcXVlbGlu?=" <mcoquelin.stm32@gmail.com>, "=?utf-8?B?QWxleGFuZHJlIFRvcmd1ZQ==?=" <alexandre.torgue@foss.st.com>, "=?utf-8?B?Vmlub2QgS291bA==?=" <vkoul@kernel.org>, "=?utf-8?B?TmVpbCBBcm1zdHJvbmc=?=" <neil.armstrong@linaro.org>, "=?utf-8?B?TWFuaXZhbm5hbiBTYWRoYXNpdmFt?=" <mani@kernel.org>, "=?utf-8?B?VGhpbmggTmd1eWVu?=" <Thinh.Nguyen@synopsys.com>, "=?utf-8?B?SmFlaG9vbiBDaHVuZw==?=" <jh80.chung@samsung.com>, "=?utf-8?B?U2hhd24gTGlu?=" <shawn.lin@rock-chips.com>, "=?utf-8?B?bGludXgtY2xr?=" <linux-clk@vger.kernel.org>, "=?utf-8?B?ZGV2aWNldHJlZQ==?=" <devicetree@vger.kernel.org>, "=?utf-8?B?bGludXgtYXJtLWtlcm5lbA==?=" <linux-arm-kernel@lists.infradead.org>, 
+	"=?utf-8?B?bGludXgtcm9ja2NoaXA=?=" <linux-rockchip@lists.infradead.org>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?bWZk?=" <mfd@lists.linux.dev>, "=?utf-8?B?bGludXgtZ3Bpbw==?=" <linux-gpio@vger.kernel.org>, "=?utf-8?B?bmV0ZGV2?=" <netdev@vger.kernel.org>, "=?utf-8?B?bGludXgtcG0=?=" <linux-pm@vger.kernel.org>, "=?utf-8?B?bGludXgtaTJj?=" <linux-i2c@vger.kernel.org>, "=?utf-8?B?bGludXgtc2VyaWFs?=" <linux-serial@vger.kernel.org>, "=?utf-8?B?bGludXgtbW1j?=" <linux-mmc@vger.kernel.org>, "=?utf-8?B?bGludXgtc3RtMzI=?=" <linux-stm32@st-md-mailman.stormreply.com>, "=?utf-8?B?bGludXgtcGh5?=" <linux-phy@lists.infradead.org>, "=?utf-8?B?bGludXgtdXNi?=" <linux-usb@vger.kernel.org>
+Subject: Re: [PATCH 08/27] pinctrl: rockchip: Add RK3572 support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,63 +71,40 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+Date: Thu, 3 Dec 2026 10:08:16 +0800
+X-Priority: 3
+Message-ID: <tencent_CFD1DAAFB52980E65FA63981748425801305@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+References: <20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com>
+ <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
+	<20261202164130.GA3326332-robh@kernel.org>
+In-Reply-To: <20261202164130.GA3326332-robh@kernel.org>
+X-QQ-mid: xmsezb41-0t1796263696tlqvvevjc
 
-On Thu, Dec 03, 2026 at 01:47:28AM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: High]
-> Does rk628_cru_set_cpll_rate() need to set CLK_CPLL_MODE_MASK (bit 0) in
-> CRU_MODE_CON00 to switch CPLL from slow mode to normal mode?
->
-> On RK628F, rk628_cru_init() returns early after setting bit 4 in
-> CRU_MODE_CON00 without setting CLK_CPLL_MODE_MASK.  When
-> rk628_hdmirx_enable() calls rk628_cru_set_cpll_rate(), CPLL locks but its
-> mode bit in CRU_MODE_CON00 remains 0, so CPLL stays in 24 MHz reference
-> clock bypass and rk628_cru_get_pll_rate() returns 24 MHz instead of the
-> configured CPLL rate when rk628_cru_set_frac_clk() programs the
-> CRU_CLKSEL_CON13 and CRU_CLKSEL_CON14 fractional dividers.
+SGksCgo+IE9uwqBUaHUswqBPY3TCoDIyLMKgMjAyNsKgYXTCoDEyOjExOjA1QU3CoCswODAw
+LMKgQ3VuaGFvwqBMdcKgdmlhwqBCNMKgUmVsYXnCoHdyb3RlOgo+ID7CoEZyb206wqBDdW5o
+YW/CoEx1wqA8MTU3OTU2NzU0MEBxcS5jb20+Cj4gPsKgCj4gPsKgU3VwcG9ydMKgUkszNTcy
+wqBwaW5tdXgswqBiaWFzLMKgZHJpdmUtc3RyZW5ndGgswqBhbmTCoFNjaG1pdHTCoGNvbnRy
+b2xzLgo+ID7CoEVuYWJsZcKgaW5wdXTCoGJ1ZmZlcnPCoGR1cmluZ8KgbXV4wqBjaGFuZ2Vz
+wqBmb3LCoHRoZcKgUkdNSUnCoHJlY2VpdmXCoGNsb2Nrcy4KPiA+wqAKPiA+wqBTaWduZWQt
+b2ZmLWJ5OsKgQ3VuaGFvwqBMdcKgPDE1Nzk1Njc1NDBAcXEuY29tPgo+ID7CoC0tLQo+ID7C
+oMKgZHJpdmVycy9waW5jdHJsL3BpbmN0cmwtcm9ja2NoaXAuY8KgfMKgMjMwwqArKysrKysr
+KysrKysrKysrKysrKysrKysrKysrKysrKysrKystCj4gPsKgwqBkcml2ZXJzL3BpbmN0cmwv
+cGluY3RybC1yb2NrY2hpcC5owqB8wqDCoMKgMcKgKwo+ID7CoMKgMsKgZmlsZXPCoGNoYW5n
+ZWQswqAyMzDCoGluc2VydGlvbnMoKykswqAxwqBkZWxldGlvbigtKQo+IAo+IAo+ID7CoEBA
+wqAtNDI5Niw2wqArNDUwMyw3wqBAQMKgc3RhdGljwqBjb25zdMKgc3RydWN0wqBwaW5jb25m
+X29wc8Kgcm9ja2NoaXBfcGluY29uZl9vcHPCoD3CoHsKPiA+wqDCoAo+ID7CoMKgc3RhdGlj
+wqBjb25zdMKgc3RydWN0wqBvZl9kZXZpY2VfaWTCoHJvY2tjaGlwX2JhbmtfbWF0Y2hbXcKg
+PcKgewo+ID7CoMKgIHvCoC5jb21wYXRpYmxlwqA9wqAicm9ja2NoaXAsZ3Bpby1iYW5rIsKg
+fSwKPiA+wqArIHvCoC5jb21wYXRpYmxlwqA9wqAicm9ja2NoaXAscmszNTcyLWdwaW8tYmFu
+ayLCoH0sCj4KPiBUaGlzIG5vdyB3YXJucyBhcyB1bmRvY3VtZW50ZWQgaW4gbGludXgtbmV4
+dCBiZWNhdXNlIHRoZSBHUElPIGJpbmRpbmcKPiBjaGFuZ2UgaGFzIG5vdCBiZWVuIHBpY2tl
+ZCB1cC4KClNvcnJ5IGFib3V0IHRoYXQuIEknbGwgcmVzZW5kIHRoZSBSSzM1NzIgR1BJTyBi
+aW5kaW5nIHBhdGNoIHJpZ2h0IGF3YXkuCgpCZXN0IHJlZ2FyZHMsCkN1bmhhbyBMdQo=
 
-No, this matches the RK628F CRU hardware reset defaults and Rockchip's
-reference driver (rk628_cru.c). Unlike RK628D (which resets with CPLL
-and GPLL in 24 MHz slow mode and requires the software mode-switch
-sequence), RK628F resets with CLK_CPLL_MODE (bit 0) and CLK_GPLL_MODE
-(bit 2) already set to normal PLL mode (1), while only the newly added
-APLL (bit 4) defaults to slow mode (0).
-
-RK628_HIWORD_UPDATE(1, 4, 4) in rk628_cru_init() uses the high-word
-write-enable mask (BIT(20)) to switch bit 4 (APLL) to normal mode
-without clearing bits 0 and 2, so CPLL and GPLL remain in normal mode
-and rk628_cru_get_pll_rate() reads back the locked PLL rate. (Note that
-hardware testing for this series was done on RK628D; the RK628F paths
-follow Rockchip's BSP sequence verbatim.)
-
-I will add a comment in rk628_cru_init() in v2 to document this.
-
-> [Severity: High]
-> Should rate_khz be halved in dual-link LVDS mode?
->
-> In dual-link LVDS mode, odd and even pixels are split across module A and
-> module B so each link runs at dst_mode.clock / 2.  Computing rate_khz from
-> the full dst_mode.clock doubles the per-link serial bit rate for modes at
-> or above 71429 kHz (such as 1920x1080p60 at 148.5 MHz), selecting half the
-> required rate_div in COMBTXPHY_CON5.
-
-No, rate_khz intentionally uses the unhalved pixel clock in both single-
-and dual-link LVDS modes (tested on RK628D hardware and matching
-Rockchip's rk628_lvds.c / rk628_combtxphy.c reference).
-
-In rk628_post_process_enable(), the COMBTXPHY reference clock (sclk_vop,
-selected via SW_TXPHY_REFCLK_SEL(1)) is programmed to the full
-dst_mode.clock, and COMBTXPHY_CON5 uses fixed SW_REF_DIV(0) (ref_div = 1)
-and SW_PLL_FB_DIV(14) (fb_div = 14). Because the COMBTXPHY PLL VCO locks
-against the unhalved sclk_vop input before the PHY splits odd/even
-pixels across Module A and Module B (SW_LVDS_CON_CHASEL(1)), rate_div
-must be selected against dst_mode.clock * 7; halving rate_khz while
-sclk_vop is unhalved would double rate_div and push the VCO out of
-range.
-
-I will add a clarifying comment in rk628_lvds_enable() in v2 as well.
-
-Best regards,
-Gianfranco
