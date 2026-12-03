@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796283054;
-	b=BoTIYYP+udvtvpeTpRaLIQ8QHQ4b253BOIL3xdEHI/gXaHcuAz3xVpbhbQDFnEmkT8A5
-	 ikaKpOufpuvPFuduCmWGb7OQnAFK3/bngTjksUj5qmRtMno8YcOJa6yEig0t5aj0v9caZ
-	 cMrfz6KeTtpvFhmqhqQQX7Ry8rNNkPQYGLR9wNLX2rk7/6iDNETt+S9HQrhQI3qSp0ppG
-	 GM1P41MpphVc7B4MEBDM9ue3WIVwCK0IfktniqpnMV6CuQo8zr1aIKs3EVAj/EZlT8OKG
-	 aeWEcDYAKFFU6y4z5P/w5sprRZ6w+WoViDdQR8gO+hipxyHbgjRPwd/14JAFE/NQRTQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283054;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
-	b=4R5pGymKF0zOImJH6A/AMQJWa41PFyfe++pJ8IH5p/7Ts5Tsk2Sw5Nr4oVyg8jt4j7Bn
-	 eUpC8IH56jhguvJVbp7ofaL7okGs3uPc2IHT/LIM0GUSpbNTYdNNQSASBhs7oXcskXC/x
-	 JLxCWbMNEUfF5zyiNNpcqFRmNDM/LAxlHXMoLxOhXgCJjxjVmIj1Gh1YrLkTnLkfZAeMr
-	 0z4RQtd+Q4ud6X2eFkczLwW7G3kU0NnJKPtfAae8YuUeSBwWJOcvaOyTnSb0VXrUYlDoq
-	 mfQ9ms9M/8No2HhAK0YGhpAGq3ewCFbn8YaZZYYRWBDpdAfvFxJ9x6UtQc+nlrwr42g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDZ2GqSD;
-	arc=fail smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796283075;
+	b=ZiEeeVdU1+6rRnExivMDjl+EhEkH6Fuq583BSbucMSSkgBXraAvhov30iHqglxXcIlK/
+	 CY7eUyDfpP7PzsHejANBGagC/DGjHrfCfDwWmAD0E1NQlCP9Roj65styMuPYYsAnpiOqu
+	 i2GLz9Glp0aXZLS1gkRSLbh/Fhj3fsMfPMYHN771Vu3K2d2MoPB9nLo3kVxpna8BtGiIp
+	 tz/IAvTq5RXhtIcJWLfZbCoa2uY9rb/ivHpPzuYrsIywzKJGqHGnL26l9taoYvFejN5ME
+	 YL9AviGV/gqQ8OV6jHBzTn5K0B76CEqnR8diMX88GszYaMkuUQ6qMrbYEy6YEwEBTtA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283075;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=nTimy6MwKlYd7d/oLh+j5TdUm+QfQoTHh0f3eQ2GnhY=;
+	b=tNNE33iwX925iQaVge76hYdZRigjXeONH41+6IvPURKUw5fFqZcQnsYo9212J6+G9dOD
+	 a0JxZfWY65S84z8OpUzIG2w3V07gwr79BXIW6LOt9isx49CRy64VnzlMas+FgA+s1Ofv+
+	 s4/sFckBviEAK3WZY4IC+fKz8E9VXn24mS3GQpf3K7KTckAhGMVa8BDAQtohfQhY2MtjJ
+	 ts/IuIcPAw7QE68nkWRpyLL+qSdijL6QpNwLV3dF6W24j6l8lTWO7iT/WZVgtPNYLbd1z
+	 6jIpvoB+IS6oXVsD6cGcW43NgbpWP1YGflfiJS49uP12NCzMPbEQGQBVku2lXsJYiaQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqmCCS8k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5551660A2605
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 07:30:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5551660A2605
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC6A3606A334
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 07:31:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDZ2GqSD
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5118deebcfso2108262966b.1
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 23:30:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796283053; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KMnnv4DP35+9Bab0LM07qnyl0eoclUGPVmBmTIqgCErU4Q4Syx/bBonP2Un54QVifs
-         TBij+PNfSEU6+TM9RplFkToFDusMUoeylSK8ZIWKpwWK4hO02W9/xb3smeg/tSYJtcr9
-         /7D1IuoHLJ3USXgLSszTK7t05BgsygmzQCbISlslhqH1neve2LHpMac80y9dAgupTWJn
-         D+mqyN3U2Zn4r6/vlOhR5Ptl+wbi5inVy76sQfZbr9FJkJ3mPx4xaE/YAv4G6sMNekmN
-         glkoHshs0VmjRa8TDlQQCZJPPtDAjEzeESo7laKKqspAce7jTWjjrDCj9mPGqay6rdHA
-         Mdmg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
-        fh=LAUiNIDP0BeAGclrS1lP9c/D+UYm54Pa53Dm4rH5x+0=;
-        b=LQnOP/cP+ZXGrTmGfpujSPU49Dmdne+EpbJHL9F9PtDbYSWjUHCxsHMNlKU4agZ6Qm
-         5Ur57M4HO2dctWEN+jxAfxqYzn3uO1KPspwSPkimOaSSqJS1J9/9eM9mBVk5d29ESEbw
-         Z6VsGRR7M+f8rowrVASxzgmIdCeZDn5aaSxG2isIZVv+kyWfXQAjG68ucx+VYrFEkPEH
-         jCerw+SMzZWsbmsfISaznuT9CVRKNf9uh2stbRY3ZTVifF/ZN3MDJRr9ocF1Y0w5ItWB
-         ZW7l/DXG7m2exAiIjql4ijc3ZwcpKw6Cw1vZ9tRpYbrAsCOx16hrHC1ifCunW6ygOEvi
-         Ys9A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796283053; x=1796887853; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
-        b=hDZ2GqSDxfwJW5QRM5Tb2vcF0B01gTQMGLefmqa8LW5pC3c4sNmANJ5zWnFz/EMngu
-         5ZaILuvLLXi6on1m3F+Rj2r2GBG6F8mpoaGynLv0PxuWtejdGOC5X1Ucf0SDE5y/J7xu
-         Xfi0hWyGNBjj/uBXq1ZOKB40w3pmOMvlwhVHqjCULyEO1LKcejDv1i1+n+TbiAaeMrm8
-         ybg6l8twQ79nl7d5jHyhG7anDRNMBGPiQgUvBt/fVzSZ2CftIoQgJoFHb7GtSb5+Fxf6
-         MLIRTtOUC//YoixIfWV0M/ivNHA/Xf+var31e29qZRNe4q8fUv23m6SkMMFZPbaS6EXL
-         uDAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796283053; x=1796887853;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
-        b=JxEHBJpbh+ToPjZH/pO3mi7P0EI1sS3ObT8FObjCvjf6KoOdgvcuZ/aIh+MOWrtQYb
-         XqBX3qD6VMKFDY04ErP4zSVXUiqmT4UHPygfsiV3FIJS0OJvIW4DOUaCYJz50QV7kue8
-         pTu5/F269FjvQZhsdruwDBXYUc+SGNroFv/zWsYidYFAuWph15Zxl8ahof6CqZjVUuDI
-         kEutPOan6yyWaEMguS0uDfhmKr2z/OiqxyUDq+MOEmmhqRHZF+2HYG25h0B/dNWNj2d2
-         nFst9dS2S1AKOxoZnDRoD2UvxoAq2wr4OQqHN0TtfhIPQOfa9sFf08JAm9/mt/l7t5nP
-         4PWQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnFVh3hMmCn1g1FFcqXMmWtU5iG/qcpibGY8xOrb7QDhl8pUQNCBX/Hgzyx30TSag0Ytk7qpfsmWkP@vger.kernel.org
-X-Gm-Message-State: APuU4Z/esQc0AGCBLKxrCDYM6YM1Mhslw7LZS80UUhkSuah3EuHoji3N
-	LOYKeJhkAId5XkebmkpAi7FL5natWQvHQJBhmF+fWF7r0zmtAQCpOGTdGI06YZCF30c7gRJVmcZ
-	q/AwU9TSq8VUIBybGq+OkNkLJjYD9F+Q=
-X-Gm-Gg: AZFdTZewwt74TmDZGvlChay7jxrIIw/1TMb8UG4+W+gV5kSuQCyVcUDamLWe6uOm/Fm
-	BRCMUmw3a5afdB4mM5JSJMuug1JzwsWHo6w9o0LSM8EHZ/xDvlUOfGjLGTbFOKhfsGGywUz1LAO
-	o/u6W/nu8RxGOQ0lkdzIYxzdlhP/TejjWRjFy4ju+WBQiBc5vTyUdsw+rYNwmoRRv1OGyX91evn
-	IXvzgsaHkXLWvlJNynPCZJyw76+EJVf1413CQ5Ic1a7JHsdkfJABWLgLgEvtB/u2GPAcQjzgkMy
-	vA8bK+yQqgdLSOVdiKs0OHG1ldRhWqrRz83kszQH+mv/pMXncR3V3jakx7eLc1ThdjMcr+TFXGz
-	MmGHT9Qg+8w2OqB2tyxK9mgV5HpTOUIj73QVZqg==
-X-Received: by 2002:a17:907:1b0c:b0:c51:e6ed:9e0c with SMTP id
- a640c23a62f3a-c51e6ed9f6emr1435486666b.12.1796283052603; Wed, 02 Dec 2026
- 23:30:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqmCCS8k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B2F71F00893;
+	Thu,  3 Dec 2026 07:31:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796283074;
+	bh=nTimy6MwKlYd7d/oLh+j5TdUm+QfQoTHh0f3eQ2GnhY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nqmCCS8kKJfJzhljB3KtunPqwrYGk5fqTr5rTr+CMZgw8R3Y+Nu7hfi5tlKqOouzq
+	 yJa8sCro8ZRZqy/MFs7IYaAHrs2SnaC2fXX2jvT5M532SoM3EdoaH5z8kKqgddlmMH
+	 7yAXknXsCFYR6wbGelTMjxc0EGHEXGd4DYjzBaVt7Pq6xYWh1y9KKTXElk8hcfXvxx
+	 /Fj9ojHLcB+odVv8qcF8ex+OJ4Dsaa5mg9SfVSatxu4Bnzl6z1gjcGL9/kl46obvNk
+	 8y5bJ0ifi5WXwHErodYdpxFLFYKLIwIhJaP6Wk/kAUrpEi1JtBBsC+w9bOm2pISzcv
+	 GIaXoD+gwrZXg==
+Message-ID: <sashiko-outbox-247290@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 02/17] wifi: cc33xx: Add cc33xx.h, cc33xx_i.h
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ramesh Ramalingam" <r-ramalingam@ti.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203070906.1294171-3-r-ramalingam@ti.com>
+References: <20261203070906.1294171-1-r-ramalingam@ti.com>
+ <20261203070906.1294171-3-r-ramalingam@ti.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 07:31:14 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,82 +59,112 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261202144329.3167956-1-a.shimko.dev@gmail.com>
- <20261202144329.3167956-3-a.shimko.dev@gmail.com> <6bead654-3177-4326-909b-c7b52fa4a4ee@lunn.ch>
-In-Reply-To: <6bead654-3177-4326-909b-c7b52fa4a4ee@lunn.ch>
-From: Artem Shimko <a.shimko.dev@gmail.com>
-Date: Thu, 3 Dec 2026 10:30:40 +0300
-X-Gm-Features: Aa3M54orhhWg4qLKwoH2VQPwEAYExSF3hC4NvRp8vtZn8eDonszx2DlDJT34Do4
-Message-ID: <CAOPX744wYc7JLrjcePWWpAyU_Uzbd37hsxBfjwAmUYRwu1nWow@mail.gmail.com>
-Subject: Re: [PATCH net-next v8 2/3] dt-bindings: net: dptel,dap8211r: add LED nodes
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net, 
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, maxime.chevallier@bootlin.com, 
-	pavel@ucw.cz, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-leds@vger.kernel.org, netdev@vger.kernel.org, andrew+netdev@lunn.ch
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Andrew,
-
-On Thu, Dec 3, 2026 at 2:45=E2=80=AFAM Andrew Lunn <andrew@lunn.ch> wrote:
->
-> On Wed, Dec 02, 2026 at 05:43:25PM +0300, Artem Shimko wrote:
-> > Document the optional "leds" node supported by the DAP8211R PHY.
-> >
-> > The PHY exposes three configurable LED outputs, each of which can be
-> > assigned a color, a function and a default trigger.
->
-> It this needed?
->
-> >    - $ref: ethernet-phy.yaml#
->
-> contains:
->
->   leds:
->     type: object
->
->     properties:
->       '#address-cells':
->         const: 1
->
->       '#size-cells':
->         const: 0
->
->     patternProperties:
->       '^led@[a-f0-9]+$':
->         $ref: /schemas/leds/common.yaml#
->
->         properties:
->           reg:
->             maxItems: 1
->             description:
->               This defines the LED index in the PHY or the MAC. It's real=
-ly
->               driver dependent and required for ports that define multipl=
-e
->               LED for the same port.
->
->         required:
->           - reg
->
->         unevaluatedProperties: false
->
->     additionalProperties: false
->
-> It seems like you are just duplicating this.
-
-I was initially doubtful about the necessity of this commit,
-since neither maxlinear,gpy2xx nor other PHYs (realtek,rtl82xx,
-motorcomm,yt8xxx and etc) have LED descriptions in the yaml bindings.
-
-Yes, let's drop the dt-bindings patch, as ethernet-phy.yaml already covers =
-it,
-and the number of LEDs is verified within the driver itself.
-
-Thank you for your review =3D)
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] wifi: cc33xx: cc33xx_rx_filter_field mixes wire layout and
+  host pointer
+- [Low] wifi: cc33xx: duplicate struct ieee80211_hdr_3addr as struct
+  ieee80211_header
+- [Low] wifi: cc33xx: CC33XX_AGGR_BUFFER_SIZE scales with host PAGE_SIZE
 --
-Best regards,
-artem
+
+commit 4b0d2195b69f9a28c77203d691ab37987f0041e3
+Author: Michael Nemanov <michael.nemanov@ti.com>
+
+wifi: cc33xx: Add cc33xx.h, cc33xx_i.h
+
+This commit adds the common internal header files cc33xx.h and cc33xx_i.h
+defining core driver structures, hardware constants, and vif, link, and
+RX filter types for the cc33xx wireless driver.
+
+> diff --git a/drivers/net/wireless/ti/cc33xx/cc33xx.h b/drivers/net/wirele=
+ss/ti/cc33xx/cc33xx.h
+> new file mode 100644
+> index 0000000000000..0ace1b1f557d5
+> --- /dev/null
+> +++ b/drivers/net/wireless/ti/cc33xx/cc33xx.h
+> @@ -0,0 +1,445 @@
+
+[ ... ]
+
+> +#define CC33XX_AGGR_BUFFER_SIZE		(8 * PAGE_SIZE)
+
+[Severity: Low]
+Should CC33XX_AGGR_BUFFER_SIZE use a fixed size such as SZ_32K instead of
+scaling with PAGE_SIZE?
+
+On 16 KiB or 64 KiB page kernels, (8 * PAGE_SIZE) expands to 128 KiB or
+512 KiB.  In commit "wifi: cc33xx: Add main.c", cc33xx_alloc_hw() passes
+get_order(CC33XX_AGGR_BUFFER_SIZE) to __get_free_pages(), forcing an
+order-3 contiguous allocation and wasting up to 448 KiB per device.
+
+[ ... ]
+
+> diff --git a/drivers/net/wireless/ti/cc33xx/cc33xx_i.h b/drivers/net/wire=
+less/ti/cc33xx/cc33xx_i.h
+> new file mode 100644
+> index 0000000000000..c0d739713c2ab
+> --- /dev/null
+> +++ b/drivers/net/wireless/ti/cc33xx/cc33xx_i.h
+> @@ -0,0 +1,415 @@
+
+[ ... ]
+
+> +struct ieee80211_header {
+> +	__le16 frame_ctl;
+> +	__le16 duration_id;
+> +	u8 da[ETH_ALEN];
+> +	u8 sa[ETH_ALEN];
+> +	u8 bssid[ETH_ALEN];
+> +	__le16 seq_ctl;
+> +	u8 payload[];
+> +} __packed;
+
+[Severity: Low]
+Can this reuse struct ieee80211_hdr_3addr from linux/ieee80211.h instead
+of defining struct ieee80211_header?
+
+cc33xx_i.h already includes linux/ieee80211.h via net/mac80211.h, which
+defines the same 24-byte 3-address MAC header.  Using the generic
+ieee80211_ prefix risks colliding with future core headers, and u8
+payload[] is unused since callers only take sizeof(struct ieee80211_header).
+
+[ ... ]
+
+> +struct cc33xx_rx_filter_field {
+> +	__le16 offset;
+> +	u8 len;
+> +	u8 flags;
+> +	u8 *pattern;
+> +} __packed;
+
+[Severity: Medium]
+Will copying pattern bytes into &field->pattern trigger a
+CONFIG_FORTIFY_SOURCE warning?
+
+struct cc33xx_rx_filter_field mixes the 4-byte wire header with a host
+pointer u8 *pattern (at an unaligned 4-byte offset on 64-bit hosts).  In
+commit "wifi: cc33xx: Add acx.c, acx.h", cc33xx_rx_filter_flatten_fields()
+overlays it onto the firmware buffer:
+
+drivers/net/wireless/ti/cc33xx/acx.c:cc33xx_rx_filter_flatten_fields() {
+	...
+	field =3D (struct cc33xx_rx_filter_field *)buf;
+	...
+	memcpy(&field->pattern, filter->fields[i].pattern, field->len);
+}
+
+Because pattern is a scalar pointer rather than a flexible array member,
+suspending with a WoWLAN pattern longer than sizeof(u8 *) (up to
+RX_FILTER_MAX_PATTERN_SIZE, 91 bytes) hits fortify_warn_once() (and panics
+under panic_on_warn=3D1) via cc33xx_op_suspend() -> cc33xx_configure_wowlan=
+().
+
+Splitting the wire-format descriptor with a flexible array u8 pattern[]
+from the host-side struct cc33xx_rx_filter_field avoids the field-spanning
+write and the unaligned pointer.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203070906.1294=
+171-1-r-ramalingam@ti.com?part=3D2
