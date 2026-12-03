@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314968;
-	b=3dad1vAG787EixBk7wo8Ve5XDFrz0oA+fNE0QcjQHMDxw12E3ZBPM/e220d7bFd6KtHa
-	 8Xd31TGlmTtMY2PC1whTphH2DpP41HXAFMJu2vJyQWf0Lr2sJclMs2l77EWq/DWRdSTZt
-	 OP53zmLNw7TAPyuoczHvGubDTfPpuDWcsAy4GX9kJDBsDeT1p+iRGHPp1nwR1FYb1m8WH
-	 r102b/yaO53vcCPqDqbWD+Z/pFwQYPj5qOLhLLdm2puafBiFMc7t4lb60hPxh1pLUyuZt
-	 IN1IbRzoSB4bGboWu6y+7H2xbL/Z8qdlQOjFSdXY+NSEqxcAuiL6jFJv9cd7MUcNpWg==
+	t=1796315002;
+	b=B4AQoVsLPxeVS2BPeIk5rRl8OOSEDmYtlQ+U165LAH2oQPuy4HUxsMlrnTKBlkd622rE
+	 BBVaP1E4T95xk9HYwKN1Qqw39oVU3Rk61otF4R+DmKARz2bZ3U1FaA0V/2yA/pAA/aW+r
+	 42K8sMGV7ixWYs8QhWd6z23/45s6DHzY9JE+MyoZK+VHat6dSbtpycx8dYlmadcsSQ0GY
+	 hVEtJSD3eidpOBw6vWCtHbhadQIeR/+gogEHZ4XxPJ9FD2D9It2H7rzdWwifCCSSy9GYl
+	 vsyHcRULkmcza+rRPUYSHvZCYajEZ97k2ZgBeom19uc/mCk2KShqEfUYk35Yb67Mh/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314968;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=PJXWH2lOClmvFswrYqABMsX6ae6lOmyCD8wZzJebm4E=;
-	b=lW/qBNeFMRul2pZLewxkK+zfffyNRp0gr+Ad2H0MUmy6k3eTtWJ5wAhP+Pq02GdeY0aG
-	 N5ZuiTZmg0wdu6ipU+Cw3lmNqnYU/F7hAk9WWsjZ3pLvrBUAIG5BK531i6Gmp9wr+5ztm
-	 KcFykqyKI+JaX5zJodPR/rHPuyEweo7jZRxco5c5biqWB+REbgvxpxo7vD6//K/3LQ37H
-	 I+9BhxvLvRsw2t0A8PCt2nvRwqgnzEQMhBcEb07siAff+aPfLZm0WnhMJk8rTmI94sVWZ
-	 kq0QOm2WiXOvpuXwVGo6zASxhrq6j7JMg2mi++KcP+NV2AODOgwjK8MzeXfynTzJxuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315002;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cKjkfM+4s4fjSCckXO1+/wcjTsxTvididb0blzZRq64=;
+	b=Fu9l4kX8705yyhBGmTj7NfBQjp1n13sCmpsAekMGIDX0O/pH2TSmH+F/KDJgqJ3LRv/W
+	 cwN5C2aow78QqKz6JaF59HUs82I+Cv8T40Oy4U6PzzzdCnPQCeDU5vnZ4uO22Zj5kC/jj
+	 IjpZMyDptGce7Pn+w4CjhKwlhs/v4A67lS9ey8bSvb9uXLhm4kVmrx43ejJ88oZWvIFdA
+	 ymF72lQoW7TrKg9uZ1ruAlEl7h/a8QDD7N+ZiuvJjIHKTuQEEQwe8eI4amXkAjIQ1ecYA
+	 l2ShjrL/4HjCzA4vAujrgtEGzgSgq+nPHrm/hfUrB2Oh3BSOtrYz+sTZkJYBM8efgrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=of2PkDIc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClQ+Qy44;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EC97606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:22:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7681E606A337;
+	Thu,  3 Dec 2026 16:23:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=of2PkDIc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 924BB1F000C1;
-	Thu,  3 Dec 2026 16:22:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClQ+Qy44
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10ECB1F0089C;
+	Thu,  3 Dec 2026 16:23:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314967;
-	bh=PJXWH2lOClmvFswrYqABMsX6ae6lOmyCD8wZzJebm4E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=of2PkDIcoX8d/K3/VS+RHQvOiaZfgob1xWLecYmKq8RMret0isW7XC5AJlqDfDZ6a
-	 /kY6GmcHMrmrIUmxMeETGqT0R/w9sRN6IRJ3kFW0RtJrC4FudEumRDq9hkxokUY0v7
-	 hRjadC0De/wfA1X4rD/18lEsxeIF6lzl+ogcBIdh+2HMBwj3vOI57v/FuS14iJEkkg
-	 7RTjU5hJoST+u24DUeY519aE4SrxibZCyugtIDSsH/CmRvoMuKnNWDuA8a16jUuwHd
-	 auLsAw9jzBDKZ7qaWPWF0gTXhDPmXAVbt14tS3FWdqE6qvUWl7utZPY2ZS9XIcuPFZ
-	 8irJOujy6WKOQ==
-Message-ID: <sashiko-outbox-248192@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 07/18] iio: adc: ad4170-4: Fix overflow in sample rate
- fractional part
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Janani Sunil" <janani.sunil@analog.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-ad419x-release-v1-7-18578ab50524@analog.com>
-References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
- <20261203-ad419x-release-v1-7-18578ab50524@analog.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 16:22:47 +0000
+	s=k20260515; t=1796315002;
+	bh=cKjkfM+4s4fjSCckXO1+/wcjTsxTvididb0blzZRq64=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ClQ+Qy44rmO6OUIxDYRMJgD7fVbxEzLtQVh0siPv4rCRMyjuk3RYxJfnCmLkx1vZM
+	 xro75dW4UJNaSsFB/TjfSzQCvpIwqPgnuSlBXDZX9/zju3eRly1YEqBItniNHx1ZNB
+	 f7px1Hax57vg2Mz1HWsLAhZD01TXtyknvnJ1SPQCUYL4unihjHVpyq0KK99i13rpNy
+	 nQh//xQVwS5DyDuHTe1AaMdDLyDI5P8zDihYLfiNKVbOV05VpEzAUX0qSrTM4kaZrH
+	 7nGLiHFKvXnURoQwXNStdukFBD1J6aprF2zjmFmabaEjYXEx1Atav0vJsxK1j5cjMx
+	 i9J11hCf3c6gw==
+Date: Thu, 3 Dec 2026 10:23:20 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Conor Dooley <conor+dt@kernel.org>, linux-mtd@lists.infradead.org,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	linux-kernel@vger.kernel.org, Richard Weinberger <richard@nod.at>,
+	Philipp Zabel <p.zabel@pengutronix.de>, devicetree@vger.kernel.org
+Subject: Re: [PATCH v7 1/3] dt-bindings: mtd: Add Cortina CS7542 NAND
+ controller
+Message-ID: <179631499878.3171059.5206980281632306801.robh@kernel.org>
+References: <20261202-b4-cs7542-nand-v7-0-81d3ed341c77@gmail.com>
+ <20261202-b4-cs7542-nand-v7-1-81d3ed341c77@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,33 +61,27 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202-b4-cs7542-nand-v7-1-81d3ed341c77@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] iio: ad4170-4: commit message misstates mult_frac() overflow
-  type and scope
---
 
-commit 8496654d945dc5fa6e87112d8df24f14ce2e8f43
-Author: Janani Sunil <janani.sunil@analog.com>
+On Wed, 02 Dec 2026 09:50:02 +0300, Fil Dunsky wrote:
+> Describe the flash controller registers, optional banked data aperture,
+> AXI bus clock, flash interrupt and shared flash reset. The controller has
+> two chip selects, 8/16-bit bus support and Hamming/BCH hardware, rather
+> than only the configuration supported by the initial driver.
+> 
+> Inherit the standard NAND chip ECC properties. The example explicitly
+> selects the ROM-compatible 256-byte Hamming layout used on Almond+.
+> Firmware initializes the NAND bus timing.
+> 
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> ---
+>  .../bindings/mtd/cortina,cs7542-nand.yaml          | 90 ++++++++++++++++++++++
+>  1 file changed, 90 insertions(+)
+> 
 
-iio: adc: ad4170-4: Fix overflow in sample rate fractional part
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-This commit replaces mult_frac() with 64-bit div_u64() arithmetic when
-computing the fractional part of sample rates in ad4170_fill_sps_tbl().
-
-> ad4170_fill_sps_tbl() computes the fractional part of each sample rate
-> with mult_frac(), which works in the type of its first argument. The
-> remainder times MICRO overflows unsigned int for remainders above 4294,
-
-[Severity: Low]
-Is this description of the mult_frac() overflow accurate?
-
-mult_frac() in include/linux/math.h preserves typeof(n) in n_, and MICRO in
-include/linux/units.h is 1000000UL.  Because r * n_ promotes r to unsigned
-long rather than unsigned int, the overflow only happens on 32-bit
-architectures where unsigned long is 32 bits.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-ad419x-rel=
-ease-v1-0-18578ab50524@analog.com?part=3D7
