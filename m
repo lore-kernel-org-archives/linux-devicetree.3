@@ -1,72 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267059;
-	b=0OjbxLeTGltyoFF/GzFhhPklZF0eBpngQCjRlyH4+H/3VQ8eSkuX14d9C91/zHjZfYdt
-	 AGUbCG3xbGTLU1j62ueQbRf5dRGl+sUQlEEvYWpx8uNI4+zbRS//E+GxZJmFhvDDMFp8f
-	 DQPUuVfFsP31IJn2p+ldp99bXalHiCVoOIqagyxaBHMJ2Ew+BKAumNuif7K3mwFLzArkq
-	 IGUcKvs3UbUWRkFSuwUVkXHIulvK2lzxL7BQ7WGG4fgh/geRdz1OO5NlMbzoQ8lPXd0mx
-	 fMDeJxR1AzrRg5uj0laiWbdG1CfKpviwQxwpg3Tm8h+erysFyM/FQASdQHM5oj7LLnQ==
+	t=1796267061;
+	b=MBKQORHuMC9kTeu51u+1r5gjkVztP5t/Yk5clf9XZ0aHQ4doJRTrDFCMqhG/VCcocf+J
+	 ZVDQ+XZ5XHZXfbuCcWDrR9ybc4YTv1WllTYM1eN4gVm3FoO5gATS9de1oddLnLqe0Ed7d
+	 Y9aFcVYVGQrb2NE3aaZ1why3l0mcRJsW3uSQcmEQbCkjmUo7LzV58O5+edC/ZdXiynkiW
+	 7Q+MwALAWOFkd4cCdjk4dg9oXp7Zh2bYsR3+Au+X8RQRP00UU2SilmIeM7TJFFjqWdVt3
+	 t+Ty52MxTTIGBSVmoBOkhTjYsDbj5zB2QkRDahS5ZoTemqHRjvENqdC5/r38g4/q9Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267061;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=51X5hRAwPqqRA5ijSLs6sJ/UMR8oNEcuzP0nA5FwvJI=;
-	b=NnWY+WaANiMX2HqkqjnLB9RMcdmn8/FLnv73ktgq+f1OMrycVIHrPlDAr9daLsKQcdji
-	 C7Q/WXtYWmOqQsGkv9rd6pa56QsN50m2ttUn/9o5j0pit3ZQOJ2x3B5zFWqGb+teYY1+Y
-	 j6rJwPCj0PDnkS4EEunaiIJEwzW0iPJjFGj9+QYEWPNJeYASqyNHSFJV9kYUI+9zoVM0f
-	 8CTbZtHRLMv9zt/SL8IQ0ulRGsetweZXGv1YjRYEkKgUrYTyL4cKEUEBlfWoIRzE8falG
-	 JAe+zU6YqtgsG6H2pw9yNx1EdNx+xh0eqj1LCEdTVuCAFCPHpMsorx8jU5z5DVa3ceQ==
+	bh=ruE2NvdUc+GyGZQgNBL7giaVpzBhj1zeVD5SoEo3uxw=;
+	b=wrktZ0KIwenm3yMcnGCfcGF/J7v3kiP/N/Ugm3Rg6N0NrM9huKWA4EBw1ggRvGJJuvmb
+	 p/D+Qej78lLeImOnvGyr9joWdjem/3SN76EGoiYUe+nnisGzXh4/UkxCohw1/7YdSnXt/
+	 ro6KTY7h+EDgp2uN7a0BaIllHbvDvW5Zc9MCFNRJ08aSMfeXy0cclfnXvw7bDy5xty5vr
+	 wyR9KGm/iuDMapZP6qP4gtP36CNw1AY98qqldnSy07WrMOZ+HzzB5K1cHzkvXXf+36/kE
+	 qOAbGVJloMDH6ogg/pa36bDgjNOytmj5rhbjja/KcZJMeD3FtViGmv+iJAHsLUaZu3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5ZoT0Pj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Juc/uAi6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE7F6606A693;
-	Thu,  3 Dec 2026 03:04:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EDDB606A336;
+	Thu,  3 Dec 2026 03:04:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5ZoT0Pj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 538FB1F00893;
-	Thu,  3 Dec 2026 03:04:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Juc/uAi6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F18DB1F00899;
+	Thu,  3 Dec 2026 03:04:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267059;
-	bh=51X5hRAwPqqRA5ijSLs6sJ/UMR8oNEcuzP0nA5FwvJI=;
+	s=k20260515; t=1796267060;
+	bh=ruE2NvdUc+GyGZQgNBL7giaVpzBhj1zeVD5SoEo3uxw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E5ZoT0PjPLlDcICflcFgVbIYUlqszjiOD8oMQUAR/zha9b3sazGZsX8OpUaMt4Yuf
-	 yovUJP33YZtosUQXtaSqt8SwRNa67TIKwB36j5OBMWW+vt+9UMN7+/mDWEcpJnB6en
-	 yI9J2vaDJcpNEF5hl7KbxUQl6KcIW0S6/+jcKWDKCN0k2TbyNJzfUuCnmCpHcLrggq
-	 qitBxQn9scoCzwv9JO0kipYuWq/rIThL3jsqdMPW6JBYqX39Eqaz3BPZJGmoRA5Uaw
-	 m5KuH2JdOMqudwZsO+p5GDvfSIAhnwPkvmIVPI3s9bEokPkiD0LQlrw87qmjwHJDe9
-	 oFomiAGheeepg==
+	b=Juc/uAi60iFtKbA0fcFfEQujZzlMl2QOe945HeF/txEvGkmyPVBsy2IG7ReRFDR83
+	 kLjQ0WC26xOwdhsoR+WeOMrx1RtDUbrXlE/e+cG2c7da/Z/bp+bE3a8wv2HZ10n8QW
+	 OqxU9zh2Fkt04u+wbLw93HBFUPz8IS7bC1tmRhjey8cY80LI7VNRNXvDlB0T2iuhdA
+	 Y87g/kRvAfzLPXV9TPdAmd+k/GaVe87p4wCzI/5BSGIRzE7/Dq/k03AKgsVgcTFmRh
+	 IQ0+wN4j2FoMNjBbXBG/ThJcC5Vybrg856aZH8gvxf5lYhoLHXyel/AyGyo8MCyCFe
+	 sf3W1ngA7pqGA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Bean Huo <beanhuo@micron.com>,
-	Stanley Jhu <stanleyjhu@google.com>,
-	Andy Gross <agross@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Andrew Gigena <mail@andrewgigena.dev>
+	Qiang Yu <qiang.yu@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org,
-	linux-crypto@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v4 0/3] arm64: dts: qcom: sm8150: Add standalone ICE node for UFS
-Date: Wed,  2 Dec 2026 21:03:46 -0600
-Message-ID: <179626702968.392760.18408710931632808461.b4-ty@b4>
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v3] arm64: dts: qcom: glymur-qcb: Add PCIe3a support
+Date: Wed,  2 Dec 2026 21:03:47 -0600
+Message-ID: <179626702991.392760.10149373061057381249.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261111-sm8150-ice-rfc-v4-0-0311eac35609@andrewgigena.dev>
-References: <20261111-sm8150-ice-rfc-v4-0-0311eac35609@andrewgigena.dev>
+In-Reply-To: <20261202-glymur_qcb_pcie3a_1202-v3-1-df47f4fee7d2@oss.qualcomm.com>
+References: <20261202-glymur_qcb_pcie3a_1202-v3-1-df47f4fee7d2@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,20 +68,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 11 Nov 2026 17:53:20 +0000, Andrew Gigena wrote:
-> This series adds standalone ICE support to SM8150 (Snapdragon 855),
-> matching newer Qualcomm platforms.
-> 
-> Patch 1 documents the sm8150 ICE compatible.
-> Patch 2 moves sm8150-ufshc to the standalone-ICE UFS binding.
-> Patch 3 converts the UFS node to use a dedicated ICE node.
-> 
-> [...]
+On Wed, 02 Dec 2026 00:56:07 -0800, Qiang Yu wrote:
+> Add support for the PCIe3a x8 slot on the Glymur QCB board, wiring up its
+> regulators, pinctrl states, and PHY/port power supplies.
 
 Applied, thanks!
 
-[3/3] arm64: dts: qcom: sm8150: use standalone ICE for UFS
-      commit: 0f4c79d8042b659986784c4a5e9fe7a2352cdb41
+[1/1] arm64: dts: qcom: glymur-qcb: Add PCIe3a support
+      commit: 552cdd45015428292785389c13e0934d6991f076
 
 Best regards,
 -- 
