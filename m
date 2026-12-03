@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309762;
-	b=4Aq6Qk0RZG22VS70dAL/pZuPckPvT5xcPpE5kD882wOLy1sciefZ0PY/1ljSizEDzzhz
-	 keFeTVOEQohaBH3O3GUK+vaDFyzkQ6jBSRk5D0OjY1+kR3WTmQi++YEPniy8bJyZ5Axtc
-	 RV57eXF0SoMrrtE92kH7IeEoeXlhC3GDUh8VsOzL7389nfq1xDUFSLLM9GdAtR38fX/MD
-	 VvPjcuHF21h+wWHzerax1O9LUe68+j4+RLJ4lIEeuEjWfkVd5/b0c9lFmWEeVb11wB7Qp
-	 gv6Fe6fMqN0VdyREey+6biqB9cRKkk6Li3d7hCQ8+itpsk87vVh4vKrnchh0kIsNUMg==
+	t=1796309793;
+	b=jN13EEh/lYuza2tLkWPzrhMdEqlllxExrOQDIU7F9b0TaH82k4WG6WYn2+oKcQcSZSMh
+	 K364IlJgD9Aa3/tcqAZmdHrnpM1O1JCLM2TAMHFMnPxGQeAvmES660gHAKYDqTV+c1Wbn
+	 iW+bWXsGrhinuStirti253oCtDfs2Xfmy7II+Te5rAaHWjOsKLy5fCYK6zcHInW2QVjyM
+	 huBvKH9B4SSIt/uUoLdkodEEbgiyH9pGyp7420uvPjdByW/AnS+gCaW9dk3jWnJGWS8J4
+	 84FGaxwMWkUSI7IEB9946E2bdA95aWHJAFYiCHcSF/uI7+VhpQidyA7WYek6+M4+Rkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309793;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
 	 X-Last-TLS-Session-Version;
-	bh=osKUO8zG8vucPR4B3MhDwWuZQ/s88+1nt6zU7Karq88=;
-	b=KcvGskXdGPGJNDPVgwBzF4TCN+FGlwTGlmwJUuSEmlOqgBw8wqfnmV/9KyJ2ffAp0tqk
-	 otEYgQhxuYqwjygPgtGUWYa6eh8ngzvq5CAVpmRb5wIMlhiea4B8v8mzf0Jx2PqpbcHuP
-	 sUXX3+/pWV2jQvkgPOJ4TDEQC427v9G4dzMMgW4nGWbyHYXTZ1RPm6ma8j7LnTJwElzRn
-	 WwDYaEOFZlsAcQqcJmYLyvgRkdZ+XBWOHnhFFf5oigEQQ/+3dEb+9NbgXcz4Xg4rV8AzR
-	 a9DdP+SKJk65EyrxbL7yuQEY7hMdZbv7T8Unt+23mrT61xLasy6XdrLIJ9vxDi4oPkw==
+	bh=h9wbPq4IMIb1559nNSuYlpN5IzyYepZa82V0Q1hkiDk=;
+	b=N94Dm4HzIf4EhUvpHLqMgx4ijQp4VMeyNVm2IAx/pWHw+UNyJCp8ZlYkUtNwngLYNNKY
+	 mxppWYlAa7/5+Hx1qs/+FwULi1gwG4DJ+EIQUs6bj56kipDMiWwlI3ISKU3ICh6CkFp2B
+	 6F8fFa8gXryYwv8/TW/a/617k6EeZmdAL7kbEYPIxXZicUYPYVbnm9ZuTZj5aL/uX5B2g
+	 5DzcrwS0Rb76deIwW3nt1zy7rRiiozZDmunznSTff51ya361bUUbD0QMJD2AApbsNT9iO
+	 hLIC3xblymBf/qRFP5hXGBu6cBDoX4vcTMyqyKabb04Afe+E2KM+aCb6u6HWnlpUEaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Z2bW73ru;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jSl+IMj5;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5E6606A322;
-	Thu,  3 Dec 2026 14:56:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F5E6606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF3F606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 14:56:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CF3F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Z2bW73ru
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jSl+IMj5
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id EB0951A191C;
-	Thu,  3 Dec 2026 14:56:00 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 42D27C0133F;
+	Thu,  3 Dec 2026 14:56:43 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B56CF604ED;
-	Thu,  3 Dec 2026 14:56:00 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BB70E11EA174D;
-	Thu, 03 Dec 2026 15:55:51 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C985A604ED;
+	Thu,  3 Dec 2026 14:56:31 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9944911EA171A;
+	Thu, 03 Dec 2026 15:56:30 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796309755; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796309791; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=osKUO8zG8vucPR4B3MhDwWuZQ/s88+1nt6zU7Karq88=;
-	b=Z2bW73rusZX3R2Mz8bnhkqzYHbxkEsk3AauylUHiYJbfMmAn3vFBoKH7telmTtgX1obyDO
-	6Q6tGEIbIFbL0qkInwlqN7+PVqJs0VLArqQ3dIWCyIJoocCe3xxzre/fVVAWBk9nDcqUT7
-	5l1ys/nJ4yX7tKKGfusYasL1nDgcnCoHXcrPvrZ83SdMk56tHQmoothrGTqSUt7H6GwOwS
-	4h4xsf6SMurLLVIHI61JZXKlLWm3FdBLT56VB9lqaxaU1NwEufQf3b/+jOt4unUf3lun9z
-	uAGTBUdLYZ3prk6SSkAR+XIuzv5Ivggb//DeH4xKzjELLSbMKYKgIAo02VvW9Q==
-Message-ID: <65035acd-20a4-46af-bc6d-6cef5b10b5af@bootlin.com>
-Date: Thu, 3 Dec 2026 15:55:50 +0100
+	bh=h9wbPq4IMIb1559nNSuYlpN5IzyYepZa82V0Q1hkiDk=;
+	b=jSl+IMj5WKXjz35Gl0sZWho/o3laXEftOPMmMPn8dwYPywEi0JyLFkDaUu18q3Z1tqAn78
+	r66umirI3FKMsNstFYhv1gbPO4qMVwJeTjPKT1i77ACMU8eFLgaF1DlSS4/9Maw4OdRFd3
+	ndBL9X+As7ieRL7D83DMhgG3+dT0cSBWs8HQqM0tZpNL64dt/wwXyEhTrynx6BptT6R/Rr
+	nqfeqRjViayE6m0sH7rGMrfxhcGKHTM4vN1sy+rvNyuCKbPh08CY1x9BExrz/jisOFCa36
+	mmA2/R2lmlGw/YQJMRMAJtjGlbeOG8Tp78eVdrWYo7svETV83e0J5hONO0Bq9A==
+Message-ID: <c7798151-9774-48c9-ae2b-e1ae572ea372@bootlin.com>
+Date: Thu, 3 Dec 2026 15:56:30 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,70 +63,64 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next 1/8] dt-bindings: pse-pd: ti,tps23881: Add VDD
- and VPWR regulator supply
-To: netdev-bot+sashiko@kernel.org
-Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
- maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
-References: <20261202-feat_tps23861-v1-1-7d8320369817@bootlin.com>
- <179630770202.3146.9149495969686010628@kernel.org>
+Subject: Re: [PATCH net-next 6/8] net: pse-pd: tps23881: Factor out power
+ policy configuration
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com>
+ <20261202-feat_tps23861-v1-6-7d8320369817@bootlin.com>
+ <sashiko-outbox-247929@kernel.org>
 From: Kory Maincent <kory.maincent@bootlin.com>
 Content-Language: en-US
-In-Reply-To: <179630770202.3146.9149495969686010628@kernel.org>
+In-Reply-To: <sashiko-outbox-247929@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
 
 
-On 12/3/26 15:21, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The binding adds a controller-level `vpwr-supply`
->    (ti,tps23881.yaml lines 36-37).
-> 
+On 12/3/26 15:11, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found no new issues
+> in this patch, but noticed 1 related pre-existing issue it does not
+> introduce:
+> - [High] net: pse-pd: tps23881: 16-bit foldback value truncated in
+>    tps23881_pi_enable_manual_pol() [1]
 > --
 > 
-> dt-bindings: pse-pd: ti,tps23881: Add VDD and VPWR regulator supply
+> commit a24d988872c37423e41bab88b1a60b38aaeef9aa
+> Author: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
 > 
-> This adds vdd-supply and vpwr-supply properties to the TPS23881 binding.
-> They describe the 3.3V VDD supply and the 54V VPWR supply of the chip.
+> net: pse-pd: tps23881: Factor out power policy configuration
 > 
->> diff --git a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
->> index 0b3803f647b7b..6e1438e5eb32a 100644
->> --- a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
->> +++ b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
->> @@ -30,6 +30,12 @@ properties:
->>     reset-gpios:
->>       maxItems: 1
+> This commit factors out the sequence that enables manual power policy and
+> configures the power policy limit into a new tps23881_pi_conf_pw_pol_limit()
+> helper.
+> 
+>> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
+>> index 04ee7f8f3e18a..a7ff69e2561b4 100644
+>> --- a/drivers/net/pse-pd/tps23881.c
+>> +++ b/drivers/net/pse-pd/tps23881.c
+>> @@ -215,6 +215,23 @@ static int tps23881_pi_enable(struct pse_controller_dev *pcdev, int id)
+>>   	return 0;
+>>   }
 >>   
->> +  vdd-supply:
->> +    description: Regulator that provides 3.3V VDD power supply.
+>> +static int tps23881_pi_conf_pw_pol_limit(struct tps23881_priv *priv, int id)
+>> +{
+>> +	int ret;
 >> +
->> +  vpwr-supply:
->> +    description: Regulator that provides 54V VPWR power supply.
+>> +	/* No power policy */
+>> +	if (priv->port[id].pw_pol < 0)
+>> +		return 0;
+>> +
+>> +	ret = tps23881_pi_enable_manual_pol(priv, id);
 > 
-> [Severity: Medium]
-> Will this controller-level vpwr-supply get mixed up with the per-PI
-> vpwr-supply? pse-controller.yaml already defines a property with the same
-> name under pse-pis/pse-pi@N, and those PI nodes are children of this same
-> TPS23881 node.
+> [Severity: High]
+> This problem wasn't introduced by this patch, but does
+> tps23881_pi_enable_manual_pol() truncate the 16-bit TPS23881_REG_FOLDBACK
+> value [1] on channels 4 through 7?
 
-The VPWR for the PIs and the chip are the same, so IMHO I should keep it 
-like that. I will add some note explaining it in the description.
+This is right.
+I have sent a fix accordingly.
 
 -- 
 Köry Maincent, Bootlin
