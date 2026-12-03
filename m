@@ -1,45 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308135;
-	b=OX27MGBwuuxDuLaqYFrbl/EpF3/RHB7uq5G5ikrjdeBXSLNkE7K0DIj1W4HuIx9GeY7V
-	 W7Ern5wY8CHGaGnXxUxeVxsEw2iquDRb8tMgvFddCvk07i/dCcXVEvUPLYGiZjwoE19DX
-	 pv8Z1hI7weMRH+be2hN8NfqaXVWD97TInaRq2CdSB0QRzqhkajfNqYBGGA4gv4nkMr8vK
-	 7v9TmjUVv/4BthmJThvOkv+SuFHgEcPZzGEppkd8IPcW5telo17p7ZglT8Jt7Lb2b1576
-	 C74UId/cvGpqouhdZdLMASsSnpHH2qvpAnqKDwU4NAUypXwavovaAoxW2B3YBctYYEQ==
+	t=1796308223;
+	b=zbrX8l1XQQZTB/JwecFlHTeI/+H8BNoSeF1DaoRaG75hKjm2jLzSSnCEPK1uCtj438sl
+	 wHKQ0NQKGfpM74Db8qhgRQBTuGBYossud87U0HOIrYacW0f0Q7UgaDYqgbHzvDIX6++3s
+	 LryGHAdWhf4aNrNN9w3/8X9BTo6/PlgaeXg7gE10HkrBkHeBCTAoDnK7ROznB7QtyEKSg
+	 OAzm2WrIUNL2AMNK+ZL/X4aiG4I7jclZd21JoBBP9aCJomZ2MAnO507QDlarewptkvuvt
+	 JgflW/NqJCND6z6oLReOhWMOAKmv6JVXAh5JERn303wDdtBCXTVDHMJtV9z/zI6orXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308135;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=YNwywkpp5R7wKaUOzJDCjV6vLtYW+IrCjvF0YHFwiMQ=;
-	b=f6G97OVdcUrGxnUaqUsEKY7m78Csiy34V3ik7osPF1aQSTrtCgtHFt0cmXXThV7dAv0R
-	 vlV40A3FSCfX3ERq5kUKEkOYS+2gFeNPwifQKFCiOMGHJ3MD6j9931fPA7G23L8OCC6UN
-	 0KKOw/xHPLK/lS1PSh2RRLIOJR8Dq9ntZZQ7tk43KL9mS58zjFcRy/6TDHuN4SuGfaBOL
-	 besjOdQroBJGRGfDRCxVdYxEhDZGFRj600GijdbGE5AvJzxZ+QpFmYQEr/8TZtlP7dua8
-	 P37iZkjDeC3jnuJDIXUgyZ02epJU+ZRnpc1U7LmdlqIcT2Hq461W332ne18DVQHwMdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308223;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=UEiIB/peTTO7/Do4ZWE4RcjxsNZlT/4KtfteB3blR3s=;
+	b=pGVNgIhZxYJbTV58ERENJX4NX2FcKcJJoUExFBoCBP5uZBq+4aqfratKUd8o5319DzW/
+	 YQy7Lms2niTna+0AWjM+3XPLhzWNYFy+t4crm6jvcUjhuPtsxIgtfbxZJFRaXY9BY7Ilw
+	 VLeB6AC+NeSKSohOKdrDc6QkOWcpEpz2bcFE8p34PFYWCxxhD52eqyUUoFmb1mqyuQ2eK
+	 FdbbPLPfv596idVPArQlbMePw6+fJmE4sypwFiDhSWWVrtxZrvwv/PXdbz9gdImWlIU3f
+	 IiXb0BcNIallZ+MPuOcLPPdweFjGfr7V+C3bTIFaYfAqD9t2SvMgxQqKBqcxnAxzmhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPxgoZ+b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nMneKxS/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897C6606A32C;
-	Thu,  3 Dec 2026 14:28:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 10752606A322;
+	Thu,  3 Dec 2026 14:30:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPxgoZ+b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03B31F00924;
-	Thu,  3 Dec 2026 14:28:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMneKxS/
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 147501F00899;
+	Thu,  3 Dec 2026 14:30:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796308134;
-	bh=YNwywkpp5R7wKaUOzJDCjV6vLtYW+IrCjvF0YHFwiMQ=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=nPxgoZ+b+7M8SCzN2F11zTi12ghVlbwY9qzj5F5OctCK/pAo+9kccbqXlB+x4AsqQ
-	 NJxhGsKXnCr7hxBHzo9OhfZMbWZcmNAJ0y7ZVIlxJ2DQm75X9U7GcfzidJ8OarGAqR
-	 907w/gPnJCBPEMiHc4u9p+MDkvH6OdfuNzLQioFp2zwROHN0m/Cf8ks1FZOqd0RJko
-	 VCqr3rH/Ht/3yx/OjSp52GXEjL1zaapmY6DLgOL09ClxgaaxHpEr3f18ZPZVZ+bro9
-	 ET98OYxVz1id6FTZ1wn4FsW/h/ChsjL8NZDNcbEUJUIEDP2lUNjvnJ9CRzW41zoGR1
-	 y8zHaZFJRn+RA==
+	s=k20260515; t=1796308222;
+	bh=UEiIB/peTTO7/Do4ZWE4RcjxsNZlT/4KtfteB3blR3s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nMneKxS/NHITT1ZQ444QzXZZbHMrgRNmlwlYjoZlv00T8wLJc0z826HFQ5y68cTXs
+	 t3GNPYZncicgomqiPbGRUuIvma3jx9dBTsDR3PmmePt22JpBFjAsibCwR4RlHUR45l
+	 gdJSbog9dMshwVHA+z2lc4mA9iGSEmBYUV8bVdcM+R9GRDGckChNktooG2LnotEJZ0
+	 VRUC0LefyMG1mSBSXa84T9sWBnpPl/3LIh/w3smKlSMbqwdpr4NWgDXaE0wUXoyNoS
+	 gDx/Hs3KvD2elY4VX9ebeizCLrxDgXFMYvwfwv8d5GtYa/p8275zCd75pjPQjExCd9
+	 LZTgpIMXnw/tA==
+Date: Thu, 3 Dec 2026 15:30:19 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Yadu M G <yadu.mg@oss.qualcomm.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: qcom: Add Seca TLMM
+Message-ID: <4cmn6d5bm7wvt3nbscglhg43rcrxtnruvi5vijr6rgjyxj66we@y3t4y3sau2aa>
+References: <cover.1796221003.git.yadu.mg@oss.qualcomm.com>
+ <c4cf2f1fa386fb5ad4d58ecd87882579b336ecff.1796221003.git.yadu.mg@oss.qualcomm.com>
+ <179630512823.127483.10079849929146939787.b4-reply@b4>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -49,43 +61,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/2] dt-bindings: spi: airoha: add AN7589
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Ray Liu <ray.liu@airoha.com>, 
- Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Christian Marangi <ansuelsmth@gmail.com>, devicetree@vger.kernel.org, 
- lei.dong@airoha.com, Linqi.zhang@airoha.com, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-spi@vger.kernel.org, Rajeev.kumar@airoha.com, upstream@airoha.com, 
- Weifeng.xu@airoha.com, zhengping.zhang@airoha.com, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261202180735.3591430-2-john@phrozen.org>
-References: <20261202180735.3591430-1-john@phrozen.org>
- <20261202180735.3591430-2-john@phrozen.org>
-Date: Thu, 03 Dec 2026 15:28:50 +0100
-Message-Id: <179630813091.127483.13240011966374833495.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179630512823.127483.10079849929146939787.b4-reply@b4>
 
-On 2026-12-02 19:07 +0100, John Crispin wrote:
-> The AN7589 SPI-NAND controller is the EN7581 one with DMA addresses
-> wider than 32 bits. Document its compatible as a fallback pair, like
-> the EN7523 one.
+On Thu, Dec 03, 2026 at 02:38:48PM +0100, Krzysztof Kozlowski wrote:
+> On 2026-12-02 19:46 +0530, Yadu M G wrote:
+> > Add device tree bindings for TLMM pin controller found in Qualcomm
+> > Seca SoC.
+> > 
+> > Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+> > ---
+> >  .../bindings/pinctrl/qcom,seca-tlmm.yaml      | 135 ++++++++++++++++++
+> >  1 file changed, 135 insertions(+)
+> >  create mode 100644 Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml
+> > 
+> > diff --git a/Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml b/Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml
+> > new file mode 100644
+> > index 000000000000..be683e31332b
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml
+> > @@ -0,0 +1,135 @@
+> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > +%YAML 1.2
+> > +---
+> > +$id: http://devicetree.org/schemas/pinctrl/qcom,seca-tlmm.yaml#
+> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > +
+> > +title: Qualcomm Technologies, Inc. Seca TLMM block
+> > +
+> > +maintainers:
+> > +  - Yadu M G <yadu.mg@oss.qualcomm.com>
+> > +
+> > +description:
+> > +  Top Level Mode Multiplexer pin controller in Qualcomm Seca SoC.
+> > +
+> > +allOf:
+> > +  - $ref: /schemas/pinctrl/qcom,tlmm-common.yaml#
+> > +
+> > +properties:
+> > +  compatible:
+> > +    const: qcom,seca-tlmm
 > 
-> Signed-off-by: John Crispin <john@phrozen.org>
-> ---
->  Documentation/devicetree/bindings/spi/airoha,en7581-snand.yaml | 1 +
->  1 file changed, 1 insertion(+)
+> I am even more confused now... I understood that other teams are working
+> on seca while you are working on secaau, but this above is seca.
+>
 
+Hi Krzysztof,
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+I'm in touch with Yadu, we'll drop the secaau name and switch to using
+'seca' exclusively.
 
-Best regards,
-Krzysztof
+Sorry for the noise.
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Thanks,
+Bartosz
