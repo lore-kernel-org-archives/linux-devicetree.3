@@ -1,85 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796310612;
-	b=ooVBdxciVI6r+oANDOelVveQ5cCQHjvTzN4Zb6Rc1DtsIgHF5QvHI88DZ5GWMBbPCWa9
-	 eGwi5msNCBrLF+GpsDTEiY/r//YnDOwjYeRpbw3mf7X0qoiJeKF5mEgI++J1gxenFgnGz
-	 /QWAUlkfY7ouBsjvAgcCF2wL59YwHNJMUma/v1qVwprlrsxOBaWO0acCLYUM+8+Xp1Det
-	 WLTRG/o/JCmJd4NplSPCPqZP+zK5lrV/qmlD3m7dnutk38gKyGXMV4szXzBcMw7FTt9bE
-	 MFEcn1hXjUspF/dbUcxsJXfl8cFYcnpkiXNQAClfzgILkLCxj2kyEhXHTRg9JTWEAmw==
+	b=lJa/f5qlHAMv1LRUCNf1eN0lJFo6djxsCPa2KSyBpEfcuyCTBKqw8UgRgriIQbX6juNB
+	 VgXK7ez1PRaF7RBIjzpaCq2Yn6jkJD2BkxkhiNeRXpmKS3vZfWP+9Zu/hecRCeRPPuA4H
+	 9ERTgr80hmAoTOVskk18C4q6BXgUoBtCuI1iS02offgV6y1IDurBuomtIYKfWo8NOWw+w
+	 6nFlbTQWjojEyfKepQCXTZ3kS8R0oQ4rB3VmmU8/H/JcYXDBwMHGw4/p8vPNeZWKaBFD7
+	 qQ3xaob+6FSUOFmtny5C7Arv73c+FCqzogpEezdBC9JR+uUyxCYl4KsPfePqFpoX+kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796310612;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=mW/60/CKZ2tKHEzY5VyqULOa3+5kBvzJ59XwJo+ZaV4=;
-	b=q+vp30bakLFmrNckfE+Ya6d6+E42LUqSIaNNE+WTIxYw9kXbJ1sDoSla6fnRPARNr9Qa
-	 bQBOxwEPFcFRYg6TWrnIRpdV5ypBe7ASNc1fX5Hhb0EWZYvcVgNrrUzCfGZsNKu1XZxqY
-	 h9xYj95CreOqHrI1R+kxMR8S5SB/tRLYdxNdj/3QcEkzCFTqu+v/a3sjhzEMWMKpfW8zg
-	 69k9iSP5D7lCdcLXnx9o6HyBk+3/7oCOA+3o0ZiwRMeDp/z2QE/9tlAOkz7r4e64nrqkl
-	 JQsPQcH2+zBE7Mh5SiD1kkBCmUXhAgC/GD3HHtmQ09KwfnL3su3LWia8k+hzPs3Enyw==
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=yB+Y+QKHGAvCEVrpt7TeJ96/bN6rCAbYdC/mhU2/7h4=;
+	b=X0SFs/tAISEe9Ttn4OB6z3Ta7/GFZIhgV7tNkOx23gQKDlmEv9xCROXcqyDWSaxBW7Lg
+	 CZ9flMWmmC/IJDJzTeCxcl2L+2RITL2eE9MaL9F7dcG23pktMO5y98A759m/pXg9ftpk+
+	 Kxu/AxilMm00VHW17GxV3EwWM0bX9PuTcuD+wgfel0yPajNuKbr0iPsb+KOVWHLs8GqvU
+	 pFKxtoa1+T/+5hvZfs5EEgJhy7XIwUj7OfGc9d4zRPGzlBZzz1QeSeGBOMFvvhx6qsHJu
+	 ajKMhy8zua/HBq9GvTRFcEtQo3pqaWSVkxWcJAL0OZig8v93BFN63PJsNmoNg0bUBMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=C0XcdrrG;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=XbutloOV;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C646C606A32D
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:10:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C646C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A487606A330;
+	Thu,  3 Dec 2026 15:10:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A487606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=C0XcdrrG
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c516a1623d0so1906541966b.2
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 07:10:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796310610; x=1796915410; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mW/60/CKZ2tKHEzY5VyqULOa3+5kBvzJ59XwJo+ZaV4=;
-        b=C0XcdrrGecs6RgiPQTR9+R0vYa+vml5/3tK/mnrHv6flv+Uskf+frpboGm/K0anSa4
-         CGMnGh8zGeKRCO/tYu/NwbmUVjrMEFVBF0ox2+wItfDzuhkG9uW0Gc9s0DuJCEoDgi8+
-         7Hi8zkDtenMq2kuPdViv8ybHLDALk/Q1H0trAG2JO+KWGWitRK5lilr2HPvopWyhLZwR
-         Xv+rwZ51C9Vv67Q2PfNVcdfxLGdcLzKbBlClCaQ/cton+FOEfINt4mtyyc6gYbam+Gqm
-         a4quleqUrcEH46i7MHe/9pQyvXzaFhHQYwDZpJeKONFTMNAJD/CBAxzuyHbF9Z02uIu2
-         Ni7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796310610; x=1796915410;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mW/60/CKZ2tKHEzY5VyqULOa3+5kBvzJ59XwJo+ZaV4=;
-        b=PgT4heiNHbsCWrw31BHUrRJDZZMrYZiWiJwq8S4YYu6/Uma2vSQj65dKRx6nsmnr2V
-         73XBU11MHw6a5hLUBXIo9bjhR1If9b7oxoqaViNL4JoP6rp9xpYk9xpkzjmRt1GkiJHn
-         kG1D8IIdd7/716OZiYrjXJzPDZx4vdCZLHefvLME/X00yN8QkNXLC3f4DoXYn5srZ9qV
-         WCxWg8aA9KLziAjUYE3+WUuUPZltwF3JpruiBDe/xmZAPYL4/dhpVS9dtNDKJmy6PyL5
-         35XTBEdB879rQBmVVMDwZHu0bko089YtO52qs/ZgZT64tiOKGxquysgrnbuB9nkKQENE
-         bhnw==
-X-Forwarded-Encrypted: i=1; AL+hErHjEcTnVAmvfnK2HzTHWtSdaVKKLSN4KKVNr8P4A2XA0IxPDuOWmJjPXLVSa+hSBxnA4xHTFxb0Xwrn@vger.kernel.org
-X-Gm-Message-State: APuU4Z9F7mqEMHYP5hVoo8VlMDPwj8qd95HkXWlFaTzDEYKhAKAhOT3O
-	mAZDIt6ZbuB4Z5uPS+GzVuuTHNpwGTFkcEkqynloX+8o96K7zxzzdNsjyga7D8+Lozc=
-X-Gm-Gg: AZFdTZcsEkDmD2OppgAis9np/d10TNyesETSYB4KvFe05VZJFsnLmveiNXyIIkCj+Zy
-	X4e7MslDbxLa0vnHOQ3enQrfBepYbRqKa7HFxa1qAZqWMxYL7LFS6OhE4XfqZd0cFqXrigqyI/8
-	3qdd966KB5qeSMCSSM/U7Dchoj9QV988RzevrJ6c4zkc5pM9JCMAIT/isVRjrjeunkctOOHLd89
-	S9OLBGPQkJNP4/zgaQrTlaFHlWIHH/2gmUIgWrs8GXACMQDRaCo4U7eptpKQbCegspHGOFvErZX
-	qxdpLl1BMZZ25/M5eIlJfPpeOOsEUEJw4jnXE7zXA7tKpZID6d+kGWtfTjvoroTIGcaTIebmpm1
-	TSFdOoNScNJ4Dy6SB5De9hJohrLrALuLIZaj276cgs0ANHNj0yQb9aM/BD5jT0Z4eitNPpOs8qY
-	WgSlNHgAV4MysWjb1tbXcpoDoe9B6mOQBBalHIb9CWMXdy4zi4g6yaY33VDzxpcx1X0t0Z10rzV
-	L9rw8L0M6AGKMlleii0DE8WMYjkS9KNFLcj7V4vEsfajTn7UrcLD+JGecNDE2Qdi2N2XYzeNWiq
-	KERF6P8hC7Nw4l3yhLeUY6u4IM12OyR7vqcEGVWV3lGz5a9EBNexMJVfUZUrlVc9SzS48g==
-X-Received: by 2002:a17:906:115a:b0:c3e:ee86:d2c with SMTP id a640c23a62f3a-c513a866684mr3062993466b.27.1796310610250;
-        Thu, 03 Dec 2026 07:10:10 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef91efsm839554466b.14.2026.12.03.07.10.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:10:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=XbutloOV
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 2F93BC0009F;
+	Thu,  3 Dec 2026 15:10:22 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B6156604ED;
+	Thu,  3 Dec 2026 15:10:10 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2877311EA18B7;
+	Thu, 03 Dec 2026 16:10:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796310605; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=yB+Y+QKHGAvCEVrpt7TeJ96/bN6rCAbYdC/mhU2/7h4=;
+	b=XbutloOVRgo17Wuyf2Nm0bpUrVukMh/Q2Ztwt7K0ERro7qfrZXkZQSPOE3dSzkBfbeqTx2
+	qPk+Qvs+awzu9Cf5H75XyD8awIethtlm0AD4+6aVI3OjtOa+u3HRxzUijQ8nMMo8GoTf2b
+	5sJeE8jH63l42VU8SlwdyR+ZINxotb4m8XIMqWORN6+qLXKHsoiylscQu6mmuMtoilaoFI
+	M1w1z+fZVAnFOOBihxBffpHlOaPsItelfKEM4URSPTmimkiV+CKTdzGWHkLkyfYIxHjgZI
+	ypGilntbXRS24l3QrSea4Yn9qRJ1mtBG5YYaiHEJs9+cg4uxwqDiHaJqCRLKaA==
+From: Gregory CLEMENT <gregory.clement@bootlin.com>
+Date: Thu, 03 Dec 2026 16:09:46 +0100
+Subject: [PATCH v6 2/5] irqchip: irq-eyeq5-msi: add EyeQ5 PCIe MSI
+ controller driver
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,73 +66,538 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH RFC RFT v3 07/13] clk: meson: gxbb: Model the PLL
- pre-divider as a divider clock
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Jian Hu <jian.hu@amlogic.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-clk@vger.kernel.org, 
- linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
- robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, 
- Jerome Brunet <jbrunet@baylibre.com>
-In-Reply-To: <77c5295f-f5f9-4b43-b4ab-265300d0897a@amlogic.com>
-References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
- <20261201-meson_refactor_n-v3-7-f85a4460fd80@amlogic.com>
- <sashiko-outbox-242942@kernel.org>
- <77c5295f-f5f9-4b43-b4ab-265300d0897a@amlogic.com>
-Date: Thu, 03 Dec 2026 16:10:08 +0100
-Message-Id: <179631060852.3767986.14591587256472203348.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1631; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=axFR7zdkciRRa1Ocm0N02zwQSIR694+00B+fL7uNq3Q=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCbQFVf/4dCJHj/vRzx7crMXneUsyP0oPX6AhkVyy+c
- /J+UvG1jlIWBjEuBlkxRZYa7mrxd5JaX2ZN17kNM4eVCWQIAxenAEwkK5CR4VnrX/3uuPSZwa7/
- N7gbeV6yLIx+UZ07qUlVKPb1Vc11HQz/gzbdN9v7802Ntk6nMEcXg+qkh49zViZFJW7jz7tXwr6
- LGQA=
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+Message-Id: <20261203-eyeq5_msi-v6-2-8ffe74494bd2@bootlin.com>
+References: <20261203-eyeq5_msi-v6-0-8ffe74494bd2@bootlin.com>
+In-Reply-To: <20261203-eyeq5_msi-v6-0-8ffe74494bd2@bootlin.com>
+To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, Gregory CLEMENT <gregory.clement@bootlin.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 2026-12-02 17:19:31+08:00, Jian Hu wrote:
-> On 12/1/2026 5:16 PM, sashiko-bot@kernel.org wrote:
-> 
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issues to consider:
-> > - [High] clk: meson: gxbb: accidental revert of gxbb_cts_encp_sel mux
-> >    shift to 20
-> > - [Medium] clk: meson: gxbb: missing zero-divisor flag on gxbb and gxl
-> >    hdmi_prediv
-> > --
-> >
-> > commit 3ea24038e4185d59261a086515637e35e0fcb1ea
-> > Author: Jian Hu <jian.hu@amlogic.com>
-> >
-> > clk: meson: gxbb: Model the PLL pre-divider as a divider clock
-> >
-> > This commit models the GXBB and GXL PLL pre-dividers as separate divider
-> > clocks parenting the DCOs and replaces the GP0 PLL parameter tables with
-> > multiplier ranges.
-> >
-> > [ ... ]
-> > [ ... ]
-> > [Severity: Medium]
-> > Should gxbb_hdmi_prediv and gxl_hdmi_prediv also set
-> > CLK_DIVIDER_INVALID_ZERO?
-> >
-> > Previously, meson_clk_pll_recalc_rate() returned 0 when the pre-divider n
-> > field read 0.  With only CLK_DIVIDER_ONE_BASED, if HHI_HDMI_PLL_CNTL[13:9]
-> > is 0 at boot before the display driver initializes the HDMI PLL,
-> > divider_recalc_rate() triggers a WARN() during clock registration and
-> > returns the parent rate instead of 0 Hz.
-> 
-> Unlike G12A, the HDMI PLL on GXL and GXBB is pre-initialized by firmware.
-> The divider register reads back as 1 rather than 0 at clock registration 
-> time,
-> so we do not need `CLK_DIVIDER_INVALID_ZERO` and no WARN will be triggered.
-> 
-> 
-> I will add comment for hdmi_prediv in v3.
+Each EyeQ5 PCIe port has its own MSI controller. The controller snoops the
+MSI write TLPs that the port receives. It raises an interrupt when a write
+targets the doorbell window. A port supports a maximum of 4 MSI vectors.
 
-I think it is safer to follow sashiko advice on this
+The driver supports two roles, selected by the GCSR mode. In root complex
+mode, it registers a PCI MSI parent. In endpoint mode, it registers a
+platform MSI parent. The driver chains the snooper domain to one GIC
+interrupt.
+
+Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
+---
+ drivers/irqchip/Kconfig         |   5 +
+ drivers/irqchip/Makefile        |   1 +
+ drivers/irqchip/irq-eyeq5-msi.c | 465 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 471 insertions(+)
+
+diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
+index 90daedb7554ae..5d5a2e31d5eab 100644
+--- a/drivers/irqchip/Kconfig
++++ b/drivers/irqchip/Kconfig
+@@ -827,6 +827,11 @@ config APPLE_AIC
+ 	  Support for the Apple Interrupt Controller found on Apple Silicon SoCs,
+ 	  such as the M1.
+ 
++config EYEQ5_MSI
++	bool
++	select IRQ_DOMAIN
++	select IRQ_MSI_LIB
++
+ config MCHP_EIC
+ 	bool "Microchip External Interrupt Controller"
+ 	depends on ARCH_AT91 || COMPILE_TEST
+diff --git a/drivers/irqchip/Makefile b/drivers/irqchip/Makefile
+index eb539d41251e2..4b96194e70b72 100644
+--- a/drivers/irqchip/Makefile
++++ b/drivers/irqchip/Makefile
+@@ -132,6 +132,7 @@ obj-$(CONFIG_MACH_REALTEK_RTL)		+= irq-realtek-rtl.o
+ obj-$(CONFIG_WPCM450_AIC)		+= irq-wpcm450-aic.o
+ obj-$(CONFIG_IRQ_IDT3243X)		+= irq-idt3243x.o
+ obj-$(CONFIG_APPLE_AIC)			+= irq-apple-aic.o
++obj-$(CONFIG_EYEQ5_MSI)			+= irq-eyeq5-msi.o
+ obj-$(CONFIG_MCHP_EIC)			+= irq-mchp-eic.o
+ obj-$(CONFIG_SOPHGO_SG2042_MSI)		+= irq-sg2042-msi.o
+ obj-$(CONFIG_SUNPLUS_SP7021_INTC)	+= irq-sp7021-intc.o
+diff --git a/drivers/irqchip/irq-eyeq5-msi.c b/drivers/irqchip/irq-eyeq5-msi.c
+new file mode 100644
+index 0000000000000..3d50f13d7c9dd
+--- /dev/null
++++ b/drivers/irqchip/irq-eyeq5-msi.c
+@@ -0,0 +1,465 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Mobileye EyeQ5 MSI interrupt controller
++ *
++ * Copyright Mobileye (2026)
++ */
++
++#define pr_fmt(fmt) "eyeq5-msi: " fmt
++
++#include <linux/bitfield.h>
++#include <linux/bitmap.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/irq.h>
++#include <linux/irqchip.h>
++#include <linux/irqchip/chained_irq.h>
++#include <linux/irqchip/irq-msi-lib.h>
++#include <linux/irqdomain.h>
++#include <linux/msi.h>
++#include <linux/of_address.h>
++#include <linux/of_irq.h>
++#include <linux/slab.h>
++#include <linux/spinlock.h>
++
++/*
++ * The snooper decodes the vector number from TLP address bits [4:3], so a
++ * port can serve at most 4 vectors.
++ */
++#define EYEQ_MSI_MAX_VECTORS		4
++
++/*
++ * Vector n is raised by a write to the doorbell base + n * 8.
++ */
++#define EYEQ_MSI_VECTOR_STRIDE		8
++
++/*
++ * Maximum number of loops in the ISR: each vector may be handled twice, then
++ * we stop. A device that keeps setting a vector that is still active must not
++ * hold the CPU in the ISR. The level-triggered parent IRQ calls the handler
++ * again for any status bits still pending.
++ */
++#define EYEQ_MSI_MAX_DRAIN		(EYEQ_MSI_MAX_VECTORS * 2)
++
++#define GCSR_CONFIG			0x00
++#define GCSR_CONFIG_RC			BIT(0)
++
++#define GCSR_IRQSTATUS			0x0a
++#define GCSR_IRQSTATUS_MASK		GENMASK(15, 12)
++
++#define GCSR_IRQMASK			0x0c
++#define GCSR_IRQMASK_MASK		GENMASK(15, 12)
++
++#define MSI_BASE_LO			0x00
++#define MSI_BASE_HI			0x02
++
++#define MSI_CTRL			0x04
++#define MSI_CTRL_EN_OVERRIDE		BIT(15)
++#define MSI_CTRL_BAR_MATCH_MODE		BIT(10)
++#define MSI_CTRL_BAR_COMPARE		GENMASK(9, 7)
++
++#define VECTOR_ADDR_LO			GENMASK_ULL(20, 5)
++#define VECTOR_ADDR_HI			GENMASK_ULL(36, 21)
++
++struct eyeq_msi {
++	raw_spinlock_t			lock;
++	struct irq_domain		*msi_domain;
++	DECLARE_BITMAP(used, EYEQ_MSI_MAX_VECTORS);
++
++	void __iomem			*gcsr_base;
++	void __iomem			*msi_base;
++
++	phys_addr_t			vector_phys;
++
++	u16				mask_cache;
++
++	int				irq;
++};
++
++static void __eyeq_msi_mask_irq(struct eyeq_msi *msi, unsigned int bit)
++{
++	u16 value;
++
++	lockdep_assert_held(&msi->lock);
++
++	value = READ_ONCE(msi->mask_cache);
++	value &= ~FIELD_PREP(GCSR_IRQMASK_MASK, BIT(bit));
++	WRITE_ONCE(msi->mask_cache, value);
++	writew(value, msi->gcsr_base + GCSR_IRQMASK);
++}
++
++static void __eyeq_msi_unmask_irq(struct eyeq_msi *msi, unsigned int bit)
++{
++	u16 value;
++
++	lockdep_assert_held(&msi->lock);
++
++	value = READ_ONCE(msi->mask_cache);
++	value |= FIELD_PREP(GCSR_IRQMASK_MASK, BIT(bit));
++	WRITE_ONCE(msi->mask_cache, value);
++	writew(value, msi->gcsr_base + GCSR_IRQMASK);
++}
++
++static void __eyeq_msi_ack_irq(struct eyeq_msi *msi, unsigned int bit)
++{
++	lockdep_assert_held(&msi->lock);
++
++	/* Write-one-to-clear the status bit. */
++	writew(FIELD_PREP(GCSR_IRQSTATUS_MASK, BIT(bit)),
++	       msi->gcsr_base + GCSR_IRQSTATUS);
++}
++
++static void eyeq_msi_mask_irq(struct irq_data *data)
++{
++	struct eyeq_msi *msi = irq_data_get_irq_chip_data(data);
++
++	guard(raw_spinlock)(&msi->lock);
++	__eyeq_msi_mask_irq(msi, data->hwirq);
++}
++
++static void eyeq_msi_unmask_irq(struct irq_data *data)
++{
++	struct eyeq_msi *msi = irq_data_get_irq_chip_data(data);
++
++	guard(raw_spinlock)(&msi->lock);
++	__eyeq_msi_unmask_irq(msi, data->hwirq);
++}
++
++static void eyeq_msi_compose_msg(struct irq_data *data, struct msi_msg *msg)
++{
++	struct eyeq_msi *msi = irq_data_get_irq_chip_data(data);
++	phys_addr_t address;
++
++	memset(msg, 0, sizeof(*msg));
++
++	address = msi->vector_phys + data->hwirq * EYEQ_MSI_VECTOR_STRIDE;
++
++	msg->address_lo = lower_32_bits(address);
++	msg->address_hi = upper_32_bits(address);
++	msg->data = data->hwirq;
++}
++
++/*
++ * Runs under desc->lock, which serializes with irq_disable(). Leave the
++ * status bit latched while disabled so unmask retriggers it.
++ */
++static void eyeq_msi_ack_irq(struct irq_data *data)
++{
++	struct eyeq_msi *msi = irq_data_get_irq_chip_data(data);
++
++	if (irqd_irq_disabled(data))
++		return;
++
++	guard(raw_spinlock)(&msi->lock);
++	__eyeq_msi_ack_irq(msi, data->hwirq);
++}
++
++static struct irq_chip eyeq_msi_irq_chip = {
++	.name			= "EyeQ5-MSI",
++	.irq_mask		= eyeq_msi_mask_irq,
++	.irq_unmask		= eyeq_msi_unmask_irq,
++	.irq_ack		= eyeq_msi_ack_irq,
++	.irq_compose_msi_msg	= eyeq_msi_compose_msg,
++#ifdef CONFIG_SMP
++	.irq_set_affinity	= irq_chip_redirect_set_affinity,
++#endif
++};
++
++static void eyeq_msi_isr(struct irq_desc *desc)
++{
++	struct irq_chip *parent_chip = irq_desc_get_chip(desc);
++	struct eyeq_msi *msi = irq_desc_get_handler_data(desc);
++	void __iomem *status_reg = msi->gcsr_base + GCSR_IRQSTATUS;
++
++	guard_chained_irq(parent_chip, desc);
++
++	for (int i = 0; i < EYEQ_MSI_MAX_DRAIN; i++) {
++		unsigned long mask, pending;
++		unsigned int bit;
++
++		pending = FIELD_GET(GCSR_IRQSTATUS_MASK, readw(status_reg));
++		if (!pending)
++			break;
++
++		/*
++		 * Masked vectors stay latched so that unmask re-asserts the
++		 * parent interrupt.
++		 */
++		mask = FIELD_GET(GCSR_IRQMASK_MASK, READ_ONCE(msi->mask_cache));
++		pending &= mask;
++		if (!pending)
++			break;
++
++		for_each_set_bit(bit, &pending, EYEQ_MSI_MAX_VECTORS) {
++			if (generic_handle_demux_domain_irq(msi->msi_domain, bit))
++				continue;
++
++			/* Silence an interrupt for an unmapped vector. */
++			guard(raw_spinlock)(&msi->lock);
++			__eyeq_msi_mask_irq(msi, bit);
++			__eyeq_msi_ack_irq(msi, bit);
++		}
++	}
++}
++
++static int eyeq_msi_domain_alloc(struct irq_domain *domain, unsigned int virq,
++				 unsigned int nr_irqs, void *args)
++{
++	struct eyeq_msi *msi = domain->host_data;
++	unsigned long bit;
++
++	if (WARN_ON_ONCE(nr_irqs != 1))
++		return -EINVAL;
++
++	scoped_guard(raw_spinlock_irqsave, &msi->lock) {
++		bit = find_first_zero_bit(msi->used, EYEQ_MSI_MAX_VECTORS);
++		if (bit >= EYEQ_MSI_MAX_VECTORS)
++			return -ENOSPC;
++
++		set_bit(bit, msi->used);
++
++		/*
++		 * Drop a stale latch left by a previous owner so the new
++		 * owner does not receive a spurious MSI on unmask.
++		 */
++		__eyeq_msi_ack_irq(msi, bit);
++	}
++
++	irq_domain_set_info(domain, virq, bit, &eyeq_msi_irq_chip, msi,
++			    handle_edge_irq, NULL, NULL);
++
++	/* Mask on the first disabled edge; the state-aware ack keeps it latched. */
++	irq_set_status_flags(virq, IRQ_DISABLE_UNLAZY);
++
++	return 0;
++}
++
++static void eyeq_msi_domain_free(struct irq_domain *domain, unsigned int virq,
++				 unsigned int nr_irqs)
++{
++	struct irq_data *data = irq_domain_get_irq_data(domain, virq);
++	irq_hw_number_t hwirq;
++	struct eyeq_msi *msi;
++
++	if (WARN_ON_ONCE(nr_irqs != 1))
++		return;
++
++	if (WARN_ON_ONCE(!data))
++		return;
++
++	msi = irq_data_get_irq_chip_data(data);
++	hwirq = data->hwirq;
++
++	guard(raw_spinlock_irqsave)(&msi->lock);
++
++	if (!test_and_clear_bit(hwirq, msi->used)) {
++		pr_warn("attempt to free unused hwirq %lu\n", (unsigned long)hwirq);
++		return;
++	}
++
++	__eyeq_msi_mask_irq(msi, hwirq);
++	__eyeq_msi_ack_irq(msi, hwirq);
++}
++
++/*
++ * The same callbacks serve the PCI MSI parent (root complex mode) and the
++ * platform MSI parent (endpoint mode).
++ */
++static const struct irq_domain_ops eyeq_msi_domain_ops = {
++	.alloc	= eyeq_msi_domain_alloc,
++	.free	= eyeq_msi_domain_free,
++	.select	= msi_lib_irq_domain_select,
++};
++
++#define EYEQ_MSI_FLAGS_REQUIRED		(MSI_FLAG_USE_DEF_DOM_OPS |	\
++					 MSI_FLAG_USE_DEF_CHIP_OPS |	\
++					 MSI_FLAG_PCI_MSI_MASK_PARENT)
++
++#define EYEQ_MSI_FLAGS_SUPPORTED		(MSI_FLAG_PCI_MSIX |		\
++					 MSI_GENERIC_FLAGS_MASK)
++
++static const struct msi_parent_ops eyeq_msi_parent_ops = {
++	.required_flags		= EYEQ_MSI_FLAGS_REQUIRED,
++	.supported_flags	= EYEQ_MSI_FLAGS_SUPPORTED,
++	.chip_flags		= MSI_CHIP_FLAG_SET_ACK,
++	.bus_select_token	= DOMAIN_BUS_NEXUS,
++	.bus_select_mask	= MATCH_PCI_MSI,
++	.prefix			= "EYEQ-",
++	.init_dev_msi_info	= msi_lib_init_dev_msi_info,
++};
++
++/*
++ * In endpoint mode the snooper is a platform MSI controller: the host writes
++ * the doorbell and the snooper raises a local interrupt. Expose it as a
++ * platform MSI parent so endpoint functions can allocate doorbells.
++ */
++static const struct msi_parent_ops eyeq_msi_platform_parent_ops = {
++	.required_flags		= EYEQ_MSI_FLAGS_REQUIRED,
++	.supported_flags	= EYEQ_MSI_FLAGS_SUPPORTED,
++	.chip_flags		= MSI_CHIP_FLAG_SET_ACK,
++	.bus_select_token	= DOMAIN_BUS_NEXUS,
++	.bus_select_mask	= MATCH_PLATFORM_MSI,
++	.prefix			= "EYEQ-P-",
++	.init_dev_msi_info	= msi_lib_init_dev_msi_info,
++};
++
++static int eyeq_msi_create_domain(struct eyeq_msi *msi, struct device_node *node, bool is_rc)
++{
++	const struct msi_parent_ops *parent_ops = is_rc ?
++		&eyeq_msi_parent_ops : &eyeq_msi_platform_parent_ops;
++	struct irq_domain_info info = {
++		.fwnode		= of_fwnode_handle(node),
++		.ops		= &eyeq_msi_domain_ops,
++		.host_data	= msi,
++		.size		= EYEQ_MSI_MAX_VECTORS,
++		/*
++		 * The composed doorbell address does not depend on affinity,
++		 * as required by platform MSI doorbell consumers.
++		 */
++		.domain_flags	= is_rc ? 0 : IRQ_DOMAIN_FLAG_MSI_IMMUTABLE,
++	};
++
++	msi->msi_domain = msi_create_parent_irq_domain(&info, parent_ops);
++	if (!msi->msi_domain)
++		return -ENOMEM;
++
++	return 0;
++}
++
++static int eyeq_msi_parse_vector_region(struct eyeq_msi *msi, struct device_node *node)
++{
++	struct device_node *memory_node;
++	struct resource resource;
++	int ret;
++
++	memory_node = of_parse_phandle(node, "memory-region", 0);
++	if (!memory_node) {
++		pr_err("missing memory-region property\n");
++		return -EINVAL;
++	}
++
++	ret = of_address_to_resource(memory_node, 0, &resource);
++	of_node_put(memory_node);
++
++	if (ret) {
++		pr_err("failed to parse MSI vector memory region: %d\n", ret);
++		return ret;
++	}
++
++	msi->vector_phys = resource.start;
++
++	return 0;
++}
++
++static void eyeq_msi_program_hardware(struct eyeq_msi *msi, bool is_rc)
++{
++	u16 control, value;
++	u32 match_bar;
++
++	guard(raw_spinlock_irqsave)(&msi->lock);
++	value = readw(msi->gcsr_base + GCSR_IRQMASK);
++	value &= ~GCSR_IRQMASK_MASK;
++	WRITE_ONCE(msi->mask_cache, value);
++	writew(value, msi->gcsr_base + GCSR_IRQMASK);
++	writew(GCSR_IRQSTATUS_MASK, msi->gcsr_base + GCSR_IRQSTATUS);
++
++	/*
++	 * The register holds address bits 5..36.
++	 */
++	writew(FIELD_GET(VECTOR_ADDR_LO, msi->vector_phys), msi->msi_base + MSI_BASE_LO);
++
++	writew(FIELD_GET(VECTOR_ADDR_HI, msi->vector_phys), msi->msi_base + MSI_BASE_HI);
++
++	/*
++	 * RC mode uses BAR 2 as the no-translation BAR, endpoint mode uses
++	 * BAR 3 as the MSI BAR.
++	 */
++	match_bar = is_rc ? 2 : 3;
++
++	/*
++	 * MSI_ADDR_MASK is left to zero: the vector region only differs from
++	 * its base on address bits [4:3], which hardware excludes from the
++	 * comparison since they hold the vector number.
++	 */
++	control = MSI_CTRL_EN_OVERRIDE | MSI_CTRL_BAR_MATCH_MODE |
++		FIELD_PREP(MSI_CTRL_BAR_COMPARE, match_bar);
++
++	writew(control, msi->msi_base + MSI_CTRL);
++}
++
++static int eyeq_msi_probe(struct platform_device *pdev, struct device_node *parent)
++{
++	struct device_node *node = pdev->dev.of_node;
++	struct eyeq_msi *msi;
++	bool is_rc;
++	int ret;
++
++	msi = devm_kzalloc(&pdev->dev, sizeof(*msi), GFP_KERNEL);
++	if (!msi)
++		return -ENOMEM;
++
++	raw_spin_lock_init(&msi->lock);
++	bitmap_zero(msi->used, EYEQ_MSI_MAX_VECTORS);
++	msi->irq = -1;
++
++	msi->gcsr_base = of_iomap(node, 0);
++	if (!msi->gcsr_base) {
++		pr_err("failed to map GCSR registers\n");
++		return -ENOMEM;
++	}
++
++	msi->msi_base = of_iomap(node, 1);
++	if (!msi->msi_base) {
++		pr_err("failed to map MSI registers\n");
++		ret = -ENOMEM;
++		goto err_unmap_gcsr;
++	}
++
++	ret = eyeq_msi_parse_vector_region(msi, node);
++	if (ret)
++		goto err_unmap_msi;
++
++	msi->irq = of_irq_get(node, 0);
++	if (msi->irq <= 0) {
++		ret = msi->irq ?: -EINVAL;
++		pr_err("failed to obtain parent IRQ: %d\n", ret);
++		goto err_unmap_msi;
++	}
++
++	is_rc = FIELD_GET(GCSR_CONFIG_RC, readw(msi->gcsr_base + GCSR_CONFIG));
++
++	eyeq_msi_program_hardware(msi, is_rc);
++
++	ret = eyeq_msi_create_domain(msi, node, is_rc);
++	if (ret) {
++		pr_err("failed to create IRQ domain: %d\n", ret);
++		goto err_dispose_irq;
++	}
++
++	/*
++	 * Install the chained handler only once the domain and hardware are
++	 * ready, otherwise an interrupt could arrive unhandled.
++	 */
++	irq_set_chained_handler_and_data(msi->irq, eyeq_msi_isr, msi);
++
++	pr_info("%s: initialized in %s mode with %u vectors, parent IRQ %d\n",
++		of_node_full_name(node), is_rc ? "root-complex" : "endpoint",
++		EYEQ_MSI_MAX_VECTORS, msi->irq);
++
++	return 0;
++
++err_dispose_irq:
++	irq_dispose_mapping(msi->irq);
++
++err_unmap_msi:
++	iounmap(msi->msi_base);
++
++err_unmap_gcsr:
++	iounmap(msi->gcsr_base);
++
++	return ret;
++}
++
++IRQCHIP_PLATFORM_DRIVER_BEGIN(eyeq5_msi)
++IRQCHIP_MATCH("mobileye,eyeq5-msi", eyeq_msi_probe)
++IRQCHIP_PLATFORM_DRIVER_END(eyeq5_msi)
 
 -- 
-Jerome
+2.53.0
 
