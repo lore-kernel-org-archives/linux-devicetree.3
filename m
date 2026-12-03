@@ -1,58 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305061;
-	b=zoyGhGR0z40GtpOprvgY35Vwk4OL6sUHdDNKAh5vaJkPvj29xkt81TA27dH1hPnDC7YS
-	 lLbK7rGGCF43ddhM+XXRtbHaKF60T97u5iRQ1R80CuTziHK5Rvt9+G8WiCJRnBDn1lbRB
-	 kXBEIrFymiRMDD/XcgpoHGcHa3U/oh5+HtZPEvU8E5LSOhqUcAIl40YL+joudISusNUqb
-	 g/K3qCpHmQzouwPz11fbbbAixt8FHrdnUsl0yIYO1m4SzIGcXzwFPUE3peuyVcawic/Cp
-	 ornTRqkT43XJHtpY9rxy0zAq+RHQxh3PpFJ/NIkPkLdIKusiq7FnQtfX5mJBUngfWDA==
+	t=1796305063;
+	b=mfQeF2x2Ncnlo3Jxab2hFYVbJuWPxfFbskYtJO1pjxOR2SLXuHgwjoWAosUFaXR6ytHN
+	 4zw9ge08K1ZXwLYxEZ0k62AAUs+N7RjTxKVisuWg01wIjQ+bkHIRTCox2YHdFfR6zcV/P
+	 8bdRf7YytVhDHw7dPpu98yH3Vo/J3KOH29yhRzrRzE8wumnn+6GP+Wldnf9OehBhUSxfB
+	 X3zmLtZuASFzMbCnonhqloaqsbmTPiGYvSFhwYgGrloH3eVTT4LWu/VuPOOT0bFPDb3cA
+	 wmttqzr84rkIXViiAZXwvqdDO417zIljEd17fO3RtSNkIxME4J1zBKTTV2k1BxhSQUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305061;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=FyDDj0WcOy7t3SDmk/aGpsiz8mwqqX/pFoSiNtAZo5I=;
-	b=v4Ql/bj1yPxhF9sBt/CD/qgdcFDdQJPFMQLhAkceQKm6dE6/J+pK2Q5XhQnEZIZvU9js
-	 /ROm45AHexpHbMD3WGQRLaCfIdw2w9PuIuwtObblvBOzRB4Jusl3WF1lcwrb2Qm02PE8m
-	 IAY4R5NF8b8Y9maLpqqtRp8z6Bp6lw3JfMrcGcVO9bFK8vXacZuEdJypp/SboXdwAdnxE
-	 gi6aOmxby+cNo655npyPKeOaXVlBgCEhg7m8F47PTckAemvv5l7k8g02SzCXQuZKzNo5t
-	 HrgEOO1P3EcFtnJEATsLO3TLsIN3eeKCwny/CG4URfaUN9a+dUv0wkqbdaYo0bb0hHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305063;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=MQujFapfrrCNHvpMbL5vlD+SWm3Ww5QpUgLEyA66G1c=;
+	b=0SWHssSzgEdNHzPcPXpZW/Le1P0pGX5arTwQQV1FXLOyivwT0W2s/9irqbBml2uQ0IZ9
+	 2lPvKEo8smnLnhOfL27oPBcCp79HMPEhDP3P2nP/F5W/JHl+3kA4bBPtsGsT1d8DXuigb
+	 l4d2WpTw9aLlso/a65AGhevMHep0REAshWbMTxBW7i7ZAFsuXJffRpR843R0Vp0Tmt41I
+	 16q+ycTcQJifmCQxFWbmnvGYCBEndGLGI5jzemxxBJ/SURWtCzubCdkA2gZb1pRXykxFL
+	 NS80ygh3dSrTocuz6gyNJJ4KNUgWLRX0fUbec1U9ZOUB+BFfcPX0K8nAt91UOfxyWqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=fD7+qNJV;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cd+BaNjG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC1F606A337;
-	Thu,  3 Dec 2026 13:37:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FC1F606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4996606A33C;
+	Thu,  3 Dec 2026 13:37:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=fD7+qNJV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796305059;
-	bh=f7W8klFZxt7KhBJ/NwrdvrMswey4xOKkSS4dsSGE2aY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=fD7+qNJVQlD6c3UMRdUds3j7lJ3PgnD89qN/kaHvFE2jFqbIVjQSsIXvs0EET2nMV
-	 FiWkGeedViDzPtrdzGctrYkKVe2H96IBnelgXHoNpML/qZtRPYdCQWWn2vItwZCplj
-	 F41a+cu3H3tEtUxK+lBoeFEqhay9+zCHLZskJ9CiIQ7kSunCrtYmCIjFdxpteytbSp
-	 83Fmcx8KWOkNp9sbKY4FCSz6EfOXJqqf5K6rj+J6y1Us4YXTC7r/J50IxcgvmCQp6I
-	 Qyu0fn9+1xI3hK2WanyWVdazTNvOAa9enBAjnj/VcQgZmsp4ICeD8sttNtgLY0BS1x
-	 DRIxOgORyhmvA==
-Received: from yukiji.home (unknown [100.64.0.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: laeyraud)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 04B9317E0CE6;
-	Thu, 03 Dec 2026 14:37:38 +0100 (CET)
-From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-Date: Thu, 03 Dec 2026 14:37:25 +0100
-Subject: [PATCH v2 2/3] usb: mtu3: add MT8189 remote wakeup support
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cd+BaNjG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACF121F00898;
+	Thu,  3 Dec 2026 13:37:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796305062;
+	bh=MQujFapfrrCNHvpMbL5vlD+SWm3Ww5QpUgLEyA66G1c=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Cd+BaNjGCHoCC2GQ4D+9/76C8IK1aLju9IO14ztwsY8r4PWsvgCiOl3yzWp57I0AW
+	 7r9zvW+enMNs6J1eiDIrHYk12zWdgqLUGoc338zqVyQ52BIwiNrhXMupJ3NXsMxsEf
+	 03l4Sin6iSxOlI0Kb6XPbZpJmFck8Y9/seQ/iAWqEks6kR/6fEdzNktYPQPGAlYwx/
+	 U1ftdv6FpJLK/eB/OtPtygltI2MuCHspnaD7OmL8fcNIWGf0pY+keqpRVA5O5yj264
+	 9BSpATQAb4gj4GAXbIe1b6UJnj6mDnE8hjmN3nKpj39Po/l7pttCbwu5VXP3v+6B6I
+	 plSiUbwluaEgw==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,73 +51,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-mt8189-add-usb-support-v2-2-9021c5fe2acc@collabora.com>
-References: <20261203-mt8189-add-usb-support-v2-0-9021c5fe2acc@collabora.com>
-In-Reply-To: <20261203-mt8189-add-usb-support-v2-0-9021c5fe2acc@collabora.com>
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Subject: Re: [PATCH v2] spi: dt-bindings: qcom,sa8255p-geni-spi: Add
+ compatible for Seca
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yadu M G <yadu.mg@oss.qualcomm.com>
+Cc: Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Mathias Nyman <mathias.nyman@intel.com>
-Cc: kernel@collabora.com, linux-usb@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305057; l=1343;
- i=louisalexis.eyraud@collabora.com; s=20250113; h=from:subject:message-id;
- bh=f7W8klFZxt7KhBJ/NwrdvrMswey4xOKkSS4dsSGE2aY=;
- b=RcLuxPMMiu0EcvcEsJ25jP5+CylCIFBNDrseVsQimJzcAF6BlUOEWWsVyiAnWuucfIQXp4qzW
- K3k6Jj5SauYC2aoqzgl70l5c9UnTnDhcFwtNpFxJc3cX7IP4uYQSHzN
-X-Developer-Key: i=louisalexis.eyraud@collabora.com; a=ed25519;
- pk=CHFBDB2Kqh4EHc6JIqFn69GhxJJAzc0Zr4e8QxtumuM=
+ Praveen Talari <praveen.talari@oss.qualcomm.com>, 
+ linux-arm-msm@vger.kernel.org, linux-spi@vger.kernel.org, 
+ devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <6cb645210eab77f0e8e3a0132088d154f3f63e01.1796217152.git.yadu.mg@oss.qualcomm.com>
+References: <6cb645210eab77f0e8e3a0132088d154f3f63e01.1796217152.git.yadu.mg@oss.qualcomm.com>
+Date: Thu, 03 Dec 2026 14:37:38 +0100
+Message-Id: <179630505887.127483.1225454092414687544.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-Add specific register definitions and handling to support
-remote wakeup for the MT8189 SoC.
+On 2026-12-02 18:42 +0530, Yadu M G wrote:
+> Document QUP GENI SPI controller on Qualcomm Seca SoC which is
+> compatible with the SA8255P controller.
+> 
+> On the Seca automotive (SecaAU) variant this controller is managed by
+> firmware over SCMI, so it uses the qcom,secaau- prefix. Blocks managed
+> by Linux on Seca use the qcom,seca- prefix.
+> 
+> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+> ---
+> Seca is a Qualcomm automotive SoC.
+> 
+> The Seca SoC device tree using this compatible will be posted
+> separately, once the bindings are in place.
 
-Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
----
- drivers/usb/mtu3/mtu3_host.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Same question, why?
 
-diff --git a/drivers/usb/mtu3/mtu3_host.c b/drivers/usb/mtu3/mtu3_host.c
-index 8138b3f3096a..e7ab0fe81b73 100644
---- a/drivers/usb/mtu3/mtu3_host.c
-+++ b/drivers/usb/mtu3/mtu3_host.c
-@@ -30,6 +30,10 @@
- #define WC0_IS_P	BIT(12)	/* polarity */
- #define WC0_IS_EN	BIT(6)
- 
-+/* mt8189 */
-+#define PERI_WK_CTRL0_8189	0x0
-+#define WC0_IS_EN_P_89		BIT(18)
-+
- /* mt8192 */
- #define WC0_SSUSB0_CDEN		BIT(6)
- #define WC0_IS_SPM_EN		BIT(1)
-@@ -70,6 +74,7 @@ enum ssusb_uwk_vers {
- 	SSUSB_UWK_V1_7, 	/* mt8196 IP0 */
- 	SSUSB_UWK_V1_8, 	/* mt8196 IP1 */
- 	SSUSB_UWK_V1_9, 	/* mt8196 IP2 */
-+	SSUSB_UWK_V1_10,	/* mt8189 all */
- };
- 
- /*
-@@ -126,6 +131,11 @@ static void ssusb_wakeup_ip_sleep_set(struct ssusb_mtk *ssusb, bool enable)
- 		msk = WC1_IS_EN_P2_96;
- 		val = enable ? msk : 0;
- 		break;
-+	case SSUSB_UWK_V1_10:
-+		reg = ssusb->uwk_reg_base + PERI_WK_CTRL0_8189;
-+		msk = WC0_IS_EN_P_89;
-+		val = enable ? msk : 0;
-+		break;
- 	case SSUSB_UWK_V2:
- 		reg = ssusb->uwk_reg_base + PERI_SSUSB_SPM_CTRL;
- 		msk = SSC_IP_SLEEP_EN | SSC_SPM_INT_EN;
+Best regards,
+Krzysztof
 
 -- 
-2.56.1
-
+Krzysztof Kozlowski <krzk@kernel.org>
