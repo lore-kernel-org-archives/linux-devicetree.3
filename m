@@ -1,96 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.83.22
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796314363;
-	b=lnZGNK4K+/qqhwVgd8OL8SL0QnWgyn7pc8nl8tikry0P9ROJbK2laI7ow0rsd7F2H3iI
-	 p7xE9WR1KdWMsYHa1QeSDE0BzrexuvWMwJGmG0774g+LZqOPXF2Oh/6s92r7TAB4nWHEq
-	 n6V4uYlQDE0MeoabeW+oTYOP2rryUDh3rZASk8VMkzmRxMhMq2bQTqnhYWBv9LhbkQceO
-	 phqfkaA3Zyr/MisvovXmyU84zBniHqyGNrUd8htS4GCKeS+I6FHutyBGq0DqmJBEpS42h
-	 C/xQilK8DUNSP2hBDI5NvPW2MbFnFfN/GIjxS+rHGx1wyk6ujCIwjF12fP81XsNWZ0Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314363;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=qt1UVkID1/F5ntQtfbvnF0FUMIfdJwEZMmupRUsIFyU=;
-	b=4Qy4nG47oyqPvmPeI+cX+XswR4QeZ3q9hydRKCMVFqDOxl6rTImsSi1+eJ1wNZSz5dh2
-	 h76wKFlnPc/AJirKfT9vvsqSQlj3Fajo1BM2PjgWzP+T+sSXUmvY4riBoCjBYZX8PTPzU
-	 VPjLLdn7DZptvDzTVIEwmLu6TQT2rqbsODcOILi3IHoN6ZTvpwdNnLvyE3m+wWVDrmJlZ
-	 VIrEB1fbxCCM/qDNY/VcwGsjHKIN4kuIS4UZ9T3KnXIbkWI3NZoIWb7D1lhoNmGF2c6XQ
-	 QyiyQ6D4AHAxb+TIjAE5Dlr71Gv5VMERfdr+XMpqF+aYusOHt/9zt6mKc8JvrOJk3UQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=fail reason="signature verification failed" header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=edw5cT2V;
-	arc=fail smtp.remote-ip=52.101.83.22
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013022.outbound.protection.outlook.com [52.101.83.22])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796314421;
+	b=j8JHcyf/aegVVEO1GEh/x1ywI57GLMQHsOHjX7yeZuBBnESyDDTj01bkYyk4YNzAYk91
+	 1e7LIraecv73ed0cseLgKqxff7qFdVa/MxEXJnpI3vqg4qw3R89ISjkGsvIOG4xD7r+UM
+	 LKiMCzZ8CkPljFcDUqoeYbl4kBwJJ/d9G+x3OT7E6y3DLz9sC/sfxcPyWI7Tpet/IUGTX
+	 0Nvhz6IveLzY8xF5y57cAimSpzUFYAOUGQQ75/ymcZyJYe88P35OnIRiHOgNdGpGgkV5V
+	 RFxpAdy39GgI8ZQEEQy5N9kwdqLDqFSGr+ndUIu+kfgfkPRm0pLGwtSUkRq+zuHecFg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314421;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=UlJUdeJzTR6zdWEJEcWz+3MkZWtKSs471Sv9qWgAnD8=;
+	b=QH7jUmd03O6cGDRDNHLVdOFyZxSYJTX+QKPPO9gQCa5BcPPWhLDldVvvNtOPvMUyNPDf
+	 DN7d1Gt9ns+jJlGO3PXvQstwTVoJ7aiCptMcfVfznGKHm0MkI9pqNk0INXWWi5HEryobt
+	 AnBoCjmq+SBQcC7Gfs/Sb+9abo4pc2pnIdGzHoNqHFzsQVaFkR8L8PWVQXZk8yXKGG67T
+	 n8fiflDfOUg6f5wx/WAU8lndu3u5HQDyWUMQHM8222iTa6WLBkox3ELcmnBj6o5eSlTEM
+	 r3/MMsrEXCxocXd7TdMayHcDhEkRxNv0UAZnbiWmOlkqFccvxZIxvM/Q4oPtbAKh8gA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZBECRjyM;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85087606A32D
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:12:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85087606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CAF1606A32D
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 16:13:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CAF1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=edw5cT2V
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KU3AwhsKJe7Jmxdl1r6QUs/kpY2cHB3PDQDlAm6TgRW0aRykAsO1XnyAa2yE8mYagUB3ttbUJRV/BSaWflaGYIxZb0KcZSqReyc3hZPc3By4+ij2H0I8FvI8icxW2c9MMFDRxEF8Jz70ezjVG/nvZ69bVRmymjam6BeKPypgCmXodXNQ9A8GHAOIvGF4zqwUJ82lSZwsYV3TyLgEWmug9EQjhLdwWvuihc5NifrGYb+03TMgEGbL5+SuskIEJOfqqIk6L7dvfW96Z1dwQxTDezJS68JIIqIvcTD1o7bxatNM2HbVNrgcktBzMC3DRKKLocEersQYGghc/CdG7Njjug==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=c57YZo6+OcCKpsSpCPENnGohaWtlJOdZyNcuhRH3UWY=;
- b=yb0VEx3UmgpPsFBCrD0QI1VRzkLAuFNeJCC1+pRy6yHgz33BmUnGkiLE0fgYqoK3eaGGpP2PkJMOmwAhzrpJb7fFUN7F8ZhPvYo9fjyEiip+Drh5hq5TP4wq5pAe33hUI/ZdN6xiraZXOSLIJtSRq2ljb8Qvw6FA9hXy7AXyGvTuD+Aq4yD97DSSt75xUaI+9LOIEgtEo8s0ggdqWPPMe/q9bWK14y/cqEFfAu8PpPYuvRPz1kEbLAKDDtiqXtNgamCnC0g5hdTvUXs8wgkvxBge5jKIEQjzb+LPNiKcA6dJ2PPUFa+P2IXy+AASx/MfAA57E4qxDVA7R67Y7K9yiw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=c57YZo6+OcCKpsSpCPENnGohaWtlJOdZyNcuhRH3UWY=;
- b=edw5cT2Vh/Mm0ZcFFuGujief9pYR5UpE7zt/7U/5h+gSdnOSNu3G4DlJzC4unqNfW0jF3i1sJqeAK1AVcfXBXzW4kUI9DCwElznq59PA5XGpcEYZzjAqOuGTOqHjHCtfWw4WTlqvOw9QzkH27mu3h6Pxn+IHCQOP9Gm1czVQIobK7AxfwpE3tTRVaKVegDCWVJEHRXnztTlf8plOkfl5Gq/CZ1c7kymQw3drmsissL5fEljRNE1d5tNXe8brpfuoyBLO+DGEDgX7MgybwAosIDPzOqLzXFPW7TErUJPVkAH/NgeTRUaczlQpgEgCY9eAhYk4tULx1Hk8ogoY1yKPjA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AS1PR04MB9700.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 3 Dec 2026
- 16:12:38 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 16:12:37 +0000
-Date: Thu, 3 Dec 2026 10:12:30 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Benjamin Hahn <B.Hahn@phytec.de>
-Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org,
-	imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org,
-	Frank.Li@kernel.org
-Subject: Re: [PATCH v3 2/6] arm64: dts: imx95-phyflex-libra-rdk: Add
- phyFLEX-i.MX 95 Libra RDK
-Message-ID: <axGU7r5wwxJ8kTvR@SMW015318>
-References: <20261126-wip-bhahn-imx95_upstreaming-v3-0-a2bda009bac8@phytec.de>
- <20261126-wip-bhahn-imx95_upstreaming-v3-2-a2bda009bac8@phytec.de>
- <sashiko-outbox-235805@kernel.org>
- <aw3UIQKHOASh-qcX@lizhi-Precision-Tower-5810>
- <b62f71cb-678a-4455-aea2-ec9a2e558f38@phytec.de>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <b62f71cb-678a-4455-aea2-ec9a2e558f38@phytec.de>
-X-ClientProxiedBy: CPCP307CA0010.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::9)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZBECRjyM
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 9E3794E4186C;
+	Thu,  3 Dec 2026 16:13:38 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6387C604C0;
+	Thu,  3 Dec 2026 16:13:38 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 277DB11EA18D1;
+	Thu, 03 Dec 2026 17:13:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796314417; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=UlJUdeJzTR6zdWEJEcWz+3MkZWtKSs471Sv9qWgAnD8=;
+	b=ZBECRjyMcG+ejqkELlv6utOe2li1PFHvbAbKA0hWcjk1xuKcDQI1zYAtrwSYeep8agCBJ2
+	UftKqbspFPynXKLmh+LfA3Edibxxv5dDrRGYMbevITZFD0iO4BoC2DtdgSqSQH5D9pOIQe
+	zVM2fNJg9fJXAhpdMQjgkVeUmESej1rme4piv4Tse3xMwdIrl5FZSl2QlrXA1KJQIiYLG5
+	LoZ/4a/vg89R3lCBIsocBqlL55sUE3+jUFiQ3oVC3zbnsl8E9xhUpwWnip0lAjGJAuY/Zb
+	cvjZY4ZO5ZPn9qtxxvgIc0tDGsvpAMJmsg1AhqWmO0p9f1jk+h8etLR3Wijffg==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Sunil Kovvuri Goutham <sgoutham@marvell.com>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	gregory.clement@bootlin.com,
+	maxime.chevallier@bootlin.com,
+	thomas.richard@bootlin.com,
+	George Cherian <gcherian@marvell.com>,
+	Sujeet Baranwal <sbaranwal@marvell.com>,
+	Paul Cercueil <paul.cercueil@bootlin.com>
+Subject: [PATCH v6 1/2] dt-bindings: mailbox: add Marvell MHU
+Date: Thu,  3 Dec 2026 17:13:13 +0100
+Message-ID: <20261203161314.150563-1-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -100,293 +77,125 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS1PR04MB9700:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 7d129347-6529-4da0-ae08-92214e25b01c
-request-id: 22d26631-6cae-4df4-7dc8-08df51583f88
-X-MS-Office365-Filtering-Correlation-Id: 22d26631-6cae-4df4-7dc8-08df51583f88
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|19092799006|22082099003|18002099003|56012099006|10067099003|261028144727099003|261021121427099003|261022105027099003|261026121527099003|261102123227099003|261022075727099003|261026140227099003|261009223027099003|4143699003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	uKKkjWuTefBdryuYKWhdXnEH+97B/r1odkPDEKKR9fSLLGTf4OWt9NGLxpreJ5OyBNsboSkKEjKUnSH3LN52SWeELLG5Joq1y0hmMAmGDBUINsAQRbBHY9aih5ITWSL2+WgUgCLTknFEwdhpcA2oKmBh5+sJ/2JTjmetvoT0dMSTOrVsvJ1eRW59cd55EjH2ZNQJvTGhJ9BgNhFgFhn2E8zD59qrKgRCJEbAV8x/goMLJj1Tw0TwVVOXvtJy7aDO+o4EXeF2+XOmuothJ8KvzmWcmf3JmxQ8L+Ei1U9bZ78CVXqx1ktHg/cU1clkqBn36O1ZSSEzzIlRHZqmqSfjxKZFg0AGE5wkMh4bw+81A9g917e+A7Es07dxOHxc/6KOJIJnTHffEyxhIKDZPCUpWI4Xiv/BdaIFOV3m3StZphQMlODbgLzL5KD3B96zl7TFx9Tns0HE9ELzujZ+vfqx6Ma695UoXt8q/7Vh5DjiN4AHcB3+VnXFsfqqK+Xro67dmoGVn2mcmACJX6C1j9w4RmFitC9zHMFOOHuNLS1cUfRDrZNglZGA4g3aV540TsLqXYXbyg06f2YQFx5D/FuaXpxiijv9d+DDIMW8cqhbypI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(19092799006)(22082099003)(18002099003)(56012099006)(10067099003)(261028144727099003)(261021121427099003)(261022105027099003)(261026121527099003)(261102123227099003)(261022075727099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?iso-8859-1?Q?WldjOEb5o/0GmMGz9C4HdYP/0wzXtxK5q7U64wO2w5Gldpx4GJ+Cmbfqtz?=
- =?iso-8859-1?Q?dFIYPewe1V86nxtBTB1uUQ48SUxhFakp9y78up6nbU/4EK5XByBnGIB/yn?=
- =?iso-8859-1?Q?5eN9Uo4X0YApZcgBNAniM1cjVGyopboUpVcKs1iPTZXBROv7qa31w6pJNm?=
- =?iso-8859-1?Q?PBHPGgh0O9FLEbvOQXHWfK+/kgW12gsy2umhWChS9qYfkiMGkJ6cQvTTlY?=
- =?iso-8859-1?Q?rtfmlP3CEzgMJmRmfOpHDpT6VSeiKsHHaCr+zaC+wjmBxllu2B7HWcHb2u?=
- =?iso-8859-1?Q?mdUtYlQVBwEBv33giB6Xs8QnZQ4UIg2Y9DTI7+oaQtNzu+MPAxsWRJ4pMD?=
- =?iso-8859-1?Q?JqBUEV90hEMSZEN9EXGbRnlekX13uhgvieJqcu2J/WVsobf5pyWe1yhiWB?=
- =?iso-8859-1?Q?fc3c6QHiO+NjzYQQ2by1QTsYNvtsWXzzQtNtgRmZVo+k3uaT1790bZaJVV?=
- =?iso-8859-1?Q?PfvWqUEKRFUU7cfmmM/t9RtPezRVzgmuXiMUwOqkfZ1O5XMKrT6zQAVE5+?=
- =?iso-8859-1?Q?qZPOrztSVUh1opQICCLdEgIN4PYo2HArmnulf1456KlrOoJDWNoTr/+sGj?=
- =?iso-8859-1?Q?DjmN6BW6iq/3rr5ScRsBMF1qIDBYbvgfeYONvxuV8oz9w9W0IxSqJ5eS67?=
- =?iso-8859-1?Q?+kbBttjHLz3L36fbuQiGk8idWqvlynTkFBHcN5yqIzm0UXJPMt3WP8emfI?=
- =?iso-8859-1?Q?eBh1bRmfN139alqNAFsYjFjBnwujC7aIW2h11/hQYy88/NWeQMGOeXoSY3?=
- =?iso-8859-1?Q?1bX2TzprryTFtr/MFveck8BauiWD67jvHaJlAIE3N734WN2HUVcNDJD+Bt?=
- =?iso-8859-1?Q?GUEhHzEC/Zz7FNKcnTw7Ig9JHTVuml/vc0HJJl3aEpJ3wt8lf4P2uHFedS?=
- =?iso-8859-1?Q?cImhEsI46onFNHDe0GoDtcbR46LOuqW2GnW1gb3K6DvEjsZK1PJ3YYDD1j?=
- =?iso-8859-1?Q?5S5YMc+RcSuy1ImbL/Pbmohar1bOd4t/QsaaLiq+u8lhtKEd2H0tgjEZxI?=
- =?iso-8859-1?Q?tFI20m5gono1PL9BqMjGV9f0sT1csJ6djUdHceSM0rvUiC/rWxPfS3e1Ob?=
- =?iso-8859-1?Q?sAvzwUtc9r7o8Go4diBvqiQjQyrEhj9bG9DhgyE2wNW3ZiepcX71eqS6Ka?=
- =?iso-8859-1?Q?eYrK3poMjv8T6vzwUXPLe3vH1pNrXoYIBLd+ieGs05by9Wrcpvlooiz0O+?=
- =?iso-8859-1?Q?hOpaJ+3vFGjLBjjfZa3o1hIWZivMIVO1/mWtIwdHozhCpfSbJVXU63GLSm?=
- =?iso-8859-1?Q?zy/CubvHD25CYF9H0mcesWsA0XnmraRyAKTaD6FvPv7b/EfmGwkazOvsgU?=
- =?iso-8859-1?Q?75vT3mwFrMcDOw5TscNpDuH728FRoPeLmCTbRoC6lkNVieHN9LbUIzs/zW?=
- =?iso-8859-1?Q?8N0+brDXo/Qodb/Dg7p4eAWKtj7mb1KNIOjwDzzh6JoyPGIJTXpDftRaE6?=
- =?iso-8859-1?Q?TkkuJ75350MkvPZoQXvQsqgtrtnl9JUTrmi/cat1pw3Yh0L/vUKSNHc74D?=
- =?iso-8859-1?Q?Gf5kf28aUyZ5LAZM/j0HwcDlF+Inw1lVBB+KcPcNz5nVdHJsV4l8G4Pju3?=
- =?iso-8859-1?Q?fKCNqA9aAlNi5Wx8FRe7dNwDcrda4Xzw3JJGROEpn7DzYjGyHjmwDNSyd2?=
- =?iso-8859-1?Q?fme8rITtZv0LTixsHM7Emn0/p+XptBCjHzpJk/uLGqeENyE1toB3jDtjU3?=
- =?iso-8859-1?Q?KyuLYV5c9RqUzOGumj/SAH8HZLyp4EGskQ0r+8t25WqosY+0kBsdGcyruC?=
- =?iso-8859-1?Q?Td+gI0YDNfcweklm+RNyY5VttdQuTXPXZg59F7WtME6d9wtEVLZ/ppSkD0?=
- =?iso-8859-1?Q?KcPtU1th17mr0mTBntSvItqsKQfkwJSQxvOhbiBjhhmDnBjOSOAy?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 22d26631-6cae-4df4-7dc8-08df51583f88
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 16:12:37.7216
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: akpQRdm2d13yMrbZFmWcbSOKM2OgXNg6LbdXmAepl6C3hnIoPmWvR00HLpbKyaHBsjvNoXsGBz34yRMKyYwLIZk/hPt7PcyZ0X4EHvdc/L733BdE1OA7ZMQnfnherCxZ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS1PR04MB9700
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, Dec 03, 2026 at 04:34:00PM +0100, Benjamin Hahn wrote:
-> Am 30.11.26 um 20:53 schrieb Frank Li:
-> > On Thu, Nov 26, 2026 at 03:33:12PM +0000, sashiko-bot@kernel.org wrote:
-> > > Thank you for your contribution! Sashiko AI review found 4 potential
-> > > issues to consider:
-> > > - [High] arm64: dts: freescale: missing OF graph ports on M.2 connectors
-> > >    disable radios
-> > > - [Medium] arm64: dts: imx95-phyflex-libra-rdk: descending
-> > >    cooling-levels breaks pwm-fan
-> > > - [Low] arm64: dts: freescale: custom aliases in
-> > >    imx95-phyflex-fpsc-g-som.dtsi
-> > > - [Low] arm64: dts: imx95-phyflex-libra-rdk: deprecated clock name and
-> > >    dummy regulator
-> > > --
-> > >
-> > > commit 344d2e7761b7f7fe50aadecc9f7055eddf8720b0
-> > > Author: Benjamin Hahn <B.Hahn@phytec.de>
-> > >
-> > > arm64: dts: imx95-phyflex-libra-rdk: Add phyFLEX-i.MX 95 Libra RDK
-> > >
-> > > This commit adds devicetree support for the PHYTEC phyFLEX-i.MX 95 FPSC
-> > > Gamma SoM and the phyFLEX Libra RDK baseboard.
-> > >
-> > > > diff --git a/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi b/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi
-> > > > new file mode 100644
-> > > > index 0000000000000..2611f6ee5a1b7
-> > > > --- /dev/null
-> > > > +++ b/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi
-> > > > @@ -0,0 +1,746 @@
-> > > [ ... ]
-> > > > +	aliases {
-> > > > +		/* FPSC alias definitions */
-> > > > +		ethernet1 = &enetc_port1;
-> > > > +		ethernet2 = &enetc_port0;
-> > > > +		gpio0 = &gpio1;
-> > > > +		gpio1 = &gpio2;
-> > > > +		gpio2 = &gpio3;
-> > > > +		gpio3 = &gpio4;
-> > > > +		gpio4 = &gpio5;
-> > > > +		i2c1 = &lpi2c2;
-> > > > +		i2c2 = &lpi2c5;
-> > > > +		i2c3 = &lpi2c3;
-> > > > +		i2c4 = &lpi2c4;
-> > > > +		i2c5 = &lpi2c1;
-> > > > +		pcie1 = &pcie0;
-> > > > +		pcie2 = &pcie1;
-> > > > +		pwm1 = &tpm3;
-> > > > +		pwm2 = &tpm5;
-> > > > +		sai1 = &sai5;
-> > > > +		serial1 = &lpuart8;
-> > > > +		serial2 = &lpuart5;
-> > > > +		serial3 = &lpuart7;
-> > > > +		spi1 = &lpspi7;
-> > > > +		spi2 = &lpspi3;
-> > > > +		spi3 = &lpspi4;
-> > > > +		usb1 = &usb3;
-> > > > +	};
-> > > [Severity: Low]
-> > > Should custom non-standard aliases such as pcie1, pcie2, pwm1, pwm2,
-> > > sai1, and usb1 be dropped from /aliases?
-> > >
-> > > Devicetree sources only allow established subsystem-generic aliases, and
-> > > pcie1 = &pcie0 / pcie2 = &pcie1 also conflict with the 0-based
-> > > linux,pci-domain values (<0> and <1>) defined on pcie0 and pcie1 in
-> > > imx95.dtsi.
-> > Please remove all unproved aliase. Krzk is cleaning up these.
-> Will do.
-> >
-> >
-> > > > diff --git a/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts b/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts
-> > > > new file mode 100644
-> > > > index 0000000000000..0f44d7f99707d
-> > > > --- /dev/null
-> > > > +++ b/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts
-> > > > @@ -0,0 +1,576 @@
-> > > [ ... ]
-> > > > +	m2-key-m-connector {
-> > > > +		compatible = "pcie-m2-m-connector";
-> > > > +		clocks = <&rv3028>;
-> > > > +		i2c-parent = <&lpi2c5>;
-> > > > +		vpcie3v3-supply = <&reg_vdd_3v3>;
-> > > > +	};
-> > > > +
-> > > > +	m2-key-e-connector {
-> > > > +		compatible = "pcie-m2-e-connector";
-> > > > +		clocks = <&rv3028>;
-> > > > +		i2c-parent = <&lpi2c3>;
-> > > > +		sdio-reset-gpios = <&gpio_expander2 6 GPIO_ACTIVE_LOW>;
-> > > > +		sdio-wake-gpios = <&gpio_expander2 5 GPIO_ACTIVE_LOW>;
-> > > > +		uart-wake-gpios = <&gpio_expander1 13 GPIO_ACTIVE_LOW>;
-> > > > +		vpcie3v3-supply = <&reg_vdd_3v3>;
-> > > > +		w-disable1-gpios = <&gpio_expander1 9 GPIO_ACTIVE_LOW>;
-> > > > +		w-disable2-gpios = <&gpio_expander1 10 GPIO_ACTIVE_LOW>;
-> > > > +	};
-> > > [Severity: High]
-> > > Without OF graph ports linking m2-key-e-connector and m2-key-m-connector
-> > > to their host interfaces, does pwrseq_pcie_m2_probe() leave the M.2 Key-E
-> > > radios permanently disabled?
-> > >
-> > > When pwrseq_pcie_m2_probe() binds to m2-key-e-connector, it requests
-> > > w-disable1-gpios and w-disable2-gpios with GPIOD_OUT_HIGH, asserting both
-> > > active-low disable lines.  Because neither the connectors nor pcie0_port0
-> > > and pcie1_port0 define OF graph endpoints, slot_pwrctrl_probe() sees
-> > > of_graph_is_present() as false and pwrseq_pcie_m2_match() never matches a
-> > > consumer to deassert w-disable1-gpios or w-disable2-gpios.
-> > >
-> > > Connecting port@0 (PCIe) between the M.2 connectors and
-> > > pcie0_port0/pcie1_port0 in the base DTS does not claim lpuart8 as a
-> > > serdev (which only happens when port@3 is linked), while connecting
-> > > port@3 to lpuart8 in the Bluetooth overlay allows btnxpuart and the power
-> > > sequencer to deassert w-disable2-gpios when Bluetooth is enabled.
-> > Please check this one.
->
-> LPUART8 is also used for RS232/RS485 on  the Libra board and can be
-> switched with UART1_BT_RS_SEL. When the port is specified here, it will
-> not be exposed as /dev/ttyLP1, which will lead to RS232 and RS485 not
-> beeing usable anymore. That is why the ports are not specified.
-> And for pcie, the imx pcie driver seems to not support this properly. There are a lot of error messages appearing when adding the ports:
->
-> imx6q-pcie 4c300000.pcie: failed to power on pwrctrl devices
-> platform 4c300000.pcie:pcie@0: deferred probe pending: pci-pwrctrl-slot: Failed to get the power sequencer
->
-> It seems to me that I am not the only one with that problem, as in imx95-tqma9596la-mba95xxca.dts there is also no ports given.
->
-> >
-> > > > +
-> > > > +	uart1_bt_rs_mux: mux-controller-uart1 {
-> > > > +		compatible = "gpio-mux";
-> > > > +		#mux-control-cells = <0>;
-> > > > +		mux-gpios = <&gpio_expander1 14 GPIO_ACTIVE_HIGH>;
-> > > > +		idle-state = <0>;
-> > > > +	};
-> > > > +
-> > > > +	osc_mclk: oscillator-mclk {
-> > clock-mclk
-> >
-> > > > +		compatible = "fixed-clock";
-> > > > +		#clock-cells = <0>;
-> > > > +		clock-frequency = <19200000>;
-> > > > +
-> > > > +		status = "disabled";
-> > > > +	};
-> > > > +
-> > > > +	osc_mclk_gated: oscillator-mclk-gated {
-> > clock-mclk-gated
-> >
-> > > > +		compatible = "gpio-gate-clock";
-> > > > +		#clock-cells = <0>;
-> > > > +		clocks = <&osc_mclk>;
-> > > > +		enable-gpios = <&gpio_expander1 8 GPIO_ACTIVE_HIGH>;
-> > > > +
-> > > > +		status = "disabled";
-> > > > +	};
-> > > > +
-> > > > +	fan: pwm-fan {
-> > > > +		compatible = "pwm-fan";
-> > > > +		interrupt-parent = <&gpio1>;
-> > > > +		interrupts = <4 IRQ_TYPE_EDGE_RISING>;
-> > > > +		#cooling-cells = <2>;
-> > > > +		/* startup 35%, duty cycle 30%-100%;
-> > > > +		 * polarity inversion does not appear to work
-> > > > +		 */
-> > > > +		cooling-levels = <255 166 96 0>;
-> > > > +		fan-supply = <&reg_vdd_5v0>;
-> > > > +		pwms = <&tpm5 3 86958 0>;
-> > > > +		pulses-per-revolution = <2>;
-> > > > +	};
-> > > [Severity: Medium]
-> > > Does configuring pwm-fan with descending cooling-levels = <255 166 96 0>
-> > > and a pull-down (0x51e) on IMX95_PAD_GPIO_IO26__TPM5_CH3 cause the fan to
-> > > run at 100% speed during system suspend and after shutdown?
-> > >
-> > > At cooling state 3 (level 0), set_pwm() calls pwm_fan_power_off(), which
-> > > disables the TPM5_CH3 output driver so the pad pull-down pulls the
-> > > inverted fan input low (full speed).  Because reg_vdd_5v0 is always on,
-> > > pwm_fan_suspend() and pwm_fan_cleanup() enter that same disabled PWM
-> > > state on suspend, shutdown, or unbind and spin the fan at 100% speed.
-> > >
-> > > In addition, pwm_fan_probe() starts at initial_pwm = 0 and skips enabling
-> > > the PWM and fan-supply, and pwm_fan_update_state() assumes cooling-levels
-> > > is in ascending order (`if (pwm < ctx->pwm_fan_cooling_levels[i + 1])
-> > > break;`), so writing to pwm1 or pwm1_enable corrupts ctx->pwm_fan_state
-> > > and causes pwm_fan_set_cur_state() to skip thermal state transitions.
-> > > Configuring IMX95_PAD_GPIO_IO26__TPM5_CH3 with a pull-up (0x31e),
-> > > PWM_POLARITY_INVERTED, and ascending cooling-levels with a non-zero
-> > > minimum (such as <1 89 159 255>, as on imx95-19x19-evk.dts) keeps the fan
-> > > off when disabled and preserves ascending state order.
-> > Please check this one also
->
-> The pwm-fan is tested and works as expected. The levels are inverted on
-> our hardware. 255 is fan off (if the hardware is cold enough). 0 is fan
-> on full speed.
+From: George Cherian <gcherian@marvell.com>
 
-Looks like you miss PWM_POLARITY_INVERTED
+Marvell Message Handling Unit is a mailbox controller present in
+Marvell OcteonTx and OcteonTX2 SoC family.
 
-pwms = <&tpm5 3 86958 PWM_POLARITY_INVERTED>;
+Signed-off-by: George Cherian <gcherian@marvell.com>
+Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+---
 
-Frank
+v6: Make OcteonTX2/CN10K fall back to OcteonTX
 
->
-> Benjamin
->
-> >
-> > Frank
-> > > > +
-> > > > +	reg_usb3_phy: regulator-usb-vbus {
-> > > > +		compatible = "regulator-fixed";
-> > > > +		regulator-min-microvolt = <5000000>;
-> > > > +		regulator-max-microvolt = <5000000>;
-> > > > +		regulator-name = "usb3-phy-dummy";
-> > > > +	};
-> > > [Severity: Low]
-> > > This isn't a runtime bug, but there are a few devicetree binding and
-> > > cleanup issues in this file:
-> > >
-> > > 1. reg_usb3_phy defines a dummy regulator ("usb3-phy-dummy") only to
-> > > populate vbus-supply on &usb3_phy; vbus-supply is optional in
-> > > fsl,imx8mq-usb-phy.yaml and VBUS is already supplied by reg_vdd_vbus on
-> > > the usb-c-connector node, so reg_usb3_phy and vbus-supply on &usb3_phy
-> > > can be dropped.
-> > >
-> > > 2. fixed-clock.yaml deprecates node names not matching
-> > > ^clock-([0-9]+|[a-z0-9-]+)$, so oscillator-mclk above should be named
-> > > clock-mclk.
-> > >
-> > > 3. &flexspi1 below repeats pinctrl-0 and pinctrl-names already defined in
-> > > imx95-phyflex-fpsc-g-som.dtsi, and the dt-bindings/mux/mux.h and
-> > > dt-bindings/pwm/pwm.h includes at the top of this file are unused
-> > > (unless PWM_POLARITY_INVERTED from pwm.h is used for the fan node).
-> > >
-> > > --
-> > > Sashiko AI review · https://sashiko.dev/#/patchset/20261126-wip-bhahn-imx95_upstreaming-v3-0-a2bda009bac8@phytec.de?part=2
+v5: Add a marvell,mhu base string, since the MHU units in the
+    OcteonTX/TX2/CN10K are basically the same thing, or maybe even the
+    exact same thing.
+
+v3-v4: No change
+
+v2:
+ - Fix binding path in MAINTAINERS file
+ - Move MAINTAINERS entry so that it's in alphabetical order
+ - Fix formatting of DT example
+---
+ .../bindings/mailbox/marvell,mhu.yaml         | 64 +++++++++++++++++++
+ MAINTAINERS                                   |  6 ++
+ 2 files changed, 70 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+
+diff --git a/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+new file mode 100644
+index 000000000000..d32a02b8442a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+@@ -0,0 +1,64 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mailbox/marvell,mhu.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Marvell Message Handling Unit
++
++maintainers:
++  - Sujeet Baranwal <sbaranwal@marvell.com>
++  - George Cherian <gcherian@marvell.com>
++
++description:
++  The Control-Processors Cluster (CPC) provides Arm-platform specification
++  entities for managing the system. One of the CPC processors is the System
++  Control Processor (SCP). The SCP is responsible, among others, for booting
++  the chip, clock and power initialization, controlling power consumption
++  through DVFS, monitoring temperature sensors and controlling AVS. The SCP,
++  as each XCP, contains mailboxes for software-to-software communications.
++  Mailbox writes cause an interrupt to the local XCP core or to the AP.
++  This driver exposes AP-SCP Message Handling Unit to the system, providing
++  the mailbox communication mechanism to the system, with the intention
++  of plugging into the SCMI framework. It is designed to work with Marvell
++  OcteonTX and OcteonTX2-based platforms.
++  The mailbox has no other usage than SCMI communication. In case of
++  configurations running without SCMI support it should be disabled.
++
++properties:
++  compatible:
++    oneOf:
++      - const: marvell,octeontx-mhu
++      - items:
++          - enum:
++              - marvell,octeontx2-mhu
++              - marvell,cn10-mhu
++          - const: marvell,octeontx-mhu
++
++  reg:
++    maxItems: 1
++
++  "#mbox-cells":
++    description: Index of the channel
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - "#mbox-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    ecam {
++        #address-cells = <3>;
++        #size-cells = <2>;
++
++        mailbox@1c,0 {
++            compatible = "marvell,octeontx2-mhu", "marvell,octeontx-mhu";
++            reg = <0xe000 0x0 0x0 0 0>;
++            #mbox-cells = <1>;
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 65e8a4b5c90b..8f6f98acc8fc 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -15825,6 +15825,12 @@ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+ S:	Maintained
+ F:	arch/arm64/boot/dts/marvell/armada-8040-mcbin.dts
+ 
++MARVELL MHU MAILBOX DRIVER
++M:	Sujeet Baranwal <sbaranwal@marvell.com>
++M:	George Cherian <gcherian@marvell.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
++
+ MARVELL MV643XX ETHERNET DRIVER
+ M:	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
+ L:	netdev@vger.kernel.org
+-- 
+2.47.3
+
