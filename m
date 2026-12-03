@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305236;
-	b=SUvZ/Ln1vc6qFBmVmE0AG1ZmxMZekidIzNnXEFm/qUEK0Z11sA19yPyNYIEEpj8OYzeT
-	 ZDmFN2sSWpKJPhcE/sHSEFqq42JDOPxpQUVYO3Es0O+uvbM4LXtxHtR5Mca7Y4FqXm+oz
-	 RFFa/VRQSmhG+Gy3M5IEhhjk0/NJFgKdsT7hcv5Mi3MUAMbYfrqN/LQLVADsk7iSX466X
-	 sZ3ZEZWs7nXJtvdLpkADS+2vCw0l7wrDYclBTldCAr32IOblBlA5SyBiauaQ8myKX1JJg
-	 M2dzYAjSnsCzSZ3RKYxHJ24OkOfJtyqI3ewopa6nHJjtNRYyodyPNfjvVeEdkAFFmGQ==
+	t=1796305250;
+	b=Ud80CqG/8qqvbiPIBG0V+H0c9wjYuxbD68feG5nCpnSxD8PkXJe7n0H+y0vFxyKUgpkW
+	 QTvEFoAfRjQVO2MDHkTL0Iak14PK9Qx5dGbtgEq/KkoSI4jD0jj87lqwktuTxbyFe3+Wk
+	 hBszAbrXIaPEsfksAEDuHRJKlwJJD+c4eCyZeZQc4kUj9eb2hLfdyv85fKUhGR2Lme5SU
+	 2aNDJwGbD2JCLP8LE3DcZ8dYKeQ+pg95BRotmoBffIDAHnwrr29h7Kj2oXqH7Zhx/qjnf
+	 w2yFnAO3VSmk1LVcHhK53UjIXLhi5MHVvYmHRK1JTjUl8jsl288yva/fa4/NcQtgZKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305250;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=Vdh63vGYem7q6ab7/rLqhGnzI/dYak6h8dHj6RawYh8=;
-	b=tBtCEBTCJTs/OktOXgZ2tQ48nm/8XKxFsmrsb/Dyf6FBLHUr7gn1sryAjaGJQOT49zts
-	 YyybdkkuclxHAn4i578NfhMWJYIrkFJkegXeqczEPUH43xppWHmjFwKvB2dFdwVLD2JBN
-	 ntTmvqofxofNrCrBn/9yOlAH73+/KzavqpQUYZKWv0holVcYPqxeiY/J22Ge6M4VZHD0K
-	 VCgDBzEn/zmWvxyKrJ+B02QoETt4jn8XJygtWiB4OiWkfTklTBtd4pp6R9rLgUvYo/2EC
-	 nb3Gns/fMOMj1UW2GaqKqUsp+XqTq5pHnjUBy5csrT8aZSN5N4/1NImydPgnQKjkhZQ==
+	bh=X9jY83cxhGluqNphhQrvGUVEUcbv5JHTCRCvtxwAvMk=;
+	b=F0EtfKmKsncANKcF7h6C85aCQmGzxPDmQBep0DJ6/hXIbAQ5V6wik3+VxvqBlWsvlgJo
+	 Ukn2BJtjnqRcXkckZyvTGEiQhn8uGLU2U+UZ7d7cRQgzJ33StW8EonsqfchWZflYAkJXu
+	 uBcns4HMslbSnO/6BNX4hYJqogYGDt0sKitTuH8I8lnoAEQfsXv1DSUTBeOXu6gMERUSH
+	 oZK5V6EgwKbwxiKt5waomlpbTsG478cCoyPSOsNYRyaKXZbKSk2TFwQ3xBldeclT2AXaq
+	 f0nPNx24BBV2fA3L/Sw0RPMyAMcacacpdHRX2zxZcq6u5vKff0I0EJ6hpRMZv9j4SBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ed8mp79X;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hrd5hCHk;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 78B17606A332;
-	Thu,  3 Dec 2026 13:40:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78B17606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5B74606A32F;
+	Thu,  3 Dec 2026 13:40:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5B74606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ed8mp79X
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hrd5hCHk
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 168BB1570;
-	Thu,  3 Dec 2026 05:40:32 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5071D176A;
+	Thu,  3 Dec 2026 05:40:46 -0800 (PST)
 Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2E24C3F7D8;
-	Thu,  3 Dec 2026 05:40:28 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 70DBB3F7D8;
+	Thu,  3 Dec 2026 05:40:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796305234; bh=CcrvxayfpmTS89sLncwCozbzMAYlVnI0Al0l1srWlR0=;
+	t=1796305249; bh=UQc/HhMyQtWLnxTT3uvk+Cr8pS5z2Iu26GfmDg28U0Y=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Ed8mp79XAjTy6P/8cidq1e+IcdK3iIhRNdRdES4X7h6A9W+iwRJ+baktTzAA3mazW
-	 OXHdvqRz2UxUPhw5ZxLGomfBLGM/qh7N7xwr39v0NN411XjodIm/y7rQPkBk2S/CcC
-	 8kxTOq41Dzzir9REH/OIUwwyAul7kN8EQAcmALEw=
+	b=hrd5hCHknhoEMysgtR7QANkXKlaHp5CoKFoSZFGF3kbpya3GRFrL/rhysO/oifOgX
+	 AIaU+dvP9WnBSRnytSzFErZDMkDll19gdqnW4fcxM8unQqnSQu2QmeUiPfceZElCBS
+	 dGnfO/S/EHaE7AVSS4W+qoAsBcSMZHCrgM3Pychk=
 From: Ahmed Tiba <ahmed.tiba@arm.com>
-Date: Thu, 03 Dec 2026 13:40:07 +0000
-Subject: [PATCH v8 02/22] EDAC: ghes: avoid traversing the GHES device list
+Date: Thu, 03 Dec 2026 13:40:09 +0000
+Subject: [PATCH v8 04/22] ACPI: APEI: GHES: drain deferred work before
+ freeing a source
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -57,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-2-157aac88560b@arm.com>
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-4-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -86,114 +87,41 @@ Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
  maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com, 
  sashiko-bot@kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=3077;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=990;
  i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
- bh=CcrvxayfpmTS89sLncwCozbzMAYlVnI0Al0l1srWlR0=;
- b=plvvkYtrIX/nKKOHwPJU4PAupV7m3QkZBVckyPtaPazvrcMfa78gxXVED8OMj4veBwLcWtAAX
- Q8U0JVjOiaXBL/e4Yja5MpqX8g4LHjCJ6wqrRMZye9P1v9U+uJ+eWaa
+ bh=UQc/HhMyQtWLnxTT3uvk+Cr8pS5z2Iu26GfmDg28U0Y=;
+ b=V6+9RBoIeDqef6moxTzul/WiUJBfuyvPhsp/CWUocbw6ZPmInJoweHx6hbWqdKYcfBoWGwtQb
+ 3BxvvHUuy/UAQAEQGO+8V9oqYOC5v6qMlPC0qdJvr9x6gzvZJTn0oMy
 X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
  pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-ghes_edac_init() and ghes_edac_exit() walk the global GHES device list
-without the mutex used by GHES probe and removal. Concurrent device
-removal can therefore invalidate an entry while EDAC is traversing it.
+Queued error status nodes retain a pointer to their struct ghes so that
+ghes_proc_in_irq() can process the record later. Device removal stops new
+notifications, but it can free that source while previously queued IRQ
+work still holds the pointer.
 
-GHES EDAC exposes one logical memory controller and receives reports
-through the global GHES notifier chain, so it only needs one GHES device
-as the parent of the controller. Find a device bound to the built-in
-GHES driver through the driver core and retain the device reference until
-module exit. This removes the EDAC dependency on the lifetime of struct
-ghes and the associated list entry.
+Drain the global IRQ work after unregistering the notification source and
+before releasing the GHES resources.
 
 Reported-by: sashiko-bot@kernel.org
-Link: https://sashiko.dev/#/message/20260708141859.0FA971F000E9%40smtp.kernel.org
-Fixes: 802e7f1dfed7 ("EDAC/ghes: Make ghes_edac a proper module")
+Link: https://sashiko.dev/#/message/20260617140908.9FEA81F000E9%40smtp.kernel.org
 Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 ---
- drivers/edac/ghes_edac.c | 38 +++++++++++++++++++++-----------------
- 1 file changed, 21 insertions(+), 17 deletions(-)
+ drivers/acpi/apei/ghes.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/edac/ghes_edac.c b/drivers/edac/ghes_edac.c
-index d80c88818691..df36b3b9d8dd 100644
---- a/drivers/edac/ghes_edac.c
-+++ b/drivers/edac/ghes_edac.c
-@@ -15,6 +15,8 @@
- #include "edac_module.h"
- #include <ras/ras_event.h>
- #include <linux/notifier.h>
-+#include <linux/device/driver.h>
-+#include <linux/platform_device.h>
- #include <linux/string.h>
+diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
+index 03eee0b2500e..dd3a698990e2 100644
+--- a/drivers/acpi/apei/ghes.c
++++ b/drivers/acpi/apei/ghes.c
+@@ -1926,6 +1926,7 @@ static void ghes_remove(struct platform_device *ghes_dev)
+ 		break;
+ 	}
  
- #define OTHER_DETAIL_LEN	400
-@@ -57,7 +59,7 @@ static DEFINE_SPINLOCK(ghes_lock);
++	irq_work_sync(&ghes_proc_irq_work);
+ 	ghes_fini(ghes);
  
- static bool system_scanned;
- 
--static struct list_head *ghes_devs;
-+static struct device *ghes_dev;
- 
- /* Memory Device - Type 17 of SMBIOS spec */
- struct memdev_dmi_entry {
-@@ -505,7 +507,7 @@ static int ghes_edac_register(struct device *dev)
- 	return rc;
- }
- 
--static void ghes_edac_unregister(struct ghes *ghes)
-+static void ghes_edac_unregister(void)
- {
- 	struct mem_ctl_info *mci;
- 	unsigned long flags;
-@@ -541,32 +543,34 @@ static void ghes_edac_unregister(struct ghes *ghes)
- 
- static int __init ghes_edac_init(void)
- {
--	struct ghes *g, *g_tmp;
-+	struct device_driver *drv;
-+	int ret;
- 
--	ghes_devs = ghes_get_devices();
--	if (!ghes_devs)
-+	if (!ghes_get_devices())
- 		return -ENODEV;
- 
--	if (list_empty(ghes_devs)) {
--		pr_info("GHES probing device list is empty\n");
-+	/* GHES is built in, so the driver cannot be unloaded. */
-+	drv = driver_find("GHES", &platform_bus_type);
-+	if (!drv)
- 		return -ENODEV;
--	}
- 
--	list_for_each_entry_safe(g, g_tmp, ghes_devs, elist) {
--		ghes_edac_register(g->dev);
--	}
-+	/* All GHES sources share one logical EDAC controller. */
-+	ghes_dev = driver_find_next_device(drv, NULL);
-+	if (!ghes_dev)
-+		return -ENODEV;
- 
--	return 0;
-+	ret = ghes_edac_register(ghes_dev);
-+	if (ret)
-+		put_device(ghes_dev);
-+
-+	return ret;
- }
- module_init(ghes_edac_init);
- 
- static void __exit ghes_edac_exit(void)
- {
--	struct ghes *g, *g_tmp;
--
--	list_for_each_entry_safe(g, g_tmp, ghes_devs, elist) {
--		ghes_edac_unregister(g);
--	}
-+	ghes_edac_unregister();
-+	put_device(ghes_dev);
- }
- module_exit(ghes_edac_exit);
- 
+ 	mutex_lock(&ghes_devs_mutex);
 
 -- 
 2.43.0
