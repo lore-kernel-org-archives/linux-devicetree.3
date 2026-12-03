@@ -1,56 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295573;
-	b=lcX+d/VIZznPPGYesZ175NANWmwWYdYgzkyZ9kS0ntGWIILrhPopuA6CBaZGNfd6mmFY
-	 9HYOQyunoZYz5nwGKAOP0A+LdiQlaI7gDhTsh0m0eR2EZRLxaQpt6r4Nq8YHrXViTokum
-	 nbY7/QBL1d42kAivImD7CzxqrqTLVBUsNgCER5JdP00e7UoPu4jALmz6pD0aTEBjHDtZb
-	 oNdKpmM/S3G/ZkXLdrCZ11jmZrVb6zXlV4ewOn1iRAC9QRK1fD4fEsX+nnZykU6Gk65Ej
-	 YDTL+zDIN4oG1JkqYdOdzljiK74LPTtLyqbVp+Rp1llrAoZaemF6L++O4tDNGFry5rg==
+	t=1796295668;
+	b=5AFEOl+HZiFdwE7V1ltlwNiuNnN2b2kpkfj0D0KSixNudtNNTSezhhX5vcResdqNdbHe
+	 8CjEFS4F+9IKPXyLwZ+HGKbv+UHZfG1MDE0wg4DKr7S6fuwObWALp5rCkBvJfWDK5Lkcy
+	 qdKSCWtLTX8qu6sJiK3fY1/qM1+mtKuV0xqdEXBfD6/+TCxWhJaRlJznjRiaWWCgwzkrU
+	 ca70u8EgDjHjesQGcqyyDgPOtwyvO7LwnAvlxvoee2+ewf3ED21gyEwNvoWs+lEReJfHq
+	 DSY92+xBfbighv5SckYRjZq8pFoKE+UYRHJ6otCBMv/gxkCOedxZVL/vvBv+AqYRcLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295573;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=yxkLw7mZnbOjoW9Qu7HNwuAfETlP17k9gxf8v0CFWBI=;
-	b=HwkvJ+iXFa+FSEC7pP9iN26Mu/ECUXHb1eCGjmyW9WK76faCeH/6fGpYNADJi4CAyWpq
-	 FqZTTa+DbON2pvGdDA68zlyvzIq2clziV4iqTwfIgJkxOG07tzAMS2BYKe22qMuaaCe1z
-	 MBibIbc0j8NXduo1hIXLyV80Kldo8RK/qBcz1J3ZNpxBHHCXs70rLE4gYusgsAr6yaC9m
-	 XiZyT/ipofV343En9vpt1rzycGF0sDvY3IZ1yxTfyJoIx6pFSkkxaSc3zqA4GOI0SHYI0
-	 9M1w9I8IFYXz6VKk/jsW5QMCDUGHl55KErdfdE9z2AFixAWG16uZUJ4XKr5wTjqIaQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295668;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Flag;
+	bh=gSk1Me+mWD+LnqIdZ865Pq/0KywHEWjbJPScqSYmzGg=;
+	b=C6EZOdd9JumdFLaUSSf24ZIFhy7oaTv3x4ZsYYETwqaN3S7pyPUdysNwG4cUIOyYs0tW
+	 xZxrG8oxxJ4jGPxDDOAthTuT64PiaH2U6wrRLrT/qjDV0Jn09OdQhGCdNjFbetbOSAqFJ
+	 /qSlgx8nUkvrJa1bCGv0ShGk/lAgk5OfueLBfzBRicMpoxsShBpxc5xZWFUxsfQf9C218
+	 G+oQ+Fesn00Jda7SG8apS4u/W/2oLyKADADAvoUr0984A7VhN8R72BAK0GRqCeY9kJpDA
+	 g9dKicK7lUkOz1De4VT/c6NyLZHIz7ZSOETLugAO+j7TCul6R/1hGguAbYmh47dTI8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lc2MOTuC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=AgqU4Gvt;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=szsVZx6u;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=njbo6LPr;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Zxgw7zK0;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E789A606A330
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 10:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355CF606A322;
+	Thu,  3 Dec 2026 11:01:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 355CF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lc2MOTuC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 143411F00893;
-	Thu,  3 Dec 2026 10:59:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295572;
-	bh=yxkLw7mZnbOjoW9Qu7HNwuAfETlP17k9gxf8v0CFWBI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lc2MOTuCSt5aUPQ+Zm2T1P3LJsl99pDcPLkDnU8GP8yMVGkeKCANw3g0ckibNaNpk
-	 yHf3sTk6ahd/5weAIp/FuAcGiMBMMGueiZPkBM6f8bVdU1GDM/djMFXg+V1ubZQnuh
-	 Lb7nSybTIEDKyvXMlTHZUACrGL+7L1Sm9VxyqccI99V8jLNQT/aU410ni77LLIXH9y
-	 Hfi2xrjmWxHoV8203PgIvDTh/vXfcyPsepZK+LeoQ/epilz4G7AhtAMDOUryF1d10B
-	 PabIGUBpo0F5bv+2AtK4PRWp5ysaJOwspDULRgGacgU8fJYD9k9B9tKpwnRY+QSUKn
-	 ADL8P7NZHyZsw==
-Message-ID: <sashiko-outbox-247631@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 06/10] drm/msm/dpu: Add support for DPU 12.1 on Nord
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nabige Aala" <nabige.aala@oss.qualcomm.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261203-nord-drv-dt-v4-6-a899d23af07a@oss.qualcomm.com>
-References: <20261203-nord-drv-dt-v4-0-a899d23af07a@oss.qualcomm.com>
- <20261203-nord-drv-dt-v4-6-a899d23af07a@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 10:59:30 +0000
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=AgqU4Gvt;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=szsVZx6u;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=njbo6LPr;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Zxgw7zK0
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 2246D1FBA0;
+	Thu,  3 Dec 2026 11:01:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796295666; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gSk1Me+mWD+LnqIdZ865Pq/0KywHEWjbJPScqSYmzGg=;
+	b=AgqU4Gvt6TdGSKgWyiZE2PIoOuUrkd4LwKYmENDfLUFJylbG/PnprA1Jpc2/dFv7OhUUwY
+	fpXZJNCvA8QWeZ1z06Ub3yfVOjK8b2HJe9FfHlQfBk91RAcMb36yue2LWN755oHs69TiKF
+	uB+OW3q+gasV/nOY8k840Xy5QvXRjBA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796295666;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gSk1Me+mWD+LnqIdZ865Pq/0KywHEWjbJPScqSYmzGg=;
+	b=szsVZx6uqdTJiull6uNcGg9KldiswdTsqLxP7B8eU4ddwpksnaTUArCxypTig7yAeB0NJs
+	1XfkXLnajztFVUCw==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796295665; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gSk1Me+mWD+LnqIdZ865Pq/0KywHEWjbJPScqSYmzGg=;
+	b=njbo6LPrAc7LXKkZ6zNaHGD4rHO5WDznqmsV+YLhU/Wwrg7P48NrIYpwdyJc4zVsP1mqHu
+	zPA/YD6K4puHb5V8vYkVB1h1Nfl/RPDKx2JSlfQOLgP6lJMNZlVcxjmUpCP0jRvSM6uMuO
+	X3Smkx9Q0jftf/zpe3oCw1fY45Q7nG8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796295665;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gSk1Me+mWD+LnqIdZ865Pq/0KywHEWjbJPScqSYmzGg=;
+	b=Zxgw7zK0pkzZpbnDmg5e2MEVLPtePEeFMHuq+I2g9YU23G0beSqryp9WofXLAnchJCxyHv
+	+tXUQKcQdtDqdTCw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 72B59134F6;
+	Thu,  3 Dec 2026 11:01:04 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id p/IcDfBLEWuuQgAAD6G6ig
+	(envelope-from <pvorel@suse.cz>); Thu, 03 Dec 2026 11:01:04 +0000
+From: Petr Vorel <pvorel@suse.cz>
+To: sreeshankar0910@gmail.com
+Cc: abelvesa@kernel.org,
+	amitk@kernel.org,
+	andersson@kernel.org,
+	bmasney+clk@redhat.com,
+	conor+dt@kernel.org,
+	daniel.lezcano@kernel.org,
+	devicetree@vger.kernel.org,
+	jbrunet+clk@baylibre.com,
+	konradybcio@kernel.org,
+	krzk+dt@kernel.org,
+	krzysztof.kozlowski@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux@gurudas.dev,
+	lukasz.luba@arm.com,
+	mani@kernel.org,
+	rafael@kernel.org,
+	robh@kernel.org,
+	robimarko@gmail.com,
+	rui.zhang@intel.com,
+	sboyd@kernel.org,
+	thara.gopinath@gmail.com,
+	viresh.kumar@linaro.org,
+	Petr Vorel <pvorel@suse.cz>
+Subject: Re: [PATCH v17 6/8] dt-bindings: firmware: qcom,scm: Document SM7250
+Date: Thu,  3 Dec 2026 12:01:01 +0100
+Message-ID: <20261203110101.228913-1-pvorel@suse.cz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201-sm7250-v17-6-1477c54422e1@gmail.com>
+References: <20261201-sm7250-v17-6-1477c54422e1@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,132 +137,44 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-10.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[27];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_CC(0.00)[kernel.org,redhat.com,vger.kernel.org,baylibre.com,oss.qualcomm.com,gurudas.dev,arm.com,gmail.com,intel.com,linaro.org,suse.cz];
+	TAGGED_RCPT(0.00)[clk,dt];
+	FROM_HAS_DN(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,imap1.dmz-prg2.suse.org:helo];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FREEMAIL_TO(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Spam-Score: -10.30
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/msm/dpu: conflicting TOP0 IRQ bits for intf_6..intf_10 in
-  nord_intf
-- [Medium] drm/msm/dpu: conflicting intr_wb_done IRQ bit for WB_1 in
-  nord_wb
---
+Obviously correct.
 
-commit 709b4002519e598fd50a422d47d34116fa23e078
-Author: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Reviewed-by: Petr Vorel <pvorel@suse.cz>
 
-drm/msm/dpu: Add support for DPU 12.1 on Nord
+Kind regards,
+Petr
 
-This commit adds the DPU 12.1 hardware catalog entry for the Qualcomm
-Nord SoC and registers the qcom,nord-dpu compatible string in dpu_kms.
-
-> diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h b/driv=
-ers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h
-> new file mode 100644
-> index 0000000000000..333eccb5c603a
-> --- /dev/null
-> +++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_1_nord.h
-
-[ ... ]
-
-> +static const struct dpu_wb_cfg nord_wb[] =3D {
-> +	{
-> +		.name =3D "wb_1", .id =3D WB_1,
-> +		.base =3D 0x64800, .len =3D 0x2c8,
-> +		.features =3D WB_SDM845_MASK,
-> +		.format_list =3D wb2_formats_rgb_yuv,
-> +		.num_formats =3D ARRAY_SIZE(wb2_formats_rgb_yuv),
-> +		.xin_id =3D 7,
-> +		.maxlinewidth =3D 4096,
-> +		.intr_wb_done =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 3),
-> +	}, {
-> +		.name =3D "wb_2", .id =3D WB_2,
-> +		.base =3D 0x65000, .len =3D 0x2c8,
-> +		.features =3D WB_SDM845_MASK,
-> +		.format_list =3D wb2_formats_rgb_yuv,
-> +		.num_formats =3D ARRAY_SIZE(wb2_formats_rgb_yuv),
-> +		.xin_id =3D 6,
-> +		.maxlinewidth =3D 4096,
-> +		.intr_wb_done =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 4),
-> +	},
-> +};
-
-[Severity: Medium]
-Should wb_1 use MDP_SSPP_TOP0_INTR bit 1 instead of bit 3 for
-intr_wb_done?
-
-In drivers/gpu/drm/msm/registers/display/mdp5.xml (MDP5_IRQ), WB_1_DONE
-is bit 1 and WB_2_DONE is bit 4, while bit 3 is WD_TIMER_1_DONE.
-
-With bit 3 configured here, writeback completion on WB_1 will wait on
-the wrong IRQ status bit and time out once _dpu_kms_setup_displays()
-initializes writeback blocks other than WB_2.
-
-[ ... ]
-
-> +static const struct dpu_intf_cfg nord_intf[] =3D {
-
-[ ... ]
-
-> +	}, {
-> +		.name =3D "intf_6", .id =3D INTF_6,
-> +		.base =3D 0x3a000, .len =3D 0x4bc,
-> +		.type =3D INTF_DP,
-> +		.controller_id =3D MSM_DP_CONTROLLER_0,
-> +		.prog_fetch_lines_worst_case =3D 24,
-> +		.intr_underrun =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 22),
-> +		.intr_vsync =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR, 23),
-> +	}, {
-> +		.name =3D "intf_7", .id =3D INTF_7,
-> +		.base =3D 0x3b000, .len =3D 0x4bc,
-> +		.type =3D INTF_DP,
-> +		.controller_id =3D MSM_DP_CONTROLLER_0,
-> +		.prog_fetch_lines_worst_case =3D 24,
-> +		.intr_underrun =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 0),
-> +		.intr_vsync =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 1),
-> +	}, {
-> +		.name =3D "intf_8", .id =3D INTF_8,
-> +		.base =3D 0x3c000, .len =3D 0x4bc,
-> +		.type =3D INTF_DP,
-> +		.controller_id =3D MSM_DP_CONTROLLER_1,
-> +		.prog_fetch_lines_worst_case =3D 24,
-> +		.intr_underrun =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 2),
-> +		.intr_vsync =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 3),
-> +	}, {
-> +		.name =3D "intf_9", .id =3D INTF_9,
-> +		.base =3D 0x3d000, .len =3D 0x4bc,
-> +		.type =3D INTF_DP,
-> +		.controller_id =3D MSM_DP_CONTROLLER_1,
-> +		.prog_fetch_lines_worst_case =3D 24,
-> +		.intr_underrun =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 4),
-> +		.intr_vsync =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 5),
-> +	}, {
-> +		.name =3D "intf_10", .id =3D INTF_10,
-> +		.base =3D 0x3e000, .len =3D 0x4bc,
-> +		.type =3D INTF_DP,
-> +		.controller_id =3D MSM_DP_CONTROLLER_1,
-> +		.prog_fetch_lines_worst_case =3D 24,
-> +		.intr_underrun =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 6),
-> +		.intr_vsync =3D DPU_IRQ_IDX(MDP_SSPP_TOP0_INTR2, 7),
-> +	},
-> +};
-
-[Severity: Medium]
-Are the intr_underrun and intr_vsync IRQ indices for intf_6 through
-intf_10 correct for Nord hardware?
-
-In sibling multi-DP catalogs like dpu_12_2_glymur.h and dpu_8_4_sa8775p.h
-(which also omits INTF_5), MDP_SSPP_TOP0_INTR bits 22/23 belong to
-INTF_5, while INTF_6, INTF_7, and INTF_8 use bits 16/17, 18/19, and
-12/13.
-
-Here intf_6 is placed in INTF_5's slot and intf_7 through intf_10 use
-MDP_SSPP_TOP0_INTR2 bits 0 through 7, which no other DPU catalog uses
-for interface interrupts.
-
-If these bits do not match the Nord interrupt map, VSYNC and underrun
-IRQs on intf_6 through intf_10 will never fire when secondary interfaces
-are used (such as for DP MST), causing vblank waits and
-dpu_encoder_phys_vid_wait_for_tx_complete() to fail with -ETIMEDOUT.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-nord-drv-d=
-t-v4-0-a899d23af07a@oss.qualcomm.com?part=3D6
+           - qcom,scm-sm8150
+           - qcom,scm-sm8250
+           - qcom,scm-sm8350
