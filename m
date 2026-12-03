@@ -1,94 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311254;
-	b=jWfLzOXMMTrWlWR0C4bb+QjZrM99YqSIW2TxB+1i+TaVwrWtUpINFuSC/FrDal3UiX2s
-	 MS9WfJ9eYfuA7BQmiJPHKRxNdJCpN19BaR74d3YugYo6w/1XEP24jpzJ0QJZgk5Y/lXzK
-	 F7VdgEaoNPLPlEdCLv7rogGs2HUKSUzJt9ab1CzAds+ii+RA77ADpldyCygivJYaC7XMV
-	 HaCOzTs1/eThB9R6FOcMcqskF18+ma0BX3rsLeNF/6gVNb79Hn2jb0Gutcmc7rfqO5TX5
-	 0J/SPBRRtfYqSJ7SY/RoojS8mP41xgv2b4yidA3JK1bxufFhBc5RxRHHzAPZkFXzbyw==
+	t=1796311279;
+	b=hItTF7W8kLzd5j7beSOo1Jlt/rKlq7y/k7wYYtDmMhW3nqn0coxV8sxMKzQyWro+uYlg
+	 Djcms3hU3bG1a2Q0cYf/NM8QaUnQMP8fL8MujJroJx1M338unIinrQdhpLji0DAcKLdRe
+	 +cScVU9iQM4NNZRukZL86fH14sCPsGD7tX3uCAgu0n/sZszutBTt07FKkrRSIwD9NvkVo
+	 ruOGUfh2SdkVOrclvAh94VDKU4p47T9Mf0k/Q90aPut58lO21fGdb3P0dkmh6rWaUIiOL
+	 mZbMFVL84UIQk1Cw4qaBWZkaurx1GUfgzV0KebGJR7feVhWmjwALUWs5hWU2pjSpdkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311254;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
-	 References:In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-ADIRuleOP-NewSCL:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=/OTOIgCIxizUofDCsXRqwyiOZi+MV3hRIqaVYaQk7ko=;
-	b=jWSnvPFYS7KtgcPlOX3HopWLeLHOfEB7IjxKYs5Lgor1TkEadX/bf04XogiOKYC2X69q
-	 f6HD1ohPEw8kL4vY+T936Cr5LiUZOhi8/jgL5I189JL8vK/62OfrzqYp99ut2kYmyn3yv
-	 z4KcajSx4dR9K8NKgAApGN8W72bcuBLpWaAbJQQxhT9aOLU1RVKk4o5PTvSpnQhC+fBve
-	 C+3k+Z9mP0CX5AHzvovheHgMC4eqkTKGYfTlU5f+5xpbhiyg7WKJqPZCXWWktvAGtNfVk
-	 nxVwj/uRweQksomLS7PFmpaRIrvyS/Z4e0XEEB5/BZvAm8EC8dRsBaompeHa+/3GHYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311279;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=d70zkISP+0fivUQSBfUs5Z7UVY/LH9lYXZkImucZUBs=;
+	b=Dj5cxSPjjT9aCY1fgrqA+clBC9MZ6VFHPt8E1N817fZA2QGq4TK13NwhC0DOw9mOh5cj
+	 CAtiVOXR+zeqKGIb8rnXy66XBULne/3l5Y+ORNl3D5DDGFGWmO9hVi+5Zi4o9TGZ8AKo1
+	 a9UZzVBqKF6tOpx3PPmyptcrDs2NQ3dws/QAw0Saz3xtVpv9L7LVBQVUayKiMmDW3Ugbm
+	 b09vg2jnyCTnsmMmZXWi/7vFfcgbgvdNriRbyJCXPGJKV2BP+LvNCKIpyg6enXRbBRZ8b
+	 M8bujeyIAJfg4D1XQbtD8ABbGS6J3a2St0lnQOmROPaUTN7qptWIflfEM1R0x3gfAjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=ZozTUkdG;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b="lu/VuP5n";
-	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJDjNSUx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22405606A699;
-	Thu,  3 Dec 2026 15:20:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22405606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E0E606A32F
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:21:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=ZozTUkdG;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=lu/VuP5n
-Received: from pps.filterd (m0167089.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3EuRZq2236151;
-	Thu, 3 Dec 2026 10:20:30 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=/OTOIgCIxizUofDCsXRqwyiOZi+MV3hRIqaVYaQk7ko=; b=ZozTUkd
-	GWvSDw9MF5EPHYmPQwOEjAJGRH2NjyTUbCbPWjfyVXi1tOBflRz93ayQWwymtAy3
-	XbagEBNcPaDVteMLmuFOxHs6iT1cPTZzRFZNd4IxAFQy2Q6zdx2ElGPKgmAhTPHf
-	9+f6rGhM02FH9b6vedd/kUenaSHwFFSphg/O3YYKfqr4tsl7QIVubOkKDL1UwU9E
-	iDOhRVOnTYoJLOiE2YE3zrOo21w0cJ9ZbxuxvuxohOQmqVd6P6vhXJ748fZgF17T
-	ygE5ELAGfOIlnVK6Qf/OSuxwW+aIRfvy0v748zLV+F9YvjGHXZVWkxGWtH926d5+
-	Fb3f8gtQNUB3PxA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=/OTOI
-	gCIxizUofDCsXRqwyiOZi+MV3hRIqaVYaQk7ko=; b=lu/VuP5nnE7dlNG5vD2A8
-	QdtmvRzKauxptgb1UWfCVgcXHNS0GWaKkcXatejsZ+TQGfWTB/1bQBjnoAu0FfpP
-	yZnqp+h7X2VHs/dEez6NUl/6fDVVVQOaYafaRGHBYmVwgm0RVWIQinB75FDQBcAT
-	9CQw09v+gZXSmL2C+oZ4RtmqxJRbL4vSRHHpWKB0xL8VQMHcScFnlEV2/5db86U7
-	F6ggZrBBpRwThV5ViU+Yxj1oUxa5UzoaS4ez61FVa0dnGBogsp8usKm9UC9qwGeU
-	dOCRsAcfMUnL1D82IbthozBu70pXOkUyJatL3D7dlexMuSy4YJlmIwA2FBHa4XG1
-	g==
-Received: from nwd2mta3.analog.com ([137.71.173.56])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4janpc6dwj-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 10:20:30 -0500 (EST)
-Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
-	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6B3FKTV8058037
-	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 3 Dec 2026 10:20:29 -0500
-Received: from ASHBCASHYB4.ad.analog.com (10.64.17.132) by
- ASHBMBX9.ad.analog.com (10.64.17.10) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 10:20:28 -0500
-Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by
- ASHBCASHYB4.ad.analog.com (10.64.17.132) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 10:20:28 -0500
-Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx8.ad.analog.com
- (10.64.17.5) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Thu, 3 Dec 2026 10:20:28 -0500
-Received: from HYB-e1y2fvUQ3cx.ad.analog.com (HYB-e1y2fvUQ3cx.ad.analog.com [10.44.3.64])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B3FJrOv030373;
-	Thu, 3 Dec 2026 10:20:24 -0500
-From: Janani Sunil <janani.sunil@analog.com>
-Date: Thu, 3 Dec 2026 16:19:52 +0100
-Subject: [PATCH 12/18] iio: adc: ad4170-4: Do not drive XTAL2 when using
- the internal clock
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJDjNSUx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CF701F008A0
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:21:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796311279;
+	bh=d70zkISP+0fivUQSBfUs5Z7UVY/LH9lYXZkImucZUBs=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=RJDjNSUxIeToP0GUgPKZirqoUR/Fg/cIQ6ueL3Vn9pVOnjseEPDNj7ZT4KZ18W+ka
+	 qeiOl6U/hPO1IcuEkYDyKwZzMXhqQmlvs8ciQcTva5OytHFwEEIt9/E5tYH+DJSWjx
+	 E9ltZtfKr1ruY8WO4J0nMvhSzpfL8oTKu2pAqd5zef+cLyr/XSZwTMYkP4kH98CWui
+	 KGt1HV03B2z9iwpcOMwyXIpSsWBNTvSHPuGNnnaE5r1EKZuxbFWJum6fEFf9c6BUct
+	 Q4Wn+jm3ekjB4sHDaZ3r4uBTyKxXTaNx4VE+Ah8XsQKk4iUqmSVfooYc74V0R14b6r
+	 zbwPTF1u/YKPg==
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3afecb19877so6881511fa.2
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 07:21:19 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFzIqBr5skBtoUOQFhTsHnJAAW7Bb1QHpvM3dFY1sDmRXm/8pEBsd+ZkKmJdMhUa1ouY5mRzC/8Vghm@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Guj2nv3+fMvaJPwRRl0hIwLSWEvpq8eBdLNdQrZcwg2fz85om
+	8FkJ0dOzdHcJb9ipyJj/w1hpqm/ENuNTF96sJFd7uEgIKas+lMgvfpz72+ci2/vlc1nR53AFuEK
+	hXlIpdeXevEwFkU77oPsHMTiOJZWjh0k=
+X-Received: by 2002:a05:651c:a0c3:10b0:3af:9509:95b1 with SMTP id
+ 38308e7fff4ca-3af95099631mr65615671fa.3.1796311277645; Thu, 03 Dec 2026
+ 07:21:17 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -98,94 +59,364 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261203-ad419x-release-v1-12-18578ab50524@analog.com>
-References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
-In-Reply-To: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
-To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
-        =?utf-8?q?Nuno_S=C3=A1?=
-	<nuno.sa@analog.com>,
-        Michael Hennerich <Michael.Hennerich@analog.com>,
-        Jonathan Cameron <jic23@kernel.org>,
-        David Lechner <dlechner@baylibre.com>,
-        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-        "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        "Ana-Maria Cusco" <ana-maria.cusco@analog.com>
-CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux@analog.com>,
-        <devicetree@vger.kernel.org>, Janani Sunil <jananisunil.dev@gmail.com>,
-        Janani Sunil <janani.sunil@analog.com>,
-        Jonathan Cameron <jic23@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796311193; l=1432;
- i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
- bh=jGXIGFJEJrKfyiaUcC4kqTk9mnVOYn8i6HNrPAcwiBE=;
- b=vJ9ebIQd0hYnbTyrMYy4ubUTonGlRSxkDsj/W1IOQLLAic2Nex/CaqlbF/ApTVOtRAF3LImm8
- QcSjqfwXl/IAyucN/NuPx4UmN7kaqhwWYW1hmXh/LgxSBuxm0v6K9JA
-X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
- pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
-X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-GUID: IiBe26qKeH89uKL4RjBR_nz-rMyUQkwE
-X-Proofpoint-ORIG-GUID: IiBe26qKeH89uKL4RjBR_nz-rMyUQkwE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfX3mosCrczLPVi
- oPqB5oUF1MXjBzK7vqvRbMO3fd6TbArIh2lKPjuZhPEsgjI/IWdvrcitFoUWTDPFgiYVF7fksqY
- FAyB/Z2sXycKl3I6TOZiAHQsOpx6aJM0bYVN3MDs4KHsD3JbJCfr
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MSBTYWx0ZWRfXyluz/e5FgS3o
- pwMu/MXv/1J76l+yYWbp28fVIZaqV9RKtY2ew/w0lrG1orc5JZpelmHU6C1/v875Jz9Qz3Vh/A6
- II8fCe99L14Uun1mwZJkg2O/WTl1dIyy2yeLbA2J8Ilz0SxBcifA/jSFYhxIAigGkfeNiT952w5
- a5R0ax99HYDSMFtMOa6tj5j4031UZQELZjY6dDM8T2oej+DBnfIFvkqdbH27OxY7BzZeeoU8/n/
- QsWJ7Zs+hIb9p2F2fdbl+0mB3eZVN5gbDrMoWLicJJovl5g3E0S7XXKdOS2vQ0SHlsFL8qQpHv0
- dPLyUpviS9w1yIKc79oboOuroaWeidKTeiic6zw9cSiAaEpjgZxX3hMiop2myFz7r3CihsnWna9
- lGts23jvSazecM8At5RP7Ds3iI5mkRb2Az+mj82jVaY7DdObmUP72rRMSEMqXmarmxVT+ZygqtK
- uOWbE7q1vUY6xdTKWqg==
-X-Authority-Analysis: v=2.4 cv=X9fHu2Te c=1 sm=1 tr=0 ts=6b1188be cx=c_pps
- a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=Z0pTeXoby7EwIRygza74:22 a=gAnH3GRIAAAA:8
- a=u7QjEaPfkj0rgrjpyIwA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_04,2026-12-03_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 impostorscore=0 malwarescore=0 lowpriorityscore=0 clxscore=1015
- spamscore=0 phishscore=0 adultscore=0 suspectscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030061
+References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-3@gmail.com>
+ <0a7f4a31-81ac-44ee-8cd2-7b5526af7442@arm.com>
+In-Reply-To: <0a7f4a31-81ac-44ee-8cd2-7b5526af7442@arm.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Fri, 4 Dec 2026 00:21:05 +0900
+X-Gmail-Original-Message-ID: <CAGb2v67AAb3zfMe1NEhUnGqjieYTriKcYOc65BStR8+y_6-usg@mail.gmail.com>
+X-Gm-Features: Aa3M54rqb86_F4ZCwDrPzmXjhVcgTh3p8MbtnBStOZsagRoKkGIeuS-kEmS0gBQ
+Message-ID: <CAGb2v67AAb3zfMe1NEhUnGqjieYTriKcYOc65BStR8+y_6-usg@mail.gmail.com>
+Subject: Re: [PATCH v6 3/5] arm64: dts: allwinner: add Radxa Cubie A7S board
+To: Andre Przywara <andre.przywara@arm.com>
+Cc: Enzo Adriano <enzo.adriano.code@gmail.com>, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
+	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, 
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, 
+	Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, 
+	Cristian Filipescu <filipescu.cristian@gmail.com>, Norman Herms <dockseed@proton.me>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When no external clock is supplied through the clocks property,
-ad4170_clock_select() selects CLOCKSEL = 01, which is the internal
-oscillator with the clock output routed to the XTAL2 pin on AD4170-4, or
-to the CLK pin on AD4190-4 and AD4195-4. That drives the pin at IOVDD
-logic level even though nothing requested the clock output, and on
-AD4170-4 conflicts with boards that populate a crystal across XTAL1 and
-XTAL2 so that either clock source can be selected.
+On Fri, Nov 27, 2026 at 9:24=E2=80=AFAM Andre Przywara <andre.przywara@arm.=
+com> wrote:
 
-Select CLOCKSEL = 00, internal oscillator with no output, and leave
-enabling the clock output to the clock provider.
+[...]
 
-Fixes: 4e5fde667782 ("iio: adc: ad4170-4: Add clock provider support")
-Signed-off-by: Janani Sunil <janani.sunil@analog.com>
----
- drivers/iio/adc/ad4170-4.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> > +     /* AXP318W PS output, routed back to the PMIC and to UP11. */
+> > +     reg_ps: regulator-ps-output {
+> > +             compatible =3D "regulator-fixed";
+> > +             regulator-name =3D "ps-output";
+> > +             regulator-always-on;
+> > +             vin-supply =3D <&reg_vcc5v0_sys>;
+> > +     };
+> > +
+> > +     reg_vcc5v0_sys: regulator-vcc5v0-sys {
+> > +             compatible =3D "regulator-fixed";
+> > +             regulator-name =3D "vcc5v0-sys";
+> > +             regulator-min-microvolt =3D <5000000>;
+> > +             regulator-max-microvolt =3D <5000000>;
+> > +             regulator-always-on;
+> > +     };
+>
+> I understand that Chen-Yu somewhat suggested that, but it still looks
+> odd to have these two regulators. I don't think we have that for any
+> other board, even though most use a very similar connection.
+> Chen-Yu, is that what you thought of? Is that the model we should go
+> forward with from now on?
 
-diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
-index 1195fcbf176f..5ffc845266a2 100644
---- a/drivers/iio/adc/ad4170-4.c
-+++ b/drivers/iio/adc/ad4170-4.c
-@@ -2502,7 +2502,7 @@ static int ad4170_clock_select(struct iio_dev *indio_dev)
- 		/* Use internal clock reference */
- 		st->mclk_hz = AD4170_INT_CLOCK_16MHZ / st->chip->clock_div;
- 		st->clock_ctrl |= FIELD_PREP(AD4170_CLOCK_CTRL_CLOCKSEL_MSK,
--					     AD4170_CLOCK_CTRL_CLOCKSEL_INT_OUT);
-+					     AD4170_CLOCK_CTRL_CLOCKSEL_INT);
- 
- 		if (!device_property_present(&st->spi->dev, "#clock-cells"))
- 			return 0;
+On older PMICs when they also had a battery charger or dual inputs, PS
+could come from either ACIN (IIRC the name) or VBUS or the battery. It's
+like an internal switch / mux / power blender, but it doesn't have real
+regulation. But then they fed the regulators directly within the chip.
 
--- 
-2.43.0
+Whereas on this PMIC the inputs to the regulator banks are separated and
+on the outside. I know it looks kind of weird but there really is an extra
+stage between. And we would probably want to model it correctly if some
+regulator banks come from vcc5v0 directly while others come from PS.
 
+Ideally the PS regulator would actually live under the PMIC though.
+
+
+ChenYu
+
+> > +};
+> > +
+> > +&cpu0 {
+> > +     cpu-supply =3D <&reg_dcdc5>;
+> > +};
+> > +
+> > +&cpu1 {
+> > +     cpu-supply =3D <&reg_dcdc5>;
+> > +};
+> > +
+> > +&cpu2 {
+> > +     cpu-supply =3D <&reg_dcdc5>;
+> > +};
+> > +
+> > +&cpu3 {
+> > +     cpu-supply =3D <&reg_dcdc5>;
+> > +};
+> > +
+> > +&cpu4 {
+> > +     cpu-supply =3D <&reg_dcdc5>;
+> > +};
+> > +
+> > +&cpu5 {
+> > +     cpu-supply =3D <&reg_dcdc5>;
+> > +};
+> > +
+> > +&cpu6 {
+> > +     cpu-supply =3D <&reg_dcdc3>;
+> > +};
+> > +
+> > +&cpu7 {
+> > +     cpu-supply =3D <&reg_dcdc3>;
+> > +};
+> > +
+> > +&hosc {
+> > +     clock-frequency =3D <26000000>;
+> > +};
+> > +
+> > +&i2c0 {
+> > +     pinctrl-names =3D "default";
+> > +     pinctrl-0 =3D <&i2c0_pg_pins>;
+> > +     status =3D "okay";
+> > +
+> > +     eeprom@50 {
+> > +             compatible =3D "belling,bl24c16f", "atmel,24c16";
+> > +             reg =3D <0x50>;
+> > +             pagesize =3D <16>;
+> > +             vcc-supply =3D <&reg_aldo1>;
+> > +             wp-gpios =3D <&pio 2 7 GPIO_ACTIVE_LOW>; /* PC7 via Q2 */
+> > +     };
+> > +};
+> > +
+> > +&mmc0 {
+> > +     bus-width =3D <4>;
+> > +     cap-mmc-highspeed;
+> > +     cap-sd-highspeed;
+> > +     cd-gpios =3D <&pio 5 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+>
+> Since the Allwinner GPIO notation with bank and pin number is hard to
+> read, we always add the pin name (PF6) as a comment, see other .dts files=
+.
+>
+> > +     disable-wp;
+> > +     no-1-8-v;
+> > +     vmmc-supply =3D <&reg_swout2>;
+> > +     status =3D "okay";
+> > +};
+> > +
+> > +&pio {
+> > +     vcc-pb-supply =3D <&reg_swout2>;  /* via VCC-IO */
+> > +     vcc-pc-supply =3D <&reg_cldo5>;
+> > +     vcc-pd-supply =3D <&reg_swout1>;
+> > +     vcc-pe-supply =3D <&reg_bldo1>;
+> > +     /* PF uses VCC-IO at 3.3 V, with CLDO5 as the 1.8 V input. */
+> > +     vcc-pf-supply =3D <&reg_swout2>;
+> > +     vcc-pg-supply =3D <&reg_aldo1>;
+> > +     vcc-ph-supply =3D <&reg_swout2>;
+> > +     vcc-pj-supply =3D <&reg_swout1>;
+> > +     vcc-pk-supply =3D <&reg_bldo1>;
+> > +};
+> > +
+> > +&r_i2c0 {
+> > +     pinctrl-names =3D "default";
+> > +     pinctrl-0 =3D <&r_i2c0_pl_pins>;
+> > +     status =3D "okay";
+> > +
+> > +     axp318w: pmic@36 {
+> > +             compatible =3D "x-powers,axp318w";
+> > +             reg =3D <0x36>;
+> > +             interrupt-parent =3D <&nmi_intc>;
+> > +             interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
+> > +             interrupt-controller;
+> > +             #interrupt-cells =3D <1>;
+> > +
+> > +             aldo156in-supply =3D <&reg_ps>;
+> > +             aldo234in-supply =3D <&reg_aldo1>;
+> > +             bldoin-supply =3D <&reg_ldo_input>;
+> > +             cldoin-supply =3D <&reg_ldo_input>;
+> > +             dldoin-supply =3D <&reg_ps>;
+> > +             eldoin-supply =3D <&reg_dcdc9>;
+> > +             ips-supply =3D <&reg_ps>;
+> > +             vin19-supply =3D <&reg_ps>;
+> > +             vin23-supply =3D <&reg_ps>;
+> > +             vin45-supply =3D <&reg_ps>;
+> > +             vin678-supply =3D <&reg_ps>;
+> > +
+> > +             regulators {
+> > +                     reg_aldo1: aldo1 {
+> > +                             /* Port L powers the PMIC's own I2C bus. =
+*/
+> > +                             regulator-name =3D "vcc-pl";
+> > +                             regulator-min-microvolt =3D <3300000>;
+> > +                             regulator-max-microvolt =3D <3300000>;
+> > +                             regulator-always-on;
+> > +                     };
+> > +
+> > +                     reg_bldo1: bldo1 {
+> > +                             regulator-name =3D "vcc-pe-pk-mcsi";
+> > +                             regulator-min-microvolt =3D <1800000>;
+> > +                             regulator-max-microvolt =3D <1800000>;
+> > +                     };
+> > +
+> > +                     reg_bldo2: bldo2 {
+> > +                             regulator-name =3D "vcc-lvds0";
+> > +                             regulator-min-microvolt =3D <1800000>;
+> > +                             regulator-max-microvolt =3D <1800000>;
+> > +                     };
+> > +
+> > +                     reg_cldo1: cldo1 {
+> > +                             regulator-name =3D "vdd18-lpddr";
+> > +                             regulator-min-microvolt =3D <1800000>;
+> > +                             regulator-max-microvolt =3D <1800000>;
+> > +                             regulator-always-on;
+> > +                     };
+> > +
+> > +                     reg_cldo2: cldo2 {
+> > +                             regulator-name =3D "vcc18-hdmi";
+> > +                             regulator-min-microvolt =3D <1800000>;
+> > +                             regulator-max-microvolt =3D <1800000>;
+> > +                     };
+> > +
+> > +                     reg_cldo3: cldo3 {
+> > +                             regulator-name =3D "vcc-pll-dram";
+> > +                             regulator-min-microvolt =3D <1800000>;
+> > +                             regulator-max-microvolt =3D <1800000>;
+> > +                             regulator-always-on;
+> > +                     };
+> > +
+> > +                     reg_cldo5: cldo5 {
+> > +                             regulator-name =3D "vcc18-pc-comb0";
+> > +                             regulator-min-microvolt =3D <1800000>;
+> > +                             regulator-max-microvolt =3D <1800000>;
+> > +                     };
+> > +
+> > +                     reg_dcdc1: dcdc1 {
+> > +                             /* Board 3.3 V loads and the SWOUT1/2 inp=
+ut. */
+> > +                             regulator-name =3D "vcc-3v3";
+> > +                             regulator-min-microvolt =3D <3300000>;
+> > +                             regulator-max-microvolt =3D <3300000>;
+> > +                             regulator-always-on;
+> > +                     };
+> > +
+> > +                     reg_dcdc2: dcdc2 {
+> > +                             /* System and DRAM core/PHY supply. */
+> > +                             regulator-name =3D "vdd-sys";
+> > +                             regulator-min-microvolt =3D <800000>;
+> > +                             regulator-max-microvolt =3D <800000>;
+> > +                             regulator-always-on;
+> > +                     };
+> > +
+> > +                     reg_dcdc3: dcdc3 {
+> > +                             /* Powers the running Cortex-A76 CPUs. */
+> > +                             regulator-name =3D "vdd-cpub";
+> > +                             regulator-min-microvolt =3D <800000>;
+> > +                             regulator-max-microvolt =3D <1050000>;
+> > +                             regulator-always-on;
+> > +                     };
+> > +
+> > +                     reg_dcdc4: dcdc4 {
+> > +                             regulator-name =3D "vdd-gpu";
+> > +                             regulator-min-microvolt =3D <800000>;
+> > +                             regulator-max-microvolt =3D <960000>;
+> > +                     };
+> > +
+> > +                     reg_dcdc5: dcdc5 {
+> > +                             /* Powers the running Cortex-A55 CPUs. */
+> > +                             regulator-name =3D "vdd-cpul";
+> > +                             regulator-min-microvolt =3D <800000>;
+> > +                             regulator-max-microvolt =3D <1050000>;
+> > +                             regulator-always-on;
+> > +                     };
+> > +
+> > +                     reg_dcdc6: dcdc6 {
+> > +                             /* DRAM PHY and LPDDR4X/LPDDR5 VDDQ (via =
+RP15). */
+> > +                             regulator-name =3D "vcc-draml";
+> > +                             regulator-min-microvolt =3D <500000>;
+> > +                             regulator-max-microvolt =3D <600000>;
+> > +                             regulator-always-on;
+> > +                     };
+> > +
+> > +                     reg_dcdc7: dcdc7 {
+> > +                             /* DRAM PHY and LPDDR5 VDD2H (VCC-DRAM). =
+*/
+> > +                             regulator-name =3D "vcc-dram";
+> > +                             regulator-min-microvolt =3D <1050000>;
+> > +                             regulator-max-microvolt =3D <1100000>;
+> > +                             regulator-always-on;
+> > +                     };
+> > +
+> > +                     reg_dcdc9: dcdc9 {
+> > +                             regulator-name =3D "eldo-input";
+> > +                             regulator-min-microvolt =3D <1240000>;
+> > +                             regulator-max-microvolt =3D <1240000>;
+> > +                     };
+> > +
+> > +                     reg_dldo1: dldo1 {
+> > +                             /* SoC eFuse supply has no SID regulator =
+consumer. */
+> > +                             regulator-name =3D "vcc-efuse";
+> > +                             regulator-min-microvolt =3D <1800000>;
+> > +                             regulator-max-microvolt =3D <1800000>;
+> > +                             regulator-always-on;
+> > +                     };
+> > +
+> > +                     reg_eldo1: eldo1 {
+> > +                             regulator-name =3D "vdd2l-lpddr";
+>
+> So I saw the same issue on the A7A, also with LPDDR5: the schematic says
+> 0.9V, but at boot time it was 1.075V. The kernel corrected it to 0.9V,
+> without apparent problems, but I didn't stress it at all, so can't say
+> whether this is stable. Various LPDDR5 datasheets suggests VDD2L should
+> be 0.9V, or at least in the range between 0.87V and 0.97V, though in
+> some configurations it can also be tied to VDD2H at 1.05V.
+> So we are none the wiser, I guess, it would be good to figure out what
+> the PMIC reset value is for ELDO1, so to know whether it's the
+> vendors(?) DRAM init that deliberately programs EDLO1 to 1.075V, or if
+> it's just left untouched.
+>
+> > +                             regulator-always-on;
+> > +                     };
+> > +
+> > +                     reg_eldo6: eldo6 {
+> > +                             /* Standby CPU and USB supply. */
+> > +                             regulator-name =3D "vdd-cpus";
+> > +                             regulator-min-microvolt =3D <800000>;
+> > +                             regulator-max-microvolt =3D <800000>;
+> > +                             regulator-always-on;
+> > +                     };
+> > +
+> > +                     reg_rtc_ldo: rtc-ldo {
+> > +                             regulator-name =3D "vcc-rtc";
+> > +                             regulator-min-microvolt =3D <1800000>;
+> > +                             regulator-max-microvolt =3D <1800000>;
+> > +                             regulator-always-on;
+> > +                     };
+> > +
+> > +                     reg_swout1: swout1 {
+> > +                             regulator-name =3D "vcc33-lcd";
+> > +                     };
+> > +
+> > +                     reg_swout2: swout2 {
+> > +                             /* VCC-IO to the console and microSD. */
+>
+> I guess you mean "GPIO headers" instead of console?
+>
+> Cheers,
+> Andre
+>
+> > +                             regulator-name =3D "vcc-io-card";
+> > +                             regulator-always-on;
+> > +                     };
+> > +             };
+> > +     };
+> > +};
+> > +
+> > +&r_pio {
+> > +     /* PL powers the PMIC bus itself; firmware must keep ALDO1 enable=
+d. */
+> > +     vcc-pm-supply =3D <&reg_aldo1>;
+> > +};
+> > +
+> > +&rtc {
+> > +     clocks =3D <&r_ccu CLK_BUS_R_RTC>, <&hosc>, <&r_ccu CLK_R_AHB>,
+> > +              <&osc32k>;
+> > +     clock-names =3D "bus", "hosc", "ahb", "ext-osc32k";
+> > +};
+> > +
+> > +&uart0 {
+> > +     pinctrl-names =3D "default";
+> > +     pinctrl-0 =3D <&uart0_pb_pins>;
+> > +     status =3D "okay";
+> > +};
+>
+>
