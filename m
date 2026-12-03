@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326114;
-	b=kTPhn7A4iO768zlg2otJcD+Li8x54Akb1phv0ZPAdk7UJPiYnmxF/rDqQVfdytqpAF7h
-	 8KnOOzEr2yJPbTkgJuRgWu7khp3ufMY1xNhH9zfonNL/jqygUHSPJFiMLkHJLQVBq0cuT
-	 /sJpxhV8Fsg6CwORDrtp0zGR4LzneI0yKX4WjBFCesZxmOKmgIwd0u8OWbPidPZxKsFpj
-	 Pv2kZl21fSOEO0PFp0FzjG0hVkmWgLbrgFr66rSSWlnNw1Zc0O87Tp8phY2Em/f1lhMvz
-	 0j5w9DLcS27I7/QVzZwy5ShktZMEYE9+3WbrntSUWW6ExAo9eBdTdrPB9GnHm9Yl8kA==
+	t=1796326145;
+	b=WugEM0FFzzxf94QxVsdz8rE5krcX03adEYdbbhPND7Uvws8LTFpE990kpXgpPTA1hkus
+	 z9K7I0bUJSfRUMD0E592ob4fwW+OYBHhYjy/BJ7YasB7rfFLqJCTw7RJJ32w9d9YKA4xA
+	 tD4BC3kLpI4Mrs8bjVkPXw+hME/PWmnb5b8+wSHy+MpAntXNGsUqV+zUCHI+k80gQcl1I
+	 FCu6vQMQ1oX6gxy3S+5Jn5a5YIE7LHApnPvcS06wTSyZIXAIA79qKZdGxlPrRxZ4P4498
+	 q9Y/AXD4cQilxVQY25zHuxz17RIbqxYZExNrqDP9A74fmkKpPAd99ua7Af/1mlUDvtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326145;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=OlvbdtF0TepVvQX9afcNyi8BjjIzYQur06cqUkES/9Q=;
-	b=cDSqVqbjMILJYbBrjdYdqRk8UFO3voMG5cSN1XvbZpyhgoIw0WtakNIvfLYsx1nTAinO
-	 tV/d8si49a9HsQMkdzSW+v+n1fs67bcGIfnQKDVWxBEPUDDhQ3aItB9Uehsm9vU2TZrxF
-	 0ysdA1TcJZpYy1x8/fpGawW2XyayhMsT4OA+QMJFTXf2mmAaR8kp2fFP4ymyqqXAR5XlE
-	 gfZzZcn5epwqDPKwafcvKDIsXSCv6jLERzl5ThDIcPORVPwbET7Hi/+VRVpcOwnNZvY6D
-	 R7p2dsq1WMLupclct5Ck5hVSHgZPzEXgeuJRyzfQWanK/PnfmA/HGVyYF4vorbt8Ahg==
+	bh=Z3tv2NeFsJITiJAd58Jo+z2iGo4Ch3Lr4ThVDtaeUSo=;
+	b=sSbTHVNVUK7FvYBf1pI1kUD4ojmk3l2CgskM+V2EvarZNOB0PyBK7uHyyAZclPmODawl
+	 xNRlZbgMYv/4AneiFrzQSScQd2Xnw357gNwFYr8NUt+9PJUdnoBXEVYiDx50xSxsrah95
+	 pCaf/CbJ4EV7AViITnYx+EaJQXVCLEfEbrFCPwo2JP/PyH5p/ncoYpVs8ZvP+B67RT9ME
+	 FlPvYzNGzSt5zQS0mvig2eFW4ZY4eFY0sr+2FiUgd9H3GhwtNmWZNcwYuBhM+G3nR0Rxp
+	 6COE68TKrtFgT9Ag4EPplkGzSkbJ98sGRkNAapwv2eZkpaLNG3Ty4CJIlUDEEb8ihhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpjnVdxw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=efJ4hEFU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88673606A688;
-	Thu,  3 Dec 2026 19:28:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0F6606A69B
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 19:29:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpjnVdxw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 981941F00931;
-	Thu,  3 Dec 2026 19:28:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=efJ4hEFU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 547D11F00A10;
+	Thu,  3 Dec 2026 19:29:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796326113;
-	bh=OlvbdtF0TepVvQX9afcNyi8BjjIzYQur06cqUkES/9Q=;
+	s=k20260515; t=1796326145;
+	bh=Z3tv2NeFsJITiJAd58Jo+z2iGo4Ch3Lr4ThVDtaeUSo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RpjnVdxwOsoXs4zwcP0qP8RaP/XXBeMlo47Vh1Wou5OQDty5feCxCSQyFggfEjFxJ
-	 5ZC8ctCsE4mpI+e5VDxbfG5rrsuYVK1z978u71yFIy3HZJjWTBy/Qs5Q8ioVyQxyFQ
-	 WNKpF/TU9kJx7CAVmtZ+OH1r20fvXwz/w8NnjkhMK6Fe3dWZwmTnurOz476SyNwNfo
-	 0IFXrdhmOqbjAAC4Mj/Awl3YhqmhJSbynzNUA8RbWbx3m7GizvzIvex6BRNEojkJyA
-	 tbnBfuc4b1lu/qeQfn7K0LZ6ng9Kzq1L/j+kwwIn8uSMSXPOvGj6PhDwcDTlq2hTuf
-	 KxE21HOo8jgOA==
-Message-ID: <sashiko-outbox-248505@kernel.org>
+	b=efJ4hEFUB7wKEuruSznUjhbueg1gEHxWkEJUETjMSQJAggVvIC1JRV7V2ZHi3zrWC
+	 +CO10trO/KIeoAgEzRhRO5rfZV3tg9naqN7kh8XdrzZDuMtsD5Ptg8JIBcy62Xmgu2
+	 siFvGdirs9Aozg7a8Z28voCnX8tipd2LNpkEOT6/Uq8KICM3haD5CYeyDI6kXQcmD7
+	 dpwJHmAFjSE2b6zwqvaCxsHQfhJRZu23kYUq5Ek+OaYqGesBcKUtwt31cN2Lntr4Gv
+	 nhxys0XgQk/dyo9YAdXHU4so3RAOapRUoxY25iwuGBMTUM7nrDDd4gpJLFWRT6334v
+	 5s0E/SVETHz7g==
+Message-ID: <sashiko-outbox-248508@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 5/5] arm64: dts: st: add LTDC pixel clock mux inputs
- on stm32mp25
+Subject: Re: [PATCH v3 6/7] arm64: dts: st: add D1 domain for STM32MP23
+ family
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gabriel Fernandez" <gabriel.fernandez@foss.st.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-ups_mp25_clk_syscfg-v6-5-76d65d1b811d@foss.st.com>
-References: <20261203-ups_mp25_clk_syscfg-v6-0-76d65d1b811d@foss.st.com>
- <20261203-ups_mp25_clk_syscfg-v6-5-76d65d1b811d@foss.st.com>
+To: "Patrick Delaunay" <patrick.delaunay@foss.st.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203181556.v3.6.I69d937a929c3e745f9d11db74298f0e1d91f0c2b@changeid>
+References: <20261203171721.1525015-1-patrick.delaunay@foss.st.com>
+ <20261203181556.v3.6.I69d937a929c3e745f9d11db74298f0e1d91f0c2b@changeid>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:28:33 +0000
+Date: Thu, 03 Dec 2026 19:29:05 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,61 +61,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: st: syscfg clocks[0] attaches CK_KER_LTDC to
-  syscon regmap
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] pmdomain: st: leak of link->domain.np refcount in
+  stm32mp_pm_domain_probe()
+- [Low] arm64: dts: st: commit message omits hpdma assignment to ret_pd
 --
 
-commit ee3cdb295fa05bcdffcd6456761965495db86435
-Author: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
+commit 39f9eab845e68b59820b35f05e3932b2b6ece627
+Author: Patrick Delaunay <patrick.delaunay@foss.st.com>
 
-arm64: dts: st: add LTDC pixel clock mux inputs on stm32mp25
+> arm64: dts: st: add D1 domain for STM32MP23 family
+>
+> Assign peripherals that require the Cortex-A35 cluster clocks to D1,
+> a child of the PSCI cluster domain. Keep the wakeup path separate from
+> D1; the domain models peripheral functionality, not wakeup routing.
+>
+> Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
 
-This commit adds the STM32MP255-specific compatible and the three LTDC
-pixel clock mux input clocks to the syscfg node in stm32mp255.dtsi.
+[Severity: Low]
+Should the commit message also mention that hpdma, hpdma2, and hpdma3 in
+arch/arm64/boot/dts/st/stm32mp231.dtsi are assigned to ret_pd, and why
+they belong to the retention domain rather than d1_pd?
 
-> diff --git a/arch/arm64/boot/dts/st/stm32mp255.dtsi b/arch/arm64/boot/dts=
-/st/stm32mp255.dtsi
-> index 7a598f53a2a0e..4d4d100d3f894 100644
-> --- a/arch/arm64/boot/dts/st/stm32mp255.dtsi
-> +++ b/arch/arm64/boot/dts/st/stm32mp255.dtsi
-> @@ -40,4 +40,10 @@ venc: venc@480e0000 {
->  		clocks =3D <&rcc CK_BUS_VENC>;
->  		access-controllers =3D <&rifsc 90>;
+> diff --git a/arch/arm64/boot/dts/st/stm32mp231.dtsi b/arch/arm64/boot/dts=
+/st/stm32mp231.dtsi
+> index deeda0a252ce8..d8295caa83012 100644
+> --- a/arch/arm64/boot/dts/st/stm32mp231.dtsi
+> +++ b/arch/arm64/boot/dts/st/stm32mp231.dtsi
+> @@ -130,6 +130,12 @@ scmi_vdda18adc: regulator@7 {
+>  		};
 >  	};
-> -};
-> \ No newline at end of file
-> +};
+> =20
+> +	d1_pd: power-controller {
+> +		compatible =3D "st,stm32mp-pm-domain";
+> +		#power-domain-cells =3D <0>;
+> +		power-domains =3D <&cluster_pd>;
+> +	};
 > +
-> +&syscfg {
-> +	compatible =3D "st,stm32mp255-syscfg", "st,stm32mp25-syscfg", "syscon";
-> +	clocks =3D <&rcc CK_KER_LTDC>, <&lvds>, <&clk_dsi_txbyte>;
-> +	clock-names =3D "ltdc", "lvds", "dsi";
-> +};
+>  	psci {
+>  		compatible =3D "arm,psci-1.0";
+>  		method =3D "smc";
 
 [Severity: Medium]
-Does placing CK_KER_LTDC at clocks[0] on a generic syscon node cause
-of_syscon_register() to attach it to the shared syscfg MMIO regmap?
+Does instantiating d1_pd expose a device_node reference count leak on
+cluster_pd in stm32mp_pm_domain_probe()?
 
-Because stm32mp2-syscfg does not register a custom regmap,
-of_syscon_register() fetches clocks[0] via of_clk_get(np, 0) and passes it
-to regmap_mmio_attach_clk().  Every syscfg regmap access then brackets the
-MMIO operation with clk_enable() and clk_disable() on CK_KER_LTDC.
+In drivers/pmdomain/st/stm32mp-pm-domain.c (commit "pmdomain: st: add
+STM32MP power domain"), stm32mp_pm_domain_probe() calls
+of_parse_phandle_with_args() into link->domain, taking a reference on
+link->domain.np.
 
-CK_KER_LTDC shares GATE_LTDC with CK_BUS_LTDC, starting at refcount zero.
-When stm32mp25_syscfg_mux_get_parent() reads SYSCFG_DISPLAYCLKCR during
-syscfg probe before simpledrm or ltdc claims the LTDC clocks, that cycle
-clears GATE_LTDC and gates off an active bootloader display.
+Neither of_genpd_add_subdomain() nor of_genpd_remove_subdomain() drops
+that reference, and the driver never calls of_node_put(link->domain.np) on
+probe error or deferral paths, nor in
+stm32mp_pm_domain_genpd_remove_subdomain().
 
-In addition, regmap_mmio_attach_clk() calls clk_prepare() once and never
-unprepares it.  Since parent CK_SCMI_FLEXGEN_27 uses the non-atomic OP-TEE
-SCMI transport (enabling the clock in .prepare), it stays enabled in
-firmware for the entire uptime, even when LTDC is unused or suspended.
-
-Having drivers/soc/st/stm32mp2-syscfg.c register a clock-less regmap via
-of_syscon_register_regmap() would avoid both issues.
+Registering a devm action to call of_node_put(link->domain.np) right after
+of_parse_phandle_with_args() would cover both probe failures and teardown.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-ups_mp25_c=
-lk_syscfg-v6-0-76d65d1b811d@foss.st.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203171721.1525=
+015-1-patrick.delaunay@foss.st.com?part=3D6
