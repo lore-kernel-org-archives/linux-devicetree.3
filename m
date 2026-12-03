@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287236;
-	b=lvZ6w/AyJWxWEW1h1OqpgCtdwY1tzPrJJ0eJ+8SepdpyKuu+iJytnRXjx/rEEMVTYqu1
-	 FWzQUM5HA8ZmCv9dkoj4NESk455KQJoTPIOM4zBER0qiKvIIb9/cNpDk7MZPzlrT525/s
-	 LQZps9QwjIuuv6lazQXbWMqbiALp7aQBns4jWDgKjZp89rcHaRX/+/e1MdZhfHBc/bMGF
-	 OusVgSYoOSajFsII4LhSQF8QT/mTxRwjz//hkFSMuQJyI9ZXc/6vSPFkFfMfN5pwYQxE4
-	 bPvzNmCosbdW87cMQWUCJ4bmiXedIs1Uml2vY3g9tO9tkHGrInnYaj//aGd5aR5Bz6A==
+	t=1796287255;
+	b=3f7jt9PI59RZCdSIWQZbgYdbxCx+jAc6ey03/RAwhQy1VSyeQiA74RmoptUp99Z2y1oK
+	 F+c5VF15ZzRuoAfCgoLhCb/kFsC7IRUHibv1tWy62qxs0baTmqMZQk2E/iAFwSI2d6jhT
+	 PaFwEYi+Rm7MFjFZowaNoIb4LJzulx4kJze8PmU7Fyu/62Yt6HzGeI463uumG6K0QrHxM
+	 slbPxNS50je+gtu2Vf+fjkf87n3Vean9h8rbmZbSCQX4V86jTWCJcqRYWSNQrgIhkWnWj
+	 flkZhLFTKx+D59hvNJlHYT4MX7XJQqNpKIn5HwCziO/fy31jrg7YE8ECCSV1DLJN/tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287236;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XL45Wv5pB5BO39wM4bHCbsxqrNrtL4otphCDB1BRlyk=;
-	b=T9v6SiGsoRB1bWVffkmKuD+XY7+Z5A5Z99qzHe3pzEnApnxV9AoBT+XhReZg14vdJZsU
-	 ecWRC5SLE3y0KGy32Bgpzia9tPl28Qc6WLj/NWbHF3/Pbx/cM/avasBPmAyPQfhrMiaba
-	 oaueio23cLbjGQltrhl+kze88cQuMER/aFzjaDPwWN9sWGmZMcrnk1R6Op7YHAq4aGmLj
-	 z2yDitkfR6hhAa0AcMWKC5LatvYl39VG+8qrOr3w1Oe8qK47ClHD8Qg9Yg3Idv9Ntb6aq
-	 hcXMHWPlU4PNROwVm8fM4X9IuO3gvNL5SC+2Fz2FUoCKcDhm3k0ARnDVEy/0qH3t52Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287255;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=NNgicm8Ys9mgiQF5TtisULvhYKJjNROvwIdttUPNp6M=;
+	b=PscfzEX85Q5i7TTo18NM0rB5ufx0nxtq+QRgPrrXaKp74r3nvhL7XZHxoPH2FelYTNo7
+	 x/OyapKvz0EcBHpZSNbLbof3lHLGO0FG54YPcuzVtkOoPYlwvxXXsgKN4MrpCkgNrRzd5
+	 Ul19XNIDiGOOW7w2oeoj0pKUkYGVElbWE1Sf8Y6J/XEHqS5c7tZg3X/bH34bsBdJM5chL
+	 m3zjaI3Rph6dSv+5kqWDYsryXFGUOZyglT3RFmt2/f2JcvN6/0ZHeLMD3uqWA3Js7enDU
+	 tKa2MuYmxqXqXDPHN0GgY8J6oG2yu8JR35yB5CnxEhW6BdDy5Mz5bo5Oa1vnfIk3HXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnpKvYcf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJtEnEvT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 581CD606A336
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 08:40:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C3BA606A32C
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 08:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnpKvYcf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEFB61F00927
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 08:40:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJtEnEvT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BA0B1F000C1;
+	Thu,  3 Dec 2026 08:40:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796287235;
-	bh=XL45Wv5pB5BO39wM4bHCbsxqrNrtL4otphCDB1BRlyk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=TnpKvYcfvgbyHiFHkXpJZOQjyogoR5bSU8dKp00TXRc+ng5av7h+niOuJUOEtdTH2
-	 1aaeobnnJI+x2bt5jxmvS2inrXgrOSTRsHoRc2IypHzjVM/LZCuq2Tph4zjoOW5IrK
-	 El3UHjJcbOe2EsqywzmVhME3pYzhibAQUbHgBztT3mjbJ2eDaLUTkbYeLwkoIa53qR
-	 etfDdt9O1C3rXaFLVod/YT38RV2XXyHjWJDJvKGH6p2L6kwWKI+o4r+yKDOojy/5vc
-	 3uytJuN37jj5vVBNeLTyfWT5X3moBJxaxf2fhwpXpr/tGr9WbPKaJiJXVDH5OO0XSL
-	 iGTSwCpCArFWA==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c1a3374400so11527570e87.2
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 00:40:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEVxUVdxJDQLYSUCKn/R3CmSU5sLtoit3ytJmdfMWlTj3z9ar7icb/tkqPHoLBzkMvlgBmiHJU1wxOs@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jgIszabdvmQW/zI60RAMYiiNUZUxiIGos/geSWNQvYYnTkPUg
-	HTO8Z5IUn5P7IMTAYRgnK6RdQGrH6MnB25ZZCJIaH2rjD1Qw7PAenArInXBuUG6l9EvjqwG7mPI
-	xxY5Y0WOU/G+nyuz+AKq6mZVH8o8JmE8=
-X-Received: by 2002:a05:6512:2342:b0:5bf:f39f:cfc1 with SMTP id
- 2adb3069b0e04-5c1bc800ad8mr12623670e87.31.1796287234698; Thu, 03 Dec 2026
- 00:40:34 -0800 (PST)
+	s=k20260515; t=1796287255;
+	bh=NNgicm8Ys9mgiQF5TtisULvhYKJjNROvwIdttUPNp6M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GJtEnEvTsojDLkqpLDFlAjxSJ4Mx1ktXV1NSPDnQ1d8lee8tnv6C4Ko/P5T8LLRWF
+	 INJmX3qCLOvttXfnRMDizO7YJHynvV7ZeiHwoj+RxKgvtM4YCq0/HoTr/csxPE6sun
+	 PIjk8h7h3pqnIL+qh6WCcG9WHvxHWeFBoL1Ut1O+brkY8jzJNXaKGAheYLpTFxZ5wg
+	 W3EBaZPHwd8FweIQrkyUSHMGsCqONk3U/9OWYGRXmzcPCyeF5MjPKZLhzy9wuf1fsJ
+	 BuRLLyxy8YGoRQg3FCMxjg5O6nVMHg5i4f3/SsWZs1Rdwh81G9XjMNC09309CqY47q
+	 SZelzGGypjwIA==
+Message-ID: <sashiko-outbox-247369@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v18 1/6] net: dsa: motorcomm: initialize
+ dsa_switch based on chipid
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kyle Switch" <kyle.switch@motor-comm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261202084022.3716891-2-kyle.switch@motor-comm.com>
+References: <20261202084022.3716891-1-kyle.switch@motor-comm.com>
+ <20261202084022.3716891-2-kyle.switch@motor-comm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 08:40:54 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,61 +60,71 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261125-almondplus-offload-rfc-v1-0-703175c6340c@gmail.com> <20261125-almondplus-offload-rfc-v1-5-703175c6340c@gmail.com>
-In-Reply-To: <20261125-almondplus-offload-rfc-v1-5-703175c6340c@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 3 Dec 2026 09:40:21 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=Jz=nZj8Sb3gWbt2UqzD8F+Nz_Lf8GNiXk2mXkSx9-fA@mail.gmail.com>
-X-Gm-Features: Aa3M54oZcU-EeQaD9e3crPc0rtw6mY_vxxPM0jQ2BifFhC4MKmhDlv6AnBqJUZE
-Message-ID: <CAD++jL=Jz=nZj8Sb3gWbt2UqzD8F+Nz_Lf8GNiXk2mXkSx9-fA@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next 5/7] net: dsa: qca8k: select the four-byte
- format before port activation
-To: filipp.dunsky@gmail.com
-Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Florian Fainelli <f.fainelli@gmail.com>, Simon Horman <horms@kernel.org>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
-	Hans Ulli Kroll <ulli.kroll@googlemail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Russell King <linux@armlinux.org.uk>, Christian Marangi <ansuelsmth@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
-	coreteam@netfilter.org, linux-arm-kernel@lists.infradead.org, 
-	linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Fil,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: dsa: motorcomm: chip ID read before SMI reset in
+  yt92xx_register_switch()
+--
 
-On Wed, Nov 25, 2026 at 9:50=E2=80=AFPM Fil Dunsky via B4 Relay
-<devnull+filipp.dunsky.gmail.com@kernel.org> wrote:
+commit 4dd56147d8289334bbc07f03f99e9d097c16b21b
+Author: Kyle Switch <kyle.switch@motor-comm.com>
 
-> From: Fil Dunsky <filipp.dunsky@gmail.com>
->
-> Select the requested format from the CPU ports before DSA chooses its
-> tagger. Stop packet actors and verify the switch header state before
-> opening user ports. Use MDIO for management and preserve both conduit
-> MTUs.
->
-> On teardown, retire flowtable lookups before changing the format.
-> Restore and verify the two-byte baseline before releasing the format
-> hold. The initial supported topology is the CS7542 dual-conduit QCA8337
-> arrangement; unsupported topologies remain rejected.
->
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+net: dsa: motorcomm: initialize dsa_switch based on chipid
 
-Over 1000 lines of code added to the QCA driver?
+This commit replaces the hardcoded dsa_switch initialization in
+yt921x_mdio_probe() with a lookup table indexed by the chip's major ID
+read from YT921X_CHIP_ID.
 
-Just to handle daisy-chaining this with another tagger, or something?
+> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm=
+/chip.c
+> index 82f364986aebd..197dadb1046a4 100644
+> --- a/drivers/net/dsa/motorcomm/chip.c
+> +++ b/drivers/net/dsa/motorcomm/chip.c
+> @@ -2699,6 +2699,68 @@ static const struct dsa_switch_ops yt921x_dsa_swit=
+ch_ops =3D {
 
-The idea with the taggers are to work independently of one another,
-not to incur enormous patches to handle this or that special case, they
-should be re-usable independently of how they are chained together
-so this patch is just one big warning sign that something is off with this
-patch series.
+[ ... ]
 
-Yours,
-Linus Walleij
+> +static int yt92xx_register_switch(struct dsa_switch *ds)
+> +{
+> +	struct yt921x_priv *priv =3D dsa_to_yt921x_priv(ds);
+> +	struct device *dev =3D yt921x_priv_to_device(priv);
+> +	const struct yt92xx_series *series;
+> +	u32 chipid;
+> +	u32 major;
+> +	int res;
+> +
+> +	mutex_lock(&priv->reg_lock);
+> +	res =3D yt921x_reg_read(priv, YT921X_CHIP_ID, &chipid);
+> +	mutex_unlock(&priv->reg_lock);
+> +	if (res) {
+> +		dev_err(dev, "Failed to read Chip ID with errcode: %d\n", res);
+> +		return res;
+> +	}
+> +
+> +	major =3D FIELD_GET(YT921X_CHIP_ID_MAJOR, chipid);
+> +	series =3D yt92xx_series_lookup(major);
+> +	if (!series) {
+> +		dev_err(dev, "Unknown Chip ID: 0x%x, or unknown Major: 0x%x\n",
+> +			chipid, major);
+> +		return -ENODEV;
+> +	}
+
+[Severity: Medium]
+Does reading YT921X_CHIP_ID here before yt921x_reg_mdio_reset() break
+recovery when the 4-frame SMI slave state machine is out of phase at probe
+time?
+
+Previously, the first register access happened in yt921x_dsa_setup() ->
+yt921x_chip_reset(), right after yt921x_reg_mdio_reset() realigned the SMI
+state machine (added in bc686737f555 ("net: dsa: motorcomm: Resync SMI
+slave before register access")).  With yt92xx_register_switch() running in
+yt921x_mdio_probe() before dsa_register_switch(), a misaligned SMI bus
+causes yt921x_reg_read() to return the 0xdeaddead sentinel (or a stale
+address), so yt92xx_series_lookup() fails with -ENODEV before
+yt921x_chip_reset() is ever reached.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202084022.3716=
+891-1-kyle.switch@motor-comm.com?part=3D1
