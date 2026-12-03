@@ -1,98 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288208;
-	b=glZgBml5cwBNl6nIehdaybD0iv1lo8MV4hmIK6GrWqOvDR7PbR5WpCTtEn4mek2k6th4
-	 TqtL9RngT6t7gP1i9N7isDW/JjpeZCMjVEUlB6De71mQA7FdFGLzHnjr9oBO58DRj/+1o
-	 2/zuHeubk3rrkGdBJwjFteQIhZfkf2cbxjHJIXiFkuNE+gFyxfM6tLLbxTjxs5MqLV5Or
-	 ST8mEWMvla7PkdK6PfbE+Tw9VX4HvXxyEWoFw8HOsrFjHJyCX/P0JPltqSIy+FoEdSnOp
-	 ieM59+WxzR14sAWBxiaCbtJdP74MktopHfmTq/DuGNuEOAK4hfxToyM03pA0wzcgSng==
+	t=1796288248;
+	b=fYrtNDLnjE3h6Te9aR/9x8Ro2EYN6Vt3RqP80PCGX+8yVpF1fynRO2fB4bs/L7hhL7K3
+	 8PDb46gcMU/QKjV4lFcuuLGC6o7QddQ+JYy/hlxr7MZgVqFxR5rCohq9cC3dBVaa5pWO+
+	 vNDiksDXnWWd/wyfj6NWnqnHJmAgakzgP4KhvCIfZFKzv2nhy9bo0fIlF1mdHa3cxK0r0
+	 zFsyJ+pq70XZeyqQYtwSWaa68Hvt2R/d3piGasma/+atRO2gV0oblL+/ZwVQpYYrZUiSR
+	 Uh8L8MBChtSR15z6OFxCITNVpS9Eq7QLDJf06v9vKh8cx5p2SHMJP2O+8bi+YrXZWKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288208;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ey/iTMv8pjwqRse6uJn9QAgU12ZwNKjEKZyM2bkIuBs=;
-	b=IAmU1e9HBNp/M/H2Sgi8fW5ntvVCEpuGDA/QS0ey+A4NUj3Q7bPzv2AV1caplfXN0B2+
-	 GzrphJl9cCVRYjTLrP3LOjkNDn79AyFBZGtfJ2TghnM6vCUeV2I1o71I9Cj8UpqNd1rAS
-	 RiQthtIHDDqjVsL151YZY0SOXn1vPySR9J+WqcqmzQgAiu3J3GMvHNWVnFoGWqxlAnhuD
-	 M20Y7bld+O082MX9hIb6qJIHYRfcpqX3xl/VHUi6CtolNO3gZyzR9tr8mYUGP3NQbxXsv
-	 v3mRmcsM4coQoW7I2e20wF3EOdePXeiarC5RM8ykG971JuE+QwShxw03zus5pqNFN+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288248;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=W+cHc/oGpKm2egd9GJYFQoTlXDXMkahi4/tWf5jyth4=;
+	b=jELwZnPwa6lYIepJI9//BbLNLSwd0KtMEBDzWY8x1R4FYw5yl3iAz+cKnTrr+dvdk2X3
+	 deBw5iP3vwDEH0sm3/fZzTjR8bLNtR07R1QxxWosfhjn6piwXtUeG7MunXG4l+BI93MmW
+	 J5tp14nha5OScKkg/dSF5EcLzOajYDfkaXrJXeV8YFeEA5h6eWBL/KeKfAab5nPF3EAcJ
+	 VZ06n/A23O9EhQqVOJbSwWpSy0ANvQYLQWtLeYDLOyvIV8IlJBr2bAS0u7mzZ4KedjVqN
+	 Ka/JS2TtsrW4ZGdtzWjRN4jSUIScTqGb5Zvxf9/xtaeovTc4JwdyMNz8BNgX0R7nLVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=egEqH26N;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJQAzSsN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FDFA606A32D
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 08:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FDFA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1EA8606A322;
+	Thu,  3 Dec 2026 08:57:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=egEqH26N
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so145616905e9.2
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 00:56:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796288206; x=1796893006; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ey/iTMv8pjwqRse6uJn9QAgU12ZwNKjEKZyM2bkIuBs=;
-        b=egEqH26NSsb2DW/m8H4quhtn3r4/l7l3m1cGyfJ3bCdk1Lq1HSYRm80rPaJkfRwXm9
-         VPkDHR0wtM/rfR3BRBu3W48rdgD8vasPkj7KyFvHSACIIjjD7W169QpgBKdtb+quoNLl
-         GFVnpJq2mn073utXeYYl8JSef+DroZBBQMEklQRWHIaGkOfObx6qJkHhqYObcajCv5Kk
-         pl5xsxq4+eORh6DLOfbUROIJJXPJaF2uDR781ADcHgBAzkCEzEi8fTbRgaNkEND8rvQu
-         a71aW+KX/TWI/4dXR167XcZQrYmkrhY07UW6BZGa57ZiIEiHL7qX7XxQxCWuewzFucoM
-         wrZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796288206; x=1796893006;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ey/iTMv8pjwqRse6uJn9QAgU12ZwNKjEKZyM2bkIuBs=;
-        b=LEGa5i78DhWwy0PWif4Iat8NdLkVdlfWz33Xubor2tsgSw0imd2MinExsWpjlTLdW4
-         ExrqNyIdsPk72agmP+aF8PkoWASBfxE0tjotPhimgl1UerYHyYMKmoV4g0pLlIsXYSKj
-         aIumgvYuqYgAeRYszPyBNYiThsAUFZS8UUp4G1l81lQoJ7sn9UCIiTRduNh6Gr59lSTH
-         MLRZsvNl6RuIaYUDT9EesZTVtBYMNDVdCkuvudqJLbYYcJsUYhammNAdGlqv7XWTyMLc
-         /zxKgmraKairVSqBjGndIy/CvaxiUpZZ7kW/WZheW7rq/e0i/aVAkgwNGVTb0gyLwBUI
-         C1wQ==
-X-Forwarded-Encrypted: i=1; AL+hErHLpW7KSeHfRa/fvZdXahQItiIJoVptJkgnR+0f8oqoKKqQDwmjNedOyGxaDQKwdu/jtTKDW1mjyOhs@vger.kernel.org
-X-Gm-Message-State: APuU4Z8l2ODBTfFAVbpcFyiiCIKj7Jzyy1GxsWqSm2v3PLQCNB+VC56T
-	XPYVtuiMbWv43OJT2S3GvAfdrsKDN59L2vsNjy5PUl8r7Yi0uPIq0/A0H4lXz3Lp+2w=
-X-Gm-Gg: AZFdTZchlUL5M4Y/7v+UfzGruV9CEUOK7BRZuKsCA2rXQmR4uMRecKHuka1MaXTDwh+
-	9Z11q4xQpPRs6QJCE/vWR/SMhYfiZfWcnvRY1vJ6PagTab9v6p+vCUgy0A2lZcohBCdRtFyUDSg
-	NQTma+eRbBjFZFUayCF/4oQ5yHtIW8+JjS52ZqIw/pdf8O5FALipcPKpEI/4+sAE2mILCdbFgY9
-	MnxXs7dwC6Lkt95I+dwknnHzkqFHiDKL+cNzj+kg8mEu3qVODl099CIvRq8vzRmuL+F720wl5ai
-	V+6bEsrxO32G346fMLvhTwuC9Sz55H2dFP43mCt6yTq45ID82YlyxzLagZlzyhs4y1/TZpGqIok
-	lu8kN8W1kK33/4Np3EcMR1gP8ERJ5giGbG3EgbPYeFAY0qbYS+hRYmebgUVZ3SjZiS1Saf9AnhA
-	OGcfsfJCJgnh/D02ADhd0micEBFsNBpQ3EVRszihqI5bYMivJrndF6uyz0aZ6IHzJVk+eJs2oCP
-	onnB+TYt5ZYDJJvZq4+rrWtdxex0qoKTs1eSuVwa9B8YCksPVQkkAtmJVAMycgGh8kou3YipZi4
-	7nltj0bzvGC9Uqtv/R9vH52RcVbC+5Z4e7cZMbWhLK+Kv5UsECdMQrhh0/oLqH+uLZb3fnz7Raw
-	/XyFbb+LYts3UNw==
-X-Received: by 2002:a05:600c:6749:b0:4bb:5f95:c014 with SMTP id 5b1f17b1804b1-4bb8880f283mr839601195e9.19.1796288206456;
-        Thu, 03 Dec 2026 00:56:46 -0800 (PST)
-Received: from localhost (p200300f65f125a0827810b02e4c0a7c9.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:2781:b02:e4c0:a7c9])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe00792dasm59280595e9.5.2026.12.03.00.56.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:56:45 -0800 (PST)
-Date: Thu, 3 Dec 2026 09:56:44 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Akhilesh Patil <akhilesh.patil@linux.dev>
-Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org, 
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org, 
-	joshua.crofts1@gmail.com, maxwell@maxwelld.cc, linux-iio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com, 
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v2 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <axEt2HAgqaBG5SC-@monoceros>
-References: <cover.1796211342.git.akhilesh.patil@linux.dev>
- <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJQAzSsN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FD0B1F00893;
+	Thu,  3 Dec 2026 08:57:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796288248;
+	bh=W+cHc/oGpKm2egd9GJYFQoTlXDXMkahi4/tWf5jyth4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YJQAzSsNYNPQxozAboKgS6tlqD7AdGTWY93sctALXVmwAEKavhbg1vlc3IbpLGCvF
+	 dse8ECSvjuixA8EM2mmk2IiYevjPHi5Qb5vXdzXUXrKYQ2UPa1JsykBLBc3lO0b0aS
+	 ZG9H6RR9WmMuVLNIGqwBR65xt43SKdegwmwW+vOXzhHuMEOZG9T4seMTIjr05uHdM5
+	 gZEPdPDQZqTxEiSQmY6Oi3SiPk9h8fYG23mu7moOuo2Jd5+rDI++69LSvx2gwVrxlI
+	 YxCfVIoml2ZHmazVL4LQySaO7Wgj4FQ4HaOvCdGHCZAaAAOMSbcsNuZbcEieOaXgEY
+	 nV4O+i7+TV8gA==
+Subject: Re: [PATCH net-next v18 1/6] net: dsa: motorcomm: initialize
+ dsa_switch based on chipid
+From: netdev-bot+sashiko@kernel.org
+To: kyle.switch@motor-comm.com
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, mmyangfl@gmail.com,
+ horms@kernel.org, linux@armlinux.org.uk, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, david.laight.linux@gmail.com, ming.xu@motor-comm.com,
+ xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com,
+ sijia.huang@gl-inet.com
+Date: Thu, 03 Dec 2026 08:57:26 +0000
+Message-ID: <179628824686.3146.10831703982542427707@kernel.org>
+In-Reply-To: <20261202084022.3716891-2-kyle.switch@motor-comm.com>
+References: <20261202084022.3716891-2-kyle.switch@motor-comm.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,161 +67,189 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="pvekt5agzvkr43nj"
-Content-Disposition: inline
-In-Reply-To: <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
---pvekt5agzvkr43nj
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-MIME-Version: 1.0
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-Hello,
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-On Wed, Dec 02, 2026 at 12:25:22PM +0000, Akhilesh Patil wrote:
-> Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
-> Use serdev interface to communicate with sensor over UART.
-> Implement read co2, get software revision, get instrument number
-> commands.
->=20
-> Tested on TI am62x sk board on UART5 with 1200 baud rate.
->=20
-> Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
-> ---
->  MAINTAINERS                   |   7 +
->  drivers/iio/chemical/Kconfig  |  10 +
->  drivers/iio/chemical/Makefile |   3 +
->  drivers/iio/chemical/acd10.c  | 389 ++++++++++++++++++++++++++++++++++
->  4 files changed, 409 insertions(+)
->  create mode 100644 drivers/iio/chemical/acd10.c
->=20
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index e8f06145fb54..a5d70cd11dda 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -3743,6 +3743,13 @@ S:	Supported
->  W:	http://www.akm.com/
->  F:	drivers/iio/magnetometer/ak8974.c
-> =20
-> +AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
-> +M:	Akhilesh Patil <akhilesh.patil@linux.dev>
-> +L:	linux-iio@vger.kernel.org
-> +S:	Maintained
-> +F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
-> +F:	drivers/iio/chemical/acd10.c
-> +
->  AOSONG AGS02MA TVOC SENSOR DRIVER
->  M:	Anshul Dalal <anshulusr@gmail.com>
->  L:	linux-iio@vger.kernel.org
-> diff --git a/drivers/iio/chemical/Kconfig b/drivers/iio/chemical/Kconfig
-> index b22afa1f6d59..2bbf49135997 100644
-> --- a/drivers/iio/chemical/Kconfig
-> +++ b/drivers/iio/chemical/Kconfig
-> @@ -5,6 +5,16 @@
-> =20
->  menu "Chemical Sensors"
-> =20
-> +config ACD10
-> +	tristate "Aosong ACD10 CO2 gas sensor"
-> +	depends on SERIAL_DEV_BUS
-> +	help
-> +	  Say Y here to build Aosong ASAIR ACD10 CO2 (carbon dioxide)
-> +	  sensor driver.
-> +
-> +	  To compile this ACD10 driver as a loadable kernel module,
-> +	  choose M here: the module will be called acd10
-> +
->  config AOSONG_AGS02MA
->  	tristate "Aosong AGS02MA TVOC sensor driver"
->  	depends on I2C
-> diff --git a/drivers/iio/chemical/Makefile b/drivers/iio/chemical/Makefile
-> index 2287a00a6b75..2187f596728c 100644
-> --- a/drivers/iio/chemical/Makefile
-> +++ b/drivers/iio/chemical/Makefile
-> @@ -3,7 +3,10 @@
->  # Makefile for IIO chemical sensors
->  #
-> =20
-> +CONTEXT_ANALYSIS_acd10.o :=3D y
-> +
->  # When adding new entries keep the list in alphabetical order
-> +obj-$(CONFIG_ACD10)	+=3D acd10.o
->  obj-$(CONFIG_AOSONG_AGS02MA)	+=3D ags02ma.o
->  obj-$(CONFIG_ATLAS_PH_SENSOR)	+=3D atlas-sensor.o
->  obj-$(CONFIG_ATLAS_EZO_SENSOR)	+=3D atlas-ezo-sensor.o
-> diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
-> new file mode 100644
-> index 000000000000..a77dde636ea7
-> --- /dev/null
-> +++ b/drivers/iio/chemical/acd10.c
-> @@ -0,0 +1,389 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * ACD10 CO2 gas sensor driver
-> + *
-> + * Copyright (c) 2026 Akhilesh Patil <akhilesh.patil@linux.dev>
-> + *
-> + * Datasheet:
-> + * https://www.es.co.th/Schemetic/PDF/ACD10.PDF
-> + *
-> + * TODO additional features:
-> + *	1) single-point calibration feature.
-> + *	2) Sensor preheat wait feature.
-> + */
-> +
-> +#include <linux/array_size.h>
-> +#include <linux/bits.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/completion.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/errno.h>
-> +#include <linux/iio/iio.h>
-> +#include <linux/iio/sysfs.h>
-> +#include <linux/iio/types.h>
-> +#include <linux/jiffies.h>
-> +#include <linux/mod_devicetable.h>
+- [Medium] yt92xx_register_switch() in drivers/net/dsa/motorcomm/chip.c
+  is called from yt921x_mdio_probe().
+- [Low] The commit message promises a "data-driven lookup by the chip
+  ID", but yt92xx_series_lookup() in drivers/net/dsa/motorcomm/chip.c…
+- [Low] The patch adds YT921X_AGEING_TIME_UNIT (5000U) in chip.h and uses
+  it to compute the advertised ds->ageing_time_min/max in…
 
-In his review of v1
-(https://lore.kernel.org/linux-iio/20261122192823.6a3430e6@jic23-hlaptop/)
-Jonathan wrote about <linux/mod_devicetable.h>:
+--
 
-	Not needed any more unless something is wrong in the serdev
-	header. These are now assumed to always come from the bus header.
+net: dsa: motorcomm: initialize dsa_switch based on chipid
 
-With "These" refering to *_device_id=20
-I confirm that <linux/serdev.h> indeed provides of_device_id (which is
-the only one used in your driver). As I'm working on removing that
-header, please drop it.
+This commit replaces the hardcoded dsa_switch setup in yt921x_mdio_probe()
+with a lookup on the major revision read from YT921X_CHIP_ID. It adds
+struct yt92xx_series and a yt92xx_series_table[] with a single YT921x
+entry. The matched series is stored in yt921x_priv.
 
-> +static const struct of_device_id acd10_of_match_table[] =3D {
-> +	{ .compatible =3D "aosong,acd10", },
-> +	{ }
+> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
+> index 82f364986aebd..197dadb1046a4 100644
+> --- a/drivers/net/dsa/motorcomm/chip.c
+> +++ b/drivers/net/dsa/motorcomm/chip.c
+> @@ -2699,6 +2699,68 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
+>  	.setup			= yt921x_dsa_setup,
+>  };
+>  
+> +static const struct yt92xx_series yt92xx_series_table[] = {
+> +	[YT92XX_MODE_YT921X] = {
+> +		.name = "YT921x",
+> +		.max_ports = YT921X_PORT_NUM,
+> +		.num_lag_ids = YT921X_LAG_NUM,
+> +		.ageing_time_min = 1U * YT921X_AGEING_TIME_UNIT,
+> +		.ageing_time_max = U16_MAX * YT921X_AGEING_TIME_UNIT,
+
+[Severity: Low]
+This isn't a bug, but the advertised ageing range now uses the new
+YT921X_AGEING_TIME_UNIT. The function that programs the register still
+uses a literal:
+
+drivers/net/dsa/motorcomm/chip.c:yt921x_dsa_set_ageing_time() {
+    ...
+	/* AGEING reg is set in 5s step */
+	ctrl = clamp(msecs / 5000, 1, U16_MAX);
+    ...
+}
+
+Should yt921x_dsa_set_ageing_time() use YT921X_AGEING_TIME_UNIT, or the
+series data? Then the range DSA validates against and the value written
+to YT921X_AGEING would come from one definition.
+
+Later in the series, YT922X_AGEING_TIME_UNIT is added with a value of
+6000U. The YT922x ops don't install .set_ageing_time today, so nothing is
+mismatched yet. The two values could drift apart if the op were ever
+shared.
+
+> +		.dscp_prio_mapping_is_global = true,
+> +		.assisted_learning_on_cpu_port = true,
+> +		.switch_ops = &yt921x_dsa_switch_ops,
+> +		.mac_ops = &yt921x_phylink_mac_ops
+> +	},
 > +};
-> +MODULE_DEVICE_TABLE(of, acd10_of_match_table);
+> +
+> +static const struct yt92xx_series *yt92xx_series_lookup(u32 major)
+> +{
+> +	if (major == YT9215_MAJOR || major == YT9218_MAJOR)
+> +		return &yt92xx_series_table[YT92XX_MODE_YT921X];
+> +	else
+> +		return NULL;
+> +}
 
-Please also drop the , just before the closing }.
+[Severity: Low]
+The commit message describes this as:
 
-Best regards
-Uwe
+  "a data-driven lookup by the chip ID and Major"
 
---pvekt5agzvkr43nj
-Content-Type: application/pgp-signature; name="signature.asc"
+However, yt92xx_series_lookup() is a hardcoded if-chain over the majors.
+The supported majors are already listed in yt921x_infos[]. During .setup,
+yt921x_chip_detect() reads YT921X_CHIP_ID again and matches it against
+that table. Isn't this a second copy of the same list?
 
------BEGIN PGP SIGNATURE-----
+If a major is added to one list and not the other, probe in
+yt92xx_register_switch() and setup in yt921x_chip_detect() would disagree
+about whether the chip is supported. The later patch "net: dsa:
+motorcomm: Add support for Motorcomm YT922x" already has to update both
+places for YT9224_MAJOR.
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRLskACgkQj4D7WH0S
-/k65nAgArgO5JF/L/facEGp2ca3ovI/q2lyzvE5TrcbHH2snWz/wveijmy+sN/oN
-0WahR3+Vog1zVESOlkgm8EoqQcPc69exXrQ561V6YwJFo8WJ4moZVSHbyi6fhoS9
-oOtRtadMgCUajhaftKwRJsGh4E1xAVNGECP2QBSQRj4A0FijsDFRLHOCKew9fSDe
-4CctUiqMoAVhaQLvuSOLNT50n07F2rB5FSP/oqQ5Urtx3do8ok7eVsMjhXhi+xEr
-VubcYAyWSpQp9Q/46CaTNEMTyly7E8k5VIjacPz6YguFJrn8j5nkSXL8bqqBZHuO
-WeelYCsWVAwdpFpnwSxwDAiioXiFqw==
-=a+gZ
------END PGP SIGNATURE-----
+Would it be simpler to add a series pointer to each yt921x_info entry and
+do a single detection pass?
 
---pvekt5agzvkr43nj--
+> +
+> +static int yt92xx_register_switch(struct dsa_switch *ds)
+> +{
+> +	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
+> +	struct device *dev = yt921x_priv_to_device(priv);
+> +	const struct yt92xx_series *series;
+> +	u32 chipid;
+> +	u32 major;
+> +	int res;
+> +
+> +	mutex_lock(&priv->reg_lock);
+> +	res = yt921x_reg_read(priv, YT921X_CHIP_ID, &chipid);
+> +	mutex_unlock(&priv->reg_lock);
+
+[Severity: Medium]
+Is it safe to read YT921X_CHIP_ID here before the SMI state machine has
+been realigned?
+
+This is now the first register access to the switch, and nothing calls
+yt921x_reg_mdio_reset() before it. The comment above
+yt921x_reg_mdio_reset() describes this ordering as the problem the reset
+was added to solve:
+
+ * An SMI register access is 4 MDIO frames. An interrupted access leaves the
+ * machine in an unknown state, and every following access fails or acts on a
+ * stale address.
+ ...
+ * Furthermore, the driver verifies the chip id before
+ * firing the reset, so the reset can never be triggered reliably.
+
+yt921x_reg_mdio_read() only checks MDIO bus return codes. The FSM can be
+left misaligned, for example by an interrupted access from a bootloader,
+a kexec, or a previous driver instance. In that case the read still
+succeeds, but returns 0xdeaddead or stale data. For example, starting in
+DHw:
+
+  DHw --awr--> AH --awr--> ALr --dr--> 0xdead --dr--> 0xdead
+
+The major then comes out as 0xdead, yt92xx_series_lookup() returns NULL,
+and probe fails:
+
+yt921x_mdio_probe()
+  yt92xx_register_switch()
+    yt921x_reg_read(priv, YT921X_CHIP_ID, &chipid)  /* returns 0 */
+    yt92xx_series_lookup(0xdead)                     /* NULL */
+    return -ENODEV;
+
+This happens before dsa_register_switch(), so .setup never runs and
+yt921x_chip_reset() never gets to realign the FSM:
+
+drivers/net/dsa/motorcomm/chip.c:yt921x_chip_reset() {
+    ...
+	res = yt921x_reg_mdio_reset(priv->reg_ctx);
+    ...
+	res = yt921x_chip_detect(priv);
+    ...
+}
+
+Probe is not retried after -ENODEV. The switch ports stay unavailable
+until the driver is manually unbound and rebound.
+
+Before this patch, probe did no register access, so the realign always
+ran first. The later YT922x support patch keeps the same read in
+yt92xx_register_switch().
+
+Would it work to call yt921x_reg_mdio_reset(priv->reg_ctx) under
+reg_lock before this read? Another option is to pick the series from the
+OF compatible and leave the chip ID check to yt921x_chip_reset(), after
+the realign.
+
+> +	if (res) {
+> +		dev_err(dev, "Failed to read Chip ID with errcode: %d\n", res);
+> +		return res;
+> +	}
+> +
+> +	major = FIELD_GET(YT921X_CHIP_ID_MAJOR, chipid);
+> +	series = yt92xx_series_lookup(major);
+> +	if (!series) {
+> +		dev_err(dev, "Unknown Chip ID: 0x%x, or unknown Major: 0x%x\n",
+> +			chipid, major);
+> +		return -ENODEV;
+> +	}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202084022.3716891-1-kyle.switch%40motor-comm.com
