@@ -1,80 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310704;
-	b=lJvhtvQdhr3xL+wBnqa52Y/pJxZ6q8BStIhYzuYM+H16DRy/YjJEIJHX8zS1Zf7W9ZXR
-	 +NCXOsFuWqO86xaXfBpIZqF0ysESw11AtlqOFBjwpqzDcJi1YmipBBC3NAbRwGzoQUq4+
-	 mI52yqDLgQdPsLyzOhcERN6V9bsbRR6UZAvV+pffYzPTLwve8SYT0jdSPHeF/KoPYz5Va
-	 Ze4VGmp9EQJ4aP4mGAXIw/04/mBNT7fkHa3KaMRCop6Y0Dvhr0354VQ1J2B/4c8nN1dmG
-	 wjzZpLjxikuv6BitcpaU66FYrJOze94vz6soJE/6UeBxt9BI2CtnsY/72UGG9rm8ThA==
+	t=1796310707;
+	b=gxB5/eIugNqexW7YgzU7v8swopBZdrlVZdI+GaWMLlV2MN6ulZvJrviSyP2miixz5PZF
+	 VJNZ1b+G5WTRGLasLeSNe6bMze5ZiwtTnlitC67ug2VWD+CppV2DdCTrgmxcWbLFXzncD
+	 kf3HSFQV299EVFjINppGGVorW6lkrvgoUvex6AhbbjR3+cUS+Tm95PwQ2IL7RXd3WH4b5
+	 JYZQRniT5VCiuA6XDm0ixkWGUpcwzrZRTg4VSh1NLVCgTV+m5Lj3eLHkmlyYqWKgeevoU
+	 3dB8yMN84w1/B/N0R8p54iVNSj+okhtOBs18NqwY4gD+9+JQdzcMahu1CHcdd0+fRHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310704;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
-	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:X-CPGSPASS:
-	 cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=XARA47CHztPfnl62lOU3Pf45NSs31UvejTKdp5sdhdk=;
-	b=hO8e507APb3usYkkduUAW44jNdGs23RyTw4GPpi/EqSjVWuKnxo6RJQRqLosccOt/EIS
-	 Gb5+p4696MdDx+lHOAJG1iWVwsIv0Mj/ANp5RSL/BU+NgWSs7WPMn9rJYg7lJozeBmd6s
-	 NYiVDgsWlLac9m4TVYDxYpMcAVHWUxnuKXB7wwtDuJPHieWHVNGYPeyaGGIzMQe51sbOd
-	 QRejXQwRLxL5z5CgYWGs+YAAJCELK9suDGTIxUwMORAtBcpuYJgtmPOJ/DqLm3URRPGpg
-	 UtrvSxdzEIkEdU4fTSq4MmwvbOBsnFq1pEehhspZrOAcW9rz6eAYIN9Ie5k/3Q2OkLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310707;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
+	bh=tn0+7eax+tLt45/53c8f/61NKOWn+n+aRA8e9bLnfaU=;
+	b=VfvaATWIx67X9QY5N3LBrxdsTFjGk9daEUKn6Z1LPa4buB2Nd6D2xs5ybJWjS36T3CCc
+	 7GtcOrS2ntGt8GPD1iLNiKeg5xVdy7qIpJN5ttJNKNxPXpNehq7oUTEz2LK5ehSx2WOTP
+	 x4SlsD2Z8DmoeF7eqEzFHbyj35uTFFzF5bNjpaUj7x7a4KDNsZtWtuMSMXd94/nfPAbyB
+	 Q3Fk8nDJn7yP7ZlGGTPuZRxWSQdR0H2+Pf8MEKMAOhjTLUv/3K0QwJubZ9AdmcaiuG5b4
+	 wxwAMd6Ba64/QiOm36BYrXlWHmVoHNB4RR176c0HF5vWL1tRmIDPCLE+1dKN3noyzhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Z0OAzPuk;
-	arc=none smtp.remote-ip=203.254.224.25
-Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PjUGi1gp;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D234606A335
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:11:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D234606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B00FD606A332
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:11:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B00FD606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Z0OAzPuk
-Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
-	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261203151141epoutp025d769648fe70231bdfb6af5f6d9d3d9a~txxDppxPP2464424644epoutp02p
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:11:41 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261203151141epoutp025d769648fe70231bdfb6af5f6d9d3d9a~txxDppxPP2464424644epoutp02p
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796310701;
-	bh=XARA47CHztPfnl62lOU3Pf45NSs31UvejTKdp5sdhdk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Z0OAzPukgY6Qk4AX2SG9XAgn6wBQdsp0cyJImdauYxg2VearbcYz9Hn2oB0ATV7ET
-	 319aAJPGP4HzhJjsLMxQWt02/WQ501ZfAw8F5Vgqfpx6UBaRjQvq9L7vD3DlXL9soX
-	 qDvV8sY1SzRXQjo9Qr0ryS8CvplyDqeLFkiN60i4=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
-	20261203151140epcas5p2c080be48aeaaa3f6405afd5bd778a3e4~txxCjP0du2117821178epcas5p2s;
-	Thu,  3 Dec 2026 15:11:40 +0000 (GMT)
-Received: from epcas5p1.samsung.com (unknown [182.195.38.88]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jgJ4W4TQwz3hhT3; Thu,  3 Dec
-	2026 15:11:39 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
-	20261203145333epcas5p350dec97f0172073655b88ad9b9d5a4a8~txhOQDvB20583205832epcas5p3B;
-	Thu,  3 Dec 2026 14:53:33 +0000 (GMT)
-Received: from bose.samsungds.net (unknown [107.108.83.9]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261203145331epsmtip1789f68b2606dbe6ed849716609b958fb~txhL486723131831318epsmtip19;
-	Thu,  3 Dec 2026 14:53:31 +0000 (GMT)
-From: Raghav Sharma <raghav.s@samsung.com>
-To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
-	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
-	conor+dt@kernel.org, raghav.s@samsung.com
-Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
-	pokala.reddy@samsung.com
-Subject: [PATCH v4 08/14] clk: samsung: exynos8855: add block peris clock
- support
-Date: Thu,  3 Dec 2026 20:40:40 +0530
-Message-Id: <20261203151046.1562399-9-raghav.s@samsung.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203151046.1562399-1-raghav.s@samsung.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PjUGi1gp
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 7FD98C0133F;
+	Thu,  3 Dec 2026 15:11:56 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0E292604ED;
+	Thu,  3 Dec 2026 15:11:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A078A11EA1896;
+	Thu, 03 Dec 2026 16:11:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796310700; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=tn0+7eax+tLt45/53c8f/61NKOWn+n+aRA8e9bLnfaU=;
+	b=PjUGi1gp5q7ooubSfIhPrZOMtM69OtA5TyXClXPAy5RyGGbUfBnDEpyXDnhoN59ElQvM7f
+	a//ZBJJfnIXTtV0YtThTx7JMiDeDgjeqtTRw8eMnqdaeIhjAdxx5UMH9xsg49ZtURbS4b1
+	TU0uSj7bv8YeQ/044TCFu2271EqKfsRofwdDuBy+uXyawkP1Pdy8WulOyByHtMT5XaPnLo
+	y81OGTZW3PtaQhJ2tCdgPd3Vl907yo8rETzFmFOZNLk1RKLGTaIkGq/khXN33XsrrH5zkH
+	G+DVTL5nM2p1tVhBi4P7vxbqNqgSrLgc7F3v3ycz37NEmMRDDeFdgnruBdjMKQ==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+Subject:
+ Re: [PATCH v2 11/22] phy: cadence-torrent: use link lane count and mlane for
+ DP config
+Date: Thu, 03 Dec 2026 16:11:36 +0100
+Message-ID: <PTwJarHJTDS34BTIASEK5Q@bootlin.com>
+In-Reply-To: <sashiko-outbox-246100@kernel.org>
+References:
+ <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+ <20261202-phy-cadence-torrent-ng-v2-11-0b493387347b@bootlin.com>
+ <sashiko-outbox-246100@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,235 +74,109 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261203145333epcas5p350dec97f0172073655b88ad9b9d5a4a8
-X-Msg-Generator: CA
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-X-CPGSPASS: Y
-cpgsPolicy: CPGSC10-543,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261203145333epcas5p350dec97f0172073655b88ad9b9d5a4a8
-References: <20261203151046.1562399-1-raghav.s@samsung.com>
-	<CGME20261203145333epcas5p350dec97f0172073655b88ad9b9d5a4a8@epcas5p3.samsung.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Register compatible and cmu_info data to support clocks.
-CMU_PERIS, this provides clocks for PERIS
+On Wednesday, December 2, 2026 at 4:28=E2=80=AFPM, sashiko-bot@kernel.org w=
+rote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] phy: cadence-torrent: per-lane CDB init uses num_lanes
+>   instead of max_lanes
+> --
+>=20
+> commit a7bb6d81b805f076baf2e912724f7f59b580f8d8
+> Author: Benjamin Robin <benjamin.robin@bootlin.com>
+>=20
+> phy: cadence-torrent: use link lane count and mlane for DP config
+>=20
+> This commit splits the link lane count into max_lanes and num_lanes in
+> struct tp_link so DisplayPort reconfiguration uses the active lane count
+> when set_lanes is not set, and shifts per-lane register masks by
+> link->mlane.
+>=20
+> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
+dence/phy-cadence-torrent.c
+> > index 28627bd234458..6e48c315e6b1a 100644
+> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+> [ ... ]
+> > @@ -1190,7 +1209,7 @@ static int tp_dp_configure_rate(struct tp_data *t=
+p_data, struct tp_link *link,
+> >  		/* PMA common configuration 100MHz */
+> >  		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, dp->link_rate, dp->s=
+sc);
+> > =20
+> > -	cdns_torrent_dp_pma_cmn_rate(tp_data, link, dp->link_rate, dp->lanes);
+> > +	cdns_torrent_dp_pma_cmn_rate(tp_data, link, dp->link_rate, link->num_=
+lanes);
+> > =20
+> >  	/* Enable the associated PLL (cmn_pll0_en or cmn_pll1_en) */
+> >  	tp_reg_set_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
+> [ ... ]
+> > @@ -1286,58 +1295,53 @@ static void cdns_torrent_dp_set_a0_pll(struct t=
+p_data *tp_data,
+> [ ... ]
+> > +	/* release master lane reset */
+> > +	value |=3D 1 << mlane;
+> >  	tp_reg_dptx_write(tp_data, PHY_RESET, value);
+> > =20
+> > +	/* update the number of used lanes */
+> > +	link->num_lanes =3D num_lanes;
+> > +
+> >  	/* Wait, until PHY gets ready after releasing PHY reset signal. */
+> >  	ret =3D tp_dptx_wait_pma_cmn_ready(tp_data);
+>=20
+> [Severity: Medium]
+> Does updating link->num_lanes to the active DisplayPort lane count leave
+> upper physical lanes unconfigured when the lane count is later increased?
 
-Co-developed-by: Alim Akhtar <alim.akhtar@samsung.com>
-Signed-off-by: Alim Akhtar <alim.akhtar@samsung.com>
-Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
----
- drivers/clk/samsung/clk-exynos8855.c | 179 +++++++++++++++++++++++++++
- 1 file changed, 179 insertions(+)
+This indeed could be an issue. A lot of registers should be programmed by
+using the max_lanes instead of num_lanes. This will be fixed in v3.
+=20
+> After tp_dp_set_lanes() reduces link->num_lanes below link->max_lanes (for
+> example from 4 lanes to 1 or 2), cdns_torrent_phy_configure_multilink()
+> (called on system resume by tp_resume_noirq() after reset assertion) and
+> tp_phy_init() still loop up to link->num_lanes instead of link->max_lanes
+> when programming per-lane CDB tables (xcvr_diag_vals, tx_ln_vals,
+> rx_ln_vals):
+>=20
+> drivers/phy/cadence/phy-cadence-torrent.c:cdns_torrent_phy_configure_mult=
+ilink() {
+>     ...
+> 			mlane =3D tp_data->links[node].mlane;
+> 			ssc =3D tp_data->links[node].ssc_mode;
+> 			num_lanes =3D tp_data->links[node].num_lanes;
+>     ...
+> 			if (xcvr_diag_vals) {
+> 				reg_pairs =3D xcvr_diag_vals->reg_pairs;
+> 				num_regs =3D xcvr_diag_vals->num_regs;
+> 				for (i =3D 0; i < num_lanes; i++) {
+>     ...
+> }
+>=20
+> If the system suspends and resumes while fewer than max_lanes are active
+> and a later phy_configure() increases dp->lanes back to 4,
+> tp_dp_set_lanes() releases the upper lanes from reset without their
+> per-lane CDB registers initialized (which also remains the case in
+> tp_configure_links() after commit "phy: cadence-torrent: rewrite Torrent
+> PHY driver").
+>=20
+> Similarly, tp_dp_configure_rate() passes link->num_lanes to
+> cdns_torrent_dp_pma_cmn_rate(), which only writes XCVR_DIAG_HSCLK_DIV for
+> 0 .. link->num_lanes - 1; if a rate change happens at 1 or 2 lanes and a
+> subsequent phy_configure() increases the lane count via set_lanes without
+> set_rate, the newly enabled lanes keep stale XCVR_DIAG_HSCLK_DIV values
+> (though commit "phy: cadence-torrent: rewrite Torrent PHY driver" later
+> updates the XCVR_DIAG_HSCLK_DIV write to use link->max_lanes).
 
-diff --git a/drivers/clk/samsung/clk-exynos8855.c b/drivers/clk/samsung/clk-exynos8855.c
-index e5b3e4f03b31..70a3206b569e 100644
---- a/drivers/clk/samsung/clk-exynos8855.c
-+++ b/drivers/clk/samsung/clk-exynos8855.c
-@@ -17,8 +17,10 @@
- 
- /* NOTE: Must be equal to the last clock ID increased by one */
- #define CLKS_NR_PERIC	(CLK_GOUT_PERIC_USI05_I2C_IPCLKPORT_IPCLK + 1)
-+#define CLKS_NR_PERIS	(CLK_GOUT_PERIS_TMU_IPCLKPORT_PCLK + 1)
- #define CLKS_NR_TOP	(CLK_GOUT_CLKCMU_G3D_HTU + 1)
- 
-+#define EXYNOS8855_PERIS_GATE_DBG_OFFSET	0x2004
- #define EXYNOS8855_PERIC_GATE_DBG_OFFSET	0x2024
- #define EXYNOS8855_TOP_GATE_DBG_OFFSET		0x20A0
- 
-@@ -2155,6 +2157,180 @@ static const struct samsung_cmu_info peric_cmu_info __initconst = {
- 	.memclk_offset          = EXYNOS8855_MEMCLK_OFFSET,
- };
- 
-+/* ---- CMU_PERIS --------------------------------------------------------- */
-+
-+/* Register Offset definitions for CMU_PERIS (0x10030000) */
-+#define PLL_CON0_MUX_CLKCMU_PERIS_NOC_USER	0x0600
-+#define PLL_CON1_MUX_CLKCMU_PERIS_NOC_USER	0x0604
-+#define PLL_CON0_MUX_CLK_PERIS_GIC_USER	0x0610
-+#define PLL_CON1_MUX_CLK_PERIS_GIC_USER	0x0614
-+#define CMU_PERIS_CONTROLLER_OPTION0_CMU_CTRL                  0x800
-+#define CLKOUT_CON_CMU_PERIS_CLKOUT0	0x0810
-+#define CLK_CON_MUX_CLK_PERIS_GIC	0x1000
-+#define CLK_CON_DIV_CLK_PERIS_NOCP	0x1800
-+#define CLK_CON_DIV_CLK_PERIS_OTP	0x1804
-+#define CLK_CON_GAT_BLK_PERIS_UID_GIC_IPCLKPORT_GICCLK	0x2004
-+#define CLK_CON_GAT_BLK_PERIS_UID_CMU_PERIS_IPCLKPORT_PCLK	0x201c
-+#define CLK_CON_GAT_BLK_PERIS_UID_D_TZPC_PERIS_IPCLKPORT_PCLK	0x2020
-+#define CLK_CON_GAT_BLK_PERIS_UID_OTP_CON_SUB_IPCLKPORT_PCLK	0x2024
-+#define CLK_CON_GAT_BLK_PERIS_UID_OTP_CON_TOP_IPCLKPORT_PCLK	0x2028
-+#define CLK_CON_GAT_BLK_PERIS_UID_PWM_IPCLKPORT_I_PCLK_S0	0x202c
-+#define CLK_CON_GAT_BLK_PERIS_UID_SPC_PERIS_IPCLKPORT_PCLK	0x203c
-+#define CLK_CON_GAT_BLK_PERIS_UID_SYSREG_PERIS_IPCLKPORT_PCLK	0x2040
-+#define CLK_CON_GAT_BLK_PERIS_UID_TMU_IPCLKPORT_PCLK	0x2044
-+#define CLK_CON_GAT_BLK_PERIS_UID_WDT0_IPCLKPORT_PCLK	0x2048
-+#define CLK_CON_GAT_BLK_PERIS_UID_WDT1_IPCLKPORT_PCLK	0x204c
-+#define CLK_CON_GAT_BLK_PERIS_UID_OTP_CON_SUB_IPCLKPORT_I_OSCCLK	0x2050
-+#define CLK_CON_GAT_BLK_PERIS_UID_OTP_CON_TOP_IPCLKPORT_I_OSCCLK	0x2054
-+#define DMYQCH_CON_DFTMUX_PERIS_QCH	0x3000
-+#define QCH_CON_GIC_QCH			0x3004
-+#define QCH_CON_CMU_PERIS_QCH		0x3020
-+#define QCH_CON_D_TZPC_PERIS_QCH	0x3024
-+#define QCH_CON_PWM_QCH			0x3028
-+#define QCH_CON_SPC_PERIS_QCH		0x3034
-+#define QCH_CON_SYSREG_PERIS_QCH	0x3038
-+#define QCH_CON_TMU_QCH			0x303c
-+#define QCH_CON_WDT0_QCH		0x3040
-+#define QCH_CON_WDT1_QCH		0x3044
-+#define QCH_CON_OTP_CON_SUB_QCH		0x3048
-+#define QCH_CON_OTP_CON_TOP_QCH		0x304c
-+
-+static const unsigned long peris_clk_regs[] __initconst = {
-+	PLL_CON0_MUX_CLKCMU_PERIS_NOC_USER,
-+	PLL_CON1_MUX_CLKCMU_PERIS_NOC_USER,
-+	PLL_CON0_MUX_CLK_PERIS_GIC_USER,
-+	PLL_CON1_MUX_CLK_PERIS_GIC_USER,
-+	CMU_PERIS_CONTROLLER_OPTION0_CMU_CTRL,
-+	CLKOUT_CON_CMU_PERIS_CLKOUT0,
-+	CLK_CON_MUX_CLK_PERIS_GIC,
-+	CLK_CON_DIV_CLK_PERIS_NOCP,
-+	CLK_CON_DIV_CLK_PERIS_OTP,
-+	CLK_CON_GAT_BLK_PERIS_UID_GIC_IPCLKPORT_GICCLK,
-+	CLK_CON_GAT_BLK_PERIS_UID_CMU_PERIS_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_PERIS_UID_D_TZPC_PERIS_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_PERIS_UID_OTP_CON_SUB_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_PERIS_UID_OTP_CON_TOP_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_PERIS_UID_PWM_IPCLKPORT_I_PCLK_S0,
-+	CLK_CON_GAT_BLK_PERIS_UID_SPC_PERIS_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_PERIS_UID_SYSREG_PERIS_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_PERIS_UID_TMU_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_PERIS_UID_WDT0_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_PERIS_UID_WDT1_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_PERIS_UID_OTP_CON_SUB_IPCLKPORT_I_OSCCLK,
-+	CLK_CON_GAT_BLK_PERIS_UID_OTP_CON_TOP_IPCLKPORT_I_OSCCLK,
-+	DMYQCH_CON_DFTMUX_PERIS_QCH,
-+	DMYQCH_CON_DFTMUX_PERIS_QCH,
-+	QCH_CON_GIC_QCH,
-+	QCH_CON_CMU_PERIS_QCH,
-+	QCH_CON_D_TZPC_PERIS_QCH,
-+	QCH_CON_PWM_QCH,
-+	QCH_CON_SPC_PERIS_QCH,
-+	QCH_CON_SYSREG_PERIS_QCH,
-+	QCH_CON_TMU_QCH,
-+	QCH_CON_WDT0_QCH,
-+	QCH_CON_WDT1_QCH,
-+	QCH_CON_OTP_CON_SUB_QCH,
-+	QCH_CON_OTP_CON_TOP_QCH,
-+};
-+
-+/* List of parent clocks for Muxes in CMU_PERIS */
-+PNAME(mout_clkcmu_peris_noc_user_p) = { "oscclk", "dout_clkcmu_peris_noc" };
-+PNAME(mout_clk_peris_gic_p) = { "oscclk", "mout_clkcmu_peris_gic_user" };
-+PNAME(mout_clkcmu_peris_gic_user_p) = { "oscclk", "dout_clkcmu_peris_gic" };
-+
-+static const struct samsung_mux_clock peris_mux_clks[] __initconst = {
-+	MUX(CLK_MOUT_PERIS_NOC_USER, "mout_clkcmu_peris_noc_user",
-+	    mout_clkcmu_peris_noc_user_p, PLL_CON0_MUX_CLKCMU_PERIS_NOC_USER, 4, 1),
-+	MUX(CLK_MOUT_PERIS_GIC, "mout_clk_peris_gic",
-+	    mout_clk_peris_gic_p, CLK_CON_MUX_CLK_PERIS_GIC, 0, 1),
-+	MUX(CLK_MOUT_PERIS_GIC_USER, "mout_clkcmu_peris_gic_user",
-+	    mout_clkcmu_peris_gic_user_p, PLL_CON0_MUX_CLK_PERIS_GIC_USER, 4, 1),
-+};
-+
-+static const struct samsung_div_clock peris_div_clks[] __initconst = {
-+	DIV(CLK_DOUT_PERIS_NOCP, "dout_clkcmu_peris_nocp",
-+	    "mout_clkcmu_peris_noc_user", CLK_CON_DIV_CLK_PERIS_NOCP,
-+	    0, 4),
-+	DIV(CLK_DOUT_PERIS_OTP, "dout_clkcmu_peris_otp",
-+	    "oscclk", CLK_CON_DIV_CLK_PERIS_OTP,
-+	    0, 4),
-+};
-+
-+static const struct samsung_gate_clock peris_gate_clks[] __initconst = {
-+	GATE(CLK_GOUT_PERIS_CMU_PERIS_PCLK, "gout_peris_cmu_peris_pclk",
-+	     "dout_clkcmu_peris_nocp",
-+	     CLK_CON_GAT_BLK_PERIS_UID_CMU_PERIS_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_PERIS_SYSREG_PERIS_PCLK, "gout_peris_sysreg_peris_pclk",
-+	     "dout_clkcmu_peris_nocp",
-+	     CLK_CON_GAT_BLK_PERIS_UID_SYSREG_PERIS_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_PERIS_WDT0_PERIS_PCLK, "gout_peris_wdt0_peris_pclk",
-+	     "dout_clkcmu_peris_nocp",
-+	     CLK_CON_GAT_BLK_PERIS_UID_WDT0_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_PERIS_WDT1_PERIS_PCLK, "gout_peris_wdt1_peris_pclk",
-+	     "dout_clkcmu_peris_nocp",
-+	     CLK_CON_GAT_BLK_PERIS_UID_WDT1_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_PERIS_GIC_IPCLKPORT_GICCLK, "gout_peris_gic_ipclkport_gicclk",
-+	     "mout_clk_peris_gic",
-+	     CLK_CON_GAT_BLK_PERIS_UID_GIC_IPCLKPORT_GICCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_PERIS_D_TZPC_PERIS_IPCLKPORT_PCLK,
-+	     "gout_peris_d_tzpc_peris_ipclkport_pclk",
-+	     "dout_clkcmu_peris_nocp",
-+	     CLK_CON_GAT_BLK_PERIS_UID_D_TZPC_PERIS_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_PERIS_OTP_CON_SUB_IPCLKPORT_PCLK,
-+	     "gout_peris_otp_con_sub_ipclkport_pclk",
-+	     "dout_clkcmu_peris_nocp",
-+	     CLK_CON_GAT_BLK_PERIS_UID_OTP_CON_SUB_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_PERIS_OTP_CON_TOP_IPCLKPORT_PCLK,
-+	     "gout_peris_otp_con_top_ipclkport_pclk",
-+	     "dout_clkcmu_peris_nocp",
-+	     CLK_CON_GAT_BLK_PERIS_UID_OTP_CON_TOP_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_PERIS_PWM_IPCLKPORT_I_PCLK_S0,
-+	     "gout_peris_pwm_ipclkport_i_pclk_s0",
-+	     "dout_clkcmu_peris_nocp",
-+	     CLK_CON_GAT_BLK_PERIS_UID_PWM_IPCLKPORT_I_PCLK_S0,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_PERIS_SPC_PERIS_IPCLKPORT_PCLK,
-+	     "gout_peris_spc_peris_ipclkport_pclk",
-+	     "dout_clkcmu_peris_nocp",
-+	     CLK_CON_GAT_BLK_PERIS_UID_SPC_PERIS_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_PERIS_TMU_IPCLKPORT_PCLK, "gout_peris_tmu_ipclkport_pclk",
-+	     "dout_clkcmu_peris_nocp",
-+	     CLK_CON_GAT_BLK_PERIS_UID_TMU_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+};
-+
-+static const unsigned long dcrg_sysreg[] __initconst = {
-+	EXYNOS8855_DRCG_EN_OFFSET,
-+};
-+
-+static const struct samsung_cmu_info peris_cmu_info __initconst = {
-+	.mux_clks               = peris_mux_clks,
-+	.nr_mux_clks            = ARRAY_SIZE(peris_mux_clks),
-+	.div_clks               = peris_div_clks,
-+	.nr_div_clks            = ARRAY_SIZE(peris_div_clks),
-+	.gate_clks              = peris_gate_clks,
-+	.nr_gate_clks           = ARRAY_SIZE(peris_gate_clks),
-+	.nr_clk_ids             = CLKS_NR_PERIS,
-+	.clk_regs               = peris_clk_regs,
-+	.nr_clk_regs            = ARRAY_SIZE(peris_clk_regs),
-+	.sysreg_clk_regs	= dcrg_sysreg,
-+	.nr_sysreg_clk_regs	= ARRAY_SIZE(dcrg_sysreg),
-+	.clk_name               = "bus",
-+	.auto_clock_gate        = true,
-+	.gate_dbg_offset        = EXYNOS8855_PERIS_GATE_DBG_OFFSET,
-+	.option_offset          = CMU_PERIS_CONTROLLER_OPTION0_CMU_CTRL,
-+	.drcg_offset            = EXYNOS8855_DRCG_EN_OFFSET,
-+};
-+
- static int __init exynos8855_cmu_probe(struct platform_device *pdev)
- {
- 	const struct samsung_cmu_info *info;
-@@ -2170,6 +2346,9 @@ static const struct of_device_id exynos8855_cmu_of_match[] = {
- 	{
- 		.compatible = "samsung,exynos8855-cmu-peric",
- 		.data = &peric_cmu_info
-+	}, {
-+		.compatible = "samsung,exynos8855-cmu-peris",
-+		.data = &peris_cmu_info,
- 	}, {
- 		.compatible = "samsung,exynos8855-cmu-top",
- 		.data = &top_cmu_info,
--- 
-2.34.1
+
+
+=2D-=20
+Benjamin Robin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
+
 
