@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796278435;
-	b=iKH9n/SZeJGItbTDVCyIxkd8MSs6dCRizS+d2z7SgzDms+6D1lshMmc7g/TyT8Th3/tg
-	 jIl/1Tl7x8g+9tVht+obCADSVtT6WjP8aM26tHFtlXPbuYJDeSRIA6H64V5/XNLs1ydNX
-	 9QZPFy+UJ6XGgsZ+k/n3x0nYh2Z8vz/EMhjBVzpQ45TkvEUYWn7k/nY2Mi3vt9P0mq7Hr
-	 gDoIbL/GY5TDcJj4LbN2QNwVODLwOYmZ3mMaaFRgoVVN82CwYIhZ+gYwStErkjij7JAzR
-	 qJSPLdbQCzTSb4RP3/hbIb0IljUuoGgjy3/lzEt3BEV1Di3ARnoV3Ui/nzzgTVmXNCg==
+	t=1796278437;
+	b=cr6OffT1Crl7jzqoAG8xrxaqaNXvV7OKEUbwHCJc81mTsBSIKvbZuMbZZ1WRdQAKmG85
+	 ttcRDRlmqr9LWuAYEDJYRLq++qbsaoS0oglKjwftPBk09w9O24QWHoSGoPqtooxDK0hIU
+	 wd1VILBeBbchUjwC832EvGU5xN3lBuKj599W4ECgJtYSfOICZL9MT1aauNfehbGHxGSDF
+	 xOATZ3WFFbPZ1YTPz+dc3PeWVagZjwWmMsIBMlMXqW28Cz3gqh3oKii6V0wVn9CbKSv4w
+	 579WqFRjeQpqHQRuKqrBIEohdSRZKQiv47sqz6JGlenG1fQfgxTuuE6yx1CPcsArc0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796278435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278437;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ygYTH2wMXJCFteNK2MDiELZLL3jXB3zxR0OsifalOWk=;
-	b=Lb8anobs1yPcvn+SmBgI33yQYBvDY04gC1lNn206Wt3h7+GH0DAtxFqxB61UCPD28aEF
-	 DzFR/23X29o6TnrcMKLkgiOmzdHWM2cBLzQSgqj5aOq8PcQ+PGR3EgSmZw3EYzojqxxvL
-	 JoM0Xcnv2iPBmlduejqkbN6jApx0s0aPYrygSWrCNePuUpyP9AvTM1MX/Kr7eIzN/vJVb
-	 3gpSY35eYldcv03anny+wZLnEGJ4MT9xWg0BKn+ufgfg468gNFPqdH2JU39tjOHQIUBXs
-	 Byp6P9bqOEpwQxa4vZ8OWVBL2wNoDf2gjMOhCra3QNcYGA2B2pyu7k3Hu1wxCR0/YDQ==
+	bh=jHQ2586SGfqSYj+ouhWC81keMkoXYb+V8D8Xhw3OF0o=;
+	b=NgT276/OKIoNB/T7Qf2yVzUuPBtriIGmcR10y++8vnJfaX2Xs4uz4QS5kfPZGVZ7Tp+Y
+	 teToUI0/ruMequW8DUHvCUD3cVO5/CA0X9ElMoiJnd9Ln1fy10jDyzJ3F7Qz/QaZFmRKI
+	 QCqE5WO95BheYu0j6V3BHN0V2s2s99EYoN73ich1qev6W3c5MrdSH2e8evALUIAluBFUt
+	 mydRpwpR0rb09xyjw38g4N0Mny6+m2ziU82ceCvrXqTtnfP7CAa+eMeY6fyKCFJbEI5he
+	 QC9ABjT4tsVej2xHQqo4Fy/UQx5ms6PZ3kg/5VLu9zqQM1DZOyRoLYEJnIBCItjXknA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=telaak.dev;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38F1606A33D
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 06:13:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E38F1606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B151606A33C
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 06:13:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B151606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-949680e6d83so1289651085a.3
-        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 22:13:54 -0800 (PST)
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-9496577d4c4so67031385a.1
+        for <devicetree@vger.kernel.org>; Wed, 02 Dec 2026 22:13:56 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796278434; x=1796883234;
+        d=1e100.net; s=20260707; t=1796278435; x=1796883235;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ygYTH2wMXJCFteNK2MDiELZLL3jXB3zxR0OsifalOWk=;
-        b=YnQ3gl+gmCHQ6FChFsExCk2xFHU9BRahqXcxEwYhyrkjP9sfvAwcjPA+NIGZYZ9rzk
-         alF3bp0gOyFcrv3XdChm9je8DT/FgnWYoSU2gZK3DO6QAu4ahWu+sJ3NT/3aZf5Qr4vR
-         iKN//316mK16yGEH/0mzgkous/SqjEM0yZyiQ2UF74P8msp1Tzh9KyJyczS9Xc5I4OVK
-         pZsHmcWOAWCBeThAPhIX/S7NiSOL9sOGU36EnaM27fD46lKgTmRELSfK3QNVWRQJHUDG
-         qrrO7T+wAsESj6u/7wb9ZswSKnPi2tDPfRiG9tntGHcnQ/K5N/AJhppUkUCokUP3o1uG
-         zApA==
-X-Forwarded-Encrypted: i=1; AL+hErEHu9xz74y5lxaCwxMfwePCIHkXEyq6wtraxUssFpEnlgN/3sf7Q+M+1juEynMr/NVW7kGgGIUbYaSj@vger.kernel.org
-X-Gm-Message-State: APuU4Z9xginuWjHf257jsvJN0tsW3abwJmNYNE8kL3FaldERw6z7rbki
-	3mVBtOtpZL1pH+HjY3sge/vKQv+8VHJy8N1lbcDiSbsqIqcZgo82xUMB
-X-Gm-Gg: AZFdTZfAwhqnerQL2s0rOiSufVzh5I99mH1ELm2bqn3kKB2bb15B6HzzDCnt2ZIG/VH
-	Hlsrekz2ThFnLYjykHyCPHvdvxE5AFLnrd4itqZZWHYXFYaEX9kBWt5zleZ7aBFCO5zeMd6NMWi
-	MI2F6UFxOH83L1zkQfCuk76/EVYLsj9V3lRSQzS1j7PmoZNlo8sQURYE985huMHbNJ2MWaccF31
-	J1R7jEKGDz9ztkbbVFpEQo5++zLFVduN5b4EstinE2nqyBLJLmj3pRc0pX2bJ/hq1wic6KlDJQ+
-	sKDVcF6pXZJ3bguedX9kHR/MRdpdDpjyJ7hi12ZAbh2KuuQBNHK3/P3mCIn+6lNl5H4YFJRdmf9
-	++RcnRdjInq00SkROPbqgVUvT+Tdi2ETsKQ2NIjRBUq2ESPno/IbTwz7XykXIQvH/3KjK7Zoor8
-	iULFdeG3wdKtYL/GJ/CDq3rFA9kOnr4VpscouwIj2qgjw6n0A82+p71BMUx9a9JTZwu8r25WvqF
-	dPYmqDIHeNNk9PTxdag/M7eMmTFs+U6ZlL0o/jtGarw0tBYeFT4MBaXMFNSMOms6yFhPeC4W0FK
-	W8Vc9NHYDxZ8Uk+WBmuFFRerxoylzR/aJk1PfvYV3eyHxam4MwhWOmrqoKyKeLsSAhL+J4emQ0l
-	VFIUfeyDzP6KE2sB6oRYsK35oFWxhRolvPGXmseMXUWjtepBEkf6G5CgvhrnPcVvOnoewYLejtv
-	ihG/IKRGfvFXBjfmejJjlA4A78
-X-Received: by 2002:a05:620a:468d:b0:93e:d051:8f19 with SMTP id af79cd13be357-949ba9b3950mr7693112285a.40.1796278434028;
-        Wed, 02 Dec 2026 22:13:54 -0800 (PST)
+        bh=jHQ2586SGfqSYj+ouhWC81keMkoXYb+V8D8Xhw3OF0o=;
+        b=Jvo3XwVEiVAxYoSpJVYXLTc+RNhczRJTK26lsDZET1pfh3Qa+Cr00rnsQ3+0Jx2QxI
+         nijsmMuPXMfklxoLjG+kYD/fkXVrTrz34XXTWhxTWsrhUUq85WGAUJ5yn1ErmAKHz3No
+         dqdPkcFJSxm6d8XTC6Vf5aledEhXg6/ty6WnywoYOER9Fb4FMLIUsPSKGaRXA9LHMhn0
+         RfDTMYkVIB7YtEGXHG/4xBdahryh+CMj9fwq8IG86GbfLQtFJ8mt3LyaMkN3wM935DAS
+         z2FvtE9FQJ/Myf159RekKFLqYulFDrKDsxWezNkMsBLXHFQqyikigFTrJn8C0HsEsyiz
+         t9Ug==
+X-Forwarded-Encrypted: i=1; AL+hErFMD37tg0WBx8N6iC/kGRwXFWElK2+BOWujW8HMLFf8dvslCqHYkLWdelY75dIzF7FmVR5kUGO3iE4r@vger.kernel.org
+X-Gm-Message-State: APuU4Z/FLNzNZt4ba1OeYDe2Qk44Ls7Yrh9WRQPe9RPaxrX6VheMjWxL
+	JGjGpLnIwb8pOukxf6OrJl38duKKyD9kvFf/DrtxQo73LduGOZaDzc0D
+X-Gm-Gg: AZFdTZeiavEgBP8YgVbZXjs9e6dvSRLGXLlRiIy85rSiA6jGjHUs3SzcfViYd87C8Jr
+	mb7+N/IhllyCTfsDXo7xmZ7QvQRpzC+hREP7ibe+AtKr7/iRgsMpdkx4jAWLRQsy9W4bQ5SUtuj
+	ZYmR+NUpYKAIfeB7Lbsq7SO8snkTFIM9lnk2N1XZ1IxMWQulHoMe1OfsvPDHDSCCltFm1Ghu9ea
+	0p+1WMrdkCD6aAB+o6OaQIVuspk4nh7TK4WZif6fcALRX4rM2Lct+KHNbN8gNTwr4lMYsvb5A+S
+	fD3vipH+67zW010i8YVLaZ8kIjRDzD4Le3jTUSZUDHhczKKTXlTV75qoamcPaNpbhYLY8SShvtd
+	2tUbGE4/xcRdhnqoQ4jzNJL/I+lx9XAwjugSe6+BpOwobo2xNcCdXz4MEbELFbboIiTLGIk8tP3
+	Uvz0LEcKgdjR9RhqMZDerRHrNBDqqFiJXkxjDVNzyAkP7m6PwHyayYaM6X958qNV0rlZYMgNIf5
+	GRw0EGBigiGCMxOhNPBFWI19vUHH7EDW5qotPQgEEX6UHLgHeuX0y3sa5WzRI/vPS2gAeqTaPFF
+	ZsLbjEkhzqGyP9uWIlZSuDHXGMAi7eMx7/0+bqiUH/M106hurGkN8ISQTSsXSi69pPeBzlIXNCx
+	RtoF6SXSKM/qHuQLfv26VjwVnnlnhgo1LpBCHLx8l1uzelzQK7wD+wydIoDaz/WFUWVLWctwq52
+	8Y1T4fjti9yWZ+P6IG4902UrGD
+X-Received: by 2002:a05:620a:2713:b0:949:8ee5:6faa with SMTP id af79cd13be357-94a72174925mr182201585a.4.1796278435403;
+        Wed, 02 Dec 2026 22:13:55 -0800 (PST)
 Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca98d9d6sm3077137885a.18.2026.12.02.22.13.52
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca98d9d6sm3077137885a.18.2026.12.02.22.13.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:13:53 -0800 (PST)
+        Wed, 02 Dec 2026 22:13:55 -0800 (PST)
 From: Joseph Telaak <joseph@telaak.dev>
-Date: Thu, 03 Dec 2026 01:13:47 -0500
-Subject: [PATCH iwl-next v2 1/4] dt-bindings: net: add the Intel CE4100 GbE
+Date: Thu, 03 Dec 2026 01:13:48 -0500
+Subject: [PATCH iwl-next v2 2/4] e1000: use phylink for a CE4100 fixed link
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,7 +80,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-e1000-phylink-v2-1-0a8f80515363@telaak.dev>
+Message-Id: <20261203-e1000-phylink-v2-2-0a8f80515363@telaak.dev>
 References: <20261203-e1000-phylink-v2-0-0a8f80515363@telaak.dev>
 In-Reply-To: <20261203-e1000-phylink-v2-0-0a8f80515363@telaak.dev>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
@@ -95,135 +95,814 @@ Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
  Joseph Telaak <joseph@telaak.dev>
 X-Mailer: b4 0.16.0
 
-The Gigabit Ethernet MAC of the Intel CE4100 family (CE4100, CE4200,
-CE5300) is a PCI function, 8086:2e6e, driven by e1000. It has an RGMII
-interface, which can also run as RMII, and its own MDIO controller.
-Boards put a PHY on that bus or wire the MAC straight to a switch port,
-which the device tree describes on the PCI device's node with phy-mode
-and a phy-handle or a fixed-link. An mdio child node describes the MAC's
-MDIO bus. Document the node so those properties have a schema.
+The CE4100 GbE MAC can be wired straight to a switch port over RGMII.
+It then has no PHY on its MDIO bus: the PHY scan finds nothing and probe
+fails.
 
-The existing falconfalls CE4100 tree lists the full PCI bus binding set
-in compatible ("pci8086,2e6e.2", "pci8086,2e6e", "pciclass020000",
-"pciclass0200"); only the vendor/device form is documented here, and its
-IOAPIC interrupts do not fit the INTx pin pci-device.yaml allows either.
+If the device's OF node has a fixed-link, create a phylink instance from
+the node and let it own the link. The MAC is forced to the speed, duplex
+and pause phylink resolves, with transmit enabled on link up and
+disabled on link down; a mutex orders this against MAC resets and the
+driver's VLAN and transmit setup. Link state, ethtool link and pause
+settings, autonegotiation restart and the MII ioctls go to phylink,
+which is started and stopped with the interface, across suspend and in
+PCI error recovery. e1000's own PHY accesses are refused. Only rgmii phy
+modes are accepted: the MAC's RMII mode, which e1000 uses for an
+RTL8201N, stays with e1000's own PHY code.
+
+Probe drops the carrier before registering the netdev rather than
+after, where it could override a carrier phylink already raised.
+
+A failed PHY scan now returns -EIO itself, as phylink setup leaves err
+cleared. Without a fixed-link, nothing changes at run time; E1000 now
+selects PHYLINK.
 
 Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
- .../devicetree/bindings/net/intel,ce4100-gbe.yaml  | 92 ++++++++++++++++++++++
- MAINTAINERS                                        |  1 +
- 2 files changed, 93 insertions(+)
+ drivers/net/ethernet/intel/Kconfig               |   1 +
+ drivers/net/ethernet/intel/e1000/e1000.h         |  16 ++
+ drivers/net/ethernet/intel/e1000/e1000_ethtool.c |  36 ++++
+ drivers/net/ethernet/intel/e1000/e1000_hw.c      |  79 +++++++-
+ drivers/net/ethernet/intel/e1000/e1000_hw.h      |   4 +
+ drivers/net/ethernet/intel/e1000/e1000_main.c    | 243 +++++++++++++++++++++--
+ 6 files changed, 363 insertions(+), 16 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml b/Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml
-new file mode 100644
-index 000000000000..afaab28e4292
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml
-@@ -0,0 +1,92 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/intel,ce4100-gbe.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/net/ethernet/intel/Kconfig b/drivers/net/ethernet/intel/Kconfig
+index bd0dd8c28352..afc11b93bbd6 100644
+--- a/drivers/net/ethernet/intel/Kconfig
++++ b/drivers/net/ethernet/intel/Kconfig
+@@ -45,6 +45,7 @@ config E100
+ config E1000
+ 	tristate "Intel(R) PRO/1000 Gigabit Ethernet support"
+ 	depends on PCI && HAS_IOPORT
++	select PHYLINK
+ 	help
+ 	  This driver supports Intel(R) PRO/1000 gigabit ethernet family of
+ 	  adapters.  For more information on how to identify your adapter, go
+diff --git a/drivers/net/ethernet/intel/e1000/e1000.h b/drivers/net/ethernet/intel/e1000/e1000.h
+index ea6ccf4b728b..d01944eda1a1 100644
+--- a/drivers/net/ethernet/intel/e1000/e1000.h
++++ b/drivers/net/ethernet/intel/e1000/e1000.h
+@@ -42,6 +42,7 @@
+ #include <linux/mii.h>
+ #include <linux/ethtool.h>
+ #include <linux/if_vlan.h>
++#include <linux/phylink.h>
+ 
+ #define BAR_0		0
+ #define BAR_1		1
+@@ -272,6 +273,13 @@ struct e1000_adapter {
+ 
+ 	/* structs defined in e1000_hw.h */
+ 	struct e1000_hw hw;
++	struct phylink *phylink;
++	struct phylink_config phylink_config;
++	/* phylink's link state vs. MAC resets and TX enable */
++	struct mutex phylink_lock;
++	bool phylink_up;
++	/* set by up/open, cleared by e1000_down(): link-up may enable TX */
++	bool phylink_tx;
+ 	struct e1000_hw_stats stats;
+ 	struct e1000_phy_info phy_info;
+ 	struct e1000_phy_stats phy_stats;
+@@ -301,6 +309,14 @@ struct e1000_adapter {
+ 	struct delayed_work phy_info_task;
+ };
+ 
++/* phylink manages the link, so e1000's own PHY code stays off the PHY */
++static inline bool e1000_uses_phylink(struct e1000_hw *hw)
++{
++	struct e1000_adapter *adapter = hw->back;
 +
-+title: Intel CE4100 family Gigabit Ethernet MAC
++	return adapter->phylink;
++}
 +
-+maintainers:
-+  - Joseph Telaak <joseph@telaak.dev>
+ enum e1000_state_t {
+ 	__E1000_TESTING,
+ 	__E1000_RESETTING,
+diff --git a/drivers/net/ethernet/intel/e1000/e1000_ethtool.c b/drivers/net/ethernet/intel/e1000/e1000_ethtool.c
+index 925f10206cdd..2ba7ce255c66 100644
+--- a/drivers/net/ethernet/intel/e1000/e1000_ethtool.c
++++ b/drivers/net/ethernet/intel/e1000/e1000_ethtool.c
+@@ -90,6 +90,9 @@ static int e1000_get_link_ksettings(struct net_device *netdev,
+ 	struct e1000_hw *hw = &adapter->hw;
+ 	u32 supported, advertising;
+ 
++	if (adapter->phylink)
++		return phylink_ethtool_ksettings_get(adapter->phylink, cmd);
 +
-+description:
-+  The Gigabit Ethernet MAC built into the Intel CE4100 family of media SoCs
-+  (CE4100, CE4200, CE5300), a PCI function on the SoC's internal bus. It has
-+  an RGMII interface, which can also run as RMII, and its own MDIO
-+  controller. A board either puts a PHY on that MDIO bus or wires the MAC
-+  straight to a switch port.
+ 	if (hw->media_type == e1000_media_type_copper) {
+ 		supported = (SUPPORTED_10baseT_Half |
+ 			     SUPPORTED_10baseT_Full |
+@@ -168,6 +171,9 @@ static int e1000_set_link_ksettings(struct net_device *netdev,
+ 	struct e1000_hw *hw = &adapter->hw;
+ 	u32 advertising;
+ 
++	if (adapter->phylink)
++		return phylink_ethtool_ksettings_set(adapter->phylink, cmd);
 +
-+allOf:
-+  - $ref: /schemas/pci/pci-device.yaml#
-+  - $ref: ethernet-controller.yaml#
+ 	ethtool_convert_link_mode_to_legacy_u32(&advertising,
+ 						cmd->link_modes.advertising);
+ 
+@@ -250,6 +256,11 @@ static void e1000_get_pauseparam(struct net_device *netdev,
+ 	struct e1000_adapter *adapter = netdev_priv(netdev);
+ 	struct e1000_hw *hw = &adapter->hw;
+ 
++	if (adapter->phylink) {
++		phylink_ethtool_get_pauseparam(adapter->phylink, pause);
++		return;
++	}
 +
-+properties:
-+  compatible:
-+    const: pci8086,2e6e
+ 	pause->autoneg =
+ 		(adapter->fc_autoneg ? AUTONEG_ENABLE : AUTONEG_DISABLE);
+ 
+@@ -270,6 +281,9 @@ static int e1000_set_pauseparam(struct net_device *netdev,
+ 	struct e1000_hw *hw = &adapter->hw;
+ 	int retval = 0;
+ 
++	if (adapter->phylink)
++		return phylink_ethtool_set_pauseparam(adapter->phylink, pause);
 +
-+  reg:
-+    maxItems: 1
+ 	adapter->fc_autoneg = pause->autoneg;
+ 
+ 	while (test_and_set_bit(__E1000_RESETTING, &adapter->flags))
+@@ -349,6 +363,9 @@ static void e1000_get_regs(struct net_device *netdev, struct ethtool_regs *regs,
+ 	regs_buff[11] = er32(TIDV);
+ 
+ 	regs_buff[12] = hw->phy_type;  /* PHY type (IGP=1, M88=0) */
++	if (adapter->phylink)	/* no PHY of the MAC's: leave its words zero */
++		goto no_phy;
 +
-+  phy-mode:
-+    enum:
-+      - rgmii
-+      - rgmii-id
-+      - rgmii-rxid
-+      - rgmii-txid
-+      - rmii
+ 	if (hw->phy_type == e1000_phy_igp) {
+ 		e1000_write_phy_reg(hw, IGP01E1000_PHY_PAGE_SELECT,
+ 				    IGP01E1000_PHY_AGC_A);
+@@ -403,6 +420,7 @@ static void e1000_get_regs(struct net_device *netdev, struct ethtool_regs *regs,
+ 	e1000_read_phy_reg(hw, PHY_1000T_STATUS, &phy_data);
+ 	regs_buff[24] = (u32)phy_data;  /* phy local receiver status */
+ 	regs_buff[25] = regs_buff[24];  /* phy remote receiver status */
++no_phy:
+ 	if (hw->mac_type >= e1000_82540 &&
+ 	    hw->media_type == e1000_media_type_copper) {
+ 		regs_buff[26] = er32(MANC);
+@@ -1452,6 +1470,14 @@ static int e1000_run_loopback_test(struct e1000_adapter *adapter)
+ 
+ static int e1000_loopback_test(struct e1000_adapter *adapter, u64 *data)
+ {
++	/* Under phylink the MAC has no PHY of its own to loop back
++	 * through, so the test is skipped and reports a pass.
++	 */
++	if (adapter->phylink) {
++		*data = 0;
++		return 0;
++	}
 +
-+  managed: false
+ 	*data = e1000_setup_desc_rings(adapter);
+ 	if (*data)
+ 		goto out;
+@@ -1470,6 +1496,13 @@ static int e1000_loopback_test(struct e1000_adapter *adapter, u64 *data)
+ static int e1000_link_test(struct e1000_adapter *adapter, u64 *data)
+ {
+ 	struct e1000_hw *hw = &adapter->hw;
 +
-+  mdio:
-+    $ref: mdio.yaml#
-+    unevaluatedProperties: false
++	/* Under phylink the MAC's link is forced; ask phylink */
++	if (adapter->phylink) {
++		*data = !adapter->phylink_up;
++		return *data;
++	}
 +
-+required:
-+  - compatible
-+  - reg
+ 	*data = 0;
+ 	if (hw->media_type == e1000_media_type_internal_serdes) {
+ 		int i = 0;
+@@ -1802,6 +1835,9 @@ static int e1000_nway_reset(struct net_device *netdev)
+ {
+ 	struct e1000_adapter *adapter = netdev_priv(netdev);
+ 
++	if (adapter->phylink)
++		return phylink_ethtool_nway_reset(adapter->phylink);
 +
-+dependencies:
-+  fixed-link: [ phy-mode ]
-+  phy-handle: [ phy-mode ]
+ 	if (netif_running(netdev))
+ 		e1000_reinit_locked(adapter);
+ 	return 0;
+diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.c b/drivers/net/ethernet/intel/e1000/e1000_hw.c
+index 0e5de52b1067..f367b87938f1 100644
+--- a/drivers/net/ethernet/intel/e1000/e1000_hw.c
++++ b/drivers/net/ethernet/intel/e1000/e1000_hw.c
+@@ -747,8 +747,12 @@ s32 e1000_setup_link(struct e1000_hw *hw)
+ 	}
+ 
+ 	/* Call the necessary subroutine to configure the link. */
+-	ret_val = (hw->media_type == e1000_media_type_copper) ?
+-	    e1000_setup_copper_link(hw) : e1000_setup_fiber_serdes_link(hw);
++	if (e1000_uses_phylink(hw))
++		ret_val = e1000_setup_forced_link(hw);
++	else if (hw->media_type == e1000_media_type_copper)
++		ret_val = e1000_setup_copper_link(hw);
++	else
++		ret_val = e1000_setup_fiber_serdes_link(hw);
+ 
+ 	/* Initialize the flow control address, type, and PAUSE timer
+ 	 * registers to their default values.  This is done even if flow
+@@ -763,6 +767,17 @@ s32 e1000_setup_link(struct e1000_hw *hw)
+ 
+ 	ew32(FCTTV, hw->fc_pause_time);
+ 
++	e1000_set_fc_watermarks(hw);
 +
-+unevaluatedProperties: false
++	return ret_val;
++}
 +
-+examples:
-+  - |
-+    pci {
-+        #address-cells = <3>;
-+        #size-cells = <2>;
++/**
++ * e1000_set_fc_watermarks - set the flow control receive thresholds
++ * @hw: Struct containing variables accessed by shared code
++ */
++void e1000_set_fc_watermarks(struct e1000_hw *hw)
++{
+ 	/* Set the flow control receive threshold registers.  Normally,
+ 	 * these registers will be set to a default threshold that may be
+ 	 * adjusted later by the driver's runtime code.  However, if the
+@@ -785,7 +800,6 @@ s32 e1000_setup_link(struct e1000_hw *hw)
+ 			ew32(FCRTH, hw->fc_high_water);
+ 		}
+ 	}
+-	return ret_val;
+ }
+ 
+ /**
+@@ -1407,6 +1421,50 @@ static s32 e1000_copper_link_postconfig(struct e1000_hw *hw)
+ 	return E1000_SUCCESS;
+ }
+ 
++/**
++ * e1000_setup_forced_link - force the MAC to the link phylink resolved
++ * @hw: Struct containing variables accessed by shared code
++ *
++ * phylink owns the link, so set speed, duplex and link up in the MAC from
++ * what it last reported rather than from autonegotiation.
++ *
++ * Return: E1000_SUCCESS, or the error from setting flow control.
++ */
++s32 e1000_setup_forced_link(struct e1000_hw *hw)
++{
++	u32 ctrl, ctrl_aux;
 +
-+        ethernet@c,0 {
-+            compatible = "pci8086,2e6e";
-+            reg = <0x6000 0 0 0 0>;
-+            phy-mode = "rgmii-id";
-+            phy-handle = <&phy1>;
++	ctrl_aux = er32(CTL_AUX);
++	ctrl_aux &= ~E1000_CTL_AUX_RMII;
++	ew32(CTL_AUX, ctrl_aux);
 +
-+            mdio {
-+                #address-cells = <1>;
-+                #size-cells = <0>;
++	ctrl = er32(CTRL);
++	ctrl &= ~(E1000_CTRL_ASDE | E1000_CTRL_SPD_SEL | E1000_CTRL_FD);
++	ctrl |= E1000_CTRL_SLU | E1000_CTRL_FRCSPD | E1000_CTRL_FRCDPX;
 +
-+                phy1: ethernet-phy@1 {
-+                    reg = <1>;
-+                };
-+            };
-+        };
-+    };
-+  - |
-+    pci {
-+        #address-cells = <3>;
-+        #size-cells = <2>;
++	switch (hw->forced_speed) {
++	case SPEED_1000:
++		ctrl |= E1000_CTRL_SPD_1000;
++		break;
++	case SPEED_100:
++		ctrl |= E1000_CTRL_SPD_100;
++		break;
++	default:
++		ctrl |= E1000_CTRL_SPD_10;
++		break;
++	}
 +
-+        ethernet@c,0 {
-+            compatible = "pci8086,2e6e";
-+            reg = <0x6000 0 0 0 0>;
-+            /* MAC to MAC: the switch port adds the RGMII delays */
-+            phy-mode = "rgmii";
++	if (hw->forced_full_duplex)
++		ctrl |= E1000_CTRL_FD;
 +
-+            fixed-link {
-+                speed = <1000>;
-+                full-duplex;
-+            };
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9336fa93ce38..5573e4204746 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -13424,6 +13424,7 @@ W:	https://www.intel.com/content/www/us/en/support.html
- Q:	https://patchwork.ozlabs.org/project/intel-wired-lan/list/
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tnguy/net-queue.git
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tnguy/next-queue.git
-+F:	Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml
- F:	Documentation/networking/device_drivers/ethernet/intel/
- F:	drivers/net/ethernet/intel/
- F:	drivers/net/ethernet/intel/*/
++	ew32(CTRL, ctrl);
++	E1000_WRITE_FLUSH();
++
++	e1000_config_collision_dist(hw);
++
++	return e1000_force_mac_fc(hw);
++}
++
+ /**
+  * e1000_setup_copper_link - phy/speed/duplex setting
+  * @hw: Struct containing variables accessed by shared code
+@@ -2375,6 +2433,12 @@ s32 e1000_check_for_link(struct e1000_hw *hw)
+ 	s32 ret_val;
+ 	u16 phy_data;
+ 
++	/* phylink tracks the link, with no PHY access from here */
++	if (e1000_uses_phylink(hw)) {
++		hw->get_link_status = false;
++		return E1000_SUCCESS;
++	}
++
+ 	er32(CTRL);
+ 	status = er32(STATUS);
+ 
+@@ -2787,6 +2851,9 @@ s32 e1000_read_phy_reg(struct e1000_hw *hw, u32 reg_addr, u16 *phy_data)
+ 	u32 ret_val;
+ 	unsigned long flags;
+ 
++	if (e1000_uses_phylink(hw))
++		return -E1000_ERR_PHY;
++
+ 	spin_lock_irqsave(&e1000_phy_lock, flags);
+ 
+ 	if ((hw->phy_type == e1000_phy_igp) &&
+@@ -2924,6 +2991,9 @@ s32 e1000_write_phy_reg(struct e1000_hw *hw, u32 reg_addr, u16 phy_data)
+ 	u32 ret_val;
+ 	unsigned long flags;
+ 
++	if (e1000_uses_phylink(hw))
++		return -E1000_ERR_PHY;
++
+ 	spin_lock_irqsave(&e1000_phy_lock, flags);
+ 
+ 	if ((hw->phy_type == e1000_phy_igp) &&
+@@ -3041,6 +3111,9 @@ s32 e1000_phy_hw_reset(struct e1000_hw *hw)
+ 	u32 ctrl, ctrl_ext;
+ 	u32 led_ctrl;
+ 
++	if (e1000_uses_phylink(hw))
++		return E1000_SUCCESS;
++
+ 	e_dbg("Resetting Phy...\n");
+ 
+ 	if (hw->mac_type > e1000_82543) {
+diff --git a/drivers/net/ethernet/intel/e1000/e1000_hw.h b/drivers/net/ethernet/intel/e1000/e1000_hw.h
+index 95cdd17134e5..31a916be4ec0 100644
+--- a/drivers/net/ethernet/intel/e1000/e1000_hw.h
++++ b/drivers/net/ethernet/intel/e1000/e1000_hw.h
+@@ -271,6 +271,8 @@ void e1000_set_media_type(struct e1000_hw *hw);
+ 
+ /* Link Configuration */
+ s32 e1000_setup_link(struct e1000_hw *hw);
++s32 e1000_setup_forced_link(struct e1000_hw *hw);
++void e1000_set_fc_watermarks(struct e1000_hw *hw);
+ s32 e1000_phy_setup_autoneg(struct e1000_hw *hw);
+ void e1000_config_collision_dist(struct e1000_hw *hw);
+ s32 e1000_check_for_link(struct e1000_hw *hw);
+@@ -1388,6 +1390,8 @@ struct e1000_hw {
+ 	e1000_dsp_config dsp_config_state;
+ 	bool get_link_status;
+ 	bool serdes_has_link;
++	bool forced_full_duplex;
++	u16 forced_speed;
+ 	bool tbi_compatibility_en;
+ 	bool tbi_compatibility_on;
+ 	bool laa_is_present;
+diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/ethernet/intel/e1000/e1000_main.c
+index a52fff0259a1..f07afc451d09 100644
+--- a/drivers/net/ethernet/intel/e1000/e1000_main.c
++++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
+@@ -7,6 +7,8 @@
+ #include <linux/prefetch.h>
+ #include <linux/bitops.h>
+ #include <linux/if_vlan.h>
++#include <linux/of_mdio.h>
++#include <linux/of_net.h>
+ 
+ char e1000_driver_name[] = "e1000";
+ static char e1000_driver_string[] = "Intel(R) PRO/1000 Network Driver";
+@@ -357,6 +359,7 @@ static void e1000_release_manageability(struct e1000_adapter *adapter)
+ static void e1000_configure(struct e1000_adapter *adapter)
+ {
+ 	struct net_device *netdev = adapter->netdev;
++	bool phylink = adapter->phylink;
+ 	int i;
+ 
+ 	e1000_set_rx_mode(netdev);
+@@ -364,7 +367,12 @@ static void e1000_configure(struct e1000_adapter *adapter)
+ 	e1000_restore_vlan(adapter);
+ 	e1000_init_manageability(adapter);
+ 
++	/* phylink's link-up rewrites TCTL too */
++	if (phylink)
++		mutex_lock(&adapter->phylink_lock);
+ 	e1000_configure_tx(adapter);
++	if (phylink)
++		mutex_unlock(&adapter->phylink_lock);
+ 	e1000_setup_rctl(adapter);
+ 	e1000_configure_rx(adapter);
+ 	/* call E1000_DESC_UNUSED which always leaves
+@@ -393,6 +401,15 @@ int e1000_up(struct e1000_adapter *adapter)
+ 
+ 	netif_wake_queue(adapter->netdev);
+ 
++	/* phylink does not report a link it still has after a reset */
++	if (adapter->phylink) {
++		mutex_lock(&adapter->phylink_lock);
++		adapter->phylink_tx = true;
++		if (adapter->phylink_up)
++			ew32(TCTL, er32(TCTL) | E1000_TCTL_EN);
++		mutex_unlock(&adapter->phylink_lock);
++	}
++
+ 	/* fire a link change interrupt to start the watchdog */
+ 	ew32(ICS, E1000_ICS_LSC);
+ 	return 0;
+@@ -482,6 +499,7 @@ void e1000_down(struct e1000_adapter *adapter)
+ {
+ 	struct e1000_hw *hw = &adapter->hw;
+ 	struct net_device *netdev = adapter->netdev;
++	bool phylink = adapter->phylink;
+ 	u32 rctl, tctl;
+ 
+ 	/* disable receives in the hardware */
+@@ -491,10 +509,17 @@ void e1000_down(struct e1000_adapter *adapter)
+ 
+ 	netif_tx_disable(netdev);
+ 
+-	/* disable transmits in the hardware */
++	/* disable transmits in the hardware, and keep phylink's link-up
++	 * from enabling them again
++	 */
++	if (phylink)
++		mutex_lock(&adapter->phylink_lock);
++	adapter->phylink_tx = false;
+ 	tctl = er32(TCTL);
+ 	tctl &= ~E1000_TCTL_EN;
+ 	ew32(TCTL, tctl);
++	if (phylink)
++		mutex_unlock(&adapter->phylink_lock);
+ 	/* flush both disables and wait for them to finish */
+ 	E1000_WRITE_FLUSH();
+ 	msleep(10);
+@@ -505,8 +530,10 @@ void e1000_down(struct e1000_adapter *adapter)
+ 	 * bit to decide whether it should enable transmits again). Such
+ 	 * a race condition would result into transmission being disabled
+ 	 * in the hardware until the next IFF_DOWN+IFF_UP cycle.
++	 * With phylink, the carrier is phylink's.
+ 	 */
+-	netif_carrier_off(netdev);
++	if (!adapter->phylink)
++		netif_carrier_off(netdev);
+ 
+ 	netif_queue_set_napi(netdev, 0, NETDEV_QUEUE_TYPE_RX, NULL);
+ 	netif_queue_set_napi(netdev, 0, NETDEV_QUEUE_TYPE_TX, NULL);
+@@ -520,8 +547,11 @@ void e1000_down(struct e1000_adapter *adapter)
+ 	 */
+ 	e1000_down_and_stop(adapter);
+ 
+-	adapter->link_speed = 0;
+-	adapter->link_duplex = 0;
++	/* phylink reports no new link after the reset: keep this one */
++	if (!adapter->phylink) {
++		adapter->link_speed = 0;
++		adapter->link_duplex = 0;
++	}
+ 
+ 	e1000_reset(adapter);
+ 	e1000_clean_all_tx_rings(adapter);
+@@ -542,7 +572,7 @@ void e1000_reinit_locked(struct e1000_adapter *adapter)
+ 	clear_bit(__E1000_RESETTING, &adapter->flags);
+ }
+ 
+-void e1000_reset(struct e1000_adapter *adapter)
++static void __e1000_reset(struct e1000_adapter *adapter)
+ {
+ 	struct e1000_hw *hw = &adapter->hw;
+ 	u32 pba = 0, tx_space, min_tx_space, min_rx_space;
+@@ -697,6 +727,18 @@ void e1000_reset(struct e1000_adapter *adapter)
+ 	e1000_release_manageability(adapter);
+ }
+ 
++void e1000_reset(struct e1000_adapter *adapter)
++{
++	if (!adapter->phylink) {
++		__e1000_reset(adapter);
++		return;
++	}
++
++	mutex_lock(&adapter->phylink_lock);
++	__e1000_reset(adapter);
++	mutex_unlock(&adapter->phylink_lock);
++}
++
+ /* Dump the eeprom for users having checksum issues */
+ static void e1000_dump_eeprom(struct e1000_adapter *adapter)
+ {
+@@ -901,6 +943,130 @@ static int e1000_init_hw_struct(struct e1000_adapter *adapter,
+ 	return 0;
+ }
+ 
++static struct e1000_adapter *e1000_from_phylink(struct phylink_config *config)
++{
++	return netdev_priv(to_net_dev(config->dev));
++}
++
++static void e1000_mac_config(struct phylink_config *config, unsigned int mode,
++			     const struct phylink_link_state *state)
++{
++}
++
++static void e1000_mac_link_down(struct phylink_config *config,
++				unsigned int mode, phy_interface_t interface)
++{
++	struct e1000_adapter *adapter = e1000_from_phylink(config);
++	struct e1000_hw *hw = &adapter->hw;
++
++	mutex_lock(&adapter->phylink_lock);
++	adapter->phylink_up = false;
++	adapter->link_speed = 0;
++	adapter->link_duplex = 0;
++	ew32(TCTL, er32(TCTL) & ~E1000_TCTL_EN);
++	mutex_unlock(&adapter->phylink_lock);
++}
++
++static void e1000_mac_link_up(struct phylink_config *config,
++			      struct phy_device *phy, unsigned int mode,
++			      phy_interface_t interface, int speed, int duplex,
++			      bool tx_pause, bool rx_pause)
++{
++	struct e1000_adapter *adapter = e1000_from_phylink(config);
++	struct e1000_hw *hw = &adapter->hw;
++
++	mutex_lock(&adapter->phylink_lock);
++	hw->forced_speed = speed;
++	hw->forced_full_duplex = duplex == DUPLEX_FULL;
++	if (tx_pause && rx_pause)
++		hw->fc = E1000_FC_FULL;
++	else if (tx_pause)
++		hw->fc = E1000_FC_TX_PAUSE;
++	else if (rx_pause)
++		hw->fc = E1000_FC_RX_PAUSE;
++	else
++		hw->fc = E1000_FC_NONE;
++	hw->original_fc = hw->fc;
++
++	e1000_setup_forced_link(hw);
++	e1000_set_fc_watermarks(hw);
++
++	adapter->link_speed = speed;
++	adapter->link_duplex = duplex == DUPLEX_FULL ? FULL_DUPLEX :
++						       HALF_DUPLEX;
++	adapter->tx_timeout_factor = speed == SPEED_10 ? 16 : 1;
++	adapter->phylink_up = true;
++
++	if (adapter->phylink_tx)
++		ew32(TCTL, er32(TCTL) | E1000_TCTL_EN);
++	mutex_unlock(&adapter->phylink_lock);
++}
++
++static const struct phylink_mac_ops e1000_phylink_mac_ops = {
++	.mac_config = e1000_mac_config,
++	.mac_link_down = e1000_mac_link_down,
++	.mac_link_up = e1000_mac_link_up,
++};
++
++/**
++ * e1000_phylink_init - hand the link of a CE4100 to phylink
++ * @adapter: board private structure
++ *
++ * If the device's OF node has a fixed-link, let phylink manage the link
++ * and force the MAC to whatever it resolves. Without one, the MAC
++ * manages its PHY itself as before.
++ *
++ * Return: 0 if phylink is not used or is set up, else an error.
++ */
++static int e1000_phylink_init(struct e1000_adapter *adapter)
++{
++	struct device_node *np = adapter->pdev->dev.of_node;
++	struct phylink_config *config = &adapter->phylink_config;
++	struct e1000_hw *hw = &adapter->hw;
++	phy_interface_t interface;
++	struct phylink *phylink;
++
++	if (!np || !of_phy_is_fixed_link(np))
++		return 0;
++
++	if (of_get_phy_mode(np, &interface) ||
++	    !phy_interface_mode_is_rgmii(interface)) {
++		e_dev_err("phy-mode must be an rgmii mode\n");
++		return -EINVAL;
++	}
++
++	config->dev = &adapter->netdev->dev;
++	config->type = PHYLINK_NETDEV;
++	config->mac_managed_pm = true;
++	config->mac_capabilities = MAC_SYM_PAUSE | MAC_ASYM_PAUSE | MAC_10 |
++				   MAC_100 | MAC_1000FD;
++	phy_interface_set_rgmii(config->supported_interfaces);
++
++	phylink = phylink_create(config, of_fwnode_handle(np), interface,
++				 &e1000_phylink_mac_ops);
++	if (IS_ERR(phylink))
++		return PTR_ERR(phylink);
++
++	adapter->phylink = phylink;
++	hw->forced_speed = SPEED_1000;
++	hw->forced_full_duplex = true;
++	hw->autoneg = 0;
++	adapter->fc_autoneg = 0;
++	hw->fc = E1000_FC_NONE;
++	hw->original_fc = hw->fc;
++
++	return 0;
++}
++
++static void e1000_phylink_destroy(struct e1000_adapter *adapter)
++{
++	if (!adapter->phylink)
++		return;
++
++	phylink_destroy(adapter->phylink);
++	adapter->phylink = NULL;
++}
++
+ /**
+  * e1000_probe - Device Initialization Routine
+  * @pdev: PCI device information struct
+@@ -1182,8 +1348,14 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	adapter->wol = adapter->eeprom_wol;
+ 	device_set_wakeup_enable(&adapter->pdev->dev, adapter->wol);
+ 
+-	/* Auto detect PHY address */
+ 	if (hw->mac_type == e1000_ce4100) {
++		err = e1000_phylink_init(adapter);
++		if (err)
++			goto err_eeprom;
++	}
++
++	/* Auto detect PHY address */
++	if (hw->mac_type == e1000_ce4100 && !adapter->phylink) {
+ 		for (i = 0; i < 32; i++) {
+ 			hw->phy_addr = i;
+ 			e1000_read_phy_reg(hw, PHY_ID2, &tmp);
+@@ -1192,13 +1364,20 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 				break;
+ 		}
+ 
+-		if (i >= 32)
++		if (i >= 32) {
++			err = -EIO;
+ 			goto err_eeprom;
++		}
+ 	}
+ 
+ 	/* reset the hardware with the new settings */
+ 	e1000_reset(adapter);
+ 
++	/* carrier off reporting is important to ethtool even BEFORE open; set
++	 * before the netdev is visible, as phylink may raise it once opened
++	 */
++	netif_carrier_off(netdev);
++
+ 	strcpy(netdev->name, "eth%d");
+ 	err = register_netdev(netdev);
+ 	if (err)
+@@ -1216,9 +1395,6 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	       ((hw->bus_width == e1000_bus_width_64) ? 64 : 32),
+ 	       netdev->dev_addr);
+ 
+-	/* carrier off reporting is important to ethtool even BEFORE open */
+-	netif_carrier_off(netdev);
+-
+ 	e_info(probe, "Intel(R) PRO/1000 Network Connection\n");
+ 
+ 	cards_found++;
+@@ -1227,6 +1403,7 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ err_register:
+ err_eeprom:
+ 	e1000_phy_hw_reset(hw);
++	e1000_phylink_destroy(adapter);
+ 
+ 	if (hw->flash_address)
+ 		iounmap(hw->flash_address);
+@@ -1275,6 +1452,7 @@ static void e1000_remove(struct pci_dev *pdev)
+ 		cancel_work_sync(&adapter->reset_task);
+ 
+ 	e1000_phy_hw_reset(hw);
++	e1000_phylink_destroy(adapter);
+ 
+ 	kfree(adapter->tx_ring);
+ 	kfree(adapter->rx_ring);
+@@ -1316,6 +1494,7 @@ static int e1000_sw_init(struct e1000_adapter *adapter)
+ 	e1000_irq_disable(adapter);
+ 
+ 	spin_lock_init(&adapter->stats_lock);
++	mutex_init(&adapter->phylink_lock);
+ 
+ 	set_bit(__E1000_DOWN, &adapter->flags);
+ 
+@@ -1414,6 +1593,13 @@ int e1000_open(struct net_device *netdev)
+ 	/* fire a link status change interrupt to start the watchdog */
+ 	ew32(ICS, E1000_ICS_LSC);
+ 
++	if (adapter->phylink) {
++		mutex_lock(&adapter->phylink_lock);
++		adapter->phylink_tx = true;
++		mutex_unlock(&adapter->phylink_lock);
++		phylink_start(adapter->phylink);
++	}
++
+ 	return E1000_SUCCESS;
+ 
+ err_req_irq:
+@@ -1453,6 +1639,9 @@ int e1000_close(struct net_device *netdev)
+ 	set_bit(__E1000_DOWN, &adapter->flags);
+ 	clear_bit(__E1000_RESETTING, &adapter->flags);
+ 
++	if (adapter->phylink)
++		phylink_stop(adapter->phylink);
++
+ 	e1000_down(adapter);
+ 	e1000_power_down_phy(adapter);
+ 	e1000_free_irq(adapter);
+@@ -2397,6 +2586,9 @@ bool e1000_has_link(struct e1000_adapter *adapter)
+ 	struct e1000_hw *hw = &adapter->hw;
+ 	bool link_active = false;
+ 
++	if (adapter->phylink)
++		return adapter->phylink_up;
++
+ 	/* get_link_status is set on LSC (link status) interrupt or rx
+ 	 * sequence error interrupt (except on intel ce4100).
+ 	 * get_link_status will stay false until the
+@@ -2444,7 +2636,7 @@ static void e1000_watchdog(struct work_struct *work)
+ 	u32 link, tctl;
+ 
+ 	link = e1000_has_link(adapter);
+-	if ((netif_carrier_ok(netdev)) && link)
++	if (adapter->phylink || (netif_carrier_ok(netdev) && link))
+ 		goto link_up;
+ 
+ 	if (link) {
+@@ -4777,6 +4969,9 @@ static int e1000_mii_ioctl(struct net_device *netdev, struct ifreq *ifr,
+ 	u16 mii_reg;
+ 	unsigned long flags;
+ 
++	if (adapter->phylink)
++		return phylink_mii_ioctl(adapter->phylink, ifr, cmd);
++
+ 	if (hw->media_type != e1000_media_type_copper)
+ 		return -EOPNOTSUPP;
+ 
+@@ -4904,8 +5099,12 @@ static void __e1000_vlan_mode(struct e1000_adapter *adapter,
+ 			      netdev_features_t features)
+ {
+ 	struct e1000_hw *hw = &adapter->hw;
++	bool phylink = adapter->phylink;
+ 	u32 ctrl;
+ 
++	/* phylink's link-up rewrites CTRL too */
++	if (phylink)
++		mutex_lock(&adapter->phylink_lock);
+ 	ctrl = er32(CTRL);
+ 	if (features & NETIF_F_HW_VLAN_CTAG_RX) {
+ 		/* enable VLAN tag insert/strip */
+@@ -4915,6 +5114,8 @@ static void __e1000_vlan_mode(struct e1000_adapter *adapter,
+ 		ctrl &= ~E1000_CTRL_VME;
+ 	}
+ 	ew32(CTRL, ctrl);
++	if (phylink)
++		mutex_unlock(&adapter->phylink_lock);
+ }
+ static void e1000_vlan_filter_on_off(struct e1000_adapter *adapter,
+ 				     bool filter_on)
+@@ -5091,6 +5292,8 @@ static int __e1000_shutdown(struct pci_dev *pdev, bool *enable_wake)
+ 
+ 		WARN_ON(test_bit(__E1000_RESETTING, &adapter->flags));
+ 		rtnl_lock();
++		if (adapter->phylink)
++			phylink_suspend(adapter->phylink, !!adapter->wol);
+ 		e1000_down(adapter);
+ 		rtnl_unlock();
+ 	}
+@@ -5204,8 +5407,14 @@ static int e1000_resume(struct device *dev)
+ 
+ 	e1000_init_manageability(adapter);
+ 
+-	if (netif_running(netdev))
++	if (netif_running(netdev)) {
+ 		e1000_up(adapter);
++		if (adapter->phylink) {
++			rtnl_lock();
++			phylink_resume(adapter->phylink);
++			rtnl_unlock();
++		}
++	}
+ 
+ 	netif_device_attach(netdev);
+ 
+@@ -5261,8 +5470,11 @@ static pci_ers_result_t e1000_io_error_detected(struct pci_dev *pdev,
+ 		return PCI_ERS_RESULT_DISCONNECT;
+ 	}
+ 
+-	if (netif_running(netdev))
++	if (netif_running(netdev)) {
++		if (adapter->phylink)
++			phylink_stop(adapter->phylink);
+ 		e1000_down(adapter);
++	}
+ 
+ 	if (!test_and_set_bit(__E1000_DISABLED, &adapter->flags))
+ 		pci_disable_device(pdev);
+@@ -5329,6 +5541,11 @@ static void e1000_io_resume(struct pci_dev *pdev)
+ 			pr_info("can't bring device back up after reset\n");
+ 			return;
+ 		}
++		if (adapter->phylink) {
++			rtnl_lock();
++			phylink_start(adapter->phylink);
++			rtnl_unlock();
++		}
+ 	}
+ 
+ 	netif_device_attach(netdev);
 
 -- 
 Git-155)
