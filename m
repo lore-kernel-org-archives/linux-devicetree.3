@@ -1,52 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305257;
-	b=Qn/czJrogIB/+4H6KNoMatszXS5VgTLnIsTLIM5e7aJwtPJyLMWtrKCXhjJqpYmKDfty
-	 bfWhb6hJpRS9ipsWKeyif9BfVpJwMFaMzg95JgQ0ZoZMA5XmoovLsViTHySs2K3/KMeXj
-	 WDTpHCxEselOP1sK/eYJ/Y1FafEPodD/3jJ/8qdnhqh4uAonmO5FaHd6BEUTkAOlNRi4r
-	 FEeGF6qJTOmYR92GwiADLfHgi1HJNubTfLQcqIfF44c96G9PVhbUe7tFGRisMUF0tQYe9
-	 bwnj+Yox8Qmy/MicxgEKrZ3cTAzJbTnBXQaEq0OIYXR4PiAXF8khA31ZS0Orf8OO5dg==
+	t=1796305261;
+	b=ftMAAaa1yWTj4R3JU+7Yuw1v+m8bttJqG/TUrkaZ/VHZgDm5q8jXuFrE4P+18C+Ti6Sd
+	 AkM+Z8rcN4u2x61MY85GxPXYrUAwIsJoUsS3IPhB3sCl81OAMcPe9+kWc5otOKzUiVlK8
+	 4xJX8Xe9LiENTBGNKEZLfMH/VklxLC9pzZFHN3P0o9Dvb5P1lg7j7rYIS1DsVDlWNhXpg
+	 ifN0NYn9KALGwiFejcHUf7qDIHdlJ8pNqhWFM1i8wZQaNaeus0khET1NFlhwz2cXazhvM
+	 jtYUpo0jON9ayYy0fmueVKNTK3nh6/OTD9DnxN+G+FfXrJOA2C3yKv/K4sYSvlQnalw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305257;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=BlN/4gij2X9tAcvOVvX6eWbBBx9fHEeL/t/6Du/LMvU=;
-	b=qXpwpePiSMo3H7G0abMLqyQWaFiDwp96/9lZ1P3IFTo9GLwEkl19ceOO5TDuT51P6sE/
-	 3ur3ksCttRP8Q8AB5DYUDfniQNRJjVsoA4uCnlGlxfZ4XuvtDeKDPg73v5wjhrKbndDPU
-	 RsIopayDGH8MGb7V9zWVV9BIpFTd9gZAX1WfUKdPzuUomSyo0qyUupSS6jk0dWZ4zNzA/
-	 pRq9ZUUBR+rv5DNziVYjppEW6hDlw5CQNyQopon/TmwgDkqIJIz4GYRV3cd2HpOtFtSOD
-	 O/VZe0qtrRVDgXK6rf5DU9BQSnwdlL47oztCWa9PRMeiiJnV5FhpB3ZFO11902Lc2vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305261;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=+rfioGrFspHYgCnWfzxNjDm6AWnex/rfuZ21b6UdNkg=;
+	b=VRhEEMk/7zVTdKMnOwaETzNBlPQJbw0SqugvaR2iiMemIhiziD5Y4s29Jb8131JCxFI3
+	 k+yNvYZlNQftVkGmONeNBLQmlqQcXFTJtQb1UkN8r2kxs4xRL8z+wEpFWs4N7gx8EW/5D
+	 kjM0GAgoOWsssuH7XrlcXtNst1V9IvBtcOWVf0SYQN6kreCDIO7uV0Rv9lu1JUfCbwm5x
+	 C5bPx+curEXRHzTm0Lvp8tJPk7BzwohcTP6S1JWKPrm7kwpssPbKtGdbzQG5yWIwYzDQU
+	 E7d9MmanHlg3Kt2YifENn+PJn49mlwFw1kpKfiEM7e70Qde6KZn+wwGdEemVQTVUxmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="eBwi/Z2Q";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C776A606A681;
-	Thu,  3 Dec 2026 13:40:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C776A606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a36f7wPq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F19606A332;
+	Thu,  3 Dec 2026 13:41:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eBwi/Z2Q
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6122F176C;
-	Thu,  3 Dec 2026 05:40:53 -0800 (PST)
-Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7FACE3F86F;
-	Thu,  3 Dec 2026 05:40:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796305256; bh=ap5nRuRr84Cwwd6zes0V/QO/SwWymeeqixETAOdcabY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=eBwi/Z2QVbqA8JG5FqT7oqfQLIiE/vEINJuFNApkyX5q+9KE95+YIkRDr3Ddal+vj
-	 D4Rf/DA+eCuknbMrOeylPR5S1ZfwO7tDb1wd36kXTfaBEzxd7R3/F4Zzq5d1UE8MM3
-	 699wiw/hyaKsn48Z5Eh71cEuB/hVp+/ctYVhtFGA=
-From: Ahmed Tiba <ahmed.tiba@arm.com>
-Date: Thu, 03 Dec 2026 13:40:10 +0000
-Subject: [PATCH v8 05/22] ACPI: APEI: GHES: apply read-acknowledge masks
- directly
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a36f7wPq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4598F1F00898;
+	Thu,  3 Dec 2026 13:40:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796305261;
+	bh=+rfioGrFspHYgCnWfzxNjDm6AWnex/rfuZ21b6UdNkg=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=a36f7wPqq+PYDfwe9J/AA3K3bVNETJYE4zQHC5eLQs97+nGgLMJDkebGxYWROHYqC
+	 HUXAxKRrGsvhMFI2WvuyqMlg54gCvxviXU2Xd46461p2HdlEkXIzQG1UL2/Jpn96NP
+	 v2jCfas3QuFp4pKTfGArKqCnec3bj7mxzxwPfpGFBO6nmrButCU/TAqTQU7B2FZ5yT
+	 miILpK9bmbZIHeIQKo8JLQ5Mn+NN5iQwB1YtcQrIajQYMpKPgvzMsDoOry7SZmQL+J
+	 O1Q0YgcXZT7eQMuGHcL/ABXXFbq6vHjUbHs2X+0gAANbvuzrfrc5X1S8KXNKkp/BP+
+	 SlvPNNy0PMJMg==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,74 +51,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-5-157aac88560b@arm.com>
-References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, 
- Hanjun Guo <guohanjun@huawei.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, 
- Saket Dumbre <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, 
- Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, 
- Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, 
- Mahesh J Salgaonkar <mahesh@linux.ibm.com>, 
- Oliver O'Halloran <oohall@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>, 
- Ahmed Tiba <ahmed.tiba@arm.com>, Rob Herring <robh@kernel.org>, 
+Subject: Re: [PATCH v2] dt-bindings: thermal: qcom-tsens: Document the Seca
+ Temperature Sensor
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yadu M G <yadu.mg@oss.qualcomm.com>
+Cc: Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
- acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org, 
- linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-edac@vger.kernel.org, 
- linux-doc@vger.kernel.org, pawel.chmielewski@intel.com, 
- rdunlap@infradead.org, justin.he@arm.com, David.Hu2@arm.com, 
- Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com, 
- maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com, 
- sashiko-bot@kernel.org
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=1188;
- i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
- bh=ap5nRuRr84Cwwd6zes0V/QO/SwWymeeqixETAOdcabY=;
- b=4WGTjzpfGNvyCU4E+M8RuVYjaW7W1k+F1mfDfTYiwtuQ/FVDmANVER0AhE4fWOd8RL75m/4MD
- yWcKn5WDNzODdks+U2XQWCUryM5NFBCMF1ldBKpiU8TJdwDRf594HV3
-X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
- pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <5eb53455418350f2f2a515ff39c95ab438eb2a05.1796213729.git.yadu.mg@oss.qualcomm.com>
+References: <5eb53455418350f2f2a515ff39c95ab438eb2a05.1796213729.git.yadu.mg@oss.qualcomm.com>
+Date: Thu, 03 Dec 2026 14:40:57 +0100
+Message-Id: <179630525743.127483.4498258982260539674.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-apei_read() and apei_write() operate on the value described by the Generic
-Address Structure and already account for its bit offset. Shifting the
-GHESv2 Read Ack Preserve and Write masks by that offset a second time can
-modify the wrong bits and fail to acknowledge an error source.
+On 2026-12-02 17:45 +0530, Yadu M G wrote:
+> Add qcom,seca-tsens compatible string for the temperature sensor
+> in Qualcomm Seca SoC.
+> 
+> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+> ---
+> Seca is a Qualcomm automotive SoC.
+> 
+> The Seca SoC device tree using this compatible will be posted
+> separately, once the bindings are in place.
+>
 
-Apply the firmware-provided masks directly to the value returned by
-apei_read().
+Same questions.
 
-Reported-by: sashiko-bot@kernel.org
-Link: https://sashiko.dev/#/message/20260617141511.F13231F000E9%40smtp.kernel.org
-Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
----
- drivers/acpi/apei/ghes.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index dd3a698990e2..6344bfc15a50 100644
---- a/drivers/acpi/apei/ghes.c
-+++ b/drivers/acpi/apei/ghes.c
-@@ -260,8 +260,8 @@ static void ghes_ack_error(struct acpi_hest_generic_v2 *gv2)
- 	if (rc)
- 		return;
- 
--	val &= gv2->read_ack_preserve << gv2->read_ack_register.bit_offset;
--	val |= gv2->read_ack_write    << gv2->read_ack_register.bit_offset;
-+	val &= gv2->read_ack_preserve;
-+	val |= gv2->read_ack_write;
- 
- 	apei_write(val, &gv2->read_ack_register);
- }
+Best regards,
+Krzysztof
 
 -- 
-2.43.0
-
+Krzysztof Kozlowski <krzk@kernel.org>
