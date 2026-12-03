@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796304999;
-	b=JQIT/wyVWRr6EhKFV4eBoEZbCoYU/mUHkNIgUY0p1It6GxSjG2nX8weOE00qFAR7kyL3
-	 DLUOh8PXTzA0h9NYkeYgqQt+OOaHztHoY61xpjurq9oZYXJC7BZTZRG5FpWxxRqepupwk
-	 /QNk/cHpp/IPZsgskZi00VSu3BOZGwKqn5i7NERhcava5r1j5t5RsULK9ZuLaQRxib9G8
-	 MRuVJqpVeeaRx4jvnkemR7P675tiwKRJm8Iwtkmr5SCZGtLnyNd9aVtMHfHQjw3hJg/lK
-	 K+IBsvz9qJ3G3kxHYLAVyrKCzFFEjdvMCUM/E38fpEzBVK6hECX6hmKWHKWloQ9ogVw==
+	t=1796305040;
+	b=36cj9ypCymH5i+WeHStoCMT4sufGBZO9iMbXUpRL+XqJFaquQusIMLYvoJIiKd0wHelY
+	 1AhzNxcpXX/OpKtMss11gdLOhktKk1sKBZL4p6gMhQ4DM4UxhXoq66gp6P1le4wxfV9wV
+	 QxWY8fzVEFED4NPCbul1oBTgfps6WIIK3WU/hZsOPijwk/p0ljxaX/0B+Fz7XUbVT0Eb/
+	 mMe6SswvcRxiB0HzxO1MHSVjAJyoUk3k4LKbyOR0y1cUEUfrzoq7AKhhS/gbbjj5EOWN3
+	 BtgGJwXBgZWM0I+d77jU2nCUSxlueo6rP5roByPlf/p6zJa+szirX7tI0gnaZROE8Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796304999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305040;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=UnRcgXoyKNzCYWZD/dGuOuJdfqjWlMIEYkCqlSFe4ik=;
-	b=pwdZH5p5myNjWakvdpmUoX39UuLgnyD+ACw1TAJNu9fliiQ11GoVYiyTXo83UyrlDv5/
-	 TvdAtxviJb2SDj8TX27L9gk9IXjk2oyzE6zczBNgeVSfgyOcpSTH+rGwC+nSSp2YyJ/OS
-	 6nEC/THnSt7EhOv7I2jqaIewExibX9kcgR5MH6x/jfaDtOMYT0hI49t6KKEe9MVpFhwCu
-	 gyYhe2zKQ5cZQvh70FymNUZ3kj1SQ62x/4RlMsR2xf3MJOTfG73pqylNBTbsBVDknA+fU
-	 1euQuLY/cDM7G5GzwidjRFMQ6FEEhCrFTMAnb6YzkMRhqDEnPrx2Wc+YB1PBoc+bPGQ==
+	bh=rO0xHc+JAI0FiG5G77erRG2/PuAduoOR9dc0LmCqhGE=;
+	b=MpGrtsIWZatdfSd8ogl5igvI/lNcOlRCa5o/vHwfIR52F6/fTHiDeFsco3qIir9oBb/r
+	 y7fZldCEI+NsoaqwqTte+yN6Qi6eCwSlnTN8PIm5N+wqWhnrQvM4FXTu2QUeFpmxy979G
+	 OYjx9ImarP5tl1wV+CbP/WkJw0z32+24Q9HOUKvtq6qsORzD72D/ScXuy55axwzs6wSU6
+	 ZBHc1sWUAClEnCSu4Iv5AI9oV6fdKI6SaGBN8hS9JrBQJrfudMGIR/CmvOZqb+dpsEzix
+	 FwwGNtY2ZgEZpx9dOjX5yqGS9H5TzNv77I0RBt+f4U6D2Aao1jCmxxHZH23lwwqiCqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+pBap9f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TejFdNct;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE95F606A322;
-	Thu,  3 Dec 2026 13:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4180A606A32D;
+	Thu,  3 Dec 2026 13:37:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+pBap9f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 731481F000C1;
-	Thu,  3 Dec 2026 13:36:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TejFdNct
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D657A1F000C1;
+	Thu,  3 Dec 2026 13:37:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796304999;
-	bh=UnRcgXoyKNzCYWZD/dGuOuJdfqjWlMIEYkCqlSFe4ik=;
+	s=k20260515; t=1796305039;
+	bh=rO0xHc+JAI0FiG5G77erRG2/PuAduoOR9dc0LmCqhGE=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=a+pBap9fnXvWtgctK6jUNqOjHZMBNhzm1JWXiwQVURkucnZTyA+vs+wOTIUDqPD/G
-	 c5fjUMFUrWf+UqyM4EVEI0kKtTRlocVeiQrRjL2f5XrepcsCTACnFpP+D7PJSnWO7T
-	 zkEFaTvydi357iN98Iw/5h0t2l7Hb8y+SielGBMzGGStExRmZtXlbqXo7qNkjmh+6f
-	 7sE2HJ9AO4hdm8JsUsicj8YNQ/XPAnLD8/IvfLdzQzGimjnV53IJ3AlVjzoR3PGGVL
-	 G0I5j2fQlEjC2rhaZoEJ8wRI+F5iKjuCKX5iw3nQgjH7Ijw+COjIz4UYxf0M8Vgi5t
-	 44aEUqN8SmKeg==
+	b=TejFdNct1L2b/jRXDdjNDJ/cFHlJ2qySiNQWzX/o8PRT1y+4XrEE35fr1d/7ty8UT
+	 Omr2bl/+3cVJdeibdiYGUHlGe0HZtnM9JS3/0kkZuF61hzlIoAJsR84hcOECZeeqSm
+	 +x3dZIY7CKqCqft4YAWqUf5arcYHg7wYIC2XCD6KbfiuIZu9GvLoNPDOBnEOx8KbYN
+	 QVBJl9OY3plQ86ds5zu8ne/gyMZxziucyfTW7Tf95ZKdgzXnMB1deQW5VQ12cpbapH
+	 EcLRKTnu4+UCBiyEldp5MrTYhwXKr7zY1ibXG6kVBcuFotmqGiPq/RlScmJQoFiIHj
+	 85kQeT4sqNl/Q==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,52 +51,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] dt-bindings: serial: Add compatible for Qualcomm
- Seca SoC
+Subject: Re: [PATCH v2] scsi: ufs: dt-bindings: Add compatible for SecaAU
+ UFS Host Controller
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yadu M G <yadu.mg@oss.qualcomm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Cc: Manivannan Sadhasivam <mani@kernel.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
+ Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
- Praveen Talari <praveen.talari@oss.qualcomm.com>, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-serial@vger.kernel.org, devicetree@vger.kernel.org, 
+ Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
+ linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, 
  Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <d41a6a0104cc10d450c23ab5790c009b940044fb.1796218513.git.yadu.mg@oss.qualcomm.com>
-References: <d41a6a0104cc10d450c23ab5790c009b940044fb.1796218513.git.yadu.mg@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 14:36:35 +0100
-Message-Id: <179630499535.127483.18252463668308282119.b4-reply@b4>
+In-Reply-To: <2e02682435560e91d7e47ef5851054854e823249.1796217713.git.yadu.mg@oss.qualcomm.com>
+References: <2e02682435560e91d7e47ef5851054854e823249.1796217713.git.yadu.mg@oss.qualcomm.com>
+Date: Thu, 03 Dec 2026 14:37:15 +0100
+Message-Id: <179630503598.127483.12680340610308356135.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-02 19:05 +0530, Yadu M G wrote:
-> This series was prepared with help from an AI coding assistant
-> (Claude). It assisted with review on the device tree, bindings and
-> driver (formatting and alignment fixes), rewording commit messages,
-> and running the validation steps (checkpatch, dt_binding_check,
-> dtbs_check and W=1 builds). All changes were reviewed and tested on the
-> Seca Ride board.
-> ---
->  .../bindings/serial/qcom,sa8255p-geni-uart.yaml           | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
+On 2026-12-02 18:51 +0530, Yadu M G wrote:
+> Seca's platform firmware implements an SCMI server that manages UFS
+> resources such as the PHY, clocks, regulators and resets via the SCMI
+> power protocol, like SA8255P. As a result, the OS-visible DT only
+> describes the controller's MMIO, interrupt, IOMMU and power-domain
+> interfaces, making SA8255P the appropriate fallback compatible.
 > 
-> diff --git a/Documentation/devicetree/bindings/serial/qcom,sa8255p-geni-uart.yaml b/Documentation/devicetree/bindings/serial/qcom,sa8255p-geni-uart.yaml
-> index 8496f822dfa5..89fcddbd6adf 100644
-> --- a/Documentation/devicetree/bindings/serial/qcom,sa8255p-geni-uart.yaml
-> +++ b/Documentation/devicetree/bindings/serial/qcom,sa8255p-geni-uart.yaml
-> @@ -19,10 +19,14 @@ properties:
->            - qcom,sa8255p-geni-uart
->            - qcom,sa8255p-geni-debug-uart
->        - items:
-> -          - const: qcom,sa8797p-geni-uart
-> +          - enum:
-> +              - qcom,sa8797p-geni-uart
-> +              - qcom,secaau-geni-uart
+> On the Seca automotive (SecaAU) variant this controller is managed by
+> firmware over SCMI, so it uses the qcom,secaau- prefix. Blocks managed
+> by Linux on Seca use the qcom,seca- prefix.
+> 
+> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+> ---
+> Seca is a Qualcomm automotive SoC.
+> 
+> The Seca SoC device tree using this compatible will be posted
+> separately, once the bindings are in place.
 
-I cannot find secaau being added to qcom-soc.yaml. Was it posted
-somewhere? If you are doing concurrent work, then please don't and align
-internally, because we have unfortunately little patience upstream for
-misaligned teams from the same company.
+No, why?
+
+Or since when?
 
 Best regards,
 Krzysztof
