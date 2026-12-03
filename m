@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796283509;
-	b=ui2sjVhn3H+uHaPNTrHHLNvC3CcT1cMBQvpxx58CMuUGynuQT2BUEGIMVNxZCugGa1BG
-	 YPKLBicATwEuRdGO/qt+3SJV1mbZfZ6YjYpkRGhKU1pCLMMKhQDagmztc7LVjTjwML6zi
-	 7LH9QcQb0sbxokvyVyjXG+i4atNa4y3cEvyLByp+3oNG1MOI57z8tRlc5mfRtzRbfsK7/
-	 hkj6F+3G1tydH5oZuTnVr5jYhZeRnTCb+0l76+aPf3zJmmOKzvEMXamT+ZqwWzP7SaHJa
-	 pwl6IeteoV/QPxyzTQ3feTHIwkr9klcfx0BzAK8eb521hHeDVeB04luYU8b4y+vp6bg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283509;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xtZE1+KRLq6ofJUPXUTrVa9n1lH7Yo74zn2Zq5FJavg=;
-	b=VBJl+JtfcJxXm+AvnrzlGIHTF6p3JPOjGUtPg1BFrqUlMid61w1byfOYpAPqBbG/s+UC
-	 o4ucHfgxp6fEzz4hTwPtBI5j9PPNYqYqnhOIgJcGtZLNyNBGV8RPIKP/m+HYUVh2K7ArJ
-	 JNydy2sHtzxmOg6G7WmE4+B3cySk98oa4q2GxLea5c/ylS+wVDKKUIy1Z3ZwOxv8U8+SI
-	 EIeZ1X2P8rzsNct3CmERVauUJ3CwxANX5mOL1d/3ehszP9ghdhFBQKigg8DKGkzhhxJ7I
-	 U+9rICTs4SRwuO42ntQuSxZznJ60I7NLlC2dc+k4xiFAMhFZAprkU0wtnDn7g5EdWbA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLyEnq8x;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796283579;
+	b=lclZrIx/YKU1awcL1Z+vOkeN3VPq9mH6N8oiGdkhVDeKAVQg777wXbkfeof7HL0QoobN
+	 lBSgjn86YSCD+/sy295YV8vWQUjpPFLaktfkUjgZII1agbROYT62hfzsqSW6rvJuFfKAA
+	 YpShI9px+mz9WbZgbBlfOmi8K+Pwnti2+Y6S65LxjCAtgMTjrFoOdhb7KYPjHxhKM/J4x
+	 hQSr32hnXecCU2rhmsLxF5c5ledmU2s8sncTCZSysIy/yX6g5PrBsh9M8EO/kS6Lqcmy/
+	 B0NggKOeMpBMifZ5LYZl5JCBh9FCXb8wHCtxvx6y80bq079j9tfySPiDWz/fvvgFYTg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283579;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=1w0fjcP51S7LP1IVKAasiX5zo2ycFxzRqMxvXlbModg=;
+	b=qOYA8/LHSSTDHnX6+ghLG7gTCU8YI3V3ccUX/EAKPG24FCawrVykkU4EAOj3n6EIOaSj
+	 uHCgKBYF2oP/PGNU4KcBDVRdbo3BT9/lZ4sQpO5HTfHImeDUrmb8+6s/vWv9ODBuLZIIH
+	 a8qmcwcvCZbl+EJzbSD2nIAySK61xznfEEDVS6J4nlOMBAFDEar+nBQcN0qtNorNBOLC4
+	 1AwkvKh9CjJLJqkpa7OA7GQZZmZwvbF8eEF2SIr3E79cf4z+KRQlXegFIxHG5mE18HVIt
+	 puY1hJWIT4em3coQWlZkgkSi8kP2roywt+XdspkrncNYFJtVqAj6oUDjtEDLkOV4isA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ReLNekUx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.48
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012048.outbound.protection.outlook.com [52.101.43.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9750606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 07:38:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E681F606A32C;
+	Thu,  3 Dec 2026 07:39:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E681F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLyEnq8x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 368B71F00896;
-	Thu,  3 Dec 2026 07:38:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796283509;
-	bh=xtZE1+KRLq6ofJUPXUTrVa9n1lH7Yo74zn2Zq5FJavg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JLyEnq8xPFdxPGa8b+oPO0hCBJDJmOJky04vLyTt/+cp26wZSlY9Y4OHqXnqD4Clv
-	 7han9o6fLehwaH949sjgK56YWxRct4wV5kL4R9/xzShRN0lOIrqqIeVnAL/Ct+6JVm
-	 yTZonwaczAE5pd8OKjVszEAm7QLyY8yBhqi0+LZBkN6G1AHzxYqi4Nw0lvp/y3Zo6j
-	 9Tl2Y9Z4ahcY2YF1ZXkG5fN5Kl2SiCuOGnc3iU62KixUdJUisEpvcuQM3zYO2t6Un8
-	 O88oFq6OEOaha8EYDFxWu8iv0Y5DLDhwc+gh6WRB0gNxLIgSdCNZik9g1YUWHWVyoo
-	 5b+/oqDKSxsMg==
-Message-ID: <sashiko-outbox-247305@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 08/17] wifi: cc33xx: Add boot.c, boot.h
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ramesh Ramalingam" <r-ramalingam@ti.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203070906.1294171-9-r-ramalingam@ti.com>
-References: <20261203070906.1294171-1-r-ramalingam@ti.com>
- <20261203070906.1294171-9-r-ramalingam@ti.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 07:38:28 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ReLNekUx
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lZQsA/akQ3PmgcKrMiULtpixwszlpICbSvNj9QH1YA50vOWOzX8OMufMvip4E2xIeOfpDwXTRH5wOnQWD4bYHU8yNArcf0eLQuEGutKOqABUtfGE0Rwqr5b2EHFdxUCp4LEB1+c92M7X6MMHYOQm8VOaJo0k4GLaRTZ+VFZaUK3qbAYJk379L/9f1nZGHH0r9JAtotvOql/jzoC3JkLUgkO+MR0zCpgbfqJNQCToWjMqAdV8r5hRlid7lJVrulBWkzO+FTbiGpj779gC2e80j/GLMqT1KpJbH72n3o+0xhk2+HcE8QtBxQleDo1LvGXb+JrQZn4Pk5AWdaH5GgnUdw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1w0fjcP51S7LP1IVKAasiX5zo2ycFxzRqMxvXlbModg=;
+ b=lLug+hC/YwgEAIgP5Cp5rpWdgQWioXIBgw18yMYYVlUX+Hi3syAnPhWWoKs7XrFcPZkyLnNyzqb/3W7RH9RD1N1t/9ljYjggUZUrRSN9HFeP+vOhTkfIYvmyd1ezaS4x+rFuySkh+3sF5xvt1QHH4QNtpLFziAzs+yeMu++94NRqrwlo1tjxCQsKlm4wNRCIsvRH4l5WHxiG0LOcI5fSug7eM4svCd2AIfmG+LnYxcG5vnFuxfv9pytiH9Ih/aeXFKGY6p+1zLVqxvbhm3ZfQtirWuVdDucVpgChpCb+bwjQS+2/AVQFvIx6QrS8dXjuKJQjj0BKXr2eLPgHT742Bg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1w0fjcP51S7LP1IVKAasiX5zo2ycFxzRqMxvXlbModg=;
+ b=ReLNekUxhfy/NohBGbIauVdDMCd/DyDTUfU976ryP9dNnQfukc+52oA8Is9mX7xfuTTYYmWt4oOo42j3zyDRRFUf/kZuad7Sa13vzcP0K5jmZIrNE0qwF/EXzyGwZOGnFdJwstqlAZ1YpSpWmjCaZtDPSwC7j8Zyai7wJuhL6RE=
+Received: from CH0PR03CA0361.namprd03.prod.outlook.com (2603:10b6:610:119::27)
+ by CYYPR12MB8732.namprd12.prod.outlook.com (2603:10b6:930:c8::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 07:39:31 +0000
+Received: from CH7PEPF00000018.namprd21.prod.outlook.com
+ (2603:10b6:610:119:cafe::8d) by CH0PR03CA0361.outlook.office365.com
+ (2603:10b6:610:119::27) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Thu, 3
+ Dec 2026 07:39:30 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ CH7PEPF00000018.mail.protection.outlook.com (10.167.244.167) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.639.0 via Frontend Transport; Thu, 3 Dec 2026 07:39:30 +0000
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 01:39:29 -0600
+Received: from xhdnaggolla50x.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Thu, 3 Dec 2026 01:39:25 -0600
+From: Golla Nagendra <nagendra.golla@amd.com>
+Subject: [PATCH v7 0/3] dmaengine: zynqmp_dma: Add reset support for Versal
+ Gen2 and Versal Net
+Date: Thu, 3 Dec 2026 13:09:20 +0530
+Message-ID: <20261203-v7_reser_series_adma-v7-0-ed9378a63f70@amd.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,306 +103,158 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAKgcEWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyzHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwNj3TLz+KJUoKZ4iMb4xJTcRF0TE9NksyQL09QkU0MloNaCotS0zAq
+ wsdGxtbUA4lB2sWYAAAA=
+X-Change-ID: 20261203-v7_reser_series_adma-445c6b85eb51
+To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Michal Simek <michal.simek@amd.com>, Michael Tretter
+	<m.tretter@pengutronix.de>, Harini Katakam <harini.katakam@amd.com>, "Shyam
+ Pandey" <radhey.shyam.pandey@amd.com>
+CC: Krzysztof Kozlowski <krzk@kernel.org>, <dmaengine@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <git@amd.com>, Golla Nagendra
+	<nagendra.golla@amd.com>, Frank Li <Frank.Li@nxp.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796283565; l=4601;
+ i=nagendra.golla@amd.com; s=20261008; h=from:subject:message-id;
+ bh=2xgWEf+ZiMpwOqTSMKmcjNuYwRvygNcTP2r4VxbHed4=;
+ b=9iXK6H/sJSESwVIpcDCF8wVrnHKcj6LakVpkk1ABS5JBOCH+T/TUdrq289okQ4Erh8ts7i0/Z
+ bhVE5mxx31yAJQKkgWasweBNcIEgQbPJ7P7M/F31qhp+7C1SnYUPNJu
+X-Developer-Key: i=nagendra.golla@amd.com; a=ed25519;
+ pk=pCRGj/0mb0C3aDMpVVZeyBqOIQZUKGJjCKL4QZTu7nQ=
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH7PEPF00000018:EE_|CYYPR12MB8732:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8fa78181-34ae-4984-d609-08df51109132
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|11063799006|261009223327099003|261009221727099003|261009223027099003|261009221227099003|261009220027099003|261021121427099003|261021123027099003|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	wbBpU4IHDpzk+aweUSGxj0i9SCku/HB0MQIf6I4yMrfLi1nejlpcSfP+G6CLbJ4mHxJrSv7UkRrKXsNJDZrqW7oyzONsiHVS/nPMNumFkR8MyvTrMfPAHY4qBeTMDhPBmEuIXDo3vvihOPTHqzerIkCfeuMaWRvvDUmhx0U/ZHTcLhC9TDpgbtQR0Hw532Aqq96rAfVohfCzSVrN9f6R+2OhHYIro2cxJtfpaULw8xW+xcyGlBENjCPjAFNr+3R/kpU5PrH2OTcrywR65LlnLHIjzAOKiAj1QN3MG97dKlF/o0DDZevtz3yZYRW2SJIfe+2SilQHyh5RYjEe6s9aKgOp5ZWZcldrJqSB8dnkUObXfT7UxiRBT2bM7Fw32EpaJumzNuVmqK9ajT04WU8dG8RKbIaUmpPBUXt1YEiTukWvziyFxLr/z3eUIQZtWP2KJF+Q9qIYJK3nLwItvXJEGw/Zm99XffcBkIPJ/qK35yRRX0d5Ewa1u33XratjaozeBaM0VY+UlYCthyW8gqOZtf9M1TnIulQfW6lYxz5aFn6joYhLpjgHOubKXVbJO630PjTSD49197gyL979iaYWvjA/IxMn7qYJ/ACGD1rtRNuVTS2y3rLiUuQdHzkXQgAfrbqdly1DXDtFXHENNHjUwse41wygDC/hvhd6hBCHaDk=
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(11063799006)(261009223327099003)(261009221727099003)(261009223027099003)(261009221227099003)(261009220027099003)(261021121427099003)(261021123027099003)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	YJXEXLCrLDlt9olyIly9/gZ5erGmbZkalRleygfk4uwj/D70DrcAgjlY34uL9icBDwu07UkkQ2NkB8OSPUKaI4kEwyhw4v8YaP/srxFe+hTKz4IYxVGfpsWgLNfwTqZsx4yaFDhX18jymYhA+ZQb+KCcSMIl8/XJO/GTkuFNyyAnCO+9bpHKvWtQiQJb5pESGG97SVvM/F2nqedARyeQpwNo84Ts3Lt8WbDa31I19StN4dRnAkzTiYQnYUyyBrX/3OYMIelWTpmBAUqUl6kVZ9UCTvGyNKVWiQhNmeHpA2BQ4PnxSCmgDdBBxXrgXi9mqs+qf42OCgieqTVxG63V9ZhIyir3tRpEg4EwvuLctJIoEljy/001rO/FRsWFCBz/s9/VN/YQAnmc+5tno0iCt96eQfcHbtGiGPdI2+5iVGMyTWXgzOsqjDe/IiwZP5hT
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:39:30.6701
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8fa78181-34ae-4984-d609-08df51109132
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH7PEPF00000018.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8732
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] wifi: cc33xx: non-portable bitfield overlay in struct
-  hwinfo_bitmap
-- [Medium] wifi: cc33xx: unlocked reinit_completion() race in
-  wait_for_boot_irq()
-- [Medium] wifi: cc33xx: non-errno negative returns (-1, -2, -3) in
-  boot.c
-- [Medium] wifi: cc33xx: slab OOB write in __cc33xx_cmd_send() on device
-  info response
-- [Medium] wifi: cc33xx: runtime PM refcount leak in
-  cc33xx_sdio_power_on() on error
-- [Medium] wifi: cc33xx: unlocked free-before-NULL in fw_download_free()
-- [Low] wifi: cc33xx: redundant vmalloc/memcpy/vfree firmware copy in
-  fetch_container()
-- [Low] wifi: cc33xx: missing zero-size check before vmalloc() in
-  fetch_container()
---
+This series adds per-channel reset support for Versal Gen2 and Versal Net
+DMA channels.
 
-commit db57acc2ac6854560fb4bce9d60e1ec4b1b3f3c3
-Author: Michael Nemanov <michael.nemanov@ti.com>
+Patch 1 requires the resets property for Versal Gen2 DMA devices.
 
-wifi: cc33xx: Add boot.c, boot.h
+Patch 2 adds the amd,versal-net-dma-1.0 compatible with
+xlnx,zynqmp-dma-1.0 as its fallback and requires the resets property for
+Versal Net devices.
 
-This commit adds the CC33xx firmware download and boot sequence in
-boot.c and boot.h, loading the second-stage bootloader and main
-firmware image in chunks and waiting on boot IRQs between stages.
+Patch 3 resets each Versal Gen2 and Versal Net DMA channel during probe
+using device_reset_optional(). Legacy SoCs without a reset line continue
+to work.
 
-> diff --git a/drivers/net/wireless/ti/cc33xx/boot.c b/drivers/net/wireless=
-/ti/cc33xx/boot.c
-> new file mode 100644
-> index 0000000000000..4ec7c315be778
-> --- /dev/null
-> +++ b/drivers/net/wireless/ti/cc33xx/boot.c
+Changes in V7:
+ - Drop the separate driver match-table entry. Versal Net uses the legacy
+   compatible as a fallback, which the driver already supports. It also
+   uses the same IRQ layout. The shared probe code handles the reset, and
+   the binding requires the reset property for Versal Net.
 
-[ ... ]
+Changes in V6:
+ - Initially, used device_reset() and checked the has_reset flag in the
+   driver, explaining that reset was needed only for those Versal Net and
+   Versa2 . So we decided to allow the reset patch to run for those 2 
+   compatibles, while it would be skipped entirely for the legacy one. But,
+   following the Frank Li's’ review and suggestions, the required reset
+   property is validated by the DT binding, so switched to
+   device_reset_optional and removed the check from the driver.
+ 
+Changes in V5:
+- Drop the probe-time PM and unrelated IRQ-guard patches; retain only the
+  patches required for reset support
+- Split the Versal Gen2 reset requirement and Versal Net compatible into
+  separate binding patches.
+ 
+Changes in V4:
+- Patch 1: Use PM_RUNTIME_ACQUIRE_AUTOSUSPEND() instead of
+  pm_runtime_resume_and_get(), and fail probe immediately if the guard
+  acquire fails. Add zynqmp_dma_probe_pm_put()/_fail()
+  helpers so every error path releases the reference and gates the
+  clocks without goto-based cleanup, and pair every direct
+  zynqmp_dma_runtime_suspend() call with pm_runtime_set_suspended() to
+  keep the runtime PM status in sync with the clocks
+- Patch 2: Bypass the guard when pm_runtime_get_if_active() returns
+  -EINVAL, covering disabled runtime PM and CONFIG_PM=n, so interrupt
+  handlers keep servicing interrupts instead of bailing out
+- Patch 3: Remove the IS_ENABLED(CONFIG_PM) condition from the guard
+  error check, since patch 2 already handles disabled runtime PM and
+  CONFIG_PM=n inside the guard itself
+- Patch 4: Move the allOf block under the required field
+  Add the new compatible string and the resets property in the example
+- Patch 5: No change
+- Patch 6: No change
+ 
+Changes in V3:
+- Patch 1: New patch - split PM usage count fix into a separate patch as
+- Patch 2: New patch - add PM_RUNTIME_ACQUIRE_IF_ACTIVE() guard and its
+  backing infrastructure to pm_runtime.h
+- Patch 3: Use PM_RUNTIME_ACQUIRE_IF_ACTIVE() guard instead of the manual
+  pm_runtime_get_if_active()/pm_runtime_put() pair from V2
+- Patch 4: Use allOf:if:then: to restrict the resets property per-
+  compatible with resets: false for non-matching platforms
+  also expand to include amd,versal-net-dma-1.0
+- Patch 5: New patch - add amd,versal-net-dma-1.0 compatible to driver
+- Patch 6: Introduce has_reset flag in zynqmp_dma_config to gate the
+  reset path; PM usage count fix split into patch 1/6
 
-> +struct hwinfo_bitmap {
-> +	u32 disable_5g			: 1u;
-> +	u32 disable_6g			: 1u;
-> +	u32 disable_ble			: 1u;
-> +	u32 disable_ble_m0plus		: 1u;
-> +	u32 disable_m33			: 1u;
-> +	u64 udi				: 64u;
-> +	u32 pg_version			: 4u;
-> +	u32 metal_version		: 4u;
-> +	u32 boot_rom_version		: 4u;
-> +	u32 m3_rom_version		: 4u;
-> +	u32 fuse_rom_structure_version	: 4u;
-> +	u64 mac_address			: 48u;
-> +	u32 device_part_number		: 6u;
-> +	u32 package_type		: 4u;
-> +	u32 fw_rollback_protection_1	: 32u;
-> +	u32 fw_rollback_protection_2	: 32u;
-> +	u32 fw_rollback_protection_3	: 32u;
-> +	u32 reserved			: 13u;
-> +} /* Aligned with boot code, must not be __packed */;
-> +
-> +union hw_info {
-> +	struct hwinfo_bitmap	bitmap;
-> +	u8			bytes[sizeof(struct hwinfo_bitmap)];
-> +};
+Link to V6:
+-----------
+https://lore.kernel.org/all/20261202-v_6_reset_series-v6-0-935f9338ea1e@amd.com/
 
-[Severity: Medium]
-Can struct hwinfo_bitmap misparse the firmware response on 32-bit or
-big-endian architectures?
+To: Vinod Koul <vkoul@kernel.org>
+To: Frank Li <Frank.Li@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Michal Simek <michal.simek@amd.com>
+To: Michael Tretter <m.tretter@pengutronix.de>
+To: Harini Katakam <harini.katakam@amd.com>
+To: Shyam Pandey <radhey.shyam.pandey@amd.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: dmaengine@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: git@amd.com
 
-Because the struct is unpacked and mixes u32 and u64 bitfields, padding
-before udi and mac_address depends on alignof(u64) (48 bytes on 64-bit
-versus 40 bytes on i386, shifting every field after disable_m33), and
-big-endian hosts lay out bitfields MSB-first without byte-swapping the
-little-endian response bytes.  get_device_info() then silently populates
-corrupted values for cc->efuse_mac_address, cc->disable_5g, and the chip
-version fields.
+Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
+---
+Golla Nagendra (3):
+      dt-bindings: dma: xlnx,zynqmp-dma: Require resets for Versal Gen2
+      dt-bindings: dma: xlnx,zynqmp-dma: Add Versal Net compatible
+      dmaengine: zynqmp_dma: Add per-channel reset support
 
-Describing the wire format with fixed-width __le32/__le64 fields and
-decoding via le32_to_cpu()/le64_to_cpu()/FIELD_GET() would avoid ABI and
-endianness dependence.
+ .../bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml   | 35 +++++++++++++++++-----
+ drivers/dma/xilinx/zynqmp_dma.c                    |  6 ++++
+ 2 files changed, 34 insertions(+), 7 deletions(-)
+---
+base-commit: 2576c937f7b442df7de8e39332ff585f08b666b8
+change-id: 20261203-v7_reser_series_adma-445c6b85eb51
 
-[ ... ]
+Best regards,
+-- 
+Golla Nagendra <nagendra.golla@amd.com>
 
-> +	if (container->size % 4) {
-> +		dev_err(cc->dev, "container size is not word-aligned: %zu\n",
-> +			container->size);
-> +		goto out;
-> +	}
-> +
-> +	*container_len =3D container->size;
-> +	container_data =3D vmalloc(container->size);
-
-[Severity: Low]
-Can vmalloc(container->size) be called with a zero size here?
-
-container->size % 4 passes when container->size is 0, which hits
-WARN_ON_ONCE(!size) in __vmalloc_node_range_noprof().  While single-caller
-request_firmware() rejects empty files, a second concurrent caller on the
-batched path in _request_firmware_prepare() can wake up with
-firmware->size =3D=3D 0 when fw_state_done() runs for an empty .xz stream or
-sysfs fallback before fw_abort_batch_reqs().  Checking !container->size
-alongside container->size % 4 prevents the warning.
-
-> +	if (!container_data)
-> +		goto out;
-> +
-> +	memcpy(container_data, container->data, container->size);
-> +
-> +out:
-> +	release_firmware(container);
-> +	return container_data;
-> +}
-
-[Severity: Low]
-Is the vmalloc() and memcpy() copy of the firmware image needed here?
-
-cc33xx_cmd_download_container_chunk() only reads from the buffer to copy
-chunks into a kzalloc'd command buffer.  Duplicating the image doubles
-peak memory usage during boot, keeps the copy allocated across
-wait_for_boot_irq(), and discards the errno from request_firmware().
-Passing container->data directly to download_container() and calling
-release_firmware() right after avoids the extra allocation and copy.
-
-[ ... ]
-
-> +static int wait_for_boot_irq(struct cc33xx *cc, u32 boot_irq_mask,
-> +			     unsigned long timeout)
-> +{
-> +	int ret;
-> +	u32 pending_irqs;
-> +	struct cc33xx_fw_download *fw_download;
-> +
-> +	fw_download =3D cc->fw_download;
-> +
-> +	ret =3D wait_for_completion_interruptible_timeout(&fw_download->wait_on=
-_irq,
-> +							msecs_to_jiffies(timeout));
-> +
-> +	/* Fetch pending IRQs while clearing them in fw_download */
-> +	pending_irqs =3D atomic_fetch_and(0, &fw_download->pending_irqs);
-> +	pending_irqs &=3D ~HINT_COMMAND_COMPLETE;
-> +
-> +	reinit_completion(&fw_download->wait_on_irq);
-
-[Severity: Medium]
-Can reinit_completion() race with cc33xx_handle_boot_irqs() and lose a
-boot IRQ wakeup?
-
-wait_for_boot_irq()                        cc33xx_handle_boot_irqs()
-  wait_for_completion_...()
-  atomic_fetch_and(0, ...)
-                                             atomic_or(..., &pending_irqs)
-                                             complete(&wait_on_irq)
-  reinit_completion(&wait_on_irq)  <-- clears done without wait.lock
-
-reinit_completion() performs an unlocked write to done while hardware
-interrupts are still enabled, so a concurrent complete() can be
-overwritten and stall the next wait_for_boot_irq() for 2000 ms.  If a
-second boot IRQ arrives before atomic_fetch_and(), both bits are also
-cleared together and the exact boot_irq_mask check fails.
-
-Using a wait_queue_head_t with wait_event_interruptible_timeout() testing
-pending_irqs avoids both the data race and the lost wakeup.
-
-> +	if (ret =3D=3D 0) {
-> +		dev_err(cc->dev, "boot IRQ timeout\n");
-> +		return -1;
-> +	} else if (ret < 0) {
-> +		dev_err(cc->dev, "boot IRQ completion error %d\n", ret);
-> +		return -2;
-> +	}
-> +
-> +	if (boot_irq_mask !=3D pending_irqs) {
-> +		dev_err(cc->dev, "Unexpected IRQ received @ boot: 0x%x\n",
-> +			pending_irqs);
-> +		return -3;
-> +	}
-
-[Severity: Medium]
-Should wait_for_boot_irq() return standard negative errnos instead of
--1, -2, and -3?
-
-cc33xx_init_fw() propagates these values out of probe, where they map to
--EPERM, -ENOENT, and -ESRCH instead of -ETIMEDOUT, the error from
-wait_for_completion_interruptible_timeout(), and -EIO or -EPROTO.
-container_download_and_wait() likewise returns -1 when fetch_container()
-fails, hiding the error from request_firmware(), alignment validation,
-or allocation.
-
-[ ... ]
-
-> +static void fw_download_free(struct cc33xx *cc)
-> +{
-> +	if (WARN_ON(!cc->fw_download))
-> +		return;
-> +
-> +	kfree(cc->fw_download);
-> +	cc->fw_download =3D NULL;
-> +}
-
-[Severity: Medium]
-Can fw_download_free() race with cc33xx_handle_boot_irqs() and cause a
-use-after-free or NULL pointer dereference?
-
-cc33xx_init_fw()                  cc33xx_irq() / cc33xx_irq_work()
-  goto out; /* IRQs enabled */      process_core_status()
-  fw_download_free()                  cc33xx_handle_boot_irqs()
-                                        if (WARN_ON(!cc->fw_download))
-    kfree(cc->fw_download)
-                                        atomic_or(...,
-                                          &cc->fw_download->pending_irqs)
-                                          <-- use-after-free
-    cc->fw_download =3D NULL
-
-process_core_status() invokes cc33xx_handle_boot_irqs() under
-claim_core_status_lock(cc) whenever a BOOT_TIME_INTERRUPTS bit is
-observed, whereas fw_download_free() takes no lock and frees
-cc->fw_download before setting it to NULL.  On the success path of
-cc33xx_init_fw(), interrupts remain enabled when fw_download_free() runs,
-and on the error path cc33xx_disable_line_irq() uses disable_irq_nosync().
-
-Clearing cc->fw_download into a local pointer under
-claim_core_status_lock(cc) before calling kfree() closes this race.
-
-> +static int get_device_info(struct cc33xx *cc)
-> +{
-> +	int ret;
-> +	union hw_info hw_info;
-> +	u64 mac_address;
-> +
-> +	ret =3D cc33xx_cmd_get_device_info(cc, hw_info.bytes, sizeof(hw_info.by=
-tes));
-
-[Severity: Medium]
-Can cc33xx_cmd_get_device_info() trigger a slab out-of-bounds write in
-__cc33xx_cmd_send()?
-
-cc33xx_cmd_get_device_info() allocates cmd (712 bytes) and passes
-sizeof(*cmd) as res_len, while parse_control_message() accepts
-device-reported lengths up to CC33XX_CMD_MAX_SIZE (896 bytes):
-
-drivers/net/wireless/ti/cc33xx/cmd.c:__cc33xx_cmd_send() {
-    ...
-	if (WARN_ON(cc->result_length > res_len)) {
-		dev_err(cc->dev, "Error, insufficient response buffer\n");
-		return -EINVAL;
-	}
-
-	switch (id) {
-	case CMD_INTERROGATE:
-	case CMD_DEBUG_READ:
-	case CMD_TEST_MODE:
-	case CMD_BM_READ_DEVICE_INFO:
-		memcpy(buf + sizeof(struct nab_header), cc->command_result,
-		       cc->result_length);
-		break;
-    ...
-}
-
-Because the bounds check compares cc->result_length against res_len
-instead of res_len - sizeof(struct nab_header), a response length of
-705..712 bytes writes up to 8 bytes past the end of cmd.
-
-[ ... ]
-
-> +	ret =3D cc33xx_chip_wakeup(cc);
-> +	if (ret < 0)
-> +		goto power_off;
-
-[Severity: Medium]
-Does a failed cc33xx_chip_wakeup() leak a runtime PM reference on
-&card->dev?
-
-cc33xx_chip_wakeup() calls cc33xx_power_on() -> cc33xx_sdio_power_on(),
-which returns an error from sdio_enable_func() without releasing the
-runtime PM reference:
-
-drivers/net/wireless/ti/cc33xx/sdio.c:cc33xx_sdio_power_on() {
-    ...
-	ret =3D pm_runtime_get_sync(&card->dev);
-	if (ret < 0) {
-		pm_runtime_put_noidle(&card->dev);
-		dev_err(glue->dev, "%s: failed to get_sync(%d)\n",
-			__func__, ret);
-
-		return ret;
-	}
-
-	sdio_claim_host(func);
-	ret =3D sdio_enable_func(func);
-	sdio_release_host(func);
-
-	return ret;
-}
-
-Because cc33xx_power_on() only sets CC33XX_FLAG_GPIO_POWER when ret =3D=3D =
-0,
-cc33xx_power_off() at power_off: returns early without calling
-cc33xx_sdio_power_off(), leaving the runtime PM usage count leaked and
-preventing the SDIO card and host from runtime suspending.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203070906.1294=
-171-1-r-ramalingam@ti.com?part=3D8
