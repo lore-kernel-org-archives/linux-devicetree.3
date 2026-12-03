@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311872;
-	b=nlFhatpz82SIU0Iue87fKkMs/pQzrU9zs3mCSGoLoooO7ufnb7XfA23l7HZhTeuuQ+zN
-	 wCRKzQBUIPL3Y8h0vkoocRsS8pnLSDg9d9fvjfpuesEqOs3CJ182O0CM5fMGt+HXZgwN/
-	 BSWp0+1dprMNcuk5FT2XTLTUE4Y6ILxsHbWkU0xbEjSbMCw+ZN1siCHsqWYHkJ/JRx2Dw
-	 IuGFW0ZkCNvyr8ftw2TI+ATyw4KZIYkNZnTaIsxP5WH3Vz2/RVGDLEp4tmhe00rcnfxAl
-	 dO5oriHI5aoVeTjR9FslGNX0TlUlNjmt4OHG5RLkpypuZ0XOhQsZhFMr0kJatn1MGwA==
+	t=1796311873;
+	b=I+OUbkF+zehONPfcSnZWO7hToDlRotY/gBxdlTzhnyTQhxY12NrgbRr3gyG8av3egaz4
+	 URSlQa+kta/DzlCCd360XQ+4eb8Z1mznxTrX/iq3cEpIVLC6HWTYk0yaDpVgO/4wId9I1
+	 f+lfxRtdprFrVW+d2BLg+eCFDvDRnbQAPhtUQFDxNfBabSvgmBMRtLE7vvfvT3qUhZPBC
+	 gyXkEsZk2G4LDYcxEgWmOun58OjkCpvbqrITlkx8r98qhI5q8DCQ/cUZorttCnCL2gOtO
+	 tc388Vx/lAHOhc7HmKutXoLm2rXw0ndZNYMEvJucgTfmoTF6HP2H2I2YdIvkx3lO7PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311873;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=X7y10kKK5avppYK4gZb5omdkCit1VOX/sKNyz8cJ4k0=;
-	b=48jKpuU7nypI1YcOnA/LoBP/enPA8OkIe87VHRw96grPAu7OUo0Xeh35edM/4nAwvw3d
-	 ReSA6QO10xjT7uOkgMBjTwNpiTlEQeGI8J5LzpHovZ19wg3JecWY7f93v4pJBXkc9k3/q
-	 UiV4x8CUrlzScsgELZE8GzcGMbu++O6fd48XeCcmFI+n1Z8VonLv//L6SonmjwzW0iCVY
-	 ghZVUc3wtR4YLJjxMKhslKUDkR6t3EvfGEpzMG68dPTFN/Kk4POV6woslo0RhYRQMMP32
-	 Dks+CYPmZHTolvvAJ+5mdYVeCUtrKBAkxshFnn9Xv6Wydt76pmmCZJU3EzLvxQjnLFQ==
+	bh=YRuvXvR0okq8sY3aaJY18ibyR7O2B9NyMVOIQSWYRj8=;
+	b=GHPQUVoxF6Wi/CFpgqEZTpqIcitCHQrvCSJ1vSfSDaHFMZyH3YNPjMXRERzhaGKbSJ36
+	 UxtoVhloAHI3DCLxDck1YtcL8k4HP3mQqK222n6UUSFiVIVzLuI0MHpo3xzfpieOCOC+j
+	 m7ftLYBm2GkdZWCNKKVIkO1IpdiAMbjxpvXrDVGwETqjcUWNVDCSBRnm+4sAqLReUNCAV
+	 jJ4YWV6QMZZ/gF+Nq/F5qQ2LIq0us4B8cUZIzxaGG7GzBmqeCr/VBRqdeosCXq7AlM/6E
+	 j3DfgXP7ZcmVgjXw48CQOgw3T48NNTIkIfKqRO5bUToYsK4frzZzTnKJTX9iOFVQwTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=LFTpYeQ+;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=VutaArRB;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931DB606A336
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 931DB606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12041606A68B
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:31:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12041606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=LFTpYeQ+
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso752120f8f.1
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 07:31:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=VutaArRB
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so113296875e9.3
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 07:31:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796311870; x=1796916670; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1796311871; x=1796916671; darn=vger.kernel.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=X7y10kKK5avppYK4gZb5omdkCit1VOX/sKNyz8cJ4k0=;
-        b=LFTpYeQ+eNnTh/kd4mTncRzuekT5oCrt/3hO4CFcLNegd456Adin31o3DaRJYJ6ZBb
-         /5rbhY7Tr7Tl7vDSVAyF16DVpQxQE2jENAai7Udko43Nqv/SMNKNJxuBrEklr772dZhr
-         U9MNiwSjG8PFZCV/6cfkv0gjgbFWHwcq7NUgIc1urvOgPT6HnnUYNFBJUve6EGfKGcnF
-         xllVGKcZAtvGR/pC25k4gl5mPSebJxwtGJbsNckcyNQ0eqYc7h84GTYBRJJSoaPAfz5E
-         2VeluBzk6oPlKKPYxUK24Jj5CMBCaikdG5qylw8YKnxgcPI7rhs/zhZaFg6/Tvrveb+c
-         wTbg==
+        bh=YRuvXvR0okq8sY3aaJY18ibyR7O2B9NyMVOIQSWYRj8=;
+        b=VutaArRBqv9HPYSvfH5pbLtn7eOkUkdNeGR+UAhjbUxHkaasPzHHxqIw6xAelMmzM7
+         dDlDGXT0btDjM7cNmYltYrQvc9dDQGJdDOKE2WsqCaTF+jpi+dho767FPm4E1CdBdniX
+         LFo4h5GtQEGJ4oSm6t1SAS9Mv43uJPJ9yfZ1w+Gp9WYx8Q5DqakOZnISlTrsUZMwnIwc
+         EeVz9Bqcej0F2zKEYP0X/O2bAdmdC3eBOzZC3PaJN1TL4WiuWTd84yYgzRqJFVKLMPWE
+         P4PM9KFgNq758b7zRK9tg+wthnDEjUktDScnQYlr/i4wV/ACBCCK6Dtd2eRlUikvivUu
+         kWGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796311870; x=1796916670;
+        d=1e100.net; s=20260707; t=1796311871; x=1796916671;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=X7y10kKK5avppYK4gZb5omdkCit1VOX/sKNyz8cJ4k0=;
-        b=SgWRl6zbJss7gqid+5ah0PCSbLj3gF01RfyLMXFhjkSK2eOP2A+tKQse/egpqz8K5Q
-         M5YBV22blcSpxI+Mi/U7pbWldwghdUqkNmvaZgZAZkEoW0sXG4ClfEXLVAhcKjG5JGrs
-         PcVYtePCihIyhgUF3zkSsmr5JUIJ7lhWfXxlgIlkRl4zFy91+u55SH4y9nR+gHIiYwwq
-         h3aqiVBtGGWYoBtnXpo7Z/Q9nrpnVUsRaZLSeCIGc8AC4zRvcAmrl9gxwS1xC+feow0r
-         eWzl0IpMSp1Pt+mWGKLuJ6de6HNe6nOxpXKrItawIRv/Lx23ETZmo3aposywkm6M20eJ
-         BiZg==
-X-Forwarded-Encrypted: i=1; AL+hErGq03RDELV1PiAvEetolZv5jHwQVPGlAn39QNWvWLaqqAJhDOclKJ4Be8C2ViWJEPHr1Ww+HJNrkpmd@vger.kernel.org
-X-Gm-Message-State: APuU4Z9a3nz2M900MENZw9dYOA2diPkGz7ClIEuju3uH8ht2vz00/Ed3
-	VxPTLXC/Ee1df1eYtlBB3iIyUzP5EWC0FRxV4AV1sYxCMTnRrDsk23BjYHlZyoGLkC4=
-X-Gm-Gg: AZFdTZcEpV4ej7RyJBJzd80dteFpeJpk17n1J5OT8UBeoQjkTU1yHq8WK2rwpIc63k3
-	XrEZpa8VJCcHDu4mdAVBCZfuMukjz0awgWzmlGCTpbl80nsyCvCm8qT9g4iuvyWe2KdAsCXcZ6P
-	B67w1oGHc/VEUhLYTwMH0tiZNbdcU+vt/DzqQidwZYehed8XGM0eizqmSL55QJZzo3tZgrbADkI
-	ap1vFdRn4Bx80BAQrvmy76bQIvR6ZIjzVyXC7FyaqzSmFRN+QXXRORjnUpRvQNNG1mbUjJebhBz
-	d2NmWEpUAAMcCiI8/+cFopbfzZ9ZP2Dlol/BTT6QY9VSsQD0cVEWQT9W9Poi8i2IDIDQZEHAyQV
-	FRmiL16KynAQO1eirkcOJ8BXlVDmeLQirCnnUykcX4NE/r3yjOiCNyaYx6wePx2KGWhQAAS9IoG
-	BuBXKJRW5RUJ0b9+BnFojKt7KjDCg0tF8/A40nlzn93BFhkB+k9b/tdxrvzyp5lcLkzymtVBEaK
-	QT/RbyTn3z/tm+DEGFBGeEVfQirsugaOhvlLCdeKkSo3DScgXArcvRLMLddYNNUnm+5bCQMFJuz
-	fL2bRVZ34seFrSi8p3h0O7x3oCr8hItCeQ7SzGU6IXFVk05isA==
-X-Received: by 2002:a05:6000:1446:b0:4ce:6b61:1405 with SMTP id ffacd0b85a97d-4cf4461487cmr5608940f8f.1.1796311870089;
-        Thu, 03 Dec 2026 07:31:10 -0800 (PST)
+        bh=YRuvXvR0okq8sY3aaJY18ibyR7O2B9NyMVOIQSWYRj8=;
+        b=1+PvUiPyf+tcql2s1gN/+O+kjruX8KVgfDg1/L3ev6/hInTTHG4qCf64m5by8x8Y1N
+         IdTbNsn05OtXtgRAGM+C7/VZCxHt2cWhlJSJIIRV98C6ezkJp64ZeDBDtAVyu4EbtgL3
+         6qL0RQ1SadvwHcARkw7hFuwFLi8k61XoeQnuQCeVipu29mqdnAKF2GHXr1+sIGkhSZEq
+         6Y+pxzXEoHlF7FdjfRkRa33Rzd3TrhgANBK2B6SVHbiaUE2VlRFzkj/Ba403obrBUmdZ
+         /cSLNq5BMPF7kf0bOXfmAjqsJEGua0dcD/s/Y/g5IoEjiPFqI7NLURly2utF2QyN11se
+         dGug==
+X-Forwarded-Encrypted: i=1; AL+hErHhIPnxJt5wVm9oJ8Gja6PW9CKbIjQnyfG9ATlPaNaif3IbXbsXMKIwr5VPr6asF/vxxTXMvPyqeX8N@vger.kernel.org
+X-Gm-Message-State: APuU4Z/6PugkX4WPv/5iROZ4s29uPkl2gAYRY/4d55Nfwc4qLLXwQp4T
+	GgVqbSTKDsSOwrkOYWR5ItpKHkn14G8MV/HHEWOEprxjGSDZMVFHOHFt6GLnKnwKAOU=
+X-Gm-Gg: AZFdTZeew/27wsUBlW4kKhuTAg3u0TzE2x6ILjOEVNbC/6enD16H6i2w6YXBvqUH+1U
+	UjyYdXKMY+qQxBN4Pin3r9NzaFZMLApPbpIHSRiFPPpKLRgOHvh6CH/opayritA6kxUJpcP90Hh
+	RjPIGOSrn6KrPdXdVrBfq6qK3P7su4ao5akh60HqlJrNmQhnWk4FCLi/Jn5sngBPbJyMDtKQ2Dc
+	vkdy7UtKpI4fsifS8RYDH//4lHgqRYH8FGfiJhb/ofFiNCJvxHii3VKCGWgMwE0qLR78bVnwKRh
+	GlsPn/SSknUqS1Q5HcFO7gZMOQM0iSN9bVfb0TjKI5KfixX8Rr2q0xSojQ8wajJrx8Z1bYTqGGn
+	5LNzsclOK9TkO8AwBO7Gk6ExHrjGkPxDN8FYTBzb+7kgjgWtUX2U7mpJfVE+9zdIOJ5HD1iP+GJ
+	lzXwG13G+Lwv1uoqnX8QU/fIZ+Kv/ZV2WzHkaUfxxNrr+sMmJaewVkgnAuI/K9wh9vw8WBQ/PI7
+	Uhxqo7B7oKE6TMENNdTrFIRQW4D3jcZi1ZkiepXqL3+SR2bf0b/ZgELnf4LUb0mBtI7EoYXI3sI
+	7NHrsFcOzezqN9ePtxIgZTP1kT0LOB4F9A28Eo0xfJuqkzel
+X-Received: by 2002:a05:600c:3555:b0:4a1:f377:5c68 with SMTP id 5b1f17b1804b1-4bb8881da76mr868273675e9.34.1796311871517;
+        Thu, 03 Dec 2026 07:31:11 -0800 (PST)
 Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm97527832f8f.14.2026.12.03.07.31.09
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906640a2sm745762755e9.0.2026.12.03.07.31.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:31:09 -0800 (PST)
+        Thu, 03 Dec 2026 07:31:10 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,7 +91,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH RFC RFT v3 04/13] clk: meson: axg: Model the PLL
+Subject: Re: [PATCH RFC RFT v3 05/13] clk: meson: a1: Model the PLL
  pre-divider as a divider clock
 From: Jerome Brunet <jbrunet@baylibre.com>
 To: Jian Hu <jian.hu@amlogic.com>
@@ -105,30 +105,26 @@ Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
  linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
  devicetree@vger.kernel.org
-In-Reply-To: <20261201-meson_refactor_n-v3-4-f85a4460fd80@amlogic.com>
+In-Reply-To: <20261201-meson_refactor_n-v3-5-f85a4460fd80@amlogic.com>
 References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
- <20261201-meson_refactor_n-v3-4-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-5-f85a4460fd80@amlogic.com>
 Date: Thu, 03 Dec 2026 16:31:04 +0100
-Message-Id: <179631186463.3767986.3442138496590879190.b4-review@b4>
+Message-Id: <179631186463.3767986.11732721321555681254.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=422; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=QoltHJlAZ6oI7PsJJGXKPstQD4D6TdGAHNVz5elaNNw=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmC3VY//ER7DnekLzhXpby7YvbW5ktt02bmzS9+06xQt
- bJQQX1eRykLgxgXg6yYIksNd7X4O0mtL7Om69yGmcPKBDKEgYtTACaytprhf1Vc47+jq/xVP+zf
- ZLHsyLQ/053Ucm+Izanesl6PMbfnx19Ghv+93/WFH1aray+K5N2R8SrBurtZbNeMeVsOuS1/nnV
- pBTsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=361; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=M3qHT/ipBE3Ok6avOj031aSo5KfzY8JvUgmaRJP8g+k=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmC3VayvEF/FI5NiA7ojlsQrmZpEbWnO19g/o3uz9NeF
+ E0tvJzQUcrCIMbFICumyFLDXS3+TlLry6zpOrdh5rAygQxh4OIUgImUtDAyrI3V5BGXUZnzw63+
+ 5KwPzGVp9fbGL1ZuWvzawuhUjqtNA8Mfrkdzrfb8bbt7RuLm1Nc/3aWMrh96UrVuM6939N0ioSe
+ CDAA=
 X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
  fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
+On Tue, 01 Dec 2026 16:56:18 +0800, Jian Hu <jian.hu@amlogic.com> wrote:
 > The pre-divider is currently described by a dedicated n parameter,
 > although it is a plain divider between the input clock and the DCO.
 > 
 > Model it as a regular divider clock and make it the parent of the DCO.
-> 
-> The GP1 PLL table lists contiguous multipliers, describe it with a
-> pll_mult_range instead of a table.
-
-Fix the description
 
 Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
 
