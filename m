@@ -1,87 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318245;
-	b=IQ8Sc+Ln+SXXQJIoyXMy/dG/3GfcJWrsGQ435bDaONpujtr5URzELyaTCqFRw3BOlkk2
-	 e2+aq2v6dLly48ME5mplGWSzVqPc+ImDVQEvrBzE5WH64hcrr4inzNp+zkhN3EMEpWpD8
-	 YOTzLTvrfNTSA1KKiojivKEkXpAZx7aK4PvfMCIBtvZZCpZdVowx7W9xjHaFxeklhZGoE
-	 jT1G2ds3KhIGhqKYSRkIK99yuoiPxtNG9xQ0qRUHaRjl7VqIF2+CrdLSb/XeNofjK2QdQ
-	 hRJLXXTW5aEqQELBQ556Ox+lCW+TFu4CJ806W4IUDoCMLOR6DuDjOm9xuqBmHWvY/Vg==
+	t=1796318252;
+	b=w7UZI26aKCvh+QXyv/+p6HZK+UXm1rM4VETdgX0v1TtXj0n6iCH8tV2GEcWwvTJtWtDy
+	 +Hu3z7jOlqpIyKkC69JC/Q42IrbdYu4GThCsBmwkM3Zdz4KE/tmEP9AnWlki+cfUIlnP8
+	 ejrnTDB5ezDdBgVdMXk5k6OUjcflhINvtSVPxDYZhAlAyBxKE1Cm4V1S24NQ1VvkF1COE
+	 S4HtMo+N0pjTe6c8mriTu1XqiNfNE3lYzkmEO3YI5MqrwdIunPlBWcCSTk1YPi7hL3C9X
+	 Jh1XpC6eaFj3Rbx1lf7YyyWmRQI6gZ6DFcRkO7PtVH1uwqYzMQ1MUlkeg133RcgjCwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318245;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=Hy7GkXqzGv+3mv/c87i+PrsT3vg41Ofb8TkPlBQrG8Y=;
-	b=jXuY80lmNWEzybrN7Iz1w3tTidrB0bT+aFIEI3klAVO5/NzNnoeI/tacnd1yotUcyUH9
-	 d0xcvNU1qpT3EYzYo32XBPeXzdWloBm+kS46ePkBH6dJyzkBkiuBv6kNV5vBlXjNsfcz6
-	 eseS2CwVQayQy98RvH9gqqqRzo9z+qX4cSzzW0/S6MvErRPednd51LLrnr/y4ziYVFwvv
-	 r1xTBrvUVTU43V1IT6IEUnyVssFYOcVSfk6Bgpke7jjPJQayTJWjMDSpocsu98J6satjz
-	 o1mW2Ytz5WgZktxVETc0zVjHAbxOTKwvSPW8MlGelsF1Wrsn0960A1/m7HNdrcJ97qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318252;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=j0w5vbiQYecIXHr6FAgVusw6LfmXWZk0/1fFb6xZ2Bc=;
+	b=DVRrYQh/lCWYsAr60veS2uXAIEYevnvlIUwnSSeJEDk8+YoYnePzzp58znfzazjyToUb
+	 NLxbLnbBnGUZgH2/AOwrAWxhz6JXSedj4NPPzvEw4blCflnndfseWVfHh8Ul+IimcNbmR
+	 IbtIxTGJl+ATrqMgMfqaXGlDlDZAYm8BkEjtaQxqgQ7mO40e1hKUg2wm3qKzr8XOJKMaj
+	 ouxWDCINa0BBkRO4timVHg37ak8gfsHHwaJ58CG3oHjcb+VhHaLFpR3U3a3WHPu0SIHzv
+	 tGvxZjlWd8/G7v2XKkSyfblOrCOlwfyJWl1J10bXh39PMPLPX0sASPj6bNu4wwb184w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OfO1vMK6;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=Y8I2b8WG;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=hyRFz4JH;
+	arc=none smtp.remote-ip=103.168.172.143
+Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E20F606A337;
-	Thu,  3 Dec 2026 17:17:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E20F606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E76D2606A689
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 17:17:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E76D2606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OfO1vMK6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796318245; x=1827854245;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Hy7GkXqzGv+3mv/c87i+PrsT3vg41Ofb8TkPlBQrG8Y=;
-  b=OfO1vMK6VGj8wpXs6TV/WIXNy9H4pE3bO6t3eHjfMok4642fBTX1fTQa
-   2iqmxNmQRkp+bR3okTYXUSMspwvA30fDxzd1Sg/icZPAbvt65m2C7z0Ea
-   NM642R8tzvY3zzzn+qythHa5avfL4Q8UfPXKDSIMNrvyWcMN3HL1or9N+
-   yOWjjendzwUaXtC88zOwCXfrMCOPkmZsc1lkaTSxbxlq3U74LJeVHTX6Q
-   N61vcNWQoxPacqkvt1QCLrK4890LrE4Knsw/x1fxMjs0cvRibSOXrqkMR
-   GNd6jtZ3gYrDDLJnv1lXFXlJAyPSZIjV+VSl/yC0YXqr2aR+SZSllgEv6
-   A==;
-X-CSE-ConnectionGUID: qWCnsFdeRj6VmHFw91oeEg==
-X-CSE-MsgGUID: Gi5udjBuSuOTowuo2NNAGw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5261369"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5261369"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:17:24 -0800
-X-CSE-ConnectionGUID: 9ZoLFDmVT2iBeTV5sES8IQ==
-X-CSE-MsgGUID: yL4D0sfMTlKc0Y0MfPB/Ow==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13723080"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:17:20 -0800
-Date: Thu, 3 Dec 2026 19:17:18 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Ana-Maria Cusco <ana-maria.cusco@analog.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux@analog.com, devicetree@vger.kernel.org,
-	Janani Sunil <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH 11/18] iio: adc: ad4170-4: Fix sinc5 filter FILTER_FS
- range on AD4190-4 and AD4195-4
-Message-ID: <axGkHungTB9HgcFx@ashevche-desk.local>
-References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
- <20261203-ad419x-release-v1-11-18578ab50524@analog.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=Y8I2b8WG;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=hyRFz4JH
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailflow.phl.internal (Postfix) with ESMTP id 1590D13800D8
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 12:17:31 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-05.internal (MEProxy); Thu, 03 Dec 2026 12:17:31 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796318251;
+	 x=1796321851; bh=j0w5vbiQYecIXHr6FAgVusw6LfmXWZk0/1fFb6xZ2Bc=; b=
+	Y8I2b8WGgfmimiYoMvLqB9e7dUHWuNL2FWL7mLmKgpHpn9MrODrIel2jbNL1YmnV
+	cmhSZT1uYS2G9nsaWyE5F74OnLZgFIvgCuKGVxfBO4RYvnxcLB0eli+t1RviVh8p
+	n8B1O88kgQRIDfysYt3o5sLgDVjuEoDO8suPwI16VQB/Cjldoi33scC5P8o4YTrI
+	G7aZkcz+XIZ0EblZI6QFqGksSy/67yglm4xWP7Qo4O3V8y4a8V7lfbU+uq819YGw
+	V0oRf1mek1e7wC7MlWktlVUHaUUeabnQPLOtacSxqH7J2U97vsSmF40AEHD4hKcw
+	BtOc2ZE7BkN2hH4J+SGusw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796318251; x=
+	1796321851; bh=j0w5vbiQYecIXHr6FAgVusw6LfmXWZk0/1fFb6xZ2Bc=; b=h
+	yRFz4JHxqQNUe6k6b95Xr9/nXpR03uU6ziCSxN91pyvsaIrF9lv6UmNUMaqwHH4k
+	vTSB07wenZbhQdf8MEOo8RnrsLieIyEl7TovfFestctPLOekk1gmfAlYinal/fX+
+	UIocginIZVZjVuHtO/S0QxVqwU3bvntPuM7AC1bjXB2BMz6oTZzq1kjK0Ss5AbZL
+	QqGowvmbkIbRrzgjpF7f2r91PDAZWnpLQ145NaqHBm7ls9yOKxAPX8mEId6pHUlG
+	dVTntIHcBFZymWOj/wolRnC5186SYmpWHJiJcQ8UBpd1AVL9of6c0n4Rpat3Koqf
+	LcFuIWhVOYW2yJKXu7DBg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796318251; d=fastmail.com;
+	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:jPUi8C4qLNm4qd5V42b5z7BUFK9P7lTGaxrkfn3bIr2iU0x
+	c4cK/U42rMKai+HDPNLqfX6+qiOrbbmkGJ3F0SnZdRsTT+Yefk2XPtGX9ZV4+9lu
+	fYWbhZUlk9EvsEKUkm3/eYfWdAG/1+uk6cmtbRggyWZSoZ2thTphkic5/vpxqTtE
+	JRdGu3agtPmg9ClqvGG4y9J2H0AlytmRV9wjBjSIYeHjIJ1rHpXdn2BHTYklieWP
+	6zsOy46i/hpGJhLJbw3ROqm+ZsnRAr2yiwewGPNzUoiJYUr8Z1cWfPDaOGcXSiB7
+	zjYZPxLh5P9hSMA8m9/BufasxtjySwO7zTufdvg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:SumscDbJWBxz9L3BLK3YE8RCSsbdQYRTXIKlGZ8gpoI=:j0w5vbiQYecIXHr6FAgVusw6LfmXWZk0/1fFb6xZ2Bc=;
+X-ME-Sender: <xms:KqQRayh8BXhMhAFLGJgktu9VtdpYL63UX8QssPU86xoqqF_NgQ9ksg>
+    <xme:KqQRa0j3YrLEHv4BpFa9li7L8_Nh0A4aZrnUNztoyk8T-sE2Rt2inqfZhELdLMKjv
+    s-8__LQDiHlAqCh2QC0hBuxfICMbjUHGpyXWmQQRcq1KH8EJ8xjs5dw>
+X-ME-Received: <xmr:KqQRa6K2w3mJxeyZCF_0USDLzYl5eWd-1_PbD4bdzRsleFDzdjOV5uni5GE>
+X-ME-Proxy-Cause: dmFkZTEm4nlhFnpRNcwjDCWgk5CCQtAaJ+EkiprTGoFn2Scg7mcist4w5kxaEVXNzRkrc1
+    Y39b3wzHHmHT06g68YRQcveP5LKlNzeL/Di2/AdKWBWstO5cPgzXf/n3COmggq7vz91RGG
+    N6vZfIAUM1krl0NiWkqt39Z/Lbs/ron9B4OOn01UhB+o5IhUD0S1QUjx4IqboSeqlx8Ys6
+    iOg4IT7VURSuPGZJci8DH/WQO4vKO9h0w2fo5Bmhjy2YZjnZbB/vBctnq10WwUWo9Vrop8
+    r8WcBC462EL/Wa4gauWZ0KUfOcZokQYnsdweY4Ipnk1MGUBLYYVfwepHnwSsb7JD0T4QlS
+    kzMk6S5zDoABAJJZgJCdBWYxBH8SBy2lRVJYkNWXWwNtMzR+wO8OPyUvwLScMN22Z92O67
+    nEpDwlNO80gnBLY33tHY7yeSn5LCa5QtHmrb5VVRwpIqgLX6JqM50M/R5zfr3Sye/wyTJK
+    fnh7NX66mZD/Jf8AAdvpgWR2Cgx1653ZYcDmdXPvxEwcrB5WjqLC7C/ObE7oZ71/ettrHa
+    L43iKZk/FcnCy4NZQ5/AzCBDaGadPTND3ok+q9GL+8wstXQOcFkC1o/OtYHhTGuaiuvpZR
+    QCLmdO5DQBTsHgCmoxBL8U0DyLNiuHy9+/nUSniyGCZeEEv/N+F61U363RoA
+X-ME-Proxy: <xmx:KqQRa7GovovXhuuFty62OoGXBzEYZVVGEZ8E70W2j-lJrDywRTKD6Q>
+    <xmx:KqQRa2QhIiOSm2t7mHiH6_4INPT5yN247yH9qEhVwOWvTR2C2wt-7Q>
+    <xmx:KqQRa_dQKRcHrRdEYhEfeMKc1fRk3bFt6nxpHRqKtcbL-kY6TpZetA>
+    <xmx:KqQRa9q9zBkv7yeggMyvuTI346vJdLft1wO8-0jobmWiHvUrWuSA2w>
+    <xmx:KqQRa86ij7x7GGMTLl8dSqJ4x6Y9sckb-W_T9MKajKs6aPbAp_79sygy>
+Feedback-ID: i7c6e4a98:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 12:17:27 -0500 (EST)
+From: Evan Zane <evan.zean@fastmail.com>
+To: sashiko-reviews@lists.linux.dev,
+	devicetree@vger.kernel.org
+Cc: robh@kernel.org,
+	conor+dt@kernel.org,
+	Evan Zane <evan.zean@fastmail.com>
+Subject: Re: [RFC PATCH v3 3/4] arm: dts: novatek: Add NT98560, NT98562 and NT98566 SoCs
+Date: Thu,  3 Dec 2026 17:17:25 +0000
+Message-ID: <20261203171725.208b4e1e8e1a.evan.zean@fastmail.com>
+X-Mailer: git-send-email 2.51.1
+In-Reply-To: <sashiko-outbox-248163@kernel.org>
+References: <cover.1796311961.git.evan.zean@fastmail.com> =?utf-8?q?=3C8b9fd?= =?utf-8?q?f355b46f68acc49312fdd84132ed5103cc9=2E1796311961=2Egit=2Eevan=2Ez?= =?utf-8?q?ean=40fastmail=2Ecom=3E?= <sashiko-outbox-248163@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,35 +128,21 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-ad419x-release-v1-11-18578ab50524@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 04:19:51PM +0100, Janani Sunil wrote:
-> The sinc5 filter of the AD4170-4 accepts FILTER_FS values 1, 2, 4, and
-> multiples of 4 up to 256, but on the AD4190-4 and AD4195-4 the lowest
-> allowed value is 4. The driver has a single table of sinc5 FILTER_FS
-> values, taken from the AD4170-4, so on the AD4190-4 and AD4195-4 it
-> builds the two highest sinc5 sample rates out of FILTER_FS 1 and 2,
-> which those parts reject. Both rates are listed in
-> sampling_frequency_available and either can be written to
-> sampling_frequency.
-> 
-> The same table supplies the lower bound filter_fs is clamped to when the
-> sinc5 filter is selected, so the clamp does not lift a FILTER_FS of 1 or
-> 2 to a value the part accepts.
-> 
-> Give the AD4190-4 and AD4195-4 their own sinc5 FILTER_FS table and reach
-> it through chip_info, and take the clamp lower bound from that table so
-> it follows the device too.
+Thanks for pointing this out. I've corrected the commit message locally
+to describe the Cortex-A9 global timer and its 120 MHz input clock, and
+to mention the PMU and the PL310 L2 cache controller. I'll include the
+updated wording in the next revision of the series.
 
-Can you revisit the patch series order? This seems to be better done before you
-fix div_u64() case, no?
+I included "novatek,nt98560" and "novatek,nt98562" as standalone root
+compatibles in v2. After the v2 review, I dropped those entries from
+the binding in v3 because no in-tree board DTS uses either as its SoC
+compatible. The NT98566 EVB includes nt98562.dtsi indirectly, but its
+SoC compatible is "novatek,nt98566".
 
--- 
-With Best Regards,
-Andy Shevchenko
+Each compatible can be documented alongside the first board DTS that
+uses it.
 
-
+Thanks,
+Evan
