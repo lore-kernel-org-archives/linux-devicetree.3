@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323837;
-	b=DO83zT4INTc6mgMxqu0lJwllXyDX0XgSY9yYNwCNf+0boeZIdvWWmJFUJELXm9qUoGlz
-	 EScBW+hUZLTGS0Dsdw6v7SriOdpAv1dPFz3bxtHPV0tLYuGzZpF3KUUd98ytiEOu9+tv3
-	 rj2mwK9x/TvZyio6HlnaWL1kz0EXTyavUBUBGJBhfj1n6/0t34bY8vNbw4BM6D4Dx7gml
-	 BeFC9jo1+S/8F6bnAGr0HlzvI9JxHoFG/aa2yJAsVVTnvduBqIpQVQjpPCJaGh+m2Tshk
-	 2GQz5Iar0U8LfaoODIiMwnTwO5XdHQxZ+amVySIW1SJzOzXDyMV0R/9ioh1WoegPbpQ==
+	t=1796324140;
+	b=m7fe0Ub1yu9RyIijq6gkZu2wT24uy/6yAzWU8hXjwD43UznTfRCWHDWD4Yi3t6hoKY3r
+	 Xinits9QnJq7yJnX2Eck3SwIfaaEblHgPWEaTn0oZdlGaXh7jpmubVoBydOQ3NF6r2Y7h
+	 LleX4s8rpvX3IhPyemAocomIFD6h4ks65wkBhNxMsmbEDDUuHz/Oj3676L9RQKKcXXP9H
+	 gySengmIZhrTRZg+1Ldu6SeCJ2XRcUMjtsOT4bWb6HgB3g350yOwMKLr/dTiDX+cACfH1
+	 U0H/waMZLFwG1DrKBPL5khlAfHI650MXEeaHSIask+gvwRCm+X1cUma2PPRNatSVvag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324140;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=h3Ia/QcbcnvY1fdOPufbW+JW3m1KRC0wVd/i3Lbn30c=;
-	b=0zvR3IJj74lcrwWuQ06+h770ayG+luPch4LSJqWVknNGXor4jEwT6hNtXGOkKA1+TKo5
-	 wxXfM3piuCLtjBlk0TuPR0ClH53tS8qxnfYmCmZUpRMaR9fAxBJ/neg8t05dIolv2OETi
-	 AEiE7lq052lC/D2nqYDvfra4VOOqNFeamv+bppz0JUN2ysB3uoMBz/HjEHyrcibIOnWyk
-	 4uoNeknRZRcSkj3yThLrCirAe8OZI5RRX9OVP2/AXOR2vY+XkbQQH+a1anvUx7J4UBfrR
-	 APE98HKU4SBsGLdI2bPeoxbkWejCL3sxqqRkKxuNcbF3WF2kPhypGcISjCMq0dHOuhA==
+	bh=d+arDS4rLxKDqJWh/wO5AgOqZHclyXkw5amj3G0tvYQ=;
+	b=Zw+rtYSyPg8qH3zxdYlNSC12A3aBTnhPnQCAs9MXdF5K1EcjEe+WCE7zPaZWPkBryB2o
+	 p+bYhE0l8QL44uqrp/qDxm8UZ7zQIX6wrNyMkxXh7DLAHa2WgRCYyCtBgGlbiNEO6nwMw
+	 fnKDK5cahFHYLGQY6Nu4cT+71VbN1tqLKkDwAsx4i+LZSFVSK5Oob+0xvY+aecbhdNLbB
+	 /lJwyNAURxRibxn4WZKz2vrIf1mlVKBX5wSyOGlVfwKy5zoMEBaqA0m5hV+tgsUdAyAcH
+	 2nneOLhG74TJtV8Y7TFYdJoCLWYAfY8kSQgv2Iuri63FVsrG53lL65HCOCrRI04+FVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXF3bEwd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyp+IwNg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABAD606A332;
-	Thu,  3 Dec 2026 18:50:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C77B2606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 18:55:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXF3bEwd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7E631F00893;
-	Thu,  3 Dec 2026 18:50:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyp+IwNg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7650E1F000C1;
+	Thu,  3 Dec 2026 18:55:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796323836;
-	bh=h3Ia/QcbcnvY1fdOPufbW+JW3m1KRC0wVd/i3Lbn30c=;
+	s=k20260515; t=1796324140;
+	bh=d+arDS4rLxKDqJWh/wO5AgOqZHclyXkw5amj3G0tvYQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JXF3bEwd5zf6076mpzVfk1ZVem+DbkUGYWshZtDL8HeGa1itC68PAykX4OQh4VuVP
-	 HGiflIEBiIsEeXwoLg0lnE/fX5HAZo2/O3GVB3s/TO3Uo4qBt/MIlt1GHJIQlUqAaK
-	 U3w8nE7tEx1DZnJTMroG30CkxrhXSSkaEhUAP9SKqoDT73WA2QptIQM57LEJHqKuaJ
-	 DPxTNpwh4cgQ5vMPv/LvDNBUe86UXaZ+Gjht+u27l5ctocZaI2OZT2fPb4Kb49oboZ
-	 nJLsQc6SNusK1ZwPcRGrJs81vcs80MX7MYTAPJz1rEFxjTBs92nE/jsViv7vQiaxt8
-	 wZjrR/uWC3qtg==
-Message-ID: <sashiko-outbox-248427@kernel.org>
+	b=Vyp+IwNg8bNPemXsKEYRcj0nG1oXN1CBdxnM6lwx+pVPMuKzAgSntMx8yQRdJt/35
+	 DTwDHq/5rZbT1buIGJYYvX7pYNIj/vkHLlNXjH8l/9D7GUd2H5G5dsHuOnuK1SdG5k
+	 4v25DvkOGacA6ScAkts1JYOHYJrZvDTGeMUNjezrcbpSGbNgY8Wrc/MSgs/jrpUYR8
+	 W4usRtKH/utR6JoHnkysuGVCm/2bo0Iw+O10yd8+lbQ0sf5vQT/XJD1PMHGKOvWzjP
+	 5WXVVeQrrwaIuV7HapEgmJHMc6TBiLbqnfVs69dx2QD2kPCsm5I7+9rNHRjWCmC1Y9
+	 I4qpilrrxFFPA==
+Message-ID: <sashiko-outbox-248439@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/6] arm64: dts: imx95-phyflex-libra-rdk: Add
- phyFLEX-i.MX 95 Libra RDK
+Subject: Re: [PATCH v4 2/4] mailbox: Add AMD PL Mailbox soft IP controller
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Benjamin Hahn" <B.Hahn@phytec.de>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261203-wip-bhahn-imx95_upstreaming-v4-2-c5e940fb8e1a@phytec.de>
-References: <20261203-wip-bhahn-imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de>
- <20261203-wip-bhahn-imx95_upstreaming-v4-2-c5e940fb8e1a@phytec.de>
+To: "Ben Levinsky" <ben.levinsky@amd.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203175731.661503-3-ben.levinsky@amd.com>
+References: <20261203175731.661503-1-ben.levinsky@amd.com>
+ <20261203175731.661503-3-ben.levinsky@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 18:50:36 +0000
+Date: Thu, 03 Dec 2026 18:55:40 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,217 +62,232 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [High] arm64: dts: freescale: missing M.2 OF graph ports leave radios
-  disabled
-- [Medium] arm64: dts: imx95-phyflex-libra-rdk: descending
-  cooling-levels breaks pwm-fan
-- [Low] arm64: dts: freescale: deprecated ti,fifo-depth on DP83867 PHY
-  nodes
-- [Low] arm64: dts: imx95-phyflex-fpsc-g-som: asymmetric RGMII TX pad
-  drive in enetc1
-- [Low] arm64: dts: imx95-phyflex-libra-rdk: dummy USB3 PHY regulator
-  and unused headers
-- [Low] arm64: dts: imx95-phyflex-libra-rdk: duplicate usb3/usb3_dwc3
-  and inherited props
-- [Low] arm64: dts: imx95-phyflex-libra-rdk: non-generic
-  mux-controller-uart1 node name
+- [Medium] mailbox: lost RX threshold IRQ race in amd_pl_mbox_startup()
+- [Medium] mailbox: partial TX FIFO write before -EBUSY in
+  amd_pl_mbox_send_data()
+- [Medium] mailbox: unbounded RX drain loop in amd_pl_mbox_rx() can hang
+  shutdown
+- [Medium] mailbox: amd_pl_mbox_last_tx_done() returns true during TX
+  shutdown
+- [Medium] mailbox: skipped error register read in
+  amd_pl_mbox_irq_thread()
+- [Low] mailbox: RMW on IRQ_ENABLE preserves stale IRQs in
+  amd_pl_mbox_startup()
+- [Low] mailbox: costly order-4 devm_kzalloc() in amd_pl_mbox_probe()
 --
 
-commit 0fb2aecd4fe545196de616a905b2a776eb06d64f
-Author: Benjamin Hahn <B.Hahn@phytec.de>
+commit e7914f70a5a1f024d98d1709d7c6139f8397fd34
+Author: Ben Levinsky <ben.levinsky@amd.com>
 
-arm64: dts: imx95-phyflex-libra-rdk: Add phyFLEX-i.MX 95 Libra RDK
+mailbox: Add AMD PL Mailbox soft IP controller
 
-This commit adds the devicetree source files for the PHYTEC phyFLEX-i.MX 95
-FPSC Gamma SoM and phyFLEX Libra RDK baseboard, and adds the new DTB to the
-freescale Makefile.
+This commit adds a mailbox controller driver for the AMD Programmable Logic
+Mailbox soft IP, providing polling-based TX and threaded-IRQ RX channels.
 
-> diff --git a/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi =
-b/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi
+> diff --git a/drivers/mailbox/amd-pl-mailbox.c b/drivers/mailbox/amd-pl-ma=
+ilbox.c
 > new file mode 100644
-> index 0000000000000..8f2ff470f4874
+> index 0000000000000..d1fe0f381dce5
 > --- /dev/null
-> +++ b/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi
+> +++ b/drivers/mailbox/amd-pl-mailbox.c
 
 [ ... ]
 
-> +	ethphy1: ethernet-phy@0 {
-> +		compatible =3D "ethernet-phy-ieee802.3-c22";
-> +		reg =3D <0x0>;
-> +		interrupt-parent =3D <&gpio4>;
-> +		interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
-> +		enet-phy-lane-no-swap;
-> +		ti,clk-output-sel =3D <DP83867_CLK_O_SEL_OFF>;
-> +		ti,fifo-depth =3D <DP83867_PHYCR_FIFO_DEPTH_4_B_NIB>;
-> +		ti,min-output-impedance;
-> +		ti,rx-internal-delay =3D <DP83867_RGMIIDCTL_2_00_NS>;
-> +		ti,tx-internal-delay =3D <DP83867_RGMIIDCTL_2_00_NS>;
-> +	};
-
-[Severity: Low]
-Should this use tx-fifo-depth and rx-fifo-depth instead of the deprecated
-ti,fifo-depth property?  Documentation/devicetree/bindings/net/ti,dp83867.y=
-aml
-deprecates ti,fifo-depth, and drivers/net/phy/dp83867.c only uses it for
-tx_fifo_depth.  ethphy0 in imx95-phyflex-libra-rdk.dts has the same propert=
-y.
-
-[ ... ]
-
-> +	pinctrl_enetc1: enetc1grp {
-> +		fsl,pins =3D <
-> +			IMX95_PAD_ENET1_MDC__GPIO4_IO_BIT0			0x31e
-> +			IMX95_PAD_ENET2_TD0__NETCMIX_TOP_ETH1_RGMII_TD0		0x57e
-> +			IMX95_PAD_ENET2_TD1__NETCMIX_TOP_ETH1_RGMII_TD1		0x57e
-> +			IMX95_PAD_ENET2_TD2__NETCMIX_TOP_ETH1_RGMII_TD2		0x51e
-> +			IMX95_PAD_ENET2_TD3__NETCMIX_TOP_ETH1_RGMII_TD3		0x51e
-> +			IMX95_PAD_ENET2_TX_CTL__NETCMIX_TOP_ETH1_RGMII_TX_CTL	0x57e
-
-[Severity: Low]
-Is the drive-strength mismatch across ENET2 TX pins intentional?  TD0, TD1,
-and TX_CTL use 0x57e while TD2 and TD3 use 0x51e, whereas pinctrl_enetc0 se=
-ts
-all four TX data pins and TX_CTL uniformly to 0x51e.  Mismatched drive
-strength across the RGMII TX nibble can introduce bit-to-bit skew.
-
-> diff --git a/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts b/=
-arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts
-> new file mode 100644
-> index 0000000000000..d3e38fecec4f5
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts
-
-[ ... ]
-
-> +	m2-key-m-connector {
-> +		compatible =3D "pcie-m2-m-connector";
-> +		clocks =3D <&rv3028>;
-> +		i2c-parent =3D <&lpi2c5>;
-> +		vpcie3v3-supply =3D <&reg_vdd_3v3>;
-> +	};
+> +	for (offset =3D 0; offset < msg->len; offset +=3D sizeof(u32)) {
+> +		size_t count =3D min(sizeof(u32), msg->len - offset);
+> +		u32 word =3D 0;
 > +
-> +	m2-key-e-connector {
-> +		compatible =3D "pcie-m2-e-connector";
-> +		clocks =3D <&rv3028>;
-> +		i2c-parent =3D <&lpi2c3>;
-> +		sdio-reset-gpios =3D <&gpio_expander2 6 GPIO_ACTIVE_LOW>;
-> +		sdio-wake-gpios =3D <&gpio_expander2 5 GPIO_ACTIVE_LOW>;
-> +		uart-wake-gpios =3D <&gpio_expander1 13 GPIO_ACTIVE_LOW>;
-> +		vpcie3v3-supply =3D <&reg_vdd_3v3>;
-> +		w-disable1-gpios =3D <&gpio_expander1 9 GPIO_ACTIVE_LOW>;
-> +		w-disable2-gpios =3D <&gpio_expander1 10 GPIO_ACTIVE_LOW>;
-> +	};
-
-[Severity: High]
-Does omitting OF graph ports on m2-key-e-connector leave the M.2 Key-E Wi-Fi
-and Bluetooth radios permanently disabled?
-
-When pwrseq_pcie_m2_probe() probes m2-key-e-connector, it requests
-w-disable1-gpios and w-disable2-gpios with GPIOD_OUT_HIGH, asserting both
-active-low disable lines.  Because pwrseq_pcie_m2_match() and
-slot_pwrctrl_probe() match consumers through OF graph endpoints, no consumer
-ever acquires or enables the pwrseq target to deassert them.
-
-Linking port@0 on m2-key-e-connector and m2-key-m-connector to port endpoin=
-ts
-on pcie0_port0 and pcie1_port0 (and dropping the duplicate vpcie3v3-supply =
-on
-both Root Ports) allows pci-pwrctrl to sequence the slots properly.
-
+> +		if (readl(mb->regs + AMD_PL_MBOX_STATUS) &
+> +		    AMD_PL_MBOX_STS_TX_FULL) {
+> +			ret =3D -EBUSY;
+> +			goto unlock;
+> +		}
 > +
-> +	uart1_bt_rs_mux: mux-controller-uart1 {
-> +		compatible =3D "gpio-mux";
-> +		#mux-control-cells =3D <0>;
-> +		mux-gpios =3D <&gpio_expander1 14 GPIO_ACTIVE_HIGH>;
-> +		idle-state =3D <0>;
-> +	};
-
-[Severity: Low]
-Should this node use the generic name mux-controller instead of
-mux-controller-uart1?  It is the only mux-controller node in this file, and
-devicetree conventions prefer generic node names without peripheral-specific
-suffixes.
-
-[ ... ]
-
-> +	fan: pwm-fan {
-> +		compatible =3D "pwm-fan";
-> +		interrupt-parent =3D <&gpio1>;
-> +		interrupts =3D <4 IRQ_TYPE_EDGE_RISING>;
-> +		#cooling-cells =3D <2>;
-> +		/* startup 35%, duty cycle 30%-100%;
-> +		 * polarity inversion does not appear to work
-> +		 */
-> +		cooling-levels =3D <255 166 96 0>;
-> +		fan-supply =3D <&reg_vdd_5v0>;
-> +		pwms =3D <&tpm5 3 86958 0>;
-> +		pulses-per-revolution =3D <2>;
-> +	};
+> +		memcpy(&word, &msg->data[offset], count);
+> +		writel(word, mb->regs + AMD_PL_MBOX_WRDATA);
+> +	}
 
 [Severity: Medium]
-As reported by Frank Li on v3 [1], should pwms use PWM_POLARITY_INVERTED wi=
-th
-ascending cooling-levels instead of descending <255 166 96 0>?
+Can this loop push partial words into AMD_PL_MBOX_WRDATA before returning
+-EBUSY and corrupt the remote message stream?
 
-When pwm_fan_suspend() or pwm_fan_shutdown() disables TPM5_CH3, reg_vdd_5v0
-remains on and the 0x51e pull-down on IMX95_PAD_GPIO_IO26__TPM5_CH3 in
-pinctrl_tpm5 pulls the inverted fan input low, running the fan at 100% spee=
-d.
+The TX FIFO is not guaranteed to be empty on entry: when a blocking
+mbox_send_message() times out, tx_tick(chan, -ETIME) clears chan->active_req
+and submits the next queued message even if unread words remain in the
+hardware FIFO.
 
-In addition, pwm_fan_probe() starts at cooling_levels[pwm_fan_max_state] (0=
-),
-skipping PWM and supply setup, and pwm_fan_update_state() assumes ascending
-levels so hwmon writes corrupt thermal cooling state tracking.
-
-pwm-imx-tpm supports PWM_POLARITY_INVERSED, so using pull-up (0x31e) in
-pinctrl_tpm5, PWM_POLARITY_INVERTED in pwms, and ascending non-zero
-cooling-levels keeps the fan off when disabled.
-
-> +
-> +	reg_usb3_phy: regulator-usb-vbus {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-min-microvolt =3D <5000000>;
-> +		regulator-max-microvolt =3D <5000000>;
-> +		regulator-name =3D "usb3-phy-dummy";
-> +	};
-
-[Severity: Low]
-Can reg_usb3_phy and the vbus-supply property on &usb3_phy be dropped?
-vbus-supply is optional in fsl,imx8mq-usb-phy.yaml and phy-fsl-imx8mq-usb.c
-already falls back to a dummy regulator when omitted, so describing a
-software-only dummy regulator in devicetree is unnecessary.
-
-Also, the dt-bindings/mux/mux.h and dt-bindings/pwm/pwm.h includes at the t=
-op
-of this file are currently unused (pwm.h is only needed if
-PWM_POLARITY_INVERTED is used on the fan node).
+If AMD_PL_MBOX_STS_TX_FULL trips mid-message, msg_submit() keeps the failed
+message at the head of chan->msg_data[], so the retry starts again from
+offset 0 and duplicates the leading words already written to the FIFO.
+Checking AMD_PL_MBOX_STS_TX_THRESHOLD once before the loop ensures the TX
+FIFO is empty before writing any words.
 
 [ ... ]
 
-> +&usb3 {
-> +	status =3D "okay";
-> +};
+> +static bool amd_pl_mbox_last_tx_done(struct mbox_chan *chan)
+> +{
+> +	struct amd_pl_mbox *mb =3D chan->con_priv;
+> +	unsigned long flags;
+> +	bool done =3D true;
 > +
-> +&usb3_dwc3 {
-> +	adp-disable;
-> +	dr_mode =3D "otg";
-> +	hnp-disable;
-> +	srp-disable;
-> +	usb-role-switch;
+> +	/*
+> +	 * The mailbox core can poll after shutdown() has started, while the
+> +	 * interface clock is being disabled. Do not access registers then.
+> +	 */
+> +	spin_lock_irqsave(&mb->tx_lock, flags);
+> +	if (mb->tx_active)
+> +		/* SIT is zero, so the threshold status means TX FIFO empty. */
+> +		done =3D readl(mb->regs + AMD_PL_MBOX_STATUS) &
+> +		       AMD_PL_MBOX_STS_TX_THRESHOLD;
+> +	spin_unlock_irqrestore(&mb->tx_lock, flags);
 > +
-> +	status =3D "okay";
+> +	return done;
+> +}
+
+[Severity: Medium]
+Should done default to false instead of true when mb->tx_active is cleared
+during TX shutdown?
+
+mbox_free_channel() calls amd_pl_mbox_shutdown() before
+mbox_clean_and_put_channel() clears chan->cl and chan->active_req, while
+poll_hrt can still fire:
+
+CPU0                                CPU1 (<hardirq>)
+mbox_free_channel()
+  amd_pl_mbox_shutdown()
+    mb->tx_active =3D false
+    writel(TX_RESET, ...)
+    clk_disable_unprepare()
+                                    txdone_hrtimer()
+                                      amd_pl_mbox_last_tx_done() -> true
+                                      tx_tick(chan, 0)
+  mbox_clean_and_put_channel()
+    chan->cl =3D NULL
+                                        chan->cl->tx_done() <-- NULL deref
+
+Returning true fabricates a successful completion for an aborted transfer
+whose FIFO was just reset, and lets tx_tick() dereference chan->cl outside
+chan->lock while mbox_clean_and_put_channel() clears it.  Returning false
+lets poll_hrt reschedule once and stop cleanly once chan->cl is cleared.
+
+[ ... ]
+
+> +	writel(AMD_PL_MBOX_CTRL_RX_RESET, mb->regs + AMD_PL_MBOX_CTRL);
+> +	/* Interrupt when the RX FIFO changes from empty to nonempty. */
+> +	writel(0, mb->regs + AMD_PL_MBOX_RECV_THRESHOLD);
+> +	writel(AMD_PL_MBOX_IRQ_RX_THRESHOLD | AMD_PL_MBOX_IRQ_ERROR,
+> +	       mb->regs + AMD_PL_MBOX_IRQ_STATUS);
+
+[Severity: Medium]
+Can clearing AMD_PL_MBOX_IRQ_STATUS after AMD_PL_MBOX_CTRL_RX_RESET lose the
+first RX threshold interrupt and wedge RX delivery?
+
+Because AMD_PL_MBOX_IRQ_RX_THRESHOLD latches only when RX FIFO occupancy
+transitions from empty to nonempty, a word arriving in the window between
+the reset and the status clear leaves the FIFO nonempty with its interrupt
+cleared:
+
+CPU0                                Remote peer
+amd_pl_mbox_startup()
+  writel(RX_RESET, CTRL)
+                                    writes word to RX FIFO (0 -> 1)
+                                      RX_THRESHOLD latches
+  writel(0, RECV_THRESHOLD)
+  writel(RX_THRESHOLD, IRQ_STATUS)  <-- clears latched IRQ
+  enable_irq(mb->irq)
+
+Subsequent writes never produce another empty-to-nonempty transition, so RX
+stays stuck until the channel is restarted.  Programming
+AMD_PL_MBOX_RECV_THRESHOLD and clearing AMD_PL_MBOX_IRQ_STATUS before
+AMD_PL_MBOX_CTRL_RX_RESET (or draining after enabling interrupts) avoids
+losing the edge.
+
+> +	irq_enable =3D readl(mb->regs + AMD_PL_MBOX_IRQ_ENABLE);
+> +	irq_enable |=3D AMD_PL_MBOX_IRQ_RX_THRESHOLD | AMD_PL_MBOX_IRQ_ERROR;
+> +	writel(irq_enable, mb->regs + AMD_PL_MBOX_IRQ_ENABLE);
+> +	enable_irq(mb->irq);
 
 [Severity: Low]
-Can &usb3 be dropped here?  In imx95.dtsi, usb3 and usb3_dwc3 are labels for
-the same usb@4c100000 node, so this overrides and enables the same node twi=
-ce.
+Can this read-modify-write preserve stale bits in AMD_PL_MBOX_IRQ_ENABLE?
 
-Similarly, &flexspi1 repeats pinctrl-0 and pinctrl-names already set in
-imx95-phyflex-fpsc-g-som.dtsi, and &lpspi3 and &lpspi7 repeat #address-cells
-and #size-cells already defined in imx95.dtsi.
+Neither probe, startup, nor shutdown initializes AMD_PL_MBOX_IRQ_ENABLE to a
+known value, and amd_pl_mbox_shutdown() only masks out the RX and error bit=
+s.
+If firmware or a prior kexec kernel leaves another bit set (such as the send
+threshold interrupt), amd_pl_mbox_irq_thread() will wake up spuriously on TX
+empty events and the bit will remain enabled after shutdown.  Writing
+AMD_PL_MBOX_IRQ_RX_THRESHOLD | AMD_PL_MBOX_IRQ_ERROR directly in startup and
+0 in shutdown ensures a deterministic mask.
 
-[1] https://lore.kernel.org/r/axGU7r5wwxJ8kTvR@SMW015318
+[ ... ]
+
+> +	do {
+> +		for (words =3D 0; words < mb->fifo_len; words++) {
+> +			if (readl(mb->regs + AMD_PL_MBOX_STATUS) &
+> +			    AMD_PL_MBOX_STS_RX_EMPTY)
+> +				break;
+> +
+> +			rx_words[words] =3D readl(mb->regs + AMD_PL_MBOX_RDDATA);
+> +		}
+> +
+> +		if (!words)
+> +			break;
+> +
+> +		mb->rx_msg->len =3D words * sizeof(u32);
+> +		mbox_chan_received_data(&mb->chans[AMD_PL_MBOX_CHAN_RX],
+> +					mb->rx_msg);
+> +	} while (words =3D=3D mb->fifo_len);
+
+[Severity: Medium]
+Can this unbounded loop in amd_pl_mbox_rx() monopolize the CPU and hang
+amd_pl_mbox_shutdown()?
+
+amd_pl_mbox_irq_thread() runs at SCHED_FIFO priority with IRQF_ONESHOT.  If
+a remote peer refills the FIFO faster than it is drained (or a PL fault rea=
+ds
+AMD_PL_MBOX_STATUS as 0), words =3D=3D mb->fifo_len stays true indefinitely,
+starving normal tasks and blocking disable_irq() in amd_pl_mbox_shutdown()
+forever.  Checking an rx_active flag cleared before disable_irq() and
+bounding drain iterations allows shutdown to complete cleanly.
+
+[ ... ]
+
+> +	if (pending_intr & AMD_PL_MBOX_IRQ_ERROR)
+> +		dev_warn_ratelimited(mb->controller.dev,
+> +				     "mailbox FIFO error: %#x\n",
+> +				     readl(mb->regs + AMD_PL_MBOX_ERROR));
+
+[Severity: Medium]
+Will readl(mb->regs + AMD_PL_MBOX_ERROR) be skipped when
+dev_warn_ratelimited() suppresses the message or when CONFIG_PRINTK=3Dn?
+
+dev_warn_ratelimited() only evaluates its variadic arguments when
+__ratelimit() returns true, which skips the MMIO read and leaves sticky
+clear-on-read error bits uncleared in hardware.  Reading AMD_PL_MBOX_ERROR
+into a local variable before logging avoids this, and reading it once in
+amd_pl_mbox_startup() clears any pre-existing error bits before enabling the
+error interrupt.
+
+[ ... ]
+
+> +	mb->rx_msg =3D devm_kzalloc(dev, struct_size(mb->rx_msg, data,
+> +						   mb->fifo_len * sizeof(u32)),
+> +				  GFP_KERNEL);
+
+[Severity: Low]
+Can this devm_kzalloc() exceed PAGE_ALLOC_COSTLY_ORDER at the maximum FIFO
+depth?
+
+At AMD_PL_MBOX_FIFO_LEN_MAX (8192 words), struct_size() is 32776 bytes on
+64-bit systems plus struct devres overhead, forcing an order-4 (64 KiB)
+physically contiguous allocation.  On fragmented systems such as dynamically
+loaded FPGA overlays, this risks compaction stalls or -ENOMEM probe failures
+and wastes nearly 32 KiB per instance.  Since mb->rx_msg is not used for DM=
+A,
+kvzalloc() paired with devm_add_action_or_reset() to call kvfree() avoids t=
+he
+high-order contiguous allocation.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-wip-bhahn-=
-imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203175731.6615=
+03-1-ben.levinsky@amd.com?part=3D2
