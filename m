@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.59
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325279;
-	b=xw46dyk/t8dZCQEVZmDF1e+bCX0zRBgvxis52EHm5HtwrjM6zlXCoYi8eYYVkMqcJVAS
-	 Vm37zmEv8iUOp1folu26hmeeXbq0tavOpcxNeA+KI0a7XvFRbLXxEm+ZGlcboF5EPkcVI
-	 MT1bLs0CWImqSdkQ/07Dw1ZwpG2AKbI3Ye7VvnZ0Orr6yDlSug7MDUEJwijzCpc7Jf6R0
-	 GZgMbtlfhANP4nzQJ3lgMIvIjoJLOFwu48mNb0dKRgYQ2V6CySmPec4T4K0R9/8NiK/Gs
-	 NnUD5OWy9hxb2vgnCx2jFNad6cZh3XK/6ISpXn/sHjhVJmxpH4nrTNFYPRyO+n4HcmA==
+	t=1796325444;
+	b=kwLOvsVIo26iM3XVOKTSCaaJwFlwBhh5+hD8k9poziBjMxmJZjDUlqbNQx5nCrPzeKZN
+	 Zm7steZHL9EYHYa5Z/6di5uzp5facAD9qEFIyObmZFbyS7TMAH+k36GnZtAkZjvC1uZu2
+	 4lB2YpQESC5qI51JRaHT3TcmaRTYT/O1qr8xwEOmztgWv2Wkhli0zdf5K9e/tREEzGGze
+	 H3grOwYek/4ab6W01HnJbiCiFUReUhne5FfIUcXKXZwHSOdMt8fJCTJAvHVSl3AIbioz0
+	 TAjacfoN2MPRny6HVpixkjt3C1yh+Ki/v9gSGaCZLsHbCJAr7rcLa54X8PcI3D3Zhrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325279;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Lnd7QN9Zj3RDSO6mbT+egxzU8QOdkAeG65Ic2mFO40Q=;
-	b=IFVlSHO+d5/Ujs6wQUompL3yrbfE4syHWayvfYRsCn6EG8Hp36RkwboBIoXlxMoVfeQY
-	 izRUsX20YP3sWAHxSSkJyVaP+/hwJXRGE8dQeLEXujqHC2FgfcDpARpfSsdPyc9AqOPbd
-	 QKCS+VWVMnUqFO456UC3J9hr3f+4EFDiWu0MFSyU+0tO1z6KuGJaN+upqTZJizmymTIpi
-	 jL4YZhpujgviUdWa5IvhGnTkkVfUYRT6aYcS8dafMW4qkuymUmPN9scKeeSXY2nSG7jiH
-	 14jyJAVQWifsb5Cpy3zYxHayCwLyQSGeXAQX+v+rq4lWYJoLdNiLu8ObxqBFeoO8k/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325444;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=XAd9nwTX/illkxUzwHOd2lASwuJUCzIEHVYPA1gifyU=;
+	b=fxV87MXGvcllP6qS/0oGUe6b00D4uLuMjA2AqwXUSc7YaVye5kEt8CUv99/uffMJ/TA7
+	 856lN7Hnh+g4KtIhBxjTjBfbBg2wRrj3N7S22tNo/NjBJP3y/+SXq6zEQraZNmeWD/KlO
+	 mYIq/29JdQ4yrlJF76YtE+YNcnvwtj6/aBKBYjB+8CHxn8rJH1GwxqiJ8bkuheIsBoil4
+	 VxSYnrpszR3RMTpW9Hf4S/dsuhsWhOGPZgOJl+NR+xyV6+iUAk6li6aB+3I2NyY73s64C
+	 esHjZGjUKJGM4FsVfrplbGG3F+BMNQ07iwZtydQ+ErUUlRhbML1Q2huZphBTA1gO1/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nura.eco;
-	spf=pass smtp.mailfrom=nura.eco;
-	dkim=pass header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=2ttw2bYk;
-	arc=none smtp.remote-ip=91.218.175.59
-Received: from mta0.migadu.com (out-59.mta0.migadu.com [91.218.175.59])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOyisCv4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A90606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 19:14:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A90606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nura.eco
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nura.eco
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB1160A3808;
+	Thu,  3 Dec 2026 19:17:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=2ttw2bYk
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Tzj2xtrnv28lfalKR5Hx4OCow1sObGbZO4/IXDJxyic=;
- c=simple/simple; d=nura.eco;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796325277; v=1; x=1796930077;
- b=2ttw2bYkiXoab2+Geuv9CZ/GVfdMRQODasrr5mtQpQqLqBT5WZ4RzCU7al7wvOrJWfW7OhVa
- T9tFOZPAFju5ZMilJJy9uqBZbUjrPUstAQhCp8yeMPGI5wBVeFIZHxdTG0XY4+Wn5/jItAaInhS
- 4SdgYiJ/IYkuZD/pMvx8hVirMMdFKMCvNLSdo7+RAG4uT+lkkzM821EBbLs3Wr08a2bu7BePjYF
- dzA8ljzkuF1EkavgMWlD07lh8ZQlGTBvg7ZvwI2w1wENzMpixFLVShXG5uACx857I6aa+CWS7Qu
- Gz8HI0Fasbmhhv8YPx4iDTQ3PzcWkWlkWM4WEHhBssskA==
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 94b73e415c8ae733;
-	Thu, 03 Dec 2026 19:14:36 +0000
-X-Mizu-Trace-ID: 94b73e415c8ae733
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <5be5999b-5410-4713-a16e-d507a43d0297@nura.eco>
-Date: Thu, 3 Dec 2026 12:14:33 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOyisCv4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C2A71F000C2;
+	Thu,  3 Dec 2026 19:17:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796325443;
+	bh=XAd9nwTX/illkxUzwHOd2lASwuJUCzIEHVYPA1gifyU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HOyisCv4E2zwVDmtdfykVVHxvr5TVwMxq0n8OZ4r/hCJLFosPmY49HkRyhvF2qyjG
+	 YEiKfGGgAcK+Og+Wp8HgH7Wx6cIb0FNFdRew/1a6NzvC9cFKM+6wx3iPwb+hRuwxFQ
+	 J8IDTodjIgC0pyGjpe0Jnq8tQEgJMBNNHdBaItgfWogE++RYRNBgdq6J6cP4KyTiFW
+	 +USaiTCmk4Z2RKonO44OUSj+0EKn6EMd8r130r3u5T2iS8HHOuykFV2s7uM4v0mL3S
+	 Hy8Qk3wuFPtk6tUi3pziMbq7RKMJIDGkVC97CVCcimGgU4/ReAajKfdYodAYihCcAV
+	 OiNuKUCIdOhjQ==
+Message-ID: <sashiko-outbox-248479@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 4/6] arm64: dts: imx95-phyflex-libra-rdk: Add M.2
+ Key-E 88w8987-bt overlay
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Benjamin Hahn" <B.Hahn@phytec.de>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261203-wip-bhahn-imx95_upstreaming-v4-4-c5e940fb8e1a@phytec.de>
+References: <20261203-wip-bhahn-imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de>
+ <20261203-wip-bhahn-imx95_upstreaming-v4-4-c5e940fb8e1a@phytec.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 19:17:23 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,37 +60,91 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 4/4] leds: aw2013: Add AW2027 support
-To: Lee Jones <lee@kernel.org>, sajattack@postmarketos.org
-Cc: Pavel Machek <pavel@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Nikita Travkin <nikitos.tr@gmail.com>,
- Alexey Min <alexeymin@minlexx.ru>, David Heidelberg <david@ixit.cz>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Nikita Travkin <nikita@trvn.ru>,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org,
- ~postmarketos/upstreaming@lists.sr.ht
-References: <20261126-aw2013-aw20xx-rename-v8-0-b6960baa102c@postmarketos.org>
- <20261126-aw2013-aw20xx-rename-v8-4-b6960baa102c@postmarketos.org>
- <179622740097.84330.8400831410006108725@kernel.org>
-Content-Language: en-US
-From: Paul Sajna <sajattack@nura.eco>
-In-Reply-To: <179622740097.84330.8400831410006108725@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: imx95-phyflex-libra-rdk: missing OF graph link in
+  BT overlay
+- [Medium] arm64: dts: freescale: missing mux dependency between lpuart8
+  and gpio-mux
+--
 
-On 12/2/26 9:50 AM, Lee Jones wrote:
-> Why is this being written unconditionally when 'chip->enabled' is false?
-> Since aw2013_probe() just reset the chip and leaves it disabled, won't
-> the first aw2013_chip_enable() call (for instance when a default trigger
-> activates during devm_led_classdev_register_ext()) reset the chip again
-> and overwrite this register via aw2013_chip_init() anyway?
+commit e5c59ade69e00b88ba4211660f166c8f981e08db
+Author: Benjamin Hahn <B.Hahn@phytec.de>
 
-I'll put the if-statement back in the next rev, and make sure all is good. Thanks.
--- 
-Hal: They're going for the kernel!
-Margo: Colonel Who?
+arm64: dts: imx95-phyflex-libra-rdk: Add M.2 Key-E 88w8987-bt overlay
 
+This commit adds a devicetree overlay for the phyFLEX-i.MX 95 Libra RDK
+to enable M.2 Key-E Bluetooth cards using the nxp,88w8987-bt compatible on
+lpuart8 and switches uart1_bt_rs_mux to idle-state 1.
+
+> diff --git a/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk-blueto=
+oth-88w8987.dtso b/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk-bl=
+uetooth-88w8987.dtso
+> new file mode 100644
+> index 0000000000000..74d13b45b3709
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk-bluetooth-88w=
+8987.dtso
+> @@ -0,0 +1,17 @@
+> +// SPDX-License-Identifier: (GPL-2.0-or-later OR MIT)
+> +/*
+> + * Copyright (C) 2026 PHYTEC Messtechnik GmbH
+> + */
+> +/dts-v1/;
+> +/plugin/;
+> +
+> +&lpuart8 {
+> +	bluetooth {
+> +		compatible =3D "nxp,88w8987-bt";
+> +		fw-init-baudrate =3D <115200>;
+> +	};
+> +};
+
+[Severity: Medium]
+Does leaving out an OF graph link between lpuart8 and m2-key-e-connector
+keep W_DISABLE2# permanently asserted when pwrseq-pcie-m2 probes?
+
+In imx95-phyflex-libra-rdk.dts, m2-key-e-connector is enabled with
+active-low w-disable1-gpios and w-disable2-gpios and no OF graph ports.
+When pwrseq_pcie_m2_probe() runs, it requests both GPIOs with
+GPIOD_OUT_HIGH, holding the M.2 Bluetooth radio disabled.
+
+Because lpuart8 has no endpoint linked to m2-key-e-connector,
+nxp_serdev_probe() sees nxp_m2_connector_is_available() return false and
+never calls pwrseq_get() for the "uart" target to deassert W_DISABLE2#.
+
+Adding OF graph endpoints linking lpuart8 to m2-key-e-connector port@3 in
+this overlay (or disabling m2-key-e-connector as imx943-evk-sdwifi.dtso
+does) would allow Bluetooth to be enabled without affecting /dev/ttyLP1
+when the overlay is not applied.
+
+> +
+> +&uart1_bt_rs_mux {
+> +	idle-state =3D <1>;
+> +};
+
+[Severity: Medium]
+Can btnxpuart probe before mux-gpio sets uart1_bt_rs_mux to idle-state 1,
+leaving the Bluetooth adapter uninitialized?
+
+Neither lpuart8 nor its bluetooth child references uart1_bt_rs_mux, so
+fw_devlink creates no probe-ordering dependency between them.  In arm64
+defconfig, lpuart8 is built in while btnxpuart and mux-gpio are separate
+modules, and uart1_bt_rs_mux also depends on gpio_expander1 on I2C5.
+
+If btnxpuart probes first, hci_power_on() -> nxp_setup() ->
+nxp_check_boot_sign() times out and skips firmware download while lpuart8
+is routed to RS232/RS485.  The HCI_OP_RESET timeout then aborts
+hci_power_on() with HCI_SETUP still set, hiding the adapter from BlueZ.
+
+In addition, mux_gpio_probe() requests the mux GPIO with GPIOD_OUT_LOW
+before devm_mux_chip_register() applies idle-state 1, which briefly
+glitches UART1_BT_RS_SEL low if mux-gpio probes after btnxpuart.
+
+Wrapping uart1_bt_rs_mux in a pinctrl-multiplexer referenced from lpuart8
+pinctrl-0 (as on imx95-15x15-evk.dts) would enforce the probe dependency.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-wip-bhahn-=
+imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de?part=3D4
