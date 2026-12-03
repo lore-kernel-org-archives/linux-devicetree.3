@@ -1,57 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295267;
-	b=JBKyS/Ai8tXvS245vFixq5sa140jui1NZVoe4TRsj7eN9yexiQyA68LDVqi2Iq32ai1N
-	 AFn+pQyay0wwnGDRRb1K7ROiX2qW8+Bs5pJATgN7mzdJfH9nTHqnPY5DmnblIjTrsQq+s
-	 djWBxU8vp9mXxNawOGBMJ/zQMonOVR2uFemtS91ctL5+8qGWyosUqIDqkH6dHoSREsHVf
-	 Pp/hpsm6szWuTsHM7it1H1RTVmMALyKYVJqJF88pFF+yGDdgSmcuGiWN4ZAIoakniyiu7
-	 IkMMp4vrkLk42GEOSjpPy/f9Ee5v0rl1hxdIVYZZzEXzKmF+Fh9zj0FWGy03exadqVg==
+	t=1796295334;
+	b=SvEYe0AtgGjDxzoqZlUQ1kO8YT1PsB30vvUPcMwzfCyjScT0176YSxS6GoNlanrLyim6
+	 /0EmAT2i6YzkuwOppuggZPRV5o9lkjolBg04a9MWnnSgk3iOi8MZaFxPrLxZnSI4okgU+
+	 95/km73DxsMKQlvgYk9rZYkGf+G9J+5svP2GEqX9OBQsER1b3B8JDqduYGbAn7meLIBCh
+	 q9BX8z+Wb6LGd0TWnLv/JTio9HKpY01eInoqQYCujpARkQ5v85R05PCA6sflrhM8AnO/k
+	 eYCddCj0lmldkjKD7FyRdQrN8QEpye1WidrhquZCQQxCkhwkHbfT39fyzxp/6qJLbBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295267;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=oHPJenRtBptQB49ZQ9KvPGyVsvZwt6BQjSXnJchkCUQ=;
-	b=OvQI9yYeOvGeugjxaSSgoQeMevjVq52qIhUHP05M3nqOLDhIpFek4ZgEZpQJ8s+fztaJ
-	 cgnobbcu1DYUzUXi4WypdMkQRtZEGyMaQckyWCdxvFQ34FRE/4k6PmtOIrqZFhjOKybJI
-	 eB3uvU53Lh0YRgCjy3gKLjLz3PSw6O0fIdmQUXGr2C9rXOMH0aAYzf9H9GmVpqHH9MCjX
-	 zf2IsHbDXYsi2+RaTnTN6KA73cb6b/3mhp9FOncdstorVeo8zAisJIS8hjt6YLgAn0tsv
-	 IJHfOtWkvDzR/lUtPhkWGUh4l91XrT9XsxXoQPw8NkMXaSv3evB7YTlj1v/9HeU0TkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295334;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=a1eUfwj72h39oZ5MUf5S/CXfoHAaNE3+0NWNz+T7uRasgRcZ5Eo5z3sLhW07EqkXReg/
+	 rZ+Fb6kGBN8brxwswW3qkyZsn3DsF1ntu5PCaVFdT/DRKsQBkY7kMcVNHQnpRSshWvTQZ
+	 QK9B1ynVZCugUBANGj34JEZ8MTmNgZgxDyow/+8GssBn+jNToojFaUyXIDnxumUvpAiY5
+	 BQMpeG/aIQGACn7IxmJIYykcdwe69egjXyifwpdjTRfmNaxIHBKXbtlj44nCKr7gy4alC
+	 dU43jboflqVbfuMjp4W6YOaWFVSiYyl3AHFeslj3DZoj1kTzHVy7HXdp7o2meYCXSww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CAKe1MN8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA37606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 10:54:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65EA2606A32F;
+	Thu,  3 Dec 2026 10:55:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65EA2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CAKe1MN8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4664D1F000C1;
-	Thu,  3 Dec 2026 10:54:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295267;
-	bh=oHPJenRtBptQB49ZQ9KvPGyVsvZwt6BQjSXnJchkCUQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CAKe1MN8si8/V/b2dXRko2LqVAIgxReBDsMDc/G1GQASkF4ASzkD8aluNweg8w4ii
-	 qpDauqoYGlE3IVRqzDoX6R7eralW0T0lvu2TtGkKUTazvA2/VtKimLgs0E1FIN0+gj
-	 d/K4w/tHyGLq9xS4amto00rfOtHdM+VbPsFTzflvUbF/ihHmkgLJ2XK6Evgop3uFLJ
-	 KL5pVTFGYUV9mDp2u9fo6jHZZ2AkNHwdMoEyd+9+bl0EQaI00TK1Sr/+MyTqxh6XuE
-	 zX2I/4yoia+V0fPiLJwnvGa8iul17B2swZluDGv1lGmUDdIYGjA0KwPTSdEuDrR5z/
-	 XDcSzJhJ3vs3A==
-Message-ID: <sashiko-outbox-247622@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 08/10] drm/msm/dp: Add support for DP controllers on
- Nord
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nabige Aala" <nabige.aala@oss.qualcomm.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261203-nord-drv-dt-v4-8-a899d23af07a@oss.qualcomm.com>
-References: <20261203-nord-drv-dt-v4-0-a899d23af07a@oss.qualcomm.com>
- <20261203-nord-drv-dt-v4-8-a899d23af07a@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 10:54:26 +0000
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 575C92214F;
+	Thu,  3 Dec 2026 10:55:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796295332; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=SdgEcXbJaEI7mhE2rHLtDo/krFbkGiuAMLV3NzII4+H6cSjT6ZnLSRE/Df2cFqiXk6K2Td
+	N8xjsysNRejkYqpNQIkjnEay9sUo2xd/7sn5WwsyLp1b4PpzDjFcJ4lKJ4G9WybKYgQcTt
+	ygtIxHn2x0TP27aDSlfVPNn92FlNsJo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796295332;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=OUU01L6dZpm68ub8icS/qgF2Bg3Ohkq+AENrx04zm9dL9tgt+cPpAkQzQ5OVYJT2+jXGyP
+	80hshVnRI+3ROyBw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=OUU01L6d
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796295332; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=SdgEcXbJaEI7mhE2rHLtDo/krFbkGiuAMLV3NzII4+H6cSjT6ZnLSRE/Df2cFqiXk6K2Td
+	N8xjsysNRejkYqpNQIkjnEay9sUo2xd/7sn5WwsyLp1b4PpzDjFcJ4lKJ4G9WybKYgQcTt
+	ygtIxHn2x0TP27aDSlfVPNn92FlNsJo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796295332;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=OUU01L6dZpm68ub8icS/qgF2Bg3Ohkq+AENrx04zm9dL9tgt+cPpAkQzQ5OVYJT2+jXGyP
+	80hshVnRI+3ROyBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B10CD134F6;
+	Thu,  3 Dec 2026 10:55:31 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 7Yd3H6NKEWuAPAAAD6G6ig
+	(envelope-from <pvorel@suse.cz>); Thu, 03 Dec 2026 10:55:31 +0000
+From: Petr Vorel <pvorel@suse.cz>
+To: sreeshankar0910@gmail.com
+Cc: abelvesa@kernel.org,
+	amitk@kernel.org,
+	andersson@kernel.org,
+	bmasney+clk@redhat.com,
+	conor+dt@kernel.org,
+	daniel.lezcano@kernel.org,
+	devicetree@vger.kernel.org,
+	jbrunet+clk@baylibre.com,
+	konradybcio@kernel.org,
+	krzk+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux@gurudas.dev,
+	lukasz.luba@arm.com,
+	mani@kernel.org,
+	rafael@kernel.org,
+	robh@kernel.org,
+	robimarko@gmail.com,
+	rui.zhang@intel.com,
+	sboyd@kernel.org,
+	thara.gopinath@gmail.com,
+	viresh.kumar@linaro.org,
+	Petr Vorel <pvorel@suse.cz>
+Subject: [PATCH v17 4/8] dt-bindings: thermal: lmh: Document SM7250 LMh
+Date: Thu,  3 Dec 2026 11:55:28 +0100
+Message-ID: <20261203105528.226068-1-pvorel@suse.cz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201-sm7250-v17-4-1477c54422e1@gmail.com>
+References: <20261201-sm7250-v17-4-1477c54422e1@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,57 +138,64 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 575C92214F
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-10.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[26];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FREEMAIL_CC(0.00)[kernel.org,redhat.com,vger.kernel.org,baylibre.com,gurudas.dev,arm.com,gmail.com,intel.com,linaro.org,suse.cz];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,suse.cz:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
+	TAGGED_RCPT(0.00)[clk,dt];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Spam-Score: -10.51
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/msm/dp: Nord MDSS1 DP addresses conflated into
-  msm_dp_desc_sa8775p
---
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
+---
+ Documentation/devicetree/bindings/thermal/qcom-lmh.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-commit 6b66b87c7c0f8126edbb2e4884fc52558e35dbef
-Author: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+diff --git a/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml b/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml
+index ce72347e2..e1d5cb871 100644
+--- a/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml
++++ b/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml
+@@ -21,6 +21,7 @@ properties:
+       - enum:
+           - qcom,sc8180x-lmh
+           - qcom,sdm845-lmh
++          - qcom,sm7250-lmh
 
-drm/msm/dp: Add support for DP controllers on Nord
+Obviously correct.
 
-This commit appends the two Nord MDSS1 DisplayPort controller IO start
-addresses (0x08d54000 and 0x08d5c000) to the existing msm_dp_desc_sa8775p
-descriptor table.
+Reviewed-by: Petr Vorel <pvorel@suse.cz>
 
-> diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp=
-/dp_display.c
-> index c0c150e2c5758..eda3175b0406d 100644
-> --- a/drivers/gpu/drm/msm/dp/dp_display.c
-> +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-> @@ -115,6 +115,8 @@ static const struct msm_dp_desc msm_dp_desc_sa8775p[]=
- =3D {
->  	{ .io_start =3D 0x0af5c000, .id =3D MSM_DP_CONTROLLER_1, .wide_bus_supp=
-orted =3D true },
->  	{ .io_start =3D 0x22154000, .id =3D MSM_DP_CONTROLLER_0, .wide_bus_supp=
-orted =3D true },
->  	{ .io_start =3D 0x2215c000, .id =3D MSM_DP_CONTROLLER_1, .wide_bus_supp=
-orted =3D true },
-> +	{ .io_start =3D 0x08d54000, .id =3D MSM_DP_CONTROLLER_0, .wide_bus_supp=
-orted =3D true },
-> +	{ .io_start =3D 0x08d5c000, .id =3D MSM_DP_CONTROLLER_1, .wide_bus_supp=
-orted =3D true },
->  	{}
->  };
-
-[Severity: Low]
-Should Nord have its own msm_dp_desc_nord table and qcom,nord-dp entry in
-msm_dp_dt_match instead of appending its MDSS1 addresses to
-msm_dp_desc_sa8775p?
-
-Every other table in dp_display.c covers a single SoC memory map, even when
-SoCs share base addresses.  Since msm_dp_display_get_desc() matches strictly
-on absolute res->start, an unmodified qcom,sa8775p-dp driver cannot probe
-Nord MDSS1 anyway, so there is no compatibility gain from sharing the table.
-
-Conflating the two SoCs leaves msm_dp_desc_sa8775p with non-SA8775P address=
-es
-and risks regressions if per-SoC capabilities or address maps diverge later.
-The DT binding already defines qcom,nord-dp ahead of qcom,sa8775p-dp.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-nord-drv-d=
-t-v4-0-a899d23af07a@oss.qualcomm.com?part=3D8
+Kind regards,
+Petr
