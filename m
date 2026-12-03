@@ -1,54 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309313;
-	b=Zhd1oyn+6uWF85rQCVY7TidQEnrY5qAwj/uErwHXlyWRF1ToR/0rL6Kg+ZSw1ShP/NJe
-	 6azbiyjzqcnpJm1MhxLF+sUm9PI0PhqSR/FqdCaIHmleRhTqdodMSrc2ZyychnAlFH4LU
-	 iNXg1fTSfz/J+VBxMq6pKOhIF5CoBlQNHHGwuqia9Su3ECUs3PSHIkV05tFaw6mswkPj4
-	 W61adF6d3REouxkhpSKt9G27DPkxOwb0Ce2OT5g+WXS71Qng0rCjJNQry1cf+JsfOWS2z
-	 GCGXkDuKiKrbcTjkrVr+yyD7NiIlDuKv7HJjBMxQhRuN3ORf8CuuHE+BCxtVMUtqqtA==
+	t=1796309364;
+	b=XU4xzpbV8pyrXSdSVPU0L5vg54MoqEjX3+ZnuLz0UnYT0I9ors7rSUbBTkubpKPvHVhA
+	 7mpZr0rh2xunP4msXI+FPDpvb61LKEkJWNdPxPSMMx5RGQ2pXyzMO3O6N+P2d8MRGc3Eu
+	 XtXwS4F45reTYpNpeEa2oBb4VNIrvpPuKJKc7CYA1UriZ8shvJLfFZeyygzgMQAcZYuhx
+	 qebN/iHLgXbYCZPRZybiT0KhEL4qbmioiuCWSnNuuUnAjUbxqsRlcjGFZFY/YPQxqdgRG
+	 2adCW+bjG61+ZerDXzjvJxNts2PZwpbkewx8oTBjukk+OU8CdV/JWrkzEagG35xmzeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309313;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:References:In-Reply-To;
-	bh=7B7vbgZVghxi3oFVwsDWtjhXXwZq9hN/hWW9Toc/z5M=;
-	b=lMKbcPRDUAb9XpO4NQC17yQQrXBYtOfOoghOGTiSgoATv3ZIKiFvgwaMj1pVXefdaRTE
-	 Gg5xlxkxovnXqNdM8mQO/GguzXDYYdF6aOgLM/hQVpudaGpastbF13eUoZO0vwzkgIdYb
-	 pHNjgnWe5QHgzkgE28U5rstTxRZWS34oc41nXgnd2PepZXzZ2mNhWppsbugAOwM2T5Cji
-	 pfBWN/4J1ZX2t/SA1VKUPsK05+GnlB9IAIJGlC/rdZxUalHuGwY9ZLs6W1jkZa50tK4Qy
-	 rvnjdNISbDW3pomUvGLWYEdqZI4FMROs8w3N3PY4CC20OqYlliuqcMDgNr6uylfixKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309364;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=jeDPQY4SKKF5inyzFCzjnpykXP3zc9dwP/4D2+XCn/k=;
+	b=tziDH2RMgsMbIb1eqALOq1qfnEu/9raZY0lHP6rkNURU1h0pvPF4G4I6qdoligmZMZ8O
+	 CpC09IkSomyoNp/m27gCOA17KsDP8f+t3W9PEdMa2bkaFr4Xe9DEE5tbjot/7MPtOAcxl
+	 Q2AwDbgMnRyRF1Zo0DlkYFDiRaVKIE8bSvtf8VOxuhJf3EjyebYE7e6UaxkceDZCDKGeH
+	 gOBr5z7EtaVDWljMfIOsfW520OZLRbnKn5uuORosXUe0m3/lSET8m+M+4bEaP8MKaYFpH
+	 7rnULrrhs/zHf1WAnw9Zx00rgMU6S74BSAxxRW6bDB0PANapGjGAej0QHArGYFOrSbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=disroot.org;
-	spf=pass smtp.mailfrom=disroot.org;
-	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b="VRUxvJ/g";
-	arc=none smtp.remote-ip=178.21.23.139
-Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EUzDNy5m;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0641606A32C;
-	Thu,  3 Dec 2026 14:48:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0641606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA638606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 14:49:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA638606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=VRUxvJ/g
-Received: from mail01.layka.lan (localhost [127.0.0.1])
-	by disroot.org (Postfix) with ESMTP id 2F46988890;
-	Thu, 03 Dec 2026 15:48:24 +0100 (CET)
-X-Virus-Scanned: SPAM Filter at disroot.org
-Received: from layka.disroot.org ([127.0.0.1])
- by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id y_0AawlAWmcZ; Thu,  3 Dec 2026 15:48:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
-	t=1796309303; bh=5xg7EPjSZv2YZkk4kS7bSaBgMXAxlD5a/hRY2SpYC4c=;
-	h=Date:Cc:Subject:From:To:References:In-Reply-To;
-	b=VRUxvJ/gqQTmxHcsblrLQhPHFXYOh2W6Zws6aU04Rl1B+ryZ6+W/IOzkcl6GgqqbA
-	 xsU5PZBjQxAHlQXJ4JZn6s/2ia4uMXAmdY7RCrzxQr0qEtT5c5A5RjwtHVMS7x1ywQ
-	 UNN2hxZ0A1H21pyAc0eGKrmY2y9hzdGd6xB/Kw63IPncwoG8sqjPZMhsn9w3pEWpP+
-	 szLNUx6BvIEg7z55q/aYbHvTYyTryVkvpIqXIeL9LcguQGb9ekmkhHPUfZ7NmfWtu+
-	 wgFGvrUhgIXH3a8Z5LQi+FWmzUyX0vlo0+FfnitGzAhs0Y4Lf/E/kaJFNLZTNdcqtL
-	 /FxDGfQVOStrQ==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EUzDNy5m
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso628436f8f.2
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 06:49:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796309362; x=1796914162; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jeDPQY4SKKF5inyzFCzjnpykXP3zc9dwP/4D2+XCn/k=;
+        b=EUzDNy5mR1kgTMmqIb4t/cuXrtZ63GUzE2O3BiAEEVvYO4BGBUOQ7iGYf+jr30hUA6
+         jhLFJUrlR6X6MqzB73pG/NATkubb7NpJ9UajZdvWjemMi38q6TIAroR5YQytoc/LD7vc
+         TaCwGzuuYnvv9wWpmc/3op8RE+7b3Y6YYpHHA3uu5PssgGnnUAQ7oI0Z8Rr9zn4+HFSG
+         zNFMgwDQvxuThh5zCN7Zr6gldqP05nvBwnKj3/VrAnTL2So6gtmd8fR/Pr3ktv9kKBqK
+         mi5O+s4STyV6VuS2GBKLP+PAScqg3wj8bZkdbFRteCZQwjS6h0goXOM8G7YTSH3xYOYT
+         1giA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796309362; x=1796914162;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jeDPQY4SKKF5inyzFCzjnpykXP3zc9dwP/4D2+XCn/k=;
+        b=F3jGkrtdpdFHAf2LhcVYQUFC3BSnbkiwi0CbXtqoXvefgOB5+C5zl3vF9IwolZaNoJ
+         O4A13zPkefK+XGxdUlR+mpy/gSNJTwIcMZF66CtNv3mMiLIJSM+q+vlMSi3319UEKS4u
+         tOliW8Y2CNHGGSS1WfaRND27xUNVFJsP71PSvKk3sUR6Ah0DfUwO0GTG4N9gjqlJEtdL
+         SdUrJVarSj689t4Iyuacm/Sobd41mQgwkebcqJ0uZtmFABrTuPdHYP7q+PU/iuAPhvoM
+         W0N8VB+sX/kNJVwQkCnzoBDLvPfGi/3qj+qqIaklMv3v3XjOgTVc06t/Nci+xV2NIIK2
+         oi6Q==
+X-Forwarded-Encrypted: i=1; AL+hErG87aR22eYNtQp+lZdE4s17pr/EkvYPAaHMbWkTsjV8iSuIVijUzmXkZltPJR3dTGrQXo11VfK4vEAv@vger.kernel.org
+X-Gm-Message-State: APuU4Z8u2hJ79nEATUv9zVhQ63dMTO9G9RCKZc2Zh80nPKKp0hRoynDe
+	rAqRokDhLeZkxMWMoSv5oZ7tl7Us8ngPlB9aKOONfE8TZAZYupxaAY4=
+X-Gm-Gg: AZFdTZdQk7V9tplhLjMu6n48gI3FGFppRXHbHmKuHUK3r/KbJHjrdD73zwfVtiw644g
+	KCWcsqmx/7dvTVbyJ1szHm2pH1+QgWEYgXs4No3bO/gvlOzcvZOwOpSxx1l04UgEIv2knfuRV22
+	Zcss0EmbYa5qD5Q5h1EXjgOUzevIVZNFnBWYiE3gC6PWfJ4fvwBPUBqfVtZfvINHK7eDwOqirMT
+	1R/omVL727NKDaiHGpmRGw1oXygq/1xnBKddSuYEAU408EAwHLU6dYqTdfydsoS1Gb+iCbmQWrs
+	jjxbcPuPNsImu67PiC/0s5V/A/jLiQE48fRmgVVICoh1UIUSWD8ei+zxvyOebq0jDXex3Qygyf5
+	qoJAw97wK6i/oTdHxrWLGbLLC7Nepo4XRKXhjjmBgo9aivQCK6Dr/gCBmf2wTzbcqzxSyKdV7Wp
+	WF/XFaQgXPPmX39SvBIK2EgWwvkClLy3WVlC8f2okSIBME9YXkAly/T6TaX4g4SS99nJUlQYjk3
+	SxbUBhsJml0plTd8keC/0ccws9e6cZwM4fhpFwvtBXJmN4Cz78KehW6+DsvvroKEGVcu2J72bRs
+	cN/Q6JgNKlU1g7D1Qw8gijN93ULQQKo/nwrHFcaNVnsbXoBDWqY7VIuuUdb5QsLOkAKT4bW7m+/
+	2oTmOOLXFERi2ztfRZTMrjHFBEA==
+X-Received: by 2002:a05:6000:25ca:b0:48f:bcbf:26fc with SMTP id ffacd0b85a97d-4abb831077amr86250543f8f.53.1796309362291;
+        Thu, 03 Dec 2026 06:49:22 -0800 (PST)
+Received: from gm-5411.seco.it ([94.32.53.128])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm71927084f8f.19.2026.12.03.06.49.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 06:49:21 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: u.kleine-koenig@baylibre.com
+Cc: Laurent.pinchart@ideasonboard.com,
+	airlied@gmail.com,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	gianfranco.mariotti94@gmail.com,
+	heiko@sntech.de,
+	jernej.skrabec@gmail.com,
+	krzk+dt@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	luca.ceresoli@bootlin.com,
+	lumag@kernel.org,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	neil.armstrong@linaro.org,
+	rfoss@kernel.org,
+	robh@kernel.org,
+	simona@ffwll.ch,
+	tzimmermann@suse.de
+Subject: Re: [PATCH 2/2] drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge driver
+Date: Thu,  3 Dec 2026 15:49:09 +0100
+Message-Id: <20261203144909.22899-1-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <axEqRBm9EJc4PtVe@monoceros>
+References: <20261203013324.30650-1-gianfranco.mariotti94@gmail.com> <20261203013324.30650-3-gianfranco.mariotti94@gmail.com> <axEqRBm9EJc4PtVe@monoceros>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -57,61 +117,27 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 20:18:09 +0530
-Message-Id: <DNB6HZHKN3UZ.2V8RILP5J8MIQ@disroot.org>
-Cc: <linux-pm@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>,
- "Yassine Oudjana" <y.oudjana@protonmail.com>
-Subject: Re: [PATCH v2 2/3] power: supply: s2mu005-battery: make the alert
- interrupt optional
-From: "Kaustabh Chakraborty" <kauschluss@disroot.org>
-To: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>, "Sebastian
- Reichel" <sre@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Kaustabh Chakraborty" <kauschluss@disroot.org>
-References: <20261128-s2mu106-fg-v2-0-2c3142e05aaf@gmail.com>
- <20261128-s2mu106-fg-v2-2-2c3142e05aaf@gmail.com>
-In-Reply-To: <20261128-s2mu106-fg-v2-2-2c3142e05aaf@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On 2026-11-28 01:32 +03:00, Adil H=C3=BCsrev Tepe wrote:
-> The driver unconditionally requests the fuel-gauge alert interrupt and
-> fails to probe if the board does not wire it. Not all boards route the
-> alert line (for example the Samsung Galaxy XCover5), so only request the
-> interrupt when one is present; the gauge is otherwise polled on demand.
+Hi Uwe,
+
+On Thu, Dec 03, 2026 at 09:39:42AM +0100, Uwe Kleine-König wrote:
+> On Thu, Dec 03, 2026 at 02:33:24AM +0100, Gianfranco Mariotti wrote:
+> > +#include <linux/i2c.h>
+> > [...]
+> > +#include <linux/mod_devicetable.h>
 >
-> Signed-off-by: Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com>
-> ---
->  drivers/power/supply/s2mu005-battery.c | 12 +++++++-----
->  1 file changed, 7 insertions(+), 5 deletions(-)
+> <linux/i2c.h> already provides i2c_device_id and of_device_id and does
+> that more effectively than <linux/mod_devicetable.h> which ships all
+> *_device_id structs and thus introduces a bunch of unneeded build
+> dependencies.
+>
+> Please drop the latter, also because I work on removing that header.
 
-Reviewed-by: Kaustabh Chakraborty <kauschluss@disroot.org>
+Thanks for pointing this out, I will drop <linux/mod_devicetable.h> in
+v2.
 
-> diff --git a/drivers/power/supply/s2mu005-battery.c b/drivers/power/suppl=
-y/s2mu005-battery.c
-> index a76154e5a09..9798a62ffec 100644
-> --- a/drivers/power/supply/s2mu005-battery.c
-> +++ b/drivers/power/supply/s2mu005-battery.c
-> @@ -273,11 +273,13 @@ static int s2mu005_fg_i2c_probe(struct i2c_client *=
-client)
->  		return dev_err_probe(dev, PTR_ERR(priv->psy),
->  				     "failed to register power supply subsystem\n");
-> =20
-> -	ret =3D devm_request_threaded_irq(priv->dev, client->irq, NULL,
-> -					s2mu005_handle_irq, IRQF_ONESHOT,
-> -					psy_desc->name, priv);
-> -	if (ret)
-> -		return dev_err_probe(dev, ret, "failed to request IRQ\n");
-> +	if (client->irq > 0) {
-> +		ret =3D devm_request_threaded_irq(priv->dev, client->irq, NULL,
-> +						s2mu005_handle_irq, IRQF_ONESHOT,
-> +						psy_desc->name, priv);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret, "failed to request IRQ\n");
-> +	}
-> =20
->  	return 0;
->  }
-
+Best regards,
+Gianfranco
