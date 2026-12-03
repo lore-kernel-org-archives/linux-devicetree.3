@@ -1,65 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319998;
-	b=odQUo98AgKtNKHfNq2VxsUg8srCiSmDAii4XqqgDp52nhcbAlUuUsmkzBSGY3MTP2KfJ
-	 JQqryp2L4c5v2emFi9HSOysEGhggsdUpnKCgTOMh0qwDY15qIcG8GN0OeTl2fMKes95qn
-	 RQAMewrXxa16atUEfk84QsdgIgIhyE6CgZF1PBufa1jzfmm1cfmvNhM0Xal+07+0ds8kx
-	 DXzZr+XZO438CohRmEd5ZRKUT6ugVV9WnWrax9UC8uRfE93PXrufiJ0sSSAPBd3QeayTH
-	 DiqpQZG+By5O1WqXJt45KkSaZZTvc9GTpGitNpR/7H9wdl/hBjGx0pbrKmzLwxUba+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319998;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=f1SF2yvqRwAdRRkxh2r6Z2FGaS1Fc0AzCSCd+rLMPk4=;
-	b=ikiDaa+RAcRfzl53DtBw6cBIdBjIdVyY4Q5laqt4VkmUink28R1oUunDCtUrT5jQVp7g
-	 pcXXPBRY8XRVlByAzVMZEyKGu0Ii84U23GhEjfE7nWq//9WA+u7ApoyttyMIqS6bRHvLs
-	 y9ivZYAlbuQMf+HS8xBKVp1WPUCtmCHPSqNksu6rcs1LBaQnZdn0PsfvtiE2L6vdLRrJZ
-	 wFP3SkwD7uTQ1mz9vz1C7W8wQ1g6n6Jn1omiggOLrmsZShOmulXMgZmOqmnNcSKoKPvPM
-	 DVvsIRLUNv3YU/pWbWufMK8BCVzkVFy12Wz92JvNxjoqyafNDIGQoq+swZGzR/5esug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L3ulT2w8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.103
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796320305;
+	b=eLtfkNWQTPAyMqwCr3G0yONL23P/RlIagqDScLv4ZgVCL/a7okbiFDh5bE2xM80OXIeO
+	 m2I9Y2wYBbMuk0EGqu4Kt1O+9xXl0bXOwNpX9/pP6BY5A3oyc0Sd7io6AI44fVcjgi4th
+	 iXOQ9+QK2XSStSHYubyTBUw8f5kjwUsL9rjTyPYpR2SU6YuojEpB4tmJuDLdg2tP/pufl
+	 iexJqK7fPGSXnXm2U6HJTLoCLlTjX9FLAdKogbiIAPKiHgBu4w7YGsbgZwpfRsFqvO6aI
+	 uVA9eUr2EJR28p0zhsYT13KoXKIU9XwD3u1aqYm0LQVhmNFOn3xjvIPnIWLi6dblsbg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796320305;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=L18vqGSFoutBH9Bv9bcwUkf0Frld/FaQVQx8wf+7yBc=;
+	b=THCs/7C4ESQ3I9W8iqAPe+cmdIGwFjPlga91YQmoqOiUv4S6vgWM3Yt+F3OnegrkgP++
+	 HyL+klosEWpG8XnVwoo0IUE11hnhq31ipk4zXcKaV9KTkqaKVrtjAMmJVyvF7ZQkhEmnV
+	 qx1RdjdnK9uXPW+wcT1b8Cj8AIxwpEAnFjVjs0c6xMi8nIxBjLMz5a2s4UNKY0T63LtmK
+	 cqg2CIdj9j0ww0jBQ0Ez2eNj3g4MhzDN5DOKU5hJ3xBGY+XfbCndIdrPjN15MTAmT0EjH
+	 Q22Q0Fd+5lNFtnCoOeDbeAeBRSnirkRiVjU2anPbtfU+fukytr9J/ZuG8lEwmsilrXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=phytec.de;
+	spf=pass smtp.mailfrom=phytec.de;
+	dkim=pass header.d=phytec.de header.i=@phytec.de header.a=rsa-sha256 header.s=selector2 header.b=ThhR2K93;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.103
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11021103.outbound.protection.outlook.com [52.101.70.103])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E75A7606A683;
-	Thu,  3 Dec 2026 17:46:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC0A606A322;
+	Thu,  3 Dec 2026 17:51:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DC0A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=phytec.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phytec.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L3ulT2w8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E04A1F0092A;
-	Thu,  3 Dec 2026 17:46:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796319997;
-	bh=f1SF2yvqRwAdRRkxh2r6Z2FGaS1Fc0AzCSCd+rLMPk4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=L3ulT2w8W4IjE8HN07QjOol1wEqJPGTL1qncO1WR0aJ9fcH2GD8P2Ej+JilChxeNM
-	 QgBHtezVCGfmvmIhv9Qs5hLnrgxbF329PScdxdo5aANSPQYzr+wVJYwuFE9qHE4KDv
-	 LgiYiB+CSYZejUpemD+j5idfyaRXsXEiQ4iMGmII6NryNq0AS2n+IzQBpwH9xDfk+I
-	 R3P5MuHOii+7CMPWdp/mFMRFFZ7cata6HbvwoQ84VSwtEOW+3nWkyBBd4ksxsN0KQf
-	 NeHmVgsW0ZE8siZzNc6VHVhzW8icmQu+UI4lqcG2PGLlBqGo+RYArQ4meaxiyGzUdx
-	 c1dEoUFsjt+Qg==
-Subject: Re: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add
- driver support for S2500
-From: netdev-bot+sashiko@kernel.org
-To: Selvamani.Rajagopal@onsemi.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- parthiban.veerasooran@microchip.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, richardcochran@gmail.com,
- andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- edumazet@kernel.org, piergiorgio.beruto@gmail.com, willemb@google.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- jerry.ray@microchip.com, ciprian.regus@analog.com
-Date: Thu, 03 Dec 2026 17:46:35 +0000
-Message-ID: <179631999583.3146.12032673410320909910@kernel.org>
-In-Reply-To: <20261202-s2500-mac-phy-support-v13-15-a2908fad2693@onsemi.com>
-References: <20261202-s2500-mac-phy-support-v13-15-a2908fad2693@onsemi.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=phytec.de header.i=@phytec.de header.a=rsa-sha256 header.s=selector2 header.b=ThhR2K93
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JkLPWMZMjtSyHINUO8HGH9/d6Eml60hvIfn/gVX9VUjtSX/WbW3YHG6oW97NOOMYdjU0MmfFvgG+FjuCgm+KiPxJo27cLLO4O1kpZ1pSHsONzP+cjFEGKTmlWdy4KzAclQKV/TmIHY4eIvnXW2NSK6FMbPhXfdgqts/ffLQdVUb10cLbBr/fP3wmNHz/4U48wUFB69JGcqE20nyYFyWiYWEfk4ffzsZfPom9b/3OvUZM0b5bDxUr75sVNnUq3nNL5twxPJVlN/o++pVf4Hq+rOnekpVcqjfvDmH6jzHn8+/efxqFMta++tbQd5Gmdlg2ae/xn9QRwA/jQKmLvFW6vw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=L18vqGSFoutBH9Bv9bcwUkf0Frld/FaQVQx8wf+7yBc=;
+ b=T0dzmnMQ2PcIaNfutaCf/S39UBckcYtCQy3kzn2OFNqGxDDFh6T0ItETm+1R0YrmTJd6sMX9hBru3VqEiVYgZ9NtiXaB57tN1ijwE7jmJ4iFwJ/EyC9BJo33lhBzo8GfGou3B/3URJTXfghhVuKU5eKnY6eR3Oh5KFMjT5YSRbHTjd9A1dCd8potW1WiD9fhSQBDEAi7dy0blzKGOK+W59NrtwEyAIk7n7SLhp9yEoOrbdDbKbhc6+/xBIPQ3mtJm/5x4YFuQM7GMTVLcJs336v7hVRGxJQnp9dZ74hUA9ZFY63Ey+ormZXJZs4rObvQo2nJvHKa75em+ha0+FG0QQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 91.26.50.189) smtp.rcpttodomain=kernel.org smtp.mailfrom=phytec.de;
+ dmarc=fail (p=quarantine sp=quarantine pct=100) action=quarantine
+ header.from=phytec.de; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=phytec.de;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=L18vqGSFoutBH9Bv9bcwUkf0Frld/FaQVQx8wf+7yBc=;
+ b=ThhR2K93BXCuuAjKGLOMOX5me4JFvfWo7sNEhOguitH4vK8yM8lADwUy9axn/bLV/gk9oc219aqmVKSRumcmWchUsjBqeuCabNmK5QkG5BYdXOIX98oVcQQaV/VDYVuVjEdd2g87Lz/JYUd023scWTH13i+Nu+ky2yWHBwhXWXbMXM2QsPZqpEJHcDpG+NCOOd6I56f2Wnt8AqwLnF7xmdMkf3o5io6K7vu7o9CO++Hjz2vuPjFjRPtaYNmg8+dE8yEInJEGTLbmm2zLMavQAL9zR/djf7rAK11p+Fiqa+GD4dtLbYFVWlzhaXNMIlOGc2ON7OdmuXqtWP9H6otZVw==
+Received: from DUZPR01CA0211.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b4::24) by VI2P195MB3293.EURP195.PROD.OUTLOOK.COM
+ (2603:10a6:800:329::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 17:51:39 +0000
+Received: from DB1PEPF000509E3.eurprd03.prod.outlook.com
+ (2603:10a6:10:4b4:cafe::94) by DUZPR01CA0211.outlook.office365.com
+ (2603:10a6:10:4b4::24) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 17:51:39 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 91.26.50.189) smtp.mailfrom=phytec.de; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=quarantine header.from=phytec.de;
+Received-SPF: Fail (protection.outlook.com: domain of phytec.de does not
+ designate 91.26.50.189 as permitted sender) receiver=protection.outlook.com;
+ client-ip=91.26.50.189; helo=Postix.phytec.de;
+Received: from Postix.phytec.de (91.26.50.189) by
+ DB1PEPF000509E3.mail.protection.outlook.com (10.167.242.53) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 17:51:39 +0000
+Received: from llp-hahn.hahn.test (172.25.39.126) by Postix.phytec.de
+ (172.25.0.11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 18:51:37 +0100
+From: Benjamin Hahn <B.Hahn@phytec.de>
+Subject: [PATCH v4 0/6] arm64: dts: update imx95 Libra for the newest
+ hardware version
+Date: Thu, 3 Dec 2026 18:51:19 +0100
+Message-ID: <20261203-wip-bhahn-imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,170 +103,118 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NQQ6CMBCF4auYrq3ptILUlfcwxkzLYGchkBZRY
+ 7i7lY0mJiz/t/jeSySKTEnsVy8RaeTEXZtju14JH7C9kOQ6t9BKl8oCyDv30gUMreTrwxbnW5+
+ GSHjl9iKttdudcwUSKpGFPlLDj1k/nnIHTkMXn/PZCJ91dkEZteiOIJUED54y7sjaQx+eA/lNT
+ eLjjvprAZhlS2fLUFNU2BRUVn+W+bF0uWyZbKF2NSplHfrq15qm6Q33xpwHXgEAAA==
+X-Change-ID: 20260911-wip-bhahn-imx95_upstreaming-99947bb5aea0
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Shawn Guo <shawnguo@kernel.org>, Frank Li
+	<Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, "Pengutronix
+ Kernel Team" <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>,
+	Yannic Moog <y.moog@phytec.de>
+CC: <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<imx@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
+	<upstream@lists.phytec.de>, Benjamin Hahn <B.Hahn@phytec.de>, Conor Dooley
+	<conor.dooley@microchip.com>
+X-Mailer: b4 0.16.1-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796320290; l=2901;
+ i=B.Hahn@phytec.de; s=20240126; h=from:subject:message-id;
+ bh=gwPlkxIYw76o3tPpjZIgaaWUXYT6NrXHAccPapnuqFM=;
+ b=ty8NICzpWTv2OTKloNkRcygSPPkNklM/fE1wdjSPeU2+lSQq9dbeQ0WmMSimm8qjViPWclUCd
+ G/K3IMPM7THDPoDVJ5f62TGjm3qbd1Gn9eBaaMu3jZeVuRSbjbyOgyZ
+X-Developer-Key: i=B.Hahn@phytec.de; a=ed25519;
+ pk=r04clMulHz6S6js6elPBA+U+zVdDAqJyEyoNd8I3pSw=
+X-ClientProxiedBy: Postix.phytec.de (172.25.0.11) To Postix.phytec.de
+ (172.25.0.11)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DB1PEPF000509E3:EE_|VI2P195MB3293:EE_
+X-MS-Office365-Filtering-Correlation-Id: f9a673be-6a71-40e4-a3b1-08df51661517
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|7416014|82310400026|261021121427099003|261102123227099003|56012099006|10067099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261022105027099003|261009223027099003|18002099003|11063799006|13003099007;
+X-Microsoft-Antispam-Message-Info:
+	QcFSBW5+n3YEu1eMHZRWcMp6KtUplXeFbmQEBWKY1mBodVLJBie0V0BQ5o5DRGSXzY7tNMB4thUvy+wRj9093zTTpJyvUb3sM9UnMb0w5rC5ahaL9zDsLvytHJ4/3p2GzFNv5zfdPb7Oj2qba6xgXNKpdlRtTQnvc40LINCQCugziZ5sJI5DDTJPbcviDOppNqfX1PvpKxs0ZnESEhYcmNfkZ1cJY/bYhnD5zDFAkAuGOrUVaD1MB/N6N2jpU79m6pGi3Echb8oI3Dy3mlgTgur9WNzZQj7FfNbQ5zmLrV7WYLmuNt6ApGnPUTU+l3wczGghCAYHxwxfK/ZdQPY5jRejy+lfHq/Hb048pEOZLB3G/qImNspkk9Ft6QIHvpVpmHYic+Z9VTaiZI4VaCVt2KYNQkYVntdIuMvuG6a7a+znAJ0KoeCBZJ8YQIOPjHFnt08uBr726O1mIKwoEo4NStzNTIuj18lKc7oO7kRqoJzpLS3K1Dzu6NUN3gP0+2jzqRp+grDWMb3J77pCm2tGk6tpKUf3L0KBwxBOOQMNTiK92ZX0twF8b+taWkme/tgYcuSMda5poy9nKg/GM5tI6uHwJP3K3/Q2q9qC8xRukq6MYmQHr7/p9c1nDnD0WejwebXTT6znrTqLEhYI0fPXxg==
+X-Forefront-Antispam-Report:
+	CIP:91.26.50.189;CTRY:DE;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:Postix.phytec.de;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(7416014)(82310400026)(261021121427099003)(261102123227099003)(56012099006)(10067099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261022105027099003)(261009223027099003)(18002099003)(11063799006)(13003099007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	u9TCZ+8J7VkJ3CffQQdk2Es/4wiTZnp4HsGFuB3TS1hgzSjdcuUZ9fuJ9/DzYR2cMh5ZvawQM5it3SAtaP+8whqlx1qiOnOrmAi/8wIB/rXK0AezTX4hXWw1jvRB4+djw9LfiVtX2NoTCgUar5aJzVzjarR0Ee34GkXrF6FPe6DI+7QOPaue62VlrJNYF0UrFSghPrAOijD/HTz0Ut0Z52WMWGPzNmA+LmxoKntfVtckyd5ja3M+Brg2nBlBv2Jfrub/8EYP9kDj/AUyDMoiqnCBrpHLcpUiPKZnZlPYKrcKhOEH4IQdpYLEFMlcmPKD9g0433cQfo2GJH7tmAKTdgusK+PBU5fp0tfCL5sGIS9rhw6Aag193JYIT1iX38pTx2u8gucwWDPWT57WDocKIxm4MHr6VJCWfS2F2W/dJ7gVbwCRahkC5o0Krgc92imc
+X-OriginatorOrg: phytec.de
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:51:39.1548
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f9a673be-6a71-40e4-a3b1-08df51661517
+X-MS-Exchange-CrossTenant-Id: e609157c-80e2-446d-9be3-9c99c2399d29
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e609157c-80e2-446d-9be3-9c99c2399d29;Ip=[91.26.50.189];Helo=[Postix.phytec.de]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DB1PEPF000509E3.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI2P195MB3293
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+The Libra RDK and i.MX95 FPSC SoM have been updated with new hardware
+revisions 1618.2 and 1620.3. With these new hardware revisions they also
+got renamed slightly, as they have been integrated in the phyFLEX
+series. The baseboard is now named phyFLEX Libra RDK and the SoM is now
+named phyFLEX-i.MX 95 FPSC Gamma. Add the new devicetrees and bindings
+and remove the old versions. The old versions of the baseboard (1618.0)
+and SoM (1620.1) were only ALPHA hardware and are not longer supported
+or manufactured, as they were based on the i.MX95 silicon revision A1,
+which is no longer available.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Signed-off-by: Benjamin Hahn <B.Hahn@phytec.de>
+---
+Changes in v4:
+- remove unused gpio include in bt overlay
+- remove unproved aliases
+- rename clock nodes according to naming scheme
+- rebase to for-next branch
+- Link to v3: https://patch.msgid.link/20261126-wip-bhahn-imx95_upstreaming-v3-0-a2bda009bac8@phytec.de
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Changes in v3:
+- use gpio-mux for bt_rs_sel instead of gpio-hog
+- fixes according to dts coding style doc
+- usb2 add dr_mode and move vbus-supply from usbphynop to usb2
+- fan vbus supply now works (usbphynop blocked the regulator)
+- switch to 24c32d-wl compatible for SoM EEPROM ID-Page
+- split overlay patch
+- Link to v2: https://patch.msgid.link/20261113-wip-bhahn-imx95_upstreaming-v2-0-3ef58af5e689@phytec.de
 
-- [Medium] A failed live MAC address change can leave unicast receive
-  permanently broken.
-- [Low] The commit message says `imply NET_SELFTESTS` was added "so that
-  users would be able to disable self-test and still compile".
+Changes in v2:
+- fix indentation for new dt binding
+- updated commit description for removing old dt binding
+- fix naming for pinctrl_usdhc3_200mhz node
+- fix misplaced external-facing and wake-gpios on pcie0/pcie1
+- fix gpio2 gpio-line-names
+- updated prefixes in commit descriptions
+- Link to v1: https://patch.msgid.link/20261030-wip-bhahn-imx95_upstreaming-v1-0-1c1cebb5be99@phytec.de
 
---
+---
+Benjamin Hahn (6):
+      dt-bindings: arm: fsl: Add phyFLEX-i.MX 95 Libra RDK
+      arm64: dts: imx95-phyflex-libra-rdk: Add phyFLEX-i.MX 95 Libra RDK
+      arm64: dts: imx95-phyflex-fpsc-g-som: Add temp sensor overlay
+      arm64: dts: imx95-phyflex-libra-rdk: Add M.2 Key-E 88w8987-bt overlay
+      arm64: dts: imx95-libra-rdk-fpsc: remove devicetree for old Libra
+      dt-bindings: arm: fsl: remove outdated PHYTEC i.MX95 FPSC
 
-net: ethernet: onsemi: s2500: Add driver support for S2500
+ Documentation/devicetree/bindings/arm/fsl.yaml     |   6 +-
+ arch/arm64/boot/dts/freescale/Makefile             |  12 +-
+ .../boot/dts/freescale/imx95-libra-rdk-fpsc.dts    | 318 ------------
+ .../imx95-phyflex-fpsc-g-som-temperature.dtso      |  23 +
+ ...ore-fpsc.dtsi => imx95-phyflex-fpsc-g-som.dtsi} | 214 +++++---
+ .../imx95-phyflex-libra-rdk-bluetooth-88w8987.dtso |  17 +
+ .../boot/dts/freescale/imx95-phyflex-libra-rdk.dts | 576 +++++++++++++++++++++
+ 7 files changed, 779 insertions(+), 387 deletions(-)
+---
+base-commit: 013139af7d14fa9cd15bd5316fb719165b1a8c48
+change-id: 20260911-wip-bhahn-imx95_upstreaming-99947bb5aea0
 
-This adds a driver for the onsemi S2500 10BASE-T1S MAC-PHY, built on the
-OPEN Alliance TC6 framework. It covers PTP, ethtool statistics and
-register dumps, and unicast and multicast address filtering. It also
-adds self-test support through net_selftest.
+Best regards,
+--  
+Benjamin Hahn <B.Hahn@phytec.de>
 
-> diff --git a/drivers/net/ethernet/onsemi/s2500/Kconfig b/drivers/net/ethernet/onsemi/s2500/Kconfig
-> new file mode 100644
-> index 0000000000000..4bd28dc560e64
-> --- /dev/null
-> +++ b/drivers/net/ethernet/onsemi/s2500/Kconfig
-> @@ -0,0 +1,20 @@
-
-[ ... ]
-
-> +config S2500_MACPHY
-> +	tristate "S2500 support"
-> +	depends on SPI
-> +	depends on PTP_1588_CLOCK_OPTIONAL
-> +	imply NET_SELFTESTS
-
-[Severity: Low]
-The commit message says:
-
-  Support self-test. Also Add imply NET_SELFTESTS in Kconfig
-  so that users would be able to disable self-test and still
-  compile.
-
-Is that accurate? NET_SELFTESTS in net/Kconfig has no prompt:
-
-config NET_SELFTESTS
-	def_tristate PHYLIB
-	depends on PHYLIB && INET
-
-S2500_MACPHY selects OA_TC6, and OA_TC6 selects PHYLIB, so PHYLIB is
-always at least as high as S2500_MACPHY. For a symbol with no prompt,
-the implied value is combined with the default, and the default is
-already PHYLIB. So this line doesn't change the value of NET_SELFTESTS,
-and users can't turn self-tests off on their own.
-
-Building with NET_SELFTESTS=n (for example with INET=n) works because of
-the stubs in include/net/selftests.h, not because of the imply.
-
-The guard in s2500_get_sset_count() also looks unnecessary, because the
-stub net_selftest_get_count() already returns 0:
-
-	case ETH_SS_TEST:
-		if (!IS_ENABLED(CONFIG_NET_SELFTESTS))
-			return -EOPNOTSUPP;
-		return net_selftest_get_count();
-
-Could the commit message be updated to say what the imply actually does?
-
-> diff --git a/drivers/net/ethernet/onsemi/s2500/s2500_main.c b/drivers/net/ethernet/onsemi/s2500/s2500_main.c
-> new file mode 100644
-> index 0000000000000..88e0aec94bdbe
-> --- /dev/null
-> +++ b/drivers/net/ethernet/onsemi/s2500/s2500_main.c
-> @@ -0,0 +1,504 @@
-
-[ ... ]
-
-> +/* Writes MAC address to macphy registers */
-> +static int s2500_write_filter(struct s2500_info *priv, int slot,
-> +			      const u8 *mac)
-> +{
-> +	u8 mms = OA_TC6_MAC_MMS1;
-> +	u32 val;
-> +	int ret;
-> +
-> +	ret = oa_tc6_write_register_mms(priv->tc6, mms,
-> +					S2500_REG_MAC_ADDRMASKL(slot),
-> +					0xffffffff);
-> +	if (ret)
-> +		return ret;
-
-[ ... ]
-
-> +	val = S2500_MAC_ADDRFILT_ENABLE | get_unaligned_be16(mac);
-> +
-> +	return oa_tc6_write_register_mms(priv->tc6, mms,
-> +					 S2500_REG_MAC_ADDRFILTH(slot), val);
-> +}
-> +
-> +static int s2500_set_mac_filter(struct net_device *ndev, const u8 *mac)
-> +{
-> +	struct s2500_info *priv = netdev_priv(ndev);
-> +	int ret;
-> +
-> +	/* Disable slot 0 before programming its address. */
-> +	ret = oa_tc6_write_register_mms(priv->tc6, OA_TC6_MAC_MMS1,
-> +					S2500_REG_MAC_ADDRFILTH(0), 0);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return s2500_write_filter(priv, 0, mac);
-> +}
-
-[ ... ]
-
-> +static int s2500_set_mac_address(struct net_device *ndev, void *p)
-> +{
-> +	struct sockaddr *addr = p;
-> +	int ret;
-> +
-> +	ret = eth_prepare_mac_addr_change(ndev, p);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = s2500_set_mac_filter(ndev, addr->sa_data);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-What happens to unicast receive if one of the writes in
-s2500_write_filter() fails here?
-
-IFF_LIVE_ADDR_CHANGE is set, so this can run while the interface is up
-with RXEN and ADRF set. s2500_set_mac_filter() first writes
-ADDRFILTH(0) = 0. s2500_write_filter() then makes four separate control
-writes and sets S2500_MAC_ADDRFILT_ENABLE only in the last one.
-
-Any of those writes can fail. Examples are -EPROTO from
-oa_tc6_check_ctrl_write_reply() when the echo does not match, or an SPI
-transfer error.
-
-On that path s2500_set_mac_address() returns the error without
-reprogramming slot 0 with the old ndev->dev_addr. Slot 0 stays disabled
-while ADRF is still set. Wouldn't the MAC-PHY then drop every unicast
-frame for this node, while dev_addr still holds the old address?
-
-Nothing else seems to reprogram slot 0 afterwards.
-s2500_set_rx_mode() only touches promiscuous mode and multicast slots
-1-3, and s2500_open() does not call s2500_init(). The problem would
-therefore survive a down/up cycle until a later MAC change succeeds or
-the driver is re-probed.
-
-Would it make sense to write ndev->dev_addr back into slot 0 when this
-fails?
-
-> +
-> +	eth_commit_mac_addr_change(ndev, p);
-> +	return 0;
-> +}
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-s2500-mac-phy-support-v13-0-a2908fad2693%40onsemi.com
