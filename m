@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295205;
-	b=lGOKtwvoclmBKt2vr07TLUXeXaTU6J0qvn4plUbP/3glt1xlBbSW+VdqqNE/1zSmTSbn
-	 lzHGbNjENzuYE4NUVd7lb9+fnONFv5u2EQhafZSBCHplBZwksbWJntbFCnHdIpL8M5uOA
-	 eSpUwVf/OLXaFdqv+yEomr0LDpYTdDjrpOY7qZbRZ0ulhutitKO/Rsco5bquVMrxT8nNv
-	 1MwFEqkq4+xC4iwaXF1i9LYGSJ2yWyFCsmWwaHEOpW8X5gsLhFj09OsbEtx+7LvL26Nbp
-	 PbPY+3VeELKLRLownFW2rt9JKYyVJL5aMeUCvauCIU02eRz8WY5vn2LIeMMM2sW1bbw==
+	t=1796295226;
+	b=a5cU/mnRwjlJZGPy4WSoIH/o2vTD72RgsUhlos/A+h4k4V8EZphqNdivh5sgA2hpfw3j
+	 v9jPD44DhwFFNQU98e4WFSSc3+nJRkd3P+zsR2jADKTLPlUj2W9UUh9ifBemhuM0aKikq
+	 KwTAIQqnetMtHfqjTImM99WDXhuFsyNB5U3rmBQh9QRWMOKioqUY/Fl1XIG3OHd0FfBtB
+	 CG0Ipyolcmxod6TtNvSjLxVUJXZoDtNAh8Mu+josEewDgqiXxx/8cDV0waa07lmwwYoME
+	 U3470AxZsw9Y8XIdEUXeGOYSQmny3JY121pYhXeMLGhv9H7+sA4LbkCLZ3+HKvd1VmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295226;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=nOBxj8D/Q1UUrEDTzPUWNgD2jd2DbXcE23lYXf13mTA=;
-	b=rnM6fL4aYQ5ZEiOjvgLZaDZBhrZlYOZ7f8Wj0OBIxA83WXAfatWxHoY70EhmMzFe6Gz+
-	 gsTSnyTdDvcgDlMAN9/m9JgpPFsuXonej9/aVIm2CAF/eqbP/BWpKCfZhqHkatlHuP2n/
-	 B5oKCeR3MVHkI9IEQa2juArtiolHT0f0uwt0g7kK6B3alVQG/84myCzfWvhaYrQFM5QMy
-	 W7/9piHMT49TEZja3hr8Upnz2YrytL0+MFdRh4V9ZD8KhxKJBRu6WA2athfOfuH03qisT
-	 2cV8/upYbEilcKm5cAPeEEhGpkTIvJB/26wNLbAD2mU9LDtJOcJNlzWGCXbsexcEKlQ==
+	bh=QKQQ1yENIj5mTzN+2ZffqpDNZFh2KNBG9L2ak02cbBg=;
+	b=uOty2pT4SeYmzmVqYjCAkDsW/lDKEdjmScDGF16pjn+l8q5yrMplmJ49l1Ln4Eq4VcRB
+	 Om0W1LEhlpDKxfQGqJyd02Xjo8/qIma/l9JC+GQlOj1kOlbBipIoMeVSeACjvA+K5UquJ
+	 sLcECPqKtCvMyaN+PN0wsviOuvYJI9P6KzWUxOqKjSFvZ0bIoEa1QPkFSIhF2rvWiEjrL
+	 fH0bvA8ggVZYbdih8c6c2p2ZFrqNnPAYxVjCcQ3h7UOk50PacjL2ddHpWhiOzMNY9qHkT
+	 EnUp7r5DdbcKqcBzpbnX9F+cQkpf0AnxSPXWLVzIren4ah5NmWWKd3dNaOxBsvxM3ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Si4iIoTh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2I84BWb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B14606A337
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 10:53:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A578606A336
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 10:53:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Si4iIoTh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29F5E1F00923;
-	Thu,  3 Dec 2026 10:53:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2I84BWb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1F061F00893;
+	Thu,  3 Dec 2026 10:53:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295205;
-	bh=nOBxj8D/Q1UUrEDTzPUWNgD2jd2DbXcE23lYXf13mTA=;
+	s=k20260515; t=1796295226;
+	bh=QKQQ1yENIj5mTzN+2ZffqpDNZFh2KNBG9L2ak02cbBg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Si4iIoThchT6t9bFvcas9lgj6+lnSoLJLucVDT1X7gbuUbvERav30q3yS3tRZPzLT
-	 jfNZ0tWjbzUUBMnwv6Jae6IrX+s45pVUrLuH1P3Fl+UOXvAXVBvSPfyjmWZRyO33fT
-	 MwOnLAhCAitJ1QKMcGLT/1vSXAvq28APcjfnsMkB3S2e2tHlNHre+oA2kDeUXZHnZu
-	 72wt5MQAAYrL2yiC/Xjfr3D2bQAun0dp+weQdh9StXN23/gjYZJpTj2OqMi25lQwyx
-	 WuQDTorWuVZm9VvWPUwDqeKMwjCxFnDW2E9tTC44C88xNUub/n2SYen9xeeUdes8Wa
-	 IVCu4Dhf9iwCA==
-Message-ID: <sashiko-outbox-247617@kernel.org>
+	b=O2I84BWb90LZMwOMqAKoogRdNSvOM3IhkPrN997h/HusaQRHxFWjg4/s85RNcO6Em
+	 Th2zQg4fQ55SQ9Gv1kCa6f9xHmpF7c7w2d7wNWWugD8qSIFjVqYxBjYuDF54qKFXUY
+	 r4XgCGsjwZRtvZ4bIaVvDAfACb3StVP0NKst4IFowBsD8p72+6yLsZpel6z179zFJe
+	 bGfE67B3BLRb1akRaX/tqO/AB3eyqL+ZIHYND96u9NRH3+6WwuTXMr9NnSagidS4v2
+	 WmzeWuqNbRJTNXgISh6qQEHEX4AjVbjj9vqF5JBtqCGtlhzbunDalQNQedbCENc4e4
+	 Nb1P4OfLBio8g==
+Message-ID: <sashiko-outbox-247620@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v29 RESEND 1/3] dt-bindings: net: Document
- Motorcomm YT8824 PHY package
+Subject: Re: [PATCH v4 07/10] drm/msm: mdss: Add support for MDSS on Nord
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kyle Switch" <kyle.switch@motor-comm.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261202105259.3767612-2-kyle.switch@motor-comm.com>
-References: <20261202105259.3767612-1-kyle.switch@motor-comm.com>
- <20261202105259.3767612-2-kyle.switch@motor-comm.com>
+To: "Nabige Aala" <nabige.aala@oss.qualcomm.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261203-nord-drv-dt-v4-7-a899d23af07a@oss.qualcomm.com>
+References: <20261203-nord-drv-dt-v4-0-a899d23af07a@oss.qualcomm.com>
+ <20261203-nord-drv-dt-v4-7-a899d23af07a@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 10:53:24 +0000
+Date: Thu, 03 Dec 2026 10:53:45 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,117 +60,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: net: motorcomm,yt8824 hardcodes reg to 4 in
-  10g-qxgmii mode
-- [Low] dt-bindings: net: non-canonical property ordering in
-  motorcomm,yt8824.yaml
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/msm: unverified data_57k reg_bus_bw for Nord after v1
+  review question
 --
 
-commit a6fe4858104e023d2f9d8f0b8962a9e062f5996e
-Author: Kyle Switch <kyle.switch@motor-comm.com>
+commit 4901eec0b9bf8f48fb8779e77da921fc26e6e867
+Author: Mahadevan P <mahadevan.p@oss.qualcomm.com>
 
-dt-bindings: net: Document Motorcomm YT8824 PHY package
+drm/msm: mdss: Add support for MDSS on Nord
 
-This commit adds the Device Tree binding schema for the Motorcomm YT8824
-quad Ethernet PHY package and updates MAINTAINERS.
+This commit adds the qcom,nord-mdss compatible string to mdss_dt_match,
+mapping it to data_57k.
 
-> diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml =
-b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-> new file mode 100644
-> index 0000000000000..1065e5382670f
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-> @@ -0,0 +1,100 @@
-
-[ ... ]
-
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - motorcomm,yt8824-package
-> +
-> +  motorcomm,package-mode:
-> +    description: |
-> +      PHY package can be configured in 2 modes:
-> +      - internal: YT8824 is embedded in the switch, using
-> +        an internal interface to the MAC. The member PHYs are
-> +        fixed at MDIO addresses 4..7 and the shared top
-> +        extended register block is at address 9.
-> +      - 10g-qxgmii: YT8824 is a standalone external PHY,
-> +        connected via 10G QXGMII. The member PHYs start at
-> +        the base MDIO address and the shared top extended
-> +        register block is at base + 4.
-> +    $ref: /schemas/types.yaml#/definitions/string
-> +    enum: [ internal, 10g-qxgmii ]
-> +
-> +  reg:
-> +    description:
-> +      The absolute MDIO address of the YT8824 shared top extended
-> +      register block.
-> +      For internal mode, this is fixed at 9;
-> +      For external mode, it is the base MDIO address of the four
-> +      member PHYs plus 4, where base is typically 0x0.
-> +      Note that this is NOT the reg of the first member PHY.
-> +
-> +required:
-> +  - compatible
-> +  - motorcomm,package-mode
-> +  - reg
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        motorcomm,package-mode:
-> +          const: internal
-> +    then:
-> +      properties:
-> +        reg:
-> +          const: 9
-> +  - if:
-> +      properties:
-> +        motorcomm,package-mode:
-> +          const: 10g-qxgmii
-> +    then:
-> +      properties:
-> +        reg:
-> +          const: 4
+> diff --git a/drivers/gpu/drm/msm/msm_mdss.c b/drivers/gpu/drm/msm/msm_mds=
+s.c
+> index 259d362475c81..4ab77da69250a 100644
+> --- a/drivers/gpu/drm/msm/msm_mdss.c
+> +++ b/drivers/gpu/drm/msm/msm_mdss.c
+> @@ -547,6 +547,7 @@ static const struct of_device_id mdss_dt_match[] =3D {
+>  	{ .compatible =3D "qcom,kaanapali-mdss", .data =3D &data_57k },
+>  	{ .compatible =3D "qcom,milos-mdss", .data =3D &data_14k },
+>  	{ .compatible =3D "qcom,msm8998-mdss", .data =3D &data_76k8 },
+> +	{ .compatible =3D "qcom,nord-mdss", .data =3D &data_57k },
 
 [Severity: Medium]
-Does constraining reg to const: 4 when motorcomm,package-mode is 10g-qxgmii
-reject valid non-zero base MDIO addresses during dtbs_check?
+Is data_57k (57000 kBps) the actual reg_bus_bw requirement for Nord?
 
-The descriptions of motorcomm,package-mode and reg state that in external
-10g-qxgmii mode, reg is the base MDIO address plus 4 and that a base of 0x0
-is only typical rather than fixed.
+msm_mdss_enable() votes reg_bus_bw as the peak bandwidth on the cpu-cfg
+interconnect path.  If 57000 kBps under-votes Nord, MDSS register accesses
+can stall or time out; if it over-votes, CNOC draws extra power while
+display is active.
 
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    mdio {
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <0>;
-> +
-> +        ethernet-phy-package@9 {
-> +            #address-cells =3D <1>;
-> +            #size-cells =3D <0>;
-> +            compatible =3D "motorcomm,yt8824-package";
-> +            reg =3D <9>;
-> +
-> +            motorcomm,package-mode =3D "internal";
-
-[Severity: Low]
-As reported by Conor Dooley on v21 [1], the property ordering here does not
-follow canonical DT schema conventions: reg should precede the
-vendor-specific motorcomm,package-mode property in both properties and
-required, and compatible and reg should come before #address-cells and
-#size-cells in the ethernet-phy-package@9 example node.
-
-[1] https://lore.kernel.org/r/20260924-vowed-roulette-abda42cec444@spud
+drivers/interconnect/qcom/nord.c has no BCM bandwidth table, and other
+platforms vary (milos uses data_14k, while dual-MDSS siblings sa8775p and
+qcs8300 use data_74k).  Confirming reg_bus_bw against Nord's vendor DT and
+documenting why it applies would settle this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202105259.3767=
-612-1-kyle.switch@motor-comm.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-nord-drv-d=
+t-v4-0-a899d23af07a@oss.qualcomm.com?part=3D7
