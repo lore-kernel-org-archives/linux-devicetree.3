@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324140;
-	b=m7fe0Ub1yu9RyIijq6gkZu2wT24uy/6yAzWU8hXjwD43UznTfRCWHDWD4Yi3t6hoKY3r
-	 Xinits9QnJq7yJnX2Eck3SwIfaaEblHgPWEaTn0oZdlGaXh7jpmubVoBydOQ3NF6r2Y7h
-	 LleX4s8rpvX3IhPyemAocomIFD6h4ks65wkBhNxMsmbEDDUuHz/Oj3676L9RQKKcXXP9H
-	 gySengmIZhrTRZg+1Ldu6SeCJ2XRcUMjtsOT4bWb6HgB3g350yOwMKLr/dTiDX+cACfH1
-	 U0H/waMZLFwG1DrKBPL5khlAfHI650MXEeaHSIask+gvwRCm+X1cUma2PPRNatSVvag==
+	t=1796324274;
+	b=Q26wr9++YBp1CR6W5Eh5+EtXOx6eRHp/iKoTrgsS49V95Dw0DxTOisEwE6oe8jpQS3od
+	 qmRAsxxGe2P43sSBvF3AubexeeXDbTbX6+MMdrR/zm4CWZyHTBUjskd2bEbgv3Y0qXkw0
+	 eoq+TEhwgbZlkiRdvJ9wvn2twADTNOvKAB2WZ1oZUVY6ylwHzx80t4E8i32Oy3CbLcTm8
+	 H+yKDC0+nvl3OFPWZjw2SJAclBQ0WTmBwcwtHv4P/OKd+acF/cZG7V9yOmPqReHnDU/eD
+	 +jEW0eFygzsfp89Hzs4Gvq1Zvk+rpth29nuwnIRW49F16PiP7qlGz/27wA3z4LJ2Nbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324274;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=d+arDS4rLxKDqJWh/wO5AgOqZHclyXkw5amj3G0tvYQ=;
-	b=Zw+rtYSyPg8qH3zxdYlNSC12A3aBTnhPnQCAs9MXdF5K1EcjEe+WCE7zPaZWPkBryB2o
-	 p+bYhE0l8QL44uqrp/qDxm8UZ7zQIX6wrNyMkxXh7DLAHa2WgRCYyCtBgGlbiNEO6nwMw
-	 fnKDK5cahFHYLGQY6Nu4cT+71VbN1tqLKkDwAsx4i+LZSFVSK5Oob+0xvY+aecbhdNLbB
-	 /lJwyNAURxRibxn4WZKz2vrIf1mlVKBX5wSyOGlVfwKy5zoMEBaqA0m5hV+tgsUdAyAcH
-	 2nneOLhG74TJtV8Y7TFYdJoCLWYAfY8kSQgv2Iuri63FVsrG53lL65HCOCrRI04+FVA==
+	bh=CSL2aYSijtHT8X2k6vKnaaJaChCmcKAy18j+qFBfFkM=;
+	b=PPbbaeJwzg0X30COXUSjjM/oGkBBbMK28m9L7xS83iCxnOFMnESUftMVN82bDcoALn4Y
+	 FecbLb1EvB2Ux+8pWcK4W2c6B3PHvkly21OdKKQjyyv2IzeNAQRvOcYHIhwZknqS0cw2S
+	 Cuy0esG9JgecJLrysU+Up30k2WLJwbL3IqvqnSGhJakgxayN5vbVjO5qIJAT0JrP2ZIZc
+	 MP79sexOAbBsgGP15td75Dkh2/M7PSb2kUzmhOPXLmWj3V9cDnK/n3Ka9H531rf7ekwsL
+	 ElHHIhHzVi1rH9K0c//c2USwMLpIItsitQx83V7QUdBFycqLLTVy5t/dSQqTNmSdsWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyp+IwNg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W55KUAYH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C77B2606A322
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 18:55:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27632606A322;
+	Thu,  3 Dec 2026 18:57:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyp+IwNg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7650E1F000C1;
-	Thu,  3 Dec 2026 18:55:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W55KUAYH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80F501F000C1;
+	Thu,  3 Dec 2026 18:57:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324140;
-	bh=d+arDS4rLxKDqJWh/wO5AgOqZHclyXkw5amj3G0tvYQ=;
+	s=k20260515; t=1796324273;
+	bh=CSL2aYSijtHT8X2k6vKnaaJaChCmcKAy18j+qFBfFkM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vyp+IwNg8bNPemXsKEYRcj0nG1oXN1CBdxnM6lwx+pVPMuKzAgSntMx8yQRdJt/35
-	 DTwDHq/5rZbT1buIGJYYvX7pYNIj/vkHLlNXjH8l/9D7GUd2H5G5dsHuOnuK1SdG5k
-	 4v25DvkOGacA6ScAkts1JYOHYJrZvDTGeMUNjezrcbpSGbNgY8Wrc/MSgs/jrpUYR8
-	 W4usRtKH/utR6JoHnkysuGVCm/2bo0Iw+O10yd8+lbQ0sf5vQT/XJD1PMHGKOvWzjP
-	 5WXVVeQrrwaIuV7HapEgmJHMc6TBiLbqnfVs69dx2QD2kPCsm5I7+9rNHRjWCmC1Y9
-	 I4qpilrrxFFPA==
-Message-ID: <sashiko-outbox-248439@kernel.org>
+	b=W55KUAYH/AVBzJuBieFmVaaH6GN/x757Wf8NDWbHPhuLdt3FfiQqYgb280MkLYvIy
+	 mXq4XoD9Wl2Lis6gfggz1tNpPvpp5ZIszbJSc60viyaQwOO5yggke/LxFr/D+ZG8dk
+	 nOL7IHRcXnb0jiYJDvRxW6RCAdqX2uiJdf7zASfS42Kb2Mv63z2P68E5MMVeU1sdyP
+	 2PEH3e9wFXLMjKFJoO0Y7dFC2Zobscgk+qandmWdbWZJEerQe0e6rXNd2OQktVnyxx
+	 lMW6GytoE6JxLObBHcgNNfraqty8w0s46mVK7BSbYgbQtYRKp7TVLOJaBqOWgrggv1
+	 7s7IiI0iPhBYw==
+Message-ID: <sashiko-outbox-248447@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/4] mailbox: Add AMD PL Mailbox soft IP controller
+Subject: Re: [PATCH v16 2/2] clk: qcom: Add LPASS VA CSR heartbeat pulse
+ clock
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ben Levinsky" <ben.levinsky@amd.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203175731.661503-3-ben.levinsky@amd.com>
-References: <20261203175731.661503-1-ben.levinsky@amd.com>
- <20261203175731.661503-3-ben.levinsky@amd.com>
+To: "Sarath Ganapathiraju" <sarath.ganapathiraju@oss.qualcomm.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-master-v16-2-f946e4c2686a@oss.qualcomm.com>
+References: <20261203-master-v16-0-f946e4c2686a@oss.qualcomm.com>
+ <20261203-master-v16-2-f946e4c2686a@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 18:55:40 +0000
+Date: Thu, 03 Dec 2026 18:57:53 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,234 +61,184 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] mailbox: lost RX threshold IRQ race in amd_pl_mbox_startup()
-- [Medium] mailbox: partial TX FIFO write before -EBUSY in
-  amd_pl_mbox_send_data()
-- [Medium] mailbox: unbounded RX drain loop in amd_pl_mbox_rx() can hang
-  shutdown
-- [Medium] mailbox: amd_pl_mbox_last_tx_done() returns true during TX
-  shutdown
-- [Medium] mailbox: skipped error register read in
-  amd_pl_mbox_irq_thread()
-- [Low] mailbox: RMW on IRQ_ENABLE preserves stale IRQs in
-  amd_pl_mbox_startup()
-- [Low] mailbox: costly order-4 devm_kzalloc() in amd_pl_mbox_probe()
+- [High] clk: qcom: AB-BA deadlock between prepare_lock and lpass-va-csr
+  runtime PM
+- [Medium] clk: qcom: missing NULL check on match data in
+  lpass_va_csr_probe()
+- [Medium] clk: qcom: unsynchronized hb_enabled race in
+  lpass_va_csr_runtime_resume()
+- [Low] clk: qcom: unguarded regmap debugfs MMIO reads in lpass-va-csr
 --
 
-commit e7914f70a5a1f024d98d1709d7c6139f8397fd34
-Author: Ben Levinsky <ben.levinsky@amd.com>
+commit 6181a29fe3667ab7db1605811f8d478d055d71b8
+Author: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
 
-mailbox: Add AMD PL Mailbox soft IP controller
+clk: qcom: Add LPASS VA CSR heartbeat pulse clock
 
-This commit adds a mailbox controller driver for the AMD Programmable Logic
-Mailbox soft IP, providing polling-based TX and threaded-IRQ RX channels.
+This commit adds the Qualcomm LPASS VA CSR driver that models the
+heartbeat pulse rate generator as a common clock provider, using runtime
+PM and PM clocks to manage the vote clocks and restore register state
+across suspend and resume.
 
-> diff --git a/drivers/mailbox/amd-pl-mailbox.c b/drivers/mailbox/amd-pl-ma=
-ilbox.c
+> diff --git a/drivers/clk/qcom/lpass-va-csr.c b/drivers/clk/qcom/lpass-va-=
+csr.c
 > new file mode 100644
-> index 0000000000000..d1fe0f381dce5
+> index 0000000000000..7c6301311575f
 > --- /dev/null
-> +++ b/drivers/mailbox/amd-pl-mailbox.c
+> +++ b/drivers/clk/qcom/lpass-va-csr.c
+> @@ -0,0 +1,209 @@
 
 [ ... ]
 
-> +	for (offset =3D 0; offset < msg->len; offset +=3D sizeof(u32)) {
-> +		size_t count =3D min(sizeof(u32), msg->len - offset);
-> +		u32 word =3D 0;
+> +static const struct regmap_config lpass_rate_gen_regmap_config =3D {
+> +	.name =3D "lpass_rate_gen",
+> +	.reg_bits =3D 32,
+> +	.val_bits =3D 32,
+> +	.reg_stride =3D 4,
+> +	.max_register =3D LPASS_RATE_GEN_MAX_REG,
+> +};
+
+[Severity: Low]
+Can reading the regmap debugfs registers file trigger unclocked MMIO reads
+while the device is runtime-suspended?
+
+lpass_rate_gen_regmap_config leaves readable_reg and rd_table unset, and
+lpass_va_csr_runtime_suspend() calls pm_clk_suspend() without putting the
+regmap into cache-only mode.  Reading
+/sys/kernel/debug/regmap/<dev>-lpass_rate_gen/registers calls
+regmap_read_debugfs() without resuming runtime PM, issuing raw MMIO readl()
+accesses across 0x0000..0xd010 with the LPASS vote clocks disabled, which
+can cause bus errors, SErrors, or hangs (and even when clocked, reads
+unrelated VA CSR offsets outside the three rate generator registers).
+
+Restricting readable registers with readable_reg or rd_table and toggling
+regcache_cache_only() in runtime suspend and resume would prevent this.
+
+[ ... ]
+
+> +	ret =3D regmap_write(csr->hb.regmap, LPASS_RATE_GEN_COUNTER_0,
+> +			   data->counter_0);
+> +	if (ret)
+> +		goto err_pm_clk_suspend;
 > +
-> +		if (readl(mb->regs + AMD_PL_MBOX_STATUS) &
-> +		    AMD_PL_MBOX_STS_TX_FULL) {
-> +			ret =3D -EBUSY;
-> +			goto unlock;
-> +		}
+> +	ret =3D regmap_write(csr->hb.regmap, LPASS_RATE_GEN_DELAY, data->delay);
+> +	if (ret)
+> +		goto err_pm_clk_suspend;
 > +
-> +		memcpy(&word, &msg->data[offset], count);
-> +		writel(word, mb->regs + AMD_PL_MBOX_WRDATA);
+> +	if (csr->hb_enabled) {
+> +		ret =3D regmap_update_bits(csr->hb.regmap, LPASS_RATE_GEN_CTRL,
+> +					 LPASS_RG_CTRL_EN, LPASS_RG_CTRL_EN);
+> +		if (ret)
+> +			goto err_pm_clk_suspend;
 > +	}
 
 [Severity: Medium]
-Can this loop push partial words into AMD_PL_MBOX_WRDATA before returning
--EBUSY and corrupt the remote message stream?
+Can csr->hb_enabled and the rate generator register restore race with
+atomic clk_enable() or clk_disable() during system resume?
 
-The TX FIFO is not guaranteed to be empty on entry: when a blocking
-mbox_send_message() times out, tx_tick(chan, -ETIME) clears chan->active_req
-and submits the next queued message even if unread words remain in the
-hardware FIFO.
+DEFINE_RUNTIME_DEV_PM_OPS() hooks pm_runtime_force_resume() into regular
+.resume, which runs after device IRQs and secondary CPUs are already
+re-enabled.  If a consumer kept the clock prepared across suspend, an
+atomic clk_disable() can interleave with lpass_va_csr_runtime_resume():
 
-If AMD_PL_MBOX_STS_TX_FULL trips mid-message, msg_submit() keeps the failed
-message at the head of chan->msg_data[], so the retry starts again from
-offset 0 and duplicates the leading words already written to the FIFO.
-Checking AMD_PL_MBOX_STS_TX_THRESHOLD once before the loop ensures the TX
-FIFO is empty before writing any words.
+CPU0                                CPU1 (or <hardirq>)
+lpass_va_csr_runtime_resume()
+  if (csr->hb_enabled)  /* true */
+                                    clk_disable()
+                                      lpass_va_csr_hb_disable()
+                                        clk_disable_regmap()
+                                        csr->hb_enabled =3D false
+  regmap_update_bits(...CTRL_EN)    <-- re-enables disabled clock
+
+This leaves LPASS_RG_CTRL_EN set in hardware while csr->hb_enabled is
+false and the clock framework considers it disabled.  Similarly, a
+concurrent clk_enable() after pm_clk_resume() can set LPASS_RG_CTRL_EN
+before COUNTER_0 and DELAY are restored.
+
+Protecting csr->hb_enabled and the register updates in
+lpass_va_csr_hb_enable(), lpass_va_csr_hb_disable(), and the post-resume
+restore path with a spinlock using spin_lock_irqsave() would close this
+race.
 
 [ ... ]
 
-> +static bool amd_pl_mbox_last_tx_done(struct mbox_chan *chan)
-> +{
-> +	struct amd_pl_mbox *mb =3D chan->con_priv;
-> +	unsigned long flags;
-> +	bool done =3D true;
-> +
-> +	/*
-> +	 * The mailbox core can poll after shutdown() has started, while the
-> +	 * interface clock is being disabled. Do not access registers then.
-> +	 */
-> +	spin_lock_irqsave(&mb->tx_lock, flags);
-> +	if (mb->tx_active)
-> +		/* SIT is zero, so the threshold status means TX FIFO empty. */
-> +		done =3D readl(mb->regs + AMD_PL_MBOX_STATUS) &
-> +		       AMD_PL_MBOX_STS_TX_THRESHOLD;
-> +	spin_unlock_irqrestore(&mb->tx_lock, flags);
-> +
-> +	return done;
-> +}
+> +	data =3D of_device_get_match_data(dev);
 
 [Severity: Medium]
-Should done default to false instead of true when mb->tx_active is cleared
-during TX shutdown?
+Should data be checked for NULL here?
 
-mbox_free_channel() calls amd_pl_mbox_shutdown() before
-mbox_clean_and_put_channel() clears chan->cl and chan->active_req, while
-poll_hrt can still fire:
+If the driver is bound via sysfs driver_override to a non-matching DT
+platform device that has an MMIO resource and a clocks property,
+of_device_get_match_data() returns NULL and lpass_va_csr_runtime_resume()
+dereferences data->counter_0 during pm_runtime_resume_and_get(), causing a
+NULL pointer dereference.
 
-CPU0                                CPU1 (<hardirq>)
-mbox_free_channel()
-  amd_pl_mbox_shutdown()
-    mb->tx_active =3D false
-    writel(TX_RESET, ...)
+[ ... ]
+
+> +	ret =3D devm_pm_runtime_enable(dev);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to enable PM runtime\n");
+> +
+> +	ret =3D pm_runtime_resume_and_get(dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D devm_clk_register_regmap(dev, &csr->hb);
+> +	if (ret)
+> +		goto err_pm_runtime_put;
+> +
+> +	ret =3D devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &csr->hb=
+.hw);
+> +	if (ret)
+> +		goto err_pm_runtime_put;
+> +
+> +	pm_runtime_put_sync(dev);
+
+[Severity: High]
+Does enabling runtime PM before devm_clk_register_regmap() create an ABBA
+deadlock between the clock framework's global prepare_lock and this
+device's runtime PM transitions?
+
+Because runtime PM is enabled when devm_clk_register_regmap() runs, the
+clock core sets core->rpm_enabled =3D true and calls
+pm_runtime_resume_and_get() and pm_runtime_put_sync() while holding
+prepare_lock in clk_core_prepare() and clk_core_unprepare().  At the same
+time, the DT vote clocks attached via of_pm_clk_add_clks()
+(clk_vote_q6dsp_ops) implement only .prepare and .unprepare, so
+pm_clk_resume() and pm_clk_suspend() call clk_prepare_enable() and
+clk_disable_unprepare(), which acquire prepare_lock from inside the
+runtime PM callbacks.
+
+Any runtime PM transition started outside prepare_lock, such as
+pm_runtime_put_sync(dev) here after devm_of_clk_add_hw_provider() has
+published the clock, can deadlock against a concurrent clk_prepare():
+
+CPU0                                CPU1
+----                                ----
+rpm_suspend() [RPM_SUSPENDING]
+                                    lock(&prepare_lock)
+  pm_clk_suspend()
     clk_disable_unprepare()
-                                    txdone_hrtimer()
-                                      amd_pl_mbox_last_tx_done() -> true
-                                      tx_tick(chan, 0)
-  mbox_clean_and_put_channel()
-    chan->cl =3D NULL
-                                        chan->cl->tx_done() <-- NULL deref
+      lock(&prepare_lock)
+                                    rpm_resume() [waits on RPM_SUSPENDING]
 
-Returning true fabricates a successful completion for an aborted transfer
-whose FIFO was just reset, and lets tx_tick() dereference chan->cl outside
-chan->lock while mbox_clean_and_put_channel() clears it.  Returning false
-lets poll_hrt reschedule once and stop cleanly once chan->cl is cleared.
+ *** DEADLOCK ***
 
-[ ... ]
+CPU0: lpass_va_csr_probe() -> pm_runtime_put_sync() ->
+      lpass_va_csr_runtime_suspend() -> pm_clk_suspend() ->
+      clk_disable_unprepare()
+CPU1: clk_prepare() -> clk_core_prepare() -> clk_pm_runtime_get() ->
+      rpm_resume()
 
-> +	writel(AMD_PL_MBOX_CTRL_RX_RESET, mb->regs + AMD_PL_MBOX_CTRL);
-> +	/* Interrupt when the RX FIFO changes from empty to nonempty. */
-> +	writel(0, mb->regs + AMD_PL_MBOX_RECV_THRESHOLD);
-> +	writel(AMD_PL_MBOX_IRQ_RX_THRESHOLD | AMD_PL_MBOX_IRQ_ERROR,
-> +	       mb->regs + AMD_PL_MBOX_IRQ_STATUS);
+Once this hits, both threads hang permanently along with all clock
+prepare, unprepare, set_rate, and registration operations kernel-wide.
 
-[Severity: Medium]
-Can clearing AMD_PL_MBOX_IRQ_STATUS after AMD_PL_MBOX_CTRL_RX_RESET lose the
-first RX threshold interrupt and wedge RX delivery?
-
-Because AMD_PL_MBOX_IRQ_RX_THRESHOLD latches only when RX FIFO occupancy
-transitions from empty to nonempty, a word arriving in the window between
-the reset and the status clear leaves the FIFO nonempty with its interrupt
-cleared:
-
-CPU0                                Remote peer
-amd_pl_mbox_startup()
-  writel(RX_RESET, CTRL)
-                                    writes word to RX FIFO (0 -> 1)
-                                      RX_THRESHOLD latches
-  writel(0, RECV_THRESHOLD)
-  writel(RX_THRESHOLD, IRQ_STATUS)  <-- clears latched IRQ
-  enable_irq(mb->irq)
-
-Subsequent writes never produce another empty-to-nonempty transition, so RX
-stays stuck until the channel is restarted.  Programming
-AMD_PL_MBOX_RECV_THRESHOLD and clearing AMD_PL_MBOX_IRQ_STATUS before
-AMD_PL_MBOX_CTRL_RX_RESET (or draining after enabling interrupts) avoids
-losing the edge.
-
-> +	irq_enable =3D readl(mb->regs + AMD_PL_MBOX_IRQ_ENABLE);
-> +	irq_enable |=3D AMD_PL_MBOX_IRQ_RX_THRESHOLD | AMD_PL_MBOX_IRQ_ERROR;
-> +	writel(irq_enable, mb->regs + AMD_PL_MBOX_IRQ_ENABLE);
-> +	enable_irq(mb->irq);
-
-[Severity: Low]
-Can this read-modify-write preserve stale bits in AMD_PL_MBOX_IRQ_ENABLE?
-
-Neither probe, startup, nor shutdown initializes AMD_PL_MBOX_IRQ_ENABLE to a
-known value, and amd_pl_mbox_shutdown() only masks out the RX and error bit=
-s.
-If firmware or a prior kexec kernel leaves another bit set (such as the send
-threshold interrupt), amd_pl_mbox_irq_thread() will wake up spuriously on TX
-empty events and the bit will remain enabled after shutdown.  Writing
-AMD_PL_MBOX_IRQ_RX_THRESHOLD | AMD_PL_MBOX_IRQ_ERROR directly in startup and
-0 in shutdown ensures a deterministic mask.
-
-[ ... ]
-
-> +	do {
-> +		for (words =3D 0; words < mb->fifo_len; words++) {
-> +			if (readl(mb->regs + AMD_PL_MBOX_STATUS) &
-> +			    AMD_PL_MBOX_STS_RX_EMPTY)
-> +				break;
-> +
-> +			rx_words[words] =3D readl(mb->regs + AMD_PL_MBOX_RDDATA);
-> +		}
-> +
-> +		if (!words)
-> +			break;
-> +
-> +		mb->rx_msg->len =3D words * sizeof(u32);
-> +		mbox_chan_received_data(&mb->chans[AMD_PL_MBOX_CHAN_RX],
-> +					mb->rx_msg);
-> +	} while (words =3D=3D mb->fifo_len);
-
-[Severity: Medium]
-Can this unbounded loop in amd_pl_mbox_rx() monopolize the CPU and hang
-amd_pl_mbox_shutdown()?
-
-amd_pl_mbox_irq_thread() runs at SCHED_FIFO priority with IRQF_ONESHOT.  If
-a remote peer refills the FIFO faster than it is drained (or a PL fault rea=
-ds
-AMD_PL_MBOX_STATUS as 0), words =3D=3D mb->fifo_len stays true indefinitely,
-starving normal tasks and blocking disable_irq() in amd_pl_mbox_shutdown()
-forever.  Checking an rx_active flag cleared before disable_irq() and
-bounding drain iterations allows shutdown to complete cleanly.
-
-[ ... ]
-
-> +	if (pending_intr & AMD_PL_MBOX_IRQ_ERROR)
-> +		dev_warn_ratelimited(mb->controller.dev,
-> +				     "mailbox FIFO error: %#x\n",
-> +				     readl(mb->regs + AMD_PL_MBOX_ERROR));
-
-[Severity: Medium]
-Will readl(mb->regs + AMD_PL_MBOX_ERROR) be skipped when
-dev_warn_ratelimited() suppresses the message or when CONFIG_PRINTK=3Dn?
-
-dev_warn_ratelimited() only evaluates its variadic arguments when
-__ratelimit() returns true, which skips the MMIO read and leaves sticky
-clear-on-read error bits uncleared in hardware.  Reading AMD_PL_MBOX_ERROR
-into a local variable before logging avoids this, and reading it once in
-amd_pl_mbox_startup() clears any pre-existing error bits before enabling the
-error interrupt.
-
-[ ... ]
-
-> +	mb->rx_msg =3D devm_kzalloc(dev, struct_size(mb->rx_msg, data,
-> +						   mb->fifo_len * sizeof(u32)),
-> +				  GFP_KERNEL);
-
-[Severity: Low]
-Can this devm_kzalloc() exceed PAGE_ALLOC_COSTLY_ORDER at the maximum FIFO
-depth?
-
-At AMD_PL_MBOX_FIFO_LEN_MAX (8192 words), struct_size() is 32776 bytes on
-64-bit systems plus struct devres overhead, forcing an order-4 (64 KiB)
-physically contiguous allocation.  On fragmented systems such as dynamically
-loaded FPGA overlays, this risks compaction stalls or -ENOMEM probe failures
-and wastes nearly 32 KiB per instance.  Since mb->rx_msg is not used for DM=
-A,
-kvzalloc() paired with devm_add_action_or_reset() to call kvfree() avoids t=
-he
-high-order contiguous allocation.
+Registering the clock with core->rpm_enabled =3D true also causes
+clk_summary, clk_dump, and clk_disable_unused to perform unnecessary
+synchronous ADSP GPR IPC wakeups and register writes on this device.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203175731.6615=
-03-1-ben.levinsky@amd.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-master-v16=
+-0-f946e4c2686a@oss.qualcomm.com?part=3D2
