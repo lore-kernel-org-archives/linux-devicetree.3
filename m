@@ -1,111 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306866;
-	b=M9GSOPzLxamq+48FrOr8ELv52FqJ5kD1FSu4sWbBi0rpW8pYb7SnMED/xbeI9iAtOFtF
-	 kf1N6TJVPnqXtzJkAtAr0dVbIZoE3u2jwhiStwAn+kqAi9LnnfvXptNRyBglShzstHCT5
-	 XCx5TFYh6RmXPmz45QKMRP2bntFX/KqM9bmS2Lv5/GbgbbcsARagSnOnwCskSYN1Y0n8b
-	 ziwE32wiZj2af5m/CqjtueIWwbHy31gSsiHdw8yKsRrXnDO8KpufFJ/q0teGYGavsvIUH
-	 Fuv6/RrEl2/8qWRBkxMY/z/WLjDJd0N6QL0YzUx80s1WHgPaPiLxpQ/4AKm1zWaG+5Q==
+	t=1796306992;
+	b=hPHNZmgcBkHB1e5PlP9yHfe1Lr7p/Uq35P8qopeLz7XPD+UWU4Mu1rtDZTlEG7Q+gwma
+	 k9Gc+IzzalT/TWUc0ZAA+jLwLTdwHX+em26fUOMJzbOKNcHp1FD49D29EIrovEC7QJG28
+	 L2/Vm7II13t+7UKAlwtII8TLiA0811qoTtw6raDWyRACbswHPeVKFVQknhhctyDI2ZX6S
+	 jtBjXCe+zRlUyCUFjq7DcrK8GBb2PWY+Q3jjW0SmIJHFg4/f1ItP6l5gb+3Ii2yXsFVMx
+	 3lff4psgqU9h5RFxGGQT2ID/y50kUUbug4xVBOhHNi+Sib9wkrj/dgPY8f7qhRlSSEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306866;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=g4XdcG5kslrVK+CEOlcdtdNx5Tf3OioM1XD0TJd2v/Y=;
-	b=SKZeoeLqhs9RrXZ/BvoEVIBF8ndKnE2Jwa5VCsp2Aa3qlg/t8xPnHMw3+Ia7J+A75LuZ
-	 aZ1WSaAfBLU2gLucOPBnjOppgIJLqcuVvNG9nXOUrTlmnQIJETCijxJWroJjC506c+qkP
-	 OrpZQ3EpvdXcJ3DpVwlu/Wwp9MvZZrnCArFXQhE/hRTkeKNTxZzoV8C2gYy9UgudxtD+L
-	 XhrS1E1nMd3MptiFPc5RrbXmdVCjJAmYos72z1Sf5hJTwqhn4oMuWX4M4VdPlahPUk3NG
-	 +gnUTrcy1+e9oRVv1b1rHFEYtACuH27LuVCdFAs3WZtkiA1W/SU5hrf3fyC5O0FuOoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306992;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=OwQJsxDKeVpGP87t5wLYd+HK/hwyh2uc76AECyd9F54=;
+	b=mBAZ9VrGwvgS+EIIeSi5cEcA4R3hx8WztIiHrCspzJdugDvWWXdWEDzQsc8cexfp/s+z
+	 lkS3DLSTyQshZTZyJ21s08FQdb2gQJsZ9RsbZO3p1CSXUxH/qfgIdA7spcXyLw9uHd1F8
+	 yuFY6evU24m0c3gUFnDp2mdpudpUhejl+SjfCC8inpeOEaJYAVn69vK1EfUz17MikS+fm
+	 G7ftl6dlHTBk4GnfPv7I1s7+PQ6qCnFBKSa4MDu4GG0PNQcNURS851GjYnQ2w1jSo2y9B
+	 ZFQsmaO0SSCSJm4TQTohD8Mj8y9/yDMfnQUDS6QJue/HdLhwoBSr5j276Ut/CaalAxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="QYy/0wGL";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TvuvRNI2;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSCKnFux;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CAC7606A335
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 14:07:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CAC7606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93624606A32C;
+	Thu,  3 Dec 2026 14:09:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QYy/0wGL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TvuvRNI2
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3DmNlM4187718
-	for <devicetree@vger.kernel.org>; Thu, 3 Dec 2026 14:07:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	g4XdcG5kslrVK+CEOlcdtdNx5Tf3OioM1XD0TJd2v/Y=; b=QYy/0wGLhDBfVmQQ
-	7KuMWVTv4PvVFBH6RW4SdTT9vcQQq7t/359ev5dHVq0AvX4Q6A6/7leLjwaC8b2P
-	REaRoXvZh6hKw+qH4XwvwNOYivBHIxkab3nAnHJN2cikpq+W54vGYSWVO3lteK1b
-	wiT4fZX1SSnO3v5tXAZqckFVPZHfwpbVR8ospupvHXgFrvbYcRSeHFA4Qu8yyaf3
-	8GnsbFEae39D0aac6liLreatteXwCFiRQ9Y2uPjH5cD7BBuWPmhWTH4Zyvl1/fTW
-	wFnLqetuTsyvwxcNEAZtC/oPXF3/dKcSmjeKd5uOEH6niHULGPIVxIuCB7/hn3Vj
-	9dy9Zg==
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb5q5s6bb-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 14:07:45 +0000 (GMT)
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-57170a16806so2447174b6e.2
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 06:07:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796306864; x=1796911664; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=g4XdcG5kslrVK+CEOlcdtdNx5Tf3OioM1XD0TJd2v/Y=;
-        b=TvuvRNI2vW0LdikhZnn/rXxfQ8v3sTGvuiVWK4PV39oJb54i6HnqhgMf/mN7gOwYVE
-         yQ7cGmL34z5iDWYddTROP2qdOesv2tAbFlNuIL1o9QQp3p1DNSXo13rHPa94wfiawWT3
-         ZJDqnXobs24+8jCy8/+uZi0vkPlEn13mqrg8Z/3l/dxffYhgm35LOnMc98Pm/7rO1N6G
-         u2aB8lsjiRi/W/+xqiadDFgLa0011pv12Bhpz6AkbdV67Ux7UZwik7XEY0ME96FWoVE8
-         +nkfud0zQnBcidLdQLmAcNbZnb4Cc6bQxo5Bg2BPE905WaFqYVJz23UPi4GPGTELOEDy
-         ziQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796306864; x=1796911664;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=g4XdcG5kslrVK+CEOlcdtdNx5Tf3OioM1XD0TJd2v/Y=;
-        b=LgsMeQVY630/nQlaROszjnCfg5o4J49XZyTgEi2A7OO4Z45RoefI/y+S7PdtdFTreD
-         h/oih6D4t28SU0RSndMNPQssBbXqI3VZS+wUqQOjMXNEIWQ7ihKkV8/0fA/g+N/FUfB5
-         L0f3Hl9hf4AjwvioRUGqotK3dtajBe8fPcTfpod0f+vQzCSdSlwNk9Nzp2+y94okX7Yb
-         KyQFgB0CV1eV8QHumHJWxqEJBIXUoMQ42uDlNaBqAFP1i7MSVgRUpk0eKvNMXYMgifMh
-         VPgFvYjWluRVjWPWxadW4wmFc8ns18fKYKTq4ZWE+KmqGtEGVnhPFX2/DSje6V3urm0s
-         65kw==
-X-Forwarded-Encrypted: i=1; AL+hErHk6PNY+2mqUUvn5CKJk0MKIReIpVCxkpt+ONEmafvHgayAguarUTpbp5BABlKkLyux4y0X7AI1SCyl@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Rs0yXO1BIRaL+983rsP24oKB5rMVLZypxsoJmFsShaAmNopN3
-	FZAcUG2hD9qfTu2dagH7nK2LGBFF8nqoweRyDMIBGizJyA+uczyVKx0qYWvczZ/HV9VswNtyE8X
-	xeuzaPldP9jTf8R2dgYtJyGXqoBEnFZ9cMf7H8p0BAdhQI2BgOTmhH6QqyzW+Js4P
-X-Gm-Gg: AZFdTZdsQZ9VN9wpdC5bbG4amJ4CSFY77MRuqz40009EyxePbwO2YJwjvHdK5/gMW/Z
-	ZNKEqt4qquQq7LgKusdC1GHUaiVj1Z+571NvO8/F+1SafBDYaAeVdUKPch9N6X7WCLBMe3jYjWL
-	m1gCQfKyKkiLrsgUmyCQtI+cXaARLcV8Wa2SYdAn504jojB/zd9NKl7zWoHzYnVrZE+K/nfkxfd
-	FfpCj+xa1evBD+OYpygSmS4F8+H5+pOuidJLG3LcElYFBb3G1Ih/Foe7Su7XVKhpSVM5f3PjoAp
-	+60h5YmNk37gQhYXLRjlt4els4ZkpsZoMc4+ZW5koSD4kCi/771rDvW+D2N7FDth8rCoex/c3z9
-	IEBpHNZtmuj9uWps0UbuU2o9UCQPSYaKuHvbFIkvoHK7pIP3LDVyAp94JScNjRIwSudyPeQ==
-X-Received: by 2002:a05:6808:124a:b0:574:6f37:6720 with SMTP id 5614622812f47-57f0d13ea57mr2257642b6e.2.1796306864067;
-        Thu, 03 Dec 2026 06:07:44 -0800 (PST)
-X-Received: by 2002:a05:6808:124a:b0:574:6f37:6720 with SMTP id 5614622812f47-57f0d13ea57mr2257560b6e.2.1796306863395;
-        Thu, 03 Dec 2026 06:07:43 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd0776edsm10994312e87.73.2026.12.03.06.07.41
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 06:07:42 -0800 (PST)
-Message-ID: <a126e3f7-c9b6-4162-818b-57d065cf18c5@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 15:07:40 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSCKnFux
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEF901F00893;
+	Thu,  3 Dec 2026 14:09:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796306992;
+	bh=OwQJsxDKeVpGP87t5wLYd+HK/hwyh2uc76AECyd9F54=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GSCKnFuxdPPgUeGq5cBDW3ig+k1det/BcsT93e9VLbZ1AIgznUInDzHIo+TDEDEhT
+	 Pva2GTQYnngTeu37jm9gVwoZ/pDvIhws+h/ZVrTwq3jmTkUnwpvxIgnIcrLLlBeIEB
+	 SKGgR+UQ9ekka59pCyG6jiKmxJoXH1J09kQAGqvur+JVnhRAdZAodPnVOS06BjrxTs
+	 9w7C9fVBSBOuhy/RHyW8N2s642x2VVjDypRTeNpea68px6L2v0VtLrxfdd5vxs+G3C
+	 2ls+7Fgrmw15B9dB0WUAex5aPv0yjg7MvfAmKP3bVZtl7/lA9iRil4KtfK3fm2qLDJ
+	 emRe8gF6C/4nw==
+Message-ID: <sashiko-outbox-247917@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 18/22] ACPI: APEI: GHES: move CXL CPER helpers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ahmed Tiba" <ahmed.tiba@arm.com>
+Cc: linux-cxl@vger.kernel.org, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-18-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+ <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-18-157aac88560b@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 14:09:51 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,60 +59,66 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 03/11] arm64: dts: qcom: ipq5210: Introduce RDP504 NAND
- variant DT file
-To: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261112-08-dts-v9-0-c34de4f78fbb@oss.qualcomm.com>
- <20261112-08-dts-v9-3-c34de4f78fbb@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261112-08-dts-v9-3-c34de4f78fbb@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: qMVnoM4daQ-EHZPTsrKeYiCGmCJw65LI
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1NiBTYWx0ZWRfX6iQdaKep1pRU
- qLnuqeix3pY+iXekXRyMl1Ybk6s4KzM+1dEKg3HLSakC5iTOBqYXRxPnzCfNUl9FokuXnY6/7U0
- Z6XoBvrcP3rUQbn+H7YTJseTsA0xi3xRGXNHAMZZI9gUY6eXRFFWftIJnagPvs1D3gFCGHAD3I5
- INFLmCTqqYbZfQfzO+py16jq5a/skobXT9AcOZ1Z4II4QzCPJPXvY/f7PzL8K6VedyuYiF+YOTD
- rb1ImroqIWvhH1bBvsRgvkY7+il+fJP+dTdqnDvh0ybTkL8XzYLt51bKcNvSTW8D/aq/zpr8Lkr
- AqoPpJegLBvO3j/zZyeHkcP0sZSL37fz7sZg1Z/LcoQMFyYFTtmltxeufeukpGKZvo8rG1MZsXJ
- NM58SvX8z7xldt1V5jC6O9hfudIA5xmGymcDGdyEjBUucR1AVKXjqTxdCb+y3yXu9dVz3EQW6mr
- CNRPM7owv+GpA11EwCg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1NiBTYWx0ZWRfX/uwsmiedcyZ0
- vw7HdBwvlMvMxBwPycJkK/uVhiRj4An25X79F9mbUUalCzWccPv0GmuSPyCjGa6OquoIDz5gCRO
- d33+FOcoUjV4O5GgPkRi+SNuHflqyQI=
-X-Proofpoint-ORIG-GUID: qMVnoM4daQ-EHZPTsrKeYiCGmCJw65LI
-X-Authority-Analysis: v=2.4 cv=Sa5i5fRu c=1 sm=1 tr=0 ts=6b1177b1 cx=c_pps
- a=yymyAM/LQ7lj/HqAiIiKTw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=W3Df5E5sNX8DKAjKbO4A:9 a=QEXdDO2ut3YA:10
- a=efpaJB4zofY2dbm2aIRb:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-03_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 bulkscore=0 adultscore=0 spamscore=0 priorityscore=1501
- impostorscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030056
 
-On 11/12/26 5:36 AM, Varadarajan Narayanan wrote:
-> Add a DT file for the RDP504 NAND variant and include it in the Makefile.
-> Enable QPIC NAND for the variant, and enable quad mode for it.
-> 
-> Signed-off-by: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
-> ---
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ACPI: APEI: unguarded CXL CPER prototypes in ghes_cper.h clash
+  with stubs
+--
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+commit 7f26db16ae349390400f7c6a5b9688f77039a001
+Author: Ahmed Tiba <ahmed.tiba@arm.com>
 
-Konrad
+ACPI: APEI: GHES: move CXL CPER helpers
+
+This commit moves the CXL CPER protocol error and event helpers from
+ghes.c into ghes_cper.c and adds their prototypes to
+include/acpi/ghes_cper.h.
+
+> diff --git a/include/acpi/ghes_cper.h b/include/acpi/ghes_cper.h
+> index 38f8e0782b9eb..5821eca46d63d 100644
+> --- a/include/acpi/ghes_cper.h
+> +++ b/include/acpi/ghes_cper.h
+> @@ -20,6 +20,7 @@
+> =20
+>  #include <acpi/ghes.h>
+>  #include <asm/fixmap.h>
+> +#include <cxl/event.h>
+> =20
+>  #define GHES_PFX	"GHES: "
+> =20
+> @@ -106,5 +107,15 @@ void ghes_estatus_cache_add(struct acpi_hest_generic=
+ *generic,
+>  			    struct acpi_hest_generic_status *estatus);
+>  void ghes_defer_non_standard_event(struct acpi_hest_generic_data *gdata,
+>  				   int sev);
+> +void cxl_cper_post_prot_err(struct cxl_cper_sec_prot_err *prot_err,
+> +			    int severity, u32 len);
+> +void cxl_cper_register_prot_err_work(struct work_struct *work);
+> +void cxl_cper_unregister_prot_err_work(void);
+> +int cxl_cper_prot_err_kfifo_get(struct cxl_cper_prot_err_work_data *wd);
+> +void cxl_cper_post_event(enum cxl_event_type event_type,
+> +			 struct cxl_cper_event_rec *rec, u32 len);
+> +int cxl_cper_register_work(struct work_struct *work);
+> +void cxl_cper_unregister_work(struct work_struct *work);
+> +int cxl_cper_kfifo_get(struct cxl_cper_work_data *wd);
+> =20
+>  #endif /* ACPI_APEI_GHES_CPER_H */
+
+[Severity: Low]
+Do the six cxl_cper_*_work() and cxl_cper_*_kfifo_get() prototypes
+conflict with the static inline stubs in include/cxl/event.h?
+
+include/cxl/event.h already declares these six functions when
+CONFIG_ACPI_APEI_GHES is enabled (or CONFIG_GHES_CPER_HELPERS after
+commit "ACPI: APEI: introduce GHES CPER helper configuration") and
+defines static inline stubs otherwise.
+
+When that option is disabled, including include/acpi/ghes_cper.h pulls
+in those stubs and redeclares them without static, failing the build.
+When enabled, they are redundant and can be dropped, keeping only
+cxl_cper_post_prot_err() and cxl_cper_post_event().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-topics-ahm=
+tib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com?part=3D18
