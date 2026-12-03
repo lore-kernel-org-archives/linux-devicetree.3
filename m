@@ -1,68 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300019;
-	b=NdA6mqGGtyGXgBMQvrX/s7vATjtG+Xuui5xZJYV+c/h69V//cmTVBmxsIvy3tlnibqOu
-	 JbfGJgLn8xCMXe0jXikhfJyFW1m3xvftN3ER6sURd9BtlAoQJvVcB9kvCgEZ3FgcuubT8
-	 r4tFbKvDp4EKzW8UepUrV09UTRc2MMtqw3bX+sqCH1/Y7Jin+ta5HREvCQ/6qnHFcG/7c
-	 j4L1AkoG8oW5Y8H8T26FDch9ric6hKnIMONWOF06Z8yCBLXCF6+bliQk6FV2wiMGSA91i
-	 llB9L86r1fUza5RjMkXsJknBmnd9o8lYZVWKe6GzsFbt9vEv6+Wk/H/IsPvYCvs+zkg==
+	t=1796300208;
+	b=IM7fXe+BmXEfRC29NLRoBLPlWVkVeUy3cD3arFKc6s74UA0kLQGy9mLr/x/OEyd5dp99
+	 hvSttzRUCcnRi8zPaodN1i2Z55Z8BicCANOsQ0oWn+O9O17+uSQvuc7a8SaByZnNRRmfZ
+	 ejsRTV7Umsjx0j/5GPdeKId4ttxFC5AwyjNlh1CAerB9Ne4xPpQeoZ++mjGFULpft5hIE
+	 HLmlKpIndeDDNx3AXq9k5VUdVHObM0hEXMKl0Wtw62QmCLGNf1HGy2ebx4MYb4mFJNmKZ
+	 YKjUpoF9buSVY5xyrROmVyoGEAHyPctfsu1O+iSkV3VnmH1foae3PhW02Pa3itEj1qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300019;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ajzHNE2APO5UqPcPfiGHZZP7gPHYRH78AQh9PefCK8U=;
-	b=jj2nPBh+UwVnc2lr7nQ/5Dl61O6m7Q4MpJfZRW/Rdjngxa6WUNHVlxgIk5gXtIDKKHsH
-	 Y1aVhReflTOlGCbngZUclg6I0HkxXiYRBM1EwnUMUyreEgtBHBFdhoZtF1U7+GtA3/NR9
-	 bgOgHzIGl5xj6awaKUh0d5Mg2z0wVYF3LMEzitloFAcyJJGeHosfWgl7wQWYfj1BO8XGr
-	 BtS/kbWGs3dx9PJV1ZlQyZb7TXKhOIOa5hy1SdXxRlFTwGwLb1hO9PAOlnRye2K1cg7Vy
-	 fvWomOCPIL5ZC9DGkP4smUENY24SYMizc+awUIuY3Z1QoK2HGjXFvTtuBVDRjLJrjDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300208;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=cRwhmmEiS5uy9kcraoeUCcWicIx/rQNZJgUfgKr6YSA=;
+	b=PwbJhlN1Ppvrqg48ErxtXadXHrxtSusUCUCP+2/WNflWCC5eynpun4tCwx78bm1wRdO+
+	 4U3iXqp6prTUhLa+a+L1UtPkNt07GUba0gHBjdIqQ+QAp0MaDxnFS2rdpiDp4aDNQTNNg
+	 0pvi8ihBe7ZcOfNAzDszJO4bVVFihQBwAuQ7bAA3YRfUgBtNi9jO4Plht8ADN59kXfunI
+	 xu+BUxOuJKjS2YQGTdgNJm+xrMDvZn/tJKUB0QanNu7Fb3YCJXjDInl/Oer4JXZQJdj9d
+	 Ba59Jr9HNMAgbgHL7w2GbI8pUeH8YLrDsr+VYHm7g8TXaWZTJoILTmx7SGMUML3lk5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=kzsFeVWS;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U+9LWGkQ;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42317606BCE5
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 12:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42317606BCE5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9801D606A689;
+	Thu,  3 Dec 2026 12:16:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9801D606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=kzsFeVWS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=ajzH
-	NE2APO5UqPcPfiGHZZP7gPHYRH78AQh9PefCK8U=; b=kzsFeVWSHjB2/rxTjRRI
-	kXSaoUHLRqlKFg3PSZgcl14+z/06nLsIkK5D2GETQhJjZE1xvHpcDJ9+y7vPF1Kv
-	DxEyrE8oqw1WwhV88nxRmemF5h6uEnE8e9Nurfg5guV8swzsKGcqq6gg/EOROWxp
-	TCGhE0t0f0JEL7lXPqRVEbUe6nlmkbDvELfUB+y/gGAVP0kn5ipkflqTm2tzPXbc
-	gcj7s0HEMqIfD0q5snxuDdy/wW8z5X0wju4r+x0UeIP7wKijZyKWr6AAIip4T38S
-	DpOG2mzd58QtNGhnveyMxMOA7g3IRAxndXT0BCnZhcblCKkl8VC5IB4nhP1DtaFj
-	Mw==
-Received: (qmail 273731 invoked from network); 3 Dec 2026 13:13:33 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 3 Dec 2026 13:13:33 +0100
-X-UD-Smtp-Session: l3s3148p1@U6QwsLlhO4ZUhszu
-Date: Thu, 3 Dec 2026 13:13:31 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: linux-renesas-soc@vger.kernel.org,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U+9LWGkQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796300208; x=1827836208;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=cRwhmmEiS5uy9kcraoeUCcWicIx/rQNZJgUfgKr6YSA=;
+  b=U+9LWGkQdLeKkwiDdOKPlwrtP0VM2PzrPV1HCs9TZbbn9FeVttAKl9wl
+   dZOKCcELxyDb6xiqIFCAC9JKtNa20Mq/IUNWKPYTHZ7i9NO7ZGebHsu+/
+   5jchqJpy2iR0RH5jjSGTt4n3T5pDFtW4wV3FRAJMhs70QC9dmOpxR0fCZ
+   soFWid6osGVs9ih/mkxCF8EifTze7nTFDnTimvT0mxztYhondV1TFpXdu
+   dLcj71NCF/ewi7BsI1dTYJZ0EnlKKX/PdsmBbgbT9+k6m7NIBkAJn7oyL
+   7pW/GmHCXiXKtm7q3UWkzWum+DQKnpRqpEAeWYY95HYvtb+NRIvUR/bas
+   g==;
+X-CSE-ConnectionGUID: 5LytJDHFTg6LHgU1krefTQ==
+X-CSE-MsgGUID: DsV1x8PXSNWFNCfmHrwgSA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5336952"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5336952"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:16:48 -0800
+X-CSE-ConnectionGUID: kYr/TT21R4uas+4ZktdXnA==
+X-CSE-MsgGUID: rwha28GaTdS9fJO4Wh1ALg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13620295"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:16:44 -0800
+Date: Thu, 3 Dec 2026 14:16:41 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-i3c@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: i3c: renesas,i3c: add R-Car Gen5 support
-Message-ID: <axFc6yjgw9IR9ehe@shikoro>
-References: <20261201095257.4446-4-wsa+renesas@sang-engineering.com>
- <20261201095257.4446-5-wsa+renesas@sang-engineering.com>
- <aw84UZfBtDJ1j15E@lizhi-Precision-Tower-5810>
+	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	linux@analog.com
+Subject: Re: [PATCH 03/16] iio: frequency: ad9523: fix the M2 divider
+ selection
+Message-ID: <axFdqUHLsMNY6IAo@ashevche-desk.local>
+References: <20261130-iio-ad9523-fw-v1-0-9aee15b7a7a2@analog.com>
+ <20261130-iio-ad9523-fw-v1-3-9aee15b7a7a2@analog.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,25 +87,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <aw84UZfBtDJ1j15E@lizhi-Precision-Tower-5810>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261130-iio-ad9523-fw-v1-3-9aee15b7a7a2@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-
-> > +      - items:
-> > +          - enum:
-> > +              - renesas,r8a78000-i3c # R-Car X5H
-> > +          - const: renesas,rcar-gen5-i3c
+On Mon, Nov 30, 2026 at 05:37:01PM +0000, Nuno Sá wrote:
+> For channels 4 to 9, the M2 divider is used if it looks closer to the
+> requested frequency than M1. However, the comparison is done on the
+> largest multiple of the requested frequency below each source, which
+> does not tell how close the resulting output is. For example, with a
+> 3000 MHz VCO, M1 = 3 and M2 = 4, asking for 500 MHz selects M2 and gives
+> 750 MHz, while asking for 375 MHz selects M1 and gives 500 MHz.
 > 
-> not sure why need this fallback? if new soc coming, should fallback to
-> renesas,r8a78000-i3c
+> Compare the output frequencies each source actually gives instead, and
+> only use M2 if it gets closer to the requested frequency.
 
-We tried this ages ago and concluded that family-compatibles match our
-chips best. See, e.g.:
+...
 
-Documentation/devicetree/bindings/i2c/renesas,rcar-i2c.yaml
-Documentation/devicetree/bindings/mmc/renesas,sdhi.yaml
-Documentation/devicetree/bindings/spi/renesas,sh-msiof.yaml
+> +static unsigned long ad9523_chan_freq(struct ad9523_state *st, unsigned int src,
+> +				      unsigned long freq)
+> +{
+> +	return st->vco_out_freq[src] /
+> +	       clamp(st->vco_out_freq[src] / freq, 1, 1024);
 
-I could list many more...
+Better to have a temporary variable for clamped value.
+
+Also are 1 and 1024 because of the width of bit field? Maybe BIT(0), BIT(10)?
+
+> +}
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
