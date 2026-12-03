@@ -1,113 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288643;
-	b=LGjYXvvuiWpSqbnnKhZL7QZcrxmF0yOkk5EZr3Oj94hEss8m4ENKHUez7gac0V7UCOl1
-	 1ti9k17NT/uFz217rllmLhgfdqrpIZC0j4JfdHdSv+rsFYqs8afFybFPHeyuR3lwxaxVv
-	 y9ducx0EYYGRHWz3IB3hDGIhPXd3/ff+fECg6c+1qPUy1/yggrjxwHRqIdr4WTlb6Z1MS
-	 LP8QleuqV52uP20zTI+CjlY7+YCpI7DDMrz8Akoqj/q7Y3Bmp/2hLhNyGXkbO6JIxXJF9
-	 lmPJFhn4327qOOSgGRRKjoYpHt0491/rPxTr17PAD7BjQkkjafOl+Jnh8t1dcc/cn+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288643;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=KxNHsJ9KDzjNRzbzQdJLodO+orXDZ1yOkzqGcTxsYbg=;
-	b=PXD6DgDw574PaN+BMpU0OGLeA0EtB+i9f0YwFTC4u+Jj+goIObJUBX2TSCnSPN9mSvLD
-	 yd7vGEQ9wN1TC5dK2jgQsX5hj8XpqnxUyxGVh/Qr/DiqV9pHqVrHbcO8cyBzPuJaAuHDH
-	 lgHvg61nlRcUjKF7QCQWfAsnBK5kWw4naoIyx3h2gGxbrYgUMM4lYc6lUZkhZJ7iieOGJ
-	 AeQnoqLyM1qVwGossLLXNIgErbDVJ3HBTwZmMnePDgwVNSIc+HShChGnEpoT3NbyzL6r3
-	 nXy3YFs1TCO8hNOlgrP2IqP7xTNE/oQmXd/pv3hiM3gnYutxvSwaujXaa0LI24CtsxQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oqv4wONm;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hcAtnxt3;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796288659;
+	b=41MRdqEtTvrrcdjdp9NPZqwMKB7RRVnnjpUbSL0PA+tZjmZw0XtJjFhNe5ZWbuNZxktR
+	 gav3MG+isQU+VGlysiTKX47/SSiV3V5MFLPBz1Ua/pu3NEg8o7RS1cr5H9KoR6iHxuYPT
+	 Nlbf57F4Wf9WpaevFDCb3TerIu7rR1lxVCb9943g83XCQ9DSLM+b3B9MaR0Kk6kHpo9A4
+	 H/SrwyOJkyYcPT7u8skzqnweFR7Zw8WqvGBZUo1nJorl5fljltSq/VfmhoIxA8ybJZr6y
+	 YnqHSiKf2m1zmfm1nrzUg/0wYa0n6Bz7N+DT0ch9EiUfjtOIJZufqn860O+0lmvUH7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288659;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0vjKiOOzCQaAeaTAhL8OYytDUZ/zGB36SW85G2eUoK8=;
+	b=yEeAUN0FOwkiV/BWMtI37HK8Gh1ioyZqhPOl8g90XEqClHKbPC6ofyeb1rNmfESwkIal
+	 WcZVVCmplwp952+syaAP0vSGp+mc2QIPdmhrowjoBo7Osr6Js1H69Qb9BkqsouMuD4euA
+	 GwbIMNF6Fp5qdGLa6MyijCDHhiQd69enAcTdx9TAIcmQ2ktJSUOeF0m+EK2oCGHWqjsOJ
+	 7vT09DrbaP0lPgfiQAID9e6iyUeNLwqQGC/vE4/ytBp6pkZVQatc40s1U/wBD4ELYrbs1
+	 3n5OwRxkw5V+Igtv/U3DZcM2cdnukUvSMMab6FgBTXn/ZeCTkFURbFUgoeuFggPA9wg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YikSjoLh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 036E9606A322;
+	Thu,  3 Dec 2026 09:04:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YikSjoLh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796288658;
+	b=vNsYYRFZ9qKBFCY2lOTSkmNtzWdcK+pUGUis/n70JL7vmKkVt+ogXTo5oXKGZBkf6mjl
+	 Pkt5spJpGgYztagXt/vsohL/TbmF0fdHo1Q4yp90s2200WU8Nr8ZZwSgaWHekf5nRynN2
+	 UGqtH+70yi+b6lg6QpnUGOBXUuhgDaN2xpXpyol+U1UorqRAD7A+nQ0i51sWqERb1pPAn
+	 fKrz8jhbdRlMc0rCf4Fovm+mLNEtGgX4QG4rmtmas+bHNyB2cHxxN3jSHWIfofbqcAK1Y
+	 FhZUpmIc9aW8S//r7rXuUPxidFiS1IzrBuQ8MR+Dp0QQ0UdegP1/mFFTmZMvPFCy6EA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796288658;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0vjKiOOzCQaAeaTAhL8OYytDUZ/zGB36SW85G2eUoK8=;
+	b=CsnHccj+GHP9W7Bt3aIIhY8oy8y5ASw8iWjVhbQE0GSalicLGejTQdeO9enKRqhNRiBX
+	 Eb3WU/2hnL1U2ipS8axqX2KuQ2+x4DyQVftJMX5GNg4CuhQeEMlU1y6uPqaffR/mWf1Nv
+	 ZG9C4WVv4fmSdF9H9sOpVj9eN30UyFL8Uve/UXJK6hLEKUq3YV3xGmyT8Per4VX4v92uG
+	 xsAE8iwoj15JUYtlYhcsJsaHF2O1SKghRGw848YzwwtneM4vhSFcbVBPFe6E+Lz28cD/o
+	 dUVXulgge30wZT8FvdqdJc81JvAs6MIN6qQG3/LKx+tlrR+tEIyaN1WCBEaAYW10+GA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 481F2606A32D
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 09:04:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 481F2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oqv4wONm;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hcAtnxt3
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36mqEq2591935
-	for <devicetree@vger.kernel.org>; Thu, 3 Dec 2026 09:04:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	KxNHsJ9KDzjNRzbzQdJLodO+orXDZ1yOkzqGcTxsYbg=; b=oqv4wONmM4jOcgWw
-	fO4rMhHizqGs+bYlMpF1yyXTAotO/OxTFd5Vn/vi3CFgQMoFlCHrBIFomUdY8ZZX
-	EEdyDP09A3mLaZKHnCu3SPyQMg30PDHkYBs8M9Y3F2nJFTVKwhtStcoFo18PR/LT
-	TbukldBjRkqpwnLKspwx8JHC3jfGbSvd7ysw4mOf3OseGAE6at0Yu8AbiN7yEs+Q
-	Hi2/OmldoTjiX/e2miPexRYEfqVfeMsIaOl91coFfIGCitRv8q8mpcSfDitWQKXN
-	4Nx3uaukzlBbj5280JPpkD3ppKHHG0oyTe7PAFT2RMTU0AHxgaTjQBcqRmsd3K5e
-	UsNftQ==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb3g40hy4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 09:04:02 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f2005ce21so2194199585a.3
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 01:04:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796288641; x=1796893441; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KxNHsJ9KDzjNRzbzQdJLodO+orXDZ1yOkzqGcTxsYbg=;
-        b=hcAtnxt3i7yb5FQVHM3b/uwuQ24Fhi4ICSH3u2IOjdMSEHmCs72fnC0QkVLJg6fT2S
-         kM2sTi7RTS9Ff3Ch78kS1924FPhazlyueRFnvLykKpFIQkYxzegwRqMIqmNZ2NvjYsE3
-         /AhOSaPVsmKfenUj1scLy+8q4XsY4AoHSoJtisxk9UZk7vFv7AeGwq60bxMR7T0c1Cu+
-         AGRRbs/l2hSe+aBsD8f+EWUqTyF/Gcxpzc0QiGt9RDhX35bs5Mwbx/tDpT21vf7WSBQO
-         A48OIQ1N5hFu3Jtk3VvAOKYFcNz0Alh6FaBXX0P5feVjmO4xcbOzXIC+qP2d7Y0W9E1t
-         b08w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796288641; x=1796893441;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KxNHsJ9KDzjNRzbzQdJLodO+orXDZ1yOkzqGcTxsYbg=;
-        b=0D2sSu7sm6P5ue23leMiLmWer9t75KOFPK9KWnHvu9mSdi393Z3vTmylByX2NpFFee
-         xVwR+GI3uRRJTtmCCF9DvRUAAsekSeI1XXtRrWPdwwk17oK8MtscfcuvkBnRpOqzT73X
-         w2Kme6qWjuB0U7eKeGBLA/wO2EDQIzF6ihtN7jwsV2rcFr44TR4iuqNPfa/hsH5WyMTA
-         9O3zU6yhJZRgJB+cxijjzqINlTCZ2Mp8cVzt0plptrNrANcrUXUZ11+aIrY+DLtb3fwQ
-         JKnNOLFiuHz7K+8uHTzy7lhHyrQsYva2h7opie+hB3TrKtFnbSA7M8wu+igKMhiQMpya
-         uEvw==
-X-Forwarded-Encrypted: i=1; AL+hErGhAEsNd0asQypUZdlC0sAbHzIfv8WiocM1ptAquO1RR6e16xyyCT3eQyG2gG5DyI/LgPbZO4BL2TJn@vger.kernel.org
-X-Gm-Message-State: APuU4Z+6YPO0DbfAC7qhcG8Tu6Pnqjy7TWVtj09fyc/uCUUTpZrV+/7E
-	/wf0C6FTKFwRhje0LI5xsaJUZ4XssWz+j6saxZn8p7qk/QynuDhgp6J6jYjk5R8PmNmXhY5VsKd
-	b7G5YHizEFwzsz+2TCTJM8BP1wKpDQf9o3fZ9OHYj0wlsU6G7UCAkFhVvZNEu6CkT
-X-Gm-Gg: AZFdTZf7TlfUwzyizvjvm++OxqQOcfuPEsS4ruqQkGPIJO48KYjw5n6Ogqpg75d/ZWk
-	0Vd3DDQH+rn4ZbABnY8FdUKQExCFNtWPVUQKHf9fGA120uPqTr6wY0uYclmSlPsl7rwlJl6baeE
-	RJjJwRqBiGyuoIFrjpXkKV7uzJHLl5O6R0Y3zvP86doLGOcUS/qfr4fRnR8dvH+Q3Ug/7wGdv9k
-	ht7F6+fgrwHioJhjujNLwnoEldeHrwaNzml8jeZJ9WfteoSmA8XI+6hbuZ/5Yy85TfIJnGeWBhX
-	ZR68JIZz20VMa+pWmFwTQr8IAIeE+OQ6Z9d58k3MqpxmBDFPdMaaVFnNhGRfvOkiOX4eUhTdWYq
-	THqMFl926AFqlxODDu7K+PuaLn1vBfKiGASrt9zA9e9e46G7p0JQehIgQbUIzFdO8N4sJshp4hs
-	31O4f//C0tSOihKQjmUrgPwVagoP5U/IvxhUp36uId3w==
-X-Received: by 2002:a05:620a:444b:b0:93e:d364:c9ee with SMTP id af79cd13be357-949bab431f1mr7430141485a.74.1796288641286;
-        Thu, 03 Dec 2026 01:04:01 -0800 (PST)
-X-Received: by 2002:a05:620a:444b:b0:93e:d364:c9ee with SMTP id af79cd13be357-949bab431f1mr7430137285a.74.1796288640819;
-        Thu, 03 Dec 2026 01:04:00 -0800 (PST)
-Received: from WENMLIU-LAB01.ap.qualcomm.com (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb0315f4sm3269588685a.3.2026.12.03.01.03.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 01:04:00 -0800 (PST)
-From: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 17:03:35 +0800
-Subject: [PATCH v2 1/4] clk: qcom: camcc-sm8750: Declare icc path
- dependency for TITAN_TOP_GDSC
+	by smtp.kernel.org (Postfix) with ESMTPS id 2096D1F00893;
+	Thu,  3 Dec 2026 09:04:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796288658;
+	bh=0vjKiOOzCQaAeaTAhL8OYytDUZ/zGB36SW85G2eUoK8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=YikSjoLhfTJophXmusYwa31f13M9SSIkcDfOVsqocHFgnOAt/8xTzasoeVVcfABBO
+	 6CDcILszxt6Wu8yBnsuqeZlIN24o394alAEYWckQXKakevPbMR7Qfk6i7nCfMzZLN+
+	 2TX1Zi+Mwu6qU9nDFuFwopoNUqvncPmaYZxuejM0dDMaGP8BcaMHmbpB3QupKDoFgo
+	 GDnhv8jzo0F+hvOhhU/YKnBCnLs9WVbE1JZ9wx1mEIsyfy/tRWiuryLnLUPiWqDL60
+	 MtnA9gsSB8DCtd7JrgmC005jsTZXm7wcS1ckpIMXhkuWdcHzAxkbXuZSpYJKz2zpRW
+	 sc4AP8YXGdB8g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 904AA4F898;
+	Thu,  3 Dec 2026 09:04:16 +0000 (UTC)
+From: Ivan Pfarher via B4 Relay <devnull+ipfarher.gmail.com@kernel.org>
+Subject: [PATCH v2 0/4] ARM: dts: allwinner: orangepi-zero-plus2: Fix
+ Bluetooth and USB gadget
+Date: Thu, 03 Dec 2026 10:04:14 +0100
+Message-Id: <20261203-orangepi-zero-plus2-fixes-v2-0-286df6b782f4@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -119,96 +86,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-camcc-fix-v2-1-9c7616480ce9@oss.qualcomm.com>
-References: <20261203-camcc-fix-v2-0-9c7616480ce9@oss.qualcomm.com>
-In-Reply-To: <20261203-camcc-fix-v2-0-9c7616480ce9@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        devicetree@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796288627; l=1346;
- i=wenmeng.liu@oss.qualcomm.com; s=20250925; h=from:subject:message-id;
- bh=PXeGCst5RyNMwAFWu/PoUULPiToq/z/oA7sNlMeM31M=;
- b=3tRT/FrtSuN7pw8JkPpMIndIpvN/CNBJ2E8yL4B76RdSUNSWE6cFoD2Dp5n0WxgpJIUJVJOHo
- GVlZlYnG+/YCZLyzhuaT6FAknMvk6umpvbOq/VSKZPaHeVxnV2n4X3M
-X-Developer-Key: i=wenmeng.liu@oss.qualcomm.com; a=ed25519;
- pk=fQJjf9C3jGDjE1zj2kO3NQLTbQEaZObVcXAzx5WLPX0=
-X-Authority-Analysis: v=2.4 cv=OaENnRTY c=1 sm=1 tr=0 ts=6b113082 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=schgL9W0h6o9fvJNLFgA:9 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAzNSBTYWx0ZWRfXylscu3jnWQmh
- EYgbkjMVcZ3MEaCwEw6qn4SPQHiqXETZ97jTHr7gyoQuXOvn9WKKpI4wF+hTV4N89SH8xGDvzHb
- eXPc+hyvDMTcAG8K3ujK3TH88Fbz457bsO+vH176btZezs7RW049/ct+GYQQGSfdMBBOe1X6fEV
- SK09wgaMzdBFi9pl3bvUMjeaAF2tuLbSX73OULt4mlEYQaj4HMad/zRVj6ObgusaivQGcxUNrnX
- 2JFPRDXDLcTxS74STRWsjcvvub+zRn3d/9upC/hN0BqAJnnUhkyL7aXi7O4rf4y79AiEUPEk0SU
- NyY5WGix9fac3f6V2228X4T2A0dnwNRilVfpeSmGRIcvGP8S748GZYH7FR1juCpt7gKDxqQutnp
- b+EqF9hCVYdA7dr8NqdBdkoQW5Auo8MfPJGn48Y01WmvOBCL1CGeAKmw+gMrurs4Mqs8ZB/P/Yj
- T0LMc8As9FaQFOoqkXA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAzNSBTYWx0ZWRfX1ApsbtA3+1Ez
- XRR3NadPDbpgKGEvlHxCTBIwN8uWcaVCILncCKJQkRAnItLvxKG3MNeqkhx/b0JL9q6OS64Ghw6
- Ez/0vDjJohCBX4akHuwDyagy3Ooezsw=
-X-Proofpoint-GUID: WReVaxOGPHdOoMCQUvPFUaEQAsxJ8kQ5
-X-Proofpoint-ORIG-GUID: WReVaxOGPHdOoMCQUvPFUaEQAsxJ8kQ5
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0 spamscore=0
- priorityscore=1501 impostorscore=0 adultscore=0 clxscore=1015 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030035
+X-B4-Tracking: v=1; b=H4sIAI4wEWsC/42NQQ6CMBBFr0Jm7Zh2EsS68h6EBZYpTAKUtNqoh
+ LtbOIHL93/e/ytEDsIRbsUKgZNE8XMGOhVgh3buGaXLDKToojUp9GFPF8EvB4/L+IqETt4c0VD
+ Hylj9KF0J2V8CH0XW6ybzIPHpw+e4SnpP/1lNGhWy7SpD+mocVfd+amU8Wz9Bs23bD4UL5ijCA
+ AAA
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Ivan Pfarher <ipfarher@gmail.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796288655; l=3336;
+ i=ipfarher@gmail.com; s=20261120; h=from:subject:message-id;
+ bh=wumvV2luISlz5eoEWMGoiXYv4NYPyJuNDFKlhQFX8wc=;
+ b=SRUcZayJ2GWgR2Zdw5ueSHC6PqPT6dZ/EYY4oj1FM2p7syrl35zSD4nOBVPz5xH+6JXDwEtUu
+ fwGGaHj6ix0AzFlVqHAEQUV+cmbBjT50nk6yPn9m91J2PtSQ119Fmgy
+X-Developer-Key: i=ipfarher@gmail.com; a=ed25519;
+ pk=3DMYyz/xl+KRAx2TNGJpheG+5QUm7lqHhKXFqVu2TmY=
+X-Endpoint-Received: by B4 Relay for ipfarher@gmail.com/20261120 with
+ auth_id=1582
+X-Original-From: Ivan Pfarher <ipfarher@gmail.com>
+Reply-To: ipfarher@gmail.com
 
-The TITAN_TOP GDSC hosts the camera NoC (camnoc). If MMNOC is left
-without any client vote while TITAN_TOP is still on, MMNOC attempts a
-power collapse while camnoc may still be active (QACTIVE high). The
-power collapse then gets stuck, and so does the MMNOC BCM, so any later
-bandwidth request through it times out in RPMh:
+On the Orange Pi Zero Plus2, neither the Bluetooth part of the AP6212
+module nor the micro USB port in peripheral mode work with the current
+device trees. The board exists with an H3 and with an H5; it is the same
+board, only the SoC differs. The H5 fixes from v1 have been applied
+(bfa27cff7430, 4fb04f870eb6 in sunxi/dt-for-7.5). This series does the
+same for the H3 version, moves the common parts to a shared dtsi and
+then adds Bluetooth there:
 
-  Error sending AMC RPMH requests (-110)
+1.   H3: the AP6212 needs the RTC 32.768 kHz clock (osc32k-out) as LPO.
+     It is not referenced, so it gets disabled as unused, and the BT ROM
+     then answers nothing but HCI_Reset.
+2.   H3: EHCI0/OHCI0 share USB PHY 0 with the MUSB controller; when they
+     register, the USB core switches the PHY to host mode, so the
+     peripheral-only micro USB port never enumerates as a gadget.
+3.   Move the common parts to sunxi-orangepi-zero-plus2.dtsi. No
+     functional change.
+4.   Describe the Bluetooth controller on UART1 (BT_RST_N on PA10,
+     BT_WAKE on PA20, BT_HOST_WAKE on PL2), so hci_bcm can power it,
+     load its firmware and use it at 1.5 Mbaud.
 
-Declare the interconnect path for TITAN_TOP_GDSC, so that MMNOC is kept
-voted for as long as the GDSC is on.
+Testing: the H5 version was tested running Linux 6.6.160 with the same
+DT content: Bluetooth comes up with firmware loaded, runtime-suspends
+when idle and wakes up for scans, and the g_cdc gadget enumerates on a
+PC. The H3 version was not tested on hardware. Against sunxi/dt-for-7.5
+the series is build-tested only: dtc gives no warnings and dt-validate
+reports nothing for both DTBs.
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+The issues were found and the patches drafted with the help of an AI
+coding assistant (Claude by Anthropic), which also ran the diagnostics
+on the board (raw HCI commands over the UART, GPIO and clock
+experiments, USB PHY state). I reviewed and tested the changes.
+
+Changes in v2:
+- Rebased on sunxi/dt-for-7.5; dropped the H5 LPO and USB fixes, which
+  were applied from v1.
+- Describe the BT_WAKE (PA20) and BT_HOST_WAKE (PL2) lines from the
+  schematic, as suggested in review; tested runtime suspend and
+  wake-up on the board.
+- The H3 and H5 versions are the same board, as pointed out in review:
+  add the LPO and USB fixes for the H3 version too (patches 1-2), move
+  the common parts to a shared dtsi (patch 3), and add Bluetooth there
+  (patch 4) instead of to the H5 file.
+- Drop the MMC aliases patch: sunxi does not use MMC aliases; root
+  devices should be given by UUID or PARTUUID.
+- Link to v1: https://lore.kernel.org/r/20261120-orangepi-zero-plus2-fixes-v1-0-ecd792189f27@gmail.com
+
 ---
- drivers/clk/qcom/camcc-sm8750.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+Ivan Pfarher (4):
+      ARM: dts: allwinner: orangepi-zero-plus2: Add LPO clock for AP6212
+      ARM: dts: allwinner: orangepi-zero-plus2: Fix USB peripheral mode
+      ARM: dts: allwinner: orangepi-zero-plus2: Share common board parts
+      ARM: dts: allwinner: orangepi-zero-plus2: Add AP6212 Bluetooth
 
-diff --git a/drivers/clk/qcom/camcc-sm8750.c b/drivers/clk/qcom/camcc-sm8750.c
-index 4dac298f06b188e78a61121bc9452f7246e59c56..96a2a50a02bbfcc3730bf6737df7bf09d7c09fec 100644
---- a/drivers/clk/qcom/camcc-sm8750.c
-+++ b/drivers/clk/qcom/camcc-sm8750.c
-@@ -25,6 +25,10 @@ enum {
- 	DT_SLEEP_CLK,
- };
- 
-+enum {
-+	DT_ICC_TOP_GDSC,
-+};
-+
- enum {
- 	P_BI_TCXO,
- 	P_BI_TCXO_AO,
-@@ -2432,6 +2436,8 @@ static struct gdsc cam_cc_titan_top_gdsc = {
- 	},
- 	.pwrsts = PWRSTS_OFF_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
-+	.needs_icc = true,
-+	.icc_path_index = DT_ICC_TOP_GDSC,
- };
- 
- static struct gdsc cam_cc_ipe_0_gdsc = {
+ .../dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts | 127 +-----------------
+ .../dts/allwinner/sunxi-orangepi-zero-plus2.dtsi   | 147 +++++++++++++++++++++
+ .../allwinner/sun50i-h5-orangepi-zero-plus2.dts    | 125 +-----------------
+ 3 files changed, 149 insertions(+), 250 deletions(-)
+---
+base-commit: 7b78b5603bb6fa10848aa607d4298c7558765b1f
+change-id: 20261120-orangepi-zero-plus2-fixes-92de09c1b5f5
 
+Best regards,
 -- 
-2.34.1
+Ivan Pfarher <ipfarher@gmail.com>
+
 
