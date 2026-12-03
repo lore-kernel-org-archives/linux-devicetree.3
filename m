@@ -1,109 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796296069;
-	b=zXb/KKFLY7cm/UE7zQMLvGOcnMZuBBoU2aNDL1jc+3y2gxytLV9gyHy/dZtUdIr3HAtO
-	 6ENZVbZ2dLp/VMoI+ZEWzaYsXVo3D6tkc0iur/aqK+WSiZBym1R/O/x6MTbCW6noCG4fu
-	 iPN6B+YTJi/oNChK0Cnw4sHdnsROJcr/3QTzX9cTYWYiwZBctVejWIraTgipi5iDqNEEA
-	 a5R4jlgu4M47g6CSFIEtmPWLNquZfqfjbX0ceh2zncn21zSf+LfGRCaGpNQVsxViutyAI
-	 f3yICydZnx/x5SoQz0nnbRVnjS40P8FCAuxCEohP/O7xSyY79NIDoNdzmGR0HcEq74A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296069;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4tVPJ1hqScnQj5Vo0DqopRSge455P7cJ7tyJSPofC50=;
-	b=hdBL/G3TcRtEqVYXtXGA+mmNJsvhK/vHUazlkKG8/6Cx6F+LsouPYLUYY8GqJZDUImma
-	 6GaTOYpALgizdAfeWToBpWnBoLjq1/9FmSI8MJhxTPcU9yz4W7jbAPF1iGpEI62T8E8Hl
-	 bpbnBkQW/+WgYktAMM5CKq/+Uhecd+MZs3smdY8kL7jhnT/60RV9QuCl4uVeE0ViKdcOo
-	 uyofnVTbFnRzYmuPKghfkvLeYyDN4x+/diR8ZeUP8F/Cx1FN+ZkRwZisKH47VLd3dQnRE
-	 9oaNtTPjcTiMjZSZXQ3JLEOgBfBU/H8w4iLifcpXVUle99hBkk/R4hR4OTWMFPHzbCA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=renesas.com;
-	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=SZ9B+wWN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.52
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011052.outbound.protection.outlook.com [52.101.125.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796296347;
+	b=fV1Eipr0fyJuFbPLS4J/VzHse5rML4aBPGBbCxP83QeqmrzywgoeovU0ljOQfzRT6BIc
+	 GVsikOdgtfmfF0agLvxaRcW61HxTX6KOiKaOmgS757cHZIZGkXxhhZoJ9XgQwo3XPcTlz
+	 lC/8SXTYfMFLFl4MWG1EBbCsMkDfPegSoG6TifKMyIaIAMNFEfd20bzAdSDsSUU4SIcA0
+	 U1yMImMmzCdGksLF6I+pjIWMb4ANzMZns0XgkKEIatfSVjdtKuFHqeCL748hrucFjS3of
+	 OJAkO1+hIJ0XfPYNnDU97yjbEs/IqVPWxWYoPeKJo4HcIKVBfLr5IU6KRyzI6BVMX9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296347;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=7s6fectsMyw3RtoD0Q098QwqOFLcfbY8b4UkoIosGMk=;
+	b=CFu5RfUt2UEUrgC615KBJRXmzMZ+s7Luuy9RkmW/6MhgX08Lh7ek8DAQTWF+R6gB3YBA
+	 HsM19WFMXwQgwLGUuSl0TmFasLg6+rmfPVmZ13EjdP1Ejk3W0+ZU7YGlfQdradFQ7iC99
+	 Qv43NE2FZiL+q6JnxUjwZ6/dmdjtN3bgroMORkdFnUt2CKsttuxgn0eGeYE68SRLP34U2
+	 CSIflYAwolhaDgYww9/rsvFlDprZYACgIke7fDuaTydFFZfc2juhriMW7HfrYfbBe0MCn
+	 YXmSWZo3Teyu9xYTvJojKxwQaKwAnbpdJGe0WAAUllQ6HSC3dzoan8Sit5WngCBLTTw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdDz5bL4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D58606A335;
-	Thu,  3 Dec 2026 11:07:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47D58606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F14606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 11:12:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=SZ9B+wWN
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sj54GFFvyguFlkqwg5INmCS95Zrq2cWtHKPMPy+JCZo0ECR90VUH0TqZ/VcWq6lKaiy739gJ1Dia9D9fSnGaR+8yP6iU4nhAxVYi/uT6vYYAVLM3SJLxq/bpzWvz+t2MbmeOMxalIXOWWNA/HEi4mzrlNBKynGUQTXglr0CTPIsoc1ZOxqGLX8yx44v/Y6xunkW5ey0zQmDQsXm6hkyq+XJjYuR5H4sEblxMTD2Yd666Chm9BUzoCEW5gOgHA4l1uDcdw3UJF1/3TB2L8dSqlM03yTmvbfI0bVIv3bl5M4xwejPgmK83opeqNywVBFxzPPEOqkyN8y6RWzHjAMyxyg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4tVPJ1hqScnQj5Vo0DqopRSge455P7cJ7tyJSPofC50=;
- b=QurbxRc/wtecI4YrrbBsFk0im5CELEffYDXP0zMFsBU+ic6OoBFPMCN7ZXb0bQ8cm7ZP22wy39XNE0CiAl6lyKazjsv4Y0V52jWQw2jeVBZd9TGH7VIHZsDH9nN63TK3tp96u5eWbX+AOnc7OlCog86vn+v1Xf1dThipNoqGtvJ2JSzgzo1Q9HYaZccz+xOe71SZy7eLqbKEVKqTUwXVWC09uLDHtruCu4dBOuLPxuHOZ/htcpNIUOWs7eBNPMv9mdhlZcy15MvvSlSRCEy2/1234IH5c/rLNobWNMtO+W7ygxBlxIi7C5DJ9XOZh8m/aMpyp1LUdsYUAMZ7idluQg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=renesas.com; dmarc=pass action=none header.from=renesas.com;
- dkim=pass header.d=renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4tVPJ1hqScnQj5Vo0DqopRSge455P7cJ7tyJSPofC50=;
- b=SZ9B+wWNNb1N6TxkrTZ7DZtrWn4k5GhZUBM8tbLPs8GlWAXXp2YgSZ2ylPzWpMyC1syJJH23CjQlDpbDeHLQefts7XuEFSKlYx1FCnTUtkJzugoqYWdPSdSTpYZ3jd3YpLYs/FigzuV3puxmMcsthP39JlC2iW7/zMBsLbWsi5o=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=renesas.com;
-Received: from TYYPR01MB15118.jpnprd01.prod.outlook.com
- (2603:1096:405:1a1::11) by TYCPR01MB7339.jpnprd01.prod.outlook.com
- (2603:1096:400:f2::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 11:07:45 +0000
-Received: from TYYPR01MB15118.jpnprd01.prod.outlook.com
- ([fe80::1116:d56:8164:63b4]) by TYYPR01MB15118.jpnprd01.prod.outlook.com
- ([fe80::1116:d56:8164:63b4%6]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 11:07:45 +0000
-Message-ID: <530f081f-b8e1-4972-920f-52853bd2c34b@renesas.com>
-Date: Thu, 3 Dec 2026 11:07:34 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/7] pinctrl: renesas: rzg2l: Split SoC-specific masks
- in struct rzg2l_register_masks
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
- claudiu beznea <claudiu.beznea@tuxon.dev>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>,
- Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Magnus Damm <magnus.damm@gmail.com>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>
-References: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-0-2e76b87209bb@renesas.com>
- <20261026-divo-ssgrlpcsrc-2966-i3c-v2-5-2e76b87209bb@renesas.com>
- <121cc552-86b6-40de-ba9d-0ae40f8a1ed2@tuxon.dev>
- <5689301f-f7b0-43ce-9555-22faa7af965d@renesas.com>
- <91df9c96-b023-4717-a476-e500034ec9ea@app.fastmail.com>
-Content-Language: en-US
-From: Diogo Ivo <diogo.ivo.sx@renesas.com>
-In-Reply-To: <91df9c96-b023-4717-a476-e500034ec9ea@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR4P281CA0376.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:f7::19) To TYYPR01MB15118.jpnprd01.prod.outlook.com
- (2603:1096:405:1a1::11)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdDz5bL4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F0F11F000C1;
+	Thu,  3 Dec 2026 11:12:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796296346;
+	bh=7s6fectsMyw3RtoD0Q098QwqOFLcfbY8b4UkoIosGMk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IdDz5bL4fAJPzncev/ta7qlf02qvkw2rWjUhC6lmB4itfUCLe3ZFkVYzydMEgmPoJ
+	 AxE1MXFSWDxJerX7hA98tdV8PBEWfig+4oIcLXRMOsC6uMkON+pgNvwVVJKBghE1Wx
+	 SRNuJR1/NNBvmxjaQ+G2WUfMa2blSR6Hf9v6UP7qvMnoWkTJdtdhEMPAEc/ucUb5Bj
+	 8bRWqZr627BUMzzDH+PLp2kFDpeQOvV73gcFZy7uWCWKZj0qjEpvFA+FiJQcV6hu9P
+	 Z05rYb4zpjxNJd0T9nKjVAbBNlWjX0ydKTFrLgilqqOdW1gVRoKfAL0Nd5bOvVSQRE
+	 rqYtQoXCf6rzA==
+Message-ID: <sashiko-outbox-247654@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 2/2] phy: cix: add Sky1 USB/DP combo PHY driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gary Yang" <gary.yang@cixtech.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261203104915.231202-3-gary.yang@cixtech.com>
+References: <20261203104915.231202-1-gary.yang@cixtech.com>
+ <20261203104915.231202-3-gary.yang@cixtech.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 11:12:26 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -112,203 +59,168 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TYYPR01MB15118:EE_|TYCPR01MB7339:EE_
-X-MS-Office365-Filtering-Correlation-Id: 901d90d1-0dd4-4335-cad5-08df512da865
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|18002099003|22082099003|10067099003|56012099006|261022105027099003|261021135927099003|261026140227099003|261026121527099003|261028144727099003|261009223027099003|4143699003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	CXKq5usFf31Jw3WbynJFyX+jhGaUfNl6T32Ph05Dx6xY3nN0fgoeBqf8lU/NQaDJXeN+RXMrTXJa1+S9tOiKnpyl9HP59gnjByopT5zfVc7O75ryz8Z52we5IA8IS9JXNBUDBcwbHO6bg5vEr5Lht+7j4d076grH325ztzY+83gJaFmI9tXn12DckLX2efHofBQlPDeUsHwANQcsvQDYDrpVKTEerul1hYjAK1C+fNJORH/xYHIs9sTag5bnPWiVn8yTXCW4AuupEDiKfrYxUfad4iKqocw65mYAN9bxUF4M9DXC1356dV7pL5qiYkfDl2LZwwXcFheBRYB7tYje9CQPbnfGYQfM++m8ZWEpM6k3Omw8WzpHtlv+OGifZDyV1bTRA/9W4edmWrCOcFl3vXkDmLsWvIsyB7fWZjnxPxj1qSHEIwo15u8PFdHpYAP58G8GQcJIrltwC8myNwcAvAfDz97f9vSJSKcRlB4i8fXrCO96B3bEv2WpU1O5dZuJJObNw7WaAK8S+/O+FK3Iw6nUh9YOOEKgWMtkWCnxl8ESpnsGpHFLHRHga+AvQDG8l5ScedPAm78gYQqNl4j0iGNGZ3rAL26dDx9D6sWFmSQqoIg43eFBZIkm64Eqf7AUdbfHIDhOrP10NZ1uqmO88d0/z9dFVdyNAdlkL5zbpvw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB15118.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261022105027099003)(261021135927099003)(261026140227099003)(261026121527099003)(261028144727099003)(261009223027099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UFRWRE04NEZRc2dmOU14VmNZaStqSGZuQ014V2xCd3kxSFZXWW5VVGU1ejR3?=
- =?utf-8?B?TThWMkZreFlQU1BtREhmMWsyQW9zeFV6czVsSEtoTEM4YndtTVBRTzVCeldy?=
- =?utf-8?B?OTRLNFhQZC9hSUhzRVdjWlhaT1Y5RkhXOEJNbzdycVZaNDczRHdoUDV1bnJ2?=
- =?utf-8?B?Rk8yd3I2TkhqRnZLc0YrS3JYQ1p0ekdTTGd1Zi85dk1WVGJBaFNDcVp1aE5P?=
- =?utf-8?B?TlQ1bnFkbW93bE44ZmFJNmVHQ2ZCMThTSmJSbXRLOFYwUXYzMlo0VjlaOEF3?=
- =?utf-8?B?K2dZdU1Ib2VTUjZxb0RIUVQ0aDVqa2ZNOGJQUk5QQVFtQnJRVXpvcnphNVlI?=
- =?utf-8?B?SXRLcFFWOXlOcmlnbHNIbmR3eXBkZnpzS01SZXRiek1ZK1R4N2U4SFQzYUtQ?=
- =?utf-8?B?eGtZNWEvcjd6VU5wcW5pL0FvdVBLbGlFOU9Mdy9FWlg3Wk5ucWIzSDVmcTgy?=
- =?utf-8?B?T2dva0hQaVgyS29Za0FPVTFVY2ZLZVl5NWhaQ2ZLNXVXTTBvN3ZPdDgvbWo1?=
- =?utf-8?B?aVQzcE9DL2JrYmszYitWV0Rybzc3cVEwWjdwU0RBelNUbVRVeHVJa0NlS2pl?=
- =?utf-8?B?clV1R3MyTWs3ajRNYnB5dnRMNUFVNWFsK1d4MXQwdDA2NENYWmVCelFvWDZp?=
- =?utf-8?B?dkNLSCtHTHhBRnA5cWExdnY0aXV1SERpdEpCalYydWZSQnJpS0xtb0czVStp?=
- =?utf-8?B?N2tQanRFbVF5L0dnQ3pjeVhQbVZYZUQyY0ZKMkFuckk3eDZhRDZnY1JFQWdu?=
- =?utf-8?B?ZmVYQy9LM2lIZnJMZG1wQzhMM29GYkoxbGRoTnZRL3d2Mnc4dXpaY01XQVda?=
- =?utf-8?B?RzNwc2ZTdk9CaDBiRXFmd2QvRlJqb2lPamw0Z1gwNE5rRSthYXVlUCt6MjJq?=
- =?utf-8?B?UUwwbVlZNUhIb0I3cWZJZFBxZmRFQXBJa2FyckFpb2JmdUl2eVQxL2hoS25K?=
- =?utf-8?B?RjJycEVpbWxleTNrVldLMTZLcDRJVmhCSmRJdi9JTkozWFk5Q2tCZmQwVnQ0?=
- =?utf-8?B?cTNOMURzQVMxNnlZRmIxZnpSZHlPRkdQS1lLUkFPK2lDN1pCc2lmcWd3dEd5?=
- =?utf-8?B?UFQya0FMblgyQjNuYVFIQ2ZlcE9NUVRvbXM2L3RwV1A5ZWNSTWpKdnZMZ0Zy?=
- =?utf-8?B?S2Fwc3ozRWx2aTZjMHZKb0VScG40eUEraEhYSkJINEV1eTQvcmJ6eDZVZ3Ux?=
- =?utf-8?B?cHR1enVBa0FNMExaQlBuSUpBOUVMTWsxb05RZmJLV2NybGQrSjdnaWZTZmNa?=
- =?utf-8?B?MFdIQmZUQ3lIZHlidU1BK2F4OENjQ1o4cXlqNm9BelVsNXZXcHIvbUNsdkUr?=
- =?utf-8?B?RU1XTzQzYWhqUUpDRU1idDZSY3FSV0FSM09GMWloOXlvMkN2Rkl1Q1kwSU9H?=
- =?utf-8?B?c2RWdVJTYklnZzRyVHlkSHpySVJsck56MnpndHZFSTY2MEx5cVZVdVVCUGVz?=
- =?utf-8?B?VlRZMTlyaGx5dkFqRUpPc3lLa1FqUGE3RWYzbWVnUE5sN1ZiWmt3eTNiazFy?=
- =?utf-8?B?U1liRFNiWVpQYUNTR0VZUXNtRWZOY1V6RWZ0YlhUaVhSZXlUSlFkOHZYL3NC?=
- =?utf-8?B?SHpOalpmMEFGdEgyMWVXWDlZT2l3ODdVMzRyL2MzdTI0bTFYaTlackhtb05G?=
- =?utf-8?B?Nk94bStidnUxcC95eXdIcFJyMWVSSjV5am9PZmNRRFN1L0xjNmZSQ2tzaW95?=
- =?utf-8?B?VlFIa21YSy81bi9MMUNSTlhhZkZkUk5VR09IUmtRR2hQREF4UTd6RVEvdnZL?=
- =?utf-8?B?ckRQVFFjWnBScUdNcCsrWlV1ZXBTYjZNTko1K1hEVUF4Mk9QMVFXSGlVaU9O?=
- =?utf-8?B?YkZSSUc4MGhVYnM0NE9sUi8wcGYxcll1TU5BWUgrSjV5aHNqRGpjMFI4K3Jy?=
- =?utf-8?B?eEIyRHZ6VmZsRUtQczRDMUlmRHFnekk1bWRGQ3pmQTN2bTIzNnpxclFIWjhT?=
- =?utf-8?B?LzRBWkM1NytmWXJIdkV1Zjh0VjVTVSt5OGt1N20xVzAybXpuZm9pbTVBbnAw?=
- =?utf-8?B?QitpS0ZKdEE5SnJtZUFHMFZOa25NUlBDVXZ0a0RPb3dRSzltbFdtU0dKTXJR?=
- =?utf-8?B?bndyd05zek1EZjN5bkFBUXYxSWFkZVlPczNKdlVlMTJEeE1SalVqTTZvcUh3?=
- =?utf-8?B?aEFSRjZwQXNnZ2Z2R3JCRnl1OFQzNEhlM2tYeUJNQ0kzMjJVUytwN1c3bnlx?=
- =?utf-8?B?aVVHU052VU5acUs4YVVkVkdXKy9UR29pYlBXWnZnT0dJQU5uYUk5YVVxUTVn?=
- =?utf-8?B?SHozTUNNa253NkR3SGVYUHpOV3dzMlRvL0txSFBWc0NqRitPdXI1SDU5a1I3?=
- =?utf-8?B?ektKOXhaWG9UZm9MSVk1ekVlb1N1cHBzdktic0VvK1dTMlUzbE4ydGxWRm1G?=
- =?utf-8?Q?SNhNY6GKw7mMO+OQ=3D?=
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 901d90d1-0dd4-4335-cad5-08df512da865
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB15118.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 11:07:45.5059
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: LWz2e3ZuxBBLfmWgxyGFFh6OLyYVAeHmreHJ79oWCxrz5vHWneYUlhp2b55yh+K/lsiuUmj2auU47gV9fYLQ5bx3uo5SWKd7FshV3Ea6hQI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCPR01MB7339
 
-Hi Geert,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] phy: cix: udphy_dp_phy_set_rate() ignores dp->ssc leaving SSC
+  always enabled
+- [Medium] phy: cix: premature PHY provider registration in
+  cix_udphy_probe()
+- [Medium] phy: cix: udphy_dp_phy_set_rate() under-waits PLL1 lock and
+  PMA ready
+--
 
-On 12/3/2026 10:10 AM, Geert Uytterhoeven wrote:
-> Hi Diogo,
-> 
-> Thanks for your patch!
-> 
-> On Fri, Nov 27, 2026, at 15:03, Diogo Ivo wrote:
->> On 11/27/2026 10:16 AM, claudiu beznea wrote:
->>> On 10/26/26 13:35, Diogo Ivo wrote:
->>>> struct rzg2l_register_masks declares the masks of the OTHER_POC register
->>>> of RZ/G3L and of the I3C_SET_POC register of RZ/G3S in two branches of an
->>>> anonymous union. As both branches share the same storage, initializing
->>>> both
->>>> other_poc_pvdd1833_oth_awo_poc and i3c_set_poc on RZ/G3L would have the
->>>> designated initializers override each other, ending up with the
->>>> I3C_SET_POC
->>>> value in the PVDD1833_OTH_AWO_POC mask.
->>>>
->>>> Split the union into a common area, for masks shared by multiple SoCs,
->>>> and
->>>> per-SoC areas: the RZ/G3S and RZ/G3L I3C_SET_POC mask moves to the common
->>>> area, and the RZ/G3L OTHER_POC masks stay in a dedicated RZ/G3L area.
->>>> This
->>>> way every mask gets its own member,
->>>
->>>   > and new SoCs can be described by> adding their own struct
->>>> (possibly inside a union).
->>>
->>> That may be missed by the next person adding it...
->>
->> Ack, that is a good point. I will add it to v2 if Geert is ok with this
->> approach.
->>
->>>>
->>>> The existing RZ/G3S data only initializes i3c_set_poc, so it is not
->>>> affected by this change.
->>>>
->>>> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
-> 
->>>> --- a/drivers/pinctrl/renesas/pinctrl-rzg2l.c
->>>> +++ b/drivers/pinctrl/renesas/pinctrl-rzg2l.c
->>>> @@ -278,18 +278,14 @@ struct rzg2l_register_offsets {
->>>>     * @i3c_set_poc: I3C_SET_POC mask
->>>>     */
->>>>    struct rzg2l_register_masks {
->>>> -    union {
->>>> -        /* RZ/G3L masks */
->>>> -        struct {
->>>> -            u8 other_poc_pvdd1833_oth_awo_poc;
->>>> -            u8 other_poc_pvdd1833_oth_iso_poc;
->>>> -            u8 other_poc_wdtovf_n_poc;
->>>> -        };
->>>> -
->>>> -        /* RZ/G3S masks */
->>>> -        struct {
->>>> -            u8 i3c_set_poc;
->>>> -        };
->>>> +    /* Masks common to multiple SoCs */
->>>> +    u8 i3c_set_poc; /* RZ/G3S, RZ/G3L */
->>>
->>> I would drop the names of the SoCs close to the i3c_set_poc. That have
->>> the opportunity to grow over time. As Geert considers better.
->>
->> Ok, I will wait for feedback here then but I am ok with dropping the SoC
->> names.
-> 
-> Agreed.
+commit 29c5fede3844afcbadc8c1146b5c8f3d0bf0f9e2
+Author: Gary Yang <gary.yang@cixtech.com>
 
-Ack!
+phy: cix: add Sky1 USB/DP combo PHY driver
 
->>>> +
->>>> +    /* RZ/G3L masks */
->>>> +    struct {
->>>> +        u8 other_poc_pvdd1833_oth_awo_poc;
->>>> +        u8 other_poc_pvdd1833_oth_iso_poc;
->>>> +        u8 other_poc_wdtovf_n_poc;
->>>>        };
->>>
->>> OK, we can drop the union but the next SoC addition may be:
->>>
->>> /* New SoC masks */
->>> struct {
->>>       u8 x;
->>>       u8 y;
->>> };
->>>
->>> If we want to keep the initial form we may need to pay attention.
->>>
->>> Patch is OK for me, just with the mention that we need to pay attention
->>> if we want to keep, for the future, the approach before this patch.
->>
->> Ok, then if Geert is ok with removing the union for now and possibly
->> reviving it later I will state this clearly in the commit message.
-> 
-> All of this looks rather fragile and suboptimal to me.
-> 
-> The union avoids wasting space.  However, as soon as a member is
-> needed on more than one SoC, you have to move it to the common area,
-> and it starts wasting space again for all the SoCs that don't need it.
-> Of course that is just about the data: you are still wasting space
-> for the code that handles data you don't need.
-> As the waste of data is only a few bytes per SoC, does it matter
-> that much?
+This commit adds a driver for the CIX Sky1 USB/DP combo PHY, exposing
+separate USB3 and DisplayPort PHYs and registering a Type-C orientation
+switch and mode mux.
 
-That is a fair point. In that case do you prefer that we just do a 
-simple struct rzg2l_register_masks with all the masks declared and avoid 
-the union and the per SoC split? So in this case
+> diff --git a/drivers/phy/cix/phy-cix-usbdp.c b/drivers/phy/cix/phy-cix-us=
+bdp.c
+> new file mode 100644
+> index 0000000000000..6d655cc0ac076
+> --- /dev/null
+> +++ b/drivers/phy/cix/phy-cix-usbdp.c
 
-struct rzg2l_register_masks {
-	u8 other_poc_pvdd1833_oth_awo_poc;
-	u8 other_poc_pvdd1833_oth_iso_poc;
-	u8 other_poc_wdtovf_n_poc;
-	u8 i3c_set_poc;
-};
+[ ... ]
 
-and then when other SoCs need it we can simply add the necessary fields 
-here?
+> +static int udphy_dp_phy_set_rate(struct cix_udphy *udphy,
+> +				 struct phy_configure_opts_dp *dp)
+> +{
 
-Kind regards,
-Diogo
+[ ... ]
 
-> Gr{oetje,eeting}s,
-> 
->                                                  Geert
-> 
-> --
-> Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-> 
-> In personal conversations with technical people, I call myself a hacker. But
-> when I'm talking to journalists I just say "programmer" or something like that.
->                                                              -- Linus Torvalds
+> +	udphy_update_bits(udphy, PHY_PMA_PLL_CTRL, BIT(1), 0x0);
+> +	usleep_range(10, 20);
+> +
+> +	udphy_write_table(udphy, conf->seq, conf->num_seq);
+> +
+> +	/*
+> +	 * Program the divider of every lane assigned to DisplayPort, not just
+> +	 * the lanes of the previous configuration: the caller may raise the
+> +	 * lane count in a separate phy_configure() call, without repeating the
+> +	 * rate update.
+> +	 */
+> +	for (i =3D 0; i < udphy_dplane_get(udphy); i++) {
+> +		u32 lane =3D udphy_dp_lane_to_pma(udphy, i);
+> +		u32 reg =3D XCVR_DIAG_HSCLK_DIV_LANE0 + lane * PHY_LANE_STRIDE;
+> +
+> +		writel(conf->hsclk_div, udphy->base + reg * 4);
+> +	}
+> +
+> +	writel(conf->pll_intdiv, udphy->base + CMN_PLL1_INTDIV_M0 * 4);
+> +	writel(conf->pll_fracdivl, udphy->base + CMN_PLL1_FRACDIVL_M0 * 4);
+> +	writel(conf->pll_high_thr, udphy->base + CMN_PLL1_HIGH_THR_M0 * 4);
+> +	writel(conf->clk_sel, udphy->base + CMN_PDIAG_PLL1_CLK_SEL_M0 * 4);
 
+[Severity: Medium]
+Should udphy_dp_phy_set_rate() also program CMN_PLL1_SS_CTRL1_M0 according
+to dp->ssc?
+
+All three mode tables unconditionally write 0x0001 to
+CMN_PLL1_SS_CTRL1_M0, so SSC stays enabled on PLL1 even when a
+DisplayPort sink does not support downspread (dp->ssc =3D=3D 0).
+
+struct phy_configure_opts_dp expects set_rate to apply both link_rate
+and ssc, and driving SSC on a non-SSC sink can break link training.  The
+sibling driver in drivers/phy/cix/phy-cix-dp.c toggles the same offset
+(0x00d8) between 0x0001 and 0x0000 in cix_dp_phy_set_ssc().
+
+> +
+> +	udphy_update_bits(udphy, PHY_PMA_PLL_CTRL, BIT(1), BIT(1));
+> +	usleep_range(10, 20);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Is usleep_range(10, 20) long enough here, instead of polling the PMA
+status registers for PLL1 disable and lock?
+
+At the 24 MHz reference clock implied by link_cfg[], the PLL1 startup,
+VCO calibration, and lock timers programmed in the mode tables sum to at
+least 61 us for a single calibration iteration.  Reprogramming PLL1 before
+it disables or returning before it locks can break DP link training.
+
+Similarly, after a deferred sky1_udphy_reinit() in
+udphy_dp_phy_configure(), udphy_dp_phy_set_rate() runs right after
+deasserting udphy->reset without waiting for PMA common readiness.
+
+Both drivers/phy/cix/phy-cix-dp.c (cix_dp_pll_raw_ctrl_ack()) and
+drivers/phy/cadence/phy-cadence-torrent.c poll PHY_PMA_CMN_CTRL2 (0xe001)
+for PLL disable/ready and wait for PMA common readiness after reset.
+
+[ ... ]
+
+> +	phy_provider =3D devm_of_phy_provider_register(dev, cix_udphy_phy_xlate=
+);
+> +	if (IS_ERR(phy_provider))
+> +		return dev_err_probe(dev, PTR_ERR(phy_provider),
+> +				     "failed to register PHY provider\n");
+> +
+> +	/*
+> +	 * Register with the Type-C class only once the PHYs and the provider
+> +	 * are in place, so that the switch and mux callbacks cannot run before
+> +	 * the driver is fully set up.
+> +	 */
+> +	if (device_property_present(dev, "orientation-switch")) {
+> +		ret =3D udphy_setup_orien_switch(udphy);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret =3D devm_add_action_or_reset(dev,
+> +					       udphy_orien_switch_unregister,
+> +					       udphy);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	if (device_property_present(dev, "mode-switch")) {
+> +		ret =3D udphy_setup_typec_mux(udphy);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret =3D devm_add_action_or_reset(dev, udphy_typec_mux_unregister,
+> +					       udphy);
+> +		if (ret)
+> +			return ret;
+> +	}
+
+[Severity: Medium]
+Can registering the PHY provider before the Type-C orientation switch and
+mux cause a use-after-free if one of those registrations fails?
+
+Because the OF graph ports between this PHY and its USB3/DP consumers
+form a cycle with the phys links, fw_devlink relaxes them and a consumer
+can probe as soon as devm_of_phy_provider_register() publishes the
+provider:
+
+CPU0                                CPU1
+cix_udphy_probe()
+  devm_of_phy_provider_register()
+                                    consumer probe
+                                      phy_get() -> u3_phy
+                                      phy_init(u3_phy)
+  udphy_setup_typec_mux() fails
+  devres_release_all()
+    phy_destroy(u3_phy)
+    devm_kfree(udphy)
+                                      phy_exit(u3_phy)
+                                        cix_u3phy_exit()
+                                          &udphy->mutex  <-- use-after-free
+
+phy_destroy() calls device_unregister() without revoking active consumer
+references, so devres frees struct cix_udphy (and puts apb_clk while
+still enabled) while the consumer still holds u3_phy.
+
+Moving devm_of_phy_provider_register() to the end of cix_udphy_probe(),
+after the Type-C switch and mux registrations, closes this window since
+their callbacks only need u3_phy and dp_phy from devm_phy_create().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203104915.2312=
+02-1-gary.yang@cixtech.com?part=3D2
