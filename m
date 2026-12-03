@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307659;
-	b=m8zPB0mcshFviRxzMJeUPG7cNCxMexuL/UMZ8WezCmHzlKyk4HlKkr1B7Nlc/aE0TR+z
-	 Flyiyr6jdbtDvDJDUI4LeCYDIj0g3qOAna2PdxDrBHAodzXB6+ZzyaNzxgJFb+ls1R4W5
-	 rFEyVnlnzfJEX0SUk/Hp9PF9it1df+HN0RXXIftQql9MXejPNKycZIqz+EX88U/VetPho
-	 2GWmJmzLjuKgdAQzLSpyzpTie8xTi55P5qXmlI2k3OZmRMsunvBmedlzGEgv12J0WFdL5
-	 oAD0EuBs8wgyLA1/AAXA+rUXeLWyHirdrgfAyudyt2ngsyIWEg653kfTuSgX1BWRs8A==
+	t=1796307703;
+	b=cRiIZ60ycbUnf25Dv5xlL621PjFiUy5UwASU8SQzGgPPzs/yzDmYQ3BIUmm+57GkT6d2
+	 WBUjnPUftxOUNkWrzUA3Glf54Hsdpta6oZiiK2sTMLqnn5jplGKLUKWcAokV0ah4Ld9R8
+	 1Ad2fpqfm5+JGIqJatbmx6xvcp0CdQxBpyLOqsPlWKTGkw2l1Kl5A11rdj/xbAwSU+Wsb
+	 XjeKuWZKA1qQrLH78N8fIWsMpSpqJTi4xO2OdxyOJPui0WRRvlExz60ZYtJT6lQmGF3Tw
+	 sLTmvIYkprZGkSYU6uyXzQ/Ebhey1K+vb5Ulo5twHMkt5CAxI3BJ0+V6yga/z1b9AUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307659;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=klN/VUFq6QYBlKikZRyfJgem6CncbzXrJ+mnsC6UNyA=;
-	b=zym2rphDsV6bJ4mnnz5rjHiMqNOz7T4cUkZEFSDkKhhqBu9doknUIg4gJqjLFxg8Rx5B
-	 +wUA1cW2WRKVRfmFk0Rqgi6K4kdchV/z/sJEiLqrISKzYLhaAmZwuBHcjOQD6P+cboHeX
-	 gSx4TaLpXjfKGWq4/ItGiQodRjFxuHuN+g3EXfULjzwZBsaHgU5Vk/hsGb5VqEpsgr8cG
-	 EClX8nbBHLNANkUCapTkovbJGnHnCyFY6e2HHiKNGADDZCVhA19j6ujXM+4SYtqEokllx
-	 +v303H3+niBb3FAgBogLMpQZw++9MT/B4j3lYI1F7tYw35dpuLa2Y3yItq4B/moGVEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307703;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=cYJZZHam5AtSNhEQLq2upinWn6dSTwJB3gxtDel0g78=;
+	b=u3kB2mTKuJAR02QFQbkhIDK66IlR9C7x7jEQWGbhNS6bakuCTvzsIyz0+IcRKK9c/1O+
+	 13mptChp9Q2Ej+vIWraG/6AZG/eaSTxcauo9mTDfsEE6fKhvbmpIsUraZ4/M0o9O+zITC
+	 QmuKRAD9uwaR07/YxKpLFghQ58LdrnDvWQyhRju3TWQMk6iEjMBq7kHEGlqMdpnxu2BHW
+	 N1tP5SyZf99FlS0i3xY+9pX44E4uQMAjzSjh8BnJSwJQ6QIPJPHFgDW5fsr3Hr+UuUioq
+	 DkRtJ59M9cSpOk7QYcOD73l6SNm0Bm2ygxoZiPlHdT+HOoDZDwQbGx1RkEZ65lSxsNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l/ISogb6";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ainsbydC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B72606A338
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 14:20:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D33E0606A322;
+	Thu,  3 Dec 2026 14:21:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l/ISogb6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDE0D1F00932
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 14:20:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ainsbydC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75C651F008A0;
+	Thu,  3 Dec 2026 14:21:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307658;
-	bh=klN/VUFq6QYBlKikZRyfJgem6CncbzXrJ+mnsC6UNyA=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=l/ISogb64kNhVm+Pd9phhoG6Jeal0iRvFYlaoeXfqBVj5tXWREfC+/aDde74dSbQ4
-	 9Qbk8rTciw/lEDJJi6p93Ar8Relapmg0HuDSzNO9Kp0Yl6XI2TdQHSzCsB2bpwIAye
-	 kwO3l3wptvWf03+4o1nOcMcCcPr+59HTyfpFrmcWbtpCRQcvH8OPJyi6iO9tsYtOsn
-	 O5jSMl3MD+0eml7MuIOuoXFdxXOhjSxZF/0YNW09nsfq+cw/8MWwjWk43pA7Q67bDr
-	 F7+O8FidMQU3bjjVttEYGCuSxmedP3kvSkREKFMcUg2GpfcTruroFHvPTu3J2plJ0O
-	 vln2xg+OOGnDQ==
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3ae417eb235so123944481fa.3
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 06:20:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGHk/jE3N67IvCLjcMzg/lD+HzDeRtM8BFBQPj5x0FNX2+lM8HwVe+tbzfiAxQLWQLyOJUEM6gp3+P0@vger.kernel.org
-X-Gm-Message-State: APuU4Z9pBzzFwebTYC1og0fchnTq7tFPxs0gDfTwBJzHavIEbHvTomzs
-	iP9Q0AWhLvfhZu87zX7XCnreboqcH7NvgjqmK70jxoacB/zHGf1muLs+w/1YZRVPfj538H/2pMC
-	9mHNosK1oSp6vEVAQeQfvZD7i//3n20k=
-X-Received: by 2002:a05:6512:318f:b0:5c3:4757:7e60 with SMTP id
- 2adb3069b0e04-5c3475782b6mr5601665e87.57.1796307657198; Thu, 03 Dec 2026
- 06:20:57 -0800 (PST)
+	s=k20260515; t=1796307703;
+	bh=cYJZZHam5AtSNhEQLq2upinWn6dSTwJB3gxtDel0g78=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ainsbydCNT3xCFk55DNw/Mc8Zj/iEIzEO9yuTj28cNWYjJcK2J5DS+9S8sn9krGBu
+	 7piY9JWB2BkKJgRBzxrFvehDbKG9fbWF+/hSOyvGxA3/wIMnTBwfse8/ywWlwoXxFy
+	 LSsDDouskGoGZtJ3+3H2Zyn9YNnBoiWUGbRPjKNf9dYjzvo3DVZ73xrfE7Tz86b6J8
+	 o623xGqUTEgJbPL0xB1E9f1DU/LGrVR0qMQxaBtMQisd7Ms8S5PAmmvuMJXX5fW6Gb
+	 nnTuSeDEDgBtbXJonzD/0GorEy3YB7QGzVpDOf6haxa5hOJmhE/M6A6AHt3OkDtEzm
+	 /FSGQyIqdq/iQ==
+Subject: Re: [PATCH net-next 1/8] dt-bindings: pse-pd: ti,tps23881: Add VDD
+ and VPWR regulator supply
+From: netdev-bot+sashiko@kernel.org
+To: kory.maincent@bootlin.com
+Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
+ maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
+Date: Thu, 03 Dec 2026 14:21:42 +0000
+Message-ID: <179630770202.3146.9149495969686010628@kernel.org>
+In-Reply-To: <20261202-feat_tps23861-v1-1-7d8320369817@bootlin.com>
+References: <20261202-feat_tps23861-v1-1-7d8320369817@bootlin.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,344 +66,121 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261001022415.913959-1-iuncuim@gmail.com> <20261001022415.913959-5-iuncuim@gmail.com>
-In-Reply-To: <20261001022415.913959-5-iuncuim@gmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Thu, 3 Dec 2026 23:20:44 +0900
-X-Gmail-Original-Message-ID: <CAGb2v64H9P9Q+ogGxPRQdzYdzJRwHcs-gK-ZjiqxFY6LpOTBYw@mail.gmail.com>
-X-Gm-Features: Aa3M54p6sRbhDVhMJESkycpeI08NAYnIM56N9a6FDExqGRvKvVYM76PMq0UimFk
-Message-ID: <CAGb2v64H9P9Q+ogGxPRQdzYdzJRwHcs-gK-ZjiqxFY6LpOTBYw@mail.gmail.com>
-Subject: Re: [PATCH v2 4/4] arm64: dts: allwinner: add Teclast P85T tablet
-To: Mikhail Kalashnikov <iuncuim@gmail.com>
-Cc: Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Andre Przywara <andre.przywara@arm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Oct 1, 2026 at 11:24=E2=80=AFAM Mikhail Kalashnikov <iuncuim@gmail.=
-com> wrote:
->
-> The Teclast P85T is an 8-inch tablet that was announced in 2023
-> based on the Allwinner A523 (sun55i) SoC.
->
-> Hardware summary:
->   - Allwinner A523, 8x Cortex-A55 (2 clusters)
->   - 4 GiB LPDDR3 DRAM
->   - 64 GiB eMMC
->   - microSD card slot
->   - AXP717 and AXP323 PMICs
->   - USB-C port wired to the USB2 OTG controller
->   - combined WiFi and Bluetooth module based on AIC8800 (SDIO+UART)
->   - 800x1280 MIPI-DSI panel (no mainline binding yet)
->   - Silead GSL1680 touchscreen
->   - MiraMEMS DA280 accelerometer
->   - AXP717 battery/charger
->   - USB-C OTG port (also for charging)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Combine this with the USB-C port item above. Or are there two USB-C ports?
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
->   - secure boot, but takes any key
->
-> This initial submission enables only what mainline supports today:
-> both PMICs, battery/charger, GPU (Panfrost), eMMC, SD card,
-> SDIO WiFi (can be used with out of tree driver), USB device (without
-> otg function), UART0 console, UART1 Bluetooth, I2C0 touchscreen, I2C1
-> accelerometer and the RTC with the external 32 kHz oscillator.
->
-> Display (DE/TCON/DSI), PWM backlight, audio codec, camera (CSI/VIN)
-> and LRADC keys are deliberately left out, as those blocks don't have a
-> binding yet.
->
-> The tablet uses secure boot, so it needs a signed TOC0 wrapped image to
-> boot, but it has no key hash burnt into the efuses, so it accepts an
-> image signed with any key. U-Boot support in progress.
->
-> Later, a tablet with an Allwinner A537 processor and 3 GB of DRAM was
-> released under the same name. This version is not supported by mainline.
->
-> Assisted-by: OpenCode:DeepSeek-V4.1-Flash
-> Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
-> ---
->  arch/arm64/boot/dts/allwinner/Makefile        |   1 +
->  .../allwinner/sun55i-a523-teclast-p85t.dts    | 386 ++++++++++++++++++
->  2 files changed, 387 insertions(+)
->  create mode 100644 arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85=
-t.dts
->
-> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
-/allwinner/Makefile
-> index aa21f58a4..7025ba959 100644
-> --- a/arch/arm64/boot/dts/allwinner/Makefile
-> +++ b/arch/arm64/boot/dts/allwinner/Makefile
-> @@ -63,6 +63,7 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-h700-anbernic-rg35=
-xx-2024.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-h700-anbernic-rg35xx-h.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-h700-anbernic-rg35xx-plus.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-h700-anbernic-rg35xx-sp.dtb
-> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-a523-teclast-p85t.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-a527-cubie-a5e.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-h728-x96qpro+.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-avaota-a1.dtb
-> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts b=
-/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
-> new file mode 100644
-> index 000000000..d144f81d8
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
-> @@ -0,0 +1,386 @@
-> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
-> +/*
-> + * Copyright (C) 2026 Mikhail Kalashnikov <iuncuim@gmail.com>
-> + */
-> +
-> +/dts-v1/;
-> +
-> +#include "sun55i-a523.dtsi"
-> +
-> +#include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +/ {
-> +       model =3D "Teclast P85T";
-> +       compatible =3D "teclast,p85t", "allwinner,sun55i-a523";
-> +       chassis-type =3D "tablet";
-> +
-> +       aliases {
-> +               serial0 =3D &uart0;
-> +       };
-> +
-> +       battery: battery {
-> +               compatible =3D "simple-battery";
-> +               constant-charge-current-max-microamp =3D <800000>;
-> +               voltage-max-design-microvolt =3D <4400000>;
-> +               charge-full-design-microamp-hours =3D <5000000>;
-> +               energy-full-design-microwatt-hours =3D <19250000>;
-> +       };
-> +
-> +       chosen {
-> +               stdout-path =3D "serial0:115200n8";
-> +       };
-> +
-> +       ext_osc32k: ext-osc32k-clk {
-> +               #clock-cells =3D <0>;
-> +               compatible =3D "fixed-clock";
-> +               clock-frequency =3D <32768>;
-> +               clock-output-names =3D "ext_osc32k";
-> +       };
-> +
-> +       reg_vcc5v: vcc5v {
-> +               /* board wide 5V supply from the USB-C connector */
-> +               compatible =3D "regulator-fixed";
-> +               regulator-name =3D "vcc-5v";
-> +               regulator-min-microvolt =3D <5000000>;
-> +               regulator-max-microvolt =3D <5000000>;
-> +               regulator-always-on;
-> +       };
-> +
-> +       reg_vmmc1: vmmc1 {
-> +               compatible =3D "regulator-fixed";
-> +               regulator-name =3D "vcc-wifi";
-> +               regulator-min-microvolt =3D <3300000>;
-> +               regulator-max-microvolt =3D <3300000>;
-> +               vin-supply =3D <&reg_aldo3>;
-> +               gpio =3D <&r_pio 0 7 GPIO_ACTIVE_HIGH>;   /* PL7 */
-> +               enable-active-high;
-> +       };
-> +
-> +       wifi_pwrseq: pwrseq {
-> +               compatible =3D "mmc-pwrseq-simple";
-> +               reset-gpios =3D <&r_pio 1 1 GPIO_ACTIVE_LOW>; /* PM1 */
-> +               post-power-on-delay-ms =3D <200>;
-> +       };
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The nodes are supposed to be ordered by their node names, not labels.
-So pwrseq would go before the regulators.
+- [Medium] The binding adds a controller-level `vpwr-supply`
+  (ti,tps23881.yaml lines 36-37).
 
-> +};
-> +
-> +&gpu {
-> +       mali-supply =3D <&reg_dcdc2>;
-> +       status =3D "okay";
-> +};
-> +
-> +&i2c0 {
-> +       pinctrl-names =3D "default";
-> +       pinctrl-0 =3D <&i2c0_pins>;
-> +       clock-frequency =3D <400000>;
-> +       status =3D "okay";
-> +
-> +       touchscreen@40 {
-> +               compatible =3D "silead,gsl1680";
-> +               reg =3D <0x40>;
-> +               interrupt-parent =3D <&pio>;
-> +               interrupts =3D <7 9 IRQ_TYPE_EDGE_FALLING>; /* PH9 */
-> +               power-gpios =3D <&pio 7 10 GPIO_ACTIVE_HIGH>; /* PH10 */
-> +               touchscreen-size-x =3D <1786>;
-> +               touchscreen-size-y =3D <1128>;
-> +               touchscreen-inverted-y;
-> +               touchscreen-swapped-x-y;
-> +               silead,max-fingers =3D <5>;
-> +               avdd-supply =3D <&reg_cldo2>;
+--
 
-firmware-name property?
+dt-bindings: pse-pd: ti,tps23881: Add VDD and VPWR regulator supply
 
-Also, is vddio-supply known?
+This adds vdd-supply and vpwr-supply properties to the TPS23881 binding.
+They describe the 3.3V VDD supply and the 54V VPWR supply of the chip.
 
-> +       };
-> +};
+> diff --git a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+> index 0b3803f647b7b..6e1438e5eb32a 100644
+> --- a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+> +++ b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+> @@ -30,6 +30,12 @@ properties:
+>    reset-gpios:
+>      maxItems: 1
+>  
+> +  vdd-supply:
+> +    description: Regulator that provides 3.3V VDD power supply.
 > +
-> +&i2c1 {
-> +       pinctrl-names =3D "default";
-> +       pinctrl-0 =3D <&i2c1_pins>;
-> +       status =3D "okay";
-> +
-> +       accelerometer@26 {
-> +               compatible =3D "miramems,da280";
-> +               reg =3D <0x26>;
-> +               interrupt-parent =3D <&pio>;
-> +               interrupts =3D <7 11 IRQ_TYPE_LEVEL_LOW>; /* PH11 */
-> +       };
-> +};
-> +
-> +&mmc0 {
-> +       vmmc-supply =3D <&reg_cldo3>;
-> +       cd-gpios =3D <&pio 5 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; /* PF6 =
-*/
-> +       bus-width =3D <4>;
-> +       status =3D "okay";
-> +};
-> +
-> +&mmc1 {
-> +       vmmc-supply =3D <&reg_vmmc1>;
-> +       vqmmc-supply =3D <&reg_bldo1>;
-> +       mmc-pwrseq =3D <&wifi_pwrseq>;
-> +       bus-width =3D <4>;
-> +       non-removable;
-> +       status =3D "okay";
-> +
-> +       wifi@1 {
-> +               reg =3D <1>;
-> +               interrupt-parent =3D <&r_pio>;
-> +               interrupts =3D <1 0 IRQ_TYPE_LEVEL_LOW>; /* PM0 */
-> +               interrupt-names =3D "host-wake";
-> +       };
-> +};
-> +
-> +&mmc2 {
-> +       vmmc-supply =3D <&reg_cldo3>;
-> +       vqmmc-supply =3D <&reg_cldo1>;
-> +       bus-width =3D <8>;
-> +       non-removable;
-> +       cap-mmc-hw-reset;
-> +       mmc-ddr-1_8v;
-> +       mmc-hs200-1_8v;
+> +  vpwr-supply:
+> +    description: Regulator that provides 54V VPWR power supply.
 
-Is the drive strength enough?
+[Severity: Medium]
+Will this controller-level vpwr-supply get mixed up with the per-PI
+vpwr-supply? pse-controller.yaml already defines a property with the same
+name under pse-pis/pse-pi@N, and those PI nodes are children of this same
+TPS23881 node.
 
-> +       status =3D "okay";
-> +};
-> +
-> +&pio {
+The regulator core's DT lookup falls back between these two levels, so
+each property can resolve to the other.
 
-vcc-pb-supply and vcc-ph-supply for pins you are using are missing.
-supplies for all the banks should be present though.
+First case: the driver lookup picks up a PI's supply. Later in this
+series, "net: pse-pd: tps23881: Add support for Vdd and Vpwr power
+supply" adds this to tps23881_i2c_probe():
 
-> +       vcc-pc-supply =3D <&reg_cldo1>;
-> +       vcc-pf-supply =3D <&reg_cldo3>;
-> +       vcc-pg-supply =3D <&reg_bldo1>;
-> +};
-> +
-> +&r_i2c0 {
-> +       status =3D "okay";
-> +
-> +       axp717: pmic@34 {
-> +               compatible =3D "x-powers,axp717";
-> +               reg =3D <0x34>;
-> +               interrupt-controller;
-> +               #interrupt-cells =3D <1>;
+    static const char * const regulators[] = { "vdd", "vpwr" };
+    ...
+    ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
+                                         regulators);
 
-> +               interrupt-parent =3D <&nmi_intc>;
-> +               interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
+Take a DT with no controller-level vpwr-supply but with PI nodes that
+carry vpwr-supply = <&vpwr1>. Existing DTs and this binding's own example
+look like that. The lookup goes through of_get_regulator():
 
-Please use the interrupts-extended property instead.
+    regnode = of_parse_phandle(node, prop_name, 0);
+    if (regnode)
+        return regnode;
+
+    regnode = of_get_child_regulator(dev->of_node, prop_name);
+
+of_get_child_regulator() then searches the children recursively:
+
+    for_each_child_of_node(parent, child) {
+        regnode = of_parse_phandle(child, prop_name, 0);
+        if (regnode)
+            goto err_node_put;
+
+        regnode = of_get_child_regulator(child, prop_name);
+        ...
+
+The search goes channels -> channel@N -> pse-pis -> pse-pi@0 and returns
+the first PI's &vpwr1 instead of a dummy regulator.
+
+In that case the TPS23881 driver would enable that PI's supply and keep
+it enabled through devm while the driver is bound. Probe would also
+defer until that regulator registers.
+
+Second case: PIs inherit the controller's supply. In
+devm_pse_pi_regulator_register(), the PI regulator is registered with
+the TPS23881 device as its parent:
+
+    rinit_data->supply_regulator = "vpwr";
+
+    rconfig.dev = pcdev->dev;
+    ...
+    rconfig.of_node = pcdev->pi[id].np;
+
+regulator_resolve_supply() looks in the PI node first and then falls
+back to the parent device:
+
+    r = regulator_dt_lookup(&rdev->dev, rdev->supply_name);
+
+    if (!r)
+        r = regulator_dev_lookup(dev, rdev->supply_name);
+
+A PI without its own vpwr-supply (it is optional in pse-controller.yaml)
+would then be attached to the new chip-level VPWR rail. That changes the
+supply-based PSE power-domain grouping.
+
+Is that intended? If it is, should the binding say how the two
+same-named properties interact? The example could also show both
+properties together.
+
+Could the consuming driver also avoid the child-node fallback, for
+example by checking that vpwr-supply exists on the controller node
+before requesting it?
 
 > +
+>    channels:
+>      description: |
+>        Defines the 8 physical delivery channels on the controller that can
 
-Drop the empty line.
-
-> +               vin1-supply =3D <&reg_vcc5v>;
-> +               vin2-supply =3D <&reg_vcc5v>;
-> +               vin3-supply =3D <&reg_vcc5v>;
-> +               vin4-supply =3D <&reg_vcc5v>;
-> +               aldoin-supply =3D <&reg_vcc5v>;
-> +               bldoin-supply =3D <&reg_vcc5v>;
-> +               cldoin-supply =3D <&reg_vcc5v>;
-> +
-> +               axp717_adc: adc {
-
-This label is no longer referenced. Please drop.
-
-> +                       compatible =3D "x-powers,axp717-adc";
-> +                       #io-channel-cells =3D <1>;
-> +               };
-> +
-> +               battery-power {
-> +                       compatible =3D "x-powers,axp717-battery-power-sup=
-ply";
-> +                       monitored-battery =3D <&battery>;
-> +               };
-> +
-> +               regulators {
-> +                       /* Supplies the "little" cluster (1.0(?) GHz core=
-s) */
-
-Fix the frequency in the comment and drop the "?".
-
-[...]
-
-> +               };
-> +
-> +               usb-power {
-> +                       compatible =3D "x-powers,axp717-usb-power-supply"=
-;
-> +                       input-current-limit-microamp =3D <1750000>;
-> +               };
-> +       };
-> +
-> +       axp323: pmic@36 {
-> +               compatible =3D "x-powers,axp323";
-> +               reg =3D <0x36>;
-> +               #interrupt-cells =3D <1>;
-> +               interrupt-controller;
-> +               interrupt-parent =3D <&nmi_intc>;
-> +               interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
-
-Were you somehow able to test this? And please use the
-interrupts-extended property instead.
-
-> +
-
-Drop the empty line.
-
-> +               vin1-supply =3D <&reg_vcc5v>;
-> +               vin2-supply =3D <&reg_vcc5v>;
-> +               vin3-supply =3D <&reg_vcc5v>;
-> +
-> +               regulators {
-> +                       /*
-> +                        * ALDO1 (1.8V) and DLDO1 (3.3V) have no consumer=
-s,
-> +                        * although BSP enables them; the board works fin=
-e
-> +                        * with both rails disabled.
-> +                        */
-
-Please put an empty node for them. It's weird I know, but that is how
-we get Linux to turn unused ones off.
-
-
-Thanks
-ChenYu
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-feat_tps23861-v1-0-7d8320369817%40bootlin.com
