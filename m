@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311592;
-	b=Q1Ur22jfA6l4BI+N6LLRi9H9FNhabcC5DHw6kxNKLAbQL88MpOClMw3+gVkr2aVhjXKC
-	 GC/Bc+KkB9WoJXcZyZrdZlg47KFk4jpbxgmLyCJKxEtHaXhLIJo6JyMUOppY86G4vTm1I
-	 bnRaz4+gLF4CRGHSxYhAbcPaAgDubsgDSU9+X9VYnyZvdyNExF6ZtS0ImcFQTNYm1XOBe
-	 g5djkSfv7LvaLM2SyigmkgDf9cYlEUsSTzuM3mEU8hZgOhMx3vKdnJTpL6Wj/WcjfZhMa
-	 0UMEKxa9TCrw/wTwmMVfr8gpaXpocOspfzxTJRjx7aoxyvtaW6AFVFpDX4txjHE4blA==
+	t=1796311695;
+	b=GAaVEi+Ue7wICqNYWdsx6Uq4iMZfYV/mGKrXnMXIc2I5WFtzLxVMz+GnXPhlcBgOlQ5k
+	 EhVjLp8qcd4LUdkzJkvDHSKl8aub34fvCkZDraEev+f1rNhZbPkwz6DqAm9EGP17qLTc4
+	 whenbhBifjS1xJGRdxmHfxjRVY+hRZGjloVymf6BCEW+Aa+U2Gmlj5IzIxeORomw6EAMF
+	 l8rv3kwErdFPTfOlJNwqPE5nGx10l/wNM8FWt177ydJx0EFbc4GrA2/YN/l9qfxxL+IXh
+	 +5jW4jjjboHeUgkZK9+HAXK9yAxG3/Y+WGTUOmvNWLTnVBYoDDkxrw+OyzfZ6Zzsp+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311695;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Ei3X8Vuf9atlLXr2fXUVDxfSz1yiqXkiZL44/KSFzes=;
-	b=OF9OPWUZf0hUhhyODmZLTP4TI9+pWe0vxVrRFO+lAbpVJ/6HqRsnF3a5DHv081oO17iH
-	 W/VRppPi9IvozjHWAq4hOsk9Blqp+NWTXpWTrCiIf53YOFrcEj8l+JKXSvADBnlFyV7ug
-	 yBkNN6EEwUZdXWqeDt1F+uZCrXiV+3PMsSCiyqRwMa9Akfz1brSjg18Y5bbYztnsn+ieW
-	 7ONBkEnXdLgvpPIBd5EGVgj5MpquO8M8UEh+M6hl0hLPqyAozhMffU76F8+ezOlRPgsAw
-	 geVswaSVbZ902U9MQOk2sbnCf9bXQqpoRgaMmJcRNdH3CUWjbDN42FEGgTI4o8Cqr+Q==
+	bh=Uyu7nzYJ63Z2PMRoQtoQ8CWeycUMyqs/aMFQiPW92Io=;
+	b=qHa3UTAwuVsJ2wwy5tZhW5xM6njpDqg0S07sXFaA2fe7vKaKWYxfMRfIGta3jU0X7FX2
+	 2ga/ZyxDhgHR82uh1EXvJJCAg0I8v+EfLnmfKsBpb+K8YwEtEmDjCPUfcFjzmoxvLSuiq
+	 jAoEXm3SSMyeJNaNc5UVkEA8tbyzSOT+wcE8TIE4r+siIHbji6JVtlmYQuuOX7QI2G8mb
+	 52Aalm91nik0tSgXkPlVgV8v3Us0iE3fmgmJ0+gpuKr1khR8el7SMHazuKtDJgjY8w2Aa
+	 utDTXKGxidx1hYxzRbnTaMDd20TM5aSU4hc+scXyLVxcAnlwal47n26rUQQP9suMpVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PFFOCwn/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=io4Bl6BE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B91E1606A322;
-	Thu,  3 Dec 2026 15:26:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF93606A322
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:28:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PFFOCwn/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC7C71F00893;
-	Thu,  3 Dec 2026 15:26:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=io4Bl6BE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C00421F000C1;
+	Thu,  3 Dec 2026 15:28:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311591;
-	bh=Ei3X8Vuf9atlLXr2fXUVDxfSz1yiqXkiZL44/KSFzes=;
+	s=k20260515; t=1796311694;
+	bh=Uyu7nzYJ63Z2PMRoQtoQ8CWeycUMyqs/aMFQiPW92Io=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PFFOCwn/m2rxG8jGrO/4+L6iVEzY03Gsfsf2SCh9oBl05au4Yd/zreKwsiuJy2Ewm
-	 KwR07B/VPWDb29TM9CWJsZHWasLm0VafyexT0/taLzJvrTrHloRKuBEx3TNbdR3sGY
-	 SMcLYEH20JMW8qceRbKuWwGcENKIGwRdABz/cgJBz0/KbEbrUl4Qpoit5ACAiuRa40
-	 +z0jBR/TMbKzGaI2FTYt4GIWOTJLhRLspstvwK1whn0BqjOu5V+qwWfuIqTxbYwpNI
-	 IppwF3hpYq59eRuHEevSCxMh2+5Cvse5vWCwHLZZAthUWeL8Eky4Ehlus00MeX+fRW
-	 5lDK4Gz6j5xPw==
-Message-ID: <sashiko-outbox-248104@kernel.org>
+	b=io4Bl6BEp6QFRcJRZad620MVHq8S2JBvcPfzsp6N8x3ZGPb3Kp6PYrWJXZuaP9Ebz
+	 mSSpRPNWMD6ux1TiC6kfB8fsJt80JyOT3cewHpdEGhRIE2wvOKpXXSoksp3jHatzwp
+	 JiMr+eysYjcYFBfzFHQE5Svvt0ANjso8HhYlEsN5T4nYjV51bOlXUfeSCLGM8Qgfuz
+	 1KIfI1coJiU3x2e73SnPjlZrDvOV4miZL9uaBrnTmOMhE13tpV8Xp3jnKdboUlIeiT
+	 0TFSceocTTSyXKqLHQN4Ioeb9pJuGxkGy/jsVah+OL4pZsuopCt5uFveuXWmsdeJGq
+	 EpRdXqh6Ltnlw==
+Message-ID: <sashiko-outbox-248107@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 01/14] dt-bindings: clock: exynos8855: add top &
- peric clock definitions
+Subject: Re: [PATCH v6 4/5] MIPS: dts: eyeq5: add MSI controllers
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Raghav Sharma" <raghav.s@samsung.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <360067785.01796310602029.JavaMail.epsvc@epcpadp1new>
-References: <20261203151046.1562399-1-raghav.s@samsung.com>
- <CGME20261203145313epcas5p3accdfc9b0ef003ebf6d609ee5d370993@epcas5p3.samsung.com>
- <360067785.01796310602029.JavaMail.epsvc@epcpadp1new>
+To: "Gregory CLEMENT" <gregory.clement@bootlin.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-eyeq5_msi-v6-4-8ffe74494bd2@bootlin.com>
+References: <20261203-eyeq5_msi-v6-0-8ffe74494bd2@bootlin.com>
+ <20261203-eyeq5_msi-v6-4-8ffe74494bd2@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 15:26:31 +0000
+Date: Thu, 03 Dec 2026 15:28:14 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,90 +60,79 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: clock: exynos8855: non-canonical property order in
-  schema
-- [Low] dt-bindings: clock: exynos8855: double colon in YAML literal
-  description
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] irqchip/eyeq5-msi: missing irq_pre_redirect causes GIC
+  interrupt storm
 --
 
-commit 49d89bb347644aa6372595a1ab0713bd560645b2
-Author: Raghav Sharma <raghav.s@samsung.com>
+commit c2600b2477722b6bc60b82e5cabce2f821979819
+Author: Gregory CLEMENT <gregory.clement@bootlin.com>
 
-dt-bindings: clock: exynos8855: add top & peric clock definitions
+MIPS: dts: eyeq5: add MSI controllers
 
-This commit adds the Device Tree binding schema and clock ID header for
-the Samsung Exynos 8855 CMU_TOP and CMU_PERIC clock controllers.
+This commit adds the msi0 and msi1 MSI controller nodes to eyeq5.dtsi, wired
+to level-triggered GIC shared interrupts and reserved memory doorbell windo=
+ws.
 
-> diff --git a/Documentation/devicetree/bindings/clock/samsung,exynos8855-c=
-lock.yaml b/Documentation/devicetree/bindings/clock/samsung,exynos8855-cloc=
-k.yaml
-> new file mode 100644
-> index 0000000000000..486b7347ad440
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.ya=
-ml
-
-[ ... ]
-
-> +description: |
-> +  Exynos 8855 clock controller is comprised of several CMU units, genera=
-ting
-> +  clocks for different domains. Those CMU units are modeled as separate =
-device
-> +  tree nodes, and might depend on each other. Root clocks in that clock =
-tree are
-> +  two external clocks:: OSCCLK/XTCXO (76.8 MHz) and RTCCLK/XrtcXTI (3276=
-8 Hz).
-
-[Severity: Low]
-This isn't a bug, but "clocks::" uses a double colon inside a literal
-block where a single colon is ordinary text.  Commit b3edadcb9e30
-("dt-bindings: clock: Drop incorrect usage of double '::'") removed this
-pattern across clock bindings; should this be "clocks:" instead?
-
-[ ... ]
-
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - samsung,exynos8855-cmu-peric
-> +      - samsung,exynos8855-cmu-top
+> diff --git a/arch/mips/boot/dts/mobileye/eyeq5.dtsi b/arch/mips/boot/dts/=
+mobileye/eyeq5.dtsi
+> index cec5ad8752285..ab63a90ed3e92 100644
+> --- a/arch/mips/boot/dts/mobileye/eyeq5.dtsi
+> +++ b/arch/mips/boot/dts/mobileye/eyeq5.dtsi
+> @@ -309,6 +309,28 @@ gpio1: gpio@1500000 {
+>  			resets =3D <&olb 0 26>;
+>  		};
+> =20
+> +		msi0: msi-controller@5840000 {
+> +			compatible =3D "mobileye,eyeq5-msi";
+> +			reg =3D <0x0 0x05840000 0x0 0x10>,
+> +			      <0x0 0x05840040 0x0 0x20>;
+> +			interrupt-parent =3D <&gic>;
+> +			msi-controller;
+> +			#msi-cells =3D <0>;
+> +			interrupts =3D <GIC_SHARED 7 IRQ_TYPE_LEVEL_HIGH>;
+> +			memory-region =3D <&pci0_msi_reserved>;
+> +		};
 > +
-> +  clocks:
-> +    minItems: 1
-> +    maxItems: 4
-> +
-> +  clock-names:
-> +    minItems: 1
-> +    maxItems: 4
-> +
-> +  "#clock-cells":
-> +    const: 1
-> +
-> +  reg:
-> +    maxItems: 1
+> +		msi1: msi-controller@5840010 {
+> +			compatible =3D "mobileye,eyeq5-msi";
+> +			reg =3D <0x0 0x05840010 0x0 0x10>,
+> +			      <0x0 0x05840060 0x0 0x20>;
+> +			interrupt-parent =3D <&gic>;
+> +			msi-controller;
+> +			#msi-cells =3D <0>;
+> +			interrupts =3D <GIC_SHARED 48 IRQ_TYPE_LEVEL_HIGH>;
 
-[ ... ]
+[Severity: High]
+Can wiring msi0 and msi1 to level-triggered GIC interrupts cause an interru=
+pt
+storm on SMP when an MSI vector is redirected to another CPU?
 
-> +required:
-> +  - compatible
-> +  - "#clock-cells"
-> +  - clocks
-> +  - clock-names
-> +  - reg
+In commit "irqchip: irq-eyeq5-msi: add EyeQ5 PCIe MSI controller driver",
+eyeq_msi_irq_chip sets irq_chip_redirect_set_affinity and the parent ops use
+msi_lib_init_dev_msi_info directly.  Neither sets irq_pre_redirect, leaving
+hardware ack in eyeq_msi_ack_irq().
 
-[Severity: Low]
-Should reg be placed right after compatible in both properties and
-required, with both sections using the same order?
+When an MSI vector targets a CPU other than the parent GIC CPU,
+eyeq_msi_isr() calls generic_handle_demux_domain_irq() ->
+demux_redirect_remote().  With irq_pre_redirect unset, demux_redirect_remot=
+e()
+queues desc->redirect.work on the target CPU without clearing GCSR_IRQSTATU=
+S.
 
-Per Documentation/devicetree/bindings/writing-schema.rst and
-dts-coding-style.rst, compatible is followed immediately by reg, then
-common properties, and properties and required should use the same order
-(here "#clock-cells" also appears before clocks in required but after
-clock-names in properties).
+With GCSR_IRQSTATUS still pending, eyeq_msi_isr() spins through all
+EYEQ_MSI_MAX_DRAIN iterations and the level-triggered GIC line re-fires unt=
+il
+the target CPU runs irq_redirect_work() -> eyeq_msi_ack_irq().  If
+desc->action is NULL, the work is dropped and the GIC line stays asserted.
+
+Implementing irq_pre_redirect on eyeq_msi_irq_chip to ack GCSR_IRQSTATUS,
+setting info->chip->irq_pre_redirect =3D irq_chip_pre_redirect_parent in a
+custom init_dev_msi_info callback, and using a no-op irq_ack under CONFIG_S=
+MP
+(as in dw_pcie_init_dev_msi_info()) would avoid this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203151046.1562=
-399-1-raghav.s@samsung.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-eyeq5_msi-=
+v6-0-8ffe74494bd2@bootlin.com?part=3D4
