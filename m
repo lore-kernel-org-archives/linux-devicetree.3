@@ -1,85 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287918;
-	b=xZJ8MBNxlTsLEIYb2F2XqPR9VAFBgIWcKGSLPpLuqwMoZDSWivUNmeUA4QuCC5tIqxZ1
-	 3CFWaI23RKzx7EZMG/qTuiGsEzaEncq1BLbRGnqfnjAciJ+bTtjE6mhTT8Fkm0+4H+lcR
-	 F7Dd2lmlurm5Uk6dcImimlK3X8tyKu0Z/A7V/ALTQZlUU3mYBw1OjnYXUlc68QBp32zR4
-	 W0UVxUje9P+2llinvPetoAwHB+ocPEq7GhhOlUwobNgxHnaQ5U4ijINdMjSwH3yR/vzgA
-	 mDCt/MAXspl9wnkC6gJcL7+JtIVl7lg7k+Sjali4wx01kO0gjJ7HZ15MmNs37AJHzEQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287918;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=OggV6K9aHyQXsw0SwogKTFMGuvmMZWbt7+y3Hxy6A1k=;
-	b=rRE13P5lzCMQAKrkr975otLEIAxShJQlvvSyLtcUeoB/FG5ROGHghvBiafONHSfGqIyB
-	 hZln/vZfvWOZVGcrqYP8mps+hK42YfTEXAiZ+IQ2D7aaNrcph1bvlvtl5xL9wzOpH9Alb
-	 fQ10N9q6bdaTvMPCq2CmduM289LXrjFIZoydqn/r0Q4ss/APz3FweAJYTsZm03TuH4iwE
-	 IYPc9dFT8UwGibqO6C1DGvrSKMdhu5Jy04PcogYhvCzVlSnhahHgWKnKEycWMoz97q2u5
-	 CDAkxpmEX1e8QumXR4dgKXdb5dBc7ZqjTfGpZeKQvRq/HcU6GnzimE7GnaaXf6aRKhQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=YqVw8xnR;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796288047;
+	b=FSUYXlJE/cL3amSbUd6Dq0LeQ8cPTsZ9Y/w9i44LYWrktZ0L0fYnSuLMITX1rOvYTns7
+	 aoV4xoECH15+P8x7+x2YA1iE1c+20Ygdg10VNQRt0RDmmIM5l+wBA2sA8MMrAsh9WM3dD
+	 RUKjioSRt6ly5jo2zLKofL6UDwJls5a2JPatvWdk/Pzv0TbZ7fDGadZnpXPY6aKh1Z2SJ
+	 4Mi3fgDSPEBDvixqcg0ihLeCzdrR1XSJc1EOmlkOW7CzXqeoQHYwYDtcRgxGXxxqQ76vi
+	 KA6YRtGJAhHIbECBWZzp7xbpIY2RcE+dbKVHECkEu4a9XoeAG3se0F5ydUIzPQKYKNg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288047;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7qU1EZpFQ981LxQ/YDTEnBIzKBz/qTbd1uvs62HkSqY=;
+	b=euJ5DEd5xu1lB7YqmSMFpVB5fOJs+G34PWMC/xk7oCGBVKU3qjoYMvjRVspZP3U5IXM4
+	 ZefVPb8u0FeDgzTXC5iFrenxS3lKIpfQb4iGorYnQe0C3gcsY6surQ4QYMCImjGLjMUKv
+	 TwygzViSTIZt3wqxsnIQmstHO7Z6S54aOFpASPez8DUdKwqHCDnrpT1gTqUZf6EVoMgaw
+	 znmefaUUNg4fOVAiCcY3zyTkSzr+mZhYgZm/k/3iJqfWjk03UtEgxCqVchF5tthTdcuCY
+	 h4w6+hZD9YV0kWQUTHw7gZoy1c2cajZrv2ZORoonF7iMNXMJlfK7uqPSFtalgHwnTHg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqujlVkQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17331606A32C
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 08:54:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqujlVkQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796288046;
+	b=veKL8BuGXi3Rs7DNUdLjmrmieEtT6Q5kVtAj25VZElTRvV/WP4v+yQ9tgXTIKWNuEyZF
+	 KaRZzp5z67KxTWEII5YGX5MldaLJkiGMDSKXWmb2ueCS/qK2rkf8PEGLwXGd9KyYyqMjn
+	 83hQWYyJbKWfs6Mb3FZvpD9NOo0GcoJnqZVbJc3D5fEHPw4ZcQf6BjUzI6rd/ZNZjYaIo
+	 qM4T3+HaUdPb95wYml7lgf/VGB6y/PFRllGeW3JuBZgI3nAKjz3S64EZBY6QQV3MHIBAQ
+	 XuG7uQ7OOS26PoIqpx1AQ73HG+hwdF5Nl/jkrmolWwJcc43bjuJXtdKaUMXn44kFErg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796288046;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7qU1EZpFQ981LxQ/YDTEnBIzKBz/qTbd1uvs62HkSqY=;
+	b=qpWjBmeM8B6UBQJ4L5tz2kywiU58kEQQklPGtjMvH47JwhMYQ5uchci2duzdvNy/Fnh3
+	 xS6Q4w2xbaWP7Z6aRF0moZwohL/cQ5Q0/ZPk5xP3C8NCEGUZhQUYHwe4IvBitE5j5p4v0
+	 pUMIP6Jqo/ErGpTgw/QEvxjDy4ggn2MV/cGn36giXP2b4UXs8Zs4B0cIA41M5bh3jM056
+	 mGkFf/NFsukzE11ERN9XVNk3mz41l2UmiyzxRafvWj6Go5Z5jWZOzMQQJvVlaNBa3SqrL
+	 xEB3q9gIaUTwJPxGuUjQAtOSefaX6dLgdJ5Vef+hSvJZEj2+hmPzbw76fHbt4bDWuHg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36884606A695
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 08:51:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36884606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=YqVw8xnR
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so12572671f8f.1
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 00:51:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1796287917; x=1796892717; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OggV6K9aHyQXsw0SwogKTFMGuvmMZWbt7+y3Hxy6A1k=;
-        b=YqVw8xnRpT5+a5tmR5tjr887u3/o7Xm+u13O7GPC870x5IjAOp6CyMcJu6NiseGk6j
-         hELubrIz6eJBB6UkRnq8XK16DToZc1zFpsXiIzmFam22OmhLXzIq9w4wzX9tpYAYFsbZ
-         Cny3WsWn9RH2pYVxN3VK9D+6u4/pjlB203rhk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796287917; x=1796892717;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OggV6K9aHyQXsw0SwogKTFMGuvmMZWbt7+y3Hxy6A1k=;
-        b=Q76PGaC9yRPOtoT9l6Ek/81ewEYfw48x4cruFMPLj9wXT77x8+MjIV5jPF14webhU7
-         DuAm1vOP4IBnZLi/8BH7Z52c9HZA8poh2BvDZIKcOvgJUfMdcmpsiYaapgwe1lQekLQa
-         8kqieVC+pO4wd9wA68CsdjXQDJUUq9oqf3d6C83fCxT2GigfPm25cyt5TaLeUgIo0/MV
-         xI9qWAPMdIgRK9mYcGWEJiDz9uLw/naWGOD2HYmXH6/ylbotHLTcTdxXCSt3pyd1/7t3
-         5AdxcnlxFLmrmL7an/ZDxn5yBtqyYmlUzZHnVaJKtL3k0aIEQYFf87Eh5o4L3/nDpn4H
-         jo4Q==
-X-Forwarded-Encrypted: i=1; AL+hErEsaf0E/xMvwhPAS+SL52BJFwELb/epRDdTkAuczASqJZo5TljBs3T2LbRv58Iv4Rvwu8KiV4esYjmF@vger.kernel.org
-X-Gm-Message-State: APuU4Z+z+6Hue/z2KEYCo8HbIMYLx+3OtyF4WvEgn3K890kOajwEKfsU
-	UlVRAml6d8qOVQE9FK9qFLvNk7Cc4c8ZpQm9jpbA+CdZUX+mENMsGooQjk9vK4PKQyk=
-X-Gm-Gg: AZFdTZf06QK5vxFJ5p705ok7OwdqMGc5hBCKDnDPd0oX/4RnqGkubzQ25vwBLWL+6Vl
-	byrGlRAUHLKGLrTkxXCnNziN1SrCJvT4/8uxzw2EQeZM0juUjtrv+LP7Hop1dvIcSLfRX4aETJk
-	jibu0J0KviNryMrUqdjTo+tVhlIow2iO/tanL/DgeMk8B9wWJVDPRVMFm5PGogkKnDkk2iPdocX
-	ieUaxDlF6aWRPB+HjT0nEolmMnpnKF9q68joY4S6A3nLJ8hKkWmyHbjmfFW0aQz2V2IMRYNMc0o
-	Ojy5zU1kbba8MEquBr4H9T20cZYea7PwDeXS6/D3TuvsLL8n3B4L/2POCJaUqeTWoSyt8lhIQmz
-	VZBVBLiloRvf0n13qd6wC5LG6FbbKCbiIGJgc95oXlVAqij3gmry6nXSGFvo7McaLDKJJL+p3Sr
-	pfGGOYEFlEnWZrk29olbaeyHyYGh+AAQ/2GFoST2Z07tD6KQypiDYH5dipR+yza01UPAgeDnYbD
-	HMT58K01FqudjVZH6nINFuGhfYwN4nRAfXXkzoPR29c26QHUuLYBio9PrPiN+LXlEd+itr72b65
-	WWzRuFTR6zPvtkvkLZVmmOGjA1l1uky3cXTgw30HnSCiTMCUwMSvbS1UbQAsEaxMJ+KVdj87Yxu
-	kJjloYydS1g==
-X-Received: by 2002:a05:6000:2c0e:b0:48c:58d5:30fb with SMTP id ffacd0b85a97d-4abad5ac62emr86099438f8f.5.1796287916779;
-        Thu, 03 Dec 2026 00:51:56 -0800 (PST)
-Received: from localhost (dynamic-2a00-1028-8382-0206-0000-0000-0000-0a68.ipv6.o2.cz. [2a00:1028:8382:206::a68])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ceabeb4c7esm4614661f8f.18.2026.12.03.00.51.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:51:56 -0800 (PST)
-From: =?utf-8?q?Roman_Smr=C5=BE?= <roman@amarulasolutions.com>
-Date: Thu, 03 Dec 2026 09:51:32 +0100
-Subject: [PATCH v3 5/5] ASoC: pcm179x: Add support for pcm1975
+	by smtp.kernel.org (Postfix) with ESMTPS id 2391F1F000C1;
+	Thu,  3 Dec 2026 08:54:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796288046;
+	bh=7qU1EZpFQ981LxQ/YDTEnBIzKBz/qTbd1uvs62HkSqY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=TqujlVkQYdMZCLorInFVrhZA9CLzic8ZccYE4jvrgJVIkuhneMGd33QuM7bumv/ju
+	 egDO7eTFGUgxiXD3ppar6lnFxTfCzIyocqLIYnLc22azqKKFxSRae8OhSR8ii/lcyo
+	 4abCfbUDQxLvl9iQdxs6k/RWSa3l3Z/X2D+q5aWIV7H26Q5EKH/NF/9yVtXKElujd3
+	 1LggL60ByeKrs47iNB66eNzL2ucsyAv/bp6k3fehOnXE3mfmeB2Zyj233pFKqgBFUF
+	 BFUgmw1uI0+rDvsn27qJ0Egd2jPPLkPj/jvJ+JFZiWvZJAt1kaNmc2aQcot8xy34co
+	 eHhdrfdDnzmJQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 777D04F882;
+	Thu,  3 Dec 2026 08:54:05 +0000 (UTC)
+From: Dang Huynh via B4 Relay <devnull+dang.huynh.mainlining.org@kernel.org>
+Date: Thu, 03 Dec 2026 08:54:04 +0000
+Subject: [PATCH v2] arm64: dts: rockchip: Add CD GPIO to Orange Pi
+ 5/5B/5Pro
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,201 +84,89 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261203-work-v3-5-e8a96f1c44e8@amarulasolutions.com>
-References: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
-In-Reply-To: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
-To: Peter Rosin <peda@lysator.liu.se>, 
- =?utf-8?q?Martin_Povi=C5=A1er?= <povik+lin@cutebit.org>, 
- Lars-Peter Clausen <lars@metafoo.de>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Shenghao Ding <shenghao-ding@ti.com>, 
- Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>, 
- Sen Wang <sen@ti.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>
-Cc: asahi@lists.linux.dev, linux-sound@vger.kernel.org, 
- patches@opensource.cirrus.com, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-amarula@amarulasolutions.com, 
- =?utf-8?q?Roman_Smr=C5=BE?= <roman@amarulasolutions.com>
-X-Mailer: b4 0.16.0
+Message-Id: <20261203-orange-pi-5-sdcard-v2-1-f72b4310cbc5@mainlining.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NwQ6CQAxEf8X0bA1dENST/2E4LEuBGt0lXSQaw
+ r8LePf4JjPzJoiswhEuuwmUR4kS/AJmvwPXWd8ySr0wmMTkRIYw6Jb2gkeMtbNa4/nkqsamjgw
+ XsAx75Ube2+mt/HF8VXd2w/q0NjqJQ9DPZh1p7f0VjISEnKXEhcvyyibXpxX/EC++PQRtoZzn+
+ QuiGbXuywAAAA==
+X-Change-ID: 20261121-orange-pi-5-sdcard-98cbfa3c12e7
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, Dang Huynh <dang.huynh@mainlining.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796288044; l=1890;
+ i=dang.huynh@mainlining.org; s=20250917; h=from:subject:message-id;
+ bh=+/no/WyG5ReNw2vXr7t7fL1dgShbFIKsDspSXk05jfE=;
+ b=la0KNp4ZHMN1MBIcofsQ9V0tcrGuvLXCoyzSShuxpORT7FWuZo0nORve9cSIkDoLX0SXJn6BE
+ 8TiGb3gOIxdDm/w7ON+6sgq9cLx9454Z9evmvGwKtZORI5NMp1zRBh6
+X-Developer-Key: i=dang.huynh@mainlining.org; a=ed25519;
+ pk=RyzH4CL4YU/ItXYUurA51EVBidfx4lIy8/E4EKRJCUk=
+X-Endpoint-Received: by B4 Relay for dang.huynh@mainlining.org/20250917
+ with auth_id=526
+X-Original-From: Dang Huynh <dang.huynh@mainlining.org>
+Reply-To: dang.huynh@mainlining.org
+Content-Transfer-Encoding: 7bit
 
-The PCM1795 is register compatible with the PCM1792A, but it encodes two
-of the register 18 FMT[2:0] values differently: code 001 selects 32-bit
-standard data instead of 20-bit, and code 100 selects 32-bit I2S instead
-of 16-bit I2S. It has no 20-bit format at all. The PCM1796 shares the
-PCM1792A encoding.
+From: Dang Huynh <dang.huynh@mainlining.org>
 
-The model is read with device_get_match_data(), so each bus driver
-carries the model in its own of_device_id table. The tables cannot be
-moved to the common file: MODULE_DEVICE_TABLE() aliases a table that has
-to be defined in the same translation unit.
+CD GPIO is currently not defined in Orange Pi 5, this breaks
+SD card hotplugging.
 
-Signed-off-by: Roman Smrž <roman@amarulasolutions.com>
+The SDMMC_DET_L pin is connected to GPIO0_A4 on both OPi 5[0],
+OPi 5B[1] and OPi 5 Pro[2].
+
+[0]: https://drive.google.com/file/d/1Wsp-Q7IyG0Ky_W-z1n5oXcFG4oqIbtOb/view?usp=sharing
+[1]: https://drive.google.com/file/d/19iPdpAXhA1vFkVOgG5Sz7L6cV8BB6004/view?usp=sharing
+[2]: https://drive.google.com/file/d/1qs1DratHuh7C6J6MEtQIwUsiSrg8qgTi/view?usp=sharing
+
+Signed-off-by: Dang Huynh <dang.huynh@mainlining.org>
 ---
- sound/soc/codecs/pcm179x-i2c.c |  3 ++-
- sound/soc/codecs/pcm179x-spi.c |  6 ++++--
- sound/soc/codecs/pcm179x.c     | 48 +++++++++++++++++++++++++++++++++++++-----
- sound/soc/codecs/pcm179x.h     | 10 +++++++--
- 4 files changed, 57 insertions(+), 10 deletions(-)
+Changes in v2:
+- Configure pinmux for CD GPIO
+- Link to v1: https://patch.msgid.link/20261121-orange-pi-5-sdcard-v1-1-e431e7c46ba0@mainlining.org
+---
+ arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dtsi | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/sound/soc/codecs/pcm179x-i2c.c b/sound/soc/codecs/pcm179x-i2c.c
-index e81e20fadadf..751f4b74647a 100644
---- a/sound/soc/codecs/pcm179x-i2c.c
-+++ b/sound/soc/codecs/pcm179x-i2c.c
-@@ -32,7 +32,8 @@ static int pcm179x_i2c_probe(struct i2c_client *client)
- #ifdef CONFIG_OF
- static const struct of_device_id pcm179x_of_match[] = {
- 	{ .compatible = "ti,pcm1792a", },
--	{ .compatible = "ti,pcm1796", },
-+	{ .compatible = "ti,pcm1795", .data = (void *)PCM1795, },
-+	{ .compatible = "ti,pcm1796", .data = (void *)PCM1796, },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, pcm179x_of_match);
-diff --git a/sound/soc/codecs/pcm179x-spi.c b/sound/soc/codecs/pcm179x-spi.c
-index 4b873f2986c7..c1b8a995f2ab 100644
---- a/sound/soc/codecs/pcm179x-spi.c
-+++ b/sound/soc/codecs/pcm179x-spi.c
-@@ -31,14 +31,16 @@ static int pcm179x_spi_probe(struct spi_device *spi)
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dtsi b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dtsi
+index 2db6ee95e504..73e41ec63c54 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dtsi
+@@ -226,6 +226,12 @@ hym8563_int: hym8563-int {
+ 		};
+ 	};
  
- static const struct of_device_id pcm179x_of_match[] __maybe_unused = {
- 	{ .compatible = "ti,pcm1792a", },
--	{ .compatible = "ti,pcm1796" },
-+	{ .compatible = "ti,pcm1795", .data = (void *)PCM1795, },
-+	{ .compatible = "ti,pcm1796", .data = (void *)PCM1796, },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, pcm179x_of_match);
- 
- static const struct spi_device_id pcm179x_spi_ids[] = {
- 	{ "pcm1792a", 0 },
--	{ "pcm1796", 0 },
-+	{ "pcm1795", PCM1795 },
-+	{ "pcm1796", PCM1796 },
- 	{ "pcm179x", 0 },
- 	{ },
- };
-diff --git a/sound/soc/codecs/pcm179x.c b/sound/soc/codecs/pcm179x.c
-index 559ecaa32f59..8b21a141f665 100644
---- a/sound/soc/codecs/pcm179x.c
-+++ b/sound/soc/codecs/pcm179x.c
-@@ -19,6 +19,7 @@
- #include <sound/soc.h>
- #include <sound/tlv.h>
- #include <linux/of.h>
-+#include <linux/property.h>
- 
- #include "pcm179x.h"
- 
-@@ -63,6 +64,7 @@ struct pcm179x_private {
- 	struct regmap *regmap;
- 	unsigned int format;
- 	unsigned int rate;
-+	enum pcm179x_type codec_model;
- };
- 
- struct pcm179x_fmt_table {
-@@ -71,7 +73,17 @@ struct pcm179x_fmt_table {
- 	unsigned int value;	/* FMT[2:0] */
- };
- 
--static const struct pcm179x_fmt_table pcm1792a_fmt[] = {
-+/*
-+ * Register 18 FMT[2:0] is not encoded the same way by every model: value 001
-+ * and value 100 are 20-bit and 16-bit I2S on the PCM1792A/PCM1796 but 32-bit
-+ * and 32-bit I2S on the PCM1795, and neither model has a 32-bit
-+ * left-justified mode.
-+ *
-+ * The PCM1792A/PCM1796 have no 32-bit format at all, so a 32-bit container
-+ * keeps the 24-bit value and is clocked out as 24-bit data, as this driver has
-+ * always done. Only the PCM1795 has real 32-bit formats.
-+ */
-+static const struct pcm179x_fmt_table pcm179x_fmt[] = {
- 	{ SND_SOC_DAIFMT_RIGHT_J, 16, 0 },
- 	{ SND_SOC_DAIFMT_RIGHT_J, 24, 2 },
- 	{ SND_SOC_DAIFMT_RIGHT_J, 32, 2 },
-@@ -82,12 +94,36 @@ static const struct pcm179x_fmt_table pcm1792a_fmt[] = {
- 	{ SND_SOC_DAIFMT_I2S,     32, 5 },
- };
- 
-+static const struct pcm179x_fmt_table pcm1795_fmt[] = {
-+	{ SND_SOC_DAIFMT_RIGHT_J, 16, 0 },
-+	{ SND_SOC_DAIFMT_RIGHT_J, 24, 2 },
-+	{ SND_SOC_DAIFMT_RIGHT_J, 32, 1 },
-+	{ SND_SOC_DAIFMT_LEFT_J,  24, 3 },
-+	{ SND_SOC_DAIFMT_LEFT_J,  32, 3 },
-+	{ SND_SOC_DAIFMT_I2S,     24, 5 },
-+	{ SND_SOC_DAIFMT_I2S,     32, 4 },
-+};
++	sdmmc {
++		sdmmc_det_gpio: sdmmc-det-gpio {
++			rockchip,pins = <0 RK_PA4 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++	};
 +
-+struct pcm179x_model {
-+	const struct pcm179x_fmt_table *fmt;
-+	unsigned int num_fmt;
-+};
-+
-+static const struct pcm179x_model pcm179x_models[] = {
-+	[PCM1792A] = { pcm179x_fmt, ARRAY_SIZE(pcm179x_fmt) },
-+	[PCM1795] = { pcm1795_fmt, ARRAY_SIZE(pcm1795_fmt) },
-+	[PCM1796] = { pcm179x_fmt, ARRAY_SIZE(pcm179x_fmt) },
-+};
-+
- static int pcm179x_fmt_value(struct pcm179x_private *priv, unsigned int fmt,
- 			     unsigned int width)
- {
--	for (unsigned int i = 0; i < ARRAY_SIZE(pcm1792a_fmt); i++)
--		if (pcm1792a_fmt[i].fmt == fmt && pcm1792a_fmt[i].width == width)
--			return pcm1792a_fmt[i].value;
-+	const struct pcm179x_model *model = &pcm179x_models[priv->codec_model];
-+	const struct pcm179x_fmt_table *fmt_tbl = model->fmt;
-+
-+	for (unsigned int i = 0; i < model->num_fmt; i++)
-+		if (fmt_tbl[i].fmt == fmt && fmt_tbl[i].width == width)
-+			return fmt_tbl[i].value;
- 
- 	return -EINVAL;
- }
-@@ -191,7 +227,7 @@ static struct snd_soc_dai_driver pcm179x_dai = {
- 		.rates = SNDRV_PCM_RATE_CONTINUOUS,
- 		.rate_min = 10000,
- 		.rate_max = 200000,
--		.formats = PCM1792A_FORMATS, },
-+		.formats = PCM179X_FORMATS, },
- 	.ops = &pcm179x_dai_ops,
- };
- 
-@@ -226,6 +262,8 @@ int pcm179x_common_init(struct device *dev, struct regmap *regmap)
- 	if (!pcm179x)
- 		return -ENOMEM;
- 
-+	pcm179x->codec_model =
-+		(enum pcm179x_type)(uintptr_t)device_get_match_data(dev);
- 	pcm179x->regmap = regmap;
- 	dev_set_drvdata(dev, pcm179x);
- 
-diff --git a/sound/soc/codecs/pcm179x.h b/sound/soc/codecs/pcm179x.h
-index 0039ca8ee742..a2188425d163 100644
---- a/sound/soc/codecs/pcm179x.h
-+++ b/sound/soc/codecs/pcm179x.h
-@@ -8,8 +8,14 @@
- #ifndef __PCM179X_H__
- #define __PCM179X_H__
- 
--#define PCM1792A_FORMATS (SNDRV_PCM_FMTBIT_S32_LE | SNDRV_PCM_FMTBIT_S24_LE | \
--			  SNDRV_PCM_FMTBIT_S16_LE)
-+enum pcm179x_type {
-+	PCM1792A,
-+	PCM1795,
-+	PCM1796,
-+};
-+
-+#define PCM179X_FORMATS (SNDRV_PCM_FMTBIT_S32_LE | SNDRV_PCM_FMTBIT_S24_LE | \
-+			 SNDRV_PCM_FMTBIT_S16_LE)
- 
- extern const struct regmap_config pcm179x_regmap_config;
- 
+ 	sound {
+ 		hp_detect: hp-detect {
+ 			rockchip,pins = <1 RK_PD5 RK_FUNC_GPIO &pcfg_pull_none>;
+@@ -282,10 +288,13 @@ &sdhci {
+ &sdmmc {
+ 	bus-width = <4>;
+ 	cap-sd-highspeed;
++	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
+ 	disable-wp;
+ 	max-frequency = <150000000>;
+ 	no-mmc;
+ 	no-sdio;
++	pinctrl-names = "default";
++	pinctrl-0 = <&sdmmc_bus4 &sdmmc_clk &sdmmc_cmd &sdmmc_det_gpio>;
+ 	sd-uhs-sdr104;
+ 	vqmmc-supply = <&vccio_sd_s0>;
+ 	status = "okay";
 
--- 
-2.56.1
+---
+base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
+change-id: 20261121-orange-pi-5-sdcard-98cbfa3c12e7
+
+Best regards,
+--  
+Dang Huynh <dang.huynh@mainlining.org>
+
 
