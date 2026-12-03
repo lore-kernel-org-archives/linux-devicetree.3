@@ -1,104 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305097;
-	b=3ekEDmFhey+7om0Gal5rmsW+8MIHjmvg3ThMvlul58Nyrk9xOaqmODE4/iTfGMl+9a5D
-	 Vd5D0pEq0zANQ9qBHqm2fM2LArK9sawWNLNEg3TnjNTMMENUQoqfQ95jvLm4es4kgbcOG
-	 KdmU5jnemCZEHvB961qTN140D2TRi6/n57v8OFAWjXfXqGG3VH4b7mqz6giA6tz0CNQu0
-	 OGtJ/HtD65gqz9LXYePW9BYrzsx7jRDHZhCIyvpIWdao6THNYdiTTDqoixOFVRMr8SkEm
-	 Idkr3qBKTp42t3m5cxh0tzHEAJAZiDn3aD3AVY7NiWUdRpO+tGTt1P0LioWCB+G5e5w==
+	t=1796305132;
+	b=Y1Qf6elfDdnR4gOGxirw/mkyufiPdOXy1Di8RN86houy//mI46BDY4rPGMYi5zcsO/6H
+	 9vf9cOWkZ965HzgtWp1fuXO+rBSMRB3Qo6ZQpBFpgHk/q0S70YjZmADISXUzfvSvQZpkD
+	 5Vj3TkXriuj3RAXFD3SF1Deh3ue/tkWapmqaiv2paiWBap1/wEsKqgLuHSww9FipC3SwS
+	 5kBceP0XuobZKNjRqsedDt94yaHBTB+7Nh+U8GdlFTISTVDBW29jKWOTwbPPNdGpRkhLD
+	 ZoaPHc6AmunCG/kBq2hU29Ss+w+Jb7ThcHx4sRKkX+RI/qaaNSOXY0IyCQ8nX/B4+0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305097;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rEFg3Phn8PwTeZ0Oj1ZS4IG7ZSNSxSIZ7kF8GTdWvvw=;
-	b=fV6kZ5WwhXwLcreJgr0PEUCR8dFLyZIZGFDBx5iGm+va4fk0cDOWiaW4HLw1e7A/Qw5a
-	 lnvHLcbX+985FPvFZfmkPfCHXdPkK+fJ7pSD2RB8+zoNg+VriCXUlkBjXSps4Q55gDUy3
-	 0lXMh2K9nY3o4++k3m4Sa2/FE+HocP4s1hCVBi5EBefsovq5BgMJJvcHVxSSRv3TPbqfj
-	 4xJ0yOwvgDZ0Qcrf7kBCBlINDH69/5J3wHHqf0DN4Pk6rlZzGl2iHWuhpJsc2TFg7RfyP
-	 Zi8J8zYuHxr+QBSn41KVx08rut5XI42dBr+6mWNFZ5ZkZJRbpJ1REZfZwVgGtPjEg7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305132;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=KUfmHxYUe+qMcWZYnSOw7hopajrum7NQw0I1W5Kovl0=;
+	b=MSyeGqHvBOiKeSs5z8f1DBKCW8ejtea91MhCne8hpRRLbHEf0e4BSpZAEfeD2icpV1Nl
+	 Cct1g+zwHENozeePSGJqVYM9N6PjsYlzcyyXx7+V9dhhNKegk0fOodCXQcaUAFlrQ1MvH
+	 lyZQz3hv87rNwsxA/ltNmjZA4UizkiSpD5K84HvO2UtRS26HAgCJ1IFL2A18rHZwxSM+6
+	 FLkdPdRb7+mUQIfqyhOgzT76kUrz2tSmjTCpWOcwaA/IShyVB9F4015yN37FWVrUA7BaT
+	 wq2/CKkE/miw1JIoOT7mSZHsPHVU6JkNOsbYJ4hqssWE5l18rlqFMHwq+rTB59hl89Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zlv0N4OG;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juj+f2mZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CAD6606A32D
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 13:38:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CAD6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B2A606A322;
+	Thu,  3 Dec 2026 13:38:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zlv0N4OG
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so118378385e9.0
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 05:38:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796305095; x=1796909895; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rEFg3Phn8PwTeZ0Oj1ZS4IG7ZSNSxSIZ7kF8GTdWvvw=;
-        b=zlv0N4OGQE5qeRAFJOq3M1aV3f4y1H1JfPIbijUVHiBiuWluPDHd9pHqNGwK2Jn+Z+
-         GeWmYcyoGXy9kErwxKA6KqVOx8neyx8vyhw+nniA3TmGUreyWvHzn5wQlS1LSF8S3q8h
-         ssm88LU2EchDnIMPZaoPe7WJouPsqwaTSlwAYy020W/nrf18JaKu9I07XjmF0cBjOW1d
-         l//AqLvaj4Dbmq5QtJ73TJI0+XA4cLTkv6WfYU+c2XHfEAssJlb4kNE9Kn8+iy0KhCcb
-         4wDYV03Z2QMILch1Pga97zxi436zhwYTZAfyFaypMSS9Hn9+9x+4FbVOO5re/4QyQOj8
-         U2vA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796305095; x=1796909895;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rEFg3Phn8PwTeZ0Oj1ZS4IG7ZSNSxSIZ7kF8GTdWvvw=;
-        b=2x4TTLiAipY8bgXibtDcG2ZoN5yu/oHunnGPOz9Xq6zwL8wFnEupc0/rrYGqIh7c1w
-         2kBvfv+U5XPgzdhvVU0mKSKCYYLTdLzw50vQP+JtvuFFWqJkBNxjBIlWd9RVKNB2g8PI
-         1wFpyWh9AHz4tecHeq+YwnXMO4hvBhD1l564H39Rn6m2ftzNBiobbFl7xxuig90VwwgT
-         usU6arFakgxUEZDY34MHQBL5mxTAH3NwTVf0Oj/BHgoQAF51cEhGI78hWVunAqPJrUQR
-         PvUyLrkEMdfjGAvtyRBQ1BahoLLTchqkoA67/T8NwET1H+/hsEsPv5f2e4/UVVprRoeH
-         +pbA==
-X-Gm-Message-State: APuU4Z/eEAr80ntZ1GknXiEk0ZTxHUdEQlvdcq+WtE/cD7EmQKWjJy0z
-	xK6z+PIdDiPrjBSj0RORjatOR9TjU07DuV9lNXqCbR9zZYYPzIP4HHY2
-X-Gm-Gg: AZFdTZcclNsGTpfuLIB9Apb2LAljjVpiYyccSVn8Iq407YjAUqyAzOa0a8pKXFQyL6J
-	N7UpNOkhYclQcFB/K2rhpXYyjFmPmNK7PP1vG5t28zGx/FkqbtKBJYTgva/EqeZYINp5HmvhiA/
-	uxnacoiOmmOtj2DkQkaNw4GKE+gAdgnRC19QLNXsNBk+hrXgGL59WGd4tYT1flljnGad5Jdzql3
-	JMX85nB6PqHykudvorNqIuTXMmDMElFuX3xrXZ12xgzU9j9w3DhIojd9Mn6uQgWKwJLtcMEA1Vh
-	qX8TSzzXiOg2v1gOBHw7Hr9rRsG7AS/26PSBzVCm46KaUIKaTR8Ty9QYt+1fLc0wiuZc7lMdQhS
-	7iHYN7gl8ashxVn1MTCnA1Yvruz3GmTnY/txzzlm1XdLsTtEgbNUVAU0YZWQ677wl2/45EVXqQn
-	MbUzismrX05qgtb/40IaN5ckri04iYoVrWfC5hNs5esPZb0/M/7/QjufOO+nOjGfajf0R/T/GbO
-	pCTbjx1YE0R8BSI7s7o082f97N6gy9mpx8NtUbV6Jntptq/6nruo0oG6EnZ3sgPKngxn5apqrIw
-	X4S0A39nSTg9w50OmYKp8fd1JskbcvlfRYQrxYRbRSlIViFL8no/797GMwSm1zy8PzJDyORXarW
-	k/XZ/OIMJKKJbWV4LhhuQJk0=
-X-Received: by 2002:a05:600c:19d0:b0:4bb:65ed:b55c with SMTP id 5b1f17b1804b1-4bb88824b18mr853463135e9.33.1796305095318;
-        Thu, 03 Dec 2026 05:38:15 -0800 (PST)
-Received: from DESKTOP-BJ3EVC4.lan (89-148-88-41.pool.digikabel.hu. [89.148.88.41])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm79836155e9.3.2026.12.03.05.38.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:38:14 -0800 (PST)
-From: Abdur Rofik <rofikcoga@gmail.com>
-To: linux-arm-msm@vger.kernel.org
-Cc: devicetree@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Abdur Rofik <rofikcoga@gmail.com>
-Subject: Re: [PATCH v6 0/6] arm64: dts: qcom: add LG V60 ThinQ 5G (timelm) support
-Date: Thu,  3 Dec 2026 14:38:13 +0100
-Message-Id: <20261203133813.3089-1-rofikcoga@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261125032802.8460-1-rofikcoga@gmail.com>
-References: <20261125032802.8460-1-rofikcoga@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juj+f2mZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC2801F000C1;
+	Thu,  3 Dec 2026 13:38:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796305131;
+	bh=KUfmHxYUe+qMcWZYnSOw7hopajrum7NQw0I1W5Kovl0=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=juj+f2mZ7D6R+JihzuoRVEUK93z8f6XU3tbcnib+x77TKB15nkDePbk2R08m2B38d
+	 +x+q5cz59xpeC5gB2vLvJGJQwUTZ2gVIJgwx/XL7E7Dazkma4bSKlJfJt2Puq3jYIU
+	 r+QomYB6qwC6yK20Gblvxvfu3Pvrtf5HwfycSYUez9YbTn98s9r3jJ/6TmM6VhJ3ak
+	 yCUD2F5Dqhr15biQL4fG1PNV3ylPMV2/KGPYvxlnX6MX3xt257do4dno/RdFBrsAfT
+	 1dpenPhGARjDT+Qy3HuW7OK4b89kU1vRmjxUH6eCrAIE5xED+jnCp2ywbTBRC3VSB8
+	 d291OHY0N5ddg==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,21 +49,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: qcom: Add Seca TLMM
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yadu M G <yadu.mg@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <c4cf2f1fa386fb5ad4d58ecd87882579b336ecff.1796221003.git.yadu.mg@oss.qualcomm.com>
+References: <cover.1796221003.git.yadu.mg@oss.qualcomm.com>
+ <c4cf2f1fa386fb5ad4d58ecd87882579b336ecff.1796221003.git.yadu.mg@oss.qualcomm.com>
+Date: Thu, 03 Dec 2026 14:38:48 +0100
+Message-Id: <179630512823.127483.10079849929146939787.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-Hi everyone,
+On 2026-12-02 19:46 +0530, Yadu M G wrote:
+> Add device tree bindings for TLMM pin controller found in Qualcomm
+> Seca SoC.
+> 
+> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+> ---
+>  .../bindings/pinctrl/qcom,seca-tlmm.yaml      | 135 ++++++++++++++++++
+>  1 file changed, 135 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml b/Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml
+> new file mode 100644
+> index 000000000000..be683e31332b
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml
+> @@ -0,0 +1,135 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/pinctrl/qcom,seca-tlmm.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm Technologies, Inc. Seca TLMM block
+> +
+> +maintainers:
+> +  - Yadu M G <yadu.mg@oss.qualcomm.com>
+> +
+> +description:
+> +  Top Level Mode Multiplexer pin controller in Qualcomm Seca SoC.
+> +
+> +allOf:
+> +  - $ref: /schemas/pinctrl/qcom,tlmm-common.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: qcom,seca-tlmm
 
-Gentle ping on this v6 series [1], sent on November 25, in case it got
-lost around the late -rc window.
+I am even more confused now... I understood that other teams are working
+on seca while you are working on secaau, but this above is seca.
 
-All review feedback from v5 has been addressed (vendor consistency for
-the panel and touchscreen bindings/drivers, removing the board-level
-MAINTAINERS entry, and squashing the new board DTS into a single
-commit).
+Best regards,
+Krzysztof
 
-When you have a moment, could you please take a look?
-
-[1] https://lore.kernel.org/r/20261125032802.8460-1-rofikcoga@gmail.com
-
-Thanks,
-Abdur Rofik
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
