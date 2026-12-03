@@ -1,64 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269750;
-	b=rxSX7gHTWiZYu0QiQwWi1/UCKvZGUcfZHe6VwAh65CIuB57nCZWAqYczokv1myeA5D+D
-	 2Y6EEWV8XjExikZHd6VXY7LUBUjfX1AuwSB8sTVu4fGTqwrOKmMqhsZsGzX6US+o4NyAC
-	 GMEqiZPQCwGydbUwWwO/vIhZcnzDIx/cmW96cPMRNv4PfqhCnrQqH7EceO54GogvJDXN/
-	 7DKzAc5IDc3oS34uvTm6GbxIXAhm2li9xvuaPjUK8TLIvWgdx6D0H/t5TeynhYb7WRV+X
-	 EOsyG9/IkxQoBql6z2rj/Gxc4ep4A2p7ebLs91xBqxL67A2nN7/6mUdiDMABMq2cLfg==
+	t=1796269746;
+	b=ICzFZC7jmYfiYQDUxd8mKOfmb3p0QfZXOYrmkio1avhPCFqI6WNRM43Byd9jHKPdwhh+
+	 jj4jRJIEG1r9T59ptz5NiEib/U7qpm45L+irc1OwmQW3HrzlAK9LAddd9aT3vvyCgeQA5
+	 pLIcv03QYmLo3UD0+WO8QBkjbtKUlxk1y/+Ocv3z1zz3YtRGGTWJO+9yz1buuNZZ1NI0p
+	 EFcnlzbWsdWkyGfN4L+LcBpLrena8HFc5TIRV6XVyI8Y+umy3I8mOa2zeO/MnPfxfxNYK
+	 1Po3aLujuTrLKO8cNody9N8PfMPuQAvhNtG83sDbH6Em5WeFoz4SAH152SdROh+uiNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269746;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=WPnyqoMDDSFhu3hiuXsIZWmLwfmrj54ynFIURj6+Dp0=;
-	b=tPGx5quaoEf/7KyEHkCH9YIk61o60flT/HHCCHNBXS1ogHqIzn6XvOvcF4l67+JFuirW
-	 bPrCB4pLXZMwn7YIHGM8jCw7M7iNG4YsT5JaNU/yrMHXhw9Z9yCrz+s60ctHfXu5zntPD
-	 BP2utaAIb/NCKP8HdWPUP/CIRlufpPzKyrBm0OTCrZC5qvx3wZQQIbgyKWImOkeHRNcd2
-	 cPIPE4tg69HsXOEQAf5T1NXfn7vxzR8KvMN22NcUDbecHGayMICRUDj4vtg1ki7TzbMnO
-	 yJt4mad7BFPouM6q/ZaaPQ3CJOXO4I72WR4F49pGjdt81iMxjFwJCnDhW2O/Yz+0Y/w==
+	bh=s6pSj1Iuwakj98LP+4OafeMIRQqeCONYdCgBUb8NRcY=;
+	b=ln2jR52hgf2HW+rjilgniAa+72Uihl17PSsFUQYyRbiS6QfV1Y5HciVct1DfPQ1OW98v
+	 wqbEVHV48v9ZY6wAVLxbS4VDwqmTp4kck85e2VPbBlWUDCCoiHTIZi0qUCE0eL1vdwuKT
+	 g30bC0EO/TFmE+xxWGetcaY5vPH1wf722OJf8AeifRkubdWK49HzB84WL/RSYybTPBU36
+	 Ef1KjLecpQqNjScgObB9enzgrztLRlUtfV6byk8r6Qu/8soZ3xTzOWXnd1YcTgj2m0ko/
+	 8xqeCCqFT2yTz5WAzH1K1EREOmRD2udcSFc00y3Ye65pv6u7z/Ji8ZEZUiW/GoFmAPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdKzthOm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBbhEnsC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E4B606A68A;
-	Thu,  3 Dec 2026 03:49:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE360606A69C;
+	Thu,  3 Dec 2026 03:49:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdKzthOm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A83CB1F0092C;
-	Thu,  3 Dec 2026 03:49:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBbhEnsC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E16561F00898;
+	Thu,  3 Dec 2026 03:49:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269750;
-	bh=WPnyqoMDDSFhu3hiuXsIZWmLwfmrj54ynFIURj6+Dp0=;
+	s=k20260515; t=1796269746;
+	bh=s6pSj1Iuwakj98LP+4OafeMIRQqeCONYdCgBUb8NRcY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kdKzthOmwUHYppb2VkeFXvUvJPeEFEksoQwS1eLb97bJ8HwoT+I8MN8H9R7fLiy/0
-	 Mz16T2+Po0n5fMrxOHHOCljPuBsI3vRMeaCJL5ZUMdwR1bKRodMUMgahbQO5WXPI8t
-	 N7cMf5a/dEngaGDPIkI2tfwC19Wnb0wWW9wyZbDHVGVzckeSvOERQ4BOPiygxWQE5Z
-	 L06MPixMXPmxLcMkGejDy+F19Udoa6wUfmgWj+u+jfIgyiWQyeseuehQ1/QH2in1yc
-	 FV9LHO7WLobhZiFiH3k8+51fR2Rfa50AMlo1DgFXjnwW0iOgpsrNntF2g/Skv7jN1d
-	 jqiDYa27j7iCA==
+	b=aBbhEnsCZ/iM2HyKdWDfzEWMv8c1+YGu3nqhIjFub0TEgH0bDk+HIA5Dl39wutm3G
+	 cMv28Gzb3ivw+ECHHDrwNo1043dJ2L4RMa4H/cWlwTEuVnO05yC90pkFqbbs3zhkoG
+	 2RgiC58e2kxDNEEaw0etttTEF4QSVKbJG6yDrlUPzvn3cwTlZ/BBao0aieXpQHq9Dx
+	 zzi/K4AvoOLcnscoySVm4vHDXSNsnLe0IdEce116NRxDL0B6v7CsB9Mahmtf3UZBEU
+	 f755MtFXrsxJz3TR99TvgLfu9td2+fcnYwfs5Lvh85+OOIlr/rzRpA4olxxXHQcIhC
+	 qQeBcS0g6aafg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
-	Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	devicetree@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH v3 0/5] arm64: dts: qcom: Add audio support for Nord platform
-Date: Wed,  2 Dec 2026 21:48:39 -0600
-Message-ID: <179626972588.564856.8470778934196181612.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	Richard Acayan <mailingradian@gmail.com>
+Cc: phone-devel@vger.kernel.org
+Subject: Re: [PATCH v4 0/5] ADSP for SDM670 and sound on Google Pixel 3a
+Date: Wed,  2 Dec 2026 21:48:35 -0600
+Message-ID: <179626972546.564856.6822635364553065053.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261111073121.3707030-1-shengchao.guo@oss.qualcomm.com>
-References: <20261111073121.3707030-1-shengchao.guo@oss.qualcomm.com>
+In-Reply-To: <20261124015611.187024-1-mailingradian@gmail.com>
+References: <20261124015611.187024-1-mailingradian@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,27 +69,32 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 11 Nov 2026 15:31:16 +0800, Shawn Guo wrote:
-> This series enables audio playback and capture on the Nord RRD and
-> Nord Ride (nord-ride-embedded) boards.
+On Mon, 23 Nov 2026 20:56:06 -0500, Richard Acayan wrote:
+> This series adds a user for the SDM660 sound support code [1]. It also
+> adds the ADSP remoteproc for SDM670.
 > 
-> Changes in v3:
-> - Rebase on next-20261110
-> - Drop RFC tag as dependencies are cleared
-> - pd-mapper: Add adsp2 root PD (instance 124)
-> - pd-mapper: Add missing NULL terminator to nord_domains[]
-> - pd-mapper: Explain ADSP root PD and shared CDSP root PD in commit
->   message (Konrad, Bjorn)
-> - gpr: s/nord/Nord/ in commit message (Abel)
-> - ride-embedded: Add missing space in vcc-supply (Konrad)
-> - Link to v2: https://lore.kernel.org/all/20261021073633.2163128-1-shengchao.guo@oss.qualcomm.com/
+> [1] https://lore.kernel.org/r/20260730174353.108023-1-mailingradian@gmail.com
+> 
+> Changes since v3 (https://lore.kernel.org/r/20261107022453.159341-1-mailingradian@gmail.com):
+> - remove sound-name-prefix (3-5/5)
+> - add newline before status (3/5)
+> - add review tags (3/5)
+> - drop applied patches (previously 1-4/9)
 > 
 > [...]
 
 Applied, thanks!
 
-[1/5] soc: qcom: pd-mapper: Add support for Nord
-      commit: 6efbc32fc895c62709113d489f20dbc6f638155c
+[1/5] arm64: dts: qcom: sdm670: add adsp
+      commit: 2334f8419168336614b03c2279639614e5e94fb1
+[2/5] arm64: dts: qcom: sdm670-google: enable adsp
+      commit: 25e3e24ae3b02e1543981474a3387a987bdd0687
+[3/5] arm64: dts: qcom: pm660l: add analog audio codec
+      commit: ea7d19685166c74b08e1a990ad63f1c2eb18eef8
+[4/5] arm64: dts: qcom: sdm670: add digital audio codec
+      commit: f1c870040c17eaf67b34243c1b4863feee02bb60
+[5/5] arm64: dts: qcom: sdm670-google: add sound card
+      commit: 32cc7f38df582e528796de641753e001be75d880
 
 Best regards,
 -- 
