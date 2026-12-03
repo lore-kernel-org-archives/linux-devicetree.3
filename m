@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307559;
-	b=eS6RMCpjr06COHJH8pMic9JHoJ9QdFDYCiaNHYOC1GDdEmloUgyORaFGq4CDJFxlpqEE
-	 Mii4Oc7aNaEtyAQhyeYMizcciV2DqszyDOLTlI7Cvt34UL2G4MBppmRfdk7wGXM+4tH/0
-	 VKRO8nlFhBmOLqc8UZhwS4a7JCwOxSMpvpkGMtNi/AhndrsNVwmqTFpdfcfX2PRv1GYYl
-	 K/w3xBdpfzqZx6/5ztY67nyyN4FGAiRuKBFZBDBUsOG5T/1Vo7O+OeSsRXPwj9PztvO6m
-	 rVNcGhZsr27Y5SUhGIrdU6Fj7qtbFBphVzirkCYzgGwSUkwC/mcB9z4QeTgyLy+hzTg==
+	t=1796307659;
+	b=m8zPB0mcshFviRxzMJeUPG7cNCxMexuL/UMZ8WezCmHzlKyk4HlKkr1B7Nlc/aE0TR+z
+	 Flyiyr6jdbtDvDJDUI4LeCYDIj0g3qOAna2PdxDrBHAodzXB6+ZzyaNzxgJFb+ls1R4W5
+	 rFEyVnlnzfJEX0SUk/Hp9PF9it1df+HN0RXXIftQql9MXejPNKycZIqz+EX88U/VetPho
+	 2GWmJmzLjuKgdAQzLSpyzpTie8xTi55P5qXmlI2k3OZmRMsunvBmedlzGEgv12J0WFdL5
+	 oAD0EuBs8wgyLA1/AAXA+rUXeLWyHirdrgfAyudyt2ngsyIWEg653kfTuSgX1BWRs8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307559;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ACMUAcGK85s2tVoAEL8pqL6/OqM2qkkCKgQUBhdUaZc=;
-	b=PnEdZDr+CddEGC/cm26HF8zO0h8w5gKVl1Pu16E+oTWxWM7bprqOGrPCKku75mM2kKFG
-	 +j0VXSDTIfQSAZ4Ku8YK/RBK3zNMLvSczOK8pfUB9611AU1hOSHsPaVmFtC9PI1ZfgOwQ
-	 aqO+EJ9AEoqVPwtNX0XfvWFpMZJDRMG4zbWkjJ6YrVohwCLba2N8vs9LDc37z6ovrHj4X
-	 /ZYHmIIKBvcAb2sFZgTs8W14IW0vkxQEkfviqhaeApZgspBb0eJRfiFBZDNVZO5w/WVLD
-	 hprtlwLfK69owcpH+EibzPNJQhbvvK1QvHmsLhHl1f+zVty8mL9Y3afS/a0vwoA9ygQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307659;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=klN/VUFq6QYBlKikZRyfJgem6CncbzXrJ+mnsC6UNyA=;
+	b=zym2rphDsV6bJ4mnnz5rjHiMqNOz7T4cUkZEFSDkKhhqBu9doknUIg4gJqjLFxg8Rx5B
+	 +wUA1cW2WRKVRfmFk0Rqgi6K4kdchV/z/sJEiLqrISKzYLhaAmZwuBHcjOQD6P+cboHeX
+	 gSx4TaLpXjfKGWq4/ItGiQodRjFxuHuN+g3EXfULjzwZBsaHgU5Vk/hsGb5VqEpsgr8cG
+	 EClX8nbBHLNANkUCapTkovbJGnHnCyFY6e2HHiKNGADDZCVhA19j6ujXM+4SYtqEokllx
+	 +v303H3+niBb3FAgBogLMpQZw++9MT/B4j3lYI1F7tYw35dpuLa2Y3yItq4B/moGVEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuPQifyr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l/ISogb6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B87C606A322;
-	Thu,  3 Dec 2026 14:19:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B72606A338
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 14:20:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuPQifyr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 633071F000C1;
-	Thu,  3 Dec 2026 14:19:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l/ISogb6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDE0D1F00932
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 14:20:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307558;
-	bh=ACMUAcGK85s2tVoAEL8pqL6/OqM2qkkCKgQUBhdUaZc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WuPQifyrblVFoNJEnOmxAI3LFw2gWz3TnNOqTxhBCDgn32XOv3McwI0hlo0ej8cLQ
-	 yzr2Aw6imc+3VKsIshSpIIW+xsVHPLNUYNNURRBYK5jmonfY2kRz+OCZMLDdQ517z2
-	 FwO/g3qMMZFiGCwEyCc1y4k2S1/9MGXd2PKNpZ31nUw+jsAtYQYAGc9IEqgwUx/QyT
-	 8MjJU+p00Y4Fw6Wr8GJ8rX0Tfy++FYwF242CqnqE5VU0ZNUsq6FNt4phuH8rGf4O7d
-	 J/y4zc8uYNS4SdT5Yh7F4hEgWMeQQgMMpzpvU/A2jOKoBrpgdkdNuTYgaqruRXzpsl
-	 Id2H11b+AY4fg==
-Message-ID: <sashiko-outbox-247946@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 19/22] ACPI: APEI: introduce GHES CPER helper
- configuration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ahmed Tiba" <ahmed.tiba@arm.com>
-Cc: linux-cxl@vger.kernel.org, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-19-157aac88560b@arm.com>
-References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
- <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-19-157aac88560b@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 14:19:18 +0000
+	s=k20260515; t=1796307658;
+	bh=klN/VUFq6QYBlKikZRyfJgem6CncbzXrJ+mnsC6UNyA=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=l/ISogb64kNhVm+Pd9phhoG6Jeal0iRvFYlaoeXfqBVj5tXWREfC+/aDde74dSbQ4
+	 9Qbk8rTciw/lEDJJi6p93Ar8Relapmg0HuDSzNO9Kp0Yl6XI2TdQHSzCsB2bpwIAye
+	 kwO3l3wptvWf03+4o1nOcMcCcPr+59HTyfpFrmcWbtpCRQcvH8OPJyi6iO9tsYtOsn
+	 O5jSMl3MD+0eml7MuIOuoXFdxXOhjSxZF/0YNW09nsfq+cw/8MWwjWk43pA7Q67bDr
+	 F7+O8FidMQU3bjjVttEYGCuSxmedP3kvSkREKFMcUg2GpfcTruroFHvPTu3J2plJ0O
+	 vln2xg+OOGnDQ==
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3ae417eb235so123944481fa.3
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 06:20:58 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGHk/jE3N67IvCLjcMzg/lD+HzDeRtM8BFBQPj5x0FNX2+lM8HwVe+tbzfiAxQLWQLyOJUEM6gp3+P0@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pBzzFwebTYC1og0fchnTq7tFPxs0gDfTwBJzHavIEbHvTomzs
+	iP9Q0AWhLvfhZu87zX7XCnreboqcH7NvgjqmK70jxoacB/zHGf1muLs+w/1YZRVPfj538H/2pMC
+	9mHNosK1oSp6vEVAQeQfvZD7i//3n20k=
+X-Received: by 2002:a05:6512:318f:b0:5c3:4757:7e60 with SMTP id
+ 2adb3069b0e04-5c3475782b6mr5601665e87.57.1796307657198; Thu, 03 Dec 2026
+ 06:20:57 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,112 +58,345 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261001022415.913959-1-iuncuim@gmail.com> <20261001022415.913959-5-iuncuim@gmail.com>
+In-Reply-To: <20261001022415.913959-5-iuncuim@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Thu, 3 Dec 2026 23:20:44 +0900
+X-Gmail-Original-Message-ID: <CAGb2v64H9P9Q+ogGxPRQdzYdzJRwHcs-gK-ZjiqxFY6LpOTBYw@mail.gmail.com>
+X-Gm-Features: Aa3M54p6sRbhDVhMJESkycpeI08NAYnIM56N9a6FDExqGRvKvVYM76PMq0UimFk
+Message-ID: <CAGb2v64H9P9Q+ogGxPRQdzYdzJRwHcs-gK-ZjiqxFY6LpOTBYw@mail.gmail.com>
+Subject: Re: [PATCH v2 4/4] arm64: dts: allwinner: add Teclast P85T tablet
+To: Mikhail Kalashnikov <iuncuim@gmail.com>
+Cc: Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Andre Przywara <andre.przywara@arm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ACPI: APEI: GHES_CPER_HELPERS Kconfig hidden on non-ACPI
-  architectures
-- [Medium] ACPI: APEI: unconditional acpi_io.h include breaks non-ACPI
-  builds
-- [Low] ACPI: APEI: direct ghes_cper.o build in drivers/Makefile breaks
-  Kbuild
---
+On Thu, Oct 1, 2026 at 11:24=E2=80=AFAM Mikhail Kalashnikov <iuncuim@gmail.=
+com> wrote:
+>
+> The Teclast P85T is an 8-inch tablet that was announced in 2023
+> based on the Allwinner A523 (sun55i) SoC.
+>
+> Hardware summary:
+>   - Allwinner A523, 8x Cortex-A55 (2 clusters)
+>   - 4 GiB LPDDR3 DRAM
+>   - 64 GiB eMMC
+>   - microSD card slot
+>   - AXP717 and AXP323 PMICs
+>   - USB-C port wired to the USB2 OTG controller
+>   - combined WiFi and Bluetooth module based on AIC8800 (SDIO+UART)
+>   - 800x1280 MIPI-DSI panel (no mainline binding yet)
+>   - Silead GSL1680 touchscreen
+>   - MiraMEMS DA280 accelerometer
+>   - AXP717 battery/charger
+>   - USB-C OTG port (also for charging)
 
-commit 99a3ea65531ce94ebb1d728428b0a385d9b7dd27
-Author: Ahmed Tiba <ahmed.tiba@arm.com>
+Combine this with the USB-C port item above. Or are there two USB-C ports?
 
-ACPI: APEI: introduce GHES CPER helper configuration
-
-This commit adds a GHES_CPER_HELPERS Kconfig symbol selected by
-ACPI_APEI_GHES, builds ghes_cper.o from drivers/Makefile under that
-symbol, and updates the public declarations in ghes.h and cxl/event.h to
-follow it.
-
-> diff --git a/drivers/Makefile b/drivers/Makefile
-> index 0841ea851847e..27a664cb45ea7 100644
-> --- a/drivers/Makefile
-> +++ b/drivers/Makefile
-> @@ -31,6 +31,7 @@ obj-y				+=3D idle/
->  obj-y				+=3D char/ipmi/
-> =20
->  obj-$(CONFIG_ACPI)		+=3D acpi/
-> +obj-$(CONFIG_GHES_CPER_HELPERS)	+=3D acpi/apei/ghes_cper.o
-> =20
->  # PnP must come after ACPI since it will eventually need to check if acpi
->  # was used and do nothing if so
-
-[Severity: Medium]
-Can ghes_cper.c build when CONFIG_GHES_CPER_HELPERS=3Dy and CONFIG_ACPI=3Dn?
-
-ghes_cper.c unconditionally includes <acpi/acpi_io.h>, which pulls in
-<asm/acpi.h> and defines a fallback acpi_os_ioremap() calling
-ioremap_cache().  On RISC-V with CONFIG_ACPI=3Dn, ioremap_cache() is
-undefined, breaking compilation.
-
-On architectures outside arm64, loongarch, riscv, and x86, <asm/acpi.h>
-does not exist at all.  Guarding <acpi/acpi_io.h> under CONFIG_ACPI_APEI
-would also require guarding apei_unmap_generic_address() in
-apei-internal.h or relocating cper_estatus_len().
-
-> diff --git a/drivers/acpi/Kconfig b/drivers/acpi/Kconfig
-> index fa3eb52b22cd8..3cec674cf788d 100644
-> --- a/drivers/acpi/Kconfig
-> +++ b/drivers/acpi/Kconfig
-> @@ -6,6 +6,10 @@
->  config ARCH_SUPPORTS_ACPI
->  	bool
-> =20
-> +config GHES_CPER_HELPERS
-> +	bool
-> +	select UEFI_CPER
+>   - secure boot, but takes any key
+>
+> This initial submission enables only what mainline supports today:
+> both PMICs, battery/charger, GPU (Panfrost), eMMC, SD card,
+> SDIO WiFi (can be used with out of tree driver), USB device (without
+> otg function), UART0 console, UART1 Bluetooth, I2C0 touchscreen, I2C1
+> accelerometer and the RTC with the external 32 kHz oscillator.
+>
+> Display (DE/TCON/DSI), PWM backlight, audio codec, camera (CSI/VIN)
+> and LRADC keys are deliberately left out, as those blocks don't have a
+> binding yet.
+>
+> The tablet uses secure boot, so it needs a signed TOC0 wrapped image to
+> boot, but it has no key hash burnt into the efuses, so it accepts an
+> image signed with any key. U-Boot support in progress.
+>
+> Later, a tablet with an Allwinner A537 processor and 3 GB of DRAM was
+> released under the same name. This version is not supported by mainline.
+>
+> Assisted-by: OpenCode:DeepSeek-V4.1-Flash
+> Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
+> ---
+>  arch/arm64/boot/dts/allwinner/Makefile        |   1 +
+>  .../allwinner/sun55i-a523-teclast-p85t.dts    | 386 ++++++++++++++++++
+>  2 files changed, 387 insertions(+)
+>  create mode 100644 arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85=
+t.dts
+>
+> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
+/allwinner/Makefile
+> index aa21f58a4..7025ba959 100644
+> --- a/arch/arm64/boot/dts/allwinner/Makefile
+> +++ b/arch/arm64/boot/dts/allwinner/Makefile
+> @@ -63,6 +63,7 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-h700-anbernic-rg35=
+xx-2024.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-h700-anbernic-rg35xx-h.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-h700-anbernic-rg35xx-plus.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-h700-anbernic-rg35xx-sp.dtb
+> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-a523-teclast-p85t.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-a527-cubie-a5e.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-h728-x96qpro+.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-avaota-a1.dtb
+> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts b=
+/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
+> new file mode 100644
+> index 000000000..d144f81d8
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
+> @@ -0,0 +1,386 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+> +/*
+> + * Copyright (C) 2026 Mikhail Kalashnikov <iuncuim@gmail.com>
+> + */
 > +
->  menuconfig ACPI
->  	bool "ACPI (Advanced Configuration and Power Interface) Support"
->  	depends on ARCH_SUPPORTS_ACPI
+> +/dts-v1/;
+> +
+> +#include "sun55i-a523.dtsi"
+> +
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +/ {
+> +       model =3D "Teclast P85T";
+> +       compatible =3D "teclast,p85t", "allwinner,sun55i-a523";
+> +       chassis-type =3D "tablet";
+> +
+> +       aliases {
+> +               serial0 =3D &uart0;
+> +       };
+> +
+> +       battery: battery {
+> +               compatible =3D "simple-battery";
+> +               constant-charge-current-max-microamp =3D <800000>;
+> +               voltage-max-design-microvolt =3D <4400000>;
+> +               charge-full-design-microamp-hours =3D <5000000>;
+> +               energy-full-design-microwatt-hours =3D <19250000>;
+> +       };
+> +
+> +       chosen {
+> +               stdout-path =3D "serial0:115200n8";
+> +       };
+> +
+> +       ext_osc32k: ext-osc32k-clk {
+> +               #clock-cells =3D <0>;
+> +               compatible =3D "fixed-clock";
+> +               clock-frequency =3D <32768>;
+> +               clock-output-names =3D "ext_osc32k";
+> +       };
+> +
+> +       reg_vcc5v: vcc5v {
+> +               /* board wide 5V supply from the USB-C connector */
+> +               compatible =3D "regulator-fixed";
+> +               regulator-name =3D "vcc-5v";
+> +               regulator-min-microvolt =3D <5000000>;
+> +               regulator-max-microvolt =3D <5000000>;
+> +               regulator-always-on;
+> +       };
+> +
+> +       reg_vmmc1: vmmc1 {
+> +               compatible =3D "regulator-fixed";
+> +               regulator-name =3D "vcc-wifi";
+> +               regulator-min-microvolt =3D <3300000>;
+> +               regulator-max-microvolt =3D <3300000>;
+> +               vin-supply =3D <&reg_aldo3>;
+> +               gpio =3D <&r_pio 0 7 GPIO_ACTIVE_HIGH>;   /* PL7 */
+> +               enable-active-high;
+> +       };
+> +
+> +       wifi_pwrseq: pwrseq {
+> +               compatible =3D "mmc-pwrseq-simple";
+> +               reset-gpios =3D <&r_pio 1 1 GPIO_ACTIVE_LOW>; /* PM1 */
+> +               post-power-on-delay-ms =3D <200>;
+> +       };
 
-[Severity: Medium]
-Is GHES_CPER_HELPERS visible on non-ACPI architectures when defined in
-drivers/acpi/Kconfig?
+The nodes are supposed to be ordered by their node names, not labels.
+So pwrseq would go before the regulators.
 
-drivers/acpi/Kconfig is only sourced by arm64, loongarch, riscv, and x86,
-unlike UEFI_CPER in drivers/firmware/efi/Kconfig which is sourced on all
-architectures.
+> +};
+> +
+> +&gpu {
+> +       mali-supply =3D <&reg_dcdc2>;
+> +       status =3D "okay";
+> +};
+> +
+> +&i2c0 {
+> +       pinctrl-names =3D "default";
+> +       pinctrl-0 =3D <&i2c0_pins>;
+> +       clock-frequency =3D <400000>;
+> +       status =3D "okay";
+> +
+> +       touchscreen@40 {
+> +               compatible =3D "silead,gsl1680";
+> +               reg =3D <0x40>;
+> +               interrupt-parent =3D <&pio>;
+> +               interrupts =3D <7 9 IRQ_TYPE_EDGE_FALLING>; /* PH9 */
+> +               power-gpios =3D <&pio 7 10 GPIO_ACTIVE_HIGH>; /* PH10 */
+> +               touchscreen-size-x =3D <1786>;
+> +               touchscreen-size-y =3D <1128>;
+> +               touchscreen-inverted-y;
+> +               touchscreen-swapped-x-y;
+> +               silead,max-fingers =3D <5>;
+> +               avdd-supply =3D <&reg_cldo2>;
 
-When a globally sourced Kconfig such as drivers/ras/Kconfig selects
-GHES_CPER_HELPERS on an architecture like 32-bit ARM, Kconfig treats the
-symbol as undefined, omits CONFIG_GHES_CPER_HELPERS and CONFIG_UEFI_CPER,
-and leaves the build with link failures for the missing helper objects.
+firmware-name property?
 
-Moving GHES_CPER_HELPERS to a globally sourced file such as
-drivers/firmware/efi/Kconfig (or restricting consumers to
-ARCH_SUPPORTS_ACPI) would avoid this.
+Also, is vddio-supply known?
 
-[ ... ]
+> +       };
+> +};
+> +
+> +&i2c1 {
+> +       pinctrl-names =3D "default";
+> +       pinctrl-0 =3D <&i2c1_pins>;
+> +       status =3D "okay";
+> +
+> +       accelerometer@26 {
+> +               compatible =3D "miramems,da280";
+> +               reg =3D <0x26>;
+> +               interrupt-parent =3D <&pio>;
+> +               interrupts =3D <7 11 IRQ_TYPE_LEVEL_LOW>; /* PH11 */
+> +       };
+> +};
+> +
+> +&mmc0 {
+> +       vmmc-supply =3D <&reg_cldo3>;
+> +       cd-gpios =3D <&pio 5 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; /* PF6 =
+*/
+> +       bus-width =3D <4>;
+> +       status =3D "okay";
+> +};
+> +
+> +&mmc1 {
+> +       vmmc-supply =3D <&reg_vmmc1>;
+> +       vqmmc-supply =3D <&reg_bldo1>;
+> +       mmc-pwrseq =3D <&wifi_pwrseq>;
+> +       bus-width =3D <4>;
+> +       non-removable;
+> +       status =3D "okay";
+> +
+> +       wifi@1 {
+> +               reg =3D <1>;
+> +               interrupt-parent =3D <&r_pio>;
+> +               interrupts =3D <1 0 IRQ_TYPE_LEVEL_LOW>; /* PM0 */
+> +               interrupt-names =3D "host-wake";
+> +       };
+> +};
+> +
+> +&mmc2 {
+> +       vmmc-supply =3D <&reg_cldo3>;
+> +       vqmmc-supply =3D <&reg_cldo1>;
+> +       bus-width =3D <8>;
+> +       non-removable;
+> +       cap-mmc-hw-reset;
+> +       mmc-ddr-1_8v;
+> +       mmc-hs200-1_8v;
 
-> diff --git a/drivers/acpi/apei/Makefile b/drivers/acpi/apei/Makefile
-> index f57f3b009d8e8..66588d6be56fe 100644
-> --- a/drivers/acpi/apei/Makefile
-> +++ b/drivers/acpi/apei/Makefile
-> @@ -1,6 +1,6 @@
->  # SPDX-License-Identifier: GPL-2.0
->  obj-$(CONFIG_ACPI_APEI)		+=3D apei.o
-> -obj-$(CONFIG_ACPI_APEI_GHES)	+=3D ghes.o ghes_cper.o
-> +obj-$(CONFIG_ACPI_APEI_GHES)	+=3D ghes.o
+Is the drive strength enough?
 
-[Severity: Low]
-Does moving ghes_cper.o out of drivers/acpi/apei/Makefile into
-drivers/Makefile break Kbuild subdirectory and single-target builds?
+> +       status =3D "okay";
+> +};
+> +
+> +&pio {
 
-Subdirectory builds (make drivers/acpi/ or make drivers/acpi/apei/) will
-now skip ghes_cper.o.  Also, full builds from drivers/Makefile set
-KBUILD_MODFILE to drivers/ghes_cper instead of
-drivers/acpi/apei/ghes_cper.
+vcc-pb-supply and vcc-ph-supply for pins you are using are missing.
+supplies for all the banks should be present though.
 
-When CONFIG_ACPI=3Dy, make drivers/acpi/apei/ghes_cper.o delegates into
-drivers/acpi/apei/Makefile where ghes_cper.o is no longer in real-obj-y,
-so is-kernel-object evaluates to empty and silently drops instrumentation
-flags such as KASAN and UBSAN.
+> +       vcc-pc-supply =3D <&reg_cldo1>;
+> +       vcc-pf-supply =3D <&reg_cldo3>;
+> +       vcc-pg-supply =3D <&reg_bldo1>;
+> +};
+> +
+> +&r_i2c0 {
+> +       status =3D "okay";
+> +
+> +       axp717: pmic@34 {
+> +               compatible =3D "x-powers,axp717";
+> +               reg =3D <0x34>;
+> +               interrupt-controller;
+> +               #interrupt-cells =3D <1>;
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-topics-ahm=
-tib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com?part=3D19
+> +               interrupt-parent =3D <&nmi_intc>;
+> +               interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
+
+Please use the interrupts-extended property instead.
+
+> +
+
+Drop the empty line.
+
+> +               vin1-supply =3D <&reg_vcc5v>;
+> +               vin2-supply =3D <&reg_vcc5v>;
+> +               vin3-supply =3D <&reg_vcc5v>;
+> +               vin4-supply =3D <&reg_vcc5v>;
+> +               aldoin-supply =3D <&reg_vcc5v>;
+> +               bldoin-supply =3D <&reg_vcc5v>;
+> +               cldoin-supply =3D <&reg_vcc5v>;
+> +
+> +               axp717_adc: adc {
+
+This label is no longer referenced. Please drop.
+
+> +                       compatible =3D "x-powers,axp717-adc";
+> +                       #io-channel-cells =3D <1>;
+> +               };
+> +
+> +               battery-power {
+> +                       compatible =3D "x-powers,axp717-battery-power-sup=
+ply";
+> +                       monitored-battery =3D <&battery>;
+> +               };
+> +
+> +               regulators {
+> +                       /* Supplies the "little" cluster (1.0(?) GHz core=
+s) */
+
+Fix the frequency in the comment and drop the "?".
+
+[...]
+
+> +               };
+> +
+> +               usb-power {
+> +                       compatible =3D "x-powers,axp717-usb-power-supply"=
+;
+> +                       input-current-limit-microamp =3D <1750000>;
+> +               };
+> +       };
+> +
+> +       axp323: pmic@36 {
+> +               compatible =3D "x-powers,axp323";
+> +               reg =3D <0x36>;
+> +               #interrupt-cells =3D <1>;
+> +               interrupt-controller;
+> +               interrupt-parent =3D <&nmi_intc>;
+> +               interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
+
+Were you somehow able to test this? And please use the
+interrupts-extended property instead.
+
+> +
+
+Drop the empty line.
+
+> +               vin1-supply =3D <&reg_vcc5v>;
+> +               vin2-supply =3D <&reg_vcc5v>;
+> +               vin3-supply =3D <&reg_vcc5v>;
+> +
+> +               regulators {
+> +                       /*
+> +                        * ALDO1 (1.8V) and DLDO1 (3.3V) have no consumer=
+s,
+> +                        * although BSP enables them; the board works fin=
+e
+> +                        * with both rails disabled.
+> +                        */
+
+Please put an empty node for them. It's weird I know, but that is how
+we get Linux to turn unused ones off.
+
+
+Thanks
+ChenYu
