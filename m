@@ -1,67 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267038;
-	b=VZXoIWyZGMz3V+3jStZ8GVnmwkvm7+P3rqhdTXu8Hf2HP5+o0aT36gPlwg4OtbwyUH4+
-	 xlL6YzgUIzEmYjzESdIy4JQMkh1BozOtlYMQ568ZrDHl3mYNdWPdArjKhqqdVtgSMuzL0
-	 95/CWkC/I4HqHVYXgXmKtf379atYvCwkfNdKMTJpXtKA7BkzQJ16LHiYgpFljCk724UCl
-	 nCXVbMlTO4ZvmJZdM6/YgOrEMmwhGCcYPkfZ7gC2A/f9izUo0AUsLXkVDQ7Rb18z/J9t7
-	 dDL4T+e1k9HjtDbzC0G6eq2oQf/wQIVqhoniaQXIrfcI4JAsQcqayAuf4IDyFP6riSA==
+	t=1796267040;
+	b=dAeupHYMe3QvNYEN4HBDE8MxpiXCeUSD4jxgMQS7Qo/aFoZPKtD2SFxuQu7ANK9nmKjY
+	 S/oOmw1MJJtxG3/ODGlZKsGYlEakNSgrrPIQAul8d/q64KTy4SKrmuXctY5TwWSiuZ+tT
+	 5bDU/0S/QAd50+ZrnBGAm6XSG1wAEXckaLJnlEReDVmvYI88LoLt3+2VYB10Fvz2i/OVW
+	 ocWamCFxzAg2LRCpBlJRJQ0nNwEbpvyXiM0lw3U/diSgYYiwtiGY1z2q3howS7M47JLTD
+	 C5yWZlmVM1EmctXXpTef71W4/CaTmNyNHaHYi3vY9W3lGuhDthpQS9KDezJGcHAmqlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267040;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=kzjXl1/6AfqZ9bIVioxf2lump7r04wPBis4dup/HfgM=;
-	b=0/O9fG9gCAfZWuC8dILnTaUmBimZWqsvEG0KXIsvhQ5CG3ZNwPlLEUkE/DkRk8OvSqzN
-	 1/3wcpwCClw4LJjWh0VZOkZQJpjy/MM6NajsiNMqjQ4cZhrMcR8rpQMUezmrD1MBl18eV
-	 K2KyCEMHaUu1OHKx/qEzmCrNvmSx1C2NxQ8oOrWfkWkPCw0ylriiNmqCBDPcRsPGaP4uy
-	 NFTQ/kNyk79GiWW71sUrZsdFTeRNQBpSJxHWDywDCwOyR/34FPkh7rT/6/MBIom07wz4e
-	 MJaxeUxemWAQc7gBX2BsrFdInIE0I+wvSjsHBkQX+yHJ79DfNW6Ya6HAId6uyacHC/A==
+	bh=7uxhwLUPyFM+X7XsC3XVymACnGOq8rkEwBt0GL0U2iE=;
+	b=WNftoNWpK7+s0f62siVtuPxKdpwyhwGb2NCHI1bRmATAjy81mawgcL9KppJPPZ1sghwc
+	 GfMm8EM4Se05LzhJCWNkChg+6W3Qbyq3CEFXg0FuYOYd1QrmJoEurHk0r+gzOTtPS8tOV
+	 jcdVxx/bIvxa2+Eyuiqb4PuOHAcRj6pq5HiU/aTYX4bcvUTGrqWD6OtKd1o8KbpsONItS
+	 vgpR0axFtI6eCWcLyZ7mto97CCGXC1u7xOL9fh7ohrg6wz7W3gwc0nucpDJOkKlPBx0sR
+	 F6XEA6wAVE7l1JjDVmUjiA+yjo6wgwC8CquSkHFKAqRikf9Dvs+PpXTocQoz62x5edg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFIXYooT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4bG785I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14E80606A337;
-	Thu,  3 Dec 2026 03:03:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD0C606A33A;
+	Thu,  3 Dec 2026 03:03:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFIXYooT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D27961F00896;
-	Thu,  3 Dec 2026 03:03:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4bG785I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B57C1F00896;
+	Thu,  3 Dec 2026 03:03:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267037;
-	bh=kzjXl1/6AfqZ9bIVioxf2lump7r04wPBis4dup/HfgM=;
+	s=k20260515; t=1796267039;
+	bh=7uxhwLUPyFM+X7XsC3XVymACnGOq8rkEwBt0GL0U2iE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MFIXYooTqa+cQ1fufY+5T2FzH6vBY7ycfN7YTRCb++2LT4VgXpvw9dhVXr+YFQjW8
-	 FKkJeJ2gY8LXIRETxb15XvsupKykwI6xTMmOKO4dgMrdZQY8NmpmwFE2UfJAfrPLVp
-	 qrBUzncslVNAYxNpVIrSJ0oaGnoGVqXRHG+3Dwtirop8vL7HHKZCahaqcDmkv8xESB
-	 3wN7e7GGX9ymwnTRRhDyQD8MfC3y7i5kFokV0kO8sEYFtN95TKNKxK22abznJ9l94u
-	 KJxX14Mpkrz8tpc+5mjNMEMTbnfTAvBiLCfvhk634g4BIGSCA0YaIvbmT5uigSUVvV
-	 8/fD+J6/GgE5Q==
+	b=K4bG785IhbVIkCmhgfjW8w7ayuBw5pFugoaSQme2Zb+IzD7bsdNky0DwyVENDKdPn
+	 uYTp5cGW30KfPag56p+IaXl70EOA9hNMr80r0w0c7K//vqZm/1G130aeTOjgFLIo+i
+	 YR6D65XeQORn0f52UdlltRVAue2qBay8vZtXH7PbVp4m2ITpT1OjUX0HjOzE8CG3nU
+	 ApHgLKJQW0ll0PDdDRYFgbjRH2EvtT54tDo4GUup2q/7YKWhJElj68kX8bX88GhLku
+	 rU+vnXMbSUcU4eNbP3wTFuNm+CbxBAGLFQYyr8icsTTG5FbANykTrAgIx+H6z5VNfB
+	 Uakdr8dlcabYw==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Stephan Gerhold <stephan.gerhold@linaro.org>,
-	=?UTF-8?q?Otto=20Pfl=C3=BCger?= <otto.pflueger@abscue.de>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Dang Huynh <danct12@riseup.net>,
-	Vladimir Lypak <vladimir.lypak@gmail.com>,
-	Luca Weiss <luca@lucaweiss.eu>,
-	=?UTF-8?q?Barnab=C3=A1s=20Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] MSM8917/MSM8937/MSM8953 fix prng
-Date: Wed,  2 Dec 2026 21:03:33 -0600
-Message-ID: <179626703010.392760.5702270938861612258.b4-ty@b4>
+	Birk Skyum <birk.skyum@pm.me>
+Cc: linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/4] arm64: dts: qcom: Audio fixes for Snapdragon X laptops
+Date: Wed,  2 Dec 2026 21:03:35 -0600
+Message-ID: <179626702993.392760.3569308665404103737.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261123-prng-fix-v2-0-042100ff94f3@mainlining.org>
-References: <20261123-prng-fix-v2-0-042100ff94f3@mainlining.org>
+In-Reply-To: <20261201-qcom-x1-laptop-audio-v1-0-d0b2b8b3a38d@pm.me>
+References: <20261201-qcom-x1-laptop-audio-v1-0-d0b2b8b3a38d@pm.me>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,37 +69,28 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 23 Nov 2026 16:50:52 +0100, Barnabás Czémán wrote:
-> On MSM8917/MSM8937/MSM8953 HW QRNG is configured by TZ.
-> qcom-rng driver will not have access to the configuration registers.
-> Change the compatible to qcom,prng-ee for skip the initialization sequence.
+On Tue, 01 Dec 2026 12:36:36 +0100, Birk Skyum wrote:
+> This series fixes two audio issues across already-upstream Snapdragon X
+> laptops:
 > 
-> Compatbile changes are fixing this issue:
-> Call trace:
->  qcom_rng_init+0x6c/0xe8 [qcom_rng] (P)
->  crypto_create_tfm_node+0x154/0x198
->  crypto_alloc_tfm_node+0xa4/0x1b4
->  crypto_alloc_rng+0x34/0x48
->  rng_bind+0x60/0xa8 [algif_rng]
->  alg_bind+0x15c/0x1f4 [af_alg]
->  __arm64_sys_bind+0xb8/0x120
->  invoke_syscall+0x6c/0x11c
->  el0_svc_common+0x98/0xe8
->  do_el0_svc+0x2c/0x3c
->  el0_svc+0x40/0x9c
->  el0t_64_sync_handler+0x88/0x134
->  el0t_64_sync+0x1a0/0x1a4
+> 1. Route HP OmniBook X 14 internal microphones (VA DMIC0/1) to MIC BIAS1
+>    instead of MIC BIAS3 so they are powered during capture.
+> 2. Add DisplayPort audio playback DAI links on the HP OmniBook X 14,
+>    ASUS Zenbook A14, and Microsoft Surface Laptop 7 (Romulus), matching
+>    their upstream topologies in linux-firmware.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/3] arm64: dts: qcom: msm8917: change prng compatible
-      commit: 86338b4a5128b7394c7042c21f71ebcfb6ad05b6
-[2/3] arm64: dts: qcom: msm8937: change prng compatible
-      commit: 60d7053f8fb574a42200fdd9ed6290e12e0b03d2
-[3/3] arm64: dts: qcom: msm8953: change prng compatible
-      commit: e8b5fb061c3dedff4c13f0d0f9772ff0cada6706
+[1/4] arm64: dts: qcom: x1-hp-omnibook-x14: Power the DMICs from MIC BIAS1
+      commit: 48f6d3f3384e618e73891ed64850a91454e7be06
+[2/4] arm64: dts: qcom: x1-hp-omnibook-x14: Add the DisplayPort audio links
+      commit: 144f1820e335fbc413b83774fb04be051eec3b25
+[3/4] arm64: dts: qcom: x1-asus-zenbook-a14: Add the DisplayPort audio links
+      commit: 42fd73a55362dd5d70cf0e0f2b2187546ded7d64
+[4/4] arm64: dts: qcom: x1e80100-romulus: Add the DisplayPort audio links
+      commit: 496e14cd12222da9ce4e065358939b22ab482334
 
 Best regards,
 -- 
