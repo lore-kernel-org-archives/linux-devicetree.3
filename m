@@ -1,63 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286575;
-	b=b1T+0u35vjgQbIzxmUFvzDJR3yBifuXm/Nqazi+IYVU9wBO2kVI1VfTrHzuLCR2u0RwO
-	 wv9ErY6H8MNqF8gp2b/3L3AEGvVLWnK07wAara09ODIEWwcIHpP8uVCIDhQbi6EmKsrcJ
-	 OROMFJhl6r3bC3de/yTpXYooswxSkm/aUNrWk+j9UuHgJnhotriUyW93BWV4QG7PYD1Kw
-	 D+8dCmW5le5xjTp0CbuiYMVWK+qpbPjYIFAw9JAe6jF2vrSuG+u2EGBynoEU4812Uv045
-	 9nTSgDSZmayV7fWIo0LsoC0bEJv8RYlFPbCsbeyYa925qIoyTPYBaZv1a3lpHZOCnVQ==
+	t=1796286621;
+	b=ApR1ohHBGeLs/Q7ICXN16lhJ0Ja5git58lfJEHImkRUkJGd50RL0lvXvusDVSkp66i/2
+	 1Oj0BLdX0nD+MogrX4llKu9VibafBiv2XbFLVL4IoRtphm03gszlkitdevtQL6zX3dZ/w
+	 9lZI3PlSO+4A5kbZ2yfWT967v7rbqNOmOzG6K7YjCidDtvWwiOMH5sdIt7SfFGHAviiuU
+	 pjzdHTTbnOTGmlDRJGFoBiB9MJ0O8EZyTrYKoXxBRpAL0xaT8BLpKk4qudjUMvGsfDrL8
+	 XvsMsFnmV4pYD2PoRLjqB53hm7fw4nJs764ia+3OGrpv79MWy5yp0O5x0OvVFGniM9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286575;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=XwIy3zsdNA5CPbMjfeaGgN4as3MANqVvK+TxzD77T6g=;
-	b=uKmgp7vgYlpyoH80W0T/HxJJqjdMMXykf+DXITE9QPq/M9GDjw5TLeD4zmR19jD5QLKw
-	 QGkExRzpgAeT7WTkcivmY70bFEOXDCdSubJwaS1L//yCglY+Iygm4qJkXu9fhoebZ75xW
-	 z0wKE+8ezdNNjGgvkggDQKFR4cF6uTWMOjNllYAHRk7e2n2zUOhBpfZ5xYot6FkdQ/CJ5
-	 os2XE7/em2E1pG48A6n43KJJTB4gUGT9CIA9aiHnc1QZPsbT/t+zVkueNkuJgwa/Wn0/M
-	 1Cx9dqjwZyGWxwU11lzzjCE+K5NjCZZd1aYJ+nY+H1REW3zxpKYHTVNsIz2e8IWxc6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286621;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=jyihEOSZLGe5IYe44QVhEolsYLsqFldS7A3eX2FxQEI=;
+	b=KKzmdCmm75/cDqHSs7P6j9BaDM+rgVpt26cdxaWI1az0TrTBfHSdEZBrD03n85WlTdQw
+	 k3sJC0F7qejPofcQa1KvoTZgzqBb4wNBB1efAxyzx/Aa6KMRI5Kpy6BRvQ75XEk32RLiY
+	 OYCuE5QimQVIswnFhKbC7qTp9qcBSMaCkgzZ9dAgJPCblAAP5twCvDJn9gUV+OxBu99t4
+	 PYomxDf3LAVP/GapKJdA3zppU288zmCdz0PajPMG1McEF6tbS+mISwYppkqW3jZ8AcFyC
+	 Z+BiM2/yjofduMkGfRYnd61FKqkHoGrfMB8wN/JLJV5tvFylRdlkMEPL6scnRJhzDDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3GGF77O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b="mX4ROOi/";
+	arc=none smtp.remote-ip=212.27.42.5
+Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [212.27.42.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14EE2606A322;
-	Thu,  3 Dec 2026 08:29:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE128606A32F;
+	Thu,  3 Dec 2026 08:30:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE128606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3GGF77O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C644B1F00893;
-	Thu,  3 Dec 2026 08:29:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286574;
-	bh=XwIy3zsdNA5CPbMjfeaGgN4as3MANqVvK+TxzD77T6g=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=D3GGF77OA8+udHd52+uIGYWrhoBw+SZXDm1kaQzn7qv0MdAFCs+9zYmEHo3AMpGxs
-	 pRj8jwBkRPOxiNHOlB/+Epq54jFUjePAOyAn/NvDlD3OyRqTQouCskfVFZOl3sK+ps
-	 gpVy86JPOwLrnH59Ao+O3gGW4ejidmHa/abR82c6pdF0Tr7Q5LpeTMiPqT+6uKnDSI
-	 k9kX1YpGBl7OfgPiZokLDeXCbmfmHZzoDbLdL5zIsW+l7VhEzGHSJ1VdVW8FyA7ore
-	 7LfEdrSeaOhWtLK9D8hrUnKMgvS02eBUxkxLJyg37k+UWWqnx15z1lcG0yJhp12Qc4
-	 cazVgimm719yw==
-Subject: Re: [PATCH net-next 2/2] net: stmmac: dwmac-socfpga: route the
- auxiliary snapshot trigger from the FPGA
-From: netdev-bot+sashiko@kernel.org
-To: jjc@jclark.com
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, richardcochran@gmail.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-Date: Thu, 03 Dec 2026 08:29:33 +0000
-Message-ID: <179628657335.3146.8324183269390775648@kernel.org>
-In-Reply-To: <c0bc9280fa492b03753d6eea686fe387e4373df5.1796106489.git.jjc@jclark.com>
-References: <c0bc9280fa492b03753d6eea686fe387e4373df5.1796106489.git.jjc@jclark.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=mX4ROOi/
+Received: from L30177.local (unknown [78.242.1.252])
+	(Authenticated sender: vjardin@free.fr)
+	by smtp5-g21.free.fr (Postfix) with ESMTPSA id 8D53F6013A;
+	Thu,  3 Dec 2026 09:29:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1796286612;
+	bh=PIJloDIlsFkmlGVGpCOMHr8FE5n/02aqpdz6Oxzr1cs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=mX4ROOi/DCRTRzuZwqipAcjHsbeOhVuHHrB9bIjytCDNYaVxFzRnmsTXbcqiaLDsG
+	 uWwFdB13AhMJ6nORBZ7vGQ15HMe8FTIfB6fuwXvFDD6U6Y6GyypWKseEMtZ888+bLb
+	 lgO5i2r11ncbpfgr4KGdWqDglkHU6O0DcPHvI6LWGNzbiSOxMOHh3ApOuuhL8VebIs
+	 jsT9t4n2zz+whmd7aQg7bqMIEIMv5vwhfrjB0oJgIX9Kz/3P0TOtIyifiPela0ZQQK
+	 F+h3Xzd0StD5eQknqYgolBUaeltgdiLGsPY9/DxDZ+xA+Q8hU6g0oGuV1YwtFKy655
+	 P/QkJzBzy/Zow==
+Date: Thu, 3 Dec 2026 09:29:46 +0100
+From: Vincent Jardin <vjardin@free.fr>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Dong Aisheng <aisheng.dong@nxp.com>, Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>, Jacky Bai <ping.bai@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
+	imx@lists.linux.dev, Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>
+Subject: Re: [PATCH v8 0/6] lx2160a: change the pad muxes through the RCW
+ override
+Message-ID: <axEoev0-d17JT5VY@L30177.local>
+References: <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-0-d01bc837593e@free.fr>
+ <CAD++jLnRWZrLfyBGGOikx_eeYXirahuB7E7yuDhB6KoSAQoA5w@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,95 +77,23 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAD++jLnRWZrLfyBGGOikx_eeYXirahuB7E7yuDhB6KoSAQoA5w@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Linus,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+On Thu, Nov 26, 2026 at 01:53:00PM +0100, Linus Walleij wrote:
+> Once the review is complete, can I merge all patches except the DTSI
+> patch through the pin control tree, i.e. does it have the right ACKs?
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+1/6 now has Rob's Reviewed-by:
+  https://lore.kernel.org/all/179615294580.2975946.1139966437623174144.robh@kernel.org/
 
-- [Medium] In socfpga_gen10_set_phy_mode()
-  (drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c), the new…
+so 1/6 to 4/6 have their review tags for the pin control tree, can you
+merge them ?
 
---
+5/6 and 6/6, the DTSI, for Frank.
 
-net: stmmac: dwmac-socfpga: route the auxiliary snapshot trigger from the FPGA
-
-On Agilex 5, this sets the ppstrig_sel bit in the EMAC's System Manager
-tsn register when the device tree has altr,f2h-ptp-aux-trig, and clears
-it otherwise. When the bit is set, auxiliary snapshot 1 is triggered from
-the FPGA fabric instead of an HPS pin. The bit is written while the EMAC
-is held in reset, in the same place the PHY mode is written.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-> index 4e0187ffe0d32..0a706624d2856 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-
-[ ... ]
-
-> @@ -481,6 +487,16 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
->  		ctrl &= ~SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK;
->  	}
->  
-> +	/* Take the trigger of auxiliary snapshot 1 from the FPGA fabric, or
-> +	 * from the HPS I/O pin multiplexer
-> +	 */
-> +	if (dwmac->ops->has_ppstrig_sel) {
-> +		if (dwmac->f2h_ptp_aux_trig)
-> +			ctrl |= SYSMGR_AGILEX5_TSN_PPSTRIG_SEL;
-
-[Severity: Medium]
-Does the FPGA-to-EMAC interface gate also need to be opened when
-f2h_ptp_aux_trig is set?
-
-Earlier in socfpga_gen10_set_phy_mode(), only this block writes the
-per-EMAC bit in SYSMGR_FPGAINTF_EMAC_REG:
-
-	if (dwmac->f2h_ptp_ref_clk ||
-	    phymode == PHY_INTERFACE_MODE_MII ||
-	    phymode == PHY_INTERFACE_MODE_GMII ||
-	    phymode == PHY_INTERFACE_MODE_SGMII) {
-		ctrl |= SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK;
-		regmap_read(sys_mgr_base_addr, SYSMGR_FPGAINTF_EMAC_REG,
-			    &module);
-		module |= (SYSMGR_FPGAINTF_EMAC_BIT << reg_shift);
-		regmap_write(sys_mgr_base_addr, SYSMGR_FPGAINTF_EMAC_REG,
-			     module);
-	} else {
-
-The altr,socfpga-stmmac.yaml binding describes the altr,sysmgr-syscon
-shift on Arria10/Stratix10/Agilex as the bit that "enable/disable
-signals from the FPGA fabric to the EMAC modules". A trigger driven by
-the fabric looks like one of those signals.
-
-Take an Agilex 5 board with an RGMII or RMII PHY, no
-altr,f2h_ptp_ref_clk, and altr,f2h-ptp-aux-trig set. The else branch
-would run, so the gate is never opened. The trigger mux would still be
-pointed at the FPGA.
-
-Would external timestamp channel 1 then see no events, with no error
-reported, unless the firmware had already opened the gate? The
-f2h_ptp_ref_clk path always pairs the FPGA-sourced signal with opening
-this gate. Should f2h_ptp_aux_trig be added to that condition as well?
-
-I can't tell from the source whether the aux trigger line actually goes
-through this gate. The DE25-Nano test may have passed because U-Boot or
-ATF had already set the bit, so it doesn't settle the question either
-way.
-
-> +		else
-> +			ctrl &= ~SYSMGR_AGILEX5_TSN_PPSTRIG_SEL;
-> +	}
-> +
->  	regmap_write(sys_mgr_base_addr, reg_offset, ctrl);
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796106489.git.jjc%40jclark.com
+Thank you,
+  Vincent
