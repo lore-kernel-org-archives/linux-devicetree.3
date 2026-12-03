@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310314;
-	b=HqxIKxJK92znPErYLfnxGrUsBBvbG8W73KRkMTqaFl7Ni2Vv3aMGP7vveBY9G5X7VZKH
-	 oeTY4zUSJgeggpyEIe/JKgoAGgP7+0nZaJlTS2frH9dhzEG3u4ZEANrtPUntTMGiuhdDg
-	 ljUbkcyHU0AaJavq1B83hpw87S1PjZ47lXe+FCRLmPuAhDwpmVgbQBOLc/Hi9PIA0KJy1
-	 x2jwvO2Hso0jwaVza0SSLlwVVge64h00pXcLAqlTqsGEkRJZ4gv4sdVALBzaYmt8Xymd1
-	 nfZGoeJBD3+9FO7fTYaU/vEuOqwNmmVPj0dEwJSu4P0wxXSoeUVgrFako/xLFZ5UjpQ==
+	t=1796310395;
+	b=SSm+K8WUEOfPszSCZzWOv7hMNVGPCP3mDNN+vWvlaNvX3XJg/j1evmCFJgImSMOU4BfH
+	 kKCY/AMZ42FMBWfI0bB7sqRvBXQWzM6RjO4yBN3T+tC13m43jcNTkoYcs/0g/0dVDlNvS
+	 v5/n90Do1N9BnxldDVERN8WFe/YWQD318Ym7aKuh4ITBvpiV8yUa7+g046ni+7M4ftSv9
+	 6QKypXTFB85KL79dmnClfXi5GS0QWMKvV62X/V/JBqaOgvTNLg1PXBRm0nrFFghpyYHx2
+	 cqhHMjCA3Zq3/yridTAGHHKlm5XgPFSAsGg/dQE588GBGva1BKqWhnhJLkYwxgGnhtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310314;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+QCFVQwai9xr/Qv15FcN7lCnqWHNFkMgiuoRKKVb19M=;
-	b=zY3NwbaiH7Vrlgf4Al5Q3DUqzHDIkYal0QhZWnJBjfqSwkNI2kcHu5igvZf8CxhSc2Cw
-	 3hSGPCTHBIeOx67qM5rQxe/iuELuThVECpkBnrA8oyI8rrQhFauf9uHJ1xrw3gaqfSQAV
-	 vNVmyBCSKLsOtzf+jUwQfCZkg3TXJEc5RLweK+8/aTwn1rTWIh97OejGFsJOmIqVJW70f
-	 nymYLccZZ2MJ1ZFki5mnlAwJ9Ij99QY/Q560SljM5uOhATPYRyJG7Iwx1IFzZsBScRj76
-	 raut2l/x0LPtINH6B0jgsjENpo28AMcM1P1Ya2OYXn9yAatXO01m6VXwcqROXyVWpwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310395;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=40ZFJ32QuriO9iLZWkFNXQI5yMmv7PHe32VxJ+UgEjc=;
+	b=v9Ck2TOtCaGO/JaqPlGSuDaZMG+inbjd1kXDB4CBj7Oz2+lvHaQtPMV1XWLn7Q5+5fgl
+	 +Zw00CYIr5p82Y7cBDmTgo8f69bnRrKS3/U19sg+EDRb9noGTK9awPLmdQ0q/KnLOnkVD
+	 fvtTvaxyjY/WFWQnFUxYyzyrbldE9L1sYZJSSE8v5ee3tg6LVhRB1iaCrLG7YqP1ZTIx0
+	 Tnp/fXYPXkeqm19clVHX2E0O93upyhASNUUsyUDpF6E/rKi/J8s7wP2rRoKdrAGf0BuHa
+	 sraux/KskOnMbT0Q86kVEK2WJzfPfYTO5ys+FTze6tzg6m4GBSI4bdE7wdDOsPDFcwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qj8AVtKQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z04R78Zg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80167606A33C
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:05:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6EB9606A32C;
+	Thu,  3 Dec 2026 15:06:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qj8AVtKQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E4B51F0092A
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 15:05:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z04R78Zg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F168F1F000C1;
+	Thu,  3 Dec 2026 15:06:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310314;
-	bh=+QCFVQwai9xr/Qv15FcN7lCnqWHNFkMgiuoRKKVb19M=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=Qj8AVtKQLMNbjUPfis8nuUnuZImtmUwEp52u/R14XnpGhsUqJX+eYC3QDu3GqoOQg
-	 wfM5cDMQC+E5CxH8wUgWp9VSjTWvc9Pg3YwUinzHfYiomm1iimNZ1UumowMP7h7PR1
-	 M+aLzHS57rpkZBabwHZnhYi+0ZHNISg+SB0NP2cG+rfXtVk4+A39bcM00a79gk6pVA
-	 p1e/B+Rdm+/sdHl1jbeT1WkTe0RJ/xSxHRpe+iCgi+g/92iqVZsXDL1vhvCn6/GhsX
-	 L+tDLlfDuamLRdFzda6SF/ja8hnPAycRgMzKQUCJTpdABkq2bH7Tmt7mWs2h09RwCs
-	 NedyJNSqrLwwg==
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3afebb70b8dso14269011fa.0
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 07:05:14 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEcBVOkRHQ25nJTw0w5IEZRAPMUzdDzeoZa6uUV/5S0hQouwtRtPd7TqkAtm8qVKDCsyll+RGmukzZx@vger.kernel.org
-X-Gm-Message-State: APuU4Z8cYK2uZLFyZLpMPJiitx2TKbBZpgCKleiT9hNnjL/DY0Q9ejIc
-	LnUL43dQZm9et66Nyrke3f/LitILOsL3TJEZk6LSbUx9oEFXihpmgyc+ybOze/sGbN1dYaLjgqt
-	WWBHGzJwMRDnyQLYevBVgEFMsRWrPSko=
-X-Received: by 2002:a2e:b8c3:0:b0:3ab:2d6a:1a18 with SMTP id
- 38308e7fff4ca-3ae7f9d94a8mr137708871fa.10.1796310312540; Thu, 03 Dec 2026
- 07:05:12 -0800 (PST)
+	s=k20260515; t=1796310395;
+	bh=40ZFJ32QuriO9iLZWkFNXQI5yMmv7PHe32VxJ+UgEjc=;
+	h=Date:Subject:To:References:From:In-Reply-To;
+	b=Z04R78Zg0HVYbnbITGVgOudnlO+2zJPmtMN3dlmTRDzfBnYsdRZGxE45t+ZPFMIOo
+	 fa/nR/r8IWr/1LUZaeUTR06Z686WU9q6N4f3z3jkbB+bEkT9xHkSLRyyT/kkgzPUrN
+	 bitPxLtE99F1IHHD/Kv3OPslvuABL6fDKS5QYGbQBTVQuAioxFOPP0cCSm7CBhySnu
+	 sEVQbqNKUkAJ87cpdJRSXdhO1BSeNQDQh2hcusNqhlu21AmV9zU4bzY/SFtPwvWuZs
+	 FWlqJC6+dj+dqefVnKhEW2tmT9aJcUlfqnr6Jh+tcMjeHlOXhEacLg+YlHcFPaxOeE
+	 oYqBCFln5M9iw==
+Message-ID: <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
+Date: Thu, 3 Dec 2026 16:06:22 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,113 +51,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-4@gmail.com>
-In-Reply-To: <20261126-a733-cubie-a7s-dt-v6-4@gmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 4 Dec 2026 00:05:00 +0900
-X-Gmail-Original-Message-ID: <CAGb2v66mvbLmBFpHZuF+nU=DG4TSAXVKBuvqE2o0Jikun7ZARw@mail.gmail.com>
-X-Gm-Features: Aa3M54r-EkLlAMZHFf4_5BUqKNZd9XkA8Ha0QR9Ky2u71_heuvogdtMyULdGjd0
-Message-ID: <CAGb2v66mvbLmBFpHZuF+nU=DG4TSAXVKBuvqE2o0Jikun7ZARw@mail.gmail.com>
-Subject: Re: [PATCH v6 4/5] arm64: dts: allwinner: add Radxa Cubie A7Z board
-To: Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: andre.przywara@arm.com, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
-	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, 
-	Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, 
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, 
-	Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, 
-	Cristian Filipescu <filipescu.cristian@gmail.com>, Norman Herms <dockseed@proton.me>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
+To: Dave Hansen <dave.hansen@intel.com>, Daniel Golle
+ <daniel@makrotopia.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Kees Cook <kees+treewide@kernel.org>, John Crispin <john@phrozen.org>,
+ Songjun Wu <songjun.wu@linux.intel.com>, Yi xin Zhu <yzhu@maxlinear.com>,
+ Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>
+References: <cover.1796234065.git.daniel@makrotopia.org>
+ <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
+ <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 27, 2026 at 5:36=E2=80=AFAM Enzo Adriano
-<enzo.adriano.code@gmail.com> wrote:
->
-> From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
->
-> Add the device tree for the Radxa Cubie A7Z, an Allwinner A733
-> board with LPDDR4, a microSD slot and a 40-pin header.
->
-> Enable the UART0 console, AXP318W PMIC on R-I2C0, MMC0, RTC and
-> green user LED, and describe the board regulators and pin bank supplies.
->
-> The device tree is based on Enzo Adriano's Cubie A7S board description
-> and has been tested on A7Z v1.11 hardware.
->
-> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-> [enzo: use regulator-ps-output to satisfy the DT schema unit-suffix check=
-]
-> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
-> ---
-> Changes since the DT series v5:
-> - Bring in the standalone Cubie A7Z v2 patch. Rename the PS supply
->   node to regulator-ps-output because the -ps suffix is matched as
->   a picosecond unit by the DT schema. The regulator properties and
->   connections are unchanged. The hardware report is in the cover.
->
-> Link: https://lore.kernel.org/r/20261125131435.33190-1-vinicius.eduardo.p=
-edrosa@gmail.com
->
->  arch/arm64/boot/dts/allwinner/Makefile        |   1 +
->  .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 349 ++++++++++++++++++
->  2 files changed, 350 insertions(+)
->  create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.d=
-ts
->
-> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
-/allwinner/Makefile
-> index 9d1e740ff19e..62fab1d727d0 100644
-> --- a/arch/arm64/boot/dts/allwinner/Makefile
-> +++ b/arch/arm64/boot/dts/allwinner/Makefile
-> @@ -70,3 +70,4 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-h728-x96qpro+.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-avaota-a1.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-orangepi-4a.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7s.dtb
-> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7z.dtb
-> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/ar=
-ch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-> new file mode 100644
-> index 000000000000..049e6b67c23a
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-> @@ -0,0 +1,349 @@
+On 03/12/2026 16:02, Dave Hansen wrote:
+> On 12/3/26 06:39, Krzysztof Kozlowski wrote:
+>> On 02/12/2026 21:55, Daniel Golle wrote:
+>>> The MaxLinear (formerly Intel) Lightning Mountain SoCs, such as the
+>>> URX641, are network processors built around Atom Airmont cores. They
+>>> have no ACPI and no BIOS or UEFI: a U-Boot based boot loader passes a
+>>> device tree to the kernel. Drivers for several of their peripherals
+>>> have been in the tree for years (clk-lgm, reset-intel-gw, the Lantiq
+>>> ASC UART, pinctrl-equilibrium, ...), while the tree has no device tree
+>>> for any board using them.
+>>
+>> That's a DTS platform, so I propose it should be handled just like other
+>> DTS platforms - via SoC tree. But regardless of that decision, DT
+>> bindings rules are applicable, including clean dtbs_check.
+> 
+> Do you mean the SoC being the one that funnels the code upstream? Or
+> does that imply a different location in the kernel tree?
 
-Some comments from my review agent.
+The first, SoC tree handling the patches.
 
-[...]
+> 
+> I honestly don't have a strong feeling about it either way. Grepping
+> shows only one other existing .dts file in arch/x86 and it's from 2010,
+> so ancient history:
+> 
+> 	arch/x86/platform/ce4100/falconfalls.dts
 
-> +       /*
-> +        * Discrete SY8089 step-down regulator, present on v1.11; v1.10
-> +        * feeds BLDOIN from SWOUT2 and CLDOIN from PS instead. The schem=
-atic
-> +        * names this rail LDO2V5-INPUT, but it is set to 2.4 V.
-> +        */
-> +       reg_ldo_input: regulator-ldo2v5-input {
-> +               compatible =3D "regulator-fixed";
-> +               regulator-name =3D "ldo2v5-input";
-> +               regulator-min-microvolt =3D <2400000>;
-> +               regulator-max-microvolt =3D <2400000>;
+Thanks for pointing this - it should be moved to the same place, e.g.
+arch/x86/boot/dts... or this code here should be moved to
+arch/x86/platform/. The first option is however more common across
+entire kernel.
 
-> +               regulator-always-on;
-
-Apparently we do not need regulator-always-on on uncontrolled fixed
-regulators. The OS should just notice. Linux does. So please drop it.
-
-> +               vin-supply =3D <&reg_ps>;
-> +       };
-> +
-> +       /* PMIC PS output, fed from the DCIN pins. 5 V is nominal. */
-> +       reg_ps: regulator-ps-output {
-> +               compatible =3D "regulator-fixed";
-> +               regulator-name =3D "ps";
-> +               regulator-min-microvolt =3D <5000000>;
-> +               regulator-max-microvolt =3D <5000000>;
-> +               regulator-always-on;
-
-Same here.
-
-
-ChenYu
+Best regards,
+Krzysztof
