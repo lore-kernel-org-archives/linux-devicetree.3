@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302099;
-	b=aXmL1fFXWQQLi9MXWjCNsPtsGJjt2cUKs5DnO2hebX3QrzwiOBV7WnPSGQT3lO4BES26
-	 jfqGTvK30zXC5ksZ4H1idCbQtDnU6ReJB09XNKFq3M4WRyK07Adz4QWD8NUkZRweDGdfn
-	 al0gBSgZXSp03/HVh1cCcgX9MWLaqH/C3uSSlv1XVqCAvs5iwseZdpNFs5SOt5ULjANSY
-	 RE2Fkdp+mwfvqCwZ5h1IhDL51Iluv4NLrjN83iw9CttanuTwqG/sDnbznGxe/m93IebHg
-	 Zf6xKrUhdEfT8JW1uDmaT17TLCNdwQcBb6+Uj4ig6xyQauMooDvXtR6wRErWl6kgUUg==
+	t=1796302390;
+	b=CS5zUkBlcSrq9iYZYr0FsahLQmORwYUCY6SjY86rXbT0b+g4jRamdrQCrfDH5scUVwLE
+	 JDc65UCkBDH5iSmwLPSDU7QdiP3w0vvROL0KGXvrP2Jdxn/xbbhGHZVb8a71/1PS0Dj0Q
+	 OHlDyEiuJ+iLWpPbjI/ZNzTrsRq8KzEHMGSGh/fMax9o/MooQH+e77h3huLA81DyHzsdZ
+	 BNNMopQ8V/xhpyJksXTNRubFhh5M1ljCNPtl9kVXHDavG8kQxd1NU9gUEdBKjUJNU6j28
+	 iUMCTeLZfhoDC1XpQGUh/yJTqJxOH+uMfAUNPsIVPzHJ2MqrFJhU6HLti8sbOnliFhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302390;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ZxYLXL7BZyuAtnW8GhNZ5rFhD4zr/4g68mybgnKUsuE=;
-	b=FxzeslfllW1GIp0ZJow2cu8VhEkUjzkbEwzP92NKgOwYgCMgJ28CYXGUOj7fWOocA7KH
-	 uH5a7uTOzdMljq8Q2wZC4b0noceaiNGVjvE7SEYCvFdDkXK1CH9WZkaptafe1sjZLvy9H
-	 5HIhuAMQNmRgsMjE+uzk4VHQWsjia+IIcV/UjV1EUvTxPUTIS8ZNBOWhUjCeBiFWdGDep
-	 0RSMcDmvdtoPtk9gqKowx1vSoOtNZWsXXD9ScK6W5fVzPl0cSGH73ZVj+7CMgOqPBvXL1
-	 ayWK2jWMHdL/Wa5j8twIE+TISuzO2Tv/6Qy0cSyOykpVxMM4Vu/MGLd/a0/3Whx6CDg==
+	bh=kbfOnH5DKzIVNSarXUkETesuuvMzdWz3vQ0PVYv/Wts=;
+	b=AuITZNluuEHfBIQI3qFh3BEQWtTGXTz0akWwAo4fMYGzI2/PUSC34b19C1aVceUFcUnd
+	 zbrANT4/NsQ88hlTx3cNQN03WgRqVRCgtdJC71iOHBgLdivkEKn17ShogyQLB9Zlv+BYP
+	 c7oOlku9avy5duMVmfW/l1aYHMO0lhJgi6JVUzX9/OKRa9TVuD+WEfqxx/AhcgVa81Od3
+	 H+tJPXBhKLSkUgMm9t2Yw85IzOFXraApjv/ct6SLr0juR+Aur8tN1K8hv7MIf7wS5fg94
+	 T2GJ4yNrrpSO1dg4jfe4EfeDy94098H7KuxwHfG+uLE7GUb7tauQTIKHPW7lesep1Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vlot45dQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBAUYfQI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7855606A32D
-	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 12:48:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED7C606A32C
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 12:53:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vlot45dQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30DB11F00893;
-	Thu,  3 Dec 2026 12:48:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBAUYfQI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8A91F00893;
+	Thu,  3 Dec 2026 12:53:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796302099;
-	bh=ZxYLXL7BZyuAtnW8GhNZ5rFhD4zr/4g68mybgnKUsuE=;
+	s=k20260515; t=1796302390;
+	bh=kbfOnH5DKzIVNSarXUkETesuuvMzdWz3vQ0PVYv/Wts=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vlot45dQMaFF+C5QgZUburFTpqUufb3JmgJZiVnt7ov4kRLB/bg9dW+GJmrf+9otn
-	 PUaXuVelQzeQ3DThk0B8LQ5ZCbsoFI3Yx3kPx7rk4zh1It2jMqgpq4VVCfymXhLxzb
-	 aiMuXudUk4LuQ52Nv1Uk7SAE3QT26X4hLUhzAwC3lqoscF51hGX4kT0l3QchWpBtyp
-	 MEDZMUN5aJ1c9cspUyNJBYzZ2mwhKSkbS6CN8kUyxWMCs99rDD5dXhB8MmW5stPoFH
-	 BKRIAbtcNs/TEdZXwaoOgpd5zdlyOJs21SwCVr/wpwRvoQ1717WZA084be/SZMEOoU
-	 zPcUDV+8d4LSA==
-Message-ID: <sashiko-outbox-247782@kernel.org>
+	b=nBAUYfQIc5l4rc0RIXjdwWgkquLWjYLOC41bdDxzSu83wIWP0V22cQdvN4D86AkRI
+	 qFY4rZOAhwcQWR6vNtxXH/5k3aoGbmRhjjFQQKLKaK4JQF046oebT4eBMKirTloZpK
+	 Wc4pR0R8O3BjIbbqXljlOz+NgYcidmVKckBDFA9mAJT8afCweFHgue56RjVXbKpbnc
+	 G0P1MNqOfP2uLp7BsFakxRWIDXgOXpVtY/WCSH9NWs1Za32C9DxDhdaXM25RkR1wLI
+	 qRSS/2xiCrA7Tynkp0RYeTgIT6FTn/NQLBNuXwvcO8dOaET+BaH1DYbAaKbLbDLV7l
+	 UdLs9suohRlMA==
+Message-ID: <sashiko-outbox-247796@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: nvmem: rockchip,otp: Add RV1106
+Subject: Re: [PATCH 4/4] thermal/drivers/mediatek: Add MT6797 support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Weihong Guan" <weihong.guan@gmail.com>
+To: "Ben Grisdale" <bengris32@protonmail.ch>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203122416.682071-2-weihong.guan@gmail.com>
-References: <20261203122416.682071-1-weihong.guan@gmail.com>
- <20261203122416.682071-2-weihong.guan@gmail.com>
+In-Reply-To: <20261203-mt6797-thermal-support-v1-4-19595fe11814@protonmail.ch>
+References: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
+ <20261203-mt6797-thermal-support-v1-4-19595fe11814@protonmail.ch>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 12:48:18 +0000
+Date: Thu, 03 Dec 2026 12:53:09 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,77 +60,82 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: nvmem: rockchip,rv1106-otp requires absent phy
-  clock and reset
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] thermal/mediatek: negative signed left shift in
+  raw_to_mcelsius_v1_5()
+- [Medium] thermal/mediatek: raw_to_mcelsius_v1_5() returns 0 instead of
+  invalid temp
 --
 
-commit f0e228867b478683405ba8909839fc2a663be34d
-Author: Weihong Guan <weihong.guan@gmail.com>
+commit f202360240c2d8c5a36415fdb23e266d0c8c9198
+Author: Roman Vivchar <rva333@protonmail.com>
 
-dt-bindings: nvmem: rockchip,otp: Add RV1106
+thermal/drivers/mediatek: Add MT6797 support
 
-This commit adds the rockchip,rv1106-otp compatible to the Rockchip OTP
-binding and raises the maximum clock and reset counts to six.
+This commit adds MT6797 thermal controller support to the MediaTek
+AUXADC thermal driver, wiring it to the v1.5 temperature conversion
+formula and registering the mediatek,mt6797-thermal compatible.
 
-> diff --git a/Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml b/=
-Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml
-> index 7e4d5e1c4cedc..0db99a3651c34 100644
-> --- a/Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml
-> +++ b/Documentation/devicetree/bindings/nvmem/rockchip,otp.yaml
+> diff --git a/drivers/thermal/mediatek/auxadc_thermal.c b/drivers/thermal/=
+mediatek/auxadc_thermal.c
+> index 319ab741e325b..a8d22af7d4ea6 100644
+> --- a/drivers/thermal/mediatek/auxadc_thermal.c
+> +++ b/drivers/thermal/mediatek/auxadc_thermal.c
 
 [ ... ]
 
-> @@ -174,6 +175,35 @@ allOf:
->              - const: apb
->              - const: arb
+> @@ -623,6 +672,51 @@ static const struct mtk_thermal_data mt2712_thermal_=
+data =3D {
+>  	.version =3D MTK_THERMAL_V1,
+>  };
 > =20
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - rockchip,rv1106-otp
-> +    then:
-> +      properties:
-> +        clocks:
-> +          minItems: 6
-> +        clock-names:
-> +          items:
-> +            - const: otp
-> +            - const: apb_pclk
-> +            - const: phy
-> +            - const: sbpi
-> +            - const: arb
-> +            - const: pmc
-> +        resets:
-> +          minItems: 6
-> +        reset-names:
-> +          items:
-> +            - const: otp
-> +            - const: apb
-> +            - const: phy
-> +            - const: sbpi
-> +            - const: arb
-> +            - const: pmc
+> +/*
+> + * The MT6797 thermal controller has six banks. Each bank can read up to
+> + * four temperature sensors simultaneously. It has a total of 4
+> + * temperature sensors used across its banks.
+> + */
+> +static const struct mtk_thermal_data mt6797_thermal_data =3D {
+
+[ ... ]
+
+> +	.version =3D MTK_THERMAL_V1_5,
 
 [Severity: Medium]
-Does rockchip,rv1106-otp actually have a phy clock and reset?
+Does selecting MTK_THERMAL_V1_5 trigger undefined behavior from a
+negative signed left shift in raw_to_mcelsius_v1_5()?
 
-Neither include/dt-bindings/clock/rockchip,rv1106-cru.h nor
-drivers/clk/rockchip/clk-rv1106.c defines an OTP PHY clock.  Like RK3528,
-which omits phy in this binding, RV1106 defines PCLK_OTP_MASK instead of
-an OTP PHY clock alongside its arbiter, APB, SBPI, user, and PMC clocks.
+Because MediaTek thermal sensors have a negative temperature
+coefficient, s32 tmp is negative at normal operating temperatures above
+the calibration room temperature (default 20 C).  MT6797 is the first
+SoC to use raw_to_mcelsius_v1_5():
 
-Requiring a mandatory phy entry prevents an RV1106 or RV1103 DTS from
-satisfying the schema with a valid OTP PHY clock ID, or forces it to
-mislabel an unrelated clock such as PCLK_OTP_MASK as phy.
+drivers/thermal/mediatek/auxadc_thermal.c:raw_to_mcelsius_v1_5() {
+	...
+	tmp =3D tmp - (tmp << 1);
+	return (format_2 + tmp) * 100;
+}
 
-If RV1106 has no OTP PHY clock, phy should be dropped (or PCLK_OTP_MASK
-named explicitly if needed); otherwise the missing clock should be added
-to the RV1106 CRU binding and driver first.
+Left-shifting a negative signed integer triggers UBSAN
+shift-out-of-bounds splats (or traps under CONFIG_UBSAN_TRAP) on every
+temperature read.  Returning (format_2 - tmp) * 100, matching
+raw_to_mcelsius_v2(), avoids the shift.
+
+[Severity: Medium]
+Can raw_to_mcelsius_v1_5() also report a bogus 0 C reading instead of
+-ENODATA when an MSR register reads 0?
+
+Right after mtk_thermal_probe() registers the thermal zone, TEMP_MSR0..3
+can read 0 until the first AUXADC conversion completes (up to 60 ms).
+raw_to_mcelsius_v1_5() short-circuits raw =3D=3D 0 to return 0 mC, which
+passes mtk_thermal_temp_is_valid() in mtk_thermal_bank_temperature()
+instead of being converted to THERMAL_TEMP_INVALID.
+
+That causes thermal_zone_get_temp() to return 0 C rather than -ENODATA,
+and max() across banks will mask valid sub-zero temperatures with 0 C.
+Returning THERMAL_TEMP_INVALID when raw =3D=3D 0 (or dropping the early
+return so mtk_thermal_temp_is_valid() rejects it) would prevent this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203122416.6820=
-71-1-weihong.guan@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-mt6797-the=
+rmal-support-v1-0-19595fe11814@protonmail.ch?part=3D4
