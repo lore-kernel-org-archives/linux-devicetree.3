@@ -1,67 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317707;
-	b=3uEEYfm3EjNzrQyu+rZ/AY0dK9+0sB7j1VXUuEVqlyn3s44/flj1U0DcB1Fx7WxfcHr1
-	 yh0jqalatiGV7vK6hvi28jjZJZfNigCJHlBRbmtgTyslUHCZLhdLxmD8snErrarcAZbsI
-	 T4U4POS9n5/N3rJIYenCpUlMH6pXgbdqtrGakrg3Uw2Mx7cELJyYcqpaBkzaT+ricwyiE
-	 JIMRUVRVZh0t+WWCThI43TWE5Go8Y1nAEceCKXWJbvnFpkOli0Z3BVzckPuCDL57BROxx
-	 hgRhTnIOYd1Pebg8yTjeChZ0VbT3skdaHNEglYLHikQsdaJMRYHRrJoB+OclSsXJmLQ==
+	t=1796317776;
+	b=GnuoN7GLny2JAgZdw1HZLPuo13oELuI0C05FWxiVHA3RlqigLIDXEmlq1xMTT3EEoUFr
+	 rjzaN0V7P9Ocvsdh7tyndwhin/Jv32Ie+TG6nX/0M0gxMxL+5mGE4I+IrdgMwLZpOUSYz
+	 5cn2P+IjwQdh908LgFGM3A7LOlLFt546I88Ful1wlA7qVqGpWeMfqb97YBXafAYmH65in
+	 NUlbyDgBj7F70WtbXgRtX694CaL3OBay8AS94tPcUbx2ie/HV+kDB2Sn/xg0tRUxH9rQ4
+	 q+e5ugyNxAgytQUAQ15iH/aG9q4A6GbNZFqiK08kKwTdgq5lJa2pth/Rz9EHZszrZ8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317707;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=61z2PYqfeehJKMxM4agBiaDiAYC/85ENVP+3RUE1YCk=;
-	b=EWyNqbifA+rAmaar8E5EvbhuSlQuVQTyd3Q+JmK7aYepVtmoLDtkfiZLM1gO2GHjjLdv
-	 R1moF4nAC/YvzNFaolzEjGqC6WLcbteEAywamfU0BZLsdDeWJaex+CbqYRJrd2uPCMMIK
-	 jCB7Or53xU96UhUxsJwVycAEvxBwMx47x5OSaRShcD9BX1YkOce3g7IlrKRqNfCPSex3L
-	 xRTMu9hMmLE3FDau/45vKIpO2P/FN4FJbvYodgF47HlvZxuAN6AP1HRkdIMoTvTq5mszH
-	 r6vIMM4EGCOYlss9qKYcW+edbZJwwBIbl2m7jZo/G4uR1hNon/PGKIEh6N7NJZKdn9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317776;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=g43RoCf2BSr8axXJh9LMLCO8LoPehu01uZSvhpnH5Fk=;
+	b=fYPE2xr3qJbydB7SIz4MHQjqdtPXSv64lNOvnnmSfZxpm6Wz4/Yda2SWVrmjEtfxYntr
+	 GqpDfawk2HAB5asNmNBAjPvDQ3AzBpDIszAHqhuUjZjTWrASGwREQ5mUIx9hbYrNnb0DE
+	 v+bOOVwkDOAE/hNe3CUpm6uwxRzdjX40mFT1R3pu1JCZNWkL6HvPT1cPlgGEqqw+YNqJS
+	 wJAqk9e+2YLsItEXxMpqXVsQctmiufSPbGu/ARP/yuSE836vgzz7oIXNTWyWEKZEIqedz
+	 K6zD8rkvFqClXv5oQRVsHqk6js8enwy/JMMpfKzRUmqZLpzYMYXKnjdbtRAxLQQXfoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=gvxBHNDz;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l9ccPjAT;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC99606A322;
-	Thu,  3 Dec 2026 17:08:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEC99606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC70606A322;
+	Thu,  3 Dec 2026 17:09:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC70606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=gvxBHNDz
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=61z2PYqfeehJKMxM4agBiaDiAYC/85ENVP+3RUE1YCk=; t=1796317706; x=1797527306; 
-	b=gvxBHNDzEm3sgB2dZKGnAkYazDk5It67fsdnPQBzpGnnx9st5I8gLJemhNkE9LJBz1WMGgC96Hc
-	4PM6Cziid5V/wrb5QkMkreUEvHowDhwPOOL3gForvyXtDhpX/svCwPQt2Zw5kqTidEr4rJtAZiR8U
-	/edasZL1eTJQPeIK2FN21/IE/O0azDydIljhYn2Ud9jXY3Dv0wX5NbNHKQ8pnsTlikTZqFnMa6YV/
-	Mzvj9NfbH5PPQesgpXzJ5JxlcJPmwLiqN5sITMmfUzTNEuQAErV9QRPzRSrDV/yOC28SUoli84t9o
-	4EaFsMMa7pDGwWQ3rOkwtiqCWkrVp9aj/RYw==;
-Date: Thu, 3 Dec 2026 18:06:59 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Kevin Hilman <khilman@baylibre.com>
-Cc: Aaro Koskinen <aaro.koskinen@iki.fi>, Roger Quadros <rogerq@kernel.org>,
- Tony Lindgren <tony@atomide.com>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Andi
- Shyti <andi.shyti@kernel.org>, Thomas Richard <thomas.richard@bootlin.com>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>, Paul Walmsley
- <paul@pwsan.com>, Russell King <linux@armlinux.org.uk>, Sicelo
- <absicsz@gmail.com>, linux-omap@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 2/3] ARM: dts: ti/omap: describe omap3 i2c via
- ti-sysc
-Message-ID: <20261203180659.4f15bff2@kemnade.info>
-In-Reply-To: <7hbj73ntym.fsf@baylibre.com>
-References: <20261110-i2c-sysc-v2-0-490cda69e350@kemnade.info>
-	<20261110-i2c-sysc-v2-2-490cda69e350@kemnade.info>
-	<7hbj73ntym.fsf@baylibre.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l9ccPjAT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796317776; x=1827853776;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=g43RoCf2BSr8axXJh9LMLCO8LoPehu01uZSvhpnH5Fk=;
+  b=l9ccPjATf/XLxn4O1TeMAGSi2v3WXe6oAZZ2jbmObm9AOTVo1UfSA9NZ
+   a2bW1rATLxnUjvu5DbzrHuBxqP4QHZl4GAfK8QX0Q1mP9bGajvIbJ8mHG
+   wx9PYlPCKSfg7GGc/IIE7tthYD4AiKaftLf5wvajaRNXZcqSayotxHN32
+   PHtpw1/1aDoued2Nm8KhmZeOuIQkcEhlNj2m+3twgizFM3bJGrhhDxjIl
+   UXinTz1movCy5NQK7T1pJsmvDygebLnzbPvalru6OmwcVXJiJrysIkTML
+   T02n9BwYdDeBBGSeR+Rj6eptbyXrHO0VIEreT2xhhkBK823za5J1SokUZ
+   w==;
+X-CSE-ConnectionGUID: LIdjg/YmSPWD/G1ClaKTOg==
+X-CSE-MsgGUID: daJLEmmgTvGQE3+eS9s9ig==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5167563"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5167563"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:09:36 -0800
+X-CSE-ConnectionGUID: KsZROkHcSgiRB0BJJjfLng==
+X-CSE-MsgGUID: t2WEYqeHS72t+PogGIKbyQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="13895065"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:09:33 -0800
+Date: Thu, 3 Dec 2026 19:09:29 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+	Matti Vaittinen <matti.vaittinen@linux.dev>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 4/4] bd79703: Support ROHM BD7971x DACs
+Message-ID: <axGiSc4pD_tm0lv-@ashevche-desk.local>
+References: <cover.1796049052.git.mazziesaccount@gmail.com>
+ <dad8730304665b9a8bed56c3b7b5eaf3d58c78fb.1796049052.git.mazziesaccount@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,47 +86,50 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <dad8730304665b9a8bed56c3b7b5eaf3d58c78fb.1796049052.git.mazziesaccount@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, 02 Dec 2026 15:28:17 -0800
-Kevin Hilman <khilman@baylibre.com> wrote:
+On Wed, Dec 02, 2026 at 03:39:21PM +0200, Matti Vaittinen wrote:
 
-> Andreas Kemnade <andreas@kemnade.info> writes:
+> The BD7971x are logically similar to BD7970x. Main difference is the
+> amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
+> BD7971x use 10-bit DAC word.
 > 
-> > ti,hwmods is deprecated, and the power management there is working a bit
-> > different than the one in the ti-sysc way. So if something is changed
-> > with pm incfluence, it has to be tested on both. To reduce that maintenance
-> > work, convert to ti-sysc. Also fixes an actual crash with OMAP3 and
-> > suspend.  That was caused by a commit enabling i2c access in later phases
-> > of suspend until the noirq phase. But that causes some state expectation
-> > mismatch between omap_device.c code and the i2c code leading to the
-> > following:
-> >
-> > Unhandled fault: external abort on non-linefetch (0x1028) at 0xfa060004
-> > [...]
-> > PC is at omap_i2c_runtime_suspend+0x1c/0xd8
-> > [...]
-> > Call trace:
-> > omap_i2c_runtime_suspend from _od_suspend_noirq+0x44/0xe0
-> > _od_suspend_noirq from dpm_run_callback+0x4c/0x1f0
-> > dpm_run_callback from device_suspend_noirq+0x208/0x594
-> > device_suspend_noirq from dpm_suspend_noirq+0x1c8/0x3a4
-> > dpm_suspend_noirq from suspend_devices_and_enter+0x10c/0x840
-> > suspend_devices_and_enter from pm_suspend+0x25c/0x3fc
-> > pm_suspend from state_store+0x114/0x130
-> >
-> > Fixes: 7da7fd7e66ac9 ("i2c: omap: wakeup the controller during suspend() callback")
-> > Signed-off-by: Andreas Kemnade <andreas@kemnade.info>  
+> The SPI data format differs. The BD7971x requires two least significant
+> bits to be zeroes, and carries the DAC word in following 10 bits. The
+> channel number is in highest 4 bits.
 > 
-> I've queued this for v7.6 (after the driver change is merged), but I've
-> dropped the Fixes: tag locally.  If I keep fixes, it might get
-> auto-backported to stable, but the driver is not tagged so would not get
-> backported.
-> 
-The driver patch has also a fixes, but with the noirq fix in omap_device.c,
-this conversion to ti-sysc is not needed as a fix, so it does not require a fixes
-tag anymore, so definitively the right thing to drop the fixes tag.
+> Add support for the BD7971x family of DACs.
 
-Regards,
-Andreas
+Subject went wrong (w/o required prefix).
+
+...
+
+> +/* The BD7971X uses 16-bit data transfers. Four high bits define the channel
+> + * and following 10 bits define the DAC word. Two last bits must be zero.
+> + *
+> + * Let's try having the 4 channel-bits as an address and following bits as data
+> + */
+
+/*
+ * The multi-line comment style should follow this
+ * example. It's even inconsistent to the one used
+ * in the driver.
+ */
+
+...
+
+>  	struct bd79703_data *data = iio_priv(idev);
+> +	unsigned int tmp = val;
+
+This signed->unsigned trick begs for a comment. It's quite easy to miss and
+someone might introduce some issues due to that.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
