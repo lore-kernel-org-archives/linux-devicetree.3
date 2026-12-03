@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324274;
-	b=Q26wr9++YBp1CR6W5Eh5+EtXOx6eRHp/iKoTrgsS49V95Dw0DxTOisEwE6oe8jpQS3od
-	 qmRAsxxGe2P43sSBvF3AubexeeXDbTbX6+MMdrR/zm4CWZyHTBUjskd2bEbgv3Y0qXkw0
-	 eoq+TEhwgbZlkiRdvJ9wvn2twADTNOvKAB2WZ1oZUVY6ylwHzx80t4E8i32Oy3CbLcTm8
-	 H+yKDC0+nvl3OFPWZjw2SJAclBQ0WTmBwcwtHv4P/OKd+acF/cZG7V9yOmPqReHnDU/eD
-	 +jEW0eFygzsfp89Hzs4Gvq1Zvk+rpth29nuwnIRW49F16PiP7qlGz/27wA3z4LJ2Nbw==
+	t=1796324856;
+	b=yOIB05Qg6ZmTpY6AK9zDSKjHOI+JtijZGrm/rtFryrl/x5DHsxm8hI+IzZhE+gJKYEqK
+	 UNEchfHcSKYN1SH2WFMHOXZHeMCenAHR7bdhPmtcelbt8K+8eH76Q2+LUUESZSwZ/7mgz
+	 O5S1hAYCmKMDL0ZrCYn7++bhvJoaBIYDHDQFX1gyWgNh6clXS+lc35Bg5ovEEAELykpbI
+	 csBMIMkk+sjJM+aqJY44DpvSOP3RgGNA09IpEXaVKcYOGMscuxKjT7MVdct2utK4pWYpF
+	 5sj5FFWgD5qnPd+iOe8dS5GE0KAKNZbUddcnGXNCJj91NEX9ED7ebd6+36A0ZvYZfvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324856;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=CSL2aYSijtHT8X2k6vKnaaJaChCmcKAy18j+qFBfFkM=;
-	b=PPbbaeJwzg0X30COXUSjjM/oGkBBbMK28m9L7xS83iCxnOFMnESUftMVN82bDcoALn4Y
-	 FecbLb1EvB2Ux+8pWcK4W2c6B3PHvkly21OdKKQjyyv2IzeNAQRvOcYHIhwZknqS0cw2S
-	 Cuy0esG9JgecJLrysU+Up30k2WLJwbL3IqvqnSGhJakgxayN5vbVjO5qIJAT0JrP2ZIZc
-	 MP79sexOAbBsgGP15td75Dkh2/M7PSb2kUzmhOPXLmWj3V9cDnK/n3Ka9H531rf7ekwsL
-	 ElHHIhHzVi1rH9K0c//c2USwMLpIItsitQx83V7QUdBFycqLLTVy5t/dSQqTNmSdsWw==
+	bh=YCzwufXfXXHXFbGNE9nxFM9nW+KTxgkDiB0M9SqCV/U=;
+	b=EzcwX58EUl//a2j/zM29JYBgrF6z8VMlfHQ6UK6+8Hz7QSYBEHRYJTVvZNx3DAynDujx
+	 UvN/pr0FqsENOfOZhM+cxRFWdjs6zMJZcIFxQpr+Xrob7cWBODsha9mOOmFZWKytNBlRf
+	 zP0mlQsU9xCKMwNc4Bl4xZ/UyEpcAdPanbuc2lVHEdWgzSWExVZKGRurSRrTTciSwjbDg
+	 i9UqY86f0xs5Wt+Dlmv8OyXJCC1/AxarkKCfH6ACmD7cNDwWoYm8vnBFuDHGZrUBR1NdW
+	 XcXzdgitBbWd9qjFI4ix7gbMse9adGki2KSBIXstMu55nDftErM0/wWaRrC6l8iCixA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W55KUAYH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNoU4a7i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27632606A322;
-	Thu,  3 Dec 2026 18:57:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B493606A330
+	for <devicetree@vger.kernel.org>; Thu,  3 Dec 2026 19:07:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W55KUAYH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80F501F000C1;
-	Thu,  3 Dec 2026 18:57:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNoU4a7i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61A861F000C2;
+	Thu,  3 Dec 2026 19:07:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324273;
-	bh=CSL2aYSijtHT8X2k6vKnaaJaChCmcKAy18j+qFBfFkM=;
+	s=k20260515; t=1796324855;
+	bh=YCzwufXfXXHXFbGNE9nxFM9nW+KTxgkDiB0M9SqCV/U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=W55KUAYH/AVBzJuBieFmVaaH6GN/x757Wf8NDWbHPhuLdt3FfiQqYgb280MkLYvIy
-	 mXq4XoD9Wl2Lis6gfggz1tNpPvpp5ZIszbJSc60viyaQwOO5yggke/LxFr/D+ZG8dk
-	 nOL7IHRcXnb0jiYJDvRxW6RCAdqX2uiJdf7zASfS42Kb2Mv63z2P68E5MMVeU1sdyP
-	 2PEH3e9wFXLMjKFJoO0Y7dFC2Zobscgk+qandmWdbWZJEerQe0e6rXNd2OQktVnyxx
-	 lMW6GytoE6JxLObBHcgNNfraqty8w0s46mVK7BSbYgbQtYRKp7TVLOJaBqOWgrggv1
-	 7s7IiI0iPhBYw==
-Message-ID: <sashiko-outbox-248447@kernel.org>
+	b=KNoU4a7imwTYb5kYFUfMkBpOSIcHmPi+CaA1fPW7mKeEn85OaHb/1vl80DDkXtSHP
+	 4Kfab9DBWgrH0i/y5zTiI9pKZOhQybIR9ehq0HzCH6HRq5kdaRrvJ3DiE2E9dvyBOW
+	 9egLb+0VyAwCS6jVHaAsTSSxZVO85wArKkgvAdyEq3nIhXdb7NeCbrtGE6lK5HYF9S
+	 kLLVTDY/Kr6240tnmfYT6lqA6LQg5/wOX/75qdnvTLY/UvquvOY7G4uzT8AgQy5kOj
+	 sEq7My05yilnB7VW6NGdVTI5QZ5QNM9+eYHVvVuvv+SAj9Mcr1UWBafUsehOUfcczh
+	 /xgRUfW/l7xog==
+Message-ID: <sashiko-outbox-248465@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 2/2] clk: qcom: Add LPASS VA CSR heartbeat pulse
- clock
+Subject: Re: [PATCH v2 2/2] irqchip: Add Microchip PIC64-HPSC/HX NVM
+ interrupt controller
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sarath Ganapathiraju" <sarath.ganapathiraju@oss.qualcomm.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-master-v16-2-f946e4c2686a@oss.qualcomm.com>
-References: <20261203-master-v16-0-f946e4c2686a@oss.qualcomm.com>
- <20261203-master-v16-2-f946e4c2686a@oss.qualcomm.com>
+To: "Charles Perry" <charles.perry@microchip.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261203-linux-7-4-rc4-pic64hpsc-nvm-intc-v2-2-a2621f8147bd@microchip.com>
+References: <20261203-linux-7-4-rc4-pic64hpsc-nvm-intc-v2-0-a2621f8147bd@microchip.com>
+ <20261203-linux-7-4-rc4-pic64hpsc-nvm-intc-v2-2-a2621f8147bd@microchip.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 18:57:53 +0000
+Date: Thu, 03 Dec 2026 19:07:34 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,184 +61,98 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] clk: qcom: AB-BA deadlock between prepare_lock and lpass-va-csr
-  runtime PM
-- [Medium] clk: qcom: missing NULL check on match data in
-  lpass_va_csr_probe()
-- [Medium] clk: qcom: unsynchronized hb_enabled race in
-  lpass_va_csr_runtime_resume()
-- [Low] clk: qcom: unguarded regmap debugfs MMIO reads in lpass-va-csr
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] irqchip: pic64hpsc-nvm-intc: W1C STATUS cleared in irq_ack()
+  before handler
 --
 
-commit 6181a29fe3667ab7db1605811f8d478d055d71b8
-Author: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
+commit 2768ce3c4af3d3ef913407768bf27bb848e0d049
+Author: Romain Caritey <romain.caritey@microchip.com>
 
-clk: qcom: Add LPASS VA CSR heartbeat pulse clock
+irqchip: Add Microchip PIC64-HPSC/HX NVM interrupt controller
 
-This commit adds the Qualcomm LPASS VA CSR driver that models the
-heartbeat pulse rate generator as a common clock provider, using runtime
-PM and PM clocks to manage the vote clocks and restore register state
-across suspend and resume.
+This commit adds an irqchip driver for the Microchip PIC64-HPSC/HX NVM
+interrupt controller, which aggregates NAND, xSPI, and eMMC/SD interrupts
+onto a single parent APLIC line.
 
-> diff --git a/drivers/clk/qcom/lpass-va-csr.c b/drivers/clk/qcom/lpass-va-=
-csr.c
+> diff --git a/drivers/irqchip/irq-mchp-pic64hpsc-nvm-intc.c b/drivers/irqc=
+hip/irq-mchp-pic64hpsc-nvm-intc.c
 > new file mode 100644
-> index 0000000000000..7c6301311575f
+> index 0000000000000..2dd6577aa6046
 > --- /dev/null
-> +++ b/drivers/clk/qcom/lpass-va-csr.c
-> @@ -0,0 +1,209 @@
-
+> +++ b/drivers/irqchip/irq-mchp-pic64hpsc-nvm-intc.c
+> @@ -0,0 +1,199 @@
 [ ... ]
-
-> +static const struct regmap_config lpass_rate_gen_regmap_config =3D {
-> +	.name =3D "lpass_rate_gen",
-> +	.reg_bits =3D 32,
-> +	.val_bits =3D 32,
-> +	.reg_stride =3D 4,
-> +	.max_register =3D LPASS_RATE_GEN_MAX_REG,
+> +static void p64h_nvm_intc_irq_ack(struct irq_data *d)
+> +{
+> +	struct p64h_nvm_intc *intc =3D irq_data_get_irq_chip_data(d);
+> +
+> +	writel(BIT(d->hwirq), intc->base + P64H_NVM_INTC_STATUS);
+> +}
+[ ... ]
+> +static const struct irq_chip p64h_nvm_intc_irq_chip =3D {
+> +	.irq_print_chip	=3D p64h_nvm_intc_irq_print_chip,
+> +	.irq_ack	=3D p64h_nvm_intc_irq_ack,
+> +	.irq_mask	=3D p64h_nvm_intc_irq_mask,
+> +	.irq_unmask	=3D p64h_nvm_intc_irq_unmask,
+> +	.irq_set_type	=3D p64h_nvm_intc_irq_set_type,
 > +};
-
-[Severity: Low]
-Can reading the regmap debugfs registers file trigger unclocked MMIO reads
-while the device is runtime-suspended?
-
-lpass_rate_gen_regmap_config leaves readable_reg and rd_table unset, and
-lpass_va_csr_runtime_suspend() calls pm_clk_suspend() without putting the
-regmap into cache-only mode.  Reading
-/sys/kernel/debug/regmap/<dev>-lpass_rate_gen/registers calls
-regmap_read_debugfs() without resuming runtime PM, issuing raw MMIO readl()
-accesses across 0x0000..0xd010 with the LPASS vote clocks disabled, which
-can cause bus errors, SErrors, or hangs (and even when clocked, reads
-unrelated VA CSR offsets outside the three rate generator registers).
-
-Restricting readable registers with readable_reg or rd_table and toggling
-regcache_cache_only() in runtime suspend and resume would prevent this.
-
+> +
+> +static int p64h_nvm_intc_domain_map(struct irq_domain *domain, unsigned =
+int virq,
+> +				    irq_hw_number_t hwirq)
+> +{
+> +	if (!p64h_nvm_intc_hwirq_is_valid(hwirq))
+> +		return -EINVAL;
+> +
+> +	irq_set_chip_data(virq, domain->host_data);
+> +	irq_set_chip_and_handler(virq, &p64h_nvm_intc_irq_chip, handle_level_ir=
+q);
+> +	irq_set_noprobe(virq);
+> +
+> +	return 0;
+> +}
 [ ... ]
-
-> +	ret =3D regmap_write(csr->hb.regmap, LPASS_RATE_GEN_COUNTER_0,
-> +			   data->counter_0);
-> +	if (ret)
-> +		goto err_pm_clk_suspend;
+> +static irqreturn_t p64h_nvm_intc_handler(int irq, void *data)
+> +{
+> +	struct p64h_nvm_intc *intc =3D data;
+> +	unsigned long pending;
+> +	unsigned int hwirq;
 > +
-> +	ret =3D regmap_write(csr->hb.regmap, LPASS_RATE_GEN_DELAY, data->delay);
-> +	if (ret)
-> +		goto err_pm_clk_suspend;
-> +
-> +	if (csr->hb_enabled) {
-> +		ret =3D regmap_update_bits(csr->hb.regmap, LPASS_RATE_GEN_CTRL,
-> +					 LPASS_RG_CTRL_EN, LPASS_RG_CTRL_EN);
-> +		if (ret)
-> +			goto err_pm_clk_suspend;
-> +	}
-
-[Severity: Medium]
-Can csr->hb_enabled and the rate generator register restore race with
-atomic clk_enable() or clk_disable() during system resume?
-
-DEFINE_RUNTIME_DEV_PM_OPS() hooks pm_runtime_force_resume() into regular
-.resume, which runs after device IRQs and secondary CPUs are already
-re-enabled.  If a consumer kept the clock prepared across suspend, an
-atomic clk_disable() can interleave with lpass_va_csr_runtime_resume():
-
-CPU0                                CPU1 (or <hardirq>)
-lpass_va_csr_runtime_resume()
-  if (csr->hb_enabled)  /* true */
-                                    clk_disable()
-                                      lpass_va_csr_hb_disable()
-                                        clk_disable_regmap()
-                                        csr->hb_enabled =3D false
-  regmap_update_bits(...CTRL_EN)    <-- re-enables disabled clock
-
-This leaves LPASS_RG_CTRL_EN set in hardware while csr->hb_enabled is
-false and the clock framework considers it disabled.  Similarly, a
-concurrent clk_enable() after pm_clk_resume() can set LPASS_RG_CTRL_EN
-before COUNTER_0 and DELAY are restored.
-
-Protecting csr->hb_enabled and the register updates in
-lpass_va_csr_hb_enable(), lpass_va_csr_hb_disable(), and the post-resume
-restore path with a spinlock using spin_lock_irqsave() would close this
-race.
-
-[ ... ]
-
-> +	data =3D of_device_get_match_data(dev);
-
-[Severity: Medium]
-Should data be checked for NULL here?
-
-If the driver is bound via sysfs driver_override to a non-matching DT
-platform device that has an MMIO resource and a clocks property,
-of_device_get_match_data() returns NULL and lpass_va_csr_runtime_resume()
-dereferences data->counter_0 during pm_runtime_resume_and_get(), causing a
-NULL pointer dereference.
-
-[ ... ]
-
-> +	ret =3D devm_pm_runtime_enable(dev);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to enable PM runtime\n");
-> +
-> +	ret =3D pm_runtime_resume_and_get(dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D devm_clk_register_regmap(dev, &csr->hb);
-> +	if (ret)
-> +		goto err_pm_runtime_put;
-> +
-> +	ret =3D devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &csr->hb=
-.hw);
-> +	if (ret)
-> +		goto err_pm_runtime_put;
-> +
-> +	pm_runtime_put_sync(dev);
+> +	pending =3D readl(intc->base + P64H_NVM_INTC_STATUS) & READ_ONCE(intc->=
+enable);
+> +	if (!pending)
+> +		return IRQ_NONE;
 
 [Severity: High]
-Does enabling runtime PM before devm_clk_register_regmap() create an ABBA
-deadlock between the clock framework's global prepare_lock and this
-device's runtime PM transitions?
+As reported by Thomas Gleixner on v1 [1], can clearing the write-1-to-clear
+P64H_NVM_INTC_STATUS register inside p64h_nvm_intc_irq_ack() break level-hi=
+gh
+interrupts and leave stale masked bits unhandled?
 
-Because runtime PM is enabled when devm_clk_register_regmap() runs, the
-clock core sets core->rpm_enabled =3D true and calls
-pm_runtime_resume_and_get() and pm_runtime_put_sync() while holding
-prepare_lock in clk_core_prepare() and clk_core_unprepare().  At the same
-time, the DT vote clocks attached via of_pm_clk_add_clks()
-(clk_vote_q6dsp_ops) implement only .prepare and .unprepare, so
-pm_clk_resume() and pm_clk_suspend() call clk_prepare_enable() and
-clk_disable_unprepare(), which acquire prepare_lock from inside the
-runtime PM callbacks.
+handle_level_irq() calls mask_ack_irq() before handle_irq_event() services
+the child peripheral, and only calls p64h_nvm_intc_irq_unmask() afterward.
+If P64H_NVM_INTC_STATUS is level-latched, the bit remains set and triggers a
+spurious interrupt on unmask (such as after a threaded IRQF_ONESHOT handler=
+).
 
-Any runtime PM transition started outside prepare_lock, such as
-pm_runtime_put_sync(dev) here after devm_of_clk_add_hw_provider() has
-published the clock, can deadlock against a concurrent clk_prepare():
+While a line is masked in P64H_NVM_INTC_ENABLE, p64h_nvm_intc_handler() also
+returns IRQ_NONE without clearing or documenting whether a stale status bit
+re-invokes the parent handler.
 
-CPU0                                CPU1
-----                                ----
-rpm_suspend() [RPM_SUSPENDING]
-                                    lock(&prepare_lock)
-  pm_clk_suspend()
-    clk_disable_unprepare()
-      lock(&prepare_lock)
-                                    rpm_resume() [waits on RPM_SUSPENDING]
+If P64H_NVM_INTC_STATUS is instead edge-latched, clearing it in irq_ack()
+before the handler runs (or unconditionally in p64h_nvm_intc_probe()) drops
+the latch while a level-high source remains asserted, losing the interrupt
+because level IRQs are not software-resent.
 
- *** DEADLOCK ***
+Using handle_fasteoi_irq() with an irq_eoi callback and IRQCHIP_EOI_THREADED
+would clear P64H_NVM_INTC_STATUS after the child handler deasserts the line,
+and masked bits in P64H_NVM_INTC_STATUS should either be handled or
+documented.
 
-CPU0: lpass_va_csr_probe() -> pm_runtime_put_sync() ->
-      lpass_va_csr_runtime_suspend() -> pm_clk_suspend() ->
-      clk_disable_unprepare()
-CPU1: clk_prepare() -> clk_core_prepare() -> clk_pm_runtime_get() ->
-      rpm_resume()
-
-Once this hits, both threads hang permanently along with all clock
-prepare, unprepare, set_rate, and registration operations kernel-wide.
-
-Registering the clock with core->rpm_enabled =3D true also causes
-clk_summary, clk_dump, and clk_disable_unused to perform unnecessary
-synchronous ADSP GPR IPC wakeups and register writes on this device.
+[1] https://lore.kernel.org/r/874icwpzlk.ffs@fw13
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-master-v16=
--0-f946e4c2686a@oss.qualcomm.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-linux-7-4-=
+rc4-pic64hpsc-nvm-intc-v2-0-a2621f8147bd@microchip.com?part=3D2
