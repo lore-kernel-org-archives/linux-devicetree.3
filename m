@@ -1,64 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269737;
-	b=odSDtupwpXn5dVeoUoIAgXXYAptpFHjrKOfvif9kjcVoVbTIi4Hum/rZqYaAGE45fh4D
-	 +lI5w6r39KD8s2ego+LzIxAl+rN6uMbkYOawFAHx6YNRDeYbS0NhiDs2dIStnXpN2CDDV
-	 nvDGaLm3YaLZOFTUiaHpN6sLf4k8qtQW1ZZ0eaA0gPkGxgYJuvrqQ2bP+75b5VSrR0WNC
-	 ZXvgg2lh8IskccfpIaTkxUi32oFEyMZwTRj55kdyFWvSe6oXDW4reo76G/MigFGtnVS2B
-	 ZrEKupuB+yG2wa78bTRGU1ZifRIFLwQsdceU3AUl/iF5cRHdH2zgL7NQ9QeOU4JSTUQ==
+	t=1796269739;
+	b=sRdLjsYOw0mlO8fTMU9jFGF8xbWtIBkSb7C0UTrBYrP+FbEZg5KYSC5eIORk9gYGcVZf
+	 dl5x1tGpNVDYCPt70IPMavb8TDgrV67fy/LvYFbl1IuKQP+u7SZXXl1epY6S3JX+uGhRy
+	 uZLBEyqf6RZ+9gSDnVrUhVfOBKwWbniWJ6LJ7syOj5/UvctQ8xSp48++DEh/BR6fPxkxD
+	 lFY/C2tgLKzFgDdxcaXwx/rsxJ7Xxia5yqzQGiJm9UzWadzYL2+kEooM+oaZVO63EGFe2
+	 isHtZYdi4IxzhSbNm0QYaV+joc0/ECuKy0Xkg7RL8c/CXWDuTJ0C4CwbS0eZ65p/GOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269739;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2ZN9Lf40jo2q6D5phDjEwEHsULwVvD4k55FPPjaDpm8=;
-	b=hXmsUbsgMbWAqeAzlvC8fYzRDLC2c41184iAvbz7LoYXbFrVZST5Qezt3D85wiKFTqGN
-	 HUQ8K/5US6eh2P7haVtpvfrhKBF3iYB1z4SjSp1GcO3pYO13eUkkeqyr3sJWzTVfBRquI
-	 r6ZZ/EfbKJzyzzoMH99xYwYAumY2w5ApSg38rBB+mh8j3BcJxK9jVQYd8n8+ivuP22och
-	 FL3yQN8RPOMBlR2m5vcQp0sXu3sXAF7u1liuZkPxmW1P6gtFruXN2cUVEc83Mt5pRawqq
-	 Pnzm2bM4AHQx8ADCEMYbmrx1zHQR4hVSvLaBkhytA27eiL2duQFXr980LpG+cCGPnxA==
+	bh=dj3b8Q6toqY/LQbklWTWoJ+1wOBe5eh7FcYeeOk4+Gg=;
+	b=JMAtB29Z69XKemQ5kdT57gSHPSLCR39XRK9v+XIIsTDeMGN0cvNNnDKAcZMN36+707QT
+	 KP3COUwG2jL69PE2UT7mdaqNHf48WPC/vANgoh1c4yIxwiz1wwBTRwa0qfxpVN2/Ko4ot
+	 O9rEH8rL99Bi2DbpNPLX2bf9RzfxLuTyeeCHUwlj3By9lACnY4HL9wjWdnEcUEeSPnEtV
+	 UYkeypANUQdI64FQuJncxg7nweYzIW88GTeMTKVJhSqT+YA3A49dGPz0dKUMoRpd42KGk
+	 Y/FuAB14ChqK5o3SxKZ9OzRNFVO/zt/v+cbKO23K4oW4D0d5zUOLJGFLqejxjYV+R7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZyvhKVP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR6SFTzs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB523606A33C;
-	Thu,  3 Dec 2026 03:48:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6C2606A332;
+	Thu,  3 Dec 2026 03:48:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZyvhKVP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 775B41F00898;
-	Thu,  3 Dec 2026 03:48:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR6SFTzs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E6A21F0089B;
+	Thu,  3 Dec 2026 03:48:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269737;
-	bh=2ZN9Lf40jo2q6D5phDjEwEHsULwVvD4k55FPPjaDpm8=;
+	s=k20260515; t=1796269739;
+	bh=dj3b8Q6toqY/LQbklWTWoJ+1wOBe5eh7FcYeeOk4+Gg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GZyvhKVPvOoqRNcGYROCjTVrrZ3aVOwmF+93Ope59x22ypKn3xB3Eks+viATsHIW5
-	 mWb76HtEGteZUS7cRQ+9Ew5Q0EZwUQdqL2NvVnmVNI4maJA7LCsj/nERMmtCu9dcZX
-	 CCsEKXcEovCrPXBN7/DsU6N4QwC1aSexyDUqrvDAMvWMwKw7oTjje7UU2NWFBBeT/D
-	 Y4FMXeooRp1JmiWoctYvq13yo1hKf2Cxnbp/duAK5zHSTkiyhhCGdVqMGfHscr1cEL
-	 MJ85WIKhGAd73ybjUX+tm+/rf2w3YtJpkMn+v8JwXfWkoC1vIdY+G5mAtt43gdLv0o
-	 51TUqjLxq77DA==
+	b=RR6SFTzskfuKRCtlL8Ma3jvznOMqGOE86CRWq+sAhCj1GuyM/mpqAnRbFsHhzb9CE
+	 3b7SOwhSuO2LuW72uPSiBhwTeCmJSTnX66bRIAC8yiA4W6BhEhKn8CdxSc/405Gx6k
+	 GFEDnWFUsXDAduCRizBMXg5X3/3mU/5l9U14VSTLCPhvJzvgqy3exe3uAU6rx5SdhM
+	 pyufijWZlrFaQBoT6fpoSG/JdINEyuYseq1xXaSAbJMw28Tk21WMLUL70CUlEdfKxR
+	 fJ0//UegkGoXdFP54+1ZthVKlIP8wth6ZWotWbxUv9lxUHWZ7Z6rf8URArchA9PaHZ
+	 A+r0yU8usZbQw==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Dipa Ramesh Mantre <dipa.mantre@oss.qualcomm.com>
+	Linus Walleij <linusw@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Hardeep Sharma <hardeep.sharma@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	gaurav.kohli@oss.qualcomm.com,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v2] arm64: dts: qcom: shikra: Enable CDSP & Modem cooling
-Date: Wed,  2 Dec 2026 21:48:25 -0600
-Message-ID: <179626972567.564856.2783115793576063593.b4-ty@b4>
+	linux-arm-kernel@lists.infradead.org,
+	kernel test robot <lkp@intel.com>
+Subject: Re: [PATCH] ARM: dts: qcom: kuno: Add unit address to memory node
+Date: Wed,  2 Dec 2026 21:48:27 -0600
+Message-ID: <179626972586.564856.10523106150154420547.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261119-b4-shikra_qmi_tmd-v2-1-87089ab2acbe@oss.qualcomm.com>
-References: <20261119-b4-shikra_qmi_tmd-v2-1-87089ab2acbe@oss.qualcomm.com>
+In-Reply-To: <20261111-kuno-dts-memory-unit-addr-v1-1-89e965f2c3ac@oss.qualcomm.com>
+References: <20261111-kuno-dts-memory-unit-addr-v1-1-89e965f2c3ac@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,20 +73,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 19 Nov 2026 21:53:45 +0530, Dipa Ramesh Mantre wrote:
-> Unlike the CPU, the CDSP/Modem does not throttle its speed automatically
-> when it reaches high temperatures in shikra.
+On Wed, 11 Nov 2026 21:45:49 +0530, Hardeep Sharma wrote:
+> The /memory node has no unit address. The dtschema root node schema
+> does not allow a bare "memory" node, and dtc warns about the missing
+> unit name with W=1:
 > 
-> Set up CDSP/Modem cooling by throttling the CDSP and modem when they
-> reach 115°C using the QMI TMD cooling device framework.
-> 
+>   qcom-kuno.dtsi:89.9-93.4: Warning (unit_address_vs_reg): /memory:
+>     node has a reg or ranges property, but no unit name
+>   qcom-kuno-idp.dtb: / (qcom,kuno-idp): False schema does not allow
+>     {'device_type': ['memory'], 'reg': [[0, 0]]}
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: shikra: Enable CDSP & Modem cooling
-      commit: 859a995a75038d77f4a225adbfa28012719caa6f
+[1/1] ARM: dts: qcom: kuno: Add unit address to memory node
+      commit: e610bb097b5d84dd4e988da2495753bfc67a77a7
 
 Best regards,
 -- 
