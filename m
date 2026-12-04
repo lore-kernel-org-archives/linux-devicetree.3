@@ -1,63 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420430;
-	b=XAGWGOukwoeYPCYNhHsYp+ppm/zkAsqBXcjmPamlZyJh0+g045fel7L7FBKETQlSejE7
-	 6jpLC2m2uTGwX0seV+zHw+9qUNtrAJ7SCw8lCNxrFqYq+VCE0AOVdhnd0UUm/ne+K9bhD
-	 iS1GD6lgPYu/wuuo4xImc+Ohf1hT4cHnnrYzOURNzE5LWDciFRo2wfkQen/LKnWIsjrgo
-	 5uj+jmdCTJXkovEPThpKjpk3iHYEAyi9/wcoRoXKLMi3UukSgggZABjtoxoSNEvzvNzgE
-	 25nHZxXWimo5vJXiOlTy5CpqaGTnu9OJCeS7VMn63Yruoba/daY2Nf4PjyNG13iTvig==
+	t=1796420425;
+	b=OyoPkRc9/Dx51yMYMI/ZY2aikwzBSDvgIp5HxiATqO5kZRlXK31hx5YZeWNvGkJR9Yom
+	 NW0D6V5wuW1VeozzXaDUTFOIgyzcECtrOIClwOfAGoXocKJphSQwAU/1XU5wDlHMoHzrl
+	 dSNDjAR1o7SwPQayex+xbT1DedyoUoZlW5QhusBahDGd40Dsrxna8OQqVoHsqj9RbIf/V
+	 nJTwiCcunkNTfq/JTr3hnvsrZrEA/hN9ruEFdaExV0jR1NmKNIzocY1N9fvvTZZ7OCvKU
+	 PvTj4CX1+VNri4DX+99Scya6An35pAtaXq0xlZEnv2+d2R8RhBSZvjraqVGUGPM86Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420425;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fKXW7UssuVPtaPPsfRH47IpsvraqL1jap/agbWlbvEo=;
-	b=QUsgwCeJ2oysIfN9iiStvIZnJE53Gq7cz9Z1fHv5KXwr6kqCnwM5lehQOZozgK/D+0JS
-	 bIfxgGSMPUtwbJLFSJpC92PWvtT27GKn53JGOM20qUe+xhnnTIu3AitQp4V/DntNwWuPq
-	 SCr0a3o1nUpl16h3nN2nEhltYoegQJ5d52V23I3aZPtAXg6xLKK5ju+6IO9r5fRLJzatL
-	 4uu+6wZeYSgPkU8/SitGQNh+vJLqkFo46K75WX65R2C25HWl5Z16JDHspA4eR89gz4ftS
-	 eHgIOBeOY4oSZdbY/fWHRobgAkdNZeSVokeI3DxGihTQuK7n86720otVGH2PDCx0yPA==
+	bh=SerV2p1uZUec8JU+Kb5gHKalkcu7E6oyVUpKA0ATIX0=;
+	b=J/TQOTSCpelkO1jEEbR4LeF7/ticfoCHITO1nc7xq3SiCMZ1BCu3rzoPvw4f59jwXMMR
+	 m8HOHMQgwJwWgQfjPQ4R6FcyM9nuYJAFF5HxWjn4LWlt9PAffROCGLsbXLrEFASdMIe9A
+	 rTDcrF2VsXO76OOledNHWb7bE86rYs4Ebkz4BbBDtrpgWaqJRBNA+1Vc8Fxt0o1cMklro
+	 8rCeuttvv1ahh68cslISEArfB35j032uRUgGBPecG1bfTnvEC2GSDRP25Qn4zzfRBxrRp
+	 g9rX+LCzydGM1+Cx+HQrpxY1xhgdr+mt6c/9jmW6jfQ0F9jVifZKmwMojK/dAzEPGWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYeiqj0c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceS9cBFt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06B060A3804;
-	Fri,  4 Dec 2026 21:40:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF1B260A2617;
+	Fri,  4 Dec 2026 21:40:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYeiqj0c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C8A51F00A07;
-	Fri,  4 Dec 2026 21:40:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceS9cBFt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07F121F00A12;
+	Fri,  4 Dec 2026 21:40:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420430;
-	bh=fKXW7UssuVPtaPPsfRH47IpsvraqL1jap/agbWlbvEo=;
+	s=k20260515; t=1796420425;
+	bh=SerV2p1uZUec8JU+Kb5gHKalkcu7E6oyVUpKA0ATIX0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OYeiqj0cNFtFCsiatChH3wnaM0FZg4R5f33z3aVKqgA6aG1f1X0mXZB6h7z0vOHGs
-	 gLLkxL7M83vBZ6Ia38xrJI3UdFjRDP+FMlAVjc4QbOp46jy2ExnH2QnBj/WVDmrkpt
-	 sEc2aQuZ/1XZIbyAyUFvl/2yGeBd+pCA0rGw8/CiMq41az2Uih8Cp1sW+4Mmw3ZpXj
-	 TOExZ3ZPN66YqNC/QsdlI8zM3lGr3M783PZFGgRWDxi3UiU1djXpM4syEQmrtesPrs
-	 1nKzrAu90qcnQFpztrWI+SBsgLPsSnw6TyrgEuFlEsA3EZIW1PH1xNOMEXVEU6kVZv
-	 LTEuh/36x9eMw==
+	b=ceS9cBFteHc3jk6Yr4Rpm0RHcxi5ELHNwML4a/SAdwRpUujwnz2Vys+4kAkiXN1cM
+	 VT8yv66C9cUsLuLdqQ84Eq4NE5M9dQvqxWCHeKjs+rNTvrqLrTXqFc+YDX32xSUOvn
+	 Y7iN7LmE6DV3YGITO0bt39fFem7REYof8/EDfN5yn4LAPFQb+DCHVcHBH7wVcPymUk
+	 0Y91HE8GMU3RU9mzZX0gk9xujqAHCl82yBFWSfbjHA6G/qefrzujqqaTChC4ivYgJq
+	 Z2YNelunObRQpsXncI+65sL7tAUbYv+2n2tQwrCUqHWv5rsg+Jzt6bMn+LBX4lCCuQ
+	 hi6/HQ0LsLrSw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Dhruvin Rajpura <dhruvin.rajpura@oss.qualcomm.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Sean Paul <sean@poorly.run>,
+	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Demeter Barna <me@fromdisposition.org>
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH v3 0/2] arm64: dts: qcom: nord: Add ADC-TM thermistor channels
-Date: Fri,  4 Dec 2026 15:39:52 -0600
-Message-ID: <179642032022.1328189.10359499211570998518.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org
+Subject: Re: (subset) [PATCH 0/5] SM8350 GPU: memory bandwidth vote and speed bins
+Date: Fri,  4 Dec 2026 15:39:48 -0600
+Message-ID: <179642032011.1328189.16604047526040007146.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261111040021.3636059-1-shengchao.guo@oss.qualcomm.com>
-References: <20261111040021.3636059-1-shengchao.guo@oss.qualcomm.com>
+In-Reply-To: <20261105-b4-sm8350-gpu-v1-0-a7175cdd6512@fromdisposition.org>
+References: <20261105-b4-sm8350-gpu-v1-0-a7175cdd6512@fromdisposition.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,22 +81,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 11 Nov 2026 12:00:18 +0800, Shawn Guo wrote:
-> Add the three board thermistors wired to PMAU0102 (Kai_MV) AMUX pins on
-> Nord Ride and RRD: SDRAM3 (Kai E AMUX1), SDRAM1 (Kai I AMUX1)
-> and UFS (Kai I AMUX2).
+On Thu, 05 Nov 2026 13:29:59 +0000, Demeter Barna wrote:
+> Two things are missing for the SM8350 GPU in mainline.
 > 
-> Changes for v3:
-> - Rebase on next-20261110
-> - Drop RFC tag as the dependency is cleared
-> - Link to v2: https://lore.kernel.org/all/20261103135445.2049110-1-shengchao.guo@oss.qualcomm.com/
+> First, the GPU never votes for DDR bandwidth (patch 1). This fix stands
+> alone and can be taken on its own.
+> 
+> Second, the GPU speed bins are not read, so every part runs up to
+> 840 MHz: parts validated only up to 738 MHz run above their rating, and
+> parts that support 900 MHz never get it (patches 2-5).
 > 
 > [...]
 
 Applied, thanks!
 
-[2/2] arm64: dts: qcom: nord-rrd: Add PMIC ADC thermistor channels
-      commit: 9d43566d318027947afedd5a7aaf1626d79ec51c
+[1/5] arm64: dts: qcom: sm8350: Vote the GPU memory bandwidth
+      commit: 048a28a68999048482bb6834b61112592c472bfb
 
 Best regards,
 -- 
