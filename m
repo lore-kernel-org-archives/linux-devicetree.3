@@ -1,109 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370216;
-	b=E0/GxPz5ZBRxNyGquOc9vW9m4i7DMOmDju5ExBpHSygvmFE0pDkgnjXpDdXd+K55GUq2
-	 PyBvqgtFteQDpIW1XqEdjyPSJXfEUe659gZHmcl/PbBnnZDDTqLS7WPlscWa7Y/T78bhv
-	 1pWNTHT9mW2ubCT5xPIa2SeDlSUVB9r6JGPGZD/mfSz21F0Tf992/1Ze44HyWAU5kl3cq
-	 yPZDGX23xPNySDL/2ZBGit4/u7rInq3Ol1+GpdUIEsO/LYeko6B29+RQwOzVkmwsRlN4t
-	 S9JU7m25Xf5gAjRq/iu6VUzmEtPXhNbh40LASgQtYRYlgJER9RvUNQdrnyPKTlZ+HgQ==
+	t=1796370542;
+	b=PK0jezSUCbM5p73YG7YuQtY5073t+hiUa+tHpy4oZiDM5ytmoBpEUEEgf9R2Ga0eF9QT
+	 8xfxY/BYOrSRX0TWFdXnRgloHjxhxC3uQR7+LywDy1sWqheTzYsBNscoiWRe5hK66sVjG
+	 KtWIvxVqy6oQkxDBchqwbPUakZJCELp4p/ZCqZ5E3nxyBDfnOctkcFIAAfZ7Txppk4USI
+	 beg7zyKZLn+hOkIf5FHYl9kNVA2yxYKb2ng55B/mlfmp4+AGLZ8w44PgL/yzXEt4VonJC
+	 DNNNXCXZclEHHFRY2BwjBmD18+kFnogUW+DhPijkny/0I82ClWaaqZGgZ9ZzXMrFXvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370216;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Tt7ak6u9GvtAMxijtgwhHQA2LRvzO7SjA7pSllb093Q=;
-	b=4bO5HSvzIXqJYbWBSgMn6iSVnYt1yYDPl4iTCfDyysnCwF98JB5mbwhI/tn+SNa0fINT
-	 tsmeH1JKWMSqA4hKrBYCM7trsBSw6ynlzEDRgnBQmxR232+GU3sJLqrnxWdaCag06hbEI
-	 E32CmEpeH8Y3jqUq99SVkmGTDfPV9I2Ms2DgIUE9bBrDlN61y97QmesNm/zw0jA4jFBWe
-	 D+omnfRpWgukDhe0+WRXnQYj/eT0pOZdx1VLYmUTqcJ1x7lz1Uq9gxqIskNvMhAtmqigl
-	 QbcZGBf4VtYvNu7gbSem1wtWReLARGXxW9Ge3NltlY7fliD+EYxLwuhGqem6XNglQLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370542;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6kkwrWHV1a9fm2mknJv/WVGgJw9dKuw2A0T8h6A/q1s=;
+	b=eqmLMfjIHNmjQ2E2uNwuOjG6BvOnp0jjJM9zagtgLH46DBkCWVnBu2f3vChXx1Lidq8N
+	 wMRd196Y+r8e0EEbfDEvHDKKRAzl/dPG8zTD7gDFibq5m5ii1/IUJGyIuO86e/qs0s87a
+	 efgubArn0QxR5nuSqoDDKUH3n6iMPV5rZAla8ccSvKGTyjptqbS60gx809Q/zEGqH6Gml
+	 Rjcpkcqvvzf75yv38cIduyXPa6MZvqNZCp5+BIZl/dzHxd0/kMjP8aPflFf8KdHouecH5
+	 Fkq0mJOeqecI6ngadfsirdnhhMfJEskgCO15xYQ0EGWvZ+Y2NBcxaWgvwyP2ETssXdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lT6Wh2S+;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=oct5uLR+;
+	arc=none smtp.remote-ip=43.163.128.47
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.47])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75FD1606A69F
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 07:43:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75FD1606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991D8606A322;
+	Fri,  4 Dec 2026 07:48:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 991D8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lT6Wh2S+
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so5120485e9.2
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 23:43:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796370215; x=1796975015; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Tt7ak6u9GvtAMxijtgwhHQA2LRvzO7SjA7pSllb093Q=;
-        b=lT6Wh2S+VwS1KFRUNFiNpVXeo6T+KJmpvrZWED7aa2x3gb/kY7WrzipSMzkITSwvCy
-         Wk44KzXvfZ+OlZZzhByBMRobSYtzbb8vm9KN0b81dRu62yeOH0wgM8KSQ5/92F6DuqFZ
-         01GTcxkhumZ2LTI+azYcuD9TVxfYNeEo20VJEFHtUA8lEPcXSg4yEYjf9YTYMvxGd8wg
-         v75ixBapHsiM4JVVTbuh2Igod371cX5QQznyhKgP3NGRNooSLUuCopepJK/GceSpO1aC
-         l4BnB4FOXIDpTeYmdrGfE0bFOO9b+T+34i989Wc5Zbe2OnIfuqDX1N7QEvOoFdlS3SYP
-         2PNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796370215; x=1796975015;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Tt7ak6u9GvtAMxijtgwhHQA2LRvzO7SjA7pSllb093Q=;
-        b=T0y4KY09e0APXmW3P9vkI5+G+Hh+ou6JaV/09nJSEjAIAbrwRBoUbOAuwnwZ80PTks
-         S4Af2+KVmt0tY96F+Kc2cb5ucaghjSQYiNnUKfCpYsa/IZ0TjNRjPYpWCwhOfQfwONJC
-         ebdLkBsWWvQ7tVbFjygcatVK2h6bmsY+bo8qk8y4VBGrqRC0N0DQusTLQyBwyisDXLKu
-         XXT+c3BN9BZ+TphGvdDGPy3WvzDV2Qp18XiqDb6fGfYf0v7ICZoGCJUow0sQi8Hl0xe2
-         irOiUjB8AUfFVijwM+WD+V+9SCZQ2RWH1bOdC6Xvt8AtJGEwqybma61eYF6QWGQQV+xc
-         G3bg==
-X-Forwarded-Encrypted: i=1; AL+hErEIEewIz6y1kNafFfsA+itGMzP/IMuD/GPEGI7skZapYOTcpt6q9FDBBySUsNRuda7iNY5yyuFDOwwS@vger.kernel.org
-X-Gm-Message-State: APuU4Z+2NRrDPTvoNIhNOu5jeUABhfCHYZLSnWT0z4PB/tAilhYHQyeT
-	LPXZ2A1eD62CBU2uqiUdu+VTpLqJBYeL/AJuRSPDYc1MxzE9aQEiuoKA
-X-Gm-Gg: AZFdTZcCGnfz+EMc+rv7iml/bYXxV7GvMtmEp/4RIJvYFMQVFHzpxw+gcFc5+BjEjft
-	6Y8x8iYo3hCCS6AiSabWqPBL/BO5UobLsmzxANa08zNgpi4ZAdFGQ68gIOWNMxL6qh9AjntP8gW
-	YX/rtjyQ4bQVBDSYGXiLWkVSplKdl2/iDoklUnTYtzs1Z59qS2iefDfchnYIyC7Y+bouNbrU7ih
-	gnDG8/Q5TrTCr8eeeD4fkg0rNoHjh9gsgCBXOmgLc09cFyfx26HOujqgFAPqaZQFfPVQRQVcq4Y
-	IuBu88XWHE4VjNO7NoOd+JrVMInzs/u1S0rY+u4c8b5XGoinB56g+GC+ANl52rY0J/k5WJrztha
-	pGb5aloMvMEKNPPplRVpXT/imqmMxSBXGsuZAUbpTUN4bsTiOqHsyOhk6WvQh9DkZ6ddn/kZC69
-	wK7Kwhmtd9xHZ2gtyzoJFmew1FMEma7rPR00WqCI87BGZCuIcJ594dxpbSyzn2zRui75trwGGrt
-	xjm8ereq+46aYXpJeKvsoJmgE0v8OxNh9Lg831lAexR0QwnFvLPpPTfK/1IkdAmbQkoNH1UNm5w
-	pydfzP6gHohrOzV72IizqVad96dnIpuw/UtRhieBxSSdjrOC2wisng5oAwnq1VR6Q0HD8yTyWCR
-	2e0dbiBcGOaBz1nI0Wp+8AyOB6yNgicuszTpdWXnEwjs1
-X-Received: by 2002:a05:600c:1da5:b0:4bb:e1df:7a91 with SMTP id 5b1f17b1804b1-4bbeb6cacafmr20777225e9.3.1796370214938;
-        Thu, 03 Dec 2026 23:43:34 -0800 (PST)
-Received: from thinkpad16.ts.appmire.be ([94.110.48.221])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe003108asm129692405e9.1.2026.12.03.23.43.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 23:43:34 -0800 (PST)
-From: Jeroen Trappers <jeroen.trappers@gmail.com>
-To: rafael@kernel.org,
-	daniel.lezcano@kernel.org,
-	sven@kernel.org,
-	j@jannau.net,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: rui.zhang@intel.com,
-	lukasz.luba@arm.com,
-	neal@gompa.dev,
-	towinchenmi@gmail.com,
-	konradybcio@kernel.org,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jeroen Trappers <jeroen.trappers@gmail.com>
-Subject: [PATCH v2 3/3] arm64: dts: apple: t7000: Add die temperature sensors and thermal zones
-Date: Fri,  4 Dec 2026 08:43:28 +0100
-Message-ID: <20261204074328.3741080-4-jeroen.trappers@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261204074328.3741080-1-jeroen.trappers@gmail.com>
-References: <20261204074328.3741080-1-jeroen.trappers@gmail.com>
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=oct5uLR+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796370532; bh=6kkwrWHV1a9fm2mknJv/WVGgJw9dKuw2A0T8h6A/q1s=;
+	h=From:To:Cc:Subject:Date;
+	b=oct5uLR+o4iWPOtdbp9H4DFQ9ENgRuzIMxQLinObHwXfLe4IWzDRcAWIaYJutegKo
+	 NCUozJlA2/u1Uh5tXlQ2hSfZLNcFO+O9w/1iZoZfTKxQ2ixC/LBkkjPdD+/xAwbo2P
+	 Usv0Wk52uwYrnE1MqIQvSPAYfPqsaQhXtoj2IsqM=
+Received: from 1.0.0.127.in-addr.arpa ([113.70.96.231])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id C3234620; Fri, 04 Dec 2026 15:48:50 +0800
+X-QQ-mid: xmsmtpt1796370530tfx5av0hd
+Message-ID: <tencent_8009C27B7F9DD74B6CDDE35EB5126CAB410A@qq.com>
+X-QQ-XMAILINFO: N0xl8emtHWY1LEONG0j/8H+Xsgye0V+zzaWiHoRtWNpHXzk6mHWnGWTf5UXUFA
+	 hQFreztp7stthDsxG2f2Db/vZd14FARkcQP9vRi+fy1bF2CWRnCUuDWNUWTKghljW6PCpY1nPV2E
+	 L73/eIhR22HVJxsI149V3tOWieMPGCvIB6/uW8lGNuZa22KS6j/9aE3xIZxzslSzeTe4yfaOZ+UB
+	 maHwU8cnAKSVgEDGa9M+4TqqA+EBZEhiT5dtZsf8xOeryDKrPGVArGMYSkkZwIZMbRGh6zJvKili
+	 23TDMTYVs90Y75McUDTyJsZ7z/nE4h26Njx97QoQrcUnE53fnQDPOKXMkaH+n4jtCABQmPRPO5BB
+	 FyB0PjDDIpgiLrloKJBN+pK88PLgRWLbXbzVdu/EtJEQ5pJPwATv9aNwCgHy2eDhRS4pg53TE26q
+	 YXksHJQlCf4iLH4N57f9Jek0r19/5NlIQD3vR8KWZVEogKNIe8shnZMlOrbpXqrfvISu19SxClI9
+	 o5x5P+DCSwLSYkU0astKSIJsdbLYlGiIEBQ6I3IDGrEeRaGQykra/+9zA7oSr4OGGRWwCqVoqpp3
+	 akqdlyUjK0aPMHWvWYr+WILW1I6MctmQvdUXILmturPPNrW6gRy3UcpLSC3bylQovRjIqek0JfRN
+	 ISRhIVa5m/x3FAd4AosXlE5ve7ITWFsL3Rk4BWp1mwovMGzx1JbDsLUhfcu/vwXmnFbHycNED1RS
+	 gszxVZQ+fjmlPLTkR2olpfjv4eVvnG06q1U3Nc3qn6tNtY0N6w9w44gbPMMrcMzTR2Wun0Vndxwq
+	 zlEfIs/XbnwBBTffHvC1VoJ9ohOMwku1sRiWI9olWKGhANdAosZ3aootnL4eAaB8JKU6ZZK4CCQY
+	 hqYEwRXOCprakx9JE2spfRTmlOEQasTT2PfR09sLeS0MtNeCT3HzhTU4KQdW/N7eljWK8BQ119EB
+	 lgdULd8PxrVgLWnbmruxIegn9CLMe+VcntAT+3uzedA8KjTr0p/x52y2bBdJzZsgXvYLIoNLjH0F
+	 OtXs60WEtOhN4H17CIwLw7n8tEzW5b6NqXJIEj4h17+n5U6xO28+9VIWqLt+SAM2IFWVvjKMRibn
+	 1MDT1nVI8ithEiMQbHOQgONWGYZho7Y1Cnnr7CQ1FQmr4VVWzVUFS6k2GOicO+iPPiSkx/
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: sthho law <17236081@qq.com>
+To: 17236081@qq.com
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Richard Acayan <mailingradian@gmail.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] Input: add STMicroelectronics FTM5 touchscreen support
+Date: Fri, 04 Dec 2026 15:47:20 +0800
+X-OQ-MSGID: <1796370440.32551.0@17236081.qq.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -113,211 +75,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 
-Describe the A8's two die temperature sensor blocks and add three
-zones: the CPU complex (TCC sensor 2) and the two power manager
-sensors. The CPUs throttle from 70 C (apple-soc-cpufreq is the cooling
-device), 90 C is hot and 100 C, the alarm temperature in the boot
-chain's device tree, is critical, below the hardware failsafe (SoCHOT)
-at 120 / 125 C. The CPUs are the only cooling device, so the power
-manager sensors, which also see the GPU's heat, throttle them too. Both
-CPUs are listed in the cooling maps, so throttling works whichever CPU
-the kernel boots on.
+Hi,
 
-TCC sensors 0 and 1 get no zone yet: sensor 2 is the one checked
-against CPU load, and where in the CPU complex the other two sit is not
-measured yet.
+This series adds support for the FTM5 generation of the STMicroelectronics
+FingerTip touchscreen controllers, tested on a Meizu 16X (Snapdragon 670).
 
-The power manager page lies after the end of the pmgr node's range
-(0x20e000000 + 0x24000), like the watchdog's.
+The existing stmfts driver speaks the FTM4 command set.  FTM5 controllers
+answer a different one: the hardware register window is accessed through
+command 0xFA, scanning is enabled with 0xA0 <mode> <settings>, and events
+are read as 8 byte records with 0x86, the last byte carrying how many
+records are still pending in the FIFO.  The chip ID, 0x3936 on this panel,
+comes from register 0x20000000 instead of the FTM4 system information
+command.  Against an FTM5 controller the FTM4 probe path never observes the
+status event it waits for and fails with -ETIMEDOUT, which is what
+motivated this driver.
 
-The trips were validated on the iPhone 6 (N61); they are conservative
-for the other T7000 devices, which share the SoC.
+The driver is intentionally small: it checks the chip ID, issues the soft
+reset (register 0x20000024, value 0x81), waits for the controller ready
+event, enables the active scan mode and drains the event FIFO into the
+input subsystem from a threaded interrupt handler.  Suspend and resume
+re-run the same initialisation.
 
-The nodes were drafted with an LLM coding assistant and reviewed by me.
+It does not download firmware: these controllers boot their own firmware
+from flash and announce themselves with a controller ready event, so the
+download protocol is out of scope.  Gestures, the touch keys and switching
+between AP and SLPI mode are not implemented either.
 
-Signed-off-by: Jeroen Trappers <jeroen.trappers@gmail.com>
----
- arch/arm64/boot/dts/apple/t7000.dtsi | 130 +++++++++++++++++++++++++++
- 1 file changed, 130 insertions(+)
+Patch 1 adds "st,fts" to the st,stmfts binding, so FTM5 panels can be
+described without abusing the FTM4 compatible; the wiring, the supplies and
+the interrupt are the same.  Patch 2 adds the driver.
 
-diff --git a/arch/arm64/boot/dts/apple/t7000.dtsi b/arch/arm64/boot/dts/apple/t7000.dtsi
-index 0342455d3444..529083268524 100644
---- a/arch/arm64/boot/dts/apple/t7000.dtsi
-+++ b/arch/arm64/boot/dts/apple/t7000.dtsi
-@@ -12,6 +12,7 @@
- #include <dt-bindings/interrupt-controller/apple-aic.h>
- #include <dt-bindings/interrupt-controller/irq.h>
- #include <dt-bindings/pinctrl/apple.h>
-+#include <dt-bindings/thermal/thermal.h>
- 
- / {
- 	interrupt-parent = <&aic>;
-@@ -34,6 +35,7 @@ cpu0: cpu@0 {
- 			reg = <0x0 0x0>;
- 			cpu-release-addr = <0 0>; /* To be filled in by loader */
- 			performance-domains = <&cpufreq>;
-+			#cooling-cells = <2>;
- 			operating-points-v2 = <&typhoon_opp>;
- 			enable-method = "spin-table";
- 			device_type = "cpu";
-@@ -47,6 +49,7 @@ cpu1: cpu@1 {
- 			reg = <0x0 0x1>;
- 			cpu-release-addr = <0 0>; /* To be filled in by loader */
- 			performance-domains = <&cpufreq>;
-+			#cooling-cells = <2>;
- 			operating-points-v2 = <&typhoon_opp>;
- 			enable-method = "spin-table";
- 			device_type = "cpu";
-@@ -118,6 +121,12 @@ cpufreq: performance-controller@202220000 {
- 			#performance-domain-cells = <0>;
- 		};
- 
-+		tcc_temp: thermal-sensor@202230000 {
-+			compatible = "apple,t7000-tcc-thermal";
-+			reg = <0x2 0x02230000 0x0 0x1000>;
-+			#thermal-sensor-cells = <1>;
-+		};
-+
- 		serial0: serial@20a0c0000 {
- 			compatible = "apple,s5l-uart";
- 			reg = <0x2 0x0a0c0000 0x0 0x4000>;
-@@ -216,6 +225,12 @@ wdt: watchdog@20e027000 {
- 			interrupts = <AIC_IRQ 4 IRQ_TYPE_LEVEL_HIGH>;
- 		};
- 
-+		pmgr_temp: thermal-sensor@20e02b000 {
-+			compatible = "apple,t7000-pmgr-thermal";
-+			reg = <0x2 0x0e02b000 0x0 0x1000>;
-+			#thermal-sensor-cells = <1>;
-+		};
-+
- 		aic: interrupt-controller@20e100000 {
- 			compatible = "apple,t7000-aic", "apple,aic";
- 			reg = <0x2 0x0e100000 0x0 0x100000>;
-@@ -274,6 +289,121 @@ i2c3_pins: i2c3-pins {
- 		};
- 	};
- 
-+	/*
-+	 * The CPUs throttle from 70 C, 90 C is hot and 100 C (the alarm
-+	 * temperature in the boot chain's device tree) is critical, below
-+	 * the hardware failsafe (SoCHOT) at 120 / 125 C. The CPUs are the
-+	 * only cooling device, so the power manager sensors, which also see
-+	 * the GPU's heat, throttle them as well.
-+	 *
-+	 * Of the CPU complex sensors only sensor 2 has a zone: it is the one
-+	 * checked against CPU load. Which part of the complex sensors 0 and 1
-+	 * sit in is not known yet; they get zones once that is measured.
-+	 */
-+	thermal-zones {
-+		cpu-thermal {
-+			polling-delay-passive = <250>;
-+			polling-delay = <1000>;
-+			thermal-sensors = <&tcc_temp 2>;
-+
-+			trips {
-+				cpu_alert: cpu-alert {
-+					temperature = <70000>;
-+					hysteresis = <3000>;
-+					type = "passive";
-+				};
-+
-+				cpu-hot {
-+					temperature = <90000>;
-+					hysteresis = <3000>;
-+					type = "hot";
-+				};
-+
-+				cpu-crit {
-+					temperature = <100000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+
-+			cooling-maps {
-+				map0 {
-+					trip = <&cpu_alert>;
-+					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-+							 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+				};
-+			};
-+		};
-+
-+		soc0-thermal {
-+			polling-delay-passive = <250>;
-+			polling-delay = <1000>;
-+			thermal-sensors = <&pmgr_temp 0>;
-+
-+			trips {
-+				soc0_alert: soc0-alert {
-+					temperature = <70000>;
-+					hysteresis = <3000>;
-+					type = "passive";
-+				};
-+
-+				soc0-hot {
-+					temperature = <90000>;
-+					hysteresis = <3000>;
-+					type = "hot";
-+				};
-+
-+				soc0-crit {
-+					temperature = <100000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+
-+			cooling-maps {
-+				map0 {
-+					trip = <&soc0_alert>;
-+					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-+							 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+				};
-+			};
-+		};
-+
-+		soc1-thermal {
-+			polling-delay-passive = <250>;
-+			polling-delay = <1000>;
-+			thermal-sensors = <&pmgr_temp 1>;
-+
-+			trips {
-+				soc1_alert: soc1-alert {
-+					temperature = <70000>;
-+					hysteresis = <3000>;
-+					type = "passive";
-+				};
-+
-+				soc1-hot {
-+					temperature = <90000>;
-+					hysteresis = <3000>;
-+					type = "hot";
-+				};
-+
-+				soc1-crit {
-+					temperature = <100000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+
-+			cooling-maps {
-+				map0 {
-+					trip = <&soc1_alert>;
-+					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-+							 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+				};
-+			};
-+		};
-+	};
-+
- 	timer {
- 		compatible = "arm,armv8-timer";
- 		interrupt-parent = <&aic>;
--- 
-2.47.3
+I am aware of the in-progress FTM5 work on stmfts.c by David Heidelberg and
+Petr Hodina.  If a single driver selecting the protocol by chip ID is
+preferred, I am happy to fold this into stmfts.c instead; I kept it apart
+first so that the register protocol can be reviewed on its own.
+
+Testing was done on the Meizu 16X: SDM670, controller on an i2c-gpio bus
+(the GENI controller of this board returns zeros for register reads),
+level-low interrupt on a GPIO, 1080x2160 panel.  Touch reporting, tracking
+IDs and s2idle suspend/resume were exercised through evdev with a
+framebuffer test overlay.
+
+Signed-off-by: sthho law <17236081@qq.com>
+
+sthho law (2):
+  dt-bindings: input: touchscreen: st,stmfts: add st,fts
+  Input: add STMicroelectronics FTM5 touchscreen driver
+
+ .../bindings/input/touchscreen/st,stmfts.yaml |   8 +-
+ drivers/input/touchscreen/Kconfig             |  10 +
+ drivers/input/touchscreen/Makefile            |   1 +
+ drivers/input/touchscreen/fts5_touch.c        | 478 ++++++++++++++++++
+ 4 files changed, 496 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/input/touchscreen/fts5_touch.c
 
