@@ -1,98 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373420;
-	b=f2EIqcfe930UGX9/tC/Nmz4adrgiieLZcDBiNJ7AVlrxnt0b4QNkwMxsYC82Qh9w8FS5
-	 jnHa3lOZGA0HKb6o1clOPzQyc+koJOb8+XYHRxa5KmrwoIJZO2OwMOW1Sk+aVZtUZeZm8
-	 YzGEpq8EMHpb04rtZxf4hs02vX+/+LOLFEgozvoaOeSNpX7RDVxTZ5qnhmtXIpPZBgMez
-	 Re/OKArmgGGCMY4va+TO7/tiE7NINJBslVTkkWRoSb4ugWzNlSKHQ96yk7kcnsICm3xkk
-	 7kkJtYFn79JnEt4q+td6R39YqCEpzRUksyeRfSl5H6AbJBnJqY6NbQtqkwWd+K9PwRQ==
+	t=1796373583;
+	b=h7tO31FX4uWsJYuPV9jIaJHmWy7+ajQVvMK4R8XZIxGTbr1fP+sGQcqe1cj5h54QbQVt
+	 Lp/xLPLizq4FjPfCGYfQoQl32n2ukwqxkRsiT2RvRCBkTtd1wWFR5YzxRHzIIIFwoMw5v
+	 WPixMQfZ1z7JfcGjnmxIl8JfT8hIgFUP9Bta+ezFWLBcTgnHYmmK4fiJcaktJVw9iDHhz
+	 AvjJttokOM8dWC7CZhsAmxsp9Mx6tjNwHbpqNpO668th+I6WvVn3BInuNEikFrdo42qo5
+	 uCoZ1ASFpwHFZq3ohQ3+m3U9/96/90QFbmx9o9+Now42JRl8VZS3DqE8zeo+5Iv56Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373420;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=K7n+o2twxQ7MWAoTPIN69cQtT650veFA+8pOO6PX1Fk=;
-	b=bie7jMQ/9081ApWNHbsJJsrtx+lJ4lFR3pTmGG8uuuBT+vq+RmphwJG9SxIUxEXpZR46
-	 mHR2XkY5CmgbrqCVHa8nmPgufdKeTqgj7qTqVkx3JjnTX0xOaGNb9w/5nOvLWy9hK7l7s
-	 czqItlfHT24KhzgpJ7BgYNteX6d0yRiIXmNxJN78s7AkeFaGW0fZLzuMGikO19C4fVHro
-	 6Gw2HmOJRM/5B8PzRGcjM9MwsJDly8HVffVoSi/0EypbKhbJKyOPAcq8N9xA2i6IH4bfF
-	 zwE5C4ylbhKEvOzV/KAdmvpCfvQRM0lUzm6MR3m3F5pjSkMpJ8eXTUCEo6CRHX1fDOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373583;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ZsQhEsf0jWMRgcLAIhYbpGhHuj+2rYHyt0S75/ayN+o=;
+	b=bF1SYCkOby9Rw0Bkg+xYfs7scTJkaLNyGkFwzSnsHynQ8v+AmtYhYB7r1MLS+uN72zeR
+	 wt7WLPxoPjr4g9XZJFNZ6V5cYeNJ6hs+q2qUcUyjWUDb9y7OmZo8ik3w3JpKhdCqnH9//
+	 R1FnOtJrGA969MsuHcDx3ZAENzV/OIvJ1jeEXdu2vyPW38vA0r9ARX7YGmmGaU3Q2KI02
+	 Rku8bIVZMZMae3T9uU+2Z0eai+RuEjg5prT8lBom73VdI84CsfkBAsuIv5NxxB4POtAET
+	 abY0zjlbmxseE5UNm9qSqRKKnES324zaKU7MOlUXw2XdlmDLlzgjnvbTu3kSROJ3Vqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nb07k+YX;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45052606A33F
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 08:37:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45052606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=anWovB0T;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4BD03606A6A2;
+	Fri,  4 Dec 2026 08:39:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD03606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nb07k+YX
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso3380515e9.0
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 00:37:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796373419; x=1796978219; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=K7n+o2twxQ7MWAoTPIN69cQtT650veFA+8pOO6PX1Fk=;
-        b=nb07k+YX+g+SCtN8/fgQRtyzg5bvPLpkaoNsFhzMlimwkhaSwrYC+fs0X3yLfV+f7c
-         izUtHpGsaad7B/Yoaz+TDWKO8xD1y3OLYqNP3cvNkC2het9bz+btOthG3obdP1cRMQUc
-         +xyQESxgGXNfET8FjzUlSGeL1rqqxH0VKxmhlEeQFuvcsnCG+On31YZkRoZW5LpR8Ln4
-         HMu1KFbWlrsz8HC9qIVMeQTweqXg4zHIsJM4/+qZNdP9dN3tWAeDSf4XvV1QXXQPIC+q
-         vP2iL7UiJPybLCwjBEdvNuBAZaaYu/ae80mRc+Ayt8H2AVVS9WcC+EAH93OcZmATT+hy
-         3YJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796373419; x=1796978219;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K7n+o2twxQ7MWAoTPIN69cQtT650veFA+8pOO6PX1Fk=;
-        b=dwPRG8xAHCNJUbsO9x9x3KppEBojRUFyvbAhxad4E3tFZhlge4tXgOoYGNVn6kBnGn
-         Vw1357EC/lwO9or6Ufyeas+bXsruSAJEQjEjRuKaFNbkKXtOu/C0cUXLWMJiHXgHI1du
-         A4Qw5HsZgqe3Jx+YthoqeHJIa4jni8wZpAxTZ7zQGctrK3QfVhpyeGvNR3iznzYmCmrP
-         iJM8aPGXEJkoHMB1ancTOLhjbDqlnSme7r1DOFQi6lReHkxJU9Z6QCcEVI9WUgmyN69w
-         OiUo/gcYluBS5tqbKx6ofw2yaH2rIs/TEduPctttfqy07qZ+TK2K1NsccFYFFaa5m1gd
-         u5wQ==
-X-Forwarded-Encrypted: i=1; AL+hErGPo+omPd/gg7T31N4YpZYw+NuXqi+6Vh+n9zV/ftsl3TJfRK+im+6PdvcJszFfkOyC9AUE6EJ6X0il@vger.kernel.org
-X-Gm-Message-State: APuU4Z+tHNUgIsAcACNS5FQNFt8L/8psX+qpBusJDArf6mg4kixsdUWo
-	KRvpDMWxgf4xkV8bnYUnJJAMWUrgdRU5RRK6XM2syEko42TrMT7oxV99aVWgEpuxt8c=
-X-Gm-Gg: AZFdTZcBbI7LfTbCgcHJnC+QRdTfdeKmdqvYq5uDKkrGm2wnzYECnq2m0th9RHwIo5s
-	z4gdEFfja+UpVPLhKfWFshpbaJqB4BDA6TQmiLsi/DgEquGCCYrpa8dNWvoxVRMr4EdziMXnIIE
-	MMN2Xie1RsAQhw/40e5CLmflsjtbibp1FWQW/K1i+JHDygmtz9GaKygcgrDEb0uKwkcmdJL8Ltd
-	ERYnPhyI85D0ME2ptDrRPsJ7f589gX++M7bP/gYmbByIo6Lxq3s2ptekCnEsxQbF3bMAxCMqOkn
-	5WyIjA7F+UIcglDHyIZkiqdPY0gx56UlDJnE5NeBIdyeniHvg9sdshHCljMNOxytJoSNNjb5HLB
-	DO7JbZbZwze9PZMUoCcLQKq9uptDRSARnuzbbOhgDlizFFcXCvnUdqCO0FDFsED77ze9YgvgjVi
-	JEh2q+lgahrUN8Deu5KyOTr7O7FVCfLErU+q1dZYZ+3oyrIu+T//PvvxzSlMWGAQuGnrMRB74Ei
-	LPNy0KSqFZowEUnF7DPiV6jD8XOeQzGyqU92AFjaG77K5uwrpULr1zyUpoHcwNmqg4DUf/SaHJV
-	byt8Yz7K017B3ECAyGMmcEVVoY8RbIG3Z9kbMpHMrSBZD4DtdYkPhjKDJvPNwL12O1zOU9HCgQw
-	QlvtNF9pju+Qmc9/oWJEj8IfWfOnBnwVca0FO
-X-Received: by 2002:a05:600d:6504:10b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bbeb8f5c3amr14296405e9.31.1796373418874;
-        Fri, 04 Dec 2026 00:36:58 -0800 (PST)
-Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe008d0c8sm148663235e9.6.2026.12.04.00.36.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:36:58 -0800 (PST)
-Date: Fri, 4 Dec 2026 09:36:57 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Jeroen Trappers <jeroen.trappers@gmail.com>
-Cc: rafael@kernel.org, daniel.lezcano@kernel.org, sven@kernel.org, 
-	j@jannau.net, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	rui.zhang@intel.com, lukasz.luba@arm.com, neal@gompa.dev, towinchenmi@gmail.com, 
-	konradybcio@kernel.org, asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] thermal/drivers/apple: Add T7000 (A8) on-die
- temperature sensor driver
-Message-ID: <axJ6qLFJPySgt3mT@monoceros>
-References: <20261204074328.3741080-1-jeroen.trappers@gmail.com>
- <20261204074328.3741080-3-jeroen.trappers@gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=anWovB0T
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6600C14BF;
+	Fri,  4 Dec 2026 00:39:38 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 298833F86F;
+	Fri,  4 Dec 2026 00:39:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796373581; bh=k/04+FTH1C+YUaJnTp8taCAwJO5Y84D59N+A+Bxos4k=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=anWovB0Tl8ScWjvaErV3XJ3yBprRZllSSYeEK4Y5wOMjb+3ORlNgrxxcuKzYB4Xhe
+	 G/9Eo863oiGeN9BZZgiGhi2Al6ZS9f/HBjLuLKrBteWb6ApMXpsMGSvXp4vi3ZKLfm
+	 osPstFF4RMshtEQklv9Pd9rZsAO1VPYkuzyNL35w=
+Message-ID: <7d9eb9dd-7c37-45f3-aaec-70356e080cc8@arm.com>
+Date: Fri, 4 Dec 2026 09:39:35 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,53 +53,137 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="uemn5qygu43v35ps"
-Content-Disposition: inline
-In-Reply-To: <20261204074328.3741080-3-jeroen.trappers@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
+To: wens@kernel.org, Enzo Adriano <enzo.adriano.code@gmail.com>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ jernej.skrabec@gmail.com, samuel@sholland.org,
+ Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>,
+ Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>,
+ Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+ Alexander Sverdlin <alex@sverdlin.org>, Jun Yan <jerrysteve1101@gmail.com>,
+ Lukas Schmid <lukas.schmid@netcube.li>,
+ Cristian Filipescu <filipescu.cristian@gmail.com>,
+ Norman Herms <dockseed@proton.me>, Daniel Golle <daniel@makrotopia.org>,
+ Alastair D'Silva <alastair@d-silva.org>
+References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
+ <20261203-a733-cubie-a7s-dt-v7-5@gmail.com>
+ <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
+Hi,
 
---uemn5qygu43v35ps
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH v2 2/3] thermal/drivers/apple: Add T7000 (A8) on-die
- temperature sensor driver
-MIME-Version: 1.0
+On 12/4/26 04:18, Chen-Yu Tsai wrote:
+> On Fri, Dec 4, 2026 at 1:31 AM Enzo Adriano <enzo.adriano.code@gmail.com> wrote:
+>>
+>> From: Andre Przywara <andre.przywara@arm.com>
+>>
+>> The Radxa Cubie A7A is a single board computer using the Allwinner A733
+>> SoC. It features:
+>>    - Allwinner A733 SoC (6*Arm Cortex-A55 + 2*Arm Cortex-A76)
+>>    - Imagination BXM-4-64 MC1 GPU and 3 TOPS NPU
+>>    - 2-16 GiB LPDDR5 DRAM
+>>    - AXP318W PMIC
+>>    - eMMC and UFS socket
+>>    - single lane PCIe 3.0 via FPC connector
+>>    - microSD card slot
+>>    - bootable SPI NOR flash
+>>    - HDMI 2.0 and MIPI-DSI connector
+>>    - MIPI-CSI camera connector
+>>    - GBit Ethernet socket, with optional POE support
+>>    - unknown Bluetooth and WiFi
+>>    - USB-C 2.0 OTG port (also primary power supply)
+>>    - USB-A 3.1 host port
+>>    - 3* USB-A 2.0 host ports (via hub)
+>>    - 40 pin GPIO connector
+>>
+>> Add initial support for the peripherals we have DT bindings for so far,
+>> including UART, PMIC, SD card, some EEPROM and an external RTC chip.
+>> The PMIC rails assignment has been determined by the schematic.
+>>
+>> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+>> [enzo: use BLDO1 for vcc-pk as Jerome found, constrain ELDO1 to
+>>   0.87-1.12 V as agreed for LPDDR5 VDD2L, rename the 32 kHz clock node,
+>>   drop cap-sdio-irq and always-on from SWOUT2 and the fixed regulators,
+>>   use interrupts-extended and a level-low RTC interrupt, sort nodes and
+>>   drop unused labels]
+>> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
+>> ---
+> 
+> [...]
+> 
+>> +                       dcdc7 {
+>> +                               /* Voltage set by DRAM init routine */
+>> +                               regulator-name = "vcc-dram";
+>> +                               regulator-min-microvolt = <1050000>;
+>> +                               regulator-max-microvolt = <1100000>;
+> 
+> This is vcc-dram on the SoC side and VDD2H on the LPDDR5 DRAM side.
 
-Hello,
+Ah yes, can you put that in the comment, please, while applying?
 
-just after replying to (implicit) v1, I found this v2. So I'm repeating
-my feedback here to make it easy not to miss it.
+> There's no given range for the SoC side, but for VDD2H it is 1.01 ~ 1.12V,
+> and nominally at 1.05V.
 
-On Fri, Dec 04, 2026 at 08:43:27AM +0100, Jeroen Trappers wrote:
-> +#include <linux/mod_devicetable.h>
-> +#include <linux/module.h>
-> +#include <linux/of.h>
-> +#include <linux/platform_device.h>
+Yeah, good point, I don't think it's critical, but if you are it, please 
+feel free to adjust.
 
-Please drop <linux/mod_devicetable.h>. It's not needed here as both
-<linux/of.h> and <linux/platform_device.h> already provide of_device_id
-in a more effective way (that is without introducing many unneeded
-*_device_id and thus useless build dependencies).
+> At least we should align the max with the other boards at 1.12V? Not sure
+> why the bootloader is pushing it so hard though. If nothing else comes up
+> I can fix it while applying.
+> 
+>> +                               regulator-always-on;
+>> +                       };
+>> +
+>> +                       dcdc8 {
+>> +                               regulator-name = "vcc-ufs-io";
+>> +                               regulator-min-microvolt = <1200000>;
+>> +                               regulator-max-microvolt = <1200000>;
+>> +                       };
+>> +
+>> +                       reg_dcdc9: dcdc9 {
+>> +                               regulator-name = "eldo-input";
+>> +                               /*
+>> +                                * The schematic says 1.25V, but the
+>> +                                * granularity of DCDC9 is 20mV in this range.
+>> +                                */
+>> +                               regulator-min-microvolt = <1240000>;
+>> +                               regulator-max-microvolt = <1260000>;
+>> +                       };
+>> +
+>> +                       dldo1 {
+>> +                               regulator-name = "vcc-efuse";
+>> +                               regulator-min-microvolt = <1800000>;
+>> +                               regulator-max-microvolt = <1800000>;
+>> +                               regulator-always-on;
+>> +                       };
+>> +
+>> +                       dldo6 {
+>> +                               regulator-name = "vcc-ufs";
+>> +                               regulator-min-microvolt = <2500000>;
+>> +                               regulator-max-microvolt = <2500000>;
+>> +                       };
+>> +
+>> +                       eldo1 {
+>> +                               regulator-name = "vcc09-lpddr5";
+>> +                               regulator-min-microvolt = <870000>;
+>> +                               regulator-max-microvolt = <1120000>;
+>> +                               regulator-always-on;
+> 
+> And just FTR, this is VDD2L, which is either 0.87-0.97V, nominally 0.9V,
+> for dual power rail operation, or the same as VDD2H for single rail operation.
 
-I plan to drop <linux/mod_devicetable.h> soon.
+Yes, we figured the same in the discussion about the A7S. I used the 
+name given on the schematic.
+And the range is the union of the VDD2H and VDD2L range, to cater for 
+all cases. If you don't mind, feel free to add a comment to that effect.
 
-Best regards
-Uwe
+Cheers,
+Andre
 
---uemn5qygu43v35ps
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsSe6UACgkQj4D7WH0S
-/k5awQf/fKLZI1rQNt0/iQfSA18Nz83w3xdUGv9PSVONfAOGqri6De9g7RM15LHe
-tJGsBd4ovAxL9NURvR2Crc2T3LMQKxEp/jovKMhhZyEZf9sNJRPatz8AnaR+WIRI
-wDV0MFg8IkwwH4N61Ky9YzQPmu0z0sqok7RpnyillP9OUPs48STbUNAO/gVjppxm
-bWSVpZvXDZzJtRNrEh1+pxb6VC75FPpynZlSG5LOZsDKJt5moJIA9FcMpgEiEOL3
-NVH1zdP7uFfXM3npb/hoNzy2mdOD159re6SpoZS2IMMXMVIPXUrG/hFv/urIv5yE
-CGJBdupq9x5qJ46NbYcWJk2q5135CQ==
-=BwE5
------END PGP SIGNATURE-----
-
---uemn5qygu43v35ps--
