@@ -1,63 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413150;
-	b=IfoXIk3OpgS2VNkcddhpmrVHPzLs5f9xeTy66Xrc1sSnG5bWYTZWkPSwBM11B8kb8N9b
-	 AtPJWKdOveJDdEYte52EfONfTeOccsflDBn21wtrP5e6Kn6PlUzC4KCt7mvL3X5qaM055
-	 WIu0VSFqM6mhKVx+bmyuPsx0cpzK4KPIWbZfOqaEGEKkTI1SVUSKQPf8recixho0b37vg
-	 b6pvnpD7mSB5iCLadz5hZ82ydcP9djOcNwcbf5E2GfQ4lMQA4yZM4buVU9OoGGd+9vq6t
-	 VwgFK82MCx5T7+0XwkfCgrBYEMqB8DAQ8cDXUtsrTCJIvyngs44p6fYUT1RGtjh0bVg==
+	t=1796413355;
+	b=43T8R7B9UHEcbipf/z1GQBTx5Z+fn7PY81DloV0+TiEXQwwn8v4AeOMfmU4FGnSuYUYw
+	 V/Ok3ri8KxREwmtvs0wt72poqfsdHzZGpGdnhIiMZMZLQlv86E1Gf9ElPQ7i9NWWGGXZ6
+	 i89l9TH6HM6rHRt2x1FsxnlChgKr9/9c7pLV9Kh19kZWbWJq/zKXx7uMAewSGPHglFAoQ
+	 bcM7ToevNf1H6JWOH5os6sKxP8wFb4TYuXfSWqnMJfKqYe+cjQv/HOoqZjCmhWnCOzEvq
+	 JiRywx73Dga8u3GN9rj9kXXsw2ovBzJ3NbJsz6LJGQ3Oun23GlD8k3IVaQVxubbOVeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413150;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xZGspy2+9Tw/KNCyctaqM8nU/aT2VW9y2QxJSMxZrDE=;
-	b=aCnCo5RnGvFGYwuk5SnGKuD+1H8sb+gpvfN6sT/tg5ZY1zW+Xqsf5k7QraZOk/4WSe7V
-	 sIFPv6KHOXSlYC/q8miQLFdGcwYELzJsqAvdMyhC9tFPOan0KtM3vAYKTQCpUuJk7QUdS
-	 7C/vSmF8x1u4+j4zBVbo0pVbhFSXKhXHNgqsq0yGkqWh/478ZPCqJOKliQQ2Gc0zpAkfY
-	 3+rcUA8yF5FabFQXseCqjyn06DjG+jiExEozJyI/pZPMHPOO5Kl+J7ev//RX8rr06HR2N
-	 UcAcXIGrOV8y0QkEp7ECiTO+hqMnvDevcvOqz1UJcs6WkyL7Toh1rPQzMuMuoCkENwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413355;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Z1tmF6zw5dm4gbZsH/utuSWpdzLYCvUZacjJMwS6ZAk=;
+	b=inskHaHXyD9I8TLQBfFaA74fAbXN3Uydn1EsaiAYSQ3d+p2b9oMvu0dfd2IGxYiNtZYj
+	 N9S8oJVMFetka0EQTax2VatkVEZwB2y1+pZOONAuoXdWe5C6AKFu6WjYgAgj+sVIytPd6
+	 WMC5dvuzQjcsxQQcExbgjbJYuBQAHJVLQmQtVYSOrfUGCvvWPQiFPBwffiW6vqWi0ldUZ
+	 H1lgplDw2bVZsefjwqUN/XjH+qF+m9TsKbJYygpzNIm4y0sljfIlrjpW99nYiqTk1XZ3R
+	 vu24oNU1s1gN9yV0SP3zRrks9nMkNsQFxvMwe3I1g9SEPek2iwX4Bwg8BAhr7S7kdMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phrozen.org;
-	spf=pass smtp.mailfrom=phrozen.org;
-	arc=none smtp.remote-ip=46.4.11.11
-Received: from nbd.name (nbd.name [46.4.11.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsidOt72;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99707606A32D;
-	Fri,  4 Dec 2026 19:39:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99707606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
-Received: from [2a04:4540:1400:b6fc:7b90:6b35:724f:c910] (helo=bertha10..)
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xZZ7X-00Cjpq-3D;
-	Fri, 04 Dec 2026 20:39:04 +0100
-From: John Crispin <john@phrozen.org>
-To: Lorenzo Bianconi <lorenzo@kernel.org>,
-	Lee Jones <lee@kernel.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8921960A261F;
+	Fri,  4 Dec 2026 19:42:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsidOt72
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5A521F00A1A;
+	Fri,  4 Dec 2026 19:42:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796413355;
+	bh=Z1tmF6zw5dm4gbZsH/utuSWpdzLYCvUZacjJMwS6ZAk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RsidOt72LvRBFZOvF0mBJJ5GeOtxGvbP30c7d425dWovEUfaRdK+UQQnEQaB87BZ/
+	 60lshAlAD3akkQ49sQ6Th8Fzg0X1hWTccEuTTM9kg2zBoH6CgXJJQfTTXYDimgMuj8
+	 3dDIgFqeoLQKzuptEfhz631KZhXAn2jmmBKLlos0EuoHyHqM89h1eZtmct1MmPJQ66
+	 bDy1R9zOs+jPmYZqKL7Lou04BItEHYFQmIlZ60nsiHlndMqRerO0f7J2z9vXppEGkc
+	 TRDPDdotHcSxMAuvLkWaKIW5J4wjdSPizanCi7inDVmewTJryNSD3IpUx0gkj4jIyO
+	 lscD1n4S7uNuQ==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
+	Juerg Haefliger <juerg.haefliger@canonical.com>
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	lei.dong@airoha.com,
-	Linqi.zhang@airoha.com,
-	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-pwm@vger.kernel.org,
-	mfd@lists.linux.dev,
-	Rajeev.kumar@airoha.com,
-	upstream@airoha.com,
-	Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: [PATCH v2 0/3] pwm: airoha: add AN7589 support
-Date: Fri,  4 Dec 2026 20:38:54 +0100
-Message-Id: <20261204193857.3801624-1-john@phrozen.org>
-X-Mailer: git-send-email 2.34.1
+	linux-kernel@vger.kernel.org
+Subject: Re: (subset) [PATCH 0/3] Add HP EliteBook 6 G1q support
+Date: Fri,  4 Dec 2026 13:42:10 -0600
+Message-ID: <179641334345.1124094.12462324213893022320.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261013-add-elitebook-6-dts-v1-0-f22e67fc7f9d@canonical.com>
+References: <20261013-add-elitebook-6-dts-v1-0-f22e67fc7f9d@canonical.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,55 +65,25 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-The AN7589 PWM block is the EN7581 one with three differences: the
-flash set-id of a channel is 4 bits wide instead of 3, the channel
-enable moved into a register of its own with one bit per channel, and
-it has the 16 GPIO channels only.
 
-The PWM controller lives in the GPIO system controller next to the pin
-controller. It has no resources of its own, so following Conor's
-comment on the pinctrl binding [1] it gets no child node and the system
-controller node itself carries #pwm-cells.
+On Tue, 13 Oct 2026 16:40:55 +0200, Juerg Haefliger wrote:
+> This series adds initial support for the HP EliteBook 6 G1q laptop
+> (SKU B16TPAV, 32GB, WWAN), based on the Snapdragon X1P42100 SoC.
+> 
+> It's very similar to the existing HP OmniBook X14 but comes with an
+> additional built-in fingerprint reader and Ethernet port, so the DT is
+> largely a copy-paste from OmniBook.
+> 
+> [...]
 
-Patch 1 adds #pwm-cells to the system controller binding. Patch 2 adds
-a small MFD driver that registers the PWM controller as a cell, and
-patch 3 teaches the PWM driver the AN7589 layout and lets it probe as
-that cell.
+Applied, thanks!
 
-Based on next-20261201, which has the AN7589 pinctrl series and with it
-the GPIO system controller binding.
+[1/3] dt-bindings: arm: qcom: Document HP EliteBook 6 G1q
+      commit: dce39a27ac5235ffa17e815778bc7b58bd9a1a80
 
-[1] https://lore.kernel.org/r/20261117-illicitly-translate-2d16b1279df9@spud
-
-Changes in v2:
-- Patch 2: drop <linux/mod_devicetable.h> (Uwe).
-- Patch 3: describe the enable bits of both SoCs with a register, the
-  bit of channel 0 and the distance between two channels, so the
-  lookup has no condition (Uwe).
-- Patch 3: add EN7581_PWM_NUM_CHANNELS (Uwe).
-- Patch 3: say in the commit message why the PWM chip uses the node of
-  its parent and what the id_table changes for the name match (Uwe).
-- Patch 1 is unchanged.
-- Link to v1: https://lore.kernel.org/r/20261201194434.3132187-1-john@phrozen.org
-
-John Crispin (3):
-  dt-bindings: mfd: airoha: add #pwm-cells to AN7589 gpio-sysctl
-  mfd: add Airoha GPIO system controller driver
-  pwm: airoha: add support for AN7589
-
- .../mfd/airoha,an7589-gpio-sysctl.yaml        |   6 +-
- MAINTAINERS                                   |   1 +
- drivers/mfd/Kconfig                           |  11 ++
- drivers/mfd/Makefile                          |   1 +
- drivers/mfd/airoha-gpio-sysctl.c              |  42 +++++++
- drivers/pwm/pwm-airoha.c                      | 116 +++++++++++++++---
- 6 files changed, 162 insertions(+), 15 deletions(-)
- create mode 100644 drivers/mfd/airoha-gpio-sysctl.c
-
-
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+Best regards,
 -- 
-2.34.1
-
+Bjorn Andersson <andersson@kernel.org>
