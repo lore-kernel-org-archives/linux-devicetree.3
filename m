@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387635;
-	b=DDx70lmUrfKpsbH2HQFTkkpPTSjokuaqGiWFVWP3o+a9aAXLEe8S8wYU9EdQnD8onrGv
-	 DuMWx9VfJ0llFEZhmDsuby9Ey3Kx2VnY67edFqEtouNyf/ClFWM19dQhy45YmrkvlkSuq
-	 wkLwu10sogdUr99GNE/3pHrmnbqYSmB7ZQyojExiybgof9Ncl9XYRxxMtN9Fan6nOM0D6
-	 LERncHqMdFIyjIsMQ8rLIW0E9M63ij2NHOiAQ4/D0JkYbOK3kZRSNdJWREN/pgDvEQ9bL
-	 rVYgnMUGQV2kMLEFLKtx86YP9N5dUw8OMRow96yBc6pAnst26wkKiobG4MCYwVJN4JQ==
+	t=1796387738;
+	b=37I7O5vhLdPAm3tofTfCj6NPzfMX9xWX4Iy8gsX9LDveH8DX6KkbPU7wBE/aXwlQTw1g
+	 2QZEb2PkRuSnM24+N7pneCmzdf/y1L4SImkeiA0s4wVqCwbyez2CqQmg01ev5ytG4D7O5
+	 giEo9YHdVCBWPApfyb6xfYmlcojSaRg9+7NvfNB6ODIyf4mxhpuRvAy1xIuKlVu4FPJ2L
+	 7+haFGZws98hNl9/1UueIdvbKJZs/FtNTxMtP+qkqRWZkrm3BoqKeDZ3XQXIcXFKqPQMo
+	 m35wZao/OZ8BPZTDzG+zyHZFdr5sDm4eBIwzivoGIyJNYqh3a8Z0WUnQ7F7M2CKQcfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387635;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=dgsI3lGXR+DwUdLT0Y8Siashyo5ldhmaupHKuLXFsiw=;
-	b=5bydn5jaj2wUwHRUTXhpKiqwqPemqE9hHXLTmhULNthCfzbaREqdS6CEWGXL4if/pSRb
-	 T4lKj373PxTyBS/RGW4+DAjrYvL78tKaulDbGGIrvuzErt3fahlaqFv4In0WmwFveHACV
-	 9Nwn2+U8L7QEjYjXoYoOWG9rKP5FQjz3+5mLrXlO+usmoypCuDmNrJD6luor/Ij8Wqd0L
-	 ZTURve+tpNZVcvPtd07OzOyVXzl4C0ZhAoMEKBRsMnYOQyUzemJkNg007OGYPsY3yvdFE
-	 +ChdVAPB1E7E37VKPnAy/v2VR7zVaWjuu2Uagx3EVgVww/Qq0yHimT0mihjmmB6DC0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387738;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=RV5WbfPB7egWLG8gHWwgYew773o+i5SP5npixlR/TX4=;
+	b=tu5OtWP1FKfeLcaJDopiVhVxtMJncEi7ifBSQ6QUvStYgLpFuslgmRM0mEQrh8XqG5TV
+	 G6ynTlqYn2Gyfa5il/zg1qx8xZZkOHprQ8VJzwxLjrQxpb/j8FVtgw2OaaF+T0XwF3s+z
+	 02C7JLJg82sAcElbPDSf9/CI4KVDFgMk4sY43dJLKMr/xgGI9ze0CiaYuqOF16/67LBw8
+	 00D5pPD59GlyyfzWXNmV//5E7vuTc0Hv770KykBLLLhyCFHP5O+08M2SNGN2cNjRLbH4I
+	 brjO3AR5LFX+mQcDkMxkl0AR2tY86a0mw39ytsaGZevd1uAGnefLhdwJtWzFSjgEX3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2522GWg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dA17qlsF;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDF2606A32C;
-	Fri,  4 Dec 2026 12:33:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E54D606A32F
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 12:35:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E54D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2522GWg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF9751F000C2;
-	Fri,  4 Dec 2026 12:33:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387635;
-	bh=dgsI3lGXR+DwUdLT0Y8Siashyo5ldhmaupHKuLXFsiw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I2522GWguieklw9C9I23ixpGXn2MTPLQDZ1N4aw15cLedYJPKp3M+BjpXCAP+94zS
-	 lXhHAzVoyi5lrGdF/sXVBz6zHpTNHR3HAPgq+k9PaaA0zHtxlkWg8TbBnE8IsCfPsI
-	 h70GUQcZnoKXdsqGyfpyfg59qWbl1DBahXUhHqB8ecaf9If/1K1cW9bRQ4rXH2GhJa
-	 a/1CQeEziX1HZGdM+joGnmB3FmFjMiCh38iXuU/jOcFoToMDF3s02lW7Q3HrCUBLd1
-	 xvPYvbq/nrEecExwDbX4R09N62gzpG6/Xt/R/gEuyYo/zF0b0Wom0UygvQVRtmEIpu
-	 OYf98FH97lluw==
-Message-ID: <sashiko-outbox-249803@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] rust: io: Implement Copy for RegisterArrayLoc
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Markus Probst" <markus.probst@posteo.de>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
-References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
- <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:33:54 +0000
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dA17qlsF
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 824614E417AE;
+	Fri,  4 Dec 2026 12:35:36 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 54974603C4;
+	Fri,  4 Dec 2026 12:35:36 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0413B11EA16A7;
+	Fri, 04 Dec 2026 13:35:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796387735; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=RV5WbfPB7egWLG8gHWwgYew773o+i5SP5npixlR/TX4=;
+	b=dA17qlsFSA+6IzDlbc4SI796AFce3kyujxMa00ZaLWlPVRVtHigaM7OWJPcABvEQ3NmhCH
+	NVYvzmim5z8kFssJaEfe7u90AY54N1O1auQ+B4Rt/oa/0N080WhZEdTK23bjJ9rwT7wL5T
+	A0NaqXQ6QRz3nkbZHaDe86FPmXm3G5mi5fVcI7a+cNczAN3jlfors+rp/ALf/PApImeHvC
+	tvFArlBQ848QilhBQlLuWZWAEqrRh8pQzl6XakbIoMeL9s2i6hPAWT64AXz+uPGm/mj2nL
+	hAZYRT2Vr2G1k2WqdPlOdSyupWRGRwO7CxlBxf8bA75JkrbsWmWg97PIBP6qug==
+Message-ID: <e2b7cae4-92e9-466b-984e-b7331e420e13@bootlin.com>
+Date: Fri, 4 Dec 2026 13:35:18 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,43 +61,72 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 2/2] net: stmmac: dwmac-socfpga: route the
+ auxiliary snapshot trigger from the FPGA
+To: James Clark <jjc@jclark.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Richard Cochran <richardcochran@gmail.com>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+References: <cover.1796106489.git.jjc@jclark.com>
+ <c0bc9280fa492b03753d6eea686fe387e4373df5.1796106489.git.jjc@jclark.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <c0bc9280fa492b03753d6eea686fe387e4373df5.1796106489.git.jjc@jclark.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] rust: io: missing #[inline] on RegisterArrayLoc::clone()
---
+Hi James,
 
-commit 0349592296d0ffae8398cc3d95e7f43776ae3bee
-Author: Markus Probst <markus.probst@posteo.de>
+On 12/1/26 09:29, James Clark wrote:
+> On Agilex 5, an external timestamp trigger driven by the FPGA design
+> never reaches the EMAC.
+> 
+> The EMAC's trigger input takes its signal from an HPS pin unless the
+> ppstrig_sel bit (bit 4) of the EMAC's tsn register in the System
+> Manager selects the FPGA fabric. Nothing in the kernel sets that bit.
+> 
+> Set the bit when the device tree has altr,f2h-ptp-aux-trig, and clear
+> it otherwise. It has to be written while the EMAC is in reset, which is
+> where the PHY mode is written to the same register.
+> 
+> Tested on a Terasic DE25-Nano, with a separate series that makes
+> external timestamps work on XGMAC: with the property, external
+> timestamp channel 1 reports one event per pulse from a header pin.
+> 
+> Signed-off-by: James Clark <jjc@jclark.com>
 
-rust: io: Implement Copy for RegisterArrayLoc
+[...]
 
-This commit manually implements Copy and Clone for RegisterArrayLoc<T>
-without requiring a T: Copy bound.
-
-> diff --git a/rust/kernel/io/register.rs b/rust/kernel/io/register.rs
-> index c4f7be770dcb8..6381c52bd397a 100644
-> --- a/rust/kernel/io/register.rs
-> +++ b/rust/kernel/io/register.rs
-> @@ -209,6 +209,14 @@ fn offset(self) -> usize {
->      }
->  }
-> =20
-> +impl<T: RegisterArray> Copy for RegisterArrayLoc<T> {}
+> @@ -481,6 +487,16 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
+>  		ctrl &= ~SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK;
+>  	}
+>  
+> +	/* Take the trigger of auxiliary snapshot 1 from the FPGA fabric, or
+> +	 * from the HPS I/O pin multiplexer
+> +	 */
+> +	if (dwmac->ops->has_ppstrig_sel) {
+> +		if (dwmac->f2h_ptp_aux_trig)
+> +			ctrl |= SYSMGR_AGILEX5_TSN_PPSTRIG_SEL;
+> +		else
+> +			ctrl &= ~SYSMGR_AGILEX5_TSN_PPSTRIG_SEL;
+> +	}
 > +
-> +impl<T: RegisterArray> Clone for RegisterArrayLoc<T> {
-> +    fn clone(&self) -> Self {
-> +        *self
-> +    }
-> +}
 
-[Severity: Low]
-Should RegisterArrayLoc::clone() be marked #[inline]?  Small functions in t=
-he
-kernel crate are expected to carry #[inline] so they can be inlined across
-crate boundaries, matching other manual Clone implementations in kernel::io
-such as MmioRaw::clone().
+Do you know if this is "gen 10" specific, or just for the AgileX5 series?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-synology_d=
-isk_leds-v2-0-12815785ff8b@posteo.de?part=3D3
+Because if it's only agilex5, then you shoud create a .set_phy_mode()
+specific to agileX5 that could call the gen_10 one, then do this pps
+trigger config.
+
+Maxime
+
