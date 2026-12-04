@@ -1,53 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.81.229.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380459;
-	b=0J+DOY1u+/p2q2LJKKklWK0OuIRVKxi6flykaBEYI14B4sZLGzescqBmbTjxN/Z3qsTp
-	 xY7wk2qHhJS8fkBIu2EmXOwh2xLS26Y2uDGicoksr8oOCjuW2DaNgE5beu/bi85KIZg5h
-	 MeAq54bpt2IVzyAZIY3NU8PcTIoOZ0a8toObRqSaldk6HK1dzNfqKlO57e/zsYeMjv7vF
-	 7eJ8Yxe/Q3iNiEHozKAB6eCMZs18FLL2bWx4IFbhr7eGDLamxuOWdRwZlrouRfaTiG3qH
-	 WNz9M0+texF33jtDO01xQqTibpAqFDHacX7BQ0+jc3cIOBLxA0irz9J4IRWpsXD2STg==
+	t=1796380631;
+	b=s/oVCqdJT2Vo1Hokg4qY9/H8/MRdp6zv59RzJBIt2ihRbRgcCQ9tKQX5nb5XlRAStM++
+	 HXPb8QEl9YTV6NDu6O4fMv9sUM12w/dEdKRlZPFqYJoN/Fd/AIxwsWBZz1sC2iaPcbCpd
+	 vP56OzUVn8NlAyGlRWFWYIAxoQVSEDcp21L7Oq9q2LjpCsXzu29Td3RYcMbsPT0QEgR94
+	 M2YFpsf5kcp7ifLYOcr7M0Bs/Dm0FysSKHwC9HnnefIDfAQUdCHa7cqMMtNjS3vOJLbB6
+	 uIz2VUebdOe6vd8YWYoCmhE/ZqqW2QR/W8XU+cazs45dGWuakWS5xcPIbeJ/b/gAGnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380459;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=/MF7jP2EleemeVpvcIpTLKL8ddN/+QP9p6hyONiuaiQ=;
-	b=rlQs2znXfntrCh+7A6kNz8I9L5cncUjc7Co8yOCPfgn0HxtLRjA1kWDL/qReNXAgDO0o
-	 I3f0jfVw7plGa2i35J+oaIB6XdOJWew6BAT7Kd2xTQSLoPfWZ7jPVBUjwPH+15hd+EOiR
-	 9/e9QOk5gHlqfCSitCJxOCc1BQgh1SjCOVfHz04QmCyPGr5uwNrOtxREGcY6KVG4CdPL7
-	 tfpkCoO7K+wdbIr0X5bk/Npc7239QMyafQAXlmu9U/rUkyt3Vt36PDsaUMmEU+5GlCmUH
-	 SLlyY705b+L+ANglZ1JN5cJtG5Fh7u2by+kuowcrZErdBnqy2VM5EAWezUNscz+kvFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380631;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=psp/xiEY6XhyoRvnofX9lVJASdz+oF1twlJn8ceYgS0=;
+	b=N9kFwN82FFNK/NLZor0Lprd69Ns7lemFngK2wwjsfa4+4FGfdGHJLWmuk/hPfaf8HB0l
+	 M/xQoa6Dbp0AQ/EaCMCaToX98Fk3KuyljXeXYej2TvE99+J+hkxJMjf7FPIP0cMJJKvYI
+	 lCKk8SsaAfis3oiT9RxJHYFqpwriZB84DHGp9jOBynOFpe6qtRGlwJTENM7ROUNiM8+QR
+	 APRpv+W+cMKDxL7HT3/3I8173IpdpClD1vYqPV2Wqu4KXWbZb2ZbPJF03TG4vruQ8z4yG
+	 +Asg8k9FpyFPwYMr2SqBh1nLzggZL/dO9+3QNXOY1Qmay2ayEcJXSp00BVgDGcsxYsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chaosmail.tech;
-	spf=pass smtp.mailfrom=chaosmail.tech;
-	dkim=pass header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=l70GbpOg;
-	arc=none smtp.remote-ip=77.81.229.115
-Received: from chaosmail.tech (chaosmail.tech [77.81.229.115])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DYrJ2+6C;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Povkbtur;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE5A7606A6BA;
-	Fri,  4 Dec 2026 10:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE5A7606A6BA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chaosmail.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chaosmail.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D37606A33F
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 10:37:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D37606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=l70GbpOg
-Received: by chaosmail.tech (Postfix) id C5F161C3130;
-	Fri, 04 Dec 2026 10:33:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chaosmail.tech;
-	s=mail; t=1796380440;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/MF7jP2EleemeVpvcIpTLKL8ddN/+QP9p6hyONiuaiQ=;
-	b=l70GbpOgpIs+fylF7gqaIk1KubCjVUm8tXnohKAx3v5zpYWUh/TJ6JkIeZAstzCJKKHnri
-	WJJsPkuNaR9Dh+HPP1Y80lXUMU3Lb4NQXMJ6g0xsHPNU6o0YDEVJDKiGvDnJz0flN5UJKE
-	+rHT325caVsZ0t1jlpLU5mQH0OGuM3s=
-From: Sasha Finkelstein <k@chaosmail.tech>
-Date: Fri, 04 Dec 2026 11:33:58 +0100
-Subject: [PATCH v10 2/2] usb: typec: tipd: Add sn201202x support
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DYrJ2+6C;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Povkbtur
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 564C7EC01B0
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 05:37:09 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 05:37:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796380617;
+	 x=1796467017; bh=psp/xiEY6XhyoRvnofX9lVJASdz+oF1twlJn8ceYgS0=; b=
+	DYrJ2+6Cj3izcUwpK+7TyRQlQBC2wPl28sArRHx1nAGNzd4MLCVjGCCtebLnIYRA
+	ge0fIB1uDzQQljMXPipiSFxg1+O4IffT22iryZZUKLIZSvalATrFQmbxhVqI+NPS
+	uanY1pedzVxihVPlea9JJolVY+RAjERNnNlbkmsTMuuAPO7Y/AiSjDMJKWi/XwP7
+	QaaM28ApwZmJBDaDjWO2JrBnwWvLK8Q3sJVipYh7KckbaAyCjya8/5Wx0ZaPoRA5
+	XbPnc+5RMzEE41h15vd045neR5V7480r8FVw/G/ZFC/oSIlnvAGzAxLIHA0RrqLc
+	cGl0WGo2kEJyIuc7xAdgAA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-transfer-encoding:content-type
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1796380617; x=1796467017; bh=p
+	sp/xiEY6XhyoRvnofX9lVJASdz+oF1twlJn8ceYgS0=; b=Povkbtur5FX0C28Jl
+	L/Xx399Z8Vfgxx8FQRaR9ORFeKCi9ri49LBRdl0Q4rRjFignJ2ZgI3NmGtT9y1e/
+	MPlUVK8FO1MMzkm8a5oiQo/WkNQFsr5i+buISu9f7NHcL+hRRbzf7IpRWonv6NFQ
+	Vr96r0MLIRdyV0IKViflEd7xmDPMxF/5a5egUrrA2Q3BSA0x0QGxeT8zSv5YAFjj
+	6DroFnl3H74zSMOz+hh3C+0hBPA9H5sLUinTw505htZrvUyw4RB0AoGhhPnihqtl
+	rUabPVWm0r5nNb5c8T4pVPpIj4dS+F9/OmtpjHxCj5rOqa57cYqHdO718U0lviiO
+	AISbQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796380617; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:axrRdsTNMgCaS9UCBkujfp9YWCRpLhS/NipUyMFBsa9UJvb
+	yK13mXyjAfYgVesdpvSiD3MearWvnoYNkkSjTdFLhS9Fhnc6IIw2XB3vFcSOB2Kl
+	IeeDVmYVnEK1DhGMU3KlGwbGCR+b4pYoaOsIcD0i9cPgPi+pJ1Elw2L4hy8DEf/b
+	0EiIzrfYnMMyeyveh/EfM6uvYBnnzzBXIYNDX7QGdNqo01j1B+tyoFvWI0EwUTUp
+	4tve3XKyrry1ut4Je0ZPxVKIwSmVoTwAiY0OEIBYy2yMUzDEe97ETDCa0r4aOhV3
+	xnw7SKYsO6ilIn2saGOHfUema36t0IW6KGn30+A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=content-transfer-encoding,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Tz7m5jnjOTFKPHqbjBjXWQRWFTDwVn7URQ/XGMAXyJc=:jAFN2qOLFKrXpx4sZXGQ67XN8d6Zw/ilbi+/oQctrtM=;
+X-ME-Sender: <xms:wZcSa_zk-prD7WE1rNBE5y0_Yizv_m0Uj9sidBHYDpHhq2yMBI2osw>
+    <xme:wZcSayG7bOI_rYuIVEmHf4Q6SPq53jO3BoTVxCB-LH0WrZ8SPPeJt5kD8YvsLheD4
+    G2JcChHi3ZmaKjPuTWsUPeUWNxeOXZXgua-MQgh723sFVQvRQOGUW5f>
+X-ME-Proxy-Cause: dmFkZTFfQ3aEa5TPnU5bxjeciLiql91K0MxxK1ft9cKgkt6EPHw2EU1BFgAEgUOhmTfGoZ
+    VDBwxekmL5+pcHvaZlSKx6hTlx7mWDZyACOAe7MqaloWeBLqbkGWKubUkU7zu5vH6riKtw
+    7LaWEt18+47khHnxo3H9UVYcILi+3iGbmnLauvlLp0A7IyedBroY8+PgB7xp228GMRuWat
+    lNPUF8KI51hQ6hBIbR7HVemsGs6qQtUJ0TvOcY2bfDzy+9cGkA8GWGdm3cHqhkhi/XoUoo
+    OdX6Qfacpv1ICA9UD2Wb5A1F3vP5NjrF4IXZBs0q+JZHTjoripwZG3DETLiE9KXdSdd6AF
+    7pl7Mk8L8Cw3w9x1H4ZN7yEelP18d9IV2oWx6RO/BoyxO3JyxTv6NLItDZ1wDJnEuQTvhb
+    do4PX1XJtd1Mt0vbVKD3I8M5iYLzx7mFCgCapX611RtRi79vNdSjWsJRpkytpW0iiRKQpd
+    sPrfYdb9/kkyXkjl+HC/7ObROi3P/NkdHdiKNbvWMv2fQTVu2zBQTn8Hq0zZYpHYloRp0e
+    1nYTWdqWIG5LPmy5sabMZOss6d91EsYp4/SuFRSuv5fcR/ZWM+VLc5aCNKVoSALqlXMudw
+    i2wRDU2nH4sQq4Zsg9/XB1yGUzKPm8e7wkymwl9+1n8CefuG6rBTQNyu1s/Q
+X-ME-Proxy: <xmx:xZcSa_LEUGz8D6cf3VRVOco67McnxAs24MpikSK89DSxaw-8FtwgNQ>
+    <xmx:xZcSa1_yLaZ09dmOJklQNhuO0vn74tuMG549PkhXJ9NCpKzf70tKhw>
+    <xmx:xZcSa6eVWBzXp-Jdu1k8-dAPxB5HRMGrKB1wCGVsfgufCVfIM14mCA>
+    <xmx:xZcSa77x5J0e1JKhOH9Ra7gB4wRMJkQ-cF2nYEdXSq7ATdv9HkqvBA>
+    <xmx:yZcSa5CxXxUhZwuBHhqLkFXtvkrbxuIap7KpMt08R5Z-RRJeNyFfEWSl>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 711F632A009E; Fri,  4 Dec 2026 05:36:49 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -57,478 +115,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: AU7bKarcy32Z
+Date: Fri, 04 Dec 2026 11:35:28 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Dave Hansen" <dave.hansen@intel.com>,
+ "Krzysztof Kozlowski" <krzk@kernel.org>,
+ "Daniel Golle" <daniel@makrotopia.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@kernel.org>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>,
+ "Daniel Lezcano" <daniel.lezcano@kernel.org>,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Kees Cook" <kees+treewide@kernel.org>, "John Crispin" <john@phrozen.org>,
+ "Songjun Wu" <songjun.wu@linux.intel.com>, "Yi xin Zhu" <yzhu@maxlinear.com>,
+ "Rahul Tanwar" <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org,
+ "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>,
+ "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
+Message-Id: <c4d4fa75-6b96-4240-aefc-afc16ccb5f14@app.fastmail.com>
+In-Reply-To: <c106be31-44cc-43c6-a7fb-0941ca52f7f1@intel.com>
+References: <cover.1796234065.git.daniel@makrotopia.org>
+ <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
+ <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
+ <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
+ <c106be31-44cc-43c6-a7fb-0941ca52f7f1@intel.com>
+Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-tipd-ace3-v10-2-1b85a2c8501d@chaosmail.tech>
-References: <20261204-tipd-ace3-v10-0-1b85a2c8501d@chaosmail.tech>
-In-Reply-To: <20261204-tipd-ace3-v10-0-1b85a2c8501d@chaosmail.tech>
-To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- linux-usb@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Sasha Finkelstein <k@chaosmail.tech>, 
- Alyssa Milburn <amilburn@zall.org>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796380438; l=13157;
- i=k@chaosmail.tech; s=20241124; h=from:subject:message-id;
- bh=Nhv35U59AuF/0Re+JNXRIPGLnqRIuDC2pO8/L59qA4c=;
- b=468lQflq/yNW9NvGkq4I+mPaX5hJ35LhKd+oZ6FVAIPtr7HA5lRnbcWn+776rW+tJR4mE0ybC
- Ftrh4xyS96QD74/giAcUrn3XcyHgwyW1XNt0vMg/GXY73qm3dWWS/vo
-X-Developer-Key: i=k@chaosmail.tech; a=ed25519;
- pk=aSkp1PdZ+eF4jpMO6oLvz/YfT5XkBUneWwyhQrOgmsU=
 
-Add support for sn201202x (aka ACE3), a tipd variant that uses a very
-similar register map, that is exposed over a "logical register"
-interface on the SPMI bus.
+On Thu, Dec 3, 2026, at 16:17, Dave Hansen wrote:
+> On 12/3/26 07:06, Krzysztof Kozlowski wrote:
+>>> I honestly don't have a strong feeling about it either way. Grepping
+>>> shows only one other existing .dts file in arch/x86 and it's from 2010,
+>>> so ancient history:
+>>>
+>>> 	arch/x86/platform/ce4100/falconfalls.dts
+>>
+>> Thanks for pointing this - it should be moved to the same place, e.g.
+>> arch/x86/boot/dts... or this code here should be moved to
+>> arch/x86/platform/. The first option is however more common across
+>> entire kernel.
+>
+> Are we asking Daniel to move it, and then basically follow the pattern
+> that X86_INTEL_CE uses?
 
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Co-developed-by: Alyssa Milburn <amilburn@zall.org>
-Signed-off-by: Alyssa Milburn <amilburn@zall.org>
-Reviewed-by: Sven Peter <sven@kernel.org>
-Signed-off-by: Sasha Finkelstein <k@chaosmail.tech>
----
- MAINTAINERS                       |   1 +
- drivers/usb/typec/Makefile        |   1 +
- drivers/usb/typec/tipd/Kconfig    |  13 ++
- drivers/usb/typec/tipd/Makefile   |   3 +
- drivers/usb/typec/tipd/core.c     |  22 +++
- drivers/usb/typec/tipd/spmi.c     | 303 ++++++++++++++++++++++++++++++++++++++
- drivers/usb/typec/tipd/tps6598x.h |   9 ++
- 7 files changed, 352 insertions(+)
+We could also consider removing Sodaville/CE4100 altogether.
+I looked at the platform a while ago while doing some patches for its
+serial port and noticed that it was never actively maintained after
+the initial merge and support for Groveland/CE4200 follow-up
+never got merged. The later Evansport/CE5300 is a PC-style platform
+rather than using fdt.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0d035cea83ed..9a3fbebda5a3 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2766,6 +2766,7 @@ F:	drivers/soc/apple/*
- F:	drivers/spi/spi-apple.c
- F:	drivers/spmi/spmi-apple-controller.c
- F:	drivers/usb/dwc3/dwc3-apple.c
-+F:	drivers/usb/typec/tipd/spmi.c
- F:	drivers/video/backlight/apple_dwi_bl.c
- F:	drivers/watchdog/apple_wdt.c
- F:	include/dt-bindings/interrupt-controller/apple-aic.h
-diff --git a/drivers/usb/typec/Makefile b/drivers/usb/typec/Makefile
-index abe59dfd003d..69b1ee98fff1 100644
---- a/drivers/usb/typec/Makefile
-+++ b/drivers/usb/typec/Makefile
-@@ -6,6 +6,7 @@ obj-$(CONFIG_TYPEC)		+= altmodes/
- obj-$(CONFIG_TYPEC_TCPM)	+= tcpm/
- obj-$(CONFIG_TYPEC_UCSI)	+= ucsi/
- obj-$(CONFIG_TYPEC_TPS6598X)	+= tipd/
-+obj-$(CONFIG_TYPEC_SN201202X)	+= tipd/
- obj-$(CONFIG_TYPEC_ANX7411)	+= anx7411.o
- obj-$(CONFIG_TYPEC_FUSB15201)	+= fusb15201.o
- obj-$(CONFIG_TYPEC_HD3SS3220)	+= hd3ss3220.o
-diff --git a/drivers/usb/typec/tipd/Kconfig b/drivers/usb/typec/tipd/Kconfig
-index c87cbe6109ca..9b45b0549708 100644
---- a/drivers/usb/typec/tipd/Kconfig
-+++ b/drivers/usb/typec/tipd/Kconfig
-@@ -14,3 +14,16 @@ config TYPEC_TPS6598X
- 
- 	  If you choose to build this driver as a dynamically linked module, the
- 	  module will be called tps6598x.ko.
-+
-+config TYPEC_SN201202X
-+	tristate "TI SN201202x USB Power Delivery controller support"
-+	depends on SPMI
-+	select REGMAP
-+	select TYPEC_TPS6598X_CORE
-+	help
-+	  Say Y here to enable support for SN201202x, a TPS6598x variant
-+	  that uses SPMI as a host bus, and is found on Apple devices starting
-+	  from the M3 series.
-+
-+	  If you choose to build this driver as a dynamically linked module, the
-+	  module will be called sn201202x.ko.
-diff --git a/drivers/usb/typec/tipd/Makefile b/drivers/usb/typec/tipd/Makefile
-index c741bf44f52f..6f5ebc1e1a5f 100644
---- a/drivers/usb/typec/tipd/Makefile
-+++ b/drivers/usb/typec/tipd/Makefile
-@@ -7,3 +7,6 @@ tps6598x-core-$(CONFIG_TRACING)		+= trace.o
- 
- obj-$(CONFIG_TYPEC_TPS6598X)		+= tps6598x.o
- tps6598x-y				:= i2c.o
-+
-+obj-$(CONFIG_TYPEC_SN201202X)		+= sn201202x.o
-+sn201202x-y				:= spmi.o
-diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
-index 69e0f1f9b496..92fd4bc363fd 100644
---- a/drivers/usb/typec/tipd/core.c
-+++ b/drivers/usb/typec/tipd/core.c
-@@ -1981,11 +1981,33 @@ static const struct tipd_data tipd_tps25750_data = {
- 	.connect = tps6598x_connect,
- };
- 
-+static const struct tipd_data tipd_sn201202x_data = {
-+	.irq_handler = cd321x_interrupt,
-+	.irq_mask1 = APPLE_CD_REG_INT_POWER_STATUS_UPDATE |
-+		     APPLE_CD_REG_INT_DATA_STATUS_UPDATE |
-+		     APPLE_CD_REG_INT_PLUG_EVENT,
-+	.tps_struct_size = sizeof(struct sn201202x),
-+	.no_mode_control = true,
-+	.remove = cd321x_remove,
-+	.register_port = cd321x_register_port,
-+	.unregister_port = cd321x_unregister_port,
-+	.trace_data_status = trace_cd321x_data_status,
-+	.trace_power_status = trace_tps6598x_power_status,
-+	.trace_status = trace_tps6598x_status,
-+	.init = cd321x_init,
-+	.read_data_status = cd321x_read_data_status,
-+	.read_power_status = tps6598x_read_power_status,
-+	.reset = cd321x_reset,
-+	.switch_power_state = cd321x_switch_power_state,
-+	.connect = cd321x_connect,
-+};
-+
- const struct tipd_data *tipd_hw_variants[] = {
- 	[TIPD_VARIANT_CD321X] = &tipd_cd321x_data,
- 	[TIPD_VARIANT_TPS6598X] = &tipd_tps6598x_data,
- 	[TIPD_VARIANT_TPS66993] = &tipd_tps66993_data,
- 	[TIPD_VARIANT_TPS25750] = &tipd_tps25750_data,
-+	[TIPD_VARIANT_SN201202X] = &tipd_sn201202x_data,
- };
- EXPORT_SYMBOL_GPL(tipd_hw_variants);
- 
-diff --git a/drivers/usb/typec/tipd/spmi.c b/drivers/usb/typec/tipd/spmi.c
-new file mode 100644
-index 000000000000..8c6c97b0b3e2
---- /dev/null
-+++ b/drivers/usb/typec/tipd/spmi.c
-@@ -0,0 +1,303 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include <linux/interrupt.h>
-+#include <linux/of_device.h>
-+#include <linux/of_irq.h>
-+#include <linux/regmap.h>
-+#include <linux/spmi.h>
-+
-+#include "tps6598x.h"
-+
-+#define tps_to_sn(tps) container_of_const((tps), struct sn201202x, cd.tps)
-+
-+static int regmap_sn201202x_select_reg(struct spmi_device *sdev, u8 reg)
-+{
-+	int err;
-+	u8 val;
-+	bool warned = false;
-+	int attempts = 5;
-+	struct tps6598x *tps = spmi_device_get_drvdata(sdev);
-+	struct sn201202x *sn = tps_to_sn(tps);
-+
-+	if (reg >= 0x80) {
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+	reinit_completion(&sn->select_completion);
-+	err = spmi_register_zero_write(sdev, reg);
-+	if (err)
-+		return err;
-+
-+	if (!wait_for_completion_timeout(&sn->select_completion, msecs_to_jiffies(100)))
-+		return -ETIMEDOUT;
-+
-+	while (--attempts) {
-+		err = spmi_register_read(sdev, 0, &val);
-+		if (err)
-+			return err;
-+		if (val == (reg | 0x80)) {
-+			if (!warned) {
-+				dev_warn(tps->dev,
-+					 "Got interrupt but selection not complete?\n");
-+				warned = true;
-+			}
-+			msleep(20);
-+			continue;
-+		}
-+		if (val == reg)
-+			return 0;
-+		return -EIO;
-+	}
-+
-+	return -EIO;
-+}
-+
-+static int regmap_sn201202x_read(void *context,
-+				 const void *reg, size_t reg_size,
-+				 void *val, size_t val_size)
-+{
-+	int err;
-+	unsigned int offset = 0x20;
-+	size_t len;
-+	u8 addr;
-+
-+	if (reg_size != 1) {
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+	if (val_size > 0x40) {
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+
-+	addr = *(u8 *)reg;
-+
-+	err = regmap_sn201202x_select_reg(context, addr);
-+	if (err)
-+		return err;
-+
-+	while (val_size) {
-+		len = min_t(size_t, val_size, 16);
-+		err = spmi_ext_register_read(context, offset, val, len);
-+		if (err)
-+			return err;
-+		offset += len;
-+		val += len;
-+		val_size -= len;
-+	}
-+
-+	return 0;
-+}
-+
-+static int regmap_sn201202x_write(void *context, const void *data,
-+				  size_t count)
-+{
-+	int err = 0;
-+	unsigned int offset = 0xa0;
-+	size_t len;
-+	u8 addr;
-+
-+	if (count < 1) {
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+
-+	addr = *(u8 *)data;
-+	data += 1;
-+	count -= 1;
-+
-+	if (count > 0x40) {
-+		WARN_ON(1);
-+		return -EINVAL;
-+	}
-+
-+	err = regmap_sn201202x_select_reg(context, addr);
-+	if (err)
-+		return err;
-+
-+	while (count) {
-+		len = min_t(size_t, count, 16);
-+		err = spmi_ext_register_write(context, offset, data, len);
-+		if (err)
-+			return err;
-+		offset += len;
-+		data += len;
-+		count -= len;
-+	}
-+
-+	return err;
-+}
-+
-+static irqreturn_t sn201202x_irq(int irq, void *data)
-+{
-+	struct completion *c = data;
-+
-+	complete(c);
-+	return IRQ_HANDLED;
-+}
-+
-+static const struct regmap_bus regmap_sn201202x = {
-+	.read				= regmap_sn201202x_read,
-+	.write				= regmap_sn201202x_write,
-+	.reg_format_endian_default	= REGMAP_ENDIAN_NATIVE,
-+	.val_format_endian_default	= REGMAP_ENDIAN_NATIVE,
-+};
-+
-+static struct regmap *__devm_regmap_init_sn201202x(struct spmi_device *sdev,
-+						   const struct regmap_config *config,
-+						   struct lock_class_key *lock_key,
-+						   const char *lock_name)
-+{
-+	return __devm_regmap_init(&sdev->dev, &regmap_sn201202x, sdev, config,
-+				  lock_key, lock_name);
-+}
-+
-+#define devm_regmap_init_sn201202x(dev, config)				\
-+	__regmap_lockdep_wrapper(__devm_regmap_init_sn201202x, #config,	\
-+				dev, config)
-+
-+static const struct of_device_id sn201202x_of_match[] = {
-+	{ .compatible = "apple,sn201202x", (void *)TIPD_VARIANT_SN201202X},
-+	{}
-+};
-+
-+static int sn201202x_probe(struct spmi_device *device)
-+{
-+	const struct of_device_id *match;
-+	const struct tipd_data *data;
-+	struct sn201202x *sn;
-+	struct tps6598x *tps;
-+	int irq_select, irq_sleep, irq_wake;
-+	int ret;
-+
-+	match = of_match_device(sn201202x_of_match, &device->dev);
-+	if (!match)
-+		return -EINVAL;
-+	data = tipd_hw_variants[(enum tipd_hw_variant)(uintptr_t)match->data];
-+
-+	sn = devm_kzalloc(&device->dev, data->tps_struct_size, GFP_KERNEL);
-+	if (!sn)
-+		return -ENOMEM;
-+	sn->sdev = device;
-+	tps = &sn->cd.tps;
-+
-+	mutex_init(&tps->lock);
-+	tps->dev = &device->dev;
-+	tps->data = data;
-+
-+	tps->irq = of_irq_get_byname(device->dev.of_node, "irq");
-+	if (tps->irq <= 0)
-+		return tps->irq ?: -EINVAL;
-+	irq_select = of_irq_get_byname(device->dev.of_node, "select");
-+	if (irq_select <= 0)
-+		return irq_select ?: -EINVAL;
-+	irq_sleep = of_irq_get_byname(device->dev.of_node, "sleep");
-+	if (irq_sleep <= 0)
-+		return irq_sleep ?: -EINVAL;
-+	irq_wake = of_irq_get_byname(device->dev.of_node, "wake");
-+	if (irq_wake <= 0)
-+		return irq_wake ?: -EINVAL;
-+
-+	init_completion(&sn->select_completion);
-+	init_completion(&sn->sleep_completion);
-+	init_completion(&sn->wake_completion);
-+
-+	ret = devm_request_irq(&device->dev, irq_select, sn201202x_irq,
-+			       0, NULL, &sn->select_completion);
-+	if (ret)
-+		return ret;
-+	ret = devm_request_irq(&device->dev, irq_sleep, sn201202x_irq,
-+			       0, NULL, &sn->sleep_completion);
-+	if (ret)
-+		return ret;
-+	ret = devm_request_irq(&device->dev, irq_wake, sn201202x_irq,
-+			       0, NULL, &sn->wake_completion);
-+	if (ret)
-+		return ret;
-+
-+	spmi_device_set_drvdata(device, tps);
-+	tps->regmap = devm_regmap_init_sn201202x(device, &tps6598x_regmap_config);
-+	if (IS_ERR(tps->regmap))
-+		return PTR_ERR(tps->regmap);
-+
-+	ret = spmi_command_wakeup(device);
-+	if (ret)
-+		return ret;
-+	if (!wait_for_completion_timeout(&sn->wake_completion, msecs_to_jiffies(100)))
-+		return -ETIMEDOUT;
-+
-+	ret = tipd_init(tps);
-+	if (ret)
-+		if (!spmi_command_sleep(device))
-+			wait_for_completion_timeout(&sn->sleep_completion, msecs_to_jiffies(100));
-+	return ret;
-+}
-+
-+static void sn201202x_remove(struct spmi_device *device)
-+{
-+	struct tps6598x *tps = spmi_device_get_drvdata(device);
-+	struct sn201202x *sn = tps_to_sn(tps);
-+
-+	tipd_remove(tps);
-+	reinit_completion(&sn->sleep_completion);
-+	if (!spmi_command_sleep(sn->sdev))
-+		wait_for_completion_timeout(&sn->sleep_completion, msecs_to_jiffies(100));
-+}
-+
-+static int __maybe_unused sn201202x_resume(struct device *dev)
-+{
-+	struct tps6598x *tps = dev_get_drvdata(dev);
-+	struct sn201202x *sn = tps_to_sn(tps);
-+	int err;
-+
-+	reinit_completion(&sn->wake_completion);
-+	err = spmi_command_wakeup(sn->sdev);
-+	if (err)
-+		return err;
-+	if (!wait_for_completion_timeout(&sn->wake_completion, msecs_to_jiffies(100)))
-+		return -ETIMEDOUT;
-+	return tipd_resume(tps);
-+}
-+
-+static int __maybe_unused sn201202x_suspend(struct device *dev)
-+{
-+	struct tps6598x *tps = dev_get_drvdata(dev);
-+	struct sn201202x *sn = tps_to_sn(tps);
-+	int err;
-+
-+	err = tipd_suspend(tps);
-+	if (err)
-+		return err;
-+	reinit_completion(&sn->sleep_completion);
-+	err = spmi_command_sleep(sn->sdev);
-+	if (err)
-+		goto out_resume;
-+	if (!wait_for_completion_timeout(&sn->sleep_completion, msecs_to_jiffies(100)))
-+		dev_err(dev, "Waiting for sleep complete irq timed out");
-+
-+	return 0;
-+
-+out_resume:
-+	tipd_resume(tps);
-+	return err;
-+}
-+
-+MODULE_DEVICE_TABLE(of, sn201202x_of_match);
-+
-+static const struct dev_pm_ops sn201202x_pm_ops = {
-+	SET_SYSTEM_SLEEP_PM_OPS(sn201202x_suspend, sn201202x_resume)
-+};
-+
-+static struct spmi_driver sn201202x_driver = {
-+	.driver = {
-+		.name = "sn201202x",
-+		.pm = &sn201202x_pm_ops,
-+		.of_match_table = sn201202x_of_match,
-+	},
-+	.probe = sn201202x_probe,
-+	.remove = sn201202x_remove,
-+};
-+module_spmi_driver(sn201202x_driver);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("TI SN201202x USB Power Delivery Controller Driver");
-diff --git a/drivers/usb/typec/tipd/tps6598x.h b/drivers/usb/typec/tipd/tps6598x.h
-index 5af575d18354..a411392deb39 100644
---- a/drivers/usb/typec/tipd/tps6598x.h
-+++ b/drivers/usb/typec/tipd/tps6598x.h
-@@ -283,6 +283,7 @@ enum tipd_hw_variant {
- 	TIPD_VARIANT_TPS6598X,
- 	TIPD_VARIANT_TPS66993,
- 	TIPD_VARIANT_TPS25750,
-+	TIPD_VARIANT_SN201202X,
- 	TIPD_VARIANT_MAX,
- };
- 
-@@ -388,6 +389,14 @@ struct cd321x {
- 	struct usb_pd_identity cur_partner_identity;
- };
- 
-+struct sn201202x {
-+	struct cd321x cd;
-+	struct completion select_completion;
-+	struct completion sleep_completion;
-+	struct completion wake_completion;
-+	struct spmi_device *sdev;
-+};
-+
- extern const struct tipd_data *tipd_hw_variants[];
- extern const struct regmap_config tps6598x_regmap_config;
- 
+The only references I can find to Sodaville in products are for
+the 2011 Google TV, which predates the upstream fdt port, so it
+appears that neither Google/Sony/Logitech nor the aftermarket
+hacks ever used what we have upstream.
 
--- 
-2.56.1
-
+    Arnd
