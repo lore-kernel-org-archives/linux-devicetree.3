@@ -1,56 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397956;
-	b=y/fn73EZaRuQuTleFjwah1nqk2VlCS0kXUPnNmAdGmFUrj2mQME4kpE7OA/TxbrlvSpc
-	 WmBFoTknWaQ9bo/OJsaya8TniZ8gaw7IFb38/5Kwxj+degcdOnejAYabwdid0rO3td91L
-	 C0a85axWiFcz02rVeImSEySLyWDXjFplSS5PqUgZy7+wHtYSInU2lJ1FUe/D4eEsXNd7I
-	 taW+UtUwbW9ja6EOlMnMB7sGWDVwG3fdQsLCwf600iME/o9Jv1TIpefuUMgePZsjDa/1R
-	 NhWhFCTmnqzGcURXH72XQPiaVXenhZKy1Pl9Z440FMrT7mjOGuXw8z4rpqEueLnHdyg==
+	t=1796398359;
+	b=qxjL8T6dV4L4FjaJtw1yHyJyaRv9dI4Le+VvLOLFfZDeXIkRHr+xzcn5HaeJxRqSA9sB
+	 vBbehY+DOJidRMM/lamg8nO8W5Bh8ZFVXvF4mjhh8brDMaeMGdy7NfNlZXUU8q7gh3bcJ
+	 IafEtkvgvjJRS/2p25OdRiIVntrRtRd7nQl5QvHdTQ5B2+F2tNjOryhFxcchbmGUFnMwc
+	 kU1egAClrZTbcih6ZZcejl4CKbzXksA9Y/pS1tJ5pLIs5kSy0daf1BkhcW6XhPg1KEGuV
+	 lEVMq5Pj0PI9hdlafIwjlfH3X2Vc3jflzXJsjp3TnywI2VKR5TnMOZvty+gtWU1iQRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397956;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=FncdVnN5duiOjeUcZSN3aEop7Akd41XdWPo8aCJ15Q8=;
-	b=T73j8jiG+r1dmoAoXYX7SfrgoJ1DoNUQnnnmPwIaTyroFNgackyTUoBKQJ48F6exuNkg
-	 +kkiuriz1FmLyi/Bx69gYf4KMM66FZF8IKmh4LYzk79xlM0Wn+op2MVv/7b6cQQSKr+Ub
-	 eiSRVcJq6epI+KSmwcEyJAPWIX5swztqQ4XQLsJHOTJ/nvxw1PIFhVdbzyk1K6OG9C/Pm
-	 kOCMUQXAlrp2C0qJ7tLV3xv+t5GtonD/7XCYCWJP/bAombjtDiKa/UFJWlen1PrPpBCgF
-	 PCd4mp/iyuqE9j7ChAtar5+ubdAewIG6972d6werasSK0S1yQB/vSzq/Zo+yiFmA4XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398359;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=WVyonaXWef6MUMcgddVOvAsBogaTwvNGXt4WKRgnREs=;
+	b=qCFT11eGKs56u/sv3qXHSzc9k6Pf+1XXhyIyCY9oGU6171EhSq13dIqIEZ1KwLl3+0z9
+	 IgCZYWoW1adMtNf6FI9UtBa8e2GdEhk6Pe2LUWkPjmjiGjBjqm72yULY6e8hDydySWGHG
+	 +F0WdGuNs6778JVYgwKPOldrpZsM8/CPaL01FkifFGy6egvU2AXCu8lA10+Vgi3sXMOBJ
+	 JoW5FAHizV56tuY5mgq/mB0qFLTL35OgLzQcGcw9oDYhpmGJIF4MKrnJJm+23B1K0fxHT
+	 Cy/B+Dgo+M5bdg1aV7/ht3nwP3YbxX6OoPtFTtmMoK8Ro6ysnXy0apq+XyFf1HMPjlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+YDDUsR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Qhh/tov0";
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F26606A32C;
-	Fri,  4 Dec 2026 15:25:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 206E6606A322
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 15:32:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 206E6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+YDDUsR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 435C91F000CE;
-	Fri,  4 Dec 2026 15:25:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796397956;
-	bh=FncdVnN5duiOjeUcZSN3aEop7Akd41XdWPo8aCJ15Q8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I+YDDUsRofDF3Bem8uGxiSI0UUx8DuYQ9wVjfWHccGVGNhrSTloO4f+/Noq1wj2+7
-	 RBS6zcMMElHAmpIwycRqmStWDeLELxgKcBMhZYyq+f/MxoJ8FpRVkA18bIAOdA6Nps
-	 OFn/bU96JGvkO4aXIjZAfn25kkWBpzwlD7qRYaZXoe9uOyjyNi/DFBI2tjMm1SixCr
-	 /w11fNQY9i79C7GuuggmcpVOdomNJLVhKgxRRItUsQ/OwK5M+emqmS8ABGEzH5vo/M
-	 Psv9ZVM2jO5OFWMJX45C6QD1Be7vmG0WnVes+AxdqS8et2ZEmVMz2SFK+f0bBuShvf
-	 TNpIYBbawz6+w==
-Message-ID: <sashiko-outbox-250098@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 6/6] ARM: dts: broadcom: Add ASUS RT-AX56U
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wadim Mueller" <wafgo01@gmail.com>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204151052.393800-7-wafgo01@gmail.com>
-References: <20261204151052.393800-1-wafgo01@gmail.com>
- <20261204151052.393800-7-wafgo01@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:25:55 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qhh/tov0
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4b467581b98so8835815e9.0
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 07:32:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796398357; x=1797003157; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WVyonaXWef6MUMcgddVOvAsBogaTwvNGXt4WKRgnREs=;
+        b=Qhh/tov0vtaBCEMaHSFpQVDmJ+4SGCEx6B8U8+v7ZBpimnW2Fjh2uH+lFx9pvcgeA3
+         Eww/JunOGVYnXzPMjWVUAsmWtACqB28/ikMDGopu9jm1IwvxViXR3LQZ96ToR+TgG+UD
+         sMDK72w0MR9gLgKooSn4XiTUpYMAfkahCrkjqmidsUE07blKlLdqXjzA9q8cM3eCqsSd
+         OCJ5CDqA6C0j1fB0rPMoroJ1+hPy+QHGhvfNEHABhHeHoR7xx1/PQt2XD2Pp043KUTnz
+         Z4m5CwuYqnypFsPyHmQk4U85e9138VLgR+zYokWAYI7leFvnYAGCPLeJL5Tb8LJqcwJi
+         ybTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796398357; x=1797003157;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WVyonaXWef6MUMcgddVOvAsBogaTwvNGXt4WKRgnREs=;
+        b=pgvqWoZKgIRx+lzW043vfjswlX1KwCIQ1jccI9qy0exo1Nnj4jQWyLQ3cp6n0dTIgi
+         LywmZ+I/x8DSwLG/XLdi7SsKz4KJ5ZbeP/btWFSY/waFHP0xSFoYInymFmddL+YMBjD1
+         vtbRZeE3VnbB6hPD8qOP14eL/SsYy8uedEH7hMIXSZPv0BxzYXzLkz7udBUQzSndwpeB
+         z0pcDCC9hf3Nh2Eg5G+zxRIT3/pSPI78gkCQIE58Pfwm/d3tUz2jPlTvBrYrXAuMDR/u
+         +zJ23Y2zD/ibuXwK8BohfA6Hj5MuDLNk+yit1yZ2SLFKoFCI7qfBH2lJDk0RAlSwP1lc
+         IdOA==
+X-Forwarded-Encrypted: i=1; AL+hErGXYGvqQzg4G3a+bDG6Ree3NDj6Dj+/uEo5ho9x9kCDYY0uCC1J1ibx007jssrX5as1h/ispCNUCt5f@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xcH/bmtq+Wq0HBaioaUPD6sraTK4JrrZBDy6VlrYA0GsL4cLV
+	PHb6/NNaJMieroeC+PpGkC8icon4qhwQHKdFGQ0oEV4nKRbFPPAtu0U=
+X-Gm-Gg: AZFdTZe3EPctlP9r38mwdQKKgHxhOKvNdAOvKtAbKuGkOOMs0Hn3fiOituPFLJsFQv/
+	L/HNOLavXkoNcnlmeQjpIbxRGzHrXu7d440AtKduz4o8U4F1tAC6RW4XuiHZjn1U3SINqBM++DD
+	w48cMDwcNSupQSoKfez3OcmrRvMKecARNByf6LwM9E+Yvaz/5F8HHe1UOeFZCCqGVdULhYdCHtF
+	fA3X+FmAA3+0V6FEp5BT9V56x6n6FsrHnl/w55L8Y2XBZ2NEa9efZFb5USnKaSm/ChT9LC9LOBd
+	c0zlhYUXOpz9GpzfHm+AfVcrym+/U3wKR3STYiKVH/O7kL5qEleOIdJWBlYj6uQTAIWCu7uiK67
+	CUbyTK5ga8YMSgEyEOFS26fDANveFs2QNwqD/uakWVJu3zVnVzFsJzBl318M0YjWStIIr7Dz0nK
+	aFaFczRp6LuCJyGkWttUOE48afVteO2zvYXzlSJ3+mEyt9SV891ssfm4rlULkzZ+K0yjZRh4EgQ
+	ekMMvCJR6s41FuQfgWBkSRLumud8DQKX7g5gOAQ04LNVlf3Up3imnPI9Kf3nRs4ljE7tXQ2M0re
+	vxrDtNZfnMWqTkgI+TBHLo64aY9fXm3DzNGPgQTS9jNK7ZvORmKG7JF0XMWCgdvZMU7dnviPV4u
+	6R0nrdpuDaxQh6lwQ
+X-Received: by 2002:a05:600c:4595:b0:4bb:6a5a:783d with SMTP id 5b1f17b1804b1-4bbeb8e9c5emr42962115e9.18.1796398357232;
+        Fri, 04 Dec 2026 07:32:37 -0800 (PST)
+Received: from localhost.localdomain ([151.57.49.230])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2acc6esm65722055e9.14.2026.12.04.07.32.34
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 07:32:36 -0800 (PST)
+From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+To: Robin Murphy <robin.murphy@arm.com>
+Cc: Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Damon Ding <damon.ding@rock-chips.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jiaxing Hu <gahing@gahingwoo.com>,
+	iommu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in the DRM IOMMU domain
+Date: Fri,  4 Dec 2026 16:32:26 +0100
+Message-ID: <20261204153227.7794-1-pavone.lawyer@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
+References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,98 +116,27 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ARM: dts: broadcom: hardcoded unit MAC address in RT-AX56U
-  sysport0
-- [Medium] ARM: bcm: platsmp-bcmbca built without CONFIG_SMP guard
-- [Low] ARM: dts: broadcom: out-of-order bcm6755-asus-rt-ax56u.dtb in
-  Makefile
---
+Hi Robin,
 
-commit 38342c49f98df9059411c981ef7adb44ecad8aff
-Author: Wadim Mueller <wafgo01@gmail.com>
+On 2026-12-04 12:00, Robin Murphy wrote:
+> If you reach the point of creating private abstractions of entire
+> IOMMU API concepts inside a DRM driver, you should probably stop and
+> think "Why aren't other drivers doing this?"
 
-ARM: dts: broadcom: Add ASUS RT-AX56U
+Thank you. That was blunt, and it was right. I went and looked: no
+driver outside drivers/iommu walks the reserved regions the way my
+patch does.
 
-This commit adds the devicetree for the ASUS RT-AX56U (BCM6755) router,
-enabling serial, secondary CPUs via brcm,bca-smp, the WAN port on
-sysport0, and read-only NAND partitions.
+I am withdrawing the series.
 
-> diff --git a/arch/arm/boot/dts/broadcom/Makefile b/arch/arm/boot/dts/broa=
-dcom/Makefile
-> index 2552e11b5e312..c41ea0b501525 100644
-> --- a/arch/arm/boot/dts/broadcom/Makefile
-> +++ b/arch/arm/boot/dts/broadcom/Makefile
-> @@ -40,6 +40,7 @@ dtb-$(CONFIG_ARCH_BCM2835) +=3D \
->  dtb-$(CONFIG_ARCH_BCMBCA) +=3D \
->  	bcm6846-genexis-xg6846b.dtb \
->  	bcm947622.dtb \
-> +	bcm6755-asus-rt-ax56u.dtb \
->  	bcm963138.dtb \
->  	bcm963138dvt.dtb \
->  	bcm963148.dtb \
+The driver already does the standard takeover. I think the real gap
+is smaller: the VOP2 is not stopped before it is attached to the
+IOMMU domain, while the older VOP driver resets itself first. I will
+look at that instead, and only send something if it removes the
+faults on my board.
 
-[Severity: Low]
-Should bcm6755-asus-rt-ax56u.dtb be placed before
-bcm6846-genexis-xg6846b.dtb to keep dtb-$(CONFIG_ARCH_BCMBCA) sorted
-alphabetically?
-
-> diff --git a/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts b/arch/=
-arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
-> new file mode 100644
-> index 0000000000000..999270e941778
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
-
-[ ... ]
-
-> +&CA7_1 {
-> +	enable-method =3D "brcm,bca-smp";
-> +};
-
-[Severity: Medium]
-Does the brcm,bca-smp support added earlier in this series in commit
-"ARM: bcm: Add brcm,bca-smp enable-method" break uniprocessor builds
-when CONFIG_ARCH_BCMBCA_CORTEXA7=3Dy and CONFIG_SMP=3Dn?
-
-Neither ARCH_BCMBCA nor ARCH_BCMBCA_CORTEXA7 depends on or selects SMP,
-and arch/arm/mach-bcm/Makefile builds platsmp-bcmbca.o and
-headsmp-bcmbca.o unconditionally under CONFIG_ARCH_BCMBCA_CORTEXA7:
-
-arch/arm/mach-bcm/Makefile:
-	obj-$(CONFIG_SMP)		+=3D bcm63xx_smp.o bcm63xx_pmb.o
-	obj-$(CONFIG_ARCH_BCMBCA_CORTEXA7)	+=3D platsmp-bcmbca.o headsmp-bcmbca.o
-
-With CONFIG_SMP=3Dn, platsmp-bcmbca.c fails to compile without
-struct smp_operations and CPU_METHOD_OF_DECLARE, and headsmp-bcmbca.S
-fails to link against secondary_startup.  Gating these objects on both
-CONFIG_ARCH_BCMBCA_CORTEXA7 and CONFIG_SMP avoids the build failure.
-
-[ ... ]
-
-> +/* WAN, internal GPHY */
-> +&sysport0 {
-> +	phy-handle =3D <&wan_phy>;
-> +	phy-mode =3D "internal";
-> +	local-mac-address =3D [7c 10 c9 e2 3a b0];
-> +	status =3D "okay";
-> +};
-
-[Severity: Medium]
-Should local-mac-address be removed from sysport0 instead of hardcoding
-a single unit's factory MAC address?
-
-7c:10:c9:e2:3a:b0 is a globally unique unicast address, so every
-RT-AX56U booting this DTB will use the same WAN MAC address, causing
-L2 collisions when two units share a segment.  of_get_mac_address()
-accepts it directly, bypassing bcmbca_sysport_probe()'s random fallback.
-
-Dropping local-mac-address lets bcmbca_sysport_probe() fall back to
-eth_hw_addr_random(), or an nvmem-cells reference can read the
-per-board address from flash.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204151052.3938=
-00-1-wafgo01@gmail.com?part=3D6
+Thanks,
+Francesco
