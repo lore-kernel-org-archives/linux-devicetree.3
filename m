@@ -1,80 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408965;
-	b=Dj6IDXjx6fw367s1CBSGiw9UCNRPEMIWz28u+X5O+VRdHY+rKbSSZ+IByhu/gG8SazxL
-	 f5HlHOcIPPW9W0OQZqjEntkC4csZL3UqRuTSpDC91ZdiLwMjP0E1hwNNfJHrfzpwu4Xm8
-	 jkQhUiSUSGaoabM+4eBQRpN1UG2/EIMSFsTVoaC/Z4+0S1Rf3zBHADLyKeHtNsKHcASo0
-	 Yx1NJ1e9kodjKwXCb2Gc8+W63YprNbRZSvdzhU8thS+Jctuj3YBf26rwdjBHH5muvkwkl
-	 G4RG6teSMZ9jprCqjnz1751z/Pi4at2/SoAXUJcp63W8nRHmLAyCm7z2K6d1xjbvf1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408965;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:From:
-	 To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Dr1ObVqZfeeD5LypLVXrgGWtWVdf5vEniRS7JoO/+dY=;
-	b=qQOyzP30jHn+HxA1WbGe7DdK9kskk/c32ch7/hPSCV5/fp7viOeJ7RWehqJ9gp0IN31j
-	 YDngkzE/MEvGr79SIyZXAoLOLHTFCP+9DOQcrFmYbkTGe90eRiooOiUGebHTN2UPEsaAc
-	 2s26Cuxr0BJMWShRTwEONOKGgth31W+FK3eM17QDCSD61MRLPqrMLCSxgh+CeKaV+f8iY
-	 thc4lMCMAkQeuxMduLjpWASkErjwcmtfUjqfxaan+iA2kn+1juG/kmnHq/S1c6b2Rp+Dj
-	 XIZ+klA6RClG+fdSvo7FQux47iDl14zwopDJmgvfBQMJiSepHCl+zj2NmwwvtriCfgQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=disroot.org;
-	spf=pass smtp.mailfrom=disroot.org;
-	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=eUFkD1W7;
-	arc=none smtp.remote-ip=178.21.23.139
-Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.7
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796410131;
+	b=YRUJjm3GoYQRSyX6xagnnhDStoItb/CDabK/F405Z+pYeoKmcjYsY+zi32EfFmj8U/v6
+	 8Lu8GIGh1uSIJmX4YfG9aNBXBbkgvbhFfFed5ZnIVnkxo467Eh4O71qYssC82abRJ1uNQ
+	 AFEWrKMwdrDBQPf+dUJYzDWj0wrR8+qIGB1iluiFf5HbDe5gamc2ZGd3O/NRLqvd2NqzE
+	 2lTChJaNFU8z32wgNvr0qCzPfeGSe7g2rjwx9hA577O1Re04BKyjK3KZ0o8tc716/BvHj
+	 q5PVc3SNzqGHIaPiJGOuTtbm/srnhg8CJOr3qMac4E6g4F7BK4hZioNiW9u8nWxkvuA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410131;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=qM2TyjIdqgQsTUtDPIP3FzaahYtmRPqQ3nXGoSrPkvw=;
+	b=Da3I55dxJSv/iznHysDNGp5lxGqFigpNIx1b7t6QHJd4G8GdA8MiZLTqRAaRa1IfXrOv
+	 ZxKNJqyfp4NOLtDmloPQmhhOdtwxSh2w0PtGppm8OZF1hlzOZpYyFo8cJhIhbiOjNa2GL
+	 kSKgx8hegmCPuj5i6wCY4vHKRN0ag/0XIOq7O3WvrcLSznzB6GdJy3AkYFCeXBeP3IC6S
+	 KHGjgaz9sGlIeBWQ726Nukgy2/pbxZpUESsJ8CgfHSAdzyqQy7GsWRL3cgFWZzhjqbWAg
+	 XKVKabjTr1v5zCUaIHGNRSry9YCL4ox3yzhKLGfi8GHHJVh6yGIEG6fpcjZMKEEil5w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=VLwarKWv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.7
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010007.outbound.protection.outlook.com [52.101.228.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 251B5606A338;
-	Fri,  4 Dec 2026 18:29:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 251B5606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D9B606A33C;
+	Fri,  4 Dec 2026 18:48:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4D9B606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=eUFkD1W7
-Received: from mail01.layka.lan (localhost [127.0.0.1])
-	by disroot.org (Postfix) with ESMTP id DCF2382FC1;
-	Fri, 04 Dec 2026 19:29:23 +0100 (CET)
-X-Virus-Scanned: SPAM Filter at disroot.org
-Received: from layka.disroot.org ([127.0.0.1])
- by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KQYaJqRjDwqi; Fri,  4 Dec 2026 19:29:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
-	t=1796408963; bh=PCZJpCL2Rkkq7mOMlZbvCws0PQTOA+AqG6xsGjA48eI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eUFkD1W7JSr5cHUBU0O2letDLhFJy2BQbzWmnNJUu8cjmZjqoRiJEzpobFuCodMX3
-	 FGA2ntVLBOsK3VCr3nana6wrpAUcDGZi9JnlpGKaRmgTmw3noe1XdrF38pB8JH0vnY
-	 0M9pPfBEaqbI11WHe3AdQKPJ44JPHhmPzk03LIY+MphgJQOAoecib1cUygNrKCM6oc
-	 EgriK9iXlVJudFaK+pW7AyCa2UN4F0PuAA4AmzFQDPxTVIWhS9SSmPZ3YeEskN/baO
-	 UVG20uiggEkv6x5Q+Nh+hI/jgLtO3j90cwlrTQZ4CqjTBxfYsxHUq7Cf2eIt9dYY4O
-	 0XfY7OFevYH9w==
-From: Rustam Adilov <adilov@disroot.org>
-To: Linus Walleij <linusw@kernel.org>,
-	Luiz Angelo Daros de Luca <luizluca@gmail.com>,
-	=?UTF-8?q?Alvin=20=C5=A0ipraga?= <alvin.sipraga@analog.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Rustam Adilov <adilov@disroot.org>
-Subject: [RFC PATCH net-next 6/6] net: phy: realtek: add support for RTL9607C internal PHYs
-Date: Fri,  4 Dec 2026 23:25:20 +0500
-Message-ID: <20261204182553.33952-7-adilov@disroot.org>
-In-Reply-To: <20261204182553.33952-1-adilov@disroot.org>
-References: <20261204182553.33952-1-adilov@disroot.org>
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=VLwarKWv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=yn/6Fsjj03xwLvjaQ0bqmqpqUgOjCwBJrim0NxcvXzvy2n5H1kXdOQBhKLcqi0Leq7lO9uDUiBlx8C/KcHRAH4CDkZfJaglHDtyyWM0j1DCsWTUfWtiQEj26wFxqOkOdzTm7CTR+pVLK8D12k8K8a7SSGHju2S6TNA6Xn9IEmttIqSzwEHuHzDhdPyAepaVvy8s6j4vguupGokvjWDms7KPBYt+PbHZozgv/I6XphtXKRCNyXIyPFNXKsEqVxTnmTxK5LtyvMoI7/mY3sHPWiQzV18APoFMY5qXw4lynPdE9hSU+SYM9D7WvCzq3PDEye/vtzBQ5yc9Cj9CCeP/Fgw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qM2TyjIdqgQsTUtDPIP3FzaahYtmRPqQ3nXGoSrPkvw=;
+ b=ibm0A32NAYt/LjRVduV6l33Jw+MoMuTXJ9IDaVtBYxmh9+/PWx1l+uapEijjhh5OIbScZeOZYfozCovqUqzeVWo5twsirpIIMrS+LYwHcm6dZSc5MYWrGfL9BXSUiXUgXRd4Hwo65s1MXM9u7taPIZtAQo/EIMofNfmfkh47jd1zDRg+oOZtyFwNh9tjIeUhaYkJjkebE8p9LfKeisrdtbfDTgCk7GXV6db1+dnVlDWvl94/aX3WEh/RDRNEe2k+y5omy4qy7fvnKFpMa+qcNbzmSMKM618irwiTZPnmR/vmlZ1yctaacoLsJy6n3Ju8As6CetiaUwgG26TsuIFIxw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=renesas.com; dmarc=pass action=none header.from=renesas.com;
+ dkim=pass header.d=renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qM2TyjIdqgQsTUtDPIP3FzaahYtmRPqQ3nXGoSrPkvw=;
+ b=VLwarKWv6h2tlYNjhaL7l5AqZ52DPQkBuBRj1KYoTU9pOD+lS1we7CgEhEyjQDgcfGoAgg2xEVjxUG1bHYYR9Sb54HHZiaKuES02vd0RLhXPGAfQq0h91iBm1WKMFkSV22poesX2U6/xfevTbmSLxquD10nxJMD89PPHg2UMhPo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=renesas.com;
+Received: from TYYPR01MB15118.jpnprd01.prod.outlook.com
+ (2603:1096:405:1a1::11) by TYTPR01MB11012.jpnprd01.prod.outlook.com
+ (2603:1096:400:39c::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 18:48:47 +0000
+Received: from TYYPR01MB15118.jpnprd01.prod.outlook.com
+ ([fe80::1116:d56:8164:63b4]) by TYYPR01MB15118.jpnprd01.prod.outlook.com
+ ([fe80::1116:d56:8164:63b4%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 18:48:43 +0000
+Message-ID: <6656aa2b-c9eb-45a8-9945-36f42f2c5803@renesas.com>
+Date: Fri, 4 Dec 2026 18:48:35 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/6] i3c: renesas: Fix zero I2C SCL rate on pure I3C
+ buses
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-i3c@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org, Frank.Li@kernel.org,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ wsa+renesas@sang-engineering.com
+References: <20261204-divo-ssgrlpcsrc-2966-i3c-v3-0-f502c6f6947d@renesas.com>
+ <20261204-divo-ssgrlpcsrc-2966-i3c-v3-1-f502c6f6947d@renesas.com>
+ <sashiko-outbox-249892@kernel.org>
+Content-Language: en-US
+From: Diogo Ivo <diogo.ivo.sx@renesas.com>
+In-Reply-To: <sashiko-outbox-249892@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MR1P264CA0146.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:501:54::7) To TYYPR01MB15118.jpnprd01.prod.outlook.com
+ (2603:1096:405:1a1::11)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,185 +104,129 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TYYPR01MB15118:EE_|TYTPR01MB11012:EE_
+X-MS-Office365-Filtering-Correlation-Id: 587f27e4-81e7-42c9-c770-08df52373817
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|7416014|10067099003|261028144727099003|56012099006|261022105027099003|261026140227099003|22082099003|261009223027099003|18002099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	BNNTcEvg4q9SFV5GYdygeGJvH4OY4mgrfD6CwFi0is+S6rLEPXMJCtHhz6oZtRf1yBAwRKcNmFjX2N9aXIU7RZb4YsDQyybSWeRRPaoqV5OTZKyZHgAugaMh+BMdluhfo9jKhdraBndAboD8ZX5CqT1KB3P0b/tKBFclHe3jiVaTqi6o1IsxKH3hw3rc1DlCwr0sM5HkCJ7qoCbsdPh2d6JVWGU29JgnDEjAPxzi6cUh5hwP1ulUxxHxUEBKL7M4cTRmcmsug7uOkxlBFRAnLplj4Wa15CMqZkV0OeF4MSCIADgset/WhfYF4rzrcmPqeMIZt7ZerNNgXvFfiwEvDkpx8g7Q8aeLmmwdDiIvkFyzxdK/YK/OaFrQ6wMojTZcw0El4V8hRd8l2w2Wj8ZN97L/KdfrvozVx7yDzGJuT6BZBV4mCE0Q48KirFoJh/VRscJekcgGK295AX2I2k2aYULBu9DpoaQ+P9Yjt7l8nax+A3MwpPz9j1Qs0004oFSiHL6Q0Xd0VFZ9emEd6Bta56/UBUMLjTiaM5Z5gOm4EVW/ybEW6ZxKJAu6Ql2U9YRu5mdZ+9fgfRZA40CQua7QrL6yfSE5YJNfECXbSnoZV0mN0rithypCuGlYraDQdZJiBbUqbZXIwz2kYrTiq64AVsH4NnRUXUD6rZr/Fi6Z4Pg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB15118.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(7416014)(10067099003)(261028144727099003)(56012099006)(261022105027099003)(261026140227099003)(22082099003)(261009223027099003)(18002099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bDN1U1RaR3M0ODZsRUNGdUphVUwyTmdQYzYxK0NtSmZ2N2tBT3BwaG90QkVX?=
+ =?utf-8?B?QTdkNE42cksxUEJmNW9NWGNBRGtPbVc0aWVlQ25IYnZ2QlZkM2s4WVVuUEpr?=
+ =?utf-8?B?VUxSM3NscFpjU3Z2NEFqSTA3V1JuVUJSN01jT2dLeU5jakpQV1h5amRlKytO?=
+ =?utf-8?B?SERSR3VlcEhGN1dMUDY4R0N2cSsvbW83UlJ3T2ZzcEwweEVjYmVsK3hjT0h3?=
+ =?utf-8?B?c2ZvRHFwZ21BamY4SWNwK0puaUpycFZyUFlmM3RwYjdOUEJkRHFNQmxnUUlH?=
+ =?utf-8?B?MDI3WStOYm1kbzBBNmVOQ2J2ak03YUZDa0pCbXR6RU1NbmJ0OEZKWEpMVWI3?=
+ =?utf-8?B?Z29VSVJHQzBITFFEcXZuR2dXWHMxaFUzQlM0OXp6Q0F4OU1YRzdLT2R4ZjBW?=
+ =?utf-8?B?aHI3dVRJTGVGYXJCRjZNanNVYUYyRFI3bTBFWEZNZ25GVDlpak5BaHcyRktt?=
+ =?utf-8?B?QTg3UmZ2QlQwTlRlbGp4ZEgraCt4OHhGNytZMXNjdDlWQ1NGRDFBQjN2SElp?=
+ =?utf-8?B?eGZqTWYvcHp5OUxJRVptckVBeTNZNnQwYnZrd0VJQ3hqMGEwSG5PMjlUSXls?=
+ =?utf-8?B?cHU0aEdkbXg4WWQvNTg2Q0ozdndFL2VEY044VGNMTzdBVDRLSUpXUTMwTzhq?=
+ =?utf-8?B?cXpDNk1FcDN2TkRqWXAvak01VEpncjBaNWMwUTI0RTdmTUI4RmxSL2Z6TmdS?=
+ =?utf-8?B?L2lFVG1nQy9VZXoyblBkL2s5RTQwU0FvUFJJbEhORDUvczhvSDVidGlhdHlt?=
+ =?utf-8?B?dEMwY283Wmx3cm52cHRyby9QdDM5QW1uZ0tNWW5OZEZFbThTRkRJQTB4RTFS?=
+ =?utf-8?B?SHYzMk1EYzhZOTRHRHlFSzY1Vm5Ba09lNlF6cXMyRjlVd0F1SW5hR1lRTTVY?=
+ =?utf-8?B?UXZHajdsL0xMU2NKSjJTYzFmZlhsTWJkSHlmbnM0K0ozRFI4bTdWWCs3V3Fj?=
+ =?utf-8?B?K29BcnA5eVhzNE1xUkJ6amlleXBwVmkzdWlqbFZCd25uN25jOVNsZld2bEN0?=
+ =?utf-8?B?OHdQQ3pxMitmUHlnTGt1eU85N0I0WVIwbW0xQlprRTk0NXNZYjNSV2RtNkpP?=
+ =?utf-8?B?ay9QL0JGWkxhZ2xtQ3ZoQ2RUWEhQQzBURjRJLzFhQ3JDRHhsYWpsWXl1T3RK?=
+ =?utf-8?B?WHBJRFVJT0QzZHo3TUQzc3Vwa3R1dUxnb05CZHdjcUs3L1puUU15MVc2NVpi?=
+ =?utf-8?B?ZXFWYjFzTGF6RE03YkRNOFRBbWFxS1RyQTJrYlRDOHo5U3crTGY3OTRkcGlY?=
+ =?utf-8?B?TDM2emRVeHBFK3pxbFR1L0lNRUpLelJFb0J2anllZityS2ZpZEZYbHR4U0s0?=
+ =?utf-8?B?YmY0aWxBUCs4L29IMHVENjZDZkRpT1NVUVBuRy9WL1JYcXFwUDFpM1BrV0po?=
+ =?utf-8?B?eXkzeXA0L25JNUxOTjFMaWdkbFRBK0tvRVFCQmxkUVQ4ZGF2MUxpMWx5QTB0?=
+ =?utf-8?B?SUZhYm1KODdNQXJ6bkVvdjNmUUFuM29leXNRWWpqNzdYMmRRS0VjVjlHMDI0?=
+ =?utf-8?B?aEZnQjdMMVlVd2E0SkVOcVJaSjI4d29IUzV3REcwZFdwK1Y3L0swU2lWdTJW?=
+ =?utf-8?B?OUsybEpMZDc1MGwzYnhFN0luZFNoL1JDZGhUd0NYdHJSeDJ1TE1XeE5XbXFl?=
+ =?utf-8?B?UmRqY1BuMmdhcFhhaFM4aks3V1IxWkZ5dmwwMEdzLzVCWlhnV09HN3JxKzhy?=
+ =?utf-8?B?czlRb0FUeHVVUEhKT1k1d3lZTGNIUjNGUnB3akRPVlJoYndFMVUzVng4MzBE?=
+ =?utf-8?B?MXJDWU04d0VudlFUdGhqcHBWWTA1QStwVytZVU9XUFprRzZXekQrdVFsbUtK?=
+ =?utf-8?B?akdsZlpKUzZKVEVsVEZDaDlzNktjSXJNS2pvTXlmRFVJVTZmZjh5L2pTYWNB?=
+ =?utf-8?B?elJraFlNSWd6SHV1SE9kUUJPQ203RjhMNnB2QTdBZlJXMThBNjg1L1J5ZXJ1?=
+ =?utf-8?B?SE9FYXRDNktHL3k5MFpEOFNQY1RaR09adk5xR0VmZkxDUDR4dlk5QWFWOC80?=
+ =?utf-8?B?YUJoRno2ckVXS1piejVFVUs4YU5ud0JLNExoYmVCa2dXUXVZOFNxMWpTN0dT?=
+ =?utf-8?B?enRKQzJzQ1hFWGRvTkprZVhqd0FLMG11UlJkMTQ4Mnk1SWpEdXl0ZjdFR1ha?=
+ =?utf-8?B?T2pnbWNTOGtuUWhpOVBrSU9tbEpxMTZqQVQyZ0xUQWpaZUVTbGpzVmFNOE9z?=
+ =?utf-8?B?VklDOHc1T1FJbGZQQmZ6Y1VrQ2laUzdQY0JteDZvdlB1bG9ocDRYbktUSjdI?=
+ =?utf-8?B?Vmg0ZU40Unp4dHhlTDY0NmVTUXhzaWRHRXE5eHBTVlFjSlVURkJ6c2dja3Zv?=
+ =?utf-8?B?ZXc3ZUNwdW5tVm5aVXJwZEg4Z29qcnhVRjB1QXpCck9oOVFNelFBRlQrUVVs?=
+ =?utf-8?Q?ADaILpCSRFoGb4Io=3D?=
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 587f27e4-81e7-42c9-c770-08df52373817
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB15118.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 18:48:43.1454
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: VOl0VHi6O80bqQ73J/jrrQIf4+KrepSCasMPjvcKBq4YfFmzUiNaUgNEF4zRslXt+C891MqyIq3dtf4lDD5aEEC1WZeo9+Mc+ElGu7uDc2o=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYTPR01MB11012
 
-The phy id is 0x001ccac0 for RTL9607C-VA and 0x001cc981 for RTL9607C-VB.
+On 12/4/2026 1:44 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] i3c: renesas: uncapped 1 MHz OD fallback exceeds low
+>    i3c-scl-hz
+> --
+> 
+> commit ea7d51bd4ae0958787be77dec64c429b5eefe33b
+> Author: Diogo Ivo <diogo.ivo.sx@renesas.com>
+> 
+> i3c: renesas: Fix zero I2C SCL rate on pure I3C buses
+> 
+> This patch falls back to I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE (1 MHz) when
+> calculating i2c_total_ticks in renesas_i3c_bus_init() if bus->scl_rate.i2c
+> is zero on a pure I3C bus.
+> 
+>> diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/renesas-i3c.c
+>> index 5719b78f05036..9ae901008c6c5 100644
+>> --- a/drivers/i3c/master/renesas-i3c.c
+>> +++ b/drivers/i3c/master/renesas-i3c.c
+>> @@ -579,7 +579,15 @@ static int renesas_i3c_bus_init(struct i3c_master_controller *m)
+>>   	if (!i3c->rate)
+>>   		return -EINVAL;
+>>   
+>> -	i2c_total_ticks = DIV_ROUND_UP(i3c->rate, bus->scl_rate.i2c);
+>> +	/*
+>> +	 * A pure I3C bus has no I2C devices, so the I3C core leaves
+>> +	 * scl_rate.i2c at zero if not explicitly defined in DT. The
+>> +	 * open-drain SCL fields of STDBR, which are used for the DAA
+>> +	 * pending read, are derived from it though, so fall back to
+>> +	 * the 1 MHz FM+ limit instead of programming a zero-width clock.
+>> +	 */
+>> +	i2c_total_ticks = DIV_ROUND_UP(i3c->rate,
+>> +				       bus->scl_rate.i2c ?: I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE);
+>>   	i3c_total_ticks = DIV_ROUND_UP(i3c->rate, bus->scl_rate.i3c);
+> 
+> [Severity: Medium]
+> Can this fall back to 1 MHz even when bus->scl_rate.i3c is configured
+> below 1 MHz?
+> 
+> On a pure I3C bus with i2c-scl-hz omitted, i3c_bus_set_mode() allows any
+> i3c-scl-hz below 1 MHz while leaving bus->scl_rate.i2c at zero.  In that
+> case open-drain SCL runs faster than the configured push-pull rate.
+> 
+> The shared cks prescaler loop also halves i2c_total_ticks alongside
+> i3c_total_ticks to fit pp_low_ticks.  At 25 kHz on a 200 MHz tclk,
+> i2c_total_ticks shrinks to 1 with od_low_ticks = 1, leaving
+> od_high_ticks = 0 in STDBR_SBRHO and breaking open-drain transfers.
+> 
+> Capping the fallback to min_t(unsigned long, bus->scl_rate.i3c,
+> I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE) would keep open-drain SCL bounded by
+> the configured I3C rate.
 
-It has the same interrupt handling as on RTL8366RB and a very similar
-cable test procedure as RTL8224 PHY.
+I was not expecting this review on v3 when v1 and v2 were identical in 
+content but oh well. I will take a deeper look but the rest of the 
+series is independent of this patch, so the G3L enablement can still be 
+picked up. Let me know if there are any problems in the other patches.
 
-Just like with RTL8365MB-VC PHYs, RTL9607C's internal PHYs have no MMD
-registers and stuff like EEE live in the switch's OCP address instead
-and the C22 indirect-MMD is not implemented by this hardware.
-
-But unlike in rtl8365mb phy driver, point the read_mmd/.write_mmd to
-rtlgen_read_mmd and rtlgen_write_mmd as it handles the OCP address
-conversion using the MDIO_MMD_VEND2 which the mdio bus will happily
-take.
-
-Signed-off-by: Rustam Adilov <adilov@disroot.org>
----
- drivers/net/phy/realtek/realtek_main.c | 133 +++++++++++++++++++++++++
- 1 file changed, 133 insertions(+)
-
-diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
-index 80efaaddc986..5b01fb1af3fd 100644
---- a/drivers/net/phy/realtek/realtek_main.c
-+++ b/drivers/net/phy/realtek/realtek_main.c
-@@ -232,6 +232,10 @@
- #define RTL9000A_GINMR				0x14
- #define RTL9000A_GINMR_LINK_STATUS		BIT(4)
- 
-+#define RTL9607C_SRAM_RTCT_FAULT(pair)		(0x802b + (pair) * 4)
-+#define RTL9607C_SRAM_RTCT_FAULT_MISMATCH	(BIT(1) | BIT(2))
-+#define RTL9607C_SRAM_RTCT_LEN(pair)		(0x802d + (pair) * 4)
-+
- #define RTL_PHYSR				MII_RESV2
- #define RTL_PHYSR_DUPLEX			BIT(3)
- #define RTL_PHYSR_SPEEDL			GENMASK(5, 4)
-@@ -3175,6 +3179,109 @@ static int rtl8365mb_read_status(struct phy_device *phydev)
- 	return genphy_read_status(phydev);
- }
- 
-+static int rtl9607c_pair_len_get(struct phy_device *phydev, u32 pair)
-+{
-+	int ret;
-+
-+	ret = rtl8224_sram_read(phydev, RTL9607C_SRAM_RTCT_LEN(pair));
-+	if (ret < 0)
-+		return ret;
-+
-+	return ret * 5 / 4;
-+}
-+
-+static int rtl9607c_cable_test_result_trans(u32 result)
-+{
-+	if (!(result & RTL8224_SRAM_RTCT_FAULT_DONE))
-+		return -EBUSY;
-+
-+	if (result & RTL8224_SRAM_RTCT_FAULT_OK)
-+		return ETHTOOL_A_CABLE_RESULT_CODE_OK;
-+
-+	if (result & RTL8224_SRAM_RTCT_FAULT_OPEN)
-+		return ETHTOOL_A_CABLE_RESULT_CODE_OPEN;
-+
-+	if (result & RTL8224_SRAM_RTCT_FAULT_SAME_SHORT)
-+		return ETHTOOL_A_CABLE_RESULT_CODE_SAME_SHORT;
-+
-+	if (result & RTL8224_SRAM_RTCT_FAULT_BUSY)
-+		return ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC;
-+
-+	if (result & RTL9607C_SRAM_RTCT_FAULT_MISMATCH)
-+		return ETHTOOL_A_CABLE_RESULT_CODE_IMPEDANCE_MISMATCH;
-+
-+	return ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC;
-+}
-+
-+static int rtl9607c_cable_test_report_pair(struct phy_device *phydev, unsigned int pair)
-+{
-+	int fault_rslt;
-+	int ret;
-+
-+	ret = rtl8224_sram_read(phydev, RTL9607C_SRAM_RTCT_FAULT(pair));
-+	if (ret < 0)
-+		return ret;
-+
-+	fault_rslt = rtl9607c_cable_test_result_trans(ret);
-+	if (fault_rslt < 0)
-+		return fault_rslt;
-+
-+	ret = ethnl_cable_test_result(phydev, pair, fault_rslt);
-+	if (ret < 0)
-+		return ret;
-+
-+	switch (fault_rslt) {
-+	case ETHTOOL_A_CABLE_RESULT_CODE_OPEN:
-+	case ETHTOOL_A_CABLE_RESULT_CODE_SAME_SHORT:
-+	case ETHTOOL_A_CABLE_RESULT_CODE_IMPEDANCE_MISMATCH:
-+		ret = rtl9607c_pair_len_get(phydev, pair);
-+		if (ret < 0)
-+			return ret;
-+
-+		return ethnl_cable_test_fault_length(phydev, pair, ret);
-+	default:
-+		return  0;
-+	}
-+}
-+
-+static int rtl9607c_cable_test_report(struct phy_device *phydev, bool *finished)
-+{
-+	unsigned int pair;
-+	int ret;
-+
-+	for (pair = ETHTOOL_A_CABLE_PAIR_A; pair <= ETHTOOL_A_CABLE_PAIR_D; pair++) {
-+		ret = rtl9607c_cable_test_report_pair(phydev, pair);
-+		if (ret == -EBUSY) {
-+			*finished = false;
-+			return 0;
-+		}
-+
-+		if (ret < 0)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int rtl9607c_cable_test_get_status(struct phy_device *phydev, bool *finished)
-+{
-+	int ret;
-+
-+	*finished = false;
-+
-+	ret = phy_read_mmd(phydev, MDIO_MMD_VEND2,
-+			   RTL822X_VND2_C22_REG(RTL8224_MII_RTCT));
-+	if (ret < 0)
-+		return ret;
-+
-+	if (!(ret & RTL8224_MII_RTCT_DONE))
-+		return 0;
-+
-+	*finished = true;
-+
-+	return rtl9607c_cable_test_report(phydev, finished);
-+}
-+
- static struct phy_driver realtek_drvs[] = {
- 	{
- 		PHY_ID_MATCH_EXACT(0x00008201),
-@@ -3521,6 +3628,32 @@ static struct phy_driver realtek_drvs[] = {
- 		.soft_reset		= genphy_c45_pma_soft_reset,
- 		.suspend		= genphy_c45_pma_suspend,
- 		.resume			= genphy_c45_pma_resume,
-+	}, {
-+		PHY_ID_MATCH_EXACT(0x001ccac0),
-+		.name		= "RTL9607C-VA Gigabit Ethernet",
-+		.flags = PHY_POLL_CABLE_TEST,
-+		/* Interrupt handling analogous to RTL8366RB */
-+		.config_intr	= genphy_no_config_intr,
-+		.handle_interrupt = genphy_handle_interrupt_no_ack,
-+		.suspend	= genphy_suspend,
-+		.resume		= genphy_resume,
-+		.read_mmd	= rtlgen_read_mmd,
-+		.write_mmd	= rtlgen_write_mmd,
-+		.cable_test_start = rtl8224_cable_test_start,
-+		.cable_test_get_status = rtl9607c_cable_test_get_status,
-+	}, {
-+		PHY_ID_MATCH_EXACT(0x001cc981),
-+		.name		= "RTL9607C-VB Gigabit Ethernet",
-+		.flags = PHY_POLL_CABLE_TEST,
-+		/* Interrupt handling analogous to RTL8366RB */
-+		.config_intr	= genphy_no_config_intr,
-+		.handle_interrupt = genphy_handle_interrupt_no_ack,
-+		.suspend	= genphy_suspend,
-+		.resume		= genphy_resume,
-+		.read_mmd	= rtlgen_read_mmd,
-+		.write_mmd	= rtlgen_write_mmd,
-+		.cable_test_start = rtl8224_cable_test_start,
-+		.cable_test_get_status = rtl9607c_cable_test_get_status,
- 	},
- };
- 
--- 
-2.56.1
-
+Thank you,
+Diogo
