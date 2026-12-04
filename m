@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386607;
-	b=iUmCltZ+sDg72WDhobw6qAb7iQsu/mhllnNKNrwWyxwy0OpH66Ysc/xbq4P/wqjyJh9L
-	 NhmwNulyiBx06GgkMF4PZnP/aXPTUAuDJQoA+71r6LkqEVgzLmJS4h9gYVUWBwDAYgfEU
-	 tJr8mcgtq4727nZ6F9CTfU3zGcOwWuSISiP4kERrZd2ShWSi783GRIrtmVDks6lWtIx+r
-	 WXi5mYYIXJobAl2dl5OUYQV6j3BDywaHPGaiWn0E3aoay5+m8o3SV9hIUTIywxJOaZ/FN
-	 p4Ph8hvWaE6SMNVY7yGhscbyErxaZ6TsyRs7cHSwkLYlh05sOK5Nc+2ISEVDATOEh1Q==
+	t=1796386651;
+	b=rEbUFEAwiYToG67Pub5uEMg5Ia7oVv0Rzi15bxTf+rPF7lCZjJvyRV1dmphAPTlJKVUW
+	 /I68CeXG6zDZhSX/mKDiiMdCruAdKy8YJ99GJvHWbhqhCcHP3Ng161oSMyix7uZyWh0xE
+	 ZTSGs+WJysNzdFfVfEOBTlVPEyvlZdyhKKlcn/+FJRRGPznzvBLNZpuN4cyXnhJPPKk6o
+	 uY2/ruU1/PxQVpXwDIwiC45MUInqaq+MJmID3hdue7xvIble+gd7yjK0H0e94zCxkdO54
+	 GuV8YhTmjD6UIphJyiG4aZ6rPNfLg/UY/AHntMjD1f7hu3iC/pSZuAEnbYv5EfSPeig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386607;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=NWSDhf6T7mvunbh+qnChCVQKVTq0oMEIlM4bG4WPm3E=;
-	b=fAlhi4eg54dr5GcGTqqyyVEGdh8mxmCnTMzo2TfW/rB4uuCxVqWqZpe5+PbBM0gyYP3Y
-	 wK59B2BuRY8GytZ4hp/h6igPunsGtkFp6v+RfymozGu8rVEzXhgScutMj0nSKp2JoXvFP
-	 k20RnR1/opXrPEbnVzWicuP4o4ZG/Kv23IXJWXWctI+xdbsx7wPfNt6YZIdtx8cJkKrfO
-	 S0KIhNTzgJh0Zs9fHd0eoOtw07JToMOUXED2Dc3+TzZH62BWDJ234Mh5Qbnk/ERWFGCiv
-	 ECDc1zK6ZY+MPBPlj66h62wog9GqLQcufr33/xoHoxOd1K60VZcRJvaDMelJZHAuAyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386651;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=xMvusAP2/eVSwFMOe/iHA1pX7ZVGbcGJ/kMrikjRoBk=;
+	b=oCOfCekYzZ5iVAP4+x5Ttfk+vJrpUhw73zF+LgvTNkhe2Ma/H8OumbgH9pPqHpqqBD27
+	 JtjvA/ireMKUIVD9W+YHz9jeNboOTT15naaIJ7/xhsGWyyOAe/3BxS58DP9FOTfkDrxql
+	 B1osyjdHCoJH1qlsCyjeTXiyz1Va7KdJF1eHIKlzibLuyBgtR+i2igEzZoKeLzJsUJJl+
+	 /8O9UPxg/aGRNwfjLpE8LgZNDhj3ldXcNMJ4wIMDeaCzSK8FZTyzOdsKaE7heAdzB8yPt
+	 jVvy0qbe509Sh2aoRAqH8DIvYn7tRZfuzdu93ndJlSxYxHeJUJk0FE/qf9d9PE0YUpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=F1CPhRra;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Un9RBIE0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A0A8606A32C;
-	Fri,  4 Dec 2026 12:16:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A0A8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B44A606A32F
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 12:17:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=F1CPhRra
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 572225161;
-	Fri, 4 Dec 2026 20:16:43 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: vkoul@kernel.org
-Cc: Frank.Li@kernel.org,
-	dmaengine@vger.kernel.org,
-	robh@kernel.org,
-	saravanak@kernel.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH v3 1/7] dmaengine: of: Add managed DMA router registration
-Date: Fri,  4 Dec 2026 20:16:24 +0800
-Message-Id: <20261204121630.1720746-2-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204121630.1720746-1-202300460064@mail.sdu.edu.cn>
-References: <20261204121630.1720746-1-202300460064@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Un9RBIE0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7CFD1F00931;
+	Fri,  4 Dec 2026 12:17:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796386651;
+	bh=xMvusAP2/eVSwFMOe/iHA1pX7ZVGbcGJ/kMrikjRoBk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Un9RBIE0Hqxlgvq6fX/sz4qltWQHFX8C+AgEOatJVr1bU3uN9tH2mOTaREi9Ysb1F
+	 U/tfylXxrq0NAat0rSWiOlMygLdilbB9SqE8ZDSSj8FEeLeYZbEMiJigc/HQxESbR6
+	 /tuVCNe68lUgImrUY3bKAoadZbFTaRT1XYUK0R0MeSO61z+vwi4m9FzjpllAbgKi7K
+	 7tU2rYLSpL5CWSaiCbYYbLx1g3JkSDzj7eC1Pe2J3aSBo5SfPbouw24z7ZGNvQud4L
+	 ofxW5jf7xwXrtWR576ljdzlRUQO5jHePukUgLSSH+WD2w5qn1039y1JoqV660gTich
+	 Wq1749OHNVlJg==
+Message-ID: <sashiko-outbox-249777@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 2/2] phy: cix: add Sky1 USB/DP combo PHY driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gary Yang" <gary.yang@cixtech.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261204113906.563606-3-gary.yang@cixtech.com>
+References: <20261204113906.563606-1-gary.yang@cixtech.com>
+ <20261204113906.563606-3-gary.yang@cixtech.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 12:17:30 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -57,75 +59,133 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa240fc405f03a2kunm1884b72141885
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGU4YVksaTUJMQh1OQ01LHVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=F1CPhRra7OSM0HmQuN3tugiWuDW9CXDM1rBMJwPDmuEHp7yFnH/oaOoqKSb8ECNyzW7mo/UX3ei1tXLkS6rP0Iaio1/LvduFRrCvzRQRZYeEumMbnePdh9WJUt3ZxibvRHHQ1onossLXFCnR2R+rRpVQacmzVvJ6mSmySouerGk=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=NWSDhf6T7mvunbh+qnChCVQKVTq0oMEIlM4bG4WPm3E=;
-	h=date:mime-version:subject:message-id:from;
 
-Add devm_of_dma_router_register() to unregister an OF DMA router
-when its device is detached. Reuse the controller release action
-because controllers and routers share the same registry.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] phy: cix: sky1_udphy_init() and sky1_udphy_reinit() omit
+  CMN_READY wait
+- [Low] phy: cix: duplicate common and PLL register entries across mode
+  tables
+--
 
-Install the release action before publishing the router so allocating
-the action cannot fail after publication. If router registration
-fails, remove the unused action.
+commit 95a3c95211c8745a0327c54cc4ef9066a334100d
+Author: Gary Yang <gary.yang@cixtech.com>
 
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- include/linux/of_dma.h | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+phy: cix: add Sky1 USB/DP combo PHY driver
 
-diff --git a/include/linux/of_dma.h b/include/linux/of_dma.h
-index 16b08234d..df200c0cb 100644
---- a/include/linux/of_dma.h
-+++ b/include/linux/of_dma.h
-@@ -64,6 +64,25 @@ extern int of_dma_router_register(struct device_node *np,
- 		struct dma_router *dma_router);
- #define of_dma_router_free of_dma_controller_free
- 
-+static inline int
-+devm_of_dma_router_register(struct device *dev, struct device_node *np,
-+			    void *(*of_dma_route_allocate)
-+			    (struct of_phandle_args *, struct of_dma *),
-+			    struct dma_router *dma_router)
-+{
-+	int ret;
-+
-+	ret = devm_add_action(dev, __of_dma_controller_free, np);
-+	if (ret)
-+		return ret;
-+
-+	ret = of_dma_router_register(np, of_dma_route_allocate, dma_router);
-+	if (ret)
-+		devm_remove_action(dev, __of_dma_controller_free, np);
-+
-+	return ret;
-+}
-+
- extern struct dma_chan *of_dma_request_slave_channel(struct device_node *np,
- 						     const char *name);
- extern struct dma_chan *of_dma_simple_xlate(struct of_phandle_args *dma_spec,
-@@ -103,6 +122,15 @@ static inline int of_dma_router_register(struct device_node *np,
- 
- #define of_dma_router_free of_dma_controller_free
- 
-+static inline int
-+devm_of_dma_router_register(struct device *dev, struct device_node *np,
-+			    void *(*of_dma_route_allocate)
-+			    (struct of_phandle_args *, struct of_dma *),
-+			    struct dma_router *dma_router)
-+{
-+	return -ENODEV;
-+}
-+
- static inline struct dma_chan *of_dma_request_slave_channel(struct device_node *np,
- 						     const char *name)
- {
+This commit adds the USB3/DisplayPort combo PHY driver for the CIX Sky1 SoC,
+exposing independent USB3 and DP PHY instances along with Type-C orientation
+switch and mux support.
+
+> diff --git a/drivers/phy/cix/phy-cix-usbdp.c b/drivers/phy/cix/phy-cix-us=
+bdp.c
+> new file mode 100644
+> index 0000000000000..e8b0d50624490
+> --- /dev/null
+> +++ b/drivers/phy/cix/phy-cix-usbdp.c
+> @@ -0,0 +1,1839 @@
+
+[ ... ]
+
+> +static const struct reg_sequence sky1_udphy_usbdp_conf_normal[] =3D {
+> +	{CMN_SSM_BIAS_TMR,              0x0018},
+> +	{CMN_PLLSM0_PLLPRE_TMR,         0x0030},
+> +	{CMN_PLLSM0_PLLLOCK_TMR,        0x00f0},
+
+[ ... ]
+
+> +static const struct reg_sequence sky1_udphy_dp_conf[] =3D {
+> +	{CMN_SSM_BIAS_TMR,              0x0018},
+> +	{CMN_PLLSM0_PLLPRE_TMR,         0x0030},
+> +	{CMN_PLLSM0_PLLLOCK_TMR,        0x00f0},
+
+[ ... ]
+
+> +static const struct reg_sequence sky1_udphy_usbdp_conf_flip[] =3D {
+> +	/* common_part */
+> +	{CMN_SSM_BIAS_TMR,             0x0018},
+> +	{CMN_PLLSM0_PLLPRE_TMR,        0x0030},
+> +	{CMN_PLLSM0_PLLLOCK_TMR,       0x00f0},
+
+[Severity: Low]
+This isn't a bug, but sky1_udphy_usbdp_conf_normal[], sky1_udphy_dp_conf[],
+and sky1_udphy_usbdp_conf_flip[] duplicate roughly 80 identical common time=
+r,
+PLL0/PLL1, PIPE USB3 Gen2, CDIAG, ISO PLL, and CMN_DIAG_GPANA_0 entries, and
+expand identical per-lane writes four times despite PHY_LANE_STRIDE.
+
+Factoring out a shared common table with smaller mode/orientation delta tab=
+les
+(similar to the per_lane handling in drivers/phy/cix/phy-cix-dp.c) would av=
+oid
+this repetition and reduce the risk of the tables drifting out of sync.
+
+[ ... ]
+
+> +/* Reprogram the PHY after the mode or the plug orientation has changed.=
+ */
+> +static int sky1_udphy_reinit(struct cix_udphy *udphy)
+> +{
+> +	udphy->active_flip =3D udphy->flip;
+> +
+> +	sky1_udphy_set_orientation(udphy);
+> +
+> +	/*
+> +	 * The APB clock is still enabled, so the block can be reset without
+> +	 * running the full power-on sequence again.
+> +	 */
+> +	reset_control_assert(udphy->reset);
+> +	reset_control_assert(udphy->preset);
+> +	reset_control_deassert(udphy->preset);
+> +
+> +	sky1_udphy_write_mode_table(udphy);
+> +
+> +	reset_control_deassert(udphy->reset);
+> +
+> +	return 0;
+> +}
+> +
+> +static int sky1_udphy_init(struct cix_udphy *udphy)
+> +{
+> +	int ret;
+> +
+> +	udphy->active_flip =3D udphy->flip;
+> +
+> +	sky1_udphy_set_orientation(udphy);
+> +
+> +	/* usb rcsu reset is default deassert */
+> +	reset_control_assert(udphy->reset);
+> +	reset_control_assert(udphy->preset);
+> +
+> +	ret =3D sky1_udphy_clk_enable(udphy->apb_clk);
+> +	if (ret) {
+> +		dev_err(udphy->dev, "failed to enable APB clock\n");
+> +		return ret;
+> +	}
+> +
+> +	reset_control_deassert(udphy->preset);
+> +
+> +	sky1_udphy_write_mode_table(udphy);
+> +
+> +	reset_control_deassert(udphy->reset);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Should sky1_udphy_init() and sky1_udphy_reinit() wait for
+PHY_PMA_CMN_CTRL1_CMN_READY_BIT after deasserting udphy->reset?
+
+sky1_reset_deassert() only sleeps 50 to 100 us, which does not guarantee the
+PMA calibration timers have finished.  Only udphy_dp_phy_set_rate() calls
+sky1_udphy_wait_common_ready(), so USB3 callers like cdns3-plat.c can enter
+cdns_drd_init() and fail with -ENODEV before the PMA common block is ready.
+
+A PMA startup timeout in sky1_udphy_init() also goes undetected, leaving
+apb_clk enabled.  Polling sky1_udphy_wait_common_ready() in both functions
+(matching phy-cix-dp.c and phy-rockchip-typec.c) and unwinding with
+sky1_udphy_exit() on failure in sky1_udphy_init() avoids both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113906.5636=
+06-1-gary.yang@cixtech.com?part=3D2
