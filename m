@@ -1,45 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402624;
-	b=isuZZ4VTUfR4qNM87V85vXEGYtgPAaXERkCzmn0O5YVyFnAdrQMhNbYozV/EXl0fvSWN
-	 e12yhpwRASz9qcvGsOzsR3gMNyG6genGSmpy/aT1ioQQzIoN5IC1RwJoJDpLAyP/VDM9k
-	 VY6ucIW29rdb/qGTz70JwrByz0p4jaDXg0B8GpL8OFyqXIWuJg6Vv7EYMh57HuM6nrVgC
-	 7quhGxd8/BNT7eKaWyEIIpD1HsKQoziBhnmnoUJ1BPDA0bk4QOR3xQ5qHXEUibmVg9XTh
-	 w7V/Uwg0K4X6xzLFB8a6SxUTLxPXtTIQTnEwBskZinMyQbXXvGodIACYwIsusVSO1Jg==
+	t=1796402786;
+	b=R5uH+JIOl9C88FCjm+45vM3xxtmE2/yNz8vb30Y2FxXM/ksVIaMMoUaVxPztfITiUqxy
+	 oKLb2xm6HTDyGr/pahGotsyB6j0eT7VkT1NTZuvJ/HeMsJE2avA1n75gKGxbCjeO/xbl0
+	 Yf1xWPVWE5gzImGZieZzXYtA8Moq94EI86g0FI+lfiaoTF/2FkHvQPTinVeGTkww7z0Z5
+	 MHwa+HXhyPIbCfENPWWrCwOEqL513GGYmsqLMaAZquqwyocJl1QDCE2H2iYtgX9fDVveC
+	 05fbuQX4zTzg7XC8NLOkTmAQeUpjXwLVlU+pwIzAUSBN0NcXO2sMvPqsKdc3QWku1iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402624;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=VQCJkbDqO93ehuqisV9ES5b+0om4H0mY2/O82SgBi4Y=;
-	b=BtlRJvz9DSTegi0iv5yzXthk6dXyWxbavBJ96JaH8rYAmmDjp4sF1RnOUG2dA4PLlgDb
-	 wnIOeYrinH7rGsOXqQIbiMWElXOv8uRSifumMjczg6vfgQuW66Z4EJiaxAK0/ug7rQxQN
-	 Of22NqMb9nleGe40DCUEQFfU1kulbdQexcGX9tUFuLBmD6qPOtRNH8T65SVp5w4aQof66
-	 ma1sFSuyBAtv38iMcqnm/z5c0JB0/TfXuB/qitUf9z7lkN+L0BTwR7U3LKk2MXeLAm6EV
-	 jDfIoRGpw+FImw1Izwkk2bq0+GeANg5FLT2GDfkXk4HsrvkK3opLRhZarIknN+/ZcPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402786;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=YmoQmswqTZARNc6mWusSabw2PYstdBiB1OQNGmQIqLY=;
+	b=MmkQBnHi9JGOCE8DjBYMt6CwBbuKXumZ/Anhy4dr00cjact1RjbX7kotCWI7wEdiF06R
+	 MI5t/l4fNa88pJNsvs+1g43ybJePwht28sTHmFKMdNxZOW5v4AuwI0iFWs59fmsmJ4dCj
+	 3dmWpqyo6jonl1viunjljdlMdA5FpxIwJH6XWw0/UxDkgjyapcYVKgYjHN0QGMJcL4XY8
+	 dtkRUHF/QzpagRfASOaUwd26AnjWOyTvoKQN4knXOmhqr0G60CQ4pSgmXX3CS5Howy13P
+	 blU/x+++9iOJu5o84EL+RieKCPmhXxt8lM13yA8Szs9dJ2ys3Z4299OdsWnZVc33SDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWI6r3nt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=glCcfvbg;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3XhaqISA;
+	arc=none smtp.remote-ip=202.12.124.151
+Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F0E606A32F;
-	Fri,  4 Dec 2026 16:43:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47876606A32D
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 16:46:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47876606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWI6r3nt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B21F11F00934;
-	Fri,  4 Dec 2026 16:43:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796402623;
-	bh=VQCJkbDqO93ehuqisV9ES5b+0om4H0mY2/O82SgBi4Y=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=OWI6r3ntD7bF1q4cdoaGIJL7IFsjf9XEP5uBbdefvs5MWKgNv1uV8BWNXuuHKEp3p
-	 CvZqAgri5rIkWDrGtk5MAlwPqd53WS3rYDJkgo0W4xPkLywaVJ2BEmB9PuajFQ5zgx
-	 3wGJwzzopS+LAULYRDRBN0bIHgF7K97VCAKXFRQemBHQX8UTqHzaJW3MK7PuU351Wa
-	 O4DHdz8/6Q8dl8/srtwwC3pvDyZpDyqClnyjXwLC+rMl7cKTUSI8DwOeXR0lKEUxfW
-	 8b8y+m48E6DeeoGgI5B9dL/agWV3YBZ12l9ocY7ey0di+SOUdDgHHRjN2Lc0+17nkr
-	 owVDJhJtv1/Iw==
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=glCcfvbg;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3XhaqISA
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id 7960C1D000ED
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 11:46:24 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 11:46:24 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796402774;
+	 x=1796489174; bh=YmoQmswqTZARNc6mWusSabw2PYstdBiB1OQNGmQIqLY=; b=
+	glCcfvbgWK9pkZpfQGZmd8qBm0K0WiGtwlYnvsnI2ruTCZdONJI+9WECepJGviEh
+	XpBW26B6pYqMxqw+U1sSz1acOPM90+EaJ0IT49RCLNLg71eroW4dfRacpjXVI4dj
+	EFesARel025yvmMVsLxOZUIufPEtp9zzHAn18l9ns4QoXs7BacCCji3ixJa48SEY
+	qpRT5OuA/wYn96N37NwEZ9Lugp2HgpGsrlqDVfAW2L/WWqT7WRdX1zd/VmZ60KsU
+	M2XUXEdP3ycgmZ6B2/kVYekTe7ZSScXv5stqHDa/gHjG4Nz3KiIpDSW7DstIV5LU
+	Q00WYRKEgVjS55hRMINSbQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796402774; x=
+	1796489174; bh=YmoQmswqTZARNc6mWusSabw2PYstdBiB1OQNGmQIqLY=; b=3
+	XhaqISAhhOa5+Zbe0/pQujm+DuBacuwsfies3HmjKeGg2gydgjAizppBNUcS77SN
+	MwvRhVV7GvnuhJMpMcGMh3/cvFNh5ZDfI9HSDuy4nNEj21g/J3AcEGkfzXAXUThJ
+	uWAltdMCysPzlgIwuuQL1O740qs963ruQ1MbjKD53zGfsc7OLh6chZdzeXpKARaR
+	vwMxYywotswpAX6Oj2IeqNBzTpkdkoRQ4of6AfbFX/4ii013mNqrJQ7cIOKeXwu0
+	ZSWgPJLJkOSpZlOP7vVnYG/7HXuacbQePOf2vzEbi+HefvD/MKTdZSHVkTIFsasV
+	my3AVg8BnGjZgGnNU6q/A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796402774; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:kDAcUookA+SWuzZDdfCLaq1De/EpB7yCzumQ3HR/OU+fR+x
+	zKiMidcd6Yup8SN10RyXG+eXU9HQb3XvpPw8OZZlMuWtDEqmtzV7X6CI7Nm3BSNL
+	+Zf9Y5vwygQUAtjoqU1dQrGiT0jQEWwZYz8+3LZ06dNQ/8HFU78nn0iNYuVmKdcU
+	Xa19jU+bBDA+jnaESawfzOhVw1Ll0pR72D7nxrGCReHRRblBKz0gL0NcceD417dQ
+	wMcJPnpv1NT2GoD6nI1wwdBkGudH+gthAOZkheGOgFBLn5Psx030wMQ1VxcHC2Vo
+	eq6yBUCZg7JyDVtM9BETLxY2+c3DVtYqzRj5rbA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:IqxMVMmlGCbhyK5fjvZM3AhXTKQHnbctSuUbdUwr9R0=:MIYNDC4l80rJS75nM9d/UB/3nh7kly8ql95mNmn3oao=;
+X-ME-Sender: <xms:UO4Sa01IF3IQYWYR3l8sYiymLPeQ8Ca1RZBhIMUmAdwGdNgZ9qCZAg>
+    <xme:UO4Sa57Kacc1SKA6W825nNyX35Tw1mWO0TO3UuQaQaLk1z-8RZZL-uwUhD2th7U-b
+    -6zqSVdCxiNGSD9Cr-UJMgCTdYdPoCBEoHgRkSXzdWfuGeOOSPMQOc7>
+X-ME-Proxy-Cause: dmFkZTGqJZ8H/l4w2xjGoub6aQlcGTkhj/cxi0KriJlJBGkRY58DtMbl1giFlhRS14EeJZ
+    vD0VTUIiYM5At7JltHjzCwO+vqdN/VGRV+qDnhEuMuJ9O7drQYCDk/kDMdybe058n1XTb6
+    VXn/yThkeLNKNiyzdmIquKQC1oaz+0bZUHP9XgCONloS4+MrACWzVe2o23SGp09mhNwmQl
+    Qfu1c68Q+CPx/o+KgozHL1UzaNW6+ySdwj8wafI+N+hdeHhB4o3WlhTyHmbhK6U6fZ7CRo
+    +hPiqQoGID9O10kzS7RzvU06dKu4NdbatNFrJB4WOkWCuaiuOBqxLuxsiduiFbqiWxZ2ou
+    cUbKDfEAJ9xirIrcWEDTJWmjNNer3rOfVlXug8RgLZV58LJ7O/erIZIk9fwshy0qTxomZx
+    7uWHZ1pHQ3DyoZk9UXc2v2wAOXRXLazj6LIC3glUbO4O981YbdTMdwLRgfX5FyDIYTDlm5
+    Cu5OBkk9lutKuqf1ifvfz5tveQw1/JRWDjZgTet5c8oVRfgUPKjGZ7O7LjTQRtciUUtZtf
+    wCYbjNureFwWt76keGV/O6fqpZwRL2709qqrLd6rFrxet2gLV8Da//N3EumombndgYbOhL
+    fabAvU9Hi3/wGVJidMkvk30lOCHQROt9JXFz24TBsolRl3J2YqyRFvE6ACiw
+X-ME-Proxy: <xmx:Uu4Sa4YJOrsjNTuYXjzUAQfCByyy98gDqVuixnDh1CSjXLfYa8oOaw>
+    <xmx:Uu4Sa8IN9XTEAT_NuZbsfvZO00N8OulhNQ_FabcNPQpKFmzo8Z0chQ>
+    <xmx:Uu4SaxpHKizqWJQJofKMeVg73SCA9-lVHBcndhR1CwDlJ2X94dB8Kg>
+    <xmx:Uu4Sa1A59EMEbq5A3LCK4RODnmsqF14rwMuShyieNgZIpl8lMTWmjQ>
+    <xmx:Vu4Sa-gdHsdsSJUGE_U0VipJK-AYcq_a_jHLl2p3oZa9pUe1ygOVyQnN>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 1362932A0099; Fri,  4 Dec 2026 11:46:08 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -49,61 +115,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: ASOO244DLyLR
+Date: Fri, 04 Dec 2026 17:45:47 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Harry Bit" <idleassetsd@gmail.com>
+Cc: "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Will Deacon" <will@kernel.org>,
+ "Mark Rutland" <mark.rutland@arm.com>,
+ "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Alexandre Belloni" <alexandre.belloni@bootlin.com>,
+ "Linus Walleij" <linusw@kernel.org>, "Drew Fustini" <fustini@kernel.org>,
+ "Lorenzo Pieralisi" <lpieralisi@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
+ soc@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Tao Tang" <tangtao1634@phytium.com.cn>
+Message-Id: <ad074052-c482-4dab-9fa8-fcbec73de1a5@app.fastmail.com>
+In-Reply-To: <20261204155938.29156-1-idleassetsd@gmail.com>
+References: <20261204005905.29740-1-idleassetsd@gmail.com>
+ <0791f7d3-67d7-4146-8f05-b70a7ece1a7f@app.fastmail.com>
+ <20261204155938.29156-1-idleassetsd@gmail.com>
+Subject: Re: [PATCH v3 0/9] arm64: phytium: add minimal PE2204 SoC and Phytium Pi V2.1
+ support
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/2] spi: airoha: add support for AN7589
-From: Mark Brown <broonie@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Ray Liu <ray.liu@airoha.com>, 
- Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Christian Marangi <ansuelsmth@gmail.com>, devicetree@vger.kernel.org, 
- lei.dong@airoha.com, Linqi.zhang@airoha.com, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-spi@vger.kernel.org, Rajeev.kumar@airoha.com, upstream@airoha.com, 
- Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
-In-Reply-To: <20261202180735.3591430-3-john@phrozen.org>
-References: <20261202180735.3591430-1-john@phrozen.org>
- <20261202180735.3591430-3-john@phrozen.org>
-Date: Fri, 04 Dec 2026 16:43:38 +0000
-Message-Id: <179640261817.164407.8883851733002358066.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=937; i=broonie@kernel.org;
- h=from:subject:message-id; bh=okdR1RKeTx5ECXN+uqVq1Tz5MSIXMUzB16zW0TMlWDk=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKF3u6K2iUhJpr7PvVX9Kag8/Fbb1e22ijOuqx47tqGm
- PX5O7dJd5SyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiRpaMDJfYrjlPW263P+SH
- NX+jSV9Hm0W54F7G5LU/krj33lLV4GX4H3B9fuCr3JAJKbyyLKuXW3iY3lTPSp7AFxbKJ5Auxza
- FFwA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-> The AN7589 NFI takes a 36 bit DMA address: the upper 4 bits go into a
-> second register at 0x88. Add match data with the width of the DMA
-> address, use it for the DMA mask and write the upper register only on
-> the AN7589, so the EN7581 and EN7523 never touch an offset they do not
-> document.
+On Fri, Dec 4, 2026, at 16:59, Harry Bit wrote:
+>
+> On Fri, 04 Dec 2026 14:09:29 +0100, Arnd Bergmann wrote:
+>> Can you tell us a bit about yourself, what your interest in this
+>> platform is and what you plan to do for the remaining device drivers?
+>
+> I am an independent developer working on hardware tools, embedded Linux,
+> and application software. My GitHub account is:
+> https://github.com/LHX369963
+>
+> My email address was previously kept private on GitHub (and some older
+> repositories were committed under a different address), which is why my
+> name and email did not show up in web searches. My public repositories
+> include STM32 firmware and PCB design (custom-psu-firmware), Linux
+> USBTMC lab instrument CLIs (such as sds824-cli), PCB review tooling, and
+> application software (BIT101-dev/BIT101-iOS).
+>
+> I am expanding into upstream Linux kernel development. I started working
+> with the Phytium Pi V2.1 (PE2204) for a performance-oriented embedded
+> development competition, forward-ported the vendor BSP to mainline Linux
+> (v7.4-rc5), and test directly on my own V2.1 board with serial console
+> and cold power-cycle boots. I also recently had my first upstream kernel
+> fix applied to broonie/sound.git for-7.5 (commit e09a197917f5, "ASoC:
+> es8316: fix MCLK_DIV clearing and 20dB mic boost routing").
 
-> @@ -1073,6 +1106,7 @@ static int airoha_snand_probe(struct platform_device *pdev)
->  
->  	as_ctrl = spi_controller_get_devdata(ctrl);
->  	as_ctrl->dev = dev;
-> +	as_ctrl->data = device_get_match_data(dev);
+Ok, thanks for the background! I'm mainly checking since this does
+have legal consequences if you use a 'Signed-off-by' on a significant
+contribution but end up being untraceable in case there are legal
+concerns about your work later. While we can take patches from
+developers with established pseudonyms, the DCO doesn't work if
+use an untraceable alias.
 
-We should really check this...
+> I intend to keep maintaining this platform long-term and submit the
+> remaining device support incrementally by subsystem:
+> 1. Minimal bootable SoC and board support (this v3 series)
+> 2. Core platform infrastructure (pinctrl, GPIO, reset, I2C/MIO)
+> 3. Storage and connectivity (MMC/SDIO, Ethernet/MACB, USB)
+> 4. Audio, display, and multimedia drivers once cleaned up to upstream
+>    standards
 
-> @@ -1114,7 +1148,8 @@ static int airoha_snand_probe(struct platform_device *pdev)
->  		}
->  	}
->  
-> -	err = dma_set_mask(as_ctrl->dev, DMA_BIT_MASK(32));
-> +	err = dma_set_mask(as_ctrl->dev,
-> +			   DMA_BIT_MASK(as_ctrl->data->dma_addr_bits));
->  	if (err)
->  		return err;
->  
+Good, I agree that this is the right order to do these in.
 
-...because we deference it unconditionally here.
+>> Are you coordinating this with the maintainers of the
+>> https://gitee.com/phytium_embedded/phytium-linux-kernel tree?
+>
+> Not yet. This has been an independent community effort based on their
+> public GPL-2.0 tree (linux-6.6 branch). I would be glad to reach out to
+> the Phytium kernel maintainers and CC them on future series if that
+> helps coordinate upstreaming.
 
--- 
-Mark Brown <broonie@kernel.org>
+Yes, that is probably a good idea. I see that they have been contributing
+to the kernel in various places, but those patches seem to be mainly
+for the server chips and I don't know what their plans are for embedded.
+
+     Arnd
