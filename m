@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387738;
-	b=37I7O5vhLdPAm3tofTfCj6NPzfMX9xWX4Iy8gsX9LDveH8DX6KkbPU7wBE/aXwlQTw1g
-	 2QZEb2PkRuSnM24+N7pneCmzdf/y1L4SImkeiA0s4wVqCwbyez2CqQmg01ev5ytG4D7O5
-	 giEo9YHdVCBWPApfyb6xfYmlcojSaRg9+7NvfNB6ODIyf4mxhpuRvAy1xIuKlVu4FPJ2L
-	 7+haFGZws98hNl9/1UueIdvbKJZs/FtNTxMtP+qkqRWZkrm3BoqKeDZ3XQXIcXFKqPQMo
-	 m35wZao/OZ8BPZTDzG+zyHZFdr5sDm4eBIwzivoGIyJNYqh3a8Z0WUnQ7F7M2CKQcfQ==
+	t=1796387743;
+	b=QYNAT7DdIcbiAPtfDziT+bwK6E+Pq8a6Qy2o8OKaEEnlt1shwrSjcX8/fFnGCBo4cjkw
+	 LIyQSCd8jLDgVH18m8AFJ1EDNxe32GjU/MpTB30clzDgHiqh+w87ieE6QVjvnGa3LZZZy
+	 UPEa86viiZ2a90F6nn7TPr5bl2+3angpcrsJ8oTMJSgz8TS139BMJEkuLO3TAgrZcmA2P
+	 FAF+tW63aEvsIGzT1c2BmBvNzlLpFou2nnTkENPSlpZkg63sgTW1qOUyz3NfoJ70xi9+V
+	 5tuvmB2OPDU59d57QPJB3299X3mtXKy8SBjyzRolNxMZITlRWDk0N18+/VXdy4riR6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387738;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=RV5WbfPB7egWLG8gHWwgYew773o+i5SP5npixlR/TX4=;
-	b=tu5OtWP1FKfeLcaJDopiVhVxtMJncEi7ifBSQ6QUvStYgLpFuslgmRM0mEQrh8XqG5TV
-	 G6ynTlqYn2Gyfa5il/zg1qx8xZZkOHprQ8VJzwxLjrQxpb/j8FVtgw2OaaF+T0XwF3s+z
-	 02C7JLJg82sAcElbPDSf9/CI4KVDFgMk4sY43dJLKMr/xgGI9ze0CiaYuqOF16/67LBw8
-	 00D5pPD59GlyyfzWXNmV//5E7vuTc0Hv770KykBLLLhyCFHP5O+08M2SNGN2cNjRLbH4I
-	 brjO3AR5LFX+mQcDkMxkl0AR2tY86a0mw39ytsaGZevd1uAGnefLhdwJtWzFSjgEX3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387743;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=6AhtMD0uYsoalxn2z7FeXVpH9satWCs9CDlfy2KNX9k=;
+	b=Jxrrg7YJV/4Kjd+6TzfPyK+PigqzXob89RsZm5uLFCCOzgn7JHNOEgjYDld03qAkBK55
+	 O5Bl+qzeEKxMayEioGguTmn/rqRo7BHvUpAR5jK1C4om6e8mY5aqQ0oFbU/3uxin5x7E5
+	 CkYK+64sZm7H3NlS6nnoqpsEqL4WfUltJ0UYFdQoKrsgFtGA0uwHzE135jFUce+fmFXat
+	 4lITI8+1XB47mQJtmewD12KLu/6f0BnuSANzP8yFJ5OTPAkKXJdZ5pu0HAqg+tasjxWjs
+	 rb3zIfLNi1Ufz16d6zLNnvfVRxdeNqaGN+uLjd25MJ8OB4Cmc5GUsoFcuEHStAChKxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dA17qlsF;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlwenoNY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E54D606A32F
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 12:35:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E54D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCDC8606A32C;
+	Fri,  4 Dec 2026 12:35:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dA17qlsF
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 824614E417AE;
-	Fri,  4 Dec 2026 12:35:36 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 54974603C4;
-	Fri,  4 Dec 2026 12:35:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0413B11EA16A7;
-	Fri, 04 Dec 2026 13:35:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796387735; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=RV5WbfPB7egWLG8gHWwgYew773o+i5SP5npixlR/TX4=;
-	b=dA17qlsFSA+6IzDlbc4SI796AFce3kyujxMa00ZaLWlPVRVtHigaM7OWJPcABvEQ3NmhCH
-	NVYvzmim5z8kFssJaEfe7u90AY54N1O1auQ+B4Rt/oa/0N080WhZEdTK23bjJ9rwT7wL5T
-	A0NaqXQ6QRz3nkbZHaDe86FPmXm3G5mi5fVcI7a+cNczAN3jlfors+rp/ALf/PApImeHvC
-	tvFArlBQ848QilhBQlLuWZWAEqrRh8pQzl6XakbIoMeL9s2i6hPAWT64AXz+uPGm/mj2nL
-	hAZYRT2Vr2G1k2WqdPlOdSyupWRGRwO7CxlBxf8bA75JkrbsWmWg97PIBP6qug==
-Message-ID: <e2b7cae4-92e9-466b-984e-b7331e420e13@bootlin.com>
-Date: Fri, 4 Dec 2026 13:35:18 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlwenoNY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 575291F00897;
+	Fri,  4 Dec 2026 12:35:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796387743;
+	bh=6AhtMD0uYsoalxn2z7FeXVpH9satWCs9CDlfy2KNX9k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PlwenoNYQLLrTJWgXRG4on0QMxnMc3uThKXJ9ZwZvrSRz1FQUad+h3phXCrR1dopK
+	 vNOdVl82td2b8DcJgncEKNA934SlZUn5n8FN85Fmtf8kuenN2JK1qTyTBcOnERF6Eh
+	 GXpUq2LA2z8jayXUc2oLAnAj/tC4brAgvePFvlJ6si8fgGTJjvf0Eo5BbYJXQUUmec
+	 S2LyPALWxsAbRzPEsjVp/kCO1GW/rs5jP21B++15QuKtNP8rBoLgY2vEae6Pi/CvsB
+	 ChKJ3ln10Syy26lWR0bwExPCC/AkufV4SlBuVk3s9rchMKh2nNHXe0jELPOUNSUxA/
+	 mx5QnYUxTa9Iw==
+Message-ID: <sashiko-outbox-249813@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/4] dt-bindings: leds: Add synology disk led
+ controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Markus Probst" <markus.probst@posteo.de>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261204-synology_disk_leds-v2-1-12815785ff8b@posteo.de>
+References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
+ <20261204-synology_disk_leds-v2-1-12815785ff8b@posteo.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 12:35:43 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,72 +60,98 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 2/2] net: stmmac: dwmac-socfpga: route the
- auxiliary snapshot trigger from the FPGA
-To: James Clark <jjc@jclark.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Richard Cochran <richardcochran@gmail.com>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-References: <cover.1796106489.git.jjc@jclark.com>
- <c0bc9280fa492b03753d6eea686fe387e4373df5.1796106489.git.jjc@jclark.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <c0bc9280fa492b03753d6eea686fe387e4373df5.1796106489.git.jjc@jclark.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi James,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: leds: disk-[0-9]+ pattern conflicts with
+  multicolor schema
+- [Low] dt-bindings: leds: sub-LED schema redefines color instead of
+  common.yaml
+- [Low] dt-bindings: leds: compatible string synology,disk-leds is
+  overly generic
+--
 
-On 12/1/26 09:29, James Clark wrote:
-> On Agilex 5, an external timestamp trigger driven by the FPGA design
-> never reaches the EMAC.
-> 
-> The EMAC's trigger input takes its signal from an HPS pin unless the
-> ppstrig_sel bit (bit 4) of the EMAC's tsn register in the System
-> Manager selects the FPGA fabric. Nothing in the kernel sets that bit.
-> 
-> Set the bit when the device tree has altr,f2h-ptp-aux-trig, and clear
-> it otherwise. It has to be written while the EMAC is in reset, which is
-> where the PHY mode is written to the same register.
-> 
-> Tested on a Terasic DE25-Nano, with a separate series that makes
-> external timestamps work on XGMAC: with the property, external
-> timestamp channel 1 reports one event per pulse from a header pin.
-> 
-> Signed-off-by: James Clark <jjc@jclark.com>
+commit 8267366bd846e6cdfc61f3502ed024437f23e40c
+Author: Markus Probst <markus.probst@posteo.de>
 
-[...]
+dt-bindings: leds: Add synology disk led controller
 
-> @@ -481,6 +487,16 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
->  		ctrl &= ~SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK;
->  	}
->  
-> +	/* Take the trigger of auxiliary snapshot 1 from the FPGA fabric, or
-> +	 * from the HPS I/O pin multiplexer
-> +	 */
-> +	if (dwmac->ops->has_ppstrig_sel) {
-> +		if (dwmac->f2h_ptp_aux_trig)
-> +			ctrl |= SYSMGR_AGILEX5_TSN_PPSTRIG_SEL;
-> +		else
-> +			ctrl &= ~SYSMGR_AGILEX5_TSN_PPSTRIG_SEL;
-> +	}
+This commit adds a Devicetree binding schema for the Synology ATmega1608
+I2C disk LED controller.
+
+> diff --git a/Documentation/devicetree/bindings/leds/synology,disk-leds.ya=
+ml b/Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
+> new file mode 100644
+> index 0000000000000..2c2e1e35c265b
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
+> @@ -0,0 +1,151 @@
+
+[ ... ]
+
+> +properties:
+> +  compatible:
+> +    const: synology,disk-leds
+
+[Severity: Low]
+Is synology,disk-leds too generic for a compatible string?
+
+Other Synology models already use different disk LED hardware, so an
+unqualified compatible risks ABI collisions across hardware generations
+or ATmega1608 firmware variants.  Should this identify a specific model
+or controller implementation (like cznic,turris-omnia-leds)?
+
 > +
+> +  reg:
+> +    maxItems: 1
+> +
+> +patternProperties:
+> +  "^disk-[0-9]+$":
+> +    type: object
+> +    $ref: leds-class-multicolor.yaml#
+> +    unevaluatedProperties: false
 
-Do you know if this is "gen 10" specific, or just for the AgileX5 series?
+[Severity: Medium]
+Does the "^disk-[0-9]+$" node name pattern conflict with
+leds-class-multicolor.yaml#?
 
-Because if it's only agilex5, then you shoud create a .set_phy_mode()
-specific to agileX5 that could call the gen_10 one, then do this pps
-trigger config.
+leds-class-multicolor.yaml# requires $nodename to match
+"^multi-led(@[0-9a-f]|-[0-9]+)?$".  Because the two patterns are
+disjoint and the controller sets additionalProperties: false, make
+dt_binding_check fails on the examples and no DTS node can validate.
 
-Maxime
+Renaming the pattern and example nodes to match "^multi-led-[0-9]+$"
+would satisfy the multicolor schema, since function and
+function-enumerator already identify the disk slot.
 
+[ ... ]
+
+> +    patternProperties:
+> +      "^led@[0-9a-f]+$":
+> +        type: object
+> +        additionalProperties: false
+> +
+> +        properties:
+> +          reg:
+> +            description: Index of the LED.
+> +            minimum: 0
+> +            maximum: 23
+> +
+> +          color:
+> +            description: Color of the LED.
+> +            $ref: /schemas/types.yaml#/definitions/uint32
+> +            minimum: 0
+> +            maximum: 14
+
+[Severity: Low]
+Can "^led@[0-9a-f]+$" reference common.yaml# with unevaluatedProperties:
+false instead of redefining color inline?
+
+Hardcoding color with maximum: 14 duplicates common.yaml and will drift
+when new LED_COLOR_ID_* values are added.  Setting additionalProperties:
+false also prevents boards from specifying standard multicolor sub-LED
+properties from common.yaml such as default-intensity.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-synology_d=
+isk_leds-v2-0-12815785ff8b@posteo.de?part=3D1
