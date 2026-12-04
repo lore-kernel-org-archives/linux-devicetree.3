@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796383461;
-	b=DrcWX2yV+bZ+hTZTESXoL6nlR0/OLIrK/XIfpMrnE0u0DosvGFMz/GkJEOdHFjEEFWax
-	 NWepApMclEYNTLT32TbzhxnCu8diAZVVij5dTiM7B1JluRu2daqOY3EX6b10PPHWrlC37
-	 nhyeFZQPTignLhL8hO7ubKo6AmsFs9RX1LYFtxQ6otLjdotd5LxeFXFWW5CySdJxsD9eQ
-	 UonvCpjyKTeOgssRQusjhDJJy71etaAF2R4mIyk23OwJ1jT12J6igHn8Bwdu99NC51ZIS
-	 0uyRag5Ky358dxrOKXYNLecZTWkCFv/fyE952auMtcZtQo41YmMSZmwjJzAfN6/RQ5w==
+	t=1796383477;
+	b=io9APQAuzL5AxijthltbASJnRdnaIn8zALRkVoQlhomYVXu1sAaVO5bwNMIOj9CKq3TI
+	 tzjFgMEvw7rzKdXS0cs+8kJD4bxZfVIENRBdDOZthz1dWMRf+QK5EQ3QXVwBrgH28L8X5
+	 ZG+LKotIl66SYwCwHl+gc81DLGlkrNzIkD2ExhrOamvDvxwu7yhYNAmC2k7aQO3GcY3V6
+	 YTH+fF0Ojmtx4hE2nHp6sPegKeBcENzT7yy/vTUgC/+kZDyRj/6Abfn4X6cTbLdxfjMEK
+	 83JIt4D+F2hW/bi4L30jho/LZTRfIJfrskCxkYUEmr4eplTxjFD0MVMzxhOKjzXu1+g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383477;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=;
-	b=hdBea05SmZvBYUyb8ycp9P0hH6X5dOyVwCc7CNT6G6QrzIklMbW9p8c4tuEvx8kvWVP4
-	 VU5RpBdLvNPWejqbsj0uDiRkU0KvxydWg2uJ6kKVZ3OPSBxIKb8mlJ7ZvtuPIZMNEBCeU
-	 ccNNnbJnxdMGpo0kdtEdZMK00ghsF5QTWmR0o3MBba53iYacXpWJmlI90dsX2oLlmugja
-	 Hy7OspilOSeJ9ArheLhjKm/+5ah1H8TvqftoXZhfMGaPs9ydSEUWZ3TRgU90C+lZ+DNMc
-	 3Ul5bgYrKYDBUnJ89K/fZ9KhebclRvpxHBsPwbU3vEUYIzp2q7hdbbTSe5f/bPUfjCQ==
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=mwS3thYGKssgL5we9uBO2sKZxyY0spYH+o44N6bpItU=;
+	b=SCz5jM8ABd5gvx3U16QpmxjpL7YX9r+11ep/1Id5P+MHlm/PkTBiVeoDXLwcAR7120Kb
+	 Fv4OUIimNJF0X6j3LsmzTWCMrA1v3Atkb+vefsj3fYUwFgK7g03FKYH4yzDpum1emgyhl
+	 4a+XokapMAkTnp+yQHQLVHJcJiZ6yksSzf0YTrSABjuoSPOT+xLLZ9VW7WpsGhekwtfzx
+	 HzBwdik29Gpcgt1WSpL2l5xXYy/vOS3ldghdtuxPPkpkCvHhWjBpj0/99UGBt06kH7INW
+	 O4FlmRTLZn58bsAo9uzJLdPSg6qFShisM22whmrCZfn6ZtDz51+xLn5WfjuL8c0v8Cg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=FWd7D8la;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=RfXM7xzK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E494606A32C
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 11:24:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E494606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E669606A33C
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 11:24:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E669606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=FWd7D8la
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cdece95eca4so422021a12.1
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 03:24:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796383460; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=RfXM7xzK
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c516a574bffso143731966b.3
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 03:24:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796383475; cv=none;
         d=google.com; s=arc-20260327;
-        b=nm6ynQvIDU2XvCUEyYlblezNXmPXT1h4odUAPIxGk40a1vGRj3T93GRof8fpFGfE6p
-         F7XQcwnx/dNhI7zfZBSX+d11h9Dtd+O1ff0FE+9LhV8mMKJVtSpLmQti32/Pq9icnNW6
-         Wb/e4f9c0aOHD5KYw0dZ3GL5vrrAHkZb4LHkCVGK8ZzaKhs8ejbIe+MX2d5VvdH3qsDy
-         LU/YOnytxuK6UhWwKfPKXz9snq6pCv8GikPK2gQF2T+BxAwMAoUMD79ug/Eoyyt4QRar
-         q/O7V66zDz1GBauUJu7+2bEdAzkRnF79k+kHXIO7kcvCv4Akyw+mQg+Co/qXptO0Juqf
-         Wh1A==
+        b=Xxh1TLOS3zmVTy/3PndtIlsr+doyTQXBVNfduZ+/CSpmEUge1zqlAGqcnDSSAhzNRw
+         PqQ6BB1ShDbXr3xdQUpSVGI4qSSdezIiRJE7kMZb2TqFqU8T3TwrJjjhhB8aesRvplVa
+         X7GUi2N0J0NibwNqPbgHEcQn8w1tb6QEQUtYta+j2HZURdC3pze9eaAV9jjNm8r6rplo
+         oN8A9cNez7Qrl+wSgWAo5kUyNX3J3RJqYpam623/AiI0PGv00DvrYwsZm99AAnswM+jS
+         isZ1QTXuKlYaZsd27OLuG5eo+dwGMvq//wBWjFnELt8zZAQ8PNt3/+ttYJi5HwgFIlFs
+         nurA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=;
-        fh=GgusdzCOQeLxIlCzw073WKw1kBRntIeIirFSzqu8XGI=;
-        b=TXrH37hm8EsEF9Sa9TGD/zpJiDXUEfJtLV2VbUfM0JDbZVbfyY2MfBDTCue2ssZ7kf
-         b+XTJWeE1AqGCFxCtxvsBEbxiG/NzedAxIPx452hU7EIux5r+9lUJhgLwXe9nNbQWPwu
-         z/h3BGASnKVXLmIMb1BtmbWDk8ZwozgjBm1p4/qxnr5hx9kc178+Vj3OabxlbiFF9YRX
-         YxBVLZlSMmxj89Esk6MZ7Ii8/TD9gUcr+m1MaPN2J4U3ZcY/SvQ3hQ+XFj50awmG7fnb
-         q8Lp1egiEXU3/tbPiCqDD6Ros1nD+CefYJcepLPDFykhQsjjx8MDzXfsfM7OaDh+88Cy
-         mcTg==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=mwS3thYGKssgL5we9uBO2sKZxyY0spYH+o44N6bpItU=;
+        fh=brvO/pMx4y0DLVvADNHg4EkWLjcFtV3tiKAZTxgSZCM=;
+        b=pawTEoN2/Dn97uxLa3iVdg7MDbTS+da+oha9ZIWBJ3rDshDH0N+3qVzCe6p42F8Oyj
+         rKFVPzIdeIZ4BuGNNK4Gp5elFW8rne84Z+4s6p5mBLz6fuRh5SvM73v+SXPgXgXmPXCX
+         8oz/5dGjH5MyaYzPpcRGSr0hdG7kqCzvffM50IdB7hAgvAHr9sR9FLQtIdbpQYB8+PCT
+         vhHzsacd18nmSSV/Jyyke2yjEmQr2hX/eE3yWZpNQj/FKJYQxjTiV/FyxTXvcrXXxkZH
+         hqgQamHgN3B9c/lFpSP4ZL4OVU3KaeB3MfWH+UC6L1Vt8/Pqg8D0uJYC5aji07pWXwcB
+         lo+w==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796383460; x=1796988260; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=;
-        b=FWd7D8la0j3aVfVei4owRC/eU+M9AjxnRTG0u2/LIYomVvEqmPEphNL3BQp5snrTMf
-         Lwv/D0/ci1LNbgEDyx7tFnpleWePDLW45opa4IoCeHFLOIXQa5rB8v2Emp4WlkgBc17q
-         DxFNLHpERnhJqOZdhPPZXdO2abOHYBedrFxro12O581kS0tLs3YaaVpaD/6kRRW/StJY
-         9Rvl91LQj94AXt/TD+ssqkCoSN34GilXhGcVpXaAQHUkzwFOXEEvelKE57QHfI6Jqulz
-         pUDh/ybF2XEmdC3PJIaegUL8Q+rLBEv2UVHYCnOICdwVsCZRe4W1H9vz8oPqsKbigtlK
-         Cc0w==
+        d=flipper.net; s=google; t=1796383475; x=1796988275; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mwS3thYGKssgL5we9uBO2sKZxyY0spYH+o44N6bpItU=;
+        b=RfXM7xzKf7R2kS7MtXZ7r3XndxG/iGCbklMmmuQdeZy6DCk8f7z2Ze3fPo2rMJm1Ww
+         jEmxUS9aBNLKt2MA0sCj563On8jkGkYGoUAF+f8i7kRhtOsOrbAeakbEON8Uj1jtddWr
+         kVwJLdRs5okIHrQS07SB8e9v7EBfbLPrUel7vLu1tQELkyWmG+TK8bo5+zmUEInTLokA
+         ESTT2NCbfRhyFItQH7CX3rK89aIwToKdvLGpjW3oazxXZB/VyGdOprOW6vQcIIBRZpNT
+         Oea/XwR72rD6r067pYZLF35O3TnKVNvcNNQJR4Am5DgDk0jPYExnLSOtDwlfMB7ndCsA
+         mvzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383460; x=1796988260;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=;
-        b=RjIFxEsv3f/1RvaMKlq73ZqJbT+sZBQ9vhRBVNcMm9KXHDmLTBeUFlTbTTrWv4pmyu
-         Osp2vQjpHbNd7k2UMqoQd7Sm+ZPIZXz36p90rqygEO7HE4Bo46rai1X15AKrJ1o+uld9
-         SaqD2sVjQouKVxoC51GLtz87jt44h+wBI3XZrUink2LvqrGBfErh+p2yrJ9s7aDfL6u+
-         vu7I00LAwL9LYmYPcTkIvk+lwO5P2xoQEMD0yUzMU6d9jZuoLOfLG7YFrs0XU3CL4Zfk
-         AlW3f7A722FRKZwBn6vObb0D6auckSraVJrhzHpCYB+3CC6SB1uCxRQM9NkMh05heYbp
-         LnKQ==
-X-Forwarded-Encrypted: i=1; AL+hErFpGGJvywDK1Ei+iTB20ll/t7fe7BUmzvequ3jjnJakZgElsHnqRH4qaBKkdYcQoV2Bdb7kNr7DDDYp@vger.kernel.org
-X-Gm-Message-State: APuU4Z/coBhqJj57b5AO2qcGhfPuj+RmCFOr/P1T9zHWAuXiw2VBmkc8
-	rtI2OS5zs3ezvz3bLwgJWxZjIOio55SRNv/zK7ZBg6i+Sy+jj55Z+QIFMQghsrGW3mHbzXbXBh6
-	AfGeC7hvCkSHtU7ynt8Wo5LIqWNHzimg2TmJ2YG9yng==
-X-Gm-Gg: AZFdTZepy/LWQPgF0n6sC5cH5PkO3I+0PxoYtBcf29GsbT1oBPUskCnOqCwNS3kZRSA
-	Of15Zq6utych205rzoE74H2G7JBCKlCBDqfO9KeSLlL6czCvA4zc5IgSHzJFfRbIbknYp50sh08
-	5/tJaBr4YZ3A+q+hAyHsmt8k0JNyUNw7ozG9R6hmHUyvNBrtCzhKaYKELgSQIamjhGfybTQRXcC
-	8t+DU6J4owKCSZ3X2/FwmdNYEcFdAp7giN2Rm2vrSkM1oFhyD+SF8sgBFQoHI2R70SADKaT3Y8W
-	ZAL0dTtUI0SJooTZ42veqmJgpbiNRknqTs4wEtgckmvhyN1tbhUQFfwuZwO5L9JRKuQ1RkhwhgD
-	LtdrRktFFE1i3o0noUcxqAKSnXTFrwYPJbug=
-X-Received: by 2002:a05:6a21:6450:b0:3e2:7c10:d465 with SMTP id
- adf61e73a8af0-41562d15437mr1343002637.83.1796383460293; Fri, 04 Dec 2026
- 03:24:20 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796383475; x=1796988275;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mwS3thYGKssgL5we9uBO2sKZxyY0spYH+o44N6bpItU=;
+        b=MNxfvzM38GGuv8BrMdIJDO21vv9ISQaMqYQMWhNRZWksTJnDLgQCxy+gDr5Doe8qJn
+         4LpTOvqtpb3d1tgUgIzdapu0tcLKsz5ItgFgZ07duCqUYdUKiHcJgtOIEXk061bKQ4tw
+         qL2jwOLBDwdGn2/J+MIXxc3E2IIdKn0Ju0zz3Ie6AKSO+JXjVY8EvUQUICffw83eAEmr
+         tkVvxGu6WflBf2tjh+2RO2IJI+Xg6D/gXrnWVI5hgV0cn0M0SBJolDF3xkPbyJpNoRkk
+         wlZg2La54CAZ4uYufz8LdLA6rHy5avxThJOHPORQfgLCHBvC2KQocibPh6oYwcj/5+2r
+         odEA==
+X-Forwarded-Encrypted: i=1; AL+hErFgpy/zeECcPhVxYP6cahaTBFbKb6W72Cf/OvsPOOOgRJQ1GD6DZLghH3aml7d7GZkfmHzJ18njDja7@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ISSX0R0I8I5lHzVwwtKfbaITLgb67Sh4W6PHy4RAk/ZacIISF
+	pruhMJvSQG06TTRhXtwyyKFs0wIACcONcZEGfacAg80GVyWlbMsgVzfqL+NTNr6dP2UF/TrWiCw
+	hNmfFU6aLWHW74SlrWDMfnoXIL8OVi11X6oodTQ6IpA==
+X-Gm-Gg: AZFdTZd90L3UJA2VqmZ6jz3yIf4ky1DTPjA5u6LkzlCLwj3BGDAiGepy2p5l71lUGXX
+	WcPGPPKiHzDK91dX8FVOJUxqH6xsjoM/UFcjaWN71MHyyMfDtr3hZy9TyLAXpJ8zY0P4dHXCNrg
+	DiDQSInAtLW8rqJOCGPb+ZF6O+F9B7S/iolw4t3z18QG/NgSp0f6HLN7wV2uKaDYUawiNFT2cpV
+	CXQThp/okPOFyMKgH1HWXHpfGRttigwwEEvLVPEMzhWf8MlZNcejls9vLCNT+cQqKOis5CeQ8gS
+	C8gpCQ2pQMlBCegiPnb2IBDdjZYijLbwxSxBRaxYgriPqnJlY7h/aqn5p2IH44EftqRSQrRcr9I
+	spkr4OlKeTBRi3AVyHNSCnxVzDIyX9YPPKUmUTeDFFqmPesT2QTb9xpl6S8d0EgVGHL34
+X-Received: by 2002:a17:907:a88e:b0:c46:8913:d89d with SMTP id
+ a640c23a62f3a-c52621cb828mr104163466b.14.1796383474925; Fri, 04 Dec 2026
+ 03:24:34 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,57 +104,141 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com> <Vrdt09nZT2iMW5lPBHQhyQ@collabora.com>
-In-Reply-To: <Vrdt09nZT2iMW5lPBHQhyQ@collabora.com>
-From: Alexandre Mergnat <amergnat@baylibre.com>
-Date: Fri, 4 Dec 2026 12:24:00 +0100
-X-Gm-Features: Aa3M54plhO-uOHiiH5ok6LFHjCH7U9rZNsdaluBcJR5c-cHU6kcX79Mdpe-ri4w
-Message-ID: <CAFGrd9qc_oQzbhr+FeUABx4x=rK=9EZ7HFk=yrenH-WujUePsw@mail.gmail.com>
-Subject: Re: [PATCH 0/3] Add the MT8196 GPU temperature sensor
-To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Ulf Hansson <ulfh@kernel.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, 
-	Moudy Ho <moudy.ho@mediatek.com>, Jerome Brunet <jbrunet@baylibre.com>, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org
+References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>
+ <20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net> <20261204094552.62ffd53b@pumpkin>
+In-Reply-To: <20261204094552.62ffd53b@pumpkin>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Fri, 4 Dec 2026 15:24:24 +0400
+X-Gm-Features: Aa3M54rSU9mht6NKRyu_MMROgD-Wwj-sxm4Y2kYV8PS8KFg79gCP5D5996zIUtw
+Message-ID: <CAKTNdwEF6nYP5-TuzkMi2CP2eV5TXarZEnEW5SQ4Cc7u_p4ovQ@mail.gmail.com>
+Subject: Re: [PATCH v5 3/5] net: of_net: Derive MAC addresses from a unique
+ device ID
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiko Stuebner <heiko@sntech.de>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+	Russell King <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, 
+	Simon Horman <horms@kernel.org>, Ryan Leung <untilscour@protonmail.com>, 
+	Ricardo Pardini <ricardo@pardini.net>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tuesday, 1 December 2026 14:10:25 CET, Nicolas Frattaroli wrote:
-[...]
-> > On the test board, the value that the firmware
-> > reported stayed within one degree of the average of these sensors.
+Hi David,
+
+On Fri, Dec 4, 2026 at 1:45=E2=80=AFPM David Laight
+<david.laight.linux@gmail.com> wrote:
 >
-> Is any sensor compensation already done as part of the GPUEB firmware?
-> Usually hardware has some factory calibration fused into OTP registers,
-> though I don't know whether that's the case specifically for MT8196.
+> On Wed, 25 Nov 2026 23:36:40 +0400
+> Alexey Charkov <alchark@flipper.net> wrote:
+>
+> > Bootloaders on several platforms derive a stable MAC address from an
+> > identifier unique to the chip, such as a SoC serial number in OTP
+> > memory, so that boards without dedicated storage for an address still
+> > get a persistent one. They patch the result into the device tree they
+> > pass on, which leaves kernels started any other way, e.g. straight from
+> > the SPL in Falcon mode, with a random address changing on every boot.
+> >
+> > Derive the address in of_get_mac_address() instead, as the last resort
+> > after any stored one, from a "unique-id" NVMEM cell. Doing it here
+> > rather than in individual drivers lets any controller with a device tre=
+e
+> > node use it, including PCIe ones. Pick the derivation by the compatible
+> > of the referenced cell, as the algorithms differ between vendors, and
+> > index the addresses by the device's "ethernetN" alias, which is how the
+> > bootloaders assign them to interfaces.
+> >
+> > Start with Rockchip, whose bootloaders hash the CPU ID as a lowercase
+> > hex string with SHA-256 and XOR the index into the last octet. Follow
+> > U-Boot's rockchip_setup_macaddr() exactly, so that both yield the same
+> > addresses.
+> >
+> > Suggested-by: Andrew Lunn <andrew@lunn.ch>
+> > Signed-off-by: Alexey Charkov <alchark@flipper.net>
+> > ---
+> >  net/core/of_net.c | 105 ++++++++++++++++++++++++++++++++++++++++++++++=
+++++++--
+> >  1 file changed, 103 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/net/core/of_net.c b/net/core/of_net.c
+> > index 93ea425b9248..1f9858d2d444 100644
+> > --- a/net/core/of_net.c
+> > +++ b/net/core/of_net.c
+> > @@ -4,7 +4,9 @@
+> >   *
+> >   * Initially copied out of arch/powerpc/kernel/prom_parse.c
+> >   */
+> > +#include <crypto/sha2.h>
+> >  #include <linux/etherdevice.h>
+> > +#include <linux/hex.h>
+> >  #include <linux/kernel.h>
+> >  #include <linux/of_net.h>
+> >  #include <linux/of_platform.h>
+> > @@ -97,6 +99,99 @@ int of_get_mac_address_nvmem(struct device_node *np,=
+ u8 *addr)
+> >  }
+> >  EXPORT_SYMBOL(of_get_mac_address_nvmem);
+> >
+> > +#define ROCKCHIP_CPUID_LEN   16
+> > +
+> > +/*
+> > + * Rockchip bootloaders hash the CPU ID as a lowercase hex string with=
+ SHA-256
+> > + * and XOR the index into the last octet, see rockchip_setup_macaddr()=
+ in
+> > + * U-Boot's arch/arm/mach-rockchip/board.c.
+> > + */
+> > +static int of_mac_from_rockchip_cpuid(const u8 *id, size_t len, int in=
+dex,
+> > +                                   u8 *addr)
+> > +{
+> > +     char hex[ROCKCHIP_CPUID_LEN * 2];
+> > +     u8 digest[SHA256_DIGEST_SIZE];
+> > +
+> > +     if (len !=3D ROCKCHIP_CPUID_LEN || index > U8_MAX)
+> > +             return -EINVAL;
+> > +
+> > +     bin2hex(hex, id, ROCKCHIP_CPUID_LEN);
+> > +     sha256(hex, sizeof(hex), digest);
+>
+> If you are going to use sha256() (or pretty much and other hash
+> function for that matter) you might just as well hash the ascii string.
+> sha256() does seem a little excessive, jhash() would do even though it
+> only returns 32 bits.
+>
+> > +
+> > +     memcpy(addr, digest, ETH_ALEN);
+> > +     addr[0] &=3D 0xfe;        /* clear the multicast bit */
+> > +     addr[0] |=3D 0x02;        /* set the locally administered bit */
+> > +     addr[5] ^=3D index;
+>
+> That doesn't look that good to me.
+> Setting the 'locally administered' bit doesn't really help with uniquenes=
+s.
+> There certainly used to be plenty of physical ethernet cards that had
+> 'locally administered' MAC addresses burnt into their EEPROMs.
+>
+> It would be better to use the same OUI (first 24 bits) that Linux uses
+> for 'random' MAC addresses - just with a random number that is fixed
+> for the specific hardware.
+>
+> IIRC 'locally administered' addresses mostly exist for DecNet where the
+> MAC address was set by the local network administrator and was used to
+> allocate a 32bit value that identified the machine (cf an IP address).
 
-The efuse holds calibration data for the GPU sensors: lvts_thermal.c
-documents the GPU bytes, and the ChromeOS LVTS driver reads them. On
-the test board, the calibration registers of the GPU LVTS controller
-are already set with no Linux LVTS driver loaded, and the value that
-the GPUEB reports stays within one degree of the average of the two
-GPU sensors, converted with the efuse reference temperature. Which
-firmware programs that calibration, and whether the GPUEB applies more
-on top, is not documented in what I have.
+I'm following the existing derivation used by Rockchip algorithms
+already implemented in bootloaders both upstream [1] and downstream
+[2], so I'd rather not deviate from that logic to ensure we arrive at
+the same MAC addresses from the same CPUID.
 
-[...]
+[1] https://elixir.bootlin.com/u-boot/v2026.10/source/arch/arm/mach-rockchi=
+p/board.c#L326-L364
+[2] https://github.com/rockchip-linux/u-boot/blob/1c535d65b8509f388d09e49fb=
+6961f49fda35a1d/board/rockchip/evb_rk3399/evb-rk3399.c#L77-L108
 
-> ACK from me for the general approach, as for implementation I haven't
-> looked too closely at it but am wondering whether this also means I messed
-> up when making the mtk-mfg-pmdomain.c driver a clock provider, instead of
-> having a clock provider driver suckling on an auxiliary bus there. Any
-> thoughts on whether that should be refactored, i.e. if there's a benefit?
-
-A split would not change the DT: an auxiliary device created with
-devm_auxiliary_device_create() shares the node of the gpufreq device,
-so the clock provider would stay on that node. The two clocks only
-report the rate that the GPUEB gives, and the DVFS goes through the
-performance states of the power domain, so the clock driver would only
-hold that read. The benefit would be mostly organisational: the clock
-code would live in drivers/clk and reach the clk maintainers, the same
-way the thermal sensor reaches the thermal ones in this series. If you
-and the maintainers find it worth the churn, I can look at it in a
-separate series after this one.
+Best regards,
+Alexey
