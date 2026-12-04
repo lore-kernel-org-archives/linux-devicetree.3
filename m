@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796371303;
-	b=P+/PD5Vl2u/gQ6w2Nb6jjgSCt4Qd+oWJofD3kmGwSewK+f9xrOpLp9miUOMhrREnTlV5
-	 d6+hsiSZ+utuX58tCKbSnCO9yJ/AnwCoYZZvcaym5O3o8km7PGYoAI5xBZrVjf+Fb3zUJ
-	 WA0gG4jsjDUr5KRUnYNxvhKOxR5qRKBYNDaxs5y+JxJQuhidkTY80j8BFTVbXo9R3R37R
-	 b9JKrbSsXIMauj0JXaznmel+810SfPT5ZOVBUs/ngRMskP3+eMoBC40DpLRWF/iPKFKwt
-	 XKOG3VCp0oJz2hdftxgGnrX/209T41Ub3uGKQ878f7IvpOq7LXgdlWdX1yVftFwdnZQ==
+	t=1796371441;
+	b=plzuCP+mbsNocrdJFOVoCav1SfmPxoA2OXKGdf2QvMVwqkP+bfXDUcWDuPIJ1Wa2J1gQ
+	 eQVn4aOLu60PLaCjV6vzRGWYa58O9JmVhh6Zv5jci4MYdotO/AJDx+RDHrc6u4AVvbA88
+	 n3gL58pVK65faw7OFnSEvyLGHG3ZaYuZTLjHQ4hza/wjG9VUm/QrajOGbEgfoOaTB/wPN
+	 hOnoQU2tOv5m44MO7dht4TgSJxSDWc9iBJlE2kxHAy7cV5z7Az3FL60jJu2ICnbI54M6b
+	 NnhhVIXmGPpBlw/PF390GUyhGsT2bX6GkJ+zoqPgmnW+eVijznK3EdcpsZwLIO4aCpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796371303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796371441;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=hn5+TleH0RRCzaFnnwPd6o3ZRI2xC3s5qyqluflR1RE=;
-	b=ULHU2u5ieZo3L/XNuUapVSovhh/hxy6vgok2J584lYDLPGsSfVp06mS4nAA7PgJwL82D
-	 fyossGA80KLAMVQUqPYpGO5Vvdeu9RI7B17fKII+zRsMMnrLHymquZ7JWphGtySKZPZS7
-	 Lwya9ydQRz0R4fLPdrEs83i2gFBuoOrkbZbvIOqaRO/CC2Ptgr/uzWUWFYI87qU+YT51/
-	 Oo3aGjmiODYnw1GVR70/aQjOD7dV24L5SUmqoqLKqfgJk8SNdsX/MWxJ2WGFWJSyqn7Tq
-	 9RxXXg5sLkXYsIiNsnauv+lcaKKIX/nzHNRTyufzxKsJLpruM8tcLgvV7N16SCqLf8g==
+	bh=VTbRaUpKbupIQeIlERNuCLJOiGbBfh5aeVsyJXWNhI0=;
+	b=X+ZHZvikC17r4rnrFuqJP81JLWOYUfjp2iRVSRCatWH9geTNcGBFnSFDY9T0yOTcH6yc
+	 anjwUganmhnlwuyOCwTzTgTUVS+Fw6mRz9czBEsnpulmq3kaOpps5jr+X6ns9/uyMRDmg
+	 /Yir08LEn0OzgAKLWoOZwc+FJDrezh9ZYkcSNHvfkpDD07WnleuZ0k95D6jAxQtuX9zwL
+	 eRhxZKCL6FN8dLTOZCpuhMj2JTQ6cPRaePbIAqmjT9/gLgiDt+JtLXQGHOl3Kl7J11t+Y
+	 p8EBXcTS93bhOsJSAE+1Xxf7kbPj7ROi2b5MiT2aeFNXzKK4/72mU9D31F2pbPRLmKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpZKfRUB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LBQimYt8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 654FD606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 08:01:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C949606A335
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 08:04:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpZKfRUB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2D5F1F000CE;
-	Fri,  4 Dec 2026 08:01:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LBQimYt8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8ED1F00931;
+	Fri,  4 Dec 2026 08:04:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796371303;
-	bh=hn5+TleH0RRCzaFnnwPd6o3ZRI2xC3s5qyqluflR1RE=;
+	s=k20260515; t=1796371440;
+	bh=VTbRaUpKbupIQeIlERNuCLJOiGbBfh5aeVsyJXWNhI0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VpZKfRUBME8nIM3Jq6kTBBGmw7aVHxAhLSULuOc7R2/NXT3Ji7ubdjvJpYZ6HDtaL
-	 9p+JC+OI2nWH87H5+z34dN0slp7EY32wmz3EV++TjuNYfEpXoZuY7durD8qPd/oCG6
-	 yHsQriCRZyXfJLs9HVsLnpN2P+mCotM1eKOD+29f0fk8WOss0lygsmiE9iHcMDRuAc
-	 0HFZr2RyaLPVSi6yjOJpLDyR06jPMCwR9CK+DRPK2nd3LshHJ7mOUqN8cWU7frn/cA
-	 3bII/3jLxT/thej1Yf5jlP1hEldvQFk6uAmAXwX077P11p2mbjzXnB2PeLeL4JcNdx
-	 2z20eC56CKodw==
-Message-ID: <sashiko-outbox-249357@kernel.org>
+	b=LBQimYt87UaJf9UcI6hBDDa4Fa5o3D5iOLQJZpZ6b9V2soZl5LkvuywHACantPvQl
+	 nd3ny4piL5Ls1NdTRm8C0ami+WPaEUoUgpFWFmW+o+oQNGTOpDQNd+RWhLmgiGiNEd
+	 x8ERgeuV/WdNXweyqf4PJvNn0bBBAtPiWixerBHUA4C2EzJiNkb5Qb/nEozPhSFXqe
+	 xHlz8VDvTCMuf4vBpiwnTUnck2HcZ7e9BVUVv3SnarfZla5ZfriF0iz+kxeKvQhchl
+	 L3hlHluzllEX8lh9yAWibv3UpVhqEawktcr3DkOdaDFBKLrNCoI/62fgVJ6f7PPcOG
+	 IBG5DNd8xXwNQ==
+Message-ID: <sashiko-outbox-249361@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 01/10] dt-bindings: interconnect: add the Qualcomm
- SM8250 Titan camera NoC
+Subject: Re: [PATCH v2 03/10] dt-bindings: interconnect: add the Qualcomm
+ SA8775P Titan camera NoC
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Atanas Filipov" <atanas.filipov@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261204075339.4077387-2-atanas.filipov@oss.qualcomm.com>
+In-Reply-To: <20261204075339.4077387-4-atanas.filipov@oss.qualcomm.com>
 References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
- <20261204075339.4077387-2-atanas.filipov@oss.qualcomm.com>
+ <20261204075339.4077387-4-atanas.filipov@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 08:01:42 +0000
+Date: Fri, 04 Dec 2026 08:04:00 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,37 +61,34 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: interconnect: sa8775p-cam-icc omits SF
+  interconnect path
 - [Low] dt-bindings: interconnect: interrupts listed before clocks in
-  sm8250-cam-icc
+  sa8775p-cam-icc
 --
 
-commit 7f59b5f783d83d9932de850dba22bf27dbe747ce
+commit 085b65dd1d0ba9ea1689d5501bbd079ea5cb2c7c
 Author: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
 
-dt-bindings: interconnect: add the Qualcomm SM8250 Titan camera NoC
+dt-bindings: interconnect: add the Qualcomm SA8775P Titan camera NoC
 
 This commit adds the Device Tree binding schema and interconnect ID header
-for the Qualcomm SM8250 Titan camera NoC.
+for the Qualcomm SA8775P Titan camera NoC.
 
-> diff --git a/Documentation/devicetree/bindings/interconnect/qcom,sm8250-c=
-am-icc.yaml b/Documentation/devicetree/bindings/interconnect/qcom,sm8250-ca=
-m-icc.yaml
+> diff --git a/Documentation/devicetree/bindings/interconnect/qcom,sa8775p-=
+cam-icc.yaml b/Documentation/devicetree/bindings/interconnect/qcom,sa8775p-=
+cam-icc.yaml
 > new file mode 100644
-> index 0000000000000..7b35a0640c7f8
+> index 0000000000000..88fe0033074d6
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/interconnect/qcom,sm8250-cam-icc.=
-yaml
-> @@ -0,0 +1,149 @@
+> +++ b/Documentation/devicetree/bindings/interconnect/qcom,sa8775p-cam-icc=
+.yaml
+> @@ -0,0 +1,148 @@
 
 [ ... ]
 
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - qcom,sm8250-cam-icc
-> +
 > +  reg:
 > +    maxItems: 1
 > +
@@ -99,13 +96,46 @@ yaml
 > +    maxItems: 1
 > +
 > +  clocks:
+> +    items:
+> +      - description: GCC camera AHB clock
+> +      - description: GCC camera HF AXI clock
+> +      - description: GCC camera SF AXI clock
 
 [Severity: Low]
-Should interrupts be placed after clocks and clock-names (and before
-power-domains) here, as well as in the required list and the example
-node?  DT binding schemas follow the canonical property order of
-compatible, reg, clocks, clock-names, interrupts, and power-domains.
+Should interrupts be listed after clocks and clock-names here, as well as in
+the required list and the example node?  The canonical DT property order pu=
+ts
+clocks and clock-names before interrupts and power-domains.
+
+[ ... ]
+
+> +  interconnects:
+> +    items:
+> +      - description: config path from the CPU to the camera config space
+> +      - description: camera NoC HF port to DDR
+> +
+> +  interconnect-names:
+> +    items:
+> +      - const: cfg
+> +      - const: hf
+
+[Severity: Medium]
+Should interconnects and interconnect-names also include the sf path, with
+SLAVE_CAMNOC_SF added to qcom,sa8775p-cam-icc.h?
+
+The schema requires the gcc_axi_sf clock, and SA8775P already defines
+MASTER_CAMNOC_SF in qcom,sa8775p-rpmh.h and qnm_camnoc_sf in
+drivers/interconnect/qcom/sa8775p.c.  Sibling camera NoC bindings such as
+SM8250 and SC7280 include cfg, hf, and sf.
+
+Fixing interconnects to two entries with additionalProperties: false preven=
+ts
+describing the SF path in DTBs without later relaxing the schema and handli=
+ng
+older DTBs that omit sf.  If SA8775P intentionally omits the sf path, the
+commit message should explain why alongside the other differences from SM82=
+50.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204075339.4077=
-387-1-atanas.filipov@oss.qualcomm.com?part=3D1
+387-1-atanas.filipov@oss.qualcomm.com?part=3D3
