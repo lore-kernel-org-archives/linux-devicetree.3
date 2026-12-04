@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414121;
-	b=R943zq52/p/IOR8VDXeDxhEtEecKzrNyVTimyaJoASk9XL02K2k8z3BUq444eh03mWnS
-	 xsBGg7voEJ7wHh1rPOQCL6CfFqD85U42+F3iJxhszU0YtCzAH1wIzeo+5zFhLn/ioDNmY
-	 ch9mRI19kVuk6r9kQF1jW1cy6RIp0MRJp1Xcq9QHyCtVGRhdu9PBsmYExm9ReVnNYXUqf
-	 E37iQiQkvezEZKpW+yJzRTGIJkLO79xscEQw+PFjUzfU0CPtFWCG9+0KhnADC8/WNCmwt
-	 JZMR1ocqP939ElHo/Xy/7Suni+oq3Fy1rxNQ9+A4s1QRAeW5eVkl7IWuZHJOBITy5KA==
+	t=1796414146;
+	b=vJag3qvoBG/uApRVVS+j+GQXW1KUUvFX7rUpeFyPKbkX+KoA7RHYVaEkQrHRGEvWejgy
+	 mQat7pjbgx0OV1iCImGMgJzRZV1SNzQAuS+VKG9dSvTiJ5N1sZ+hK6M09EEgin1qCJvQ9
+	 HROv5y31NbDZCYSmU/D8u3gGHoQaaMzmR8yqtnjCSyFygcOlqhND07pIIHwWJMvEfTME4
+	 0KvUvJdjE947uJ/5ch+pI1TAhPabg0BBv3H/5notIxTADpi7DsNpp/uvKj6Y/ZgG0vjYo
+	 jlKoo4lrzHxkgBw8GkS+TxN7wiGAllbTKKrG0940IIPHuX0HAIy+xG5Bj2gDG3v7PSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414121;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ATMUcAn7q2RdS+itwXuD1M6y4eNcOLAZNcniQZqYtZY=;
-	b=4e6YAUd0OCv05rm1C32u9UO/y6FUl0c7UyCEHbvh5Llia4jEaHJ6/sTW8pAalbgfCdwr
-	 GgDgYqKMjdibk6nZJhmSXLlsPD+dKC4VM7Ac1Oz9Ut7P4pK76dzkahXD9+bdU1Zvai6Wk
-	 kDxxn2XyX3lkJg/gt52O53V87UfaJjYkwaYT0OPMn4gVGGVRLagx9NFJQKLZXqH3seKOP
-	 NpBvZsfmKmL8l8bQLtXcYqRT+IUX92eH+X+8SCeHHe8iaGXgrkimeFv2G9BUQusgLaC9m
-	 BRwiQxKnDvt7ZJ0zt6fOQXETbGW5bi3wqscOWh1FTTU6mPnaWrMVWSVSVSRE7xE34iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414146;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MjFY+f1GIlyqnmi8bVjStz53SC8YtMK/Bwa3Vzwkj2I=;
+	b=x5894wr3hmDiyMyYJ+s9/tDsHEUlJw0u2YELSkVXtbcbvTiyi6PeXGppCg2rF6WPQlTs
+	 mxyzQq+3CPY58O+i76TEwRPR5Eg9Mo897u2IZ/gOYtuBW4HcVRNdlMjp5SPvBM2u2Cvyz
+	 bGGzZzE6+TtjUu4NvKnAxHLeiAu+04lpzSMf9tH46kd+Q0dJw422MB954/Q2wiaYdu1QB
+	 XgiA5ym4lLXRTH033FGrOYy9glSnYHnW/XiWLFwXpoue5bmf3h0di3UMlACZfgnQ2OtLy
+	 ZY/QbseU5NOfdkmXRJ51STvqi3MfF4CEQVSfxvgWrmz7TmECGDA9KF934Z0MAevClpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TEC75QKe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlACelwr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB51D606A322;
-	Fri,  4 Dec 2026 19:55:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5192606A332;
+	Fri,  4 Dec 2026 19:55:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TEC75QKe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3798E1F00936;
-	Fri,  4 Dec 2026 19:55:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlACelwr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7291F0093B;
+	Fri,  4 Dec 2026 19:55:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796414121;
-	bh=ATMUcAn7q2RdS+itwXuD1M6y4eNcOLAZNcniQZqYtZY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TEC75QKeHaDc+XfZ+2Uz09n4/qkI2yJA/CkRTS9uQ0U28lkGmohLdSR5pBguOq5Yx
-	 AjjliI4Y7pXGiIwKEf4UIyJSVD0naFgwirmS3iYZWCg8IJga07X0mV4yWPpekyO2LS
-	 xPTGgBX05YnHSMfGtfGz/YNz+xuDLI0vp9f5VjxDEzo8JL6pdkS/FDTmu7OcwTWDSs
-	 vfUtbwss4GL2HOxImbu8QPVRhXJ5Uev36MDj2dkLdrF99DECDEH8wLyvPfJv3Fi/ti
-	 84axYFxBNU9hiurb27BMtUL2z7e0gPnepfUeTjpm4+gowYB6JeNI1xlLEjcQiDwbb3
-	 n51uCtOhrdXZw==
-Message-ID: <sashiko-outbox-250574@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] pwm: airoha: add support for AN7589
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "John Crispin" <john@phrozen.org>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204193857.3801624-4-john@phrozen.org>
-References: <20261204193857.3801624-1-john@phrozen.org>
- <20261204193857.3801624-4-john@phrozen.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 19:55:20 +0000
+	s=k20260515; t=1796414146;
+	bh=MjFY+f1GIlyqnmi8bVjStz53SC8YtMK/Bwa3Vzwkj2I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BlACelwrdQWuKHstSKDYxJmaCD7CpqEhjVIBVT8z31e2W/c7MIi6EFwlXG+Hnl7c8
+	 Y9DSXwmqEfraqsHqu7p2YULDlrvOfwekFanaZckpz8y0oekicUvQlvO/F2SvgbHn15
+	 dsbQ2nuEEtgoPRODKBD83QztRI13LT1G4nFuAT5VAfJj9wdhmdzKeB14FI1OMpqR1k
+	 V24DdDxxByO/WCoS7lBr89oJBekYHDM4iBCAvHwnKNzjxiMtLrG9wMvLM+d4AI/+w6
+	 3b8oSl9tsvnMQLte87X4GNNl3/N5lInk1TK0XehUgsPEGbZ7nYp8HTOWzcGtS3wjzV
+	 I4za/ixPQgViA==
+Date: Fri, 4 Dec 2026 13:55:38 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Monish Chunara <monish.chunara@oss.qualcomm.com>
+Cc: dmitry.baryshkov@oss.qualcomm.com, konradybcio@kernel.org, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, mani@kernel.org, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	sarthak.garg@oss.qualcomm.com, pradeep.pragallapati@oss.qualcomm.com, 
+	nitin.rawat@oss.qualcomm.com, shiraz.hashim@oss.qualcomm.com
+Subject: Re: [PATCH V6 2/3] arm64: dts: qcom: monaco-evk: Enable SDHCI for SD
+ Card via overlay
+Message-ID: <axMafWsx1yK6Wfc1@zenbook>
+References: <20261105101955.3732723-1-monish.chunara@oss.qualcomm.com>
+ <20261105101955.3732723-3-monish.chunara@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,118 +60,154 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261105101955.3732723-3-monish.chunara@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] pwm: airoha_pwm_disable() unconditionally clears SIPO
-  register on AN7589
-- [Medium] pwm: unchecked 4-bit bucket index in airoha_pwm_get_state()
-  on AN7589
---
+On Thu, Nov 05, 2026 at 03:49:54PM +0530, Monish Chunara wrote:
+> The monaco EVK board supports either eMMC or SD-card, but only one can
+> be active at a time.
+> 
 
-commit 9e34a67908ec87aef2e6fb0c34ba57a33ee1533c
-Author: John Crispin <john@phrozen.org>
+What does that mean?
 
-pwm: airoha: add support for AN7589
+> Make the base monaco-evk.dtsi storage-agnostic by removing eMMC-specific
+> configuration from it. This allows storage media selection to be handled
+> through device tree overlays.
+> 
 
-This commit adds SoC match data and a platform ID table to pwm-airoha to
-support the 16-channel AN7589 PWM controller with a 4-bit set-id and a
-separate flash enable register.
+Doesn't that imply that eMMC support is now gone?
 
-> diff --git a/drivers/pwm/pwm-airoha.c b/drivers/pwm/pwm-airoha.c
-> index 0cf6b011520a2..85e17a9d69b6f 100644
-> --- a/drivers/pwm/pwm-airoha.c
-> +++ b/drivers/pwm/pwm-airoha.c
+Regards,
+Bjorn
 
-[ ... ]
-
-> @@ -550,19 +595,23 @@ static int airoha_pwm_get_state(struct pwm_chip *ch=
-ip, struct pwm_device *pwm,
->  	u32 addr, shift, val;
->  	u8 bucket;
-> =20
-> +	ret =3D airoha_pwm_flash_enabled(pc, hwpwm);
-> +	if (ret < 0)
-> +		return ret;
+> Introduce an SD card overlay that enables the SD Host Controller
+> Interface (SDHCI) for SD-based storage on the monaco EVK board.
+> 
+> Signed-off-by: Monish Chunara <monish.chunara@oss.qualcomm.com>
+> ---
+>  arch/arm64/boot/dts/qcom/Makefile             |  4 ++
+>  .../boot/dts/qcom/monaco-evk-sd-card.dtso     | 72 +++++++++++++++++++
+>  arch/arm64/boot/dts/qcom/monaco-evk.dts       | 11 ---
+>  3 files changed, 76 insertions(+), 11 deletions(-)
+>  create mode 100644 arch/arm64/boot/dts/qcom/monaco-evk-sd-card.dtso
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+> index 88230c4e00ea..1c5b2e95cb9d 100644
+> --- a/arch/arm64/boot/dts/qcom/Makefile
+> +++ b/arch/arm64/boot/dts/qcom/Makefile
+> @@ -82,6 +82,10 @@ dtb-$(CONFIG_ARCH_QCOM)	+= monaco-ac-evk-ifp-mezzanine.dtb
+>  dtb-$(CONFIG_ARCH_QCOM)	+= monaco-evk-el2.dtb
+>  monaco-evk-ifp-mezzanine-dtbs	:= monaco-evk.dtb monaco-evk-ifp-mezzanine.dtbo
+>  dtb-$(CONFIG_ARCH_QCOM)	+= monaco-evk-ifp-mezzanine.dtb
 > +
-> +	state->enabled =3D ret;
-> +	if (!state->enabled)
-> +		return 0;
+> +monaco-evk-sd-card-dtbs := monaco-evk.dtb monaco-evk-sd-card.dtbo
+> +dtb-$(CONFIG_ARCH_QCOM) += monaco-evk-sd-card.dtb
 > +
->  	airoha_pwm_get_flash_map_addr_and_shift(hwpwm, &addr, &shift);
-> =20
->  	ret =3D regmap_read(pc->regmap, addr, &val);
->  	if (ret)
->  		return ret;
-> =20
-> -	state->enabled =3D FIELD_GET(AIROHA_PWM_GPIO_FLASH_EN, val >> shift);
-> -	if (!state->enabled)
-> -		return 0;
+>  dtb-$(CONFIG_ARCH_QCOM)	+= msm8216-samsung-fortuna3g.dtb
+>  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-acer-a1-724.dtb
+>  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-alcatel-idol347.dtb
+> diff --git a/arch/arm64/boot/dts/qcom/monaco-evk-sd-card.dtso b/arch/arm64/boot/dts/qcom/monaco-evk-sd-card.dtso
+> new file mode 100644
+> index 000000000000..bc4ea12587a2
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/monaco-evk-sd-card.dtso
+> @@ -0,0 +1,72 @@
+> +// SPDX-License-Identifier: BSD-3-Clause
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + */
+> +
+> +/dts-v1/;
+> +/plugin/;
+> +
+> +#include <dt-bindings/gpio/gpio.h>
+> +
+> +/ {
+> +        vmmc_sdc: regulator-mmc-sdc {
+> +                compatible = "regulator-fixed";
+> +
+> +                regulator-name = "vmmc_sdc";
+> +                regulator-min-microvolt = <2950000>;
+> +                regulator-max-microvolt = <2950000>;
+> +        };
+> +
+> +        vreg_sdc: regulator-sdc {
+> +		compatible = "regulator-gpio";
+> +
+> +		regulator-name = "vreg_sdc";
+> +		regulator-type = "voltage";
+> +		regulator-min-microvolt = <1800000>;
+> +		regulator-max-microvolt = <2950000>;
+> +
+> +		gpios = <&expander1 7 GPIO_ACTIVE_HIGH>;
+> +		states = <1800000 1>, <2950000 0>;
+> +
+> +		startup-delay-us = <100>;
+> +        };
+> +};
+> +
+> +&sdhc_1 {
+> +	vmmc-supply = <&vmmc_sdc>;
+> +	vqmmc-supply = <&vreg_sdc>;
+> +
+> +	pinctrl-0 = <&sdc1_state_on>, <&sd_cd>;
+> +	pinctrl-1 = <&sdc1_state_off>, <&sd_cd>;
+> +	pinctrl-names = "default", "sleep";
+> +
+> +	cap-sd-highspeed;
+> +	no-1-8-v;
+> +
+> +	bus-width = <4>;
+> +	cd-gpios = <&tlmm 11 GPIO_ACTIVE_LOW>;
+> +	no-mmc;
+> +	no-sdio;
+> +
+> +	status = "okay";
+> +};
+> +
+> +&sdhc1_opp_table {
+> +	opp-100000000 {
+> +		opp-hz = /bits/ 64 <100000000>;
+> +		required-opps = <&rpmhpd_opp_low_svs>;
+> +	};
+> +
+> +	opp-202000000 {
+> +		opp-hz = /bits/ 64 <202000000>;
+> +		required-opps = <&rpmhpd_opp_svs_l1>;
+> +	};
+> +};
+> +
+> +&tlmm {
+> +        sd_cd: sd-cd-state {
+> +                pins = "gpio11";
+> +                function = "gpio";
+> +                bias-pull-up;
+> +        };
+> +};
+> diff --git a/arch/arm64/boot/dts/qcom/monaco-evk.dts b/arch/arm64/boot/dts/qcom/monaco-evk.dts
+> index 539c9c80a808..4c30dd110832 100644
+> --- a/arch/arm64/boot/dts/qcom/monaco-evk.dts
+> +++ b/arch/arm64/boot/dts/qcom/monaco-evk.dts
+> @@ -744,17 +744,6 @@ &remoteproc_gpdsp {
+>  	status = "okay";
+>  };
+>  
+> -&sdhc_1 {
+> -	vmmc-supply = <&vreg_l8a>;
+> -	vqmmc-supply = <&vreg_s2s>;
 > -
->  	state->polarity =3D PWM_POLARITY_NORMAL;
-> =20
-> -	bucket =3D FIELD_GET(AIROHA_PWM_GPIO_FLASH_SET_ID, val >> shift);
-> +	bucket =3D field_get(pc->soc->flash_set_id_mask, val >> shift);
->  	return airoha_pwm_get_bucket(pc, bucket, &state->period,
->  				     &state->duty_cycle);
->  }
-
-[Severity: Medium]
-Can bucket be >=3D AIROHA_PWM_NUM_BUCKETS (8) on AN7589 here?
-
-With flash_set_id_mask widened to GENMASK(3, 0), field_get() can return
-values 8..15 if firmware or hardware leaves an enabled channel programmed
-with bit 3 set.  airoha_pwm_get_bucket() then reads past the 8 generator
-registers (0x004c..0x0058 and 0x00a0..0x00a4) and reports bogus state.
-
-Validating bucket < AIROHA_PWM_NUM_BUCKETS before calling
-airoha_pwm_get_bucket() would prevent out-of-range register reads.
-
-[ ... ]
-
-> @@ -597,12 +659,37 @@ static int airoha_pwm_probe(struct platform_device =
-*pdev)
->  	return 0;
->  }
-> =20
-> +static const struct airoha_pwm_soc_data en7581_pwm_soc_data =3D {
-> +	.npwm =3D EN7581_PWM_NUM_CHANNELS,
-> +	.flash_set_id_mask =3D AIROHA_PWM_GPIO_FLASH_SET_ID,
-> +	.flash_en_reg =3D AIROHA_PWM_REG_GPIO_FLASH_MAP(0),
-> +	.flash_en_mask =3D AIROHA_PWM_GPIO_FLASH_EN,
-> +	.flash_en_stride =3D AIROHA_PWM_REG_GPIO_FLASH_MAP_SHIFT(1),
-> +};
-> +
-> +static const struct airoha_pwm_soc_data an7589_pwm_soc_data =3D {
-> +	.npwm =3D AN7589_PWM_NUM_CHANNELS,
-> +	.flash_set_id_mask =3D AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE,
-> +	.flash_en_reg =3D AIROHA_PWM_REG_GPIO_FLASH_EN,
-> +	.flash_en_mask =3D BIT(0),
-> +	.flash_en_stride =3D 1,
-> +};
-
-[Severity: Medium]
-Will disabling a PWM channel on AN7589 still clear
-AIROHA_PWM_REG_SIPO_FLASH_MODE_CFG even though AN7589 has no SIPO
-channels?
-
-drivers/pwm/pwm-airoha.c:airoha_pwm_disable() {
-    ...
-	/* If no SIPO is used, disable the shift register chip */
-	if (!bitmap_read(pc->initialized,
-			 AIROHA_PWM_NUM_GPIO, AIROHA_PWM_NUM_SIPO))
-		regmap_clear_bits(pc->regmap, AIROHA_PWM_REG_SIPO_FLASH_MODE_CFG,
-				  AIROHA_PWM_SERIAL_GPIO_FLASH_MODE);
-}
-
-Because the SIPO bits of pc->initialized are never set on AN7589, this
-condition is always true and every disable clears BIT(1) at offset 0x0030
-in the shared GPIO syscon regmap, risking corruption of unrelated register
-state.
-
-Guarding this clear on pc->soc->npwm > AIROHA_PWM_NUM_GPIO would avoid
-touching that register on AN7589.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204193857.3801=
-624-1-john@phrozen.org?part=3D3
+> -	no-sd;
+> -	no-sdio;
+> -	non-removable;
+> -
+> -	status = "okay";
+> -};
+> -
+>  &serdes0 {
+>  	vdda-0p9-supply = <&vreg_l4a>;
+>  	vdda-1p2-supply = <&vreg_l5a>;
+> -- 
+> 2.34.1
+> 
