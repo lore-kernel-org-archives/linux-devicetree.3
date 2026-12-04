@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407901;
-	b=Qjt57j9qBARxihWEF2tNj+JOC/Umw8L+Vx//YDAYv0/GdDpEIcQ0hxig1yMQU7h6SUOH
-	 OHYg50W6V/CaELUYX8cQPh1M7jVqITDyPfu5cx9IiwhlbPxy4TqIToZsjOQJkV6ED4lAJ
-	 20GR9ARTzGwLkNqjqykO89v7tslFTQDPw+SOSil5bJR3gHpktrv5S6JBbJDs3zdG+GNxG
-	 hUI2TU/ObNyaLrW2tNP2EVR4uZinxGbc3PSeUiqxWf1Q+nPSJzLIKdDXvLOq/VM9hIELa
-	 WyOIIJnsNMDT42xL1vrTXRpj6hQy3UPx4gxnpnl8vX5Y7MfmPiF3QbWvcqPp93amuPw==
+	t=1796408371;
+	b=LOoCTzTrioCXHpgFetRneVH4oSaBFE4kCapzw6Ee1YwUulYOqxU4wtqUi5ninGosPMEC
+	 536g9Nr8BJLBthqosfo4iaQmCQdA075K3xvGLlYj77NmUrVNPmmXWyJd4FsyKYqlBSzN7
+	 qndwKoo7WNQ02Fnb9uY62wKDrN2+PKrtQo0+sesoiKIk4r7KOnu1TVOngisnEDi+/2thB
+	 /0E/wkU3TXWBvcHGZ0cQAZGMaENuT+g3+UoPYQU2RPQP42voEmW3YxFpKD53h9cI06ok/
+	 9eK6+G8CFWayBS9r4BPWiDNu84HvoH7qZjJOeJB0/jVayYE2CA1duPRRBEqB8so9e6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408371;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=tgfG+3bKdxQR5zHuBWpUGIKXlbipbPue0g+9Qks3JNQ=;
-	b=UTld2kQQysm2d/x+r9qpBGMF04JgCJRZmNQmz9ftXc2iiy6+zF0pdjPHyUfqznIle06N
-	 Tqi30HY0SH92rktZ+pfA/W1zOoLlNc4yWIOx1f4wmSkQshy9Z0+RC3Cm7Ih8Z6a2snVZC
-	 sWKWWgQV5Kao8SOsEbCURC7FCvUFv/fmOczgOfkbUKdF1XX2nDgiGPSGEzVqwDPp7fgRP
-	 1SWo8v2RsfQl3UekOhZPVWMDokI6WBPUkYhN8VSznTSF4aen1+HqxDxHBugTe6r6eDFts
-	 M9cSQ+IAJGPrLT134kqaQZdKobQnfRiPbaXxZ9+bYTr2n01NDrt8Ujz/1t5s0a9aaaQ==
+	bh=IiQ62WX42rUrPds1WidHacCyI5xTWy9IkhaqqAvT8kA=;
+	b=jkhcbxlzCeRhmTMf/4JtFeYVzaWtDoEtbkGNfFBcuKHpN4E/uQ/FjOQWuVyVgUtPUwtd
+	 3xe4klHrCU2ynagbaKZTe5O9vrANdE/vhUOMoMiu7sR4OZ5HM347z52H5pZ56K1GyWL15
+	 /pOuta+6+PRHLAxO6ZX5tceRcpDZnA76CjvsTx5+nhxUix7Dxmd3z4sqJUaY5NG9iuLCM
+	 zI06Ia7zquS1UgJt7vrASEe9x90xpjjjg7RVTHLtT5wqZGXpT/bcKEteMHsCPCIwehhTI
+	 6NL+/N4HTN0eJkfeyNwkLtB9znACnyTnOS5I8rMOvMhXdv2sZGmtqSgf+DHeGG/DPHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LYEny7/S";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP+Nm0Lj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFEF606A337;
-	Fri,  4 Dec 2026 18:11:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21290606A32C;
+	Fri,  4 Dec 2026 18:19:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYEny7/S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E8701F00A07;
-	Fri,  4 Dec 2026 18:11:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP+Nm0Lj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 594C21F00936;
+	Fri,  4 Dec 2026 18:19:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796407900;
-	bh=tgfG+3bKdxQR5zHuBWpUGIKXlbipbPue0g+9Qks3JNQ=;
+	s=k20260515; t=1796408370;
+	bh=IiQ62WX42rUrPds1WidHacCyI5xTWy9IkhaqqAvT8kA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LYEny7/S1iVZ56ILT16qp1AltIoIrq5iUlXqTbsreu25s0YRxZM1CVfK0Dpfn2ZZx
-	 cF9dCLfpCXUGe2J919xxAOxKOj/HPVquq6NOoeAYs+HGuRWTOBLvoS11dCuFEd5WeQ
-	 UtFkyrYiG895UB8B8zysc9a1NArzAP30zDJBFj/bpjrHVzXt1/VTxL8C9G75qsXosQ
-	 dik7GUF3JvjP2f/Fx91JeuqSC0fhOcDXlwuG0qW1C52KtPjRr1IND0ukkA1hCQmwTp
-	 ot5Nx8Qoq0OAfPqrd5RG7HNne+NVgxidHdOxHboR7ktkuzv+WrUndWSwhzL0lAjz7a
-	 VbeMfqNdjC0sA==
-Message-ID: <sashiko-outbox-250389@kernel.org>
+	b=HP+Nm0LjY1ZzS5i0xXv8jsjn1vdqPKsurT0sKaQceV/5OSNXK0/RX7Qj6lyVWbdMc
+	 6w5SytyMCnROZsoXPm18TtPf1Wr0b6stTZkfO9TkK1btZ18Qr+sqd0yjxIgGp1/XcP
+	 55eSVSBXStjSQ8tSLXL3DvBU/m/NOdeOrtVSwnw3pvppMnie17zCOskv0PdAear62s
+	 yvoVOoa+EFg8Zm/RMEiVX3UNjY1mXrpM3pWfnivXLsNRfztOnXMj70gHInFaVHmw5K
+	 cHch++UEcVRvSmqGqnK7Brhxwu7+oDv5oqyVWTkbB3c/iJ9pJOnwYdoOQScX1qq4vw
+	 ZHcccLM2G3azg==
+Message-ID: <sashiko-outbox-250403@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] watchdog: s3c2410_wdt: Add Exynos7885 support
+Subject: Re: [PATCH v4 13/13] arm64: dts: synaptics: add SL2610 family RDK
+ boards
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Paul Menzel" <pmenzel@molgen.mpg.de>
-Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204174814.453359-3-pmenzel@molgen.mpg.de>
-References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
- <20261204174814.453359-3-pmenzel@molgen.mpg.de>
+To: "Jisheng Zhang" <jszhang@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204140732.31223-14-jszhang@kernel.org>
+References: <20261204140732.31223-1-jszhang@kernel.org>
+ <20261204140732.31223-14-jszhang@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 18:11:39 +0000
+Date: Fri, 04 Dec 2026 18:19:29 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,65 +61,82 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] watchdog: s3c2410_wdt: Exynos7885 lacks cluster-index for
-  dual-cluster WDT
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] arm64: dts: synaptics: sl261x-rdk omits reserved-memory for
+  TrustZone RAM
+- [Low] arm64: dts: synaptics: deprecated cpu0-supply used in
+  sl261x-rdk-common.dtsi
+- [Low] arm64: dts: synaptics: unused linux-event-codes.h include in
+  sl261x-rdk-common.dtsi
 --
 
-commit 7a5a0506c679738f236f832bf5f15a5fb7bbbdcb
-Author: Paul Menzel <pmenzel@molgen.mpg.de>
+commit e756e60b82640c39699865a0df9714da4784bfde
+Author: Jisheng Zhang <jszhang@kernel.org>
 
-watchdog: s3c2410_wdt: Add Exynos7885 support
+arm64: dts: synaptics: add SL2610 family RDK boards
 
-This commit adds Exynos7885 variant data and the samsung,exynos7885-wdt
-compatible entry to the s3c2410 watchdog driver, using the Exynos5 PMU
-register offsets with bit 24.
+This commit adds devicetree files for the SL2611, SL2613, SL2615, SL2617
+and SL2619 RDK boards along with a shared sl261x-rdk-common.dtsi describing
+their common memory, console, pinctrl, regulator and peripheral setup.
 
-> diff --git a/drivers/watchdog/s3c2410_wdt.c b/drivers/watchdog/s3c2410_wd=
-t.c
-> index ab04ae9374d25..67d4e55093b9b 100644
-> --- a/drivers/watchdog/s3c2410_wdt.c
-> +++ b/drivers/watchdog/s3c2410_wdt.c
-> @@ -259,6 +259,16 @@ static const struct s3c2410_wdt_variant drv_data_exy=
-nos7 =3D {
->  		  QUIRK_HAS_PMU_RST_STAT | QUIRK_HAS_PMU_AUTO_DISABLE,
->  };
-> =20
-> +static const struct s3c2410_wdt_variant drv_data_exynos7885 =3D {
-> +	.disable_reg =3D EXYNOS5_WDT_DISABLE_REG_OFFSET,
-> +	.mask_reset_reg =3D EXYNOS5_WDT_MASK_RESET_REG_OFFSET,
-> +	.mask_bit =3D 24,
-> +	.rst_stat_reg =3D EXYNOS5_RST_STAT_REG_OFFSET,
-> +	.rst_stat_bit =3D 24,
-> +	.quirks =3D QUIRK_HAS_WTCLRINT_REG | QUIRK_HAS_PMU_MASK_RESET |
-> +		  QUIRK_HAS_PMU_RST_STAT | QUIRK_HAS_PMU_AUTO_DISABLE,
-> +};
+> diff --git a/arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi b/arch/=
+arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
+> new file mode 100644
+> index 0000000000000..bad11a9066ccb
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
+> @@ -0,0 +1,150 @@
+> +// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+> +/*
+> + * Copyright (C) 2025 Synaptics Incorporated
+> + *
+> + * Author: Jisheng Zhang <jszhang@kernel.org>
+> + */
 > +
->  static const struct s3c2410_wdt_variant drv_data_exynos850_cl0 =3D {
->  	.mask_reset_reg =3D EXYNOS850_CLUSTER0_NONCPU_INT_EN,
->  	.mask_bit =3D 2,
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/input/linux-event-codes.h>
+
+[Severity: Low]
+Is dt-bindings/input/linux-event-codes.h needed here?  Neither
+sl261x-rdk-common.dtsi nor any of the board dts files that include it
+defines input devices or uses symbols from this header.
+
+[ ... ]
+
+> +	cpus {
+> +		cpu@0 {
+> +			cpu0-supply =3D <&vcore>;
+> +		};
+> +	};
+
+[Severity: Low]
+Should this use cpu-supply instead of cpu0-supply?
+
+Documentation/devicetree/bindings/arm/cpus.yaml marks cpu0-supply as
+deprecated in favor of cpu-supply.  drivers/cpufreq/cpufreq-dt.c only
+checks cpu0-supply on CPU 0 as a legacy fallback, and dual-core variants
+(SL2615, SL2617, SL2619) define cpu1 where only cpu-supply is recognized.
+
+> +
+> +	memory@0 {
+> +		device_type =3D "memory";
+> +		reg =3D <0x0 0x00000000 0x0 0x80000000>;
+> +	};
 
 [Severity: Medium]
-Should Exynos7885 use per-cluster variant data selected via
-samsung,cluster-index in s3c2410_get_wdt_drv_data() instead of a single
-variant hardcoded to bit 24?
+As reported by Richard GENOUD on v2 [1], should TrustZone secure RAM be
+excluded here via a reserved-memory no-map node, or is the bootloader
+expected to fix up memory@0 at runtime?
 
-In-tree Exynos7885 code shows a dual-cluster SoC with two watchdog clock
-gates: exynos7885.dtsi defines both cluster0 and cluster1, and
-clk-exynos7885.c defines CLK_GOUT_WDT0_PCLK and CLK_GOUT_WDT1_PCLK.  Other
-dual-cluster Exynos SoCs in s3c2410_wdt.c select variants by cluster index.
+sl2611.dtsi declares an optee node (linaro,optee-tz), and existing
+Synaptics boards like berlin4ct-dmp.dts statically exclude firmware memory.
+If the bootloader passes this DTB without trimming memory@0 or adding a
+reserved-memory no-map node, Linux can map secure RAM and abort at boot.
 
-Together with commit "dt-bindings: watchdog: samsung-wdt: Add Exynos7885
-compatible" forbidding samsung,cluster-index, hardcoding a single PMU bit
-locks in a single-instance DT ABI.  Supporting the second cluster watchdog
-later would then break backwards compatibility or need a new compatible.
-
-Unless the cluster 0 watchdog is absent or unusable in hardware and
-documented as such, supporting samsung,cluster-index here would avoid locki=
-ng
-in an incompatible binding.
+[1] https://lore.kernel.org/r/53f65c05-1c09-410d-8f49-9175f46a0609@bootlin.=
+com
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204174814.4533=
-59-1-pmenzel@molgen.mpg.de?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
+3-1-jszhang@kernel.org?part=3D13
