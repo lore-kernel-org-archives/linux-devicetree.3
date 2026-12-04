@@ -1,56 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424704;
-	b=wqueviRQicXH+R7z3zoLG/rH56LdSiDl173xMyoH9HziaB6yrd8H5nED4S3uB8c12xD5
-	 p1BvlydR1oKKQ22VpWCf0cfuTcuTPn1sZFHkuPJwOD3sv1W+asvIE6ffbytzi0LYRkfYD
-	 Cn28XVfVIXY8CDQSmPHs7wJdHySbhaFiMet/J28yigAicR+7ltxxTRqCx01VlA0IRbbJh
-	 8FW+faFY6246eyx0sQJMFzaGw53cQQb2ONvdvlvNCEWRBWU0M6ujh1jo/d21F72ZReKlZ
-	 xYsc5zy/Ti7KGvLYb28/d6sR9OUhGunsXeexbBpmOjN5lbJHaGu31XuyhO10S62Tj+A==
+	t=1796424879;
+	b=zaAEariX4E1onfF4TdUYBR0sW8Z082mHLomqzXgAuPSb/KxhYd3gyUuWmo1/WZwhM9ap
+	 o7hcKiy45Y/URgG/8AFtoKloVJK9r4SZDfxBy3TYYYAWhxj/ZIVtpQWBI21W+tFsQtlze
+	 PRXoJrH/pWqX4u+tRjTYYahpGtSNI19Bw2dSgLIz+flwH7C0bOA6fAm1lSGi5xExDwc66
+	 AlOaGxmsZYYpuhJfHlHuH6v0R3hd7jXX8Q2G4/9OEmqyaA2RSQmGZwR2uXnTCTmK5phrh
+	 ssBTTyV3Q6eDgC/naVmAqRFwOYP2DQWjkg8Xs5J8lrjKL+rJNNDtrbS0Zl+DZN0xtiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424704;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=6oWKCNu3oIANBB7HvClEniEILI4/OvXWvEq4WxnxygU=;
-	b=zKgB/MlG936sa+ACl5QW+gNRelaUAaPoje6YoJbWUtNIosq8PdPeeUDXOaa336ZMQHgq
-	 XyQ5RprnUA6XRri8j23K0E9hB0MQLZ7wPGmzkArRMlMymlV8zvnHm/wLj1e4i+3Q2kqeq
-	 fhaS5Bfp+1P4CVo9yZu2/kQUq0gvCzHhdNjA/idIbKGCiTNsO+yBRj1PJ2T92puoAxLAQ
-	 qYWY4NSgvRBoUtCP/ct88c6xRQEJpr9Lv06IxAJ7G2g0X6jNqNGzFeSBG4vE5zgRHk2v8
-	 sE7s0DNQZYDYPKNK1rmhOBd/Z0ggmBk5LlSZcLNQG2154u1lIlA4mf4Bf3P83fKeq+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424879;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+/GFTgTACE4qvKF4sWjOGt2V2zv1B9GJqd0es8LrULY=;
+	b=a/4iODxOmT+ID3kf3ifOzRJpV4jZ50ll7h74koTVlYGBe/EBz4y02+JF+0WX2eA+K2WN
+	 wDlBGPh1gEf+AaaW5oxHUGhYVXtg2sIV2AMRpUmPnWJb8hYyhPeKajf3oSje1zUHZSw35
+	 0izCNs5mQNqXI+npdceHIRvk3OsMf/BkDvlpoU7vATKoHiARWkpnXFPEFIzt1uZ5C9oq3
+	 Sp5zLScVatcfaiAyTX3PQpb/kPJzC6PaJv4zL/aJdjkrFh/UE5aaAEUOHkNpir3YfyM3V
+	 DTPt7vp5ZsLsV256XPnDJMKYyyK8gnydchIDbKvKwq7zE9DnFQ+aDBqp8JNsy5F0OoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JO9br+gL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=ieee.org;
+	spf=pass smtp.mailfrom=ieee.org;
+	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=R6ssUCk0;
+	arc=none smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C96D606A32C;
-	Fri,  4 Dec 2026 22:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8ACA606A32D
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 22:54:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8ACA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JO9br+gL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 512C91F00936;
-	Fri,  4 Dec 2026 22:51:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796424703;
-	bh=6oWKCNu3oIANBB7HvClEniEILI4/OvXWvEq4WxnxygU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JO9br+gLe/1rO9/0dt1IsG3CblCHUurNY+sWdo5Z259UVML3IMzqIGmktGZ7h63Pf
-	 8lSg77x3PgM6fV6MKKhiQGFNX7Hvu4n/P9m49SForcX+Bv5t6fSF1kU6VmfEGR4XQi
-	 FFcKSrPAaDCOts2HK/3JmQV2qEvzp6DN0oqd+i8K+afc9Ra4HHaT+OhdKIPQpHMlsu
-	 SNaOsz25dvnloIS0FrGfCnpaOj7PO9upioBk5cxMhHOPF8ND2O2ANgL8GKZiS7if7Y
-	 DqD4uL3avPpC//9DZPR/BMywe8XBMB6VJrcXCkpmvY4AybpgRKSq31Q3g0cLVh+B97
-	 5blLDQhB3NUIQ==
-Message-ID: <sashiko-outbox-250784@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 5/6] PCI: cs7542: Add CS7542 PCIe host support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>
-Cc: linux-pci@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261205-b4-cs7542-pcie-v4-5-6d0101b281b4@gmail.com>
-References: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
- <20261205-b4-cs7542-pcie-v4-5-6d0101b281b4@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 22:51:42 +0000
+	dkim=pass (1024-bit key) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=R6ssUCk0
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-91c1f548f87so17899116d6.2
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 14:54:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ieee.org; s=google; t=1796424877; x=1797029677; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+/GFTgTACE4qvKF4sWjOGt2V2zv1B9GJqd0es8LrULY=;
+        b=R6ssUCk0UhQi0nfMtYlDdzTcvhf5qi7Ls7NLaELul9xmqeOTyO5Fe4GP6zTt4AZBF0
+         1hACFLA3bhUDnBhAJMCcGA9xRhaq+SPmGRwW4H//15rCARxoqhhAjO3NhX4f7kA589wr
+         kBsXpadgHR1Tc3ZgSCo67msYuiZQMDNEIt8+k=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796424877; x=1797029677;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+/GFTgTACE4qvKF4sWjOGt2V2zv1B9GJqd0es8LrULY=;
+        b=0cn+S06SnjhujvKzD8X00qf8Wz21kJOByRiG8IJjOSV+1CPq6DfHgM527iXp0yIfnz
+         tl+ZRhdE0SzMccsHL4LX6Nu7LvtOqULmbUyHuTCBMkQY7okA+xbUygUnwwF1u3X5OLBh
+         ud2fJrzXTprBzxLxqK+XymnTDbvadzCVQVy+pgS6a0KQag4Jc1u1u6km2XFyRw8jIZPF
+         DK1gy8KdlxTVe2vTaEBVoxWCrnVW+NPAI49/AIoLXH04uorOA3ODombIVatRIwTZu0tw
+         brEiO0mKEprQIaiHSmfnlb5KoCSg8rBO8KcvaXh6AEBJlyswpTlWlnFJt7J8INZD1aw/
+         toRQ==
+X-Forwarded-Encrypted: i=1; AL+hErF2X8tnBPTyTaSZfK4ecpa9UGHEjdkxvRTGbXIrD9GIVl5xUocDW26zoZ2QM0ZLvoCPzBQl8yFrUJjl@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4j/FX5XOxj+/yZITzrGTJYfJ9OKp4g4sbSMJGRoQrPIbOzNVx
+	ppj305IP2DqC1FXbCKLOxU3+G6jrx1yA4zOEk1u5shH0DH41gij1WGlVmyUaqk4h8Q==
+X-Gm-Gg: AZFdTZf8lW1/zKX55LxFAF5/V5Tztm1/nOwjpEOpApvBHIu29Znz5pbl7dx1FGZYpYF
+	jJPByOnhUlgwBD6dTqKBk6y1XBmCVLwUigx5I6/KrOBeHnqEnICkMWh7dV7xagX7/ChjXyAnw5a
+	9vy2Lrfx0a5o/wBCUVVrwtv9hoJESDU+JyXwejqG2BZFAdeklzRPpM9PioGN01ydav04mG1IUBg
+	Fk5lwYuORRx9P0muTvoyBwGxdDToTLNWt9DhAV26fO4CZCQXSgyEEY/pCYTaOgTlIDZPN8bnXAH
+	sJtP0CzmL1dMYCrO6pEwN3YErhmeZow+vgnXZyeew0h/Ae//VZCgSizjF4LbSF2xIo5un25mXEU
+	tDsF/oo3K67oT+TaI/QLO2nvj3MJP59IxENcvhelVqtVxO1l5mwlylBEnAfE5qQy1ex/AAMhTC4
+	DL4Hch5tx7tXaJ4IWdvVx3LUNBHSyaFvEbYNgT8GLNxRHAOy2V6JhyI8k3dCWVI1A/zYSLi/2QG
+	02n7c93U6FCvx1U3OVuhT4HUHQw3Usa4/7Jv4KKRnInHNDjQ/Gq7NB0YjX2gXt/5/Dd0j5x1nJp
+	P8tVg0vWinmYjS9jWx8wlrCJFBg=
+X-Received: by 2002:a05:6214:f22:b0:921:2245:73c2 with SMTP id 6a1803df08f44-921e267e9cfmr55970596d6.20.1796424876847;
+        Fri, 04 Dec 2026 14:54:36 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.googlemail.com with ESMTPSA id 6a1803df08f44-921e8d35af6sm17869196d6.16.2026.12.04.14.54.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 14:54:36 -0800 (PST)
+Message-ID: <6bb44016-c84c-473f-89db-ff296241a0b3@ieee.org>
+Date: Fri, 4 Dec 2026 16:54:34 -0600
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,355 +88,312 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 2/3] net: ipa: add IPA v4.1 register definitions
+To: robertijtsma@gmail.com, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Alex Elder <elder@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261125-qcom-ipa-sc8180x-v1-0-48a889acbe6b@gmail.com>
+ <20261125-qcom-ipa-sc8180x-v1-2-48a889acbe6b@gmail.com>
+Content-Language: en-US
+From: Alex Elder <elder@ieee.org>
+In-Reply-To: <20261125-qcom-ipa-sc8180x-v1-2-48a889acbe6b@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] PCI: cs7542: Root Port MSI enable deferred until after endpoint
-  probe
-- [High] PCI: cs7542: cortina_pcie_intx_map() registers
-  handle_simple_irq() for INTx
-- [Medium] PCI: cs7542: cortina_pcie_shutdown() races with
-  cortina_pcie_reset_root_port()
-- [Medium] PCI: cs7542: INT_LINK_DOWN enabled before initial link
-  training in probe
-- [Medium] PCI: cs7542: cortina_pcie_host_init() ignores
-  pp->ecam_enabled
-- [Medium] PCI: cs7542: blocking DBI before pci_bus_set_ops() stalls
-  pci_lock 45 ms
-- [Low] PCI: cs7542: INT_LINK_DOWN remains unmasked when
-  dw_pcie_stop_link() runs
-- [Low] PCI: cs7542: own config ops bypass slot check at offsets >=3D
-  0x200
-- [Low] PCI: cs7542: cortina_pcie_reset_root_port() unmasks IRQs before
-  clearing resetting
-- [Low] PCI: cs7542: cortina_pcie_reset_root_port() mixes guard(mutex)
-  and goto
-- [Low] PCI: dwc: stray extra blank line before endmenu in Kconfig
---
+On 11/24/26 5:01 PM, Robert Ijtsma via B4 Relay wrote:
+> From: Robert Ijtsma <robertijtsma@gmail.com>
+> 
+> Add the IPA v4.1 register table (ipa_regs_v4_1) and map IPA_VERSION_4_1
+> to gsi_regs_v4_0 so SC8180X IPA v4.1 hardware can be driven by the
+> Qualcomm IPA driver.
+> 
+> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 
-commit cd74c745d5af7edb29d42308afe716ec1276fe81
-Author: Fil Dunsky <filipp.dunsky@gmail.com>
+Sashiko did a really nice job doing comparisons and asking
+about certain differences.  I haven't looked very closely
+at what it asks about/comments on, but they seem like the
+kind of thing I'd want to know.
 
-PCI: cs7542: Add CS7542 PCIe host support
+I don't have access to the Qualcomm documentation that
+would allow me to verify that you got all the right
+register offsets and bit positions and field widths.
 
-This commit adds the DesignWare PCIe host controller driver for Cortina
-Systems CS7542 SoCs, including shared INTx/MSI interrupt dispatch,
-DBI/configuration-space filtering, and custom Root Port reset handling.
+But of course you can find your way through these downstream:
+     drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_reg.c
+     drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_reg_i.h
+I don't verify all your bit positions and field widths, but
+I have confirmed all the register offsets you use and they
+match the downstream code.
 
-> diff --git a/drivers/pci/controller/dwc/Kconfig b/drivers/pci/controller/=
-dwc/Kconfig
-> index 0a0d56fcf0ac9..a9b4898017706 100644
-> --- a/drivers/pci/controller/dwc/Kconfig
-> +++ b/drivers/pci/controller/dwc/Kconfig
+It would be very helpful if you would refer in your patches,
+somewhere (maybe in the cover page?) the downstream source
+code you used as a basis for what you do here.
 
-[ ... ]
+Overall this looks good, but there are a few formatting
+issues I point out.
 
-> @@ -577,4 +588,5 @@ config PCIE_ULTRARISC
->  	  By default, this symbol is enabled when ARCH_ULTRARISC is active,
->  	  requiring no further configuration on that platform.
-> =20
-> +
->  endmenu
+> ---
+>   drivers/net/ipa/Makefile           |   2 +-
+>   drivers/net/ipa/gsi_reg.c          |   1 +
+>   drivers/net/ipa/ipa_reg.c          |   2 +
+>   drivers/net/ipa/ipa_reg.h          |   1 +
+>   drivers/net/ipa/reg/ipa_reg-v4.1.c | 475 +++++++++++++++++++++++++++++++++++++
+>   5 files changed, 480 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/ipa/Makefile b/drivers/net/ipa/Makefile
+> index e148ec3..2420af0 100644
+> --- a/drivers/net/ipa/Makefile
+> +++ b/drivers/net/ipa/Makefile
+> @@ -2,7 +2,7 @@
+>   #
+>   # Makefile for the Qualcomm IPA driver.
+>   
+> -IPA_REG_VERSIONS	:=	3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
+> +IPA_REG_VERSIONS	:=	3.1 3.5.1 4.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
+>   
+>   # Some IPA versions can reuse another set of GSI register definitions.
+>   GSI_REG_VERSIONS	:=	3.1 3.5.1 4.0 4.5 4.9 4.11 5.0
+> diff --git a/drivers/net/ipa/gsi_reg.c b/drivers/net/ipa/gsi_reg.c
+> index e13cf83..bad9fc8 100644
+> --- a/drivers/net/ipa/gsi_reg.c
+> +++ b/drivers/net/ipa/gsi_reg.c
+> @@ -96,6 +96,7 @@ static const struct regs *gsi_regs(struct gsi *gsi)
+>   	case IPA_VERSION_3_5_1:
+>   		return &gsi_regs_v3_5_1;
+>   
+> +	case IPA_VERSION_4_1:
+>   	case IPA_VERSION_4_2:
+>   		return &gsi_regs_v4_0;
 
-[Severity: Low]
-This isn't a bug, but this adds an unrelated blank line before endmenu.
+It's nice that the GSI registers are the same.
 
-[ ... ]
-
-> diff --git a/drivers/pci/controller/dwc/pcie-cs7542.c b/drivers/pci/contr=
-oller/dwc/pcie-cs7542.c
+>   
+> diff --git a/drivers/net/ipa/ipa_reg.c b/drivers/net/ipa/ipa_reg.c
+> index 30bd69f..06dffc0 100644
+> --- a/drivers/net/ipa/ipa_reg.c
+> +++ b/drivers/net/ipa/ipa_reg.c
+> @@ -114,6 +114,8 @@ static const struct regs *ipa_regs(enum ipa_version version)
+>   		return &ipa_regs_v3_1;
+>   	case IPA_VERSION_3_5_1:
+>   		return &ipa_regs_v3_5_1;
+> +	case IPA_VERSION_4_1:
+> +		return &ipa_regs_v4_1;
+>   	case IPA_VERSION_4_2:
+>   		return &ipa_regs_v4_2;
+>   	case IPA_VERSION_4_5:
+> diff --git a/drivers/net/ipa/ipa_reg.h b/drivers/net/ipa/ipa_reg.h
+> index 61b7c44..8bf908e 100644
+> --- a/drivers/net/ipa/ipa_reg.h
+> +++ b/drivers/net/ipa/ipa_reg.h
+> @@ -631,6 +631,7 @@ enum ipa_reg_ipa_irq_uc_field_id {
+>   
+>   extern const struct regs ipa_regs_v3_1;
+>   extern const struct regs ipa_regs_v3_5_1;
+> +extern const struct regs ipa_regs_v4_1;
+>   extern const struct regs ipa_regs_v4_2;
+>   extern const struct regs ipa_regs_v4_5;
+>   extern const struct regs ipa_regs_v4_7;
+> diff --git a/drivers/net/ipa/reg/ipa_reg-v4.1.c b/drivers/net/ipa/reg/ipa_reg-v4.1.c
 > new file mode 100644
-> index 0000000000000..4be7a99f006d0
+> index 0000000..75f47b2
 > --- /dev/null
-> +++ b/drivers/pci/controller/dwc/pcie-cs7542.c
-
-[ ... ]
-
-> +static void cortina_pcie_stop_link(struct dw_pcie *pci)
-> +{
-> +	struct cortina_pcie *cp =3D to_cortina_pcie(pci);
-> +	u32 value =3D readl(cp->app + APP_CORE_CONFIG);
+> +++ b/drivers/net/ipa/reg/ipa_reg-v4.1.c
+> @@ -0,0 +1,475 @@
+> +// SPDX-License-Identifier: GPL-2.0
 > +
-> +	writel(value & ~CORE_CFG_LTSSM_EN, cp->app + APP_CORE_CONFIG);
-> +}
+> +/* Copyright (C) 2022 Linaro Ltd. */
 
-[Severity: Low]
-Can cortina_pcie_stop_link() trigger a spurious INT_LINK_DOWN interrupt
-during driver removal or probe error unwind?
+You should probably update at least the date on this copyright.
 
-dw_pcie_host_deinit() and the err_stop_link path of dw_pcie_host_init()
-call dw_pcie_stop_link() before pp->ops->deinit() runs
-cortina_pcie_quiesce().  Because INT_LINK_DOWN is still unmasked and
-cp->resetting is false, cortina_pcie_irq_handler() logs a spurious
-link-lost warning and latches cp->link_lost before dw_pcie_edma_remove().
+> +#include <linux/array_size.h>
+> +#include <linux/bits.h>
+> +#include <linux/types.h>
+> +
+> +#include "../ipa_reg.h"
+> +#include "../ipa_version.h"
+> +
 
-[ ... ]
+In the downstream code, if a version of IPA does not define
+entries in an array (such as in the ipahal_reg_objs[][] array),
+the definitions should use the ones for the immediately *lower*
+version number.  So for IPA_4_1, the values in IPA_4_0 should
+be used.  (I think you know this, but I'm stating it for the
+benefit of anyone who doesn't know.)
 
-> +static struct irq_chip cortina_intx_chip =3D {
-> +	.name		=3D "cortina-INTx",
-> +	.irq_mask	=3D cortina_intx_mask,
-> +	.irq_unmask	=3D cortina_intx_unmask,
+> +static const u32 reg_comp_cfg_fmask[] = {
+. . .
+
+All the same as IPA v4.2 here.
+
+> +
+> +REG_FIELDS(QSB_MAX_READS, qsb_max_reads, 0x00000078);
+> +
+
+I'm pretty sure IPA v4.2 is the only one that defines the
+FILT_ROUT_HASH_EN register.
+
+> +static const u32 reg_filt_rout_hash_flush_fmask[] = {
+> +	[IPV6_ROUTER_HASH]				= BIT(0),
+> +						/* Bits 1-3 reserved */
+> +	[IPV6_FILTER_HASH]				= BIT(4),
+> +						/* Bits 5-7 reserved */
+> +	[IPV4_ROUTER_HASH]				= BIT(8),
+> +						/* Bits 9-11 reserved */
+> +	[IPV4_FILTER_HASH]				= BIT(12),
+> +						/* Bits 13-31 reserved */
 > +};
 > +
-> +static int cortina_pcie_intx_map(struct irq_domain *domain, unsigned int=
- irq,
-> +				 irq_hw_number_t hwirq)
-> +{
-> +	irq_set_chip_and_handler(irq, &cortina_intx_chip, handle_simple_irq);
-> +	irq_set_chip_data(irq, domain->host_data);
-> +	return 0;
-> +}
-
-[Severity: High]
-Should cortina_pcie_intx_map() register handle_level_irq() instead of
-handle_simple_irq()?
-
-cortina_intx_chip provides hardware irq_mask and irq_unmask callbacks
-without irq_disable or IRQCHIP_ONESHOT_SAFE, and cortina_pcie_irq_handler()
-does not mask APP_INT_ENABLE before dispatching.  Unlike handle_level_irq(),
-handle_simple_irq() never calls mask_ack_irq() or mask_irq().
-
-For IRQF_ONESHOT threaded handlers (or any PCI INTx handler under
-threadirqs or CONFIG_PREEMPT_RT), INT_INTX_ASSERT remains unmasked in
-APP_INT_ENABLE while the handler thread runs, allowing an interrupt storm
-or re-entry on shared INTx lines.  It also breaks lazy disable_irq(),
-because handle_simple_irq() returns without masking hardware when an INTx
-arrives while disabled.
-
-[ ... ]
-
-> +	if (cp->link_lost || cp->resetting) {
-> +		ret =3D PCIBIOS_DEVICE_NOT_FOUND;
-> +	} else if (where >=3D RC_CFG_LIMIT || size > RC_CFG_LIMIT - where) {
-> +		*val =3D 0;
-> +		ret =3D PCIBIOS_SUCCESSFUL;
-> +	} else {
-> +		ret =3D pci_generic_config_read(bus, devfn, where, size, val);
-> +	}
-
-[ ... ]
-
-> +	if (cp->link_lost || cp->resetting)
-> +		ret =3D PCIBIOS_DEVICE_NOT_FOUND;
-> +	else if (where >=3D RC_CFG_LIMIT || size > RC_CFG_LIMIT - where)
-> +		ret =3D PCIBIOS_SUCCESSFUL;
-> +	else
-> +		ret =3D pci_generic_config_write(bus, devfn, where, size, val);
-
-[Severity: Low]
-Do cortina_pcie_rd_own_conf() and cortina_pcie_wr_own_conf() bypass the
-PCI_SLOT(devfn) > 0 check for offsets at or above RC_CFG_LIMIT?
-
-Slot validation only happens inside dw_pcie_own_conf_map_bus().  Checking
-RC_CFG_LIMIT first causes config reads to absent root-bus slots at offsets
->=3D 0x200 to return 0 and PCIBIOS_SUCCESSFUL (and writes to return
-PCIBIOS_SUCCESSFUL) instead of PCIBIOS_DEVICE_NOT_FOUND.
-
-[ ... ]
-
-> +static int cortina_pcie_reset_root_port(struct pci_host_bridge *bridge,
-> +					struct pci_dev *root)
-> +{
-> +	struct dw_pcie_rp *pp =3D bridge->bus->sysdata;
-> +	struct dw_pcie *pci =3D to_dw_pcie_from_pp(pp);
-> +	struct cortina_pcie *cp =3D to_cortina_pcie(pci);
-> +	struct pci_ops *saved_ops;
-> +	unsigned long flags;
-> +	u32 mask, status;
-> +	u16 control;
-> +	int ret;
+> +REG_FIELDS(FILT_ROUT_HASH_FLUSH, filt_rout_hash_flush, 0x000014c);
 > +
-> +	guard(mutex)(&cp->reset_lock);
 
-[Severity: Low]
-This isn't a bug, but cortina_pcie_reset_root_port() mixes scope-based
-guard(mutex) with goto finish error unwinding in the same function.  Using
-mutex_lock()/mutex_unlock() or converting the cleanup avoids mixing the two
-styles.
+. . .
 
-[ ... ]
-
-> +	WRITE_ONCE(cp->resetting, true);
-> +	cp->dbi_blocked =3D true;
-> +	mask =3D readl(cp->app + APP_INT_ENABLE) & ~INT_INTX_ASSERT_MASK;
-> +	writel(0, cp->app + APP_INT_ENABLE);
-> +	readl(cp->app + APP_INT_ENABLE);
-> +	raw_spin_unlock_irqrestore(&cp->lock, flags);
-> +
-> +	synchronize_irq(cp->irq);
-> +	/* Drain in-flight PCI config access before resetting the DBI aperture.=
- */
-> +	saved_ops =3D pci_bus_set_ops(root->bus, &cortina_reset_pci_ops);
-
-[Severity: Medium]
-Can setting cp->dbi_blocked before pci_bus_set_ops() stall global pci_lock
-for 45 ms with interrupts disabled?
-
-On ARM, PCI config accesses take raw_spin_lock_irqsave(&pci_lock).  A
-concurrent downstream config reader such as current_link_speed_show() does
-not check dev->block_cfg_access and can race with reset entry:
-
-CPU0                                  CPU1
-                                      pci_bus_read_config_word()
-                                        lock(&pci_lock)
-                                        dw_pcie_other_conf_map_bus()
-                                          dw_pcie_link_up() -> true
-cortina_pcie_reset_root_port()
-  cp->resetting =3D true
-  cp->dbi_blocked =3D true
-  pci_bus_set_ops()
-    lock(&pci_lock)  <-- spins 45 ms
-                                          dw_pcie_prog_outbound_atu()
-                                            mdelay(9) x 5  <-- DBI returns 0
-
-Because cortina_pcie_read_dbi() returns 0 while cp->dbi_blocked is set,
-dw_pcie_prog_outbound_atu() busy-waits 45 ms under pci_lock while CPU0
-spins waiting for it.  Setting cp->dbi_blocked only after synchronize_irq()
-and pci_bus_set_ops() return avoids blocking in-flight config accesses.
-
-[ ... ]
-
-> +finish:
-> +	pci_bus_set_ops(root->bus, saved_ops);
-> +	raw_spin_lock_irqsave(&cp->lock, flags);
-> +	if (!ret) {
-> +		writel(INT_LINK_DOWN | INT_LINK_UP, cp->app + APP_INT_STATUS);
-> +		if (cp->link_lost ||
-> +		    !(readl(cp->app + APP_PM_STATUS) & APP_LINK_ACTIVE))
-> +			ret =3D -ENOLINK;
-> +	}
-> +	if (ret)
-> +		WRITE_ONCE(cp->link_lost, true);
-> +	else
-> +		writel(mask | cp->intx_enabled, cp->app + APP_INT_ENABLE);
-> +	cp->dbi_blocked =3D false;
-> +	WRITE_ONCE(cp->resetting, false);
-> +	raw_spin_unlock_irqrestore(&cp->lock, flags);
-
-[Severity: Low]
-Can unmasking APP_INT_ENABLE before clearing cp->resetting cause an INTx
-handler on another CPU to fail downstream config accesses?
-
-CPU0                                  CPU1
-writel(..., cp->app + APP_INT_ENABLE)
-                                      cortina_pcie_irq_handler()
-                                        generic_handle_domain_irq()
-                                          ...
-                                            cortina_pcie_link_up()
-                                              READ_ONCE(cp->resetting)
-                                                <-- sees true, fails config
-WRITE_ONCE(cp->resetting, false)
-
-INTx dispatch runs without cp->lock, and cortina_pcie_link_up() reads
-cp->resetting locklessly.  Clearing cp->dbi_blocked and cp->resetting
-before writing APP_INT_ENABLE prevents this window.
-
-[ ... ]
-
-> +static int cortina_pcie_host_init(struct dw_pcie_rp *pp)
-> +{
-> +	pp->bridge->ops =3D &cortina_own_pci_ops;
-> +	pp->keep_rp_msi_en =3D true;
-> +	pp->bridge->reset_root_port =3D cortina_pcie_reset_root_port;
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does cortina_pcie_host_init() cause type confusion on bus->sysdata if
-dw_pcie_host_get_resources() enables ECAM?
-
-When the DT config window is 256 MiB-aligned and covers bus-range,
-dw_pcie_host_get_resources() sets pp->ecam_enabled =3D true and assigns
-pp->bridge->sysdata =3D pp->cfg (a struct pci_config_window *).  Overriding
-pp->bridge->ops and reset_root_port without checking pp->ecam_enabled then
-makes cortina_pcie_rd_own_conf(), cortina_pcie_wr_own_conf(), and
-cortina_pcie_reset_root_port() pass that pointer to to_dw_pcie_from_pp()
-and lock cp->lock out of bounds, corrupting memory or panicking during
-probe.  Rejecting pp->ecam_enabled here (or handling ECAM) avoids this.
-
-[ ... ]
-
-> +static const struct dw_pcie_host_ops cortina_pcie_host_ops =3D {
-> +	.init		=3D cortina_pcie_host_init,
-> +	.post_init	=3D cortina_pcie_enable_msi,
-> +	.deinit		=3D cortina_pcie_host_deinit,
-> +	.msi_init	=3D cortina_pcie_msi_init,
+> +static const u32 reg_flavor_0_fmask[] = {
+> +	[MAX_PIPES]					= GENMASK(3, 0),
+> +						/* Bits 4-7 reserved */
+> +	[MAX_CONS_PIPES]				= GENMASK(12, 8),
+> +						/* Bits 13-15 reserved */
+> +	[MAX_PROD_PIPES]				= GENMASK(20, 16),
+> +						/* Bits 21-23 reserved */
+> +	[PROD_LOWEST]					= GENMASK(27, 24),
+> +						/* Bits 28-31 reserved */
 > +};
-
-[Severity: High]
-Does wiring cortina_pcie_enable_msi() to post_init leave Root Port
-PCI_MSI_FLAGS_ENABLE cleared while downstream endpoint drivers probe?
-
-dw_pcie_host_init() runs pci_host_probe(bridge) before pp->ops->post_init().
-Inside pci_host_probe(), pci_msi_init() clears PCI_MSI_FLAGS_ENABLE on the
-Root Port, and pci_bus_add_devices() then synchronously probes downstream
-endpoint drivers before cortina_pcie_enable_msi() ever runs.
-
-If an endpoint driver allocates MSIs and waits for MSI completions during
-probe (for example with CONFIG_PCIEPORTBUS disabled or pcie_pme=3Dnomsi), it
-receives no MSIs and times out.  Similarly, unbinding a Root Port driver
-later can clear PCI_MSI_FLAGS_ENABLE via cortina_pcie_wr_own_conf() and
-break endpoint MSI delivery again.
-
-[ ... ]
-
-> +	irq_set_chained_handler_and_data(cp->irq, cortina_pcie_irq_handler, cp);
-> +	writel(INT_MSI | INT_ERR_MASK, cp->app + APP_INT_ENABLE);
-> +	pci->pp.ops =3D &cortina_pcie_host_ops;
-> +	ret =3D dw_pcie_host_init(&pci->pp);
-
-[Severity: Medium]
-Can unmasking INT_LINK_DOWN before dw_pcie_host_init() permanently latch
-cp->link_lost during initial link training?
-
-INT_ERR_MASK includes INT_LINK_DOWN, and cp->resetting is false during
-probe.  If initial link training or SPEED_CHANGE retraining triggers a
-transient INT_LINK_DOWN, cortina_pcie_irq_handler() sets cp->link_lost =3D
-true and writes 0 to APP_INT_ENABLE, and nothing clears cp->link_lost.
-
-Because dw_pcie_host_init() only aborts on -ETIMEDOUT from
-dw_pcie_wait_for_link() (ignoring -ENODEV and -EIO), probe can either fail
-or return 0 with a permanently dead host controller whose config/DBI
-accesses and interrupts are all blocked.
-
-[ ... ]
-
-> +static void cortina_pcie_shutdown(struct platform_device *pdev)
-> +{
-> +	struct cortina_pcie *cp =3D platform_get_drvdata(pdev);
 > +
-> +	cortina_pcie_quiesce(cp);
-> +	cortina_pcie_stop_link(&cp->pci);
-> +	gpiod_set_value_cansleep(cp->port.perst, 1);
-> +	reset_control_assert(cp->reset);
-> +}
+> +REG_FIELDS(FLAVOR_0, flavor_0, 0x00000210);
 
-[Severity: Medium]
-Can cortina_pcie_shutdown() race with cortina_pcie_reset_root_port()
-because it does not acquire cp->reset_lock?
+Are you sure IPA v4.1 has this register?  I don't see it in
+the downstream code, and I can't check the documentation.
+(If you read it and it reports sensible values, I'd trust
+that it's there.)
 
-device_shutdown() only holds device_lock() on the platform device and its
-parent, so a concurrent secondary bus reset (for example via sysfs reset
-or AER recovery) can interleave with shutdown:
+> +
+> +static const u32 reg_idle_indication_cfg_fmask[] = {
+> +	[ENTER_IDLE_DEBOUNCE_THRESH]			= GENMASK(15, 0),
+> +	[CONST_NON_IDLE_ENABLE]				= BIT(16),
+> +						/* Bits 17-31 reserved */
+> +};
+> +
+> +REG_FIELDS(IDLE_INDICATION_CFG, idle_indication_cfg, 0x00000220);
 
-CPU0                                  CPU1
-cortina_pcie_reset_root_port()
-  lock(&cp->reset_lock)
-  writew(BUS_RESET, dbi_base + ...)
-  usleep_range(2000, 3000)
-                                      cortina_pcie_shutdown()
-                                        cortina_pcie_quiesce()
-                                        reset_control_assert(cp->reset)
-  writew(..., dbi_base + ...)
-    <-- DBI write while in reset
+I concur, 0x220 for the IDLE_INDICATION_CFG register is
+correct for IPA v4.1, while 0x240 is correct for IPA v4.2.
 
-If shutdown finishes while reset_root_port() is sleeping across
-reset_control_assert() or cortina_pcie_start_link(), reset_root_port()
-can also deassert cp->reset and PERST# and re-enable LTSSM after shutdown
-completes.  Acquiring cp->reset_lock before cortina_pcie_quiesce() drains
-any active reset and causes later resets to see cp->link_lost and return
--ENOLINK.
+. . .
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-b4-cs7542-=
-pcie-v4-0-6d0101b281b4@gmail.com?part=3D5
+> +static const u32 reg_endp_init_hol_block_en_fmask[] = {
+> +	[HOL_BLOCK_EN]					= BIT(0),
+> +						/* Bits 1-31 reserved */
+> +};
+> +
+> +REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_EN, endp_init_hol_block_en,
+> +		  0x0000082c, 0x0070);
+> +
+> +static const u32 reg_endp_init_hol_block_timer_fmask[] = {
+> +	[TIMER_BASE_VALUE] = GENMASK(31, 0),
+
+Please align "= GENMASK..." the above with all the others.
+IPA v3.5.1 included this comment too, which might be appropriate:
+/* Entire register is a tick count */
+
+
+> +};
+> +
+> +REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_TIMER, endp_init_hol_block_timer,
+> +		  0x00000830, 0x0070);
+> +
+> +static const u32 reg_endp_init_deaggr_fmask[] = {
+> +	[DEAGGR_HDR_LEN]				= GENMASK(5, 0),
+> +	[SYSPIPE_ERR_DETECTION]				= BIT(6),
+> +	[PACKET_OFFSET_VALID]				= BIT(7),
+> +	[PACKET_OFFSET_LOCATION]			= GENMASK(13, 8),
+> +	[IGNORE_MIN_PKT_ERR]				= BIT(14),
+> +						/* Bit 15 reserved */
+> +	[MAX_PACKET_LEN]				= GENMASK(31, 16),
+> +};
+> +
+> +REG_STRIDE_FIELDS(ENDP_INIT_DEAGGR, endp_init_deaggr, 0x00000834, 0x0070);
+> +
+> +static const u32 reg_endp_init_rsrc_grp_fmask[] = {
+> +	[ENDP_RSRC_GRP] = GENMASK(1, 0),
+
+Please align "= GENMASK..." the above with all the others.
+Also add this, as is done in *all* other definitions:
+			/* Bits 1-31 reserved */
+
+> +};
+> +
+> +REG_STRIDE_FIELDS(ENDP_INIT_RSRC_GRP, endp_init_rsrc_grp, 0x00000838, 0x0070);
+> +
+> +static const u32 reg_endp_init_seq_fmask[] = {
+> +	[SEQ_TYPE]					= GENMASK(7, 0),
+> +	[SEQ_REP_TYPE]					= GENMASK(15, 8),
+> +						/* Bits 16-31 reserved */
+> +};
+> +
+> +REG_STRIDE_FIELDS(ENDP_INIT_SEQ, endp_init_seq, 0x0000083c, 0x0070);
+
+. . .
+
+> +
+> +static const struct reg *reg_array[] = {
+> +	[ENDP_INIT_CTRL] = &reg_endp_init_ctrl,
+> +	[ENDP_FILTER_ROUTER_HSH_CFG] = &reg_endp_filter_router_hsh_cfg,
+> +	[COMP_CFG]			= &reg_comp_cfg,
+> +	[CLKON_CFG]			= &reg_clkon_cfg,
+> +	[ROUTE]				= &reg_route,
+> +	[SHARED_MEM_SIZE]		= &reg_shared_mem_size,
+> +	[QSB_MAX_WRITES]		= &reg_qsb_max_writes,
+> +	[QSB_MAX_READS]			= &reg_qsb_max_reads,
+> +
+
+Why a blank line here?
+
+					-Alex
+
+> +	[FILT_ROUT_HASH_FLUSH]		= &reg_filt_rout_hash_flush,
+> +	[STATE_AGGR_ACTIVE]		= &reg_state_aggr_active,
+> +	[IPA_BCR]			= &reg_ipa_bcr,
+> +	[LOCAL_PKT_PROC_CNTXT]		= &reg_local_pkt_proc_cntxt,
+> +	[AGGR_FORCE_CLOSE]		= &reg_aggr_force_close,
+> +	[COUNTER_CFG]			= &reg_counter_cfg,
+> +	[IPA_TX_CFG]			= &reg_ipa_tx_cfg,
+> +	[FLAVOR_0]			= &reg_flavor_0,
+> +	[IDLE_INDICATION_CFG]		= &reg_idle_indication_cfg,
+> +	[SRC_RSRC_GRP_01_RSRC_TYPE]	= &reg_src_rsrc_grp_01_rsrc_type,
+> +	[SRC_RSRC_GRP_23_RSRC_TYPE]	= &reg_src_rsrc_grp_23_rsrc_type,
+> +	[DST_RSRC_GRP_01_RSRC_TYPE]	= &reg_dst_rsrc_grp_01_rsrc_type,
+> +	[DST_RSRC_GRP_23_RSRC_TYPE]	= &reg_dst_rsrc_grp_23_rsrc_type,
+> +	[ENDP_INIT_CFG]			= &reg_endp_init_cfg,
+> +	[ENDP_INIT_NAT]			= &reg_endp_init_nat,
+> +	[ENDP_INIT_HDR]			= &reg_endp_init_hdr,
+> +	[ENDP_INIT_HDR_EXT]		= &reg_endp_init_hdr_ext,
+> +	[ENDP_INIT_HDR_METADATA_MASK]	= &reg_endp_init_hdr_metadata_mask,
+> +	[ENDP_INIT_MODE]		= &reg_endp_init_mode,
+> +	[ENDP_INIT_AGGR]		= &reg_endp_init_aggr,
+> +	[ENDP_INIT_HOL_BLOCK_EN]	= &reg_endp_init_hol_block_en,
+> +	[ENDP_INIT_HOL_BLOCK_TIMER]	= &reg_endp_init_hol_block_timer,
+> +	[ENDP_INIT_DEAGGR]		= &reg_endp_init_deaggr,
+> +	[ENDP_INIT_RSRC_GRP]		= &reg_endp_init_rsrc_grp,
+> +	[ENDP_INIT_SEQ]			= &reg_endp_init_seq,
+> +	[ENDP_STATUS]			= &reg_endp_status,
+> +	[IPA_IRQ_STTS]			= &reg_ipa_irq_stts,
+> +	[IPA_IRQ_EN]			= &reg_ipa_irq_en,
+> +	[IPA_IRQ_CLR]			= &reg_ipa_irq_clr,
+> +	[IPA_IRQ_UC]			= &reg_ipa_irq_uc,
+> +	[IRQ_SUSPEND_INFO]		= &reg_irq_suspend_info,
+> +	[IRQ_SUSPEND_EN]		= &reg_irq_suspend_en,
+> +	[IRQ_SUSPEND_CLR]		= &reg_irq_suspend_clr,
+> +};
+> +
+> +const struct regs ipa_regs_v4_1 = {
+> +	.reg_count	= ARRAY_SIZE(reg_array),
+> +	.reg		= reg_array,
+> +};
+> 
+
