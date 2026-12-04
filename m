@@ -1,98 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796419218;
-	b=n7fwzD88OkAcHYRybDKPRNWSxTXMDMYgCgVkpl1RuA/e+HNRyqH2jVaL5ysokIKfAssP
-	 qQJR8IpImaavA8+vJhKpO+qxH6CUst+OJRO9QSTUli4Fh3YKl7PfTw1sKBsrCD7mIozh1
-	 5IWf2VMWYwNYbKq3DeVO9dgnsnSyVpPinJFh+PAzBAqNKRCI2n/2Uy9RnWyShzQRZk+UD
-	 Xxmr5pc9r8QKIkAhKJmlIoc8QPwJZRGuOREJGmNs80fo7Nauygexm1X9AMYb/vC0v4aT5
-	 Lmvxs64jFsMLou5Dktv/i3tbVFyyLkGqK5vzSodERYzlAIqtrqjq5oQUPeVpCvTnqag==
+	t=1796419862;
+	b=Ib2BTYSKPCzot8cytPbA2WXZrTaBDJ3rysQAj8tMu2f2u0DGFTMdCiPMmYJQPYVDPsvs
+	 ysX6IaY3FgoAGz9Qxhv5IushxgI/olXlYqMjYuRNfAaP5lJepax3C7JURwe5DzrARrCx9
+	 gbi+DTMN4U/DpPDCbFhIxWBMioHKKEUI5kdzh2aI5bOk8egdSUdKU7V5WcFVXDSg7qd23
+	 SuwsnyYXFkxN2EdSa7GAt4TI3OHb84U8344pv4tHOh6Nzd8L0MGDD2GnkZSlShZfY+Rpw
+	 ynlkB5vQwd/R0RJV+wwmk2vI0Mx8+Iogg0md8sq/qSySvLiN74rliQ2lLH+LOvqRClw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796419218;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9WCWC3qFSt2V3nGcMUDlJYb+Xi5EIovDELu8giOdmeU=;
-	b=zwdv08NE9/+Bf5KVz8A3HxjYwGskKnMNlIqL5mliasSwqHnlPOyxg515tVzbKl4xN6G6
-	 Zw1fVAj/+z5nkLl6S6/b0sIg8DQaRBBY4bVlyM2upqi+QljOsE3ICq9fyOrfmvzLOa2bs
-	 EuNMVYMUq+LKlM4GQhqgktMUj5ZAr3g3l7T+NQNpxv4Tz5R6bIsAagIfM8phKPJW1LyBv
-	 yE+dbnKKrpeXzLSraCw4J0kZVA211PuNECRPxkkjNwIJtEcYzzs29f+5HzCvVNWkTSkmo
-	 B55+424dyVVPp682YDJsuvxYGtyUlSYsEcfQzPT76/usDhNTuxw7hfO0ho84fdntQiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796419862;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=P0ygMc0FRxWLS+U9OTImBkRcvfrtgUEZynEr7L2CZ6A=;
+	b=fUVQG17ivUKQL0wD1xJFRk95lRGfExGH7Y4orQ1dmTw0aYmu8i+jPnHgDmMfi40KbZBi
+	 VKJa3O+HjFTa/VGI6DDQvpN+fci38m9AZTxqkPuOCrqZDOs38Lil0o3wobvfqDeUenTG5
+	 FU59IsONn6FtP+7fgcOvNtWkQmTnOHUsL4g4T2uis+ih9C8Ub7M0wig5M/PerV5DM4hMK
+	 5yJVOMMSoXLa/7b3TWpDG8Eluf6Zu8VkqQEu9Idu5kk0TxMELlurII0FJo7x8XZvrdP/s
+	 NquBTFKikWU8Rtjf7hiZpX4Vl6d8mobQMVSukWZCtEZR+9XqDpJj7e7qWoV5E67sqAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVrcHTfg;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=VqgodvOP;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 089B1606A32F
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 21:20:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 089B1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A2F606A322
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 21:31:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10A2F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVrcHTfg
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f07a960666so14070385ad.1
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 13:20:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796419217; x=1797024017; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9WCWC3qFSt2V3nGcMUDlJYb+Xi5EIovDELu8giOdmeU=;
-        b=GVrcHTfg3NbRcpUTemojsyOR9ennv+rkXAFpf/7PiP6LjTN83W69ELiKJYGFL1NWdq
-         Zj+Qg5D+8E+Wq+v67DwsurdKJTe2JBPXAPU5qJSvpjWu3acEYFJJg4H6mck9uETyAH+B
-         dPcj1tj4pjZC7kCIOzF1ZqFy+CDy2UdSdiBtFVPDTl8rPHiJ6yxno4ueY/3CBrxIUoJ7
-         691YHSSv8xQs3Yzb+Ot8zUM8JEm2WtcecnsDI2sMEW+kTpjBaAk4I79d5Y9B0+HB5UU5
-         zwaQjt6JMSa8wpQvNiEgfbTmOphTaFpkGdLq1PjW0umCM+XAcsPNNzXKOVxMZiIpf6dt
-         aJtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796419217; x=1797024017;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9WCWC3qFSt2V3nGcMUDlJYb+Xi5EIovDELu8giOdmeU=;
-        b=Rw7IV5DOGoEaLMK7YzMDleTiNyz1gpDB4Ap+9lpMBKVKwlcyagllbejCZGo9mB4OYI
-         cmyVHoA3cTAtqO4GmdUvF+O0U2egPFEXR0McSKHJkTwHNU/w+WqK4V0EgLV2tsryks+S
-         KTNg3RJ044/CLU8SDJRJbvp6I7OG2aMBeescpuj0XVTV3B1l7UOZJ8tqtB35ib6foJqH
-         TLQ3iJ8muMeM7xpMTyRJ9fMlTLM5wH64yjF8D5S3KA7tHK8nAk0WunzS8CB+8NC4MocZ
-         j/HYq8lYg7yDRLyXje64FAvNopj5UnhJM/OOdh6JKPW/FK93S5chLB7nbjgzrJiC2P5a
-         Gm4A==
-X-Forwarded-Encrypted: i=1; AL+hErE0HW9h+fFI2UztxsfH/PBtnqq+g63yMWhvs84ELWefYJ2L+TBVWVwhhFmVOFcOvbMqT1Z6WtsFm61o@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNcOQziEnPIQCsii0r1/itmlbkPvP7dTtEApr+8pzIsCAw1Y3L
-	9t+Qfzp6GTXH397/Dq9UcA2lMRM/+G3nohK8Ep4oMFjkPA8jlh+hphT5
-X-Gm-Gg: AZFdTZfbjPIDvn6kgxrYfYIT1UEqm1UT1vGba6t55F6sxOOFe6c4Thahtm8ew6iIR2V
-	pPbvqM2AzKdDxWPVuZFlrFRY/pa8bgEffe8oFmuI75BhftwcZynqg2ZMQ313Fn/S7EkLLEeOlug
-	Xdb9+5zEo2+nHb7Ik0a2XF8BcuOGOvfJdCguWgjnuu+0yoNKW6tD9Xi/LRk5341oUuuHtRv7kje
-	wNEQJqeKiXGXjWb5kI1YcHnuPOnUOqTFScr9Lz1+4RuNLkhHW0RkPAD4u0ixmHiIgobYXDOhgfL
-	4LOjUD3NRXlmiAZIffXozAKUStrfJyi0MqJWAJpbpz7tXc4Er6T5iCE5lZXt0kUtzRUmuYuXp9V
-	wKyMZgpfwFB9pglCUAdqlVCGc4uFIDo02YqGLzUBZZcRNzre40tBtx9iZN13U7zRKzB9Jskc1Sg
-	ICtviLpSde2IfzxEi+YcWqxXfQ0FiX5GsoNXE85I0phHXYPKRCTAxx5KN9b2Za18WYuusatTN3b
-	6jdKKUAeM1nrG5SBC9cmrqUJeQHSV686CWsyXmNZX5fAPJVX8WMideNfA/wFUx0wMV26AyfE2sh
-	mKEtnPgBHzsypm/npRfjc9JF/Bt/Zg0MX9G1
-X-Received: by 2002:a17:903:908:b0:2e9:8505:5471 with SMTP id d9443c01a7336-2f1b9eabbcbmr32135065ad.7.1796419217243;
-        Fri, 04 Dec 2026 13:20:17 -0800 (PST)
-Received: from DESKTOP-NM9EKIA ([2001:e60:8509:32cb:87b:3644:198f:9c15])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7967a2bsm18102185ad.68.2026.12.04.13.20.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 13:20:16 -0800 (PST)
-From: Joonhoe Kim <26rote@gmail.com>
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 6/6] Input: aw86927 - stop playback over suspend, close and shutdown
-Date: Sat,  5 Dec 2026 06:20:14 +0900
-Message-ID: <20261204212014.1760-1-26rote@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <20261124045040.559317-7-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261124045040.559317-1-xiaqinghuan@mail.ustc.edu.cn> <20261124045040.559317-7-xiaqinghuan@mail.ustc.edu.cn>
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=VqgodvOP
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=P0ygMc0FRxWLS+U9OTImBkRcvfrtgUEZynEr7L2CZ6A=; t=1796419860; x=2111779860; 
+	b=VqgodvOPUU6g6JkpX2D9nxJbyRVXGf5uv3qVFsAEK0X5PvRM37K1mJCdNB4NAAz2p/zWK07y+uh
+	oQQn9gGZq7Mk5XxBF7msJjvloqoWJwSJFIwKk3hTkDDcgJsS10v02OOsIAOnJ34FC1h7M+GAaEZEG
+	g/H3AMSJeWgiZ9ARqUrp/DW5vcZ/BlF7KcEo75slEG9SAxLq+8dTVG0icudfQl1ifwS+OUVg9p8ky
+	aa8wTro6dGoU5lDNYSCC8dL/GsWdS3FM7PlmPyjLzOY5Z2ZyKRmmHRmAngpC/h6/h0XA7bVG0VJnn
+	pyLHpAO76ojTwaG49MxBLUO2D+QDNY/k/8/Q==;
+Received: from [179.105.94.163] (helo=[192.168.0.6])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <mcanal@igalia.com>)
+	id 1xZari-00000002G5O-2tiW;
+	Fri, 04 Dec 2026 22:30:50 +0100
+Message-ID: <461549ea-5b5b-4333-81e3-e12da8142805@igalia.com>
+Date: Fri, 4 Dec 2026 18:30:45 -0300
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,18 +59,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] dt-bindings: gpu: v3d: Require resets for BCM2711 and
+ BCM2712
+To: Rob Herring <robh@kernel.org>
+Cc: Iago Toral <itoral@igalia.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Melissa Wen <mwen@igalia.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Nicolas Saenz Julienne <nsaenz@kernel.org>, kernel-dev@igalia.com,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
+References: <20261122-v3d-remove-33-41-v1-0-52152b454ad8@igalia.com>
+ <20261122-v3d-remove-33-41-v1-1-52152b454ad8@igalia.com>
+ <20261204204446.GA1192239-robh@kernel.org>
+From: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
+Content-Language: en-US
+Autocrypt: addr=mcanal@igalia.com; keydata=
+ xsBNBGcCwywBCADgTji02Sv9zjHo26LXKdCaumcSWglfnJ93rwOCNkHfPIBll85LL9G0J7H8
+ /PmEL9y0LPo9/B3fhIpbD8VhSy9Sqz8qVl1oeqSe/rh3M+GceZbFUPpMSk5pNY9wr5raZ63d
+ gJc1cs8XBhuj1EzeE8qbP6JAmsL+NMEmtkkNPfjhX14yqzHDVSqmAFEsh4Vmw6oaTMXvwQ40
+ SkFjtl3sr20y07cJMDe++tFet2fsfKqQNxwiGBZJsjEMO2T+mW7DuV2pKHr9aifWjABY5EPw
+ G7qbrh+hXgfT+njAVg5+BcLz7w9Ju/7iwDMiIY1hx64Ogrpwykj9bXav35GKobicCAwHABEB
+ AAHNIE1hw61yYSBDYW5hbCA8bWNhbmFsQGlnYWxpYS5jb20+wsCRBBMBCAA7FiEE+ORdfQEW
+ dwcppnfRP/MOinaI+qoFAmcCwywCGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQ
+ P/MOinaI+qoUBQgAqz2gzUP7K3EBI24+a5FwFlruQGtim85GAJZXToBtzsfGLLVUSCL3aF/5
+ O335Bh6ViSBgxmowIwVJlS/e+L95CkTGzIIMHgyUZfNefR2L3aZA6cgc9z8cfow62Wu8eXnq
+ GM/+WWvrFQb/dBKKuohfBlpThqDWXxhozazCcJYYHradIuOM8zyMtCLDYwPW7Vqmewa+w994
+ 7Lo4CgOhUXVI2jJSBq3sgHEPxiUBOGxvOt1YBg7H9C37BeZYZxFmU8vh7fbOsvhx7Aqu5xV7
+ FG+1ZMfDkv+PixCuGtR5yPPaqU2XdjDC/9mlRWWQTPzg74RLEw5sz/tIHQPPm6ROCACFls7A
+ TQRnAsMsAQgAxTU8dnqzK6vgODTCW2A6SAzcvKztxae4YjRwN1SuGhJR2isJgQHoOH6oCItW
+ Xc1CGAWnci6doh1DJvbbB7uvkQlbeNxeIz0OzHSiB+pb1ssuT31Hz6QZFbX4q+crregPIhr+
+ 0xeDi6Mtu+paYprI7USGFFjDUvJUf36kK0yuF2XUOBlF0beCQ7Jhc+UoI9Akmvl4sHUrZJzX
+ LMeajARnSBXTcig6h6/NFVkr1mi1uuZfIRNCkxCE8QRYebZLSWxBVr3h7dtOUkq2CzL2kRCK
+ T2rKkmYrvBJTqSvfK3Ba7QrDg3szEe+fENpL3gHtH6h/XQF92EOulm5S5o0I+ceREwARAQAB
+ wsB2BBgBCAAgFiEE+ORdfQEWdwcppnfRP/MOinaI+qoFAmcCwywCGwwACgkQP/MOinaI+qpI
+ zQf+NAcNDBXWHGA3lgvYvOU31+ik9bb30xZ7IqK9MIi6TpZqL7cxNwZ+FAK2GbUWhy+/gPkX
+ it2gCAJsjo/QEKJi7Zh8IgHN+jfim942QZOkU+p/YEcvqBvXa0zqW0sYfyAxkrf/OZfTnNNE
+ Tr+uBKNaQGO2vkn5AX5l8zMl9LCH3/Ieaboni35qEhoD/aM0Kpf93PhCvJGbD4n1DnRhrxm1
+ uEdQ6HUjWghEjC+Jh9xUvJco2tUTepw4OwuPxOvtuPTUa1kgixYyG1Jck/67reJzMigeuYFt
+ raV3P8t/6cmtawVjurhnCDuURyhUrjpRhgFp+lW8OGr6pepHol/WFIOQEg==
+In-Reply-To: <20261204204446.GA1192239-robh@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On Tue, 24 Nov 2026 12:50:40 +0800, Qianhui Xu wrote:
-> Park the chip in standby on suspend, refuse new effects while the device
-> is closed or suspended, and assert reset on shutdown.
+Hi Rob,
 
-Tested v4 on a Lenovo Y700 Gen 5 (TB323FU, Kaanapali) with two AW86937,
-on v7.3 with the whole series applied:
+On 04/12/26 17:44, Rob Herring wrote:
+> On Sun, Nov 22, 2026 at 12:47:23PM -0300, Maíra Canal wrote:
+>> BCM2711 and BCM2712 reset V3D through the reset controller and have no
+>> bridge registers to fall back on. Make "resets" required for them.
+>>
+>> BCM7268 and BCM7278 have a register set for bridge resets, so "resets"
+>> remains optional for them.
+> 
+> What does making resets required have to do with removing these 2
+> chips? No need for that to be in this series. Why don't you just remove
+> these 2 chips?
+> 
 
-- a 5 s rumble on both motors stops when the device is closed after 1 s;
-- a 10 s rumble stops when the system enters s2idle and does not come
-  back after resume;
-- short rumbles work on both motors before and after s2idle.
+This is something I also asked about in the cover letter: is it allowed
+to remove compatibles from bindings? I wasn't sure about this due to
+backward compatibility concerns, so your input would be really valuable.
 
-Tested-by: Joonhoe Kim <26rote@gmail.com> # Lenovo Y700 Gen 5 (TB323FU)
+If it's possible to remove those compatibles, I'll do so and make
+'resets' required for the remaining SoCs (BCM2711 and BCM2712), since
+all existing users already have resets.
+
+Best regards,
+- Maíra
+
+> Do all the users have 'resets' already? If not, add resets to users,
+> wait, and then make it required in the binding.
+> 
+> Rob
+
