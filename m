@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386355;
-	b=R/yP4S2n9kkxbXYWoRSTaK7Q9GaSnHS0FdKMQQd9vfRuLwrmjXVtmTwtgAngX60vg8uL
-	 FnzVmTj/qgulPc1Go2+WHbeJl0/KhKP6xvSgpBu1NWAMlvAvTUKSDVux30DhCNQc60uCy
-	 or3voGhWh40wNo66waU5bnlUpzO0aFhA5/h06zI0Ye3uSi1R/nLlD2C20fQpL28Ll0JCE
-	 BWfIwknV2WXJp/bR2/aZMkjWJxJBIlzWLJGHqQjmXB3vfArauwDIMG1+je2Ogf18WzLPf
-	 TOCBpZeI2so4P22AYLA8RV8YX9n7Dqli1E0EunKVcB1rGcAnOS6JFb3dtDceIz4f2ZQ==
+	t=1796386364;
+	b=KKj3aWPm8goov8I3QelbAyzDtr99VvQ+QuZ+MWxGHIQybJYJTlGXj9MSHNOXwoO6Z/u/
+	 NgpFGBacSwWcvwJ+XNNbPGaQ9wOCY71mZpx5HGtD6NXdd4SnG5xZYmfyJ0iRrF4u0cvVg
+	 1BrXdKCUU8iaOj2YmDDxPYqQSO47SwV3f0M/pLxqxa1BYoh3kKv0wxEU3HUiCtXJW00hA
+	 s7dP57BK0gM+NZrK8k+ZoWj4ioqiiJgN3cUQQG7sOJT7AWkoop60GC4bJK3gL2kEe1X5U
+	 3a/yLQ2BXRBf/uSFIoQ26Xcin334oAv4eHQcKk3FxbAODTK2UnIlxwEHvOOnvml4eBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386355;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=bHahlYL7gCZH54FwKUw3+Qz0Gx8yP0Bu6OSXOHlIkCo=;
-	b=DLctNt4Wngp49uyAPOmdPy/5UPY2sAIZLBKK6lw4VmsO23mLkpl0zB5HDYbDW2a0X9qU
-	 JgpdTOl9cXYGW3Oc/W81UMkRXJsQzJIj96Rmq7PgaKIkdY6GKDXRzCXIYDRiN6xsbWGAL
-	 PmsNVK0bpiHA8p20OoCpOb6PrNMRn6SRsDw3xW8GG5Bc4sc5hFBBBnuBu1vH19vpXf7Le
-	 MsRdNHCtJ70Y6KzVxaTn2hqLBImfzHA1rkPbaC24PRWyqKGmuA0NamBi0HDCEwWT8LQUd
-	 hPng0ohqER5mBPQ2JMyjA43ugXhXKgXOMMTSiWf8hzysppJYdJIrsqIUP/03LjFEGhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386364;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=YQF3JDsi+gq7Pt5tRytAp7hcJEohEDbKqIUCOAfadGs=;
+	b=zydC55aoDGClSMwXb7GEkd9rSeXFLTW282JLnXPOOqUHzHD5V6i/qshs6AdlmmZ/k5pB
+	 Nonohb7FENAy+lWGvnu71aXZG0iOGlLxjDQRs/vuU9fMpRppNLhhCNXhwHcoTupRXLM+D
+	 evGk73gIKyU6z8p0ZILjIXb31zcOts1rwYZjbbhojoau+sUWuIQL0Am1Tb9W/ecN7nc+x
+	 tCgcLDYeiO2ntxxYGWNgFQUxtwtNO1LfjQNEJqfDctuzPSzqCodO70EdAwfghpVCTDfW/
+	 gxskhCPhGcTsgiY0mLLXYyqbDAgOi8J7QV80nVb4+sPZ64iL2HoOhY7EB+JroGuEE0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLNtG0+D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JXPbbcdU;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F0D606A32F;
-	Fri,  4 Dec 2026 12:12:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA6E606A322;
+	Fri,  4 Dec 2026 12:12:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA6E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLNtG0+D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9B461F000C2;
-	Fri,  4 Dec 2026 12:12:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386355;
-	bh=bHahlYL7gCZH54FwKUw3+Qz0Gx8yP0Bu6OSXOHlIkCo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YLNtG0+DO+/+JIT+vUY8aqH4iu/im5ymCFiFgE61fJSfmLR+aONYXvRl/zLAmALX8
-	 cOp03mGMYnDfubkH7kQZzc6LXlkCrSa/akWRYJA7rYuxuvDYnPZwpQhIr4vHn46Eke
-	 vaEUme2Rm3HKTqFFH7dWutgwI79gtx0fbtmijnSC8DyKJmem2CjBBJffJDMAiMyhFJ
-	 rhFzEFAqfpPa7hGbuhMSn0v6K1dbbPQfYnMV/LBMFfv/eW7tJ+BSBaObV0AZP8++Le
-	 wk7YORkbx4U/R3BFbPHcPxaZnGz8ysz2+9bpdKwTdbSV6wgU7zKjofmC7P0KhzbNwl
-	 4lmKin99QWyIg==
-Message-ID: <sashiko-outbox-249765@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 04/24] ASoC: qcom: sdw: add per-direction stream
- runtimes for multi_direction links
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204113101.1141644-5-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261204113101.1141644-5-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:12:33 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JXPbbcdU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796386363; x=1827922363;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=YQF3JDsi+gq7Pt5tRytAp7hcJEohEDbKqIUCOAfadGs=;
+  b=JXPbbcdUJElSZsPfwkSk83aefjrNp8Fu0+8ZzFVk/OsGd8k/Bf5qDYWE
+   qnbZlVcuNSBr7+tQZv+ch8aoIuxaa3a/JZX+4WQb1sPFGA6CnFnGGMHNp
+   YWI/+1Egn3I/EbL2PeS1Co9cosV9rvnh15t9zUcHyUdYboqWXsqf8IxFR
+   QLV7uHdj1GU+a0dEUdhNjt+XsozKLCtUDkZchAy7m3shDQyDSxvhKXzc6
+   l/PGh1kohFsKHiI706+r3fNPywejW9izGswNk0MzAJKHuBTrsSTzo3vA8
+   VBT8kLhF6yiGF4iKrKUzA7z9lBE1lElx+i7PqtrRJFOqvIjzwuvtEmOXa
+   Q==;
+X-CSE-ConnectionGUID: AIkB14FtQ8qP2D4VU0Frmw==
+X-CSE-MsgGUID: /c+7fUk0RsO4hzaFOJdnNg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5377292"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5377292"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:12:15 -0800
+X-CSE-ConnectionGUID: buF6tKdASqGFzUHEXichmw==
+X-CSE-MsgGUID: iYepNvYlRHy6mfAt21Q4lw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14546938"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:12:11 -0800
+Date: Fri, 4 Dec 2026 14:12:09 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux@analog.com,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Subject: Re: [PATCH v2 11/11] iio: adc: ad7793: add firmware support
+Message-ID: <axKuGWDVqze8JLqq@ashevche-desk.local>
+References: <20261202-iio-adi-legacy-platdata-v2-0-0fd64abe73f4@analog.com>
+ <20261202-iio-adi-legacy-platdata-v2-11-0fd64abe73f4@analog.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,279 +85,257 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202-iio-adi-legacy-platdata-v2-11-0fd64abe73f4@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] ASoC: qcom: sdw: leak and skipped master DAI in
-  qcom_snd_sdw_setup_dir()
-- [High] ASoC: soc-dai: NULL ops dereference in
-  snd_soc_dai_get/set_stream()
-- [High] ASoC: qcom: missing qcom_snd_is_sdw_dai() guard in
-  qcom_snd_sdw_shutdown()
-- [Medium] ASoC: qcom: sdw: state check misses SDW_STREAM_RELEASED after
-  hw_free
-- [Low] ASoC: qcom: sdw: un-updated qcom_snd_sdw_get_stream() and
-  startup kernel-doc
-- [Low] ASoC: qcom: sdw: stale sdw_release_stream() doc in
-  qcom_snd_sdw_startup()
---
+On Wed, Dec 02, 2026 at 05:05:43PM +0000, Nuno Sá wrote:
+> The driver refuses to probe without platform data, which no one can
+> provide anymore. That means the driver can not be used at all on a
+> modern system.
+> 
+> Get the configuration from firmware properties instead, following the
+> binding:
+> 
+> - The reference is REFIN (REFIN1) if refin-supply is present, REFIN2 if
+>   refin2-supply is present, and the internal 1.17 V reference otherwise.
+>   Parts without an internal reference need refin-supply.
+> - An external clock on the CLK pin is used if given. A 128 kHz clock
+>   is divided by 2 internally.
+> - The input buffer stays enabled (as it is at power-up) unless
+>   adi,low-source-impedance is set, and unipolar coding is used unless
+>   bipolar is set.
+> - The bias voltage generator and the excitation current sources get
+>   their own properties.
+> 
+> Also add an OF match table.
 
-commit 4ced7dc60766c6a8522f7fc64244cb10f6e35c6f
-Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+...
 
-ASoC: qcom: sdw: add per-direction stream runtimes for multi_direction links
+> +#include <linux/clk.h>
+>  #include <linux/interrupt.h>
+>  #include <linux/device.h>
+>  #include <linux/kernel.h>
+> +#include <linux/property.h>
+>  #include <linux/slab.h>
+> +#include <linux/string.h>
+>  #include <linux/sysfs.h>
+>  #include <linux/spi/spi.h>
+>  #include <linux/regulator/consumer.h>
 
-This commit splits the Qualcomm SoundWire startup, prepare, hw_free, and
-shutdown helpers into per-direction operations so that multi_direction_code=
-cs
-links allocate and manage separate sdw_stream_runtime instances for playback
-and capture.  It also adds a sdw_find_dir_stream() helper and suffixes
-allocated stream names with "-Playback" or "-Capture".
+>  #include <linux/sched.h>
+>  #include <linux/delay.h>
+>  #include <linux/module.h>
+> +#include <linux/units.h>
 
-> diff --git a/sound/soc/qcom/sdw.c b/sound/soc/qcom/sdw.c
-> index e19adb7c750b0..35b35f43d6fed 100644
-> --- a/sound/soc/qcom/sdw.c
-> +++ b/sound/soc/qcom/sdw.c
+No. With so many additions, please cleanup the mess first with two additional
+patches:
+- sort each group alphabetically
+- rework in accordance with IWYU
 
-[ ... ]
+>  #include <linux/iio/iio.h>
+>  #include <linux/iio/sysfs.h>
 
-> +static struct sdw_stream_runtime *
-> +sdw_find_dir_stream(struct snd_soc_pcm_runtime *rtd, int dir)
+...
+
+> +static int ad7793_parse_excitation(struct device *dev,
+> +				   struct ad7793_config *cfg)
+
+I would use a single line.
+
 > +{
-> +	struct snd_soc_dai *codec_dai;
-> +	struct sdw_stream_runtime *sr;
-> +	int i;
-> +
-> +	for_each_rtd_codec_dais(rtd, i, codec_dai) {
-> +		if (!snd_soc_dai_stream_valid(codec_dai, dir))
-> +			continue;
-> +		sr =3D snd_soc_dai_get_stream(codec_dai, dir);
-> +		if (!IS_ERR(sr) && sr)
-> +			return sr;
+> +	static const char * const iout_pins[] = { "iout1", "iout2" };
+> +	u32 pins[] = { 1, 2 };
+> +	const char *names[2];
+> +	u32 val;
+> +	int ret;
+
+> +	ret = device_property_read_u32(dev, "adi,excitation-current-microamp", &val);
+> +	/* Excitation pins only matter if the excitation current is enabled */
+> +	if (ret)
+> +		return 0;
+
+All corner case errors (when property *is* there) are ignored. Instead, check for
+property presence.
+
+	/* Excitation pins only matter if the excitation current is enabled */
+	if (!device_property_present(dev, propname))
+		return 0;
+
+	ret = device_property_read_u32(dev, "adi,excitation-current-microamp", &val);
+	if (ret)
+		return ret;
+
+
+> +	switch (val) {
+> +	case 10:
+> +		cfg->exitation_current = AD7793_IX_10uA;
+> +		break;
+> +	case 210:
+> +		cfg->exitation_current = AD7793_IX_210uA;
+> +		break;
+> +	case 1000:
+> +		cfg->exitation_current = AD7793_IX_1mA;
+> +		break;
+> +	default:
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "Invalid excitation current: %u\n", val);
 > +	}
-> +	return NULL;
+> +
+> +	if (device_property_present(dev, "adi,excitation-pins")) {
+> +		ret = device_property_read_string_array(dev, "adi,excitation-pins",
+> +							names, ARRAY_SIZE(names));
+> +		if (ret != ARRAY_SIZE(names))
+
+> +			return dev_err_probe(dev, ret < 0 ? ret : -EINVAL,
+> +					     "Invalid adi,excitation-pins\n");
+
+Unroll this mess.
+
+		ret = device_property_read_string_array(dev, "adi,excitation-pins",
+							names, ARRAY_SIZE(names));
+		if (ret < 0)
+			return ret;
+
+> +		/* IOUT pin number for IEXC1 and IEXC2 */
+> +		for (unsigned int i = 0; i < ARRAY_SIZE(names); i++) {
+> +			ret = match_string(iout_pins, ARRAY_SIZE(iout_pins),
+> +					   names[i]);
+> +			if (ret < 0)
+> +				return dev_err_probe(dev, ret,
+> +						     "Invalid adi,excitation-pins\n");
+> +
+> +			pins[i] = ret + 1;
+> +		}
+
+Hmm... Can device_property_match_property_string() be helpful here?
+Or maybe device_property_match_string() in a loop?
+
+> +	}
+> +
+> +	if (pins[0] == 1 && pins[1] == 2)
+> +		cfg->current_source_direction = AD7793_IEXEC1_IOUT1_IEXEC2_IOUT2;
+> +	else if (pins[0] == 2 && pins[1] == 1)
+> +		cfg->current_source_direction = AD7793_IEXEC1_IOUT2_IEXEC2_IOUT1;
+> +	else if (pins[0] == 1)
+> +		cfg->current_source_direction = AD7793_IEXEC1_IEXEC2_IOUT1;
+> +	else
+> +		cfg->current_source_direction = AD7793_IEXEC1_IEXEC2_IOUT2;
+> +
+> +	return 0;
 > +}
 
-[Severity: High]
-Can calling snd_soc_dai_get_stream() here cause a NULL pointer dereference
-when a codec DAI leaves dai->driver->ops as NULL?
+...
 
-Unlike the other helpers in sound/soc/soc-dai.c, snd_soc_dai_get_stream()
-and snd_soc_dai_set_stream() dereference dai->driver->ops->get_stream and
-->set_stream without checking dai->driver->ops for NULL.  Because
-qcom_snd_sdw_shutdown() now calls sdw_find_dir_stream() without checking
-qcom_snd_is_sdw_dai(), closing speaker playback on QCS8550 boards using
-aw88166 (which has .ops =3D=3D NULL on PRIMARY_MI2S_RX in
-qcs8550-ayntec-common.dtsi) dereferences NULL dai->driver->ops and oopses.
+> +static int ad7793_parse_fw(struct device *dev, struct ad7793_config *cfg,
+> +			   unsigned int *vref_mv)
 
-[ ... ]
+_mV
 
-> @@ -50,43 +96,42 @@ static bool qcom_snd_is_sdw_dai(int id)
->  	return false;
->  }
-> =20
-> -/**
-> - * qcom_snd_sdw_startup() - Helper to start Soundwire stream for SoC aud=
-io card
-> - * @substream: The PCM substream from audio, as passed to snd_soc_ops->s=
-tartup()
-> - *
-> - * Helper for the SoC audio card (snd_soc_ops->startup()) to allocate an=
-d set
-> - * Soundwire stream runtime to each codec DAI.
-> - *
-> - * The shutdown() callback should call sdw_release_stream() on the same
-> - * sdw_stream_runtime.
-> - *
-> - * Return: 0 or errno
-> +/*
-> + * Allocate a stream runtime for one direction and set it on the codec D=
-AIs
-> + * of that direction.
->   */
-> -int qcom_snd_sdw_startup(struct snd_pcm_substream *substream)
-> +static int qcom_snd_sdw_setup_dir(struct snd_soc_pcm_runtime *rtd, int d=
-ir)
->  {
-> -	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
-> -	struct snd_soc_dai *cpu_dai =3D snd_soc_rtd_to_cpu(rtd, 0);
-> -	u32 rx_ch[SDW_MAX_PORTS], tx_ch[SDW_MAX_PORTS];
-> +	const char *cpu_name =3D snd_soc_rtd_to_cpu(rtd, 0)->name;
->  	struct sdw_stream_runtime *sruntime;
->  	struct snd_soc_dai *codec_dai;
-> +	u32 rx_ch[SDW_MAX_PORTS], tx_ch[SDW_MAX_PORTS];
->  	u32 rx_ch_cnt =3D 0, tx_ch_cnt =3D 0;
->  	int ret, i, j;
-> +	bool used =3D false;
-> =20
-> -	if (!qcom_snd_is_sdw_dai(cpu_dai->id))
-> +	for_each_rtd_codec_dais(rtd, i, codec_dai) {
-> +		if (snd_soc_dai_stream_valid(codec_dai, dir)) {
-> +			used =3D true;
-> +			break;
-> +		}
-> +	}
-> +	if (!used)
->  		return 0;
-> =20
-> -	sruntime =3D sdw_alloc_stream(cpu_dai->name, SDW_STREAM_PCM);
-> +	sruntime =3D qcom_snd_sdw_alloc_stream(cpu_name, dir);
->  	if (!sruntime)
->  		return -ENOMEM;
-> =20
->  	for_each_rtd_codec_dais(rtd, i, codec_dai) {
-> -		ret =3D snd_soc_dai_set_stream(codec_dai, sruntime,
-> -					     substream->stream);
-> +		if (!snd_soc_dai_stream_valid(codec_dai, dir))
+> +{
+> +	static const char * const vbias_pins[] = { "ain1", "ain2", "ain3" };
+> +	static const char * const refin_names[] = { "refin", "refin2" };
+> +	unsigned long rate;
+> +	struct clk *clk;
+> +	int ret;
+> +
+> +	cfg->refsel = AD7793_REFSEL_INTERNAL;
+> +	for (unsigned int i = 0; i < ARRAY_SIZE(refin_names); i++) {
+> +		ret = devm_regulator_get_enable_read_voltage(dev, refin_names[i]);
+> +		if (ret < 0 && ret != -ENODEV)
+> +			return dev_err_probe(dev, ret, "Failed to get %s voltage\n",
+> +					     refin_names[i]);
+> +		if (ret == -ENODEV)
 > +			continue;
-> +
-> +		ret =3D snd_soc_dai_set_stream(codec_dai, sruntime, dir);
->  		if (ret < 0 && ret !=3D -ENOTSUPP) {
->  			dev_err(rtd->dev, "Failed to set sdw stream on %s\n", codec_dai->name=
-);
-> -			goto err_set_stream;
-> +			goto err;
->  		} else if (ret =3D=3D -ENOTSUPP) {
-> -			/* Ignore unsupported */
->  			continue;
->  		}
 
-[Severity: High]
-Does filtering by snd_soc_dai_stream_valid() here skip direction-mismatched
-SoundWire master DAIs and leak sruntime and sruntime->name?
+Deduplicate ENODEV check, we do this with if-else-if chain.
 
-On SM8650 WCD Capture (wcd-capture-dai-link in sm8650-hdk.dts), swr2 has
-qcom,dout-ports =3D <1>, so qcom_swrm_register_dais() registers DAI 0
-(<&swr2 0>) as playback-only.  Previously <&swr2 0> still received and
-returned sruntime, whereas now both qcom_snd_sdw_setup_dir() and
-sdw_find_dir_stream() skip it, breaking master stream assignment and leaving
-sdw_find_dir_stream() to return NULL at shutdown because <&wcd939x 1> has no
-.get_stream.
+> +		cfg->refsel = i;
+> +		*vref_mv = ret / 1000;
 
-Links that match qcom_snd_is_sdw_dai() but only have non-SoundWire codecs
-(such as va-dai-link on TX_CODEC_DMA_TX_3 with <&lpass_vamacro 0> in
-sm8550-mtp.dts) also allocate sruntime and its kasprintf()-allocated name
-here, skip every codec on -ENOTSUPP, and leak both allocations on every
-open/close cycle.
+Introduce MICROVOLT_PER_MILLIVOLT in units.h eventually and use it here.
 
-[ ... ]
-
-> +/**
-> + * qcom_snd_sdw_startup() - Helper to start Soundwire stream for SoC aud=
-io card
-> + * @substream: The PCM substream from audio, as passed to snd_soc_ops->s=
-tartup()
-> + *
-> + * Helper for the SoC audio card (snd_soc_ops->startup()) to allocate an=
-d set
-> + * Soundwire stream runtime to each codec DAI.
-> + *
-> + * The shutdown() callback should call sdw_release_stream() on the same
-> + * sdw_stream_runtime.
-> + *
-> + * Return: 0 or errno
-> + */
-
-[Severity: Low]
-Should this kernel-doc be updated to say that shutdown() must call
-qcom_snd_sdw_shutdown() instead of sdw_release_stream()?
-
-Now that qcom_snd_sdw_alloc_stream() allocates sr->name with kasprintf()
-and qcom_snd_sdw_startup() can allocate a second runtime on
-multi_direction_codecs links, calling sdw_release_stream() directly leaks
-sr->name and any opposite-direction stream runtime.
-
-[ ... ]
-
-> +	if (rtd->dai_link->multi_direction_codecs) {
-> +		struct sdw_stream_runtime *sr_opp =3D
-> +			sdw_find_dir_stream(rtd, substream->stream ^ 1);
-> +
-> +		/* Skip if no slave registered at hw_params (e.g. VI off) */
-> +		if (sr_opp && sr_opp->state !=3D SDW_STREAM_ALLOCATED) {
-> +			ret =3D qcom_snd_sdw_prepare_dir(rtd,
-> +						       substream->stream ^ 1);
-> +			if (ret) {
-> +				struct sdw_stream_runtime *sr =3D
-> +					sdw_find_dir_stream(rtd, substream->stream);
-> +				if (sr) {
-> +					sdw_disable_stream(sr);
-> +					sdw_deprepare_stream(sr);
-> +				}
-> +				return ret;
-> +			}
-> +		}
->  	}
-
-[Severity: Medium]
-Does checking sr_opp->state !=3D SDW_STREAM_ALLOCATED fail on a second
-hw_params/prepare cycle after hw_free when no opposite-direction slave
-registers?
-
-During hw_free (or hw_params error rollback), qcom_swrm_hw_free() calls
-sdw_stream_remove_master(), which sets sr_opp->state to SDW_STREAM_RELEASED
-once master_list is empty rather than back to SDW_STREAM_ALLOCATED.  On the
-next hw_params without an opposite-direction slave (for example, V/I sense
-disabled), sdw_stream_add_master() leaves sr_opp->state as
-SDW_STREAM_RELEASED, so qcom_snd_sdw_prepare() calls
-sdw_prepare_stream(sr_opp), which fails with -EINVAL and tears down the
-primary stream.
-
-qcom_snd_sdw_hw_free() uses the same sr->state !=3D SDW_STREAM_ALLOCATED
-guard, so it can also invoke sdw_disable_stream() and sdw_deprepare_stream()
-on an unprepared opposite-direction stream in SDW_STREAM_RELEASED or
-SDW_STREAM_CONFIGURED state.
-
-[ ... ]
-
-> @@ -188,9 +299,16 @@ EXPORT_SYMBOL_GPL(qcom_snd_sdw_get_stream);
-
-[Severity: Low]
-Should qcom_snd_sdw_get_stream() also delegate to sdw_find_dir_stream()
-instead of keeping its open-coded loop?
-
-qcom_swrm_get_sdw_stream() ignores its direction argument and returns
-ctrl->sruntime[dai->id], so without snd_soc_dai_stream_valid() filtering,
-qcom_snd_sdw_get_stream() can return the opposite direction's stream on
-multi_direction_codecs links.  The startup kernel-doc also still directs
-callers to sdw_release_stream() rather than qcom_snd_sdw_shutdown().
-
->  void qcom_snd_sdw_shutdown(struct snd_pcm_substream *substream)
->  {
-> -	struct sdw_stream_runtime *sruntime =3D qcom_snd_sdw_get_stream(substre=
-am);
-> +	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
-> +
-> +	qcom_snd_sdw_release_stream(sdw_find_dir_stream(rtd, substream->stream)=
-);
-> =20
-> -	sdw_release_stream(sruntime);
-> +	if (rtd->dai_link->multi_direction_codecs) {
-> +		struct sdw_stream_runtime *sr;
-> +
-> +		sr =3D sdw_find_dir_stream(rtd, substream->stream ^ 1);
-> +		qcom_snd_sdw_release_stream(sr);
+> +		break;
 > +	}
->  }
->  EXPORT_SYMBOL_GPL(qcom_snd_sdw_shutdown);
+> +
+> +	if (cfg->refsel == AD7793_REFSEL_INTERNAL)
+> +		*vref_mv = 1170;
+> +
+> +	clk = devm_clk_get_optional_enabled(dev, NULL);
+> +	if (IS_ERR(clk))
+> +		return dev_err_probe(dev, PTR_ERR(clk), "Failed to get clock\n");
+> +
+> +	if (clk) {
+> +		rate = clk_get_rate(clk);
+> +		if (rate == 64 * HZ_PER_KHZ)
+> +			cfg->clock_src = AD7793_CLK_SRC_EXT;
+> +		else if (rate == 128 * HZ_PER_KHZ)
+> +			cfg->clock_src = AD7793_CLK_SRC_EXT_DIV2;
+> +		else
+> +			return dev_err_probe(dev, -EINVAL,
+> +					     "Invalid clock rate: %lu Hz\n", rate);
+> +	}
+> +
+> +	if (device_property_present(dev, "adi,vbias-pin")) {
+> +		ret = device_property_match_property_string(dev, "adi,vbias-pin",
+> +							    vbias_pins,
+> +							    ARRAY_SIZE(vbias_pins));
+> +		if (ret < 0)
+> +			return dev_err_probe(dev, ret, "Invalid adi,vbias-pin\n");
+> +
+> +		cfg->bias_voltage = AD7793_BIAS_VOLTAGE_AIN1 + ret;
+> +		cfg->boost_enable = device_property_read_bool(dev, "adi,vbias-boost-enable");
+> +	}
+> +
+> +	cfg->buffered = !device_property_read_bool(dev, "adi,low-source-impedance");
+> +	cfg->unipolar = !device_property_read_bool(dev, "bipolar");
+> +
+> +	return ad7793_parse_excitation(dev, cfg);
+> +}
 
-[Severity: High]
-Is a qcom_snd_is_sdw_dai(cpu_dai->id) guard missing at the start of
-qcom_snd_sdw_shutdown()?
+...
 
-Previously qcom_snd_sdw_get_stream() returned NULL early for non-SoundWire
-CPU DAIs.  Because machine drivers like sc8280xp.c attach
-qcom_snd_sdw_shutdown() to all BE links, removing that guard causes
-sdw_find_dir_stream() to run on non-SoundWire links such as PRIMARY_MI2S_RX
-with aw88166 (.ops =3D=3D NULL) on QCS8550 boards (qcs8550-ayntec-common.dt=
-si),
-triggering a NULL pointer dereference in snd_soc_dai_get_stream() while
-closing PCM playback.
+>  static int ad7793_probe(struct spi_device *spi)
+>  {
+>  	static const char * const supplies[] = { "avdd", "dvdd" };
+>  	struct device *dev = &spi->dev;
+> -	const struct ad7793_config *cfg = dev_get_platdata(dev);
+> +	struct ad7793_config cfg = { };
+>  	struct ad7793_state *st;
+>  	struct iio_dev *indio_dev;
+> -	int ret, vref_mv = 0;
+> -
+> -	if (!cfg)
+> -		return dev_err_probe(dev, -ENODEV, "no platform data?\n");
+> +	unsigned int vref_mv;
 
-If any non-SoundWire codec DAI implements .get_stream, this would also pass
-that foreign pointer to qcom_snd_sdw_release_stream() and free memory that
-qcom_snd_sdw_startup() never allocated.
+_mV
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113101.1141=
-644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D4
+> +	int ret;
+
+...
+
+> +static const struct of_device_id ad7793_of_match[] = {
+> +	{ .compatible = "adi,ad7785", .data = &ad7793_chip_info_tbl[ID_AD7785] },
+> +	{ .compatible = "adi,ad7792", .data = &ad7793_chip_info_tbl[ID_AD7792] },
+> +	{ .compatible = "adi,ad7793", .data = &ad7793_chip_info_tbl[ID_AD7793] },
+> +	{ .compatible = "adi,ad7794", .data = &ad7793_chip_info_tbl[ID_AD7794] },
+> +	{ .compatible = "adi,ad7795", .data = &ad7793_chip_info_tbl[ID_AD7795] },
+> +	{ .compatible = "adi,ad7796", .data = &ad7793_chip_info_tbl[ID_AD7796] },
+> +	{ .compatible = "adi,ad7797", .data = &ad7793_chip_info_tbl[ID_AD7797] },
+> +	{ .compatible = "adi,ad7798", .data = &ad7793_chip_info_tbl[ID_AD7798] },
+> +	{ .compatible = "adi,ad7799", .data = &ad7793_chip_info_tbl[ID_AD7799] },
+> +	{ }
+> +};
+
+I have a feeling that this patch may be split to more.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
