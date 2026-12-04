@@ -1,66 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387355;
-	b=WVOeOT7tTfr3vpHWx109GW8Ps25cUsHyMu+mh5OKMdauxePYx75EnvdRJr3IupveRaQl
-	 JbX6jccWMECt3ZM08cErswGvuDoJj6U8DEBBMhpX48n/0ZW1kEtZZm4KWiBMMXw8wI0gW
-	 feb2/FefN5MZE/ay5fOv9KFJHcL16J+DD9L9pB5SbHbcacPruQ4cnKm4i4e4/n1pHk3Vf
-	 TxOBGF4B0X7cpRBjOmuol0Z3EcBK/E6scaRajtbBSGPJ30AgcYpGbvzI3kW0Kp+jeCmhK
-	 uvTf5016nul0Tb5lEed5v2IZ8uCCShZAi/YN0y0noFEiNELNJhy/CfDWNmg2Uiwtlpw==
+	t=1796387412;
+	b=dTA+mj0xxVwBnUUEl4/H0VFOp+FL/rklW+p71uRM3ENSK4aF00iwQyA7gJZGeaZuMLRP
+	 jgieqfNZkNOUQpb9HXNSe5GogS17ZW4bP9E3PExsgWy7jtDbWdq81jWJTQsC9LWmH800U
+	 LY8gBOlgs/vMVuux1EnEevUD1ed1sQhO2sllTmNX8wd0qaKjOSv2843g6QBe4cMM+OTT8
+	 7ModDAq4nYqwZLz5PfjTbkaKWs3e5AS+Mb5cZBOTqfq8+tnG9DPBOOG4EbIEWzSHo2FVl
+	 5gQrL4gFvuNFHtGDQwKiv6/wrXPEr9QuyY4mHBU56kMDUSn9jtZUyIb0MP8JltvAmPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387355;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=H4qz7o8SZzaR1t8TVl+EmJodiiZIRlmhMZn31zJY50M=;
-	b=0OwVW+yiBWINNqkGlKa1TUnXWhs+IrBjyreEW3idSQ73OdobLAw2CT/QHT4cwAWzikbD
-	 wjPlLxIH/1bxFizPDlCLCTw4t2kEQYS6bDVLfHGRVKTqX5dhds6tOU8isxcplGXX6Z8Ya
-	 w6PKsIjaG8DCbNyHOeemSDwXLgcTN9ZhUs78mqihQIGjG8foTnhG/EToACt7cGeLKSdBX
-	 rtaLqXk8zXfYLRWumq+K/NcYw49a6UPOU5iZyEpjGNBDGkaPytpQ9PjkG9idJRjLr4Ies
-	 /36kDMFowstCDr1a5wXntxpMoYXt3RYMZieavjKQzAPnKFNZKBiN15BesSvA0nUElUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387412;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=MxcnD+WotWm9OyLCmRlgAW0O9pXOaLfZGIsNiLbgp68=;
+	b=mRWo+dD7BZTIk7fqHsUOkdextx7BARH3IL4AoAiQkTGPwS9vsgm/OOXQQl00wP6M/YUu
+	 2uQWrBM/QVntB6CUwJl0rjwhGPzGK45TFRQF/9/skDQi/hArLZDc09NdPK0UHsYU5wAJX
+	 Z9vguMN9Z9AW2z8fxRsYB47ZY8vusofAFrzvTuswUmwOAclOgJW9Lf9FCkvODxLNNYpAx
+	 3nEo08rJ7RhzTHKnifTLUzHNRClqX1bA6cF8XztF0FmgxAiAIEZyMaJ5zCM94ALwjPdRG
+	 K7mKOI6e3zyMsQd4YKNlxcTPkuWAb3AacZ4efbKSKEm+jrPArv5W7FBBKiNcGeXFZgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndau03EL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=R34qsJLV;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=F4GdZfdp;
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D45606A322;
-	Fri,  4 Dec 2026 12:29:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2BCC606A332
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 12:30:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2BCC606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndau03EL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01DDD1F00897;
-	Fri,  4 Dec 2026 12:29:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387355;
-	bh=H4qz7o8SZzaR1t8TVl+EmJodiiZIRlmhMZn31zJY50M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ndau03EL/BaXLo6IXtLjOEVknx+Gyn9QtfM0TQOQTEPg85BG/UkoYMw/wFerMtTB8
-	 flNm62dnnRNQvSLkCkmoZ8PgGiBalFGGCnMsAvOH9mlN+rbx4grHRDMASCZLsV75K6
-	 dDy1pydTmz3pVgBMR3DWOkJvyv9I+Dsa/qkBlaZaaMKEK06HzB20uyE+l9KhyNGjnj
-	 KhLSwoddx7puprDOpPxVdJbpC5cOrKT8Pv36xPSmpmt6eAa4Ppu3UFgOsTftcbr6B6
-	 SPLMI9Gpdgzk/x5ddqeE0GN2fez+gZTTWUeKhIW+SF7iiuxjlfici1Aedc8n9YvPh/
-	 LMOl7pylXgEsQ==
-Date: Fri, 4 Dec 2026 13:29:07 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Kees Cook <kees@kernel.org>
-Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
-	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Andreas Schwab <schwab@linux-m68k.org>, Andy Shevchenko <andy@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Daniel Scally <djrscally@gmail.com>, 
-	Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Hans Verkuil <hverkuil-cisco@xs4all.nl>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <axKxwhUiNoSqZ4kt@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=R34qsJLV;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=F4GdZfdp
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id BFF5A7A01B2
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 07:30:10 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 07:30:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796387394;
+	 x=1796473794; bh=MxcnD+WotWm9OyLCmRlgAW0O9pXOaLfZGIsNiLbgp68=; b=
+	R34qsJLVRe5tEuCRz3JwnfEFQ531dRVy8nBYIqdQY8/wrpbnPrzP4gisEH0qNZFf
+	u8dZGEk/hCT5KTHtusQ1OTu8nPsY2zurcoDMG6zBZwOEUGwE81ybIU6xDbou5ccR
+	4oi4bK1RuJyH540pGewf6rsd6CrjzuUwmVi9m3y3LHz7PPMYm2nlfs4ZThGW2+vb
+	bI1LZgpAybJCZljSA9+IEtNak7iRhhqCIpAmuVOTHTmz4vt3SlsQ915KaNSwSPiP
+	KnockGNljPuTuMbdEahI/r4B0jolcdim4j3K6HNzq3VwVGf/oEQcA3pIBdMKbi8R
+	4Bw2gmuu0t65t8YVmFwVlA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796387394; x=
+	1796473794; bh=MxcnD+WotWm9OyLCmRlgAW0O9pXOaLfZGIsNiLbgp68=; b=F
+	4GdZfdpXivATq93vdBBTCsKARTx9yfbS7k4kcb7ZQZDvax6whQYqKM4vDMCKUloc
+	xM1kg75JklMfvH6OfENgOzq64qhSBV9DI0HwoKkKG+6Oij3OBq0+j/VsaBufb6Ew
+	BmMJgRbX31qGx0LQtrj1v6V5EOTivu4YezBbAgmlM91FA7ZYf3YLfmxtUq3TQjDP
+	H8WFCaL6LYlCPi8SjtNM9CpzYOdifrndwND1sZ9ioMQI6PpHP4IGjD6Snxj/V7KM
+	efROr2PR56zejRHotwIzgGEhEy0QA6idpn4hJxhkxghl9KLoedf2yS7KRnapU6WO
+	h68nVsP0xqkgXEHrYv7Iw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796387394; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:tWO1PISciDz2kHX2twiBBuy0H4SzMuoqja9cpXj/DknuyqH
+	AXBZXKmIDVGU02sAlvCTXIzbAydgYdtRuuYJmSw/pYUsPS3YfebY7J+5PHF45RI5
+	lRk5LmCi3Vhis8InUJ0fgTKeTycChRDIFla40hHGgGnFoi+vtyMY149g/kU8ArXh
+	8O/Xf8vq/FT4Zho1T0zyAKnwXD16GQZ78RthIC0QRZiv76vTquyANDyFl8P1Df/O
+	7+6/USnlxgt8/gpvvRuqFYwllwu8XI3r2P04odmWz8jEGzobGNaciB4YT9vVhDBd
+	JGO3VCIcCAiRSL8IaD9pXSxi6pfkRJhnDmogrPg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Bm92WeYb5Mqxw+ImyrDDeperVJ9HO2dtxAAxXMzQWl0=:vL1TqQHGKT8IMtHrQ4NeGofUdsGH9wMxdRgSCcFHHQA=;
+X-ME-Sender: <xms:O7ISa6ckCaXOksmJVy-iQRnhG8EFL7XvIXJbxOEW84vmcujqA2LStw>
+    <xme:O7ISa_B4VfP7PsS2Ogybp3n4DTNCY3Jz4zZAKbAs-PK08_QdWhVweuQ2b8KL2A0v-
+    uyRq0xsgbssqm6p-S02SmGcIvBBTBwSSJZzl6R7xY6tfLoTqB__NrNu>
+X-ME-Proxy-Cause: dmFkZTGDt6GbndPsD+zGYf3QqO8z4r/Uok3IHkCzVXdjwDYZQH+dstm6R5kGFFjGeUiia9
+    vGcw9ADPsdJvYyHl4U4SBxkcgc9xhfIcONmi78Wes//yzleIq5I3SiTxV19CL+W4tjEkjl
+    in6h/bcErpSyDdwAHUf3I6e8rq6qHsYxujhlf+dinfegnE5Waze+ll/e2hcwZlP9GbVO84
+    4zi1Kt4K0rX78sp7BWHnXlTzCRV7BRxNYiSP24H/tGvwfADp9a1rtBncBe38JhVKVeCNBS
+    lpDszl4O34U5lAoaKVJ46FCUBBXW54fNnSYO4mbuO40sWd9MsDwl0ZdNQRc+vPWkUO1WJL
+    itdjUjFz/YuHtTKKb0VB4GmA5SuYLkM5BGbMAhtpc2sm30DnVdMTfF2BH8NnWeUfCJzeFO
+    bKsQT2JFsJ2l48svF1ZvvxIhBvHnqgK0DTeR5PHYdO/uS5Hfsy+qIahEnSGYJu1db5xXDq
+    WYM/sWH9kNA924rj2R/r7g5DI1OJrn4PR8gxfymgM2Rp0ai5h9KTfBcmkun0+fhBax8jgK
+    fh80sNFvA7WIx8zIMVUoxQGUaNgOYnGdiXeVW1/Cvchvd0EkHBHRidFb51MUxN8/7ExnQK
+    s9qv2wHdVBa9ZX63xgX8s1bfhL+J/MBXD8G6o/bNIZT9F6bxGWDxIPOqxGPA
+X-ME-Proxy: <xmx:P7ISa2kB9SpW55Kmy_FOFQZ1ceXfUQW1b93Z-jbRpSPO_1A5f1kLHg>
+    <xmx:P7ISawqbIlA75L8mvGyBlUS85rlBocqwuCKPwfaHHNtSVSqwpcVDOg>
+    <xmx:P7ISa3YIshAu7Ptq3qkBlrRe2kK39G56BaxGy931fS9U_YX984DDhA>
+    <xmx:P7ISa-HN9F3FeF5bN-mz1WIbHT6tNjhr8j6Mz1qm27PeNNiBsbKfcA>
+    <xmx:QrISa7dDElOz3du607v_Pz2xrPG7--r3z2ztih_YXfIWA1aAJKbADQ3W>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id B491632A0099; Fri,  4 Dec 2026 07:29:47 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,229 +115,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rix3gpwvwznkhjfj"
-Content-Disposition: inline
-In-Reply-To: <cover.1795695151.git.alx@kernel.org>
+X-ThreadId: AU7bKarcy32Z
+Date: Fri, 04 Dec 2026 13:28:22 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>
+Cc: "Dave Hansen" <dave.hansen@intel.com>,
+ "Krzysztof Kozlowski" <krzk@kernel.org>,
+ "Daniel Golle" <daniel@makrotopia.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@kernel.org>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>,
+ "Daniel Lezcano" <daniel.lezcano@kernel.org>,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Kees Cook" <kees+treewide@kernel.org>, "John Crispin" <john@phrozen.org>,
+ "Songjun Wu" <songjun.wu@linux.intel.com>, "Yi xin Zhu" <yzhu@maxlinear.com>,
+ "Rahul Tanwar" <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org,
+ "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
+Message-Id: <c892940b-d6ac-48b5-b7d8-382c21cf9d3f@app.fastmail.com>
+In-Reply-To: <20261204120238.1mXwomoY@linutronix.de>
+References: <cover.1796234065.git.daniel@makrotopia.org>
+ <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
+ <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
+ <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
+ <c106be31-44cc-43c6-a7fb-0941ca52f7f1@intel.com>
+ <c4d4fa75-6b96-4240-aefc-afc16ccb5f14@app.fastmail.com>
+ <20261204120238.1mXwomoY@linutronix.de>
+Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
+On Fri, Dec 4, 2026, at 13:02, Sebastian Andrzej Siewior wrote:
+> On 2026-12-04 11:35:28 [+0100], Arnd Bergmann wrote:
 
---rix3gpwvwznkhjfj
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Kees Cook <kees@kernel.org>
-Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
-	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Andreas Schwab <schwab@linux-m68k.org>, Andy Shevchenko <andy@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Daniel Scally <djrscally@gmail.com>, 
-	Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Hans Verkuil <hverkuil-cisco@xs4all.nl>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <axKxwhUiNoSqZ4kt@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
-MIME-Version: 1.0
-In-Reply-To: <cover.1795695151.git.alx@kernel.org>
-
-Hi,
-
-Here's a gentle ping on this patch set.
-
-
-Have a lovely day!
-Alex
-
-> Date: 2026-11-26 13:17:12+0100
-> From: Alejandro Colomar <alx@kernel.org>
+>> We could also consider removing Sodaville/CE4100 altogether.
+>> I looked at the platform a while ago while doing some patches for its
+>> serial port and noticed that it was never actively maintained after
+>> the initial merge and support for Groveland/CE4200 follow-up
+>> never got merged. The later Evansport/CE5300 is a PC-style platform
+>> rather than using fdt.
 >
-> Hi!
->=20
-> str_has_prefix() is based on sizes and lengths, which means it must
-> overload the valid length 0 to mean not found.  This is a typical
-> consequence of choosing to design an API around sizes and lengths, and
-> vanishes when moving to pointer-based similar APIs.
->=20
-> According to its author (Steven R.), str_has_prefix() was never meant to
-> accept an empty prefix, but that's not documented, and there's no
-> obvious reason why that would be acceptable for a generic string
-> function (as opposed to a function very specific to its original use).
-> Anyway, as suggested by Steven, I've added a WARN_ON_ONCE() to catch
-> such uses, and also added documentation stating this limitation.
->=20
-> If the function had been named something like strprefix_len(), that
-> design would have made sense, but being called str_has_prefix(), the
-> obvious way to call it will result in bugs, because the name contradicts
-> its intended use.
->=20
-> Users of strings need a function whose behavior extends naturally to the
-> empty string, and we can do better, by returning a pointer.  And indeed,
-> users have ended up using str_has_prefix() with empty prefix, expecting
-> it to work (as is natural of a generic string API with that name).
->=20
-> This patch set adds strprefix(), and uses strprefix() in one place to
-> fix a bug reported by Bartosz.
->=20
-> It also adds streq(3), just because it simplifies the tests, and is also
-> a nice interface.
->=20
-> This patch set doesn't include the sibling strsuffix(), and also doesn't
-> replace any other cases which would benefit from strprefix(), to allow
-> merging it quickly.  I'll work on a follow-up patch, including the
-> patches from v6 that have been dropped in this v7, after this has been
-> applied.
->=20
->=20
-> Have a lovely day!
-> Alex
->=20
->=20
-> Changes in v8
-> ~~~~~~~~~~~~~
->=20
-> -  [*/4]
->    -  Add Tested-by and Reviewed-by tags.
-> -  [4/4]
->    -  Remove Message-ID tags.  [Andy, Geert, Bartosz]
->=20
-> See the range-diff and interdiff below.
->=20
-> v1: <https://lore.kernel.org/linux-hardening/cover.1793876837.git.alx@ker=
-nel.org/>
-> v2: <https://lore.kernel.org/linux-hardening/cover.1793882260.git.alx@ker=
-nel.org/>
-> v3: <https://lore.kernel.org/linux-hardening/cover.1794323750.git.alx@ker=
-nel.org/>
-> v4: <https://lore.kernel.org/linux-hardening/cover.1794425425.git.alx@ker=
-nel.org/>
-> v5: <https://lore.kernel.org/linux-hardening/cover.1794574496.git.alx@ker=
-nel.org/>
-> v6: <https://lore.kernel.org/linux-hardening/cover.1794667407.git.alx@ker=
-nel.org/>
-> v7: <https://lore.kernel.org/linux-hardening/cover.1795639368.git.alx@ker=
-nel.org/>
->=20
-> Testing
-> ~~~~~~~
->=20
-> Since there are no code changes since v7, I haven't tested again.
-> See the link for v7 above to see the testing of v7.  Bartosz also
-> tested v7.
->=20
->=20
-> Alejandro Colomar (4):
->   string: Add streq()
->   string: Add strprefix()
->   string: Document corner-case misbehavior in str_has_prefix() for empty
->     prefix
->   device property: Fix fwnode_name_eq() for empty node names
->=20
->  drivers/base/property.c            |  5 +---
->  drivers/clk/socfpga/clk-gate-a10.c |  2 --
->  drivers/clk/socfpga/clk.h          |  1 -
->  include/linux/string.h             | 42 +++++++++++++++++++++++++++---
->  lib/tests/string_kunit.c           | 22 ++++++++++++++++
->  5 files changed, 61 insertions(+), 11 deletions(-)
->=20
-> Interdiff against v7:
-> Range-diff against v7:
-> 1:  ad8500a6eb0a ! 1:  8f3840fa232e string: Add streq()
->     @@ Commit message
->     =20
->          This removes some driver-specific definitions of streq(3).
->     =20
->     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
-=2Ecom>
->     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->          Signed-off-by: Alejandro Colomar <alx@kernel.org>
->     =20
->       ## drivers/clk/socfpga/clk-gate-a10.c ##
-> 2:  b32d70163fb4 ! 2:  a688f0a1c20a string: Add strprefix()
->     @@ Commit message
->     =20
->          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
-for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
->          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
-=2Ecom>
->     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->          Signed-off-by: Alejandro Colomar <alx@kernel.org>
->     =20
->       ## include/linux/string.h ##
-> 3:  c4131a109098 ! 3:  fb24c7a543f8 string: Document corner-case misbehav=
-ior in str_has_prefix() for empty prefix
->     @@ Commit message
->     =20
->          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
-for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
->          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
-=2Ecom>
->     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->          Signed-off-by: Alejandro Colomar <alx@kernel.org>
->     =20
->       ## include/linux/string.h ##
-> 4:  396395e1d02c ! 4:  5c23d229235a device property: Fix fwnode_name_eq()=
- for empty node names
->     @@ Commit message
->          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
-for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
->          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->          Reviewed-by: Sakari Ailus <sakari.ailus@linux.intel.com>
->     -    Message-ID: <avrSUUM3HMgxTNpl@kekkonen.localdomain>
->          Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->     -    Message-ID: <nat4ilqmzzpuyrjbuahl367ip22tfnmjorydlppuwqiscxaujo@=
-kf63j4lb3flk>
->          Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
-=2Ecom>
->     -    Message-ID: <nat4ilqmzzpuyrjbuahl367ip22tfnmjorydlppuwqiscxaujo@=
-kf63j4lb3flk>
->          Signed-off-by: Alejandro Colomar <alx@kernel.org>
->     =20
->       ## drivers/base/property.c ##
-> --=20
-> 2.55.0
->=20
+> I've been told by some folks that they (at the time) use "forks" of
+> Sodaville and are glad to have device-tree support on x86. Also others
+> (unrelated to Sodaville) mentioned they use DT for their own designs.
+> So maybe keep the device-tree support on x86 since there might be usage.
 
+The context here is adding another DT based platform, so we'd keep
+at least one of them around either way. We probably don't need to worry
+too much about consistency between the two though, and could remove
+the old one if it gets in the way of the new one.
 
-
---=20
-<https://www.alejandro-colomar.es>
-
---rix3gpwvwznkhjfj
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsSshIACgkQ64mZXMKQ
-wql5GA/9Hsw90/6ZXHUiJgh15ujBXY6Cwrg3FYvuafTrJQWUDzSn2QFajAnEp2bs
-x3zt6GthmXnVOfjMSc7ughVyKoKTg/RGoJF861I++FtLnZ5Y6lZLZJ5UV80dRs/t
-tQpBRUuKrkH3rnasWcfkmBvz2gJFMWu/e4ugk8KOXirnYPEhAQWzgFJUUkNBkMrG
-G3VWCN6qmUG1suR0EABFBzHPk89jiZ+2UhbjMSAOndqR345A40H9xX65X3kgSCix
-V/olDL1p0J24ydsHvtIh7b/azpT9MumDwswXd9XcKNZDtwAmMor/+zJmAX+KdG1I
-g+l19syGqkUhbVrH5w87I01klHtQa1punSOfwz8qs1VLDvqJzraG28uhnTxM5hVH
-shE9NxMXBYsXZP8U/IXEVoBYS0y6KvkQ8gAof1AHaTvPw/jqFHGvloEOjtIBM79R
-eUf0l6ZQ7VKcmENv+g+2pYHQb/mxOsT1OCM2OhslnNdao5xwd95L0LhsulUu6xfn
-zZxPs1mJuehaI425Y5Qom5Mmxfxia3PCDNlDIJstDqsW9McwnuNXPDAjwmggCM5H
-aZozkVjkfjAoDAmQrb7t6Yion6VlreFKeXZ7yHS30mqIuAsq3LY/A1nTWQZWtIh/
-UsaZKPsKwNx2Js7KL2Uvtg8+bJ6qFfsfI32KggyjFyRkIVpC6oI=
-=flwD
------END PGP SIGNATURE-----
-
---rix3gpwvwznkhjfj--
+     Arnd
