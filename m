@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355322;
-	b=OUiP/xz3cKNYt/xJXgB6KsgDjGRxN/dhbX6PCec27MhUfxzjs/qBSPeTAJ4eG9Jwmrai
-	 aZHGP57fNKlrUtkPGkF7+5IEWR7fskjvlcvcSvHHmdZoeKgvXyhHgGuzUo/04j+EPWQdW
-	 3+tdLO4IyXJURHheF1vRwNtY2VPP7nFhaDyd9ynaPQzhw8/LDyWMfP9XaxPGUek/z90HO
-	 KZ57VFx3zGOa6xzezf8fWwlPFAOYQHLYuRd8s9dxnH7DD9cg4PcR3/aS+5CskhQIXabdh
-	 1SVLVkIsn3V+XT7uPmalIaJf84Baiq1FnbcN6z3hegDYZ6HIQM3Vsv8AoiRt7G5TW6g==
+	t=1796355347;
+	b=gYT8MFqQ7AicmivfWfBS1xCKGHTaI1ZFip0LcgV4N+V4jc3WvwKBNbTpbNQJddLttUD2
+	 Wd/dEQnnpM/4fU/Xq5gdyeKtsdGMpXDJdQaJFHiciqjhlM4v6wukd99RlqZmNU6DQQh1/
+	 1vy4O44QoRtnuGaWUyM3EDv1cK/lynOhK+ENXBOTjLKJmoJ84fbasBBW+NpFGNI4G1isk
+	 0iDOMKJ+p4UgbeWbZw33dPfy5mfF0Q8hs/Jyp0ngTJHq6j82WWvnJmG+B1eWSBELt65eP
+	 KrcD2vILcxEpB5/xJNXT68XYJUp0bA2HhxqTZVPeJM464bPFXu7oIw80wRCuZyrftuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355322;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MYpwXIOqpVV7BiHInREConhNJVDFZu5hOJN302jccXg=;
-	b=ML1p2wMRdcK6e5qWqJym5pumz+H3IUE538qk2tJnQHpz41JEUhRJsDJexehaW/lHKa6s
-	 CgMZCwp/AIeIWSpQV/ZRI9yUhefQM9tZ5bzdvV65fqe4oy6f0TZUfLd9vg4GvpXFHkzR0
-	 2dvzeN8TBOBFGouy+gdoWc6g83QB/ExV2XKFj37r0T5cV3l8yZ0/9QqFfdVpU3d+8ipcC
-	 Ogupzyt+7voYoFAFD1NFOuDhwDPOmslQEUrjZ4Vjnrb9Y3Ybd0OvVGZ6Rx7CUE5CaEEPY
-	 xQHoqVABIHL09lVvy3gF+XWa1LrNfwFFAdD0J/Qc8qrwaASPeQKNcVRQn0yZS5Gv7pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355347;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
+	 Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:References:
+	 In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=7btlTHEvxSIaINcedsse8aYuOpMelHg1vm3/6BK6Q/4=;
+	b=K3dLA0n75FDGFu4d9yX4hd5N3lH8ZFKhKbEvklu5vgdZYKiCwneTAU1NSLZOkraBxMEq
+	 KsAy2YKgbaHj9TlZw49SvRBq9FeQmvDqkLcptwOfquqcBEi0ub9yZHMvQ+rw0ISbB7FRS
+	 jM7QidmSHCj0q/nQvfHer8M/I8ThKhlbLrssX/BQVUq1d3kpKrS76j243P4Fz4SPyIUyf
+	 v/enAFudPKPSm8VjeEvLEJZTfoDF+dJxsVcSaIm+ekixXSHbS/X22jVsrzoOi4/z3Eowh
+	 RwL4Rc3vo7OdQDMuzFf8wvmxY9lMorb9cvmNImDX3UCzdIEATTjMp8tpfxj6VfIoeJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmkqDBMs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=oc60WW3Z;
+	arc=none smtp.remote-ip=18.194.254.142
+Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D58606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 03:35:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8426606A322;
+	Fri,  4 Dec 2026 03:35:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8426606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmkqDBMs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0901F000CE;
-	Fri,  4 Dec 2026 03:35:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796355322;
-	bh=MYpwXIOqpVV7BiHInREConhNJVDFZu5hOJN302jccXg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LmkqDBMsm0hvlW7xp1bLXIGH4xm/D5Scw19vP8ulCauM0UIE1jfiXVfu2gPNOkuhz
-	 rLovMD/EsE9xSp/4UXTnSTlH9TjmsvCfgK4qC0ESycOF0xZiEDh1OnOy4zRj0N9yyy
-	 OLw7Q2s085SsiMmMMbx1RysrCGphzG+ncEEVvk8ISDsG5ifM+zLILaeXoMqh6RO9ew
-	 XylWdbdcTyvmuYhEjD+azMFw5SEHJUUIg/HOzw0VOwlQX65BbFA3K3XI6rREB2fer4
-	 OMthrlrhb2Ttl5vcy60jFSVC/8gfsqtcrg1wC7tBs93UEQnKJvMEAcdIo5RUFe0vMZ
-	 476CSMAmfshJw==
-Message-ID: <sashiko-outbox-249061@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 09/10] phy: rockchip-samsung-dcphy: Add MIPI D-PHY
- receiver support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jason Yang" <jason98166@gmail.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261204-dcphy-rx-v1-v9-9-fad1cfe7f536@gmail.com>
-References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
- <20261204-dcphy-rx-v1-v9-9-fad1cfe7f536@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 03:35:21 +0000
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=oc60WW3Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796355294;
+	bh=7btlTHEvxSIaINcedsse8aYuOpMelHg1vm3/6BK6Q/4=;
+	h=Mime-Version:Date:Message-Id:To:Subject:From;
+	b=oc60WW3ZxTU77ckZBbDuA2NVEJcUiTv2p2u89aeaRzLyXktH1T8QMuPCuuWY9+Tkr
+	 90RuKUELl1Fj03qtPf5fM4cAitELVodON1TEG9frqPTCY6LILvQRYmd/OTRJ2YcJvW
+	 r91iDCNgGglAclJUhh/KlbOUrsCPnJXp1lj0qI9U=
+X-QQ-mid: zesmtpsz8t1796355287tc1c5fcd9
+X-QQ-Originating-IP: sZrMZKAyMyC6p06yo4b2IFDAAwDVXuSWWiV43etwP/U=
+Received: from = ( [183.48.244.222])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 04 Dec 2026 11:34:45 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 2147504190371659535
+EX-QQ-RecipientCnt: 20
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,60 +58,98 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Fri, 04 Dec 2026 03:34:44 +0000
+Message-Id: <DNBMSX1298IG.189SASQWTB5M0@linux.spacemit.com>
+To: "Krzysztof Kozlowski" <krzk@kernel.org>, "Troy Mitchell"
+ <troy.mitchell@linux.spacemit.com>
+Cc: "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Thomas Gleixner"
+ <tglx@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Yixun Lan"
+ <dlan@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>, "Paul
+ Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert
+ Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
+ <linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-riscv@lists.infradead.org>, <spacemit@lists.linux.dev>,
+ =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, "Iker
+ Pedrosa" <ikerpedrosam@gmail.com>, "Anand Moon" <linux.amoon@gmail.com>
+Subject: Re: [PATCH v4 1/5] dt-bindings: timer: Add SpacemiT K1 timer
+From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
+X-Mailer: aerc 0.21.0-reader-ipc6
+References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com> <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com> <54842438-6569-4144-a63a-ba6ee04d3dfd@kernel.org> <DNA0STECN4Y5.333G3CELZSPL2@linux.spacemit.com> <ff361636-cb9f-44ad-801b-ee129cf4bba1@kernel.org>
+In-Reply-To: <ff361636-cb9f-44ad-801b-ee129cf4bba1@kernel.org>
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: MMnP0fEUKo/hGfH3U42gIzlower6mBUXvlRrY2ayz66F+GS3H0ruhsKM
+	OMOE+iQSUpgtHdQwpHt8znGUyDvN3ihR16XFCtTvvL+KDoGUkqrCrmfkx5Nu8XiUslt2RWK
+	iUVuTW+QaCMpAt/LBjHHBhbkAedDVEtXvWxSM1AUinHIlW0sN+QEm8trzRGptkO82FE5I3G
+	gll7mN62tHcGCrst3rHC/QEner9p1Ke4nzx4yfBj1rgw4lSxYnZo2BRG5t2dPWa3XJOaaCV
+	NbgaTuZ2ZmoTL5Zz1ZcP+m96KFsCyNT1LBnI5DuLSIyYiIOH0wboLBcZzBRjFQeBMQybptV
+	pX3PtAtXN4+lpopfPM7xz0GJv6FRCTd2sVzST/SXoKULalp7hLe07EPrGCuHxQv9nPA4ele
+	MEweFHnYl3dcNKRMWc9ZKWoTAhpCyn8qVebySWLny7Bh5KlGe8QrxjBeE93eVAp2DJAk8hg
+	EIoEIYWlVB0L+1ogMsYHN+sEbLhTtODQSnEKm5Ow7NI9RE39WCq8x5OpP91+TpvJ3Moqmkl
+	QN2C3MjOQqjsq32xG0yxuFv0E3a4f2/anFOKG6yhmTzfuWeouM9SHysBDMZmxBGgvQJOAoz
+	0HdFq3pHrAjP+iARQmIhASNExyQs3046ZaPJ+8PXINgUr9yRII2agv0ZBSlnV17OApebI8A
+	yytUyfopIN40r6FcGHcm2J6IJRiJeXLap+5P1btNjRr8qFRdNOBnNnl+V770hj+qKHgO5m3
+	eXjoR/eB9jrNqXoChphsONPjbrgE2S24tigFUjNvG0A3UQT5lTNgaAA6Q6Lv2qhgklxJwtR
+	M6bHb91wnMrAEp01XaInhWgyWaC0Bam0ICmd5fqmPKjoAFwhlrt8vHMOBtmXHpRGiJmuAeR
+	QCPqPQHsinTrpt3i4RIf/tFLt1avkS6UUQ30xcbfLNT0jK1OihltqxjX7jhzkzSCtpWviLf
+	ZEyxcOIx22kD5npYZF87esVj4PfnW3KRkA0zXqVoaPp4tzV0QE+iwx5BEIwaFMtaCy7UXW+
+	Vyw57GtQ0hZYgLVgeZ/zWLu82zW6GpxN9JHM3oxnMwewNrkbVYKna7aIS/5vW4+g6Anu79h
+	DEDomPvx9EH
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-RECHKSPAM: 0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] phy: rockchip-samsung-dcphy: RX init/exit ops pin runtime PM
-  while CSI-2 bound
---
+--35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-commit d94bd49bb07c64779e793ed448177cf659e5b863
-Author: Jason Yang <jason98166@gmail.com>
+Hi Krzysztof,
 
-phy: rockchip-samsung-dcphy: Add MIPI D-PHY receiver support
+On Wed Dec 2, 2026 at 10:48 AM GMT, Krzysztof Kozlowski wrote:
+> On 02/12/2026 07:07, Troy Mitchell wrote:
+>> On Tue, 1 Dec 2026 10:50:16 +0100, Krzysztof Kozlowski wrote:
+>>> On 01/12/2026 07:01, Troy Mitchell wrote:
+>>>> Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI=
+-F3
+>>>> Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
+>>>> Reviewed-by: Anand Moon <linux.amoon@gmail.com>
+>>>> Tested-by: Anand Moon <linux.amoon@gmail.com>
+>>>
+>>> Drop Tested-by tags, not applicable.
+>>>
+>>> Please do not add them blindly, when they make no sense.
+>>=20
+>> Sorry, will do. I'll drop them from the binding, the K3 DTS and the
+>> MAINTAINERS patches, and keep them only on the driver and the K1 DTS,
+>> which is what was tested on the BPI-F3.
+>
+> For the DTS they should stay - the are valid. Only the bindings and
+> maintainers file are non-testable on hardware.
 
-This commit adds MIPI D-PHY receiver support to the Rockchip Samsung
-DC-PHY driver, registering an RX PHY alongside the existing TX PHY so
-a MIPI CSI-2 camera can share the block on RK3588.
+Both Tested-by tags are from testing on the BPI-F3, which is a K1 board.
+Since the K3 DTS patch only gets compiled into the K3 DTBs, that code
+was never actually executed on hardware, so I'll drop the tags from
+the K3 patch as well.
 
-> diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c b/drivers/=
-phy/rockchip/phy-rockchip-samsung-dcphy.c
-> index ee1c8f5219ae1..472a8fc62c4e7 100644
-> --- a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-> +++ b/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-
-[ ... ]
-
-> @@ -1543,6 +1919,15 @@ static const struct phy_ops samsung_mipi_dcphy_tx_=
-ops =3D {
->  	.owner	   =3D THIS_MODULE,
->  };
-> =20
-> +static const struct phy_ops samsung_mipi_dcphy_rx_ops =3D {
-> +	.configure =3D samsung_mipi_dcphy_rx_configure,
-> +	.power_on =3D samsung_mipi_dcphy_rx_power_on,
-> +	.power_off =3D samsung_mipi_dcphy_rx_power_off,
-> +	.init =3D samsung_mipi_dcphy_init,
-> +	.exit =3D samsung_mipi_dcphy_exit,
-> +	.owner =3D THIS_MODULE,
-> +};
-> +
-
-[Severity: Medium]
-Does wiring samsung_mipi_dcphy_init() and samsung_mipi_dcphy_exit() into
-samsung_mipi_dcphy_rx_ops pin runtime PM on samsung->dev while a CSI-2
-receiver is bound?
-
-dw_mipi_csi2rx_probe() calls phy_init() at probe and only calls phy_exit()
-on remove.  Because samsung_mipi_dcphy_init() holds a runtime PM reference
-on samsung->dev until exit, samsung->dev can never runtime-suspend, keeping
-pclk, ref_clk, and the BIAS block powered when both camera and DSI are idle.
-
-samsung_mipi_dcphy_probe() enables runtime PM before devm_phy_create(), so
-the PHY core already manages samsung->dev across phy_power_on() and
-phy_power_off().  Since samsung_mipi_dcphy_rx_configure() does no register
-I/O, omitting .init and .exit from samsung_mipi_dcphy_rx_ops avoids this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-dcphy-rx-v=
-1-v9-0-fad1cfe7f536@gmail.com?part=3D9
+Troy Mitchell
+
+
+--35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaxI01CEcdHJveS5taXRj
+aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC/+twD/RmRBoW4fSG+1
+/GScJnQNXsbTRNqLrO8orm9Mia3V/04A/iDlC1JHZ4BJ96UokGCzfIwIc4plmCRP
+QEt4QcdVq1AJ
+=lwhP
+-----END PGP SIGNATURE-----
+
+--35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b--
