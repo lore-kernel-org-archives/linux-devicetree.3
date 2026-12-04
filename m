@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381574;
-	b=i+djp568ZNnlNHONxFGf0HMmT3LTcatys+86HQt8qeWgtcp7DFHIwQwz3rp2wzu7z06N
-	 HH3/IpwrSnLq/wq+ZxJZtnVimomvHcsFK/nLGbjXFApM41c3QNikLsVAq+2P3KBezrfUI
-	 Hj+Thj2IW7zwBhJP43EZA6sQDklS/WAR+70RQ5yAvVtCYQIcHmmk4pMPbUg8wCuiGQfAa
-	 XPY74k4w2nECBvab7s76EDJS8L53LzzzmDEZlCZEt1nN540eBp5JnL7Xho68CMjNFPI8r
-	 8JU9A5BFamNNPr3U81DlbslYYzspHlArrIGodBaKeOX3VPv82znLaJ0vL5Xd680bt7Q==
+	t=1796381689;
+	b=ghr8YbwpRqt0RR5WAKcibnU0YVIp6P9lb7dMfA7X3lKbzDKsZy7E1WDV52quLOODFNYN
+	 nZ3UlVTyXbIPQhLUNGprLvbienQrTChqfBB04gjs7a04Y8lsXto3oJL+Mr7Bh4vhJrrvQ
+	 K1rv9YayKI0mrIwkWDKA+PkHP6e1qT2mHqCptCOrTvqz23nJKblRRnRH0MqCIsnt15DJV
+	 qEyr5rmWlgijoL5Y7mP654BhPyKPJgDwudX1cAb8boau+3X/kU5H9lecfQQvmrczQ6wo0
+	 jUGT0tM2LsQg7rUoSYiU1sePLLXbyfSIn4VIT0hrg19RmN3OpyetB7aMrrwT2eHaezQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381689;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=fty7FWXqPDD9Y2ZogYbYW4I8lJXXEH4Et7bURFZQ6rE=;
-	b=c/9ozgFpVQQjwpHu5Asnz39tTYGwTHxyHOdY5eCoG1dgf3r/eQEIGC+xEXPwWOoxW3WN
-	 wR3nX1LvW4uNgFWuiNCTM8RxQ921TTyfXR1PDZ4BVB/Sog8wavcyQ3WyL8u3rdwhEgGWt
-	 JazUxPjE6C6SsHCN1+TBqRSJVluUPFeWuig00XE0NKY3Mo6V4eQ2IlJVT9oGFo9JiLk1M
-	 pdjhxBRHpnHrsMvhL6HNB4+DwbPgWnh+U8f4uBFiDWAwabdbUIb0O7MiaG4vAKTEy54s4
-	 7Zak5ilDh9nwFP/xYKa0Uu15Qb79AioEfARtDXXOuNmGHGWtEyrcyq/ZbLiOsLLE67A==
+	bh=Jg6A/2DVyF1kAKqRgkf7fL5YrVntAfcKZNjMz1tZZR0=;
+	b=hda/6IAHTczOrxjxnAOWhBMfRDTNkTdWCMCYBiing9HihSpQsQVE67Y7yN16HPa7rY74
+	 Ccdc1GY1nskPyFSfKtIInJNNIiCgk1yr3St0pFkl88ldXTt3ImVkCZArwCzXzNqCVLdYB
+	 PFkqPLEKSocbRiAiPUOMKayAtcbODQBfTsXzfjJOjlLvJ/E18bzmKrV3j9ylSYi7df0Dp
+	 8VUS8WIrhfryVxJnNBMBE+6uIn2uklSZOHrxJ645dSOMEjeDRNuhfUMeRLOweyEuX1fAy
+	 74dXdgHltbGgR3oq6kOjxIcqT5Jale7iJ/hWlhyHudcg1PLKPKj1ut4yRb16n+yeT7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEX1wF3B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5INnWj2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92152606A322;
-	Fri,  4 Dec 2026 10:52:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8DD606A322;
+	Fri,  4 Dec 2026 10:54:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEX1wF3B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 240911F000C2;
-	Fri,  4 Dec 2026 10:52:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5INnWj2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1F01F000C2;
+	Fri,  4 Dec 2026 10:54:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381574;
-	bh=fty7FWXqPDD9Y2ZogYbYW4I8lJXXEH4Et7bURFZQ6rE=;
+	s=k20260515; t=1796381689;
+	bh=Jg6A/2DVyF1kAKqRgkf7fL5YrVntAfcKZNjMz1tZZR0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aEX1wF3BSLSp/dZlSqxdD/zZTFN6za8wM96QLsJkQhAbGsXP4UsD58ogfdPdfUCwK
-	 A+Ve4K+Zkc1awtbjOt7gD8m7OmxjoMsCmB8gmxZe+6WvBhrdUzSXcftBW76ID3DYA2
-	 o1hyIk5KeXA5z1bcajmFUeLBMBhbinAWPB9CwLW2vfarSBv1Cp9i/oEFn6DlfG4aWx
-	 7L7LE/Aqs+w3nD+sj74UTNaXdxiXYXSlALfEcgd4TPylrDH+HIJh+RJjVbw0/ks1UZ
-	 Jmhhah/vi4X5y4u1y4j0Wrgw4WzR0/orylkQIWQYhOgakHq/ej0BYyZmxWYqGGQAGZ
-	 bwzo0qqeBTKLA==
-Message-ID: <sashiko-outbox-249637@kernel.org>
+	b=k5INnWj2JNKul1W3Jzu7nbvju/RKBzO7kfFhB1gp4zRo5WzivCpqAjjfMaEOy1Q2v
+	 SsZbUSBtBC0kDruWzKls+6RnvGI5D3LRyFJCz2Yb7jD1+bGHVyTegMQUZdDdXlcTqI
+	 WnBoJggNRnogJ14Twz8MzfzpQZCBMvpOl56puyW3vWG3/OJAW67vzq4ArC17gCz/ha
+	 Yz8ZMVjtml1hzi44IvycHJZD0mA3RDkvJN3JuS6gaZuXZpIDq/iVqGJ4u3+Shr0TEY
+	 of7aTJ0dTMC+LmhwRTHwdrcEiM34b9TgZul85h1VDoYFauZPt822xNB4QuvsRwZuZb
+	 4+hYOcYd/S4fw==
+Message-ID: <sashiko-outbox-249641@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 06/11] serial: 8250_dw: derive RX trigger thresholds
- from the FIFO depth
+Subject: Re: [PATCH v10 1/2] usb: typec: tipd: Factor out i2c specifics
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-submit-h616-uart-fifo-v1-v10-6-1a9fb4f79635@gmail.com>
-References: <20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com>
- <20261204-submit-h616-uart-fifo-v1-v10-6-1a9fb4f79635@gmail.com>
+To: "Sasha Finkelstein" <k@chaosmail.tech>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-tipd-ace3-v10-1-1b85a2c8501d@chaosmail.tech>
+References: <20261204-tipd-ace3-v10-0-1b85a2c8501d@chaosmail.tech>
+ <20261204-tipd-ace3-v10-1-1b85a2c8501d@chaosmail.tech>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:52:53 +0000
+Date: Fri, 04 Dec 2026 10:54:48 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,90 +62,48 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] serial: 8250_dw: PM_RUNTIME_ACQUIRE_IF_ENABLED() fails in
-  dw8250_probe()
+- [Low] usb: typec: tipd: tipd_hw_variants array lacks const qualifier
 --
 
-commit 145c679556b4e6a2b08dcfe78019d88beee1eeb1
-Author: James Hilliard <james.hilliard1@gmail.com>
+commit dd5921f15fa519b31f574ee3ecf5be5499540a34
+Author: Alyssa Milburn <amilburn@zall.org>
 
-serial: 8250_dw: derive RX trigger thresholds from the FIFO depth
+usb: typec: tipd: Factor out i2c specifics
 
-This commit derives per-port RX trigger threshold tables from the
-discovered FIFO depth in 8250_dwlib and installs get_rxtrig/set_rxtrig
-callbacks for CPR-described FIFOs.
+This commit splits the I2C bus glue out of the TPS6598x core driver into
+a separate i2c.c module and exports the core probe, remove, PM, and
+variant lookup interfaces for other bus drivers.
 
-> diff --git a/drivers/tty/serial/8250/8250_dwlib.c b/drivers/tty/serial/82=
-50/8250_dwlib.c
-> index 4a06dec6e263b..6cfb7674ac119 100644
-> --- a/drivers/tty/serial/8250/8250_dwlib.c
-> +++ b/drivers/tty/serial/8250/8250_dwlib.c
+> diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
+> index 3b739f50c922f..69e0f1f9b496c 100644
+> --- a/drivers/usb/typec/tipd/core.c
+> +++ b/drivers/usb/typec/tipd/core.c
 
 [ ... ]
 
-> +static int dw8250_set_rxtrig(struct uart_port *p, u16 bytes)
-> +{
-> +	struct dw8250_port_data *pd =3D p->private_data;
-> +	struct uart_8250_port *up =3D up_to_u8250p(p);
-> +	int fcr, ret;
-> +
-> +	fcr =3D serial8250_bytes_to_fcr(pd->rxtrig_bytes, bytes);
-> +	if (fcr < 0)
-> +		return fcr;
-> +
-> +	guard(mutex)(&p->state->port.mutex);
-> +
-> +	PM_RUNTIME_ACQUIRE_IF_ENABLED(p->dev, pm);
-> +	ret =3D PM_RUNTIME_ACQUIRE_ERR(&pm);
-> +	if (ret)
-> +		return ret;
+> @@ -2116,33 +1981,14 @@ static const struct tipd_data tps25750_data =3D {
 
-[Severity: Medium]
-Can PM_RUNTIME_ACQUIRE_IF_ENABLED() fail with -EACCES during initial
-dw8250_probe()?
+[ ... ]
 
-In dw8250_probe(), pm_runtime_set_active() updates runtime_status to
-RPM_ACTIVE while disable_depth stays 1 and last_status remains
-RPM_INVALID.  The probe path then registers the port and publishes the
-rx_trig_bytes sysfs attribute before calling pm_runtime_enable().
+> +const struct tipd_data *tipd_hw_variants[] =3D {
+> +	[TIPD_VARIANT_CD321X] =3D &tipd_cd321x_data,
+> +	[TIPD_VARIANT_TPS6598X] =3D &tipd_tps6598x_data,
+> +	[TIPD_VARIANT_TPS66993] =3D &tipd_tps66993_data,
+> +	[TIPD_VARIANT_TPS25750] =3D &tipd_tps25750_data,
+>  };
+> -module_i2c_driver(tps6598x_i2c_driver);
+> +EXPORT_SYMBOL_GPL(tipd_hw_variants);
 
-CPU0                              CPU1
-dw8250_probe()
-  pm_runtime_set_active(dev)
-    (disable_depth=3D1,
-     last_status=3DRPM_INVALID)
-  serial8250_register_8250_port()
-    ... (publishes rx_trig_bytes)
-                                  rx_trig_bytes_store()
-                                    dw8250_set_rxtrig()
-                                      PM_RUNTIME_ACQUIRE_IF_ENABLED()
-                                        rpm_resume()  <-- -EACCES
-  pm_runtime_enable(dev)
+[Severity: Low]
+Should tipd_hw_variants[] (and its extern declaration in
+drivers/usb/typec/tipd/tps6598x.h) be declared as const struct tipd_data
+*const tipd_hw_variants[TIPD_VARIANT_MAX]?
 
-Because PM_RUNTIME_ACQUIRE_IF_ENABLED() does not set RPM_TRANSPARENT,
-rpm_resume() rejects the call while disable_depth > 0 and last_status is
-not RPM_ACTIVE:
-
-drivers/base/power/runtime.c:rpm_resume() {
-    ...
-	} else if (dev->power.disable_depth > 0) {
-		if (dev->power.runtime_status =3D=3D RPM_ACTIVE &&
-		    dev->power.last_status =3D=3D RPM_ACTIVE)
-			retval =3D 1;
-		else if (rpmflags & RPM_TRANSPARENT)
-			goto out;
-		else
-			retval =3D -EACCES;
-	}
-    ...
-}
-
-A udev rule or userspace write to rx_trig_bytes reacting to the KOBJ_ADD
-uevent in that window fails with -EACCES even though the UART is already
-active and clocked, leaving the trigger threshold unconfigured.  Using
-PM_RUNTIME_ACQUIRE(p->dev, pm) instead passes RPM_TRANSPARENT while still
-holding a usage reference until runtime PM is enabled.
+Without the second const qualifier, the exported pointer array referencing
+the struct tipd_data ops tables is placed in writable .data instead of
+.rodata, and giving it the explicit TIPD_VARIANT_MAX bound matches the
+range check in tps6598x_probe_i2c().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-submit-h61=
-6-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com?part=3D6
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-tipd-ace3-=
+v10-0-1b85a2c8501d@chaosmail.tech?part=3D1
