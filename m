@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381402;
-	b=5oOvuGYJiGpT1pE2qG+gJ4isVKVCRs1ICbe6j3ZLCoM+qKtTHy9BtInACKNjP2m0fC2R
-	 SgLxoNEPxRsrW/2oG/A2TPlFXEL4eWkHpjOh47yTuoX88m2gR/Bn0gMRcqCLVgGleqFqh
-	 VITk9MADvhoInGb3koBqsbqdYWAxNDAlyMABFvQDFmMaCLdpo0cWmyEmohLxI3LofNXfU
-	 KS+xHyEl5SOLnU6RdRG6nWQuH1x4kt2/J5BcNEFTeRQcfl6ZEuGI1XYe1qIjTK6l2SqWF
-	 C3nC1/Cgrd5z1ifNOiKTLktVQYd/JwRQpnfdV/PsxDSmpHeXrmzxGAQI67vkpSUNp2A==
+	t=1796381505;
+	b=YhICOv01AaYwiF3gOHy+quXFm8E7uMxP9iQogx21qXQMt/3V2W0lFX++W/BjJbc2tkxu
+	 pDQhAGz0C2kITzQuyS845swUAs8bRklUCWwK6qpL//FNAL1GzJhGkwj6Dg8T2YStKDqqw
+	 tfz/YbXn/G+OxKvZ8CRuSrOnb0YRglEZ82rxiRvUnUIKwElVD57cgnGf9h9YNqsBSZMTx
+	 24OlE7FAbRNDG51bLuMh/jegPvIO0savjgxrmlOBcNfwVtx6erIHii+J3zDI9aHgNlPOs
+	 PPuzo4yTlqbpZmpeq3kMddhS3OR8w3Mma45kO2zIxBbQwbVKfSOxbgh+oePBYg8E4XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381505;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=CTCiT5e41TGj1hifcBtka30FflCImnvr5wVr+HlniaM=;
-	b=cToAk9JyYMs0rGqdY7XoWHR5Jlt92P+247nZXjbbl01IB0uBcZpHBGoYRKerECDkSGe8
-	 NHa7SCkZLb6cXPFE+zLfa3aDtzLglHVa+wY5YgrWnqdHKg8GLRCag6Eu/dCg94cWAHpXV
-	 WcirSz2FpIerE5Jins7kaXSObkJGtBPwkdFk50liqUqPilHCE3fd0kuBnlXLarhbnhnB+
-	 mXlh5vH7oPfnQaX26+xDCsjl43qVa4NdL0ol6t9CA9ScyNN9++i49sRn2EWMCJ/RmUfRF
-	 DHnTJ+XZBwFb3VQQNB7k58zLkpEkqBR9wKpsr6SE8ZTVqEADhL+6211Il5PWlNoyQng==
+	bh=iqp41LXS/NeMD1/NzYUGCeEcmtKNqkiplYY+WFpUK90=;
+	b=aamx/6SbZDbr1RE/D/w6TJZEUrjrwdV+ShRg5iYTQgC+ft1vU1wH96kHQYg843mKsYYI
+	 sI5gYhSIrvM+CGfiYGV2SC+eQzz/T/fsIaqILysVfDsfgMB0/utZ4O1EAflhqG/mbo0jX
+	 yWe4cDMsFMbabNx7E9RevqyMwkO5GRgbiwrDW8W+Gjfop+ECMOx1bCqvSo7Vr7+X/2HPq
+	 VetCQIpvHmOGQkTgFAyTqKcQQuhaLfkiYt0D5sFt7tNETJceDmZHkjzNDRcod5DDycRgr
+	 RppvZ1OsWd8hWXgH6zNWbnjM2mzdmTThfq4X042g9ulbu6FD9EzYVTothdqd32z5z1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vi8ODvN+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgYd5SRt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3776E606A333;
-	Fri,  4 Dec 2026 10:50:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07788606A68C
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 10:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vi8ODvN+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 939721F00897;
-	Fri,  4 Dec 2026 10:50:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgYd5SRt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A81841F00931;
+	Fri,  4 Dec 2026 10:51:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381401;
-	bh=CTCiT5e41TGj1hifcBtka30FflCImnvr5wVr+HlniaM=;
+	s=k20260515; t=1796381504;
+	bh=iqp41LXS/NeMD1/NzYUGCeEcmtKNqkiplYY+WFpUK90=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vi8ODvN+Q8HmL5RlP2dLUYbpnaMIL55W07RyZENxGnsjrYCdN5MwFAJujiOmsqJwo
-	 jq865kk89687b7t5H02FCpgpdz3TfDcqES57/TUKYohk3mAJ5DG99RAwdVCJ9/TmAS
-	 Q4WfY1ugtqyeCKWHFtuGcAkcxpbadgHXK5qixSZMF1EGBusxu6e1uyt2C7lrOqSVX1
-	 BiGSzMgEUAvUN6nCgkcQkWbeTXJvrqyErVsEXWHZbLKXcNxTroOuWepO3jLfxplWJ0
-	 CXkCAmAUKj7C+IpICPrwkXXLxmHra/zEJE3jT1WI5F3sKkavedwbx+Doj/3HXH7vJ3
-	 K73B/uNDtqNVw==
-Message-ID: <sashiko-outbox-249631@kernel.org>
+	b=lgYd5SRt0iFbw1jmlU0v0GzJ7Koe1Dt6pxToHjA6wbeKrgvOCuZ/H0Y+f1OH/VMnw
+	 +g9NDr1FBGR7XKzvKuqPPaev1xalzaH1wnWUkS3pKhAKNj8wDQm+C1F8iBwa7gg2fx
+	 RB2dYXoWSsRc9A1ERi3CUkYnZ3F0zsCOxStE7MqhX+1KGaOk7c4x1xBAYNX22nTiXM
+	 iUToudtjBNi7Wr7Ydd6/nHoJbf8QxLI4V4ram4VprzLfnvarz6ZbzDqfRgxKYm9n5U
+	 zVbxt6q/UoVGgug45NUFdAxBBmAlL4RooS9Ej2ExmGpPEgceoKNPMMoLVcud+i71ZW
+	 /mVGzlQ3PqxXQ==
+Message-ID: <sashiko-outbox-249633@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 08/11] serial: 8250_dw: configure the Allwinner H616
- UART
+Subject: Re: [PATCH] dt-bindings: mmc: snps,dwcmshc-sdhci: add snps,no-phy
+ property
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-submit-h616-uart-fifo-v1-v10-8-1a9fb4f79635@gmail.com>
-References: <20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com>
- <20261204-submit-h616-uart-fifo-v1-v10-8-1a9fb4f79635@gmail.com>
+To: =?utf-8?b?UmljaGFyZCBHZW5vdWQgKFN5bmFwdGljcyk=?= <richard.genoud@bootlin.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204104245.1188981-1-richard.genoud@bootlin.com>
+References: <20261204104245.1188981-1-richard.genoud@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:50:01 +0000
+Date: Fri, 04 Dec 2026 10:51:44 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,71 +62,57 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] serial: 8250_dw: undocumented omission of DMA setup in
-  dw8250_sunxi_setup()
+- [Medium] dt-bindings: mmc: snps,no-phy models SoC integration outside
+  compatibles
 --
 
-commit 750893605157ada7473d330ea8fa77963781e099
-Author: James Hilliard <james.hilliard1@gmail.com>
+commit b93e1a793d2f28c739edaa9f349cf33f60717225
+Author: Richard Genoud (Synaptics) <richard.genoud@bootlin.com>
 
-serial: 8250_dw: configure the Allwinner H616 UART
+dt-bindings: mmc: snps,dwcmshc-sdhci: add snps,no-phy property
 
-This commit adds Allwinner H616 platform data and a dw8250_sunxi_setup()
-callback to configure the 256-byte FIFO, RX trigger thresholds, automatic
-flow control, software RS485, and SKIP_SET_RATE quirk.
+This commit adds a snps,no-phy boolean property to the Synopsys
+DesignWare MSHC SDHCI binding to indicate that the Synopsys DesignWare
+PHY is not connected to a controller instance.
 
-> diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/=
-8250_dw.c
-> index a20adb38e0466..7695755666bcb 100644
-> --- a/drivers/tty/serial/8250/8250_dw.c
-> +++ b/drivers/tty/serial/8250/8250_dw.c
+> diff --git a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yam=
+l b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
+> index cd823a3ef2130..6b75870ea47a4 100644
+> --- a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
+> +++ b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
+> @@ -87,6 +87,12 @@ properties:
+>      description: Specifies the drive impedance in Ohm.
+>      enum: [33, 40, 50, 66, 100]
+>
+> +  snps,no-phy:
+> +    type: boolean
+> +    description:
+> +      Indicates that the Synopsys DesignWare PHY is not connected to this
+> +      controller instance.
 
-[ ... ]
+[Severity: Medium]
+Should DesignWare PHY presence be deduced from the compatible string
+rather than modeled with a top-level snps,no-phy boolean property?
 
-> @@ -657,6 +658,31 @@ static int dw8250_setup(struct uart_port *p)
->  	return dw8250_setup_dma(p);
->  }
-> =20
-> +static int dw8250_sunxi_setup(struct uart_port *p)
-> +{
-> +	struct dw8250_data *data =3D to_dw8250_data(p->private_data);
-> +	struct uart_8250_port *up =3D up_to_u8250p(p);
-> +	int ret;
-> +
-> +	p->type =3D PORT_16550A;
-> +	p->flags |=3D UPF_FIXED_TYPE;
-> +	p->fifosize =3D data->pdata->fifo_size;
-> +
-> +	up->capabilities =3D UART_CAP_FIFO | UART_CAP_NOTEMT | UART_CAP_AFE;
-> +
-> +	ret =3D dw8250_setup_rxtrig(p);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Use software RS485 with the Allwinner register layout */
-> +	p->rs485_config =3D serial8250_em485_config;
-> +	p->rs485_supported =3D serial8250_em485_supported;
-> +	up->rs485_start_tx =3D serial8250_em485_start_tx;
-> +	up->rs485_stop_tx =3D serial8250_em485_stop_tx;
-> +
-> +	return 0;
-> +}
+Whether the DesignWare PHY is connected is a fixed SoC integration detail,
+which writing-bindings.rst says should be deduced from the compatible.
+sdhci-of-dwcmshc.c already derives PHY presence from compatibles, including
+per-instance differences on one SoC (canaan,k230-emmc vs canaan,k230-sdio).
 
-[Severity: Low]
-Should dw8250_sunxi_setup() or the commit message note that DMA setup is
-intentionally omitted?
+Defining snps,no-phy as a negative boolean also implies a DesignWare PHY is
+present by default when omitted.  That conflicts with existing compatibles
+that do not use it (such as snps,dwcmshc-sdhci and rockchip,rk3568-dwcmshc),
+whose in-tree DTS nodes do not set snps,no-phy.
 
-Other setup paths in 8250_dw.c call dw8250_setup_dma(), and the H616 UART
-nodes in sun50i-h616.dtsi declare DMA channels.  Without a brief comment
-explaining that sunxi stays in PIO mode, a later change could mistake
-this for an oversight and attach 8250_dma.
+Because snps,no-phy has no allOf constraint restricting it to specific
+compatibles, the schema also permits contradictory nodes such as setting
+snps,no-phy on eswin,eic7700-dwcmshc, which requires a phy reset and
+eswin,drive-impedance-ohms.
 
-Enabling DMA against sun6i-dma would break H616 UART RX:
-sun6i_dma_tx_status() never returns DMA_PAUSED after sun6i_dma_pause(),
-causing serial8250_rx_dma_flush() to drop RX data, and a 256-byte FIFO
-yields maxburst =3D 64, which hits an out-of-range shift in find_burst_size=
-().
+If a specific SoC or compatible requires this property, could the commit
+message identify it and explain why PHY absence cannot be inferred from the
+compatible string?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-submit-h61=
-6-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com?part=3D8
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204104245.1188=
+981-1-richard.genoud@bootlin.com?part=3D1
