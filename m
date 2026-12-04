@@ -1,116 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394233;
-	b=eX4tz1OouAMgDD5EnmL6+HItCN9P+oLp2cljkuRxAKR94gl767g6mDEXm2hNPYrwfCMz
-	 I+iXLtYLMOv7BkhTS5VJQ7JGPeFZNra3edWCkhGIZdv65il6U2bDulIJYUYsa77VC3DVn
-	 WGD3LDRRJyDjDuxQ+kAEswD+cAnqegFtYfHljeUr+MuInhuGCem0DUckWfbOSJz7gRMsZ
-	 qV/dls5ZVRSjo4DB6q6Ms25OslMI0SuIPBFQiW2tZufhGa5GfCuQrPbE3yJx7OP6XAsLw
-	 xPOO+a/1c8NduOZXHjAum5DPQhjn8gjdsWC9Z+F0QktGlP6UFvBj3/QDU+S9nOtss/g==
+	t=1796394252;
+	b=x/kXuSNvxyPsLkNPN0txTPOGJTd3U1KqgYuFyWgdp7KRygAgTF3GwyV9mtxKGPHelV01
+	 kOEInj8o5stzbYGpDmqjryppWefPXskB1aVjEqtfQ8PQS1ZzF3h7nxV+k/RIq4UdpDWJe
+	 Wr9KoqrS/bDC+o9s6xSMtpSKgyzYLcyu8pn5aDxQTGHGcMEVgONbZlRln7YBvURM9uX/x
+	 6IMnMZOHuymzBzaLuwQT/YFvYFv1rp7RM61vHle4K29fh7JjxwP+AYIXCXxAwQs+OZoKh
+	 0smmLNoOhFBzr3YzAdh1aBYBaI9wiCIvQe+9Oikugn8jxgZOPpxc0W2XwbdHbmsOwdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394233;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nMOJcKLUKky1KDIdYtngVidC9sndviFHJapv0VKW38I=;
-	b=Ev8XrpOX6SrWp2sknX3dtiCx7VEWwg1apD15okrZ32WGPjla4e+PDDnRkdUrE9KtamGT
-	 0Z2AE0Ea9XtqDjDpV7dtysmi/6krrDUJT+9sRgk9sDhV+beGlbC7sCg6rQttrMJfM2gjS
-	 FwhTUa4pNSPJPJG80gr/7KhMIHAxnlUnXJU2hfktxzUgIdNBlvW2GkO9T59Al/rzm+ICu
-	 HOaQszaaR6Vo7S7s31x+vqw82IKTkMb9Ug4Lui/1Oxjig9s/dLTMpm0k9nHvGy6jEki/R
-	 caG3c07sz8npGYI5caala6XgQd+FTeExy+D54QyDIOgpchnTIFsctMki1MYgDQzxv1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394252;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=zvxsWHxionV85U3E8eaUuDUvGhtGVzRee09fI/8xgJs=;
+	b=v7eQgw4l6ls43AUMaO5WN3/uk6VwsMrl4KspJd24pDxlBjWaR7GPoHuA5yJsfm801b3W
+	 iQlgiwRwe+k2a8Jc7ijDSUYiWqknsAMVBaB5C0zkLIM9gKtxAT27Ni1WU3Z8kgYZKJgEv
+	 fP0eHrcALKzFOurFQNlTnTukrKBkCym6dKHCfzisT4STlvbXeDYiWygEtg+DTrDfM12qV
+	 A8D6AwqY2t/7ZiC1L85h1dckWwx9axFGmzwsJnGSGK8g1TO9J4LTKg9H/RDJCcu1sQ/Cl
+	 scK2BCWXIJGJe6OARQbwzWKi+c+krE1XHVsgmUkxzibo1ITiAucABITrILfKw1x9BVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HuJFO3qU;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIaow1fZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61760606A32F
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 14:23:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61760606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33EA9606A322;
+	Fri,  4 Dec 2026 14:24:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HuJFO3qU
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso689427a12.0
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 06:23:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796394233; x=1796999033; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nMOJcKLUKky1KDIdYtngVidC9sndviFHJapv0VKW38I=;
-        b=HuJFO3qUP+Nu8rwzospMJlmeyLq4jlJDGTzJX41oe84uoF/3JoMBiif7YwqvgWu6f9
-         rGzGWxwju2Nixi3RR8q+xYS0Lc0FPHpeQEzEzAjoCjAkPJtRq4LI8mJvhsTZ5at6xLsw
-         oqBpdhA0vrAr/FMVmaDiVXFiuLYlbBpNsivt6XzEYlbWlN0CVSgClvmkDG8P7Vcbd6Cd
-         ZPX0TMYTy6evy3ltV4C4Gbcc1Hrmt48p2mpE3PDQaHmerngnDzUfNMFdaKnUHefMjqPj
-         JaS9tz8nP1Suhv2urbEY+DgS1BSilurAGjVPSSUqaT1GIoYxlo19W93asCNrGirwQTQP
-         Yr1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796394233; x=1796999033;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nMOJcKLUKky1KDIdYtngVidC9sndviFHJapv0VKW38I=;
-        b=F8I7fge+Xw1Y/wSr+Wz75z3Q3bojH2qPzz3jZj2O1hiP+7/L+fiqxT6du5/AqYEiz/
-         OeM1eluhw9jL/4BD1Q5cFOJ8guKNt0cC+cRpqsBAwxOduCUtUmeVeisRNpxSGiulQDMA
-         eboPXDgdfTYlYoy5n4QV6fCjj4thfepVM1hE6q9dDKA8/QxxX5At8Q9VRhYHZEEJtAMS
-         Lxa4SKJIJOrMsJjdSCoF0sv3UC431JUe0a+JJWW4lyoCOy6v59a50Ui1VfWe6oAqJRP0
-         IYr49rAuaQ3ll3c9ep1zEF0c11EQZjv+inohvCdQ3F9H6Fo/+UvGWOSuqWjZOI8oK4LL
-         MstA==
-X-Forwarded-Encrypted: i=1; AL+hErEYrXNAtXecL6FmmkL0d8v4r+1hXmCWt7j0MoUj3+2s4ggCqoxgdeDJytHF7TEOS0hX/N7iUDMmOFtM@vger.kernel.org
-X-Gm-Message-State: AB4q+uElkjlLAnLDD03lGJ6+uhX5Pp+IdfieROE5i8xffMLpC1ml0bRG
-	1UAb47yPG80GbKIU3bPwBvsfQOubbrmq82yMqgzm8Q3GehJC3boQMR4+
-X-Gm-Gg: AZFdTZeYfuOV7Uy80EM75o9rj35kl0kvAsTrHcA5dWsGD1Kh0wNjX8T9N1oJjYZ9Y+M
-	Dthytj0S/CV/v8ljg7pEosB1HAULgGCHUKMUqIXiV4m91AGvlsySohv2ZBXYmp8/RV3dKDjbW4h
-	tslgoPpd5L50XzCK3SBnD8ngEsVdQzvUzso+dEbCV12TffIF+Ptt8YK3RyLyN3c7Q+Pru8mKhXe
-	RfYhEZoCdePZtWcCZDV18g/sia+RiV/U4c9GmCvmrHWppx5yfcSOte7tlaaaxn1VloQKHlWHTpd
-	8dUl4GJHxHOf3Qy1rthq7bKfiI4I8lcRxvAWPS8QCauAGwxre0EMxDUCGejfcec3q2QEnsY6sOc
-	YlygtwIPYJDQGCMynxNpPEwDz/3B0DgLajgrZ+FGmqOEtB6fgVkUziuioP935iMlZQPZlp3aTZG
-	B3xb4Jv8Jspq0j1AF5sSIGFv2imb/TcfRoGNS8ZlHun9MyBCxzV9OflEiXxCULjPh9/PdjLHAgY
-	wwSxtCI+xPKf4AQ1g4TBoMZCfJd65rV/woHIlBq5/VJgqRg7o3HnUesYUq3IjnRFeBZz5/EYj5Z
-	mZwwt5ebA4zq+2miWoUuY9NIgXstVs0=
-X-Received: by 2002:a17:90b:1d0d:b0:3ae:9944:3bf0 with SMTP id 98e67ed59e1d1-3b5e06075cbmr1830116a91.34.1796394232589;
-        Fri, 04 Dec 2026 06:23:52 -0800 (PST)
-Received: from duge-G3-3500.lan ([138.199.21.246])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5dfeb6e33sm1698969a91.3.2026.12.04.06.23.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:23:52 -0800 (PST)
-From: Jiayu Du <duge1256@gmail.com>
-To: daniel.lezcano@kernel.org,
-	rafael@kernel.org
-Cc: rui.zhang@intel.com,
-	lukasz.luba@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	dlan@kernel.org,
-	troy.mitchell@linux.spacemit.com,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	p.zabel@pengutronix.de,
-	me@ziyao.cc,
-	linux.amoon@gmail.com,
-	shuwei.wu@mailbox.org,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	ipedrosa@redhat.com,
-	aurelien@aurel32.net,
-	srini@kernel.org,
-	Jiayu Du <duge1256@gmail.com>
-Subject: [RFC PATCH 3/3] riscv: dts: spacemit: Describe K3 temperature monitoring
-Date: Fri,  4 Dec 2026 22:23:12 +0800
-Message-ID: <20261204142313.137015-4-duge1256@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204142313.137015-1-duge1256@gmail.com>
-References: <20261204142313.137015-1-duge1256@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIaow1fZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A14271F000CE;
+	Fri,  4 Dec 2026 14:24:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796394251;
+	bh=zvxsWHxionV85U3E8eaUuDUvGhtGVzRee09fI/8xgJs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BIaow1fZ3G4wbS/ljfWuMuvP3cK+3Sn+12IrHgNGn0jrWs/f9kp/RvRUi109u7eXJ
+	 Psv7H2Z/fq5aNeP3Enn5syWNnnA5QmGP9buEBkm9O7IiJyIlcszYt8do3KeVsIY0ra
+	 p6tweAhtRDHrw5DaN8LvxAbQWfFREXwRHhcO+21np2p7RwQA9gzu/OmlxXO2W3sgXR
+	 NxIDQgmIcUIBgPz6XfSBzGN0JwdOzGHhiWTN8sY1IY81hsIFub0bnwVA+CODU4rP1u
+	 d/7DmRaRMucy1bIMXcNcHCUOpTKu0Hnz0YArX3Z94hfR4baWojYyE/fDjYfQx2KSO3
+	 g+1CldmvLEhPg==
+Message-ID: <sashiko-outbox-249965@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 24/24] arm64: dts: qcom: x1e78100-t14s: add WSA
+ speaker protection VI feedback
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204113101.1141644-25-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261204113101.1141644-25-srinivas.kandagatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 14:24:11 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -119,87 +60,135 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Enable the K3 temperature sensor controller and add seven polling thermal
-zones for the SoC, VPU, GPU and four CPU clusters. Connect the sensor to
-the primary and backup calibration cells in eFuse.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] arm64: dts: qcom: x1e78100-t14s: duplicate swr0 capture DAIs
+  leak m_rt_count
+- [Medium] ASoC: qcom: sdw: VI stream left in SDW_STREAM_RELEASED breaks
+  prepare after hw_free
+- [Low] arm64: dts: qcom: x1e78100-t14s: wsa-dai-link codec sound-dai
+  exceeds maxItems
+- [Low] arm64: dts: qcom: x1e78100-t14s: off-by-one swr0 VI DAI indices
+--
 
-Signed-off-by: Jiayu Du <duge1256@gmail.com>
----
- arch/riscv/boot/dts/spacemit/k3.dtsi | 51 ++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
+commit fbe15e25019853415d9375e16b2bb7773629c92a
+Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-index af1a758788ff..a40a278acc09 100644
---- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-@@ -433,6 +433,43 @@ osc_32k: clock-32k {
- 		};
- 	};
- 
-+	thermal_zones: thermal-zones {
-+		soc-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 0>;
-+		};
-+
-+		vpu-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 2>;
-+		};
-+
-+		gpu-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 3>;
-+		};
-+
-+		cluster0-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 4>;
-+		};
-+
-+		cluster1-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 5>;
-+		};
-+
-+		cluster2-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 6>;
-+		};
-+
-+		cluster3-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 7>;
-+		};
-+	};
-+
- 	soc: soc {
- 		compatible = "simple-bus";
- 		interrupt-parent = <&saplic>;
-@@ -894,6 +931,20 @@ uart9: serial@d4017800 {
- 			status = "disabled";
- 		};
- 
-+		thermal: thermal@d4018000 {
-+			compatible = "spacemit,k3-tsensor";
-+			reg = <0x0 0xd4018000 0x0 0x100>;
-+			interrupt-parent = <&saplic>;
-+			interrupts = <61 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&syscon_apbc CLK_APBC_TSEN>,
-+				 <&syscon_apbc CLK_APBC_TSEN_BUS>;
-+			clock-names = "core", "bus";
-+			resets = <&syscon_apbc RESET_APBC_TSEN>;
-+			nvmem-cells = <&soc_rtemp_trim>, <&soc_rtemp_trim1>;
-+			nvmem-cell-names = "soc_rtemp_trim", "soc_rtemp_trim1";
-+			#thermal-sensor-cells = <1>;
-+		};
-+
- 		i2c6: i2c@d4018800 {
- 			compatible = "spacemit,k3-i2c", "spacemit,k1-i2c";
- 			reg = <0x0 0xd4018800 0x0 0x38>;
--- 
-2.43.0
+arm64: dts: qcom: x1e78100-t14s: add WSA speaker protection VI feedback
 
+This commit wires up the WSA8845 speaker V/I sense DAIs, SoundWire VI
+capture ports, and WSA macro VI capture DAI on the WSA Playback link in
+the ThinkPad T14s Gen 6 devicetree, and sets #sound-dai-cells to 1 on
+both speaker nodes.
+
+> diff --git a/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi =
+b/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
+> index 93c7e3a02041c..2242bbe59d94e 100644
+> --- a/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
+> @@ -478,7 +478,11 @@ cpu {
+>  			};
+> =20
+>  			codec {
+> -				sound-dai =3D <&left_spkr>, <&right_spkr>, <&swr0 0>, <&lpass_wsamac=
+ro 0>;
+> +				sound-dai =3D <&left_spkr 0>, <&right_spkr 0>,
+> +					    <&swr0 0>, <&lpass_wsamacro 0>,
+> +					    <&left_spkr 1>, <&right_spkr 1>,
+> +					    <&swr0 10>, <&swr0 11>,
+> +					    <&lpass_wsamacro 2>;
+>  			};
+> =20
+>  			platform {
+
+[Severity: Medium]
+Can listing two swr0 capture DAIs on wsa-dai-link leak stream->m_rt_count?
+
+qcom_swrm_stream_alloc_ports() already iterates all slaves on ctrl->bus
+and allocates every mapped master port in one sdw_stream_add_master()
+call, which is why playback only lists <&swr0 0>.
+
+With both <&swr0 10> and <&swr0 11>, qcom_swrm_hw_params() calls
+sdw_stream_add_master() twice per hw_params on the same capture stream.
+When VISENSE Switch is off (the boot default), both calls pass
+num_ports =3D 0 and leave m_rt->port_list empty:
+
+drivers/soundwire/stream.c:sdw_stream_add_master() {
+	...
+	if (!sdw_master_port_allocated(m_rt)) {
+		ret =3D sdw_master_port_alloc(m_rt, num_ports);
+		if (ret)
+			goto alloc_error;
+
+		stream->m_rt_count++;
+	}
+	...
+}
+
+Both calls increment stream->m_rt_count for the same m_rt, while
+qcom_swrm_hw_free() decrements it once, leaking +1 per hw_params/hw_free
+cycle on an open PCM.
+
+Once m_rt_count reaches hw_sync_min_links (3 on qcom,soundwire-v2.0.0),
+preparing the stream after enabling VI sense enters the multi_link path in
+sdw_bank_switch() -> sdw_transfer_defer() and fails with -ENOTSUPP because
+qcom_swrm_ops lacks xfer_msg_defer, breaking WSA playback.  Using a single
+swr0 capture DAI avoids the duplicate master registration.
+
+[Severity: Low]
+Are the swr0 VI DAI indices off by one here?
+
+In hamoa.dtsi, swr0 has 9 DOUT ports and 4 DIN ports, and
+qcom_swrm_get_port_config() maps 0-based index i to 1-based master port
+i + 1.  Without .of_xlate_dai_name on qcom_swrm_dai_component,
+snd_soc_get_dlc() resolves the sound-dai cell as a 0-based DAI index.
+
+Passing the 1-based port numbers from qcom,port-mapping as <&swr0 10> and
+<&swr0 11> binds SDW Pin10 (port 11) and SDW Pin11 (unconfigured port 12)
+while omitting SDW Pin9 (port 10), instead of 0-based indices 9 and 10.
+
+While qcom.c currently reads the hardware port numbers from
+slave->m_port_map[], this mixes 0-based and 1-based indexing in the
+devicetree ABI and binds an unconfigured port's DAI.
+
+[Severity: Low]
+Does expanding sound-dai to nine entries break dtbs_check?
+
+The sound node uses compatible =3D "qcom,x1e80100-sndcard", whose binding in
+Documentation/devicetree/bindings/sound/qcom,sm8250.yaml constrains codec
+sound-dai to maxItems: 8.
+
+Either dropping the duplicate swr0 capture DAI or updating maxItems in the
+binding is needed for dtbs_check to pass on
+x1e78100-lenovo-thinkpad-t14s.dtb and
+x1e78100-lenovo-thinkpad-t14s-oled.dtb.
+
+[Severity: Medium]
+Will enabling multi_direction_codecs on wsa-dai-link break prepare after
+hw_free when VISENSE is off?
+
+With <&left_spkr 1> and <&right_spkr 1> added, x1e80100_add_be_ops() sets
+multi_direction_codecs on WSA_CODEC_DMA_RX_0.  When hw_free runs on an
+open playback substream with VISENSE off, qcom_swrm_hw_free() ->
+sdw_stream_remove_master() moves the capture stream to SDW_STREAM_RELEASED.
+
+On a subsequent hw_params with VISENSE still disabled,
+wsa884x_vi_hw_params() returns early without adding a slave and
+sdw_stream_add_master() leaves stream->state at SDW_STREAM_RELEASED:
+
+sound/soc/qcom/sdw.c:qcom_snd_sdw_prepare() {
+	...
+	if (sr_opp && sr_opp->state !=3D SDW_STREAM_ALLOCATED) {
+		ret =3D qcom_snd_sdw_prepare_dir(rtd,
+					       substream->stream ^ 1);
+	...
+}
+
+Because qcom_snd_sdw_prepare() only skips SDW_STREAM_ALLOCATED, it calls
+sdw_prepare_stream() on the released capture stream, which fails with
+-EINVAL and tears down playback until the PCM is closed and reopened.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113101.1141=
+644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D24
