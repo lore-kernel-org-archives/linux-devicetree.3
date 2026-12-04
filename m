@@ -1,90 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350687;
-	b=rgnqjTKQHJwujfwYC5h/Qd1Z9vbcnl+Rj1q4Z0qsMmBk11tJOQwWu2tRvuJc3GvftIo5
-	 GfEZsuvF4+L5ts3BDPztWYN4Xdfor6IxkZDl0Rb1Bfr5hOCHU2ADJ4DWC9FTtG3eOSKaL
-	 ovuYVx++s7r4tpm0tlGEqqrArdy4BWMnMOBFIcLX6mUc+KCWrLDjUL0DIyuWNbJKcTSz+
-	 VenKP3O8lLVtMhWWe3R6lgVDnGW4FLDAtlHIgDOKrApYRcRXYo2ts05Zjel/FBQEYmZ7q
-	 3ym8gsfbndEbK1+oEGP6LwrV9rAJl2vaRJqRyPH8wPoqoyTG3qiFiZDJ50qpS6N4NzA==
+	t=1796351380;
+	b=Cj3Q7/DeOwVI8AtHyXdsVdSu+85/Pm/l8RH3xFDMqf2kuLY1o6muz8z7Ynp6GL9/J7ru
+	 J9EOIi9kg1D1wVE2IWOIkB1MxyiuxIj7TF+aF5R/3WzA6zNqyBPZHWjQUhxzF8GnoERsj
+	 Kr+uGLwMIju50XS+xovoKGOzk0ed87CO7LXurEY24wrBmfJwYL9+aXvJywIiQhk8qugJg
+	 80XPa2eJmytdlZYJFB3dwE371UE/1ejw8u1vdKeuy6t7m8BqNifx5pTVOckCqYmzDP22k
+	 nOj1oEa1vKuWMVblq2LSs87/R0fME6i+w/1H5rUD76ZCW3ommIAdm62DXgHuowjfvNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350687;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351380;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rRo+bxhoPfN/3D69ZpgUhDT5DaatId3qIH16kABOoxc=;
-	b=QuooYxr6PTgdyzg4fjZjO1yYWncAyaI2lcjuxRc4lND4I6BUBkw9EXACzWUDdeF+ZtQj
-	 xvQHv+2EIVOsYeDaVO+/T93NdTsGzLAMDl8XFXe5X43cXEURpqGmr21U+45KRyaWgukI7
-	 gN9XmzzTlbdNZIdsN0j0EalaIIvg19ecS2kazWadwGFrzIc1LObyjdPZrSTXAHcrMBwMr
-	 RAaGdhukboBMN9J2VL4HF65zJowxU19NIpvX5qBk1tMAzZMtWlzjgHtNyXEqyG0bADizy
-	 oW7Rt/3YdO5Y9TgIoasdJHBcvoLHnhLRiFutDQYQ2SnB51PXgncHaerxNIUXCauTuEw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=HjBCW6PqYfxAHy8on28h3TCZY3v8aGr4Ieta78/DY/c=;
+	b=Ul2qS1nXgQwYWnP18TCsBLtwefSfMa9roOB0PVJVwe2aSrSZToUMF8WlIbjc1Bn4oSFN
+	 Y93ZmVkM+yLXTXZ2HyvbWqCnHewmUHY+k4quMVklN9xEGLobnxa9ECrk2dbR8bBDBpy8C
+	 +Edj0kQiu3iHU21+buYU6lPHeO/2DDoVnHCf/0IlyoYqaU2mRqx5PHcvayhJS/07G4TUq
+	 XN1E33dGbqY1NSFCM3not/yJxBxh2HMbtyXcHNPtMkJ4dePzvIDS7pdSOttT9+fBTwCQi
+	 qGu9kHjjuLyG0967z4bJJrpErH1q1OQqBf2AjTa36xMhOZKdBe0bJkIN0oR3ubRDHLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pardini.net;
-	spf=pass smtp.mailfrom=pardini.net;
-	dkim=pass header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=TR0+WV6i;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eI9+Ou+b;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B998606A32D
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 02:18:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B998606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pardini.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pardini.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288B8606A32D
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 02:29:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 288B8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=TR0+WV6i
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso554552a12.3
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 18:18:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eI9+Ou+b
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9495dd0f07eso94512685a.0
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 18:29:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pardini.net; s=google; t=1796350686; x=1796955486; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796351378; x=1796956178; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rRo+bxhoPfN/3D69ZpgUhDT5DaatId3qIH16kABOoxc=;
-        b=TR0+WV6iT5N0u/Xl5lltyBiCEVsKgmA1RGilNM3hzZqhFXFwqLCP5Ald7lIjxP31qu
-         9Ez1qHgJNKAH39IFgvIPhQyMCN9nsIwdwLciNFYU0lzu9BMNZ7Newx1/wiVZT1dmbezk
-         0om3CYBsUsv+14U3uyVGmiZBVec1cGTEjkVSYYWinuwwMieT62Zf9/vc8ExKEE7fZLvm
-         wPmjVmhW8RJFNMf2fR9n1R3ei2lMUANhZS5RxE68abqinhAeMC8jEODYy6HD6PZGmvCH
-         TTcCR2trHweSfv++rfDymJSc+MFCuiAZF2QTEO0q81dHyPhULP0cq22Y9ldMx+c7D7mh
-         BLEA==
+        bh=HjBCW6PqYfxAHy8on28h3TCZY3v8aGr4Ieta78/DY/c=;
+        b=eI9+Ou+bpn7YmbveObRl4s9mb7Elr886/TcfjUxkjnoP5MwpsPTmadgAwonJ+1Ls+I
+         I2RECNS4RarTHSEX91Y7G59F4pkrwCIKHD5LrL5ppiartjwUe2SDIXtiOXhYQCtoW3sA
+         jcMeA+zpgCux3/fBcC2qeZehkm3wws+RSAXvGHTXtE/1rjYbDuu/BG1LAhTdm3N6sDlX
+         7mUBOeYpM3hAHTZAcaVWJLQ8wQhhg3isMmiaHFc9TKTmW5NWb5PbbSA7ybLbD5o/Uy0V
+         Qt8I8cjWGt9v1onWtGk14SIZGstcvvgp0YuWgmEE7p/yGTwdXaHjlAIYEihx5LEBJi5C
+         uilA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796350686; x=1796955486;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796351378; x=1796956178;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rRo+bxhoPfN/3D69ZpgUhDT5DaatId3qIH16kABOoxc=;
-        b=Q8NyDF2IYM+Gi2eozaUJ+N2c+klpDgXn/2+ieLexAw8cKPwkFsLprMThPG6qbdzNjH
-         75PhfVmLxyiMEn9m0KKKrgmMMiEIVxOP6LpaY4ujlqpNeMNGVTHcp13f2fL/Va04oSGH
-         ySpCzMZP8CmFqrmgzh+B3ZUD76N4TODlQl+6dUnb6np5IM43NszbDCtt55fXQP1vE90G
-         Uzum9knh76oeDPPc+Jt3A90y4kjmbrmWOwmoHyEaCiXvqBLOBb7HgtnksejRxOKDma4W
-         TbZFV/5dRBIsmgvTeGtmBWwE4us0EeE/0ym7tjS9XBdnETgjt9svXVwifcae6V0Pz6rw
-         loXQ==
-X-Forwarded-Encrypted: i=1; AL+hErFeUoURd2LvX6UQkN2VLiKt6Cr2JO+UW+YE1x21CoK5QCUk8xHb81qufKLXO7rSgIyiVN2Ucw3Y9epf@vger.kernel.org
-X-Gm-Message-State: APuU4Z++pSb2sYrwJVGZnm1alol0XWe8QB1K54jw4PZtbG5+vGm1P01p
-	nKA3IbnazBrqIuYXi6B4VQObMsSajeKT2C41G+FH9d/TBj6drMZHXoW6AS1tNc7L7Q==
-X-Gm-Gg: AZFdTZfzdQg4dQCK+IAQUOiAAOxbK3F1ipHOa2rzguUPgRimQMHloHQolXQZUXO0Ln8
-	wDMOoYAQs7VgdFqZ3RdK3sQlDvgs0mQDqZJVjRQ0kpQhF/lSvxRIyy8aeoQJyAp+ovi1W1dm2D1
-	T3YUj0JA9eM6qPXaur7iUdnDY8CnzpnLC36B68xhh8ZXwkU23WkPOUg5hiaqHRY0Nnlb3eDOZ/V
-	/6jsdN0iO4moNskhvG7TWmsY6g0oZfOHto+xNDAKnwh4crk1WrsH8o5nalC+oEOKdRI80H5rIxG
-	OsjpgSVpEKa9mSLqklua9meaEsWqP2nWtJGUY63mcFfDYBEzTx3NTw1pELkewZuCaWctlzcIEPO
-	WVIWhSmkh33jiLYwAGwaRjWBzpOWhrX5VSupS79S0Pwh1LIrdhTI2LB+3g9+f13dP6nrgRq49ZG
-	df5N2HWiHIFht+2ImV4YCvdYcbopp8GyeBY8++GwZoLbsU2Yc7eJc3ftbRfzTb1qXikPQaxDfVE
-	Kti7GauWYGu8CrEfwcGGNDaQVQ/u2YxwSBqvsQESs2sXlJAqWmGOcQR7XWjxtAK0axzB/LvrFjw
-	IXm7CZFbBkcfKmEotG64g7keGO7YvZP3/sY9qGAZkh5dpOguh+mkNTY7WgadCGmWi9Z4pfq5jFL
-	9SSpgQGmcvI348QYxep+hUZCfk6+QX9OMPxmMEsuN/qS4uQhIvQu03XEmre+TRa3WqRvaFmvp5x
-	A67AVOpODC04Q6CXZoeowm
-X-Received: by 2002:a05:6402:eaa:b0:6b7:221c:beb with SMTP id 4fb4d7f45d1cf-6bcbee5892fmr425271a12.0.1796350685740;
-        Thu, 03 Dec 2026 18:18:05 -0800 (PST)
-Received: from ?IPV6:2a02:a466:4d7a:0:e97d:7def:c516:347a? (2a02-a466-4d7a-0-e97d-7def-c516-347a.fixed6.kpn.net. [2a02:a466:4d7a:0:e97d:7def:c516:347a])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfa1eb9sm351968a12.12.2026.12.03.18.18.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 18:18:04 -0800 (PST)
-Message-ID: <7fcf8e87-fe69-469a-a116-2eede651f843@pardini.net>
-Date: Fri, 4 Dec 2026 03:18:02 +0100
+        bh=HjBCW6PqYfxAHy8on28h3TCZY3v8aGr4Ieta78/DY/c=;
+        b=qGQ5DhCQTGxlvqiFgidgKS1sDm5mKn2BqhBD/srKQcbkc45eKpqWfyBW5ctwIg1VYk
+         i9xDyNZEN945r61Ui1DhY710HQX19aBObRhoa42mGeNlbHvD0daCjRjzIUzodQ3a6N1o
+         gj0gfWthXM6itY5BlgnnMzDnZgHkLJbm9DUQct2TxeWdA7Tfe/mH2mSbGLqeG8vOlfbE
+         V0xsJrFvzEZrDuZ9cFIzZFq4Ia17heNWPF5SOnu6rmkpSq/6JEe97dh4K8ag5Oa9GuCV
+         xprXsxD6lVfpkCYKJFPQTDSQz8g4fPlfCJZh9HuWwzZIU6pQD9kD2K9tWOY9VXbEIXv7
+         EQxg==
+X-Forwarded-Encrypted: i=1; AL+hErESbDS+T1HFDdREEsysLiW/FAHY3ByhHbQDa1f0f6lsP9rwYnKHokUwTU++ELLZLRyM05urISIwMI2J@vger.kernel.org
+X-Gm-Message-State: APuU4Z83p8SR/p1OP3a2YPxN+6ZKIFTdaw8/yo8JCvCh5qbRx6RXrCqZ
+	s86+QWO/BlfmIfaVTx/AxaRUWrFhhkFqwki9ukKAYg+L4lo4RM0WYu2ELhTNLRlK6+G7RQezEXX
+	x+NUGs6nC3Q==
+X-Received: from qknqa1.prod.google.com ([2002:a05:620a:6481:b0:93e:72cb:e68c])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:198e:b0:946:2a0:a11b
+ with SMTP id af79cd13be357-94a82804612mr95687385a.35.1796351377754; Thu, 03
+ Dec 2026 18:29:37 -0800 (PST)
+Date: Thu, 03 Dec 2026 21:29:37 -0500
+In-Reply-To: <20261203-b4-cs7542-ethernet-v7-0-5d9a6ff7bc96@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,82 +77,181 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/5] net: Derive stable MAC addresses from a unique
- device ID
-To: Alexey Charkov <alchark@flipper.net>,
- Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>
-Cc: Ryan Leung <untilscour@protonmail.com>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>
-Content-Language: en-US
-From: Ricardo Pardini <ricardo@pardini.net>
-In-Reply-To: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261203-b4-cs7542-ethernet-v7-0-5d9a6ff7bc96@gmail.com>
+Message-ID: <willemb.70dfaee6226b@google.com>
+Subject: Re: [PATCH net-next v7 0/3] Add Cortina Systems CS7542 network engine support
+From: willemb@google.com
+To: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Linus Walleij <linusw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+	Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-On 25/11/2026 20:36, Alexey Charkov wrote:
-> Rockchip SoCs are shipped with a unique CPU ID in their internal OTP
-> memory, and Rockchip bootloaders use it to give boards which have no
-> dedicated storage for a MAC address a stable one anyway: they hash the CPU
-> ID and patch the resulting addresses into the device tree they hand over.
-> 
-> Kernels started without that fixup, e.g. straight from the SPL in Falcon
-> mode or by any other loader which does not implement Rockchip's derivation,
-> fall back to random MAC addresses which change on every boot.
-> 
-> Derive the addresses in of_get_mac_address() instead, as the last resort
-> after any stored address, from a "unique-id" NVMEM cell referenced by
-> the Ethernet controller, so that a Linux image can use the same stable
-> addresses regardless of the boot flow.
-> [...]
-Hi Alexey,
+Fil Dunsky via B4 Relay wrote:
+> Add the CS7542 CPU network datapath with phylink for three GMACs.
+> Almond+ connects two GMACs to QCA8337 CPU ports handled by DSA.
 
-I tested the whole series on v7.4-rc5 on a Seeed reComputer RK3576 Dev Kit
-(both GMACs, ethernet0/1; DT for the board is submitted with an upcoming 
-v2).
+> This series depends on the combined CS7542 global controls v6 series,
+> posted separately against Linux v7.4-rc4. The consumer acquires the NI,
+> FE, TM, SCH, QM, DMA and NI-XRAM reset controls exclusively. Board DTS
+> support is separate. The verified 64 MiB no-map queue-manager reservation
+> is required. NAND uses PIO; a separate SSP DMA consumer cannot run
+> concurrently with the shared DMA reset domain.
 
-With U-Boot (mainline v2026.07) the fixed-up local-mac-address still wins,
-as intended. Without u-boot proper, it gives both GMACs exactly the 
-addresses U-Boot would assign, and both links come up. Thus:
+> Use normal NAPI weight 64 and external-DDR QM/TM setup, with no module
+> parameters. Support scatter-gather TX and multi-buffer RX, bounded
+> initialization, tracked DMA ownership, shared NI register serialization
+> and protective reset before freeing active mappings. No checksum/NAT
+> offload or performance capability is added.
 
-Tested-by: Ricardo Pardini <ricardo@pardini.net> # Seeed reComputer RK3576 Dev Kit
+> The port byte counters previously wrapped at 4 GiB on 32-bit ARM.
+> Use the network core's 64-bit per-CPU totals and preserve the existing
+> error and drop counters. Allow independent MAC addresses on each
+> netdev. With PAUSE temporarily enabled for testing, QCA8337 PAUSE
+> frames stopped transmission on both GMACs with different addresses.
+> Cortina did not generate PAUSE frames under offered line-rate traffic
+> or when NAPI stopped draining the RX ring, so this series leaves hardware
+> flow control disabled.
 
-I also carried the approach over to RK3588 and RK356x, and it fits them
-well:
+> The driver exposes no MAC-level Wake-on-LAN support. The NI
+> magic-packet comparator uses the
+> shared MAC prefix and cannot follow arbitrary independent netdev MAC
+> addresses. PHY-based wake support can be considered separately once
+> the PHY capability and board wake path are verified.
 
-- the RK3588 OTP cells move into a fixed layout without trouble, the same
-  as your RK3576 patch; RK356x already had one
-- the "rockchip,cpuid" compatible goes onto the RK3588 (id@7) and RK356x
-  (id@a) CPU ID cells as is
-- the GMAC "unique-id" references apply the same way. On a Mekotronics
-  R58X-Pro (RK3588, gmac0 + gmac1) both GMACs got exactly U-Boot's
-  addresses, and so did the single GMAC (gmac1) on a Mixtile Edge 2 (RK3568)
-- it also works for PCIe NICs: on a Mixtile Blade 3 (RK3588, not submitted yet), 
-  the two RTL8125B behind the PCIe switch get ethernet0/1 aliases and a
-  "unique-id" reference each, and r8169 picks the derived addresses up
-  through of_get_mac_address() with no driver changes.
+> The driver compiles for ARM with warnings as errors. On Almond+ an
+> OpenWrt RAM build exercised LAN1 over each of the two QCA8337 CPU
+> ports with the standard two-byte QCA tag. Five two-packet ICMP
+> exchanges succeeded while assigning and changing different MAC
+> addresses for the two GMACs. RX/TX counters increased on the
+> selected GMAC in each case. All MTD partitions were read-only and
+> the watchdog returned to OpenWrt.
 
-So all in all, the approach works and carries over nicely to RK356x/88. I
-can send the RK3588 and RK356x DT patches once this lands, unless you'd
-rather carry them, just let me know; they'd be:
+> Earlier combined-kernel Almond+ checks covered reset/probe/removal, LAN1
+> protected-data transfers and automatic watchdog return to normal OpenWrt.
+> Separate earlier fixtures checked 600 UDP echoes, 20 ICMPv6 replies and
+> 448 scatter-gather/jumbo frames. Protected-region hashes and flash layout
+> matched; unrelated concurrent settings activity was excluded from any
+> unchanged-settings claim. These observations predate the new retry/context
+> fixes and are integration/functional checks, not throughput or offload
+> results.
 
-- arm64: dts: rockchip: Derive GMAC MAC addresses from OTP on RK356x
-- arm64: dts: rockchip: Derive GMAC MAC addresses from OTP on RK3588
-- arm64: dts: rockchip: Move RK3588 OTP cells into a fixed layout
-Plus a few different instances of
-- arm64: dts: rockchip: Derive RTL8125 MAC addresses from OTP on Foo
+> ---
+> Changes in v7:
+> - Address Andrew Lunn's review. Simplify the FE return path and order
+>    local declarations. Separate RX packet handling from the NAPI loop.
+> - Allow independent MAC addresses, retain NVMEM probe deferral and
+>    leave hardware pause disabled.
+> - Link to v6:  
+> https://patch.msgid.link/20261202-b4-cs7542-ethernet-v6-0-a8c1905efa9f@gmail.com
 
-Thanks,
-Ricardo
+> Changes in v6:
+> - Keep zero-budget NAPI polling limited to TX completions.
+> - Link to v5:  
+> https://lore.kernel.org/r/20261201-b4-cs7542-ethernet-v5-0-0c079f9c8b1b@gmail.com
+
+> Changes in v5:
+> - Use the network core's 64-bit per-CPU packet and byte totals.
+> - Pack the MAC register value with get_unaligned_le32().
+> - Update the global-controls dependency to v6.
+> - Link to v4:  
+> https://lore.kernel.org/all/20261127-b4-cs7542-ethernet-v4-0-ea4d8cd6ef18@gmail.com/
+
+> Changes in v4:
+> - Bound DMA-owned RX head polling and defer retries with the IRQ masked.
+> - Schedule NAPI with bottom halves disabled from process context.
+> - Link to v3:  
+> https://lore.kernel.org/all/20261126-b4-cs7542-ethernet-v3-0-5db5d372e1bd@gmail.com/
+
+> Changes in v3:
+> - Include FCS in RX buffer recycling and retry transient descriptor  
+> ownership.
+> - Validate the shared MAC prefix and reject sibling-clobbering changes.
+> - Drop the RESET_CONTROLLER select from the Ethernet consumer.
+> - Rely on reset provider error propagation instead of redundant status  
+> reads.
+> - Use bulk deassert on bring-up; preserve all protective assertions on  
+> teardown.
+> - Link to v2:  
+> https://patch.msgid.link/20261125-b4-cs7542-ethernet-v2-0-d0ea3c6eb375@gmail.com
+
+> Changes in v2:
+> - Use the common parent provider and all seven exclusive reset lines;
+>    remove the virtual reset child, duplicate provider and consumer hook.
+> - Assert and verify every line without protective-assert rollback;
+>    retain active DMA allocations on any error and deassert in reverse  
+> order.
+> - Use rgmii-id in the binding example for switch-inserted RX/TX delays.
+> - Remove module parameters and unused internal-buffer mode; retain the
+>    previous default external-DDR initialization policy.
+> - Use NAPI weight64, plain static MMIO helpers and goto-based open  
+> cleanup;
+>    retain the lock-protected publication and stopping gates.
+> - Serialize shared NI RMW and stop on the first scheduler command error.
+> - Keep MAC preflight before hardware cleanup registration and preserve
+>    a late NVMEM probe defer instead of replacing it with a random MAC.
+> - Recycle bounded RX fragments also when the frame is dropped.
+> - Poll already queued RX after open and retain safe closed-port TX  
+> reaping.
+> - Review Sashiko 231860: existing NI/SCH/NAPI fixes address the older v1;
+>    temporary BM initialization bypass clearing follows the vendor sequence.
+> - Link to v1:  
+> https://lore.kernel.org/all/20261123-b4-cs7542-ethernet-v1-0-fdb5e8c2d508@gmail.com/
+
+> To: Fil Dunsky <filipp.dunsky@gmail.com>
+> To: Andrew Lunn <andrew+netdev@lunn.ch>
+> To: "David S. Miller" <davem@davemloft.net>
+> To: Eric Dumazet <edumazet@kernel.org>
+> To: Jakub Kicinski <kuba@kernel.org>
+> To: Paolo Abeni <pabeni@redhat.com>
+> To: Rob Herring <robh@kernel.org>
+> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+> To: Conor Dooley <conor+dt@kernel.org>
+> To: Hans Ulli Kroll <ulli.kroll@googlemail.com>
+> To: Linus Walleij <linusw@kernel.org>
+> To: Philipp Zabel <p.zabel@pengutronix.de>
+> To: Russell King <linux@armlinux.org.uk>
+> Cc: netdev@vger.kernel.org
+> Cc: devicetree@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: linux-arm-kernel@lists.infradead.org
+
+> ---
+> Fil Dunsky (3):
+>        dt-bindings: net: Add Cortina CS7542 network engine
+>        net: cortina: Add CS7542 CPU network datapath
+>        MAINTAINERS: Add CS7542 network engine support
+
+>   .../bindings/net/cortina,cs7542-ethernet.yaml      |  162 ++
+>   MAINTAINERS                                        |    7 +
+>   drivers/net/ethernet/cortina/Kconfig               |   13 +
+>   drivers/net/ethernet/cortina/Makefile              |    3 +
+>   drivers/net/ethernet/cortina/cs752x_fe.c           |  475 +++++
+>   drivers/net/ethernet/cortina/cs752x_ne.c           | 1893  
+> ++++++++++++++++++++
+>   drivers/net/ethernet/cortina/cs752x_ne.h           |   13 +
+>   drivers/net/ethernet/cortina/cs752x_sch_tm.c       |  688 +++++++
+>   8 files changed, 3254 insertions(+)
+> ---
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+> change-id: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
+> prerequisite-message-id:  
+> <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
+> prerequisite-patch-id: 27fe25055bcadb3c3fbc8b6788f31c2fb791df38
+> prerequisite-patch-id: ae69b5cca6f4604972300a89411bdca0ea19ab57
+> prerequisite-patch-id: 55dc4f1e91fc85340c4422438225f50fdf636799
+> prerequisite-patch-id: 66fccae72a8f951ac0ee182490e98543af29bd89
+> prerequisite-patch-id: 7fbe9405265ef3d1ec62811415a46c0061afd7c8
+> prerequisite-patch-id: 01ece2c91e080d5cae6af81944159373776484ca
+
+> Best regards,
+> --
+> Fil Dunsky <filipp.dunsky@gmail.com>
+
+Does not apply cleanly to net-next. Please respin.
