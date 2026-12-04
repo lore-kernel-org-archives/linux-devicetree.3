@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422887;
-	b=2CqBu9fdcXiXZC+O75t+bNceOEREeqz6u/bSLDEl+XJvB/HSNNpbIDr8U18wHy3UaSd+
-	 0hGvUVIsxwBdxk9m2mDnn0JKlq4XwtXGQw1i0t4YWC+U+1cf+Zw8vqKtBZWe4JVO9zkfE
-	 7uB77P2yzBbDWY5wGkZHf/3z6MtwWORRj45bcoTlheYCwarwqi+thCrymb4DuRyP9NB+z
-	 4ET4pGezyxquMg99QARsqBH2o6OzK6vG8e3AwP4DxD54y9U4Jp6BVnZghdqrtLY61QC9z
-	 2aqlPaxiV9+JXVqxpSrXWro/98xaFKSSLZs82A2XFC8aaRTCcZCwWzbmDsF9v49CDqA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422887;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=OuM6vWjoUBZkByqxDB/seDoqvSWXPtLPOJbkTu5AsC4=;
-	b=J85k4fclRhO3kDVqNidgUsDlzpUM3FnQxSOjipSRqJ0w4JCXtAioxx/DNN4x6f39P7rx
-	 Av/w6891BRjXbddnYWjk3Otm+nE76wCaUns1IZku5bl5Z5/5VecEe8u2voH+cbQLnWfZP
-	 bNLYe7j9UgjR4xkbDsBQE7+XwGB76g3glVNuUXUfFsfyzlW+HGAm3CTqYLmARZ72Qgvm+
-	 NZIrVco463nQr7QIV3HqcEPDKilMONIztESFP9cS/oNYFezxhA62MtleSXXrauu1a8Ve5
-	 VhUlJDUY5IQzMjN5fNiaagcBg0m3hMLMgk2vdQ+TrsnGZD4MwmwqMIILqsCS0wAaYpA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ctbjdycl;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796422968;
+	b=TfVxdq2QetyAuc/fl+3Isq+BLMs64Q1gHyf3fEYcl/1iZZAvoy03qqLqa+/uL8FuEnja
+	 a2oAnNERY7HyIsf0oNLmNJwDbu0X9hNYyyM/Hvnkuy51jtjUlybJ/dPaoRkGsoRoEKd/p
+	 CUAs3QaPrcVOZscSny9OLRIGfLKDaXrf5Jop20GpqNZ/DRawF+ATVDelR1xfPHDextW+1
+	 yrkZXmZ9rjRXU8omGBxuGzP+rdES7Y0iwiK5uztRCOx5ko2p/HaJuWUSfVxDS1FwiiQwN
+	 ccz4rvJ8FkkOzR0/nOJXT1K84VIsG9OAaNyg+njilnlEPUqffMSg2oxvjjkewHXk4iQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422968;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9tyMkUr9+zYWv3mAdl+/oTYNIcjMUy1JAChBbK6vIio=;
+	b=o7oZuxCUxnFmjdL/j1m/BJuL24Zp/ky/8jtecVjtQ/tUL+ooXLipHGO0Uz8AOY6i2d0R
+	 feoN509sf+dNkpUFIEdNBFfNv3MIvfi0zx1MOamWEP4soTPqWhQgJLFJJk67tHLxu+/1V
+	 jLZN2W550UOT0mb4G5G0bG2mxekTqnBSSHuEkL8Ol91iR/19SurO96K3OnG86cIRfLCiZ
+	 D3wuLZBzcbjzXblER1BsS+5OExdbuiPN/1hJrtJohuJozdXdMRDNOs6QVuN3Reg9PdBuo
+	 mZOc3lhWZYsuobMlcdkapc86mgNpppNGRzv0C5WZ9sNmYmAa2vGxioec2Wjv5ykFixg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l2oM/nEx";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32250606A688;
-	Fri,  4 Dec 2026 22:21:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E65D606A32C;
+	Fri,  4 Dec 2026 22:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ctbjdycl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A5051F0093B;
-	Fri,  4 Dec 2026 22:21:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2oM/nEx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796422967;
+	b=zr5lZ4QJiU+UzKo8g0o7DV8vbBxueoECHCnryQrAxX1FCDL8lrkgB+uo2z/4opXMzrWb
+	 0tkxkdg9/g0+sHcpzk7FMg6jRrcc+csRIrwdZef0/5wlt1ZupuejBMv+AdRWhotv56awO
+	 o34BxaqbQHMytNHvIEcRQpXgDze6ABMTZTMeW1l5Ozckuccl75t2XUBjOtPjhj6rlpFqf
+	 r/Zg2Gu9rfwFRfc1ncbhF3rLTNVcxjXkesgPyD9EMdE11CxkiyLv0CBvvDcpfFnp4Pu1F
+	 3mQ782vcmNMCXwgR4bzrorD+9+Sp8JnsQd4FRMKpbbQDOJCSqGVhAGX1tAsH8KGy7RA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796422967;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9tyMkUr9+zYWv3mAdl+/oTYNIcjMUy1JAChBbK6vIio=;
+	b=C1g8/vcrGPTWhRwxKztP0+4KzQ22T34KYAWRkfG0WM1ar3EbaiS9rxSevneGcff2Duwf
+	 AX20VyRC4e9lAvrAwg0qlBBR5ewHVyriJeNI1vmHTF4dAhKMUUZL5bHFt7rKFoTIg0mz2
+	 drTd0nbbxjCbbU4sF8E9i+CbQqUf4TEcw7UhxsC/vv/ie80L+c8Y7+qy/A9VWKeUwUTzg
+	 I9qwI9LPyRV9XRMRoXdt2/2bzJDHof5FbzXBZ0/a9HRJORwzO2Q3eTEJxiq9mv1wvgilv
+	 oSSugS3OhTCf1mfs2eDuwxjWS/EBfPycAQePPX0mxLHjYjF9uOHR2/dM81druPzKOXw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 283CC1F0093B;
+	Fri,  4 Dec 2026 22:22:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422886;
-	bh=OuM6vWjoUBZkByqxDB/seDoqvSWXPtLPOJbkTu5AsC4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ctbjdycl5VFbjSzUK+tTf8SCeD7lj3rewgZDq+XZEiFlmXkN4u4H6Qeb6Dkx9dCf6
-	 MCkFtX9N//hytZnFvvv3rGHZunLCDSNYiJQV+kfWfUzY3LWnOq6gZ4qpc4m/vKy4fg
-	 5tU6hNxvDd4zVKJYPS8P97fPmn6LiVb17NZkw/NJHPFJdFRQKMC/2bVV+HTgF91VF2
-	 rBKhQN5/ybrAkc6p07noIqYvnb8ZU1zIp5Q5YbrfOw16yUIFb4N8dbErwcbOliG/zs
-	 tz9XZErCNiP9aLKMpv+y4dlXYygL/gLTDsN8Q4MMRADkfPEcDtSZJQ55vH+iNiEjp1
-	 ROYQQbgkXhEJA==
-Message-ID: <sashiko-outbox-250747@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/5] arm64: dts: qcom: sdm845-google: Group touchscreen
- pins, add mode-switch pin
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marco Mattiolo" <marco.mattiolo@runbox.com>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261204-crosshatch_touchscreen-v1-4-9f76ff10eab1@runbox.com>
-References: <20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com>
- <20261204-crosshatch_touchscreen-v1-4-9f76ff10eab1@runbox.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 22:21:26 +0000
+	s=k20260515; t=1796422967;
+	bh=9tyMkUr9+zYWv3mAdl+/oTYNIcjMUy1JAChBbK6vIio=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=l2oM/nExOgb6P7Vj2PZUDyOMb7Bs8X9+QXnLP++k+1IUEQTcgyqNYvNrRo66uSXm1
+	 vcW4T4zXqkI+vdbe3PkSoPfCbiDAJtCvVDMcxsCiDZ7iFUSfnT7nwuSKdqCv40RtZj
+	 IP+Olse8b1O/aoYlTESY4pggmbyDCv+NvCg8aF9b5RPhR5UHoY4hftkJxA5aEG3WkS
+	 PKAHeq6PH3ffPTM5HV3qKTdjsBwl+YBCtb1X+KdAd/H6/vbd+gm1Y8bBA/ti9q//cp
+	 8bZfjj1A1wWKkOKdUkIOnEzMBsPTJVGlT+WiBNY2H7DqMbwlYKEFdOyJ+5oBNVC66F
+	 J8eYHwv9eNjMQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AD46D50093;
+	Fri,  4 Dec 2026 22:22:46 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 01:22:45 +0300
+Subject: [PATCH v4 1/6] PCI: dwc: Export the multiplexed MSI interrupt
+ handler
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,42 +82,60 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-b4-cs7542-pcie-v4-1-6d0101b281b4@gmail.com>
+References: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
+In-Reply-To: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
+To: Manivannan Sadhasivam <mani@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Jingoo Han <jingoohan1@gmail.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Krzysztof Wilczynski <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Stephen Boyd <sboyd@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, linux-pci@vger.kernel.org, 
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796422965; l=872;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=Mna9V2FvctfGCov2fj28CrWMP+FmQdEcH5a5uq4pt5U=;
+ b=dln1TOShnvuhWFkakrVWolPGjRvjo7+LrRntKHs0AjaGw58EGYJb2ulR+ZHigLDECKEJl+56L
+ 4tusnkft6EGAVADcDZveBWkZ0lWnYJN6oyVWOqqYwcXroxTWafu5/Jk
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: commit message omits adding st,stmfts5
-  touchscreen on blueline
---
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-commit d14c0ae894c19e8982350b2d1047223567d0ff49
-Author: Marco Mattiolo <marco.mattiolo@runbox.com>
+Allow modular host glue with a combined application interrupt to dispatch
+the internal MSI receiver without installing a second chained handler.
 
-> arm64: dts: qcom: sdm845-google: Group touchscreen pins, add mode-switch =
-pin
->
-> Pixel 3 and Pixel 3 XL use different touchscreen controllers on the same
-> pins: reset on gpio99, interrupt on gpio125, and the AP/SLPI I2C bus
-> switch on gpio136. Move the reset and interrupt pin configuration into a
-> single touchscreen-default-state, add the switch pin to it, and use the
-> grouped state on blueline.
->
-> Suggested-by: David Heidelberg <david@ixit.cz>
-> Signed-off-by: Marco Mattiolo <marco.mattiolo@runbox.com>
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ drivers/pci/controller/dwc/pcie-designware-host.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-[Severity: Medium]
-Should the commit message mention that this patch adds and enables the
-st,stmfts5 touchscreen@49 node on blueline, or should that enablement be
-split into a separate commit?
+diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
+index bbb02458a..1d076bb62 100644
+--- a/drivers/pci/controller/dwc/pcie-designware-host.c
++++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+@@ -85,6 +85,7 @@ void dw_handle_msi_irq(struct dw_pcie_rp *pp)
+ 			generic_handle_demux_domain_irq(pp->msi_irq_domain, irq_off + pos);
+ 	}
+ }
++EXPORT_SYMBOL_GPL(dw_handle_msi_irq);
+ 
+ /* Chained MSI interrupt service routine */
+ static void dw_chained_msi_isr(struct irq_desc *desc)
 
-Before this change, &i2c2 in sdm845-google-blueline.dts only had a
-placeholder comment and no touchscreen node.  Saying "use the grouped
-state on blueline" reads as updating an existing node's pinctrl state,
-whereas the diff adds the full touchscreen device.
+-- 
+2.53.0
 
-Bundling hardware enablement into a pinctrl reorganization commit can
-mislead reviewers and complicate bisection if touchscreen probing or
-&i2c2 regresses on blueline.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-crosshatch=
-_touchscreen-v1-0-9f76ff10eab1@runbox.com?part=3D4
