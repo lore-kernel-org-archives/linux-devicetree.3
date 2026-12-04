@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396261;
-	b=2FaKzCRxynTHR8fEfVgIY6hy3NuIEtrFNFbE5/TuoTZCsFaSGAdlZSGqZ8MgG9iEYzPP
-	 ke19kvzCMsYKBYXACHazgp4jNkq3G+iwa6VZhDWQU7WG6aOBBUg0vfaS0pS+W3iLM4BZ8
-	 tjRRwu+4qDD79c4uXSa9kFyriXKWJrc2w4ggi6oHhDSOgBN1nNv1P1GG7irJxUU8MVgLJ
-	 Z934CjOulcYlYvfC9vAjL5L0NyXX2UTA3Qw67katejASgiiULXTIO6imxckKgfvx++882
-	 VTqsiPkksJ25SFf/pv8xiKAWSk6bzFrEkqmDs7qAfr0gx9KL5bc4PcXrEtPVm/hB5kQ==
+	t=1796396274;
+	b=zEMZSCPOt0z6TGEHISykaFxdf+KsgeNYiMVn++guC/CVveZrMUHer1DMD0xMSbkXy5zy
+	 SpL20tP3U9Fy9ET1Pxy8sIonQzgNF/ms0H1ZoPUl26ai2mJoMwhbt9fhBwWpenCmxf+a/
+	 rIm7/hx/TyReW11ORJIiGF5UheUzYqB+DMnnDzuJjRBzAsGYbKgX59z8d8TsXY0P2gGoL
+	 FQjmK3o1fx4tXXEx13CutGZGkYpuQa8Ta9OVhC6TA1AlpTNeA0twKSvctWY49a8IaSLLE
+	 gp32rW2d+B81yQBxT4O0svEnMFNY+ykq7YJyOLWXtDVfSf+TrklNo5hIyIIvvPyXDuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396261;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:References:
-	 In-Reply-To;
-	bh=38lfFDSP/uPD4UwXOrwRDG5hmempSKUsIAnAJo5qS78=;
-	b=nPOptwujqaDZYnTPUGpfygLcTxXKZ8Tssrnb07mIrvNRzVeXFAP+fO0ecI97VSapVNOM
-	 /z5zXU2a3d6bUO8kqietqMUVXTbmrgzv7tvuUTdXhrYsVErJq7lNOKnb3Zt6C/Z2HG47+
-	 Ff5X7VHCQSrraxtiHDDB2KZ/3P+3w+ILNynvWkVgX5BNm+0LekJJ4QMNJN4xOu9adUI0T
-	 AAIUKK0AmPex2OvtLdZib7LJ/n5CIXMD1W0U/ZkwPOVqSMyzVMQMZoHevUb5lNVGwUz8S
-	 httEstXHmwhycCVIEOtWtzGft/zV56wfs3NR87+wJ+bk8ztyBMT/uA+kJ6xW+aN/kRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396274;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=sEJzU0v3sp4zrXa6mAX5tCBy6ClXB1xnbCnOpqyZJIw=;
+	b=FX0QlSdrVTj/z3iGLwbvTiVSgq9J2HSCp4PTB0NlgREV1J2bjn0WMLzpBAxq5hDWMO3h
+	 6HjaSvNN/bOj0oMT/Px7PBRH/wIPaLuw2cLmNbXqV0W99zex1L2cnXACtWyyNvCgtMWyK
+	 B1dhip/X2DXno6kNzkgd73EFR4BIKnvuZuEpKdPshIs+97ZSH6415sXOk1ArloqBGbl8+
+	 CnmreXzuoVjMMn3y7knnWLi1MXMQJtGtM/S1XcALAiGQ8BP5nRjzfTYCoF2ee3kRftrxz
+	 Lq2De56AxAnBJpd7mXuLBgGWwPsTMLvbiHgnjis2wuqkXpU6Z2/WQ1b/1ATjV7OnK6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jakkapong.dev;
-	spf=fail smtp.mailfrom=jakkapong.dev;
-	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=mks2hnR0;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=F2Ugef6b;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LFIESvW/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDCA2606A681
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 14:57:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDCA2606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9641606A682
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 14:57:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=mks2hnR0;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=F2Ugef6b
-DKIM-Signature: a=rsa-sha256; b=mks2hnR0OWk9HouTkYKM926bOJwT32rk/s35TcpHdcNqeY2ntiC+3xo8RhoOpOIIMJxVlDz5Tp9LcK6J2zVEcwZo7ngIy0j7pkYOd+m327JnUIsrI5A+ZF8RX9UAV9nCc5Et534STPk+WCOIk1JcGCGTxpmzgQiUgn8FyYDsT/AtiMiM/OgB4DCz/IXGaJ89u/mFL6BWhbO+M79v1GS2ztXu1nZdaHQcENO0XbtuyUlb4lqdcpsQHNh0IQGS1BjpRDQWWMVEx1HzgiO/83ycwFr6NjAa0Npe/Zj/9eT7Hk/pTsihY9nBvr6qknM/HqjOMIE/vXn0T+gEMFrBUasOwQ==; s=purelymail1; d=jakkapong.dev; v=1; bh=FPXoTIL1iXmX78szacp5Rx2SU91R2fQ2CfAdl0SV7Wk=; h=Received:Date:Message-Id:To:Subject:From;
-DKIM-Signature: a=rsa-sha256; b=F2Ugef6bxSiv8P8IpTP2OyZS2yqiRL/PiccmGpqpCZkUAWuGneRKBOaurKkBhBPz4T6hnmbZ14F1PSaLUu7CiVALDDCvPNiKJPPlUgpVm4EOLCK+IbWtTxsLXmp8sAdtaIQqlLaQHICI3OV9Zim76hbaDmTKDEB/dDTC6Czir1EAbURTnoXIc3YprAlBNDFW4Ln8vKZUDZCwR2TGoJR7s6kjHEzxHDnGoVuY4CBN1DwDWZXkHvNEnmJG+XhGIMmHllptddRoxikHppuuXa1kfKkzzAGCgZu0sB78ckaiFji2GJQEbkhFq/8voKD5sd637Glmy1aRElpNKVpkre3A+A==; s=purelymail1; d=purelymail.com; v=1; bh=FPXoTIL1iXmX78szacp5Rx2SU91R2fQ2CfAdl0SV7Wk=; h=Feedback-ID:Received:Date:Message-Id:To:Subject:From;
-Feedback-ID: 1845159:69071:null:purelymail
-X-Pm-Original-To: devicetree@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1470861764;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Fri, 04 Dec 2026 14:56:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFIESvW/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DFAC1F000CE;
+	Fri,  4 Dec 2026 14:57:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796396274;
+	bh=sEJzU0v3sp4zrXa6mAX5tCBy6ClXB1xnbCnOpqyZJIw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LFIESvW/sRbupzdxn2B1ZtqkGjYXDmqUQaSIQDJJvbWKbZSXb1CNek3UiBam9P5Dx
+	 RsjHJcPYMHahcBmTm2T7R/h4aLTaPqy0fKi+a5tezl5tiBVGot8eMSW387dlIDHWU3
+	 recqwv1uXuNrWcmW7UZo9GI6UBcNSkex79AYDiuQGm0EiV3AQ2ujXqQPHyi9YBrWEu
+	 Q9FXTDwLgwWPSh4/whCIb087MygAAXO5XohkS+GnAOdUgbGyZj2HW64MhfbC3B62OL
+	 W5cpU88FJ48o8ZVnLazWDklq4/YjwnaAHLmOitg5QlaxrZMFGudKOt7AP5Q0+Q0Rr/
+	 82SMRJyIhX6hw==
+Message-ID: <sashiko-outbox-250036@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 3/3] riscv: dts: spacemit: Describe K3 temperature
+ monitoring
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiayu Du" <duge1256@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204142313.137015-4-duge1256@gmail.com>
+References: <20261204142313.137015-1-duge1256@gmail.com>
+ <20261204142313.137015-4-duge1256@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 14:57:53 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,39 +60,43 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 21:56:50 +0700
-Message-Id: <DNC1B6AP8N1C.OKPXJ5E72BWV@jakkapong.dev>
-To: "Andy Shevchenko" <andriy.shevchenko@intel.com>, "Jakkapong Saksrisuwan"
- <me@jakkapong.dev>
-Cc: <linux-iio@vger.kernel.org>, <jic23@kernel.org>, <andy@kernel.org>,
- <dlechner@baylibre.com>, <nuno.sa@analog.com>, <robh@kernel.org>,
- <krzk+dt@kernel.org>, <conor+dt@kernel.org>, <devicetree@vger.kernel.org>
-Subject: Re: [PATCH 2/2] iio: adc: mcp320x: Add support for MCP3302 and
- MCP3304
-From: "Jakkapong Saksrisuwan" <me@jakkapong.dev>
-X-Mailer: aerc 0.22.0
-References: <20261204110214.40106-1-me@jakkapong.dev>
- <20261204110214.40106-2-me@jakkapong.dev>
- <axKwUeYAWOxVldNc@ashevche-desk.local>
-In-Reply-To: <axKwUeYAWOxVldNc@ashevche-desk.local>
 
-On Fri Dec 4, 2026 at 7:21 PM +07, Andy Shevchenko wrote:
-> Did I miss the cover letter?
-> Always when there are 2+ patches in a series, provide a cover letter.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dts: spacemit: k3: drop redundant interrupt-parent on
+  thermal@d4018000
+--
 
-Adding in V2
+commit 76e859287ae9c3b9e26e02645495333181f80128
+Author: Jiayu Du <duge1256@gmail.com>
 
->> +	  MCP3208, MCP3301, MCP3302, MCP3304, MCP3550, MCP3551 and MCP3553
->> +	  analog to digital converters.
+riscv: dts: spacemit: Describe K3 temperature monitoring
+
+This commit adds the K3 temperature sensor node with its eFuse calibration
+cells and seven thermal zones for the SoC, VPU, GPU, and CPU clusters.
+
+> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/s=
+pacemit/k3.dtsi
+> index af1a758788ff2..a40a278acc09e 100644
+> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
+> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
+
+[ ... ]
+
+> @@ -894,6 +931,20 @@ uart9: serial@d4017800 {
+>  			status =3D "disabled";
+>  		};
 >
-> No. Study the mailing list archive for linux-iio@ to see how we recommend=
- to
-> make this kind of list flexible and scalable.
+> +		thermal: thermal@d4018000 {
+> +			compatible =3D "spacemit,k3-tsensor";
+> +			reg =3D <0x0 0xd4018000 0x0 0x100>;
+> +			interrupt-parent =3D <&saplic>;
 
-Will change to one part per line in V2
+[Severity: Low]
+Can interrupt-parent be dropped from thermal@d4018000?  The parent soc
+node already sets interrupt-parent =3D <&saplic>, which child peripheral
+nodes inherit automatically.
 
-Best regards,
-Jakkapong
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204142313.1370=
+15-1-duge1256@gmail.com?part=3D3
