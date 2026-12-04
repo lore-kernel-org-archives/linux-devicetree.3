@@ -1,83 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381053;
-	b=1pSobBShFF72ECb1AvFGYhNUTofVfLBkaEu++P9y1DiR4uWSwcZ8y3AIwNTNPx1B60IZ
-	 c0ppXHyzfgiWj1JM6FPch0sDL7c79uN9fwxqdJcq1k01Zku/PDIWeBxlZamlo0U9XC8Cg
-	 WVyp/j63TMDAfQz3yTkyUywOU9/78CUKE4+11aSdVjQJvT/Gfrcm8Yf+zckrliyq4BnkN
-	 cxB/EyGlNY8bWBWpOG0lTpzNE5vbG25AkhXuSeJ1lhTlcyyevkztbmkptsmQ1fIJPKuhZ
-	 3DlnERLOduCtVQ72Mw8t4r9IDW0ciNLiI1WaV5MVqLvksGrWd3+frYdfBXmn29IEhdQ==
+	t=1796381066;
+	b=WNf4WPvut2IhNJ0KNQ5mmgeb3x1ECT2mG2GaF76mLGDm/NZNaRRtUF1IQH7VkGGOLj7m
+	 nNvKSJO3ggc07Iwqm7y5+FXDGrqI7aLT+8HGkUauS3pcFOuMCmn8F+lh4v4ALDhcuCjWV
+	 VyZYgk73iOXZTd8rrVQAmWz7SJYo5etagHkqfU/CeIVSLf8nK4kjVziqHE1mO48cudlJP
+	 ouCsoFpQQ8YP+XJxlZKxh6L3cOYpOUdxdxY3aTaBiIAL/YzzvNQ+q0ndq4TotYvy4aGtA
+	 X2AD0oQc0Qskr3/EvRffQ8zhj4lSG4xisPlpgZuEaJeAXgJsq0zOIjFYaLHrfPDBOhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381066;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=OsnEA+1yxESH02+i0eoBJBcRi/MMIDuMD5Cn7qBY+M4=;
-	b=epZnXITmV03ega3wepCaAYtPJNYkm8M0AvCOzycgSytkt96gIqJvrHU2lgUlDdGGonUI
-	 WISpbGTOsjb93ya2KtFbZsKQiViy3kKNT2n/kBMs/MqoOv22Mz2cvU45Vm1pzpAPMs+Nj
-	 GrHdarwDFnJVt8SqmZyqw2hgnhobdHHO7MwVupcR+0k1uYjzx1ihhhShcm8nqmj+EHtRM
-	 QeAVweJ81d+qsIZArqPtjxovQf10HAvGYmoLERpyohAzIYRZwlNiFFCXuKGoyr2IfJqlE
-	 8i87/3tEqRXCu1ZZJZX6joa42RUIbQsrnLqdXhr+mi5vcDPpm7C+5krmUVxF3iLGXKA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XgAgz3UklWHel5GimHg1bmIogP4HBgNeFoL++xPT4rg=;
+	b=Skcqix6UYyVA0I73OUdu6Sw+JUW9igPSap2HBuL+ozC/K4zET4uFXgsThHngCsjs99Vb
+	 xVg/jXLEiPbeC1Tns+uwF88i7ZVu9liyK0x1a58Q0ljTpmUilhWz/SBr6Dvm3Uun/jP2+
+	 vL2/l6Wvg81wwttZizU1iMKh6aSasBRWKOsZcO+9P/D5tYa4SiJuJT+MpaYMBV/sY/zb9
+	 G9+UFJHQVg3uOfgJa7/3Wc3tqgdGq2utgImElDryUFUbLPx9i1DZUGjet0cQqApq8Ewif
+	 4w+B4F3LOdN+nDYGKLBjLiSPRsPb0hA4HbT8OjoUL2Uk3dl/idhvMMJyMDdZJ9RaUfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QRZUr/nl";
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WmAVLqPR;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 151BF606A32F
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 10:44:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 151BF606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE101606A32F
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 10:44:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE101606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QRZUr/nl
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cdece95eca4so409267a12.1
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 02:44:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WmAVLqPR
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so406581a91.0
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 02:44:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796381052; x=1796985852; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OsnEA+1yxESH02+i0eoBJBcRi/MMIDuMD5Cn7qBY+M4=;
-        b=QRZUr/nlJlA9GqP1SG4lC/WfIIp/KA5/SAva6VQAGqMrPd4j/gpZDSi275ZqKrOAoR
-         RzLIDaqqD6ft+LGDVZYZNAwlpcEtUqHihlTr2Vij615Ff3jq973K/hr5WPJke7kTYHWy
-         HIQfPJZKZqU7HIPl97tmga9yiCubkMU5G7t4C48ivIrgQqxOeU1TYBJXgqhOzRv7bX+x
-         kgn60//FGVVUMQ88lZ1nOOHORzhwYsLfiQXPHDrz3rDIKNCQVaSc7XgO1+h78astlMri
-         s8GIL1ne4PTz+8qvylWmHOt0C2/KJ/CGCtMWd8d/9LXCiE0LYRDQ703CYqAwhbf+OHed
-         er8A==
+        d=gmail.com; s=20260707; t=1796381065; x=1796985865; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XgAgz3UklWHel5GimHg1bmIogP4HBgNeFoL++xPT4rg=;
+        b=WmAVLqPRcuzecC6li8VElT8ZKO5nKH/n3V8S5XoUMZL2b1KZ/ajDn2BNOMvLqcjSsC
+         jamhoA9THmnm2jf60dVvm6wzu1bta57rHGXGYkpMYDp6OpMOD3tRf8I9jw9eFX74Sjww
+         XCDUiyQkkOB2PY48buA6xXftsQFMJGcmeLP/VZP7QM9tdikwSf4XeCz5fZAw0VFLEYVh
+         oMhzV1HK0rkGJVBwY7Td6XKmkx9uyW32AA4+kaKGdANHJZhvf5MY/INpm2XziDHrtanx
+         r6OSKaCipOnk87uuT2yQxH2+315qe7ho8C/4jZk7Jl3AimeHuuBtoukaMxLZAj1Zx3UQ
+         KObQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381052; x=1796985852;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OsnEA+1yxESH02+i0eoBJBcRi/MMIDuMD5Cn7qBY+M4=;
-        b=kGCDZeVXwPNnh0mZzryitqEfH55oQzzNCuPj5TQkDnGD2au/Vqxsh1wzWDST+p8cPg
-         AmeMvHHJ6f+5Di96LhAtDfsx+kVdtpySwtpKAZAhFA8YQrDrhB5Qp9kAueDvrd5jlZtZ
-         OfQnNaRU8HtIN1CuEh9c41GFgC6rf/1DvImwnwqZq9nMNdIIoPM45HtSuRb7REif9XNV
-         JphUHMvH96K1SvkDJUYXKm3YS64vkqlun2jjPtChTjDKfvOiZNmrmaKpZOXYXULpcXcZ
-         5xW4ES3VkgqrIB3X1yrbwSpUif7IUvwsw/xTWx3XW4dw5j5TAqezps1D6Zk1ppnrQ9WY
-         15Bw==
-X-Forwarded-Encrypted: i=1; AL+hErEKW/P+cD+6UwK2Sdby0nmqOIWVB97ARbu/4kUzXHSxbC/ccFCgJKJkPcyyEVTUcuCwOYurRC3dN7gP@vger.kernel.org
-X-Gm-Message-State: APuU4Z+a/rRDnlh7ezXj/VmaabzrjNsH1PqhT6w02BNPTcknvxqUkJLp
-	DX6nWqistBnG+/qZ2K0ecu85ygDvFu3aclMs2rR4OSPK8nP9hM195xVK
-X-Gm-Gg: AZFdTZepwm/4nOqIlb3HQKp47QOywd6/CBkouB9sKZ0Ma7V53eUGrD0mkYND4hdxeDE
-	UHatkMq6zA6hhgkUxlHVOMlRjYBnjL/Lj/gAWd9D0kgUsuQYYaY8MjMMH/1HOcEP0u6bTXBb9q5
-	yI4HxPxRVT2C3vSAh6cXURUS3lDImMlgAYIJqOSj12JkAYoBEMreD2uquSc3YEcMJfq8BvpDrMt
-	l8wf9SKpiqPw2CQcWq/9cHIjAbIFOYg4HusMmzeKy8ECUsR6YrMHFA3y2nCtMar54nTXbptnJ66
-	dNUXG2QPxvwuey94ka5MgRra/w6xs3/5CRl06P1D2kA4nGI/ohVrFpubHGxMQx3R/9Ea4kZj/oN
-	1z/44q4laTc0eccQR4H/QJtVWCBzuPYZosTlASYbp/B3ztxeSX5NqFFF7O9r7mN3Zrcfcn7v/jV
-	dhtxTcTmRDPKcHPUbBatGkB1XW46c3DumV/qzEfaOf0Ho29c2+vORX+DALn1K3REemKfzJe0niE
-	jFYl0HVqGXClxi7U1trZ7Z7QIEgeFG0TFAP96kwk0sQo6wUJC0ANsiMzKpL2AJSG6MgeG0I
-X-Received: by 2002:a05:6a21:9d95:b0:400:548f:75a9 with SMTP id adf61e73a8af0-4155f120998mr1602831637.2.1796381052205;
-        Fri, 04 Dec 2026 02:44:12 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796381065; x=1796985865;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XgAgz3UklWHel5GimHg1bmIogP4HBgNeFoL++xPT4rg=;
+        b=XM359RRC1x4xuBHl21DXRbJGH8mum793IWpPBNdcUMIVFU6LN+AqSXCGqzPpMwEO+L
+         ngiwfrkxvXjisF3lHOrSj3gs8kG8uOtBxPCea0yq/AkakpaThdnNeDA9kQIcYxhr8sTv
+         9B9DP5nKnlT8WRiciRonQ2QAgaKicF2Bow0ThcNdRMnqd40uNvpWxUVxFOII1ZzKMViJ
+         c51zjcTbWTnVy9Nc35V3XxV3T3PMiebbmIK5iIyRSIjHd9yzh4FQOU/rbB/zEh3zflm3
+         t1g0IlrTJP/WBzwpB8djoSzhVNX2nWmqqLgcWoicVOvHxLYybRZndmuZEuIz72J//+Uu
+         34Og==
+X-Forwarded-Encrypted: i=1; AL+hErFExLYmgqT2wGI8YdSqq4MT+tamo+jU1BkM8eL1hx6v7KIuHnomlv2HhAM1ISG2BpeYnJqblVQ7VSF5@vger.kernel.org
+X-Gm-Message-State: APuU4Z/+pstuGGkwb31UtnxgnsNVNVMaJkO5g0boL7CIQgs2mQ7nnrRL
+	tIA9KfME+MAZl0NaH8Fg0QNXKG9MEwMC85mm4mzmkhs3gsvAybRUbmd4
+X-Gm-Gg: AZFdTZdsnjN7lUgjwsT9kmQvLbuv3axkAIcQe3DlphzvVNlEvj3+BZVMqc1l5mYqGdw
+	MbQF+4gv0klxQneztrrQquzGNESA4B4DVLVfLSwreKSz6/woKhgHHX6Vo5wElwfYql05mpqIdZ4
+	BtENk6fxawHq2OlgNVZc4luBwdRTyVER9tvNw9WX2SY5A91be7kK+/OSuQp6JUMyMJsj3BmADcg
+	8CpE5ruM0a1H/QcSAQKgQHMiLxabErZloIBSAXJGRAwXBbb/e0RgvRbLNuerPKRRjgPoN8+8iAt
+	Ml2GEdZ+6TRXE+IW07l8OBvuAa5ygcvXi8U+muZB5oHLgDrw0zs2UMFHpaUjknOQE9Y1wQhN5iy
+	Uog3FN/XqvapCTdUJE4npcLS3jW6NvLBXk16oKPz2GfmPCFpvUAbC3nCFs5BeTCtpvjNbQtqqbl
+	xaJe2WFCTkqU/WtpuMHI1FzORRVjt31uuXh0ddHuZ7gULaIHBd7qKWbD9qHbkiI6PSGp3nX0hmv
+	cDZkM+hBzLwaXyvS6Z41G6eFLxuExAZQebYmJDCwZpsn0NwROF1t8kOXTp3epxpiUiENe2P
+X-Received: by 2002:a17:90b:1641:b0:3ab:36c4:b4ff with SMTP id 98e67ed59e1d1-3b5e0603d30mr1463056a91.24.1796381064926;
+        Fri, 04 Dec 2026 02:44:24 -0800 (PST)
 Received: from archlinux ([2605:e440:15::152])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12a8d1edfsm399280a12.29.2026.12.04.02.44.00
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12a8d1edfsm399280a12.29.2026.12.04.02.44.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:44:11 -0800 (PST)
+        Fri, 04 Dec 2026 02:44:24 -0800 (PST)
 From: Mikhail Kalashnikov <iuncuim@gmail.com>
 To: Vasily Khoruzhick <anarsoul@gmail.com>,
 	Yangtao Li <tiny.windzz@gmail.com>,
@@ -99,9 +98,9 @@ Cc: linux-pm@vger.kernel.org,
 	Philipp Zabel <p.zabel@pengutronix.de>,
 	=?UTF-8?q?Juan=20Manuel=20L=C3=B3pez=20Carrillo?= <juanmanuellopezcarrillo@gmail.com>,
 	Andre Przywara <andre.przywara@arm.com>
-Subject: [PATCH v7 4/5] thermal/drivers/sun8i: Add support for A523 THS0/1 controllers
-Date: Fri,  4 Dec 2026 18:43:05 +0800
-Message-ID: <0ffd22347841e102ba4cc9e806894c7e714a4ec8.1796378254.git.iuncuim@gmail.com>
+Subject: [PATCH v7 5/5] arm64: dts: allwinner: sun55i: add thermal sensors
+Date: Fri,  4 Dec 2026 18:43:06 +0800
+Message-ID: <662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796378254.git.iuncuim@gmail.com>
 References: <cover.1796378254.git.iuncuim@gmail.com>
@@ -114,218 +113,285 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The A523 processor has two temperature controllers, THS0 and THS1.
 THS0 has only one temperature sensor, which is located in the DRAM
-controller. THS1 does have 4 sensors:
+controller.
+
+THS1 does have 4 sensors:
 ths1_0 - "big" cores
 ths1_1 - "little" cores
 ths1_2 - gpu
 ths1_3 - npu
 
-The user manual for the T527 processor describes 4 sensors, whereas
-the one for the A523 describes only 3. As additional information, the BSP
-driver was used, in which the value SUN55IW3_CAL_COM(5000) is used as
-the calibration value in the formula; in the mainline driver it is
-treated as the ft_deviation value. Also, in the BSP driver the NPU sensor
-is used for both the GPU and the NPU — its actual purpose is unclear;
-both sensors are functional and show temperature changes depending on
-load.
+Add the thermal sensor configuration and the thermal zones.
+Trips temperature, polling-delay and sustainable-power parameters are
+derived from the manufacturer's BSP.
 
 Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
-Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
 ---
- drivers/thermal/sun8i_thermal.c | 147 ++++++++++++++++++++++++++++++++
- 1 file changed, 147 insertions(+)
+ .../arm64/boot/dts/allwinner/sun55i-a523.dtsi | 172 ++++++++++++++++++
+ 1 file changed, 172 insertions(+)
 
-diff --git a/drivers/thermal/sun8i_thermal.c b/drivers/thermal/sun8i_thermal.c
-index 72ede1bb2..9533a998d 100644
---- a/drivers/thermal/sun8i_thermal.c
-+++ b/drivers/thermal/sun8i_thermal.c
-@@ -59,6 +59,12 @@
- #define SUN50I_H6_THS_PC_TEMP_PERIOD(x)		((GENMASK(19, 0) & (x)) << 12)
- #define SUN50I_H6_THS_DATA_IRQ_STS(x)		BIT(x)
+diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+index 85ef492ff..ced544154 100644
+--- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+@@ -11,6 +11,7 @@
+ #include <dt-bindings/reset/sun55i-a523-r-ccu.h>
+ #include <dt-bindings/power/allwinner,sun55i-a523-ppu.h>
+ #include <dt-bindings/power/allwinner,sun55i-a523-pck-600.h>
++#include <dt-bindings/thermal/thermal.h>
  
-+#define SUN55I_A523_DELIMITER			0x7c8
-+#define SUN55I_A523_OFFSET_BELOW		2736
-+#define SUN55I_A523_OFFSET_ABOVE		2825
-+#define SUN55I_A523_SCALE_BELOW			74
-+#define SUN55I_A523_SCALE_ABOVE			65
-+
- struct tsensor {
- 	struct ths_device		*tmdev;
- 	struct thermal_zone_device	*tzd;
-@@ -114,6 +120,21 @@ static int sun50i_h5_calc_temp(struct ths_device *tmdev,
- 		return -1590 * reg / 10 + 276000;
- }
+ / {
+ 	interrupt-parent = <&gic>;
+@@ -26,6 +27,7 @@ cpu0: cpu@0 {
+ 			device_type = "cpu";
+ 			reg = <0x000>;
+ 			enable-method = "psci";
++			#cooling-cells = <2>;
+ 		};
  
-+/*
-+ * The constant names were chosen in accordance with the BSP driver;
-+ * they indicate whether the value corresponds to a high or low
-+ * temperature (relative to a value of ~55 °C), rather than the reg value
-+ * that was read.
-+ */
-+static int sun55i_a523_calc_temp(struct ths_device *tmdev,
-+				 int id, int reg)
-+{
-+	if (reg >= SUN55I_A523_DELIMITER)
-+		return SUN55I_A523_SCALE_BELOW * (SUN55I_A523_OFFSET_BELOW - reg);
-+	else
-+		return SUN55I_A523_SCALE_ABOVE * (SUN55I_A523_OFFSET_ABOVE - reg);
-+}
-+
- static int sun8i_ths_get_temp(struct thermal_zone_device *tz, int *temp)
- {
- 	struct tsensor *s = thermal_zone_device_priv(tz);
-@@ -298,6 +319,105 @@ static int sun50i_h6_ths_calibrate(struct ths_device *tmdev,
- 	return 0;
- }
+ 		cpu1: cpu@100 {
+@@ -33,6 +35,7 @@ cpu1: cpu@100 {
+ 			device_type = "cpu";
+ 			reg = <0x100>;
+ 			enable-method = "psci";
++			#cooling-cells = <2>;
+ 		};
  
-+/*
-+ * The A523 calibration data is stored in the eFuse, split across two
-+ * nvmem cells. THS1 has four sensors, including ths1_3 which is used
-+ * for the NPU, each with its own calibration value. The fields are
-+ * packed as shown in the layouts below.
-+ *
-+ * efuse layout 0x38-0x3F (caldata[0..3]):
-+ *     caldata[0]      caldata[1]      caldata[2]      caldata[3]
-+ * 0               16      24      32  36          48          60 64
-+ * +---------------+---------------+---------------+---------------+
-+ * |               |       |   temp    |  ths1_0   |  ths1_1   |   +
-+ * +---------------+---------------+---------------+---------------+
-+ *
-+ * efuse layout 0x44-0x4B (caldata[4..7]):
-+ *     caldata[4]      caldata[5]      caldata[6]      caldata[7]
-+ * 0           12  16      24      32  36          48             64
-+ * +---------------+---------------+---------------+---------------+
-+ * |  ths1_2   |  ths1_3   |    ths0   |           |               +
-+ * +---------------+---------------+---------------+---------------+
-+ */
-+static int sun55i_a523_ths_calibrate(struct ths_device *tmdev,
-+				     u16 *caldata, int callen)
-+{
-+	struct device *dev = tmdev->dev;
-+	int i, ft_temp;
+ 		cpu2: cpu@200 {
+@@ -40,6 +43,7 @@ cpu2: cpu@200 {
+ 			device_type = "cpu";
+ 			reg = <0x200>;
+ 			enable-method = "psci";
++			#cooling-cells = <2>;
+ 		};
+ 
+ 		cpu3: cpu@300 {
+@@ -47,6 +51,7 @@ cpu3: cpu@300 {
+ 			device_type = "cpu";
+ 			reg = <0x300>;
+ 			enable-method = "psci";
++			#cooling-cells = <2>;
+ 		};
+ 
+ 		cpu4: cpu@400 {
+@@ -54,6 +59,7 @@ cpu4: cpu@400 {
+ 			device_type = "cpu";
+ 			reg = <0x400>;
+ 			enable-method = "psci";
++			#cooling-cells = <2>;
+ 		};
+ 
+ 		cpu5: cpu@500 {
+@@ -61,6 +67,7 @@ cpu5: cpu@500 {
+ 			device_type = "cpu";
+ 			reg = <0x500>;
+ 			enable-method = "psci";
++			#cooling-cells = <2>;
+ 		};
+ 
+ 		cpu6: cpu@600 {
+@@ -68,6 +75,7 @@ cpu6: cpu@600 {
+ 			device_type = "cpu";
+ 			reg = <0x600>;
+ 			enable-method = "psci";
++			#cooling-cells = <2>;
+ 		};
+ 
+ 		cpu7: cpu@700 {
+@@ -75,6 +83,7 @@ cpu7: cpu@700 {
+ 			device_type = "cpu";
+ 			reg = <0x700>;
+ 			enable-method = "psci";
++			#cooling-cells = <2>;
+ 		};
+ 	};
+ 
+@@ -380,6 +389,30 @@ gpadc: adc@2009000 {
+ 			status = "disabled";
+ 		};
+ 
++		ths1: thermal-sensor@2009400 {
++			compatible = "allwinner,sun55i-a523-ths1";
++			reg = <0x02009400 0x400>;
++			interrupts = <GIC_SPI 62 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&ccu CLK_BUS_THS>, <&ccu CLK_GPADC1>;
++			clock-names = "bus", "mod";
++			resets = <&ccu RST_BUS_THS>;
++			nvmem-cells = <&ths_calibration0>, <&ths_calibration1>;
++			nvmem-cell-names = "calibration", "calibration-second-part";
++			#thermal-sensor-cells = <1>;
++		};
 +
-+	if (!caldata[1])
-+		return -EINVAL;
++		ths0: thermal-sensor@200a000 {
++			compatible = "allwinner,sun55i-a523-ths0";
++			reg = <0x0200a000 0x400>;
++			interrupts = <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&ccu CLK_BUS_THS>, <&ccu CLK_GPADC0>;
++			clock-names = "bus", "mod";
++			resets = <&ccu RST_BUS_THS>;
++			nvmem-cells = <&ths_calibration0>, <&ths_calibration1>;
++			nvmem-cell-names = "calibration", "calibration-second-part";
++			#thermal-sensor-cells = <0>;
++		};
 +
-+	ft_temp = (((caldata[2] << 8) | (caldata[1] >> 8)) & FT_TEMP_MASK) * 100;
+ 		wdt: watchdog@2050000 {
+ 			compatible = "allwinner,sun55i-a523-wdt";
+ 			reg = <0x2050000 0x20>;
+@@ -611,6 +644,14 @@ sid: efuse@3006000 {
+ 			reg = <0x03006000 0x1000>;
+ 			#address-cells = <1>;
+ 			#size-cells = <1>;
 +
-+	for (i = 0; i < tmdev->chip->sensor_num; i++) {
-+		int sensor_reg, sensor_temp, cdata, offset;
-+		/*
-+		 * Chips ths0 and ths1 have common parameters for value
-+		 * calibration. To separate them we can use the number of
-+		 * temperature sensors on each chip.
-+		 * For ths0 this value is 1.
-+		 */
-+		if (tmdev->chip->sensor_num == 1) {
-+			sensor_reg = ((caldata[5] >> 8) |
-+				      (caldata[6] << 8)) & TEMP_CALIB_MASK;
-+		} else {
-+			switch (i) {
-+			case 0:
-+				sensor_reg = (caldata[2] >> 4) & TEMP_CALIB_MASK;
-+				break;
-+			case 1:
-+				sensor_reg = caldata[3] & TEMP_CALIB_MASK;
-+				break;
-+			case 2:
-+				sensor_reg = caldata[4] & TEMP_CALIB_MASK;
-+				break;
-+			case 3:
-+				sensor_reg = ((caldata[4] >> 12) |
-+					      (caldata[5] << 4)) & TEMP_CALIB_MASK;
-+				break;
-+			default:
-+				sensor_reg = 0;
-+				break;
-+			}
-+		}
++			ths_calibration0: ths-calibration0@38 {
++				reg = <0x38 0x8>;
++			};
 +
-+		sensor_temp = tmdev->chip->calc_temp(tmdev, i, sensor_reg);
++			ths_calibration1: ths-calibration1@44 {
++				reg = <0x44 0x8>;
++			};
+ 		};
+ 
+ 		gic: interrupt-controller@3400000 {
+@@ -1145,4 +1186,135 @@ npu: npu@7122000 {
+ 			power-domains = <&ppu PD_NPU>;
+ 		};
+ 	};
 +
-+		/*
-+		 * Calibration data is CALIBRATE_DEFAULT - (calculated
-+		 * temperature from sensor reading at factory temperature
-+		 * minus actual factory temperature) * X (scale from
-+		 * temperature to register values).
-+		 *
-+		 * The BSP's SUN55IW3_CAL_COM(5000) is applied as ft_deviation
-+		 * in sun8i_ths_get_temp(), after calc_temp(), and therefore
-+		 * intentionally not repeated here.
-+		 */
-+		cdata = CALIBRATE_DEFAULT -
-+			((sensor_temp - ft_temp) / SUN55I_A523_SCALE_BELOW);
++	thermal-zones {
++		cpu0-thermal {
++			polling-delay-passive = <100>;
++			polling-delay = <1000>;
++			thermal-sensors = <&ths1 1>;
++			sustainable-power = <1200>;
 +
-+		if (cdata & ~TEMP_CALIB_MASK) {
-+			/*
-+			 * Calibration value more than 12-bit, but calibration
-+			 * register is 12-bit. In this case, ths hardware can
-+			 * still work without calibration, although the data
-+			 * won't be so accurate.
-+			 */
-+			dev_warn(dev, "sensor%d is not calibrated.\n", i);
-+			continue;
-+		}
++			trips {
++				cpu-trip-0 {
++					temperature = <70000>;
++					type = "passive";
++					hysteresis = <0>;
++				};
 +
-+		offset = (i % 2) * 16;
-+		regmap_update_bits(tmdev->regmap,
-+				   SUN50I_H6_THS_TEMP_CALIB + (i / 2 * 4),
-+				   TEMP_CALIB_MASK << offset,
-+				   cdata << offset);
-+	}
++				cpu0_target: cpu-trip-1 {
++					temperature = <90000>;
++					type = "passive";
++					hysteresis = <0>;
++				};
 +
-+	return 0;
-+}
++				cpu-trip-2 {
++					temperature = <110000>;
++					type = "critical";
++					hysteresis = <0>;
++				};
++			};
 +
- static int sun8i_ths_calibrate(struct ths_device *tmdev)
- {
- 	struct nvmem_cell *calcell = NULL;
-@@ -719,6 +839,31 @@ static const struct ths_thermal_chip sun50i_h616_ths = {
- 	.calc_temp = sun8i_ths_calc_temp,
++			cooling-maps {
++				map0 {
++					trip = <&cpu0_target>;
++					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
++							 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
++							 <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
++							 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
++		};
++
++		cpu4-thermal {
++			polling-delay-passive = <100>;
++			polling-delay = <1000>;
++			thermal-sensors = <&ths1 0>;
++			sustainable-power = <1600>;
++
++			trips {
++				cpu-trip-0 {
++					temperature = <70000>;
++					type = "passive";
++					hysteresis = <0>;
++				};
++
++				cpu4_target: cpu-trip-1 {
++					temperature = <90000>;
++					type = "passive";
++					hysteresis = <0>;
++				};
++
++				cpu-trip-2 {
++					temperature = <110000>;
++					type = "critical";
++					hysteresis = <0>;
++				};
++			};
++
++			cooling-maps {
++				map0 {
++					trip = <&cpu4_target>;
++					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
++							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
++							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
++							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
++		};
++
++		gpu-thermal {
++			polling-delay-passive = <100>;
++			polling-delay = <1000>;
++			thermal-sensors = <&ths1 2>;
++			sustainable-power = <2400>;
++
++			trips {
++				gpu-trip-0 {
++					temperature = <60000>;
++					type = "passive";
++					hysteresis = <0>;
++				};
++
++				gpu-trip-1 {
++					temperature = <90000>;
++					type = "passive";
++					hysteresis = <0>;
++				};
++
++				gpu-trip-2 {
++					temperature = <110000>;
++					type = "critical";
++					hysteresis = <0>;
++				};
++			};
++		};
++
++		npu-thermal {
++			polling-delay-passive = <100>;
++			polling-delay = <1000>;
++			thermal-sensors = <&ths1 3>;
++
++			trips {
++				npu-trip-0 {
++					temperature = <110000>;
++					type = "critical";
++					hysteresis = <0>;
++				};
++			};
++		};
++
++		ddr-thermal {
++			polling-delay-passive = <0>;
++			polling-delay = <0>;
++			thermal-sensors = <&ths0>;
++
++			trips {
++				ddr-trip-0 {
++					temperature = <110000>;
++					type = "critical";
++					hysteresis = <0>;
++				};
++			};
++		};
++	};
  };
- 
-+/* The A523 has a shared reset line for both chips */
-+static const struct ths_thermal_chip sun55i_a523_ths0 = {
-+	.sensor_num = 1,
-+	.has_bus_clk_reset = true,
-+	.has_mod_clk = true,
-+	.ft_deviation = 5000,
-+	.temp_data_base = SUN50I_H6_THS_TEMP_DATA,
-+	.calibrate = sun55i_a523_ths_calibrate,
-+	.init = sun50i_h6_thermal_init,
-+	.irq_ack = sun50i_h6_irq_ack,
-+	.calc_temp = sun55i_a523_calc_temp,
-+};
-+
-+static const struct ths_thermal_chip sun55i_a523_ths1 = {
-+	.sensor_num = 4,
-+	.has_bus_clk_reset = true,
-+	.has_mod_clk = true,
-+	.ft_deviation = 5000,
-+	.temp_data_base = SUN50I_H6_THS_TEMP_DATA,
-+	.calibrate = sun55i_a523_ths_calibrate,
-+	.init = sun50i_h6_thermal_init,
-+	.irq_ack = sun50i_h6_irq_ack,
-+	.calc_temp = sun55i_a523_calc_temp,
-+};
-+
- static const struct of_device_id of_ths_match[] = {
- 	{ .compatible = "allwinner,sun8i-a83t-ths", .data = &sun8i_a83t_ths },
- 	{ .compatible = "allwinner,sun8i-h3-ths", .data = &sun8i_h3_ths },
-@@ -729,6 +874,8 @@ static const struct of_device_id of_ths_match[] = {
- 	{ .compatible = "allwinner,sun50i-h6-ths", .data = &sun50i_h6_ths },
- 	{ .compatible = "allwinner,sun20i-d1-ths", .data = &sun20i_d1_ths },
- 	{ .compatible = "allwinner,sun50i-h616-ths", .data = &sun50i_h616_ths },
-+	{ .compatible = "allwinner,sun55i-a523-ths0", .data = &sun55i_a523_ths0 },
-+	{ .compatible = "allwinner,sun55i-a523-ths1", .data = &sun55i_a523_ths1 },
- 	{ /* sentinel */ },
- };
- MODULE_DEVICE_TABLE(of, of_ths_match);
 -- 
 2.56.1
 
