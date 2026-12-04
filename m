@@ -1,86 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387309;
-	b=pXqpRg1k3QVyMhy9+5mgANsdnrptMdt5qkHaRsPjx7eXGDFJqBIHVfBNgMKqHFVVAizk
-	 n3+3pyzKcfcO+bDrCA6zClJyO8hgSF61T8h0LDXsHUVFESWK5anOqqo8FJvR1tj0Xs8rd
-	 fjsd2UPRMqzizAErScmg6ODv2zQlTlPWqDFlULADHOdkl0g7ePATyON5VKbWmhf/pKZRr
-	 cal/fCub25SKpBVkeIUqPWArcXPIFQj6iHTVPjtpJR0wijimCS3maAqi40oU4xZFZzGeg
-	 r+GjO0WT0j2x/YAOjO7PBMpGx16lbVyCClt9mVwgvvF9tfpRALHuZeAjbuz18nNKz3g==
+	t=1796387355;
+	b=WVOeOT7tTfr3vpHWx109GW8Ps25cUsHyMu+mh5OKMdauxePYx75EnvdRJr3IupveRaQl
+	 JbX6jccWMECt3ZM08cErswGvuDoJj6U8DEBBMhpX48n/0ZW1kEtZZm4KWiBMMXw8wI0gW
+	 feb2/FefN5MZE/ay5fOv9KFJHcL16J+DD9L9pB5SbHbcacPruQ4cnKm4i4e4/n1pHk3Vf
+	 TxOBGF4B0X7cpRBjOmuol0Z3EcBK/E6scaRajtbBSGPJ30AgcYpGbvzI3kW0Kp+jeCmhK
+	 uvTf5016nul0Tb5lEed5v2IZ8uCCShZAi/YN0y0noFEiNELNJhy/CfDWNmg2Uiwtlpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387309;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=3z77cflC75tH3V0GGBjQ3GBzAqM5ObkLfSeM5fyzF7E=;
-	b=BDPSviH/sSCQP0y7pB7JeEuDK96To+dx29JmMTDEHpSDdSJTcDBj3gb2/mmDujVl7WrD
-	 zzjQ32J9hblVY6Npi4T8MG1zQIfzmqDrSR20nPgl41vl4JZIvOGdtmaJDkeKsfF1mO3Vr
-	 FpsEjRA5Nw9tvJJUbXmL+IxXjSa2VuDYKv44oKIZxfS0c7MU7skAT4/UlED+1OA09ev8p
-	 z9oY12NHMtOfBiYvYO8pMT5obtpqCRwnUGezgONrmRitHmgMWQF+62COsCs3rtJZ6FYYo
-	 x6j/4r/VaRDAnfTrZzcr6gRtVPnWQJSJLJkqmkAuJE28QQ1BFEsn72Ph2s6PQ875VyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387355;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=H4qz7o8SZzaR1t8TVl+EmJodiiZIRlmhMZn31zJY50M=;
+	b=0OwVW+yiBWINNqkGlKa1TUnXWhs+IrBjyreEW3idSQ73OdobLAw2CT/QHT4cwAWzikbD
+	 wjPlLxIH/1bxFizPDlCLCTw4t2kEQYS6bDVLfHGRVKTqX5dhds6tOU8isxcplGXX6Z8Ya
+	 w6PKsIjaG8DCbNyHOeemSDwXLgcTN9ZhUs78mqihQIGjG8foTnhG/EToACt7cGeLKSdBX
+	 rtaLqXk8zXfYLRWumq+K/NcYw49a6UPOU5iZyEpjGNBDGkaPytpQ9PjkG9idJRjLr4Ies
+	 /36kDMFowstCDr1a5wXntxpMoYXt3RYMZieavjKQzAPnKFNZKBiN15BesSvA0nUElUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9k1nXqG;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndau03EL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8EBF606A335
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 12:28:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8EBF606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D45606A322;
+	Fri,  4 Dec 2026 12:29:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9k1nXqG
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso3259859a12.0
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 04:28:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796387307; x=1796992107; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3z77cflC75tH3V0GGBjQ3GBzAqM5ObkLfSeM5fyzF7E=;
-        b=t9k1nXqGo/D9qoWIeHDagdZtBwGKZVvZlIn+nVAxP6D0k3D3TmVgLpPPsyfdOSKqR+
-         eYcofkWNCPYb0FfJ53ptRca2YIpQRdGCRFwdilPEJDIKIZKSsWyx0Sdg7eWMpnYgAzz8
-         liFATSn6FAldxcmovm7ndq0rl1oTA+3IVwq5sarBLkdlVrkO4C0F+nZfl2mtxPJf6AU4
-         jzI5++PyONviqPtbP3aOwYf5WBjVXHrLBPY4djk80da3gM2unLeDIgsjClHnlQ0uKoYI
-         HjZyLt0qbCnmT7/fJ2KxENDglN7RCGYsh5+dLaIg2+tYJQOetHwq6KQvW1kPgBxijQ7V
-         qfxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796387307; x=1796992107;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=3z77cflC75tH3V0GGBjQ3GBzAqM5ObkLfSeM5fyzF7E=;
-        b=gGVaV2SB7tF1xIZCie6xK2/6X/hDdGgctCQxdzmGTZ8UqOrh89+l7BgbIc9J8+1rrK
-         t8pfKY0kIpZfm5xRRmNtwyJXkWmfPptuQFW1+TyjewbWoqTKJzo5aeWdnRXv8hCjLjGu
-         fiOlVFu0I3rtJ3njxRwEHs60Dped3zR8FQzJYF//lk9zorTCFAEZT68JXR8Ct+0TMhXK
-         r/oHg09E86V+892Y3h5dxo54CUYiyIVENGniKZHzoYzIi6Vid0Wop77dJ/nFCgYI7KMx
-         KlsZ6W+Q2Ghua7UT6J4hc53Ax7wdmAhhnWjCJoJATu0sh5mBy23X11yymtl4ODyqODzp
-         F3mA==
-X-Forwarded-Encrypted: i=1; AL+hErFRGIjtGPPVc1wBRqx2/15ZO/d03P75j14zXXPm6LH41ITaj1hxfnuINCAlwEZ9xox/MtZrFMGwDXxO@vger.kernel.org
-X-Gm-Message-State: APuU4Z9JziA5dwq4otUe0o0+hODbAoI9kCPxpGALW51OfmO1ve5gjNc4
-	+XpFpSTE7aUpVVd0l1hvi0s+ZBmzeHb1pqQ9k257FUp/YZh02E8k2lru
-X-Gm-Gg: AZFdTZdAY4n5DjZdelx0piDqGQj/EsvBcB3S97KWEPYKLAIzVkdLsA/xpNWVJwgsPTT
-	h+V8Y05cIx4IV98ZAH5rmQmCIfvv6Oixu+flZFGnKmw1e91tX2A3mWdplOl02ZlUW7Ypn0Mo9Bd
-	o81f91eaP4NfFDVryI34wtmbC8kcIKiYoQ4YL6+CYn5Kbgz8b8M99naj0EGF4iP4JUxadUNm2q0
-	x3jezm7cYhD+Rxa1I4J4DesqWg5Ve49ir2tlk7nS5eXBCzapYMRyqvgg6KHN1zOmd0tenjTFmYj
-	pLZc2oCBiKSfwGmroMSh+qDJrloyFwk7QwNmj0M/65lKH74heQZvXW7TsS0dYWteZFHu2UhGkuu
-	1D7B4hIhV0r/Cn1RTmQ+V0kCHqHSEqnDcP6SEj9N/mauGd5U4QKuPylSG9TEWeZcjhIfUNMUb+T
-	rDjyA3MjIN0kM+j9zL9Z8yCLKSfQBLp8Q2eZuj7D9l3KuvTipIJyIBqMb3EA0FMs1+aIrV1O+/d
-	aVjLnsj6F4QDZYk3juzJbRlWokb5aI8GpL+HNRANAP99+xrxANKsqBb5lJzm76sdqBh11EpXZi5
-	HymS5yUYpq+bBv67v2Q7x/KSKfWmqm5CnaWY+RhFZr0=
-X-Received: by 2002:a17:907:553:b0:c52:75aa:9bc0 with SMTP id a640c23a62f3a-c5275aa9d43mr7648566b.11.1796387307125;
-        Fri, 04 Dec 2026 04:28:27 -0800 (PST)
-Received: from crispy-cucumber.local ([79.133.247.80])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b42be89sm110905666b.59.2026.12.04.04.28.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 04:28:26 -0800 (PST)
-From: Erikas Bitovtas <erikas99876@gmail.com>
-Date: Fri, 04 Dec 2026 14:28:25 +0200
-Subject: [PATCH] arm64: dts: qcom: sm7125-samsung: add thermistors
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndau03EL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01DDD1F00897;
+	Fri,  4 Dec 2026 12:29:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796387355;
+	bh=H4qz7o8SZzaR1t8TVl+EmJodiiZIRlmhMZn31zJY50M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ndau03EL/BaXLo6IXtLjOEVknx+Gyn9QtfM0TQOQTEPg85BG/UkoYMw/wFerMtTB8
+	 flNm62dnnRNQvSLkCkmoZ8PgGiBalFGGCnMsAvOH9mlN+rbx4grHRDMASCZLsV75K6
+	 dDy1pydTmz3pVgBMR3DWOkJvyv9I+Dsa/qkBlaZaaMKEK06HzB20uyE+l9KhyNGjnj
+	 KhLSwoddx7puprDOpPxVdJbpC5cOrKT8Pv36xPSmpmt6eAa4Ppu3UFgOsTftcbr6B6
+	 SPLMI9Gpdgzk/x5ddqeE0GN2fez+gZTTWUeKhIW+SF7iiuxjlfici1Aedc8n9YvPh/
+	 LMOl7pylXgEsQ==
+Date: Fri, 4 Dec 2026 13:29:07 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Kees Cook <kees@kernel.org>
+Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Andreas Schwab <schwab@linux-m68k.org>, Andy Shevchenko <andy@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Daniel Scally <djrscally@gmail.com>, 
+	Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Hans Verkuil <hverkuil-cisco@xs4all.nl>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, Kees Cook <kees@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <axKxwhUiNoSqZ4kt@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,182 +70,229 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-sm7125-samsung-thermistors-v1-1-df7032c1aed2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwqDMBAA0KvIrDuQxE/FqxQX0U51CokyE0UQ7
- 960Xb7NO0FJmBS64gShnZWXmGFvBYyzjxMhP7PBGddYZyrUcLeuRvVBtzhhmkkCa1pEsayrlpq
- hLcl4yMEq9OLjlz/6v3Ub3jSm7wjX9QGAawhVfgAAAA==
-X-Change-ID: 20261204-sm7125-samsung-thermistors-3548e6b83e0a
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
- Erikas Bitovtas <erikas99876@gmail.com>
-X-Mailer: b4 0.15.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="rix3gpwvwznkhjfj"
+Content-Disposition: inline
+In-Reply-To: <cover.1795695151.git.alx@kernel.org>
 
-Add board thermistors from pm6150 and their respective thermal zones to
-Samsung Galaxy A52 and A72.
 
-Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
----
-Add PM6150 ADC thermistors used in Samsung Galaxy A52 and A72. The
-conn_therm and chg_skin_therm labeled thermistors are used by the fuel
-gauge to determine the temperature of the battery.
----
- .../arm64/boot/dts/qcom/sm7125-samsung-common.dtsi | 124 +++++++++++++++++++++
- 1 file changed, 124 insertions(+)
+--rix3gpwvwznkhjfj
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Kees Cook <kees@kernel.org>
+Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Andreas Schwab <schwab@linux-m68k.org>, Andy Shevchenko <andy@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Daniel Scally <djrscally@gmail.com>, 
+	Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Hans Verkuil <hverkuil-cisco@xs4all.nl>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, Kees Cook <kees@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <axKxwhUiNoSqZ4kt@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+MIME-Version: 1.0
+In-Reply-To: <cover.1795695151.git.alx@kernel.org>
 
-diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-index 59ef4921f31e..be8ab2fd8602 100644
---- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
-@@ -149,6 +149,64 @@ rmtfs_mem: memory {
- 		};
- 	};
- 
-+	thermal-zones {
-+		xo-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150_adc_tm 0>;
-+
-+			trips {
-+				trip-point0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		chg-skin-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150_adc_tm 1>;
-+
-+			trips {
-+				trip-point0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		conn-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150_adc_tm 2>;
-+
-+			trips {
-+				trip-point0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		sdm-skin-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150_adc_tm 3>;
-+
-+			trips {
-+				trip-point0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+	};
-+
- 	vibrator {
- 		compatible = "gpio-vibrator";
- 		enable-gpios = <&tlmm 57 GPIO_ACTIVE_HIGH>;
-@@ -379,6 +437,72 @@ &dispcc {
- 	status = "disabled";
- };
- 
-+&pm6150_adc {
-+	channel@4c {
-+		reg = <ADC5_XO_THERM_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "xo_therm";
-+	};
-+
-+	channel@4d {
-+		reg = <ADC5_AMUX_THM1_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "chg_skin_therm";
-+	};
-+
-+	channel@4f {
-+		reg = <ADC5_AMUX_THM3_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "conn_therm";
-+	};
-+
-+	channel@53 {
-+		reg = <ADC5_GPIO2_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "sdm_skin_therm";
-+	};
-+};
-+
-+&pm6150_adc_tm {
-+	status = "okay";
-+
-+	xo-therm@0 {
-+		reg = <0>;
-+		io-channels = <&pm6150_adc ADC5_XO_THERM_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	chg-skin-therm@1 {
-+		reg = <1>;
-+		io-channels = <&pm6150_adc ADC5_AMUX_THM1_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	conn-therm@2 {
-+		reg = <2>;
-+		io-channels = <&pm6150_adc ADC5_AMUX_THM3_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	sdm-skin-therm@3 {
-+		reg = <3>;
-+		io-channels = <&pm6150_adc ADC5_GPIO2_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+};
-+
- &pm6150l_gpios {
- 	key_vol_up_default: key-vol-up-default-state {
- 		pins = "gpio8";
+Hi,
 
----
-base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
-change-id: 20261204-sm7125-samsung-thermistors-3548e6b83e0a
+Here's a gentle ping on this patch set.
 
-Best regards,
---  
-Erikas Bitovtas <erikas99876@gmail.com>
 
+Have a lovely day!
+Alex
+
+> Date: 2026-11-26 13:17:12+0100
+> From: Alejandro Colomar <alx@kernel.org>
+>
+> Hi!
+>=20
+> str_has_prefix() is based on sizes and lengths, which means it must
+> overload the valid length 0 to mean not found.  This is a typical
+> consequence of choosing to design an API around sizes and lengths, and
+> vanishes when moving to pointer-based similar APIs.
+>=20
+> According to its author (Steven R.), str_has_prefix() was never meant to
+> accept an empty prefix, but that's not documented, and there's no
+> obvious reason why that would be acceptable for a generic string
+> function (as opposed to a function very specific to its original use).
+> Anyway, as suggested by Steven, I've added a WARN_ON_ONCE() to catch
+> such uses, and also added documentation stating this limitation.
+>=20
+> If the function had been named something like strprefix_len(), that
+> design would have made sense, but being called str_has_prefix(), the
+> obvious way to call it will result in bugs, because the name contradicts
+> its intended use.
+>=20
+> Users of strings need a function whose behavior extends naturally to the
+> empty string, and we can do better, by returning a pointer.  And indeed,
+> users have ended up using str_has_prefix() with empty prefix, expecting
+> it to work (as is natural of a generic string API with that name).
+>=20
+> This patch set adds strprefix(), and uses strprefix() in one place to
+> fix a bug reported by Bartosz.
+>=20
+> It also adds streq(3), just because it simplifies the tests, and is also
+> a nice interface.
+>=20
+> This patch set doesn't include the sibling strsuffix(), and also doesn't
+> replace any other cases which would benefit from strprefix(), to allow
+> merging it quickly.  I'll work on a follow-up patch, including the
+> patches from v6 that have been dropped in this v7, after this has been
+> applied.
+>=20
+>=20
+> Have a lovely day!
+> Alex
+>=20
+>=20
+> Changes in v8
+> ~~~~~~~~~~~~~
+>=20
+> -  [*/4]
+>    -  Add Tested-by and Reviewed-by tags.
+> -  [4/4]
+>    -  Remove Message-ID tags.  [Andy, Geert, Bartosz]
+>=20
+> See the range-diff and interdiff below.
+>=20
+> v1: <https://lore.kernel.org/linux-hardening/cover.1793876837.git.alx@ker=
+nel.org/>
+> v2: <https://lore.kernel.org/linux-hardening/cover.1793882260.git.alx@ker=
+nel.org/>
+> v3: <https://lore.kernel.org/linux-hardening/cover.1794323750.git.alx@ker=
+nel.org/>
+> v4: <https://lore.kernel.org/linux-hardening/cover.1794425425.git.alx@ker=
+nel.org/>
+> v5: <https://lore.kernel.org/linux-hardening/cover.1794574496.git.alx@ker=
+nel.org/>
+> v6: <https://lore.kernel.org/linux-hardening/cover.1794667407.git.alx@ker=
+nel.org/>
+> v7: <https://lore.kernel.org/linux-hardening/cover.1795639368.git.alx@ker=
+nel.org/>
+>=20
+> Testing
+> ~~~~~~~
+>=20
+> Since there are no code changes since v7, I haven't tested again.
+> See the link for v7 above to see the testing of v7.  Bartosz also
+> tested v7.
+>=20
+>=20
+> Alejandro Colomar (4):
+>   string: Add streq()
+>   string: Add strprefix()
+>   string: Document corner-case misbehavior in str_has_prefix() for empty
+>     prefix
+>   device property: Fix fwnode_name_eq() for empty node names
+>=20
+>  drivers/base/property.c            |  5 +---
+>  drivers/clk/socfpga/clk-gate-a10.c |  2 --
+>  drivers/clk/socfpga/clk.h          |  1 -
+>  include/linux/string.h             | 42 +++++++++++++++++++++++++++---
+>  lib/tests/string_kunit.c           | 22 ++++++++++++++++
+>  5 files changed, 61 insertions(+), 11 deletions(-)
+>=20
+> Interdiff against v7:
+> Range-diff against v7:
+> 1:  ad8500a6eb0a ! 1:  8f3840fa232e string: Add streq()
+>     @@ Commit message
+>     =20
+>          This removes some driver-specific definitions of streq(3).
+>     =20
+>     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
+=2Ecom>
+>     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>          Signed-off-by: Alejandro Colomar <alx@kernel.org>
+>     =20
+>       ## drivers/clk/socfpga/clk-gate-a10.c ##
+> 2:  b32d70163fb4 ! 2:  a688f0a1c20a string: Add strprefix()
+>     @@ Commit message
+>     =20
+>          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
+for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
+>          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
+=2Ecom>
+>     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>          Signed-off-by: Alejandro Colomar <alx@kernel.org>
+>     =20
+>       ## include/linux/string.h ##
+> 3:  c4131a109098 ! 3:  fb24c7a543f8 string: Document corner-case misbehav=
+ior in str_has_prefix() for empty prefix
+>     @@ Commit message
+>     =20
+>          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
+for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
+>          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
+=2Ecom>
+>     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>          Signed-off-by: Alejandro Colomar <alx@kernel.org>
+>     =20
+>       ## include/linux/string.h ##
+> 4:  396395e1d02c ! 4:  5c23d229235a device property: Fix fwnode_name_eq()=
+ for empty node names
+>     @@ Commit message
+>          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
+for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
+>          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>          Reviewed-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+>     -    Message-ID: <avrSUUM3HMgxTNpl@kekkonen.localdomain>
+>          Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>     -    Message-ID: <nat4ilqmzzpuyrjbuahl367ip22tfnmjorydlppuwqiscxaujo@=
+kf63j4lb3flk>
+>          Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
+=2Ecom>
+>     -    Message-ID: <nat4ilqmzzpuyrjbuahl367ip22tfnmjorydlppuwqiscxaujo@=
+kf63j4lb3flk>
+>          Signed-off-by: Alejandro Colomar <alx@kernel.org>
+>     =20
+>       ## drivers/base/property.c ##
+> --=20
+> 2.55.0
+>=20
+
+
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--rix3gpwvwznkhjfj
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsSshIACgkQ64mZXMKQ
+wql5GA/9Hsw90/6ZXHUiJgh15ujBXY6Cwrg3FYvuafTrJQWUDzSn2QFajAnEp2bs
+x3zt6GthmXnVOfjMSc7ughVyKoKTg/RGoJF861I++FtLnZ5Y6lZLZJ5UV80dRs/t
+tQpBRUuKrkH3rnasWcfkmBvz2gJFMWu/e4ugk8KOXirnYPEhAQWzgFJUUkNBkMrG
+G3VWCN6qmUG1suR0EABFBzHPk89jiZ+2UhbjMSAOndqR345A40H9xX65X3kgSCix
+V/olDL1p0J24ydsHvtIh7b/azpT9MumDwswXd9XcKNZDtwAmMor/+zJmAX+KdG1I
+g+l19syGqkUhbVrH5w87I01klHtQa1punSOfwz8qs1VLDvqJzraG28uhnTxM5hVH
+shE9NxMXBYsXZP8U/IXEVoBYS0y6KvkQ8gAof1AHaTvPw/jqFHGvloEOjtIBM79R
+eUf0l6ZQ7VKcmENv+g+2pYHQb/mxOsT1OCM2OhslnNdao5xwd95L0LhsulUu6xfn
+zZxPs1mJuehaI425Y5Qom5Mmxfxia3PCDNlDIJstDqsW9McwnuNXPDAjwmggCM5H
+aZozkVjkfjAoDAmQrb7t6Yion6VlreFKeXZ7yHS30mqIuAsq3LY/A1nTWQZWtIh/
+UsaZKPsKwNx2Js7KL2Uvtg8+bJ6qFfsfI32KggyjFyRkIVpC6oI=
+=flwD
+-----END PGP SIGNATURE-----
+
+--rix3gpwvwznkhjfj--
