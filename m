@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416728;
-	b=wCMJDD3F9jx580osP01NXmtycjCtNnbtipGgZBdsM49x0EItS3xwKuGkhYqtu865mXrT
-	 Y3iiBqn1xnr6xLentvmTNPtilTNlQG85nWyIxsCtahzaFrKg7+8ps10PKO6C0CHueQODo
-	 Cmt94N2eQspRnEmz1xAmI/1mE4n1WACeepDcqi4aXdHiHodF7Z0LQavHDq/MC0h8iQfry
-	 JD+lub1C0e+jo78N93rWUQOcPsl2g3CXP7h5qpLxRvkKVEBWdah6lXcp/JaaZbGjLlwin
-	 h+gO0Znn8z1sXtHB8OmxDWVTaE06pMRqV8n583/PF+n8n1efCJ5N+8TyscF7L/ymqUA==
+	t=1796416739;
+	b=JzhEuhMezKsJ2jBC7GZvvmz7A8MjA2g6r0lc4mBtXgHDXDob9gptzMia6aiK7zVQVG1j
+	 mFUmHrpG6hoGbFPFYab2xAXtJIj/iXLruPtQsDLzjMKL0hcpmIA7KNu+9tu82oBX/cdKZ
+	 tDPIBCHuKqLhAUgJdCuVZ7vENbTbNqCY1GqzVUnSfM4wc+vJHcrWNjhNZbGi8zfK6s+2C
+	 wdaRtV15XPTEQvMYV41G1r3wP9QR1vJ0gJewer8BFugSgwKzbZbwqRu6qRt/ulltWBXjB
+	 XBYRhRs9sf5Jvxv3D/tVKdbEn578CpYkT/LXNAlyEkYO99X7gYw+1SEdx3HLxgHElsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416739;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bixnCPtYL5GjQmEqC/S2nrypfAGumdgRaz+eM80SRJM=;
-	b=FB9i26fn8qpt1BJSbvjZidODc7PIvcj9k679/5Ubd8ONHuw3YxwgOW5FKoyeGalk8cFf
-	 NNsQvEXVSh0HrBIx/pIyrQfOEvzkoiSgL6gC0M9UMbeIxXyhoba0+0X8LTaqfnw/H0w+8
-	 7W2fjYfFSnOKCORj1Wb1e5ghMkXv4NH8KcpU2aGKKgt56QFX/lBcC3f48sxz52GY9AdE/
-	 aY45YGzgml20b2/86KreiE9DZBGsgCia7Wgcim4TNOhYS85B7yrzHcaVXygZbYL4mTudf
-	 VmTDC/ISXwjZUwuIGuifRv2ajpIulxb655IPF3XfWGeuh7sOeLDc0k51reDujiSA5wA==
+	bh=cOrN7b0aO5L7js+hs8A4/07N+qjhJ8Ecoh2spVf9tFE=;
+	b=de0ateiYGFLM10Mb6cYzw2m/BHMQ/tKIg6O3XnBjUycKsAJRphOb/S48gGePvSuTOd9x
+	 AnGYSvPu7UWHZPYLsM2movQr6dcfEn9v/+o3ZYXHDwogsroIb96FUkas1NNGNSj56OWnr
+	 C6o6V4eaDHMyd2MvB9u/eCvH3rV56j9IWDjbCpypau6icg4WqkyW5FZfrHkdng8mkcKf+
+	 Vs28uE+MJ6azBchrDSnFZZpXyaOjpPm1yTfbRN2XN9m0MxdeP+uSm0ePN0TVZd02yNKtN
+	 ib+FQq/ZXGd1TBPfto2Kko5Wd4w6ABle4CxMZ4FPjPmcSbhF9o35GG87BEva0Oi0MfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tfd+/TR2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEGohiAp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04B7606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 20:38:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E812E606A322
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 20:38:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tfd+/TR2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30FC41F00936;
-	Fri,  4 Dec 2026 20:38:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEGohiAp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433941F00936;
+	Fri,  4 Dec 2026 20:38:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416728;
-	bh=bixnCPtYL5GjQmEqC/S2nrypfAGumdgRaz+eM80SRJM=;
+	s=k20260515; t=1796416738;
+	bh=cOrN7b0aO5L7js+hs8A4/07N+qjhJ8Ecoh2spVf9tFE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Tfd+/TR20zR+mvtAZgaQ9fLEppK3K1SpYvfn0bNCh3wzeJHTmyTzCTP0GZnfTETIu
-	 SL2b+D4Y795NRbVmpdxP2e0KF+luedInlXODlC7UWkUprCoPuZfnEwROe6P92T+WNp
-	 JHkDHQzIQt7PPKkmGheP7CBtavmAvFTm5e1E0u3ObzhX4/m25B3rfv0mAwWFeHAd4Z
-	 Aojn9LH5dveRTbqaZBwHw0TBz+Ht88+WVckVN8H7yeILuvG5p2rdOsuPlfgYk2n8YK
-	 E5yE+FQ9aiXZ4yFmgh/1LEEbF08FPKvxTiHWYmaZU1RoyqVsncJ1kNgsOK4lMAL0Bo
-	 hxo/8r1VsrJYQ==
-Date: Fri, 4 Dec 2026 14:38:46 -0600
+	b=VEGohiApi1XCieohrm1+Vx5o1HB3CBGsdRqqaNzV5t9MiZWoKlNine8Y/eM+ZrZq6
+	 EpEOd4iG9adG4YJw8zW6r9zyaNweeCtmyqbvnkYM9amCAhzFnbAzyL6Ao5V1EdMQjg
+	 EWD48QjlUUc/PR9lYEK4MOuaWpE3UPSm0Vbdc+mEiy4ge7kQfUHft7Oy+DyAqkQY9f
+	 N3Kfg9xdnVN3pzOznCnETgRtP0ihVsMXkQad4cTM+HJuvGhNOjQ6WNGMLn7frucuoQ
+	 H5jC7w1HJdllh7jChVvSsW2siyaGyXzrddBlBv4gZWGk9r4kzc3RAPJtvllYkbO5z/
+	 RGRICJldWQF/A==
+Date: Fri, 4 Dec 2026 14:38:56 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
 To: Gerard Marull-Paretas <gerard@teslabs.com>
-Cc: Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>
-Subject: Re: [PATCH 1/2] dt-bindings: arm: cpus: Add Cortex-M33
-Message-ID: <179641672546.1191238.2190787022383537282.robh@kernel.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH 2/2] dt-bindings: arm: cpus: Add Arm China STAR-MC1
+Message-ID: <179641673535.1191808.1422921903600145029.robh@kernel.org>
 References: <20261122093359.69352-1-gerard@teslabs.com>
- <20261122093359.69352-2-gerard@teslabs.com>
+ <20261122093359.69352-3-gerard@teslabs.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,15 +60,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261122093359.69352-2-gerard@teslabs.com>
+In-Reply-To: <20261122093359.69352-3-gerard@teslabs.com>
 
 
-On Sun, 22 Nov 2026 10:33:58 +0100, Gerard Marull-Paretas wrote:
-> Document the compatible of the Arm Cortex-M33 core, next to the other
-> Cortex-M cores already listed.
+On Sun, 22 Nov 2026 10:33:59 +0100, Gerard Marull-Paretas wrote:
+> Document the compatible of the Arm China STAR-MC1 core, an Armv8-M
+> Mainline core compatible with the Cortex-M33.
 > 
-> These schemas are now used by PebbleOS, whose QEMU machines are built
-> around a Cortex-M33.
+> These schemas are now used by PebbleOS, which runs on the SiFli SF32LB52
+> and SF32LB57 SoCs, built around STAR-MC1 cores.
 > 
 > Signed-off-by: Gerard Marull-Paretas <gerard@teslabs.com>
 > ---
