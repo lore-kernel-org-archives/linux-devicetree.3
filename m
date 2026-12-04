@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427419;
-	b=PkCnuSb9d15HqaDd5yjIyCXbSyP2hbZhTYTXVjQeHEXgglJqXbdhOqsvueie7jNOowtR
-	 t4Tu7QJSaPWBLU4w9L5PWb85TPRKK/tu3Eo8H3iKf74osrvUQbZxsR5LhSPNkLdHyPwU/
-	 Ry9y//fmORUXvzBRA1E9ai8rvxiKXXKBe0g3O9vboUOHym9PV6w0r0jR0/XuLr4ngJm93
-	 YXxAEJj47KkTz5Zry4YFfm+Mbn7yI0oUrtQUwFG/ci0RAjC6GO8ZV9/MpH75jECQQP+cA
-	 Tizwy7E8CrwUwweM4ZnPCbntU+XOp6eK09+FZSY3vNgsqSEIocNET2gPYq1X6rjiIcA==
+	t=1796427426;
+	b=oNY5zfUbe6yM9foT4zo40shBXer+Mybw/JrvCEMCVD46wuzOnsK/O70fQYPvKeTsIbTg
+	 nY9GRH5j95KZFf7NJPyHP4Mk+0Uf8jRtVG9mni5JOk6OypTsB3z2ZibxxgOOsTmWfSN+Z
+	 EPnpeNZEzcPgt6wVz3ZQdq6OjF/d4pc4O5kUtJXjCXk9xyVpR4PGFAW+DJrFqcyLqxQ2Q
+	 EXecSMEog3DXI9zRCsgjLq+TmBUTtkYz84eSBabjFX6Wymnww0osavfqfqSwrz43l7UlY
+	 CU/ZLecgVCz361onq7q2BlXU7Z/O/gcMsFQKxfm1lUDhtzp8/fK959hKom5hQBrTxIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427419;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427426;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NI8k/VLMh774nFVQTpKX+uBu0EWoxoio1uCD+XuCmvI=;
-	b=nqhKo7PqlPy0ofRG+crmYoLyqBef9HFeu7ld/8+QvVQJaLQgsjc7xBTmmUZgr5O895Fa
-	 hepA+x5526EX7yDiNyrIA0VGjuzD6LAAcGQqeRZ+lm70rmOE2ZxjljOJ2cqYf/oUx683P
-	 BM20dPZvPGyaga54ua5AvNilevptJlL3FfFhWZoQvZpzXc0TZLph4SfxwB2lHjYtwkjRp
-	 w88cpFIIqe/v/l8onV/Sp6VwdPJwx/b6aZ0RZOjfHIcFrsTMZwWwvLQ6t7b0mb0CS3UQ3
-	 0usfyPMpEbmxQIvslqg5N6+MnEw+t0tXvLozn+h3xvxa/56PuhxVE/tSJWaYXGoI7pw==
+	bh=r+AgNbVwVt3eLJnah9snvUy/TgCXQxGczKalfuYwkfA=;
+	b=hKfUaZD/fG7y89KKbrT1dIM2qg7k2QyrI2dp4ISL6kcCHGrlMeNOJnA0BtmIVAuXI+vN
+	 /3EhrCfMogPwVWQoCCBzVLmA5eUldVzubbIDSqqf8RI20vPh5HweXeB+VXEWPSwn5zV8l
+	 gMza3vK6ygziVLmdlkyPY0JaotHdZLpqbwdKW+xfRoAsyOOW3S5uKVRKprPfkjvxwr43O
+	 x3Zeznm16fHyogqn+OK4GscsJ2+6CEFrh/1n+bsqgtQfQUYuVwHLjq2UBt9eLe34sm4Ar
+	 HmGdHoMkkvDKHHxHN7BbLwgPT72eIKoH6ZY7CxYnyFHXuqQZX0dSG/1sHVxcu1zW7Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=klCnP5Bv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izeEumEG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6B19606A696;
-	Fri,  4 Dec 2026 23:36:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E94606C789;
+	Fri,  4 Dec 2026 23:37:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=klCnP5Bv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFF111F00936;
-	Fri,  4 Dec 2026 23:36:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izeEumEG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90F171F00A06;
+	Fri,  4 Dec 2026 23:37:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427419;
-	bh=NI8k/VLMh774nFVQTpKX+uBu0EWoxoio1uCD+XuCmvI=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=klCnP5Bv6k6EtzhQOa/QogMn6tYItOogqhdc4yfSkBe3q6IHZa0AS4scUwM0uKwJa
-	 UJ+j0nA2tIGIQ5PRCj+rnoJPjXp01ZWOLyN2sOB5AOA8uFBlNPeNIn5u0oHCuzs75J
-	 jai/hiwnmX3N+ODXZJqQMN2N197IGhI2m/vtZoHr6UYbsj6pYS9SXkGOVX9ewQojJh
-	 eUdJqIot5tLJq35itdJRFdC+H0wkNY8beLva4f2rDeUrLnUI8vaUqujggzMwcvvvd+
-	 BZbkeuQd9mI2Lyxv4T6mYbvEyJme6uhJK0C4tflPLTFx7kqG3mIlKFiT32cUlRoQZw
-	 zyGcQI3rDSpgw==
+	s=k20260515; t=1796427426;
+	bh=r+AgNbVwVt3eLJnah9snvUy/TgCXQxGczKalfuYwkfA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=izeEumEGutVGnqMMJZWo2RgUNHTG7X2El3sTNomvmllSWIoeF2oeE5ogkcDIyxiHU
+	 IxRrvT4EObl16N9lkGebWr8u4pORD4HU+FN+zW+WglFdTkwxJcIbu7+dc9cxnOr6jV
+	 9tIiBNHsOuUeWC/eQj3hqSL+y8a/q42jO3kwLrHoZptMXsPQ7GgW08dLSyGQ6m7m1j
+	 LrAKx7PQOtk+/v6xuktaz0EcIr/fDXbN31hDJPKJhxeFEZYW8p1DedkfpSM/kEhVsF
+	 u4l+/rmq3nXYrR5nTO91psoZFXk18WGryukWuB1YsMRIUGNu6wgnz3RtOg0uVObqoL
+	 HwJ42R736tHkg==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	cros-qcom-dts-watchers@chromium.org,
-	linux-arm-msm@vger.kernel.org,
+	Paul Sajna <sajattack@postmarketos.org>
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH 1/2] arm64: dts: qcom: Remove undocumented, unapproved aliases
-Date: Fri,  4 Dec 2026 17:36:18 -0600
-Message-ID: <179642739282.1649732.4307655114576975160.b4-ty@b4>
+	phone-devel@vger.kernel.org,
+	~postmarketos/upstreaming@lists.sr.ht
+Subject: Re: [PATCH] arm64: dts: qcom: sdm845-lg-judyln: Enable slpi
+Date: Fri,  4 Dec 2026 17:36:24 -0600
+Message-ID: <179642739305.1649732.2438241916760597006.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261117133825.245191-3-krzysztof.kozlowski@oss.qualcomm.com>
-References: <20261117133825.245191-3-krzysztof.kozlowski@oss.qualcomm.com>
+In-Reply-To: <20261122-sdm845-lg-judyln-slpi-v1-1-2c77758618c6@postmarketos.org>
+References: <20261122-sdm845-lg-judyln-slpi-v1-1-2c77758618c6@postmarketos.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,23 +71,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 17 Nov 2026 14:38:26 +0100, Krzysztof Kozlowski wrote:
-> The usid, sdhc, display and ufshc aliases were never approved by
-> Devicetree maintainers, because they were never documented as actual
-> ABI.  There is no in-kernel user of these, although there might be
-> U-Boot.  External DTS users cannot rely on undocumented ABI, thus these
-> are pretty safe to drop.
+On Sun, 22 Nov 2026 14:48:23 -0700, Paul Sajna wrote:
+> Set status okay for slpi_pas and provide the firmware-name for it.
 > 
-> No new custom aliases are allowed for years now.
+> ```
+> remoteproc remoteproc3: slpi is available
+> remoteproc remoteproc3: powering up slpi
+> remoteproc remoteproc3: Booting fw image qcom/sdm845/LG/judyln/slpi.mbn,
+> size 6627444
+> remoteproc remoteproc3: remote processor slpi is now up
+> ```
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] arm64: dts: qcom: Remove undocumented, unapproved aliases
-      commit: d6a0b5abfe2a71d04034eafdb08c6b506c9b22d1
-[2/2] arm64: dts: qcom: Remove deprecated hsuart aliases
-      commit: 224f767dc91ba98901eb010121fa2a4569a7a104
+[1/1] arm64: dts: qcom: sdm845-lg-judyln: Enable slpi
+      commit: 07d2ce36022ed85f4dd13003a094e6bce7a7c8c0
 
 Best regards,
 -- 
