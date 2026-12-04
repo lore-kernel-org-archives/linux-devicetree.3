@@ -1,48 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796394556;
-	b=cw29608N3NQ3WoEHphQAuu1Nnm+13F3YkdjE1QhGyVRzxB+jPZxD6C2DDi2olg5vG5HE
-	 GVvFE0UgYUjmnLcnAJGt6C/U97gWSSB0H7B6kCwr4DASENT25psm3uRDzJT74FitOV0jY
-	 1yt6NMtyGRDVmB1eUz8OEHIwVr6bALPLXF0cjgRUxO1KDzZj4CnkJ+BYjQtES+a7Aj1kv
-	 lmCsylOfMjGenav+xweCNfcV+nYjzYEFhoLU21ayjAH/Sxq9PwNkOKGP+v/rpCly0PJyF
-	 7oH9fwUN3CCIQwrfwxtJiJIBNAGZ9Z1z/f3Y//A4dfpNBjHKA1Sqf4T7okgW8oBMt7A==
+	b=1MEh/wWRt2jZzgPNwqdv73oj7KDg8Vh0COVayvAnb3ZDMlPucxpg4ZKSj9YEUyN2ShXU
+	 Shzo6+vhwTFkGhC/v/0LqQbhPR84oqyeHY2megv66LuhAPZTDwiNS56EqiRHzSimILFw7
+	 pmiK5oEgmbHaJ2nhsxOCSbbsdd2HosOHTp1bqaPDWLrz3jQcuTKEFlCTdCpf1pjBwnfJt
+	 +6GdecdGyQTNA9dcRiz5pHYo+aeoWmGHEkt3yUynfKt207+kGA7dOwGs2wnH/u01BBM9h
+	 hvZ6LPdVDPW3iOR37g+HWrWwI1r+3kTI7rBO8pna+gVd+Tq0XN4lFveIcp5Qjz9I91g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796394556;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=uWBQ/WDT+xSqGSHpXS2qh8z1kKCfhfvVz13tmH7k9gk=;
-	b=Gs03JNzANeL58bIxZmx90T1hsGck1MN/anuK3I34nCa0CDnWwvkEcFIQu2/L6YmSohrX
-	 hA2N7r7y4ksp9m4f45RTxdClchKTmBLFSmFWvsAvCEb7+CMUsvuCbqt+zxZJhmnISUPFc
-	 Fspjn6Yc54JwxeJ4WOjdnUPK/GAetZfeNg5W6cuKqO1bLYnNfjb+nbwV1qG8445yEdwdh
-	 b1teQ9Deqi3TL1O03Ona0/zrVRIWLWFtLgWnfho1cXxk03TsHwtEm/F3jXl6TGHuIb2ax
-	 gzTVNFBz8v1FoPHk4k9aeVE17HmXscE4iJBnrxkzq9ffwZoMdiJ/TAkg/gTE3tvRSXA==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=pUMVwvNNvfepqfXyGi3uyAyQF0TijGaraN8Fne2216s=;
+	b=H9CAs20+wRBSKB5klkv8cJTBtB4y/2noUYOrxwEpR7B4j5VGouYTiZyyEfLthjMFwNTU
+	 pOA9dsvsa8hQ/sMhJFc4X6Hfg3L2VmbEihtpQZqGIfFNesdKjFA0NbF6JCXiR89nWr9aZ
+	 E6LvNwljiPel85zzSrO/m5WE1yC1TTuZRpGhKTo93t+c7f+MpB+xGqNfIMna5z58k6nSV
+	 w3bdSI1yazUes/YuawBHa05J93QGKf2XdbT2DgoFI2wYohj98UvFlfA3kIKyzNybZ11iv
+	 t7yiSFPEnALdxkgZ5KeSadZSpig5YpB6vyqIey2MZqj/pMDyJhOVjAryCD4McgJq/Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8tjQE9I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3BADx1y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EED4606A338
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 14:29:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B971606A33C;
+	Fri,  4 Dec 2026 14:29:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8tjQE9I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC8FA1F0092C;
-	Fri,  4 Dec 2026 14:29:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3BADx1y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95E8F1F000CE;
+	Fri,  4 Dec 2026 14:29:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796394556;
-	bh=uWBQ/WDT+xSqGSHpXS2qh8z1kKCfhfvVz13tmH7k9gk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=G8tjQE9IjU5ahnmNHotDzcFTfTOVZFnIO+yubJyn9EC626C2yc3CkVmkLOfR3DWKX
-	 +opnZRbAKxxFfV8mgwY5UG9WkzBPa6IP1D2s2gQT/7z9jaHglV6LeQ1lwjcouLcplP
-	 uxYBIwhxmYn9lPuPyM6jNPUa+C3pHE9Je2UApHfpoAQWMd+h0PZmr0QxjFJyMoBuGy
-	 LnQAIkPkWKQpDY58xBYOilLlSgoMGJWr459Upd2EFzgmcGaqnt2KYifbKIw9CLQXe2
-	 w01KBhRgmGu/hHjQLOGdQDInXtkMxogIfTttQYswSMq6tjMcvsuiUpiCDjCrrl/YDQ
-	 6QuIy2TaulQCg==
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 04 Dec 2026 15:28:59 +0100
-Subject: [PATCH v2 15/20] ARM: dts: ste: Use valid I2C bus node names
+	bh=pUMVwvNNvfepqfXyGi3uyAyQF0TijGaraN8Fne2216s=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=l3BADx1yrBLWEhS1bEFM6yQJ6moOfSS2vpphxRXtrGVpCK3hjPR/AfpjJMzOWW14T
+	 R0sd1RJGjvQePlCZArCJjmTDyIEzYectGiv+OCz2DlDpB/dz3ZJ/aCArGUrH61dtPx
+	 OHVcU5ts86XJyhSpf4IKGM88gfY9KKhbZ255QEI6xiLeWlMZG49lYXa3yK+OCGPdeI
+	 rXJP68pVQGAy5y6dCG1rc6iDmQ+Lh7vcnxqce6+gsqRR3ZPrPqbmT6XcUwBqncB+YI
+	 26wzM1oPL6xIaEVberYGVNc3/mrn92fsNvy5e3z23Uo9u4nYpbvfFzNmkTa/nRBVF8
+	 obwmG6OA/sJmA==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Lee Jones <lee@kernel.org>
+Cc: devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Richard GENOUD <richard.genoud@posteo.net>
+Subject: [PATCH v4 12/13] arm64: dts: synaptics: add SL2610 family SoCs
+Date: Fri,  4 Dec 2026 22:07:25 +0800
+Message-ID: <20261204140732.31223-13-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261204140732.31223-1-jszhang@kernel.org>
+References: <20261204140732.31223-1-jszhang@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,456 +75,673 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-ux500-dts-after-powerdomains-v2-15-989e676de581@kernel.org>
-References: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
-In-Reply-To: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
-To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-Give the Ux500 GPIO I2C buses a single suffix after i2c- and name the
-S8815 GPIO I2C bus i2c-bitbang. Use the MMIO addresses for the Nomadik
-I2C controller nodes and update both board overrides to match. Use bus
-for the Nomadik AMBA simple bus. Found with CHECK_DTBS=1.
+Describe the CPUs, interrupt controller, system controllers and supported
+serial, I2C, I3C, SPI and GPIO peripherals for the SL2610 family.
 
-Fixes: 451f2334f09c ("ARM: nomadik: device tree for NHK15 board")
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+Use the SL2610 peripheral compatibles already documented in the upstream
+bindings and share clock, reset and pin configuration providers through
+the system controller nodes.
+
+Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
 ---
- arch/arm/boot/dts/st/ste-nomadik-nhk15.dts            |  4 ++--
- arch/arm/boot/dts/st/ste-nomadik-s8815.dts            |  6 +++---
- arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi         |  6 +++---
- arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dts |  8 ++++----
- arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts     |  8 ++++----
- arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts     | 12 ++++++------
- arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts     |  8 ++++----
- arch/arm/boot/dts/st/ste-ux500-samsung-janice.dts     | 16 ++++++++--------
- arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts       |  8 ++++----
- arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts     |  8 ++++----
- 10 files changed, 42 insertions(+), 42 deletions(-)
+ arch/arm64/boot/dts/synaptics/sl2611.dtsi | 466 ++++++++++++++++++++++
+ arch/arm64/boot/dts/synaptics/sl2613.dtsi |  12 +
+ arch/arm64/boot/dts/synaptics/sl2615.dtsi |  46 +++
+ arch/arm64/boot/dts/synaptics/sl2617.dtsi |  46 +++
+ arch/arm64/boot/dts/synaptics/sl2619.dtsi |  44 ++
+ 5 files changed, 614 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2611.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2613.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2615.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2617.dtsi
+ create mode 100644 arch/arm64/boot/dts/synaptics/sl2619.dtsi
 
-diff --git a/arch/arm/boot/dts/st/ste-nomadik-nhk15.dts b/arch/arm/boot/dts/st/ste-nomadik-nhk15.dts
-index cdff33063d6f..b39cee4b7021 100644
---- a/arch/arm/boot/dts/st/ste-nomadik-nhk15.dts
-+++ b/arch/arm/boot/dts/st/ste-nomadik-nhk15.dts
-@@ -89,7 +89,7 @@ ethernet@300 {
- 		};
- 	};
- 
--	i2c0 {
-+	i2c@101f8000 {
- 		lis3lv02dl@1d {
- 			/* Accelerometer */
- 			compatible = "st,lis3lv02dl-accel";
-@@ -173,7 +173,7 @@ mmcsd-hog {
- 		};
- 	};
- 
--	amba {
-+	bus {
- 		clcd@10120000 {
- 			status = "okay";
- 			pinctrl-names = "default";
-diff --git a/arch/arm/boot/dts/st/ste-nomadik-s8815.dts b/arch/arm/boot/dts/st/ste-nomadik-s8815.dts
-index 7c7a53604204..3941abcdb700 100644
---- a/arch/arm/boot/dts/st/ste-nomadik-s8815.dts
-+++ b/arch/arm/boot/dts/st/ste-nomadik-s8815.dts
-@@ -106,7 +106,7 @@ ethernet@300 {
- 		};
- 	};
- 
--	i2c1 {
-+	i2c@101f7000 {
- 		lis3lv02dl@1d {
- 			/* Accelerometer */
- 			compatible = "st,lis3lv02dl-accel";
-@@ -115,7 +115,7 @@ lis3lv02dl@1d {
- 	};
- 
- 	/* GPIO I2C connected to the USB portions of the STw4811 only */
--	gpio-i2c {
-+	i2c-bitbang {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio2 10 0>;
- 		scl-gpios = <&gpio2 9 0>;
-@@ -131,7 +131,7 @@ stw4811@2d {
- 	};
- 
- 
--	amba {
-+	bus {
- 		/* Activate RXTX on UART 0 */
- 		uart0: serial@101fd000 {
- 			pinctrl-names = "default";
-diff --git a/arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi b/arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi
-index b7c3bb5717dd..c02be25b1f21 100644
---- a/arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi
-+++ b/arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi
-@@ -689,7 +689,7 @@ partition@1b80000 {
- 	};
- 
- 	/* I2C0 connected to the STw4811 power management chip */
--	i2c0 {
-+	i2c@101f8000 {
- 		compatible = "st,nomadik-i2c", "arm,primecell";
- 		reg = <0x101f8000 0x1000>;
- 		interrupt-parent = <&vica>;
-@@ -715,7 +715,7 @@ vmmc_regulator: vmmc {
- 	};
- 
- 	/* I2C1 connected to various sensors */
--	i2c1 {
-+	i2c@101f7000 {
- 		compatible = "st,nomadik-i2c", "arm,primecell";
- 		reg = <0x101f7000 0x1000>;
- 		interrupt-parent = <&vica>;
-@@ -738,7 +738,7 @@ stw5095@1a {
- 		};
- 	};
- 
--	amba {
-+	bus {
- 		compatible = "simple-bus";
- 		#address-cells = <1>;
- 		#size-cells = <1>;
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dts
-index 2d71366c479b..a24b113a98c2 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-codina-tmo.dts
-@@ -215,7 +215,7 @@ led {
- 	};
- 
- 	/* Bit-banged I2C on GPIO143 and GPIO144 also called "SUBPMU I2C" */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 16 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 15 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -228,7 +228,7 @@ i2c-gpio-0 {
- 	};
- 
- 	/* Bit-banged I2C on GPIO151 and GPIO152 also called "COMP I2C" */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 24 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 23 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -689,7 +689,7 @@ codina_cfg1 {
- 		};
- 	};
- 	/* GPIO-based I2C bus for subpmu */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		i2c_gpio_0_default: i2c_gpio_0 {
- 			codina_cfg1 {
- 				pins = "GPIO143_D12", "GPIO144_B13";
-@@ -698,7 +698,7 @@ codina_cfg1 {
- 		};
- 	};
- 	/* GPIO-based I2C bus for the NFC */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		i2c_gpio_1_default: i2c_gpio_1 {
- 			codina_cfg1 {
- 				pins = "GPIO151_D17", "GPIO152_D16";
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts
-index c81531adcd63..1ec9558ad6fe 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-codina.dts
-@@ -285,7 +285,7 @@ led {
- 	};
- 
- 	/* Bit-banged I2C on GPIO143 and GPIO144 also called "SUBPMU I2C" */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 16 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 15 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -305,7 +305,7 @@ magnetometer@c {
- 	};
- 
- 	/* Bit-banged I2C on GPIO151 and GPIO152 also called "NFC I2C" */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 24 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 23 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -834,7 +834,7 @@ codina_cfg1 {
- 		};
- 	};
- 	/* GPIO-based I2C bus for subpmu */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		i2c_gpio_0_default: i2c_gpio_0 {
- 			codina_cfg1 {
- 				pins = "GPIO143_D12", "GPIO144_B13";
-@@ -843,7 +843,7 @@ codina_cfg1 {
- 		};
- 	};
- 	/* GPIO-based I2C bus for the NFC */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		i2c_gpio_1_default: i2c_gpio_1 {
- 			codina_cfg1 {
- 				pins = "GPIO151_D17", "GPIO152_D16";
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts
-index 323887f8a858..4ee2d02bbaed 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-gavini.dts
-@@ -249,7 +249,7 @@ ktd259: backlight {
- 	};
- 
- 	/* Bit-banged I2C on GPIO143 and GPIO144 also called "SUBPMU I2C" */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 16 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 15 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -321,7 +321,7 @@ panel_in: endpoint {
- 	};
- 
- 	/* Bit-banged I2C on GPIO201 and GPIO202 also called "MOT_I2C" */
--	i2c-gpio-2 {
-+	i2c-gpio2 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio6 10 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio6 9 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -364,7 +364,7 @@ ldo {
- 	};
- 
- 	/* Bit-banged I2C on GPIO196 and GPIO197 also called "MPR_I2C" */
--	i2c-gpio-3 {
-+	i2c-gpio3 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio6 5 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio6 4 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -830,7 +830,7 @@ gavini_cfg1 {
- 		};
- 	};
- 	/* GPIO-based I2C bus for magnetometer and NCP6914 */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		i2c_gpio_0_default: i2c_gpio_0 {
- 			gavini_cfg1 {
- 				pins = "GPIO143_D12", "GPIO144_B13";
-@@ -839,7 +839,7 @@ gavini_cfg1 {
- 		};
- 	};
- 	/* GPIO-based I2C bus for the Immersion ISA1200 */
--	i2c-gpio-2 {
-+	i2c-gpio2 {
- 		i2c_gpio_2_default: i2c_gpio_2 {
- 			gavini_cfg1 {
- 				pins = "GPIO201_AF24", "GPIO202_AF25";
-@@ -848,7 +848,7 @@ gavini_cfg1 {
- 		};
- 	};
- 	/* GPIO-based I2C bus for the TI DPP2601 */
--	i2c-gpio-3 {
-+	i2c-gpio3 {
- 		i2c_gpio_3_default: i2c_gpio_3 {
- 			gavini_cfg1 {
- 				pins = "GPIO196_AG26", "GPIO197_AH24";
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts
-index 52a54732719e..0d5106144061 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-golden.dts
-@@ -56,7 +56,7 @@ bat_therm: thermistor {
- 		#thermal-sensor-cells = <0>;
- 	};
- 
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio2 14 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio2 13 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -82,7 +82,7 @@ touchkey@20 {
- 		};
- 	};
- 
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 24 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 23 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -554,7 +554,7 @@ golden_cfg1 {
- 		};
- 	};
- 
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		i2c_gpio_0_default: i2c_gpio_0 {
- 			golden_cfg1 {
- 				pins = "GPIO77",	/* TOUCHKEY_SCL */
-@@ -573,7 +573,7 @@ golden_cfg1 {
- 		};
- 	};
- 
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		i2c_gpio_1_default: i2c_gpio_1 {
- 			golden_cfg1 {
- 				pins = "GPIO151",	/* COMP_SCL */
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-janice.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-janice.dts
-index f0ccf370710f..50634fcbd9d6 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-janice.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-janice.dts
-@@ -240,7 +240,7 @@ led {
- 	};
- 
- 	/* Bit-banged I2C on GPIO143 and GPIO144 also called "SUBPMU I2C" */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 16 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 15 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -324,7 +324,7 @@ gp2a_shunt: current-sense-shunt {
- 	};
- 
- 	/* Bit-banged I2C on GPIO196 and GPIO197 also called "TOUCHKEY_I2C" */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio6 5 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio6 4 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -352,7 +352,7 @@ touchkey@20 {
- 	};
- 
- 	/* Bit-banged I2C on GPIO201 and GPIO202 also called "MOT_I2C" */
--	i2c-gpio-2 {
-+	i2c-gpio2 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio6 10 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio6 9 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -395,7 +395,7 @@ ldo {
- 	};
- 
- 	/* Bit-banged I2C on GPIO151 and GPIO152 also called "NFC_I2C" */
--	i2c-gpio-3 {
-+	i2c-gpio3 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 24 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 23 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -905,7 +905,7 @@ janice_cfg1 {
- 		};
- 	};
- 	/* GPIO-based I2C bus for magnetometer and NCP6914 */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		i2c_gpio_0_default: i2c_gpio_0 {
- 			janice_cfg1 {
- 				pins = "GPIO143_D12", "GPIO144_B13";
-@@ -914,7 +914,7 @@ janice_cfg1 {
- 		};
- 	};
- 	/* GPIO-based I2C bus for the Cypress touchkeys */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		i2c_gpio_1_default: i2c_gpio_1 {
- 			janice_cfg1 {
- 				pins = "GPIO196_AG26", "GPIO197_AH24";
-@@ -923,7 +923,7 @@ janice_cfg1 {
- 		};
- 	};
- 	/* GPIO-based I2C bus for the Immersion ISA1200 */
--	i2c-gpio-2 {
-+	i2c-gpio2 {
- 		i2c_gpio_2_default: i2c_gpio_2 {
- 			janice_cfg1 {
- 				pins = "GPIO201_AF24", "GPIO202_AF25";
-@@ -932,7 +932,7 @@ janice_cfg1 {
- 		};
- 	};
- 	/* GPIO-based I2C bus for the NFC */
--	i2c-gpio-3 {
-+	i2c-gpio3 {
- 		i2c_gpio_3_default: i2c_gpio_3 {
- 			janice_cfg1 {
- 				pins = "GPIO151_D17", "GPIO152_D16";
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts
-index 0d2d5bcc32d2..791910749c98 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts
-@@ -196,7 +196,7 @@ led {
- 		};
- 	};
- 
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 16 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 15 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -207,7 +207,7 @@ i2c-gpio-0 {
- 		/* TODO: this should be used by the NCP6914 Camera power management unit */
- 	};
- 
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 24 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 23 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -627,7 +627,7 @@ kyle_cfg1 {
- 		};
- 	};
- 	/* GPIO-based I2C bus for NCP6914 */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		i2c_gpio_0_default: i2c_gpio_0 {
- 			kyle_cfg1 {
- 				pins = "GPIO143_D12", "GPIO144_B13";
-@@ -636,7 +636,7 @@ kyle_cfg1 {
- 		};
- 	};
- 	/* GPIO-based I2C bus for ALPS HSCD compass */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		i2c_gpio_1_default: i2c_gpio_1 {
- 			kyle_cfg1 {
- 				pins = "GPIO151_B17", "GPIO152_D16";
-diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts
-index 335539be55fd..b89a4922a073 100644
---- a/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts
-+++ b/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts
-@@ -175,7 +175,7 @@ led {
- 		};
- 	};
- 
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 16 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 15 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -186,7 +186,7 @@ i2c-gpio-0 {
- 		/* TODO: this should be used by the NCP6914 Camera power management unit */
- 	};
- 
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		compatible = "i2c-gpio";
- 		sda-gpios = <&gpio4 24 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
- 		scl-gpios = <&gpio4 23 (GPIO_ACTIVE_HIGH|GPIO_OPEN_DRAIN)>;
-@@ -614,7 +614,7 @@ skomer_cfg1 {
- 		};
- 	};
- 	/* GPIO-based I2C bus for NCP6914 */
--	i2c-gpio-0 {
-+	i2c-gpio0 {
- 		i2c_gpio_0_default: i2c_gpio_0 {
- 			skomer_cfg1 {
- 				pins = "GPIO143_D12", "GPIO144_B13";
-@@ -623,7 +623,7 @@ skomer_cfg1 {
- 		};
- 	};
- 	/* GPIO-based I2C bus for ALPS HSCD compass */
--	i2c-gpio-1 {
-+	i2c-gpio1 {
- 		i2c_gpio_1_default: i2c_gpio_1 {
- 			skomer_cfg1 {
- 				pins = "GPIO151_B17", "GPIO152_D16";
-
+diff --git a/arch/arm64/boot/dts/synaptics/sl2611.dtsi b/arch/arm64/boot/dts/synaptics/sl2611.dtsi
+new file mode 100644
+index 000000000000..03859bae07bd
+--- /dev/null
++++ b/arch/arm64/boot/dts/synaptics/sl2611.dtsi
+@@ -0,0 +1,466 @@
++// SPDX-License-Identifier: (GPL-2.0 OR MIT)
++/*
++ * Copyright (C) 2024 Synaptics Incorporated
++ *
++ * Author: Jisheng Zhang <jszhang@kernel.org>
++ */
++
++#include <dt-bindings/clock/syna,sl2610.h>
++#include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/reset/syna,sl2610-reset.h>
++
++/ {
++	compatible = "syna,sl2611";
++	#address-cells = <2>;
++	#size-cells = <2>;
++	interrupt-parent = <&gic>;
++
++	osc: clock-osc {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++	};
++
++	cpus {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		cpu0: cpu@0 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x0>;
++			cpu-idle-states = <&cpu_sleep_0>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <128>;
++			d-cache-size = <32768>;
++			enable-method = "psci";
++			i-cache-line-size = <64>;
++			i-cache-sets = <128>;
++			i-cache-size = <32768>;
++			next-level-cache = <&l2_0>;
++
++			l2_0: l2-cache {
++				compatible = "cache";
++				cache-level = <2>;
++				cache-line-size = <64>;
++				cache-sets = <256>;
++				cache-size = <65536>;
++				cache-unified;
++				next-level-cache = <&l3>;
++			};
++		};
++
++		idle-states {
++			entry-method = "psci";
++
++			cpu_sleep_0: cpu-sleep-0 {
++				compatible = "arm,idle-state";
++				entry-latency-us = <75>;
++				exit-latency-us = <155>;
++				local-timer-stop;
++				min-residency-us = <50000>;
++				arm,psci-suspend-param = <0x0010000>;
++			};
++		};
++
++		l3: l3-cache0 {
++			compatible = "cache";
++			cache-level = <3>;
++			cache-line-size = <64>;
++			cache-sets = <256>;
++			cache-size = <262144>;
++			cache-unified;
++		};
++	};
++
++	optee {
++		compatible = "linaro,optee-tz";
++		method = "smc";
++	};
++
++	pmu {
++		compatible = "arm,cortex-a55-pmu";
++		interrupt-affinity = <&cpu0>;
++		interrupts = <GIC_SPI 77 IRQ_TYPE_LEVEL_HIGH>;
++	};
++
++	psci {
++		compatible = "arm,psci-1.0";
++		method = "smc";
++	};
++
++	soc {
++		compatible = "simple-bus";
++		ranges = <0 0 0 0xffffffff>;
++		#address-cells = <1>;
++		#size-cells = <1>;
++
++		sm-bus {
++			compatible = "simple-bus";
++			ranges;
++			#address-cells = <1>;
++			#size-cells = <1>;
++			dma-ranges = <0xa0000000 0x00000000 0x10000000>;
++
++			sm_clk: sm_pinctrl: sm_rst: sm_chip: syscon@e5025000 {
++				compatible = "syna,sl2610-mcu-syscon", "syscon";
++				reg = <0xe5025000 0x1000>;
++				#clock-cells = <1>;
++				#reset-cells = <1>;
++				clocks = <&osc>;
++			};
++
++			sm_uart0: serial@e5030000 {
++				compatible = "syna,sl2610-uart", "snps,dw-apb-uart";
++				reg = <0xe5030000 0x100>;
++				clocks = <&sm_clk CLK_SER_UART0>, <&sm_clk CLK_CFG_UART0>;
++				clock-names = "baudclk", "apb_pclk";
++				interrupts = <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
++				reg-shift = <2>;
++
++				status = "disabled";
++			};
++
++			sm_uart1: serial@e5031000 {
++				compatible = "syna,sl2610-uart", "snps,dw-apb-uart";
++				reg = <0xe5031000 0x100>;
++				clocks = <&sm_clk CLK_SER_UART1>, <&sm_clk CLK_CFG_UART1>;
++				clock-names = "baudclk", "apb_pclk";
++				interrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH>;
++				reg-shift = <2>;
++
++				status = "disabled";
++			};
++
++			sm_uart2: serial@e5032000 {
++				compatible = "syna,sl2610-uart", "snps,dw-apb-uart";
++				reg = <0xe5032000 0x100>;
++				clocks = <&sm_clk CLK_SER_UART2>, <&sm_clk CLK_CFG_UART2>;
++				clock-names = "baudclk", "apb_pclk";
++				interrupts = <GIC_SPI 132 IRQ_TYPE_LEVEL_HIGH>;
++				reg-shift = <2>;
++
++				status = "disabled";
++			};
++
++			sm_uart3: serial@e5033000 {
++				compatible = "syna,sl2610-uart", "snps,dw-apb-uart";
++				reg = <0xe5033000 0x100>;
++				clocks = <&sm_clk CLK_SER_UART3>, <&sm_clk CLK_CFG_UART3>;
++				clock-names = "baudclk", "apb_pclk";
++				interrupts = <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;
++				reg-shift = <2>;
++
++				status = "disabled";
++			};
++
++			sm_spi1: spi@e5034000 {
++				compatible = "syna,sl2610-spi", "snps,dw-apb-ssi";
++				reg = <0xe5034000 0x100>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++				clocks = <&sm_clk CLK_SER_SPIM>, <&sm_clk CLK_CFG_SPIM>;
++				clock-names = "ssi_clk", "pclk";
++				interrupts = <GIC_SPI 134 IRQ_TYPE_LEVEL_HIGH>;
++				num-cs = <4>;
++
++				status = "disabled";
++			};
++
++			sm_i2c0: i2c@e5035000 {
++				compatible = "syna,sl2610-i2c", "snps,designware-i2c";
++				reg = <0xe5035000 0x100>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++				clocks = <&sm_clk CLK_SER_I2CM0>, <&sm_clk CLK_CFG_I2CM0>;
++				clock-names = "ref", "pclk";
++				interrupts = <GIC_SPI 135 IRQ_TYPE_LEVEL_HIGH>;
++
++				status = "disabled";
++			};
++
++			sm_i2c1: i2c@e5036000 {
++				compatible = "syna,sl2610-i2c", "snps,designware-i2c";
++				reg = <0xe5036000 0x100>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++				clocks = <&sm_clk CLK_SER_I2CM1>, <&sm_clk CLK_CFG_I2CM1>;
++				clock-names = "ref", "pclk";
++				interrupts = <GIC_SPI 136 IRQ_TYPE_LEVEL_HIGH>;
++
++				status = "disabled";
++			};
++
++			sm_i3c0: i3c@e5037000 {
++				compatible = "syna,sl2610-i3c", "snps,dw-i3c-master-1.00a";
++				reg = <0xe5037000 0x1000>;
++				#address-cells = <3>;
++				#size-cells = <0>;
++				clocks = <&sm_clk CLK_SER_I3C>, <&sm_clk CLK_CFG_I3C>;
++				clock-names = "core", "apb";
++				interrupts = <GIC_SPI 129 IRQ_TYPE_LEVEL_HIGH>;
++				resets = <&sm_rst RST_SM_I3CSRST>, <&sm_rst RST_SM_I3CPRST>;
++
++				status = "disabled";
++			};
++
++			sm_gpio0: gpio@e5038000 {
++				compatible = "snps,dw-apb-gpio";
++				reg = <0xe5038000 0x400>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++				clocks = <&sm_clk CLK_CFG_GPIO>, <&sm_clk CLK_DEB_GPIO>;
++				clock-names = "bus", "db";
++
++				portc: gpio-port@0 {
++					compatible = "snps,dw-apb-gpio-port";
++					reg = <0>;
++					#gpio-cells = <2>;
++					gpio-controller;
++					ngpios = <16>;
++				};
++			};
++
++			sm_gpio1: gpio@e5039000 {
++				compatible = "snps,dw-apb-gpio";
++				reg = <0xe5039000 0x400>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++				clocks = <&sm_clk CLK_CFG_GPIO>, <&sm_clk CLK_DEB_GPIO>;
++				clock-names = "bus", "db";
++
++				portd: gpio-port@0 {
++					compatible = "snps,dw-apb-gpio-port";
++					reg = <0>;
++					#gpio-cells = <2>;
++					gpio-controller;
++					ngpios = <8>;
++				};
++			};
++
++			sm_gpio2: gpio@e503a000 {
++				compatible = "snps,dw-apb-gpio";
++				reg = <0xe503a000 0x400>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++				clocks = <&sm_clk CLK_CFG_GPIO>, <&sm_clk CLK_DEB_GPIO>;
++				clock-names = "bus", "db";
++
++				porte: gpio-port@0 {
++					compatible = "snps,dw-apb-gpio-port";
++					reg = <0>;
++					#gpio-cells = <2>;
++					gpio-controller;
++					ngpios = <8>;
++				};
++			};
++
++			sm_gpio3: gpio@e503b000 {
++				compatible = "snps,dw-apb-gpio";
++				reg = <0xe503b000 0x400>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++				clocks = <&sm_clk CLK_CFG_GPIO>, <&sm_clk CLK_DEB_GPIO>;
++				clock-names = "bus", "db";
++
++				portf: gpio-port@0 {
++					compatible = "snps,dw-apb-gpio-port";
++					reg = <0>;
++					#gpio-cells = <2>;
++					gpio-controller;
++					ngpios = <8>;
++				};
++			};
++		};
++
++		aioclk: aviogbl: syscon@f7490000 {
++			compatible = "syna,sl2610-avio-syscon", "syscon";
++			reg = <0xf7490000 0x4000>;
++			clocks = <&osc>;
++		};
++
++		clk: pinctrl: rst: chip: syscon@f7e10000 {
++			compatible = "syna,sl2610-soc-syscon", "syscon";
++			reg = <0xf7e10000 0x10000>;
++			#clock-cells = <1>;
++			#reset-cells = <1>;
++			clocks = <&osc>;
++		};
++
++		cpuclk: cpu_wrap: syscon@f7e30000 {
++			compatible = "syna,sl2610-cpu-syscon", "syscon";
++			reg = <0xf7e30000 0x4000>;
++			#clock-cells = <1>;
++			clocks = <&osc>;
++			syna,gbl-syscon = <&chip>;
++		};
++
++		gic: interrupt-controller@f7e59000 {
++			compatible = "arm,gic-400";
++			reg = <0xf7e59000 0x1000>,
++			      <0xf7e5a000 0x2000>,
++			      <0xf7e5c000 0x2000>,
++			      <0xf7e5e000 0x2000>;
++			#interrupt-cells = <3>;
++			interrupt-controller;
++			interrupts = <GIC_PPI 9 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HIGH)>;
++		};
++
++		soc_uart0: serial@f7f00000 {
++			compatible = "syna,sl2610-uart", "snps,dw-apb-uart";
++			reg = <0xf7f00000 0x100>;
++			clocks = <&clk CLK_APBUART0>;
++			interrupts = <GIC_SPI 19 IRQ_TYPE_LEVEL_HIGH>;
++			reg-shift = <2>;
++
++			status = "disabled";
++		};
++
++		soc_uart1: serial@f7f01000 {
++			compatible = "syna,sl2610-uart", "snps,dw-apb-uart";
++			reg = <0xf7f01000 0x100>;
++			clocks = <&clk CLK_APBUART1>;
++			interrupts = <GIC_SPI 20 IRQ_TYPE_LEVEL_HIGH>;
++			reg-shift = <2>;
++
++			status = "disabled";
++		};
++
++		soc_uart2: serial@f7f02000 {
++			compatible = "syna,sl2610-uart", "snps,dw-apb-uart";
++			reg = <0xf7f02000 0x100>;
++			clocks = <&clk CLK_APBUART2>;
++			interrupts = <GIC_SPI 21 IRQ_TYPE_LEVEL_HIGH>;
++			reg-shift = <2>;
++
++			status = "disabled";
++		};
++
++		soc_uart3: serial@f7f03000 {
++			compatible = "syna,sl2610-uart", "snps,dw-apb-uart";
++			reg = <0xf7f03000 0x100>;
++			clocks = <&clk CLK_APBUART3>;
++			interrupts = <GIC_SPI 22 IRQ_TYPE_LEVEL_HIGH>;
++			reg-shift = <2>;
++
++			status = "disabled";
++		};
++
++		soc_spi0: spi@f7f04000 {
++			compatible = "syna,sl2610-spi", "snps,dw-apb-ssi";
++			reg = <0xf7f04000 0x100>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			clocks = <&clk CLK_APBSPI0>;
++			interrupts = <GIC_SPI 23 IRQ_TYPE_LEVEL_HIGH>;
++			num-cs = <4>;
++
++			status = "disabled";
++		};
++
++		soc_i2c0: i2c@f7f05000 {
++			compatible = "syna,sl2610-i2c", "snps,designware-i2c";
++			reg = <0xf7f05000 0x100>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			clocks = <&clk CLK_APBI2C0>;
++			interrupts = <GIC_SPI 24 IRQ_TYPE_LEVEL_HIGH>;
++
++			status = "disabled";
++		};
++
++		soc_i2c1: i2c@f7f06000 {
++			compatible = "syna,sl2610-i2c", "snps,designware-i2c";
++			reg = <0xf7f06000 0x100>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			clocks = <&clk CLK_APBI2C1>;
++			interrupts = <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH>;
++
++			status = "disabled";
++		};
++
++		soc_gpio0: gpio@f7f07000 {
++			compatible = "snps,dw-apb-gpio";
++			reg = <0xf7f07000 0x400>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			clocks = <&clk CLK_APBGPIO>;
++			clock-names = "bus";
++
++			porta: gpio-port@0 {
++				compatible = "snps,dw-apb-gpio-port";
++				reg = <0>;
++				#gpio-cells = <2>;
++				#interrupt-cells = <2>;
++				gpio-controller;
++				interrupt-controller;
++				interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
++				ngpios = <32>;
++			};
++		};
++
++		soc_spi1: spi@f7f0b000 {
++			compatible = "syna,sl2610-spi", "snps,dw-apb-ssi";
++			reg = <0xf7f0b000 0x100>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			clocks = <&clk CLK_APBSPI1>;
++			interrupts = <GIC_SPI 199 IRQ_TYPE_LEVEL_HIGH>;
++			num-cs = <4>;
++
++			status = "disabled";
++		};
++
++		soc_spi2: spi@f7f0c000 {
++			compatible = "syna,sl2610-spi", "snps,dw-apb-ssi";
++			reg = <0xf7f0c000 0x100>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			clocks = <&clk CLK_APBSPI2>;
++			interrupts = <GIC_SPI 200 IRQ_TYPE_LEVEL_HIGH>;
++			num-cs = <4>;
++
++			status = "disabled";
++		};
++
++		soc_spi3: spi@f7f0d000 {
++			compatible = "syna,sl2610-spi", "snps,dw-apb-ssi";
++			reg = <0xf7f0d000 0x100>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			clocks = <&clk CLK_APBSPI3>;
++			interrupts = <GIC_SPI 201 IRQ_TYPE_LEVEL_HIGH>;
++			num-cs = <4>;
++
++			status = "disabled";
++		};
++
++		soc_gpio1: gpio@f7f0e000 {
++			compatible = "snps,dw-apb-gpio";
++			reg = <0xf7f0e000 0x400>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			clocks = <&clk CLK_APBGPIO>;
++			clock-names = "bus";
++
++			portb: gpio-port@0 {
++				compatible = "snps,dw-apb-gpio-port";
++				reg = <0>;
++				#gpio-cells = <2>;
++				#interrupt-cells = <2>;
++				gpio-controller;
++				interrupt-controller;
++				interrupts = <GIC_SPI 206 IRQ_TYPE_LEVEL_HIGH>;
++				ngpios = <32>;
++			};
++		};
++	};
++
++	timer {
++		compatible = "arm,armv8-timer";
++		interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
++			     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
++			     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
++			     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>;
++	};
++};
+diff --git a/arch/arm64/boot/dts/synaptics/sl2613.dtsi b/arch/arm64/boot/dts/synaptics/sl2613.dtsi
+new file mode 100644
+index 000000000000..379809901677
+--- /dev/null
++++ b/arch/arm64/boot/dts/synaptics/sl2613.dtsi
+@@ -0,0 +1,12 @@
++// SPDX-License-Identifier: (GPL-2.0 OR MIT)
++/*
++ * Copyright (C) 2025 Synaptics Incorporated
++ *
++ * Author: Jisheng Zhang <jszhang@kernel.org>
++ */
++
++#include "sl2611.dtsi"
++
++/ {
++	compatible = "syna,sl2613";
++};
+diff --git a/arch/arm64/boot/dts/synaptics/sl2615.dtsi b/arch/arm64/boot/dts/synaptics/sl2615.dtsi
+new file mode 100644
+index 000000000000..ee34bacfdeb1
+--- /dev/null
++++ b/arch/arm64/boot/dts/synaptics/sl2615.dtsi
+@@ -0,0 +1,46 @@
++// SPDX-License-Identifier: (GPL-2.0 OR MIT)
++/*
++ * Copyright (C) 2025 Synaptics Incorporated
++ *
++ * Author: Jisheng Zhang <jszhang@kernel.org>
++ */
++
++#include "sl2613.dtsi"
++
++/ {
++	compatible = "syna,sl2615";
++
++	cpus {
++		cpu1: cpu@100 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x100>;
++			cpu-idle-states = <&cpu_sleep_0>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <128>;
++			d-cache-size = <32768>;
++			enable-method = "psci";
++			i-cache-line-size = <64>;
++			i-cache-sets = <128>;
++			i-cache-size = <32768>;
++			next-level-cache = <&l2_1>;
++
++			l2_1: l2-cache {
++				compatible = "cache";
++				cache-level = <2>;
++				cache-line-size = <64>;
++				cache-sets = <256>;
++				cache-size = <65536>;
++				cache-unified;
++				next-level-cache = <&l3>;
++			};
++		};
++	};
++
++	pmu {
++		interrupt-affinity = <&cpu0>,
++				     <&cpu1>;
++		interrupts = <GIC_SPI 77 IRQ_TYPE_LEVEL_HIGH>,
++			     <GIC_SPI 78 IRQ_TYPE_LEVEL_HIGH>;
++	};
++};
+diff --git a/arch/arm64/boot/dts/synaptics/sl2617.dtsi b/arch/arm64/boot/dts/synaptics/sl2617.dtsi
+new file mode 100644
+index 000000000000..17f8ea9f2a44
+--- /dev/null
++++ b/arch/arm64/boot/dts/synaptics/sl2617.dtsi
+@@ -0,0 +1,46 @@
++// SPDX-License-Identifier: (GPL-2.0 OR MIT)
++/*
++ * Copyright (C) 2025 Synaptics Incorporated
++ *
++ * Author: Jisheng Zhang <jszhang@kernel.org>
++ */
++
++#include "sl2613.dtsi"
++
++/ {
++	compatible = "syna,sl2617";
++
++	cpus {
++		cpu1: cpu@100 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x100>;
++			cpu-idle-states = <&cpu_sleep_0>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <128>;
++			d-cache-size = <32768>;
++			enable-method = "psci";
++			i-cache-line-size = <64>;
++			i-cache-sets = <128>;
++			i-cache-size = <32768>;
++			next-level-cache = <&l2_1>;
++
++			l2_1: l2-cache {
++				compatible = "cache";
++				cache-level = <2>;
++				cache-line-size = <64>;
++				cache-sets = <256>;
++				cache-size = <65536>;
++				cache-unified;
++				next-level-cache = <&l3>;
++			};
++		};
++	};
++
++	pmu {
++		interrupt-affinity = <&cpu0>,
++				     <&cpu1>;
++		interrupts = <GIC_SPI 77 IRQ_TYPE_LEVEL_HIGH>,
++			     <GIC_SPI 78 IRQ_TYPE_LEVEL_HIGH>;
++	};
++};
+diff --git a/arch/arm64/boot/dts/synaptics/sl2619.dtsi b/arch/arm64/boot/dts/synaptics/sl2619.dtsi
+new file mode 100644
+index 000000000000..6539c5a3dce0
+--- /dev/null
++++ b/arch/arm64/boot/dts/synaptics/sl2619.dtsi
+@@ -0,0 +1,44 @@
++// SPDX-License-Identifier: (GPL-2.0 OR MIT)
++/*
++ * Copyright (C) 2025 Synaptics Incorporated
++ *
++ * Author: Jisheng Zhang <jszhang@kernel.org>
++ */
++
++#include "sl2613.dtsi"
++
++/ {
++	cpus {
++		cpu1: cpu@100 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a55";
++			reg = <0x100>;
++			cpu-idle-states = <&cpu_sleep_0>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <128>;
++			d-cache-size = <32768>;
++			enable-method = "psci";
++			i-cache-line-size = <64>;
++			i-cache-sets = <128>;
++			i-cache-size = <32768>;
++			next-level-cache = <&l2_1>;
++
++			l2_1: l2-cache {
++				compatible = "cache";
++				cache-level = <2>;
++				cache-line-size = <64>;
++				cache-sets = <256>;
++				cache-size = <65536>;
++				cache-unified;
++				next-level-cache = <&l3>;
++			};
++		};
++	};
++
++	pmu {
++		interrupt-affinity = <&cpu0>,
++				     <&cpu1>;
++		interrupts = <GIC_SPI 77 IRQ_TYPE_LEVEL_HIGH>,
++			     <GIC_SPI 78 IRQ_TYPE_LEVEL_HIGH>;
++	};
++};
 -- 
-2.56.1
+2.55.0
 
