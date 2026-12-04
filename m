@@ -1,112 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365367;
-	b=Pzw+zhfD5/V27NuYrPx5hR3bIlk5FxSi+dBuyVeyF1zExi16y3PnzXGxq4eJiissdyZo
-	 LU6XXSfrBdq728i9NjXFgz/2yLK4ObfAahEIha/lRrwgb+2wEfNvjOZ61iHCOjcvdIJaR
-	 xcVu9czTCUPa02W4TYk25AnJWWr8fkmJ7R+PCG2CusWqWiDMk19xsVEU5nJHKc/NrxYDS
-	 g5C6cEbp9EhI5HdATxwTfK6zVmwYNHCIiWEYrQgvGHk0mAr1GIT7Cs7ov3+3eJdKVvnC9
-	 wob79ewefqDylVpgA4KjCowccKb9cL7jv2Fxo1gK9uZgyDJpiWCKJogeA7waqvfcaxQ==
+	t=1796365462;
+	b=Nj+ALh0ojDCFAC+TU2gtjgkm9hxhgFs9nXgTqy97av6fZLeYwyOo9G/rsE2LdNlYSEV9
+	 3DavpO+8xO8GrxpbMxJSpQzCPoMj9oUWAt22z1bgciQwbAEJxk0R+OX2Ttz3BnwvHkcCr
+	 xGUBrVWqH39FAP2Q+enWmIH90bLipGL0EKQaxW38jYaEVIzns0dEM+YbzOX6fpRPiU/h8
+	 VKqJzG8HZUV6mIS8+plWbZNtEfjtoqlxWhQOlx0iNXwvyum0yzdbiDM0rcCZULfpBI8rx
+	 jsqnXv6zXmPsYNCxS2bdyBEMZ75MjVWwtx9QXm37IYn+f/4yDA2IqYwTttpu5ulWnHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365367;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=dz0nFI/DDKpr7x3qdays6fLpfPL+47hbBYXZVqat88g=;
-	b=3rBDLbWqwupYRYzqfgkbxUO3LvO1Ba+jqk6KtA+NoHOIA8Tgz4yO9pYl5WFI8frWjxMI
-	 rwUgiNGLJ+YVYO6VRQYPeeIPrMK5dhco3Q0urAkMlsPMxctNx+u+Bk6o4xvttWV71j/74
-	 d2gpPI1AM2WGnhcNM9FvXnDGUMSKZBjOZmh4234I+buJ7BxuUU1COdpxdbiRydwTOGfoW
-	 vPEavx8yCLBmnwPBD/HHzcRYLFlLfyRJSojYs4wh0ne74OZuYCmMZQwJ+AstqJ7HvznG9
-	 uINV+i4QHB6DBpFdu+jij+LSQFsr/4y0pat/9uB08xqGS/yUoapR7aQIsHnUACBcQmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365462;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=TJREbYYNLz59JlaSUKz+q694pC558uUbKU2EqOF3ey0=;
+	b=wklJcu9edTBDdxrw5kboBjlCHmNb1CyYKUGpH/DSG01qnznjWA9TgWxBHE50iG2rtHY1
+	 3q77gD4vM5CRyeUr8mzJryvZz9hkJc84zCyaNTw/V8KblB72aNR0Zgx/fby5CHRTJRPqH
+	 jzgVyrjBSRtUStDMtJY+BSR6I5Z3vGD09dMXREtjEpDRqnQqDRUWqdahxXZ6oW+ouGUAc
+	 gb88p/h0tu+xDfHs5bgodAYG61t4H5Q8nt9eo+GNlvceMr1v64nsFug2nitrrSqGI70to
+	 VMDTnXZ6IK4HaTAEfFFgQYsTeLycRUq1Ed6Yv8jXRCWL6O0X1KyGanxOCEDc0MSIMVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oDLyAZMq;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZjwJAzfM;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTQ4mRpO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 128E6606A68A
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:22:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 128E6606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DAC0606A335
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:24:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oDLyAZMq;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZjwJAzfM
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45GxFc1685918
-	for <devicetree@vger.kernel.org>; Fri, 4 Dec 2026 06:22:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	dz0nFI/DDKpr7x3qdays6fLpfPL+47hbBYXZVqat88g=; b=oDLyAZMqWOk3qjCb
-	wPMM8vZVW/PlHAL6sB2t/8C0h+B8A156L2GzGBQBn5J29UF4kNgKJtKXIN5jPYiJ
-	t/1ILd9DCuFrpnv1+o+58rXAE95sMO58d0Kwe+SKuQmENkIjV45DtB/3CkNojHh9
-	V8iAUG2roiAi1q1EP9hfiOS2BHw4lf8Y4BubADDZIxcpv8zxPsFtqVzuKViZcFnx
-	366wF2hSp9eKD4LRvpNNaweEcpnhpQtjVGkYYAh+/qboktGwlaNRszvrhLf3VgI0
-	M5yGg34t/4yUgDsquE52LsLydvTluO4Vv1beMC+RS3txTow5WGKVkzgP86222Dqr
-	riElmg==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7xr6hb-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 06:22:45 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8a05a4396d2so450638b3a.0
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 22:22:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796365365; x=1796970165; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dz0nFI/DDKpr7x3qdays6fLpfPL+47hbBYXZVqat88g=;
-        b=ZjwJAzfM23iCJGz3vmpcSP4UJ8Yid5aIP8CYGjtc4LMZB+eFHzUl5HG1OF6bwOcUZ2
-         wa6eBKF+Ym+yN+MxLJyd6execZQ8buDDPH725sJFWJEhiZREhd8Iz+lB4Uc31C64lxYR
-         5bNFXqZSDc3mnptBBWN3IvwEGQWxmiLaZXkalD9gvpT9XPqIMKx+gWZRA/QVv08KAPro
-         AVK7f/StiziwWIxUOYHn4ZW1WjN+USCc6orSlJHjtUILUP+9X4tRiZWKpRBcQGQmSXYd
-         nsgBXJq3wopv8bzylpR5Z89mgRdYZf0JEiMLU32hnSjkCJISQCY02j/1nnVzOzMbT1dh
-         5tlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796365365; x=1796970165;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dz0nFI/DDKpr7x3qdays6fLpfPL+47hbBYXZVqat88g=;
-        b=bOb834yGph/M4IffVrRrzqh0mc4xUrz1f30ZIzSdYeP1PiunBndPFgMBOKx3lPM3rh
-         c33N4oDHICefjbq9Sqe0bAXum++vKkn54QI9+pYDc+m1y3/Oc6PUkD3c6mqSU/Goai1c
-         1nh2wJGbk6W1SIE4LNdudXXCYtkRM6cE8SFVOTtaGQafmWZyfiuU6C7jFK4Ms2bQ0MhV
-         N3oodHCC/Tx3Y73H6yHWMVvY6aJjBV7Q1pCGZM8ueUw+1qJdp8nXIa96sQAyppjd5cbH
-         Ts4N+1zrXu/KoQVTXx6jnMjy6OisrJoldSqpm1poq7xv4mfhhUkI3XAqBu9YGomIw8/b
-         0liw==
-X-Gm-Message-State: APuU4Z/Ie2PauTptmICawzyay2Qy26wUjIfAknQuqYnpI1JeQkZfbK24
-	xcomF0dk7/VRLNV7coK2zvxY/1yjWv5igSdngC+ZuBY1WjTfNii+manaWsjmowucPls6lS6tpSt
-	qQ+Pyx6bS8m6HkaSxfmPTznWKnR2lYa6qqXE5PKMTl8BCqR70sL9SZGjf7rTnyoda
-X-Gm-Gg: AZFdTZdG7DwlkvJm1z3UeLCjsmWk9+d89zGb+Rmp/Y/RHt2PPeTW80DiJhVQ9Wx0fPB
-	1aYp+OE5qwR003z9UKvtS75FeX7ivlqpDmnKw3+bvgpEBc3nGeHgrG2h2Gm4p0d6eBPyEXJWKYQ
-	X5F3dNDOTBNU6fT/UESN9rW3yTGCpEo/BCFxjx2l3NlSC8epNe2mwPQTGcXb3/OXHju0iXX/62v
-	tFY5AVsVIah/UgQZJG/dZPufVMuLQpJ0eqrXDthtS+SixgaXONBzrASg3PpahsEk3ojijLnbtYU
-	m7stekAbucIIXhL9HEK7LHzLHK5OSp3x/gRlZB4fC6i2O+udy+CVLi6UOvqu1AbgrDArCviWUC8
-	7G1KQoZad58qW8ZYcg6L/sK1/94kJ+SP5lSEp9LRkiVZRCGCnXG2aXyf76i0n04yUVxP5BImNqI
-	Aywzv+wPKKuRl9MEKyKXiaP1kiKGFFJs4T
-X-Received: by 2002:a05:6a00:14d3:b0:8dc:c49f:3fc with SMTP id d2e1a72fcca58-8de2ca50777mr1038380b3a.16.1796365364670;
-        Thu, 03 Dec 2026 22:22:44 -0800 (PST)
-X-Received: by 2002:a05:6a00:14d3:b0:8dc:c49f:3fc with SMTP id d2e1a72fcca58-8de2ca50777mr1038365b3a.16.1796365364194;
-        Thu, 03 Dec 2026 22:22:44 -0800 (PST)
-Received: from alfred-sh01-lnx.ap.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1397d865sm806197b3a.56.2026.12.03.22.22.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:22:43 -0800 (PST)
-From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Date: Fri, 04 Dec 2026 14:22:29 +0800
-Subject: [PATCH v5 5/5] arm64: dts: qcom: Add eFuse nvmem cells for
- Ethernet MAC addresses
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTQ4mRpO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6151F000CE;
+	Fri,  4 Dec 2026 06:24:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796365461;
+	bh=TJREbYYNLz59JlaSUKz+q694pC558uUbKU2EqOF3ey0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kTQ4mRpOlew9t0rbPv9lgPXnK1u/cbI6DUMHS4MvziGURfiNXNdO2g7ZFNma3HYYc
+	 0QH0mMdVfQOMOxa4lE3/rQmRgDYdJ+eY+FIIUWEqeXz2qm8IYJ3NfJ9g9TBeWDEv18
+	 Wo3eoYg/wFCRgI5/fObvlwsfKD2BqvPYBMyPI/+zN7xiG9gZdGm9VQGurND8W3663x
+	 LjEnPBdYFt+MQ0ZhDfx6sPUj6dEMhaog0fCObMazR9jje4+FXawtRG5HB/uE6QHtBk
+	 1RTvloH7Ko44vBZGRvJgINbCF2rU4O1ibtvcYmfSBS56Prw8rchhvtxaETd6XGOG1I
+	 zgU17NdjNq0TQ==
+Message-ID: <sashiko-outbox-249207@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/5] clocksource/drivers/spacemit: Add K1 timer
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-spacemit-soc-timer-v5-2-c863b6ffc645@linux.spacemit.com>
+References: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com>
+ <20261204-spacemit-soc-timer-v5-2-c863b6ffc645@linux.spacemit.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 06:24:21 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,109 +60,147 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-nvmem-byte-mask-for-split-macaddr-v5-5-13c12a99383f@oss.qualcomm.com>
-References: <20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com>
-In-Reply-To: <20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com>
-To: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796365347; l=1656;
- i=hongmei.xu@oss.qualcomm.com; s=20260917; h=from:subject:message-id;
- bh=UcKk7elRif3m2TXfqhODQI7KMnMI7WOSakB0p82FT5Q=;
- b=4tj/lfwCBD11ZKPfVtjY2sKR34QsmRUUdziJRbTeVtrX99EJ8H1RbZlhASPQ6VnNMNqd331KQ
- 4CHZVKdPkDUA0WSzT6ZObVCoCZwPq19WBKnZ/9rm8x8TOqYB4auypth
-X-Developer-Key: i=hongmei.xu@oss.qualcomm.com; a=ed25519;
- pk=8J3IzbyuOOHSwLvktng8AEQIdStEQDAGNCSOlkASmk4=
-X-Authority-Analysis: v=2.4 cv=Jv1kP84C c=1 sm=1 tr=0 ts=6b125c35 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=MQD3KQrEEL3jYbjohHwA:9 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-ORIG-GUID: R2uMc7OFR1HylDm8fFkrh_svnHqK6oz6
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAyNSBTYWx0ZWRfX+HjFUBL2BQge
- TO9Hy+83YDVJF9sFlA0eX7pU7MR59VjoPfERflMaYMALDip8thwIf4VNTL2Ejz6HgIltFFxeb5N
- Stfi4eoRhCP5cln5g10A5AvEbgjcYy78uBeVuXQSa+QInBfny1dkwJVchqP1I3Z22dKlbgVl9Te
- DSY3CTiHlaXv43i2072dblKo0ZpUHlbxDGEyKFgSH6ioTli+K8rlEgEoeM9K7C6wtSl8OhRDh/g
- RV0SotZ9vLUmCK7/sr94YhkDjs89zO4MaXrys+qr7v6lLNFcg4Jxn3QgDlPxa++Xd0wPwUZ+AKl
- 2rfw1L39wwtHczTs1gJ4yVqTzcscce0BwYceKHdOA34M3Z7n0n2C49OTQ1aIzzM2RGWBLnqQnUO
- V/oH7zX0/QUCfEZmAcpHBtAMKzuAxWZl+T+0i+w2EN84rIDwqRS3MgjBUlFnULNAHQxffNq/C0s
- xue52gjUj7JuRzsMkwQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAyNSBTYWx0ZWRfX31sbtSscFKrG
- 8U0CrdxOrQb74ozFhd6HBETa8IVuFnp6bLGwfCBOEPR7U3NYk7wJjeyb4ACEfOXuaVyEEXsc7A+
- NHKFzz2iJ/huwwUZ7I11gUIyMcFsDio=
-X-Proofpoint-GUID: R2uMc7OFR1HylDm8fFkrh_svnHqK6oz6
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 spamscore=0 impostorscore=0 adultscore=0
- malwarescore=0 clxscore=1015 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040025
 
-Add a QFPROM eFuse node to expose the Ethernet MAC addresses for
-EMAC0 and EMAC1 as nvmem cells.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] clocksource/spacemit: devm-managed clkevt freed on CCU supplier
+  unbind
+- [Medium] clocksource/drivers/spacemit: missing
+  set_state_oneshot_stopped callback
+- [Medium] clocksource: redundant quiesce udelay in
+  spacemit_timer_next_event()
+- [Low] clocksource/drivers/spacemit: missing RESET_CONTROLLER Kconfig
+  dependency
+--
 
-The MAC addresses are stored in OEM_CONFIG8/9 registers starting at
-0x360d4320:
-  bytes 0-4  shared by both EMACs
-  byte  5    last octet of EMAC0 MAC address
-  byte  6    last octet of EMAC1 MAC address
+commit ad7135b3687fa52d25d983234e9577a502e58903
+Author: Troy Mitchell <troy.mitchell@linux.spacemit.com>
 
-EMAC0 reads six consecutive bytes (0-5), requiring no byte selection.
-EMAC1 shares bytes 0-4 but takes byte 6 as its last octet, skipping
-byte 5. A byte-mask of 0x5F (0b01011111) is used to select bytes
-0,1,2,3,4,6 and compact them into the six-byte output buffer.
+clocksource/drivers/spacemit: Add K1 timer support
 
-Only 8 bytes are mapped to avoid overlapping with adjacent QFPROM
-devices in the register space.
+This commit adds a platform clockevent driver for the SpacemiT K1/K3 APB
+timers, registering counter 0 and its first match comparator as a shared
+oneshot device for tick broadcast.
 
-Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/nord.dtsi | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+> diff --git a/drivers/clocksource/Kconfig b/drivers/clocksource/Kconfig
+> index da83483296d5a..e14bb40f9a314 100644
+> --- a/drivers/clocksource/Kconfig
+> +++ b/drivers/clocksource/Kconfig
+> @@ -163,6 +163,17 @@ config RZN1_TIMER
+>  	    - 2 32-bit timers
+>  	  Two timers blocks are available in RZ/N1 SoCs.
+> =20
+> +config SPACEMIT_TIMER
+> +	bool "SpacemiT K1/K3 timer"
+> +	depends on ARCH_SPACEMIT || COMPILE_TEST
+> +	depends on OF && COMMON_CLK && HAS_IOMEM
+> +	default y if ARCH_SPACEMIT
 
-diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
-index fdbe290350dd..185db2e19c39 100644
---- a/arch/arm64/boot/dts/qcom/nord.dtsi
-+++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-@@ -2116,6 +2116,26 @@ llcc: system-cache-controller@21800000 {
- 				    "llcc_broadcast_base",
- 				    "llcc_broadcast_and_base";
- 		};
-+
-+		efuse: efuse@360d4320 {
-+			compatible = "qcom,nord-qfprom", "qcom,qfprom";
-+			reg = <0x0 0x360d4320 0x0 0x8>;
-+
-+			nvmem-layout {
-+				compatible = "qcom,efuse-eth-mac";
-+				#address-cells = <1>;
-+				#size-cells = <1>;
-+
-+				eth0_mac: eth0-mac@0 {
-+					reg = <0x0 0x6>;
-+				};
-+
-+				eth1_mac: eth1-mac@0 {
-+					reg = <0x0 0x7>;
-+					byte-mask = <0x5f>;
-+				};
-+			};
-+		};
- 	};
- 
- 	arch_timer: timer {
+[Severity: Low]
+Should SPACEMIT_TIMER also depend on RESET_CONTROLLER?
 
--- 
-2.34.1
+spacemit_timer_probe() requests a mandatory reset via
+devm_reset_control_get_exclusive(), which fails with -ENOTSUPP when
+CONFIG_RESET_CONTROLLER is disabled.  Neither ARCH_SPACEMIT nor
+SPACEMIT_TIMER selects RESET_CONTROLLER, so the driver can be built in on
+ARCH_SPACEMIT and then unconditionally fail to probe.
 
+> diff --git a/drivers/clocksource/timer-spacemit.c b/drivers/clocksource/t=
+imer-spacemit.c
+> new file mode 100644
+> index 0000000000000..e0f24b133a216
+> --- /dev/null
+> +++ b/drivers/clocksource/timer-spacemit.c
+
+[ ... ]
+
+> +static int spacemit_timer_next_event(unsigned long delta,
+> +				     struct clock_event_device *evt)
+> +{
+> +	struct spacemit_timer *timer =3D to_spacemit_timer(evt);
+> +	unsigned long flags;
+> +	u32 val;
+> +	int ret;
+> +
+> +	raw_spin_lock_irqsave(&timer->lock, flags);
+> +
+> +	ret =3D spacemit_timer_quiesce(timer);
+> +	if (ret)
+> +		goto out;
+
+[Severity: Medium]
+Can spacemit_timer_next_event() skip spacemit_timer_quiesce() when the
+counter is already stopped and synchronized?
+
+spacemit_timer_stop() always runs udelay(timer->sync_us) at least once.
+When a broadcast expiry schedules a next wakeup, spacemit_timer_interrupt()
+has already quiesced the timer before event_handler() re-enters
+spacemit_timer_next_event() under tick_broadcast_lock with IRQs disabled.
+
+Since clockevents_program_event() computes delta beforehand, the redundant
+busy-wait holds tick_broadcast_lock with IRQs off and delays the wakeup by
+at least sync_us (3 us at 1 MHz, 92 us at 32.768 kHz).  Tracking whether
+the timer is already quiesced under timer->lock would avoid this.
+
+[ ... ]
+
+> +	timer->clkevt.set_next_event =3D spacemit_timer_next_event;
+> +	timer->clkevt.set_state_shutdown =3D spacemit_timer_shutdown;
+> +	timer->clkevt.set_state_oneshot =3D spacemit_timer_shutdown;
+> +	timer->clkevt.tick_resume =3D spacemit_timer_resume;
+
+[Severity: Medium]
+Should timer->clkevt.set_state_oneshot_stopped also be set to
+spacemit_timer_shutdown?
+
+When NOHZ idle cancels an event with tick_program_event(KTIME_MAX),
+__clockevents_switch_state() returns -ENOSYS when set_state_oneshot_stopped
+is NULL.  On UP systems without Sstc (where rating 200 beats the RISC-V
+timer's 100), counter 0 stays armed and fires a spurious wakeup interrupt.
+
+[ ... ]
+
+> +	ret =3D devm_request_irq(dev, irq, spacemit_timer_interrupt, IRQF_TIMER,
+> +			       dev_name(dev), timer);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to request timer interrupt\n");
+> +
+> +	clockevents_config_and_register(&timer->clkevt, rate, TMR_MIN_DELTA,
+> +					U32_MAX - 1);
+> +	return 0;
+> +}
+> +
+> +static const struct of_device_id spacemit_timer_match[] =3D {
+> +	{ .compatible =3D "spacemit,k1-timer" },
+> +	{ }
+> +};
+> +
+> +static struct platform_driver spacemit_timer_driver =3D {
+> +	.probe =3D spacemit_timer_probe,
+> +	.driver =3D {
+> +		.name =3D "spacemit-timer",
+> +		.of_match_table =3D spacemit_timer_match,
+> +		.suppress_bind_attrs =3D true,
+> +	},
+> +};
+
+[Severity: High]
+Can unbinding the CCU supplier free struct spacemit_timer and its devm
+resources while &timer->clkevt is still registered?
+
+suppress_bind_attrs only hides this driver's own sysfs unbind file, not
+forced consumer unbind in device_links_unbind_consumers().  Because
+k1_ccu_driver and k3_ccu_driver expose sysfs unbind, unbinding syscon_apbc
+runs devres_release_all() on spacemit-timer.
+
+That frees struct spacemit_timer, unmaps timer->base, disables the clocks,
+and frees the IRQ while &timer->clkevt stays live in clockevent_devices
+and tick_broadcast_device.evtdev, causing a use-after-free on the next
+broadcast event.
+
+Using non-devm allocations and resource acquisitions with explicit probe
+error cleanup avoids releasing permanent clockevent state.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-spacemit-s=
+oc-timer-v5-0-c863b6ffc645@linux.spacemit.com?part=3D2
