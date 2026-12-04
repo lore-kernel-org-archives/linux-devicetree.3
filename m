@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648132;
-	b=0CURKJJrnEAyQhtfLwiKOr68MKg2c2WaAm2TtzSW9XXFCX28TRJeK1YuNwivnYv7dgMa
-	 gywrhhgKABufN5WGSK+JQBQk4vOaljP4MZXGp/1okUDEfiq573yKXx8wvdNLJgoXMmkjY
-	 REDx8cgemE/jsg+WojoW0FZHnOqt2lJBQOxARz0/W+hZmaDeEfEtbHTTNNrpNrWjy4Kak
-	 Azzshryh3KzjRRyCWdJxmoY3+JYAf8/OmNu1Zz9F0rwvVDlS7XtWecof75SbKqE/tQsSZ
-	 HPATGNVzHAetZMYK+UBRJ2I3yIQRuchfkFM8fTNxmiivxRGmCyqp7fJlO6Lbik3Md+Q==
+	t=1796648169;
+	b=PHGIJ0zY9o7KEPeTl2clJs3/kowXKLv5yO/RXeH7aTDWN7cdJesKKrkHjGKzOPWYcGNe
+	 i9sAELwm/O6lyLLnDtLpYKHfce0w/hnzsH/2vM1APIhO7OUJiYUnoEIf0seq3lNCTFI9X
+	 3kZne1dS2LAr0gZk194PCoSetSTjtExbMHUkGOS2lnuFnoLC5ik2osnrtzCWPIyQCNIi4
+	 mIrQGO0EI4ie8ws6gN5waa+9sjhzaOXYJE3QKXQJxnduwa2dam1a6NS5H1wzG8u3AQrXh
+	 rA+dPgodP7AB+3042FNvdMKk8SbDExbVjtsftnr6bSyjlHXMj9Q/CcMTVNbuFVzV8/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648169;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0SU1QNWuWAMAHVzBH0C6DzvFmzpwgx2XBOlITJTlMdQ=;
-	b=feMAaOZp67UC1ea9/+6vSXflrUxC4fRbZ+W7Mw4j4qxVlcrhqJkEJ1eLF04wfs648413
-	 w8nXY/WirDBUN6BPlAdox7Bav/wIour2X45AdTnx61VyFpov/28FyCF6V7nvBJZYSDxAR
-	 1XDbYjcMKShfJDL5q+NT/TfgML48yfnvd5/E6eMt+EtyC27i4gXbGtYJX+PQ5sTc0ZPjV
-	 Sh3pnFhf+RMAt3t/fgWSrPHtHKbD71JWn6TfX5l4G8R62bS3qknmQ2dVw+FjpKvQYmcmr
-	 7qG81IpjGD5P44e47f+he4wS+yMHTea1Ul+GmEBXELc+2QLwcfJv+GwRsuj7NT57UQA==
+	bh=T0I+NndsflyD3lW5fbMnYnq8oT2Ljit7sjbG8ixhDqw=;
+	b=sm0/Yuxp9JBobw67HTehqn7KgXwORmGXuhheRS/4fhoPoTD7YLdFvI4kb0rpBBWwsnBa
+	 fWCiix4O/2C4IWLHd/i5ZvXYVKPLAzC7OevMIxFQbc7+IyuvZGIBLfNM4SzdL7TSI0QyD
+	 qTKnwWZEWsHzm7iMslfjGXND6L1d1GsNI6bVHQLWliNBCpeFNqPPDcFgvjUYHZ1Znw6Ta
+	 sQ+aXK+EdTLQuAVfERXgfb9LLeZJdvN3whTyni2m795F/RB5HdhzqTXeQetJ8eNvcncQ4
+	 QlFSl4F/gegGgpnDFG9t6nII4F+1NG3g1GbOln19quhfTOD+KfJuxHzrS9RDT+G46dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqeHjwgX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQBwHGw0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E5F606A31D;
-	Mon,  7 Dec 2026 12:55:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 132AC606A31D;
+	Mon,  7 Dec 2026 12:56:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqeHjwgX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDC451F00936;
-	Mon,  7 Dec 2026 12:55:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQBwHGw0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61201F00936;
+	Mon,  7 Dec 2026 12:56:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648132;
-	bh=0SU1QNWuWAMAHVzBH0C6DzvFmzpwgx2XBOlITJTlMdQ=;
+	s=k20260515; t=1796648168;
+	bh=T0I+NndsflyD3lW5fbMnYnq8oT2Ljit7sjbG8ixhDqw=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=CqeHjwgXHEuidTsB4ni8O+dd/BCqBe51A10YswqDB4lEWceNX9xUpFPBBTfFOSyUN
-	 6PZkW2SNFfbgBTt/aH7OJ7rTZayiFfP8zmFP+nFcbZ14TDhaWD83zQ20gVMf8mPFjN
-	 bJQLTyFWIJUQxnW35HE4pbN356FU+dLqGgx713oOGjp79ae9d/IcJeLYKDkKpULi0V
-	 cZtYjaFF/csqqNGYOQohDiaBajhHbBfmFMpuoeosQjkftdUx5PiowTDtTvR2IiU3El
-	 Is4nZf2EWLrpJ3+NjUWlsKBGudKWcbjx7ea9yjfTZIsQP+PXPPPayPQkT5RLDxcrem
-	 54wap2K9KWjgg==
+	b=WQBwHGw0vRbAs49J3pWB5GaI+4kCa+CmyYsIA0dGTkWaKLDnYxEdZ1sCbxEmCphvM
+	 NRtJ4XvLHgLIsvBO94W+3pJ9MF2Sk57kdBXXTDuaGIQNjkcbKmAXg6Vw8B2s1Z24ob
+	 hIzymiJd3+6up63zAV7B+49Uz9dRdR6uXW7FlJFlZb9Ax2GMckAjQP4BRN/K8YoQRW
+	 FyT+KbeM5uHpRwsChhKAnV3MM2wcGkyohwQWxQgu7SJ7Qebp2iDxLNoZVoIE+KGG0N
+	 WZMGh9D5QQ+al1CMehbdvqxfvU9Ke4kCqdfldSObHwiDCS0skHekmuUzTu2Jd6RY+M
+	 /7xknEkCb1r/w==
 From: Mark Brown <broonie@kernel.org>
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Cc: lgirdwood@gmail.com, robh@kernel.org, krzk+dt@kernel.org, 
- conor+dt@kernel.org, wangweidong.a@awinic.com, perex@perex.cz, 
- tiwai@suse.com, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261201060310.2982169-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261201060310.2982169-1-xiaqinghuan@mail.ustc.edu.cn>
-Subject: Re: [PATCH v3 0/2] ASoC: aw88461: add the Awinic AW88461 speaker
- amplifier
-Message-Id: <179640777102.164407.13557782868356909997.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:09:31 +0000
+To: Lorenzo Bianconi <lorenzo@kernel.org>, Ray Liu <ray.liu@airoha.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, John Crispin <john@phrozen.org>
+Cc: Christian Marangi <ansuelsmth@gmail.com>, devicetree@vger.kernel.org, 
+ lei.dong@airoha.com, Linqi.zhang@airoha.com, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-spi@vger.kernel.org, Rajeev.kumar@airoha.com, upstream@airoha.com, 
+ Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
+In-Reply-To: <20261204185823.3797250-1-john@phrozen.org>
+References: <20261204185823.3797250-1-john@phrozen.org>
+Subject: Re: [PATCH v2 0/2] spi: airoha: add AN7589 support
+Message-Id: <179641153876.1226717.5137700284214277053.b4-ty@b4>
+Date: Fri, 04 Dec 2026 19:12:18 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,42 +66,38 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1980; i=broonie@kernel.org;
- h=from:subject:message-id; bh=IE3uKhaq2FlMTZSTbwCWUFGvHEODuKI3ZxTzkK9YVok=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1hzo/ifnO3VZR5m919x0gc8fp76Uk5226PmB/+Yh5
- ype/OVY2FHCwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJRL5g+KZkvpW7JPLYo5z0
- km9Cdc+XFpVs2WTiELt9w7rs/EctyowMG17/nTUv0cTxYubtjX6Fay2/epawPHgVZ5Fi5R1f6hr
- FCQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1602; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=5aSb2Rg0jjec7Vn/HN/TaAEiMs1cRWVCDtHxrhcqN1g=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1jxpPvRr57/e89PL7tyqeGj1JfvhjN8/Of//ezct5
+ uscrwzOho5SFgYxLgZZMUWWuCzul/Ulr9fwHVzYBjOHlQlkCAMXpwBMJNuXkeHCRY1bHhe/bvc/
+ UVG21lH8dNy7kD3PWRLOFhuw7pzYybaUkeGv8KKO9dMq3nNeEX/0+Efs0iLHhYt/VP6Yl/q5cPd
+ JiwUMAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 01 Dec 2026 14:03:08 +0800, Qianhui Xu wrote:
-> ASoC: aw88461: add the Awinic AW88461 speaker amplifier
+On Fri, 04 Dec 2026 19:58:21 +0100, John Crispin wrote:
+> spi: airoha: add AN7589 support
 > 
-> This adds support for the Awinic AW88461, a speaker amplifier of the
-> AW88xxx family that is used as the speaker PA on Lenovo TB322FC (SM8750)
-> tablets, where two instances drive the left and right speaker.
+> The Airoha AN7589 carries the SPI-NAND controller of the EN7581. The
+> one difference is the DMA address: the AN7589 takes 36 bits, with the
+> upper 4 bits in a second register.
 > 
-> The part reports PID 0x2308 and is tuned from an ACF firmware image, so
-> the existing AW88395 device library is reused for parsing and profile
-> selection.  It differs from the other family members in two ways: it has
-> no sample-level VCALB backup register, so the startup ramp is done by the
-> driver itself, and it is always wired to a reset GPIO and always needs a
-> firmware image, which is why the new compatible makes both properties
-> mandatory in the binding.
+> Patch 1 adds the compatible, with airoha,en7581-snand as the fallback.
+> Patch 2 adds match data with the width of the DMA address, sets a 36
+> bit DMA mask on the AN7589 and writes the upper address bits there.
 > 
 > [...]
 
 Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
 Thanks!
 
-[1/2] ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant
-      https://git.kernel.org/broonie/sound/c/2f1e8c7f7cd3
-[2/2] ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver
-      https://git.kernel.org/broonie/sound/c/e316e097ee60
+[1/2] spi: dt-bindings: airoha: add AN7589
+      https://git.kernel.org/broonie/spi/c/274c076f1b41
+[2/2] spi: airoha: add support for AN7589
+      https://git.kernel.org/broonie/spi/c/87992caa3f3b
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
