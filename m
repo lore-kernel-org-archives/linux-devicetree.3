@@ -1,97 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400154;
-	b=IILmqFw9CYM+HNPY5D61meRH7Eu3fb6XjCMDmkz4laP4N4P68LhSxpud3hFVQDfWCznW
-	 vyPFDrYHDVhXmYNA4LZYl3cZ/1rp79J2+aOevRXd79nMkbOj3BOs/TK+D60avQEelKWtm
-	 ycq6FTEMhe5HYX5Bo4sE4tymRXdx6e1yaZwhMRESpeVHfTRTcNIDAVYwgKRVq9Atahdk0
-	 wiBowiJD7b/I+6Kryy+1ZJFozxN1lslxeP9212/LEHHBAewFXbRe/AexWurBCN5iAq0fO
-	 aHG1yqvt0dMJxQElGLFyyQ1vknIeagppjFzQ2BGpIAHQfF2C/PVc8Zevp5cpft/XWkw==
+	t=1796400607;
+	b=tLNLuE+Z46WhplFZcsHz8or+Og/JTQwH9L4NR1QWxF9fAWSF533uDyFktLfy1Jj81KTw
+	 AaO3WD6xpQHrZHp0DmqHKBb08tE1qtJ95+l3N1i5JHG/adaTaOtboySXM3lPnipWAqLN2
+	 TPfWiJcRGi/leFU7lHzvXbiuYCDOGXav7S5p+KwSWXCbPOx56WJkgUX1qaqXn83TtoH5o
+	 nXf30ir0iHNnT7x/vaCT3xFFrYB06pcoU0fjD/AWHPEUO6uxbERPwH9dg+TCavz8BX2mZ
+	 HZ35SDbCarY1EUBCZs5eWj7tc93R7d/gc7jwLgfn444mP8Ibk//owHuSrIbHqH2OVJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400154;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eW+3wWx0hoMPItMntEN34eSjK1MgJkFebyTUWVi3OOg=;
-	b=ZXqnTmK9TKx71mxAtqGk8PR5Rjt/cS2CmfFbKjWjbiXQsxmvJ5E7DJhn7bIteKfxH9em
-	 3otDy/HSC2q6ODWhIoAOCKUg3b4/W71SJlz8SlTnaFEempQb3UoL7hnZTqnmj9BEhDHH+
-	 L1lDgQvqLdU95wQwCxLIJSb34zsJCico3bLhQO05AFoKtHaUOxfJaOQVZG6M0L8+zsql9
-	 6/n5KbrKl3map4Y6bKPN9hRsIc/Yorxq2sXXPuF6IFhHd1IChaAgZl5CNvulm1gc1wVGv
-	 6ofqpK5P2vCPmbu4awAkSY3MvRqaWfreSTeBcOeiUxucUtmuaPFUYHekh570nU/h19Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400607;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=VMTgAhQPwaY3yvj+33LlJmV+C9tWheuVDpecqNQvVQg=;
+	b=limy+VB1iDofUcFMK55BZcSUTw4FtOEdMb5fcy7+9ToDYw9bEkHt6dUZybTLa+hIHJbl
+	 ndUmC3PuV0lEJ9+rcXeVXgWQml5H62OxXrvsWh6orQgQ/e1APelXcZ/CdqmSkX8pWgrwx
+	 Q35xTDrlvkLHOWpglWpswHzzp55bWJombbn3T8opX1ZOGxI4mFFJzBArCooKyRPypI5/s
+	 1TXx2rVhDg8ztLVw3SKLF12bUV0/BHonEGIN3YsFhPmG9blrCl2LzgR0cfGypRFdlTuuY
+	 wzZm5qK0Zwv1RaAQozFPR6m+CKYi9hVzOr9YojrKBu6Wdyqpm/IguWHkK/KM7x7QpYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kB6/yy+Y";
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKWO9J0o;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06A7606A32C
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 16:02:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B06A7606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F6F606A322;
+	Fri,  4 Dec 2026 16:10:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kB6/yy+Y
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cd6acc50b8dso707319a12.3
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 08:02:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796400153; x=1797004953; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eW+3wWx0hoMPItMntEN34eSjK1MgJkFebyTUWVi3OOg=;
-        b=kB6/yy+YXVIJvgJz85YC4vkS/07PSRZVNL9xw5qHtI0SU9nZH6LIREP3i9vHJdj7/d
-         beVNlB6blx38ISVPMidNn2LPH9IZUXChYWEbLSF4wwAbcU/5Juq2xHHa5nrvOj0f5RF+
-         QPshgXf+ojP0MHNvuaAm+i3J0KwVIwcaocBuDv/VTyDmR7dq6U9GmzGPyQ6W0aZFU0K0
-         8BP/Ictr89XIct6/jwJMxJirbbih50eRzxxxvpNBq23lNcKPx34GFnnsqGzk7JqHOTnE
-         o5aEqZvC6cNp2P6/sJPoBJmnhTv7N8ibvNDttashWWUYRSOpce0YSZCN51b8p6/KAJmR
-         4oNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796400153; x=1797004953;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eW+3wWx0hoMPItMntEN34eSjK1MgJkFebyTUWVi3OOg=;
-        b=JiQYUDxiHl8OLVxSha3uz98v635QhGjZ1qlieMcp9Mnn4VYTD6qESBFWU9f8KUAypw
-         OPr5jk7MHCWrnpMdj9iGPrdLIm3iSyTMslf1zFWXG03F961SI21SaskasTJR4eCeuU48
-         phiY4LJZrHNAY1GuAD7eJFFHZTJcx4F+TkYJBf+M52GSaJ6bbu+VhOfD+wjaxYvf+nFz
-         YmZqnZZU5AUBejaAU55Qcnuvp2Oky5S8iv1OekBTveEc4QxE8dErLmo91BmbFc3zdGNs
-         2orCGENo7MH/E7R2jhElHqQctALEQ1dvXfbNY2vlYWTxqFWgk6igpNYOONUxOXCgArAH
-         OBkg==
-X-Gm-Message-State: AB4q+uFIW0XFwTJocSBxuNi3YidfUggfqZgx4SezXdvalXa95dQd1OY7
-	CdOn/P02Td/u8DInbVdRu5MbkwHpcZGLcQK5Tsu2a9jiEgeVXHlX7Vij
-X-Gm-Gg: AZFdTZdDV27hkrqqS9+pxRQHeiA5AqQyE3SqUEONsEa96IRmV8FMOLVW8aWc4owgSPF
-	BCKEKYTacEJ7l7U0MGe0gSCoMhw4tILSJTPh0b1zdG9EzR+09ud6ncM06nyUclbs5BjzlgZY8dL
-	yVI98tgSyMkSx2rFvwL5e761s6kMzUG1Giw41lLaLd6gKZOnAxMSmv5GAdvt9hkjHRIrGqwpPwj
-	5QyFh9ZeDqqgc3i+Whe07UEUSpEUuaKxqHZV/oGwWGPuxqpsLwGDyP3AKMOA7MGt5922tOw7Vrn
-	jESn9uUS8oCEGXsD3cWlsUNv/GYCbfGZwizkV/OkBzYe53jwvg7OVv0kOFl/cyJOYOVFTPWabP3
-	FuyyN18GxaEf+SjHcnKj9bQStVYXtjU/thQ5fODesJWT1rvdDu8lxkkVaXPCZ/uTuCGioh0Pnmw
-	RJHGs5gF9s0iD3w7Sphe8JqJ86sbGE3r3ESE/bGggl/7SIc71Q60oNphb4zhkADnu1aM7cyT8aK
-	dYAwsT/01O8mNCOuX84/E8SZcHE22kIY9R2sISIN4zdXrAH1LEOq0AVN5MjdRzSdP0VFy6ayd1o
-	BV0vkErZIFhK4qkVcOK90w==
-X-Received: by 2002:a17:90b:5608:b0:3b4:12a9:2d8 with SMTP id 98e67ed59e1d1-3b5e056752emr1905985a91.2.1796400151195;
-        Fri, 04 Dec 2026 08:02:31 -0800 (PST)
-Received: from archlinux ([212.192.12.80])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d7a6b5sm9886080a91.14.2026.12.04.08.02.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:02:30 -0800 (PST)
-From: Mikhail Kalashnikov <iuncuim@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Andre Przywara <andre.przywara@arm.com>
-Subject: [PATCH v3 2/2] arm64: dts: allwinner: add Teclast P85T tablet
-Date: Sat,  5 Dec 2026 00:01:43 +0800
-Message-ID: <a0d08ce585205ad9ad87951fce292920d437a285.1796399781.git.iuncuim@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796399781.git.iuncuim@gmail.com>
-References: <cover.1796399781.git.iuncuim@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKWO9J0o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29D121F000C2;
+	Fri,  4 Dec 2026 16:10:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796400607;
+	bh=VMTgAhQPwaY3yvj+33LlJmV+C9tWheuVDpecqNQvVQg=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=TKWO9J0odsNvgkBJqu97mxdruIvaxDxN7LeBV+sUEic7R01ys5YYe5m7O9O7q0jeM
+	 y66a+CW7xyKuYzH/iQ0Wtkx2CEZVTFDBFeQQS5kJvxHpnvIlB2VWe+CCHbxdHsa3tj
+	 iEEwvvn0vcQl58YvW2B69DauoUEMcQaxvMSW0n9gqNqKj+6CP2/PPf8ltQEOPCssoy
+	 LxIDWguSMIPRGX5EWPgexGtfGRwmzKfUcRKsx+Bsup52p4PKovvKOpKHYXfgfWmJ0M
+	 eN/zRkT2isF21+aWdJKSkZipa8HWUol5RZmd2Z1Mog8FT8SELu/Td4GMQArfuugIDi
+	 JmkGico6EP+gw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB3B3808236;
+	Fri,  4 Dec 2026 16:10:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,470 +54,46 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v3 0/2] Enable bluetooth on BeagleV-Ahead
+From: patchwork-bot+bluetooth@kernel.org
+Message-Id: 
+ <179640060590.1250723.3545398333493615094.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 16:10:05 +0000
+References: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
+In-Reply-To: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
+To: Thomas Gerner <thomas.gerner@muenchen-mail.de>
+Cc: marcel@holtmann.org, luiz.dentz@gmail.com, fustini@kernel.org,
+ guoren@kernel.org, wefu@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, linux-bluetooth@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+ devicetree@vger.kernel.org
 
-The Teclast P85T is an 8-inch tablet that was announced in 2023
-based on the Allwinner A523 (sun55i) SoC.
+Hello:
 
-Hardware summary:
-  - Allwinner A523, 8x Cortex-A55 (2 clusters)
-  - 4 GiB LPDDR3 DRAM
-  - 64 GiB eMMC
-  - microSD card slot
-  - AXP717 main PMIC (battery/charger, USB-C power) and AXP323
-    companion PMIC
-  - USB-C port wired to the USB2 OTG controller (also used for charging)
-  - combined WiFi and Bluetooth module based on AIC8800 (SDIO+UART)
-  - 800x1280 MIPI-DSI panel; the tablet is known to ship with at least
-    two panels: JLT080QI26184P31_21D18 and SQ0801_Q4EI317_37A503
-  - front camera: GalaxyCore GC030A, 640x480
-  - rear camera: GalaxyCore GC02M1, 2 MP
-  - Silead GSL1680 touchscreen
-  - MiraMEMS DA280 accelerometer
-  - secure boot, but takes any key
+This series was applied to bluetooth/bluetooth-next.git (master)
+by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-This initial submission enables only what mainline supports today:
-both PMICs, battery/charger, GPU (Panfrost), eMMC, SD card,
-SDIO WiFi (can be used with out of tree driver), USB device (without
-otg function), UART0 console, UART1 Bluetooth, I2C0 touchscreen, I2C1
-accelerometer and the RTC with the external 32 kHz oscillator.
+On Mon, 30 Nov 2026 16:20:49 +0100 you wrote:
+> The single board system BeagleV-Ahead uses a Ampak AP6203BM chip for wifi
+> and bluetooth. Wifi is already enabled for this board. The bluetooth
+> module of the chip connects by UART and PCM to the TH1520 SOC. The PCM
+> interface is currently not used because of missing I2S drivers for the
+> SOC and may be added with a later patch.
+> 
+> This patch set enables bluetooth.
+> 
+> [...]
 
-Display (DE/TCON/DSI), PWM backlight, audio codec, cameras (CSI/VIN)
-and LRADC keys are deliberately left out, as those blocks don't have a
-binding yet.
+Here is the summary with links:
+  - [v3,1/2] Bluetooth: btbcm: disable read tx power for BeagleV-Ahead
+    https://git.kernel.org/bluetooth/bluetooth-next/c/878acc0cafde
+  - [v3,2/2] riscv: dts: thead: Bluetooth: Enable bt on BeagleV-Ahead
+    https://git.kernel.org/bluetooth/bluetooth-next/c/c682d192a77e
 
-The tablet uses secure boot, so it needs a signed TOC0 wrapped image to
-boot, but it has no key hash burnt into the efuses, so it accepts an
-image signed with any key. U-Boot support in progress.
-
-Later, a tablet with an Allwinner A537 processor and 3 GB of DRAM was
-released under the same name. This version is not supported by mainline.
-
-Assisted-by: OpenCode:DeepSeek-V4.1-Flash
-Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
----
- arch/arm64/boot/dts/allwinner/Makefile        |   1 +
- .../allwinner/sun55i-a523-teclast-p85t.dts    | 400 ++++++++++++++++++
- 2 files changed, 401 insertions(+)
- create mode 100644 arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
-
-diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
-index d1f768dd6..f297bf77d 100644
---- a/arch/arm64/boot/dts/allwinner/Makefile
-+++ b/arch/arm64/boot/dts/allwinner/Makefile
-@@ -64,6 +64,7 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-2024.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-h.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-plus.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-sp.dtb
-+dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a523-teclast-p85t.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a527-cubie-a5e.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-avaota-a1.dtb
-diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts b/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
-new file mode 100644
-index 000000000..ff3cf7e0f
---- /dev/null
-+++ b/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
-@@ -0,0 +1,400 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
-+/*
-+ * Copyright (C) 2026 Mikhail Kalashnikov <iuncuim@gmail.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sun55i-a523.dtsi"
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+
-+/ {
-+	model = "Teclast P85T";
-+	compatible = "teclast,p85t", "allwinner,sun55i-a523";
-+	chassis-type = "tablet";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	battery: battery {
-+		compatible = "simple-battery";
-+		constant-charge-current-max-microamp = <800000>;
-+		voltage-max-design-microvolt = <4400000>;
-+		charge-full-design-microamp-hours = <5000000>;
-+		energy-full-design-microwatt-hours = <19250000>;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	ext_osc32k: ext-osc32k-clk {
-+		#clock-cells = <0>;
-+		compatible = "fixed-clock";
-+		clock-frequency = <32768>;
-+		clock-output-names = "ext_osc32k";
-+	};
-+
-+	wifi_pwrseq: pwrseq {
-+		compatible = "mmc-pwrseq-simple";
-+		reset-gpios = <&r_pio 1 1 GPIO_ACTIVE_LOW>; /* PM1 */
-+		post-power-on-delay-ms = <200>;
-+	};
-+
-+	reg_vcc5v: vcc5v {
-+		/* board wide 5V supply from the USB-C connector */
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc-5v";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-always-on;
-+	};
-+
-+	reg_vmmc1: vmmc1 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc-wifi";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&reg_aldo3>;
-+		gpio = <&r_pio 0 7 GPIO_ACTIVE_HIGH>;	/* PL7 */
-+		enable-active-high;
-+	};
-+};
-+
-+&gpu {
-+	mali-supply = <&reg_dcdc2>;
-+	status = "okay";
-+};
-+
-+&i2c0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&i2c0_pins>;
-+	clock-frequency = <400000>;
-+	status = "okay";
-+
-+	touchscreen@40 {
-+		compatible = "silead,gsl1680";
-+		reg = <0x40>;
-+		interrupt-parent = <&pio>;
-+		interrupts = <7 9 IRQ_TYPE_EDGE_FALLING>; /* PH9 */
-+		power-gpios = <&pio 7 10 GPIO_ACTIVE_HIGH>; /* PH10 */
-+		firmware-name = "gsl1680-teclast-p85t.fw";
-+		touchscreen-size-x = <1792>;
-+		touchscreen-size-y = <1152>;
-+		touchscreen-inverted-y;
-+		touchscreen-swapped-x-y;
-+		silead,max-fingers = <5>;
-+		avdd-supply = <&reg_cldo2>;
-+	};
-+};
-+
-+&i2c0_pins {
-+	drive-strength = <10>;
-+	bias-pull-up;
-+};
-+
-+&i2c1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&i2c1_pins>;
-+	status = "okay";
-+
-+	accelerometer@26 {
-+		compatible = "miramems,da280";
-+		reg = <0x26>;
-+		interrupt-parent = <&pio>;
-+		interrupts = <7 11 IRQ_TYPE_LEVEL_LOW>; /* PH11 */
-+	};
-+};
-+
-+&i2c1_pins {
-+	drive-strength = <10>;
-+	bias-pull-up;
-+};
-+
-+&mmc0 {
-+	vmmc-supply = <&reg_cldo3>;
-+	cd-gpios = <&pio 5 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; /* PF6 */
-+	bus-width = <4>;
-+	status = "okay";
-+};
-+
-+&mmc1 {
-+	vmmc-supply = <&reg_vmmc1>;
-+	vqmmc-supply = <&reg_bldo1>;
-+	mmc-pwrseq = <&wifi_pwrseq>;
-+	bus-width = <4>;
-+	non-removable;
-+	status = "okay";
-+
-+	wifi@1 {
-+		reg = <1>;
-+		interrupt-parent = <&r_pio>;
-+		interrupts = <1 0 IRQ_TYPE_LEVEL_LOW>; /* PM0 */
-+		interrupt-names = "host-wake";
-+	};
-+};
-+
-+&mmc2 {
-+	vmmc-supply = <&reg_cldo3>;
-+	vqmmc-supply = <&reg_cldo1>;
-+	bus-width = <8>;
-+	non-removable;
-+	cap-mmc-hw-reset;
-+	mmc-ddr-1_8v;
-+	mmc-hs200-1_8v;
-+	status = "okay";
-+};
-+
-+&mmc2_pins {
-+	drive-strength = <40>;
-+};
-+
-+&pio {
-+	vcc-pb-supply = <&reg_cldo3>;
-+	vcc-pc-supply = <&reg_cldo1>;
-+	vcc-pf-supply = <&reg_cldo3>;
-+	vcc-pg-supply = <&reg_bldo1>;
-+	vcc-ph-supply = <&reg_cldo3>;
-+};
-+
-+&r_i2c0 {
-+	status = "okay";
-+
-+	axp717: pmic@34 {
-+		compatible = "x-powers,axp717";
-+		reg = <0x34>;
-+		interrupt-controller;
-+		#interrupt-cells = <1>;
-+		interrupts-extended = <&nmi_intc 0 IRQ_TYPE_LEVEL_LOW>;
-+		vin1-supply = <&reg_vcc5v>;
-+		vin2-supply = <&reg_vcc5v>;
-+		vin3-supply = <&reg_vcc5v>;
-+		vin4-supply = <&reg_vcc5v>;
-+		aldoin-supply = <&reg_vcc5v>;
-+		bldoin-supply = <&reg_vcc5v>;
-+		cldoin-supply = <&reg_vcc5v>;
-+
-+		adc {
-+			compatible = "x-powers,axp717-adc";
-+			#io-channel-cells = <1>;
-+		};
-+
-+		battery-power {
-+			compatible = "x-powers,axp717-battery-power-supply";
-+			monitored-battery = <&battery>;
-+		};
-+
-+		regulators {
-+			/* Supplies the "little" cluster (1.4 GHz cores) */
-+			reg_dcdc1: dcdc1 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <900000>;
-+				regulator-max-microvolt = <1160000>;
-+				regulator-name = "vdd-cpul";
-+			};
-+
-+			reg_dcdc2: dcdc2 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <920000>;
-+				regulator-max-microvolt = <920000>;
-+				regulator-name = "vdd-gpu-sys";
-+			};
-+
-+			reg_dcdc3: dcdc3 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1260000>;
-+				regulator-max-microvolt = <1260000>;
-+				regulator-name = "vdd-dram";
-+			};
-+
-+			reg_aldo1: aldo1 {
-+				/* camera sensor AVDD */
-+				regulator-min-microvolt = <2800000>;
-+				regulator-max-microvolt = <2800000>;
-+				regulator-name = "avdd-csi";
-+			};
-+
-+			reg_aldo2: aldo2 {
-+				/* camera sensor IOVDD */
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "iovdd-csi";
-+			};
-+
-+			reg_aldo3: aldo3 {
-+				/*
-+				 * supplies the I2C pins for this PMIC
-+				 * and the WiFi module
-+				 */
-+				regulator-always-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vcc-pl-pm";
-+			};
-+
-+			reg_aldo4: aldo4 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-pll-dxco-avcc";
-+			};
-+
-+			reg_bldo1: bldo1 {
-+				/* WiFi module 1.8V */
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-wifi-1v8";
-+			};
-+
-+			reg_bldo2: bldo2 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-dram-1v8";
-+			};
-+
-+			reg_bldo3: bldo3 {
-+				/* camera sensor DVDD/cameravdd */
-+				regulator-min-microvolt = <2800000>;
-+				regulator-max-microvolt = <2800000>;
-+				regulator-name = "vcc-csi";
-+			};
-+
-+			reg_bldo4: bldo4 {
-+				/* camera sensor DVDD */
-+				regulator-min-microvolt = <1200000>;
-+				regulator-max-microvolt = <1200000>;
-+				regulator-name = "dvdd-csi";
-+			};
-+
-+			reg_cldo1: cldo1 {
-+				/* codec CPVIN, SD/eMMC 1.8V IO */
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-codec-mmc";
-+			};
-+
-+			reg_cldo2: cldo2 {
-+				/* touch panel supply */
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vcc-ctp";
-+			};
-+
-+			reg_cldo3: cldo3 {
-+				/* SD/eMMC VMMC, codec VDD, UART0, g-sensor */
-+				regulator-always-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vcc-io-mmc";
-+			};
-+
-+			reg_cldo4: cldo4 {
-+				/* LCD panel supply */
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vcc-lcd";
-+			};
-+
-+			reg_cpusldo: cpusldo {
-+				/* supplies the management core */
-+				regulator-always-on;
-+				regulator-min-microvolt = <900000>;
-+				regulator-max-microvolt = <900000>;
-+				regulator-name = "vdd-cpus";
-+			};
-+		};
-+
-+		usb-power {
-+			compatible = "x-powers,axp717-usb-power-supply";
-+			input-current-limit-microamp = <1750000>;
-+		};
-+	};
-+
-+	axp323: pmic@36 {
-+		compatible = "x-powers,axp323";
-+		reg = <0x36>;
-+		#interrupt-cells = <1>;
-+		interrupt-controller;
-+		vin1-supply = <&reg_vcc5v>;
-+		vin2-supply = <&reg_vcc5v>;
-+		vin3-supply = <&reg_vcc5v>;
-+
-+		regulators {
-+			aldo1 {
-+				/* not connected */
-+			};
-+
-+			dldo1 {
-+				/* not connected */
-+			};
-+
-+			/* Supplies the "big" cluster (1.8 GHz cores) */
-+			reg_dcdc1_323: dcdc1 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <900000>;
-+				regulator-max-microvolt = <1160000>;
-+				regulator-name = "vdd-cpub";
-+			};
-+
-+			/* DCDC2 is polyphased with DCDC1 */
-+
-+			/* Some RISC-V management core related voltage */
-+			reg_dcdc3_323: dcdc3 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <900000>;
-+				regulator-max-microvolt = <900000>;
-+				regulator-name = "vdd-dnr";
-+			};
-+		};
-+	};
-+};
-+
-+&r_pio {
-+/*
-+ * Specifying the supply would create a circular dependency.
-+ *
-+ *	vcc-pl-supply = <&reg_aldo3>;
-+ */
-+	vcc-pm-supply = <&reg_aldo3>;
-+};
-+
-+&rtc {
-+	clocks = <&r_ccu CLK_BUS_R_RTC>, <&osc24M>,
-+		 <&r_ccu CLK_R_AHB>, <&ext_osc32k>;
-+	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
-+	assigned-clocks = <&rtc CLK_OSC32K>;
-+	assigned-clock-rates = <32768>;
-+};
-+
-+&uart0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart0_pb_pins>;
-+	status = "okay";
-+};
-+
-+&uart1 {
-+	/* Bluetooth HCI, 4-wire with RTS/CTS */
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
-+	uart-has-rtscts;
-+	status = "okay";
-+};
-+
-+&usb_otg {
-+	/*
-+	 * The USB-C port is the primary power supply; VBUS control is not
-+	 * wired in mainline (AXP717 has no drivevbus), so the port can only
-+	 * act as a USB device powered from the host side.
-+	 */
-+	dr_mode = "peripheral";
-+	status = "okay";
-+};
-+
-+&usbphy {
-+	usb0_vbus_det-gpios = <&pio 7 13 GPIO_ACTIVE_HIGH>;	/* PH13 */
-+	status = "okay";
-+};
+You are awesome, thank you!
 -- 
-2.56.1
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
