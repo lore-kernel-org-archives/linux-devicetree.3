@@ -1,63 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413369;
-	b=FAKC2oiEdEOCoLg2JbjdDyB/gv0NsimRqwJ6d/aHyZISfa7qW0ep14dhPUcB5whnkYMD
-	 1GIuKo205z6xQRC5MfQ2QA1GmvaD7/0JhjgAttEJRLxnw+oGv/GJ50kaLHjGdhkJn60ms
-	 jq+iPurnREyKfSeGxQgZ6TLb9lS8dEyt6LIwdmaOXS/MWxS1V9XUZOQO1WnE7WDNGxQel
-	 zSkT82z6YZz/ZN4ZNoWIERPhjJUVcr+xVSmiffSj7lpsuBKYkkvfZFLNpPOqBImIJcgTt
-	 FTyT64ewNjTwkhyqJMlxEziK0Tbbkk7Xongob2IboBcbZL2f7xCbh+x/EDvgmu83naA==
+	t=1796413370;
+	b=cMguc6QFKlw2txz7Zrol1Fmo+72MtgArip5uYdYW5P+dXC8YS7h7G2qxAgiP066FcMKA
+	 FgP8B4bSqxOVhqER/Yc1dK5srN7bqS7Lq+TqtcOhuEj5BlMmFW4OTjvkKM1Ze/HwdiROd
+	 Ln5PDzmaPTLCAZaizOz/bKyZpBCxIu7wvLozGIf4hl3cdnDULnY12AA3qrn+6PXYYxHYJ
+	 UleELV4HGALojsYoj0wq+o/zjleg54hKush4+EA/jxYQm9OHywkX2XayTdU7pgA1gazXU
+	 uibQLO0S6D6ZmYdB90ic/b1/jXj775ca9hxpdtaufyf4yiLOiPJxSwWGA4ftPpPrV7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413370;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=e56HXtLtr2kr8D0YF0DNGHIENvpZ76fw4JXzv9jXavY=;
-	b=h0pQXrqPILIIAvof4lsSoM3f+z9GADVcw86TTrT7FI9DCz+OE8edbHLPDpU8S/T4gwce
-	 QydaxcF48wW7xQEdknkxftCL8PGvmtHUFAw4PuumAz7xaXs6gpUclmcuyBWOuHlzBXIEZ
-	 pwM87JXPbPKyvShg4EmRnmouwEKXRrlKdFrGKw6BpdP/F/I3QO2UjL/UQV+vLS960dV0t
-	 42pXAotwci5BXV4GJqNn5Gs1X2n2m4bA5KZPXqN/1HC/CY+JMxCNOSY/B5b9yLK5etggP
-	 jpXuu93kESn7halSmjDRdCynfzulWtATGRaia9pudFbEJYNK9C1z6cZrIr2LZ2QjO0g==
+	bh=NEnwZMGIG0zoDIpOz3Q61IZt2dHROXKxKTvMrEAoTcM=;
+	b=nVpm++E0w6l5hTC040cWAtrPqFQ444REpfstQvLM2w9/qDcyAMCNJiErtXIicePeKKN5
+	 8jFRsWRQCtpvOiDpmZUPhSDjkJv4dIvrTNdDYoGnSHI4CReCUorUOWDimo/gdqv5XHUqz
+	 hud8DQo4Om/VKDX0tIT/hyM/2qwkyXMiqXS/hNgkgxmDxbrLQ+PpIP1ZVqwo/xJYPtokw
+	 LOssSlNr3oUsXugAnA+drcMsVe7GYeuPWJW0E6memqfjyqhZkcb/ssm/yqOKfDiLMRb3l
+	 3AcudiFjJ928rq1I6gvNVvb/G8PbWzjPNKvpAP6QgWzv7UiiSFe9ObM5+FdhdTqhYIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NS4yYsDu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=On10FE5X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A2960A2620;
-	Fri,  4 Dec 2026 19:42:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B2EA606A69B;
+	Fri,  4 Dec 2026 19:42:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NS4yYsDu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B9931F00A17;
-	Fri,  4 Dec 2026 19:42:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=On10FE5X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 211281F00A2C;
+	Fri,  4 Dec 2026 19:42:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413368;
-	bh=e56HXtLtr2kr8D0YF0DNGHIENvpZ76fw4JXzv9jXavY=;
+	s=k20260515; t=1796413370;
+	bh=NEnwZMGIG0zoDIpOz3Q61IZt2dHROXKxKTvMrEAoTcM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NS4yYsDuyesvM79MTLnphSRVXcuvBaZTdXSCjBGeviJX92pqRapKqrpqeTKKzp/f5
-	 /Br4A60gzf2bU/cZS9YJPfVzfNX3v9RalmtEQV/ghr+GZkcjYsHcmdd1fS2aDYtraY
-	 t94efyK/AmPpI+g9wJdHieu0LC71DavHTMaZ5nAGtx3phWs3knXfKpl+6Y7Kz7M92a
-	 YtkCFY7MCFYX6oB06HCqiEXcuGzbqfbJFT9tBjKNiBj4qPvVszoRVJuQWQm0NT5sM9
-	 UpKvIFUbC/1QbvGVcpN4hMYuNK3LosYvuFFkqC9c7AKswP2h/9xD0t8TxzYNxltB9/
-	 7bXv3K69skNaA==
+	b=On10FE5XzeXnYFYBbhIXk6icnMz+tEzsMdJpDdVjk+TmIQfiA3yfv2Xw51CbCekDp
+	 8oV4xZAjs60gc7kB/9L9X3ra79Bnp6Mxo87/Sy6KLILuvCqZQpqsoKomHtvlFji1/Z
+	 +IaIeqscmXT2yai1PDNBkKxyLqY7YOc9GksteoBCn8SlghH6UY0JVdGkIM+MCXhGw1
+	 CTxFWMvn1Hz1xm77m+HAcP5mj1l6yDjUIjVBY/DfCart/hQFlPeM3jCOBE5RiIVYTZ
+	 JUTf8duKRQHpZjaeTvFn80unyXOjsGRKu7kzBPZ5z1uqX6SkeBNquG0mCfg4a99MBa
+	 u69cBIu5BLynw==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
 	Val Packett <val@packett.cool>
-Cc: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: hamoa: add operating points for pcie4/5/6a
-Date: Fri,  4 Dec 2026 13:42:22 -0600
-Message-ID: <179641334335.1124094.12902646931144661102.b4-ty@b4>
+Subject: Re: [PATCH] arm64: dts: qcom: sm7325: Remove duplicate motorola-dubai dts
+Date: Fri,  4 Dec 2026 13:42:23 -0600
+Message-ID: <179641334361.1124094.470130527449575401.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261007182251.24119-1-val@packett.cool>
-References: <20261007182251.24119-1-val@packett.cool>
+In-Reply-To: <20261018211638.1137923-1-val@packett.cool>
+References: <20261018211638.1137923-1-val@packett.cool>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,14 +72,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 07 Oct 2026 15:22:48 -0300, Val Packett wrote:
-> Similarly to pcie3, add operating-points-v2 tables for the controllers
-> used for Wi-Fi cards, cellular modems and SSDs on X1E laptops.
+On Sun, 18 Oct 2026 18:16:21 -0300, Val Packett wrote:
+> Both v2 and v3 of the patch series landed, so the non-split dts is
+> present alongside the common dtsi + split per display panel dts.
+> Remove the redundant non-split dts.
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: hamoa: add operating points for pcie4/5/6a
-      commit: 988975e55f66bbe8164e8e399a1e61e9989d5c86
+[1/1] arm64: dts: qcom: sm7325: Remove duplicate motorola-dubai dts
+      commit: 156393a3deab21d21964d9e5db96afbb611dcb87
 
 Best regards,
 -- 
