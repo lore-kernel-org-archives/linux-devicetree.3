@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.84
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.85
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796384620;
-	b=j2OKYX+/8HkMQV2Z5/pVzzqIC1bdiyJLfDb/yjnrl0cB9ZOokCET8UUTqCot7Sg6y1WE
-	 SMmRgChbxAQmBpV9MyUOLFufHc9oR65yvtIiZiZMRIUW/C4EYYGHrcfdCWHkLE7yb4Oh0
-	 Q1+BzQUHaGs3qttg9022LkcqefmcaIk/lJ2VkBkHnQSW+o63b11Xk+qD7jrPyDP5/CILE
-	 k4fPoN52xg51UFtrUkQnJdHNkpxWmWz8tqqAeDwhpoaBGQYRaQc0w4kvlfOTSXxaTocPV
-	 maZ6iDjtgOcXJydcANUOk1zUjEPZ6PgtM5rAPKHwgAjvPadsm4cYfXTmZICegVvmUYg==
+	b=jgPdGBLVerPsGEwaIWsij7wQ5OaVoCMJ3qOq3fJXwstIj6W8u2G1H8Twbo7ZJ5/PqCIh
+	 C0HzRXSDh5B0fjkdWh6BIUYk5k3T26mCtV0z03Ye24nIIT7jQ+17ZSsmsJ+K7dNImFdSY
+	 zGXY18EyE6fr+KajTmJH1qvFIotUcvUUsZDSMrnJOJqvrvt/wN3PRyLQLBqBl4tRQ1jGy
+	 ZRDVUPviKRRfedDPiUAITZ9ELH7itdUycqhLZXIRoXZiaE0ZpvvzvNnC8AeZNeZgnmuZR
+	 BwSw2Y4zoWV/hSI20ZGrxrbMbUW2kIJ9jAiGUODMReDTaTIKiDlvXKyXOl3meHvrCIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796384620;
 	h=DMARC-Filter:Received:Received:X-MS-Exchange-Authentication-Results:
 	 Received-SPF:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:Content-Type:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
@@ -25,44 +25,43 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=gofAFjzAV3Tv/eb3NXsmK8LLgkyb44Pyvj/ZZoHk3Fk=;
-	b=49iaxPEjO7HwVFsuPOXt2Xq6q6rx2vw0URCaHqYKKvzOPxoYgVdxPXPBJjXCkaDovOEh
-	 yKvWltW9XnzYlMF+8UoC3o4kBV7jcl0BIiI3FCzI3gDZ//q6kGdhXVzS5lNeJhOdSzBKU
-	 Y7JBvHCl+yMtMMG09ijtQeMLiygu2JCTjw/xjRiZba8lxD5H0eHejeRRReZUtoNT6C/rx
-	 mc3D90eeV+CQflaMzdlO9vnX2oiGCKbR3DUGUvdAKlAf4Uq8uoqx1+EQA/AqgqCAI6FmB
-	 1AjN92RC0d5or2nSxb0wow4HYNqqzo4UELhayNRYgb5/M/XpGDwDlb+NAiW+6vGE99w==
+	bh=UauXetDOdEbYbCURkLaPfD3gb9OCshM8m4PWKQXdf5w=;
+	b=EnuCWJVWHJtu/kg2tVUOJjAmAKfTKZ/n/hg0wGnb8Awo3Iy4H+2TGn5ekGGhuV/aQ1/P
+	 ebLjcKoWCbf67sZFkLVdu8vZhAOHzLLHEut+Wh7zgIjDaZYP643YIH+ycHeJWXAPDSetT
+	 iZ8klhSpDntWf1JmORkJACQNTtYJi59ORLQBKjz6MuxCneCfuSYLdz7eZktHvZcvSfAVb
+	 BHjABnUKzYWuktY/ec7k0W7Q2UglM7pqx3eY098fboIJJ7q5bBtytUS8PBAurIDqvxGVA
+	 BPGoVaZHGUQrV4V7TNt3mQs5t7X00sgt3ml6JFE6/KaeAfujIlC9d5jVx8BKJ7EF3Tw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=cixtech.com;
 	spf=pass smtp.mailfrom=cixtech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.84
-Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022084.outbound.protection.outlook.com [52.101.126.84])
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.85
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023085.outbound.protection.outlook.com [52.101.127.85])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C1A606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07839606A332
 	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 11:43:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C1A606A330
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07839606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JC8E6asg3fc4j3ZkvGrtcKJbLYayAG/I/jItcFrmjcjHmKm2DZpdxLLv+VdEev5lJ+j5kv/brDKXelhD/+ULeL5ZIvYtHA9pSkUsDHSzXncLo/BuJNuhFKUAJdSCz5upKl3mFi7MnPenTjHtKM9og5cCkFCWm55cN8mK8cVe5UtLIAatu0Te1Hc6b39NFBfkosBbF6oBgOBdtjk6c3CZx4n5uMz4qRi74ffGU7u6vj6VNjxw/MoMWvOCmdrzafoNl1yVzOlEs1KyQj664cFZakRWCXayDX4XKLDE2s51lwovA5OKuy+AliNMkqPfaVQVJsooQuzLSo9LvibW3yoAIw==
+ b=yv+s+Oxm1aYD/ObTFceXackoWv+t8M6C42dkE+pYNvlGspfZ3C9hPEyReErotOmSa+cXfvvIXGmPQwOVfXXGE1skW2Wd3N/8CoelBi9FUiCl/Gte5T1ngymFjf61QKG2813+ox81s/PHnHHQ6j7PoLRvjb6UW3Vk2JJ/4dXlS2NxwCrQHOlL4LyFnGt2p3MRI3y4kv0/3jlJ2EHmmzMAClIq1KAqbZAx6JAHGSYyZG/B4AZV0qugOxJM4yNmIj2GBGKrdUvg3vJsNVKgDdLFtTynU2suy5j8VduAHAz/aoMVPhmuePFRF4m9HQ+RmPA18tIM2wJSWMvVlA0NHR3O8g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gofAFjzAV3Tv/eb3NXsmK8LLgkyb44Pyvj/ZZoHk3Fk=;
- b=nQPBJFR+Ixi1D9mji2Z6HJkxY19HhAW0CMUKya3lrVyVB1SmPN0kOaHm4qCeD4mv9xCJgEluKCiHat+DRPmWZzD19IaGM7h89TIKPh0b6f60WoiNH5HssEsYf1XgO18gck1kqYwHQqb1F3gHfVXOdBTkdn8djOKVO378PAHcaMcwbMD/AXAj1x3C79F7aRyw7kh/FY8U0YDIwx4ZgpWiClRy7JSawtLmH5SPX9BnCjpBvJTmGG69j52n3XET1KijGxapPnXuConInVcmQE8DOZO5GDvmleKeJ5qfgVwiJLvK+PreviwGgDkS/lbLVksNM3Lvm/YmFFZNJh41RTPq9Q==
+ bh=UauXetDOdEbYbCURkLaPfD3gb9OCshM8m4PWKQXdf5w=;
+ b=WSAaeAHwThV9Ahba/zAhVJZz2HQNyshdBYJxPRIQmQC3CESY1Y4I9W4PnKacTnD91VcKVotnWyhOrYohG5slZGAfLBGvQsK/HD1gOnTXTpNki4rAfXHIrGVev8VlvLVwuH6p/TrMaKWp+BGR3YV8hzRaceEsBv+We+k4WbrcmrMRg15hqaLanB8OLjUf8v7ny0A+LVHCI5GZ5oOjH9fwbcDamoh46OEZdv9uK9vMuHZ1CeL5iTEzexZZnlqIiwA9jxHf53GnpPm9bhzkSdDnzvb2r/yEqxC4zNcWQwVUUZdLzUwvzEpRuF8kyEiBzYApP4EXMjzfvco6Gmxma9B7qA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  222.71.101.198) smtp.rcpttodomain=bootlin.com smtp.mailfrom=cixtech.com;
  dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
  not signed); arc=none (0)
-Received: from SI6PR03CA0006.apcprd03.prod.outlook.com (2603:1096:4:285::11)
- by KUXPR06MB9273.apcprd06.prod.outlook.com (2603:1096:d10:69::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Fri, 4 Dec 2026
- 11:43:35 +0000
-Received: from OSA0EPF000000CB.apcprd02.prod.outlook.com
- (2603:1096:4:285:cafe::70) by SI6PR03CA0006.outlook.office365.com
- (2603:1096:4:285::11) with Microsoft SMTP Server (version=TLS1_3,
+Received: from SI3PR03CA0011.apcprd03.prod.outlook.com (2603:1096:4:297::6) by
+ TYZPR06MB6993.apcprd06.prod.outlook.com (2603:1096:405:45::5) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.5; Fri, 4 Dec 2026 11:43:35 +0000
+Received: from SG2PEPF000B66CD.apcprd03.prod.outlook.com
+ (2603:1096:4:297:cafe::21) by SI3PR03CA0011.outlook.office365.com
+ (2603:1096:4:297::6) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.7 via Frontend Transport; Fri, 4
  Dec 2026 11:43:35 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
@@ -72,12 +71,12 @@ Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
  222.71.101.198 as permitted sender) receiver=protection.outlook.com;
  client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
 Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- OSA0EPF000000CB.mail.protection.outlook.com (10.167.240.57) with Microsoft
+ SG2PEPF000B66CD.mail.protection.outlook.com (10.167.240.27) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 11:43:33 +0000
 Received: from localhost.localdomain (unknown [172.16.66.33])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 2241240920E2;
-	Fri,  4 Dec 2026 19:43:33 +0800 (CST)
+	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id E990A427EFC0;
+	Fri,  4 Dec 2026 19:43:32 +0800 (CST)
 From: Luo Liu <Luo.Liu@cixtech.com>
 To: maarten.lankhorst@linux.intel.com,
 	mripard@kernel.org,
@@ -96,12 +95,10 @@ Cc: dri-devel@lists.freedesktop.org,
 	luca.ceresoli@bootlin.com,
 	wuyi.shen@cixtech.com,
 	cix-kernel-upstream@cixtech.com
-Subject: [PATCH v10 3/5] drm/bridge: trilinear: add the DPTX DRM bridge
-Date: Fri,  4 Dec 2026 19:43:30 +0800
-Message-Id: <20261204114332.280808-4-Luo.Liu@cixtech.com>
+Subject: [PATCH v10 0/5] drm/bridge: trilinear: add the Sky1 DisplayPort transmitter
+Date: Fri,  4 Dec 2026 19:43:27 +0800
+Message-Id: <20261204114332.280808-1-Luo.Liu@cixtech.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261204114332.280808-1-Luo.Liu@cixtech.com>
-References: <20261204114332.280808-1-Luo.Liu@cixtech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,1076 +111,129 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSA0EPF000000CB:EE_|KUXPR06MB9273:EE_
+X-MS-TrafficTypeDiagnostic: SG2PEPF000B66CD:EE_|TYZPR06MB6993:EE_
 Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: df820d5a-37c8-4932-1786-08df51fbd3ce
+X-MS-Office365-Filtering-Correlation-Id: e691db03-df60-47e1-d0cc-08df51fbd3a2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|376014|7416014|1800799024|23010399003|42112799006|82310400026|56012099006|5023799004|261022105027099003|261021121427099003|261022075727099003|261009221227099003|261009223027099003|10067099003|261102123227099003|261026121527099003|261028144727099003|261021123027099003|261026140227099003|18092099006|22082099003|6133799003|18002099003|3023799007;
+	BCL:0;ARA:13230040|82310400026|42112799006|23010399003|36860700016|1800799024|7416014|376014|5023799004|261009223027099003|261009221227099003|261009220027099003|261009223327099003|261009221727099003|18002099003|3023799007|10067099003|56012099006|261021121427099003|261102123227099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003;
 X-Microsoft-Antispam-Message-Info:
-	e3yJbylq4qTMnoD5/W6et7Qth700DedopX+dxWun88oy0/rNLhNJMgxFXfUPhzGQsL6bMsiGVjTdbkV7mWPFAL8nBGCvC97lyGg731rnXcP/iXYBsocFzVA8ox0384ocvPdnut7mr2kkY6B7CLXqpvXkt8C4HfV6EIklwqci+G5gE8Zs5Len4Bau1ZYzvB7VgLhZU6azNHg1UHbjXTptqRJRvmM4mUDf3wfkDrVMRkFs5aNh7Abpg4AgwzcoGXiwUyU/svsLPdwYuq02/moGw/lsany5i2kikIeymPvlYdUztDm65SZyUQkyIlMXFXNFwuIAzptWOWxZAJCdX5cpMNLqIjeDSLYSz6UbOaBnj7RSWIxVI7Jcy1+Z3tUiRERWNDG4Sz3hd3I7fuWRHfbAgCmupVNvtV+xMT4QxMlCCJOgDqzKpst/kSbxENUCw1kVlgiGc0iI01iwLV0dws1Lma7wVrWMeZWhmuKbvdXyty0h/4+35hTizqzdhrBU1pZj1dg7PjHfAlC1FnDGPcH8+jzEABw6PqmP/D4p/tL6OFpE0jxn2ekZUMibMms7Tr0QrbS1rwnQ7kQUV2sUcCWnYb3mbvWYPrBx6Tyd+Mixb/xRaHdbE9HqFVkf4KIRyQdtqYSF73bB4eLMNYa59GrMk6GJRUasCsHqQAEt62k4nqHXVGnM81OJSSuHFAGZKE5vwOEYnmmE98xDgRLJt/bD4g==
+	OEz66SVXCzp15Y4McLLvciJL4tRYYx3oZJnc090L01XRfFmosZyF7l2CMCd/kNMJEexXCm7r9MGNhm5LtUxUTmbT7LdiOFsWDNYdHJevnsb07jH9Dxde5Y+v+2a55Yx+kIPtucD3ZofJyeqGP9gj7Gzy7Gm3QeU9zk/J7o8odomjEmt/KNIW8v6bZYbaICkb97lOK7G/QVtujVt9bSBZA/3K77JsvIBT/AP7Le3YdJdaNB1LarULtWq5uL/ZfpCdi47EVhHsh8fwMf/sQawK0t8tcO+rug00tJWT/1AYEsALbvKxun3FNP8GAHiygQteGHmG7b1/DjtEKkzNTh0tgKdZhwOhZPwnHpBvA+Rp9fwqyw/uxkZ8x3N7kulUq7O223SgMOtlDbBn+qY9wPWR+GV7/Oud4fCXc2k5ymef2OwBioUSe+DsJvE/hsOMPuODOpsba8e7e5pkW9vMKlEl0c6oIaLiQfn0PUX71jobbOfCms0EZfgSbs96B/vpAlLzWBKIv4aWDodcK6lPbBUVsqznRGjH5lUy4fBY+PDGrBMcgjIsqnQvYPpBa3hA9fABz5/Q6Yd6A3DMM9aepit5PyuVFOgtFTx2R4rbQkRrl4Gt0jHHI1L9abrRJcG/W+q2puHY9W14Ngg9EVpjYwCtbywDpp7059D+mdkPbm+FnGwr6bE2SBomXiGYGIaQ1JQyLS2+Cal7oHq2eHoOIYcIzQ==
 X-Forefront-Antispam-Report:
-	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(7416014)(1800799024)(23010399003)(42112799006)(82310400026)(56012099006)(5023799004)(261022105027099003)(261021121427099003)(261022075727099003)(261009221227099003)(261009223027099003)(10067099003)(261102123227099003)(261026121527099003)(261028144727099003)(261021123027099003)(261026140227099003)(18092099006)(22082099003)(6133799003)(18002099003)(3023799007);DIR:OUT;SFP:1102;
+	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(42112799006)(23010399003)(36860700016)(1800799024)(7416014)(376014)(5023799004)(261009223027099003)(261009221227099003)(261009220027099003)(261009223327099003)(261009221727099003)(18002099003)(3023799007)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	tmctNVpooMb4RejvgE0KwBNGPYXuIVq9sOas0E9dHzQ+MA8NaIpBxL3+vWmburgTy3lnp6qG30eq99PD6GJG5RAI4GGr/x9Xujg0FChZcZhQmz1JaScJVFBgd35fTvzkX5Z9bjm2bTFhevxfVggwwAa9MmRojuzeA6FV6DlyNRn9zjWpT+ARiksjVNewG/1hiqrnJo/6pol8n91Z/Rr1n/8YX9Rc6qRQ5eButnm90gSnxeGo+ZQbCcqrSYsJq9R3H9s2kArqD+3OASGKHKZalPsbHYjYbT+wMvnJ9mX3PvSuFfTbRk0oTRnNwHAoEC29Qo/4ijq8fxowdaCi63mdTiMwEdmVrZWg9YReDJXqmW7soKg0qMhv4V8p51dkw10drBTC0UV7poDmZOoIgPicaovBpI8hA6nzb2JPR7yt/OqxUo05Cp94USN7etGjantn
+	6prcbGkhrMGxE5MQLKmlFTZO2ZrONgQCOiAm46sGTw/gpw1jsvYKF51LIR2psatDEk0M3OdsihyY6auNv6S/PUsy56DN4X4H6phZr+/9/1HXUoXOcWlrPa47pFOB8CtaEsU9UzjZsFhbEK5kRkNxgK24sAkI3Jm1mTezAaaCXUwsMygJ1klqvqCTexWx9G9LO1rfHEoMZIDmCahviWxvP1zLc/8xFF5EIMXVplic4ywQ1hxinNwAD3l3sfKSgD5SgK8mTiepx1CP1C/NlUEptPX+/bH2hQW9UmrulXrVE0ntP8yT79ENoXA2zt/OW7Xi7I+FtgvWfMH0OXws/EXV54FxYolyy2uTUdpKs5Pk6QmLuztpWMVtFDLDaP22iazyF128OeeraSsOuuuhWKXx+aBQwqjFlLkmMpbrEgBaL5Cdq58IxdEuAhQ96YOVPyiV
 X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 11:43:33.9097
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 11:43:33.6645
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: df820d5a-37c8-4932-1786-08df51fbd3ce
+X-MS-Exchange-CrossTenant-Network-Message-Id: e691db03-df60-47e1-d0cc-08df51fbd3a2
 X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	OSA0EPF000000CB.apcprd02.prod.outlook.com
+	SG2PEPF000B66CD.apcprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR06MB9273
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR06MB6993
 
-Add the DRM bridge that exposes the transmitter to KMS: connector
-detection, EDID mode enumeration with a downstream timing fallback,
-validation of a mode against the sink link capabilities, and the atomic
-enable and disable paths.
+Add the Trilinear DisplayPort transmitter as a DRM bridge, with the CIX
+Sky1 platform glue behind a platform data structure.
 
-The bridge is meant to be attached with DRM_BRIDGE_ATTACH_NO_CONNECTOR;
-the connector is created by drm_bridge_connector_init() from the bridge
-operations, so the driver only implements the bridge side and never
-creates a connector of its own.
+The hardware layer, the DRM bridge and the core state machine live in
+drivers/gpu/drm/bridge/trilinear/, so other SoCs using the same
+transmitter can share them; the platform registers its own dptx_plat_data
+through include/drm/bridge/trilinear_dp.h. The transmitter drives up to
+four lanes at HBR3 and has two SST sources. MST is not implemented and
+stays disabled.
 
-A mode whose horizontal backporch has to be widened is rejected when
-the adjusted timings no longer fit the mode fields, so malformed
-timings supplied from userspace cannot wrap around and reach the
-hardware.
+The USB-C transmitters and the native DP/eDP transmitter use different
+RCSU video-adapter register offsets and bit layouts, so the binding has
+one compatible for each. The Sky1 devicetree nodes are not included in
+this posting.
 
-The bridge adds a device link to the controller on attach, so the
-transmitter resumes before the controller's resume commit and is
-suspended after the controller has stopped issuing commits. The link is
-created only if the transmitter has not been released, and is dropped
-on detach.
+Scope: DPTX hardware, bridge and bindings only. Komeda (the Sky1 display
+controller that feeds these bridges) and the board DTS are separate
+series. Nothing in this posting wires a full display stack.
 
-Signed-off-by: Luo Liu <Luo.Liu@cixtech.com>
----
- MAINTAINERS                                 |   1 +
- drivers/gpu/drm/bridge/trilinear/dptx.h     | 114 +++
- drivers/gpu/drm/bridge/trilinear/dptx_drm.c | 769 ++++++++++++++++++++
- drivers/gpu/drm/bridge/trilinear/dptx_drm.h |  17 +
- include/drm/bridge/trilinear_dp.h           |  74 ++
- 5 files changed, 975 insertions(+)
+Tested on a Radxa Orion O6 board; the USB-C DisplayPort output works
+with the connector created by drm_bridge_connector_init().
+
+Connector handling in this driver:
+
+  The bridge is meant to be attached with DRM_BRIDGE_ATTACH_NO_CONNECTOR
+  and drm_bridge_connector_init() creates the connector from the bridge
+  operations. The driver implements the bridge side only and never
+  registers a connector of its own. A bridge wired in front of the
+  connector is chained from port@1.
+
+Changes in v10:
+- port@1 is resolved at probe: a remote endpoint means a converter
+  bridge ahead of the connector, which the bridge chains and releases on
+  destroy; without one the port feeds the native DP PHY.
+- Link training gives up when HPD drops, propagates failures other than
+  -EIO, programs the PHY swing and pre-emphasis before the DPCD request,
+  and clamps the pre-emphasis so swing plus pre-emphasis stays within
+  3.5 dB.
+- The PHY is configured with the lane count being trained, and the
+  enhanced-frame flag no longer leaks into the caller's lane count.
+- The hotplug replay waits for the common PHY from the event work with a
+  bounded retry instead of polling in interrupt context, and only the
+  HPD interrupt sources are left unmasked.
+- The stream clock is divided by the pixel-per-cycle factor.
+- RGB tries 10 bpc first when BT.2020 or a deeper mode is requested, and
+  the bpc is rounded down to a supported value.
+- VSC is refused for 4:2:0 when the sink lacks support, its dynamic
+  range follows the pixel format, and BT.709/XVYCC/DCI-P3 colorspaces
+  are mapped.
+- The secondary data window is computed in 64-bit arithmetic.
+- atomic_check returns early when the CRTC is off.
+- The platform glue stores the dptx_dev in drvdata.
+
+Luo Liu (5):
+  dt-bindings: display: add CIX Sky1 DisplayPort transmitter
+  drm/bridge: trilinear: add the DPTX hardware layer
+  drm/bridge: trilinear: add the DPTX DRM bridge
+  drm/bridge: trilinear: add the DPTX core and build glue
+  drm/cix: add the Sky1 DisplayPort platform glue
+
+ .../bindings/display/cix,sky1-dp.yaml         |  133 ++
+ MAINTAINERS                                   |   11 +
+ drivers/gpu/drm/Kconfig                       |    1 +
+ drivers/gpu/drm/Makefile                      |    1 +
+ drivers/gpu/drm/bridge/Kconfig                |    2 +
+ drivers/gpu/drm/bridge/Makefile               |    1 +
+ drivers/gpu/drm/bridge/trilinear/Kconfig      |    9 +
+ drivers/gpu/drm/bridge/trilinear/Makefile     |    4 +
+ drivers/gpu/drm/bridge/trilinear/dptx.h       |  114 ++
+ drivers/gpu/drm/bridge/trilinear/dptx_core.c  | 1077 +++++++++++++
+ drivers/gpu/drm/bridge/trilinear/dptx_drm.c   |  769 +++++++++
+ drivers/gpu/drm/bridge/trilinear/dptx_drm.h   |   17 +
+ drivers/gpu/drm/bridge/trilinear/dptx_hw.c    | 1418 +++++++++++++++++
+ drivers/gpu/drm/bridge/trilinear/dptx_hw.h    |  103 ++
+ drivers/gpu/drm/cix/Kconfig                   |    3 +
+ drivers/gpu/drm/cix/Makefile                  |    3 +
+ drivers/gpu/drm/cix/dptx/Kconfig              |   15 +
+ drivers/gpu/drm/cix/dptx/Makefile             |    4 +
+ drivers/gpu/drm/cix/dptx/cix_dptx.c           |  181 +++
+ include/drm/bridge/trilinear_dp.h             |   84 +
+ 20 files changed, 3950 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/cix,sky1-dp.yaml
+ create mode 100644 drivers/gpu/drm/bridge/trilinear/Kconfig
+ create mode 100644 drivers/gpu/drm/bridge/trilinear/Makefile
  create mode 100644 drivers/gpu/drm/bridge/trilinear/dptx.h
+ create mode 100644 drivers/gpu/drm/bridge/trilinear/dptx_core.c
  create mode 100644 drivers/gpu/drm/bridge/trilinear/dptx_drm.c
  create mode 100644 drivers/gpu/drm/bridge/trilinear/dptx_drm.h
+ create mode 100644 drivers/gpu/drm/bridge/trilinear/dptx_hw.c
+ create mode 100644 drivers/gpu/drm/bridge/trilinear/dptx_hw.h
+ create mode 100644 drivers/gpu/drm/cix/Kconfig
+ create mode 100644 drivers/gpu/drm/cix/Makefile
+ create mode 100644 drivers/gpu/drm/cix/dptx/Kconfig
+ create mode 100644 drivers/gpu/drm/cix/dptx/Makefile
+ create mode 100644 drivers/gpu/drm/cix/dptx/cix_dptx.c
  create mode 100644 include/drm/bridge/trilinear_dp.h
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 01ff0666f63b..6ebb17dd18e9 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -6530,6 +6530,7 @@ L:	dri-devel@lists.freedesktop.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/display/cix,sky1-dp.yaml
- F:	drivers/gpu/drm/bridge/trilinear/
-+F:	include/drm/bridge/trilinear_dp.h
- 
- CLANG CONTEXT ANALYSIS
- M:	Marco Elver <elver@google.com>
-diff --git a/drivers/gpu/drm/bridge/trilinear/dptx.h b/drivers/gpu/drm/bridge/trilinear/dptx.h
-new file mode 100644
-index 000000000000..3e3b8aee5ac4
---- /dev/null
-+++ b/drivers/gpu/drm/bridge/trilinear/dptx.h
-@@ -0,0 +1,114 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * DisplayPort transmitter driver
-+ *
-+ * Copyright (C) 2026 Trilinear Technologies
-+ * Copyright 2026 Cix Technology Group Co., Ltd.
-+ */
-+
-+#ifndef DPTX_H
-+#define DPTX_H
-+
-+#include <linux/bits.h>
-+#include <linux/mutex.h>
-+
-+#include <drm/bridge/trilinear_dp.h>
-+#include <drm/display/drm_dp_helper.h>
-+#include <drm/drm_bridge.h>
-+#include <drm/drm_connector.h>
-+
-+#include "dptx_hw.h"
-+
-+#define DPTX_MAX_RATE(rate, lanes, bpp) ((rate) * (lanes) * 8 / (bpp))
-+
-+#define bridge_to_dp(_bridge) \
-+	container_of(_bridge, struct dptx_dev, bridge)
-+
-+#define DPTX_MAX_FREQ 600000
-+#define DP_MAX_TRAINING_LOOP 3
-+
-+enum dptx_state {
-+	DPTX_STATE_DISCONNECTED = 0,
-+	DPTX_STATE_CONFIGURED = BIT(0),
-+	DPTX_STATE_INITIALIZED = BIT(1),
-+	DPTX_STATE_READY = BIT(2),
-+	DPTX_STATE_CONNECTED = BIT(3),
-+	DPTX_STATE_ENABLED = BIT(6),
-+	DPTX_STATE_SUSPENDED = BIT(7),
-+	DPTX_STATE_SHUTDOWN = BIT(9),
-+};
-+
-+struct dptx_mode {
-+	u8 bw_code;
-+	u8 lane_cnt;
-+	int pclock;
-+	int link_rate;
-+};
-+
-+struct dptx_config {
-+	int bpp;
-+	int bpc;
-+	enum dp_pixelformat format;
-+	u32 colorspace;
-+	u8 content_type;
-+};
-+
-+struct dptx_dev;
-+struct dp_hw;
-+struct phy;
-+struct task_struct;
-+
-+struct dptx_ops {
-+	int (*detect)(struct dptx_dev *dp);
-+	enum drm_connector_status (*detect_status)(struct dptx_dev *dp);
-+	int (*prepare)(struct dptx_dev *dp);
-+	int (*unprepare)(struct dptx_dev *dp);
-+	int (*encoder_enable)(struct dptx_dev *dp, unsigned int stream_id,
-+			      int enable);
-+	int (*mode_configure)(struct dptx_dev *dp, int pclk, u8 bw, u8 bpp,
-+			      bool downshift);
-+	void (*replay_deferred_hotplug)(struct dptx_dev *dp);
-+	void (*quiesce_hpd)(struct dptx_dev *dp);
-+};
-+
-+struct dptx_dev {
-+	struct drm_bridge bridge;
-+	struct drm_bridge *next_bridge;
-+	struct device *dev;
-+	struct phy *phy;
-+	int irq;
-+	bool irq_suspended;
-+	bool hpd_stopped;
-+	bool attached;
-+	struct device *link_consumer;
-+	/* Set when the platform device is gone; the bridge may still be in use. */
-+	bool released;
-+	/* Link limits of the current sink, clamped to the controller ones. */
-+	int link_max_rate;
-+	int link_max_lanes;
-+
-+	struct delayed_work hpd_event_work;
-+	struct delayed_work hpd_irq_work;
-+	u32 phy_dp_tries;
-+	enum drm_connector_status force_hpd;
-+	/* Tasks whose detect or hpd_notify result is currently echoing back. */
-+	struct task_struct *detect_task;
-+	struct task_struct *notify_task;
-+	struct dptx_mode mode;
-+	/* Adjusted mode of the enabled stream, cached for the hotplug workers. */
-+	struct drm_display_mode adjusted_mode;
-+	enum dptx_state state;
-+	u32 pixel_per_cycle;
-+	u32 active_stream_cnt;
-+	/* Serializes the DP state against the hotplug workers. */
-+	struct mutex lock;
-+	u32 active_streams;
-+	struct dptx_config config;
-+	const struct dptx_ops *ops;
-+	struct dp_hw *hw;
-+	const struct dptx_plat_data *soc_data;
-+	bool oob_hpd;
-+	void *soc_priv;
-+};
-+
-+#endif /* DPTX_H */
-diff --git a/drivers/gpu/drm/bridge/trilinear/dptx_drm.c b/drivers/gpu/drm/bridge/trilinear/dptx_drm.c
-new file mode 100644
-index 000000000000..02be7923528f
---- /dev/null
-+++ b/drivers/gpu/drm/bridge/trilinear/dptx_drm.c
-@@ -0,0 +1,769 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * DisplayPort DRM bridge helpers
-+ *
-+ * Copyright 2026 Cix Technology Group Co., Ltd.
-+ */
-+
-+#include <linux/device.h>
-+#include <linux/kernel.h>
-+#include <linux/math64.h>
-+#include <linux/sched.h>
-+#include <linux/slab.h>
-+
-+#include <drm/drm_atomic.h>
-+#include <drm/drm_atomic_state_helper.h>
-+#include <drm/drm_bridge.h>
-+#include <drm/drm_edid.h>
-+#include <drm/drm_print.h>
-+
-+#include "dptx.h"
-+#include "dptx_drm.h"
-+
-+#define DPTX_MIN_H_BACKPORCH 12
-+#define DPTX_MIN_BPP		(6 * 3)
-+
-+struct fmt_prio_entry {
-+	int format;
-+	int bpc;
-+};
-+
-+/* SST: RGB -> YUV422 10 -> YUV422 8 -> RGB 6 -> YUV420 8 */
-+static const struct fmt_prio_entry fmt_prio[] = {
-+	{ DRM_OUTPUT_COLOR_FORMAT_RGB444, 0 },
-+	{ DRM_OUTPUT_COLOR_FORMAT_YCBCR422, 10 },
-+	{ DRM_OUTPUT_COLOR_FORMAT_YCBCR422, 8 },
-+	{ DRM_OUTPUT_COLOR_FORMAT_RGB444, 6 },
-+	{ DRM_OUTPUT_COLOR_FORMAT_YCBCR420, 8 },
-+};
-+
-+static const u8 dp_common_link_bw[] = {
-+	DP_LINK_BW_1_62,
-+	DP_LINK_BW_2_7,
-+	DP_LINK_BW_5_4,
-+	DP_LINK_BW_8_1,
-+};
-+
-+static enum drm_connector_status dptx_bridge_detect(struct drm_bridge *bridge,
-+						    struct drm_connector *connector)
-+{
-+	struct dptx_dev *dp = bridge_to_dp(bridge);
-+	enum drm_connector_status status;
-+
-+	status = dp->ops->detect_status(dp);
-+	WRITE_ONCE(dp->detect_task, current);
-+
-+	return status;
-+}
-+
-+static void dptx_hpd_notify(struct dptx_dev *dp,
-+			    enum drm_connector_status hpd_state)
-+{
-+	if (READ_ONCE(dp->detect_task) == current) {
-+		WRITE_ONCE(dp->detect_task, NULL);
-+		return;
-+	}
-+
-+	if (READ_ONCE(dp->notify_task) == current) {
-+		WRITE_ONCE(dp->notify_task, NULL);
-+		return;
-+	}
-+
-+	if (!dp->oob_hpd)
-+		return;
-+
-+	guard(mutex)(&dp->lock);
-+
-+	if (dp->hpd_stopped ||
-+	    hpd_state == connector_status_unknown)
-+		return;
-+
-+	dp->force_hpd = hpd_state;
-+
-+	if (!(dp->state & DPTX_STATE_SUSPENDED)) {
-+		queue_delayed_work(system_freezable_wq, &dp->hpd_event_work, 0);
-+		if (hpd_state == connector_status_connected)
-+			queue_delayed_work(system_freezable_wq,
-+					   &dp->hpd_irq_work,
-+					   msecs_to_jiffies(20));
-+	}
-+}
-+
-+static void dptx_bridge_hpd_notify(struct drm_bridge *bridge,
-+				   struct drm_connector *connector,
-+				   enum drm_connector_status status)
-+{
-+	dptx_hpd_notify(bridge_to_dp(bridge), status);
-+}
-+
-+static int dptx_bridge_get_modes(struct drm_bridge *bridge,
-+				 struct drm_connector *connector)
-+{
-+	struct dptx_dev *dp = bridge_to_dp(bridge);
-+	const struct drm_edid *edid;
-+	struct drm_display_mode *mode;
-+	int ret;
-+
-+	scoped_guard(mutex, &dp->lock) {
-+		if (dp->released ||
-+		    (dp->state & DPTX_STATE_SUSPENDED) ||
-+		    !(dp->state & DPTX_STATE_INITIALIZED) ||
-+		    !(dp->state & DPTX_STATE_CONNECTED))
-+			return 0;
-+
-+		edid = drm_edid_read(connector);
-+	}
-+
-+	if (edid) {
-+		drm_edid_connector_update(connector, edid);
-+		ret = drm_edid_connector_add_modes(connector);
-+		drm_edid_free(edid);
-+
-+		return ret;
-+	}
-+
-+	drm_edid_connector_update(connector, NULL);
-+
-+	scoped_guard(mutex, &dp->lock) {
-+		if (dp->released || !(dp->state & DPTX_STATE_CONNECTED))
-+			return 0;
-+
-+		mode = drm_dp_downstream_mode(connector->dev, dp->hw->dpcd,
-+					      dp->hw->downstream_ports);
-+	}
-+	if (!mode)
-+		return 0;
-+
-+	drm_mode_probed_add(connector, mode);
-+
-+	return 1;
-+}
-+
-+static u32 dptx_pick_ppc(const struct drm_display_mode *mode,
-+			 enum dp_pixelformat format)
-+{
-+	if (mode->clock > DPTX_MAX_FREQ &&
-+	    mode->clock < DPTX_MAX_FREQ * 2 &&
-+	    format != DP_PIXELFORMAT_YUV420)
-+		return 2;
-+
-+	return 1;
-+}
-+
-+static bool dptx_adjust_mode(const struct drm_display_mode *mode,
-+			     struct drm_display_mode *adjusted_mode)
-+{
-+	u64 clock;
-+	u32 htotal;
-+	int diff = mode->htotal - mode->hsync_end;
-+
-+	if (diff < DPTX_MIN_H_BACKPORCH) {
-+		htotal = mode->htotal + DPTX_MIN_H_BACKPORCH - diff;
-+		if (htotal > U16_MAX)
-+			return false;
-+
-+		clock = div_u64(mul_u32_u32(mode->clock, htotal),
-+				mode->htotal);
-+		if (clock > INT_MAX)
-+			return false;
-+
-+		adjusted_mode->htotal = htotal;
-+		adjusted_mode->clock = clock;
-+	}
-+
-+	adjusted_mode->flags &= ~(DRM_MODE_FLAG_PVSYNC | DRM_MODE_FLAG_NVSYNC);
-+	if (mode->flags & DRM_MODE_FLAG_PVSYNC)
-+		adjusted_mode->flags |= DRM_MODE_FLAG_NVSYNC;
-+	else
-+		adjusted_mode->flags |= DRM_MODE_FLAG_PVSYNC;
-+
-+	adjusted_mode->flags &= ~(DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_NHSYNC);
-+	if (mode->flags & DRM_MODE_FLAG_PHSYNC)
-+		adjusted_mode->flags |= DRM_MODE_FLAG_NHSYNC;
-+	else
-+		adjusted_mode->flags |= DRM_MODE_FLAG_PHSYNC;
-+
-+	return true;
-+}
-+
-+static enum drm_mode_status
-+dptx_bridge_mode_valid(struct drm_bridge *bridge,
-+		       const struct drm_display_info *info,
-+		       const struct drm_display_mode *mode)
-+{
-+	struct dptx_dev *dp = bridge_to_dp(bridge);
-+	struct drm_display_mode adjusted;
-+	int max_lanes;
-+	int max_rate;
-+	u32 pixel_per_cycle;
-+	int bpc = info->bpc ? info->bpc : 8;
-+	int minbpp = DPTX_MIN_BPP;
-+	bool vsc_supported;
-+	bool can_420;
-+
-+	adjusted = *mode;
-+	if (!dptx_adjust_mode(mode, &adjusted))
-+		return MODE_H_ILLEGAL;
-+
-+	scoped_guard(mutex, &dp->lock) {
-+		max_lanes = dp->link_max_lanes;
-+		max_rate = dp->link_max_rate;
-+		vsc_supported = dp->hw->ops->vsc_supported(dp->hw);
-+	}
-+
-+	pixel_per_cycle = dptx_pick_ppc(&adjusted, DP_PIXELFORMAT_RGB);
-+
-+	can_420 = drm_mode_is_420(info, mode) && bridge->ycbcr_420_allowed &&
-+		  vsc_supported;
-+
-+	if (drm_mode_is_420_only(info, mode)) {
-+		if (!can_420 || bpc < 8)
-+			return MODE_NO_420;
-+
-+		minbpp = 8 * 3 / 2;
-+		pixel_per_cycle = 1;
-+	} else if (bpc >= 8 && can_420 && adjusted.clock <= DPTX_MAX_FREQ) {
-+		minbpp = 8 * 3 / 2;
-+	} else if (bpc >= 8 &&
-+		   info->color_formats &
-+		   BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR422)) {
-+		minbpp = 8 * 2;
-+	}
-+
-+	if (pixel_per_cycle == 1 && adjusted.clock > DPTX_MAX_FREQ) {
-+		drm_mode_debug_printmodeline(mode);
-+		return MODE_CLOCK_HIGH;
-+	}
-+
-+	if (adjusted.clock > DPTX_MAX_RATE(max_rate, max_lanes, minbpp)) {
-+		drm_mode_debug_printmodeline(mode);
-+		return MODE_CLOCK_HIGH;
-+	}
-+
-+	return MODE_OK;
-+}
-+
-+static bool dptx_bt2020_colorspace(const struct drm_connector_state *state)
-+{
-+	return state->colorspace >= DRM_MODE_COLORIMETRY_BT2020_CYCC &&
-+	       state->colorspace <= DRM_MODE_COLORIMETRY_BT2020_YCC;
-+}
-+
-+static int dptx_cal_bpc(struct drm_connector_state *connector_state,
-+			int format, int bpc)
-+{
-+	int max_bpc = connector_state->max_bpc;
-+
-+	if (dptx_bt2020_colorspace(connector_state))
-+		max_bpc = min(max_bpc, 10);
-+
-+	bpc = min(bpc, max_bpc);
-+
-+	if (bpc >= 16)
-+		bpc = 16;
-+	else if (bpc >= 12)
-+		bpc = 12;
-+	else if (bpc >= 10)
-+		bpc = 10;
-+	else if (bpc >= 8)
-+		bpc = 8;
-+	else if (bpc >= 6)
-+		bpc = 6;
-+	else
-+		return -EINVAL;
-+
-+	if (bpc < 8 && format != DRM_OUTPUT_COLOR_FORMAT_RGB444)
-+		return -EINVAL;
-+
-+	return bpc;
-+}
-+
-+static int dptx_cal_bpp(struct dptx_dev *dp, int bpc, int format)
-+{
-+	int bpp = bpc * 3;
-+
-+	switch (format) {
-+	case DRM_OUTPUT_COLOR_FORMAT_RGB444:
-+	case DRM_OUTPUT_COLOR_FORMAT_YCBCR444:
-+		bpp = bpc * 3;
-+		break;
-+	case DRM_OUTPUT_COLOR_FORMAT_YCBCR422:
-+		bpp = bpc * 2;
-+		break;
-+	case DRM_OUTPUT_COLOR_FORMAT_YCBCR420:
-+		bpp = bpc * 3 / 2;
-+		break;
-+	default:
-+		dev_warn(dp->dev, "invalid color format %d\n", format);
-+	}
-+	return bpp;
-+}
-+
-+static int compute_available_clock_rate(struct dptx_dev *dp,
-+					struct drm_connector_state *conn_state,
-+					int suggest_bpc, int clock,
-+					int color_format, int *rt_bpc,
-+					int *rt_bpp)
-+{
-+	int max_lanes = dp->link_max_lanes;
-+	int max_rate = dp->link_max_rate;
-+	int rate;
-+	int bpc;
-+	int bpp;
-+
-+	bpc = dptx_cal_bpc(conn_state, color_format, suggest_bpc);
-+	if (bpc < 0)
-+		return bpc;
-+	bpp = dptx_cal_bpp(dp, bpc, color_format);
-+	rate = DPTX_MAX_RATE(max_rate, max_lanes, bpp);
-+
-+	if (clock <= rate) {
-+		*rt_bpc = bpc;
-+		*rt_bpp = bpp;
-+
-+		return 0;
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+/*
-+ * @mode still has the CEA timings and sync flags. adjusted_mode has had
-+ * its polarities inverted, so it no longer matches a VIC.
-+ */
-+static bool dptx_format_ok(struct dptx_dev *dp,
-+			   const struct drm_display_info *info,
-+			   const struct drm_display_mode *mode,
-+			   const struct drm_display_mode *adjusted_mode,
-+			   int info_formats, int format)
-+{
-+	if (format == DRM_OUTPUT_COLOR_FORMAT_YCBCR420) {
-+		if (!dp->hw->ops->vsc_supported(dp->hw))
-+			return false;
-+
-+		/*
-+		 * Y420VDB sets the sink-wide 420 bit for every mode. This
-+		 * VIC has to be 420-only or 420-also. 420 is one pixel
-+		 * per cycle.
-+		 */
-+		if (!drm_mode_is_420(info, mode))
-+			return false;
-+
-+		return adjusted_mode->clock <= DPTX_MAX_FREQ;
-+	}
-+
-+	if (drm_mode_is_420_only(info, mode))
-+		return false;
-+
-+	if (adjusted_mode->clock >= DPTX_MAX_FREQ * 2)
-+		return false;
-+
-+	return info_formats & BIT(format);
-+}
-+
-+static int dptx_pick_format_bpc(struct dptx_dev *dp,
-+				struct drm_connector_state *conn_state,
-+				const struct drm_display_mode *mode,
-+				struct drm_display_mode *adjusted_mode,
-+				int info_formats, int suggest_bpc,
-+				int *color_format, int *bpc, int *bpp)
-+{
-+	struct drm_display_info *info =
-+		&conn_state->connector->display_info;
-+	int curr_bpc;
-+	int format;
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(fmt_prio); i++) {
-+		format = fmt_prio[i].format;
-+		curr_bpc = fmt_prio[i].bpc ? fmt_prio[i].bpc : suggest_bpc;
-+
-+		if (!dptx_format_ok(dp, info, mode, adjusted_mode,
-+				    info_formats, format))
-+			continue;
-+
-+		/*
-+		 * First entry (RGB): prefer 10bit before falling back to
-+		 * suggest_bpc, and step down to 8bit before giving up on RGB.
-+		 * BT.2020 also tries 10 first when suggest_bpc is lower.
-+		 * The DPU always outputs RGB, so a lower RGB depth is still
-+		 * preferable to a converted YUV format.
-+		 */
-+		if (i == 0) {
-+			bool try_10 = suggest_bpc > 10 ||
-+				      (dptx_bt2020_colorspace(conn_state) &&
-+				       suggest_bpc < 10);
-+
-+			if (try_10 &&
-+			    !compute_available_clock_rate(dp, conn_state, 10,
-+							  adjusted_mode->clock,
-+							  format, bpc, bpp)) {
-+				if (color_format)
-+					*color_format = format;
-+				return 0;
-+			}
-+
-+			if (suggest_bpc <= 10 &&
-+			    !compute_available_clock_rate(dp, conn_state,
-+							  suggest_bpc,
-+							  adjusted_mode->clock,
-+							  format, bpc, bpp)) {
-+				if (color_format)
-+					*color_format = format;
-+				return 0;
-+			}
-+
-+			if (suggest_bpc > 8 &&
-+			    !compute_available_clock_rate(dp, conn_state, 8,
-+							  adjusted_mode->clock,
-+							  format, bpc, bpp)) {
-+				if (color_format)
-+					*color_format = format;
-+				return 0;
-+			}
-+
-+			continue;
-+		}
-+
-+		if (!compute_available_clock_rate(dp, conn_state, curr_bpc,
-+						  adjusted_mode->clock,
-+						  format, bpc, bpp)) {
-+			if (color_format)
-+				*color_format = format;
-+			return 0;
-+		}
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+static enum dp_pixelformat dptx_drm_format_to_dp(int color_format)
-+{
-+	switch (color_format) {
-+	case DRM_OUTPUT_COLOR_FORMAT_YCBCR444:
-+		return DP_PIXELFORMAT_YUV444;
-+	case DRM_OUTPUT_COLOR_FORMAT_YCBCR422:
-+		return DP_PIXELFORMAT_YUV422;
-+	case DRM_OUTPUT_COLOR_FORMAT_YCBCR420:
-+		return DP_PIXELFORMAT_YUV420;
-+	default:
-+		return DP_PIXELFORMAT_RGB;
-+	}
-+}
-+
-+static int dptx_pick_link_rate(struct dptx_dev *dp,
-+			       struct drm_display_mode *adjusted_mode,
-+			       int bpp)
-+{
-+	int max_rate = dp->link_max_rate;
-+	int max_lanes = dp->link_max_lanes;
-+	int link_rate = max_rate;
-+	int rate;
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(dp_common_link_bw); i++) {
-+		rate = drm_dp_bw_code_to_link_rate(dp_common_link_bw[i]);
-+		if (rate > max_rate)
-+			break;
-+		if (adjusted_mode->clock <= DPTX_MAX_RATE(rate, max_lanes, bpp)) {
-+			link_rate = rate;
-+			break;
-+		}
-+	}
-+
-+	return link_rate;
-+}
-+
-+static int dptx_pick_config(struct dptx_dev *dp,
-+			    struct drm_connector_state *conn_state,
-+			    const struct drm_display_mode *mode,
-+			    struct drm_display_mode *adjusted_mode,
-+			    int *color_format, int *bpc, int *bpp)
-+{
-+	struct drm_display_info *info = &conn_state->connector->display_info;
-+	u32 color_formats = info->color_formats;
-+	int suggest_bpc;
-+
-+	color_formats |= BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444);
-+
-+	/* bpc 0 is unspecified. Start at 8, and never below 6. */
-+	suggest_bpc = info->bpc ? info->bpc : 8;
-+	if (suggest_bpc < 6)
-+		suggest_bpc = 6;
-+
-+	return dptx_pick_format_bpc(dp, conn_state, mode, adjusted_mode,
-+				      color_formats, suggest_bpc,
-+				      color_format, bpc, bpp);
-+}
-+
-+static int dptx_bridge_mode_set(struct dptx_dev *dp,
-+				struct drm_crtc_state *crtc_state,
-+				struct drm_connector_state *conn_state)
-+{
-+	struct drm_display_mode *adjusted_mode = &crtc_state->adjusted_mode;
-+	int color_format;
-+	int link_rate;
-+	int bw_code;
-+	int bpc;
-+	int bpp;
-+	int ret;
-+
-+	ret = dp->ops->detect(dp);
-+	if (ret)
-+		return ret;
-+
-+	guard(mutex)(&dp->lock);
-+
-+	ret = dptx_pick_config(dp, conn_state, &crtc_state->mode,
-+			       adjusted_mode, &color_format, &bpc, &bpp);
-+	if (ret)
-+		return ret;
-+
-+	dp->config.format = dptx_drm_format_to_dp(color_format);
-+	dp->config.colorspace = conn_state->colorspace;
-+	dp->config.content_type = conn_state->content_type;
-+	dp->config.bpc = bpc;
-+	dp->config.bpp = bpp;
-+	drm_mode_copy(&dp->adjusted_mode, adjusted_mode);
-+	dp->pixel_per_cycle = dptx_pick_ppc(adjusted_mode, dp->config.format);
-+
-+	link_rate = dptx_pick_link_rate(dp, adjusted_mode, bpp);
-+	bw_code = drm_dp_link_rate_to_bw_code(link_rate);
-+
-+	ret = dp->ops->mode_configure(dp, adjusted_mode->clock, bw_code,
-+				      bpp, false);
-+	if (ret)
-+		return ret;
-+
-+	dev_dbg(dp->dev,
-+		"%dx%d@%d fmt=%d bpc=%d bpp=%d link=%u lanes=%u ppc=%u\n",
-+		adjusted_mode->hdisplay, adjusted_mode->vdisplay,
-+		drm_mode_vrefresh(adjusted_mode), dp->config.format,
-+		bpc, bpp, bw_code, dp->mode.lane_cnt,
-+		dp->pixel_per_cycle);
-+
-+	return 0;
-+}
-+
-+static int dptx_bridge_atomic_check(struct drm_bridge *bridge,
-+				    struct drm_bridge_state *bridge_state,
-+				    struct drm_crtc_state *crtc_state,
-+				    struct drm_connector_state *conn_state)
-+{
-+	struct dptx_dev *dp = bridge_to_dp(bridge);
-+	int bpc;
-+	int bpp;
-+	int ret;
-+	bool vsc_supported;
-+
-+	if (!conn_state->crtc)
-+		return 0;
-+
-+	if (!crtc_state->active)
-+		return 0;
-+
-+	if (!dptx_adjust_mode(&crtc_state->mode, &crtc_state->adjusted_mode))
-+		return -EINVAL;
-+
-+	scoped_guard(mutex, &dp->lock) {
-+		ret = dptx_pick_config(dp, conn_state, &crtc_state->mode,
-+				       &crtc_state->adjusted_mode,
-+				       NULL, &bpc, &bpp);
-+		vsc_supported = dp->hw->ops->vsc_supported(dp->hw);
-+	}
-+	if (ret)
-+		return ret;
-+
-+	if (vsc_supported) {
-+		const struct drm_connector_state *old_conn_state;
-+
-+		old_conn_state =
-+			drm_atomic_get_old_connector_state(bridge_state->base.state,
-+							   conn_state->connector);
-+		if (old_conn_state &&
-+		    old_conn_state->colorspace != conn_state->colorspace) {
-+			crtc_state->mode_changed = true;
-+
-+			ret = drm_atomic_add_affected_planes(bridge_state->base.state,
-+							     crtc_state->crtc);
-+			if (ret)
-+				return ret;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static void
-+dptx_bridge_atomic_enable(struct drm_bridge *bridge,
-+			  struct drm_atomic_commit *state)
-+{
-+	struct dptx_dev *dp = bridge_to_dp(bridge);
-+	struct drm_connector_state *conn_state;
-+	struct drm_crtc_state *crtc_state;
-+	struct drm_connector *connector;
-+	int ret;
-+
-+	connector = drm_atomic_get_new_connector_for_encoder(state,
-+							     bridge->encoder);
-+	if (!connector)
-+		return;
-+
-+	conn_state = drm_atomic_get_new_connector_state(state, connector);
-+	if (!conn_state || !conn_state->crtc)
-+		return;
-+
-+	crtc_state = drm_atomic_get_new_crtc_state(state, conn_state->crtc);
-+	if (!crtc_state)
-+		return;
-+
-+	ret = dp->ops->prepare(dp);
-+	if (ret) {
-+		if (ret != -ENODEV)
-+			drm_err(bridge->dev, "failed to prepare DP output: %d\n",
-+				ret);
-+		return;
-+	}
-+
-+	ret = dptx_bridge_mode_set(dp, crtc_state, conn_state);
-+	if (ret) {
-+		drm_err(bridge->dev, "failed to set DP mode: %d\n", ret);
-+		goto err_unprepare;
-+	}
-+
-+	ret = dp->ops->encoder_enable(dp, 0, true);
-+	if (ret) {
-+		drm_err(bridge->dev, "failed to enable DP output: %d\n", ret);
-+		goto err_unprepare;
-+	}
-+
-+	return;
-+
-+err_unprepare:
-+	mutex_lock(&dp->lock);
-+	dp->ops->unprepare(dp);
-+	mutex_unlock(&dp->lock);
-+}
-+
-+static void
-+dptx_bridge_atomic_disable(struct drm_bridge *bridge,
-+			   struct drm_atomic_commit *state)
-+{
-+	struct dptx_dev *dp = bridge_to_dp(bridge);
-+
-+	dp->ops->encoder_enable(dp, 0, false);
-+}
-+
-+static void dptx_bridge_detach(struct drm_bridge *bridge);
-+
-+static int dptx_bridge_attach(struct drm_bridge *bridge,
-+			      struct drm_encoder *encoder,
-+			      enum drm_bridge_attach_flags flags)
-+{
-+	struct dptx_dev *dp = bridge_to_dp(bridge);
-+	struct device_link *link;
-+	int ret;
-+
-+	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR))
-+		return -EINVAL;
-+
-+	scoped_guard(mutex, &dp->lock) {
-+		if (dp->released) {
-+			ret = -ENODEV;
-+		} else {
-+			ret = dp->hw->ops->aux_register(dp->hw, bridge->dev);
-+			if (!ret) {
-+				link = device_link_add(bridge->dev->dev,
-+						       dp->dev,
-+						       DL_FLAG_STATELESS);
-+				if (link) {
-+					dp->link_consumer = bridge->dev->dev;
-+					WRITE_ONCE(dp->hpd_stopped, false);
-+					dp->attached = true;
-+				} else {
-+					dp->hw->ops->aux_unregister(dp->hw);
-+					ret = -EINVAL;
-+				}
-+			}
-+		}
-+	}
-+	if (ret)
-+		return ret;
-+
-+	if (!dp->next_bridge)
-+		return 0;
-+
-+	ret = drm_bridge_attach(encoder, dp->next_bridge, bridge, flags);
-+	if (ret)
-+		dptx_bridge_detach(bridge);
-+
-+	return ret;
-+}
-+
-+static void dptx_bridge_hpd_enable(struct drm_bridge *bridge)
-+{
-+	struct dptx_dev *dp = bridge_to_dp(bridge);
-+
-+	dp->ops->replay_deferred_hotplug(dp);
-+}
-+
-+static void dptx_bridge_detach(struct drm_bridge *bridge)
-+{
-+	struct dptx_dev *dp = bridge_to_dp(bridge);
-+	struct device *consumer;
-+
-+	/* Stop workers before the connector goes away. */
-+	dp->ops->quiesce_hpd(dp);
-+
-+	scoped_guard(mutex, &dp->lock) {
-+		dp->attached = false;
-+
-+		if (!dp->released)
-+			dp->hw->ops->aux_unregister(dp->hw);
-+
-+		consumer = dp->link_consumer;
-+		dp->link_consumer = NULL;
-+	}
-+
-+	if (consumer)
-+		device_link_remove(consumer, dp->dev);
-+}
-+
-+static void dptx_bridge_destroy(struct drm_bridge *bridge)
-+{
-+	struct dptx_dev *dp = bridge_to_dp(bridge);
-+
-+	if (dp->next_bridge)
-+		drm_bridge_put(dp->next_bridge);
-+
-+	mutex_destroy(&dp->lock);
-+
-+	if (!dp->hw)
-+		return;
-+
-+	kfree(dp->hw->aux.name);
-+	kfree(dp->hw);
-+}
-+
-+static const struct drm_bridge_funcs dptx_bridge_funcs = {
-+	.attach = dptx_bridge_attach,
-+	.detach = dptx_bridge_detach,
-+	.destroy = dptx_bridge_destroy,
-+	.detect = dptx_bridge_detect,
-+	.get_modes = dptx_bridge_get_modes,
-+	.mode_valid = dptx_bridge_mode_valid,
-+	.hpd_notify = dptx_bridge_hpd_notify,
-+	.hpd_enable = dptx_bridge_hpd_enable,
-+	.atomic_check = dptx_bridge_atomic_check,
-+	.atomic_enable = dptx_bridge_atomic_enable,
-+	.atomic_disable = dptx_bridge_atomic_disable,
-+	.atomic_create_state = drm_atomic_helper_bridge_create_state,
-+	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
-+	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
-+};
-+
-+struct dptx_dev *dptx_bridge_alloc(struct device *dev)
-+{
-+	return devm_drm_bridge_alloc(dev, struct dptx_dev, bridge,
-+				     &dptx_bridge_funcs);
-+}
-diff --git a/drivers/gpu/drm/bridge/trilinear/dptx_drm.h b/drivers/gpu/drm/bridge/trilinear/dptx_drm.h
-new file mode 100644
-index 000000000000..fc30a7ce6e99
---- /dev/null
-+++ b/drivers/gpu/drm/bridge/trilinear/dptx_drm.h
-@@ -0,0 +1,17 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * DisplayPort DRM helpers
-+ *
-+ * Copyright 2026 Cix Technology Group Co., Ltd.
-+ */
-+
-+#ifndef DPTX_DRM_H
-+#define DPTX_DRM_H
-+
-+#include <linux/device.h>
-+
-+#include "dptx.h"
-+
-+struct dptx_dev *dptx_bridge_alloc(struct device *dev);
-+
-+#endif /* DPTX_DRM_H */
-diff --git a/include/drm/bridge/trilinear_dp.h b/include/drm/bridge/trilinear_dp.h
-new file mode 100644
-index 000000000000..c65ebd103f47
---- /dev/null
-+++ b/include/drm/bridge/trilinear_dp.h
-@@ -0,0 +1,74 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * DisplayPort transmitter bridge driver
-+ *
-+ * Copyright (C) 2026 Trilinear Technologies
-+ * Copyright 2026 Cix Technology Group Co., Ltd.
-+ */
-+
-+#ifndef DRM_BRIDGE_TRILINEAR_DP_H
-+#define DRM_BRIDGE_TRILINEAR_DP_H
-+
-+#include <linux/types.h>
-+
-+#include <drm/display/drm_dp.h>
-+
-+struct device;
-+struct dptx_dev;
-+
-+/**
-+ * struct dptx_plat_data - platform glue for the DPTX bridge
-+ * @adapter_config: programs the SoC side pixel format and pixel-per-clock
-+ *                  mode for a stream; @stream_id is the SST stream index,
-+ *                  @format the pixel format carried on the link and @ppc2
-+ *                  whether the stream runs at two pixels per clock
-+ * @oob_hpd: HPD is reported out of band, for example through a USB-C port
-+ *           controller, instead of being wired to the transmitter
-+ * @max_bw_code: highest DP link bandwidth code (DP_LINK_BW_*) the platform's
-+ *               DP output supports
-+ *
-+ * The bridge driver owns the DP protocol and the DRM bridge; the platform
-+ * integration fills in the parts that are wired differently between SoCs.
-+ */
-+struct dptx_plat_data {
-+	void (*adapter_config)(void *priv, unsigned int stream_id,
-+			       enum dp_pixelformat format, bool ppc2);
-+	bool oob_hpd;
-+	u8 max_bw_code;
-+};
-+
-+/**
-+ * trilinear_dptx_probe - allocate and register a DPTX bridge
-+ * @dev: device backing the transmitter
-+ * @soc_data: platform glue for this transmitter
-+ * @priv: opaque context passed back to &dptx_plat_data.adapter_config
-+ *
-+ * Return: the DPTX device on success, or an ERR_PTR() on failure.
-+ */
-+struct dptx_dev *trilinear_dptx_probe(struct device *dev,
-+				      const struct dptx_plat_data *soc_data,
-+				      void *priv);
-+
-+/**
-+ * trilinear_dptx_suspend - prepare a DPTX bridge for system sleep
-+ * @dp: DPTX device returned by trilinear_dptx_probe()
-+ *
-+ * Return: 0 on success, or a negative error code.
-+ */
-+int trilinear_dptx_suspend(struct dptx_dev *dp);
-+
-+/**
-+ * trilinear_dptx_resume - restore a DPTX bridge after system sleep
-+ * @dp: DPTX device returned by trilinear_dptx_probe()
-+ *
-+ * Return: 0 on success, or a negative error code.
-+ */
-+int trilinear_dptx_resume(struct dptx_dev *dp);
-+
-+/**
-+ * trilinear_dptx_shutdown - stop a DPTX bridge on system shutdown
-+ * @dp: DPTX device returned by trilinear_dptx_probe()
-+ */
-+void trilinear_dptx_shutdown(struct dptx_dev *dp);
-+
-+#endif /* DRM_BRIDGE_TRILINEAR_DP_H */
 -- 
 2.25.1
 
