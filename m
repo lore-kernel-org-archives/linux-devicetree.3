@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796343549;
-	b=lE3psIxXnsLHVTcjPDmflSefiieqOCxj13a9/Eo23JrJE+wxNluxwyjZBEeTe7ONWmM9
-	 L9qnaxV/owcGHpdXHOWT5c+f/4rmXD5s82+O/qwizPkT8suUAFTP94yEJy+/cSIfZUmxQ
-	 9YT+GGjvFneIceqQ1UFKno6EDT+zkLYQ4jlHawB+LO7PhVuG0tZmHi7/43tVaoKhrkwsj
-	 gnI3M3pz2/6DvgMB8NwYFCaQGUInPLsy2DssE7zVNuh2Sfv37aa24zzVZ/S/5K5nSjvmX
-	 aHUwzsYgr+9WP5l/LROL5SfetH3a8jsGtNwzK0E4KxSrrCdURUBLZI01H2pM87nHa6w==
+	t=1796343822;
+	b=ETgSAPP1gWeLS0RvjyAjoClUq5KSBrQyZaNUE/pp+bGmBGWtL4O83lzMfMPDB7/CvxeC
+	 FjMgVT1XnZlCKDzmaEaNSHYPdQOwWk7bwVDq+PgH8ZX0OFCklqIMUk8UU7KGgFLnSqwzr
+	 ceSh4dS+CxwsubYuobt++ST46WZV8BjSdc0VKMupQm3673ys0lj26+BR3MAw/heaB5wWL
+	 m5SV4b4u3IuAV0IMBjr8PNS25oTxutP6ZIAXoYzOY0k5+3YYk1riWlyvB0r6bcW2WoziD
+	 PA+7roAyeB5+1nXjoq4kHtoFHTYKCNg9SpHBysrULdUlxz9CJOZ8rjokX1NdrW/dI1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796343549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796343822;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6zTcgF6wCSiSWQ+mNENdjQ+rU75SN7uC8kYs1fbXa2U=;
-	b=vpJVT5xGAF2K6Q783DpPsILFhPkNRqjSW9m9y7uZtAwpATbSrDcT2IhUgupKjDXhmW8V
-	 3StXMcMQXwQVPPswCONUQwGdqo48BxJwxqtXenryYASHHnuf1X2pckcqGxDz1212W7g/r
-	 q26RO7Tmxus527mnWam35wClnd1zI7B0GKLftjHImuS/Cginjk2uO8Zi1hLluUo/jn/ne
-	 E4ghLDSBtdd7TKZ8S/6PqpKzQNZ8JSSkkm4Y1bHzC/kx4tk+0n8Vak8RPx+HCXOu89rFX
-	 Wc6bIZQ+n0OcUPlecsxvcYSvxsGlYALmSlu42o5ADX8qNy232CIm8UHqeE0vfAxjt4Q==
+	bh=2jAK0iT6w160+2s4WUZxrY9F5BTYNmJn6Z4t/s0h5Fk=;
+	b=YuJbRDk8j4eCRXmFmbEr6LAqvpP0pRS5xxUuyxElbVksowv5yBJuzUJjaRZDtWeGYMxL
+	 iPRnVhrwp8ofCFv7XaHoXRzzRhOO3pgMpj9hfnNoK9mS6U9Wl8s1v9Rfc30+hMHuxn/+c
+	 bvPKDsd7Y1baTyUMO+DIS/30euKwmAdJ7qMspjmc2kzggR3ihVsttXYwjjDeFrRAdvvVb
+	 CETy03Eg3U1O/Y+rmiKm6yA1di2Ouq0SFKEtFfCuZEDNQkii6yNwMddvk+1QBATu9cnOm
+	 iesB1xtkV9+4GZbFTCosCGKSYUKQpqNxLwMZJVrt/zYTC4BVmH3O3LmYnXkdZXw2Ppg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=in0UfI5p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dqe5TI5W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47211606A32D;
-	Fri,  4 Dec 2026 00:19:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47EAD606A322;
+	Fri,  4 Dec 2026 00:23:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=in0UfI5p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E6EC1F000C2;
-	Fri,  4 Dec 2026 00:19:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dqe5TI5W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C11481F000C2;
+	Fri,  4 Dec 2026 00:23:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796343548;
-	bh=6zTcgF6wCSiSWQ+mNENdjQ+rU75SN7uC8kYs1fbXa2U=;
+	s=k20260515; t=1796343822;
+	bh=2jAK0iT6w160+2s4WUZxrY9F5BTYNmJn6Z4t/s0h5Fk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=in0UfI5pCQSgSIG4UyObsf7OpMggmIVyOLZ4XfuVDWg0fgYloW8XA6Fu2Kv9zR276
-	 PHoKPASFehvzhsHJKCnU1sBkEuTaSP5l070B0+I5wJ0cV4MlS6t1ibwyzThgm3yCMJ
-	 mzLGVpZSorze1c8HNXg5CnnJI29oyIHDRwdMEBCrcLhmHsB56AI2TFQYS/oIEpBRpK
-	 TFkvYTsM7Tm4v9oDevF+mjxsZJl5WwicO1MkwLCFHjQvs2RQV6dr2DUpM6ONVK7BTC
-	 IRs1CpjKA22XhqlwP93A1CnfsqG+7ppoBGepeJX6Aurqr2YYa95c9QWm1LoyIcITfm
-	 dDhcaVXOfvg+w==
-Date: Thu, 3 Dec 2026 18:19:02 -0600
+	b=Dqe5TI5W65qb3fE5ck3rcfv5nRZCbFNN2+rB8wTZTCoOd7FD1IdIcg5FAojhETsmH
+	 aoT8DYL0CY+caTRx86ssMIoJ0pz/BMaiXy/tGOfQZM3aFWUGFeEvd6C7nLfjYJfaP7
+	 sLyjEYAxojV0uvXUfmE8QpM+HGIptqGJM9KxWAexmQQTT35irZyn7SBoblZKPxIZQ+
+	 L0fnnVvMLkIEOk5IKjSG0LRApFmycvUBZTvaU1t/iBFWlClclBCbM8m1G1wCL1q5tb
+	 n9Gfv0ZAdwxwHY0qCT3OZ7zU4rqJBmu0mY/0DewEfLpjcrD1Fj4eWwvSkpILwVEPYY
+	 DUPwchjVK+SFA==
+Date: Thu, 3 Dec 2026 18:23:40 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Jiayu Du <duge1256@gmail.com>
-Cc: krzk+dt@kernel.org, spacemit@lists.linux.dev, dlan@kernel.org,
-	linux-riscv@lists.infradead.org, pjw@kernel.org,
-	devicetree@vger.kernel.org, aurelien@aurel32.net, srini@kernel.org,
-	palmer@dabbelt.com, troy.mitchell@linux.spacemit.com, alex@ghiti.fr,
-	p.zabel@pengutronix.de, linux-kernel@vger.kernel.org,
-	conor+dt@kernel.org, aou@eecs.berkeley.edu, me@ziyao.cc
-Subject: Re: [PATCH v4 1/3] dt-bindings: nvmem: Add SpacemiT K3 eFuse
- controller
-Message-ID: <179634354242.1912410.2978491904051732087.robh@kernel.org>
-References: <20261129144250.3212056-1-duge1256@gmail.com>
- <20261129144250.3212056-2-duge1256@gmail.com>
+To: Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
+Cc: conor+dt@kernel.org, devicetree@vger.kernel.org, mchehab@kernel.org,
+	krzk+dt@kernel.org, sakari.ailus@linux.intel.com,
+	chernyav.a@gmail.com, hikmahgumelar@gmail.com,
+	linux-media@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] dt-bindings: media: i2c: Add Samsung S5K5E8 image
+ sensor
+Message-ID: <179634381933.1919526.15267472527612853578.robh@kernel.org>
+References: <20261201110235.3327189-1-huynhtuankiet33@gmail.com>
+ <20261201110235.3327189-2-huynhtuankiet33@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,23 +62,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129144250.3212056-2-duge1256@gmail.com>
+In-Reply-To: <20261201110235.3327189-2-huynhtuankiet33@gmail.com>
 
 
-On Sun, 29 Nov 2026 22:42:48 +0800, Jiayu Du wrote:
-> Describe the SpacemiT K3 eFuse controller, its clock and reset, and the
-> bank-based NVMEM layout. Banks 0 and 7 provide configuration and
-> temperature calibration data.
+On Tue, 01 Dec 2026 18:02:34 +0700, Tuan Kiet Huynh wrote:
+> From: Andrii Cherniavskyi <chernyav.a@gmail.com>
 > 
-> Signed-off-by: Jiayu Du <duge1256@gmail.com>
+> Add Device Tree bindings for the Samsung S5K5E8 5MP RAW10 CMOS image
+> sensor, including required regulators, optional reset/powerdown GPIOs,
+> and 2-lane MIPI CSI-2 endpoint properties.
+> 
+> Signed-off-by: Andrii Cherniavskyi <chernyav.a@gmail.com>
+> Co-developed-by: Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
+> Signed-off-by: Tuan Kiet Huynh <huynhtuankiet33@gmail.com>
 > ---
-> Conor's Acked-by from v1 is not carried over because this version changes
-> the NVMEM address layout described by the binding.
-> 
->  .../bindings/nvmem/spacemit,k3-efuse.yaml     | 63 +++++++++++++++++++
->  MAINTAINERS                                   |  5 ++
->  2 files changed, 68 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/nvmem/spacemit,k3-efuse.yaml
+>  .../bindings/media/i2c/samsung,s5k5e8.yaml    | 109 ++++++++++++++++++
+>  MAINTAINERS                                   |   8 ++
+>  2 files changed, 117 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/media/i2c/samsung,s5k5e8.yaml
 > 
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
