@@ -1,41 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368865;
-	b=avJQcQJBmmICay9jGWNmSvpy621wZo8+2nDVPNGfP557+IDab+de0Szb/O5QRz1vQFzM
-	 az/ps5CTcZNajGC6TTRVz3IFfmfLJeGluOEv4vOQGWPRUJRMrMQpaOIKlHqxmSVZ0bDQP
-	 6ud3UJxc3zscWwC1gTS3WgL80aBjYynHQhFKdZkfvTy/7OkY0mlko2gqagU7eYzgBfYg4
-	 qa+5iW4ZqRfdRlvVZiAcAOw83O0EgHsDmEcoUbWhRlTSv3w6n3j4metHMYsqpG5XNPniU
-	 s2Kj/xDwI10lcqvulVtW4svbZ861FTf5s2noxOS3m0lCxpanYO/dgeYN62qmwnLLx1A==
+	t=1796369441;
+	b=AqoNp4B9A2+BNYww1VLgYc4csVeA3pTRZWZ1kqNOEsxV/KrifTFWyqjZRkYHTOS3CNUU
+	 dnU5Lt+LrxD8KXC657fO37GS78bZKYZA9aIGYafXDYAg3sKyhEOwo3WGw3LRks8ttk7zF
+	 Bo+N50hIxcQg+NNC0eFdLDeihn/iMAkL5AlR4LKUX3PiCTCq7a69IvhL9JmaXnKFLSQBi
+	 NoYsJC1QaZ7DyJz4QLlJBA24srKj+/WcmjekvVxEeWL/I7Fz7c7P7rYVP4tteCGtnVQba
+	 ogXS+8u0G1P1vIzuaB/iw9uOzsdm26Hoj840VCNqLxfYWD18ug9KHPFjP9xwOiRdSAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368865;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=98r7bTwqsn6zp7jSTN/xyCXrHD0Rk4sOmk9bRDcERZE=;
-	b=j0ix4rhg9ICBubOSWPs2RHtj0swUq+8UtJKbA4JXRYelFM5p++chwR3XKtu7STKINnq7
-	 vWrc6G/IsWaArPQrlRq7TlmW+whmCw7CEN91jWc13CXjJX1N0OCv6RgSf9tgJop9CgMR/
-	 oz7nuRjTXGLUcf/tilUOwfAAkDt8C+nN0qBqcAbJatarqgcdXKgt9NyNwWDF5mwnFQZMC
-	 Ub7/ffHGxCErwy90EhcUpgqWRe+S8r+aP4b3k+lpBBTLvGM+mkr+Ndg3Gd7WgO4EL2OsZ
-	 01Md76FY1akQTjFyIFwrHNxx6Fedes7uUF0UcNROtPz3Gnung2knAlPc/ysAUfB95Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369441;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=4Nxpc7KufTIPzltk/cXfET8JiYPSDSuNAcSsLWOngQM=;
+	b=l5g6f6lY6V9TOzWbgM4EZE19PmHdGbkGNcs9FBkdZRI2F7fkTAz4lLHEnkiXdpwI0uXO
+	 Td/jE+G6ZtG3R9vK9+BdYRQVNylCpcOHsIeHsd+Phh7l3kHkoA2vfjTdtzUU2/GqML9UD
+	 jeCzbYh9NRyTmk+xKIwYh/RfMlEs+oSKMwgkVrpSDRzBWj3+otJIJBfXnsfu47wFzkohx
+	 ylj+Z8T1dYxSWBOMZJQ8aAucFQ37xKUlhKohGx8sRzJq+wnm1EawsNzwkonOY2IUhZXL0
+	 XEB7I6DxNJnurhI9aVVjQXoSDQEm4akuWckxbdOCujophL/tDL23PFUO4iELZKJrJ0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.52
-Received: from out28-52.mail.aliyun.com (out28-52.mail.aliyun.com [115.124.28.52])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gwVUPoKu;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F91606A322;
-	Fri,  4 Dec 2026 07:21:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14F91606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07449161|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.01635-0.000836693-0.982813;FP=16204260130053686007|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kGRZPLa_1796368850;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kGRZPLa_1796368850 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 04 Dec 2026 15:20:52 +0800
-Message-ID: <55fa1201-f1c1-49f0-a9b5-fca1efc95f5e@motor-comm.com>
-Date: Fri, 4 Dec 2026 15:20:49 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 267E4606A330;
+	Fri,  4 Dec 2026 07:30:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 267E4606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gwVUPoKu
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 488621A1946;
+	Fri,  4 Dec 2026 07:30:37 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1A8EF607FC;
+	Fri,  4 Dec 2026 07:30:37 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7A2F111EA1904;
+	Fri, 04 Dec 2026 08:30:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796369435; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=4Nxpc7KufTIPzltk/cXfET8JiYPSDSuNAcSsLWOngQM=;
+	b=gwVUPoKuQjxXAJ0tDziVSqhBbd1PrlP90LU36prikHYCouGo0XiY9S3Ihbc3kX9x+mGse2
+	5ELD8TNVnITPGW9C8yP2gwf1JfEtRtErotKz3d8j7WD/1oOSLj0lxSU37ehoRvb5reTtGA
+	6R8XTBlu1LmZzqkFWu36osN18WuJ6M2LHwpizqIVtKCrha7ypHDpqfXtutuYXod5znITht
+	e/GrnfXNxs9IsNVIrQDnwM/Z6XAHE+cMv6pCze2B3mXAjxcGNml94GnZGcoeTLNsYMlz14
+	HHZWpYnY8k/DZ3pP5/WKzd0gEFH8HbBQkDc2mp6WjloZ6FBVkCdTv3AgIOeuXg==
+Message-ID: <99e1a252-031d-4d2f-b21f-801e14a0839f@bootlin.com>
+Date: Fri, 4 Dec 2026 08:30:29 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -46,129 +63,135 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next V29 1/3] dt-bindings: net: Document Motorcomm
- YT8824 PHY package
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, Frank.Sae@motor-comm.com, netdev@vger.kernel.org,
+Subject: Re: [PATCH v3 07/13] reset: add Synaptics SL2610 reset controller
+ support
+To: Philipp Zabel <p.zabel@pengutronix.de>, Jisheng Zhang <jszhang@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
- jianmin.wang@motor-comm.com
-References: <20261201094405.3036391-1-kyle.switch@motor-comm.com>
- <179635601335.3146.13283218503536356094@kernel.org>
-Content-Language: en-US
-From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <179635601335.3146.13283218503536356094@kernel.org>
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
+ linux-gpio@vger.kernel.org
+References: <20261130170352.12853-1-jszhang@kernel.org>
+ <20261130170352.12853-8-jszhang@kernel.org>
+ <cebd31b1-a246-4c58-8a97-f784a0c612dd@posteo.net> <axFLENpRAYMS7omd@xhacker>
+ <28907f7771b114d200baca6dec48d171fe54e0cf.camel@pengutronix.de>
+From: Richard GENOUD <richard.genoud@bootlin.com>
+Content-Language: en-US, fr
+Organization: Bootlin
+In-Reply-To: <28907f7771b114d200baca6dec48d171fe54e0cf.camel@pengutronix.de>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
 
-On 12/4/26 11:46, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [Medium] In motorcomm,yt8824.yaml, the description of the external
->    (10g-qxgmii) mode says the address can vary, but the schema fixes it.
->
-> --
->
-> dt-bindings: net: Document Motorcomm YT8824 PHY package
->
-> This patch adds a binding for the Motorcomm YT8824 quad PHY package. It
-> builds on ethernet-phy-package.yaml and adds a new
-> motorcomm,package-mode property to choose internal or 10g-qxgmii mode.
-> It also adds a maintainer and an F: entry to the MOTORCOMM PHY DRIVER
-> section in MAINTAINERS.
->
->> diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
->> new file mode 100644
->> index 0000000000000..1065e5382670f
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-> [ ... ]
->
->> +  motorcomm,package-mode:
->> +    description: |
->> +      PHY package can be configured in 2 modes:
->> +      - internal: YT8824 is embedded in the switch, using
->> +        an internal interface to the MAC. The member PHYs are
->> +        fixed at MDIO addresses 4..7 and the shared top
->> +        extended register block is at address 9.
->> +      - 10g-qxgmii: YT8824 is a standalone external PHY,
->> +        connected via 10G QXGMII. The member PHYs start at
->> +        the base MDIO address and the shared top extended
->> +        register block is at base + 4.
->> +    $ref: /schemas/types.yaml#/definitions/string
->> +    enum: [ internal, 10g-qxgmii ]
->> +
->> +  reg:
->> +    description:
->> +      The absolute MDIO address of the YT8824 shared top extended
->> +      register block.
->> +      For internal mode, this is fixed at 9;
->> +      For external mode, it is the base MDIO address of the four
->> +      member PHYs plus 4, where base is typically 0x0.
->> +      Note that this is NOT the reg of the first member PHY.
-> [ ... ]
->
->> +  - if:
->> +      properties:
->> +        motorcomm,package-mode:
->> +          const: 10g-qxgmii
->> +    then:
->> +      properties:
->> +        reg:
->> +          const: 4
-> [Severity: Medium]
-> Do the text and the schema agree for the 10g-qxgmii case?
->
-> The motorcomm,package-mode description says the member PHYs "start at the
-> base MDIO address" and the top block is "at base + 4". The reg description
-> says base is "typically 0x0". Both suggest the base can be something other
-> than 0.
->
-> This branch sets reg to const 4, so 0 is the only base that passes the
-> schema. The parent ethernet-phy-package.yaml allows any reg from 0 to 31:
->
->    reg:
->      minimum: 0
->      maximum: 31
->
-> So the limit to 4 comes only from this binding.
->
-> Suppose an external YT8824 is strapped to a non-zero base, for example
-> PHYs at 8..11 with the top block at 12. Would its DT fail
-> dt_binding_check? It also seems that two external YT8824 packages could
-> never share one MDIO bus in a schema-valid DT.
->
-> The driver patch later in this series ("net: phy: Add driver for
-> Motorcomm Quad 2.5GbE phy") makes the same assumption.
-> yt8824_utp_shared_group() in drivers/net/phy/motorcomm.c hard-codes a base
-> of 0 for non-internal mode:
->
-> 	if (priv->package_mode == PHY_INTERFACE_MODE_INTERNAL)
-> 		base = 4;
-> 	else
-> 		base = 0;
->
-> 	if (addr < base || addr >= base + YT8824_UTP_SHARED_GROUPS * 2)
-> 		return -EINVAL;
->
-> The schema and the driver match each other, but neither matches the
-> binding text. The binding is unchanged at the end of the series.
->
-> This is new DT ABI, so which one is intended? If the hardware supports a
-> variable base, could reg be a range, with driver support for that base?
-> If the external base is hard-wired to 0, could the text say so and drop
-> the "base" and "typically 0x0" wording?
-okay, will be fixed in next patch.
+
+Le 03/12/2026 à 16:11, Philipp Zabel a écrit :
+> On Do, 2026-12-03 at 18:57 +0800, Jisheng Zhang wrote:
+>> On Thu, Dec 03, 2026 at 10:29:02AM +0000, Richard GENOUD wrote:
+>>> Hi Jisheng,
+>>>
+>>> Le 30/11/2026 à 18:03, Jisheng Zhang a écrit :
+>>>> Support the SoC and MCU reset controls exposed by the SL2610 system
+>>>> controllers. Match the MFD-created platform devices, use the parent
+>>>> syscon regmap and register each reset provider against the parent DT node.
+>>>>
+>>>> Handle both pulse resets and sticky resets with assert/deassert controls.
+>>>>
+>>>> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+>>>> ---
+>>>>    drivers/reset/Kconfig        |  13 ++
+>>>>    drivers/reset/Makefile       |   1 +
+>>>>    drivers/reset/reset-sl2610.c | 224 +++++++++++++++++++++++++++++++++++
+>>>>    3 files changed, 238 insertions(+)
+>>>>    create mode 100644 drivers/reset/reset-sl2610.c
+>>>>
+>>>> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+>>>> index eda9c698a95f..981d3ec29595 100644
+>>>> --- a/drivers/reset/Kconfig
+>>>> +++ b/drivers/reset/Kconfig
+>>>> @@ -358,6 +358,19 @@ config RESET_SUNXI
+>>>>    	help
+>>>>    	  This enables the reset driver for Allwinner SoCs.
+>>>> +config RESET_SL2610
+>>>> +	tristate "Synaptics SL2610 Reset Driver"
+>>>> +	depends on ARCH_BERLIN || COMPILE_TEST
+>>>> +	depends on OF && HAS_IOMEM
+>>>> +	depends on MFD_SL2610_SYSCON
+>>>> +	help
+>>>> +	  Support the reset controllers in the SoC and MCU system control
+>>>> +	  blocks of Synaptics SL2610 SoCs. Both pulse and sticky reset lines
+>>>> +	  are supported.
+>>>> +
+>>>> +	  To compile this driver as a module, choose M here. The module will
+>>>> +	  be called reset-sl2610.
+>>>> +
+>>>>    config RESET_TENSTORRENT_ATLANTIS
+>>>>    	tristate "Tenstorrent atlantis reset driver"
+>>>>    	depends on ARCH_TENSTORRENT || COMPILE_TEST
+>>>> diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
+>>>> index 489fafd6bbe3..d28276a4f2ea 100644
+>>>> --- a/drivers/reset/Makefile
+>>>> +++ b/drivers/reset/Makefile
+>>>> @@ -42,6 +42,7 @@ obj-$(CONFIG_RESET_SCMI) += reset-scmi.o
+>>>>    obj-$(CONFIG_RESET_SIMPLE) += reset-simple.o
+>>>>    obj-$(CONFIG_RESET_SKY1) += reset-sky1.o
+>>>>    obj-$(CONFIG_RESET_SKY1_AUDSS) += reset-sky1-audss.o
+>>>> +obj-$(CONFIG_RESET_SL2610) += reset-sl2610.o
+>>>>    obj-$(CONFIG_RESET_SOCFPGA) += reset-socfpga.o
+>>>>    obj-$(CONFIG_RESET_SUNPLUS) += reset-sunplus.o
+>>>>    obj-$(CONFIG_RESET_SUNXI) += reset-sunxi.o
+>>>> diff --git a/drivers/reset/reset-sl2610.c b/drivers/reset/reset-sl2610.c
+>>>> new file mode 100644
+>>>> index 000000000000..dc55a05d29d8
+>>>> --- /dev/null
+>>>> +++ b/drivers/reset/reset-sl2610.c
+>>>> @@ -0,0 +1,224 @@
+>>>> +// SPDX-License-Identifier: GPL-2.0
+>>>> +/*
+>>>> + * Copyright (C) 2026 Synaptics Incorporated
+>>>> + *
+>>>> + * Synaptics SL2610 reset driver
+>>>> + *
+>>>> + * Author: Jisheng Zhang <jszhang@kernel.org>
+>>>> + */
+>>>> +
+>>>
+>>> [...]
+>>>
+>>>> +
+>>>> +static int sl2610_reset_assert(struct reset_controller_dev *rcdev,
+>>>> +			       unsigned long id)
+>>>> +{
+>>>> +	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
+>>>> +	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
+>>>> +
+>>>> +	if (!cfg->sticky)
+>>>> +		return -ENOTSUPP;
+>>>
+>>> Prefer EOPNOTSUPP over ENOTSUPP
+>>
+>> The reset core use ENOTSUPP, so I follow its style.
+>>
+>> Hi Philipp,
+>>
+>> which do you prefer?
+> 
+> I'd prefer ENOTSUPP for consistency.
+> 
+> I'm not against transitioning to EOPNOTSUPP, but that should also
+> include the reset core, the reset-simple and reset-ti-syscon drivers,
+> and all callers that depend on the specific error code, such as i2c-
+> rcar and stmmac.
+Indeed, I'm a big fan of consistency too.
+
+But in this case, may I suggest to add to a note in the cover letter 
+saying that ENOTSUPP triggers a checkpatch warning, but that it's kept 
+like that for consistency?
+
+regards,
+Richard
