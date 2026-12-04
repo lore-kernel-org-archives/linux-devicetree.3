@@ -1,65 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406407;
-	b=eiYYbNhFxvuF2ZzIcsHyz4UlB98g5rDxTfBAWjb/zooaPzbxhNI/iDNcaVNmxuI4ep+3
-	 kBRlWvZvt8+LWYh2WoyLUCpCHI5EZZqiZ1NZUGZEWQxKlcl+xzws4LT+DdzkRdFhDOKH9
-	 vN4dqJJJz7VxWMmfxbXMw3U6xuuk+5R8Gh3LRcBi0qQzl5V/qS0QOFeAMckVqHC+qRg2K
-	 2R7pG6Na6e2MROgVFtA/mkTY26wwLPro/vS2FY0zzpJu/s0BAlxkyu57rkrNiDugZqCRc
-	 9KBLQcpBsPD47S9C3XdxMU+zsQnQlRnZH4PpkufEa0IgzoA9tY6p+GRuh+EaMiyrDeA==
+	t=1796406550;
+	b=kd42OOlgbhG8Z8PCDT+FrXEeKRPPK9WR0XF42SzNRbIz5805+1n0GyvNKgWupgkTH9Mb
+	 njT+/pckKQUnMfueor5mKMMYQ5c7lUjvvbTvFZpC1nU96SB4gtWv9eXrc+ABU+YKrkRiT
+	 c5k+SRyD6dEnTXgs1dF2NPzkPySiJXXFFoBW6DOM79sRPViTp5Bhd0oRExQmCBaevP60s
+	 oVQOFWEnf9kmjqiqbgbb2s/ITwfpU779vS1dIOGT1C7kfdKzEP4EOcHW/g0dGVYNfKUlH
+	 Sty2zUlg18XSWhDbSoOxo1ZIEKIlcfWvNYYgMy3PgyjMQJLqJADZ7LzBdJtAChcQXfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406407;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=isPHHifcJWXVd/C14HEANm51M7mx4Ez1m3SWlFc+G2o=;
-	b=rz5x8bRmcyRVKHU332HBG9OwSsOVXJgu1R15IO5RK+QJUH8w1YiasM1FWZ6r965xnFxL
-	 1EqcDdMmxQFT++87wMD2CVF4MJovAsJp4dFTJ3QjvZu251XQyp/Nwoakiox9u2eNz9HBq
-	 w6WrVLi2lV+h2YQ9E0InueaYhrmJxphmswaQXa3OPaKyQ/+O6Lc59cpULOMXogF8oLR0f
-	 xsDjdVYtBjAlSUUKadPAr+j5qsU4UrXlXohcfNWUnFjJB0yj1NKwyUZeuMvJKn7LJDw8j
-	 HyHuR/zcYSraP9QpNnyQZGLjvUKnqDYTa4NxqN5AkZhIZ3npQwNjYOYjqXjUJntj+Ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406550;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ZUwbaG9ZgR+ssYVNsxnVtoHUsFkyZst3w0ofQpR3MpY=;
+	b=TJPXzWGrM50RYzM5Lryy1X0GlWoGIBhzVR+UKw5hE4X6CJB5524E+CMDUzZPStjlbLck
+	 dJHwJNPktcc8WxQkgDwsrHyX0hUvv7j7h93BRVF9ZlBAQ/1GMyR+kIRfFEtig6ZKVBFCl
+	 qMa9676xoRD3WLzwj62D8ECt5J3tXsQrKQ87gAvT0FliLz9FMyTmHTlqA0m7ym1OrVouw
+	 WXnqz7K1vzlDsUN4To2av3WCtn3zVyrLyyvLVHH2HknHeexXYEjP85QS6+ByREn4bR3Ck
+	 OPodOywAmXR/ZcarXNPxX5dVLUM0ZBwP3SrIIbSnTw2jgWMZDoYTDgKQ/25nNdRWYwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEUoNrTZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FB0606A322;
-	Fri,  4 Dec 2026 17:46:47 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=F3mAKCVp;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8937A606A32C;
+	Fri,  4 Dec 2026 17:49:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8937A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEUoNrTZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4648D1F00936;
-	Fri,  4 Dec 2026 17:46:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796406407;
-	bh=isPHHifcJWXVd/C14HEANm51M7mx4Ez1m3SWlFc+G2o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OEUoNrTZirLdoMtm0KZxeNn63cypCYKl6AZQynCCRJuCoiZ92OCnwbuuohiJjvMxi
-	 w0diWNuBN+USWi8x+TVFEnCdFqWlVT62kKn8uSpNnpfwWewNZZtU+7mJfvkKzUCuqK
-	 QuoyZkoCygHoUSFJ03WX4p6iTllE1JccZY/wUsTwVEy8mrTjHOsMIidP7gESdk8dzp
-	 x9wvFLpjPEwewxxCIrTYjIKw7Py35oOQ6XRqBTU56Be0S19iJtjg0QaXaZNQGJEimE
-	 hdPz1OzrtiGpZVUCIRpj+3uR4xtlXM2SwOStENHuqpuMSAYO9U6afvhhA7CpuG50qm
-	 xQ0Kq6EAi41Xg==
-Date: Fri, 4 Dec 2026 17:46:42 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Ana-Maria Cusco <ana-maria.cusco@analog.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux@analog.com, devicetree@vger.kernel.org,
-	Janani Sunil <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH 01/18] dt-bindings: iio: adc: ad4170-4: Restrict AD4170-4
- only properties
-Message-ID: <20261204-yiddish-gauntlet-64a38b6b68d6@spud>
-References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
- <20261203-ad419x-release-v1-1-18578ab50524@analog.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=F3mAKCVp
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CEE7914BF;
+	Fri,  4 Dec 2026 09:49:05 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3FD423F86F;
+	Fri,  4 Dec 2026 09:49:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796406548; bh=DatLDmctcHlBCrjZba+EN83sy7+Fj2Me4hUAT9zCyKU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=F3mAKCVpSBlDXbyA4e0ohd4c7FJec6Nkidbx+8ECOx7+zq0BDe1IqkGehK92bH97Y
+	 1IiAMbTMsaDlgjZsVVQgKPxRZKTw5mFAdN8eN6L1mZuZNk6iChTUZbtRHiEdvmJaav
+	 PuVd78Qit50+2l24oiwy42bF+7IEQcWmQrX4zbss=
+Message-ID: <74c86391-9eaf-41d7-9ac4-aedaa4de23fd@arm.com>
+Date: Fri, 4 Dec 2026 18:49:05 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,172 +53,498 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="qiRhHB0A07inkomt"
-Content-Disposition: inline
-In-Reply-To: <20261203-ad419x-release-v1-1-18578ab50524@analog.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] arm64: dts: allwinner: add Teclast P85T tablet
+To: Mikhail Kalashnikov <iuncuim@gmail.com>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <cover.1796399781.git.iuncuim@gmail.com>
+ <a0d08ce585205ad9ad87951fce292920d437a285.1796399781.git.iuncuim@gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <a0d08ce585205ad9ad87951fce292920d437a285.1796399781.git.iuncuim@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
---qiRhHB0A07inkomt
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-On Thu, Dec 03, 2026 at 04:19:41PM +0100, Janani Sunil wrote:
-> The binding also covers AD4190-4 and AD4195-4, which lack the integrated
-> DAC, the XTAL1/XTAL2 pins and the third and fourth excitation current
-> sources of AD4170-4. Gate all three on the compatible so only AD4170-4
-> can select them.
->=20
-> AD4190-4 and AD4195-4 also cannot AC excite a bridge through their GPIO
-> outputs, their CHOP_ADC AC excitation codes being reserved. Require both
-> excitation pins and both nonzero excitation currents for AC excited
-> bridges on those devices, so that chopping of the IOUT0 and IOUT1
-> excitation currents remains the only AC excitation mode.
->=20
-> Fixes: 1b3cee41235b ("dt-bindings: iio: adc: Add AD4170-4")
-> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+On 12/4/26 17:01, Mikhail Kalashnikov wrote:
+> The Teclast P85T is an 8-inch tablet that was announced in 2023
+> based on the Allwinner A523 (sun55i) SoC.
+> 
+> Hardware summary:
+>    - Allwinner A523, 8x Cortex-A55 (2 clusters)
+>    - 4 GiB LPDDR3 DRAM
+>    - 64 GiB eMMC
+>    - microSD card slot
+>    - AXP717 main PMIC (battery/charger, USB-C power) and AXP323
+>      companion PMIC
+>    - USB-C port wired to the USB2 OTG controller (also used for charging)
+>    - combined WiFi and Bluetooth module based on AIC8800 (SDIO+UART)
+>    - 800x1280 MIPI-DSI panel; the tablet is known to ship with at least
+>      two panels: JLT080QI26184P31_21D18 and SQ0801_Q4EI317_37A503
+>    - front camera: GalaxyCore GC030A, 640x480
+>    - rear camera: GalaxyCore GC02M1, 2 MP
+>    - Silead GSL1680 touchscreen
+>    - MiraMEMS DA280 accelerometer
+>    - secure boot, but takes any key
+> 
+> This initial submission enables only what mainline supports today:
+> both PMICs, battery/charger, GPU (Panfrost), eMMC, SD card,
+> SDIO WiFi (can be used with out of tree driver), USB device (without
+> otg function), UART0 console, UART1 Bluetooth, I2C0 touchscreen, I2C1
+> accelerometer and the RTC with the external 32 kHz oscillator.
+> 
+> Display (DE/TCON/DSI), PWM backlight, audio codec, cameras (CSI/VIN)
+> and LRADC keys are deliberately left out, as those blocks don't have a
+> binding yet.
+> 
+> The tablet uses secure boot, so it needs a signed TOC0 wrapped image to
+> boot, but it has no key hash burnt into the efuses, so it accepts an
+> image signed with any key. U-Boot support in progress.
+> 
+> Later, a tablet with an Allwinner A537 processor and 3 GB of DRAM was
+> released under the same name. This version is not supported by mainline.
+> 
+> Assisted-by: OpenCode:DeepSeek-V4.1-Flash
+> Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
+
+So I went over the nodes, and compared them to what I looked at before. 
+To me it looks like all comments from previous posts have been 
+addressed, and the other nodes look alright. The voltage rails are hard 
+to get right without a schematic or reliable data from the BSP. If it 
+works this way, we leave it like it is, and can fix things later when we 
+learned more.
+
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+
+Cheers,
+Andre
+
 > ---
->  .../devicetree/bindings/iio/adc/adi,ad4170-4.yaml  | 81 ++++++++++++++++=
-++++--
->  1 file changed, 75 insertions(+), 6 deletions(-)
->=20
-> diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml =
-b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
-> index da93213d12d4..ef5ca2ed8210 100644
-> --- a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
-> +++ b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
-> @@ -134,17 +134,86 @@ properties:
->        maximum: 8
-> =20
->  allOf:
-> -  # Some devices don't have integrated DAC
-> +  # Only AD4170-4 has an integrated DAC. On the other devices, the DAC o=
-utput is
-> +  # not routed to the multiplexer either, making mux input number 20 res=
-erved.
->    - if:
->        properties:
->          compatible:
-> -          contains:
-> -            enum:
-> -              - adi,ad4190-4
-> -              - adi,ad4195-4
-> +          not:
-> +            contains:
-> +              const: adi,ad4170-4
->      then:
->        properties:
->          ldac-gpios: false
-> +      patternProperties:
-> +        "^channel@[0-9a-f]$":
-> +          properties:
-> +            diff-channels:
-> +              items:
-> +                anyOf:
-> +                  - maximum: 19
-> +                  - minimum: 21
+>   arch/arm64/boot/dts/allwinner/Makefile        |   1 +
+>   .../allwinner/sun55i-a523-teclast-p85t.dts    | 400 ++++++++++++++++++
+>   2 files changed, 401 insertions(+)
+>   create mode 100644 arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
+> 
+> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
+> index d1f768dd6..f297bf77d 100644
+> --- a/arch/arm64/boot/dts/allwinner/Makefile
+> +++ b/arch/arm64/boot/dts/allwinner/Makefile
+> @@ -64,6 +64,7 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-2024.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-h.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-plus.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-sp.dtb
+> +dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a523-teclast-p85t.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a527-cubie-a5e.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-avaota-a1.dtb
+> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts b/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
+> new file mode 100644
+> index 000000000..ff3cf7e0f
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
+> @@ -0,0 +1,400 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+> +/*
+> + * Copyright (C) 2026 Mikhail Kalashnikov <iuncuim@gmail.com>
+> + */
 > +
-
-> +  # Only AD4170-4 can be clocked by an external crystal. The other devic=
-es
-> +  # have no XTAL1 and XTAL2 pins.
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          not:
-> +            contains:
-> +              const: adi,ad4170-4
-> +    then:
-> +      properties:
-> +        clock-names:
-> +          const: ext-clk
-
-huh, doesn't this say implement the opposite of the comment?
-
+> +/dts-v1/;
 > +
-> +  # AD4170-4 has four excitation current sources. The other devices have=
- two.
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          not:
-> +            contains:
-> +              const: adi,ad4170-4
-> +    then:
-> +      patternProperties:
-> +        "^channel@[0-9a-f]$":
-> +          properties:
-> +            adi,excitation-pin-2: false
-> +            adi,excitation-pin-3: false
-> +            adi,excitation-current-2-microamp: false
-> +            adi,excitation-current-3-microamp: false
-
-This one seems to match.
-
+> +#include "sun55i-a523.dtsi"
 > +
-> +  # Only AD4170-4 can AC excite a bridge with its GPIO outputs. On the o=
-ther
-> +  # devices, an AC excited bridge needs chopped excitation currents on I=
-OUT0
-> +  # and IOUT1, which must be nonzero. The driver also requires them to b=
-e equal.
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          not:
-> +            contains:
-> +              const: adi,ad4170-4
-> +    then:
-> +      patternProperties:
-> +        "^channel@[0-9a-f]$":
-> +          if:
-> +            properties:
-> +              adi,sensor-type:
-> +                contains:
-> +                  const: weighscale
-> +            required:
-> +              - adi,sensor-type
-> +              - adi,excitation-ac
-> +          then:
-> +            required:
-> +              - adi,excitation-pin-0
-> +              - adi,excitation-pin-1
-> +              - adi,excitation-current-0-microamp
-> +              - adi,excitation-current-1-microamp
-> +            properties:
-> +              adi,excitation-current-0-microamp:
-> +                minimum: 1
-> +              adi,excitation-current-1-microamp:
-> +                minimum: 1
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +/ {
+> +	model = "Teclast P85T";
+> +	compatible = "teclast,p85t", "allwinner,sun55i-a523";
+> +	chassis-type = "tablet";
+> +
+> +	aliases {
+> +		serial0 = &uart0;
+> +	};
+> +
+> +	battery: battery {
+> +		compatible = "simple-battery";
+> +		constant-charge-current-max-microamp = <800000>;
+> +		voltage-max-design-microvolt = <4400000>;
+> +		charge-full-design-microamp-hours = <5000000>;
+> +		energy-full-design-microwatt-hours = <19250000>;
+> +	};
+> +
+> +	chosen {
+> +		stdout-path = "serial0:115200n8";
+> +	};
+> +
+> +	ext_osc32k: ext-osc32k-clk {
+> +		#clock-cells = <0>;
+> +		compatible = "fixed-clock";
+> +		clock-frequency = <32768>;
+> +		clock-output-names = "ext_osc32k";
+> +	};
+> +
+> +	wifi_pwrseq: pwrseq {
+> +		compatible = "mmc-pwrseq-simple";
+> +		reset-gpios = <&r_pio 1 1 GPIO_ACTIVE_LOW>; /* PM1 */
+> +		post-power-on-delay-ms = <200>;
+> +	};
+> +
+> +	reg_vcc5v: vcc5v {
+> +		/* board wide 5V supply from the USB-C connector */
+> +		compatible = "regulator-fixed";
+> +		regulator-name = "vcc-5v";
+> +		regulator-min-microvolt = <5000000>;
+> +		regulator-max-microvolt = <5000000>;
+> +		regulator-always-on;
+> +	};
+> +
+> +	reg_vmmc1: vmmc1 {
+> +		compatible = "regulator-fixed";
+> +		regulator-name = "vcc-wifi";
+> +		regulator-min-microvolt = <3300000>;
+> +		regulator-max-microvolt = <3300000>;
+> +		vin-supply = <&reg_aldo3>;
+> +		gpio = <&r_pio 0 7 GPIO_ACTIVE_HIGH>;	/* PL7 */
+> +		enable-active-high;
+> +	};
+> +};
+> +
+> +&gpu {
+> +	mali-supply = <&reg_dcdc2>;
+> +	status = "okay";
+> +};
+> +
+> +&i2c0 {
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&i2c0_pins>;
+> +	clock-frequency = <400000>;
+> +	status = "okay";
+> +
+> +	touchscreen@40 {
+> +		compatible = "silead,gsl1680";
+> +		reg = <0x40>;
+> +		interrupt-parent = <&pio>;
+> +		interrupts = <7 9 IRQ_TYPE_EDGE_FALLING>; /* PH9 */
+> +		power-gpios = <&pio 7 10 GPIO_ACTIVE_HIGH>; /* PH10 */
+> +		firmware-name = "gsl1680-teclast-p85t.fw";
+> +		touchscreen-size-x = <1792>;
+> +		touchscreen-size-y = <1152>;
+> +		touchscreen-inverted-y;
+> +		touchscreen-swapped-x-y;
+> +		silead,max-fingers = <5>;
+> +		avdd-supply = <&reg_cldo2>;
+> +	};
+> +};
+> +
+> +&i2c0_pins {
+> +	drive-strength = <10>;
+> +	bias-pull-up;
+> +};
+> +
+> +&i2c1 {
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&i2c1_pins>;
+> +	status = "okay";
+> +
+> +	accelerometer@26 {
+> +		compatible = "miramems,da280";
+> +		reg = <0x26>;
+> +		interrupt-parent = <&pio>;
+> +		interrupts = <7 11 IRQ_TYPE_LEVEL_LOW>; /* PH11 */
+> +	};
+> +};
+> +
+> +&i2c1_pins {
+> +	drive-strength = <10>;
+> +	bias-pull-up;
+> +};
+> +
+> +&mmc0 {
+> +	vmmc-supply = <&reg_cldo3>;
+> +	cd-gpios = <&pio 5 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; /* PF6 */
+> +	bus-width = <4>;
+> +	status = "okay";
+> +};
+> +
+> +&mmc1 {
+> +	vmmc-supply = <&reg_vmmc1>;
+> +	vqmmc-supply = <&reg_bldo1>;
+> +	mmc-pwrseq = <&wifi_pwrseq>;
+> +	bus-width = <4>;
+> +	non-removable;
+> +	status = "okay";
+> +
+> +	wifi@1 {
+> +		reg = <1>;
+> +		interrupt-parent = <&r_pio>;
+> +		interrupts = <1 0 IRQ_TYPE_LEVEL_LOW>; /* PM0 */
+> +		interrupt-names = "host-wake";
+> +	};
+> +};
+> +
+> +&mmc2 {
+> +	vmmc-supply = <&reg_cldo3>;
+> +	vqmmc-supply = <&reg_cldo1>;
+> +	bus-width = <8>;
+> +	non-removable;
+> +	cap-mmc-hw-reset;
+> +	mmc-ddr-1_8v;
+> +	mmc-hs200-1_8v;
+> +	status = "okay";
+> +};
+> +
+> +&mmc2_pins {
+> +	drive-strength = <40>;
+> +};
+> +
+> +&pio {
+> +	vcc-pb-supply = <&reg_cldo3>;
+> +	vcc-pc-supply = <&reg_cldo1>;
+> +	vcc-pf-supply = <&reg_cldo3>;
+> +	vcc-pg-supply = <&reg_bldo1>;
+> +	vcc-ph-supply = <&reg_cldo3>;
+> +};
+> +
+> +&r_i2c0 {
+> +	status = "okay";
+> +
+> +	axp717: pmic@34 {
+> +		compatible = "x-powers,axp717";
+> +		reg = <0x34>;
+> +		interrupt-controller;
+> +		#interrupt-cells = <1>;
+> +		interrupts-extended = <&nmi_intc 0 IRQ_TYPE_LEVEL_LOW>;
+> +		vin1-supply = <&reg_vcc5v>;
+> +		vin2-supply = <&reg_vcc5v>;
+> +		vin3-supply = <&reg_vcc5v>;
+> +		vin4-supply = <&reg_vcc5v>;
+> +		aldoin-supply = <&reg_vcc5v>;
+> +		bldoin-supply = <&reg_vcc5v>;
+> +		cldoin-supply = <&reg_vcc5v>;
+> +
+> +		adc {
+> +			compatible = "x-powers,axp717-adc";
+> +			#io-channel-cells = <1>;
+> +		};
+> +
+> +		battery-power {
+> +			compatible = "x-powers,axp717-battery-power-supply";
+> +			monitored-battery = <&battery>;
+> +		};
+> +
+> +		regulators {
+> +			/* Supplies the "little" cluster (1.4 GHz cores) */
+> +			reg_dcdc1: dcdc1 {
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <900000>;
+> +				regulator-max-microvolt = <1160000>;
+> +				regulator-name = "vdd-cpul";
+> +			};
+> +
+> +			reg_dcdc2: dcdc2 {
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <920000>;
+> +				regulator-max-microvolt = <920000>;
+> +				regulator-name = "vdd-gpu-sys";
+> +			};
+> +
+> +			reg_dcdc3: dcdc3 {
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <1260000>;
+> +				regulator-max-microvolt = <1260000>;
+> +				regulator-name = "vdd-dram";
+> +			};
+> +
+> +			reg_aldo1: aldo1 {
+> +				/* camera sensor AVDD */
+> +				regulator-min-microvolt = <2800000>;
+> +				regulator-max-microvolt = <2800000>;
+> +				regulator-name = "avdd-csi";
+> +			};
+> +
+> +			reg_aldo2: aldo2 {
+> +				/* camera sensor IOVDD */
+> +				regulator-min-microvolt = <1800000>;
+> +				regulator-max-microvolt = <1800000>;
+> +				regulator-name = "iovdd-csi";
+> +			};
+> +
+> +			reg_aldo3: aldo3 {
+> +				/*
+> +				 * supplies the I2C pins for this PMIC
+> +				 * and the WiFi module
+> +				 */
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <3300000>;
+> +				regulator-max-microvolt = <3300000>;
+> +				regulator-name = "vcc-pl-pm";
+> +			};
+> +
+> +			reg_aldo4: aldo4 {
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <1800000>;
+> +				regulator-max-microvolt = <1800000>;
+> +				regulator-name = "vcc-pll-dxco-avcc";
+> +			};
+> +
+> +			reg_bldo1: bldo1 {
+> +				/* WiFi module 1.8V */
+> +				regulator-min-microvolt = <1800000>;
+> +				regulator-max-microvolt = <1800000>;
+> +				regulator-name = "vcc-wifi-1v8";
+> +			};
+> +
+> +			reg_bldo2: bldo2 {
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <1800000>;
+> +				regulator-max-microvolt = <1800000>;
+> +				regulator-name = "vcc-dram-1v8";
+> +			};
+> +
+> +			reg_bldo3: bldo3 {
+> +				/* camera sensor DVDD/cameravdd */
+> +				regulator-min-microvolt = <2800000>;
+> +				regulator-max-microvolt = <2800000>;
+> +				regulator-name = "vcc-csi";
+> +			};
+> +
+> +			reg_bldo4: bldo4 {
+> +				/* camera sensor DVDD */
+> +				regulator-min-microvolt = <1200000>;
+> +				regulator-max-microvolt = <1200000>;
+> +				regulator-name = "dvdd-csi";
+> +			};
+> +
+> +			reg_cldo1: cldo1 {
+> +				/* codec CPVIN, SD/eMMC 1.8V IO */
+> +				regulator-min-microvolt = <1800000>;
+> +				regulator-max-microvolt = <1800000>;
+> +				regulator-name = "vcc-codec-mmc";
+> +			};
+> +
+> +			reg_cldo2: cldo2 {
+> +				/* touch panel supply */
+> +				regulator-min-microvolt = <3300000>;
+> +				regulator-max-microvolt = <3300000>;
+> +				regulator-name = "vcc-ctp";
+> +			};
+> +
+> +			reg_cldo3: cldo3 {
+> +				/* SD/eMMC VMMC, codec VDD, UART0, g-sensor */
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <3300000>;
+> +				regulator-max-microvolt = <3300000>;
+> +				regulator-name = "vcc-io-mmc";
+> +			};
+> +
+> +			reg_cldo4: cldo4 {
+> +				/* LCD panel supply */
+> +				regulator-min-microvolt = <3300000>;
+> +				regulator-max-microvolt = <3300000>;
+> +				regulator-name = "vcc-lcd";
+> +			};
+> +
+> +			reg_cpusldo: cpusldo {
+> +				/* supplies the management core */
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <900000>;
+> +				regulator-max-microvolt = <900000>;
+> +				regulator-name = "vdd-cpus";
+> +			};
+> +		};
+> +
+> +		usb-power {
+> +			compatible = "x-powers,axp717-usb-power-supply";
+> +			input-current-limit-microamp = <1750000>;
+> +		};
+> +	};
+> +
+> +	axp323: pmic@36 {
+> +		compatible = "x-powers,axp323";
+> +		reg = <0x36>;
+> +		#interrupt-cells = <1>;
+> +		interrupt-controller;
+> +		vin1-supply = <&reg_vcc5v>;
+> +		vin2-supply = <&reg_vcc5v>;
+> +		vin3-supply = <&reg_vcc5v>;
+> +
+> +		regulators {
+> +			aldo1 {
+> +				/* not connected */
+> +			};
+> +
+> +			dldo1 {
+> +				/* not connected */
+> +			};
+> +
+> +			/* Supplies the "big" cluster (1.8 GHz cores) */
+> +			reg_dcdc1_323: dcdc1 {
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <900000>;
+> +				regulator-max-microvolt = <1160000>;
+> +				regulator-name = "vdd-cpub";
+> +			};
+> +
+> +			/* DCDC2 is polyphased with DCDC1 */
+> +
+> +			/* Some RISC-V management core related voltage */
+> +			reg_dcdc3_323: dcdc3 {
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <900000>;
+> +				regulator-max-microvolt = <900000>;
+> +				regulator-name = "vdd-dnr";
+> +			};
+> +		};
+> +	};
+> +};
+> +
+> +&r_pio {
+> +/*
+> + * Specifying the supply would create a circular dependency.
+> + *
+> + *	vcc-pl-supply = <&reg_aldo3>;
+> + */
+> +	vcc-pm-supply = <&reg_aldo3>;
+> +};
+> +
+> +&rtc {
+> +	clocks = <&r_ccu CLK_BUS_R_RTC>, <&osc24M>,
+> +		 <&r_ccu CLK_R_AHB>, <&ext_osc32k>;
+> +	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
+> +	assigned-clocks = <&rtc CLK_OSC32K>;
+> +	assigned-clock-rates = <32768>;
+> +};
+> +
+> +&uart0 {
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&uart0_pb_pins>;
+> +	status = "okay";
+> +};
+> +
+> +&uart1 {
+> +	/* Bluetooth HCI, 4-wire with RTS/CTS */
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+> +	uart-has-rtscts;
+> +	status = "okay";
+> +};
+> +
+> +&usb_otg {
+> +	/*
+> +	 * The USB-C port is the primary power supply; VBUS control is not
+> +	 * wired in mainline (AXP717 has no drivevbus), so the port can only
+> +	 * act as a USB device powered from the host side.
+> +	 */
+> +	dr_mode = "peripheral";
+> +	status = "okay";
+> +};
+> +
+> +&usbphy {
+> +	usb0_vbus_det-gpios = <&pio 7 13 GPIO_ACTIVE_HIGH>;	/* PH13 */
+> +	status = "okay";
+> +};
 
-As, I think, does this one.
-
-> =20
->    # Require to specify the interrupt pin when using interrupts
->    - if:
-> @@ -198,7 +267,7 @@ patternProperties:
->            17: Internal temperature sensor
->            18: (AVDD-AVSS)/5
->            19: (IOVDD-DGND)/5
-> -          20: DAC output
-> +          20: DAC output (AD4170-4 only)
->            21: ALDO
->            22: DLDO
->            23: AVSS
->=20
-> --=20
-> 2.43.0
->=20
-
---qiRhHB0A07inkomt
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxL8ggAKCRB4tDGHoIJi
-0t6OAP948Vlt7BYvC7Y8E9dR/ce2v0cko0sN1XpaKKB40rcR2AEAvIkoXEEV9chl
-cvgGhnVNxDWFGDzWSTdyDral4ixRrgc=
-=U0dn
------END PGP SIGNATURE-----
-
---qiRhHB0A07inkomt--
