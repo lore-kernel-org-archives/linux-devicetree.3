@@ -1,85 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416304;
-	b=bZ0jc9p3YQYTujOVeazQI0/80coUDENVF9qpAxIg5xDF9GtKW7WK14Wf5wub6EnLOsZ8
-	 19QD8jI9vhvnpF8y8GAKuMavMJ/8vEca15UXTqb/sOayZHOxQEXUOW05E2JXqvVbV8s25
-	 qUOsSuw6mlDZBKa43qbRQGJyf6cDBgsib0iVK/RK3wBnJYlEonPn4b0e914JQSF27AK3j
-	 +bHDbnkqMBKy9xEgDFQBeZj6I/Ofhd1IAlZm6PnwnjsV3IVlq+fHLzLkNXubinS7un75x
-	 3wxwKz9xS4xsYxidF0hFdNww4F5qcWjYsmz3ea+TeC/nTICz9eVOJ0fwmgtq7wu75NA==
+	t=1796416313;
+	b=dObGP7rmWHxqRm1GakIkuz5pV7j8tU5fUbQg8Sf6y1WQRhdIfXwEVrzJywyXO/eWbFcI
+	 9VIYFF+Erxo7xDMxVYtkgPIPVRMDG4AWY96q7cwwx5Gvn+mf4LMQj78kQMPO/++CXCwrx
+	 3jWK12jj9Fwe9E2xeo7HaYxvhaHRBHCufOF8tw1ZqSZgi3c9tH/A219Sbtgq/24Uk8Sh2
+	 HtCx/RQ9fQGLYLBJXlkXS9+stKXpE/gH0tp4QrhPQOrZMK7cRcVbiqDoJ+EeTmMxRdI39
+	 xa7inT9aPV43LQe5E03j8Eiuy61Y4hvrslG1xQ055vV3M56sqQnFCUzimVDgKSuZZHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416304;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=eN9Eu33tHbl72Au28EywwghKCNJzBbTJPDzFU42wBZo=;
-	b=UNVjANlxEuMK6V/D2GeIzASW+ofUwQF8voLdFbCy8rrmJCYzQXxbImHs7EVVWLMySmm0
-	 HA1AujnQPfcBkj7GOms2cczl6yiiA8iYTEkGYcd8YMsEIN0U8Y+b8jfb56ov6j/3lgDyw
-	 RfcLpz70pUCIopjp1sVOh+Abg/4NImGLz7PNotq95QUDLL3wO9ZAN6rKf+NfeppNZxEiw
-	 bd1Zv+2T2JA5yWfDyj+pJXvA9wClctSjrvo/t/tMY/aNmBBg3W3J/NlDVnJcEirQehP+R
-	 bYwuLzKPjk3aBkBLEqBhdKeRs3qgAaGWl049/N887jwyZ6HFCNbGoG6797m+0vAAYYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416313;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wLkabxXfAEtamu4dNQIvlThslk5UmX2JXuNFzZc+yso=;
+	b=Brdh4Dr8u6TZpzs6b2IVTv+tyse11b2/Cb66N1MuEUcyGIJdOWmJ+E0AgBr/AN2bciSm
+	 /rwU7vAde/0pYW+cN/tn02rjnLxpd2xR8MDTD2OSC/Xwv0VsEMmDGhwmqZrud/XKa6sbq
+	 MbCV+Fpa+knyZwTuyp4W1NaiuPYpavCgvVHcD9kqhOBEmAG/xOg/NBOjRD/9eFBMKCk4l
+	 Rn2PLR5JUlcGU5uyNRtouRX8UKwuGzkq+k9caygTpgpwxjAP1xHuIBLerFnsditqwlKHS
+	 lmJm75MG4JHyE8MyuDrrmGqq/hYZxaqY7zlYu9cSUHH5CTbP3zIpoYbslxcvXkuU5Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ieee.org;
-	spf=pass smtp.mailfrom=ieee.org;
-	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=eWpWASVu;
-	arc=none smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9K1xMP9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3749606A32C
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 20:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3749606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 267A5606A322;
+	Fri,  4 Dec 2026 20:31:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=eWpWASVu
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-845788309b4so584033a34.1
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 12:31:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ieee.org; s=google; t=1796416302; x=1797021102; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eN9Eu33tHbl72Au28EywwghKCNJzBbTJPDzFU42wBZo=;
-        b=eWpWASVuAseN7ZaD97WS1LRpvUIT4jVYCp99AFptAj1Y5tlIyjAprkeyKBCtHdFTGa
-         N/+3BMZUketuP8ACoQUrIGOvceAVAC07tvgfhKl/icafafdi0fyEes5bwj3UMZxnfc3p
-         /qNNt0Q4wA5RBNF5bi3YgkBYU7wI18X5Adolc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796416302; x=1797021102;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eN9Eu33tHbl72Au28EywwghKCNJzBbTJPDzFU42wBZo=;
-        b=WE4OhmthZ1T2IjV5kLDIrXxGyQZ5VBhdmPzrS1WStMHSZkTR/HOEPby+5YYLwPmuqi
-         Y7b/yZjWJML5d4ZyvpeVmDq1SdSP1D5C4LlkdRjrE/p1DGE7Nyzg3UjVH82tH60KnlcD
-         kUlR/jweXC7Dh03arMMTD2fg5Ngk/BN98XnVTUJXlgSbrj5w/j3gngtyNgIZYtsIcN2D
-         l/mLJ0kgVtmpUwaBDwC9RUsrJCotBx9uC1m65kxozrywcETRC9eXdwXDKhzNi6oW/xWp
-         H81rYA4SdRCmNGh0kEEWCGYM/fEemM6+gCYlpW3pdn/2LRfv+7CzHO+WLaFjUsI0A9Mu
-         1Qgg==
-X-Forwarded-Encrypted: i=1; AL+hErG/G+6YVT1Ca4Y5gjWCvNCJRTilfHvwh1GRAIsdoTJ9ITZR0MeI5Cm7lwIwR7wpFXzup+Ub+QnCVTgn@vger.kernel.org
-X-Gm-Message-State: APuU4Z+BVvTGmVMExW8MHf+QD3qq97iEQviCsFN7Me2wcKbWFmWZxLz2
-	xSm8aSGrD+wv+CmYhOvYtFEuX004m9FICqofnBCoIai/MwMSPN1fafwVJ95NG+LFng==
-X-Gm-Gg: AZFdTZd7BJIwU8QNKVtpdu2EeUAYPlrmWu3uPqHodybfVssbYI3kn1qXd47lltAzqz+
-	kGOtfkniX0mCaElfMgCnUbIOBJQsIdos4n43Q1nkvA3ZlLJ40HJ+1tAdGzJR/Cxi4yp2KfsPC0S
-	phTL6zgy6S+pEtrYdmfuay/fMzYwozZcCRlmKA8DqLetOyCQNphStS7mwHbxeZQJ8m6sVkv1VB4
-	AA64JkiXn45HYZMCxX29wOpTHquIHdcb13tILYERO9K9fVdduWTVLqP9GHXvuufjGSQUlalm/Mj
-	N57c56bReyihkFvpHpz4Hqslx1eupRy968Pp9/a/Rw/spec9xNM0a5jKYOy/FZdXX2/eSSdA/w8
-	K7qDxwgC0g6u+3CMKx+RMmyPlvJHYogtIG+qRsSdUc1owPzaj74rWduJQ91eGZD9s8a09X75tfX
-	p+rIE9hKAEl3e09rwJqjj2Ud3Pa0RN2opZixceY7Wv/d7wnOkaQMhec4zfM7dnLcydjqGxmXnQk
-	1XdrYEjYPuyynq4+6152dkKwbPpkax+PmZ3bqnLyt8Gseh3N1s/mX8AYcP7CztKQYuWOB5UbAyy
-	IxR9BIIzk92hDGdqveE8pPxRYQ==
-X-Received: by 2002:a05:6830:230b:b0:862:c3b7:c2b0 with SMTP id 46e09a7af769-863f898c267mr4087737a34.9.1796416301957;
-        Fri, 04 Dec 2026 12:31:41 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.googlemail.com with ESMTPSA id 46e09a7af769-863f815f24dsm3124220a34.3.2026.12.04.12.31.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 12:31:41 -0800 (PST)
-Message-ID: <10a2087e-71bd-4601-8587-514d4736217d@ieee.org>
-Date: Fri, 4 Dec 2026 14:31:40 -0600
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9K1xMP9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F22E1F00A06;
+	Fri,  4 Dec 2026 20:31:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796416312;
+	bh=wLkabxXfAEtamu4dNQIvlThslk5UmX2JXuNFzZc+yso=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Y9K1xMP9NBArCsscyZ2OUPj7PGcVud2l/fT8JkwxCoPPOSN759tZQmAkRfQyRiF41
+	 yv4vj4VbJJ05X0yH5DOGqhHbuxatylSr5B8tNIn9bDkvW4uDMkhQHY8N+DGS9cyrW8
+	 ZRqzhmYwqhVL9Vh/CL/aGWY/dQOvknReoKTKTgi26qzBia5jbRLk0vfkxOAqecIsSB
+	 5IqndT7O+9ZTYlcb9dRtZbBbrFz7bVjMNw0Tq1aiW1+kizRpoOoJPKnVaacMu0R+db
+	 /KgdgmlXE5f2msqIRBZWUQCkTGH3l8bNjzj3SbRqofSR7wrMd3F387Bvamwl3eExMu
+	 5cJrSXNhyG3Vg==
+Date: Fri, 4 Dec 2026 14:31:51 -0600
+From: Rob Herring <robh@kernel.org>
+To: EMCP333 <emcp@enser.io>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Matthias Schiffer <matthias.schiffer@ew.tq-group.com>,
+	Vincent Huang <vincent.huang@tw.synaptics.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Casey Connolly <casey.connolly@linaro.org>,
+	linux-input@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: input: syna,rmi4: Document wakeup-source
+Message-ID: <20261204203151.GA1173595-robh@kernel.org>
+References: <20261122-b4-rmi4-wakeup-v1-0-1b662be4a9d6@enser.io>
+ <20261122-b4-rmi4-wakeup-v1-1-1b662be4a9d6@enser.io>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,56 +67,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 1/3] dt-bindings: net: qcom,ipa: add
- qcom,sc8180x-ipa compatible
-To: robertijtsma@gmail.com, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Alex Elder <elder@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-References: <20261126-qcom-ipa-sc8180x-v2-0-89eba621da95@gmail.com>
- <20261126-qcom-ipa-sc8180x-v2-1-89eba621da95@gmail.com>
-Content-Language: en-US
-From: Alex Elder <elder@ieee.org>
-In-Reply-To: <20261126-qcom-ipa-sc8180x-v2-1-89eba621da95@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261122-b4-rmi4-wakeup-v1-1-1b662be4a9d6@enser.io>
 
-On 11/26/26 2:14 AM, Robert Ijtsma via B4 Relay wrote:
-> From: Robert Ijtsma <robertijtsma@gmail.com>
+On Sun, Nov 22, 2026 at 05:13:50AM +0000, EMCP333 wrote:
+> The I2C core already turns a "wakeup-source" property into a
+> wakeup-capable device: of_i2c_get_board_info() sets I2C_CLIENT_WAKE and
+> i2c_device_probe() then calls device_init_wakeup() and
+> dev_pm_set_wake_irq(). rmi_driver additionally arms the attention IRQ
+> with enable_irq_wake() in rmi_disable_irq() when device_may_wakeup() is
+> true.
+
+What Linux does isn't really relevant to the binding.
+
 > 
-> Document the Qualcomm SC8180X (IPA v4.1) compatible string in the
-> Qualcomm IPA binding.
+> The binding does not list the property, so a board that sets it fails
+> dtbs_check:
 > 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
-
-Looks good.
-
-Reviewed-by: Alex Elder <elder@riscstar.com>
-
-(Looking at these patches now...)
-
-
-> ---
->   Documentation/devicetree/bindings/net/qcom,ipa.yaml | 1 +
->   1 file changed, 1 insertion(+)
+>   sdm845-oneplus-fajita.dtb: synaptics-rmi4-i2c@20 (syna,rmi4-s3706b):
+>     Unevaluated properties are not allowed ('wakeup-source' was unexpected)
 > 
-> diff --git a/Documentation/devicetree/bindings/net/qcom,ipa.yaml b/Documentation/devicetree/bindings/net/qcom,ipa.yaml
-> index 38e3830512feb375572c8801e06fbb97c33d9d89..99e5464dc47e53514dc8012ecd06654789ef6019 100644
-> --- a/Documentation/devicetree/bindings/net/qcom,ipa.yaml
-> +++ b/Documentation/devicetree/bindings/net/qcom,ipa.yaml
-> @@ -48,6 +48,7 @@ properties:
->             - qcom,msm8998-ipa
->             - qcom,sc7180-ipa
->             - qcom,sc7280-ipa
-> +          - qcom,sc8180x-ipa
->             - qcom,sdm845-ipa
->             - qcom,sdx55-ipa
->             - qcom,sdx65-ipa
-> 
+> Allow it.
 
+Why is allowing the correct thing? That's what the commit message should 
+say. That boils down to the synaptics device is capable of waking up a 
+sleeping system by ??? (touch event or ...).
+
+> 
+> The code and this changelog were prepared with the help of an AI coding
+> assistant. The submitter has reviewed both and takes responsibility for
+> them.
+> 
+> Signed-off-by: EMCP333 <emcp@enser.io>
+
+Need a name here.
+
+Rob
