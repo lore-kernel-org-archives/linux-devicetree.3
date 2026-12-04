@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.202.87.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796367038;
-	b=sJppiwp5Rah2jQOX8TwETi84CfLs/M3GxDvJevR91AZqPWWphHNATJcANqDeAMJymv0Z
-	 O4j4/oQ4yT8KzehoDc+kVTrF8+L/Lw26ujHf+I1koGC+xF+aw9n+nFYPLkFtaBIKyHtzg
-	 C4BLvoTfTzpyuXJIuqxSAmY/vbUqpcxD3TcRQbDI9FIbZ80RAgXIN9vdO42NXKognyvlB
-	 pgFavJf9Te9JdDCeCNSlNTr09+Imsoq6xHWeHIRMx9HqXoxtkVI3DxNCxAgmIz2EiDrBw
-	 sGAfgD/2ZVZTJP6VSM5naWOH5CWdC6gGQiWiTIOdEUVXA6J6SbroHohenJPk3d+PG2A==
+	t=1796367179;
+	b=lRnwAakcZj6ink1vPtIkmQGq3LNcPcypeG/3SlPUqW2UevtHcDcbbybDaQOJKArvN8QS
+	 fv8W89GGDRJ+jxWqZNGcnmYTcp6shFyAaIWTO9tWe3lqp1gJPccLqQXOdmhIDVGAqmE6/
+	 BI5yKNZnFUZ1tOtqXxa07ACfsWKdnqotdvXHW/iLe1a1+3xmVD9qRtLeK0VcL0vUEvjKa
+	 Ag7YHER0oBNHykWZvduDn20Q4IrtjKCkxWF9PGX49l3hcG5n9DqDR7X4nAXK4+1tkpe8w
+	 WRcf88ljpY/5IQ4EnBrFQwZ36pbthgQIoReo6YyYERo7mwbYwwVLCdcGW+8idjKZMkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796367038;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 Received:Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-originating-ip:x-tm-snts-smtp:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-MAIL;
-	bh=LkTcDVlcxbK531M7qXcjEzNbDe0mkRSnCCGyXuwsszU=;
-	b=BHgtHXMzFxj908GmyEJNZy9l43Hn0HKKuPYIikB3WeIOD6c3VAZ2K2nF1lDu/ZrEUlcu
-	 dwzcza+BXTnZHo4+dFKF3ZIqGKu1INIQaDwSWcyPzW1Sm/EOOS0YuhyDyrjnyxwBdKH8U
-	 ujPu4nBAYdb15jaZfA1O/CNp0xWWTktHW7c8A33XoPto4fQwsqkIleEX2KemvHbmxxOLh
-	 ZrWQqsIXDZVO7sD7/3HOwf9QCk8G+m6a+w4N9rKlc5eNrZlkco5On1xK6HH6QrJ8QGASH
-	 Z1zZQyasLK+lKfaL1ocDkqZWwSar8pdTDh5UORQvMEE8xOI2fsIiwSXKVlqza5Bb3uQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796367179;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Oh6Kyie+74rDycNuuRFd126DUxI26ozP+x6HMFC4hwo=;
+	b=kC1EV5sPws8kZ0W32exeQeOEbPd3Qt5D7N5PDJ7pmYv4rJrA8aAuly5al/Oaqgy3hsGH
+	 YrKtKg1QldFrNKhmTT9q6iTHYuTu+PIBIF9ZADRJD2IHqRMuTCe91GKjvyEj/TmVM+fhN
+	 JgFAS3OOgCJJmZXJ8lGOZchyJeD9tN/qPJO7P5GLRXExX7AeaUYcH0gIHUC7SyWArJ3Yx
+	 DYWGS2wziX6/KS1rVb1WqtBE4+aNz5r45BhGibcJwz3hsFKjf6PopEzed7TiXZhVRCKER
+	 MpKuoZUIYFXrj5EWd6AVTp8j/0i7MVm1B+i6JyfG0QZvNutLXgq27KMyg+ALr6cFZlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ite.com.tw;
-	spf=pass smtp.mailfrom=ite.com.tw;
-	dkim=pass header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=k38lYvtK;
-	arc=none smtp.remote-ip=210.202.87.179
-Received: from ironport.ite.com.tw (unknown [210.202.87.179])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCEVaCsf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AAF5606A322;
-	Fri,  4 Dec 2026 06:50:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AAF5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ite.com.tw
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ite.com.tw
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A99C0606A322
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:52:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=k38lYvtK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=ite.com.tw; s=dkim;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=LkTcDVlcxbK531M7qXcjEzNbDe0mkRSnCCGyXuwsszU=;
-  b=k38lYvtKFbyUAXAH2Jflk8suK9BRFEl/Of7lZnVmUSuM8m9fppp5n/k4
-   HBZBR0d813m+9J5G6tlh3jCXQmaasp/gHK8Z1IbFVhKpFnhImmpfYiL8f
-   D3lHOd0gKaSuP9/h/ZH1PwqUYZy4XqfJ7vALsSxTZmI1HxEkWcC+7ydHj
-   kum8bxxVX3DNDuI5q8DbxTCoa8ZYSq3oQS38su78aOVSJEW6llIuzj6aP
-   5my6USV2EWilZVCURB6OgxQd+O+O1KczLQLx5XsLa8jn7Mc7/7cIMhjLP
-   3xVpPL+lnzpHuUVxZqXAKzMsFPoEDdQ2ChelT3pzwMH7KjjONDZodufMq
-   Q==;
-X-CSE-ConnectionGUID: qFCpQ4gMTEO4L5yMCyq21w==
-X-CSE-MsgGUID: dgenMKZjRWCJs+Bd3znsLQ==
-Received: from unknown (HELO mse.ite.com.tw) ([192.168.35.30])
-  by ironport.ite.com.tw with ESMTP; 04 Dec 2026 14:50:35 +0800
-Received: from hscmail1.internal.ite.com.tw (HSCMAIL2.internal.ite.com.tw [192.168.35.41])
-	by mse.ite.com.tw with ESMTP id 6B46oX88097682;
-	Fri, 4 Dec 2026 14:50:33 +0800 (+08)
-	(envelope-from amber.kao@ite.com.tw)
-Received: from HSCMAIL1.internal.ite.com.tw (192.168.35.58) by
- HSCMAIL2.internal.ite.com.tw (192.168.35.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 14:50:31 +0800
-Received: from HSCMAIL1.internal.ite.com.tw ([fe80::d4ad:7d1f:bb56:79ee]) by
- HSCMAIL1.internal.ite.com.tw ([fe80::d4ad:7d1f:bb56:79ee%6]) with mapi id
- 15.02.2562.057; Fri, 4 Dec 2026 14:50:31 +0800
-From: <amber.kao@ite.com.tw>
-To: <gregkh@linuxfoundation.org>, <ite_pd@ite.com.tw>
-CC: <jeson.yang@ite.com.tw>, <Yaode.Fang@ite.com.tw>, <robh@kernel.org>,
-        <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
-        <heikki.krogerus@linux.intel.com>, <linux-usb@vger.kernel.org>,
-        <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v3 1/2] dt-bindings: usb: ite,it8851: Add IT527x and
- IT885x series support
-Thread-Topic: [PATCH v3 1/2] dt-bindings: usb: ite,it8851: Add IT527x and
- IT885x series support
-Thread-Index: AQHdTArnDRI6IT0YvkKi8do6dXl+zrdLvmEAgAEf5xA=
-Date: Fri, 4 Dec 2026 06:50:31 +0000
-Message-ID: <e0a0ff6e847f4b0692e3e95ae7440f9f@ite.com.tw>
-References: <20260924-ucsi-itepd-it527x-v3-0-a7392aa087f5@ite.com.tw>
- <20260924-ucsi-itepd-it527x-v3-1-a7392aa087f5@ite.com.tw>
- <2026120343-despair-undercut-6eaf@gregkh>
-In-Reply-To: <2026120343-despair-undercut-6eaf@gregkh>
-Accept-Language: en-US
-Content-Language: zh-TW
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-tm-snts-smtp: 4B04733BAAE721B7D39E6D788710B592815139CEAECBB3196D9E429BDE7B9A162002:8
-Content-Type: text/plain; charset="big5"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCEVaCsf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 318CE1F00897;
+	Fri,  4 Dec 2026 06:52:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796367179;
+	bh=Oh6Kyie+74rDycNuuRFd126DUxI26ozP+x6HMFC4hwo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CCEVaCsfgoc2WBn5JeSU3WRIDsZFm6ZxKAYoGihkbMmIoDzphjslY4XosWK4jYkQm
+	 iEdHi/vYyiFmPkbXS/YVvkFvIpf0Kks27jnjwXZQob8S61g3372qXfMUEswRP2G6cK
+	 8u5dIEqCGvYM3gDb88bpMuANkJNF7NYfoaaassYi2q1Fwt3GKO03QhuEs6lillnJDL
+	 53u/G0B0EkPMBzx2ubrMkhFP9pSaC5cOCSOG9ppeIa0AAyjYMJVzDkpKvoTtbNjaQz
+	 cdDEQB4nZ14QUEbk7pMYEId9FlaTlBaq0xaonJhQjLRYcoY5u9/WIOhjQp8Bj3jVDN
+	 f/zX9cqoXXRQg==
+Message-ID: <sashiko-outbox-249259@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: connector: Document ASUS
+ Transformer's Dock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Svyatoslav Ryhel" <clamor95@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204063414.63617-2-clamor95@gmail.com>
+References: <20261204063414.63617-1-clamor95@gmail.com>
+ <20261204063414.63617-2-clamor95@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 06:52:58 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,17 +60,125 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MAIL:mse.ite.com.tw 6B46oX88097682
 
-SGkgR3JlZywNCg0KT24gRnJpLCBEZWMgMDQsIDIwMjYgYXQgMDU6MzYgQU0gKzA4MDAsIEdyZWcg
-S3JvYWgtSGFydG1hbiB3cm90ZToNCj4gTm8gbG9uZ2VyIGFwcGxpZXMgdG8gbXkgdXNiLXRlc3Rp
-bmcgYnJhbmNoLiAgQ2FuIHlvdSByZWJhc2UgYW5kIHJlc2VuZD8NCg0KRG9uZSwgdjQgaXMgcmVi
-YXNlZCBvbiB0b3Agb2YgdXNiLXRlc3Rpbmc6DQpodHRwczovL2xvcmUua2VybmVsLm9yZy9saW51
-eC11c2IvMjAyNjEyMDQtdWNzaS1pdGVwZC1pdDUyN3gtdjQtMC0wYWE0ZWUyM2M3OTBAaXRlLmNv
-bS50dy8NCg0KdjQgYWxzbyBhZGRzIDMvNCBhbmQgNC80LCB3aGljaCBhZGQgbWUgYXMgYmluZGlu
-ZyBtYWludGFpbmVyIGFuZCBtb2R1bGUNCmF1dGhvci4gVGhlc2UgZW50cmllcyBhcmUgbm90IHBh
-cnQgb2YgdGhlIHY3IHNlcmllcyB5b3UgYXBwbGllZCwgYW5kIEkNCndvdWxkIGxpa2UgdG8gaGF2
-ZSB0aGVtIGluIHBsYWNlIHNpbmNlIEkgYW0gbWFpbnRhaW5pbmcgdGhlIGRyaXZlci4NCg0KdGhh
-bmtzLA0KDQpCZXN0IHJlZ2FyZHMsDQpBbWJlciBLYW8gsKrgsazVDQpJVEUgVGVjaC5JbmMuDQpU
-ZWw6ICs4ODYtMy01Nzk4NjU4ICMyODcxOQ0K
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] dt-bindings: connector: invalid USB HCD and OF-graph topology
+  for dock USB
+- [Medium] dt-bindings: connector: generic device-family compatible
+  asus,transformer-dock
+- [Low] dt-bindings: connector: usb-connector pattern allows three nodes
+  simultaneously
+- [Low] dt-bindings: connector: commit message omits USB port, hub, and
+  connectors
+- [Low] dt-bindings: connector: i2c-parent description calls dock a
+  multiplexer
+--
+
+commit 23017faaeccc7305b09d4187274fdced8e9a001f
+Author: Svyatoslav Ryhel <clamor95@gmail.com>
+
+> dt-bindings: connector: Document ASUS Transformer's Dock
+>
+> Document a hardware configuration that uses a GPIO signal to determine the
+> presence and state of devices on the bus, allowing the system to
+> dynamically configure a predetermined set of I2C devices as they are
+> plugged in or removed used in Tegra based ASUS Transformers.
+>
+> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+
+[Severity: Low]
+Should the commit message also describe the USB port, USB hub container,
+and USB connectors added by this binding?  Right now it only mentions
+GPIO-detected hot-pluggable I2C devices, leaving out the rationale for
+the USB portion of the schema.
+
+> diff --git a/Documentation/devicetree/bindings/connector/asus,transformer=
+-dock.yaml b/Documentation/devicetree/bindings/connector/asus,transformer-d=
+ock.yaml
+> new file mode 100644
+> index 0000000000000..ce9730b558e5b
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/connector/asus,transformer-dock.y=
+aml
+> @@ -0,0 +1,171 @@
+
+[ ... ]
+
+> +properties:
+> +  compatible:
+> +    const: asus,transformer-dock
+
+[Severity: Medium]
+Should compatible use model-specific strings with a fallback instead of
+the device-family name asus,transformer-dock?
+
+writing-bindings.rst forbids device-family names in compatibles.  A single
+family string cannot distinguish hardware differences across Tegra docks
+(such as one vs. two USB ports), unlike sibling bindings such as
+asus,tf201-ec-pad.yaml which define model-specific compatibles.
+
+[ ... ]
+
+> +  i2c-parent:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      The phandle of the I2C bus that this multiplexer's master-side por=
+t is
+> +      connected to.
+
+[Severity: Low]
+This description looks copied from i2c-mux-gpio.yaml and refers to the
+dock as a multiplexer, even though it is a detachable bus extension rather
+than an I2C multiplexer.
+
+[ ... ]
+
+> +  port:
+> +    $ref: /schemas/graph.yaml#/properties/port
+> +    description:
+> +      OF graph link modeling a connection from HOST USB node to Dock.
+> +
+> +  usb:
+> +    $ref: /schemas/usb/usb-hcd.yaml#
+> +    description:
+> +      Container for USB devices found in the dock.
+> +    unevaluatedProperties: false
+
+[Severity: Medium]
+Is referencing usb-hcd.yaml and linking the dock via an OF graph port
+valid for a passive downstream USB hub?
+
+usb-hcd.yaml models a USB host controller and exposes HCD/PHY properties,
+whereas the dock only contains a downstream USB hub attached to the SoC's
+host controller.
+
+In Linux, usb_of_get_device_node() (used by usb_alloc_dev() and
+onboard_dev_create_pdevs()) only matches direct children of the HCD or
+parent hub by reg, and never traverses an OF graph port into a separate
+dock/usb container, so hub@1 and device@3 will never bind.
+
+On Tegra ASUS Transformers, chipidea,usb2-common.yaml also requires
+usb-role-switch whenever a port node is present, so adding a port to a
+host-only Tegra EHCI controller fails dtbs_check.  The dock hub should
+instead be described directly under the parent USB host controller node.
+
+> +patternProperties:
+> +  "^usb-connector(-[01])?$":
+> +    $ref: /schemas/connector/usb-connector.yaml#
+> +    description:
+> +      USB connectors exposed on the dock.
+> +    unevaluatedProperties: false
+
+[Severity: Low]
+Can this pattern allow three USB connector nodes (usb-connector,
+usb-connector-0, and usb-connector-1) to appear at the same time?  There
+is no mutual-exclusion rule preventing the unnumbered form from coexisting
+with the numbered ones, exceeding the stated one-or-two port limit.
+
+Separately, port and usb are both optional with no dependency tying them
+together, so a node can declare usb without port or vice versa.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204063414.6361=
+7-1-clamor95@gmail.com?part=3D1
