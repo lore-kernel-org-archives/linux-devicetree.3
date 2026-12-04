@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427430;
-	b=ukNLp6HGLUp0vnct7UnmNhp5B0bRry5sG7sRQoTMUnTYjG4WaB2QmWz1H2PmlyDJM61R
-	 r5rxtNHrZrLchWv8dAmBzaoiLAU2k13VnjXLn5dF81+VYJSZPpifFPOfzelvesFUyE/h6
-	 VdnwuNDiJGmaGQsxQwNU22J+i9ypSaRA4mBws5uM2I9tO2U9Rk53OY76ShUwOb3iB+8ZL
-	 9ud8vJ/hBmWsD3NenmbdB9+ia3zPeY6iBvAcvV/8Ve38dh7lBDSKBybbpnCFb9Jt1uh7F
-	 X/LlkS4S1HFElqvjM8ZD14ZcfGQJzvOl/QYILrgIRECcs09Edy5elXMSnpmYu0pb6dA==
+	t=1796427431;
+	b=NZ7iatRPtomGgDMW3nQmkdEyAM/CPGEjBdErnNtID3bay8eckiOJj7WlpY2cDAyAIdBY
+	 7CuxrDt68eI/pUzowFtAfSu195QORibBcVyHllMA8pLc1P9A0Hbvp1cd+Y5TY3OrQbP5W
+	 hd+qR+8yB6AqfXgnCu96zhmPcVbVYs0jCNqmLhCfDkiY9bOcZNcV/w3dygihBIn6CaUcn
+	 kcgiuqOEDrjs1w1X2NFDl0C8m7blxA5SRKmVhvGVo53JSDVYuLV1B4fPqvXg9ps3sRhLw
+	 wsJjgGxulHhiY9v4hjhfEyZVV/0pSOcHRKgAPOMPoTGQ3EMhhevlzj3xfKOhaaOoAtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427431;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=5d1TOwaYxbCKrq1bMR2YAoBi2nRxEXftfA5jfZo39jc=;
-	b=yxWKmZ4AaeIQRdSV6YV3rQ50BLzn0jB1bF39OwBubAXRL9tYUBnCsKhN1OFieHHOvLSO
-	 B9boSlSGW2hfkP2EQ7XgPEeSYE+hLut7BlqoV70pVUn+hn4VHrFIdl9DGzpS4qSBXsVWe
-	 cveaxWG4vajroxNoCsNWvuz+WR9eIYeiV5QcCcS5ccrloqzSFxjM5x0VjPVeO6FRH/0hi
-	 bhZl8jl4tSrlhxQcQd1EnlnhoCKMgA2Ks38XabWbijWlc7GSdjf5l/0o0wZmwj8itgJCg
-	 2t3ZszFJ3pTfAeBdoisli97HnxZGNbPJQG/yKKuMA82rXxMps+ttLZfKCqofTydK8MA==
+	bh=piuIVp+MWoPm82Ra3LR3HHt+m0/Wj8tsMQ6GakKnh1Q=;
+	b=ZlycxCmGaa532yDSPK3y3I1FeprkLc/0KQawChD2Kz0dcjolnV+9SpZ63vaOWsFuy6/j
+	 j0Ld8EeW4/2Mkl/SJX7CuQmo+yS7D9Ri6wfHW8mwQ6Uh5ypgkuw13OG68UhJhSp5C0bV4
+	 I8qleqi2MYjxGeksjbN6Pq3znxgZSMdJQPb7AyEjThM+WPWJTij7qa7rkocYZS6mt+3jo
+	 XBKV9QsN6lOlsrJ1l2+zNYsRx/HClNdy7nbQkwht6X7nW7eoPxCkAYul5cBT7p11Pj6HI
+	 1SBX70+p9YVwnWd8otb4OXzdb8ke9BW1HVo4foGbVHliRTqnDmDYTld+ZJJhVmV3BJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyIOk1zH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FK20sb2D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D976606C7B0;
-	Fri,  4 Dec 2026 23:37:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D841A60A263B;
+	Fri,  4 Dec 2026 23:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyIOk1zH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6991F00936;
-	Fri,  4 Dec 2026 23:37:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FK20sb2D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A375A1F00A06;
+	Fri,  4 Dec 2026 23:37:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427430;
-	bh=5d1TOwaYxbCKrq1bMR2YAoBi2nRxEXftfA5jfZo39jc=;
+	s=k20260515; t=1796427431;
+	bh=piuIVp+MWoPm82Ra3LR3HHt+m0/Wj8tsMQ6GakKnh1Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lyIOk1zH+Qx5EW1yKLXQ9DfOBexPMFfUJ/e+ohyLE2fcZULLXrELJGdQV+e4eiOPZ
-	 1dQ/0ztHmFW/NjmaV81gcZNq8NAxk68UWDDVWSIUv+TA1+zT/nkDEkoIce61+O/lsM
-	 S7h1z6Fz8MM+0WWXCMroBBmB8RZ0r7p13KLFk3aqFczZo/ygGLMmB9ug7tmoJW9sAl
-	 YRDXJLw7B2o8FiCEuOrbw5fdhI1blbDYFg6XU0OZK8SWcD8hXsMcx4l5E58vFI9Oji
-	 LTatZ/hTQjt1E3pW5kPlWlXF3d7ZJX0qi2OyhTSATt602eF8dYzEEXfF14iZ93f018
-	 rpIqqNILPfKTw==
+	b=FK20sb2D38UgzdzA0xLYcsyN/lE7zq3SLlzuKZEyFbHW3Ik/TMBaLELw0jCxBA6KF
+	 vl6kbHv0QvZQk0/URmvwyig2W00p/XkiIyWS3ET9qtO7SxrkDBSCEvSkA424EaKHnf
+	 lU7f9kkF4GZeOwcDXGE6gXIihh6OyfiQ9gtPfS6zR4j/DaciOR9yDz17ZhI8Lij1jr
+	 X5eLGXJhCbphgSI2czj0JkTCsBaYruX5Py+imJO6/k8mIdJ6S4lELaVKVWpB41PZTb
+	 +r+OUxt4xcH8IKyz46m2/CfokJssMS6nBINy6ec1B7PjJGU7PSPZjsJrob19ACQkwk
+	 CwkwRo91UkDXQ==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
+	Vladimir Bely <vlwwwwww@gmail.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Stephan Gerhold <stephan.gerhold@linaro.org>,
+	Nikita Travkin <nikita@trvn.ru>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Xilin Wu <sophon@radxa.com>
-Cc: linux-arm-msm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	dragon@radxa.com
-Subject: Re: [PATCH] arm64: dts: qcom: sc8280xp: fix GPU peak bandwidth votes
-Date: Fri,  4 Dec 2026 17:36:28 -0600
-Message-ID: <179642739265.1649732.13813408313431980625.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] arm64: dts: qcom: msm8916-samsung-a3u-eur: Enable external cap for MICBIAS1
+Date: Fri,  4 Dec 2026 17:36:29 -0600
+Message-ID: <179642739334.1649732.5736592403237818192.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261116-sc8280xp-gpu-bw-v1-1-cfffc13f2fbe@radxa.com>
-References: <20261116-sc8280xp-gpu-bw-v1-1-cfffc13f2fbe@radxa.com>
+In-Reply-To: <20261202002023.441356-1-vlwwwwww@gmail.com>
+References: <20261202002023.441356-1-vlwwwwww@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,20 +71,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 16 Nov 2026 22:43:55 +0800, Xilin Wu wrote:
-> The GPU OPP peak bandwidths omit the four-byte DDR interface width.
-> As a result, the interconnect receives a quarter of the intended peak
-> bandwidth, which can limit performance under memory-intensive loads.
+On Wed, 02 Dec 2026 03:20:23 +0300, Vladimir Bely wrote:
+> The Samsung Galaxy A3 (2015) uses an external bypass capacitor on
+> MICBIAS1 (matching the downstream vendor devicetree). Without
+> qcom,micbias1-ext-cap, MICBIAS1 noise drowns out AMIC1/AMIC3 capture
+> (noise floor ~1850 vs ~55 with the property enabled, tested on
+> SM-A300F).
 > 
-> Include the interface width when converting the existing DDR frequency
-> levels to decimal kB/s.
+> Enable qcom,micbias1-ext-cap on &pm8916_codec.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: sc8280xp: fix GPU peak bandwidth votes
-      commit: d1b140869e055287ab19fe3eca6f242a82fb9a8c
+[1/1] arm64: dts: qcom: msm8916-samsung-a3u-eur: Enable external cap for MICBIAS1
+      commit: e8323da563e6fc77c25ff51c0c92eed5f4b5fa6a
 
 Best regards,
 -- 
