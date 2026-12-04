@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397812;
-	b=vHHOcDEL79bYz4/eRjMWtIERtzfRE7srmQpd439i5vQZf1PWcJ87hKVWZFFzuxAh0AO+
-	 M9TxiXs6Gyi1CCA5qOxtMYla/xGoNs4/ZK9CzmwJYSqtErAR9ajIM9HjvetHRgkH2oRQl
-	 EzaLEUCQzeQasVs3LTqh4ljqprZAZZp58E/5cpBuO+mHLPIz6DLKf1K0q+gapLmr5AN69
-	 JX6ZyGeiwfDUDsPLTNMEqX81/dHgbjaKuJSD3tVh6N3t6ReEn1iiPBnuhAJnFCm7ryitA
-	 SzHCnPZ4Pe1CMb3wimRmEF42sHwQ2G2gRId+Fkeq/ZOz3ME818P1pwfVRuDCaKTFljg==
+	t=1796397920;
+	b=3tqzRnukKeV2RvhAGu9GncXleAgV8zDvDsH7i3g5cz3ozBq3rS+0OdA9kCIdjiq4YD8R
+	 lU5k+knJSdIkb/TPbsSSUaAjBcq0e595ltpDnxregOJZuIFo85mvhdV7UMe3D6H6jHVM1
+	 cfzWQ+PFxTnTe25IhL3JCnM/hR4sC4Vu/bFfusq+W7Q/i6ArpD4KxFHyZa+0ytxBcLohB
+	 t+y+b2wPf5SIrKI/1cMvyrAiLC1WSodYDSYonTSgjqtQ1dui874SNsqslz0Y6G/YJItuJ
+	 FP3DLgqnM7j/UejtPD+qg0ZmoU1xiIxRHBkwIe7mrVfVDWhdaBg5bBNNgYi0Oo7XncQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397920;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=AWCwhmnXwbBRMbF079HHegeDkqu2rLFlBoyHr2Tm/As=;
-	b=1t8G1eU4DvEuZUwq+TJ7FnPoHPLoXdtEsrhY8ng8fIGdaxPvNt+ZrICgjxIDDEhHVPQr
-	 tx1wnMmB1UyFryomVag8NNev676oxQDQoxiN528hVEddMiq7WCcZh4t/ApPZnnx52sdd/
-	 sVSPe7a7RtWTkCNfd7w+ZRJ/xg+k3ajfpCPh/Pdw4QZPlaZLn03CkHefYBmvShj412Q5f
-	 PKNh7Q2inwucq8d2ic0nwCADcqjiQJNPr2ND3tQsKXQ0RuBzz65nLCnUQtaTEGsiasl/O
-	 OOvHE6uWiKC2G2kmreAhdRg8kiTwBignwCtVzZXQ10uNfDP7LnpX/dCqUnzABnrjdyQ==
+	bh=Y6AX3ig9CVSftis+ZzicHpVlZsDAWWzUqnKvDdQMr7c=;
+	b=BeWZPc4PBp0SGxcfl82moxDEuVFkX0jfzluNIS6x0kh7VKSGc9L+hw8AVolLm7NEXmqR
+	 mAopp16d6tGFkP+M8GbtK6TkZPEoJZvcuG3x4RzaiogFbRRiv9lUfEWpfpWO3B7XIrSD+
+	 oM6vWCwSe5gYhAkXmd5klTF2LEDgU+XLnHLkJkSavYIxtOBdzIGdx7k0ffxrVjQjcwGeM
+	 h8B69q04fU+ajuOACU38GedwI9jh+dZDMVY/PCsNZVEODbwRPILDVzjt3FfvAIYSZdOHo
+	 55z8jfc2yOh6fygi6XPgRWfNyniS4OQ1/9iEKomQZuGr9EmDAf7LqQzezAcb7hgPM8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTSbVZKq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gxiRQqE9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4094D606A32C;
-	Fri,  4 Dec 2026 15:23:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81186606A322
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 15:25:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTSbVZKq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CE5C1F000C2;
-	Fri,  4 Dec 2026 15:23:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gxiRQqE9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B6CB1F000C2;
+	Fri,  4 Dec 2026 15:25:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796397811;
-	bh=AWCwhmnXwbBRMbF079HHegeDkqu2rLFlBoyHr2Tm/As=;
+	s=k20260515; t=1796397920;
+	bh=Y6AX3ig9CVSftis+ZzicHpVlZsDAWWzUqnKvDdQMr7c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UTSbVZKqweHMSybRViZWTWamF6jJCikne9XQ19/OF4fy98sMhoJaN/kPeC3yCR88p
-	 ZiPyNP3yHRggUsir6j1FO9QnywQlqNSfky9JA7cGAb8kXwxZfs5P+xALN+BV4AcQwb
-	 LNgNrvhehOlBhLXJGiu3mqMMVJYxzvPgzexI/lZF9gqLEzodiNybu57U3q5iCBLOoT
-	 gALukdVne8V2okDHZWBmX2ZtKakUBOkWccFJ3Jt8yTAsxl+xa0jkr1k+vK6HoEEHjE
-	 aCNRY4QH3DGbyOymkKQpCbNB+mD31xJeLwW0ryaI6aL9g+qZnfbFDanVocQaytkru4
-	 RWIuhQGqd2u3Q==
-Message-ID: <sashiko-outbox-250088@kernel.org>
+	b=gxiRQqE9H2V5J9YAxfK8mVj7H9y16v9TkHtpJBqkDUG6ofvltjSwQPQNlD9In7Bsp
+	 YheDx0yiUAZLP8BjAbtXkyAZtqwwRVCY/gg5SarS4fjmBlOR9SIBPnx1w6llv/PIkN
+	 SObcUbjS0cGRGdpCzfyR1DQgOMgrHZT7uFT/11Nf28F1DTYD3/lrUn/GEk6N0c+JGT
+	 EVqQII8RmTb/fu2v1bSY3tumNHGHtY0SN3ZQaraRLfrB08lP70QaM1Dov8Z3X2IE2U
+	 OO6qu/1Y8HtHCoutvtiIVmbBhNQtpa0EiYl91YSXVNAyyk10VzNeMuaFxG2tzv4HhY
+	 1fACbHR/cWupg==
+Message-ID: <sashiko-outbox-250090@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 3/6] dt-bindings: mfd: brcm,twd: Add BCM47622
+Subject: Re: [PATCH v2 11/20] ARM: dts: ux500: Correct GPIO key descriptions
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wadim Mueller" <wafgo01@gmail.com>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204151052.393800-4-wafgo01@gmail.com>
-References: <20261204151052.393800-1-wafgo01@gmail.com>
- <20261204151052.393800-4-wafgo01@gmail.com>
+To: "Linus Walleij" <linusw@kernel.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-ux500-dts-after-powerdomains-v2-11-989e676de581@kernel.org>
+References: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
+ <20261204-ux500-dts-after-powerdomains-v2-11-989e676de581@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:23:30 +0000
+Date: Fri, 04 Dec 2026 15:25:19 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,63 +60,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: mfd: brcm,twd: commit message contradicts
-  standalone compatible
-- [Low] dt-bindings: mfd: brcm,twd: brcm,bcm47622-twd inserted unsorted
-  in enum
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ARM: dts: ux500: GPIO145_C13 conflict between SSP0 and
+  gpio_keys on pre-v60 HREF
 --
 
-commit c6a8d54ad1a00a2d6a174f151db3e7c5dc167252
-Author: Wadim Mueller <wafgo01@gmail.com>
+commit ee327195e3c4539acb9f1d627b502a3da8c410a9
+Author: Linus Walleij <linusw@kernel.org>
 
-dt-bindings: mfd: brcm,twd: Add BCM47622
+ARM: dts: ux500: Correct GPIO key descriptions
 
-This commit adds the brcm,bcm47622-twd compatible string to the Broadcom
-Timer-Watchdog (TWD) devicetree binding.
+This commit updates ux500 gpio-keys node names to drop unit addresses,
+removes unused address/size cells and vdd-supply properties, and moves
+the pre-v60 HREF proximity sensor override after the UIB includes.
 
-> BCM47622 has the same timer/watchdog block as BCM4908.
+[ ... ]
 
-[Severity: Low]
-Should brcm,bcm47622-twd use brcm,bcm4908-twd as a fallback compatible, or
-does the commit message need to explain why they are not compatible?
+> diff --git a/arch/arm/boot/dts/st/ste-hrefprev60-stuib.dts b/arch/arm/boo=
+t/dts/st/ste-hrefprev60-stuib.dts
+> index 5dbf6395daa37..f6f1459221695 100644
+> --- a/arch/arm/boot/dts/st/ste-hrefprev60-stuib.dts
+> +++ b/arch/arm/boot/dts/st/ste-hrefprev60-stuib.dts
+> @@ -13,6 +13,14 @@ / {
+>  	model =3D "ST-Ericsson HREF (pre-v60) and ST UIB";
+>  	compatible =3D "st-ericsson,mop500", "st-ericsson,u8500";
+> =20
+> +	gpio_keys {
+> +		pinctrl-0 =3D <&hall_stuib_mode>;
+> +
+> +		button-139 {
+> +			gpios =3D <&tc3589x_gpio 7 GPIO_ACTIVE_HIGH>;
+> +		};
+> +	};
+> +
+>  	/* ST6G3244ME level translator for 1.8/2.9 V */
+>  	vmmci: regulator-sd {
+>  		compatible =3D "regulator-gpio";
+> diff --git a/arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts b/arch/arm/boot/=
+dts/st/ste-hrefprev60-tvk.dts
+> index a43d4153ef4c9..d9f6a33d5421f 100644
+> --- a/arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts
+> +++ b/arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts
+> @@ -13,6 +13,14 @@ / {
+>  	model =3D "ST-Ericsson HREF (pre-v60) and TVK1281618 R2 UIB";
+>  	compatible =3D "st-ericsson,mop500", "st-ericsson,u8500";
+> =20
+> +	gpio_keys {
+> +		pinctrl-0 =3D <&hall_tvk_mode>;
+> +
+> +		button-139 {
+> +			gpios =3D <&tc3589x_gpio 7 GPIO_ACTIVE_HIGH>;
+> +		};
+> +	};
+> +
+>  	/* ST6G3244ME level translator for 1.8/2.9 V */
+>  	vmmci: regulator-sd {
+>  		compatible =3D "regulator-gpio";
 
-Per Documentation/devicetree/bindings/writing-bindings.rst, identical
-hardware blocks should list the earlier SoC as a fallback compatible (which
-syscon-common.yaml allows with up to 5 items), while incompatible blocks
-should explain the differences in the commit message.
+[Severity: High]
+Does keeping hall_stuib_mode/hall_tvk_mode and the inherited button-145
+node conflict with spi@80002000 on GPIO145_C13 on pre-v60 HREF boards?
 
-In commit "ARM: dts: broadcom: bcm47622: Add TWD, reboot, MDIO and
-SYSTEMPORT0", BCM47622 defines a 0x100-byte TWD block with watchdog at 0x80
-and reboot at 0x8c, whereas arch/arm64/boot/dts/broadcom/bcmbca/bcm4908.dtsi
-uses a 0x4c-byte block with watchdog at 0x28 and reboot at 0x34.
+ste-hrefprev60.dtsi enables spi@80002000 with ssp0_hrefprev60_mode, which
+muxes ssp0_a_1 including GPIO145_C13 for SSP0 RXD.  Both hall modes apply
+gpio_in_pu to GPIO145_C13, and button-145 requests <&gpio4 17>, which maps
+to the same pin.
 
-If the register layouts differ, updating the commit message to note those
-differences would justify the standalone compatible; otherwise, adding a
-oneOf entry with brcm,bcm4908-twd as a fallback would match the binding
-guidelines.
-
-> diff --git a/Documentation/devicetree/bindings/mfd/brcm,twd.yaml b/Docume=
-ntation/devicetree/bindings/mfd/brcm,twd.yaml
-> index e5136a37b0a38..217f621fabaae 100644
-> --- a/Documentation/devicetree/bindings/mfd/brcm,twd.yaml
-> +++ b/Documentation/devicetree/bindings/mfd/brcm,twd.yaml
-> @@ -20,6 +20,7 @@ properties:
->      items:
->        - enum:
->            - brcm,bcm4908-twd
-> +          - brcm,bcm47622-twd
->            - brcm,bcm7038-twd
->        - const: simple-mfd
->        - const: syscon
-
-[Severity: Low]
-Can brcm,bcm47622-twd be placed in sorted order?  Right now it sits between
-brcm,bcm4908-twd and brcm,bcm7038-twd, which is neither alphabetical nor
-numerical; if kept in this enum, placing it before brcm,bcm4908-twd would
-keep the list alphabetically sorted.
+During pinctrl_bind_pins() for gpio_keys, nmk_pin_config_set() switches
+GPIO145_C13 to NMK_GPIO_ALT_GPIO and breaks SSP0 RXD.  Since
+nmk_pinmux_ops sets .strict =3D true, pin_request() also fails with -EINVAL
+on button-145, aborting gpio_keys_probe() (including button-139).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204151052.3938=
-00-1-wafgo01@gmail.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-ux500-dts-=
+after-powerdomains-v2-0-989e676de581@kernel.org?part=3D11
