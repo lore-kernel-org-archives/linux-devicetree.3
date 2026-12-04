@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420434;
-	b=JRW/Ur97edV03UKzSqZpXxc03iQQmSUbytqUU7w7d4UjUUTSfhd+Qt4ZpQA7517FdE1f
-	 HnQrrgzkptAY5Dmy6/N4glGa1JxEastRWWYpjRoixeLnwydYNPOlUoRWju+D3u44TllpK
-	 6P8C/N1iZ6iFefWuPJuoW6dHdK1vXk1JlC772cdSRo+rv5b0HMNWF4ASV6866vOlIOoec
-	 NwZ7bumzc0iI+pUsxaiuENaWdtzY+C48oa2ZeSqjUXlM1Nwy2i+Q007CJyX6YbFUM2EmS
-	 MZgXQvprB1v09zMwnh7U0ZSprewk/ld+nv4maVJ4XOle1rV+flBu57RvH3Fh8hM2QkQ==
+	t=1796420439;
+	b=JCrOoUy+Q/TzyeIJwlT5iwPKq92JdrNktdsIuYtKAbcL9qe02eB5wRgqEgay0rcoEZeV
+	 OcMMdixKlWYHx3BQbwnWh0hSCeBgnTJRFJgOePQldxSzIWdmvWohaqhe4tZopFJ+mseYO
+	 ZrWFkBRDhGD4Sla1gP1Ma5DShV/NDdoS9IE12u+2WodcFwXFnU4TYEBylj0Es5E3cojDA
+	 3295p6GyG8pXzyO8BJRfTkFXJCDTRVa6xyNlgZWN6AXYKC6CS84S/345rsUVAML06Osz2
+	 2NUVVZD/RBd0o3eMKb6vB6LaXIMLZNkybT/PjVy3EgwXlHCiAnWjX6kFu1yf6kzHbkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420439;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fb2ZhB5EsuZRd64RHF6s1jUSg90xzjEMmkIF4/DQGnI=;
-	b=arOMDbSG4FSUWyHcOePF+ccORch2KiMTWMoReRYcZJPfjySXNQD5axDY/RvjSWWpNfFY
-	 9MXHDU9uYfxQFcJA+OKRB1GbR6MKe2nkS6FklmrgKJa09Nhgu8u10hRLJuIksrxRlveVu
-	 DLUJegTXOGedm8bAmKBSgwkRENH87TATgAqoXspsH6fdETNBegOMXta3jWGg1JrVjDr/9
-	 5JekfWDkHk7QGdEcBvrVCN1JFM0YaT+wxI2RO9UCZ+P64rBuYEpIxzlAzg7R/LptPb5dY
-	 lNF4QIETlURpUo2q1MM7fE+uhk2WHMvqCDSadr07zg3kleOPIw+ORYeelsVoe8YvYNA==
+	bh=tuL7LyxfCSNsC0hYqSjv1Wo1YuS8QLIyCwmJdMrQZUg=;
+	b=N5vYH+l4KQK9w3Vc9rQNs2Of1hQG3EXXNIY9U5HtQzvtl7Gn4fUzVyWDU2LdxQfNUR5l
+	 jxmU4W1oKbsMfpHK2MxarDf4Sfn0WwxtmEhA0Q0d1uzhXQ9d9eQQ/Z0vXU3MXYUZWO1yG
+	 kF4NMurYLFdv8jpk7nOMmJ5l9hMEMHDyK6+etjQYgotENArD6ddhJipxXdbGmS32DzdoK
+	 rcvYqayjhsmYTJijLf3qW5TazHL51VaRFN2v8W9o6MvHbsQjuOAPQSiiBZtmLm/87xuHq
+	 RyV3WWjmFC8dw1ja/hjxQC4wuv/9kc/rrMIJh2B8s4Av9VHAiDUwizyLElvJWEUuqZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTrHkRr8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hkQV/Fv5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66129606A6BC;
-	Fri,  4 Dec 2026 21:40:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9531606A6B6;
+	Fri,  4 Dec 2026 21:40:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTrHkRr8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 150621F00AC9;
-	Fri,  4 Dec 2026 21:40:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkQV/Fv5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94C6C1F00A13;
+	Fri,  4 Dec 2026 21:40:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420434;
-	bh=fb2ZhB5EsuZRd64RHF6s1jUSg90xzjEMmkIF4/DQGnI=;
+	s=k20260515; t=1796420439;
+	bh=tuL7LyxfCSNsC0hYqSjv1Wo1YuS8QLIyCwmJdMrQZUg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RTrHkRr817uL1DBI64UnZ2QC2u9U0B7gJIjYGSefUTv2o3+DaY/uVuY2iN1SkEy5y
-	 Lw3VmVYnyxTByIDLDpMIkyjL/YX4NWQA2Mlq7YL5sbIb0PKBjsgqCgobW92TkPoesZ
-	 NJfqzDC8WZYy4/NmKYPrRWlfRyMSnintOjkC+L+XtekFOoMGPqZ7ILJodlR+5/YHTV
-	 Ack7+9ZEb5ZJRYM+X9F/YdCjq9ONdT3wJHXBsrExmkRNeMPEeIGwEiOhu1CE5fdKjf
-	 Xhss9VJE4uGR+l4tzObzhZ7fImDcVGEcVo3+sjicN5AWfRNvSXQwZg5t03PApgdm/X
-	 0VjwLVliG6EUg==
+	b=hkQV/Fv51Cl/GrT+KejJXCVAN2Z4TtAbEAG11qxkurnQ9EcrLWA61hG6IMRdlCu5O
+	 eXq3JlCSeSes4oF8iJIvuq2Ws6c7A65Cly5inLacuVoO4KA0M2xhvaLsBbOIMG+hbj
+	 6caXIqXinpBdIcTDWJB6xSCXIAtn6bY1SUUOjGU+92uqbddfb8WKrE8/hk6IdJvrtK
+	 QnkW8BPtE22lwhOlwlnEUuv9vT/k12vy09deVI8vLvPIu8MMYtv6sVvhV7c2Q6Imfh
+	 3l4kN0CRPe7zSlmkmYg43KYhEtwgQHEQzCL3xXKzorL5cJfzqXT4p80gbred8lyOS5
+	 yTGEn3DTIlauA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
-	Vishal Balasubramanian <vishal.bala.nps@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org,
+To: konradybcio@kernel.org,
+	Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH v2 0/2] Add Samsung Galaxy Tab S7 FE LTE (gts7xllite)
-Date: Fri,  4 Dec 2026 15:39:55 -0600
-Message-ID: <179642032026.1328189.16598236331360817079.b4-ty@b4>
+Subject: Re: [PATCH v3] arm64: dts: qcom: sm8750: mark the ADSP fastrpc node as non-secure domain
+Date: Fri,  4 Dec 2026 15:40:00 -0600
+Message-ID: <179642032017.1328189.13012174420911559086.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261111-master-v2-0-5eb864e9f38d@gmail.com>
-References: <20261111-master-v2-0-5eb864e9f38d@gmail.com>
+In-Reply-To: <20261111035731.940893-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261111035731.940893-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,24 +68,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 11 Nov 2026 17:54:49 +0530, Vishal Balasubramanian wrote:
-> This series adds initial support for the Samsung Galaxy Tab S7 FE LTE
-> (SM-T735), a tablet based on the Qualcomm SM7225 SoC.
-> 
-> Supported in this initial version:
-> - Display via simple-framebuffer
-> - Volume keys and power button
-> - UFS and microSD
-> - USB
-> - Wi-Fi and Bluetooth (WCN3991)
-> - ADSP, CDSP and modem, including mobile data
+On Wed, 11 Nov 2026 11:57:31 +0800, Qianhui Xu wrote:
+> On SM8750 the ADSP fastrpc instance used by the sensor core (and by the
+> other non-secure ADSP users) is the one the firmware exposes as
+> non-secure; the CDSP fastrpc node already carries
+> "qcom,non-secure-domain", the ADSP one does not.  With the fastrpc driver
+> keying the secure/non-secure split off that property, the ADSP only
+> instantiates /dev/fastrpc-adsp-secure and userspace never gets
+> /dev/fastrpc-adsp, so libssc/hexagonrpcd cannot attach to the sensor PD
+> (qrtr service 400) and iio-sensor-proxy reports no sensors at all.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] dt-bindings: arm: qcom: Add Samsung Galaxy Tab S7 FE LTE
-      commit: 25f33fcb8358e160bee2ea3f0f127ca2871ecd9b
+[1/1] arm64: dts: qcom: sm8750: mark the ADSP fastrpc node as non-secure domain
+      commit: 6b032524be16fd2c869f767e1f52c847fec3278f
 
 Best regards,
 -- 
