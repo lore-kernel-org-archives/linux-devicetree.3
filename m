@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354359;
-	b=D7oLdDnFvW/GBnhC8nO4yc54YR5mauwUnvHNvlGyWwRRUty9B5o/onjJyMm0FIuDwIfY
-	 E3BuxbN1R38lC5YQcBiInzyhhay+XMae17WR4cSLLfO1ggFEOn2kZ3MVVt7xVJRf5FWS/
-	 kRvFoVrVMOt1HJoL0fNStOXYWaM0rYliybep0afywXYOAPXf6lbmQw23OtZGqj5sP5182
-	 S6XfVeNkJtvcfTBf5oIr12aG4eHfmYj1V0/MTU7i1waqRq15lWKzMvPSL/S0COEyVn/JL
-	 XbBYtWVytOGlt/briq26pljT7lFmiAd1uTLmNP2t/Tt1N0X+CnhCYAfNmYa6aFBvuwA==
+	t=1796354363;
+	b=uhjlhKvEBenan+aQEzahoLDnc2rH5cdlerXePr4WI7NOnS9b+RX32ysT5a7re5hwvh2N
+	 gImbpLi1so9YZTa5/4sKpOkMhtINJ4kH0+NFqiNpKMk554dywvdTSferp9TkO2+mmx+t1
+	 9WSqk76n0QHbLtc6hYqKu7wH3q1IUrclTb7oLkHufGSvxIxFxOS8erYMf5owUlNb9Cp/6
+	 ilstWsWNkOa90hhRvq5C2XZjviGwpCxOQuHUsP0LBGPWs04O4REnc7uTY1WJKs/15xIKV
+	 kP25cz+x5lUPFNdA5uxgUOhWxZXT8qFCJLVt7ZOsbGDofU1b3umH9uOCBK7ry1LXKRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354363;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=iHpEgxPbFinlelTShydiqMdXL6WmYaYuO85mjvtFPkY=;
-	b=XITeFstgS36RlJnloXRFuCX4m4nFW8PzL4TFTm8naAbWw1dhP9jkgBBOvGXV1Z2u2Zdt
-	 59D++u+foyZt5k1H4ZpU0k/kuq4ktEB5IEajukc8g3D1Ba29RB3CKSyuNUSItXxJAS3D6
-	 k6M4LenMh2WI4W75SfUgM7RKg1OLPnNzMWqjhtxRRunXl6oFhLF5mToK7V72Pb4fJJCZx
-	 LdTKjFfi8XRaw4vp7SR9XJQu13fv5bt6Vrh1bG39axk+JO/qMVXI7Awt4L9ynv6tfrEcX
-	 /vEIbi+NLu3fslVN2EDDjejbvgO4KQlGakVZtZT7n+zzxknSGjJj25a9TW2/DmP3Hcg==
+	bh=Px927uPzL0G0bD9p/DBHwmNAaSmtnfAuqfR/vrK6L/E=;
+	b=LxUHKxmZVuNTp8kAiy+PqfAbHNwwr8EVb+al5Fhf7uouOuSBSxjpFU74V32Eklbd98Zj
+	 Lo7MPOe3tP8hxA3g/HoBM3Y3GoYitnOSOhBzKXRfkpISVY2Dw6OY82ujTdkkt977c8KaS
+	 knEu/N+3WMfNIfYp1pwItNLJ1D0AXSwwWGYAVU3gduBaxTLnBubQUrynQRkbllXYh1dKO
+	 +XRhT2EDLAdXCkfKeH+y/zhhQse+XUjhl4sJ73cKfnIRNYjxm6LsnF2iLmMkkNFQjR6b/
+	 NK7/18KvbcoSCiSOmzkzh1OMtIKgP+Rn0QciWT4OJyJhQBps/dkBYspB+ZirQt3S1HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M0rx7Ovn;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V6HIQyfv;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B3E606A333
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 03:19:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94B3E606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ADE5606A32D
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 03:19:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ADE5606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M0rx7Ovn
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b51284667cso77645a91.0
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 19:19:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V6HIQyfv
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b51284667cso77664a91.0
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 19:19:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796354359; x=1796959159; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796354363; x=1796959163; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iHpEgxPbFinlelTShydiqMdXL6WmYaYuO85mjvtFPkY=;
-        b=M0rx7OvnimBnKKiNSgo+rrwPO5f060Uc6v7NUwovy90xpF6Ofynlbg7qZs6kXMNTIF
-         uTN2xySeFsGx1D4kj9lEX1XpOf7lzY1ftHZN5FNDm7AZLIu12dVeYUlOAskiFH8CYEGw
-         oHyfIc2ZkAo7paTgY1Nkr0w0qrLinWcpyW/4VaoVDVffwitDJGGIi1Uxk1d7fcnt7U6N
-         wZwv1zkhN7v1aSQqu7Jy8KyPhOmUGNmWr7js5RzypV6kAcgBM5IruqBslY8Flk5ZNt07
-         5KdxMrKfNSJqOSggZclG67mbfsG7KR7o3au0jqC+4PNUR/dm61I+bvMiZalslTGIP1zB
-         gTvQ==
+        bh=Px927uPzL0G0bD9p/DBHwmNAaSmtnfAuqfR/vrK6L/E=;
+        b=V6HIQyfvv00VHeOJmDUuOZ/eXR7TSGenx/Zssf0y6gOiPYZoVLR3F6YWPrtQTAtEmp
+         Vdo4tNz2Os2QANfHyHHaGq8sP1YUh6DdRE46LIARLPHF5ZffEog++mtry/Qx0TD8RbxO
+         WTrK1n9yV6eavmhriYTyR4TR04gGYt6h1JBP0/UOmq2TSd4zsh58Ocj8SBggl3MhMvXu
+         +6oEajhheg1qjCe4SAUAqlz9BTtq6is+kKN2y8SIQYDxq3b57rel0ktXKpSABK5pgf3q
+         /L+YOS/D8y3c5TM37Vzvhi+X2tD4d7oNuv+0l747C2ASFS31LOGKNpzMMPzKVMGGJRvq
+         5Hag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796354359; x=1796959159;
+        d=1e100.net; s=20260707; t=1796354363; x=1796959163;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iHpEgxPbFinlelTShydiqMdXL6WmYaYuO85mjvtFPkY=;
-        b=b+MrfQs9umPNCJ4aL3csl8g9+Kfg/KB6VVbQ1HxunFYxZXUbqZ+alM7E+pKxcHufdG
-         2xyKavKQIgKZ/6kD0hPTlkVdvQKSk5SBA5R82UQY6OvzhQBXzN6g0oKUG559wP9qPJS5
-         +ieLVaoeePpj9zNgbTc7Cwtdg0G4C7SMqibxKoA69ri7U8LrZfrAYEopFwMTxXUZLoo1
-         IQfyzBPxaqUz4qOExcZtpwGyZZDZs0OglGGGzV23ys2+XWHTgib5mm87Ld0t4YmWy4EC
-         j56+pnb5KnXa1N5BPBE8ScQf6dsZB15YvXAp8OWlUjHAthLpj4qOdfQieyiNaP+tUNY+
-         4MEg==
-X-Forwarded-Encrypted: i=1; AL+hErHBiqvqMROxfBi6clQ+jezgbRJTn8Tq4j9C1oJGM0+VO7uWdIHliTrUxg+WwZfP0Mb/9QVgq1R2C1ty@vger.kernel.org
-X-Gm-Message-State: APuU4Z9mkovXzcIVatioX9B5ZvoRnf375ZAkh11kV/tB7YG/SCbj+2Ep
-	lrvFDHzDk0igKQSrIDbkqeiepf9S+QMjQXpbjyCVrGCDej76KzaryfAr
-X-Gm-Gg: AZFdTZd7GrpLzgeTBVPdCm5+6QMboG8Fb0pGyzwcn0C+imIBTYLpqTKH6ZPacH1h2Sw
-	Gwx1pYLd5ziap2tjWTJ26CvV2TBPx/t6HuHwmmfMMl/XZ/niKdkw7PPSM3B2Jd3W2kIx5tFGQom
-	5z0c9aVcmDsG+Hc/FYUGmxgAKBwKvDxbWQD0cA0/L2p7rH3gzzo/ze1w98VVK6+hV8Hy+31YYz2
-	k94V39mvz29ZinMwbr8ff5haJB/RdUP4b6XIt4UswBfI50QIuYm/HAZZa8msK7dkb2DyXfT5Yoe
-	CtzHa8bvB+K+tjfZ8muTzn55gBpATtktZpAfb6qtVyXnoqVnlAguKw1SwZvQuwIyI/sUDd2/ydC
-	sIQsLlmgtPLSojKZ7qma6h3Xwe0hVkbrDDj+AipbD3WDSMY7gIw+pcxJFGnTP+GsGuF4572Px/a
-	1c3a1ilXfQCQ1DynoMZD3hjOuZz9aHvePSwKhiqOWFxs531GftRy5EJq933l3LAKtJeZrKgWxEd
-	b4G28RAgDTKtKR4o6hFfabonwQnAo4KNc/GpD+wCVbydrHTmvYDWc8nsOYV3fG/Q0j2xw8QqYr8
-	OZ+XEHq9YPkkYYGd5rlsmruWrcvNgNMbURnSGH1A04Ty6LH6AZrtAjebR8j20WWSY5zOgekmV8b
-	tIvjNwBQ4Yx4+IYM9OVyv
-X-Received: by 2002:a17:903:1a2b:b0:2e9:9263:a58 with SMTP id d9443c01a7336-2f1b9e67e77mr11159945ad.1.1796354358230;
-        Thu, 03 Dec 2026 19:19:18 -0800 (PST)
+        bh=Px927uPzL0G0bD9p/DBHwmNAaSmtnfAuqfR/vrK6L/E=;
+        b=fPuzIAcMbTIuUf70J2teknc0jzUazE8BbEO/NqZV0IfCTABck+zGvYq8C+GuFoJXdS
+         eU9uMhylwO2OQ8suk4wlxvaQk6FBvzZYoWxy2A2puI1kpd6wH55E4VE+OZHN0vXvOKIV
+         A3d9aNUAdlRmPCCKJrngBxFNV1wObLl5qq7m7RGS4fVvOzB/McnTykiu7k9+Ps6dUUgo
+         ZUJ3Dux4F27BtEAHiHA4bzw+1/KXI2t00j1Z5V/2GmL3fmjoDnRRidkD/pMP7/yEPpdk
+         kvH+IeYn5LVNs4p0TNWx5viMUI89hsL+liEKH8IB5YpYNEjlPZJ7vfJkEZ3uxfLewtb0
+         7+Fw==
+X-Forwarded-Encrypted: i=1; AL+hErFwnx6xvgLOV//BTHZP3pM0gNkUdTVcaXNZ2rOYQjafoob8rj0/YXqrfYZkvQtco8xz28sB8IRycjnx@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Rji6LubdiJktLnQvzZ2nHhB43i0dGKkGOpuNGzOD3/RbM8OvA
+	qShYpmc4wdyIyg3p/2PVlAtkOS2v1PZ9X0zBQa7/MYjzZZ9JqjVdCwPD
+X-Gm-Gg: AZFdTZfkYEGlGAaIkt4lD8f7Jdz8waoktmZWsd69Mmfe9oDF7hHD7f3FJxAdebj8bqR
+	QXKvM3hEpkpS+0wB8rFZGj0z0TNFnS1sfYB+Uo/q0ruYZFs0dPIswPUWxPCf1dGKo1dLZ2cbdqJ
+	kt4UG1D3OSA/5BcwYHsLyHHY6eLB7sxMT8inkg1rlP49T6lcM9RRYgA4ucqnEoujb5eHPaxztgK
+	hfBZFtIHnhehpqIPW1ODj8aRpO6F3wEkP+2sb+SByNeDuKuM/dhSeeUW+zwW1IvaH2fqOiaxV0I
+	y5E1viASwwvKp4tixffTWCd9hhDQO6KgUkGC/pZx1fKiBPvHyvNK21MBUvUUUmOLebefOns3cJv
+	TM8egZ/E53Vh6BXO8yGtIjiVVO77qn2MYyXRbdT6xb3Y22JOuWDJedhEEGBWo/d1MBsLGMOVTdU
+	i7wb5MvOPEC/oFsjL9Un0mqF5R/yJCJrepWoMKnEE7KdpOczZknRPK+iO84JhU31v5+Tc0/BZ/2
+	6kLA67OCjDUHBZ564EbCjtNCI1UILKgvTfFjjHj77gR0s56Jy4ErAJxEWrmMPeGrvJJ2aOIVM/o
+	cl9L+a+8YUDt36Bg0q2mETu54g7fQC5JgpR8gLV4WSzJcRchr1vSTi82AtUwVKh4C/jZv5nImHu
+	1T8d2st11I5XLczzbmTrA
+X-Received: by 2002:a17:902:d510:b0:2e9:5714:607b with SMTP id d9443c01a7336-2f1b9bec47amr10032105ad.0.1796354362296;
+        Thu, 03 Dec 2026 19:19:22 -0800 (PST)
 Received: from [127.0.1.1] (211-23-39-77.hinet-ip.hinet.net. [211.23.39.77])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791a308sm3316285ad.28.2026.12.03.19.19.14
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791a308sm3316285ad.28.2026.12.03.19.19.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 19:19:17 -0800 (PST)
+        Thu, 03 Dec 2026 19:19:21 -0800 (PST)
 From: Jason Yang <jason98166@gmail.com>
-Date: Fri, 04 Dec 2026 11:18:54 +0800
-Subject: [PATCH v9 04/10] phy: rockchip-samsung-dcphy: Always write the
- rate-dependent registers
+Date: Fri, 04 Dec 2026 11:18:55 +0800
+Subject: [PATCH v9 05/10] phy: rockchip-samsung-dcphy: Move block-level
+ setup to runtime resume
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-dcphy-rx-v1-v9-4-fad1cfe7f536@gmail.com>
+Message-Id: <20261204-dcphy-rx-v1-v9-5-fad1cfe7f536@gmail.com>
 References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
 In-Reply-To: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -114,84 +114,77 @@ Cc: Michael Riesch <michael.riesch@collabora.com>,
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Jason Yang <jason98166@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796354337; l=2791;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796354337; l=2576;
  i=jason98166@gmail.com; s=20260721; h=from:subject:message-id;
- bh=jOoW884/QWxzl0iQgg361AUaX2tfS/RGrsDEUvgeOSs=;
- b=9gkqoJ3a2U9D5AyxaUaXM+/NhFZ+liJBVBNSJWmza7EYzY1pJMRmX84EPiS7jvfX88wsa4mOE
- c/Y4Y/uaQa9BAWFPN19JfIThii37BF3YyYOpiH5X5JWK6U/DJOiLy3y
+ bh=jtUxPRys/dBRdscqaMmdtwL+bhADXEXJWj8FzO882mw=;
+ b=L4AYoSXmhGE5f5uhzoMlEU3FMra14I5JF4eoH4KTc2yLsTz1YXxPtEFzgEawh3QwxfGQh9jaf
+ fa6qbdMOCKwChD9pW6yezknfuMLIoqSvPI1aiB0Dehc7659NYNVsQU9
 X-Developer-Key: i=jason98166@gmail.com; a=ed25519;
  pk=xQmD001Q/ooHl39PxyQtusbUQmgbOsSfpFryRVWZ/k4=
 
-The lane timing init functions write DPHY_MC_ANA_CON1, the four data
-lane ANA_CON1 registers and DPHY_MC_DESKEW_CON0 only above a data
-rate threshold, and the registers have to be zero below it [1].
+The APB reset and the BIAS references have to be treated as block-level
+[1]: both the transmitter and the receiver need them, and they only have
+to be programmed once. They are programmed from the transmitter's
+power-on path today.
 
-Today the APB reset at the start of every power_on provides the zero.
+A later change registers one struct phy for each of them, and a second
+consumer coming up would then reset the block underneath a PHY that is
+already running.
 
-A later change moves that reset to runtime resume, so a power_on at a
-lower rate after a higher one would keep the old values.
+Program them from runtime resume instead, where whichever of the two
+comes up first brings the block up and a second one no longer resets it.
 
-Write the registers on every power_on, with zero below the threshold.
+This puts the BIAS writes ahead of the per-PHY reset assert, where the
+TRM's worked example has them after [1]. That is safe: neither M_RESETN
+nor S_RESETN covers the BIAS registers, and the values written are those
+registers' reset defaults.
 
-[1] RK3588 TRM: sections 22.4.2 (reset values) and 22.4.3
-    (DPHY_MC_ANA_CON1, DPHY_MC_DESKEW_CON0)
+[1] RK3588 TRM: sections 22.4.1 (address map), 22.4.2 (reset values),
+    22.6.1.2 (reset) and 22.6.4.1 (D-PHY transmitter start-up)
 
 Signed-off-by: Jason Yang <jason98166@gmail.com>
 Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
 Tested-by: Quentin Schulz <quentin.schulz@cherry.de> # RK3588 Tiger CSI1 2-lane IMX219, CSI0 2-lane OV5675+DSI
 ---
- drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c | 24 +++++++++++++++--------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+ drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c b/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-index ce1bc62497c5..7a009d87a665 100644
+index 7a009d87a665..d6acc3e2d448 100644
 --- a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
 +++ b/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-@@ -1228,7 +1228,10 @@ samsung_mipi_dphy_clk_lane_timing_init(struct samsung_mipi_dcphy *samsung)
- 	regmap_write(samsung->regmap, DPHY_MC_ANA_CON0, val);
+@@ -1346,7 +1346,6 @@ static int samsung_mipi_dphy_power_on(struct samsung_mipi_dcphy *samsung)
  
- 	if (lane_hs_rate >= 4500)
--		regmap_write(samsung->regmap, DPHY_MC_ANA_CON1, 0x0001);
-+		val = 0x0001;
-+	else
-+		val = 0;
-+	regmap_write(samsung->regmap, DPHY_MC_ANA_CON1, val);
+ 	reset_control_assert(samsung->m_phy_rst);
  
- 	val = 0;
- 	/*
-@@ -1259,7 +1262,10 @@ samsung_mipi_dphy_clk_lane_timing_init(struct samsung_mipi_dcphy *samsung)
- 	 * under 1.5Gbps or equal to 1.5Gbps.
- 	 */
- 	if (lane_hs_rate > 1500)
--		regmap_write(samsung->regmap, DPHY_MC_DESKEW_CON0, 0x9cb1);
-+		val = 0x9cb1;
-+	else
-+		val = 0;
-+	regmap_write(samsung->regmap, DPHY_MC_DESKEW_CON0, val);
+-	samsung_mipi_dcphy_bias_block_enable(samsung);
+ 	samsung_mipi_dcphy_pll_configure(samsung);
+ 	samsung_mipi_dphy_clk_lane_timing_init(samsung);
+ 	samsung_mipi_dphy_data_lane_timing_init(samsung);
+@@ -1373,10 +1372,6 @@ static int samsung_mipi_dcphy_power_on(struct phy *phy)
+ {
+ 	struct samsung_mipi_dcphy *samsung = phy_get_drvdata(phy);
+ 
+-	reset_control_assert(samsung->apb_rst);
+-	udelay(1);
+-	reset_control_deassert(samsung->apb_rst);
+-
+ 	switch (samsung->type) {
+ 	case PHY_TYPE_DPHY:
+ 		return samsung_mipi_dphy_power_on(samsung);
+@@ -1667,6 +1662,12 @@ static __maybe_unused int samsung_mipi_dcphy_runtime_resume(struct device *dev)
+ 		return ret;
+ 	}
+ 
++	reset_control_assert(samsung->apb_rst);
++	udelay(1);
++	reset_control_deassert(samsung->apb_rst);
++
++	samsung_mipi_dcphy_bias_block_enable(samsung);
++
+ 	return 0;
  }
  
- static void
-@@ -1284,12 +1290,14 @@ samsung_mipi_dphy_data_lane_timing_init(struct samsung_mipi_dcphy *samsung)
- 	regmap_write(samsung->regmap, COMBO_MD2_ANA_CON0, val);
- 	regmap_write(samsung->regmap, DPHY_MD3_ANA_CON0, val);
- 
--	if (lane_hs_rate >= 4500) {
--		regmap_write(samsung->regmap, COMBO_MD0_ANA_CON1, 0x0001);
--		regmap_write(samsung->regmap, COMBO_MD1_ANA_CON1, 0x0001);
--		regmap_write(samsung->regmap, COMBO_MD2_ANA_CON1, 0x0001);
--		regmap_write(samsung->regmap, DPHY_MD3_ANA_CON1, 0x0001);
--	}
-+	if (lane_hs_rate >= 4500)
-+		val = 0x0001;
-+	else
-+		val = 0;
-+	regmap_write(samsung->regmap, COMBO_MD0_ANA_CON1, val);
-+	regmap_write(samsung->regmap, COMBO_MD1_ANA_CON1, val);
-+	regmap_write(samsung->regmap, COMBO_MD2_ANA_CON1, val);
-+	regmap_write(samsung->regmap, DPHY_MD3_ANA_CON1, val);
- 
- 	val = 0;
- 	/*
 
 -- 
 2.43.0
