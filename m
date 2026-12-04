@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413500;
-	b=b3uokpZCr5RW6UZBiQU0P+wrEfsP0K35lh2x2nHFvemQmXAutbPMaD3OA+dk0IG0qGn3
-	 FYm5SfCROMYOMsnKO4BJb+DLAaUywJDJdNASKMSVwjk3AbSiWTq7YpB4yIHmFpS8Fk+qa
-	 7TVmWrL42XXlaQVoy1/LMFgOINrNR6GOl0AsPY02X4KASLpvlUh1Ftb4JG7QBMxg+tSMW
-	 bzNx1PdnDFMYu6MpAzBFyw9Sv+4Mwem7LZWlhD45SYDgCtuersX3dBaJezf5tNwQyCYFK
-	 /U/5yQ+1iSIGdl4q3tZSm7XR9NPLHuY5W+qRFr2JQLgfbG6jdVSlNJGNwWxEjXMz3vg==
+	t=1796413511;
+	b=ziXJsmYgSdpTS5KlWw3VYZ9t6YuVAhEkXDIHYrvOiybgoIBkWC2Q/jAu1i+iXdfQMRlJ
+	 Ane+utz/UVm7dq/2VSJ4/q4cJtnZpi8Jhyi9xBVB70trJDp6kEVbDJh2PbztmsE8vfmQo
+	 lnyJr/FQsfQbQlm/GgHxefvzErtR76mMuyYWtUqXySnAjpeHDCUWNKICETmim/mbRRPku
+	 OvxgPBjyuEQXiMVYfQHZmiNN8NQetJOoBZDDZnhLoz86JGxLuMTDtYNhQNSFi5BTD840o
+	 jE1Zl3WO/th6hjSiI2ZfMdJ2W3CIfzOaooiarrN9ABVGw/qbTe0lc/kqicnyNLyq3gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413500;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=LU2rZdmRJVuxeDSYlJRlCaErbksy4B6GCzoBAwRLxqY=;
-	b=aI6wf+hFSeE7y116PFAttVmf+K5LFg0m9id+MDvA1p1MdWXXiWvdkGtHvrsxw2xUtI1r
-	 7l5jjxRlx8E192imFRShTpISbXzjPzgCcbwPnLkgT7Uc5vo7annzUCcWjQy9xwNabUM2u
-	 CE+KZ3mPU9HlXVAmT4vkwkuTam/bO7K0GSBgsnAUHE31TgAUHUtyprmS8Em2BLVSAYVyM
-	 Ae3agQRyJx97le5ZCrXHQGUo+EAV4/3TAbzCLsxm890T6CvThhHaRVCvSoWg9gfRiLahj
-	 yZHNJt5kSQJP/UcTfyoaGl+4SIxpFry7112WwuHZT+bAdGSm8pKfIHPBbox39merWdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413511;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=e2n+xnhKtHL6czHcluWQTXS/+Kko+dsj/HrBMI1MI/0=;
+	b=BVdDu1DpfYkmwzsrF8mjPh55K5THRwxsqve0dqMd0irWIq/Bh6rs++7avAHrMZkdlYlO
+	 vhb7FlxpWJS7HAkf7zZq0AccGALdIQuVvEviRisK9oGr7+Il4nfI/vb/5PmxFWX/+KSAk
+	 5/74lg5AoB4aGEJNGyUV6TofnrIABkrRH3fbGBwTUi05BXvG88vDR91cLQeihGVy0V8IP
+	 Bkjh11uYf1lSRvRJVnXasHsuJ1miLkuqpwAVapb/aiVQ9CaHzg1Z5vod0EzgPwNloVFXd
+	 Z2gIdHuPb3D1XHvT4Bs9RCltD/Mgm4JHYKLbdjUP6EdzmYExLu/iHKTmbzFHtNJ+LMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eg8Mv1TM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJtdFOsd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 286B7606A32C;
-	Fri,  4 Dec 2026 19:45:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E78F606A332;
+	Fri,  4 Dec 2026 19:45:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eg8Mv1TM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7B3B1F00A11;
-	Fri,  4 Dec 2026 19:44:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJtdFOsd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E77141F00A18;
+	Fri,  4 Dec 2026 19:45:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413499;
-	bh=LU2rZdmRJVuxeDSYlJRlCaErbksy4B6GCzoBAwRLxqY=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=eg8Mv1TMbexhXvt/XC/kiL7U1BhiU+yNHwdrkgNhHyuY90cN1s0YT1oyu5YNSW0K7
-	 gIrEK9nCmJcwDI5M6cYZIui0KbPL7fmK9iu1FA/Ff6ThEreTjUEzkjBAOn+aoSjpH5
-	 c75E/8DwhTgxngdfZ/7hRhzaXXF4n1PGwON8tqx39DBbYLQkPlmhIPTRAG8wi62+xk
-	 3twYyM7FnT4gAvu0AjfY5c4nB0ngQNhfMH7gB+kE2jhTQSaGXteQsXZ7ZuaQouFKOO
-	 5vsnPS6mZYMiCfSsnafJtFwxQinnNg6+AGXkFYSmFy5Nof/MNKE8q1Q7kwjrEsqczc
-	 N3wvCOS9Jt2hw==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Nicolai Buchwitz <nb@tipi-net.de>, Radu Rendec <radu@rendec.net>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>, Florian Fainelli
- <florian.fainelli@broadcom.com>, Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Stanimir Varbanov
- <svarbanov@suse.de>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-rpi-kernel@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, Jonathan Bell
- <jonathan@raspberrypi.com>, Stefan Wahren <wahrenst@gmx.net>, Nicolai
- Buchwitz <nb@tipi-net.de>
-Subject: Re: [PATCH 2/3] irqchip/bcm2712-mip: Support multiple MSI ranges
-In-Reply-To: <20261202-nb-bcm2712-mip-msi-ranges-v1-2-eb3db393f2e2@tipi-net.de>
-References: <20261202-nb-bcm2712-mip-msi-ranges-v1-0-eb3db393f2e2@tipi-net.de>
- <20261202-nb-bcm2712-mip-msi-ranges-v1-2-eb3db393f2e2@tipi-net.de>
-Date: Fri, 04 Dec 2026 20:44:56 +0100
-Message-ID: <87cxrgn83r.ffs@fw13>
+	s=k20260515; t=1796413511;
+	bh=e2n+xnhKtHL6czHcluWQTXS/+Kko+dsj/HrBMI1MI/0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lJtdFOsd2Wz9aJKq3wv3jAizZ4C9BrSNOxCQgSWOsaAyxN4R/1t9mq+AFT4ufg9la
+	 q2gTr1PbghlEnTCZSVqT0Q3teT1i8SZ+v+KUhDxOMf5EOpAl4A3LRfjWwFBs4DoVlR
+	 aZMAkdY4rBVllIZlFshD61QbG26Ricmv3XfNoCPBeIOvxA5PBZVaYHXpwJJsLn3Gfj
+	 uAsPFpdjOuUVfMt1Fn19PcDcBCARvHRPBHWMrecX+oMNDSkTl7DDnDulbdJXuZE1dE
+	 MJq+e6IRjSRmuoo8WQ1MwftYPh/nzQ3ZuN8pieLFzKePMlifF2GQq2CQOkR3/Hal6b
+	 naNNmuec/3dXA==
+Message-ID: <sashiko-outbox-250562@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/3] dt-bindings: mfd: airoha: add #pwm-cells to
+ AN7589 gpio-sysctl
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "John Crispin" <john@phrozen.org>
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204193857.3801624-2-john@phrozen.org>
+References: <20261204193857.3801624-1-john@phrozen.org>
+ <20261204193857.3801624-2-john@phrozen.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 19:45:10 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,199 +60,50 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
 
-On Wed, Dec 02 2026 at 11:12, Nicolai Buchwitz wrote:
->  /**
->   * struct mip_priv - MSI-X interrupt controller data
->   * @lock:	Used to protect bitmap alloc/free
->   * @base:	Base address of MMIO area
->   * @msg_addr:	PCIe MSI-X address
-> - * @msi_base:	MSI base
-> + * @parent_irqs:	GIC SPI numbers indexed by MIP message data
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: mfd: airoha: #pwm-cells placed after pinctrl child
+  node
+--
 
-Please realign these entries so they are all tabular.
+commit f1b243d911de5965e31542d858a6b32f5d703bda
+Author: John Crispin <john@phrozen.org>
 
->   * @num_msis:	Count of MSIs
->   * @msi_offset:	MSI offset
->   * @bitmap:	A bitmap for hwirqs
+dt-bindings: mfd: airoha: add #pwm-cells to AN7589 gpio-sysctl
 
-> @@ -96,7 +97,7 @@ static int mip_middle_domain_alloc(struct irq_domain *domain, unsigned int virq,
->  {
->  	struct mip_priv *mip = domain->host_data;
->  	struct irq_fwspec fwspec = {0};
-> -	unsigned int hwirq, i;
-> +	unsigned int hwirq, i, allocated = 0;
+This commit adds the #pwm-cells property to the Airoha AN7589 GPIO system
+controller binding and updates its description and example to reflect that
+it acts as the PWM provider.
 
-Reverse fir tree order. See
+> diff --git a/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sys=
+ctl.yaml b/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.=
+yaml
+> index 0785b61bdda3e..476f7241bb1b7 100644
+> --- a/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
+> +++ b/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
 
-  https://docs.kernel.org/process/maintainer-tip.html
+[ ... ]
 
->  	struct irq_data *irqd;
->  	int irq, ret;
->  
-> @@ -104,21 +105,24 @@ static int mip_middle_domain_alloc(struct irq_domain *domain, unsigned int virq,
->  	if (irq < 0)
->  		return irq;
->  
-> -	hwirq = irq + mip->msi_offset;
-> +	hwirq = irq;
->  
->  	fwspec.fwnode = domain->parent->fwnode;
->  	fwspec.param_count = 3;
->  	fwspec.param[0] = 0;
-> -	fwspec.param[1] = hwirq + mip->msi_base;
->  	fwspec.param[2] = IRQ_TYPE_EDGE_RISING;
->  
-> -	ret = irq_domain_alloc_irqs_parent(domain, virq, nr_irqs, &fwspec);
-> -	if (ret)
-> -		goto err_free_hwirq;
-> -
->  	for (i = 0; i < nr_irqs; i++) {
-> +		fwspec.param[1] = mip->parent_irqs[hwirq + i];
-> +		ret = irq_domain_alloc_irqs_parent(domain, virq + i, 1, &fwspec);
-> +		if (ret)
-> +			goto err_free;
-> +		allocated++;
+> @@ -29,6 +29,9 @@ properties:
+>      description:
+>        Child node definition for AN7589 Pin controller
+>
+> +  "#pwm-cells":
+> +    const: 3
 > +
->  		irqd = irq_domain_get_irq_data(domain->parent, virq + i);
-> -		irqd->chip->irq_set_type(irqd, IRQ_TYPE_EDGE_RISING);
-> +		ret = irqd->chip->irq_set_type(irqd, IRQ_TYPE_EDGE_RISING);
-> +		if (ret)
-> +			goto err_free;
->  
->  		ret = irq_domain_set_hwirq_and_chip(domain, virq + i, hwirq + i,
->  						    &mip_middle_irq_chip, mip);
-> @@ -133,8 +137,8 @@ static int mip_middle_domain_alloc(struct irq_domain *domain, unsigned int virq,
->  	return 0;
->  
->  err_free:
-> -	irq_domain_free_irqs_parent(domain, virq, nr_irqs);
-> -err_free_hwirq:
-> +	if (allocated)
-> +		irq_domain_free_irqs_parent(domain, virq, allocated);
->  	mip_free_hwirq(mip, irq, nr_irqs);
->  	return ret;
->  }
-> @@ -152,7 +156,7 @@ static void mip_middle_domain_free(struct irq_domain *domain, unsigned int virq,
->  	mip = irq_data_get_irq_chip_data(irqd);
->  	hwirq = irqd_to_hwirq(irqd);
->  	irq_domain_free_irqs_parent(domain, virq, nr_irqs);
-> -	mip_free_hwirq(mip, hwirq - mip->msi_offset, nr_irqs);
-> +	mip_free_hwirq(mip, hwirq, nr_irqs);
->  }
->  
->  static const struct irq_domain_ops mip_middle_domain_ops = {
-> @@ -185,7 +189,7 @@ static int mip_init_domains(struct mip_priv *mip, struct device_node *np)
->  		.fwnode		= of_fwnode_handle(np),
->  		.ops		= &mip_middle_domain_ops,
->  		.host_data	= mip,
-> -		.size		= mip->num_msis,
-> +		.size		= MIP_NUM_IRQS,
->  		.parent		= mip->parent,
->  		.dev		= mip->dev,
->  	};
-> @@ -209,32 +213,59 @@ static int mip_init_domains(struct mip_priv *mip, struct device_node *np)
->  static int mip_parse_dt(struct mip_priv *mip, struct device_node *np)
->  {
->  	struct of_phandle_args args;
-> +	struct irq_domain *parent;
-> +	u32 first, span, i, cells;
->  	u64 size;
-> -	int ret;
-> +	int ret, count, range;
+>  required:
+>    - compatible
+>    - reg
 
-Please declare the variables which are only used in the for() loop in
-that scope and not here.
-  
->  	ret = of_property_read_u32(np, "brcm,msi-offset", &mip->msi_offset);
->  	if (ret)
->  		mip->msi_offset = 0;
-> -
-> -	ret = of_parse_phandle_with_args(np, "msi-ranges", "#interrupt-cells",
-> -					 0, &args);
-> -	if (ret)
-> -		return ret;
-> -
-> -	ret = of_property_read_u32_index(np, "msi-ranges", args.args_count + 1,
-> -					 &mip->num_msis);
-> -	if (ret)
-> -		goto err_put;
-> +	if (mip->msi_offset >= MIP_NUM_IRQS)
-> +		return -EINVAL;
->  
->  	ret = of_property_read_reg(np, 1, &mip->msg_addr, &size);
->  	if (ret)
-> -		goto err_put;
-> +		return ret;
->  
-> -	mip->msi_base = args.args[1];
-> +	/* <&gic type spi flags span> per range */
-> +	count = of_property_count_u32_elems(np, "msi-ranges");
-> +	if (count <= 0 || count % 5)
-> +		return -EINVAL;
-> +	if (count > 5 && of_property_present(np, "brcm,msi-offset"))
-> +		return -EINVAL;
-> +
-> +	first = mip->msi_offset;
-> +	for (range = 0; range < count / 5; range++) {
+[Severity: Low]
+Should "#pwm-cells" be placed before the pinctrl child node definition in
+properties, immediately after reg?
 
-  for (int range = 0; ....
+Documentation/devicetree/bindings/writing-schema.rst and
+dts-coding-style.rst place standard properties before child nodes, which
+also matches the order used in the example below.
 
-> +		ret = of_parse_phandle_with_fixed_args(np, "msi-ranges", 4,
-> +						       range, &args);
-> +		if (ret)
-> +			return ret;
->  
-> -	mip->parent = irq_find_host(args.np);
-> -	if (!mip->parent)
-> +		ret = of_property_read_u32(args.np, "#interrupt-cells", &cells);
-> +		if (ret)
-> +			goto err_put;
->  		ret = -EINVAL;
-> +		span = args.args[3];
-> +		if (cells != 3 || args.args[0] != 0 ||
-> +		    args.args[2] != IRQ_TYPE_EDGE_RISING ||
-> +		    !span || span > MIP_NUM_IRQS - first)
-> +			goto err_put;
-> +
-
-You have 100 characters. Please make it use of them
-
-
-> +		parent = irq_find_host(args.np);
-> +		if (!parent || (mip->parent && parent != mip->parent))
-> +			goto err_put;
-> +		mip->parent = parent;
-> +
-> +		/* The legacy offset shifts the SPI as well as the message data */
-> +		for (i = 0; i < span; i++)
-> +			mip->parent_irqs[first + i] = args.args[1] +
-> +						    mip->msi_offset + i;
-
-See bracket rules in documentation.
-
-> +		first += span;
-> +		of_node_put(args.np);
-> +	}
-> +	mip->num_msis = first - mip->msi_offset;
-> +	return 0;
->  
->  err_put:
->  	of_node_put(args.np);
-> @@ -264,18 +295,20 @@ static int mip_msi_probe(struct platform_device *pdev, struct device_node *paren
->  		goto err_priv;
->  	}
->  
-> -	mip->bitmap = bitmap_zalloc(mip->num_msis, GFP_KERNEL);
-> +	mip->bitmap = bitmap_alloc(MIP_NUM_IRQS, GFP_KERNEL);
->  	if (!mip->bitmap) {
->  		ret = -ENOMEM;
->  		goto err_base;
->  	}
-> +	bitmap_fill(mip->bitmap, MIP_NUM_IRQS);
-> +	bitmap_clear(mip->bitmap, mip->msi_offset, mip->num_msis);
-
-That want's a comment.
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204193857.3801=
+624-1-john@phrozen.org?part=3D1
