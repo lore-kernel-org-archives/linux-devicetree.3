@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796423076;
-	b=EnKkGUozT17EUx2mDQpMUtZEzIzaIaVbeF3A+sgg1t/8Tk20o/IP2iT9Tur5BBLgZtym
-	 apiC7G+8FT/Azsd05hC34Ydyz4bwVQdonQB5NdhmTlsi9CM/hkszSi0VS0GQwg01I161q
-	 x4tSyJ82eWCqDKqpQb8BkG7idGYFFAiY85R/6DhPXj8IbJarnN5k0c5r0NNrKEtsz5WKG
-	 zGDPrwWJgX2NYtJMaAFE9UEkJEoso0Nc+RU7L9NEs07cZbCMi5MPTNFELpUrute943J5K
-	 upeCcPionsv9uOfqAffjBi+eOUFvKRsFGrd9n10IVepFnMs6dZuJQmtHykW2iPFvJsw==
+	t=1796423109;
+	b=B2hBDPvw2wC65bFy58vbWxxMnSJl4vkUdLH4VAMBtsWzb0g0ArasZpi6+vRaDUYlFOLR
+	 qcfJD397DlzWypRwMJb1AILzPe0fs1hRsZvSAJq9qWMaLtTYKYh50v9EHYIWrmtCgOyPT
+	 BSEgasJfgGVIkQ/QyUtePrLGwOMuK6NDGxAldgOlbL2Q/REQXeGFfIY0uD96LBXB7DQGa
+	 o6Pa3vzPm/Pj+ZeU3AhVxeZty5khmPOEVed/kzliddiyHvMPiOrHqKFtVwj1bKXrYdNg8
+	 N3zzpne4tOAXmlVOx8hvLT53ZA18QJBiSg6hRvMWX39lLAe8fMd6Ot2F4GbV0liUivg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423076;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=p8BXPlM7C2sseCbqIjrxHbCgeFCd+MbkeuMfSjkOK3A=;
-	b=oo5qbSb0BthX9OchvJYpiOUT1AS3RdolBuuGs+suOZbn4MoJXgy81PhIf8mcL8XuxBWk
-	 5CPtXlTJ6LqQQSsnNevkrF2NNe+4CeInDT68fnmy6l4zetZpYWnd3NLQanGTvAbFjnhVI
-	 h8WamSl58J6zbH6GJDO/M98/QbX40wLx2A1oM1pEzAMTnmJdFXCvyi6Uj/bgKIYnLgKVy
-	 BMFvMT49zcT9XsPKDcMPo6LK9Y2366NFuSYsEEYg3ad1RiI4fI+41UMM0KKhxBkgrIESC
-	 3oG7Nt/MTdZBoxf5EXEa0JUGZVEg29vo6U//OmEwhiVJBjUEcd7iM5m4BzzEYahj5tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423109;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=4oRkZ2E/11JVYX0gSZgzc0INk1OSRM9lUE1tRH1Tvpk=;
+	b=cZgrY5B0Q0qIL3WP0VzmPQBSeG/TYTDYyvzW1wxK8rfnD2VvkRZ+GDkw34Uz07w3J/Xf
+	 BYjCB8efV+baIZ/iNp1y184ngXcPZQ2nW32wqjUNu8UkLB+AIHUPQH4rfQBbAFH+9NuSt
+	 hDFwyacyfK98NnmSCaliw/I4apa/xZ5yFQT2CXW/IrDhBm2UIk6Ecd9Mn4UbEiE1/pdHK
+	 Y+Pc7j9VdML08WmMlJTFYHkVAMMQ5DRkBKYIPEp9En09ZikTkkhsYDq8TjWhfDhlELGPT
+	 upFrmDSVWCcUnaxgQ1kXjxFJIlLRz3HyvkbYOGFnODiL8+gVSP99OK74ypZVndDFARw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7vke6rO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MKqerS6O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26689606A322;
-	Fri,  4 Dec 2026 22:24:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C45606A32C;
+	Fri,  4 Dec 2026 22:25:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7vke6rO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DF9C1F00936;
-	Fri,  4 Dec 2026 22:24:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MKqerS6O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 860DE1F00936;
+	Fri,  4 Dec 2026 22:25:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796423076;
-	bh=p8BXPlM7C2sseCbqIjrxHbCgeFCd+MbkeuMfSjkOK3A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=L7vke6rOjI73wqt9Bvi1J/tEkIGuZ4qLH8cNFJ58fBJKfb+JIqDRSg5gU4IHtogiJ
-	 BrOssdaeO2yJKUKTOqh3QTTTWWva+DKkFtH3/l5xoak8WV+XzvAanmsouWqRljFkL2
-	 IdgsR3ycIo+vH1X5hH8MgcIvJ8hpnp4p+HsvQspQqB6F8JaHMFfvbC6ZFPHJ6KAp49
-	 NFov6utsaBKD4TDxPqwenYXTVElwCpKfrYrIWmme9AKto2nNbRJntZdowtXrMbvZEZ
-	 LwBUMDjBOgWrtBqMciFZ00z0i5g0BXMSYl7EUCSwPhcUEpHfeKetHl1jCSQpNHhD9Q
-	 RRHDmJzNlNgrg==
-Date: Fri, 4 Dec 2026 16:24:32 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: emcp@enser.io
-Cc: Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ARM: dts: qcom: msm8974-hammerhead: Link the fuel gauge
- to its charger
-Message-ID: <axM9kuOGxd_c6Uit@zenbook>
-References: <20261122-b4-hammerhead-gauge-supply-v1-1-7ea708ee19a7@enser.io>
+	s=k20260515; t=1796423108;
+	bh=4oRkZ2E/11JVYX0gSZgzc0INk1OSRM9lUE1tRH1Tvpk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MKqerS6O/lp9P7B0t7keWxk6/AvkxvDBER+vlGXiInn8vpLtuLRmvEHTBBi6PwNTc
+	 2ywphbKFlglRIgZrzCLyxoE9XqjiQATkWlN7gqwynSM3gC4nM42mTFfPnhop4gz5V3
+	 4/hYgG5FIreq4qpSF09UUSZxYTz5rQtjgApuJvOE+iT9k3i0wgHIUsOVd/BHxn4cJ3
+	 WaQaH4LqGaoyxFZzadxcVNHwXfBI7TyHdfd35Ud5oonn5etzTNYAvpaPRWIZVwuPCL
+	 csML/DYA0ssB7hFx3O5byMYfwQmLUpbMmoG8YDR7UeJlj0Y5R4bDcLMr38nXeuqbHH
+	 +nfol8tt4BY/g==
+Message-ID: <sashiko-outbox-250752@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/5] Input: s6sy761 - Add mode-switch support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Marco Mattiolo" <marco.mattiolo@runbox.com>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261204-crosshatch_touchscreen-v1-3-9f76ff10eab1@runbox.com>
+References: <20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com>
+ <20261204-crosshatch_touchscreen-v1-3-9f76ff10eab1@runbox.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 22:25:08 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,61 +59,76 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261122-b4-hammerhead-gauge-supply-v1-1-7ea708ee19a7@enser.io>
 
-On Sun, Nov 22, 2026 at 05:12:49AM +0000, EMCP333 via B4 Relay wrote:
-> From: EMCP333 <emcp@enser.io>
-> 
-> The max17048 fuel gauge takes its STATUS from the power supply that
-> feeds it, but its node does not say which one that is, so the gauge
-> reports Unknown however the battery is being charged. Point it at the
-> bq24192 charger with power-supplies, as the max17040 binding's own
-> example does.
-> 
-> The driver only reads the property since "power: supply: max17040: pass
-> the device fwnode to the power supply core", now in the power-supply
-> tree. Tested on an LG Nexus 5 with that same one-line driver change:
-> with a charger attached the battery's status reads Charging, as the
-> charger's does. Without the driver change this patch is harmless and
-> has no effect.
-> 
-> The code and this changelog were prepared with the help of an AI coding
-> assistant. The submitter has reviewed both and takes responsibility for
-> them.
-> 
-> Signed-off-by: EMCP333 <emcp@enser.io>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] Input: s6sy761: s6sy761_power_on() leaves reset deasserted on
+  error
+--
 
-Please use your real/full name.
+commit 038329598e92eec17f68c862bc567c93b4e723cc
+Author: Marco Mattiolo <marco.mattiolo@runbox.com>
 
-Thanks,
-Bjorn
+Input: s6sy761 - Add mode-switch support
 
-> ---
->  arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts b/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
-> index e34d7b864e..48be1f9835 100644
-> --- a/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
-> +++ b/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
-> @@ -120,6 +120,7 @@ charger: bq24192@6b {
->  	fuelgauge: max17048@36 {
->  		compatible = "maxim,max17048";
->  		reg = <0x36>;
-> +		power-supplies = <&charger>;
->  
->  		maxim,double-soc;
->  		maxim,rcomp = /bits/ 8 <0x4d>;
-> 
-> ---
-> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-> change-id: 20261122-b4-hammerhead-gauge-supply-6c0cf213ae0f
-> 
-> Best regards,
-> --  
-> EMCP333 <emcp@enser.io>
-> 
-> 
+This commit adds support for an optional mode-switch GPIO in the s6sy761
+touchscreen driver and asserts it during probe so the AP owns the touch I2C
+bus before the first I2C access.
+
+> diff --git a/drivers/input/touchscreen/s6sy761.c b/drivers/input/touchscr=
+een/s6sy761.c
+> index 5972a3194a7dc..7f2730e306999 100644
+> --- a/drivers/input/touchscreen/s6sy761.c
+> +++ b/drivers/input/touchscreen/s6sy761.c
+
+[ ... ]
+
+> @@ -436,6 +437,16 @@ static int s6sy761_probe(struct i2c_client *client)
+>  		return dev_err_probe(&client->dev, PTR_ERR(sdata->reset_gpio),
+>  				     "Failed to get reset GPIO\n");
+> =20
+> +	/*
+> +	 * Some boards share the touch I2C bus between the AP and the SLPI
+> +	 * sensor DSP; make the AP the bus master before talking to the chip.
+> +	 */
+> +	gpiod =3D devm_gpiod_get_optional(&client->dev, "mode-switch",
+> +					GPIOD_OUT_HIGH);
+> +	if (IS_ERR(gpiod))
+> +		return dev_err_probe(&client->dev, PTR_ERR(gpiod),
+> +				     "Failed to get mode-switch GPIO\n");
+> +
+>  	err =3D devm_add_action_or_reset(&client->dev, s6sy761_power_off, sdata=
+);
+>  	if (err)
+>  		return err;
+
+[Severity: Medium]
+In commit "Input: s6sy761 - Add optional reset GPIO support", does
+s6sy761_power_on() leave sdata->reset_gpio deasserted on error?
+
+drivers/input/touchscreen/s6sy761.c:s6sy761_power_on() {
+	...
+	gpiod_set_value_cansleep(sdata->reset_gpio, 0);
+	msleep(140);
+	...
+	if (ret < 0)
+		goto err_disable_regulators;
+	...
+err_disable_regulators:
+	regulator_bulk_disable(ARRAY_SIZE(sdata->regulators),
+			       sdata->regulators);
+	return ret;
+}
+
+If an I2C transfer or boot status check fails after releasing reset,
+err_disable_regulators disables vdd and avdd without re-asserting
+sdata->reset_gpio.  Because sdata->powered_up is still false,
+s6sy761_power_off() returns early and does not assert it either.
+
+This leaves the active-low reset line driven high while the controller
+supplies are off, risking back-powering the chip through ESD diodes and
+preventing a clean reset pulse on a later s6sy761_resume().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-crosshatch=
+_touchscreen-v1-0-9f76ff10eab1@runbox.com?part=3D3
