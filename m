@@ -1,54 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420518;
-	b=0H2GaNNAkh03x5izUvwljPNBDccEFfuMlQr7lIeWfxltvk4zeLlBpiPKw9oaz9CJW5GP
-	 fWOn02zD4AA+poQ5MrrgsZw91z6KLbb/7c0RiNUuVVlrt6G36r4P09S9aJoi0oHOxe49u
-	 aT7stQA6REyWMZQzhYVefLtduVIotAA8ixljKrzwbFcUAY/Au2Myv22vC4h/r4BZ7L7SJ
-	 GG62nxWTNO3v5CFNELvtrM/u5HVXvxNbYupkq82DU0TTB4BGhQXPUiRWqqgLa8HK22ZaP
-	 O6/gMmRmAMsJEcQSarVYRzLT7gjI+FhBqur+KxbcfyysvKdM+Iq3olT1coHxtAhUfZg==
+	t=1796420595;
+	b=artgcdkvgdUlJ7nuG4M/SYuazqh0Ap6FffpIWjHf94dv5q5/p1l/39nFT/yAv5vJkLiY
+	 CPVn3M4LTlVh0RSbyhDYDkxVdk+Sr8XcULNfoc8btWEWgshPWR6kJVip5TEXemELcOIJ5
+	 jy/V3cbCHRFSsw2+KsO0fROoaNrQdJcEjyWfkWgIb41VLLIU/aQgaSH3vgxxyFJkD+60i
+	 HvyLpvdY6AFKMdUdh7R3YrhXtEaAA6BPz1fpURiBO1G1ONUGJ9ntV/7paq4CkMAjVhrjP
+	 aFOna65/P0cp4JieG3h/G9Hb8X4Up9d+QoD/IcTiGWUasic2ZAKvaTVIgoonmh+RWNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420518;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=D/b657wCCzVU6eMHuXWkTq8kMluD3JQ0XM09S4fHcjA=;
-	b=Re1S/+v/fjMdIpcPsKd25dsZpIKgwRUjWsO77oKwaLEJRbsdVdtUi8+uYwtIdbjEHR5R
-	 bUvejf/VfMN1O/TVHZBhsLyUQucVEXBeXWtdJs2ITqNckMciXfzqWwmzkoGvVHaxOalrw
-	 XjMDbSIA2o7yImQP4i5G8/j/CjcP0qoZ64bf/cxZph3zdKSA5KIKu+ONHEr60QgqjYq9l
-	 TxUYb18r6r9Mfj5tWKLHsEvA7o32oaOU3pX1U3Tbb08hY5o7AZSEmcTnqMl8ebCTs1eau
-	 Bn6ZEywNr6Pi9fHHjoVj2ksbR8DAux6gQlEussH0duzxJNP4vtOLEoCEJpDzrYRkIKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420595;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iUNhUGgIsGkVczsJPgMAp4uvY30Ys+si9NAE5dJEJoQ=;
+	b=uW4l8TFg7hgwDYlAEIhzqG0ncGaE19emOoo1lz7vB9KBLSZCr9yMIN9MVJTQlgkV+F/5
+	 XJ7SEIPzSUnytzROOf/s60Cvw8rd8FvHv0u0ye8KGtyEYod9nzbBb8smuw50WO/mVDcFL
+	 td53hf5INcYQnjRNkoZC8OPFYS0/zAqh1bi0XIHqVZjccTqZnsLOckr2LPZkHbwGfGIkr
+	 jHbPQuftrw4wiNtsRYQzHF+yAH92kPg4rWyO4Ar7WEG84PV1zQWXV25r39fTQjoY0TXNp
+	 G3O3DO48KPwc1+rIbIMnQPAIwwNiS0CAV9Zm2AJr6ciNRh+aavTq/5d9qx1xar5Gzkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW0ICoXk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLSeTWDU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F22C606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 21:41:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3FA606A322;
+	Fri,  4 Dec 2026 21:43:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW0ICoXk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A8A11F00A11
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 21:41:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLSeTWDU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9571F0093B;
+	Fri,  4 Dec 2026 21:43:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420518;
-	bh=D/b657wCCzVU6eMHuXWkTq8kMluD3JQ0XM09S4fHcjA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=IW0ICoXkkOyCgNegD3rS7+TxztS4MQTYOQzzk9wuOF0L49POhRVWgUmz/vQICfKcx
-	 udSa6STsrSuNGPU6kruk2uLM5ROPD4f0S7BsLP7vVd1qWAOkxelsfKkovseSftjr6g
-	 FIk/78JeR9xbCqLMJKK/gqY3QSRTZOm4Xy5J4egpJGmKbB7luGoyPXqbgDESLjQxBf
-	 uiPjwsAC+090rM07z3DwDZedY43r/8Otzuxw+O5LGP0WLfqzSugqGUPdA341l/C8B/
-	 wjf38AYQwG4MwhwFXFuQUqOEHqtnQ/OJtlvVnqSDjJQkp79p/8bv5zlYU+9bm1pBIW
-	 d1B+9aJbsrSvA==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so1698796e87.1
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 13:41:58 -0800 (PST)
-X-Gm-Message-State: APuU4Z/o4udSI8P6akbcgpOtC5Hd4L2y6sTjC+aG2dTzdakAqdH+RdJi
-	nOa5TGtcWcpt5AYrNV47AuNoeT0OhwX8BW5vcK8Jf5kk2JH2hgW5aDwlhcBC7rSAaYh7ssQTFT4
-	68d92NZSqNMiaElVCe/VfEWXEbVPfQD8=
-X-Received: by 2002:a05:6512:1585:b0:5bf:d353:27ee with SMTP id
- 2adb3069b0e04-5c3861a2618mr823381e87.59.1796420517067; Fri, 04 Dec 2026
- 13:41:57 -0800 (PST)
+	s=k20260515; t=1796420595;
+	bh=iUNhUGgIsGkVczsJPgMAp4uvY30Ys+si9NAE5dJEJoQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OLSeTWDUq3mOLWpWOGzbs5/qNGdzXEsRQKQ8A4pzjmOQAEqeDkRptp42AV0H4MJEU
+	 CjN+oF/VYO1+4XmvNVGs6KFsZocLT+vrVbmaNXcD6UXEnAeLqKv36y0396UBukGhNl
+	 9p/AMp9MpFP9nEAt/KAd9hCHQukjnhM/mS1lgm4kF5fiALmWK+dJziKhe53vycYMC3
+	 zxA63KVHGtJJYQz4Mxinu0RKPje068yWQdSPTOX4RwblNBRDf4LRabRQreu6A3UXhv
+	 7/fhSaJMnSHeknv5LbB/LkbDvnAj59touZHlu5K4IBtVaUSdAB/KNuy8CW8T3bSrD+
+	 jee9DBVyIP0ig==
+Date: Fri, 4 Dec 2026 15:43:13 -0600
+From: Rob Herring <robh@kernel.org>
+To: Luca Weiss <luca.weiss@fairphone.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Laxman Dewangan <ldewangan@nvidia.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Hans de Goede <hansg@kernel.org>,
+	Jens Reidel <adrian@mainlining.org>,
+	Casey Connolly <casey.connolly@linaro.org>,
+	Val Packett <val@packett.cool>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v4 2/5] dt-bindings: thermal: generic-adc: Document
+ #io-channel-cells
+Message-ID: <20261204214313.GA1323955-robh@kernel.org>
+References: <20261117-bat-temp-adc-v4-0-14d5d309ebfa@fairphone.com>
+ <20261117-bat-temp-adc-v4-2-14d5d309ebfa@fairphone.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,26 +76,23 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
- <20261204-ux500-dts-after-powerdomains-v2-20-989e676de581@kernel.org> <sashiko-outbox-250239@kernel.org>
-In-Reply-To: <sashiko-outbox-250239@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 4 Dec 2026 22:41:44 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmUtGQNz=b6dydPvBvEqOGgziYfoM1c=Fj_dVVMTZNwvg@mail.gmail.com>
-X-Gm-Features: Aa3M54phWgq1b1VcK6MobDF73IILRSqdNAPM8oHQrx_LiMN2wBWEM3YLNnIWgNU
-Message-ID: <CAD++jLmUtGQNz=b6dydPvBvEqOGgziYfoM1c=Fj_dVVMTZNwvg@mail.gmail.com>
-Subject: Re: [PATCH v2 20/20] ARM: dts: ux500: Connect the AB8500 ULP PLL supply
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261117-bat-temp-adc-v4-2-14d5d309ebfa@fairphone.com>
 
-On Fri, Dec 4, 2026 at 5:52=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+On Tue, Nov 17, 2026 at 09:23:12AM +0100, Luca Weiss wrote:
+> Document the property to allow using this sensor with io-channels.
+> 
+> This means that the output of generic-adc-thermal can be used as an
+> input into a different node.
+> 
+> As a specific example, generic-adc-thermal takes in an ADC io-channel in
+> Volt, outputs temperature in degC, which can then be consumed by a fuel
+> gauge driver to provide the battery temperature readings to user space.
+> 
+> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+> ---
+>  Documentation/devicetree/bindings/thermal/generic-adc-thermal.yaml | 4 ++++
+>  1 file changed, 4 insertions(+)
 
-> - [Medium] ARM: dts: ux500: undocumented vintcore-supply breaks ab8500
->   dtbs_check
-
-Nope. This is because you look at Torvalds tree instead of linux-next.
-
-Yours,
-Linus Walleij
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
