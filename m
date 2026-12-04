@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391328;
-	b=ctp02+7uB3gjPmsNnLGwgL+HpoRtPO1ojsju1QZv+f9isknmuHSXnC+6NZepGP6mJxGM
-	 kEaHVdk3awCYdjwk3wyh+d5spB6xKKqgHXRmwMLBeB5W531KXs6fMQY3FXxDyE7/fCqG0
-	 pHGS794g8GnMc/DSvE19kw2SPGj4YpeZhgSSndlvnHan3C2Wv/UNGsaNha7Dl1e9Cmu3z
-	 K/Vd1tx3kn0I19SD/FTMB1xCwdkeySR5MJlOaHOBbmAcHotJYA2fysdFRaZpqraiSXZcR
-	 Dij1blfvJAqHY7tq8BZQWD3g3/iug9rNLUgulsG1HHHS9qCgyDVmgCc1GHb/5cleh4w==
+	t=1796391440;
+	b=37QsosEwYFlaaj6YmT1V/ws86o1LQ6GGy1QlmnWxPaJvG5IO57Dz/CqQzvsZ/wq3cBRT
+	 IkHJXveVi4gQl1FbaIBA+8yhaFJPIqNrKooKpQ41ZvzYFXjElsvyg2MDzFXrzSmdIhu8h
+	 1+Fe0OcCNw8uqaWLqAhKFf9dL3bLUtcwDJEexkOfeNf0bP+heOTbJ0QetzPCpWrWKxBDv
+	 iOGfvnO50ZkSvWLSdUN9jufn1gVzaGgw8F7S3lrmpOnZni+LBbe0yjukbSH8K4QZKvsaN
+	 Duy0eZ6B1hk0ALvXu1bIzVb6mKmAWlstSwiE9OnmE1rObY8+T7FORJJvTRzYm61fRvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391328;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=1OkZYsVz4KkXJvaQVeKbJpj4dC8csGjnsB263cG84Dw=;
-	b=qi/YA2y+Dnsgle5OvfRab8dCm/98O+x64NFnF7iXIHIxSE0KU1NgPyei/mytigPHUe5f
-	 IKQqdyJrUtacms2T0DwMrNI01lbOc2inRaDSHTjhRSarWcyGQ9cZHKJwyI0BOI3MnRuR1
-	 Rwtilph/9irFKjPVaNMuMG+D0mnKQTjCmYWuW+/Wi4HkaaYH3P3yIRG+ozrfWrFT2HBzG
-	 rRb39o4dQLeiQwyf+/l51pGUar2G/LxGjnZzRS1FTfvL83CQNSsQ4qtHDV27rom05EtBn
-	 FmstyVvwXSG5pUhOM1t4i8WVjAgNkWPVzEtcarY2WpjFDIqurysiyf4ZEud8sBgeoxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391440;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KhGHzvH3bn+aNsCOGVV+py9jw2l2WCV7ga5rtEUXUXw=;
+	b=xGI22K3eMaq/LRBmnj2P0KjAxZKxR4TafkoH7QieiDGtyF440LffVSXisenXn+QS3E1w
+	 vwUPd9AdUtrjJ3RzD+aITzU3Qaxdxr9WznsM7Hy/tRaVvbXPHlzdZEZUUM3w7WvAztFqF
+	 z6XIpUhOLNVmXOo3k+hr4PsIHPOhsVz8zXdFD/OhKYzf9dSyARDcgErou1g/HIXfk/9eN
+	 iwwRkYm3/dqPVdoW1HViWl6n9yLK/FiDSC/E2iX+1ZwaAWjvcOhojpdYYzAXNSh4CFzc9
+	 /Ag/FbdAdzXc2S3Isjqo+u710Z6kR+1fJyiH8xcD5KqDxeFKhM0Nt/Xjvqk2G2Cf3gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TpmByo/3";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=k7VjucHj;
+	arc=none smtp.remote-ip=209.85.161.54
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8996B606A322;
-	Fri,  4 Dec 2026 13:35:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 173BF606A32D
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 13:37:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 173BF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpmByo/3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17E061F000C2;
-	Fri,  4 Dec 2026 13:35:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796391328;
-	bh=1OkZYsVz4KkXJvaQVeKbJpj4dC8csGjnsB263cG84Dw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TpmByo/3i5YhK3qt/aAvvfUrXN2PrZUyri1JhsySdSx0bLFNRRaSLrp8+LZhEaaB3
-	 hI8UkMsz6aypMaPno0MaehCpQH+I1nHmpNzayWEnQfy+rIUM1OHqA5BMgOsZV+AsUL
-	 +DOIEXNlXfL7DCp1JU3/n3Id6MJHYqaeJUv7O0PHQ7jWEDzHloQpVOmJjjyUMK9Ryn
-	 Nu8VP+9PeZe9A1Cmfgj5IeBVJPfTC5eFe3/f87611R8ujz09QRRlMZn47P01VBqub9
-	 i9NwuvZMwiYQJHD59qRaUIaXs9j7rY3AIYDe+QlzZsGRva2pgQb9BWFDZBR9j5v4Bh
-	 zpcmpAuN+P6zw==
-Message-ID: <sashiko-outbox-249880@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 09/24] ASoC: qcom: audioreach: add control link
- support to graphs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204113101.1141644-10-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261204113101.1141644-10-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 13:35:27 +0000
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=k7VjucHj
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-70b875f6f1fso533057eaf.2
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 05:37:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1796391439; x=1796996239; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KhGHzvH3bn+aNsCOGVV+py9jw2l2WCV7ga5rtEUXUXw=;
+        b=k7VjucHjzrRH/B+eTrLkiXKZxmuVDtEZaQ1r9am8EBYNietxVWGq1qPgVsnlYapmkM
+         17M1UfLJslTo9NmcN0Md/6OQ0bnzlLdiithrT0fQKBZ0WY0w5Lqdw9CuEXszE+a1VN5K
+         BOgHKked6ygiXCppEyk8Bbdcg1v3BRSXXJDfzSKu2QxMJrwQGye+xZLz0pSaLs/FT5j+
+         K0ZU3D+/bT/QFjHufcjMXv8cWgFHDoGjFl/x/D/tFjZUIJ5oXyvT88Qw5V8+mOL5BCTy
+         BlkAAf2mU46hqjnNXKHw87KrOBddLgSxC9pOTUuk21jJk2uFB9p/Y3L4CI5XA9x9xThz
+         5wTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796391439; x=1796996239;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KhGHzvH3bn+aNsCOGVV+py9jw2l2WCV7ga5rtEUXUXw=;
+        b=jvkFIFFbC8TBu37QaG1CAxR/uw/oHxi+iUCY63vZHO68G8W1XlPr69EyLY0wD/fRXg
+         26GtEhd9DIb5n9MbVf+/qwOM3BW3GwL+dO7koWasyy58WxMajl31jFxpolHfxT/YxHCy
+         nFHXpYVZecd+xDr4Q2VLn7bSexzNsSLjiRV6eFcf5D2Z2/YmHTApa8tmfRPzId+36E27
+         mr2uzsrE1lqMK0CAjHv0QZhUSvZAKV2icMd0We504riKdfamkZWWht0dopqob2kT8Zo7
+         hD3JmOwgH+Gu4grZ1wJgbk6RG01rn9laYs4sqG0HlV5D49I167Gr/hHVfLsAz+uUCAFT
+         Dpkg==
+X-Forwarded-Encrypted: i=1; AL+hErHW8SGeHo4r3caSzTuWb0SjjxddHhZMqsV9b/GKvQ59gD3bHRNh/Oy4iMazf3NV+/Ncs7AWKsa18bDD@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RKQxwfilcusFJ/UepX2JcJlEJpm42g0i49G5cDb7exfqDf9RH
+	KQpgqXkmo6c130t29IPro7w/Hvpt1YuOvOxKvc8HnSwFbes8GNIwB9KOhS3ZqOB+d3o=
+X-Gm-Gg: AZFdTZclWyUpr89DJ/5uwnfi78pYUK/LmaK2B6Qshcpnrk+O+YuEd33xNSJEgCI2NDI
+	PJqCp2x0rzqPjd7caqXJLG5iKddXz0NC+RbAHpvT9XjFpgFRljNGDNtjKXfFD7OObV4kWdzoIbu
+	+9pycPq4HAX81K9JVzlSh2z/XiDa5y0ojQfUCvdwUiFmsNhMWXE4sRlcrMvjyr5+959aE07Uh3e
+	FtCUAtlRWNP/r7pWiyL1A6hYO8O1CJvW4o6pXMudlcnJJA0mZw34CtJ15K7S9aDq3JNh0OZhnJ2
+	UhjoabBq+3384eH+oQxS0W4uSqENjZMynlNPpIqbhSsrfvPLcG4/sduxKL1i3l86s7vOywracI/
+	1J+hF/oXeSOnXzR4Hc3JBqrI/HxMWhFjscCOUeYKVplpVO8Zi3NckIcE9tXMAmWHUAAsLwfjtBP
+	3auE6WcvlqBzIfMxzmO7w/8oCxzyqh/Ch7X79dpydRa+GMHK87w5M69tbe7v326F0fmb0XoeEWO
+	M9MexwKXREm2S1e7kVCuicaihkaov5LcUwUxXrWrENheap/MgXTBMn9jTfZy1Use5qkJKaYmCyo
+	dk/znzcLg2YXepoX3hmlSia6mtfL2UY=
+X-Received: by 2002:a05:6820:8592:20b0:71a:df61:2ec with SMTP id 006d021491bc7-71bf21b6768mr1205299eaf.90.1796391438919;
+        Fri, 04 Dec 2026 05:37:18 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81e76bdsm2145525a34.8.2026.12.04.05.37.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 05:37:18 -0800 (PST)
+Message-ID: <70717fcc-59a5-4029-92d7-42617160c757@riscstar.com>
+Date: Fri, 4 Dec 2026 07:37:16 -0600
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,287 +91,129 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 2/4] reset: toshiba: introduce a TC9564 reset driver
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ p.zabel@pengutronix.de, andersson@kernel.org, konradybcio@kernel.org,
+ abelvesa@kernel.org, arnd@arndb.de, gregkh@linuxfoundation.org,
+ daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
+ fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com,
+ marex@nabladev.com, changhuang.liang@starfivetech.com,
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261203200948.1595470-1-elder@riscstar.com>
+ <20261203200948.1595470-3-elder@riscstar.com> <axKLBbXWC7FjG9Ns@lore-desk>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <axKLBbXWC7FjG9Ns@lore-desk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] ASoC: qcom: audioreach: fixed link_obj stride mismatches
-  variable prop_size
-- [Medium] ASoC: qcom: audioreach: control link dedup in
-  audioreach_populate_graph() drops links
-- [Medium] ASoC: qcom: audioreach: global control_links_idr drops shared
-  control links
-- [Medium] ASoC: qcom: audioreach: OOB read and hang in
-  audioreach_parse_cl_tokens()
-- [Medium] ASoC: qcom: audioreach: link->id overwrite corrupts
-  control_links_idr
-- [Medium] ASoC: qcom: audioreach: ignored errors in
-  audioreach_parse_cl_tokens()
-- [Medium] ASoC: qcom: audioreach: control link leak on widget load
-  failure
---
+On 12/4/26 3:42 AM, Lorenzo Bianconi wrote:
+>> Define a new auxiliary device driver that manages resets implemented
+>> by the Toshiba TC9564 SoC.  The TC9564 clock driver will create the
+>> reset device, which will bind to this driver.
+>>
+>> The reset controller uses two registers to control a set of 13 resets
+>> that can be asserted or deasserted.  Only a subset of the resets can
+>> currently be managed.
+>>
+>> The MMIO region containing the two control registers is mapped by
+>> the clock controller driver, and passed via the auxiliary device's
+>> platform data.
+>>
+>> Some common definitions are added to <linux/soc/qcom/tc9563.h> to
+>> specify the interface between the clock and reset drivers.
+>>
+>> Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
+>> Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+>> Co-developed-by: Daniel Thompson <daniel@riscstar.com>
+>> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+>> Signed-off-by: Alex Elder <elder@riscstar.com>
+>> ---
+>> v5: - Code related to the I2C and PCIE resets (including code that
+>>        warned if they were used) has been removed.
+>>      - The Kconfig now selects AUXILIARY_BUS
+>>      - Philipp's Reviewed-by tag has been added.
+>>
+>>   MAINTAINERS                     |   1 +
+>>   drivers/reset/Kconfig           |   8 ++
+>>   drivers/reset/Makefile          |   1 +
+>>   drivers/reset/reset-tc9564.c    | 165 ++++++++++++++++++++++++++++++++
+>>   include/linux/soc/qcom/tc9563.h |   9 ++
+>>   5 files changed, 184 insertions(+)
+>>   create mode 100644 drivers/reset/reset-tc9564.c
+>>
 
-commit 47c372c9486ab9218c7d3bbd81b6ac2224d34f0e
-Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-ASoC: qcom: audioreach: add control link support to graphs
+. . .
 
-This commit parses control link tokens from topology files into a
-per-subgraph list and appends deduplicated control link objects to the
-APM_CMD_GRAPH_OPEN packet sent to the DSP.
+>> diff --git a/include/linux/soc/qcom/tc9563.h b/include/linux/soc/qcom/tc9563.h
+>> index 086f37a40d801..f778ce9ae2e7c 100644
+>> --- a/include/linux/soc/qcom/tc9563.h
+>> +++ b/include/linux/soc/qcom/tc9563.h
+>> @@ -16,4 +16,13 @@
+>>   #define TC9563_GPIO_CONFIG		TC9563_GPIO_EN0_OFFSET
+>>   #define TC9563_RESET_GPIO		TC9563_GPIO_OUT0_OFFSET
+>>   
+>> +/* Name of the clock driver and the reset auxiliary device it creates */
+>> +#define TC9564_CLK_MODNAME	"clk_tc9564"
+>> +#define TC9564_RESET_DEV_NAME	"tc9564-reset"
+>> +
+>> +/* Platform data passed to the TC9564 reset auxiliary driver */
+>> +struct tc9564_aux_data {
+>> +	void __iomem *regs;
+> 
+> nit: I guess we do not really need it.
 
-> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
-ioreach.c
-> index 5b5289bf6d139..f66d3ff68a441 100644
-> --- a/sound/soc/qcom/qdsp6/audioreach.c
-> +++ b/sound/soc/qcom/qdsp6/audioreach.c
+I'm not sure what you mean here.  The mapped registers pointer
+is required by the auxiliary reset driver, so we need to pass
+it via platform data.
 
-[ ... ]
 
-> @@ -426,6 +449,47 @@ static void audioreach_populate_graph(struct q6apm *=
-apm,
-> =20
->  		apm_populate_sub_graph_config(sg_cfg, sg);
-> =20
-> +		list_for_each_entry(clink, &sg->control_link_list, node) {
-> +			bool dup =3D false;
-> +			int k;
-> +
-> +			/* Both subgraphs usually declare the link, send it once */
-> +			for (k =3D 0; k < nlink; k++) {
-> +				struct apm_control_link_obj *o =3D &cl_data->link_obj[k];
-> +
-> +				if ((o->peer1_mod_inst_id =3D=3D clink->peer1_mod_inst_id &&
-> +				     o->peer2_mod_inst_id =3D=3D clink->peer2_mod_inst_id) ||
-> +				    (o->peer1_mod_inst_id =3D=3D clink->peer2_mod_inst_id &&
-> +				     o->peer2_mod_inst_id =3D=3D clink->peer1_mod_inst_id)) {
-> +					dup =3D true;
-> +					break;
-> +				}
-> +			}
-> +			if (dup)
-> +				continue;
+If what you're saying is that we could just pass the pointer
+alone, rather than a structure that *contains* the pointer,
+that is technically true.  (And I think that's what you're
+saying.)
 
-[Severity: Medium]
-Does this deduplication drop distinct control links between the same two
-module instances on different control ports?
+The reason I did it this way is that assigning an __iomem
+tagged pointer to a simple void pointer (like the platform
+data) produces a "sparse" warning:
 
-The comparison only checks peer1_mod_inst_id and peer2_mod_inst_id, ignoring
-peer1_mod_port_id and peer2_mod_port_id.  If two modules share more than one
-control link on separate ports, subsequent links are silently omitted from
-APM_CMD_GRAPH_OPEN.  Comparing both module instance IDs and their matching
-port IDs in both peer orders would avoid dropping them.
+   warning: incorrect type in assignment (different address spaces)
 
-> +			clink_obj =3D &cl_data->link_obj[nlink++];
-> +			clink_obj->peer1_mod_inst_id =3D clink->peer1_mod_inst_id;
-> +			clink_obj->peer1_mod_port_id =3D clink->peer1_mod_port_id;
-> +			clink_obj->peer2_mod_inst_id =3D clink->peer2_mod_inst_id;
-> +			clink_obj->peer2_mod_port_id =3D clink->peer2_mod_port_id;
-> +			clink_obj->intent_data.prop_id =3D APM_MODULE_PROP_ID_CTRL_LINK_INTEN=
-T_LIST;
-> +			clink_obj->num_props =3D 1;
-> +			clink_obj->num_intents =3D 0;
-> +
-> +			/* Pack the intents that are set into a dense list */
-> +			for (j =3D 0; j < MAX_INTENTS; j++) {
-> +				if (clink->intent[j])
-> +					clink_obj->intent_id_list[clink_obj->num_intents++] =3D
-> +						clink->intent[j];
-> +			}
-> +
-> +			/* The list length itself is part of the property payload */
-> +			clink_obj->intent_data.prop_size =3D
-> +				sizeof(clink_obj->num_intents) +
-> +				clink_obj->num_intents * sizeof(clink_obj->intent_id_list[0]);
-> +		}
+That happens in the clock driver (when setting the platform
+data) and in the auxiliary reset driver (when getting it
+from the platform data).  I didn't like that, so I enclosed
+it in a structure to avoid the problem.
 
-[Severity: High]
-Can the fixed 48-byte stride of cl_data->link_obj[] misalign the wire layout
-when a control link has fewer than MAX_INTENTS intents?
+I *would* prefer to just pass the mapped pointer.  But even if
+I try to cast away the warning with (void *) we get a different
+warning from "sparse":
 
-struct apm_control_link_obj embeds a fixed u32 intent_id_list[MAX_INTENTS],
-so link_obj[nlink++] always advances by 48 bytes, while intent_data.prop_si=
-ze
-only accounts for num_intents entries.  When a graph has two or more unique
-control links and an earlier link has fewer than four intents, the DSP
-advances past intent_data by prop_size and reads the trailing zero slots as
-the next link's peer IDs, corrupting subsequent links or failing
-APM_CMD_GRAPH_OPEN.
+   warning: cast removes address space '__iomem' of expression
 
-Using a flexible intent_id_list[] array and advancing a byte pointer per li=
-nk
-(as struct apm_mod_list_obj does in this file) would match the variable
-prop_size.
+I think the __iomem tag has value and putting it inside a
+structure preserves it (and avoids these warnings).  So
+that's how I did it.
 
-[ ... ]
+Unless there are other objections I'd like to keep it this way.
 
-> diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topol=
-ogy.c
-> index aa2ab2b058d0f..5dd7f2c51d5cf 100644
-> --- a/sound/soc/qcom/qdsp6/topology.c
-> +++ b/sound/soc/qcom/qdsp6/topology.c
+Thanks.
 
-[ ... ]
+					-Ales
 
-> @@ -113,6 +114,51 @@ static struct audioreach_sub_graph *audioreach_tplg_=
-alloc_sub_graph(struct q6apm
->  	return sg;
->  }
-> =20
-> +static struct audioreach_control_link *audioreach_tplg_alloc_control_lin=
-k(struct q6apm *apm,
-> +							    struct audioreach_sub_graph *sg,
-> +							    uint32_t control_link_id,
-> +							    bool *found)
-> +{
-> +	struct audioreach_control_link *link;
-> +	int ret;
-> +
-> +	if (!control_link_id)
-> +		return ERR_PTR(-EINVAL);
-> +
-> +	mutex_lock(&apm->lock);
-> +	link =3D idr_find(&apm->control_links_idr, control_link_id);
-> +	mutex_unlock(&apm->lock);
-> +
-> +	if (link) {
-> +		*found =3D true;
-> +		return link;
-> +	}
 
-[Severity: Medium]
-Will the card-global apm->control_links_idr omit control links when two
-subgraphs use the same AR_TKN_U32_CONTROL_LINK_IID?
+> Regards,
+> Lorenzo
+> 
+>> +};
+>> +
+>>   #endif /* __QCOM_TC9563_H */
+>> -- 
+>> 2.53.0
+>>
 
-When idr_find() matches an entry registered under a different subgraph, this
-returns *found =3D true without adding the link to sg->control_link_list.  =
-Any
-graph containing only that second subgraph then sends APM_CMD_GRAPH_OPEN
-without the control link.
-
-Since AR_TKN_U32_CONTROL_LINK_IID is never sent to the DSP and
-apm->control_links_idr is unused elsewhere, searching sg->control_link_list
-directly would scope deduplication per subgraph and avoid the global IDR.
-
-[ ... ]
-
-> @@ -348,6 +394,85 @@ audioreach_get_module_priv_data(const struct snd_soc=
-_tplg_private *private)
->  	return NULL;
->  }
-> =20
-> +static void audioreach_parse_control_link_tokens(struct q6apm *apm,
-> +						 struct audioreach_control_link *link,
-> +						 const struct snd_soc_tplg_vendor_array *cl_array)
-> +{
-> +	const struct snd_soc_tplg_vendor_value_elem *cl_elem =3D cl_array->valu=
-e;
-> +	int tkn_count =3D 0;
-> +
-> +	while (tkn_count <=3D (le32_to_cpu(cl_array->num_elems) - 1)) {
-> +		switch (le32_to_cpu(cl_elem->token)) {
-> +		case AR_TKN_U32_CONTROL_LINK_IID:
-> +			link->id =3D le32_to_cpu(cl_elem->value);
-> +			break;
-
-[Severity: Medium]
-Can overwriting link->id here corrupt apm->control_links_idr?
-
-audioreach_tplg_alloc_control_link() has already inserted link into
-apm->control_links_idr under the original control_link_id.  If a vendor arr=
-ay
-contains a second AR_TKN_U32_CONTROL_LINK_IID token with a different value
-(audioreach_parse_cl_tokens() also keeps looping after the first match),
-link->id is overwritten, so audioreach_widget_unload() removes the wrong IDR
-key and frees link, leaving a dangling pointer in apm->control_links_idr and
-causing a use-after-free on later topology reloads.
-
-[ ... ]
-
-> +static void audioreach_parse_cl_tokens(struct q6apm *apm, struct audiore=
-ach_sub_graph *sg,
-> +				       const struct snd_soc_tplg_private *private)
-> +{
-> +	const struct snd_soc_tplg_vendor_value_elem *cl_elem;
-> +	const struct snd_soc_tplg_vendor_array *cl_array;
-> +	struct audioreach_control_link *link;
-> +	int link_id, tkn_count, sz;
-> +	bool found =3D false;
-> +
-> +	for (sz =3D 0; sz < le32_to_cpu(private->size);) {
-> +		cl_array =3D (struct snd_soc_tplg_vendor_array *)((u8 *)private->array=
- + sz);
-> +		cl_elem =3D cl_array->value;
-> +		sz =3D sz + le32_to_cpu(cl_array->size);
-> +		tkn_count =3D 0;
-> +
-> +		/* Module config blobs are not token tuples, stop here */
-> +		if (le32_to_cpu(cl_array->type) =3D=3D SND_SOC_AR_TPLG_MODULE_CFG_TYPE)
-> +			break;
-> +
-> +		while (tkn_count <=3D (le32_to_cpu(cl_array->num_elems) - 1)) {
-
-[Severity: Medium]
-Can a malformed topology vendor array hang or read out of bounds in
-audioreach_parse_cl_tokens() and audioreach_parse_control_link_tokens()?
-
-soc_tplg_dapm_widget_elems_load() only checks widget->priv.size against
-tplg->fw->size.  A vendor array with cl_array->size =3D=3D 0 loops forever =
-here
-(unlike audioreach_get_module_priv_data() above it), and num_elems =3D=3D 0
-underflows le32_to_cpu(cl_array->num_elems) - 1 to U32_MAX in both function=
-s,
-driving out-of-bounds reads past the firmware buffer.
-
-The walk also does not check that cl_array->size and num_elems fit within t=
-he
-remaining private->size, uses signed int sz which can overflow on a large
-cl_array->size, and never verifies that cl_array->type is a value-tuple type
-before indexing cl_array->value.
-
-> +			if (le32_to_cpu(cl_elem->token) =3D=3D AR_TKN_U32_CONTROL_LINK_IID) {
-> +				link_id =3D le32_to_cpu(cl_elem->value);
-> +				link =3D audioreach_tplg_alloc_control_link(apm, sg, link_id, &found=
-);
-> +				/* Skip on error or already parsed control link data */
-> +				if (!IS_ERR(link) && !found)
-> +					audioreach_parse_control_link_tokens(apm, link, cl_array);
-> +			}
-
-[Severity: Medium]
-Should audioreach_parse_cl_tokens() propagate errors from
-audioreach_tplg_alloc_control_link() instead of returning void?
-
-Ignoring ERR_PTR returns such as -ENOMEM or -EINVAL (for link_id =3D=3D 0) =
-lets
-widget and topology loading succeed with missing control links, unlike
-audioreach_parse_sg_tokens() and audioreach_parse_cont_tokens().
-
-[ ... ]
-
-> @@ -617,6 +742,8 @@ static int audioreach_widget_load_module_common(struc=
-t snd_soc_component *compon
->  	if (IS_ERR(sg))
->  		return PTR_ERR(sg);
-> =20
-> +	audioreach_parse_cl_tokens(apm, sg, &tplg_w->priv);
-> +
->  	cont =3D audioreach_parse_cont_tokens(apm, sg, &tplg_w->priv);
->  	if (IS_ERR(cont))
->  		return PTR_ERR(cont);
-
-[Severity: Medium]
-Does an error after audioreach_parse_cl_tokens() leak the newly allocated
-control links and their apm->control_links_idr entries?
-
-If audioreach_parse_cont_tokens(), audioreach_parse_common_tokens(), or
-audioreach_get_module_priv_data() fails, this function returns before setti=
-ng
-dobj->private =3D mod.  When topology loading unwinds, audioreach_widget_un=
-load()
-exits immediately on if (!mod) return 0 and never runs the
-sg->control_link_list cleanup, leaking both the control link memory and the
-IDR entries on the persistent q6apm instance across retries or reloads.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113101.1141=
-644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D9
