@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796421445;
-	b=trx3Xq96rsBiFTOeSQEtCsrkWHVG3A3QTB2KJhZ8yjg5GgZPfzsgp/S2GN8GVAnXEb9I
-	 e/1aNfaWRzdkMzywWVE5THq+MHkivDKh21AeAedAKvlKCfY0fMnnBZJUPQmVLjnpvp8dZ
-	 IOm5eCK6DRRVhALlIwc+BzheppVJfR4Ver0jb3uULRBbPPjTKg4ezuQp4gZiU2IyoDr1y
-	 c3oUjQ1hzAk5t8i0nO0L6L9rcLs6/qYvz3H+sQl/vuVDkXLamla1UCOZ6+3TFJB0sk7x+
-	 s9GL1q7DSDcm+lZOhXsjOClMF6qPqf9UbIClnVmbWFmRwDU9Rd+YdQq3eB0xZTkiBHg==
+	t=1796421856;
+	b=knBtZxdpGjrykOe7f1WOJHpmCIB1gl81DW/sS5TBqLBJ9Olg+oTfxuHxIrRuqUAAvAMs
+	 1vE01RZ/NAVgVlRXeHqwZFglDVLn6CFGuPluWcS4I4kSDtykYk8MopNTAYTza+y0VZNJ4
+	 8xK8k7D0RvfpigK1U0iijXHRkqwbk+6WJKuxWYqUmFV0aKOWl2n8n5x2ntAcBWkhD3bJz
+	 N6/Fj4uvDt9xnNPzYJFf03+EUfsddWzwcOrI1BbUBV36KF866dvOc6Vt+bQkFiEtOu0WM
+	 6SDaEoAsa/LAATjttNEG0fkrYD20UNvaBAktphLTkmaFb2D8/8hzCBFnIJWlJnAVhQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796421445;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=tVDY46GsCbEuyicdgLiVggzpjCKtNcPoEkp/qRsK/YI=;
-	b=Pog98kbh1hl+jIT2UHNY8CCKBOTlh2AmwMgZzUIK0RdAIh50XB7czXOSQRfDxMH3Fz8G
-	 +kpQ4VVmg5jT4p47+3W2JnD0sNN7ZSoH4DGC1Ta2AiHrZzXONCAaK/s1c8j25JsToxiWi
-	 viDBp5qcnMhQCnYzWddBUC91TlAH58sH5jGIGQb0yEjlJdRaLP1eF2lptZPJVPGaLFXP9
-	 RcOtzD747NN1zX4XqZa04SfrV9pvOMT/xoAOSG3FhqPJT9/m1adFpRWO1uGLfVpU/llCY
-	 SOjGt9j+lp/Sd+wACmYlTrcmv08Xqte3BkJQiDwKxmA5yl5bmPqBNOt3hl14yowWOfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796421856;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=cboPnceN9WdlAwnaF7lM6r9Tb3Sm9wrWqaJFq/hV/M4=;
+	b=H2SL9fZYh2qkf+6USZb4ra5RbNHO/dPy/c/IjIMC2JZQ/ExOmbAb4W69UDAEtLeorDPV
+	 DZQkR5P9+yvND2Sysbz6UldEtY2jPtsT0h9ETU1a6MgSGOtaaAyCXqjSCiRcWAp+pA+84
+	 7dzbtyACO2UJE3yu+ZUVa6v8IDHnJMTrBwxHNurctLgDNojCHYUIkKfUL1wHIMyj22Gcg
+	 MhSKlRAbOufdLPW3C9ziN+WgIaZNqbuMZn/yxZAvp9Y8m3NJJ7iY2n2tMGoOvcj2WUzp1
+	 xSkOI7iGZXVAXh4CuIbi3G9WmWtsrivZ+fXJXpUOu3nFSABckTZFuAMsmWrXZ6VL6wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1C3f9fT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgErtc0F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9526A606A692;
-	Fri,  4 Dec 2026 21:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A7E606A336
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 22:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1C3f9fT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA0B91F00A18;
-	Fri,  4 Dec 2026 21:57:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgErtc0F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 497721F0093B;
+	Fri,  4 Dec 2026 22:04:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796421445;
-	bh=tVDY46GsCbEuyicdgLiVggzpjCKtNcPoEkp/qRsK/YI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N1C3f9fT7l0hzaluzPqbZI2WjVn8IjOmprcVF87hZ7nVCMIL/+IG2UstYwGNvErVu
-	 TrkFvDYGt3X4RLmBGNiByUed6fjPLExhPZpIQRkWSIah8NRMBLam1Rf+k/ubJcZdrh
-	 vX6O84Mfj179GEcpERJdYkkaGx7ih+EQuyUKtW6lmRwMlnQTOar0UUIXAXmDKbE1tu
-	 yR8fbXZkl4vZ7iGeflhdVIqCMIHKwIq3PiOcOOdh2VJAvqMNk6x9nNvxIudPQ5hjKZ
-	 mHJNJ07paY/IvcQgzOkFhehH0CgX91lML5pfDwVoexbeDU0c1QJfwZR6dDgSNhb23v
-	 ca0/M1nAi+v2w==
-Message-ID: <sashiko-outbox-250714@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/4] dt-bindings: leds: backlight: Add Awinic AW99703
- backlight
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andreas Kemnade" <andreas@kemnade.info>
-Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, lee@kernel.org
-In-Reply-To: <20261204-bl-aw99703-upstr-v3-1-b98b78720ac2@kemnade.info>
-References: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
- <20261204-bl-aw99703-upstr-v3-1-b98b78720ac2@kemnade.info>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 21:57:24 +0000
+	s=k20260515; t=1796421855;
+	bh=cboPnceN9WdlAwnaF7lM6r9Tb3Sm9wrWqaJFq/hV/M4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JgErtc0FZvEZoEf+YZeUSF6ly17RAYX/aSV6HJ6hmM3FvcHt+BKn5nMgkkv4hdUk5
+	 g1HNU8hwOoIAhrX1GY9hnSDUm3ZMsuG/qDddNW5nG/c+yDrkCz78HSJFVSGMVC6izy
+	 QGgLlZp8ks2bY5w1h6yOoHaNsjsOHD49xUpLpw1KB297hHJHJ+NE0HmDLvMQphsL0l
+	 U8uqFzNoaDjhG+kFAtqJHtQo2DP/W2aJles8Pnholo2wtBphFI3H0wuZWcaZhRfuYq
+	 2Md1ytbleDSKk7pNhC9u8DJK0knBHX8bFX7uKnA81i4XXfV1G7CTq0WcBnxRojjHAb
+	 R2wk5uO8BwUnA==
+Date: Fri, 4 Dec 2026 16:04:13 -0600
+From: Rob Herring <robh@kernel.org>
+To: =?iso-8859-1?Q?Ma=EDra?= Canal <mcanal@igalia.com>
+Cc: Iago Toral <itoral@igalia.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Melissa Wen <mwen@igalia.com>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Nicolas Saenz Julienne <nsaenz@kernel.org>, kernel-dev@igalia.com,
+	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: gpu: v3d: Require resets for BCM2711
+ and BCM2712
+Message-ID: <20261204220413.GB1323955-robh@kernel.org>
+References: <20261122-v3d-remove-33-41-v1-0-52152b454ad8@igalia.com>
+ <20261122-v3d-remove-33-41-v1-1-52152b454ad8@igalia.com>
+ <20261204204446.GA1192239-robh@kernel.org>
+ <461549ea-5b5b-4333-81e3-e12da8142805@igalia.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,64 +66,36 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <461549ea-5b5b-4333-81e3-e12da8142805@igalia.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: awinic,aw99703: unevaluatedProperties: false
-  without $ref
-- [Low] dt-bindings: awinic,aw99703: channel-mask allows 0 and lacks bit
-  mapping
---
+On Fri, Dec 04, 2026 at 06:30:45PM -0300, Maíra Canal wrote:
+> Hi Rob,
+> 
+> On 04/12/26 17:44, Rob Herring wrote:
+> > On Sun, Nov 22, 2026 at 12:47:23PM -0300, Maíra Canal wrote:
+> > > BCM2711 and BCM2712 reset V3D through the reset controller and have no
+> > > bridge registers to fall back on. Make "resets" required for them.
+> > > 
+> > > BCM7268 and BCM7278 have a register set for bridge resets, so "resets"
+> > > remains optional for them.
+> > 
+> > What does making resets required have to do with removing these 2
+> > chips? No need for that to be in this series. Why don't you just remove
+> > these 2 chips?
+> > 
+> 
+> This is something I also asked about in the cover letter: is it allowed
+> to remove compatibles from bindings? I wasn't sure about this due to
+> backward compatibility concerns, so your input would be really valuable.
 
-commit 389bb9f0bd518f7433efdc6d02944088dd335402
-Author: Andreas Kemnade <andreas@kemnade.info>
+That's really a question for someone that knows about the state of 
+these platforms. If no one is interested in these platforms (not just 
+with Linux), then yes.
 
-dt-bindings: leds: backlight: Add Awinic AW99703 backlight
+Also, they can always be added back if someone complains.
 
-This commit adds the Device Tree binding schema for the Awinic AW99703
-3-channel backlight driver.
-
-> diff --git a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99=
-703.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.=
-yaml
-> new file mode 100644
-> index 0000000000000..ae2820f7c6040
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
-> @@ -0,0 +1,94 @@
-
-[ ... ]
-
-> +  awinic,channel-mask:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    description: Mask of channels to use
-> +    minimum: 0
-> +    maximum: 7
-> +    default: 7
-
-[Severity: Low]
-Can awinic,channel-mask reuse the standard led-sources property from
-Documentation/devicetree/bindings/leds/common.yaml instead of introducing
-a custom vendor bitmask?
-
-If a bitmask is kept, minimum: 0 allows enabling zero channels (sibling
-bindings like richtek,rt4831-backlight.yaml require minimum: 1).  The
-description also omits the bit-to-channel mapping, leaving values such as
-5 ambiguous.
-
-[ ... ]
-
-> +unevaluatedProperties: false
-
-[Severity: Low]
-Should this schema either reference common.yaml# via allOf or use
-additionalProperties: false instead of unevaluatedProperties: false?
-
-Per Documentation/devicetree/bindings/writing-schema.rst,
-unevaluatedProperties: false is only for bindings that reference another
-schema.  Without referencing common.yaml# (as awinic,aw99706.yaml does),
-standard backlight properties like default-brightness fail dtbs_check.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-bl-aw99703=
--upstr-v3-0-b98b78720ac2@kemnade.info?part=3D1
+Rob
