@@ -1,64 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392135;
-	b=EQo5dCXt7JCJ6Usa90ZClRl776zNM8TgLOKS3xql+Fg/nrV7/sI9EnHy0j4OoFp6VBc3
-	 asjzrvz666OPJ1kz3VsGsN0cWBRJY1PBd2hkNPoVCRWeH1BSqSVKTFkveYaPWKP7bFotV
-	 11iAI2T7pT3Cvb/5zUiqDfwEnq24IDC0bNXXCNY7vqOtTablVOV+gjhL6fvcGaBw7JJ1r
-	 O/TG4RBs2J+nSf/FnuRply7+AYwmvD0lpLsYO+3SkmolFyn/g+5P48RwHsLBN0Gv1yP1a
-	 SxTV/g2eFPifExjZGpY/rOyUNbDGdmAdvk4WygObI0AFRWG2vT2YTZNPN4PsFDgjpFQ==
+	t=1796392201;
+	b=5a/VxaJTPFvnUOyyLKkZ40DSX67kFOkPU1nvzBD3CqSd+EqVgTaYF6PBZ3gpL1Ehl1QS
+	 2r1qxpjByc0w3uP0o7CwBt/jYbCECMexQfpdStmxAuIMp9AcRDTpCdJFxbyHQqI6fzNsS
+	 0Kg+k6EuLfVm1IpPXkKPuQptrQpIvfD7WUrflTm60fYU/2QIR0w89xmwGrhpOWIga7wvr
+	 6oI4oj0A3cDAMWlq+REv5bDEkCOnohfvJmfB6YLbe2LubpKJ2yXHnpx1GtKKoJZZ2D1Kz
+	 j5nSphfFukjgAphCNpK5L0Ejp77Fi5LL3Dp0vpbJFBFB/M3IV1qNDzRJWjKzMgVgkfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392135;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=BLxqPpjHxIRWwkWsCq/A8l445f28XTo8DyPzcE297Wo=;
-	b=bNxBBmPiezfQv+IRMwwLD153ILUKHsrgOZanEu2pd9VfSI+Ez183o8dRsg9ge8UizYPC
-	 16OcWChKD4k5siFE988oIsTxCUDrPmmVtJSP7mMsKywlsh0juZOGYxv/BfwEA/6Gzmkei
-	 dhkZCWXGV+zm+pOBhCSo4dTrCNsPBocGfXovlOg++qxwKRH+aYLRDF/S2hwn4njsuiL2o
-	 BJwtL+abEhevpY+QCxlTtQXMFzqN8hTRIx8pRzsgjCY6DsUH3rX/hnlHPFe5/HJ0BwWT/
-	 eYFwDTjMgR7POvWU+YsqpUKPyXbkkC81LvHgw8y81faZaTWh453civlMxOoRrrAKAVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392201;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ImN0TcX6i/lzeOPz2ki6W0L23IqXCCwSdQDiCoKh8/w=;
+	b=KZLwdRHa4MuBom3YoIiCnYAi/CEn2Bkd05JETJWS9mX0w+FSXLXiauni/I0eAt7GCo79
+	 ykRqDL7p81xASl9byxK/1GXINETv+2lQT6XVasEaWwUirrRHOcE00UdcnDSfWexMAnSOh
+	 L/owg1jz1yPNWTr3bg6KWzJZ08ADYRj+FF05SF/hhvg8OPnawWXzeCsq8n6QpnIF9VTKK
+	 olvCaT5Ui5Ljf/1oq8BFRLs3xouk/muOYzMHs5CU3jfxU1xRjzBprOM4qEeKo1JBm4nB6
+	 ZExd7guXZMo7ejI1S91PPQzIUo9cxOyCpKAkJUFhZXm2m3ZUWlpLtjE9j0rZEFnNY0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=c1j5k3Ky;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OP77ZnhT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EEB3606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 13:48:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EEB3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB08606A322;
+	Fri,  4 Dec 2026 13:50:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=c1j5k3Ky
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=BLxqPpjHxIRWwkWsCq/A8l445f28XTo8DyPzcE297Wo=; b=c1j5k3KyKf9QUCv0C1PdNaXoSY
-	z780GO8JacQDrPld7Ern1SrFpKscNcSEP7L54Lj63ST3Exl/Onz3ABbSueFICYvutl360QG8QA7eh
-	94mJ780J6j/KWwUnNbPYAl1SsSU2/n0LFnA67gHKwqJOJYTpv8Eb/+ZJeY908dlhIBWf4LgOILIuK
-	CBVvt+l5i6WBch2lubibbS7M3jRi9buRcKy3Zk//427mwQqRonsgUNdanRmaCXvR5Dcdd0iadmukx
-	4k9qM9rz8Bstw8e2cQR6tbFbXo9TGZMvFH4FhvBUdnXOkTdy/v+1Agr0Ro+Rsw38BLQnRIIGAh63R
-	UhmV5paA==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, John Clark <inindev@gmail.com>,
- Detlev Casanova <detlev.casanova@collabora.com>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-Subject:
- Re: [PATCH 0/7] arm64: dts: rockchip: Updates to RGMII PHYs on Sige5 and
- NanoPi M5
-Date: Fri, 04 Dec 2026 14:48:46 +0100
-Message-ID: <AXdsrwhBTt6858K1mivVWA@sntech.de>
-In-Reply-To:
- <CAKTNdwG470DfHBHOxsDs=dtoYT6_DHCEnYLuq9s1PmHn5mOKiw@mail.gmail.com>
-References:
- <20261120-rk3576-phys-v1-0-6382cd14e3dc@flipper.net>
- <Cu3H0uEZRa63R-pg_rJRCw@sntech.de>
- <CAKTNdwG470DfHBHOxsDs=dtoYT6_DHCEnYLuq9s1PmHn5mOKiw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OP77ZnhT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F9421F00897;
+	Fri,  4 Dec 2026 13:50:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796392200;
+	bh=ImN0TcX6i/lzeOPz2ki6W0L23IqXCCwSdQDiCoKh8/w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OP77ZnhTbuRnkrxZAt3945B6E0w1+LbnILaaKhLJFkVt2/im+ep0Fb5e6ss5BWIa5
+	 wA0K0/KXWC0kfIC61tA79x9UAl02FHfl4stEScCawz/lzdOWyDUgFlLDXT2UyzyM9t
+	 BzlpyVV740e8rwgeml/4Mbc3/EPHvQgJ9Nk7qncCKRN3OB7QEE2OsLiEOZdmFDvvBR
+	 Lx27m9ukma5RVeOFd9yZ3Y4+vXDR8P9EH1TraaCvkefEo+wIY5htZ2xefx3B5i6VFf
+	 pAKuie23G2QYykBSnf8QdSEhNUAx+MSVgRHQeIF2qPK7hn9AAHXZiHqF56t7AUt9sB
+	 SHewZIjlR2WHQ==
+Date: Fri, 4 Dec 2026 07:49:58 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Cc: Han Gao <gaohan@iscas.ac.cn>, linux-kernel@vger.kernel.org,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	dri-devel@lists.freedesktop.org, Robert Foss <rfoss@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	David Airlie <airlied@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	linux-rockchip@lists.infradead.org,
+	Maxime Ripard <mripard@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
+	Jonas Karlman <jonas@kwiboo.se>, Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
+	Icneowy Zheng <uwu@icenowy.me>,
+	Thomas Zimmermann <tzimmermann@suse.de>
+Subject: Re: [PATCH v3 1/2] dt-bindings: display: bridge: document TH1520
+ MIPI DSI controller
+Message-ID: <179639219814.2771467.17084084710525058323.robh@kernel.org>
+References: <20261124-th1520-dw-mipi-dsi-v3-0-ffcf2d87971b@iscas.ac.cn>
+ <20261124-th1520-dw-mipi-dsi-v3-1-ffcf2d87971b@iscas.ac.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,84 +76,22 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124-th1520-dw-mipi-dsi-v3-1-ffcf2d87971b@iscas.ac.cn>
 
-Hey Alexey,
 
-Am Donnerstag, 3. Dezember 2026, 15:54:17 Mitteleurop=C3=A4ische Normalzeit=
- schrieb Alexey Charkov:
-> On Thu, Nov 26, 2026 at 2:08=E2=80=AFAM Heiko St=C3=BCbner <heiko@sntech.=
-de> wrote:
-> > Am Mittwoch, 25. November 2026, 22:58:09 Mitteleurop=C3=A4ische Normalz=
-eit schrieb Alexey Charkov:
-> > > On Thu, Nov 26, 2026 at 12:21=E2=80=AFAM Heiko Stuebner <heiko@sntech=
-=2Ede> wrote:
-> > > >
-> > > >
-> > > > On Fri, 20 Nov 2026 14:48:08 +0400, Alexey Charkov wrote:
-> > > > > Both ArmSoM Sige5 and NanoPi M5 boards use the same Realtek RGMII=
- PHYs
-> > > > > which currently share an issue preventing them from enumeration u=
-nless an
-> > > > > earlier boot stage left them out of reset: at power-on, their res=
-et lines
-> > > > > are asserted, so they cannot answer an MDIO probe. Until they ans=
-wer, the
-> > > > > OS cannot look up the ID to match a driver. And until the OS has =
-a driver,
-> > > > > nothing releases their reset line.
-> > > > >
-> > > > > [...]
-> > > >
-> > > > Applied, thanks!
-> > > >
-> > > > [1/7] arm64: dts: rockchip: Describe NanoPi M5 Ethernet PHYs by the=
-ir ID
-> > > >       commit: 693e0c4f00389a097d710577ed5c24c4ac3f75a7
-> > > > [2/7] arm64: dts: rockchip: Describe Sige5 Ethernet PHYs by their ID
-> > > >       commit: 5d839ad9553f90c727157c45471a911f64cd067a
-> > > > [3/7] arm64: dts: rockchip: Drop NanoPi M5 PHY reference clocks
-> > > >       commit: 9c83b53e6c858a9a8f00ca82ecd1f46d2d723b70
-> > > > [4/7] arm64: dts: rockchip: Enable ALDPS on NanoPi M5 Ethernet PHYs
-> > > >       commit: 620ad5b09bec5abd83d35bf23c1af1fb68eed80b
-> > > > [5/7] arm64: dts: rockchip: Enable ALDPS on Sige5 Ethernet PHYs
-> > > >       commit: e48f1d304f7b69b47c6f98b701aa6f8c84ffbb9a
-> > > > [6/7] arm64: dts: rockchip: Shorten NanoPi M5 Ethernet PHY reset to=
- datasheet timing
-> > > >       commit: 5efab9e7c28448f6035e7216255f7b76b28ff97b
-> > > > [7/7] arm64: dts: rockchip: Shorten Sige5 Ethernet PHY reset to dat=
-asheet timing
-> > > >       commit: a2a390e7fa9e73ff07d2a9fc002114e299483202
-> > >
-> > > Would you mind dropping the last two patches here? Sashiko pointed out
-> > > that a later revision of the datasheet prescribes longer reset timings
-> > > vs. those in the revision I had, and with those in mind it's not worth
-> > > the churn.
-> > >
-> > > The rest should be fine.
-> >
-> > I've now dropped
-> > a2a390e7fa9e arm64: dts: rockchip: Shorten Sige5 Ethernet PHY reset to =
-datasheet timing
-> > 5efab9e7c284 arm64: dts: rockchip: Shorten NanoPi M5 Ethernet PHY reset=
- to datasheet timing
-> >
-> > force-pushed the branch and re-created my for-next branch, so they
-> > should be gone now :-)
->=20
-> Sorry for the back and forth here. I've just run into a Sige5 board
-> which carries Motorcomm PHYs instead of Realtek, so patch 2 breaks its
-> Ethernet connection. It's revision 1.3 and the schematic still names
-> RTL8211F-CG (like the one I have on my "main" Sige5), but apparently
-> ArmSoM swaps them randomly.
->=20
-> Could you please drop "[2/7] arm64: dts: rockchip: Describe Sige5
-> Ethernet PHYs by their ID" and "[5/7] arm64: dts: rockchip: Enable
-> ALDPS on Sige5 Ethernet PHYs", too?
+On Tue, 24 Nov 2026 15:56:02 +0800, Icenowy Zheng wrote:
+> T-Head TH1520 SoC contains two DesignWare MIPI DSI host controllers.
+> 
+> Add a binding document for them, referencing the common dw-mipi-dsi
+> binding file.
+> 
+> Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+> ---
+>  .../display/bridge/thead,th1520-dw-mipi-dsi.yaml   | 103 +++++++++++++++++++++
+>  1 file changed, 103 insertions(+)
+> 
 
-dropped now. Hopefully that'll be the last changes :-)
-
-Heiko
-
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
