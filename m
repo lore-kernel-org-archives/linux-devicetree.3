@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407543;
-	b=AdQhpefR2gvNs0WoWy6TRUy9WKTwxHRZlEpik9gr8AjFjbvgDntQlBfdc13gXJ4pL/qe
-	 nI8xFRuJHQkRND79M7cj6HTSEIN1b5wwfNbxZcz3lDyxLeRg9CACycL5aYvkbHa3LIblO
-	 jeG9DRBEiyiT36a7s/rP7SuIvB0dwlg1t083xFrFx00z7+JQ9iy9bq0QPj81rBegEQkR+
-	 9EFZS2pvy+1yEW7SRoS2WA5xmPgckcaFlq1uMI9qQe/5P9SPr8jP6giSiX+iB+brFIu8R
-	 dziOzpJihGK+bo123sYuZWHOpGVmi0oLeVb5IndHWZ8Qimsb0/6oYHWCJHxzgsCyI4g==
+	t=1796407548;
+	b=bc/0qEmchjvUwhRJ1vG7fYhyYGTnMRFM1oAFSoSBccwxJslFHNN3Csp0mrJsad+mRp86
+	 +MplFH28kFOCTZ0wXVNbskBlvEeOFDkY8IUuPOMy2pxzftbwADrylqN4sckfl1Nd5MPs6
+	 KrpWjDKUwltsrvCG8u6WWCnPgmARNCeSm96U5O5F2ID9mlIlMnx2+5xfQDhYge2Z9NIEI
+	 5p7wyXkSW2GIgRbpQmoVbnbr6PDkHyPVM8W/N6MdiXQOvuGR0FBeBLe36prW+El6AtlqK
+	 pqVs7k0VxeIaEgF1dnz6XbORy8H8R4+o1xtFRKjAefNI/njOSXvg8DxS/zksizf1dyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407543;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=5140Ew8jUrncCWfAjP3mvPoO+8Uy+f959UX8Y4z9Sfk=;
-	b=eYiFUETeutGtXJQhjeJL5cgndBPe4IkLW0F0AykI9p3Jlhl+oihfMzO6OrGDNJzqm9Qr
-	 XpuDGh9ut6f/OMgxLAAeXkGqjt8Ghhm6H+lmP2ZqGYgcZStPL6/DEf+czwxdjbzZXUvcK
-	 AMCY+A0IsrMEDzU5G1awECed6G06zpDstLaF8rr6J2zNs65r12elUvTHo7ebISQfhrsh5
-	 Sh9rRa/68axNmhzM3kZlR/ARGCPKxa3nOyNNqpqUUMFNgN8TQN/vVl9PunP3/wmPuXJg+
-	 6F2dRKclIC9mS44LdszWXHCt1FQx36iesBd74i36+XTNrgty1I2N0Uwb4k3sVue7mcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407548;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=epbtHJ7LvH3dZQNPrRX5Zk8m9wKNbytuJP/5VQR6wbI=;
+	b=dLTlONeSHvh+IfSf2awkCfCUjRBWMxYmInlvqEdLDkg1TLmthHRCebaB4enKCKdor48F
+	 y3iE/UCd01qVKugSdgnHGuGTN+lVOaZA8hzoXF24KaNdVs1EH1HTjRIso6N7fn1mdB0vh
+	 VjhrFtwFMk37Ur1hSItS/Tfb9cLsDA4Pb8Y83YE3aLdZEUrDb9u8q7Q8UDkrP6iNBuHDL
+	 Qje/EzWCsmEYr8I3d+CmsQal3YW5qJc16evzCsDxpcwoICrP1N1h+xr3OUXGun4vDe0iE
+	 yrEllvJO7BJu0PNLXdjnAh7/OM9OgR+Qjm0VyLuZSzyj8+AAHwoMSK0OEApJrhcs/VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1gJueQhP;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Upo1cxJm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D34606A6BB
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 18:05:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56D34606A6BB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE091606C719;
+	Fri,  4 Dec 2026 18:05:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1gJueQhP
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 6FE07C026DB
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 18:05:52 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6239F603C4;
-	Fri,  4 Dec 2026 18:05:40 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6516511EA1830;
-	Fri, 04 Dec 2026 19:05:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796407535; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=5140Ew8jUrncCWfAjP3mvPoO+8Uy+f959UX8Y4z9Sfk=;
-	b=1gJueQhP+V1gIlOcBkGGH+I+uNjuFcTuOKRffNdcAN0Eek3nspkGkTbAGMpjVayejTJm0J
-	2s2mLbF3QyMerpSaa+YEhAggKVrZCGw+MKU0RCrMjfbNKnM0XCtTRs3rjyGOMwqY1XaedM
-	PclTpkHxyl2fDhrnZ2TmWCETmWkN8f6DgY9qR1XrnhHZ0W+KCoE91I9Yb+VwTSiJ9elJrQ
-	BbUu7N34NwmA/QXU1a9f1dhIvmt9FcnH7Ux8K5HYsUyidotvnEv+a8KMOnEG1umHZwnV2c
-	ApsOrWP+oXbGSG5qv923h+hhISHtUozvXac/a83T6hIOQtba9t7JhXqEuX4oJw==
-Message-ID: <b65860c0-321a-4834-a0a4-9054f061120c@bootlin.com>
-Date: Fri, 4 Dec 2026 19:05:33 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Upo1cxJm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E51D51F00A25;
+	Fri,  4 Dec 2026 18:05:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796407548;
+	bh=epbtHJ7LvH3dZQNPrRX5Zk8m9wKNbytuJP/5VQR6wbI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Upo1cxJm6pNUgKWMvg2kgIwpK4weVt8TozT7kUKfQnxbkOKFXsv1BLoX67fcMIbrl
+	 AsJ76ZzVQPr9Azb9lc9UZ/QsToQGOCp59vGJASZ5iyyVL92F0AlsiBRCeDQzlgSBz2
+	 pKSDSCd5yjwojFkIZjC9k2vWVbtQ5xTBuHVVi3hqOjU+/P4AUXtR1wsSeiE9xrsVkS
+	 w0jrYhS6kVYE7WRZMTumk8RVBoGq0Oj02TQ1Lssim72fTD7qOPzw17aKvLYNldWRr3
+	 t59//VvD8dJLllDII9t7hpzpr3dwN5XkO9AN7W+J5fq+GXYpTMG5jR+xiG34TCguCj
+	 AGbndb1+MVrDQ==
+Message-ID: <sashiko-outbox-250368@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 12/13] arm64: dts: synaptics: add SL2610 family SoCs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jisheng Zhang" <jszhang@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204140732.31223-13-jszhang@kernel.org>
+References: <20261204140732.31223-1-jszhang@kernel.org>
+ <20261204140732.31223-13-jszhang@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 18:05:47 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,108 +59,228 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH v3 2/3] drm/panel: ilitek-ili9881c: Add support for
- two-lane configuration
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-References: <20261204-feature_sfto340xc-v3-0-2417aeda6126@bootlin.com>
- <20261204-feature_sfto340xc-v3-2-2417aeda6126@bootlin.com>
- <sashiko-outbox-250316@kernel.org>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <sashiko-outbox-250316@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] arm64: dts: synaptics: missing clock-output-names on
+  clock-osc node
+- [Medium] arm64: dts: synaptics: missing sticky resets on SL2610 MCU
+  UART nodes
+- [Low] arm64: dts: synaptics: optee node placed under root instead of
+  /firmware
+- [Low] arm64: dts: synaptics: 4-CPU PPI mask used on 1-core and 2-core
+  SL2610 SoCs
+- [Low] arm64: dts: synaptics: non-generic sm-bus node name in
+  sl2611.dtsi
+- [Low] arm64: dts: synaptics: duplicated cpu1 and pmu nodes in
+  sl2615/17/19.dtsi
+- [Low] arm64: dts: synaptics: missing root compatible property in
+  sl2619.dtsi
+--
 
+commit 9e9c29c7ff9d5fff145a2b154951b9695d30488a
+Author: Jisheng Zhang <jszhang@kernel.org>
 
-On 12/4/26 18:28, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] drm/panel: ilitek-ili9881c: ili9881c_dsi_probe() attaches with
->    0 lanes
-> - [Low] drm/panel: ilitek-ili9881c: missing newlines in
->    ili9881c_dsi_probe() logs
-> --
-> 
-> commit e899140e568f50f7b97bce08c9f86acfc451c3c2
-> Author: Kory Maincent <kory.maincent@bootlin.com>
-> 
-> drm/panel: ilitek-ili9881c: Add support for two-lane configuration
-> 
-> This commit adds support for two-lane configuration in the ILI9881c panel
-> driver and reads the lane count from the remote DSI endpoint when the panel
-> descriptor omits it.
-> 
->> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
->> index 0854c4cf7ebd7..a858830c9f520 100644
->> --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
->> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-> 
-> [ ... ]
-> 
->> @@ -3012,13 +3024,22 @@ static int ili9881c_dsi_probe(struct mipi_dsi_device *dsi)
->>   	if (ret)
->>   		return ret;
->>   
->> -	ret = devm_drm_panel_add(&dsi->dev, &ctx->panel);
->> -	if (ret)
->> -		return ret;
->> -
->>   	dsi->mode_flags = ctx->desc->mode_flags;
->>   	dsi->format = MIPI_DSI_FMT_RGB888;
->>   	dsi->lanes = ctx->desc->lanes;
->> +	if (!dsi->lanes) {
->> +		ret = drm_of_get_data_lanes_count_remote(dsi->dev.of_node, 0, -1, 2, 4);
->> +		if (ret < 0)
->> +			dev_info(&dsi->dev, "No lanes number described");
->> +		else if (ret != 2 && ret != 4)
->> +			dev_warn(&dsi->dev, "Wrong lanes number");
-> 
-> [Severity: Low]
-> Both dev_info() and dev_warn() strings are missing a trailing '\n', unlike
-> the other log messages in this driver.
+arm64: dts: synaptics: add SL2610 family SoCs
 
-Oops indeed.
+This commit adds Devicetree source files for the Synaptics SL2610 family
+SoCs (SL2611, SL2613, SL2615, SL2617, and SL2619), describing their
+CPUs, GIC, system controllers, and on-chip peripherals.
 
->> +		else
->> +			dsi->lanes = ret;
->> +	}
->> +
->> +	ret = devm_drm_panel_add(&dsi->dev, &ctx->panel);
->> +	if (ret)
->> +		return ret;
->>   
->>   	return devm_mipi_dsi_attach(&dsi->dev, dsi);
->>   }
-> 
-> [Severity: High]
-> Can this call devm_mipi_dsi_attach() with dsi->lanes set to 0?
->
-> When ctx->desc->lanes is 0 and the remote endpoint omits data-lanes or
-> specifies an unsupported count such as 3, ili9881c_dsi_probe() logs a
-> message and falls through without setting dsi->lanes or returning an error.
-> 
-> DSI host drivers assume device->lanes >= 1: vc4_dsi_host_attach() divides
-> by dsi->lanes directly, causing a divide-by-zero oops during attach, and
-> dw_mipi_dsi_get_minimum_lbcc() indexes minimum_lbccs[dsi->lanes - 1],
-> causing an out-of-bounds read.
-> 
-> Also, drm_of_get_data_lanes_count_remote() returns -EINVAL for out-of-range
-> counts as well as missing properties, so the ret < 0 branch misreports
-> invalid lane counts as missing.  Returning an error on both failure
-> branches, as jadard_dsi_probe() does, avoids attaching with zero lanes.
+> diff --git a/arch/arm64/boot/dts/synaptics/sl2611.dtsi b/arch/arm64/boot/=
+dts/synaptics/sl2611.dtsi
+> new file mode 100644
+> index 0000000000000..03859bae07bda
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/synaptics/sl2611.dtsi
+> @@ -0,0 +1,466 @@
 
-I can't do that, because this will broke panel like the kd050hdfia020 
-which have no lanes number described in the descriptor and maybe no 
-data-lanes devicetree parameter.
+[ ... ]
 
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+> +	osc: clock-osc {
+> +		compatible =3D "fixed-clock";
+> +		#clock-cells =3D <0>;
+> +	};
 
+[Severity: Medium]
+Does this node need clock-output-names =3D "osc"?
+
+Without clock-output-names, _of_fixed_clk_setup() registers the clock
+under the node name ("clock-osc"), because the DTS label is discarded by
+dtc.
+
+In drivers/clk/berlin/clk-sl2610.c, ge_ptp_refclk_parent_names[] looks
+up parent index 0 by the literal name "osc".  Without a matching clock
+name, CLK_GE0_PTP_REF and CLK_GE1_PTP_REF remain orphaned at 0 Hz and
+sl_clk_determine_rate() returns -EINVAL when parent 0 is selected.
+
+[ ... ]
+
+> +	optee {
+> +		compatible =3D "linaro,optee-tz";
+> +		method =3D "smc";
+> +	};
+
+[Severity: Low]
+Should this optee node live under a /firmware container node instead of
+directly under the root node?
+
+Documentation/devicetree/bindings/arm/firmware/linaro,optee-tz.yaml
+places optee under /firmware, and of_platform_default_populate_init()
+populates /firmware children ahead of general root devices.
+
+[ ... ]
+
+> +		sm-bus {
+> +			compatible =3D "simple-bus";
+> +			ranges;
+> +			#address-cells =3D <1>;
+> +			#size-cells =3D <1>;
+> +			dma-ranges =3D <0xa0000000 0x00000000 0x10000000>;
+
+[Severity: Low]
+This isn't a bug, but Devicetree convention prefers generic node names
+such as bus (for example sm_bus: bus) rather than subsystem-prefixed
+names like sm-bus.
+
+[ ... ]
+
+> +			sm_uart0: serial@e5030000 {
+> +				compatible =3D "syna,sl2610-uart", "snps,dw-apb-uart";
+> +				reg =3D <0xe5030000 0x100>;
+> +				clocks =3D <&sm_clk CLK_SER_UART0>, <&sm_clk CLK_CFG_UART0>;
+> +				clock-names =3D "baudclk", "apb_pclk";
+> +				interrupts =3D <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
+> +				reg-shift =3D <2>;
+> +
+> +				status =3D "disabled";
+> +			};
+
+[Severity: Medium]
+Are sm_uart0 through sm_uart3 missing their resets properties for the
+sticky PRST and SRST lines in sm_rst?
+
+drivers/reset/reset-sl2610.c defines RST_SM_UART{0..3}PRST and SRST in
+SL2610_SMGBL_STICKYRST0, and commit ac04a6daa030 ("dt-bindings: serial:
+snps-dw-apb-uart: Add Synaptics sl2610 uart") allowed two resets for
+syna,sl2610-uart.  Sibling sm_i3c0 also declares its pair from sm_rst.
+
+Without resets, dw8250_probe() cannot deassert them, so any MCU UART
+left asserted in reset by hardware defaults or firmware (such as
+non-console ports like sm_uart1) will fail to operate or fault on
+register access.
+
+[ ... ]
+
+> +		gic: interrupt-controller@f7e59000 {
+> +			compatible =3D "arm,gic-400";
+> +			reg =3D <0xf7e59000 0x1000>,
+> +			      <0xf7e5a000 0x2000>,
+> +			      <0xf7e5c000 0x2000>,
+> +			      <0xf7e5e000 0x2000>;
+> +			#interrupt-cells =3D <3>;
+> +			interrupt-controller;
+> +			interrupts =3D <GIC_PPI 9 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HI=
+GH)>;
+> +		};
+
+[ ... ]
+
+> +	timer {
+> +		compatible =3D "arm,armv8-timer";
+> +		interrupts =3D <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LO=
+W)>,
+> +			     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
+> +			     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
+> +			     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>;
+> +	};
+
+[Severity: Low]
+Should these PPI interrupts use GIC_CPU_MASK_SIMPLE(1) here and
+GIC_CPU_MASK_SIMPLE(2) in the dual-core SoC files instead of a 4-CPU
+mask?
+
+sl2611 and sl2613 are single-core SoCs and sl2615, sl2617, and sl2619
+are dual-core.  While Linux masks off bits [15:8] in
+gic_irq_domain_translate(), other DT consumers receive an inaccurate
+4-CPU PPI mask.
+
+[ ... ]
+
+> diff --git a/arch/arm64/boot/dts/synaptics/sl2617.dtsi b/arch/arm64/boot/=
+dts/synaptics/sl2617.dtsi
+> new file mode 100644
+> index 0000000000000..17f8ea9f2a44b
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/synaptics/sl2617.dtsi
+> @@ -0,0 +1,46 @@
+
+[ ... ]
+
+> +	cpus {
+> +		cpu1: cpu@100 {
+> +			device_type =3D "cpu";
+> +			compatible =3D "arm,cortex-a55";
+> +			reg =3D <0x100>;
+> +			cpu-idle-states =3D <&cpu_sleep_0>;
+> +			d-cache-line-size =3D <64>;
+> +			d-cache-sets =3D <128>;
+> +			d-cache-size =3D <32768>;
+> +			enable-method =3D "psci";
+> +			i-cache-line-size =3D <64>;
+> +			i-cache-sets =3D <128>;
+> +			i-cache-size =3D <32768>;
+> +			next-level-cache =3D <&l2_1>;
+> +
+> +			l2_1: l2-cache {
+> +				compatible =3D "cache";
+> +				cache-level =3D <2>;
+> +				cache-line-size =3D <64>;
+> +				cache-sets =3D <256>;
+> +				cache-size =3D <65536>;
+> +				cache-unified;
+> +				next-level-cache =3D <&l3>;
+> +			};
+> +		};
+> +	};
+> +
+> +	pmu {
+> +		interrupt-affinity =3D <&cpu0>,
+> +				     <&cpu1>;
+> +		interrupts =3D <GIC_SPI 77 IRQ_TYPE_LEVEL_HIGH>,
+> +			     <GIC_SPI 78 IRQ_TYPE_LEVEL_HIGH>;
+> +	};
+
+[Severity: Low]
+Can sl2617.dtsi and sl2619.dtsi include sl2615.dtsi (or a shared
+dual-core dtsi) and override only the root compatible property, the way
+sl2613.dtsi includes sl2611.dtsi?
+
+Right now the same cpu1, l2_1, and pmu definitions are duplicated
+verbatim across sl2615.dtsi, sl2617.dtsi, and sl2619.dtsi.
+
+> diff --git a/arch/arm64/boot/dts/synaptics/sl2619.dtsi b/arch/arm64/boot/=
+dts/synaptics/sl2619.dtsi
+> new file mode 100644
+> index 0000000000000..6539c5a3dce04
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/synaptics/sl2619.dtsi
+> @@ -0,0 +1,44 @@
+
+[ ... ]
+
+> +#include "sl2613.dtsi"
+> +
+> +/ {
+> +	cpus {
+
+[Severity: Low]
+Is compatible =3D "syna,sl2619" missing from the root node here?
+
+Because sl2619.dtsi includes sl2613.dtsi without overriding compatible,
+it inherits "syna,sl2613" instead of "syna,sl2619", unlike sl2615.dtsi
+and sl2617.dtsi.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
+3-1-jszhang@kernel.org?part=3D12
