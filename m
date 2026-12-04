@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350040;
-	b=rSkWJEwupebxq0G2E6es+IG+2nhNmGaa2aXLETKvfHZpYWLw6xSPZIy3o4Z07cVI17eQ
-	 6zyqyiaAiZ4/MmjTb7JGlHtUdReqKNg/rVcEaHgkcofNu5RjftD6JbaKNp6KeGWAXbXJT
-	 hxZgyYuGPpMQZrGba7ylkpvJr5xHzKWruHik8tGOBpaVUTZEhCJK8rjP30bUgU9fioOF2
-	 RnmkfXJxU7WpqlXtsmHC1G6lmwYHUPW5jGytwPHLqWxxmWdNXvhJ5Iy7A6pTfvLxNzm6H
-	 vczTJUU2lwLbPAgfJBj7RnY9F3rZti1PlJ0jldeKqk+JUZc8MCUJn0dpzbjxAboEIwA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350040;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=J4s9T7X/qAan6eYTtJUXrwOti6F3rgeIkmVjC+WbZPo=;
-	b=X1VUbV0Wn2IzU5ICODpqousIlOnLatI+ZeXdiG/slJPXMqMU1jySS0RU8rm1UwGoZIDO
-	 YodD+YrAm+Tw06wCXHqDb6bRXUx6nKiRJdaX9G8K/tx8LU+icv/GhHycZqCgnlp+xMCx0
-	 XXuuicQ6dh0oSxDRps8lq3+6+P1rgUi4XzT8Ir4cgHu1CIph9uUPT7GBlLg3tQcszkTLg
-	 PlDmeyJ2kwwNZtBPsnbsz/Y9tD4Tzbdv+ZGDegfzt5WSzXvKdvnnuE42sxDgQfsE0J3Yl
-	 Tme9itBxlfikgLM3BHeEKGDV2SeOVq0qHroSjfRS0iDL85+gzUnB8BDjr6d58O9Jz+Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jKMCQRMS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.133
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796350044;
+	b=npQX3PKBfnUdJwOSeBrEsiS4IRHt0WmYEQZI9ec+/8W8bNxWCxTpWsSy1VuEWk7fhaqH
+	 Vx8+TXXmkkj6u56uWzolAINZ8Y0XEO/P3/W3cpDuEHidgVB71o5EhdoKb8SM3Y0I8jvzl
+	 gPb1Gw3z26F6oHY9s4LlzZoZxm2XNdUK8Dzy/93ho2iSSG4h+d0+WvDhme/EffYzlSkR/
+	 DfHxzx2saHk7xrnJ1kyffHpNAVoPhxZBrYp/Ny2070+CeLS6HYCSaWA9p8vqOkuAErTla
+	 fjoNKB4NT/LWpIxtw6OHgaJn/Zh7gxG1EOSQNB8xB0FlZJxo7hgvsJj96B8lz/23KTA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350044;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DpSwwU0Z8jVvL03byMMasdsqYwypSUXvBVEGweQqHNg=;
+	b=k992/qyz20911eRgWCMnicd6sP6s7pVNJtTInKM3i/kJ5H1Fh5+gS60gm+bN4o+plMXN
+	 7v2a/Wm2lAu93SaapoInAC8NzX9Pw0FJS/ArZ40CpSselv0xUaiFDqGpkh45xavZrgoHZ
+	 hvItS3lIoTZaeVupfA78bcEaSQL6+qYU5HZedkpzfpToUAh2pnAFTkBNSogYt/iZx3c/n
+	 zJPd5aqPwdt0m8QBAEWIH+k9qXHL5dYsVwX7LhWm6KcNU+sCBun4ZHFsOKmwwYkfGURWi
+	 dWg4k6FnDMcohXIHqnqeKACaf4vNoV0MpgrRhWbVvU3garYKyRZ/0GaWabUV6jA8nYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.133
+Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (unknown [139.219.17.133])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E346606A332;
-	Fri,  4 Dec 2026 02:07:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jKMCQRMS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC7741F000CE;
-	Fri,  4 Dec 2026 02:07:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796350040;
-	bh=J4s9T7X/qAan6eYTtJUXrwOti6F3rgeIkmVjC+WbZPo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jKMCQRMSTkvRjYqA+YMnL3jjrMQvZeZoyvhfoLBov3As2JrG43I9qRjyx+mo2NyOO
-	 +RL45xwN+Des4wDISnmKQxHrH65JZqEksXqNcmlW0zBXEtRvNDqVxO9ywIm1pYpTJj
-	 yu+BTbSAUIQp8DoquPYNePlnKTMMYtmfIhsTPHQn29X4aLukzdF4Vz3lzzKnlb5cFS
-	 4f/EzA9vluW0kJO+HfH96LAgljgSCiv0CVEHt+5B5ywZ1898a4wMUYpaca+nKVr3aq
-	 7OXjZbsEXLfCKRKyI/PJVpNta11EA4DqxeMm9WIUCp47tJK6gojTr/L+6PHuc6HFlY
-	 f1jT6kC65MLiw==
-Message-ID: <sashiko-outbox-248944@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 6/6] usb: gadget: udc: crg: Add core driver and build
- integration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Petar Stepanovic" <pstepanovic@axiado.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-axiado-ax3000-usb-device-controller-v8-6-d5ff04febd4d@axiado.com>
-References: <20261203-axiado-ax3000-usb-device-controller-v8-0-d5ff04febd4d@axiado.com>
- <20261203-axiado-ax3000-usb-device-controller-v8-6-d5ff04febd4d@axiado.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 02:07:19 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA231606A32D;
+	Fri,  4 Dec 2026 02:07:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA231606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=WlugdZ2RE7+cRV+dqF+bkU48hmG6lOiRrFc615PV8hCp2j29IxzP+JO9Am2lWNYa4nW5yfpRuPMZAMrkRUuSJDn6PjLN32t2SYHbQHT91ROTNlv75i+HZjuUv2iup3ZQMFNtsYBg2+4VYWJoxbJ8tyUibQVM7UIdtJ7k6IKi16TiZ2jMG4QXRy3aNve4nWldXNNhdkLo3TSbFCRH36py1q//iB7OjKCkWxpiDj1vczcwolRsAsKxG4FDV+cdj/SDraqpHOF1TRjw8WQSAFL6aVMW/tl5b55xnu+GX8Q6hRTA6lZVIySDi4xGVntX8D9Cuv/kTt4Q4OZyNowYsEp+DQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DpSwwU0Z8jVvL03byMMasdsqYwypSUXvBVEGweQqHNg=;
+ b=X3CV07zJslVPA0fk/Agi/hHiiJvhd9ONPxWRezuggkurEwZWcj9NbWh6QQOB1eIK+TSy+DJabzEdDJM8QBWp3clC22ZYA5k42m2hSUohJaHZcWMMjC19TpBKUXgdLKW81gqjvpLHFEHx/IOZ54YFm86/9xzniUOhXd1CqiHT8pSAqkec6gM23ZuVucJRvpgG8OwBVdUwbpHd5+1Vw04xou68P/Z83Y9JQaDJHWcgLmfAsXvq3wvZScqR1diLc57KpgD78l+mcEYMNCA8VFZ2psYkZjKY7j4F76Bai64rbqA+lNCu4ba127DrXCoqrf0s2IFevQ0lmuJ8omFQW8KeIQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1f::11) by BJSPR01MB0498.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:10::23) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.17; Fri, 4 Dec
+ 2026 02:07:10 +0000
+Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ ([fe80::d75f:eae6:f1d7:efe9]) by
+ BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn ([fe80::d75f:eae6:f1d7:efe9%6])
+ with mapi id 15.21.0639.017; Fri, 4 Dec 2026 02:07:09 +0000
+From: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+Subject: [PATCH 0/2] leds: Add StarFive JHB100 heartbeat LED driver
+Date: Fri,  4 Dec 2026 10:07:00 +0800
+Message-Id: <20261204020702.3787-1-lianfeng.ouyang@starfivetech.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BJSPR01CA0010.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:c::22) To BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1f::11)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,286 +91,104 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BJSPR01MB0756:EE_|BJSPR01MB0498:EE_
+X-MS-Office365-Filtering-Correlation-Id: 024bc64d-86d4-444c-7c20-08df51ab4db2
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|52116014|7416014|366016|23010399003|1800799024|5023799004|6133799003|261009223027099003|18002099003|10067099003|261026121527099003|56012099006|261102123227099003|261021123027099003|261028144727099003|261022105027099003|261021121427099003|261026140227099003|38350700014;
+X-Microsoft-Antispam-Message-Info:
+	4kPplV8b3hBenMj2Uq2f20Q6GHY2vTVj4JrRUQta0swbWiFdZ17VGXhZqgvPaIcENK5JBwPaeH8B98KnMNpvvVbh0RMR3QJtn4hhJdDjO7Hv5I6aUSSOpi67Ca8fo4bc4tKrP0qdRhgnCrk1w3ha0v9lKt7/XsOlnJYNYhWXhvvWtyt4wKMKCGxKRDD4gwGff3+/NOvy1uU+SN0nTHPVJE8xZafu9mDpo76tNl81QmqfxXop5vy4UDQ3oVIcinu2uncZRdNh7iI+D2II7SzQMjBDxai9n5lxVovsZS/L3kyCcBNwmmrUCzzp//uK04tW7XFoUR1vv2no6qK5W2n1t3NzteIEbIGKkVRCUov1Kx8iZch5RNijuCVql1+t2Qd5jPjJD2AlpgziVXRZZKJg1WPZ45O7QMYYMFtRajEiVwkXVjIUjDT5xh2dXEqBtUdLtlMg3iW7n3R1tZ/hJf2jUDJpt27l1+GLh6nhTOrNxW/EfnKAkadElCwN3xns682vzgqWd/BTtiTDDoSyuKNPHPgRooX4Ikq3CVHnTGBNZkavvg3OQ/TXcN2Mm/mrGuRr
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(376014)(52116014)(7416014)(366016)(23010399003)(1800799024)(5023799004)(6133799003)(261009223027099003)(18002099003)(10067099003)(261026121527099003)(56012099006)(261102123227099003)(261021123027099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026140227099003)(38350700014);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?NpUmS7RpITkiUY2jSr7y+xmMOCAPYkN3Ux/fwFsvH9XmwBP3hdGbWGO8A2/z?=
+ =?us-ascii?Q?4BCIbSMZNsBMN5TTuAXmgu3I9yHcg3JTGTS/HaQEElHEKKLBklLh9z5ih5q5?=
+ =?us-ascii?Q?XRdfguv9eaCtW8Irgl3W4Fn4D4kasIqrBSAKhbaJCfoU05fM3SI2xUZK6leC?=
+ =?us-ascii?Q?vY+g45AFZmQYq29FUPH+it1xL3ZUUj3mjG8mO/4+C7KvQ43dUFxSbeoXDJhU?=
+ =?us-ascii?Q?1+KKLyOQb9lBRag1Rkc0T6S7YnxlyQ9r2YXEd6lml+x9bR1cq17s1QVmldKT?=
+ =?us-ascii?Q?GwHAmSFKb3IQAxQv6RWgmIJ+NcBLs/fogpxHYBuQ4KVTVG+bWlu5DHPP6B+1?=
+ =?us-ascii?Q?g2PwtgUzL4ET/QS0YRl9B+qgNYY2SDsdzeaho09huNnGpUzvkxQ46l4Rzd79?=
+ =?us-ascii?Q?27Ld7kXFkZs3Aa7Ki2K8PgOnm43cminMecJzu6j6VGr0H1l72WN9Dc0tslHQ?=
+ =?us-ascii?Q?6kn9nfdGrC17K9nrLh+Uz3sfjU+Zb+rf2Q0Vwb27F5INBpmc+lHah/L9Ma5E?=
+ =?us-ascii?Q?jiF4AO+5GmmVe/FiC5Bcj/azCHHglkQgcorcd1+dc83EALy8diai3GFh/f1v?=
+ =?us-ascii?Q?QA4rM9piAu0ZV7zJ1FLCBKbAQPio3Z/OybH/bA4wRqfWX05MOAzTY+O0+F9S?=
+ =?us-ascii?Q?bsuToctYge5dOfPeqxM6kvNo6UJGzR5BXRFFTU6HMoRQQy1G/57TnbcsQXNE?=
+ =?us-ascii?Q?j2TWE/3xJf2pssbgo66ydd8bt1n0gz+HXJZ4QfX8M3ckQZUebWoySFIjfzI0?=
+ =?us-ascii?Q?5HUNUkPoilBm7JBY3qbstxkWwrZNTPQAksQ2hilO3ZRvzzT8+/ZYsuVfRW8i?=
+ =?us-ascii?Q?VVX2rJlB3tT5HZm86JCsFSDfCPi8PiOSYbSHWdVCRvR0d2Gh8Pyr0BpkgkPv?=
+ =?us-ascii?Q?C4HjEYnXHuFufrjI8BCpoNXwtde7InWAL0cd6NmirJ/RNY5C+YtAYUZWlGhw?=
+ =?us-ascii?Q?aoY43RN3gA7BiHjYsns7aUQyDca67Q3g1cVQT9d44UC+2ufG+qXs7Za4QxRA?=
+ =?us-ascii?Q?x2U8Xrd1bYUNI9wnnm2+qUW4ib76s2IscvMKhCWzGUyhvpnxZ+nboSM/8WkC?=
+ =?us-ascii?Q?r8bRiYuObyxdOfsDASqXKYOJCbE+XpgmoacbDhuvwENoGSPaMNCfUS2WExJ2?=
+ =?us-ascii?Q?ebWhjFDqYdgaqZBiloTjv+zj/qq+6Yk91HOBVTpEvr5yvhDAV1g7/xc9xb3W?=
+ =?us-ascii?Q?zXDaj1x++RSaLCPpMPLRmHa1+6GX+oquCOOsz1NYapZ81EJttACm8hdgVdaW?=
+ =?us-ascii?Q?T0aZmHV8R5G6vbO7+vD13xCKDH80wLAb0rWqctd5RvdfP4qXk8+gRAIrM/aB?=
+ =?us-ascii?Q?hhFvzqq8StaAPoay7HIJ6ocxiD44ojn2mcemhEey7rvaWJaQE+LOYnNg8OuY?=
+ =?us-ascii?Q?OL4Zef0x0NzVQ/It6sJHYEwWdh/4YY/wgbQ8DjJr1r1H7WV/6UfUHHmF+a5k?=
+ =?us-ascii?Q?ixkiHrLm4WY5KojA4WfLo0hqfrQi5g6g6YF+aWbjD0rZaKdTyTeY+9hhewCz?=
+ =?us-ascii?Q?1A7YfR6qt/kElhiJ7SGm9CXzGP6c1jBiK8ChiUiwMPnr+NW8RWbrXWxTDgzH?=
+ =?us-ascii?Q?GQ44KzhuvkAJee7rrCC+hcoGG4Jt2sFL6XXPh5h38R3/PexZJSf0JHzq0B+H?=
+ =?us-ascii?Q?CdnJ2+pZJR6F+FrICFYVSoKaUuJylfeKjQn1GYQfOQMlX5+4ExFNF1vj7YbH?=
+ =?us-ascii?Q?gMMnx+KS2jjklhoArKwjvPyckKMnuEjASgW3rQhnrSkQDCdaZnxv0wPy4Jjy?=
+ =?us-ascii?Q?5pKaSzPJiYnzGEv77ZQYINrVV9NYX2HPyEzoAZMfDGc2/lU+OXa6?=
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 024bc64d-86d4-444c-7c20-08df51ab4db2
+X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 02:07:09.6953
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1OPGeJEgDuk1FGq6wTmzaU37bf1lREwdusSoQSwAo8ToMBDQX21hsJIcArRKg+Cqco5BCT06WUIBsk8NLr8Ftd5NLPm/nGcbxckVHEmyMjzg17rG+gWG/3RBnciR2lRb
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0498
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] usb: crg: missing recovery/stop checks after lock drop in event
-  ring
-- [High] usb: crg: suspend re-arms DMA and resume skips hardware state
-  restore
-- [Medium] usb: gadget: crg: premature usb_ep.enabled clear in
-  crg_udc_recover_link()
-- [Medium] usb: gadget: crg: bounce copy and IRQ-off unmap in
-  crg_udc_req_done()
-- [Medium] usb: gadget: crg: hardcoded 1 ms IMOD in
-  crg_udc_init_event_ring()
-- [Medium] usb: gadget: crg: crg_gadget_irq_init() pairs IRQF_SHARED
-  with IRQF_ONESHOT
-- [Low] usb: gadget: crg: crg_udc_reset() busy-waits in sleepable
-  callers
-- [Low] usb: gadget: crg: data race on max_speed in crg_udc_set_speed()
---
+From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
 
-commit b35e22194ff20279fce619046adf96ac69e8667a
-Author: Petar Stepanovic <pstepanovic@axiado.com>
+The StarFive JHB100 SoC has a hardware heartbeat generator that drives a
+single LED with a programmable pulse width and period. This series adds
+the devicetree binding and the LED class driver for it.
 
-usb: gadget: udc: crg: Add core driver and build integration
+The generator can only blink. Holding the LED permanently on is only
+possible by muxing the pin to GPIO, which is outside of this block. The
+driver therefore registers an LED with a maximum brightness of 1, where
+1 runs the heartbeat with the last applied timing and 0 stops it, and
+implements blink_set() with the hardware timing.
 
-This commit adds the core probe, remove, shutdown, PM, IRQ, and recovery
-logic for the Axiado AX3000/AX3005 UDC driver in crg-udc-core.c and wires
-the crg directory into Kconfig and Makefile.
+The hardware uses the programmed period only while it sees bus activity
+from the CPUs, and a second, longer "abnormal" period otherwise. The
+driver does not touch the abnormal period.
 
-> diff --git a/drivers/usb/gadget/udc/crg/Makefile b/drivers/usb/gadget/udc=
-/crg/Makefile
-> new file mode 100644
-> index 0000000000000..96b209fb59fc3
-> --- /dev/null
-> +++ b/drivers/usb/gadget/udc/crg/Makefile
-> @@ -0,0 +1,9 @@
-[ ... ]
-> +crg-udc-y			:=3D crg-udc-core.o crg-udc-ring.o crg-udc-ep0.o crg-udc-gad=
-get.o
+The JHB100 device tree and the clock/reset provider of this block are
+not in mainline yet, so this series has no DTS change. The node will be
+added together with the SoC device tree.
 
-[Severity: Medium]
-Does crg-udc-gadget.c need to bounce-copy every non-EP0 transfer and run
-DMA unmap, RX memcpy(), and page freeing under udc_lock with IRQs disabled?
+The series was tested on the JHB100 EVB1 board on top of mainline, with
+the JHB100 device tree and the clock/reset support it needs added
+locally, as those are not upstream yet. The timer trigger was exercised
+with different delay_on/delay_off values, and the brightness was set to
+0 and 1.
 
-On every usb_ep_queue(), crg_udc_bounce_map_pages() allocates order-0 pages
-one by one (with __GFP_ZERO on RX), copies every TX payload on the CPU, and
-rejects pre-mapped requests with -EOPNOTSUPP.  On completion,
-crg_udc_req_done() calls crg_udc_unmap_request() before dropping udc_lock,
-running dma_unmap_sgtable(), full-buffer RX memcpy(), and per-page
-__free_page() with local IRQs off.
+An AI coding assistant (Claude) was used to review the driver over
+several rounds and to draft parts of the code and the changelogs. I have
+reviewed and tested all of it and take responsibility for the result.
 
-This causes heavy allocator churn, SuperSpeed throughput loss, and long
-IRQ-off stalls on every transfer.  Detaching udc_req->bounce under udc_lock
-and unmapping/copying/freeing it after unlocking would avoid the IRQ-off
-stall, and mapping DMA-capable gadget buffers directly would avoid the
-unconditional bounce copy.
+Lianfeng Ouyang (2):
+  dt-bindings: leds: Add StarFive JHB100 heartbeat LED controller
+  leds: Add StarFive JHB100 heartbeat LED driver
 
-> diff --git a/drivers/usb/gadget/udc/crg/crg-udc-core.c b/drivers/usb/gadg=
-et/udc/crg/crg-udc-core.c
-> new file mode 100644
-> index 0000000000000..ed601ad2a23cf
-> --- /dev/null
-> +++ b/drivers/usb/gadget/udc/crg/crg-udc-core.c
-[ ... ]
-> +	/* Use completed recovery or leave a pending reset to the worker. */
-> +	ret =3D crg_udc->suspend_recovery_result;
-> +	if (ret =3D=3D -EINPROGRESS || (ret && !crg_udc->external_reset_pending=
-))
-> +		ret =3D crg_udc_recover(crg_udc, &flags, notify_disconnect);
-[ ... ]
-> +	if (!crg_udc->gadget_stopping) {
-> +		if (crg_udc->shutting_down || crg_udc->resetting)
-> +			ret =3D -ESHUTDOWN;
-> +		else if (crg_udc->gadget_driver && crg_udc->pullup_on)
-> +			ret =3D crg_udc_set_pullup(crg_udc, true);
-> +	}
+ .../bindings/leds/starfive,jhb100-leds.yaml   |  57 ++++
+ MAINTAINERS                                   |   6 +
+ drivers/leds/Kconfig                          |  12 +
+ drivers/leds/Makefile                         |   1 +
+ drivers/leds/leds-starfive-jhb100.c           | 286 ++++++++++++++++++
+ 5 files changed, 362 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/leds/starfive,jhb100-leds.yaml
+ create mode 100644 drivers/leds/leds-starfive-jhb100.c
 
-[Severity: High]
-Does crg_udc_resume() fail to restore hardware state after hibernation
-restore or power-gated suspend?
+-- 
+2.43.0
 
-DEFINE_SIMPLE_DEV_PM_OPS() binds crg_udc_resume() to .restore as well as
-.resume.  In crg_udc_suspend(), calling crg_udc_recover() immediately
-reprograms DCBAP and event rings (setting hw_dma_armed =3D true) and stages
-CRG_CMD_INIT_EP0 right before sleep, without disabling VBUS detect, the
-PHY, or the clock.
-
-After register context loss, crg_udc_resume() asserts CRG_U3DC_CTRL_RUN via
-crg_udc_set_pullup() on zeroed registers (losing device-role mode, VBUS
-detect, max speed, DCBAP, event ring pointers, and the staged INIT_EP0),
-and crg_udc_finish_staged_ep0() reads cmd_control =3D=3D 0 and reports succ=
-ess.
-Quiescing the controller in crg_udc_suspend() and rebuilding its register
-state in crg_udc_resume() would handle power loss cleanly.
-
-[ ... ]
-
-> +/* Program the speed limit while the controller is stopped. */
-> +int crg_udc_program_speed(struct crg_gadget_dev *crg_udc)
-> +{
-> +	u32 cfg, speed;
-> +
-> +	switch (crg_udc->max_speed) {
-
-[Severity: Low]
-Can crg_udc_program_speed() race with crg_udc_set_speed() on
-crg_udc->max_speed?
-
-CPU0                                CPU1
-crg_udc_suspend() [no gadget]
-  crg_udc_recover() -> timeout
-  external_reset_pending =3D true
-  crg_udc_kick_reset_work()
-  return err (suspend aborted)
-dpm_complete()
-crg_udc_recovery_work()             gadget_bind_driver()
-  crg_udc_recover_external()          usb_gadget_udc_set_speed()
-    spin_lock(&udc_lock)                crg_udc_set_speed()
-    crg_udc_program_speed()               crg_udc->max_speed =3D ...
-      read crg_udc->max_speed             <-- data race
-
-crg_udc_set_speed() in crg-udc-gadget.c writes crg_udc->max_speed holding
-only device_lock(&gadget->dev), without taking crg_udc->udc_lock.
-Acquiring crg_udc->udc_lock in crg_udc_set_speed() avoids the data race.
-
-[ ... ]
-
-> +	for (i =3D 0; i < CRG_RING_NUM; i++) {
-> +		ret =3D crg_udc_init_event_ring(crg_udc, i);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-Is the hardcoded 1 ms interrupt moderation interval in
-crg_udc_init_event_ring() intentional?
-
-On every probe, reset, and recovery, crg_udc_init_event_ring() in
-drivers/usb/gadget/udc/crg/crg-udc-ring.c writes 4000 (4000 * 250 ns =3D
-1 ms, or 8 High-Speed/SuperSpeed microframes) to &uicr->imod.  That caps
-event interrupts at 1000/s, limiting synchronous bulk IOPS, adding up to 1 =
-ms
-RTT latency to USB Ethernet gadgets, and introducing up to 8-microframe
-jitter on isochronous endpoints.
-
-[ ... ]
-
-> +			ret =3D crg_udc_process_event_ring(crg_udc, i, &flags);
-> +			/*
-> +			 * The event handlers drop udc_lock, so a reset may have
-> +			 * started (resetting) or already completed and rebuilt
-> +			 * the rings (generation) while they ran. Either way
-> +			 * tmp_status and the checks below are stale.
-> +			 */
-> +			if (unlikely(crg_udc->resetting || crg_udc->suspended ||
-> +				     crg_udc->shutting_down ||
-> +				     generation !=3D crg_udc->udc_event[i].generation)) {
-> +				spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
-> +				return;
-> +			}
-
-[Severity: High]
-Can crg_udc_process_event_ring() and crg_gadget_handle_interrupt() keep
-handling events after crg_udc_reinit() or teardown has taken ownership?
-
-CPU0 (irq_thread)                   CPU1 (port_retry_work)
-crg_gadget_handle_interrupt()
-  crg_udc_process_event_ring()
-    [after 32 events]
-    spin_unlock(&udc_lock)
-    cond_resched()                  crg_udc_handle_port_status()
-                                      crg_udc_reinit()
-                                        controller_recovering =3D true
-                                        device_state =3D RECONNECTING
-                                        crg_udc_ep_nuke()
-                                          spin_unlock(&udc_lock)
-    spin_lock(&udc_lock)
-    [resetting =3D=3D false,
-     generation unchanged]
-    crg_udc_handle_event()          <-- runs during recovery
-
-Unlike the entry guard in crg_gadget_handle_interrupt(), the post-ring
-check omits controller_recovering and gadget_stopping.  Inside
-crg_udc_process_event_ring() in crg-udc-ring.c, the post-relock checks only
-test generation and resetting, omitting controller_recovering,
-gadget_stopping, shutting_down, and suspended (and still writing
-uicr->erdphi/erdplo after breaking on suspended).
-
-Because crg_udc_reinit() sets controller_recovering without setting
-resetting or bumping udc_event[0].generation, the IRQ thread can re-enter
-crg_udc_handle_event() mid-reinit, completing stale EP0 transfers in
-crg_udc_handle_xfer_event() or W1C-clearing PORTSC bits during reinit.
-
-[ ... ]
-
-> +	/*
-> +	 * IRQF_ONESHOT keeps this (level-triggered) line masked until
-> +	 * crg_udc_irq_thread() has cleared the status bits, which is the
-> +	 * correct pairing for IRQF_SHARED with a threaded handler.
-> +	 */
-> +	ret =3D devm_request_threaded_irq(&pdev->dev, irq, crg_udc_common_irq,
-> +					crg_udc_irq_thread,
-> +					IRQF_SHARED | IRQF_ONESHOT, "crg_udc",
-> +					crg_udc);
-
-[Severity: Medium]
-Will pairing IRQF_SHARED with IRQF_ONESHOT break probe on shared interrupt
-lines and starve sibling devices?
-
-__setup_irq() returns -EBUSY when shared handlers disagree on IRQF_ONESHOT,
-so sharing this line with a standard non-oneshot handler such as xhci-plat
-fails probe.  Even if a sibling accepts oneshot, keeping the irqchip line
-masked until crg_udc_irq_thread() finishes starves sibling devices across
-cond_resched() yields in crg_udc_process_event_ring() and multi-millisecond
-command and reset polls.
-
-If shared IRQ support is intended, mask CRG_U3DC_CTRL_IRQ_MASK in
-crg_udc_common_irq() under irq_lock, unmask it when
-crg_gadget_handle_interrupt() finishes, and drop IRQF_ONESHOT; otherwise
-drop IRQF_SHARED.
-
-[ ... ]
-
-> +static int crg_udc_reset(struct crg_gadget_dev *crg_udc, unsigned long *=
-flags,
-> +			 bool preserve_enabled)
-> +{
-> +	int ret;
-> +
-> +	crg_udc_set_irq_mask(crg_udc, 0);
-> +	crg_udc_reset_session(crg_udc);
-> +	spin_unlock_irqrestore(&crg_udc->udc_lock, *flags);
-> +	ret =3D crg_udc_soft_reset(crg_udc, true);
-> +	spin_lock_irqsave(&crg_udc->udc_lock, *flags);
-
-[Severity: Low]
-Does crg_udc_reset() need to busy-wait in sleepable callers?
-
-Hardcoding atomic =3D true makes crg_udc_soft_reset() spin in
-readl_poll_timeout_atomic() for up to 20 ms total even though it already
-supports sleeping polls and every caller except the crg_udc_ep_disable()
-fallback (including crg_udc_probe(), crg_udc_suspend(), workqueues, and
-crg_udc_irq_thread() on cable disconnects) runs in sleepable context.  In
-the SCHED_FIFO IRQ thread, busy-waiting blocks lower-priority tasks on that
-CPU for the duration of the reset.
-
-[ ... ]
-
-> +	/* Keep enabled state visible if recovery fails and disconnect is owed.=
- */
-> +	ret =3D crg_udc_recover(crg_udc, flags, notify_disconnect || notify_res=
-et ||
-> +			      crg_udc->disconnect_pending);
-[ ... ]
-> +	/* A successful recovery without a new callback owns endpoint cleanup. =
-*/
-> +	if (!notify_reset && !crg_udc->disconnect_pending)
-> +		for (i =3D 2; i < CRG_NUM_EP_CX; i++)
-> +			crg_udc_ep_clear_enabled(&crg_udc->udc_ep[i]);
-
-[Severity: Medium]
-Can crg_udc_recover_link() clear usb_ep.enabled on all data endpoints while
-driver->disconnect() is still running?
-
-If usb_ep_disable() hits a hardware timeout during driver->disconnect(),
-crg_udc_ep_disable() calls crg_udc_recover_endpoints() ->
-crg_udc_recover_link() with disconnect_callback_active set.  Because both
-crg_udc_disconnect_needed() and crg_udc_recover_endpoints() suppress new
-notifications while disconnect_callback_active is true, notify_disconnect,
-notify_reset, and disconnect_pending are all false, causing both
-crg_udc_recover() and the post-recovery loop to clear usb_ep.enabled across
-all data endpoints.
-
-Remaining endpoints or composite functions whose disable() callbacks gate
-teardown on ep->enabled (such as ncm_disable() or ecm_disable()) then
-silently skip cleanup, leaving gadget ports attached and leaking request or
-descriptor state.  Preserving usb_ep.enabled while
-disconnect_callback_active is set and clearing disabled endpoints after
-driver->disconnect() returns in crg_udc_notify_disconnect() avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-axiado-ax3=
-000-usb-device-controller-v8-0-d5ff04febd4d@axiado.com?part=3D6
