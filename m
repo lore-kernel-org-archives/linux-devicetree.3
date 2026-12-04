@@ -1,57 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.135.140.105
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422978;
-	b=T7zNcFK4JLUs8HHg1J/1a2CCK3zVOd1OttO4Zs09xzV/Z40kTlcRYJXH4WsAkDF/mWWY
-	 k7Bcj0O+CLdDCSUwCzO2UbwmzK9vKtGZouLgctL01gGntETvINVPULXHoMsNYUoJ8LuhN
-	 chiX9lN6y5oyrQ2WHU3F/cWlPLEtCCN3ZGkN59w285nYGFubQs8IapVxq3EM/Fv3r3Jad
-	 L4w53oCcsdd7w2eLRbCe36lQObTcAzbnYUvfeR9BkbMeQR9BGTJTfeBA+FcSqVU4Nm1ES
-	 B9p54VXx/yxaGqTDu7xGfRpqm+o2UIQLOr3V0nLTIeGtT+4JpKVsAelj3fRrFWiofYQ==
+	t=1796423035;
+	b=dFRA0JW3uXZMoyAqdbIot8lYFQJp1B0XKz5feNUgnCCUvAeIamwGwxnfqFh/hh/ygpAJ
+	 cv3uomKkRng0HyV5FJ7CBypvO9WY5c3OjMLrj/RTDpk6iVL7t9LvNsrWC95YHre8LBoRQ
+	 PTx2g6NNsF7YzFJgP94zQ5a24wST47qfuzqGCBYQ97NQnsI9EtkOaamN2Bz/61RlzPaWB
+	 +sX7ncAK/6ugGY/uWZcc6vKpuBThllEPn9/otNQibl5WUuV7hB/brTbWWBxGdkfn1PZcm
+	 iy40iSXn1N8lS+ZmOkmjQbtD4sCVoMsYbK5gR4H/hKUjkTBObnVeEKTvzeuN+SIUVDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422978;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xr8oCNv713f/bFyhEVwnLLFIybuP0+ih2L2kxh+ymBk=;
-	b=lckxxieNLwD8KR43/LSu36FXX2sNPT1uB42OTFsVuinC99g6f6mwdyVmxHmLl4SYIuK5
-	 2JyjA1cc6iLvCgxhmkv41GXdsJnWJWLoWUiIs3rPS6zh27L1L63f7Z+iIe23HxEi8g/Ft
-	 2fxB3+zqDDFz71uTjVq9NWejtx78cLDOkb/XW4vaIROWSGfFrGuvsdiqAmDXKT7vg8U6a
-	 YN6ShR2a++yySbYGVIPE+Kb3a5tpyPVgrCx+irAKBUuSXU/gWcSya/LEaMuN4m/s/L+Fb
-	 XFP39Na1Yy0IQzL+7/Veq3gCKgUfh7EWbc8Sapfxhrns63Wtp7Ljd0RrPmnFyt4cHYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423035;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-Id:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=8v0sy2Vl6OaideGP9WtFe4Sdt3M4NcPtn4cMyyKVdUA=;
+	b=z1voMoj9SFlE8gJcDpXI4M80ebDZ1zFeFY+uhl0kYwBsWtITN8x8nirRsBmV+iLw7RCS
+	 plXxts6y25ic4zNClCSTwGyhGUhzlU094Gf8PT2oSEJ2VHBE4ixWhOM6jCyEscd/zqkQF
+	 PbTNmm5DMhNDwny4q08Q1QxYuA6sLCLETgLFKgfYN7scRLoNMGRD8WNLT06eXdggnLR6i
+	 ZhwEAYSa8P8SoKEamecObBGls+CVN0PGIKwfJLZdhHMFuxaRLVDVms0MoFLKeKmgFu03o
+	 A7XZx1w/8bMUhL4BFmVkh6rE026rU9LcsKsgDO8N677KdXqsVspqVBozP/UnRejgePg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdEdN49z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cjdns.fr;
+	spf=pass smtp.mailfrom=cjdns.fr;
+	dkim=pass header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=ku85JG4H;
+	arc=none smtp.remote-ip=5.135.140.105
+Received: from mail.cjdns.fr (mail.cjdns.fr [5.135.140.105])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3779606A334;
-	Fri,  4 Dec 2026 22:22:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CBB606A322;
+	Fri,  4 Dec 2026 22:23:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3CBB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cjdns.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cjdns.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdEdN49z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 000D61F00A07;
-	Fri,  4 Dec 2026 22:22:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422978;
-	bh=xr8oCNv713f/bFyhEVwnLLFIybuP0+ih2L2kxh+ymBk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WdEdN49zdXfWQB4ZHNGZn2yOn4pdYnhjip76CCoofq/sFJiSTMBIHvYACsknmOfPZ
-	 ZngsfIvTfFwIgqHTtL9zOnC958WfS98p3JWhkR4TkF7UoT1kqGHo9B9bZ8trR7dpfP
-	 BjFVcXOoVssyDzHHud8lWdQ5w6Y/Z8hL2/myPUqCgY3GE+r5+MJHnl3IwyrMWl1/kI
-	 p5GJ5fBgmhE8077jodke4KNf5thFilnd7/XJM8Cm8lWXhWtSLb2qbGcHK0QcdF1Lpy
-	 Ee+vjdAb1vOYmDd/fLJm6GZWXPyctodyT7ewf+xzy752ECYwutrd2UaCpb/EGBdaAg
-	 5VORUVQTtdAHA==
-Message-ID: <sashiko-outbox-250749@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] arm64: dts: qcom: sdm845-google-crosshatch: Add
- touchscreen support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marco Mattiolo" <marco.mattiolo@runbox.com>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261204-crosshatch_touchscreen-v1-5-9f76ff10eab1@runbox.com>
-References: <20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com>
- <20261204-crosshatch_touchscreen-v1-5-9f76ff10eab1@runbox.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 22:22:57 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=ku85JG4H
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8F65B6EA861;
+	Fri,  4 Dec 2026 23:23:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cjdns.fr; s=dkim;
+	t=1796423032; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=8v0sy2Vl6OaideGP9WtFe4Sdt3M4NcPtn4cMyyKVdUA=;
+	b=ku85JG4HiyBQSckVe3bTBYnYc7WYyyV4GoHkrKh06dVihZYl2Wk8NBDcpbWrB6rsADIBxR
+	XWzQmTMEw00GHfA5cYRTxirUxMIi7j+vz+lRO0uYAFXh1MCoYnyOZw/qI8ptQM7vNVaWJ0
+	CLXTpc5cwiIUQasZ/OfEo8vbRvOXWbrs9GDPUMkYMUukol2b7p9aDpvDc5oZfK8y14ddEA
+	aLXW7hXGb+p1WpgsDdgQym2YSc9uTSPHS1DRV2fe7wPviA2U/oSwK/px23B3h0jvB8bIpY
+	8EprkQ3ZBuU4LddYtQQlAg2bddMnKc4GoMiaPGh0i7W+LrY989FH78w8fPXC2g==
+From: Caleb James DeLisle <cjd@cjdns.fr>
+To: linux-mips@vger.kernel.org
+Cc: conor+dt@kernel.org,
+	daniel.lezcano@kernel.org,
+	devicetree@vger.kernel.org,
+	krzk+dt@kernel.org,
+	linux-kernel@vger.kernel.org,
+	naseefkm@gmail.com,
+	robh@kernel.org,
+	tglx@kernel.org,
+	grandmaster@al2klimov.de,
+	Caleb James DeLisle <cjd@cjdns.fr>
+Subject: [PATCH RESEND v12 3/5] clocksource/timer-econet-en751221: Disable IRQ until cevt registered
+Date: Fri,  4 Dec 2026 22:23:32 +0000
+Message-Id: <20261204222334.1085123-4-cjd@cjdns.fr>
+In-Reply-To: <20261204222334.1085123-1-cjd@cjdns.fr>
+References: <20261204222334.1085123-1-cjd@cjdns.fr>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,88 +69,60 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: qcom: crosshatch accidentally deletes mdss disabled
-  override
-- [Medium] Input: s6sy761: s6sy761_power_on() leaves reset GPIO
-  deasserted on error
---
+Eliminate a race condition where cevt_interrupt may trigger before
+clockevents_config_and_register has been called, and dev->event_handler
+is at that point NULL. Additionally, NULL check dev->event_handler in
+interrupt callback just in case clockevents_config_and_register failed.
 
-commit 64cc994b433a5ec33a076729ba6ce3a2c5dbc02b
-Author: Marco Mattiolo <marco.mattiolo@runbox.com>
+Signed-off-by: Caleb James DeLisle <cjd@cjdns.fr>
+---
+ drivers/clocksource/timer-econet-en751221.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-arm64: dts: qcom: sdm845-google-crosshatch: Add touchscreen support
+diff --git a/drivers/clocksource/timer-econet-en751221.c b/drivers/clocksource/timer-econet-en751221.c
+index 714702b9ef128..f2c4c1ee0a56b 100644
+--- a/drivers/clocksource/timer-econet-en751221.c
++++ b/drivers/clocksource/timer-econet-en751221.c
+@@ -75,7 +75,10 @@ static irqreturn_t cevt_interrupt(int irq, void *dev_id)
+ 		return IRQ_NONE;
+ 
+ 	iowrite32(ioread32(reg_count(cpu)), reg_compare(cpu));
+-	dev->event_handler(dev);
++
++	if (dev->event_handler)
++		dev->event_handler(dev);
++
+ 	return IRQ_HANDLED;
+ }
+ 
+@@ -104,12 +107,11 @@ static int cevt_init_cpu(uint cpu)
+ 	reg = ioread32(reg_ctl(cpu)) | ctl_bit_enabled(cpu);
+ 	iowrite32(reg, reg_ctl(cpu));
+ 
+-	enable_percpu_irq(cd->irq, IRQ_TYPE_NONE);
+-
+-	/* Do this last because it synchronously configures the timer */
+ 	clockevents_config_and_register(cd, econet_timer.freq_hz,
+ 					ECONET_MIN_DELTA, ECONET_MAX_DELTA);
+ 
++	enable_percpu_irq(cd->irq, IRQ_TYPE_NONE);
++
+ 	return 0;
+ }
+ 
+@@ -178,6 +180,8 @@ static int __init timer_init(struct device_node *np)
+ 		goto out_membase;
+ 	}
+ 
++	irq_set_status_flags(econet_timer.irq, IRQ_NOAUTOEN);
++
+ 	ret = request_percpu_irq(econet_timer.irq, cevt_interrupt, np->name,
+ 				 &econet_timer_pcpu);
+ 
+-- 
+2.39.5
 
-This commit adds the Samsung s6sy761 touchscreen node on i2c2 for the Google
-Pixel 3 XL (crosshatch) and removes the disabled override for mdss.
-
-> diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts b/arch=
-/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
-> index 2a81ca1d00b1b..7550a0b1041dd 100644
-> --- a/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
-> +++ b/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
-> @@ -26,9 +26,26 @@ &framebuffer0 {
->  	stride =3D <(1440 * 4)>;
->  };
-> =20
-> -&mdss {
-> -	/* Disable for now so simple-framebuffer continues working */
-> -	status =3D "disabled";
-
-[Severity: High]
-Was removing the &mdss disabled override accidental?
-
-sdm845-google-common.dtsi enables &mdss, while &dispcc remains disabled in
-this file.  Because &mdss depends on &dispcc for its power domain and
-clocks, msm-mdss repeatedly defers and fails probe at boot, delaying
-sync_state() on mmss_noc, mem_noc, apps_smmu, and rpmhpd.
-
-> +&i2c2 {
-> +	clock-frequency =3D <400000>;
-> +
-> +	status =3D "okay";
-> +
-> +	touchscreen@48 {
-> +		compatible =3D "samsung,s6sy761";
-> +		reg =3D <0x48>;
-> +
-> +		interrupts-extended =3D <&tlmm 125 IRQ_TYPE_LEVEL_LOW>;
-> +
-> +		pinctrl-0 =3D <&touchscreen_default>;
-> +		pinctrl-names =3D "default";
-> +
-> +		reset-gpios =3D <&tlmm 99 GPIO_ACTIVE_LOW>;
-
-[Severity: Medium]
-Does s6sy761_power_on() leave reset_gpio deasserted on error now that
-reset-gpios is wired up here?
-
-In drivers/input/touchscreen/s6sy761.c (added in commit "Input: s6sy761 -
-Add optional reset GPIO support"), s6sy761_power_on() deasserts reset_gpio
-before the I2C boot checks, but err_disable_regulators does not re-assert
-it:
-
-drivers/input/touchscreen/s6sy761.c:s6sy761_power_on() {
-    ...
-	/* release the optional reset line, then wait for the boot */
-	gpiod_set_value_cansleep(sdata->reset_gpio, 0);
-    ...
-err_disable_regulators:
-	regulator_bulk_disable(ARRAY_SIZE(sdata->regulators),
-			       sdata->regulators);
-	return ret;
-}
-
-Because sdata->powered_up remains false when s6sy761_power_on() fails,
-s6sy761_power_off() returns early too.  On an I2C failure during probe or
-resume, the active-low reset line stays driven high while the supplies are
-off, risking back-powering the controller.
-
-Should err_disable_regulators assert sdata->reset_gpio before calling
-regulator_bulk_disable()?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-crosshatch=
-_touchscreen-v1-0-9f76ff10eab1@runbox.com?part=3D5
