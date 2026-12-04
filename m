@@ -1,120 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381860;
-	b=J1pO21HnsS66DY/eQ0MO7Sk83bTl+V39CdW+LgVpdVVyi2DhyD29TEBWytnfpah48/FG
-	 mwaQIRCTNkvFen4ATPjAQNgzRCaq/6kyjHWMsqInjAKqNSKkt4iK96sATQThghkvEGz/E
-	 PtzPMZB8bkihiA3C3I925j8kG+OX4cCvGqJi4HLOJ/GDwZW8vN7OQ+GXRRvjSNbMRvKo3
-	 J46/nwADQIzIefE2ko8A9ZuaTVp8WgrlQYQZ2q8P90GVf2eWDVJ3Dvo5VgJn/r30fnLvb
-	 X7fhDn9CpVQcgSGhHURzMkNu3i9jSXbWBRzibHgMfWjtmqSHtJR8yt9nig5XvXB33lg==
+	t=1796381896;
+	b=rwiZwdPe9NhRGXNuvjLjtFnhDNb/7ZhcuuvVZk6bzPOcgrQ7f4j1fd4yWP33iBPpdD83
+	 VvnZfluLcn5scrUH67yP/WUdsxIWjHnb1t9YrmnII0/Kv6J8ZhGqcajfupLru1lwzSyPq
+	 byZtC21U0EU8HMhHNSGePRixClnhAP6FBobuzVFcsRwovFU9e6lJicix7xcImi6nJ5idZ
+	 CtzIuooOkJsnMzqISSKdWHt8Lh/j40sO0MvlRzu2owd2QvlZV7FsGVF/h2dWYG3Hlo4g4
+	 d4ty5EjNFpQJKFQgQBfsMGBY0fzv46xqr2jAz/eeaDLhFWzugp7XbF6g9fblMRXjVuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381860;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=t5sMqsFkD4DeE7z1lJUHdOpvadY+yi7Fb7tDPtJa7M0=;
-	b=KYvFs2IJFPbj1E7GSDHUfyAztdn3DRxnqNhs0BVF/LXJIil6KBGm3m3AfA2Iza31bOcv
-	 GFGOZUKnkA7eraRa9ir7Jw45hUZZ/XO3lO+klFTFhr7M5csGPk+LnH9xNM0jOOSABcr5I
-	 LNPjRPU3Oofbz+IjhdPRQ41Fzfh4ZFfJH1hCMDDBD4n5POgF5QsR5+6MuXUyPNGl5M5PY
-	 gay7Q4BC0fCRR1rMTSJdubst4awiT35E4oNJucvDaCOxxaFGRZqtYGIYuj/QSO5L0p2AX
-	 JU4ddoym4CBAxK2NllqSOH1qb/vCzq/FdcLn4uZBJVaDXRyri5HFEQ+s1qMNKdidodA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381896;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
+	bh=sh20fU4VbNIpUHqRmqT2i688FjY/U/u6FVMdkIrDeRY=;
+	b=q132FvoMzSsRWad4a5SFPfEyBZiUeF1tJJhgKPXsukN6UXVMIQzzVypYiHCpUgi8qb94
+	 jqVozS4F9Fmm7UfhdGAu5QK4akbYPBoZKEXOMBvW0pJ3Tv7kCVU4H3UnYIGtIbpNaJdC8
+	 gQcT0BgrD2IKkoWHLhBMOa2MffEgMffNIwdaBaOe/ZHB96S685rvYMQW1v0X2rXpercxL
+	 dZJ02IwxPsET/kOJkBTsDEBhqhLgfv91i4L3cST/17hgG4UAN2+iOgL9OpO6spuXoEbgO
+	 BjrI5MHz6krXw8uKTwT8BA6/QU613/kGc22pTha24wFA2FF3prCBr53M1N/kN2arX5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RZaad9SX;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KnbJwfph;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=ew.tq-group.com;
+	spf=pass smtp.mailfrom=ew.tq-group.com;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=nIBHTyiV;
+	arc=none smtp.remote-ip=188.40.3.216
+Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BAE6606A32C
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 10:57:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BAE6606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6BB8606A330;
+	Fri,  4 Dec 2026 10:58:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6BB8606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RZaad9SX;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KnbJwfph
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45GwuY2913132
-	for <devicetree@vger.kernel.org>; Fri, 4 Dec 2026 10:57:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=t5sMqsFkD4DeE7z1lJUHdOpv
-	adY+yi7Fb7tDPtJa7M0=; b=RZaad9SX/Ao5ZjI6oTqrmXW+hB0RhdiumPQ2KMOD
-	zrMInv2VFM+olyIj5emhTcyo2KBnF9LEHg5y9r+wAny4gbyRG9fqjzm9fswrRtto
-	UMcvkUUgwZsbNzcEMbVS5bkNjNRryn+iO9dxFtweq/4QecCd3fQ8TTvougGioT2S
-	rvVhnFrD4n0J8Yh0+MAdndUbWiDVydzMY0et37Z1HLX0WzEOXe8Az+Fi+qMD+0f4
-	cqHgt5ab5UITHIuzHzpKSLFx60Srs9HKqwJpYiBmGMP0m2uM3Aq4fUrtM/ONZcb6
-	nmsXkpVqmbjYsTCWmoh6+IciPu1w5F7qweaRpecaS+eijQ==
-Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7qs02f-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 10:57:38 +0000 (GMT)
-Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7d2cb77c7abso238618137.3
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 02:57:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796381858; x=1796986658; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=t5sMqsFkD4DeE7z1lJUHdOpvadY+yi7Fb7tDPtJa7M0=;
-        b=KnbJwfphn4EQitxhzv+OveaOamYMpQuYuotEtaWLT2oz65TDY0M5WmummgK7mreKgl
-         FZZAMmzQpdcsxy0ev5zbn0bLstb9pfZE5j5YdeIn+d3U2ktm0dBtwUTGAE3tmq8kFkQU
-         Bwgdo2E94biD0PFs6k7WQsHWAOOmXxVU0fRrXSz2cYvan+sKfCdLk4UF5ltZNPNJjEXv
-         8f+SZ7L9/TPdYIT8TypimLmnSCsbzZn9UNTPvnf/lPk9jRP46ACcNUgRgtmzAtBmqBbP
-         m7lmnfcTCqs6QY6/ToD1zE6l6JZsMKEGygPY43llUyn9p+4I1dkko1EIJqoymfamhRIj
-         yeNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381858; x=1796986658;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=t5sMqsFkD4DeE7z1lJUHdOpvadY+yi7Fb7tDPtJa7M0=;
-        b=gtKFVy4LtSO638G0guwHrcJOm2B4+w3YC/nKGilWuAKeA8yj7xvVbGYnDhJE4dfxnX
-         8Fg7pfDClafx6NmLQIwGx/kHa0NHxm7ccXyHsAov4x5go8kFoCoVV4iQ/vAOt/D3J8VK
-         CT68cjFG2BjBHYTTdPQGPljSCi/z2XYa9sKoM/5p+gHnwFmhvECM2kr8/fdT6L/PacOM
-         VS6micLzS4BFTFtJXdjg4Rnhakw3pjsAfVQBDJGRTVsCyjUnAa+dKJsDanYovggHiJk4
-         E2t4SL81IfbbNyy3ppmSbgBi8rxP7E+sXiyMAGT1ATjgmVDCe+bdd5uwyxFKdIVrs4hA
-         wZBw==
-X-Forwarded-Encrypted: i=1; AL+hErGdoiTYnUxaZQCy5rXYtMKokTHYsjDukkRcdvpiAKgH+sGrCm1rCxCv7cIcx1+mxFGv6p6gXmXRTHj9@vger.kernel.org
-X-Gm-Message-State: APuU4Z/rsRE4fESfVfS7fsvu8Puhagxg+/Qqf2fMI0swfpypQMGaZIdX
-	CO+qwvgFSIOJcd9e7cC3IbzOLZrCDS/eLo6Ap+NA9AL6C26o+hZ+TGcVHEaqkHnj4i1I4KieUMr
-	qih8A1uU0ay3UQgX9gRfccEWu/upiOS8Sd0WVvYcObll35mMPm4G/isPvE76g7PvPdCMtR7A0
-X-Gm-Gg: AZFdTZfPw5BNiQ2Xt4cGB00qPvs8K5pzHIyrSYKQms7XMQenby84FJ+iK2zaUZhbvoA
-	eBbE0mKXQGmwuRrjLmfoFx0DGKpKDiReEAhY8yhbR+g5RYr8Caef7S3kdJLe/rY4faLMNdecrnh
-	iCPv5Bca10CAm1dnFnwHqE4EAphPfT5cyZcEEoIEnm3R+mvUvffqYwR61h/iyGeoqICXv19qim/
-	aRyGLcpro6ZbFiyQvbCUwAvCUWDUtTQzvUtrgyqiAGKlopis9a3bmhLoEvE2/7eHwjWWjgUQTeP
-	rdxqapNUPutf73D80WohCO3Th7Sqvh8ze820XE5BTLS7SyeOZ2jxECjOfrSi3OSGaeRT4y5AsIe
-	Sb7jOxltydl2DWYevrC6VVbPHV3ju554m2bWg94iQs03vQcvJr3DJJ46NbFNsFg==
-X-Received: by 2002:a05:6102:3f90:b0:7d2:d65f:b479 with SMTP id ada2fe7eead31-7daec85e85amr1057695137.28.1796381857673;
-        Fri, 04 Dec 2026 02:57:37 -0800 (PST)
-X-Received: by 2002:a05:6102:3f90:b0:7d2:d65f:b479 with SMTP id ada2fe7eead31-7daec85e85amr1057682137.28.1796381857111;
-        Fri, 04 Dec 2026 02:57:37 -0800 (PST)
-Received: from localhost ([130.25.105.85])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8b6fsm4834224f8f.10.2026.12.04.02.57.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:57:36 -0800 (PST)
-Date: Fri, 4 Dec 2026 11:57:35 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>, linux-arm-msm@vger.kernel.org,
-        linux-phy@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 2/5] phy: qcom: sgmii-eth: rename QMP v5
- initialization functions
-Message-ID: <axKcn6huVSkIETqF@lore-desk>
-References: <20261202-nord_ethernet_serdes-v2-0-95bb41a719c7@oss.qualcomm.com>
- <20261202-nord_ethernet_serdes-v2-2-95bb41a719c7@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=nIBHTyiV
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
+	bh=sh20fU4VbNIpUHqRmqT2i688FjY/U/u6FVMdkIrDeRY=; b=nIBHTyiVV/KrkKLAD9MacC6VQ3
+	ncUnfrgynwbOwwEWwns2yVK7G3UyAmNREl3gaedSYcW71+Yl4q2UcKDWaIGylw6LMR7MoDGhbJWWu
+	Uj8h5B3UCCIcmujJt9T8EGygwk4Uu9YBtixim39Zesw4j3CQnefrqQKqNKtC7AHdbzHdaeVE4lMRB
+	AlQGDIkDP1+lbMUNTtrZ5Ibo7+RMjTmdi8KlmaomJnHx8eYLf53B3ZZ1lugZjJ01JdU8/FrilnfuS
+	DoTY2jBu5Is7JYdHkmMNa+Hq+l74mBGGcs4FOjqYggEMr8pCrTWCIM+xmvdsbTUJF6bRYf6bnuo5R
+	CmtE2sVw==;
+Received: from sslproxy06.your-server.de ([78.46.172.3])
+	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xZQzO-000Iaq-3D;
+	Fri, 04 Dec 2026 11:58:07 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy06.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xZQzO-0003BA-1p;
+	Fri, 04 Dec 2026 11:58:06 +0100
+From: Alexander Stein <alexander.stein@ew.tq-group.com>
+To: bhelgaas@google.com, robh@google.com, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linux-pci@vger.kernel.org
+Cc: daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
+ lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Alex Elder <elder@riscstar.com>
+Subject: Re: [PATCH v4 0/2] PCI: of: update endpoint ranges dynamically
+Date: Fri, 04 Dec 2026 11:58:05 +0100
+Message-ID: <5372347.31r3eYUQgx@steina-w>
+Organization: TQ-Systems GmbH
+In-Reply-To: <20261105212412.591931-1-elder@riscstar.com>
+References: <20261105212412.591931-1-elder@riscstar.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -124,114 +78,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="1rtl0v8jEUL2U2jk"
-Content-Disposition: inline
-In-Reply-To: <20261202-nord_ethernet_serdes-v2-2-95bb41a719c7@oss.qualcomm.com>
-X-Authority-Analysis: v=2.4 cv=Ne9zRGD4 c=1 sm=1 tr=0 ts=6b129ca2 cx=c_pps
- a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
- a=i2sGpvDsvtT9cK2c7ycA:9 a=CjuIK1q_8ugA:10 a=51CHAEuU-iDNKoeh2vkA:9
- a=-aSRE8QhW-JAV6biHavz:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0MyBTYWx0ZWRfX3i11/H+Qdop3
- uIiWSpRCzzb/taSKjkaqJ3InFsCq7FrdBmnLmAGCHec46zliYTpiSkzekh31UaRJdR4pYDJPVm5
- WXyD6vysOnt2chCtg/gInZEfsC5XwimGutPXFjqZJF6+QAV6ZBObwUPk20emWqDeODzQd3ciaml
- vZv1OV16dzzvJW2WXcMDoNk00lpYrH7yRiY3+m8lLo72q1V+uSuHPle1i89pGqfvvQ3IsRApRLQ
- dTXv+g4H7KW5mKidRww5uMcqGTVJ6ZqmAjrRBQpuVNaFy/UR1wumzKMnYIBUaWIggwk2+XzAl02
- L+OVIo0aH/50K/l+rlMIrZC4zXMRpkYMMrqCrmhGSEd+FzB7Gom6AvkKV4aW6S2d1MjTfMsLm1T
- /BRuWFlcnUztLnQFNLKjmCxXzZqctJW0gTd0Ao8EB3oIhulqZ8HcvzL9GjNUrtg3bfsRhAcwc8r
- EduW9ggyNCAom0Eg0TQ==
-X-Proofpoint-ORIG-GUID: AXsV9t368_ChA7rU7psbljvj7PRftVbw
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0MyBTYWx0ZWRfX9ZBHAAc7IM/O
- tebCvzW2fjT1TWdGn7GApX+IyZ8Mj7KvWHLhXuj2gCixd9ghzkBIMldVgRbnuxWLO8sFhqVhRwI
- kzD9E9V93oStG569lsnuLZ1txCeaBc4=
-X-Proofpoint-GUID: AXsV9t368_ChA7rU7psbljvj7PRftVbw
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 phishscore=0 lowpriorityscore=0
- impostorscore=0 suspectscore=0 malwarescore=0 clxscore=1015 adultscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040043
-
---1rtl0v8jEUL2U2jk
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28201/Fri Dec  4 07:28:40 2026)
 
-> The existing 1G and 2.5G initialization sequences program QMP v5 register=
-s.
-> Add the v5 generation to their names before introducing the QMP v7
-> sequence. Update their call sites without changing register programming
-> or mode selection.
+Hi Alex,
+
+Am Donnerstag, 5. November 2026, 22:24:10 Mitteleurop=C3=A4ische Normalzeit=
+ schrieb Alex Elder:
+> This series fixes a bug in PCI devicetree handling code.
 >=20
-> No functional change intended. This is purely a cosmetic change to
-> prepare for the addition of v7 initialization functions.
+> If a PCI endpoint function is represented in devicetree, and it
+> implements a PCI endpoint bus, its ranges property must be created
+> dynamically.  This is because the PCI function's BAR addresses are
+> assigned during PCI enumeration, and a static ranges property cannot
+> assume a particular static BAR address matches what was assigned.
 >=20
-> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+> The solution is to dynamically generate a ranges property for PCI
+> functions defined in devicetree that implement a PCI endpoint bus.
 
-Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Thanks for the series. I've picked your dynamic_ranges-v4 branch and
+managed to create DT devices for BARs on a FPGA attached to
+an imx8mp, including the dynamic ranges.
+But I noticed I had to add my own PCIe fixup regarding
+of_pci_make_dev_node for it to take effect. Is this really necessary
+or can it be done automatically?
+=46WIW:
+Tested-by: Alexander Stein <alexander.stein@ew.tq-group.com>
 
-> ---
->  drivers/phy/qualcomm/phy-qcom-sgmii-eth.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
+Best regards,
+Alexander
+
 >=20
-> diff --git a/drivers/phy/qualcomm/phy-qcom-sgmii-eth.c b/drivers/phy/qual=
-comm/phy-qcom-sgmii-eth.c
-> index 04fc3e80b496..196e9f057387 100644
-> --- a/drivers/phy/qualcomm/phy-qcom-sgmii-eth.c
-> +++ b/drivers/phy/qualcomm/phy-qcom-sgmii-eth.c
-> @@ -41,7 +41,7 @@ struct qcom_dwmac_sgmii_phy_data {
->  	phy_interface_t interface;
->  };
-> =20
-> -static void qcom_dwmac_sgmii_phy_init_1g(struct regmap *regmap)
-> +static void qcom_dwmac_sgmii_phy_init_v5_1g(struct regmap *regmap)
->  {
->  	regmap_write(regmap, QSERDES_PCS + QPHY_PCS_SW_RESET, 0x01);
->  	regmap_write(regmap, QSERDES_PCS + QPHY_PCS_POWER_DOWN_CONTROL, 0x01);
-> @@ -129,7 +129,7 @@ static void qcom_dwmac_sgmii_phy_init_1g(struct regma=
-p *regmap)
->  	regmap_write(regmap, QSERDES_PCS + QPHY_PCS_PHY_START, 0x01);
->  }
-> =20
-> -static void qcom_dwmac_sgmii_phy_init_2p5g(struct regmap *regmap)
-> +static void qcom_dwmac_sgmii_phy_init_v5_2p5g(struct regmap *regmap)
->  {
->  	regmap_write(regmap, QSERDES_PCS + QPHY_PCS_SW_RESET, 0x01);
->  	regmap_write(regmap, QSERDES_PCS + QPHY_PCS_POWER_DOWN_CONTROL, 0x01);
-> @@ -236,11 +236,11 @@ static int qcom_dwmac_sgmii_phy_calibrate(struct ph=
-y *phy)
->  	case PHY_INTERFACE_MODE_SGMII:
->  	case PHY_INTERFACE_MODE_1000BASEX:
->  		/* 1.25Gbps mode */
-> -		qcom_dwmac_sgmii_phy_init_1g(data->regmap);
-> +		qcom_dwmac_sgmii_phy_init_v5_1g(data->regmap);
->  		break;
->  	case PHY_INTERFACE_MODE_2500BASEX:
->  		/* 3.125Gbps mode */
-> -		qcom_dwmac_sgmii_phy_init_2p5g(data->regmap);
-> +		qcom_dwmac_sgmii_phy_init_v5_2p5g(data->regmap);
->  		break;
->  	default:
->  		return -EINVAL;
+> 					-Alex
 >=20
-> --=20
-> 2.34.1
+> Note: this series depends on the patch "PCI: of: drop the reg_num
+> argument to of_pci_set_address()" found in this series:
+>   https://lore.kernel.org/lkml/20261105153801.435566-5-elder@riscstar.com/
+>=20
+> The entire series (based on v7.4-rc1 and including that series as
+> prerequisite) is available here:
+>   https://github.com/riscstar/linux/tree/outgoing/dynamic_ranges-v4
+>=20
+> Version 3 is available here:
+>   https://lore.kernel.org/lkml/20260924222444.1351466-1-elder@riscstar.co=
+m/
+>=20
+> Between version 3 and version 4:
+> - Dramatically simplified the description in this cover letter.  See
+>   earlier versions for a more lengthy explanation.
+> - Dropped the first patch, which allowed a null pointer for the flags
+>   argument to of_pci_get_addr_flags().  This wasn't really necessary
+>   and didn't really add value.
+> - Indicated clearly that Andrea della Porta has tested this series on
+>   the Raspberry Pi 5, which uses PCI endpoint bus for its RP1 chip.
+>   The current statically-defined ranges property works for this system,
+>   and when the necessary PCI quirk is enabled, the dynamically generated
+>   ranges property works correctly as well.
+>=20
+> Between version 2 and version 3:
+> - The ranges property for a PCI endpoint with an existing devicetree node
+>   is only updated if its ranges property has an empty value (i.e., it is
+>   "ranges;", or is not defined)
+>=20
+> Version 2 is available here:
+>   https://lore.kernel.org/lkml/20260910021919.3421449-1-elder@riscstar.co=
+m/
+>=20
+> Between version 1 and version 2:
+> - Included the first patch (which was previously posted in a different
+>   series)
+> - Modified the last patch so the ranges property is updated only for
+>   PCI endpoints having at least one "pci-ep-bus" node
+> - Rebased on v7.3-rc2 (and the prerequisite series)
+>=20
+> Version 1 is available here:
+>   https://lore.kernel.org/lkml/20260813220717.1394644-1-elder@riscstar.co=
+m/
+>=20
+>=20
+>=20
+> Alex Elder (2):
+>   PCI: of: introduce of_pci_build_prop_ranges()
+>   PCI: of: introduce of_pci_update_endpoint_node_ranges()
+>=20
+>  drivers/pci/of.c          |  97 ++++++++++++++++++++++++++---
+>  drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------------
+>  drivers/pci/pci.h         |   1 +
+>  3 files changed, 173 insertions(+), 51 deletions(-)
+>=20
+>=20
+> base-commit: 8c786803613eb0d3352417509611d1db877c65af
 >=20
 
---1rtl0v8jEUL2U2jk
-Content-Type: application/pgp-signature; name=signature.asc
 
------BEGIN PGP SIGNATURE-----
+=2D-=20
+TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
+any
+Amtsgericht M=C3=BCnchen, HRB 105018
+Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
+neider
+http://www.tq-group.com/
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxKcnwAKCRA6cBh0uS2t
-rCraAP9tIZhfclt/68nA9ywMG/cDP30Qj86d0xy8kqM496kGvAEAi7vdxV6humIa
-bJxBinOwqdf2E+x5tY21ICO4M6ryGAM=
-=BMgN
------END PGP SIGNATURE-----
 
---1rtl0v8jEUL2U2jk--
