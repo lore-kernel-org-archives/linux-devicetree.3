@@ -1,103 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366075;
-	b=maj1weuzrsLY7wK4zPENHwWbyKodl5jTEqi22b8YKs6LClQ2tc7/DYuDvXZR2CjJ+xLd
-	 c3P4Ooa/LWzgS+SPhhZgFiuKFuYU1R7iRZlHRGMxeSJohbqKx58mMOBKvT8bOLELzSvhm
-	 hsvDInEKlxdeX82Y1+yfd80V1Ed8Z7hJAbz7l9s8gkivFYIGc4j1RoKM3LE07KmKaRVCY
-	 2cKThP+/CDISLxoEzfoO8/1+/v0bUVVrcqffoy7T3KHpFaH1bzrfPBzXX6nDkcB+E+bQt
-	 Ws/SdD9PefPi4Fkxt9kEXBbvWwA0drcJs7/er86S5iJXNioWQN4FHLUH5/9yoCuAxbA==
+	t=1796366428;
+	b=rSubYqaC+55yKtDvdXtGBNW+mdgmk8a0gNivnLabP8Xc7nRikID1APlnpRhgPS4wJfUJ
+	 IEx3+zhv9CwMq663EhDt5Jd3ZenG39c5vg/7CjsKsiwk64N0C4rGT8tJpb4oTvh53Aevk
+	 O0jLSp18cCdY8D3jV7/67ze5KKPqhta0VWgO9p42v2NqHr7nAlGC557g8tu1MN7WMqc76
+	 +i/7Sh5nvaJaxwyxbSISnZj8DlzSnWy3JMtuo3qWklrr5HVkTCq+mZpd/GFVNBUxjR7nB
+	 9+gkv20Q6tv8uysSQc86ZSN3idjRJ9H88KQLR2q4ODw1/jqt30aSXkeVTI6G8S/yrsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366075;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Zwlr6vjs72nzXpnTCYnXhWeb5X2RxLPNK9SiewKgURY=;
-	b=xxe9PnalnHkpneYT5LE/bs7AbJ4pwGL/T9FBhLXkZZxL8n82gs7jhefO4/ZWQPe/G6yO
-	 BQTQIIx5BD8lp+Ccww/eLm0Lmxu1yrPM1z05N/NhyaTsAlOQT9jJEGme6mdoXn9yWNZPy
-	 aTK/2T031DoKK6CdcgDuzbuWqe614T3VMqtD97lW59dn9pAMoJfwyt7Aily+/v62seiEO
-	 WW51v3Rf4smRnNhJN+8Vz4yxk/FSNYqgxlgMttnry7VLg9sYOFkPfoYlal6KWBkJoGIoR
-	 URcantiZAji9Li0vSsS2SGucMmv/OjHeU9SD9H6MSpmd1+qlXcwAjKyc/McxYYETPOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366428;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=xycbsn9HjVtZ+2o1WW8brPZbv36OZXD7ZrAbnR5ZxZ0=;
+	b=s2I9y8zohSXENIDtXRvCvu4uzVWo+7rzHQph2tV0r60McZeEfoppRsVXWEo1Dj0P5DDN
+	 ZzJwclFDa4Wi3/+OmqlfoMP0qOVa6BSK9/WuOzJkg3olj2IC5aQbkLBHR+xnKbDBYA88Q
+	 r5nQ0krxbpcecpaG1Pv2kH7ndmTyzzmT99rMcRkcPV3xmBtTbGowpl83t/SugPEwQrwO6
+	 ic4tht9TgLjlSIJUSGQQ1xvcGFGLKOysjf+4hh98447NqlMP3cLKz0xbraCwDskH6Dldh
+	 WOzYVa38Xf1jFqdMXTomyQ7MotYMI7vM98qGkxkEkgHw8Wjkj6cLA8EFEWSqX07tGbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z8dhEKRC;
-	arc=none smtp.remote-ip=209.85.208.170
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NCoBXs/r";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B177F606A68F
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:34:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B177F606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 644E4606A322
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:40:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z8dhEKRC
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3afebb70b8dso4962711fa.0
-        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 22:34:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796366073; x=1796970873; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Zwlr6vjs72nzXpnTCYnXhWeb5X2RxLPNK9SiewKgURY=;
-        b=Z8dhEKRC/WZzNc82Bt8VLA+ITir852PBw5jFi74sboz8YYRyuyP29Kl08Wxx6m7G28
-         k/Uw7DivIMS+XhdmIhJDoIu7d5rFFpYiUiaYIKygY8zYTa6lO/fq8O7e4rnxo45KRnzg
-         wl/2Oqv1eI0/VsWZU9S1nrlZ6aRpVkFpek5X5u/qh7Jf6MIxCD0V5vjMpuaHIoPJ4NLW
-         fFpIbaDDSVevS9oJJR9nTN/4VRdiFc+2NgDtDpODWU5Q2BbLBHNIEyKnF55T1OgHXyEa
-         z6x7JqGK3IABLc6atXFuT64velEwT7GSImcKs+HXQaksXxDjmY8g13E00k+vZUREMZ8l
-         O2mg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796366073; x=1796970873;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Zwlr6vjs72nzXpnTCYnXhWeb5X2RxLPNK9SiewKgURY=;
-        b=HlBwgMR2fmRW0D6asTYvp+BqmFkcREr0A5CPS05SKMA0K0SJhfU9AFgHo/FKwAk6tv
-         RROwZJ/FgmHmgokGyE9+EDH5IUcTM4DuV/96ZDgxl3B65oo8Aceto8Ot5duGWo9TGEoJ
-         b3mn8SAtcvBUznB6GywLCOtyrY/eEpUWW5/7nKS0oXzbNKgd3TPinANIWacr0jI8GdnE
-         WsNhHc4GQ34daj7UKpHTglwyofvR6FTdsO582hSU5Vqp2px2MVAzd68wwLgSL6ugFvFs
-         RnVTvHXi0LYTCWgCh+d3K7fGbm66IDle/leJBfbCENNXN7xShku18tZh6HYmXtGCUFFv
-         67Tg==
-X-Forwarded-Encrypted: i=1; AL+hErEw1yy+cASjHKtmDgZdiK+wluA3wWUVXHjgyT8iI4B5lwDK3K1n1e8GGOSWYuOmox5xQ2OpoEdjPd5Q@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Jso86FsQontPAht6KwtscIZ3rqYlxQBUH+ErddTb+HJom1D+5
-	UcWpPRxWXX/iBk/OvjqU1bjjPPvuT3lm9eH0KGnwl+ws+1+hc3zSrUl6
-X-Gm-Gg: AZFdTZedQVBo/dUa7queOaJdpgh62iXV+cwz4IJHGTadaEgutdQEaF3yAP1R65HdrXC
-	vCEjR0tp8INOLZl/Uzj04I7xfajhlOQRWWN4j4gc0TirLrK25s2rXvfe1GNzQcywATNNstz5iTr
-	TJgRF/RnsSkFbTcAQb/8rLqX7vwKgtEhz0gu7wfN8UgXk5Nw6JrT3EitqD8Qa6aoTIgKkmkn+DM
-	vHNfZZLSLOEyvD2Wz6hYyC4TucEdy+WmHQngF2DTUEFn9/jHyeG6VmWd6mSvx6p3ps4fZ/yOFSa
-	VqWSFT3Uo+Fai+8pTST/8jgB1zb2iKCrfNcQGtfMrOpXUiiRUW8zddmLtp1mMgqiQveqSC+agR3
-	7JPz5WAdrhNANtVrHbweNR2pKt8D5B0V0EVNr5NXs+Di8Erj/F1YwOFeoDBdB4T520KUCCkx8aT
-	kytwXXb3FSxau4fZSBO1gLvU0ccKdHC4zBPJld2L0HvwqMaEEwemo7ocEEva/H6Qr0FmkPNSUfu
-	WBKmfYTgd6hvvwTaEsSJSxUoU7bqOIIxZaz2VJVD60vDS6jnkrHVogFfQW0IHP265RUW4ePGiHr
-	8921vo2o1kXvUXEkrUkwUwWh0FEl7K6Y7QozCW5jaL6osHBSsGNEc8yrCIeVeYvI4sQtWbj78vo
-	qgZp+vj0VkQ==
-X-Received: by 2002:a05:651c:111b:b0:3af:fe52:1b87 with SMTP id 38308e7fff4ca-3b0045177dbmr2393771fa.28.1796366072846;
-        Thu, 03 Dec 2026 22:34:32 -0800 (PST)
-Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037ad2adsm4446611fa.26.2026.12.03.22.34.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:34:32 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Hans de Goede <hansg@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Svyatoslav Ryhel <clamor95@gmail.com>,
-	=?UTF-8?q?Micha=C5=82=20Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>
-Cc: linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] platform/asus: Add driver for ASUS Transformer's Dock of Tegra based devices
-Date: Fri,  4 Dec 2026 08:34:14 +0200
-Message-ID: <20261204063414.63617-3-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204063414.63617-1-clamor95@gmail.com>
-References: <20261204063414.63617-1-clamor95@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCoBXs/r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2D4A1F000C2;
+	Fri,  4 Dec 2026 06:40:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796366428;
+	bh=xycbsn9HjVtZ+2o1WW8brPZbv36OZXD7ZrAbnR5ZxZ0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NCoBXs/rXp9GmN+NHqoiAyEZEFUgYzqZbtWfrmfSUCu+zdpPVZaXrsnj2bKFq2YRl
+	 afTJfMI5pEjr/CVnn6L6PPPqaXrNjzqXAmYNTitU7pLcno6ul30tbo16ER+yKoBJ69
+	 80y39wbX5U7WIzqIskej02bm5av2tl1+0+6jBpsmguhkoCgShXlHN2g9jDwmpZG/p3
+	 mQYNAA8hsSv3cE+dAOGyG6EWtcqXhsbw0yoSWGrLg0f22WVTH3wCjGpTMBpN22LN43
+	 LObOFHp+8AkA3KsIO0T7JBzPUBwdKflMgLfOsFedXOaF7CnyW5y4h2OZEZKxxyTLD5
+	 t22WO9ARs2XyQ==
+Message-ID: <sashiko-outbox-249239@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/5] dt-bindings: nvmem: layouts: add Qualcomm eFuse
+ Ethernet MAC layout
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-nvmem-byte-mask-for-split-macaddr-v5-1-13c12a99383f@oss.qualcomm.com>
+References: <20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com>
+ <20261204-nvmem-byte-mask-for-split-macaddr-v5-1-13c12a99383f@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 06:40:27 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,348 +60,174 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-From: Michał Mirosław <mirq-linux@rere.qmqm.pl>
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] dt-bindings: nvmem: qcom,efuse-eth-mac.yaml unreferenced with
+  select false
+- [Medium] dt-bindings: nvmem: duplicate @0 unit-address on
+  shared-offset MAC cells
+- [Medium] dt-bindings: nvmem: example 4-cell reg lacks 2-cell parent
+  bus node
+- [Medium] dt-bindings: nvmem: byte-mask lacks qcom vendor prefix and
+  minimum bound
+- [Medium] dt-bindings: nvmem: reg size marked informational and leaks
+  driver terms
+- [Medium] dt-bindings: nvmem: MAC-only layout blocks non-MAC cells and
+  splits QFPROM
+- [Low] dt-bindings: nvmem: unused node labels in qcom,efuse-eth-mac
+  example
+--
 
-The ASUS Transformer dock used by Tegra-based devices has an extended I2C
-bus where certain devices are hot-pluggable and their presence
-is indicated by a GPIO line. The set of hot-pluggable devices must be
-predetermined and static.
+commit 83a0f7d91e8c47c792f2963b9b58a84133cc3b0f
+Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
-Signed-off-by: Michał Mirosław <mirq-linux@rere.qmqm.pl>
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
----
- drivers/platform/asus/Kconfig                 |  12 +
- drivers/platform/asus/Makefile                |   1 +
- drivers/platform/asus/asus-transformer-dock.c | 282 ++++++++++++++++++
- 3 files changed, 295 insertions(+)
- create mode 100644 drivers/platform/asus/asus-transformer-dock.c
+dt-bindings: nvmem: layouts: add Qualcomm eFuse Ethernet MAC layout
 
-diff --git a/drivers/platform/asus/Kconfig b/drivers/platform/asus/Kconfig
-index 0219418ce3523..04ca3105cf5ed 100644
---- a/drivers/platform/asus/Kconfig
-+++ b/drivers/platform/asus/Kconfig
-@@ -113,6 +113,18 @@ config ASUS_ARMOURY
- 	  To compile this driver as a module, choose M here: the module will
- 	  be called asus-armoury.
- 
-+config ASUS_TRANSFORMER_DOCK
-+	tristate "ASUS Transformer Dock for Tegra based devices"
-+	depends on GPIOLIB
-+	depends on I2C && OF
-+	depends on ARCH_TEGRA
-+	help
-+	  Say Y here if you want support for ASUS Transformer Dock for
-+	  Tegra devices.
-+
-+	  This driver can also be built as a module. If so, the module
-+	  will be called asus-transformer-dock.
-+
- config ASUS_WMI
- 	tristate "ASUS WMI Driver"
- 	depends on ACPI_WMI
-diff --git a/drivers/platform/asus/Makefile b/drivers/platform/asus/Makefile
-index 7bb25cba4853d..f130141dda534 100644
---- a/drivers/platform/asus/Makefile
-+++ b/drivers/platform/asus/Makefile
-@@ -10,5 +10,6 @@ obj-$(CONFIG_ASUS_ARMOURY)	+= asus-armoury.o
- obj-$(CONFIG_ASUS_WMI)		+= asus-wmi.o
- obj-$(CONFIG_ASUS_NB_WMI)	+= asus-nb-wmi.o
- obj-$(CONFIG_ASUS_TF103C_DOCK)	+= asus-tf103c-dock.o
-+obj-$(CONFIG_ASUS_TRANSFORMER_DOCK)	+= asus-transformer-dock.o
- obj-$(CONFIG_EEEPC_LAPTOP)	+= eeepc-laptop.o
- obj-$(CONFIG_EEEPC_WMI)		+= eeepc-wmi.o
-diff --git a/drivers/platform/asus/asus-transformer-dock.c b/drivers/platform/asus/asus-transformer-dock.c
-new file mode 100644
-index 0000000000000..a3f5e5ddcb0c7
---- /dev/null
-+++ b/drivers/platform/asus/asus-transformer-dock.c
-@@ -0,0 +1,282 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/i2c.h>
-+#include <linux/interrupt.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/property.h>
-+#include <linux/slab.h>
-+
-+#define ASUS_TF_DOCK_ATTACHED		0
-+
-+struct asus_tf_dock_priv {
-+	struct i2c_adapter adap;
-+	struct i2c_adapter *parent;
-+	struct device *dev;
-+	struct fwnode_handle *i2c_fwnode;
-+	struct gpio_desc *gpio;
-+	unsigned long state_flags;
-+};
-+
-+static inline struct i2c_adapter *asus_tf_dock_parent(struct i2c_adapter *adap)
-+{
-+	struct asus_tf_dock_priv *priv =
-+		container_of(adap, struct asus_tf_dock_priv, adap);
-+
-+	return priv->parent;
-+}
-+
-+static int asus_tf_dock_master_xfer(struct i2c_adapter *adap,
-+				    struct i2c_msg msgs[], int num)
-+{
-+	struct i2c_adapter *parent = asus_tf_dock_parent(adap);
-+
-+	return __i2c_transfer(parent, msgs, num);
-+}
-+
-+static int asus_tf_dock_smbus_xfer(struct i2c_adapter *adap, u16 addr,
-+				   unsigned short flags, char read_write,
-+				   u8 command, int protocol,
-+				   union i2c_smbus_data *data)
-+{
-+	struct i2c_adapter *parent = asus_tf_dock_parent(adap);
-+
-+	return __i2c_smbus_xfer(parent, addr, flags, read_write, command,
-+				protocol, data);
-+}
-+
-+static u32 asus_tf_dock_functionality(struct i2c_adapter *adap)
-+{
-+	u32 parent_func = i2c_get_functionality(asus_tf_dock_parent(adap));
-+
-+	return parent_func & ~I2C_FUNC_SLAVE;
-+}
-+
-+static const struct i2c_algorithm asus_tf_dock_algo_i2c = {
-+	.master_xfer = asus_tf_dock_master_xfer,
-+	.functionality = asus_tf_dock_functionality,
-+};
-+
-+static const struct i2c_algorithm asus_tf_dock_algo_smbus = {
-+	.smbus_xfer = asus_tf_dock_smbus_xfer,
-+	.functionality = asus_tf_dock_functionality,
-+};
-+
-+static const struct i2c_algorithm asus_tf_dock_algo_both = {
-+	.master_xfer = asus_tf_dock_master_xfer,
-+	.smbus_xfer = asus_tf_dock_smbus_xfer,
-+	.functionality = asus_tf_dock_functionality,
-+};
-+
-+static const struct i2c_algorithm *const asus_tf_dock_algo[2][2] = {
-+	/* non-I2C */
-+	{ NULL, &asus_tf_dock_algo_smbus },
-+	/* I2C */
-+	{ &asus_tf_dock_algo_i2c, &asus_tf_dock_algo_both }
-+};
-+
-+static void asus_tf_dock_lock_bus(struct i2c_adapter *adap, unsigned int flags)
-+{
-+	i2c_lock_bus(asus_tf_dock_parent(adap), flags);
-+}
-+
-+static int asus_tf_dock_trylock_bus(struct i2c_adapter *adap,
-+				    unsigned int flags)
-+{
-+	return i2c_trylock_bus(asus_tf_dock_parent(adap), flags);
-+}
-+
-+static void asus_tf_dock_unlock_bus(struct i2c_adapter *adap,
-+				    unsigned int flags)
-+{
-+	i2c_unlock_bus(asus_tf_dock_parent(adap), flags);
-+}
-+
-+static const struct i2c_lock_operations asus_tf_dock_lock_ops = {
-+	.lock_bus = asus_tf_dock_lock_bus,
-+	.trylock_bus = asus_tf_dock_trylock_bus,
-+	.unlock_bus = asus_tf_dock_unlock_bus,
-+};
-+
-+static int asus_tf_dock_recover_bus(struct i2c_adapter *adap)
-+{
-+	return i2c_recover_bus(asus_tf_dock_parent(adap));
-+}
-+
-+static struct i2c_bus_recovery_info asus_tf_dock_recovery_info = {
-+	.recover_bus = asus_tf_dock_recover_bus,
-+};
-+
-+static int asus_tf_dock_activate(struct asus_tf_dock_priv *priv)
-+{
-+	int ret;
-+
-+	if (test_bit(ASUS_TF_DOCK_ATTACHED, &priv->state_flags))
-+		return 0;
-+
-+	/*
-+	 * Store the dev data in adapter dev, since
-+	 * previous i2c_del_adapter might have wiped it.
-+	 */
-+	priv->adap.dev.parent = priv->dev;
-+	device_set_node(&priv->adap.dev, priv->i2c_fwnode);
-+
-+	dev_dbg(priv->adap.dev.parent, "connection detected");
-+
-+	ret = i2c_add_adapter(&priv->adap);
-+	if (!ret)
-+		set_bit(ASUS_TF_DOCK_ATTACHED, &priv->state_flags);
-+
-+	return ret;
-+}
-+
-+static void asus_tf_dock_deactivate(struct asus_tf_dock_priv *priv)
-+{
-+	if (!test_bit(ASUS_TF_DOCK_ATTACHED, &priv->state_flags))
-+		return;
-+
-+	dev_dbg(priv->adap.dev.parent, "disconnection detected");
-+
-+	i2c_del_adapter(&priv->adap);
-+	clear_bit(ASUS_TF_DOCK_ATTACHED, &priv->state_flags);
-+}
-+
-+static irqreturn_t asus_tf_dock_interrupt(int irq, void *dev_id)
-+{
-+	struct asus_tf_dock_priv *priv = dev_id;
-+	int state;
-+
-+	/* debounce */
-+	msleep(20);
-+
-+	state = gpiod_get_value_cansleep(priv->gpio);
-+	if (state < 0)
-+		return IRQ_NONE;
-+
-+	if (state)
-+		asus_tf_dock_activate(priv);
-+	else
-+		asus_tf_dock_deactivate(priv);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static void wrap_fwnode_handle_put(void *fwnode)
-+{
-+	fwnode_handle_put(fwnode);
-+}
-+
-+static void wrap_i2c_put_adapter(void *adapter)
-+{
-+	i2c_put_adapter(adapter);
-+}
-+
-+static void wrap_asus_tf_dock_deactivate(void *priv)
-+{
-+	asus_tf_dock_deactivate(priv);
-+}
-+
-+static int asus_tf_dock_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct device_node *parent_np;
-+	struct i2c_adapter *parent;
-+	struct asus_tf_dock_priv *priv;
-+	bool is_i2c, is_smbus;
-+	int irq, err;
-+
-+	priv = devm_kzalloc_obj(dev, struct asus_tf_dock_priv);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	platform_set_drvdata(pdev, priv);
-+	priv->dev = dev;
-+
-+	priv->i2c_fwnode = device_get_named_child_node(dev, "i2c");
-+	if (!priv->i2c_fwnode)
-+		return dev_err_probe(dev, -ENODEV, "Failed to parse i2c node\n");
-+
-+	err = devm_add_action_or_reset(dev, wrap_fwnode_handle_put, priv->i2c_fwnode);
-+	if (err)
-+		return err;
-+
-+	parent_np = of_parse_phandle(dev_of_node(dev), "i2c-parent", 0);
-+	if (!parent_np)
-+		return dev_err_probe(dev, -ENODEV, "Failed to parse i2c-parent\n");
-+
-+	parent = of_get_i2c_adapter_by_node(parent_np);
-+	of_node_put(parent_np);
-+	if (!parent)
-+		return dev_err_probe(dev, -ENODEV,
-+				     "Failed to get parent I2C adapter\n");
-+
-+	priv->parent = parent;
-+
-+	err = devm_add_action_or_reset(dev, wrap_i2c_put_adapter, parent);
-+	if (err)
-+		return err;
-+
-+	priv->gpio = devm_gpiod_get(dev, "detect", GPIOD_IN);
-+	if (IS_ERR(priv->gpio))
-+		return dev_err_probe(dev, PTR_ERR(priv->gpio),
-+				     "Failed to get detect GPIO\n");
-+
-+	is_i2c = parent->algo->master_xfer;
-+	is_smbus = parent->algo->smbus_xfer;
-+
-+	priv->adap.algo = asus_tf_dock_algo[is_i2c][is_smbus];
-+	if (!priv->adap.algo)
-+		return -EINVAL;
-+
-+	snprintf(priv->adap.name, sizeof(priv->adap.name),
-+		 "asus-transformer-dock (master i2c-%d)", i2c_adapter_id(parent));
-+	priv->adap.owner = THIS_MODULE;
-+	priv->adap.lock_ops = &asus_tf_dock_lock_ops;
-+	priv->adap.class = parent->class;
-+	priv->adap.retries = parent->retries;
-+	priv->adap.timeout = parent->timeout;
-+	priv->adap.quirks = parent->quirks;
-+	if (parent->bus_recovery_info)
-+		priv->adap.bus_recovery_info = &asus_tf_dock_recovery_info;
-+
-+	err = devm_add_action_or_reset(dev, wrap_asus_tf_dock_deactivate, priv);
-+	if (err)
-+		return err;
-+
-+	irq = gpiod_to_irq(priv->gpio);
-+	if (irq < 0)
-+		return dev_err_probe(dev, irq, "Failed to request IRQ\n");
-+
-+	err = devm_request_threaded_irq(dev, irq, NULL, asus_tf_dock_interrupt,
-+					IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING |
-+					IRQF_ONESHOT | IRQF_SHARED,
-+					"asus-transformer-dock", priv);
-+	if (err)
-+		return dev_err_probe(dev, err, "Failed to register IRQ %d\n", irq);
-+
-+	irq_wake_thread(irq, priv);
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id asus_tf_dock_of_match[] = {
-+	{ .compatible = "asus,transformer-dock" },
-+	{ },
-+};
-+MODULE_DEVICE_TABLE(of, asus_tf_dock_of_match);
-+
-+static struct platform_driver asus_tf_dock_driver = {
-+	.driver	= {
-+		.name = "asus-transformer-dock",
-+		.of_match_table = asus_tf_dock_of_match,
-+	},
-+	.probe = asus_tf_dock_probe,
-+};
-+module_platform_driver(asus_tf_dock_driver);
-+
-+MODULE_DESCRIPTION("ASUS Transformer's Dock for Tegra based devices");
-+MODULE_AUTHOR("Michał Mirosław <mirq-linux@rere.qmqm.pl>");
-+MODULE_LICENSE("GPL");
--- 
-2.53.0
+This commit adds a Device Tree binding schema for the Qualcomm eFuse
+Ethernet MAC address NVMEM layout and adds the qcom,nord-qfprom
+compatible to qcom,qfprom.yaml.
 
+> diff --git a/Documentation/devicetree/bindings/nvmem/layouts/qcom,efuse-e=
+th-mac.yaml b/Documentation/devicetree/bindings/nvmem/layouts/qcom,efuse-et=
+h-mac.yaml
+> new file mode 100644
+> index 0000000000000..545aeb1741ce5
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/nvmem/layouts/qcom,efuse-eth-mac.=
+yaml
+> @@ -0,0 +1,87 @@
+
+[ ... ]
+
+> +select: false
+
+[Severity: Medium]
+Should qcom,efuse-eth-mac.yaml also be added to the oneOf list in
+Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml?
+
+With select: false, this schema is never applied directly, and
+nvmem-layout.yaml validates nvmem-layout nodes against a closed oneOf
+list with unevaluatedProperties: false.  Without referencing it there,
+make dt_binding_check fails on the example below.
+
+[ ... ]
+
+> +patternProperties:
+> +  "^eth[0-9]+-mac@[0-9a-f]+$":
+
+[Severity: Medium]
+Can two Ethernet MAC cells that share a starting eFuse byte offset avoid
+a duplicate unit-address warning under this pattern?
+
+Because nvmem-layout uses #address-cells =3D <1> and this pattern allows
+only a single hex offset after @, sibling nodes starting at the same
+offset (such as eth0-mac@0 and eth1-mac@0 in the example) share the
+unit-address @0.
+
+dtc checks unit-addresses across enabled siblings regardless of the
+node-name prefix under -Wunique_unit_address_if_enabled, so
+make dt_binding_check rejects this.  A sub-qualifier like the one in
+fixed-layout.yaml (@[a-f0-9]+(,[0-7])?$) would disambiguate them.
+
+[ ... ]
+
+> +      reg:
+> +        maxItems: 1
+> +        description:
+> +          Physical span within the NVMEM device as <offset size>. The
+> +          driver uses byte-mask to determine the actual read length;
+> +          size is informational and conventionally set to the physical
+> +          span of the MAC bytes in the eFuse.
+
+[Severity: Medium]
+Should the reg size cell bound the bits set in byte-mask rather than
+being treated as informational?
+
+Allowing byte-mask to determine the read length independently of reg
+breaks standard reg semantics and lets a cell reference bytes past its
+declared [offset, offset + size) span.
+
+Also, this description and the byte-mask description below refer to
+Linux driver behavior ("The driver uses byte-mask...") and kernel
+symbols (hweight(byte-mask), ETH_ALEN), which writing-bindings.rst
+asks bindings to avoid.
+
+> +
+> +      byte-mask:
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +        description:
+> +          Bitmask where bit i means physical byte i in the eFuse span
+> +          contributes to the output MAC address. Valid bytes are compact=
+ed
+> +          in ascending bit-index order; output positions beyond
+> +          hweight(byte-mask) are zero-filled. The number of set bits must
+> +          not exceed ETH_ALEN (6). Absent when all 6 bytes are contiguou=
+s.
+
+[Severity: Medium]
+Should byte-mask carry the qcom, vendor prefix and a minimum: 1 schema
+constraint?
+
+Because byte-mask is a custom property defined only in this
+Qualcomm-specific binding, writing-bindings.rst requires a vendor prefix
+(qcom,byte-mask).  Omitting minimum: 1 also allows byte-mask =3D <0> to
+pass validation even though zero set bits conflicts with the absent
+property case (6 contiguous bytes).
+
+[ ... ]
+
+> +additionalProperties: false
+
+[Severity: Medium]
+Does restricting this layout exclusively to Ethernet MAC cells prevent
+other QFPROM cells from coexisting on the same NVMEM device?
+
+An NVMEM provider supports at most one nvmem-layout child node
+(of_nvmem_layout_get_container()), and direct child cells under QFPROM
+are deprecated by nvmem-deprecated-cells.yaml.
+
+With patternProperties limited to ^eth[0-9]+-mac@[0-9a-f]+$ and
+additionalProperties: false, no other QFPROM cells can live in the
+layout, forcing a synthetic 8-byte qcom,qfprom node as in the example.
+Supporting generic fixed cells alongside Ethernet MAC cells in one
+Qualcomm QFPROM layout would keep the full QFPROM block in one node.
+
+[ ... ]
+
+> +    efuse: efuse@360d4320 {
+> +        compatible =3D "qcom,nord-qfprom", "qcom,qfprom";
+> +        reg =3D <0x0 0x360d4320 0x0 0x8>;
+
+[Severity: Medium]
+Will this 4-cell reg property fail dt_binding_check without a 2-cell
+parent bus node?
+
+Top-level binding examples default to #address-cells =3D <1> and
+#size-cells =3D <1>, so this reg is parsed as two entries
+(<0x0 0x360d4320> and <0x0 0x8>).
+
+That triggers a unit_address_vs_reg mismatch against @360d4320 and
+violates qcom,qfprom.yaml, which only allows 1 or 4 reg entries.
+Wrapping the node in a soc node with 2 address and size cells (or using
+a 1-cell reg =3D <0x360d4320 0x8>) fixes this.
+
+[ ... ]
+
+> +            eth0_mac: eth0-mac@0 {
+> +                reg =3D <0x0 0x6>;
+> +            };
+> +
+> +            eth1_mac: eth1-mac@0 {
+> +                reg =3D <0x0 0x7>;
+> +                byte-mask =3D <0x5f>;
+> +            };
+
+[Severity: Low]
+This isn't a bug, but the efuse, eth0_mac, and eth1_mac labels are not
+referenced anywhere in the example, which violates writing-schema.rst
+and fails scripts/dtc/dt-check-style in strict mode.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-nvmem-byte=
+-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com?part=3D1
