@@ -1,57 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.251.158.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365804;
-	b=We9zI4WnqnioobgWaIN1R/wrHVpKodoAzt7dt+ojPCtNRwQLa2mPSRUQjcsGl2CKQvoZ
-	 0idpOAY4f++7llexuT8Hr0Kt/U0IJ8B6uiYmbJhkqgWvmkxG2ABGKfBUZERA1yWN5qYKr
-	 wkONDOxUAZgJwWzJ2FzdjbGCINT/7yz61W7YQ/BINx+NPk7IcWzODkXBrbqtqbR0rDG8D
-	 ZbT65Oue1FqYe9A6248Wp2swW//a2N0tOslIw+5zbAz0zHbs6MjaAloA8O6DyVq5EIQli
-	 HxzXqCe2dzX03kiOS1crRYSotJ3ReglfkRxQXHWxIk0rm58U2C7bKjjzAZ6udpgS5eg==
+	t=1796365938;
+	b=swb1yTMvd2r9rUm00hyljFrj0Kmv5cz5dEayxg21ca7Dkpm9W+mNbSd0k5akvYCAm7l6
+	 NFGAcxFT3wX+F7953dmyI5L95w8P3VZky3vqxOgx8W0ZLZ/vigh404nT8PCLDG4TnP/v3
+	 c/yLrdLyAfw1AkhlNAFV6QSl1fzaruVSzGdZk4tzVDT/uKk0ktvOdSbvBkRr5XfUDbWLZ
+	 3If4PHeM8Bmd4IgrkmHJp5oft74+Kafgo8z6UDl5crIV4ndCjBCxls/1ZgXfbvmszkced
+	 dfJli7/wd8y2HYRoeCXTUY2mXv02ot4WuVEf5ikmCcyjiRCglnX+R4r54FKCutvE/4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365804;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=KUHgQdNiiv33QLT+thjDbONt3EIVbeRPmNdiJ9OXII4=;
-	b=QkBydPSqm2qABIDmx8Gn4mnCLvaIevqcHFTVmrWzahsvYj8XG/YdvPER7yX7p/EU4AOG
-	 8LxCJ6TTKDe4jSQR62ls9fxhcr/FzAjtanHJtiyzJkrxyyYpXizxSitylEu4YWNuOX3x7
-	 RcKL5TYgmYpLLYFV48+bSExkXDeh2RX5BxHhky0bPiqdTTfVde9PBU6rAGU7t37BfMwPD
-	 gkPwu0OU8zcSDC8OuP11QRACxDXTzEQdAUpKoZMgYlNWhNQ4Zg5noStFCARUhAB9oY5mj
-	 fIv6hiBVDyK4WijGNiMY2PcjwSn5Uj96uz3uYDi2Lfuyxy2//jk7OAERCVYDGODHTOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365938;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=6Bs9CxZVghvSD4aB86l/wdOXLg3WZNnV9usz4W106+Q=;
+	b=v4h6vjOUGGPgQWEJ6Ke3Uf5j6qaq9mvaQDPkGHRIxWYSpilnvYGT+on5Une6Rq07IbVC
+	 XeCLoDb4xR3PS4XwGnOgjETgJwxRVSv+qVprPD6/qJbD7lEPRnI9kMVYVcY6DG2bGNlhi
+	 kx0VGQ9lfl+RymANV95+Kx3RagTzYliphzOIetov4KkncGU+ZItoX/lU0Yq/zqoAJeS6H
+	 kSl12pQ6xr++ob6d+YZbdIWJkION1OzqINSk/gRWn0hcy0Z9R7I3aXcwA0u/bc1436p9K
+	 xXvYNKQwwiSuGo6MsgNobiKNpGimbjnGZ7jKioVl8KOVo8EetAz5CiZt7jh+P4bddBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMX98mLS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LLSaBrX+;
+	arc=none smtp.remote-ip=47.251.158.158
+Received: from mail-m158158.netease.com (mail-m158158.netease.com [47.251.158.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30C2B606A32D
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:30:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B880606A32C
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:32:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B880606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMX98mLS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A749F1F000C2;
-	Fri,  4 Dec 2026 06:30:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796365803;
-	bh=KUHgQdNiiv33QLT+thjDbONt3EIVbeRPmNdiJ9OXII4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gMX98mLSyo+4gae7eCiQBnO+euD83/xJ+NVBVUyK3O/bAOb3vUhqLpkL4vx8GQ7NZ
-	 VarCPwGRzCc8YKl9ZpTMUTWK8Jb+q3esrHW2H/E1sFspYE8goC/FNXnNyD0skbN1Py
-	 27ff6jQRCOoei5ZjB7VdhKk3aQJLktnpnJZsuQWrelQ3JDtu/EoPwMurqKdvOKhXm1
-	 yfjZmpNFjPRxEBi+/sIioc9HVGU/XPz69XMPP4tdyvQKYb/SPUzaWVKEvItsKm09vA
-	 gN9GtXj6H3hvXk4Mg+htXkf0W8JGixrcCQ1oEo3L2l/e+vfRB+JBff9sv3UrUHOJ0k
-	 /aea+jHsEzeKg==
-Message-ID: <sashiko-outbox-249228@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 4/5] arm64: defconfig: enable
- NVMEM_LAYOUT_QCOM_ETH_MAC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-nvmem-byte-mask-for-split-macaddr-v5-4-13c12a99383f@oss.qualcomm.com>
-References: <20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com>
- <20261204-nvmem-byte-mask-for-split-macaddr-v5-4-13c12a99383f@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:30:03 +0000
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LLSaBrX+
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 5715b1bd8;
+	Fri, 4 Dec 2026 14:32:04 +0800 (GMT+08:00)
+Message-ID: <e725f663-43ab-4011-8635-f59eb016d148@rock-chips.com>
+Date: Fri, 4 Dec 2026 14:32:03 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,56 +47,102 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 1/3] iommu/rockchip: Report the reserved regions from
+ the devicetree
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Sandy Huang <hjc@rock-chips.com>,
+ Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+References: <cover.1796334467.git.pavone.lawyer@gmail.com>
+ <172d332977751cca112c89e91aaff8f3ab71c1a0.1796334467.git.pavone.lawyer@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <172d332977751cca112c89e91aaff8f3ab71c1a0.1796334467.git.pavone.lawyer@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa23fc0b66003a7kunma6e2a3bbfdf9f
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGU1IVh4aTkgaGEoeTkJMGVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=LLSaBrX+RB2ftKVquQ7a0MFpGJFKOEE376iEx2TgpvcK6m0LtqlTKwOkgJQCvKP06CsW3KMGhh4qc14pGvUoqxOUwiM1RI2Fv2QR9Lv8FQmLYvlEsXUJggA3FLTU+WSmIm+h++BUYehr2SWDvN6xLMlCvXHrubb20Ehz02+Q2ps=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=6Bs9CxZVghvSD4aB86l/wdOXLg3WZNnV9usz4W106+Q=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] arm64: defconfig: enable NVMEM_LAYOUT_QCOM_ETH_MAC as module
-  instead of y
-- [Low] arm64: defconfig: NVMEM_LAYOUT_QCOM_ETH_MAC out of savedefconfig
-  order
---
+Hi,
 
-commit 95a7c71fcd811c52dbc5f369086db485010b7e63
-Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+On 12/4/2026 2:24 PM, Francesco Saverio Pavone wrote:
+> The driver has no .get_resv_regions callback, so a reserved-memory node
+> that lists a device in "iommu-addresses" is ignored: the region is
+> neither kept out of the IOVA allocator nor mapped 1:1 in the default
+> domain.
+> 
+> This matters for the VOP when the bootloader leaves a window scanning
+> out of its own framebuffer. On RK3588 the default DMA domain is
+> installed on the VOP MMU as soon as the MMU is resumed, with an empty
+> page table, and the running scanout faults. On a ROCK 5B+ started from
+> EDK2 this shows as
+> 
+>   rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00001d
+>   rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00030b
+> 
+> Use of_iommu_get_resv_regions() as the callback, so that the core maps
+> such a region before the MMU is enabled: the probe does not touch the
+> hardware, and the page table is first loaded from the runtime resume.
+> 
+> The driver is devicetree only, and calling the OF helper directly,
+> instead of going through iommu_dma_get_resv_regions(), lets a consumer
+> read the regions on 32-bit ARM too, where IOMMU_DMA is not available.
+> The default domain is not a DMA domain there, so the core maps nothing
+> and this patch alone changes nothing on 32-bit ARM.
+> 
+> The IOVA space of the driver is 32 bits wide, so a region above 4 GiB
+> cannot be mapped 1:1. Nothing checks for that here.
 
-arm64: defconfig: enable NVMEM_LAYOUT_QCOM_ETH_MAC
+Please consider condensing your commit message. 
 
-This commit enables CONFIG_NVMEM_LAYOUT_QCOM_ETH_MAC as built-in in the
-arm64 defconfig.
+It only adds the get_resv_regions functionality. There is no need
+to describe it at such length.
 
-> diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-> index 7b4985b29b21c..f7355450f22e8 100644
-> --- a/arch/arm64/configs/defconfig
-> +++ b/arch/arm64/configs/defconfig
-> @@ -1728,6 +1728,7 @@ CONFIG_NVMEM_IMX_OCOTP=3Dy
->  CONFIG_NVMEM_IMX_OCOTP_ELE=3Dm
->  CONFIG_NVMEM_IMX_OCOTP_SCU=3Dy
->  CONFIG_NVMEM_LAYERSCAPE_SFP=3Dm
-> +CONFIG_NVMEM_LAYOUT_QCOM_ETH_MAC=3Dy
->  CONFIG_NVMEM_MESON_EFUSE=3Dm
->  CONFIG_NVMEM_MTK_EFUSE=3Dy
->  CONFIG_NVMEM_QCOM_QFPROM=3Dy
+> Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+> ---
+>  drivers/iommu/rockchip-iommu.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
+> index 1fa3110b142ad..757532a86975c 100644
+> --- a/drivers/iommu/rockchip-iommu.c
+> +++ b/drivers/iommu/rockchip-iommu.c
+> @@ -20,6 +20,7 @@
+>  #include <linux/mm.h>
+>  #include <linux/init.h>
+>  #include <linux/of.h>
+> +#include <linux/of_iommu.h>
+>  #include <linux/of_platform.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/pm_runtime.h>
+> @@ -1204,6 +1205,7 @@ static const struct iommu_ops rk_iommu_ops = {
+>  	.probe_device = rk_iommu_probe_device,
+>  	.release_device = rk_iommu_release_device,
+>  	.device_group = generic_single_device_group,
+> +	.get_resv_regions = of_iommu_get_resv_regions,
+>  	.of_xlate = rk_iommu_of_xlate,
+>  	.default_domain_ops = &(const struct iommu_domain_ops) {
+>  		.attach_dev	= rk_iommu_attach_device,
 
-[Severity: Low]
-Should CONFIG_NVMEM_LAYOUT_QCOM_ETH_MAC be enabled as a module (=3Dm) inste=
-ad
-of built-in (=3Dy)?
-
-The driver is tristate, its Qualcomm Ethernet consumers (CONFIG_QCOM_EMAC=
-=3Dm
-and CONFIG_STMMAC_ETH=3Dm) and CONFIG_NVMEM_LAYOUT_SL28_VPD=3Dm are modules=
-, and
-the NVMEM core supports modular layouts via autoloading and probe deferral.
-Building it in unnecessarily increases the arm64 kernel image size.
-
-[Severity: Low]
-Is CONFIG_NVMEM_LAYOUT_QCOM_ETH_MAC in savedefconfig order here?
-
-drivers/nvmem/Kconfig sources drivers/nvmem/layouts/Kconfig before the NVMEM
-device drivers, so make ARCH=3Darm64 savedefconfig will move this entry
-directly after CONFIG_NVMEM_LAYOUT_SL28_VPD=3Dm (before
-CONFIG_NVMEM_APPLE_EFUSES=3Dm), causing churn on future defconfig updates.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-nvmem-byte=
--mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com?part=3D4
+-- 
+Best, 
+Chaoyi
