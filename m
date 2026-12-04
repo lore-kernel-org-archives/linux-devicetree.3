@@ -1,60 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427415;
-	b=lAsp89RBuHORpGNeFODX7h3XLgdin8AHLExLn6gxjYpXTOPgfKVYJAPYSEGW1FcCRAt3
-	 cicDiT2t5ty4EytmDiEPLv8t7yuZnihHP566kwnTwIeieLtvXYX18e/syB7cLoBqF3HAH
-	 T2e6mf/kXgcL54+DvDNxHw+XNZnz3NGPy5gm0wOlQjC9/YHs/TJj5LfLii/72yL0xzgSS
-	 ttN3hWxveam2buX8Wt6bFJqoWxRIVwPheAD/8g0OTs+8X0I4QnmTRR2TtxIhU4Ip/N5Vi
-	 c/C8K8tl5MvkLCB84THj0phoCE6pUFk1ijxxcw0E/27q5Aq3wT6jzHZS8ftzUQqFa3A==
+	t=1796427421;
+	b=D7N53R1sYHM0mZ7UKwxKl3oExDQUPF563MRa4YtxbjDfNW826hKwLJM467YXJfl5lPTc
+	 KCh+i7hunmGUW1M4d7HN5lYhpzc8GM1/MVaz4b6ejgrfdg5DMfPikZzsct2JZy1Y92r/E
+	 Qb5gDZmXjIOsfQ2s14W72Yb9bB3tvXlTShxfhn3wgMeHEuZ5SPwCu3RXMRubtpGLCv7wA
+	 jMZuNVdVcfmI7nUNnCF8k8mFQ98JCjWiZKUE1gI8mfEFzB7ymFcNHBSV7OzxhQO30P2K0
+	 vYH08V16VaL1AMCUo/CB7gzMG700xdgreHSpF1TvpCXE12kFVR/mV1cfapzwGlVDshw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427421;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=6B7gQZzDLdtzdJ9PML082lmZkYCUYnlRRabdnUq2lBU=;
-	b=5WkYIirKSXEuYNZtdT98WyBZkM4h+TCVZArfRpavZ4rzlEaplNkr5QiGZr8uh6TNdmMx
-	 5wBKF8bpU2O8Pnb88dRfym22fPsHSOxo7MePZMJ3i7A5SrnVsGPI8wsUeFcVQs9hkmAFQ
-	 3sS0ZzbMiKzHr6FB8U8kNY6HE59iZXQLELutSG5lFxV5t1H1XwzMV0BoXp+DSVgFfYPaG
-	 V9EfHt6tvl/UlFJA68SNk12uhpjEbqjNJ8l639kq8Gcs4SYDbpxkO57aJ317POHy4BEDb
-	 WX5k90WNWqBJSrTzcyJHT9IBMgGCcnabtzIHJggxLjecSvHSeh6CvViRY0JrvwNMeKA==
+	bh=mvNQxuGNH/s04+g6EaAfZ0IGFwrCDK6Q4arBqtcf59Y=;
+	b=aRkX/sTM1Y7ximBdEzjnmraob54VgQxsK5XGbY3EMVhkWEKF6NBG3hDRUshl269Wzz2h
+	 5UlEw9rs3wsHOKraUpAgCAVUfTkeUuLODrtX9ySDZ4T35pYVeYfrDmRIJSz3SxnYQGPE4
+	 0e7G1qg5zlT24k5l8j0pUT/ArluJ6tK5wmveffCO7TVZNQMLy+8DxX6PSja1EKq6fLtDE
+	 92sV4Bb7EtlvkB5EZCup7xJfnI53gUPnSSzpRlQuhoDyeCrQHPr8FREyyUL3yzywoxDPp
+	 ursCOkBGLLPmIC/7WJdHRW7sODbgD3oH2YKGYJUJHrawbb7yzIS/XAq2gHtav+4knOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuBzgGrW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lxjE5/P1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B136560A5BC2;
-	Fri,  4 Dec 2026 23:36:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C803B606A333;
+	Fri,  4 Dec 2026 23:37:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuBzgGrW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DDAD1F00A06;
-	Fri,  4 Dec 2026 23:36:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxjE5/P1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC4A71F00A1E;
+	Fri,  4 Dec 2026 23:36:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427415;
-	bh=6B7gQZzDLdtzdJ9PML082lmZkYCUYnlRRabdnUq2lBU=;
+	s=k20260515; t=1796427421;
+	bh=mvNQxuGNH/s04+g6EaAfZ0IGFwrCDK6Q4arBqtcf59Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KuBzgGrWCH3QPtN/LSzNPH02ikH8+zlpraaMVKvM3fuWRtNyhTJpbDnWhSuRIYOuT
-	 bHtie5gWtkoKgqy0wR/YGndYpyqr1jAR5rSmFaCKaDi1EWEEnE0NMpyZ05igQ2y7tV
-	 g9LYlUUc4BYwOlAQBA9d4CV86MGaQCs3kLpYt2wXeDuQ4SCl6MhLbOG1P1/dRNtW/A
-	 TWg3oTHF+YZ2UhkVIp9HVHsNJ3e/lcbhTB2ryp6C66sCUsD+x9cRvXh54WTfowgqEe
-	 g/jTvBsdY0cvW6c/yfIXrXQvgBymlyAGIp67RmdNy8+Q20FtGmEv+ZPPo4Rh/7tmtf
-	 +RLpO1mJLmAWg==
+	b=lxjE5/P18wETJ2jTZ+BrueZdgp4VEqL08CO3jBbAwAoL+CGhGWZNhmOw1KTQbTH9/
+	 ptqMXKopTxFDW0MhNKqiz58RHWLwbD6+7hCMnhbY8HVin6axh6wiNsCGnehPEcagW2
+	 d+S+UJ+dxe0kkpzIhmrPpVsxvGn9I+5a3uhZZWkhm8XNkrlj4JeiUlzakb5+Ij0bBj
+	 nItZxXLcWgXNRzr3VP3wVQzvVQ4V4zJPH4PXIflZ7PdehuFPMeUNEGbg0qNQTR0Uf+
+	 WdXtjaTQkdb5mP4SsQp5TFzvlujCD6AvOpaWkghUrQTL6Ust8hq4x8O9dEgjWuXbuI
+	 U2lVeghcJJwRw==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 0/4] arm64: dts: qcom: add reset to SDHC on IPQ SoCs
-Date: Fri,  4 Dec 2026 17:36:13 -0600
-Message-ID: <179642739340.1649732.11713729798145800419.b4-ty@b4>
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Ilia Lin <ilia.lin@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] soc: qcom: socinfo: Drop DT bindings with IDs
+Date: Fri,  4 Dec 2026 17:36:19 -0600
+Message-ID: <179642739310.1649732.16200048724164511077.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203-ipq_sdhc_reset-v1-0-eaf221188ac8@oss.qualcomm.com>
-References: <20261203-ipq_sdhc_reset-v1-0-eaf221188ac8@oss.qualcomm.com>
+In-Reply-To: <20261123-qcom-socinfo-id-dt-bindings-v2-0-4504c1ce869a@oss.qualcomm.com>
+References: <20261123-qcom-socinfo-id-dt-bindings-v2-0-4504c1ce869a@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,22 +77,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 03 Dec 2026 12:07:17 +0530, Kathiravan Thirumoorthy wrote:
-> Add the GCC SDCC block reset to the SDHCI controller node on IPQ5332,
-> IPQ5424, IPQ5210 and IPQ9650, so the controller can be reset to avoid
-> timeout issues caused by the configuration left behind by the
-> bootloader.
+On Mon, 23 Nov 2026 23:12:09 +0100, Krzysztof Kozlowski wrote:
+> Changes in v2:
+> - Fix order of QCOM_ID_IPQ5404 and QCOM_ID_QCS9100
+> - Keep QCOM_ID_QRB5165 and QCOM_ID_SM7225, as these are the last ones
+>   allowed to use that DT ABI
+> - Commit msg fixups
+> - Link to v1: https://patch.msgid.link/20261122-qcom-socinfo-id-dt-bindings-v1-0-eeee0ffa25da@oss.qualcomm.com
+> 
+> [...]
 
 Applied, thanks!
 
-[1/4] arm64: dts: qcom: ipq5332: add reset to SDHC
-      commit: cb07c67e6c2521fe1098448c1a2266066d622382
-[2/4] arm64: dts: qcom: ipq5424: add reset to SDHC
-      commit: 9792d8b8f6e7c835c72effccfe34fab952d96500
-[3/4] arm64: dts: qcom: ipq5210: add reset to SDHC
-      commit: b23791e20249b89819de0e1051b251458f34fcfc
-[4/4] arm64: dts: qcom: ipq9650: add reset to SDHC
-      commit: 03542fd0ea2bba44800652b1a4fed9f1bb3616c0
+[1/2] soc: qcom: socinfo: Copy new SoC IDs from bindings
+      commit: d7875a9f4dbbfc4a37e612ac51c7f9ac5907b10d
+[2/2] dt-bindings: qcom: qcom,ids: Remove unneeded ID constants
+      commit: 8186173ce76b80dc4f5de1a90993bf08a846b853
 
 Best regards,
 -- 
