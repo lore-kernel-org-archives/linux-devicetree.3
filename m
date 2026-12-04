@@ -1,100 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796383477;
-	b=io9APQAuzL5AxijthltbASJnRdnaIn8zALRkVoQlhomYVXu1sAaVO5bwNMIOj9CKq3TI
-	 tzjFgMEvw7rzKdXS0cs+8kJD4bxZfVIENRBdDOZthz1dWMRf+QK5EQ3QXVwBrgH28L8X5
-	 ZG+LKotIl66SYwCwHl+gc81DLGlkrNzIkD2ExhrOamvDvxwu7yhYNAmC2k7aQO3GcY3V6
-	 YTH+fF0Ojmtx4hE2nHp6sPegKeBcENzT7yy/vTUgC/+kZDyRj/6Abfn4X6cTbLdxfjMEK
-	 83JIt4D+F2hW/bi4L30jho/LZTRfIJfrskCxkYUEmr4eplTxjFD0MVMzxhOKjzXu1+g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383477;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mwS3thYGKssgL5we9uBO2sKZxyY0spYH+o44N6bpItU=;
-	b=SCz5jM8ABd5gvx3U16QpmxjpL7YX9r+11ep/1Id5P+MHlm/PkTBiVeoDXLwcAR7120Kb
-	 Fv4OUIimNJF0X6j3LsmzTWCMrA1v3Atkb+vefsj3fYUwFgK7g03FKYH4yzDpum1emgyhl
-	 4a+XokapMAkTnp+yQHQLVHJcJiZ6yksSzf0YTrSABjuoSPOT+xLLZ9VW7WpsGhekwtfzx
-	 HzBwdik29Gpcgt1WSpL2l5xXYy/vOS3ldghdtuxPPkpkCvHhWjBpj0/99UGBt06kH7INW
-	 O4FlmRTLZn58bsAo9uzJLdPSg6qFShisM22whmrCZfn6ZtDz51+xLn5WfjuL8c0v8Cg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=RfXM7xzK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796383885;
+	b=h6EPO43LOVhCOKAOvgSJwKF55mWiSvQAFbuCElq/EUxVU+PngaLwc5+44nSG8su8XxBi
+	 JqiHPMCr4R1LxZGuHrmeAhj1HzEn7PufxnFFUKQt/nd1rPZnhJp/bf4YtdPhO8onwk5wa
+	 sjciGtSPo4LNX0BY01//nX21UunU98x9W3sF6Yz5k788sreszGHkznTsajk7edjGaVFzw
+	 Kwx13sagSLhCAIlxn3ImzKNeqEbZxtzOu9nma2JZrAjqaN09M1UITzWUhuFEOuiQEnBKx
+	 AQjY3Ok2vlxyQL29td2UNdL+Urt1XwN8jvI/EvF79M2oqyARaw7KWbwdZ2zsDsvl1KA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383885;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Dm/dlI4uguzAahSyJGOn/hdK1uonqge9/mI1TSqptx8=;
+	b=raDO+yCbtUM3TwJsGjcpzexTY6BhxBhliw2cc5+iSdUqDTuXgX/pJorz8RyBFNIuXbVl
+	 1r5OyaFJgkGGuVcvHN+VBpaI8xd1cOjg5E3sNYnRjDJOdJlZPKjcuEsELbY1HpqjMG3qN
+	 IZUpab/hZJIpyhmIU8wTNfgyDKXV8t9y5Lldl7DzOWZtmwySKawuyTOTT2i1ogq3HxeFz
+	 gVNzX16frR4ybBo1HUIk2IWDOs7hXg91JI2U/7gEkQzvOpyQtnDPXVic6zcxqlE/tUdDV
+	 +B2D4H4EZhF7M0hbTi05LDuOw5vPrXihsaFLdFj8iJ6Hh3k9iR9HndZdErNulsY+p7A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Hw3jd81N;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=beYutouC;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E669606A33C
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 11:24:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E669606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E651C606A32F
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 11:31:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E651C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=RfXM7xzK
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c516a574bffso143731966b.3
-        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 03:24:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796383475; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xxh1TLOS3zmVTy/3PndtIlsr+doyTQXBVNfduZ+/CSpmEUge1zqlAGqcnDSSAhzNRw
-         PqQ6BB1ShDbXr3xdQUpSVGI4qSSdezIiRJE7kMZb2TqFqU8T3TwrJjjhhB8aesRvplVa
-         X7GUi2N0J0NibwNqPbgHEcQn8w1tb6QEQUtYta+j2HZURdC3pze9eaAV9jjNm8r6rplo
-         oN8A9cNez7Qrl+wSgWAo5kUyNX3J3RJqYpam623/AiI0PGv00DvrYwsZm99AAnswM+jS
-         isZ1QTXuKlYaZsd27OLuG5eo+dwGMvq//wBWjFnELt8zZAQ8PNt3/+ttYJi5HwgFIlFs
-         nurA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=mwS3thYGKssgL5we9uBO2sKZxyY0spYH+o44N6bpItU=;
-        fh=brvO/pMx4y0DLVvADNHg4EkWLjcFtV3tiKAZTxgSZCM=;
-        b=pawTEoN2/Dn97uxLa3iVdg7MDbTS+da+oha9ZIWBJ3rDshDH0N+3qVzCe6p42F8Oyj
-         rKFVPzIdeIZ4BuGNNK4Gp5elFW8rne84Z+4s6p5mBLz6fuRh5SvM73v+SXPgXgXmPXCX
-         8oz/5dGjH5MyaYzPpcRGSr0hdG7kqCzvffM50IdB7hAgvAHr9sR9FLQtIdbpQYB8+PCT
-         vhHzsacd18nmSSV/Jyyke2yjEmQr2hX/eE3yWZpNQj/FKJYQxjTiV/FyxTXvcrXXxkZH
-         hqgQamHgN3B9c/lFpSP4ZL4OVU3KaeB3MfWH+UC6L1Vt8/Pqg8D0uJYC5aji07pWXwcB
-         lo+w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Hw3jd81N;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=beYutouC
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BI7821011407
+	for <devicetree@vger.kernel.org>; Fri, 4 Dec 2026 11:31:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=Dm/dlI4uguzAahSyJGOn/hdK1uonqge9/mI
+	1TSqptx8=; b=Hw3jd81NmHg/0+GZZCaAh3X3F22B4NUDHeaHNNyVODQaa2hS55/
+	Y1xW1OjX//o6dgGqrbkRsc47ma/ERJNFidFBuJb8n8flfF9j5iMXQNxTEUtVt+r/
+	swsq+geq6clMDCNp2M3kuylrbWxsnGopKCqZPLhPZUNr5wxtq0OTpzrofNo6CHk3
+	QZTgzHdcJ5meTQdj2Y6PZ5gL3ZPm3s49Ol38W+bId2ljclLtYisKG0C0j5YQNTo2
+	qTEb3SCpjKSbIUAI0y3PwgFNYelHECUNilnS4eleahrKNdJ/EIlB2Egyt+dnOUd7
+	ot9KKSo5/siSmNSHEXvllq3O0uBuf8qDC8w==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7r12sq-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 11:31:24 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9495c71055bso166983885a.2
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 03:31:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796383475; x=1796988275; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mwS3thYGKssgL5we9uBO2sKZxyY0spYH+o44N6bpItU=;
-        b=RfXM7xzKf7R2kS7MtXZ7r3XndxG/iGCbklMmmuQdeZy6DCk8f7z2Ze3fPo2rMJm1Ww
-         jEmxUS9aBNLKt2MA0sCj563On8jkGkYGoUAF+f8i7kRhtOsOrbAeakbEON8Uj1jtddWr
-         kVwJLdRs5okIHrQS07SB8e9v7EBfbLPrUel7vLu1tQELkyWmG+TK8bo5+zmUEInTLokA
-         ESTT2NCbfRhyFItQH7CX3rK89aIwToKdvLGpjW3oazxXZB/VyGdOprOW6vQcIIBRZpNT
-         Oea/XwR72rD6r067pYZLF35O3TnKVNvcNNQJR4Am5DgDk0jPYExnLSOtDwlfMB7ndCsA
-         mvzA==
+        d=oss.qualcomm.com; s=google; t=1796383883; x=1796988683; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Dm/dlI4uguzAahSyJGOn/hdK1uonqge9/mI1TSqptx8=;
+        b=beYutouCG1m5q8Bk7FkBRvKWsygxagOQlHfZegmzbEzX2qDPeS7Oav/iR/gMXJB79k
+         W7ttAzcIvlSPULsSqHzJpnCjHc0A1gktCJu2MRjDrG/IEAUcqi61g6kNMNvgSa3zw7VT
+         HDz56rmbTChnjXw+r8smhp/gL1Al6o8acBNW5Hv0ZfHuwvZdNuZaiNhVbHq9GV+rsBSe
+         JyxruBjSTkZsNj6YFnaYTGHKhxg/nYTHPz23eIHY399vog6+f9I/pitw3BHcdQ1BXHvg
+         1yupu22t9F3jvXt4g3CzltZJU3kAlG9D2wk/+htg85IGc0X0sZ6Zvjr4pEi9aZc7OrBB
+         5S5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383475; x=1796988275;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mwS3thYGKssgL5we9uBO2sKZxyY0spYH+o44N6bpItU=;
-        b=MNxfvzM38GGuv8BrMdIJDO21vv9ISQaMqYQMWhNRZWksTJnDLgQCxy+gDr5Doe8qJn
-         4LpTOvqtpb3d1tgUgIzdapu0tcLKsz5ItgFgZ07duCqUYdUKiHcJgtOIEXk061bKQ4tw
-         qL2jwOLBDwdGn2/J+MIXxc3E2IIdKn0Ju0zz3Ie6AKSO+JXjVY8EvUQUICffw83eAEmr
-         tkVvxGu6WflBf2tjh+2RO2IJI+Xg6D/gXrnWVI5hgV0cn0M0SBJolDF3xkPbyJpNoRkk
-         wlZg2La54CAZ4uYufz8LdLA6rHy5avxThJOHPORQfgLCHBvC2KQocibPh6oYwcj/5+2r
-         odEA==
-X-Forwarded-Encrypted: i=1; AL+hErFgpy/zeECcPhVxYP6cahaTBFbKb6W72Cf/OvsPOOOgRJQ1GD6DZLghH3aml7d7GZkfmHzJ18njDja7@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ISSX0R0I8I5lHzVwwtKfbaITLgb67Sh4W6PHy4RAk/ZacIISF
-	pruhMJvSQG06TTRhXtwyyKFs0wIACcONcZEGfacAg80GVyWlbMsgVzfqL+NTNr6dP2UF/TrWiCw
-	hNmfFU6aLWHW74SlrWDMfnoXIL8OVi11X6oodTQ6IpA==
-X-Gm-Gg: AZFdTZd90L3UJA2VqmZ6jz3yIf4ky1DTPjA5u6LkzlCLwj3BGDAiGepy2p5l71lUGXX
-	WcPGPPKiHzDK91dX8FVOJUxqH6xsjoM/UFcjaWN71MHyyMfDtr3hZy9TyLAXpJ8zY0P4dHXCNrg
-	DiDQSInAtLW8rqJOCGPb+ZF6O+F9B7S/iolw4t3z18QG/NgSp0f6HLN7wV2uKaDYUawiNFT2cpV
-	CXQThp/okPOFyMKgH1HWXHpfGRttigwwEEvLVPEMzhWf8MlZNcejls9vLCNT+cQqKOis5CeQ8gS
-	C8gpCQ2pQMlBCegiPnb2IBDdjZYijLbwxSxBRaxYgriPqnJlY7h/aqn5p2IH44EftqRSQrRcr9I
-	spkr4OlKeTBRi3AVyHNSCnxVzDIyX9YPPKUmUTeDFFqmPesT2QTb9xpl6S8d0EgVGHL34
-X-Received: by 2002:a17:907:a88e:b0:c46:8913:d89d with SMTP id
- a640c23a62f3a-c52621cb828mr104163466b.14.1796383474925; Fri, 04 Dec 2026
- 03:24:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796383883; x=1796988683;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Dm/dlI4uguzAahSyJGOn/hdK1uonqge9/mI1TSqptx8=;
+        b=L9g42JizuMoQrOt/LxL5GwpiPX0EXpeof4IQyYm2wJPOYGvGZet7COKBe1iFknW7U/
+         ZDRNHdnMeB2487tXLjJED4rk3debvTZWtB7aHRr4GEAjbgXpCThVE7WT3jsngbLCkMpC
+         am0uIE6zuMN8i0RwnenPB6ZoGE3HFmuJE5kpEA1/NnkEzatPsK5owCw63bC9X2KDXoPR
+         xhXjYvUZuwx+WE+QEfjNnN4EKIs4j7K59AteMncDazkx4+gdHR0KDR/NJnGVjHu5lnbz
+         0SxltgNEINSTfoSg31bJqnBExasab7HMJz3dt/7Co+HE949HdIomweHSQ2f2oIxqF/2Q
+         n8qw==
+X-Forwarded-Encrypted: i=1; AL+hErFTLqwZk6qrw8fGmO3yO/YM74kDf8iIHdN8HfvFrMmVfvKXRSUSsL7y/V2DrTPMX5clCWeEjF9EA2cz@vger.kernel.org
+X-Gm-Message-State: APuU4Z+UPe8WuYiAnh8HX0BCVN3c+9ffxMN7kNuDaMSg/LOI+r+a5MUi
+	nnvTba/QVziEiD/8tHTck+a1Acctz71FhAXINY/w9eyaSHRS1g6yh04v6zEF3/HShGAsOXlh7kH
+	kAci8DFTaRzQ8T7YSRriAfYliZBsfjE3WrToGlOd1QHOe2vM8h1HnPSvAG64syfxv
+X-Gm-Gg: AZFdTZdNayJuOd55YYlOEJhc39n7qDEJ+QHbfXZdUN59VayA9+DORUlXUo8+lDewyJR
+	OOWTh+71Ng/wfzwQjhLK25zBIDK4awvf5VzrwNY20DPwI5lt4goExnIYpoIgQeVR+Rc44ao3rjn
+	FaZ04EgNU7dD/yNR6BkwpSw9DLMNXvaWEV75ozNBegas4E5ZQNXX4IUIg8bf398kAwfFiWjomFI
+	iITER8R2CEEJJsrxukX9/ZFx13usqgDxrXs9XUBW0pa3atVHArIsRPf5toG6WQMp7mQRzvdpC9b
+	DwQYtdqk6gK5OjOXtLcPOXOMut/yOSxJhVkkgfLPl+ko56GRg40+UvAPtyHJ/u0sAl00PzezTGn
+	i3Ae31uEPKSCzt9FVLsrz7SinIdYknxPBiDFcdfNS2B95L17WFX35K1TVdBcoM/gf
+X-Received: by 2002:a05:620a:7118:b0:949:e399:dc04 with SMTP id af79cd13be357-94a8279ba32mr239065585a.27.1796383882896;
+        Fri, 04 Dec 2026 03:31:22 -0800 (PST)
+X-Received: by 2002:a05:620a:7118:b0:949:e399:dc04 with SMTP id af79cd13be357-94a8279ba32mr239059585a.27.1796383882321;
+        Fri, 04 Dec 2026 03:31:22 -0800 (PST)
+Received: from debian ([5.133.47.210])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737db151sm4562774f8f.34.2026.12.04.03.31.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 03:31:19 -0800 (PST)
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>,
+        Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Shuah Khan <skhan@linuxfoundation.org>, linux-sound@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        alsa-devel@alsa-project.org, linux-doc@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Subject: [PATCH v5 00/24] ASoC: qcom: AudioReach Active speaker protection for WSA88xx
+Date: Fri,  4 Dec 2026 11:30:36 +0000
+Message-ID: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,141 +129,196 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>
- <20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net> <20261204094552.62ffd53b@pumpkin>
-In-Reply-To: <20261204094552.62ffd53b@pumpkin>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Fri, 4 Dec 2026 15:24:24 +0400
-X-Gm-Features: Aa3M54rSU9mht6NKRyu_MMROgD-Wwj-sxm4Y2kYV8PS8KFg79gCP5D5996zIUtw
-Message-ID: <CAKTNdwEF6nYP5-TuzkMi2CP2eV5TXarZEnEW5SQ4Cc7u_p4ovQ@mail.gmail.com>
-Subject: Re: [PATCH v5 3/5] net: of_net: Derive MAC addresses from a unique
- device ID
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiko Stuebner <heiko@sntech.de>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
-	Russell King <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, 
-	Simon Horman <horms@kernel.org>, Ryan Leung <untilscour@protonmail.com>, 
-	Ricardo Pardini <ricardo@pardini.net>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX7hLAmQwU6vov
+ vtMMMpYiJ8G5VsVTXZBHdOL6AvMPCsqDHK2vSHv47TThF0moLouixNGV3/W2nuH/JhUzpuJ9sOi
+ MBlJg9kP77NTbCMgdD0IBqfW2g3Fz3U=
+X-Authority-Analysis: v=2.4 cv=bIaDs/+Z c=1 sm=1 tr=0 ts=6b12a48c cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=NEAV23lmAAAA:8
+ a=Q_n7VBErV7IiwWCwvmIA:9 a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-ORIG-GUID: ZiLYhFaT5ZYltY3eMM9NFTEIEuFgaMOC
+X-Proofpoint-GUID: ZiLYhFaT5ZYltY3eMM9NFTEIEuFgaMOC
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX4ogenW7tg262
+ ha+fviF61sejTb0NxLTw73JV+N0BTNzqGwWxtgx+bHt1ox2CceI29ridpWaXE7/EGSFHBSSgwNT
+ COtE7klEadTQzM7qxeF2FKxi1SX/7GCAurhkb67pZHJALaFOJ4vEsaKPeYooeaaHnbzmcPAFC8/
+ cOTEMVPKKejeNBFzSLNQVQNL8ypwDP7rEOcAS4BKmDdfnk8/wEJi9Mn/xHiYoWhbyQlcOYet/eS
+ NE2Z/TZv4DhiaCZ3vi5xDhgmDnbkLPhybwDbkZLDogTX0LVydqC/WSnFOeXsdBPCwBgm1Cm3iYd
+ R1RCQCqYK7uMNbfyesTiG8Repihf/YRfnHu0n8m5KBDc6Vxze6hM589lfoqErhhWCQGALn9D3J1
+ ICuzOSAOdk6qdq84+hVCC81ZlUnOX4n0c6iVIsH1o4ffg90QARqXs5i07IJEXm9MO2CwmfHCpza
+ Hj4J0CBeJITyBOcsaPQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 lowpriorityscore=0 adultscore=0 priorityscore=1501 bulkscore=0
+ impostorscore=0 malwarescore=0 clxscore=1015 spamscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040044
 
-Hi David,
+This series adds DSP Active speaker protection (SP) for WSA88xx speakers on
+Qualcomm AudioReach platforms. It was tested on the Lenovo ThinkPad T14s
+Gen 6 (2x WSA8845), T14s Gen 7 (2x WSA8845) and the Glymur CRD (4x WSA8845).
 
-On Fri, Dec 4, 2026 at 1:45=E2=80=AFPM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> On Wed, 25 Nov 2026 23:36:40 +0400
-> Alexey Charkov <alchark@flipper.net> wrote:
->
-> > Bootloaders on several platforms derive a stable MAC address from an
-> > identifier unique to the chip, such as a SoC serial number in OTP
-> > memory, so that boards without dedicated storage for an address still
-> > get a persistent one. They patch the result into the device tree they
-> > pass on, which leaves kernels started any other way, e.g. straight from
-> > the SPL in Falcon mode, with a random address changing on every boot.
-> >
-> > Derive the address in of_get_mac_address() instead, as the last resort
-> > after any stored one, from a "unique-id" NVMEM cell. Doing it here
-> > rather than in individual drivers lets any controller with a device tre=
-e
-> > node use it, including PCIe ones. Pick the derivation by the compatible
-> > of the referenced cell, as the algorithms differ between vendors, and
-> > index the addresses by the device's "ethernetN" alias, which is how the
-> > bootloaders assign them to interfaces.
-> >
-> > Start with Rockchip, whose bootloaders hash the CPU ID as a lowercase
-> > hex string with SHA-256 and XOR the index into the last octet. Follow
-> > U-Boot's rockchip_setup_macaddr() exactly, so that both yield the same
-> > addresses.
-> >
-> > Suggested-by: Andrew Lunn <andrew@lunn.ch>
-> > Signed-off-by: Alexey Charkov <alchark@flipper.net>
-> > ---
-> >  net/core/of_net.c | 105 ++++++++++++++++++++++++++++++++++++++++++++++=
-++++++--
-> >  1 file changed, 103 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/net/core/of_net.c b/net/core/of_net.c
-> > index 93ea425b9248..1f9858d2d444 100644
-> > --- a/net/core/of_net.c
-> > +++ b/net/core/of_net.c
-> > @@ -4,7 +4,9 @@
-> >   *
-> >   * Initially copied out of arch/powerpc/kernel/prom_parse.c
-> >   */
-> > +#include <crypto/sha2.h>
-> >  #include <linux/etherdevice.h>
-> > +#include <linux/hex.h>
-> >  #include <linux/kernel.h>
-> >  #include <linux/of_net.h>
-> >  #include <linux/of_platform.h>
-> > @@ -97,6 +99,99 @@ int of_get_mac_address_nvmem(struct device_node *np,=
- u8 *addr)
-> >  }
-> >  EXPORT_SYMBOL(of_get_mac_address_nvmem);
-> >
-> > +#define ROCKCHIP_CPUID_LEN   16
-> > +
-> > +/*
-> > + * Rockchip bootloaders hash the CPU ID as a lowercase hex string with=
- SHA-256
-> > + * and XOR the index into the last octet, see rockchip_setup_macaddr()=
- in
-> > + * U-Boot's arch/arm/mach-rockchip/board.c.
-> > + */
-> > +static int of_mac_from_rockchip_cpuid(const u8 *id, size_t len, int in=
-dex,
-> > +                                   u8 *addr)
-> > +{
-> > +     char hex[ROCKCHIP_CPUID_LEN * 2];
-> > +     u8 digest[SHA256_DIGEST_SIZE];
-> > +
-> > +     if (len !=3D ROCKCHIP_CPUID_LEN || index > U8_MAX)
-> > +             return -EINVAL;
-> > +
-> > +     bin2hex(hex, id, ROCKCHIP_CPUID_LEN);
-> > +     sha256(hex, sizeof(hex), digest);
->
-> If you are going to use sha256() (or pretty much and other hash
-> function for that matter) you might just as well hash the ascii string.
-> sha256() does seem a little excessive, jhash() would do even though it
-> only returns 32 bits.
->
-> > +
-> > +     memcpy(addr, digest, ETH_ALEN);
-> > +     addr[0] &=3D 0xfe;        /* clear the multicast bit */
-> > +     addr[0] |=3D 0x02;        /* set the locally administered bit */
-> > +     addr[5] ^=3D index;
->
-> That doesn't look that good to me.
-> Setting the 'locally administered' bit doesn't really help with uniquenes=
-s.
-> There certainly used to be plenty of physical ethernet cards that had
-> 'locally administered' MAC addresses burnt into their EEPROMs.
->
-> It would be better to use the same OUI (first 24 bits) that Linux uses
-> for 'random' MAC addresses - just with a random number that is fixed
-> for the specific hardware.
->
-> IIRC 'locally administered' addresses mostly exist for DecNet where the
-> MAC address was set by the local network administrator and was used to
-> allocate a 32bit value that identified the machine (cf an IP address).
+Speaker protection needs the amplifiers' V/I sense capture running
+whenever the speakers play. Rather than a separate capture link that
+userspace has to keep open, the VI codec DAIs sit on the WSA Playback BE
+link, using a new multi_direction codec-codec link flag that makes the core
+run .hw_params/.hw_free and stream events for codec DAIs of the other
+direction. The V/I data never reaches userspace: the capture codec DAIs
+power up their SoundWire capture ports and feed the DSP through a
+codec-to-codec control link in the topology (the SP_VI module). The
+per-direction SoundWire stream runtime needed to configure those capture
+ports is added by the qcom sdw patch.
 
-I'm following the existing derivation used by Rockchip algorithms
-already implemented in bootloaders both upstream [1] and downstream
-[2], so I'd rather not deviate from that logic to ensure we arrive at
-the same MAC addresses from the same CPUID.
+ - ASoC core: bump the default ch_map cap to 18 (the WSA Playback link
+   on glymur-crd has 18 codec DAIs), and add the multi_direction_codecs
+   link flag (documented).
+ - qcom sdw: per-direction stream runtimes on such links.
+ - wsa883x/wsa884x: VI sense capture DAI, die temperature as a thermal
+   zone.
+ - AudioReach: control links, VI calibration run with per-speaker
+   events, R0/T0 cache and restore in normal mode, static cfg blobs,
+   mixer controls for status/R0T0/live T0/calibration state, and a
+   "Speaker Protection Calibrate" trigger to arm a run.
+ - x1e80100: VI feedback on the WSA Playback link, speaker thermal zones.
+ - DT: VI feedback for glymur-crd, mahua-t14s (Gen 7) and x1e78100-t14s
+   (Gen 6).
 
-[1] https://elixir.bootlin.com/u-boot/v2026.10/source/arch/arm/mach-rockchi=
-p/board.c#L326-L364
-[2] https://github.com/rockchip-linux/u-boot/blob/1c535d65b8509f388d09e49fb=
-6961f49fda35a1d/board/rockchip/evb_rk3399/evb-rk3399.c#L77-L108
+A topology with the SP and SP_VI modules is needed to use it.
 
-Best regards,
-Alexey
+Changes in v5 (addresses sashiko-bot feedback on v4):
+ - rebased on sound for-next
+ - patch 06: wsa884x_vi_hw_params always calls sdw_stream_add_slave,
+   with num_ports=0 when VISENSE is not enabled, so the master always
+   gets a VI slave entry for the stream.
+ - patch 08: suppress the duplicate hwmon device from
+   thermal_tripless_zone_device_register() with a no_hwmon
+   thermal_zone_params, and gate wsa884x_get_temp() on hw_init under
+   sp_lock (dropping the redundant check in wsa884x_tz_get_temp).
+ - patch 13: tighten sp_operation_mode + watchdog ordering: watchdog
+   also disarms the VI result, finish cancels the delayed work before
+   writing the mode, and an exported audioreach_sp_shutdown() lets
+   q6apm's module unload path release the watchdog work.
+ - patch 14: snapshot sp_vi_r0t0_cfg into a local before
+   q6apm_send_cmd_sync() so the mutex is dropped across the DSP call;
+   pass sp_operation_mode through as an argument from the caller.
+ - patch 18: audioreach_get_sp_vi_t0() returns -EAGAIN if any registered
+   zone is unreadable, and the event handler only caches R0/T0 when the
+   whole run succeeded, so a cold-boot zone failure cannot land a bogus
+   T0.
+ - patch 19: event handler guards against zero-length payloads and
+   zeros last_state alongside r0_cali_q24 on first event; abort finishes
+   calibration first before taking the mutex, and the duplicate finish
+   call is removed.
+ - patch 21: x1e80100_snd_init() registers the speaker thermal zones
+   only after qcom_snd_wcd_jack_setup() succeeds.
+
+Changes in v4:
+ - patch 10: VI calibration event now scans every speaker, caches R0
+   per channel and records the terminal states so patches 13/18/19 can
+   expose status/R0T0 cleanly.
+ - patches 13, 18, 19: new controls and triggers for calibration state,
+   live T0 readback and arming a run.
+ - DT patches 22-24: carry Reviewed-by from Abel Vesa.
+ - Rebased onto next-20261201.
+
+Changes in v3:
+ - patch 01: replace the devm "always allocate default ch_maps" rework
+   with a simple bump of MAX_DEFAULT_CH_MAP_SIZE from 12 to 18, per
+   Morimoto-san's suggestion that the cap is just a placeholder and
+   should be grown when needed. 18 is the exact width needed by the
+   glymur-crd WSA Playback link.
+ - patch 02: expand commit message to explain that V/I feedback never
+   reaches userspace; the capture codec DAIs power up their SoundWire
+   ports and feed the DSP via a codec-to-codec control link, and the
+   per-direction SoundWire stream runtime is added by the next qcom sdw
+   patch (addressing Pierre-Louis' review).
+ - patch 08: drop const from wsa884x_tz_ops to match the
+   thermal_tripless_zone_device_register() signature on configs where
+   it is not const (kernel test robot).
+ - patch 18: use div_s64() for the Q6 temperature conversion so the
+   module builds on 32-bit arches without __divdi3 (kernel test robot).
+ - DT patches 22-24: pick up Abel Vesa's Reviewed-by.
+ - Rebased onto next-20261130; no other code changes.
+
+Tool use: an LLM coding assistant (Claude Code with Claude Opus) was
+used for some of the patches in this series, to debug the bring-up and
+to draft the code and commit messages.
+
+My wip trees (kernel, topology, ucm):
+
+https://github.com/Srinivas-Kandagatla/linux/tree/glymur
+https://github.com/Srinivas-Kandagatla/audioreach-topology/tree/glymur
+https://github.com/Srinivas-Kandagatla/alsa-ucm-conf/tree/glymur
+
+
+Ravi Hothi (11):
+  ASoC: dt-bindings: qcom,wsa8840: allow one sound DAI cell
+  ASoC: codecs: wsa884x: add VI sense capture DAI
+  ASoC: codecs: wsa883x: add VI sense capture DAI
+  ASoC: qcom: audioreach: run VI module in calibration mode with
+    per-speaker events
+  ASoC: qcom: q6apm-dai: add S32_LE format support
+  ASoC: qcom: audioreach: cache VI calibration results per speaker
+  ASoC: qcom: audioreach: add speaker protection calibration trigger
+    infrastructure
+  ASoC: qcom: audioreach: send cached R0/T0 to the VI module in normal
+    mode
+  ASoC: qcom: audioreach: send static cfg blobs to speaker protection
+    modules
+  ASoC: qcom: audioreach: add speaker protection mixer controls
+  arm64: dts: qcom: glymur-crd: add WSA speaker protection VI feedback
+
+Srinivas Kandagatla (13):
+  ASoC: soc-core: bump MAX_DEFAULT_CH_MAP_SIZE to 18
+  ASoC: soc-pcm: add multi_direction_codecs link flag
+  ASoC: soc-dai: export snd_soc_dai_stream_valid
+  ASoC: qcom: sdw: add per-direction stream runtimes for multi_direction
+    links
+  ASoC: codecs: wsa884x: register the die temperature as a thermal zone
+  ASoC: qcom: audioreach: add control link support to graphs
+  ASoC: qcom: audioreach: pin SPEAKER_PROTECTION_VI media format
+  ASoC: qcom: audioreach: add live speaker temperature (T0) readback
+  ASoC: qcom: audioreach: add speaker protection calibration state
+    control
+  ASoC: qcom: x1e80100: carry WSA VI feedback on the WSA Playback BE
+    link
+  ASoC: qcom: x1e80100: register WSA speaker thermal zones for speaker
+    protection
+  arm64: dts: qcom: mahua-t14s: add WSA speaker protection VI feedback
+  arm64: dts: qcom: x1e78100-t14s: add WSA speaker protection VI
+    feedback
+
+ .../bindings/sound/qcom,wsa8840.yaml          |   5 +-
+ Documentation/sound/soc/index.rst             |   1 +
+ .../sound/soc/multi-direction-codecs.rst      | 156 ++++
+ arch/arm64/boot/dts/qcom/glymur-crd.dtsi      |  20 +-
+ .../mahua-lenovo-thinkpad-t14s-gen7-lcd.dts   |  11 +-
+ .../qcom/x1e78100-lenovo-thinkpad-t14s.dtsi   |  10 +-
+ include/sound/soc-dapm.h                      |   2 +
+ include/sound/soc.h                           |   8 +
+ include/uapi/sound/snd_ar_tokens.h            |  13 +
+ sound/soc/codecs/wsa883x.c                    |  77 +-
+ sound/soc/codecs/wsa884x.c                    | 165 +++-
+ sound/soc/qcom/qdsp6/audioreach.c             | 819 +++++++++++++++++-
+ sound/soc/qcom/qdsp6/audioreach.h             | 106 +++
+ sound/soc/qcom/qdsp6/q6apm-dai.c              |  16 +-
+ sound/soc/qcom/qdsp6/q6apm.c                  |  42 +-
+ sound/soc/qcom/qdsp6/q6apm.h                  |   1 +
+ sound/soc/qcom/qdsp6/topology.c               | 313 +++++++
+ sound/soc/qcom/sdw.c                          | 237 +++--
+ sound/soc/qcom/x1e80100.c                     | 112 ++-
+ sound/soc/soc-core.c                          |  20 +-
+ sound/soc/soc-dai.c                           |   1 +
+ sound/soc/soc-dapm.c                          |  32 +
+ sound/soc/soc-pcm.c                           | 139 ++-
+ 23 files changed, 2163 insertions(+), 143 deletions(-)
+ create mode 100644 Documentation/sound/soc/multi-direction-codecs.rst
+
+
+base-commit: 92c8b08bb15f44e23aa616700a380293a3eb0c35
+-- 
+2.53.0
+
