@@ -1,60 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.19.12.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375829;
-	b=jdxEw1RCLg2VfcVJ2Vt/CSpFSse92j7Z1DaFFie1pLTRr/wXJpSiQDPIsGj1VYjAL7km
-	 +GXIhPLwejItjIp7OZ+ZcO0isCgsedM8Vxq9zUWkG9416XICWYImwwTzTbvwQyDoWiYu0
-	 FO1YYWsiolyPTzypoEeOahxCl11h57Xj1YnMfQ7kULUXgZbJIi4GqpmSmMnbqYKZAlg5H
-	 sdiAYSeYDrHCut1fvgLcyfZziKkb4eIcO2R7Wa/7+1SC6InhyUsoR+Uzbg3kvl2tKFTOI
-	 yEE8x09ymHA7F760nEW+j9J2xSJP3WCnsv9xU8FjQU/VQsDUPyBgVTggQd6hws6AtuA==
+	t=1796376080;
+	b=pV5075cXRkHtOLU9Iu5Oy35zUlkpnAP8LD6howB47w/Dz+NVqfGjR7i16qe0V/NtgMP9
+	 ZIHqPru2gezp6GAPtlxz2mBX/AgUb0ly2zIZqE6H8WwlcTuF9zdA4r4CyBMuFrDGWdcgt
+	 N18etITm3UFJc3hdKeMwWA2D/wv6K9Gb+uPm+7kGZoJgsZT8BSanU9sdSVf8Dovpi9Jtc
+	 6UW8gb8zC0AeFVuDrvlOQZaCauyFfzWIPT2CCKqcKnnrp2FKdhUkqD+dzIbsfJt4IY6mH
+	 TL4hqx7JJjut4yrkOzv+Slsh5WMGJE/Pjzd/D6QfCDMD6vISnzfh6Iy6JrTMn12CJ2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375829;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
-	bh=kqs+4rBOpDatyiU5874yi4nm+Bq9rHr3PlD+4R7XVSw=;
-	b=auhzMEhnGHlPDv/4oDo+GMJaaYr3xkD2zHAbwAcnpwyiRQtccC3hD9aymtmhzty9yKWZ
-	 4elSmdLgbvzfKClTasw07eS2m13vTuowTveDVAOxQUj5ddd1KgfVLNAPmqnHaCDQ5xuZd
-	 Rp+9H04JlrLzlk5DkGVYdA3mCGG6MEDJayMz43TKziJsHwSHHrKSevhekEtnDDvfclrRj
-	 nFJoYCLo5jcJ1NtpiIsFKAI1Tfe68pNBEOgJ0MF0ZAMw4os5W01PgL4FGDEEjOAiY9ZI3
-	 5V/Vo4jq9wUuigW6muFOJXBj5Oq3Pv1MarUFdWWGBeYkdzb6J2Gnwk4HkPrrKuJ4mLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376080;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1W+JD2HIJ6pQh3Hw/OLun3O/1KSqJTCuYRpjEBg2wSI=;
+	b=dLutABoWDSxje92kEkmvxYvl1dDFnnUiTnduEj7c1VzkEWLD819YvfATyYG0ye9MUp9h
+	 +aCKWvf06FsfUnUB45B8xsbGFECWzXU2e+QOXi0rc8Y8ntCPM6ABUZFBb888wJnuw9WfQ
+	 fjALFA+H/fO6x2iGcj6n6N64m8C0tU1kqlWrzNahpuYfVsm9VkRrqiows3dZOtQqUqAUl
+	 MUW889kU7HcqrEZJdgbtPVN9hsLckGdIFgegN2k4kOum17Lcj8Hc59Ot9ho4DJI/ZUq15
+	 rt3wX+cwZcAIA+b+xtOIaeO1Uglt2m/zs9eyBUa64ZiJ9juj9swX84GlNtgNoeT3Zjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=norik.com;
-	spf=pass smtp.mailfrom=norik.com;
-	dkim=pass header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=m2CsGlhB;
-	arc=none smtp.remote-ip=46.19.12.180
-Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=7M5miiEV;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C2A606A32C
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 09:17:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C2A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=norik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=norik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF691606A33A;
+	Fri,  4 Dec 2026 09:21:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF691606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=m2CsGlhB
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
-	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=kqs+4rBOpDatyiU5874yi4nm+Bq9rHr3PlD+4R7XVSw=; b=m2CsGlhB3J4aihLlXcVTd79rmI
-	lHI4pSYt94Z9tDmw1rVMX9KnCtB+Q+Jt4UpzE+yOMaHcYnFo+7mc2hb5+y2/qzcdNxzE41+A6YsjW
-	3VVtWQCXoXimwHMk1szk2vBoPWRpBRoa1nVvk0FaRSVeypKFeJXCqkdm3uEFd3fBrmaM6tim4yA0H
-	5NbDQyOIsw6QU9wMbLRxrtHYd9y9g9IV0b3JZwrLKfNiUn6dfBPoa7kLfUiqhVqtVtV4TRu0XH9IT
-	eX3ADDsYz9gtCX1+XsDmv4V2Dkx1GvTVgJQfD4nSyukQVPQM5ZUXa7fpJCNf8qhqkSnoUeoA/VXDW
-	BSavoBqg==;
-Received: from 77-38-14-103.dynamic.telemach.net ([77.38.14.103]:57968 helo=[192.168.1.16])
-	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(Exim 4.100.3)
-	(envelope-from <andrej.picej@norik.com>)
-	id 1xZPPe-0000000CTOP-09U2;
-	Fri, 04 Dec 2026 10:17:06 +0100
-Message-ID: <61f21ca3-e554-4ac9-b1c1-6fae783e79c0@norik.com>
-Date: Fri, 4 Dec 2026 10:17:05 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=7M5miiEV
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=1W+JD2HIJ6pQh3Hw/OLun3O/1KSqJTCuYRpjEBg2wSI=; t=1796376079; x=1797585679; 
+	b=7M5miiEVZhAR6oWOxjqDw9ebJfMqkm2vkCZHmUeFUgLh2lKUEDrtaG56Yh3+6vmyG0m7iLk8gSy
+	mtMfpVF77mOcNMYgQdrz4+T8lHSTUp1M4fZUjpj7BDRjIfOdNXq0Qckehojc2CGBgfJVh0+qAJ0nY
+	UupM6I9xm5jFpP3d9AjcMPDIWPM83pb61pwawpD/nnXUSJ4ZFZ7TDYY5ZEHBiZmgnxS96075dfl87
+	LEZSVWHv31Yj+TZximCMNNXq/Sghf60EwyXfmqhnigyDpy6EfXAAqpAY+9UteL24mGD3Lf0Olyxgc
+	/vzgtJ4AkJsPXuwand2dlnMCeCekbrBxH2Ag==;
+Date: Fri, 4 Dec 2026 10:20:52 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Alexandre TORGUE <alexandre.torgue@foss.st.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov
+ <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>, Laurent Pinchart
+ <Laurent.pinchart@ideasonboard.com>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, "Christoph Niedermaier"
+ <cniedermaier@dh-electronics.com>, Marek Vasut <marex@nabladev.com>, Maxime
+ Coquelin <mcoquelin.stm32@gmail.com>, "Tomi Valkeinen"
+ <tomi.valkeinen@ideasonboard.com>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <devicetree@vger.kernel.org>, <kernel@dh-electronics.com>,
+ <linux-stm32@st-md-mailman.stormreply.com>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-gpio@vger.kernel.org>
+Subject: Re: [PATCH v2 2/2] ARM: dts: st: stm32mp15xx-dhsom: fix bridge
+ reset polarity
+Message-ID: <20261204102052.4378de32@kemnade.info>
+In-Reply-To: <1633a685-9cb9-4278-8fd0-12ee7dd29226@foss.st.com>
+References: <20261125-tc3-reset-v2-0-32eefcaf1460@kemnade.info>
+	<20261125-tc3-reset-v2-2-32eefcaf1460@kemnade.info>
+	<1633a685-9cb9-4278-8fd0-12ee7dd29226@foss.st.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,92 +78,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered
- in suspend
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org,
- conor+dt@kernel.org, Frank.Li@kernel.org
-References: <20261203130049.2041041-1-andrej.picej@norik.com>
- <sashiko-outbox-247841@kernel.org>
-Content-Language: en-GB
-From: Andrej Picej <andrej.picej@norik.com>
-In-Reply-To: <sashiko-outbox-247841@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - cp2.siel.si
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - norik.com
-X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
-X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
 
+On Fri, 4 Dec 2026 09:15:42 +0100
+Alexandre TORGUE <alexandre.torgue@foss.st.com> wrote:
 
+> Hi Andreas
+> 
+> On 11/25/26 12:37, Andreas Kemnade wrote:
+> > Reset is active low. It is apparently set to active high to work around
+> > a driver bug but not to indicate an additional inverter in the signal
+> > path. Correcly describe the hardware.
+> > 
+> > Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+> > ---
+> >   arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi | 2 +-
+> >   1 file changed, 1 insertion(+), 1 deletion(-)
+> > 
+> > diff --git a/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi b/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi
+> > index 518c269a1dba1..6342a6e757c12 100644
+> > --- a/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi
+> > +++ b/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi
+> > @@ -35,7 +35,7 @@ &dsi {
+> >   	bridge@0 {
+> >   		compatible = "toshiba,tc358762";
+> >   		reg = <0>;
+> > -		reset-gpios = <&attiny 0 GPIO_ACTIVE_HIGH>;
+> > +		reset-gpios = <&attiny 0 GPIO_ACTIVE_LOW>;
+> >   		vddc-supply = <&attiny>;
+> >   		status = "okay";
+> >   
+> >   
+> 
+> What are the changes since v1 ? As Sashiko mentions, it looks like a fix.
+> 
+This patch is unchanged.
 
-On 3. 12. 26 14:18, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] arm64: dts: usdhc1 keep-power-in-suspend conflicts with
->    reg_nvcc_sd1 off
-> --
-> 
-> commit a1cd3759ba1984cab2e31a4a69fc9fbe91d3b37c
-> Author: Andrej Picej <andrej.picej@norik.com>
-> 
-> arm64: dts: imx8mm-phyboard-polis-rdk: Keep WLAN powered in suspend
-> 
-> This commit adds keep-power-in-suspend to the usdhc1 node so the WLAN card
-> is kept powered across suspend.
-> 
->> diff --git a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
->> index 6043e7d163069..e3e99485fae3e 100644
->> --- a/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
->> +++ b/arch/arm64/boot/dts/freescale/imx8mm-phyboard-polis-rdk.dts
->> @@ -304,6 +304,7 @@ &usdhc1 {
->>   	assigned-clocks = <&clk IMX8MM_CLK_USDHC1>;
->>   	assigned-clock-rates = <200000000>;
->>   	bus-width = <4>;
->> +	keep-power-in-suspend;
->>   	mmc-pwrseq = <&usdhc1_pwrseq>;
->>   	non-removable;
->>   	no-1-8-v;
-> 
-> [Severity: Medium]
-> Does keep-power-in-suspend on usdhc1 conflict with reg_nvcc_sd1 being turned
-> off during suspend-to-RAM?
-> 
-> imx8mm-phycore-som.dtsi configures reg_nvcc_sd1 (ldo1) with
-> regulator-off-in-suspend under regulator-state-mem, and this board file does
-> not override it.  During suspend-to-RAM, regulator_suspend() calls
-> pf8x00_suspend_disable() and powers down the NVCC_SD1 I/O rail.
-> 
-> Both the usdhc1 SDIO pins (pinctrl_usdhc1) and the usdhc1_pwrseq reset GPIO
-> (SD1_DATA5 in pinctrl_wlan) sit in the NVCC_SD1 bank.  Dropping NVCC_SD1
-> either resets the WLAN card, causing -110 on resume when reinitialization is
-> skipped, or leaves 3.3V SDIO pins driving unpowered SoC pads.
-> 
-> Should reg_nvcc_sd1 be overridden with regulator-on-in-suspend here, or
-> should usdhc1 set cap-power-off-card so brcmfmac powers the card off via
-> usdhc1_pwrseq instead?
-> 
+The issues Sashiko had with v1 went away by changes in Patch 1,
+Patch 1 causes the gpio framework to fixup broken hw descriptions
+so the bridge driver can use it correctly.
 
-LDO1 is indeed configured off in standby (STBY_EN cleared), but on the
-board NVCC_SD1 does not drop in suspend-to-RAM. Measured on a
-phyBOARD-Polis (PCB 1532.1, phyCORE 1518.3a) during a 90 s deep suspend:
+If Patch 2 is applied without patch 1, things will break. If there
+is another user of the hardware description with a correctly
+behaving driver, it will fix things.
 
-   NVCC_SD1               3.284 V running, 3.284 V suspended
-   WL_REG_ON (SD1_DATA5)  3.282 V running, 3.284 V suspended
+So Patch 2 should rather go into v7.6 or through the same branch as
+v1.
 
-The WLAN card keeps its state and Wi-Fi works after resume.
+Fixes tag would be:
+Fixes: 77a5fde00b9a8 ("ARM: dts: stm32: Add DT overlays for DH STM32MP13xx/STM32MP15xx DHSOM")
 
-As the card is kept powered, NVCC_SD1 has to stay on, so I will add the
-reg_nvcc_sd1 override with regulator-on-in-suspend in v2.
-cap-power-off-card would reload the firmware on every resume and rule
-out WoWLAN, so I'd keep keep-power-in-suspend.
+Arguments pro Fixes tag:
+- from a point of view of a hardware description provider, it is
+  an important fix
 
-BR,
-Andrej
+Contra Fixes:
+- does not fix a practical problem using the linux kernel.
+
+Regards,
+Andreas
