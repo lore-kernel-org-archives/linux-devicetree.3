@@ -1,65 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354610;
-	b=5iv7h45GbsGDw9i8pMeQDFTeJLfmFk2wrdUbaaN6/+l0QkjaWrj9OA/KsLoMoRNCg+2C
-	 GiXN5YxjnOtv6UsA2Nfb2meSPubefSfxLzzeKlDfEcBL+xLag5VlvLXGcyuym8im3YqfO
-	 gbKlsV/TuTVoyq6OGMiOv0lP0WuA3sQM27LT4fBfrQJCzms++3fJpQY8vdnhMQlHZKDuj
-	 gt38wFeSXpSpmGhJU6kjqhFRXr4V3vb9jYrBLFsxVrJzTzWAxqzG+58kMXx+bXVR1ZGs0
-	 HbPxrR/5+CskzpbdsDU/VIR5yDUOHf5eKWnT6Tvp8oDufgPwzAPrXF/OSQyDSJrjSEw==
+	t=1796354777;
+	b=Ez4rGHGYTFELwNBCwpCztkuc4f2tVQySP/BYLzxtoiXyH87MTxnYKaG1Vvcn0i3Q21Vr
+	 q8H1LggdMRFUXy2wwXpNXjLGhZXsZuXvbsgtHb9R54F//XrhwkhzapdKbowEa3iPbLJfY
+	 gzoB0GYfAAsTDIFtfzjhPVSoXDJRZQmgv97kFeoe3nfd89FCPAZ7VM4jk/wRruWLvG0Zl
+	 nWBh3bcecCcthVDZfp4B8gPix7GPJeoUTxK+O6ge9t2fnaaJbiY/eKtGgL7nGjmtIa13J
+	 4K8o42Bw6MURYmreLTBUtt6O65UYS4OynqsxsiaNA/SCAyqx3hcuzrRwdHD4Pwuu+Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354610;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WlrQTRjigag9JxaHPeA+NfObzFCX7BMQRIcbmrSKSQ8=;
-	b=A5owl8nF0B9opyXLs+2AglwG42vo4N1qvkq6HboRqO8k5nsGy3hVJt/B2E3VDkfBnSse
-	 iifouJCB03aXVyjxIZh8MMQUHuVBgHuKN4KCJipndEwdq79p4wAxCGWZ5iS8yGRmfPYWi
-	 U97c7XNNlw13O+NAUMEjEiXV0LS4KUp+QYM9N9CoKroW+gzArvzun4ESgrEnvy/FFVuye
-	 D/VMii9toewMC4Djye3SMq/LeT1d7mdCxeW3hUmQLoLgthnGRueA6nUvgCnbbWp6MOitg
-	 FJHyTJe4JMxjKo4vX5FhO3iG/nsVUANIJmy0r24TPQPg8GpgJm7iQ+WdwhfIp8NJ6zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354777;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=5N0G7SWjXSZHCDzpAKjae6wYqKLYCcZULG88YBxIhg8=;
+	b=KSTzfdjrds+Ijk427UKnX7q3Ztqd5D9EXd+gh4JJJuaW87Ecv4suWB3xI/CiwRMBDdnJ
+	 8Hyj8duWzWWycJwkhFmvcxfMlghAB9paOEr1cszadHuIvVcE26lr62hPSKd64ialL3phy
+	 fxorAd5C+tFQ9OjOiBlRa+JA/PcPX5QLJDeuoVPRnZiyTIJgwe6+oVwlsF1zS0htejlc9
+	 1i8p9wtriv0jF4v3IuNxRnHFQkFdvwJwhgmsL9+/WTLOWZKHp0Zb54r+42zjbVmEOEi5o
+	 LucVmJyqxSitQlNgu+dzM0dpnD5HpGR5fyrSZqIr5yWszIcZ+RAH3wvUreZXmaDkbCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DvL7FsGP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OInfVIFS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A1D606A322;
-	Fri,  4 Dec 2026 03:23:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 554D6606A322;
+	Fri,  4 Dec 2026 03:26:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DvL7FsGP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84A421F000C2;
-	Fri,  4 Dec 2026 03:23:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354610;
-	bh=WlrQTRjigag9JxaHPeA+NfObzFCX7BMQRIcbmrSKSQ8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DvL7FsGPUXMkK8UKmvKptcrLdNtDCP0c7QsekvmxYPcajxSLP22r4uRMNe6gx77Os
-	 xs3cDIXzByXHHdeXcGFuWrc+muZu6hBdKjBZOsi6bXhfZVUh4RWDzAW0iMQbobdWd2
-	 hI+kKC+TZrirVPdS6YwqUkaIJrDVolFDwkp/XKbU=
-Date: Thu, 3 Dec 2026 18:51:43 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Rob Herring <robh@kernel.org>
-Cc: Josua Mayer <josua@solid-run.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Benjamin Bara <benjamin.bara@skidata.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Jon Nettleton <jon@solid-run.com>,
-	Mikhail Anikin <mikhail.anikin@solid-run.com>,
-	Yazan Shhady <yazan.shhady@solid-run.com>,
-	linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v10 03/11] dt-bindings: usb: cypress,hx3: make peer-hub
- property optional
-Message-ID: <2026120339-capillary-undergrad-5959@gregkh>
-References: <20260928-rzg2-sr-boards-v10-0-91752ea39cbc@solid-run.com>
- <20260928-rzg2-sr-boards-v10-3-91752ea39cbc@solid-run.com>
- <20261102191628.GA834063-robh@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OInfVIFS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8EE31F000C2;
+	Fri,  4 Dec 2026 03:26:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796354777;
+	bh=5N0G7SWjXSZHCDzpAKjae6wYqKLYCcZULG88YBxIhg8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OInfVIFShbzA6szn4aD4FUmy72Kcz6Or409Hpv4Ah5AVxc1JtDnlnD0aBF1muD9gS
+	 6AiUaOBR/LAtJBdUpW8NHT3knR1fK+WMeLwyn22os78CrzlvcB+Wj+L/b+ueLSsq7G
+	 sb6hCTs1pjaRnrnpr9zZQndIKe6/nSUMJJZbTST+KXCm5lI8h/OXg+sFKU8XVI2He1
+	 wu1k7p6qlDhKi9HndcteOdorYLa29J6rDEtTAqoeQSAkxztxa/SXmGujTbtW1D2uCH
+	 8z5CB83JKZO4qCGI4qWDZ1g0Y37ij7v4IFLNNCVGhYcZYKT8hjVUAd5EC1YAxyGjal
+	 0eJlAmTyMfPwg==
+Message-ID: <sashiko-outbox-249041@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/5] arm64: tegra: Add node for the GB10B GPU on
+ Tegra264
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mikko Perttunen" <mperttunen@nvidia.com>
+Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-b4-t264-igpu-pci-v2-4-e36cd85f4778@nvidia.com>
+References: <20261204-b4-t264-igpu-pci-v2-0-e36cd85f4778@nvidia.com>
+ <20261204-b4-t264-igpu-pci-v2-4-e36cd85f4778@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 03:26:16 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,28 +60,51 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261102191628.GA834063-robh@kernel.org>
 
-On Mon, Nov 02, 2026 at 01:16:28PM -0600, Rob Herring wrote:
-> On Mon, Sep 28, 2026 at 07:33:54PM +0200, Josua Mayer wrote:
-> > Cypress HX3 Hubs are combined USB-2.0 and USB-3.0 devices, and should be
-> > described by one node per speed and linked by peer-hub property.
-> > 
-> > It is however possible to install this Hub to a USB-2.0-only host, in
-> > which case the USB-3.0 peer has no place in device-tree.
-> > 
-> > Remove peer-hub from required properties.
-> > 
-> > Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> > Signed-off-by: Josua Mayer <josua@solid-run.com>
-> > ---
-> >  Documentation/devicetree/bindings/usb/cypress,hx3.yaml | 1 -
-> >  1 file changed, 1 deletion(-)
-> 
-> Applied for 7.4-rc as the .dts change has already been applied, and 
-> Greg seems a bit behind.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: tegra264: missing DT schema for pci10de,2b00 GPU
+  node
+--
 
-thanks!
+commit bb7dfec38a138e5ea16ca6a0403e0a5c26bbf67e
+Author: Mikko Perttunen <mperttunen@nvidia.com>
+
+arm64: tegra: Add node for the GB10B GPU on Tegra264
+
+This commit adds a gpu@0 PCI device node for the GB10B GPU with its BPMP
+power domain to the Tegra264 device tree so the power domain can be enabled
+before PCI enumeration.
+
+> diff --git a/arch/arm64/boot/dts/nvidia/tegra264.dtsi b/arch/arm64/boot/d=
+ts/nvidia/tegra264.dtsi
+> index 5ab34cd09a3d0..4c8b320ecc403 100644
+> --- a/arch/arm64/boot/dts/nvidia/tegra264.dtsi
+> +++ b/arch/arm64/boot/dts/nvidia/tegra264.dtsi
+> @@ -3597,6 +3597,12 @@ pcie@0 {
+>  				#address-cells =3D <3>;
+>  				#size-cells =3D <2>;
+>  				ranges;
+> +
+> +				gpu@0 {
+> +					compatible =3D "pci10de,2b00";
+> +					reg =3D <0x00010000 0x0 0x0 0x0 0x0>;
+> +					power-domains =3D <&bpmp TEGRA264_POWER_DOMAIN_GPU>;
+> +				};
+
+[Severity: Low]
+Should there be a DT binding schema under Documentation/devicetree/bindings/
+for "pci10de,2b00"?
+
+Commit "PCI/pwrctrl: Add the Tegra264 iGPU to the generic match table" adds
+"pci10de,2b00" to slot_pwrctrl_of_match in drivers/pci/pwrctrl/generic.c,
+while this node pairs it with power-domains.  Without a schema, make
+dtbs_check and make dt_compatible_check fail on the undocumented compatible.
+
+For comparison, the other PCI endpoint in slot_pwrctrl_of_match
+("pci1912,0014") has a dedicated schema in
+Documentation/devicetree/bindings/usb/renesas,upd720201-pci.yaml.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-b4-t264-ig=
+pu-pci-v2-0-e36cd85f4778@nvidia.com?part=3D4
