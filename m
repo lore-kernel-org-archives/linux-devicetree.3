@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401211;
-	b=ZL5t8vU30R+DLHPbgkMoFxbdP2e1Qm4rrRNWsRrm8ri4G9jIoNYHFKelKXe0Yajt03ck
-	 rFWzxCReyJCLJdPZSVtlZxKREA8ZSB9ppQ5n7aeH7A8ELPpXBraC6fyQlnC3/kgn/fOcZ
-	 ZPz6ZEOYw1w09w3cFb2fzaQawasAOspOMJ2V8wIIBDIEvDwDk3DwD3rBPAiAPnG90P/ZT
-	 ojeNN6GWpbQAZlCakooWFVtB/ykUaSzN+IKP+ojjj4TEZ1XSh8CDcFY9fRyxbLGdhIbMU
-	 mnLQSJeBS4uGIcWDzhJGL34W3rEqG8P8PBOUvtzJ377xeFo0EDM2VDApySCE8OIe/PA==
+	t=1796401451;
+	b=nFzWZP+/UOmbpyNcgUNjr3rT5r40gk7+IHc/bAHCMuo19jGCr5fwWXB52fbzEs7dTwnZ
+	 WiHuS7lvrMo9q8ltzDZOMngpOGYI/sX0VxJ21bINLygIrvJaybUsZ8eUCcJr4ZyDnIo8J
+	 klRKQluskgPbANxX8x7Wwze+1CZK4D35K8iVfOvj+Av3qwDUNLNOIXG40F/+0gYGbcm/f
+	 8yNo0Se4Zn4UUEXqlQTVQ5Peza6HnhiOkSDW6KXOUdLVuaokRmrBN5iMwEMdVmSELXfr3
+	 r4N7NytK3BjjBVOp5Ao62y2w3rWAyy9ddJ0iMfoenMQB3+090e9JffcLgZAvGRJGyvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401451;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xQwxhEbNdvMS4W/9esKnI6OsknIij4tueM+3zAhUo8M=;
-	b=SdNGuTV5X7u2w3kAcs5OmqqlPKHjRnBUrzI0f1tIFGsIEHGmwzpqsCMiqIfDCtB2bApv
-	 uB4Fs8E4aaGqqwQgODPacIooGUiAPKQ+yENdjCH0w9+Gi/j7OxJNjXjGiI8nq24AAl9JC
-	 FOOXDKYGF2q+DmiSi1s2y99QBvSjFLinM2fyNXM9dzrkQh4O2VVFvL/NAlFLJJiolohuC
-	 8lpqij8GTGQazS36xZbWN8weCfmFfPUrod+M8+fNZvOrRz+rmXwNc6WBXdfNiFGXK3SyF
-	 j1R3X6ut62708FVBBf/udrRrAGPAMqYeSzR0Hx2uxjrKf65QSikhSPs4mMT3BWTKLKw==
+	bh=MT5tI1/f0BE43q0dppLdQj64W+EBMoenoUkM6/09P70=;
+	b=KjL6b1Z4YHwFZuXPnXourdwd+JJZMpwZoeoyjQZEYqcK3vUuBmKUxkqVPaKEQT4y5mks
+	 thE775Kao196s5Wh/UUJPmxTItngscVYgsi/O1UP1+kJBXc7mKNcJgI2BtLpymow1JJZU
+	 TpRBukBpuvDUc6ksrIiMtt6EmlAiLaqsDm/1vco9YRIU+AgB+52Azms83qGlMBxq2Cxyy
+	 LDiMadrwnTzJP/97++7CpIv1qXkPNlhw3RHrgG6HWWUsn1XWw3U4Lmj8Inx15D2gb4XxA
+	 GdMzmzEm50+JcabgutwLNS2Y119EnQgzQymh6YLMBNqpRNLzxa5LvoEZKIQHTQoCFXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xxkp8t10;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OslqIiTl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED78606A322;
-	Fri,  4 Dec 2026 16:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401EC606A322;
+	Fri,  4 Dec 2026 16:24:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xxkp8t10
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0C561F000C2;
-	Fri,  4 Dec 2026 16:20:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OslqIiTl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 894041F000C2;
+	Fri,  4 Dec 2026 16:24:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796401210;
-	bh=xQwxhEbNdvMS4W/9esKnI6OsknIij4tueM+3zAhUo8M=;
+	s=k20260515; t=1796401450;
+	bh=MT5tI1/f0BE43q0dppLdQj64W+EBMoenoUkM6/09P70=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Xxkp8t107CM0PBq8AwXSdft1344+Hm9eYnvt9Sp1zcD0kSATSa+wZ3XIQvDcoX7P2
-	 9AsYtcZZdbbGhO7QZ56OPF8D/oB4wonj61YMLVaMmBs2Kq0kDGjuwKFVs3vy1vqMnu
-	 bRD8kEs6lufxZeLFelK6ngvQqrdfML79EFxL7z8yXgnzzt3HgfgTcYkS/25Lm3DKqA
-	 x90oeHcCYlGB4C2f4DPmsTJ3NSD86g1ixU87o/klAL7cYqce0BktcSdIH1JIDliAJN
-	 rwm3lAlxY04fMDcga2/KltqYcnRrmI+yx1ok4SN/u9GZIuA5T6vG7SXyLEk+zHc3jB
-	 ueIIEtqumnnUA==
-Message-ID: <sashiko-outbox-250176@kernel.org>
+	b=OslqIiTlrUlsFPZElBtVRb+qrw6mjnp3GO/7/PpORSFBQinSx9JpOZVSFUT7FPDTa
+	 iQE2iY612lsqViDxrj76rGrTfd+5WlwUvGfy6LRpeD3qTzsTjrvMT/NYSFlRyjajzB
+	 nsHAme9rEr3YXJDJPJuaa6mcYkr3ChCZhyuG9Cp42Z6gNmYhp4aOA+EUqbnH37Nplm
+	 I/AiP4Pyi0crkTpcAGsvZZoNwHWxb2ZaiBgyRNB6ys0DvoRhsdjkBJSw53NncjJ0j7
+	 +nXpjKVOnzrNWeO/wgDdJyAqlHyGTKgvcby6fKIUctK0we97HNKyO7hE1ZTUEKKn8U
+	 5k+OqHi7X9RuQ==
+Message-ID: <sashiko-outbox-250182@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 05/19] ASoC: dt-bindings: qcom,lpass-*-macro:
- document less clock when ADSP is not used
+Subject: Re: [PATCH v4 07/13] reset: add Synaptics SL2610 reset controller
+ support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neil Armstrong" <neil.armstrong@linaro.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-topic-sm8650-el2-v3-5-8384ef0ac751@linaro.org>
-References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
- <20261204-topic-sm8650-el2-v3-5-8384ef0ac751@linaro.org>
+To: "Jisheng Zhang" <jszhang@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204140732.31223-8-jszhang@kernel.org>
+References: <20261204140732.31223-1-jszhang@kernel.org>
+ <20261204140732.31223-8-jszhang@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 16:20:10 +0000
+Date: Fri, 04 Dec 2026 16:24:10 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,54 +61,77 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: sound: qcom,lpass-tx-macro relaxes clocks minItems
-  for sc7280
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] reset: sl2610_reset_reset() uses regmap_set_bits() RMW on
+  pulse reset bits
+- [Medium] reset: sl2610_reset_probe() dereferences NULL
+  platform_get_device_id()
 --
 
-commit 2e72798caf68b7d7f2a4800094a973b24d43f1bb
-Author: Neil Armstrong <neil.armstrong@linaro.org>
+commit ce7199e60b6a12fd2ab39a73fe98cf4ce93b1945
+Author: Jisheng Zhang <jszhang@kernel.org>
 
-ASoC: dt-bindings: qcom,lpass-*-macro: document less clock when ADSP is not=
- used
+reset: add Synaptics SL2610 reset controller support
 
-This commit updates the Qualcomm LPASS RX, TX, VA, and WSA macro DT
-bindings to allow fewer clocks when ADSP is bypassed, and adds optional
-power-domains to the WSA macro binding.
+This commit adds a reset controller driver for the Synaptics SL2610 SoC and
+MCU system controllers, handling both pulse and sticky reset lines via the
+parent syscon regmap.
 
-> diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.=
-yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-> index 6f5648a973cd7..093343f96f67d 100644
-> --- a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-> +++ b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-> @@ -42,11 +42,11 @@ properties:
->      const: 0
-> =20
->    clocks:
-> -    minItems: 3
-> +    minItems: 2
->      maxItems: 5
-> =20
->    clock-names:
-> -    minItems: 3
-> +    minItems: 2
->      maxItems: 5
-> =20
->    clock-output-names:
+> diff --git a/drivers/reset/reset-sl2610.c b/drivers/reset/reset-sl2610.c
+> new file mode 100644
+> index 0000000000000..dc55a05d29d89
+> --- /dev/null
+> +++ b/drivers/reset/reset-sl2610.c
+> @@ -0,0 +1,224 @@
 
-[Severity: Low]
-Does lowering the top-level clocks minItems to 2 unintentionally relax the
-clocks constraint for qcom,sc7280-lpass-tx-macro?
+[ ... ]
 
-Unlike the other compatible branches in allOf, qcom,sc7280-lpass-tx-macro
-omits its own clocks sub-schema and inherits the top-level minItems.
-Because SC7280 requires mclk, npl, and fsgen in tx_macro_probe(), a
-2-clock node would now pass the clocks check and fail at probe.
+> +static int sl2610_reset_reset(struct reset_controller_dev *rcdev,
+> +			      unsigned long id)
+> +{
+> +	struct sl2610_reset_priv *priv =3D to_sl2610_reset_priv(rcdev);
+> +	const struct sl2610_reset_cfg *cfg =3D &priv->cfgs[id];
+> +
+> +	if (cfg->sticky)
+> +		return -ENOTSUPP;
+> +
+> +	return regmap_set_bits(priv->regmap, cfg->reg, cfg->bit);
+> +}
 
-Adding clocks with minItems: 3 and maxItems: 5 to the
-qcom,sc7280-lpass-tx-macro branch would preserve the existing constraint.
+[Severity: Medium]
+Can regmap_set_bits() skip the pulse reset or reset sibling peripherals her=
+e?
+
+regmap_set_bits() calls regmap_update_bits_base() with force =3D false, so
+_regmap_update_bits() skips the write when cfg->bit already reads as 1 and
+returns 0 without pulsing the reset.
+
+It also writes back orig | cfg->bit, which re-triggers any sibling peripher=
+al
+bit in SL2610_GBL_PERIFRESET or SL2610_GBL_APBPERIFRESET that currently rea=
+ds
+as 1.  Using regmap_write() with cfg->bit (as in berlin_reset_reset()), or
+regmap_write_bits() if other bits must be preserved, avoids both issues.
+
+[ ... ]
+
+> +static int sl2610_reset_probe(struct platform_device *pdev)
+> +{
+> +	struct device_node *parent_np =3D pdev->dev.parent->of_node;
+> +	struct sl2610_reset_priv *priv;
+> +	const struct sl2610_reset_data *data =3D
+> +		(void *)platform_get_device_id(pdev)->driver_data;
+
+[Severity: Medium]
+Could platform_get_device_id(pdev) return NULL here?
+
+When a platform device is bound via sysfs driver_override, platform_match()
+returns early via device_match_driver_override() without calling
+platform_match_id(), leaving pdev->id_entry NULL and causing a NULL pointer
+dereference.  Check platform_get_device_id(pdev) for NULL and return -ENODE=
+V.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-topic-sm86=
-50-el2-v3-0-8384ef0ac751@linaro.org?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
+3-1-jszhang@kernel.org?part=3D7
