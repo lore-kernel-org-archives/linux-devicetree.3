@@ -1,67 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406831;
-	b=IdMIYa3hRMZy2fZUcT6P3HSVYS3siJK0dpWXT/RMdj2mRVv7rPMpOLBAiG0yx0u4G7be
-	 ds0QvJVmW6DCp5z/9paohf82riGgaMnbt0BbepO2GUb47FePDUN6tToJHloEtw5jSx+3o
-	 mappB/ZXa8UHuLCH/l4zMDLXUbVfkUJkvW3bPLhdRCfffJ/q4LTv5PJbmvZmThnt5OdF0
-	 AKWz3ETp8yWWCFGSzSxFgi8S/Z1gIL8VqNjVCKM786xyvlrMCHK4MbsWtxS+UqtsUjVzh
-	 Lu4Tz2D3ktSmzivkjyoILYdpE0Z06Hu1bvaU6e7ow8j2TASFlnKJrXsICPqHuV7PjhA==
+	t=1796406880;
+	b=2I0jDWKIZEyLVBEN+RdnbzBX9gKpFoDzhtUENn4TGvUzCG2ALfjwUmPDYvdfFrbPVyrl
+	 Ai4M6CFH4XieFgrDYt1B9PBZwHBj7R95O6H3D++hdhu1Eq4nLZ2GKBDBzryWf9G6lfsjW
+	 5wmOPr8pVN67+Y7kJYqV+mqVRmsa756uUpb9/8pqrTmftXb8Z+/bLXkNy5eCa/2JWi+Fy
+	 N/p1Wy2jEEFcP4gPyiMW2MpGRxXGqpopuBlV8CbmJaxxVe6+4xAdRyxahmCb9Si38Mj05
+	 dWFVk0Q5NfCzRg81zsiIO3uoQgBPknDsOPhy702CqG0l2HSAbZWgnqj7Z91OMyfT78g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406831;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:DKIM-Signature;
-	bh=vTRUM/v59Xyq/csCp2EGxxLauulZhvZcfax+O5iPl8k=;
-	b=bWizHKChde8PALbBru3pv20K9MkieS7u+qsP3uEJpfWGCiKCd/F7WHfG+X2HRsrD0gxA
-	 UGK+qDSgxkoM2u8TWTb29U3udlcgTHgSnAhXVGI5u5iYlK05rFR6N/Fjn5jgj3YAHglaN
-	 6ZAH9OaWbAtjr1GWj0WRe15JfX4vNAb5H6z7K8+bSDrsQ7g47OwBU3lkFNNuKsTM+hfSd
-	 PHJW8YRcCeVIqFC7+H7vK0dWXm/ACjpiFwbxz2bPtj0ZVevf/NF23OfAeanyf/vazKqJI
-	 0Y72a8pEewnjBuDrW/a5m2Gxmxa/didq0EoYdRBpvXI6Tdy9HDtB6BVzK2VSLjwA1+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406880;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=k0voNlLRaYjvXSgtHw7PUds8aCFfIgVVbGRdnG2URUs=;
+	b=i+fc8MjVn6d8rM/GdoAotcFi7Fix+e1EFhV8gqyS1VxV1k66vG79mdo5Ni7AYq56a3Ji
+	 JGHSSSrI85mEPgmNBX40FlYUpX2tpTZLl5zoQjMakeZ8Zcup8QjyWv8oiNhUzVas5kqVe
+	 oNyTwIM2aH27o45WH7ux1GLjUkoxDp1m/SuyjUCCcOBFr5xicU6G07s5v0fRe6TevWMx4
+	 Fmk4p5ngMlzw8mmvBAzCQNgRiY2rjbARVa4rhQjY+UscNG3ln8sBM7r9s/skV07s2JKOQ
+	 1p5jD3x5CwDrXGEx/6g1/6OapOFv7X8VNylXt4rndZYS50eX8b52zu3DpsGkA8/ziXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=FCUEUdoc;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrpSqbiv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC84606A322;
-	Fri,  4 Dec 2026 17:53:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CC84606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282F8606A322;
+	Fri,  4 Dec 2026 17:54:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=FCUEUdoc
-Received: from abreu (ip-095-090-245-113.vkd79.pools.vodafone-ip.de [95.90.245.113])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 804284C5B827B0;
-	Fri, 04 Dec 2026 18:48:43 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	David Virag <virag.david003@gmail.com>,
-	Umer Uddin <umer.uddin@mentallysanemainliners.org>,
-	linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org
-Subject: [PATCH 3/3] arm64: dts: exynos: exynos7885: Add the watchdog
-Date: Fri,  4 Dec 2026 18:48:12 +0100
-Message-ID: <20261204174814.453359-4-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
-References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrpSqbiv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77A011F0093B;
+	Fri,  4 Dec 2026 17:54:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796406879;
+	bh=k0voNlLRaYjvXSgtHw7PUds8aCFfIgVVbGRdnG2URUs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jrpSqbivCA3kyQYd9xjHxaz8vLgboq7JS8JD2x4IC6bU6HRRgx7CPHVY0hHX1rMpM
+	 cMxUFnuAyj1uuz2z1JwoVpuD+uyBToEsnCdZbBKD3E9Rn+hyp87se8xywmT6YC95rn
+	 Gf+RREUJSg991YsdwUUv3QjthSvRPyvW52Qnjq/LMTjxSZPF675hVMKDCQzkOCQSHT
+	 ibMPjZAzD5TAqhlKJvO5juFBare1c6baoeyB2lB2bgYRv3H3OMqrfwX19jHVRkFqk5
+	 MJY0zqs9BJgvAQxawlojQqU2ThlFNluuocpDcnKq5P+XHSdK8Cm7h0/pQapRKruIyX
+	 dUQ2qy4Ncjk4Q==
+Message-ID: <sashiko-outbox-250356@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 19/19] ASoC: qcom: sc8280xp: allow using the sc8280xp
+ card with lpass-cpu
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-topic-sm8650-el2-v3-19-8384ef0ac751@linaro.org>
+References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
+ <20261204-topic-sm8650-el2-v3-19-8384ef0ac751@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 17:54:39 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,58 +60,174 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1796406524; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=vTRUM/v59Xyq/csCp2EGxxLauulZhvZcfax+O5iPl8k=; 
-	b=FCUEUdocAQBSgFrbtWiFgkBwzrV1PVa3TxuOidP0rqQoaZytJEsKRFEvzAZCclg3fL1rlKX1F8s/
-	aHpTdu+1haUoqMDNblXF25C7ZhNuiO67pPuadduBbqCPTnFC2LpNnJfwxGZChYlaOvPoHurdmQ6oO7
-	/kIX4o5uc2Jekn3mnwCwD5GKDd+Kl++owzLrrcMch/Zrwgpa4TCMbDVqy3PL0T1s/G5AbIF52IIN5b
-	h8UcCsz4Ig7WaIUKAwjLOcTaCK6UppsqDWMFERg/aKwHqb12R0RVZ+TgbIQS1IzDD9F9PLp1tvKWut
-	ljFT8fIASquO0oqcCn+XW9cSQzVbB6Pg==
 
-Add the watchdog at 0x10060000, disabled by default like on Exynos850.
-Interrupt, clocks and PMU handle follow Samsung’s vendor device tree for
-the SoC (SPI 233, WDT_CLUSTER1 gate, OSCCLK as counter clock).
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] ASoC: qcom: sc8280xp: unreachable DSP bypass branch in
+  sc8280xp_add_be_ops()
+- [High] ASoC: qcom: common: qcom_snd_wcd_jack_setup() breaks Shikra
+  QAIF WCD jack
+- [Medium] ASoC: qcom: sc8280xp: missing WCD jack cleanup on DSP Bypass
+  link exit
+--
 
-Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510), whose
-device tree enables the node: the watchdog resets the SoC 60 s after an
-unexpected close of /dev/watchdog.
+commit dace9fcff95da852db0ba7dfceee710b6ccfd008
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
+ASoC: qcom: sc8280xp: allow using the sc8280xp card with lpass-cpu
 
-Notes:
-    Prepared with Claude Code (claude-opus-5-5): vendor source lookup, the change, the commit message, the schema checks and the test runs on the SM-T510.
+This commit adds LPASS CPU DAI init and ops callbacks to the sc8280xp
+machine driver for non-DPCM DSP bypass links, and extends
+qcom_snd_wcd_jack_setup() to attach the WCD headset jack on LPASS TX
+codec DMA DAIs.
 
- arch/arm64/boot/dts/exynos/exynos7885.dtsi | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+> diff --git a/sound/soc/qcom/common.c b/sound/soc/qcom/common.c
+> index 77845d43c2194..4b7cda8070b30 100644
+> --- a/sound/soc/qcom/common.c
+> +++ b/sound/soc/qcom/common.c
 
-diff --git a/arch/arm64/boot/dts/exynos/exynos7885.dtsi b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
-index 6b994b487107e..24711ea9467de 100644
---- a/arch/arm64/boot/dts/exynos/exynos7885.dtsi
-+++ b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
-@@ -222,6 +222,17 @@ cmu_peri: clock-controller@10010000 {
- 				      "dout_peri_usi2";
- 		};
- 
-+		watchdog: watchdog@10060000 {
-+			compatible = "samsung,exynos7885-wdt";
-+			reg = <0x10060000 0x100>;
-+			interrupts = <GIC_SPI 233 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cmu_peri CLK_GOUT_WDT1_PCLK>, <&oscclk>;
-+			clock-names = "watchdog", "watchdog_src";
-+			samsung,syscon-phandle = <&pmu_system_controller>;
-+
-+			status = "disabled";
-+		};
-+
- 		cmu_core: clock-controller@12000000 {
- 			compatible = "samsung,exynos7885-cmu-core";
- 			reg = <0x12000000 0x8000>;
--- 
-2.54.0
+[ ... ]
 
+> @@ -420,26 +421,36 @@ int qcom_snd_wcd_jack_setup(struct snd_soc_pcm_runt=
+ime *rtd,
+>  	if (rval)
+>  		return rval;
+> =20
+> -	switch (cpu_dai->id) {
+> -	case LPI_MI2S_RX_0:
+> -	case TX_CODEC_DMA_TX_0:
+> -	case TX_CODEC_DMA_TX_1:
+> -	case TX_CODEC_DMA_TX_2:
+> -	case TX_CODEC_DMA_TX_3:
+> -	case VA_CODEC_DMA_TX_1:
+> -		for_each_rtd_codec_dais(rtd, i, codec_dai) {
+> -			rval =3D snd_soc_component_set_jack(codec_dai->component,
+> -							  jack, NULL);
+> -			if (rval !=3D 0 && rval !=3D -ENOTSUPP) {
+> -				dev_warn(card->dev, "Failed to set jack: %d\n", rval);
+> -				return rval;
+> -			}
+> +	if (qcom_snd_is_dsp_bypass_link(rtd)) {
+> +		switch (cpu_dai->id) {
+> +		case LPASS_CDC_DMA_TX0 ... LPASS_CDC_DMA_TX3:
+> +			break;
+> +		default:
+> +			return 0;
+> +		}
+> +	} else {
+> +		switch (cpu_dai->id) {
+> +		case LPI_MI2S_RX_0:
+> +		case TX_CODEC_DMA_TX_0:
+> +		case TX_CODEC_DMA_TX_1:
+> +		case TX_CODEC_DMA_TX_2:
+> +		case TX_CODEC_DMA_TX_3:
+> +		case VA_CODEC_DMA_TX_1:
+> +			break;
+> +		default:
+> +			return 0;
+>  		}
+> +	}
+> =20
+> -		break;
+> -	default:
+> -		break;
+> +	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+> +		rval =3D snd_soc_component_set_jack(codec_dai->component,
+> +						  jack, NULL);
+> +		if (rval !=3D 0 && rval !=3D -ENOTSUPP) {
+> +			dev_warn(card->dev, "Failed to set jack: %d\n", rval);
+> +			return rval;
+> +		}
+>  	}
+> +
+>  	return 0;
+>  }
+
+[Severity: High]
+Does splitting on qcom_snd_is_dsp_bypass_link() regress WCD headset jack
+setup on Shikra QAIF cards?
+
+qcom_snd_is_dsp_bypass_link() returns true whenever neither no_pcm nor
+dynamic is set.  Shikra cards (qcom,shikra-cqm-sndcard and
+qcom,shikra-cqs-sndcard) also use plain CPU-to-codec links with no
+platform node, so both flags are zero, yet qaif-shikra.c uses Q6DSP DAI
+IDs including VA_CODEC_DMA_TX_1 from commit 6d2524f0d360 ("ASoC: qcom:
+sc8280xp: add backend handling for Shikra sound cards").  With this
+change, VA_CODEC_DMA_TX_1 takes the bypass branch, misses
+LPASS_CDC_DMA_TX0 ... LPASS_CDC_DMA_TX3, and returns without calling
+snd_soc_component_set_jack(), leaving the headset jack detached.
+
+> diff --git a/sound/soc/qcom/sc8280xp.c b/sound/soc/qcom/sc8280xp.c
+> index f655b3ae1d5bf..89f14d4350059 100644
+> --- a/sound/soc/qcom/sc8280xp.c
+> +++ b/sound/soc/qcom/sc8280xp.c
+
+[ ... ]
+
+> @@ -570,6 +654,10 @@ static void sc8280xp_add_be_ops(struct snd_soc_card =
+*card)
+>  			link->exit =3D sc8280xp_snd_exit;
+>  			link->be_hw_params_fixup =3D sc8280xp_be_hw_params_fixup;
+>  			link->ops =3D &sc8280xp_be_ops;
+> +		} else if (!link->dynamic) {
+> +			/* DSP Bypass link, neither a DPCM frontend nor a backend */
+> +			link->init =3D sc8280xp_lpass_snd_init;
+> +			link->ops =3D &sc8280xp_lpass_ops;
+>  		}
+>  	}
+>  }
+
+[Severity: High]
+Is this new else if (!link->dynamic) branch unreachable dead code?
+
+The preceding condition in sc8280xp_add_be_ops() already matches every
+link where !link->dynamic is true:
+
+sound/soc/qcom/sc8280xp.c:sc8280xp_add_be_ops() {
+	...
+		if (link->no_pcm =3D=3D 1 || !link->dynamic) {
+			link->init =3D sc8280xp_snd_init;
+			link->exit =3D sc8280xp_snd_exit;
+			link->be_hw_params_fixup =3D sc8280xp_be_hw_params_fixup;
+			link->ops =3D &sc8280xp_be_ops;
+		} else if (!link->dynamic) {
+	...
+}
+
+Because sc8280xp_lpass_snd_init() and sc8280xp_lpass_ops are never
+attached, lpass-cpu links keep using sc8280xp_snd_init() and
+sc8280xp_be_ops.  Due to overlapping DAI IDs, LPASS_CDC_DMA_TX0..TX3
+collide with PRIMARY_MI2S_RX ... QUATERNARY_MI2S_TX in
+sc8280xp_snd_hw_params() and fail hw_params with -ENOTSUPP when
+mi2s_mclk_enable or mi2s_bclk_enable is set (lpass-cdc-dma DAIs have no
+set_sysclk), while LPASS_CDC_DMA_WSA_RX0..1 skip the speaker volume
+limits and LPASS_DP_RX skips DP jack setup.
+
+Simply dropping || !link->dynamic from the first if would regress Shikra
+QAIF cards from commit 6d2524f0d360 ("ASoC: qcom: sc8280xp: add backend
+handling for Shikra sound cards"), which also have !no_pcm && !dynamic
+links using Q6DSP DAI IDs, so lpass-cpu links need to be distinguished
+from qaif-cpu links explicitly.
+
+[Severity: Medium]
+Can omitting link->exit for DSP bypass links cause a use-after-free on
+data->jack.jack after card unbind and rebind?
+
+sc8280xp_snd_data is devm-allocated on the card platform device, so
+data->jack and data->jack_setup survive snd_soc_card_unbind() and
+snd_soc_card_rebind() (for example on component unregister/re-register or
+bind rollback).  During unbind, snd_card_free() frees data->jack.jack
+through snd_jack_dev_free(), while data->jack_setup stays true because no
+link->exit callback resets it (and sc8280xp_snd_exit() only clears it for
+SC8280XP_JACK_SETUP_CODEC).
+
+When the card rebinds, sc8280xp_lpass_snd_init() ->
+qcom_snd_wcd_jack_setup() -> qcom_snd_headset_jack_init() skips
+recreating data->jack.jack because data->jack_setup is still true, and
+re-attaches the dangling &data->jack to the WCD codec.  The next headset
+jack event in snd_soc_jack_report() -> snd_jack_report() then
+dereferences the freed struct snd_jack.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-topic-sm86=
+50-el2-v3-0-8384ef0ac751@linaro.org?part=3D19
