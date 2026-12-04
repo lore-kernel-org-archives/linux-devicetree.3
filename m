@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403939;
-	b=oKOBM/tLBWycK1m2R9kRHjVyEVsj/vP9toJtMtIjGoz30XVWEW+fUrQcaWLssc1Xc7cV
-	 RTjeMFqhKRAvSaA+sC9ZIHElLPdiT7S7kY77FOd9yCffvyzMNH+x/JWFm+5Fev7jR9Y6j
-	 Hde2UEkTRLFUHK6mRjBzcsq9fNV5yvI4gdwhkJSPTpZJ+fmF49GutAl/VCZMUSrC0h+DC
-	 vIISzdOMhATHd1uFdzMBtZmMe4fanRpGciMkdHYl4S2ypymJNNjENbp7sDe18nHms+e0e
-	 OJptok622WHpLMqG8o8zNaMgVEB6M3cDOI6Y7rVbARpGAyXFKgHmL0wbk6C5AW+ABzg==
+	t=1796404087;
+	b=S4qzPxkqJFri5j7ZEEzo31KkRrCRg0Bra2t17zPEYdojy50xHwBhB9yc7Tr+b7Rkj7MS
+	 hEUd7egYmo4t7pNpsuXBRVc3apSsAS0Sfgm1XLSJma8FEPwsfPnqsmeCWwUhRuuRY7iPA
+	 oVMwSPgOT2qkV5aWSAgS1dMB75gHZO2lxe2WKRgdkjOBvWqeRCTpMhAmhmJ9hh37mbl29
+	 r/PMnHFeWKCSn54eUlYg5RXl59lfRDbV4TsbqTN1I+lZSL+n3sr6RgDLgvV3+LpWvWhrz
+	 rlxpAXLwp9A35PoWw6z1huy6MFC7SGTGxI4I3NiBCbffLbMOV2rrEIU6iLMD0Vdu0+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404087;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YQ6abRpA7zny+PB50ol371jNanrAvI2u3WolVpzjZK4=;
-	b=uZDvvVo1XbG7PM+RoY56GkHz26YnnCdZLWpANUu7LAymhFAevbK2QpLjoCF3VRos9Vih
-	 XLWfFaTcl7Agyn3HrpMMH/cmOyZMBjkCAEb+0liN8M06ftYKcmBX6xjliZfPZ0ydxUBt3
-	 zZ94qIt+iv7JeJJx44P8RAplJk0UWk5E8jZx7DA9CmwUK2MhPh3ocOoIh17cTnN5o4xFQ
-	 iOP/m42lnKUFzvookJd9pV5K6e29IlvJ/x9J6alaI7NTRrv+yfOiRDcgcTVO259aduhJG
-	 yI76509NGhHHlXJRVj2BQuugDfsjhW5sP65x72FnC3zt0cqpLtCO4K4dZSr2byqqE8A==
+	bh=IOLubUo2mZcbaFjYPFcFA+uzf9eQSbNi42i+znubfvM=;
+	b=BD3HXIh95iVUJRlMSEX6iSElZMzFbBVyExiVYcqBv3Q2Sq7mEI0ArsmVMt9zS02qP+3n
+	 8AfQ8/CdfyZLDuUPawiGqioDlRr23PhcitS8iBDuja1l+CCQ63iSQqUEFb1LxFjAT/tT3
+	 ReqxxXaKJGzIMEX2Lqs2qiPuykbI3wK4V2ixMUdV8Jl7dGkZupcpL2Ewhn+ksidvjSA9w
+	 01/x+60xpvtwRRk9/C4muvjUtzJK3Hox4joaEmgZXQGSATCvsCBzz7jAmOimsKhNaaDLI
+	 NokLQFPhv3Mcw+1SUXvawZRdWSlf/2GQgHQU2psC7O+y0/jxpLLnVFyDF3Osa96dmIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSTAJI3x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SeWWW2y0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70589606A32C
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 17:05:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B09606A339;
+	Fri,  4 Dec 2026 17:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSTAJI3x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2BDB1F000CE;
-	Fri,  4 Dec 2026 17:05:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SeWWW2y0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25EC71F00A11;
+	Fri,  4 Dec 2026 17:08:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796403939;
-	bh=YQ6abRpA7zny+PB50ol371jNanrAvI2u3WolVpzjZK4=;
+	s=k20260515; t=1796404087;
+	bh=IOLubUo2mZcbaFjYPFcFA+uzf9eQSbNi42i+znubfvM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PSTAJI3x0nNLxVHvASC7BLNqqnL4lq1LFFsPK45VzJOqXo1pXZq2f6H4fgn59u62R
-	 Fxi9ufAAu8MVmx6Zn670laKN2AAWWXJcmYH7ZMLLnpz+lvzAJMRbpwIQG93fyTAnR8
-	 Hp3TigtCptZbJXbJuHH/2U03W7vaLc4lvT5V19ZwGVw2U9VcNrY4oDB1khgJsHlMhs
-	 MNO37ENBN2s38NMFh+t+XLtRt0lYKllgh6x/7lH8lqWJ5TwqgKQ0EBipF7rg7Kuro+
-	 LuG57kAplK1HEsUgYYWnWeW+RuIdpQzVHVxMmwUYnYAntkD7oCapMtI3Kt3VaGMOOU
-	 piFLd5Buub7OQ==
-Message-ID: <sashiko-outbox-250259@kernel.org>
+	b=SeWWW2y0wvkGTqoDcHj+9LIQYZqR9Ne9ggcLjcvMDkrLndaYFc6fEScZID0wvc5Vf
+	 227/R3A73bxSnVVfWim3tqRC3DDSv778AmhkFCATbHb0DMEVkqDmIaAo4NpJvpkZMi
+	 OjBbkkkpJDpGbgyysSYmOouHlzQKOrDiFuVmQlY8Q924XW1saWBzaZiVo9/aO96VML
+	 o6R84P+xhaC2eTNdGVA8dG0xKMWneDjTHZ8zH1OYP6uEOdiIIJlJFb9JBw8g9/47c2
+	 osb/14biEDzqZ4I99iLJzUY2/fiAwBFVp3EIFunqdPh0N3n/fbdoh7fi9boJjNH0+a
+	 ZNKTP4WMfwPlA==
+Message-ID: <sashiko-outbox-250264@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 1/5] arm: dts: st: add bootph properties for
- STM32MP13 boards
+Subject: Re: [PATCH v3 14/19] ASoC: qcom: lpass: support LPM memory type for
+ I2S LPAIFs
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Patrice Chotard" <patrice.chotard@foss.st.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-upstream_uboot_properties-v8-1-d6d1e68661cc@foss.st.com>
-References: <20261204-upstream_uboot_properties-v8-0-d6d1e68661cc@foss.st.com>
- <20261204-upstream_uboot_properties-v8-1-d6d1e68661cc@foss.st.com>
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-topic-sm8650-el2-v3-14-8384ef0ac751@linaro.org>
+References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
+ <20261204-topic-sm8650-el2-v3-14-8384ef0ac751@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 17:05:38 +0000
+Date: Fri, 04 Dec 2026 17:08:06 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,115 +61,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ARM: dts: stm32: missing bootph-all on PMIC ancestor nodes in
-  dhcor-dhsbc
-- [Low] arm: dts: st: duplicate SoC and SoM bootph properties in board
-  DTS files
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ASoC: qcom: lpass: duplicate MI2S DAI ID switch in
+  is_lpm_mi2s_port()
 --
 
-commit f55e23a90bdae51a53a485e10f5ebbd1d35eeafb
-Author: Patrice Chotard <patrice.chotard@foss.st.com>
+commit 7c76ec9c8122717240b213ce7bf7296a867709a0
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-arm: dts: st: add bootph properties for STM32MP13 boards
+ASoC: qcom: lpass: support LPM memory type for I2S LPAIFs
 
-This commit adds bootph-* properties to the STM32MP135F DHCOR DHSBC and
-STM32MP135F DK device trees to describe nodes needed in early boot phases.
+This commit adds an lpm_type field to struct lpaif_mi2s_desc, stores it per
+MI2S port in struct lpass_data during probe, and adds the is_lpm_mi2s_port()
+helper.
 
-> diff --git a/arch/arm/boot/dts/st/stm32mp135f-dhcor-dhsbc.dts b/arch/arm/=
-boot/dts/st/stm32mp135f-dhcor-dhsbc.dts
-> index 9b8baed6a022a..bb60e8ef673d6 100644
-> --- a/arch/arm/boot/dts/st/stm32mp135f-dhcor-dhsbc.dts
-> +++ b/arch/arm/boot/dts/st/stm32mp135f-dhcor-dhsbc.dts
-> @@ -31,6 +31,20 @@ aliases {
->  	chosen {
->  		stdout-path =3D "serial0:115200n8";
->  	};
-> +
-> +	firmware {
-> +		optee {
-> +			bootph-all;
-> +		};
-> +	};
-> +
-> +	psci {
-> +		bootph-some-ram;
-> +	};
-> +
-> +	soc {
-> +		bootph-all;
-> +	};
->  };
-
-[Severity: Low]
-This isn't a bug, but stm32mp135f-dhcor-dhsbc.dts and stm32mp135f-dk.dts
-duplicate identical bootph-* properties for 20 always-enabled SoC nodes
-from stm32mp131.dtsi (/firmware/optee, /psci, /soc, bsec, etzpc,
-gpioa-gpioi, pinctrl, rcc, scmi, scmi_clk, scmi_reset, and syscfg).
-
-Similarly, stm32mp135f-dhcor-dhsbc.dts tags SoM nodes defined in
-stm32mp13xx-dhcor-som.dtsi (iwdg2, qspi, flash0, uart4, and the core
-PMIC rails).  Moving these into stm32mp131.dtsi and
-stm32mp13xx-dhcor-som.dtsi would avoid duplicating them across boards.
+> diff --git a/sound/soc/qcom/lpass.h b/sound/soc/qcom/lpass.h
+> index 70d64bf3f0737..71f1274dfa892 100644
+> --- a/sound/soc/qcom/lpass.h
+> +++ b/sound/soc/qcom/lpass.h
 
 [ ... ]
 
-> @@ -434,12 +538,21 @@ connector {
->  	};
+> @@ -261,6 +269,19 @@ struct lpass_data {
+>  	struct lpass_sstream_ctl *sstream_ctl;
 >  };
 > =20
-> +&vdd {
-> +	bootph-all;
-> +};
+> +static inline bool is_lpm_mi2s_port(struct lpass_data *drvdata, unsigned=
+ int dai_id)
+> +{
+> +	unsigned int port_id;
 > +
-> +&vdd_ddr {
-> +	bootph-all;
-> +};
-> +
->  /* LDO2 is expansion connector 3V3 supply on STM32MP13xx DHCOR DHSBC rev=
-.200 */
->  &vdd_ldo2 {
->  	regulator-always-on;
->  	regulator-boot-on;
->  	regulator-min-microvolt =3D <3300000>;
->  	regulator-max-microvolt =3D <3300000>;
-> +	bootph-all;
->  };
-> =20
->  /* LDO5 is carrier board 3V3 supply on STM32MP13xx DHCOR DHSBC rev.200 */
-> @@ -448,4 +561,17 @@ &vdd_sd {
->  	regulator-boot-on;
->  	regulator-min-microvolt =3D <3300000>;
->  	regulator-max-microvolt =3D <3300000>;
-> +	bootph-all;
-> +};
-> +
-> +&vddcore {
-> +	bootph-all;
-> +};
-> +
-> +&vddcpu {
-> +	bootph-all;
-> +};
-> +
-> +&vref_ddr {
-> +	bootph-all;
->  };
+> +	switch (dai_id) {
+> +	case MI2S_PRIMARY ... MI2S_QUINARY:
+> +	case MI2S_SENARY ... MI2S_SEPTENARY:
+> +		port_id =3D mi2s_port_id(dai_id);
+> +		return drvdata->mi2s_lpm[port_id] !=3D LPASS_LPM_NONE;
+> +	}
+> +	return false;
+> +}
 
-[Severity: Medium]
-Are bootph-all properties missing on the parent nodes of these STPMIC1
-regulators (i2c3, pmic, and regulators) and on the vin supply?
+[Severity: Low]
+Can is_lpm_mi2s_port() reuse is_mi2s_port_id(dai_id) instead of duplicating
+the MI2S DAI ID switch cases?
 
-In stm32mp131.dtsi and stm32mp13xx-dhcor-som.dtsi, these seven
-regulators sit under i2c3 -> pmic -> regulators, and vdd_ldo2 and vdd_sd
-take vin as their supply, none of which carry a bootph-* property.
-
-Because bootph-* flags do not propagate upward, early-boot DT filtering
-strips the untagged ancestors and pre-relocation driver binding cannot
-probe i2c3 or the STPMIC1 MFD, leaving these regulators unreachable.
-Adding bootph-all to i2c3, pmic, regulators, and vin would fix this.
+sound/soc/qcom/lpass.h already defines is_mi2s_port_id(int dai_id) with the
+same MI2S_PRIMARY..MI2S_QUINARY and MI2S_SENARY..MI2S_SEPTENARY ranges, so
+calling it avoids keeping two copies of those ranges in sync.  Taking int
+dai_id would also match is_mi2s_port_id() and mi2s_port_id().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-upstream_u=
-boot_properties-v8-0-d6d1e68661cc@foss.st.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-topic-sm86=
+50-el2-v3-0-8384ef0ac751@linaro.org?part=3D14
