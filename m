@@ -1,56 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385715;
-	b=jsWDO+5icApEBOCpFoWibaXV28FpQ5+F2D9W8cxVWTGvkSWtGdXCU+nOytCVcuBhLBXP
-	 v55t540ULIg168CAqIMRsbyJmJiCJOfvTN1pr9G0HElwemFmyAaFgQEcFvFkliO5zwI5i
-	 b8zdz97vWWTQsMLJY3SUwznITpYHGHU56pH8DYhQ4XZ2RGukAGIzusYXZksznJwQ/mvgD
-	 v3KDFNrSiTy0M+qnJTJxImZhD6EFIyH5culiawExahtGjXpV3iBQgz1Z860g+29udgo43
-	 RB547tObIg5qg4Sr8f+/19bFMUHTyJavk4FWarfSqPqrWOEZlUKpajAf3GOj1dLmUhQ==
+	t=1796385763;
+	b=GUdXqVzNJ8Dd8dhYSOlNX3Tdk/5TO1X+n1bWerxKpyZVwpVQ8/x+0WuVMZ7NZ63u83p5
+	 qPtX+7T5mCimzRqv54GA+Flc1gjI7Z7HqKmzuRVLXHN85Vj7fnoaWfKMFDXmfmmRTVMeR
+	 uvuDBfHPiy/q+A1L/IVnotic0cO7JXdqxi2oS1MFEfUNI7Q0E9iGeDGmVrNlXHVKnzJ3h
+	 CtmmwUVIYaPtPaftfp/u2jKaPA/i4HewRoXRrBxqFuMy7+svO02nbsY5VJFKhwHxuMfz2
+	 pnrkG/t0hMA1M/+AeY/wHmQ3OtlX6/8Kbw5KiFvVhTEqCMc9R17MD+8GnoTsJ47JZSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385715;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=/J/RDSwjVVr8pxaHgsjz4rMB+wBoxr7o1ujVoE1YspY=;
-	b=gDmGgw1HeMEGTOtzBv2lhwTm+zdKNTPOKo15IJX9tEdYgqZ+u9JWAT54zsaQ0P4CN1l3
-	 m5s9WwqrJvwyQhT+BLo4RGO00s0u4vMdiOPnguTZqqdprDIAW0eVMS3FvM6Qa2ffzBWKg
-	 v75lUdYhujjuUE5/xA2AGRTKT8A7F7g1Sf4Ze0wopVhpd6QIHekFaEKwd5nkySPGGiIbk
-	 DjW6C+Xns5Lg46aNUmi4zGHF0biyIx0WUl1/R1SPw2kv5/TBA79zfhVV8O+w4yuPphwp3
-	 A0GVu6K809kef1+N+5U0ZLu5t7B61w6W3seWu7GaCBvm0s8m2jcbIj22ferfHOGx40w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385763;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=JDoY4u3Xlvw28vB/Z1yiNek++P8/evgvadfPiXKxgHw=;
+	b=cBeNkxheG0ejqimsRrkXY8JqpSp5ho5tZP+EmAFN1101nfoykH4WpwXFMDv+vHT8t4hW
+	 2cG1+XKbPYr7QsE8gjZTpuje2c6PzsR0HOynAV4zYj8ybwYZlx1SUflZNs+Vz7ajU6ccQ
+	 mudMumBE3wn63ahjJiY0SP8RBmYhjrWEq0i+JVuJayJ+V/OQD9KR07MUUI5L6sFE8wRao
+	 wZJ565WQuWo5F55X82BMPH5joVRowJ1FpoWsjLpF+nVIn/6Vxer4oY/wAQBO6Gz5zfSX+
+	 5FpGL8KJo54daV7vFrSmhILBY19E6hqCsPN/WFi6qYgfnmLO2zihcPZIDNHmCuP4dAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUfeywyF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NSM7uI5Q;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="i/mICEQU";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E23606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 12:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DE0606A32C;
+	Fri,  4 Dec 2026 12:02:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94DE0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUfeywyF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9132B1F000CE;
-	Fri,  4 Dec 2026 12:01:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385714;
-	bh=/J/RDSwjVVr8pxaHgsjz4rMB+wBoxr7o1ujVoE1YspY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nUfeywyF2hQtx9SG4wKZFo+X9Mz/5c/01We1ErMDy3NYwGz+wBxes/+rwTQfR51kq
-	 4eT5etD9wLNkgcRBiLOILqdMJRvrMNJ+Kbk6ggocxHgoTQ9Xv14Qx9w7NaGTOPXeBB
-	 CvDEHM4YgKW3lDP75nwcW+Vl6opfyK6yIlbwLQsCJM745sBlwqJ3sXk+3WvDvwRodo
-	 354TJiP6N5FRr7/cVkHDZGk+gC0kWJkMdfzh3vQ64/9XTQs9snaCLqCUARCVQbOL//
-	 mnaw3+ji2Zw34ZFv07Y0++EH0Wq3U/LlaPgksPx51FjUp9unMCoMNr3l6l7ByOk39X
-	 e4vIQKFuJp1Kg==
-Message-ID: <sashiko-outbox-249745@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 5/5] drm/cix: add the Sky1 DisplayPort platform glue
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Luo Liu" <Luo.Liu@cixtech.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204114332.280808-6-Luo.Liu@cixtech.com>
-References: <20261204114332.280808-1-Luo.Liu@cixtech.com>
- <20261204114332.280808-6-Luo.Liu@cixtech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:01:54 +0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NSM7uI5Q;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=i/mICEQU
+Date: Fri, 4 Dec 2026 13:02:38 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796385760;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JDoY4u3Xlvw28vB/Z1yiNek++P8/evgvadfPiXKxgHw=;
+	b=NSM7uI5Q+i+gIT/cg468uXzo3zq4460YpqnEVLLIjqZ3us0wclTzSNMuXxaFjUkK1DTXc7
+	F3ow1qfyctcgSDwYrVRydc4xJBOsOqBUiC82GpSiLBuLAVy+h4ozDwBuZfQrrsvjWotIAe
+	HIipIXwjpKQKWKr74/YsqGXfN1yygdEwfkkSlZlbLt7NOkPfvh+cU+Lq5iCbVJvRQ8LO6O
+	2+8hi4/nBGUkHammLILVGCZ3NmWOrGE8bIoSt+amxolAdVvB66D014nsa2g5ehqAzTcejj
+	BPP7rF/BCmzUCdrnRa5/YwQbE5F94Uhi6LunH9EqU9+fw6cI+3tBgHVGZcUI7g==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796385760;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JDoY4u3Xlvw28vB/Z1yiNek++P8/evgvadfPiXKxgHw=;
+	b=i/mICEQU2wx6R6SPQrBlidGl00hI+YwwFwzcJIcboYUCMvzgg69dMiS4Ig8RbfVFaolpVB
+	h7JXLxfrFTXUu7BQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: Dave Hansen <dave.hansen@intel.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	John Crispin <john@phrozen.org>,
+	Songjun Wu <songjun.wu@linux.intel.com>,
+	Yi xin Zhu <yzhu@maxlinear.com>,
+	Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
+Message-ID: <20261204120238.1mXwomoY@linutronix.de>
+References: <cover.1796234065.git.daniel@makrotopia.org>
+ <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
+ <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
+ <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
+ <c106be31-44cc-43c6-a7fb-0941ca52f7f1@intel.com>
+ <c4d4fa75-6b96-4240-aefc-afc16ccb5f14@app.fastmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,144 +95,40 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <c4d4fa75-6b96-4240-aefc-afc16ccb5f14@app.fastmail.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/bridge: trilinear: unlocked device_link_remove() UAF on
-  dp->dev
-- [Medium] drm/bridge: trilinear: missing dp->released check in
-  dptx_bridge_mode_set()
-- [Low] drm/cix: bridge glue placed in top-level drm/cix/ instead of
-  drm/bridge/
---
+On 2026-12-04 11:35:28 [+0100], Arnd Bergmann wrote:
+> On Thu, Dec 3, 2026, at 16:17, Dave Hansen wrote:
+> > On 12/3/26 07:06, Krzysztof Kozlowski wrote:
+> >>> I honestly don't have a strong feeling about it either way. Grepping
+> >>> shows only one other existing .dts file in arch/x86 and it's from 2010,
+> >>> so ancient history:
+> >>>
+> >>> 	arch/x86/platform/ce4100/falconfalls.dts
+> >>
+> >> Thanks for pointing this - it should be moved to the same place, e.g.
+> >> arch/x86/boot/dts... or this code here should be moved to
+> >> arch/x86/platform/. The first option is however more common across
+> >> entire kernel.
+> >
+> > Are we asking Daniel to move it, and then basically follow the pattern
+> > that X86_INTEL_CE uses?
+> 
+> We could also consider removing Sodaville/CE4100 altogether.
+> I looked at the platform a while ago while doing some patches for its
+> serial port and noticed that it was never actively maintained after
+> the initial merge and support for Groveland/CE4200 follow-up
+> never got merged. The later Evansport/CE5300 is a PC-style platform
+> rather than using fdt.
 
-commit 1e4145188b36c3532088673583ce49d4b100b5b9
-Author: Luo Liu <Luo.Liu@cixtech.com>
+I've been told by some folks that they (at the time) use "forks" of
+Sodaville and are glad to have device-tree support on x86. Also others
+(unrelated to Sodaville) mentioned they use DT for their own designs.
+So maybe keep the device-tree support on x86 since there might be usage.
 
-drm/cix: add the Sky1 DisplayPort platform glue
+>     Arnd
 
-This commit adds the Cix Sky1 platform glue driver that maps the RCSU video
-adapter registers and binds the shared Trilinear DisplayPort bridge driver.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/Kconfig b/drivers/gpu/drm/Kconfig
-> index 61111d50b1c65..a1808db8b9c8a 100644
-> --- a/drivers/gpu/drm/Kconfig
-> +++ b/drivers/gpu/drm/Kconfig
-> @@ -311,6 +311,7 @@ source "drivers/gpu/drm/aspeed/Kconfig"
->  source "drivers/gpu/drm/ast/Kconfig"
->  source "drivers/gpu/drm/atmel-hlcdc/Kconfig"
->  source "drivers/gpu/drm/bridge/Kconfig"
-> +source "drivers/gpu/drm/cix/Kconfig"
->  source "drivers/gpu/drm/etnaviv/Kconfig"
->  source "drivers/gpu/drm/exynos/Kconfig"
->  source "drivers/gpu/drm/fsl-dcu/Kconfig"
-> diff --git a/drivers/gpu/drm/Makefile b/drivers/gpu/drm/Makefile
-> index 2c6bc093a923a..6ed7456bb993a 100644
-> --- a/drivers/gpu/drm/Makefile
-> +++ b/drivers/gpu/drm/Makefile
-> @@ -169,6 +169,7 @@ obj-y			+=3D tests/
->  obj-$(CONFIG_DRM_MIPI_DBI) +=3D drm_mipi_dbi.o
->  obj-$(CONFIG_DRM_MIPI_DSI) +=3D drm_mipi_dsi.o
->  obj-y			+=3D arm/
-> +obj-y			+=3D cix/
->  obj-y			+=3D clients/
->  obj-y			+=3D display/
->  obj-$(CONFIG_DRM_TTM)	+=3D ttm/
-
-[Severity: Low]
-Should this bridge platform glue live under drivers/gpu/drm/bridge/ (or
-drivers/gpu/drm/bridge/trilinear/) rather than a new top-level
-drivers/gpu/drm/cix/ directory?
-
-drivers/gpu/drm/cix/ contains no drm_driver, only a single 181-line wrapper
-for the Trilinear bridge driver.  Putting it at the top level exposes
-DRM_CIX_DP outside the Display Interface Bridges menu and adds four extra
-Kconfig/Makefile files, whereas comparable SoC bridge wrappers such as
-drivers/gpu/drm/bridge/th1520-dw-hdmi.c and
-drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-j721e.c sit under
-drivers/gpu/drm/bridge/.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/cix/dptx/cix_dptx.c b/drivers/gpu/drm/cix/dp=
-tx/cix_dptx.c
-> new file mode 100644
-> index 0000000000000..e25b3b365d7b8
-> --- /dev/null
-> +++ b/drivers/gpu/drm/cix/dptx/cix_dptx.c
-
-[ ... ]
-
-> +static void cix_dptx_remove(struct platform_device *pdev)
-> +{
-> +	trilinear_dptx_remove(platform_get_drvdata(pdev));
-> +}
-
-[Severity: Medium]
-Can cix_dptx_remove() allow dp->dev to be freed while dptx_bridge_detach()
-is still about to pass it to device_link_remove()?
-
-CPU0 (bridge detach)              CPU1 (platform device delete)
-dptx_bridge_detach()
-  lock(&dp->lock)
-  consumer =3D dp->link_consumer
-  dp->link_consumer =3D NULL
-  unlock(&dp->lock)
-                                  device_unregister(dp->dev)
-                                    device_del(dp->dev)
-                                      cix_dptx_remove()
-                                        dptx_deinit()
-                                          lock(&dp->lock)
-                                          /* link_consumer =3D=3D NULL */
-                                          unlock(&dp->lock)
-                                      device_links_purge(dp->dev)
-                                    put_device(dp->dev) /* freed */
-  device_link_remove(consumer,
-                     dp->dev)  <-- use-after-free
-
-trilinear_dptx_probe() stores dp->dev without taking a device reference, and
-dptx_bridge_attach() adds a DL_FLAG_STATELESS link, so removing the supplier
-device does not unbind the consumer first.  Because dptx_bridge_detach()
-clears dp->link_consumer and drops dp->lock before calling
-device_link_remove(), dptx_deinit() returns immediately and device_del()
-purges the link and frees dp->dev before device_link_remove() walks
-supplier->links.consumers.
-
-Calling device_link_remove() while still holding dp->lock in
-dptx_bridge_detach() (matching the dp->lock -> device_links_write_lock
-ordering already used in dptx_bridge_attach()) would serialize link removal
-with dptx_deinit().
-
-[Severity: Medium]
-Can dptx_bridge_mode_set() dereference a freed dp->dev if cix_dptx_remove()
-runs between dp->ops->detect() and reacquiring dp->lock?
-
-CPU0 (modeset)                    CPU1 (platform device delete)
-dptx_bridge_mode_set()
-  dp->ops->detect(dp)
-    /* locks, checks released,
-       unlocks */
-                                  device_unregister(dp->dev)
-                                    cix_dptx_remove()
-                                      dptx_deinit()
-                                        dp->released =3D true
-                                        device_link_remove(...)
-                                    put_device(dp->dev) /* freed */
-  guard(mutex)(&dp->lock)
-  /* no dp->released check */
-  dev_dbg(dp->dev, ...)  <-- use-after-free
-
-dptx_bridge_mode_set() releases dp->lock when dp->ops->detect() returns and
-does not re-check dp->released after reacquiring it.  Because dp->bridge
-keeps dp alive after dp->dev is freed, dptx_bridge_mode_set() mutates state
-on a released bridge and dereferences freed dp->dev in dev_dbg() when
-dynamic debug is enabled.
-
-Checking dp->released and returning -ENODEV immediately after acquiring
-dp->lock in dptx_bridge_mode_set() would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204114332.2808=
-08-1-Luo.Liu@cixtech.com?part=3D5
+Sebastian
