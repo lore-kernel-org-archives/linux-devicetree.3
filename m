@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420858;
-	b=woFa2NaGnkdZsEdgtt/AT5MyvLefdf+qFbtSctkwf47NMRKbD+QdbMx11m7bbv2SAA1d
-	 1xf9clS0kiXWeRGjk2EKQHWVtsHCwEV/NAeiprWpqQv1FsHtyC+JHF5qXmMqoM4mitdnM
-	 jCIbucavnfnwLIuBSH7u2VDOG3Obs8RMG6B0Rp2fkeg0hbi+PrBmpKQURYoI2l1YgIeN/
-	 +9rhvkOxciL+P1JwwkxBYle1F+Sw+/HSVjTvjG4OB+DT43MOVRBIIZymbJ0WBMykLatsh
-	 2ULT9bEoIAibMBYoCH3Gdgj2mxjS32keukLZtCrpsGA6KOOH/ykJ8fPma00TzHKK7Vg==
+	t=1796420859;
+	b=ukB9orTt5pFloyVVO77hVAIVR/HNTk0k7JzWJ2FqeRB/MXThCU7MtIpGKxXj4p7pQ+mJ
+	 U4PsUheuvxLNyVQAqrF1yoMAumBMHc7dnEipNMa9zrd7L9+aXHudRIGgUaRxz+MQdG2bU
+	 gmWTwqfQmyWdcA9pLzj0exZhO4zHmWPzw+OL9T/A02BuKCkU/fOAybM58x4cXkO+D9NOW
+	 juQjcDrphmu37tKl0kMPEWQeIawzsoeoWCh6H+DHvWgkXzeJIdv2c2t8BON5n9rqTa2cT
+	 ZVr990VOzzNPBanD2ThixkJmlL5M+ASVUCYYtF1XkaDJsa86/uqwzzvQZo+IxzlDcQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420858;
-	h=DMARC-Filter:DKIM-Signature:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0HEqtl890LJ1M9KgnU+pyaKiLyUnAJQMwOUk14rU9Z4=;
-	b=A/aHiBvKK6WuXsSZgPZfwsXS8q5Db2Jj3fxZ4gmvL3LncaV0dIC9nh6nDnlZUjrRPbqo
-	 qznPsOS5sooWzHaxQTxtDC72r1ny9FrK0Os7GgmE663T3zLxPh4zBEg4NkEvwWEV4ai7e
-	 6sz5E8C2owq5x67J2TpYcUOdFGPEhYysprvgXi9SW5oqbhXso5ZJ+w5rwo8FAP/cEbCzq
-	 4qgeCJPfjnUTDZEYPLDiZFzdzVS2CfaN68cHtQx8yXO4OGFJ0/rch6uajlWEWTMUCvwb+
-	 ii3/AGPUHV+CUmWlGT3leG5qwpBhV8Mng1/4D0TaKYuUVgevb4LVzEjJM9X54h9cpCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420859;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Fsud2Lfv9JtpSZrJB1riSCrWC0Z2cCSZyyj2BZeFMZ4=;
+	b=u/eq7a7ICIHdJjRtJXG3sE6O2U3WLStrarzqxDXrAbHDUpgCpCAp71Sm0Kb4yH2gA6SY
+	 blLnjXXiUDiKctTqNXCIiN/Fnhj86YoWYeEUfNmPuLkAvb3I5seAvnD+rRUqMIiyqtuto
+	 KFYVR2vxu+CfRvzjgwxuLvtZ+7Wt2EUa5YcgrkKhCyHOC0WbFen68YsOQ+rh6bldjqKIG
+	 0fVA283RxhhllF2V267V1T6Ve6W3YbLR5yXY08rMwAmzRzQxON4qjBELFlbmrqqNgwxJX
+	 sPDp7vMTBtikRtauKtDBrL8NCBWRUyWwM2FBfpaKU7zx9f9/kWbuEK9YMhFzq0Ayf6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kemnade.info;
 	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=p5j7pRfp;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=vxLYsodg;
 	arc=none smtp.remote-ip=178.238.236.174
 Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B76B7606A333;
-	Fri,  4 Dec 2026 21:47:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B76B7606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69ED9606A69C;
+	Fri,  4 Dec 2026 21:47:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69ED9606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=p5j7pRfp
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=vxLYsodg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:Subject:From:Reply-To:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=0HEqtl890LJ1M9KgnU+pyaKiLyUnAJQMwOUk14rU9Z4=; t=1796420857; x=1797630457; 
-	b=p5j7pRfp5ic3HIquwu21fraTKDBCEej8TsOYUjeHpAhG4fjnE0MUmuWohtUxUEtfJheGFwcFESC
-	VsFo8yOrp3LLXHHS6yDfO/XrxHXPeX3UNpHKvpuuMhgNvVQADinSbvFtMIEATJ0JcFJl5aZwfJCWp
-	F1GXHzGDnjRSMbIZlpBYSJ6+289m6x0Y2+ZqGVEipNLUE+dfDSoYbViXU98cA7CNp3fQZw1Y/+mIm
-	qxeOTgkJlbBYWrUTt3kDCqj0tP2xY9UhGrR2SWpTYj5RJl2X+NHNNXABkQ5qs0ocb4ddb4lcxxehq
-	ib/jEqv0xZ3BcNPmFOfIrplZMwIL1DcSVQ2w==;
+	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=Fsud2Lfv9JtpSZrJB1riSCrWC0Z2cCSZyyj2BZeFMZ4=; t=1796420859; x=1797630459; 
+	b=vxLYsodg1F3NFz7i07EDKFNF30U64ee8clN0Jjssr7XbP0pM/vF5QXaPno3qPk4sLwDyy8hvERT
+	vLkl3sjEuxsz3BnFp9z17XqeZ/0wG9DRHD6bscPr/ZvrwAkXtpqe5Lzo+7MyH/6N8DZy1s7uoKZm8
+	rGpaTW3hpuzVvfYSBFCTu5lMWh3b7L3PT3l4toZ7aVzPP31hHcSN6rz6PGNLu0qs9iVX4avAQRXar
+	lqeKkxnezdLgZt20SQEnQ+a0NyRMYcbtxythG0Qizo0ENndaaIofU7l7Lf9P0xMryDLuKy/8T95xv
+	41BbsoTErXG2TRVFxELDG3qmWNUnYN4vHScg==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Subject: [PATCH v3 0/4] video: backlight: Backlight for Kobo Clara 2e
-Date: Fri, 04 Dec 2026 22:44:05 +0100
-Message-Id: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
+Date: Fri, 04 Dec 2026 22:44:09 +0100
+Subject: [PATCH v3 4/4] arm: mach-imx: enable shared gpios
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -57,11 +56,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIACk0E2sC/33NTQ7CIBAF4KsY1mIGKK248h7GBVBq8Yc20KKm6
- d2FujAxxs0kL3nzvQkF460JaLeakDfRBtu5FNh6hXQr3clgW6eMKNCSEAZYXbG8C1EBw2MfBo9
- JyXQjtVRCK5Teem8a+1jIw/Gdw6jORg/ZyY3WhqHzz2Uzktz7w0eCAYttKQnnwGVd7S/m5mRtN
- tY1HcoLkX6MdH4YNBlaF4RXoKGA4suY5/kFXh1KPwkBAAA=
-X-Change-ID: 20261130-bl-aw99703-upstr-163cfacab9cb
+Message-Id: <20261204-bl-aw99703-upstr-v3-4-b98b78720ac2@kemnade.info>
+References: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
+In-Reply-To: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
 To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
  Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, 
  Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
@@ -76,73 +73,43 @@ Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, 
  Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2269; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=2rHRQgMTTXDerKw1cpGRgB3H751UuIpC5iBF/KVR9nI=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrEzQ5eZnV12aB3XaaB+OZfumor2yyejPvq2EoT
- e/60+m6kSSJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxM0OQAKCRCEYUX6QCjc
- 8ZR/D/94lxRdGooBDZKQYWErBEO2iWLb6jRUcCiH3E/lOmHDtC8IWsyKOPagnUtzaW38PqZ9Y+F
- wGrBsUM70WOho/w1sjjYqrCFxSM9bSmLhv/FRvnF46Hye+CRVmQ9mrq98vIOD9p4bu11oqvuQ6N
- x1wGTbM3irdvE2aRCfvaiq+yiifrRBZLp5VkutWTlWNc2KKAkfunzB2jMoi7A+ez4sS3nNoDGOW
- IMGPOGU6jyG44LHqtn5uSwyv5BLCS0RJ6uf2oQpcAzQWHj1uTdPv/H+cqyoEZ9kFnnguzo9WPZu
- 2f7CDFhZsGxCkbHwxtJRuVIKci+GkvHsxdE34EiLgNnDjh+UyQFSqrWzIL/2qZC6taEGXk0X0Zn
- EzCBzD8e/aPK9sw9FdJmE0oRyUAfVbHm3id2XJskTpJ1uAR9Dy5iOP6lM5qmeD1ycGV8LGV+8wl
- 3pxkF0BnpLny9QD1IazN9Fr/jZSOu0lQWp1SSgF8K1966jlJGcufp3MtYq3gtyd5CiyNYTaeKRK
- yxATVuB5pHWKDDPJE+TGt48GZgy5h5s/7IkHZBppJSQYPlHSir1IRYv7GNzoa6ZnZO1DZMM1Oxx
- ieOD+n9m1S8PoGBNttdJ6HBXqWweRMOr8SulUuWOwQ4jkEs2SYYpiNTgkaR+iEyLUz8r8j/sD0u
- rUnSce/hlX8DV9g==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=576; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=SZDDq+kT9+NwzxJD5Yfr3A1GtjR6B3ouiNUf4z6+W1o=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrEzSXViKLV//l9aJOUltJrutALmr43dO6St1ei
+ yKPEsj2WKiJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxM0lwAKCRCEYUX6QCjc
+ 8UxmD/9SAglAOD793kHp4h6ryWLHPOq5DYEbCt1hqMn6Ut4KjY7Kijxbh2I7OJbKvwtHet4vLuu
+ GW5v/pZhTcDPTzgB03+m03O9dpYQRaiRyHnzeBtatyd1VtXDsyiI7cGl7gkR4KcYuBjWTVmX4Xw
+ aU+n7xye9O0FYnDeIp6tVlvZAKb4EDQ90AgwId/j5dwxh3YXH5LKLeZxQqECsaEiVx1QtWX2Xnp
+ pN0+J4dbg2YyehyBZ5Nspevs+OpAcXDHLDm3WmopFQNEbbf5IVq6S3AdhHJFn71xNYogygLgSbA
+ lzElTS4kRHZCStHudMSH2ohnjvey7zQDp4gvaPlpuVahGg6PlWH07Q3jdEAKnP7eHviwKWUpTFv
+ ziCnYrrppM4vKVXvy8kzMNlSOiea7Iy9jaNFIfvadSZyHSM39L8NlUERz+ZOdXvXK8KytAM1P0c
+ A4JINY1gziZRqdVHjuBXv0G/B3PY70ktxo3M0GZEpvkQZp8JhIR7viQ3L15tghDsXMtzUwVpnkG
+ mXIV9/nz5YJ+x2j+54W6raB9epNkjC34NWQXy7bQi7LImcdig1udf9OOyu+OJHbNH1R3TB5CdBo
+ t5eNK/41kLmCeLEAnLsQWK9J50VDjJ8PeRRhjQzAz+oHNkNIgZNfNu1u+8xPldnODBbFOTT8Zbi
+ 6Za2buDnJmgwR7A==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-Add Backlight for Kobo Clara 2e. It has two backlights with deferent
-color temperature. Label them to give userspace a hint what it is and
-avoid referencing it by magic numbers. It requires shared
-gpio support to be enabled for both backlights to show up,
-so if these patches are independently merged, there will be
-commits with only one backlight, but I do not consider that as
-a regression harming bisecting.
+Backlights of Kobo Clara 2e use a shared enable.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
-Changes in v3:
-- remove common.yaml due to not implemented properties
-- remove unused struct members
-- keep enable in sync gpio/regulator state
-- ensure regulator gets disabled on remove
-- track register initialisation state to ensure
-  backlight is only turned on after being properly initialized
-- Link to v2: https://patch.msgid.link/20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info
+ arch/arm/mach-imx/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-Changes in v2:
-- fix number of zeros in binding and code
-- remove fading setting (maybe add bit later with a proper sysfs control)
-- remove runtime pm and set regulator/pin directly
-- use generic suspend from backlight class
-- add some more error checking
-- fix gpio error handling in probe
-- use named intializers
-- remove unused includes
-- Link to v1: https://patch.msgid.link/20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info
+diff --git a/arch/arm/mach-imx/Kconfig b/arch/arm/mach-imx/Kconfig
+index 3f0521c652cb0..67b1e9e4dd743 100644
+--- a/arch/arm/mach-imx/Kconfig
++++ b/arch/arm/mach-imx/Kconfig
+@@ -10,6 +10,7 @@ menuconfig ARCH_MXC
+ 	select PM_OPP if PM
+ 	select SOC_BUS
+ 	select SRAM
++        select HAVE_SHARED_GPIOS
+ 	help
+ 	  Support for Freescale MXC/iMX-based family of processors
+ 
 
----
-Andreas Kemnade (4):
-      dt-bindings: leds: backlight: Add Awinic AW99703 backlight
-      video: backlight: Add Awinic AW99703
-      ARM: dts: imx: Add backlight for Kobo Clara 2e
-      arm: mach-imx: enable shared gpios
-
- .../bindings/leds/backlight/awinic,aw99703.yaml    |  94 +++++
- .../dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi   |  34 +-
- arch/arm/mach-imx/Kconfig                          |   1 +
- drivers/video/backlight/Kconfig                    |  10 +
- drivers/video/backlight/Makefile                   |   1 +
- drivers/video/backlight/aw99703.c                  | 467 +++++++++++++++++++++
- 6 files changed, 605 insertions(+), 2 deletions(-)
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-change-id: 20261130-bl-aw99703-upstr-163cfacab9cb
-
-Best regards,
---  
-Andreas Kemnade <andreas@kemnade.info>
+-- 
+2.47.3
 
