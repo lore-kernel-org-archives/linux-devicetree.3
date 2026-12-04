@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394809;
-	b=tjha7dwfFpkdQJXgh94av1k8N+JFunNkNwXhB1rLW3u9Yfo2REc8Rit7Fwud1LXvgL3n
-	 VJN5y30ndFh4/RbfXaPNuC9lDsaoRSwvBfkjD03kNjIvxQ2iKoXRejWr7mETlLhRa9cpw
-	 FN79j2qpoK88R3M64r8/t/6lu/G+t90SJL1Oj5g8ZFsVXg0POZyCiSnMgMxoowffvR+jn
-	 jz5PK7oFuv97AZU6cx40Ugn64A03pKvbSY9oxVE6+msXV3OyNA+5R0RxbxtZxMZriMOwu
-	 JS+rllaxZYyHDuJsvFKpewpomAr02oeJeAgSXHpIN4iH5O/G8u4V4l0nRBpt2ZaehNA==
+	t=1796394952;
+	b=g8bAr4RwfpvVDN/1emeitlEXrAwDQCi4LzatQOYPtYNNn98fk3NalgpePHJ+xUiTlWQj
+	 YNfJSG5ivVdB6SdiD/1dByLoO3Cf1R3qYdA2BhNclWCqAX4tgCWaGgv33fKjzdnMJ0EpD
+	 l1mw7yzkLLroKl19e73p0O6ELMsMYlgtLnR/7Cvdg64RUyMbuSuDgm8cGWNZ5PJFMTdGd
+	 Dq57QoJPfkDjVS544X2tE+QC++GZf0Y1XxAA1aNJJEyOHs6UcpCUkdwWwfNnNfNB1Y9an
+	 /bzf1A4uc7ijVcLxzLoHL/Y5ZbaEIenZ8QfcrjE8jAtisfzsRMwtPDwML1QU6NXyXBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394952;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=+clWTyOcaN1+r9BI3WSVcfhbddqLWudtbf8MePnNvzM=;
-	b=WsCmEIhR13Y21kDtIHTweAQLg/V5aKFJW4um2bZ45yshPw+9FG675GY61NJe8YvOCT7L
-	 C9HhzIg3OMrXRM67ldCsPGYAeo6wEUokIBqvcS6XO3bnXntxRCwmfWcP4p/AXhGTht1f+
-	 Hvwrg4iYGEVwKrzvBDfuz5JvZUfCVefIrwPT3Wc7ZhlCoROt0ErbNvpXCsNTw4CEr3pCH
-	 H9hfOWYdBQMjNz9s2GwO3HlTkUui05mfQ+DIp/vF8C/zCqcbLWkebV5Ws5rPN03bCPrhF
-	 vt2YEcpFf5vHHim/VNAHbTw6as9evddq4AU3EDIO3VFg9iMbnErf4itY2KzETiOZg6Q==
+	bh=xJNDMKx6H7xf7cy23fpWofumoh572euB8QZcLTRFlUw=;
+	b=Bd8FbTmJPxDV0mtmxXlMkqGVI4O6/eSg/8nfLJRwnsJUYV5crPWERAGiwO2aH1dWBX41
+	 bYmdCj0LU/dT4ApxnhjvxNUxX49DsFtLGcJk6W3dEP93YrI0gO801uI/vOrA50Jj/h9R/
+	 nsHskxTO+LfzhlLjmbDPhxTOw8SSttehQtZUsyyOkd6JED3ZcYHqMmAPbhypAZTA2Vrs0
+	 zKZ+nIoEsk5ZFh/k1a6NDvChuimYIY5IoTvmltyqpzL94cukxYN22CWkgFLNsHHD4E1Hm
+	 WGGT2zjO2Dk+8oOxAZi569Xp15YBXU0qTwBu0TCluC2+3/4vbNv7Sh81lZ1RdzCofoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8BdlvUb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ExgHwx/Z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA7D606A32D
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 14:33:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C38606A685;
+	Fri,  4 Dec 2026 14:35:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8BdlvUb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3243F1F000CE;
-	Fri,  4 Dec 2026 14:33:29 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExgHwx/Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7B4A1F000C2;
+	Fri,  4 Dec 2026 14:35:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394809;
-	bh=+clWTyOcaN1+r9BI3WSVcfhbddqLWudtbf8MePnNvzM=;
+	s=k20260515; t=1796394952;
+	bh=xJNDMKx6H7xf7cy23fpWofumoh572euB8QZcLTRFlUw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g8BdlvUb/5vrtHk2HsgFwznhVt336WLcQsRsZ0bL6/JIcFfMqDVAM+goBpE3xYzN8
-	 WwFnxs3Yfa1+XhGRgCkiLg3B8yyoxTMvOCLbmlb1DAFQpAEPpQvkzaFx53+vovOG1m
-	 awNFgUEl2LdXJee7L5u/73jtdWQuUs5gaWUkUCIOsZ0X9r0uawjy5HsFdz3obGiZHs
-	 K9QLLycKgv1NwBLrkoi9x1aCdSQfDBR1wCAK7ANf0LFhNXnZBZ1SDtXKuNt1oDq+gW
-	 Uk0sxkNUJ972808A+WiH7ou+L/DPMISMeXEZRocCJFJggdjC/m496VpyfvYDtrf3ax
-	 UEydbEIYfCBcg==
-Message-ID: <sashiko-outbox-249982@kernel.org>
+	b=ExgHwx/ZlylzEym1xJYLUAEvXzsKdJ8y7YoKslyVRrJSShA7hZ5aji+wU367JEAvw
+	 Jhbd6WnrQ2fqMXXX1CJr/iOpe4ly41vj9QWHy9m8jrvXv6/94hbI0CYEgXzmE7hWhs
+	 WbcQrqOp7ufCRavA3JLPispP4iT7d2QFCS24oJK+ZUeUmmddThuPx3nQOYUmSnT4G/
+	 tyqH225SubdWJNR18vZRnfMyTJEaJJHw4xkCdWlf/RKhZvZMhf++Jcsr3NDULm9Vvo
+	 7+5wiKCZQp9crl7oay8kujarj6PjidIedB6+5RHDRLXT8vYmKyN7KcE+bn/yCajlBB
+	 o2j1URdYa7O7w==
+Message-ID: <sashiko-outbox-249987@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 1/3] dt-bindings: thermal: Add SpacemiT K3
- temperature sensor
+Subject: Re: [PATCH 3/3] watchdog: starfive: Add jhb100 support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiayu Du" <duge1256@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204142313.137015-2-duge1256@gmail.com>
-References: <20261204142313.137015-1-duge1256@gmail.com>
- <20261204142313.137015-2-duge1256@gmail.com>
+To: "Henry Qin" <henry.qin@starfivetech.com>
+Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204135336.632-4-henry.qin@starfivetech.com>
+References: <20261204135336.632-1-henry.qin@starfivetech.com>
+ <20261204135336.632-4-henry.qin@starfivetech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:33:28 +0000
+Date: Fri, 04 Dec 2026 14:35:51 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,54 +60,104 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: thermal: single-cell interrupt specifier in K3
-  binding example
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] watchdog: starfive: starfive_wdt_start() discards wdt->reload
+  on JHB100 resume
+- [Low] watchdog: starfive: starfive_wdt_int_clr() writes RESTART before
+  LOAD
 --
 
-commit d445d2d037cfe6e5e916d0e1b0155fe7c3e75680
-Author: Jiayu Du <duge1256@gmail.com>
+commit ee0848390c3f02cfdb4636176c3d8234c91dfb17
+Author: Henry Qin <henry.qin@starfivetech.com>
 
-dt-bindings: thermal: Add SpacemiT K3 temperature sensor
+watchdog: starfive: Add jhb100 support
 
-This commit adds the Device Tree binding schema for the SpacemiT K3
-on-die temperature sensor and registers it in MAINTAINERS.
+This commit adds watchdog support for the StarFive JHB100 SoC, introducing
+its register layout, unlock and restart keys, and first-timeout reset mode.
 
-> diff --git a/Documentation/devicetree/bindings/thermal/spacemit,k3-tsenso=
-r.yaml b/Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml
-> new file mode 100644
-> index 0000000000000..9eb72512bdd6e
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml
+> diff --git a/drivers/watchdog/starfive-wdt.c b/drivers/watchdog/starfive-=
+wdt.c
+> index 24909afacd4ee..045b922c76ab8 100644
+> --- a/drivers/watchdog/starfive-wdt.c
+> +++ b/drivers/watchdog/starfive-wdt.c
 
 [ ... ]
 
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/spacemit,k3-clocks.h>
-> +    #include <dt-bindings/reset/spacemit,k3-resets.h>
+> @@ -144,6 +170,23 @@ static const struct starfive_wdt_variant starfive_wd=
+t_jh7110_variant =3D {
+>  	.double_timeout =3D true,
+>  };
+> =20
+> +/* Register layout and configuration for the JHB100 */
+> +static const struct starfive_wdt_variant starfive_wdt_jhb100_variant =3D=
+ {
+> +	.control =3D STARFIVE_WDT_JHB100_CONTROL,
+> +	.load =3D STARFIVE_WDT_JHB100_LOAD,
+> +	.enable =3D STARFIVE_WDT_JHB100_CONTROL,
+> +	.value =3D STARFIVE_WDT_JHB100_VALUE,
+> +	.unlock =3D STARFIVE_WDT_JHB100_LOCK,
+> +	.unlock_key =3D STARFIVE_WDT_JHB100_UNLOCK_KEY,
+> +	.restart =3D STARFIVE_WDT_JHB100_RESTART,
+> +	.restart_key =3D STARFIVE_WDT_JHB100_RESTART_KEY,
+> +	.rst_mode =3D STARFIVE_WDT_JHB100_RST_MODE,
+> +	.enrst_shift =3D STARFIVE_WDT_JHB100_RST_EN_SHIFT,
+> +	.en_shift =3D STARFIVE_WDT_EN_SHIFT,
+> +	.intclr_check =3D false,
+> +	.double_timeout =3D false,
+> +};
+
+[Severity: Medium]
+Does leaving .reload unset here discard wdt->reload on JHB100 system resume?
+
+On resume, starfive_wdt_resume() calls starfive_wdt_start(wdt, wdt->reload):
+
+drivers/watchdog/starfive-wdt.c:starfive_wdt_start() {
+    ...
+	starfive_wdt_set_reload_count(wdt, count);
+	if (count !=3D wdt->count)
+		starfive_wdt_set_count(wdt, wdt->count);
+	starfive_wdt_enable(wdt);
+    ...
+}
+
+With variant->reload unset, starfive_wdt_set_reload_count() only writes
+wdt->reload to LOAD without latching the counter.  The next call then
+overwrites LOAD with wdt->count before starfive_wdt_enable() reloads the
+counter from LOAD, resetting the watchdog to the full timeout.
+
+[ ... ]
+
+> @@ -255,7 +299,12 @@ static int starfive_wdt_int_clr(struct starfive_wdt =
+*wdt)
+>  			return dev_err_probe(wdt->wdd.parent, ret,
+>  					     "watchdog is not ready to clear interrupt.\n");
+>  	}
+> -	writel(STARFIVE_WDT_INTCLR, wdt->base + wdt->variant->int_clr);
 > +
-> +    thermal@d4018000 {
-> +        compatible =3D "spacemit,k3-tsensor";
-> +        reg =3D <0xd4018000 0x100>;
-> +        clocks =3D <&syscon_apbc CLK_APBC_TSEN>,
-> +                 <&syscon_apbc CLK_APBC_TSEN_BUS>;
-> +        clock-names =3D "core", "bus";
-> +        interrupts =3D <61>;
+> +	/* JHB100 restarts the counter by writing the restart key */
+> +	if (wdt->variant->restart)
+> +		writel(wdt->variant->restart_key, wdt->base + wdt->variant->restart);
+> +	else
+> +		writel(STARFIVE_WDT_INTCLR, wdt->base + wdt->variant->int_clr);
+> =20
+>  	return 0;
+>  }
 
 [Severity: Low]
-Should this example use a two-cell interrupt specifier instead of <61>?
+Should writing the JHB100 RESTART key happen in
+starfive_wdt_set_reload_count() instead of starfive_wdt_int_clr()?
 
-SpacemiT K3 uses the RISC-V APLIC interrupt controller (saplic in
-arch/riscv/boot/dts/spacemit/k3.dtsi), which requires #interrupt-cells =3D =
-<2>
-per riscv,aplic.yaml.  Copying this single-cell example into a K3 DTS fails
-dtbs_check and interrupt parsing.
+In starfive_wdt_keepalive(), starfive_wdt_int_clr() runs before
+starfive_wdt_set_reload_count(), so RESTART is written before LOAD and the
+LOAD update does not take effect for that ping.  In starfive_wdt_start(),
+it also writes RESTART while disabled and before LOAD is programmed.
 
-Including dt-bindings/interrupt-controller/irq.h and using a two-cell
-specifier such as <61 IRQ_TYPE_LEVEL_HIGH> would match the K3 hardware.
+Skipping the interrupt-clear write when variant->int_clr is unset and
+extending variant->reload in starfive_wdt_set_reload_count() with a reload
+key would keep LOAD written before RESTART and avoid duplicating the reload
+mechanism.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204142313.1370=
-15-1-duge1256@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204135336.632-=
+1-henry.qin@starfivetech.com?part=3D3
