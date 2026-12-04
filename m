@@ -1,146 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.73
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796386317;
-	b=pvfzQQwMfwzmB+iJxj4PSTa0pYU27GX/SBstYqALJrdRwg9z4QN0ecgrLX6OLA8fc9TB
-	 PacK7fqnyS2QI2HVQoQzI06aBwD9z/13cepf+bjTFsPRcuHwJwrQfD8A4hUB2pvW0x81m
-	 gmYazxXD8m+M5MJZXvjYGBbDOfg44sfU3flkeUP67o5PdQI3h5OBZ4oG5fP/bzH8nNJNg
-	 GA9KyjjPffmrYgmtQejCZbUu4nWOoIEWdOZlv6PJEfRhoejJ2IxWacD8eAJQUbOamRtz3
-	 vHSTZMT/GDSFdktx33p96baNsURsU9L9OzRW9wJBl+Rwj3s9OhIb63XQq8Kq9B3kOyA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386317;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=BC4qMjw6bU/ErYSd8uUog8d8gqtAGP9MbIM1MCPFDDM=;
-	b=PYXu354CzY5GMBszcKqXF8VObJzcWWAtOGokjZlNlSDR3gKuIvO7SbOX97CuVmJTsSjf
-	 omik1Oyr+keL6dFwAyfTMpplV9kdBuOaW/xwLAMxamjWywQPekJlNGGi2eKAPlEs2sVQX
-	 afk1W/5BxcEd3FN5u7YsT8ZuqMfBo2qi7nBi7/UAskrw2yWflmdYNLzJx0hGlDo3oFLAv
-	 VKRh1lgmgC7GJAoXbVSonQ1VZo3IjmeVCTuO08xBM9aja2pKui/BNMU67siRyQYWT7VT8
-	 bAt/SQpHEAZ57xTL2ARACTarZnl5v3IV5Ess5xIDX134bVnAdW+o+EjmcXaWglrDDug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.73
-Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023073.outbound.protection.outlook.com [40.107.44.73])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796386355;
+	b=R/yP4S2n9kkxbXYWoRSTaK7Q9GaSnHS0FdKMQQd9vfRuLwrmjXVtmTwtgAngX60vg8uL
+	 FnzVmTj/qgulPc1Go2+WHbeJl0/KhKP6xvSgpBu1NWAMlvAvTUKSDVux30DhCNQc60uCy
+	 or3voGhWh40wNo66waU5bnlUpzO0aFhA5/h06zI0Ye3uSi1R/nLlD2C20fQpL28Ll0JCE
+	 BWfIwknV2WXJp/bR2/aZMkjWJxJBIlzWLJGHqQjmXB3vfArauwDIMG1+je2Ogf18WzLPf
+	 TOCBpZeI2so4P22AYLA8RV8YX9n7Dqli1E0EunKVcB1rGcAnOS6JFb3dtDceIz4f2ZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386355;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=bHahlYL7gCZH54FwKUw3+Qz0Gx8yP0Bu6OSXOHlIkCo=;
+	b=DLctNt4Wngp49uyAPOmdPy/5UPY2sAIZLBKK6lw4VmsO23mLkpl0zB5HDYbDW2a0X9qU
+	 JgpdTOl9cXYGW3Oc/W81UMkRXJsQzJIj96Rmq7PgaKIkdY6GKDXRzCXIYDRiN6xsbWGAL
+	 PmsNVK0bpiHA8p20OoCpOb6PrNMRn6SRsDw3xW8GG5Bc4sc5hFBBBnuBu1vH19vpXf7Le
+	 MsRdNHCtJ70Y6KzVxaTn2hqLBImfzHA1rkPbaC24PRWyqKGmuA0NamBi0HDCEwWT8LQUd
+	 hPng0ohqER5mBPQ2JMyjA43ugXhXKgXOMMTSiWf8hzysppJYdJIrsqIUP/03LjFEGhg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLNtG0+D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C70E606A32C
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 12:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C70E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FZtGuTn3BzQEvwEqrCYY8Y2UUM6qOU70Aa6fF35yYWqsVHzTnE/ry7/suOT0d9kIPGCp/nbWOULYi0yBhcQn+a44PLZVb+0xO2Tp48HkVx2s8XSJYBBzgSfl7plxJY7VE/uiGSLfK199Y0TTAVyXw3V8e3lGXvCkCmIhbTdg3dHN5xWOV0SGssPYBMSiGKlciwdyDpSLKa2u7p/M6Aevd9n6/gb7E5dqx2JoZGjXht3aZLSC1RaBJUQB2M5RbSloRRTqCU+77Xjfp3BeFQjkMUUG9F3QQXBTRxYnF+Gb7Va2cxzoLb/Xkwn/TrmpKWQTWMSqG+qrExaeS0nE2ko0dQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BC4qMjw6bU/ErYSd8uUog8d8gqtAGP9MbIM1MCPFDDM=;
- b=uUDO7iLi1HmH8ePFcwwyoOJlUPP66hm2lMhDI820BoY7dAZ3obWMb+lL6X6EqFb9K1pxquMJUeDpZVYbe7imQarjD8yB6jZ/Fk7MiAE8IGMn/NRJ9hmdJGFx8c/ZMnlS5sB8ButLE7aQ3t496SpTFAWhAWP22eF8ET98CxLAcPUOBFX+MSCYvgf6iN1zeWlLAQmR1TtlGdC4Ohl/3zGLj37hgzFQmmWhBTQlsoMPtIQg2MtYRZDK8vIUZA9K9PppU7V8GHy8cFhdTqkcEEDpKwJ5FdWfrWillOnuIF4y1gUk9O22gk+r9fnT63ZXbBQ/DDzTxtwLa1bP+wRS8TZUlw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=cixtech.com; dmarc=pass action=none header.from=cixtech.com;
- dkim=pass header.d=cixtech.com; arc=none
-Received: from JH0SPRMB0074.apcprd06.prod.outlook.com (2603:1096:990:63::5) by
- TYQPR06MB8042.apcprd06.prod.outlook.com with HTTP via P2P; Fri, 4 Dec 2026
- 12:11:51 +0000
-Received: from JH0SPRMB0074.apcprd06.prod.outlook.com
- ([fe80::d5a:16db:d97c:df7a]) by JH0SPRMB0074.apcprd06.prod.outlook.com
- ([fe80::d5a:16db:d97c:df7a%5]) with mapi id 15.21.0709.004; Fri, 4 Dec 2026
- 12:11:51 +0000
-From: Luo Liu <Luo.Liu@cixtech.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
-CC: "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, "robh@kernel.org"
-	<robh@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>
-Subject:
- =?utf-8?B?5Zue5aSNOiBbUEFUQ0ggdjEwIDUvNV0gZHJtL2NpeDogYWRkIHRoZSBTa3kx?=
- =?utf-8?Q?_DisplayPort_platform_glue?=
-Thread-Topic: [PATCH v10 5/5] drm/cix: add the Sky1 DisplayPort platform glue
-Thread-Index: AQHdg+S2k0Zxdw6zX0KGagKe1+Og0LdMxrgAgAACsHA=
-Date: Fri, 4 Dec 2026 12:11:51 +0000
-Message-ID:
- <JH0SPRMB00741453E6F70122F4D58DCAF54A2@JH0SPRMB0074.apcprd06.prod.outlook.com>
-References: <20261204114332.280808-1-Luo.Liu@cixtech.com>
- <20261204114332.280808-6-Luo.Liu@cixtech.com>
- <sashiko-outbox-249745@kernel.org>
-In-Reply-To: <sashiko-outbox-249745@kernel.org>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=cixtech.com;
-x-ms-traffictypediagnostic: JH0SPRMB0074:EE_|TYQPR06MB8042:EE_
-x-ms-publictraffictype: Email
-client-request-id: b7e3c01a-1d8f-4573-bfb0-a0406f49aff1
-request-id: d2d68907-a777-4bed-abb5-08df51ffc733
-x-ms-office365-filtering-correlation-id: d2d68907-a777-4bed-abb5-08df51ffc733
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|376014|42112799006|366016|23010399003|4143699003|6133799003|22082099003|18002099003|3023799007|10067099003|56012099006|261102123227099003|261028144727099003|261009221727099003|261009223327099003|261026140227099003|261009221227099003|261022105027099003|261021121427099003|261021123027099003|261026121527099003|261009220027099003|261009223027099003|38070700021;
-x-microsoft-antispam-message-info:
- XybT+sLbSujmQWJ3qlSPLqUkpP55Yjko1/2wGE/XtRcvAKi4S+r6Ofj51JrfCaQfG8AhIRcQooFYUiJzY31qnqt4STzvrPuXb6beTn77Yw5omFY9bHZ4V+GqR+8rEn9l1HA+EInDSGgaeCzfI/ZK/yrlMFl8FmQDOyDFgMTwhnqh5UPiKqevFVBmwOgY83vXGF5XvB+CqGT6dYEldLrCT20NQsplB9Vj9YIyKOdTI0f2zDlK0TYQ8TvVbSeVdD2tMdglpzuXH8loOpGQKZWniVEBN6kT7XeiMzRYZLt/6FXrsJhFNUemOO694mS6QyzjyGaD6KyhMGd/4vyu5xzHOhtTH1MxcX+r0TrhjB5Z306P4V77Gib+NeYbhsoZts2EfIReX+wB6fwJUFLQLbUdh3Dcz1/Qn04tc5ur7lqZvtv//oPrvXNy3H9r1mP2UIdl1RWtkFVoVluYnioikeeHuB+0+se6t7u1WZB5IMPTRjzPk+3WO+kF1b8Ose7Gr7zkDaW7n30IlYMoTb8EOKS5G0BB+lEzayuXyRpJJA1K2H4ZuKXUxje/qXBJXbGNTE+vlMtgb0Wa9yVq7uEPivRXpn/tnXoa7beF6DBCXulAZsHKQUuJu8MbidLPoqZq6mPgsB6wICwaPegSgMjGejWgEu05nU8FVrU5qJoYaBiXopE=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(42112799006)(366016)(23010399003)(4143699003)(6133799003)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261009221727099003)(261009223327099003)(261026140227099003)(261009221227099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026121527099003)(261009220027099003)(261009223027099003)(38070700021);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?L216WVRrL29oakZvZUl5Y1k2WklTMlFDSGx6SWZoWE0xeVZSb3hBUExZWGpu?=
- =?utf-8?B?ekcvd2FRTHR2MXlQMU5uR3kwV0p1UFQzNWlpYjZxbkF3eTZxVldlTkJNMzh0?=
- =?utf-8?B?Q0xESWNiM1pzSEJ0WUNZckh6NkZuNEo0SE5sS3dzRkhsUUJ2TkFEbVNRM1M4?=
- =?utf-8?B?RkdxOTF6TXNuZXRpMnA4azBRMFNrSmM3YU1lS0QvZmthQjMxT05zb2xjdUpq?=
- =?utf-8?B?SGxYMUw3RlQyOFZqbHdsWVV2d3hNeWpuWkkrL1hsanIyaStKYTREdFdmUlh3?=
- =?utf-8?B?VEpTSTgyTzlWZ2FtRkw2WTk3OXlOS05xVmRiUEtYMkhRbytMcXQyeGVpb3hW?=
- =?utf-8?B?SE9kbUZBcUZHSDhzL1F1NVU4eFhNWktZZ0FKTVZGTXlEdVBQZE5NaXdBWjQr?=
- =?utf-8?B?bUhUMkFXZlNYaGxhRXBpLzdrSVFvRFVFOUFTZGF3YjB4TTUrNHlqTnhVdVlS?=
- =?utf-8?B?U2ozVW1BVlQwcUNNUHV6NncrM1JiZ01VWTlQUWhDQmZqdHdGMWpob3dwd1Z2?=
- =?utf-8?B?RVJvbVNWTk14cU9IU2Y2MXNRZUJtTTVVbmlNbFlMOHByWkZoZHA0T1dwM1NQ?=
- =?utf-8?B?OEVIK3JsVWVaOWNGWm1WTmJKekE5a1dleW05cHRmOWhSNjhuRFRBSjU2Q05x?=
- =?utf-8?B?NEFjNEMzVTNqdkNLWjRMeFpVMklzZU5Sb2ZMd1pnQVJiWVh4cjFyc3VMa29B?=
- =?utf-8?B?aUNuTG0vNGR1blBXOE1rM2R3ZEFHaTZmaExpdnRRV1ZyTnZQWnpxd2NPeDcz?=
- =?utf-8?B?SVlRZEFVZ09QNW9vaU0vdGEydGo3WElaaGpockVqVXVjekxFZlE1aEhqdmZW?=
- =?utf-8?B?d3h1THFQSklUOWYrRXpld21pdVdiRlNrZEZ2dFNQRUtvY05tdnBZK0ZVWlho?=
- =?utf-8?B?R0VnU0M2cjZzWDhsM0cwZ3dGc3lRMFYydUxTTEVMTXMvWVcxVEtzYXNObWJE?=
- =?utf-8?B?Sms3a3BRSDJCWjBWZTNrYU5HUjUvZDlOWHY5NGM3YnUxSmFad1NzS0NHWUpn?=
- =?utf-8?B?VkV3OW1zNVNzSkhQVG4vSUR2aHJRY1lSOTBQYU5zazVrbVB0OTVvekZ5eVBv?=
- =?utf-8?B?alJHYXljWE03c2FpVXI2eklQVHFidU8wbTdQQ3NEMXFXd3RaV1lPcXJmRjBp?=
- =?utf-8?B?Q3lQdXhSV3pFb1JtdURRUTZSTmkyQW4xTnptSFZiWk53bGxJWFBpQmZ0blNw?=
- =?utf-8?B?bzU4ZWh6czFlRHNTMUkvaHRMQ3JwcmtYNkRhWVNLdkEreXM1NC9ReCtlaWM3?=
- =?utf-8?B?VFJDa3psRG1iM1E4NzgwNU9sSmVaaWFIVjg1L1RjaFBZVTd5bVB0cWF2UVR1?=
- =?utf-8?B?VmE4UmF2azAydGw3SVZzTWpNMzJVWVJEY0VrSVA1MHpTMWNpeFFrRERSMHhl?=
- =?utf-8?B?NGN1MVAzVVJPNitVN3l6M092UHVzaDFpYnNseTFBUjQ2cTlGdzZNajZUemhC?=
- =?utf-8?B?cVVhRk5kMlp1S0J5NVhvdGpkL3EvaExzR0F5V0gveTM4U3d0SWJlZ1NSR2lQ?=
- =?utf-8?B?WmpLRzJGZVVEckxVM1VwYno4UmtFT3pKdnhrR3RhQ3R0WFlHVDlaQkJCSExL?=
- =?utf-8?B?TzV1MkR0Z0x2enMrOWpvYnBUTkZwOUJnSk82OGdobFZMbWx0TVZEMllSRHJ2?=
- =?utf-8?B?dHN0aEdpTW5ocXlKbWVOMENhYWw3SlRFL2dDSFh6enpadS9ZMVlTbTkxTTl4?=
- =?utf-8?B?SUxsSzFiZmoyTEpEWGwrb1hYT25vMjVjeFlUNWM0amtkVnd5WERwL3hXSThi?=
- =?utf-8?B?TE9QOHRjbzk3WEhRRDVGUGQwRFV3eWl0Y2xBS3F6L0dNOTVpbWRPMWF4REJa?=
- =?utf-8?B?dkJJa1JJVmk5bTNqOXZ4Mm04UnVEUzNQK2VUb0xNVFl4LzZ0dGpLQk5NSURt?=
- =?utf-8?B?eDI0TjcyZmJSNjhLWlZsNElTTGM4M0Vwc1Z6TEh3dTh6MFlERWZCZFdQbFdm?=
- =?utf-8?B?cjVtck9WaWRqRXlienFCaEpBd1NDRG8rK2dIWFc1S09kczBaM1hJcWQzTUJi?=
- =?utf-8?B?dEZhVXVZdU5IM2FOdXZDcGxKdVhpUUQxSmttMzUySm9uWW1jOTZHVjQzWWRv?=
- =?utf-8?B?OFpIU0ZUUmtTWk92MGV6cnVNaWRJcERWdU9ldVRIeFY2UXZLdFNPSVNFTWdp?=
- =?utf-8?B?UnhJb01WRHBEc3VtL2d5b1hKdFBjdTUyYWE3WGZWcHFKWGs4SmNIYnRxRU5q?=
- =?utf-8?B?OXNOQ3hRNmJTUGJjWXFmdE5QT3lDVnZZYXZIV3RFQUJUendDVHBzOWsvMTNo?=
- =?utf-8?B?R0V5cDNzUWZTdXhxU1Y3MFFKT0hrVHNTVEZUVHhIM3Y1MDQ3RWpMU3ErWDZo?=
- =?utf-8?Q?yK42VfbRiv7+//tmVs?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F0D606A32F;
+	Fri,  4 Dec 2026 12:12:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLNtG0+D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9B461F000C2;
+	Fri,  4 Dec 2026 12:12:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796386355;
+	bh=bHahlYL7gCZH54FwKUw3+Qz0Gx8yP0Bu6OSXOHlIkCo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YLNtG0+DO+/+JIT+vUY8aqH4iu/im5ymCFiFgE61fJSfmLR+aONYXvRl/zLAmALX8
+	 cOp03mGMYnDfubkH7kQZzc6LXlkCrSa/akWRYJA7rYuxuvDYnPZwpQhIr4vHn46Eke
+	 vaEUme2Rm3HKTqFFH7dWutgwI79gtx0fbtmijnSC8DyKJmem2CjBBJffJDMAiMyhFJ
+	 rhFzEFAqfpPa7hGbuhMSn0v6K1dbbPQfYnMV/LBMFfv/eW7tJ+BSBaObV0AZP8++Le
+	 wk7YORkbx4U/R3BFbPHcPxaZnGz8ysz2+9bpdKwTdbSV6wgU7zKjofmC7P0KhzbNwl
+	 4lmKin99QWyIg==
+Message-ID: <sashiko-outbox-249765@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 04/24] ASoC: qcom: sdw: add per-direction stream
+ runtimes for multi_direction links
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204113101.1141644-5-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261204113101.1141644-5-srinivas.kandagatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 12:12:33 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -149,145 +60,279 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: JH0SPRMB0074.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d2d68907-a777-4bed-abb5-08df51ffc733
-X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 12:11:51.0402
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 0409f77a-e53d-4d23-943e-ccade7cb4811
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: sTSQ1mVsw7P41UiufiT1y8cjn0n4eGukovlJw3aXy8WfWbC3OWX5WPQF5h8jZjQDfC99+6BF5qsdvubbuYxrDg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYQPR06MB8042
 
-DQoNCj4gLS0tLS3pgq7ku7bljp/ku7YtLS0tLQ0KPiDlj5Hku7bkuro6IHNhc2hpa28tYm90QGtl
-cm5lbC5vcmcgPHNhc2hpa28tYm90QGtlcm5lbC5vcmc+DQo+IOWPkemAgeaXtumXtDogMjAyNuW5
-tDEy5pyINOaXpSAyMDowMg0KPiDmlLbku7bkuro6IEx1byBMaXUgPEx1by5MaXVAY2l4dGVjaC5j
-b20+DQo+IOaKhOmAgTogZHJpLWRldmVsQGxpc3RzLmZyZWVkZXNrdG9wLm9yZzsgZGV2aWNldHJl
-ZUB2Z2VyLmtlcm5lbC5vcmc7DQo+IHJvYmhAa2VybmVsLm9yZzsgY29ub3IrZHRAa2VybmVsLm9y
-Zw0KPiDkuLvpopg6IFJlOiBbUEFUQ0ggdjEwIDUvNV0gZHJtL2NpeDogYWRkIHRoZSBTa3kxIERp
-c3BsYXlQb3J0IHBsYXRmb3JtIGdsdWUNCj4gDQo+IEVYVEVSTkFMIEVNQUlMDQo+IA0KPiBUaGFu
-ayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJldmlldyBmb3VuZCAzIHBv
-dGVudGlhbCBpc3N1ZXMgdG8NCj4gY29uc2lkZXI6DQo+IC0gW01lZGl1bV0gZHJtL2JyaWRnZTog
-dHJpbGluZWFyOiB1bmxvY2tlZCBkZXZpY2VfbGlua19yZW1vdmUoKSBVQUYgb24NCj4gICBkcC0+
-ZGV2DQo+IC0gW01lZGl1bV0gZHJtL2JyaWRnZTogdHJpbGluZWFyOiBtaXNzaW5nIGRwLT5yZWxl
-YXNlZCBjaGVjayBpbg0KPiAgIGRwdHhfYnJpZGdlX21vZGVfc2V0KCkNCj4gLSBbTG93XSBkcm0v
-Y2l4OiBicmlkZ2UgZ2x1ZSBwbGFjZWQgaW4gdG9wLWxldmVsIGRybS9jaXgvIGluc3RlYWQgb2YN
-Cj4gICBkcm0vYnJpZGdlLw0KPiAtLQ0KPiANCj4gY29tbWl0IDFlNDE0NTE4OGIzNmMzNTMyMDg4
-NjczNTgzY2U0OWQ0YjEwMGI1YjkNCj4gQXV0aG9yOiBMdW8gTGl1IDxMdW8uTGl1QGNpeHRlY2gu
-Y29tPg0KPiANCj4gZHJtL2NpeDogYWRkIHRoZSBTa3kxIERpc3BsYXlQb3J0IHBsYXRmb3JtIGds
-dWUNCj4gDQo+IFRoaXMgY29tbWl0IGFkZHMgdGhlIENpeCBTa3kxIHBsYXRmb3JtIGdsdWUgZHJp
-dmVyIHRoYXQgbWFwcyB0aGUgUkNTVSB2aWRlbw0KPiBhZGFwdGVyIHJlZ2lzdGVycyBhbmQgYmlu
-ZHMgdGhlIHNoYXJlZCBUcmlsaW5lYXIgRGlzcGxheVBvcnQgYnJpZGdlIGRyaXZlci4NCj4gDQo+
-IFsgLi4uIF0NCj4gDQo+ID4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvZ3B1L2RybS9LY29uZmlnIGIv
-ZHJpdmVycy9ncHUvZHJtL0tjb25maWcgaW5kZXgNCj4gPiA2MTExMWQ1MGIxYzY1Li5hMTgwOGRi
-OGI5YzhhIDEwMDY0NA0KPiA+IC0tLSBhL2RyaXZlcnMvZ3B1L2RybS9LY29uZmlnDQo+ID4gKysr
-IGIvZHJpdmVycy9ncHUvZHJtL0tjb25maWcNCj4gPiBAQCAtMzExLDYgKzMxMSw3IEBAIHNvdXJj
-ZSAiZHJpdmVycy9ncHUvZHJtL2FzcGVlZC9LY29uZmlnIg0KPiA+ICBzb3VyY2UgImRyaXZlcnMv
-Z3B1L2RybS9hc3QvS2NvbmZpZyINCj4gPiAgc291cmNlICJkcml2ZXJzL2dwdS9kcm0vYXRtZWwt
-aGxjZGMvS2NvbmZpZyINCj4gPiAgc291cmNlICJkcml2ZXJzL2dwdS9kcm0vYnJpZGdlL0tjb25m
-aWciDQo+ID4gK3NvdXJjZSAiZHJpdmVycy9ncHUvZHJtL2NpeC9LY29uZmlnIg0KPiA+ICBzb3Vy
-Y2UgImRyaXZlcnMvZ3B1L2RybS9ldG5hdml2L0tjb25maWciDQo+ID4gIHNvdXJjZSAiZHJpdmVy
-cy9ncHUvZHJtL2V4eW5vcy9LY29uZmlnIg0KPiA+ICBzb3VyY2UgImRyaXZlcnMvZ3B1L2RybS9m
-c2wtZGN1L0tjb25maWciDQo+ID4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvZ3B1L2RybS9NYWtlZmls
-ZSBiL2RyaXZlcnMvZ3B1L2RybS9NYWtlZmlsZSBpbmRleA0KPiA+IDJjNmJjMDkzYTkyM2EuLjZl
-ZDc0NTZiYjk5M2EgMTAwNjQ0DQo+ID4gLS0tIGEvZHJpdmVycy9ncHUvZHJtL01ha2VmaWxlDQo+
-ID4gKysrIGIvZHJpdmVycy9ncHUvZHJtL01ha2VmaWxlDQo+ID4gQEAgLTE2OSw2ICsxNjksNyBA
-QCBvYmoteSAgICAgICAgICAgICAgICAgICAgICs9IHRlc3RzLw0KPiA+ICBvYmotJChDT05GSUdf
-RFJNX01JUElfREJJKSArPSBkcm1fbWlwaV9kYmkubw0KPiA+ICBvYmotJChDT05GSUdfRFJNX01J
-UElfRFNJKSArPSBkcm1fbWlwaV9kc2kubw0KPiA+ICBvYmoteSAgICAgICAgICAgICAgICAgICAg
-ICAgICs9IGFybS8NCj4gPiArb2JqLXkgICAgICAgICAgICAgICAgICAgICAgICArPSBjaXgvDQo+
-ID4gIG9iai15ICAgICAgICAgICAgICAgICAgICAgICAgKz0gY2xpZW50cy8NCj4gPiAgb2JqLXkg
-ICAgICAgICAgICAgICAgICAgICAgICArPSBkaXNwbGF5Lw0KPiA+ICBvYmotJChDT05GSUdfRFJN
-X1RUTSkgICAgICAgICs9IHR0bS8NCj4gDQo+IFtTZXZlcml0eTogTG93XQ0KPiBTaG91bGQgdGhp
-cyBicmlkZ2UgcGxhdGZvcm0gZ2x1ZSBsaXZlIHVuZGVyIGRyaXZlcnMvZ3B1L2RybS9icmlkZ2Uv
-IChvcg0KPiBkcml2ZXJzL2dwdS9kcm0vYnJpZGdlL3RyaWxpbmVhci8pIHJhdGhlciB0aGFuIGEg
-bmV3IHRvcC1sZXZlbA0KPiBkcml2ZXJzL2dwdS9kcm0vY2l4LyBkaXJlY3Rvcnk/DQo+IA0KPiBk
-cml2ZXJzL2dwdS9kcm0vY2l4LyBjb250YWlucyBubyBkcm1fZHJpdmVyLCBvbmx5IGEgc2luZ2xl
-IDE4MS1saW5lIHdyYXBwZXIgZm9yDQo+IHRoZSBUcmlsaW5lYXIgYnJpZGdlIGRyaXZlci4gIFB1
-dHRpbmcgaXQgYXQgdGhlIHRvcCBsZXZlbCBleHBvc2VzIERSTV9DSVhfRFANCj4gb3V0c2lkZSB0
-aGUgRGlzcGxheSBJbnRlcmZhY2UgQnJpZGdlcyBtZW51IGFuZCBhZGRzIGZvdXIgZXh0cmEgS2Nv
-bmZpZy9NYWtlZmlsZQ0KPiBmaWxlcywgd2hlcmVhcyBjb21wYXJhYmxlIFNvQyBicmlkZ2Ugd3Jh
-cHBlcnMgc3VjaCBhcw0KPiBkcml2ZXJzL2dwdS9kcm0vYnJpZGdlL3RoMTUyMC1kdy1oZG1pLmMg
-YW5kDQo+IGRyaXZlcnMvZ3B1L2RybS9icmlkZ2UvY2FkZW5jZS9jZG5zLW1oZHA4NTQ2LWo3MjFl
-LmMgc2l0IHVuZGVyDQo+IGRyaXZlcnMvZ3B1L2RybS9icmlkZ2UvLg0KDQoNClRoZSBDSVggZGly
-ZWN0b3J5IGlzIGludGVudGlvbmFsLiBJdCBpcyBub3QgYSB3cmFwcGVyIGFyb3VuZCB0aGUNClRy
-aWxpbmVhciBicmlkZ2U6IGl0IGltcGxlbWVudHMgdGhlIENJWC1zcGVjaWZpYyBzaWRlLCBuYW1l
-bHkgdGhlIFJDU1UNCnZpZGVvLWFkYXB0ZXIgZm9ybWF0IGFuZCBwaXhlbC1wZXItY3ljbGUgcHJv
-Z3JhbW1pbmcsIGFuZCBpdCBzdXBwbGllcw0KdGhlIHBlci1jb21wYXRpYmxlIHBsYXRmb3JtIGRh
-dGEgKFVTQi1DIHZlcnN1cyBuYXRpdmUgRFAsIG91dC1vZi1iYW5kDQpIUEQsIGxpbmsgbGltaXRz
-KSB0aGF0IHRoZSBzaGFyZWQgY29kZSBpbiBkcml2ZXJzL2dwdS9kcm0vYnJpZGdlLw0KdHJpbGlu
-ZWFyLyBtdXN0IG5vdCBrbm93IGFib3V0Lg0KDQpUaGF0IGNvZGUgd2lsbCBrZWVwIGdyb3dpbmcg
-YXMgbW9yZSBDSVggU29DcyBhbmQgb3V0cHV0IHZhcmlhbnRzIChlRFAsDQpIRE1JIHRocm91Z2gg
-YSBjb252ZXJ0ZXIpIGFyZSBzdXBwb3J0ZWQsIGVhY2ggd2l0aCBpdHMgb3duIHJlZ2lzdGVyDQps
-YXlvdXQgYW5kIHF1aXJrcy4gS2VlcGluZyBpdCBpbiBhIHByaXZhdGUgdmVuZG9yIGRpcmVjdG9y
-eSBrZWVwcyB0aGUNClRyaWxpbmVhciBjb2RlIFNvQy1hZ25vc3RpYyBhbmQgZ2l2ZXMgdGhlIENJ
-WCBjb2RlIGEgc3RhYmxlIGhvbWUgaW5zdGVhZA0Kb2YgbW92aW5nIGl0IGxhdGVyLiBJZiB0aGUg
-S2NvbmZpZyBtZW51IHBsYWNlbWVudCBpcyB0aGUgY29uY2VybiByYXRoZXINCnRoYW4gdGhlIGRp
-cmVjdG9yeSwgSSBjYW4gc291cmNlIHRoZSBDSVggS2NvbmZpZyBmcm9tIHRoZSBicmlkZ2UgbWVu
-dS4NCg0KDQo+IA0KPiBbIC4uLiBdDQo+IA0KPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL2dwdS9k
-cm0vY2l4L2RwdHgvY2l4X2RwdHguYw0KPiA+IGIvZHJpdmVycy9ncHUvZHJtL2NpeC9kcHR4L2Np
-eF9kcHR4LmMNCj4gPiBuZXcgZmlsZSBtb2RlIDEwMDY0NA0KPiA+IGluZGV4IDAwMDAwMDAwMDAw
-MDAuLmUyNWIzYjM2NWQ3YjgNCj4gPiAtLS0gL2Rldi9udWxsDQo+ID4gKysrIGIvZHJpdmVycy9n
-cHUvZHJtL2NpeC9kcHR4L2NpeF9kcHR4LmMNCj4gDQo+IFsgLi4uIF0NCj4gDQo+ID4gK3N0YXRp
-YyB2b2lkIGNpeF9kcHR4X3JlbW92ZShzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2KSB7DQo+
-ID4gKyAgICAgdHJpbGluZWFyX2RwdHhfcmVtb3ZlKHBsYXRmb3JtX2dldF9kcnZkYXRhKHBkZXYp
-KTsNCj4gPiArfQ0KPiANCj4gW1NldmVyaXR5OiBNZWRpdW1dDQo+IENhbiBjaXhfZHB0eF9yZW1v
-dmUoKSBhbGxvdyBkcC0+ZGV2IHRvIGJlIGZyZWVkIHdoaWxlIGRwdHhfYnJpZGdlX2RldGFjaCgp
-IGlzDQo+IHN0aWxsIGFib3V0IHRvIHBhc3MgaXQgdG8gZGV2aWNlX2xpbmtfcmVtb3ZlKCk/DQo+
-IA0KPiBDUFUwIChicmlkZ2UgZGV0YWNoKSAgICAgICAgICAgICAgQ1BVMSAocGxhdGZvcm0gZGV2
-aWNlIGRlbGV0ZSkNCj4gZHB0eF9icmlkZ2VfZGV0YWNoKCkNCj4gICBsb2NrKCZkcC0+bG9jaykN
-Cj4gICBjb25zdW1lciA9IGRwLT5saW5rX2NvbnN1bWVyDQo+ICAgZHAtPmxpbmtfY29uc3VtZXIg
-PSBOVUxMDQo+ICAgdW5sb2NrKCZkcC0+bG9jaykNCj4gICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgIGRldmljZV91bnJlZ2lzdGVyKGRwLT5kZXYpDQo+ICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgIGRldmljZV9kZWwoZHAtPmRldikNCj4gICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICBjaXhfZHB0eF9yZW1vdmUoKQ0KPiAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgZHB0eF9kZWluaXQoKQ0KPiAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBsb2NrKCZkcC0+bG9jaykNCj4gICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLyogbGlua19jb25zdW1lciA9PSBOVUxM
-DQo+ICovDQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHVubG9j
-aygmZHAtPmxvY2spDQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZGV2
-aWNlX2xpbmtzX3B1cmdlKGRwLT5kZXYpDQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgIHB1dF9kZXZpY2UoZHAtPmRldikgLyogZnJlZWQgKi8NCj4gICBkZXZpY2VfbGlua19y
-ZW1vdmUoY29uc3VtZXIsDQo+ICAgICAgICAgICAgICAgICAgICAgIGRwLT5kZXYpICA8LS0gdXNl
-LWFmdGVyLWZyZWUNCj4gDQo+IHRyaWxpbmVhcl9kcHR4X3Byb2JlKCkgc3RvcmVzIGRwLT5kZXYg
-d2l0aG91dCB0YWtpbmcgYSBkZXZpY2UgcmVmZXJlbmNlLCBhbmQNCj4gZHB0eF9icmlkZ2VfYXR0
-YWNoKCkgYWRkcyBhIERMX0ZMQUdfU1RBVEVMRVNTIGxpbmssIHNvIHJlbW92aW5nIHRoZSBzdXBw
-bGllcg0KPiBkZXZpY2UgZG9lcyBub3QgdW5iaW5kIHRoZSBjb25zdW1lciBmaXJzdC4gIEJlY2F1
-c2UgZHB0eF9icmlkZ2VfZGV0YWNoKCkNCj4gY2xlYXJzIGRwLT5saW5rX2NvbnN1bWVyIGFuZCBk
-cm9wcyBkcC0+bG9jayBiZWZvcmUgY2FsbGluZw0KPiBkZXZpY2VfbGlua19yZW1vdmUoKSwgZHB0
-eF9kZWluaXQoKSByZXR1cm5zIGltbWVkaWF0ZWx5IGFuZCBkZXZpY2VfZGVsKCkNCj4gcHVyZ2Vz
-IHRoZSBsaW5rIGFuZCBmcmVlcyBkcC0+ZGV2IGJlZm9yZSBkZXZpY2VfbGlua19yZW1vdmUoKSB3
-YWxrcw0KPiBzdXBwbGllci0+bGlua3MuY29uc3VtZXJzLg0KPiANCj4gQ2FsbGluZyBkZXZpY2Vf
-bGlua19yZW1vdmUoKSB3aGlsZSBzdGlsbCBob2xkaW5nIGRwLT5sb2NrIGluDQo+IGRwdHhfYnJp
-ZGdlX2RldGFjaCgpIChtYXRjaGluZyB0aGUgZHAtPmxvY2sgLT4gZGV2aWNlX2xpbmtzX3dyaXRl
-X2xvY2sNCj4gb3JkZXJpbmcgYWxyZWFkeSB1c2VkIGluIGRwdHhfYnJpZGdlX2F0dGFjaCgpKSB3
-b3VsZCBzZXJpYWxpemUgbGluayByZW1vdmFsIHdpdGgNCj4gZHB0eF9kZWluaXQoKS4NCj4gDQo+
-IFtTZXZlcml0eTogTWVkaXVtXQ0KPiBDYW4gZHB0eF9icmlkZ2VfbW9kZV9zZXQoKSBkZXJlZmVy
-ZW5jZSBhIGZyZWVkIGRwLT5kZXYgaWYgY2l4X2RwdHhfcmVtb3ZlKCkNCj4gcnVucyBiZXR3ZWVu
-IGRwLT5vcHMtPmRldGVjdCgpIGFuZCByZWFjcXVpcmluZyBkcC0+bG9jaz8NCj4gDQo+IENQVTAg
-KG1vZGVzZXQpICAgICAgICAgICAgICAgICAgICBDUFUxIChwbGF0Zm9ybSBkZXZpY2UgZGVsZXRl
-KQ0KPiBkcHR4X2JyaWRnZV9tb2RlX3NldCgpDQo+ICAgZHAtPm9wcy0+ZGV0ZWN0KGRwKQ0KPiAg
-ICAgLyogbG9ja3MsIGNoZWNrcyByZWxlYXNlZCwNCj4gICAgICAgIHVubG9ja3MgKi8NCj4gICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGRldmljZV91bnJlZ2lzdGVyKGRwLT5kZXYp
-DQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGNpeF9kcHR4X3JlbW92ZSgp
-DQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZHB0eF9kZWluaXQoKQ0K
-PiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZHAtPnJlbGVhc2VkID0g
-dHJ1ZQ0KPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZGV2aWNlX2xp
-bmtfcmVtb3ZlKC4uLikNCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgcHV0
-X2RldmljZShkcC0+ZGV2KSAvKiBmcmVlZCAqLw0KPiAgIGd1YXJkKG11dGV4KSgmZHAtPmxvY2sp
-DQo+ICAgLyogbm8gZHAtPnJlbGVhc2VkIGNoZWNrICovDQo+ICAgZGV2X2RiZyhkcC0+ZGV2LCAu
-Li4pICA8LS0gdXNlLWFmdGVyLWZyZWUNCj4gDQo+IGRwdHhfYnJpZGdlX21vZGVfc2V0KCkgcmVs
-ZWFzZXMgZHAtPmxvY2sgd2hlbiBkcC0+b3BzLT5kZXRlY3QoKSByZXR1cm5zIGFuZA0KPiBkb2Vz
-IG5vdCByZS1jaGVjayBkcC0+cmVsZWFzZWQgYWZ0ZXIgcmVhY3F1aXJpbmcgaXQuICBCZWNhdXNl
-IGRwLT5icmlkZ2Uga2VlcHMNCj4gZHAgYWxpdmUgYWZ0ZXIgZHAtPmRldiBpcyBmcmVlZCwgZHB0
-eF9icmlkZ2VfbW9kZV9zZXQoKSBtdXRhdGVzIHN0YXRlIG9uIGENCj4gcmVsZWFzZWQgYnJpZGdl
-IGFuZCBkZXJlZmVyZW5jZXMgZnJlZWQgZHAtPmRldiBpbiBkZXZfZGJnKCkgd2hlbiBkeW5hbWlj
-DQo+IGRlYnVnIGlzIGVuYWJsZWQuDQo+IA0KPiBDaGVja2luZyBkcC0+cmVsZWFzZWQgYW5kIHJl
-dHVybmluZyAtRU5PREVWIGltbWVkaWF0ZWx5IGFmdGVyIGFjcXVpcmluZw0KPiBkcC0+bG9jayBp
-biBkcHR4X2JyaWRnZV9tb2RlX3NldCgpIHdvdWxkIGNsb3NlIHRoaXMgd2luZG93Lg0KPiANCj4g
-LS0NCj4gU2FzaGlrbyBBSQ0KPiByZXZpZXcgwrcgaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNo
-c2V0LzIwMjYxMjA0MTE0MzMyLjI4MDgwOC0xLUx1by5MaXVAYw0KPiBpeHRlY2guY29tP3BhcnQ9
-NQ0K
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] ASoC: qcom: sdw: leak and skipped master DAI in
+  qcom_snd_sdw_setup_dir()
+- [High] ASoC: soc-dai: NULL ops dereference in
+  snd_soc_dai_get/set_stream()
+- [High] ASoC: qcom: missing qcom_snd_is_sdw_dai() guard in
+  qcom_snd_sdw_shutdown()
+- [Medium] ASoC: qcom: sdw: state check misses SDW_STREAM_RELEASED after
+  hw_free
+- [Low] ASoC: qcom: sdw: un-updated qcom_snd_sdw_get_stream() and
+  startup kernel-doc
+- [Low] ASoC: qcom: sdw: stale sdw_release_stream() doc in
+  qcom_snd_sdw_startup()
+--
+
+commit 4ced7dc60766c6a8522f7fc64244cb10f6e35c6f
+Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+
+ASoC: qcom: sdw: add per-direction stream runtimes for multi_direction links
+
+This commit splits the Qualcomm SoundWire startup, prepare, hw_free, and
+shutdown helpers into per-direction operations so that multi_direction_code=
+cs
+links allocate and manage separate sdw_stream_runtime instances for playback
+and capture.  It also adds a sdw_find_dir_stream() helper and suffixes
+allocated stream names with "-Playback" or "-Capture".
+
+> diff --git a/sound/soc/qcom/sdw.c b/sound/soc/qcom/sdw.c
+> index e19adb7c750b0..35b35f43d6fed 100644
+> --- a/sound/soc/qcom/sdw.c
+> +++ b/sound/soc/qcom/sdw.c
+
+[ ... ]
+
+> +static struct sdw_stream_runtime *
+> +sdw_find_dir_stream(struct snd_soc_pcm_runtime *rtd, int dir)
+> +{
+> +	struct snd_soc_dai *codec_dai;
+> +	struct sdw_stream_runtime *sr;
+> +	int i;
+> +
+> +	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+> +		if (!snd_soc_dai_stream_valid(codec_dai, dir))
+> +			continue;
+> +		sr =3D snd_soc_dai_get_stream(codec_dai, dir);
+> +		if (!IS_ERR(sr) && sr)
+> +			return sr;
+> +	}
+> +	return NULL;
+> +}
+
+[Severity: High]
+Can calling snd_soc_dai_get_stream() here cause a NULL pointer dereference
+when a codec DAI leaves dai->driver->ops as NULL?
+
+Unlike the other helpers in sound/soc/soc-dai.c, snd_soc_dai_get_stream()
+and snd_soc_dai_set_stream() dereference dai->driver->ops->get_stream and
+->set_stream without checking dai->driver->ops for NULL.  Because
+qcom_snd_sdw_shutdown() now calls sdw_find_dir_stream() without checking
+qcom_snd_is_sdw_dai(), closing speaker playback on QCS8550 boards using
+aw88166 (which has .ops =3D=3D NULL on PRIMARY_MI2S_RX in
+qcs8550-ayntec-common.dtsi) dereferences NULL dai->driver->ops and oopses.
+
+[ ... ]
+
+> @@ -50,43 +96,42 @@ static bool qcom_snd_is_sdw_dai(int id)
+>  	return false;
+>  }
+> =20
+> -/**
+> - * qcom_snd_sdw_startup() - Helper to start Soundwire stream for SoC aud=
+io card
+> - * @substream: The PCM substream from audio, as passed to snd_soc_ops->s=
+tartup()
+> - *
+> - * Helper for the SoC audio card (snd_soc_ops->startup()) to allocate an=
+d set
+> - * Soundwire stream runtime to each codec DAI.
+> - *
+> - * The shutdown() callback should call sdw_release_stream() on the same
+> - * sdw_stream_runtime.
+> - *
+> - * Return: 0 or errno
+> +/*
+> + * Allocate a stream runtime for one direction and set it on the codec D=
+AIs
+> + * of that direction.
+>   */
+> -int qcom_snd_sdw_startup(struct snd_pcm_substream *substream)
+> +static int qcom_snd_sdw_setup_dir(struct snd_soc_pcm_runtime *rtd, int d=
+ir)
+>  {
+> -	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
+> -	struct snd_soc_dai *cpu_dai =3D snd_soc_rtd_to_cpu(rtd, 0);
+> -	u32 rx_ch[SDW_MAX_PORTS], tx_ch[SDW_MAX_PORTS];
+> +	const char *cpu_name =3D snd_soc_rtd_to_cpu(rtd, 0)->name;
+>  	struct sdw_stream_runtime *sruntime;
+>  	struct snd_soc_dai *codec_dai;
+> +	u32 rx_ch[SDW_MAX_PORTS], tx_ch[SDW_MAX_PORTS];
+>  	u32 rx_ch_cnt =3D 0, tx_ch_cnt =3D 0;
+>  	int ret, i, j;
+> +	bool used =3D false;
+> =20
+> -	if (!qcom_snd_is_sdw_dai(cpu_dai->id))
+> +	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+> +		if (snd_soc_dai_stream_valid(codec_dai, dir)) {
+> +			used =3D true;
+> +			break;
+> +		}
+> +	}
+> +	if (!used)
+>  		return 0;
+> =20
+> -	sruntime =3D sdw_alloc_stream(cpu_dai->name, SDW_STREAM_PCM);
+> +	sruntime =3D qcom_snd_sdw_alloc_stream(cpu_name, dir);
+>  	if (!sruntime)
+>  		return -ENOMEM;
+> =20
+>  	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+> -		ret =3D snd_soc_dai_set_stream(codec_dai, sruntime,
+> -					     substream->stream);
+> +		if (!snd_soc_dai_stream_valid(codec_dai, dir))
+> +			continue;
+> +
+> +		ret =3D snd_soc_dai_set_stream(codec_dai, sruntime, dir);
+>  		if (ret < 0 && ret !=3D -ENOTSUPP) {
+>  			dev_err(rtd->dev, "Failed to set sdw stream on %s\n", codec_dai->name=
+);
+> -			goto err_set_stream;
+> +			goto err;
+>  		} else if (ret =3D=3D -ENOTSUPP) {
+> -			/* Ignore unsupported */
+>  			continue;
+>  		}
+
+[Severity: High]
+Does filtering by snd_soc_dai_stream_valid() here skip direction-mismatched
+SoundWire master DAIs and leak sruntime and sruntime->name?
+
+On SM8650 WCD Capture (wcd-capture-dai-link in sm8650-hdk.dts), swr2 has
+qcom,dout-ports =3D <1>, so qcom_swrm_register_dais() registers DAI 0
+(<&swr2 0>) as playback-only.  Previously <&swr2 0> still received and
+returned sruntime, whereas now both qcom_snd_sdw_setup_dir() and
+sdw_find_dir_stream() skip it, breaking master stream assignment and leaving
+sdw_find_dir_stream() to return NULL at shutdown because <&wcd939x 1> has no
+.get_stream.
+
+Links that match qcom_snd_is_sdw_dai() but only have non-SoundWire codecs
+(such as va-dai-link on TX_CODEC_DMA_TX_3 with <&lpass_vamacro 0> in
+sm8550-mtp.dts) also allocate sruntime and its kasprintf()-allocated name
+here, skip every codec on -ENOTSUPP, and leak both allocations on every
+open/close cycle.
+
+[ ... ]
+
+> +/**
+> + * qcom_snd_sdw_startup() - Helper to start Soundwire stream for SoC aud=
+io card
+> + * @substream: The PCM substream from audio, as passed to snd_soc_ops->s=
+tartup()
+> + *
+> + * Helper for the SoC audio card (snd_soc_ops->startup()) to allocate an=
+d set
+> + * Soundwire stream runtime to each codec DAI.
+> + *
+> + * The shutdown() callback should call sdw_release_stream() on the same
+> + * sdw_stream_runtime.
+> + *
+> + * Return: 0 or errno
+> + */
+
+[Severity: Low]
+Should this kernel-doc be updated to say that shutdown() must call
+qcom_snd_sdw_shutdown() instead of sdw_release_stream()?
+
+Now that qcom_snd_sdw_alloc_stream() allocates sr->name with kasprintf()
+and qcom_snd_sdw_startup() can allocate a second runtime on
+multi_direction_codecs links, calling sdw_release_stream() directly leaks
+sr->name and any opposite-direction stream runtime.
+
+[ ... ]
+
+> +	if (rtd->dai_link->multi_direction_codecs) {
+> +		struct sdw_stream_runtime *sr_opp =3D
+> +			sdw_find_dir_stream(rtd, substream->stream ^ 1);
+> +
+> +		/* Skip if no slave registered at hw_params (e.g. VI off) */
+> +		if (sr_opp && sr_opp->state !=3D SDW_STREAM_ALLOCATED) {
+> +			ret =3D qcom_snd_sdw_prepare_dir(rtd,
+> +						       substream->stream ^ 1);
+> +			if (ret) {
+> +				struct sdw_stream_runtime *sr =3D
+> +					sdw_find_dir_stream(rtd, substream->stream);
+> +				if (sr) {
+> +					sdw_disable_stream(sr);
+> +					sdw_deprepare_stream(sr);
+> +				}
+> +				return ret;
+> +			}
+> +		}
+>  	}
+
+[Severity: Medium]
+Does checking sr_opp->state !=3D SDW_STREAM_ALLOCATED fail on a second
+hw_params/prepare cycle after hw_free when no opposite-direction slave
+registers?
+
+During hw_free (or hw_params error rollback), qcom_swrm_hw_free() calls
+sdw_stream_remove_master(), which sets sr_opp->state to SDW_STREAM_RELEASED
+once master_list is empty rather than back to SDW_STREAM_ALLOCATED.  On the
+next hw_params without an opposite-direction slave (for example, V/I sense
+disabled), sdw_stream_add_master() leaves sr_opp->state as
+SDW_STREAM_RELEASED, so qcom_snd_sdw_prepare() calls
+sdw_prepare_stream(sr_opp), which fails with -EINVAL and tears down the
+primary stream.
+
+qcom_snd_sdw_hw_free() uses the same sr->state !=3D SDW_STREAM_ALLOCATED
+guard, so it can also invoke sdw_disable_stream() and sdw_deprepare_stream()
+on an unprepared opposite-direction stream in SDW_STREAM_RELEASED or
+SDW_STREAM_CONFIGURED state.
+
+[ ... ]
+
+> @@ -188,9 +299,16 @@ EXPORT_SYMBOL_GPL(qcom_snd_sdw_get_stream);
+
+[Severity: Low]
+Should qcom_snd_sdw_get_stream() also delegate to sdw_find_dir_stream()
+instead of keeping its open-coded loop?
+
+qcom_swrm_get_sdw_stream() ignores its direction argument and returns
+ctrl->sruntime[dai->id], so without snd_soc_dai_stream_valid() filtering,
+qcom_snd_sdw_get_stream() can return the opposite direction's stream on
+multi_direction_codecs links.  The startup kernel-doc also still directs
+callers to sdw_release_stream() rather than qcom_snd_sdw_shutdown().
+
+>  void qcom_snd_sdw_shutdown(struct snd_pcm_substream *substream)
+>  {
+> -	struct sdw_stream_runtime *sruntime =3D qcom_snd_sdw_get_stream(substre=
+am);
+> +	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
+> +
+> +	qcom_snd_sdw_release_stream(sdw_find_dir_stream(rtd, substream->stream)=
+);
+> =20
+> -	sdw_release_stream(sruntime);
+> +	if (rtd->dai_link->multi_direction_codecs) {
+> +		struct sdw_stream_runtime *sr;
+> +
+> +		sr =3D sdw_find_dir_stream(rtd, substream->stream ^ 1);
+> +		qcom_snd_sdw_release_stream(sr);
+> +	}
+>  }
+>  EXPORT_SYMBOL_GPL(qcom_snd_sdw_shutdown);
+
+[Severity: High]
+Is a qcom_snd_is_sdw_dai(cpu_dai->id) guard missing at the start of
+qcom_snd_sdw_shutdown()?
+
+Previously qcom_snd_sdw_get_stream() returned NULL early for non-SoundWire
+CPU DAIs.  Because machine drivers like sc8280xp.c attach
+qcom_snd_sdw_shutdown() to all BE links, removing that guard causes
+sdw_find_dir_stream() to run on non-SoundWire links such as PRIMARY_MI2S_RX
+with aw88166 (.ops =3D=3D NULL) on QCS8550 boards (qcs8550-ayntec-common.dt=
+si),
+triggering a NULL pointer dereference in snd_soc_dai_get_stream() while
+closing PCM playback.
+
+If any non-SoundWire codec DAI implements .get_stream, this would also pass
+that foreign pointer to qcom_snd_sdw_release_stream() and free memory that
+qcom_snd_sdw_startup() never allocated.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204113101.1141=
+644-1-srinivas.kandagatla@oss.qualcomm.com?part=3D4
