@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397920;
-	b=3tqzRnukKeV2RvhAGu9GncXleAgV8zDvDsH7i3g5cz3ozBq3rS+0OdA9kCIdjiq4YD8R
-	 lU5k+knJSdIkb/TPbsSSUaAjBcq0e595ltpDnxregOJZuIFo85mvhdV7UMe3D6H6jHVM1
-	 cfzWQ+PFxTnTe25IhL3JCnM/hR4sC4Vu/bFfusq+W7Q/i6ArpD4KxFHyZa+0ytxBcLohB
-	 t+y+b2wPf5SIrKI/1cMvyrAiLC1WSodYDSYonTSgjqtQ1dui874SNsqslz0Y6G/YJItuJ
-	 FP3DLgqnM7j/UejtPD+qg0ZmoU1xiIxRHBkwIe7mrVfVDWhdaBg5bBNNgYi0Oo7XncQ==
+	t=1796397956;
+	b=y/fn73EZaRuQuTleFjwah1nqk2VlCS0kXUPnNmAdGmFUrj2mQME4kpE7OA/TxbrlvSpc
+	 WmBFoTknWaQ9bo/OJsaya8TniZ8gaw7IFb38/5Kwxj+degcdOnejAYabwdid0rO3td91L
+	 C0a85axWiFcz02rVeImSEySLyWDXjFplSS5PqUgZy7+wHtYSInU2lJ1FUe/D4eEsXNd7I
+	 taW+UtUwbW9ja6EOlMnMB7sGWDVwG3fdQsLCwf600iME/o9Jv1TIpefuUMgePZsjDa/1R
+	 NhWhFCTmnqzGcURXH72XQPiaVXenhZKy1Pl9Z440FMrT7mjOGuXw8z4rpqEueLnHdyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397956;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Y6AX3ig9CVSftis+ZzicHpVlZsDAWWzUqnKvDdQMr7c=;
-	b=BeWZPc4PBp0SGxcfl82moxDEuVFkX0jfzluNIS6x0kh7VKSGc9L+hw8AVolLm7NEXmqR
-	 mAopp16d6tGFkP+M8GbtK6TkZPEoJZvcuG3x4RzaiogFbRRiv9lUfEWpfpWO3B7XIrSD+
-	 oM6vWCwSe5gYhAkXmd5klTF2LEDgU+XLnHLkJkSavYIxtOBdzIGdx7k0ffxrVjQjcwGeM
-	 h8B69q04fU+ajuOACU38GedwI9jh+dZDMVY/PCsNZVEODbwRPILDVzjt3FfvAIYSZdOHo
-	 55z8jfc2yOh6fygi6XPgRWfNyniS4OQ1/9iEKomQZuGr9EmDAf7LqQzezAcb7hgPM8g==
+	bh=FncdVnN5duiOjeUcZSN3aEop7Akd41XdWPo8aCJ15Q8=;
+	b=T73j8jiG+r1dmoAoXYX7SfrgoJ1DoNUQnnnmPwIaTyroFNgackyTUoBKQJ48F6exuNkg
+	 +kkiuriz1FmLyi/Bx69gYf4KMM66FZF8IKmh4LYzk79xlM0Wn+op2MVv/7b6cQQSKr+Ub
+	 eiSRVcJq6epI+KSmwcEyJAPWIX5swztqQ4XQLsJHOTJ/nvxw1PIFhVdbzyk1K6OG9C/Pm
+	 kOCMUQXAlrp2C0qJ7tLV3xv+t5GtonD/7XCYCWJP/bAombjtDiKa/UFJWlen1PrPpBCgF
+	 PCd4mp/iyuqE9j7ChAtar5+ubdAewIG6972d6werasSK0S1yQB/vSzq/Zo+yiFmA4XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gxiRQqE9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+YDDUsR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81186606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 15:25:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F26606A32C;
+	Fri,  4 Dec 2026 15:25:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gxiRQqE9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B6CB1F000C2;
-	Fri,  4 Dec 2026 15:25:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+YDDUsR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 435C91F000CE;
+	Fri,  4 Dec 2026 15:25:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796397920;
-	bh=Y6AX3ig9CVSftis+ZzicHpVlZsDAWWzUqnKvDdQMr7c=;
+	s=k20260515; t=1796397956;
+	bh=FncdVnN5duiOjeUcZSN3aEop7Akd41XdWPo8aCJ15Q8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gxiRQqE9H2V5J9YAxfK8mVj7H9y16v9TkHtpJBqkDUG6ofvltjSwQPQNlD9In7Bsp
-	 YheDx0yiUAZLP8BjAbtXkyAZtqwwRVCY/gg5SarS4fjmBlOR9SIBPnx1w6llv/PIkN
-	 SObcUbjS0cGRGdpCzfyR1DQgOMgrHZT7uFT/11Nf28F1DTYD3/lrUn/GEk6N0c+JGT
-	 EVqQII8RmTb/fu2v1bSY3tumNHGHtY0SN3ZQaraRLfrB08lP70QaM1Dov8Z3X2IE2U
-	 OO6qu/1Y8HtHCoutvtiIVmbBhNQtpa0EiYl91YSXVNAyyk10VzNeMuaFxG2tzv4HhY
-	 1fACbHR/cWupg==
-Message-ID: <sashiko-outbox-250090@kernel.org>
+	b=I+YDDUsRofDF3Bem8uGxiSI0UUx8DuYQ9wVjfWHccGVGNhrSTloO4f+/Noq1wj2+7
+	 RBS6zcMMElHAmpIwycRqmStWDeLELxgKcBMhZYyq+f/MxoJ8FpRVkA18bIAOdA6Nps
+	 OFn/bU96JGvkO4aXIjZAfn25kkWBpzwlD7qRYaZXoe9uOyjyNi/DFBI2tjMm1SixCr
+	 /w11fNQY9i79C7GuuggmcpVOdomNJLVhKgxRRItUsQ/OwK5M+emqmS8ABGEzH5vo/M
+	 Psv9ZVM2jO5OFWMJX45C6QD1Be7vmG0WnVes+AxdqS8et2ZEmVMz2SFK+f0bBuShvf
+	 TNpIYBbawz6+w==
+Message-ID: <sashiko-outbox-250098@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 11/20] ARM: dts: ux500: Correct GPIO key descriptions
+Subject: Re: [RFC PATCH 6/6] ARM: dts: broadcom: Add ASUS RT-AX56U
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Linus Walleij" <linusw@kernel.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-ux500-dts-after-powerdomains-v2-11-989e676de581@kernel.org>
-References: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
- <20261204-ux500-dts-after-powerdomains-v2-11-989e676de581@kernel.org>
+To: "Wadim Mueller" <wafgo01@gmail.com>
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204151052.393800-7-wafgo01@gmail.com>
+References: <20261204151052.393800-1-wafgo01@gmail.com>
+ <20261204151052.393800-7-wafgo01@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:25:19 +0000
+Date: Fri, 04 Dec 2026 15:25:55 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,78 +60,97 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] ARM: dts: ux500: GPIO145_C13 conflict between SSP0 and
-  gpio_keys on pre-v60 HREF
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ARM: dts: broadcom: hardcoded unit MAC address in RT-AX56U
+  sysport0
+- [Medium] ARM: bcm: platsmp-bcmbca built without CONFIG_SMP guard
+- [Low] ARM: dts: broadcom: out-of-order bcm6755-asus-rt-ax56u.dtb in
+  Makefile
 --
 
-commit ee327195e3c4539acb9f1d627b502a3da8c410a9
-Author: Linus Walleij <linusw@kernel.org>
+commit 38342c49f98df9059411c981ef7adb44ecad8aff
+Author: Wadim Mueller <wafgo01@gmail.com>
 
-ARM: dts: ux500: Correct GPIO key descriptions
+ARM: dts: broadcom: Add ASUS RT-AX56U
 
-This commit updates ux500 gpio-keys node names to drop unit addresses,
-removes unused address/size cells and vdd-supply properties, and moves
-the pre-v60 HREF proximity sensor override after the UIB includes.
+This commit adds the devicetree for the ASUS RT-AX56U (BCM6755) router,
+enabling serial, secondary CPUs via brcm,bca-smp, the WAN port on
+sysport0, and read-only NAND partitions.
+
+> diff --git a/arch/arm/boot/dts/broadcom/Makefile b/arch/arm/boot/dts/broa=
+dcom/Makefile
+> index 2552e11b5e312..c41ea0b501525 100644
+> --- a/arch/arm/boot/dts/broadcom/Makefile
+> +++ b/arch/arm/boot/dts/broadcom/Makefile
+> @@ -40,6 +40,7 @@ dtb-$(CONFIG_ARCH_BCM2835) +=3D \
+>  dtb-$(CONFIG_ARCH_BCMBCA) +=3D \
+>  	bcm6846-genexis-xg6846b.dtb \
+>  	bcm947622.dtb \
+> +	bcm6755-asus-rt-ax56u.dtb \
+>  	bcm963138.dtb \
+>  	bcm963138dvt.dtb \
+>  	bcm963148.dtb \
+
+[Severity: Low]
+Should bcm6755-asus-rt-ax56u.dtb be placed before
+bcm6846-genexis-xg6846b.dtb to keep dtb-$(CONFIG_ARCH_BCMBCA) sorted
+alphabetically?
+
+> diff --git a/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts b/arch/=
+arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+> new file mode 100644
+> index 0000000000000..999270e941778
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
 
 [ ... ]
 
-> diff --git a/arch/arm/boot/dts/st/ste-hrefprev60-stuib.dts b/arch/arm/boo=
-t/dts/st/ste-hrefprev60-stuib.dts
-> index 5dbf6395daa37..f6f1459221695 100644
-> --- a/arch/arm/boot/dts/st/ste-hrefprev60-stuib.dts
-> +++ b/arch/arm/boot/dts/st/ste-hrefprev60-stuib.dts
-> @@ -13,6 +13,14 @@ / {
->  	model =3D "ST-Ericsson HREF (pre-v60) and ST UIB";
->  	compatible =3D "st-ericsson,mop500", "st-ericsson,u8500";
-> =20
-> +	gpio_keys {
-> +		pinctrl-0 =3D <&hall_stuib_mode>;
-> +
-> +		button-139 {
-> +			gpios =3D <&tc3589x_gpio 7 GPIO_ACTIVE_HIGH>;
-> +		};
-> +	};
-> +
->  	/* ST6G3244ME level translator for 1.8/2.9 V */
->  	vmmci: regulator-sd {
->  		compatible =3D "regulator-gpio";
-> diff --git a/arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts b/arch/arm/boot/=
-dts/st/ste-hrefprev60-tvk.dts
-> index a43d4153ef4c9..d9f6a33d5421f 100644
-> --- a/arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts
-> +++ b/arch/arm/boot/dts/st/ste-hrefprev60-tvk.dts
-> @@ -13,6 +13,14 @@ / {
->  	model =3D "ST-Ericsson HREF (pre-v60) and TVK1281618 R2 UIB";
->  	compatible =3D "st-ericsson,mop500", "st-ericsson,u8500";
-> =20
-> +	gpio_keys {
-> +		pinctrl-0 =3D <&hall_tvk_mode>;
-> +
-> +		button-139 {
-> +			gpios =3D <&tc3589x_gpio 7 GPIO_ACTIVE_HIGH>;
-> +		};
-> +	};
-> +
->  	/* ST6G3244ME level translator for 1.8/2.9 V */
->  	vmmci: regulator-sd {
->  		compatible =3D "regulator-gpio";
+> +&CA7_1 {
+> +	enable-method =3D "brcm,bca-smp";
+> +};
 
-[Severity: High]
-Does keeping hall_stuib_mode/hall_tvk_mode and the inherited button-145
-node conflict with spi@80002000 on GPIO145_C13 on pre-v60 HREF boards?
+[Severity: Medium]
+Does the brcm,bca-smp support added earlier in this series in commit
+"ARM: bcm: Add brcm,bca-smp enable-method" break uniprocessor builds
+when CONFIG_ARCH_BCMBCA_CORTEXA7=3Dy and CONFIG_SMP=3Dn?
 
-ste-hrefprev60.dtsi enables spi@80002000 with ssp0_hrefprev60_mode, which
-muxes ssp0_a_1 including GPIO145_C13 for SSP0 RXD.  Both hall modes apply
-gpio_in_pu to GPIO145_C13, and button-145 requests <&gpio4 17>, which maps
-to the same pin.
+Neither ARCH_BCMBCA nor ARCH_BCMBCA_CORTEXA7 depends on or selects SMP,
+and arch/arm/mach-bcm/Makefile builds platsmp-bcmbca.o and
+headsmp-bcmbca.o unconditionally under CONFIG_ARCH_BCMBCA_CORTEXA7:
 
-During pinctrl_bind_pins() for gpio_keys, nmk_pin_config_set() switches
-GPIO145_C13 to NMK_GPIO_ALT_GPIO and breaks SSP0 RXD.  Since
-nmk_pinmux_ops sets .strict =3D true, pin_request() also fails with -EINVAL
-on button-145, aborting gpio_keys_probe() (including button-139).
+arch/arm/mach-bcm/Makefile:
+	obj-$(CONFIG_SMP)		+=3D bcm63xx_smp.o bcm63xx_pmb.o
+	obj-$(CONFIG_ARCH_BCMBCA_CORTEXA7)	+=3D platsmp-bcmbca.o headsmp-bcmbca.o
+
+With CONFIG_SMP=3Dn, platsmp-bcmbca.c fails to compile without
+struct smp_operations and CPU_METHOD_OF_DECLARE, and headsmp-bcmbca.S
+fails to link against secondary_startup.  Gating these objects on both
+CONFIG_ARCH_BCMBCA_CORTEXA7 and CONFIG_SMP avoids the build failure.
+
+[ ... ]
+
+> +/* WAN, internal GPHY */
+> +&sysport0 {
+> +	phy-handle =3D <&wan_phy>;
+> +	phy-mode =3D "internal";
+> +	local-mac-address =3D [7c 10 c9 e2 3a b0];
+> +	status =3D "okay";
+> +};
+
+[Severity: Medium]
+Should local-mac-address be removed from sysport0 instead of hardcoding
+a single unit's factory MAC address?
+
+7c:10:c9:e2:3a:b0 is a globally unique unicast address, so every
+RT-AX56U booting this DTB will use the same WAN MAC address, causing
+L2 collisions when two units share a segment.  of_get_mac_address()
+accepts it directly, bypassing bcmbca_sysport_probe()'s random fallback.
+
+Dropping local-mac-address lets bcmbca_sysport_probe() fall back to
+eth_hw_addr_random(), or an nvmem-cells reference can read the
+per-board address from flash.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-ux500-dts-=
-after-powerdomains-v2-0-989e676de581@kernel.org?part=3D11
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204151052.3938=
+00-1-wafgo01@gmail.com?part=3D6
