@@ -1,55 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796419862;
-	b=Ib2BTYSKPCzot8cytPbA2WXZrTaBDJ3rysQAj8tMu2f2u0DGFTMdCiPMmYJQPYVDPsvs
-	 ysX6IaY3FgoAGz9Qxhv5IushxgI/olXlYqMjYuRNfAaP5lJepax3C7JURwe5DzrARrCx9
-	 gbi+DTMN4U/DpPDCbFhIxWBMioHKKEUI5kdzh2aI5bOk8egdSUdKU7V5WcFVXDSg7qd23
-	 SuwsnyYXFkxN2EdSa7GAt4TI3OHb84U8344pv4tHOh6Nzd8L0MGDD2GnkZSlShZfY+Rpw
-	 ynlkB5vQwd/R0RJV+wwmk2vI0Mx8+Iogg0md8sq/qSySvLiN74rliQ2lLH+LOvqRClw==
+	t=1796419927;
+	b=S1MkqEu5htrf0/lNrnfVIQjMHl1fBlj3+BtuySxjUHi49BhM4LZdL4vjH9Eg/NntOVzT
+	 jP+uIwZ3GfE3JV+B542LWHYmS8EjLgRI8NektSsOAskzmLISPQlHBQmsQR5iC0P3Q/6Mp
+	 mEAfl+S6pepH3CkpUehvu9tBC7qzyLUtKY5uFBaihSsDzpAYO/2y2jWnqU36LFOw+gJQ0
+	 AmjAv2UL2K4J1J25RoIhirNVpqlakeIT+Jebq43Mb0LK0ss29VNIYnz4VZGpoSu5h2G7O
+	 Vh+7PywHLC+tnQbqG5RhPNRBFAyBNSKWF/B4tvQoS1l8booIPJ9gZ52b7kAnoFIAiWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796419862;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=P0ygMc0FRxWLS+U9OTImBkRcvfrtgUEZynEr7L2CZ6A=;
-	b=fUVQG17ivUKQL0wD1xJFRk95lRGfExGH7Y4orQ1dmTw0aYmu8i+jPnHgDmMfi40KbZBi
-	 VKJa3O+HjFTa/VGI6DDQvpN+fci38m9AZTxqkPuOCrqZDOs38Lil0o3wobvfqDeUenTG5
-	 FU59IsONn6FtP+7fgcOvNtWkQmTnOHUsL4g4T2uis+ih9C8Ub7M0wig5M/PerV5DM4hMK
-	 5yJVOMMSoXLa/7b3TWpDG8Eluf6Zu8VkqQEu9Idu5kk0TxMELlurII0FJo7x8XZvrdP/s
-	 NquBTFKikWU8Rtjf7hiZpX4Vl6d8mobQMVSukWZCtEZR+9XqDpJj7e7qWoV5E67sqAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796419927;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5KkvIhEGNlpj6jm3YH92Lx+l4M514UnxC08I/d29yXw=;
+	b=pFBn+daNXLNXANlKrmNySXE+l0CSkBq4CzK29eZVnbNSSI1S2KSD8Z6AOOmZp1RoY3cO
+	 XoTGq/rcJuUyFMTDWz+AWCWD2GJ5Q0pWEtFTQ6lXK0KMBIbrDwQZeKd+4eZK8SvSWKUgB
+	 mWCKbJCYBlEyaeV7wWYuqfzbDEjQbONs9te8ZoV2kx4Kb89dIvlhTtArFQ1R0JcPB3wEp
+	 SWxQjc3ew4dxVaXFGmQSIZUfenBU4D02gGuh+UMWRTi+g3m3MvaKEPmpxYtLl1d2SIpIa
+	 86lhULgqDyiGVtzRiuE25gq5MYFzBmF43/hRZRbNOLq9UO7/yJH1m4eZvGQlRnU+bjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=VqgodvOP;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GN+W0yan;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A2F606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 21:31:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10A2F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3E8606A322
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 21:32:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C3E8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=VqgodvOP
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=P0ygMc0FRxWLS+U9OTImBkRcvfrtgUEZynEr7L2CZ6A=; t=1796419860; x=2111779860; 
-	b=VqgodvOPUU6g6JkpX2D9nxJbyRVXGf5uv3qVFsAEK0X5PvRM37K1mJCdNB4NAAz2p/zWK07y+uh
-	oQQn9gGZq7Mk5XxBF7msJjvloqoWJwSJFIwKk3hTkDDcgJsS10v02OOsIAOnJ34FC1h7M+GAaEZEG
-	g/H3AMSJeWgiZ9ARqUrp/DW5vcZ/BlF7KcEo75slEG9SAxLq+8dTVG0icudfQl1ifwS+OUVg9p8ky
-	aa8wTro6dGoU5lDNYSCC8dL/GsWdS3FM7PlmPyjLzOY5Z2ZyKRmmHRmAngpC/h6/h0XA7bVG0VJnn
-	pyLHpAO76ojTwaG49MxBLUO2D+QDNY/k/8/Q==;
-Received: from [179.105.94.163] (helo=[192.168.0.6])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	(envelope-from <mcanal@igalia.com>)
-	id 1xZari-00000002G5O-2tiW;
-	Fri, 04 Dec 2026 22:30:50 +0100
-Message-ID: <461549ea-5b5b-4333-81e3-e12da8142805@igalia.com>
-Date: Fri, 4 Dec 2026 18:30:45 -0300
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GN+W0yan
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so739098a91.1
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 13:32:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796419926; x=1797024726; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5KkvIhEGNlpj6jm3YH92Lx+l4M514UnxC08I/d29yXw=;
+        b=GN+W0yanCsG2Stu4f6a4SfceugEWZzvwif0KLu/RZTUYC+Qo4PoUq8NwwViT32K8mc
+         0kOVeywj+I6ZW0hBiemUI1sPExjk1wGoVbXzhOFkggbmfWAFRd96pO584Sc9huObez5U
+         GuWpuLz2BiIZ2rdc0GiHQyvU7HViCQCMYJekyrBPnt/eiQpdy7EW3DA35def1Mz3fXk/
+         9JblDM3PSpsOJ3EJ5dNcGkVewOaNaJq31849+WLSEKM4JUAO1QoH3O4kaaxj3F5WejQm
+         UVKHib5jwQ/V/fyQfaYMsVixk9j8NElfnxyRIZ2QhUcOTNrm1RTCyiNJFUFDhs/qYxRw
+         MvBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796419926; x=1797024726;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5KkvIhEGNlpj6jm3YH92Lx+l4M514UnxC08I/d29yXw=;
+        b=1JD5JaPdXPchF+aqLoFbora2ZAur+YotE+xqCbO4KXk5B82DvCxEb5xzBhsvwQMlUD
+         40oOk9Dpq2aNLPkIS/Uy9QeWQ1po0sOevVnHS6LefvFxSs3cjA+6tIpDtPwrpLK+ULsm
+         lT+SPAsCIdz7SGLyN5nHrkFed83Envlq1O4sJWRKizAyrulpZOd1OuyOfpcwnElRdLUM
+         6IT35Ct6Ozd5y9ZIfX1XXB0cDFwclna1Y3YEWjtVm2tzC15LRKGtoP9UgqEOo74aCFCA
+         H1PpPe2eZv+at8d2aq7WQek2b6cTLsVmEPsQvu2/M6hPoVuRoutlGIA2pZe8xWumoUR6
+         cP0w==
+X-Forwarded-Encrypted: i=1; AL+hErE+PqnV9l43O88mAiGgvWHBi+xaQocYAZoK3dS1ttfC2ESAq1atyKCAwjglM/XTaw23BDxuqwb78Ona@vger.kernel.org
+X-Gm-Message-State: AB4q+uELmzu6lYHV0Y57Mm1JJGLH0TFlGKsiJT4JucjTuoB008hnpdZD
+	oehXjPByXav0pxOERq6TqN85jXPdCppjzv1VLZb6kW9g0EDxsCghi5NB
+X-Gm-Gg: AZFdTZdgbdfg8qbfaeYELRdC28oLPZR1eUBtilvSFMeUGGns4vf3ZblVEt/XcYS9akv
+	9UaTrguG+04pL7PEdElAHsEsT3WMO064rWgrDQOroQeta6NpFIWiPVjnlo4dsQiyEgoCcfHJhh0
+	CGX3KQj4jNoVxc2uERK1MUPjv7yhRt/Oa3U1etP8DWihWZ9JePMssEfrn+ReGCv5xCfrIZdXeaf
+	/N356aHpxqJgs+fmSaNJs2zWS30m9juJjvoPiaW+CE5WtR/Ip0krZzOAkv/VRZkJ5hNzVucFbBX
+	y14ES/ykAms+foGZwlNvEGh5du9DXuEVZDIOuXCWIrFEgC0w10+Xk7oRg3tw9j/UnGMN6T7gN5k
+	8H9Atp9i3bbOi3DIqoFPYb2Jm6vBl9UJwaW7pZY1dEd8z6E0/E3hqlzJc/89TXN0RXVPDBqa5Vr
+	sBUYIC8qmWqP5hA/gt5Ksxvvc+2svDLHtFnacmix6kmSFLOTbekwnP9QD9SCka1JEk3zhbt31Hi
+	gxFAHPCtaPHukNWGIbd/mWnt3JFxocoBjKFkk7RXlAoxrtxtqUPFNNtatwGuTpfDBYSyFmdnpcq
+	9c4UGirQQkGxm+cRgCytYLkKuGg+2W91zLfaT5KltrykHh1MqalH9DZDaGTC0kKQt34osp2Obuo
+	dkXIniQ==
+X-Received: by 2002:a17:90b:580f:b0:3b1:3e7a:6d8e with SMTP id 98e67ed59e1d1-3b5e06241afmr2842005a91.10.1796419925773;
+        Fri, 04 Dec 2026 13:32:05 -0800 (PST)
+Received: from shaunak ([103.48.102.122])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54888sm5588927a91.11.2026.12.04.13.32.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 13:32:04 -0800 (PST)
+From: Shaunak Datar <shaunakkdatar@gmail.com>
+To: lee@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: nicolas.ferre@microchip.com,
+	alexandre.belloni@bootlin.com,
+	claudiu.beznea@tuxon.dev,
+	devicetree@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	Shaunak Datar <shaunakkdatar@gmail.com>
+Subject: [PATCH] dt-bindings: mfd: atmel,at91sam9260-smc: Convert to DT schema
+Date: Sat,  5 Dec 2026 03:01:15 +0530
+Message-ID: <20261204213115.366227-1-shaunakkdatar@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,78 +103,162 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] dt-bindings: gpu: v3d: Require resets for BCM2711 and
- BCM2712
-To: Rob Herring <robh@kernel.org>
-Cc: Iago Toral <itoral@igalia.com>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Melissa Wen <mwen@igalia.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Nicolas Saenz Julienne <nsaenz@kernel.org>, kernel-dev@igalia.com,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
-References: <20261122-v3d-remove-33-41-v1-0-52152b454ad8@igalia.com>
- <20261122-v3d-remove-33-41-v1-1-52152b454ad8@igalia.com>
- <20261204204446.GA1192239-robh@kernel.org>
-From: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
-Content-Language: en-US
-Autocrypt: addr=mcanal@igalia.com; keydata=
- xsBNBGcCwywBCADgTji02Sv9zjHo26LXKdCaumcSWglfnJ93rwOCNkHfPIBll85LL9G0J7H8
- /PmEL9y0LPo9/B3fhIpbD8VhSy9Sqz8qVl1oeqSe/rh3M+GceZbFUPpMSk5pNY9wr5raZ63d
- gJc1cs8XBhuj1EzeE8qbP6JAmsL+NMEmtkkNPfjhX14yqzHDVSqmAFEsh4Vmw6oaTMXvwQ40
- SkFjtl3sr20y07cJMDe++tFet2fsfKqQNxwiGBZJsjEMO2T+mW7DuV2pKHr9aifWjABY5EPw
- G7qbrh+hXgfT+njAVg5+BcLz7w9Ju/7iwDMiIY1hx64Ogrpwykj9bXav35GKobicCAwHABEB
- AAHNIE1hw61yYSBDYW5hbCA8bWNhbmFsQGlnYWxpYS5jb20+wsCRBBMBCAA7FiEE+ORdfQEW
- dwcppnfRP/MOinaI+qoFAmcCwywCGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQ
- P/MOinaI+qoUBQgAqz2gzUP7K3EBI24+a5FwFlruQGtim85GAJZXToBtzsfGLLVUSCL3aF/5
- O335Bh6ViSBgxmowIwVJlS/e+L95CkTGzIIMHgyUZfNefR2L3aZA6cgc9z8cfow62Wu8eXnq
- GM/+WWvrFQb/dBKKuohfBlpThqDWXxhozazCcJYYHradIuOM8zyMtCLDYwPW7Vqmewa+w994
- 7Lo4CgOhUXVI2jJSBq3sgHEPxiUBOGxvOt1YBg7H9C37BeZYZxFmU8vh7fbOsvhx7Aqu5xV7
- FG+1ZMfDkv+PixCuGtR5yPPaqU2XdjDC/9mlRWWQTPzg74RLEw5sz/tIHQPPm6ROCACFls7A
- TQRnAsMsAQgAxTU8dnqzK6vgODTCW2A6SAzcvKztxae4YjRwN1SuGhJR2isJgQHoOH6oCItW
- Xc1CGAWnci6doh1DJvbbB7uvkQlbeNxeIz0OzHSiB+pb1ssuT31Hz6QZFbX4q+crregPIhr+
- 0xeDi6Mtu+paYprI7USGFFjDUvJUf36kK0yuF2XUOBlF0beCQ7Jhc+UoI9Akmvl4sHUrZJzX
- LMeajARnSBXTcig6h6/NFVkr1mi1uuZfIRNCkxCE8QRYebZLSWxBVr3h7dtOUkq2CzL2kRCK
- T2rKkmYrvBJTqSvfK3Ba7QrDg3szEe+fENpL3gHtH6h/XQF92EOulm5S5o0I+ceREwARAQAB
- wsB2BBgBCAAgFiEE+ORdfQEWdwcppnfRP/MOinaI+qoFAmcCwywCGwwACgkQP/MOinaI+qpI
- zQf+NAcNDBXWHGA3lgvYvOU31+ik9bb30xZ7IqK9MIi6TpZqL7cxNwZ+FAK2GbUWhy+/gPkX
- it2gCAJsjo/QEKJi7Zh8IgHN+jfim942QZOkU+p/YEcvqBvXa0zqW0sYfyAxkrf/OZfTnNNE
- Tr+uBKNaQGO2vkn5AX5l8zMl9LCH3/Ieaboni35qEhoD/aM0Kpf93PhCvJGbD4n1DnRhrxm1
- uEdQ6HUjWghEjC+Jh9xUvJco2tUTepw4OwuPxOvtuPTUa1kgixYyG1Jck/67reJzMigeuYFt
- raV3P8t/6cmtawVjurhnCDuURyhUrjpRhgFp+lW8OGr6pepHol/WFIOQEg==
-In-Reply-To: <20261204204446.GA1192239-robh@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi Rob,
+Convert the Atmel SMC binding to DT Schema format.
 
-On 04/12/26 17:44, Rob Herring wrote:
-> On Sun, Nov 22, 2026 at 12:47:23PM -0300, Maíra Canal wrote:
->> BCM2711 and BCM2712 reset V3D through the reset controller and have no
->> bridge registers to fall back on. Make "resets" required for them.
->>
->> BCM7268 and BCM7278 have a register set for bridge resets, so "resets"
->> remains optional for them.
-> 
-> What does making resets required have to do with removing these 2
-> chips? No need for that to be in this series. Why don't you just remove
-> these 2 chips?
-> 
+Changes during conversion:
+- Add the "atmel,at91sam9260-smc" fallback for sam9x60, as used in DTS
+- Add "simple-mfd", interrupts, clocks, #address-cells, #size-cells,
+  ranges and the ecc-engine child node, as used on sama5 SoCs
 
-This is something I also asked about in the cover letter: is it allowed
-to remove compatibles from bindings? I wasn't sure about this due to
-backward compatibility concerns, so your input would be really valuable.
+Signed-off-by: Shaunak Datar <shaunakkdatar@gmail.com>
+---
+ .../bindings/mfd/atmel,at91sam9260-smc.yaml   | 105 ++++++++++++++++++
+ .../devicetree/bindings/mfd/atmel-smc.txt     |  22 ----
+ 2 files changed, 105 insertions(+), 22 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
+ delete mode 100644 Documentation/devicetree/bindings/mfd/atmel-smc.txt
 
-If it's possible to remove those compatibles, I'll do so and make
-'resets' required for the remaining SoCs (BCM2711 and BCM2712), since
-all existing users already have resets.
-
-Best regards,
-- Maíra
-
-> Do all the users have 'resets' already? If not, add resets to users,
-> wait, and then make it required in the binding.
-> 
-> Rob
+diff --git a/Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml b/Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
+new file mode 100644
+index 000000000000..1c439b7081e0
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
+@@ -0,0 +1,105 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mfd/atmel,at91sam9260-smc.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Microchip AT91 Static Memory Controller (SMC)
++
++maintainers:
++  - Nicolas Ferre <nicolas.ferre@microchip.com>
++
++description:
++  The SMC registers are used to configure Atmel EBI (External Bus Interface)
++  to interface with standard memory devices (NAND, NOR, SRAM or specialized
++  devices like FPGAs).
++
++properties:
++  compatible:
++    oneOf:
++      - items:
++          - const: atmel,at91sam9260-smc
++          - const: syscon
++      - items:
++          - enum:
++              - microchip,sam9x60-smc
++              - microchip,sam9x7-smc
++          - const: atmel,at91sam9260-smc
++          - const: syscon
++      - items:
++          - enum:
++              - atmel,sama5d2-smc
++              - atmel,sama5d3-smc
++          - const: syscon
++          - const: simple-mfd
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 1
++
++  ranges: true
++
++patternProperties:
++  "^ecc-engine@[0-9a-f]+$":
++    type: object
++    description: PMECC engine (still a .txt binding, mtd/atmel-nand.txt)
++    additionalProperties: true
++
++required:
++  - compatible
++  - reg
++
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: atmel,at91sam9260-smc
++    then:
++      properties:
++        interrupts: false
++        clocks: false
++        "#address-cells": false
++        "#size-cells": false
++        ranges: false
++      patternProperties:
++        "^ecc-engine@[0-9a-f]+$": false
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++    #include <dt-bindings/clock/at91.h>
++
++    smc@ffffc000 {
++        compatible = "atmel,sama5d3-smc", "syscon", "simple-mfd";
++        reg = <0xffffc000 0x1000>;
++        interrupts = <5 IRQ_TYPE_LEVEL_HIGH 6>;
++        clocks = <&pmc PMC_TYPE_PERIPHERAL 5>;
++        #address-cells = <1>;
++        #size-cells = <1>;
++        ranges;
++
++        ecc-engine@ffffc070 {
++            compatible = "atmel,at91sam9g45-pmecc";
++            reg = <0xffffc070 0x490>,
++                  <0xffffc500 0x100>;
++        };
++    };
++  - |
++    smc@ffffec00 {
++        compatible = "atmel,at91sam9260-smc", "syscon";
++        reg = <0xffffec00 0x200>;
++    };
+diff --git a/Documentation/devicetree/bindings/mfd/atmel-smc.txt b/Documentation/devicetree/bindings/mfd/atmel-smc.txt
+deleted file mode 100644
+index fd62add38a79..000000000000
+--- a/Documentation/devicetree/bindings/mfd/atmel-smc.txt
++++ /dev/null
+@@ -1,22 +0,0 @@
+-* Device tree bindings for Atmel SMC (Static Memory Controller)
+-
+-The SMC registers are used to configure Atmel EBI (External Bus Interface)
+-to interface with standard memory devices (NAND, NOR, SRAM or specialized
+-devices like FPGAs).
+-
+-Required properties:
+-- compatible:		Should be one of the following
+-			"atmel,at91sam9260-smc", "syscon"
+-			"atmel,sama5d3-smc", "syscon"
+-			"atmel,sama5d2-smc", "syscon"
+-			"microchip,sam9x60-smc", "syscon"
+-			"microchip,sam9x7-smc", "atmel,at91sam9260-smc", "syscon"
+-- reg:			Contains offset/length value of the SMC memory
+-			region.
+-
+-Example:
+-
+-smc: smc@ffffc000 {
+-	compatible = "atmel,sama5d3-smc", "syscon";
+-	reg = <0xffffc000 0x1000>;
+-};
+-- 
+2.53.0
 
