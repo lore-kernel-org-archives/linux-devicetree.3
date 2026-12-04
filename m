@@ -1,71 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381563;
-	b=iNpqPHU6K66FZB7iIxkkSJkUY0V3V959xiAYL7cCEjYnn/24GkkYjNoRfWKuaYFygPgU
-	 YnKgpw9xRA3uAn6duFQ6YIv1dbVve4htGXCG5C4QWRQGP3XFMKXzev6npEoyYvwbYCtLG
-	 MHdWot30tL5VLSgu8qbpj6S/peRpYKWxK6pf6K96PhlG2A0wMjRbB9iixvlZckx4jeeUU
-	 Ua8W5V2VOhDKT6wRFiUuXjMVC3QfpGl9eu8HPbpiDLi0wHqs2sf5AuWL0+MpVWwHFCkcB
-	 I44o5zA/s52oIa361F4Bbx8gFQzYn3VgIaXcABHZA+6xcQAR1AA1t0kN/abh3Q4gK6g==
+	t=1796381574;
+	b=i+djp568ZNnlNHONxFGf0HMmT3LTcatys+86HQt8qeWgtcp7DFHIwQwz3rp2wzu7z06N
+	 HH3/IpwrSnLq/wq+ZxJZtnVimomvHcsFK/nLGbjXFApM41c3QNikLsVAq+2P3KBezrfUI
+	 Hj+Thj2IW7zwBhJP43EZA6sQDklS/WAR+70RQ5yAvVtCYQIcHmmk4pMPbUg8wCuiGQfAa
+	 XPY74k4w2nECBvab7s76EDJS8L53LzzzmDEZlCZEt1nN540eBp5JnL7Xho68CMjNFPI8r
+	 8JU9A5BFamNNPr3U81DlbslYYzspHlArrIGodBaKeOX3VPv82znLaJ0vL5Xd680bt7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381574;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zz/+ObXg/898LzfQq8D/UkgKYC0nykp3AhD5xcy6swo=;
-	b=uVv7ZF21ykoXs2RGnJVHXKUvqDIK7IWY+rr923mNHx/1Lpw6IACMvtaYToytRWgRCrwM
-	 clgxKVrI4ZbMO+9zjSpVIyC0zL0vMmwRoJBQmgOWyB4mhlpLITTugUuTYZzZy8Bk85h9T
-	 /QUaESaI5KWLhGtXvlKqBnfUjf2DvI64dBLC3tJyXGcvtkxwpYIgDe3jpMPLC7iwIFEL+
-	 s1Xv/xdkpJ7QRXUTaairWAmZOWjucp0O55FcimxpuuuXJ5a8FCjEC0JTZOVQmafZYpwC2
-	 1lUtjUoMYV16nZUPl/BfrZr/kQ/vM+cEVzDsjerRO9RxGXGFvJ4O23a7e3TP7WExWzw==
+	bh=fty7FWXqPDD9Y2ZogYbYW4I8lJXXEH4Et7bURFZQ6rE=;
+	b=c/9ozgFpVQQjwpHu5Asnz39tTYGwTHxyHOdY5eCoG1dgf3r/eQEIGC+xEXPwWOoxW3WN
+	 wR3nX1LvW4uNgFWuiNCTM8RxQ921TTyfXR1PDZ4BVB/Sog8wavcyQ3WyL8u3rdwhEgGWt
+	 JazUxPjE6C6SsHCN1+TBqRSJVluUPFeWuig00XE0NKY3Mo6V4eQ2IlJVT9oGFo9JiLk1M
+	 pdjhxBRHpnHrsMvhL6HNB4+DwbPgWnh+U8f4uBFiDWAwabdbUIb0O7MiaG4vAKTEy54s4
+	 7Zak5ilDh9nwFP/xYKa0Uu15Qb79AioEfARtDXXOuNmGHGWtEyrcyq/ZbLiOsLLE67A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARVQr9Nz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEX1wF3B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0394606A330;
-	Fri,  4 Dec 2026 10:52:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92152606A322;
+	Fri,  4 Dec 2026 10:52:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARVQr9Nz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D1B51F00897;
-	Fri,  4 Dec 2026 10:52:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEX1wF3B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 240911F000C2;
+	Fri,  4 Dec 2026 10:52:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381563;
-	bh=zz/+ObXg/898LzfQq8D/UkgKYC0nykp3AhD5xcy6swo=;
+	s=k20260515; t=1796381574;
+	bh=fty7FWXqPDD9Y2ZogYbYW4I8lJXXEH4Et7bURFZQ6rE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ARVQr9Nz81FrG/K/mB5L3lrrLqfOGreLB/DLHriypJdw6Y7+epCpFxJk1BDcq5wNz
-	 o/s3gu555tF8JZ2hDJ+IEUhI9hpW9N7MG2al/hcJsqj6B7CMJXMA4tF/1zwaMKLqI0
-	 sovYAjU98DnkGM7l8AJCCmTixpnNMswkt1Y2qo3iOYBQMrt2U8YLbZhXaiijSuuM25
-	 ca7nntVNR0/q8ZqIFCoGyku0wzxNszkCLwlR2lTY3g/IacHI2+uF04LNCh7WcYXZP2
-	 Fa/tlHBKPMpMMMH1mCR3zYiHugmnkf13+pvp2MnEyi6VbytCRVHLqwZJBJSaz86k1/
-	 KK6kGdjO33hPw==
-Message-ID: <sashiko-outbox-249636@kernel.org>
+	b=aEX1wF3BSLSp/dZlSqxdD/zZTFN6za8wM96QLsJkQhAbGsXP4UsD58ogfdPdfUCwK
+	 A+Ve4K+Zkc1awtbjOt7gD8m7OmxjoMsCmB8gmxZe+6WvBhrdUzSXcftBW76ID3DYA2
+	 o1hyIk5KeXA5z1bcajmFUeLBMBhbinAWPB9CwLW2vfarSBv1Cp9i/oEFn6DlfG4aWx
+	 7L7LE/Aqs+w3nD+sj74UTNaXdxiXYXSlALfEcgd4TPylrDH+HIJh+RJjVbw0/ks1UZ
+	 Jmhhah/vi4X5y4u1y4j0Wrgw4WzR0/orylkQIWQYhOgakHq/ej0BYyZmxWYqGGQAGZ
+	 bwzo0qqeBTKLA==
+Message-ID: <sashiko-outbox-249637@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/9] greybus: operation: arm request timeout before
- sending
+Subject: Re: [PATCH v10 06/11] serial: 8250_dw: derive RX trigger thresholds
+ from the FIFO depth
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ayush Singh" <ayush@beagleboard.org>, "Jason Kridner" <jkridner@beagleboard.org>, robertcnelson@gmail.com, "Johan
- Hovold" <johan@kernel.org>, "Alex Elder" <elder@kernel.org>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
- Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>, =?utf-8?b?Qmo=?=
- =?utf-8?b?w7ZybiBSb3kgQmFyb24=?= <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
- Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>, "Daniel
- Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>, "Alexandre
- Courbot" <acourbot@nvidia.com>, =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Eric
- Biggers" <ebiggers@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>, "Ayush
- Singh" <ayush@beagleboard.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
- Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Markus
- Probst" <markus.probst@posteo.de>
-Cc: linux-crypto@vger.kernel.org, devicetree@vger.kernel.org
-In-Reply-To: <20261204-gb-uart-transport-v6-2-668b333ae71d@beagleboard.org>
-References: <20261204-gb-uart-transport-v6-0-668b333ae71d@beagleboard.org>
- <20261204-gb-uart-transport-v6-2-668b333ae71d@beagleboard.org>
+To: "James Hilliard" <james.hilliard1@gmail.com>
+Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-submit-h616-uart-fifo-v1-v10-6-1a9fb4f79635@gmail.com>
+References: <20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com>
+ <20261204-submit-h616-uart-fifo-v1-v10-6-1a9fb4f79635@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:52:41 +0000
+Date: Fri, 04 Dec 2026 10:52:53 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,146 +61,92 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] greybus: operation: UAF and refcount underflow on timeout
-  during send error
-- [High] greybus: operation: early timeout cancels message before host
-  send submits
-- [Low] greybus: operation: missing Fixes trailer for timer-arming race
-  fix
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] serial: 8250_dw: PM_RUNTIME_ACQUIRE_IF_ENABLED() fails in
+  dw8250_probe()
 --
 
-commit ee52b7007b03515d30adcc46c964de89de7b73c3
-Author: Ayush Singh <ayush@beagleboard.org>
+commit 145c679556b4e6a2b08dcfe78019d88beee1eeb1
+Author: James Hilliard <james.hilliard1@gmail.com>
 
-> greybus: operation: arm request timeout before sending
->
-> The host driver can complete a request before add_timer is called. The
-> main case for this is softsvc, although, depending on which transport
-> is used, there is a possibility that response arrives much faster than
-> expected.
->
-> By populating timer earilier, we prevent the starting a timer on
-> already completed request (which would then leak an active timer on clean=
-up).
->
-> Signed-off-by: Ayush Singh <ayush@beagleboard.org>
+serial: 8250_dw: derive RX trigger thresholds from the FIFO depth
 
-[Severity: Low]
-This fixes the timer-arming race introduced with generic operation
-timeouts.  Should this include:
+This commit derives per-port RX trigger threshold tables from the
+discovered FIFO depth in 8250_dwlib and installs get_rxtrig/set_rxtrig
+callbacks for CPR-described FIFOs.
 
-  Fixes: dbec27298b0d ("staging: greybus: operation: add generic timeout su=
-pport")
+> diff --git a/drivers/tty/serial/8250/8250_dwlib.c b/drivers/tty/serial/82=
+50/8250_dwlib.c
+> index 4a06dec6e263b..6cfb7674ac119 100644
+> --- a/drivers/tty/serial/8250/8250_dwlib.c
+> +++ b/drivers/tty/serial/8250/8250_dwlib.c
 
-> diff --git a/drivers/greybus/operation.c b/drivers/greybus/operation.c
-> index a9eada39ec793..cac3b0abf62bc 100644
-> --- a/drivers/greybus/operation.c
-> +++ b/drivers/greybus/operation.c
-> @@ -786,18 +786,23 @@ int gb_operation_request_send(struct gb_operation *=
-operation,
->  	if (ret)
->  		goto err_put;
-> =20
-> -	ret =3D gb_message_send(operation->request, gfp);
-> -	if (ret)
-> -		goto err_put_active;
-> -
-> +	/*
-> +	 * Arm the timeout before sending: the response can arrive, and the
-> +	 * operation complete, before the host driver returns.
-> +	 */
->  	if (timeout) {
->  		operation->timer.expires =3D jiffies + msecs_to_jiffies(timeout);
->  		add_timer(&operation->timer);
->  	}
-> =20
-> +	ret =3D gb_message_send(operation->request, gfp);
+[ ... ]
+
+> +static int dw8250_set_rxtrig(struct uart_port *p, u16 bytes)
+> +{
+> +	struct dw8250_port_data *pd =3D p->private_data;
+> +	struct uart_8250_port *up =3D up_to_u8250p(p);
+> +	int fcr, ret;
+> +
+> +	fcr =3D serial8250_bytes_to_fcr(pd->rxtrig_bytes, bytes);
+> +	if (fcr < 0)
+> +		return fcr;
+> +
+> +	guard(mutex)(&p->state->port.mutex);
+> +
+> +	PM_RUNTIME_ACQUIRE_IF_ENABLED(p->dev, pm);
+> +	ret =3D PM_RUNTIME_ACQUIRE_ERR(&pm);
 > +	if (ret)
-> +		goto err_put_active;
+> +		return ret;
 
-[Severity: High]
-Can an early timeout call gb_message_cancel() before the host driver has
-finished submitting the request?
+[Severity: Medium]
+Can PM_RUNTIME_ACQUIRE_IF_ENABLED() fail with -EACCES during initial
+dw8250_probe()?
 
-If the sender sleeps or is preempted inside gb_message_send() (for
-example, in drivers/greybus/es2.c:message_send() between assigning
-message->hcpriv and calling usb_submit_urb()), operation->timer can
-expire and queue gb_operation_work() before submission completes:
+In dw8250_probe(), pm_runtime_set_active() updates runtime_status to
+RPM_ACTIVE while disable_depth stays 1 and last_status remains
+RPM_INVALID.  The probe path then registers the port and publishes the
+rx_trig_bytes sysfs attribute before calling pm_runtime_enable().
 
-CPU0                                kworker
-gb_operation_request_send()
-  add_timer(&operation->timer)
-  gb_message_send()
-    ... es2:message_send()
-    message->hcpriv =3D urb
-    usb_fill_bulk_urb(urb, ...)
-                                    <timer expires>
-                                    gb_operation_timeout()
-                                      gb_operation_result_set(-ETIMEDOUT)
-                                      queue_work(&operation->work)
-                                    gb_operation_work()
-                                      gb_message_cancel()
-                                        ... es2:message_cancel()
-                                        usb_kill_urb(urb)  <-- data race
-    usb_submit_urb(urb, ...)  <-- submits timed-out URB
+CPU0                              CPU1
+dw8250_probe()
+  pm_runtime_set_active(dev)
+    (disable_depth=3D1,
+     last_status=3DRPM_INVALID)
+  serial8250_register_8250_port()
+    ... (publishes rx_trig_bytes)
+                                  rx_trig_bytes_store()
+                                    dw8250_set_rxtrig()
+                                      PM_RUNTIME_ACQUIRE_IF_ENABLED()
+                                        rpm_resume()  <-- -EACCES
+  pm_runtime_enable(dev)
 
-In es2.c, usb_kill_urb() either returns as a no-op when message->hcpriv
-is still NULL or races with usb_fill_bulk_urb() on struct urb fields,
-allowing the timed-out URB to be submitted afterward.  If that URB
-stalls, gb_operation_cancel() during connection teardown sees
-operation->errno is already -ETIMEDOUT, skips gb_message_cancel(), and
-blocks forever in wait_event().
+Because PM_RUNTIME_ACQUIRE_IF_ENABLED() does not set RPM_TRANSPARENT,
+rpm_resume() rejects the call while disable_depth > 0 and last_status is
+not RPM_ACTIVE:
 
->  	return 0;
-> =20
->  err_put_active:
-> +	timer_delete_sync(&operation->timer);
->  	gb_operation_put_active(operation);
->  	gb_operation_put_active(operation);
->  err_put:
+drivers/base/power/runtime.c:rpm_resume() {
+    ...
+	} else if (dev->power.disable_depth > 0) {
+		if (dev->power.runtime_status =3D=3D RPM_ACTIVE &&
+		    dev->power.last_status =3D=3D RPM_ACTIVE)
+			retval =3D 1;
+		else if (rpmflags & RPM_TRANSPARENT)
+			goto out;
+		else
+			retval =3D -EACCES;
+	}
+    ...
+}
 
-[Severity: High]
-Can err_put_active cause a use-after-free and refcount underflow when
-operation->timer expires before gb_message_send() returns an error?
-
-In drivers/greybus/gb-beagleplay.c, hdlc_tx_frames() can sleep up to 1.5
-to 2.5 seconds waiting for TX ring space before returning -EAGAIN,
-exceeding GB_OPERATION_TIMEOUT_DEFAULT (1000 ms).  When the timer fires
-during that window, gb_operation_timeout() queues operation->work, and
-timer_delete_sync() returns 0 without cancelling the queued work:
-
-CPU0                              kworker
-gb_operation_request_send()
-  gb_operation_get() x2
-  __gb_operation_get_active(2)
-  add_timer(&operation->timer)
-  gb_message_send()
-    ... hdlc_tx_frames() sleeps
-                                  <timer expires>
-                                  gb_operation_timeout()
-                                    gb_operation_result_set(-ETIMEDOUT)
-                                    queue_work(&operation->work)
-    returns -EAGAIN
-  err_put_active:
-    timer_delete_sync() -> 0
-    gb_operation_put_active() x2
-    gb_operation_put() x2
-  caller drops final ref -> free
-                                  gb_operation_work()
-                                    operation->callback()  <-- use-after-fr=
-ee
-                                    gb_operation_put_active()  <-- underflow
-                                    gb_operation_put()
-
-Three active-count puts and three kref puts then run against only two
-acquisitions, freeing operation while operation->work is still queued or
-underflowing operation->active to -1.  Because operation->callback()
-also runs despite the error return, callers like
-gb_loopback_async_operation() double free op_async and drop an extra
-operation reference.
+A udev rule or userspace write to rx_trig_bytes reacting to the KOBJ_ADD
+uevent in that window fails with -EACCES even though the UART is already
+active and clocked, leaving the trigger threshold unconfigured.  Using
+PM_RUNTIME_ACQUIRE(p->dev, pm) instead passes RPM_TRANSPARENT while still
+holding a usage reference until runtime PM is enabled.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-gb-uart-tr=
-ansport-v6-0-668b333ae71d@beagleboard.org?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-submit-h61=
+6-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com?part=3D6
