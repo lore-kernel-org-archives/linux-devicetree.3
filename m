@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358225;
-	b=BKvAgurm+PPxPUeMycs47rl7EuQXCy0c56JqQ8oBiunC+QO1W7qsAdLIDLt+8eqMYnH9
-	 I+hgXL8d0CUiyTW1seAFkZHu3fdRNQsJTVdJeCLXFV4q3GbKMq9tc3sMeZ5Wf5kIEDh+R
-	 47KUMD3e2lTO1M03CQH8BS2yEYf2jq1q8pn2xdOtD1NQnyUhqI0DVcjcYHbP3Vg9lgboo
-	 ABik87rd39mn52OpZZTfQST1OlufaBuiVFTz1jVudzRhQRSJY2iRguYeGhD2BH9ZJgsEl
-	 +rtqrUS/0o/HpVEvJuDGoqP8ACQFjdad7byjQQa+tr753VxosfWp0vYD8MmZyOZQiLw==
+	t=1796358763;
+	b=uG/+SFdUxJ/ijloohgrd3WKh0BizhOO8MsikP0W1XTnf1usQDbYzkS9uvUdEPHRNgLx+
+	 JrUTWvr9XLWHeCiDouJEiWWy0rYZwIp7q8Gz0XNo2zBdmvy63L9LWmLAfF6Fkq7ox2c6m
+	 wdZBr4u9aHXW0VkTV8gaQe6bQ/7jLsmIl8XzDcWmwZS7Qkd9Y0QuFoHvahqIz75bfRxTr
+	 zuFuJzIpIpm5cBuONYAq0vqRF2clmU2WLXeQUM+BHHuqZ/fXexb2TU2oftdBuZWH7iqto
+	 gmWtt59eX5j6FmKWUOYPpEBGp4We5REys0FnqRyaPHqwAHEzG3bplj7oGcwyZSfyMMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358225;
-	h=DMARC-Filter:DKIM-Signature:X-Original-From:Subject:Date:Message-Id:
-	 X-Mailer:References:Received:To:Mime-Version:In-Reply-To:
-	 X-Lms-Return-Path:Content-Type:Cc:From:Content-Transfer-Encoding;
-	bh=IcBG7sVgix9Aew2bFhL+3y/psEMeasUxyjyNUDAijck=;
-	b=FA6MQRd9Uo2duEEHAsO2eUwr166DP5W8vsI7ieQXHTgF2uKyqCoA0vf1j+DVWaKCDkCB
-	 EfJNHiGN5qZ26shpFIW8y1NpwbJc4JydtLHTkTDPkufg9iTnrz8bSGgQ/Mabp8tK1F6Wi
-	 wsxspP19BBsffXGm5vJGixoKDCjDALaWTTQLxWIk15K3/TrRinqkZ20RAxDgKJxka+mX2
-	 NpFBFCBTMSU4Au0JxalBy2gWcKq8HvbNaf5Wq8ymaoGlng1dxi+zSKVihVrSLf8JrLa1D
-	 VjqndXhhCnZrZo3oM49lHrKysyK36AwRJ2seyMJakCBwQjR0Il+2gR0aCtjk0NLBQWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358763;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Qa8QwnqJ/ieAguRuMURQE5BykTxifPVSeKkSO4HBR/w=;
+	b=IBihkwSnfqXvUU0pa00O56Q/Qi4qpb7qn7g+g1kFgOEMQC2XkNQrDG7jvC8X+b7wdJRJ
+	 /luI8y1dg2bW0MXzdwSZVkSSpf94SmcknTPf10IGuYFbWvQUAo5aPB0plsasKHQK/PKFZ
+	 GH2HzmMl69Grn88TkLmixL93sVOIEyP7znJnKvU4QkfpbBsERibczkkTNXa2jTpbYt2jL
+	 cz9nJjX2qBuXP7OaonjTP3O3kBEW6i8ayZO/Ut/IVUH+msqTzgGMt84EqAUKMfd02rARy
+	 VBzDR9uEUGrtZd3ThWMQrKgPnFK6XuqbX7oYzL+my9YqvlePFkGt1TRuBTW7jZVZzHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=deepcomputing.io;
-	spf=pass smtp.mailfrom=deepcomputing.io;
-	dkim=pass header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=kj6wHnL2;
-	arc=none smtp.remote-ip=209.127.231.37
-Received: from va-2-37.ptr.blmpb.com (va-2-37.ptr.blmpb.com [209.127.231.37])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWk+PGkC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AEBA606A32D
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 04:23:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AEBA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=deepcomputing.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=deepcomputing.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B514F606A32D
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 04:32:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=kj6wHnL2
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=deepcomputing-io.20200927.dkim.feishu.cn; t=1796358218;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=IcBG7sVgix9Aew2bFhL+3y/psEMeasUxyjyNUDAijck=;
- b=kj6wHnL2IpUxzYfryly+audnnbl0KujIvChyFC7LkL21ycUHrxVauQMMTDELu6i7E78p5J
- fMmrGiNFPxXrlCio557uPfx43Ey9eyuosa1V3SfLE78aUQpl/sT2z2rGWK0nUZ6DtwfAvy
- W3eagwgCLBAVe6Q5R4lQtBMib2eRcBHrGTz0RUr9MebGdMGi9KpGCxswuScIw6kEMQaCTi
- TACDrNxMla4OOwjSWIuWUwGR98IhaWBqZueMvvN3au7qtFVDJjADi3GMZtOn/lx0Ugi9ff
- ew/Ryln0zmoizVc7xjnikrgb9w/dx4/M4LEUCe6hjmrXKioHi9sivPOpiziH9g==
-X-Original-From: Wang Yang <yang.wang@deepcomputing.io>
-Subject: Re: [PATCH 1/9] dt-bindings: bus: Add SpacemiT K3 eSPI controller
-Date: Fri,  4 Dec 2026 12:23:28 +0800
-Message-Id: <20261204042328.2985592-1-yang.wang@deepcomputing.io>
-X-Mailer: git-send-email 2.43.0
-References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>  <20261118085742.1817536-2-yang.wang@deepcomputing.io>  <20261118-backdrop-scrap-1bee34e06336@spud> <av4iWQb33bya48G1@aurel32.net>  <20261119090553.1886090-1-yang.wang@deepcomputing.io>  <20261119-defy-stumbling-72b230220a49@spud>  <20261119-celibacy-parole-87117f5578a9@spud>
-Received: from ubuntu.. ([218.17.141.187]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 12:23:35 +0800
-To: "Conor Dooley" <conor@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWk+PGkC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29EF51F00897;
+	Fri,  4 Dec 2026 04:32:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796358763;
+	bh=Qa8QwnqJ/ieAguRuMURQE5BykTxifPVSeKkSO4HBR/w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BWk+PGkC045NU/Lfn/UDvLkDhxUZLgcD/f68a1YmY2oOouF1XjRsefMxYr/MRzFPU
+	 wi0CNDa31XkHwTKVnNNxFKerQgsYgFyk8FG200gUOX+Q4dXmhPCbHgXx5h20NPycZB
+	 XVSbogugfH7ueinD4Sa1nu9rMUlhm37kxh4DnuRueGfTxL1xinj3n5wFovNwjSrJ+T
+	 /fKWYrvUcsQV5PPIhXlgYRVyrIifV9S1GAAoNyR4SrQcrjjRzsDkC9r+7t+uxNqJdl
+	 wYosvC5EdV/RDbrk8FZT2lNoGYgc70OKJojkYaomyRkhvrfRAftyGk+5Mv3Q8EipPt
+	 lOlHUZAFxdb3Q==
+Message-ID: <sashiko-outbox-249093@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 05/13] dt-bindings: embedded-controller: Add SpacemiT
+ K3 EC window
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Wang Yang" <yang.wang@deepcomputing.io>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204042112.2985112-6-yang.wang@deepcomputing.io>
+References: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
+ <20261204042112.2985112-6-yang.wang@deepcomputing.io>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 04:32:42 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,55 +60,82 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-In-Reply-To: <20261119-celibacy-parole-87117f5578a9@spud>
-X-Lms-Return-Path: <lba+26b124048+f321d9+vger.kernel.org+yang.wang@deepcomputing.io>
-Content-Type: text/plain; charset=UTF-8
-Cc: "Aurelien Jarno" <aurelien@aurel32.net>, "Yixun Lan" <dlan@kernel.org>, 
-	"Benson Leung" <bleung@chromium.org>, 
-	"Troy Mitchell" <troy.mitchell@linux.spacemit.com>, 
-	"Tzung-Bi Shih" <tzungbi@kernel.org>, 
-	"Guenter Roeck" <groeck@chromium.org>, "Rob Herring" <robh@kernel.org>, 
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
-	"Conor Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, 
-	"Palmer Dabbelt" <palmer@dabbelt.com>, 
-	"Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, 
-	"Sandie Cao" <sandie.cao@deepcomputing.io>, <devicetree@vger.kernel.org>, 
-	<chrome-platform@lists.linux.dev>, <linux-riscv@lists.infradead.org>, 
-	<spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>, 
-	<linux-spi@vger.kernel.org>, <broonie@kernel.org>, 
-	<yh_chung@aspeedtech.co>
-From: "Wang Yang" <yang.wang@deepcomputing.io>
-Content-Transfer-Encoding: 7bit
 
-Hi Conor and Aur=C3=A9lien,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: spacemit,k3-cros-ec duplicates schema and blocks EC
+  sub-devices
+- [Low] dt-bindings: commit message omits rationale for separate K3 EC
+  schema
+--
 
+commit 4f4efb4e453c6a6ced3361059125c9028c2520f6
+Author: Wang Yang <yang.wang@deepcomputing.io>
 
+> dt-bindings: embedded-controller: Add SpacemiT K3 EC window
+>
+> Describe the K3 non-linear peripheral window before the controller
+> binding references it. Reuse the existing keyboard and I2C tunnel
+> schemas. Keep the Google EC binding unchanged.
+>
+> Prepared with OpenAI Codex assistance.
+>
+> Signed-off-by: Wang Yang <yang.wang@deepcomputing.io>
 
-Thank you for clarifying the terminology and for pointing me to the
+[Severity: Low]
+Could the commit message explain why google,cros-ec.yaml is kept unchanged
+instead of extending it or sharing a common schema?
 
-Aspeed series. I reviewed it alongside the AMD host RFC. The Aspeed
+Right now it only states what the patch does without explaining why a
+standalone schema is needed, why only keyboard-controller and i2c-tunnel
+children are permitted, or why a SoC-specific spacemit,k3-cros-ec
+compatible is used for the ChromeOS EC interface.
 
-work covers the BMC side. On K3 the host needs a CPU-mapped Peripheral
+> diff --git a/Documentation/devicetree/bindings/embedded-controller/spacem=
+it,k3-cros-ec.yaml b/Documentation/devicetree/bindings/embedded-controller/=
+spacemit,k3-cros-ec.yaml
+> new file mode 100644
+> index 0000000000000..fa9343e3ebf7b
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/embedded-controller/spacemit,k3-c=
+ros-ec.yaml
+> @@ -0,0 +1,77 @@
 
-Channel window for EC commands and a way to recover the link. The v2
+[ ... ]
 
-binding names the Intel eSPI protocol explicitly. I'd welcome your
+> +  keyboard-controller:
+> +    $ref: /schemas/input/google,cros-ec-keyb.yaml#
+> +
+> +patternProperties:
+> +  "^i2c-tunnel[0-9]*$":
+> +    type: object
+> +    $ref: /schemas/i2c/google,cros-ec-i2c-tunnel.yaml#
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +
+> +additionalProperties: false
 
-thoughts on which host-side pieces could be shared.
+[Severity: Low]
+Does closing this standalone schema with additionalProperties: false block
+valid ChromeOS EC sub-devices that the driver populates?
 
+cros_ec_register() populates all DT children via devm_of_platform_populate(=
+),
+so dtbs_check will reject standard sub-nodes such as pwm, typec, extcon,
+regulator, or gpio-controller on boards using this binding.
 
+Every property and requirement here is already a subset of
+google,cros-ec.yaml, whose allOf rules already require reg and interrupts
+while forbidding SPI-, RPMSG-, and FPMCU-only properties without new
+conditionals.  Controller bindings like mtk,scp.yaml reference it directly.
 
-I have posted v2 and would appreciate your review.
+Adding spacemit,k3-cros-ec to google,cros-ec.yaml, or factoring the shared
+ChromeOS EC properties and child nodes into a common schema referenced by
+both, would avoid duplicating the binding and keep all EC sub-devices valid.
 
-
-
-https://lore.kernel.org/all/20261204042112.2985112-1-yang.wang@deepcomputing.=
-
-io/
-
-
-
-Best regards,
-
-Wang Yang
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204042112.2985=
+112-1-yang.wang@deepcomputing.io?part=3D5
