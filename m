@@ -1,84 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383084;
-	b=RWtkb+AdQwr+hIeggCNw20QHBltO/ROzakEEqUoh09Ny2qzERhgynwp7d/8ar68ktH8U
-	 tb1mqboqBltsDqy74v0OkNjoUCkh8S/hLphspRltxullJlhUCrBD/BGQDKiq92Yqwr6fe
-	 FWXoH7yAVLJQTESiTM2IZXJ1KSgBW5xvG1syrfLSClvBQvkRflkrp5mFiXo/0rv37Us9X
-	 +v9yG+FrILc/pSs1yPVJqFAydK1w5Ro2ZEciv5OVxD3RlzRY1luUrLPBCmwZXJ6KkHVjh
-	 nrgMP+oCiitjtaryLAERGLlYXWPH7y4H6kYEyxTa7swCEnsuFDRCpGygtpXmvMF3E3Q==
+	t=1796383112;
+	b=fimW1dvaDJPxFXdpm1h/3nuPeVjLvukxcoRxwsFh5wmiktjggeEE0nLx0JhmZlrNjB8W
+	 ILYvw/Iz5QS4LpjDrAxhO8kouH7sKwYL+KmLPxcU5fYZm86RMU7bj3ILsRR3J5OO0700i
+	 41upth07MS5/eQVlhoWUnxwS/B4hfSzfcwX0/XpdVGM36B4xbdm8ubirNXzgVPlDhuvBO
+	 O4zQHL8qbfqMUTMbZsFrj6hH/HdINpMOwjktKyZJp1dzeC/3i18JoVhRaR/Ljgt3kT0By
+	 rhThG0HypOHvp/2VQTo8Zns44pWDy0f3QcRWPlTE8zfxxq2H9M3jztuUEaGByPHLm9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383084;
-	h=DMARC-Filter:Message-ID:DKIM-Signature:DKIM-Signature:Subject:From:
-	 To:Cc:Date:In-Reply-To:References:Organization:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=SRECUwSc/EwHtzEoVs6La+lb+8XYLv5fC76QrKncJu8=;
-	b=CTwTzJCs+rPvH175Ddy0y85i4Mc5L/bJf2BWgu9u9qKqPIFN5JV1PdGwdRUvaw3ceU8O
-	 gEUImyWV1aKzKqDuEGXyCYYUeCXLu2aE7cpya93zjwgR1NIgxF4AAh+PJmlysHuylopUd
-	 DNG987i68RGRcXLFfVLaKyZtC7DXhm2ETBVkfURomYkPswh24VWB5VqFTnASxRD+MagRk
-	 K7wJ5apxCpWJa0hs5ZwnxX0WF1Niw3/Ulg29rwxiu0JppfvPem3/MzYw7qiT1qi1wK/vi
-	 mifLdKdxXvTDFuGPYSBhAZMKIm/YVQzrRZs2kWzhm0BhLdfNr86rSw8mMuIkxNmEd4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383112;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=wHO7PI7CYn5HmmuL9vNPmGX0h0uz5ArTqDJNrijP9LU=;
+	b=DT4B865ke52R4GeSBuNIcA47FJBkM0qAwFfJekGghTwNjO2RHbYUOBUg543SjMXSIi3x
+	 9aCI1stXqeLZVrc9tV3xm2NGe5HfPZwtSB4uXMJwSwq/jd8W8+fE9Xz7Z9/MN8TfzMdF7
+	 r/2tkAnvuFR7/gYm/vokZwEl4Lm8+GiLvaQnam+OZxnT0jEI9YmHOjFrh/AWSSxPDHJeL
+	 7v59Qovc4s6tK0bhqIMX0O83jzxxpjw14M01k1tCSORHPQaDJkO5fzwyR2WMql2tg/8Ua
+	 L9WrKV3vr0gOHs7UC/knmsTzTo/x4EpkBVgeZE2wHsLRpuLCCfzbewldO6P1a9cs1ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FcIZ5kyt;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PBQDz91w;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dOXN46Ft;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2716606A334;
-	Fri,  4 Dec 2026 11:18:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2716606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E1B2606A338;
+	Fri,  4 Dec 2026 11:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FcIZ5kyt;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PBQDz91w
-Message-ID: <30d6ab17651e1d08b19aeee41b146a8cd1c6c201.camel@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796383080;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SRECUwSc/EwHtzEoVs6La+lb+8XYLv5fC76QrKncJu8=;
-	b=FcIZ5kytlkGDs7R/2nBrtcN5Ln4xR8NCLa2HL4v86G+UkNmx7KMkwcoLYTSuwNNjc0cLIK
-	8gq8/o5yXD+wcp1sCQu+nFlryoMzLy64d2h5FCDvkBuamBY6Hkjj9gr5RTpnhFwpZ7iLkS
-	Yvi+B1qEnJMKm+xW4+r9vjZgai1EQDHh+xFpTX7UjEEuKCgEXsg/hnNv+sJYSzV9eju6PM
-	CGfPwq4LorMiaWUa80Di5JQ8EXn5LaxML72Ds39dG60Y3OZvkXRtzgIOM/PPPBmlHp+VDj
-	R6AqNc/p4uvFWnhoia6WYmA6wRhdI94DLvapCWn0z/zf+IlN6mO3JjfrVitc/A==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796383080;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SRECUwSc/EwHtzEoVs6La+lb+8XYLv5fC76QrKncJu8=;
-	b=PBQDz91wBlFoebvJJ8W8IfCsrZbmpygFU/q+dNy8Iz/QqprMmE2AkstwH0yTgXH8edjMJ3
-	sjUKXLrls4d63EAA==
-Subject: Re: [PATCH net-next v5 7/9] mfd: soce: Add SWIP core driver
-From: Vasilij Strassheim <v.strassheim@linutronix.de>
-To: Lee Jones <lee@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-  Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, Vladimir
- Oltean <olteanv@gmail.com>,  "David S. Miller" <davem@davemloft.net>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
- <horms@kernel.org>, Russell King <linux@armlinux.org.uk>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Eric
- Dumazet <edumazet@kernel.org>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,  netdev@vger.kernel.org, mfd@lists.linux.dev,
- Martin Kaistra <martin.kaistra@linutronix.de>, Benedikt Spranger
- <b.spranger@linutronix.de>
-Date: Fri, 04 Dec 2026 12:17:59 +0100
-In-Reply-To: <20261202172021.GC98551@kernel.org>
-References: 
-	<20261120-devel-vstrassheim-soce-dsa-ml-v5-0-5de9225715e6@linutronix.de>
-	 <20261120-devel-vstrassheim-soce-dsa-ml-v5-7-5de9225715e6@linutronix.de>
-	 <20261202172021.GC98551@kernel.org>
-Organization: Linutronix GmbH
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dOXN46Ft
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8932F1F00A05;
+	Fri,  4 Dec 2026 11:18:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796383111;
+	bh=wHO7PI7CYn5HmmuL9vNPmGX0h0uz5ArTqDJNrijP9LU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dOXN46FtHTn8BeBEt0KdaMGPGnMEvzcVaXD7knRw7ZJoSMjviD5JVlusYB5o5C9TC
+	 tHaJIxnJH1k3mkugd1/V/Vdf25H91hiZIKuhqvUHAzJkpRHj3WVULLoJiyMlxyM1yQ
+	 5scGfWRxcRzGtYe+URBaimydsNDGaPNBCriMB78vLbJ+uKJuXJWbUpM7SPSD6ubT3w
+	 SvHzf2UokBiU3mb8u2BIWVuyiAqBq9TP0mzFiVUJwUjhraERfXJfsyy3fw0mbL3dk1
+	 +CyndGG6/N2iMa9nCsVAHRtI+CaC2mkHZULs43tni0+bwgK5f1QccuHyKNNbazIzMQ
+	 s0N0yRzhx0f5w==
+Message-ID: <sashiko-outbox-249666@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 9/9] greybus: Add Rust UART node driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ayush Singh" <ayush@beagleboard.org>, "Jason Kridner" <jkridner@beagleboard.org>, robertcnelson@gmail.com, "Johan
+ Hovold" <johan@kernel.org>, "Alex Elder" <elder@kernel.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
+ Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>, =?utf-8?b?Qmo=?=
+ =?utf-8?b?w7ZybiBSb3kgQmFyb24=?= <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
+ Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>, "Daniel
+ Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>, "Alexandre
+ Courbot" <acourbot@nvidia.com>, =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Eric
+ Biggers" <ebiggers@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>, "Ayush
+ Singh" <ayush@beagleboard.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
+ Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Markus
+ Probst" <markus.probst@posteo.de>
+Cc: linux-crypto@vger.kernel.org, devicetree@vger.kernel.org
+In-Reply-To: <20261204-gb-uart-transport-v6-9-668b333ae71d@beagleboard.org>
+References: <20261204-gb-uart-transport-v6-0-668b333ae71d@beagleboard.org>
+ <20261204-gb-uart-transport-v6-9-668b333ae71d@beagleboard.org>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 11:18:30 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,183 +73,363 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-On Wed, 2026-12-02 at 17:20 +0000, Lee Jones wrote:
-> On Fri, 20 Nov 2026, Vasilij Strassheim wrote:
->=20
-> > Add an MFD parent driver for SoC-e SWIP FPGA IP cores.
-> >=20
-> > Validate the core version before populating the addressed switch, MDIO,
-> > and MDIO mux child devices from Device Tree.
-> >=20
-> > Signed-off-by: Vasilij Strassheim <v.strassheim@linutronix.de>
-> > ---
-> >  drivers/mfd/Kconfig          |  9 ++++++
-> >  drivers/mfd/Makefile         |  2 ++
-> >  drivers/mfd/soce-swip-core.c | 76 ++++++++++++++++++++++++++++++++++++=
-++++++++
-> >  3 files changed, 87 insertions(+)
-> >=20
-> > diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-> > index 87ed55c155f0..ff3378e928fd 100644
-> > --- a/drivers/mfd/Kconfig
-> > +++ b/drivers/mfd/Kconfig
-> > @@ -1291,6 +1291,15 @@ config MFD_QCOM_RPM
-> >  	  Say M here if you want to include support for the Qualcomm RPM as a
-> >  	  module. This will build a module called "qcom_rpm".
-> > =20
-> > +config MFD_SOCE_SWIP
-> > +	tristate
-> > +	depends on OF
-> > +	help
-> > +	  Support for memory-mapped SoC-e Ethernet switch IP cores implemente=
-d
-> > +	  in FPGAs. These devices integrate an Ethernet
-> > +	  switch, an MDIO controller, and an MDIO bus selector.
-> > +	  This is selected if Ethernet switch functionality is configured.
-> > +
-> >  config MFD_SPACEMIT_P1
-> >  	tristate "SpacemiT P1 PMIC"
-> >  	depends on ARCH_SPACEMIT || COMPILE_TEST
-> > diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-> > index f8101d2a9ce9..9f4d2ccc3a24 100644
-> > --- a/drivers/mfd/Makefile
-> > +++ b/drivers/mfd/Makefile
-> > @@ -302,6 +302,8 @@ obj-$(CONFIG_MFD_QNAP_MCU)	+=3D qnap-mcu.o
-> >  obj-$(CONFIG_MFD_RSMU_I2C)	+=3D rsmu_i2c.o rsmu_core.o
-> >  obj-$(CONFIG_MFD_RSMU_SPI)	+=3D rsmu_spi.o rsmu_core.o
-> > =20
-> > +obj-$(CONFIG_MFD_SOCE_SWIP)	+=3D soce-swip-core.o
-> > +
-> >  obj-$(CONFIG_MFD_UPBOARD_FPGA)	+=3D upboard-fpga.o
-> > =20
-> >  obj-$(CONFIG_MFD_LOONGSON_SE)	+=3D loongson-se.o
-> > diff --git a/drivers/mfd/soce-swip-core.c b/drivers/mfd/soce-swip-core.=
-c
-> > new file mode 100644
-> > index 000000000000..2f7d966eeab2
-> > --- /dev/null
-> > +++ b/drivers/mfd/soce-swip-core.c
-> > @@ -0,0 +1,76 @@
-> > +// SPDX-License-Identifier: GPL-2.0
-> > +
-> > +#include <linux/bitfield.h>
-> > +#include <linux/io.h>
-> > +#include <linux/module.h>
-> > +#include <linux/of_platform.h>
-> > +#include <linux/platform_device.h>
-> > +
-> > +#define SWIP_CORE_VERSION_OFFSET		0x0000
-> > +#define SWIP_CORE_VERSION_VERSION_MASK		GENMASK(31, 24)
-> > +#define SWIP_CORE_VERSION_SUBVERSION_MASK	GENMASK(23, 16)
-> > +#define SWIP_CORE_VERSION_REVISION_MASK		GENMASK(15, 0)
-> > +#define SWIP_MIN_CORE_VERSION			0x24
-> > +#define SWIP_MIN_CORE_SUBVERSION		0x01
-> > +
-> > +static int swip_check_version(struct device *dev, void __iomem *base)
-> > +{
-> > +	u8 subversion;
-> > +	u16 revision;
-> > +	u8 version;
-> > +	u32 regval;
-> > +
-> > +	regval =3D readl(base + SWIP_CORE_VERSION_OFFSET);
-> > +	version =3D FIELD_GET(SWIP_CORE_VERSION_VERSION_MASK, regval);
-> > +	subversion =3D FIELD_GET(SWIP_CORE_VERSION_SUBVERSION_MASK, regval);
-> > +	revision =3D FIELD_GET(SWIP_CORE_VERSION_REVISION_MASK, regval);
-> > +	if (version < SWIP_MIN_CORE_VERSION ||
-> > +	    (version =3D=3D SWIP_MIN_CORE_VERSION &&
-> > +	     subversion < SWIP_MIN_CORE_SUBVERSION))
-> > +		return dev_err_probe(dev, -ENODEV,
-> > +				     "unsupported core version %02x.%02x.%04x\n",
-> > +				     version, subversion, revision);
-> > +
-> > +	dev_info(dev, "SoC-e IP core version %02x.%02x.%04x detected\n",
-> > +		 version, subversion, revision);
->=20
-> Please remove this noise.  Only log errors and warnings.
+Thank you for your contribution! Sashiko AI review found 11 potential
+issues to consider:
+- [High] greybus: gb_uart_node: infinite write_all() timeout hangs
+  unbind and UAFs op
+- [High] greybus: gb_uart_node: Module teardown in Drop crashes or
+  stalls UART RX
+- [High] greybus: refcount and active-count underflow in
+  gb_operation_request_send()
+- [Medium] greybus: gb_uart_node: TX buffer undersized for HDLC
+  byte-stuffing
+- [Medium] greybus: gb_uart_node: premature Module::new() before rx_buf
+  allocation
+- [Medium] greybus: MTU mismatch between gb-softsvc and GbNode::write()
+- [Medium] greybus: un-ratelimited dev_warn() flood under SpinLock in
+  HdlcRx::rx()
+- [Medium] greybus: GbUartNode::init() does not enable optional
+  vbat-supply regulator
+- [Medium] greybus: unsound Device::as_bound() in GbNode::write() on
+  remove failure
+- [Low] greybus: HdlcRx::rx() fails to discard HDLC abort sequences
+- [Low] greybus: per-byte out-of-line crc_ccitt() calls in
+  GbNode::fill_buf()
+--
 
-Ok.
+commit ffd129080c1e9cab7ecdabc8c7b55016765999a5
+Author: Ayush Singh <ayush@beagleboard.org>
 
->=20
-> > +
-> > +	return 0;
-> > +}
-> > +
-> > +static int swip_probe(struct platform_device *pdev)
-> > +{
-> > +	struct device *dev =3D &pdev->dev;
-> > +	struct resource *res;
-> > +	void __iomem *base;
-> > +	int ret;
-> > +
-> > +	res =3D platform_get_resource(pdev, IORESOURCE_MEM, 0);
-> > +	if (!res || resource_size(res) < sizeof(u32))
-> > +		return -EINVAL;
-> > +	base =3D devm_ioremap(dev, res->start, sizeof(u32));
->=20
-> This driver doesn't actually do anything.
->=20
-> Have you investigated 'simple-mfd'?
->=20
-> Doesn't of_default_bus_match_table already do what you need?
->=20
-> Alternatively, since the DSA switch is the primary function of this IP
-> block the switch node can simply be the top-level device and either call
-> devm_of_platform_populate() itself, or have the MDIO and mux sub-blocks
-> sit alongside it under a 'simple-mfd' parent.
->=20
+greybus: Add Rust UART node driver
 
-This revision intentionally covers only a subset of the switch IPs
-features and variants to keep the implementation and review manageable.
+This commit adds the gb_uart_node serdev driver for Greybus nodes
+connected over a UART using HDLC framing, registering each node with the
+gb-softsvc software SVC.
 
-I chose a dedicated MFD parent to support independently usable
-functions, such as an I2C controller alongside the switch and MDIO.
-Which functions are present and usable depends on the variant, the
-bitstream and hardware licensing.
+> diff --git a/drivers/greybus/gb_uart_node.rs b/drivers/greybus/gb_uart_no=
+de.rs
+> new file mode 100644
+> index 0000000000000..b38e776c3e850
+> --- /dev/null
+> +++ b/drivers/greybus/gb_uart_node.rs
+> @@ -0,0 +1,270 @@
 
-If the parent needs to read the configuration registers to determine
-which children to instantiate, simple-mfd alone is not sufficient.
-The writing-bindings.rst also advise against using simple-mfd for
-non-trivial devices whose children depend on parent resources.
+[ ... ]
 
-Thankfully, Bene has explained our reasoning in more detail in the
-parallel discussion on the DT binding patch [1].
+> +struct HdlcRx {
+> +    rx_buf: KVec<u8>,
+> +    rx_in_esc: bool,
+> +    rx_overflow: bool,
+> +    sdev: ARef<serdev::Device>,
+> +    node: gb_softsvc::Module,
+> +}
 
-[1] https://lore.kernel.org/netdev/20261203142727.00b19361@mitra/
+[Severity: High]
+Can storing gb_softsvc::Module inside HdlcRx without implementing
+serdev::Driver::unbind() crash or stall UART RX during unbind?
 
-> > +	if (!base)
-> > +		return -ENOMEM;
-> > +	ret =3D swip_check_version(dev, base);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	return devm_of_platform_populate(dev);
-> > +}
-> > +
-> > +static const struct of_device_id swip_of_match[] =3D {
-> > +	{ .compatible =3D "soce,swip" },
-> > +	{ }
-> > +};
-> > +MODULE_DEVICE_TABLE(of, swip_of_match);
-> > +
-> > +static struct platform_driver swip_driver =3D {
-> > +	.probe =3D swip_probe,
-> > +	.driver =3D {
-> > +		.name =3D "soce-swip",
-> > +		.of_match_table =3D swip_of_match,
-> > +	},
-> > +};
-> > +module_platform_driver(swip_driver);
-> > +
-> > +MODULE_DESCRIPTION("SoC-e multifunction switch IP device driver");
-> > +MODULE_LICENSE("GPL");
-> >=20
-> > --=20
-> > 2.39.5
-> >=20
->=20
+Registration::post_unbind_callback() calls drvdata_obtain(), clearing
+dev->driver_data to NULL before PrivateData::drop() runs
+assume_init_drop() and before serdev_device_close() stops UART RX:
 
-Thanks,
-Vasilij
+CPU0                              CPU1
+----                              ----
+post_unbind_callback()
+  drvdata_obtain()
+    dev->driver_data =3D NULL
+  PrivateData::drop()
+    lock(self.active)
+    assume_init_drop()
+      Module::drop()
+        hd.svc_flush()            receive_buf_callback()
+                                    drvdata_borrow()  <-- NULL deref
+  serdev_device_close()
+
+Even without the NULL dereference, PrivateData::drop() holds
+self.active.lock() across hd.svc_flush(), blocking receive_buf_callback()
+from delivering replies to synchronous control requests on svc->wq (such
+as gb_control_bundle_resume() during gb_module_del()), which stalls
+teardown until 1000ms timeouts expire.  Tearing down gb_softsvc::Module
+in serdev::Driver::unbind() (stored outside the rx spinlock) runs before
+drvdata is cleared and without holding self.active.
+
+Separately, GbNode::write() invokes AsBusDevice::from_device(), which
+rust/kernel/device.rs documents as internal and not for driver use, and
+continues sending UART frames during post_unbind_callback() after
+unbind() has completed.
+
+[ ... ]
+
+> +    fn frame_finish(&self) -> Result<()> {
+> +        if self.rx_buf.len() < 4 {
+> +            return Err(code::EFAULT);
+> +        }
+> +
+> +        let crc =3D crc_ccitt(0xffff, &self.rx_buf);
+> +        if crc !=3D HDLC_EXPECTED_CRC {
+> +            dev_warn!(self.sdev.as_ref(), "CRC failed {}", crc);
+> +            return Ok(());
+> +        }
+
+[ ... ]
+
+> +    fn rx(&mut self, data: &[u8]) -> usize {
+> +        for i in data.iter() {
+> +            match *i {
+> +                HDLC_FRAME =3D> {
+> +                    if !self.rx_buf.is_empty() {
+> +                        if let Err(e) =3D self.frame_finish() {
+> +                            dev_warn!(self.sdev.as_ref(), "bad frame: {e=
+:?}\n");
+> +                        }
+> +                    }
+> +
+> +                    self.rx_buf.clear();
+> +                    self.rx_in_esc =3D false;
+> +                    self.rx_overflow =3D false;
+> +                }
+> +                HDLC_ESC =3D> self.rx_in_esc =3D true,
+
+[Severity: Low]
+Should HDLC_FRAME discard the buffer when self.rx_in_esc is true?
+
+An HDLC_ESC (0x7D) immediately followed by HDLC_FRAME (0x7E) is an RFC
+1662 abort sequence, so calling frame_finish() without checking
+!self.rx_in_esc emits spurious warnings on every abort and risks
+delivering truncated data on a 16-bit CRC collision.
+
+> +                // Skip data if buffer has overflown.
+> +                _ if self.rx_overflow =3D> {}
+> +                _ =3D> {
+> +                    let c =3D if self.rx_in_esc { *i ^ HDLC_XOR } else {=
+ *i };
+> +                    self.rx_in_esc =3D false;
+> +
+> +                    if self.rx_buf.push_within_capacity(c).is_err() {
+> +                        dev_warn!(self.sdev.as_ref(), "buffer overflow. =
+Dropping frame");
+> +
+> +                        self.rx_overflow =3D true;
+> +                        self.rx_buf.clear();
+> +                    }
+> +                }
+
+[Severity: Medium]
+Can a noisy or baudrate-mismatched serial peer flood dmesg while
+preemption is disabled here?
+
+GbUartNode::receive() holds SpinLock<HdlcRx> across guard.rx(data), and
+the dev_warn! calls in HdlcRx::frame_finish() and HdlcRx::rx() are not
+ratelimited, so continuous framing errors can stall the serial console
+and spike scheduling latency.
+
+In addition, short frames in frame_finish() return code::EFAULT instead
+of code::EINVAL or code::EBADMSG, and the CRC and overflow dev_warn!
+calls omit trailing newlines.
+
+[ ... ]
+
+> +    fn fill_buf(mut crc: u16, data: &[u8], buf: &mut KVec<u8>) -> Result=
+<u16> {
+> +        for i in data {
+> +            crc =3D crc_ccitt(crc, &[*i]);
+> +            if *i =3D=3D HDLC_ESC || *i =3D=3D HDLC_FRAME {
+> +                buf.push_within_capacity(HDLC_ESC)
+> +                    .map_err(|_| code::E2BIG)?;
+> +                buf.push_within_capacity(i ^ HDLC_XOR)
+> +                    .map_err(|_| code::E2BIG)?;
+> +            } else {
+> +                buf.push_within_capacity(*i).map_err(|_| code::E2BIG)?;
+> +            }
+> +        }
+> +
+> +        Ok(crc)
+> +    }
+
+[Severity: Low]
+Can fill_buf() call crc_ccitt(crc, data) once per slice instead of once
+per byte?
+
+crc_ccitt() is an out-of-line exported C function, so this loop makes up
+to 510 cross-FFI calls per frame, and GbNode::write() also redundantly
+computes crc_ccitt() over the two appended CRC bytes only to discard the
+result.
+
+[ ... ]
+
+> +impl gb_softsvc::InterfaceOps for GbNode {
+> +    fn write(&self, data: &[u8], cport: u16, gfp_mask: Flags) -> Result<=
+()> {
+> +        // SAFETY: `GbNode` only exists while its serdev driver is bound=
+, so the device is in the
+> +        // `Bound` state for the duration of this call.
+> +        let bound: &serdev::Device<Bound> =3D
+> +            unsafe { serdev::Device::from_device(self.sdev.as_ref().as_b=
+ound()) };
+
+[Severity: Medium]
+Does this Device::as_bound() assumption hold if GB_SVC_TYPE_MODULE_REMOVED
+fails during unbind?
+
+GbHdDriver::message_send() clones Arc<dyn InterfaceOps> out of intf_map
+and drops the lock before calling intf.write().  On unbind,
+Svc::module_remove() ignores send_request() errors and cannot detect
+silent drops from a GFP_ATOMIC allocation failure in
+gb_operation_create_incoming() or kmalloc_obj() failure in
+gb_svc_queue_deferred_request():
+
+CPU0                              CPU1
+----                              ----
+                                  GbHdDriver::message_send()
+                                    intf =3D intf_by_id()
+PrivateData::drop()
+  Module::drop()
+    send_request(MODULE_REMOVED)
+      (alloc fails, not queued)
+    hd.svc_flush()
+    map_remove()
+                                  GbNode::write()
+                                    ttyport_write_buf()
+                                      test_bit(SERPORT_ACTIVE) =3D=3D 1
+  serdev_device_close()
+    ttyport_close()
+      tty_release_struct(tty)
+      serport->tty =3D NULL
+                                      tty->ops->write(tty, ...)  <-- UAF
+
+If SERPORT_ACTIVE is already cleared before ttyport_write_buf() checks
+it, ttyport_write_buf() returns 0 and serdev_device_write(..., 0) sleeps
+forever holding serdev->write_lock.
+
+> +        // Drop messages which are bigger than what is supported.
+> +        if data.len() > HDLC_MAX_MSG_LEN {
+> +            return Err(code::E2BIG);
+> +        }
+
+[Severity: Medium]
+Does this 504-byte limit mismatch the MTU advertised by gb-softsvc?
+
+GreybusSoftSvc::init() registers the host device with
+GB_OPERATION_SIZE_MAX (65535 bytes), which protocol drivers such as
+gb_uart_probe() query via gb_operation_get_payload_size_max().  Any
+protocol transfer larger than 504 bytes will therefore fail at runtime
+with -E2BIG instead of being segmented to the transport MTU.
+
+> +        let mut buf =3D KVec::with_capacity(HDLC_MAX_FRAME_LEN, gfp_mask=
+)?;
+
+[Severity: Medium]
+Is buf undersized for HDLC byte-stuffing?
+
+HDLC_MAX_MSG_LEN is 504 unescaped bytes, but fill_buf() doubles every
+0x7D and 0x7E byte in the header, CPort ID, payload, and CRC, requiring
+up to 2 + 2 * (6 + data.len()) bytes (1020 bytes for a 504-byte
+message).  Valid messages up to HDLC_MAX_MSG_LEN will fail spuriously
+with -E2BIG whenever byte-stuffing pushes the wire frame past 512
+bytes, while small messages always allocate 512 bytes instead of sizing
+to the worst-case escaped length for data.len() as hdlc_encoded_length()
+in drivers/greybus/gb-beagleplay.c does.
+
+[ ... ]
+
+> +        // A short count means the wait was interrupted by a signal afte=
+r part of the frame was
+> +        // accepted. The rest is never sent; the receiver drops the trun=
+cated frame on the next
+> +        // flag, but the message itself was not sent.
+> +        if bound.write_all(&buf, 0)? !=3D buf.len() {
+> +            return Err(code::EINTR);
+> +        }
+
+[Severity: High]
+Can passing timeout 0 to bound.write_all() hang unbind permanently if
+the UART stops draining?
+
+serdev_device_write() converts timeout 0 to MAX_SCHEDULE_TIMEOUT while
+holding serdev->write_lock, and GbHdDriver::message_cancel() is a no-op.
+Because Greybus sends messages from signal-less kernel workqueues
+(svc->wq, connection->wq), a stalled UART blocks serdev_device_write()
+indefinitely, so unbind deadlocks forever in gb_operation_cancel()
+waiting for operation->active to drop before serdev_device_close() can
+run.  Holding serdev->write_lock synchronously also serializes
+concurrent asynchronous Greybus operations.
+
+[Severity: High]
+Can bound.write_all(&buf, 0) sleeping interruptibly inside
+gb_message_send() cause an active-count underflow and use-after-free in
+gb_operation_request_send()?
+
+gb_operation_request_send() takes two active counts and two references
+and arms operation->timer before calling gb_message_send():
+
+CPU0                              CPU1
+----                              ----
+gb_operation_request_send()
+  gb_operation_get() x2
+  __gb_operation_get_active(2)
+  add_timer(&operation->timer)
+  gb_message_send()
+    GbNode::write()
+      bound.write_all(&buf, 0)    gb_operation_timeout()
+        (sleeps interruptibly)      queue gb_operation_work()
+                                      gb_operation_put_active()
+                                      gb_operation_put()
+      (signal -> -EINTR)
+err_put_active:
+  gb_operation_put_active() x2    <-- active underflows to -1
+  gb_operation_put() x2           <-- extra put / use-after-free
+
+The same three-puts-for-two-gets underflow occurs if
+gb_operation_cancel() queues gb_operation_work() while write_all() is
+blocked and later returns an error, leaving operation->active non-zero
+(hanging gb_operation_cancel()) and dropping an extra reference on
+struct gb_operation.
+
+[ ... ]
+
+> +impl GbUartNode {
+> +    fn init(sdev: &serdev::Device<Core<'_>>) -> Result<HdlcRx> {
+> +        if sdev
+> +            .set_baudrate(
+> +                sdev.as_ref()
+> +                    .fwnode()
+> +                    .and_then(|fwnode| fwnode.property_read(c"current-sp=
+eed").optional())
+> +                    .unwrap_or(115200),
+> +            )
+> +            .is_err()
+> +        {
+> +            return Err(EINVAL);
+> +        }
+> +        sdev.set_flow_control(false);
+> +        sdev.set_parity(serdev::Parity::None)?;
+
+[Severity: Medium]
+Should GbUartNode::init() enable the optional vbat-supply regulator?
+
+Documentation/devicetree/bindings/beagle/beagle,beagleconnect-freedom.yaml
+declares vbat-supply for beagle,beagleconnect-freedom.  Without enabling
+it (for example via kernel::regulator::devm_enable_optional()), boards
+with a controllable vbat-supply rail not marked regulator-always-on can
+leave the MCU unpowered or have the rail disabled at
+regulator_init_complete(), and -EPROBE_DEFER will not be honored.
+
+> +        let node =3D gb_softsvc::Module::new(&[Arc::new(GbNode::new(sdev=
+.into()), GFP_KERNEL)?])?;
+> +
+> +        HdlcRx::new(sdev.into(), node)
+
+[Severity: Medium]
+Should rx_buf be allocated before calling gb_softsvc::Module::new()?
+
+Adapter::probe_callback() holds private_data.active.lock() across probe,
+blocking UART RX delivery.  If KVec::with_capacity() fails with -ENOMEM
+in HdlcRx::new(), dropping node calls hd.svc_flush() while the queued
+GB_SVC_TYPE_MODULE_INSERTED work transiently publishes the module and
+waits for UART control replies that cannot be delivered, stalling probe
+error unwinding until the 1000ms Greybus timeout expires.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-gb-uart-tr=
+ansport-v6-0-668b333ae71d@beagleboard.org?part=3D9
