@@ -1,70 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427436;
-	b=jodHW207AKmG7foYCZ/A7lpMe2GZELKgjmY01SG+1Fqnd5W5GMSI5dbcOGNLy27CM98p
-	 8JkixLJiQbVYbwv183sawR5/Yfuw+172qWA+I4uQ91EgvdoYNjVZbg4ZQgQHc9L61a5UG
-	 cHC2r6r8UB9os3FeBHwAkJx3gGTIZUDcZM9Rqe5Br7Eu0DT0DAJUD7AQvkWXrupErXHPo
-	 SpgPIrURTPg/P7a8Kdvc6LeHDJFF89FwQ3WVPgQMT3CxXSVFpdkmXDigK8bY+a+/Z2DzT
-	 C3En1D+8qtdbUfiwKAj2CjTKdkgs2/xejeBpiIeTUbs9gGR35jvQRGqd13NHWn8iG4g==
+	t=1796427438;
+	b=hoLYjMxR8p7pjU6ckzv+S8q2Q+E547YKfwuRqqAm+WD57iuc0oDYt4kt6hxAZOomCuii
+	 ZmucbE3eBGuqTKo1AN1YUxEHCjYMF0kRmwNSbDuZdgRfJebS0/0wLo6xcJGjyNrIdgCLk
+	 b/IuvF/oOLobfXFHfHyTy9u2uH69yVNshPZeIsufyN53GoEqb+2tHZ+ygxnWQeF3Fh6dI
+	 njDyhcVVVFiQyp5ARRfHcQII6x7qnCnb3ITWFc9QxIzevvEOHKNbvVo1Yfs0rjnxjzgV/
+	 pENY3LNJj4+/NEm4f9MhZ0qSXewpx7Mxg8FNZgH8YRMkf6DzvRzKrT0cSVjCJ46aQUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427438;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=w0aqHKsrgEZEhTVS/TumJgFzpt2efxopMZdB5BY2oOg=;
-	b=KMjW/WzqvVL878WKMvNndD5ZttgHXUtF8erVLrQXD327VV8LtK7NfnE4wBK2uOk+469Y
-	 aptAqXRz2lhueoNyzZ8D2VeY/G4H0cPVxlc+q0bi7z3FnFrvxx8gS5BpRIKfCFajRuR1Q
-	 7yN52HCKiVkXi0pJTSn5a5WExAGQhlilKlqNkWcE2IFw4SQoKyaAdpF3gEPHIqTHkQo1I
-	 PNbtp8Fe/Uo8H1mU1tf5IM4UTRVxhgquypg3lias8K1OOhqI8ITvqPkCAKqHuGkQjl1u4
-	 GD4HZxRy5lWKTeot4DIa4X0FHXRXv+culXW2PqnlAgpn7t+n6yEtsMw9inxXf8PU1TQ==
+	bh=hu/Wl4EGXQ1DbXrnot0TSCkR6wCY7vN56RFc88DcaJw=;
+	b=nKXdAxwm80XMwLQnMfsPpzBEYHwo4/VHveOFuWEMK9ORCHAkof/ExGOAQ2JoU1EyWz6s
+	 AJ6vS/CoDwrlfCw3TI8ZjZpBEiiD29FK86C2Ul2UmXhpFe8TFfesx/+E9j1DwZs7iJkai
+	 wR0h0gw8xIO0KlwsGSHfmb8rMkIoAWbeAx/tyM0/oUEiGPuuNafPMM50tf1Da5Jhoarvg
+	 ibUZeN+XushWul2VJayQQWqqSJrHmoJi8ali5i3bG0lNa9TUTgx3Q5ws2UoDYPkj2F4nt
+	 WJmd2wmETC8hW9N2ZTXJJCiZMqu76uyeUnLgixupumMFIz/0DZHxuo/2FESkPjpTtag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwwF9wtl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9BMZ4Dc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E980606B17D;
-	Fri,  4 Dec 2026 23:37:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07AE6606BA18;
+	Fri,  4 Dec 2026 23:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwwF9wtl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A57991F00A06;
-	Fri,  4 Dec 2026 23:37:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9BMZ4Dc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E82221F00A22;
+	Fri,  4 Dec 2026 23:37:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427436;
-	bh=w0aqHKsrgEZEhTVS/TumJgFzpt2efxopMZdB5BY2oOg=;
+	s=k20260515; t=1796427437;
+	bh=hu/Wl4EGXQ1DbXrnot0TSCkR6wCY7vN56RFc88DcaJw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YwwF9wtlFEAdewyr40XBfQOcF8UspgHn41eKH9i3tfFcg1tOQzOdcgh8oDQJW8p52
-	 ipxWlp12V1dIZzAzkYMgzzSRiX1kAQpTg5kUln50phKi894EXttJLUn0RhDQVp92WC
-	 3zGt0snGIoxJ/KHyEVVSLj75o9a413Fk4InX0dPuLQAb6JjlMSwL7XJftnCJfr4ynU
-	 fyCZpoyjVnJR0kz4A6b1iJlB1ilvYL6NCy10YJPcbt6OewIYOF5KonsL4FZWN88b+3
-	 3wwZQ0usP0/TkHjrpVTLxG6o4Se4dOIV9tph2p/vPLjVeDNEP2ocwzFItxUAocVx51
-	 3MJVDyNDScL5A==
+	b=X9BMZ4DcNybChkeUs4tAsIfRhf6l4lPJwkPyf7Gf/f32lFmf56z4IQAFCbLiUUS9u
+	 KHbR/VebKodKjQbcRlycEt8C2iOmTL5Mwops+Ku2D3u/r/lXLL/YdDjbzSbRyRepJB
+	 VHG4OoP15mOBtLkrMyneJ8jlZR1EUzXWzLCntX4RdFV8j4WipL6jUHPT2rNPVN7RQm
+	 m0cMunOLQDOPU1840WjIcDKFUEuFzn5JsN4gDAPwVrH0taPetanxsmYHM2RCU4/SJ+
+	 eOGzTU59tzEuhwtmefiRbWEiIcEVOda848EWsPu50Cw0tGXZ5jEfgb997d4M1IcZVm
+	 GeBDz5iGPJAVg==
 From: Bjorn Andersson <andersson@kernel.org>
-To: krzk@kernel.org,
-	broonie@kernel.org,
-	srinivas.kandagatla@oss.qualcomm.com,
+To: shengchao.guo@oss.qualcomm.com,
 	konradybcio@kernel.org,
-	Daniel Carter <yass27106@gmail.com>
-Cc: robh@kernel.org,
-	conor+dt@kernel.org,
-	vkoul@kernel.org,
-	tiwai@suse.com,
-	perex@perex.cz,
-	lgirdwood@gmail.com,
-	pierre-louis.bossart@linux.dev,
-	yung-chuan.liao@linux.intel.com,
+	Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
+Cc: bartosz.golaszewski@oss.qualcomm.com,
 	abelvesa@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	linux-sound@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH v5 0/3] arm64: dts: qcom: add device tree for Asus Vivobook 16 X1607QA
-Date: Fri,  4 Dec 2026 17:36:33 -0600
-Message-ID: <179642739270.1649732.7780681479267427571.b4-ty@b4>
+	Jie Zhang <jie.zhang@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v2] arm64: dts: qcom: nord: widen SoC bus to 40 bits
+Date: Fri,  4 Dec 2026 17:36:35 -0600
+Message-ID: <179642739326.1649732.8866131038462771305.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <45f11591823b4395aa19dd3a3ee6dc90@gmail.com>
-References: <45f11591823b4395aa19dd3a3ee6dc90@gmail.com>
+In-Reply-To: <20261128032358.3754156-1-zhangfei.gao@oss.qualcomm.com>
+References: <20261128032358.3754156-1-zhangfei.gao@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -78,28 +72,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 16 Nov 2026 12:55:27 -0800, Daniel Carter wrote:
-> v5 of the series, collecting the tags received on v4 and adding the
-> Cc: stable that Srini requested:
+On Sat, 28 Nov 2026 11:23:58 +0800, Zhangfei Gao wrote:
+> Nord exposes System RAM in the upper DDR window starting at
+> 0x8800000000, beyond the current 36-bit bus range. DMA mappings for
+> pages in this window are therefore treated as unreachable and may fall
+> back to SWIOTLB.
 > 
-> Changes since v4:
-> 
-> - dt-bindings patch 1/3: collected Krzysztof's Acked-by.
-> - soundwire patch 3/3: added Cc: stable@vger.kernel.org (as requested
->   for stable backporting given the Fixes: tags) and collected Srini's
->   Reviewed-by. No code changes in this patch.
-> - patch 2/3 is unchanged.
-> - The series is rebased onto v7.4-rc2. Patch 3/3 is functionally
->   identical to v4 (verified hunk-for-hunk); only its diff context
->   shifted, from the treewide devm_kmalloc_obj conversion that landed
->   in v7.4-rc2 for drivers/soundwire/qcom.c.
+> Widen ranges and dma-ranges to 40 bits so capable devices can address
+> the complete DDR map. Devices with narrower address limits must
+> constrain their DMA masks individually.
 > 
 > [...]
 
 Applied, thanks!
 
-[2/3] arm64: dts: qcom: add device tree for Asus Vivobook 16 X1607QA
-      commit: 3a1ea73d8527fc074d73582b7b7eadc1b0db9709
+[1/1] arm64: dts: qcom: nord: widen SoC bus to 40 bits
+      commit: af534dd07eb74b1dca7d8df7dfe9397a7165364f
 
 Best regards,
 -- 
