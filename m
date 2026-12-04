@@ -1,79 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796389070;
-	b=udAaNZbdRTk1uieIwH3ooiHcGiX8VFSw2XXxV0+5u+hcFl2VO1YZ7SzlMaH4JUUk3oRr
-	 kSUp54KiSR2QMgGYQUTO2ezmT/E3Mm/1YbggWkqy/5qwYRM/s1Cl19Y1iqQcY0RRszbPe
-	 D+YnOtFJHix/D+PMdr1jxs/0ylLWlERVFO1fRGaSj5Kllul4lMkqELl2IwGrKi6NIMxtp
-	 CPu5JHBwIjZXZvunl7xvfNi6BZUVoSCkGO10Ie8/ac+xSQU5jPBa28g/tnObWLS4vkhIq
-	 fcQ3AzCTY6gjvtwqNvUldLqTtdHkzd4mulIXRy1RVqIWZb37zPERw56gMSdnrRdWyZQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389070;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=q06UPVb8Jxpe3GTv5PV4XxoEVUKUwANu9/bQuRA8WVs=;
-	b=V8qHD5K4fLVcJEdMnQygeFJ59PS5pZY7/b1y8h+buwu3zJKPeGv2q1MNe3P2g9/iELe7
-	 UKLlbPI9LVpnB3fqb1+NRnD8cUfeibaxYWVkUdzmRfNL9K5tlUWCKyk9GAHborcKubt3U
-	 /+M+0NhZeMw3I4D1iLHcY3E619OryIV38nBg8bDaWJlcp5HFwAfJjEFRo0kAN+Y9EqVQ3
-	 WnMcB7OsY7ydowk4XjGRzOsfqJeH0p9GXBpqZ3BX7d4lxvbK9+vDZxtRslt7xfu429WNA
-	 8zTMggQ+ZVlN8bQMIOecyZjcYvNGcB2kJey2z08SlXaAc+G3YFmErreRNZlYifbkd0A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGva2MYp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6C6606A684;
-	Fri,  4 Dec 2026 12:57:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGva2MYp
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796389070;
-	b=r9Y0FguZlEzrdH5F3AK6aVNB5UCvkVm/JVGE9bU8/SknunocC1q4cxIbwj/N9MI+Nbqk
-	 NhpcBc0AYdi07mL/xE/bVxWdVXtAdIuHHIFkyE1IPxshBC1uHel1zwtGiAIomcXf2Uj6D
-	 Ix14J5f89GTZWBNuxOnG/UFRXklJZ/bbdoC+eZ8h2XUNtEfbrsebjlkGkqTAwWit9xWd2
-	 z6vKtb/1bNQ/dj1LF5QvKkJonk7vXCCANYly2NTG59IwusXbqmTqrKSe0lD+BEu1O/tAY
-	 IJBKNg7CsrFdsijm0ZtBuBYieKBkC3EJbEv2ZbG+VTcNJQXi5U/HTISDoTt4ea9cFMg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796389070;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=q06UPVb8Jxpe3GTv5PV4XxoEVUKUwANu9/bQuRA8WVs=;
-	b=1HMBLbORTlASBGkGbFGwBHAg4/sRx/OwbZgkbMHK9MFxzvbMk7GU8o+S+hvld8103EXK
-	 yHh5veiKDT5YAKRIB9Tc0X4eY8koGsPx2D1/aQBZPXGwRm6s5+/XPfYsvENqdM4DmH82d
-	 rbL8KIWdN48g2gKg6f3kWIJa/nTf9G3K0YuG06LZ1P94ITXr09EiPCGyXXzHSdx709AB3
-	 nfNejZIjr5M6fHx4KMrzyHGTM9Y5txWqJijuoPOQHZJa1h0DhuyCNpgfwKG6u9+ucYvCn
-	 Y3DzmAAnDBDSgOCbz0k6gp4YP4TAwai18uwiwoTkTAgYwTKOLJN/CcBjAcIIkd2H5dw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.193
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796389333;
+	b=KXCMI1pTY4Eoqx8fmRnDvCFhbsZHJz05tgv8RjRHHhf1qBVj3oq1VOOeWJSfI9FQKA0h
+	 2FLlKxxFd7L1CDwPF17fQaqS/RRr4nXptNfx4VwMciiGYvO8h5p/wuQlhf0UQn4R4EFUA
+	 X88TO74io8U5wjCbmJzKefi8vg3NbxX65plCvKUH9kGEd9Szoq3vDW99v1RYWPEdhsIEV
+	 1mPGkuhnZfFrd2UMNyD324C4+WDxN2p7zfw/bodI2sVjK7rEbGynhlsbzLTeJbFpU+Bh5
+	 AFCztGAMrfYTWpCso+YlODdeCGd3w2buxCbRv0Djqc16Kw6JAEsQWn7I0piaG4C5U7g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389333;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+nDlhDIuu7xFc1MIHhcVNyFkxX/wjaSYEks0m6cZjVI=;
+	b=xeW/OYMR8G+9Pc2hVqfjOrfBKaCLVwNOzsD95tSaWVBjULfZ8BEkBy8rbuvQ4GF4Prjj
+	 rD0/ND9ZdY5cwCIqss3r3/FeUQaeaPV6G0ot9wg03/r40WB7W6u63PeV08CuBWPjUOKXN
+	 H5hQWWVjVy3cBTRtYy79OC98TFZ8y6UIm1OP+uCRdOPocrKha7Hxv5l4f2RhEoHw+MCGs
+	 zqVNAYUfFw2iXQ/oqkKkv2EpgVY4UtY6nkABOG23NqgJqNEpZ6rji6sXdE5UWsXoqJgYJ
+	 hPJjH9tAYa2Xo4EYjd7t9vU2thLMnEj44SG/n01nhvtEwbB5svqOig3DbhDOyOpabhw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=jZrUI7zT;
+	arc=none smtp.remote-ip=74.125.231.193
+Received: from mail-oi2-f1.google.com (mail-oi2-f1.google.com [74.125.231.193])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D81B71F00934;
-	Fri,  4 Dec 2026 12:57:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389070;
-	bh=q06UPVb8Jxpe3GTv5PV4XxoEVUKUwANu9/bQuRA8WVs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oGva2MYpe3sC/FViNvtiDM7U8qLtvBn8SqnO2XZB/yCnszHUp5EwFEdDjlLLwiaaj
-	 JnM1XhBLRXRLLAp0gvSGdRGG2AQ7aEEs3+snex2ryNWNXFvuU6XmxKBtYOio5NsFIV
-	 CBz9toE6ezvpD6nH/B93NE5MULoAeERnQppxr8Wvg+YGhyRkBxzVaJz4bWaGxVLJo6
-	 8Rt1NJBmcETgso+fYLeqA/z0kkA8ueyDwD7ZpAfnqz2ZEHzzl6VIKnDgVfOW3VMFap
-	 Dscb83XduDB1Kb1pyTaH66xr/Xhjr0M3qQuNr95IQYGhiIivQ3pAx823ldnnZl9oCu
-	 mHVwrbwFjMnIA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9B1454DAE3;
-	Fri,  4 Dec 2026 12:57:31 +0000 (UTC)
-From: Ghennadi Procopciuc via B4 Relay <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>
-Date: Fri, 04 Dec 2026 14:56:51 +0200
-Subject: [PATCH 6/6] arm64: dts: s32n79: route the NETC IEP18 MSIs to the
- MRU
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BAEA606A32C
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 13:02:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BAEA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=jZrUI7zT
+Received: by mail-oi2-f1.google.com with SMTP id 5614622812f47-539d2baa897so229938b6e.0
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 05:02:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1796389331; x=1796994131; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+nDlhDIuu7xFc1MIHhcVNyFkxX/wjaSYEks0m6cZjVI=;
+        b=jZrUI7zTzvOShEMKlqGi+ap9wrmcO98J3fjPVNn9XEhpKfkVq8nAX7oX+Jn7xuxmEG
+         B+utpwhf5xvT/lITOyERchmtr2Xp2OzF//cYy4tmW6FWYqHmNoGXbGwCz7cAc2QqkQne
+         zBFDxwzYJy7atGTl0/6tc0nUfoqQgghCQqDnddJ8d0UJRCj5Y+Ie237WgBmne2VpBKwv
+         YFGHjv+tRdvWLPgYgBhIGvrQAB6D4YMmjV3SX69e06l9KjGiLmw8YJVfoIsT+HW1e6rR
+         OurN8sTERqhKVlCSNDn7d+Z49fe4R/q63USJH+zDidXJytJbTDeF9dF6nS4tanoA47yP
+         5vWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796389331; x=1796994131;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+nDlhDIuu7xFc1MIHhcVNyFkxX/wjaSYEks0m6cZjVI=;
+        b=s4mP2Ca9WGSsMAZ6eI667efk4ARg4wEo8OuEawpJRrl+qBpqDmQYternv7f83IIq37
+         cmX76zL+6+VUPBlNER2Y1EYEY+HHvRzzLnzA+0zmhryAiylrU9Yfu18zzMoQl6b40n4u
+         Jit6BlIipZeEgUcjOU6BkMtIkMWVktPpBxC2i93GfmA2nA/gx64dm7x417thwtU3Y5wi
+         7wjh/aRUPPJKgbZDYa/jo3Vw06LzxQ/upgQ+5J1C+fUPjRxKs39vETsjLV8Zj+94jD+m
+         4XYw59jlXSCOXbQY/Vf2nJZrB8pVQK5EGhLNTcy8F/qCUkp+v+lAbFwxOlzEg2kuozg6
+         BPiQ==
+X-Forwarded-Encrypted: i=1; AL+hErGLf+iYzGkTzc3yjGJszG9Ksbo8T5jUS+qrHK4Rd0Rf6GhNdw4eZk2ClU9kTjt/lvArVLZ4BWo2j6/n@vger.kernel.org
+X-Gm-Message-State: APuU4Z/xv0k0EI3IbXFC8wXQCSNLF6wpJMcNG882ietJUYTshYz4XBYL
+	xnBcvvYDFaO1eI9R2dGFVbzrUiDVFQm/0MRLlBsXRG7vXSW84KWe7lA5qlD1Zbg2N+M=
+X-Gm-Gg: AZFdTZcKJ8sA4ZWhrwNH6cZ3ctj2sUvJama9tU8pys30f8n3urfwr1k9kBIRP9f02NY
+	A/Ceae42F8ZaUhKWhffsS23cYURHUl7z01VdHgDZPLb1/wPQ0KZqdpJNiynZo5BSlVv5dmsPmoq
+	rA4uQdFZzDsXlc2LISBuCoxabIVJ715tRjYZQ9yTwSaEHBsv9UERVEj+Sl4bpHqeLFZfGbtOpyv
+	VhluO4yiC4o8tXZPAefbkrzf59p1Ybvi4G5D731HJX4XtGXddccoCxMqq92G41N3ThNJ1cjfDRJ
+	TWNltwY15BGmFFekUMrvsLy5gB8YsGR7IlYhEBin3nvXh9wUvuGqOoJ2oC01yV0lOKfvVY4QeET
+	j02+jTF3gHS52T5hphNUJ9zmcqGljGsvUKT7jco4e1kj5XoSiBZ2fgE8e6aswp+uWDFrb5PDS3f
+	gT3wtmWtDtDscPCdADGv2a0OGwy2SePRCeGH4CJFV5GyQv3aGG360R8KsuNOVww2fl/BK9Aahgy
+	i+JBVy5stnFkX6YHKkKvkINqw8wJ98HQ/BKx+pR6apgwJz9iel1t7jc+2SP/ZUMuGB2OXVeAR8p
+	7DubEVG239U6EU66QVADIxZQovkloeZWVrv/DJ+Jkpf8XFkob6S6
+X-Received: by 2002:a05:6808:1207:b0:4f4:813c:6a21 with SMTP id 5614622812f47-57f205c3680mr1483593b6e.20.1796389330829;
+        Fri, 04 Dec 2026 05:02:10 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f16740bsm1558479b6e.0.2026.12.04.05.02.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 05:02:10 -0800 (PST)
+Message-ID: <178d9cfb-9078-420b-ac88-c06bdaa78d3a@riscstar.com>
+Date: Fri, 4 Dec 2026 07:02:09 -0600
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,67 +92,120 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-b4-s32n79-mru-msi-v1-6-e66f9b0dfa79@oss.nxp.com>
-References: <20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com>
-In-Reply-To: <20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com>
-To: Thomas Gleixner <tglx@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>, 
- Frank Li <Frank.Li@nxp.com>, Conor Dooley <conor+dt@kernel.org>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>, imx@lists.linux.dev, 
- devicetree@vger.kernel.org, NXP S32 Linux Team <s32@nxp.com>, 
- linux-kernel@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
- Radu Rendec <radu@rendec.net>, linux-arm-kernel@lists.infradead.org, 
- echanude@redhat.com, clizzi@redhat.com, aruizrui@redhat.com, 
- ghennadi.procopciuc@oss.nxp.com, eballetb@redhat.com
-X-Mailer: b4 0.15.1
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796389049; l=1268;
- i=ghennadi.procopciuc@oss.nxp.com; s=20261113; h=from:subject:message-id;
- bh=HMqhsDKiS60iUPP0jbpl0xeDd6OG9/exQkfY5acN//g=;
- b=Ov3OwTOF/Z9PjvTl7IrkRMdNTtC9YTNLXXFD/J1lSurTkp0WhWqCLuLdpO/LaTN/t4kKLVVxM
- lSAf8daPOIKDVqNlsjuLVNW38wYY7RCbZ3NGWWoHkG9CKg8h+stQ+eC
-X-Developer-Key: i=ghennadi.procopciuc@oss.nxp.com; a=ed25519;
- pk=hNLk4ZpONFOVJg3NdDWRU2LtaL+HBg4W2I1KU0+XBmo=
-X-Endpoint-Received: by B4 Relay for
- ghennadi.procopciuc@oss.nxp.com/20261113 with auth_id=1509
-X-Original-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-Reply-To: ghennadi.procopciuc@oss.nxp.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/2] PCI: of: update endpoint ranges dynamically
+To: Alexander Stein <alexander.stein@ew.tq-group.com>, bhelgaas@google.com,
+ robh@google.com, krzk+dt@kernel.org, conor+dt@kernel.org,
+ linux-pci@vger.kernel.org
+Cc: daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
+ lorenzo.bianconi@oss.qualcomm.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261105212412.591931-1-elder@riscstar.com>
+ <5372347.31r3eYUQgx@steina-w>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <5372347.31r3eYUQgx@steina-w>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+On 12/4/26 4:58 AM, Alexander Stein wrote:
+> Hi Alex,
+> 
+> Am Donnerstag, 5. November 2026, 22:24:10 Mitteleuropäische Normalzeit schrieb Alex Elder:
+>> This series fixes a bug in PCI devicetree handling code.
+>>
+>> If a PCI endpoint function is represented in devicetree, and it
+>> implements a PCI endpoint bus, its ranges property must be created
+>> dynamically.  This is because the PCI function's BAR addresses are
+>> assigned during PCI enumeration, and a static ranges property cannot
+>> assume a particular static BAR address matches what was assigned.
+>>
+>> The solution is to dynamically generate a ranges property for PCI
+>> functions defined in devicetree that implement a PCI endpoint bus.
+> 
+> Thanks for the series. I've picked your dynamic_ranges-v4 branch and
+> managed to create DT devices for BARs on a FPGA attached to
+> an imx8mp, including the dynamic ranges.
+> But I noticed I had to add my own PCIe fixup regarding
+> of_pci_make_dev_node for it to take effect. Is this really necessary
+> or can it be done automatically?
 
-On S32N79, a hardware erratum prevents the MSI writes of the NETC
-endpoints from being translated by the GIC ITS, so their interrupts never
-fire.
+It is necessary.  A few months ago we talked about using a
+different mechanism than the PCI quirks to handle this.
+I offered to help on that, but I won't until I've got my
+current work (including this series) accepted.
 
-Replace the msi-map of the NETC IEP18 bus, which points to the ITS, with
-an msi-parent that points to the MRU MSI controller. The MRU does not use
-the requester ID, so no RID translation is needed. msi-parent also lets
-fw_devlink order the probe of the host bridge after the MRU, which it
-does not do for msi-map. The iommu-map is kept, because the MRU driver
-maps the mailbox pages through the SMMU.
+   https://lore.kernel.org/all/20260918173003.GA1166280@bhelgaas/
 
-Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
----
- arch/arm64/boot/dts/freescale/s32n79.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/freescale/s32n79.dtsi b/arch/arm64/boot/dts/freescale/s32n79.dtsi
-index 7a26688d3538..15c0591919fa 100644
---- a/arch/arm64/boot/dts/freescale/s32n79.dtsi
-+++ b/arch/arm64/boot/dts/freescale/s32n79.dtsi
-@@ -167,7 +167,7 @@ netc_iep18: pcie@241200000 {
- 			device_type = "pci";
- 			bus-range = <0x0 0x0>;
- 			iommu-map = <0x0 &smmu 0xc0000 0x100>;
--			msi-map = <0x0 &its 0xc0000 0x100>;
-+			msi-parent = <&mru_msi_controller>;
- 			dma-coherent;
- 			status = "disabled";
- 
+> FWIW:
+> Tested-by: Alexander Stein <alexander.stein@ew.tq-group.com>
 
--- 
-2.43.0
+I think this is extremely helpful and I really appreciate it.
 
+					-Alex
+
+> Best regards,
+> Alexander
+> 
+>>
+>> 					-Alex
+>>
+>> Note: this series depends on the patch "PCI: of: drop the reg_num
+>> argument to of_pci_set_address()" found in this series:
+>>    https://lore.kernel.org/lkml/20261105153801.435566-5-elder@riscstar.com/
+>>
+>> The entire series (based on v7.4-rc1 and including that series as
+>> prerequisite) is available here:
+>>    https://github.com/riscstar/linux/tree/outgoing/dynamic_ranges-v4
+>>
+>> Version 3 is available here:
+>>    https://lore.kernel.org/lkml/20260924222444.1351466-1-elder@riscstar.com/
+>>
+>> Between version 3 and version 4:
+>> - Dramatically simplified the description in this cover letter.  See
+>>    earlier versions for a more lengthy explanation.
+>> - Dropped the first patch, which allowed a null pointer for the flags
+>>    argument to of_pci_get_addr_flags().  This wasn't really necessary
+>>    and didn't really add value.
+>> - Indicated clearly that Andrea della Porta has tested this series on
+>>    the Raspberry Pi 5, which uses PCI endpoint bus for its RP1 chip.
+>>    The current statically-defined ranges property works for this system,
+>>    and when the necessary PCI quirk is enabled, the dynamically generated
+>>    ranges property works correctly as well.
+>>
+>> Between version 2 and version 3:
+>> - The ranges property for a PCI endpoint with an existing devicetree node
+>>    is only updated if its ranges property has an empty value (i.e., it is
+>>    "ranges;", or is not defined)
+>>
+>> Version 2 is available here:
+>>    https://lore.kernel.org/lkml/20260910021919.3421449-1-elder@riscstar.com/
+>>
+>> Between version 1 and version 2:
+>> - Included the first patch (which was previously posted in a different
+>>    series)
+>> - Modified the last patch so the ranges property is updated only for
+>>    PCI endpoints having at least one "pci-ep-bus" node
+>> - Rebased on v7.3-rc2 (and the prerequisite series)
+>>
+>> Version 1 is available here:
+>>    https://lore.kernel.org/lkml/20260813220717.1394644-1-elder@riscstar.com/
+>>
+>>
+>>
+>> Alex Elder (2):
+>>    PCI: of: introduce of_pci_build_prop_ranges()
+>>    PCI: of: introduce of_pci_update_endpoint_node_ranges()
+>>
+>>   drivers/pci/of.c          |  97 ++++++++++++++++++++++++++---
+>>   drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------------
+>>   drivers/pci/pci.h         |   1 +
+>>   3 files changed, 173 insertions(+), 51 deletions(-)
+>>
+>>
+>> base-commit: 8c786803613eb0d3352417509611d1db877c65af
+>>
+> 
+> 
 
