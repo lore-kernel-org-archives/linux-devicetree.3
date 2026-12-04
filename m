@@ -1,62 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404439;
-	b=olssezy74cEZtXFy3sQV3MGLx4fwFJhgtuAe3OxqKI5IqflAZ1XMLNgSkx756AEkd7fr
-	 1gTBfh1tjWwJYoDIrV8tWNjcBU8FrL7C3+m7+ffzTMjQfRFx0D0KKkj8j5HtoeRkWt+cn
-	 Agd8PgBwE/N1gGUurudpAGEy2I2DCjLl2K1Wee2y51lb/LUTYWdwgap1GL6qTwhnVs5pk
-	 W+UECRsTBUaMJQ+/1A577iPNEiVzBdjpVV7v45oMeLyzke4O4TTbGg5G4D91Q2wtRpnjx
-	 2wsDu0P7HfR5Xhow8SMH9dqK6AFx+9zOlh6eg96XgdUI/HUAhXY6F2LV3m0DjC6OYAw==
+	t=1796404454;
+	b=RHbKYfDsOEjqgMNkacBENM9suDMp06BsXTFt/eI1Ue0mVyfy9ZL2w1K4lP8UJ2tguLpJ
+	 vxHuwEbFbQ9AeFt9B70k8EktQxrUKpwTm/UDHKLElpm7CpL4q7FcZ3zbq1Z/y1qtYIsjx
+	 6SN4dT/P3Vs5N/hws2dAGdZ6eSPwNV9mfwUcJtl35RJLiHldHHnRrdH7NZqHoNBRq/Fft
+	 LjxdbbXJcXvRbvDPGtuKxHgl7qzzE9OLClXSgYZhPnXfcq74zupdxK5c5zFJJIiPko/uD
+	 3IZBTmyihdWsu7FmgHYXtjq7Vgw6uEoPUkqbO0aDECec0N4/uDZagCgi7rxhXR50Fng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404439;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=IkutB7E1wbV7fxQhDXIgw7Sz+zt+f0ChmyRsjvaW9ag=;
-	b=jLVkMqXspxbltgCo4XCpxFit1qsnKWtADGExGg7/T9ZKCVnJZXFZSTffWBtE6W2tsrlD
-	 Uie/JHxgsFgazcE6zPrxnp+unNRl6Bgc3NPc3wTZTr6aMTOxGQ/wUE4AzT2bvF6xvWGIA
-	 aPOldaXxKlALFS3WjINavWJQcMmzf1k2cb4y14OUYWCJblPOZ2wQsMS8jpcXEUICcajGP
-	 0s1hxd+oQhiY9arqXdOBPKumA7TGSZ59eEZ4Zf9dydpT3KYuhw6edDnp4bKuZA1ZUnQa8
-	 Rw81KlCcEl6jJXCHe40OBVLOHdPf/T807VclCYhrHM92nKCm7wjZMqVwTUqbTt6PHwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404454;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RvNItEq+gNOv2vRXv3/JpkTSHedkG0rCAMW+DerYRag=;
+	b=3QoK3sAqYNmIDrzfTGsL7epCKKjTIm42p3LPHrE6xA+e0ti2W2J4a+9p5UommG+NI4W/
+	 Pe4Jp+J6thM18fUGN0Em1gmeEmAlD6GNmb8L0Ue0ktICSbWrQyGsBYhThTKLgjPOApPA5
+	 EbyXVvDbG2mVJm45YVwJ0Wx5KLbbXVNbiC1eMZf3yvVWEYP849dISD4jcyBi/1yujLLvq
+	 JZf0nu9UgGCDRol0p7TwPmXCumzOsuiZ2qvADVA0X4yKh5RWpLfe9QYKj6yLFgYKosJog
+	 /OIh2m7w5y3cKXmxAW4E2iS2merWYpE8gp2GmFyRNCUn0kpYv0QnwsuYS1OH+dJltoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zeu4eYsb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 176D1606A32C;
-	Fri,  4 Dec 2026 17:13:59 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qOJ6wVqK;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1B2A606A68C
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 17:14:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1B2A606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zeu4eYsb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E143A1F00A11;
-	Fri,  4 Dec 2026 17:13:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404438;
-	bh=IkutB7E1wbV7fxQhDXIgw7Sz+zt+f0ChmyRsjvaW9ag=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Zeu4eYsbg3mzGQFyug4cStknT4eIAlQHnU3yyND84PJof7R//UsAthHEnAsuupUfZ
-	 ideGnha7WnNwTlDbHeiSMOlVHOYTvb/magLHMsLE3ebEys34asZmYkhUI6UCwBN26p
-	 fxq5yiYdQ3dnui+OJD8JP+UZXOV7CrqqyC0bsgd/T6sCSM8zJ2al6H1lxhfCyRxD1L
-	 77/h5yoxcVdtVQ2woyqqxYvZwHSufHvMLzZhYcj5syI4ms8bLFjrGVF0j4sRouuSiY
-	 nuUVQ7k/DR8iGL01CVHyPHE7x2t27rJr1mrj7gm+KJAzX2/fMzgux5FhMi6DEBAehc
-	 j/Lx1M9hz01eQ==
-From: Chen-Yu Tsai <wens@kernel.org>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej@kernel.org>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Andre Przywara <andre.przywara@arm.com>,
-	linux-sunxi@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Cristian Filipescu <filipescu.cristian@gmail.com>,
-	=?UTF-8?q?Ond=C5=99ej=20Jirman?= <megi@xff.cz>,
-	=?UTF-8?q?Cl=C3=A9ment=20P=C3=A9ron?= <peron.clem@gmail.com>,
-	Jagan Teki <jagan@edgeble.ai>
-Subject: [PATCH 9/9] arm64: dts: allwinner: h6: orangepi: Move ALDO3 to Orange Pi 3 and 3 LTS
-Date: Sat,  5 Dec 2026 01:12:59 +0800
-Message-ID: <20261204171319.745792-10-wens@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261204171319.745792-1-wens@kernel.org>
-References: <20261204171319.745792-1-wens@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qOJ6wVqK
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 13F151576;
+	Fri,  4 Dec 2026 09:14:10 -0800 (PST)
+Received: from [10.0.128.22] (unknown [10.0.128.22])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B61813F86F;
+	Fri,  4 Dec 2026 09:14:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796404452; bh=9F2I2uudZf09IBY3rKLqL9P+fgppPQW/f/AyL/FnAKo=;
+	h=Date:From:Subject:To:Cc:References:In-Reply-To:From;
+	b=qOJ6wVqK3zjbGoHZ94jMflw4rssf/SmMasFlwkXxZYHumZvtnPRxSGG0XMLClbqmO
+	 V4Yg753o6bd1YzbH7rgWXqgsQA4QOFNtsWlcxTDAGq8/QdbMNSkHRhnGUYsjJ2elTV
+	 8cIGrZZaG9vqjdo3zy1k8+7n9KZhsFwm59gFBoHg=
+Message-ID: <b2d9a43d-13cd-452d-9aa3-b46df94d85e3@arm.com>
+Date: Fri, 4 Dec 2026 17:14:06 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,90 +53,66 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Robin Murphy <robin.murphy@arm.com>
+Subject: Re: [RFC PATCH v2 3/3] drm/rockchip: Map the reserved regions 1:1 in
+ the DRM IOMMU domain
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Sandy Huang <hjc@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+References: <f32c3bfc-366d-43e2-926d-8bb6366ba929@arm.com>
+ <20261204153227.7794-1-pavone.lawyer@gmail.com>
+Content-Language: en-GB
+In-Reply-To: <20261204153227.7794-1-pavone.lawyer@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On the Orange Pi One Plus and Lite 2 schematics, AXP805 ALDO3 is only
-connected to an unused DDR4 VCC25-DRAM net (both boards use LPDDR3).
-On the Orange Pi 3 and 3 LTS, ALDO3 is shorted directly to CLDO1 to
-share the 3.3 V I/O rail.
+On 04/12/2026 3:32 pm, Francesco Saverio Pavone wrote:
+> Hi Robin,
+> 
+> On 2026-12-04 12:00, Robin Murphy wrote:
+>> If you reach the point of creating private abstractions of entire
+>> IOMMU API concepts inside a DRM driver, you should probably stop and
+>> think "Why aren't other drivers doing this?"
+> 
+> Thank you. That was blunt, and it was right. I went and looked: no
+> driver outside drivers/iommu walks the reserved regions the way my
+> patch does.
 
-Mark aldo3 as unused in sun50i-h6-orangepi.dtsi and define it (3.3 V,
-always-on, named "vcc-3v3-2") in sun50i-h6-orangepi-3.dts and
-sun50i-h6-orangepi-3-lts.dts.
+Heh, sometimes it's hard to see the wood for the trees when you're 
+working backwards from one very specific symptom of a larger issue.
 
-Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
-One Plus and Lite 2 drop the unused aldo3 regulator properties, and
-Orange Pi 3 and 3 LTS only change aldo3 regulator-name from vcc25-dram
-to vcc-3v3-2.
+> I am withdrawing the series.
+> 
+> The driver already does the standard takeover. I think the real gap
+> is smaller: the VOP2 is not stopped before it is attached to the
+> IOMMU domain, while the older VOP driver resets itself first. I will
+> look at that instead, and only send something if it removes the
+> faults on my board.
 
-This patch and commit message were drafted by Antigravity (AI coding
-assistant) based on the board schematics and user direction.
+I don't doubt that both the IOMMU driver and the VOP drivers might need 
+a bit of smoothing out to make this properly work, it's just one of 
+those scenarios where I'm almost certain that taking a step back to do 
+things the "right" way will end up being easier.
 
-Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
----
- .../boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts      | 9 ++++++++-
- arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts   | 8 ++++++++
- arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi    | 7 ++-----
- 3 files changed, 18 insertions(+), 6 deletions(-)
+And that's not to say that this "minimal glitch" approach of pre-mapping 
+the initial framebuffer prior to attaching the domain (and ideally 
+unmapping it again as soon as we're sure it's out of use) isn't still 
+potentially worth exploring, just that I'd hope we could pull the 
+relevant config straight out of the VOP registers, or at worst add a 
+DRM-appropriate way to query any existing sysfb aperture. But yeah, if 
+just stopping the thing for the duration of driver registration is good 
+enough for now, even simpler!
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-index a571fb1adf89..67fe3adc47dc 100644
---- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-@@ -46,8 +46,15 @@ wifi_pwrseq: wifi-pwrseq {
- };
- 
- &axp805 {
--	/* ALDO3 is shorted to CLDO1; both inherit regulator-always-on. */
- 	regulators {
-+		/* ALDO3 is shorted to CLDO1. */
-+		reg_aldo3: aldo3 {
-+			regulator-always-on;
-+			regulator-min-microvolt = <3300000>;
-+			regulator-max-microvolt = <3300000>;
-+			regulator-name = "vcc-3v3-2";
-+		};
-+
- 		/* DCDCB is polyphased with DCDCA. */
- 		dcdca {
- 			regulator-min-microvolt = <800000>;
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
-index 27bba0455093..435460af174e 100644
---- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
-@@ -42,6 +42,14 @@ wifi_pwrseq: wifi-pwrseq {
- 
- &axp805 {
- 	regulators {
-+		/* ALDO3 is shorted to CLDO1. */
-+		reg_aldo3: aldo3 {
-+			regulator-always-on;
-+			regulator-min-microvolt = <3300000>;
-+			regulator-max-microvolt = <3300000>;
-+			regulator-name = "vcc-3v3-2";
-+		};
-+
- 		/delete-node/ bldo3;
- 
- 		bldo3 {
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-index de8f570249d7..668fe0f4fd2c 100644
---- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-@@ -167,11 +167,8 @@ reg_aldo2: aldo2 {
- 				regulator-name = "vcc-ac200";
- 			};
- 
--			reg_aldo3: aldo3 {
--				regulator-always-on;
--				regulator-min-microvolt = <3300000>;
--				regulator-max-microvolt = <3300000>;
--				regulator-name = "vcc25-dram";
-+			aldo3 {
-+				/* unused */
- 			};
- 
- 			reg_bldo1: bldo1 {
--- 
-2.47.3
-
+Cheers,
+Robin.
