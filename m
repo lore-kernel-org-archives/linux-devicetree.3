@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427405;
-	b=VdkymFuPRQD/lPRu7XFKTt4bHCBU8zY6VefjFZBu/cS1J66Tozq26V5ogIC/pvkWrpvV
-	 ozLYsvCHW0jJ2Wj2Dzyotujb4rat9MowOIOCQ+YWQ+mFsHKllzUHt+Q5GAySZ+35r8i/i
-	 SUCMsZm/vjSsiEXuFgGxjnLxz+7XdeZ3WsE8vQR7CszgtA+9GiNqZRyqmmNQYzr2d44+E
-	 fIKp8SQUj50MlWCCXis6WswDoA3iKTd4s9fGLMn7SLeu2d+MmElDnDr1Iq0lmckd/LDCR
-	 znBgPMdAspluTZTaHOROyvaqdo2DC3mXVnbJ2sLxymsB0RnhlddysPOhrzBrZnPJPOw==
+	t=1796427406;
+	b=u3lsmYRyvzjgrBOpRuvrikuoIDUmgNVEcGDI+nWVaSmwO9qxRNtEpx5R7pZ23hlCrFSD
+	 ehN8Q9tHPNV3FMG/2q5RSioyrsq+Xv2N9AWVvPAT5tiBnM10sM8Tw/oiytZRnZb9Qkpiu
+	 IhWqqWsjfQc9JgtXl4DqBxqpQWHypCEyP0As/tgRZdkArRD2RdO9lagjHx58l2KPOjjAF
+	 MisGe8XIVsN61USL+iaZ3LFXTubNXq930hNi0lEtkmuUcnyrOENIbJqNHrCg5bze8B7gt
+	 4cR8NOWhtMV5xG1sjGmDI230KV5LSBXZ4OiJU/d0jn2CkvdTvrjbLpxp4chOmOLCGHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427406;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=gzGIHonRqFosWDm3rxuozVwkNEsX7eX+gJFzEZxob+s=;
-	b=gXoP5EO6fpbgkZVwDQNuHiC1QwAgAT1czVX2/+wus9S2bNoqJceVBjU6L/d8BiKp1xow
-	 PNUjzn+4G4lFTf/R9LtFa6jExIs5pqAdW5ZkZV2rydIe9QMPzqzBqCPfggqlmgaCFC8JD
-	 M1I/xvrWXrbcjXgs0nNwat05f484986ZYaXyC4GUOgOFoNTS1FxPcJlz4uVMrDERuOBcb
-	 DStfLc21iXGwrPiMnN+mQoIzau8R4nL9HLnNVti0n7Nu1QtZ5Y5duloWhqPQQ/K44tzS6
-	 Tj6iIVOdl7IOYL5SehOeA1MAaB27wauruwVHtg2xDbkmR4tyLv6CVUdnDXt3UvTgK2g==
+	bh=dIQHb2zCRouX9IdoRIuB4TlAovodn1s5KSKTTkDqFbw=;
+	b=ZfmlTHKfYhaDQsR2oQcSca2x7FjGWwps4hmshVV5MnDdK7PuLGZPRti296IfhWNcAgms
+	 /sdrveZ2QNxdDNle2E7fN5DZkuBzy0MMkt4gKMZ/JurbsstHnc3FQ0HALsOc+GNTOUcme
+	 x3cRknavGJfXibkVb0ENw7Ko4zngFn6p124ZhXapH4/Lg171ydnfqceZ0/wwLnIm5Kta7
+	 go5oqcPHDBmPSDvrVDkgsyn21iFhS4oeN79x2aoT8lTDrdQsEMb+MGYCdiBCVjrMnsaU2
+	 MYt7E9mMF6dFU1L148vuR/d4/KJIV08yYs0hvY6u65HLqC8i8Na8o+oO5NAOImZ3Cpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3UzbgpL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQ0TCn89;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E106606A698;
-	Fri,  4 Dec 2026 23:36:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B240A606A692;
+	Fri,  4 Dec 2026 23:36:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3UzbgpL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F82C1F00A11;
-	Fri,  4 Dec 2026 23:36:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQ0TCn89
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ED9F1F0093B;
+	Fri,  4 Dec 2026 23:36:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427405;
-	bh=gzGIHonRqFosWDm3rxuozVwkNEsX7eX+gJFzEZxob+s=;
+	s=k20260515; t=1796427406;
+	bh=dIQHb2zCRouX9IdoRIuB4TlAovodn1s5KSKTTkDqFbw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j3UzbgpLccVL4T5RRu8PNugQO0uPyZOkIBrjsxDsxvk04mpiCA0S4VSIkDhk6Ls2U
-	 wuwtG7JAKsSXdWSx8ahGtToBPK5UDWPS4iG36OVqvjSaU0tzvp0N0UzaFCMhw+37f9
-	 3E5iS2CWQLPiCS89ROQawCXVraklDOP8nfH4yglO/IyboQZp26Wbo8U9S/UYsAljU9
-	 cTdUIodXe00sFVnkboHO19Yzj06DGYA6EpBHVCsq4OvRP0LuxPiid6t/VAv9KVRxrb
-	 jfo55vqeb/4zaUPzBYKgrbSWtsusKfc/MKRXXNecddLNQsbXHfur+zh78LXVP6o7Jg
-	 3OPwNHaH+3BCQ==
+	b=CQ0TCn89BoBHARFF/IjYiTQdvCmi8uYvozGaimDN890C+iWmm34Se1cKQmqw/DS3L
+	 7mfC9/6Lg/SjfO7O9qNiRAkvm/BN3pFbSzwkPabbd98KkxdEx/Eqo2pqwqKbGUZP4j
+	 iJgZ8hPigkQjtM6Zl6k/RA8qgLidgjaJuwZWbkELFqr8j09rvtRmMTcn0wu5BcLTWc
+	 AgoepZAsOTwk07VwEKUuDHo44bPK0XEt/6qhgE7ggbpSaF7ZcrkAph5r4MM/C4iFOb
+	 kt70YljeE8Ko1CTo2zvV6+LzAz4R6jpf65om5oqKlQyWO0jVbaKm+Sy3hEXCvM7sFN
+	 lYvU+kUngwadw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
-	Elson Serrao <elson.serrao@oss.qualcomm.com>
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Erikas Bitovtas <erikas99876@gmail.com>
 Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH v10 0/7] Improve Qualcomm EUD driver and platform support
-Date: Fri,  4 Dec 2026 17:36:05 -0600
-Message-ID: <179642739307.1649732.14526338395612589275.b4-ty@b4>
+	~postmarketos/upstreaming@lists.sr.ht,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: sm7125-samsung: add thermistors
+Date: Fri,  4 Dec 2026 17:36:06 -0600
+Message-ID: <179642739345.1649732.2517805302554197881.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261123182847.143892-1-elson.serrao@oss.qualcomm.com>
-References: <20261123182847.143892-1-elson.serrao@oss.qualcomm.com>
+In-Reply-To: <20261204-sm7125-samsung-thermistors-v1-1-df7032c1aed2@gmail.com>
+References: <20261204-sm7125-samsung-thermistors-v1-1-df7032c1aed2@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,20 +70,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 23 Nov 2026 10:28:40 -0800, Elson Serrao wrote:
-> The Embedded USB Debugger (EUD) is a High-Speed USB on-chip hub that
-> provides debug and trace capabilities on Qualcomm platforms. The current
-> EUD driver, however, lacks essential hardware resources such as PHY
-> references and support for multi-port configurations. This series addresses
-> those gaps and introduces the necessary changes to enable EUD support on
-> Qualcomm targets.
-> 
-> [...]
+On Fri, 04 Dec 2026 14:28:25 +0200, Erikas Bitovtas wrote:
+> Add board thermistors from pm6150 and their respective thermal zones to
+> Samsung Galaxy A52 and A72.
 
 Applied, thanks!
 
-[1/7] dt-bindings: soc: qcom: eud: Add per-path child nodes for UTMI routing
-      commit: 931e632655ccd9737e76a51769c2b774145246be
+[1/1] arm64: dts: qcom: sm7125-samsung: add thermistors
+      commit: 286c11fc35dcd121fed499cbab4ca5f0dbc9f35d
 
 Best regards,
 -- 
