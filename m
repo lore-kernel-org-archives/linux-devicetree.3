@@ -1,49 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358103;
-	b=sP0W1K+1BhGfU2RQpoD0dTSB+x+boHPheSHYVxmgIPWZwVGFD8gxZudLEjmGRHyyz4/J
-	 9vMPbN+WjKz4Up+Bkv6bvBeWSptPCUs0VgrAShYpO0zk145wOeWNpXxyHtHn6kEqGiSn5
-	 rxnoWUTCbL0Cz6qZhkwDqFnrAftoiTSn19xbra3f/RF9DqDvWClzeTfaeZXuNyjCnxUHX
-	 2Q3lExqTdtRSs8ALplaP6oV9lwNowvT7dLS2hwd9tn06hptjNLl7tNAMayeMh05O3ZmRo
-	 +Exdw+kauBtn5yC1XOggrnpTutXEDQHKJMDEUOCbXi+jeEIpCoRXUUlTmEvcUVBhUMw==
+	t=1796358106;
+	b=uqrX60iXnWUJh+AvKZcaRK0aVfTZ0jspqOXfWcbL17/yxSr6je20yF2WXX8R9HfIMNq6
+	 fAqJmlIZj9BEZesrGw7vQqE0d+7rCvD6ykZ5P5zkWahOGG/3SjkORGwVY6IXUbaLH8B/U
+	 0Pe5q9v05wId6GshwLkHhuGoNDlpf8OiKuc/fxFWW8CM1qwDXJXnVJ7WQOpe/3sbrOdKE
+	 GXIpOzwMtO8HaOxeiPyLdTqPf/qoDSkgzZGx0dxdjOMMoEqj85jbdD396mSXYdAsonGk3
+	 IUeZuVg7CrVjk0kKM2BOOMGw+hdE6nA/7ZT02I56CI/zHHD+DPWK7ctn2b4C8h3NQTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358103;
-	h=DMARC-Filter:DKIM-Signature:To:Cc:Subject:X-Original-From:X-Mailer:
-	 X-Lms-Return-Path:Content-Type:From:Message-Id:Mime-Version:
-	 References:Content-Transfer-Encoding:In-Reply-To:Received:Date;
-	bh=cKWwXc1sHnaEbx+n8Tn4iY6L/+lFbI523z20bvEOPno=;
-	b=LKbgSVPlC2hqQwEbHeBLoExkJR5IKEJwby3uT0QjiNzDqJoN8T+XZCofHPUP664PAkAf
-	 uQHXXP3Xsa7/Y7JDeP6NpOyXkKo4V8RpZ1h8FhFs3lt7+GAH1LA0O5aGf5xHVTmzgoFyX
-	 D3xhGi5QHPV/6mrLjrSBbOA2Fhhkuxg2PVziUXCzaR+sZS1j4dj+fUfEs5EojmiD7MFMN
-	 RdUV+NeFqxhYpFtu+g9hjurldwZR4M9Q89lRUyfFSEeQuSSqyjF3z/MAUbEwMwJeiFADa
-	 WK7cVnz8j09OXg0hCf0KaieqIh8IT4caundb0JYaVw5UNpf1f8rWBJxrq9bPXDRP/Tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358106;
+	h=DMARC-Filter:DKIM-Signature:From:Date:In-Reply-To:X-Lms-Return-Path:
+	 Content-Transfer-Encoding:X-Original-From:Content-Type:Cc:Message-Id:
+	 Mime-Version:To:Subject:References:Received:X-Mailer;
+	bh=IX6MHTAc/+vOFyQBEn4vf/UcY8Ku65Wj2bER/KlQTXo=;
+	b=MIm6wuYU73ZO8JJVlQle/cC9rRhnfeLSmvPpRnmvenwFw4rAW+MEm4bBrMfELXjYJ+l8
+	 /RwYcMrq8YXdlYQKkxbL0eO7R2g5JVafmhbaimiAAYUUK3hcWqmjIWHvtqJKHGVyg79t1
+	 /BEIBqbMvnKo+O5auEpyip6VejjbMmE9irLe/IQ+94cjGp0nKKKz7TsvA9ctUaIAEsOmN
+	 F16TCcFowWl7OyIFA9sE8+kWkT3plonPJSvaQruTwXJSgxSaFYBu5l4ZJ6LsTCypBD+lu
+	 hy9hhqrVzszrk0fFrLtl6eHfvxcpdOQu0DtLsX2aO6BfZ/owWFNSWeJANG93o4dtOzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=deepcomputing.io;
 	spf=pass smtp.mailfrom=deepcomputing.io;
-	dkim=pass header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=MnEVkJgZ;
-	arc=none smtp.remote-ip=209.127.231.38
-Received: from va-2-38.ptr.blmpb.com (va-2-38.ptr.blmpb.com [209.127.231.38])
+	dkim=pass header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=m4qRbn7X;
+	arc=none smtp.remote-ip=209.127.231.36
+Received: from va-2-36.ptr.blmpb.com (va-2-36.ptr.blmpb.com [209.127.231.36])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18314606A68D
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 04:21:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18314606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3A17606A69C
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 04:21:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3A17606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=deepcomputing.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=deepcomputing.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=MnEVkJgZ
+	dkim=pass (2048-bit key) header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=m4qRbn7X
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=deepcomputing-io.20200927.dkim.feishu.cn; t=1796358099;
+ s=s1; d=deepcomputing-io.20200927.dkim.feishu.cn; t=1796358101;
   h=from:subject:mime-version:from:date:message-id:subject:to:cc:
  reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=cKWwXc1sHnaEbx+n8Tn4iY6L/+lFbI523z20bvEOPno=;
- b=MnEVkJgZetZrQHZa9LqpfGvBJQ8r7eTm77dQSUM9zVu8ANbOd88c/klx3tZMrx7Rl8N0Ba
- ZLxMwoZDz5lvv4MEF+1CH3eAVVpEGoUEmAvB7MZE5x22i/+dwv5wT8LPO4EO7+xN98INLK
- bYx53O+tBbeREMEwAuN376Z+tmqyhXxcCGCeyEUedTXy0Tf/i8bdDt8aX2JWSI7k3aG6ZZ
- mYQXo9JnU3MFXttMQSepxPKYj9qwWKXdqY0GpidZkqct23dBcySD3nKP0Ibzn2zqbNzMa1
- BVpQg7QCAJOvczAyqOROINhRbMLdqhrViR5sN9NE7qzrTQwe45b/mSZ6iEIbnQ==
-To: <linux-kernel@vger.kernel.org>
+ bh=IX6MHTAc/+vOFyQBEn4vf/UcY8Ku65Wj2bER/KlQTXo=;
+ b=m4qRbn7XSKSFCd1n+FQVcG4FvwOiEf/jUxHs951pUBbDi8POaUKg2lIonx7Ao0lMZ7pH84
+ YWXuPatEu2UzPSil2hfqSE6/UEiBmeTcziry0f6nIK+Es+ikfJLDt2EE33kqd5XOO0hLjQ
+ mxeG1nn6Jd0rkWWeIaO7xeEpVBn7KA8XiFfUBdx4mDNmdYHjMp/JnpD+a7ZZ0VJk89hUFb
+ aeuEYOdY2GsU74f3kfeCnLTRdHS5XhvVzn4lyjCOxW2xDd1EsU20z45WWSsI+NYvIt9UJa
+ zBwNujfTRmXZo5nxQMF4jzZwINn/tMJtdYFhUT+mYnOjA2Yzt6b1mv1DcUZAVA==
+From: "Wang Yang" <yang.wang@deepcomputing.io>
+Date: Fri,  4 Dec 2026 12:21:09 +0800
+In-Reply-To: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
+X-Lms-Return-Path: <lba+26b123fd3+02c9d8+vger.kernel.org+yang.wang@deepcomputing.io>
+Content-Transfer-Encoding: 7bit
+X-Original-From: Wang Yang <yang.wang@deepcomputing.io>
+Content-Type: text/plain; charset=UTF-8
 Cc: "Rob Herring" <robh@kernel.org>, 
 	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
 	"Conor Dooley" <conor+dt@kernel.org>, "Yixun Lan" <dlan@kernel.org>, 
@@ -52,13 +58,7 @@ Cc: "Rob Herring" <robh@kernel.org>,
 	"Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, 
 	<devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>, 
 	<spacemit@lists.linux.dev>
-Subject: [PATCH v2 10/13] riscv: dts: spacemit: Add K3 eSPI pin group
-X-Original-From: Wang Yang <yang.wang@deepcomputing.io>
-X-Mailer: git-send-email 2.43.0
-X-Lms-Return-Path: <lba+26b123fd1+315469+vger.kernel.org+yang.wang@deepcomputing.io>
-Content-Type: text/plain; charset=UTF-8
-From: "Wang Yang" <yang.wang@deepcomputing.io>
-Message-Id: <20261204042112.2985112-11-yang.wang@deepcomputing.io>
+Message-Id: <20261204042112.2985112-12-yang.wang@deepcomputing.io>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,55 +68,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+To: <linux-kernel@vger.kernel.org>
+Subject: [PATCH v2 11/13] riscv: dts: spacemit: Describe the K3 eSPI controller
 References: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
-Content-Transfer-Encoding: 7bit
-In-Reply-To: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
-Received: from ubuntu.. ([183.23.101.24]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 12:21:36 +0800
-Date: Fri,  4 Dec 2026 12:21:08 +0800
+Received: from ubuntu.. ([183.23.101.24]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 12:21:38 +0800
+X-Mailer: git-send-email 2.43.0
 
-Use normal pull-up explicitly and describe 25 mA drive as DS10 at 1.8 V.
+Describe the controller resources and corrected link properties.
+Require explicit MEM1 configuration; retain the BSP value until vendor
+register documentation establishes a different interpretation.
 
 Prepared with OpenAI Codex assistance.
 
 Signed-off-by: Wang Yang <yang.wang@deepcomputing.io>
 ---
- arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi | 24 ++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ arch/riscv/boot/dts/spacemit/k3.dtsi | 30 ++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-index cb4f4f4e33af..90f2de7a5c07 100644
---- a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-@@ -11,6 +11,30 @@
- #define K3_GPIO(x)	(x / 32) (x % 32)
+diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
+index e89d2cc5ca8c..88a265973d13 100644
+--- a/arch/riscv/boot/dts/spacemit/k3.dtsi
++++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
+@@ -648,6 +648,36 @@ gmac1_axi_setup: stmmac-axi-config {
+ 			};
+ 		};
  
- &pinctrl {
-+	espi0_2_cfg: espi0-2-cfg {
-+		espi0-0-pins {
-+			pinmux = <K3_PADCONF(91, 4)>,	/* espi0 d0 */
-+				 <K3_PADCONF(92, 4)>,	/* espi0 d1 */
-+				 <K3_PADCONF(93, 4)>,	/* espi0 d2 */
-+				 <K3_PADCONF(94, 4)>,	/* espi0 d3 */
-+				 <K3_PADCONF(95, 4)>,	/* espi0 cs */
-+				 <K3_PADCONF(97, 4)>,	/* espi0 reset */
-+				 <K3_PADCONF(98, 4)>;	/* espi0 alert */
++		espi0: espi@cac8c000 {
++			compatible = "spacemit,k3-espi";
++			reg = <0x0 0xcac8c000 0x0 0x1000>;
++			ranges = <0x0 0x0 0x84000000 0x1000>;
++			#address-cells = <1>;
++			#size-cells = <1>;
++			clocks = <&syscon_apmu CLK_APMU_ESPI_SCLK_SRC>,
++				 <&syscon_apmu CLK_APMU_ESPI_SCLK>,
++				 <&syscon_apmu CLK_APMU_ESPI_MCLK>;
++			clock-names = "sclk_src", "sclk", "mclk";
++			resets = <&syscon_apmu RESET_APMU_ESPI_MCLK>,
++				 <&syscon_apmu RESET_APMU_ESPI_SCLK>;
++			assigned-clocks = <&syscon_apmu CLK_APMU_ESPI_SCLK>;
++			assigned-clock-parents = <&syscon_apmu CLK_APMU_ESPI_SCLK_SRC>;
++			max-frequency = <20000000>;
++			spacemit,pr-mem-base1 = <0xcac8c000>;
++			spacemit,io-mode = "single";
++			spacemit,alert-mode = "io1";
++			spacemit,alert-type = "open-drain";
++			spacemit,watchdog-timeout = <0xffff>;
++			spacemit,crc-enable;
++			spacemit,auto-gating-enable;
++			spacemit,peripheral-channel-enable;
++			spacemit,vwire-channel-enable;
++			spacemit,oob-channel-enable;
++			spacemit,flash-channel-enable;
 +
-+			bias-pull-up = <0>;		/* normal pull-up */
-+			drive-strength = <25>;		/* DS10 at 1.8V */
-+			power-source = <1800>;
++			status = "disabled";
 +		};
 +
-+		espi0-1-pins {
-+			pinmux = <K3_PADCONF(96, 4)>;	/* espi0 clk */
-+
-+			bias-pull-down;			/* normal pull-down */
-+			drive-strength = <25>;		/* DS10 at 1.8V */
-+			power-source = <1800>;
-+		};
-+	};
-+
- 	gmac0_rgmii_0_cfg: gmac0-rgmii-0-cfg {
- 		gmac0-rgmii-0-pins {
- 			pinmux = <K3_PADCONF(0, 1)>,	/* gmac0_rxdv */
+ 		eth2: ethernet@cac8e000 {
+ 			compatible = "spacemit,k3-dwmac", "snps,dwmac-5.40a";
+ 			reg = <0x0 0xcac8e000 0x0 0x2000>;
 -- 
 2.43.0
