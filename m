@@ -1,43 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411261;
-	b=T0RH63tgPKzAVYCQr/C8qmSLlC+eErkVgq+SyH9cW/mc4E1iCRNUib2gfDsgn7D3+n1P
-	 Fpqw0SOgnpNMJQlY6FadNIkF6HOIPJ3QTx76q91+lB9qPm0ldhaLoHfZ62VE3A6pezg15
-	 90+DLs3xlQxCIfKgiLpf0rtCaOKJEntLwPlmJjaAsHtbyXF9bw5KIiJgojNDjSzhKbPec
-	 oGQ4DlVYbF166llEqwBaIwjkXChRMeZ7vaX5t0iLiaq3hIaSkQp5u0OERTzC95gA4xv5H
-	 gBhPGIf9Wuknn3ejB1P+bza+EsjeeUGaUF35AmpVw7nW9xbZeACH2IUR+nIzmBZ7eWg==
+	t=1796411337;
+	b=unOx8C8l7KA+AoUO4JtHpjtCqWNrTmCGC/6CPdf8xD4afyHq9kK5bA6R6jpsj94j7v1c
+	 EN+3Fb9h/Ya/4ANtwinHCNVYHvHMoxZ6SbiXrsur56sDocT3rJEfSKIPuRm6qHJvI6iTO
+	 M616pk60ijgehHk0AxsEofmSnGqcgUnbgxK5KLZWTDhWDHlBnrafLhU0COisVaP++40KQ
+	 iZ8HZ8743bOBnxtojjN4TnLCOq22IANUjQND4yzElMqlEhgkGffWfTT+8qbdbNRB07bPa
+	 +v2vAn2apHFZHw+aTUisGkbIWFsz+9GXVS1e6vKdGKAT54XPmuPqZQHrmYqrwsup2AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411261;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fi0kHWckHbcooIkY2jU0GrdmuNFYVAQ1taGiM/AYW6g=;
-	b=oqeU8z3Yz2zE7SPww+fuu5lAwNtg3uKIvByu3/rMdXRezm3wyNxCLjqx5CiMqvFsAmzP
-	 60nttJIM07TFr9jrLzSS+c8nP79lZbOyJuNEWDHrK6iE+P+xYTgBZtCiqXUkLDW7D445V
-	 nE3eD1Q7wUAEJp9M5J1I4Dsafp6ad7JCzz6WnUGONVT5qCXMPRKfrYzFZ2K68F7Ay4FzR
-	 HfLT0ueiNQb3MIXxHNOQsV1eJMLYCGqmrIva7rnS/YR9gmLgAlkmeiFSNTq3bjQKPk9DC
-	 WK1MomaxXylnxC1u8G/umuspYKS0Zb6vitY1lZkjITgiC+4g/XE0yjchQ7OeKGA140A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411337;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=b+i4Wj1wdH934eLlJDR1Ce/4oR+XUb9aT6qmvrcW7NY=;
+	b=NIULrZKmRpvCL6ZT2VWwKrNyUM4Fy+DYV8yd0gKpFHF1gtwrUkD+Medwx1lTFI8Ru6yC
+	 klt9JVUgCBlbIL2BLPAiIWaM6shSJU/wVQdSUFnjOUbQfUQuqwGJg/6DunELpYUp9JSZq
+	 Cf+16ZO9GB/YLNizR8q5DEHn7c2rVFQ3HvjMkeWCwY6yzmKm/b1JlnWd1LKk0Oe6g7qy+
+	 ac4cqjFJOW36wSfvyiklet0byuT2w4H8P+hu5QS4ceuzIeecgntmycxE7kQKlsxvI8pxW
+	 1/q7VL5f0nSeTVD//ngT8af0K/tRX97XDo92PQofIyt4LtvdCMFa6G0qktlKb8mwdCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phrozen.org;
-	spf=pass smtp.mailfrom=phrozen.org;
-	arc=none smtp.remote-ip=46.4.11.11
-Received: from nbd.name (nbd.name [46.4.11.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsoSsKd2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4745606A322;
-	Fri,  4 Dec 2026 19:07:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4745606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
-Received: from [2a04:4540:1400:b6fc:d47b:9d03:18f3:eea3]
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xZYd4-00Cj9q-0y;
-	Fri, 04 Dec 2026 20:07:34 +0100
-Message-ID: <22814a98-1beb-4763-baf6-753df1e02f33@phrozen.org>
-Date: Fri, 4 Dec 2026 20:07:33 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA32606A322;
+	Fri,  4 Dec 2026 19:08:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsoSsKd2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAA4F1F0093B;
+	Fri,  4 Dec 2026 19:08:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796411337;
+	bh=b+i4Wj1wdH934eLlJDR1Ce/4oR+XUb9aT6qmvrcW7NY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FsoSsKd2MzMQjgJ0U/j3zvn7W2id2B2ySaxp89ccpw/1xuNpyq05/yWYNVWSQzi4i
+	 HngEKTcuLRPqq6/GzkPRkWb3FRv0mbTZltHlxyrxHBczHDJ6ojCQmETeopIEgHeU8Z
+	 v3fQ3LPzf6RZ3MshEwcGsYJzLg+96ALtInJ3sed3mFuxJu0CIXHf6d5KwsjzKJPGZX
+	 v73+vXKDIodBjpBhAsR9WIUYws0vaaA8MJbFo/HgIafD5sKvz7vhEpTzEGmEF20g7I
+	 Qqj6ei59pItQhq1yATl55bA17BLIVQ0mNmMTiY7gpyuR5FKJiGvK80H/TIoUmdYLPI
+	 Bf8WCgQnojpZQ==
+Date: Fri, 4 Dec 2026 13:08:53 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] arm64: dts: qcom: shikra: Raise CPU critical trips
+Message-ID: <axMOU6o6cRmIISqZ@zenbook>
+References: <20261025-shikra_crit_trip-v2-1-79e429cb9350@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -47,52 +58,128 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] pwm: airoha: add support for AN7589
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Lee Jones <lee@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Christian Marangi
- <ansuelsmth@gmail.com>, devicetree@vger.kernel.org, lei.dong@airoha.com,
- Linqi.zhang@airoha.com, linux-kernel@vger.kernel.org,
- linux-mediatek@lists.infradead.org, linux-pwm@vger.kernel.org,
- mfd@lists.linux.dev, Rajeev.kumar@airoha.com, upstream@airoha.com,
- Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
-References: <20261201194434.3132187-1-john@phrozen.org>
- <20261201194434.3132187-4-john@phrozen.org> <axE-SRESi4pZFykp@monoceros>
-Content-Language: en-GB
-From: John Crispin <john@phrozen.org>
-In-Reply-To: <axE-SRESi4pZFykp@monoceros>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261025-shikra_crit_trip-v2-1-79e429cb9350@oss.qualcomm.com>
 
-Hi Uwe,
+On Sun, Oct 25, 2026 at 01:33:05PM +0530, Gaurav Kohli wrote:
+> Shikra firmware starts CPU thermal mitigation at 115 C and also
+> handles the 117 C threshold, while hardware shutdown is at 120 C. A
+> Linux critical trip at 115 C overlaps the beginning of firmware
+> mitigation and can shut the system down before firmware has had a
+> chance to complete its thermal sequence.
+> 
 
-On Thu, Dec 03, 2026 at 11:47:36AM +0100, Uwe Kleine-König wrote:
-> > The AN7589 PWM controller has no device tree node of its own. The GPIO
-> > system controller MFD driver registers it as a cell. Match the cell by
-> > name and use the device tree node of the parent, which is the PWM
-> > provider.
->
-> Why do we have this difference? And why is the PWM's parent device the
-> PWM provider?
+"One of the 67 different firmware images in Shikra performs thermal
+mitigation at 115C, if we configure the kernel to shut down at the same
+temperature, the firmware will be sad. Change it a bit so that we can
+all be happy."
 
-This comes from the DT side. Conor did not want a child node for the
-PWM since it has no resources of its own [1], and asked for #pwm-cells
-on the system controller node with the driver probed through
-mfd_add_devices() [2]. I put that into the commit message for v2.
+> Raise the CPU and CPUSS critical trips to 118 C instead. This keeps a
+> Linux graceful shutdown path before the hardware cutoff while allowing
+> the firmware mitigation range to run first.
 
-[1] https://lore.kernel.org/r/20261113-fame-smock-6ea3b8fadcd0@spud
-[2] https://lore.kernel.org/r/20261117-illicitly-translate-2d16b1279df9@spud
+I would expect that we put this at 118C because the design says so, not
+because it's a random value between "the one that makes firmware happy"
+and the hardware cutoff.
 
-> > +#define AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE    GENMASK(3, 0)
->
-> What is bit 3 for en7581? If it's reserved and reads as zero, you can
-> set it to GENMASK(3, 0) unconditionally.
+> Leave the hot trips, non-CPU critical trips and GPUSS passive cooling
+> map unchanged.
+> 
 
-Sadly not, on the EN7581 bit 3 is the enable bit of the channel
-(AIROHA_PWM_GPIO_FLASH_EN, one line above).
+Why? How the hot trips relate to the problem that you're describing
+above?
 
-The rest is fixed in v2, which I will send tomorrow.
 
-	John
+Please describe the problem in terms of how thermal mitigation is
+expected to work across firmware, Linux, and hardware - not in terms of
+"let's move numbers around so they don't overlap".
+
+Thanks,
+Bjorn
+
+> Signed-off-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
+> ---
+> Changes in v2:
+> - Move critical support at 118. (Abel)
+> - Link to v1: https://lore.kernel.org/r/20260924-shikra_crit_trip-v1-1-730c48fa998e@oss.qualcomm.com
+> ---
+>  arch/arm64/boot/dts/qcom/shikra.dtsi | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/shikra.dtsi b/arch/arm64/boot/dts/qcom/shikra.dtsi
+> index c1f06f692f66..c4e1b78e2673 100644
+> --- a/arch/arm64/boot/dts/qcom/shikra.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/shikra.dtsi
+> @@ -3756,7 +3756,7 @@ trip-point0 {
+>  				};
+>  
+>  				cpu00-critical {
+> -					temperature = <115000>;
+> +					temperature = <118000>;
+>  					hysteresis = <0>;
+>  					type = "critical";
+>  				};
+> @@ -3774,7 +3774,7 @@ trip-point0 {
+>  				};
+>  
+>  				cpu01-critical {
+> -					temperature = <115000>;
+> +					temperature = <118000>;
+>  					hysteresis = <0>;
+>  					type = "critical";
+>  				};
+> @@ -3792,7 +3792,7 @@ trip-point0 {
+>  				};
+>  
+>  				cpu10-critical {
+> -					temperature = <115000>;
+> +					temperature = <118000>;
+>  					hysteresis = <0>;
+>  					type = "critical";
+>  				};
+> @@ -3810,7 +3810,7 @@ trip-point0 {
+>  				};
+>  
+>  				cpu11-critical {
+> -					temperature = <115000>;
+> +					temperature = <118000>;
+>  					hysteresis = <0>;
+>  					type = "critical";
+>  				};
+> @@ -3828,7 +3828,7 @@ trip-point0 {
+>  				};
+>  
+>  				cpuss0-critical {
+> -					temperature = <115000>;
+> +					temperature = <118000>;
+>  					hysteresis = <0>;
+>  					type = "critical";
+>  				};
+> @@ -3968,7 +3968,7 @@ trip-point0 {
+>  				};
+>  
+>  				cpu02-critical {
+> -					temperature = <115000>;
+> +					temperature = <118000>;
+>  					hysteresis = <0>;
+>  					type = "critical";
+>  				};
+> @@ -3986,7 +3986,7 @@ trip-point0 {
+>  				};
+>  
+>  				cpuss1-critical {
+> -					temperature = <115000>;
+> +					temperature = <118000>;
+>  					hysteresis = <0>;
+>  					type = "critical";
+>  				};
+> 
+> ---
+> base-commit: 3d7783543c2646af69ad65825e810060494bea21
+> change-id: 20260924-shikra_crit_trip-7a11bbb66b71
+> 
+> Best regards,
+> -- 
+> Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
+> 
