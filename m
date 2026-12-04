@@ -1,44 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.251.158.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365938;
-	b=swb1yTMvd2r9rUm00hyljFrj0Kmv5cz5dEayxg21ca7Dkpm9W+mNbSd0k5akvYCAm7l6
-	 NFGAcxFT3wX+F7953dmyI5L95w8P3VZky3vqxOgx8W0ZLZ/vigh404nT8PCLDG4TnP/v3
-	 c/yLrdLyAfw1AkhlNAFV6QSl1fzaruVSzGdZk4tzVDT/uKk0ktvOdSbvBkRr5XfUDbWLZ
-	 3If4PHeM8Bmd4IgrkmHJp5oft74+Kafgo8z6UDl5crIV4ndCjBCxls/1ZgXfbvmszkced
-	 dfJli7/wd8y2HYRoeCXTUY2mXv02ot4WuVEf5ikmCcyjiRCglnX+R4r54FKCutvE/4w==
+	t=1796366072;
+	b=CN5XWv7VeyDhBuLYTfGzsxsTBOBzeG00S3/DKZM9weD9woalD+RFrPcqIYJDQNbXbBzn
+	 h9J1vh6IGxvWkiblDs5JbsoAbp4TDxMNBwr5Zqrfk/TENySmPVb7kJvjisjfzQsaYHm0R
+	 pt6v8B/M5mXVgFSsy5640WpVYEB8vN6T1e8SnEXBoRG/XW2uBU4pHSLe2D7vuFgQl39BT
+	 abGXJrNKu9wdMlE6xjM2YTqCB8+q+4XJEZlLIDLMwUXe2UzYZ5XJiBDUPhtujEUBxiJir
+	 oXOpysUb9/2UJ9P/rldz64IcikhikE/gDo8iX0f78q6Of5irk83Ntw/U7+FDfSvTdfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365938;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=6Bs9CxZVghvSD4aB86l/wdOXLg3WZNnV9usz4W106+Q=;
-	b=v4h6vjOUGGPgQWEJ6Ke3Uf5j6qaq9mvaQDPkGHRIxWYSpilnvYGT+on5Une6Rq07IbVC
-	 XeCLoDb4xR3PS4XwGnOgjETgJwxRVSv+qVprPD6/qJbD7lEPRnI9kMVYVcY6DG2bGNlhi
-	 kx0VGQ9lfl+RymANV95+Kx3RagTzYliphzOIetov4KkncGU+ZItoX/lU0Yq/zqoAJeS6H
-	 kSl12pQ6xr++ob6d+YZbdIWJkION1OzqINSk/gRWn0hcy0Z9R7I3aXcwA0u/bc1436p9K
-	 xXvYNKQwwiSuGo6MsgNobiKNpGimbjnGZ7jKioVl8KOVo8EetAz5CiZt7jh+P4bddBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366072;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lunOqou37MXc/o4ezsdCJLAOBUkrRMIpkMcMJopCyTs=;
+	b=KsDj9dYkkcpNUFYFNV84eOT7CwIj+W17aRq1V2GbOxQLwggSOE2vUdx8BEVpLfR/3jcl
+	 UpGQoLh8JjFGc8S1NVFPufp08qiOrue+sZ8b7aajJ7DEvCCZxRuGjww45CZSu7p/2GYlo
+	 zz6q6Ice1JUh/tAkWoVrBsNIomPfjKbJbHm8UtCsvfYClR1SkzyymRyi6Std/yaR6tzml
+	 pzKoE7NcoY9dYb4bqOPpgmOPwVDr7DX0QncP5fkly8XZLPRGxFN8uRmAUaBXSq219Z2eE
+	 D1WwGYPSDHGKXB5XYM4KK20xGNc/im6ZFZFnxh9XIM2be11dgI4fQ5VzDGevTkzPuqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LLSaBrX+;
-	arc=none smtp.remote-ip=47.251.158.158
-Received: from mail-m158158.netease.com (mail-m158158.netease.com [47.251.158.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OiukdeGz;
+	arc=none smtp.remote-ip=209.85.208.171
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B880606A32C
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:32:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B880606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F130606A684
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:34:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F130606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LLSaBrX+
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 5715b1bd8;
-	Fri, 4 Dec 2026 14:32:04 +0800 (GMT+08:00)
-Message-ID: <e725f663-43ab-4011-8635-f59eb016d148@rock-chips.com>
-Date: Fri, 4 Dec 2026 14:32:03 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OiukdeGz
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3ad0102edd4so5168461fa.1
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 22:34:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796366070; x=1796970870; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lunOqou37MXc/o4ezsdCJLAOBUkrRMIpkMcMJopCyTs=;
+        b=OiukdeGzC7RsB12J9f7yhRkhtcbqOScjzB0j26lAM5hB4tnuosU6+MEEuKGHxoksX3
+         eEkwXFGRyI0vahwVjor5n2cX7AhzQ/k5+j/yzrmh0fNmyc3yjsa4ygnMbGUza4uNcV+O
+         nP2V/QtDN7zjR6gvxiaQ6qXDo0OI/PZcHZl27WUophun7B80hqYpIfsSAugzSJ24zsxC
+         ef6iSnRlP4jTvtEkSrdDwAydcLveDURtX2DY45RJRov4Dky5M2QTaO5BfiX+dDKIdrJa
+         ul0ZnNfJ0Wdn8WX++QjwOi2k1I9PNeAbPM2T6UMdxByyUOYsQ0dClF80fNtAaR69KRQT
+         XQVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796366070; x=1796970870;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lunOqou37MXc/o4ezsdCJLAOBUkrRMIpkMcMJopCyTs=;
+        b=oST714Nnp8ht7oEEomSdIBKp/CftjAGz+enZOkdls1tZUnUH1jQtxvMhcx6DBfpHtF
+         Q47vsAdIsnI6x/G+bATu7wg6o3zkEUW8IaVYrm6ReJHc3fN7vJ1rByvAj8XN406z3C5T
+         bdYC2RwH/TOy4hEtkEt6zsNN017Y7uijA2cUmZY2t5M0sxV1ATHNuvjIqWj3lGpyMWkB
+         QiJ6vLqxMjUdN2NS6ZGppssJgO+cQzFQSlT1r5D5apyZi4XMhYOkyGi7wLsb5ca6tcCi
+         A0Y9coDUH9tItxc7ScCuCzDDjpBXG75YrhqExM2XwjdSAkpndT2MaeTYjG+YbnK8Zm8P
+         mIZw==
+X-Forwarded-Encrypted: i=1; AL+hErHQjRMTymLlIaIK/ujv6Salp/LbZtEejTTY0UiCWjWrpm37bXVvct6VChEjdyrmNnYvKlO/DfLXYDzg@vger.kernel.org
+X-Gm-Message-State: APuU4Z/MyR32EcJi0z7BdqvKjc0BvetJtAuXLziB1PlT6c/JU/sh04gN
+	Y2J48CqHidjzhqiNi9ror1RwwuwIrcWoUvcxMvOQA0Qz7gP/hpIVMXXQ
+X-Gm-Gg: AZFdTZdFCsEYDlVz6AZuUHj7NzITKOt5PkcFgj2qmt32Hfp9xGf+mh0goXHnM8VjK41
+	8bCjP/OgghHzoUIPNQ+PatBMeufHVgRwqIOXcM8QoRpcPJfe1J9z5YBMiWFf3nvZC6J3bI+s3Bg
+	nsRoCs+MxdMfGgQWG7kL90qyyU2KHJDf2Z/1pAHJW88G3AwZxFMYONNnatlryRrSgmQ2aHje97B
+	FNwQoz8r51uda545r8j2ZfL5H20at9GOiGbAQNRjiujlJivNlQtFGumYedg2bc3OcXmV76wDC3o
+	qhyEJktRxnPnnFI7jXm9eLGevhgS2E8cOmm0ttt2Fp9Z3HbxW4d1Z+l73xcLzaOTnDMerkCUbv1
+	wR9HIgDaUHcH312GKwAVZkiUSMBPkfdZRjn9isPimjPSyoqIuzKpg/YfWF4coJMgCoYQAIH7bNI
+	Ld14vd1pkeu56rTaMvKXggK6+/J5eXZjUkMnOOnVxbgpYlqI7edqQTWlqes+CSiZ4G4PDRY2vj/
+	W+5qfrArInn/8HXH5GXcDtWktI3e6quykDZuStU/Uj4Rt95XYR561+NY/jFmWa8s/w00D9TOVXR
+	tbyczQtu2ClYZkVXRD2MROD3zF1/2R/srPxGKKCuufoVLYrNQsIZ4eGK/yubMSXMugp04hCZXjF
+	DRottdCYKGQ==
+X-Received: by 2002:ac2:51d6:0:b0:5be:4386:806d with SMTP id 2adb3069b0e04-5c3861cc6d2mr221440e87.53.1796366070086;
+        Thu, 03 Dec 2026 22:34:30 -0800 (PST)
+Received: from xeon ([188.163.112.54])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037ad2adsm4446611fa.26.2026.12.03.22.34.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 22:34:29 -0800 (PST)
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+To: Hans de Goede <hansg@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>,
+	=?UTF-8?q?Micha=C5=82=20Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>
+Cc: linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 1/2] dt-bindings: connector: Document ASUS Transformer's Dock
+Date: Fri,  4 Dec 2026 08:34:13 +0200
+Message-ID: <20261204063414.63617-2-clamor95@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261204063414.63617-1-clamor95@gmail.com>
+References: <20261204063414.63617-1-clamor95@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -48,101 +106,196 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 1/3] iommu/rockchip: Report the reserved regions from
- the devicetree
-To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Sandy Huang <hjc@rock-chips.com>,
- Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Jiaxing Hu <gahing@gahingwoo.com>,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org
-References: <cover.1796334467.git.pavone.lawyer@gmail.com>
- <172d332977751cca112c89e91aaff8f3ab71c1a0.1796334467.git.pavone.lawyer@gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <172d332977751cca112c89e91aaff8f3ab71c1a0.1796334467.git.pavone.lawyer@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa23fc0b66003a7kunma6e2a3bbfdf9f
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGU1IVh4aTkgaGEoeTkJMGVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=LLSaBrX+RB2ftKVquQ7a0MFpGJFKOEE376iEx2TgpvcK6m0LtqlTKwOkgJQCvKP06CsW3KMGhh4qc14pGvUoqxOUwiM1RI2Fv2QR9Lv8FQmLYvlEsXUJggA3FLTU+WSmIm+h++BUYehr2SWDvN6xLMlCvXHrubb20Ehz02+Q2ps=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=6Bs9CxZVghvSD4aB86l/wdOXLg3WZNnV9usz4W106+Q=;
-	h=date:mime-version:subject:message-id:from;
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Document a hardware configuration that uses a GPIO signal to determine the
+presence and state of devices on the bus, allowing the system to
+dynamically configure a predetermined set of I2C devices as they are
+plugged in or removed used in Tegra based ASUS Transformers.
 
-On 12/4/2026 2:24 PM, Francesco Saverio Pavone wrote:
-> The driver has no .get_resv_regions callback, so a reserved-memory node
-> that lists a device in "iommu-addresses" is ignored: the region is
-> neither kept out of the IOVA allocator nor mapped 1:1 in the default
-> domain.
-> 
-> This matters for the VOP when the bootloader leaves a window scanning
-> out of its own framebuffer. On RK3588 the default DMA domain is
-> installed on the VOP MMU as soon as the MMU is resumed, with an empty
-> page table, and the running scanout faults. On a ROCK 5B+ started from
-> EDK2 this shows as
-> 
->   rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00001d
->   rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00030b
-> 
-> Use of_iommu_get_resv_regions() as the callback, so that the core maps
-> such a region before the MMU is enabled: the probe does not touch the
-> hardware, and the page table is first loaded from the runtime resume.
-> 
-> The driver is devicetree only, and calling the OF helper directly,
-> instead of going through iommu_dma_get_resv_regions(), lets a consumer
-> read the regions on 32-bit ARM too, where IOMMU_DMA is not available.
-> The default domain is not a DMA domain there, so the core maps nothing
-> and this patch alone changes nothing on 32-bit ARM.
-> 
-> The IOVA space of the driver is 32 bits wide, so a region above 4 GiB
-> cannot be mapped 1:1. Nothing checks for that here.
+Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+---
+ .../connector/asus,transformer-dock.yaml      | 171 ++++++++++++++++++
+ 1 file changed, 171 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/connector/asus,transformer-dock.yaml
 
-Please consider condensing your commit message. 
-
-It only adds the get_resv_regions functionality. There is no need
-to describe it at such length.
-
-> Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-> ---
->  drivers/iommu/rockchip-iommu.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-> index 1fa3110b142ad..757532a86975c 100644
-> --- a/drivers/iommu/rockchip-iommu.c
-> +++ b/drivers/iommu/rockchip-iommu.c
-> @@ -20,6 +20,7 @@
->  #include <linux/mm.h>
->  #include <linux/init.h>
->  #include <linux/of.h>
-> +#include <linux/of_iommu.h>
->  #include <linux/of_platform.h>
->  #include <linux/platform_device.h>
->  #include <linux/pm_runtime.h>
-> @@ -1204,6 +1205,7 @@ static const struct iommu_ops rk_iommu_ops = {
->  	.probe_device = rk_iommu_probe_device,
->  	.release_device = rk_iommu_release_device,
->  	.device_group = generic_single_device_group,
-> +	.get_resv_regions = of_iommu_get_resv_regions,
->  	.of_xlate = rk_iommu_of_xlate,
->  	.default_domain_ops = &(const struct iommu_domain_ops) {
->  		.attach_dev	= rk_iommu_attach_device,
-
+diff --git a/Documentation/devicetree/bindings/connector/asus,transformer-dock.yaml b/Documentation/devicetree/bindings/connector/asus,transformer-dock.yaml
+new file mode 100644
+index 0000000000000..ce9730b558e5b
+--- /dev/null
++++ b/Documentation/devicetree/bindings/connector/asus,transformer-dock.yaml
+@@ -0,0 +1,171 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/connector/asus,transformer-dock.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: ASUS Transformer's Dock for Tegra based devices
++
++maintainers:
++  - Svyatoslav Ryhel <clamor95@gmail.com>
++
++description:
++  A composite detachable dock found on Tegra-based ASUS Transformers. The
++  dock contains an I2C bus extension for devices providing input and power
++  management functions, a USB hub linked to a host controller with an
++  integrated card reader, and one or two USB ports. Dock presence is
++  indicated by a GPIO line. The set of potential hot-pluggable I2C devices
++  must be predefined and fixed.
++
++properties:
++  compatible:
++    const: asus,transformer-dock
++
++  detect-gpios:
++    description:
++      A pin whose active state indicates that detachable devices are plugged in.
++    maxItems: 1
++
++  i2c-parent:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      The phandle of the I2C bus that this multiplexer's master-side port is
++      connected to.
++
++  i2c:
++    $ref: /schemas/i2c/i2c-controller.yaml#
++    description:
++      Container for i2c devices found in the dock.
++    unevaluatedProperties: false
++
++  port:
++    $ref: /schemas/graph.yaml#/properties/port
++    description:
++      OF graph link modeling a connection from HOST USB node to Dock.
++
++  usb:
++    $ref: /schemas/usb/usb-hcd.yaml#
++    description:
++      Container for USB devices found in the dock.
++    unevaluatedProperties: false
++
++patternProperties:
++  "^usb-connector(-[01])?$":
++    $ref: /schemas/connector/usb-connector.yaml#
++    description:
++      USB connectors exposed on the dock.
++    unevaluatedProperties: false
++
++required:
++  - compatible
++  - detect-gpios
++  - i2c-parent
++  - i2c
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    dock {
++        compatible = "asus,transformer-dock";
++
++        detect-gpios = <&gpio 164 GPIO_ACTIVE_LOW>;
++        i2c-parent = <&gen2_i2c>;
++
++        i2c {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            embedded-controller@19 {
++                compatible = "asus,tf101-ec-dock";
++                reg = <0x19>, <0x1b>;
++                reg-names = "ec", "dockram";
++
++                interrupt-parent = <&gpio>;
++                interrupts = <151 IRQ_TYPE_LEVEL_LOW>;
++
++                request-gpios = <&gpio 134 GPIO_ACTIVE_LOW>;
++                monitored-battery = <&dock_battery>;
++            };
++        };
++
++        port {
++            dock_usb_out: endpoint {
++                remote-endpoint = <&host_usb_in>;
++            };
++        };
++
++        usb {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            /* Genesys Logic 4-port USB2.0 Hub */
++            hub@1 {
++                compatible = "usb5e3,610";
++                reg = <1>;
++
++                vdd-supply = <&vdd_5v0_bat>;
++
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                /* Alcor Micro Corp. Multi Flash Reader */
++                device@3 {
++                    compatible = "usb58f,6366";
++                    reg = <3>;
++                };
++
++                /* Two USB ports are externally accessible on the docking station */
++                ports {
++                    #address-cells = <1>;
++                    #size-cells = <0>;
++
++                    port@1 {
++                        reg = <1>;
++
++                        usb_hub_p1_in: endpoint {
++                            remote-endpoint = <&dock_usb_left_connector_out>;
++                        };
++                    };
++
++                    port@2 {
++                        reg = <2>;
++
++                        usb_hub_p2_in: endpoint {
++                            remote-endpoint = <&dock_usb_right_connector_out>;
++                        };
++                    };
++                };
++            };
++        };
++
++        usb-connector-0 {
++            compatible = "usb-a-connector";
++            label = "USB Left";
++
++            vbus-supply = <&vdd_5v0_sys>;
++
++            port {
++                dock_usb_left_connector_out: endpoint {
++                    remote-endpoint = <&usb_hub_p1_in>;
++                };
++            };
++        };
++
++        usb-connector-1 {
++            compatible = "usb-a-connector";
++            label = "USB Right";
++
++            vbus-supply = <&vdd_5v0_sys>;
++
++            port {
++                dock_usb_right_connector_out: endpoint {
++                    remote-endpoint = <&usb_hub_p2_in>;
++                };
++            };
++        };
++    };
++...
 -- 
-Best, 
-Chaoyi
+2.53.0
+
