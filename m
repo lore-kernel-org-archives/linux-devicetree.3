@@ -1,61 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416818;
-	b=aCox0iQ9L0BlKfvbl9ZU3jkEUBPR/d/K6J3qznNxQ0Ecmjezn4ehce9vwfJjoEUvy458
-	 awXoi4XsP2e/jVG+mOY9Kxcv8iTew9XHxm/wCBkhGWw1QcBe0ZMCHZNbDMtWSmZWX8KrM
-	 O47XnH5mrU4Gu2k5KwU4MrcPOW0rT5SASfgjsCeA8LLJ/EKeDcg8t5q0B8z33zZFOr+Yo
-	 QEgMG3Bi8SWmdMM9AuY8BaaT+CNDYrv9GY04uKsgYNM0gsWHJJalXWVFXq0fTSsbgR/45
-	 8U9J+obNtBnj0lKi748gKxjfO4KT/SKkIde2cKrM4ff0KJZuSJVQeRhYWa8NQcGO6wA==
+	t=1796416944;
+	b=43FgxrRZys9asGvvFN+VkMPSnhs2j07gkauCc2RD/FGTudgFyFytS9AwVp828YbJwoSA
+	 YitNc/Ufmzqh3TqdJmuMcHx8z+jjPsbSWUliFUh2QX936S7L6iKUPo0ezQ2X9WcnrFgEN
+	 J5q6Cs7/6G7cmCeDXpqKMCUs+Tuc98l5qrRvxIe9TJzFA8SxmIKEbd5tUyERfwoMHnICu
+	 WpP1ssHTyQVucVzpR825hsshoOxzKDZhDvkT92xpsuHGHRJbHzvQsS01aPJruCI0CvJWV
+	 aJnY6/8fkTKuz0FadxNpkap5Bducg+JbTlozb+kaPDM2SbzHQZd6IPuMFFTUaNsrkyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416818;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=CXBinlc79iYJHDwgvufBh1YGDNaWll1xm48YUgic1hc=;
-	b=fkKiU69pk98SdL6BGf50PTaCHhaOWwB6MUM4NEp5Um/7n+C7K+eOKoRZPzC4DWCFHicn
-	 +h9NsgieS7e0bEjYQqPNxvmqj/JCY7HH16yp4tO3+SU+TToI/NDL/owfUpdhRv6IXCerx
-	 2zgE119QCZRLvEutoXpaoCmtPlheEy7sWC3LVLfEgvbtCWnJocGRreCp8YQOLG+oHzkiH
-	 i/4AtjdIIL84bW/0NFvVbNMLkyq3C1dbt66HQfFNmvqJMjnzog7TSJWzt046cG4y8JcGl
-	 gcF7g4s4DwqZZIHCdE/3Av64PRS5rvLE6zdWnXnYtpwnxdcK9SSdpi1MNzjqRJoNbKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416944;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=OJ3y4sZBNMK953EnD3r2gchFL14yy9/qdMM63ShMHpg=;
+	b=cy+UVQSZKXvcaNxzfP6S7jaeqkoD1A//bdILt0EGg2AUZvrbhpX0z09hFFXor6/ZLfch
+	 Iu7/SCBFwq5zydrnx5EHfEDTlNbQxWO2YOvbEG05Ryt19RbZBpLpIrtfaU5wyYm26tcYG
+	 ev+BRcPevSmotuAxcTkHbyZ3luCPU4O/H8me5DbY5KV7ZNs/a61OmpUkLGuLAk/JRhP2J
+	 77owtkO+AjturNoEOBDBeXWykcKeIGVNpjZbi1q3WXls/Z2C6KzggledpzRBrwx5qhfSx
+	 opKEkGHnOvSLGX1U1pvActdNP5nlbbX5RMNFPoByy3U2qlhVnnVe1P4xxMXgwBqcqZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOOy6QiM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EePpmnaD;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26EDF606A322;
-	Fri,  4 Dec 2026 20:40:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBF74606A322
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 20:42:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBF74606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOOy6QiM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3663C1F00936;
-	Fri,  4 Dec 2026 20:40:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416818;
-	bh=CXBinlc79iYJHDwgvufBh1YGDNaWll1xm48YUgic1hc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=hOOy6QiMK2Di6xLH4QbjjA2Ud478F5B5aFp2mIj7cfGUr/lCviitSuTe7SO44dM3v
-	 OpXrJPLYLvrw23qiR7wp5dY4vH+vSAHv1Twm0kbS0k8Q7qajkJX9inF7FhT/N4C7dh
-	 l8+cCpeMxVi4mQyGQQ3HgoEAMExNueMz9vuOZY4QJUcUVXRfOojy6aAWWIi89DlFzC
-	 Z36lui3hWZGdvHHd9YD8WZeD0++Fhj20Q+aPYqzxYiIbQfcsTma0N9inlBY57ruLKL
-	 dpcK78/8R5IpZg8PtJQtfVZG7QDqtuZ4l1HLb/lCt1jRh7TLOt5Rloyw8LVLdcH2Bw
-	 MMwuZDh5lJzbA==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Charles Perry <charles.perry@microchip.com>
-Cc: Charles Perry <charles.perry@microchip.com>, Radu Rendec
- <radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Romain Caritey
- <romain.caritey@microchip.com>, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org
-Subject: Re: [PATCH 2/2] irqchip: Add Microchip PIC64-HPSC/HX NVM interrupt
- controller
-In-Reply-To: <axLiKJ8b-MTFYqd3@MON-LT-C78453.mchp-main.com>
-References: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-0-e87ed786dc1b@microchip.com>
- <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-2-e87ed786dc1b@microchip.com>
- <874icwpzlk.ffs@fw13> <axCZtXnNOrJlH01G@MON-LT-C78453.mchp-main.com>
- <87ecbyodnb.ffs@fw13> <axGxlRgFGqDfiwuq@MON-LT-C78453.mchp-main.com>
- <87wlppmhz7.ffs@fw13> <axLiKJ8b-MTFYqd3@MON-LT-C78453.mchp-main.com>
-Date: Fri, 04 Dec 2026 21:40:14 +0100
-Message-ID: <87a4mkn5jl.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EePpmnaD
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so10075245e9.0
+        for <devicetree@vger.kernel.org>; Fri, 04 Dec 2026 12:42:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796416942; x=1797021742; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OJ3y4sZBNMK953EnD3r2gchFL14yy9/qdMM63ShMHpg=;
+        b=EePpmnaDLFQ95/vu3d2Bbtes50u/RbH8Ucht0Rlmc04x4EKrfoyaZSGMkzvtMC9w39
+         i9cnnyZCtPdTKzshBle//qrIRvqNtR06cm4ndk7jikDoGDIzrzJcryc0A2b4VNJ8EyrZ
+         IENgOzPJwhus+rrCg+jX4qp8qcvYoFJ/CGK66EQVj22Vx9FgNe6PshmD0tIe6j6u6/Ud
+         nWaBtpZ+xQHrG38Ca9aqw6PupO3aLUFO0lj5Hkuw6r0xVHcY4Sk7fimrh9iewBuWdBHa
+         T7SYFp1lhl2UySmE6twILQxM726K36ixMFy5HivOTleEH4jVvHf2WfpJaFLBI9SIyprg
+         BSAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796416942; x=1797021742;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OJ3y4sZBNMK953EnD3r2gchFL14yy9/qdMM63ShMHpg=;
+        b=PcZvHJvepN8k7zq+IutBoaOrZxv4cwOoeJxmLVnMfn0QHnve0rG3jt+rP+iyr1t29U
+         HOf99qlhfXC+/Ym/NVzIRuMQ9/MCoLMioi9Px6+yTE3UhHGxBvAY7+2WtEBraLhofOB7
+         QOo95hTDA/2epZIVEQnkO99EaagcLnXBLRAzkORk/CA47a0gDnhyYH3sf4bTETIjds05
+         n9RiUlIZUHenVOY87ecl++iYYPh8nRxQ8S64X726vYxOXhvnGj9uAoEw5U0uShIM2RP6
+         udZi86BF56sWrnZbTDKJnjtrUVkh9BIdek7iIG4Pu+bw6cqUgMe5/TdUECzq7z+Tnh4b
+         Z5Vg==
+X-Forwarded-Encrypted: i=1; AL+hErGTTm7z073dq0aHz4yB68CtcOcVYjX6Gbq3uAhe5Ae+ANFmoz02YJ6dRpz+bax+yMRp/1UEj7GoAb2Q@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Yddr8rgb/AD6CqLAqqKBvgl7P7ik3zbGt/43Lg9OhTaCJ+MXv
+	EE8UXdD7ZBWjHTPszGcyo8ncKAiXfCI4ipxDT8j4oGhHYEfpKv0qeqheMjCZMUDPUQ==
+X-Gm-Gg: AZFdTZetWt6o8W1zp6drwpVNzReGPVWerxGkP0SypCG+tbFeTpBsim+3Z3mBkiOV2jR
+	/4PXMpr6AYWkcCAEDDapzPCpQI+Gp2NwpE5LkbaWMhYadATz4Ouljcht5TlqmMgWMAnVQSeZvAf
+	h8LoP1DpqheFye7FgWd9sA4Gt1BcTgDHuxoOrREc8eol/zoiX7Dh1Zn+a0UEWkwl5xQg3BBGVek
+	hsrs76hwIDLGfih2Q0zCpqKMXrl5DS3qfOwJpt38pUB2cqJEpEJ/ASNQOgdaD+9TjYDQ7+doteO
+	xdGmMS4PyRUx3mzKDd2cYINbJpQStY7G06YGTdV80VOTv/SuaXcXaMzBNtNE5kxyUcoRvHhW/YP
+	Ve/3Vrb3Rg9U2YBLhVDfBlnvYaenP9NtUlXXXtGRICSU76WAkpijINXxmy1IE7R66CKN1jBtIM2
+	J0qjbH36eGasbzhDWhJGqTNBTy0ZCAS2qvtnG2WjIpZmr+8REhK5VzmI0GeUXnqjGsoPLBS9pv3
+	Vk54ezOmMgLFIqtwCEaopmtBU3AOqH7QVdJeMCKlJMVT+w78G9umXsBvfkK/wmZYgndQd7YM4EN
+	tMKj63z8RdYSFwXvFBc17cSvmXqvgpI0cP0QSZX6SkSsFr5R60L0gdXSxIJsaIr4UVxcyKyhPu9
+	h3YwBkgMWT3XWU0+u4Y+BJF1NJmtxcbVKK396UnA+uA==
+X-Received: by 2002:a05:600c:e54a:10b0:4bb:7757:fe58 with SMTP id 5b1f17b1804b1-4bbeb8d4973mr40644145e9.19.1796416941734;
+        Fri, 04 Dec 2026 12:42:21 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8b6fsm7545224f8f.10.2026.12.04.12.42.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:42:21 -0800 (PST)
+Date: Fri, 4 Dec 2026 20:42:17 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Robin Murphy <robin.murphy@arm.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org,
+	akpm@linux-foundation.org, m.szyprowski@samsung.com,
+	jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>, mark.rutland@arm.com,
+	hch@lst.de, ryan.roberts@arm.com, sumit.garg@kernel.org,
+	sudeep.holla@kernel.org, ardb@kernel.org, thierry.reding@kernel.org,
+	david@kernel.org, danielmentz@google.com,
+	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
+	iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/8] arm64: Unmap FF-A lent memory from direct map
+Message-ID: <axMlqcGkay7HC2vf@google.com>
+References: <20261111110738.872947-1-vdonnefort@google.com>
+ <e9dff2e8-90fb-4233-b917-1e08e453c0ac@arm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,113 +107,217 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e9dff2e8-90fb-4233-b917-1e08e453c0ac@arm.com>
 
-On Fri, Dec 04 2026 at 10:54, Charles Perry wrote:
-> On Fri, Dec 04, 2026 at 11:57:00AM +0100, Thomas Gleixner wrote:
->> So this sequence:
->> 
->>    pending = read(STATUS) & read(ENABLE);
->> 
->>    write(pending, STATUS);
->> 
->>    pending &= read(STATUS);
->
-> This read() was on VALUE, see my diagram below.
->> 
->> does not make sense for a sanely designed level type controller which
->> usually does:
->> 
->>    STATUS = LINESTATE & ENABLED
->> 
->> and if it has multiple input lines then the output is simply:
->> 
->>     OUTLINE = STATUS(0) | STATUS(1) .... | STATUS(N)
->> 
->> From your code and comments it seems STATUS is latched which does not
->> make sense.
->
-> We have 3 registers, VALUE, STATUS and ENABLE. VALUE is the live output of
-> the device, STATUS reflects a latched value of each input and ENABLE
-> controls which output gets muxed:
->
->               +----------------------------------------+              
->               | nvm-intc                               |              
->               |                                        |              
->               |                                        |              
-> +--------+   VALUE[0] +------+ STATUS[0] +---+   +---+ |              
-> | Device |----|------>| Edge |---------->|   |   |   | |              
-> |        |    |       |      |           |   |   |   | |              
-> +--------+    |       +------+           |AND|   |   | |              
->               |                          |   |-->|   | |    +--------+
->               |                          |   |   |   | |    | APLIC  |
->               |             ENABLE[0]--->|   |   |   | |    |        |
->               |                          +---+   |   | |    |        |
->               |                                  |   |----->|        |
-> +--------+  VALUE[1]  +------+ STATUS[1] +---+   |OR | |    |        |
-> | Device |----------->| Edge |---------->|   |   |   | |    |        |
-> |        |    |       |      |           |   |   |   | |    |        |
-> +--------+    |       +------+           |AND|-->|   | |    +--------+
->               |                          |   |   |   | |              
->               |                          |   |   |   | |              
->               |             ENABLE[1]--->|   |   |   | |              
->               |                          +---+   |   | |              
->               |                                  |   | |              
->               |             ...                  |   | |              
->               +----------------------------------+---+-+              
->
-> Is it a problem that ENABLE doesn't prevent VALUE from latching STATUS?
+On Wed, Dec 02, 2026 at 03:47:52PM +0000, Robin Murphy wrote:
+> On 11/11/2026 11:07 am, Vincent Donnefort wrote:
+> > This series is a follow-up to the discussion that has started here [1].
+> > 
+> > When memory is lent to the Secure world via FF-A, CPU speculative
+> > accesses from NS to the lent pages can still occur as long as it retains
+> > a cacheable mapping to it.
+> > 
+> > Ideally, lent memory would be "no-map" but that would mean giving up
+> > MiBs of useful memory, so let's try to do better with the help of a CMA
+> > pool.
+> > 
+> > On arm64, modifying the direct map at runtime is generally restricted
+> > because the linear map defaults to block mapping and splitting blocks at
+> > runtime may trigger fatal page fault, unless the CPU implements BBML3
+> > or the entire direct map was mapped at page granularity from boot.
+> > Forcing last-level mappings system-wide incurs a severe penalty we want
+> > to avoid. Instead, this series introduces targeted last-level mappings
+> > for designated memory regions, along with a generic "lendable-dma-pool"
+> > CMA driver to manage unmapping and remapping on lend/reclaim transitions:
+> 
+> This has a lot of conceptual overlap with the ongoing CoCo work here:
+> 
+> https://lore.kernel.org/r/20261202095446.2029567-1-aneesh.kumar@kernel.org
+> 
+> Delegating memory to a Secure TEE should be the exact same thing as
+> delegating memory to a CCA guest in terms of kernel housekeeping - a page
+> goes into a different PAS and we can (and must) no longer touch it, that's
+> that. Shared memory is actually in the same boat too, it's just "delegated"
+> from a guest back to the host, and while the guest does still touch the
+> memory in this case, it's still a change of PAS (from Realm back to NS) with
+> a potentially similar degree of linear map manipulation.
 
-Not if you mask it out with the enabled bits. But ...
+The way the isolation is enforced changes what the kernel has to do. On a CCA
+host, delegation is internal to KVM and doesn't unmap the linear map at all. So
+there's no abstraction to reuse.
 
->> But even then it does not explain how the status bit stays raised with
->> the mask_ack() sequence of the level handler.
->
-> Because ENABLE acts on the output, it doesn't prevent VALUE from latching
-> STATUS. So if another interrupt happens while calling the device handler
-> STATUS will be high, even though ENABLE is 0.
+That series from Aneesh is strictly guest side, and is about sharing memory
+(contrary to lending the memory). And just like CCA on the host, it does leave
+the memory mapped into the linear map. I do not see any abstraction that
+could be reused either.
 
-.. you say the input is latched into status on a raising edge, right?
+However, the MEMBLOCK_PTEMAP introduced in this series could benefit CCA guests
+by having a fixed-size pool known to contain last-level mappings while keeping
+the rest of the linear map with block mappings.
 
-Which means the input logic is edge type. The output is level type.
+> 
+> I appreciate that there are still differences, like some TEEs only being
+> prepared to share specific fixed ranges of memory, that justify some new DT
+> bindings and/or other specific discovery mechanisms, but beyond that can we
+> please try to converge on a single common abstraction of memory state,
+> rather than have multiple different implementations of the same thing? Not
+> to mention the potential for conflicts - what happens if a CCA guest wants
+> to interact directly with a TEE and tries to delegate a Realm IPA through
+> this standalone dma-pool mechanism?
 
-But you claim the input is level type too. That doesn't make any sense.
+the lendable-dma-pool doesn't delegate, it only lets the caller zap and restore
+the stage-1 direct map. The caller transport driver owns the actual delegation
+protocal.
 
-A strict level type interrupt source in a device is not required to have
-a 1-0-1 transition. The interrupt line can stay asserted even when the
-first interrupt is handled by the device driver. A typical scenario is
-that in the device there is a interrupt status register. So the
-following can happen:
+The guest would need to unmap that memory from its linear map.
 
-Device		dev-irq
-   IS == 0	0
-   IS == 1      1	 
-   				interrupt
-  		              	   mask_ack()
-   				     handler()
-                                      // Reads 1
-                                      pending = read(IS);
-   IS == 3
-   				      // Clears bit(0)
-   IS == 2			      handle(pending)
-                                      return;
-                                   unmask();
+Do CCA guests support FF-A anyway? If it does, it would simply have to call the
+dma_zap_direct_map() before lending the memory (doesn't even need a pool, since
+can_set_direct_map() is already true for those guests).
 
-That's legit from a device driver POV if the device interrupt is
-strictly level type output because the driver can rely on the interrupt
-being re-raised in the CPU after the unmask.
+-- 
+Vincent
 
-If your input logic latches on a rising edge, then this case is not
-re-raising the interrupt because the mask_ack() clears the status bit
-and if there is no 1-0-1 transition on the input line, then the
-interrupt line becomes stale.
-
-So none of this adds up. 
-
-If the interrupt is latched on a rising edge, then you need to treat it
-as edge interrupt type. The underlying APLIC interrupt can still be
-level type because that's an independent interrupt.
-
-Thanks,
-
-        tglx
+> 
+> To me this still looks suspiciously like all the previous vendor-specific
+> "secure heap" proposals in a trenchcoat...
+> 
+> Thanks,
+> Robin.
+> 
+> > 
+> > 1. memblock:
+> >     - Introduce MEMBLOCK_PTEMAP to force PTE mappings only for a specific region.
+> > 
+> > 2. dma-mapping:
+> >     - Introduce the "lendable-dma-pool" CMA reserved-memory driver, along with
+> >       generic dma_zap_direct_map() and dma_restore_direct_map() APIs to unmap
+> >       pages from the direct map and restore them.
+> > 
+> > 3. arm64 direct map support:
+> >     - Implement the "lendable-dma-pool" hooks.
+> > 
+> > 4. OP-TEE support:
+> >     - Hook OP-TEE dynamic protected memory allocation (tee_shm_alloc_dma_mem()) to
+> >       dma_zap_direct_map() and dma_restore_direct_map().
+> > 
+> > Testing:
+> > ========
+> > 
+> > Tested with QEMU v8 using OP-TEE OS (built with CFG_CORE_DYN_PROTMEM=y)
+> > under both SMC and FF-A transports [2]
+> > 
+> > static void dump_direct_map(const char *label)
+> > {
+> > 	printf("\n=== %s ===\n", label);
+> > 	fflush(stdout);
+> > 	system("sed -n '/Linear Mapping start/,/Linear Mapping end/p' /sys/kernel/debug/kernel_page_tables");
+> > 	fflush(stdout);
+> > }
+> > 
+> > int main(int argc, char *argv[])
+> > {
+> > 	int heap_fd;
+> > 	int dmabuf_fd;
+> > 	struct dma_heap_allocation_data data = { 0 };
+> > 	size_t size = 1024 * 1024; /* 1MB */
+> > 
+> > 	if (argc > 1)
+> > 		size = strtoul(argv[1], NULL, 0);
+> > 
+> > 	dump_direct_map("BEFORE ALLOCATION");
+> > 
+> > 	heap_fd = open("/dev/dma_heap/protected,secure-video", O_RDWR);
+> > 	if (heap_fd < 0) {
+> > 		perror("open /dev/dma_heap/protected,secure-video");
+> > 		return 1;
+> > 	}
+> > 
+> > 	printf("\nOpened /dev/dma_heap/protected,secure-video\n");
+> > 	printf("Allocating %zu bytes of protected memory via DMA heap...\n", size);
+> > 
+> > 	data.len = size;
+> > 	data.fd_flags = O_RDWR | O_CLOEXEC;
+> > 	if (ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &data) < 0) {
+> > 		perror("ioctl DMA_HEAP_IOCTL_ALLOC");
+> > 		close(heap_fd);
+> > 		return 1;
+> > 	}
+> > 
+> > 	dmabuf_fd = data.fd;
+> > 	printf("Successfully allocated %zu bytes! dmabuf_fd = %d\n", size, dmabuf_fd);
+> > 
+> > 	dump_direct_map("DURING LEND (EXPECT HOLE IN DIRECT MAP)");
+> > 
+> > 	printf("\nReleasing dmabuf_fd...\n");
+> > 	close(dmabuf_fd);
+> > 	close(heap_fd);
+> > 
+> > 	dump_direct_map("AFTER RECLAIM (RESTORED DIRECT MAP)");
+> > 
+> > 	return 0;
+> > }
+> > 
+> > [1] https://lore.kernel.org/all/20260807-tegra-vpr-v4-7-5510d16af89e@nvidia.com/
+> > [2] https://optee.readthedocs.io/en/latest/building/gits/build.html#qemu-v8
+> > 
+> > Changelog:
+> > 
+> > v3:
+> >    - Replace "arm,ffa-lend-pool" and OP-TEE "memory-region" DT binding with generic
+> >      "lendable-dma-pool" compatible with "linux,cma-default" (Sumit).
+> >    - move conflict check to flag-setting time in memblock_setclr_flag()
+> >      (Mike)
+> >    - Rebase onto v7.4-rc1.
+> > 
+> > v2 (https://lore.kernel.org/all/20260921110050.3977591-1-vdonnefort@google.com/):
+> >    - Rename MEMBLOCK_LLMAP to MEMBLOCK_PTEMAP (Mike)
+> >    - Warn on conflicting MEMBLOCK_NOMAP and MEMBLOCK_PTEMAP flags (Mike)
+> >    - Drop DT "ll-map" property and mark MEMBLOCK_PTEMAP from ffa_lend_pool_setup() (Rob, Thierry)
+> >    - Drop "reusable" and "no-map" property checks from ffa_lend_pool_setup() (Rob)
+> >    - dt-bindings: Document arm,ffa-lend-pool (Rob)
+> >    - Rework the Optee support with a separate ffa_lend_pool.c file.
+> >    - use walk_kernel_page_table_range_lockless() for
+> >      can_set_direct_map_range() to fix folded page table (Sashiko)
+> >    - Add missing TLB flush in ffa_prepare_lend()
+> >    - Disable hibernation
+> >    - Rebase on linux-next (next-20260918) to use the new set_direct_map*() ranges (Mike)
+> > 
+> > v1 (https://lore.kernel.org/all/20260902104712.2399797-1-vdonnefort@google.com/)
+> > 
+> > Vincent Donnefort (8):
+> >    memblock: Introduce MEMBLOCK_PTEMAP
+> >    arm64: Add support for MEMBLOCK_PTEMAP
+> >    dma-contiguous: Expose rmem_cma_ops
+> >    dt-bindings: reserved-memory: Add lendable-dma-pool
+> >    dma-mapping: Introduce lendable-dma-pool
+> >    arm64: Introduce direct_map_is_ptemap()
+> >    arm64: Add support for lendable-dma-pool
+> >    optee: Add support for lendable-dma-pool
+> > 
+> >   .../reserved-memory/lendable-dma-pool.yaml    |  58 +++++
+> >   arch/arm64/Kconfig                            |   1 +
+> >   arch/arm64/include/asm/set_memory.h           |   6 +
+> >   arch/arm64/mm/dma-mapping.c                   |  71 +++++
+> >   arch/arm64/mm/mmu.c                           |  22 +-
+> >   arch/arm64/mm/pageattr.c                      | 121 ++++++++-
+> >   drivers/tee/optee/protmem.c                   |  48 +++-
+> >   include/linux/dma-map-ops.h                   |   9 +
+> >   include/linux/dma-mapping.h                   |  16 ++
+> >   include/linux/memblock.h                      |   9 +
+> >   kernel/dma/Kconfig                            |   3 +
+> >   kernel/dma/Makefile                           |   1 +
+> >   kernel/dma/contiguous.c                       |   4 +-
+> >   kernel/dma/contiguous.h                       |  10 +
+> >   kernel/dma/lendable.c                         | 243 ++++++++++++++++++
+> >   mm/memblock.c                                 |  39 ++-
+> >   16 files changed, 630 insertions(+), 31 deletions(-)
+> >   create mode 100644 Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
+> >   create mode 100644 kernel/dma/contiguous.h
+> >   create mode 100644 kernel/dma/lendable.c
+> > 
+> > 
+> > base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> 
