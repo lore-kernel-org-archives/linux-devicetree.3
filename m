@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359483;
-	b=Z0GOjwfu46zHazB430dhxCmAJ2KQhePe6H2pZ8QngKVjQ4S/37Yx9zF0ilS0tUU/Nr77
-	 1GzG4GSD/i6i2yx3iuxAK9rv9qoP9ZtrceprwNVY9Ohx3+R+VQNU+LAoH5Y+iODWHpxtO
-	 QZhnb10Hdo2SBWmm+nJ8BM3Wj9ihqZx0MPeDlQoOpeZw9j4kFS3BUS+zl1cet2LkY5k+h
-	 ekDVxNmwbo5OUeAV430sBBo6/dEghrF3fdlD1hpElWls6AS+vKBa9Jq0yC0FWdhaaZiWq
-	 LjxGIYXzwGcCnyzrh8UE2jfGw/uud6tAPlY9WeTq9LzYqPbGgwSMZDovU1fq0xa7tIw==
+	t=1796359712;
+	b=QlX9j//89Hu9BhsHAJhBlOAPw2sTW1W5jbsB8VlG8cEiGZD1apL9V1/44yyFUUIFkNb0
+	 UEXU/QowCsiElZ0ADSx4GQpABrajegEiIwKpsP/3C0ySV/VP5zbhRnxpkWanl8OmmyVzq
+	 nz8OSHwFSqVHYKZusvtP+asCObTxydeWFAeN56HgmIpsTCZr+Ic9gCerNfmoRXD8XHEip
+	 4XLd4klssLdtGw+3q5yXz9jtpfo847w3cy+5IB7W2nrjm95YJe5Hwy/Gq9vMqnYxI/5HD
+	 dGmi6meOLskuwsAIbZlkuciOMK/68iYvRQukA9pxvbB+XuV43HGAtaddLJUB11H/oQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359712;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=VJQ/kR6TfRwEDMc7jpoTDR6VXcqjc1ekd3MHPXGVlO4=;
-	b=lXrq1ZHd5rZmH6HZCtir12A0nLufVXqw9/WbqcH4eaZIlcyrq0vCc7Yxq61KMO5HkfvT
-	 dHPYOGygvkN2Nup15qoqZlmbrMjGXrqRwplyjVNeUQvtekgvCaolAZsWMI9Ec8HEurO2l
-	 2ey13FvjaehHLYh5xWKNDcylPKEbrlq+Cyt9I6Esy/vIFSA23XHPlPlV4cJM1fiacE6aN
-	 FTCM1MQeaQwSMfFy2UBdUh5O0/sTZS+HsoNb7HHsk4L4QlQnzJ2sk/JrhcFD2o7PNv/0l
-	 Qn9hYQHwtrJLwPkKAKSG6SS7BiluszZrcvgrfVxdIxcW+nosW2dIy+O+4CwuAQYeNzQ==
+	bh=EFUH5eKVi1+b1qJGRuBZA7e99m5BXLVAxjahCIESTLw=;
+	b=yUvIiX0c2gfCOGgtMPLgRkU6AvF1Gsrz64WzAN6WTUMYb7r4vUlPm/0cKM5loul4nKV8
+	 /++rBW/9lnZI1556wOAze4FotF/degKk7pM9T/Sw7/lXFu3v5A+nBQR/lSmTLTuhHQZ4B
+	 AyKWxVTcvHq2UwWWyg40cJAtrIwmCkoI7hzaAeSxJHiNpszrTkQwsgx3CeCmJF3JwwC4Y
+	 czpDWnMeg2oQjtwj9aSwGrznVgNGku88CroPDPKPflyXUj+YziCMIHQ9SaCEShB1TQ5qM
+	 gwAWIadkENFVGeQCNVZqsw/u6ZNo4/gqP1xbUu+P51vX0k8MJDPlsrKNxPf964lYvtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wq5JB0SS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbgogqDK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 745A2606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 04:44:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369BA606A322
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 04:48:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wq5JB0SS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C806A1F000C2;
-	Fri,  4 Dec 2026 04:44:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbgogqDK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0D341F000C2;
+	Fri,  4 Dec 2026 04:48:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796359483;
-	bh=VJQ/kR6TfRwEDMc7jpoTDR6VXcqjc1ekd3MHPXGVlO4=;
+	s=k20260515; t=1796359712;
+	bh=EFUH5eKVi1+b1qJGRuBZA7e99m5BXLVAxjahCIESTLw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Wq5JB0SSY+EBCHERt8BFSGsAxjMwd38l8pFBgc/ZmW5pNwH4c/+atGOSeWp01mNya
-	 PLr58NoZYmAyUkntqujq/IQXFA50/HUmRbNW90GrcFcwnMuf8n6Lk451Ivlp3RJ1AV
-	 +mrMvoaDqqAeO+gLwVsOgwozsQYxST4Mje2uVT6vWyA19bLlljHRqAbc4/Wiej2UPD
-	 0B+8n2r6X7rGHIZ1FSXq1pLDxLLMz1Ha1vDcqr6ugSAuMy90GWVLbfMAe1Tx2yTt5a
-	 dckKBRjt0gNZTQGSH7eAjYwkJvJVkNTN6Qlj2csNLbEPBDVruKxzvjh5l9Dnx7xpMj
-	 FScn1J0nWXi/A==
-Message-ID: <sashiko-outbox-249102@kernel.org>
+	b=FbgogqDKw/trLzVuB/+OWI3/Hxay+P+IebHFAU3l0tYhcs6K0XnyM4fRmnVgsC6Vj
+	 IEruqV3Z4tLhu4AoVD228tqya4TdlNPXkYzA/m/70R+Srtfacr//wbUZoQfzIfru1p
+	 iDK0WDcPYoUTSOWnUjp5YQ3/lLH0PolNgulbh/Wq5eAHFPw1C09Z709CO3XKgxAKw4
+	 AHld3Tb2k9Ficr//vJViYTf8Q5wudyA4lF5mvIJOt08RX+L3018cZGHROmnQkLMVwu
+	 TFiK6mxJbHoBMzudntICHOIMkCTQsVu+N1voxvx8AidNabodnd16haVjb6UX5kWV4H
+	 GDNOe+OUO92ig==
+Message-ID: <sashiko-outbox-249103@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 06/13] dt-bindings: bus: Add SpacemiT K3 Intel eSPI
+Subject: Re: [PATCH v2 11/13] riscv: dts: spacemit: Describe the K3 eSPI
  controller
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Wang Yang" <yang.wang@deepcomputing.io>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204042112.2985112-7-yang.wang@deepcomputing.io>
+In-Reply-To: <20261204042112.2985112-12-yang.wang@deepcomputing.io>
 References: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
- <20261204042112.2985112-7-yang.wang@deepcomputing.io>
+ <20261204042112.2985112-12-yang.wang@deepcomputing.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 04:44:42 +0000
+Date: Fri, 04 Dec 2026 04:48:31 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,203 +61,98 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] dt-bindings: bus: raw uint32 spacemit,pr-mem-base1 instead of
-  ranges/reg
-- [Medium] dt-bindings: bus: unitless watchdog counter and policy
-  toggles in DT ABI
-- [Medium] dt-bindings: bus: patternProperties locks eSPI bus to single
-  EC compatible
-- [Medium] dt-bindings: bus: spacemit,k3-espi: exposes internal CCU mux
-  in clocks
-- [Low] dt-bindings: bus: unprefixed max-frequency property misnamed and
-  misordered
-- [Low] dt-bindings: bus: missing schema constraints for dependent eSPI
-  properties
-- [Low] dt-bindings: bus: multiple resets lack reset-names and invert
-  clocks order
-- [Low] dt-bindings: commit message has inaccurate series reference and
-  revision notes
+- [Medium] riscv: dts: spacemit: espi0 sets spacemit,pr-mem-base1 to its
+  own MMIO base
+- [Low] riscv: dts: spacemit: commit message uses revision-delta
+  phrasing
+- [Low] riscv: dts: spacemit: board-level eSPI flags hardcoded in shared
+  k3.dtsi
 --
 
-commit 622dd2b421fba8b4cbf3a78e0da3e8ce4dbb3c5d
+commit f467024ef82df1d6d6bcf1c8b90cb44fb44533de
 Author: Wang Yang <yang.wang@deepcomputing.io>
 
-> dt-bindings: bus: Add SpacemiT K3 Intel eSPI controller
+> riscv: dts: spacemit: Describe the K3 eSPI controller
 >
-> Describe the Intel eSPI protocol replacing LPC and its CPU-accessible
-> peripheral window. Reference the already-added K3 EC schema from
-> the first commit. Use vendor properties and frequency units in Hz.
+> Describe the controller resources and corrected link properties.
+> Require explicit MEM1 configuration; retain the BSP value until vendor
+> register documentation establishes a different interpretation.
 >
 > Prepared with OpenAI Codex assistance.
 >
 > Signed-off-by: Wang Yang <yang.wang@deepcomputing.io>
 
 [Severity: Low]
-The commit message refers to "the already-added K3 EC schema from the first
-commit", but spacemit,k3-cros-ec.yaml was added in commit "dt-bindings:
-embedded-controller: Add SpacemiT K3 EC window", not the first patch of the
-series.  Permanent git history should name the schema directly rather than
-relying on series numbering.
+Can the commit message be rewritten to stand on its own?  This patch adds
+the espi0 node to k3.dtsi for the first time, so "corrected link properties"
+reads like revision-changelog wording that belongs below the "---"
+separator.
 
-The changelog also reads like revision notes rather than a standalone
-explanation of the new binding, and "Use vendor properties and frequency
-units in Hz" does not match the schema (max-frequency has neither a vendor
-prefix nor a -hz suffix, and spacemit,watchdog-timeout is a raw counter).
+Similarly, "Require explicit MEM1 configuration" describes a binding and
+driver policy from earlier patches in the series rather than what this DTS
+change does.  Describing why the K3 eSPI node is added and how its resources
+are configured would make the permanent commit log clearer.
 
-> diff --git a/Documentation/devicetree/bindings/bus/spacemit,k3-espi.yaml =
-b/Documentation/devicetree/bindings/bus/spacemit,k3-espi.yaml
-> new file mode 100644
-> index 0000000000000..4bd13cc33c908
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/bus/spacemit,k3-espi.yaml
-
-[ ... ]
-
-> +  clocks:
-> +    items:
-> +      - description: Serial clock source
-> +      - description: Serial clock
-> +      - description: Bus clock
-> +
-> +  clock-names:
-> +    items:
-> +      - const: sclk_src
-> +      - const: sclk
-> +      - const: mclk
-
-[Severity: Medium]
-Should sclk_src be required in clocks?  In drivers/clk/spacemit/ccu-k3.c,
-APMU_ESPI_CLK_RES_CTRL has only two gated clock outputs to the eSPI block
-(espi_mclk and espi_sclk, matching the two reset domains), while
-espi_sclk_src is an ungated internal APMU parent mux feeding espi_sclk.
-
-Exposing sclk_src bakes a Linux CCU driver limitation (espi_sclk lacking
-CLK_SET_RATE_PARENT and ccu_mix_calc_best_rate() not propagating rate
-rounding to parents) into the permanent DT ABI.  Propagating
-CLK_SET_RATE_PARENT in the clock driver and using assigned-clocks in DT
-would let clocks list only sclk and mclk.
-
-> +  resets:
-> +    items:
-> +      - description: Bus reset
-> +      - description: Serial clock reset
-
-[Severity: Low]
-Should this binding include a reset-names property for the two resets?
-Documentation/devicetree/bindings/writing-bindings.rst recommends
-reset-names when there is more than one reset entry, and listing bus before
-serial here inverts the order used by clocks, inviting positional mixups in
-DTS files.
-
-> +  spacemit,pr-mem-base1:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    description: Base address programmed into the controller's second pe=
-ripheral-channel memory base register.
-
-[Severity: Medium]
-Why is a hardware memory base address modeled as a required uint32 vendor
-property instead of ranges or reg?  Encoding an address as uint32 hardcodes
-32-bit addressing on a 64-bit SoC (k3.dtsi uses 2-cell addresses under soc),
-bypasses DT address translation, and leaves the address space unspecified.
-
-In the example, spacemit,pr-mem-base1 is set to 0xcac8c000, duplicating the
-controller's own MMIO reg base.  If this register describes a second
-peripheral window it should use ranges or reg; if it only parks an unused
-window at the controller base, that address is already known from reg.
-
-> +  max-frequency:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    description: Maximum eSPI serial clock frequency in Hz.
-> +    enum: [20000000, 25000000, 33333333, 50000000, 66666666]
-> +    default: 20000000
-
-[Severity: Low]
-Is unprefixed max-frequency appropriate for a bus controller binding?
-Across the tree max-frequency is an MMC-specific property, whereas bus and
-controller bindings use the core clock-frequency property (ordered before
-vendor properties) or a vendor-prefixed property with a -hz unit suffix such
-as spacemit,max-frequency-hz.
+> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/s=
+pacemit/k3.dtsi
+> index e89d2cc5ca8cc..88a265973d13d 100644
+> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
+> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
+> @@ -648,6 +648,36 @@ gmac1_axi_setup: stmmac-axi-config {
+>  			};
+>  		};
+> =20
+> +		espi0: espi@cac8c000 {
+> +			compatible =3D "spacemit,k3-espi";
+> +			reg =3D <0x0 0xcac8c000 0x0 0x1000>;
+> +			ranges =3D <0x0 0x0 0x84000000 0x1000>;
 
 [ ... ]
 
-> +  spacemit,alert-mode:
-> +    $ref: /schemas/types.yaml#/definitions/string
-> +    description: Use the shared IO1 line or the dedicated alert pin.
-> +    enum: [io1, pin]
-> +    default: io1
-> +
-> +  spacemit,alert-type:
-> +    $ref: /schemas/types.yaml#/definitions/string
-> +    description: Electrical mode of the dedicated alert pin.
-> +    enum: [open-drain, push-pull]
-> +    default: open-drain
+> +			max-frequency =3D <20000000>;
+> +			spacemit,pr-mem-base1 =3D <0xcac8c000>;
+
+[Severity: Medium]
+Should spacemit,pr-mem-base1 point to the controller's own MMIO register
+base (0xcac8c000)?  spacemit_espi_program_window() writes this value
+directly into ESPI_PR_BASE_ADDR_MEM1, which the binding documents as the
+second peripheral-channel memory base register.
+
+If ESPI_PR_BASE_ADDR_MEM1 configures a second peripheral memory decode
+window, programming 0xcac8c000 aliases the eSPI controller's own control
+registers and omits the window from standard DT ranges translation.  If the
+register has different hardware semantics, retaining an unverified BSP value
+bakes an inaccurate description into the stable Devicetree ABI.
+
+> +			spacemit,io-mode =3D "single";
+> +			spacemit,alert-mode =3D "io1";
+> +			spacemit,alert-type =3D "open-drain";
+> +			spacemit,watchdog-timeout =3D <0xffff>;
+> +			spacemit,crc-enable;
+> +			spacemit,auto-gating-enable;
+> +			spacemit,peripheral-channel-enable;
+> +			spacemit,vwire-channel-enable;
+> +			spacemit,oob-channel-enable;
+> +			spacemit,flash-channel-enable;
 
 [Severity: Low]
-Can spacemit,alert-type be restricted in the schema to when
-spacemit,alert-mode is "pin"?  Without a constraint, contradictory nodes
-that set alert-mode to "io1" alongside alert-type pass dtbs_check silently.
+Should these board-level link and channel properties live in the board DTS
+rather than k3.dtsi?  Because spacemit_espi_parse_dt() reads the six
+boolean flags with of_property_read_bool(), placing them in the shared SoC
+file forces boards to inherit them or use /delete-property/ to disable them.
 
-Similarly, spacemit,peripheral-channel-enable states in prose that it is
-required for an enabled EC child, but no schema rule enforces it.
+In particular, inheriting the vwire, OOB, and flash channel flags causes
+spacemit_espi_configure_channels() to enable those channels on any EC that
+advertises them, even though drivers/bus/spacemit-k3-espi.c has no IRQ
+handler or RX drain path for them.
 
-> +  spacemit,watchdog-timeout:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    description: Controller watchdog counter value.
-> +    maximum: 65535
-> +    default: 65535
-> +
-> +  spacemit,crc-enable:
-> +    type: boolean
-> +    description: Enable link CRC checking.
-> +
-> +  spacemit,auto-gating-enable:
-> +    type: boolean
-> +    description: Enable automatic controller clock gating.
-> +
-> +  spacemit,peripheral-channel-enable:
-> +    type: boolean
-> +    description: Enable the peripheral channel. Required for an enabled =
-EC child.
-> +
-> +  spacemit,vwire-channel-enable:
-> +    type: boolean
-> +    description: Enable the virtual-wire channel.
-> +
-> +  spacemit,oob-channel-enable:
-> +    type: boolean
-> +    description: Enable the out-of-band channel.
-> +
-> +  spacemit,flash-channel-enable:
-> +    type: boolean
-> +    description: Enable the flash access channel.
-
-[Severity: Medium]
-Do these register-level and policy properties belong in the permanent DT
-ABI?  spacemit,watchdog-timeout exposes a unitless 16-bit counter without a
-standard time unit suffix (such as -us or -ms) or documented tick rate.
-
-spacemit,crc-enable and spacemit,auto-gating-enable are runtime controller
-policy rather than board hardware description, and the four
-*-channel-enable booleans duplicate Intel eSPI capability negotiation and
-child-node presence, forcing DTS files to mirror static driver defaults.
-
-> +patternProperties:
-> +  '^ec@[0-9a-f]+$':
-> +    $ref: /schemas/embedded-controller/spacemit,k3-cros-ec.yaml#
-
-[Severity: Medium]
-Does patternProperties lock this SoC eSPI bus controller to a single
-ChromeOS EC compatible?  Combined with additionalProperties: false and the
-const compatible in spacemit,k3-cros-ec.yaml, no K3 board can attach a
-different eSPI peripheral or use the standard embedded-controller@ node name
-without modifying the controller schema.
-
-Matching generic child nodes (such as '@[0-9a-f]+$' with type: object,
-additionalProperties: true, and required: [reg]) lets each attached eSPI
-device be validated by its own compatible-matched schema.
+In addition, spacemit,alert-type =3D "open-drain" is ignored when
+spacemit,alert-mode is "io1", and the five link value properties
+(max-frequency, io-mode, alert-mode, alert-type, and watchdog-timeout) all
+duplicate the binding and driver defaults.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204042112.2985=
-112-1-yang.wang@deepcomputing.io?part=3D6
+112-1-yang.wang@deepcomputing.io?part=3D11
