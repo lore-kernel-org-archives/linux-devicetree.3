@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403002;
-	b=JQAR+xw5IJyBXZAJ6c//U2GvwRNkYSRxZaKOl0/SeGw5mtwKNw+CGsZSe6tVOzXHowuM
-	 Mwzdj0TRhwb57FE9/TiPHgKXlS2+R0HY/q3q5srbD4g+caybacuTDYSWFk9DBaRCrGdtB
-	 K1/meeu/0ORXJAfajaOeyUy2iAMAn7zlP3qtCSjUsh8glOxioJPOLc9jN9X5Mzz37j1UE
-	 asAEKZc4JFxtf4uBZDBi3cPrF5Go81FAD2MBp4wqk+BfcJ1Q70HSg625KI9eX+7prDbiE
-	 cVJIKfQ1hrmml4R0wn4kBr4K3syM18s786zmDPVyfyN8zNo2lnesB6RiIsPCU5ho3Tg==
+	t=1796403092;
+	b=XhYsKLzdamSGBrQ6U/T1dfeNPzMuLNGJrgVhhXheXW+Or+TlHVe5cCGLNcHm/FuwBfPu
+	 dpSYsOZ+kXh8c9N4Tq+HNgG9sCcOqCl5UewEh4rB42nN/xwJz9uQ9bw06eZeCmDI+pSdk
+	 VSgsf6lLEcQnIPDsDNuq3oHyzo4CmZVzxvyEUhD/QnsW1Q8Q4KR3/klJwdPw3O3GcvlHw
+	 csVc981cmJ1tftmgsRXrvmIUFnJQimdVfFsh3th/EmuTw6niOCR+DHyfz6HbiIePaktwX
+	 dTLnkotl1IpTK84P6eD1MYhqzSntZzp5xEtvduZ8RGRgWE9VfVojXs+4HfdGDONCGJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403002;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PGodqRLL3xY7W7vKuqsGFWk1F2JHCV0c5ncpT1MIY0w=;
-	b=JTpatHF7ECvBsHsAxj9sHCAIUgYP/MyU+sDHzhaO4E53ydfyTScURpp58glfaI+K0jCw
-	 Sa7AeJzb3WNll9zjJV/+oFbFFqdPrAdB/D9nOnT5jLVNWoy0qLyoix0bag4sRkm6t7rSX
-	 sCT9j/zUlJDRQ+sUZNUcl9L6bxvyexwT2d2/GrgM4w4mIdBTyygrv9LDoSuB3YrrGGNKL
-	 kuNPQozJmzDpQdnj0551WwpE71TP7RaH6+UF9MuUVdiVpCvSImSmcs0Vi5/EMgV8b1woS
-	 hYmdqXiwBYLeL/j8LlDPfWvwaMP2W3m18c58ob4buuShWHSJMPURl3tXgEIZtDNP02Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403092;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=8Rcht0U8qrCfYvAugAHL8vbA96gRSJ/S7cPD0EtjPvA=;
+	b=endBL+Iy+bpJYhl6AHgtgcHHTtLJdfegaoCxyqagmBkSBEkNxukaaQ/4bq+SOye2u1LV
+	 uKGMjXcVAL1/X/rhxpH56AYB+q/G0SYl0OJPPJdYVGaed6duu8Be/tjHlrMbQ14D6O9r5
+	 YKw3+FYYlr2jY6eioSTeN3ebTNVUfiMdO9I+/HC4sjrWls9yXROx82d6jZ/9W+nCNBtTS
+	 inPCf0FVB0MFFBKhjceXHaKjUtiLVSg5omUDYDrR3SQCXdmdzwyjZ4yOoeMq+MYRNcF/B
+	 5k0+ZZ10ujxObmWRet0TllLUkqSYbgyO3PjQa90rli39Knxgh1W5z1ejY9ccTYNoD7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iI/WvLc6";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDGM6B37;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F513606A322;
-	Fri,  4 Dec 2026 16:50:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39285606A322;
+	Fri,  4 Dec 2026 16:51:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iI/WvLc6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEC711F000C2;
-	Fri,  4 Dec 2026 16:50:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDGM6B37
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 847521F00937;
+	Fri,  4 Dec 2026 16:51:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796403001;
-	bh=PGodqRLL3xY7W7vKuqsGFWk1F2JHCV0c5ncpT1MIY0w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iI/WvLc65+Cy7+ofbNn7A5suTrvrnGFMWAqDNgo764zAIVL8ad/+oCht/rlXJUdjn
-	 1rYZqlsXdPtEsnXWEAXfB6eq6ZCq5vjmCi7gJFm4OlzeV4/krGNxfWQtuHJNblcfDa
-	 FG+CEcnbzJ+HpnkkhSZ8bolngJXPZ7u/fnU4HEFV5MMuTq2NHROc3Wt3xhHFyueYJ3
-	 YGKd5uWgjXXLCp7IZR9tyGc3eBnIRk/G+2Y9ZT+MgAHjWALSriQUUtmaApb6GTeCh0
-	 6sbTKmnMVLdkzlHqK0F2dNp4HVBCz2SekljvtNbTbcNxZaNBuvTdUd6LQotj3fNVnn
-	 e/q8bLSaM0pwg==
-Date: Fri, 4 Dec 2026 10:49:58 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, Bharath Kumar <bkumar@qti.qualcomm.com>, 
-	Chenna Kesava Raju <chennak@qti.qualcomm.com>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: glymur: add CDSP FastRPC
- extended context bank
-Message-ID: <axLuwlMiojVSph_q@zenbook>
-References: <20261007-extended-mapping-dts-v2-0-fa9e14900313@oss.qualcomm.com>
- <20261007-extended-mapping-dts-v2-2-fa9e14900313@oss.qualcomm.com>
+	s=k20260515; t=1796403091;
+	bh=8Rcht0U8qrCfYvAugAHL8vbA96gRSJ/S7cPD0EtjPvA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZDGM6B3767TemVDKf81AyAVErxPoJKjLP1M2PAV0m32j4kgYeEylvxmXOHQExXCkf
+	 sMeNNCoRc7mEUe7mu5X66jzrM5R/BFzF95r8RhhWWbxBK64VfW2A5QrnRs2aIenRev
+	 nac5kUo0N7PKqBPKCicVYogbnkNZOCL4nIDyca7aBBWPZvJ5TfaDpOpzmTRgcHADnS
+	 x5gXrXfWDJPP9QCgLDL3YZM38gJTjmpMVzeWS0sqml4GahLadZGPPpghW0xY8Cj3/7
+	 90LRbySzjEPRIZzq7Mg0oBzoF90EHfdK/4cEgdE7VRAF9X4y9BkHLyjjMJoyZFQFbn
+	 C35AMu7ggN3Ug==
+Message-ID: <sashiko-outbox-250237@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 08/13] pinctrl: berlin: add Synaptics SL2610 pin
+ controller support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jisheng Zhang" <jszhang@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204140732.31223-9-jszhang@kernel.org>
+References: <20261204140732.31223-1-jszhang@kernel.org>
+ <20261204140732.31223-9-jszhang@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 16:51:30 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,169 +60,219 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261007-extended-mapping-dts-v2-2-fa9e14900313@oss.qualcomm.com>
 
-On Wed, Oct 07, 2026 at 10:43:20PM +0530, Vinayak Katoch wrote:
-> Wire up compute-cb@12 as the dedicated extended IOVA context bank by
-> adding iommu-ranges = <0x4 0x0 0xfc 0x0>, restricting allocations to
-> the [16 GiB, ~1 TiB) window. This allows large CDSP buffers to be
-> mapped beyond the standard 34-bit limit.
-> 
-> Bump #address-cells and #size-cells to <2> on the fastrpc and glink
-> ancestor nodes to accommodate 64-bit iommu-ranges values, and update
-> all compute-cb reg entries to the four-cell format accordingly.
-> 
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] pinctrl: berlin: UAF on sl2610-pinctrl unbind or module unload
+- [Medium] pinctrl: berlin: memory leak on error in
+  berlin_pinctrl_dt_node_to_map()
+- [Medium] pinctrl: berlin: unsafe parent node reuse in
+  sl2610_pinctrl_probe()
+- [Low] pinctrl: berlin: berlin_pinconf_group_get() returns wrong
+  unsupported errno
+- [Low] pinctrl: berlin: PINCTRL_SL2610 Kconfig blocks isolated pinctrl
+  tree builds
+--
 
-This no longer applies, can you please rebase and resubmit it?
+commit 4f61b6f2c7486fb1374b1521f40ce612d38b00ad
+Author: Jisheng Zhang <jszhang@kernel.org>
 
-Also while you're at it, can you please update the commit message to
-start with a clear problem statement. I would like it to make it clear
-that this allow you to map larger buffers, but also why cb@12 is
-special.
+pinctrl: berlin: add Synaptics SL2610 pin controller support
 
-Thanks,
-Bjorn
+This commit adds the Synaptics SL2610 SoC and MCU pin controller driver,
+defining their pin groups, mux functions, and pad configuration registers,
+and binding to the platform devices created by the parent system controller.
 
-> Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
-> ---
->  arch/arm64/boot/dts/qcom/glymur.dtsi | 31 ++++++++++++++++++-------------
->  1 file changed, 18 insertions(+), 13 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
-> index 65a398c0a992..556867fbf197 100644
-> --- a/arch/arm64/boot/dts/qcom/glymur.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
-> @@ -8462,6 +8462,8 @@ remoteproc_cdsp: remoteproc@32300000 {
->  			qcom,qmp = <&aoss_qmp>;
->  			qcom,smem-states = <&smp2p_cdsp_out 0>;
->  			qcom,smem-state-names = "stop";
-> +			#address-cells = <2>;
-> +			#size-cells = <2>;
->  
->  			status = "disabled";
->  
-> @@ -8473,17 +8475,19 @@ IPCC_MPROC_SIGNAL_GLINK_QMP
->  						IPCC_MPROC_SIGNAL_GLINK_QMP>;
->  				qcom,remote-pid = <5>;
->  				label = "cdsp";
-> +				#address-cells = <2>;
-> +				#size-cells = <2>;
->  
->  				fastrpc {
->  					compatible = "qcom,glymur-fastrpc", "qcom,kaanapali-fastrpc";
->  					qcom,glink-channels = "fastrpcglink-apps-dsp";
->  					label = "cdsp";
-> -					#address-cells = <1>;
-> -					#size-cells = <0>;
-> +					#address-cells = <2>;
-> +					#size-cells = <2>;
->  
->  					compute-cb@1 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <1>;
-> +						reg = <0x0 0x1 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2401 0x440>,
->  							 <&apps_smmu 0x1961 0x0>,
-> @@ -8493,7 +8497,7 @@ compute-cb@1 {
->  
->  					compute-cb@2 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <2>;
-> +						reg = <0x0 0x2 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2402 0x440>,
->  							 <&apps_smmu 0x1962 0x0>,
-> @@ -8503,7 +8507,7 @@ compute-cb@2 {
->  
->  					compute-cb@3 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <3>;
-> +						reg = <0x0 0x3 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2403 0x440>,
->  							 <&apps_smmu 0x1963 0x0>,
-> @@ -8513,7 +8517,7 @@ compute-cb@3 {
->  
->  					compute-cb@4 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <4>;
-> +						reg = <0x0 0x4 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2404 0x440>,
->  							 <&apps_smmu 0x1964 0x0>,
-> @@ -8523,7 +8527,7 @@ compute-cb@4 {
->  
->  					compute-cb@5 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <5>;
-> +						reg = <0x0 0x5 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2405 0x440>,
->  							 <&apps_smmu 0x1965 0x0>,
-> @@ -8533,7 +8537,7 @@ compute-cb@5 {
->  
->  					compute-cb@6 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <6>;
-> +						reg = <0x0 0x6 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2406 0x440>,
->  							 <&apps_smmu 0x1966 0x0>,
-> @@ -8543,7 +8547,7 @@ compute-cb@6 {
->  
->  					compute-cb@7 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <7>;
-> +						reg = <0x0 0x7 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2407 0x440>,
->  							 <&apps_smmu 0x1967 0x0>,
-> @@ -8553,7 +8557,7 @@ compute-cb@7 {
->  
->  					compute-cb@8 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <8>;
-> +						reg = <0x0 0x8 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2408 0x440>,
->  							 <&apps_smmu 0x1968 0x0>,
-> @@ -8565,7 +8569,7 @@ compute-cb@8 {
->  
->  					compute-cb@10 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <10>;
-> +						reg = <0x0 0xa 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x240c 0x440>,
->  							 <&apps_smmu 0x196c 0x0>,
-> @@ -8575,7 +8579,7 @@ compute-cb@10 {
->  
->  					compute-cb@11 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <11>;
-> +						reg = <0x0 0xb 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x240d 0x440>,
->  							 <&apps_smmu 0x196d 0x0>,
-> @@ -8585,11 +8589,12 @@ compute-cb@11 {
->  
->  					compute-cb@12 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <12>;
-> +						reg = <0x0 0xc 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x240e 0x440>,
->  							 <&apps_smmu 0x196e 0x0>,
->  							 <&apps_smmu 0x19ce 0x0>;
-> +						iommu-ranges = <0x4 0x0 0xfc 0x0>;
->  						dma-coherent;
->  					};
->  				};
-> 
-> -- 
-> 2.34.1
-> 
+> diff --git a/drivers/pinctrl/berlin/Kconfig b/drivers/pinctrl/berlin/Kcon=
+fig
+> index abb1c912b9ba0..0ed25151caf41 100644
+> --- a/drivers/pinctrl/berlin/Kconfig
+> +++ b/drivers/pinctrl/berlin/Kconfig
+> @@ -32,4 +32,19 @@ config PINCTRL_BERLIN_BG4CT
+>  	depends on OF
+>  	select PINCTRL_BERLIN
+> =20
+> +config PINCTRL_SL2610
+> +	tristate "Synaptics SL2610 pin controller driver"
+> +	depends on MFD_SL2610_SYSCON
+
+[Severity: Low]
+As reported by Linus Walleij on v2 [1], does this hard dependency on
+MFD_SL2610_SYSCON prevent PINCTRL_SL2610 from being enabled or
+compile-tested when the pinctrl patches are applied in isolation?
+
+MFD_SL2610_SYSCON is added by commit "mfd: synaptics: add SL2610 system
+controller support", while pinctrl-sl2610.c has no build-time dependency on
+it beyond syscon_node_to_regmap() and platform_device_id matching.  Allowing
+COMPILE_TEST here (for example, depends on MFD_SL2610_SYSCON || COMPILE_TES=
+T)
+and splitting the pinctrl changes into a standalone series would let the
+pinctrl tree take them independently.
+
+[ ... ]
+
+> diff --git a/drivers/pinctrl/berlin/pinctrl-sl2610.c b/drivers/pinctrl/be=
+rlin/pinctrl-sl2610.c
+> new file mode 100644
+> index 0000000000000..90b2538597cc7
+> --- /dev/null
+> +++ b/drivers/pinctrl/berlin/pinctrl-sl2610.c
+
+[ ... ]
+
+> +static void sl2610_pinctrl_clear_node(void *data)
+> +{
+> +	device_set_node(data, NULL);
+> +}
+> +
+> +static int sl2610_pinctrl_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev =3D &pdev->dev;
+> +	const struct berlin_pinctrl_desc *desc =3D
+> +		(void *)platform_get_device_id(pdev)->driver_data;
+> +	struct regmap *regmap;
+> +	int ret;
+> +
+> +	regmap =3D syscon_node_to_regmap(dev->parent->of_node);
+> +	if (IS_ERR(regmap))
+> +		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to get syscon regma=
+p\n");
+> +
+> +	device_set_node(dev, dev_fwnode(dev->parent));
+> +	ret =3D devm_add_action_or_reset(dev, sl2610_pinctrl_clear_node, dev);
+> +	if (ret)
+> +		return ret;
+
+[Severity: Medium]
+Can reusing the parent syscon node with device_set_node() and clearing it
+in sl2610_pinctrl_clear_node() misreport the device modalias and race with
+driver binding to cause a NULL pointer dereference?
+
+Because device_set_node() leaves dev_of_node_reused(dev) false,
+of_device_modalias() and of_device_uevent_modalias() report the parent
+syscon OF modalias instead of platform:sl2610-soc-pinctrl on probe, and
+clearing dev->of_node on a live device during unbind can emit "(null)" in
+lockless sysfs modalias/uevent reads.
+
+In addition, of_match_device() matches sl2610_syscon_driver against the
+child pinctrl device while dev_of_node_reused(dev) is false.  Because
+bind_store() calls driver_match_device() without device_lock(dev) and then
+attaches without re-matching, racing sysfs bind on sl2610-syscon against
+unbinding sl2610-pinctrl hits a NULL dereference:
+
+CPU0                              CPU1
+bind_store() [sl2610-syscon]
+  driver_match_device()
+    of_match_device() -> match
+                                  unbind [sl2610-pinctrl]
+                                    devres_release_all()
+                                      sl2610_pinctrl_clear_node()
+                                        dev->of_node =3D NULL
+                                    device_set_driver(dev, NULL)
+  device_driver_attach()
+    sl2610_syscon_probe()
+      data =3D device_get_match_data() -> NULL
+      data->cells  <-- NULL pointer dereference
+
+Calling platform_device_set_of_node_from_dev(pdev, dev->parent) instead of
+device_set_node() and sl2610_pinctrl_clear_node() sets
+dev_set_of_node_reused(dev), takes a balanced OF node reference, and avoids
+clearing dev->of_node on a live device.
+
+> +
+> +	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
+
+[Severity: Medium]
+When pinconf map allocation fails for these BERLIN_PINCTRLCONF_GROUP
+controllers, does berlin_pinctrl_dt_node_to_map() leak the reserved
+pinctrl_map array and any previously duplicated config arrays?
+
+In commit "pinctrl: berlin: add optional pinconf support", the error path
+frees only the temporary configs buffer:
+
+drivers/pinctrl/berlin/berlin.c:berlin_pinctrl_dt_node_to_map() {
+    ...
+		if (num_configs) {
+			ret =3D pinctrl_utils_add_map_configs(pctrl_dev, map,
+					&reserved_maps, num_maps, group_name,
+					configs, num_configs,
+					PIN_MAP_TYPE_CONFIGS_GROUP);
+			if (ret < 0)
+				goto exit;
+		}
+	}
+
+exit:
+	kfree(configs);
+	return ret;
+}
+
+When pinctrl_utils_add_map_configs() returns -ENOMEM (or
+pinctrl_utils_add_map_mux() fails), dt_to_map_one_config() returns
+immediately without calling dt_free_map(), so *map and earlier per-group
+config copies leak unless the error path calls
+pinctrl_utils_free_map(pctrl_dev, *map, *num_maps).
+
+[Severity: Low]
+Does berlin_pinconf_group_get() return -EOPNOTSUPP instead of -ENOTSUPP for
+unsupported pinconf parameters or groups without pinconf registers?
+
+In commit "pinctrl: berlin: add optional pinconf support",
+berlin_pinconf_group_get() returns -EOPNOTSUPP when conf_bits is zero and
+in the default switch case, but pinconf_generic_dump_one() only skips
+-EINVAL and -ENOTSUPP:
+
+drivers/pinctrl/pinconf-generic.c:pinconf_generic_dump_one() {
+    ...
+		if (ret =3D=3D -EINVAL || ret =3D=3D -ENOTSUPP)
+			continue;
+		if (ret) {
+			seq_printf(s, "ERROR READING CONFIG SETTING %d ", i);
+			continue;
+		}
+    ...
+}
+
+Reading the pinconf-groups debugfs file will therefore print error messages
+for every unsupported generic parameter on SL2610 groups and for all
+parameters on legacy Berlin SoCs.
+
+> +}
+> +
+> +static struct platform_driver sl2610_pinctrl_driver =3D {
+> +	.probe =3D sl2610_pinctrl_probe,
+> +	.id_table =3D sl2610_pinctrl_ids,
+> +	.driver =3D {
+> +		.name =3D "sl2610-pinctrl",
+> +	},
+> +};
+> +module_platform_driver(sl2610_pinctrl_driver);
+
+[Severity: High]
+Can unloading pinctrl-sl2610 or unbinding its platform device via sysfs
+cause a use-after-free in bound pinctrl consumers?
+
+Because sl2610_pinctrl_probe() borrows the parent syscon fwnode after the
+parent has already claimed fwnode->dev, fw_devlink links DT consumers to
+sl2610-syscon rather than to the child pinctrl devices.  In
+drivers/pinctrl/berlin/berlin.c, berlin_pctrl_desc leaves link_consumers
+false so pinctrl_link_add() adds no consumer device links, and omits
+pins/get_group_pins so pin_request() never takes a module reference (and
+berlin_pctrl_desc.owner is built-in berlin.c's THIS_MODULE).
+
+Running rmmod pinctrl-sl2610 or unbinding via sysfs therefore runs
+pinctrl_unregister() -> kfree(pctldev) and unmaps the module data while
+consumers remain bound with dangling setting->pctldev and dt_map->pctldev
+pointers.  A subsequent consumer unbind (pinmux_disable_setting() or
+dt_free_map()) or pinctrl state change deterministically dereferences the
+freed pctldev and unmapped module memory.
+
+Setting link_consumers =3D true in berlin_pctrl_desc ensures consumer device
+links unbind consumers before pinctrl_unregister() runs.
+
+[1] https://lore.kernel.org/r/CAD++jL=3DTE0pF60vR-Y=3D=3Dz2LDfs4n2rvfZ5FMOu=
+EoFsD2PwMXhw@mail.gmail.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
+3-1-jszhang@kernel.org?part=3D8
