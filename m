@@ -1,75 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427414;
-	b=nGCNDtMQiHG1gjyGOuH5PFuwL4RSgWwjV/y4WnQlte3o97itGAvTS5ShO9ujwagH6qXl
-	 IV8Ze4irU6YqjKkx42eaD06TRucMx2JuWd6rmEeGPq/itMEV01suDig51rzAF3ggTPhAa
-	 nUxX4x4bDcO4c91OKXK9U8oKiToRvI6WSTBaRSN/exCw3BQVbG2xS7oeVW/USYUSbkKwb
-	 wSnb0MN9oq7Fa4UvEmk8zsMOqufY7aHMuXA0CAAnI1QLURSkDNBZey1DLRNagweY0dAPD
-	 VAXTqq/xiqohWrfk9fR15M0bV5kH/g1SaFvzB+zx4pqiiC3Z6q56bMt5MTSqXNog/PA==
+	t=1796427411;
+	b=dDs8guETDvPzLJr76mIlea6ByPhpWyCsk4mt1ln7FuA2aKLahYSjlvhqa0Imu9HDEpOP
+	 oGSj0eusgUELr28XjAb3codfIxXD6w4u6ElqUHKdLKenM1liPOBb9GMa890AqCcv/4moZ
+	 GGjqa2JbKtgF5c3y8+yI0KuROaA+fqjKMYfRh13yoo0rJcA5TAOlXr0x2TC4Nac+P9uNS
+	 Mnig+y6J6To+9VnsdoPJ2mdyMsUMLAAFKvvNciEE5/czehSG4qT4aWsump9Dh4THqDks1
+	 +aE5yCxIbILq43GMgiqq/ZQD8r2Uydm94z8pVGVwnH/dS0ziSa2WF/Wo6OV1fHl4MZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427411;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ISyLozEG+eIQ30ClrWAUVqjYU/ZUNVj4y7qm8BdrS/k=;
-	b=BLb6IGA+0kZZLAaG/780xw1DRn3lwwQ7Sfo8JwSf0uG7O2GirbLpWlnDncleXdGz2DfK
-	 abIEBDQAbSZP0J69Ln4c0E0UvSXPEIjxryNzdD02ziCaity+E2GwWIOHWjZg8ofhh/RGy
-	 x7L5f12skzbFGY8Co+eISPpabLeHRK1grbPISMcfRS72M8weSzerZ/LMDjTN43exX+YLC
-	 wFMc6/phYzlozd9kMp+hvxqRHSNLSC3vHmTK1QItkBe0flBJYTrNU4yb+2/es+VEv3GOm
-	 eh3dxJ1s9rJg6+Q9ly+wLUAGjckKSsCCAZRMEo3ajvpF/6RDLAdet8Qq6BVYzuVbh5g==
+	bh=NlmLog++TXSRFoZ6x53R08jl7QGEgT7G8tE2E9rBGE8=;
+	b=VNkH74w1EoMi55NiYZTeZYyc9nnqLzDT6J8pTpulmv2hwuVlWsUwteUDkdCBlHG1GR4d
+	 v6IoERmXXYMTIQP6Os/QpOgdf/zvsduMgPhKe2GNDG9GcrK3/NB0Tx9bYxukz8OmsCyxt
+	 1AgmtgtH92v2fWHHvp4jVPJIAY8IcDxaHDb8wh9KgnAL8U/V/AVucaVXBusYiCy1AnxLo
+	 WPJQIhREWrtqXc2VfoFID8CrlWuTb2QGIQtspuTZTzaUvraytAzCQmGpbf9AVCPD+a14V
+	 Td1VdnI8QQKW3mg1sAOFhfQS+C0ID6PP9emezDfxHmp+I2bFH9KoYmij+s3VXC7xHyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRF8qtCo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P3Q/fGwz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F688606A6B4;
-	Fri,  4 Dec 2026 23:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6737460A380F;
+	Fri,  4 Dec 2026 23:36:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRF8qtCo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF65C1F00ADD;
-	Fri,  4 Dec 2026 23:36:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3Q/fGwz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B23BE1F00A22;
+	Fri,  4 Dec 2026 23:36:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427414;
-	bh=ISyLozEG+eIQ30ClrWAUVqjYU/ZUNVj4y7qm8BdrS/k=;
+	s=k20260515; t=1796427411;
+	bh=NlmLog++TXSRFoZ6x53R08jl7QGEgT7G8tE2E9rBGE8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iRF8qtCoDda2bBOSJFMAfE4ugjBbMFtp2Y7xB7sTRvcN7I752fKpSOM1AgEOLCgku
-	 tUdNtMQl2jAA3O9gzrde3izVFXTSYbIn0swS+amSg1W1agSYG2lXV6Qqu+W6XQIren
-	 pusSkTtUh0QNKtiXTBu93t/VkqGxMLS1HamRSbQWaJBArZkvdJ0zu4cuzgzXQB6mMG
-	 68V6j41d6eX0jBleqRKRjLk++29YIherrY/KCrqY87yLqbZlc6L5WWgclBr1Y/3N3n
-	 QbsAnnmE0DibzFk8DbqekgMfFb0WqdXvV8T65N9VIbQtEuVenv69zRwRukvlK8c1zX
-	 vT70aFufbs+iA==
+	b=P3Q/fGwzCzDe9yhWHsh+8wXXJbpxmjWSguYmoSR4zEpSdzjpLxf5k4QrJgzUFzGyU
+	 63ZBLvdihwq31xqEMdPNY80bpezVftXqVPaJKzI4gzirNDwIAf4SZP3WHOZBa3h0CN
+	 WfsgwLOzwpMZGGKKs0chVuPeDyXvpOjL7fzb6oEc4gGdtsCvGRiX+ryTTXpLOAR22h
+	 VlnY/qWUuXFNJSg2enjWLGisk8JIX7AgPv8HzVBQtRZbPjqwSDBwm5nmWpxxQG0kf4
+	 5rp5OKpHl+dFsy5SJARuMeeQRdTi9kmayzsLAf5FzIRuzAXs4RXd3gPjIXBGOoBlfc
+	 gAe+SkznHJoqQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Luo Jie <jie.luo@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+	Jingyi Wang <jingyi.wang@oss.qualcomm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	Leo Yan <leo.yan@arm.com>,
+	Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	James Clark <james.clark@linaro.org>,
+	Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>,
+	Jie Gan <jie.gan@oss.qualcomm.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	quic_kkumarcs@quicinc.com,
-	quic_linchen@quicinc.com,
-	quic_leiwei@quicinc.com,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v3 0/4] clk: qcom: Add NSS clock controller support for IPQ5210 SoC
-Date: Fri,  4 Dec 2026 17:36:12 -0600
-Message-ID: <179642739258.1649732.16745391994995867940.b4-ty@b4>
+	coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: (subset) [PATCH 0/4] Fix the TraceNoC probe issue on QCOM platform
+Date: Fri,  4 Dec 2026 17:36:10 -0600
+Message-ID: <179642739288.1649732.4961249508707856828.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261116-qcom_ipq5210_nsscc-v3-0-1eaf92698379@oss.qualcomm.com>
-References: <20261116-qcom_ipq5210_nsscc-v3-0-1eaf92698379@oss.qualcomm.com>
+In-Reply-To: <20261118-fix-tracenoc-probe-v1-0-0298dc5f05ac@oss.qualcomm.com>
+References: <20261118-fix-tracenoc-probe-v1-0-0298dc5f05ac@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,25 +78,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 16 Nov 2026 02:19:47 -0800, Luo Jie wrote:
-> The NSS (Network Subsystem) clock controller on the IPQ5210 SoC provides
-> clocks and resets to the networking related hardware blocks such as the
-> Packet Process Engine (PPE), the six ports, XGMAC PTP reference clocks,
-> PON, EIP crypto engine, and the SoC-integrated EPHY (2.5G Ethernet PHY).
-> Its parent clocks are sourced from the GCC and CMN PLL blocks.
-> 
-> The NSS NoC clocks are also enabled to use the icc-clk framework, enabling
-> the creation of interconnect paths for the network subsystem's connections
-> with these NoCs.
+On Wed, 18 Nov 2026 15:01:42 +0800, Jie Gan wrote:
+> The traceNoC (Trace Network-On-Chip) node on kaanapali, sm8750 and glymur
+> is described with the "qcom,coresight-tnoc", "arm,primecell" compatible,
+> so the device is created on the AMBA bus. To bind an AMBA device, the bus
+> reads the peripheral and component ID registers (PID/CID) at the top of
+> the device's register block and matches them against the primecell ID.
+> On these platforms the Component ID returned by the hardware is
+> 0x00000000 instead of a valid AMBA Component ID, so the AMBA probe fails
+> and the traceNoC is left stuck in deferred probe indefinitely, leaving
+> its trace path unavailable.
 > 
 > [...]
 
 Applied, thanks!
 
-[2/4] dt-bindings: clock: qcom: Add NSS clock controller for IPQ5210 SoC
-      commit: 04ec4c08f276bb0558610e1b2739419505329310
-[3/4] clk: qcom: Add NSS clock controller driver for IPQ5210 SoC
-      commit: e41acc0d2073f022fefb50dd29a1da1f65a82b32
+[1/4] dt-bindings: arm: coresight-tnoc: Allow arm,primecell-periphid
+      commit: 2709244c36f37b8ef01c592afb2736b6060e93ae
 
 Best regards,
 -- 
