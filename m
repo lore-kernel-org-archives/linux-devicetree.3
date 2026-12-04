@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796349803;
-	b=bvKs4SO8+UKCeqgrViYzztsCq/aDcJf6k0LSwFWqUM3Gn7q2M/WrN4h6dg0FFMkqS373
-	 eke+VTREP5HfHX6mR7iIk4eBCitAJZOCIP0Jg/NSTrOlqfe1M/K2DElpNf1qJz0HLVmPr
-	 hD/X8Y4H1FCfT3F4Uy8vSXIfrZJp4v2EK2cQdL4mRNwmXAZ24o1tvEW0nOsMqbrOMQbQD
-	 Ml3ohFE1ZfygRpQkDghnGIKT/pb5pygQjIv1RwUoUJTJ4aZDj8tOO0pAyoBX1S1RTYbTG
-	 6M+d8w78+sFHBRUupnRE6AnWgxVfOPsYfvrqKbeJ6cu9ItaXix4BN97QXNHUsc7jzvg==
+	t=1796350040;
+	b=rSkWJEwupebxq0G2E6es+IG+2nhNmGaa2aXLETKvfHZpYWLw6xSPZIy3o4Z07cVI17eQ
+	 6zyqyiaAiZ4/MmjTb7JGlHtUdReqKNg/rVcEaHgkcofNu5RjftD6JbaKNp6KeGWAXbXJT
+	 hxZgyYuGPpMQZrGba7ylkpvJr5xHzKWruHik8tGOBpaVUTZEhCJK8rjP30bUgU9fioOF2
+	 RnmkfXJxU7WpqlXtsmHC1G6lmwYHUPW5jGytwPHLqWxxmWdNXvhJ5Iy7A6pTfvLxNzm6H
+	 vczTJUU2lwLbPAgfJBj7RnY9F3rZti1PlJ0jldeKqk+JUZc8MCUJn0dpzbjxAboEIwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796349803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350040;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=cXwchu8B4YtPWKaJIz68q+LVSFwF/LU+bwIOqooX2S8=;
-	b=ZTeD0z5BlVJVRBQGj3/s24b/WOj9dLAJ69tflRu/8KfDO9f+iVbbfC9JDq/zIwqfV9CD
-	 uoqDMFP+93kKDsLbIFnRHplwToaz/tLyHX+qfv/m7IjAImOPzapUEcXkp0bwFj6uT6cBX
-	 TEamcQ/bpRQXPycANGBfcUIANGPjpfMqhB+xJcWduHTRDLxabLENJKMCRjvvLJU8sTUOn
-	 VdebRbP2CLVPxjozEbQ/uK1b1dF5mcaqGW59ujfjVWDUDgA/0T7cQnsFDq4KTfs8En19N
-	 VhGKRFPDnaXz9jjpnIBAH9WrLusjIohc15rEvjfKxog+JG33+ALxZe80PU6F7t3wvYg==
+	bh=J4s9T7X/qAan6eYTtJUXrwOti6F3rgeIkmVjC+WbZPo=;
+	b=X1VUbV0Wn2IzU5ICODpqousIlOnLatI+ZeXdiG/slJPXMqMU1jySS0RU8rm1UwGoZIDO
+	 YodD+YrAm+Tw06wCXHqDb6bRXUx6nKiRJdaX9G8K/tx8LU+icv/GhHycZqCgnlp+xMCx0
+	 XXuuicQ6dh0oSxDRps8lq3+6+P1rgUi4XzT8Ir4cgHu1CIph9uUPT7GBlLg3tQcszkTLg
+	 PlDmeyJ2kwwNZtBPsnbsz/Y9tD4Tzbdv+ZGDegfzt5WSzXvKdvnnuE42sxDgQfsE0J3Yl
+	 Tme9itBxlfikgLM3BHeEKGDV2SeOVq0qHroSjfRS0iDL85+gzUnB8BDjr6d58O9Jz+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opJTgiE9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jKMCQRMS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABFD4606A322;
-	Fri,  4 Dec 2026 02:03:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E346606A332;
+	Fri,  4 Dec 2026 02:07:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opJTgiE9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F24E91F000C2;
-	Fri,  4 Dec 2026 02:03:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jKMCQRMS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC7741F000CE;
+	Fri,  4 Dec 2026 02:07:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796349803;
-	bh=cXwchu8B4YtPWKaJIz68q+LVSFwF/LU+bwIOqooX2S8=;
+	s=k20260515; t=1796350040;
+	bh=J4s9T7X/qAan6eYTtJUXrwOti6F3rgeIkmVjC+WbZPo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=opJTgiE9x+YoYugykpy6S3Yo3+L0mqhv5qaWQJmPFWtfkTi+Aa1yGJg7kBTSAuDR2
-	 12/pX9Dse5aG0fCwuaVcaWMGcUNjIOXeBuJzHtvLmCqw19Wvm8IjBlJAKfwxXt85/t
-	 RjjHHk7S+wWQYSiyqkKlKJQ315Ucs/3tg+OxPURpi/+c/MdTzg4ZwtyGEERDOiK1PN
-	 w7VpMI9eGnRfUjcJb1TDyX+gPtEk+HrsMtbRmxZLIlIDDmZkjwGu1SDeaTp9U7K5hp
-	 yji/M7gnMypsyxHt78TuL0yiHHmJBIlA80lSC+CgwUIuqidiPydAUkoVZFo55ds3rv
-	 LSBe630yklB3Q==
-Message-ID: <sashiko-outbox-248936@kernel.org>
+	b=jKMCQRMSTkvRjYqA+YMnL3jjrMQvZeZoyvhfoLBov3As2JrG43I9qRjyx+mo2NyOO
+	 +RL45xwN+Des4wDISnmKQxHrH65JZqEksXqNcmlW0zBXEtRvNDqVxO9ywIm1pYpTJj
+	 yu+BTbSAUIQp8DoquPYNePlnKTMMYtmfIhsTPHQn29X4aLukzdF4Vz3lzzKnlb5cFS
+	 4f/EzA9vluW0kJO+HfH96LAgljgSCiv0CVEHt+5B5ywZ1898a4wMUYpaca+nKVr3aq
+	 7OXjZbsEXLfCKRKyI/PJVpNta11EA4DqxeMm9WIUCp47tJK6gojTr/L+6PHuc6HFlY
+	 f1jT6kC65MLiw==
+Message-ID: <sashiko-outbox-248944@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 5/6] usb: gadget: udc: crg: Add gadget and endpoint
- operations
+Subject: Re: [PATCH v8 6/6] usb: gadget: udc: crg: Add core driver and build
+ integration
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Petar Stepanovic" <pstepanovic@axiado.com>
 Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-axiado-ax3000-usb-device-controller-v8-5-d5ff04febd4d@axiado.com>
+In-Reply-To: <20261203-axiado-ax3000-usb-device-controller-v8-6-d5ff04febd4d@axiado.com>
 References: <20261203-axiado-ax3000-usb-device-controller-v8-0-d5ff04febd4d@axiado.com>
- <20261203-axiado-ax3000-usb-device-controller-v8-5-d5ff04febd4d@axiado.com>
+ <20261203-axiado-ax3000-usb-device-controller-v8-6-d5ff04febd4d@axiado.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 02:03:22 +0000
+Date: Fri, 04 Dec 2026 02:07:19 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,387 +61,285 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 10 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [High] usb: gadget: crg: unconditional bounce pages break DMABUF and
-  fragment TDs
-- [High] usb: gadget: crg: DMA unmap and bounce copy run under udc_lock
-  in req_done()
-- [High] usb: gadget: crg: crg_udc_ep_halt() nukes queued requests at
-  SuperSpeed
-- [High] usb: gadget: crg: ep_dequeue() issues SET_TR_DQPTR on a halted
-  endpoint
-- [High] usb: crg: crg_udc_ep_disable() returns -EBUSY while nuking
-  causing UAF
-- [Medium] usb: gadget: crg: driver directly mutates core-owned
-  usb_ep.enabled
-- [Medium] usb: gadget: crg: EP0 stall resets setup_status after
-  dropping udc_lock
-- [Medium] usb: crg: O(Q) full-queue scan per completion in
-  crg_udc_handle_xfer_event()
-- [Medium] usb: gadget: crg: ring underrun/overrun aborts queued isoc TD
-- [Low] usb: crg: duplicated connect setup in
-  crg_udc_handle_port_status()
+- [High] usb: crg: missing recovery/stop checks after lock drop in event
+  ring
+- [High] usb: crg: suspend re-arms DMA and resume skips hardware state
+  restore
+- [Medium] usb: gadget: crg: premature usb_ep.enabled clear in
+  crg_udc_recover_link()
+- [Medium] usb: gadget: crg: bounce copy and IRQ-off unmap in
+  crg_udc_req_done()
+- [Medium] usb: gadget: crg: hardcoded 1 ms IMOD in
+  crg_udc_init_event_ring()
+- [Medium] usb: gadget: crg: crg_gadget_irq_init() pairs IRQF_SHARED
+  with IRQF_ONESHOT
+- [Low] usb: gadget: crg: crg_udc_reset() busy-waits in sleepable
+  callers
+- [Low] usb: gadget: crg: data race on max_speed in crg_udc_set_speed()
 --
 
-commit afd89251cb13455bf25f01caa9f3cfbd8869573a
+commit b35e22194ff20279fce619046adf96ac69e8667a
 Author: Petar Stepanovic <pstepanovic@axiado.com>
 
-usb: gadget: udc: crg: Add gadget and endpoint operations
+usb: gadget: udc: crg: Add core driver and build integration
 
-This patch implements the gadget and endpoint operations, transfer event
-and port status handling, bounce-buffer DMA mapping, and tracepoint
-definitions for the Axiado AX3000/AX3005 UDC driver.
+This commit adds the core probe, remove, shutdown, PM, IRQ, and recovery
+logic for the Axiado AX3000/AX3005 UDC driver in crg-udc-core.c and wires
+the crg directory into Kconfig and Makefile.
 
-> diff --git a/drivers/usb/gadget/udc/crg/crg-udc-gadget.c b/drivers/usb/ga=
-dget/udc/crg/crg-udc-gadget.c
+> diff --git a/drivers/usb/gadget/udc/crg/Makefile b/drivers/usb/gadget/udc=
+/crg/Makefile
 > new file mode 100644
-> index 0000000000000..c7e1fd47aa078
+> index 0000000000000..96b209fb59fc3
 > --- /dev/null
-> +++ b/drivers/usb/gadget/udc/crg/crg-udc-gadget.c
-> @@ -0,0 +1,3563 @@
-
+> +++ b/drivers/usb/gadget/udc/crg/Makefile
+> @@ -0,0 +1,9 @@
 [ ... ]
-
-> +	} else {
-> +		ret =3D crg_udc_skip_td(udc_ep_ptr, udc_req);
-> +		if (ret)
-> +			goto recover;
-> +		udc_req->usb_req.actual =3D
-> +			crg_udc_actual_before(udc_ep_ptr, udc_req, pause_pt);
-> +		crg_udc_req_done(udc_ep_ptr, udc_req, -ECONNRESET);
-> +	}
-
-[Severity: High]
-Can crg_udc_ep_dequeue() issue CRG_CMD_SET_TR_DQPTR while the endpoint is
-still in EP_STATE_HALTED?
-
-At HS/FS speeds, crg_udc_ep_halt() leaves queued requests and their TRBs
-on the ring when halting an endpoint.  Dequeuing the active request on
-that halted endpoint enters this branch and calls crg_udc_skip_td() ->
-crg_udc_epcx_set_dqptr(), which overwrites epcx->dw2/dw3 and issues
-CRG_CMD_SET_TR_DQPTR without clearing halt first.
-
-As crg_udc_ep_halt() notes, CRG_CMD_CLEAR_HALT must precede
-CRG_CMD_SET_TR_DQPTR on a halted endpoint.  If the command fails here,
-the recover path marks halt_failed and schedules a full controller reset
-on a normal request dequeue.
-
-[ ... ]
-
-> +	spin_lock_irqsave(&crg_udc->udc_lock, flags);
-> +	/* A completion callback must not restart disable during giveback. */
-> +	if (udc_ep->nuking) {
-> +		ret =3D -EBUSY;
-> +		goto out;
-> +	}
-
-[Severity: High]
-Can returning -EBUSY here cause a use-after-free and request leak when
-usb_ep_disable() races with crg_udc_ep_nuke()?
-
-usb_ep_disable() guarantees that all pending requests have completed
-before it returns.  Callers such as bot_cleanup_old_alt() in f_tcm.c
-ignore its return value and immediately free request buffers and call
-usb_ep_free_request().
-
-CPU0                              CPU1
-crg_udc_ep_nuke()
-  udc_ep->nuking =3D true
-  crg_udc_req_done(ep, req1)
-    spin_unlock(&udc_lock)
-    usb_gadget_giveback_request()
-                                  usb_ep_disable(ep)
-                                    crg_udc_ep_disable()
-                                      if (udc_ep->nuking)
-                                        return -EBUSY
-                                  kfree(req2_buf)
-                                  usb_ep_free_request(ep, req2)
-                                    /* still queued -> leaked */
-    spin_lock(&udc_lock)
-  crg_udc_req_done(ep, req2)
-    crg_udc_unmap_request()       <-- use-after-free on req2_buf
-    req2->complete()              <-- use-after-free on gadget state
-
-Because crg_udc_ep_nuke() is also called from crg_udc_reinit(),
-crg_udc_ep_halt(), and crg_udc_stop_error_ep(), an endpoint can also be
-left enabled or halted instead of disabled.  When crg_udc_free_request()
-sees the still-queued request, it returns early and leaks it.
-
-[ ... ]
-
-> +	ret =3D crg_udc_recover_endpoints(crg_udc, &flags);
-> +	if (ret && udc_ep->ep_state =3D=3D EP_STATE_DISABLED && !udc_ep->nuking=
- &&
-> +	    list_empty(&udc_ep->queue))
-> +		udc_ep->usb_ep.enabled =3D false;
+> +crg-udc-y			:=3D crg-udc-core.o crg-udc-ring.o crg-udc-ep0.o crg-udc-gad=
+get.o
 
 [Severity: Medium]
-Should this driver avoid writing to udc_ep->usb_ep.enabled directly?
+Does crg-udc-gadget.c need to bounce-copy every non-EP0 transfer and run
+DMA unmap, RX memcpy(), and page freeing under udc_lock with IRQs disabled?
 
-In drivers/usb/gadget/udc/core.c, usb_ep.enabled is managed exclusively
-by usb_ep_enable() and usb_ep_disable(), which only update it when the
-UDC callback returns 0.  Clearing it here on a non-zero error return
-diverges from that contract.
+On every usb_ep_queue(), crg_udc_bounce_map_pages() allocates order-0 pages
+one by one (with __GFP_ZERO on RX), copies every TX payload on the CPU, and
+rejects pre-mapped requests with -EOPNOTSUPP.  On completion,
+crg_udc_req_done() calls crg_udc_unmap_request() before dropping udc_lock,
+running dma_unmap_sgtable(), full-buffer RX memcpy(), and per-page
+__free_page() with local IRQs off.
 
-The driver also writes udc_ep->usb_ep.enabled in crg_udc_ep_enable(),
-crg_udc_ep_nuke(), and asynchronously via crg_udc_ep_clear_enabled() from
-crg_udc_reset_work(), crg_udc_reinit(), and crg_gadget_stop().  Clearing
-it from a workqueue races with gadget drivers calling usb_ep_disable(),
-which will then return 0 early without invoking ep->ops->disable().
+This causes heavy allocator churn, SuperSpeed throughput loss, and long
+IRQ-off stalls on every transfer.  Detaching udc_req->bounce under udc_lock
+and unmapping/copying/freeing it after unlocking would avoid the IRQ-off
+stall, and mapping DMA-capable gadget buffers directly would avoid the
+unconditional bounce copy.
 
+> diff --git a/drivers/usb/gadget/udc/crg/crg-udc-core.c b/drivers/usb/gadg=
+et/udc/crg/crg-udc-core.c
+> new file mode 100644
+> index 0000000000000..ed601ad2a23cf
+> --- /dev/null
+> +++ b/drivers/usb/gadget/udc/crg/crg-udc-core.c
 [ ... ]
-
-> +int crg_udc_bounce_map_request(struct crg_udc_ep *udc_ep,
-> +			       struct crg_udc_request *udc_req,
-> +			       enum dma_data_direction dir, gfp_t gfp)
-> +{
-> +	struct device *dev =3D udc_ep->crg_udc->dev;
-> +	struct usb_request *req =3D &udc_req->usb_req;
-> +	struct crg_udc_bounce *bounce;
-> +	int nents, ret;
-> +
-> +	if (!req->length)
-> +		return 0;
-> +	if (udc_req->bounce)
-> +		return -EBUSY;
-> +
-> +	/* CPU copies require buffers the UDC is allowed to access. */
-> +	if (req->sg_was_mapped || req->dma_mapped)
-> +		return -EOPNOTSUPP;
+> +	/* Use completed recovery or leave a pending reset to the worker. */
+> +	ret =3D crg_udc->suspend_recovery_result;
+> +	if (ret =3D=3D -EINPROGRESS || (ret && !crg_udc->external_reset_pending=
+))
+> +		ret =3D crg_udc_recover(crg_udc, &flags, notify_disconnect);
+[ ... ]
+> +	if (!crg_udc->gadget_stopping) {
+> +		if (crg_udc->shutting_down || crg_udc->resetting)
+> +			ret =3D -ESHUTDOWN;
+> +		else if (crg_udc->gadget_driver && crg_udc->pullup_on)
+> +			ret =3D crg_udc_set_pullup(crg_udc, true);
+> +	}
 
 [Severity: High]
-Does unconditionally bounce-buffering every transfer break FunctionFS
-DMABUF and severely throttle SuperSpeed throughput?
+Does crg_udc_resume() fail to restore hardware state after hibernation
+restore or power-gated suspend?
 
-The driver advertises gadget.sg_supported =3D true, which allows FunctionFS
-DMABUF attachment.  When ffs_dmabuf_transfer() submits a pre-mapped
-scatterlist with sg_was_mapped =3D true, crg_udc_bounce_map_request()
-rejects it with -EOPNOTSUPP.
+DEFINE_SIMPLE_DEV_PM_OPS() binds crg_udc_resume() to .restore as well as
+.resume.  In crg_udc_suspend(), calling crg_udc_recover() immediately
+reprograms DCBAP and event rings (setting hw_dma_armed =3D true) and stages
+CRG_CMD_INIT_EP0 right before sleep, without disabling VBUS detect, the
+PHY, or the clock.
 
-For all other non-zero data requests, crg_udc_bounce_map_pages() allocates
-an sg_table and order-0 pages (often under GFP_ATOMIC, with __GFP_ZERO on
-DMA_FROM_DEVICE right before DMA overwrites them) and copies the full
-payload instead of using usb_gadget_map_request_by_dev().
-
-Fragmenting contiguous buffers into PAGE_SIZE segments also hits the
-32-entry plan[] TD cap in crg_udc_queue_trbs(), limiting each TD to
-128 KB on 4 KB-page kernels.  Because crg_udc_queue_pending_trbs() stops
-while req->td_pending is set, transfers over 128 KB cannot pipeline
-subsequent TDs and stall on the 1 ms moderated completion interrupts.
+After register context loss, crg_udc_resume() asserts CRG_U3DC_CTRL_RUN via
+crg_udc_set_pullup() on zeroed registers (losing device-role mode, VBUS
+detect, max speed, DCBAP, event ring pointers, and the staged INIT_EP0),
+and crg_udc_finish_staged_ep0() reads cmd_control =3D=3D 0 and reports succ=
+ess.
+Quiescing the controller in crg_udc_suspend() and rebuilding its register
+state in crg_udc_resume() would handle power loss cleanly.
 
 [ ... ]
 
-> +			switch (FIELD_GET(CRG_U3DC_PORTSC_SPEED_MASK, tmp)) {
-> +			case CRG_U3DC_PORTSC_SPEED_SSP:
-> +				speed =3D USB_SPEED_SUPER_PLUS;
-> +				break;
-> +			case CRG_U3DC_PORTSC_SPEED_SS:
-> +				speed =3D USB_SPEED_SUPER;
-> +				break;
-> +			case CRG_U3DC_PORTSC_SPEED_HS:
-> +				speed =3D USB_SPEED_HIGH;
-> +				break;
+> +/* Program the speed limit while the controller is stopped. */
+> +int crg_udc_program_speed(struct crg_gadget_dev *crg_udc)
+> +{
+> +	u32 cfg, speed;
 > +
-> +			case CRG_U3DC_PORTSC_SPEED_FS:
-> +				speed =3D USB_SPEED_FULL;
-> +				break;
-> +
-> +			case CRG_U3DC_PORTSC_SPEED_LS:
-> +				speed =3D USB_SPEED_LOW;
-> +				break;
-> +			default:
-> +				speed =3D USB_SPEED_UNKNOWN;
-> +				goto csc_done;
-> +			}
-> +			crg_udc->gadget.speed =3D speed;
-> +
-> +			ret =3D crg_udc_update_ep0_maxpacketsize(crg_udc);
+> +	switch (crg_udc->max_speed) {
 
 [Severity: Low]
-Could this speed-decode and EP0/connect setup block be factored into a
-shared helper?
+Can crg_udc_program_speed() race with crg_udc_set_speed() on
+crg_udc->max_speed?
 
-The same sequence (decoding CRG_U3DC_PORTSC_SPEED_*, assigning
-gadget.speed, calling crg_udc_update_ep0_maxpacketsize() with
-crg_udc_recover_port_failure() on error, setting connected =3D 1, and
-calling crg_udc_enable_setup()) appears verbatim earlier in
-crg_udc_handle_port_status() under the port_reset_pending branch.
+CPU0                                CPU1
+crg_udc_suspend() [no gadget]
+  crg_udc_recover() -> timeout
+  external_reset_pending =3D true
+  crg_udc_kick_reset_work()
+  return err (suspend aborted)
+dpm_complete()
+crg_udc_recovery_work()             gadget_bind_driver()
+  crg_udc_recover_external()          usb_gadget_udc_set_speed()
+    spin_lock(&udc_lock)                crg_udc_set_speed()
+    crg_udc_program_speed()               crg_udc->max_speed =3D ...
+      read crg_udc->max_speed             <-- data race
+
+crg_udc_set_speed() in crg-udc-gadget.c writes crg_udc->max_speed holding
+only device_lock(&gadget->dev), without taking crg_udc->udc_lock.
+Acquiring crg_udc->udc_lock in crg_udc_set_speed() avoids the data race.
 
 [ ... ]
 
-> +	case CMPL_CODE_PROTOCOL_STALL:
-> +	case CMPL_CODE_TRB_STALL:
-> +		if (dci) {
-> +			crg_udc_stop_error_ep(crg_udc, dci, -EPIPE);
-> +			break;
-> +		}
-> +		if (!list_empty(&udc_ep_ptr->queue)) {
-> +			udc_req_ptr =3D list_first_entry(&udc_ep_ptr->queue,
-> +						       struct crg_udc_request,
-> +						       queue);
-> +			crg_udc_req_done(udc_ep_ptr, udc_req_ptr, -EPIPE);
-> +		}
-> +		crg_udc->setup_status =3D WAIT_FOR_SETUP;
-> +		break;
+> +	for (i =3D 0; i < CRG_RING_NUM; i++) {
+> +		ret =3D crg_udc_init_event_ring(crg_udc, i);
+> +		if (ret)
+> +			return ret;
+> +	}
 
 [Severity: Medium]
-Can setting setup_status =3D WAIT_FOR_SETUP after crg_udc_req_done() corrupt
-EP0 state if the completion callback or a concurrent caller queues on EP0?
+Is the hardcoded 1 ms interrupt moderation interval in
+crg_udc_init_event_ring() intentional?
 
-crg_udc_req_done() unlinks the request and drops udc_lock during giveback
-while setup_status still holds the pre-stall DATA_STAGE_* phase.  A
-callback or concurrent usb_ep_queue() / usb_ep_set_halt() on EP0 can
-submit a new TRB during that window, only for setup_status to be
-unconditionally overwritten to WAIT_FOR_SETUP upon return without checking
-ep_generation, event_generation, or setup_tag.
-
-Unlike CMPL_CODE_SHORT_PKT, this branch also omits
-crg_udc_advance_dequeue_pt(udc_ep_ptr) before crg_udc_req_done(), leaving
-deq_pt behind enq_pt if a multi-TRB EP0 data stage stalls on a non-final
-TRB.  Resetting setup_status and advancing deq_pt before calling
-crg_udc_req_done() avoids both issues.
+On every probe, reset, and recovery, crg_udc_init_event_ring() in
+drivers/usb/gadget/udc/crg/crg-udc-ring.c writes 4000 (4000 * 250 ns =3D
+1 ms, or 8 High-Speed/SuperSpeed microframes) to &uicr->imod.  That caps
+event interrupts at 1000/s, limiting synchronous bulk IOPS, adding up to 1 =
+ms
+RTT latency to USB Ethernet gadgets, and introducing up to 8-microframe
+jitter on isochronous endpoints.
 
 [ ... ]
 
-> +	case CMPL_CODE_BABBLE_DETECTED_ERR:
-> +	case CMPL_CODE_DATA_BUFFER_ERR:
-> +	case CMPL_CODE_INVALID_STREAM_TYPE_ERR:
-> +	case CMPL_CODE_RING_UNDERRUN:
-> +	case CMPL_CODE_RING_OVERRUN:
-> +	case CMPL_CODE_EVENT_RING_FULL_ERR:
-> +	case CMPL_CODE_ISOCH_BUFFER_OVERRUN:
-> +	case CMPL_CODE_USB_TRANS_ERR:
-> +	case CMPL_CODE_TRB_ERR:
-> +	default:
-> +		/* Unknown codes are not proof that endpoint DMA has stopped. */
-> +		dev_err(crg_udc->dev, "transfer error, completion code 0x%x\n",
-> +			comp_code);
-> +		if (dci =3D=3D 0) {
-> +			int ret;
-> +
-> +			/* EP0 must stop DMA before completing a failed transfer. */
-> +			if (!list_empty(&udc_ep_ptr->queue)) {
-> +				udc_req_ptr =3D list_first_entry(&udc_ep_ptr->queue,
-> +							       struct crg_udc_request,
-> +							       queue);
-> +				if (udc_req_ptr->usb_req.status =3D=3D -EINPROGRESS)
-> +					udc_req_ptr->usb_req.status =3D -EIO;
+> +			ret =3D crg_udc_process_event_ring(crg_udc, i, &flags);
+> +			/*
+> +			 * The event handlers drop udc_lock, so a reset may have
+> +			 * started (resetting) or already completed and rebuilt
+> +			 * the rings (generation) while they ran. Either way
+> +			 * tmp_status and the checks below are stale.
+> +			 */
+> +			if (unlikely(crg_udc->resetting || crg_udc->suspended ||
+> +				     crg_udc->shutting_down ||
+> +				     generation !=3D crg_udc->udc_event[i].generation)) {
+> +				spin_unlock_irqrestore(&crg_udc->udc_lock, flags);
+> +				return;
 > +			}
-> +			ret =3D crg_udc_abort_ep0_for_setup(crg_udc);
-> +			if (ret)
-> +				dev_err(crg_udc->dev,
-> +					"failed to stop EP0 after transfer error: %d\n",
-> +					ret);
-> +		} else {
-> +			crg_udc_stop_error_ep(crg_udc, dci, -EIO);
-> +		}
-> +		break;
 
-[Severity: Medium]
-Can CMPL_CODE_RING_UNDERRUN and CMPL_CODE_RING_OVERRUN abort a valid,
-newly queued isochronous request with -EIO?
+[Severity: High]
+Can crg_udc_process_event_ring() and crg_gadget_handle_interrupt() keep
+handling events after crg_udc_reinit() or teardown has taken ownership?
 
-Ring underrun and overrun are empty-ring isochronous service-interval
-notifications whose event TRB pointer references enq_pt rather than a
-failed TD.  If the gadget queues the next isochronous request at enq_pt
-before the IRQ drains the event, is_request_dequeued() matches the new
-request's first_trb and crg_udc_update_dequeue_pt() advances deq_pt past
-it.
+CPU0 (irq_thread)                   CPU1 (port_retry_work)
+crg_gadget_handle_interrupt()
+  crg_udc_process_event_ring()
+    [after 32 events]
+    spin_unlock(&udc_lock)
+    cond_resched()                  crg_udc_handle_port_status()
+                                      crg_udc_reinit()
+                                        controller_recovering =3D true
+                                        device_state =3D RECONNECTING
+                                        crg_udc_ep_nuke()
+                                          spin_unlock(&udc_lock)
+    spin_lock(&udc_lock)
+    [resetting =3D=3D false,
+     generation unchanged]
+    crg_udc_handle_event()          <-- runs during recovery
 
-Routing those two codes into crg_udc_stop_error_ep(crg_udc, dci, -EIO)
-then stops the endpoint, skips the valid TD via crg_udc_skip_td(), and
-fails the request with -EIO.  Exempting CMPL_CODE_RING_UNDERRUN and
-CMPL_CODE_RING_OVERRUN from dequeue-pointer updates and error teardown
-avoids disrupting isochronous streaming.
+Unlike the entry guard in crg_gadget_handle_interrupt(), the post-ring
+check omits controller_recovering and gadget_stopping.  Inside
+crg_udc_process_event_ring() in crg-udc-ring.c, the post-relock checks only
+test generation and resetting, omitting controller_recovering,
+gadget_stopping, shutting_down, and suspended (and still writing
+uicr->erdphi/erdplo after breaking on suspended).
+
+Because crg_udc_reinit() sets controller_recovering without setting
+resetting or bumping udc_event[0].generation, the IRQ thread can re-enter
+crg_udc_handle_event() mid-reinit, completing stale EP0 transfers in
+crg_udc_handle_xfer_event() or W1C-clearing PORTSC bits during reinit.
 
 [ ... ]
 
-> +	/* A completed TD frees room, but this event may also have published
-> +	 * the next TD and filled the ring again.  Recompute from the current
-> +	 * pointers: unconditionally clearing tran_ring_full loses that state.
+> +	/*
+> +	 * IRQF_ONESHOT keeps this (level-triggered) line masked until
+> +	 * crg_udc_irq_thread() has cleared the status bits, which is the
+> +	 * correct pairing for IRQF_SHARED with a threaded handler.
 > +	 */
-> +	if (trbs_dequeued && dci && udc_ep_ptr->ep_state =3D=3D EP_STATE_RUNNIN=
-G &&
-> +	    crg_udc_data_ep_current(udc_ep_ptr, ep_generation, event_generation=
-))
-> +		crg_udc_retry_pending_trbs(udc_ep_ptr);
+> +	ret =3D devm_request_threaded_irq(&pdev->dev, irq, crg_udc_common_irq,
+> +					crg_udc_irq_thread,
+> +					IRQF_SHARED | IRQF_ONESHOT, "crg_udc",
+> +					crg_udc);
 
 [Severity: Medium]
-Does calling crg_udc_retry_pending_trbs() on every non-EP0 completion
-trigger an O(Q) walk of udc_ep_ptr->queue under IRQ-disabled udc_lock?
+Will pairing IRQF_SHARED with IRQF_ONESHOT break probe on shared interrupt
+lines and starve sibling devices?
 
-Whenever the ring has room, crg_udc_retry_pending_trbs() calls
-crg_udc_queue_pending_trbs(), which walks the entire queue from head to
-tail skipping requests with all_trbs_queued set.  Because requests are
-scheduled in FIFO order, steady-state streaming with queue depth Q
-traverses all Q requests on every completion only to find nothing to
-submit.
+__setup_irq() returns -EBUSY when shared handlers disagree on IRQF_ONESHOT,
+so sharing this line with a standard non-oneshot handler such as xhci-plat
+fails probe.  Even if a sibling accepts oneshot, keeping the irqchip line
+masked until crg_udc_irq_thread() finishes starves sibling devices across
+cond_resched() yields in crg_udc_process_event_ring() and multi-millisecond
+command and reset polls.
 
-Checking in O(1) whether the queue is empty or its tail already has
-all_trbs_queued set (or tracking the first unscheduled request) would
-avoid the O(Q) per-completion scan.
-
-[ ... ]
-
-> +		if (recovering || crg_udc->gadget.speed >=3D USB_SPEED_SUPER) {
-> +			crg_udc_defer_trb_reuse(udc_ep_ptr);
-> +			udc_ep_ptr->deq_pt =3D udc_ep_ptr->enq_pt;
-> +			udc_ep_ptr->tran_ring_full =3D false;
-> +		}
-> +		udc_ep_ptr->ep_state =3D EP_STATE_HALTED;
-> +		/*
-> +		 * A failed stop retained old DMA mappings even at HS/FS.
-> +		 * After a confirmed retry, all those requests can be given back.
-> +		 */
-> +		if (recovering || crg_udc->gadget.speed >=3D USB_SPEED_SUPER)
-> +			crg_udc_ep_nuke(udc_ep_ptr, -ECONNRESET);
-
-[Severity: High]
-Does nuking queued requests on SuperSpeed halts break standard halt and
-clear-halt cycles?
-
-Standard USB gadget halt semantics keep queued requests intact across
-HALT and resume them on CLEAR_FEATURE(ENDPOINT_HALT), which is invisible
-to function drivers.  Functions such as f_sourcesink treat -ECONNRESET
-as teardown and permanently free the request instead of requeuing it,
-leaving the endpoint stalled after the host clears the halt.
-
-Calling crg_udc_ep_nuke() synchronously from crg_udc_ep_halt() also runs
-request completion callbacks while gadget callers such as
-ffs_epfile_io() hold their own locks across usb_ep_set_halt().
+If shared IRQ support is intended, mask CRG_U3DC_CTRL_IRQ_MASK in
+crg_udc_common_irq() under irq_lock, unmask it when
+crg_gadget_handle_interrupt() finishes, and drop IRQF_ONESHOT; otherwise
+drop IRQF_SHARED.
 
 [ ... ]
 
-> +	} else {
-> +		crg_udc_unmap_request(udc_ep, udc_req, udc_req->usb_req.actual);
-> +	}
+> +static int crg_udc_reset(struct crg_gadget_dev *crg_udc, unsigned long *=
+flags,
+> +			 bool preserve_enabled)
+> +{
+> +	int ret;
 > +
-> +	if (udc_req->usb_req.complete) {
-> +		crg_udc_callback_enter(crg_udc);
-> +		spin_unlock(&crg_udc->udc_lock);
-> +		usb_gadget_giveback_request(&udc_ep->usb_ep, &udc_req->usb_req);
-> +		spin_lock(&crg_udc->udc_lock);
-> +		crg_udc_callback_exit(crg_udc);
-> +	}
+> +	crg_udc_set_irq_mask(crg_udc, 0);
+> +	crg_udc_reset_session(crg_udc);
+> +	spin_unlock_irqrestore(&crg_udc->udc_lock, *flags);
+> +	ret =3D crg_udc_soft_reset(crg_udc, true);
+> +	spin_lock_irqsave(&crg_udc->udc_lock, *flags);
 
-[Severity: High]
-Does calling crg_udc_unmap_request() before spin_unlock(&crg_udc->udc_lock)
-hold the global IRQ-disabled spinlock across DMA unmapping and full-payload
-bounce copies?
+[Severity: Low]
+Does crg_udc_reset() need to busy-wait in sleepable callers?
 
-crg_udc_unmap_request() runs dma_unmap_sgtable() or dma_unmap_single(),
-copies every received byte via kmap_local_page() and memcpy() for
-DMA_FROM_DEVICE transfers, and frees every bounce page.  Under SuperSpeed
-workloads, doing this under udc_lock increases interrupt latency and
-stalls other CPUs calling ep_queue(), ep_dequeue(), or get_frame() across
-all endpoints.
+Hardcoding atomic =3D true makes crg_udc_soft_reset() spin in
+readl_poll_timeout_atomic() for up to 20 ms total even though it already
+supports sleeping polls and every caller except the crg_udc_ep_disable()
+fallback (including crg_udc_probe(), crg_udc_suspend(), workqueues, and
+crg_udc_irq_thread() on cable disconnects) runs in sleepable context.  In
+the SCHED_FIFO IRQ thread, busy-waiting blocks lower-priority tasks on that
+CPU for the duration of the reset.
 
-Because udc_req is already unlinked from udc_ep->queue and udc_lock is
-dropped immediately below for giveback, detaching the bounce pointer under
-udc_lock and unmapping, copying, and freeing it after releasing udc_lock
-would avoid holding the lock across this work.
+[ ... ]
+
+> +	/* Keep enabled state visible if recovery fails and disconnect is owed.=
+ */
+> +	ret =3D crg_udc_recover(crg_udc, flags, notify_disconnect || notify_res=
+et ||
+> +			      crg_udc->disconnect_pending);
+[ ... ]
+> +	/* A successful recovery without a new callback owns endpoint cleanup. =
+*/
+> +	if (!notify_reset && !crg_udc->disconnect_pending)
+> +		for (i =3D 2; i < CRG_NUM_EP_CX; i++)
+> +			crg_udc_ep_clear_enabled(&crg_udc->udc_ep[i]);
+
+[Severity: Medium]
+Can crg_udc_recover_link() clear usb_ep.enabled on all data endpoints while
+driver->disconnect() is still running?
+
+If usb_ep_disable() hits a hardware timeout during driver->disconnect(),
+crg_udc_ep_disable() calls crg_udc_recover_endpoints() ->
+crg_udc_recover_link() with disconnect_callback_active set.  Because both
+crg_udc_disconnect_needed() and crg_udc_recover_endpoints() suppress new
+notifications while disconnect_callback_active is true, notify_disconnect,
+notify_reset, and disconnect_pending are all false, causing both
+crg_udc_recover() and the post-recovery loop to clear usb_ep.enabled across
+all data endpoints.
+
+Remaining endpoints or composite functions whose disable() callbacks gate
+teardown on ep->enabled (such as ncm_disable() or ecm_disable()) then
+silently skip cleanup, leaving gadget ports attached and leaking request or
+descriptor state.  Preserving usb_ep.enabled while
+disconnect_callback_active is set and clearing disabled endpoints after
+driver->disconnect() returns in crg_udc_notify_disconnect() avoids this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-axiado-ax3=
-000-usb-device-controller-v8-0-d5ff04febd4d@axiado.com?part=3D5
+000-usb-device-controller-v8-0-d5ff04febd4d@axiado.com?part=3D6
