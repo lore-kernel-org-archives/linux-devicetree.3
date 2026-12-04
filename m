@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364788;
-	b=4QmcsOljBLVo3JqhV4zdiG4+qMv5Uf1WpncQpoRTXFEnprvumZLRdD8q+TFQmsXBTjcZ
-	 t5Gd5F5z7TFC0Z6qFvm29bWlWA0fGMEoumERDEAVbz4vsudne4Ol2Zgsf/OljyOCr4y7m
-	 y0IDodmQQktK9pBC5heLoa6wKvq3goAsv5TLMfyZKZhc2bsRzH4fx4dX9vFm69m+QaJwk
-	 g1N42H0EoEP5+KBs//teLm45Rv2JRdLgc4U6+dyFfgAkoGHL0c716BuOg06CjjedRVj72
-	 GGt5PCQKcPAOYaaaUrWGObkxZxNzO+eZpUqDTxexcJxTzbt91euGtPZwvGnXgVyCx0w==
+	t=1796364835;
+	b=SPYLgIb8sCVQTwlCtEevsIls+p0n2twEMl9xtFGTUdXS9aREaXTrfO4dMhw3nypb9xjs
+	 BbEpVyXj3dh1AslC6s6nlyCgyJJIrG3TdQcEdMEzmWkq/lbc4Pk13xR81xOhRoWyPNev1
+	 Int9mnorEBhrUYPIM1Yn1DmXZ1wVbaOkFLRUytG7T0lcjimnJjokax4ZTl2af+vWJVsRS
+	 PnDqX9wW7fXapKyx058nWfHnRjGSnneEWaBq83AO4rJzvUdvtHr02na+2XcEY64ceXnIS
+	 +i3VFly6hyXlZrdh/bm7M91rPxS12ETYW/wgFowppGmF4hrIXVYH62LdSPJ6m7Hx4UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364835;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Lqgt5BRh/rJBGK93nfZRhqoBHl2393Vq0kTNo71Nawk=;
-	b=RHjR7zc4sxQou9yK6Ll/qRpS7qMaP/s1pR9jZNI+eRF+Mp0fflpG4J9TdtoOuSQLmXN3
-	 4+Xp5+AlR1UB7GEuyTMmTE37hqIDT6rQlhIMAYZVP+2zQM9S8PPQ+pgIrhQ25Fx+iJa6Q
-	 f5L9HUzdc9jgj1dXq7tkQ3xlVtqlwU08m1jF3TENJoavEz3ei6U4R+HTDhwOJ2uBZ710T
-	 lZ69Xn7ugyxmoX7TyjSWvmmz7AaM3kv9zZgbtqPB1FUNTC+ZbTBWeau40AnQ/6aOieYGb
-	 75rt/EDAhxvD0/8nsbSdMGGl0XcKxW49WzKOa2cVhX+8uvItKZzxd3V/ruFjE+xJXnQ==
+	bh=9RaYT7c+eawdX77waf0qZLyGqkZMTJvbKtVWe1RgLck=;
+	b=WfRPHKWof8mHMYNnkTyMMeh1n6ysOcfz0bujL6cgvKPa7lFIpVHHu/P3QctCfHFjYgEe
+	 fGrsRVLQOm1LiPWjVaRlH6WyZTm4036bb8uwX8qu+qCJA+VH7fKE3/w5h9aZOtRnP6VJC
+	 op823CmV+hTwUNgBKm32hzMANp8zgdfv0ufLwBM/DfJRPf1XEPctoKQE053eegztEd49x
+	 FSeo31B/Ec2W4O+YA9fAf4+yFcJgyvsaD0HY3iv/uhmcy5DPts62d4ntyJEkEN7ISyZId
+	 mnzwTXEZBvrcQV+DS6CZOnClQshq/TODaqTvgdcS04b34iPmM4P7dUKxznOfWEXVr4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQie6bOW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODMN2ly1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E46606A322
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:13:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DEF5606A322;
+	Fri,  4 Dec 2026 06:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQie6bOW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB4D51F00897;
-	Fri,  4 Dec 2026 06:13:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODMN2ly1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92D6C1F000C2;
+	Fri,  4 Dec 2026 06:13:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796364787;
-	bh=Lqgt5BRh/rJBGK93nfZRhqoBHl2393Vq0kTNo71Nawk=;
+	s=k20260515; t=1796364834;
+	bh=9RaYT7c+eawdX77waf0qZLyGqkZMTJvbKtVWe1RgLck=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gQie6bOWob++qMzlQMryS3N9xPPHi2yJc2hKxFmFo5UXGl4WUJgPCm0Ve7T8LaGMm
-	 7Dntwx18j3RE0WiNW5FJLVSZ3v7TyYAXmNVOccdl1TX+dfb0RI20EBYEwvBG3ZAqbC
-	 K3N/ZRl8s72UbQ/Pk8LCqhd8OkLEpo1XtpDkBjB/qOObfjm/H6GAUl/eakhBXSUHqZ
-	 286ECkxwI2yW+mAMN5Y1QCQeKL4DU7vPACsQ8j2f7UrW+Hmg958sr5rj4b0wdxGSwX
-	 LD2nObi2kBJdEzWdOxypd77+KlgsgcuP08s6Oa5VyLcUNK4mB9MP+1CUWyIt5xy7Tb
-	 NSbFwRhEF2oCg==
-Message-ID: <sashiko-outbox-249190@kernel.org>
+	b=ODMN2ly1imVNpB4RU/yPJnhvKh6rwMCrWuKIVr40KB98Fy5m+EbQoC5PLUiKbbXJn
+	 qLr3nEaeuFL1i9ob1FWOKNCIXUM90VOxCK/Y2nva6RLk5SD5E/XzZb/FnEtz5cJmBa
+	 /rcmOIJL4+8NscwNnYs16BAg8W35LjwHXMw1WOOk83q7L7qW5x45ALu9ylA867/NvR
+	 pd1sG/lu8jtATQ2NqspQRuElUhr3LUqgRrBPdBCAqY+5sMxwoPPidVGaRIq6Iei31T
+	 GN4qrnuhm6dDO7caFRxwswUpmEYz8c2NEjFq6RAC2sSsJqaZ1fk5wcGoHLiiFC7BkH
+	 VIZItB0b8UdQw==
+Message-ID: <sashiko-outbox-249192@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/5] dt-bindings: timer: Add SpacemiT K1 timer
+Subject: Re: [PATCH v6 7/8] dt-bindings: mfd: pm8008: Make interrupts
+ optional
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-spacemit-soc-timer-v5-1-c863b6ffc645@linux.spacemit.com>
-References: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com>
- <20261204-spacemit-soc-timer-v5-1-c863b6ffc645@linux.spacemit.com>
+To: "Jishnu Prakash" <jishnu.prakash@oss.qualcomm.com>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204-pm8010_i2c_support-v6-7-55c4146e1bd4@oss.qualcomm.com>
+References: <20261204-pm8010_i2c_support-v6-0-55c4146e1bd4@oss.qualcomm.com>
+ <20261204-pm8010_i2c_support-v6-7-55c4146e1bd4@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:13:07 +0000
+Date: Fri, 04 Dec 2026 06:13:54 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,59 +63,62 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: timer: unexplained minItems: 1 for three-counter
-  interrupts
+- [Medium] dt-bindings: mfd: qcom,pm8008: dependencies breaks
+  interrupts-extended
 --
 
-commit 1d2f0b8c5b41df62c81fcfb51a55f9c7c56ffa38
-Author: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+commit 18e8ed005cfaa09e57c54e749030db8655921b61
+Author: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-dt-bindings: timer: Add SpacemiT K1 timer
+dt-bindings: mfd: pm8008: Make interrupts optional
 
-This commit adds the Devicetree binding schema for the SpacemiT K1 timer
-block, with K3 supported via the K1 fallback compatible.
+This commit removes interrupts, interrupt-controller, and #interrupt-cells
+from the required list in the qcom,pm8008 binding and adds a dependencies
+rule tying interrupt-controller to interrupts and #interrupt-cells.
 
-> diff --git a/Documentation/devicetree/bindings/timer/spacemit,k1-timer.ya=
-ml b/Documentation/devicetree/bindings/timer/spacemit,k1-timer.yaml
-> new file mode 100644
-> index 0000000000000..769cb78a84870
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/timer/spacemit,k1-timer.yaml
-> @@ -0,0 +1,71 @@
+> diff --git a/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml b/Doc=
+umentation/devicetree/bindings/mfd/qcom,pm8008.yaml
+> index 64d4e26d16fa7..e6f2f1a9614a5 100644
+> --- a/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml
+> +++ b/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml
+> @@ -121,7 +121,6 @@ allOf:
+>  required:
+>    - compatible
+>    - reg
+> -  - interrupts
+>    - vdd-l1-l2-supply
+>    - vdd-l3-l4-supply
+>    - vdd-l5-supply
+> @@ -130,10 +129,11 @@ required:
+>    - gpio-controller
+>    - "#gpio-cells"
+>    - gpio-ranges
+> -  - interrupt-controller
+> -  - "#interrupt-cells"
+>    - "#thermal-sensor-cells"
+> =20
+> +dependencies:
+> +  interrupt-controller: [ interrupts, "#interrupt-cells" ]
 
-[ ... ]
+[Severity: Medium]
+Does this dependencies rule break dtbs_check for nodes that use
+interrupts-extended instead of interrupts?
 
-> +description:
-> +  The timer block contains three 32-bit up counters, each with three mat=
-ch
-> +  comparators and an interrupt output. Each counter can use the function=
-al
-> +  clock or the internal 32.768 kHz clock and supports free-running and
-> +  periodic operation.
+Previously, dtschema rewrote interrupts in the top-level required list to
+accept either interrupts or interrupts-extended.  List-valued entries under
+dependencies are not rewritten the same way, so any node declaring
+interrupt-controller now literally requires interrupts.
 
-[ ... ]
+All seven in-tree qcom,pm8008 nodes (such as in
+arch/arm64/boot/dts/qcom/sc8280xp-lenovo-thinkpad-x13s.dts) pair
+interrupt-controller with interrupts-extended and will fail dtbs_check.
+The schema example uses interrupts, so dt_binding_check misses this.
 
-> +  interrupts:
-> +    minItems: 1
-> +    items:
-> +      - description: Counter 0 interrupt
-> +      - description: Counter 1 interrupt
-> +      - description: Counter 2 interrupt
-
-[Severity: Low]
-Should interrupts allow minItems: 1 when the description says each of the
-three counters has an interrupt output?
-
-Leaving a variable interrupt count unexplained (along with the single
-interrupt in the example) encourages DTS nodes to omit Counter 1 and
-Counter 2 interrupts based on current driver usage rather than hardware
-wiring, contrary to Documentation/devicetree/bindings/example-schema.yaml.
-
-If all three counter interrupts are physically wired, dropping minItems: 1
-and listing all three in the example would keep the binding complete.  If
-some instances or SoC variants wire fewer, the interrupts property should
-document the hardware condition.
+A schema-valued dependency (or allOf if/then) requiring #interrupt-cells
+along with a oneOf over interrupts and interrupts-extended, as in
+Documentation/devicetree/bindings/sound/qcom,wcd934x.yaml, would preserve
+support for interrupts-extended.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-spacemit-s=
-oc-timer-v5-0-c863b6ffc645@linux.spacemit.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-pm8010_i2c=
+_support-v6-0-55c4146e1bd4@oss.qualcomm.com?part=3D7
