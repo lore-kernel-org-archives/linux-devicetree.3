@@ -1,90 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.123
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796392455;
-	b=wilM6jPaj7tbGQWwJK37mx+dVKHo2XZJFKpxP/J0N56PqlY99frGw84mrOwL5AwLbFNQ
-	 F2wHetRsplmkXyOQ9P8d3XKMoSt7i440Tn1MRiaCYX4swN2iNZmENnSl7c4RVkEpsbTMO
-	 BNWG3zprr+dVtX6n+Mrm6YI08bF/ztdYMOsZ21V4cpfesZQ0T2qgf45RmSzyVSWuqz3Rx
-	 r9VW1TuDN0LWVnQ1WKXjAzhb/KYYLUpPE40petFAijzb+8eA27vxJUBZWZ6LrSTDrljOI
-	 wQXWuwGtHy8WRKIwFASDBwR23sEXC4ilM0NzT55TZEQwbk6wyAuMFGU2Sxx+6g03+cw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392455;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=RUuQQgatfH2iDAw3iXFVOtuJES7QVuzVnoHCMBit6ks=;
-	b=eT9mqgKdG5JnXUh6BSceLjUu2spuomqZ59Yq1gm3YGhU3IAoaR/hADusRJajujZrrLN5
-	 HOO1M+bbo3ljPDEmRCpTZbBqcZCwA+ZcyA9vLCILZvw8n6e7eWYCQZW5YxKOAR7jOPhVU
-	 N54w76IkfPEs63DeoJldtmHqfz/uTa+zje/lJ+WCcu8CAkpbbQwZNLOujIfHf+kAY+ktf
-	 15TrNxX0xJPqu7lHg/3T69nLbJVYB9TxdWwt+ltuN1Vvvg+4lUJ0QGKqilR0Ujg+T6YZQ
-	 YyZL1LofyApbWkzd67kj1NvUi1JL/XeS7oe7fhapC7xEn9TbegTFrhx0Ot4VK8/nB9g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.123
-Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (mail-sh0chn02on2123.outbound.protection.partner.outlook.cn [139.219.146.123])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796392580;
+	b=JOnSrcLXys8n4Z2iwkdlV+KtedPPFLX5H6M+goICxSXMuPQ6vbBMnMvS3aFhaGl2fv4b
+	 ynWd9IfG/P3qkdL3QEUgtA9w90QnLDdTQ1s6hGSAbQZJbTOyDVa/3P44ues6zBZ43m+hf
+	 YznZn/QZyRT8mxMuAsaJE32cYAMl78Cnjyr1nxKChAUMHf4fqq4u2+IG2IZismQOKHLOg
+	 GaYHdpuuXa4/VHPwuCB5JoB4sPfz4uJS39AIi4DYe9X6PEagYXH+bLhbDKob0vqL6wXKQ
+	 bEvXdZ/EB4REX7EfXtu9s9aId8GxDQzGqbBIqq+8lTcPD1n5vlqr9RdSBQ684J1fliw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392580;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ru2RyI2dKiWfcEBiJUE08AfUANLl6aRZQUYBP1/W+2w=;
+	b=xamO8O1j1MJFyy1HhhQN48W0AMtuVDRKpf2wB/uauryRb5tGd5+KFpxOLvQ3EwGUg1Iz
+	 if7whce9IoNcP/BD2IoHWJ+iiR+tJM2J0APxi6a+czHctrprU0IcXr/j2smxFw7f3iIvt
+	 S3vnmgam2dKqLkOv06D7pn5xtEbabAQwzRTbtaV6t9Zjvrq0BwngFMpaB0WfxOwOreTeL
+	 kCb1MJ29BDqVvSj9DMxJTOsK05vNRE1D0uesjlJsDfNGqa8xmYT1ms3nk/O2T7CH2g/Cp
+	 PFc6oKWr5M3myfuG+UI27Hj1gsjTme2Xcz9aS3AkU4a7oESJFGbZMCLYC+VSR+MN4tA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Lu/EEAuX";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E75EF606A33C;
-	Fri,  4 Dec 2026 13:54:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E75EF606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=ULrKaNcyxBEk8bmdI81gNlOqpokmjfCiAV/ZfDB1Bf0w49lr31qJAwHI/xk48u3MmL2vITqAxx0FmnRPYWvFdQRg1BFjRgmXUCtvRLwjjM7oGo293WvalfHy8OtbP9oNScNC3ziRi6Sfyroj3msk1OYByrReH1RN/fO6NTd2wC/8Pr90M6xxHgOT4dGhUIV47iM+XsHKu9SxkD/V4zyQGDXec2njMweWX3aqRGwyRfqabIbCGkmNTIPCMEDD0K31V0ugOuu3ee9LcoU1oyG/ITANoj+alNfqfegm2Kc0Vwbh8+PhHlq/dqHo1B54Eahi2I+mxIoSoUE7wYRppIoMgA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RUuQQgatfH2iDAw3iXFVOtuJES7QVuzVnoHCMBit6ks=;
- b=cwhvxhNroXpi+fEQ5qtwpTTX/F9Vz4Hpagi+6EnNyGvNMHz/ijCxj2QcFFkBBmLLGiD+qnUzkRtvo8ioNYAdxLhdhXPiplPlvFeXgAwksX8vUizL7Q3xtpmQQRuMogX1G/WcXr2v7xMy9XHMPhD+BXUSwz99XBtbDJLhbEe+/c9H1OX1oRupWCt0m7wT96hIGgf1wnkox0BZiQveyzuJ/mlgsO16mLXhov48jGnR6eQmj3v+EI+BZy13s/rKLtlay2pLcc9/SbdM9eAajZxs12Y0BB1zrl98GX/VB09qYgNmFKEkMGLFwerseAbM499b8WX7xB9Pc3vsEuCh70wJ2A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:17::5) by ZQ4PR01MB1265.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:16::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.17; Fri, 4 Dec
- 2026 13:53:58 +0000
-Received: from ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
- ([fe80::6bb4:b4cb:348:9af3]) by ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
- ([fe80::6bb4:b4cb:348:9af3%6]) with mapi id 15.21.0639.017; Fri, 4 Dec 2026
- 13:53:58 +0000
-From: Henry Qin <henry.qin@starfivetech.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Xingyu Wu <xingyu.wu@starfivetech.com>,
-	Ziv Xu <ziv.xu@starfivetech.com>
-Cc: Henry Qin <henry.qin@starfivetech.com>,
-	linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] watchdog: starfive: Add jhb100 support
-Date: Fri,  4 Dec 2026 13:53:36 +0000
-Message-Id: <20261204135336.632-4-henry.qin@starfivetech.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204135336.632-1-henry.qin@starfivetech.com>
-References: <20261204135336.632-1-henry.qin@starfivetech.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SHXPR01CA0024.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c311:1b::33) To ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:17::5)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E179B606A322;
+	Fri,  4 Dec 2026 13:56:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lu/EEAuX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39AD31F00931;
+	Fri,  4 Dec 2026 13:56:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796392579;
+	bh=ru2RyI2dKiWfcEBiJUE08AfUANLl6aRZQUYBP1/W+2w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Lu/EEAuX0y0X0OakPaf8PxeqPK+rOAmBjcR8gL6Dut+Ygjv0/2dWDXD+TX8VLwO8k
+	 B1G3dMmPu3xEAnYtAhhyofC6X5Rms2eY0xbI1bv+XVfaXbtqDtBe49pNaNWggM1eZQ
+	 9jTy6EXe7VRMtC713j9Gc1XHQHQxxarkWRwElHQ2e6GEac2PJXgiThVcFkRgoQIWHE
+	 CivCeDeEIbi/39QlahNdZhE8e/n2S3hHpEih6EsskDW4brtpJDIzQ4sM+OsASycb7I
+	 4U2gazpDmcH4T8wg/yAa/x26H+gZXblV2u+YAKIL3bd+g5A8ZwctNzHBlGnjjwzxUC
+	 xPqXDZDaZ1S4A==
+Message-ID: <sashiko-outbox-249905@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/6] irqchip: Add NXP S32N79 MRU MSI controller driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ghennadi Procopciuc" <ghennadi.procopciuc@oss.nxp.com>
+Cc: imx@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261204-b4-s32n79-mru-msi-v1-2-e66f9b0dfa79@oss.nxp.com>
+References: <20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com>
+ <20261204-b4-s32n79-mru-msi-v1-2-e66f9b0dfa79@oss.nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 13:56:18 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,216 +59,157 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZQ4PR01MB1282:EE_|ZQ4PR01MB1265:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3a95f7ad-cc0f-408e-1095-08df520e0b33
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|52116014|38350700014|56012099006|10067099003|261026121527099003|261021123027099003|261021121427099003|261102123227099003|261022075727099003|261009223027099003|22082099003|18002099003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	HCwH5HsQa8DccTV6hg605ZP4PB2oJLk0E6pR3/KEfo4LwcSN/Y+nThGratFMdT9EoCz0PrgWscoxbOIrYaycYn3OsTv3nMrGpKLZ3l6fztvaXNhLcBZ+n+umXz1leY9hhQuomdHJLs1jAd/TO5TuaIM/WXUu6B0i3B3ZIruIu9Ae8SQyDIFIDDdPQxkq51l48xPYMF4KWWVItH+wj92hp010GyS41cR7B7C0cGw/mTWM+cVMWEwwgvxUNig8dNtPymmw8ZzwV3OAuUoOGijk0/hxnzrKxE5FoXSfLreukxe0w9Qjdbt0qMQ5G5zB/0gj5nigAjjLFcsCTYwAf2aG4dAbbx5b+4CQdCkQvCmMl8Tbt9r8ZF0Q1OUjNOw6RbNsCmjMgnQ4F+TdirpwAT5Kj57Vz/7raxcetyQ3eOfO84eD/anv5wC1WrplcyDnkiM3YRjdQ9bhbmwmf2XqNSHXnuO/l9cfBtmHLKFFAqLV5qtySpVgSyO5CVt2Z3lMFxXxPz5IqdaygJ3Ji/bzzBNNLZDIRaF62Y/TOVphCb+a7Ln9QHT5e+Trrve4DGjruzre
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(52116014)(38350700014)(56012099006)(10067099003)(261026121527099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261009223027099003)(22082099003)(18002099003)(6133799003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?3rUnvacWZMhJoPlYnqW+pA6eivMqHMMQkBclrC+X7vKMZoD4D+9rNAPEfQ5v?=
- =?us-ascii?Q?B7nerR09/g9Eg5YKhNgeP0mlnDRYAQxx05Hb6GKmWiqSphW1To/vu2hOmW/E?=
- =?us-ascii?Q?9pUmNlrXXruNVtSb2ahEYWyt1x9KYpzIL2NFwVfkZ+nCQLfvPqO0RJvC9YOj?=
- =?us-ascii?Q?7iBjjQcGNZcpOxoypbR3dkq9ebeoHsJS9Iejyx9oEXnLUAHGdVcjZPMXsyun?=
- =?us-ascii?Q?m8VIGPgNO1r2TOh3ZP4FlsMfabnIIzZOWePa2M9rzVueFYq8g4V2GjEsOUnk?=
- =?us-ascii?Q?uN2xDmdp1b5oqBu66LMJOVKwzca0CScR64SNh6hnO8TjwPvDlD8EnUFfIJZr?=
- =?us-ascii?Q?fPuh2RpzHsu2KO6t0GoVfVu8TcPJ5cd05HLlSxLTdrgC0P9xKQne49+ZaTG1?=
- =?us-ascii?Q?KA/kHETZPFfVU9UZqHiWOLFRvDTU2S4i5hpIqwotbGZr3uGZCd3y1OQ1Lx/P?=
- =?us-ascii?Q?nuwJZrCKfRUZlP+gB8Qfi5DqH9KBy7IrMRd26d02JjDek4ZIMk6uURE6sWHW?=
- =?us-ascii?Q?ZK5FGlPggrLXIUCTC2PebzoaQ+W+/mztkUgIxo0ivBHdTalL8YkYJzI/1Ig3?=
- =?us-ascii?Q?G72K9JxlatvR3o3YbHTQrDFkdHeratIbv8s+yBsBRgPMUW2xyfLvxyvwP5Kk?=
- =?us-ascii?Q?C8gBRNkjn10gY7TyNAEmleUii+kjq/FOyCA4OdoJjnDHMfXCSGU6vuMnWAWu?=
- =?us-ascii?Q?Qy/Zsh8jrscLHSmBnaXUvz2X6YXoIHcXCFBKN+Zaz3Pu6/Cs/zTxrKP9t4pP?=
- =?us-ascii?Q?gs44/4GLjDa5k+ObO++dNWdd9bcdD9CoQ0+5ekOvxBs4ib0f2pf9s9BAXSAE?=
- =?us-ascii?Q?ftWJdGS14ort83ApxYxOZYU0+LSBK75/iAMrdbKP09Rj8qZrPxOw+pw4tR7V?=
- =?us-ascii?Q?6PL4LuF911sCbclihJZbe1f6jstfrdpvVbZCHhXnjrrkGDbaxk+nrzxe2aLW?=
- =?us-ascii?Q?qtfdAXUhZXMdwIa5SUqc5c66pC7FCjoHb1V6zp1ux3YwPeFOePdkaaUXTiNt?=
- =?us-ascii?Q?UwPs+k6XwihSJ3qOe795ZjH0KHj9TkutMpkKivl9qFjRPTtx6mFPhsxV6fLt?=
- =?us-ascii?Q?5Vfq3sqIQXTNxiH//SCHCN//B/9DYwGGmO9Uwfhba+vxxbXLFO5dNPSJ/JGL?=
- =?us-ascii?Q?kEMT4ogZ3Sq9pQNcMnkRLNyrrz970Mamk03SHDFa3/PNNY573QCpLvCbbFo4?=
- =?us-ascii?Q?+sgrM3Gl98VI+Zacn2GQ+PI7Ii0rnmuZlwGop4uj1xOLX+ejBiUy/+Uxs3Rh?=
- =?us-ascii?Q?whb8OtVkBsRjXgWLw0enkhHD3WMU7tqrDbDo2qBfVLxmWl10KHZ+j0RpudQH?=
- =?us-ascii?Q?2bzc5yVWerUAVOAD8nZBJpr0aCFB3nzHXcgpSep7+k4MsuBHRo06aaNLK4Ey?=
- =?us-ascii?Q?FO2IaxYPzg+3c3cDZNwdctrOOOXWE76uohPRzIAEOmiJ1RWmSVyZjE4oiwl+?=
- =?us-ascii?Q?lLm5hbUucEiHIPrZ17ZDZzax9aS4VDISy6Ctt3QtqwYOXtfhimWoOCLEY2B4?=
- =?us-ascii?Q?ebGOul3jfKCuQ2ONHFcLv3H7JzaLBHpXlWo8uNQlBGiUst7XY5R+j4Umv4lD?=
- =?us-ascii?Q?ELDFrQxxwUh28niX93GcylT6MB75y6kGMfWM75eLgTHpO5BHJlFXf+kLiYUx?=
- =?us-ascii?Q?atXJJd37BbcP7gfRWTKWfz7GuDXrlTxsH/W1Uj6nkYHe3XxDx/o/X+NZZ+Oh?=
- =?us-ascii?Q?v+F8EDIL80mpgixLzg0hrEnu4dLk3xrcCRFaWU4CeUK89Y4q695OGbtzEqXF?=
- =?us-ascii?Q?FPDRAPkwmnpgtZwcPe2O3zCyap362pg=3D?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3a95f7ad-cc0f-408e-1095-08df520e0b33
-X-MS-Exchange-CrossTenant-AuthSource: ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:53:58.2957
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: eKvs7x0sVjWtijoAYMN1Ik14ztv0ikikgt/LjNr70TUF60/mkRhxeH6+yF2EqvUNWeF7s8HcHRixux1NLGqusiFrmaiRxtQlgsktKH32DHI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ4PR01MB1265
 
-Add support for the watchdog in the StarFive JHB100 SoC.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] irqchip: irq-mru-msi: stale MRU_MBSTAT_MBS0 stuck after
+  mru_chan_disable()
+- [Medium] irqchip: missing readback after status clear in
+  mru_msi_irq_handler()
+- [Medium] irqchip: mru-msi enables channel before irq_startup()
+  breaking redirect
+- [Low] irqchip: irq-mru-msi: spurious irq_set_affinity() warnings on
+  non-SMP
+--
 
-Compared to JH7110, the JHB100 watchdog uses a different register
-layout and lock key. The counter is restarted by writing a key to the
-RESTART register, and it is reloaded from LOAD when the watchdog is
-enabled and whenever the restart key is written.
+commit 03fca14b0ce76bed8370472a06fe8f139d02a756
+Author: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 
-The CONTROL register is set up so that the watchdog resets the system
-on the first timeout.
+irqchip: Add NXP S32N79 MRU MSI controller driver
 
-Signed-off-by: Henry Qin <henry.qin@starfivetech.com>
----
- drivers/watchdog/Kconfig        |  4 +--
- drivers/watchdog/starfive-wdt.c | 53 ++++++++++++++++++++++++++++++++-
- 2 files changed, 54 insertions(+), 3 deletions(-)
+This commit adds an MSI parent irqchip driver for the NXP S32N79 Message
+Receive Unit (MRU) blocks, exposing each MRU channel mailbox as an MSI
+target and demultiplexing the shared per-MRU GIC SPIs.
 
-diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
-index 3abbff003fce..88cfee265209 100644
---- a/drivers/watchdog/Kconfig
-+++ b/drivers/watchdog/Kconfig
-@@ -2169,8 +2169,8 @@ config STARFIVE_WATCHDOG
- 	select WATCHDOG_CORE
- 	default ARCH_STARFIVE
- 	help
--	  Say Y here to support the watchdog of StarFive JH7100 and JH7110
--	  SoC. This driver can also be built as a module if choose M.
-+	  Say Y here to support the watchdog of StarFive JH7100, JH7110 and
-+	  JHB100 SoC. This driver can also be built as a module if choose M.
- 
- # S390 Architecture
- 
-diff --git a/drivers/watchdog/starfive-wdt.c b/drivers/watchdog/starfive-wdt.c
-index 24909afacd4e..045b922c76ab 100644
---- a/drivers/watchdog/starfive-wdt.c
-+++ b/drivers/watchdog/starfive-wdt.c
-@@ -5,6 +5,7 @@
-  * Copyright (C) 2022 StarFive Technology Co., Ltd.
-  */
- 
-+#include <linux/bits.h>
- #include <linux/clk.h>
- #include <linux/iopoll.h>
- #include <linux/module.h>
-@@ -41,16 +42,38 @@
- #define STARFIVE_WDT_JH7110_IMS		0x014
- #define STARFIVE_WDT_JH7110_LOCK	0xc00	/* write 0x1ACCE551 to unlock */
- 
-+/*
-+ * JHB100 Watchdog register define
-+ *
-+ * The counter is reloaded from LOAD when the watchdog is enabled and
-+ * whenever the restart key is written to RESTART.
-+ */
-+#define STARFIVE_WDT_JHB100_CONTROL	0x000	/*
-+						 * [0]: watchdog enable
-+						 * [1]: 1 mean reset on the first timeout
-+						 * [4]: reset enable
-+						 */
-+#define STARFIVE_WDT_JHB100_LOAD	0x00c
-+#define STARFIVE_WDT_JHB100_VALUE	0x010
-+#define STARFIVE_WDT_JHB100_RESTART	0x014	/* write 0xb8c12ba8 to restart the counter */
-+#define STARFIVE_WDT_JHB100_LOCK	0x018	/* write 0xa7a0e19c to unlock */
-+
- /* WDOGCONTROL */
- #define STARFIVE_WDT_ENABLE			0x1
- #define STARFIVE_WDT_EN_SHIFT			0
- #define STARFIVE_WDT_RESET_EN			0x1
- #define STARFIVE_WDT_JH7100_RST_EN_SHIFT	0
- #define STARFIVE_WDT_JH7110_RST_EN_SHIFT	1
-+#define STARFIVE_WDT_JHB100_RST_EN_SHIFT	4
-+#define STARFIVE_WDT_JHB100_RST_MODE		BIT(1)
- 
- /* WDOGLOCK */
- #define STARFIVE_WDT_JH7100_UNLOCK_KEY		0x378f0765
- #define STARFIVE_WDT_JH7110_UNLOCK_KEY		0x1acce551
-+#define STARFIVE_WDT_JHB100_UNLOCK_KEY		0xa7a0e19c
-+
-+/* WDOGRESTART */
-+#define STARFIVE_WDT_JHB100_RESTART_KEY		0xb8c12ba8
- 
- /* WDOGINTCLR */
- #define STARFIVE_WDT_INTCLR			0x1
-@@ -89,8 +112,11 @@ struct starfive_wdt_variant {
- 	unsigned int int_clr;		/* Watchdog Interrupt Clear Register */
- 	unsigned int unlock;		/* Watchdog Lock Register */
- 	unsigned int int_status;	/* Watchdog Interrupt Status Register */
-+	unsigned int restart;		/* Watchdog Counter Restart Register */
- 
- 	u32 unlock_key;
-+	u32 restart_key;
-+	u32 rst_mode;			/* control bits to reset on the first timeout */
- 	char enrst_shift;
- 	char en_shift;
- 	bool intclr_check;		/*  whether need to check it before clearing interrupt */
-@@ -144,6 +170,23 @@ static const struct starfive_wdt_variant starfive_wdt_jh7110_variant = {
- 	.double_timeout = true,
- };
- 
-+/* Register layout and configuration for the JHB100 */
-+static const struct starfive_wdt_variant starfive_wdt_jhb100_variant = {
-+	.control = STARFIVE_WDT_JHB100_CONTROL,
-+	.load = STARFIVE_WDT_JHB100_LOAD,
-+	.enable = STARFIVE_WDT_JHB100_CONTROL,
-+	.value = STARFIVE_WDT_JHB100_VALUE,
-+	.unlock = STARFIVE_WDT_JHB100_LOCK,
-+	.unlock_key = STARFIVE_WDT_JHB100_UNLOCK_KEY,
-+	.restart = STARFIVE_WDT_JHB100_RESTART,
-+	.restart_key = STARFIVE_WDT_JHB100_RESTART_KEY,
-+	.rst_mode = STARFIVE_WDT_JHB100_RST_MODE,
-+	.enrst_shift = STARFIVE_WDT_JHB100_RST_EN_SHIFT,
-+	.en_shift = STARFIVE_WDT_EN_SHIFT,
-+	.intclr_check = false,
-+	.double_timeout = false,
-+};
-+
- static int starfive_wdt_enable_clock(struct starfive_wdt *wdt)
- {
- 	int ret;
-@@ -225,6 +268,7 @@ static void starfive_wdt_enable_reset(struct starfive_wdt *wdt)
- 
- 	val = readl(wdt->base + wdt->variant->control);
- 	val |= STARFIVE_WDT_RESET_EN << wdt->variant->enrst_shift;
-+	val |= wdt->variant->rst_mode;
- 	writel(val, wdt->base + wdt->variant->control);
- }
- 
-@@ -255,7 +299,12 @@ static int starfive_wdt_int_clr(struct starfive_wdt *wdt)
- 			return dev_err_probe(wdt->wdd.parent, ret,
- 					     "watchdog is not ready to clear interrupt.\n");
- 	}
--	writel(STARFIVE_WDT_INTCLR, wdt->base + wdt->variant->int_clr);
-+
-+	/* JHB100 restarts the counter by writing the restart key */
-+	if (wdt->variant->restart)
-+		writel(wdt->variant->restart_key, wdt->base + wdt->variant->restart);
-+	else
-+		writel(STARFIVE_WDT_INTCLR, wdt->base + wdt->variant->int_clr);
- 
- 	return 0;
- }
-@@ -606,6 +655,7 @@ static const struct dev_pm_ops starfive_wdt_pm_ops = {
- static const struct of_device_id starfive_wdt_match[] = {
- 	{ .compatible = "starfive,jh7100-wdt", .data = &starfive_wdt_jh7100_variant },
- 	{ .compatible = "starfive,jh7110-wdt", .data = &starfive_wdt_jh7110_variant },
-+	{ .compatible = "starfive,jhb100-wdt", .data = &starfive_wdt_jhb100_variant },
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(of, starfive_wdt_match);
-@@ -623,5 +673,6 @@ module_platform_driver(starfive_wdt_driver);
- 
- MODULE_AUTHOR("Xingyu Wu <xingyu.wu@starfivetech.com>");
- MODULE_AUTHOR("Samin Guo <samin.guo@starfivetech.com>");
-+MODULE_AUTHOR("Henry Qin <henry.qin@starfivetech.com>");
- MODULE_DESCRIPTION("StarFive Watchdog Device Driver");
- MODULE_LICENSE("GPL");
--- 
-2.43.0
+> diff --git a/drivers/irqchip/irq-mru-msi.c b/drivers/irqchip/irq-mru-msi.c
+> new file mode 100644
+> index 0000000000000..13d184b2ca2c0
+> --- /dev/null
+> +++ b/drivers/irqchip/irq-mru-msi.c
+> @@ -0,0 +1,402 @@
 
+[ ... ]
+
+> +static void mru_chan_disable(void __iomem *chan)
+> +{
+> +	u32 cfg0 =3D readl(chan + MRU_CH_CFG0);
+> +
+> +	cfg0 &=3D ~MRU_CFG0_IE;
+> +	writel(cfg0, chan + MRU_CH_CFG0);
+> +
+> +	cfg0 &=3D ~MRU_CFG0_MBE0;
+> +	writel(cfg0, chan + MRU_CH_CFG0);
+> +
+> +	cfg0 &=3D ~MRU_CFG0_CHE;
+> +	writel(cfg0, chan + MRU_CH_CFG0);
+> +}
+
+[Severity: Medium]
+Can mru_chan_disable() leave MRU_MBSTAT_MBS0 latched after MRU_CFG0_CHE is
+cleared?
+
+If an MSI was pending at teardown or arrives before MRU_CFG0_MBE0 is cleare=
+d,
+MBS0 stays set with CHE clear.  Because writes to channel registers are
+ignored while CHE is clear, every sibling channel interrupt in
+mru_msi_irq_handler() will fail to clear MBS0 and log an unexpected message.
+
+Similarly, mru_msi_domain_alloc() enables the channel before
+irq_domain_insert_irq() publishes the revmap entry, leaving a brief window
+where a sibling interrupt can observe MBS0 set before the mapping exists.
+
+Clearing MRU_MBSTAT_MBS0 while CHE is still set (or resetting the channel
+with MRU_CFG0_CHR) and skipping disabled channels in mru_msi_irq_handler()
+would avoid this.
+
+[ ... ]
+
+> +static int mru_msi_domain_alloc(struct irq_domain *domain, unsigned int =
+virq,
+> +				unsigned int nr_irqs, void *args)
+> +{
+
+[ ... ]
+
+> +	irq_domain_set_info(domain, virq, pos, &mru_msi_parent_chip, priv,
+> +			    handle_edge_irq, NULL, NULL);
+> +
+> +	mru_chan_enable(mru_chan_base(priv, pos));
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Is it safe to enable the MRU channel in mru_msi_domain_alloc() before
+irq_startup() has run irq_chip_redirect_set_affinity()?
+
+When request_irq() uses IRQF_NO_AUTOEN, desc->action is installed while
+effective_affinity stays empty and desc->redirect.target_cpu stays 0.  If a
+mailbox write fires before irq_startup() (for example on a non-PVM PCI MSI
+device), demux_redirect_remote() queues desc->redirect.work onto CPU 0.
+
+If CPU 0 is offline (migrate_one_irq() skips unstarted IRQs),
+irq_work_queue_on() warns and leaves IRQ_WORK_PENDING | IRQ_WORK_BUSY stuck
+on offline CPU 0, dropping future redirected interrupts for that vector and
+hanging synchronize_irq() or free_irq() in irq_work_sync().
+
+Moving MRU_CFG0_IE control to irq_mask/irq_unmask (or
+irq_startup/irq_shutdown) with MSI_FLAG_PCI_MSI_MASK_PARENT would keep the
+channel masked until irq_startup().
+
+[ ... ]
+
+> +	for (chan =3D 0; chan < MRU_CHANS_PER_MRU; chan++) {
+> +		void __iomem *mbstat =3D mru->base + chan * MRU_CH_STRIDE +
+> +				       MRU_CH_MBSTAT;
+> +
+> +		if (!(readl(mbstat) & MRU_MBSTAT_MBS0))
+> +			continue;
+> +
+> +		writel(MRU_MBSTAT_MBS0, mbstat);
+> +
+> +		pos =3D mru_mru2pos(priv, mru->index, chan);
+> +		if (!generic_handle_demux_domain_irq(priv->domain, pos))
+> +			dev_err_ratelimited(priv->dev,
+> +					    "unexpected message on MRU%u channel %u\n",
+> +					    mru->index, chan);
+> +	}
+> +
+> +	chained_irq_exit(chip, desc);
+> +}
+
+[Severity: Medium]
+Does this writel(MRU_MBSTAT_MBS0, mbstat) need a readback before dispatching
+and exiting the chained handler?
+
+mru->base is mapped with ioremap() (PROT_DEVICE_nGnRE on arm64), so writel()
+is posted.  For the last channel, or when demux_redirect_remote() redirects
+the vector to another CPU, no further read from mru->base occurs before
+chained_irq_exit() writes ICC_EOIR1_EL1 or ICC_DIR_EL1.
+
+Because GICv3 system register writes are not ordered behind posted MMIO
+writes, the level-high SPI can be deactivated before the clear reaches the
+MRU, causing spurious SPI re-entries (or a lost MSI if a redirected handler
+re-arms the endpoint before the clear arrives).
+
+A readl(mbstat) right after the write ensures the clear has reached the MRU.
+
+[ ... ]
+
+> +		cpu =3D cpumask_local_spread(i, NUMA_NO_NODE);
+> +		ret =3D irq_set_affinity(mru->irq, cpumask_of(cpu));
+> +		if (ret)
+> +			dev_warn(dev, "MRU%u: cannot set the SPI affinity: %d\n",
+> +				 i, ret);
+
+[Severity: Low]
+Will this log a spurious warning for every MRU on !CONFIG_SMP builds?
+
+CONFIG_NXP_MRU_MSI does not depend on SMP, and on !CONFIG_SMP
+irq_set_affinity() is a stub that always returns -EINVAL.  Guarding the
+affinity setup with if (IS_ENABLED(CONFIG_SMP)) would avoid the boot-time
+warnings.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-b4-s32n79-=
+mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com?part=3D2
