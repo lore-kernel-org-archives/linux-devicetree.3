@@ -1,60 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387186;
-	b=iJB80LAz6rq6nc3dJ5WbdHnHYv2d9gcRcdR8MB+bXmvhCmoZOscSBZLmBh/Cbbkfc69H
-	 nWQNeb6mCeLL3Kd+80IAVsewfe63g3HcznFgTeutR7zSalcjaWLtrU6Am3Zwvp/OjL23S
-	 XJV9WAj9hg1QUkkwEgSShXy/el3nSc2wp6mglPaOrjq3uC8sxFv+Qnq9+CSNhhyDa71Yg
-	 0WFXBwlawtsE2ZMWXQ7FHj5IEcPFBXbdoGmOEbKcZSG0yJclpLR+NkAy3PPT2vn6R5eSy
-	 QFJ1mtQk5iktwojzjIX0V8gA2zZpfyR2kkhZbpJfwXFzinOae1efSJFG0GOWpdj/nQA==
+	t=1796387208;
+	b=YX07wENQA5M/6vbP6/IX7hfwrp6HOS3ImpQjxfq4zJ//0lGGqr++LBFX3xua6Vpw5Xfu
+	 enQ1Z0T/HYUc702DuQQ6r7CJMysJbkbQ8C/AuFMSTTgRlVtzzkUhr1mDXcwiBcdRN5uS3
+	 fRuzitSi95S3Ipg02NTi1Rl2+3XsV1h+04z5SGu6K7VgQ05Ke7nIBQ10xT+4Oi3s2exe2
+	 JE2sjLp+qOqDgrnVM1U3Q1aThpl4L1iFJYHDWVpXmHR0V+79pmQzsN62uhTt1lZh0v8Mg
+	 SBiC7/sPXOm5O/UifLUAq/anEWd98p+Ju7g/rAEsR6fIlwoJLTPXVksDLblDh179uLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387186;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
-	 Autocrypt:OpenPGP;
-	bh=livYzGWQXRAxwHHWfYtEMvPhCyYjUkzSDRT3YYcxboU=;
-	b=Umn/FuWzTvBCZrDLSfPbCu1FZ+AUf8NPer5if485wlFQEKoDp+4wgLUctV7nY/8xN8Oe
-	 liC1fklK8g8D3Thjp05wrkEqxxawj1w1awHup5hbitAy8uTCPnxuuR0nCEaFuHc2lLIOf
-	 PzoaLUwizfn89hymC4jNdzIEPF3sJOVVH7TG8KzHiqUqoU/Io4TkB3bQuHtCe4jq00Y6e
-	 rc0YAs7Pts4JNK6kN2vGj8fD7z4Ar9D+3jNfOjDGSjAs8sHW71F6DG/yMJ0pHrsX/wQqm
-	 0GuFx6gS9zy9ZG4wxWXXcYKp4kmIqOEs9kBQsxbvUt2mHLcps8nZT8/Ni5iypXlVICw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387208;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=rdysbkYJQjy2mqvcQDzk8TkaaM+1pDxh9AH0MJiGdAw=;
+	b=LvDfnGYMZxPfpS9ubKDVWt6JNBQKoHuMTdWlYk4WLv6Trbtqvbc5VkbDIc5MIfV9zUyN
+	 xpiNSl0NwqQ4IAcxCVdypVLZ2xtW4TDLjeeNBD47dScOI7I+LH3iiZZz0WzNyxeHASaSy
+	 F988zF1NQTz2S31AWdX1Pz+eqV1qzN6KcX3+iOs21ICOdhHFuHbEHR+4Rtm+FAapmrBqK
+	 aBepG8Rowbn+8nvXbD734dNw3c9PYaIQ8PbhMF6ZyI6E1ajUPWosspih8yDKWiwSvrWsL
+	 PIZDWQitfKBz/PYL0hDUd/oJ0a3YzgrQWUuwEiMHBwd4xfsBVWZjsd37BFO4zQFpD/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=RFVHw+WP;
-	arc=none smtp.remote-ip=185.67.36.65
-Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MEpLgFHZ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SISAWV13;
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A12606A681
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 12:26:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21A12606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D264606A322
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 12:26:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D264606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=RFVHw+WP
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout01.posteo.de (Postfix) with ESMTPS id E0264240027
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 13:26:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796387178;
-	bh=livYzGWQXRAxwHHWfYtEMvPhCyYjUkzSDRT3YYcxboU=;
-	h=From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
-	b=RFVHw+WPVRZH2LKub9NH1pz8ojjLot6cokt4qKqfiyyOVft09A5rjete839frdwp0
-	 YSVrdzp1ZQtCgDmJpnRvlKHHG3xaqorXtl7VxCCUuueekfM7KsKeijfd58vGwUqV3j
-	 qOt8EEpm72kiYCpguN8ULS3PrCde/u4koqSeTnxU/C4Vkc9VP3F/mTxPSLHpNKjBoG
-	 xnrRqEgPiZ6BCfgjqmJu5cLlehhFr4mgHRtacJ+8IC67Y0Nq6SI1GdxgFTnGyrUV07
-	 QIPtmSTrmiBNnZJEb7fPE8jgD7mIGEJVW8q07i+1Wazx3mYI9TIh1Svt2LR1Yy954P
-	 rOEYD533xoqEg==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgrMC3f0Zz6twR;
-	Fri,  4 Dec 2026 13:26:15 +0100 (CET)
-From: Markus Probst <markus.probst@posteo.de>
-Date: Fri, 04 Dec 2026 12:26:17 +0000
-Subject: [PATCH v19 1/2] dt-bindings: embedded-controller: Add synology
- microp devices
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MEpLgFHZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SISAWV13
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 394477A01B2
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 07:26:47 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 07:26:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796387191;
+	 x=1796473591; bh=rdysbkYJQjy2mqvcQDzk8TkaaM+1pDxh9AH0MJiGdAw=; b=
+	MEpLgFHZcxojJCzUv8Fvtb7DfcM0GcpB6Y9BojS53xg3KVPRiobiRhmduQ0j9etY
+	egFr3FWF9DEOS8Nl0dSHFZapmTfDsoHUSDx3yhPe/sm8uKUJy5LodNvHfH5D/HDL
+	6YNxOu5yTcfZL4pnWlE+9yJw2Ll+vNz2xkpdINdjw7sNinCll8wB1biuDvwHTQvP
+	TF0fER/kkg5H0yXw39NXqiZ8+oemxhZIEF5lpBKjGDhKjkT9fpn6+96mGjO+G1nc
+	/qQ8OxN2Af9cbB0Vmp5U4EcJWIQsFVWXsOEVN6WT987pr/UHO4ewIYAX6JBJvi7i
+	vIFcI4Zp/fKQ2spY+hpgBw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796387191; x=
+	1796473591; bh=rdysbkYJQjy2mqvcQDzk8TkaaM+1pDxh9AH0MJiGdAw=; b=S
+	ISAWV13MdKZ5l1y1yPw6UVFZzmdFoTHdavl8VyurYN7dSzGbymxc2CPweZfEZJQh
+	yWALAT0GSFqgJWDXyn00xE8k0lLm8PfaOzc1OcZuF6tDIi7KU/mPQejmTx+iI0Hr
+	b0CKGdNp9CSyqb4Mg4GDBfXz1xKnmR0JQ5XDpbEpb8/GXqdzcsXMaFepMf/q/SC6
+	d/h2n2rjS9I/AwT3Qgqig9wNNHOVC1ZPJMsj019VRRjlbB9vQy++S1V++T0ct1xz
+	cYvUdWyzZ7tWP/8stMteiNVAZG/Bol0fWDN2qnBqYInQSBlTdxxy06C4wKARLMTd
+	FRs/sFICuKnkM0X5OgDgQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796387191; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:FJ1TdLrp6uiwhjcooypAs20PwAZTLg0ijS8s4XBnJFsGfOb
+	7TWF9fUB3yw56JSV3dhpgF+8cjjky2spQ63P2mV3mfoottbQpK0q+4qfCZ7XVrdS
+	o++NmsB/O6LoDZcqbGqxPFhOETDEG7br8xJs4z4oXbkpOH8ynPspFAyRb80qTc5t
+	NG71WudxVU8Se7Rpsq0UEq8ZvWk7QhbdHxZFt19Z4wNljTFE5ycfG2lVhsdcAsZ4
+	d/dyRIq7BqR+mdU10KNw0FNLtoLgUP4jg7R3G1EdsJuyrPiINyAqHAl63zI/AAvs
+	8boDnyXEOD3BAMGpZ9C8nBJOac4InhQDA9baPBQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:5DOzJ06CkLGuXaXqqj34kbpgf9s54hKA6xnTwlUVmR0=:As6LxwuKY3MQp44N9wkEYe57vIbByRKeNR00X7k5Bjw=;
+X-ME-Sender: <xms:brESa12cvnzr9t5dZxZOBpYk7RhRdu4pMRT6P4io5ayv9md2JnQ8jw>
+    <xme:brESa2717gRJ4hWdY6hWtP-P76iF-DIoRPQX4Y09OJ614U8LdJKoOgLPf_qGv44Fv
+    pPiS8o3FQb2Gzi4vR37aEMUZp5CGQTR_CQOWpi2E0FoyyLIffOjGEw>
+X-ME-Proxy-Cause: dmFkZTGkv8dvEJg5k224qnQQKjUPcnkKHV6XRrk6nTbBIDCjzRjt94e1wpnr/hH9bsGHwq
+    yreIQVv7w3OaY0g+sQykZ59JhGf5WitU+Un+G7fGnVdxul8rmWTz1euQGiMTW0nXY3PKOj
+    Q/p3LxgKxC6Yr/Llh8bFtFEh6znk+h2qPy+zfVj7gSrYiPXCES2S32SQ95MJJVxevlaraG
+    +LyTsccuNOGpiVUi82dJB4BLe3BmfAFLSmJ9Q9xL/ALBYWlNVyzFDRgV9iaKpsjPj+pGbB
+    av8NJdr0plzMBG+Cyx0YLy6WBkG2PFrl9RpOcqyk9ZWKmiIDlCn/Rz3qQGNdgvUzAX7aZ9
+    CY+AX0vzwoXIGHiK3lAe1VuRSj66Q+H8F0P0R2MbSTd/yU7mQtIvoxBdwqctfSMqd2X7Qi
+    7UQJxr+MNUSD4SSP86Qp90wCEynkjEpa12IgPJHFaqhyt+eCi61vGzObGOEp9ejiT7nuSc
+    weN2vM9TFIFczGUeFix5heVF9HpKT+hjn0ElGfywnwcL70jZxmoyKFc5NQ3fD2hcafv0bB
+    zJ+9wnHszI7ZVmZyLwLq6QHGe4IsZanAG59aQifYD43qvNdX2OvoEpe5ydJjbxxEZrsOzX
+    3/8XupQWLkiFpKoOZGdL7mNhZXEPCV0dQvmVP95hI/Htu3hcmOpQ4eu+JkgQ
+X-ME-Proxy: <xmx:crESayBt0a6sL_VUyYGOM626rUKQ7LOdCsvlrbI7OHDZlR3ADVQAMw>
+    <xmx:crESazc4SerDpX1uc3k8nr_p6-fV0F1bzt30-UYs0plYY3YabTNYAw>
+    <xmx:crESa8AEI5q-nux362jhjuOg9FTm-XrHP_qKQi59Hr-XQ-pFGeti5w>
+    <xmx:crESa_SOoDl2JsQ9jeBnLKJwFIf6Ecb70ucdXdWTQCPOGyvCVx0X8A>
+    <xmx:d7ESa-DQHNaMjqoMUbowRvyQM47qh3VS20CPF3n4a6rfzDVtAZctZAIf>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id DB45632A0099; Fri,  4 Dec 2026 07:26:22 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,217 +115,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: AU7bKarcy32Z
+Date: Fri, 04 Dec 2026 13:26:02 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
+Cc: "Dave Hansen" <dave.hansen@intel.com>,
+ "Krzysztof Kozlowski" <krzk@kernel.org>,
+ "Daniel Golle" <daniel@makrotopia.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@kernel.org>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>,
+ "Daniel Lezcano" <daniel.lezcano@kernel.org>,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Kees Cook" <kees+treewide@kernel.org>, "John Crispin" <john@phrozen.org>,
+ "Songjun Wu" <songjun.wu@linux.intel.com>, "Yi xin Zhu" <yzhu@maxlinear.com>,
+ "Rahul Tanwar" <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org,
+ "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>
+Message-Id: <60eb2b90-8722-43f9-9b94-a9f6f9cdc54c@app.fastmail.com>
+In-Reply-To: <axKojnh5Pm33SbEh@ashevche-desk.local>
+References: <cover.1796234065.git.daniel@makrotopia.org>
+ <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
+ <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
+ <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
+ <c106be31-44cc-43c6-a7fb-0941ca52f7f1@intel.com>
+ <c4d4fa75-6b96-4240-aefc-afc16ccb5f14@app.fastmail.com>
+ <axKoKL6pQkHmxc85@ashevche-desk.local> <axKojnh5Pm33SbEh@ashevche-desk.local>
+Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-synology_microp_initial-v19-1-33fd992bf049@posteo.de>
-References: <20261204-synology_microp_initial-v19-0-33fd992bf049@posteo.de>
-In-Reply-To: <20261204-synology_microp_initial-v19-0-33fd992bf049@posteo.de>
-To: Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Lee Jones <lee@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, Markus Probst <markus.probst@posteo.de>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4079;
- i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=2IsXoSqhrs/+RTsccgJjWErSYHUmiJbdJB5y0Nc3Ueo=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrErFjt5L+HfJCmYkvGw2jPgxxJbUpvaJ7mqKO7
- 3/YF8w9p7aJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxKxYxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9Jhsg//S0qVz9SYReByvWcq0PTosHsRDrK0fdL
- r9r+ZHgi8vQHNc+YlXUBcRHcdJ+BwU00SbpLQwvvqyQQZYFPItygfHEr2cBmUj5R3IoM0innL/Q
- J3gK6QJ2qu/HZkSvpGdRrYkW0P16aYvsb27AzDLyBnW7NDGmSCJzrIg68J/UbzntuKo3ZSAuxwH
- G62Xm+WSQ9dX4sRqja7aS+0j50tAOsas6nvN0/IEcUf/TJr+rqRbaA2EwKI0LZclfePAzvNMx3j
- zjBQYDET4/REZ02LE0lsH+WQgn9YzvXgDJqfZCwrvh/4wbZcfz0pIQNSP3j340MyML4wbbPlSCH
- hsitIWsOaPHRSHc6x2mtXYyj9afH5tPmnRzePptzWucMJEXxIJPlszXEPcakDVG/ipleyH1Mua/
- xTdD9NOcx+Xg7KvXlXSNxe0WHPWOArmmjX9mYe/S7Yds2nAF/urBNbiPPasw+0sya0Z1UeZeT6/
- Dj3f+tR1J4wuFipNvCG737Tv86J4JgpoB0G5hBQhD+oi1rR34T+kE60GnEIwnoHPb+ercNy2/n/
- kFA39lgBKqQXccbyVTXkgAls4MzSZ3lSransQ3jbWWzFH8XdeL+I2LLtRNGXBaRhNeMuXiV4B/H
- sm5hEtnGJmZ+Mh4cvQnHqzS9I/s0vIYfhzqBAouBHFMfLa0XghJg=
-X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
- fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
-  keydata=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
-  aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-Add the Synology Microp devicetree bindings. Those devices are
-microcontrollers found on Synology NAS devices. They are connected to a
-serial port on the host device.
+On Fri, Dec 4, 2026, at 12:48, Andy Shevchenko wrote:
+> On Fri, Dec 04, 2026 at 01:46:56PM +0200, Andy Shevchenko wrote:
+>> On Fri, Dec 04, 2026 at 11:35:28AM +0100, Arnd Bergmann wrote:
+>> 
+>> There are few consumer electronic devices were available on the market based on
+>> this SoC. I even have a device, but it uses some signed kernel and there is
+>> some way to work it around, but I haven't had time to actually do something
+>> about it. I have heard that there were platforms with easier way to run custom
+>> kernels on it. If somebody finds a device, I would be ready to check what's
+>> going on there.
 
-Those devices are used to control certain LEDs, fan speeds, a beeper, to
-handle buttons, fan failures and to properly shutdown and reboot the
-device.
+Apparently there was a way to get around the signing on the Google TV
+I mentioned, but OTOH the upstream kernel does not seem to have a driver
+for the GMA500 variant in it, which in turn limits the usefulness as
+a TV appliance.
 
-The device has a different feature set depending on the Synology NAS
-model, like having different number of fans, buttons and leds. Depending
-on the architecture of the model, they also need a different system
-shutdown behaviour.
+> Also note, it was not the single x86 with DT. There were OLPC and the most
+> recent one (from 2017?) SpreadTrum x86-based SoC.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Markus Probst <markus.probst@posteo.de>
----
- .../synology,ds918p-microp.yaml                    | 100 +++++++++++++++++++++
- 1 file changed, 100 insertions(+)
+Neither of those use upstream dts files though: OLPC had actual Open Firmware,
+while the SoFIA was never anywhere close to upstreaming: the source code
+was old 32-bit arch/arm/ kernel code ported to x86 in a way that would
+would prevent using the same kernel across multiple machines, the Android
+never saw any updates, and both the Rockchip and Unisoc chips got discontinued
+a short time after the release.
 
-diff --git a/Documentation/devicetree/bindings/embedded-controller/synology,ds918p-microp.yaml b/Documentation/devicetree/bindings/embedded-controller/synology,ds918p-microp.yaml
-new file mode 100644
-index 000000000000..a44101884322
---- /dev/null
-+++ b/Documentation/devicetree/bindings/embedded-controller/synology,ds918p-microp.yaml
-@@ -0,0 +1,100 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/embedded-controller/synology,ds918p-microp.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Synology NAS on-board Microcontroller
-+
-+maintainers:
-+  - Markus Probst <markus.probst@posteo.de>
-+
-+description: |
-+  Synology Microp is a microcontroller found in Synology NAS devices.
-+  It is connected to a serial port on the host device.
-+
-+  It is necessary to properly shutdown and reboot the NAS device and
-+  provides additional functionality such as led control, fan speed control,
-+  a beeper and buttons on the NAS device.
-+
-+properties:
-+  compatible:
-+    oneOf:
-+      - items:
-+          - enum:
-+              - synology,rs1221rpp-microp
-+              - synology,rs822p-microp
-+              - synology,rs422p-microp
-+          - const: synology,rs1221p-microp
-+
-+      - items:
-+          - const: synology,ds1825p-microp
-+          - const: synology,ds1823xsp-microp
-+
-+      - items:
-+          - enum:
-+              - synology,ds725p-microp
-+              - synology,ds225p-microp
-+              - synology,ds723p-microp
-+              - synology,ds710p-microp
-+          - const: synology,ds214play-microp
-+
-+      - items:
-+          - enum:
-+              - synology,ds425p-microp
-+              - synology,ds1525p-microp
-+              - synology,ds925p-microp
-+              - synology,ds923p-microp
-+              - synology,ds1522p-microp
-+              - synology,ds1010p-microp
-+              - synology,ds411p-microp
-+          - const: synology,ds918p-microp
-+
-+      - items:
-+          - enum:
-+              - synology,ds124-microp
-+              - synology,ds223j-microp
-+              - synology,ds223-microp
-+          - const: synology,ds118-microp
-+
-+      - enum:
-+          - synology,ds118-microp
-+          - synology,ds1823xsp-microp
-+          - synology,rs1221p-microp
-+          - synology,ds918p-microp
-+          - synology,ds214play-microp
-+
-+  fan-failure-gpios:
-+    description: GPIOs needed to determine which fans stopped working on a fan failure event.
-+    minItems: 2
-+    maxItems: 3
-+
-+required:
-+  - compatible
-+
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - synology,ds918p-microp
-+              - synology,rs422p-microp
-+    then:
-+      required:
-+        - fan-failure-gpios
-+    else:
-+      properties:
-+        fan-failure-gpios: false
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+
-+    embedded-controller {
-+      compatible = "synology,ds923p-microp", "synology,ds918p-microp";
-+
-+      fan-failure-gpios = <&gpio 68 GPIO_ACTIVE_HIGH>, <&gpio 69 GPIO_ACTIVE_HIGH>;
-+    };
-
--- 
-2.56.1
-
+    Arnd
