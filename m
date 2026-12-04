@@ -1,57 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365462;
-	b=Nj+ALh0ojDCFAC+TU2gtjgkm9hxhgFs9nXgTqy97av6fZLeYwyOo9G/rsE2LdNlYSEV9
-	 3DavpO+8xO8GrxpbMxJSpQzCPoMj9oUWAt22z1bgciQwbAEJxk0R+OX2Ttz3BnwvHkcCr
-	 xGUBrVWqH39FAP2Q+enWmIH90bLipGL0EKQaxW38jYaEVIzns0dEM+YbzOX6fpRPiU/h8
-	 VKqJzG8HZUV6mIS8+plWbZNtEfjtoqlxWhQOlx0iNXwvyum0yzdbiDM0rcCZULfpBI8rx
-	 jsqnXv6zXmPsYNCxS2bdyBEMZ75MjVWwtx9QXm37IYn+f/4yDA2IqYwTttpu5ulWnHQ==
+	t=1796365463;
+	b=jiqzFJdzawT7fyBEKtmBOwHmhaxRJT7Rm35KdihvwdFIAV0cD+dRGf6enAzVs++Eh00/
+	 WGU0beuCuL80mGL6jMGYAcLnQD8xVc9oEjRPh3IyvolkzKc1Hh62X05Ls7XjNRTSUeVnG
+	 TRTWLSQ/uE4/y9yaGFeeOBvddjsL6uge2qStZEZP8JQAGKtFcCg+M+XWUwO6vTMWBjUh8
+	 9jOkMTYaXtHhS4Y1f4cH6rhpvHl5j3raUn+QL7C4UZfvZZEXOTiG9CKDX7aKqra2ExVCr
+	 ZOacw7PCD+3qxndZnVDRerGQodNq9elxB7aaZGy837HASZRzNkX6wCShqBL7kB37IDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365462;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=TJREbYYNLz59JlaSUKz+q694pC558uUbKU2EqOF3ey0=;
-	b=wklJcu9edTBDdxrw5kboBjlCHmNb1CyYKUGpH/DSG01qnznjWA9TgWxBHE50iG2rtHY1
-	 3q77gD4vM5CRyeUr8mzJryvZz9hkJc84zCyaNTw/V8KblB72aNR0Zgx/fby5CHRTJRPqH
-	 jzgVyrjBSRtUStDMtJY+BSR6I5Z3vGD09dMXREtjEpDRqnQqDRUWqdahxXZ6oW+ouGUAc
-	 gb88p/h0tu+xDfHs5bgodAYG61t4H5Q8nt9eo+GNlvceMr1v64nsFug2nitrrSqGI70to
-	 VMDTnXZ6IK4HaTAEfFFgQYsTeLycRUq1Ed6Yv8jXRCWL6O0X1KyGanxOCEDc0MSIMVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365463;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2lppYAAK9w0VpOSI6NPBhMAeE06J2JhCezctDOYzHLw=;
+	b=x3UnNSZisRpQxRibj1AOMtbEEPZj1wGnxfKzlS1oVPTSK8vAbk7nvG89IlLvsWepHHoJ
+	 by6hruL/HmSu9WR+7ywECH+Lj63jpME99ikzo/alRO1Fd4QKCnUOHGwEql+bh+p4KetKb
+	 8l2dBfQOk6C81D9R3mPyAT0LWmGT9RVtATEqcwg79vAAS6IuwwqiOA5qG2kvHWvsfXeLz
+	 nFOHsEK9H/98ytbqt6OVNN2bCbPyvc3xfSQnRHQtlhetsoTnGdK4btruLe73qeqv+Y9VL
+	 LBaQ9FJNKjCB6WB+PJROWENRFQD5xkCyYM5fp3GAdMEqYJmx03YaNZIwh0TaXuPuoSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTQ4mRpO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D5lPq3z5;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DAC0606A335
-	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:24:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC45606A32D
+	for <devicetree@vger.kernel.org>; Fri,  4 Dec 2026 06:24:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC45606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTQ4mRpO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6151F000CE;
-	Fri,  4 Dec 2026 06:24:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796365461;
-	bh=TJREbYYNLz59JlaSUKz+q694pC558uUbKU2EqOF3ey0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kTQ4mRpOlew9t0rbPv9lgPXnK1u/cbI6DUMHS4MvziGURfiNXNdO2g7ZFNma3HYYc
-	 0QH0mMdVfQOMOxa4lE3/rQmRgDYdJ+eY+FIIUWEqeXz2qm8IYJ3NfJ9g9TBeWDEv18
-	 Wo3eoYg/wFCRgI5/fObvlwsfKD2BqvPYBMyPI/+zN7xiG9gZdGm9VQGurND8W3663x
-	 LjEnPBdYFt+MQ0ZhDfx6sPUj6dEMhaog0fCObMazR9jje4+FXawtRG5HB/uE6QHtBk
-	 1RTvloH7Ko44vBZGRvJgINbCF2rU4O1ibtvcYmfSBS56Prw8rchhvtxaETd6XGOG1I
-	 zgU17NdjNq0TQ==
-Message-ID: <sashiko-outbox-249207@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/5] clocksource/drivers/spacemit: Add K1 timer
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-spacemit-soc-timer-v5-2-c863b6ffc645@linux.spacemit.com>
-References: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com>
- <20261204-spacemit-soc-timer-v5-2-c863b6ffc645@linux.spacemit.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:24:21 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D5lPq3z5
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so2249015e9.3
+        for <devicetree@vger.kernel.org>; Thu, 03 Dec 2026 22:24:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796365462; x=1796970262; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2lppYAAK9w0VpOSI6NPBhMAeE06J2JhCezctDOYzHLw=;
+        b=D5lPq3z5+YDFT9m/N3h8TESA6jXFvXQS303lwiQaKG/Fi+lqDk0Dk8ejwMZfsCw3P7
+         gWpb1NqOWVtsNBVfVr31prh+oRsnQ4UrbGa3kQgZlpHEGjIXUbdaJGnGkGqSsm213u0K
+         UBm0J7b6svbXJ7NKIzgUzBna901FmyZArFXsF8IY5dMcwTYHCOJg+XFo6/5EGWILdGsg
+         kyzWRH11KpE/0F0A8gmu114dyzdJLUhFI6dOZMorjwyZ1FmZjhp58MOfSmBEv4/ZO/2E
+         3ZEKKfcPLT27dAScLAyRN7Pz3HzaXJf2HJ3IgRqJU3QPKt40WLo0MiFyT8QRubUKCaoa
+         FNEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796365462; x=1796970262;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2lppYAAK9w0VpOSI6NPBhMAeE06J2JhCezctDOYzHLw=;
+        b=YXp5h3jwo1fBNT36U2jaYA6Ix3CX2sW4qL3z4/jR3e2xvivkaLLojwWG1Y0QuLCPbO
+         CIITOSKMjeEB3c5Cw5WSfxWnRp0WupO6nS667/aRLvld2WlTYQA74mXWjnov7MBg9N/H
+         +pFu62uxnhuyV3R5twP4icMJ8R7ejaTqTufjPK7qyiXdjRCVCW4+FjYIyLRHw/fbqfsQ
+         d1bKVQbyyuKBeu2S+9cF9yZ+CYX20TvgA4ATgM9StWvQdc+YdqKZYkEjNr2UzHfurMQh
+         6GeihUxxiwMiYJGJP2k8DBeXZB6ULn5F/ZbkxDmdUyAXqSyle3v06Gie+VRLAzAXKRLz
+         w20w==
+X-Forwarded-Encrypted: i=1; AL+hErHfaf5cdAi18hXw6P0lBKfu71iGO2qt43X6xtucWpt76ZbRc4AJdDQ/cTz9Fo8+GVA+UrVtWfnzOQiY@vger.kernel.org
+X-Gm-Message-State: APuU4Z8t5DS37AlqH+bZfh1ucCibo8LB8l7YGTKdVugJ2n/fZHObU2ca
+	4al7rx8ZPSknOhdIq/ui6pM8UEpbcdpDc5sDY8+xBX0PsKh4rnHYNnw=
+X-Gm-Gg: AZFdTZelvjw3LshJhUjLj+ZH3rGTv5SalOfr/OEAifPrIyhrEfgdXAU/sxQKh5tC4zx
+	jYnMhg7LRZMikIutYrGGeAtztSsSpRLlqZuWctcZrtnklQ5AzZ4EMb3Q1DknEtPir0NDbV1wRdF
+	dyxbhqx6nVGT37kD7/nOIoYc+E93BIBevQPEin/EOyDB9+zoI1YDBo6TL5F0hgQLZqLb0ZwXhLE
+	cOIimF4sJcpyO2hkwOJRLuYnk21OHDABQWYxhthHTKA5NlikNMsBjAbBbcxKtWSOh15BkpROXlO
+	Bo0NPoI+H6qKnXgjil2lIcVyM+Y7OKr/0RzNh8X1twm3wHV02r5ERZnQ/I1BvA+GYNnY5cqWrSW
+	BYxJRsXcCzLvQFZRqi7xJJDyRDJNMs0PWruHqFJ6aD/Qz3/AG6y41WZ+6cIPfqztwWIZ84+o792
+	fGk1DW2FBQVok9TKcW0DeIreko13LZSzGRwDW7XJI54qAq3feTjpfQfOSdV8QxN0hueZ5lHp4wT
+	udNzPNQLY419gdQW9MtYTKI2GkXDQD1Ng2zSOmqorv2l6YlgvDHtJf+a7nMkwpAp5uOquhDYd35
+	JKjIM9Ro3Lv7xzdIpmzxR9CbrO1z8cKlUWd74Wb4Zr2wLU0aB1NABtorOoXleNSZyrcjaUkwpjq
+	QnjT6AvqpC8w=
+X-Received: by 2002:a05:600c:4e93:b0:4bb:818d:8d8f with SMTP id 5b1f17b1804b1-4bbeb8c4879mr15642085e9.23.1796365461529;
+        Thu, 03 Dec 2026 22:24:21 -0800 (PST)
+Received: from localhost.localdomain ([151.43.68.108])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174c08b17sm3271445f8f.54.2026.12.03.22.24.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 22:24:21 -0800 (PST)
+From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+To: Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Cc: Damon Ding <damon.ding@rock-chips.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jiaxing Hu <gahing@gahingwoo.com>,
+	iommu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [RFC PATCH 0/3] rockchip: keep the bootloader framebuffer mapped behind the VOP IOMMU
+Date: Fri,  4 Dec 2026 07:24:07 +0100
+Message-ID: <cover.1796334467.git.pavone.lawyer@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,147 +113,124 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] clocksource/spacemit: devm-managed clkevt freed on CCU supplier
-  unbind
-- [Medium] clocksource/drivers/spacemit: missing
-  set_state_oneshot_stopped callback
-- [Medium] clocksource: redundant quiesce udelay in
-  spacemit_timer_next_event()
-- [Low] clocksource/drivers/spacemit: missing RESET_CONTROLLER Kconfig
-  dependency
---
+Hi,
 
-commit ad7135b3687fa52d25d983234e9577a502e58903
-Author: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+This is the series Chaoyi asked for in [1]. On a ROCK 5B+ (RK3588)
+started from EDK2 the firmware leaves one VOP2 window scanning out of
+its framebuffer, and the VOP MMU faults on it: first when the default
+DMA domain is installed with an empty page table and, with the fbdev
+client on, again when the VOP is moved to the private domain of the
+DRM driver.
 
-clocksource/drivers/spacemit: Add K1 timer support
+Patch 1 makes rockchip-iommu report the reserved regions from the
+devicetree, so the core maps them 1:1 in the default domain. Patch 2
+lets a VOP2 node carry memory-region. Patch 3 gives the same regions a
+1:1 mapping in the DRM domain and keeps them out of the drm_mm.
 
-This commit adds a platform clockevent driver for the SpacemiT K1/K3 APB
-timers, registering counter 0 and its first match comparator as a shared
-oneshot device for tick broadcast.
+Tested on v7.4-rc5 on the ROCK 5B+, with this node added to the board
+DTS by hand (not part of the series):
 
-> diff --git a/drivers/clocksource/Kconfig b/drivers/clocksource/Kconfig
-> index da83483296d5a..e14bb40f9a314 100644
-> --- a/drivers/clocksource/Kconfig
-> +++ b/drivers/clocksource/Kconfig
-> @@ -163,6 +163,17 @@ config RZN1_TIMER
->  	    - 2 32-bit timers
->  	  Two timers blocks are available in RZ/N1 SoCs.
-> =20
-> +config SPACEMIT_TIMER
-> +	bool "SpacemiT K1/K3 timer"
-> +	depends on ARCH_SPACEMIT || COMPILE_TEST
-> +	depends on OF && COMMON_CLK && HAS_IOMEM
-> +	default y if ARCH_SPACEMIT
+  reserved-memory {
+    fw_fb: framebuffer@e6810000 {
+      reg = <0x0 0xe6810000 0x0 0x00e10000>;
+      iommu-addresses = <&vop 0x0 0xe6810000 0x0 0x00e10000>;
+    };
+  };
 
-[Severity: Low]
-Should SPACEMIT_TIMER also depend on RESET_CONTROLLER?
+  &vop {
+    memory-region = <&fw_fb>;
+  };
 
-spacemit_timer_probe() requests a mandatory reset via
-devm_reset_control_get_exclusive(), which fails with -ENOTSUPP when
-CONFIG_RESET_CONTROLLER is disabled.  Neither ARCH_SPACEMIT nor
-SPACEMIT_TIMER selects RESET_CONTROLLER, so the driver can be built in on
-ARCH_SPACEMIT and then unconditionally fail to probe.
+Boots with rk_iommu errors in the log:
 
-> diff --git a/drivers/clocksource/timer-spacemit.c b/drivers/clocksource/t=
-imer-spacemit.c
-> new file mode 100644
-> index 0000000000000..e0f24b133a216
-> --- /dev/null
-> +++ b/drivers/clocksource/timer-spacemit.c
+                              fbdev client off   fbdev client on
+  v7.4-rc5                    3 of 3             2 of 2
+  series, no node             2 of 2             2 of 2
+  series, node                0 of 4             0 of 4
 
-[ ... ]
+The two "series" rows are the same kernel image with a different DTB.
+With the client off the errors are the two "Enable stall request timed
+out" lines at 0.2 s. With the client on the same two lines come back
+when the compositor starts, in all four boots, and there are one to
+three page faults on the firmware buffer (0xe6810000 and up), at 0.4 s
+and in two of the four boots again at that point. With the node, the
+VOP group lists the region 0xe6810000-0xe761ffff as direct in
+reserved_regions and the log has no rk_iommu line at all.
 
-> +static int spacemit_timer_next_event(unsigned long delta,
-> +				     struct clock_event_device *evt)
-> +{
-> +	struct spacemit_timer *timer =3D to_spacemit_timer(evt);
-> +	unsigned long flags;
-> +	u32 val;
-> +	int ret;
-> +
-> +	raw_spin_lock_irqsave(&timer->lock, flags);
-> +
-> +	ret =3D spacemit_timer_quiesce(timer);
-> +	if (ret)
-> +		goto out;
+I watched one boot with the series, the node and the client on: the
+TV shows the firmware logo, then the kernel console, then the desktop,
+and never loses the signal.
 
-[Severity: Medium]
-Can spacemit_timer_next_event() skip spacemit_timer_quiesce() when the
-counter is already stopped and synchronized?
+Robin, on the points you raised in [2]:
 
-spacemit_timer_stop() always runs udelay(timer->sync_us) at least once.
-When a broadcast expiry schedules a next wakeup, spacemit_timer_interrupt()
-has already quiesced the timer before event_handler() re-enters
-spacemit_timer_next_event() under tick_broadcast_lock with IRQs disabled.
+ - rk_iommu_probe() does not touch the hardware. For the default
+   domain the page table is first loaded from the runtime resume, when
+   the VOP resumes through the device link, and by then the core has
+   already created the direct mappings. rk_iommu_enable() still does a
+   force reset first, with the window running; I have not changed
+   that.
+ - The switch to the DRM domain is different: it happens with the VOP
+   active, so rk_iommu_attach_device() turns paging off, resets and
+   loads the new table. Patch 3 has the region mapped in that table
+   before the attach. The logs above show no fault across it, but the
+   reset with a live window is still there.
+ - The IOMMU starts runtime suspended and I found nothing that resumes
+   it before the consumer link exists. On suspend the driver turns
+   paging off, which for a 1:1 region addresses the same memory, and
+   on resume it loads the same table again.
 
-Since clockevents_program_event() computes delta beforehand, the redundant
-busy-wait holds tick_broadcast_lock with IRQs off and delays the wakeup by
-at least sync_us (3 us at 1 MHz, 92 us at 32.768 kHz).  Tracking whether
-the timer is already quiesced under timer->lock would avoid this.
+What this does not cover, and where I would like your opinion:
 
-[ ... ]
+ - Patch 1 uses of_iommu_get_resv_regions() directly, not
+   iommu_dma_get_resv_regions(), so that patch 3 can read the regions
+   on 32-bit ARM, where IOMMU_DMA is not there. On 32-bit ARM the core
+   maps nothing (the default domain is the identity domain) and the
+   ARM DMA mapping installed for the VOP is empty, so until the DRM
+   attach nothing is mapped there. Compile-tested only on 32-bit ARM.
+ - The region is reported as direct, so the core keeps it as a
+   required direct mapping for the life of the device. Is that
+   acceptable for a buffer that is only needed until the first frame?
+ - The IOVA space is 32 bits. A buffer above 4 GiB cannot be mapped
+   1:1; patch 3 skips it with a warning, patch 1 does not check.
+ - Patch 3 calls iommu_get_resv_regions() from a DRM driver, which no
+   other driver does. Should this be a helper in the iommu core?
+ - The mapping and the hole in the IOVA space stay until the domain is
+   freed, because the driver does not know when the old buffer is read
+   for the last time.
+ - The power domain of the VOP is switched off as unused when the DRM
+   driver binds late, as a module. The picture is lost then, whatever
+   is mapped. I saw that on v7.4-rc4; not retested with the series.
+ - Nothing in mainline writes the node. The address depends on the
+   mode the firmware picked, so the firmware has to add it, the way
+   the exynos7870 boards describe theirs for the decon.
+ - VOP1 resets itself and turns its windows off at bind, so I left
+   rockchip-vop.yaml alone. Not tested on VOP1 hardware.
 
-> +	timer->clkevt.set_next_event =3D spacemit_timer_next_event;
-> +	timer->clkevt.set_state_shutdown =3D spacemit_timer_shutdown;
-> +	timer->clkevt.set_state_oneshot =3D spacemit_timer_shutdown;
-> +	timer->clkevt.tick_resume =3D spacemit_timer_resume;
+dt_binding_check is clean for rockchip-vop2.yaml (dtschema 2026.9),
+and so is CHECK_DTBS for the board DTB with the node added.
 
-[Severity: Medium]
-Should timer->clkevt.set_state_oneshot_stopped also be set to
-spacemit_timer_shutdown?
+The patches were written with Claude (Anthropic). I ran the boots
+above on my board and checked the logs.
 
-When NOHZ idle cancels an event with tick_program_event(KTIME_MAX),
-__clockevents_switch_state() returns -ENOSYS when set_state_oneshot_stopped
-is NULL.  On UP systems without Sstc (where rating 200 beats the RISC-V
-timer's 100), counter 0 stays armed and fires a spurious wakeup interrupt.
+[1] https://lore.kernel.org/all/2148a630-6aec-40ee-9c82-3541c65e87bc@rock-chips.com/
+[2] https://lore.kernel.org/all/2ea06ad1-779d-47fd-aa7a-20aba129d14e@arm.com/
 
-[ ... ]
+Francesco Saverio Pavone (3):
+  iommu/rockchip: Report the reserved regions from the devicetree
+  dt-bindings: display: vop2: Allow memory-region
+  drm/rockchip: Map the reserved regions 1:1 in the DRM IOMMU domain
 
-> +	ret =3D devm_request_irq(dev, irq, spacemit_timer_interrupt, IRQF_TIMER,
-> +			       dev_name(dev), timer);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Failed to request timer interrupt\n");
-> +
-> +	clockevents_config_and_register(&timer->clkevt, rate, TMR_MIN_DELTA,
-> +					U32_MAX - 1);
-> +	return 0;
-> +}
-> +
-> +static const struct of_device_id spacemit_timer_match[] =3D {
-> +	{ .compatible =3D "spacemit,k1-timer" },
-> +	{ }
-> +};
-> +
-> +static struct platform_driver spacemit_timer_driver =3D {
-> +	.probe =3D spacemit_timer_probe,
-> +	.driver =3D {
-> +		.name =3D "spacemit-timer",
-> +		.of_match_table =3D spacemit_timer_match,
-> +		.suppress_bind_attrs =3D true,
-> +	},
-> +};
+ .../display/rockchip/rockchip-vop2.yaml       |   6 +
+ drivers/gpu/drm/rockchip/rockchip_drm_drv.c   | 121 ++++++++++++++++++
+ drivers/gpu/drm/rockchip/rockchip_drm_drv.h   |   2 +
+ drivers/iommu/rockchip-iommu.c                |   2 +
+ 4 files changed, 131 insertions(+)
 
-[Severity: High]
-Can unbinding the CCU supplier free struct spacemit_timer and its devm
-resources while &timer->clkevt is still registered?
 
-suppress_bind_attrs only hides this driver's own sysfs unbind file, not
-forced consumer unbind in device_links_unbind_consumers().  Because
-k1_ccu_driver and k3_ccu_driver expose sysfs unbind, unbinding syscon_apbc
-runs devres_release_all() on spacemit-timer.
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.54.0
 
-That frees struct spacemit_timer, unmaps timer->base, disables the clocks,
-and frees the IRQ while &timer->clkevt stays live in clockevent_devices
-and tick_broadcast_device.evtdev, causing a use-after-free on the next
-broadcast event.
-
-Using non-devm allocations and resource acquisitions with explicit probe
-error cleanup avoids releasing permanent clockevent state.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-spacemit-s=
-oc-timer-v5-0-c863b6ffc645@linux.spacemit.com?part=3D2
